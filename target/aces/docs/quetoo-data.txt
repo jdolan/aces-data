@@ -1,0 +1,39 @@
+What aces took from Quetoo's content, and keeps its own copy of.
+
+Aces used to find these in quetoo-data's target/default, which the engine mounts beneath every game, so
+that they were loaded without being here. They are copied unchanged, at the same paths, so that aces
+loads nothing it does not carry. Aces's game and client game use nothing else of it: no player, weapon,
+item or pickup model, no music, no weapon sound. What the engine itself still reads from quetoo-data are
+the footsteps (players/common/step_*), its menu music (music/gtdstudio-explore) and the weather.
+
+sounds/misc: chat, teamchat, teleport, water_in, water_out, ominous_bwah, hit_1 and hit_2. The chat
+pings are the game's shared chat; the teleport is what a pilot leaving the game plays; the water sounds
+are an aircraft, bomb or wreck striking water; ominous_bwah ends a match; the hits are the sound of a
+bullet that has found an aircraft.
+
+sounds/weapons/machinegun: fire_1 to fire_3, the sound of the guns, and hit_1 to hit_3, a bullet on a
+hard thing. sounds-machinegun-fire.txt is the licence quetoo-data keeps for the machinegun's firing
+sound, and it names no author. The hits have no record of their own.
+
+sounds/weapons/common/explosion, sounds/ambient/sparks, sounds/ambient/underwater: an explosion, a
+spark, and what is heard with the head under water. No record of their sources is kept.
+
+sounds/gibs/common/gib: a pilot who leaves the game bursts, as a Quetoo player does. It is from
+sounds-gibs.txt, which is a sample by Slave2theLight on FreeSound, modified, under CC BY 3.0: see
+sounds-gibs.license.txt.
+
+sprites: the smoke, flame, sparks, tracer, bullet impacts, explosion, blood, splash and ripple frames
+that the effects of the guns, the engines and the crashes are made of, and decals: the bullet holes,
+craters and blood that those leave behind. quetoo-data records no author or licence for any of them.
+
+pics/damage.png is the red vignette that the view takes on as it is hit. pics/emoji are the pictures
+that a :name: in the chat draws. pics also holds the icons of the demo and camera controls, the Demos
+tab, the voice chat and the editor: rewind, step_back, play, step_forward, fast_forward, camera-*,
+heart, trash, add and voice. None has a record of its source.
+
+textures/common (caulk, clip, sky, trigger, notex) are the tool textures that every map is built with,
+and the fallback that shows where a texture is missing. sky/template.jpg is the sky that a map falls
+back on if it names none that loads.
+
+The sprites for rain, snow and ash, the ambient rain, snow and ash, and the splash rings of water are
+not in this list: they are the weather's, and are Quetoo's still.
