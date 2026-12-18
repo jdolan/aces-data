@@ -3,7 +3,6 @@
 // entity 0
 {
 "classname" "worldspawn"
-"ambient" "0.666"
 }
 // entity 1
 {
@@ -17,7 +16,7 @@
 "origin" "3313 197 1138"
 "target" "sun"
 "color" "1 0.95 0.85"
-"intensity" "1.9"
+"intensity" "0.9"
 }
 // entity 3
 {

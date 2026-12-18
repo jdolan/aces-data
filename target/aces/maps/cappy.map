@@ -8,7 +8,7 @@
 "message" "Cappy"
 "games" "aces"
 "sky" "miramar"
-"ambient" "0.666"
+"ambient" "0.05"
 "fog_edge" "900"
 "fog_horizon" "4096 8192"
 "trace_epsilon" "0.01"
@@ -328914,7 +328914,7 @@
 "origin" "3313 197 1138"
 "target" "sun"
 "color" "1 0.95 0.85"
-"intensity" "1.9"
+"intensity" "0.9"
 }
 // entity 3
 {
