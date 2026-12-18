@@ -196,11 +196,20 @@
 	seed(integer) : "The seed of the tries" : 0
 ]
 
-@PointClass color(40 120 40) size(-8 -8 -8, 8 8 8) = misc_sound : "Client-side emission of ambient sounds."
+@PointClass color(40 120 40) size(-8 -8 -8, 8 8 8) = misc_sound : "Client-side emission of ambient sounds. A continuous one, with no hz, may be a bed: with no attenuation it is heard everywhere, in full on the ground and fading out by its ceiling above it, within a sun window and by the season and the weather. A bed's origin does not matter."
 [
+	attenuation(string) : "'none' makes the sound global, heard about the listener wherever they are, as a bed is; otherwise it is placed at its origin and the game's distance attenuation applies"
+	ceiling(float) : "The height above the ground, in metres, at which a continuous sound has faded out to nothing: it is heard in full on the ground, and less as the listener climbs. 0 for no limit" : "0"
 	drift(float) : "The factor of randomized drift applied to the emission rate"
+	fade(float) : "The degrees of the sun's elevation across which a sound fades in and out at the edges of its sun window" : "4"
 	hz(float) : "The emission rate, in events-per-second" : "0"
+	radius(float) : "The distance, in metres, at which a placed continuous sound is silent: it is heard in full within a quarter of it. 0 for the game's own attenuation alone" : "0"
+	rain(float) : "The share of its volume that a continuous sound keeps in full rain, from 0 to 1" : "1"
+	seasons(string) : "Aces only: the seasons that a continuous sound is heard in, separated by spaces, each with the share of its volume that it keeps in it, after a colon, such as 'spring summer:.8 autumn:.3'. A season it does not name is one it is silent in. Unset, it is heard in all"
+	snow(float) : "The share of its volume that a continuous sound keeps in full snow, from 0 to 1" : "1"
 	sound(string) : "The sound name, e.g. edge/wind"
+	sun(string) : "The window of the sun's elevation, in degrees, in which a continuous sound plays: the lowest and the highest, '-90 0' for the night and '-4 90' for the day. Where there is no time of day, the sun is at 45. Unset, it plays at any hour"
+	volume(float) : "The volume of the sound, from 0 to 1" : "1"
 ]
 
 @PointClass base(Target) color(220 200 20) size(-4 -4 -4, 4 4 4) = misc_sparks : "Client-side emission of spark effects."
