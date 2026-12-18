@@ -4,7 +4,7 @@ Aces used to find these in quetoo-data's target/default, which the engine mounts
 that they were loaded without being here. They are copied unchanged, at the same paths, so that aces
 loads nothing it does not carry. Aces's game and client game use nothing else of it: no player, weapon,
 item or pickup model, no music, no weapon sound. What the engine itself still reads from quetoo-data are
-the footsteps (players/common/step_*), its menu music (music/gtdstudio-explore) and the weather.
+the footsteps (players/common/step_*) and its menu music (music/gtdstudio-explore).
 
 sounds/misc: chat, teamchat, teleport, water_in, water_out, ominous_bwah, hit_1 and hit_2. The chat
 pings are the game's shared chat; the teleport is what a pilot leaving the game plays; the water sounds
@@ -35,5 +35,10 @@ textures/common (caulk, clip, sky, trigger, notex) are the tool textures that ev
 and the fallback that shows where a texture is missing. sky/template.jpg is the sky that a map falls
 back on if it names none that loads.
 
-The sprites for rain, snow and ash, the ambient rain, snow and ash, and the splash rings of water are
-not in this list: they are the weather's, and are Quetoo's still.
+The weather's: sounds/ambient rain, snow and ash, which are heard as each falls, the louder the more of
+the sky is open about the pilot; sounds/ambient wind_7 and wind_3, the rush and the whistle of the gusts
+over the wind's mean, heard at rest and taxiing; sprites/snow, the flake that snow is drawn with where it
+hardly moves past the eye, and sprites/ash, the flake of ash; and sprites/water, splash_01_ring,
+splash_01_ring2 and splash_01_circle, the rings and the splash that rain and bullets leave on the ground
+and on the water. The rain itself is drawn with sprites/particle, as streaks. quetoo-data records no author or
+licence for any of them. Its sprites/rain, which only its retired misc_weather drew, aces does not load.
