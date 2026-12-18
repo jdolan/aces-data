@@ -120,7 +120,8 @@ c9c270c34cc95a8ac2392e7cfe1b83a1 104 docs/models-tree2.license.txt
 238a12af8051cf5b678010e603689b1a 3093 docs/models-trees.txt
 33987131183003549a86c020e5ad455f 364 docs/models-windsock.license.txt
 62b8ec0fdeb83783e0a0d195366fd410 3513 docs/models-windsock.txt
-490d26058109daf06c9f06aa8e5b3d0d 3232 docs/quetoo-data.txt
+77a3255cc56d2f75b876791eaf1f3982 3084 docs/music.txt
+9789fbd7c0a5d05051257bc958439f0c 3237 docs/quetoo-data.txt
 b1291cd62ca9d85fc4a4a851dd6dc2c6 81 docs/sounds-gibs.license.txt
 fe379b669aab15b4c7104378f5a2581e 122 docs/sounds-gibs.txt
 f33a9af1093cce08d912548642a1d53d 19440 docs/sounds-machinegun-fire.txt
@@ -1988,6 +1989,15 @@ bbec37a2cd8af0cf1a9790fecb76490f 4048 models/mapobjects/windsock/sock5.obj
 6e3deb42f7604ae3f60fbd840c06901d 2609 models/projectiles/bomb/skin.jpg
 cbe488bb5398383e92d2b652404836ee 84 models/projectiles/bomb/skin.mat
 41e9b94314e74b8b30a707e307e05cf9 13228 models/projectiles/bomb/tris.obj
+dd4b07978af5cff7ed23cd8f4c3b806c 4372091 music/aces/bullets-and-bayonets.ogg
+d3a0a930e87e58098e56632234c03add 1295758 music/aces/columbias-pride.ogg
+acf9aa362a0ee2077bdb8996d100ad63 6863110 music/aces/florentiner-marsch.ogg
+58897491b97e348403018ef056a1a4ff 3274567 music/aces/hands-across-the-sea.ogg
+49c876fae0dbf57af55b17a604da6f90 2772830 music/aces/radetzky-march.ogg
+d25cdf848f1fbe937dd0145c34761bd4 3783071 music/aces/sabre-and-spurs.ogg
+607a5e617c563ca3090072d1ecfbad8f 4011150 music/aces/the-pathfinder-of-panama.ogg
+8607b5f8b31db11c96e95e0c0bd24581 2514773 music/aces/the-united-states-field-artillery.ogg
+e7d7b4848608b8cc2262a41d63610ec6 3173783 music/aces/under-the-double-eagle.ogg
 dd5dabe7c83fe519c8b6bbba2b790502 187 pics/add.svg
 45ece1244a15317f2f85b083caf8f056 279 pics/camera-first_person.svg
 55863674d5b3f75bf7fc0ab52392a6cd 307 pics/camera-follow.svg
@@ -2084,8 +2094,8 @@ dbd68836dc33ce32f7bf97eaa974feaf 4330 scenarios/cappy/summer-1915.ent
 35b253ef22a6f9aa843cabf465e05d29 2152 scenarios/cappy/winter-1916.ent
 de6a1c83350fef1ac64783ec39e14ae3 4792 scenarios/cappy/winter-1917.ent
 634a2e7ec6ec6653938bd015f1d2a583 2301 scenarios/cappy/winter-1918.ent
-61765e1e508f6b1bb0c13666986335e2 30233 scripts/Aces.fgd
-0b98c56af64225c59d7f602e9fe95777 30204 scripts/entities.def
+30acd91e846cd69ad6e4752c4832431a 30345 scripts/Aces.fgd
+a1fcb2d1052fe9219bdf891409f150eb 30316 scripts/entities.def
 25644c44a2bd09d5071cc0ea53cbf327 589399 sky/miramar.jpg
 8fd0bcdd634d8cd1ddaae0d143c3fdcd 219616 sky/template.jpg
 09c1e3d7853958d80457681a01c8fa56 6550 sounds/aircraft/SOURCES.md
