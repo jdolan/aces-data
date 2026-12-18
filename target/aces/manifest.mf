@@ -1,4 +1,4 @@
-d21b89a636d8e08031932c47b1c48156 3199 ai.lst
+377e0a38be644a22bd7a1aac4d0545d7 3587 ai.lst
 46315d3c415338d8cb384e7fd00e569c 14507 decals/blood_0.png
 50cb144360a2d11a10657de63587fb0a 13172 decals/blood_1.png
 08960da8c149d3a4d87d97de646853d4 8709 decals/blood_2.png
@@ -13,7 +13,7 @@ df328e3fdc4bd5f8befc5685e49075fb 892 decals/bullet_1.png
 74aefa792aa4dcab76164fd18d7f63a6 12416 docs/models-airco-dh2.txt
 c10f1df3be9ec8a61bc74ea6cca54b56 542 docs/models-albatros-b2.license.txt
 2df63bb67ebcbee49bf6568866fed109 12333 docs/models-albatros-b2.txt
-8c4c61945b1d92d59d64a1700d5990fa 27240 docs/models-albatros-d5.txt
+2f110e7c7650a40c55ed9a315931e4d7 27613 docs/models-albatros-d5.txt
 afb7966c91a39a7d702254c342eebefc 537 docs/models-ansaldo-sva5.license.txt
 cb2612ba9a3bb0d67b5eb1b7def120d8 11528 docs/models-ansaldo-sva5.txt
 a4b5157650998ace60276a3a43cd24a0 1676 docs/models-balloon.txt
@@ -79,7 +79,7 @@ f47160bbc7242f0a117b11894de20747 446 docs/models-caproni-ca3.license.txt
 772db0732c1a8ab61a982c8fc1f222fd 539 docs/models-caudron-g4.license.txt
 2b86fd08f79565ea9242d59e616b65d4 12794 docs/models-caudron-g4.txt
 153297ddd88d1578dbc9b84ed8801bff 876 docs/models-fokker-d7.license.txt
-5fc1c9129c76e0fcdff6bcdaa77d7624 10733 docs/models-fokker-d7.txt
+ddbee881495202c510d63186af26dc1a 10872 docs/models-fokker-d7.txt
 3e9e8cacb920e91f9a56073d880acff0 462 docs/models-fokker-dr1.license.txt
 f5a6918f5d5890d6d72b3605c0e60a08 12720 docs/models-fokker-dr1.txt
 1e2e661cd98f01023f2fb37250af9d91 466 docs/models-fokker-e3.license.txt
@@ -92,24 +92,24 @@ a70645220020d8fca8cfc30703f454d5 1882 docs/models-grass.txt
 95da85e197503326e30c3b8f42b36ce2 14919 docs/models-handley-page-o400.txt
 07606051583acca21439c1ad15c09182 446 docs/models-nieuport-11.license.txt
 5b46f1f542130ead721d52007a40b7ce 11961 docs/models-nieuport-11.txt
-4647619158b76118caa298ced0d689e7 24124 docs/models-nieuport-17.txt
+035b21c555c1229029a16cfd8b87a3be 24496 docs/models-nieuport-17.txt
 0a74673d73b22dbc7073d42b713d8c61 234 docs/models-oak.license.txt
 65b3d06b727f12a23eb0f039bb5a24bf 465 docs/models-oak.txt
 2ccf0275c0477cf439804b883450208b 256 docs/models-oak2.license.txt
 4325fb0d41a84668e7549cc02f970a17 714 docs/models-oak2.txt
-a1a151360d026985b2ec92fd317fd7a2 15931 docs/models-pfalz-d3.txt
+dde355b40b3a3a7f7798b54cc5a31e0e 16321 docs/models-pfalz-d3.txt
 1f3b42d6e7dc5e38bcffe057439d5523 99 docs/models-pine.license.txt
 cc0106890133846c7f4aa9a43bc0e575 313 docs/models-pine.txt
 1f3b42d6e7dc5e38bcffe057439d5523 99 docs/models-pine2.license.txt
 6de6f1d15fbefd8d567992f32d677479 293 docs/models-pine2.txt
 83488abbb27ce57c16105039119ca4fc 442 docs/models-raf-se5a.license.txt
 c1fe340e12774f166513687ef7ce6360 13205 docs/models-raf-se5a.txt
-5338f9dc4d1c6b6fae1b67c9434b332c 21260 docs/models-siemens-schuckert-d4.txt
+2681159ba77a4cf879783022cc315996 21615 docs/models-siemens-schuckert-d4.txt
 5abb6e6934b083f67d0fbb4f610c6f96 603 docs/models-sopwith-camel.license.txt
 bc4afb5b0b6d0488f3a92ac6178c0136 13582 docs/models-sopwith-camel.txt
-b6b29129982c855443447314966fb941 21382 docs/models-sopwith-triplane.txt
+8f3645f2930d91946b6bd5a54263fae6 21749 docs/models-sopwith-triplane.txt
 cc0554fe8c5fb313ffa4214d4eca0275 1188 docs/models-spad-s13.license.txt
-0abaad14816866d011753717e63a7a58 13089 docs/models-spad-s13.txt
+ab921479e8fec311f208123818744e94 13502 docs/models-spad-s13.txt
 1f64e41dfd374cd38d50fe741efb48f7 440 docs/models-spad-s7.license.txt
 755891496781c7f3f96c43611a9eeb34 10773 docs/models-spad-s7.txt
 c9c270c34cc95a8ac2392e7cfe1b83a1 104 docs/models-tree.license.txt
@@ -164,7 +164,7 @@ e36b8dcf5dd02b25c648a40c9ee9b1d7 36816 models/aircraft/airco-dh2/aileron-left.ob
 67768d3c6db8356e0bfaf0a81c46a132 31327 models/aircraft/airco-dh2/aileron-right-2.obj
 644ce6c619e683a3a377ebae260e11d3 37221 models/aircraft/airco-dh2/aileron-right.obj
 9c4a5bae29e8b614e500775e0c4b7c51 2489826 models/aircraft/airco-dh2/airco-dh2.obj
-02a56178ca4f162e6754396c886b8d50 3790 models/aircraft/airco-dh2/aircraft.json
+ccd226d804981f22028eadcec6e9190c 3848 models/aircraft/airco-dh2/aircraft.json
 ad5af3b963ba0804d1451ef63e0e6200 169691 models/aircraft/airco-dh2/alt.jpg
 ced6d7a1c57cc690db4565f6904ff104 79 models/aircraft/airco-dh2/alt.mat
 5eb0dd8d74212d7abdbab4e5c3797a85 6427 models/aircraft/airco-dh2/alt_spec.jpg
@@ -187,7 +187,6 @@ cbbce4662d136bd30b3f50d17fc75f99 138 models/aircraft/airco-dh2/model.cfg
 3a8854f48de8cfe4cee66c1186275b40 86 models/aircraft/airco-dh2/panel.mat
 c93b6c46abaa0adb5cfb5841ef1b314d 124216 models/aircraft/airco-dh2/panel_norm.jpg
 300a5b3ef93e4bd1dbc31d60b96d91f8 47281 models/aircraft/airco-dh2/panel_spec.jpg
-aa889d6cbcfee690744ef31bd005290f 338647 models/aircraft/airco-dh2/pilot.obj
 52714a32a6956db519d1f72e3e7a149f 5657477 models/aircraft/airco-dh2/propeller-hub.obj
 2ca4fbfe1a7a4982667246a3e14b35ce 59478 models/aircraft/airco-dh2/propeller.obj
 7d9955cc7f94f4f441c567bdf8359b83 189239 models/aircraft/airco-dh2/rpm.jpg
@@ -209,7 +208,7 @@ b337efee952ae453fddf6a258e1f10bd 213136 models/aircraft/airco-dh2/wing-right.obj
 d3b0341e9c7ca248c82cb2528c5310c9 3741 models/aircraft/albatros-b2/acsurfaces.json
 164ad667b67c50dbbb8925d3227319ca 11786 models/aircraft/albatros-b2/aileron-left.obj
 5aded336c651bc2d228757c654c2a261 11953 models/aircraft/albatros-b2/aileron-right.obj
-e866e706567e5036924b04fc03c21954 3319 models/aircraft/albatros-b2/aircraft.json
+4b73940073d83e06b750685fac150f48 3467 models/aircraft/albatros-b2/aircraft.json
 7da6e1128bd047b589b613cd09e1e671 3063437 models/aircraft/albatros-b2/albatros-b2.obj
 deecd64b59426a6bf60abbdfb484de86 363857 models/aircraft/albatros-b2/alt.jpg
 0aa174c6e748e0d98602548e6de01f52 81 models/aircraft/albatros-b2/alt.mat
@@ -221,7 +220,6 @@ be8614da2bfdaf35f6ca11d307f08808 102275 models/aircraft/albatros-b2/compass.jpg
 c2bde36b24b4e5c503ec8db0c8ad02b8 87 models/aircraft/albatros-b2/compass.mat
 8e1c52bcefe4fd9dac2f5d27ce0e79db 92115 models/aircraft/albatros-b2/compass_norm.jpg
 ef393f813a1b1c2688f4344fd9dcf068 84717 models/aircraft/albatros-b2/compass_spec.jpg
-4addb0e4b4ba8c39a4f4f1d7b1c7828a 338387 models/aircraft/albatros-b2/crew.obj
 e05255fa3fa14435cd72d558d4319703 82044 models/aircraft/albatros-b2/divers.jpg
 22542a68173196dce55e639359108ee5 84 models/aircraft/albatros-b2/divers.mat
 5eb0dd8d74212d7abdbab4e5c3797a85 6427 models/aircraft/albatros-b2/divers_spec.jpg
@@ -242,7 +240,6 @@ f8a7e84fb2c55a52282bdb43c5db52ea 1149 models/aircraft/albatros-b2/interior_glass
 d09376d91a2f2e010d69bc16515e4d68 85 models/aircraft/albatros-b2/panel.mat
 f6cb6ee592e21051306ff09db6a5baea 12824 models/aircraft/albatros-b2/panel_norm.jpg
 f1929c523960598ee9989249829d447a 8122 models/aircraft/albatros-b2/panel_spec.jpg
-e47d4294fb69cc4a019ea4e6807bfc13 338366 models/aircraft/albatros-b2/pilot.obj
 f9229bc6065514071cdcabe64b7da4a4 77842 models/aircraft/albatros-b2/propeller-hub.obj
 34463491fe71faeaa6b09354b7e72231 31922 models/aircraft/albatros-b2/propeller.obj
 d51fd47a697308610fddb45cc149c1d1 90346 models/aircraft/albatros-b2/pump.jpg
@@ -272,7 +269,7 @@ ec0e046732ca0a07cdf2dba263710242 847860 models/aircraft/albatros-b2/wing-right.o
 aa1778159bf8d3faa2caf3ffc902647e 4088 models/aircraft/albatros-d5/acsurfaces.json
 cea1e30dc0af00a47d9e8b40e4b0b809 195709 models/aircraft/albatros-d5/aileron-left.obj
 ea3809d44fe092e8a7451f955a284647 117462 models/aircraft/albatros-d5/aileron-right.obj
-3e0e67a253bdd324184a1c3ed1111d8a 3770 models/aircraft/albatros-d5/aircraft.json
+c0967b209787f078bb34d9730ccf92fe 3829 models/aircraft/albatros-d5/aircraft.json
 cc3bf619d76c3d776dd402cafd3d63c4 5082744 models/aircraft/albatros-d5/albatros-d5.obj
 a536622d164ea170aad2d3926c306138 85 models/aircraft/albatros-d5/cockpit.mat
 3ed99529fddca49181cc6678f3f67423 12245 models/aircraft/albatros-d5/elevator-2.obj
@@ -298,7 +295,6 @@ e18a04e6564cf3dfbac569555b861ebe 18715 models/aircraft/albatros-d5/instruments_s
 a536622d164ea170aad2d3926c306138 85 models/aircraft/albatros-d5/parts.mat
 e766eab2895e3412fd77d0cd39db9079 393700 models/aircraft/albatros-d5/parts_norm.jpg
 8cf218f8342fec050129599ba5f5cad5 352600 models/aircraft/albatros-d5/parts_spec.jpg
-ca957433cac594ec21aa8fda2611efe2 338424 models/aircraft/albatros-d5/pilot.obj
 a35ba40585937b5d8f88b5efdb32de18 14736 models/aircraft/albatros-d5/propeller-hub.obj
 e3875e9d43195e5a107f3d872750b2c6 691516 models/aircraft/albatros-d5/propeller.jpg
 a77fca7f68d3cd95463d1012329171d8 89 models/aircraft/albatros-d5/propeller.mat
@@ -329,7 +325,7 @@ bab8eda851e3de53e8d49d578a99c35b 1731432 models/aircraft/albatros-d5/wings_right
 4da827fb87b214904c2f3ed8c6049e69 2949 models/aircraft/ansaldo-sva5/acsurfaces.json
 9e8216cc9773a4b2ea49cc3d607b0a55 48681 models/aircraft/ansaldo-sva5/aileron-left.obj
 b4aef725e49718529ae7a5b716c31af0 48731 models/aircraft/ansaldo-sva5/aileron-right.obj
-e6d635ff0e90a2ac7d8257a77503128a 3214 models/aircraft/ansaldo-sva5/aircraft.json
+b374f1080b2fb274bbc01e1ca8c555fa 3270 models/aircraft/ansaldo-sva5/aircraft.json
 c1c650dd54df3da92114bc1eb13cc2de 246367 models/aircraft/ansaldo-sva5/alt.jpg
 fab369d887e4e11a1e7543c600746593 82 models/aircraft/ansaldo-sva5/alt.mat
 828ba35488da5b4254f0e0baa326946a 24859 models/aircraft/ansaldo-sva5/alt_spec.jpg
@@ -351,7 +347,6 @@ eb5b26baa5f1a16544efef82694ef36d 172 models/aircraft/ansaldo-sva5/model.cfg
 2913e9adb2046ce903fa4455a5288346 88 models/aircraft/ansaldo-sva5/panel.mat
 bc3a9a8fa1b27fd2d9b676e73a6b00fa 11895 models/aircraft/ansaldo-sva5/panel_norm.jpg
 93fa19a2db1869bf15175abd1af89042 9325 models/aircraft/ansaldo-sva5/panel_spec.jpg
-4bd62b5ad44931d482604ead0ecf304a 338577 models/aircraft/ansaldo-sva5/pilot.obj
 64763a6eb203e576190c3223745f2873 92091 models/aircraft/ansaldo-sva5/propeller-hub.obj
 0bdf512273e345cccfdc506bc889b76c 31940 models/aircraft/ansaldo-sva5/propeller.obj
 26d1192beeac2259ea442d8dde0eb3a4 126374 models/aircraft/ansaldo-sva5/rudder.obj
@@ -379,7 +374,7 @@ b33e7509a2a13b4f14c711c827a10df1 25874 models/aircraft/ansaldo-sva5/yoke.jpg
 0ec471ed7e707ca56e7333a4e66f8c20 4057 models/aircraft/breguet-14/acsurfaces.json
 39375fbeab783aaa5af0e97c1bb90ce4 147913 models/aircraft/breguet-14/aileron-left.obj
 80752342f1c1b7e825f1e510329c425f 148903 models/aircraft/breguet-14/aileron-right.obj
-3716a4b6779802c148de75fb8de72501 3434 models/aircraft/breguet-14/aircraft.json
+0cebe44f276b99af7972be438342faf7 3586 models/aircraft/breguet-14/aircraft.json
 12b244919a44be95929df6405c54d6ed 232524 models/aircraft/breguet-14/alt.jpg
 aef8098bb12b58913c4ff90c0fd5ad1d 80 models/aircraft/breguet-14/alt.mat
 828ba35488da5b4254f0e0baa326946a 24859 models/aircraft/breguet-14/alt_spec.jpg
@@ -390,7 +385,6 @@ c85186a0b4c5b040a8e02813946af0e5 3355 models/aircraft/breguet-14/compass_spec.jp
 9a32d679b9b09624c67c298299a2330c 272492 models/aircraft/breguet-14/controleur.jpg
 834d7b9f175377d18a3e5a5683baaa92 87 models/aircraft/breguet-14/controleur.mat
 828ba35488da5b4254f0e0baa326946a 24859 models/aircraft/breguet-14/controleur_spec.jpg
-e4a0beff0f7003640ecefb87ec0d0855 339034 models/aircraft/breguet-14/crew.obj
 cf75705a75146c3e9945fd20df1cbbc3 190996 models/aircraft/breguet-14/elevator.obj
 58782916a54cf840370f244f58f664cc 95986 models/aircraft/breguet-14/fuel.jpg
 e128adebbe0d633090fce81a9e38d65c 81 models/aircraft/breguet-14/fuel.mat
@@ -422,7 +416,6 @@ f0cad7b73d3dc80fd08eff9a222a203c 85 models/aircraft/breguet-14/oilpress.mat
 e323401b41ff27359318a1ff30c34d3d 91 models/aircraft/breguet-14/pedals-yoke.mat
 901c2cab8e214930eb4029b0db2b92f3 346327 models/aircraft/breguet-14/pedals-yoke_norm.jpg
 f906e983c57913c7173a1bf5c43934b7 181250 models/aircraft/breguet-14/pedals-yoke_spec.jpg
-44bda2b7b44bd7438017ea295604f0bd 338391 models/aircraft/breguet-14/pilot.obj
 4be56ddbb87735350df1e20504a734cd 119268 models/aircraft/breguet-14/press.jpg
 142b3de76d2262dc6c5d84b5d4d1e29f 82 models/aircraft/breguet-14/press.mat
 5eb0dd8d74212d7abdbab4e5c3797a85 6427 models/aircraft/breguet-14/press_spec.jpg
@@ -454,9 +447,8 @@ bc249246cdee90a1830634babbf8c713 62662 models/aircraft/caproni-ca3/aileron-left-
 f590b2edc8ce39681e406e20b9e6972a 61730 models/aircraft/caproni-ca3/aileron-left.obj
 407bed59a49eec4b992fddc5df58aebe 63918 models/aircraft/caproni-ca3/aileron-right-2.obj
 8f3408da4b3ad5243dde8698a4289c78 63442 models/aircraft/caproni-ca3/aileron-right.obj
-cc370728f300cbba0c9e989587e4ca3d 5776 models/aircraft/caproni-ca3/aircraft.json
+d5564d2b2635666e0e15d49cdc193d3e 5954 models/aircraft/caproni-ca3/aircraft.json
 f4326b30e4df4eb3c7f3a0a6e36dd168 5037546 models/aircraft/caproni-ca3/caproni-ca3.obj
-1dcbdc2c6ac64f6d0fc05deb5d2f1995 339973 models/aircraft/caproni-ca3/crew.obj
 a9cd2a2e0f56f84fe446a553cd87ab28 100891 models/aircraft/caproni-ca3/elevator.obj
 75c5b176d25286ae6da74ba457960277 92283 models/aircraft/caproni-ca3/engine.jpg
 fec4bf365821e3e9a5b4ed45c888a648 88 models/aircraft/caproni-ca3/engine.mat
@@ -477,7 +469,6 @@ d2d80f22bf92469068882ddee8738187 265996 models/aircraft/caproni-ca3/interior_nor
 c964d54b1f0ae3898d3637cd8b57bcdb 87 models/aircraft/caproni-ca3/panel.mat
 bc4111ab09ee204536f9620ef7018d2a 231907 models/aircraft/caproni-ca3/panel_norm.jpg
 be312c6c6e1813849d98e23e143acbff 105330 models/aircraft/caproni-ca3/panel_spec.jpg
-ffa9bc7d7cd7e30e55d3fe4af6782fbd 338092 models/aircraft/caproni-ca3/pilot.obj
 cd5e1aa261a8edef514e1162b1b65e4a 8216 models/aircraft/caproni-ca3/propeller-hub.obj
 86219f2f0b2410a31b33580d481c9937 8214 models/aircraft/caproni-ca3/propeller-left-hub.obj
 ca07a3bc03f34f8fbc05d5b45617381e 9998 models/aircraft/caproni-ca3/propeller-left.obj
@@ -507,7 +498,7 @@ cb493b248c40942b871582d8b8324df4 3262989 models/aircraft/caproni-ca3/wing-right.
 970f2f1c35a65e089250c9bb126428ee 2728 models/aircraft/caudron-g3/acsurfaces.json
 78b2529f6394136a88a1ae25523c6e63 104895 models/aircraft/caudron-g3/aileron-left.obj
 8d19d5db1b61bfcfac52c00033224bc3 105601 models/aircraft/caudron-g3/aileron-right.obj
-c309372c0b25e029a4cf705fca62b051 3886 models/aircraft/caudron-g3/aircraft.json
+08c0ce4b4324bc1d4cfcb655d80c771e 4034 models/aircraft/caudron-g3/aircraft.json
 700736e9465b6a57d0a5be74e7f1a1d7 150231 models/aircraft/caudron-g3/alt.jpg
 2e92f8ba048214053cb92b0e0fe6782f 80 models/aircraft/caudron-g3/alt.mat
 5eb0dd8d74212d7abdbab4e5c3797a85 6427 models/aircraft/caudron-g3/alt_spec.jpg
@@ -515,7 +506,6 @@ c309372c0b25e029a4cf705fca62b051 3886 models/aircraft/caudron-g3/aircraft.json
 879c71d41055a0711e8dff4e80ff5d2a 80 models/aircraft/caudron-g3/asi.mat
 5eb0dd8d74212d7abdbab4e5c3797a85 6427 models/aircraft/caudron-g3/asi_spec.jpg
 09579d67df248e66e67f49163285e70b 936863 models/aircraft/caudron-g3/caudron-g3.obj
-1d68ac6268db14b1b859a3f1fa3938f6 338370 models/aircraft/caudron-g3/crew.obj
 5f3447afb75b556be1f5c06323642678 319325 models/aircraft/caudron-g3/elevator.obj
 bbf95ca8c4011376b50c3b9d1bb82aff 78105 models/aircraft/caudron-g3/engine.jpg
 140294491f0cd1e89978e85eb6bb3cf1 86 models/aircraft/caudron-g3/engine.mat
@@ -532,7 +522,6 @@ e4dd0a450bb9aa55748728829971baf9 90 models/aircraft/caudron-g3/interior.mat
 bb67b743ad707b9c49eff11923f2cbbe 87 models/aircraft/caudron-g3/panel.mat
 9c5beb0b216ba30ed69abcaad7e249ee 163400 models/aircraft/caudron-g3/panel_norm.jpg
 13310d37aceeb2bbe8745d067c858563 60057 models/aircraft/caudron-g3/panel_spec.jpg
-e17908f4179c0cfde063df5e4bf4137c 338349 models/aircraft/caudron-g3/pilot.obj
 100de29854b9055dacaf905d0b915694 15653151 models/aircraft/caudron-g3/propeller-hub.obj
 ed6210aecb29131e5e1111bb4680df85 87266 models/aircraft/caudron-g3/propeller.obj
 4489824740f1fa5442e4627ab0a8fe1a 46002 models/aircraft/caudron-g3/rudder-2.obj
@@ -559,9 +548,8 @@ c7c804bcf5e02a56133070203733e580 1106862 models/aircraft/caudron-g3/wing-left.ob
 8a4eda9638dadbac47ee022b9d1bc841 1924 models/aircraft/caudron-g4/acsurfaces.json
 e85e5b52cc48ad6acd4466c8f6bb027a 85968 models/aircraft/caudron-g4/aileron-left.obj
 92041006fd7ea7eb91b1e6e2f7996ce0 86437 models/aircraft/caudron-g4/aileron-right.obj
-91f2369897f451a4aa0dbd6e271da440 4594 models/aircraft/caudron-g4/aircraft.json
+72db30a8d56a29939453778989361f87 4742 models/aircraft/caudron-g4/aircraft.json
 f2b6ce810961bb4d1f01487ee52794a8 505479 models/aircraft/caudron-g4/caudron-g4.obj
-d4b7422ff6d8fb119d42409b73c1e0b2 338370 models/aircraft/caudron-g4/crew.obj
 4bc178f7538afd7ad7c12bd4b696b345 328709 models/aircraft/caudron-g4/elevator.obj
 5b67e0ee91aea22bae6ae860783843c1 95453 models/aircraft/caudron-g4/engine.jpg
 1c06e285c7e543af3cb9297997a53990 83 models/aircraft/caudron-g4/engine.mat
@@ -572,7 +560,6 @@ ae68fba8312f44aec6d118d9621d4be8 18594 models/aircraft/caudron-g4/interior.jpg
 df58b91b8ef7c724f5935923f4039fe2 21394 models/aircraft/caudron-g4/interior_norm.jpg
 c46fc1b33bd3bbde335876abd4813fbb 12560 models/aircraft/caudron-g4/interior_spec.jpg
 0cd770d96569bdd7abe7ecb67c3a151b 76 models/aircraft/caudron-g4/model.cfg
-c89ea45a5ba73661f15159069a81a4de 338349 models/aircraft/caudron-g4/pilot.obj
 1fe1307417a23bd5c6f47db179664be6 15654789 models/aircraft/caudron-g4/propeller-left-hub.obj
 5e6e76b1a95c9f55f1b82e5aa4bb4221 87077 models/aircraft/caudron-g4/propeller-left.obj
 742bd69cc9590bae17564249c47612ea 15654778 models/aircraft/caudron-g4/propeller-right-hub.obj
@@ -600,7 +587,7 @@ e92696812f100356b4d470a1a8e61a1d 1415089 models/aircraft/caudron-g4/wing-right.o
 e15d88b5e3e2e76bdef784a03ab85da3 597 models/aircraft/fokker-d7/acmaterials.json
 9016c2a155dff1ab0c8e4b3efa8d9c64 121714 models/aircraft/fokker-d7/aileron-left.obj
 2ccd76c7e22a47012008caa0bdbbaa91 122406 models/aircraft/fokker-d7/aileron-right.obj
-cad35a0384588a58f91a23fabb6cb32e 3373 models/aircraft/fokker-d7/aircraft.json
+0bd454fb66f35d54dcb35ede5e2020ec 3420 models/aircraft/fokker-d7/aircraft.json
 1697c04f82b4b1e2e6e969e41fccfa88 610524 models/aircraft/fokker-d7/cockpit.jpg
 f058f59bc69a2136db8fec903ba792d5 83 models/aircraft/fokker-d7/cockpit.mat
 34519215d1069893be7e24edc2c24047 1609125 models/aircraft/fokker-d7/cockpit_norm.jpg
@@ -648,7 +635,6 @@ bd1eb10c39733ac88888b179b62759cc 80 models/aircraft/fokker-d7/hull.mat
 de216c5b154996519ca047ce9abf9b82 666699 models/aircraft/fokker-d7/hull_spec.jpg
 876c9449baaf8b2d873a44f6a5005087 217 models/aircraft/fokker-d7/jasta12.skin
 b2441b7816f91c6a819fef963976e8ce 36 models/aircraft/fokker-d7/model.cfg
-14c900a4e962e9174480073f4fcb79a7 338349 models/aircraft/fokker-d7/pilot.obj
 c54028f9f8f27461c397f83baab6c4a6 62205 models/aircraft/fokker-d7/propeller-hub.obj
 ff4d59f45ec7b6a868af5c7cb79008a5 65181 models/aircraft/fokker-d7/propeller.obj
 1814e5fb4140e6d66a7a8f17501181e6 61694 models/aircraft/fokker-d7/rudder.obj
@@ -671,11 +657,11 @@ f4b022d165e11f6d2ff8d07c7278e17f 170 models/aircraft/fokker-d7/wings-udet.mat
 f60883e8d322d0d9133193f584e6b31d 81 models/aircraft/fokker-d7/wings.mat
 98a6246041de8a3acbe21c4acd43dd21 781698 models/aircraft/fokker-d7/wings_norm.jpg
 fa4502cc71dd72338acbdfa36da6ee6d 524107 models/aircraft/fokker-d7/wings_spec.jpg
-28db2ac9afc548d064557b614a4fdc1b 2940 models/aircraft/fokker-d7f/aircraft.json
+d0616e5d421ee4fad00b00842968d676 2987 models/aircraft/fokker-d7f/aircraft.json
 6b6e91f33115f3992f535e4838f21753 5180 models/aircraft/fokker-dr1/acsurfaces.json
 19345679dc39a69686762b7a84b197fd 10637 models/aircraft/fokker-dr1/aileron-left.obj
 e735779d12eca70044a53afc9e58120c 10600 models/aircraft/fokker-dr1/aileron-right.obj
-d3da4efb4cbc781c49b612023fd34b76 2982 models/aircraft/fokker-dr1/aircraft.json
+8f8de4c4072d63fe70da79ea3c4ecd3f 3042 models/aircraft/fokker-dr1/aircraft.json
 c998605da9dbba8c195ff9ccb38b0196 121 models/aircraft/fokker-dr1/benzin.mat
 dda56e88c5f5be04bbded0a97c245528 873419 models/aircraft/fokker-dr1/benzin.png
 5eb0dd8d74212d7abdbab4e5c3797a85 6427 models/aircraft/fokker-dr1/benzin_spec.jpg
@@ -769,7 +755,6 @@ e4edaadb204f3d6dd785f5c1fc05a39f 354 models/aircraft/fokker-dr1/model.cfg
 5a6f3f063e8cdcbe8e66b7980fd11ffe 319 models/aircraft/fokker-dr1/palette.jpg
 6398bdcc2e1b556414e508a90ac89235 84 models/aircraft/fokker-dr1/palette.mat
 ac66db6cedd3183064944492e6370e10 293 models/aircraft/fokker-dr1/palette_spec.jpg
-4d69249aef9aa11fd3084ec726a52c55 338749 models/aircraft/fokker-dr1/pilot.obj
 28a9efef69b2d21c7b24da33bdae2c2c 356958 models/aircraft/fokker-dr1/propeller-hub.obj
 cc97b630b1cd01d47a5f20bbb1db860a 13652 models/aircraft/fokker-dr1/propeller.obj
 cd9648ceae234fbd60d17fea56e97e36 124 models/aircraft/fokker-dr1/richthofen.skin
@@ -799,7 +784,7 @@ cc9f901b9661d786a285d2978d378b26 13436 models/aircraft/fokker-e3/aileron-left.ob
 91cd4ab6c35f82f5054db6afe1ae6cdd 22227 models/aircraft/fokker-e3/aileron-right-2.obj
 e437cc362bbb11c1f96fec7d585ef11f 25886 models/aircraft/fokker-e3/aileron-right-3.obj
 007cdcc10a4d5e578d154c90414d2856 14237 models/aircraft/fokker-e3/aileron-right.obj
-04a09611b2331e563e638fadc8661b52 4378 models/aircraft/fokker-e3/aircraft.json
+b06ffb1bb07848c951d48e7e8eada212 4431 models/aircraft/fokker-e3/aircraft.json
 deecd64b59426a6bf60abbdfb484de86 363857 models/aircraft/fokker-e3/alt.jpg
 5e72cdbdbd60dd7bd83a358640a8bc93 79 models/aircraft/fokker-e3/alt.mat
 828ba35488da5b4254f0e0baa326946a 24859 models/aircraft/fokker-e3/alt_spec.jpg
@@ -829,7 +814,6 @@ ffdeaefa7dc02eb90d0225a3c314fc6d 53399 models/aircraft/fokker-e3/oberursel-ui_sp
 5abc52906bb050d8e681641fc6767bbf 86 models/aircraft/fokker-e3/panel.mat
 af6c3b8a94cd7f74bc09a9bcb803dd3b 420278 models/aircraft/fokker-e3/panel_norm.jpg
 64dd85bc5f890bd3ee9e2cc2295aee72 152354 models/aircraft/fokker-e3/panel_spec.jpg
-e86fe75b46f7f91a03d0df60b7250ec6 338433 models/aircraft/fokker-e3/pilot.obj
 b627cde4550bc323d4563e8e996cd715 5684979 models/aircraft/fokker-e3/propeller-hub.obj
 d0d3cc8d06e75d467eb953318aa02b3f 30241 models/aircraft/fokker-e3/propeller.obj
 d74208268d962b9ce01c3b0a280fe0cd 38664 models/aircraft/fokker-e3/rudder.obj
@@ -855,7 +839,7 @@ ba1c480c72931e6e78f3906246372716 70201 models/aircraft/fokker-e3/wheels.obj
 e8c0dcc64aedccf9e28d6eae65d480f1 14326 models/aircraft/gotha-g5/aileron-left.obj
 898c84e268d6d598f504600324b6a1af 6303 models/aircraft/gotha-g5/aileron-right-2.obj
 7595f208a254042a11657ef51b7d79ae 14516 models/aircraft/gotha-g5/aileron-right.obj
-7e6155b0e975a954372738fa7954b4d7 4626 models/aircraft/gotha-g5/aircraft.json
+4841adbdea2d7d51ef30832327d4af31 4836 models/aircraft/gotha-g5/aircraft.json
 1b64fa4b11818e0b447052c3089dbeac 419341 models/aircraft/gotha-g5/airtemp.jpg
 e3a64ef89da2cd6c8e83c0bbbe2e02ce 82 models/aircraft/gotha-g5/airtemp.mat
 828ba35488da5b4254f0e0baa326946a 24859 models/aircraft/gotha-g5/airtemp_spec.jpg
@@ -868,7 +852,6 @@ c4ddafe95893d42013718f74a8054b67 78 models/aircraft/gotha-g5/asi.mat
 d0bd12346290e350ae7893f3b8996b3a 113112 models/aircraft/gotha-g5/compass.jpg
 3e13c69298df06c0cffb5b8cdf8c2663 82 models/aircraft/gotha-g5/compass.mat
 5eb0dd8d74212d7abdbab4e5c3797a85 6427 models/aircraft/gotha-g5/compass_spec.jpg
-bd8b62421c9f677883054edf291ea241 526866 models/aircraft/gotha-g5/crew.obj
 0a47d35ee7349f2ca5d859ad999c7986 34502 models/aircraft/gotha-g5/elevator.obj
 75c5b176d25286ae6da74ba457960277 92283 models/aircraft/gotha-g5/engine.jpg
 347c12da09872b95838a5fe4123cf1b0 83 models/aircraft/gotha-g5/engine.mat
@@ -898,7 +881,6 @@ e32eabf4d94cc7c3a8328837b09a73e3 243 models/aircraft/gotha-g5/model.cfg
 563cc29e99da4795c48781c1a48518df 82 models/aircraft/gotha-g5/panel.mat
 548b17e1614ab49b216f308548b13f05 78599 models/aircraft/gotha-g5/panel_norm.jpg
 b0135ed03c7ea356ffd3e1ee39aba59e 38457 models/aircraft/gotha-g5/panel_spec.jpg
-0c1470ff47a0b254af633ffba807f792 337796 models/aircraft/gotha-g5/pilot.obj
 c5e92507fa96d6626e261e6af775b17a 8951 models/aircraft/gotha-g5/propeller-left-hub.obj
 e86d190e79202bd6b08667bd77ff6db6 10056 models/aircraft/gotha-g5/propeller-left.obj
 3f54db6208c390a7fba2513849909223 8954 models/aircraft/gotha-g5/propeller-right-hub.obj
@@ -931,7 +913,7 @@ c33ccd0de4a0d2f14ef9e789551d6033 181428 models/aircraft/gotha-g5/tail.obj
 123ede89126cf15ecccdfd844470502a 3118 models/aircraft/handley-page-o400/acsurfaces.json
 2ced03e7731c04ceadf3936c48005470 55862 models/aircraft/handley-page-o400/aileron-left.obj
 cf5d0e706138cb69f3de9c0397714681 56879 models/aircraft/handley-page-o400/aileron-right.obj
-a774b52ee0aac8235139560ec5f5e801 4696 models/aircraft/handley-page-o400/aircraft.json
+b65a849d1d8d18a3270dd4a8f92b407e 4920 models/aircraft/handley-page-o400/aircraft.json
 731867af0fc97380b77ce4dc2f669ac0 375543 models/aircraft/handley-page-o400/alt.jpg
 9e1a9fbe70e8d4e4aba0997787e84d75 89 models/aircraft/handley-page-o400/alt.mat
 79b70125a491bb2d95174bc506886338 400065 models/aircraft/handley-page-o400/alt_norm.jpg
@@ -939,7 +921,6 @@ a774b52ee0aac8235139560ec5f5e801 4696 models/aircraft/handley-page-o400/aircraft
 3f7ccdee6ad5f057ac25ff970f2b6bbc 470137 models/aircraft/handley-page-o400/asi.jpg
 ca202d0fb821422a8c86ded39978a4b8 87 models/aircraft/handley-page-o400/asi.mat
 828ba35488da5b4254f0e0baa326946a 24859 models/aircraft/handley-page-o400/asi_spec.jpg
-4f2908a56118f2447ab2cbc0ecec9e01 529000 models/aircraft/handley-page-o400/crew.obj
 6adb7d13cfd5498a54da0d6efcded02f 36842 models/aircraft/handley-page-o400/elevator-2.obj
 1ceeb662c116720a71115b966d79a732 36421 models/aircraft/handley-page-o400/elevator.obj
 a03618077b9c806162df72e131a2b75a 117 models/aircraft/handley-page-o400/glass_ffffff.mat
@@ -960,7 +941,6 @@ cbd03beda17fb8076a8ada7ab8faea4d 27119 models/aircraft/handley-page-o400/panel_n
 88ee31dced21421a45d6bbe451d36181 92 models/aircraft/handley-page-o400/pedals.mat
 a62e6afffa6267a6629a18a84845fe1e 29799 models/aircraft/handley-page-o400/pedals_norm.jpg
 1414e7bc3f4a92954d10393259f32251 28939 models/aircraft/handley-page-o400/pedals_spec.jpg
-e028362bd4baf3e230ad8e085be4de36 340912 models/aircraft/handley-page-o400/pilot.obj
 ef0e193a88ba0a1cdacd86e57f025444 8095 models/aircraft/handley-page-o400/propeller-left-hub.obj
 67b7758ddc44eb9cba99faf05869b3b8 19100 models/aircraft/handley-page-o400/propeller-left.obj
 04a74b3772c1fb8d4a471279817d235f 8097 models/aircraft/handley-page-o400/propeller-right-hub.obj
@@ -989,7 +969,7 @@ d7ff524c503b2777b66ffea66210ca88 84100 models/aircraft/handley-page-o400/yoke_sp
 407cca10b28ff84251a6c71a435ee0b0 3077 models/aircraft/nieuport-11/acsurfaces.json
 da405c81cb07fd0c220930e7d67a14fb 23882 models/aircraft/nieuport-11/aileron-left.obj
 cce823404442e82ea8820e04dcc8d166 24108 models/aircraft/nieuport-11/aileron-right.obj
-21dafc05d413b4a433106e2a9b12d27e 3061 models/aircraft/nieuport-11/aircraft.json
+c9887a447f2a8923dd96efeaa8aa1826 3119 models/aircraft/nieuport-11/aircraft.json
 deecd64b59426a6bf60abbdfb484de86 363857 models/aircraft/nieuport-11/alt.jpg
 1fbee9a5de96addbadd8de22cf0b0a03 81 models/aircraft/nieuport-11/alt.mat
 828ba35488da5b4254f0e0baa326946a 24859 models/aircraft/nieuport-11/alt_spec.jpg
@@ -1015,7 +995,6 @@ a3f17190a197c7f18b17bf3e447a4de0 650456 models/aircraft/nieuport-11/nieuport-11.
 58b9b53fd2392840dcf2392084136419 88 models/aircraft/nieuport-11/panel.mat
 59f5332bac4176b079afb8772dc54dad 27040 models/aircraft/nieuport-11/panel_norm.jpg
 9a7c11e6d0e8f8eab0de5c2b0a549530 13932 models/aircraft/nieuport-11/panel_spec.jpg
-10bb39f4d00237df197eb7e9fee0547b 338612 models/aircraft/nieuport-11/pilot.obj
 50a4488114aeb00607fd82291bf9257f 5702288 models/aircraft/nieuport-11/propeller-hub.obj
 90caf7cc349ab2875c818d68f179cf66 33078 models/aircraft/nieuport-11/propeller.obj
 7031f2a855fae57c3668926f87bbff11 330 models/aircraft/nieuport-11/redair.skin
@@ -1050,7 +1029,7 @@ a15118df750b14ddc55042b02ce04fac 148611 models/aircraft/nieuport-11/wing-left.ob
 3359c799e42aa38865b672c81ceed392 3456 models/aircraft/nieuport-17/acsurfaces.json
 0e17715a824c65242fc8f7dca4a672b8 6502 models/aircraft/nieuport-17/aileron-left.obj
 dab8cbb51bf343ae229cb4afd033239b 6650 models/aircraft/nieuport-17/aileron-right.obj
-61c4bac3186d46e1903db81732ac91be 3795 models/aircraft/nieuport-17/aircraft.json
+b8da0b0064cc7e147958d287cae6fbbc 3854 models/aircraft/nieuport-17/aircraft.json
 f03823e0cb2afa71092bf464c6141641 939266 models/aircraft/nieuport-17/ali-nungesser.jpg
 f0213a99c8c1487b66d306496c2b7d19 190 models/aircraft/nieuport-17/ali-nungesser.mat
 46f75308fc0a5b0a4316bfb9dfb2070e 157194 models/aircraft/nieuport-17/ali-nungesser_spec.jpg
@@ -1085,7 +1064,6 @@ a33ae7d7bbc227869c8add88d541f477 51724 models/aircraft/nieuport-17/elevator.obj
 0298fffe9f60c2dd06a52c33111b084d 2596240 models/aircraft/nieuport-17/panel.png
 8800135d206a781bb0fe92b4b6100326 49440 models/aircraft/nieuport-17/panel_norm.jpg
 2c63c2578cd2a27d6d907c7772bb31b5 237044 models/aircraft/nieuport-17/panel_spec.jpg
-f25481becf5497d32b9f1a78fb996798 338539 models/aircraft/nieuport-17/pilot.obj
 12384edb257cab953212c72c244befe9 7290417 models/aircraft/nieuport-17/propeller-hub.obj
 7579b71cd3b6777bffeaeaf9f59e4912 114860 models/aircraft/nieuport-17/propeller.jpg
 e42cb24b8bbc896a51b80e60f5904eac 92 models/aircraft/nieuport-17/propeller.mat
@@ -1108,7 +1086,7 @@ bedfb4a7a56eca35c50b838c5345a742 236665 models/aircraft/nieuport-17/wing-left.ob
 ceb70a3044e1ea94213929793af44ee6 1524 models/aircraft/pfalz-d3/acsurfaces.json
 54fc49549bb1e7e0dfa1e47d41b594e3 14868 models/aircraft/pfalz-d3/aileron-left.obj
 924b5bd58791fe55a29be34941466278 15537 models/aircraft/pfalz-d3/aileron-right.obj
-171e233069abbb17c435d9014f5347f9 3769 models/aircraft/pfalz-d3/aircraft.json
+aeafe9d3598ee35931774f6ed1b66b74 3828 models/aircraft/pfalz-d3/aircraft.json
 d90aa4284ef147b36383a9dd3e436752 10917 models/aircraft/pfalz-d3/elevator-2.obj
 651cc1beaf26b20eb08e70670d7ffc9c 137821 models/aircraft/pfalz-d3/elevator-3.obj
 b3a3c459072b574260c85c0a4bff7fae 17667 models/aircraft/pfalz-d3/elevator.obj
@@ -1122,7 +1100,6 @@ bfc799d2c439b89ed56c4dcb2f6d87d6 443938 models/aircraft/pfalz-d3/panel_spec.jpg
 c35b9d580794f5b3b627b9b6f4de6367 85 models/aircraft/pfalz-d3/pfalz.mat
 7399c56deb5d28bfea5c3461df00f18e 1567306 models/aircraft/pfalz-d3/pfalz_norm.jpg
 936cf777f6faea01a3ebca35d77b1d85 380217 models/aircraft/pfalz-d3/pfalz_spec.jpg
-b7ac41b1aaff31bd466b8c5cff72add1 338684 models/aircraft/pfalz-d3/pilot.obj
 09fb5e53fc90884bc69090c62840765b 28620 models/aircraft/pfalz-d3/propeller-hub.obj
 a541dd2ab9bebd5dc70006e74c6117e5 127 models/aircraft/pfalz-d3/propeller.mat
 90a1cedf74ad89abd341dcbfa3c78536 88313 models/aircraft/pfalz-d3/propeller.obj
@@ -1137,9 +1114,6 @@ c644e0787b8b209059f9ae8ff201132b 245577 models/aircraft/pfalz-d3/tail.obj
 2065f6447fce34347f50d98e5375fe07 199696 models/aircraft/pfalz-d3/wheels.obj
 c7068b8c84148b72d61285d87121d790 794962 models/aircraft/pfalz-d3/wing-left.obj
 9f4ffc6282ffbf97591a9d94b7fcaaf5 929796 models/aircraft/pfalz-d3/wing-right.obj
-bac4869bb405245e03fe0a44d0a4271e 136 models/aircraft/pilot/acmaterials.json
-31c5c8dc85b67f0611b819c31e1c64c7 59326 models/aircraft/pilot/ww1_pilot_old.jpg
-4b94cedad57985ea373165b9f8a4b8e5 87 models/aircraft/pilot/ww1_pilot_old.mat
 9d15daac4c3a4c093dc4613c57b067bb 3596 models/aircraft/raf-se5a/acsurfaces.json
 1b3e3a31ad8264aa0ca054f46d029021 100361 models/aircraft/raf-se5a/ai.jpg
 06499e9ea69957b91d84d870073dd466 77 models/aircraft/raf-se5a/ai.mat
@@ -1148,7 +1122,7 @@ e40ee03cada0e2d188b18e96ac9426f4 29814 models/aircraft/raf-se5a/aileron-left-2.o
 d6c1a84c69dad6fd4864493f744efb51 29618 models/aircraft/raf-se5a/aileron-left.obj
 1f5d4049eba0b8720c6dcaa2eab85dfc 30164 models/aircraft/raf-se5a/aileron-right-2.obj
 1c387512ec3437e06a3282c34f23b7a6 29902 models/aircraft/raf-se5a/aileron-right.obj
-35415351467acc5f27df77303bb597f2 3685 models/aircraft/raf-se5a/aircraft.json
+f597bd3290dba69e8896ca361e82a999 3743 models/aircraft/raf-se5a/aircraft.json
 ca67cc47a7a9bbded20ce4725c23636c 335038 models/aircraft/raf-se5a/alt.jpg
 180fef7329acf8649033fd16122abbfe 78 models/aircraft/raf-se5a/alt.mat
 828ba35488da5b4254f0e0baa326946a 24859 models/aircraft/raf-se5a/alt_spec.jpg
@@ -1193,7 +1167,6 @@ e4d45496c96b8407436785f41fd23c5e 166 models/aircraft/raf-se5a/palette_spec.jpg
 1d26d3c5c58f3395606146d21813ecb7 85 models/aircraft/raf-se5a/panel.mat
 637c7ad97b367a8e2249c704b000f94b 62953 models/aircraft/raf-se5a/panel_norm.jpg
 8e375ed727b0c2f55e7dd77e181b454d 37983 models/aircraft/raf-se5a/panel_spec.jpg
-0f8c88e9250c60d23b7ed7b379e004b5 338983 models/aircraft/raf-se5a/pilot.obj
 239cf4aa72b02eb4c11435112eec4030 65474 models/aircraft/raf-se5a/propeller-hub.obj
 3ac945e839882a80d5d2dada246e691a 32864 models/aircraft/raf-se5a/propeller.obj
 c6c8364dc075ef2d969f74fd6d43adcb 3263546 models/aircraft/raf-se5a/raf-se5a.obj
@@ -1232,7 +1205,7 @@ fa7761404b86850338841387c62aff07 228720 models/aircraft/raf-se5a/wood1.jpg
 13fa66d6258396d0541a5e61e26e3fe6 140220 models/aircraft/siemens-schuckert-d4/aileron-right-wing2-2.obj
 5130bba742cb2f9909988c41c9d0cdc2 140218 models/aircraft/siemens-schuckert-d4/aileron-right-wing2.obj
 f343a740c0c8387975d1c81634c5cbf5 144768 models/aircraft/siemens-schuckert-d4/aileron-right.obj
-fc8202519ce459f39dbc9691fe9c3f68 4843 models/aircraft/siemens-schuckert-d4/aircraft.json
+bcfe5a8c716702deaf230ef08eb8c4e4 4900 models/aircraft/siemens-schuckert-d4/aircraft.json
 422bcbfdce56161d9fc657191d5f73b2 171621 models/aircraft/siemens-schuckert-d4/elevator.obj
 44c39b18b9ffd55ac400f762ebedd65f 133 models/aircraft/siemens-schuckert-d4/engine.mat
 080c1c7de9b4316018e9adcdd94e5cae 1713529 models/aircraft/siemens-schuckert-d4/engine.png
@@ -1244,7 +1217,6 @@ ef973ce0f7f7e83dc270773aac9705c0 229534 models/aircraft/siemens-schuckert-d4/fus
 71ee5a9de8873317507520aadd407405 111830 models/aircraft/siemens-schuckert-d4/fuselage_spec.jpg
 f0aac3f522b5d00902bb313096765bfe 135 models/aircraft/siemens-schuckert-d4/interior.mat
 07bfa52f6f9c1ea09ffe97ca561261f0 80 models/aircraft/siemens-schuckert-d4/model.cfg
-a56c44a346665219f3304cb68909ca1b 338384 models/aircraft/siemens-schuckert-d4/pilot.obj
 0981b0c877f98e9b9f28dea8f233de7e 369356 models/aircraft/siemens-schuckert-d4/propeller-hub.obj
 44c39b18b9ffd55ac400f762ebedd65f 133 models/aircraft/siemens-schuckert-d4/propeller.mat
 d10052bb195c7796b99137151e3d1d88 428859 models/aircraft/siemens-schuckert-d4/propeller.obj
@@ -1268,7 +1240,7 @@ a5e8d37254aec65618f1dcad35d02da8 96 models/aircraft/siemens-schuckert-d4/spandau
 5b9c73e5d3305f6de92d99b2be461e1d 18698 models/aircraft/sopwith-camel/aileron-left.obj
 c182426f0e214c46aeca05bf4ddcc17c 16094 models/aircraft/sopwith-camel/aileron-right-2.obj
 1fa395646a4eb4b2d54e017811f4e4c6 18746 models/aircraft/sopwith-camel/aileron-right.obj
-0518ea6e95e8e26065468ae112c8a024 4094 models/aircraft/sopwith-camel/aircraft.json
+2b863668cf29ccfa6d1ef3ee3bf38ddf 4154 models/aircraft/sopwith-camel/aircraft.json
 9a4a6561098ec5292249016f72d64bf8 355265 models/aircraft/sopwith-camel/asi.jpg
 ec9023780f10fbce6a8f272ea8947563 83 models/aircraft/sopwith-camel/asi.mat
 442dbb1932a1a0cd759cd341d5d1711d 327912 models/aircraft/sopwith-camel/asi_adada9.jpg
@@ -1404,7 +1376,6 @@ a7c8c44653ded1befa2750e64c5b1c2b 437 models/aircraft/sopwith-camel/palette.jpg
 9bd5ee75fc5d09f2f859829ad1647e52 202633 models/aircraft/sopwith-camel/panel-shot.jpg
 18ba6706b7dbfe2c8992ad6a4345c501 90 models/aircraft/sopwith-camel/panel-shot.mat
 1a14ff01bcd186b089d1dc0e83488d55 12571 models/aircraft/sopwith-camel/panel-shot_spec.jpg
-f4a9812b887214a3ba5eee4d112e5c8c 338633 models/aircraft/sopwith-camel/pilot.obj
 78fe537da9787bbbcb97ce84dfa19634 2048353 models/aircraft/sopwith-camel/propeller-hub.obj
 6885bd754c1fddc6406055c7ba1a7c76 12345 models/aircraft/sopwith-camel/propeller.obj
 26f2ae36fc945bcc5c551b305be0adad 19954 models/aircraft/sopwith-camel/quadrant.jpg
@@ -1468,7 +1439,7 @@ b9de78af9688ca32d6633b902ed28d42 2249928 models/aircraft/sopwith-triplane/ailero
 91940bb84c509bd7b06decb0be9e43da 2339680 models/aircraft/sopwith-triplane/aileron-right-lower.obj
 d74bb28896d23447f9f092e6c416935e 2642372 models/aircraft/sopwith-triplane/aileron-right-middle.obj
 ef99a5db6fc601f69c0ba61fa48d9562 2824479 models/aircraft/sopwith-triplane/aileron-right-upper.obj
-aacb62409172f7a58d878994ff436c8e 4329 models/aircraft/sopwith-triplane/aircraft.json
+72f4101e716b7c6421a48b842abe5bbf 4389 models/aircraft/sopwith-triplane/aircraft.json
 dbabf1438b2a9348991d83833155b550 162 models/aircraft/sopwith-triplane/black-death.skin
 467d67e17036b719526e97f367e3c18b 176 models/aircraft/sopwith-triplane/black-prince.skin
 c53f4ff2157d03992fa76c38857dd79e 186 models/aircraft/sopwith-triplane/black-roger.skin
@@ -1510,7 +1481,6 @@ b98d60c91543c35373996f20277af812 315732 models/aircraft/sopwith-triplane/fuselag
 e66d1b36eed223bda80407c8d0edddc1 237436 models/aircraft/sopwith-triplane/gun_norm.jpg
 11fa259fa3aee0e1717c9b36f42cb6cc 188750 models/aircraft/sopwith-triplane/gun_spec.jpg
 dfc375469ed17474cf3c316cc2559a76 180 models/aircraft/sopwith-triplane/model.cfg
-5898787b10c86c7f6fafbde9b6eee503 339357 models/aircraft/sopwith-triplane/pilot.obj
 c5dd009dbb91cae25112e907fb2e3223 1927610 models/aircraft/sopwith-triplane/propeller-hub.obj
 e071c1fde4376733ff1c5d0df2170554 132 models/aircraft/sopwith-triplane/propeller.mat
 5b114262caab5c2198734eb6b4a66a66 153117 models/aircraft/sopwith-triplane/propeller.obj
@@ -1546,7 +1516,7 @@ fa2f8590056b0ba97e49a1d3aacf8655 24860 models/aircraft/sopwith-triplane/wires_sp
 7d729fc91d96c15ec9f53959286b2bc2 3683 models/aircraft/spad-s13/acsurfaces.json
 dc3de0832d2484a95c20339ee92360e3 33946 models/aircraft/spad-s13/aileron-left.obj
 ee41d9af12b03bf100ccbe59252ab692 34611 models/aircraft/spad-s13/aileron-right.obj
-0fb79425f7c2e2ac3146740b3b0a98b6 3639 models/aircraft/spad-s13/aircraft.json
+14c309f9b9f607b12ee1c2f85ba1205e 3698 models/aircraft/spad-s13/aircraft.json
 aed59e1570ef6cce351a62f47f196559 571242 models/aircraft/spad-s13/ali-fonck.jpg
 562285080ffe6412a3a58457552bb5e7 170 models/aircraft/spad-s13/ali-fonck.mat
 0f586344d9701476c5feb91c8630680d 214451 models/aircraft/spad-s13/ali-fonck_spec.jpg
@@ -1595,7 +1565,6 @@ b3d794d438f9f3824f0544badd6b6ed6 228 models/aircraft/spad-s13/luke.skin
 4f61ee3ebc518b9017201e897e16aa4d 1801849 models/aircraft/spad-s13/panel.png
 8800135d206a781bb0fe92b4b6100326 49440 models/aircraft/spad-s13/panel_norm.jpg
 b5347c7ec210420aa306d5b321165f84 174589 models/aircraft/spad-s13/panel_spec.jpg
-02e9df7b6c1639ab7771e71ed70dfd5c 338523 models/aircraft/spad-s13/pilot.obj
 09b3690d8d7de3c5b70df207cc7aa405 84557 models/aircraft/spad-s13/propeller-hub.obj
 2b0ee4918179ef903086b634971b3ede 70957 models/aircraft/spad-s13/propeller.jpg
 22ceef2b097aed35d1124401e2c4431e 88 models/aircraft/spad-s13/propeller.mat
@@ -1618,7 +1587,7 @@ e216564ba75c665865353267205b3b47 389244 models/aircraft/spad-s13/wheels.obj
 bfbacb1b303f162682495e997008e248 3108 models/aircraft/spad-s7/acsurfaces.json
 725b2650b1b0424181ce480058f6e4f6 45698 models/aircraft/spad-s7/aileron-left.obj
 1611aebadacf4df660ed43a0dbce4546 45450 models/aircraft/spad-s7/aileron-right.obj
-dbaf07e24de351f7976a5dd87df1df2c 3044 models/aircraft/spad-s7/aircraft.json
+95021c326eca4d984b38e2b1f7471fab 3097 models/aircraft/spad-s7/aircraft.json
 deecd64b59426a6bf60abbdfb484de86 363857 models/aircraft/spad-s7/alt.jpg
 efb3623acc686eabb568f0825035fa41 77 models/aircraft/spad-s7/alt.mat
 828ba35488da5b4254f0e0baa326946a 24859 models/aircraft/spad-s7/alt_spec.jpg
@@ -1644,7 +1613,6 @@ a034054aa6a7da66929d8ef40087e164 192 models/aircraft/spad-s7/model.cfg
 b8f2043b7c9fe592a83614365e4f871e 83 models/aircraft/spad-s7/panel.mat
 4e0eaa2e2f1c99becf4c9f7ce4c599f1 13339 models/aircraft/spad-s7/panel_norm.jpg
 a2ac46146022cbcadcd2ccdde3b175f7 9171 models/aircraft/spad-s7/panel_spec.jpg
-2b5b69aa7604e1a45814f7ac2763ff6a 338517 models/aircraft/spad-s7/pilot.obj
 822ec115354210656e9723d1fc46e035 75482 models/aircraft/spad-s7/propeller-hub.obj
 4b9e8f7936c624fc8692dfc5d305e397 31991 models/aircraft/spad-s7/propeller.obj
 d51fd47a697308610fddb45cc149c1d1 90346 models/aircraft/spad-s7/pump.jpg
@@ -2093,6 +2061,14 @@ bcde58d72bf8727a4ccb7f9f17205a44 256 pics/rewind.svg
 bd878390a12281c207eab2b94f6fc753 224 pics/step_forward.svg
 2cdcdc16281d0c0966b2e037fdecfd7a 287 pics/trash.svg
 b95e6abbc7c886ae2df8166a771e383f 312 pics/voice.svg
+b711ee27850cf73f7ec96abe145fee90 130 players/pilot/acmaterials.json
+31c5c8dc85b67f0611b819c31e1c64c7 59326 players/pilot/default.jpg
+0f634adf26c66878939c69198019471a 80 players/pilot/default.mat
+817e5e209bef9fc02b9e66bdbde009df 87 players/pilot/default.skin
+d9eca60030a8b6ea4f637105fb6bd50c 57380 players/pilot/default_i.png
+f925ca4e5086e2cc32e96d0d9408fb39 163378 players/pilot/head.obj
+86cc105cce3ffa03ee46314d82a29d96 79018 players/pilot/lower.obj
+cb83dfaec8fd131c02712e8f3af258ad 86342 players/pilot/upper.obj
 1b1020e72e8f2a1ea23ab057169df3e8 807 practice-cappy.lst
 745eb5d6ab557f09865c97a60ae56a2c 2271 scenarios/cappy-autumn-1918.ent
 9c72cb53e789345eded455fbbec0081b 1927 scenarios/cappy-summer-1916.ent
