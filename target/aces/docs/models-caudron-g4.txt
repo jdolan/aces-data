@@ -29,7 +29,7 @@ vertices turned about x by that angle, in FlightGear's frame. ac2obj.py writes o
 runs five times, with the same rules and both propellers kept, which gives each run the same origin:
 once for the airframe, with both propellers out of it, and once for each propeller, and once more
 for each propeller's blades alone. All were converted with scripts/aces/ac2obj.py (Python 3.12, with
-pillow), run in Aircraft/Caudron-G4/Models with Q the quetoo-data checkout:
+pillow), run in Aircraft/Caudron-G4/Models with Q the aces-data checkout:
 
     mkdir opaque blocs && cp texture.png opaque/
     sed 's/^\(MATERIAL "Tissus" .* trans \)0\.01$/\10/' g4.ac > opaque/g4.ac

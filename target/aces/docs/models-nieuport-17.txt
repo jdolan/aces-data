@@ -97,7 +97,7 @@ X-Plane draws by animation stay where they are.
 
 Converted with scripts/aces/xp2obj.py (Python 3.12, with numpy and pillow), extended for this aircraft by
 two options that change nothing for the others (--all-drivers and --lift-triangles, below), run with Q the
-quetoo-data checkout, X the archive extracted (the `Nieuport XVII_12_0_4` directory) and U the upscaled
+aces-data checkout, X the archive extracted (the `Nieuport XVII_12_0_4` directory) and U the upscaled
 textures:
 
     python3 -I $Q/scripts/aces/xp2obj.py "$X" $Q/target/aces/models/aircraft/nieuport-17 nieuport-17 \

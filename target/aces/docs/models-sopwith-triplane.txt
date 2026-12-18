@@ -72,7 +72,7 @@ panel), gauges (panelparts.png: the crank, pressure gauge and pulsator), pump, s
 tank (the fuel system, behind the pilot's instruments). Each material is used by nothing else, so the
 separation is by material. The gun, the cuff and the wires are drawn from outside as well.
 
-Converted with scripts/aces/xp2obj.py (Python 3.12, with numpy and pillow), run with Q the quetoo-data
+Converted with scripts/aces/xp2obj.py (Python 3.12, with numpy and pillow), run with Q the aces-data
 checkout and X the archive extracted, its own `sopwith_triplane_v.1.0_XP_10.51` directory, O=objects, and
 each *_up.png the texture upscaled and reduced as below:
 

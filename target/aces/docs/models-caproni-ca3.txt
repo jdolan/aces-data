@@ -33,7 +33,7 @@ degrees, as panel.xml pitches it onto the sloping panel. The gun's pivot moves w
 -0.02883 0 1.91083 in FlightGear's frame.
 
 All were converted with scripts/aces/ac2obj.py (Python 3.12, with pillow and pymeshlab), run in
-Aircraft/Caproni-Ca3/Models with Q the quetoo-data checkout and the four copies beside ca3.ac, three
+Aircraft/Caproni-Ca3/Models with Q the aces-data checkout and the four copies beside ca3.ac, three
 times, once for each propeller: each run keeps its own propeller and leaves out the other two, which
 lie within the aircraft's bounds, so that caproni-ca3.obj and its centre come out the same from all three.
 The pusher's run, whose caproni-ca3.obj is kept:

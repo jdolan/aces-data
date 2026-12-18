@@ -27,7 +27,7 @@ rotation baked into their vertices: alt.ac, Interior/Panel/Instruments/alt/alt.a
 in heading, as Panel/panel.xml turns it, which toes it in toward the pilot; and bloc0.ac to
 bloc8.ac, Engine/blocpiston.ac rolled 0, 40 ... 320 degrees about x, as engine.xml rolls Bloc1 to
 Bloc9 about the engine's origin. Both OBJs were then converted with scripts/aces/ac2obj.py (Python
-3.12, with pillow), run in Aircraft/Nieuport-11/Models with Q the quetoo-data checkout:
+3.12, with pillow), run in Aircraft/Nieuport-11/Models with Q the aces-data checkout:
 
     python3 $Q/scripts/aces/ac2obj.py nieuport11.ac $Q/target/aces/models/aircraft/nieuport-11 \
         nieuport-11 \

@@ -24,7 +24,7 @@ directory P: the nine cylinder blocks, Engine/blocpiston.ac rolled 0, 40, ..., 3
 as engine.xml places Bloc1 to Bloc9, as P/bloc0.ac to P/bloc320.ac; and the compass,
 Interior/Panel/Instruments/compass/compass.ac turned 30 degrees in pitch and -50 in heading, as
 panel.xml turns it, as P/compass.ac. All were then converted with scripts/aces/ac2obj.py (Python
-3.12, with pillow), run in Aircraft/Fokker-Eindecker-EIII/Models with Q the quetoo-data checkout:
+3.12, with pillow), run in Aircraft/Fokker-Eindecker-EIII/Models with Q the aces-data checkout:
 
     I=Interior/Panel/Instruments E=-3.218,0,0.281
     python3 $Q/scripts/aces/ac2obj.py eiii.ac $Q/target/aces/models/aircraft/fokker-e3 fokker-e3 \

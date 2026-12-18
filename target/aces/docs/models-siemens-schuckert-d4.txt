@@ -87,7 +87,7 @@ not the format's documentation), is the "interior" material, 4,628 faces, an ali
 texture (its .mat is a copy of fuselage.mat, which loads the texture once), and the one internal face in
 model.cfg: drawn only for the pilot.
 
-Converted with scripts/aces/xp2obj.py (Python 3.12, with numpy and pillow), run with Q the quetoo-data
+Converted with scripts/aces/xp2obj.py (Python 3.12, with numpy and pillow), run with Q the aces-data
 checkout, X the archive extracted (`Siemens Schuckert D-IV to upload`) and U the upscaled textures
 (below):
 

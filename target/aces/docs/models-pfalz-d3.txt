@@ -60,7 +60,7 @@ material, and are drawn from outside as well. 740 of the internal faces lie aft 
 centre, which are control cables and rods, so the cables are not drawn from outside.
 
 Converted with scripts/aces/xp2obj.py (Python 3.12, with numpy and pillow), run with Q the
-quetoo-data checkout and X the archive extracted, X-Plane's own `Pfalz-DIII` directory:
+aces-data checkout and X the archive extracted, X-Plane's own `Pfalz-DIII` directory:
 
     python3 -I $Q/scripts/aces/xp2obj.py "$X" $Q/target/aces/models/aircraft/pfalz-d3 pfalz-d3 \
         --object Pfalz_DIII_cockpit.obj=pfalz --lift Pfalz_DIII_cockpit.obj --surface-datarefs \

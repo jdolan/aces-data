@@ -44,7 +44,7 @@ coordinates; its material is aircraft/pilot/ww1_pilot_old. model.cfg puts the pi
 
 The model was converted with scripts/aces/fbx2obj.py (Python 3.12, with numpy and pillow, and
 assimp 6.0.0), with F the directory of the download, whose Fokker_DVII_Textures.rar is extracted
-into F/tex (macOS `tar -xf`), and Q the quetoo-data checkout:
+into F/tex (macOS `tar -xf`), and Q the aces-data checkout:
 
     python3 -I $Q/scripts/aces/fbx2obj.py $F/FokkerDVII_multiobject.fbx $F/tex \
         $Q/target/aces/models/aircraft/fokker-d7 --work /tmp/fokker-d7

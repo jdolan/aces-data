@@ -15,7 +15,7 @@ the hub is at 3.745 0.000 0.213, and the propeller spins about x. The whole airc
 long, 12.76 m in span and 3.09 m high, with a blade upright.
 
 Both were converted with scripts/aces/ac2obj.py (Python 3.12, with pillow), run in
-Aircraft/Albatros-BII/Models with Q the quetoo-data checkout, I its Interior/Panel/Instruments, and
+Aircraft/Albatros-BII/Models with Q the aces-data checkout, I its Interior/Panel/Instruments, and
 C a copy of $I/compass/compass.ac turned 30 degrees in pitch about its origin, nose up, as panel.xml
 places it (each object's location baked into its vertices), since ac2obj.py places an added file
 only by translation:

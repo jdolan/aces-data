@@ -2,7 +2,7 @@
 """The materials post-pass for one aces aircraft directory: texture sizes, normal maps, .mat values.
 
 Run it on an aircraft's directory after its conversion script (xp2obj.py, ac2obj.py, ...), with
-Q the quetoo-data checkout:
+Q the aces-data checkout:
 
     python3 $Q/scripts/aces/acmaterials.py $Q/target/aces/models/aircraft/sopwith-camel
 

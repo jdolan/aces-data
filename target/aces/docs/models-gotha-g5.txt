@@ -19,7 +19,7 @@ GV.xml spins them. The whole aircraft measures 12.61 m long, gun muzzle to rudde
 and 4.43 m high, level.
 
 They were converted with scripts/aces/ac2obj.py (Python 3.12, with pillow and pymeshlab), run in
-Aircraft/Gotha-G-V/Models with Q the quetoo-data checkout, five times over the same objects. The
+Aircraft/Gotha-G-V/Models with Q the aces-data checkout, five times over the same objects. The
 first writes both propellers apart, and its gotha-g5.obj, textures and .mat files are kept; the
 second and third each write one whole propeller, blades and spinner, about its hub, and the fourth
 and fifth its blades alone, kept as propeller-left.obj and propeller-right.obj. Every run keeps both

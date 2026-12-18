@@ -24,7 +24,7 @@ cockpit.xml turns five of the instruments, as ac2obj.py does not: their copies a
 turns them, by pitch, then roll, then heading (osg::Matrix::makeRotate's order), in degrees: the
 altimeter -12, 14, -47.5; the rev counter -20, 0, 0; the clock -20, 0, -10; the compass 0, 0, -90;
 and the airspeed indicator 0, 0, 60. Then all three were converted with scripts/aces/ac2obj.py
-(Python 3.12, with pillow), run in the directory of those copies with Q the quetoo-data checkout,
+(Python 3.12, with pillow), run in the directory of those copies with Q the aces-data checkout,
 the propeller and engine together, and once more with --propeller '^propulsion/propeller$', whose
 propeller.obj is the blades: propeller-hub.obj is the faces of the first propeller.obj not in the
 second.

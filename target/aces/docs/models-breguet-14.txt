@@ -21,7 +21,7 @@ Interior/Panel/panel.xml scales the instruments, which ac2obj.py does not: alt b
 at all. Each was first copied with its vertices and its objects' locations multiplied by its
 factor, to $I/<name>/<name>.ac with its texture beside it. Then all were converted with
 scripts/aces/ac2obj.py (Python 3.12, with pillow and pymeshlab), run in Aircraft/Breguet-14/Models
-with Q the quetoo-data checkout:
+with Q the aces-data checkout:
 
     python3 $Q/scripts/aces/ac2obj.py breguet14.ac \
         $Q/target/aces/models/aircraft/breguet-14 breguet-14 \

@@ -31,7 +31,7 @@ and nine turned copies of a fifth:
   either. Each is placed at the engine's offset in Engine/all-engines.xml, as rhone.ac is.
 
 Both were converted with scripts/aces/ac2obj.py (Python 3.12, with pillow and pymeshlab), run in
-Aircraft/Caudron-G3/Models with Q the quetoo-data checkout:
+Aircraft/Caudron-G3/Models with Q the aces-data checkout:
 
     python3 $Q/scripts/aces/ac2obj.py $W/g3.ac \
         $Q/target/aces/models/aircraft/caudron-g3 caudron-g3 \

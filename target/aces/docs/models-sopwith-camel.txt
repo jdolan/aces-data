@@ -19,7 +19,7 @@ coordinates (x toward the nose, y toward the left wing, z up, in metres) the hub
 high without the propeller and engine.
 
 Both were converted with scripts/aces/ac2obj.py (Python 3.12, with pillow and pymeshlab), run in
-Aircraft/sopwithCamel/Models with Q the quetoo-data checkout:
+Aircraft/sopwithCamel/Models with Q the aces-data checkout:
 
     python3 $Q/scripts/aces/ac2obj.py camel.ac $Q/target/aces/models/aircraft/sopwith-camel sopwith-camel \
         --add clerget.ac@-0.70,0,-0.05 --add stick.ac@0.09,0,-0.44 \

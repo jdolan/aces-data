@@ -17,7 +17,7 @@ aircraft measures 6.35 m long, 8.06 m in span and 2.97 m high, level, with a bla
 Lewis gun on top.
 
 Both were converted with scripts/aces/ac2obj.py (Python 3.12, with pillow and pymeshlab), run in
-Aircraft/RAF-S-E-5/Models with Q the quetoo-data checkout:
+Aircraft/RAF-S-E-5/Models with Q the aces-data checkout:
 
     I=Interior/Panel/Instruments
     python3 $Q/scripts/aces/ac2obj.py se5.ac $Q/target/aces/models/aircraft/raf-se5a raf-se5a \

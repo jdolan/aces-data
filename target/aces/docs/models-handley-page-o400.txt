@@ -23,7 +23,7 @@ the nose, y toward the left wing, z up, in metres) the hubs are at 6.952 2.380 -
 whole aircraft measures 19.13 m long, 29.87 m in span and 6.69 m high, level.
 
 All three were converted with scripts/aces/ac2obj.py (Python 3.12, with pillow and pymeshlab), run
-in Aircraft/Handley-Page-O-400/Models with Q the quetoo-data checkout. ac2obj.py writes one
+in Aircraft/Handley-Page-O-400/Models with Q the aces-data checkout. ac2obj.py writes one
 propeller.obj, so it runs three times with the same options, the propellers kept in every run so
 that the airframe's centre is the same: with both propellers as --propeller, for handley-page-o400.obj,
 which then has neither; and with each alone, its propeller.obj renamed propeller-left.obj or

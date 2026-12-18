@@ -16,7 +16,7 @@ a blade upright.
 
 Each instrument's offset is the panel's, in Interior/Panel/all-panels.xml, plus its own, in
 Interior/Panel/panel.xml; none is turned. All three were converted with scripts/aces/ac2obj.py
-(Python 3.12, with pillow and pymeshlab), run in Aircraft/SPAD-VII/Models with Q the quetoo-data
+(Python 3.12, with pillow and pymeshlab), run in Aircraft/SPAD-VII/Models with Q the aces-data
 checkout:
 
     python3 $Q/scripts/aces/ac2obj.py spadvii.ac $Q/target/aces/models/aircraft/spad-s7 spad-s7 \

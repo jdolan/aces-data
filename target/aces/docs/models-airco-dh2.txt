@@ -23,7 +23,7 @@ rolls the nine cylinder blocks 40 degrees apart about x, which --add cannot do, 
 written turned about their own origins, with their textures' paths made absolute: the rev counter to
 $P/rpm/rpm.ac, and the blocks to $P/blocK/blocpiston.ac, K from 1 to 9, rolled (K - 1) x 40 degrees.
 Then all were converted with scripts/aces/ac2obj.py (Python 3.12, with pillow), run in
-Aircraft/Airco-DH2/Models with Q the quetoo-data checkout, twice: once with everything that spins
+Aircraft/Airco-DH2/Models with Q the aces-data checkout, twice: once with everything that spins
 with the propeller as --propeller, as below, for airco-dh2.obj; and once with the blades alone,
 --propeller '^dh2/helice$', for propeller.obj. propeller-hub.obj is the first run's propeller less
 the second's, face for face:

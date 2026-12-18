@@ -16,7 +16,7 @@ The short version:
 5. A livery is a `<livery>.skin` file in the aircraft's directory that maps its materials to yours
    (section 4). The pilot chooses it in the respawn menu.
 
-Paths below are relative to the quetoo-data checkout, `$Q` (`~/Coding/quetoo-data`). The scripts
+Paths below are relative to the aces-data checkout, `$Q` (`~/Coding/aces-data`). The scripts
 need numpy, scipy and Pillow. quetoo's tools venv has them:
 `~/Coding/quetoo/src/tools/.venv/bin/python3`.
 

@@ -112,7 +112,7 @@ compass is flagged for both, and is a gauge in the cockpit: it is internal here.
 above the cowl; the .acf has them for both views.
 
 Converted with scripts/aces/xp2obj.py and scripts/aces/wood_prop.py (Python 3.12, with numpy and pillow), run
-with Q the quetoo-data checkout, X the archive extracted (`Albatros_DVa`), U the upscaled textures (below)
+with Q the aces-data checkout, X the archive extracted (`Albatros_DVa`), U the upscaled textures (below)
 and P a directory for the propeller:
 
     python3 -I $Q/scripts/aces/wood_prop.py $P --hub 0,-0.0137,0.30

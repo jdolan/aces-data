@@ -16,7 +16,7 @@ cockpit. The whole aircraft measures 8.08 m long, 9.09 m in span and 3.38 m high
 blade upright (7.91 m long and 3.00 m high without the propeller).
 
 Both were converted with scripts/aces/ac2obj.py (Python 3.12, with pillow and pymeshlab), run in
-Aircraft/Ansaldo-SVA5/Models with Q the quetoo-data checkout:
+Aircraft/Ansaldo-SVA5/Models with Q the aces-data checkout:
 
     I=Interior/Panel/Instruments
     python3 $Q/scripts/aces/ac2obj.py sva5.ac $Q/target/aces/models/aircraft/ansaldo-sva5 ansaldo-sva5 \

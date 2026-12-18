@@ -46,7 +46,7 @@ spad-s7's has from its own, and the instruments (cockpit and panel) are internal
 for the pilot.
 
 Converted with scripts/aces/xp2obj.py (Python 3.12, with numpy and pillow), run with Q the
-quetoo-data checkout and X the archive extracted, X-Plane's own `SPAD XIII` directory:
+aces-data checkout and X the archive extracted, X-Plane's own `SPAD XIII` directory:
 
     python3 -I $Q/scripts/aces/xp2obj.py "$X" $Q/target/aces/models/aircraft/spad-s13 spad-s13 \
         --object objects/fuso.obj --object objects/ali.obj --object objects/STAB.obj \

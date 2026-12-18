@@ -1,0 +1,13 @@
+.DS_Store
+.settings
+build/
+target/*/maps/autosave/*
+**/gitignore/
+*.bak
+*.zip
+*.7z
+*.rar
+*.tar
+*.tar.gz
+*.pyc
+__pycache__/
