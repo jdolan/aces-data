@@ -1,9 +1,9 @@
 """
 Converts the Fokker D.VII, a CGTrader FBX with PBR textures, to the files aces expects of an
 aircraft: the airframe as fokker-d7.obj, the propeller as propeller.obj and its spinner as
-propeller-hub.obj, the control surfaces as parts of their own with their parts in aircraft.json, the
-shared pilot as pilot.obj, a .mat with its textures for each material, and a model.cfg. It keeps ac2obj.py's OBJ
-conventions (see there), which it shares with the FlightGear aircraft.
+propeller-hub.obj, the control surfaces as parts of their own with their parts in aircraft.json, a
+.mat with its textures for each material, and a model.cfg. It keeps ac2obj.py's OBJ conventions (see
+there), which it shares with the FlightGear aircraft.
 
 Assimp's `assimp dump` (with -tri) writes the FBX as XML: each node's matrix and, in the node's own
 space, its meshes. This composes the matrices down the node tree, so that every triangle is in the
@@ -34,18 +34,20 @@ BaseColor where the surface is metal. The renderer takes its gloss from the norm
 and reads a height only for the world's surfaces, so the Height maps and the Roughness itself
 are not carried. Maps above --size are resized to it.
 
-The pilot is the figure of pilots.py, which ac2obj.py converts, seated at --seat.
+The pilot is the shared pilot model, target/aces/players/pilot, whose origin is its seat. SEAT is
+where it sits, which is printed, for the first of the "seats" of aircraft.json: nothing of the pilot is
+written.
 
 Usage: python3 scripts/aces/fbx2obj.py FBX TEXTURES OUT [options]
   FBX        FokkerDVII_multiobject.fbx
   TEXTURES   the extracted Fokker_DVII_Textures.rar, which holds Base_Blue_Checker/MetalRough/
   OUT        target/aces/models/aircraft/fokker-d7
-  --work DIR      a scratch directory for assimp's XML and the figure
+  --work DIR      a scratch directory for assimp's XML
   --size N        the largest texture, in pixels (default 2048)
   --no-parts      keep the control surfaces in the airframe, and take the parts out of aircraft.json
 Needs assimp, numpy and Pillow.
 """
-import argparse, collections, importlib.util, os, re, shutil, subprocess, sys
+import argparse, collections, importlib.util, os, re, subprocess, sys
 import numpy as np
 import xml.etree.ElementTree as ET
 from PIL import Image
@@ -57,10 +59,6 @@ acjson = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(acjson)
 NAME = 'fokker-d7'
 CENTIMETRES = 0.01
-SOURCES = '/Users/jdolan/Coding/aces-sources'
-FIGURE = SOURCES + '/aircraft/fg/Aircraft/SPAD-VII/Models/Pilot/ww1_pilot_old.ac'
-FIGURE_DROP = r'^ww1_pilot_old(#[0-9]+)?/(manche|lunettesTr)$'
-SHARED = 'aircraft/pilot/ww1_pilot_old'
 
 # The FBX's materials: the name of ours, and its maps' directory and prefix under TEXTURES.
 LIVERY = 'Base_Blue_Checker/MetalRough'
@@ -85,8 +83,9 @@ ELEVATOR, RUDDER, AILERONS = 'SideRead_fin_lp', 'Rear_Fin_hp.001', 'TopSide_fin_
 RUDDER_HINGE = 'RearFin_holders_hp.001'
 TRAVEL = {'elevator': 15, 'rudder': 15, 'aileron': 15}
 
-# Where the pilot sits, in the airframe's coordinates, and the eye, which is not seen from outside.
-# The seat puts the figure's eyes at the eye, as every other aircraft's are: its head 5 cm above it.
+# Where the pilot sits, the first of aircraft.json's seats, in the airframe's coordinates, and the eye,
+# which is not seen from outside. The seat puts the pilot model's eyes at the eye, as every other
+# aircraft's are: its head 5 cm above it.
 SEAT = (0.62, 0.0, 0.135)
 EYE = (0.5, 0.0, 1.0)
 
@@ -382,80 +381,6 @@ def textures(source, out, used, size):
 
 
 # ---------------------------------------------------------------------------------------------------
-# The pilot
-
-MARKER = """AC3Db
-MATERIAL "marker" rgb 1 1 1  amb 1 1 1  emis 0 0 0  spec 0 0 0  shi 0  trans 0
-OBJECT world
-kids 1
-OBJECT poly
-name "marker"
-numvert 6
--100 0 0
-100 0 0
-0 -100 0
-0 100 0
-0 0 -100
-0 0 100
-numsurf 2
-SURF 0x20
-mat 0
-refs 3
-0 0 0
-1 0 0
-2 0 0
-SURF 0x20
-mat 0
-refs 3
-3 0 0
-4 0 0
-5 0 0
-kids 0
-"""
-
-
-def seat_pilot(work, out, seat):
-    """Writes the shared figure, seated at `seat`, as pilot.obj. ac2obj.py centres its output on the
-    bounds of what it converts, so the figure is converted with a marker whose bounds are centred on
-    the figure's own origin, the seat: the figure comes out in the seat's coordinates."""
-    where = os.path.join(work, 'figure')
-    shutil.rmtree(where, ignore_errors=True)
-    os.makedirs(where)
-    open(where + '/marker.ac', 'w').write(MARKER)
-    subprocess.run([sys.executable, '-I', HERE + '/ac2obj.py', where + '/marker.ac', where, 'figure', '--add',
-                    FIGURE + '@0,0,0', '--drop', FIGURE_DROP], check=True, capture_output=True)
-    v, vt, vn, faces, material = [], [], [], [], None
-    for line in open(where + '/figure.obj'):
-        key, _, rest = line.rstrip('\n').partition(' ')
-        if key == 'v': v.append([float(a) for a in rest.split()])
-        elif key == 'vt': vt.append(rest)
-        elif key == 'vn': vn.append(rest)
-        elif key == 'usemtl': material = rest
-        elif key == 'f' and material.endswith('/ww1_pilot_old'):
-            faces.append([tuple(int(i) - 1 for i in c.split('/')) for c in rest.split()])
-    if not faces:
-        fail('the figure has no faces')
-    moved = np.array([seat[0], seat[2], seat[1]])                         # v X Z Y
-    maps, lists = ({}, {}, {}), ([], [], [])
-    lines = []
-    for f in faces:
-        corner = []
-        for c in f:
-            idx = []
-            for k, source in enumerate((v, vt, vn)):
-                if c[k] not in maps[k]:
-                    maps[k][c[k]] = len(lists[k])
-                    lists[k].append(' '.join('%.5f' % (x + m) for x, m in zip(source[c[k]], moved)) if k == 0 else source[c[k]])
-                idx.append(maps[k][c[k]] + 1)
-            corner.append('%d/%d/%d' % tuple(idx))
-        lines.append('f ' + ' '.join(corner))
-    text = ['# the ww1_pilot_old figure seated in %s, by scripts/aces/fbx2obj.py' % NAME] + ['v ' + x for x in lists[0]] + \
-           ['vt ' + x for x in lists[1]] + ['vn ' + x for x in lists[2]] + ['usemtl ' + SHARED] + lines
-    open(out + '/pilot.obj', 'w').write('\n'.join(t.replace('-0.00000', '0.00000') for t in text) + '\n')
-    print('wrote %s/pilot.obj: %d triangles' % (out, len(faces)))
-
-
-# ---------------------------------------------------------------------------------------------------
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split('\n\n')[0])
@@ -510,7 +435,7 @@ def main():
     open(out + '/model.cfg', 'w').write('{\n"type" "eye"\n"origin" "%s"\n}\n' % ' '.join(fmt(x) for x in EYE))
 
     textures(args.textures, out, {t.material for t in tris}, args.size)
-    seat_pilot(args.work, out, SEAT)
+    print('pilot seat (game x y z, in the airframe), aircraft.json\'s first: { "origin": [%s] }' % ', '.join(fmt(x) for x in SEAT))
     low, high = points(tris).min(axis=0), points(tris).max(axis=0)
     print('bounds (game x y z) min %.3f %.3f %.3f max %.3f %.3f %.3f' % (*low, *high))
 

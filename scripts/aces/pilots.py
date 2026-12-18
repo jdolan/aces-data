@@ -1,6 +1,9 @@
 """
-Seats a WWI pilot in each of aces' aircraft, as pilot.obj beside the aircraft's own OBJ, in the
-aircraft's own coordinates, so the client game can draw it at the aircraft's pose in external views.
+Seats the crew of aces' aircraft: writes the "seats" of each aircraft's aircraft.json, where the client
+game seats the pilot model, target/aces/players/pilot, in the aircraft's own coordinates (x toward the
+nose, y toward the left wing, z up, in metres): the pilot's seat first, from which the aircraft is flown
+and its cockpit is seen, which the client game leaves out of the cockpit view, and then its observers'
+and gunners', whom the pilot sees from the cockpit. With --model, it writes the pilot model itself.
 
 The figure is the seated pilot of FlightGear's ww1_pilot_old, without its control stick (manche) and
 goggle glass (lunettesTr). Its origin is the seat. Every aircraft's FlightGear Models/Pilot/
@@ -9,10 +12,18 @@ is what ac2obj.py's --add takes. This script reruns each aircraft's conversion w
 added at each crew position in CREW, so that the figure lands in the same frame, with the same
 centring, as the aircraft's own OBJ, and then takes the figure's faces out of the result: they are the
 faces of its material. The rest of the result is compared, triangle for triangle, with the union of
-the aircraft's shipped OBJs (every OBJ in its directory but pilot.obj and the propellers, which the
-conversion never carries), to prove that the frame did not move; adding a figure could move it, if
-the figure stuck out of the aircraft's bounding box. The airframe's control surfaces, wheels, wings
-and tail are lifted into OBJs of their own, so the airframe alone no longer holds every triangle.
+the aircraft's shipped OBJs (every OBJ in its directory but the propellers, which the conversion
+never carries), to prove that the frame did not move; adding a figure could move it, if the figure
+stuck out of the aircraft's bounding box. The airframe's control surfaces, wheels, wings and tail are
+lifted into OBJs of their own, so the airframe alone no longer holds every triangle.
+
+Each figure is the pilot model moved, neither turned nor scaled, and its seat is where the model's
+origin lands: the middle of the figure's bounds less the middle of the model's, the union of
+players/pilot/head.obj, upper.obj and lower.obj, in the game's axes (an OBJ's v X Z Y), to a hundredth
+of a millimetre. The figures are written seat by seat, each a block of the conversion's vertices. The
+pilot's is the figure whose middle is nearest model.cfg's eye; the rest follow in CREW's order. Only
+the numbers of each seat's "origin" are rewritten (acjson.py's set_seats), so that the comments that
+name who sits where stay, and an aircraft.json must already have as many seats as CREW gives it.
 
 A gunner who stands at a ring mount is placed as if on a stool: the seated figure is raised until its
 head and shoulders show above the coaming and its lap is below it. The Gotha's nose and rear gunners
@@ -25,18 +36,29 @@ FGData's generic pilot, so neither has a ww1_pilot_old placement. The Camel's fi
 the Camel's own pilot sits, by torso, and the Dr.I's where dr1-base.xml puts the generic pilot, whose
 torso and head are ww1_pilot_old's, at the same origin.
 
-Every pilot.obj uses one material, aircraft/pilot/ww1_pilot_old, whose texture and .mat are in
-target/aces/models/aircraft/pilot/.
+CREW holds the aircraft that this script seats. The X-Plane and FBX conversions seat theirs
+themselves: xp2obj.py and fbx2obj.py print the seat of their pilot, which is their aircraft.json's.
+The Fokker D.VIIF flies the D.VII's model, and its aircraft.json gives the D.VII's seat, by hand.
 
-An aircraft with more than one seat has its crew split in two: pilot.obj is the figure in the seat
-the cockpit is seen from, nearest model.cfg's eye, which the client game leaves out of the cockpit
-view; crew.obj is everyone else, its observers and gunners, whom the pilot sees from the cockpit.
-Every figure is the same mesh, written seat by seat, so each is a block of the vertices. With
---split, the crew of the aircraft named, or of all of them, are split as they stand, without a
-conversion.
+The pilot model. With --model, the reference aircraft, REFERENCE, is converted with its figure, and the
+figure, moved so that its own origin, its seat, is the origin, is written as players/pilot/head.obj,
+upper.obj and lower.obj: split by height, each triangle by its centroid, at the neck (NECK above the
+seat) and at the waist (WAIST), as the meshes h_head, u_body and l_legs, which players/pilot/
+default.skin dresses in the material players/pilot/default, as a Quetoo player's skin dresses its
+meshes. The figure's origin is found from FIGURE itself: the middle of the bounds of its kept objects,
+in the OBJ's axes, is the middle of the figure's bounds less its seat. That is how the shipped model
+was made on 2026-12-18, from spad-s7's last pilot.obj, a figure of that conversion, and a run of
+--model reproduces it to a hundredth of a millimetre; the seats of every aircraft were recovered
+then, from its pilot.obj and crew.obj, which this script used to write, by subtracting the model, and
+those files were removed. The material, players/pilot/default.mat, and its texture, default.jpg, are
+the conversion's ww1_pilot_old.mat and ww1_pilot_old.png, which acmaterials.py made a JPEG of and set
+the hardness and specularity of (its record is players/pilot/acmaterials.json). --model writes them
+only where players/pilot has no texture, as default.png and default.mat, for acmaterials.py to be run
+on players/pilot; and default.skin. The icon, default_i.png, a portrait of the head and shoulders, is
+rendered by pilot_icon.py.
 
 Usage: python3 scripts/aces/pilots.py WORK [name ...]
-       python3 scripts/aces/pilots.py --split [name ...]
+       python3 scripts/aces/pilots.py --model WORK
   WORK  a scratch directory; each aircraft is converted into WORK/<name>/. With no names, all 15.
 The conversion commands are each aircraft's own, kept with the sources (SOURCES/glass/<name>/), and
 read the inputs they were written against. They were written in a session's scratch folder, which
@@ -45,14 +67,19 @@ folder, ~/Coding/aces-sources, or $ACES_SOURCES) and to PYTHON, the tools' virtu
 quetoo (quetoo/src/tools/.venv, made by `make install-tools`), or $ACES_PYTHON, or else the Python that
 runs this. Needs Pillow, for ac2obj.py. A conversion whose inputs are not in SOURCES stops, and says
 which; the inputs the restored conversions read, SOURCES/restore, were never copied out of the scratch
-folder, so those aircraft cannot be converted again, and --split alone works anywhere.
+folder, so those aircraft cannot be converted again.
 
 An aircraft's crew can also be nudged by eye, in aircraftfu (src/tools of quetoo): its N key selects
-a figure, and Ctrl+S rewrites pilot.obj and crew.obj and the matching seat of CREW below.
+a seat, and Ctrl+S rewrites the seats of its aircraft.json and the matching seat of CREW below.
 """
-import glob, os, re, shlex, shutil, subprocess, sys
+import glob, importlib.util, os, re, shlex, shutil, subprocess, sys
 
-DATA = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+HERE = os.path.dirname(os.path.abspath(__file__))
+spec = importlib.util.spec_from_file_location('acjson', HERE + '/acjson.py')
+acjson = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(acjson)
+
+DATA = os.path.dirname(os.path.dirname(HERE))
 SOURCES = os.path.expanduser(os.environ.get('ACES_SOURCES', '~/Coding/aces-sources'))
 
 
@@ -69,10 +96,17 @@ def tools_python():
 
 PYTHON = tools_python()
 AIRCRAFT = DATA + '/target/aces/models/aircraft'
+PLAYER = DATA + '/target/aces/players/pilot'
 FIGURE = SOURCES + '/aircraft/fg/Aircraft/SPAD-VII/Models/Pilot/ww1_pilot_old.ac'
 DROP = r'^ww1_pilot_old(#[0-9]+)?/(manche|lunettesTr)$'
 MATERIAL = 'ww1_pilot_old'
-SHARED = 'aircraft/pilot/' + MATERIAL
+
+# The pilot model: the aircraft whose figure it is, the heights above the seat, in metres, at which it
+# is split, and its parts, each an OBJ of players/pilot and the mesh in it that default.skin dresses.
+REFERENCE = 'spad-s7'
+NECK, WAIST = 0.64, 0.32
+PARTS = (('head', 'h_head'), ('upper', 'u_body'), ('lower', 'l_legs'))
+SKIN = 'players/pilot/default'
 
 # Crew, in FlightGear's model frame: x aft, y right, z up, metres. Pilots are from each model's
 # Models/Pilot/all-pilots.xml. Where that lists no observer or gunner (the Caudrons', Breguet's and
@@ -215,16 +249,22 @@ def triangle_keys(obj, skip=(), delta=(0, 0, 0)):
 
 
 def bounds(positions):
-    pts = [tuple(float(x) for x in p.split()) for p in positions]
+    """The bounds of the positions, each a tuple of numbers or an OBJ's text of them, axis by axis."""
+    pts = [tuple(float(x) for x in p.split()) if isinstance(p, str) else p for p in positions]
     return [(min(p[k] for p in pts), max(p[k] for p in pts)) for k in range(3)]
 
 
+def middle(positions):
+    """The middle of the positions' bounds."""
+    return tuple((lo + hi) / 2 for lo, hi in bounds(positions))
+
+
 def shipped_objs(name):
-    """Returns the aircraft's shipped OBJs, every one in its directory but the crew's. Its airframe
-    has had parts lifted out into OBJs of their own (control surfaces, wheels, wings and tail), so
-    the conversion is compared with all of them together."""
+    """Returns the aircraft's shipped OBJs, every one in its directory but its propellers'. Its
+    airframe has had parts lifted out into OBJs of their own (control surfaces, wheels, wings and
+    tail), so the conversion is compared with all of them together."""
     where = '%s/%s' % (AIRCRAFT, name)
-    paths = sorted(p for p in glob.glob(where + '/*.obj') if not os.path.basename(p).startswith(('pilot', 'crew', 'propeller')))
+    paths = sorted(p for p in glob.glob(where + '/*.obj') if not os.path.basename(p).startswith('propeller'))
     if not paths:
         sys.exit('%s: no shipped OBJs' % name)
     return [read_obj(p) for p in paths]
@@ -247,20 +287,21 @@ def shift(obj, shipped):
     return [(lo[k] + hi[k]) / 2 for k in range(3)]
 
 
-def extract(name, out, comment, delta):
-    """Writes the figure's faces out of the conversion as pilot.obj, moved by delta, and returns its triangles."""
-    obj = read_obj('%s/%s.obj' % (out, stem(name)))
-    v, vt, vn, groups = obj
+def extract(name, out, delta):
+    """The figures' faces out of the conversion, moved by delta: their positions, in the OBJ's axes,
+    their texture coordinates and normals, as the conversion wrote them, and their triangles, each
+    corner (v, vt, vn), indexes of those in the order of their first use, as pilot.obj was written; and
+    the figures' material. The figures are written one after another, so each is a block of the
+    positions."""
+    v, vt, vn, groups = read_obj('%s/%s.obj' % (out, stem(name)))
     mats = [m for m in groups if m.endswith('/' + MATERIAL)]
     if len(mats) != 1:
         sys.exit('%s: the figure is in %d materials, not 1: %s' % (name, len(mats), mats))
     faces = groups[mats[0]]
     if any(len(f) != 3 or len(f[0]) != 3 for f in faces):
         sys.exit('%s: a face that is not a v/vt/vn triangle' % name)
-    maps = ({}, {}, {})
-    lists = ([], [], [])
-    src = (v, vt, vn)
-    lines = []
+    maps, lists, src = ({}, {}, {}), ([], [], []), (v, vt, vn)
+    out_faces = []
     for f in faces:
         corner = []
         for c in f:
@@ -268,14 +309,25 @@ def extract(name, out, comment, delta):
             for k in range(3):
                 if c[k] not in maps[k]:
                     maps[k][c[k]] = len(lists[k])
-                    lists[k].append(src[k][c[k]] if k else ' '.join('%.5f' % (float(x) - delta[i]) for i, x in enumerate(src[0][c[0]].split())))
-                idx.append(maps[k][c[k]] + 1)
-            corner.append('%d/%d/%d' % tuple(idx))
-        lines.append('f ' + ' '.join(corner))
-    text = ['# ' + comment] + ['v ' + x for x in lists[0]] + ['vt ' + x for x in lists[1]] + \
-           ['vn ' + x for x in lists[2]] + ['usemtl ' + SHARED] + lines
-    open('%s/%s/pilot.obj' % (AIRCRAFT, name), 'w').write('\n'.join(text) + '\n')
-    return len(faces), mats[0]
+                    if k:
+                        lists[k].append(src[k][c[k]])
+                    else:
+                        lists[k].append(tuple(round(float(x) - delta[i], 5) + 0.0 for i, x in enumerate(src[0][c[0]].split())))
+                idx.append(maps[k][c[k]])
+            corner.append(tuple(idx))
+        out_faces.append(corner)
+    return lists[0], lists[1], lists[2], out_faces, mats[0]
+
+
+def figures(name, positions, faces, seats):
+    """The positions of each of the aircraft's figures, in CREW's order: each a block of them."""
+    if len(positions) % seats:
+        sys.exit('%s: %d vertices are not %d figures' % (name, len(positions), seats))
+    block = len(positions) // seats
+    for f in faces:
+        if len({c[0] // block for c in f}) != 1:
+            sys.exit('%s: a face spans two figures' % name)
+    return [positions[i * block:(i + 1) * block] for i in range(seats)]
 
 
 def eye_origin(name):
@@ -287,85 +339,175 @@ def eye_origin(name):
     sys.exit('%s: model.cfg has no eye' % name)
 
 
-def write_figures(path, comment, v, vt, vn, faces):
-    """Writes the faces, of v/vt/vn corners into the lists, as an OBJ of their own."""
-    maps, lists = ({}, {}, {}), ([], [], [])
-    lines = []
-    for f in faces:
-        corner = []
-        for c in f:
-            idx = []
-            for k, src in enumerate((v, vt, vn)):
-                if c[k] not in maps[k]:
-                    maps[k][c[k]] = len(lists[k])
-                    lists[k].append(src[c[k]])
-                idx.append(maps[k][c[k]] + 1)
-            corner.append('%d/%d/%d' % tuple(idx))
-        lines.append('f ' + ' '.join(corner))
-    text = ['# ' + comment] + ['v ' + x for x in lists[0]] + ['vt ' + x for x in lists[1]] + \
-           ['vn ' + x for x in lists[2]] + ['usemtl ' + SHARED] + lines
-    open(path, 'w').write('\n'.join(text) + '\n')
+def game(p):
+    """A point in an OBJ's axes (x forward, y up, z left) in the game's (x forward, y left, z up)."""
+    return (p[0], p[2], p[1])
 
 
-def split_crew(name):
-    """Splits the aircraft's pilot.obj into the figure in the seat nearest its eye, as pilot.obj, and
-    the rest, as crew.obj. An aircraft of one seat has no crew.obj."""
-    directory = '%s/%s' % (AIRCRAFT, name)
-    crew = directory + '/crew.obj'
-    seats = len(CREW.get(name, ()))
-    if seats < 2:
-        if os.path.exists(crew):
-            os.remove(crew)
-        return
-    v, vt, vn, groups = read_obj(directory + '/pilot.obj')
-    faces = [f for fs in groups.values() for f in fs]
-    if len(v) % seats:
-        sys.exit('%s: %d vertices are not %d figures' % (name, len(v), seats))
-    block = len(v) // seats
-    figures = [[] for _ in range(seats)]
-    for f in faces:
-        owners = {c[0] // block for c in f}
-        if len(owners) != 1:
-            sys.exit('%s: a face spans two figures' % name)
-        figures[owners.pop()].append(f)
-    # the OBJ is Y up, its z the game's y: the pilot is the figure whose middle is nearest the eye
+def model_positions(directory=PLAYER):
+    """The positions of the pilot model, the union of its parts, in the OBJ's axes."""
+    out = []
+    for part, mesh in PARTS:
+        path = '%s/%s.obj' % (directory, part)
+        if not os.path.exists(path):
+            sys.exit('%s is not there: write the pilot model first, with --model' % path)
+        out += [tuple(float(x) for x in p.split()) for p in read_obj(path)[0]]
+    return out
+
+
+def seat_of(figure, model_middle):
+    """The seat of a figure, the pilot model moved, in the game's axes: where the model's origin lands,
+    to a hundredth of a millimetre, and a value nearer nought than that, nought."""
+    m = middle(figure)
+    seat = game(tuple(m[k] - model_middle[k] for k in range(3)))
+    return [0.0 if abs(c) < 2e-5 else round(c, 5) + 0.0 for c in seat]
+
+
+def ordered_seats(name, blocks, model_middle):
+    """The seats of the aircraft's figures, the pilot's first, the figure whose middle is nearest the
+    eye, and then the rest in CREW's order."""
     eye = eye_origin(name)
+
     def distance(i):
-        xyz = [[float(c) for c in v[j].split()] for j in range(i * block, (i + 1) * block)]
-        mid = [sum(p[k] for p in xyz) / len(xyz) for k in range(3)]
-        return (mid[0] - eye[0]) ** 2 + (mid[2] - eye[1]) ** 2
-    pilot = min(range(seats), key=distance)
-    comment = 'the ww1_pilot_old figure seated in %s, by scripts/aces/pilots.py' % name
-    write_figures(directory + '/pilot.obj', comment, v, vt, vn, figures[pilot])
-    write_figures(crew, 'the ww1_pilot_old figures of the crew of %s, but its pilot, by scripts/aces/pilots.py' % name,
-                  v, vt, vn, [f for i, fs in enumerate(figures) if i != pilot for f in fs])
-    print('%-17s %d seats: the pilot, the figure nearest the eye, in pilot.obj; %d in crew.obj' % (name, seats, seats - 1))
+        mid = game(tuple(sum(p[k] for p in blocks[i]) / len(blocks[i]) for k in range(3)))
+        return (mid[0] - eye[0]) ** 2 + (mid[1] - eye[1]) ** 2
+
+    pilot = min(range(len(blocks)), key=distance)
+    order = [pilot] + [i for i in range(len(blocks)) if i != pilot]
+    return [seat_of(blocks[i], model_middle) for i in order]
+
+
+def figure_points(path=FIGURE):
+    """The positions of FIGURE's kept objects, as an OBJ of it writes them: AC3D's (x aft, y up, z
+    toward the left wing), each placed by its loc and its parents', as v -x y z."""
+    lines = open(path, encoding='latin-1').read().split('\n')
+    drop = re.compile(DROP.replace('^ww1_pilot_old(#[0-9]+)?/', '^'))
+    points, i = [], 0
+
+    def obj(base):
+        nonlocal i
+        i += 1
+        name, loc, verts, kids = '', (0.0, 0.0, 0.0), [], 0
+        while True:
+            line = lines[i]
+            i += 1
+            if line.startswith('name'):
+                name = line.split('"')[1]
+            elif line.startswith('loc'):
+                loc = tuple(float(x) for x in line.split()[1:])
+            elif line.startswith('rot'):
+                sys.exit('%s: a rotated object, which no figure has' % path)
+            elif line.startswith('numvert'):
+                n = int(line.split()[1])
+                verts = [tuple(float(x) for x in lines[i + k].split()) for k in range(n)]
+                i += n
+            elif line.startswith('numsurf'):
+                for _ in range(int(line.split()[1])):
+                    while not lines[i].startswith('refs'):
+                        i += 1
+                    i += 1 + int(lines[i].split()[1])
+            elif line.startswith('kids'):
+                kids = int(line.split()[1])
+                break
+        here = tuple(base[k] + loc[k] for k in range(3))
+        if not drop.match(name):
+            points.extend((-(p[0] + here[0]), p[1] + here[1], p[2] + here[2]) for p in verts)
+        for _ in range(kids):
+            obj(here)
+
+    while not lines[i].startswith('OBJECT'):
+        i += 1
+    obj((0.0, 0.0, 0.0))
+    return points
+
+
+def write_model(positions, vt, vn, faces, seat, directory=PLAYER):
+    """Writes the figure, moved by -seat (in the OBJ's axes) so that its seat is the origin, as the
+    pilot model's parts, split by height at NECK and WAIST, each triangle by its centroid. Returns how
+    many triangles each part has."""
+    canon = [tuple(round(p[k] - seat[k], 5) + 0.0 for k in range(3)) for p in positions]
+    inside = {'head': lambda y: y >= NECK, 'upper': lambda y: WAIST <= y < NECK, 'lower': lambda y: y < WAIST}
+    os.makedirs(directory, exist_ok=True)
+    counts = {}
+    for part, mesh in PARTS:
+        chosen = [f for f in faces if inside[part](sum(canon[c[0]][1] for c in f) / 3)]
+        maps, lists, lines = ({}, {}, {}), ([], [], []), []
+        for f in chosen:
+            corner = []
+            for c in f:
+                idx = []
+                for k, src in enumerate((canon, vt, vn)):
+                    if c[k] not in maps[k]:
+                        maps[k][c[k]] = len(lists[k])
+                        lists[k].append('%.5f %.5f %.5f' % src[c[k]] if k == 0 else src[c[k]])
+                    idx.append(maps[k][c[k]] + 1)
+                corner.append('%d/%d/%d' % tuple(idx))
+            lines.append('f ' + ' '.join(corner))
+        text = ['# the ww1_pilot_old figure\'s %s, its seat at the origin, by scripts/aces/pilots.py' % part] + \
+               ['v ' + x for x in lists[0]] + ['vt ' + x for x in lists[1]] + ['vn ' + x for x in lists[2]] + \
+               ['usemtl ' + mesh] + lines
+        open('%s/%s.obj' % (directory, part), 'w').write('\n'.join(text) + '\n')
+        counts[part] = len(chosen)
+    if sum(counts.values()) != len(faces):
+        sys.exit('the parts hold %d triangles of the figure\'s %d' % (sum(counts.values()), len(faces)))
+    return counts
+
+
+def write_skin(directory=PLAYER):
+    """Writes default.skin, which dresses each of the model's meshes in SKIN."""
+    open(directory + '/default.skin', 'w').write(''.join('%s,%s\n' % (mesh, SKIN) for part, mesh in PARTS))
+
+
+def figure_seat(figure, path=FIGURE):
+    """Where the figure's own origin, its seat, lies, in the OBJ's axes: the middle of its bounds less
+    the middle of the bounds of FIGURE's kept objects, of which it must be a copy, moved."""
+    a, b = bounds(figure_points(path)), bounds(figure)
+    if any(abs((b[k][1] - b[k][0]) - (a[k][1] - a[k][0])) > 2e-5 for k in range(3)):
+        sys.exit('the figure is not %s moved: their bounds differ in size' % path)
+    return tuple((b[k][0] + b[k][1]) / 2 - (a[k][0] + a[k][1]) / 2 for k in range(3))
+
+
+def model(work):
+    """Writes the pilot model from the reference aircraft's conversion: its figure, its seat the origin."""
+    out = convert(REFERENCE, work)
+    positions, vt, vn, faces, mat = extract(REFERENCE, out, (0.0, 0.0, 0.0))
+    (figure,) = figures(REFERENCE, positions, faces, 1)
+    seat = figure_seat(figure)
+    counts = write_model(positions, vt, vn, faces, seat)
+    write_skin()
+    print('players/pilot: the figure of %s, its seat at %s in the conversion; %s triangles' % (
+        REFERENCE, ['%.5f' % c for c in game(seat)], counts))
+    if not any(os.path.exists('%s/default%s' % (PLAYER, e)) for e in ('.png', '.jpg')):
+        shutil.copy('%s/%s.png' % (out, MATERIAL), PLAYER + '/default.png')
+        text = open('%s/%s.mat' % (out, MATERIAL)).read().replace(mat, SKIN)
+        open(PLAYER + '/default.mat', 'w').write(text)
+        print('players/pilot: default.png and default.mat written; run acmaterials.py on players/pilot')
 
 
 def main():
     if len(sys.argv) < 2:
         sys.exit(__doc__)
-    if sys.argv[1] == '--split':
-        for name in sys.argv[2:] or sorted(CREW):
-            split_crew(name)
+    if sys.argv[1] == '--model':
+        if len(sys.argv) != 3:
+            sys.exit(__doc__)
+        model(sys.argv[2])
         return
     work, names = sys.argv[1], sys.argv[2:] or sorted(CREW)
+    model_middle = middle(model_positions())
     for name in names:
+        if name not in CREW:
+            sys.exit('%s: CREW does not seat it' % name)
         out = convert(name, work)
         obj = read_obj('%s/%s.obj' % (out, stem(name)))
         shipped = shipped_objs(name)
         delta = shift(obj, shipped)
-        n, mat = extract(name, out, 'the ww1_pilot_old figure seated in %s, by scripts/aces/pilots.py' % name, delta)
-        split_crew(name)
+        positions, vt, vn, faces, mat = extract(name, out, delta)
+        seats = ordered_seats(name, figures(name, positions, faces, len(CREW[name])), model_middle)
+        acjson.write_seats(acjson.aircraft_json('%s/%s' % (AIRCRAFT, name)), seats)
         shipped = set().union(*(triangle_keys(o) for o in shipped))
         rest = triangle_keys(obj, skip=(mat,), delta=delta)
-        print('%-11s shifted %s; %d seats, %5d pilot triangles; the rest vs shipped: %d / %d triangles match, %d only here, %d only shipped' % (
-            name, ['%.4f' % d for d in delta], len(CREW[name]), n, len(rest & shipped), len(shipped), len(rest - shipped), len(shipped - rest)))
-        if name == 'spad-s7' or not any(os.path.exists(AIRCRAFT + '/pilot/' + MATERIAL + e) for e in ('.png', '.jpg')):
-            os.makedirs(AIRCRAFT + '/pilot', exist_ok=True)
-            shutil.copy('%s/%s.png' % (out, MATERIAL), AIRCRAFT + '/pilot/')
-            mat_text = open('%s/%s.mat' % (out, MATERIAL)).read().replace(mat, SHARED)
-            open('%s/pilot/%s.mat' % (AIRCRAFT, MATERIAL), 'w').write(mat_text)
+        print('%-11s shifted %s; %d seats, %5d figure triangles; the rest vs shipped: %d / %d triangles match, %d only here, %d only shipped' % (
+            name, ['%.4f' % d for d in delta], len(seats), len(faces), len(rest & shipped), len(shipped), len(rest - shipped), len(shipped - rest)))
 
 
 if __name__ == '__main__':

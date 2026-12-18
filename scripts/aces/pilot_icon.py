@@ -1,0 +1,147 @@
+#!/usr/bin/env python3
+"""Renders a pilot model's icon, players/<model>/<skin>_i.png: a portrait of its head and shoulders, as
+Quetoo's player icons are, 256 pixels square, on a clear background.
+
+The model's head.obj and upper.obj are drawn in the skin's texture (the model's <skin>.jpg or .png),
+lit by a warm light from before them and above and a cool one from their right, with OpenGL's fixed
+function, at four times the size, in a hidden window; and drawn again in white alone, for its
+coverage. The colour of the figure and its coverage are filtered down together, so that its edges are
+neither dark nor fringed. The camera stands before the figure, 28 degrees to its left and 8 above,
+1.75 m from a point on its middle 0.22 m below the top of its head, with a field of view of 17
+degrees.
+
+players/pilot/default_i.png was rendered so, on 2026-12-18.
+
+Usage: python3 scripts/aces/pilot_icon.py [MODEL_DIR [SKIN]]
+  MODEL_DIR  the model's directory (default: target/aces/players/pilot)
+  SKIN       the skin (default: default)
+Needs pygame, PyOpenGL, numpy and Pillow, as quetoo's tools' virtual environment has them
+(quetoo/src/tools/.venv, made by `make install-tools`).
+"""
+import math, os, sys
+from pathlib import Path
+
+import numpy as np
+from PIL import Image
+
+DATA = Path(__file__).resolve().parents[2]
+SIZE = 256
+SCALE = 4
+
+
+def load(path):
+    """An OBJ's triangles, in the game's axes (x forward, y left, z up), with their texcoords and normals."""
+    v, vt, vn, tris = [], [], [], []
+    for line in open(path):
+        k, _, rest = line.strip().partition(' ')
+        if k == 'v':
+            x, y, z = (float(c) for c in rest.split())
+            v.append((x, z, y))
+        elif k == 'vt':
+            s, t = (float(c) for c in rest.split()[:2])
+            vt.append((s, t))
+        elif k == 'vn':
+            x, y, z = (float(c) for c in rest.split())
+            vn.append((x, z, y))
+        elif k == 'f':
+            tris.append([tuple(int(i) - 1 for i in c.split('/')) for c in rest.split()])
+    return v, vt, vn, tris
+
+
+def texture_path(model, skin):
+    for ext in ('.jpg', '.png', '.tga'):
+        path = model / (skin + ext)
+        if path.is_file():
+            return path
+    sys.exit('%s: no texture for the skin %s' % (model, skin))
+
+
+def main():
+    model = Path(sys.argv[1]) if len(sys.argv) > 1 else DATA / 'target' / 'aces' / 'players' / 'pilot'
+    skin = sys.argv[2] if len(sys.argv) > 2 else 'default'
+    out = model / ('%s_i.png' % skin)
+
+    import pygame
+    from OpenGL import GL
+    from OpenGL.GLU import gluLookAt, gluPerspective
+
+    pygame.init()
+    w = h = SIZE * SCALE
+    pygame.display.set_mode((w, h), pygame.DOUBLEBUF | pygame.OPENGL | pygame.HIDDEN)
+
+    image = Image.open(texture_path(model, skin)).convert('RGBA')
+    texture = GL.glGenTextures(1)
+    GL.glBindTexture(GL.GL_TEXTURE_2D, texture)
+    GL.glTexParameteri(GL.GL_TEXTURE_2D, GL.GL_TEXTURE_MIN_FILTER, GL.GL_LINEAR)
+    GL.glTexParameteri(GL.GL_TEXTURE_2D, GL.GL_TEXTURE_MAG_FILTER, GL.GL_LINEAR)
+    GL.glTexImage2D(GL.GL_TEXTURE_2D, 0, GL.GL_RGBA, image.width, image.height, 0, GL.GL_RGBA, GL.GL_UNSIGNED_BYTE,
+                    image.transpose(Image.Transpose.FLIP_TOP_BOTTOM).tobytes())
+
+    meshes = [load(model / ('%s.obj' % part)) for part in ('head', 'upper')]
+
+    # the head's middle, which the portrait centres a little below, to take in the shoulders
+    head = np.array(meshes[0][0])
+    top = head[:, 2].max()
+    centre = np.array([head[:, 0].mean(), head[:, 1].mean(), top - 0.22])
+
+    def draw(lit):
+        GL.glViewport(0, 0, w, h)
+        GL.glClearColor(0, 0, 0, 0)
+        GL.glClear(GL.GL_COLOR_BUFFER_BIT | GL.GL_DEPTH_BUFFER_BIT)
+        GL.glMatrixMode(GL.GL_PROJECTION)
+        GL.glLoadIdentity()
+        gluPerspective(17.0, 1.0, 0.1, 10.0)
+        GL.glMatrixMode(GL.GL_MODELVIEW)
+        GL.glLoadIdentity()
+        # before them, a little to their left and above, looking back at them
+        yaw, pitch, distance = math.radians(28.0), math.radians(8.0), 1.75
+        eye = centre + distance * np.array([math.cos(yaw) * math.cos(pitch), math.sin(yaw) * math.cos(pitch), math.sin(pitch)])
+        gluLookAt(*eye, *centre, 0, 0, 1)
+        GL.glEnable(GL.GL_DEPTH_TEST)
+        if lit:
+            GL.glEnable(GL.GL_TEXTURE_2D)
+            GL.glTexEnvi(GL.GL_TEXTURE_ENV, GL.GL_TEXTURE_ENV_MODE, GL.GL_MODULATE)
+            GL.glEnable(GL.GL_LIGHTING)
+            GL.glEnable(GL.GL_NORMALIZE)
+            GL.glLightModelfv(GL.GL_LIGHT_MODEL_AMBIENT, (0.32, 0.31, 0.30, 1.0))
+            GL.glEnable(GL.GL_LIGHT0)
+            GL.glLightfv(GL.GL_LIGHT0, GL.GL_POSITION, (2.0, 1.4, 2.2, 0.0))
+            GL.glLightfv(GL.GL_LIGHT0, GL.GL_DIFFUSE, (0.95, 0.9, 0.82, 1.0))
+            GL.glEnable(GL.GL_LIGHT1)
+            GL.glLightfv(GL.GL_LIGHT1, GL.GL_POSITION, (0.5, -2.0, 0.6, 0.0))
+            GL.glLightfv(GL.GL_LIGHT1, GL.GL_DIFFUSE, (0.30, 0.34, 0.42, 1.0))
+            GL.glMaterialfv(GL.GL_FRONT_AND_BACK, GL.GL_AMBIENT_AND_DIFFUSE, (1.0, 1.0, 1.0, 1.0))
+            GL.glLightModeli(GL.GL_LIGHT_MODEL_TWO_SIDE, GL.GL_TRUE)
+        else:
+            GL.glDisable(GL.GL_TEXTURE_2D)
+            GL.glDisable(GL.GL_LIGHTING)
+        GL.glColor3f(1, 1, 1)
+        GL.glBegin(GL.GL_TRIANGLES)
+        for v, vt, vn, tris in meshes:
+            for tri in tris:
+                for vi, ti, ni in tri:
+                    GL.glTexCoord2f(*vt[ti])
+                    GL.glNormal3f(*vn[ni])
+                    GL.glVertex3f(*v[vi])
+        GL.glEnd()
+        GL.glFinish()
+        data = GL.glReadPixels(0, 0, w, h, GL.GL_RGB, GL.GL_UNSIGNED_BYTE)
+        return np.frombuffer(bytes(data), np.uint8).reshape(h, w, 3)[::-1].astype(np.float64) / 255.0
+
+    rgb = draw(True)
+    mask = draw(False)[:, :, 0]
+    pygame.quit()
+
+    # filtered down, the colour of the figure alone, and its coverage as alpha
+    def down(a):
+        return a.reshape(SIZE, SCALE, SIZE, SCALE, *a.shape[2:]).mean(axis=(1, 3))
+
+    alpha = down(mask)
+    colour = down(rgb * mask[:, :, None]) / np.maximum(alpha, 1e-6)[:, :, None]
+    rgba = np.dstack([np.clip(colour, 0, 1), alpha])
+    Image.fromarray((rgba * 255 + 0.5).astype(np.uint8), 'RGBA').save(out)
+    print('wrote', out)
+
+
+if __name__ == '__main__':
+    main()

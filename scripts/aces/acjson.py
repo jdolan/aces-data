@@ -1,9 +1,10 @@
 """
 Reads and writes an aircraft's parts, the top-level "parts" of its model's aircraft.json
 (target/aces/models/aircraft/<model>/aircraft.json), for the scripts that lift parts out of an
-airframe: acparts.py, acwheels.py, acbreak.py, xp2obj.py and fbx2obj.py. The format is
-aces-sources' plans/aircraft-json.md; the client game reads the parts by Cg_ReadParts, in quetoo's
-src/cgame/aces/cg_parts.c.
+airframe: acparts.py, acwheels.py, acbreak.py, xp2obj.py and fbx2obj.py; and its seats, the
+top-level "seats", for pilots.py. The format is aces-sources' plans/aircraft-json.md; the client game
+reads the parts by Cg_ReadParts, in quetoo's src/cgame/aces/cg_parts.c, and the game and the client
+game read the seats by Pm_ReadSeats, in src/game/aces/bg_aircraft.c.
 
 aircraft.json is JSON as the game reads it, Objectively's: standard JSON, plus // and /* */
 comments, and optional and trailing commas. It is written by hand, with comments, so no script
@@ -33,9 +34,14 @@ nested in them, each a dict of its keys with its parent's name as "parent" (None
 top), and no "parts". flatten() and nest() turn one into the other. A number read keeps its text
 (Number), so that parts written back as they were read are written as they were.
 
+The seats are an array of objects, each the origin of the pilot model seated there, [x, y, z] in the
+airframe's coordinates, the pilot's first, with a comment before each of a multi-seater's that names
+who sits in it. They are written by hand, and set_seats() replaces only the numbers of each seat's
+"origin", in order, so that the comments, and every other byte, stay.
+
 Usage: python3 scripts/aces/acjson.py [aircraft.json ...]
-  Checks that each file (with none, every aircraft.json of the data) reads, and that its parts,
-  written back as they were read, leave it byte for byte as it was. Writes nothing.
+  Checks that each file (with none, every aircraft.json of the data) reads, and that its parts and
+  its seats, written back as they were read, leave it byte for byte as it was. Writes nothing.
 """
 import glob, json, os, re, sys
 from decimal import Decimal
@@ -207,6 +213,12 @@ def read_parts(path):
 def read_flat(path):
     """The aircraft.json's parts, flattened."""
     return flatten(read_parts(path))
+
+
+def read_seats(path):
+    """The origins of the aircraft.json's seats, in order, each [x, y, z], or none if it has none."""
+    data, _ = load(path)
+    return [seat['origin'] for seat in data.get('seats') or []]
 
 
 def models(flat):
@@ -520,6 +532,67 @@ def model_names(names, aircraft=AIRCRAFT):
     return out
 
 
+def seat_origins(text):
+    """The spans, (start, end), of the "origin" arrays of the text's top-level "seats", in order."""
+    found, _ = members(text)
+    named = [m for m in found if m.name == 'seats']
+    if len(named) != 1:
+        raise ValueError('"seats" is given %d times' % len(named))
+    member = named[0]
+    spans, depth, want, begin = [], 0, None, None
+    for kind, start, end in tokens(text[member.start:member.end]):
+        start, end = start + member.start, end + member.start
+        if kind in ('[', '{'):
+            if want == 'value':
+                if kind != '[' or depth != 2:
+                    raise ValueError('line %d: a seat\'s origin is not [x, y, z]' % line_of(text, start))
+                begin, want = start, None
+            depth += 1
+        elif kind in (']', '}'):
+            depth -= 1
+            if begin is not None and depth == 2:
+                spans.append((begin, end))
+                begin = None
+        elif want == 'colon':
+            want = 'value' if kind == ':' else None
+        elif want == 'value':
+            raise ValueError('line %d: a seat\'s origin is not [x, y, z]' % line_of(text, start))
+        elif kind == 'string' and depth == 2 and json.loads(text[start:end]) == 'origin':
+            want = 'colon'
+    return spans
+
+
+def set_seats(text, origins):
+    """The aircraft.json's text with the origins of its seats, in order, set to the origins given, each
+    [x, y, z], and every other byte as it was, its comments among them. It must have as many seats."""
+    spans = seat_origins(text)
+    if len(spans) != len(origins):
+        raise ValueError('it has %d seats, and %d origins are given: give its "seats" as many first' % (len(spans), len(origins)))
+    out = text
+    for (start, end), origin in sorted(zip(spans, origins), reverse=True):
+        if len(origin) != 3:
+            raise ValueError('a seat\'s origin is [x, y, z], not %r' % (origin,))
+        out = out[:start] + value_text([float(c) if not isinstance(c, Number) else c for c in origin]) + out[end:]
+
+    # proof: the seats read back are the origins, and the rest of the file is as it was
+    before, after = loads(text), loads(out)
+    if canon([seat['origin'] for seat in after['seats']]) != canon(origins):
+        raise ValueError('the seats written do not read back as they were given')
+    for seat in before['seats'] + after['seats']:
+        seat.pop('origin')
+    if before != after:
+        raise ValueError('writing the seats changed more of the file than their origins')
+    return out
+
+
+def write_seats(path, origins):
+    """Writes the origins into the aircraft.json's seats, in order, keeping every other byte."""
+    text = open(path).read()
+    out = set_seats(text, origins)
+    if out != text:
+        open(path, 'w').write(out)
+
+
 # ---------------------------------------------------------------------------------------------------
 
 def check(path):
@@ -533,6 +606,10 @@ def check(path):
         raise ValueError('%s: its parts, written back, differ from line %d' % (path, line + 1))
     if nest(flatten(parts)) != parts:
         raise ValueError('%s: its parts do not flatten and nest back as they were' % path)
+    if 'seats' in data:
+        out = set_seats(text, [seat['origin'] for seat in data['seats']])
+        if out != text:
+            raise ValueError('%s: its seats, written back, differ' % path)
     return len(flatten(parts))
 
 
@@ -541,7 +618,8 @@ def main():
     failed = 0
     for path in paths:
         try:
-            print('%-60s %2d parts, unchanged' % (os.path.relpath(path, DATA), check(path)))
+            print('%-60s %2d parts, %d seats, unchanged' % (os.path.relpath(path, DATA), check(path),
+                                                            len(load(path)[0].get('seats') or [])))
         except ValueError as e:
             print('acjson: %s' % e)
             failed += 1

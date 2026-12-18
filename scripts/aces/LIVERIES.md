@@ -33,11 +33,13 @@ Each aircraft is a directory, `target/aces/models/aircraft/<aircraft>/`:
 - `<aircraft>.obj` is the airframe. `aileron-left.obj`, `elevator.obj` and the other control
   surfaces are lifted out of it by `scripts/aces/acparts.py`, and `wheels.obj` (the main wheels,
   both of them, tyres, spokes and hubs) by `scripts/aces/acwheels.py`. `propeller.obj` and
-  `propeller-hub.obj` hold the propeller. `pilot.obj` is the shared pilot figure.
+  `propeller-hub.obj` hold the propeller. The crew are not the aircraft's: each is the shared
+  pilot model, `target/aces/players/pilot`, which a livery does not paint.
 - `aircraft.json` is the aircraft's spec sheet. Its `parts` say how the control surfaces turn, how
-  the wheels roll and where the wings and tail break away (`acbreak.py`). The scripts that lift parts
-  rewrite only that key, through `scripts/aces/acjson.py`, and keep the rest of the file, comments
-  and all. `model.cfg` says where the eye is.
+  the wheels roll and where the wings and tail break away (`acbreak.py`), and its `seats` where the
+  crew sit (`pilots.py`). The scripts that lift parts rewrite only that key, through
+  `scripts/aces/acjson.py`, and keep the rest of the file, comments and all. `model.cfg` says where
+  the eye is.
 - Each OBJ face group names a material: `usemtl aircraft/<aircraft>/<name>`. That is
   `<name>.mat` beside it, whose `diffusemap` is `<name>.jpg` (or `.png`).
 - `<name>_norm.jpg` and `<name>_spec.jpg` are its normal and specular maps. The engine finds them by
@@ -443,18 +445,20 @@ A livery's `.mat` would be the `dr1.mat` with its own `diffusemap` and `specular
   livery's own (section 3). Name a livery with letters, digits, hyphens and underscores only, in at
   most 31 characters; the name is the file's, and is sent to the other players.
 - **One skin dresses every model of the aircraft:** the airframe, each control surface, the
-  propeller and its hub, by their materials. The pilot figure is not dressed.
+  propeller and its hub, by their materials. The crew, the pilot model, are not dressed.
 - **Textures share by name.** Two liveries of an aircraft may name one replacement, for the
   markings they share. A skin replaces up to 32 materials.
 - **The pilot chooses in the respawn menu**, whose Livery row offers `default` and then every
-  `.skin` file in the aircraft's directory, in order. The choice is the variant of the `skin` user
-  info, `<aircraft>/<livery>`, which the server publishes as the aircraft they fly, so every player
-  sees it. A player who flies one that a client lacks sees the default.
+  `.skin` file in the aircraft's directory, in order. The choice is the variant of the `aircraft`
+  user info, `<aircraft>/<livery>`, which the server publishes in their client info with the aircraft
+  they fly, so every player sees it. A player who flies one that a client lacks sees the default.
+  Their `skin` is their pilot, the pilot model's.
 - **A map parks one with `misc_model`'s `skin` key**: the livery's name, with the aircraft's `.obj`
   as its `model`. Models of one skin are drawn together as before. Only the model it names is
   drawn, not the propeller and control surfaces, which are models of their own.
-- **Bots fly the default** until #1200 chooses one; its place is `G_AircraftLivery` in
-  `src/game/aces/g_module.c`.
+- **Bots fly one of the aircraft's liveries**, the default among them, chosen by their slot, so
+  that a bot keeps its livery from one flight to the next: `G_AircraftLivery` in
+  `src/game/aces/g_aces_aircraft.c`.
 
 ## 5. Pitfalls, measurements and tools
 

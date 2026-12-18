@@ -21,7 +21,10 @@ No shadows, point lights, fog or bloom. --flat draws every normal map flat, to s
               [--fov DEG] [--size WxH] [--name AIRCRAFT] [--flat] [--mark-tangentless]
               [--mask MATERIAL]
 
-Game axes: x nose, y left, z up (the OBJ is written v X Z Y). The pilot is left out unless --pilot.
+Game axes: x nose, y left, z up (the OBJ is written v X Z Y). The crew are the pilot model,
+target/aces/players/pilot, its head, upper and lower body, drawn whole at each of the aircraft.json's
+seats in its default skin, as the client game draws them; the pilot's, the first, is left out unless
+--pilot, as the cockpit view leaves it out.
 The propeller and its hub are placed by the propellers of the aircraft.json in AIRCRAFT_DIR, or, for a
 copy without one, of the data's models/aircraft/<name>/aircraft.json. --name gives the aircraft's
 name for a copy of its directory under another name, to compare two versions. --sun-azimuth keeps the
@@ -36,7 +39,9 @@ spec = importlib.util.spec_from_file_location('acjson', HERE + '/acjson.py')
 acjson = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(acjson)
 
-PILOT_MATERIAL = 'ww1_pilot_old'
+# The pilot model, which sits at each seat, its parts, and the skin that dresses their meshes.
+PLAYER = os.path.normpath(os.path.join(HERE, '..', '..', 'target', 'aces', 'players', 'pilot'))
+PLAYER_PARTS = ('head', 'upper', 'lower')
 BLOCK = re.compile(r'\{(.*?)\}', re.S)
 
 # cappy's light: its light_sun at 3313 197 1138, aimed at 3600 -300 319, and its worldspawn's ambient.
@@ -225,7 +230,7 @@ def main():
     ap.add_argument('--name', help='the aircraft, if not the directory\'s name')
     ap.add_argument('--flat', action='store_true', help='draw every normal map flat')
     ap.add_argument('--pilot', action='store_true',
-                    help='also draw the pilot, pilot.obj, which the cockpit view does not show (crew.obj, the rest of the crew, is drawn always)')
+                    help='also draw the pilot, at the first seat, which the cockpit view does not show (the rest of the crew are drawn always)')
     ap.add_argument('--mark-tangentless', action='store_true', help='paint pixels with no tangent magenta')
     ap.add_argument('--mask', help='also write OUT\'s name with -mask: white where this material is drawn')
     args = ap.parse_args()
@@ -239,13 +244,23 @@ def main():
         spec_path = acjson.aircraft_json(os.path.join(acjson.AIRCRAFT, name))
     craft, _ = acjson.load(spec_path)
     hubs = {p['model']: tuple(float(x) for x in p['hub']) for p in craft['propellers']}
-    P, UV, NN, M, K = [], [], [], [], []
-    for f, path in enumerate(sorted(glob.glob(os.path.join(directory, '*.obj')))):
+    # the airframe's OBJs, a propeller's at its hub, and the pilot model at each seat
+    meshes = []
+    for path in sorted(glob.glob(os.path.join(directory, '*.obj'))):
         base = os.path.basename(path)[:-4]
-        if base == 'pilot' and not args.pilot:
-            continue
         prop = next((h for m, h in hubs.items() if base == m or base == m + '-hub'), None)
-        p, uv, n, mats, idx = load_obj(path, prop or (0.0, 0.0, 0.0))
+        meshes.append((path, prop or (0.0, 0.0, 0.0)))
+    for s, seat in enumerate(craft.get('seats') or []):
+        if s or args.pilot:
+            meshes += [(os.path.join(PLAYER, part + '.obj'), tuple(float(x) for x in seat['origin'])) for part in PLAYER_PARTS]
+    skin = {}
+    for line in open(os.path.join(PLAYER, 'default.skin')):
+        if ',' in line:
+            mesh, material = (x.strip() for x in line.split(',', 1))
+            skin[mesh] = material
+    P, UV, NN, M, K = [], [], [], [], []
+    for f, (path, offset) in enumerate(meshes):
+        p, uv, n, mats, idx = load_obj(path, offset)
         names = sorted(set(mats))
         mid = np.array([names.index(m) for m in mats])
         # The engine dedupes vertices per face group (an OBJ's material): position, UV and normal.
@@ -255,9 +270,9 @@ def main():
     P, UV, NN = np.concatenate(P), np.concatenate(UV), np.concatenate(NN)
     M = np.array(M)
     key = np.unique(np.concatenate(K), axis=0, return_inverse=True)[1].reshape(-1, 3)
-    mats = {m: Material(directory, name, m) for m in set(M) if m != PILOT_MATERIAL}
-    if PILOT_MATERIAL in set(M):                    # the crew's material is the shared one in pilot/
-        mats[PILOT_MATERIAL] = Material(os.path.join(os.path.dirname(directory), 'pilot'), 'pilot', PILOT_MATERIAL)
+    mats = {m: Material(directory, name, m) for m in set(M) if m not in skin}
+    for m in set(M) & set(skin):                    # the crew's meshes wear the pilot model's skin
+        mats[m] = Material(PLAYER, 'pilot', skin[m].rsplit('/', 1)[-1])
     VT, VB, VOK = tangents(P, UV, NN, key)
     tangentless = ~VOK.all(1)
     sky = Sky(args.sky)

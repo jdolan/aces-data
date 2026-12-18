@@ -93,10 +93,13 @@ Usage: python3 scripts/aces/xp2obj.py SRC OUT NAME [options]
   --pilot-at X,Y,Z     where the pilot's mesh is placed in X-Plane's frame (x right, y up, z aft, metres),
                        which the aircraft's .acf says in feet, when the pilot is not an object of the
                        airframe's own mesh
-  --pilot FILE         the author's pilot mesh, which seats the shared figure: with --figure, the
-                       figure's pilot.obj, in another aircraft's frame, and --figure-origin X,Y,Z, the
-                       seat that figure is moved from there, pilot.obj is written with the figure's
-                       head where the author's pilot's head is, by the centroid of the topmost 0.15 m
+  --pilot FILE         the author's pilot mesh, which seats the shared pilot model: the seat where
+                       the model's head is where the author's pilot's head is, by the centroid of the
+                       topmost 0.15 m, is printed, for the first of the "seats" of its aircraft.json.
+                       Nothing of the pilot is written. The model is --figure, the data's
+                       target/aces/players/pilot by default (a directory of head.obj, upper.obj and
+                       lower.obj, or one OBJ), whose seat is --figure-origin X,Y,Z in its own frame,
+                       in the game's axes (default 0,0,0: the pilot model's origin is its seat)
   --offset FILE=X,Y,Z  where the aircraft's .acf places this --object, in X-Plane's frame (x right, y up,
                        z aft) in metres, which the .acf gives in feet: the Albatros D.Va's is several
                        objects, each placed from the aircraft's origin. Its hinges move with it.
@@ -823,27 +826,22 @@ def head(points):
     return pts[pts[:, 2] > pts[:, 2].max() - 0.15].mean(axis=0)
 
 
-def seat_pilot(pilot, figure_path, figure_origin, centre, out, name, at):
-    """Writes the shared pilot figure, moved so that its head is where the author's pilot's is."""
-    ours, lines = [], open(figure_path).read().split('\n')
-    for line in lines:
-        if line.startswith('v '):
-            a, b, c = (float(x) for x in line.split()[1:4])
-            ours.append((a, c, b))                                      # v a b c is (a, c, b)
+def seat_pilot(pilot, figure_path, figure_origin, centre, at):
+    """Prints the seat of the shared pilot model, in the airframe, where its head is the author's
+    pilot's: the first of the "seats" of the aircraft.json. The model is an OBJ, or a directory of the
+    pilot model's parts, whose seat is figure_origin in its own frame."""
+    paths = [os.path.join(figure_path, part + '.obj') for part in ('head', 'upper', 'lower')] \
+        if os.path.isdir(figure_path) else [figure_path]
+    ours = []
+    for path in paths:
+        for line in open(path):
+            if line.startswith('v '):
+                a, b, c = (float(x) for x in line.split()[1:4])
+                ours.append((a, c, b))                                  # v a b c is (a, c, b)
     local = np.array(ours) - np.array(figure_origin)
     theirs = [to_game(np.array(p) + at) for p in pilot.vt[:, :3]]
     seat = head([np.array(p) - np.array(centre) for p in theirs]) - head(local)
-    moved = iter(local + seat)
-    text = []
-    for line in lines:
-        if line.startswith('v '):
-            q = next(moved)
-            line = 'v %.5f %.5f %.5f' % (q[0], q[2], q[1])
-        elif line.startswith('# '):
-            line = '# the ww1_pilot_old figure seated in %s, by scripts/aces/xp2obj.py' % name
-        text.append(line)
-    open(out, 'w').write('\n'.join(text))
-    print('pilot seat (game x y z, in the airframe): %.3f %.3f %.3f' % tuple(seat))
+    print('pilot seat (game x y z, in the airframe), aircraft.json\'s first: { "origin": [%.5f, %.5f, %.5f] }' % tuple(seat))
 
 
 def main():
@@ -1139,10 +1137,9 @@ def main():
         print('propeller hub in %s.obj (game x y z): %.3f %.3f %.3f' % (args.name, *(origin[k] - centre[k] for k in range(3))))
 
     if args.pilot:
-        if not args.figure or not args.figure_origin:
-            fail('--pilot takes --figure and --figure-origin')
-        seat_pilot(load_obj8(os.path.join(args.src, args.pilot)), args.figure, [float(x) for x in args.figure_origin.split(',')],
-                   centre, args.out + '/pilot.obj', args.name, np.array([float(x) for x in args.pilot_at.split(',')]))
+        figure = args.figure or os.path.join(os.path.dirname(os.path.dirname(HERE)), 'target', 'aces', 'players', 'pilot')
+        seat_pilot(load_obj8(os.path.join(args.src, args.pilot)), figure, [float(x) for x in (args.figure_origin or '0,0,0').split(',')],
+                   centre, np.array([float(x) for x in args.pilot_at.split(',')]))
 
     # the textures and their .mat
     used = collections.defaultdict(list)
