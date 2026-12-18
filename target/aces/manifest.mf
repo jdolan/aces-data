@@ -2069,7 +2069,7 @@ d9eca60030a8b6ea4f637105fb6bd50c 57380 players/pilot/default_i.png
 f925ca4e5086e2cc32e96d0d9408fb39 163378 players/pilot/head.obj
 86cc105cce3ffa03ee46314d82a29d96 79018 players/pilot/lower.obj
 cb83dfaec8fd131c02712e8f3af258ad 86342 players/pilot/upper.obj
-1b1020e72e8f2a1ea23ab057169df3e8 807 practice-cappy.lst
+91397cc757cd0717fc3333f62890b9b0 1292 practice-cappy.lst
 745eb5d6ab557f09865c97a60ae56a2c 2271 scenarios/cappy/autumn-1918.ent
 9c72cb53e789345eded455fbbec0081b 1927 scenarios/cappy/summer-1916.ent
 61765e1e508f6b1bb0c13666986335e2 30233 scripts/Aces.fgd
