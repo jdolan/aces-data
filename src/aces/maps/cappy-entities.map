@@ -3,15 +3,7 @@
 // entity 0
 {
 "classname" "worldspawn"
-// brush 0
-{
-( 3627.15 -304.25 312.194271 ) ( 3627.15 -303.25 312.194271 ) ( 3627.15 -304.25 313.194271 ) quake2/concret1 [ 0 1 0 0 ] [ 0 0 -1 0 ] 0 0.03125 0.03125 0 0 0
-( 3627.15 -304.25 312.194271 ) ( 3627.15 -304.25 313.194271 ) ( 3628.15 -304.25 312.194271 ) quake2/concret1 [ 1 0 0 0 ] [ 0 0 -1 0 ] 0 0.03125 0.03125 0 0 0
-( 3627.15 -304.25 312.194271 ) ( 3628.15 -304.25 312.194271 ) ( 3627.15 -303.25 312.194271 ) quake2/concret1 [ 1 0 0 0 ] [ 0 -1 0 0 ] 0 0.03125 0.03125 0 0 0
-( 3632.85 -295.75 315.794271 ) ( 3632.85 -294.75 315.794271 ) ( 3633.85 -295.75 315.794271 ) quake2/concret1 [ 1 0 0 0 ] [ 0 -1 0 0 ] 0 0.03125 0.03125 0 0 0
-( 3632.85 -295.75 315.794271 ) ( 3633.85 -295.75 315.794271 ) ( 3632.85 -295.75 316.794271 ) quake2/concret1 [ 1 0 0 0 ] [ 0 0 -1 0 ] 0 0.03125 0.03125 0 0 0
-( 3632.85 -295.75 315.794271 ) ( 3632.85 -295.75 316.794271 ) ( 3632.85 -294.75 315.794271 ) quake2/concret1 [ 0 1 0 0 ] [ 0 0 -1 0 ] 0 0.03125 0.03125 0 0 0
-}
+"ambient" "0.666"
 }
 // entity 1
 {
@@ -21,25 +13,19 @@
 }
 // entity 2
 {
-"classname" "info_player_deathmatch"
-"origin" "3600 -300 1380"
-"angle" "37"
-}
-// entity 3
-{
 "classname" "light_sun"
 "origin" "3313 197 1138"
 "target" "sun"
 "color" "1 0.95 0.85"
-"intensity" "0.9"
+"intensity" "1.9"
 }
-// entity 4
+// entity 3
 {
 "classname" "info_null"
 "origin" "3600 -300 319"
 "targetname" "sun"
 }
-// entity 5
+// entity 4
 {
 "classname" "misc_vegetation"
 "origin" "0 0 1000"
@@ -52,7 +38,7 @@
 "keep_out" "3600 -300 80 -6821.5 3318.5 600 6637.1 1290.5 600"
 "seed" "1"
 }
-// entity 6
+// entity 5
 {
 "classname" "misc_vegetation"
 "origin" "0 0 1000"
@@ -65,7 +51,7 @@
 "keep_out" "3600 -300 80 -6821.5 3318.5 600 6637.1 1290.5 600"
 "seed" "2"
 }
-// entity 7
+// entity 6
 {
 "classname" "misc_vegetation"
 "origin" "0 0 1000"
@@ -78,7 +64,7 @@
 "keep_out" "3600 -300 80 -6821.5 3318.5 600 6637.1 1290.5 600"
 "seed" "3"
 }
-// entity 8
+// entity 7
 {
 "classname" "misc_vegetation"
 "origin" "0 0 1000"
@@ -91,7 +77,7 @@
 "keep_out" "3600 -300 80 -6821.5 3318.5 600 6637.1 1290.5 600"
 "seed" "4"
 }
-// entity 9
+// entity 8
 {
 "classname" "misc_vegetation"
 "origin" "0 0 1000"
@@ -104,7 +90,7 @@
 "keep_out" "3600 -300 80 -6821.5 3318.5 600 6637.1 1290.5 600"
 "seed" "5"
 }
-// entity 10
+// entity 9
 {
 "classname" "misc_vegetation"
 "origin" "0 0 1000"
@@ -117,7 +103,7 @@
 "keep_out" "3600 -300 80 -6821.5 3318.5 600 6637.1 1290.5 600"
 "seed" "6"
 }
-// entity 11
+// entity 10
 {
 "classname" "misc_vegetation"
 "origin" "0 0 1000"
@@ -130,7 +116,7 @@
 "keep_out" "3600 -300 80 -6821.5 3318.5 600 6637.1 1290.5 600"
 "seed" "7"
 }
-// entity 12
+// entity 11
 {
 "classname" "misc_vegetation"
 "origin" "0 0 1000"
@@ -143,7 +129,7 @@
 "keep_out" "3600 -300 80 -6821.5 3318.5 600 6637.1 1290.5 600"
 "seed" "8"
 }
-// entity 13
+// entity 12
 {
 "classname" "misc_vegetation"
 "origin" "0 0 1000"
@@ -156,7 +142,7 @@
 "keep_out" "3600 -300 80 -6821.5 3318.5 600 6637.1 1290.5 600"
 "seed" "9"
 }
-// entity 14
+// entity 13
 {
 "classname" "misc_vegetation"
 "origin" "0 0 1000"
@@ -169,7 +155,7 @@
 "keep_out" "3600 -300 80 -6821.5 3318.5 600 6637.1 1290.5 600"
 "seed" "10"
 }
-// entity 15
+// entity 14
 {
 "classname" "misc_vegetation"
 "origin" "0 0 1000"
@@ -182,7 +168,7 @@
 "keep_out" "3600 -300 80 -6821.5 3318.5 600 6637.1 1290.5 600"
 "seed" "11"
 }
-// entity 16
+// entity 15
 {
 "classname" "misc_vegetation"
 "origin" "0 0 1000"
@@ -195,7 +181,7 @@
 "keep_out" "3600 -300 80 -6821.5 3318.5 600 6637.1 1290.5 600"
 "seed" "12"
 }
-// entity 17
+// entity 16
 {
 "classname" "misc_vegetation"
 "origin" "0 0 1000"
@@ -208,7 +194,7 @@
 "keep_out" "3600 -300 80 -6821.5 3318.5 600 6637.1 1290.5 600"
 "seed" "13"
 }
-// entity 18
+// entity 17
 {
 "classname" "misc_vegetation"
 "origin" "0 0 1000"
@@ -221,7 +207,7 @@
 "keep_out" "3600 -300 80 -6821.5 3318.5 600 6637.1 1290.5 600"
 "seed" "14"
 }
-// entity 19
+// entity 18
 {
 "classname" "misc_vegetation"
 "origin" "0 0 1000"
@@ -234,7 +220,7 @@
 "keep_out" "3600 -300 80 -6821.5 3318.5 600 6637.1 1290.5 600"
 "seed" "15"
 }
-// entity 20
+// entity 19
 {
 "classname" "misc_vegetation"
 "origin" "0 0 1000"
@@ -247,7 +233,7 @@
 "keep_out" "3600 -300 80 -6821.5 3318.5 600 6637.1 1290.5 600"
 "seed" "16"
 }
-// entity 21
+// entity 20
 {
 "classname" "misc_vegetation"
 "origin" "0 0 1000"
@@ -260,7 +246,7 @@
 "keep_out" "3600 -300 80 -6821.5 3318.5 600 6637.1 1290.5 600"
 "seed" "17"
 }
-// entity 22
+// entity 21
 {
 "classname" "misc_vegetation"
 "origin" "0 0 1000"
@@ -273,7 +259,7 @@
 "keep_out" "3600 -300 80 -6821.5 3318.5 600 6637.1 1290.5 600"
 "seed" "18"
 }
-// entity 23
+// entity 22
 {
 "classname" "misc_vegetation"
 "origin" "0 0 1000"
@@ -286,7 +272,7 @@
 "keep_out" "3600 -300 80 -6821.5 3318.5 600 6637.1 1290.5 600"
 "seed" "19"
 }
-// entity 24
+// entity 23
 {
 "classname" "misc_vegetation"
 "origin" "0 0 1000"
@@ -299,106 +285,123 @@
 "keep_out" "3600 -300 80 -6821.5 3318.5 600 6637.1 1290.5 600"
 "seed" "20"
 }
+// entity 24
+{
+"classname" "info_aircraft_spawn"
+"target" "air_chuignes"
+"origin" "-6500 -120 1400"
+"angles" "0 0 0"
+}
 // entity 25
 {
-"classname" "info_player_team1"
-"origin" "-6500 -120 1400"
+"classname" "info_aircraft_spawn"
+"target" "air_chuignes"
+"origin" "-6500 -40 1400"
 "angles" "0 0 0"
 }
 // entity 26
 {
-"classname" "info_player_team1"
-"origin" "-6500 -40 1400"
+"classname" "info_aircraft_spawn"
+"target" "air_chuignes"
+"origin" "-6500 40 1400"
 "angles" "0 0 0"
 }
 // entity 27
 {
-"classname" "info_player_team1"
-"origin" "-6500 40 1400"
+"classname" "info_aircraft_spawn"
+"target" "air_chuignes"
+"origin" "-6500 120 1400"
 "angles" "0 0 0"
 }
 // entity 28
 {
-"classname" "info_player_team1"
-"origin" "-6500 120 1400"
+"classname" "info_aircraft_spawn"
+"target" "air_chuignes"
+"origin" "-6560 -120 1430"
 "angles" "0 0 0"
 }
 // entity 29
 {
-"classname" "info_player_team1"
-"origin" "-6560 -120 1430"
+"classname" "info_aircraft_spawn"
+"target" "air_chuignes"
+"origin" "-6560 -40 1430"
 "angles" "0 0 0"
 }
 // entity 30
 {
-"classname" "info_player_team1"
-"origin" "-6560 -40 1430"
+"classname" "info_aircraft_spawn"
+"target" "air_chuignes"
+"origin" "-6560 40 1430"
 "angles" "0 0 0"
 }
 // entity 31
 {
-"classname" "info_player_team1"
-"origin" "-6560 40 1430"
+"classname" "info_aircraft_spawn"
+"target" "air_chuignes"
+"origin" "-6560 120 1430"
 "angles" "0 0 0"
 }
 // entity 32
 {
-"classname" "info_player_team1"
-"origin" "-6560 120 1430"
-"angles" "0 0 0"
+"classname" "info_aircraft_spawn"
+"target" "air_dompierre"
+"origin" "6500 -120 1400"
+"angles" "0 180 0"
 }
 // entity 33
 {
-"classname" "info_player_team2"
-"origin" "6500 -120 1400"
+"classname" "info_aircraft_spawn"
+"target" "air_dompierre"
+"origin" "6500 -40 1400"
 "angles" "0 180 0"
 }
 // entity 34
 {
-"classname" "info_player_team2"
-"origin" "6500 -40 1400"
+"classname" "info_aircraft_spawn"
+"target" "air_dompierre"
+"origin" "6500 40 1400"
 "angles" "0 180 0"
 }
 // entity 35
 {
-"classname" "info_player_team2"
-"origin" "6500 40 1400"
+"classname" "info_aircraft_spawn"
+"target" "air_dompierre"
+"origin" "6500 120 1400"
 "angles" "0 180 0"
 }
 // entity 36
 {
-"classname" "info_player_team2"
-"origin" "6500 120 1400"
+"classname" "info_aircraft_spawn"
+"target" "air_dompierre"
+"origin" "6560 -120 1430"
 "angles" "0 180 0"
 }
 // entity 37
 {
-"classname" "info_player_team2"
-"origin" "6560 -120 1430"
+"classname" "info_aircraft_spawn"
+"target" "air_dompierre"
+"origin" "6560 -40 1430"
 "angles" "0 180 0"
 }
 // entity 38
 {
-"classname" "info_player_team2"
-"origin" "6560 -40 1430"
+"classname" "info_aircraft_spawn"
+"target" "air_dompierre"
+"origin" "6560 40 1430"
 "angles" "0 180 0"
 }
 // entity 39
 {
-"classname" "info_player_team2"
-"origin" "6560 40 1430"
+"classname" "info_aircraft_spawn"
+"target" "air_dompierre"
+"origin" "6560 120 1430"
 "angles" "0 180 0"
 }
 // entity 40
 {
-"classname" "info_player_team2"
-"origin" "6560 120 1430"
-"angles" "0 180 0"
-}
-// entity 41
-{
 "classname" "func_aerodrome_team1"
 "name" "Bertangles"
+"targetname" "bertangles"
 // brush 0
 {
 ( -7190.23 3134.14 519.14 ) ( -7190.23 3135.14 519.14 ) ( -7190.23 3134.14 520.14 ) common/trigger [ 0 1 0 0 ] [ 0 0 -1 0 ] 0 1 1 0 0 0
@@ -409,58 +412,67 @@
 ( -6452.77 3502.86 549.14 ) ( -6452.77 3502.86 550.14 ) ( -6452.77 3503.86 549.14 ) common/trigger [ 0 1 0 0 ] [ 0 0 -1 0 ] 0 1 1 0 0 0
 }
 }
+// entity 41
+{
+"classname" "info_aircraft_spawn"
+"target" "bertangles"
+"origin" "-7150.23 3196 526.14"
+"angles" "0 0 0"
+}
 // entity 42
 {
-"classname" "info_player_team1"
-"origin" "-7150.23 3196 526.14"
+"classname" "info_aircraft_spawn"
+"target" "bertangles"
+"origin" "-7150.23 3231 526.14"
 "angles" "0 0 0"
 }
 // entity 43
 {
-"classname" "info_player_team1"
-"origin" "-7150.23 3231 526.14"
+"classname" "info_aircraft_spawn"
+"target" "bertangles"
+"origin" "-7150.23 3266 526.14"
 "angles" "0 0 0"
 }
 // entity 44
 {
-"classname" "info_player_team1"
-"origin" "-7150.23 3266 526.14"
+"classname" "info_aircraft_spawn"
+"target" "bertangles"
+"origin" "-7150.23 3301 526.14"
 "angles" "0 0 0"
 }
 // entity 45
 {
-"classname" "info_player_team1"
-"origin" "-7150.23 3301 526.14"
+"classname" "info_aircraft_spawn"
+"target" "bertangles"
+"origin" "-7150.23 3336 526.14"
 "angles" "0 0 0"
 }
 // entity 46
 {
-"classname" "info_player_team1"
-"origin" "-7150.23 3336 526.14"
+"classname" "info_aircraft_spawn"
+"target" "bertangles"
+"origin" "-7150.23 3371 526.14"
 "angles" "0 0 0"
 }
 // entity 47
 {
-"classname" "info_player_team1"
-"origin" "-7150.23 3371 526.14"
+"classname" "info_aircraft_spawn"
+"target" "bertangles"
+"origin" "-7150.23 3406 526.14"
 "angles" "0 0 0"
 }
 // entity 48
 {
-"classname" "info_player_team1"
-"origin" "-7150.23 3406 526.14"
+"classname" "info_aircraft_spawn"
+"target" "bertangles"
+"origin" "-7150.23 3441 526.14"
 "angles" "0 0 0"
 }
 // entity 49
 {
-"classname" "info_player_team1"
-"origin" "-7150.23 3441 526.14"
-"angles" "0 0 0"
-}
-// entity 50
-{
 "classname" "func_aerodrome_team2"
 "name" "Cappy"
+"targetname" "cappy"
 // brush 0
 {
 ( 6268.37 1106.14 416.94 ) ( 6268.37 1107.14 416.94 ) ( 6268.37 1106.14 417.94 ) common/trigger [ 0 1 0 0 ] [ 0 0 -1 0 ] 0 1 1 0 0 0
@@ -471,55 +483,63 @@
 ( 7005.83 1474.86 446.94 ) ( 7005.83 1474.86 447.94 ) ( 7005.83 1475.86 446.94 ) common/trigger [ 0 1 0 0 ] [ 0 0 -1 0 ] 0 1 1 0 0 0
 }
 }
+// entity 50
+{
+"classname" "info_aircraft_spawn"
+"target" "cappy"
+"origin" "6965.83 1168 423.94"
+"angles" "0 180 0"
+}
 // entity 51
 {
-"classname" "info_player_team2"
-"origin" "6965.83 1168 423.94"
+"classname" "info_aircraft_spawn"
+"target" "cappy"
+"origin" "6965.83 1203 423.94"
 "angles" "0 180 0"
 }
 // entity 52
 {
-"classname" "info_player_team2"
-"origin" "6965.83 1203 423.94"
+"classname" "info_aircraft_spawn"
+"target" "cappy"
+"origin" "6965.83 1238 423.94"
 "angles" "0 180 0"
 }
 // entity 53
 {
-"classname" "info_player_team2"
-"origin" "6965.83 1238 423.94"
+"classname" "info_aircraft_spawn"
+"target" "cappy"
+"origin" "6965.83 1273 423.94"
 "angles" "0 180 0"
 }
 // entity 54
 {
-"classname" "info_player_team2"
-"origin" "6965.83 1273 423.94"
+"classname" "info_aircraft_spawn"
+"target" "cappy"
+"origin" "6965.83 1308 423.94"
 "angles" "0 180 0"
 }
 // entity 55
 {
-"classname" "info_player_team2"
-"origin" "6965.83 1308 423.94"
+"classname" "info_aircraft_spawn"
+"target" "cappy"
+"origin" "6965.83 1343 423.94"
 "angles" "0 180 0"
 }
 // entity 56
 {
-"classname" "info_player_team2"
-"origin" "6965.83 1343 423.94"
+"classname" "info_aircraft_spawn"
+"target" "cappy"
+"origin" "6965.83 1378 423.94"
 "angles" "0 180 0"
 }
 // entity 57
 {
-"classname" "info_player_team2"
-"origin" "6965.83 1378 423.94"
-"angles" "0 180 0"
-}
-// entity 58
-{
-"classname" "info_player_team2"
+"classname" "info_aircraft_spawn"
+"target" "cappy"
 "origin" "6965.83 1413 423.94"
 "angles" "0 180 0"
 }
-// entity 59
+// entity 58
 {
 "classname" "misc_grass"
 "origin" "0 0 1000"
@@ -533,7 +553,7 @@
 "radius" "300"
 "seed" "1"
 }
-// entity 60
+// entity 59
 {
 "classname" "misc_grass"
 "origin" "0 0 1000"
@@ -547,7 +567,7 @@
 "radius" "300"
 "seed" "2"
 }
-// entity 61
+// entity 60
 {
 "classname" "misc_grass"
 "origin" "0 0 1000"
@@ -561,75 +581,105 @@
 "radius" "300"
 "seed" "3"
 }
-// entity 62
+// entity 61
 {
 "classname" "misc_balloon_team1"
 "origin" "-4300 -2600 1500"
 "angle" "200"
 }
-// entity 63
+// entity 62
 {
 "classname" "misc_balloon_team1"
 "origin" "-3400 400 1500"
 "angle" "180"
 }
-// entity 64
+// entity 63
 {
 "classname" "misc_balloon_team1"
 "origin" "-2600 2900 1500"
 "angle" "160"
 }
-// entity 65
+// entity 64
 {
 "classname" "misc_balloon_team2"
 "origin" "4300 -2900 1500"
 "angle" "160"
 }
-// entity 66
+// entity 65
 {
 "classname" "misc_balloon_team2"
 "origin" "3300 100 1500"
 "angle" "180"
 }
-// entity 67
+// entity 66
 {
 "classname" "misc_balloon_team2"
 "origin" "2600 2600 1500"
 "angle" "200"
 }
-// entity 68
+// entity 67
 {
 "classname" "info_landmark"
 "name" "Eclusier"
 "origin" "1720 6810 605"
 }
-// entity 69
+// entity 68
 {
 "classname" "info_landmark"
 "name" "Chuignes"
 "origin" "-4460 5610 775"
 }
-// entity 70
+// entity 69
 {
 "classname" "info_landmark"
 "name" "Dompierre"
 "origin" "3625 2554 458"
 }
-// entity 71
+// entity 70
 {
 "classname" "info_landmark"
 "name" "Frise"
 "origin" "1149 -3912 452"
 }
-// entity 72
+// entity 71
 {
 "classname" "info_landmark"
 "name" "Herbecourt"
 "origin" "5718 -4960 509"
 }
-// entity 73
+// entity 72
 {
 "classname" "info_landmark"
 "name" "Suzanne"
 "origin" "-4621 -6998 383"
+}
+// entity 73
+{
+"classname" "func_aerodrome_team1"
+"name" "Air start near Chuignes"
+"targetname" "air_chuignes"
+// brush 0
+{
+( -6620 -200 1380 ) ( -6620 -199 1380 ) ( -6620 -200 1381 ) common/trigger [ 0 1 0 0 ] [ 0 0 -1 0 ] 0 1 1 0 0 0
+( -6620 -200 1380 ) ( -6620 -200 1381 ) ( -6619 -200 1380 ) common/trigger [ 1 0 0 0 ] [ 0 0 -1 0 ] 0 1 1 0 0 0
+( -6620 -200 1380 ) ( -6619 -200 1380 ) ( -6620 -199 1380 ) common/trigger [ 1 0 0 0 ] [ 0 -1 0 0 ] 0 1 1 0 0 0
+( -6440 200 1450 ) ( -6440 201 1450 ) ( -6439 200 1450 ) common/trigger [ 1 0 0 0 ] [ 0 -1 0 0 ] 0 1 1 0 0 0
+( -6440 200 1450 ) ( -6439 200 1450 ) ( -6440 200 1451 ) common/trigger [ 1 0 0 0 ] [ 0 0 -1 0 ] 0 1 1 0 0 0
+( -6440 200 1450 ) ( -6440 200 1451 ) ( -6440 201 1450 ) common/trigger [ 0 1 0 0 ] [ 0 0 -1 0 ] 0 1 1 0 0 0
+}
+}
+// entity 74
+{
+"classname" "func_aerodrome_team2"
+"name" "Air start near Dompierre"
+"targetname" "air_dompierre"
+// brush 0
+{
+( 6440 -200 1380 ) ( 6440 -199 1380 ) ( 6440 -200 1381 ) common/trigger [ 0 1 0 0 ] [ 0 0 -1 0 ] 0 1 1 0 0 0
+( 6440 -200 1380 ) ( 6440 -200 1381 ) ( 6441 -200 1380 ) common/trigger [ 1 0 0 0 ] [ 0 0 -1 0 ] 0 1 1 0 0 0
+( 6440 -200 1380 ) ( 6441 -200 1380 ) ( 6440 -199 1380 ) common/trigger [ 1 0 0 0 ] [ 0 -1 0 0 ] 0 1 1 0 0 0
+( 6620 200 1450 ) ( 6620 201 1450 ) ( 6621 200 1450 ) common/trigger [ 1 0 0 0 ] [ 0 -1 0 0 ] 0 1 1 0 0 0
+( 6620 200 1450 ) ( 6621 200 1450 ) ( 6620 200 1451 ) common/trigger [ 1 0 0 0 ] [ 0 0 -1 0 ] 0 1 1 0 0 0
+( 6620 200 1450 ) ( 6620 200 1451 ) ( 6620 201 1450 ) common/trigger [ 0 1 0 0 ] [ 0 0 -1 0 ] 0 1 1 0 0 0
+}
 }

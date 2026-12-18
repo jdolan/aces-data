@@ -86,7 +86,7 @@ bsp: all
 # across, and about a third of them stand alone in the fields. They are not in the map: cappy-entities.map
 # holds a misc_vegetation for each species, which the client game scatters as the level loads, from
 # the terrain map beside the map, as many as each player's cg_vegetationDensity asks. They keep clear of the
-# spawn points and the Camel box beside them, and of the buildings. The spawn points face a wood 600 m
+# spawn points, and of the buildings. The spawn points face a wood 600 m
 # away, so that the size of the trees, and their shadows, can be judged at once.
 #
 # Grass grows in the fields, in tufts a pilot judges height by in a landing. cappy-entities.map holds one
@@ -114,7 +114,7 @@ bsp: all
 # field from them, where a pilot waiting to take off sees it ahead of the left wing, 130 m from the nearest
 # hangar, on the levelled ground at the field's level: Bertangles' on its north edge, Cappy's on its south.
 #
-# cappy-entities.map holds the entities placed by hand: the spawn points, the sun, the Camel box, and the trees'
+# cappy-entities.map holds the entities placed by hand: the spawn points, the sun, and the trees'
 # misc_vegetations. Each side's team spawns in the air at its own end, 13 km apart, in two ranks of four
 # at 1400 m, above the highest ground: the Entente's, team 1, in the west, facing east, and the Central
 # Powers', team 2, in the east, facing west. Each also starts eight on the ground, lined up 35 m apart at
