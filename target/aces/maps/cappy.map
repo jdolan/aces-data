@@ -329582,4339 +329582,7219 @@
 }
 // entity 75
 {
+"classname" "misc_sound"
+"origin" "0 0 100"
+"sound" "ambient/birds_day"
+"attenuation" "none"
+"volume" "0.5"
+"ceiling" "100"
+"sun" "-4 100"
+"fade" "8"
+"seasons" "spring summer:.9 autumn:.55 winter:.25"
+"rain" ".25"
+"snow" ".1"
+}
+// entity 76
+{
+"classname" "misc_sound"
+"origin" "0 0 100"
+"sound" "ambient/birds_dawn"
+"attenuation" "none"
+"volume" "0.5"
+"ceiling" "100"
+"sun" "-6 12"
+"fade" "6"
+"seasons" "spring summer:.8 autumn:.3 winter:.05"
+"rain" ".2"
+"snow" "0"
+}
+// entity 77
+{
+"classname" "misc_sound"
+"origin" "0 0 100"
+"sound" "ambient/crickets_a"
+"attenuation" "none"
+"volume" "0.45"
+"ceiling" "100"
+"sun" "-90 0"
+"fade" "8"
+"seasons" "summer autumn:.4 spring:.15"
+"rain" ".35"
+"snow" "0"
+}
+// entity 78
+{
+"classname" "misc_sound"
+"origin" "0 0 100"
+"sound" "ambient/crickets_b"
+"attenuation" "none"
+"volume" "0.35"
+"ceiling" "100"
+"sun" "-90 0"
+"fade" "8"
+"seasons" "summer autumn:.4 spring:.15"
+"rain" ".35"
+"snow" "0"
+}
+// entity 79
+{
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/postmill/postmill.obj"
 "origin" "1616.2 6920.1 620.67"
 "angles" "0 33.3 0"
 }
-// entity 76
+// entity 80
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/chapel/chapel.obj"
 "origin" "-4668.3 5590.4 760.1"
 "angles" "0 342.8 0"
 }
-// entity 77
+// entity 81
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/church/church.obj"
 "origin" "3552.8 2555 462.89"
 "angles" "0 285.6 0"
 }
-// entity 78
+// entity 82
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/church/church.obj"
 "origin" "1193.9 -3774.7 453.48"
 "angles" "0 344.4 0"
 }
-// entity 79
+// entity 83
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/chapel/chapel.obj"
 "origin" "5761.8 -5032.1 506.65"
 "angles" "0 51.4 0"
 }
-// entity 80
+// entity 84
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/chapel/chapel.obj"
 "origin" "-4818.1 -6966.5 394.56"
 "angles" "0 321.4 0"
 }
-// entity 81
+// entity 85
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/timberhouse/timberhouse.obj"
 "origin" "5695.7 -4908.9 506.98"
 "angles" "0 227.6 0"
 }
-// entity 82
+// entity 86
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/farmhouse3/farmhouse3.obj"
 "origin" "1709.8 6938.9 617.58"
 "angles" "0 178.5 0"
 }
-// entity 83
+// entity 87
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/farmhouse3/farmhouse3.obj"
 "origin" "3537.6 2459.6 469.15"
 "angles" "0 46.5 0"
 }
-// entity 84
+// entity 88
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/cottage/cottage.obj"
 "origin" "1717 6741.1 597.23"
 "angles" "0 13.6 0"
 }
-// entity 85
+// entity 89
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/logshed/logshed.obj"
 "origin" "1705.5 6738.3 597.84"
 "angles" "0 13.6 0"
 }
-// entity 86
+// entity 90
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/woodhouse1/woodhouse1.obj"
 "origin" "-4742.9 -6970.2 391.04"
 "angles" "0 219 0"
 }
-// entity 87
+// entity 91
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/woodhouse1/woodhouse1.obj"
 "origin" "3633 2556.8 458.86"
 "angles" "0 142.7 0"
 }
-// entity 88
+// entity 92
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/woodhouse3/woodhouse3.obj"
 "origin" "6003.8 -5005.9 505.14"
 "angles" "0 90 0"
 }
-// entity 89
+// entity 93
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/farmhouse3/farmhouse3.obj"
 "origin" "1692 6978.5 621.99"
 "angles" "0 229.6 0"
 }
-// entity 90
+// entity 94
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/shed/shed.obj"
 "origin" "1698.8 6986.4 622.48"
 "angles" "0 229.6 0"
 }
-// entity 91
+// entity 95
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/townhouse/townhouse.obj"
 "origin" "5987.9 -4984.1 505.96"
 "angles" "0 270 0"
 }
-// entity 92
+// entity 96
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/stonehouse/stonehouse.obj"
 "origin" "3522.3 2492.6 468.44"
 "angles" "0 4 0"
 }
-// entity 93
+// entity 97
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/shed/shed.obj"
 "origin" "3513.1 2491.9 469.13"
 "angles" "0 4 0"
 }
-// entity 94
+// entity 98
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/slatehouse/slatehouse.obj"
 "origin" "-4593.5 5536.7 764.14"
 "angles" "0 130.7 0"
 }
-// entity 95
+// entity 99
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/shed/shed.obj"
 "origin" "-4587 5529.2 764.37"
 "angles" "0 130.7 0"
 }
-// entity 96
+// entity 100
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/woodhouse1/woodhouse1.obj"
 "origin" "5831.4 -4969.4 508.19"
 "angles" "0 213.8 0"
 }
-// entity 97
+// entity 101
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/ruin_farmhouse/ruin_farmhouse.obj"
 "origin" "1144.4 -3878.8 453.06"
 "angles" "0 316 0"
 }
-// entity 98
+// entity 102
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/logshed/logshed.obj"
 "origin" "1135.8 -3870.5 453.16"
 "angles" "0 316 0"
 }
-// entity 99
+// entity 103
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/farmhouse3/farmhouse3.obj"
 "origin" "5678.7 -4894.3 506.2"
 "angles" "0 229.7 0"
 }
-// entity 100
+// entity 104
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/shed/shed.obj"
 "origin" "5685.5 -4886.3 506.21"
 "angles" "0 229.7 0"
 }
-// entity 101
+// entity 105
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/cottage/cottage.obj"
 "origin" "1406.4 -3896.5 457.1"
 "angles" "0 247 0"
 }
-// entity 102
+// entity 106
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/slatehouse/slatehouse.obj"
 "origin" "1152 -3919 452.25"
 "angles" "0 345.2 0"
 }
-// entity 103
+// entity 107
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/slatehouse/slatehouse.obj"
 "origin" "5604 -5094.5 503.93"
 "angles" "0 121.4 0"
 }
-// entity 104
+// entity 108
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/slatehouse/slatehouse.obj"
 "origin" "1146 -3982.7 452.35"
 "angles" "0 0 0"
 }
-// entity 105
+// entity 109
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/shed/shed.obj"
 "origin" "1136.2 -3982.7 452.51"
 "angles" "0 0 0"
 }
-// entity 106
+// entity 110
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/slatehouse/slatehouse.obj"
 "origin" "1660.5 6892.2 615.48"
 "angles" "0 87.9 0"
 }
-// entity 107
+// entity 111
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/stonehouse/stonehouse.obj"
 "origin" "-4656.4 -6985.9 384.67"
 "angles" "0 270 0"
 }
-// entity 108
+// entity 112
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/cottage/cottage.obj"
 "origin" "-4768.4 -7208.5 396.86"
 "angles" "0 180 0"
 }
-// entity 109
+// entity 113
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/shed/shed.obj"
 "origin" "-4758.9 -7208.5 395.56"
 "angles" "0 180 0"
 }
-// entity 110
+// entity 114
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/woodhouse4/woodhouse4.obj"
 "origin" "-4571.2 -6999.2 377.62"
 "angles" "0 246.4 0"
 }
-// entity 111
+// entity 115
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/logshed/logshed.obj"
 "origin" "-4566.6 -6988.5 377.36"
 "angles" "0 246.4 0"
 }
-// entity 112
+// entity 116
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/slatehouse/slatehouse.obj"
 "origin" "1343 -3864.4 456.15"
 "angles" "0 232.7 0"
 }
-// entity 113
+// entity 117
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/dovecote/dovecote.obj"
 "origin" "1343.9 -3886.8 455.32"
 "angles" "0 56.9 0"
 }
-// entity 114
+// entity 118
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/cottage/cottage.obj"
 "origin" "3616 2568.1 459.35"
 "angles" "0 327 0"
 }
-// entity 115
+// entity 119
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/shed/shed.obj"
 "origin" "3608.1 2573.3 459.58"
 "angles" "0 327 0"
 }
-// entity 116
+// entity 120
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/thatchcottage/thatchcottage.obj"
 "origin" "5765.8 -4956.8 508.27"
 "angles" "0 283.8 0"
 }
-// entity 117
+// entity 121
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/shed/shed.obj"
 "origin" "5763.6 -4947.8 508.08"
 "angles" "0 283.8 0"
 }
-// entity 118
+// entity 122
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/timberhouse2/timberhouse2.obj"
 "origin" "1206.9 -3815.8 453.55"
 "angles" "0 346.7 0"
 }
-// entity 119
+// entity 123
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/shed/shed.obj"
 "origin" "1196.8 -3813.4 453.49"
 "angles" "0 346.7 0"
 }
-// entity 120
+// entity 124
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/woodhouse2/woodhouse2.obj"
 "origin" "1163.4 -3858 453.31"
 "angles" "0 317.2 0"
 }
-// entity 121
+// entity 125
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/cottage/cottage.obj"
 "origin" "-4649 5616.1 762.02"
 "angles" "0 307.7 0"
 }
-// entity 122
+// entity 126
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/stonehouse/stonehouse.obj"
 "origin" "3651.1 2658.9 456.37"
 "angles" "0 351.2 0"
 }
-// entity 123
+// entity 127
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/timberhouse2/timberhouse2.obj"
 "origin" "3673.4 2667 455.52"
 "angles" "0 179.5 0"
 }
-// entity 124
+// entity 128
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/woodhouse4/woodhouse4.obj"
 "origin" "5707 -4944.1 508.05"
 "angles" "0 51.6 0"
 }
-// entity 125
+// entity 129
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/shed/shed.obj"
 "origin" "5701.1 -4951.4 508.05"
 "angles" "0 51.6 0"
 }
-// entity 126
+// entity 130
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/stonehouse/stonehouse.obj"
 "origin" "1393.2 -3912.4 456.24"
 "angles" "0 71.8 0"
 }
-// entity 127
+// entity 131
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/logshed/logshed.obj"
 "origin" "1389.6 -3923.4 455.82"
 "angles" "0 71.8 0"
 }
-// entity 128
+// entity 132
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/woodhouse4/woodhouse4.obj"
 "origin" "1098.3 -3951.6 453.13"
 "angles" "0 135 0"
 }
-// entity 129
+// entity 133
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/thatchcottage/thatchcottage.obj"
 "origin" "-4574.2 -7019.6 377.35"
 "angles" "0 66.4 0"
 }
-// entity 130
+// entity 134
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/logshed/logshed.obj"
 "origin" "-4578.9 -7030.2 377.43"
 "angles" "0 66.4 0"
 }
-// entity 131
+// entity 135
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/woodhouse4/woodhouse4.obj"
 "origin" "5632 -5045.6 505.64"
 "angles" "0 310.2 0"
 }
-// entity 132
+// entity 136
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/shed/shed.obj"
 "origin" "5625.9 -5038.4 505.59"
 "angles" "0 310.2 0"
 }
-// entity 133
+// entity 137
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/stonehouse/stonehouse.obj"
 "origin" "1379.8 -3886.2 456.51"
 "angles" "0 243.8 0"
 }
-// entity 134
+// entity 138
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/townhouse/townhouse.obj"
 "origin" "1248.2 -3741.8 456.61"
 "angles" "0 271.7 0"
 }
-// entity 135
+// entity 139
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/shed/shed.obj"
 "origin" "1247.9 -3730 456.97"
 "angles" "0 271.7 0"
 }
-// entity 136
+// entity 140
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/farmhouse3/farmhouse3.obj"
 "origin" "5676.3 -4920.8 506.71"
 "angles" "0 49.9 0"
 }
-// entity 137
+// entity 141
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/woodhouse2/woodhouse2.obj"
 "origin" "1114.2 -3935.7 452.87"
 "angles" "0 135 0"
 }
-// entity 138
+// entity 142
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/farmhouse4/farmhouse4.obj"
 "origin" "-4794.2 -7129.2 398.13"
 "angles" "0 0 0"
 }
-// entity 139
+// entity 143
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/thatchcottage/thatchcottage.obj"
 "origin" "-4645.8 5532.7 759.86"
 "angles" "0 59.7 0"
 }
-// entity 140
+// entity 144
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/slatehouse/slatehouse.obj"
 "origin" "-4755.6 -7036.7 392.36"
 "angles" "0 127.8 0"
 }
-// entity 141
+// entity 145
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/logshed/logshed.obj"
 "origin" "-4748.2 -7046.3 392.15"
 "angles" "0 127.8 0"
 }
-// entity 142
+// entity 146
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/farmhouse1/farmhouse1.obj"
 "origin" "-4489.9 5593.9 772.13"
 "angles" "0 90.1 0"
 }
-// entity 143
+// entity 147
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/shed/shed.obj"
 "origin" "-4489.9 5577.6 771.78"
 "angles" "0 90.1 0"
 }
-// entity 144
+// entity 148
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/woodhouse3/woodhouse3.obj"
 "origin" "1233.2 -3835 453.69"
 "angles" "0 81.8 0"
 }
-// entity 145
+// entity 149
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/shed/shed.obj"
 "origin" "1231.8 -3844.3 453.68"
 "angles" "0 81.8 0"
 }
-// entity 146
+// entity 150
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/woodhouse2/woodhouse2.obj"
 "origin" "-4790 -7192.6 399.61"
 "angles" "0 0 0"
 }
-// entity 147
+// entity 151
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/stonehouse/stonehouse.obj"
 "origin" "3625.5 2580.2 458.37"
 "angles" "0 323.3 0"
 }
-// entity 148
+// entity 152
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/farmshed/farmshed.obj"
 "origin" "3615.9 2587.4 458.76"
 "angles" "0 323.3 0"
 }
-// entity 149
+// entity 153
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/timberhouse2/timberhouse2.obj"
 "origin" "3713.2 2504.3 456.5"
 "angles" "0 270 0"
 }
-// entity 150
+// entity 154
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/woodhouse1/woodhouse1.obj"
 "origin" "1179.2 -3842.2 453.4"
 "angles" "0 315.2 0"
 }
-// entity 151
+// entity 155
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/woodhouse3/woodhouse3.obj"
 "origin" "-4544.8 5596.8 768.62"
 "angles" "0 103.3 0"
 }
-// entity 152
+// entity 156
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/farmhouse3/farmhouse3.obj"
 "origin" "3621.1 2537.9 460.22"
 "angles" "0 143 0"
 }
-// entity 153
+// entity 157
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/farmhouse2/farmhouse2.obj"
 "origin" "-4719.4 -7005.6 388.81"
 "angles" "0 96.4 0"
 }
-// entity 154
+// entity 158
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/shed/shed.obj"
 "origin" "5819.5 -5034.2 506.3"
 "angles" "0 127 0"
 }
-// entity 155
+// entity 159
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/slatehouse/slatehouse.obj"
 "origin" "5648.8 -4900 505.52"
 "angles" "0 50.1 0"
 }
-// entity 156
+// entity 160
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/timberhouse2/timberhouse2.obj"
 "origin" "3721.1 2480.9 456.96"
 "angles" "0 90 0"
 }
-// entity 157
+// entity 161
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/timberhouse2/timberhouse2.obj"
 "origin" "3681.5 2480.9 459.1"
 "angles" "0 90 0"
 }
-// entity 158
+// entity 162
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/slatehouse/slatehouse.obj"
 "origin" "1733 6788.4 601.6"
 "angles" "0 180 0"
 }
-// entity 159
+// entity 163
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/farmshed/farmshed.obj"
 "origin" "1745.5 6788.4 601.19"
 "angles" "0 180 0"
 }
-// entity 160
+// entity 164
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/townhouse/townhouse.obj"
 "origin" "3674.8 2698.7 455.47"
 "angles" "0 180 0"
 }
-// entity 161
+// entity 165
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/timberhouse2/timberhouse2.obj"
 "origin" "1565.3 6931.2 625.75"
 "angles" "0 90 0"
 }
-// entity 162
+// entity 166
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/farmhouse2/farmhouse2.obj"
 "origin" "-4766.1 -7160.9 397.11"
 "angles" "0 180 0"
 }
-// entity 163
+// entity 167
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/stonehouse/stonehouse.obj"
 "origin" "1328.3 -3878.6 455.04"
 "angles" "0 55.2 0"
 }
-// entity 164
+// entity 168
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/woodhouse3/woodhouse3.obj"
 "origin" "5892.8 -4986.4 507.72"
 "angles" "0 270 0"
 }
-// entity 165
+// entity 169
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/woodhouse4/woodhouse4.obj"
 "origin" "1276.1 -3750.9 457.37"
 "angles" "0 236.9 0"
 }
-// entity 166
+// entity 170
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/shed/shed.obj"
 "origin" "3651.1 2674.9 456.37"
 "angles" "0 359.3 0"
 }
-// entity 167
+// entity 171
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/farmshed/farmshed.obj"
 "origin" "3639.1 2675.1 456.82"
 "angles" "0 359.3 0"
 }
-// entity 168
+// entity 172
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/timberhouse/timberhouse.obj"
 "origin" "5940.3 -5006.7 506.5"
 "angles" "0 90 0"
 }
-// entity 169
+// entity 173
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/woodhouse4/woodhouse4.obj"
 "origin" "5641.1 -5039.3 505.99"
 "angles" "0 307.4 0"
 }
-// entity 170
+// entity 174
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/logshed/logshed.obj"
 "origin" "5634 -5030 505.95"
 "angles" "0 307.4 0"
 }
-// entity 171
+// entity 175
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/thatchcottage/thatchcottage.obj"
 "origin" "1589.1 6953.6 626.12"
 "angles" "0 270.2 0"
 }
-// entity 172
+// entity 176
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/shed/shed.obj"
 "origin" "1301.3 -3826.3 456.1"
 "angles" "0 221.5 0"
 }
-// entity 173
+// entity 177
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/shed/shed.obj"
 "origin" "1308.3 -3820.2 456.72"
 "angles" "0 221.5 0"
 }
-// entity 174
+// entity 178
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/slatehouse/slatehouse.obj"
 "origin" "-4616.6 5527 762.05"
 "angles" "0 96.9 0"
 }
-// entity 175
+// entity 179
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/farmshed/farmshed.obj"
 "origin" "-4615.1 5514.6 761.2"
 "angles" "0 96.9 0"
 }
-// entity 176
+// entity 180
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/townhouse/townhouse.obj"
 "origin" "1297 -3808.5 456.42"
 "angles" "0 169.3 0"
 }
-// entity 177
+// entity 181
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/thatchfarm/thatchfarm.obj"
 "origin" "1470.2 6927.8 633.7"
 "angles" "0 90 0"
 }
-// entity 178
+// entity 182
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/logshed/logshed.obj"
 "origin" "1470.2 6911.6 632.76"
 "angles" "0 90 0"
 }
-// entity 179
+// entity 183
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/woodhouse2/woodhouse2.obj"
 "origin" "5663.7 -4909.1 506.12"
 "angles" "0 49.7 0"
 }
-// entity 180
+// entity 184
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/timberhouse/timberhouse.obj"
 "origin" "3526.9 2471 469.29"
 "angles" "0 28.3 0"
 }
-// entity 181
+// entity 185
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/thatchcottage/thatchcottage.obj"
 "origin" "5674.7 -5038.8 506.36"
 "angles" "0 124.6 0"
 }
-// entity 182
+// entity 186
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/logshed/logshed.obj"
 "origin" "5681.3 -5048.4 505.94"
 "angles" "0 124.6 0"
 }
-// entity 183
+// entity 187
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/thatchcottage/thatchcottage.obj"
 "origin" "5861.1 -5005.8 507.15"
 "angles" "0 90.4 0"
 }
-// entity 184
+// entity 188
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/shed/shed.obj"
 "origin" "5861.2 -5015.2 506.8"
 "angles" "0 90.4 0"
 }
-// entity 185
+// entity 189
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/woodhouse4/woodhouse4.obj"
 "origin" "5720.2 -4955 508.47"
 "angles" "0 54.9 0"
 }
-// entity 186
+// entity 190
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/farmshed/farmshed.obj"
 "origin" "5713.3 -4964.8 508.67"
 "angles" "0 54.9 0"
 }
-// entity 187
+// entity 191
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/farmhouse2/farmhouse2.obj"
 "origin" "-4688.1 -7007.6 386.64"
 "angles" "0 90 0"
 }
-// entity 188
+// entity 192
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/shed/shed.obj"
 "origin" "-4688.1 -7019.4 387.02"
 "angles" "0 90 0"
 }
-// entity 189
+// entity 193
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/woodhouse2/woodhouse2.obj"
 "origin" "-4584.6 -7017.2 378.38"
 "angles" "0 65.3 0"
 }
-// entity 190
+// entity 194
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/farmhouse2/farmhouse2.obj"
 "origin" "-4757.8 -6952 391.59"
 "angles" "0 240.2 0"
 }
-// entity 191
+// entity 195
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/shed/shed.obj"
 "origin" "-4751.9 -6941.8 391.15"
 "angles" "0 240.2 0"
 }
-// entity 192
+// entity 196
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/farmhouse2/farmhouse2.obj"
 "origin" "1629.2 6978.1 625.54"
 "angles" "0 311.9 0"
 }
-// entity 193
+// entity 197
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/woodhouse4/woodhouse4.obj"
 "origin" "3657.7 2503.4 459.54"
 "angles" "0 270 0"
 }
-// entity 194
+// entity 198
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/timberhouse2/timberhouse2.obj"
 "origin" "1406.9 -3919.1 456.5"
 "angles" "0 71.2 0"
 }
-// entity 195
+// entity 199
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/slatehouse/slatehouse.obj"
 "origin" "-4418.6 5622.6 774.21"
 "angles" "0 270 0"
 }
-// entity 196
+// entity 200
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/slatehouse/slatehouse.obj"
 "origin" "5666.7 -5018.6 507.03"
 "angles" "0 304.2 0"
 }
-// entity 197
+// entity 201
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/logshed/logshed.obj"
 "origin" "5659.9 -5008.6 507"
 "angles" "0 304.2 0"
 }
-// entity 198
+// entity 202
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/stonehouse/stonehouse.obj"
 "origin" "1296.5 -3776.4 457.43"
 "angles" "0 195.9 0"
 }
-// entity 199
+// entity 203
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/shed/shed.obj"
 "origin" "1305.4 -3773.9 458.05"
 "angles" "0 195.9 0"
 }
-// entity 200
+// entity 204
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/townhouse/townhouse.obj"
 "origin" "1131.6 -3921.5 452.58"
 "angles" "0 134.5 0"
 }
-// entity 201
+// entity 205
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/farmshed/farmshed.obj"
 "origin" "1141.7 -3931.8 452.42"
 "angles" "0 134.5 0"
 }
-// entity 202
+// entity 206
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/farmhouse2/farmhouse2.obj"
 "origin" "1095.4 -3924.9 453.17"
 "angles" "0 315 0"
 }
-// entity 203
+// entity 207
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/thatchcottage/thatchcottage.obj"
 "origin" "1549.5 6932.3 626.97"
 "angles" "0 90 0"
 }
-// entity 204
+// entity 208
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/slatehouse/slatehouse.obj"
 "origin" "1573.3 6954.1 627.29"
 "angles" "0 270 0"
 }
-// entity 205
+// entity 209
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/shed/shed.obj"
 "origin" "1573.3 6963.9 628.19"
 "angles" "0 270 0"
 }
-// entity 206
+// entity 210
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/townhouse/townhouse.obj"
 "origin" "-4513.5 5598.4 770.69"
 "angles" "0 101.3 0"
 }
-// entity 207
+// entity 211
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/shed/shed.obj"
 "origin" "-4511.2 5586.9 770.59"
 "angles" "0 101.3 0"
 }
-// entity 208
+// entity 212
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/woodhouse3/woodhouse3.obj"
 "origin" "-4657 5543.5 759.3"
 "angles" "0 42 0"
 }
-// entity 209
+// entity 213
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/logshed/logshed.obj"
 "origin" "-4665.7 5535.7 758.25"
 "angles" "0 42 0"
 }
-// entity 210
+// entity 214
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/woodhouse3/woodhouse3.obj"
 "origin" "5876.9 -4986.4 507.8"
 "angles" "0 270 0"
 }
-// entity 211
+// entity 215
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/farmshed/farmshed.obj"
 "origin" "5876.9 -4974.4 508.05"
 "angles" "0 270 0"
 }
-// entity 212
+// entity 216
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/shed/shed.obj"
 "origin" "-4561.9 -7003.5 376.69"
 "angles" "0 240.7 0"
 }
-// entity 213
+// entity 217
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/logshed/logshed.obj"
 "origin" "-4556.2 -6993.4 376.33"
 "angles" "0 240.7 0"
 }
-// entity 214
+// entity 218
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/farmhouse3/farmhouse3.obj"
 "origin" "1313 -3838.7 456.39"
 "angles" "0 225 0"
 }
-// entity 215
+// entity 219
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/farmshed/farmshed.obj"
 "origin" "1322.2 -3829.5 457.25"
 "angles" "0 225 0"
 }
-// entity 216
+// entity 220
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/farmhouse3/farmhouse3.obj"
 "origin" "1714.1 6780.5 601.27"
 "angles" "0 360 0"
 }
-// entity 217
+// entity 221
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/shed/shed.obj"
 "origin" "1703.7 6780.5 602"
 "angles" "0 360 0"
 }
-// entity 218
+// entity 222
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/farmhouse3/farmhouse3.obj"
 "origin" "-4740.7 -7022.8 390.85"
 "angles" "0 146.2 0"
 }
-// entity 219
+// entity 223
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/timberhouse2/timberhouse2.obj"
 "origin" "5639 -4862.6 504.4"
 "angles" "0 229.4 0"
 }
-// entity 220
+// entity 224
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/farmshed/farmshed.obj"
 "origin" "5647.5 -4852.7 504.41"
 "angles" "0 229.4 0"
 }
-// entity 221
+// entity 225
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/slatehouse/slatehouse.obj"
 "origin" "1131.3 -3889.5 452.76"
 "angles" "0 315 0"
 }
-// entity 222
+// entity 226
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/timberhouse2/timberhouse2.obj"
 "origin" "-4624.5 -6984.8 382.44"
 "angles" "0 263.6 0"
 }
-// entity 223
+// entity 227
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/farmhouse2/farmhouse2.obj"
 "origin" "1525.7 6929.8 628.7"
 "angles" "0 90 0"
 }
-// entity 224
+// entity 228
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/woodhouse4/woodhouse4.obj"
 "origin" "-4768.5 -7184.7 396.84"
 "angles" "0 180 0"
 }
-// entity 225
+// entity 229
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/shed/shed.obj"
 "origin" "-4759.1 -7184.7 395.56"
 "angles" "0 180 0"
 }
-// entity 226
+// entity 230
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/farmhouse3/farmhouse3.obj"
 "origin" "-4442.4 5599.7 773.69"
 "angles" "0 90 0"
 }
-// entity 227
+// entity 231
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/farmshed/farmshed.obj"
 "origin" "-4442.4 5586.6 773.83"
 "angles" "0 90 0"
 }
-// entity 228
+// entity 232
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/cottage/cottage.obj"
 "origin" "5648.9 -5031.3 506.34"
 "angles" "0 307.6 0"
 }
-// entity 229
+// entity 233
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/woodhouse1/woodhouse1.obj"
 "origin" "-4768.5 -7089.6 394.99"
 "angles" "0 180 0"
 }
-// entity 230
+// entity 234
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/farmhouse3/farmhouse3.obj"
 "origin" "-4528.8 5619.3 770.15"
 "angles" "0 280.8 0"
 }
-// entity 231
+// entity 235
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/timberhouse2/timberhouse2.obj"
 "origin" "5804.5 -5040.7 506.13"
 "angles" "0 105.6 0"
 }
-// entity 232
+// entity 236
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/farmhouse3/farmhouse3.obj"
 "origin" "-4466.2 5599.7 772.91"
 "angles" "0 90 0"
 }
-// entity 233
+// entity 237
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/thatchcottage/thatchcottage.obj"
 "origin" "3658.4 2603.3 456.19"
 "angles" "0 156.6 0"
 }
-// entity 234
+// entity 238
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/thatchcottage/thatchcottage.obj"
 "origin" "3597.3 2541.6 461.37"
 "angles" "0 294.5 0"
 }
-// entity 235
+// entity 239
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/logshed/logshed.obj"
 "origin" "3592.5 2552.1 461.23"
 "angles" "0 294.5 0"
 }
-// entity 236
+// entity 240
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/timberhouse/timberhouse.obj"
 "origin" "5732.9 -4935.7 507.99"
 "angles" "0 234.6 0"
 }
-// entity 237
+// entity 241
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/farmshed/farmshed.obj"
 "origin" "5740.3 -4925.3 507.72"
 "angles" "0 234.6 0"
 }
-// entity 238
+// entity 242
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/townhouse/townhouse.obj"
 "origin" "1660.4 6989.7 624.44"
 "angles" "0 271.7 0"
 }
-// entity 239
+// entity 243
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/shed/shed.obj"
 "origin" "-4815.4 -7026.7 396.73"
 "angles" "0 43.2 0"
 }
-// entity 240
+// entity 244
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/farmshed/farmshed.obj"
 "origin" "-4824.1 -7034.8 397.8"
 "angles" "0 43.2 0"
 }
-// entity 241
+// entity 245
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/townhouse/townhouse.obj"
 "origin" "-4792.3 -7153 398.74"
 "angles" "0 0 0"
 }
-// entity 242
+// entity 246
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/thatchfarm/thatchfarm.obj"
 "origin" "5641.3 -5071 504.96"
 "angles" "0 130.2 0"
 }
-// entity 243
+// entity 247
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/woodhouse4/woodhouse4.obj"
 "origin" "5660.9 -4880.7 505.43"
 "angles" "0 229.9 0"
 }
-// entity 244
+// entity 248
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/woodhouse3/woodhouse3.obj"
 "origin" "1446.4 6953.7 637.65"
 "angles" "0 270 0"
 }
-// entity 245
+// entity 249
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/shed/shed.obj"
 "origin" "1446.4 6963.1 638.31"
 "angles" "0 270 0"
 }
-// entity 246
+// entity 250
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/timberhouse2/timberhouse2.obj"
 "origin" "-4466.2 5623.1 772.66"
 "angles" "0 270 0"
 }
-// entity 247
+// entity 251
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/farmshed/farmshed.obj"
 "origin" "-4466.2 5636.2 772.51"
 "angles" "0 270 0"
 }
-// entity 248
+// entity 252
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/woodhouse3/woodhouse3.obj"
 "origin" "1726.9 6850.3 608.76"
 "angles" "0 196.6 0"
 }
-// entity 249
+// entity 253
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/woodhouse2/woodhouse2.obj"
 "origin" "1313.8 -3869.4 454.9"
 "angles" "0 48 0"
 }
-// entity 250
+// entity 254
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/shed/shed.obj"
 "origin" "1307.5 -3876.4 454.42"
 "angles" "0 48 0"
 }
-// entity 251
+// entity 255
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/woodhouse4/woodhouse4.obj"
 "origin" "3668.4 2642.5 455.71"
 "angles" "0 164.9 0"
 }
-// entity 252
+// entity 256
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/woodhouse3/woodhouse3.obj"
 "origin" "1367.7 -3879 456.31"
 "angles" "0 235.8 0"
 }
-// entity 253
+// entity 257
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/slatehouse/slatehouse.obj"
 "origin" "1421.6 -3900.1 457.49"
 "angles" "0 256.5 0"
 }
-// entity 254
+// entity 258
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/woodhouse1/woodhouse1.obj"
 "origin" "-4719.7 -6985.7 389.15"
 "angles" "0 264.3 0"
 }
-// entity 255
+// entity 259
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/shed/shed.obj"
 "origin" "-4718.8 -6976.3 389.24"
 "angles" "0 264.3 0"
 }
-// entity 256
+// entity 260
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/thatchcottage/thatchcottage.obj"
 "origin" "5751.1 -5020.2 507.17"
 "angles" "0 37.6 0"
 }
-// entity 257
+// entity 261
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/shed/shed.obj"
 "origin" "5743.7 -5025.9 506.92"
 "angles" "0 37.6 0"
 }
-// entity 258
+// entity 262
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/woodhouse2/woodhouse2.obj"
 "origin" "1732.6 6820.2 605.71"
 "angles" "0 183.6 0"
 }
-// entity 259
+// entity 263
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/cottage/cottage.obj"
 "origin" "-4672.2 -6985.6 385.8"
 "angles" "0 270 0"
 }
-// entity 260
+// entity 264
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/shed/shed.obj"
 "origin" "-4672.2 -6976.1 385.95"
 "angles" "0 270 0"
 }
-// entity 261
+// entity 265
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/timberhouse2/timberhouse2.obj"
 "origin" "1176.8 -3911.3 452.53"
 "angles" "0 156.8 0"
 }
-// entity 262
+// entity 266
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/logshed/logshed.obj"
 "origin" "1188.4 -3916.3 452.48"
 "angles" "0 156.8 0"
 }
-// entity 263
+// entity 267
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/woodhouse2/woodhouse2.obj"
 "origin" "5924.5 -4986.4 507.28"
 "angles" "0 270 0"
 }
-// entity 264
+// entity 268
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/thatchcottage/thatchcottage.obj"
 "origin" "-4581.9 5554.1 765.27"
 "angles" "0 156.6 0"
 }
-// entity 265
+// entity 269
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/woodhouse4/woodhouse4.obj"
 "origin" "-4768.5 -7073.7 394.48"
 "angles" "0 180 0"
 }
-// entity 266
+// entity 270
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/shed/shed.obj"
 "origin" "-4759.1 -7073.7 393.81"
 "angles" "0 180 0"
 }
-// entity 267
+// entity 271
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/thatchcottage/thatchcottage.obj"
 "origin" "1107.9 -3913.6 452.97"
 "angles" "0 315 0"
 }
-// entity 268
+// entity 272
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/shed/shed.obj"
 "origin" "1101.3 -3907 453.08"
 "angles" "0 315 0"
 }
-// entity 269
+// entity 273
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/townhouse/townhouse.obj"
 "origin" "3668.7 2626.6 455.7"
 "angles" "0 166.6 0"
 }
-// entity 270
+// entity 274
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/woodhouse3/woodhouse3.obj"
 "origin" "1190.1 -3878.1 453.32"
 "angles" "0 150 0"
 }
-// entity 271
+// entity 275
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/shed/shed.obj"
 "origin" "1198.3 -3882.8 453.26"
 "angles" "0 150 0"
 }
-// entity 272
+// entity 276
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/farmhouse2/farmhouse2.obj"
 "origin" "1706.8 6835.6 608.24"
 "angles" "0 16.4 0"
 }
-// entity 273
+// entity 277
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/logshed/logshed.obj"
 "origin" "1693.3 6831.6 608.49"
 "angles" "0 16.4 0"
 }
-// entity 274
+// entity 278
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/townhouse/townhouse.obj"
 "origin" "1486.1 6956 634.27"
 "angles" "0 270 0"
 }
-// entity 275
+// entity 279
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/thatchcottage/thatchcottage.obj"
 "origin" "1167.8 -3990.6 452"
 "angles" "0 180 0"
 }
-// entity 276
+// entity 280
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/logshed/logshed.obj"
 "origin" "1179.4 -3990.6 451.81"
 "angles" "0 180 0"
 }
-// entity 277
+// entity 281
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/timberhouse/timberhouse.obj"
 "origin" "1696.1 6877.4 612.58"
 "angles" "0 24.8 0"
 }
-// entity 278
+// entity 282
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/farmshed/farmshed.obj"
 "origin" "1684.5 6872.1 612.59"
 "angles" "0 24.8 0"
 }
-// entity 279
+// entity 283
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/cottage/cottage.obj"
 "origin" "3533.2 2530.3 465.62"
 "angles" "0 318.7 0"
 }
-// entity 280
+// entity 284
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/woodhouse3/woodhouse3.obj"
 "origin" "5836.4 -5012.3 507.04"
 "angles" "0 139.8 0"
 }
-// entity 281
+// entity 285
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/shed/shed.obj"
 "origin" "5843.6 -5018.4 506.77"
 "angles" "0 139.8 0"
 }
-// entity 282
+// entity 286
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/thatchcottage/thatchcottage.obj"
 "origin" "3593.6 2454.1 465.49"
 "angles" "0 123.3 0"
 }
-// entity 283
+// entity 287
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/farmhouse3/farmhouse3.obj"
 "origin" "3784.5 2480.9 453.54"
 "angles" "0 90 0"
 }
-// entity 284
+// entity 288
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/woodhouse3/woodhouse3.obj"
 "origin" "1182.1 -3894.1 452.93"
 "angles" "0 153.7 0"
 }
-// entity 285
+// entity 289
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/thatchcottage/thatchcottage.obj"
 "origin" "5638.7 -4886.8 504.95"
 "angles" "0 48.8 0"
 }
-// entity 286
+// entity 290
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/dovecote/dovecote.obj"
 "origin" "3604.8 2465.2 464.11"
 "angles" "0 142 0"
 }
-// entity 287
+// entity 291
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/farmhouse2/farmhouse2.obj"
 "origin" "3634.1 2503.8 460.81"
 "angles" "0 267 0"
 }
-// entity 288
+// entity 292
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/logshed/logshed.obj"
 "origin" "3634.9 2517.9 460.24"
 "angles" "0 267 0"
 }
-// entity 289
+// entity 293
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/woodhouse1/woodhouse1.obj"
 "origin" "1509.9 6953.7 632.1"
 "angles" "0 270 0"
 }
-// entity 290
+// entity 294
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/shed/shed.obj"
 "origin" "1509.9 6963.1 632.77"
 "angles" "0 270 0"
 }
-// entity 291
+// entity 295
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/farmhouse3/farmhouse3.obj"
 "origin" "-4633 5526.4 760.52"
 "angles" "0 78.6 0"
 }
-// entity 292
+// entity 296
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/woodhouse1/woodhouse1.obj"
 "origin" "3665.7 2481.9 459.93"
 "angles" "0 90 0"
 }
-// entity 293
+// entity 297
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/timberhouse/timberhouse.obj"
 "origin" "1714.4 6812 605.49"
 "angles" "0 4.8 0"
 }
-// entity 294
+// entity 298
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/woodhouse3/woodhouse3.obj"
 "origin" "3681.5 2503.4 458.25"
 "angles" "0 270 0"
 }
-// entity 295
+// entity 299
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/timberhouse/timberhouse.obj"
 "origin" "1226.7 -3748.7 455.57"
 "angles" "0 300.3 0"
 }
-// entity 296
+// entity 300
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/shed/shed.obj"
 "origin" "1221.6 -3740 455.66"
 "angles" "0 300.3 0"
 }
-// entity 297
+// entity 301
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/timberhouse2/timberhouse2.obj"
 "origin" "3555.8 2449.1 468.44"
 "angles" "0 74.4 0"
 }
-// entity 298
+// entity 302
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/woodhouse1/woodhouse1.obj"
 "origin" "-4829.6 -6994.5 396.74"
 "angles" "0 358 0"
 }
-// entity 299
+// entity 303
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/ruin_stonehouse/ruin_stonehouse.obj"
 "origin" "5694.6 -5005.1 507.82"
 "angles" "0 299.7 0"
 }
-// entity 300
+// entity 304
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/shed/shed.obj"
 "origin" "5690.4 -4997.6 508.01"
 "angles" "0 299.7 0"
 }
-// entity 301
+// entity 305
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/dovecote/dovecote.obj"
 "origin" "3587.1 2543.2 461.87"
 "angles" "0 257.2 0"
 }
-// entity 302
+// entity 306
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/timberhouse2/timberhouse2.obj"
 "origin" "1712.2 6819.4 606.5"
 "angles" "0 10.8 0"
 }
-// entity 303
+// entity 307
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/shed/shed.obj"
 "origin" "1702 6817.5 606.7"
 "angles" "0 10.8 0"
 }
-// entity 304
+// entity 308
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/woodhouse1/woodhouse1.obj"
 "origin" "5704.4 -4915.8 507.37"
 "angles" "0 229.9 0"
 }
-// entity 305
+// entity 309
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/logshed/logshed.obj"
 "origin" "5711.9 -4906.8 507.38"
 "angles" "0 229.9 0"
 }
-// entity 306
+// entity 310
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/timberhouse2/timberhouse2.obj"
 "origin" "3613.9 2517.3 461.4"
 "angles" "0 192.9 0"
 }
-// entity 307
+// entity 311
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/shed/shed.obj"
 "origin" "3624 2519.6 460.76"
 "angles" "0 192.9 0"
 }
-// entity 308
+// entity 312
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/slatehouse/slatehouse.obj"
 "origin" "1723.2 6867.4 610.49"
 "angles" "0 202.9 0"
 }
-// entity 309
+// entity 313
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/woodhouse1/woodhouse1.obj"
 "origin" "-4434.5 5622.2 773.7"
 "angles" "0 270 0"
 }
-// entity 310
+// entity 314
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/woodhouse4/woodhouse4.obj"
 "origin" "5972 -4986.4 506.25"
 "angles" "0 270 0"
 }
-// entity 311
+// entity 315
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/woodhouse4/woodhouse4.obj"
 "origin" "5592.3 -5077.4 504.05"
 "angles" "0 305.8 0"
 }
-// entity 312
+// entity 316
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/shed/shed.obj"
 "origin" "5586.8 -5069.7 504.02"
 "angles" "0 305.8 0"
 }
-// entity 313
+// entity 317
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/woodhouse4/woodhouse4.obj"
 "origin" "5789.8 -5043.6 506.1"
 "angles" "0 88 0"
 }
-// entity 314
+// entity 318
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/farmhouse3/farmhouse3.obj"
 "origin" "3634.1 2603.5 457.51"
 "angles" "0 334.9 0"
 }
-// entity 315
+// entity 319
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/timberhouse2/timberhouse2.obj"
 "origin" "1714.1 6756.6 598.88"
 "angles" "0 3.7 0"
 }
-// entity 316
+// entity 320
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/stonehouse/stonehouse.obj"
 "origin" "1422 -3921.9 456.92"
 "angles" "0 76.5 0"
 }
-// entity 317
+// entity 321
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/logshed/logshed.obj"
 "origin" "1419.3 -3933.1 456.53"
 "angles" "0 76.5 0"
 }
-// entity 318
+// entity 322
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/farmhouse3/farmhouse3.obj"
 "origin" "-4825.1 -7015.9 397.27"
 "angles" "0 22.5 0"
 }
-// entity 319
+// entity 323
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/shed/shed.obj"
 "origin" "-4834.7 -7019.9 398.29"
 "angles" "0 22.5 0"
 }
-// entity 320
+// entity 324
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/woodhouse2/woodhouse2.obj"
 "origin" "1216 -3760.2 454.79"
 "angles" "0 316.8 0"
 }
-// entity 321
+// entity 325
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/thatchcottage/thatchcottage.obj"
 "origin" "5812.2 -4952.6 507.92"
 "angles" "0 245 0"
 }
-// entity 322
+// entity 326
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/timberhouse2/timberhouse2.obj"
 "origin" "1200.6 -3863.7 453.51"
 "angles" "0 145.6 0"
 }
-// entity 323
+// entity 327
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/cottage/cottage.obj"
 "origin" "5616.1 -4869.6 503.85"
 "angles" "0 44.9 0"
 }
-// entity 324
+// entity 328
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/woodhouse4/woodhouse4.obj"
 "origin" "-4576.3 5567.7 765.93"
 "angles" "0 170.8 0"
 }
-// entity 325
+// entity 329
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/shed/shed.obj"
 "origin" "-4567 5566.2 766.5"
 "angles" "0 170.8 0"
 }
-// entity 326
+// entity 330
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/farmhouse2/farmhouse2.obj"
 "origin" "-4801.4 -6950.2 393.03"
 "angles" "0 296.7 0"
 }
-// entity 327
+// entity 331
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/woodhouse1/woodhouse1.obj"
 "origin" "1120.9 -3902.8 452.76"
 "angles" "0 315 0"
 }
-// entity 328
+// entity 332
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/logshed/logshed.obj"
 "origin" "1112.6 -3894.6 452.89"
 "angles" "0 315 0"
 }
-// entity 329
+// entity 333
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/woodhouse2/woodhouse2.obj"
 "origin" "3729.1 2481.9 456.5"
 "angles" "0 90 0"
 }
-// entity 330
+// entity 334
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/woodhouse4/woodhouse4.obj"
 "origin" "5892.8 -5005.9 506.98"
 "angles" "0 90 0"
 }
-// entity 331
+// entity 335
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/woodhouse3/woodhouse3.obj"
 "origin" "5830 -5021.5 506.72"
 "angles" "0 141 0"
 }
-// entity 332
+// entity 336
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/cottage/cottage.obj"
 "origin" "3634 2483.8 461.58"
 "angles" "0 91.7 0"
 }
-// entity 333
+// entity 337
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/dovecote/dovecote.obj"
 "origin" "-4632.6 -6985.5 383"
 "angles" "0 267.8 0"
 }
-// entity 334
+// entity 338
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/shed/shed.obj"
 "origin" "-4632.2 -6975.8 383.13"
 "angles" "0 267.8 0"
 }
-// entity 335
+// entity 339
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/slatehouse/slatehouse.obj"
 "origin" "1297.8 -3853.9 454.99"
 "angles" "0 45 0"
 }
-// entity 336
+// entity 340
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/logshed/logshed.obj"
 "origin" "1289.2 -3862.5 454.24"
 "angles" "0 45 0"
 }
-// entity 337
+// entity 341
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/woodhouse3/woodhouse3.obj"
 "origin" "1195 -3826.4 453.48"
 "angles" "0 315 0"
 }
-// entity 338
+// entity 342
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/farmshed/farmshed.obj"
 "origin" "1186.5 -3817.9 453.44"
 "angles" "0 315 0"
 }
-// entity 339
+// entity 343
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/woodhouse2/woodhouse2.obj"
 "origin" "1702.9 6915.4 615.78"
 "angles" "0 178.1 0"
 }
-// entity 340
+// entity 344
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/woodhouse2/woodhouse2.obj"
 "origin" "-4410.7 5600.7 774.71"
 "angles" "0 90 0"
 }
-// entity 341
+// entity 345
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/shed/shed.obj"
 "origin" "-4410.7 5591.3 774.81"
 "angles" "0 90 0"
 }
-// entity 342
+// entity 346
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/slatehouse/slatehouse.obj"
 "origin" "1509.9 6931.8 630.55"
 "angles" "0 90 0"
 }
-// entity 343
+// entity 347
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/shed/shed.obj"
 "origin" "1509.9 6922 629.88"
 "angles" "0 90 0"
 }
-// entity 344
+// entity 348
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/timberhouse2/timberhouse2.obj"
 "origin" "-4826.9 -6980.1 395.71"
 "angles" "0 339.4 0"
 }
-// entity 345
+// entity 349
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/farmshed/farmshed.obj"
 "origin" "-4839 -6975.5 396.58"
 "angles" "0 339.4 0"
 }
-// entity 346
+// entity 350
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/woodhouse3/woodhouse3.obj"
 "origin" "-4703.9 -7003.2 387.75"
 "angles" "0 90 0"
 }
-// entity 347
+// entity 351
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/stonehouse/stonehouse.obj"
 "origin" "-4584.9 5616.1 766.42"
 "angles" "0 261 0"
 }
-// entity 348
+// entity 352
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/shed/shed.obj"
 "origin" "-4583.5 5625.2 766.71"
 "angles" "0 261 0"
 }
-// entity 349
+// entity 353
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/farmhouse3/farmhouse3.obj"
 "origin" "3760.8 2504.4 453.93"
 "angles" "0 270 0"
 }
-// entity 350
+// entity 354
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/shed/shed.obj"
 "origin" "3760.8 2514.8 453.8"
 "angles" "0 270 0"
 }
-// entity 351
+// entity 355
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/cottage/cottage.obj"
 "origin" "5688.7 -4931.4 507.28"
 "angles" "0 50.6 0"
 }
-// entity 352
+// entity 356
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/slatehouse/slatehouse.obj"
 "origin" "-4804.3 -7038.1 396.09"
 "angles" "0 56.2 0"
 }
-// entity 353
+// entity 357
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/timberhouse/timberhouse.obj"
 "origin" "-4662.3 5606.1 760.87"
 "angles" "0 326.3 0"
 }
-// entity 354
+// entity 358
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/logshed/logshed.obj"
 "origin" "-4672.6 5613 760.29"
 "angles" "0 326.3 0"
 }
-// entity 355
+// entity 359
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/farmhouse3/farmhouse3.obj"
 "origin" "5718.3 -4926 507.86"
 "angles" "0 229.8 0"
 }
-// entity 356
+// entity 360
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/stonehouse/stonehouse.obj"
 "origin" "5726.8 -4990.5 508.46"
 "angles" "0 292.6 0"
 }
-// entity 357
+// entity 361
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/farmhouse1/farmhouse1.obj"
 "origin" "3697.4 2510.2 457.13"
 "angles" "0 270 0"
 }
-// entity 358
+// entity 362
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/woodhouse3/woodhouse3.obj"
 "origin" "5956.2 -4986.4 506.59"
 "angles" "0 270 0"
 }
-// entity 359
+// entity 363
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/timberhouse/timberhouse.obj"
 "origin" "-4640.5 -6985 383.57"
 "angles" "0 269.6 0"
 }
-// entity 360
+// entity 364
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/thatchcottage/thatchcottage.obj"
 "origin" "1167.8 -3958.9 452"
 "angles" "0 179.3 0"
 }
-// entity 361
+// entity 365
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/slatehouse/slatehouse.obj"
 "origin" "5710.1 -5020.3 507.16"
 "angles" "0 118.6 0"
 }
-// entity 362
+// entity 366
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/logshed/logshed.obj"
 "origin" "5715.9 -5030.9 506.7"
 "angles" "0 118.6 0"
 }
-// entity 363
+// entity 367
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/slatehouse/slatehouse.obj"
 "origin" "5681.7 -5011.1 507.56"
 "angles" "0 296 0"
 }
-// entity 364
+// entity 368
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/shed/shed.obj"
 "origin" "5677.4 -5002.3 507.58"
 "angles" "0 296 0"
 }
-// entity 365
+// entity 369
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/farmhouse2/farmhouse2.obj"
 "origin" "1366.5 -3904.5 455.58"
 "angles" "0 58.8 0"
 }
-// entity 366
+// entity 370
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/shed/shed.obj"
 "origin" "1360.4 -3914.6 455.11"
 "angles" "0 58.8 0"
 }
-// entity 367
+// entity 371
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/woodhouse1/woodhouse1.obj"
 "origin" "3649.8 2483.9 460.72"
 "angles" "0 90 0"
 }
-// entity 368
+// entity 372
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/farmhouse3/farmhouse3.obj"
 "origin" "5747 -4946.9 508.16"
 "angles" "0 238.9 0"
 }
-// entity 369
+// entity 373
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/shed/shed.obj"
 "origin" "5752.4 -4938 507.93"
 "angles" "0 238.9 0"
 }
-// entity 370
+// entity 374
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/woodhouse4/woodhouse4.obj"
 "origin" "5853.3 -4988.4 507.86"
 "angles" "0 263.6 0"
 }
-// entity 371
+// entity 375
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/shed/shed.obj"
 "origin" "5854.3 -4979.1 508.21"
 "angles" "0 263.6 0"
 }
-// entity 372
+// entity 376
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/woodhouse4/woodhouse4.obj"
 "origin" "1454.4 6932.2 635.5"
 "angles" "0 90 0"
 }
-// entity 373
+// entity 377
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/shed/shed.obj"
 "origin" "1454.4 6922.8 634.83"
 "angles" "0 90 0"
 }
-// entity 374
+// entity 378
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/townhouse/townhouse.obj"
 "origin" "5627.9 -4850 503.7"
 "angles" "0 225.6 0"
 }
-// entity 375
+// entity 379
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/farmshed/farmshed.obj"
 "origin" "5638 -4839.7 503.75"
 "angles" "0 225.6 0"
 }
-// entity 376
+// entity 380
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/farmhouse2/farmhouse2.obj"
 "origin" "3729.1 2505.8 455.59"
 "angles" "0 270 0"
 }
-// entity 377
+// entity 381
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/farmshed/farmshed.obj"
 "origin" "3729.1 2520.2 455.04"
 "angles" "0 270 0"
 }
-// entity 378
+// entity 382
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/stonefarm/stonefarm.obj"
 "origin" "-4668.8 5549.7 758.51"
 "angles" "0 26.5 0"
 }
-// entity 379
+// entity 383
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/timberhouse2/timberhouse2.obj"
 "origin" "1088.5 -3933.9 453.28"
 "angles" "0 315 0"
 }
-// entity 380
+// entity 384
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/farmhouse2/farmhouse2.obj"
 "origin" "3519.8 2509.2 467.69"
 "angles" "0 347.9 0"
 }
-// entity 381
+// entity 385
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/slatehouse/slatehouse.obj"
 "origin" "-4505.8 5622.6 771.37"
 "angles" "0 272.6 0"
 }
-// entity 382
+// entity 386
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/logshed/logshed.obj"
 "origin" "-4506.3 5634.7 771.22"
 "angles" "0 272.6 0"
 }
-// entity 383
+// entity 387
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/woodhouse3/woodhouse3.obj"
 "origin" "5956.2 -5005.9 506.17"
 "angles" "0 90 0"
 }
-// entity 384
+// entity 388
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/logshed/logshed.obj"
 "origin" "5956.2 -5017.6 505.92"
 "angles" "0 90 0"
 }
-// entity 385
+// entity 389
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/woodhouse4/woodhouse4.obj"
 "origin" "-4703.9 -6985.7 388.04"
 "angles" "0 270 0"
 }
-// entity 386
+// entity 390
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/farmshed/farmshed.obj"
 "origin" "-4703.9 -6973.7 388.23"
 "angles" "0 270 0"
 }
-// entity 387
+// entity 391
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/woodhouse1/woodhouse1.obj"
 "origin" "3649 2643.4 456.45"
 "angles" "0 347.3 0"
 }
-// entity 388
+// entity 392
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/woodhouse4/woodhouse4.obj"
 "origin" "5627.6 -4880.6 504.52"
 "angles" "0 52.6 0"
 }
-// entity 389
+// entity 393
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/farmhouse3/farmhouse3.obj"
 "origin" "5987.9 -5006.9 505.46"
 "angles" "0 90 0"
 }
-// entity 390
+// entity 394
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/farmshed/farmshed.obj"
 "origin" "5987.9 -5020 505.18"
 "angles" "0 90 0"
 }
-// entity 391
+// entity 395
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/timberhouse/timberhouse.obj"
 "origin" "3526.9 2522.3 466.51"
 "angles" "0 331.7 0"
 }
-// entity 392
+// entity 396
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/farmhouse1/farmhouse1.obj"
 "origin" "-4796.8 -7089.6 396.9"
 "angles" "0 0 0"
 }
-// entity 393
+// entity 397
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/timberhouse/timberhouse.obj"
 "origin" "1272.3 -3833.6 454.53"
 "angles" "0 96.3 0"
 }
-// entity 394
+// entity 398
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/logshed/logshed.obj"
 "origin" "1273.6 -3846 454.19"
 "angles" "0 96.3 0"
 }
-// entity 395
+// entity 399
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/thatchcottage/thatchcottage.obj"
 "origin" "5781.7 -4948.9 508.01"
 "angles" "0 281 0"
 }
-// entity 396
+// entity 400
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/timberhouse2/timberhouse2.obj"
 "origin" "1617.2 6958.4 624.58"
 "angles" "0 314.8 0"
 }
-// entity 397
+// entity 401
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/farmshed/farmshed.obj"
 "origin" "1608 6967.7 626.08"
 "angles" "0 314.8 0"
 }
-// entity 398
+// entity 402
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/townhouse/townhouse.obj"
 "origin" "5709.2 -4994.3 508.29"
 "angles" "0 293.6 0"
 }
-// entity 399
+// entity 403
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/stonehouse/stonehouse.obj"
 "origin" "3705.3 2482.1 457.78"
 "angles" "0 90 0"
 }
-// entity 400
+// entity 404
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/thatchfarm/thatchfarm.obj"
 "origin" "1737.1 6772.6 599.37"
 "angles" "0 181 0"
 }
-// entity 401
+// entity 405
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/shed/shed.obj"
 "origin" "1750.9 6772.9 599.01"
 "angles" "0 181 0"
 }
-// entity 402
+// entity 406
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/stonehouse/stonehouse.obj"
 "origin" "-4768.6 -7145.1 396.81"
 "angles" "0 180 0"
 }
-// entity 403
+// entity 407
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/shed/shed.obj"
 "origin" "-4759.4 -7145.1 396.16"
 "angles" "0 180 0"
 }
-// entity 404
+// entity 408
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/woodhouse3/woodhouse3.obj"
 "origin" "3760.8 2481.9 454.78"
 "angles" "0 90 0"
 }
-// entity 405
+// entity 409
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/timberhouse2/timberhouse2.obj"
 "origin" "1644.7 6986.4 625.21"
 "angles" "0 291.8 0"
 }
-// entity 406
+// entity 410
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/farmshed/farmshed.obj"
 "origin" "1639.8 6998.5 626.66"
 "angles" "0 291.8 0"
 }
-// entity 407
+// entity 411
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/woodhouse2/woodhouse2.obj"
 "origin" "1676.5 6987.3 623.53"
 "angles" "0 254.1 0"
 }
-// entity 408
+// entity 412
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/ruin_longhouse/ruin_longhouse.obj"
 "origin" "3678.8 2682.9 455.31"
 "angles" "0 180 0"
 }
-// entity 409
+// entity 413
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/dovecote/dovecote.obj"
 "origin" "-4672.2 -7005.5 385.48"
 "angles" "0 90 0"
 }
-// entity 410
+// entity 414
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/shed/shed.obj"
 "origin" "-4672.2 -7015.1 385.77"
 "angles" "0 90 0"
 }
-// entity 411
+// entity 415
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/slatehouse/slatehouse.obj"
 "origin" "5908.6 -5006.3 506.87"
 "angles" "0 90 0"
 }
-// entity 412
+// entity 416
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/timberhouse2/timberhouse2.obj"
 "origin" "-4790.9 -7073.7 396.06"
 "angles" "0 0 0"
 }
-// entity 413
+// entity 417
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/farmhouse2/farmhouse2.obj"
 "origin" "5657.1 -5055.1 505.65"
 "angles" "0 129.8 0"
 }
-// entity 414
+// entity 418
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/timberhouse/timberhouse.obj"
 "origin" "5734.5 -4965.1 508.62"
 "angles" "0 51.6 0"
 }
-// entity 415
+// entity 419
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/farmhouse3/farmhouse3.obj"
 "origin" "3654 2589.5 456.66"
 "angles" "0 155.3 0"
 }
-// entity 416
+// entity 420
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/shed/shed.obj"
 "origin" "3663.5 2585.1 456.21"
 "angles" "0 155.3 0"
 }
-// entity 417
+// entity 421
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/timberhouse2/timberhouse2.obj"
 "origin" "-4783.2 -6947.1 392.14"
 "angles" "0 272 0"
 }
-// entity 418
+// entity 422
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/farmhouse3/farmhouse3.obj"
 "origin" "1581.2 6931.2 624.54"
 "angles" "0 90 0"
 }
-// entity 419
+// entity 423
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/thatchcottage/thatchcottage.obj"
 "origin" "5924.5 -5005.8 506.81"
 "angles" "0 90 0"
 }
-// entity 420
+// entity 424
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/townhouse/townhouse.obj"
 "origin" "1712.8 6796.3 603.33"
 "angles" "0 0.1 0"
 }
-// entity 421
+// entity 425
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/farmshed/farmshed.obj"
 "origin" "-4593.8 -6989 379.87"
 "angles" "0 252.4 0"
 }
-// entity 422
+// entity 426
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/farmshed/farmshed.obj"
 "origin" "-4589.3 -6975.1 379.68"
 "angles" "0 252.4 0"
 }
-// entity 423
+// entity 427
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/townhouse/townhouse.obj"
 "origin" "-4616.4 5626.5 764.55"
 "angles" "0 263.3 0"
 }
-// entity 424
+// entity 428
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/woodhouse3/woodhouse3.obj"
 "origin" "5694.1 -5027.9 506.83"
 "angles" "0 119.5 0"
 }
-// entity 425
+// entity 429
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/shed/shed.obj"
 "origin" "5698.7 -5036.1 506.47"
 "angles" "0 119.5 0"
 }
-// entity 426
+// entity 430
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/timberhouse/timberhouse.obj"
 "origin" "-4601.4 -7011.8 380.1"
 "angles" "0 72.7 0"
 }
-// entity 427
+// entity 431
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/logshed/logshed.obj"
 "origin" "-4605 -7023.6 380.06"
 "angles" "0 72.7 0"
 }
-// entity 428
+// entity 432
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/woodhouse2/woodhouse2.obj"
 "origin" "-4790 -7113.4 397.29"
 "angles" "0 0 0"
 }
-// entity 429
+// entity 433
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/farmshed/farmshed.obj"
 "origin" "-4802 -7113.4 398.33"
 "angles" "0 0 0"
 }
-// entity 430
+// entity 434
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/stonehouse/stonehouse.obj"
 "origin" "1296.5 -3792.5 456.91"
 "angles" "0 178.5 0"
 }
-// entity 431
+// entity 435
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/cottage/cottage.obj"
 "origin" "3776.6 2503.5 453.55"
 "angles" "0 270 0"
 }
-// entity 432
+// entity 436
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/thatchcottage/thatchcottage.obj"
 "origin" "-4545.5 5616.1 768.99"
 "angles" "0 276.7 0"
 }
-// entity 433
+// entity 437
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/thatchcottage/thatchcottage.obj"
 "origin" "1734.5 6757.2 597.76"
 "angles" "0 190 0"
 }
-// entity 434
+// entity 438
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/thatchcottage/thatchcottage.obj"
 "origin" "3651.1 2698.7 456.37"
 "angles" "0 0 0"
 }
-// entity 435
+// entity 439
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/shed/shed.obj"
 "origin" "3641.7 2698.7 456.72"
 "angles" "0 0 0"
 }
-// entity 436
+// entity 440
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/ruin_longhouse/ruin_longhouse.obj"
 "origin" "-4450.3 5628.5 773.11"
 "angles" "0 270 0"
 }
-// entity 437
+// entity 441
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/logshed/logshed.obj"
 "origin" "-4450.3 5646.6 772.92"
 "angles" "0 270 0"
 }
-// entity 438
+// entity 442
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/timberhouse2/timberhouse2.obj"
 "origin" "-4418.6 5599.7 774.46"
 "angles" "0 90 0"
 }
-// entity 439
+// entity 443
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/cottage/cottage.obj"
 "origin" "1172.1 -3925.9 452.19"
 "angles" "0 165 0"
 }
-// entity 440
+// entity 444
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/logshed/logshed.obj"
 "origin" "1183.5 -3929 452.18"
 "angles" "0 165 0"
 }
-// entity 441
+// entity 445
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/slatehouse/slatehouse.obj"
 "origin" "1632.9 6904.6 618.52"
 "angles" "0 51.4 0"
 }
-// entity 442
+// entity 446
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/farmshed/farmshed.obj"
 "origin" "1625.1 6894.8 618.18"
 "angles" "0 51.4 0"
 }
-// entity 443
+// entity 447
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/woodhouse4/woodhouse4.obj"
 "origin" "1187.1 -3834.3 453.44"
 "angles" "0 314.2 0"
 }
-// entity 444
+// entity 448
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/shed/shed.obj"
 "origin" "1180.5 -3827.6 453.4"
 "angles" "0 314.2 0"
 }
-// entity 445
+// entity 449
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/woodhouse3/woodhouse3.obj"
 "origin" "1732.6 6804.3 603.72"
 "angles" "0 179.9 0"
 }
-// entity 446
+// entity 450
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/farmhouse2/farmhouse2.obj"
 "origin" "1557.4 6956.1 628.37"
 "angles" "0 270 0"
 }
-// entity 447
+// entity 451
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/shed/shed.obj"
 "origin" "1557.4 6967.9 629.68"
 "angles" "0 270 0"
 }
-// entity 448
+// entity 452
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/farmhouse3/farmhouse3.obj"
 "origin" "1145.4 -3958.9 452.36"
 "angles" "0 0.1 0"
 }
-// entity 449
+// entity 453
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/thatchfarm/thatchfarm.obj"
 "origin" "1209.7 -3856.7 453.56"
 "angles" "0 143.5 0"
 }
-// entity 450
+// entity 454
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/timberhouse2/timberhouse2.obj"
 "origin" "5614.2 -5059.2 504.94"
 "angles" "0 311.4 0"
 }
-// entity 451
+// entity 455
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/shed/shed.obj"
 "origin" "5607.3 -5051.4 504.88"
 "angles" "0 311.4 0"
 }
-// entity 452
+// entity 456
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/farmhouse1/farmhouse1.obj"
 "origin" "3570.7 2439.4 467.79"
 "angles" "0 92 0"
 }
-// entity 453
+// entity 457
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/shed/shed.obj"
 "origin" "3571.3 2423.2 468.75"
 "angles" "0 92 0"
 }
-// entity 454
+// entity 458
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/timberhouse/timberhouse.obj"
 "origin" "-4608.9 -6987 381.3"
 "angles" "0 257.5 0"
 }
-// entity 455
+// entity 459
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/farmshed/farmshed.obj"
 "origin" "-4606.2 -6974.5 381.25"
 "angles" "0 257.5 0"
 }
-// entity 456
+// entity 460
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/stonehouse/stonehouse.obj"
 "origin" "-4768.6 -7105.4 395.52"
 "angles" "0 180 0"
 }
-// entity 457
+// entity 461
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/farmshed/farmshed.obj"
 "origin" "-4756.7 -7105.4 394.68"
 "angles" "0 180 0"
 }
-// entity 458
+// entity 462
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/cottage/cottage.obj"
 "origin" "-4569.1 5616.3 767.46"
 "angles" "0 262.8 0"
 }
-// entity 459
+// entity 463
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/shed/shed.obj"
 "origin" "-4567.9 5625.8 767.74"
 "angles" "0 262.8 0"
 }
-// entity 460
+// entity 464
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/woodhouse3/woodhouse3.obj"
 "origin" "5647.6 -4869.8 504.83"
 "angles" "0 228.3 0"
 }
-// entity 461
+// entity 465
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/logshed/logshed.obj"
 "origin" "5655.4 -4861 504.85"
 "angles" "0 228.3 0"
 }
-// entity 462
+// entity 466
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/woodhouse4/woodhouse4.obj"
 "origin" "1541.6 6953.7 629.49"
 "angles" "0 270 0"
 }
-// entity 463
+// entity 467
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/cottage/cottage.obj"
 "origin" "1353 -3892.9 455.45"
 "angles" "0 57.7 0"
 }
-// entity 464
+// entity 468
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/logshed/logshed.obj"
 "origin" "1346.7 -3902.9 454.98"
 "angles" "0 57.7 0"
 }
-// entity 465
+// entity 469
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/timberhouse/timberhouse.obj"
 "origin" "1731.4 6835.8 607.24"
 "angles" "0 194.8 0"
 }
-// entity 466
+// entity 470
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/shed/shed.obj"
 "origin" "1741.2 6838.4 607.05"
 "angles" "0 194.8 0"
 }
-// entity 467
+// entity 471
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/townhouse/townhouse.obj"
 "origin" "-4489.9 5624.5 771.87"
 "angles" "0 270 0"
 }
-// entity 468
+// entity 472
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/farmhouse2/farmhouse2.obj"
 "origin" "5734.4 -5014.3 507.42"
 "angles" "0 97.8 0"
 }
-// entity 469
+// entity 473
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/stonehouse/stonehouse.obj"
 "origin" "-4656.4 -7003.1 384.39"
 "angles" "0 90 0"
 }
-// entity 470
+// entity 474
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/farmshed/farmshed.obj"
 "origin" "-4656.4 -7015 384.64"
 "angles" "0 90 0"
 }
-// entity 471
+// entity 475
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/woodhouse2/woodhouse2.obj"
 "origin" "-4768.5 -7129.2 396.29"
 "angles" "0 180 0"
 }
-// entity 472
+// entity 476
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/timberhouse2/timberhouse2.obj"
 "origin" "5600.8 -5070.3 504.39"
 "angles" "0 305.3 0"
 }
-// entity 473
+// entity 477
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/logshed/logshed.obj"
 "origin" "5593.5 -5059.9 504.36"
 "angles" "0 305.3 0"
 }
-// entity 474
+// entity 478
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/timberhouse2/timberhouse2.obj"
 "origin" "6003.8 -4985.5 505.58"
 "angles" "0 270 0"
 }
-// entity 475
+// entity 479
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/shed/shed.obj"
 "origin" "6003.8 -4975.1 505.68"
 "angles" "0 270 0"
 }
-// entity 476
+// entity 480
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/woodhouse4/woodhouse4.obj"
 "origin" "-4766.8 -7042.7 393.34"
 "angles" "0 130.1 0"
 }
-// entity 477
+// entity 481
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/farmhouse3/farmhouse3.obj"
 "origin" "1287.8 -3760.9 457.48"
 "angles" "0 220.4 0"
 }
-// entity 478
+// entity 482
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/thatchcottage/thatchcottage.obj"
 "origin" "5746.8 -4983.7 508.61"
 "angles" "0 332.9 0"
 }
-// entity 479
+// entity 483
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/woodhouse4/woodhouse4.obj"
 "origin" "5876.9 -5005.9 507.06"
 "angles" "0 90 0"
 }
-// entity 480
+// entity 484
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/woodhouse3/woodhouse3.obj"
 "origin" "5908.6 -4986.4 507.63"
 "angles" "0 270 0"
 }
-// entity 481
+// entity 485
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/farmshed/farmshed.obj"
 "origin" "5908.6 -4974.4 507.73"
 "angles" "0 270 0"
 }
-// entity 482
+// entity 486
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/timberhouse2/timberhouse2.obj"
 "origin" "1144.1 -3907.4 452.44"
 "angles" "0 105.9 0"
 }
-// entity 483
+// entity 487
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/woodhouse2/woodhouse2.obj"
 "origin" "-4623.4 -7005.4 382.03"
 "angles" "0 75.6 0"
 }
-// entity 484
+// entity 488
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/shed/shed.obj"
 "origin" "-4625.7 -7014.5 382.46"
 "angles" "0 75.6 0"
 }
-// entity 485
+// entity 489
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/timberhouse2/timberhouse2.obj"
 "origin" "5729.7 -4960.3 508.54"
 "angles" "0 57.4 0"
 }
-// entity 486
+// entity 490
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/timberhouse2/timberhouse2.obj"
 "origin" "1222.1 -3834.4 453.63"
 "angles" "0 113.6 0"
 }
-// entity 487
+// entity 491
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/stonehouse/stonehouse.obj"
 "origin" "5615.8 -5084.9 504.35"
 "angles" "0 131.5 0"
 }
-// entity 488
+// entity 492
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/logshed/logshed.obj"
 "origin" "5623.5 -5093.5 503.98"
 "angles" "0 131.5 0"
 }
-// entity 489
+// entity 493
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/slatehouse/slatehouse.obj"
 "origin" "-4790.4 -7176.8 399.38"
 "angles" "0 0 0"
 }
-// entity 490
+// entity 494
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/woodhouse1/woodhouse1.obj"
 "origin" "1705.2 6961.4 619.91"
 "angles" "0 205 0"
 }
-// entity 491
+// entity 495
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/woodhouse2/woodhouse2.obj"
 "origin" "-4529.5 5598.7 769.66"
 "angles" "0 95 0"
 }
-// entity 492
+// entity 496
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/timberhouse2/timberhouse2.obj"
 "origin" "1686.9 6897 614.77"
 "angles" "0 64.2 0"
 }
-// entity 493
+// entity 497
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/timberhouse/timberhouse.obj"
 "origin" "5964.1 -5006.7 505.98"
 "angles" "0 90 0"
 }
-// entity 494
+// entity 498
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/shed/shed.obj"
 "origin" "5964.1 -5016.8 505.76"
 "angles" "0 90 0"
 }
-// entity 495
+// entity 499
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/woodhouse4/woodhouse4.obj"
 "origin" "-4632.7 -7003.2 382.72"
 "angles" "0 83.6 0"
 }
-// entity 496
+// entity 500
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/timberhouse2/timberhouse2.obj"
 "origin" "1702.1 6860.5 610.77"
 "angles" "0 21.4 0"
 }
-// entity 497
+// entity 501
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/thatchcottage/thatchcottage.obj"
 "origin" "-4426.5 5600.8 774.19"
 "angles" "0 90 0"
 }
-// entity 498
+// entity 502
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/farmshed/farmshed.obj"
 "origin" "-4426.5 5588.8 774.32"
 "angles" "0 90 0"
 }
-// entity 499
+// entity 503
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/ruin_farmhouse/ruin_farmhouse.obj"
 "origin" "5838.3 -4980.7 508.23"
 "angles" "0 213.2 0"
 }
-// entity 500
+// entity 504
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/woodhouse2/woodhouse2.obj"
 "origin" "5972 -5005.9 505.83"
 "angles" "0 90 0"
 }
-// entity 501
+// entity 505
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/logshed/logshed.obj"
 "origin" "5972 -5017.6 505.57"
 "angles" "0 90 0"
 }
-// entity 502
+// entity 506
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/timberhouse/timberhouse.obj"
 "origin" "-4601.7 5621 765.43"
 "angles" "0 250.6 0"
 }
-// entity 503
+// entity 507
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/slatehouse/slatehouse.obj"
 "origin" "-4575.9 5583.7 766.31"
 "angles" "0 181.1 0"
 }
-// entity 504
+// entity 508
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/townhouse/townhouse.obj"
 "origin" "1718.8 6884.8 612.27"
 "angles" "0 203.2 0"
 }
-// entity 505
+// entity 509
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/logshed/logshed.obj"
 "origin" "1731.7 6890.3 612.22"
 "angles" "0 203.2 0"
 }
-// entity 506
+// entity 510
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/woodhouse3/woodhouse3.obj"
 "origin" "5797.8 -4948.8 507.92"
 "angles" "0 263.1 0"
 }
-// entity 507
+// entity 511
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/logshed/logshed.obj"
 "origin" "5799.2 -4937.2 507.66"
 "angles" "0 263.1 0"
 }
-// entity 508
+// entity 512
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/woodhouse2/woodhouse2.obj"
 "origin" "1525.7 6953.7 630.64"
 "angles" "0 270 0"
 }
-// entity 509
+// entity 513
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/timberhouse/timberhouse.obj"
 "origin" "-4671.8 5575.8 759.24"
 "angles" "0 0 0"
 }
-// entity 510
+// entity 514
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/woodhouse3/woodhouse3.obj"
 "origin" "1152.6 -3871.2 453.25"
 "angles" "0 317.3 0"
 }
-// entity 511
+// entity 515
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/shed/shed.obj"
 "origin" "1145.7 -3864.8 453.21"
 "angles" "0 317.3 0"
 }
-// entity 512
+// entity 516
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/farmshed/farmshed.obj"
 "origin" "3585.5 2447.5 466.43"
 "angles" "0 110.6 0"
 }
-// entity 513
+// entity 517
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/timberhouse2/timberhouse2.obj"
 "origin" "1692.3 6883.6 613.31"
 "angles" "0 29.7 0"
 }
-// entity 514
+// entity 518
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/townhouse/townhouse.obj"
 "origin" "-4792.3 -7208.5 400.09"
 "angles" "0 0 0"
 }
-// entity 515
+// entity 519
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/woodhouse2/woodhouse2.obj"
 "origin" "3604.7 2554.1 460.5"
 "angles" "0 320.9 0"
 }
-// entity 516
+// entity 520
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/stonehouse/stonehouse.obj"
 "origin" "1248.3 -3838.7 453.77"
 "angles" "0 88.1 0"
 }
-// entity 517
+// entity 521
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/farmshed/farmshed.obj"
 "origin" "1248 -3850.6 453.77"
 "angles" "0 88.1 0"
 }
-// entity 518
+// entity 522
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/townhouse/townhouse.obj"
 "origin" "1470.2 6956 635.74"
 "angles" "0 270 0"
 }
-// entity 519
+// entity 523
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/logshed/logshed.obj"
 "origin" "1470.2 6970 636.86"
 "angles" "0 270 0"
 }
-// entity 520
+// entity 524
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/timberhouse/timberhouse.obj"
 "origin" "3661.5 2612.9 455.97"
 "angles" "0 161.7 0"
 }
-// entity 521
+// entity 525
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/farmshed/farmshed.obj"
 "origin" "3673.6 2608.9 455.51"
 "angles" "0 161.7 0"
 }
-// entity 522
+// entity 526
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/timberhouse2/timberhouse2.obj"
 "origin" "3612.1 2525.8 461.17"
 "angles" "0 166.4 0"
 }
-// entity 523
+// entity 527
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/timberhouse2/timberhouse2.obj"
 "origin" "1138.5 -3912.7 452.47"
 "angles" "0 131.7 0"
 }
-// entity 524
+// entity 528
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/timberhouse/timberhouse.obj"
 "origin" "5821.2 -4957.9 507.99"
 "angles" "0 229.6 0"
 }
-// entity 525
+// entity 529
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/woodhouse4/woodhouse4.obj"
 "origin" "5775.7 -5039.9 506.31"
 "angles" "0 69.4 0"
 }
-// entity 526
+// entity 530
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/shed/shed.obj"
 "origin" "5772.4 -5048.8 505.92"
 "angles" "0 69.4 0"
 }
-// entity 527
+// entity 531
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/timberhouse/timberhouse.obj"
 "origin" "1706.6 6851.3 609.72"
 "angles" "0 20.6 0"
 }
-// entity 528
+// entity 532
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/farmshed/farmshed.obj"
 "origin" "1694.6 6846.8 609.83"
 "angles" "0 20.6 0"
 }
-// entity 529
+// entity 533
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/townhouse/townhouse.obj"
 "origin" "1327 -3848.5 456.57"
 "angles" "0 227.5 0"
 }
-// entity 530
+// entity 534
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/woodhouse4/woodhouse4.obj"
 "origin" "3744.9 2481.9 455.64"
 "angles" "0 90 0"
 }
-// entity 531
+// entity 535
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/timberhouse2/timberhouse2.obj"
 "origin" "-4474.1 5623.1 772.4"
 "angles" "0 270 0"
 }
-// entity 532
+// entity 536
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/woodhouse1/woodhouse1.obj"
 "origin" "1646.4 6896.2 616.8"
 "angles" "0 69.4 0"
 }
-// entity 533
+// entity 537
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/farmhouse3/farmhouse3.obj"
 "origin" "3643.4 2570.8 457.76"
 "angles" "0 144.7 0"
 }
-// entity 534
+// entity 538
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/timberhouse/timberhouse.obj"
 "origin" "-4640.4 5622.9 762.78"
 "angles" "0 291.8 0"
 }
-// entity 535
+// entity 539
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/farmshed/farmshed.obj"
 "origin" "-4645.1 5634.8 762.7"
 "angles" "0 291.8 0"
 }
-// entity 536
+// entity 540
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/thatchcottage/thatchcottage.obj"
 "origin" "-4584.8 -6993.8 378.96"
 "angles" "0 250.6 0"
 }
-// entity 537
+// entity 541
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/timberhouse2/timberhouse2.obj"
 "origin" "5932.4 -5006.9 506.67"
 "angles" "0 90 0"
 }
-// entity 538
+// entity 542
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/townhouse/townhouse.obj"
 "origin" "-4688.1 -6983.4 386.95"
 "angles" "0 270 0"
 }
-// entity 539
+// entity 543
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/logshed/logshed.obj"
 "origin" "-4688.1 -6969.4 387.18"
 "angles" "0 270 0"
 }
-// entity 540
+// entity 544
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/thatchcottage/thatchcottage.obj"
 "origin" "1167.8 -3974.8 452"
 "angles" "0 180 0"
 }
-// entity 541
+// entity 545
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/shed/shed.obj"
 "origin" "1177.1 -3974.8 451.85"
 "angles" "0 180 0"
 }
-// entity 542
+// entity 546
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/timberhouse/timberhouse.obj"
 "origin" "3752.8 2481.2 455.24"
 "angles" "0 90 0"
 }
-// entity 543
+// entity 547
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/farmshed/farmshed.obj"
 "origin" "3752.8 2468.4 455.72"
 "angles" "0 90 0"
 }
-// entity 544
+// entity 548
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/woodhouse3/woodhouse3.obj"
 "origin" "-4734.9 -7010.8 390.05"
 "angles" "0 146.8 0"
 }
-// entity 545
+// entity 549
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/timberhouse2/timberhouse2.obj"
 "origin" "3673.4 2659.1 455.52"
 "angles" "0 175.6 0"
 }
-// entity 546
+// entity 550
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/timberhouse/timberhouse.obj"
 "origin" "1389.9 -3889.8 456.74"
 "angles" "0 244 0"
 }
-// entity 547
+// entity 551
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/logshed/logshed.obj"
 "origin" "1395.3 -3878.6 457.22"
 "angles" "0 244 0"
 }
-// entity 548
+// entity 552
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/timberhouse2/timberhouse2.obj"
 "origin" "-4735.8 -6978.7 390.4"
 "angles" "0 220.2 0"
 }
-// entity 549
+// entity 553
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/woodhouse1/woodhouse1.obj"
 "origin" "5624.1 -5053.5 505.3"
 "angles" "0 310.8 0"
 }
-// entity 550
+// entity 554
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/farmshed/farmshed.obj"
 "origin" "5616.2 -5044.4 505.23"
 "angles" "0 310.8 0"
 }
-// entity 551
+// entity 555
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/timberhouse2/timberhouse2.obj"
 "origin" "5948.3 -5006.9 506.32"
 "angles" "0 90 0"
 }
-// entity 552
+// entity 556
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/woodhouse1/woodhouse1.obj"
 "origin" "1167.9 -3942.9 452"
 "angles" "0 170.3 0"
 }
-// entity 553
+// entity 557
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/timberhouse/timberhouse.obj"
 "origin" "-4790.7 -7065.8 395.79"
 "angles" "0 0.6 0"
 }
-// entity 554
+// entity 558
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/townhouse/townhouse.obj"
 "origin" "1486.1 6929.9 632.44"
 "angles" "0 90 0"
 }
-// entity 555
+// entity 559
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/shed/shed.obj"
 "origin" "1486.1 6918.1 631.8"
 "angles" "0 90 0"
 }
-// entity 556
+// entity 560
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/timberhouse2/timberhouse2.obj"
 "origin" "1676 6895.6 615.12"
 "angles" "0 94.7 0"
 }
-// entity 557
+// entity 561
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/timberhouse/timberhouse.obj"
 "origin" "1454.4 6954.4 637.06"
 "angles" "0 270 0"
 }
-// entity 558
+// entity 562
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/woodhouse3/woodhouse3.obj"
 "origin" "1715.1 6764.6 599.55"
 "angles" "0 0.4 0"
 }
-// entity 559
+// entity 563
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/timberhouse/timberhouse.obj"
 "origin" "1264.6 -3743.4 457.17"
 "angles" "0 254.1 0"
 }
-// entity 560
+// entity 564
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/woodhouse2/woodhouse2.obj"
 "origin" "1708.8 6899.7 614.08"
 "angles" "0 203.4 0"
 }
-// entity 561
+// entity 565
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/woodhouse3/woodhouse3.obj"
 "origin" "5684 -5032.5 506.63"
 "angles" "0 122 0"
 }
-// entity 562
+// entity 566
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/woodhouse4/woodhouse4.obj"
 "origin" "5940.3 -4986.4 506.94"
 "angles" "0 270 0"
 }
-// entity 563
+// entity 567
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/farmshed/farmshed.obj"
 "origin" "5940.3 -4974.4 507.04"
 "angles" "0 270 0"
 }
-// entity 564
+// entity 568
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/woodhouse4/woodhouse4.obj"
 "origin" "3744.9 2503.4 454.82"
 "angles" "0 270 0"
 }
-// entity 565
+// entity 569
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/timberhouse/timberhouse.obj"
 "origin" "-4790.7 -7105.4 397.08"
 "angles" "0 0 0"
 }
-// entity 566
+// entity 570
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/woodhouse4/woodhouse4.obj"
 "origin" "1358.7 -3872.7 456.19"
 "angles" "0 240 0"
 }
-// entity 567
+// entity 571
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/timberhouse/timberhouse.obj"
 "origin" "-2627.9 5989.4 783.49"
 "angles" "0 289.1 0"
 }
-// entity 568
+// entity 572
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/farmhouse4/farmhouse4.obj"
 "origin" "-4371.8 -7209.2 339"
 "angles" "0 45 0"
 }
-// entity 569
+// entity 573
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/woodhouse3/woodhouse3.obj"
 "origin" "4222.1 2185.8 450.86"
 "angles" "0 234.1 0"
 }
-// entity 570
+// entity 574
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/shed/shed.obj"
 "origin" "4933.8 -5162.4 481.57"
 "angles" "0 90 0"
 }
-// entity 571
+// entity 575
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/thatchfarm/thatchfarm.obj"
 "origin" "5479.1 1024.2 401.12"
 "angles" "0 234.7 0"
 }
-// entity 572
+// entity 576
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/timberhouse2/timberhouse2.obj"
 "origin" "5274.7 1185 424.35"
 "angles" "0 45 0"
 }
-// entity 573
+// entity 577
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/woodhouse1/woodhouse1.obj"
 "origin" "3526.3 3306.7 472.82"
 "angles" "0 206.5 0"
 }
-// entity 574
+// entity 578
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/shed/shed.obj"
 "origin" "2738.8 -4632.1 475.4"
 "angles" "0 225 0"
 }
-// entity 575
+// entity 579
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/townhouse/townhouse.obj"
 "origin" "5400.6 1057.3 408.78"
 "angles" "0 45 0"
 }
-// entity 576
+// entity 580
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/cottage/cottage.obj"
 "origin" "6955.7 -153.9 314.23"
 "angles" "0 35 0"
 }
-// entity 577
+// entity 581
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/logshed/logshed.obj"
 "origin" "859 -6209.8 491.53"
 "angles" "0 359.6 0"
 }
-// entity 578
+// entity 582
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/thatchcottage/thatchcottage.obj"
 "origin" "-3370.7 5795 779.02"
 "angles" "0 302.7 0"
 }
-// entity 579
+// entity 583
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/timberhouse2/timberhouse2.obj"
 "origin" "-4767.5 -7557.2 387.85"
 "angles" "0 180 0"
 }
-// entity 580
+// entity 584
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/stonehouse/stonehouse.obj"
 "origin" "1894.5 6498.3 568.87"
 "angles" "0 36.8 0"
 }
-// entity 581
+// entity 585
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/farmhouse3/farmhouse3.obj"
 "origin" "6606 -1620.8 146.83"
 "angles" "0 167.5 0"
 }
-// entity 582
+// entity 586
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/farmhouse1/farmhouse1.obj"
 "origin" "6316.8 -5167.6 508.44"
 "angles" "0 45 0"
 }
-// entity 583
+// entity 587
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/farmhouse1/farmhouse1.obj"
 "origin" "-1723.8 6101.1 778.34"
 "angles" "0 90 0"
 }
-// entity 584
+// entity 588
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/timberhouse/timberhouse.obj"
 "origin" "2698.3 4870.2 510.69"
 "angles" "0 205.8 0"
 }
-// entity 585
+// entity 589
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/shed/shed.obj"
 "origin" "672.5 6508.2 658.55"
 "angles" "0 135 0"
 }
-// entity 586
+// entity 590
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/woodhouse4/woodhouse4.obj"
 "origin" "1016.5 6735.3 649.54"
 "angles" "0 129.6 0"
 }
-// entity 587
+// entity 591
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/woodhouse3/woodhouse3.obj"
 "origin" "861.1 -6756.7 494.95"
 "angles" "0 0 0"
 }
-// entity 588
+// entity 592
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/shed/shed.obj"
 "origin" "6297.4 519.7 376.4"
 "angles" "0 238.2 0"
 }
-// entity 589
+// entity 593
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/woodhouse2/woodhouse2.obj"
 "origin" "5710.2 946.4 382.82"
 "angles" "0 66.8 0"
 }
-// entity 590
+// entity 594
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/thatchfarm/thatchfarm.obj"
 "origin" "-828.2 6103.5 719.31"
 "angles" "0 90 0"
 }
-// entity 591
+// entity 595
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/thatchfarm/thatchfarm.obj"
 "origin" "2761.2 -4689 476.75"
 "angles" "0 45 0"
 }
-// entity 592
+// entity 596
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/thatchcottage/thatchcottage.obj"
 "origin" "6504 306 352.78"
 "angles" "0 45 0"
 }
-// entity 593
+// entity 597
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/farmshed/farmshed.obj"
 "origin" "5761.5 -2679 265.27"
 "angles" "0 130.1 0"
 }
-// entity 594
+// entity 598
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/thatchfarm/thatchfarm.obj"
 "origin" "3578.5 -5071.8 479.73"
 "angles" "0 90 0"
 }
-// entity 595
+// entity 599
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/timberhouse/timberhouse.obj"
 "origin" "3145.4 -5047 485.88"
 "angles" "0 63.3 0"
 }
-// entity 596
+// entity 600
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/woodhouse3/woodhouse3.obj"
 "origin" "-2262.8 6107.9 786.71"
 "angles" "0 90 0"
 }
-// entity 597
+// entity 601
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/shed/shed.obj"
 "origin" "-1707.1 -6892.3 444.62"
 "angles" "0 315 0"
 }
-// entity 598
+// entity 602
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/woodhouse2/woodhouse2.obj"
 "origin" "4972.8 1461.7 440.45"
 "angles" "0 45 0"
 }
-// entity 599
+// entity 603
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/farmhouse4/farmhouse4.obj"
 "origin" "-1040.1 -6259.6 484.51"
 "angles" "0 134.8 0"
 }
-// entity 600
+// entity 604
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/stonefarm/stonefarm.obj"
 "origin" "-461.6 -5482.7 473.74"
 "angles" "0 315 0"
 }
-// entity 601
+// entity 605
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/woodhouse1/woodhouse1.obj"
 "origin" "-4055.7 5704.8 775.44"
 "angles" "0 308 0"
 }
-// entity 602
+// entity 606
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/stonefarm/stonefarm.obj"
 "origin" "886.8 -6772.5 495.21"
 "angles" "0 180 0"
 }
-// entity 603
+// entity 607
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/farmhouse3/farmhouse3.obj"
 "origin" "2998.4 4353.7 519.88"
 "angles" "0 225 0"
 }
-// entity 604
+// entity 608
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/dovecote/dovecote.obj"
 "origin" "-4321.5 -7254 327.66"
 "angles" "0 45 0"
 }
-// entity 605
+// entity 609
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/woodhouse1/woodhouse1.obj"
 "origin" "4830.7 -5162.5 478.23"
 "angles" "0 90 0"
 }
-// entity 606
+// entity 610
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/ruin_longhouse/ruin_longhouse.obj"
 "origin" "-4188.5 5630.5 778.31"
 "angles" "0 286.6 0"
 }
-// entity 607
+// entity 611
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/farmhouse4/farmhouse4.obj"
 "origin" "920.3 -7097.5 496.92"
 "angles" "0 0 0"
 }
-// entity 608
+// entity 612
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/ruin_longhouse/ruin_longhouse.obj"
 "origin" "-1809.8 -7089.8 431.8"
 "angles" "0 169.3 0"
 }
-// entity 609
+// entity 613
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/cottage/cottage.obj"
 "origin" "2324.1 5692.5 517.15"
 "angles" "0 225 0"
 }
-// entity 610
+// entity 614
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/farmhouse4/farmhouse4.obj"
 "origin" "7133.7 -5224.6 507.31"
 "angles" "0 129.2 0"
 }
-// entity 611
+// entity 615
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/slatehouse/slatehouse.obj"
 "origin" "5375.7 -2950.4 325.71"
 "angles" "0 135 0"
 }
-// entity 612
+// entity 616
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/timberhouse/timberhouse.obj"
 "origin" "-439.9 6107.2 691.67"
 "angles" "0 90 0"
 }
-// entity 613
+// entity 617
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/cottage/cottage.obj"
 "origin" "993.8 -4061.3 451.72"
 "angles" "0 142.3 0"
 }
-// entity 614
+// entity 618
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/farmhouse4/farmhouse4.obj"
 "origin" "1597 -3900.3 463.21"
 "angles" "0 270 0"
 }
-// entity 615
+// entity 619
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/timberhouse/timberhouse.obj"
 "origin" "6987 -756.9 259.81"
 "angles" "0 0 0"
 }
-// entity 616
+// entity 620
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/timberhouse2/timberhouse2.obj"
 "origin" "-503.4 -5559.8 476.43"
 "angles" "0 135 0"
 }
-// entity 617
+// entity 621
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/dovecote/dovecote.obj"
 "origin" "-482.6 -5509.3 474.97"
 "angles" "0 315 0"
 }
-// entity 618
+// entity 622
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/farmhouse4/farmhouse4.obj"
 "origin" "5546.1 -4804.9 499.81"
 "angles" "0 45 0"
 }
-// entity 619
+// entity 623
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/stonehouse/stonehouse.obj"
 "origin" "6563.7 246.9 342.85"
 "angles" "0 45 0"
 }
-// entity 620
+// entity 624
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/ruin_longhouse/ruin_longhouse.obj"
 "origin" "1044.9 -5385.5 462.56"
 "angles" "0 0 0"
 }
-// entity 621
+// entity 625
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/ruin_farmhouse/ruin_farmhouse.obj"
 "origin" "5610.6 -4835.5 502.75"
 "angles" "0 225 0"
 }
-// entity 622
+// entity 626
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/townhouse/townhouse.obj"
 "origin" "-50.7 -5109 479.65"
 "angles" "0 135 0"
 }
-// entity 623
+// entity 627
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/ruin_farmhouse/ruin_farmhouse.obj"
 "origin" "956.8 -7234.9 497.32"
 "angles" "0 203.6 0"
 }
-// entity 624
+// entity 628
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/woodhouse4/woodhouse4.obj"
 "origin" "2222.6 -4141.8 475.62"
 "angles" "0 45 0"
 }
-// entity 625
+// entity 629
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/woodhouse1/woodhouse1.obj"
 "origin" "4619 1813.3 437.54"
 "angles" "0 45 0"
 }
-// entity 626
+// entity 630
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/woodhouse2/woodhouse2.obj"
 "origin" "976.4 -7307 497.25"
 "angles" "0 39.6 0"
 }
-// entity 627
+// entity 631
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/woodhouse1/woodhouse1.obj"
 "origin" "2247.5 5766.6 520.46"
 "angles" "0 225 0"
 }
-// entity 628
+// entity 632
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/timberhouse/timberhouse.obj"
 "origin" "-3546.8 5749.7 773.46"
 "angles" "0 270 0"
 }
-// entity 629
+// entity 633
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/slatehouse/slatehouse.obj"
 "origin" "860.7 -6804.3 494.28"
 "angles" "0 0 0"
 }
-// entity 630
+// entity 634
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/ruin_longhouse/ruin_longhouse.obj"
 "origin" "5470.6 1033.5 402.16"
 "angles" "0 230.8 0"
 }
-// entity 631
+// entity 635
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/woodhouse1/woodhouse1.obj"
 "origin" "3672.4 2793.8 455.71"
 "angles" "0 180 0"
 }
-// entity 632
+// entity 636
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/farmhouse4/farmhouse4.obj"
 "origin" "-1811.9 -7501.7 418.62"
 "angles" "0 180 0"
 }
-// entity 633
+// entity 637
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/stonefarm/stonefarm.obj"
 "origin" "-693.5 6133.7 710.77"
 "angles" "0 270 0"
 }
-// entity 634
+// entity 638
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/farmhouse2/farmhouse2.obj"
 "origin" "-1376.1 -6573.6 469.6"
 "angles" "0 321.1 0"
 }
-// entity 635
+// entity 639
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/stonehouse/stonehouse.obj"
 "origin" "2146.2 -4034.8 472.07"
 "angles" "0 219 0"
 }
-// entity 636
+// entity 640
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/shed/shed.obj"
 "origin" "1167.8 -4521.6 450.72"
 "angles" "0 180 0"
 }
-// entity 637
+// entity 641
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/slatehouse/slatehouse.obj"
 "origin" "-1815.7 -7200.5 425.45"
 "angles" "0 180 0"
 }
-// entity 638
+// entity 642
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/farmhouse4/farmhouse4.obj"
 "origin" "1930.8 6162.3 550.79"
 "angles" "0 0 0"
 }
-// entity 639
+// entity 643
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/farmhouse1/farmhouse1.obj"
 "origin" "2524.6 5449.1 503.44"
 "angles" "0 36.4 0"
 }
-// entity 640
+// entity 644
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/timberhouse2/timberhouse2.obj"
 "origin" "-633.9 -5797.7 488.75"
 "angles" "0 0 0"
 }
-// entity 641
+// entity 645
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/thatchfarm/thatchfarm.obj"
 "origin" "-4290.9 -7247.2 323.46"
 "angles" "0 225 0"
 }
-// entity 642
+// entity 646
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/stonefarm/stonefarm.obj"
 "origin" "7509.6 -5043.9 501.36"
 "angles" "0 90 0"
 }
-// entity 643
+// entity 647
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/farmhouse4/farmhouse4.obj"
 "origin" "3646.8 3062.8 459.81"
 "angles" "0 8.8 0"
 }
-// entity 644
+// entity 648
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/townhouse/townhouse.obj"
 "origin" "6970.7 -5237.7 512.67"
 "angles" "0 270 0"
 }
-// entity 645
+// entity 649
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/timberhouse2/timberhouse2.obj"
 "origin" "5292.4 -3024.7 336.41"
 "angles" "0 332.6 0"
 }
-// entity 646
+// entity 650
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/farmshed/farmshed.obj"
 "origin" "5299.7 -3483.1 378.53"
 "angles" "0 190 0"
 }
-// entity 647
+// entity 651
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/logshed/logshed.obj"
 "origin" "6939 -5237.9 513.19"
 "angles" "0 270 0"
 }
-// entity 648
+// entity 652
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/woodhouse1/woodhouse1.obj"
 "origin" "-574.6 6107.9 703.49"
 "angles" "0 90 0"
 }
-// entity 649
+// entity 653
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/slatehouse/slatehouse.obj"
 "origin" "1087.9 -7392.7 498.32"
 "angles" "0 225 0"
 }
-// entity 650
+// entity 654
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/logshed/logshed.obj"
 "origin" "5131.9 -5138.9 494.21"
 "angles" "0 270 0"
 }
-// entity 651
+// entity 655
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/thatchfarm/thatchfarm.obj"
 "origin" "19.8 6133.9 671.18"
 "angles" "0 270 0"
 }
-// entity 652
+// entity 656
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/farmhouse4/farmhouse4.obj"
 "origin" "2357.1 5622.5 514"
 "angles" "0 45 0"
 }
-// entity 653
+// entity 657
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/ruin_longhouse/ruin_longhouse.obj"
 "origin" "1053 -7395.8 497.68"
 "angles" "0 45 0"
 }
-// entity 654
+// entity 658
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/timberhouse/timberhouse.obj"
 "origin" "5061.7 1400 433.19"
 "angles" "0 225 0"
 }
-// entity 655
+// entity 659
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/woodhouse1/woodhouse1.obj"
 "origin" "1945 6082.7 545.72"
 "angles" "0 21.1 0"
 }
-// entity 656
+// entity 660
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/woodhouse4/woodhouse4.obj"
 "origin" "-234.6 -5289.6 483.86"
 "angles" "0 135 0"
 }
-// entity 657
+// entity 661
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/shed/shed.obj"
 "origin" "-254.8 -5309.1 482.55"
 "angles" "0 135 0"
 }
-// entity 658
+// entity 662
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/farmhouse4/farmhouse4.obj"
 "origin" "856.9 -6836 493.81"
 "angles" "0 0.5 0"
 }
-// entity 659
+// entity 663
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/farmhouse4/farmhouse4.obj"
 "origin" "4340 2121 446.77"
 "angles" "0 233.3 0"
 }
-// entity 660
+// entity 664
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/shed/shed.obj"
 "origin" "-74.4 -5101.1 480.43"
 "angles" "0 315 0"
 }
-// entity 661
+// entity 665
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/farmshed/farmshed.obj"
 "origin" "4195.8 2174.6 451.07"
 "angles" "0 51.2 0"
 }
-// entity 662
+// entity 666
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/woodhouse2/woodhouse2.obj"
 "origin" "7115.2 -5205.8 506.81"
 "angles" "0 305.3 0"
 }
-// entity 663
+// entity 667
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/cottage/cottage.obj"
 "origin" "5798.4 884.5 378.12"
 "angles" "0 45 0"
 }
-// entity 664
+// entity 668
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/ruin_longhouse/ruin_longhouse.obj"
 "origin" "2201.7 -4083.4 473.69"
 "angles" "0 225 0"
 }
-// entity 665
+// entity 669
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/farmhouse4/farmhouse4.obj"
 "origin" "6983.5 -859.9 247.24"
 "angles" "0 0 0"
 }
-// entity 666
+// entity 670
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/woodhouse1/woodhouse1.obj"
 "origin" "-1393.4 -6635.8 467.69"
 "angles" "0 140 0"
 }
-// entity 667
+// entity 671
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/logshed/logshed.obj"
 "origin" "5504.4 -5107.2 500.74"
 "angles" "0 273.9 0"
 }
-// entity 668
+// entity 672
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/woodhouse1/woodhouse1.obj"
 "origin" "-1816.2 -7430.4 419.1"
 "angles" "0 180 0"
 }
-// entity 669
+// entity 673
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/timberhouse2/timberhouse2.obj"
 "origin" "-1795 -6986.7 438.57"
 "angles" "0 322.6 0"
 }
-// entity 670
+// entity 674
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/stonehouse/stonehouse.obj"
 "origin" "-149.4 -5176.7 482.87"
 "angles" "0 315 0"
 }
-// entity 671
+// entity 675
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/timberhouse/timberhouse.obj"
 "origin" "-1294.6 -6512 473.6"
 "angles" "0 141.8 0"
 }
-// entity 672
+// entity 676
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/timberhouse/timberhouse.obj"
 "origin" "5946.6 -2506.8 225.18"
 "angles" "0 135 0"
 }
-// entity 673
+// entity 677
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/logshed/logshed.obj"
 "origin" "6536.9 -1916.1 145.39"
 "angles" "0 136.2 0"
 }
-// entity 674
+// entity 678
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/woodhouse2/woodhouse2.obj"
 "origin" "1146.4 -4759.4 454.27"
 "angles" "0 0 0"
 }
-// entity 675
+// entity 679
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/farmhouse4/farmhouse4.obj"
 "origin" "3676.7 2770 455.42"
 "angles" "0 180 0"
 }
-// entity 676
+// entity 680
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/shed/shed.obj"
 "origin" "6043.4 -4988.5 504.65"
 "angles" "0 270 0"
 }
-// entity 677
+// entity 681
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/farmhouse4/farmhouse4.obj"
 "origin" "5513.9 -2836.2 307.01"
 "angles" "0 119.1 0"
 }
-// entity 678
+// entity 682
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/thatchfarm/thatchfarm.obj"
 "origin" "3969.2 2431.6 450.53"
 "angles" "0 225.1 0"
 }
-// entity 679
+// entity 683
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/stonefarm/stonefarm.obj"
 "origin" "5428.3 -4505.8 472.22"
 "angles" "0 180 0"
 }
-// entity 680
+// entity 684
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/timberhouse2/timberhouse2.obj"
 "origin" "2723.9 4823.9 513.72"
 "angles" "0 217 0"
 }
-// entity 681
+// entity 685
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/farmhouse1/farmhouse1.obj"
 "origin" "-3618.1 5720.7 774.41"
 "angles" "0 90 0"
 }
-// entity 682
+// entity 686
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/farmhouse1/farmhouse1.obj"
 "origin" "890 -6963.4 495.39"
 "angles" "0 21.7 0"
 }
-// entity 683
+// entity 687
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/thatchcottage/thatchcottage.obj"
 "origin" "7009.1 -859.9 248.3"
 "angles" "0 180 0"
 }
-// entity 684
+// entity 688
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/farmhouse4/farmhouse4.obj"
 "origin" "-3992.6 -7543.4 232.07"
 "angles" "0 225 0"
 }
-// entity 685
+// entity 689
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/hangar/hangar.obj"
 "origin" "-7079.8 3149.4 524"
 "angles" "0 70 0"
 }
-// entity 686
+// entity 690
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/hangar/hangar.obj"
 "origin" "-7183.5 3247.2 523.99"
 "angles" "0 23.3 0"
 }
-// entity 687
+// entity 691
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/hangar/hangar.obj"
 "origin" "-7183.5 3389.8 523.99"
 "angles" "0 336.7 0"
 }
-// entity 688
+// entity 692
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/hangar/hangar.obj"
 "origin" "-7079.8 3487.6 524"
 "angles" "0 290 0"
 }
-// entity 689
+// entity 693
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/hangar/hangar.obj"
 "origin" "6895.4 1459.6 422"
 "angles" "0 250 0"
 }
-// entity 690
+// entity 694
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/hangar/hangar.obj"
 "origin" "6999.1 1361.8 422"
 "angles" "0 203.3 0"
 }
-// entity 691
+// entity 695
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/hangar/hangar.obj"
 "origin" "6999.1 1219.2 421.95"
 "angles" "0 156.7 0"
 }
-// entity 692
+// entity 696
 {
 "classname" "misc_model"
 "model" "models/mapobjects/buildings/hangar/hangar.obj"
 "origin" "6895.4 1121.4 422"
 "angles" "0 110 0"
 }
-// entity 693
+// entity 697
 {
 "classname" "misc_windsock"
 "origin" "-6950.2 3514.9 524.26"
 "angle" "0"
 }
-// entity 694
+// entity 698
 {
 "classname" "misc_windsock"
 "origin" "6765.8 1094.1 420.97"
 "angle" "180"
+}
+// entity 699
+{
+"classname" "misc_sound"
+"origin" "-8112 35.7 4.99"
+"sound" "ambient/water_2"
+"volume" "0.9"
+"radius" "450"
+"ceiling" "100"
+"snow" "0.6"
+}
+// entity 700
+{
+"classname" "misc_sound"
+"origin" "-8112 5448.9 184.93"
+"sound" "ambient/water_2"
+"volume" "0.9"
+"radius" "450"
+"ceiling" "100"
+"snow" "0.6"
+}
+// entity 701
+{
+"classname" "misc_sound"
+"origin" "-7953.5 35.7 4.99"
+"sound" "ambient/water_2"
+"volume" "0.9"
+"radius" "450"
+"ceiling" "100"
+"snow" "0.6"
+}
+// entity 702
+{
+"classname" "misc_sound"
+"origin" "-7953.5 5456.9 189.97"
+"sound" "ambient/water_2"
+"volume" "0.9"
+"radius" "450"
+"ceiling" "100"
+"snow" "0.6"
+}
+// entity 703
+{
+"classname" "misc_sound"
+"origin" "-7644.4 43.6 0.89"
+"sound" "ambient/water_2"
+"volume" "0.9"
+"radius" "450"
+"ceiling" "100"
+"snow" "0.6"
+}
+// entity 704
+{
+"classname" "misc_sound"
+"origin" "-7581 5377.6 223.01"
+"sound" "ambient/water_2"
+"volume" "0.9"
+"radius" "450"
+"ceiling" "100"
+"snow" "0.6"
+}
+// entity 705
+{
+"classname" "misc_sound"
+"origin" "-7723.6 5417.2 209.31"
+"sound" "ambient/water_2"
+"volume" "0.9"
+"radius" "450"
+"ceiling" "100"
+"snow" "0.6"
+}
+// entity 706
+{
+"classname" "misc_sound"
+"origin" "-7351.1 59.4 10.68"
+"sound" "ambient/water_2"
+"volume" "0.9"
+"radius" "450"
+"ceiling" "100"
+"snow" "0.6"
+}
+// entity 707
+{
+"classname" "misc_sound"
+"origin" "-7343.2 5322.1 242.06"
+"sound" "ambient/water_2"
+"volume" "0.9"
+"radius" "450"
+"ceiling" "100"
+"snow" "0.6"
+}
+// entity 708
+{
+"classname" "misc_sound"
+"origin" "-7050 51.5 23.28"
+"sound" "ambient/water_2"
+"volume" "0.9"
+"radius" "450"
+"ceiling" "100"
+"snow" "0.6"
+}
+// entity 709
+{
+"classname" "misc_sound"
+"origin" "-7050 5219.1 265.38"
+"sound" "ambient/water_2"
+"volume" "0.9"
+"radius" "450"
+"ceiling" "100"
+"snow" "0.6"
+}
+// entity 710
+{
+"classname" "misc_sound"
+"origin" "-6748.8 27.7 49.06"
+"sound" "ambient/water_2"
+"volume" "0.9"
+"radius" "450"
+"ceiling" "100"
+"snow" "0.6"
+}
+// entity 711
+{
+"classname" "misc_sound"
+"origin" "-6732.9 5021 287.38"
+"sound" "ambient/water_2"
+"volume" "0.9"
+"radius" "450"
+"ceiling" "100"
+"snow" "0.6"
+}
+// entity 712
+{
+"classname" "misc_sound"
+"origin" "-6883.5 5108.1 277.35"
+"sound" "ambient/water_2"
+"volume" "0.9"
+"radius" "450"
+"ceiling" "100"
+"snow" "0.6"
+}
+// entity 713
+{
+"classname" "misc_sound"
+"origin" "-6344.6 -4 78.82"
+"sound" "ambient/water_2"
+"volume" "0.9"
+"radius" "450"
+"ceiling" "100"
+"snow" "0.6"
+}
+// entity 714
+{
+"classname" "misc_sound"
+"origin" "-6479.3 11.9 69.35"
+"sound" "ambient/water_2"
+"volume" "0.9"
+"radius" "450"
+"ceiling" "100"
+"snow" "0.6"
+}
+// entity 715
+{
+"classname" "misc_sound"
+"origin" "-6376.3 4727.7 317.94"
+"sound" "ambient/water_2"
+"volume" "0.9"
+"radius" "450"
+"ceiling" "100"
+"snow" "0.6"
+}
+// entity 716
+{
+"classname" "misc_sound"
+"origin" "-6526.9 4878.3 307.45"
+"sound" "ambient/water_2"
+"volume" "0.9"
+"radius" "450"
+"ceiling" "100"
+"snow" "0.6"
+}
+// entity 717
+{
+"classname" "misc_sound"
+"origin" "-6146.4 -35.7 90.87"
+"sound" "ambient/water_2"
+"volume" "0.9"
+"radius" "450"
+"ceiling" "100"
+"snow" "0.6"
+}
+// entity 718
+{
+"classname" "misc_sound"
+"origin" "-6289.1 4 82.75"
+"sound" "ambient/water_2"
+"volume" "0.9"
+"radius" "450"
+"ceiling" "100"
+"snow" "0.6"
+}
+// entity 719
+{
+"classname" "misc_sound"
+"origin" "-6075.1 4442.4 334.86"
+"sound" "ambient/water_2"
+"volume" "0.9"
+"radius" "450"
+"ceiling" "100"
+"snow" "0.6"
+}
+// entity 720
+{
+"classname" "misc_sound"
+"origin" "-6225.7 4577.1 333.34"
+"sound" "ambient/water_2"
+"volume" "0.9"
+"radius" "450"
+"ceiling" "100"
+"snow" "0.6"
+}
+// entity 721
+{
+"classname" "misc_sound"
+"origin" "-5845.2 -99.1 101.54"
+"sound" "ambient/water_2"
+"volume" "0.9"
+"radius" "450"
+"ceiling" "100"
+"snow" "0.6"
+}
+// entity 722
+{
+"classname" "misc_sound"
+"origin" "-5718.4 4196.7 336.76"
+"sound" "ambient/water_2"
+"volume" "0.9"
+"radius" "450"
+"ceiling" "100"
+"snow" "0.6"
+}
+// entity 723
+{
+"classname" "misc_sound"
+"origin" "-5861.1 4275.9 337.65"
+"sound" "ambient/water_2"
+"volume" "0.9"
+"radius" "450"
+"ceiling" "100"
+"snow" "0.6"
+}
+// entity 724
+{
+"classname" "misc_sound"
+"origin" "-5552 -178.3 116.83"
+"sound" "ambient/water_2"
+"volume" "0.9"
+"radius" "450"
+"ceiling" "100"
+"snow" "0.6"
+}
+// entity 725
+{
+"classname" "misc_sound"
+"origin" "-5544.1 4133.3 336.59"
+"sound" "ambient/water_2"
+"volume" "0.9"
+"radius" "450"
+"ceiling" "100"
+"snow" "0.6"
+}
+// entity 726
+{
+"classname" "misc_sound"
+"origin" "-5361.8 -218 126.8"
+"sound" "ambient/water_2"
+"volume" "0.9"
+"radius" "450"
+"ceiling" "100"
+"snow" "0.6"
+}
+// entity 727
+{
+"classname" "misc_sound"
+"origin" "-5250.8 4022.3 337.31"
+"sound" "ambient/water_2"
+"volume" "0.9"
+"radius" "450"
+"ceiling" "100"
+"snow" "0.6"
+}
+// entity 728
+{
+"classname" "misc_sound"
+"origin" "-4807 -2231.1 74.01"
+"sound" "ambient/water_2"
+"volume" "0.9"
+"radius" "450"
+"ceiling" "100"
+"snow" "0.6"
+}
+// entity 729
+{
+"classname" "misc_sound"
+"origin" "-4814.9 -1922 103.49"
+"sound" "ambient/water_2"
+"volume" "0.9"
+"radius" "450"
+"ceiling" "100"
+"snow" "0.6"
+}
+// entity 730
+{
+"classname" "misc_sound"
+"origin" "-4846.6 -1739.7 117.52"
+"sound" "ambient/water_2"
+"volume" "0.9"
+"radius" "450"
+"ceiling" "100"
+"snow" "0.6"
+}
+// entity 731
+{
+"classname" "misc_sound"
+"origin" "-4854.5 3887.6 350.08"
+"sound" "ambient/water_2"
+"volume" "0.9"
+"radius" "450"
+"ceiling" "100"
+"snow" "0.6"
+}
+// entity 732
+{
+"classname" "misc_sound"
+"origin" "-4989.3 3935.1 345.66"
+"sound" "ambient/water_2"
+"volume" "0.9"
+"radius" "450"
+"ceiling" "100"
+"snow" "0.6"
+}
+// entity 733
+{
+"classname" "misc_sound"
+"origin" "-4505.8 -3007.8 17.56"
+"sound" "ambient/water_2"
+"volume" "0.9"
+"radius" "450"
+"ceiling" "100"
+"snow" "0.6"
+}
+// entity 734
+{
+"classname" "misc_sound"
+"origin" "-4569.2 -2849.3 25.15"
+"sound" "ambient/water_2"
+"volume" "0.9"
+"radius" "450"
+"ceiling" "100"
+"snow" "0.6"
+}
+// entity 735
+{
+"classname" "misc_sound"
+"origin" "-4703.9 -2556.1 47.37"
+"sound" "ambient/water_2"
+"volume" "0.9"
+"radius" "450"
+"ceiling" "100"
+"snow" "0.6"
+}
+// entity 736
+{
+"classname" "misc_sound"
+"origin" "-4791.1 -2254.9 72.61"
+"sound" "ambient/water_2"
+"volume" "0.9"
+"radius" "450"
+"ceiling" "100"
+"snow" "0.6"
+}
+// entity 737
+{
+"classname" "misc_sound"
+"origin" "-4791.1 -2001.3 94.64"
+"sound" "ambient/water_2"
+"volume" "0.9"
+"radius" "450"
+"ceiling" "100"
+"snow" "0.6"
+}
+// entity 738
+{
+"classname" "misc_sound"
+"origin" "-4656.4 3847.9 369.3"
+"sound" "ambient/water_2"
+"volume" "0.9"
+"radius" "450"
+"ceiling" "100"
+"snow" "0.6"
+}
+// entity 739
+{
+"classname" "misc_sound"
+"origin" "-4268 -3412 8"
+"sound" "ambient/water_2"
+"volume" "0.9"
+"radius" "450"
+"ceiling" "100"
+"snow" "0.6"
+}
+// entity 740
+{
+"classname" "misc_sound"
+"origin" "-4394.8 -3150.5 9.02"
+"sound" "ambient/water_2"
+"volume" "0.9"
+"radius" "450"
+"ceiling" "100"
+"snow" "0.6"
+}
+// entity 741
+{
+"classname" "misc_sound"
+"origin" "-4489.9 -2992 19.59"
+"sound" "ambient/water_2"
+"volume" "0.9"
+"radius" "450"
+"ceiling" "100"
+"snow" "0.6"
+}
+// entity 742
+{
+"classname" "misc_sound"
+"origin" "-4307.6 3760.8 385.36"
+"sound" "ambient/water_2"
+"volume" "0.9"
+"radius" "450"
+"ceiling" "100"
+"snow" "0.6"
+}
+// entity 743
+{
+"classname" "misc_sound"
+"origin" "-3911.4 -4252.2 11.55"
+"sound" "ambient/water_2"
+"volume" "0.9"
+"radius" "450"
+"ceiling" "100"
+"snow" "0.6"
+}
+// entity 744
+{
+"classname" "misc_sound"
+"origin" "-3958.9 -4054 8.04"
+"sound" "ambient/water_2"
+"volume" "0.9"
+"radius" "450"
+"ceiling" "100"
+"snow" "0.6"
+}
+// entity 745
+{
+"classname" "misc_sound"
+"origin" "-4077.8 -3744.9 8.6"
+"sound" "ambient/water_2"
+"volume" "0.9"
+"radius" "450"
+"ceiling" "100"
+"snow" "0.6"
+}
+// entity 746
+{
+"classname" "misc_sound"
+"origin" "-4172.9 -3562.6 8.04"
+"sound" "ambient/water_2"
+"volume" "0.9"
+"radius" "450"
+"ceiling" "100"
+"snow" "0.6"
+}
+// entity 747
+{
+"classname" "misc_sound"
+"origin" "-4046.1 3705.3 371.94"
+"sound" "ambient/water_2"
+"volume" "0.9"
+"radius" "450"
+"ceiling" "100"
+"snow" "0.6"
+}
+// entity 748
+{
+"classname" "misc_sound"
+"origin" "-3618.1 -5456.9 95.85"
+"sound" "ambient/water_2"
+"volume" "0.9"
+"radius" "450"
+"ceiling" "100"
+"snow" "0.6"
+}
+// entity 749
+{
+"classname" "misc_sound"
+"origin" "-3657.7 -5242.9 85.08"
+"sound" "ambient/water_2"
+"volume" "0.9"
+"radius" "450"
+"ceiling" "100"
+"snow" "0.6"
+}
+// entity 750
+{
+"classname" "misc_sound"
+"origin" "-3713.2 -4949.6 75.11"
+"sound" "ambient/water_2"
+"volume" "0.9"
+"radius" "450"
+"ceiling" "100"
+"snow" "0.6"
+}
+// entity 751
+{
+"classname" "misc_sound"
+"origin" "-3808.3 -4656.4 45.38"
+"sound" "ambient/water_2"
+"volume" "0.9"
+"radius" "450"
+"ceiling" "100"
+"snow" "0.6"
+}
+// entity 752
+{
+"classname" "misc_sound"
+"origin" "-3879.7 -4379 19.77"
+"sound" "ambient/water_2"
+"volume" "0.9"
+"radius" "450"
+"ceiling" "100"
+"snow" "0.6"
+}
+// entity 753
+{
+"classname" "misc_sound"
+"origin" "-3752.8 3665.7 372.01"
+"sound" "ambient/water_2"
+"volume" "0.9"
+"radius" "450"
+"ceiling" "100"
+"snow" "0.6"
+}
+// entity 754
+{
+"classname" "misc_sound"
+"origin" "-3356.6 -7588.9 150.43"
+"sound" "ambient/water_2"
+"volume" "0.9"
+"radius" "450"
+"ceiling" "100"
+"snow" "0.6"
+}
+// entity 755
+{
+"classname" "misc_sound"
+"origin" "-3332.8 -7351.1 135.22"
+"sound" "ambient/water_2"
+"volume" "0.9"
+"radius" "450"
+"ceiling" "100"
+"snow" "0.6"
+}
+// entity 756
+{
+"classname" "misc_sound"
+"origin" "-3301.1 -7168.8 124.95"
+"sound" "ambient/water_2"
+"volume" "0.9"
+"radius" "450"
+"ceiling" "100"
+"snow" "0.6"
+}
+// entity 757
+{
+"classname" "misc_sound"
+"origin" "-3309 -6622 115.04"
+"sound" "ambient/water_2"
+"volume" "0.9"
+"radius" "450"
+"ceiling" "100"
+"snow" "0.6"
+}
+// entity 758
+{
+"classname" "misc_sound"
+"origin" "-3348.6 -6447.6 114.53"
+"sound" "ambient/water_2"
+"volume" "0.9"
+"radius" "450"
+"ceiling" "100"
+"snow" "0.6"
+}
+// entity 759
+{
+"classname" "misc_sound"
+"origin" "-3435.8 -6146.4 115.02"
+"sound" "ambient/water_2"
+"volume" "0.9"
+"radius" "450"
+"ceiling" "100"
+"snow" "0.6"
+}
+// entity 760
+{
+"classname" "misc_sound"
+"origin" "-3499.2 -5853.2 108.26"
+"sound" "ambient/water_2"
+"volume" "0.9"
+"radius" "450"
+"ceiling" "100"
+"snow" "0.6"
+}
+// entity 761
+{
+"classname" "misc_sound"
+"origin" "-3507.1 -5536.1 103.27"
+"sound" "ambient/water_2"
+"volume" "0.9"
+"radius" "450"
+"ceiling" "100"
+"snow" "0.6"
+}
+// entity 762
+{
+"classname" "misc_sound"
+"origin" "-3316.9 -5377.6 132.22"
+"sound" "ambient/water_2"
+"volume" "0.9"
+"radius" "450"
+"ceiling" "100"
+"snow" "0.6"
+}
+// entity 763
+{
+"classname" "misc_sound"
+"origin" "-3316.9 3594.3 371.07"
+"sound" "ambient/water_2"
+"volume" "0.9"
+"radius" "450"
+"ceiling" "100"
+"snow" "0.6"
+}
+// entity 764
+{
+"classname" "misc_sound"
+"origin" "-3451.7 3626 372.37"
+"sound" "ambient/water_2"
+"volume" "0.9"
+"radius" "450"
+"ceiling" "100"
+"snow" "0.6"
+}
+// entity 765
+{
+"classname" "misc_sound"
+"origin" "-3293.1 -7216.4 127.52"
+"sound" "ambient/water_2"
+"volume" "0.9"
+"radius" "450"
+"ceiling" "100"
+"snow" "0.6"
+}
+// entity 766
+{
+"classname" "misc_sound"
+"origin" "-3245.6 -7042 118.69"
+"sound" "ambient/water_2"
+"volume" "0.9"
+"radius" "450"
+"ceiling" "100"
+"snow" "0.6"
+}
+// entity 767
+{
+"classname" "misc_sound"
+"origin" "-3245.6 -6756.7 114.22"
+"sound" "ambient/water_2"
+"volume" "0.9"
+"radius" "450"
+"ceiling" "100"
+"snow" "0.6"
+}
+// entity 768
+{
+"classname" "misc_sound"
+"origin" "-3293.1 -6590.3 114.8"
+"sound" "ambient/water_2"
+"volume" "0.9"
+"radius" "450"
+"ceiling" "100"
+"snow" "0.6"
+}
+// entity 769
+{
+"classname" "misc_sound"
+"origin" "-3166.3 -5227 187.91"
+"sound" "ambient/water_2"
+"volume" "0.9"
+"radius" "450"
+"ceiling" "100"
+"snow" "0.6"
+}
+// entity 770
+{
+"classname" "misc_sound"
+"origin" "-3023.7 -5076.4 253.73"
+"sound" "ambient/water_2"
+"volume" "0.9"
+"radius" "450"
+"ceiling" "100"
+"snow" "0.6"
+}
+// entity 771
+{
+"classname" "misc_sound"
+"origin" "-3126.7 3578.5 372.71"
+"sound" "ambient/water_2"
+"volume" "0.9"
+"radius" "450"
+"ceiling" "100"
+"snow" "0.6"
+}
+// entity 772
+{
+"classname" "misc_sound"
+"origin" "-3237.7 3610.2 372.91"
+"sound" "ambient/water_2"
+"volume" "0.9"
+"radius" "450"
+"ceiling" "100"
+"snow" "0.6"
+}
+// entity 773
+{
+"classname" "misc_sound"
+"origin" "-2857.2 -4933.8 311.55"
+"sound" "ambient/water_2"
+"volume" "0.9"
+"radius" "450"
+"ceiling" "100"
+"snow" "0.6"
+}
+// entity 774
+{
+"classname" "misc_sound"
+"origin" "-2706.6 -4799 343.85"
+"sound" "ambient/water_2"
+"volume" "0.9"
+"radius" "450"
+"ceiling" "100"
+"snow" "0.6"
+}
+// entity 775
+{
+"classname" "misc_sound"
+"origin" "-2849.3 3523 372.28"
+"sound" "ambient/water_2"
+"volume" "0.9"
+"radius" "450"
+"ceiling" "100"
+"snow" "0.6"
+}
+// entity 776
+{
+"classname" "misc_sound"
+"origin" "-2698.7 -4807 342.45"
+"sound" "ambient/water_2"
+"volume" "0.9"
+"radius" "450"
+"ceiling" "100"
+"snow" "0.6"
+}
+// entity 777
+{
+"classname" "misc_sound"
+"origin" "-2548.1 -4711.9 367.83"
+"sound" "ambient/water_2"
+"volume" "0.9"
+"radius" "450"
+"ceiling" "100"
+"snow" "0.6"
+}
+// entity 778
+{
+"classname" "misc_sound"
+"origin" "-2548.1 3467.5 371.96"
+"sound" "ambient/water_2"
+"volume" "0.9"
+"radius" "450"
+"ceiling" "100"
+"snow" "0.6"
+}
+// entity 779
+{
+"classname" "misc_sound"
+"origin" "-2246.9 3396.2 371.82"
+"sound" "ambient/water_2"
+"volume" "0.9"
+"radius" "450"
+"ceiling" "100"
+"snow" "0.6"
+}
+// entity 780
+{
+"classname" "misc_sound"
+"origin" "-1898.2 3253.5 371.95"
+"sound" "ambient/water_2"
+"volume" "0.9"
+"radius" "450"
+"ceiling" "100"
+"snow" "0.6"
+}
+// entity 781
+{
+"classname" "misc_sound"
+"origin" "-2040.9 3324.9 371.86"
+"sound" "ambient/water_2"
+"volume" "0.9"
+"radius" "450"
+"ceiling" "100"
+"snow" "0.6"
+}
+// entity 782
+{
+"classname" "misc_sound"
+"origin" "-1644.6 3166.3 366.06"
+"sound" "ambient/water_2"
+"volume" "0.9"
+"radius" "450"
+"ceiling" "100"
+"snow" "0.6"
+}
+// entity 783
+{
+"classname" "misc_sound"
+"origin" "-1248.3 2976.1 353.4"
+"sound" "ambient/water_2"
+"volume" "0.9"
+"radius" "450"
+"ceiling" "100"
+"snow" "0.6"
+}
+// entity 784
+{
+"classname" "misc_sound"
+"origin" "-1398.9 3055.4 358.2"
+"sound" "ambient/water_2"
+"volume" "0.9"
+"radius" "450"
+"ceiling" "100"
+"snow" "0.6"
+}
+// entity 785
+{
+"classname" "misc_sound"
+"origin" "-907.5 2698.7 341.68"
+"sound" "ambient/water_2"
+"volume" "0.9"
+"radius" "450"
+"ceiling" "100"
+"snow" "0.6"
+}
+// entity 786
+{
+"classname" "misc_sound"
+"origin" "-1050.2 2841.4 349.43"
+"sound" "ambient/water_2"
+"volume" "0.9"
+"radius" "450"
+"ceiling" "100"
+"snow" "0.6"
+}
+// entity 787
+{
+"classname" "misc_sound"
+"origin" "-749 2619.5 332.65"
+"sound" "ambient/water_2"
+"volume" "0.9"
+"radius" "450"
+"ceiling" "100"
+"snow" "0.6"
+}
+// entity 788
+{
+"classname" "misc_sound"
+"origin" "-891.6 2714.6 341.62"
+"sound" "ambient/water_2"
+"volume" "0.9"
+"radius" "450"
+"ceiling" "100"
+"snow" "0.6"
+}
+// entity 789
+{
+"classname" "misc_sound"
+"origin" "-384.4 2262.8 332.25"
+"sound" "ambient/water_2"
+"volume" "0.9"
+"radius" "450"
+"ceiling" "100"
+"snow" "0.6"
+}
+// entity 790
+{
+"classname" "misc_sound"
+"origin" "-535 2468.9 332.26"
+"sound" "ambient/water_2"
+"volume" "0.9"
+"radius" "450"
+"ceiling" "100"
+"snow" "0.6"
+}
+// entity 791
+{
+"classname" "misc_sound"
+"origin" "-35.7 1763.5 332.11"
+"sound" "ambient/water_2"
+"volume" "0.9"
+"radius" "450"
+"ceiling" "100"
+"snow" "0.6"
+}
+// entity 792
+{
+"classname" "misc_sound"
+"origin" "-154.6 1953.7 331.86"
+"sound" "ambient/water_2"
+"volume" "0.9"
+"radius" "450"
+"ceiling" "100"
+"snow" "0.6"
+}
+// entity 793
+{
+"classname" "misc_sound"
+"origin" "-289.3 2120.1 331.91"
+"sound" "ambient/water_2"
+"volume" "0.9"
+"radius" "450"
+"ceiling" "100"
+"snow" "0.6"
+}
+// entity 794
+{
+"classname" "misc_sound"
+"origin" "249.7 1105.6 322.9"
+"sound" "ambient/water_2"
+"volume" "0.9"
+"radius" "450"
+"ceiling" "100"
+"snow" "0.6"
+}
+// entity 795
+{
+"classname" "misc_sound"
+"origin" "138.7 1343.4 322.71"
+"sound" "ambient/water_2"
+"volume" "0.9"
+"radius" "450"
+"ceiling" "100"
+"snow" "0.6"
+}
+// entity 796
+{
+"classname" "misc_sound"
+"origin" "75.3 1620.8 332.25"
+"sound" "ambient/water_2"
+"volume" "0.9"
+"radius" "450"
+"ceiling" "100"
+"snow" "0.6"
+}
+// entity 797
+{
+"classname" "misc_sound"
+"origin" "463.7 756.9 320.41"
+"sound" "ambient/water_2"
+"volume" "0.9"
+"radius" "450"
+"ceiling" "100"
+"snow" "0.6"
+}
+// entity 798
+{
+"classname" "misc_sound"
+"origin" "321 955.1 322.95"
+"sound" "ambient/water_2"
+"volume" "0.9"
+"radius" "450"
+"ceiling" "100"
+"snow" "0.6"
+}
+// entity 799
+{
+"classname" "misc_sound"
+"origin" "772.8 519.1 320.51"
+"sound" "ambient/water_2"
+"volume" "0.9"
+"radius" "450"
+"ceiling" "100"
+"snow" "0.6"
+}
+// entity 800
+{
+"classname" "misc_sound"
+"origin" "630.1 622.2 320.65"
+"sound" "ambient/water_2"
+"volume" "0.9"
+"radius" "450"
+"ceiling" "100"
+"snow" "0.6"
+}
+// entity 801
+{
+"classname" "misc_sound"
+"origin" "1050.2 392.3 320.73"
+"sound" "ambient/water_2"
+"volume" "0.9"
+"radius" "450"
+"ceiling" "100"
+"snow" "0.6"
+}
+// entity 802
+{
+"classname" "misc_sound"
+"origin" "1375.1 257.6 321.22"
+"sound" "ambient/water_2"
+"volume" "0.9"
+"radius" "450"
+"ceiling" "100"
+"snow" "0.6"
+}
+// entity 803
+{
+"classname" "misc_sound"
+"origin" "1232.5 313.1 320.78"
+"sound" "ambient/water_2"
+"volume" "0.9"
+"radius" "450"
+"ceiling" "100"
+"snow" "0.6"
+}
+// entity 804
+{
+"classname" "misc_sound"
+"origin" "1652.5 194.2 321.24"
+"sound" "ambient/water_2"
+"volume" "0.9"
+"radius" "450"
+"ceiling" "100"
+"snow" "0.6"
+}
+// entity 805
+{
+"classname" "misc_sound"
+"origin" "1953.7 170.4 320.47"
+"sound" "ambient/water_2"
+"volume" "0.9"
+"radius" "450"
+"ceiling" "100"
+"snow" "0.6"
+}
+// entity 806
+{
+"classname" "misc_sound"
+"origin" "2254.9 186.3 320.52"
+"sound" "ambient/water_2"
+"volume" "0.9"
+"radius" "450"
+"ceiling" "100"
+"snow" "0.6"
+}
+// entity 807
+{
+"classname" "misc_sound"
+"origin" "2556.1 162.5 321.44"
+"sound" "ambient/water_2"
+"volume" "0.9"
+"radius" "450"
+"ceiling" "100"
+"snow" "0.6"
+}
+// entity 808
+{
+"classname" "misc_sound"
+"origin" "2849.3 146.6 317.05"
+"sound" "ambient/water_2"
+"volume" "0.9"
+"radius" "450"
+"ceiling" "100"
+"snow" "0.6"
+}
+// entity 809
+{
+"classname" "misc_sound"
+"origin" "3150.5 122.8 308"
+"sound" "ambient/water_2"
+"volume" "0.9"
+"radius" "450"
+"ceiling" "100"
+"snow" "0.6"
+}
+// entity 810
+{
+"classname" "misc_sound"
+"origin" "3443.7 75.3 286.49"
+"sound" "ambient/water_2"
+"volume" "0.9"
+"radius" "450"
+"ceiling" "100"
+"snow" "0.6"
+}
+// entity 811
+{
+"classname" "misc_sound"
+"origin" "3776.6 -11.9 263.91"
+"sound" "ambient/water_2"
+"volume" "0.9"
+"radius" "450"
+"ceiling" "100"
+"snow" "0.6"
+}
+// entity 812
+{
+"classname" "misc_sound"
+"origin" "3697.4 4 267.23"
+"sound" "ambient/water_2"
+"volume" "0.9"
+"radius" "450"
+"ceiling" "100"
+"snow" "0.6"
+}
+// entity 813
+{
+"classname" "misc_sound"
+"origin" "4046.1 -75.3 237.88"
+"sound" "ambient/water_2"
+"volume" "0.9"
+"radius" "450"
+"ceiling" "100"
+"snow" "0.6"
+}
+// entity 814
+{
+"classname" "misc_sound"
+"origin" "4347.3 -178.3 216.72"
+"sound" "ambient/water_2"
+"volume" "0.9"
+"radius" "450"
+"ceiling" "100"
+"snow" "0.6"
+}
+// entity 815
+{
+"classname" "misc_sound"
+"origin" "4696 -368.5 179.98"
+"sound" "ambient/water_2"
+"volume" "0.9"
+"radius" "450"
+"ceiling" "100"
+"snow" "0.6"
+}
+// entity 816
+{
+"classname" "misc_sound"
+"origin" "4545.4 -273.4 197.21"
+"sound" "ambient/water_2"
+"volume" "0.9"
+"radius" "450"
+"ceiling" "100"
+"snow" "0.6"
+}
+// entity 817
+{
+"classname" "misc_sound"
+"origin" "5068.5 -614.2 136.87"
+"sound" "ambient/water_2"
+"volume" "0.9"
+"radius" "450"
+"ceiling" "100"
+"snow" "0.6"
+}
+// entity 818
+{
+"classname" "misc_sound"
+"origin" "4933.8 -519.1 154.01"
+"sound" "ambient/water_2"
+"volume" "0.9"
+"radius" "450"
+"ceiling" "100"
+"snow" "0.6"
+}
+// entity 819
+{
+"classname" "misc_sound"
+"origin" "5250.8 -701.4 126.67"
+"sound" "ambient/water_2"
+"volume" "0.9"
+"radius" "450"
+"ceiling" "100"
+"snow" "0.6"
+}
+// entity 820
+{
+"classname" "misc_sound"
+"origin" "5615.4 -970.9 103.24"
+"sound" "ambient/water_2"
+"volume" "0.9"
+"radius" "450"
+"ceiling" "100"
+"snow" "0.6"
+}
+// entity 821
+{
+"classname" "misc_sound"
+"origin" "5464.8 -852 115.48"
+"sound" "ambient/water_2"
+"volume" "0.9"
+"radius" "450"
+"ceiling" "100"
+"snow" "0.6"
+}
+// entity 822
+{
+"classname" "misc_sound"
+"origin" "5940.3 -1264.2 104.65"
+"sound" "ambient/water_2"
+"volume" "0.9"
+"radius" "450"
+"ceiling" "100"
+"snow" "0.6"
+}
+// entity 823
+{
+"classname" "misc_sound"
+"origin" "5805.6 -1097.7 96.2"
+"sound" "ambient/water_2"
+"volume" "0.9"
+"radius" "450"
+"ceiling" "100"
+"snow" "0.6"
+}
+// entity 824
+{
+"classname" "misc_sound"
+"origin" "5900.7 6297 269.69"
+"sound" "ambient/water_2"
+"volume" "0.9"
+"radius" "450"
+"ceiling" "100"
+"snow" "0.6"
+}
+// entity 825
+{
+"classname" "misc_sound"
+"origin" "5837.3 6312.9 269.33"
+"sound" "ambient/water_2"
+"volume" "0.9"
+"radius" "450"
+"ceiling" "100"
+"snow" "0.6"
+}
+// entity 826
+{
+"classname" "misc_sound"
+"origin" "6241.5 -1557.4 128.64"
+"sound" "ambient/water_2"
+"volume" "0.9"
+"radius" "450"
+"ceiling" "100"
+"snow" "0.6"
+}
+// entity 827
+{
+"classname" "misc_sound"
+"origin" "6090.9 -1406.8 116.81"
+"sound" "ambient/water_2"
+"volume" "0.9"
+"radius" "450"
+"ceiling" "100"
+"snow" "0.6"
+}
+// entity 828
+{
+"classname" "misc_sound"
+"origin" "6154.3 6225.7 269.39"
+"sound" "ambient/water_2"
+"volume" "0.9"
+"radius" "450"
+"ceiling" "100"
+"snow" "0.6"
+}
+// entity 829
+{
+"classname" "misc_sound"
+"origin" "6582.3 -1803.1 129.45"
+"sound" "ambient/water_2"
+"volume" "0.9"
+"radius" "450"
+"ceiling" "100"
+"snow" "0.6"
+}
+// entity 830
+{
+"classname" "misc_sound"
+"origin" "6431.7 -1731.8 129.22"
+"sound" "ambient/water_2"
+"volume" "0.9"
+"radius" "450"
+"ceiling" "100"
+"snow" "0.6"
+}
+// entity 831
+{
+"classname" "misc_sound"
+"origin" "6447.6 6170.2 269.05"
+"sound" "ambient/water_2"
+"volume" "0.9"
+"radius" "450"
+"ceiling" "100"
+"snow" "0.6"
+}
+// entity 832
+{
+"classname" "misc_sound"
+"origin" "6764.6 -1834.8 129.89"
+"sound" "ambient/water_2"
+"volume" "0.9"
+"radius" "450"
+"ceiling" "100"
+"snow" "0.6"
+}
+// entity 833
+{
+"classname" "misc_sound"
+"origin" "6629.9 -1795.2 130.52"
+"sound" "ambient/water_2"
+"volume" "0.9"
+"radius" "450"
+"ceiling" "100"
+"snow" "0.6"
+}
+// entity 834
+{
+"classname" "misc_sound"
+"origin" "6756.7 6106.8 270.3"
+"sound" "ambient/water_2"
+"volume" "0.9"
+"radius" "450"
+"ceiling" "100"
+"snow" "0.6"
+}
+// entity 835
+{
+"classname" "misc_sound"
+"origin" "7050 -1937.8 131"
+"sound" "ambient/water_2"
+"volume" "0.9"
+"radius" "450"
+"ceiling" "100"
+"snow" "0.6"
+}
+// entity 836
+{
+"classname" "misc_sound"
+"origin" "7050 6122.6 269.7"
+"sound" "ambient/water_2"
+"volume" "0.9"
+"radius" "450"
+"ceiling" "100"
+"snow" "0.6"
+}
+// entity 837
+{
+"classname" "misc_sound"
+"origin" "7351.1 -1953.7 130.92"
+"sound" "ambient/water_2"
+"volume" "0.9"
+"radius" "450"
+"ceiling" "100"
+"snow" "0.6"
+}
+// entity 838
+{
+"classname" "misc_sound"
+"origin" "7335.3 6051.3 268.69"
+"sound" "ambient/water_2"
+"volume" "0.9"
+"radius" "450"
+"ceiling" "100"
+"snow" "0.6"
+}
+// entity 839
+{
+"classname" "misc_sound"
+"origin" "7691.9 -2207.3 137.99"
+"sound" "ambient/water_2"
+"volume" "0.9"
+"radius" "450"
+"ceiling" "100"
+"snow" "0.6"
+}
+// entity 840
+{
+"classname" "misc_sound"
+"origin" "7541.3 -2056.7 133.76"
+"sound" "ambient/water_2"
+"volume" "0.9"
+"radius" "450"
+"ceiling" "100"
+"snow" "0.6"
+}
+// entity 841
+{
+"classname" "misc_sound"
+"origin" "7652.3 6090.9 265.38"
+"sound" "ambient/water_2"
+"volume" "0.9"
+"radius" "450"
+"ceiling" "100"
+"snow" "0.6"
+}
+// entity 842
+{
+"classname" "misc_sound"
+"origin" "7993.1 -2508.5 153.94"
+"sound" "ambient/water_2"
+"volume" "0.9"
+"radius" "450"
+"ceiling" "100"
+"snow" "0.6"
+}
+// entity 843
+{
+"classname" "misc_sound"
+"origin" "7842.5 -2357.9 144.37"
+"sound" "ambient/water_2"
+"volume" "0.9"
+"radius" "450"
+"ceiling" "100"
+"snow" "0.6"
+}
+// entity 844
+{
+"classname" "misc_sound"
+"origin" "7953.5 6051.3 252.62"
+"sound" "ambient/water_2"
+"volume" "0.9"
+"radius" "450"
+"ceiling" "100"
+"snow" "0.6"
+}
+// entity 845
+{
+"classname" "misc_sound"
+"origin" "8104.1 -2619.5 154.46"
+"sound" "ambient/water_2"
+"volume" "0.9"
+"radius" "450"
+"ceiling" "100"
+"snow" "0.6"
+}
+// entity 846
+{
+"classname" "misc_sound"
+"origin" "8104.1 6019.6 257.6"
+"sound" "ambient/water_2"
+"volume" "0.9"
+"radius" "450"
+"ceiling" "100"
+"snow" "0.6"
+}
+// entity 847
+{
+"classname" "misc_sound"
+"origin" "-8001 35.7 4.99"
+"sound" "ambient/frogs_1"
+"volume" "0.7"
+"radius" "300"
+"ceiling" "60"
+"sun" "-90 8"
+"fade" "8"
+"seasons" "spring summer:.7 autumn:.1"
+"rain" "0.7"
+"snow" "0"
+}
+// entity 848
+{
+"classname" "misc_sound"
+"origin" "-8001 5456.9 187.85"
+"sound" "ambient/frogs_1"
+"volume" "0.7"
+"radius" "300"
+"ceiling" "60"
+"sun" "-90 8"
+"fade" "8"
+"seasons" "spring summer:.7 autumn:.1"
+"rain" "0.7"
+"snow" "0"
+}
+// entity 849
+{
+"classname" "misc_sound"
+"origin" "-7652.3 43.6 0.89"
+"sound" "ambient/frogs_1"
+"volume" "0.7"
+"radius" "300"
+"ceiling" "60"
+"sun" "-90 8"
+"fade" "8"
+"seasons" "spring summer:.7 autumn:.1"
+"rain" "0.7"
+"snow" "0"
+}
+// entity 850
+{
+"classname" "misc_sound"
+"origin" "-7652.3 5401.4 216.55"
+"sound" "ambient/frogs_1"
+"volume" "0.7"
+"radius" "300"
+"ceiling" "60"
+"sun" "-90 8"
+"fade" "8"
+"seasons" "spring summer:.7 autumn:.1"
+"rain" "0.7"
+"snow" "0"
+}
+// entity 851
+{
+"classname" "misc_sound"
+"origin" "-7200.5 59.4 15.97"
+"sound" "ambient/frogs_1"
+"volume" "0.7"
+"radius" "300"
+"ceiling" "60"
+"sun" "-90 8"
+"fade" "8"
+"seasons" "spring summer:.7 autumn:.1"
+"rain" "0.7"
+"snow" "0"
+}
+// entity 852
+{
+"classname" "misc_sound"
+"origin" "-6978.6 5171.5 270.78"
+"sound" "ambient/frogs_1"
+"volume" "0.7"
+"radius" "300"
+"ceiling" "60"
+"sun" "-90 8"
+"fade" "8"
+"seasons" "spring summer:.7 autumn:.1"
+"rain" "0.7"
+"snow" "0"
+}
+// entity 853
+{
+"classname" "misc_sound"
+"origin" "-7200.5 5274.6 253.94"
+"sound" "ambient/frogs_1"
+"volume" "0.7"
+"radius" "300"
+"ceiling" "60"
+"sun" "-90 8"
+"fade" "8"
+"seasons" "spring summer:.7 autumn:.1"
+"rain" "0.7"
+"snow" "0"
+}
+// entity 854
+{
+"classname" "misc_sound"
+"origin" "-6748.8 27.7 49.06"
+"sound" "ambient/frogs_1"
+"volume" "0.7"
+"radius" "300"
+"ceiling" "60"
+"sun" "-90 8"
+"fade" "8"
+"seasons" "spring summer:.7 autumn:.1"
+"rain" "0.7"
+"snow" "0"
+}
+// entity 855
+{
+"classname" "misc_sound"
+"origin" "-6748.8 5028.9 286.34"
+"sound" "ambient/frogs_1"
+"volume" "0.7"
+"radius" "300"
+"ceiling" "60"
+"sun" "-90 8"
+"fade" "8"
+"seasons" "spring summer:.7 autumn:.1"
+"rain" "0.7"
+"snow" "0"
+}
+// entity 856
+{
+"classname" "misc_sound"
+"origin" "-6970.7 5179.5 271.31"
+"sound" "ambient/frogs_1"
+"volume" "0.7"
+"radius" "300"
+"ceiling" "60"
+"sun" "-90 8"
+"fade" "8"
+"seasons" "spring summer:.7 autumn:.1"
+"rain" "0.7"
+"snow" "0"
+}
+// entity 857
+{
+"classname" "misc_sound"
+"origin" "-6304.9 -11.9 81.48"
+"sound" "ambient/frogs_1"
+"volume" "0.7"
+"radius" "300"
+"ceiling" "60"
+"sun" "-90 8"
+"fade" "8"
+"seasons" "spring summer:.7 autumn:.1"
+"rain" "0.7"
+"snow" "0"
+}
+// entity 858
+{
+"classname" "misc_sound"
+"origin" "-6217.7 4569.2 333.94"
+"sound" "ambient/frogs_1"
+"volume" "0.7"
+"radius" "300"
+"ceiling" "60"
+"sun" "-90 8"
+"fade" "8"
+"seasons" "spring summer:.7 autumn:.1"
+"rain" "0.7"
+"snow" "0"
+}
+// entity 859
+{
+"classname" "misc_sound"
+"origin" "-6447.6 4799 311.73"
+"sound" "ambient/frogs_1"
+"volume" "0.7"
+"radius" "300"
+"ceiling" "60"
+"sun" "-90 8"
+"fade" "8"
+"seasons" "spring summer:.7 autumn:.1"
+"rain" "0.7"
+"snow" "0"
+}
+// entity 860
+{
+"classname" "misc_sound"
+"origin" "-5845.2 -99.1 101.54"
+"sound" "ambient/frogs_1"
+"volume" "0.7"
+"radius" "300"
+"ceiling" "60"
+"sun" "-90 8"
+"fade" "8"
+"seasons" "spring summer:.7 autumn:.1"
+"rain" "0.7"
+"snow" "0"
+}
+// entity 861
+{
+"classname" "misc_sound"
+"origin" "-5750.1 4212.5 336.94"
+"sound" "ambient/frogs_1"
+"volume" "0.7"
+"radius" "300"
+"ceiling" "60"
+"sun" "-90 8"
+"fade" "8"
+"seasons" "spring summer:.7 autumn:.1"
+"rain" "0.7"
+"snow" "0"
+}
+// entity 862
+{
+"classname" "misc_sound"
+"origin" "-5972 4363.1 336.39"
+"sound" "ambient/frogs_1"
+"volume" "0.7"
+"radius" "300"
+"ceiling" "60"
+"sun" "-90 8"
+"fade" "8"
+"seasons" "spring summer:.7 autumn:.1"
+"rain" "0.7"
+"snow" "0"
+}
+// entity 863
+{
+"classname" "misc_sound"
+"origin" "-5361.8 -225.9 126.56"
+"sound" "ambient/frogs_1"
+"volume" "0.7"
+"radius" "300"
+"ceiling" "60"
+"sun" "-90 8"
+"fade" "8"
+"seasons" "spring summer:.7 autumn:.1"
+"rain" "0.7"
+"snow" "0"
+}
+// entity 864
+{
+"classname" "misc_sound"
+"origin" "-5480.7 -194.2 119.75"
+"sound" "ambient/frogs_1"
+"volume" "0.7"
+"radius" "300"
+"ceiling" "60"
+"sun" "-90 8"
+"fade" "8"
+"seasons" "spring summer:.7 autumn:.1"
+"rain" "0.7"
+"snow" "0"
+}
+// entity 865
+{
+"classname" "misc_sound"
+"origin" "-5401.4 4077.8 336.75"
+"sound" "ambient/frogs_1"
+"volume" "0.7"
+"radius" "300"
+"ceiling" "60"
+"sun" "-90 8"
+"fade" "8"
+"seasons" "spring summer:.7 autumn:.1"
+"rain" "0.7"
+"snow" "0"
+}
+// entity 866
+{
+"classname" "misc_sound"
+"origin" "-4735.6 -2500.6 53.12"
+"sound" "ambient/frogs_1"
+"volume" "0.7"
+"radius" "300"
+"ceiling" "60"
+"sun" "-90 8"
+"fade" "8"
+"seasons" "spring summer:.7 autumn:.1"
+"rain" "0.7"
+"snow" "0"
+}
+// entity 867
+{
+"classname" "misc_sound"
+"origin" "-4791.1 -2239 73.56"
+"sound" "ambient/frogs_1"
+"volume" "0.7"
+"radius" "300"
+"ceiling" "60"
+"sun" "-90 8"
+"fade" "8"
+"seasons" "spring summer:.7 autumn:.1"
+"rain" "0.7"
+"snow" "0"
+}
+// entity 868
+{
+"classname" "misc_sound"
+"origin" "-4822.8 -1850.7 108.92"
+"sound" "ambient/frogs_1"
+"volume" "0.7"
+"radius" "300"
+"ceiling" "60"
+"sun" "-90 8"
+"fade" "8"
+"seasons" "spring summer:.7 autumn:.1"
+"rain" "0.7"
+"snow" "0"
+}
+// entity 869
+{
+"classname" "misc_sound"
+"origin" "-4949.6 3919.3 346.6"
+"sound" "ambient/frogs_1"
+"volume" "0.7"
+"radius" "300"
+"ceiling" "60"
+"sun" "-90 8"
+"fade" "8"
+"seasons" "spring summer:.7 autumn:.1"
+"rain" "0.7"
+"snow" "0"
+}
+// entity 870
+{
+"classname" "misc_sound"
+"origin" "-4283.9 -3396.2 7.63"
+"sound" "ambient/frogs_1"
+"volume" "0.7"
+"radius" "300"
+"ceiling" "60"
+"sun" "-90 8"
+"fade" "8"
+"seasons" "spring summer:.7 autumn:.1"
+"rain" "0.7"
+"snow" "0"
+}
+// entity 871
+{
+"classname" "misc_sound"
+"origin" "-4402.8 -3150.5 8.87"
+"sound" "ambient/frogs_1"
+"volume" "0.7"
+"radius" "300"
+"ceiling" "60"
+"sun" "-90 8"
+"fade" "8"
+"seasons" "spring summer:.7 autumn:.1"
+"rain" "0.7"
+"snow" "0"
+}
+// entity 872
+{
+"classname" "misc_sound"
+"origin" "-4616.7 -2722.5 32.42"
+"sound" "ambient/frogs_1"
+"volume" "0.7"
+"radius" "300"
+"ceiling" "60"
+"sun" "-90 8"
+"fade" "8"
+"seasons" "spring summer:.7 autumn:.1"
+"rain" "0.7"
+"snow" "0"
+}
+// entity 873
+{
+"classname" "misc_sound"
+"origin" "-4450.3 3800.4 385.84"
+"sound" "ambient/frogs_1"
+"volume" "0.7"
+"radius" "300"
+"ceiling" "60"
+"sun" "-90 8"
+"fade" "8"
+"seasons" "spring summer:.7 autumn:.1"
+"rain" "0.7"
+"snow" "0"
+}
+// entity 874
+{
+"classname" "misc_sound"
+"origin" "-4648.4 3847.9 369.86"
+"sound" "ambient/frogs_1"
+"volume" "0.7"
+"radius" "300"
+"ceiling" "60"
+"sun" "-90 8"
+"fade" "8"
+"seasons" "spring summer:.7 autumn:.1"
+"rain" "0.7"
+"snow" "0"
+}
+// entity 875
+{
+"classname" "misc_sound"
+"origin" "-3871.7 -4434.5 24.34"
+"sound" "ambient/frogs_1"
+"volume" "0.7"
+"radius" "300"
+"ceiling" "60"
+"sun" "-90 8"
+"fade" "8"
+"seasons" "spring summer:.7 autumn:.1"
+"rain" "0.7"
+"snow" "0"
+}
+// entity 876
+{
+"classname" "misc_sound"
+"origin" "-3958.9 -4054 8.04"
+"sound" "ambient/frogs_1"
+"volume" "0.7"
+"radius" "300"
+"ceiling" "60"
+"sun" "-90 8"
+"fade" "8"
+"seasons" "spring summer:.7 autumn:.1"
+"rain" "0.7"
+"snow" "0"
+}
+// entity 877
+{
+"classname" "misc_sound"
+"origin" "-4149.1 -3610.2 8.15"
+"sound" "ambient/frogs_1"
+"volume" "0.7"
+"radius" "300"
+"ceiling" "60"
+"sun" "-90 8"
+"fade" "8"
+"seasons" "spring summer:.7 autumn:.1"
+"rain" "0.7"
+"snow" "0"
+}
+// entity 878
+{
+"classname" "misc_sound"
+"origin" "-4046.1 3705.3 371.94"
+"sound" "ambient/frogs_1"
+"volume" "0.7"
+"radius" "300"
+"ceiling" "60"
+"sun" "-90 8"
+"fade" "8"
+"seasons" "spring summer:.7 autumn:.1"
+"rain" "0.7"
+"snow" "0"
+}
+// entity 879
+{
+"classname" "misc_sound"
+"origin" "-3420 -6217.7 114.35"
+"sound" "ambient/frogs_1"
+"volume" "0.7"
+"radius" "300"
+"ceiling" "60"
+"sun" "-90 8"
+"fade" "8"
+"seasons" "spring summer:.7 autumn:.1"
+"rain" "0.7"
+"snow" "0"
+}
+// entity 880
+{
+"classname" "misc_sound"
+"origin" "-3499.2 -5845.2 108.18"
+"sound" "ambient/frogs_1"
+"volume" "0.7"
+"radius" "300"
+"ceiling" "60"
+"sun" "-90 8"
+"fade" "8"
+"seasons" "spring summer:.7 autumn:.1"
+"rain" "0.7"
+"snow" "0"
+}
+// entity 881
+{
+"classname" "misc_sound"
+"origin" "-3594.3 -5448.9 97.24"
+"sound" "ambient/frogs_1"
+"volume" "0.7"
+"radius" "300"
+"ceiling" "60"
+"sun" "-90 8"
+"fade" "8"
+"seasons" "spring summer:.7 autumn:.1"
+"rain" "0.7"
+"snow" "0"
+}
+// entity 882
+{
+"classname" "misc_sound"
+"origin" "-3721.1 -4949.6 75.45"
+"sound" "ambient/frogs_1"
+"volume" "0.7"
+"radius" "300"
+"ceiling" "60"
+"sun" "-90 8"
+"fade" "8"
+"seasons" "spring summer:.7 autumn:.1"
+"rain" "0.7"
+"snow" "0"
+}
+// entity 883
+{
+"classname" "misc_sound"
+"origin" "-3800.4 -4656.4 45.43"
+"sound" "ambient/frogs_1"
+"volume" "0.7"
+"radius" "300"
+"ceiling" "60"
+"sun" "-90 8"
+"fade" "8"
+"seasons" "spring summer:.7 autumn:.1"
+"rain" "0.7"
+"snow" "0"
+}
+// entity 884
+{
+"classname" "misc_sound"
+"origin" "-3602.3 3649.8 372"
+"sound" "ambient/frogs_1"
+"volume" "0.7"
+"radius" "300"
+"ceiling" "60"
+"sun" "-90 8"
+"fade" "8"
+"seasons" "spring summer:.7 autumn:.1"
+"rain" "0.7"
+"snow" "0"
+}
+// entity 885
+{
+"classname" "misc_sound"
+"origin" "-3356.6 -7557.2 148.33"
+"sound" "ambient/frogs_1"
+"volume" "0.7"
+"radius" "300"
+"ceiling" "60"
+"sun" "-90 8"
+"fade" "8"
+"seasons" "spring summer:.7 autumn:.1"
+"rain" "0.7"
+"snow" "0"
+}
+// entity 886
+{
+"classname" "misc_sound"
+"origin" "-3293.1 -7200.5 126.7"
+"sound" "ambient/frogs_1"
+"volume" "0.7"
+"radius" "300"
+"ceiling" "60"
+"sun" "-90 8"
+"fade" "8"
+"seasons" "spring summer:.7 autumn:.1"
+"rain" "0.7"
+"snow" "0"
+}
+// entity 887
+{
+"classname" "misc_sound"
+"origin" "-3253.5 -6748.8 114.19"
+"sound" "ambient/frogs_1"
+"volume" "0.7"
+"radius" "300"
+"ceiling" "60"
+"sun" "-90 8"
+"fade" "8"
+"seasons" "spring summer:.7 autumn:.1"
+"rain" "0.7"
+"snow" "0"
+}
+// entity 888
+{
+"classname" "misc_sound"
+"origin" "-3348.6 -6431.7 115.15"
+"sound" "ambient/frogs_1"
+"volume" "0.7"
+"radius" "300"
+"ceiling" "60"
+"sun" "-90 8"
+"fade" "8"
+"seasons" "spring summer:.7 autumn:.1"
+"rain" "0.7"
+"snow" "0"
+}
+// entity 889
+{
+"classname" "misc_sound"
+"origin" "-3245.6 -5306.3 156.22"
+"sound" "ambient/frogs_1"
+"volume" "0.7"
+"radius" "300"
+"ceiling" "60"
+"sun" "-90 8"
+"fade" "8"
+"seasons" "spring summer:.7 autumn:.1"
+"rain" "0.7"
+"snow" "0"
+}
+// entity 890
+{
+"classname" "misc_sound"
+"origin" "-3023.7 -5076.4 253.73"
+"sound" "ambient/frogs_1"
+"volume" "0.7"
+"radius" "300"
+"ceiling" "60"
+"sun" "-90 8"
+"fade" "8"
+"seasons" "spring summer:.7 autumn:.1"
+"rain" "0.7"
+"snow" "0"
+}
+// entity 891
+{
+"classname" "misc_sound"
+"origin" "-3150.5 3586.4 372.11"
+"sound" "ambient/frogs_1"
+"volume" "0.7"
+"radius" "300"
+"ceiling" "60"
+"sun" "-90 8"
+"fade" "8"
+"seasons" "spring summer:.7 autumn:.1"
+"rain" "0.7"
+"snow" "0"
+}
+// entity 892
+{
+"classname" "misc_sound"
+"origin" "-2770 -4862.4 331.25"
+"sound" "ambient/frogs_1"
+"volume" "0.7"
+"radius" "300"
+"ceiling" "60"
+"sun" "-90 8"
+"fade" "8"
+"seasons" "spring summer:.7 autumn:.1"
+"rain" "0.7"
+"snow" "0"
+}
+// entity 893
+{
+"classname" "misc_sound"
+"origin" "-2540.2 -4703.9 368.81"
+"sound" "ambient/frogs_1"
+"volume" "0.7"
+"radius" "300"
+"ceiling" "60"
+"sun" "-90 8"
+"fade" "8"
+"seasons" "spring summer:.7 autumn:.1"
+"rain" "0.7"
+"snow" "0"
+}
+// entity 894
+{
+"classname" "misc_sound"
+"origin" "-2698.7 3499.2 371.93"
+"sound" "ambient/frogs_1"
+"volume" "0.7"
+"radius" "300"
+"ceiling" "60"
+"sun" "-90 8"
+"fade" "8"
+"seasons" "spring summer:.7 autumn:.1"
+"rain" "0.7"
+"snow" "0"
+}
+// entity 895
+{
+"classname" "misc_sound"
+"origin" "-2437.2 -4696 377.97"
+"sound" "ambient/frogs_1"
+"volume" "0.7"
+"radius" "300"
+"ceiling" "60"
+"sun" "-90 8"
+"fade" "8"
+"seasons" "spring summer:.7 autumn:.1"
+"rain" "0.7"
+"snow" "0"
+}
+// entity 896
+{
+"classname" "misc_sound"
+"origin" "-2112.2 3340.7 371.94"
+"sound" "ambient/frogs_1"
+"volume" "0.7"
+"radius" "300"
+"ceiling" "60"
+"sun" "-90 8"
+"fade" "8"
+"seasons" "spring summer:.7 autumn:.1"
+"rain" "0.7"
+"snow" "0"
+}
+// entity 897
+{
+"classname" "misc_sound"
+"origin" "-2334.1 3420 371.68"
+"sound" "ambient/frogs_1"
+"volume" "0.7"
+"radius" "300"
+"ceiling" "60"
+"sun" "-90 8"
+"fade" "8"
+"seasons" "spring summer:.7 autumn:.1"
+"rain" "0.7"
+"snow" "0"
+}
+// entity 898
+{
+"classname" "misc_sound"
+"origin" "-1803.1 3221.8 370.56"
+"sound" "ambient/frogs_1"
+"volume" "0.7"
+"radius" "300"
+"ceiling" "60"
+"sun" "-90 8"
+"fade" "8"
+"seasons" "spring summer:.7 autumn:.1"
+"rain" "0.7"
+"snow" "0"
+}
+// entity 899
+{
+"classname" "misc_sound"
+"origin" "-1153.2 2912.7 350.12"
+"sound" "ambient/frogs_1"
+"volume" "0.7"
+"radius" "300"
+"ceiling" "60"
+"sun" "-90 8"
+"fade" "8"
+"seasons" "spring summer:.7 autumn:.1"
+"rain" "0.7"
+"snow" "0"
+}
+// entity 900
+{
+"classname" "misc_sound"
+"origin" "-1367.2 3039.5 357.41"
+"sound" "ambient/frogs_1"
+"volume" "0.7"
+"radius" "300"
+"ceiling" "60"
+"sun" "-90 8"
+"fade" "8"
+"seasons" "spring summer:.7 autumn:.1"
+"rain" "0.7"
+"snow" "0"
+}
+// entity 901
+{
+"classname" "misc_sound"
+"origin" "-907.5 2730.4 343.06"
+"sound" "ambient/frogs_1"
+"volume" "0.7"
+"radius" "300"
+"ceiling" "60"
+"sun" "-90 8"
+"fade" "8"
+"seasons" "spring summer:.7 autumn:.1"
+"rain" "0.7"
+"snow" "0"
+}
+// entity 902
+{
+"classname" "misc_sound"
+"origin" "-376.5 2254.9 332.25"
+"sound" "ambient/frogs_1"
+"volume" "0.7"
+"radius" "300"
+"ceiling" "60"
+"sun" "-90 8"
+"fade" "8"
+"seasons" "spring summer:.7 autumn:.1"
+"rain" "0.7"
+"snow" "0"
+}
+// entity 903
+{
+"classname" "misc_sound"
+"origin" "-606.3 2540.2 332.25"
+"sound" "ambient/frogs_1"
+"volume" "0.7"
+"radius" "300"
+"ceiling" "60"
+"sun" "-90 8"
+"fade" "8"
+"seasons" "spring summer:.7 autumn:.1"
+"rain" "0.7"
+"snow" "0"
+}
+// entity 904
+{
+"classname" "misc_sound"
+"origin" "138.7 1359.3 322.59"
+"sound" "ambient/frogs_1"
+"volume" "0.7"
+"radius" "300"
+"ceiling" "60"
+"sun" "-90 8"
+"fade" "8"
+"seasons" "spring summer:.7 autumn:.1"
+"rain" "0.7"
+"snow" "0"
+}
+// entity 905
+{
+"classname" "misc_sound"
+"origin" "-51.5 1803.1 331.5"
+"sound" "ambient/frogs_1"
+"volume" "0.7"
+"radius" "300"
+"ceiling" "60"
+"sun" "-90 8"
+"fade" "8"
+"seasons" "spring summer:.7 autumn:.1"
+"rain" "0.7"
+"snow" "0"
+}
+// entity 906
+{
+"classname" "misc_sound"
+"origin" "-210 2033 332.24"
+"sound" "ambient/frogs_1"
+"volume" "0.7"
+"radius" "300"
+"ceiling" "60"
+"sun" "-90 8"
+"fade" "8"
+"seasons" "spring summer:.7 autumn:.1"
+"rain" "0.7"
+"snow" "0"
+}
+// entity 907
+{
+"classname" "misc_sound"
+"origin" "614.2 630.1 320.43"
+"sound" "ambient/frogs_1"
+"volume" "0.7"
+"radius" "300"
+"ceiling" "60"
+"sun" "-90 8"
+"fade" "8"
+"seasons" "spring summer:.7 autumn:.1"
+"rain" "0.7"
+"snow" "0"
+}
+// entity 908
+{
+"classname" "misc_sound"
+"origin" "376.5 883.7 321.68"
+"sound" "ambient/frogs_1"
+"volume" "0.7"
+"radius" "300"
+"ceiling" "60"
+"sun" "-90 8"
+"fade" "8"
+"seasons" "spring summer:.7 autumn:.1"
+"rain" "0.7"
+"snow" "0"
+}
+// entity 909
+{
+"classname" "misc_sound"
+"origin" "233.8 1145.3 323.06"
+"sound" "ambient/frogs_1"
+"volume" "0.7"
+"radius" "300"
+"ceiling" "60"
+"sun" "-90 8"
+"fade" "8"
+"seasons" "spring summer:.7 autumn:.1"
+"rain" "0.7"
+"snow" "0"
+}
+// entity 910
+{
+"classname" "misc_sound"
+"origin" "899.6 463.7 320.8"
+"sound" "ambient/frogs_1"
+"volume" "0.7"
+"radius" "300"
+"ceiling" "60"
+"sun" "-90 8"
+"fade" "8"
+"seasons" "spring summer:.7 autumn:.1"
+"rain" "0.7"
+"snow" "0"
+}
+// entity 911
+{
+"classname" "misc_sound"
+"origin" "1525.7 210 321.09"
+"sound" "ambient/frogs_1"
+"volume" "0.7"
+"radius" "300"
+"ceiling" "60"
+"sun" "-90 8"
+"fade" "8"
+"seasons" "spring summer:.7 autumn:.1"
+"rain" "0.7"
+"snow" "0"
+}
+// entity 912
+{
+"classname" "misc_sound"
+"origin" "1311.7 281.4 321.2"
+"sound" "ambient/frogs_1"
+"volume" "0.7"
+"radius" "300"
+"ceiling" "60"
+"sun" "-90 8"
+"fade" "8"
+"seasons" "spring summer:.7 autumn:.1"
+"rain" "0.7"
+"snow" "0"
+}
+// entity 913
+{
+"classname" "misc_sound"
+"origin" "1803.1 178.3 320.21"
+"sound" "ambient/frogs_1"
+"volume" "0.7"
+"radius" "300"
+"ceiling" "60"
+"sun" "-90 8"
+"fade" "8"
+"seasons" "spring summer:.7 autumn:.1"
+"rain" "0.7"
+"snow" "0"
+}
+// entity 914
+{
+"classname" "misc_sound"
+"origin" "2246.9 178.3 321.14"
+"sound" "ambient/frogs_1"
+"volume" "0.7"
+"radius" "300"
+"ceiling" "60"
+"sun" "-90 8"
+"fade" "8"
+"seasons" "spring summer:.7 autumn:.1"
+"rain" "0.7"
+"snow" "0"
+}
+// entity 915
+{
+"classname" "misc_sound"
+"origin" "2698.7 154.6 320.67"
+"sound" "ambient/frogs_1"
+"volume" "0.7"
+"radius" "300"
+"ceiling" "60"
+"sun" "-90 8"
+"fade" "8"
+"seasons" "spring summer:.7 autumn:.1"
+"rain" "0.7"
+"snow" "0"
+}
+// entity 916
+{
+"classname" "misc_sound"
+"origin" "3150.5 122.8 308"
+"sound" "ambient/frogs_1"
+"volume" "0.7"
+"radius" "300"
+"ceiling" "60"
+"sun" "-90 8"
+"fade" "8"
+"seasons" "spring summer:.7 autumn:.1"
+"rain" "0.7"
+"snow" "0"
+}
+// entity 917
+{
+"classname" "misc_sound"
+"origin" "3594.3 35.7 275.72"
+"sound" "ambient/frogs_1"
+"volume" "0.7"
+"radius" "300"
+"ceiling" "60"
+"sun" "-90 8"
+"fade" "8"
+"seasons" "spring summer:.7 autumn:.1"
+"rain" "0.7"
+"snow" "0"
+}
+// entity 918
+{
+"classname" "misc_sound"
+"origin" "4054 -75.3 236.28"
+"sound" "ambient/frogs_1"
+"volume" "0.7"
+"radius" "300"
+"ceiling" "60"
+"sun" "-90 8"
+"fade" "8"
+"seasons" "spring summer:.7 autumn:.1"
+"rain" "0.7"
+"snow" "0"
+}
+// entity 919
+{
+"classname" "misc_sound"
+"origin" "4593 -305.1 192.31"
+"sound" "ambient/frogs_1"
+"volume" "0.7"
+"radius" "300"
+"ceiling" "60"
+"sun" "-90 8"
+"fade" "8"
+"seasons" "spring summer:.7 autumn:.1"
+"rain" "0.7"
+"snow" "0"
+}
+// entity 920
+{
+"classname" "misc_sound"
+"origin" "4363.1 -178.3 215.69"
+"sound" "ambient/frogs_1"
+"volume" "0.7"
+"radius" "300"
+"ceiling" "60"
+"sun" "-90 8"
+"fade" "8"
+"seasons" "spring summer:.7 autumn:.1"
+"rain" "0.7"
+"snow" "0"
+}
+// entity 921
+{
+"classname" "misc_sound"
+"origin" "4949.6 -527.1 151.67"
+"sound" "ambient/frogs_1"
+"volume" "0.7"
+"radius" "300"
+"ceiling" "60"
+"sun" "-90 8"
+"fade" "8"
+"seasons" "spring summer:.7 autumn:.1"
+"rain" "0.7"
+"snow" "0"
+}
+// entity 922
+{
+"classname" "misc_sound"
+"origin" "5425.2 -828.2 118.78"
+"sound" "ambient/frogs_1"
+"volume" "0.7"
+"radius" "300"
+"ceiling" "60"
+"sun" "-90 8"
+"fade" "8"
+"seasons" "spring summer:.7 autumn:.1"
+"rain" "0.7"
+"snow" "0"
+}
+// entity 923
+{
+"classname" "misc_sound"
+"origin" "5203.3 -661.8 128.02"
+"sound" "ambient/frogs_1"
+"volume" "0.7"
+"radius" "300"
+"ceiling" "60"
+"sun" "-90 8"
+"fade" "8"
+"seasons" "spring summer:.7 autumn:.1"
+"rain" "0.7"
+"snow" "0"
+}
+// entity 924
+{
+"classname" "misc_sound"
+"origin" "5948.3 -1264.2 104.11"
+"sound" "ambient/frogs_1"
+"volume" "0.7"
+"radius" "300"
+"ceiling" "60"
+"sun" "-90 8"
+"fade" "8"
+"seasons" "spring summer:.7 autumn:.1"
+"rain" "0.7"
+"snow" "0"
+}
+// entity 925
+{
+"classname" "misc_sound"
+"origin" "5742.2 -1050.2 97.59"
+"sound" "ambient/frogs_1"
+"volume" "0.7"
+"radius" "300"
+"ceiling" "60"
+"sun" "-90 8"
+"fade" "8"
+"seasons" "spring summer:.7 autumn:.1"
+"rain" "0.7"
+"snow" "0"
+}
+// entity 926
+{
+"classname" "misc_sound"
+"origin" "5884.9 6304.9 269.56"
+"sound" "ambient/frogs_1"
+"volume" "0.7"
+"radius" "300"
+"ceiling" "60"
+"sun" "-90 8"
+"fade" "8"
+"seasons" "spring summer:.7 autumn:.1"
+"rain" "0.7"
+"snow" "0"
+}
+// entity 927
+{
+"classname" "misc_sound"
+"origin" "6384.2 -1692.1 129.54"
+"sound" "ambient/frogs_1"
+"volume" "0.7"
+"radius" "300"
+"ceiling" "60"
+"sun" "-90 8"
+"fade" "8"
+"seasons" "spring summer:.7 autumn:.1"
+"rain" "0.7"
+"snow" "0"
+}
+// entity 928
+{
+"classname" "misc_sound"
+"origin" "6162.3 -1486.1 123.39"
+"sound" "ambient/frogs_1"
+"volume" "0.7"
+"radius" "300"
+"ceiling" "60"
+"sun" "-90 8"
+"fade" "8"
+"seasons" "spring summer:.7 autumn:.1"
+"rain" "0.7"
+"snow" "0"
+}
+// entity 929
+{
+"classname" "misc_sound"
+"origin" "6297 6194 269.61"
+"sound" "ambient/frogs_1"
+"volume" "0.7"
+"radius" "300"
+"ceiling" "60"
+"sun" "-90 8"
+"fade" "8"
+"seasons" "spring summer:.7 autumn:.1"
+"rain" "0.7"
+"snow" "0"
+}
+// entity 930
+{
+"classname" "misc_sound"
+"origin" "6748.8 -1834.8 129.72"
+"sound" "ambient/frogs_1"
+"volume" "0.7"
+"radius" "300"
+"ceiling" "60"
+"sun" "-90 8"
+"fade" "8"
+"seasons" "spring summer:.7 autumn:.1"
+"rain" "0.7"
+"snow" "0"
+}
+// entity 931
+{
+"classname" "misc_sound"
+"origin" "6748.8 6114.7 271.39"
+"sound" "ambient/frogs_1"
+"volume" "0.7"
+"radius" "300"
+"ceiling" "60"
+"sun" "-90 8"
+"fade" "8"
+"seasons" "spring summer:.7 autumn:.1"
+"rain" "0.7"
+"snow" "0"
+}
+// entity 932
+{
+"classname" "misc_sound"
+"origin" "7208.5 -1961.6 130.87"
+"sound" "ambient/frogs_1"
+"volume" "0.7"
+"radius" "300"
+"ceiling" "60"
+"sun" "-90 8"
+"fade" "8"
+"seasons" "spring summer:.7 autumn:.1"
+"rain" "0.7"
+"snow" "0"
+}
+// entity 933
+{
+"classname" "misc_sound"
+"origin" "7351.1 6035.5 269.32"
+"sound" "ambient/frogs_1"
+"volume" "0.7"
+"radius" "300"
+"ceiling" "60"
+"sun" "-90 8"
+"fade" "8"
+"seasons" "spring summer:.7 autumn:.1"
+"rain" "0.7"
+"snow" "0"
+}
+// entity 934
+{
+"classname" "misc_sound"
+"origin" "7129.2 6122.6 268.9"
+"sound" "ambient/frogs_1"
+"volume" "0.7"
+"radius" "300"
+"ceiling" "60"
+"sun" "-90 8"
+"fade" "8"
+"seasons" "spring summer:.7 autumn:.1"
+"rain" "0.7"
+"snow" "0"
+}
+// entity 935
+{
+"classname" "misc_sound"
+"origin" "7691.9 -2207.3 137.99"
+"sound" "ambient/frogs_1"
+"volume" "0.7"
+"radius" "300"
+"ceiling" "60"
+"sun" "-90 8"
+"fade" "8"
+"seasons" "spring summer:.7 autumn:.1"
+"rain" "0.7"
+"snow" "0"
+}
+// entity 936
+{
+"classname" "misc_sound"
+"origin" "7470 -1985.4 132.08"
+"sound" "ambient/frogs_1"
+"volume" "0.7"
+"radius" "300"
+"ceiling" "60"
+"sun" "-90 8"
+"fade" "8"
+"seasons" "spring summer:.7 autumn:.1"
+"rain" "0.7"
+"snow" "0"
+}
+// entity 937
+{
+"classname" "misc_sound"
+"origin" "7533.4 6067.2 271.25"
+"sound" "ambient/frogs_1"
+"volume" "0.7"
+"radius" "300"
+"ceiling" "60"
+"sun" "-90 8"
+"fade" "8"
+"seasons" "spring summer:.7 autumn:.1"
+"rain" "0.7"
+"snow" "0"
+}
+// entity 938
+{
+"classname" "misc_sound"
+"origin" "7676.1 6090.9 263.27"
+"sound" "ambient/frogs_1"
+"volume" "0.7"
+"radius" "300"
+"ceiling" "60"
+"sun" "-90 8"
+"fade" "8"
+"seasons" "spring summer:.7 autumn:.1"
+"rain" "0.7"
+"snow" "0"
+}
+// entity 939
+{
+"classname" "misc_sound"
+"origin" "8040.7 -2548.1 154.56"
+"sound" "ambient/frogs_1"
+"volume" "0.7"
+"radius" "300"
+"ceiling" "60"
+"sun" "-90 8"
+"fade" "8"
+"seasons" "spring summer:.7 autumn:.1"
+"rain" "0.7"
+"snow" "0"
+}
+// entity 940
+{
+"classname" "misc_sound"
+"origin" "7921.8 -2429.2 149.39"
+"sound" "ambient/frogs_1"
+"volume" "0.7"
+"radius" "300"
+"ceiling" "60"
+"sun" "-90 8"
+"fade" "8"
+"seasons" "spring summer:.7 autumn:.1"
+"rain" "0.7"
+"snow" "0"
+}
+// entity 941
+{
+"classname" "misc_sound"
+"origin" "8001 6043.4 253.18"
+"sound" "ambient/frogs_1"
+"volume" "0.7"
+"radius" "300"
+"ceiling" "60"
+"sun" "-90 8"
+"fade" "8"
+"seasons" "spring summer:.7 autumn:.1"
+"rain" "0.7"
+"snow" "0"
+}
+// entity 942
+{
+"classname" "misc_sound"
+"origin" "7898 6075.1 252.68"
+"sound" "ambient/frogs_1"
+"volume" "0.7"
+"radius" "300"
+"ceiling" "60"
+"sun" "-90 8"
+"fade" "8"
+"seasons" "spring summer:.7 autumn:.1"
+"rain" "0.7"
+"snow" "0"
 }

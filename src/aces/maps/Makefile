@@ -136,6 +136,13 @@ CAPPY_KEYS = --key _tb_textures "textures/aces;textures/common;textures/quake2" 
 	--key message "Cappy" \
 	--key games aces --key sky miramar --key ambient 0.05 --key fog_edge 900 --key fog_horizon "4096 8192" \
 	--key trace_epsilon 0.01 --key voxels 0 --key chart_bounds "$(CAPPY_CHART_BOUNDS)"
+# Running water and frogs along the rivers, which sceneryfu stands as misc_sounds, at the terrain map's blue, from the
+# water's surface; a comma stands for a space in a value. The water is heard from about 450 m, and fades with the pilot's
+# height above the ground to nothing at 100 m. The frogs are heard from the banks at dusk and through the night, in
+# spring and summer, from squares of their own, shifted half a square from the water's.
+CAPPY_RIVER_SOUNDS = --terrain cappy-terrain.png \
+	--river-sound "sound=ambient/water_2 volume=0.9 radius=450 ceiling=100 snow=0.6 spacing=300 lift=1" \
+	--river-sound "sound=ambient/frogs_1 volume=0.7 radius=300 ceiling=60 sun=-90,8 fade=8 seasons=spring,summer:.7,autumn:.1 rain=0.7 snow=0 spacing=450 shift=0.5 lift=1"
 BUILDINGS = $(wildcard $(GAME)/models/mapobjects/buildings/buildings.json)
 CAPPY_BUILDINGS = $(if $(BUILDINGS),| $(SCENERYFU) --include cappy-entities.map --buildings $(BUILDINGS) \
 	--terrain cappy-terrain.png --max-slope 15 --margin 50 --keep-out 3600 -300 80 --keep-out -6821.5 3318.5 600 \
@@ -145,7 +152,7 @@ $(GAME)/maps/cappy.map: cappy-heightmap.png cappy-terrain.png cappy-entities.map
 	set -o pipefail; \
 	$(TERRAINFU) brushes $< $(CAPPY_TERRAIN) $(CAPPY_KEYS) \
 	$(CAPPY_BUILDINGS) \
-	| $(SCENERYFU) $(if $(BUILDINGS),,--include cappy-entities.map) --aerodrome-windsocks -o $@
+	| $(SCENERYFU) $(if $(BUILDINGS),,--include cappy-entities.map) --aerodrome-windsocks $(CAPPY_RIVER_SOUNDS) -o $@
 
 # the client game scatters the trees from the terrain map, which ships beside the map
 $(GAME)/maps/%-terrain.png: %-terrain.png
