@@ -2,9 +2,9 @@
 // order. Copy it to your own aces directory to change it, or set sv_mapList to your own.
 //
 // name        The map.
-// scenario    The scenario to play on it, by its name: scenarios/<scenario>.ent, whose entities overlay
-//             the map's own, as the aces README describes under Scenarios. Unset, the map is played
-//             as it was built.
+// scenario    The scenario to play on it, by its name: scenarios/<map>/<scenario>.ent, whose entities
+//             overlay the map's own, as the aces README describes under Scenarios. Unset, the map is
+//             played as it was built.
 //
 // Any other key is a level setting, which a server setting other than "default" overrides: the
 // common game's, as time_limit and min_clients, and aces's realism and wind keys.
@@ -14,9 +14,9 @@
 }
 {
 	name cappy
-	scenario cappy-summer-1916
+	scenario summer-1916
 }
 {
 	name cappy
-	scenario cappy-autumn-1918
+	scenario autumn-1918
 }
