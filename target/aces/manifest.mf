@@ -2116,6 +2116,7 @@ e5012cf7c21ead58af02d5047d4da0a8 257922 sounds/aircraft/sopwith-camel/running.wa
 479f08809794dc0e3eb0dc2bbf48d37b 247608 sounds/aircraft/sopwith-camel/slowrunning.wav
 4df502681fddb668a7f24c199961e591 172160 sounds/aircraft/spad-s7/running.wav
 d13762e37df4ce067c5fae43805f0c4a 145440 sounds/aircraft/spad-s7/slowrunning.wav
+f813fe82241c638b479e5ad7adc6adf9 987 sounds/ambient/SOURCES.md
 e496877c747861e9c78e3216a63e5c8c 475784 sounds/ambient/ash.wav
 69f9ce969eeee2173bfad295a4359c7f 1702094 sounds/ambient/rain.wav
 ea373df634232e5ad1616b9d1db6312c 923786 sounds/ambient/snow.wav
@@ -2123,6 +2124,7 @@ ea373df634232e5ad1616b9d1db6312c 923786 sounds/ambient/snow.wav
 e7db1ae1f719403b62a08191ce1eb6a0 283630 sounds/ambient/underwater.wav
 38bb016d3b85c77377be752c5797bce9 322470 sounds/ambient/wind_3.wav
 87a728a08e42b15c98a78f5525e38e49 360692 sounds/ambient/wind_7.wav
+eb29a9210ae8018e46f64881f2dbf888 264644 sounds/ambient/wires.wav
 aaaa4a2cc7186a02c3c73d44520318ae 41616 sounds/gibs/common/gib.wav
 9a7fefa425d5c7d6c38fa3991b17e0bf 43276 sounds/misc/chat.wav
 e1e37ee1faf9c52efc0452eace11da4a 12818 sounds/misc/hit_1.wav
