@@ -1,0 +1,49 @@
+The overcast sky, sky/overcast_day.jpg, sky/overcast_golden.jpg and sky/overcast_night.jpg, which a
+level names as its sky family with "sky" "overcast", is made from these three photographs of the whole
+sky, high dynamic range panoramas from Poly Haven, polyhaven.com. The page of each states that it is in
+the public domain under Creative Commons CC0, no attribution required, as quoted below; each was checked
+for it, and none that said otherwise, or less plainly, was taken.
+
+scripts/aces/skies.py reads this list: it downloads each original from the URL given, checks it against
+the SHA-256 given, and makes the sky from it. The skies are derived from the photographs: the sun's
+break and the moon's painted out, turned about the zenith, the glow on the horizon evened out, their
+color balanced, the ground below their horizon replaced by its haze, exposed, compressed into 8 bits
+and projected into the engine's cubemap. scripts/aces/skies.py --check fetches each page again and
+confirms its licence.
+
+Each photograph: its Poly Haven ID and title, the time of day it serves, its page, its original, that
+file's size, its MD5, as Poly Haven's API gives it, and its SHA-256, its authors as the page credits
+them, and its licence as its page states it.
+
+mud_road_puresky
+  title Mud Road (Pure Sky): the day
+  page https://polyhaven.com/a/mud_road_puresky
+  original https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/8k/mud_road_puresky_8k.hdr
+  size 58697354 bytes, 8192 x 4096
+  md5 3f25dd9d8dc60fbc5f38e95e46aad4cd
+  sha256 fe64758b66ed2f5b85aa2d2341f59f0ad4da3f1cfad238906a2b9bed6f5f1842
+  authors Sergey Rudavin (original), Jarod Guest (sky edits)
+  licence, as the page states it: "CC0 1.0 Universal - public domain dedication, no attribution
+    required", and its licence link: https://creativecommons.org/publicdomain/zero/1.0/
+
+kloppenheim_01_puresky
+  title Kloppenheim 01 (Pure Sky): the golden hour, dawn and dusk
+  page https://polyhaven.com/a/kloppenheim_01_puresky
+  original https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/8k/kloppenheim_01_puresky_8k.hdr
+  size 50193445 bytes, 8192 x 4096
+  md5 1de080b6b3c79833b4ee25658a7cd094
+  sha256 83330ea8b9af7af4686cc960154453e3f9fed0e25a23e073f45a4421a436f1b1
+  authors Greg Zaal (original), Jarod Guest (sky edits)
+  licence, as the page states it: "CC0 1.0 Universal - public domain dedication, no attribution
+    required", and its licence link: https://creativecommons.org/publicdomain/zero/1.0/
+
+kloppenheim_07_puresky
+  title Kloppenheim 07 (Pure Sky): the night
+  page https://polyhaven.com/a/kloppenheim_07_puresky
+  original https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/8k/kloppenheim_07_puresky_8k.hdr
+  size 73256019 bytes, 8192 x 4096
+  md5 975c3c5f9346078471b8fd88440ff2c0
+  sha256 677f5ef66854a36826e6d5288eb95983b983c62e3770943e1abcfacca02132ef
+  authors Greg Zaal (original), Jarod Guest (sky edits)
+  licence, as the page states it: "CC0 1.0 Universal - public domain dedication, no attribution
+    required", and its licence link: https://creativecommons.org/publicdomain/zero/1.0/

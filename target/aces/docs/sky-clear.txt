@@ -1,0 +1,49 @@
+The clear sky, sky/clear_day.jpg, sky/clear_golden.jpg and sky/clear_night.jpg, which a level names as
+its sky family with "sky" "clear", is made from these three photographs of the whole sky, high dynamic
+range panoramas from Poly Haven, polyhaven.com. The page of each states that it is in the public domain
+under Creative Commons CC0, no attribution required, as quoted below; each was checked for it, and none
+that said otherwise, or less plainly, was taken.
+
+scripts/aces/skies.py reads this list: it downloads each original from the URL given, checks it against
+the SHA-256 given, and makes the sky from it. The skies are derived from the photographs: their sun and
+its glare painted out, turned about the zenith, the glow of a town on the horizon evened out, their
+color balanced, their stars sharpened, the ground below their horizon replaced by its haze, exposed,
+compressed into 8 bits and projected into the engine's cubemap. scripts/aces/skies.py --check fetches
+each page again and confirms its licence.
+
+Each photograph: its Poly Haven ID and title, the time of day it serves, its page, its original, that
+file's size, its MD5, as Poly Haven's API gives it, and its SHA-256, its authors as the page credits
+them, and its licence as its page states it.
+
+qwantani_puresky
+  title Qwantani (Pure Sky): the day
+  page https://polyhaven.com/a/qwantani_puresky
+  original https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/8k/qwantani_puresky_8k.hdr
+  size 65500123 bytes, 8192 x 4096
+  md5 3aa662b2f2c490143788a3d777b2610b
+  sha256 47ffceeebd0ce657af6e74c07a6224ad7d6a6083e0648bd0d5177dd8ad02b77c
+  authors Greg Zaal (original), Jarod Guest (sky edits)
+  licence, as the page states it: "CC0 1.0 Universal - public domain dedication, no attribution
+    required", and its licence link: https://creativecommons.org/publicdomain/zero/1.0/
+
+qwantani_dusk_2_puresky
+  title Qwantani Dusk 2 (Pure Sky): the golden hour, dawn and dusk
+  page https://polyhaven.com/a/qwantani_dusk_2_puresky
+  original https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/8k/qwantani_dusk_2_puresky_8k.hdr
+  size 69345561 bytes, 8192 x 4096
+  md5 3bd3907557fe13650ba921d63ac07523
+  sha256 2d99cddde139295411e81e2fe5eef409001fbf642c81581e8d7755cdf136ccb7
+  authors Greg Zaal (photography), Jarod Guest (processing)
+  licence, as the page states it: "CC0 1.0 Universal - public domain dedication, no attribution
+    required", and its licence link: https://creativecommons.org/publicdomain/zero/1.0/
+
+qwantani_night_puresky
+  title Qwantani Night (Pure Sky): the night
+  page https://polyhaven.com/a/qwantani_night_puresky
+  original https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/8k/qwantani_night_puresky_8k.hdr
+  size 81310557 bytes, 8192 x 4096
+  md5 e4a895652cdee48aab9ab157d22d9884
+  sha256 f83acb478901de7afce7e35cf5ed0f2ee6b8f45ae559c21edaabbadb61afae4f
+  authors Greg Zaal (photography), Jarod Guest (processing)
+  licence, as the page states it: "CC0 1.0 Universal - public domain dedication, no attribution
+    required", and its licence link: https://creativecommons.org/publicdomain/zero/1.0/
