@@ -1,0 +1,67 @@
+// The Somme, spring 1916: a scenario on cappy.
+//
+// The French and the Germans fought at Verdun, and the Allies prepared the Somme: from April the
+// RFC's squadrons moved up and stood on the offensive, to keep the German two-seaters from seeing
+// what was coming. The Nieuport 17 reached the French escadrilles in March, and the RFC in June,
+// and the DH.2s of No. 24 Squadron and its successors flew over the line. The Eindeckers still
+// flew, but the Entente's scouts were mastering them. From May the Nieuports, armed with rockets,
+// burned German balloons.
+//
+// The wind blows from the west, with the showers of April.
+//
+// Each team's field keeps its fighters and its two-seaters, and its air start its fighters alone,
+// so that a two-seater takes off and climbs to its work.
+//
+// - The Entente: the Nieuport 11 and the Nieuport 17, which reached the French from March; the
+//   Airco DH.2; the Caudron G.3, in its last months at the front; and the Caudron G.4.
+// - The Central Powers: the Fokker E.III; and the Albatros B.II, the unarmed two-seater, as the
+//   armed C-types that had replaced it are not yet flown in aces.
+//
+// Fields and air starts only: the weather and the sky are a first guess, and the balloons are the
+// map's.
+//
+// Mission objectives that would suit it (see GitHub issue #1229; none is built yet): balloon
+// busting, the Nieuports' work of the spring; combat air patrol; artillery, ahead of the
+// bombardment of the 24th of June; recon.
+//
+// The overlay's format is described in the aces game's README, under Scenarios.
+
+{
+	"classname" "worldspawn"
+	"message" "The Somme, spring 1916"
+	"season" "spring"
+	"time" "08:00"
+	"wind_speed" "4"
+	"wind_angle" "10"
+	"wind_gust" "2"
+	"wind_turbulence" "1"
+	"rain" "0.25"
+	"clouds" "0.5"
+	"cloud_base" "1300"
+	"cloud_top" "2100"
+	"cloud_seed" "1916"
+}
+
+{
+	"classname" "func_aerodrome_team1"
+	"targetname" "bertangles"
+	"aircraft" "nieuport-11 nieuport-17 airco-dh2 caudron-g3 caudron-g4"
+}
+
+{
+	"classname" "func_aerodrome_team1"
+	"targetname" "air_chuignes"
+	"aircraft" "nieuport-11 nieuport-17 airco-dh2"
+}
+
+{
+	"classname" "func_aerodrome_team2"
+	"targetname" "cappy"
+	"aircraft" "fokker-e3 albatros-b2"
+}
+
+{
+	"classname" "func_aerodrome_team2"
+	"targetname" "air_dompierre"
+	"aircraft" "fokker-e3"
+}

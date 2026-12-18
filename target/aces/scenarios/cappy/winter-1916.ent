@@ -1,0 +1,65 @@
+// The Somme, winter 1916: a scenario on cappy.
+//
+// January and February 1916, at the height of the Fokker Scourge, and in the last weeks before
+// the Germans began at Verdun, on the 21st of February. The Entente's fighters were arriving: the
+// Nieuport 11 with the French at the turn of the year, and the Airco DH.2, which No. 24 Squadron
+// took to France on the 7th of February. Snow fell and the cloud hung low, and little flew.
+//
+// The wind blows from the west, as it mostly did over the Western Front, steady and cold, with a
+// light snow.
+//
+// Each team's field keeps its fighter and its two-seaters, and its air start its fighters alone,
+// so that a two-seater takes off and climbs to its work.
+//
+// - The Entente: the Nieuport 11 Bebe; the Airco DH.2, at the front by February; the Caudron G.3;
+//   and the Caudron G.4, the day bomber and observer of the winter.
+// - The Central Powers: the Fokker E.III, then in its full reign, and the Albatros B.II, the
+//   unarmed two-seater, as the armed C-types that replaced it are not yet flown in aces.
+//
+// Fields and air starts only: the weather and the sky are a first guess, and the balloons are the
+// map's.
+//
+// Mission objectives that would suit it (see GitHub issue #1229; none is built yet): combat air
+// patrol, the Eindeckers' hunting; recon, which the snow and the cloud limited; artillery.
+//
+// The overlay's format is described in the aces game's README, under Scenarios.
+
+{
+	"classname" "worldspawn"
+	"message" "The Somme, winter 1916"
+	"season" "winter"
+	"time" "10:30"
+	"wind_speed" "4"
+	"wind_angle" "10"
+	"wind_gust" "2"
+	"wind_turbulence" "1"
+	"snow" "0.2"
+	"clouds" "0.6"
+	"cloud_base" "1100"
+	"cloud_top" "1700"
+	"cloud_seed" "1916"
+}
+
+{
+	"classname" "func_aerodrome_team1"
+	"targetname" "bertangles"
+	"aircraft" "nieuport-11 airco-dh2 caudron-g3 caudron-g4"
+}
+
+{
+	"classname" "func_aerodrome_team1"
+	"targetname" "air_chuignes"
+	"aircraft" "nieuport-11 airco-dh2"
+}
+
+{
+	"classname" "func_aerodrome_team2"
+	"targetname" "cappy"
+	"aircraft" "fokker-e3 albatros-b2"
+}
+
+{
+	"classname" "func_aerodrome_team2"
+	"targetname" "air_dompierre"
+	"aircraft" "fokker-e3"
+}

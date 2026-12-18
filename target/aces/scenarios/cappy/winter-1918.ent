@@ -1,0 +1,66 @@
+// The Somme, winter 1918: a scenario on cappy.
+//
+// January and February 1918: the lull before the storm. Russia had left the war, and the Germans
+// were moving their divisions west for the offensive that Ludendorff would launch in March. The
+// RFC, about to become the RAF, flew in the meantime to count the troop trains. The fighters of
+// the winter were the S.E.5a and the Camel for the British, the SPAD S.XIII for the French, and
+// the Albatros D.Va, the Pfalz and the Dr.I for the Germans, whose Fokker D.VII was in its
+// trials.
+//
+// The wind blows from the west, a little north of it, light, with a dusting of snow.
+//
+// Each team's field keeps its fighters and its bombers, and its air start its fighters alone, so
+// that a bomber takes off and climbs with its load.
+//
+// - The Entente: the RAF S.E.5a, the Sopwith Camel and the SPAD S.XIII; and the Breguet 14. The
+//   Triplane and the SPAD S.VII had left the front, and the O/400 had not yet arrived.
+// - The Central Powers: the Albatros D.Va, the Pfalz D.III and the Fokker Dr.I; and the Gotha
+//   G.V. The Albatros B.II is no longer kept, as its armed successors are not yet flown in aces.
+//
+// Fields and air starts only: the weather and the sky are a first guess, and the balloons are the
+// map's.
+//
+// Mission objectives that would suit it (see GitHub issue #1229; none is built yet): recon, to
+// see the German build-up; combat air patrol; bombing an aerodrome, by night; artillery.
+//
+// The overlay's format is described in the aces game's README, under Scenarios.
+
+{
+	"classname" "worldspawn"
+	"message" "The Somme, winter 1918"
+	"season" "winter"
+	"time" "11:00"
+	"wind_speed" "4"
+	"wind_angle" "355"
+	"wind_gust" "2"
+	"wind_turbulence" "1"
+	"snow" "0.15"
+	"clouds" "0.5"
+	"cloud_base" "1200"
+	"cloud_top" "1800"
+	"cloud_seed" "1918"
+}
+
+{
+	"classname" "func_aerodrome_team1"
+	"targetname" "bertangles"
+	"aircraft" "raf-se5a sopwith-camel spad-s13 breguet-14"
+}
+
+{
+	"classname" "func_aerodrome_team1"
+	"targetname" "air_chuignes"
+	"aircraft" "raf-se5a sopwith-camel spad-s13"
+}
+
+{
+	"classname" "func_aerodrome_team2"
+	"targetname" "cappy"
+	"aircraft" "albatros-d5 pfalz-d3 fokker-dr1 gotha-g5"
+}
+
+{
+	"classname" "func_aerodrome_team2"
+	"targetname" "air_dompierre"
+	"aircraft" "albatros-d5 pfalz-d3 fokker-dr1"
+}

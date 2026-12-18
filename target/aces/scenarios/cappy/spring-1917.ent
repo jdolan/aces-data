@@ -1,0 +1,69 @@
+// The Somme, spring 1917: a scenario on cappy.
+//
+// Bloody April. The Germans had fallen back to the Hindenburg Line in March, and the British
+// attacked at Arras on the 9th of April; in the air, the Albatros D.III, flown by Richthofen's
+// Jasta 11 and the others, shot down the RFC's slower B.E.2s and F.E.2bs by the score, and the
+// RFC lost more aircraft than in any month before. The first S.E.5s of No. 56 Squadron arrived on
+// the 7th of April and flew with the Sopwith Triplanes of the RNAS and the last of the DH.2s, and
+// the Nieuport 17s and SPADs of the French.
+//
+// The wind blows from the west, as it mostly did over the Western Front, with the showers of
+// April.
+//
+// Each team's field keeps its fighters and its two-seater, and its air start its fighters alone,
+// so that a two-seater takes off and climbs to its work.
+//
+// - The Entente: the Nieuport 17, the SPAD S.VII, the Sopwith Triplane, the RAF S.E.5a, from
+//   April, and the Airco DH.2, which flew its last in the spring; and the Caudron G.4, the last
+//   of its type at the front.
+// - The Central Powers: the Albatros D.Va, which stands in for the D.III and the D.V; and the
+//   Albatros B.II, which stands in for the two-seaters.
+//
+// Fields and air starts only: the weather and the sky are a first guess, and the balloons are the
+// map's.
+//
+// Mission objectives that would suit it (see GitHub issue #1229; none is built yet): combat air
+// patrol; balloon busting, which the RFC practised in the battle of Arras; artillery, observed
+// for the offensive; recon.
+//
+// The overlay's format is described in the aces game's README, under Scenarios.
+
+{
+	"classname" "worldspawn"
+	"message" "The Somme, spring 1917"
+	"season" "spring"
+	"time" "07:30"
+	"wind_speed" "5"
+	"wind_angle" "0"
+	"wind_gust" "2.5"
+	"wind_turbulence" "1"
+	"rain" "0.15"
+	"clouds" "0.5"
+	"cloud_base" "1400"
+	"cloud_top" "2200"
+	"cloud_seed" "1917"
+}
+
+{
+	"classname" "func_aerodrome_team1"
+	"targetname" "bertangles"
+	"aircraft" "nieuport-17 spad-s7 sopwith-triplane raf-se5a airco-dh2 caudron-g4"
+}
+
+{
+	"classname" "func_aerodrome_team1"
+	"targetname" "air_chuignes"
+	"aircraft" "nieuport-17 spad-s7 sopwith-triplane raf-se5a airco-dh2"
+}
+
+{
+	"classname" "func_aerodrome_team2"
+	"targetname" "cappy"
+	"aircraft" "albatros-d5 albatros-b2"
+}
+
+{
+	"classname" "func_aerodrome_team2"
+	"targetname" "air_dompierre"
+	"aircraft" "albatros-d5"
+}

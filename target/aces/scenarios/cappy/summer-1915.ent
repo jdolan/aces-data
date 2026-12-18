@@ -1,0 +1,123 @@
+// The Somme, summer 1915: a scenario on cappy.
+//
+// The trenches had run from the sea to Switzerland since the winter, and an aeroplane's work was
+// to see over them: the two-seaters of both sides spotted for the guns and photographed the
+// lines, unarmed but for what their observers carried, rifles, pistols and a few light bombs.
+// That summer the first Fokker Eindeckers, the first fighters whose gun fired through the
+// propeller, reached their Feldflieger-Abteilungen, and on the 1st of August Max Immelmann scored
+// the first victory of the Fokker Scourge. The Somme was a quiet sector, held by the French, with
+// the British taking over the line to its north that summer.
+//
+// The Entente had no answer to the Eindecker yet, and the Airco DH.2 is here by request, out of
+// its time: it reached France in February 1916, and the Nieuport 11 only in January, so that no
+// armed Entente fighter that aces flies was in service in the summer of 1915. The DH.2 stands in
+// for the scouts and escorts that did answer the Eindecker. The Fokker E.III, which reached the
+// front in December 1915, stands in for the E.I that Immelmann and Boelcke flew.
+//
+// The wind blows from the west, as it mostly did over the Western Front, gently, as on a summer
+// morning, with the small eddies that warm fields breed. A few fair-weather clouds drift, high
+// enough to hide in.
+//
+// Each team's field keeps its fighter and its two-seater, and its air start its fighter alone, so
+// that a two-seater takes off and climbs to its work, with the fighters over it to hunt it or to
+// guard it.
+//
+// - The Entente: the Airco DH.2, out of its time, to chase the Eindeckers; and the Caudron G.3,
+//   the French escadrilles' observation aircraft of 1915, unarmed, its pilot behind its observer.
+//   The Caudron G.4 is not kept, as it reached its bomber escadrilles only in the autumn, nor is
+//   the Nieuport 11, which came in January.
+// - The Central Powers: the Fokker E.III, to hunt the two-seaters; and the Albatros B.II, the
+//   unarmed two-seater of 1915, its pilot in front and its observer behind, with a few light
+//   bombs, which he dropped over the side.
+//
+// The kite balloons are fewer than the map's three each, and hang lower, at 700 m: each side had
+// a few, which spotted for its guns, and nothing yet had been done to shoot them down from the
+// air. They still point into the wind. The level names Hawker, who won the Victoria Cross that
+// July in an armed single-seater, and Immelmann and Boelcke, the first two aces of the Eindecker,
+// and they fly the DH.2 and the Eindecker, while the other pilots fly what the fields keep. The
+// sky, the fog and the realism settings are left as the map has them.
+//
+// Mission objectives that would suit it (see GitHub issue #1229; none is built yet): recon, the
+// two-seaters' own work, and artillery, which they spotted for, with a combat air patrol of
+// fighters to hunt them or to guard them; balloon busting a little; bombing an aerodrome least,
+// as the Albatros carried only a few light bombs.
+//
+// The overlay's format is described in the aces game's README, under Scenarios.
+
+{
+	"classname" "worldspawn"
+	"message" "The Somme, summer 1915"
+	"season" "summer"
+	"time" "09:30"
+	"wind_speed" "3"
+	"wind_angle" "0"
+	"wind_gust" "1"
+	"wind_turbulence" "0.8"
+	"clouds" "0.25"
+	"cloud_base" "1800"
+	"cloud_top" "2500"
+	"cloud_seed" "1915"
+	"ai" "Hawker Immelmann Boelcke"
+}
+
+{
+	"classname" "misc_balloon_team1"
+	"remove" "1"
+}
+
+{
+	"classname" "misc_balloon_team2"
+	"remove" "1"
+}
+
+{
+	"classname" "misc_balloon_team1"
+	"origin" "-3400 400 1500"
+	"angle" "180"
+	"height" "700"
+}
+
+{
+	"classname" "misc_balloon_team1"
+	"origin" "-2600 2900 1500"
+	"angle" "160"
+	"height" "700"
+}
+
+{
+	"classname" "misc_balloon_team2"
+	"origin" "3300 100 1500"
+	"angle" "180"
+	"height" "700"
+}
+
+{
+	"classname" "misc_balloon_team2"
+	"origin" "2600 2600 1500"
+	"angle" "200"
+	"height" "700"
+}
+
+{
+	"classname" "func_aerodrome_team1"
+	"targetname" "bertangles"
+	"aircraft" "airco-dh2 caudron-g3"
+}
+
+{
+	"classname" "func_aerodrome_team1"
+	"targetname" "air_chuignes"
+	"aircraft" "airco-dh2"
+}
+
+{
+	"classname" "func_aerodrome_team2"
+	"targetname" "cappy"
+	"aircraft" "fokker-e3 albatros-b2"
+}
+
+{
+	"classname" "func_aerodrome_team2"
+	"targetname" "air_dompierre"
+	"aircraft" "fokker-e3"
+}

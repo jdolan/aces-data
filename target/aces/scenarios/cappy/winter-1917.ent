@@ -1,0 +1,132 @@
+// The Somme, winter 1917: a scenario on cappy.
+//
+// January and February 1917: the coldest winter in memory, which the Germans called the turnip
+// winter, and a lull on the Somme. The battle had ended in November, and the front, sunk in snow
+// and frozen mud, stood east of Cappy, near Peronne. Flying was only what had to be done, in
+// short days and in cloud: the RFC's and the French two-seaters spotted the artillery and
+// photographed the German lines, which the Germans were preparing to fall back from, to the
+// Hindenburg Line, in March.
+//
+// The air was the Albatros's. The Jagdstaffeln's D.II and D.III, with two guns, outflew the DH.2
+// and the Nieuport 17, which the Entente matched with the SPAD S.VII, at the front since the
+// autumn, and the Sopwith Triplane, which the RNAS's No. 1 Naval Squadron began to fly in
+// February. The Albatros D.Va stands in for the D.II and the D.III, as it is the only Albatros
+// fighter in aces, and the Albatros B.II for the German two-seaters, whose armed C-types are not
+// yet flown in aces.
+//
+// The wind blows from the northeast, toward the southwest: the cold of that winter came out of
+// the east, with the Siberian air, and it reversed the usual order, so that the Entente's
+// machines, outward bound, flew against it, and had it behind them on the way home.
+//
+// Each team's field keeps its fighters and its two-seater, and its air start its fighters alone,
+// so that a two-seater takes off and climbs to its work, in the snow.
+//
+// - The Entente: the Nieuport 17, the SPAD S.VII, the Airco DH.2 in its last winter, and the
+//   Sopwith Triplane, from February; and the Caudron G.4, still flown by the French as an
+//   observation aircraft and a night bomber. The Nieuport 11 is no longer kept, as it had passed
+//   to the schools, nor is the Caudron G.3. The S.E.5a reached No. 56 Squadron only in April, and
+//   the Camel in June.
+// - The Central Powers: the Albatros D.Va, in place of the D.II and D.III; and the Albatros B.II,
+//   in place of the two-seaters.
+//
+// The day is short and the sun is low: it is half past two on a mid-winter's afternoon, and the
+// clock runs at twice its rate, so that the sun is some 12 degrees up as the level begins and
+// about 7 as a twenty-minute match ends, with dusk coming at about half past four. Snow falls,
+// light enough to see through, from a low bank of cloud, whose base is at 1,100 m, so that a
+// pilot may fly under it or hide in it. The fog is a pale, cold haze. The kite balloons are two
+// each, and hang at 800 m, beneath the cloud, as they would have been drawn down when the weather
+// closed in, with their noses to the northeast, into the wind. The level names the pilots whose
+// war was then in the air: Guynemer and Fonck for the Entente, and Richthofen and Voss for the
+// Central Powers, who flew the Albatros D.III that winter, as the bots do. The ground, the trees,
+// the roofs and the grass are winter's.
+//
+// Mission objectives that would suit it (see GitHub issue #1229; none is built yet): combat air
+// patrol over the lines, in the short days; recon, which the Entente flew to see the German
+// withdrawal, and artillery, observed from the Caudron and the German two-seaters; balloon
+// busting, at the low height the cloud allowed; bombing an aerodrome least, in the cold.
+//
+// The overlay's format is described in the aces game's README, under Scenarios.
+
+{
+	"classname" "worldspawn"
+	"message" "The Somme, winter 1917"
+	"season" "winter"
+	"time" "14:30"
+	"wind_speed" "4"
+	"wind_angle" "225"
+	"wind_gust" "2"
+	"wind_turbulence" "1"
+	"fog_color" "0.80 0.83 0.88"
+	"fog_near" "2500"
+	"fog_far" "12000"
+	"fog_haze" "12"
+	"snow" "0.25"
+	"clouds" "0.6"
+	"cloud_base" "1100"
+	"cloud_top" "1700"
+	"cloud_seed" "1917"
+	"time_rate" "2"
+	"ai" "Guynemer Fonck Richthofen Voss"
+}
+
+{
+	"classname" "misc_balloon_team1"
+	"remove" "1"
+}
+
+{
+	"classname" "misc_balloon_team2"
+	"remove" "1"
+}
+
+{
+	"classname" "misc_balloon_team1"
+	"origin" "-3400 400 1500"
+	"angle" "45"
+	"height" "800"
+}
+
+{
+	"classname" "misc_balloon_team1"
+	"origin" "-4300 -2600 1500"
+	"angle" "25"
+	"height" "800"
+}
+
+{
+	"classname" "misc_balloon_team2"
+	"origin" "3300 100 1500"
+	"angle" "45"
+	"height" "800"
+}
+
+{
+	"classname" "misc_balloon_team2"
+	"origin" "4300 -2900 1500"
+	"angle" "25"
+	"height" "800"
+}
+
+{
+	"classname" "func_aerodrome_team1"
+	"targetname" "bertangles"
+	"aircraft" "nieuport-17 spad-s7 airco-dh2 sopwith-triplane caudron-g4"
+}
+
+{
+	"classname" "func_aerodrome_team1"
+	"targetname" "air_chuignes"
+	"aircraft" "nieuport-17 spad-s7 airco-dh2 sopwith-triplane"
+}
+
+{
+	"classname" "func_aerodrome_team2"
+	"targetname" "cappy"
+	"aircraft" "albatros-d5 albatros-b2"
+}
+
+{
+	"classname" "func_aerodrome_team2"
+	"targetname" "air_dompierre"
+	"aircraft" "albatros-d5"
+}

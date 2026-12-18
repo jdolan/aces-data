@@ -1,0 +1,68 @@
+// The Somme, autumn 1917: a scenario on cappy.
+//
+// Passchendaele ended in November in mud, and on the 20th the British attacked at Cambrai with
+// tanks, and fighters strafed the German trenches at low level. The Fokker Dr.I reached
+// Jagdgeschwader I in August, and Richthofen flew it from the 1st of September; the Pfalz D.III
+// reached the Jastas that month; and the Gotha, which had bombed England by day, was flown by
+// night from September.
+//
+// The wind blows from the west-southwest, in the squalls of the autumn.
+//
+// Each team's field keeps its fighters and its two-seaters or bombers, and its air start its
+// fighters alone, so that a two-seater or a bomber takes off, and climbs with its load.
+//
+// - The Entente: the RAF S.E.5a, the Sopwith Camel, the SPAD S.XIII and the SPAD S.VII; the
+//   Sopwith Triplane, whose last squadron flew it until December; and the Breguet 14.
+// - The Central Powers: the Albatros D.Va; the Pfalz D.III, from the autumn; the Fokker Dr.I,
+//   from August; the Albatros B.II, which stands in for the two-seaters; and the Gotha G.V, from
+//   September, flown mostly against England and the Channel ports, and over the lines in the
+//   fighting at Cambrai.
+//
+// Fields and air starts only: the weather and the sky are a first guess, and the balloons are the
+// map's.
+//
+// Mission objectives that would suit it (see GitHub issue #1229; none is built yet): combat air
+// patrol; bombing an aerodrome, which the Gothas and the RAF's night bombers did; balloon
+// busting; artillery.
+//
+// The overlay's format is described in the aces game's README, under Scenarios.
+
+{
+	"classname" "worldspawn"
+	"message" "The Somme, autumn 1917"
+	"season" "autumn"
+	"time" "10:30"
+	"wind_speed" "6"
+	"wind_angle" "15"
+	"wind_gust" "3"
+	"wind_turbulence" "1.5"
+	"rain" "0.3"
+	"clouds" "0.65"
+	"cloud_base" "1200"
+	"cloud_top" "2000"
+	"cloud_seed" "1917"
+}
+
+{
+	"classname" "func_aerodrome_team1"
+	"targetname" "bertangles"
+	"aircraft" "raf-se5a sopwith-camel spad-s13 spad-s7 sopwith-triplane breguet-14"
+}
+
+{
+	"classname" "func_aerodrome_team1"
+	"targetname" "air_chuignes"
+	"aircraft" "raf-se5a sopwith-camel spad-s13 spad-s7 sopwith-triplane"
+}
+
+{
+	"classname" "func_aerodrome_team2"
+	"targetname" "cappy"
+	"aircraft" "albatros-d5 pfalz-d3 fokker-dr1 albatros-b2 gotha-g5"
+}
+
+{
+	"classname" "func_aerodrome_team2"
+	"targetname" "air_dompierre"
+	"aircraft" "albatros-d5 pfalz-d3 fokker-dr1"
+}

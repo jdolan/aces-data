@@ -1,0 +1,72 @@
+// The Somme, autumn 1916: a scenario on cappy.
+//
+// The Battle of the Somme dragged on in the rain and the mud until the 18th of November. In the
+// air the tables had turned: the Germans formed their Jagdstaffeln in August and September, and
+// Boelcke's Jasta 2 flew the Albatros D.I and D.II, with two guns, which outclassed the DH.2 and
+// the Nieuport 17, until the SPAD S.VIIs and Sopwith Pups answered them. Boelcke died on the 26th
+// of October, after a collision with a comrade in a fight with the DH.2s of No. 24 Squadron.
+//
+// The Albatros D.Va, the only Albatros fighter in aces, stands in for the D.I and D.II, and the
+// Eindecker has gone from the front, to the schools and Macedonia, so that the Central Powers fly
+// the one fighter.
+//
+// The wind blows from the west, as it mostly did over the Western Front, in the squalls of the
+// autumn.
+//
+// Each team's field keeps its fighters and its two-seater, and its air start its fighters alone,
+// so that a two-seater takes off and climbs to its work.
+//
+// - The Entente: the Airco DH.2, in its last season; the Nieuport 17; the SPAD S.VII, which
+//   reached the French in the summer and the RFC's No. 19 Squadron in the autumn; and the Caudron
+//   G.4, the last of the Caudrons at the front. The Nieuport 11 had passed to the schools.
+// - The Central Powers: the Albatros D.Va, which stands in for the D.I and D.II; and the Albatros
+//   B.II, the unarmed two-seater, as the armed C-types are not yet flown in aces.
+//
+// Fields and air starts only: the weather and the sky are a first guess, and the balloons are the
+// map's.
+//
+// Mission objectives that would suit it (see GitHub issue #1229; none is built yet): combat air
+// patrol, the Jagdstaffeln's work; bombing an aerodrome, which the RFC began to do of the German
+// fields; artillery; recon; balloon busting.
+//
+// The overlay's format is described in the aces game's README, under Scenarios.
+
+{
+	"classname" "worldspawn"
+	"message" "The Somme, autumn 1916"
+	"season" "autumn"
+	"time" "09:30"
+	"wind_speed" "5"
+	"wind_angle" "5"
+	"wind_gust" "2.5"
+	"wind_turbulence" "1"
+	"rain" "0.35"
+	"clouds" "0.7"
+	"cloud_base" "1100"
+	"cloud_top" "1900"
+	"cloud_seed" "1916"
+}
+
+{
+	"classname" "func_aerodrome_team1"
+	"targetname" "bertangles"
+	"aircraft" "airco-dh2 nieuport-17 spad-s7 caudron-g4"
+}
+
+{
+	"classname" "func_aerodrome_team1"
+	"targetname" "air_chuignes"
+	"aircraft" "airco-dh2 nieuport-17 spad-s7"
+}
+
+{
+	"classname" "func_aerodrome_team2"
+	"targetname" "cappy"
+	"aircraft" "albatros-d5 albatros-b2"
+}
+
+{
+	"classname" "func_aerodrome_team2"
+	"targetname" "air_dompierre"
+	"aircraft" "albatros-d5"
+}

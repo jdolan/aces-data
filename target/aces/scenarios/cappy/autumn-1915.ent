@@ -1,0 +1,74 @@
+// The Somme, autumn 1915: a scenario on cappy.
+//
+// The Fokker Scourge. Through the autumn the Eindecker, flown by Boelcke, Immelmann and the
+// pilots of the Kampfeinsitzer Kommandos, took a steady toll of the RFC's B.E.2cs and the French
+// two-seaters, which flew to their work in the mornings and were escorted, where they could be,
+// by whatever armed machine could be spared. The Battle of Loos, in September and October, was
+// fought to the north, and the Somme remained quiet beneath it.
+//
+// The Entente's answer was only months away. The Nieuport 11 reached the French escadrilles at
+// the turn of the year, and is kept as the nearest the Entente had to a fighter that aces flies,
+// out of its time by a few weeks. The Fokker E.III, which entered service in December, stands in
+// for the E.I and the E.II of the autumn.
+//
+// The wind blows from the west-southwest, as it mostly blew from the west over the Western Front,
+// with a gusty, showery autumn mood.
+//
+// Each team's field keeps its fighter and its two-seaters, and its air start its fighter alone,
+// so that a two-seater takes off and climbs to its work.
+//
+// - The Entente: the Nieuport 11 Bebe, out of its time by a few weeks, as the only fighter of the
+//   Entente that aces flies; the Caudron G.3, the French observation aircraft; and the Caudron
+//   G.4, which entered its bomber escadrilles from the autumn. The Airco DH.2 is not kept, as it
+//   reached France in February 1916.
+// - The Central Powers: the Fokker E.III, which stands in for the E.I and E.II; and the Albatros
+//   B.II, the unarmed two-seater.
+//
+// Fields and air starts only: the weather and the sky are a first guess, and the balloons are the
+// map's. No balloons are changed.
+//
+// Mission objectives that would suit it (see GitHub issue #1229; none is built yet): combat air
+// patrol, the Eindeckers' hunting and its escort; recon, the two-seaters' work, and artillery;
+// balloon busting.
+//
+// The overlay's format is described in the aces game's README, under Scenarios.
+
+{
+	"classname" "worldspawn"
+	"message" "The Somme, autumn 1915"
+	"season" "autumn"
+	"time" "11:00"
+	"wind_speed" "5"
+	"wind_angle" "15"
+	"wind_gust" "2"
+	"wind_turbulence" "1"
+	"rain" "0.15"
+	"clouds" "0.5"
+	"cloud_base" "1300"
+	"cloud_top" "2000"
+	"cloud_seed" "1915"
+}
+
+{
+	"classname" "func_aerodrome_team1"
+	"targetname" "bertangles"
+	"aircraft" "nieuport-11 caudron-g3 caudron-g4"
+}
+
+{
+	"classname" "func_aerodrome_team1"
+	"targetname" "air_chuignes"
+	"aircraft" "nieuport-11"
+}
+
+{
+	"classname" "func_aerodrome_team2"
+	"targetname" "cappy"
+	"aircraft" "fokker-e3 albatros-b2"
+}
+
+{
+	"classname" "func_aerodrome_team2"
+	"targetname" "air_dompierre"
+	"aircraft" "fokker-e3"
+}

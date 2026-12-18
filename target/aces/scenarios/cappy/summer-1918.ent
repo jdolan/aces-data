@@ -1,0 +1,65 @@
+// The Somme, summer 1918: a scenario on cappy.
+//
+// The German offensives had spent themselves, and the Fokker D.VII was in every Jasta, and the
+// BMW-engined D.VIIF from the summer. The RAF held the air over the Somme, with the S.E.5a, the
+// Camel and the SPAD; on the 8th of August, the Entente's offensive at Amiens, with tanks and
+// nearly 2,000 aircraft, began the Hundred Days.
+//
+// The wind blows from the west, light, on a fine summer evening.
+//
+// Each team's field keeps its fighters and its bombers, and its air start its fighters alone, so
+// that a bomber takes off and climbs with its load.
+//
+// - The Entente: the RAF S.E.5a, the Sopwith Camel and the SPAD S.XIII; the Breguet 14; the
+//   Handley Page O/400; and the Caproni Ca.3, whose squadriglie bombed from France that year.
+// - The Central Powers: the Fokker D.VII and the D.VIIF; the Albatros D.Va, the Pfalz D.III and
+//   the Fokker Dr.I, which flew on; and the Gotha G.V. The Siemens-Schuckert D.IV came only in
+//   August, and is not kept.
+//
+// Fields and air starts only: the weather and the sky are a first guess, and the balloons are the
+// map's.
+//
+// Mission objectives that would suit it (see GitHub issue #1229; none is built yet): bombing an
+// aerodrome, as the Entente's bombers did; combat air patrol; balloon busting, at its height that
+// summer; artillery; recon.
+//
+// The overlay's format is described in the aces game's README, under Scenarios.
+
+{
+	"classname" "worldspawn"
+	"message" "The Somme, summer 1918"
+	"season" "summer"
+	"time" "17:30"
+	"wind_speed" "4"
+	"wind_angle" "10"
+	"wind_gust" "2"
+	"wind_turbulence" "1"
+	"clouds" "0.3"
+	"cloud_base" "1700"
+	"cloud_top" "2500"
+	"cloud_seed" "1918"
+}
+
+{
+	"classname" "func_aerodrome_team1"
+	"targetname" "bertangles"
+	"aircraft" "raf-se5a sopwith-camel spad-s13 breguet-14 handley-page-o400 caproni-ca3"
+}
+
+{
+	"classname" "func_aerodrome_team1"
+	"targetname" "air_chuignes"
+	"aircraft" "raf-se5a sopwith-camel spad-s13"
+}
+
+{
+	"classname" "func_aerodrome_team2"
+	"targetname" "cappy"
+	"aircraft" "fokker-d7 fokker-d7f albatros-d5 pfalz-d3 fokker-dr1 gotha-g5"
+}
+
+{
+	"classname" "func_aerodrome_team2"
+	"targetname" "air_dompierre"
+	"aircraft" "fokker-d7 fokker-d7f albatros-d5 pfalz-d3 fokker-dr1"
+}

@@ -1,0 +1,67 @@
+// The Somme, summer 1917: a scenario on cappy.
+//
+// The war moved north, to Messines in June and Third Ypres from the 31st of July, and the Somme
+// was a quiet sector far behind the German Hindenburg Line. The Sopwith Camel reached No. 4 Naval
+// Squadron and No. 70 Squadron in June and July, and the French escadrilles were taking the SPAD
+// S.XIII. On the German side the Albatros D.V and D.Va were in every Jagdstaffel, the
+// Jagdgeschwader were formed in June, and Richthofen's circus flew them.
+//
+// The wind blows from the west, as it mostly did over the Western Front; an evening patrol over
+// fair weather clouds.
+//
+// Each team's field keeps its fighters and its two-seaters or bombers, and its air start its
+// fighters alone, so that a two-seater or a bomber takes off, and climbs with its load.
+//
+// - The Entente: the RAF S.E.5a, the Sopwith Camel and the SPAD S.XIII, the fighters of 1917; the
+//   SPAD S.VII; the Sopwith Triplane, still flown by the RNAS; and the Breguet 14, the French day
+//   bomber and observation aircraft, which reached its escadrilles that spring. The Nieuport 17
+//   and the Airco DH.2 had left the front, and the Caudron G.4 is replaced by the Breguet.
+// - The Central Powers: the Albatros D.Va; and the Albatros B.II, which stands in for the two-
+//   seaters.
+//
+// Fields and air starts only: the weather and the sky are a first guess, and the balloons are the
+// map's.
+//
+// Mission objectives that would suit it (see GitHub issue #1229; none is built yet): combat air
+// patrol; balloon busting; artillery; recon, by the Breguet 14.
+//
+// The overlay's format is described in the aces game's README, under Scenarios.
+
+{
+	"classname" "worldspawn"
+	"message" "The Somme, summer 1917"
+	"season" "summer"
+	"time" "18:30"
+	"wind_speed" "4"
+	"wind_angle" "5"
+	"wind_gust" "2"
+	"wind_turbulence" "1"
+	"clouds" "0.35"
+	"cloud_base" "1600"
+	"cloud_top" "2500"
+	"cloud_seed" "1917"
+}
+
+{
+	"classname" "func_aerodrome_team1"
+	"targetname" "bertangles"
+	"aircraft" "raf-se5a sopwith-camel spad-s13 spad-s7 sopwith-triplane breguet-14"
+}
+
+{
+	"classname" "func_aerodrome_team1"
+	"targetname" "air_chuignes"
+	"aircraft" "raf-se5a sopwith-camel spad-s13 spad-s7 sopwith-triplane"
+}
+
+{
+	"classname" "func_aerodrome_team2"
+	"targetname" "cappy"
+	"aircraft" "albatros-d5 albatros-b2"
+}
+
+{
+	"classname" "func_aerodrome_team2"
+	"targetname" "air_dompierre"
+	"aircraft" "albatros-d5"
+}
