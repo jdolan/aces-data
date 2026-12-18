@@ -36,6 +36,12 @@
     { "gun": "lewis", "muzzle": [0.22, 0, 0.8], "bearing": [122, 170], "elevation": [10, 78],
       "hitBoxes": [ { "mins": [-0.08, -0.3, -0.05], "maxs": [0.52, 0.3, 1.1] } ] }
   ],
+  "seats": [
+    // the pilot
+    { "origin": [1.37803, -0.01, 0.14731] },
+    // the observer, behind him
+    { "origin": [0.20803, 0, 0.14731] }
+  ],
   "hitBoxes": [
     { "zone": "pilot", "mins": [0.888, -0.35, -0.093], "maxs": [1.918, 0.35, 1.058] },
     { "zone": "engine", "mins": [2.488, -0.452, -0.429], "maxs": [4.202, 0.452, 0.787] },

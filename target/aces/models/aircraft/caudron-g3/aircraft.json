@@ -31,6 +31,12 @@
   "propellers": [
     { "model": "propeller", "hub": [3.318, 0, 0.269], "spin": 1, "radius": 1.316 }
   ],
+  "seats": [
+    // the pilot
+    { "origin": [1.04693, 0, 0.12288] },
+    // the observer, before him
+    { "origin": [1.90693, 0, 0.12288] }
+  ],
   "hitBoxes": [
     { "zone": "pilot", "mins": [0.6, -0.3, -0.05], "maxs": [1.35, 0.3, 1.05] },
     { "zone": "engine", "mins": [2.809, -0.44, -0.161], "maxs": [3.263, 0.445, 0.715] },

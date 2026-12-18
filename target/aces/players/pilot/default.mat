@@ -1,5 +1,5 @@
 {
-	diffusemap aircraft/pilot/ww1_pilot_old
+	diffusemap players/pilot/default
 	roughness 0
 	hardness 1.5
 	specularity 1

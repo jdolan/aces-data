@@ -1,9 +1,10 @@
 # The AI pilots of aces' roster, one entity of keys each, in the map list format, as the default game's
-# ai.lst. Each flies the aircraft its skin names, historical aces in their own machines.
+# ai.lst. Each flies the aircraft its aircraft names, historical aces in their own machines.
 #
 # name        The AI player's name (required).
-# skin        The aircraft, as <aircraft>/default (required).
-# team        The side the pilot flew for, which they always join: Entente or "Central Powers".
+# skin        The pilot, as <model>/<skin>: pilot/default (required).
+# aircraft    The aircraft, by its name, which it flies in one of its liveries, by its slot (required).
+# team        The team the pilot flew for, which they always join: Entente or "Central Powers".
 # guid        The stable UUID by which stats track the AI player.
 # skill       0 to 1: aim, turn speed and reaction time (required).
 # aggression  0 to 1: retreat, chase and combat style (required).
@@ -11,7 +12,8 @@
 
 {
 	name Guynemer
-	skin spad-s7/default
+	skin pilot/default
+	aircraft spad-s7
 	team "Entente"
 	guid 83f8f653-3212-47ef-9468-76d612de9819
 	skill 0.85
@@ -20,7 +22,8 @@
 }
 {
 	name Fonck
-	skin spad-s7/default
+	skin pilot/default
+	aircraft spad-s7
 	team "Entente"
 	guid 2b0c6057-5019-4c15-b43f-338e46f9a76a
 	skill 0.90
@@ -29,7 +32,8 @@
 }
 {
 	name Rickenbacker
-	skin spad-s7/default
+	skin pilot/default
+	aircraft spad-s7
 	team "Entente"
 	guid 40e36aa5-55b1-4679-8c44-7aca52bfb8a4
 	skill 0.75
@@ -38,7 +42,8 @@
 }
 {
 	name Baracca
-	skin ansaldo-sva5/default
+	skin pilot/default
+	aircraft ansaldo-sva5
 	team "Entente"
 	guid 486b79f7-6b7c-4552-9c83-d6723ab81b9d
 	skill 0.70
@@ -47,7 +52,8 @@
 }
 {
 	name Nungesser
-	skin nieuport-11/default
+	skin pilot/default
+	aircraft nieuport-11
 	team "Entente"
 	guid d9563805-4c75-4d1f-b722-ab51d38dc549
 	skill 0.75
@@ -56,7 +62,8 @@
 }
 {
 	name Ball
-	skin nieuport-11/default
+	skin pilot/default
+	aircraft nieuport-11
 	team "Entente"
 	guid 48e5e474-5c6b-47fd-b264-4ee464a99fff
 	skill 0.80
@@ -65,7 +72,8 @@
 }
 {
 	name Mannock
-	skin raf-se5a/default
+	skin pilot/default
+	aircraft raf-se5a
 	team "Entente"
 	guid b00d84b2-bb77-46b6-bae5-ee971adb4677
 	skill 0.85
@@ -74,7 +82,8 @@
 }
 {
 	name McCudden
-	skin raf-se5a/default
+	skin pilot/default
+	aircraft raf-se5a
 	team "Entente"
 	guid bea84d86-98da-4b8c-a3e7-8b8c8bcd9332
 	skill 0.85
@@ -83,7 +92,8 @@
 }
 {
 	name Hawker
-	skin airco-dh2/default
+	skin pilot/default
+	aircraft airco-dh2
 	team "Entente"
 	guid 2249261e-89b7-4dd7-9244-15520fd7d94c
 	skill 0.70
@@ -92,7 +102,8 @@
 }
 {
 	name Brown
-	skin sopwith-camel/default
+	skin pilot/default
+	aircraft sopwith-camel
 	team "Entente"
 	guid 379957c3-7197-4113-968b-7b022b473b5a
 	skill 0.65
@@ -101,7 +112,8 @@
 }
 {
 	name Barker
-	skin sopwith-camel/default
+	skin pilot/default
+	aircraft sopwith-camel
 	team "Entente"
 	guid bc0af4d1-3708-4062-906b-023c965a23db
 	skill 0.80
@@ -110,7 +122,8 @@
 }
 {
 	name Richthofen
-	skin fokker-dr1/default
+	skin pilot/default
+	aircraft fokker-dr1
 	team "Central Powers"
 	guid d18d1b40-e8c0-4968-b4a8-55da36b07639
 	skill 0.90
@@ -119,7 +132,8 @@
 }
 {
 	name Voss
-	skin fokker-dr1/default
+	skin pilot/default
+	aircraft fokker-dr1
 	team "Central Powers"
 	guid de9d47ee-86f5-4998-a030-30954e47c317
 	skill 0.90
@@ -128,7 +142,8 @@
 }
 {
 	name Lothar
-	skin fokker-dr1/default
+	skin pilot/default
+	aircraft fokker-dr1
 	team "Central Powers"
 	guid f34fe2d7-f379-4f30-9b75-285a8e85f5f0
 	skill 0.75
@@ -137,7 +152,8 @@
 }
 {
 	name Jacobs
-	skin fokker-dr1/default
+	skin pilot/default
+	aircraft fokker-dr1
 	team "Central Powers"
 	guid 521ed01b-31de-4632-83eb-712d8407660a
 	skill 0.80
@@ -146,7 +162,8 @@
 }
 {
 	name Immelmann
-	skin fokker-e3/default
+	skin pilot/default
+	aircraft fokker-e3
 	team "Central Powers"
 	guid cf87cca8-d55d-4d1f-b3b5-c154a9158daf
 	skill 0.75
@@ -155,7 +172,8 @@
 }
 {
 	name Boelcke
-	skin fokker-e3/default
+	skin pilot/default
+	aircraft fokker-e3
 	team "Central Powers"
 	guid b244e0c9-7289-4bad-8ddf-83b30bcbe3ef
 	skill 0.85

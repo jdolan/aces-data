@@ -32,18 +32,22 @@ fuso_glass.png, 624 by 504 px, is those texels of fuso.png cropped, and its mate
 texture's own alpha (surface "blend_100", with a glint), once, facing as authored.
 
 Left out: X-Plane's own pilot (objects/pilotaww1.obj, with animations by Bertrand Augras), which
-the shared ww1_pilot_old figure replaces, seated where it is (below); the sounds; the flight model
+the shared pilot model replaces, seated where it is (below); the sounds; the flight model
 (Spad.acf); Spad_prop.png, the propeller texture of an older version of the model, which no mesh
 here uses; and the propeller blur. Nothing is decimated.
 
-pilot.obj is the shared ww1_pilot_old figure, as FlightGear's SPAD-VII draws it, seated so that its
-head is where the author's pilot's is: the figure's topmost 0.15 m, and objects/pilotaww1.obj's, are
-brought to the same centroid. The figure's origin, its seat, is taken as 1.360 0 -0.115 in
-spad-s7/pilot.obj's frame, which is the seat that spad-s7's conversion placed it at, by its propeller's
-hub, to a millimetre or two. The seat lands at 1.312 -0.016 -0.055 in spad-s13.obj's. Its material is
-the shared aircraft/pilot/ww1_pilot_old. The eye, in model.cfg, is the seat's with the offset that
-spad-s7's has from its own, and the instruments (cockpit and panel) are internal faces, drawn only
-for the pilot.
+The pilot is the shared pilot model, target/aces/players/pilot: the ww1_pilot_old figure, as
+FlightGear's SPAD-VII draws it, in its skin, players/pilot/default. It is seated so that its head is
+where the author's pilot's is: the figure's topmost 0.15 m, and objects/pilotaww1.obj's, are brought
+to the same centroid. Its seat, the first of aircraft.json's, is 1.31292 -0.0157 -0.05527 in
+spad-s13.obj's coordinates. The conversion wrote the figure as pilot.obj, moved from spad-s7's
+pilot.obj, whose seat it took as 1.360 0 -0.115, the seat that spad-s7's conversion placed it at, by
+its propeller's hub, to a millimetre or two (1.36043 0 -0.11494); the seat was recovered from that
+file, by subtracting the pilot model, when pilot.obj was removed on 2026-12-18. The command below
+names spad-s7's pilot.obj, which is no longer shipped: without --figure and --figure-origin,
+xp2obj.py seats the pilot model itself, whose origin is its seat, and prints the seat. The eye, in
+model.cfg, is the seat's with the offset that spad-s7's has from its own, and the instruments
+(cockpit and panel) are internal faces, drawn only for the pilot.
 
 Converted with scripts/aces/xp2obj.py (Python 3.12, with numpy and pillow), run with Q the
 aces-data checkout and X the archive extracted, X-Plane's own `SPAD XIII` directory:

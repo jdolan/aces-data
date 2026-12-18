@@ -58,13 +58,16 @@ sightglass_glass.png (78 by 706) are the texels of vickers_texture_01.png and fu
 of the upscaled textures (below) that the panes cover, cropped, and their materials blend at the texture's own alpha (surface "blend_100",
 with a glint), once, facing as authored, because Quetoo draws a blended face from both sides.
 
-pilot.obj, 3,137 triangles, is the shared ww1_pilot_old figure, as FlightGear's SPAD-VII draws it, seated so
-that its head is where the author's pilot's is: the figure's topmost 0.15 m, and Triplane15_cockpit_out.obj's
-(X-Plane's pilot, at the cockpit position), are brought to the same centroid. The figure's origin, its seat,
-is taken as 1.360 0 -0.115 in spad-s7/pilot.obj's frame, as the SPAD S.XIII's and the Pfalz D.III's are. The
-seat lands at 1.258 -0.051 -0.382 in sopwith-triplane.obj's. Its material is the shared aircraft/pilot/ww1_pilot_old.
-The eye, in model.cfg, is the seat's with the offset that spad-s7's has from its own, on the centre line:
-0.848 0 0.483.
+The pilot is the shared pilot model, target/aces/players/pilot: the ww1_pilot_old figure, as FlightGear's
+SPAD-VII draws it, 3,137 triangles, in its skin, players/pilot/default. It is seated so that its head is where
+the author's pilot's is: the figure's topmost 0.15 m, and Triplane15_cockpit_out.obj's (X-Plane's pilot, at
+the cockpit position), are brought to the same centroid. Its seat, the first of aircraft.json's, is 1.25811
+-0.05135 -0.38192 in sopwith-triplane.obj's coordinates. The conversion wrote the figure as pilot.obj, moved
+from spad-s7's pilot.obj, whose seat it took as 1.360 0 -0.115; the seat was recovered from that file, by
+subtracting the pilot model, when pilot.obj was removed on 2026-12-18. The command below names spad-s7's
+pilot.obj, which is no longer shipped: without --figure and --figure-origin, xp2obj.py seats the pilot model
+itself, whose origin is its seat, and prints the seat. The eye, in model.cfg, is the seat's with the offset
+that spad-s7's has from its own, on the centre line: 0.848 0 0.483.
 
 The cockpit's parts are internal faces, drawn only for the pilot (model.cfg): the materials cockpit (the
 shell, levers, valve, watch and trim wheel, which share cockpit_shell_texture.png), dash (the instrument
@@ -168,7 +171,7 @@ the simulation draws as it needs them; the old bracing wires (Tripe Bracing Wire
 texture) and the old whole-airframe mesh (Tripe Fuse and Empenn 08-23-2016-1120, olive_drab.png), which the
 .acf does not draw; the instrument panel's two ATTR_cockpit triangles (a quad of the 2D panel's texture,
 which is empty, on which X-Plane draws its altimeter); X-Plane's own pilot (Triplane15_cockpit_out.obj, new_
-pilot_texture_02.png), which the shared figure replaces, seated where it is; the sounds (sounds/); the flight
+pilot_texture_02.png), which the shared pilot model replaces, seated where it is; the sounds (sounds/); the flight
 model (Triplane15.acf), airfoils and weapon file; the Lua scripts; the icon and propeller image
 (Triplane15_prop.png); and the propeller blur.
 

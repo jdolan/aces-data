@@ -43,14 +43,17 @@ draws a blended face from both sides). Its material, screen_glass, blends at the
 (surface "blend_100", with a glint), with objects/glass_ALB.png's texels that the pane covers cropped
 out of it, 572 by 346 px. Its glass_NRM.png is not used: no normal map is made for any of these.
 
-pilot.obj, 3,137 triangles, is the shared ww1_pilot_old figure, as FlightGear's SPAD-VII draws it,
-seated so that its head is where the author's pilot's is: the figure's topmost 0.15 m, and
-objects/Pilot 1.obj's, which the aircraft's .acf places at 0.82021 -0.32808 8.62861 ft (0.250 -0.100
-2.630 m) from the mesh's origin, are brought to the same centroid. The figure's origin, its seat, is
-taken as 1.360 0 -0.115 in spad-s7/pilot.obj's frame, as the SPAD S.XIII's is. The seat lands at 0.935
--0.048 0.043 in pfalz-d3.obj's. Its material is the shared aircraft/pilot/ww1_pilot_old. The eye, in
-model.cfg, is the seat's with the offset that spad-s7's has from its own, on the centre line:
-0.525 0 0.908.
+The pilot is the shared pilot model, target/aces/players/pilot: the ww1_pilot_old figure, as
+FlightGear's SPAD-VII draws it, 3,137 triangles, in its skin, players/pilot/default. It is seated so
+that its head is where the author's pilot's is: the figure's topmost 0.15 m, and objects/Pilot 1.obj's,
+which the aircraft's .acf places at 0.82021 -0.32808 8.62861 ft (0.250 -0.100 2.630 m) from the mesh's
+origin, are brought to the same centroid. Its seat, the first of aircraft.json's, is 0.93567 -0.04758
+0.04349 in pfalz-d3.obj's coordinates. The conversion wrote the figure as pilot.obj, moved from
+spad-s7's pilot.obj, whose seat it took as 1.360 0 -0.115; the seat was recovered from that file, by
+subtracting the pilot model, when pilot.obj was removed on 2026-12-18. The command below names
+spad-s7's pilot.obj, which is no longer shipped: without --figure and --figure-origin, xp2obj.py seats
+the pilot model itself, whose origin is its seat, and prints the seat. The eye, in model.cfg, is the
+seat's with the offset that spad-s7's has from its own, on the centre line: 0.525 0 0.908.
 
 The cockpit's instruments and wood, steel and engine parts are internal faces, drawn only for the
 pilot ("panel": the faces that X-Plane draws under ATTR_cockpit). The mesh has one texture besides
@@ -109,7 +112,7 @@ clear texel (pfalz.png's 920 clear texels of 4096 squared); propeller.png is alp
 "alpha_test"), its blades covering clear texels.
 
 Left out: X-Plane's own pilots (objects/ww1_pilot.obj and Pilot 1.obj, the second of which seats the
-shared figure, above); the sounds (fmod/); the flight model (Pfalz_DIII.acf), airfoil and weapon
+shared pilot model, above); the sounds (fmod/); the flight model (Pfalz_DIII.acf), airfoil and weapon
 files; the icons and prop_disc image; and the propeller blur. The liveries in Pfalz-DIII/liveries/
 (camo zendo, Jasta 16, Jasta 21, red blue moon, The Blue Max, Tims Default, yellow stripe) are not
 shipped; the aircraft's texture is the root Pfalz_DIII.png, in the camouflage that notes.docx says was

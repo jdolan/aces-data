@@ -82,14 +82,17 @@ conversion writes it 2048 by 1984; this note's last step is the shrink). Its mat
 texture's own alpha (surface "blend_100", with a glint), once, facing as authored, because Quetoo draws a
 blended face from both sides.
 
-pilot.obj, 3,137 triangles, is the shared ww1_pilot_old figure, as FlightGear's SPAD-VII draws it, seated so
-that its head is where the author's pilot's is: the figure's topmost 0.15 m and objects/pilotaww1.obj's,
-which the aircraft's .acf places at 0 0 -0.2 ft (0 0 -0.061 m), are brought to the same centroid. The
-figure's origin, its seat, is taken as 1.360 0 -0.115 in spad-s7/pilot.obj's frame, as the other X-Plane
-aircraft's are. The seat lands at 1.434 -0.015 -0.069 in nieuport-17.obj's. Its material is the shared
-aircraft/pilot/ww1_pilot_old. The eye, in model.cfg, is the seat's with the offset that spad-s7's has from
-its own, on the centre line: 1.024 0 0.796 (the same -0.41 and +0.865 from the seat as the Pfalz's,
-Albatros's and Triplane's). The cockpit's materials, cockpit (13,243 faces: the instruments, levers,
+The pilot is the shared pilot model, target/aces/players/pilot: the ww1_pilot_old figure, as FlightGear's
+SPAD-VII draws it, 3,137 triangles, in its skin, players/pilot/default. It is seated so that its head is where
+the author's pilot's is: the figure's topmost 0.15 m and objects/pilotaww1.obj's, which the aircraft's .acf
+places at 0 0 -0.2 ft (0 0 -0.061 m), are brought to the same centroid. Its seat, the first of
+aircraft.json's, is 1.43432 -0.01528 -0.0687 in nieuport-17.obj's coordinates. The conversion wrote the figure
+as pilot.obj, moved from spad-s7's pilot.obj, whose seat it took as 1.360 0 -0.115; the seat was recovered
+from that file, by subtracting the pilot model, when pilot.obj was removed on 2026-12-18. The command below
+names spad-s7's pilot.obj, which is no longer shipped: without --figure and --figure-origin, xp2obj.py seats
+the pilot model itself, whose origin is its seat, and prints the seat. The eye, in model.cfg, is the seat's
+with the offset that spad-s7's has from its own, on the centre line: 1.024 0 0.796 (the same -0.41 and +0.865
+from the seat as the Pfalz's, Albatros's and Triplane's). The cockpit's materials, cockpit (13,243 faces: the instruments, levers,
 valve, pump, stick, pedals and seat), panel (653, the ATTR_cockpit faces) and clock (976), are internal faces
 in model.cfg, drawn only for the pilot. dentro (the cockpit's walls, which the gun shares) and the
 windscreen are drawn from outside as well. The instruments are the author's meshes in the pose he modelled them; the needles that

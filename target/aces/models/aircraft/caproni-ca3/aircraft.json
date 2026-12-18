@@ -42,6 +42,12 @@
     { "gun": "fiat-revelli", "muzzle": [-0.9, 0, 1.25], "bearing": [122, 178], "elevation": [10, 78],
       "hitBoxes": [ { "mins": [-1.2, -0.3, 0.4], "maxs": [-0.6, 0.3, 1.55] } ] }
   ],
+  "seats": [
+    // the pilot, on the left
+    { "origin": [3.55494, 0.28849, -0.28943] },
+    // the co-pilot, on the right
+    { "origin": [3.55494, -0.28848, -0.28943] }
+  ],
   "hitBoxes": [
     { "zone": "pilot", "mins": [3.13, 0.063, -0.583], "maxs": [4.074, 0.575, 0.624] },
     { "zone": "pilot", "mins": [3.13, -0.514, -0.583], "maxs": [4.074, -0.002, 0.624] },

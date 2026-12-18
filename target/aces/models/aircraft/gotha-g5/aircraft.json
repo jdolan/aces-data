@@ -41,6 +41,14 @@
     { "gun": "parabellum", "muzzle": [1.65, 0, 0.85], "bearing": [122, 152], "elevation": [-45, 78],
       "hitBoxes": [ { "mins": [1.35, -0.3, 0], "maxs": [1.95, 0.3, 1.15] } ] }
   ],
+  "seats": [
+    // the pilot
+    { "origin": [3.93665, 0.17982, -0.08639] },
+    // the nose gunner
+    { "origin": [5.31229, 0, 0.26308] },
+    // the rear gunner
+    { "origin": [1.54229, 0, 0.26308] }
+  ],
   "hitBoxes": [
     { "zone": "pilot", "mins": [3.513, -0.045, -0.379], "maxs": [4.455, 0.466, 0.827] },
     { "zone": "engine", "mins": [1.841, 1.888, 0.062], "maxs": [4.077, 2.665, 1.058] },

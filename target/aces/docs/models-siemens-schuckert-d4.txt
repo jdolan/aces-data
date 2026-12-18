@@ -72,13 +72,16 @@ hides its blades when X-Plane draws a propeller disc (ANIM_hide); that is not re
 from the cockpit (the .acf's prop_dir is 1, and the author's rotation is the Pfalz's), as the table says.
 Its material, propeller, is an alias of engine: it is the same moteur_paint.png.
 
-pilot.obj, 3,137 triangles, is the shared ww1_pilot_old figure, as FlightGear's SPAD-VII draws it, seated so
-that its head is where the author's pilot's is: the figure's topmost 0.15 m and objects/ww1_pilot.obj's,
-which the aircraft's .acf places at 0 2.33 7.22 ft, are brought to the same centroid. The figure's origin,
-its seat, is taken as 1.360 0 -0.115 in spad-s7/pilot.obj's frame, as the SPAD S.XIII's, the Pfalz's and the
-Albatros's are. The seat lands at 0.810 -0.008 0.038 in siemens-schuckert-d4.obj's. Its material is the shared
-aircraft/pilot/ww1_pilot_old. The eye, in model.cfg, is the seat's with the offset that spad-s7's has from its
-own, on the centre line: 0.400 0 0.903.
+The pilot is the shared pilot model, target/aces/players/pilot: the ww1_pilot_old figure, as FlightGear's
+SPAD-VII draws it, 3,137 triangles, in its skin, players/pilot/default. It is seated so that its head is where
+the author's pilot's is: the figure's topmost 0.15 m and objects/ww1_pilot.obj's, which the aircraft's .acf
+places at 0 2.33 7.22 ft, are brought to the same centroid. Its seat, the first of aircraft.json's, is 0.8104
+-0.00768 0.0382 in siemens-schuckert-d4.obj's coordinates. The conversion wrote the figure as pilot.obj, moved
+from spad-s7's pilot.obj, whose seat it took as 1.360 0 -0.115; the seat was recovered from that file, by
+subtracting the pilot model, when pilot.obj was removed on 2026-12-18. The command below names spad-s7's
+pilot.obj, which is no longer shipped: without --figure and --figure-origin, xp2obj.py seats the pilot model
+itself, whose origin is its seat, and prints the seat. The eye, in model.cfg, is the seat's with the offset
+that spad-s7's has from its own, on the centre line: 0.400 0 0.903.
 
 The package has no 3-D gauges (its panel is a 2-D one, cockpit/-Panels-/Panel.png, not used) and no
 windscreen. Its one cockpit-only object, objects/interieurfuselage.obj (the .acf gives it the flag 1, where
@@ -154,7 +157,7 @@ The textures' alpha: fuselage.png and engine.png are written with it, and alpha 
 without it, since their faces cover none (the wings' texture is 63 per cent clear, its faces' texels are
 not).
 
-Left out: X-Plane's own pilot (objects/ww1_pilot.obj, which seats the shared figure, above); the
+Left out: X-Plane's own pilot (objects/ww1_pilot.obj, which seats the shared pilot model, above); the
 sounds (there are none); the flight model (SSWDIV.acf), airfoils and weapon files (but for the .acf's
 placements, travels and flags quoted above), the Parabellum MG 14 (weapons/parabellum.obj and its .wpn
 files, which the aircraft does not carry); the 2-D panel, its gauge needles and cockpit art; the

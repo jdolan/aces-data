@@ -37,10 +37,12 @@ ahead of the hinge and so swings against the wing as the aileron turns; the bipl
 no ailerons. The fin and the tailplane that the rudder and the elevator fit into (Mid_Fin_hp, Side Fin_lp) stay
 in the airframe.
 
-pilot.obj, 3,137 triangles, is the shared ww1_pilot_old figure of the FlightGear aircraft, seated
-as pilots.py seats it, on the pillow of the cockpit's seat at 0.620 0.000 0.385 in the airframe's
-coordinates; its material is aircraft/pilot/ww1_pilot_old. model.cfg puts the pilot's eye at 0.5 0
-1.0, below the upper wing's trailing edge, which is at 1.07 to 1.28 in height.
+The pilot is the shared pilot model, target/aces/players/pilot: the ww1_pilot_old figure of the
+FlightGear aircraft, 3,137 triangles, in its skin, players/pilot/default, seated on the pillow of
+the cockpit's seat. Its seat, the first of aircraft.json's, is 0.62 0 0.135 in the airframe's
+coordinates, fbx2obj.py's SEAT, which it prints; until 2026-12-18 it wrote the figure there as
+pilot.obj. model.cfg puts the pilot's eye at 0.5 0 1.0, below the upper wing's trailing edge, which
+is at 1.07 to 1.28 in height.
 
 The model was converted with scripts/aces/fbx2obj.py (Python 3.12, with numpy and pillow, and
 assimp 6.0.0), with F the directory of the download, whose Fokker_DVII_Textures.rar is extracted
