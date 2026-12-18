@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 100 100">
+  <title>Aces: Wind in the Wires</title>
+  <defs>
+    <linearGradient id="honey" gradientUnits="userSpaceOnUse" x1="-11" y1="0" x2="11" y2="0">
+      <stop offset="0" stop-color="#6e3d17"/><stop offset=".45" stop-color="#e2a95c"/><stop offset=".6" stop-color="#d99a4c"/><stop offset="1" stop-color="#7d461b"/>
+    </linearGradient>
+    <linearGradient id="brass" gradientUnits="userSpaceOnUse" x1="-8" y1="0" x2="8" y2="0">
+      <stop offset="0" stop-color="#8a6a22"/><stop offset=".45" stop-color="#f5dd8a"/><stop offset="1" stop-color="#9b7a2c"/>
+    </linearGradient>
+    <radialGradient id="brass-hub" gradientUnits="userSpaceOnUse" cx="-2.6" cy="-3.9" r="19.5">
+      <stop offset="0" stop-color="#fbe9a6"/><stop offset=".55" stop-color="#d8b55a"/><stop offset="1" stop-color="#8a6a22"/>
+    </radialGradient>
+  </defs>
+  <rect width="100" height="100" rx="22" fill="#1c2227"/>
+  <g transform="translate(50 50) scale(.379)">
+    <path d="M0 -96 A96 96 0 0 0 0 96 Z" fill="#26499a"/>
+    <path d="M0 -64 A64 64 0 0 0 0 64 Z" fill="#f4f1ea"/>
+    <path d="M0 -32 A32 32 0 0 0 0 32 Z" fill="#c3272f"/>
+    <path d="M0 -96 A96 96 0 0 1 0 96 Z" fill="#f4f1ea"/>
+    <polygon points="0.000,-10.700 10.700,-10.700 10.700,10.700 0.000,10.700" fill="#15171a"/><polygon points="0.000,-8.560 9.630,-8.560 33.170,-87.740 0.000,-87.740" fill="#15171a"/><polygon points="0.000,8.560 9.630,8.560 33.170,87.740 0.000,87.740" fill="#15171a"/><polygon points="8.560,-9.630 8.560,9.630 87.740,33.170 87.740,-33.170" fill="#15171a"/>
+    <circle r="96" fill="none" stroke="#f4f1ea" stroke-width="4"/>
+    <g transform="scale(1.28)">
+        <path d="M0 -12 C11 -40 10 -70 3 -93 C1 -96 -1 -96 -3 -93 C-10 -70 -11 -40 0 -12 Z" fill="none" stroke="#f4f1ea" stroke-width="7" stroke-linejoin="round"/>
+        <path d="M0 -12 C11 -40 10 -70 3 -93 C1 -96 -1 -96 -3 -93 C-10 -70 -11 -40 0 -12 Z" transform="rotate(180)" fill="none" stroke="#f4f1ea" stroke-width="7" stroke-linejoin="round"/>
+        <path d="M0 -12 C11 -40 10 -70 3 -93 C1 -96 -1 -96 -3 -93 C-10 -70 -11 -40 0 -12 Z" fill="url(#honey)" stroke="#3b210e" stroke-width="1.5"/>
+        <path d="M0 -12 C11 -40 10 -70 3 -93 C1 -96 -1 -96 -3 -93 C-10 -70 -11 -40 0 -12 Z" transform="rotate(180)" fill="url(#honey)" stroke="#3b210e" stroke-width="1.5"/>
+        <path d="M7.111 -74.000 C6.206 -80.695 4.802 -87.079 3.000 -93.000 C1 -96 -1 -96 -3 -93 C-4.802 -87.079 -6.206 -80.695 -7.111 -74.000 Z" fill="url(#brass)" stroke="#5c4514" stroke-width="1.5" stroke-linejoin="round"/>
+        <path d="M7.111 -74.000 C6.206 -80.695 4.802 -87.079 3.000 -93.000 C1 -96 -1 -96 -3 -93 C-4.802 -87.079 -6.206 -80.695 -7.111 -74.000 Z" transform="rotate(180)" fill="url(#brass)" stroke="#5c4514" stroke-width="1.5" stroke-linejoin="round"/>
+        <path d="M-1.5 -20 C2 -45 2 -62 0.5 -72" fill="none" stroke="#fff4dc" stroke-opacity=".7" stroke-width="2" stroke-linecap="round"/>
+        <path d="M1.5 20 C-2 45 -2 62 -0.5 72" fill="none" stroke="#fff4dc" stroke-opacity=".7" stroke-width="2" stroke-linecap="round"/>
+        <circle r="15" fill="#f4f1ea"/>
+        <circle r="13" fill="url(#brass-hub)" stroke="#5c4514" stroke-width="2"/>
+        <circle cx="0" cy="-7" r="2" fill="#5c4514"/><circle cx="7" cy="0" r="2" fill="#5c4514"/>
+        <circle cx="0" cy="7" r="2" fill="#5c4514"/><circle cx="-7" cy="0" r="2" fill="#5c4514"/>
+    </g>
+  </g>
+</svg>
