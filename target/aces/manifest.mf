@@ -2072,8 +2072,8 @@ cb83dfaec8fd131c02712e8f3af258ad 86342 players/pilot/upper.obj
 1b1020e72e8f2a1ea23ab057169df3e8 807 practice-cappy.lst
 745eb5d6ab557f09865c97a60ae56a2c 2271 scenarios/cappy/autumn-1918.ent
 9c72cb53e789345eded455fbbec0081b 1927 scenarios/cappy/summer-1916.ent
-c59095f10e6a160413c14aa12920b482 29221 scripts/Aces.fgd
-68aeca5ab2c342dfc81a1afed197a3f9 28987 scripts/entities.def
+61765e1e508f6b1bb0c13666986335e2 30233 scripts/Aces.fgd
+0b98c56af64225c59d7f602e9fe95777 30204 scripts/entities.def
 25644c44a2bd09d5071cc0ea53cbf327 589399 sky/miramar.jpg
 8fd0bcdd634d8cd1ddaae0d143c3fdcd 219616 sky/template.jpg
 09c1e3d7853958d80457681a01c8fa56 6550 sounds/aircraft/SOURCES.md
