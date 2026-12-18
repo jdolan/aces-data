@@ -1,0 +1,222 @@
+The puffs of aces's cumulus clouds, sprites/cumulus/cumulus_<n>.png, are cut from these 19
+photographs of cumulus against a clear sky, from pxhere.com. The page of each states that it is in the
+public domain under Creative Commons CC0, with no attribution required, as quoted below; each was
+checked for it, and none that said otherwise, or less plainly, was taken.
+
+scripts/aces/cumulus_photos.py reads this list: it downloads each original from the URL given,
+checks it against the SHA-256 given, keys the sky out of it, and cuts its puffs. The sprites are
+derived from the photographs: their sky keyed out, their large-scale shading flattened, their finest
+grain softened, scaled and faded at their rims. scripts/aces/cumulus.py paints procedural puffs in
+their place, should these be dropped.
+
+Each photograph: its pxhere ID, its page, its original, that file's size and its SHA-256, and its
+licence as its page states it.
+
+667137
+  page https://pxhere.com/en/photo/667137
+  original https://get.pxhere.com/photo/horizon-cloud-sky-white-sunlight-atmosphere-daytime-cumulus-blue-sunny-clouds-sunny-day-cumulus-clouds-cumulus-cloud-summer-day-meteorological-phenomenon-cumulus-mediocris-cumulus-humilis-atmosphere-of-earth-667137.jpg
+  size 4608 x 3456
+  sha256 ed3e996f1dbf500563b71e3084df4b4ba0185d77ffa4e7830b68874192306f5d
+  licence, as the page states it: CC0 Public Domain. Free for personal and commercial use. No
+    attribution required. "The image is released free of copyrights under Creative Commons CC0. You
+    may download, modify, distribute, and use them royalty free for anything you like, even in
+    commercial applications. Attribution is not required." Its licence link:
+    https://creativecommons.org/licenses/publicdomain/
+
+178039
+  page https://pxhere.com/en/photo/178039
+  original https://get.pxhere.com/photo/cloud-sky-sunlight-atmosphere-daytime-cumulus-meteorological-phenomenon-atmosphere-of-earth-178039.jpg
+  size 3008 x 2000
+  sha256 d3c29f474c523b6fb925065c984d5a215233e0ffea5d92b6eedb9d87d10bfd70
+  licence, as the page states it: CC0 Public Domain. Free for personal and commercial use. No
+    attribution required. "The image is released free of copyrights under Creative Commons CC0. You
+    may download, modify, distribute, and use them royalty free for anything you like, even in
+    commercial applications. Attribution is not required." Its licence link:
+    https://creativecommons.org/licenses/publicdomain/
+
+842023
+  page https://pxhere.com/en/photo/842023
+  original https://get.pxhere.com/photo/nature-horizon-light-cloud-sky-sunlight-atmosphere-summer-daytime-fluffy-weather-cumulus-blue-cloudscape-blue-sky-outdoors-clouds-grassland-climate-day-clouds-sky-sky-clouds-blue-sky-clouds-meteorology-meteorological-phenomenon-blue-sky-and-clouds-842023.jpg
+  size 3000 x 1870
+  sha256 78c2dbdaf32bb61508d198dad499b1f954f2584317676b0378f113e9a4136174
+  licence, as the page states it: CC0 Public Domain. Free for personal and commercial use. No
+    attribution required. "The image is released free of copyrights under Creative Commons CC0. You
+    may download, modify, distribute, and use them royalty free for anything you like, even in
+    commercial applications. Attribution is not required." Its licence link:
+    https://creativecommons.org/licenses/publicdomain/
+
+1377824
+  page https://pxhere.com/en/photo/1377824
+  original https://get.pxhere.com/photo/cloud-sky-sunlight-texture-atmosphere-daytime-cumulus-calm-blue-clouds-background-azure-meteorological-phenomenon-atmosphere-of-earth-computer-wallpaper-1377824.jpg
+  size 5312 x 2988
+  sha256 4a6b471c5a47c4d19544ace0ec5bb3f4a798ca34a5c3e861d0958e39e1d99386
+  licence, as the page states it: CC0 Public Domain. Free for personal and commercial use. No
+    attribution required. "The image is released free of copyrights under Creative Commons CC0. You
+    may download, modify, distribute, and use them royalty free for anything you like, even in
+    commercial applications. Attribution is not required." Its licence link:
+    https://creativecommons.org/licenses/publicdomain/
+
+816923
+  page https://pxhere.com/en/photo/816923
+  original https://get.pxhere.com/photo/horizon-cloud-sky-sun-white-sunlight-atmosphere-summer-daytime-weather-cumulus-blue-sunny-clouds-climate-sunbeam-sky-blue-clouds-form-sunny-day-azur-beautiful-day-above-the-clouds-cumulus-clouds-cumulus-cloud-summer-day-meteorological-phenomenon-cumulus-mediocris-cumulus-humilis-atmosphere-of-earth-climate-warming-816923.jpg
+  size 6000 x 4000
+  sha256 1e96cc5303401f71159c96fd131aba03cc272b90d4c91e83fe6770fbab854907
+  licence, as the page states it: CC0 Public Domain. Free for personal and commercial use. No
+    attribution required. "The image is released free of copyrights under Creative Commons CC0. You
+    may download, modify, distribute, and use them royalty free for anything you like, even in
+    commercial applications. Attribution is not required." Its licence link:
+    https://creativecommons.org/licenses/publicdomain/
+
+817923
+  page https://pxhere.com/en/photo/817923
+  original https://get.pxhere.com/photo/horizon-cloud-sky-sun-white-sunlight-atmosphere-summer-daytime-weather-cumulus-blue-sunny-clouds-climate-sunbeam-sky-blue-clouds-form-sunny-day-azur-beautiful-day-above-the-clouds-cumulus-clouds-cumulus-cloud-summer-day-meteorological-phenomenon-cumulus-mediocris-cumulus-humilis-atmosphere-of-earth-climate-warming-817923.jpg
+  size 6000 x 4000
+  sha256 fe2cc024c8ede1774b0095917d4d5297b84b8c5374e126c536f9d7b5952eb0ca
+  licence, as the page states it: CC0 Public Domain. Free for personal and commercial use. No
+    attribution required. "The image is released free of copyrights under Creative Commons CC0. You
+    may download, modify, distribute, and use them royalty free for anything you like, even in
+    commercial applications. Attribution is not required." Its licence link:
+    https://creativecommons.org/licenses/publicdomain/
+
+561119
+  page https://pxhere.com/en/photo/561119
+  original https://get.pxhere.com/photo/nature-outdoor-horizon-light-abstract-cloud-sky-white-sunlight-cloudy-air-atmosphere-summer-daytime-environment-pattern-spring-high-fluffy-heaven-scenic-color-natural-weather-cumulus-blue-cloudscape-blue-sky-sunny-clouds-background-design-daylight-bright-wallpaper-beauty-beautiful-day-backdrop-sky-clouds-white-clouds-meteorological-phenomenon-sky-background-atmosphere-of-earth-561119.jpg
+  size 3264 x 1846
+  sha256 8c83e00139af60786867dfa03001ff7eff0ceb1e570a68c4688b9596d32da1e6
+  licence, as the page states it: CC0 Public Domain. Free for personal and commercial use. No
+    attribution required. "The image is released free of copyrights under Creative Commons CC0. You
+    may download, modify, distribute, and use them royalty free for anything you like, even in
+    commercial applications. Attribution is not required." Its licence link:
+    https://creativecommons.org/licenses/publicdomain/
+
+561651
+  page https://pxhere.com/en/photo/561651
+  original https://get.pxhere.com/photo/nature-outdoor-horizon-light-abstract-cloud-sky-white-sunlight-cloudy-air-atmosphere-summer-daytime-environment-pattern-spring-high-fluffy-heaven-scenic-color-natural-weather-cumulus-blue-cloudscape-blue-sky-sunny-clouds-background-design-daylight-bright-wallpaper-beauty-beautiful-day-backdrop-sky-clouds-white-clouds-meteorological-phenomenon-sky-background-atmosphere-of-earth-561651.jpg
+  size 3264 x 2269
+  sha256 44fff712a8415658008ff6034716e082d574171555097aad6b143a7e68e2716f
+  licence, as the page states it: CC0 Public Domain. Free for personal and commercial use. No
+    attribution required. "The image is released free of copyrights under Creative Commons CC0. You
+    may download, modify, distribute, and use them royalty free for anything you like, even in
+    commercial applications. Attribution is not required." Its licence link:
+    https://creativecommons.org/licenses/publicdomain/
+
+601981
+  page https://pxhere.com/en/photo/601981
+  original https://get.pxhere.com/photo/nature-cloud-sky-white-sunlight-air-atmosphere-summer-daytime-fluffy-weather-cumulus-serene-blue-rest-cloudscape-blue-sky-clouds-background-day-oxygen-mood-sky-blue-the-sky-clouds-form-meteorological-phenomenon-cloud-white-hintergrundblild-atmosphere-of-earth-601981.jpg
+  size 5184 x 3347
+  sha256 eb60081fe96141325c27a06ac7a942509b1e29c213d11534fc8a594733bb4695
+  licence, as the page states it: CC0 Public Domain. Free for personal and commercial use. No
+    attribution required. "The image is released free of copyrights under Creative Commons CC0. You
+    may download, modify, distribute, and use them royalty free for anything you like, even in
+    commercial applications. Attribution is not required." Its licence link:
+    https://creativecommons.org/licenses/publicdomain/
+
+602790
+  page https://pxhere.com/en/photo/602790
+  original https://get.pxhere.com/photo/horizon-cloud-sky-white-sunlight-atmosphere-daytime-cumulus-blue-clouds-summer-day-meteorological-phenomenon-atmosphere-of-earth-602790.jpg
+  size 6000 x 4000
+  sha256 77f092dd330edff8f057dd3e88956421e06ea7c9b91e6bf443ba6070b921ea51
+  licence, as the page states it: CC0 Public Domain. Free for personal and commercial use. No
+    attribution required. "The image is released free of copyrights under Creative Commons CC0. You
+    may download, modify, distribute, and use them royalty free for anything you like, even in
+    commercial applications. Attribution is not required." Its licence link:
+    https://creativecommons.org/licenses/publicdomain/
+
+639846
+  page https://pxhere.com/en/photo/639846
+  original https://get.pxhere.com/photo/nature-horizon-light-cloud-sky-sunlight-cloudy-air-atmosphere-photo-daytime-clear-cumulus-covered-blue-blue-sky-clouds-background-climate-blue-sky-clouds-meteorological-phenomenon-atmosphere-of-earth-639846.jpg
+  size 2202 x 1239
+  sha256 88861b54ec02ba0290c3667ecd70f21d9ce8130c4f5638e0e5d1d01bdca0a409
+  licence, as the page states it: CC0 Public Domain. Free for personal and commercial use. No
+    attribution required. "The image is released free of copyrights under Creative Commons CC0. You
+    may download, modify, distribute, and use them royalty free for anything you like, even in
+    commercial applications. Attribution is not required." Its licence link:
+    https://creativecommons.org/licenses/publicdomain/
+
+859937
+  page https://pxhere.com/en/photo/859937
+  original https://get.pxhere.com/photo/nature-cloud-sky-sunlight-air-atmosphere-daytime-environment-fluffy-heaven-weather-cumulus-blue-cloudscape-blue-sky-outdoors-clouds-day-clouds-sky-sky-clouds-blue-sky-clouds-meteorological-phenomenon-blue-sky-background-atmosphere-of-earth-859937.jpg
+  size 4742 x 2930
+  sha256 127d676ee80dc94211d75065c4fed03c7dc5e5079dcb880256263bc6d7674a78
+  licence, as the page states it: CC0 Public Domain. Free for personal and commercial use. No
+    attribution required. "The image is released free of copyrights under Creative Commons CC0. You
+    may download, modify, distribute, and use them royalty free for anything you like, even in
+    commercial applications. Attribution is not required." Its licence link:
+    https://creativecommons.org/licenses/publicdomain/
+
+859939
+  page https://pxhere.com/en/photo/859939
+  original https://get.pxhere.com/photo/nature-cloud-sky-sunlight-cloudy-air-atmosphere-daytime-environment-fluffy-weather-cumulus-blue-cloudscape-blue-sky-outdoors-clouds-climate-day-clouds-sky-sky-clouds-blue-sky-clouds-meteorological-phenomenon-blue-sky-background-atmosphere-of-earth-859939.jpg
+  size 4752 x 3168
+  sha256 814aab534075e14bb8dbd1c3bd78966ea98cb1e8b4c620f4ba81350b82285e91
+  licence, as the page states it: CC0 Public Domain. Free for personal and commercial use. No
+    attribution required. "The image is released free of copyrights under Creative Commons CC0. You
+    may download, modify, distribute, and use them royalty free for anything you like, even in
+    commercial applications. Attribution is not required." Its licence link:
+    https://creativecommons.org/licenses/publicdomain/
+
+945501
+  page https://pxhere.com/en/photo/945501
+  original https://get.pxhere.com/photo/outdoor-light-cloud-sky-sunlight-cloudy-atmosphere-summer-daytime-fluffy-heaven-cumulus-blue-cloudscape-outdoors-sunny-bright-meteorological-phenomenon-atmosphere-of-earth-945501.jpg
+  size 2592 x 1944
+  sha256 d0a471289af9d1a2f50130a9f53258e2e224a313837f847b5d09d827e825e3e5
+  licence, as the page states it: CC0 Public Domain. Free for personal and commercial use. No
+    attribution required. "The image is released free of copyrights under Creative Commons CC0. You
+    may download, modify, distribute, and use them royalty free for anything you like, even in
+    commercial applications. Attribution is not required." Its licence link:
+    https://creativecommons.org/licenses/publicdomain/
+
+561882
+  page https://pxhere.com/en/photo/561882
+  original https://get.pxhere.com/photo/nature-outdoor-light-abstract-cloud-sky-white-sunlight-cloudy-air-atmosphere-summer-daytime-environment-pattern-spring-high-fluffy-heaven-scenic-color-natural-weather-cumulus-blue-cloudscape-blue-sky-sunny-clouds-background-design-daylight-bright-wallpaper-beauty-beautiful-day-backdrop-sky-clouds-white-clouds-meteorological-phenomenon-sky-background-atmosphere-of-earth-561882.jpg
+  size 2448 x 2967
+  sha256 368ac3635ef2f82f8e655af3218a9e1bb86fb7bff43659d5160c1734e6b2b21b
+  licence, as the page states it: CC0 Public Domain. Free for personal and commercial use. No
+    attribution required. "The image is released free of copyrights under Creative Commons CC0. You
+    may download, modify, distribute, and use them royalty free for anything you like, even in
+    commercial applications. Attribution is not required." Its licence link:
+    https://creativecommons.org/licenses/publicdomain/
+
+579382
+  page https://pxhere.com/en/photo/579382
+  original https://get.pxhere.com/photo/horizon-cloud-sky-sunshine-sun-sunlight-atmosphere-daytime-cumulus-blue-bright-clouds-sky-sky-clouds-blue-sky-clouds-summer-sky-meteorological-phenomenon-atmosphere-of-earth-579382.jpg
+  size 4500 x 3000
+  sha256 c0c6563fd37624f971dff1ff823cd54d2eb7c34121316a269e65988674f01b49
+  licence, as the page states it: CC0 Public Domain. Free for personal and commercial use. No
+    attribution required. "The image is released free of copyrights under Creative Commons CC0. You
+    may download, modify, distribute, and use them royalty free for anything you like, even in
+    commercial applications. Attribution is not required." Its licence link:
+    https://creativecommons.org/licenses/publicdomain/
+
+857245
+  page https://pxhere.com/en/photo/857245
+  original https://get.pxhere.com/photo/nature-horizon-cloud-sky-white-sunlight-view-atmosphere-daytime-environment-fluffy-heaven-tranquil-color-weather-cumulus-blue-cloudscape-outdoors-background-earth-bright-climate-day-scene-sky-clouds-meteorological-phenomenon-cloud-background-atmosphere-of-earth-857245.jpg
+  size 3264 x 2448
+  sha256 c4b651935af21c98c6a1942e8729eb514b7a0bbc6f824263855e33b9ce50ee44
+  licence, as the page states it: CC0 Public Domain. Free for personal and commercial use. No
+    attribution required. "The image is released free of copyrights under Creative Commons CC0. You
+    may download, modify, distribute, and use them royalty free for anything you like, even in
+    commercial applications. Attribution is not required." Its licence link:
+    https://creativecommons.org/licenses/publicdomain/
+
+1196390
+  page https://pxhere.com/en/photo/1196390
+  original https://get.pxhere.com/photo/landscape-nature-horizon-cloud-sky-white-sunlight-texture-atmosphere-summer-daytime-spring-cumulus-holiday-blue-blue-sky-clouds-horizontal-amazing-day-shiny-meteorological-phenomenon-atmosphere-of-earth-current-season-1196390.jpg
+  size 7762 x 5177
+  sha256 7a90db5206a781f2fc0bc62ea1e60aaf40fba68b68c8bda067ec1eaf24d12877
+  licence, as the page states it: CC0 Public Domain. Free for personal and commercial use. No
+    attribution required. "The image is released free of copyrights under Creative Commons CC0. You
+    may download, modify, distribute, and use them royalty free for anything you like, even in
+    commercial applications. Attribution is not required." Its licence link:
+    https://creativecommons.org/licenses/publicdomain/
+
+641540
+  page https://pxhere.com/en/photo/641540
+  original https://get.pxhere.com/photo/nature-outdoor-horizon-light-abstract-cloud-sky-white-sunlight-cloudy-air-atmosphere-summer-daytime-environment-pattern-spring-high-fluffy-scenic-color-natural-weather-cumulus-blue-sunny-clouds-background-design-bright-wallpaper-beauty-beautiful-day-meteorological-phenomenon-atmosphere-of-earth-641540.jpg
+  size 6016 x 4000
+  sha256 84340db95b654293ef2210645f49223b945c8eee4962c0b008fea63d36a3ce23
+  licence, as the page states it: CC0 Public Domain. Free for personal and commercial use. No
+    attribution required. "The image is released free of copyrights under Creative Commons CC0. You
+    may download, modify, distribute, and use them royalty free for anything you like, even in
+    commercial applications. Attribution is not required." Its licence link:
+    https://creativecommons.org/licenses/publicdomain/

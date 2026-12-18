@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Paints aces's cumulus puff sprites, target/aces/sprites/cumulus/cumulus_<n>.png: each a soft heap of
 vapor, its alpha the vapor's coverage and its color the light that reaches it from above, as the sun
-and the sky light a cloud.
+and the sky light a cloud. The puffs that ship are cut from photographs by cumulus_photos.py; this
+paints procedural puffs in their place, should the photographs go, and replaces every one of them.
 
     cumulus.py [COUNT] [SIZE] [OUT]
 
@@ -23,17 +24,18 @@ carry no one's work:
   billow's top is bright and the vapor beneath it gray, and thin vapor is lit through. The client
   colors it by the sun and the sky.
 
-COUNT is the number of variants (8 by default), SIZE their width and height (384 by default), and OUT
-the directory they are written to (target/aces/sprites/cumulus by default).
+COUNT is the number of variants (24 by default), SIZE their width and height (320 by default), as many
+and as large as the photographs' puffs, and OUT the directory they are written to
+(target/aces/sprites/cumulus by default).
 """
-import os, sys
+import os, re, sys
 import numpy as np
 from PIL import Image
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 
-COUNT = int(sys.argv[1]) if len(sys.argv) > 1 else 8
-SIZE = int(sys.argv[2]) if len(sys.argv) > 2 else 384
+COUNT = int(sys.argv[1]) if len(sys.argv) > 1 else 24
+SIZE = int(sys.argv[2]) if len(sys.argv) > 2 else 320
 OUT = sys.argv[3] if len(sys.argv) > 3 else os.path.normpath(os.path.join(HERE, '..', '..', 'target', 'aces', 'sprites', 'cumulus'))
 
 
@@ -169,6 +171,10 @@ def puff(index):
 
 
 os.makedirs(OUT, exist_ok=True)
+for name in os.listdir(OUT):
+    if re.match(r'cumulus_\d+\.png$', name):
+        os.remove(os.path.join(OUT, name))
+
 for i in range(COUNT):
     path = os.path.join(OUT, f'cumulus_{i + 1:02d}.png')
     puff(i).save(path, optimize=True)
