@@ -4,7 +4,7 @@ Aces used to find these in quetoo-data's target/default, which the engine mounts
 that they were loaded without being here. They are copied unchanged, at the same paths, so that aces
 loads nothing it does not carry. Aces's game and client game use nothing else of it: no player, weapon,
 item or pickup model, no music, no weapon sound. What the engine itself still reads from quetoo-data are
-the footsteps (players/common/step_*) and its menu music (music/gtdstudio-explore).
+the footsteps (players/common/step_*). Aces's own music is in music/aces; see music.txt.
 
 sounds/misc: chat, teamchat, teleport, water_in, water_out, ominous_bwah, hit_1 and hit_2. The chat
 pings are the game's shared chat; the teleport is what a pilot leaving the game plays; the water sounds

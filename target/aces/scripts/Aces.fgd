@@ -301,7 +301,7 @@
 	cloud_base(float) : "The altitude of the clouds' flat bases, in metres, as the altimeter reads it, as g_cloudBase; unset, 1500"
 	cloud_top(float) : "The altitude of the highest of the clouds' tops, in metres, as g_cloudTop; unset, 2400"
 	cloud_seed(integer) : "The seed of the clouds' field, from which every cloud's place and shape follows, as g_cloudSeed; unset, 0"
-	music(string) : "A comma-delimited list of music tracks; unset, all tracks are shuffled"
+	music(string) : "A comma-delimited list of music tracks; each is music/<name>.ogg, so aces's are named aces/radetzky-march and so on; unset, the tracks in music/aces, but the menu track, are shuffled"
 	author(string) : "The creator of the map, and any other credits. Metadata only: the game does not read it"
 	version(string) : "The version of the map, as major.minor.build. Metadata only: the game does not read it"
 ]
