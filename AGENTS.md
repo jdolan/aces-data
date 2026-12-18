@@ -2,7 +2,7 @@
 
 The game content for Aces, the First World War flight game built from the
 [Quetoo](https://github.com/jdolan/quetoo) engine: its maps, terrain, aircraft, liveries, scenery,
-textures, sounds and missions, and the scripts that make them. The engine and the aces game code
+textures, sounds and scenarios, and the scripts that make them. The engine and the aces game code
 live in `../quetoo`; Quetoo's own content lives in `../quetoo-data`.
 
 This file is the shared instruction set for coding agents. It records only what the files do

@@ -1,4 +1,4 @@
-// The Somme, autumn 1918: a mission on cappy.
+// The Somme, autumn 1918: a scenario on cappy.
 //
 // The Hundred Days. The Entente's offensive opened at Amiens on the 8th of August 1918, and Cappy
 // itself fell to the Australians before the month was out. The Fokker D.VII was now the German
@@ -19,7 +19,7 @@
 //   flew to the end, though they were outclassed; the Fokker Dr.I, which a few Jastas still flew;
 //   and the Gotha G.V, which bombed the front by night once the raids on England ended in May.
 //
-// The overlay's format is described in the aces game's README, under Missions.
+// The overlay's format is described in the aces game's README, under Scenarios.
 
 {
 	"classname" "worldspawn"

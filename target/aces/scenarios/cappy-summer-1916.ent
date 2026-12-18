@@ -1,4 +1,4 @@
-// The Somme, summer 1916: a mission on cappy.
+// The Somme, summer 1916: a scenario on cappy.
 //
 // The Battle of the Somme began on the 1st of July 1916, at half past seven in the morning. The
 // Fokker Eindecker had ruled the air over the front that winter, and its reign was ending: the
@@ -18,7 +18,7 @@
 //   which stands in for the two-seaters that flew over the Somme, as the armed C-types that had
 //   replaced it are not yet flown in aces.
 //
-// The overlay's format is described in the aces game's README, under Missions.
+// The overlay's format is described in the aces game's README, under Scenarios.
 
 {
 	"classname" "worldspawn"

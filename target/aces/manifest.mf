@@ -137,15 +137,13 @@ b12bfb2aed238b318db5fc1cd160da30 109 guns/lewis.json
 c6d94d6dfb9dd8e1bff956fabf04a546 120 guns/parabellum.json
 4bb93f5344a3dad8c2a705f66ef920eb 121 guns/spandau.json
 3fbcd6fd668d0cc4406ab2e1ffa9db57 111 guns/vickers.json
-e8b8fbd3ce9ec03cf40478ae76760555 732 maps.lst
+f929ce8546dcc707327fbc154d6782e1 742 maps.lst
 5c12833125028dd7e2c338c733d25c3e 4796965 maps/cappy-chart.jpg
 06cf7c863618d34cd053dfd34d1feec7 245227 maps/cappy-grass.png
 c48fe736b5f00643f45f8ba68adb6e0e 87832 maps/cappy-terrain.png
 5f8a954ed1c63a239c6827dbbfcba6fa 23546673 maps/cappy.map
 8970089553364112332009e92ee1dea0 166811 mapshots/cappy/cappy-summer-01.jpg
 076b0fec7dad776edfca39d3189cff19 132377 mapshots/cappy/cappy-summer-02.jpg
-577eea73eab119028abf772975b7fa9e 2269 missions/cappy-autumn-1918.ent
-cd61826ea8cb7050a0873fb8c61298a1 1925 missions/cappy-summer-1916.ent
 9653f58b58de64f88bcb54b62d435fd4 2740 models/aircraft/airco-dh2/acsurfaces.json
 5bae5b42eee92c9ce039a96e90af96b4 30954 models/aircraft/airco-dh2/aileron-left-2.obj
 e36b8dcf5dd02b25c648a40c9ee9b1d7 36816 models/aircraft/airco-dh2/aileron-left.obj
@@ -2015,6 +2013,8 @@ abbb1ec8bb6c128839a726b6c07369de 638 pics/chart/aircraft.svg
 4afc85595e800223d55b93810f6be8d2 533 pics/chart/cross.svg
 39d6f25d2a5f14ac8b099722793f6dd5 349 pics/chart/roundel.svg
 1b1020e72e8f2a1ea23ab057169df3e8 807 practice-cappy.lst
+745eb5d6ab557f09865c97a60ae56a2c 2271 scenarios/cappy-autumn-1918.ent
+9c72cb53e789345eded455fbbec0081b 1927 scenarios/cappy-summer-1916.ent
 c59095f10e6a160413c14aa12920b482 29221 scripts/Aces.fgd
 68aeca5ab2c342dfc81a1afed197a3f9 28987 scripts/entities.def
 25644c44a2bd09d5071cc0ea53cbf327 589399 sky/miramar.jpg
