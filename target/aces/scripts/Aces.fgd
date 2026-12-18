@@ -49,7 +49,7 @@
 	angles(string) : "The pitch yaw roll angles for the camera (e.g. 20 270 0)."
 ]
 
-@PointClass base(Target) color(255 240 160) size(-16 -16 -16, 16 16 16) = light_sun : "A sun: a directional light that shines from here toward its target, typically an info_null, so that it is aimed in the editor. Only the direction from this entity to its target matters, not the distance. A map may have more than one; the first 2 shine. Without a target, it shines straight down. Its color and intensity are noon's. Aces's world is built to a compass, north at +y, and its day is noon in summer unless the level says otherwise, so the time of day, time and season, always turns the sun along its path across the sky, wherever the map aims this one, and its target no longer aims it. The sun is drawn in the sky, and its elevation colors its light, the ambient light, the sky and the haze: warm and dim at dawn and dusk, white at noon. A level without a light_sun has no sun to place, and the time of day leaves its light and its sky as its map has them."
+@PointClass base(Target) color(255 240 160) size(-16 -16 -16, 16 16 16) = light_sun : "A sun: a directional light that shines from here toward its target, typically an info_null, so that it is aimed in the editor. Only the direction from this entity to its target matters, not the distance. A map may have more than one; the first 2 shine. Without a target, it shines straight down. Its color and intensity are noon's. Aces's world is built to a compass, north at +y, and its day is noon in summer unless the level says otherwise, so the time of day, time and season, always turns the sun along its path across the sky, wherever the map aims this one, and its target no longer aims it. The sun is drawn in the sky, and its elevation colors its light, the ambient light, the sky and the haze: warm and dim at dawn and dusk, white at noon, and dark at night, when the moon, drawn in the sky in its phase, lights the level through this light, dim and cool. A level without a light_sun has no sun to place, and the time of day leaves its light and its sky as its map has them."
 [
 	color(string) : "Light color as 3 decimal values from 0.0 - 1.0" : "1 1 1"
 	intensity(float) : "Light intensity as a positive scalar value" : "1"
@@ -275,7 +275,7 @@
 [
 	message(string) : "The map title"
 	games(string) : "Space-delimited games this map is made for, as the game module's game.lst names them: aces" : "aces"
-	sky(string) : "The sky environment map (default template)" : "template"
+	sky(string) : "The sky environment map, sky/<sky> (default template); or, where there is none, the family of skies of that name, sky/<sky>_day, sky/<sky>_golden and sky/<sky>_night, which the time of day blends by the sun's elevation, turning the day's and the golden hour's to the sun" : "template"
 	ambient(string) : "The ambient light level, as one scalar or as three to tint it (e.g. 0.14 0.11 0.12)"
 	fog_color(string) : "The fog's color, as three components from 0 to 1 (e.g. 0.72 0.76 0.82); unset, white"
 	fog_near(float) : "The distance at which the fog begins; unset, 0"
@@ -299,10 +299,11 @@
 	wind_angle(float) : "The angle the wind blows toward, in degrees of yaw as an entity's angle (0 is east, 90 is north), as g_windAngle; unset, 0"
 	wind_gust(float) : "The peak of the gusts about the wind's speed, in metres per second, as g_windGust; unset, none"
 	wind_turbulence(float) : "The peak of the turbulence near the ground, in metres per second, as g_windTurbulence; unset, none"
-	time(string) : "The time of day, the local solar time as HH:MM in 24 hours, at which the sun is due south at 12:00; a time before dawn is dawn, and one after dusk is dusk, as g_time; unset, 12:00"
+	time(string) : "The time of day, the local solar time as HH:MM in 24 hours, at which the sun is due south at 12:00, and the night falls after dusk, as g_time; unset, 12:00"
 	season(string) : "The season, which sets the sun's path, and the ground, the trees, the roofs and the grass: spring, summer, autumn or winter, the middle of their months, as g_season; unset, summer"
-	time_rate(float) : "The rate at which the day passes, as a multiple of the real day's, and 0 to hold it; past dusk, the next day dawns, as g_timeRate; unset, 1"
+	time_rate(float) : "The rate at which the day passes, as a multiple of the real day's, through the night and into the next day, and 0 to hold it, as g_timeRate; unset, 1"
 	latitude(float) : "The latitude, in degrees north, at which the sun is placed; unset, 50, the Somme's"
+	moon(string) : "The moon's phase: new, first (its first quarter), full or last (its last quarter), or its age in days since the new moon, as g_moon; unset, the phase of the season's day, by the lunar calendar of 1918. It is drawn in the sky in its phase, and lights the night through the light_sun, by its phase and its height"
 	rain(float) : "How hard it rains over the whole level, from 0, not at all, to 1, a downpour, which hides the distance beyond 1.2 km, as g_rain; unset, 0"
 	snow(float) : "How hard it snows over the whole level, from 0, not at all, to 1, a blizzard, which hides the distance beyond 400 m, as g_snow; unset, 0"
 	ash(float) : "How thickly ash falls over the whole level, from 0, not at all, to 1, as from a burning city, which hides the distance beyond 600 m, as g_ash; unset, 0"
