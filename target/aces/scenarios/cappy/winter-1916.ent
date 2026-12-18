@@ -29,6 +29,7 @@
 	"message" "The Somme, winter 1916"
 	"season" "winter"
 	"time" "10:30"
+	"sky" "overcast"
 	"wind_speed" "4"
 	"wind_angle" "10"
 	"wind_gust" "2"

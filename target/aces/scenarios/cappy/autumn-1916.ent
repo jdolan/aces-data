@@ -36,6 +36,7 @@
 	"message" "The Somme, autumn 1916"
 	"season" "autumn"
 	"time" "09:30"
+	"sky" "overcast"
 	"wind_speed" "5"
 	"wind_angle" "5"
 	"wind_gust" "2.5"

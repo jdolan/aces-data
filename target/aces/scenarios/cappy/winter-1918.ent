@@ -30,6 +30,7 @@
 	"message" "The Somme, winter 1918"
 	"season" "winter"
 	"time" "11:00"
+	"sky" "overcast"
 	"wind_speed" "4"
 	"wind_angle" "355"
 	"wind_gust" "2"

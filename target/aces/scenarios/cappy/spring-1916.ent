@@ -31,6 +31,7 @@
 	"message" "The Somme, spring 1916"
 	"season" "spring"
 	"time" "08:00"
+	"sky" "overcast"
 	"wind_speed" "4"
 	"wind_angle" "10"
 	"wind_gust" "2"

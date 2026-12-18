@@ -26,6 +26,7 @@
 	"message" "The Somme, autumn 1918"
 	"season" "autumn"
 	"time" "16:30"
+	"sky" "clear"
 	"wind_speed" "6"
 	"wind_angle" "20"
 	"wind_gust" "3"

@@ -38,6 +38,7 @@
 	"message" "The Somme, autumn 1915"
 	"season" "autumn"
 	"time" "11:00"
+	"sky" "overcast"
 	"wind_speed" "5"
 	"wind_angle" "15"
 	"wind_gust" "2"

@@ -32,6 +32,7 @@
 	"message" "The Somme, summer 1917"
 	"season" "summer"
 	"time" "18:30"
+	"sky" "clear"
 	"wind_speed" "4"
 	"wind_angle" "5"
 	"wind_gust" "2"
