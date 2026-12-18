@@ -1,60 +1,175 @@
 #!/usr/bin/env python3
-"""Draws aces' cumulus puff sprite, target/aces/sprites/cumulus.png: a soft heap of billows, its alpha
-its vapor's coverage, and its color lit from above, brightest at its top and grayest at its base, as the
-sun and the sky light a cloud. The client game draws each puff of a cloud with it, upright, so that its
-top is the cloud's top. Its generator is seeded, so that it draws the same sprite again.
+"""Paints aces's cumulus puff sprites, target/aces/sprites/cumulus/cumulus_<n>.png: each a soft heap of
+vapor, its alpha the vapor's coverage and its color the light that reaches it from above, as the sun
+and the sky light a cloud.
 
-    cumulus.py <output.png> [size]
+    cumulus.py [COUNT] [SIZE] [OUT]
+
+The client game draws each puff of a cloud as a camera-facing sprite, upright, so that the image's top
+is the cloud's top, and gives each puff one of these by the hash of its index, so that the many puffs
+of a cloud, overlapping, are never the same twice side by side. A puff's sprite is 2.6 times its
+sphere's radius across: the vapor fills the middle and frays out toward the edge, and the image's
+edge is clear.
+
+Each is drawn from nothing but seeded noise, so the same script draws the same images again, and they
+carry no one's work:
+- a heap of billows, a few round masses summed as metaballs about the middle, more of them in its
+  upper half, as cumulus heaps up, and flatter beneath;
+- its edge warped and eroded by fractal noise, so that it frays into wisps rather than ending in an
+  outline, and its body heaped of smaller round bumps, the cauliflower of a cumulus, and thinned by
+  finer noise, so that it is thick here and thin there;
+- its coverage the vapor's optical depth, 1 - exp(-depth), soft where it is thin;
+- its light the sun's from above: each texel is shaded by the vapor above it in its column, so that a
+  billow's top is bright and the vapor beneath it gray, and thin vapor is lit through. The client
+  colors it by the sun and the sky.
+
+COUNT is the number of variants (8 by default), SIZE their width and height (384 by default), and OUT
+the directory they are written to (target/aces/sprites/cumulus by default).
 """
-import sys
+import os, sys
 import numpy as np
 from PIL import Image
 
-out = sys.argv[1]
-size = int(sys.argv[2]) if len(sys.argv) > 2 else 256
-rng = np.random.default_rng(1916)
+HERE = os.path.dirname(os.path.abspath(__file__))
 
-y, x = np.mgrid[0:size, 0:size].astype(np.float64)
-u, v = (x + .5) / size - .5, (y + .5) / size - .5
+COUNT = int(sys.argv[1]) if len(sys.argv) > 1 else 8
+SIZE = int(sys.argv[2]) if len(sys.argv) > 2 else 384
+OUT = sys.argv[3] if len(sys.argv) > 3 else os.path.normpath(os.path.join(HERE, '..', '..', 'target', 'aces', 'sprites', 'cumulus'))
 
-def noise(octaves, base, persistence=.5):
-    """Value noise, by bicubic upsampling of random grids, summed over octaves."""
-    total = np.zeros((size, size))
-    amplitude, weight = 1., 0.
+
+def gradient_noise(rng, x, y, cells):
+    """Perlin's gradient noise over the unit square at `cells` cells across, from about -1 to 1."""
+    angles = rng.uniform(0, 2 * np.pi, (cells + 2, cells + 2))
+    gx, gy = np.cos(angles), np.sin(angles)
+    fx, fy = x * cells, y * cells
+    ix, iy = np.floor(fx).astype(int), np.floor(fy).astype(int)
+    tx, ty = fx - ix, fy - iy
+    ix, iy = np.clip(ix, 0, cells), np.clip(iy, 0, cells)
+
+    def corner(dx, dy):
+        return gx[iy + dy, ix + dx] * (tx - dx) + gy[iy + dy, ix + dx] * (ty - dy)
+
+    sx, sy = tx * tx * tx * (tx * (tx * 6 - 15) + 10), ty * ty * ty * (ty * (ty * 6 - 15) + 10)
+    top = corner(0, 0) + sx * (corner(1, 0) - corner(0, 0))
+    bottom = corner(0, 1) + sx * (corner(1, 1) - corner(0, 1))
+    return (top + sy * (bottom - top)) * 1.4
+
+
+def fbm(rng, x, y, base, octaves, gain=.5):
+    """Fractal sums of gradient noise, octave on octave, from about -1 to 1."""
+    total, amplitude, weight = 0., 1., 0.
     for o in range(octaves):
-        cells = base * 2 ** o
-        grid = rng.random((cells + 1, cells + 1))
-        img = Image.fromarray((grid * 255).astype(np.uint8)).resize((size, size), Image.Resampling.BICUBIC)
-        total += amplitude * np.asarray(img, dtype=np.float64) / 255.
+        total = total + amplitude * gradient_noise(rng, x, y, base * 2 ** o)
         weight += amplitude
-        amplitude *= persistence
+        amplitude *= gain
     return total / weight
 
-# billows heaped about the middle, a big one and smaller ones about its upper half
-density = np.zeros((size, size))
-billows = [(0., .04, .3)]
-for _ in range(12):
-    a = rng.uniform(-np.pi * 1.1, np.pi * .1)
-    d = rng.uniform(.12, .2)
-    billows.append((d * np.cos(a), d * np.sin(a) * .9, rng.uniform(.1, .17)))
-for cx, cy, r in billows:
-    q = np.sqrt((u - cx) ** 2 + (v - cy) ** 2) / r
-    density = np.maximum(density, np.clip(1. - q * q, 0., 1.) ** .7)
 
-# the billows' edges softened and broken a little by noise, and the base flattened
-detail = noise(4, 5, .5)
-density = density * (.8 + .4 * detail) - .1
-density *= np.clip((.3 - v) / .12, 0., 1.)
-core = np.clip(density / .45, 0., 1.)
-edge = np.clip((.5 - np.sqrt(u * u + v * v)) / .05, 0., 1.)
-alpha = core * core * (3. - 2. * core) * edge
+def billows(rng, x, y, points, octaves=2):
+    """Round bumps about random points, summed as metaballs, octave on octave, smaller and more of
+    them each: the cauliflower of a cumulus, with no seams between its cells, as Worley's would have."""
+    total, amplitude, weight = 0., 1., 0.
+    for o in range(octaves):
+        n = points * 4 ** o
+        px, py, pr = rng.random(n), rng.random(n), rng.uniform(.6, 1.2, n) / np.sqrt(n) * .55
+        bumps = np.zeros(x.shape)
+        for i in range(n):
+            bumps += np.exp(-((x - px[i]) ** 2 + (y - py[i]) ** 2) / (2 * pr[i] * pr[i]))
+        total = total + amplitude * (1. - np.exp(-1.3 * bumps))
+        weight += amplitude
+        amplitude *= .5
+    return total / weight
 
-# lit from above: the top bright, the base gray; and the thin vapor grayer than the body
-light = .74 + .26 * np.clip(.5 - v * 1.6, 0., 1.)
-shade = light * (.88 + .12 * np.clip(density * 2., 0., 1.)) * (.92 + .08 * noise(4, 10))
 
-rgba = np.zeros((size, size, 4))
-rgba[..., 0:3] = shade[..., None]
-rgba[..., 3] = alpha
-Image.fromarray((np.clip(rgba, 0., 1.) * 255. + .5).astype(np.uint8), 'RGBA').save(out)
-print(f'Wrote {out}')
+def smoothstep(a, b, t):
+    t = np.clip((t - a) / (b - a), 0., 1.)
+    return t * t * (3. - 2. * t)
+
+
+def puff(index):
+    rng = np.random.default_rng(1916 + 7 * index)
+
+    y, x = np.mgrid[0:SIZE, 0:SIZE].astype(np.float64)
+    x, y = (x + .5) / SIZE, (y + .5) / SIZE
+    u, v = x - .5, y - .5  # v grows downward, as the image's rows do
+
+    # the coordinates warped by noise, broadly and then finely, so that every outline that follows
+    # from them is irregular, and frays
+    warp = .07 + .04 * rng.random()
+    wu = u + warp * fbm(rng, x, y, 2, 3) + .02 * fbm(rng, x, y, 8, 2)
+    wv = v + warp * fbm(rng, x, y, 2, 3) + .02 * fbm(rng, x, y, 8, 2)
+
+    # the heap: a broad mass about the middle, and billows about it, heaped up, strung out to one side,
+    # towering, or few and loose for a ragged fragment, as the variant falls
+    kind = index % 4
+    masses = [(rng.uniform(-.04, .04), rng.uniform(.0, .05), rng.uniform(.14, .18), .35 if kind == 3 else 1.)]
+    count = {0: 8, 1: 10, 2: 7, 3: 6}[kind]
+    for _ in range(count):
+        if kind == 2:  # long and low
+            a, d = rng.uniform(-np.pi, 0.), rng.uniform(.12, .26)
+            cu, cv = d * np.cos(a) * 1.3, d * np.sin(a) * .5 + .03
+        elif kind == 1:  # tall, a tower of billows
+            a, d = rng.uniform(-np.pi * .85, -np.pi * .15), rng.uniform(.08, .24)
+            cu, cv = d * np.cos(a) * .75, d * np.sin(a) * 1.05
+        elif kind == 3:  # a ragged fragment, its lobes apart
+            a, d = rng.uniform(-np.pi * 1.1, np.pi * .1), rng.uniform(.15, .28)
+            cu, cv = d * np.cos(a) * 1.1, d * np.sin(a) * .7
+        else:  # a heap
+            a, d = rng.uniform(-np.pi * 1.1, np.pi * .1), rng.uniform(.1, .25)
+            cu, cv = d * np.cos(a), d * np.sin(a) * .85
+        masses.append((cu, cv, rng.uniform(.07, .13), rng.uniform(.5, .95)))
+
+    shape = np.zeros((SIZE, SIZE))
+    for cu, cv, r, w in masses:
+        shape += w * np.exp(-((wu - cu) ** 2 + (wv - cv) ** 2) / (2 * r * r))
+    shape = 1. - np.exp(-1.6 * shape)
+
+    # softer beneath, the base of a cumulus being level, though a puff is not its cloud's base
+    shape *= smoothstep(.3, .1, wv) ** .7
+
+    # the body: cauliflower bumps, finer noise, and broad thinning, so that it is thick here and thin
+    # there
+    cells = billows(rng, x + .03 * fbm(rng, x, y, 6, 2), y + .03 * fbm(rng, x, y, 6, 2), 18 + 4 * kind)
+    detail = fbm(rng, x, y, 5, 5, .55)
+    thin = .5 + .5 * fbm(rng, x, y, 3, 3)
+
+    # the edge eroded by noise drawn out across, as the wind shears a cloud, which wears the edge far
+    # more than the heart; the ragged ones the more
+    wisps = .5 + .5 * fbm(rng, x * .55, y * 1.6, 7, 4, .6)
+    erosion = (.6 if kind == 3 else .42) * wisps + .25 * (1. - cells)
+    density = np.clip((shape - erosion * (1. - shape)) / (1. - .3 * erosion), 0., None)
+    density *= (.7 + .3 * cells + .25 * detail) * (.6 + .55 * thin)
+
+    # and wisps trailing from it, streaks of thin vapor across and below the heap
+    streaks = smoothstep(.48, .8, .5 + .5 * fbm(rng, x * .35 + .15 * v, y * 1.3, 3, 3, .55))
+    halo = smoothstep(.02, .3, shape) * (1. - smoothstep(.3, .8, shape))
+    density += (.18 + .14 * (kind >= 2)) * streaks * halo
+
+    # the vapor frays toward the image's edge, which is clear
+    radius = np.sqrt(u * u + v * v)
+    density *= smoothstep(.49, .36, radius)
+    density = np.clip(density, 0., None)
+
+    depth = rng.uniform(2., 2.8) * density
+    alpha = 1. - np.exp(-depth)
+
+    # lit from above: the vapor above each texel in its column shades it, softly, and each billow's top
+    # catches the light, its underside a little less; the sky lights what the sun does not reach
+    above = np.cumsum(depth, axis=0) - depth * .5
+    sun = np.exp(-above / SIZE * 1.6)
+    rise = np.zeros_like(cells)
+    rise[1:-1] = (cells[2:] - cells[:-2]) * SIZE / 40.
+    light = .74 + .22 * sun + .1 * np.clip(rise, -1., 1.) + .04 * detail
+    light = np.clip(light, 0., 1.)
+
+    rgba = np.zeros((SIZE, SIZE, 4))
+    rgba[..., 0:3] = light[..., None]
+    rgba[..., 3] = alpha
+    return Image.fromarray((np.clip(rgba, 0., 1.) * 255. + .5).astype(np.uint8), 'RGBA')
+
+
+os.makedirs(OUT, exist_ok=True)
+for i in range(COUNT):
+    path = os.path.join(OUT, f'cumulus_{i + 1:02d}.png')
+    puff(i).save(path, optimize=True)
+    print(f'Wrote {path}')
