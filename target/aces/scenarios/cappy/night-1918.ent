@@ -1,0 +1,85 @@
+// The Somme by night, autumn 1918: a scenario on cappy.
+//
+// The night raids. From the spring of 1917 the Gothas of Kagohl 3 bombed England, by day and then,
+// as its defences grew, by night, until the Whitsun raid of the 19th of May 1918, their last and
+// their largest; and through the last summer and autumn of the war their Bombengeschwader bombed the
+// Entente's railheads, dumps and aerodromes behind the Somme by night, on the nights the moon was
+// up. The Home Defence squadrons that had met them over England flew Sopwith Camels at night, their
+// guns' flashes dimmed and their pilots trained to fly by the moon and the stars; and in June 1918
+// one of them, No. 151 Squadron, crossed to France to hunt the night bombers over the front, from
+// Famechon, north of Amiens. It claimed some twenty-six of them before the Armistice. The Entente
+// bombed by night as well: the Handley Page O/400s of the Independent Force and of the squadrons
+// at the front, the largest aircraft the British flew, went over the lines in the dark, as the
+// Gothas came back over them.
+//
+// An October night, nearly four hours after the sun has set, under a full moon that rose as it set
+// and stands a third of the way up the southeastern sky, with a few clouds that it lights from
+// above. The night is clear, and the wind light, from the west. The kite balloons are hauled down at
+// night, and none are flown. The moon lights the land dimly, and a bot sees an aircraft by it some
+// 1,200 m off, where it would see one 3 km off by day; the flashes of its guns give it away from
+// twice as far, and a burning aircraft, or one that a signal flare lights, as far as by day.
+//
+// Each team's field keeps its bomber alone, which takes off with its load, and its air start its
+// fighter, already up on patrol as the raid comes: so that the bots fly both.
+//
+// - The Entente: the Handley Page O/400, the night bomber, from the field; and the Sopwith Camel,
+//   No. 151 Squadron's night fighter, aloft.
+// - The Central Powers: the Gotha G.V, the night bomber, from the field; and the Fokker D.VII, the
+//   Jastas' fighter of 1918, aloft. The Germans had no squadron of night fighters to match No. 151's,
+//   and the D.VII stands in for the few that flew at night.
+//
+// Mission objectives that would suit it (see GitHub issue #1229; none is built yet): bombing the
+// other side's aerodrome by night, and intercepting the raid; recon by moonlight least.
+//
+// The overlay's format is described in the aces game's README, under Scenarios.
+
+{
+	"classname" "worldspawn"
+	"message" "The Somme by night, autumn 1918"
+	"season" "autumn"
+	"time" "21:00"
+	"moon" "full"
+	"sky" "clear"
+	"wind_speed" "3"
+	"wind_angle" "5"
+	"wind_gust" "1"
+	"wind_turbulence" "0.5"
+	"clouds" "0.2"
+	"cloud_base" "1600"
+	"cloud_top" "2200"
+	"cloud_seed" "1918"
+}
+
+{
+	"classname" "misc_balloon_team1"
+	"remove" "1"
+}
+
+{
+	"classname" "misc_balloon_team2"
+	"remove" "1"
+}
+
+{
+	"classname" "func_aerodrome_team1"
+	"targetname" "bertangles"
+	"aircraft" "handley-page-o400"
+}
+
+{
+	"classname" "func_aerodrome_team1"
+	"targetname" "air_chuignes"
+	"aircraft" "sopwith-camel"
+}
+
+{
+	"classname" "func_aerodrome_team2"
+	"targetname" "cappy"
+	"aircraft" "gotha-g5"
+}
+
+{
+	"classname" "func_aerodrome_team2"
+	"targetname" "air_dompierre"
+	"aircraft" "fokker-d7"
+}
