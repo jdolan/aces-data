@@ -120,7 +120,7 @@ c9c270c34cc95a8ac2392e7cfe1b83a1 104 docs/models-tree2.license.txt
 238a12af8051cf5b678010e603689b1a 3093 docs/models-trees.txt
 33987131183003549a86c020e5ad455f 364 docs/models-windsock.license.txt
 62b8ec0fdeb83783e0a0d195366fd410 3513 docs/models-windsock.txt
-961de390bef30b1a82ccf912ae8a4983 2680 docs/quetoo-data.txt
+490d26058109daf06c9f06aa8e5b3d0d 3232 docs/quetoo-data.txt
 b1291cd62ca9d85fc4a4a851dd6dc2c6 81 docs/sounds-gibs.license.txt
 fe379b669aab15b4c7104378f5a2581e 122 docs/sounds-gibs.txt
 f33a9af1093cce08d912548642a1d53d 19440 docs/sounds-machinegun-fire.txt
@@ -2115,8 +2115,13 @@ e5012cf7c21ead58af02d5047d4da0a8 257922 sounds/aircraft/sopwith-camel/running.wa
 479f08809794dc0e3eb0dc2bbf48d37b 247608 sounds/aircraft/sopwith-camel/slowrunning.wav
 4df502681fddb668a7f24c199961e591 172160 sounds/aircraft/spad-s7/running.wav
 d13762e37df4ce067c5fae43805f0c4a 145440 sounds/aircraft/spad-s7/slowrunning.wav
+e496877c747861e9c78e3216a63e5c8c 475784 sounds/ambient/ash.wav
+69f9ce969eeee2173bfad295a4359c7f 1702094 sounds/ambient/rain.wav
+ea373df634232e5ad1616b9d1db6312c 923786 sounds/ambient/snow.wav
 01f6f721a56660c6e2d9d5d994260d6f 17108 sounds/ambient/sparks.wav
 e7db1ae1f719403b62a08191ce1eb6a0 283630 sounds/ambient/underwater.wav
+38bb016d3b85c77377be752c5797bce9 322470 sounds/ambient/wind_3.wav
+87a728a08e42b15c98a78f5525e38e49 360692 sounds/ambient/wind_7.wav
 aaaa4a2cc7186a02c3c73d44520318ae 41616 sounds/gibs/common/gib.wav
 9a7fefa425d5c7d6c38fa3991b17e0bf 43276 sounds/misc/chat.wav
 e1e37ee1faf9c52efc0452eace11da4a 12818 sounds/misc/hit_1.wav
@@ -2133,6 +2138,7 @@ cafc8d228c0b6e28f1652f71221e2d3e 29846 sounds/weapons/machinegun/fire_2.wav
 547f19379ba9227bcb63a5138a14751c 131556 sounds/weapons/machinegun/hit_1.wav
 c6e5d2f74b2c66263b1311705c034d7f 129764 sounds/weapons/machinegun/hit_2.wav
 ecc397c69272a9f8d1207e94c6bdb84a 129988 sounds/weapons/machinegun/hit_3.wav
+4577a3572ff542d2542ede03f1a60baa 12679 sprites/ash.png
 d7b1628afcf46908daaa9a2da669896c 12036 sprites/blood_01/blood_01_01.png
 240507c48c7f3fdda12398f5c2ee3f38 13881 sprites/blood_01/blood_01_02.png
 c480998e3d9e848ac3bc894180252375 14580 sprites/blood_01/blood_01_03.png
@@ -2237,9 +2243,13 @@ d70f2b6fa676947643c2399885f77b7c 26950 sprites/poof_01/poof_01_30.png
 de1108d02acd6729127ee211f9d8b041 139624 sprites/puff_cloud.png
 c20b0e3c76abf0a3264fc55d12cb9eae 9869 sprites/rope.png
 6017921591a5879d855dde9792314a09 26866 sprites/smoke.png
+d690aa4da0288fefa8c24318bc07d5d8 10665 sprites/snow.png
 8c9d2ceabdbade281e3f2a6619e47432 1986 sprites/spark.png
 89e725620181314830e80feae1cbd262 2945 sprites/splash_02/splash_02_03.jpg
 7d4862dd9ffb60819e10a07e6305c6a0 14248 sprites/tracer.png
+e4ea33b14f67cc339346e464d333832e 36624 sprites/water/splash_01_circle.png
+934ba702f7571d15053bb1e5e7ca5a57 130847 sprites/water/splash_01_ring.png
+63b93e2286665f0408d7f78fa29d653c 98358 sprites/water/splash_01_ring2.png
 2de9a8dada62745e1aacda8945cb2663 367874 textures/aces/aerial_grass_detail.jpg
 92b5d3dc5f3d6668dea8c38aaf295d68 5145739 textures/aces/cappy-ground.jpg
 4e520e02a57cce16eee9601c04b47b05 184 textures/aces/cappy-ground.mat
