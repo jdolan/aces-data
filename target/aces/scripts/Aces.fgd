@@ -37,6 +37,7 @@
 	name(string) : "The landmark's name, e.g. Dompierre."
 ]
 
+@PointClass base(Targetname) color(0 128 0) size(-4 -4 -4, 4 4 4) = info_notnull : "A positional target for other entities. Unlike info_null, these are available in the game and can be targeted by other entities (e.g. info_player_intermission)." []
 @PointClass base(Targetname) color(0 180 0) size(-4 -4 -4, 4 4 4) = info_null : "A positional target for other entities, etc. These are inhibited in the game and are only useful to the editor and BSP compiler." []
 @BaseClass size(-16 -16 -24, 16 16 32) = Spawn [
 	angle(integer) : "The angle at which the player will face when spawned"
@@ -48,7 +49,7 @@
 	angles(string) : "The pitch yaw roll angles for the camera (e.g. 20 270 0)."
 ]
 
-@PointClass base(Target) color(255 240 160) size(-16 -16 -16, 16 16 16) = light_sun : "A sun: a directional light that shines from here toward its target, typically an info_null, so that it is aimed in the editor. A map may have more than one; the first 2 shine."
+@PointClass base(Target) color(255 240 160) size(-16 -16 -16, 16 16 16) = light_sun : "A sun: a directional light that shines from here toward its target, typically an info_null, so that it is aimed in the editor. Only the direction from this entity to its target matters, not the distance. A map may have more than one; the first 2 shine. Without a target, it shines straight down. Its color and intensity are noon's. Aces's world is built to a compass, north at +y, and its day is noon in summer unless the level says otherwise, so the time of day, time and season, always turns the sun along its path across the sky, wherever the map aims this one, and its target no longer aims it. The sun is drawn in the sky, and its elevation colors its light, the ambient light, the sky and the haze: warm and dim at dawn and dusk, white at noon. A level without a light_sun has no sun to place, and the time of day leaves its light and its sky as its map has them."
 [
 	color(string) : "Light color as 3 decimal values from 0.0 - 1.0" : "1 1 1"
 	intensity(float) : "Light intensity as a positive scalar value" : "1"
@@ -191,6 +192,7 @@
 	]
 	max_slope(float) : "The steepest ground, in degrees, a model stands on" : "90"
 	keep_out(string) : "Circles, as X Y RADIUS one after another, up to 16, in which none stands"
+	cell(float) : "The edge, in units, of the grid cells the models are instanced and drawn together in, in place of the map's BSP blocks; 0, the blocks" : "0"
 	seed(integer) : "The seed of the tries" : 0
 ]
 
@@ -245,14 +247,6 @@
 	velocity(string) : "The steam velocity (if not specified via target)" : "0 0 32"
 ]
 
-@SolidClass color(150 180 200) = misc_weather : "Weather volumes emit rain, snow, or ash particles within their brushes. These are typically contents atmospheric."
-[
-	weather(string) : "Weather type: rain, snow, or ash" : "rain"
-	sound(string) : "Ambient sound sample (default per weather type, 'none' to disable)"
-	density(string) : "Density multiplier for particle count" : "1.0"
-	hz(string) : "Spawn rate in Hz" : "5"
-]
-
 @PointClass color(204 178 128) size(-4 -4 0, 4 4 7) = misc_windsock : "Aces: a windsock on a wooden pole 6 m tall, which shows the wind at an aerodrome: a sock of canvas on an iron hoop, which turns downwind and fills with the wind at its own place and height, gusts and all. In calm air it hangs limp; it fills a segment at a time as the wind rises, and stands straight out at 15 knots, 7.7 m/s. The client game draws it, from the map's entities, and the game has no use for it. Like a misc_model, it does not collide. Stand it at the field's edge, clear of the hangars and the take-off run, where it is seen from the field."
 [
 	angle(float) : "The way the sock points in calm air, as a calm leaves it" : "0"
@@ -283,9 +277,9 @@
 	trace_epsilon(float) : "The distance, in units, that traces stop short of brushes; it must be greater than 0. Unset, TRACE_EPSILON, about 3 mm where a unit is an inch. A world built a unit to a metre, as aces's are, wants 0.01, so that a resting aircraft does not sink into the ground and pop back up as it moves"
 	voxels(integer) : "Set to 0 to skip the voxel grid when lighting: a map lit by the sun alone, such as a large outdoor map, has no use for it, and a dense grid across such a map would not fit the voxels lump. The renderer substitutes one voxel. Unset, voxels are built"
 	block_size(float) : "The size, in units, above which the BSP tree is split in half on its longest axis; unset, BSP_BLOCK_SIZE"
+	chart_bounds(string) : "The rectangle of the world that the level's chart covers, min x, min y, max x, max y, in metres. The map's build writes it, with the chart: do not set it by hand. Unset, the level has no chart"
 	min_clients(integer) : "The number of clients, humans and AI, the game fills to; unset, 0"
 	ai(string) : "The AI players, by name and separated by spaces, that join the level first. They always join, even beyond min_clients; any others that min_clients asks for are picked at random"
-	frag_limit(integer) : "The frag limit; unset, 30"
 	time_limit(float) : "The time limit in minutes; unset, 20"
 	allow_icons(integer) : "Whether pilots may have markers of the places on their screens, as g_allowIcons; unset, 1"
 	allow_auto_mixture(integer) : "Whether pilots may hold a mixture lever at its ideal, as g_allowAutoMixture; unset, 1"
@@ -302,6 +296,7 @@
 	latitude(float) : "The latitude, in degrees north, at which the sun is placed; unset, 50, the Somme's"
 	rain(float) : "How hard it rains over the whole level, from 0, not at all, to 1, a downpour, which hides the distance beyond 1.2 km, as g_rain; unset, 0"
 	snow(float) : "How hard it snows over the whole level, from 0, not at all, to 1, a blizzard, which hides the distance beyond 400 m, as g_snow; unset, 0"
+	ash(float) : "How thickly ash falls over the whole level, from 0, not at all, to 1, as from a burning city, which hides the distance beyond 600 m, as g_ash; unset, 0"
 	clouds(float) : "The share of the level that banks of cumulus cover, from 0, none, to 1, all of it, which pilots may hide in, as g_clouds; unset, 0"
 	cloud_base(float) : "The altitude of the clouds' flat bases, in metres, as the altimeter reads it, as g_cloudBase; unset, 1500"
 	cloud_top(float) : "The altitude of the highest of the clouds' tops, in metres, as g_cloudTop; unset, 2400"
