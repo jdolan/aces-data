@@ -2148,7 +2148,14 @@ b8d192a8bacb6deae4812d4f7a48f7a0 6490 sprites/blood_01/blood_01_08.png
 135852c820e960a8f96fbe1f580926c8 4326 sprites/blood_01/blood_01_09.png
 51cf80344c0156f292a43333e3b60791 2642 sprites/blood_01/blood_01_10.png
 c8c65f3c1b29f48798eb50123baf5376 1438 sprites/bubble.png
-e5cf5df3f1b3ba05f4fa472aaa9eee32 22507 sprites/cumulus.png
+c8d7903aad2b850df542a81c1d1b6de5 44678 sprites/cumulus/cumulus_01.png
+8b7dc6c609d77c56b0b38f7da483c81a 43955 sprites/cumulus/cumulus_02.png
+779fe5d7a1a2f9ad8bfc824702f92373 43072 sprites/cumulus/cumulus_03.png
+35caad6e4f7db9297a5fbbf0a08eea0f 42261 sprites/cumulus/cumulus_04.png
+17a3505f68915722812e837b7b1d6622 43505 sprites/cumulus/cumulus_05.png
+3b706819ee3bdfac717bb19c09bcbfd4 46567 sprites/cumulus/cumulus_06.png
+8dfec3f77555f61453e3d2738ee699ec 45793 sprites/cumulus/cumulus_07.png
+7cbb1dfba67fdaac7df844ff76bf39a4 43292 sprites/cumulus/cumulus_08.png
 a52ffd00cd42af2a6fa77131f62561d0 69188 sprites/explosion_01/explosion_01_01.png
 8b2b2ddf17822eaee0ff55014e02d2f4 85983 sprites/explosion_01/explosion_01_02.png
 3516baee5b8308c8769b5b5e6f056204 97783 sprites/explosion_01/explosion_01_03.png
