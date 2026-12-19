@@ -479,10 +479,37 @@ other key is left alone. `acsurfaces.py mats` writes only these, without remakin
   streaked panels' streaks became bumps. Its rudder has no ribs. Its struts shine at 0.6, painted wood and
   steel, against the linen's 0.18.
 - The Dr.I's `dr1` is hardness 2, specularity 1.5: the specular map scales the brightness of the
-  highlight per texel; specularity is its tightness, one for the whole material.
+  highlight per texel; specularity is its tightness. Since the engine reads a specular map's alpha
+  as its gloss (2026-12-19), specularity is the tightest the material's texels shine, at alpha 1,
+  and a PNG specular map's alpha scales it per texel: the exponent is (1 + specularity * alpha)^4.
+  A JPEG's alpha is 1, so the maps above shine as they did.
 
 A livery's `.mat` would be the `dr1.mat` with its own `diffusemap` and `specularmap`, and
 `normalmap aircraft/fokker-dr1/dr1_norm`.
+
+### Detail layers: a layered aircraft
+
+The Sopwith Triplane, D.H.2, S.E.5a and SPAD XIII are layered (2026-12-19): their clean skins, the
+albedo a livery paints over, are kept in `src/aces/aircraft/<aircraft>/` with their clean relief
+(acsurfaces.py's and acleather.py's normal maps) and a class mask, `<skin>_class.png`, that says what
+each texel is made of: linen, wood, lacquer, paint, steel, blued steel, aluminium, brass, leather,
+rubber, exhaust or an engine's iron. `scripts/aces/acdetail.py build` lays grime, wear, scuffs,
+repairs, mud, castor oil, exhaust soot, pitting, wood grain and heat over every livery of each skin
+and writes what ships: the albedo, one normal map for all its liveries, and a specular map per
+livery, a PNG whose alpha is the gloss, so that each class shines with a highlight of its own. Its
+recipe, `scripts/aces/detail/<aircraft>.py`, classes the texels (by the surfaces recipe's parts and
+classes, by place, by colour and by rectangle), and places the engine, exhausts, cockpit, wheels and
+walkways; `acdetail.py classes RECIPE DIR` writes the masks from it, and previews of them in DIR.
+
+- **Paint a livery of a layered aircraft as before**, in its liveries recipe: `aclivery.py` refuses
+  it, and `acdetail.py build` paints it over the clean skin with aclivery.py's own Painter, then
+  wears it as the default is worn. Its `.mat` and `.skin` are written with its maps.
+- **Change a clean skin in `src/`**, not the shipped one, which every build overwrites. A rerun
+  writes the same bytes.
+- **Order:** the conversion and splits, `acleather.py`, `acsurfaces.py build` (which writes a layered
+  skin's relief and remade diffuse into `src/` and no specular map), `acdetail.py classes`, then
+  `acdetail.py build`. The amounts are the recipe's: `GRIME`, `WEAR`, `OIL`, `DIRT`, `FADE`,
+  `PATCHES`, and each skin's own.
 
 ## 4. How the game wears a livery
 

@@ -50,6 +50,9 @@ keep `cross_margin` texels about them (2) so that a white border stays, and `hal
 within that margin that are not black, to paint a border. A texel that several faces use takes the largest's place, as
 acsurfaces.py takes it.
 
+A layered aircraft (acdetail.py) is painted by acdetail.py build, with this script's Painter, over its
+clean skins, and its wear laid over every livery alike.
+
 The shipped diffuse map is repainted for the livery's own (<skin>-<livery>.jpg); the source texture,
 resized smoothly to the shipped size, is repainted the same way for its specular map, each class's
 base value dimmed by its grime, as acsurfaces.py makes the default's. The normal map is the
@@ -404,6 +407,9 @@ def main():
     ap.add_argument('liveries', nargs='*')
     args = ap.parse_args()
     recipe = S.load_recipe(args.recipe)
+    if S.layered_dir(recipe.AIRCRAFT):
+        fail('%s is layered: acdetail.py build paints its liveries over its clean skins, with their wear, '
+             'and writes their materials and skins' % recipe.AIRCRAFT)
     path = os.path.join(HERE, 'surfaces', recipe.AIRCRAFT + '.py')
     surfaces = S.load_recipe(path) if os.path.exists(path) else None
     directory = os.path.normpath(os.path.join(HERE, '..', '..', 'target', 'aces', 'models', 'aircraft',

@@ -134,11 +134,15 @@ def leather(colour=COLOUR, size=SIZE, seed=7):
     return rgb, sx, sy, spec
 
 
-def write_maps(directory, colour):
+def write_maps(directory, colour, layered=None):
+    """The leather's maps; for a layered aircraft, its clean skin and relief beside its other clean
+    skins, which acdetail.py dirties and gives a specular map with its gloss."""
     rgb, sx, sy, spec = leather(colour)
-    am.save_jpeg(Image.fromarray(np.round(rgb * 255).astype(np.uint8), 'RGB'), os.path.join(directory, MATERIAL + '.jpg'))
-    acsurfaces.write_normal(sx.astype(np.float32), sy.astype(np.float32), os.path.join(directory, MATERIAL + '_norm.jpg'))
-    acsurfaces.write_spec(spec.astype(np.float32), os.path.join(directory, MATERIAL + '_spec.jpg'))
+    out = layered or directory
+    am.save_jpeg(Image.fromarray(np.round(rgb * 255).astype(np.uint8), 'RGB'), os.path.join(out, MATERIAL + '.jpg'))
+    acsurfaces.write_normal(sx.astype(np.float32), sy.astype(np.float32), os.path.join(out, MATERIAL + '_norm.jpg'))
+    if not layered:
+        acsurfaces.write_spec(spec.astype(np.float32), os.path.join(directory, MATERIAL + '_spec.jpg'))
     t = np.degrees(np.arctan(np.hypot(sx, sy)))
     print('%s: %dx%d leather, %s, tilt mean %.2f p95 %.2f, spec mean %.2f' % (
         MATERIAL, SIZE, SIZE, colour, t.mean(), np.percentile(t, 95), spec.mean()))
@@ -362,7 +366,7 @@ def lay_out(P):
 def run(recipe, maps_only):
     directory = os.path.abspath(acsurfaces.aircraft_dir(recipe))
     colour = getattr(recipe, 'LEATHER', {}).get('colour', COLOUR)
-    write_maps(directory, colour)
+    write_maps(directory, colour, acsurfaces.layered_dir(recipe.AIRCRAFT))
     write_mat(directory, recipe.AIRCRAFT)
     if maps_only:
         return

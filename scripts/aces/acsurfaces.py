@@ -52,6 +52,11 @@ draws markings into a skin's source and remade diffuse, as aclivery.py's steps d
 model whose own paint lacks them (a civil airliner's, given its roundels and rudder stripes): the diffuse and
 the specular map are made from the marked paint, and the weave is laid over the markings as over the rest.
 
+A layered aircraft, one whose clean skins src/aces/aircraft/<aircraft>/ keeps (acdetail.py), has the
+maps of those skins written there, as their clean relief, and no specular map: acdetail.py lays its
+detail over them and writes the shipped maps, and each such material's specular map, hardness and
+specularity. A remade diffuse map is its clean skin there, too.
+
 Convention: tangent space, red along +u, green down the image (Quetoo's OBJ loader negates v), no
 heightmap in alpha; normal maps are JPEG at quality 98 with no chroma subsampling, specular maps at 90.
 """
@@ -88,6 +93,26 @@ def load_recipe(path):
 def aircraft_dir(recipe):
     return os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'target', 'aces',
                         'models', 'aircraft', recipe.AIRCRAFT)
+
+
+def layered_dir(aircraft):
+    """src/aces/aircraft/<aircraft>/, where acdetail.py keeps its clean skins, or None."""
+    d = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'src', 'aces', 'aircraft', aircraft)
+    return os.path.normpath(d) if os.path.isdir(d) else None
+
+
+def maps_dir(recipe, directory, name):
+    """Where a texture's maps go: beside its clean skin, for a layered one, else beside the OBJs."""
+    d = layered_dir(recipe.AIRCRAFT)
+    return d if d and am.find_image(d, name) else directory
+
+
+def layered_skin(recipe, directory, base):
+    """Whether a material's diffuse map (`base`, or a livery `<skin>-<livery>`) is a layered skin."""
+    d = layered_dir(recipe.AIRCRAFT)
+    if not d:
+        return False
+    return bool(am.find_image(d, base) or ('-' in base and am.find_image(d, base.split('-', 1)[0])))
 
 
 def read_source(path):
@@ -797,7 +822,8 @@ def class_relief(skin, cls, spec, detail, h, w):
 
 def build_skin(recipe, name, directory, faces, record):
     spec = recipe.SKINS[name]
-    path = am.find_image(directory, name)
+    out_dir = maps_dir(recipe, directory, name)
+    path = am.find_image(out_dir, name)
     w, h = Image.open(path).size
     skin = Skin(recipe, name, w, h, faces)
     if 'parts' not in spec:
@@ -856,7 +882,7 @@ def build_skin(recipe, name, directory, faces, record):
         sy += pad(ry, m, RIB_REACH) * (m | gap)
 
     sx, sy = pad(sx * used, used), pad(sy * used, used)
-    write_normal(sx, sy, os.path.join(directory, name + '_norm.jpg'))
+    write_normal(sx, sy, os.path.join(out_dir, name + '_norm.jpg'))
 
     # Specular: each class's base, varied by grime.
     sp = np.zeros((h, w), np.float32)
@@ -867,7 +893,8 @@ def build_skin(recipe, name, directory, faces, record):
         cs = recipe.CLASSES[cls]
         sp[m] = (cs['spec'] * grime(rgb, m, cs.get('grime', 0.35)))[m]
     sp = pad(sp, used)
-    write_spec(np.clip(sp, 0, 1), os.path.join(directory, name + '_spec.jpg'))
+    if out_dir == directory:
+        write_spec(np.clip(sp, 0, 1), os.path.join(directory, name + '_spec.jpg'))
 
     t = tilt_degrees(sx, sy)
     report = {}
@@ -917,7 +944,8 @@ def tint_diffuse(source, path, tint, record, splits=(), marks=None):
 
 def build_texture(recipe, name, spec, directory, record):
     """A texture one class covers: its relief from its own source, its shine from the class."""
-    path = am.find_image(directory, name)
+    out_dir = maps_dir(recipe, directory, name)
+    path = am.find_image(out_dir, name)
     w, h = Image.open(path).size
     rgb = resized(read_source(os.path.join(os.path.expanduser(recipe.SOURCE), spec['source'])), (w, h))
     cs = recipe.CLASSES[spec['cls']]
@@ -928,20 +956,23 @@ def build_texture(recipe, name, spec, directory, record):
         detail = detail_slopes(rgb, cs.get('bands', am.WOOD), edge_fade=(1.0, 2.0))
         sx = detail[0] * cs['detail'] * am.DETAIL_UNIT
         sy = detail[1] * cs['detail'] * am.DETAIL_UNIT
-        write_normal(sx, sy, os.path.join(directory, name + '_norm.jpg'))
+        write_normal(sx, sy, os.path.join(out_dir, name + '_norm.jpg'))
         t = tilt_degrees(sx, sy)
         out.update(tilt_mean=round(float(t.mean()), 2), tilt_p95=round(float(np.percentile(t, 95)), 2))
     sp = cs['spec'] * grime(rgb, m, cs.get('grime', 0.35))
-    write_spec(np.clip(sp, 0, 1), os.path.join(directory, name + '_spec.jpg'))
+    if out_dir == directory:
+        write_spec(np.clip(sp, 0, 1), os.path.join(directory, name + '_spec.jpg'))
     out.update(spec_mean=round(float(sp.mean()), 3), source=spec['source'], cls=spec['cls'])
     print('%s: %dx%d, from %s, %s: %s' % (name, w, h, spec['source'], spec['cls'],
                                           ', '.join('%s %s' % kv for kv in out.items() if kv[0].startswith(('tilt', 'spec')))))
     record.setdefault('textures', {})[name] = out
 
 
-def build_uniform(name, value, directory, record):
+def build_uniform(recipe, name, value, directory, record):
     """A specular map of one value, for a texture of flat colours, at the texture's own size: the engine
     resizes, and warns of, a map of any other."""
+    if maps_dir(recipe, directory, name) != directory:
+        return                                  # acdetail.py's
     w, h = Image.open(am.find_image(directory, name)).size
     write_spec(np.full((h, w), value, np.float32), os.path.join(directory, name + '_spec.jpg'))
     record.setdefault('textures', {})[name] = dict(spec_mean=value, uniform=True)
@@ -967,8 +998,11 @@ def write_mats(recipe, directory, record):
         body = blocks[0].group(1)
         vals = am.block_values(body)
         base = os.path.basename(vals['diffusemap'])
+        layered = layered_skin(recipe, directory, base)
         for key, suffix in (('normalmap', '_norm'), ('specularmap', '_spec')):
             shared = rule.get(key)
+            if layered:
+                break                           # acdetail.py names a layered skin's maps
             # A tinted texture (brushed_alloy_ccb24c) takes its untinted one's maps by name.
             if shared and shared != base:
                 if not am.find_image(directory, shared + suffix):
@@ -978,8 +1012,10 @@ def write_mats(recipe, directory, record):
         has_normal = am.find_image(directory, base + '_norm') or 'normalmap' in am.block_values(body)
         rough = rule.get('roughness', getattr(recipe, 'ROUGHNESS', 1.0)) if has_normal else 0.0
         body = am.set_key(body, 'roughness', am.fmt(rough))
-        body = am.set_key(body, 'hardness', am.fmt(rule['hardness']))
-        body = am.set_key(body, 'specularity', am.fmt(rule['specularity']))
+        if not layered:
+            # a layered skin's shine is its specular map's, which acdetail.py writes with them
+            body = am.set_key(body, 'hardness', am.fmt(rule['hardness']))
+            body = am.set_key(body, 'specularity', am.fmt(rule['specularity']))
         out = text[:blocks[0].start(1)] + body + text[blocks[0].end(1):]
         if out != text:
             open(path, 'w').write(out)
@@ -1151,7 +1187,7 @@ def cmd_build(recipe):
     for name, spec in getattr(recipe, 'TEXTURES', {}).items():
         build_texture(recipe, name, spec, directory, record)
     for name, value in getattr(recipe, 'UNIFORM', {}).items():
-        build_uniform(name, value, directory, record)
+        build_uniform(recipe, name, value, directory, record)
     write_mats(recipe, directory, record)
     with open(os.path.join(directory, SIDECAR), 'w') as f:
         json.dump(record, f, indent=1, sort_keys=True)
