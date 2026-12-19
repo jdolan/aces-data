@@ -140,11 +140,11 @@
 // 800 m, beneath the cloud, nearer the nests' reach than in the summer. The guns are unnamed, and marked
 // by what they are on the chart and among the markers. Their sites are level, and clear of woods, roads,
 // rivers, buildings and no man's land. The field gun's model stands in for both until they have their own.
-// See func_aaa and func_machine_gun_nest in the entity definitions.
+// See func_flak and func_machine_gun_nest in the entity definitions.
 
 // The Entente's southern balloon, at -4300 -2600: its anti-aircraft gun, and the machine gun by its winch
 {
-	"classname" "func_aaa_team1"
+	"classname" "func_flak_team1"
 	"origin" "-4890 -2290 1000"
 	"angle" "0"
 }
@@ -156,7 +156,7 @@
 
 // The Entente's middle balloon, at -3400 400: its anti-aircraft gun, and the machine gun by its winch
 {
-	"classname" "func_aaa_team1"
+	"classname" "func_flak_team1"
 	"origin" "-4000 700 1000"
 	"angle" "0"
 }
@@ -168,7 +168,7 @@
 
 // The Central Powers' southern balloon, at 4300 -2900: its anti-aircraft gun, and the machine gun by its winch
 {
-	"classname" "func_aaa_team2"
+	"classname" "func_flak_team2"
 	"origin" "4900 -2600 1000"
 	"angle" "180"
 }
@@ -180,7 +180,7 @@
 
 // The Central Powers' middle balloon, at 3300 100: its anti-aircraft gun, and the machine gun by its winch
 {
-	"classname" "func_aaa_team2"
+	"classname" "func_flak_team2"
 	"origin" "3690 -120 1000"
 	"angle" "180"
 }
