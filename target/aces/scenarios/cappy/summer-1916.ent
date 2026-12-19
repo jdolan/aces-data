@@ -55,3 +55,222 @@
 	"targetname" "air_dompierre"
 	"aircraft" "fokker-e3"
 }
+
+// The artillery: each team's batteries stand some 4 to 5.5 km behind its own front line, and shell the
+// other's front-line trench, a round at a time, along a stretch of it, each gun its own way along the same
+// chain of targets. The Entente's are in the west, the Central Powers' in the east; each battery's first
+// piece is named, and marked on the chart and among the markers. Each team's guns are the same three
+// British pieces, the QF 18-pounder and the 4.5-inch and 6-inch howitzers, as the Central Powers' own are
+// not modelled. See func_artillery in the entity definitions.
+
+// Chuignes battery: light-gun and light-gun, shelling the Central Powers' trench from y 2250 to 3500
+{
+	"classname" "func_artillery_team1"
+	"name" "Chuignes battery"
+	"model" "models/mapobjects/artillery/light-gun/light-gun.obj"
+	"origin" "-3600 2990 1000"
+	"angle" "0"
+	"target" "chuignes_1"
+}
+{
+	"classname" "func_artillery_team1"
+	"model" "models/mapobjects/artillery/light-gun/light-gun.obj"
+	"origin" "-3600 3010 1000"
+	"angle" "0"
+	"target" "chuignes_4"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "chuignes_1"
+	"team" "chuignes"
+	"origin" "331 2250 1000"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "chuignes_2"
+	"team" "chuignes"
+	"origin" "390 2500 1000"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "chuignes_3"
+	"team" "chuignes"
+	"origin" "435 2750 1000"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "chuignes_4"
+	"team" "chuignes"
+	"origin" "436 3000 1000"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "chuignes_5"
+	"team" "chuignes"
+	"origin" "426 3250 1000"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "chuignes_6"
+	"team" "chuignes"
+	"origin" "442 3500 1000"
+}
+
+// Suzanne howitzers: field-howitzer and heavy-howitzer, shelling the Central Powers' trench from y -4250 to -3000
+{
+	"classname" "func_artillery_team1"
+	"name" "Suzanne howitzers"
+	"model" "models/mapobjects/artillery/field-howitzer/field-howitzer.obj"
+	"origin" "-4000 -3510 1000"
+	"angle" "0"
+	"target" "suzanne_1"
+}
+{
+	"classname" "func_artillery_team1"
+	"model" "models/mapobjects/artillery/heavy-howitzer/heavy-howitzer.obj"
+	"origin" "-4000 -3490 1000"
+	"angle" "0"
+	"target" "suzanne_4"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "suzanne_1"
+	"team" "suzanne"
+	"origin" "434 -4250 1000"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "suzanne_2"
+	"team" "suzanne"
+	"origin" "545 -4000 1000"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "suzanne_3"
+	"team" "suzanne"
+	"origin" "587 -3750 1000"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "suzanne_4"
+	"team" "suzanne"
+	"origin" "626 -3500 1000"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "suzanne_5"
+	"team" "suzanne"
+	"origin" "651 -3250 1000"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "suzanne_6"
+	"team" "suzanne"
+	"origin" "656 -3000 1000"
+}
+
+// Dompierre battery: light-gun and light-gun, shelling the Entente's trench from y 1250 to 2500
+{
+	"classname" "func_artillery_team2"
+	"name" "Dompierre battery"
+	"model" "models/mapobjects/artillery/light-gun/light-gun.obj"
+	"origin" "5200 1390 1000"
+	"angle" "180"
+	"target" "dompierre_1"
+}
+{
+	"classname" "func_artillery_team2"
+	"model" "models/mapobjects/artillery/light-gun/light-gun.obj"
+	"origin" "5200 1410 1000"
+	"angle" "180"
+	"target" "dompierre_4"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "dompierre_1"
+	"team" "dompierre"
+	"origin" "-390 1250 1000"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "dompierre_2"
+	"team" "dompierre"
+	"origin" "-365 1500 1000"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "dompierre_3"
+	"team" "dompierre"
+	"origin" "-225 1750 1000"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "dompierre_4"
+	"team" "dompierre"
+	"origin" "-197 2000 1000"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "dompierre_5"
+	"team" "dompierre"
+	"origin" "-161 2250 1000"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "dompierre_6"
+	"team" "dompierre"
+	"origin" "-92 2500 1000"
+}
+
+// Herbecourt howitzers: field-howitzer and heavy-howitzer, shelling the Entente's trench from y -4500 to -3250
+{
+	"classname" "func_artillery_team2"
+	"name" "Herbecourt howitzers"
+	"model" "models/mapobjects/artillery/field-howitzer/field-howitzer.obj"
+	"origin" "4600 -3810 1000"
+	"angle" "180"
+	"target" "herbecourt_1"
+}
+{
+	"classname" "func_artillery_team2"
+	"model" "models/mapobjects/artillery/heavy-howitzer/heavy-howitzer.obj"
+	"origin" "4600 -3790 1000"
+	"angle" "180"
+	"target" "herbecourt_4"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "herbecourt_1"
+	"team" "herbecourt"
+	"origin" "-185 -4500 1000"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "herbecourt_2"
+	"team" "herbecourt"
+	"origin" "-88 -4250 1000"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "herbecourt_3"
+	"team" "herbecourt"
+	"origin" "27 -4000 1000"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "herbecourt_4"
+	"team" "herbecourt"
+	"origin" "75 -3750 1000"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "herbecourt_5"
+	"team" "herbecourt"
+	"origin" "125 -3500 1000"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "herbecourt_6"
+	"team" "herbecourt"
+	"origin" "166 -3250 1000"
+}
