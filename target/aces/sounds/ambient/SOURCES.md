@@ -63,3 +63,19 @@ Copied from quetoo-data's `target/default/sounds/ambient/`, unchanged. The `misc
 
 SHA-256: `water_2.wav` `65c609b450e27595bbd1548df5a9407527f0b4690e347dc624f5d21a79a63a3a`,
 `frogs_1.wav` `fc6305dc379032d987c871e56a307d85affdf055ec99782c98702d2402ddbd7c`.
+
+## `slipstream.ogg`: the rush of the air past an open cockpit
+
+"strong wind blowing" by Flixberry Entertainment, https://opengameart.org/content/strong-wind-blowing,
+licensed under Creative Commons Attribution 4.0 International (CC BY 4.0),
+https://creativecommons.org/licenses/by/4.0/. The original is
+https://opengameart.org/sites/default/files/strong%20wind%20blowing_0.mp3 (SHA-256
+`261f8a92a9e9c76f8e2f7fa343f583a466511def26f2ff366048931c37f5b542`).
+
+Changed: the fade over its last fifty seconds is undone, its swells are evened out a little, and some
+forty seconds of it is looped with a crossfade and set to a level, by `scripts/aces/slipstream.py`:
+
+    python3 -I scripts/aces/slipstream.py "<path to strong wind blowing_0.mp3>" target/aces/sounds/ambient/slipstream.ogg
+
+Stereo, 44.1 kHz, Ogg Vorbis at quality 6, 39.5 s. The client game pitches it by the airspeed, and
+sets its gain.
