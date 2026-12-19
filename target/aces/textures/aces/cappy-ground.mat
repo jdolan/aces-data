@@ -2,6 +2,7 @@
 	diffusemap aces/cappy-ground
 	hardness 1
 	roughness 8
+	parallax 0
 	footsteps grass
 	{
 		texture aces/aerial_grass_detail
