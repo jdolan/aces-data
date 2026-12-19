@@ -1,0 +1,48 @@
+{
+ "coaming": {
+  "classes": {
+   "leather": 1.0
+  },
+  "default": {
+   "gloss_median": 18.9,
+   "spec_mean": 0.131
+  },
+  "specularity": 1.25
+ },
+ "interior": {
+  "classes": {
+   "linen": 0.0084,
+   "wood": 0.6952
+  },
+  "default": {
+   "gloss_median": 20.0,
+   "spec_mean": 0.099
+  },
+  "specularity": 2.0
+ },
+ "texture": {
+  "baracca": {
+   "gloss_median": 13.0,
+   "spec_mean": 0.122
+  },
+  "classes": {
+   "aluminium": 0.0013,
+   "blued": 0.007,
+   "exhaust": 0.0047,
+   "lacquer": 0.0582,
+   "linen": 0.4712,
+   "paint": 0.0075,
+   "rubber": 0.0126,
+   "wood": 0.0066
+  },
+  "default": {
+   "gloss_median": 13.0,
+   "spec_mean": 0.122
+  },
+  "guynemer": {
+   "gloss_median": 13.0,
+   "spec_mean": 0.122
+  },
+  "specularity": 3.25
+ }
+}
