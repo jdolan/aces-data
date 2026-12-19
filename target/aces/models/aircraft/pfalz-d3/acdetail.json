@@ -1,0 +1,37 @@
+{
+ "coaming": {
+  "classes": {
+   "leather": 1.0
+  },
+  "default": {
+   "gloss_median": 18.5,
+   "spec_mean": 0.129
+  },
+  "specularity": 1.25
+ },
+ "pfalz": {
+  "classes": {
+   "aluminium": 0.0093,
+   "blued": 0.0148,
+   "linen": 0.6706,
+   "paint": 0.0794,
+   "rubber": 0.0007,
+   "wood": 0.0016
+  },
+  "default": {
+   "gloss_median": 13.4,
+   "spec_mean": 0.115
+  },
+  "specularity": 2.75
+ },
+ "propeller": {
+  "classes": {
+   "lacquer": 1.0
+  },
+  "default": {
+   "gloss_median": 303.5,
+   "spec_mean": 0.395
+  },
+  "specularity": 3.25
+ }
+}
