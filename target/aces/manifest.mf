@@ -2116,7 +2116,7 @@ e5012cf7c21ead58af02d5047d4da0a8 257922 sounds/aircraft/sopwith-camel/running.wa
 479f08809794dc0e3eb0dc2bbf48d37b 247608 sounds/aircraft/sopwith-camel/slowrunning.wav
 4df502681fddb668a7f24c199961e591 172160 sounds/aircraft/spad-s7/running.wav
 d13762e37df4ce067c5fae43805f0c4a 145440 sounds/aircraft/spad-s7/slowrunning.wav
-f76cbff437eb40b611d7fb318bc1801f 4999 sounds/ambient/SOURCES.md
+3d73a9d32b3c90b83acbc1578643e24f 5896 sounds/ambient/SOURCES.md
 e496877c747861e9c78e3216a63e5c8c 475784 sounds/ambient/ash.wav
 532708f7723e6244288601eb927bbffd 5088078 sounds/ambient/birds_dawn.wav
 bafcfa593dfa307db881554d6d8c0386 5088078 sounds/ambient/birds_day.wav
@@ -2124,6 +2124,7 @@ e2c6e3c81b101be889022f67aa55b6b4 2131278 sounds/ambient/crickets_a.wav
 49587cda2a3f3c1b63ed5d7ad2c2d41e 6912078 sounds/ambient/crickets_b.wav
 ffd2ba30591918147789ef7a7940bd8b 125798 sounds/ambient/frogs_1.wav
 69f9ce969eeee2173bfad295a4359c7f 1702094 sounds/ambient/rain.wav
+4f24aa8f99c2a667900ab5b2390a9197 831360 sounds/ambient/slipstream.ogg
 ea373df634232e5ad1616b9d1db6312c 923786 sounds/ambient/snow.wav
 01f6f721a56660c6e2d9d5d994260d6f 17108 sounds/ambient/sparks.wav
 e7db1ae1f719403b62a08191ce1eb6a0 283630 sounds/ambient/underwater.wav
