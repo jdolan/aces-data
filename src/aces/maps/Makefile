@@ -121,12 +121,13 @@ bsp: all
 # 7.0 km from Bertangles and 6.8 km from Cappy.
 #
 # Every battery and anti-aircraft gun the scenarios stand on cappy stands at a gun site beside a road:
-# cappy-sites.txt, which scripts/aces/gun_sites.py writes as it moves the scenarios' guns there. A pilot finds
-# the guns by the roads, and by what the ground shows of them, which terrainfu paints in every season: a
-# clearing of trampled earth about the pieces, the track worn to it from the road, the spoil of their pits and
-# the blast before their muzzles. Its grass is trodden out (terrainfu mask --sites), and its trees cleared from
-# the shipped terrain map (terrainfu front --sites, in cappy_front.sh). The sites are the same in every
-# scenario, so in those that stand no guns they lie empty, as abandoned positions did.
+# cappy-sites.txt, twenty of them, ten to a team, which scripts/aces/gun_sites.py finds, and at which
+# scripts/aces/cappy_guns.py stands every scenario's guns, each scenario its own of them, its own targets and its
+# own names. A pilot finds the guns by the roads, and by what the ground shows of them, which terrainfu paints in
+# every season: a clearing of trampled earth about the pieces, the track worn to it from the road, the spoil of
+# their pits and the blast before their muzzles. Its grass is trodden out (terrainfu mask --sites), and its trees
+# cleared from the shipped terrain map (terrainfu front --sites, in cappy_front.sh). The sites are the same in
+# every scenario, so a scenario that stands no gun at one leaves it empty, as abandoned positions were.
 #
 # Four hangars stand at the back of each aerodrome, which the roads' pass never draws: sceneryfu finds the
 # back of a field behind its ground spawn points, and arcs them there, 180 m about a point on the field's

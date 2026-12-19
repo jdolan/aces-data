@@ -122,3 +122,168 @@
 	"targetname" "air_dompierre"
 	"aircraft" "fokker-e3"
 }
+
+// The guns, which scripts/aces/cappy_guns.py stands at cappy's gun sites beside its roads
+// (src/aces/maps/cappy-sites.txt), where the ground shows their clearings, tracks and pits from the air.
+// The Entente: two guns, two 18-pounders, in the Etinehem battery; one anti-aircraft gun; and three machine
+// gun nests. The Central Powers: two guns, two 18-pounders, in the Assevillers battery; one anti-aircraft
+// gun; and three machine gun nests. Each battery shells the enemy's front-line trench, a round at a time,
+// each piece its own way along the same chain of targets, and its first piece is named, and marked on the
+// chart and among the markers. The Central Powers' own pieces are not modelled: the British 18-pounder,
+// 4.5-inch and 6-inch stand in for the 7.7 cm FK 96 n.A., the 10.5 cm leFH 16 and the 15 cm sFH 13. A
+// 6-inch howitzer scores 5 points to destroy, as an aircraft does. Each team's anti-aircraft guns stand
+// behind its kite balloons, as the war guarded them, or by the road past its field; its machine gun nests
+// by the balloons' winches, against an aircraft that comes down low on one or on the balloon as it is
+// hauled down, and beside its field, as the squadrons posted their Lewis guns and their Maxims about them.
+// They are unnamed, and marked by what they are, and the field gun's model stands in for both until they
+// have their own. See func_artillery, func_flak and func_machine_gun_nest in the entity definitions.
+
+// Etinehem battery: two 18-pounders, shelling the Central Powers' trench from y 3750 to 5000
+{
+	"classname" "func_artillery_team1"
+	"name" "Etinehem battery"
+	"model" "models/mapobjects/artillery/light-gun/light-gun.obj"
+	"origin" "-4529 5236 1000"
+	"angle" "350"
+	"target" "etinehem_battery_1"
+}
+{
+	"classname" "func_artillery_team1"
+	"model" "models/mapobjects/artillery/light-gun/light-gun.obj"
+	"origin" "-4525 5256 1000"
+	"angle" "350"
+	"target" "etinehem_battery_4"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "etinehem_battery_1"
+	"team" "etinehem_battery"
+	"origin" "416 3750 1000"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "etinehem_battery_2"
+	"team" "etinehem_battery"
+	"origin" "376 4000 1000"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "etinehem_battery_3"
+	"team" "etinehem_battery"
+	"origin" "321 4250 1000"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "etinehem_battery_4"
+	"team" "etinehem_battery"
+	"origin" "250 4500 1000"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "etinehem_battery_5"
+	"team" "etinehem_battery"
+	"origin" "170 4750 1000"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "etinehem_battery_6"
+	"team" "etinehem_battery"
+	"origin" "99 5000 1000"
+}
+
+// The Entente's anti-aircraft guns, at their gun sites, and machine gun nests
+{
+	"classname" "func_flak_team1"
+	"origin" "-3300 2400 1000"
+	"angle" "0"
+}
+{
+	"classname" "func_machine_gun_nest_team1"
+	"origin" "-2750 2830 1000"
+	"angle" "0"
+}
+{
+	"classname" "func_machine_gun_nest_team1"
+	"origin" "-3400 660 1000"
+	"angle" "0"
+}
+{
+	"classname" "func_machine_gun_nest_team1"
+	"origin" "-6800 3060 1000"
+	"angle" "0"
+}
+
+// Assevillers battery: two 18-pounders, shelling the Entente's trench from y 1500 to 2750
+{
+	"classname" "func_artillery_team2"
+	"name" "Assevillers battery"
+	"model" "models/mapobjects/artillery/light-gun/light-gun.obj"
+	"origin" "4441 2089 1000"
+	"angle" "182"
+	"target" "assevillers_battery_1"
+}
+{
+	"classname" "func_artillery_team2"
+	"model" "models/mapobjects/artillery/light-gun/light-gun.obj"
+	"origin" "4441 2069 1000"
+	"angle" "182"
+	"target" "assevillers_battery_4"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "assevillers_battery_1"
+	"team" "assevillers_battery"
+	"origin" "-384 1500 1000"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "assevillers_battery_2"
+	"team" "assevillers_battery"
+	"origin" "-266 1750 1000"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "assevillers_battery_3"
+	"team" "assevillers_battery"
+	"origin" "-202 2000 1000"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "assevillers_battery_4"
+	"team" "assevillers_battery"
+	"origin" "-178 2250 1000"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "assevillers_battery_5"
+	"team" "assevillers_battery"
+	"origin" "-99 2500 1000"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "assevillers_battery_6"
+	"team" "assevillers_battery"
+	"origin" "-44 2750 1000"
+}
+
+// The Central Powers' anti-aircraft guns, at their gun sites, and machine gun nests
+{
+	"classname" "func_flak_team2"
+	"origin" "3731 599 1000"
+	"angle" "180"
+}
+{
+	"classname" "func_machine_gun_nest_team2"
+	"origin" "2720 2660 1000"
+	"angle" "180"
+}
+{
+	"classname" "func_machine_gun_nest_team2"
+	"origin" "3420 160 1000"
+	"angle" "180"
+}
+{
+	"classname" "func_machine_gun_nest_team2"
+	"origin" "6250 1560 1000"
+	"angle" "180"
+}

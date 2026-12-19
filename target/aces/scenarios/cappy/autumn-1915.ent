@@ -24,7 +24,7 @@
 // - The Central Powers: the Fokker E.III, which stands in for the E.I and E.II; and the Albatros
 //   B.II, the unarmed two-seater.
 //
-// Fields and air starts only: the weather and the sky are a first guess, and the balloons are the
+// Fields, air starts and guns: the weather and the sky are a first guess, and the balloons are the
 // map's. No balloons are changed.
 //
 // Mission objectives that would suit it (see GitHub issue #1229; none is built yet): combat air
@@ -73,4 +73,159 @@
 	"classname" "func_aerodrome_team2"
 	"targetname" "air_dompierre"
 	"aircraft" "fokker-e3"
+}
+
+// The guns, which scripts/aces/cappy_guns.py stands at cappy's gun sites beside its roads
+// (src/aces/maps/cappy-sites.txt), where the ground shows their clearings, tracks and pits from the air.
+// The Entente: two guns, two 18-pounders, in the Cerisy battery; one anti-aircraft gun; and two machine gun
+// nests. The Central Powers: two guns, two 18-pounders, in the Fay battery; one anti-aircraft gun; and two
+// machine gun nests. Each battery shells the enemy's front-line trench, a round at a time, each piece its
+// own way along the same chain of targets, and its first piece is named, and marked on the chart and among
+// the markers. The Central Powers' own pieces are not modelled: the British 18-pounder, 4.5-inch and 6-inch
+// stand in for the 7.7 cm FK 96 n.A., the 10.5 cm leFH 16 and the 15 cm sFH 13. A 6-inch howitzer scores 5
+// points to destroy, as an aircraft does. Each team's anti-aircraft guns stand behind its kite balloons, as
+// the war guarded them, or by the road past its field; its machine gun nests by the balloons' winches,
+// against an aircraft that comes down low on one or on the balloon as it is hauled down, and beside its
+// field, as the squadrons posted their Lewis guns and their Maxims about them. They are unnamed, and marked
+// by what they are, and the field gun's model stands in for both until they have their own. See
+// func_artillery, func_flak and func_machine_gun_nest in the entity definitions.
+
+// Cerisy battery: two 18-pounders, shelling the Central Powers' trench from y -1500 to -250
+{
+	"classname" "func_artillery_team1"
+	"name" "Cerisy battery"
+	"model" "models/mapobjects/artillery/light-gun/light-gun.obj"
+	"origin" "-4075 -541 1000"
+	"angle" "355"
+	"target" "cerisy_battery_1"
+}
+{
+	"classname" "func_artillery_team1"
+	"model" "models/mapobjects/artillery/light-gun/light-gun.obj"
+	"origin" "-4073 -521 1000"
+	"angle" "355"
+	"target" "cerisy_battery_4"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "cerisy_battery_1"
+	"team" "cerisy_battery"
+	"origin" "321 -1500 1000"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "cerisy_battery_2"
+	"team" "cerisy_battery"
+	"origin" "242 -1250 1000"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "cerisy_battery_3"
+	"team" "cerisy_battery"
+	"origin" "155 -1000 1000"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "cerisy_battery_4"
+	"team" "cerisy_battery"
+	"origin" "91 -750 1000"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "cerisy_battery_5"
+	"team" "cerisy_battery"
+	"origin" "52 -500 1000"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "cerisy_battery_6"
+	"team" "cerisy_battery"
+	"origin" "-20 -250 1000"
+}
+
+// The Entente's anti-aircraft guns, at their gun sites, and machine gun nests
+{
+	"classname" "func_flak_team1"
+	"origin" "-4724 -1918 1000"
+	"angle" "0"
+}
+{
+	"classname" "func_machine_gun_nest_team1"
+	"origin" "-6800 3060 1000"
+	"angle" "0"
+}
+{
+	"classname" "func_machine_gun_nest_team1"
+	"origin" "-6380 3580 1000"
+	"angle" "0"
+}
+
+// Fay battery: two 18-pounders, shelling the Entente's trench from y 3250 to 4500
+{
+	"classname" "func_artillery_team2"
+	"name" "Fay battery"
+	"model" "models/mapobjects/artillery/light-gun/light-gun.obj"
+	"origin" "3397 4060 1000"
+	"angle" "179"
+	"target" "fay_battery_1"
+}
+{
+	"classname" "func_artillery_team2"
+	"model" "models/mapobjects/artillery/light-gun/light-gun.obj"
+	"origin" "3397 4040 1000"
+	"angle" "179"
+	"target" "fay_battery_4"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "fay_battery_1"
+	"team" "fay_battery"
+	"origin" "-36 3250 1000"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "fay_battery_2"
+	"team" "fay_battery"
+	"origin" "-20 3500 1000"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "fay_battery_3"
+	"team" "fay_battery"
+	"origin" "-52 3750 1000"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "fay_battery_4"
+	"team" "fay_battery"
+	"origin" "-115 4000 1000"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "fay_battery_5"
+	"team" "fay_battery"
+	"origin" "-186 4250 1000"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "fay_battery_6"
+	"team" "fay_battery"
+	"origin" "-258 4500 1000"
+}
+
+// The Central Powers' anti-aircraft guns, at their gun sites, and machine gun nests
+{
+	"classname" "func_flak_team2"
+	"origin" "3461 3278 1000"
+	"angle" "180"
+}
+{
+	"classname" "func_machine_gun_nest_team2"
+	"origin" "6550 1040 1000"
+	"angle" "180"
+}
+{
+	"classname" "func_machine_gun_nest_team2"
+	"origin" "6250 1560 1000"
+	"angle" "180"
 }

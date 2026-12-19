@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Stands cappy's artillery and anti-aircraft guns beside its roads, each at a gun site that shows from the air.
+"""Finds cappy's gun sites, beside its roads, where its scenarios' artillery and anti-aircraft guns stand.
 
     gun_sites.py [--tools DIR] [--dry-run]
 
@@ -9,21 +9,18 @@ site here is beside a road, and the ground is painted with a clearing of trample
 from it to the road, their pits and the blast before them (terrainfu ground --sites, through the Makefile and
 cappy_front.sh).
 
-SITES below lists the map's sites: each battery's and each anti-aircraft gun's, by the point it is wanted near, and
-the places its guns stood at before, by which the scenarios' entities are found. For each, the level ground nearest
-that point is found that is clear of woods, rivers, roads, villages, aerodromes, no man's land and the other sites,
-with a road SETBACK from it, and for a battery, from which each of its pieces reaches all its targets, within 25
-degrees of the way it faces, over the ground between, as the game flies its shells. Then:
-
-- src/aces/maps/cappy-sites.txt is written, X Y ANGLE GUNS to a line, which terrainfu paints the sites by, and
-  sceneryfu keeps its buildings off; and
-- every scenario in target/aces/scenarios/cappy that stands a func_artillery or func_flak at a site's old place
-  stands it at the site, a battery's pieces SPACING apart across the way they face, which they face. Each keeps its
-  team, its name, its model and its targets; the machine gun nests stay where they are.
+SITES below lists the map's sites, each by the point it is wanted near: the batteries', each with the stretch of the
+enemy's front-line trench it is laid for and the pieces that may stand there, and the anti-aircraft guns'. For each,
+the level ground nearest that point is found that is clear of woods, rivers, roads, villages, aerodromes, no man's
+land and the other sites, with a road SETBACK from it; and for a battery, from which each of its pieces, at either
+of its places, reaches every point of its stretch of trench, and STRETCH more each way, within FACING degrees of the
+way it faces, over the ground between, as the game flies its shells. src/aces/maps/cappy-sites.txt is written, X Y
+ANGLE GUNS to a line, and the site's name after a #, which terrainfu paints the sites by, sceneryfu keeps its
+buildings off, and scripts/aces/cappy_guns.py stands the scenarios' guns at.
 
 It reads the source terrain map, heightmap and front mask in src/aces/maps, and the tools in quetoo's src/tools
-(--tools, or ../quetoo/src/tools beside this repository). Run it with the quetoo tools' Python, after the roads, and
-then make the map and run cappy_front.sh:
+(--tools, or ../quetoo/src/tools beside this repository). Run it with the quetoo tools' Python, after the roads; then
+cappy_guns.py, and make the map and run cappy_front.sh:
 
     ../quetoo/src/tools/.venv/bin/python3 -I scripts/aces/gun_sites.py
 """
@@ -32,12 +29,10 @@ import argparse
 import functools
 import math
 import os
-import re
 import sys
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
 MAPS = os.path.join(ROOT, "src", "aces", "maps")
-SCENARIOS = os.path.join(ROOT, "target", "aces", "scenarios", "cappy")
 SIZE = 16224.0
 HALF = SIZE / 2
 Z_RANGE = (0.0, 800.0)
@@ -73,45 +68,43 @@ PIECES = {
 CREST = 100.0
 FACING = 25.0
 
-# the sites: a name, the team, how many guns, the point wanted, and the places its guns stood before. A battery's
-# pieces face its targets; an anti-aircraft gun faces the enemy until it turns to an aircraft. The batteries stand
-# some 4.5 km from the trench they shell, and the anti-aircraft guns behind the balloons they guard, or beside the
-# roads past the aerodromes
+# the sites: a name, the team, how many guns, the point wanted, and for a battery the stretch of the enemy's
+# front-line trench that it is laid for, from south to north, and the pieces that may stand at it; an anti-aircraft
+# gun's has neither. A battery's pieces face the middle of its stretch; an anti-aircraft gun faces the enemy until it
+# turns to an aircraft. The batteries stand some 4 to 5 km from the trench they shell, and a heavy howitzer's 6 or
+# more, as the 6-inch's range let it; the anti-aircraft guns behind the balloons they guard, or beside the roads past
+# the aerodromes. New sites go at the end, so that those before them stand where they stood
+LIGHT, FIELD, HEAVY = "light-gun", "field-howitzer", "heavy-howitzer"
 SITES = (
-  ("Chuignes battery", 1, 2, (-4100, 2850), ((-3600, 2990), (-3600, 3010))),
-  ("Suzanne howitzers", 1, 2, (-4100, -3450), ((-4000, -3510), (-4000, -3490))),
-  ("the Entente's southern balloon's gun", 1, 1, (-4400, -2050), ((-4890, -2290),)),
-  ("the Entente's middle balloon's gun", 1, 1, (-4250, 600), ((-4000, 700),)),
-  ("the Entente's northern balloon's gun", 1, 1, (-3300, 2400), ((-3260, 2960),)),
-  ("Bertangles' first gun", 1, 1, (-6400, 2550), ((-6500, 2600),)),
-  ("Bertangles' second gun", 1, 1, (-7300, 2650), ((-6890, 3960),)),
-  ("Dompierre battery", 2, 2, (4400, 2050), ((5200, 1390), (5200, 1410))),
-  ("Herbecourt howitzers", 2, 2, (4300, -4950), ((4600, -3810), (4600, -3790))),
-  ("the Central Powers' southern balloon's gun", 2, 1, (5300, -2700), ((4900, -2600),)),
-  ("the Central Powers' middle balloon's gun", 2, 1, (3700, 650), ((3690, -120),)),
-  ("the Central Powers' northern balloon's gun", 2, 1, (3300, 3100), ((3210, 2910),)),
-  ("Cappy's first gun", 2, 1, (5800, 1050), ((6500, 1950),)),
-  ("Cappy's second gun", 2, 1, (6900, 350), ((6810, 690),)),
+  ("entente-chuignes", 1, 2, (-4100, 2850), (2250, 3500), (LIGHT, FIELD)),
+  ("entente-suzanne", 1, 2, (-4100, -3450), (-4250, -3000), (FIELD, HEAVY)),
+  ("entente-flak-south", 1, 1, (-4400, -2050), None, ()),
+  ("entente-flak-middle", 1, 1, (-4250, 600), None, ()),
+  ("entente-flak-north", 1, 1, (-3300, 2400), None, ()),
+  ("bertangles-flak-1", 1, 1, (-6400, 2550), None, ()),
+  ("bertangles-flak-2", 1, 1, (-7300, 2650), None, ()),
+  ("central-dompierre", 2, 2, (4400, 2050), (1250, 2500), (LIGHT, FIELD)),
+  ("central-herbecourt", 2, 2, (4300, -4950), (-4500, -3250), (LIGHT, FIELD, HEAVY)),
+  ("central-flak-south", 2, 1, (5300, -2700), None, ()),
+  ("central-flak-middle", 2, 1, (3700, 650), None, ()),
+  ("central-flak-north", 2, 1, (3300, 3100), None, ()),
+  ("cappy-flak-1", 2, 1, (5800, 1050), None, ()),
+  ("cappy-flak-2", 2, 1, (6900, 350), None, ()),
+  ("entente-north", 1, 2, (-4300, 4800), (3750, 5000), (LIGHT, FIELD)),
+  ("entente-middle", 1, 2, (-4350, -300), (-1500, -250), (LIGHT, FIELD)),
+  ("entente-heavy", 1, 1, (-5600, 2050), (1250, 2500), (HEAVY,)),
+  ("central-north", 2, 2, (3400, 4000), (3500, 4750), (LIGHT, FIELD)),
+  ("central-middle", 2, 2, (3650, 1400), (0, 1250), (LIGHT, FIELD, HEAVY)),
+  ("central-heavy", 2, 1, (6600, -1500), (-2000, -750), (HEAVY,)),
 )
 
+# how far past each end of a battery's stretch, in metres, a scenario may lay it, so that no two shell the same
+# stretch; and the spacing of the points of a stretch, the targets a battery's pieces shell in turn
+STRETCH = 250.0
+TARGET_SPACING = 250.0
 
-def read_entities(path):
-  """The scenario's entities, each as its keys and the span of its block in the text."""
-  text = open(path).read()
-  out = []
-  for m in re.finditer(r"\{([^{}]*)\}", text):
-    keys = dict(re.findall(r'"([^"]+)"\s+"([^"]*)"', m.group(1)))
-    if keys:
-      out.append((keys, m.span(1)))
-  return text, out
-
-
-def set_key(block, key, value):
-  """The block with its key's value set, in place, as the block wrote it."""
-  new, n = re.subn(r'("%s"\s+")[^"]*(")' % re.escape(key), lambda m: m.group(1) + value + m.group(2), block, count=1)
-  if not n:
-    raise ValueError(f"no {key} in {block!r}")
-  return new
+# the mask's level at the front-line trenches, along the edges of its core, as terrainfu front draws them
+TRENCH = 0.8
 
 
 def fly(velocity, drag, elevation, height, dt=0.01):
@@ -265,6 +258,26 @@ class Land:
       return "not level", slope
     return None, slope
 
+  def trench(self, team, y):
+    """The x of the front-line trench that the team holds at y: the Entente's along the west edge of no man's
+    land, and the Central Powers' along its east, where the front's mask rises to TRENCH."""
+    np = self.np
+    n = self.front.shape[0]
+    row = self.front[int(round((HALF - y) / SIZE * (n - 1)))]
+    core = np.nonzero(row >= TRENCH)[0]
+    if not len(core):
+      raise SystemExit(f"gun_sites: the front has no trench at y {y:.0f}")
+    col = core[0] if team == 1 else core[-1]
+    return -HALF + col / (n - 1) * SIZE
+
+  def targets(self, team, stretch, offset=0.0):
+    """The points of the enemy's front-line trench that a battery of the team is laid on: its stretch, south to
+    north, moved `offset` metres north, a point each TARGET_SPACING."""
+    y0, y1 = stretch[0] + offset, stretch[1] + offset
+    count = int(round((y1 - y0) / TARGET_SPACING)) + 1
+    ys = [y0 + k * TARGET_SPACING for k in range(count)]
+    return [(round(self.trench(3 - team, y)), round(y)) for y in ys]
+
   def reaches(self, piece, x, y, angle, targets):
     """Why a piece at (x, y), facing `angle`, can not shell every one of its targets, or None if it can."""
     velocity, drag, _, muzzle, _ = PIECES[piece]
@@ -275,32 +288,21 @@ class Land:
       if abs((bearing - angle + 540) % 360 - 180) > FACING:
         return "faces away from a target"
       tz = float(self.z(tx, ty)[0])
-      fire = firing(piece, distance * 1.03, z0 - tz)
-      if not fire:
+      # it reaches a little farther than the target, for its rounds' dispersal
+      if not firing(piece, distance * 1.03, z0 - tz):
         return f"can not reach a target {distance:.0f} m off"
-      v, elevation = fire
-      # fly it over the ground between, and see whether it strikes it short of the target
+      # and laid on the target, as the game lays it, its round clears the ground between, as the heightmap has it:
+      # over a crest, the terrain's triangles, coarser than the heightmap, lie below it
+      v, elevation = firing(piece, distance, z0 - tz)
       np = self.np
       path = np.array([p for p in fly(v, drag, elevation, z0) if 50.0 < p[0] < distance - CREST])
       if len(path):
         ux, uy = (tx - x) / distance, (ty - y) / distance
         ground = self.z(x + ux * path[:, 0], y + uy * path[:, 0])
-        under = np.nonzero(path[:, 1] + 0.0 < ground)[0]
+        under = np.nonzero(path[:, 1] < ground)[0]
         if len(under):
           return f"strikes the ground {distance - path[under[0], 0]:.0f} m short of a target"
     return None
-
-
-def targets_of(entities, keys):
-  """The points of the target chain a func_artillery shells, from its target on, as the game finds them."""
-  named = {k.get("targetname"): k for k, _ in entities}
-  first = named.get(keys.get("target"))
-  if not first:
-    return []
-  team = first.get("team")
-  chain = [k for k, _ in entities if team and k.get("team") == team and k.get("classname") == "info_notnull"]
-  chain = chain or [first]
-  return [tuple(float(v) for v in k["origin"].split()[:2]) for k in chain]
 
 
 def facing(x, y, targets):
@@ -309,10 +311,12 @@ def facing(x, y, targets):
   return round(math.degrees(math.atan2(my - y, mx - x))) % 360
 
 
-def find(land, name, team, guns, want, pieces, targets, taken):
+def find(land, name, team, guns, want, stretch, pieces, taken):
   """The site nearest the wanted point that the guns may stand at, and the angle they face."""
   np = land.np
   from terrainfu.sites import Site
+  targets = land.targets(team, stretch) if stretch else []
+  reach = land.targets(team, (stretch[0] - STRETCH, stretch[1] + STRETCH)) if stretch else []
   candidates = []
   for r in np.arange(0.0, SEARCH + 1, 10.0):
     steps = max(1, int(2 * math.pi * r / 10.0))
@@ -323,9 +327,9 @@ def find(land, name, team, guns, want, pieces, targets, taken):
       if not why:
         candidates.append((r + SLOPE_COST * max(0.0, slope - LEVEL), x, y, angle, slope))
   for _, x, y, angle, slope in sorted(candidates):
-    if targets:
-      site = Site(x, y, angle, guns)
-      if any(land.reaches(p, px, py, angle, targets) for p, (px, py) in zip(pieces, site.pieces())):
+    if reach:
+      places = Site(x, y, angle, guns).pieces()
+      if any(land.reaches(p, px, py, angle, reach) for p in pieces for px, py in places):
         continue
     return round(x), round(y), angle, slope
   raise SystemExit(f"gun_sites: no site for {name} within {SEARCH:.0f} m of {want}")
@@ -334,91 +338,32 @@ def find(land, name, team, guns, want, pieces, targets, taken):
 def main(argv=None):
   p = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
   p.add_argument("--tools", default=os.path.join(ROOT, "..", "quetoo", "src", "tools"), help="quetoo's src/tools")
-  p.add_argument("--dry-run", action="store_true", help="find the sites and say what would move, writing nothing")
+  p.add_argument("--dry-run", action="store_true", help="find the sites and say where, writing nothing")
   args = p.parse_args(argv)
   land = Land(os.path.abspath(args.tools))
-  from terrainfu.sites import Site
 
-  scenarios = {}
-  for name in sorted(os.listdir(SCENARIOS)):
-    if name.endswith(".ent"):
-      scenarios[name] = list(read_entities(os.path.join(SCENARIOS, name)))
-
-  # the sites as they were written last, so that the guns are found where this stood them, as well as where they
-  # stood before it
-  written = {}
-  listed = os.path.join(MAPS, "cappy-sites.txt")
-  if os.path.exists(listed):
-    for line in open(listed):
-      words, _, comment = line.partition("#")
-      if len(words.split()) == 4:
-        x, y, angle, guns = words.split()
-        written[comment.strip()] = Site(float(x), float(y), float(angle), int(guns)).pieces()
-
-  def slot(keys, places):
-    """Which of the places, one to a piece, the entity stands at, the nearest within half a battery's spacing;
-    or None."""
-    if "origin" not in keys:
-      return None
-    x, y = (float(v) for v in keys["origin"].split()[:2])
-    near = [(math.hypot(x - px, y - py), k) for k, spots in enumerate(places) for px, py in spots]
-    d, k = min(near)
-    return k if d < 9.0 else None
-
-  lines, moves, taken = [], {name: [] for name in scenarios}, []
-  for name, team, guns, want, old in SITES:
-    cls = "func_artillery" if guns > 1 else "func_flak"
-    places = [[o] + ([written[name][k]] if name in written else []) for k, o in enumerate(old)]
-    found = [(scenario, keys, span, slot(keys, places)) for scenario, (_, entities) in scenarios.items()
-             for keys, span in entities if keys.get("classname") == f"{cls}_team{team}"]
-    found = [f for f in found if f[3] is not None]
-    pieces, targets = [], []
-    for scenario, keys, span, k in found:
-      if guns > 1 and not targets:
-        targets = targets_of(scenarios[scenario][1], keys)
-    if guns > 1:
-      # the battery's pieces, in the order they stood, the first the one named
-      models = {k: re.sub(r".*/", "", keys.get("model", "light-gun")).replace(".obj", "") for _, keys, _, k in found}
-      if len(models) != guns or not targets:
-        raise SystemExit(f"gun_sites: {name} has no battery of {guns} standing at {old} with targets")
-      pieces = [models[k] for k in range(guns)]
-    x, y, angle, slope = find(land, name, team, guns, want, pieces, targets, taken)
+  lines, taken = [], []
+  for name, team, guns, want, stretch, pieces in SITES:
+    x, y, angle, slope = find(land, name, team, guns, want, stretch, pieces, taken)
     taken.append((x, y))
-    site = Site(x, y, angle, guns)
-    road = float(land.sample(land.road, x, y)[0])
     lines.append(f"{x} {y} {angle} {guns}  # {name}")
-    spots = site.pieces()
-    for scenario, keys, span, k in found:
-      moves[scenario].append((span, spots[k], angle, keys))
+    road = float(land.sample(land.road, x, y)[0])
     detail = ""
-    if targets:
-      d = [math.hypot(tx - x, ty - y) for tx, ty in targets]
-      detail = f", {min(d) / 1000:.1f} to {max(d) / 1000:.1f} km from its targets"
+    if stretch:
+      reach = land.targets(team, (stretch[0] - STRETCH, stretch[1] + STRETCH))
+      d = [math.hypot(tx - x, ty - y) for tx, ty in reach]
+      detail = f", {min(d) / 1000:.1f} to {max(d) / 1000:.1f} km from its trench, for {', '.join(pieces)}"
     print(f"{name}: {x} {y}, facing {angle}, {road:.0f} m from the road, {slope:.1f} deg across, "
-          f"{math.hypot(x - want[0], y - want[1]):.0f} m "
-          f"from where it was wanted{detail}; {len(found)} guns in {len({f[0] for f in found})} scenarios", file=sys.stderr)
+          f"{math.hypot(x - want[0], y - want[1]):.0f} m from where it was wanted{detail}", file=sys.stderr)
 
   if args.dry_run:
     return 0
 
-  header = ["# cappy's gun sites, beside its roads, where scripts/aces/gun_sites.py stands every scenario's artillery and",
-            "# anti-aircraft guns: X Y ANGLE GUNS, as terrainfu ground --sites paints them. Made by gun_sites.py: edit",
-            "# SITES there, and run it again, rather than this."]
+  header = ["# cappy's gun sites, beside its roads, where scripts/aces/cappy_guns.py stands every scenario's artillery",
+            "# and anti-aircraft guns: X Y ANGLE GUNS, and the site's name, as terrainfu ground --sites paints them.",
+            "# Made by scripts/aces/gun_sites.py: edit SITES there, and run it again, rather than this."]
   open(os.path.join(MAPS, "cappy-sites.txt"), "w").write("\n".join(header + lines) + "\n")
-
-  for scenario, edits in moves.items():
-    if not edits:
-      continue
-    path = os.path.join(SCENARIOS, scenario)
-    text = scenarios[scenario][0]
-    for (start, end), (x, y), angle, keys in sorted(edits, key=lambda e: -e[0][0]):
-      z = keys["origin"].split()[2]
-      block = set_key(text[start:end], "origin", f"{x:.0f} {y:.0f} {z}")
-      if "angle" in keys:
-        block = set_key(block, "angle", f"{angle}")
-      text = text[:start] + block + text[end:]
-    open(path, "w").write(text)
-    print(f"gun_sites: moved {len(edits)} guns in {scenario}", file=sys.stderr)
+  print(f"gun_sites: wrote {len(lines)} sites", file=sys.stderr)
   return 0
 
 

@@ -133,30 +133,176 @@
 	"aircraft" "albatros-d5"
 }
 
-// The anti-aircraft defences. Each team's kite balloons are guarded, as the war guarded them, by an
-// anti-aircraft gun some 650 m to 1.1 km behind each, by the nearest road, whose flak reaches their height
-// and above, and by a machine gun nest beside each winch, against an aircraft that comes down low on it or
-// on the balloon as it is hauled down; and each aerodrome by two machine gun nests beside its field. The
-// balloons hang at 800 m, beneath the cloud, nearer the nests' reach than in the summer. The guns are
-// unnamed, and marked by what they are on the chart and among the markers. They stand beside the roads, at
-// gun sites that the ground shows from the air (src/aces/maps/cappy-sites.txt), level and clear of woods,
-// rivers, buildings and no man's land; the machine gun nests stand by the winches and the fields, as they
-// did. The field gun's model stands in for both until they have their own. See func_flak and
-// func_machine_gun_nest in the entity definitions.
+// The guns, which scripts/aces/cappy_guns.py stands at cappy's gun sites beside its roads
+// (src/aces/maps/cappy-sites.txt), where the ground shows their clearings, tracks and pits from the air.
+// The Entente: four guns, two 18-pounders, a 4.5-inch howitzer and a 6-inch howitzer, in the Bray battery,
+// the Proyart howitzer and the Corbie heavy battery; two anti-aircraft guns; and four machine gun nests.
+// The Central Powers: four guns, two 18-pounders, a 4.5-inch howitzer and a 6-inch howitzer, in the
+// Becquincourt battery, the Herbecourt howitzer and the Cappy heavy battery; two anti-aircraft guns; and
+// four machine gun nests. Each battery shells the enemy's front-line trench, a round at a time, each piece
+// its own way along the same chain of targets, and its first piece is named, and marked on the chart and
+// among the markers. The Central Powers' own pieces are not modelled: the British 18-pounder, 4.5-inch and
+// 6-inch stand in for the 7.7 cm FK 96 n.A., the 10.5 cm leFH 16 and the 15 cm sFH 13. A 6-inch howitzer
+// scores 5 points to destroy, as an aircraft does. Each team's anti-aircraft guns stand behind its kite
+// balloons, as the war guarded them, or by the road past its field; its machine gun nests by the balloons'
+// winches, against an aircraft that comes down low on one or on the balloon as it is hauled down, and
+// beside its field, as the squadrons posted their Lewis guns and their Maxims about them. They are unnamed,
+// and marked by what they are, and the field gun's model stands in for both until they have their own. The
+// balloons hang at 800 m, beneath the cloud, nearer the nests' reach than in the summer. See
+// func_artillery, func_flak and func_machine_gun_nest in the entity definitions.
 
-// The Entente's southern balloon, at -4300 -2600: its anti-aircraft gun, and the machine gun by its winch
+// Bray battery: two 18-pounders, shelling the Central Powers' trench from y 3750 to 5000
+{
+	"classname" "func_artillery_team1"
+	"name" "Bray battery"
+	"model" "models/mapobjects/artillery/light-gun/light-gun.obj"
+	"origin" "-4529 5236 1000"
+	"angle" "350"
+	"target" "bray_battery_1"
+}
+{
+	"classname" "func_artillery_team1"
+	"model" "models/mapobjects/artillery/light-gun/light-gun.obj"
+	"origin" "-4525 5256 1000"
+	"angle" "350"
+	"target" "bray_battery_4"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "bray_battery_1"
+	"team" "bray_battery"
+	"origin" "416 3750 1000"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "bray_battery_2"
+	"team" "bray_battery"
+	"origin" "376 4000 1000"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "bray_battery_3"
+	"team" "bray_battery"
+	"origin" "321 4250 1000"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "bray_battery_4"
+	"team" "bray_battery"
+	"origin" "250 4500 1000"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "bray_battery_5"
+	"team" "bray_battery"
+	"origin" "170 4750 1000"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "bray_battery_6"
+	"team" "bray_battery"
+	"origin" "99 5000 1000"
+}
+
+// Proyart howitzer: a 4.5-inch howitzer, shelling the Central Powers' trench from y -1250 to 0
+{
+	"classname" "func_artillery_team1"
+	"name" "Proyart howitzer"
+	"model" "models/mapobjects/artillery/field-howitzer/field-howitzer.obj"
+	"origin" "-4075 -541 1000"
+	"angle" "355"
+	"target" "proyart_howitzer_1"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "proyart_howitzer_1"
+	"team" "proyart_howitzer"
+	"origin" "242 -1250 1000"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "proyart_howitzer_2"
+	"team" "proyart_howitzer"
+	"origin" "155 -1000 1000"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "proyart_howitzer_3"
+	"team" "proyart_howitzer"
+	"origin" "91 -750 1000"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "proyart_howitzer_4"
+	"team" "proyart_howitzer"
+	"origin" "52 -500 1000"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "proyart_howitzer_5"
+	"team" "proyart_howitzer"
+	"origin" "-20 -250 1000"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "proyart_howitzer_6"
+	"team" "proyart_howitzer"
+	"origin" "-12 0 1000"
+}
+
+// Corbie heavy battery: a 6-inch howitzer, shelling the Central Powers' trench from y 1000 to 2250
+{
+	"classname" "func_artillery_team1"
+	"name" "Corbie heavy battery"
+	"model" "models/mapobjects/artillery/heavy-howitzer/heavy-howitzer.obj"
+	"origin" "-5556 2140 1000"
+	"angle" "357"
+	"target" "corbie_heavy_battery_1"
+	"points" "5"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "corbie_heavy_battery_1"
+	"team" "corbie_heavy_battery"
+	"origin" "107 1000 1000"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "corbie_heavy_battery_2"
+	"team" "corbie_heavy_battery"
+	"origin" "139 1250 1000"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "corbie_heavy_battery_3"
+	"team" "corbie_heavy_battery"
+	"origin" "202 1500 1000"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "corbie_heavy_battery_4"
+	"team" "corbie_heavy_battery"
+	"origin" "313 1750 1000"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "corbie_heavy_battery_5"
+	"team" "corbie_heavy_battery"
+	"origin" "313 2000 1000"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "corbie_heavy_battery_6"
+	"team" "corbie_heavy_battery"
+	"origin" "337 2250 1000"
+}
+
+// The Entente's anti-aircraft guns, at their gun sites, and machine gun nests
 {
 	"classname" "func_flak_team1"
 	"origin" "-4724 -1918 1000"
 	"angle" "0"
 }
-{
-	"classname" "func_machine_gun_nest_team1"
-	"origin" "-4540 -2750 1000"
-	"angle" "0"
-}
-
-// The Entente's middle balloon, at -3400 400: its anti-aircraft gun, and the machine gun by its winch
 {
 	"classname" "func_flak_team1"
 	"origin" "-4148 760 1000"
@@ -164,35 +310,14 @@
 }
 {
 	"classname" "func_machine_gun_nest_team1"
+	"origin" "-4540 -2750 1000"
+	"angle" "0"
+}
+{
+	"classname" "func_machine_gun_nest_team1"
 	"origin" "-3400 660 1000"
 	"angle" "0"
 }
-
-// The Central Powers' southern balloon, at 4300 -2900: its anti-aircraft gun, and the machine gun by its winch
-{
-	"classname" "func_flak_team2"
-	"origin" "5417 -2810 1000"
-	"angle" "180"
-}
-{
-	"classname" "func_machine_gun_nest_team2"
-	"origin" "4420 -2840 1000"
-	"angle" "180"
-}
-
-// The Central Powers' middle balloon, at 3300 100: its anti-aircraft gun, and the machine gun by its winch
-{
-	"classname" "func_flak_team2"
-	"origin" "3731 599 1000"
-	"angle" "180"
-}
-{
-	"classname" "func_machine_gun_nest_team2"
-	"origin" "3420 160 1000"
-	"angle" "180"
-}
-
-// Bertangles: the machine gun nests beside its field
 {
 	"classname" "func_machine_gun_nest_team1"
 	"origin" "-6800 3060 1000"
@@ -204,7 +329,173 @@
 	"angle" "0"
 }
 
-// Cappy: the machine gun nests beside its field
+// Becquincourt battery: two 18-pounders, shelling the Entente's trench from y 1500 to 2750
+{
+	"classname" "func_artillery_team2"
+	"name" "Becquincourt battery"
+	"model" "models/mapobjects/artillery/light-gun/light-gun.obj"
+	"origin" "4441 2089 1000"
+	"angle" "182"
+	"target" "becquincourt_battery_1"
+}
+{
+	"classname" "func_artillery_team2"
+	"model" "models/mapobjects/artillery/light-gun/light-gun.obj"
+	"origin" "4441 2069 1000"
+	"angle" "182"
+	"target" "becquincourt_battery_4"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "becquincourt_battery_1"
+	"team" "becquincourt_battery"
+	"origin" "-384 1500 1000"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "becquincourt_battery_2"
+	"team" "becquincourt_battery"
+	"origin" "-266 1750 1000"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "becquincourt_battery_3"
+	"team" "becquincourt_battery"
+	"origin" "-202 2000 1000"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "becquincourt_battery_4"
+	"team" "becquincourt_battery"
+	"origin" "-178 2250 1000"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "becquincourt_battery_5"
+	"team" "becquincourt_battery"
+	"origin" "-99 2500 1000"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "becquincourt_battery_6"
+	"team" "becquincourt_battery"
+	"origin" "-44 2750 1000"
+}
+
+// Herbecourt howitzer: a 4.5-inch howitzer, shelling the Entente's trench from y -4500 to -3250
+{
+	"classname" "func_artillery_team2"
+	"name" "Herbecourt howitzer"
+	"model" "models/mapobjects/artillery/field-howitzer/field-howitzer.obj"
+	"origin" "4276 -4994 1000"
+	"angle" "165"
+	"target" "herbecourt_howitzer_1"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "herbecourt_howitzer_1"
+	"team" "herbecourt_howitzer"
+	"origin" "-210 -4500 1000"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "herbecourt_howitzer_2"
+	"team" "herbecourt_howitzer"
+	"origin" "-131 -4250 1000"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "herbecourt_howitzer_3"
+	"team" "herbecourt_howitzer"
+	"origin" "-4 -4000 1000"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "herbecourt_howitzer_4"
+	"team" "herbecourt_howitzer"
+	"origin" "67 -3750 1000"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "herbecourt_howitzer_5"
+	"team" "herbecourt_howitzer"
+	"origin" "123 -3500 1000"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "herbecourt_howitzer_6"
+	"team" "herbecourt_howitzer"
+	"origin" "162 -3250 1000"
+}
+
+// Cappy heavy battery: a 6-inch howitzer, shelling the Entente's trench from y -2250 to -1000
+{
+	"classname" "func_artillery_team2"
+	"name" "Cappy heavy battery"
+	"model" "models/mapobjects/artillery/heavy-howitzer/heavy-howitzer.obj"
+	"origin" "6590 -1500 1000"
+	"angle" "179"
+	"target" "cappy_heavy_battery_1"
+	"points" "5"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "cappy_heavy_battery_1"
+	"team" "cappy_heavy_battery"
+	"origin" "83 -2250 1000"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "cappy_heavy_battery_2"
+	"team" "cappy_heavy_battery"
+	"origin" "44 -2000 1000"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "cappy_heavy_battery_3"
+	"team" "cappy_heavy_battery"
+	"origin" "-4 -1750 1000"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "cappy_heavy_battery_4"
+	"team" "cappy_heavy_battery"
+	"origin" "-75 -1500 1000"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "cappy_heavy_battery_5"
+	"team" "cappy_heavy_battery"
+	"origin" "-162 -1250 1000"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "cappy_heavy_battery_6"
+	"team" "cappy_heavy_battery"
+	"origin" "-266 -1000 1000"
+}
+
+// The Central Powers' anti-aircraft guns, at their gun sites, and machine gun nests
+{
+	"classname" "func_flak_team2"
+	"origin" "5417 -2810 1000"
+	"angle" "180"
+}
+{
+	"classname" "func_flak_team2"
+	"origin" "3731 599 1000"
+	"angle" "180"
+}
+{
+	"classname" "func_machine_gun_nest_team2"
+	"origin" "4420 -2840 1000"
+	"angle" "180"
+}
+{
+	"classname" "func_machine_gun_nest_team2"
+	"origin" "3420 160 1000"
+	"angle" "180"
+}
 {
 	"classname" "func_machine_gun_nest_team2"
 	"origin" "6550 1040 1000"

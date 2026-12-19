@@ -84,16 +84,183 @@
 	"aircraft" "fokker-d7"
 }
 
-// The anti-aircraft defences of the fields against the night raids: two anti-aircraft guns about each
-// team's aerodrome, as the guns stood about the railheads, the dumps and the fields behind the Somme, and
-// two machine gun nests beside its field, against a raider that comes down low to bomb it. By the light of
-// the full moon their crews see a bomber some 1,200 m off, or farther by the flashes of its guns, or as it
-// burns; no searchlight is modelled. The anti-aircraft guns stand beside the road past each field, 800 m to
-// 1.2 km from its middle, at gun sites that the ground shows from the air (src/aces/maps/cappy-sites.txt).
-// The kite balloons are hauled down, and none is guarded. The guns are unnamed, and marked by what they
-// are. See func_flak and func_machine_gun_nest in the entity definitions.
+// The guns, which scripts/aces/cappy_guns.py stands at cappy's gun sites beside its roads
+// (src/aces/maps/cappy-sites.txt), where the ground shows their clearings, tracks and pits from the air.
+// The Entente: five guns, two 18-pounders, two 4.5-inch howitzers and a 6-inch howitzer, in the Etinehem
+// battery, the Suzanne howitzers and the Corbie heavy howitzer; three anti-aircraft guns; and four machine
+// gun nests. The Central Powers: five guns, two 18-pounders, two 4.5-inch howitzers and a 6-inch howitzer,
+// in the Flaucourt battery, the Herbecourt howitzers and the Barleux heavy battery; three anti-aircraft
+// guns; and four machine gun nests. Each battery shells the enemy's front-line trench, a round at a time,
+// each piece its own way along the same chain of targets, and its first piece is named, and marked on the
+// chart and among the markers. The Central Powers' own pieces are not modelled: the British 18-pounder,
+// 4.5-inch and 6-inch stand in for the 7.7 cm FK 96 n.A., the 10.5 cm leFH 16 and the 15 cm sFH 13. A
+// 6-inch howitzer scores 5 points to destroy, as an aircraft does. Each team's anti-aircraft guns stand
+// behind its kite balloons, as the war guarded them, or by the road past its field; its machine gun nests
+// by the balloons' winches, against an aircraft that comes down low on one or on the balloon as it is
+// hauled down, and beside its field, as the squadrons posted their Lewis guns and their Maxims about them.
+// They are unnamed, and marked by what they are, and the field gun's model stands in for both until they
+// have their own. By night each team's anti-aircraft guns stand about its aerodrome against the raids, as
+// they stood about the railheads, the dumps and the fields behind the Somme, and its machine gun nests
+// beside its field and its batteries, against a raider that comes down low. By the light of the full moon
+// their crews see a bomber some 1,200 m off, or farther by the flashes of its guns, or as it burns; no
+// searchlight is modelled. The kite balloons are hauled down, and none is guarded. The batteries fire on
+// through the night, and their flashes show for kilometres. See func_artillery, func_flak and
+// func_machine_gun_nest in the entity definitions.
 
-// Bertangles: its two anti-aircraft guns, and the machine gun nests beside its field
+// Etinehem battery: two 18-pounders, shelling the Central Powers' trench from y 3750 to 5000
+{
+	"classname" "func_artillery_team1"
+	"name" "Etinehem battery"
+	"model" "models/mapobjects/artillery/light-gun/light-gun.obj"
+	"origin" "-4529 5236 1000"
+	"angle" "350"
+	"target" "etinehem_battery_1"
+}
+{
+	"classname" "func_artillery_team1"
+	"model" "models/mapobjects/artillery/light-gun/light-gun.obj"
+	"origin" "-4525 5256 1000"
+	"angle" "350"
+	"target" "etinehem_battery_4"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "etinehem_battery_1"
+	"team" "etinehem_battery"
+	"origin" "416 3750 1000"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "etinehem_battery_2"
+	"team" "etinehem_battery"
+	"origin" "376 4000 1000"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "etinehem_battery_3"
+	"team" "etinehem_battery"
+	"origin" "321 4250 1000"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "etinehem_battery_4"
+	"team" "etinehem_battery"
+	"origin" "250 4500 1000"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "etinehem_battery_5"
+	"team" "etinehem_battery"
+	"origin" "170 4750 1000"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "etinehem_battery_6"
+	"team" "etinehem_battery"
+	"origin" "99 5000 1000"
+}
+
+// Suzanne howitzers: two 4.5-inch howitzers, shelling the Central Powers' trench from y -4000 to -2750
+{
+	"classname" "func_artillery_team1"
+	"name" "Suzanne howitzers"
+	"model" "models/mapobjects/artillery/field-howitzer/field-howitzer.obj"
+	"origin" "-4095 -3560 1000"
+	"angle" "359"
+	"target" "suzanne_howitzers_1"
+}
+{
+	"classname" "func_artillery_team1"
+	"model" "models/mapobjects/artillery/field-howitzer/field-howitzer.obj"
+	"origin" "-4095 -3540 1000"
+	"angle" "359"
+	"target" "suzanne_howitzers_4"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "suzanne_howitzers_1"
+	"team" "suzanne_howitzers"
+	"origin" "559 -4000 1000"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "suzanne_howitzers_2"
+	"team" "suzanne_howitzers"
+	"origin" "590 -3750 1000"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "suzanne_howitzers_3"
+	"team" "suzanne_howitzers"
+	"origin" "630 -3500 1000"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "suzanne_howitzers_4"
+	"team" "suzanne_howitzers"
+	"origin" "646 -3250 1000"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "suzanne_howitzers_5"
+	"team" "suzanne_howitzers"
+	"origin" "654 -3000 1000"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "suzanne_howitzers_6"
+	"team" "suzanne_howitzers"
+	"origin" "622 -2750 1000"
+}
+
+// Corbie heavy howitzer: a 6-inch howitzer, shelling the Central Powers' trench from y 1500 to 2750
+{
+	"classname" "func_artillery_team1"
+	"name" "Corbie heavy howitzer"
+	"model" "models/mapobjects/artillery/heavy-howitzer/heavy-howitzer.obj"
+	"origin" "-5556 2140 1000"
+	"angle" "357"
+	"target" "corbie_heavy_howitzer_1"
+	"points" "5"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "corbie_heavy_howitzer_1"
+	"team" "corbie_heavy_howitzer"
+	"origin" "202 1500 1000"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "corbie_heavy_howitzer_2"
+	"team" "corbie_heavy_howitzer"
+	"origin" "313 1750 1000"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "corbie_heavy_howitzer_3"
+	"team" "corbie_heavy_howitzer"
+	"origin" "313 2000 1000"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "corbie_heavy_howitzer_4"
+	"team" "corbie_heavy_howitzer"
+	"origin" "337 2250 1000"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "corbie_heavy_howitzer_5"
+	"team" "corbie_heavy_howitzer"
+	"origin" "392 2500 1000"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "corbie_heavy_howitzer_6"
+	"team" "corbie_heavy_howitzer"
+	"origin" "432 2750 1000"
+}
+
+// The Entente's anti-aircraft guns, at their gun sites, and machine gun nests
 {
 	"classname" "func_flak_team1"
 	"origin" "-6405 2630 1000"
@@ -102,6 +269,11 @@
 {
 	"classname" "func_flak_team1"
 	"origin" "-7295 2620 1000"
+	"angle" "0"
+}
+{
+	"classname" "func_flak_team1"
+	"origin" "-4148 760 1000"
 	"angle" "0"
 }
 {
@@ -114,8 +286,171 @@
 	"origin" "-6380 3580 1000"
 	"angle" "0"
 }
+{
+	"classname" "func_machine_gun_nest_team1"
+	"origin" "-4513 5325 1000"
+	"angle" "0"
+}
+{
+	"classname" "func_machine_gun_nest_team1"
+	"origin" "-5559 2080 1000"
+	"angle" "0"
+}
 
-// Cappy: its two anti-aircraft guns, and the machine gun nests beside its field
+// Flaucourt battery: two 18-pounders, shelling the Entente's trench from y -250 to 1000
+{
+	"classname" "func_artillery_team2"
+	"name" "Flaucourt battery"
+	"model" "models/mapobjects/artillery/light-gun/light-gun.obj"
+	"origin" "3618 1410 1000"
+	"angle" "191"
+	"target" "flaucourt_battery_1"
+}
+{
+	"classname" "func_artillery_team2"
+	"model" "models/mapobjects/artillery/light-gun/light-gun.obj"
+	"origin" "3622 1390 1000"
+	"angle" "191"
+	"target" "flaucourt_battery_4"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "flaucourt_battery_1"
+	"team" "flaucourt_battery"
+	"origin" "-472 -250 1000"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "flaucourt_battery_2"
+	"team" "flaucourt_battery"
+	"origin" "-480 0 1000"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "flaucourt_battery_3"
+	"team" "flaucourt_battery"
+	"origin" "-495 250 1000"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "flaucourt_battery_4"
+	"team" "flaucourt_battery"
+	"origin" "-495 500 1000"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "flaucourt_battery_5"
+	"team" "flaucourt_battery"
+	"origin" "-495 750 1000"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "flaucourt_battery_6"
+	"team" "flaucourt_battery"
+	"origin" "-440 1000 1000"
+}
+
+// Herbecourt howitzers: two 4.5-inch howitzers, shelling the Entente's trench from y -4500 to -3250
+{
+	"classname" "func_artillery_team2"
+	"name" "Herbecourt howitzers"
+	"model" "models/mapobjects/artillery/field-howitzer/field-howitzer.obj"
+	"origin" "4276 -4994 1000"
+	"angle" "165"
+	"target" "herbecourt_howitzers_1"
+}
+{
+	"classname" "func_artillery_team2"
+	"model" "models/mapobjects/artillery/field-howitzer/field-howitzer.obj"
+	"origin" "4270 -5014 1000"
+	"angle" "165"
+	"target" "herbecourt_howitzers_4"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "herbecourt_howitzers_1"
+	"team" "herbecourt_howitzers"
+	"origin" "-210 -4500 1000"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "herbecourt_howitzers_2"
+	"team" "herbecourt_howitzers"
+	"origin" "-131 -4250 1000"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "herbecourt_howitzers_3"
+	"team" "herbecourt_howitzers"
+	"origin" "-4 -4000 1000"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "herbecourt_howitzers_4"
+	"team" "herbecourt_howitzers"
+	"origin" "67 -3750 1000"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "herbecourt_howitzers_5"
+	"team" "herbecourt_howitzers"
+	"origin" "123 -3500 1000"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "herbecourt_howitzers_6"
+	"team" "herbecourt_howitzers"
+	"origin" "162 -3250 1000"
+}
+
+// Barleux heavy battery: a 6-inch howitzer, shelling the Entente's trench from y -1750 to -500
+{
+	"classname" "func_artillery_team2"
+	"name" "Barleux heavy battery"
+	"model" "models/mapobjects/artillery/heavy-howitzer/heavy-howitzer.obj"
+	"origin" "6590 -1500 1000"
+	"angle" "179"
+	"target" "barleux_heavy_battery_1"
+	"points" "5"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "barleux_heavy_battery_1"
+	"team" "barleux_heavy_battery"
+	"origin" "-4 -1750 1000"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "barleux_heavy_battery_2"
+	"team" "barleux_heavy_battery"
+	"origin" "-75 -1500 1000"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "barleux_heavy_battery_3"
+	"team" "barleux_heavy_battery"
+	"origin" "-162 -1250 1000"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "barleux_heavy_battery_4"
+	"team" "barleux_heavy_battery"
+	"origin" "-266 -1000 1000"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "barleux_heavy_battery_5"
+	"team" "barleux_heavy_battery"
+	"origin" "-329 -750 1000"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "barleux_heavy_battery_6"
+	"team" "barleux_heavy_battery"
+	"origin" "-400 -500 1000"
+}
+
+// The Central Powers' anti-aircraft guns, at their gun sites, and machine gun nests
 {
 	"classname" "func_flak_team2"
 	"origin" "5797 980 1000"
@@ -127,6 +462,11 @@
 	"angle" "180"
 }
 {
+	"classname" "func_flak_team2"
+	"origin" "3731 599 1000"
+	"angle" "180"
+}
+{
 	"classname" "func_machine_gun_nest_team2"
 	"origin" "6550 1040 1000"
 	"angle" "180"
@@ -134,5 +474,15 @@
 {
 	"classname" "func_machine_gun_nest_team2"
 	"origin" "6250 1560 1000"
+	"angle" "180"
+}
+{
+	"classname" "func_machine_gun_nest_team2"
+	"origin" "3628 1361 1000"
+	"angle" "180"
+}
+{
+	"classname" "func_machine_gun_nest_team2"
+	"origin" "4294 -4927 1000"
 	"angle" "180"
 }

@@ -22,7 +22,7 @@
 // - The Central Powers: the Albatros D.Va, which stands in for the D.I and D.II; and the Albatros
 //   B.II, the unarmed two-seater, as the armed C-types are not yet flown in aces.
 //
-// Fields and air starts only: the weather and the sky are a first guess, and the balloons are the
+// Fields, air starts and guns: the weather and the sky are a first guess, and the balloons are the
 // map's.
 //
 // Mission objectives that would suit it (see GitHub issue #1229; none is built yet): combat air
@@ -71,4 +71,307 @@
 	"classname" "func_aerodrome_team2"
 	"targetname" "air_dompierre"
 	"aircraft" "albatros-d5"
+}
+
+// The guns, which scripts/aces/cappy_guns.py stands at cappy's gun sites beside its roads
+// (src/aces/maps/cappy-sites.txt), where the ground shows their clearings, tracks and pits from the air.
+// The Entente: four guns, two 18-pounders and two 4.5-inch howitzers, in the Bray battery and the Vaux
+// howitzers; three anti-aircraft guns; and four machine gun nests. The Central Powers: four guns, two
+// 18-pounders and two 4.5-inch howitzers, in the Eclusier battery and the Biaches howitzers; three
+// anti-aircraft guns; and four machine gun nests. Each battery shells the enemy's front-line trench, a
+// round at a time, each piece its own way along the same chain of targets, and its first piece is named,
+// and marked on the chart and among the markers. The Central Powers' own pieces are not modelled: the
+// British 18-pounder, 4.5-inch and 6-inch stand in for the 7.7 cm FK 96 n.A., the 10.5 cm leFH 16 and the
+// 15 cm sFH 13. A 6-inch howitzer scores 5 points to destroy, as an aircraft does. Each team's
+// anti-aircraft guns stand behind its kite balloons, as the war guarded them, or by the road past its
+// field; its machine gun nests by the balloons' winches, against an aircraft that comes down low on one or
+// on the balloon as it is hauled down, and beside its field, as the squadrons posted their Lewis guns and
+// their Maxims about them. They are unnamed, and marked by what they are, and the field gun's model stands
+// in for both until they have their own. See func_artillery, func_flak and func_machine_gun_nest in the
+// entity definitions.
+
+// Bray battery: two 18-pounders, shelling the Central Powers' trench from y 3500 to 4750
+{
+	"classname" "func_artillery_team1"
+	"name" "Bray battery"
+	"model" "models/mapobjects/artillery/light-gun/light-gun.obj"
+	"origin" "-4529 5236 1000"
+	"angle" "350"
+	"target" "bray_battery_1"
+}
+{
+	"classname" "func_artillery_team1"
+	"model" "models/mapobjects/artillery/light-gun/light-gun.obj"
+	"origin" "-4525 5256 1000"
+	"angle" "350"
+	"target" "bray_battery_4"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "bray_battery_1"
+	"team" "bray_battery"
+	"origin" "440 3500 1000"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "bray_battery_2"
+	"team" "bray_battery"
+	"origin" "416 3750 1000"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "bray_battery_3"
+	"team" "bray_battery"
+	"origin" "376 4000 1000"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "bray_battery_4"
+	"team" "bray_battery"
+	"origin" "321 4250 1000"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "bray_battery_5"
+	"team" "bray_battery"
+	"origin" "250 4500 1000"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "bray_battery_6"
+	"team" "bray_battery"
+	"origin" "170 4750 1000"
+}
+
+// Vaux howitzers: two 4.5-inch howitzers, shelling the Central Powers' trench from y -4000 to -2750
+{
+	"classname" "func_artillery_team1"
+	"name" "Vaux howitzers"
+	"model" "models/mapobjects/artillery/field-howitzer/field-howitzer.obj"
+	"origin" "-4095 -3560 1000"
+	"angle" "359"
+	"target" "vaux_howitzers_1"
+}
+{
+	"classname" "func_artillery_team1"
+	"model" "models/mapobjects/artillery/field-howitzer/field-howitzer.obj"
+	"origin" "-4095 -3540 1000"
+	"angle" "359"
+	"target" "vaux_howitzers_4"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "vaux_howitzers_1"
+	"team" "vaux_howitzers"
+	"origin" "559 -4000 1000"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "vaux_howitzers_2"
+	"team" "vaux_howitzers"
+	"origin" "590 -3750 1000"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "vaux_howitzers_3"
+	"team" "vaux_howitzers"
+	"origin" "630 -3500 1000"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "vaux_howitzers_4"
+	"team" "vaux_howitzers"
+	"origin" "646 -3250 1000"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "vaux_howitzers_5"
+	"team" "vaux_howitzers"
+	"origin" "654 -3000 1000"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "vaux_howitzers_6"
+	"team" "vaux_howitzers"
+	"origin" "622 -2750 1000"
+}
+
+// The Entente's anti-aircraft guns, at their gun sites, and machine gun nests
+{
+	"classname" "func_flak_team1"
+	"origin" "-3300 2400 1000"
+	"angle" "0"
+}
+{
+	"classname" "func_flak_team1"
+	"origin" "-4724 -1918 1000"
+	"angle" "0"
+}
+{
+	"classname" "func_flak_team1"
+	"origin" "-6405 2630 1000"
+	"angle" "0"
+}
+{
+	"classname" "func_machine_gun_nest_team1"
+	"origin" "-4540 -2750 1000"
+	"angle" "0"
+}
+{
+	"classname" "func_machine_gun_nest_team1"
+	"origin" "-3400 660 1000"
+	"angle" "0"
+}
+{
+	"classname" "func_machine_gun_nest_team1"
+	"origin" "-2750 2830 1000"
+	"angle" "0"
+}
+{
+	"classname" "func_machine_gun_nest_team1"
+	"origin" "-6380 3580 1000"
+	"angle" "0"
+}
+
+// Eclusier battery: two 18-pounders, shelling the Entente's trench from y 3750 to 5000
+{
+	"classname" "func_artillery_team2"
+	"name" "Eclusier battery"
+	"model" "models/mapobjects/artillery/light-gun/light-gun.obj"
+	"origin" "3397 4060 1000"
+	"angle" "179"
+	"target" "eclusier_battery_1"
+}
+{
+	"classname" "func_artillery_team2"
+	"model" "models/mapobjects/artillery/light-gun/light-gun.obj"
+	"origin" "3397 4040 1000"
+	"angle" "179"
+	"target" "eclusier_battery_4"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "eclusier_battery_1"
+	"team" "eclusier_battery"
+	"origin" "-52 3750 1000"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "eclusier_battery_2"
+	"team" "eclusier_battery"
+	"origin" "-115 4000 1000"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "eclusier_battery_3"
+	"team" "eclusier_battery"
+	"origin" "-186 4250 1000"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "eclusier_battery_4"
+	"team" "eclusier_battery"
+	"origin" "-258 4500 1000"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "eclusier_battery_5"
+	"team" "eclusier_battery"
+	"origin" "-345 4750 1000"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "eclusier_battery_6"
+	"team" "eclusier_battery"
+	"origin" "-400 5000 1000"
+}
+
+// Biaches howitzers: two 4.5-inch howitzers, shelling the Entente's trench from y -250 to 1000
+{
+	"classname" "func_artillery_team2"
+	"name" "Biaches howitzers"
+	"model" "models/mapobjects/artillery/field-howitzer/field-howitzer.obj"
+	"origin" "3618 1410 1000"
+	"angle" "191"
+	"target" "biaches_howitzers_1"
+}
+{
+	"classname" "func_artillery_team2"
+	"model" "models/mapobjects/artillery/field-howitzer/field-howitzer.obj"
+	"origin" "3622 1390 1000"
+	"angle" "191"
+	"target" "biaches_howitzers_4"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "biaches_howitzers_1"
+	"team" "biaches_howitzers"
+	"origin" "-472 -250 1000"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "biaches_howitzers_2"
+	"team" "biaches_howitzers"
+	"origin" "-480 0 1000"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "biaches_howitzers_3"
+	"team" "biaches_howitzers"
+	"origin" "-495 250 1000"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "biaches_howitzers_4"
+	"team" "biaches_howitzers"
+	"origin" "-495 500 1000"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "biaches_howitzers_5"
+	"team" "biaches_howitzers"
+	"origin" "-495 750 1000"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "biaches_howitzers_6"
+	"team" "biaches_howitzers"
+	"origin" "-440 1000 1000"
+}
+
+// The Central Powers' anti-aircraft guns, at their gun sites, and machine gun nests
+{
+	"classname" "func_flak_team2"
+	"origin" "5417 -2810 1000"
+	"angle" "180"
+}
+{
+	"classname" "func_flak_team2"
+	"origin" "3731 599 1000"
+	"angle" "180"
+}
+{
+	"classname" "func_flak_team2"
+	"origin" "5797 980 1000"
+	"angle" "180"
+}
+{
+	"classname" "func_machine_gun_nest_team2"
+	"origin" "4420 -2840 1000"
+	"angle" "180"
+}
+{
+	"classname" "func_machine_gun_nest_team2"
+	"origin" "3420 160 1000"
+	"angle" "180"
+}
+{
+	"classname" "func_machine_gun_nest_team2"
+	"origin" "2720 2660 1000"
+	"angle" "180"
+}
+{
+	"classname" "func_machine_gun_nest_team2"
+	"origin" "6550 1040 1000"
+	"angle" "180"
 }
