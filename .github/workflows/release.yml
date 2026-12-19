@@ -1,9 +1,24 @@
 name: Release
 
+# A tag v* releases the data. Its archive, aces-data.zip, is published as this repository's latest
+# release, which a fresh Aces installation downloads and unpacks into its data directory. The
+# installer then syncs the bucket's aces/ file by file, which publish.yml updates on every push to
+# main, so an installation is always as current as main, whichever release it started from.
+#
+# A dry run builds the archive as an artifact of the run, and releases and publishes nothing.
+
 on:
   push:
     tags: [ "v*" ]
   workflow_dispatch:
+    inputs:
+      version:
+        description: 'Version tag to release (e.g. v1.0.0)'
+        required: true
+      dry_run:
+        description: 'Build the archive, but release and publish nothing'
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -11,6 +26,9 @@ permissions:
 jobs:
   release:
     runs-on: ubuntu-latest
+
+    env:
+      VERSION: ${{ github.event.inputs.version || github.ref_name }}
 
     steps:
     - name: Checkout
@@ -22,7 +40,7 @@ jobs:
       run: make manifest
 
     - name: Configure AWS Credentials
-      if: ${{ vars.ACES_DATA_S3_BUCKET != '' }}
+      if: ${{ vars.ACES_DATA_S3_BUCKET != '' && !inputs.dry_run }}
       uses: aws-actions/configure-aws-credentials@v4
       with:
         aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
@@ -30,17 +48,33 @@ jobs:
         aws-region: us-east-1
 
     - name: Publish to S3
-      if: ${{ vars.ACES_DATA_S3_BUCKET != '' }}
+      if: ${{ vars.ACES_DATA_S3_BUCKET != '' && !inputs.dry_run }}
       run: aws s3 sync --delete target/ ${{ vars.ACES_DATA_S3_BUCKET }}
 
+    # The installer unpacks the archive into its data directory, so its root is the game directory,
+    # aces/, which holds its manifest.mf. The engine looks for it by this name: PRODUCT_DATA_ARCHIVE
+    # in quetoo's configure.ac.
     - name: Build data archive
-      run: make zip
-
-    - name: Create release
       run: |
-        gh release create ${{ github.ref_name }} \
-          --title "Aces Data ${{ github.ref_name }}" \
-          --notes "Game data for Aces ${{ github.ref_name }}." \
-          aces-data.zip
+        make zip
+        unzip -l aces-data.zip aces/manifest.mf
+
+    - name: Upload data archive artifact
+      if: ${{ inputs.dry_run }}
+      uses: actions/upload-artifact@v7
+      with:
+        name: aces-data
+        path: aces-data.zip
+        retention-days: 7
+
+    # A pushed tag is released as it is; a dispatched version is tagged on the commit that was built
+    - name: Create release
+      if: ${{ !inputs.dry_run }}
       env:
         GH_TOKEN: ${{ github.token }}
+      run: |
+        gh release create "$VERSION" \
+          --target ${{ github.sha }} \
+          --title "Aces Data $VERSION" \
+          --notes "Game data for Aces $VERSION." \
+          aces-data.zip

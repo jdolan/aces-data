@@ -39,7 +39,7 @@ $(foreach game,$(GAMES),$(eval $(call GAME_MAPS,$(game))))
 .PHONY: maps
 maps: $(PK3S)
 
-ACES_DATA_S3_BUCKET ?= s3://aces-data
+ACES_DATA_S3_BUCKET ?= s3://wickedoldgames-aces-data
 
 # Every game directory, with or without maps. The installer reads each one's
 # manifest.mf, so every game directory MUST have one.

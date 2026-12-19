@@ -23,12 +23,19 @@ on 2026-12-18:
 - `scripts/map-fu/` and `manifest.py` are copied from `quetoo-data`. A fix to either belongs in
   both.
 
-## Aces still falls back on Quetoo's content
+## An installed Aces has none of Quetoo's content
 
-The engine mounts `default/` beneath every game directory, so an asset that is not in
-`target/aces/` silently loads from `../quetoo-data/target/default/`. Nothing fails while both
-checkouts are installed. Until Aces ships as its own product, with its own copy of everything it
-needs, a file removed here may still load from there, and a file aces needs may exist only there.
+The engine mounts `default/` beneath every game directory, so where both checkouts are installed,
+an asset that is not in `target/aces/` silently loads from `../quetoo-data/target/default/`. An
+installed Aces has no such fallback: its installer syncs `aces` alone (`PRODUCT_DATA_GAMES` in
+`../quetoo/configure.ac`), and its `default/` holds only the engine's shaders and menus. A file
+that aces needs MUST be here.
+
+Run into cappy against Quetoo's `default/` on 2026-12-19, the Aces client opened nothing from it
+but Quetoo's `practice-*.lst` and the footsteps `players/common/step_default_*.wav` and
+`step_grass_*.wav`, which every material resolves. Without them each map warns that its footsteps
+have no samples, and nothing else changes: a pilot never walks fast enough to make one. They are
+quetoo-data's, under CC BY-SA 4.0, so copying them here needs Jay's word.
 
 ## A push to `main` will be a release
 
@@ -39,9 +46,14 @@ the push up at its next start-up.
 
 - You MUST NOT push to `main` unless Jay asks you to.
 - You MUST NOT edit `manifest.mf` by hand. CI owns it.
-- A tag `v*` runs `release.yml`, which builds `aces-data.zip`.
-- The engine's installer does not sync `aces` yet: `installerGames` in
-  `../quetoo/src/common/installer.c` lists `default` and `ctf`.
+- A tag `v*` runs `release.yml`, which publishes `target/` to the bucket too, and releases
+  `aces-data.zip` as this repository's latest release. A fresh Aces installation starts from that
+  archive, by that name, and it MUST hold `aces/manifest.mf` at its root. It holds only what is
+  committed: a map whose pk3 is not committed is not in it.
+- An Aces build syncs `aces` file by file from `https://wickedoldgames-aces-data.s3.amazonaws.com`,
+  the bucket `wickedoldgames-aces-data`, which `ACES_DATA_S3_BUCKET` names. An Aces release and a
+  data release are independent: the installer takes whatever this repository's latest release is,
+  then brings it up to the bucket, which is always `main`.
 
 ## Maps ship as pk3s
 

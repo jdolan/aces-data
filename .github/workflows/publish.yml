@@ -33,7 +33,7 @@ jobs:
         git push
 
     # Nothing is published until the repository variable ACES_DATA_S3_BUCKET names a bucket,
-    # e.g. s3://aces-data, and the AWS secrets are set.
+    # s3://wickedoldgames-aces-data, and the AWS secrets are set.
     - name: Publish to S3
       if: ${{ vars.ACES_DATA_S3_BUCKET != '' }}
       env:
