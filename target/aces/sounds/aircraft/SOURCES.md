@@ -1,8 +1,8 @@
-# Aircraft engine sounds: sources
+# Aircraft sounds: sources
 
-Every engine sound in this directory, where it came from, and on what terms. This is their one
-record: the FlightGear sounds' records, which were `target/aces/docs/sounds-*.txt`, are folded in
-below.
+Every engine sound in this directory, and the sounds of a crash, where they came from, and on what
+terms. This is their one record: the FlightGear sounds' records, which were
+`target/aces/docs/sounds-*.txt`, are folded in below.
 
 ## The rotaries, from the Shuttleworth Trust's engine runs
 
@@ -113,6 +113,42 @@ No recording of an engine turned over without catching, or of one knocking, was 
 serve: the CC0 ones on Freesound were cars' and modern aircraft's electric starters, a car's rod
 knock, which is not detonation, or effects from the old Hollywood studio libraries, which this
 repository does not take.
+
+## A crash
+
+`crash/` holds what an aircraft sounds like as it crashes: the client game plays them where one
+strikes the ground. They are made by `scripts/aces/crash.py` (`python3 -I scripts/aces/crash.py
+target/aces/sounds/aircraft`; it needs numpy and scipy). Mono, 16 bit, 44.1 kHz.
+
+| File | What it is | Made from |
+|---|---|---|
+| `crash/crunch.wav` | an airframe of wood, wire and fabric breaking up against the ground, 1.8 s | synthesized |
+| `crash/fire.wav` | its spilled fuel and its wood burning, a loop of 4 s | synthesized |
+
+`crash/crunch.wav` is the blow, a low sweep from 75 to 38 Hz under a burst of noise below 180 Hz;
+120 cracks of its spars and ribs splintering, each a click of noise and two or three damped modes
+of wood between 350 Hz and 3.5 kHz, thick in the first half second and thinning out over the next;
+its fabric tearing, noise between 0.9 and 4 kHz fluttering at 25 to 45 Hz; and eight duller knocks
+of the wreckage falling back. The client game plays it over the bomb's burst, `weapons/common/
+explosion.wav`, which stands for its fuel going up. Its peaks are at -1 dBFS.
+
+`crash/fire.wav` is a roar of noise below 220 Hz that swells and sinks, a hiss of noise between 2
+and 7 kHz, and a crackle of about 28 snaps a second, each a click and two damped modes between 1.2
+and 5 kHz. Every part of it repeats over its 4 s, so that it loops without a seam. It is at -20 dBFS
+RMS.
+
+Both have no source and no third party; they are this repository's own work, and are dedicated to
+the public domain under CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/).
+
+SHA-256 (made with numpy 2.4.2 and scipy 1.17.1; other versions may round the last bit of some
+samples differently):
+
+- `crash/crunch.wav`: `222953909766bcc0ab518761f63fa7f55ef6371eb4a11ab76c0d4b53e61b793c`
+- `crash/fire.wav`: `8e6d64cbfa6141c54b67c8a101e95a0798060eec43ab89194335dee7d3989880`
+
+Recordings of crashes, which are of modern aircraft and cars, or are effects from the old Hollywood
+studio libraries, were not looked for: an airframe of wood and fabric breaking up is no sound any
+of them makes.
 
 ## The Clerget of FlightGear's Sopwith Camel
 
