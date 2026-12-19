@@ -2,7 +2,7 @@
 	diffusemap aircraft/sopwith-camel/wood1_a04040
 	normalmap aircraft/sopwith-camel/wood1_norm
 	roughness 1.25
-	hardness 2.5
-	specularity 2
+	hardness 1
+	specularity 3.25
 	specularmap aircraft/sopwith-camel/wood1_spec
 }

@@ -195,3 +195,17 @@ camel_plan's texels, so the engine found no tangent for them: each now takes a p
 wing skin's density, its width along v and its height along u, as its side walls are laid out, in
 plain linen between two rib tapes (u 0.5494 to 0.5614, v 0.80 to 0.8624), from 6 new vt lines after
 the others. A reconversion would take the walls' old mapping back, and needs that edit again.
+
+Detail layers (2026-12-19), by scripts/aces/acdetail.py from scripts/aces/detail/sopwith-camel.py. The
+clean skins, the albedo that the liveries paint over, are kept in src/aces/aircraft/sopwith-camel/ with
+their clean relief and a class mask, <skin>_class.png, of what each texel is made of: here aluminium,
+blued, brass, lacquer, leather, linen, steel, wood. Over each skin, and each livery of it (aero148,
+barker, brown, painted over the clean skin by aclivery.py's Painter), the script lays grime, wear,
+scratches, repairs, mud, castor oil, soot, pitting, grain and heat, and writes the shipped albedo, one
+normal map that every livery shares, and a specular map: a PNG whose rgb is the specular colour (hardness
+1) and whose alpha is the gloss, which the engine reads as a scale of the material's specularity, so that
+each class shines with a highlight of its own. Its Clerget rotary throws its castor oil aft under the
+cowl and along the fuselage. Its fittings are FlightGear's tiling textures, one class each, and their
+tinted copies (brushed_alloy_171414, ...) take their maps and shine. The centre section's cutout walls
+take camel_plan's linen at their own UVs (2026-12-19). The Vickers' flat colours are blued, its fittings
+steel.

@@ -1,8 +1,10 @@
 {
 	diffusemap aircraft/sopwith-camel/screw-brass-csk
 	roughness 1.25
-	hardness 4
+	hardness 1
 	specularity 3
 	surface "alpha_test"
 	alpha_test 0.5
+	normalmap aircraft/sopwith-camel/screw-brass-csk_norm
+	specularmap aircraft/sopwith-camel/screw-brass-csk_spec
 }

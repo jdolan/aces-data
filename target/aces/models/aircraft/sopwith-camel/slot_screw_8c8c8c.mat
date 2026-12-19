@@ -2,8 +2,8 @@
 	diffusemap aircraft/sopwith-camel/slot_screw_8c8c8c
 	normalmap aircraft/sopwith-camel/slot_screw_norm
 	roughness 1.25
-	hardness 3
-	specularity 2
+	hardness 1
+	specularity 2.75
 	surface "alpha_test"
 	alpha_test 0.5
 	specularmap aircraft/sopwith-camel/slot_screw_spec

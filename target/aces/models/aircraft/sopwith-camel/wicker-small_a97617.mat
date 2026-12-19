@@ -1,6 +1,8 @@
 {
 	diffusemap aircraft/sopwith-camel/wicker-small_a97617
 	roughness 1.25
-	hardness 1.5
-	specularity 1.5
+	hardness 1
+	specularity 1.25
+	normalmap aircraft/sopwith-camel/wicker-small_a97617_norm
+	specularmap aircraft/sopwith-camel/wicker-small_a97617_spec
 }

@@ -1,6 +1,8 @@
 {
 	diffusemap aircraft/sopwith-camel/horsehair_5f4026
 	roughness 1.25
-	hardness 1.5
-	specularity 1.5
+	hardness 1
+	specularity 1.25
+	normalmap aircraft/sopwith-camel/horsehair_5f4026_norm
+	specularmap aircraft/sopwith-camel/horsehair_5f4026_spec
 }
