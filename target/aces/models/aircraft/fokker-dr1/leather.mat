@@ -1,6 +1,8 @@
 {
 	diffusemap aircraft/fokker-dr1/leather
 	roughness 1.5
-	hardness 1.5
-	specularity 1.5
+	hardness 1
+	specularity 1.25
+	normalmap aircraft/fokker-dr1/leather_norm
+	specularmap aircraft/fokker-dr1/leather_spec
 }

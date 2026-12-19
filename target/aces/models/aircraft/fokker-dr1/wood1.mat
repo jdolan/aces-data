@@ -1,6 +1,8 @@
 {
 	diffusemap aircraft/fokker-dr1/wood1
 	roughness 1.5
-	hardness 2.5
-	specularity 2
+	hardness 1
+	specularity 3.25
+	normalmap aircraft/fokker-dr1/wood1_norm
+	specularmap aircraft/fokker-dr1/wood1_spec
 }

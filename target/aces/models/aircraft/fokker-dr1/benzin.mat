@@ -1,8 +1,10 @@
 {
 	diffusemap aircraft/fokker-dr1/benzin
-	roughness 0
-	hardness 2
+	roughness 1
+	hardness 1
 	specularity 2
 	surface "alpha_test"
 	alpha_test 0.5
+	normalmap aircraft/fokker-dr1/benzin_norm
+	specularmap aircraft/fokker-dr1/benzin_spec
 }

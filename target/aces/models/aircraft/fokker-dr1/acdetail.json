@@ -1,0 +1,115 @@
+{
+ "benzin": {
+  "classes": {
+   "paint": 1.0
+  },
+  "default": {
+   "gloss_median": 64.5,
+   "spec_mean": 0.253
+  },
+  "specularity": 2.0
+ },
+ "brushed_alloy": {
+  "classes": {
+   "aluminium": 1.0
+  },
+  "default": {
+   "gloss_median": 101.8,
+   "spec_mean": 0.531
+  },
+  "specularity": 2.25
+ },
+ "cylinder": {
+  "classes": {
+   "iron": 1.0
+  },
+  "default": {
+   "gloss_median": 75.3,
+   "spec_mean": 0.287
+  },
+  "specularity": 3.25
+ },
+ "dirtmap": {
+  "classes": {
+   "paint": 1.0
+  },
+  "default": {
+   "gloss_median": 65.6,
+   "spec_mean": 0.26
+  },
+  "specularity": 2.25
+ },
+ "dr1": {
+  "classes": {
+   "aluminium": 0.0153,
+   "lacquer": 0.0184,
+   "linen": 0.5677,
+   "paint": 0.015,
+   "wood": 0.0061
+  },
+  "default": {
+   "gloss_median": 18.3,
+   "spec_mean": 0.121
+  },
+  "factory": {
+   "gloss_median": 18.3,
+   "spec_mean": 0.121
+  },
+  "jacobs": {
+   "gloss_median": 18.3,
+   "spec_mean": 0.121
+  },
+  "jasta18": {
+   "gloss_median": 18.3,
+   "spec_mean": 0.121
+  },
+  "jasta26": {
+   "gloss_median": 18.3,
+   "spec_mean": 0.121
+  },
+  "lothar": {
+   "gloss_median": 18.3,
+   "spec_mean": 0.121
+  },
+  "richthofen": {
+   "gloss_median": 18.3,
+   "spec_mean": 0.121
+  },
+  "specularity": 3.25,
+  "voss": {
+   "gloss_median": 18.3,
+   "spec_mean": 0.121
+  }
+ },
+ "leather": {
+  "classes": {
+   "leather": 1.0
+  },
+  "default": {
+   "gloss_median": 19.8,
+   "spec_mean": 0.138
+  },
+  "specularity": 1.25
+ },
+ "palette": {
+  "classes": {
+   "blued": 0.375,
+   "steel": 0.625
+  },
+  "default": {
+   "gloss_median": 156.8,
+   "spec_mean": 0.426
+  },
+  "specularity": 2.75
+ },
+ "wood1": {
+  "classes": {
+   "lacquer": 1.0
+  },
+  "default": {
+   "gloss_median": 290.3,
+   "spec_mean": 0.382
+  },
+  "specularity": 3.25
+ }
+}

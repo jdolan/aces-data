@@ -163,3 +163,17 @@ Since 2026-12-19 the ribs are smooth ridges, the D.VII's style (ridge() in surfa
 where they were stitched tapes: Jay keeps the tapes for the Camel and the S.E.5a alone. Their
 strength draws them as the D.IV's, whatever the recipe's roughness, and gentler where ribs stand
 closer than 0.30 m.
+
+Detail layers (2026-12-19), by scripts/aces/acdetail.py from scripts/aces/detail/fokker-dr1.py. The clean
+skins, the albedo that the liveries paint over, are kept in src/aces/aircraft/fokker-dr1/ with their
+clean relief and a class mask, <skin>_class.png, of what each texel is made of: here aluminium, blued,
+iron, lacquer, leather, linen, paint, steel, wood. Over each skin, and each livery of it (factory,
+jacobs, jasta18, jasta26, lothar, richthofen, voss, painted over the clean skin by aclivery.py's
+Painter), the script lays grime, wear, scratches, repairs, mud, castor oil, soot, pitting, grain and
+heat, and writes the shipped albedo, one normal map that every livery shares, and a specular map: a PNG
+whose rgb is the specular colour (hardness 1) and whose alpha is the gloss, which the engine reads as a
+scale of the material's specularity, so that each class shines with a highlight of its own. Its Oberursel
+rotary throws its castor oil aft under the cowl and along the fuselage. Its default wears the factory
+livery (the liveries recipe's DEFAULT_LIVERY): dr1.mat names its maps. Its fittings are FlightGear's
+tiling textures, one class each, and their tinted copies (brushed_alloy_ccb24c, dirtmap_0f131d,
+wood1_ee80ee, ...) take their maps and shine.
