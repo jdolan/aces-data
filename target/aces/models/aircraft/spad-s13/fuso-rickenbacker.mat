@@ -1,8 +1,8 @@
 {
 	diffusemap aircraft/spad-s13/fuso-rickenbacker
 	roughness 2.5
-	hardness 2
-	specularity 1.5
+	hardness 1
+	specularity 3.25
 	normalmap aircraft/spad-s13/fuso_norm
-	specularmap aircraft/spad-s13/fuso-rickenbacker_spec
+	specularmap aircraft/spad-s13/fuso_spec
 }

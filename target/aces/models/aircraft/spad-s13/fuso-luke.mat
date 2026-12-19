@@ -1,8 +1,8 @@
 {
 	diffusemap aircraft/spad-s13/fuso-luke
 	roughness 2.5
-	hardness 2
-	specularity 1.5
+	hardness 1
+	specularity 3.25
 	normalmap aircraft/spad-s13/fuso_norm
-	specularmap aircraft/spad-s13/fuso-luke_spec
+	specularmap aircraft/spad-s13/fuso_spec
 }
