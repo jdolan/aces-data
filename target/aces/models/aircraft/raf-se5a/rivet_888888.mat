@@ -1,6 +1,8 @@
 {
 	diffusemap aircraft/raf-se5a/rivet_888888
 	roughness 1.25
-	hardness 3
-	specularity 2
+	hardness 1
+	specularity 2.75
+	normalmap aircraft/raf-se5a/rivet_888888_norm
+	specularmap aircraft/raf-se5a/rivet_888888_spec
 }
