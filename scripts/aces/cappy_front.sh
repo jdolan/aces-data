@@ -1,8 +1,10 @@
 #!/bin/sh
 # Draws cappy's front, no man's land, and paints it into the map again: the front's mask, the terrain map
-# without the woods the front has shelled, the grass mask without the grass, and the ground texture with its
+# without the woods the front has shelled, the grass mask without the grass, the ground texture with its
 # normal and specular maps, summer's as cappy-ground and each other season's as cappy-ground_<season>, with _norm
-# and _spec after the season: the engine looks for the season's first, and falls back to summer's.
+# and _spec after the season (the engine looks for the season's first, and falls back to summer's), and the chart
+# the game's map draws, with the front's trenches, wire and shelled ground on it. Whatever else the mask comes to
+# touch must be drawn again here too, or it goes stale when the front moves.
 #
 #   cappy_front.sh
 #
@@ -16,7 +18,10 @@
 #
 # The terrain map's woods are cleared in the front so that misc_vegetation, which plants trees by its green, plants
 # none there. The shipped terrain map is therefore the source's with the front's woods cleared: if the source map is
-# drawn again with `terrainfu map`, run this again.
+# drawn again with `terrainfu map`, run this again. The ground and the chart are painted from the source's, and clear
+# the woods themselves by the mask, the chart drawing those that stood as shattered.
+#
+# The chart also draws the buildings the shipped cappy.map stands, so make the map first if they have moved.
 set -e
 root=$(cd "$(dirname "$0")/../.." && pwd)
 terrainfu=${TERRAINFU:-terrainfu}
@@ -39,3 +44,6 @@ for season in autumn winter spring; do
     --terrain "$maps/cappy-terrain.png" --front "$maps/cappy-front.png" --pixels 4096 --cell 184 --season $season \
     --normalmap "$textures/cappy-ground_${season}_norm.jpg" --specularmap "$textures/cappy-ground_${season}_spec.jpg"
 done
+$terrainfu chart "$maps/cappy-heightmap.png" "$shipped/cappy-chart.jpg" --size $size $size --z-range 0 800 \
+  --terrain "$maps/cappy-terrain.png" --front "$maps/cappy-front.png" --map "$shipped/cappy.map" \
+  --buildings "$root/target/aces/models/mapobjects/buildings/buildings.json" --pixels 4096

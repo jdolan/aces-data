@@ -85,9 +85,9 @@ bsp: all
 # No man's land runs north to south through the middle, between the teams' places and over 5 km from each:
 # cratered, trench-cut ground, 300 to 600 m across between the trenches. Its mask, cappy-front.png, is drawn
 # from a few points by scripts/aces/cappy_front.sh, which paints it into everything it touches: the shipped
-# terrain map, with the front's woods cleared so that no tree is planted there; the grass mask; and the ground
-# texture in each season. The rule here for summer's ground takes the mask too, so that a make paints the front
-# as the script does.
+# terrain map, with the front's woods cleared so that no tree is planted there; the grass mask; the ground
+# texture in each season; and the chart. The rules here for summer's ground and for the chart take the mask
+# too, so that a make paints the front as the script does.
 #
 # Six thousand trees of five species stand in the terrain map's thirty woods, a few hundred metres
 # across, and about a third of them stand alone in the fields. They are not in the map: cappy-entities.map
@@ -167,12 +167,15 @@ $(GAME)/maps/%-terrain.png: %-terrain.png
 
 # the client game draws the map from this chart: the whole terrain, north up, as a hand-drawn trench map of paper, relief,
 # contours, woods, rivers, roads, buildings and a kilometre grid, which terrainfu chart paints from the heightmap, the
-# terrain map and the buildings the generated map stands. The names, marks and letters are not in it; the game draws them
-# over it, live, by the map's chart_bounds and info_landmarks. It is committed, as the ground texture is
-$(GAME)/maps/cappy-chart.jpg: cappy-heightmap.png cappy-terrain.png $(GAME)/maps/cappy.map $(GAME)/models/mapobjects/buildings/buildings.json \
-		Makefile $(TOOLS)/terrainfu/chart.py
-	$(TERRAINFU) chart $< $@ --size $(CAPPY_SIZE) --z-range $(CAPPY_Z) --terrain cappy-terrain.png --map $(GAME)/maps/cappy.map \
-	--buildings $(GAME)/models/mapobjects/buildings/buildings.json --pixels $(CHART_PIXELS)
+# terrain map and the buildings the generated map stands; and the front, by its mask, as the trench maps of the war drew
+# it: both teams' trenches and wire, in the same ink, over shelled ground, and the woods it has cleared, shattered. It
+# clears them from the source terrain map by the mask, as cappy_front.sh clears the shipped one. The names, marks and
+# letters are not in it; the game draws them over it, live, by the map's chart_bounds and info_landmarks. It is
+# committed, as the ground texture is
+$(GAME)/maps/cappy-chart.jpg: cappy-heightmap.png cappy-terrain.png cappy-front.png $(GAME)/maps/cappy.map \
+		$(GAME)/models/mapobjects/buildings/buildings.json Makefile $(TOOLS)/terrainfu/chart.py $(TOOLS)/terrainfu/front.py
+	$(TERRAINFU) chart $< $@ --size $(CAPPY_SIZE) --z-range $(CAPPY_Z) --terrain cappy-terrain.png --front cappy-front.png \
+	--map $(GAME)/maps/cappy.map --buildings $(GAME)/models/mapobjects/buildings/buildings.json --pixels $(CHART_PIXELS)
 
 # the client game grows the grass where this says, which is the fields: what the terrain map leaves
 # once its roads, villages, woods and rivers are taken, which it has no channel of its own for
