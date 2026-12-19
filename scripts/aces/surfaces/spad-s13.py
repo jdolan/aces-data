@@ -2,7 +2,7 @@
 
 X-Plane's OBJ8 names no parts, so each texture's faces are split by where they lie on the model, in
 spad-s13.obj's axes: x toward the nose, y up, z toward the left wing."""
-from common import CLASSES, TAPE
+from common import CLASSES, ridge
 
 AIRCRAFT = 'spad-s13'
 
@@ -10,6 +10,10 @@ AIRCRAFT = 'spad-s13'
 # the change the maps make to the wings at 0.087 of their brightness at 1; this brings it to about
 # 0.17, the D.IV's (the D.VII's is 0.19). See LIVERIES.md.
 ROUGHNESS = 2.5
+# but for the wings', which Jay lowered from 2.5 to 1 in game, in every livery (2026-12-17), when they
+# had tapes. Their ridges are still drawn for 2.5, so that they show about as much as the tapes did at
+# the 1 Jay chose: a mean tilt of 6.4 degrees, where the tapes' was 7.4.
+WING_ROUGHNESS = 1.0
 
 # SPAD_XIII.zip, extracted: X-Plane's own `SPAD XIII` directory. Each texture here is the original
 # that the shipped one was upscaled from.
@@ -34,15 +38,14 @@ SKINS = {
             ('struts and wires', None, 'strut'),
         ],
         # The paint's ribs are a row of faint lines 0.156 m apart, the clearest under the upper wing.
-        ribs=[dict(TAPE, name='wings', objects=r'wing$', span='z', stations='comb', spacing=0.156,
-                   sag=0.001, strength=4.9, min_island=100000)],
+        ribs=[ridge(ROUGHNESS, name='wings', objects=r'wing$', span='z', stations='comb', spacing=0.156, min_island=100000)],
     ),
     'stab': dict(
         source='objects/STAB.png', material='aircraft/spad-s13/stab', diffuse=UP + 'STAB_ultrasharp-4x.png',
         parts=[('tailplane and elevator', None, 'ribbed')],
         # Faint lines 0.258 m apart, found under the tailplane, where they are clearest.
-        ribs=[dict(TAPE, name='tailplane', objects=r'^tailplane', span='z', stations='comb', spacing=0.258,
-                   strength=5.6, min_island=100000)],
+        ribs=[ridge(ROUGHNESS, name='tailplane', objects=r'^tailplane', span='z', stations='comb', spacing=0.258,
+                   min_island=100000)],
     ),
     'fuso': dict(
         source='objects/FUSO.png', material='aircraft/spad-s13/fuso', diffuse=UP + 'FUSO_ultrasharp-4x.png',
@@ -54,8 +57,8 @@ SKINS = {
             ('cowl and panels', lambda P, N: P['x'] > 1.2, 'metal'),
             ('fuselage', None, 'fabric'),
         ],
-        ribs=[dict(TAPE, name='fin and rudder', objects=r'^fin and rudder$', span='y', spacing=0.2,
-                   offset=0.0, strength=4.2)],
+        ribs=[ridge(ROUGHNESS, name='fin and rudder', objects=r'^fin and rudder$', span='y', spacing=0.2,
+                   offset=0.0)],
     ),
     'dentro': dict(
         source='objects/DENTRO.png', material='aircraft/spad-s13/dentro',
@@ -73,7 +76,8 @@ SKINS = {
 }
 
 MATERIALS = [
-    (r'(ali|stab|fuso)(-[A-Za-z0-9_-]+)?', dict(hardness=2.0, specularity=1.5)),     # and their liveries'
+    (r'ali(-[A-Za-z0-9_-]+)?', dict(hardness=2.0, specularity=1.5, roughness=WING_ROUGHNESS)),  # and its liveries'
+    (r'(stab|fuso)(-[A-Za-z0-9_-]+)?', dict(hardness=2.0, specularity=1.5)),     # and their liveries'
     (r'dentro', dict(hardness=2.0, specularity=1.5)),
     (r'cockpit', dict(hardness=3.0, specularity=2.0)),
     (r'panel', dict(hardness=2.0, specularity=2.0)),

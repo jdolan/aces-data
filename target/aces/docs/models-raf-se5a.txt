@@ -163,3 +163,8 @@ coordinates and materials, and the airframe is the same less them: the script pr
 face, before it writes either. Run in the data's checkout, with Q its path, after acparts.py and
 acwheels.py:
     python3 $Q/scripts/aces/acbreak.py WORK raf-se5a
+
+Since 2026-12-19 the rib tapes are half as high (0.9 mm) on softer shoulders (10 mm), with stitches
+of 0.4 mm, at a strength of 5, where they were 1.8 mm, 8 mm, 0.6 mm and 8: as the engine draws them
+their shoulders stand at about 40 degrees, not 73, and the stitches at 20, not 48, which read as
+rivets.

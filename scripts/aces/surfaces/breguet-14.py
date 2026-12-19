@@ -1,5 +1,5 @@
 """The Breguet 14: what each of its parts is made of, and how each looks. See acsurfaces.py."""
-from common import CLASSES, TAPE
+from common import CLASSES, ridge
 
 AIRCRAFT = 'breguet-14'
 
@@ -31,7 +31,7 @@ SKINS = {
             (r'.', 'strut'),
         ],
         # The paint's ribs are faint lines about 0.345 m apart: an even comb, laid on each island.
-        ribs=[dict(TAPE, name='wings and tail', objects=r'/(ailesH|ailesB|ailes2|aileron[DG]|direction|profondeur)$',
+        ribs=[ridge(ROUGHNESS, name='wings and tail', objects=r'/(ailesH|ailesB|ailes2|aileron[DG]|direction|profondeur)$',
                    span='z', stations='comb', spacing=0.345, min_island=20000)],
     ),
     'interior': dict(source='Interior/interior.png', material='aircraft/breguet-14/interior',

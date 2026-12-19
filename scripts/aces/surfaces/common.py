@@ -31,9 +31,13 @@ CLASSES = {
 }
 
 # Rib tapes: half-width, its rounded shoulders, height and the sag between ribs, in metres, and the
-# stitches along the chord. strength scales their slopes.
-TAPE = dict(chord='x', tape=0.02, tape_soft=0.008, tape_height=0.0018, sag=0.002, stitch=0.065,
-            stitch_height=0.0006, strength=8.0)
+# stitches along the chord. strength scales their slopes. Only the British machines take them, the
+# Camel, the S.E.5a and the Sopwith Triplane; the rest take smooth ridges (RIDGE). As tuned on the Dr.I
+# (1.8 mm tapes on 8 mm shoulders, 0.6 mm stitches, at 8) their shoulders stood at up to 73 degrees and
+# their stitches at 48 as the engine drew them at a roughness of 1.25, a row of rivets down every rib:
+# now half the height on softer shoulders, at 5: about 40 and 20 degrees, rivets still, but quiet.
+TAPE = dict(chord='x', tape=0.02, tape_soft=0.010, tape_height=0.0009, sag=0.0015, stitch=0.065,
+            stitch_height=0.0004, strength=5.0)
 
 # Smooth ridges, the Fokker D.VII's own maps' style: the fabric rounded over each rib and sagging a
 # little between them, with no tape, stitching or seam. Measured from the D.VII's upper wing as the
@@ -42,3 +46,14 @@ TAPE = dict(chord='x', tape=0.02, tape_soft=0.008, tape_height=0.0018, sag=0.002
 # 3 degrees of flat. A Gaussian of deviation 2.7 cm and 2.9 mm high, at a strength of 8, is that
 # ridge, and 0.5 mm of sag, that bay.
 RIDGE = dict(chord='x', tape_height=0.0, ridge=0.027, ridge_height=0.0029, sag=0.0005, strength=8.0)
+
+# The D.IV's ridges as the engine draws them: RIDGE's strength of 8 at its roughness of 2, the relief
+# Jay chose for it (LIVERIES.md). ridge() gives a recipe of another ROUGHNESS ridges that draw as the
+# D.IV's, and gentler ones where its ribs stand closer than 0.30 m: a ridge's flanks are as steep
+# whatever the spacing, so that close ridges read as corrugation, as the Nieuport 17's tail did
+# (tailplane 0.6 of the wings' strength at 0.19 m, rudder 0.75 at 0.223 m).
+RIDGE_DRAWN = 16.0
+
+
+def ridge(roughness, **kw):
+    return dict(RIDGE, strength=RIDGE_DRAWN / roughness * min(1.0, kw.get('spacing', 0.30) / 0.30), **kw)

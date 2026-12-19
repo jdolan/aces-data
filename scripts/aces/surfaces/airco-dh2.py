@@ -1,5 +1,5 @@
 """The Airco D.H.2: what each of its parts is made of, and how each looks. See acsurfaces.py."""
-from common import CLASSES, TAPE
+from common import CLASSES, ridge
 
 AIRCRAFT = 'airco-dh2'
 
@@ -31,11 +31,11 @@ SKINS = {
             (r'.', 'strut'),
         ],
         ribs=[
-            dict(TAPE, name='wings', objects=r'/(ailes[HB]|aileron[DG][BH])$', span='z', stations='comb',
+            ridge(ROUGHNESS, name='wings', objects=r'/(ailes[HB]|aileron[DG][BH])$', span='z', stations='comb',
                  spacing=0.2575, min_island=20000),
-            dict(TAPE, name='tailplane and elevator', objects=r'/(derive|profondeur)$', span='z', mirror=True,
+            ridge(ROUGHNESS, name='tailplane and elevator', objects=r'/(derive|profondeur)$', span='z', mirror=True,
                  spacing=0.22, offset=0.0),
-            dict(TAPE, name='rudder', objects=r'/direction$', span='y', spacing=0.2, offset=-0.15),
+            ridge(ROUGHNESS, name='rudder', objects=r'/direction$', span='y', spacing=0.2, offset=-0.15),
         ],
     ),
     'interior': dict(source='Interior/interior.png', material='aircraft/airco-dh2/interior',

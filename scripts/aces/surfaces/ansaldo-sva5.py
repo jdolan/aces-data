@@ -1,5 +1,5 @@
 """The Ansaldo SVA.5: what each of its parts is made of, and how each looks. See acsurfaces.py."""
-from common import CLASSES, TAPE
+from common import CLASSES, ridge
 
 AIRCRAFT = 'ansaldo-sva5'
 
@@ -29,12 +29,12 @@ SKINS = {
             (r'.', 'strut'),
         ],
         ribs=[
-            dict(TAPE, name='upper wing', objects=r'/(ailesH|aileron[DG])$', span='z', mirror=True, spacing=0.30,
+            ridge(ROUGHNESS, name='upper wing', objects=r'/(ailesH|aileron[DG])$', span='z', mirror=True, spacing=0.30,
                  offset=0.0),
-            dict(TAPE, name='lower wing', objects=r'/ailesB$', span='z', mirror=True, spacing=0.30, offset=0.414),
-            dict(TAPE, name='tailplane and elevator', objects=r'/(ailes2|profondeur)$', span='z', mirror=True,
+            ridge(ROUGHNESS, name='lower wing', objects=r'/ailesB$', span='z', mirror=True, spacing=0.30, offset=0.414),
+            ridge(ROUGHNESS, name='tailplane and elevator', objects=r'/(ailes2|profondeur)$', span='z', mirror=True,
                  spacing=0.22, offset=0.0),
-            dict(TAPE, name='fin and rudder', objects=r'/(derive|direction)$', span='y', spacing=0.2, offset=0.1),
+            ridge(ROUGHNESS, name='fin and rudder', objects=r'/(derive|direction)$', span='y', spacing=0.2, offset=0.1),
         ],
     ),
     'interior': dict(source='Interior/interior.png', material='aircraft/ansaldo-sva5/interior',

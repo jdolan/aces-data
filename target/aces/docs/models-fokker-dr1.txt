@@ -70,7 +70,7 @@ not their upscales, whose invented grain would read as relief. Each part of dr1.
 and shine of what it is made of, as the AC3D objects that use its texels say: the wings, ailerons,
 axle wing and tail are doped linen over ribs, the fuselage linen over its frame, the cowling, engine
 cover, skid plate, wing mount and wheel covers sheet metal, the struts paint, the propeller varnished
-wood, and the dials printed faces, flat. The wings' rib tapes and their stitching lie where the livery
+wood, and the dials printed faces, flat. The wings' ribs, smooth ridges, lie where the livery
 paints them, found in the texture, island by island, since the wings' undersides share one island and
 the middle and lower wings' tops another; the tail's, unpainted, are drawn every 0.2 m. Generated
 linen and wood grain add fine relief. The leather, wood, alloy and cylinders' fins take a faint relief
@@ -158,3 +158,8 @@ in its coordinates and materials, and the airframe is the same less them: the sc
 for face, before it writes either. Run in the data's checkout, with Q its path, after acparts.py and
 acwheels.py:
     python3 $Q/scripts/aces/acbreak.py WORK fokker-dr1
+
+Since 2026-12-19 the ribs are smooth ridges, the D.VII's style (ridge() in surfaces/common.py),
+where they were stitched tapes: Jay keeps the tapes for the Camel and the S.E.5a alone. Their
+strength draws them as the D.IV's, whatever the recipe's roughness, and gentler where ribs stand
+closer than 0.30 m.

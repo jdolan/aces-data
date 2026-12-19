@@ -98,8 +98,6 @@ SKINS = {
                   parts=[('instrument faces', None, 'gauge')]),
     'clock': dict(source='objects/instruments/clock.png', material='aircraft/nieuport-17/clock',
                   parts=[('clock', None, 'gauge')]),
-    'mirror': dict(source='objects/mirror.png', material='aircraft/nieuport-17/mirror',
-                   parts=[('mirror', None, 'fittings')]),
     'rhone': dict(source='objects/motore.png', material='aircraft/nieuport-17/rhone',
                   parts=[('engine', None, 'fittings')]),
     'propeller': dict(source='objects/elica.png', material='aircraft/nieuport-17/propeller',
@@ -109,7 +107,7 @@ SKINS = {
 MATERIALS = [
     (r'(ali|fuso)(-[A-Za-z0-9_-]+)?', dict(hardness=2.0, specularity=1.5)),     # and their liveries'
     (r'dentro', dict(hardness=2.0, specularity=1.5)),
-    (r'cockpit|mirror', dict(hardness=3.0, specularity=2.0)),
+    (r'cockpit', dict(hardness=3.0, specularity=2.0)),
     (r'rhone', dict(hardness=3.0, specularity=2.0)),
     (r'panel|clock', dict(hardness=2.0, specularity=2.0)),
     (r'propeller', dict(hardness=2.5, specularity=2.0)),

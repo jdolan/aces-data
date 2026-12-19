@@ -2,58 +2,92 @@
  "materials": {
   "cockpit": {
    "hardness": 2.0,
+   "roughness": 1.0,
    "specularity": 1.5
   },
   "dash": {
    "hardness": 2.0,
+   "roughness": 0.0,
    "specularity": 2.0
   },
   "fuselage": {
    "hardness": 2.0,
+   "roughness": 1.0,
+   "specularity": 1.5
+  },
+  "fuselage-black-death": {
+   "hardness": 2.0,
+   "roughness": 1.0,
+   "specularity": 1.5
+  },
+  "fuselage-black-prince": {
+   "hardness": 2.0,
+   "roughness": 1.0,
+   "specularity": 1.5
+  },
+  "fuselage-black-roger": {
+   "hardness": 2.0,
+   "roughness": 1.0,
+   "specularity": 1.5
+  },
+  "fuselage-black-sheep": {
+   "hardness": 2.0,
+   "roughness": 1.0,
    "specularity": 1.5
   },
   "gauges": {
    "hardness": 2.0,
+   "roughness": 0.0,
    "specularity": 2.0
   },
   "gear": {
    "hardness": 2.0,
+   "roughness": 1.0,
    "specularity": 1.5
   },
   "gun": {
    "hardness": 2.5,
+   "roughness": 1.0,
    "specularity": 2.0
   },
   "propeller": {
    "hardness": 2.5,
+   "roughness": 1.0,
    "specularity": 2.0
   },
   "pump": {
    "hardness": 2.0,
+   "roughness": 0.0,
    "specularity": 2.0
   },
   "sight": {
    "hardness": 2.0,
+   "roughness": 0.0,
    "specularity": 2.0
   },
   "sightglass_glass": {
    "hardness": 3.0,
+   "roughness": 0.0,
    "specularity": 6.0
   },
   "tank": {
    "hardness": 2.5,
+   "roughness": 1.0,
    "specularity": 2.0
   },
   "windscreen_glass": {
    "hardness": 3.0,
+   "roughness": 0.0,
    "specularity": 6.0
   },
   "wings": {
    "hardness": 2.0,
+   "roughness": 0.0,
    "specularity": 1.5
   },
   "wires": {
    "hardness": 2.0,
+   "roughness": 0.0,
    "specularity": 1.5
   }
  },

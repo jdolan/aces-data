@@ -1,4 +1,5 @@
 """The Fokker Dr.I: what each of its parts is made of, and how each looks. See acsurfaces.py."""
+from common import ridge
 
 AIRCRAFT = 'fokker-dr1'
 
@@ -42,9 +43,6 @@ CLASSES = {
     'grimy': dict(spec=0.45, grime=0.5),
 }
 
-TAPE = dict(chord='x', tape=0.02, tape_soft=0.008, tape_height=0.0018, sag=0.002, stitch=0.065,
-            stitch_height=0.0006, strength=8.0)
-
 SKINS = {
     'dr1': dict(
         source='dr1.rgb', material='aircraft/fokker-dr1/dr1',
@@ -65,10 +63,10 @@ SKINS = {
         # The wings' ribs where the paint shows them: their undersides share one island of the skin,
         # and the middle and lower wings' tops another. The tail's, unpainted, at a spacing.
         ribs=[
-            dict(TAPE, name='wings', objects=r'/((t|m|l|g)wing|[lr]aileron)_(top|bottom)$', span='z',
+            ridge(ROUGHNESS, name='wings', objects=r'/((t|m|l|g)wing|[lr]aileron)_(top|bottom)$', span='z',
                  stations='paint'),
-            dict(TAPE, name='tailplane and elevator', objects=r'/(hstab|left_elevator|right_elevator)$',
-                 span='z', mirror=True, spacing=0.2, offset=0.0, strength=4.0),
+            ridge(ROUGHNESS, name='tailplane and elevator', objects=r'/(hstab|left_elevator|right_elevator)$',
+                 span='z', mirror=True, spacing=0.2, offset=0.0),
         ],
     ),
 }

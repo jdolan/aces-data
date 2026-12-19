@@ -2,22 +2,22 @@
  "materials": {
   "ali": {
    "hardness": 2.0,
-   "roughness": 2.5,
+   "roughness": 1.0,
    "specularity": 1.5
   },
   "ali-fonck": {
    "hardness": 2.0,
-   "roughness": 2.5,
+   "roughness": 1.0,
    "specularity": 1.5
   },
   "ali-guynemer": {
    "hardness": 2.0,
-   "roughness": 2.5,
+   "roughness": 1.0,
    "specularity": 1.5
   },
   "ali-luke": {
    "hardness": 2.0,
-   "roughness": 2.5,
+   "roughness": 1.0,
    "specularity": 1.5
   },
   "cockpit": {
@@ -82,8 +82,8 @@
     "ribbed": {
      "spec_mean": 0.177,
      "texels": 3175255,
-     "tilt_mean": 9.42,
-     "tilt_p95": 45.72
+     "tilt_mean": 8.03,
+     "tilt_p95": 14.36
     },
     "strut": {
      "spec_mean": 0.298,
@@ -143,8 +143,8 @@
     "ribbed": {
      "spec_mean": 0.171,
      "texels": 324466,
-     "tilt_mean": 9.06,
-     "tilt_p95": 41.96
+     "tilt_mean": 8.75,
+     "tilt_p95": 17.63
     },
     "strut": {
      "spec_mean": 0.3,
@@ -192,8 +192,8 @@
     "ribbed": {
      "spec_mean": 0.18,
      "texels": 2430242,
-     "tilt_mean": 8.41,
-     "tilt_p95": 34.68
+     "tilt_mean": 8.3,
+     "tilt_p95": 20.65
     }
    },
    "diffuse": {

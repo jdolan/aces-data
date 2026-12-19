@@ -2,7 +2,7 @@
 AI bomber, so less polished than the fighters."""
 import os, sys
 import numpy as np
-from common import CLASSES, TAPE
+from common import CLASSES, ridge
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'liveries'))
 import marks
@@ -35,13 +35,13 @@ SKINS = {
             (r'.', 'strut'),
         ],
         ribs=[
-            dict(TAPE, name='upper wing', objects=r'/(aileH[DG]?|aileron[DG])$', span='z', mirror=True,
+            ridge(ROUGHNESS, name='upper wing', objects=r'/(aileH[DG]?|aileron[DG])$', span='z', mirror=True,
                  spacing=0.33, offset=0.0),
-            dict(TAPE, name='lower wing', objects=r'/aileB[DG]?$', span='z', mirror=True, spacing=0.33,
+            ridge(ROUGHNESS, name='lower wing', objects=r'/aileB[DG]?$', span='z', mirror=True, spacing=0.33,
                  offset=0.71),
-            dict(TAPE, name='tailplanes', objects=r'/profondeur[BH]$', span='z', mirror=True, spacing=0.25,
+            ridge(ROUGHNESS, name='tailplanes', objects=r'/profondeur[BH]$', span='z', mirror=True, spacing=0.25,
                  offset=0.0),
-            dict(TAPE, name='fins and rudders', objects=r'/(derive|direction[DG])$', span='y', spacing=0.25,
+            ridge(ROUGHNESS, name='fins and rudders', objects=r'/(derive|direction[DG])$', span='y', spacing=0.25,
                  offset=0.0),
         ],
     ),

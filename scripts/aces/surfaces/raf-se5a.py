@@ -45,6 +45,13 @@ SKINS = {
 # The Vickers on the fuselage is FlightGear's Sopwith Camel's (vickersMG-ver6.ac): its textures are the Camel's,
 # which target/aces/docs/models-raf-se5a.txt says were appended, so their sources are that aircraft's.
 CAMEL = '../../../../../camel-dl/x/sopwithCamel/Models/Textures/'
+# and its classes, as the Camel's recipe has them.
+CLASSES = dict(
+    CLASSES,
+    varnish=dict(detail=5.5, spec=0.45, grime=0.4),
+    alloy=dict(detail=6.0, spec=0.8, grime=0.25),
+    cast=dict(detail=6.0, spec=0.5, grime=0.4),
+)
 TEXTURES = {
     'wood1': dict(source=CAMEL + 'wood1.rgb', cls='varnish'),
     'brushed_alloy': dict(source=CAMEL + 'brushed_alloy.rgb', cls='alloy'),

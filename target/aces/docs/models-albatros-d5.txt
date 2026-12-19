@@ -278,7 +278,7 @@ the cockpit (the engine, its cowl and fittings) metal, and the rest, the cockpit
 inside, wood and leather; the cockpit material, parts' alias, samples it too and shares its maps.
 The wheels' covers are linen and their tyres rubber, and the propeller varnished wood. Relief is made
 from the archive's own textures, smoothly resized, never the upscales. The liveries paint the wings'
-rib tapes as pale lines, 0.34 m apart: the tapes and their stitching are laid on them as an even comb
+rib tapes as pale lines, 0.34 m apart: smooth ridges are laid on them as an even comb
 on each large island, which the paint fits at 0.337 to 0.343 m. Generated linen and wood grain add
 fine relief, and the same linen is laid faintly (2%) into the colour of wings_left.jpg,
 wings_right.jpg and fuselage.jpg, remade from the remacri-4x upscales above. Each specular map is its
@@ -319,3 +319,8 @@ airframe's own, unchanged, in its coordinates and materials, and the airframe is
 the script proves it, face for face, before it writes either. Run in the data's checkout, with Q its
 path, after acparts.py and acwheels.py:
     python3 $Q/scripts/aces/acbreak.py WORK albatros-d5
+
+Since 2026-12-19 the ribs are smooth ridges, the D.VII's style (ridge() in surfaces/common.py),
+where they were stitched tapes: Jay keeps the tapes for the Camel and the S.E.5a alone. Their
+strength draws them as the D.IV's, whatever the recipe's roughness, and gentler where ribs stand
+closer than 0.30 m.

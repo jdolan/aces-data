@@ -1,5 +1,5 @@
 """The SPAD VII: what each of its parts is made of, and how each looks. See acsurfaces.py."""
-from common import CLASSES, TAPE
+from common import CLASSES, ridge
 
 AIRCRAFT = 'spad-s7'
 
@@ -33,12 +33,12 @@ SKINS = {
         ],
         # The livery paints no ribs: they are drawn from the model, at acmaterials.py's spacings.
         ribs=[
-            dict(TAPE, name='upper wing', objects=r'/(ailesH|aileron[DG])$', span='z', mirror=True, spacing=0.29,
+            ridge(ROUGHNESS, name='upper wing', objects=r'/(ailesH|aileron[DG])$', span='z', mirror=True, spacing=0.29,
                  offset=0.0),
-            dict(TAPE, name='lower wing', objects=r'/ailesB$', span='z', mirror=True, spacing=0.29, offset=0.40),
-            dict(TAPE, name='tailplane and elevator', objects=r'/profondeur$', span='z', mirror=True,
+            ridge(ROUGHNESS, name='lower wing', objects=r'/ailesB$', span='z', mirror=True, spacing=0.29, offset=0.40),
+            ridge(ROUGHNESS, name='tailplane and elevator', objects=r'/profondeur$', span='z', mirror=True,
                  spacing=0.22, offset=0.0),
-            dict(TAPE, name='fin and rudder', objects=r'/(derive|direction)$', span='y', spacing=0.2, offset=0.5),
+            ridge(ROUGHNESS, name='fin and rudder', objects=r'/(derive|direction)$', span='y', spacing=0.2, offset=0.5),
         ],
     ),
     'interior': dict(source='Interior/interior.png', material='aircraft/spad-s7/interior',

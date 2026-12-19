@@ -122,7 +122,7 @@ X-Plane's OBJ8 names no parts: the wings, tailplane, fin and rudder are doped li
 rest of the fuselage linen, the cowl and the panels ahead of the cockpit sheet metal, the struts and
 wires paint, the tyres rubber, the guns gunmetal, the cockpit's walls wood and linen, the panel's
 dials flat, and the propeller varnished wood. Relief is made from the archive's own textures,
-smoothly resized, never the upscales. The rib tapes and their stitching lie on the ribs the wings
+smoothly resized, never the upscales. Smooth ridges lie on the ribs the wings
 and the tailplane paint as a row of faint lines, 0.156 m apart on the wings and 0.258 m on the
 tailplane, laid as an even comb on each band of the texture; the fin's and the rudder's, unpainted,
 every 0.2 m. Generated linen and wood grain add fine relief, and the same linen is laid faintly
@@ -164,3 +164,10 @@ coordinates and materials, and the airframe is the same less them: the script pr
 face, before it writes either. Run in the data's checkout, with Q its path, after acparts.py and
 acwheels.py:
     python3 $Q/scripts/aces/acbreak.py WORK spad-s13
+
+Since 2026-12-19 the ribs are smooth ridges, the D.VII's style (ridge() in surfaces/common.py),
+where they were stitched tapes: Jay keeps the tapes for the Camel and the S.E.5a alone. Their
+strength draws them as the D.IV's, whatever the recipe's roughness, and gentler where ribs stand
+closer than 0.30 m. The wings' material keeps the roughness of 1 Jay set in game (2026-12-17), which
+the recipe now records; their ridges are drawn for the recipe's 2.5, so that at 1 they show about as
+much as the tapes Jay tuned did.

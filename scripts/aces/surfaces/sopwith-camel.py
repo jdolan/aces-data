@@ -52,7 +52,7 @@ SKINS = {
             (r'.', 'fabric'),
         ],
         ribs=[dict(TAPE, name='fin and rudder', objects=r'/(rudder-surface|tail)$', span='y', spacing=0.18,
-                   offset=0.0, strength=4.0)],
+                   offset=0.0, strength=TAPE['strength'] / 2)],
     ),
     'camel_side_brown': dict(source='Liveries/camel_side_brown.png', material='aircraft/sopwith-camel/camel_side_brown',
                              rules=[(r'.', 'fabric')]),

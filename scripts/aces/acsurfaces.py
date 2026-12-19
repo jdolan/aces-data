@@ -521,16 +521,41 @@ def comb(p, lo, step, m, lo_sp, hi_sp, rs, label):
 
 
 AXES = {'x': 0, 'y': 1, 'z': 2}
+# How far, in texels, a rib set's slopes are carried into the texels of its class that no rib set takes.
+RIB_REACH = 3
 
 
-def steady_span(pos, mask, axis, tol=0.02, min_island=20000):
+def own_texels(mpp, island, spread=2.0):
+    """The texels of an island that its own faces hold: those whose metres per texel are within a
+    factor of `spread` of the island's median. A texel's metres per texel are those of the largest face
+    over it, and where another part's faces are mapped across the island at another scale (the Camel's
+    elevator, spread over the whole skin at a thousandth of the wings' metres per texel), a texel they
+    win would scale the slopes drawn there by theirs: a wedge of ribs a thousand times too steep."""
+    m = float(np.median(mpp[island]))
+    return island & (mpp >= m / spread) & (mpp <= m * spread), m
+
+
+def steady_mpp(mpp, mask, spread=2.0):
+    """`mpp` with each island's texels that another part's faces hold (own_texels) given the island's
+    median, so that the slopes drawn there take the island's own scale."""
+    out = mpp.copy()
+    lab, n = ndimage.label(mask, structure=np.ones((3, 3)))
+    for i in range(1, n + 1):
+        island = lab == i
+        own, m = own_texels(mpp, island, spread)
+        out[island & ~own] = m
+    return out
+
+
+def steady_span(pos, mask, axis, tol=0.02, min_island=20000, mirror=False):
     """`pos` with each island's span coordinate made one smooth surface over the island. A texel's
     position is that of the largest face that covers it, and where faces overlap in the texture (a
     stabiliser and its elevator, mapped over one another a few centimetres apart; a fitting's fan of
     slivers across a wing) the winner changes from texel to texel, so that a rib's phase jumps there and
     its slopes make streaks of the jump. Each island of `mask` has a cubic fitted to its span coordinate
     over its texels, refitted without those more than `tol` metres off it; the texels that stay off it are
-    given the fit's value, and the rest are left as they are."""
+    given the fit's value, and the rest are left as they are. A mirrored set's texels may be either
+    wing's, so its distance from the centre line is what is fitted."""
     k = AXES[axis]
     out = pos.copy()
     lab, n = ndimage.label(mask, structure=np.ones((3, 3)))
@@ -543,6 +568,8 @@ def steady_span(pos, mask, axis, tol=0.02, min_island=20000):
         v = (ys - ys.mean()) / max(np.ptp(ys), 1) * 2.0
         A = np.stack([u ** a * v ** b for a in range(4) for b in range(4 - a)], axis=1)
         z = pos[ys, xs, k].astype(np.float64)
+        if mirror:
+            z = np.abs(z)
         keep = np.ones(len(z), bool)
         for _ in range(8):
             c = np.linalg.lstsq(A[keep], z[keep], rcond=None)[0]
@@ -556,7 +583,7 @@ def steady_span(pos, mask, axis, tol=0.02, min_island=20000):
 def rib_height(pos, mpp, mask, rs):
     """The rib set's height, in metres, at the texels in `mask` (acmaterials.profile)."""
     if rs.get('steady'):
-        pos = steady_span(pos, mask, rs['span'])
+        pos = steady_span(pos, mask, rs['span'], mirror=rs.get('mirror', False))
     P = {a: pos[..., k][mask] for a, k in AXES.items()}
     soft = np.maximum(rs.get('tape_soft', 0.003), 1.5 * mpp[mask])
     hgt = np.zeros(mask.shape, np.float32)
@@ -577,25 +604,32 @@ def rib_slopes(skin, geom, lum, rs, label):
     pos, mpp, count = geom['pos'], geom['mpp'], geom['count']
     mask = skin.objects(rs['objects']) & (count > 0)
     if rs.get('stations') not in ('paint', 'comb'):
-        hgt = rib_height(pos, mpp, mask, rs)
-        sx, sy = height_slopes(hgt, mask, mpp, rs.get('strength', 6.0))
+        per = steady_mpp(mpp, mask)
+        hgt = rib_height(pos, per, mask, rs)
+        sx, sy = height_slopes(hgt, mask, per, rs.get('strength', 6.0))
         return sx, sy, mask
     hgt = np.zeros(mask.shape, np.float32)
+    # paint_ribs draws an island's ribs in texels at its median metres per texel: its slopes take the same.
+    per = mpp.copy()
     lab, n = ndimage.label(mask, structure=np.ones((3, 3)))
     for k in range(1, n + 1):
         island = lab == k
         if island.sum() < rs.get('min_island', 20000):
             continue
-        # The span's direction in the texture, from the texels' places on the model. A mirrored set's
-        # texels may be either wing's, so its distance from the centre line is what is fitted.
-        ys, xs = np.nonzero(island)
-        s = pos[..., AXES[rs['span']]][island]
+        # The span's direction in the texture, from the places on the model of the texels the island's
+        # own faces hold. A mirrored set's texels may be either wing's, so its distance from the centre
+        # line is what is fitted.
+        own, m = own_texels(mpp, island)
+        ys, xs = np.nonzero(own)
+        s = pos[..., AXES[rs['span']]][own]
         if rs.get('mirror'):
             s = np.abs(s)
         A = np.stack([xs, ys, np.ones_like(xs)], axis=1).astype(np.float64)
         g = np.linalg.lstsq(A, s, rcond=None)[0][:2]
+        ys, xs = np.nonzero(island)
         hgt += paint_ribs(lum, island, mpp, g, rs, '%s, island at %d,%d' % (label, xs.min(), ys.min()))
-    sx, sy = height_slopes(hgt, mask, mpp, rs.get('strength', 6.0))
+        per[island] = m
+    sx, sy = height_slopes(hgt, mask, per, rs.get('strength', 6.0))
     return sx, sy, mask
 
 
@@ -800,11 +834,21 @@ def build_skin(recipe, name, directory, faces, record):
             sx += ax * a['strength'] * m
             sy += ay * a['strength'] * m
 
+    sets = []
     for rs in spec.get('ribs', []):
         rx, ry, m = rib_slopes(skin, geom, lum, rs, rs['name'])
         m &= skin.mask(rs.get('class', 'ribbed'))
-        sx += rx * m
-        sy += ry * m
+        sets.append((rs, rx * m, ry * m, m))
+    ribbed = np.zeros((h, w), bool)
+    for rs, rx, ry, m in sets:
+        ribbed |= m
+    for rs, rx, ry, m in sets:
+        # Carry the ribs a few texels into their class's texels that no rib set takes: the slit between
+        # a wing and its aileron, which only a part mapped across the whole skin uses (the Camel's
+        # elevator), would otherwise cut every rib along the hinge, and filtering would draw it as a seam.
+        gap = skin.mask(rs.get('class', 'ribbed')) & ~ribbed
+        sx += pad(rx, m, RIB_REACH) * (m | gap)
+        sy += pad(ry, m, RIB_REACH) * (m | gap)
 
     sx, sy = pad(sx * used, used), pad(sy * used, used)
     write_normal(sx, sy, os.path.join(directory, name + '_norm.jpg'))

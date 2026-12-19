@@ -114,7 +114,7 @@ tailplanes and elevators (profondeurH, profondeurB), the fins (derive) and the r
 directionG) are doped linen over ribs; the fuselage and door linen; the engine nacelles, exhausts,
 holes and spinners metal; the struts, axles, tail skid, the fitting under the nose (antenne) and the
 cables paint or wood; the wheels rubber and the propellers varnished wood. The elevators' hinge edges sample the
-struts' strip, and are taken as paint, not linen. The livery paints no ribs, so the rib tapes and their stitching are drawn
+struts' strip, and are taken as paint, not linen. The livery paints no ribs, so smooth ridges are drawn
 from each texel's place on the model: 0.33 m apart on both wings (the lower wing's offset 0.71 m),
 0.25 m on the tailplanes, elevators, fins and rudders. Generated linen and wood grain add fine
 relief, and the same linen is laid faintly (2%) into the colour of texture.jpg, remade from
@@ -184,3 +184,8 @@ are the airframe's own, unchanged, in its coordinates and materials, and the air
 less them: the script proves it, face for face, before it writes either. Run in the data's checkout,
 with Q its path, after acparts.py and acwheels.py:
     python3 $Q/scripts/aces/acbreak.py WORK handley-page-o400
+
+Since 2026-12-19 the ribs are smooth ridges, the D.VII's style (ridge() in surfaces/common.py),
+where they were stitched tapes: Jay keeps the tapes for the Camel and the S.E.5a alone. Their
+strength draws them as the D.IV's, whatever the recipe's roughness, and gentler where ribs stand
+closer than 0.30 m.

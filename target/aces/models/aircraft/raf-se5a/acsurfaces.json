@@ -163,8 +163,8 @@
     "ribbed": {
      "spec_mean": 0.179,
      "texels": 1390378,
-     "tilt_mean": 11.59,
-     "tilt_p95": 47.72
+     "tilt_mean": 5.33,
+     "tilt_p95": 19.59
     },
     "strut": {
      "spec_mean": 0.297,
@@ -199,6 +199,38 @@
    "spec_mean": 0.6,
    "uniform": true
   },
+  "bolt-m8": {
+   "cls": "cast",
+   "source": "../../../../../camel-dl/x/sopwithCamel/Models/Textures/bolt-M8.rgb",
+   "spec_mean": 0.486,
+   "tilt_mean": 0.98,
+   "tilt_p95": 2.51
+  },
+  "brushed_alloy": {
+   "cls": "alloy",
+   "source": "../../../../../camel-dl/x/sopwithCamel/Models/Textures/brushed_alloy.rgb",
+   "spec_mean": 0.8,
+   "tilt_mean": 1.41,
+   "tilt_p95": 3.35
+  },
+  "brushed_brass2": {
+   "cls": "alloy",
+   "source": "../../../../../camel-dl/x/sopwithCamel/Models/Textures/brushed_brass2.rgb",
+   "spec_mean": 0.8,
+   "tilt_mean": 1.3,
+   "tilt_p95": 3.1
+  },
+  "palette": {
+   "spec_mean": 0.5,
+   "uniform": true
+  },
+  "rivet_888888": {
+   "cls": "cast",
+   "source": "../../../../../camel-dl/x/sopwithCamel/Models/Textures/rivet.rgb",
+   "spec_mean": 0.49,
+   "tilt_mean": 0.77,
+   "tilt_p95": 2.19
+  },
   "tach": {
    "spec_mean": 0.6,
    "uniform": true
@@ -206,6 +238,13 @@
   "vsi": {
    "spec_mean": 0.6,
    "uniform": true
+  },
+  "wood1": {
+   "cls": "varnish",
+   "source": "../../../../../camel-dl/x/sopwithCamel/Models/Textures/wood1.rgb",
+   "spec_mean": 0.449,
+   "tilt_mean": 2.49,
+   "tilt_p95": 4.68
   }
  }
 }

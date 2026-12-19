@@ -157,7 +157,7 @@ of the cockpit takes this texture, linen. The texture reuses its islands as a pa
 (the cockpit's drawings, a tyre in the wing's strip), so the class that a shared texel takes is the
 one listed first. Relief is made from the archive's own textures, smoothly resized, never the
 upscales. The livery shades its ribs faintly under the lozenge, 0.278 m apart where they show
-clearest, on the upper wing: the rib tapes and their stitching are laid on them as an even comb on
+clearest, on the upper wing: smooth ridges are laid on them as an even comb on
 each large island. Generated linen and wood grain add fine relief. panel, which X-Plane draws on the
 cockpit's faces, is taken as the cockpit's interior. Each specular map is its material's base
 value, dimmed where the paint is grimy; the aircraft had none. The upscales the diffuse maps were
@@ -198,3 +198,8 @@ coordinates and materials, and the airframe is the same less them: the script pr
 face, before it writes either. Run in the data's checkout, with Q its path, after acparts.py and
 acwheels.py:
     python3 $Q/scripts/aces/acbreak.py WORK pfalz-d3
+
+Since 2026-12-19 the ribs are smooth ridges, the D.VII's style (ridge() in surfaces/common.py),
+where they were stitched tapes: Jay keeps the tapes for the Camel and the S.E.5a alone. Their
+strength draws them as the D.IV's, whatever the recipe's roughness, and gentler where ribs stand
+closer than 0.30 m.

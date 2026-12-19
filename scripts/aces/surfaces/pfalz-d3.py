@@ -4,7 +4,7 @@ X-Plane's OBJ8 names no parts, so the faces of its one texture, pfalz, are split
 the model, in pfalz-d3.obj's axes: x toward the nose, y up, z toward the left wing. The upscales the
 shipped textures were made from are not kept, so the diffuse maps stay as they are."""
 import numpy as np
-from common import CLASSES, TAPE
+from common import CLASSES, ridge
 
 AIRCRAFT = 'pfalz-d3'
 
@@ -69,7 +69,7 @@ SKINS = {
         ],
         # The paint shades its ribs faintly under the lozenge, 0.278 m apart where they show clearest,
         # on the upper wing: an even comb of that spacing, laid on each large island.
-        ribs=[dict(TAPE, name='wings and tail', objects=r'^(wings|tailplane|fin and rudder)$', span='z',
+        ribs=[ridge(ROUGHNESS, name='wings and tail', objects=r'^(wings|tailplane|fin and rudder)$', span='z',
                    stations='comb', spacing=0.278, min_island=100000)],
     ),
     'panel': dict(source='cockpit/-PANELS-/Panel.png', material='aircraft/pfalz-d3/panel',

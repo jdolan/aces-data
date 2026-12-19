@@ -70,7 +70,7 @@ Each part of texture.png takes the relief and shine of what it is made of, as th
 use its texels say: the wings, ailerons, tailplane, elevator, fin and rudder are doped linen over
 ribs, the fuselage linen, the guns gunmetal, the exhausts, louvres, spinner and window frames metal,
 the struts, legs, cables and fittings paint, the wheels rubber and the propeller varnished wood. The
-livery paints no ribs, so the rib tapes and their stitching are drawn from each texel's place on the
+livery paints no ribs, so smooth ridges are drawn from each texel's place on the
 model: 0.29 m apart on both wings (the lower wing's offset 0.40 m), 0.22 m on the tailplane and
 elevator, 0.20 m on the fin and rudder. The livery's mottle is paint, so it gives the linen only a
 third of the relief it gives other aircraft. Generated linen and wood grain add fine relief, and the
@@ -139,3 +139,8 @@ coordinates and materials, and the airframe is the same less them: the script pr
 face, before it writes either. Run in the data's checkout, with Q its path, after acparts.py and
 acwheels.py:
     python3 $Q/scripts/aces/acbreak.py WORK spad-s7
+
+Since 2026-12-19 the ribs are smooth ridges, the D.VII's style (ridge() in surfaces/common.py),
+where they were stitched tapes: Jay keeps the tapes for the Camel and the S.E.5a alone. Their
+strength draws them as the D.IV's, whatever the recipe's roughness, and gentler where ribs stand
+closer than 0.30 m.

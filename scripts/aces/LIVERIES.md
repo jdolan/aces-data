@@ -311,15 +311,27 @@ To change UVs otherwise, edit them in the source model:
   A livery that moves or drops the painted lines disagrees with the relief of the first two.
   Authored and spaced ribs do not depend on the paint.
 - **Two styles of rib**, from `surfaces/common.py`:
-  - `TAPE`: a stitched tape over each rib, with crisp shoulders, and the fabric's sag between.
+  - `TAPE`: a stitched tape over each rib, with rounded shoulders, and the fabric's sag between.
+    Since 2026-12-19 half the height it was tuned at on the Dr.I, on softer shoulders and at a
+    strength of 5, not 8: at a roughness of 1.25 its shoulders drew at up to 73 degrees and its
+    stitches at 48, a row of rivets down every rib, which Jay found too strong; now about 40 and 20.
   - `RIDGE`: smooth ridges, the Fokker D.VII's own maps' style: the fabric rounded over each rib,
     sagging a little between, with no tape, stitching or seam. Calibrated on the D.VII's upper
     wing as the engine shades it (its normal map times its roughness of 8): each ridge about
     14 cm wide, its flanks at most 27 to 28 degrees, the bays within 3 degrees of flat. A
     Gaussian of 2.7 cm deviation, 2.9 mm high, at strength 8; 0.5 mm of sag.
-  - `RIDGE` is for the aircraft that entered service in 1914 or 1915 (the Albatros B.II, the
-    Caudron G.3 and G.4, the Caproni Ca.3, the Fokker E.III), and for those Jay chose by eye
-    (the Nieuport 11 and 17, the Siemens-Schuckert D.IV and the Gotha G.V). The rest keep `TAPE`.
+  - Only the Camel and the S.E.5a keep `TAPE`, as Jay chose (2026-12-19); the Sopwith Triplane
+    would too, but its wings are a palette and have no ribs yet. Every other aircraft takes
+    `RIDGE`. Those that took `TAPE` until then (the D.H.2, D.Va, SVA.5, Breguet 14, Dr.I, O/400,
+    Pfalz D.III, SPAD VII and XIII) take `ridge(ROUGHNESS, ...)`, whose strength draws as the
+    D.IV's (`RIDGE` at 8, at its roughness of 2) whatever the recipe's `ROUGHNESS`, gentler where
+    ribs stand closer than 0.30 m, as the Nieuport 17's tail showed they must.
+- **Where faces share texels**, a texel takes the place and the metres per texel of the largest face
+  over it. The Camel's elevator is mapped across its whole plan skin at a thousandth of the wings'
+  metres per texel, so where it won a texel of a wing the ribs drawn there were a thousand times too
+  steep: the dark wedges on its lower wing. A rib set's slopes now take each island's own scale
+  (`own_texels`), and are carried three texels into the slit between a wing and its aileron, which
+  only such a part uses, so that no seam cuts the ribs along the hinge.
 - **Sizes and formats.** No texture over 2048 px.
   - Opaque textures are JPEG: diffuse and specular at quality 90, normal maps at 98 with no chroma
     subsampling.

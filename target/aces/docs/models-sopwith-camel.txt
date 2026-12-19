@@ -170,3 +170,14 @@ airframe's own, unchanged, in its coordinates and materials, and the airframe is
 the script proves it, face for face, before it writes either. Run in the data's checkout, with Q its
 path, after acparts.py and acwheels.py:
     python3 $Q/scripts/aces/acbreak.py WORK sopwith-camel
+
+Since 2026-12-19 the rib tapes are half as high (0.9 mm) on softer shoulders (10 mm), with stitches
+of 0.4 mm, at a strength of 5, where they were 1.8 mm, 8 mm, 0.6 mm and 8: as the engine draws them
+their shoulders stand at about 40 degrees, not 73, and the stitches at 20, not 48, which read as
+rivets.
+
+The lower wing's top and the upper wing's showed dark wedges: the elevator's faces are mapped across
+the whole plan skin at a thousandth of the wings' metres per texel, and where one of them was the
+largest face over a wing's texel, the ribs drawn there took its scale. A rib island's slopes now
+take the island's own scale, and are carried over the slit between a wing and its aileron, which
+only the elevator samples, so that no seam runs along the hinge.

@@ -134,8 +134,8 @@
     "ribbed": {
      "spec_mean": 0.177,
      "texels": 1243992,
-     "tilt_mean": 11.3,
-     "tilt_p95": 47.73
+     "tilt_mean": 12.63,
+     "tilt_p95": 33.89
     },
     "strut": {
      "spec_mean": 0.287,

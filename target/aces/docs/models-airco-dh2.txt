@@ -72,8 +72,8 @@ use its texels say: the wings, ailerons, tailplane (derive), elevator (profondeu
 gunmetal, the nacelle's holes and the ammunition drums' rack metal, the control horns, the tank
 straps (anneaux) and the fittings at the nose (elevators) wood, the booms, struts, tail skid, lacing
 and cables varnished wood or paint, the wheels rubber and the propeller varnished wood. The wings paint their ribs as thin dark
-lines, 0.2575 m apart; the rib tapes and their stitching are drawn on them, fitted island by island.
-The tail paints none, so its tapes are drawn from each texel's place on the model: 0.22 m apart on
+lines, 0.2575 m apart; smooth ridges are drawn on them, fitted island by island.
+The tail paints none, so its ridges are drawn from each texel's place on the model: 0.22 m apart on
 the tailplane and elevator, 0.2 m on the rudder. Generated linen and wood grain add fine relief, and
 the same linen is laid faintly (2%) into the colour of texture.jpg, remade from texture.png. The
 interior, panel, seat and engine take a faint relief from their own originals. Each specular map is
@@ -153,3 +153,8 @@ in its coordinates and materials, and the airframe is the same less them: the sc
 for face, before it writes either. Run in the data's checkout, with Q its path, after acparts.py and
 acwheels.py:
     python3 $Q/scripts/aces/acbreak.py WORK airco-dh2
+
+Since 2026-12-19 the ribs are smooth ridges, the D.VII's style (ridge() in surfaces/common.py),
+where they were stitched tapes: Jay keeps the tapes for the Camel and the S.E.5a alone. Their
+strength draws them as the D.IV's, whatever the recipe's roughness, and gentler where ribs stand
+closer than 0.30 m.

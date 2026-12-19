@@ -5,7 +5,7 @@ albatros-d5.obj's axes: x toward the nose, y up, z toward the left wing. The aut
 are not used: the wings' are a fine weave that aliases, with OpenGL's green, and the fuselage's next
 to flat (target/aces/docs/models-albatros-d5.txt)."""
 import numpy as np
-from common import CLASSES, TAPE
+from common import CLASSES, ridge
 
 AIRCRAFT = 'albatros-d5'
 
@@ -41,7 +41,7 @@ def wings(texture):
         parts=[('radiator', radiator, 'metal'), ('struts', struts, 'strut'), ('wings', None, 'ribbed')],
         # The liveries paint the rib tapes as pale lines, 0.34 m apart: an even comb of that spacing,
         # laid on each large island.
-        ribs=[dict(TAPE, name='wings', objects=r'^wings$', span='z', stations='comb', spacing=0.34,
+        ribs=[ridge(ROUGHNESS, name='wings', objects=r'^wings$', span='z', stations='comb', spacing=0.34,
                    min_island=100000)])
 
 

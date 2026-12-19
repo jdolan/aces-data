@@ -67,7 +67,7 @@ and the radiator's grille at the nose, which are painted as metal and taken so; 
 exhausts, oil tank and window frame metal; the fittings (attaches) steel; the struts, axles, cables
 and tail skid (pate) paint or wood; the wheels rubber and the propeller varnished wood. The ailerons'
 hinge edges sample the cables' strip of the metal palette, which stays the cables'. The livery paints
-no ribs, so the rib tapes and their stitching are drawn from each texel's place on the model: 0.30 m
+no ribs, so smooth ridges are drawn from each texel's place on the model: 0.30 m
 apart on both wings (the lower wing's offset 0.414 m), 0.22 m on the tailplane and elevator, 0.2 m on
 the fin and rudder. Generated linen and wood grain add fine relief, and the same linen is laid
 faintly (2%) into the colour of texture.jpg, remade from texture.png. The interior, panel, seat and
@@ -143,3 +143,8 @@ airframe's own, unchanged, in its coordinates and materials, and the airframe is
 the script proves it, face for face, before it writes either. Run in the data's checkout, with Q its
 path, after acparts.py and acwheels.py:
     python3 $Q/scripts/aces/acbreak.py WORK ansaldo-sva5
+
+Since 2026-12-19 the ribs are smooth ridges, the D.VII's style (ridge() in surfaces/common.py),
+where they were stitched tapes: Jay keeps the tapes for the Camel and the S.E.5a alone. Their
+strength draws them as the D.IV's, whatever the recipe's roughness, and gentler where ribs stand
+closer than 0.30 m.
