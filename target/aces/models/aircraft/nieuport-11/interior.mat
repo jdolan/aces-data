@@ -1,6 +1,8 @@
 {
 	diffusemap aircraft/nieuport-11/interior
 	roughness 1.25
-	hardness 2
-	specularity 1.5
+	hardness 1
+	specularity 1.25
+	normalmap aircraft/nieuport-11/interior_norm
+	specularmap aircraft/nieuport-11/interior_spec
 }
