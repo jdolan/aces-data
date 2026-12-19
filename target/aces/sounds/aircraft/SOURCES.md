@@ -72,6 +72,48 @@ it is in these files. Its blips, at 0:42 to 0:46, were measured to set how the c
 catches an engine: its firing stops and starts within 0.1 to 0.15 s, and blipped, it is 11 to 13 dB
 quieter.
 
+## The engine's faults
+
+`engine/` holds what every engine sounds like as it fails: the client game plays them at our own
+engine. They are made by `scripts/aces/enginefaults.py` (`python3 -I scripts/aces/enginefaults.py
+target/aces/sounds/aircraft`; it needs numpy). Mono, 16 bit, 44.1 kHz.
+
+| File | What it is | Made from |
+|---|---|---|
+| `engine/failedstart.wav` | a try at starting the engine that does not catch, 2 s | synthesized |
+| `engine/sputter.wav` | one cough, as it misfires, 0.25 s | the Camel's start, `rotary/start.wav` |
+| `engine/knock.wav` | a rattle of detonation, 0.33 s | synthesized |
+
+`engine/failedstart.wav` is a nine-cylinder engine turned over by hand at about 140 rpm, slowing at
+each compression, and coasting to a stop at 1.9 s: at each compression a puff of seeded noise about
+600 Hz over a thump, a click as each valve shuts, and the swish of each blade of the propeller. Its
+loudest half second is at -30 dBFS RMS. It has no source and no third party; it is this
+repository's own work.
+
+`engine/sputter.wav` is the strongest of the Camel's first coughs as it was swung: `rotary/start.wav`
+from 0.755 to 1.0 s, which is the Shuttleworth Trust's video MsLQhapz7D0 from 0:08.055 to 0:08.30,
+and so on the terms of the rotaries above. Its mean is taken out, its tail is expanded down, 2 to 1,
+below 24 dB under its peak, to quieten the wind beneath it, and it is faded in over 4 ms and out over
+60 ms. It keeps the level it has in `rotary/start.wav`: its peak is at -6.4 dBFS.
+
+`engine/knock.wav` is the pings of a cylinder 130 mm across, at about half the firings of 0.3 s of a
+nine-cylinder engine at 1200 rpm: the cylinder's first three acoustic modes, at about 4.1, 6.8 and
+8.5 kHz, ringing out within 2 ms over a click of seeded noise, its fins and head ringing at about 1.6
+and 2.6 kHz, and the piston's slap at 450 Hz. Its peaks are at -3 dBFS. It has no source and no
+third party; it is this repository's own work.
+
+SHA-256 (made with numpy 2.4.2; another version of numpy may round the last bit of some samples
+differently):
+
+- `engine/failedstart.wav`: `a11b7061380d454794266e2cdc6d956025389cec3bc36aca4647bcdef51ebe21`
+- `engine/sputter.wav`: `3d25f31c5dbfed8713ddf2c3f198a443ef9398ad68c8c682144e4d1f0732ffc3`
+- `engine/knock.wav`: `0ccc387b2eb03790e26e818d98e798ee13c8e8c693d082f334a60a0af98636bd`
+
+No recording of an engine turned over without catching, or of one knocking, was found that would
+serve: the CC0 ones on Freesound were cars' and modern aircraft's electric starters, a car's rod
+knock, which is not detonation, or effects from the old Hollywood studio libraries, which this
+repository does not take.
+
 ## The Clerget of FlightGear's Sopwith Camel
 
 `fokker-dr1/engine.wav` is `sopwithCamel/Sounds/yasim/leclerget.wav`, unmodified: mono, 16 bit, at
