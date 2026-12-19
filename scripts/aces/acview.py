@@ -1,25 +1,27 @@
 #!/usr/bin/env python3
 """A software preview of an aces aircraft as the mesh shader lights it: diffuse, normal and specular
 maps sampled per pixel with mipmaps, the normal map's xy scaled by the material's roughness
-(material.glsl), Blinn-Phong specular of the specular map times hardness to the power
-(1 + specularity)^4, Toksvig-reduced from mips 0 and 1, as the engine lights a mesh in the open:
+(material.glsl), Blinn-Phong specular of the specular map's color times hardness to the power
+(1 + specularity * gloss)^4, gloss being the specular map's alpha (1 for a JPEG's), Toksvig-reduced
+from mips 0 and 1, as the engine lights a mesh in the open:
 
 - the sun (light.glsl's directional lights), whose lambert and highlight take the normal map: by
   default cappy's light_sun, color 1 0.95 0.85 at intensity 0.9, from 55 degrees up;
 - the ambient light, which does not: the sky cubemap's sixth mip along the vertex normal,
   (2 + sky)^2 times the worldspawn's ambient (cappy's 0.05) times the sky exposure (1 in the open),
-  from target/default/sky/miramar.jpg, about 0.3 a channel;
+  from target/aces/sky/miramar.jpg, about 0.3 a channel;
 - back faces culled, as the opaque mesh pipeline culls them (not an alpha-tested material's);
 - tangents as Winding_Tangents makes them: per vertex (position, UV and normal), the sum of its
   triangles' that have area in the texture. A vertex with none has no tangent, which the shader
   cannot use; its pixels are lit by their vertex normal, or painted magenta (--mark-tangentless).
 
 No shadows, point lights, fog or bloom. --flat draws every normal map flat, to see what the maps add;
---mask writes which pixels a material covers.
+--ignore-gloss reads no specular map's alpha, as the engine did before it read it as the gloss; --mask
+writes which pixels a material covers.
 
     acview.py AIRCRAFT_DIR OUT.png --eye X,Y,Z --at X,Y,Z [--sun X,Y,Z | --sun-azimuth DEG]
-              [--fov DEG] [--size WxH] [--name AIRCRAFT] [--flat] [--mark-tangentless]
-              [--mask MATERIAL]
+              [--fov DEG] [--size WxH] [--name AIRCRAFT] [--flat] [--ignore-gloss]
+              [--mark-tangentless] [--mask MATERIAL]
 
 Game axes: x nose, y left, z up (the OBJ is written v X Z Y). The crew are the pilot model,
 target/aces/players/pilot, its head, upper and lower body, drawn whole at each of the aircraft.json's
@@ -49,7 +51,7 @@ SUN = (-0.289, 0.500, 0.824)
 SUN_COLOR = (1.0, 0.95, 0.85)
 SUN_INTENSITY = 0.9
 AMBIENT = 0.05
-SKY = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'target', 'default', 'sky',
+SKY = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'target', 'aces', 'sky',
                    'miramar.jpg')
 
 
@@ -127,9 +129,11 @@ class Material:
         sm = vals.get('specularmap')
         spath = find(tdir, os.path.basename(sm)) if sm else find(tdir, base + '_spec')
         if spath:
-            s = np.asarray(Image.open(spath).convert('RGB').resize((w, h), Image.BILINEAR)).astype(np.float32) / 255
+            # Its color, and its gloss in its alpha: 1 where it has none, as a JPEG's.
+            s = np.asarray(Image.open(spath).convert('RGBA').resize((w, h), Image.BILINEAR)).astype(np.float32) / 255
         else:
             s = np.repeat(dif[..., :3].mean(-1, keepdims=True), 3, axis=2)    # R_CreateSpecularmap
+            s = np.concatenate([s, np.ones((h, w, 1), np.float32)], axis=2)
         self.dif, self.nrm, self.spec = pyramid(dif), pyramid(n), pyramid(s)
         self.roughness = float(vals.get('roughness', 1))
         self.hardness = float(vals.get('hardness', 1))
@@ -229,6 +233,8 @@ def main():
     ap.add_argument('--ss', type=int, default=2)
     ap.add_argument('--name', help='the aircraft, if not the directory\'s name')
     ap.add_argument('--flat', action='store_true', help='draw every normal map flat')
+    ap.add_argument('--ignore-gloss', action='store_true',
+                    help='shine at each material\'s specularity throughout, as the engine did before it read the specular map\'s alpha')
     ap.add_argument('--pilot', action='store_true',
                     help='also draw the pilot, at the first seat, which the cockpit view does not show (the rest of the crew are drawn always)')
     ap.add_argument('--mark-tangentless', action='store_true', help='paint pixels with no tangent magenta')
@@ -389,8 +395,11 @@ def main():
         # the vertex normal alone, or marked.
         bad = tangentless[t[k]]
         n[bad] = N[bad]
-        sp = sample(mat.spec, u[k], v[k], lod) * mat.hardness
-        power = (1.0 + mat.specularity) ** 4
+        sg = sample(mat.spec, u[k], v[k], lod)
+        sp = sg[:, :3] * mat.hardness
+        # material.glsl: the specular map's alpha, its gloss, scales the specularity per texel.
+        gloss = np.ones(k.sum(), np.float32) if args.ignore_gloss else sg[:, 3]
+        power = (1.0 + mat.specularity * gloss) ** 4
         # material.glsl: Toksvig from mip 0 and mip 1, whatever the pixel's own level.
         tk = []
         for level in (0, 1):
@@ -399,7 +408,7 @@ def main():
             tk.append(1.0 / (1.0 + power * (1.0 / ln - 1.0)))
         power = power * np.minimum(tk[0], tk[1])
         if args.flat:
-            power = np.full(k.sum(), (1.0 + mat.specularity) ** 4)
+            power = (1.0 + mat.specularity * gloss) ** 4
         ndl = np.clip((n * sun).sum(1), 0, 1)
         ndh = np.clip((n * half[k]).sum(1), 0, 1)
         lit = alb * (ambient[k] + sun_color * ndl[:, None])
