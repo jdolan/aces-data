@@ -615,11 +615,13 @@ def envelope_texture(size, out, livery=None):
         return
     save(rgb, os.path.join(out, 'envelope.png'))
 
-    # the normal map: the height's slope, in tangent space
+    # the normal map: the height's slope, in tangent space. Red is -dh/dcolumn and green -dh/drow: Quetoo's
+    # OBJ loader negates v, so the bitangent runs down the image, as the rows do (the Y-, DirectX-style,
+    # convention that the engine wants)
     height = np.asarray(Image.fromarray((np.clip(height, 0, 2) / 2 * 255).astype(np.uint8)).filter(__import__('PIL.ImageFilter', fromlist=['x']).GaussianBlur(.6)), np.float32) / 255 * 2
     dx = np.gradient(height, axis=1)
     dy_ = np.gradient(height, axis=0)
-    nrm = np.stack([-dx * 3.5, dy_ * 3.5, np.ones_like(height)], -1)
+    nrm = np.stack([-dx * 3.5, -dy_ * 3.5, np.ones_like(height)], -1)
     nrm = nrm / np.linalg.norm(nrm, axis=-1, keepdims=True)
     Image.fromarray((np.clip(nrm * .5 + .5, 0, 1) * 255 + .5).astype(np.uint8), 'RGB').save(os.path.join(out, 'envelope_norm.jpg'), quality=92)
 

@@ -4,7 +4,7 @@
 FlightGear draws a tree as a few vertical quads, crossed about the trunk, each textured with one cell
 of a sheet of tree photographs-in-the-round (FGData Textures/Trees, GPL v2). This script crops the
 summer cell of each wanted variant out of its sheet, and writes an OBJ of three crossed quads, a
-material, and (from the matching normal sheet) a normal map for each.
+material, and (from the matching normal sheet, its green inverted for Quetoo) a normal map for each.
 
 Rows: FGData's Shaders/HDR/tree.vert adds 0.25 * snow + 0.5 * season to the sheet's texture
 coordinate v, which runs bottom to top. Season 0 is summer and snow 0 is no snow, so the summer,
@@ -92,6 +92,15 @@ def crop_cell(sheet_img, col, cols, row):
     return sheet_img.crop((col * cw, row * ch, (col + 1) * cw, (row + 1) * ch))
 
 
+def quetoo_normals(cell):
+    """A cell of a normal sheet, its green inverted. FlightGear's sheets are OpenGL's: green runs up the
+    image, and a crown's normals lean up it, toward the sky. Quetoo's OBJ loader negates v, so the
+    bitangent runs down the image: the engine wants green to be -dh/drow, the Y-, DirectX-style,
+    convention."""
+    r, g, b, a = cell.split()
+    return Image.merge('RGBA', (r, g.point(lambda v: 255 - v), b, a))
+
+
 def trim_box(cell):
     """The tree's box in its cell: symmetric about the trunk at the cell's centre, base on the bottom."""
     a = np.array(cell)[..., 3]
@@ -170,7 +179,7 @@ def main():
 
         diffuse, placed = place(cell, box, canvas, (0, 0, 0, 0))
         diffuse = Image.fromarray(dilate(np.array(diffuse)))
-        normal_cell = crop_cell(sheets[sheet + '-normal'], col, cols, SUMMER_ROW)
+        normal_cell = quetoo_normals(crop_cell(sheets[sheet + '-normal'], col, cols, SUMMER_ROW))
         normal, _ = place(normal_cell, box, canvas, NORMAL_FLAT)
         # the sheet's normals carry their own alpha; the diffuse map's cut-out is the one that counts
         normal.putalpha(255)

@@ -28,7 +28,7 @@ acbreak.py lift, are in the airframe again, so run those after it. A part made a
 boxes of the part of its name.
 
 A material's PBR maps become Quetoo's: the BaseColor, with the ambient occlusion baked in and
-darkened where the surface is metal, is the diffusemap; the OpenGL normal map is the normalmap;
+darkened where the surface is metal, is the diffusemap; the DirectX normal map is the normalmap;
 and the specularmap is the roughness, inverted, as the intensity of the sheen, tinted by the
 BaseColor where the surface is metal. The renderer takes its gloss from the normalmap's variance,
 and reads a height only for the world's surfaces, so the Height maps and the Roughness itself
@@ -374,7 +374,9 @@ def textures(source, out, used, size):
         specular = (1 - rough) * ((1 - metal) * 0.5 + metal * colour)
         write_png('%s/%s.png' % (out, name), diffuse)
         write_png('%s/%s_spec.png' % (out, name), specular)
-        write_png('%s/%s_norm.png' % (out, name), load_map(base + 'Normal_OpenGL.png', size, 'RGB'))
+        # Quetoo's OBJ loader negates v, so the bitangent runs down the image: green is -dh/drow, the
+        # Y-, DirectX-style, convention, and the OpenGL map's green would be the wrong way up.
+        write_png('%s/%s_norm.png' % (out, name), load_map(base + 'Normal_DirectX.png', size, 'RGB'))
         open('%s/%s.mat' % (out, name), 'w').write(
             '{\n\tdiffusemap aircraft/%s/%s\n\troughness 1\n\thardness 1\n\tspecularity 1\n}\n' % (NAME, name))
         print('wrote %s: %dx%d, with its normalmap and specularmap' % (name, *Image.open('%s/%s.png' % (out, name)).size))

@@ -22,7 +22,8 @@ The summer, snow-free cell is the bottom row of each sheet. FGData's Shaders/HDR
 0.25 * snow + 0.5 * season to the sheet's texture coordinate, which runs bottom to top, and season 0
 is summer. The cell is cropped to the tree, centred on the trunk, with a 4 pixel margin, and placed
 in a power-of-two canvas. The colour of the opaque edge pixels is spread into the transparent ones,
-so that mipmaps do not leave dark halos. The _norm maps are the matching cells of the normal sheets.
+so that mipmaps do not leave dark halos. The _norm maps are the matching cells of the normal sheets,
+their green inverted: FlightGear's runs up the image, and Quetoo's down it.
 
 scripts/aces/fgtrees.py makes all of it, and downloads the sheets. It needs Pillow and numpy.
 

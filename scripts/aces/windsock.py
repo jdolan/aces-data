@@ -437,11 +437,12 @@ def save(rgb, path):
 
 
 def save_normals(height, strength_x, strength_y, path):
-    """A tangent-space normal map of the height, as balloon.py makes the envelope's: x along u, and y
-    along v, which runs up the image as the rows run down it."""
+    """A tangent-space normal map of the height, as balloon.py makes the envelope's: red is -dh/dcolumn,
+    and green -dh/drow. Quetoo's OBJ loader negates v, so the bitangent runs down the image, as the rows
+    do: green is the Y-, DirectX-style, convention that the engine wants."""
     dx = np.gradient(height, axis=1) * strength_x
     dy = np.gradient(height, axis=0) * strength_y
-    n = np.stack([-dx, dy, np.ones_like(height)], -1)
+    n = np.stack([-dx, -dy, np.ones_like(height)], -1)
     n /= np.linalg.norm(n, axis=-1, keepdims=True)
     Image.fromarray((np.clip(n * .5 + .5, 0, 1) * 255 + .5).astype(np.uint8), 'RGB').save(path, quality=92)
 

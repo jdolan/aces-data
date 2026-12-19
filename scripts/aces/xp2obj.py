@@ -119,7 +119,9 @@ Usage: python3 scripts/aces/xp2obj.py SRC OUT NAME [options]
                        atlas NAME at X,Y from its top left; MATERIAL's faces are NAME's, with their UVs
                        moved to its cell (a UV a little beyond 0 or 1 is held at the edge, and counted)
   --normal MATERIAL=PNG   the material's normal map, written as MATERIAL_norm.png, which the material
-                       resolves by its suffix: the author's OpenGL map, in RGB at the diffuse map's
+                       resolves by its suffix: the author's map, whose green must already run down the
+                       image as Quetoo's does (the Nieuport 17's do; the Albatros D.Va's wings' run up
+                       it, and would need inverting first), in RGB at the diffuse map's
                        size by bicubic interpolation and renormalized, without its alpha
   --instance FILE=MATERIAL:X,Y,Z   another object of the airframe, at X,Y,Z (as --offset, in metres): the
                        same file may be placed twice, as the Siemens-Schuckert's two Spandaus are
@@ -1177,7 +1179,8 @@ def main():
         print('wrote %s.png %dx%d from %s: %d texels covered, %d clear%s' % (
             material, image.size[0], image.size[1], os.path.basename(src), covered, clear, ', so alpha_test' if alpha else ''))
         if material in normals:
-            # the author's OpenGL normal map, as the _norm map the material resolves by suffix, taken to the
+            # the author's normal map, its green as it is (Quetoo's runs down the image: see --normal), as
+            # the _norm map the material resolves by suffix, taken to the
             # diffuse map's size by bicubic interpolation (not by a network, which would bend its vectors) and
             # renormalized; its alpha, X-Plane's specular, is dropped
             n = ac2obj.Image.open(normals[material]).convert('RGB')

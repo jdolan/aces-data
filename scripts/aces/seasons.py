@@ -21,11 +21,12 @@ Trees, models/mapobjects/trees/<name>/<name>.png, of two kinds:
              as it was.
     winter   Bare: FlightGear's own winter cell of the tree's sheet, the same tree without its
              leaves, cut out and placed as the summer tree is, so that the model's quads fit it, with
-             the winter cell of the normal sheet for its normal map, since its cut-out is not
-             summer's. Its wood, which FlightGear paints nearly black, is lightened toward bark's
-             grey-brown. A bare crown's twigs are thinner than a texel of the mipmaps a distant tree
-             is drawn from, and averaged with the gaps between them they would fall under the alpha
-             test, and the distant tree would be its trunk alone. So the gaps in the crown take an
+             the winter cell of the normal sheet for its normal map (its green inverted, as
+             fgtrees.py inverts summer's), since its cut-out is not summer's. Its wood, which
+             FlightGear paints nearly black, is lightened toward bark's grey-brown. A bare crown's
+             twigs are thinner than a texel of the mipmaps a distant tree is drawn from, and
+             averaged with the gaps between them they would fall under the alpha test, and the
+             distant tree would be its trunk alone. So the gaps in the crown take an
              alpha just under the test's: near, they are cut, and the twigs stand bare; far, the
              twigs and the gaps average over it, and the crown stands as the brown-grey haze that a
              wood in winter is from the air.
@@ -287,7 +288,7 @@ def winter_broadleaf(name, sheets, summer_path):
     bark = np.asarray(BARK, np.float32)
     diffuse[..., :3] = np.clip(diffuse[..., :3] * BARK_LIGHT * (1 - BARK_MIX) + bark * BARK_MIX, 0, 1)
 
-    normal_cell = fgtrees.crop_cell(sheets[sheet + '-normal'], col, cols, WINTER_ROW)
+    normal_cell = fgtrees.quetoo_normals(fgtrees.crop_cell(sheets[sheet + '-normal'], col, cols, WINTER_ROW))
     normal, _ = fgtrees.place(normal_cell, box, canvas, fgtrees.NORMAL_FLAT)
     normal.putalpha(255)
 

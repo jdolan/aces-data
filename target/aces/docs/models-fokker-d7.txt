@@ -67,13 +67,13 @@ engine, gun and floaters.
   diffusemap   BaseColor, with 70% of the ambient occlusion multiplied in (the renderer has no
                ambient occlusion), and halved where the surface is metal, whose colour is in the
                specularmap
-  normalmap    Normal_OpenGL, resized
+  normalmap    Normal_DirectX, resized: its green runs down the image, as Quetoo's does
   specularmap  (1 - Roughness) times 0.5 where the surface is not metal, and times its BaseColor
                where it is (Metallic)
 Not mapped: the Height maps, which the renderer reads only for the world's surfaces, not a mesh's
 (its parallax is the BSP shader's); Roughness itself, since the renderer takes its gloss from the
 normalmap's variance and has one roughness for the whole material (roughness 1, hardness 1,
-specularity 1 are written, and acmaterials.py has since raised the hardness to 3); the DirectX normal maps, which are the same maps; and metallic as a
+specularity 1 are written, and acmaterials.py has since raised the hardness to 3); the OpenGL normal maps, which are the same maps with their green up the image; and metallic as a
 separate quantity. The 2048-pixel maps of the three small materials are as supplied; the 4096 ones
 are Lanczos resampled.
 
