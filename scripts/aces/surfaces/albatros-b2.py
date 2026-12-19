@@ -1,5 +1,5 @@
 """The Albatros B.II: what each of its parts is made of, and how each looks. See acsurfaces.py."""
-from common import CLASSES, RIDGE
+from common import CLASSES, RIDGE, COAMING
 
 AIRCRAFT = 'albatros-b2'
 
@@ -61,9 +61,13 @@ SPLITS = [
 
 UNIFORM = {k: 0.6 for k in ('alt', 'asi', 'tach', 'turn', 'divers', 'fuelselector', 'pump')}
 
+# The cockpits' padded rims (interior/inttour), in leather of its own (acleather.py).
+RIMS = [dict(name='cockpit', material='interior', skin='interior', objects=r'/inttour$')]
+
 MATERIALS = [
     (r'texture', dict(hardness=2.0, specularity=1.5)),
     (r'interior|panel|seat|compass', dict(hardness=2.0, specularity=1.5)),
     (r'alt|asi|tach|turn|divers|fuelselector|pump', dict(hardness=2.0, specularity=2.0)),
     (r'.*glass.*', dict(hardness=3.0, specularity=6.0)),
+    COAMING,
 ]

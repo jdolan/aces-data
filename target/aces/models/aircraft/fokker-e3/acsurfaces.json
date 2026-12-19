@@ -10,6 +10,11 @@
    "roughness": 0.0,
    "specularity": 2.0
   },
+  "coaming": {
+   "hardness": 1.5,
+   "roughness": 1.0,
+   "specularity": 1.5
+  },
   "compass": {
    "hardness": 2.0,
    "roughness": 2.25,
@@ -140,9 +145,9 @@
     },
     "metal": {
      "spec_mean": 0.551,
-     "texels": 179638,
-     "tilt_mean": 0.82,
-     "tilt_p95": 2.01
+     "texels": 177835,
+     "tilt_mean": 0.83,
+     "tilt_p95": 2.02
     },
     "prop": {
      "spec_mean": 0.45,

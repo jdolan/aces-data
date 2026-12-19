@@ -5,7 +5,7 @@ the texels its textures use are shared by faces from different places on the mod
 is classed by its swatches, what each is painted as (REGIONS), not by where its faces lie, and no rib
 can be drawn: a rib drawn in metres from a texel's place would be wrong for all but one of the faces
 that share it. The upscales the diffuse maps were made from are not kept, so they are not remade."""
-from common import CLASSES, TAPE
+from common import CLASSES, TAPE, COAMING
 
 AIRCRAFT = 'sopwith-triplane'
 
@@ -61,6 +61,9 @@ REGIONS = [
 # The wings and wires, all flat linen and paint, have no normal map, as before: one shine each.
 UNIFORM = {'dash': 0.5, 'gauges': 0.6, 'pump': 0.5, 'sight': 0.6, 'wings': 0.18, 'wires': 0.3}
 
+# The cockpit's padded roll, in leather of its own (acleather.py): it sampled the palette's copper.
+RIMS = [dict(name='cockpit', material='fuselage', box=((0.78, 0.28, -0.35), (1.40, 0.43, 0.23)))]
+
 MATERIALS = [
     (r'wings|fuselage(-[A-Za-z0-9_-]+)?|gear|wires', dict(hardness=2.0, specularity=1.5)),     # and its liveries'
     (r'gun|tank', dict(hardness=2.5, specularity=2.0)),
@@ -68,4 +71,5 @@ MATERIALS = [
     (r'cockpit', dict(hardness=2.0, specularity=1.5)),
     (r'dash|gauges|pump|sight', dict(hardness=2.0, specularity=2.0)),
     (r'.*glass.*', dict(hardness=3.0, specularity=6.0)),
+    COAMING,
 ]

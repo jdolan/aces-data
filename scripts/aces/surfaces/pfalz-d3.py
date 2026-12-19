@@ -4,7 +4,7 @@ X-Plane's OBJ8 names no parts, so the faces of its one texture, pfalz, are split
 the model, in pfalz-d3.obj's axes: x toward the nose, y up, z toward the left wing. The upscales the
 shipped textures were made from are not kept, so the diffuse maps stay as they are."""
 import numpy as np
-from common import CLASSES, ridge
+from common import CLASSES, ridge, COAMING
 
 AIRCRAFT = 'pfalz-d3'
 
@@ -91,9 +91,13 @@ SPLITS = [
          colour=(150, 152, 155), cls='metal'),
 ]
 
+# The cockpit's padded rim, in leather of its own (acleather.py).
+RIMS = [dict(name='cockpit', material='pfalz', box=((0.39, 0.61, -0.32), (1.11, 0.88, 0.32)))]
+
 MATERIALS = [
     (r'pfalz', dict(hardness=2.0, specularity=1.5)),
     (r'panel', dict(hardness=2.0, specularity=1.5)),
     (r'propeller', dict(hardness=2.5, specularity=2.0)),
     (r'screen_glass', dict(hardness=3.0, specularity=6.0)),
+    COAMING,
 ]

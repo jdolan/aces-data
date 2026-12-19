@@ -410,6 +410,31 @@ its `.skin` (section 4). See its docstring and `liveries/fokker-dr1.py`.
   A `--livery` option that writes only `<livery>_spec.jpg` (and the 2% tint) would be the clean
   way. It does not exist; adding it is a small change to `build_skin`.
 
+### Leather rims
+
+The Camel's coaming is a padded roll of its own, in a tiling leather texture, with a normal map of
+its grain. `acleather.py` gives the other aircraft's rims the same: it moves the rim's faces from
+the atlas they sampled (a patch of flat red, copper or black) to a material of their own, `coaming`,
+lays texture coordinates along the rim and around its section, and writes a generated leather
+(`coaming.jpg`, `_norm`, `_spec`): crazed, dark brown hide, its cracks a net about 1 by 3 mm, at
+0.1 mm a texel, as the Camel's. Each recipe's `RIMS` says where the rim is: a box in the OBJ's axes,
+for a rim that is a piece of its own, or a FlightGear model's object (`interior/inttour`,
+`breguet14/boudin`), for one joined to the walls about it. The moved faces stay at the end of the
+airframe's OBJ, each with its line as it was, so a second run starts again from the conversion.
+
+- **Run it after the conversion and the splits, and before `acsurfaces.py build`**, whose
+  `MATERIALS` take the coaming's values from `COAMING` in `surfaces/common.py` (a roughness of 1).
+- **Liveries are untouched.** The rim no longer samples the livery's texture, so a livery's paint
+  there no longer shows; the `.skin` files name no `coaming`, so every livery wears the default's.
+- **Rims so far**: the S.E.5a, D.H.2, Albatros B.II and D.Va, Breguet 14, Caudron G.3 and G.4,
+  Fokker E.III (its padded front), Gotha G.V (its front rim; the side rails share their texels),
+  Handley Page O/400, Nieuport 17, Pfalz D.III, Siemens-Schuckert D.IV, Sopwith Triplane, SPAD VII
+  and XIII. The Camel and the Dr.I had leather already.
+- **None yet**: the Caproni Ca.3 (its rim, `ca3/rebord`, shares five sixths of its texels with the
+  nacelle, so only scattered faces could move), the SVA.5 (its rim's texels are the windscreen
+  frame's too), the Nieuport 11 (no object or piece of the model is its rim), and the D.VII, whose
+  hand-made maps are not ours to remake.
+
 ### Material values
 
 `acsurfaces.py build` writes each `.mat`'s `roughness`, `hardness` and `specularity` from the

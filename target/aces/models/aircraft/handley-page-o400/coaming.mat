@@ -1,0 +1,8 @@
+{
+	diffusemap aircraft/handley-page-o400/coaming
+	normalmap aircraft/handley-page-o400/coaming_norm
+	specularmap aircraft/handley-page-o400/coaming_spec
+	roughness 1
+	hardness 1.5
+	specularity 1.5
+}

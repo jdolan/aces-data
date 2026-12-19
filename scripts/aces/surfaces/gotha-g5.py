@@ -1,6 +1,6 @@
 """The Gotha G.V: what each of its parts is made of, and how each looks. See acsurfaces.py. An AI
 bomber, so less polished than the fighters."""
-from common import CLASSES, RIDGE
+from common import CLASSES, RIDGE, COAMING
 
 AIRCRAFT = 'gotha-g5'
 
@@ -56,10 +56,14 @@ REGIONS = [dict(skin='texture', rect=(1092, 1811, 1204, 2013), cls='fittings')]
 
 UNIFORM = {k: 0.6 for k in ('airtemp', 'asi', 'bank', 'compass', 'mag-switch', 'man', 'rpm', 'selector', 'yoke')}
 
+# The cockpits' padded rims (interior/inttour and contour), in leather of its own (acleather.py).
+RIMS = [dict(name='cockpit', material='interior', skin='interior', objects=r'/(inttour|contour)$')]
+
 MATERIALS = [
     (r'texture', dict(hardness=2.0, specularity=1.5)),
     (r'interior|panel|seat', dict(hardness=2.0, specularity=1.5)),
     (r'guns|engine', dict(hardness=2.5, specularity=2.0)),
     (r'airtemp|asi|bank|compass|mag-switch|man|rpm|selector|yoke', dict(hardness=2.0, specularity=2.0)),
     (r'.*glass.*', dict(hardness=3.0, specularity=6.0)),
+    COAMING,
 ]

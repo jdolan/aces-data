@@ -1,5 +1,10 @@
 {
  "materials": {
+  "coaming": {
+   "hardness": 1.5,
+   "roughness": 1.0,
+   "specularity": 1.5
+  },
   "panel": {
    "hardness": 2.0,
    "roughness": 1.75,
@@ -37,15 +42,15 @@
    "classes": {
     "fabric": {
      "spec_mean": 0.166,
-     "texels": 944823,
+     "texels": 941611,
      "tilt_mean": 1.36,
-     "tilt_p95": 3.7
+     "tilt_p95": 3.69
     },
     "gunmetal": {
      "spec_mean": 0.449,
-     "texels": 58178,
-     "tilt_mean": 0.05,
-     "tilt_p95": 0.45
+     "texels": 56367,
+     "tilt_mean": 0.04,
+     "tilt_p95": 0.34
     },
     "metal": {
      "spec_mean": 0.515,
@@ -55,8 +60,8 @@
     },
     "ribbed": {
      "spec_mean": 0.172,
-     "texels": 1658655,
-     "tilt_mean": 9.93,
+     "texels": 1657369,
+     "tilt_mean": 9.94,
      "tilt_p95": 29.25
     },
     "strut": {

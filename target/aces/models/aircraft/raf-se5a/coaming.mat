@@ -1,0 +1,8 @@
+{
+	diffusemap aircraft/raf-se5a/coaming
+	normalmap aircraft/raf-se5a/coaming_norm
+	specularmap aircraft/raf-se5a/coaming_spec
+	roughness 1
+	hardness 1.5
+	specularity 1.5
+}

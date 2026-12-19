@@ -2,7 +2,7 @@
 
 X-Plane's OBJ8 names no parts, so each texture's faces are split by where they lie on the model, in
 spad-s13.obj's axes: x toward the nose, y up, z toward the left wing."""
-from common import CLASSES, ridge
+from common import CLASSES, ridge, COAMING
 
 AIRCRAFT = 'spad-s13'
 
@@ -75,6 +75,9 @@ SKINS = {
                       parts=[('propeller', None, 'prop')]),
 }
 
+# The cockpit's padded rim, in leather of its own (acleather.py).
+RIMS = [dict(name='cockpit', material='fuso', box=((0.85, 0.57, -0.29), (1.52, 0.70, 0.29)))]
+
 MATERIALS = [
     (r'ali(-[A-Za-z0-9_-]+)?', dict(hardness=2.0, specularity=1.5, roughness=WING_ROUGHNESS)),  # and its liveries'
     (r'(stab|fuso)(-[A-Za-z0-9_-]+)?', dict(hardness=2.0, specularity=1.5)),     # and their liveries'
@@ -83,4 +86,5 @@ MATERIALS = [
     (r'panel', dict(hardness=2.0, specularity=2.0)),
     (r'propeller', dict(hardness=2.5, specularity=2.0)),
     (r'fuso_glass', dict(hardness=3.0, specularity=6.0)),
+    COAMING,
 ]

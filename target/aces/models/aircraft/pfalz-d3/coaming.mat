@@ -1,0 +1,8 @@
+{
+	diffusemap aircraft/pfalz-d3/coaming
+	normalmap aircraft/pfalz-d3/coaming_norm
+	specularmap aircraft/pfalz-d3/coaming_spec
+	roughness 1
+	hardness 1.5
+	specularity 1.5
+}

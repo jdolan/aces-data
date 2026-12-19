@@ -6,7 +6,7 @@ made normal maps for the wings and the fuselage (ALI_NML.png, FUSO_NML.png): fai
 the seams and panels are, so they are raised and kept, as the D.VII's are. Their ribs were crisp
 lines and stitched tapes: the ribs are smooth ridges instead, the D.VII's style, where the paint
 draws them."""
-from common import CLASSES, RIDGE
+from common import CLASSES, RIDGE, COAMING
 
 AIRCRAFT = 'nieuport-17'
 
@@ -104,6 +104,9 @@ SKINS = {
                       parts=[('propeller', None, 'prop')]),
 }
 
+# The cockpit's padded rim, in leather of its own (acleather.py).
+RIMS = [dict(name='cockpit', material='fuso', box=((0.97, 0.51, -0.34), (1.61, 0.74, 0.34)))]
+
 MATERIALS = [
     (r'(ali|fuso)(-[A-Za-z0-9_-]+)?', dict(hardness=2.0, specularity=1.5)),     # and their liveries'
     (r'dentro', dict(hardness=2.0, specularity=1.5)),
@@ -112,4 +115,5 @@ MATERIALS = [
     (r'panel|clock', dict(hardness=2.0, specularity=2.0)),
     (r'propeller', dict(hardness=2.5, specularity=2.0)),
     (r'screen_glass', dict(hardness=3.0, specularity=6.0)),
+    COAMING,
 ]

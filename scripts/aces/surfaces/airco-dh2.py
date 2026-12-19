@@ -1,5 +1,5 @@
 """The Airco D.H.2: what each of its parts is made of, and how each looks. See acsurfaces.py."""
-from common import CLASSES, ridge
+from common import CLASSES, ridge, COAMING
 
 AIRCRAFT = 'airco-dh2'
 
@@ -66,10 +66,14 @@ SPLITS = [
 
 UNIFORM = {k: 0.6 for k in ('alt', 'asi', 'rpm')}
 
+# The nacelle's padded rim (interior/rebort), in leather of its own (acleather.py).
+RIMS = [dict(name='cockpit', material='interior', skin='interior', objects=r'/rebort$')]
+
 MATERIALS = [
     (r'texture', dict(hardness=2.0, specularity=1.5)),
     (r'interior|panel|seat', dict(hardness=2.0, specularity=1.5)),
     (r'gnome', dict(hardness=3.0, specularity=2.0)),
     (r'alt|asi|rpm', dict(hardness=2.0, specularity=2.0)),
     (r'.*glass.*', dict(hardness=3.0, specularity=6.0)),
+    COAMING,
 ]

@@ -252,3 +252,10 @@ are the airframe's own, unchanged, in its coordinates and materials, and the air
 less them: the script proves it, face for face, before it writes either. Run in the data's checkout,
 with Q its path, after acparts.py and acwheels.py:
     python3 $Q/scripts/aces/acbreak.py WORK siemens-schuckert-d4
+
+The cockpit's rim is in leather of its own (2026-12-19): the cockpit's padded rim, 3,744 faces of
+the fuselage material, which sampled the fuselage palette's red-brown, moved by
+scripts/aces/acleather.py to the material coaming, with texture coordinates along the rim and around
+it. Its coaming.jpg, coaming_norm.jpg and coaming_spec.jpg, 1024 px at 0.1 mm a texel, are generated
+by that script: crazed dark brown hide, as the Camel's padding. The moved faces follow the end of
+siemens-schuckert-d4.obj, each with its line as it was.

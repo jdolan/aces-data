@@ -1,0 +1,8 @@
+{
+	diffusemap aircraft/breguet-14/coaming
+	normalmap aircraft/breguet-14/coaming_norm
+	specularmap aircraft/breguet-14/coaming_spec
+	roughness 1
+	hardness 1.5
+	specularity 1.5
+}

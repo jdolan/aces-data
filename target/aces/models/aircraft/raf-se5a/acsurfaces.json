@@ -35,6 +35,11 @@
    "roughness": 1.25,
    "specularity": 3.0
   },
+  "coaming": {
+   "hardness": 1.5,
+   "roughness": 1.0,
+   "specularity": 1.5
+  },
   "glass_e6e6e6": {
    "hardness": 3.0,
    "roughness": 0.0,
@@ -122,9 +127,9 @@
    "classes": {
     "interior": {
      "spec_mean": 0.3,
-     "texels": 527217,
-     "tilt_mean": 1.3,
-     "tilt_p95": 2.89
+     "texels": 470090,
+     "tilt_mean": 1.41,
+     "tilt_p95": 2.94
     }
    },
    "source": "Interior/interior.png"

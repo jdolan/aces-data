@@ -1,0 +1,8 @@
+{
+	diffusemap aircraft/siemens-schuckert-d4/coaming
+	normalmap aircraft/siemens-schuckert-d4/coaming_norm
+	specularmap aircraft/siemens-schuckert-d4/coaming_spec
+	roughness 1
+	hardness 1.5
+	specularity 1.5
+}

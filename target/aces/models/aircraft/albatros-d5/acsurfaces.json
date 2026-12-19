@@ -1,5 +1,10 @@
 {
  "materials": {
+  "coaming": {
+   "hardness": 1.5,
+   "roughness": 1.0,
+   "specularity": 1.5
+  },
   "cockpit": {
    "hardness": 2.0,
    "roughness": 2,

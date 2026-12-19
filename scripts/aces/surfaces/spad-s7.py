@@ -1,5 +1,5 @@
 """The SPAD VII: what each of its parts is made of, and how each looks. See acsurfaces.py."""
-from common import CLASSES, ridge
+from common import CLASSES, ridge, COAMING
 
 AIRCRAFT = 'spad-s7'
 
@@ -49,9 +49,13 @@ SKINS = {
 
 UNIFORM = {k: 0.6 for k in ('alt', 'divers', 'fuelselector', 'pump', 'turn')}
 
+# The cockpit's padded rim (interior/inttour), in leather of its own (acleather.py).
+RIMS = [dict(name='cockpit', material='interior', box=((0.94, 0.55, -0.34), (1.59, 0.67, 0.34)))]
+
 MATERIALS = [
     (r'texture(-[A-Za-z0-9_-]+)?', dict(hardness=2.0, specularity=1.5)),
     (r'interior|panel|seat', dict(hardness=2.0, specularity=1.5)),
     (r'alt|divers|fuelselector|pump|turn', dict(hardness=2.0, specularity=2.0)),
     (r'.*glass.*', dict(hardness=3.0, specularity=6.0)),
+    COAMING,
 ]

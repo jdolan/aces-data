@@ -1,0 +1,8 @@
+{
+	diffusemap aircraft/gotha-g5/coaming
+	normalmap aircraft/gotha-g5/coaming_norm
+	specularmap aircraft/gotha-g5/coaming_spec
+	roughness 1
+	hardness 1.5
+	specularity 1.5
+}

@@ -2,7 +2,7 @@
 AI bomber, so less polished than the fighters."""
 import os, sys
 import numpy as np
-from common import CLASSES, ridge
+from common import CLASSES, ridge, COAMING
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'liveries'))
 import marks
@@ -123,10 +123,14 @@ MARKS = {'texture': [
 
 UNIFORM = {'asi': 0.6, 'turn': 0.6}
 
+# The padded rims about the cockpits (hpO400/tourtrous), in leather of its own (acleather.py).
+RIMS = [dict(name='cockpit', material='texture', skin='texture', objects=r'/tourtrous$')]
+
 MATERIALS = [
     (r'texture', dict(hardness=2.0, specularity=1.5)),
     (r'interior|panel', dict(hardness=2.0, specularity=1.5)),
     (r'alt|pedals|yoke', dict(hardness=2.5, specularity=2.0)),
     (r'asi|turn', dict(hardness=2.0, specularity=2.0)),
     (r'.*glass.*', dict(hardness=3.0, specularity=6.0)),
+    COAMING,
 ]

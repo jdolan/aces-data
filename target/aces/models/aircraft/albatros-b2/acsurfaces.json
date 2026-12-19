@@ -10,6 +10,11 @@
    "roughness": 0.0,
    "specularity": 2.0
   },
+  "coaming": {
+   "hardness": 1.5,
+   "roughness": 1.0,
+   "specularity": 1.5
+  },
   "compass": {
    "hardness": 2.0,
    "roughness": 2,
@@ -104,9 +109,9 @@
    "classes": {
     "interior": {
      "spec_mean": 0.3,
-     "texels": 1004621,
-     "tilt_mean": 0.86,
-     "tilt_p95": 2.61
+     "texels": 968026,
+     "tilt_mean": 0.89,
+     "tilt_p95": 2.62
     }
    },
    "source": "Interior/interior.png"

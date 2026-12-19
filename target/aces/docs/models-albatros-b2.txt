@@ -156,3 +156,10 @@ airframe's own, unchanged, in its coordinates and materials, and the airframe is
 the script proves it, face for face, before it writes either. Run in the data's checkout, with Q its
 path, after acparts.py and acwheels.py:
     python3 $Q/scripts/aces/acbreak.py WORK albatros-b2
+
+The cockpit's rim is in leather of its own (2026-12-19): the cockpits' rims (interior/inttour), 106
+faces of the interior material, which sampled interior.jpg's black, moved by
+scripts/aces/acleather.py to the material coaming, with texture coordinates along the rim and around
+it. Its coaming.jpg, coaming_norm.jpg and coaming_spec.jpg, 1024 px at 0.1 mm a texel, are generated
+by that script: crazed dark brown hide, as the Camel's padding. The moved faces follow the end of
+albatros-b2.obj, each with its line as it was.

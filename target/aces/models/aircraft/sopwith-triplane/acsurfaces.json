@@ -1,5 +1,10 @@
 {
  "materials": {
+  "coaming": {
+   "hardness": 1.5,
+   "roughness": 1.0,
+   "specularity": 1.5
+  },
   "cockpit": {
    "hardness": 2.0,
    "roughness": 1.0,
@@ -113,13 +118,13 @@
    "classes": {
     "fabric": {
      "spec_mean": 0.17,
-     "texels": 1061635,
+     "texels": 1059731,
      "tilt_mean": 0.0,
      "tilt_p95": 0.0
     },
     "interior": {
      "spec_mean": 0.3,
-     "texels": 52941,
+     "texels": 38418,
      "tilt_mean": 0.0,
      "tilt_p95": 0.0
     },

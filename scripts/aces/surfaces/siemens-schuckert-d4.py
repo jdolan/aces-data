@@ -5,7 +5,7 @@ its textures use are shared by faces from different places on the model. So each
 its swatches, what each is painted as (REGIONS), not by where its faces lie, and no rib can be drawn
 on it: a rib drawn in metres from a texel's place would be wrong for all but one of the faces that
 share it. The wings' faces are given UVs of their own (UNWRAP), so they have ribs."""
-from common import CLASSES, RIDGE
+from common import CLASSES, RIDGE, COAMING
 
 AIRCRAFT = 'siemens-schuckert-d4'
 
@@ -89,8 +89,12 @@ REGIONS = [
     dict(skin='engine', rect=(1790, 170, 2048, 1280), cls='prop'),
 ]
 
+# The cockpit's padded rim, in leather of its own (acleather.py).
+RIMS = [dict(name='cockpit', material='fuselage', box=((0.49, 0.52, -0.41), (1.12, 0.75, 0.41)))]
+
 MATERIALS = [
     (r'wings|fuselage|interior', dict(hardness=2.0, specularity=1.5)),
     (r'engine|propeller', dict(hardness=2.5, specularity=2.0)),
     (r'spandau', dict(hardness=2.5, specularity=2.0)),
+    COAMING,
 ]

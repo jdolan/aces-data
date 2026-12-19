@@ -203,7 +203,7 @@ class Skin:
     the source model's AC3D objects that use the skin, classed by `rules`, or, where the source names
     no parts, the model's own faces, split by `parts` (model_parts)."""
 
-    def __init__(self, recipe, name, w, h, faces):
+    def __init__(self, recipe, name, w, h, faces, rims=False):
         spec = recipe.SKINS[name]
         self.names = list(recipe.CLASSES)
         self.shape = (h, w)
@@ -216,6 +216,11 @@ class Skin:
             # The texture the AC3D objects name, where the source drawn from is another (a livery).
             texture = os.path.basename(spec.get('texture', spec['source']))
             objs = source_objects(recipe, texture)
+            if not rims:
+                # A cockpit's rim that acleather.py moved to its leather samples the skin no more.
+                for rim in getattr(recipe, 'RIMS', []):
+                    if rim.get('skin') == name and 'objects' in rim:
+                        objs = {p: t for p, t in objs.items() if not re.search(rim['objects'], p)}
             if not objs:
                 fail('%s: no source object uses %s' % (name, texture))
             self.classes = {p: classify(p, spec['rules']) for p in objs}

@@ -57,3 +57,7 @@ RIDGE_DRAWN = 16.0
 
 def ridge(roughness, **kw):
     return dict(RIDGE, strength=RIDGE_DRAWN / roughness * min(1.0, kw.get('spacing', 0.30) / 0.30), **kw)
+
+# A cockpit's leather rim, which acleather.py moves to a material of its own: its maps are drawn for a
+# roughness of 1, whatever the aircraft's ROUGHNESS, and it shines as the Camel's leather does.
+COAMING = (r'coaming', dict(hardness=1.5, specularity=1.5, roughness=1.0))

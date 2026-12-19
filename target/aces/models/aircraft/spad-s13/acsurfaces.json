@@ -20,6 +20,11 @@
    "roughness": 1.0,
    "specularity": 1.5
   },
+  "coaming": {
+   "hardness": 1.5,
+   "roughness": 1.0,
+   "specularity": 1.5
+  },
   "cockpit": {
    "hardness": 3.0,
    "roughness": 2.5,
@@ -130,15 +135,15 @@
    "classes": {
     "fabric": {
      "spec_mean": 0.176,
-     "texels": 1051176,
+     "texels": 1051025,
      "tilt_mean": 4.2,
      "tilt_p95": 13.44
     },
     "metal": {
      "spec_mean": 0.55,
-     "texels": 701940,
+     "texels": 700821,
      "tilt_mean": 0.36,
-     "tilt_p95": 1.45
+     "tilt_p95": 1.46
     },
     "ribbed": {
      "spec_mean": 0.171,
@@ -148,9 +153,9 @@
     },
     "strut": {
      "spec_mean": 0.3,
-     "texels": 18821,
-     "tilt_mean": 0.34,
-     "tilt_p95": 1.01
+     "texels": 17217,
+     "tilt_mean": 0.35,
+     "tilt_p95": 1.0
     },
     "tyre": {
      "spec_mean": 0.1,

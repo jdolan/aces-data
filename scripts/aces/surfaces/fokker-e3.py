@@ -1,5 +1,5 @@
 """The Fokker E.III: what each of its parts is made of, and how each looks. See acsurfaces.py."""
-from common import CLASSES, RIDGE
+from common import CLASSES, RIDGE, COAMING
 
 AIRCRAFT = 'fokker-e3'
 
@@ -53,10 +53,14 @@ REGIONS = [dict(skin='texture', rect=(1836, 1092, 1850, 1194), cls='fittings')]
 
 UNIFORM = {k: 0.6 for k in ('alt', 'asi', 'tach', 'turn')}
 
+# The cockpit's padded front (eiii/protection), in leather of its own (acleather.py).
+RIMS = [dict(name='cockpit', material='texture', skin='texture', objects=r'/protection$')]
+
 MATERIALS = [
     (r'texture', dict(hardness=2.0, specularity=1.5)),
     (r'interior|panel|compass', dict(hardness=2.0, specularity=1.5)),
     (r'oberursel-ui', dict(hardness=3.0, specularity=2.0)),
     (r'alt|asi|tach|turn', dict(hardness=2.0, specularity=2.0)),
     (r'.*glass.*', dict(hardness=3.0, specularity=6.0)),
+    COAMING,
 ]

@@ -1,6 +1,6 @@
 """The Caudron G.4: what each of its parts is made of, and how each looks. See acsurfaces.py."""
 from acmaterials import G4_LOWER, G4_UPPER
-from common import CLASSES, RIDGE
+from common import CLASSES, RIDGE, COAMING
 
 AIRCRAFT = 'caudron-g4'
 
@@ -49,9 +49,13 @@ SKINS = {
     'engine': dict(source='Engine/engine.png', material='aircraft/caudron-g4/engine', rules=[(r'.', 'fittings')]),
 }
 
+# The cockpits' padded rims (interior/inttour), in leather of its own (acleather.py).
+RIMS = [dict(name='cockpit', material='interior', skin='interior', objects=r'/inttour$')]
+
 MATERIALS = [
     (r'texture', dict(hardness=2.0, specularity=1.5)),
     (r'interior|seat', dict(hardness=2.0, specularity=1.5)),
     (r'engine', dict(hardness=3.0, specularity=2.0)),
     (r'.*glass.*', dict(hardness=3.0, specularity=6.0)),
+    COAMING,
 ]

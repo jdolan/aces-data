@@ -1,5 +1,5 @@
 """The RAF S.E.5a: what each of its parts is made of, and how each looks. See acsurfaces.py."""
-from common import CLASSES, TAPE
+from common import CLASSES, TAPE, COAMING
 
 AIRCRAFT = 'raf-se5a'
 
@@ -60,6 +60,9 @@ TEXTURES = {
     'rivet_888888': dict(source=CAMEL + 'rivet.rgb', cls='cast'),
 }
 
+# The cockpit's padded rim (interior/inttour), in leather of its own (acleather.py).
+RIMS = [dict(name='cockpit', material='interior', skin='interior', objects=r'/inttour$')]
+
 # The fin's lower part, under the fuselage, is painted as wood, apart from the fin's linen.
 REGIONS = [dict(skin='texture', rect=(1350, 1620, 1790, 1960), cls='strut')]
 
@@ -79,4 +82,5 @@ MATERIALS = [
     (r'rivet_888888', dict(hardness=3.0, specularity=2.0)),
     (r'palette', dict(hardness=3.0, specularity=2.0)),
     (r'.*glass.*', dict(hardness=3.0, specularity=6.0)),
+    COAMING,
 ]

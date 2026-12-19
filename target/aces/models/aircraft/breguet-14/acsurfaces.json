@@ -5,6 +5,11 @@
    "roughness": 0.0,
    "specularity": 2.0
   },
+  "coaming": {
+   "hardness": 1.5,
+   "roughness": 1.0,
+   "specularity": 1.5
+  },
   "compass": {
    "hardness": 2.0,
    "roughness": 0.0,
@@ -174,10 +179,10 @@
      "tilt_p95": 38.82
     },
     "strut": {
-     "spec_mean": 0.295,
-     "texels": 108400,
+     "spec_mean": 0.294,
+     "texels": 76549,
      "tilt_mean": 0.48,
-     "tilt_p95": 1.06
+     "tilt_p95": 1.05
     },
     "tyre": {
      "spec_mean": 0.093,
@@ -188,7 +193,7 @@
    },
    "diffuse": {
     "source": "~/Coding/aces-sources/dl-Breguet-14/x/Breguet-14/Models/Liveries/2048x2048/army.png",
-    "tint_spread": 0.0201
+    "tint_spread": 0.02
    },
    "source": "Liveries/2048x2048/army.png"
   }

@@ -168,3 +168,10 @@ Since 2026-12-19 the rib tapes are half as high (0.9 mm) on softer shoulders (10
 of 0.4 mm, at a strength of 5, where they were 1.8 mm, 8 mm, 0.6 mm and 8: as the engine draws them
 their shoulders stand at about 40 degrees, not 73, and the stitches at 20, not 48, which read as
 rivets.
+
+The cockpit's rim is in leather of its own (2026-12-19): interior/inttour, the padded rim, 1,536
+faces of the interior material, which sampled a strip of brown in interior.jpg, moved by
+scripts/aces/acleather.py to the material coaming, with texture coordinates along the rim and around
+it. Its coaming.jpg, coaming_norm.jpg and coaming_spec.jpg, 1024 px at 0.1 mm a texel, are generated
+by that script: crazed dark brown hide, as the Camel's padding. The moved faces follow the end of
+raf-se5a.obj, each with its line as it was.

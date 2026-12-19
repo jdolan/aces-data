@@ -1,5 +1,10 @@
 {
  "materials": {
+  "coaming": {
+   "hardness": 1.5,
+   "roughness": 1.0,
+   "specularity": 1.5
+  },
   "engine": {
    "hardness": 2.5,
    "roughness": 2.0,
@@ -59,9 +64,9 @@
     },
     "interior": {
      "spec_mean": 0.298,
-     "texels": 108965,
-     "tilt_mean": 3.03,
-     "tilt_p95": 6.85
+     "texels": 106871,
+     "tilt_mean": 3.09,
+     "tilt_p95": 6.87
     },
     "metal": {
      "spec_mean": 0.55,

@@ -1,5 +1,5 @@
 """The Breguet 14: what each of its parts is made of, and how each looks. See acsurfaces.py."""
-from common import CLASSES, ridge
+from common import CLASSES, ridge, COAMING
 
 AIRCRAFT = 'breguet-14'
 
@@ -51,10 +51,14 @@ REGIONS = [dict(skin='texture', rect=(1846, 1852, 1980, 1986), cls='fittings')]
 UNIFORM = {k: 0.6 for k in ('alt', 'compass', 'controleur', 'fuel', 'oilpress', 'oiltemp', 'press', 'tach',
                             'temp')}
 
+# The padded roll about the cockpits (breguet14/boudin), in leather of its own (acleather.py).
+RIMS = [dict(name='cockpit', material='texture', skin='texture', objects=r'/boudin$')]
+
 MATERIALS = [
     (r'texture', dict(hardness=2.0, specularity=1.5)),
     (r'interior|panel|seat', dict(hardness=2.0, specularity=1.5)),
     (r'pedals-yoke', dict(hardness=3.0, specularity=2.0)),
     (r'alt|compass|controleur|fuel|oilpress|oiltemp|press|tach|temp', dict(hardness=2.0, specularity=2.0)),
     (r'.*glass.*', dict(hardness=3.0, specularity=6.0)),
+    COAMING,
 ]

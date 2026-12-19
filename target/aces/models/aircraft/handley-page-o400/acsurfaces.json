@@ -10,6 +10,11 @@
    "roughness": 0.0,
    "specularity": 2.0
   },
+  "coaming": {
+   "hardness": 1.5,
+   "roughness": 1.0,
+   "specularity": 1.5
+  },
   "glass_ffffff": {
    "hardness": 3.0,
    "roughness": 0.0,
@@ -117,9 +122,9 @@
     },
     "metal": {
      "spec_mean": 0.546,
-     "texels": 253225,
+     "texels": 245767,
      "tilt_mean": 0.26,
-     "tilt_p95": 0.67
+     "tilt_p95": 0.66
     },
     "prop": {
      "spec_mean": 0.445,
@@ -135,9 +140,9 @@
     },
     "strut": {
      "spec_mean": 0.3,
-     "texels": 189013,
+     "texels": 189715,
      "tilt_mean": 0.46,
-     "tilt_p95": 1.04
+     "tilt_p95": 1.03
     },
     "tyre": {
      "spec_mean": 0.093,

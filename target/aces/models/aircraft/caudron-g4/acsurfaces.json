@@ -1,5 +1,10 @@
 {
  "materials": {
+  "coaming": {
+   "hardness": 1.5,
+   "roughness": 1.0,
+   "specularity": 1.5
+  },
   "engine": {
    "hardness": 3.0,
    "roughness": 2,
@@ -42,9 +47,9 @@
    "classes": {
     "interior": {
      "spec_mean": 0.3,
-     "texels": 42744,
-     "tilt_mean": 2.19,
-     "tilt_p95": 4.76
+     "texels": 40698,
+     "tilt_mean": 2.3,
+     "tilt_p95": 4.81
     }
    },
    "source": "Interior/interior.png"
