@@ -356,14 +356,26 @@ its `.skin` (section 4). See its docstring and `liveries/fokker-dr1.py`.
 - **Markings with white borders, cut by seams.** A step's `but_crosses` keeps the old crosses; where a
   cross's border or its pieces lie on several panels (the D.VII's wings), `but_black` keeps every large black
   or grey shape, `cross_margin` says how many texels about it stay, and a `halo` step whitens that margin
-  (the border) after the new paint is laid. `liveries/marks.py` holds what the newer liveries share for the
+  (the border) after the new paint is laid. Until 2026-12-19 `halo` painted nothing: scipy grows a mask until
+  it stops changing when told 0 iterations, so the shapes' own mask, at margin 0, was the whole skin; the
+  margin it should have whitened was left in the old paint (Udet's grey-green arc). `liveries/marks.py` holds what the newer liveries share for the
   `draw` step: soft-edged discs, lettering, and pictures laid on the fuselage's sides, reading right on both.
 - **Painting out a marking across a colour boundary.** `inpaint` fills the texels in from their edges inward (OpenCV, which the tools venv has), so a camouflage boundary that ran under the marking runs on through the patch, and lays the surrounding grain back. `erase` carries the nearest colour in and leaves streaks there.
 - **Emblems.** `liveries/emblems.py` draws pictures from smooth outlines (Catmull-Rom curves through placed points, filled at four times the size and reduced): the 94th's hat in the ring, the 27th's eagle, the storks of SPA 3 and SPA 103, the cavallino rampante. `marks.emblem` lays one on the fuselage's sides facing the nose on both, and `marks.lettered` writes a number or name that reads right on both. A fuselage's side is only about 0.45 m tall aft of the cockpit (and the same on the SPAD XIII and VII): a marking taller than that is cut off where the side turns into the belly.
 - **Discs and planes.** `disc` paints concentric discs at a texel place, crisp, for a wheel cover (the Nieuport 11's is a circle in its texture, at (1922, 390)). `marks.on_plane` lays a picture flat on a wing, its top toward the nose, by the wing's x and z; `emblems.red_star` and `emblems.rose` are new.
 - **Painting out a marking on a grained paint.** `erase` smooths, which shows as a smear on linen; `grain=True`
   lays the grain back. `patch` copies clean paint from an `offset` away instead, keeping the weave (the
-  Nieuport 17's horses).
+  Nieuport 17's horses); its `gain` scales what it copies, and a step's `select` (a test of the skin's own
+  colours) picks the marking's texels. The D.VII's Mimmi! is patched so, with the lozenge of the wing's
+  underside at the same span, whose printed ribs line up with the top's.
+- **Padding.** `bleed` gives the unused texels near a part the colour of its nearest used texel, so that the
+  mipmaps blend its edges with the new paint, not the old (the D.VII's checks lay in the padding about its
+  fuselage strips).
+- **Repaints read the shipped paint.** Every step tests and shades the shipped texture, not what the steps before
+  it painted, so a later `fill` over a region that an earlier `recolour` evened out brings the old paint's light
+  and dark back. Fill first and recolour after (the D.VII's `dutch251` showed its tail's checks through the
+  green so). A black paint's grime is a large share of its little light: recoloured to white, it shows as
+  darker squares unless its contrast is a third of the white's.
 - **Steps skip the instruments.** A step that names no parts or texels reaches the skin's padding too
   (mipmaps sample it), so give it `not_parts` for the dials and the propeller, which no livery changes.
 - **Marking a model's own paint.** A surfaces recipe's `MARKS` ({skin: steps}, the steps of `aclivery.py`) draws markings into
@@ -613,27 +625,62 @@ over one of these parts should not take its material from the recipe.
     fuselage's dark olive panels are `DARK_OLIVE`, a different olive from the wings' (`OLIVE`), so a
     livery repaints both; the struts' strip is its own green and each livery fills it, with its
     padding, flat.
-- **The D.VII's `goring`**, D.VII (F) 5125/18: white all over, the wings too, painted over the
-  lozenge, as Greg VanWyngarden is reported to say (a forum's account); the model's crosses kept, a
-  trace of the checks and lozenge left under the white. The D.VII has no surfaces recipe, so the
-  livery keeps the default's specular maps, and `but_crosses` finds its crosses by their shape.
-- **The D.VII's `hantelmann`, `jasta12` and `dutch251`**, from a profile sheet of D.VII colour schemes
-  (a scan of a book plate, small; its captions are hard to read). The D.VII's hull.jpg has the fuselage as
-  four long checked strips, the tail's checks are in wings.jpg's corners, and the nose, struts and wheels
-  are one navy: a livery repaints the checks and the navy by place, and draws its markings (`draw`,
-  `stamp` in the recipe) as pictures laid on the fuselage's sides by position.
-  - `hantelmann`: Georg von Hantelmann, Jasta 15: a red nose to the cockpit, a blue fuselage, a white
-    skull and crossbones, drawn broadly. The sheet's two-tone blue diagonal and the lozenge on the tailplane's
-    underside are not painted; the tail is blue.
-  - `jasta12`: blue with a white lightning bolt. The caption's pilot name is illegible to me, so there is none; the
-    nose is blue, not the sheet's pale cowling.
-  - `dutch251`: the Dutch army's 251 of 1918, dark green all over with a white number and the orange disc
-    in place of every cross (the new `roundel` step; the discs on the wings are stretched by the wings'
-    UVs). The sheet's other Dutch machines (F-302, D-25) wear the same green with tricolour roundels.
-  - Skipped: Wolff's Jasta 13 and Gabriel's Jasta 11 (their diagonal colour breaks and stripes would be
-    painted by place, which needs more than the four checked strips give), Beaulieu-Marconnay's and
-    Beckmann's (lettered, with lozenge fuselages the hull's texture does not have), and every machine with a
-    different tailplane colour from its fuselage: the tops and undersides share texels.
+- **The Fokker D.VII's liveries** (`liveries/fokker-d7.py`). The D.VII has no surfaces recipe: its liveries keep the
+  default's normal and specular maps, and its steps name places, not parts. hull.jpg has the fuselage as four long
+  checked strips, the fin checked and the rudder white with its cross; the tail's checks are in wings.jpg's corners;
+  the nose, struts and wheels are one navy. A livery repaints the checks and the navy by place and draws its
+  markings by position. Measured on the OBJs: no top shares texels with its underside (112 texels in all, none on
+  the elevators or near a cross), and the upper wing's top and underside are planforms at 242 texels a metre, so a
+  disc painted there is round to within 2%. Each livery bleeds its paint into the padding, and those that keep the
+  lozenge paint out the default's Mimmi! on the upper wing.
+  - `udet`, Ernst Udet's red D.VII of Jasta 4, 1918, after Eduard's profile (the colour pages of the instruction
+    sheet of Limited Edition 11137, 'Du doch nicht!!'): a black nose to a line slanting from the top aft of the
+    engine to the lower wing's leading edge (Windsock's, in rc-network's table, has the black nose too), a red
+    fuselage, a white fin and the white rudder with its cross, Lo! brushed in white aft of the cockpit and a
+    white-edged cross aft of it on both sides; the upper wing striped red and white on its top and its underside;
+    a red tail with Du doch on the left elevator and nicht!! on the right, upright to a man behind, and a white
+    chevron along the tailplane's leading edges, which Eduard calls uncertain; red interplane struts, wheels and
+    axle wing, black cabane struts and legs. Guessed: the stripes' width (0.34 m) and slant (25 degrees from the
+    chord, aft toward the left wing) read off Eduard's views; Lo! is drawn in strokes of our own and Du doch nicht!!
+    is set in Noteworthy Bold, neither traced. Other accounts give the stripes black and white (the Memorial
+    Flight's replica, F-AZLM, on Wikimedia Commons) or a lozenge fuselage (Eduard's 378/18).
+  - `goring`, D.VII (F) 5125/18: white all over, the wings too, painted over the lozenge, as Greg VanWyngarden is
+    reported to say (a forum's account; rc-network's table gives it as overall white, from Over the Front); the
+    model's crosses kept and a trace of the lozenge left under the white. The checks, which 5125/18 never had, are
+    painted out evenly.
+  - `hantelmann`, Georg von Hantelmann's 382/18 of Jasta 15, June 1918, after Wingnut Wings' decal set 30006
+    (option C; its cover profile, shown in largescaleplanes' review): a red nose to just ahead of the cockpit, a
+    dark blue fuselage whose crosses show faintly through it, a white skull turned toward the nose over crossed
+    bones (drawn after the decal's style, not traced), the white rudder, red wheels, and the tailplane and
+    elevators in lozenge, which the set's notes say it needs. The lozenge is the upper wing underside's,
+    copied in bands and darkened on the tops. The profile sheet these first came from showed a two-tone blue
+    diagonal; neither Wingnut Wings' 382/18 nor any account found has one, and Eduard's notes give a darker blue
+    over Berthold's old red to Beaulieu-Marconnay's machine, which `beaulieu` paints.
+  - `jasta12`: blue with a white lightning bolt, from the profile sheet (its pilot's name illegible), and Jasta 12's
+    white nose: rc-network's table lists several Jasta 12 D.VIIs with Jagdgeschwader II's blue fuselage and a
+    white nose, and the sheet's cowling is pale. No other source found ties the bolt to Jasta 12. The struts and
+    wheels keep the default's navy.
+  - `dutch251`: the Dutch army's 251 of 1918 from the sheet, dark green all over with a white number and the orange
+    disc in place of every cross (the Dutch marking of 1914 to 1921, fokker-history.com). The discs are round; an
+    earlier note here that the wings' UVs stretch them was wrong.
+  - `beaulieu`, Olivier von Beaulieu-Marconnay's D.VII of Jasta 19, September 1918, after Eduard's notes on its
+    Fokker D.VIIF markings (Eduard Info, February 2024) and rc-network's table (Over the Front 10/1): the yellow
+    nose of Jasta 19 to the usual line (x 1.3 m), the blue of Jagdgeschwader II, darker from there to mid-cockpit
+    where Berthold's red was overpainted, and his white 4D., his old regiment's horse brand, drawn after the
+    Commons profile of his Jasta 15 machine ('Fokker D VII Jasta 15 - Beaulieu-Marconnay.png'), not traced.
+    Guessed: the struts, legs, wheels and axle wing yellow (the Commons profile has them red, the Jasta 15 nose's
+    colour); where the darker blue ends; the brand's size and place, read off the profile. Not painted: Eduard's
+    light blue repairs to the upper wing.
+  - `gabriel`, Willi Gabriel's D.VII of Jasta 11, 1918 (286/18 on the model; rc-network's table, from Windsock 8/4,
+    has 287/18), after the photographs of a built Wingnut Wings kit in that scheme on modelingmadness.com: Fokker's
+    streaked finish (drawn here as olive and brown strokes along the fuselage over a pale olive, a pale blue
+    belly), a red nose, struts and wheels, an orange stripe along each side and the top, the rear fuselage and fin
+    orange with a sky blue band, chevrons of orange and sky blue across the tail, a white-edged cross. Guessed:
+    every width and place, the streaks' look, and the chevrons on the tail's underside.
+  - Skipped: Paul Wolff's of Jasta 13 (rc-network's table lists a green nose, a blue fuselage and a white arrow from
+    Over the Front; no image of the arrow, or of the sheet's diagonal colour breaks, was found) and Lutz Beckmann's
+    of Jasta 56 (a light blue fuselage, a red band with a white snake, from Cross & Cockade; no image of the snake
+    was found).
 - **The Triplane's Black Flight.** The default is Collishaw's 'Black Maria'. The flight's other four
   differ only by the name, which the fuselage's palette paints in a swatch of its own, so each
   livery repaints that swatch: `black-prince` (Marcus Alexander), `black-roger` (Ellis Reid; some
@@ -645,16 +692,6 @@ over one of these parts should not take its material from the recipe.
   star painted out, and SPA 3's stork, wings low, with a white 2 on each side of the fuselage. The
   stork is drawn, not traced; whether S.504 bore the name 'Vieux Charles' is disputed, and it has
   none here.
-- **The D.VII's `udet`**, Ernst Udet's Jasta 4 machine of 1918 (OAW-built, serial not given): the
-  red fuselage, the white LO! (Eleonore 'Lo' Zink) and the red and white striped upper wing are in every account
-  (Windsock's profiles as listed on rc-network's table of D.VII markings, Eduard's notes, the Osprey text quoted on
-  Finescale's forum). Guessed: the stripe width (0.28 m) and that they run along the chord; the LO!'s size and place
-  (aft of the cockpit, in an italic sans); Du doch nicht!! in white on the elevators' tops, upright to a man behind
-  the tail (the accounts say elevators or tailplane; it moves with the elevators; its texels are shared with the
-  undersides, which show it too); the nose, struts and wheel covers red (some say the cowl was black; the
-  all-red finish is said to be short-lived), the fin red and the rudder left white with its cross. Skipped: the
-  wings' lozenge undersides stay; a faint grey-green arc remains at one cross arm's end, on texels the aileron's
-  underside shares.
 - **The S.E.5a's `mccudden`**, B4863 of 56 Squadron, autumn 1917, chosen over Mannock's: its serial and
   letter G are given (CombatACE, Encore's kit), the squadron's white fuselage band is dated (it replaced a
   dumbbell on 25 September 1917), while Mannock's S.E.5a serials (E1295, D278, D276) and letters are argued over.
