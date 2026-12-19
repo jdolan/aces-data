@@ -11,9 +11,9 @@
 // that a bomber takes off, and climbs with its load.
 //
 // - The Entente: the RAF S.E.5a, the Sopwith Camel and the SPAD S.XIII, the fighters of 1918; the
-//   Breguet 14, a day bomber from 1917; the Handley Page O/400, a night bomber from the spring of
-//   1918; and the Caproni Ca.3, whose Italian squadriglie bombed from France that year. The Ansaldo
-//   SVA.5 flew on the Italian front, not this one, and is not kept.
+//   Breguet 14, a day bomber from 1917; and the Handley Page O/400, a night bomber from the spring
+//   of 1918. The Caproni Ca.3's Italian squadriglie bombed from France that year, but it was easy
+//   meat by then, and is not kept. The Ansaldo SVA.5 flew on the Italian front, not this one.
 // - The Central Powers: the Fokker D.VII, at the front from May 1918, and the D.VIIF, from the
 //   summer; the Siemens-Schuckert D.IV, from August; the Albatros D.Va and the Pfalz D.III, which
 //   flew to the end, though they were outclassed; the Fokker Dr.I, which a few Jastas still flew;
@@ -36,7 +36,7 @@
 {
 	"classname" "func_aerodrome_team1"
 	"targetname" "bertangles"
-	"aircraft" "raf-se5a sopwith-camel spad-s13 breguet-14 handley-page-o400 caproni-ca3"
+	"aircraft" "raf-se5a sopwith-camel spad-s13 breguet-14 handley-page-o400"
 }
 
 {
