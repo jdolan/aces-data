@@ -1,6 +1,8 @@
 {
 	diffusemap aircraft/airco-dh2/texture
 	roughness 1.25
-	hardness 2
-	specularity 1.5
+	hardness 1
+	specularity 3.25
+	normalmap aircraft/airco-dh2/texture_norm
+	specularmap aircraft/airco-dh2/texture_spec
 }

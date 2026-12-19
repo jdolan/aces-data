@@ -165,3 +165,19 @@ scripts/aces/acleather.py to the material coaming, with texture coordinates alon
 it. Its coaming.jpg, coaming_norm.jpg and coaming_spec.jpg, 1024 px at 0.1 mm a texel, are generated
 by that script: crazed dark brown hide, as the Camel's padding. The moved faces follow the end of
 airco-dh2.obj, each with its line as it was.
+
+Detail layers (2026-12-19), by scripts/aces/acdetail.py from scripts/aces/detail/airco-dh2.py. The clean
+skins, the albedo that the liveries paint over, are kept in src/aces/aircraft/airco-dh2/ with their clean
+relief (acsurfaces.py's and acleather.py's normal maps, which a layered aircraft's recipes write there)
+and a class mask, <skin>_class.png, of what each texel is made of: the wings', tail's, nacelle's and
+wheel covers' linen, the struts' and skid's painted spruce, the booms' and drums' paint, the propeller's
+varnish, the Lewis' blackened steel, cables and fittings of steel, the tyres' rubber, the Monosoupape's
+iron, and the seat's and coaming's leather. Over each skin, and each livery of it (painted over the clean
+skin by aclivery.py's Painter), the script lays grime, wear, scratches, repairs, mud, oil, soot, pitting,
+grain and heat, and writes the shipped albedo, one normal map that every livery shares, and a specular
+map per livery: a PNG whose rgb is the specular colour (hardness 1) and whose alpha is the gloss, which
+the engine reads as a scale of the material's specularity, so that each class shines with a highlight of
+its own. Each material's specularity is the sharpest its skin holds. The layers are laid by place: the
+rotary's castor oil is thrown aft, onto the booms, the tailplane and the propeller, in a spray and
+streaks, glossy where wet; the wheels' mud spatters the lower wing's underside and the nacelle's belly.
+The engine's nine cylinders share one block's texels, so its oil is laid in the texture.

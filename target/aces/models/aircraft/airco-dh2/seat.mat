@@ -1,6 +1,8 @@
 {
 	diffusemap aircraft/airco-dh2/seat
 	roughness 1.25
-	hardness 2
-	specularity 1.5
+	hardness 1
+	specularity 1.25
+	normalmap aircraft/airco-dh2/seat_norm
+	specularmap aircraft/airco-dh2/seat_spec
 }
