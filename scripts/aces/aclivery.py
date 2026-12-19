@@ -29,6 +29,12 @@ Each step repaints some of the skin's texels:
 - `erase`: the texels painted out with what lies about them, for a marking the livery does not have, with the paint's grain laid back over it with `grain`.
 - `bleed`: the unused texels within `radius` (8) of the used ones take the colour of the nearest used texel, so that
   the mipmaps blend a part's edges with its new paint rather than the old padding.
+- `palette`: each texel of a pattern of a few paints (`from`, a list) takes the matching paint of `to`, keeping its
+  light and dark, for a lozenge's upper colours made its lower ones; texels further than `tol` from all of them
+  (a cross, its border) are left. Unlike the other steps it matches what the steps before it painted.
+
+A `draw` step's `shade` (a brightness) multiplies what it draws by the light and dark of what it covers, as against
+that brightness, for a pattern laid over a part's shading.
 
 A white, grey or black `from` is matched by brightness among unsaturated texels. A step's `texels`
 is a test of each texel's place in the skin (column, row), for a marking the model's UVs place, and its
@@ -49,6 +55,10 @@ resized smoothly to the shipped size, is repainted the same way for its specular
 base value dimmed by its grime, as acsurfaces.py makes the default's. The normal map is the
 default's. Then <skin>-<livery>.mat (the default's, with its own diffuse and specular maps and the
 default's normal map) for each skin, and <livery>.skin, which names them in place of the default's.
+
+A recipe's SOURCES, a directory of the checkout, holds the diffuse maps the liveries repaint, in place of the
+aircraft's own; its DEFAULT ({skin: steps}) is then painted from them into the aircraft's own <skin>.jpg, the
+default livery, with no .mat or .skin. It runs with the liveries, or alone as the livery `default`.
 """
 import argparse, os, re, sys
 import numpy as np
@@ -330,6 +340,24 @@ class Painter:
                 a = ndimage.gaussian_filter(m.astype(np.float32), step.get('feather', 3))[..., None]
                 a = np.where(m[..., None], np.maximum(a, 0.0), a)
                 out = np.where(m[..., None], fill, out * (1 - a) + fill * a)
+            elif kind == 'palette':
+                # Each texel of a pattern of a few paints (`from`, a lozenge's) takes the matching paint of
+                # `to`, keeping its light and dark: matched by the nearest of `from` in colour, and only within
+                # `tol` of it, so that a cross or its border is left. `smooth` takes each texel's commonest
+                # match about it, so that shading does not speckle a polygon with its neighbour's paint.
+                src = np.array(step['from'], np.float32) / 255
+                dst = np.array(step['to'], np.float32) / 255
+                cur = out.copy()                        # the paint as the steps before have left it
+                d = np.linalg.norm(cur[..., None, :] - src[None, None], axis=-1)
+                idx, near = d.argmin(-1), d.min(-1) < step.get('tol', 0.12)
+                if step.get('smooth'):
+                    votes = np.stack([ndimage.uniform_filter((idx == j).astype(np.float32), step['smooth'])
+                                      for j in range(len(src))], -1)
+                    idx = votes.argmax(-1)
+                k = m & near
+                ref = luminance(src)[idx[k]]
+                shade = np.clip(luminance(cur[k]) / np.maximum(ref, 1e-3), 0.6, 1.4) ** step.get('contrast', 1.0)
+                out[k] = np.clip(dst[idx[k]] * shade[:, None], 0, 1)
             elif kind == 'bleed':
                 # The unused texels within `radius` of the used ones take the colour of the nearest used texel,
                 # so that mipmaps and filtering blend a part's edges with its own paint, not the old padding.
@@ -342,7 +370,12 @@ class Painter:
                 colour, cover = step['draw'](self.P, self.N)
                 k = m & self.used & (cover > 0)
                 c = np.clip(np.asarray(cover, np.float32)[k], 0, 1)[:, None]
-                out[k] = out[k] * (1 - c) + np.asarray(colour, np.float32)[k] * c
+                colour = np.asarray(colour, np.float32)[k]
+                if 'shade' in step:
+                    # the light and dark of what it is drawn over, as against `shade`, its paint's brightness
+                    sh = np.clip(luminance(out[k]) / step['shade'], 0.6, 1.4) ** step.get('contrast', 1.0)
+                    colour = np.clip(colour * sh[:, None], 0, 1)
+                out[k] = out[k] * (1 - c) + colour * c
             else:
                 fail('no step %s' % kind)
         return out
@@ -370,13 +403,20 @@ def main():
     surfaces = S.load_recipe(path) if os.path.exists(path) else None
     directory = os.path.normpath(os.path.join(HERE, '..', '..', 'target', 'aces', 'models', 'aircraft',
                                               recipe.AIRCRAFT))
+    # The diffuse maps the liveries repaint: the aircraft's own, or the recipe's SOURCES (a directory of the
+    # checkout) where it paints the default too, which then cannot be its own source.
+    sources = os.path.normpath(os.path.join(HERE, '..', '..', recipe.SOURCES)) if hasattr(recipe, 'SOURCES') \
+        else directory
+    default = getattr(recipe, 'DEFAULT', None)
+    if default is not None and (surfaces or sources == directory):
+        fail('a recipe that paints the default must name its SOURCES, and have no surfaces recipe')
     painters, images = {}, {}
-    for livery in args.liveries or list(recipe.LIVERIES):
-        if not re.fullmatch(r'[A-Za-z0-9_-]{1,31}', livery) or livery == 'default':
+    for livery in args.liveries or (['default'] if default is not None else []) + list(recipe.LIVERIES):
+        if not re.fullmatch(r'[A-Za-z0-9_-]{1,31}', livery) or (livery == 'default' and default is None):
             fail('%s is not a livery name' % livery)
         lines = []
-        for skin, steps in recipe.LIVERIES[livery].items():
-            path = am.find_image(directory, skin)
+        for skin, steps in (default if livery == 'default' else recipe.LIVERIES[livery]).items():
+            path = am.find_image(sources, skin)
             if skin not in painters:
                 w, h = Image.open(path).size
                 shipped = np.asarray(Image.open(path).convert('RGB')).astype(np.float32) / 255
@@ -388,10 +428,13 @@ def main():
                 images[skin] = (shipped, source)
             painter, (shipped, source) = painters[skin], images[skin]
             h, w = shipped.shape[:2]
-            name = '%s-%s' % (skin, livery)
+            name = skin if livery == 'default' else '%s-%s' % (skin, livery)
             rgb = painter.apply(shipped, steps)
             am.save_jpeg(Image.fromarray(np.round(rgb * 255).astype(np.uint8), 'RGB'),
                          os.path.join(directory, name + '.jpg'))
+            if livery == 'default':
+                print('default: %s.jpg' % name)            # the aircraft's own material, which names it
+                continue
             if source is not None:
                 # The surfaces recipe's classes, dimmed by the repainted source's grime.
                 src = painter.apply(source, steps)
@@ -409,6 +452,8 @@ def main():
             write_mat(directory, skin, livery, recipe.AIRCRAFT, spec_map)
             lines.append('aircraft/%s/%s,aircraft/%s/%s' % (recipe.AIRCRAFT, skin, recipe.AIRCRAFT, name))
             print('%s: %s.jpg, %s.mat' % (livery, name, name))
+        if livery == 'default':
+            continue
         with open(os.path.join(directory, livery + '.skin'), 'w') as f:
             f.write('# %s\n%s\n' % (recipe.ABOUT[livery], '\n'.join(lines)))
 

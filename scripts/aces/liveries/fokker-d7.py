@@ -1,7 +1,8 @@
 """The Fokker D.VII's liveries: see aclivery.py. Its maps are hand-made and it has no surfaces recipe,
-so its steps name places, not parts, and each livery keeps the default's specular maps. The default
-is the model's own: a blue nose, a black and white checked tail and lozenge wings, with Mimmi! across
-the upper wing.
+so its steps name places, not parts, and each livery keeps the default's specular maps. Every livery,
+the default too, is painted from the model's own diffuse maps (SOURCES), its scheme as the model came:
+a blue nose, a black and white checked fuselage and tail and lozenge wings, with Mimmi. across the upper
+wing. That scheme is the livery `mimmi`; the default (DEFAULT) is a factory D.VII in lozenge all over.
 
 hull.jpg (2048 px) holds the fuselage as four long checked strips (its left and right sides, top and
 bottom, from 1.75 m forward of the origin to the tail), the metal nose panels in navy, the fin (checked)
@@ -11,13 +12,16 @@ in its corners the tailplane's and elevators' checks. floaters.jpg holds the str
 axle wing and propeller, navy but for the wood. A livery repaints the checks and the navy by place, and
 draws its markings as functions of each texel's place on the model (x toward the nose, y up, z toward
 the left wing, in metres). No part's top shares texels with its underside."""
-import math
+import math, os
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 from scipy import ndimage
 import marks, emblems
 
 AIRCRAFT = 'fokker-d7'
+# The model's diffuse maps as converted (see the model notes), which every livery repaints.
+SOURCES = 'src/aces/models/aircraft/fokker-d7'
+SOURCE_DIR = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..', SOURCES))
 FONT = '/System/Library/Fonts/Supplemental/Arial Bold.ttf'
 HAND = '/System/Library/Fonts/Noteworthy.ttc'          # Noteworthy Bold (index 1): a brush hand
 
@@ -500,8 +504,99 @@ def stamp(image, x0, x1, y0, y1, P, N):
 
 
 # ---------------------------------------------------------------------------------------------------
+# The default: a factory D.VII in lozenge all over
+
+GREY = (128, 128, 128)
+FACTORY_OLIVE = (72, 76, 52)        # the metal panels and wheel covers, an olive drab
+STRUT_GREY = (88, 96, 80)          # the struts and legs, a grey-green
+
+# The model's lozenge, four paints (k-means of the upper wing's underside), and the lower surfaces' four: pink,
+# light blue, grey and ochre, after the colours of the four-colour lower fabric, darkened as the model's paint is.
+LOZENGE_UPPER = [(90, 93, 79), (97, 114, 99), (58, 77, 87), (69, 90, 113)]
+LOZENGE_LOWER = [(160, 132, 84), (120, 122, 118), (166, 124, 122), (104, 128, 148)]
+
+
+def lozenge_tile():
+    """The upper wing underside's clean lozenge (rows 1195 to 1510 of wings.jpg, 242 texels a metre) as a picture
+    to lay on other parts: its ribs' printed lines and its light and dark across the chord taken out, and darkened to
+    the upper surfaces' paint (LOZENGE_GAIN); and the same in the lower surfaces' paints."""
+    a = np.asarray(Image.open(os.path.join(SOURCE_DIR, 'wings.jpg')).convert('RGB'), np.float32)[1195:1510, 40:2000] / 255
+    for axis, size in ((0, 61), (1, 61)):
+        mean = a.mean(axis=axis, keepdims=True)
+        a = a - (mean - ndimage.uniform_filter1d(mean, size, axis=1 - axis))
+    lum = a @ np.array([0.2126, 0.7152, 0.0722], np.float32)
+    src = np.array(LOZENGE_UPPER, np.float32) / 255
+    idx = np.linalg.norm(a[..., None, :] - src, axis=-1).argmin(-1)
+    votes = np.stack([ndimage.uniform_filter((idx == j).astype(np.float32), 5) for j in range(len(src))], -1)
+    idx = votes.argmax(-1)
+    shade = np.clip(lum / (src @ np.array([0.2126, 0.7152, 0.0722], np.float32))[idx], 0.6, 1.4)
+    lower = np.array(LOZENGE_LOWER, np.float32)[idx] / 255 * shade[..., None]
+    return np.clip(a * np.array(LOZENGE_GAIN, np.float32), 0, 1), np.clip(lower, 0, 1)
+
+
+TILE_UP, TILE_LOW = lozenge_tile()
+
+
+def lozenge_at(tile, u, v):
+    """The tile at metres (u, v), 236 texels a metre, wrapped."""
+    h, w = tile.shape[:2]
+    col = np.mod(np.round(u * 236).astype(int), w)
+    row = np.mod(np.round(v * 236).astype(int), h)
+    return tile[row, col]
+
+
+def fuselage_lozenge(P, N):
+    """Lozenge fabric over the fuselage and fin, laid lengthwise: on each side by its length and height, on the top
+    and bottom by its length and breadth, each from its own part of the tile."""
+    x, y, z = P['x'], P['y'], P['z']
+    side = np.abs(N['z']) >= np.abs(N['y'])
+    left = N['z'] > 0
+    u = np.where(side, np.where(left, 0.0, 3.6) + (x + 3.0), np.where(N['y'] > 0, 1.4, 4.9) + (x + 3.0))
+    v = np.where(side, y + 0.34, z + 0.40 + np.where(N['y'] > 0, 0.0, 0.45))
+    return lozenge_at(TILE_UP, u, v), np.ones(x.shape, np.float32)
+
+
+def axle_lozenge(P, N):
+    """The axle wing's lozenge, its planform: upper surface fabric on top, lower beneath."""
+    u, v = P['z'] + 1.0, P['x'] - 1.5
+    top = N['y'] > 0
+    c = np.where(top[..., None], lozenge_at(TILE_UP, u, v), lozenge_at(TILE_LOW, u + 2.0, v + 0.6))
+    return c, np.ones(P['x'].shape, np.float32)
+
+
+def underside(P, N):
+    return N['y'] < -0.5
+
+
+def factory_marks(P, N):
+    """The fuselage's crosses, white-edged on the lozenge, aft of the cockpit, as the Deutsches Museum's D.VII has
+    them."""
+    return balkenkreuz(-1.25, 0.15, 0.56, P, N, border=0.04)
+
+
+DEFAULT = merged(
+    fuselage(GREY, nose=FACTORY_OLIVE, nose_at=nose_to(1.75)),
+    {'hull': [dict(op='draw', draw=fuselage_lozenge, where=body, texels=not_tail, shade=0.5, contrast=1.0),
+              dict(op='draw', draw=fuselage_lozenge, where=fin, texels=FIN_TEXELS, shade=0.5, contrast=1.0),
+              dict(op='draw', draw=factory_marks, where=lambda P, N: body(P, N) & sides(P, N), texels=not_tail)],
+     # the tail in lozenge, then every underside in the lower surfaces' paints
+     'wings': []},
+    NO_MIMMI, lozenge_tail(),
+    # (the wings' crosses kept out by shape; the tail's checks, under its new lozenge, are black in the source)
+    {'wings': [dict(op='palette', where=lambda P, N: underside(P, N) & ~tail(P, N), **{'from': LOZENGE_UPPER},
+                    to=LOZENGE_LOWER, tol=0.16, smooth=5, but_black=True, cross_margin=3),
+               dict(op='palette', where=lambda P, N: underside(P, N) & tail(P, N), **{'from': LOZENGE_UPPER},
+                    to=LOZENGE_LOWER, tol=0.16, smooth=5)]},
+    struts(FACTORY_OLIVE, interplane=STRUT_GREY, cabane=STRUT_GREY, legs=STRUT_GREY),
+    {'floaters': [dict(op='draw', draw=axle_lozenge, where=axle_wing, shade=0.4, contrast=0.6)]},
+    bleed('hull', 'wings', 'floaters'))
+
+
+# ---------------------------------------------------------------------------------------------------
 
 ABOUT = {
+    'mimmi': "A D.VII as the model came: a blue nose, struts and wheels, a black and white checked fuselage and "
+             "tail, lozenge wings and Mimmi. across the upper wing.",
     'udet': "Ernst Udet's D.VII of Jasta 4, 1918: a black nose, a red fuselage and tail, a white fin, Lo! in white "
             "on the fuselage, Du doch nicht!! on the elevators and the upper wing striped red and white.",
     'goring': "Hermann Goering's D.VII (F) 5125/18, autumn 1918: white all over, painted over the lozenge, "
@@ -519,6 +614,8 @@ ABOUT = {
 }
 
 LIVERIES = {
+    # the model's own scheme, its rudder cross moved clear of the fin; its wings and floaters as they came
+    'mimmi': merged(RUDDER_CROSS, {'wings': [], 'floaters': []}),
     'udet': merged(
         fuselage(UDET_RED, nose=BLACK, nose_at=udet_nose, fin_colour=WHITE),
         {'hull': [dict(op='draw', draw=udet_marks, where=lambda P, N: body(P, N) & sides(P, N), texels=not_tail)],

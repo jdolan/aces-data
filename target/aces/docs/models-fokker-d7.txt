@@ -77,6 +77,12 @@ specularity 1 are written, and acmaterials.py has since raised the hardness to 3
 separate quantity. The 2048-pixel maps of the three small materials are as supplied; the 4096 ones
 are Lanczos resampled.
 
+The diffuse maps of hull, wings and floaters as converted (the Base_Blue_Checker livery, JPEG) are kept
+in aces-data's src/aces/models/aircraft/fokker-d7/, from which scripts/aces/aclivery.py paints every
+livery of scripts/aces/liveries/fokker-d7.py: the default, a factory D.VII in lozenge, into the shipped
+hull.jpg, wings.jpg and floaters.jpg, and the model's own scheme as the livery mimmi. A conversion that
+writes these three anew belongs in src/, followed by aclivery.py.
+
 The windscreen's pane, 72 triangles (Glass_hp), is textured by the FBX as part of the cockpit and
 opaque. It is written as glass: aircraft/fokker-d7/glass, 16x16, (220, 235, 240) at alpha 0.3,
 blended (surface "blend_100") with a glint (hardness 3.0, specularity 6.0), as ac2obj.py writes

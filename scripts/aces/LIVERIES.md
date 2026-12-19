@@ -257,7 +257,8 @@ To change UVs otherwise, edit them in the source model:
 
 ### Other aircraft (as far as known)
 
-- **Fokker D.VII.** Hand-authored maps, the best looking aircraft. Do not touch them.
+- **Fokker D.VII.** Hand-authored maps, the best looking aircraft. Do not touch its normal and specular maps. Its
+  diffuse maps are painted: see its liveries in section 6.
 - **Sopwith Triplane, Siemens-Schuckert D.IV.** Their UVs are a palette: 80–100% of the texels
   their textures use are shared by faces from different places on the model. Per-part painting is
   hopeless there without re-unwrapping.
@@ -371,6 +372,11 @@ its `.skin` (section 4). See its docstring and `liveries/fokker-dr1.py`.
 - **Padding.** `bleed` gives the unused texels near a part the colour of its nearest used texel, so that the
   mipmaps blend its edges with the new paint, not the old (the D.VII's checks lay in the padding about its
   fuselage strips).
+- **A painted default.** A recipe's `SOURCES` names a directory of the checkout whose diffuse maps the liveries
+  repaint, and its `DEFAULT` the steps that paint the aircraft's own diffuse maps from them, the default livery
+  (`aclivery.py RECIPE default`). The D.VII's sources are the model's maps as converted, in
+  `src/aces/models/aircraft/fokker-d7/`. `palette` maps a pattern's few paints to others (a lozenge's upper
+  colours to its lower ones), and a `draw` step's `shade` lays a pattern over a part's light and dark.
 - **Repaints read the shipped paint.** Every step tests and shades the shipped texture, not what the steps before
   it painted, so a later `fill` over a region that an earlier `recolour` evened out brings the old paint's light
   and dark back. Fill first and recolour after (the D.VII's `dutch251` showed its tail's checks through the
@@ -626,7 +632,8 @@ over one of these parts should not take its material from the recipe.
     livery repaints both; the struts' strip is its own green and each livery fills it, with its
     padding, flat.
 - **The Fokker D.VII's liveries** (`liveries/fokker-d7.py`). The D.VII has no surfaces recipe: its liveries keep the
-  default's normal and specular maps, and its steps name places, not parts. hull.jpg has the fuselage as four long
+  default's normal and specular maps, and its steps name places, not parts. Every livery, the default too, is painted
+  from the model's maps as converted, in `src/aces/models/aircraft/fokker-d7/` (`SOURCES`). hull.jpg has the fuselage as four long
   checked strips, the fin checked and the rudder white with its cross; the tail's checks are in wings.jpg's corners;
   the nose, struts and wheels are one navy. A livery repaints the checks and the navy by place and draws its
   markings by position. Measured on the OBJs: no top shares texels with its underside (112 texels in all, none on
@@ -639,7 +646,25 @@ over one of these parts should not take its material from the recipe.
     profiles used here (Eduard's Udet, the Commons profile of Beaulieu-Marconnay's, the built kit of Gabriel's) all
     have the cross whole on the rudder, clear of the fin. Every livery paints it out and draws it again aft
     (`RUDDER_CROSS`, which `fuselage()` adds), 0.38 m across, its forward arm 2 cm aft of the fin; the Dutch disc,
-    0.40 m, takes the same place. The default's own cross is still cut.
+    0.40 m, takes the same place.
+  - The default (`DEFAULT`), since 2026-12-19, is a factory D.VII of mid-1918 in lozenge all over, as the licence
+    builders' and the later Fokker-built machines were covered (Wikipedia's 'Fokker D.VII' and 'Lozenge
+    camouflage': all but the early Fokker-built machines, whose fuselages were streaked, were covered in four- or
+    five-colour lozenge, the five the commoner, the lighter variant beneath). The wings keep the model's own lozenge,
+    which has four paints, on top; every
+    underside, the tail's too, is mapped to the lower fabric's pink, light blue, grey and ochre (after the Commons
+    drawing 'Lozenge camouflage.jpg', darkened as the model's paint is); the fuselage, fin, tail and axle wing take the
+    wing's lozenge, laid by place. The metal panels and wheel covers are olive drab, as the National Air and Space
+    Museum's OAW-built D.VII's nose is (its collection page); the struts and legs grey-green. The crosses are the
+    model's on the upper wing's top and the lower wing's underside, and a white-edged cross on each side of the
+    fuselage, aft of the cockpit, with the white rudder and its cross, as the Deutsches Museum's D.VII at
+    Oberschleissheim has them (the Commons photograph 'Fokker D VII in the museum of Oberschleissheim',
+    Fokker_D_VII.jpg); the RAF Museum's OAW D.VII (Fokker_DVII.jpg) has the same wing crosses. Guessed: the lower
+    paints' shades and which upper paint each replaces, the panels' and struts' shades, the fuselage cross's size
+    (0.56 m) and place. Not painted: rib tapes of their own, serials or stencils.
+  - `mimmi`: the model's own scheme, as it came and was the default until 2026-12-19: a blue nose, struts and wheels,
+    a black and white checked fuselage and tail, lozenge wings and Mimmi. across the upper wing. Its rudder cross is
+    moved clear of the fin, as the others'. No source for it was found; whose machine it is, is not known here.
   - `udet`, Ernst Udet's red D.VII of Jasta 4, 1918, after Eduard's profile (the colour pages of the instruction
     sheet of Limited Edition 11137, 'Du doch nicht!!'): a black nose to a line slanting from the top aft of the
     engine to the lower wing's leading edge (Windsock's, in rc-network's table, has the black nose too), a red
