@@ -160,7 +160,7 @@ c6d94d6dfb9dd8e1bff956fabf04a546 120 guns/parabellum.json
 3fbcd6fd668d0cc4406ab2e1ffa9db57 111 guns/vickers.json
 0477b04fd27111c8e8928c3f73667d4a 3478 icons/aces.svg
 9c2953e7b615db7b3b4ebbc6b8a49b44 1300 maps.lst
-5c12833125028dd7e2c338c733d25c3e 4796965 maps/cappy-chart.jpg
+d1cec530390542d704d10bde1ca060e1 5007095 maps/cappy-chart.jpg
 06cf7c863618d34cd053dfd34d1feec7 245227 maps/cappy-grass.png
 c48fe736b5f00643f45f8ba68adb6e0e 87832 maps/cappy-terrain.png
 ac829a28e0a71074b9bf55a408d72500 23592749 maps/cappy.map
