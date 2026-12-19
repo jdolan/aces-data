@@ -260,7 +260,7 @@ class Geometry:
     """One skin's texels' places on the model and their parts, as aclivery.py's Painter has them, with
     each texel's metres per texel."""
 
-    def __init__(self, aircraft, surfaces, skin, material, w, h):
+    def __init__(self, aircraft, surfaces, skin, material, w, h, max_uv_span=None):
         directory = target_dir(aircraft)
         faces = faces_of(directory)
         self.w, self.h = w, h
@@ -270,6 +270,11 @@ class Geometry:
         else:
             self.skin = None
             f = faces['aircraft/%s/%s' % (aircraft, material)]
+        if max_uv_span:
+            # a face whose UVs span the texture many times over (the Gotha's tiling strips) takes every
+            # texel at once, and rasterizing it wants a grid as large as its span: its place says nothing
+            keep = np.ptp(f.T, axis=1).max(1) <= max_uv_span
+            f = am.Faces(f.P[keep], f.N[keep], f.T[keep])
         pos, nrm, mpp, count, index, _ = am.rasterize(f, w, h)
         self.used = count > 0
         # the unused texels about the used take their nearest's place, so that padding is laid alike
@@ -394,7 +399,7 @@ def skin_material(spec, skin):
 def geometry(recipe, skin, w, h):
     spec = recipe.SKINS[skin]
     return Geometry(recipe.AIRCRAFT, surfaces_recipe(recipe.AIRCRAFT) if spec.get('surfaces', True) else None,
-                    skin, skin_material(spec, skin), w, h)
+                    skin, skin_material(spec, skin), w, h, spec.get('max_uv_span'))
 
 
 def classify(recipe, skin, rgb, geo):
@@ -1134,9 +1139,10 @@ def build_skin(recipe, skin, record):
         same = livery is not None and np.array_equal(sp, outs[0][2]) and np.array_equal(gl, outs[0][3])
         spec_name = skin if same else name
         if same:
-            stale = os.path.join(td, name + '_spec.png')
-            if os.path.exists(stale):
-                os.remove(stale)
+            for ext in ('.png', '.jpg'):
+                stale = os.path.join(td, name + '_spec' + ext)
+                if os.path.exists(stale):
+                    os.remove(stale)
         else:
             write_spec(sp, gloss_alpha(gl, specularity), os.path.join(td, name + '_spec.png'))
         if livery is None:
