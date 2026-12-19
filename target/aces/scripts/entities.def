@@ -25,6 +25,57 @@
  aircraft : The aircraft it keeps, by their names, separated by spaces, e.g. "spad-s7 nieuport-17"; each must be one its team flew. With none, it keeps every aircraft of its team's.
 */
 
+/*QUAKED func_artillery (.6 .5 .3) (-2.5 -1.75 0) (2.5 1.75 2.25) START_OFF
+ Aces: an artillery piece, which stands behind the lines and shells its target, or, if its target is of a team, each of the team's members in turn, at its rate of fire, until it is destroyed. Its model is one of three pieces, each modelled on a real piece of the war, whose size, muzzle velocity, range, rate of fire and burst it takes. Place it on the ground, or above it: the game stands it on the ground beneath it, facing its angle. Its target is an info_notnull, or a chain of them that share a team key; it fires at the ground beneath each. A gun fires its low arc, at its full charge; a howitzer fires the least of its five charges that reaches, at its high arc where its barrel elevates to it, so that its shells plunge. Each round disperses about its aim, tens of metres along the line of fire at long range. A target beyond its range is fired at at its greatest range, toward it, and warned of. The shells burst on what they strike, and damage what is about them: aircraft on the ground or low, balloons and other artillery, but not their own team's, but as g_friendlyFire allows. This one belongs to no team, and every pilot's fire harms it; func_artillery_team1 is the Entente's, and func_artillery_team2 the Central Powers'. Bullets and bombs damage it, and its own team's harm it no more than they harm its aircraft. Destroyed, it burns, then smokes, and fires no more for the rest of the level, and its destruction scores for the pilot who did it the most harm, three points or its points, and an assist's for any other enemy pilot who harmed it; it costs a pilot who destroys their own team's what a team kill does. It is solid, and an aircraft that strikes it crashes. It is marked, by its name or what it is, on the chart and among the markers.
+
+ -------- Keys --------
+ model : The piece: models/mapobjects/artillery/light-gun/light-gun.obj, a field gun, the QF 18-pounder; models/mapobjects/artillery/field-howitzer/field-howitzer.obj, the QF 4.5-inch howitzer; or models/mapobjects/artillery/heavy-howitzer/heavy-howitzer.obj, the BL 6-inch 26 cwt howitzer (default the field gun).
+ name : Its name, which the chart and the markers show, e.g. "Bois de Vaux battery"; unset, it is marked by what it is.
+ target : The targetname of the info_notnull it fires at; if that has a team, it fires at each of the team's members in turn, from it on.
+ targetname : The name by which it is used: using it ceases its fire, or opens it again.
+ angle : The way it faces, in degrees (default 0, east). It fires at any bearing, but a target more than 30 degrees off it is warned of.
+ rate : Its rate of fire, in rounds a minute, each a little early or late (default 4 for the field gun and the 4.5-inch howitzer, and 2 for the 6-inch).
+ health : How much damage it takes before it is destroyed (default 250 for the field gun, 300 for the 4.5-inch and 450 for the 6-inch; a bullet does 10, and a bomb up to 200).
+ points : The points that destroying it scores an enemy pilot, a whole number, 0 or more (default 3, as a balloon's; an aircraft scores 5): more for a well defended objective.
+
+ -------- Spawn flags --------
+ START_OFF : It holds its fire until it is used.
+*/
+
+/*QUAKED func_artillery_team1 (.8 .2 .2) (-2.5 -1.75 0) (2.5 1.75 2.25) START_OFF
+ Aces: an artillery piece, which stands behind the lines and shells its target, or, if its target is of a team, each of the team's members in turn, at its rate of fire, until it is destroyed. Its model is one of three pieces, each modelled on a real piece of the war, whose size, muzzle velocity, range, rate of fire and burst it takes. Place it on the ground, or above it: the game stands it on the ground beneath it, facing its angle. Its target is an info_notnull, or a chain of them that share a team key; it fires at the ground beneath each. A gun fires its low arc, at its full charge; a howitzer fires the least of its five charges that reaches, at its high arc where its barrel elevates to it, so that its shells plunge. Each round disperses about its aim, tens of metres along the line of fire at long range. A target beyond its range is fired at at its greatest range, toward it, and warned of. The shells burst on what they strike, and damage what is about them: aircraft on the ground or low, balloons and other artillery, but not their own team's, but as g_friendlyFire allows. This one is the Entente's, and its shells spare the Entente; func_artillery_team2 is the Central Powers', and func_artillery belongs to no team. Bullets and bombs damage it, and its own team's harm it no more than they harm its aircraft. Destroyed, it burns, then smokes, and fires no more for the rest of the level, and its destruction scores for the pilot who did it the most harm, three points or its points, and an assist's for any other enemy pilot who harmed it; it costs a pilot who destroys their own team's what a team kill does. It is solid, and an aircraft that strikes it crashes. It is marked, by its name or what it is, on the chart and among the markers.
+
+ -------- Keys --------
+ model : The piece: models/mapobjects/artillery/light-gun/light-gun.obj, a field gun, the QF 18-pounder; models/mapobjects/artillery/field-howitzer/field-howitzer.obj, the QF 4.5-inch howitzer; or models/mapobjects/artillery/heavy-howitzer/heavy-howitzer.obj, the BL 6-inch 26 cwt howitzer (default the field gun).
+ name : Its name, which the chart and the markers show, e.g. "Bois de Vaux battery"; unset, it is marked by what it is.
+ target : The targetname of the info_notnull it fires at; if that has a team, it fires at each of the team's members in turn, from it on.
+ targetname : The name by which it is used: using it ceases its fire, or opens it again.
+ angle : The way it faces, in degrees (default 0, east). It fires at any bearing, but a target more than 30 degrees off it is warned of.
+ rate : Its rate of fire, in rounds a minute, each a little early or late (default 4 for the field gun and the 4.5-inch howitzer, and 2 for the 6-inch).
+ health : How much damage it takes before it is destroyed (default 250 for the field gun, 300 for the 4.5-inch and 450 for the 6-inch; a bullet does 10, and a bomb up to 200).
+ points : The points that destroying it scores an enemy pilot, a whole number, 0 or more (default 3, as a balloon's; an aircraft scores 5): more for a well defended objective.
+
+ -------- Spawn flags --------
+ START_OFF : It holds its fire until it is used.
+*/
+
+/*QUAKED func_artillery_team2 (.2 .3 .9) (-2.5 -1.75 0) (2.5 1.75 2.25) START_OFF
+ Aces: an artillery piece, which stands behind the lines and shells its target, or, if its target is of a team, each of the team's members in turn, at its rate of fire, until it is destroyed. Its model is one of three pieces, each modelled on a real piece of the war, whose size, muzzle velocity, range, rate of fire and burst it takes. Place it on the ground, or above it: the game stands it on the ground beneath it, facing its angle. Its target is an info_notnull, or a chain of them that share a team key; it fires at the ground beneath each. A gun fires its low arc, at its full charge; a howitzer fires the least of its five charges that reaches, at its high arc where its barrel elevates to it, so that its shells plunge. Each round disperses about its aim, tens of metres along the line of fire at long range. A target beyond its range is fired at at its greatest range, toward it, and warned of. The shells burst on what they strike, and damage what is about them: aircraft on the ground or low, balloons and other artillery, but not their own team's, but as g_friendlyFire allows. This one is the Central Powers', and its shells spare them; func_artillery_team1 is the Entente's, and func_artillery belongs to no team. Bullets and bombs damage it, and its own team's harm it no more than they harm its aircraft. Destroyed, it burns, then smokes, and fires no more for the rest of the level, and its destruction scores for the pilot who did it the most harm, three points or its points, and an assist's for any other enemy pilot who harmed it; it costs a pilot who destroys their own team's what a team kill does. It is solid, and an aircraft that strikes it crashes. It is marked, by its name or what it is, on the chart and among the markers.
+
+ -------- Keys --------
+ model : The piece: models/mapobjects/artillery/light-gun/light-gun.obj, a field gun, the QF 18-pounder; models/mapobjects/artillery/field-howitzer/field-howitzer.obj, the QF 4.5-inch howitzer; or models/mapobjects/artillery/heavy-howitzer/heavy-howitzer.obj, the BL 6-inch 26 cwt howitzer (default the field gun).
+ name : Its name, which the chart and the markers show, e.g. "Bois de Vaux battery"; unset, it is marked by what it is.
+ target : The targetname of the info_notnull it fires at; if that has a team, it fires at each of the team's members in turn, from it on.
+ targetname : The name by which it is used: using it ceases its fire, or opens it again.
+ angle : The way it faces, in degrees (default 0, east). It fires at any bearing, but a target more than 30 degrees off it is warned of.
+ rate : Its rate of fire, in rounds a minute, each a little early or late (default 4 for the field gun and the 4.5-inch howitzer, and 2 for the 6-inch).
+ health : How much damage it takes before it is destroyed (default 250 for the field gun, 300 for the 4.5-inch and 450 for the 6-inch; a bullet does 10, and a bomb up to 200).
+ points : The points that destroying it scores an enemy pilot, a whole number, 0 or more (default 3, as a balloon's; an aircraft scores 5): more for a well defended objective.
+
+ -------- Spawn flags --------
+ START_OFF : It holds its fire until it is used.
+*/
+
 /*QUAKED func_group (.4 .8 .4) ?
  Groups brushes together in Radiant for convenience. When the map is compiled, these entities are merged back into worldspawn.
 
@@ -51,10 +102,11 @@
 */
 
 /*QUAKED info_notnull (0 .5 0) (-4 -4 -4) (4 4 4)
- A positional target for other entities. Unlike info_null, these are available in the game and can be targeted by other entities (e.g. info_player_intermission).
+ A positional target for other entities. Unlike info_null, these are available in the game and can be targeted by other entities (e.g. info_player_intermission). In aces, a func_artillery fires at the ground beneath it, and at each of its team in turn.
 
  -------- Keys --------
  targetname : The target name of this entity.
+ team : The team of targets it belongs to: a func_artillery that targets one of them fires at each of the team's members in turn, from it on, in the order the map holds them.
 */
 
 /*QUAKED info_null (.2 .3 .2) (-4 -4 -4) (4 4 4)
@@ -103,30 +155,33 @@
 */
 
 /*QUAKED misc_balloon (0 .5 .5) (-12 -12 -6) (12 12 5)
- Aces: a kite balloon, a Caquot type 28 m long, that hangs over the lines at the end of its tether, to be shot down in flames. Place it anywhere over the ground it is to hang above, with its origin higher than the highest terrain beneath it: the game finds the ground beneath it, and hangs the balloon above that. This one belongs to no team, wears no mark, and scores for any pilot who brings it down; misc_balloon_team1 is the Entente's, with the British roundel, and misc_balloon_team2 the Central Powers', with the Iron Cross. A bullet that strikes it damages it, and about twenty-five of them burn it, as a bomb does at once; it burns from the top, its observer jumps by parachute, and it falls, burning, and crashes in a great fire. Downing it scores for the pilot who did it the most harm, three points, and an assist's for any other enemy pilot who harmed it, and costs a pilot who burns their own team's what a team kill does. Two minutes after it crashes, its winch hauls up another, which takes about three and a half minutes to reach its height, and may be shot while it rises.
+ Aces: a kite balloon, a Caquot type 28 m long, that hangs over the lines at the end of its tether, to be shot down in flames. Place it anywhere over the ground it is to hang above, with its origin higher than the highest terrain beneath it: the game finds the ground beneath it, and hangs the balloon above that. This one belongs to no team, wears no mark, and scores for any pilot who brings it down; misc_balloon_team1 is the Entente's, with the British roundel, and misc_balloon_team2 the Central Powers', with the Iron Cross. A bullet that strikes it damages it, and about twenty-five of them burn it, as a bomb does at once; it burns from the top, its observer jumps by parachute, and it falls, burning, and crashes in a great fire. Downing it scores for the pilot who did it the most harm, three points or its points, and an assist's for any other enemy pilot who harmed it, and costs a pilot who burns their own team's what a team kill does. Two minutes after it crashes, its winch hauls up another, which takes about three and a half minutes to reach its height, and may be shot while it rises.
 
  -------- Keys --------
  height : How high, in metres, it hangs above the ground beneath its origin (default 1000).
  health : How much damage it takes before it burns (default 250; a bullet does 10, give or take a quarter).
  angle : The heading its nose points, which is into the wind (default 180).
+ points : The points that downing it scores an enemy pilot, a whole number, 0 or more (default 3; an aircraft scores 5): more for one that is well defended, or that a mission needs downed.
 */
 
 /*QUAKED misc_balloon_team1 (.8 .2 .2) (-12 -12 -6) (12 12 5)
- Aces: a kite balloon, a Caquot type 28 m long, that hangs over the lines at the end of its tether, to be shot down in flames. Place it anywhere over the ground it is to hang above, with its origin higher than the highest terrain beneath it: the game finds the ground beneath it, and hangs the balloon above that. This one is the Entente's, and wears the British roundel; misc_balloon_team2 is the Central Powers', with the Iron Cross, and misc_balloon belongs to no team. A bullet that strikes it damages it, and about twenty-five of them burn it, as a bomb does at once; it burns from the top, its observer jumps by parachute, and it falls, burning, and crashes in a great fire. Downing it scores for the pilot who did it the most harm, three points, and an assist's for any other enemy pilot who harmed it, and costs a pilot who burns their own team's what a team kill does. Two minutes after it crashes, its winch hauls up another, which takes about three and a half minutes to reach its height, and may be shot while it rises.
+ Aces: a kite balloon, a Caquot type 28 m long, that hangs over the lines at the end of its tether, to be shot down in flames. Place it anywhere over the ground it is to hang above, with its origin higher than the highest terrain beneath it: the game finds the ground beneath it, and hangs the balloon above that. This one is the Entente's, and wears the British roundel; misc_balloon_team2 is the Central Powers', with the Iron Cross, and misc_balloon belongs to no team. A bullet that strikes it damages it, and about twenty-five of them burn it, as a bomb does at once; it burns from the top, its observer jumps by parachute, and it falls, burning, and crashes in a great fire. Downing it scores for the pilot who did it the most harm, three points or its points, and an assist's for any other enemy pilot who harmed it, and costs a pilot who burns their own team's what a team kill does. Two minutes after it crashes, its winch hauls up another, which takes about three and a half minutes to reach its height, and may be shot while it rises.
 
  -------- Keys --------
  height : How high, in metres, it hangs above the ground beneath its origin (default 1000).
  health : How much damage it takes before it burns (default 250; a bullet does 10, give or take a quarter).
  angle : The heading its nose points, which is into the wind (default 180).
+ points : The points that downing it scores an enemy pilot, a whole number, 0 or more (default 3; an aircraft scores 5): more for one that is well defended, or that a mission needs downed.
 */
 
 /*QUAKED misc_balloon_team2 (.2 .3 .9) (-12 -12 -6) (12 12 5)
- Aces: a kite balloon, a Caquot type 28 m long, that hangs over the lines at the end of its tether, to be shot down in flames. Place it anywhere over the ground it is to hang above, with its origin higher than the highest terrain beneath it: the game finds the ground beneath it, and hangs the balloon above that. This one is the Central Powers', and wears the Iron Cross; misc_balloon_team1 is the Entente's, with the British roundel, and misc_balloon belongs to no team. A bullet that strikes it damages it, and about twenty-five of them burn it, as a bomb does at once; it burns from the top, its observer jumps by parachute, and it falls, burning, and crashes in a great fire. Downing it scores for the pilot who did it the most harm, three points, and an assist's for any other enemy pilot who harmed it, and costs a pilot who burns their own team's what a team kill does. Two minutes after it crashes, its winch hauls up another, which takes about three and a half minutes to reach its height, and may be shot while it rises.
+ Aces: a kite balloon, a Caquot type 28 m long, that hangs over the lines at the end of its tether, to be shot down in flames. Place it anywhere over the ground it is to hang above, with its origin higher than the highest terrain beneath it: the game finds the ground beneath it, and hangs the balloon above that. This one is the Central Powers', and wears the Iron Cross; misc_balloon_team1 is the Entente's, with the British roundel, and misc_balloon belongs to no team. A bullet that strikes it damages it, and about twenty-five of them burn it, as a bomb does at once; it burns from the top, its observer jumps by parachute, and it falls, burning, and crashes in a great fire. Downing it scores for the pilot who did it the most harm, three points or its points, and an assist's for any other enemy pilot who harmed it, and costs a pilot who burns their own team's what a team kill does. Two minutes after it crashes, its winch hauls up another, which takes about three and a half minutes to reach its height, and may be shot while it rises.
 
  -------- Keys --------
  height : How high, in metres, it hangs above the ground beneath its origin (default 1000).
  health : How much damage it takes before it burns (default 250; a bullet does 10, give or take a quarter).
  angle : The heading its nose points, which is into the wind (default 180).
+ points : The points that downing it scores an enemy pilot, a whole number, 0 or more (default 3; an aircraft scores 5): more for one that is well defended, or that a mission needs downed.
 */
 
 /*QUAKED misc_dust (.8 .8 .7)
