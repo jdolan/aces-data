@@ -52,6 +52,14 @@ for i in range(8):
 
 NORMAL_FLAT = (128, 128, 255, 255)
 
+# The materials' roughness, by which the engine scales the normal map's slopes (1 by default; 0 lays it
+# flat). FlightGear's tree normals are steep, about 40 degrees from the face on average, and their green,
+# which leans a crown toward the sky, runs here through each quad rather than down it: the vertex normals
+# lie in the quads' planes, so the bitangent stands across them. At 0.3 the clumps of leaves show, by
+# about an eighth of a broadleaf's brightness under cappy's sun, and what the green shifts a whole quad
+# by stays under a tenth of it.
+ROUGHNESS = 0.3
+
 
 def fetch(cache, sheet):
     path = os.path.join(cache, sheet + '.png')
@@ -190,8 +198,8 @@ def main():
         normal.save(os.path.join(d, name + '_norm.png'), optimize=True)
         write_obj(os.path.join(d, name + '.obj'), name, canvas, placed)
         with open(os.path.join(d, name + '.mat'), 'w') as fp:
-            fp.write('{\n\tdiffusemap mapobjects/trees/%s/%s\n\troughness 0\n\thardness 0\n'
-                     '\tspecularity 0.163265\n\tsurface "alpha_test"\n\talpha_test 0.5\n}\n' % (name, name))
+            fp.write('{\n\tdiffusemap mapobjects/trees/%s/%s\n\troughness %g\n\thardness 0\n'
+                     '\tspecularity 0.163265\n\tsurface "alpha_test"\n\talpha_test 0.5\n}\n' % (name, name, ROUGHNESS))
         print('%-8s %-14s col %d  %dx%d  tree %dx%d' % (name, sheet, col, canvas[0], canvas[1],
                                                          placed[2], placed[3]))
 

@@ -16,7 +16,9 @@ Each OBJ is three quads through the trunk axis, 60 degrees apart, one unit tall,
 (12 triangles). Its width follows the tree's aspect. The base is at the origin, so the game scales
 each tree to a height. The vertex normals point outward from the trunk, tilted up, so that the crown
 is lit from every side. The material is alpha-tested, so the engine casts the trees' shadows from
-their leaf shapes.
+their leaf shapes. Its roughness is 0.3, which scales the normal map's slopes: enough for the clumps
+of leaves to show, and little enough that the map, whose green runs through the quads, does not
+darken or brighten a whole quad by more than a tenth.
 
 The summer, snow-free cell is the bottom row of each sheet. FGData's Shaders/HDR/tree.vert adds
 0.25 * snow + 0.5 * season to the sheet's texture coordinate, which runs bottom to top, and season 0
