@@ -1,9 +1,14 @@
 # The AI pilots of aces' roster, one entity of keys each, in the map list format, as the default game's
-# ai.lst. Each flies the aircraft its aircraft names, historical aces in their own machines.
+# ai.lst. Each flies the aircraft its aircraft names, historical aces in their own machines, and in
+# their own liveries where the game has them.
 #
-# name        The AI player's name (required).
+# name        The AI player's name (required). A pilot with a second livery, in a second machine, takes his first name.
 # skin        The pilot, as <model>/<skin>: pilot/default (required).
-# aircraft    The aircraft, by its name, which it flies in one of its liveries, by its slot (required).
+# aircraft    The aircraft, by its name, and the livery it flies it in, as <aircraft>/<livery>, such as
+#             fokker-d7f/goring: the <livery>.skin of the aircraft's model, or default, the aircraft as
+#             modelled (required). With no livery, the pilot flies one drawn by their slot from the
+#             aircraft's, famous pilots' own among them. Where the aerodrome they spawn at does not keep
+#             the aircraft, they fly another it keeps, in a livery drawn by their slot.
 # team        The team the pilot flew for, which they always join: Entente or "Central Powers".
 # guid        The stable UUID by which stats track the AI player.
 # skill       0 to 1: aim, turn speed and reaction time (required).
@@ -13,7 +18,7 @@
 {
 	name Guynemer
 	skin pilot/default
-	aircraft spad-s7
+	aircraft spad-s7/guynemer
 	team "Entente"
 	guid 83f8f653-3212-47ef-9468-76d612de9819
 	skill 0.85
@@ -21,9 +26,19 @@
 	awareness 0.75
 }
 {
+	name Baracca
+	skin pilot/default
+	aircraft spad-s7/baracca
+	team "Entente"
+	guid 486b79f7-6b7c-4552-9c83-d6723ab81b9d
+	skill 0.75
+	aggression 0.70
+	awareness 0.70
+}
+{
 	name Fonck
 	skin pilot/default
-	aircraft spad-s7
+	aircraft spad-s13/fonck
 	team "Entente"
 	guid 2b0c6057-5019-4c15-b43f-338e46f9a76a
 	skill 0.90
@@ -33,7 +48,7 @@
 {
 	name Rickenbacker
 	skin pilot/default
-	aircraft spad-s7
+	aircraft spad-s13/rickenbacker
 	team "Entente"
 	guid 40e36aa5-55b1-4679-8c44-7aca52bfb8a4
 	skill 0.75
@@ -41,29 +56,39 @@
 	awareness 0.70
 }
 {
-	name Baracca
+	name Luke
 	skin pilot/default
-	aircraft ansaldo-sva5
+	aircraft spad-s13/luke
 	team "Entente"
-	guid 486b79f7-6b7c-4552-9c83-d6723ab81b9d
+	guid 1239e826-c3ae-4656-84a3-7ce3bbf6de9a
 	skill 0.70
-	aggression 0.70
-	awareness 0.65
+	aggression 0.95
+	awareness 0.45
 }
 {
-	name Nungesser
+	name Georges
 	skin pilot/default
-	aircraft nieuport-11
+	aircraft spad-s13/guynemer
 	team "Entente"
-	guid d9563805-4c75-4d1f-b722-ab51d38dc549
-	skill 0.75
+	guid 0f464faf-e545-464c-927b-ee2cd4b34771
+	skill 0.85
+	aggression 0.80
+	awareness 0.75
+}
+{
+	name Navarre
+	skin pilot/default
+	aircraft nieuport-11/navarre
+	team "Entente"
+	guid 447d7ab4-83c3-416a-a10d-6611986337a7
+	skill 0.65
 	aggression 0.90
-	awareness 0.60
+	awareness 0.50
 }
 {
 	name Ball
 	skin pilot/default
-	aircraft nieuport-11
+	aircraft nieuport-11/default
 	team "Entente"
 	guid 48e5e474-5c6b-47fd-b264-4ee464a99fff
 	skill 0.80
@@ -71,29 +96,59 @@
 	awareness 0.55
 }
 {
-	name Mannock
+	name Nungesser
 	skin pilot/default
-	aircraft raf-se5a
+	aircraft nieuport-17/nungesser
 	team "Entente"
-	guid b00d84b2-bb77-46b6-bae5-ee971adb4677
-	skill 0.85
-	aggression 0.75
-	awareness 0.90
+	guid d9563805-4c75-4d1f-b722-ab51d38dc549
+	skill 0.75
+	aggression 0.90
+	awareness 0.60
 }
 {
-	name McCudden
+	name Bishop
 	skin pilot/default
-	aircraft raf-se5a
+	aircraft nieuport-17/default
 	team "Entente"
-	guid bea84d86-98da-4b8c-a3e7-8b8c8bcd9332
+	guid b95713e7-7411-450c-921c-4a581324255a
 	skill 0.85
-	aggression 0.60
-	awareness 0.85
+	aggression 0.80
+	awareness 0.65
+}
+{
+	name Madon
+	skin pilot/default
+	aircraft nieuport-17/default
+	team "Entente"
+	guid 8e45930a-3386-4dd1-9f7f-f9fe7d1994a0
+	skill 0.75
+	aggression 0.70
+	awareness 0.70
+}
+{
+	name Palli
+	skin pilot/default
+	aircraft ansaldo-sva5/default
+	team "Entente"
+	guid fbcdb983-ee95-4136-91c0-17440d48ddc5
+	skill 0.65
+	aggression 0.80
+	awareness 0.60
+}
+{
+	name Locatelli
+	skin pilot/default
+	aircraft ansaldo-sva5/default
+	team "Entente"
+	guid f58f4818-1287-43ba-a9b2-1f98ec58fd99
+	skill 0.70
+	aggression 0.85
+	awareness 0.60
 }
 {
 	name Hawker
 	skin pilot/default
-	aircraft airco-dh2
+	aircraft airco-dh2/default
 	team "Entente"
 	guid 2249261e-89b7-4dd7-9244-15520fd7d94c
 	skill 0.70
@@ -101,9 +156,19 @@
 	awareness 0.65
 }
 {
+	name Rees
+	skin pilot/default
+	aircraft airco-dh2/default
+	team "Entente"
+	guid 2a99c3ff-4457-47d9-b20f-e136e14b996c
+	skill 0.65
+	aggression 0.95
+	awareness 0.45
+}
+{
 	name Brown
 	skin pilot/default
-	aircraft sopwith-camel
+	aircraft sopwith-camel/brown
 	team "Entente"
 	guid 379957c3-7197-4113-968b-7b022b473b5a
 	skill 0.65
@@ -113,7 +178,7 @@
 {
 	name Barker
 	skin pilot/default
-	aircraft sopwith-camel
+	aircraft sopwith-camel/barker
 	team "Entente"
 	guid bc0af4d1-3708-4062-906b-023c965a23db
 	skill 0.80
@@ -121,49 +186,99 @@
 	awareness 0.70
 }
 {
-	name Richthofen
+	name Kindley
 	skin pilot/default
-	aircraft fokker-dr1
-	team "Central Powers"
-	guid d18d1b40-e8c0-4968-b4a8-55da36b07639
-	skill 0.90
+	aircraft sopwith-camel/aero148
+	team "Entente"
+	guid ad4fb02a-3ca7-4a36-841a-73f64bf88bae
+	skill 0.75
 	aggression 0.70
+	awareness 0.65
+}
+{
+	name Mannock
+	skin pilot/default
+	aircraft raf-se5a/default
+	team "Entente"
+	guid b00d84b2-bb77-46b6-bae5-ee971adb4677
+	skill 0.85
+	aggression 0.75
 	awareness 0.90
 }
 {
-	name Voss
+	name McCudden
 	skin pilot/default
-	aircraft fokker-dr1
-	team "Central Powers"
-	guid de9d47ee-86f5-4998-a030-30954e47c317
-	skill 0.90
-	aggression 0.90
-	awareness 0.70
+	aircraft raf-se5a/mccudden
+	team "Entente"
+	guid bea84d86-98da-4b8c-a3e7-8b8c8bcd9332
+	skill 0.85
+	aggression 0.60
+	awareness 0.85
 }
 {
-	name Lothar
+	name Beauchamp-Proctor
 	skin pilot/default
-	aircraft fokker-dr1
-	team "Central Powers"
-	guid f34fe2d7-f379-4f30-9b75-285a8e85f5f0
-	skill 0.75
-	aggression 0.85
+	aircraft raf-se5a/default
+	team "Entente"
+	guid 6b3a4dfb-1717-4d1e-8e49-2d0b163144db
+	skill 0.80
+	aggression 0.65
+	awareness 0.80
+}
+{
+	name Collishaw
+	skin pilot/default
+	aircraft sopwith-triplane/default
+	team "Entente"
+	guid 428f1ef0-394b-4633-9f15-6e754acd56a1
+	skill 0.80
+	aggression 0.75
+	awareness 0.75
+}
+{
+	name Sharman
+	skin pilot/default
+	aircraft sopwith-triplane/black-death
+	team "Entente"
+	guid 11193992-3ecc-4ad8-8c17-8a679c7a8d49
+	skill 0.65
+	aggression 0.75
 	awareness 0.60
 }
 {
-	name Jacobs
+	name Alexander
 	skin pilot/default
-	aircraft fokker-dr1
-	team "Central Powers"
-	guid 521ed01b-31de-4632-83eb-712d8407660a
-	skill 0.80
+	aircraft sopwith-triplane/black-prince
+	team "Entente"
+	guid c9a8409a-6327-466e-a0bf-7e2417011850
+	skill 0.65
 	aggression 0.70
-	awareness 0.75
+	awareness 0.65
+}
+{
+	name Reid
+	skin pilot/default
+	aircraft sopwith-triplane/black-roger
+	team "Entente"
+	guid 0e67c142-7029-4951-93dc-3a9ff9ca41c1
+	skill 0.65
+	aggression 0.65
+	awareness 0.65
+}
+{
+	name Nash
+	skin pilot/default
+	aircraft sopwith-triplane/black-sheep
+	team "Entente"
+	guid 3620de11-830a-44b6-b5ba-33129bc40aae
+	skill 0.60
+	aggression 0.75
+	awareness 0.55
 }
 {
 	name Immelmann
 	skin pilot/default
-	aircraft fokker-e3
+	aircraft fokker-e3/default
 	team "Central Powers"
 	guid cf87cca8-d55d-4d1f-b3b5-c154a9158daf
 	skill 0.75
@@ -173,10 +288,250 @@
 {
 	name Boelcke
 	skin pilot/default
-	aircraft fokker-e3
+	aircraft fokker-e3/default
 	team "Central Powers"
 	guid b244e0c9-7289-4bad-8ddf-83b30bcbe3ef
 	skill 0.85
 	aggression 0.70
 	awareness 0.90
+}
+{
+	name Wintgens
+	skin pilot/default
+	aircraft fokker-e3/default
+	team "Central Powers"
+	guid 59dc1f3e-fa97-48e0-af91-e1f0aa588c40
+	skill 0.70
+	aggression 0.80
+	awareness 0.65
+}
+{
+	name Manfred
+	skin pilot/default
+	aircraft albatros-d5/richthofen
+	team "Central Powers"
+	guid f4d16f20-885d-4edd-b5a0-5500c13c8a5a
+	skill 0.85
+	aggression 0.75
+	awareness 0.85
+}
+{
+	name Schleich
+	skin pilot/default
+	aircraft albatros-d5/schleich
+	team "Central Powers"
+	guid 2ace543a-59c0-43fc-aa36-f2a47a406e3f
+	skill 0.75
+	aggression 0.65
+	awareness 0.75
+}
+{
+	name Schaefer
+	skin pilot/default
+	aircraft albatros-d5/default
+	team "Central Powers"
+	guid 2ce7bb34-01b0-4558-b9d6-530534144f36
+	skill 0.70
+	aggression 0.90
+	awareness 0.50
+}
+{
+	name Mueller
+	skin pilot/default
+	aircraft albatros-d5/default
+	team "Central Powers"
+	guid 6d530249-b71a-4ade-85f4-9b20825bdfeb
+	skill 0.75
+	aggression 0.80
+	awareness 0.60
+}
+{
+	name Stark
+	skin pilot/default
+	aircraft pfalz-d3/default
+	team "Central Powers"
+	guid 92309d4c-03a3-4e48-96e0-cd0d81ef6bde
+	skill 0.65
+	aggression 0.60
+	awareness 0.65
+}
+{
+	name Degelow
+	skin pilot/default
+	aircraft pfalz-d3/default
+	team "Central Powers"
+	guid 8acf6584-eb70-4e91-8dfc-b71a49220582
+	skill 0.75
+	aggression 0.65
+	awareness 0.75
+}
+{
+	name Lenz
+	skin pilot/default
+	aircraft siemens-schuckert-d4/default
+	team "Central Powers"
+	guid bd5b8608-db19-4d5b-bb9b-b5dafa01ac95
+	skill 0.65
+	aggression 0.65
+	awareness 0.70
+}
+{
+	name Bohnenkamp
+	skin pilot/default
+	aircraft siemens-schuckert-d4/default
+	team "Central Powers"
+	guid 13047db8-663b-4b63-88a6-df8a0f99205f
+	skill 0.60
+	aggression 0.70
+	awareness 0.60
+}
+{
+	name Richthofen
+	skin pilot/default
+	aircraft fokker-dr1/richthofen
+	team "Central Powers"
+	guid d18d1b40-e8c0-4968-b4a8-55da36b07639
+	skill 0.90
+	aggression 0.70
+	awareness 0.90
+}
+{
+	name Voss
+	skin pilot/default
+	aircraft fokker-dr1/voss
+	team "Central Powers"
+	guid de9d47ee-86f5-4998-a030-30954e47c317
+	skill 0.90
+	aggression 0.90
+	awareness 0.70
+}
+{
+	name Lothar
+	skin pilot/default
+	aircraft fokker-dr1/lothar
+	team "Central Powers"
+	guid f34fe2d7-f379-4f30-9b75-285a8e85f5f0
+	skill 0.75
+	aggression 0.85
+	awareness 0.60
+}
+{
+	name Jacobs
+	skin pilot/default
+	aircraft fokker-dr1/jacobs
+	team "Central Powers"
+	guid 521ed01b-31de-4632-83eb-712d8407660a
+	skill 0.80
+	aggression 0.70
+	awareness 0.75
+}
+{
+	name Loerzer
+	skin pilot/default
+	aircraft fokker-dr1/jasta26
+	team "Central Powers"
+	guid 8d89d6fe-9227-4480-b126-5f0090abad25
+	skill 0.65
+	aggression 0.75
+	awareness 0.60
+}
+{
+	name Wolff
+	skin pilot/default
+	aircraft fokker-dr1/default
+	team "Central Powers"
+	guid 7651342a-cd44-4027-b8d5-2715a2b89b3a
+	skill 0.75
+	aggression 0.85
+	awareness 0.65
+}
+{
+	name Udet
+	skin pilot/default
+	aircraft fokker-d7/udet
+	team "Central Powers"
+	guid 61dd4a25-9737-46a5-8caf-c15036c45a59
+	skill 0.85
+	aggression 0.80
+	awareness 0.70
+}
+{
+	name Hantelmann
+	skin pilot/default
+	aircraft fokker-d7/hantelmann
+	team "Central Powers"
+	guid c08c8947-30ea-4a6f-a863-28f10900db9f
+	skill 0.75
+	aggression 0.80
+	awareness 0.65
+}
+{
+	name Becker
+	skin pilot/default
+	aircraft fokker-d7/jasta12
+	team "Central Powers"
+	guid 80beb59d-321c-491b-ab19-980d6f22eb63
+	skill 0.70
+	aggression 0.65
+	awareness 0.70
+}
+{
+	name Berthold
+	skin pilot/default
+	aircraft fokker-d7/default
+	team "Central Powers"
+	guid 0649d217-e7e7-49f3-b979-d1ec788a30c8
+	skill 0.80
+	aggression 0.90
+	awareness 0.60
+}
+{
+	name Loewenhardt
+	skin pilot/default
+	aircraft fokker-d7/default
+	team "Central Powers"
+	guid 3d3a044e-7b62-4686-bc2c-33d65bf6cba2
+	skill 0.85
+	aggression 0.85
+	awareness 0.70
+}
+{
+	name Baeumer
+	skin pilot/default
+	aircraft fokker-d7/default
+	team "Central Powers"
+	guid 13fe1e4c-6454-40d4-9bf4-29b096861dc0
+	skill 0.80
+	aggression 0.75
+	awareness 0.75
+}
+{
+	name Rumey
+	skin pilot/default
+	aircraft fokker-d7/default
+	team "Central Powers"
+	guid 0af72d19-114c-418c-8f5e-3e4e4bf2b0c9
+	skill 0.75
+	aggression 0.65
+	awareness 0.80
+}
+{
+	name Goering
+	skin pilot/default
+	aircraft fokker-d7f/goring
+	team "Central Powers"
+	guid af3a4138-a17d-4831-98cc-d8805f462403
+	skill 0.70
+	aggression 0.70
+	awareness 0.55
+}
+{
+	name Wenzl
+	skin pilot/default
+	aircraft fokker-d7f/default
+	team "Central Powers"
+	guid ba258538-e81a-45fa-8086-93c3f2c0b59f
+	skill 0.65
+	aggression 0.65
+	awareness 0.65
 }
