@@ -18,20 +18,17 @@
 {
 	tier 1
 	name cappy
-	time_limit 15
 	ai "Guynemer Fonck Rickenbacker Baracca Nungesser Ball Mannock McCudden Hawker Brown Barker Richthofen Voss Lothar Jacobs"
 }
 {
 	tier 2
 	name cappy
 	scenario summer-1916
-	time_limit 15
 	ai "Guynemer Fonck Rickenbacker Baracca Nungesser Ball Mannock McCudden Hawker Brown Barker Richthofen Voss Lothar Jacobs"
 }
 {
 	tier 2
 	name cappy
 	scenario autumn-1918
-	time_limit 15
 	ai "Guynemer Fonck Rickenbacker Baracca Nungesser Ball Mannock McCudden Hawker Brown Barker Richthofen Voss Lothar Jacobs"
 }
