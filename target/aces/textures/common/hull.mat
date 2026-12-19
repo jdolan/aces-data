@@ -1,0 +1,5 @@
+{
+	diffusemap common/hull
+	contents "solid detail"
+	surface "no_draw"
+}
