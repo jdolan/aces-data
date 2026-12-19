@@ -22,7 +22,7 @@ cd "$S"
     --add "$M/mag_switch.ac@-0.0782,-0.1797,0.2423" --add "$M/mag_switch.ac@-0.0782,-0.1066,0.2423" \
     --add "$M/vickersMG-ver6.ac@-0.2896,-0.1426,0.5130" --add "$M/vickersMG-ver6.ac@-0.2896,0.1426,0.5130" \
     --propeller "$PROP" --hub=-1.085,0,-0.05 \
-    --drop '^camel/(nose-textured|pilot|pennants-flight-commander|chocks|fuselage)$' \
+    --drop '^camel/(nose-textured|pilot|pennants-flight-commander|chocks|fuselage|perspex-panel)$' \
     --drop '/HDR[^/]*$' --drop '^camel/strut-cross-bracing/box$' \
     --drop '^clerget/(Propeller-Disk|construction)$' \
     --drop '^vickersMG-ver6[^/]*/(cooling-jacket-low|construction)$'

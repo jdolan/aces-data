@@ -4,7 +4,7 @@ https://sourceforge.net/p/flightgear/fgaddon/HEAD/tree/trunk/Aircraft/sopwithCam
 Subversion: https://svn.code.sf.net/p/flightgear/fgaddon/trunk/Aircraft/sopwithCamel, revision 21878
 Downloaded as https://mirrors.ibiblio.org/flightgear/ftp/Aircraft-2024/sopwithCamel.zip
 
-sopwith-camel.obj, 130,580 triangles, is Models/camel.ac (r373) with its sub-models placed as
+sopwith-camel.obj, 130,536 triangles, is Models/camel.ac (r373) with its sub-models placed as
 Models/sopwithCamel-model-Y.xml (r490) places them: the instruments (tacho, asi, type259compass,
 elliot_clinometer, markVAaltimeter, MkV30hrWatch, pulsometer, fuel_pressure and two mag_switch),
 fakepanel, the photograph behind them, the stick, the throttle quadrant (fuel_controls) and the two
@@ -32,7 +32,7 @@ Aircraft/sopwithCamel/Models with Q the aces-data checkout:
         --add vickersMG-ver6.ac@-0.2896,-0.1426,0.5130 \
         --add vickersMG-ver6.ac@-0.2896,0.1426,0.5130 \
         --propeller '^clerget/complete_engine(/|$)' --hub=-1.085,0,-0.05 \
-        --drop '^camel/(nose-textured|pilot|pennants-flight-commander|chocks|fuselage)$' \
+        --drop '^camel/(nose-textured|pilot|pennants-flight-commander|chocks|fuselage|perspex-panel)$' \
         --drop '^camel/strut-cross-bracing/box$' --drop '^clerget/(Propeller-Disk|construction)$' \
         --drop '^vickersMG-ver6[^/]*/(cooling-jacket-low|construction)$'
 
@@ -44,15 +44,17 @@ Left out: the pilot, which FlightGear hides in the cockpit view; the propeller d
 a livery's alternative to nose; camel/fuselage, a copy of nose/fuselage; the flight commander's
 pennants and the chocks, both optional; the clerget.ac's and the guns' construction objects, which
 FlightGear never shows; each gun's cooling-jacket-low, the plain twin FlightGear draws in place of
-cooling-jacket-high only when its extra details are off; and the bracing wires' two crossing clips
+cooling-jacket-high only when its extra details are off; the bracing wires' two crossing clips
 (strut-cross-bracing/box), 1 cm boxes in the wires' transparent grey, which would float alone, since
-the wires are lines and lines are left out. The Clerget rotary, the cockpit's rigging wires, links
-and turnbuckles, every screw head, the instruments' pipes, knobs, mounts and fittings, the stick's
-and the quadrant's linkages and hand pump, and the guns' rivets, mechanism, cover springs, fittings
-and detailed cooling jackets are all kept.
+the wires are lines and lines are left out; and the perspex panel (perspex-panel) that FlightGear
+glazes the upper wing's centre-section cutout with, which the Camel left open for the pilot's view
+upward. The Clerget rotary, the cockpit's rigging wires, links and turnbuckles, every screw head,
+the instruments' pipes, knobs, mounts and fittings, the stick's and the quadrant's linkages and hand
+pump, and the guns' rivets, mechanism, cover springs, fittings and detailed cooling jackets are all
+kept.
 
-Glass, 987 triangles of sopwith-camel.obj: the aeroscreen's glass, at alpha 0.09; the perspex panel in the
-upper wing's centre section, 0.25; the Mark VA altimeter's glass, 0.18, tinted blue-green; the
+Glass, 943 triangles of sopwith-camel.obj: the aeroscreen's glass, at alpha 0.09; the Mark VA
+altimeter's glass, 0.18, tinted blue-green; the
 pulsometer's outer and inner glass, 0.26; the Elliot clinometer's red tube, 0.46; and the compass's
 amber liquid, 0.52, under its clear face, 0.16. The fuel pressure gauge's black needle (needle#2),
 of a material 6% transparent, is written opaque, as ac2obj.py writes any material less than 0.1
@@ -138,7 +140,7 @@ Formats, by scripts/aces/acmaterials.py. Textures that need no alpha channel are
 diffuse and specular maps at quality 90 and the normal maps at 98 with no chroma subsampling (their
 colour channels are the normal; decoded, they are within about 2 degrees of the lossless map at the
 95th percentile). A PNG stays where its alpha is used or its material is alpha tested or blended:
-brass_000212_glass, glass_003a5a, glass_352900, glass_7a7a7b, glass_bd3145, glass_cccccc,
+brass_000212_glass, glass_003a5a, glass_352900, glass_bd3145, glass_cccccc,
 glass_ffffff, screw-brass-csk, screw-brass-csk_ffffc7, slot_screw_8c8c8c. The file names in this
 note that end in .png are .jpg now for every other texture; a material names a texture without its
 extension, and the engine finds either (Material_Resolve probes png, jpg, tga). A normal map is made
@@ -181,3 +183,15 @@ the whole plan skin at a thousandth of the wings' metres per texel, and where on
 largest face over a wing's texel, the ribs drawn there took its scale. A rib island's slopes now
 take the island's own scale, and are carried over the slit between a wing and its aileron, which
 only the elevator samples, so that no seam runs along the hinge.
+
+Since 2026-12-19 the cutout in the upper wing's centre section, between its spars, is open, as the
+Camel's was: Jay found it black from above, with a black artefact from below. It was glazed with
+perspex-panel, a 1.6 mm slab of 44 triangles in a 25% grey glass (glass_7a7a7b), whose corners all
+lay on one texel. The slab's faces were taken out of the shipped sopwith-camel.obj, with the 12 v
+and 23 vn lines only they used, and its glass_7a7a7b.mat and .png; the conversion now drops it. The
+cutout's walls, its lower skin and the wooden strip along the centre line across it are
+FlightGear's, and stay. Its fore and aft walls, 8 triangles, had every corner on one column of
+camel_plan's texels, so the engine found no tangent for them: each now takes a planar map at the
+wing skin's density, its width along v and its height along u, as its side walls are laid out, in
+plain linen between two rib tapes (u 0.5494 to 0.5614, v 0.80 to 0.8624), from 6 new vt lines after
+the others. A reconversion would take the walls' old mapping back, and needs that edit again.

@@ -14,7 +14,8 @@ ROUGHNESS = 1.25
 SOURCE = '~/Coding/aces-sources/camel-dl/x/sopwithCamel/Models'
 UP = '~/Coding/aces-sources/camel/up/'
 FILES = [('camel.ac', 'camel')]
-DROPS = [r'^camel/(nose-textured|pilot|pennants-flight-commander|chocks|fuselage)$', r'^camel/strut-cross-bracing/box$']
+DROPS = [r'^camel/(nose-textured|pilot|pennants-flight-commander|chocks|fuselage|perspex-panel)$',
+         r'^camel/strut-cross-bracing/box$']
 
 # The cockpit's and the engine's materials, the Dr.I's.
 CLASSES = dict(
