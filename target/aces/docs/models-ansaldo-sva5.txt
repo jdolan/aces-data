@@ -148,3 +148,13 @@ Since 2026-12-19 the ribs are smooth ridges, the D.VII's style (ridge() in surfa
 where they were stitched tapes: Jay keeps the tapes for the Camel and the S.E.5a alone. Their
 strength draws them as the D.IV's, whatever the recipe's roughness, and gentler where ribs stand
 closer than 0.30 m.
+
+Detail layers (2026-12-19), by scripts/aces/acdetail.py from scripts/aces/detail/ansaldo-sva5.py. The
+clean skins, the albedo that the liveries paint over, are kept in src/aces/aircraft/ansaldo-sva5/ with
+their clean relief and a class mask, <skin>_class.png, of what each texel is made of: here aluminium,
+exhaust, lacquer, linen, paint, rubber, steel, wood. Over each skin, the script lays grime, wear,
+scratches, repairs, mud, oil, soot, pitting, grain and heat, and writes the shipped albedo, one normal
+map that every livery shares, and a specular map: a PNG whose rgb is the specular colour (hardness 1) and
+whose alpha is the gloss, which the engine reads as a scale of the material's specularity, so that each
+class shines with a highlight of its own. Its SPA 6A's exhausts are its own parts; its interior's texels
+are shared, and laid in the texture.

@@ -1,0 +1,30 @@
+{
+ "interior": {
+  "classes": {
+   "linen": 0.8766,
+   "wood": 0.1234
+  },
+  "default": {
+   "gloss_median": 15.1,
+   "spec_mean": 0.104
+  },
+  "specularity": 1.25
+ },
+ "texture": {
+  "classes": {
+   "aluminium": 0.0172,
+   "exhaust": 0.0049,
+   "lacquer": 0.0224,
+   "linen": 0.4043,
+   "paint": 0.05,
+   "rubber": 0.0128,
+   "steel": 0.0106,
+   "wood": 0.0022
+  },
+  "default": {
+   "gloss_median": 13.5,
+   "spec_mean": 0.139
+  },
+  "specularity": 3.25
+ }
+}

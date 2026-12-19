@@ -1,6 +1,8 @@
 {
 	diffusemap aircraft/ansaldo-sva5/interior
 	roughness 1.5
-	hardness 2
-	specularity 1.5
+	hardness 1
+	specularity 1.25
+	normalmap aircraft/ansaldo-sva5/interior_norm
+	specularmap aircraft/ansaldo-sva5/interior_spec
 }
