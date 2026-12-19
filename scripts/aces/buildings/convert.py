@@ -178,9 +178,11 @@ if args.sink > 0:
                     None, mesh.materials + add_m, mesh.objects + add_o)
     print('added %d skirts below the walls' % skirts)
 
-# normals: faceted across creases, smooth within them
+# normals: faceted across creases, smooth within them. The faces wind counter-clockwise, seen from
+# outside, in OBJ space, as the engine draws them; game space mirrors OBJ space, swapping y and z, so
+# here they wind clockwise, and the outward normal is the cross product taken the other way about
 P = mesh.positions
-fn = np.cross(P[:, 1] - P[:, 0], P[:, 2] - P[:, 0])
+fn = np.cross(P[:, 2] - P[:, 0], P[:, 1] - P[:, 0])
 fn /= np.maximum(np.linalg.norm(fn, axis=1, keepdims=True), 1e-12)
 cos_crease = math.cos(math.radians(args.crease))
 key = {}
