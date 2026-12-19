@@ -1,8 +1,8 @@
 {
 	diffusemap aircraft/sopwith-triplane/fuselage-black-sheep
 	roughness 1
-	hardness 2
-	specularity 1.5
+	hardness 1
+	specularity 3.25
 	normalmap aircraft/sopwith-triplane/fuselage_norm
-	specularmap aircraft/sopwith-triplane/fuselage-black-sheep_spec
+	specularmap aircraft/sopwith-triplane/fuselage_spec
 }

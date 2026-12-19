@@ -1,8 +1,10 @@
 {
 	diffusemap aircraft/sopwith-triplane/gun
 	roughness 1
-	hardness 2.5
-	specularity 2
+	hardness 1
+	specularity 3.5
 	surface "alpha_test"
 	alpha_test 0.5
+	normalmap aircraft/sopwith-triplane/gun_norm
+	specularmap aircraft/sopwith-triplane/gun_spec
 }

@@ -1,0 +1,103 @@
+{
+ "coaming": {
+  "classes": {
+   "leather": 1.0
+  },
+  "default": {
+   "gloss_median": 18.4,
+   "spec_mean": 0.129
+  },
+  "specularity": 1.25
+ },
+ "fuselage": {
+  "black-death": {
+   "gloss_median": 15.5,
+   "spec_mean": 0.179
+  },
+  "black-prince": {
+   "gloss_median": 15.5,
+   "spec_mean": 0.179
+  },
+  "black-roger": {
+   "gloss_median": 15.5,
+   "spec_mean": 0.179
+  },
+  "black-sheep": {
+   "gloss_median": 15.5,
+   "spec_mean": 0.179
+  },
+  "classes": {
+   "aluminium": 0.0747,
+   "lacquer": 0.1558,
+   "leather": 0.0325,
+   "linen": 0.6597,
+   "paint": 0.0314,
+   "rubber": 0.0236,
+   "wood": 0.0223
+  },
+  "default": {
+   "gloss_median": 15.5,
+   "spec_mean": 0.179
+  },
+  "specularity": 3.25
+ },
+ "gear": {
+  "classes": {
+   "paint": 0.3431,
+   "rubber": 0.6569
+  },
+  "default": {
+   "gloss_median": 4.9,
+   "spec_mean": 0.113
+  },
+  "specularity": 2.0
+ },
+ "gun": {
+  "classes": {
+   "aluminium": 0.0969,
+   "blued": 0.5552,
+   "brass": 0.0248,
+   "lacquer": 0.0965,
+   "leather": 0.1394,
+   "steel": 0.0873
+  },
+  "default": {
+   "gloss_median": 67.3,
+   "spec_mean": 0.353
+  },
+  "specularity": 3.5
+ },
+ "propeller": {
+  "classes": {
+   "iron": 0.3173,
+   "lacquer": 0.4825,
+   "paint": 0.2002
+  },
+  "default": {
+   "gloss_median": 92.3,
+   "spec_mean": 0.336
+  },
+  "specularity": 3.25
+ },
+ "wings": {
+  "classes": {
+   "aluminium": 0.1035,
+   "linen": 0.8965
+  },
+  "default": {
+   "gloss_median": 14.3,
+   "spec_mean": 0.143
+  },
+  "specularity": 2.25
+ },
+ "wires": {
+  "classes": {
+   "steel": 1.0
+  },
+  "default": {
+   "gloss_median": 160.0,
+   "spec_mean": 0.5
+  },
+  "specularity": 2.75
+ }
+}
