@@ -1,6 +1,8 @@
 {
 	diffusemap aircraft/nieuport-17/dentro
 	roughness 2.25
-	hardness 2
-	specularity 1.5
+	hardness 1
+	specularity 3.25
+	normalmap aircraft/nieuport-17/dentro_norm
+	specularmap aircraft/nieuport-17/dentro_spec
 }
