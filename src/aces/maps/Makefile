@@ -103,7 +103,9 @@ bsp: all
 # Pack #01, in target/aces/models/mapobjects/grass.
 #
 # Buildings line the roads: houses, and a church or a mill, in the terrain map's six villages, and farms
-# and barns thinly between them. Each stands in a hull of
+# and barns thinly between them. A barn or a shed stands behind a quarter of the villages' houses, across
+# a yard, and the brick sheds are drawn half as often as sceneryfu would draw them, so that sheds are one
+# building in twenty, not one in seven, and the plank barn one in eight. Each stands in a hull of
 # clip that aircraft strike, of ten brush sides when it is turned off the axes. The pass runs once the
 # buildings' manifest is there.
 #
@@ -153,7 +155,7 @@ CAPPY_RIVER_SOUNDS = --terrain cappy-terrain.png \
 BUILDINGS = $(wildcard $(GAME)/models/mapobjects/buildings/buildings.json)
 CAPPY_BUILDINGS = $(if $(BUILDINGS),| $(SCENERYFU) --include cappy-entities.map --buildings $(BUILDINGS) \
 	--terrain cappy-terrain.png --max-slope 15 --margin 50 --keep-out 3600 -300 80 --keep-out -6821.5 3318.5 600 \
-	--keep-out 6637.1 1290.5 600 --aerodrome-buildings 4 --seed 6)
+	--keep-out 6637.1 1290.5 600 --yard-density 0.25 --weight shed 0.5 1 --aerodrome-buildings 4 --seed 6)
 
 $(GAME)/maps/cappy.map: cappy-heightmap.png cappy-terrain.png cappy-entities.map $(BUILDINGS) $(DEPENDS)
 	set -o pipefail; \
