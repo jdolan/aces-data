@@ -2,7 +2,9 @@
 
 The three pieces that `func_artillery` stands were made by Jay Dolan with Meshy.ai
 (https://www.meshy.ai), and given to this repository as three zips, each an OBJ, its `.mtl` and one
-2048 by 2048 PNG texture. `scripts/aces/artillery.py` converts them:
+2048 by 2048 PNG texture. They are Jay Dolan's, and licensed CC BY 4.0
+(https://creativecommons.org/licenses/by/4.0/): credit Jay Dolan, Aces: Wind in the Wires.
+`scripts/aces/artillery.py` converts them:
 
     src/tools/.venv/bin/python3 -I scripts/aces/artillery.py <directory of the zips> target/aces/models/mapobjects/artillery
 
