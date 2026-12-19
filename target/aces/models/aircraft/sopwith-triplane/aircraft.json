@@ -1,8 +1,11 @@
 {
   // Sopwith Triplane, Clerget 9B rotary, 97 kW (130 hp), its ailerons on all three wings and its
   // one Vickers on the centre line. Its mass, wing area, maximum speed and climb are the
-  // published ones, for 699 kg gross, 21.46 m^2 (231 square feet), 117 mph and 1,000 feet a
-  // minute; its stalling speed, rates, limits and fuel (158 pounds) are estimates. It was known
+  // published ones, for 699 kg gross, 21.46 m^2 (231 square feet) and 117 mph, and, in the trial at
+  // the Central Flying School of 7 December 1916, 1,000 ft in 50 s, 10,000 ft in 11 min 50 s and
+  // 16,400 ft in 26 min 30 s, 6.2 m/s at first, and a ceiling of 20,500 ft, 6,000 m here, which the
+  // times bear out better (Bruce); its stalling speed, rates, limits and fuel (158 pounds) are
+  // estimates. It was known
   // for its climb and its roll, and for wings that did not take a long dive well.
   "title": "Sopwith Triplane",
   "faction": "entente",
@@ -18,8 +21,9 @@
   "fuel": 100,
   "stallSpeed": 19,
   "maxSpeed": 52.3,
-  "climbRate": 5.1,
+  "climbRate": 6.2,
   "climbSpeed": 27,
+  "ceiling": 6000,
   "vne": 75,
   "rollRate": 150,
   "pitchRate": 100,

@@ -18,8 +18,12 @@
   "fuel": 800,
   "stallSpeed": 21.5,
   "maxSpeed": 38,
+  // Climb: 1,000 m in 8 min and 4,000 m in 40 (Lamberton), 2,000 m in 24 and 3,500 m in 50 (Ferry),
+  // and 4,000 m in 65 as the Ca.36 (Davilla): 2.0 m/s at first, which flies Lamberton's 1,000 m in
+  // 8 min; and Lamberton's ceiling of 4,100 m, of the 4,100 to 4,800 m that sources give.
   "climbRate": 2,
   "climbSpeed": 28,
+  "ceiling": 4100,
   "vne": 55,
   "rollRate": 30,
   "pitchRate": 35,

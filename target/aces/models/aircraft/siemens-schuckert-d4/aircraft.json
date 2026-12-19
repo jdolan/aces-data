@@ -1,11 +1,10 @@
 {
   // Siemens-Schuckert D.IV, Siemens-Halske Sh.III, 120 kW (160 PS is 117.7 kW), its ailerons on both
   // wings. Its mass of 735 kg, wing area of 15.1 m^2 and maximum speed of 190 km/h are the published
-  // ones. Its published climb is 1000 m in 1 minute 54 seconds (8.8 m/s on average); 8 m/s, the best
-  // of the fleet, is as much as the drag fit allows with an induced drag as low as the lightest
-  // others' (more leaves it next to none). The Sh.III was an 11-cylinder counter-rotary, crankshaft
-  // and cylinders turning opposite ways at 900 rpm each, driving a large four-bladed propeller, to
-  // which that climb is owed. Its rpm is the 1800 of the one against the other, so that its torque
+  // ones, and its climb: 1,000 m in 1.9 min, 3,000 m in 6.4 and 6,000 m in 15.5, and a ceiling of
+  // 8,000 m (Gray and Thetford), 9.4 m/s at first, the best of the fleet. The Sh.III was an
+  // 11-cylinder counter-rotary, crankshaft and cylinders turning opposite ways at 900 rpm each,
+  // driving a large four-bladed propeller, to which that climb is owed. Its rpm is the 1800 of the one against the other, so that its torque
   // (power over speed) is the mild one that the two turning opposite ways leave. Its stall speed,
   // rates, g limit and fuel are estimates, and its vne is the lowest that its engine's overspeed
   // check allows.
@@ -23,8 +22,9 @@
   "fuel": 85,
   "stallSpeed": 22,
   "maxSpeed": 52.8,
-  "climbRate": 8,
+  "climbRate": 9.4,
   "climbSpeed": 30,
+  "ceiling": 8000,
   "vne": 70,
   "rollRate": 100,
   "pitchRate": 75,

@@ -18,8 +18,11 @@
   "fuel": 160,
   "stallSpeed": 22.5,
   "maxSpeed": 53,
-  "climbRate": 4.8,
+  // Climb: as the 150 hp S.E.5, 6,500 ft in 8 min, 10,000 ft in 14 min 15 s and 15,000 ft in 29 min
+  // 30 s, and a ceiling of 17,000 ft (Bruce), 5.0 m/s at first.
+  "climbRate": 5,
   "climbSpeed": 32,
+  "ceiling": 5200,
   "vne": 90,
   "rollRate": 100,
   "pitchRate": 80,

@@ -17,8 +17,12 @@
   "fuel": 280,
   "stallSpeed": 20.5,
   "maxSpeed": 51,
-  "climbRate": 3.5,
+  // Climb: 2,000 m in 9 min 15 s, 3,000 m in 16 min 30 s and 5,000 m in 47 min, as a B2 of 1,769 kg
+  // (Davilla and Soltan), 4.4 m/s at first; its ceiling, published as 6,200 m, is 5,500 m, which the
+  // times bear out better.
+  "climbRate": 4.4,
   "climbSpeed": 33,
+  "ceiling": 5500,
   "vne": 70,
   "rollRate": 70,
   "pitchRate": 70,

@@ -17,8 +17,10 @@
   "fuel": 70,
   "stallSpeed": 20,
   "maxSpeed": 47.2,
+  // Ceiling: 5,300 m (Davilla and Soltan).
   "climbRate": 6,
   "climbSpeed": 28,
+  "ceiling": 5300,
   "vne": 68,
   "rollRate": 130,
   "pitchRate": 100,

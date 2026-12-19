@@ -1,8 +1,9 @@
 {
   // Pfalz D.III, Mercedes D.IIIa, 130 kW (180 hp), its ailerons on the upper wing alone. Its mass,
   // wing area and maximum speed are the published ones, for 933 kg gross, 22.17 m^2 and 165 km/h.
-  // No published rate of climb was found: its is an estimate, and low, for a sturdy aircraft
-  // known as a good diver and not a climber.
+  // Its climb is the British test's of a captured one, G.141: 5,000 ft in 6 min 55 s, 10,000 ft in
+  // 17 min 30 s, climbing 360 ft/min there, and 15,000 ft in 41 min 20 s, climbing 100 ft/min there
+  // (Flight, 1918), 4.3 m/s at first, and its ceiling where it climbed those 100 ft/min, 4,600 m.
   "title": "Pfalz D.III",
   "faction": "central",
   // Empty 748 kg: its loaded mass less its crew, fuel, bullets and bombs.
@@ -17,8 +18,9 @@
   "fuel": 100,
   "stallSpeed": 22.5,
   "maxSpeed": 45.8,
-  "climbRate": 3.5,
+  "climbRate": 4.3,
   "climbSpeed": 27,
+  "ceiling": 4600,
   "vne": 75,
   "rollRate": 75,
   "pitchRate": 60,

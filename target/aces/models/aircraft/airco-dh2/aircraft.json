@@ -15,8 +15,12 @@
   "fuel": 100,
   "stallSpeed": 20.3,
   "maxSpeed": 41.7,
-  "climbRate": 3.5,
+  // Climb: 1,000 ft in 1 min 10 s, 5,000 ft in 8 min 25 s, 10,000 ft in 24 min 45 s and 11,700 ft in
+  // 45 min (Bruce, British Aeroplanes 1914-18), 4.0 m/s at first; its ceiling, published as 14,000 ft,
+  // is 4,000 m, which the times bear out better.
+  "climbRate": 4,
   "climbSpeed": 28,
+  "ceiling": 4000,
   "vne": 60,
   "rollRate": 90,
   "pitchRate": 90,

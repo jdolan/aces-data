@@ -18,8 +18,11 @@
   "fuel": 120,
   "stallSpeed": 17.5,
   "maxSpeed": 33.3,
-  "climbRate": 2,
+  // Climb: 1,000 m in 9 min, 2,000 m in 25 and 3,000 m in 58, and a ceiling of 3,000 m (Gray and
+  // Thetford), 2.1 m/s at first.
+  "climbRate": 2.1,
   "climbSpeed": 25,
+  "ceiling": 3000,
   "vne": 50,
   "rollRate": 60,
   "pitchRate": 60,

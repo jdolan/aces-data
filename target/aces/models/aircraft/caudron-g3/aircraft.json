@@ -17,8 +17,11 @@
   "fuel": 100,
   "stallSpeed": 17.5,
   "maxSpeed": 29.4,
-  "climbRate": 2,
+  // Climb: 1,000 m in 8 min, 2,000 m in 18 and 3,000 m in 30, and a ceiling of 4,000 m (Davilla and
+  // Soltan), 2.3 m/s at first.
+  "climbRate": 2.3,
   "climbSpeed": 23,
+  "ceiling": 4000,
   "vne": 45,
   "rollRate": 50,
   "pitchRate": 60,

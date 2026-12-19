@@ -18,8 +18,13 @@
   "fuel": 900,
   "stallSpeed": 22.8,
   "maxSpeed": 38.9,
-  "climbRate": 2,
+  // Climb: 3,000 m in 21 to 28 minutes at its loaded mass, by source (Kondratyev, Gray and
+  // Thetford): Gray and Thetford's 28, at this mass, which 2.5 m/s at first flies; its ceiling,
+  // published as 5,000 to 6,500 m, is 4,500 m, as it climbed with a load: the 6,500 m is likely the
+  // G.IV's, and it bombed by night from 1,200 to 2,500 m (Grosz).
+  "climbRate": 2.5,
   "climbSpeed": 28,
+  "ceiling": 4500,
   "vne": 55,
   "rollRate": 30,
   "pitchRate": 35,

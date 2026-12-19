@@ -18,8 +18,11 @@
   "fuel": 1500,
   "stallSpeed": 21.5,
   "maxSpeed": 43.6,
-  "climbRate": 2,
+  // Climb: 6,500 ft in 27 min 10 s with sixteen 112 lb bombs, and a service ceiling of 8,500 ft
+  // (Bruce, from the Martlesham report M.219 of July 1918), 1.8 m/s at first.
+  "climbRate": 1.8,
   "climbSpeed": 30,
+  "ceiling": 2590,
   "vne": 60,
   "rollRate": 20,
   "pitchRate": 25,

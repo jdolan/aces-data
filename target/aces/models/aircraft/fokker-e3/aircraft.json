@@ -15,8 +15,12 @@
   "fuel": 80,
   "stallSpeed": 22,
   "maxSpeed": 38.9,
-  "climbRate": 3,
+  // Climb: 1,000 m in 5 min, 2,000 m in 15 and 3,000 m in 30 (Gray and Thetford), 700 ft/min at
+  // 1,000 ft and 80 at 11,000 ft in a British test of a captured one, and a ceiling of 3,500 m; 3.6
+  // m/s at first, and a ceiling of 3,300 m, as the British test found it.
+  "climbRate": 3.6,
   "climbSpeed": 28,
+  "ceiling": 3300,
   "vne": 60,
   "rollRate": 70,
   "pitchRate": 90,

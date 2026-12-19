@@ -17,8 +17,11 @@
   "fuel": 100,
   "stallSpeed": 20.8,
   "maxSpeed": 53.3,
-  "climbRate": 5.5,
+  // Climb: as the 150 hp, 2,000 m in 6 min 40 s and 3,000 m in 11 min 20 s, and a ceiling of 5,500
+  // m (Davilla and Soltan), 6.0 m/s at first.
+  "climbRate": 6,
   "climbSpeed": 31,
+  "ceiling": 5500,
   "vne": 100,
   "rollRate": 120,
   "pitchRate": 90,

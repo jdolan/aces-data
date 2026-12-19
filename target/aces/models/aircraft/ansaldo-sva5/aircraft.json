@@ -18,8 +18,11 @@
   "fuel": 250,
   "stallSpeed": 22.8,
   "maxSpeed": 63.9,
+  // Climb: 3,000 m in 10 to 18 minutes, by source (Davilla, Camurati, Green and Swanborough), and a
+  // ceiling of 6,000 m; 4.5 m/s at first, between them.
   "climbRate": 4.5,
   "climbSpeed": 35,
+  "ceiling": 6000,
   "vne": 85,
   "rollRate": 60,
   "pitchRate": 60,

@@ -3,15 +3,15 @@
   // engine is rated 138 kW (185 hp) at 1400 rpm, but its altitude throttle, the Hoehengas, which
   // it works on the mixture lever, held about 200 hp from sea level to a little over 2000 m, in the
   // NACA's tests: its power here is that, and it holds it to 2100 m. Published: its wing area of
-  // 20.5 m^2 and 200 km/h; its rating, its 200 hp and its full-throttle height; its 9.52 m/s initial
-  // climb and 1000 m in 1 minute 40 seconds against the D.VII's 3.92 m/s, which are not fitted, as
-  // no propeller thrust the model can fit from 150 kW climbs an aircraft of its mass at that rate:
-  // its 7.0 m/s, estimated, is the most it can fit, and it climbs 1.8 times as fast as the D.VII
-  // there, and far more above 1000 m, where the D.VII's power fails. Estimated: its mass, which is
-  // the D.VII's, 906 kg, no D.VIIF mass having been found; its stall, rates, never-exceed speed, g
-  // limit, climbing speed and fuel, which are the D.VII's too. Its ceiling, published as about
-  // 7000 m against the D.VII's 6000 m, is not fitted: the model's thin air ends its climb near
-  // 5500 m, about two kilometres above where the D.VII's ends, which follows from its power.
+  // 20.5 m^2 and 200 km/h; its rating, its 200 hp and its full-throttle height; its climb of 1,000 m
+  // in 1.8 min, 2,000 m in 4.0, 3,000 m in 7.0, 5,000 m in 14.0 and 6,000 m in 18.7 (Herris and
+  // Leckscheid), and its ceiling of 6,400 to 7,000 m, 7,000 here. Its published 9.5 m/s at first,
+  // which falls to 7.6 between 1,000 and 2,000 m, below its full-throttle height, may owe something
+  // to the up to 240 hp that the engine gave low down for short periods (Gray and Thetford): 7.8 m/s
+  // here, which it holds to that height, and which flies its times to every height from 2,000 m
+  // within a tenth or so. Estimated: its mass, which is the D.VII's, 906 kg, no D.VIIF mass having
+  // been found; its stall, rates, never-exceed speed, g limit, climbing speed and fuel, which are the
+  // D.VII's too.
   "title": "Fokker D.VIIF",
   "model": "fokker-d7",
   "faction": "central",
@@ -27,8 +27,9 @@
   "fuel": 100,
   "stallSpeed": 21,
   "maxSpeed": 55.5,
-  "climbRate": 7,
+  "climbRate": 7.8,
   "climbSpeed": 28,
+  "ceiling": 7000,
   "vne": 70,
   "rollRate": 90,
   "pitchRate": 70,
