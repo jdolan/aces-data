@@ -1,6 +1,8 @@
 {
 	diffusemap aircraft/breguet-14/interior
 	roughness 1.25
-	hardness 2
-	specularity 1.5
+	hardness 1
+	specularity 1.25
+	normalmap aircraft/breguet-14/interior_norm
+	specularmap aircraft/breguet-14/interior_spec
 }
