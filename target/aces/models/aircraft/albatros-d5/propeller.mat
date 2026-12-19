@@ -1,6 +1,8 @@
 {
 	diffusemap aircraft/albatros-d5/propeller
 	roughness 2
-	hardness 2.5
-	specularity 2
+	hardness 1
+	specularity 3.25
+	normalmap aircraft/albatros-d5/propeller_norm
+	specularmap aircraft/albatros-d5/propeller_spec
 }
