@@ -82,6 +82,13 @@ bsp: all
 # fields, woods, roads and rivers, with its normal map and specular map beside it. Its material lays the
 # grain of grass over it, every 15 m.
 #
+# No man's land runs north to south through the middle, between the teams' places and over 5 km from each:
+# cratered, trench-cut ground, 300 to 600 m across between the trenches. Its mask, cappy-front.png, is drawn
+# from a few points by scripts/aces/cappy_front.sh, which paints it into everything it touches: the shipped
+# terrain map, with the front's woods cleared so that no tree is planted there; the grass mask; and the ground
+# texture in each season. The rule here for summer's ground takes the mask too, so that a make paints the front
+# as the script does.
+#
 # Six thousand trees of five species stand in the terrain map's thirty woods, a few hundred metres
 # across, and about a third of them stand alone in the fields. They are not in the map: cappy-entities.map
 # holds a misc_vegetation for each species, which the client game scatters as the level loads, from
@@ -172,9 +179,11 @@ $(GAME)/maps/cappy-chart.jpg: cappy-heightmap.png cappy-terrain.png $(GAME)/maps
 $(GAME)/maps/%-grass.png: %-terrain.png $(TOOLS)/terrainfu/mask.py
 	$(TERRAINFU) mask $< $@
 
-$(GAME)/textures/aces/cappy-ground.jpg: cappy-heightmap.png cappy-terrain.png Makefile $(TOOLS)/terrainfu/ground.py
-	$(TERRAINFU) ground $< $@ --size $(CAPPY_SIZE) --z-range $(CAPPY_Z) --terrain cappy-terrain.png --pixels $(GROUND_PIXELS) \
-	--cell $(CAPPY_CELL) --normalmap $(@:.jpg=_norm.jpg) --specularmap $(@:.jpg=_spec.jpg)
+# summer's ground, with no man's land painted across it as cappy_front.sh paints it, which paints the other seasons'
+$(GAME)/textures/aces/cappy-ground.jpg: cappy-heightmap.png cappy-terrain.png cappy-front.png Makefile $(TOOLS)/terrainfu/ground.py \
+		$(TOOLS)/terrainfu/front.py
+	$(TERRAINFU) ground $< $@ --size $(CAPPY_SIZE) --z-range $(CAPPY_Z) --terrain cappy-terrain.png --front cappy-front.png \
+	--pixels $(GROUND_PIXELS) --cell $(CAPPY_CELL) --normalmap $(@:.jpg=_norm.jpg) --specularmap $(@:.jpg=_spec.jpg)
 
 # terrainfu ground writes a ground's normal map and specular map with it. The normal map is a JPEG, which
 # holds no height: parallax on the ground, which a PNG would give, looked wrong over terrain this coarse
