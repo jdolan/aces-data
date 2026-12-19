@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <!-- a machine gun nest, side on: the gun, its water jacket and its muzzle cocked up at the sky, on its
+       post, behind a wall of sandbags. White, outlined dark, so that the HUD tints it friend or foe -->
+  <path d="M24,30 L52,12 L56,18 L28,36 Z" fill="#ffffff" stroke="#14141a" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M54,15 L62,10" stroke="#14141a" stroke-width="4.5" stroke-linecap="round"/>
+  <path d="M54,15 L62,10" stroke="#ffffff" stroke-width="1.5" stroke-linecap="round"/>
+  <rect x="14" y="27" width="14" height="11" rx="1.5" fill="#ffffff" stroke="#14141a" stroke-width="2.5"/>
+  <path d="M22,38 L22,44" stroke="#14141a" stroke-width="3"/>
+  <rect x="12" y="42" width="20" height="9" rx="4.5" fill="#ffffff" stroke="#14141a" stroke-width="2.5"/>
+  <rect x="32" y="42" width="20" height="9" rx="4.5" fill="#ffffff" stroke="#14141a" stroke-width="2.5"/>
+  <rect x="2" y="51" width="20" height="9" rx="4.5" fill="#ffffff" stroke="#14141a" stroke-width="2.5"/>
+  <rect x="22" y="51" width="20" height="9" rx="4.5" fill="#ffffff" stroke="#14141a" stroke-width="2.5"/>
+  <rect x="42" y="51" width="20" height="9" rx="4.5" fill="#ffffff" stroke="#14141a" stroke-width="2.5"/>
+</svg>

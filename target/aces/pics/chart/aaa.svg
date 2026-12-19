@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <!-- an anti-aircraft gun, side on: its barrel, cocked high on its pedestal, and the lorry it rides,
+       with its wheels. White, outlined dark, so that the HUD tints it friend or foe -->
+  <path d="M27,38 L49,5 L55,9 L33,42 Z" fill="#ffffff" stroke="#14141a" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M21,34 L37,34 L40,45 L18,45 Z" fill="#ffffff" stroke="#14141a" stroke-width="2.5" stroke-linejoin="round"/>
+  <rect x="5" y="44" width="54" height="9" rx="1.5" fill="#ffffff" stroke="#14141a" stroke-width="2.5"/>
+  <circle cx="16" cy="56" r="5.5" fill="#ffffff" stroke="#14141a" stroke-width="2.5"/>
+  <circle cx="48" cy="56" r="5.5" fill="#ffffff" stroke="#14141a" stroke-width="2.5"/>
+  <circle cx="16" cy="56" r="1.5" fill="#14141a"/>
+  <circle cx="48" cy="56" r="1.5" fill="#14141a"/>
+</svg>
