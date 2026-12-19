@@ -1,0 +1,40 @@
+# Aircraft and building conversion
+
+The scripts that rebuild aces's aircraft and buildings from their originals. The originals are
+bulky and are not in this repository: FlightGear's AC3D models and XML, the upscales, the
+Meshy zips and the building sources live in a folder beside it, which these scripts find through
+`ACES_SOURCES` (default `~/Coding/aces-sources`).
+
+| Variable | Meaning | Default |
+|---|---|---|
+| `ACES_SOURCES` | the folder of originals | `~/Coding/aces-sources` |
+| `ACES_PYTHON` | the Python to run, with pillow and numpy (scipy for `normalgen.py` and `merge_glass.py`) | `python3` |
+| `ACES_OUT` | where a conversion writes | `build/aircraft` (`build/buildings` for buildings) in this checkout |
+| `UPSCAYL` | Upscayl's `Resources` folder, for the upscales | `/Applications/Upscayl.app/Contents/Resources` |
+
+Nothing here writes over `target/`: conversions write to `build/`, which git ignores, and what
+ships is copied from there once it is final.
+
+## Aircraft
+
+`<aircraft>/convert.sh [OUT ...]` converts one aircraft with `../ac2obj.py`, at full detail and with
+its glass. The folder is the aircraft's name in `target/aces/models/aircraft/`. Options and
+defaults are in each script's header: some take a mode (`combined`, `blades`, `left`, `right`)
+because `ac2obj.py` writes one `propeller.obj` per run, and the blades alone are a second run, from
+which `hubsplit.py` takes the hub. `ac2obj.py` only translates what it adds, so the turned copies
+that `panel.xml` and `engine.xml` ask for (a compass, nine cylinder blocks rolled 40 degrees
+apart) are made by `acturn.py` into `OUT.prep`.
+
+- `acturn.py` writes a turned copy of an AC3D file, with its objects' locations baked in.
+- `hubsplit.py` splits a combined propeller into blades and hub.
+- `disc.py` and `spindisc.py` make an aircraft's propeller disc.
+- `merge_glass.py` adds a conversion's glass to a committed airframe, without changing a line of it.
+- `normalgen.py --jobs <aircraft>/jobs.py JOB...` writes the aircraft's tangent-space normal maps.
+- `upscale.py`, `upscale4096.py` and `upscale2048.py` upscale a texture with Upscayl, and each
+  aircraft's `upscale.sh` or `runup.sh` runs them over its textures. `halve.py` halves a texture.
+
+## Buildings
+
+`../buildings/build_all.sh [name ...]` converts each building from its downloaded source with
+`convert.py` and `objio.py`; `build_fg.sh` does the farm buildings from FlightGear's models, once
+they have been through `ac2obj.py` into `raw/` in the sources folder.
