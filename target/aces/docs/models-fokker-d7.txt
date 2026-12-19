@@ -78,7 +78,7 @@ separate quantity. The 2048-pixel maps of the three small materials are as suppl
 are Lanczos resampled.
 
 The diffuse maps of hull, wings and floaters as converted (the Base_Blue_Checker livery, JPEG) are kept
-in aces-data's src/aces/models/aircraft/fokker-d7/, from which scripts/aces/aclivery.py paints every
+in aces-data's src/aces/aircraft/fokker-d7/, from which scripts/aces/aclivery.py paints every
 livery of scripts/aces/liveries/fokker-d7.py: the default, a factory D.VII in lozenge, into the shipped
 hull.jpg, wings.jpg and floaters.jpg, and the model's own scheme as the livery mimmi. A conversion that
 writes these three anew belongs in src/, followed by aclivery.py.
@@ -146,3 +146,16 @@ in its coordinates and materials, and the airframe is the same less them: the sc
 for face, before it writes either. Run in the data's checkout, with Q its path, after acparts.py and
 acwheels.py:
     python3 $Q/scripts/aces/acbreak.py WORK fokker-d7
+
+Detail layers (2026-12-19), by scripts/aces/acdetail.py from scripts/aces/detail/fokker-d7.py. The clean
+skins, the albedo that the liveries paint over, are kept in src/aces/aircraft/fokker-d7/ with their clean
+relief and a class mask, <skin>_class.png, of what each texel is made of: here blued, brass, iron,
+lacquer, leather, linen, paint, rubber, steel, wood. Over each skin, and each livery of it (beaulieu,
+dutch251, gabriel, goring, hantelmann, jasta12, mimmi, udet, painted over the clean skin by aclivery.py's
+Painter), the script lays grime, wear, scratches, repairs, mud, oil, soot, pitting, grain and heat, and
+writes the shipped albedo, one normal map that every livery shares, and a specular map: a PNG whose rgb
+is the specular colour (hardness 1) and whose alpha is the gloss, which the engine reads as a scale of
+the material's specularity, so that each class shines with a highlight of its own. Its Mercedes D.IIIa's
+exhaust stack is on the right. Its maps are hand-made, and it has no surfaces recipe: its texels are
+classed by place and colour. Its default is painted from the clean skins by the liveries recipe's
+DEFAULT, as aclivery.py painted it, and every livery likewise; the D.VIIF wears its model.

@@ -20,7 +20,7 @@ import marks, emblems
 
 AIRCRAFT = 'fokker-d7'
 # The model's diffuse maps as converted (see the model notes), which every livery repaints.
-SOURCES = 'src/aces/models/aircraft/fokker-d7'
+SOURCES = 'src/aces/aircraft/fokker-d7'
 SOURCE_DIR = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..', SOURCES))
 FONT = '/System/Library/Fonts/Supplemental/Arial Bold.ttf'
 HAND = '/System/Library/Fonts/Noteworthy.ttc'          # Noteworthy Bold (index 1): a brush hand

@@ -1,0 +1,165 @@
+{
+ "cockpit": {
+  "classes": {
+   "leather": 0.1371,
+   "steel": 0.1459,
+   "wood": 0.6288
+  },
+  "default": {
+   "gloss_median": 18.5,
+   "spec_mean": 0.141
+  },
+  "specularity": 3.0
+ },
+ "engine": {
+  "classes": {
+   "brass": 0.0076,
+   "iron": 0.8808
+  },
+  "default": {
+   "gloss_median": 74.6,
+   "spec_mean": 0.288
+  },
+  "specularity": 3.0
+ },
+ "floaters": {
+  "beaulieu": {
+   "gloss_median": 53.5,
+   "spec_mean": 0.207
+  },
+  "classes": {
+   "lacquer": 0.104,
+   "linen": 0.0752,
+   "paint": 0.4791,
+   "rubber": 0.1077,
+   "steel": 0.001
+  },
+  "default": {
+   "gloss_median": 53.5,
+   "spec_mean": 0.207
+  },
+  "dutch251": {
+   "gloss_median": 53.5,
+   "spec_mean": 0.207
+  },
+  "gabriel": {
+   "gloss_median": 53.5,
+   "spec_mean": 0.207
+  },
+  "goring": {
+   "gloss_median": 53.5,
+   "spec_mean": 0.207
+  },
+  "hantelmann": {
+   "gloss_median": 53.5,
+   "spec_mean": 0.207
+  },
+  "mimmi": {
+   "gloss_median": 53.5,
+   "spec_mean": 0.207
+  },
+  "specularity": 3.25,
+  "udet": {
+   "gloss_median": 53.5,
+   "spec_mean": 0.207
+  }
+ },
+ "gun": {
+  "classes": {
+   "blued": 0.9036
+  },
+  "default": {
+   "gloss_median": 68.6,
+   "spec_mean": 0.336
+  },
+  "specularity": 3.25
+ },
+ "hull": {
+  "beaulieu": {
+   "gloss_median": 15.5,
+   "spec_mean": 0.169
+  },
+  "classes": {
+   "lacquer": 0.0076,
+   "linen": 0.4117,
+   "paint": 0.3226,
+   "steel": 0.0274
+  },
+  "default": {
+   "gloss_median": 15.5,
+   "spec_mean": 0.169
+  },
+  "dutch251": {
+   "gloss_median": 15.5,
+   "spec_mean": 0.169
+  },
+  "gabriel": {
+   "gloss_median": 15.5,
+   "spec_mean": 0.169
+  },
+  "goring": {
+   "gloss_median": 15.5,
+   "spec_mean": 0.169
+  },
+  "hantelmann": {
+   "gloss_median": 15.5,
+   "spec_mean": 0.169
+  },
+  "jasta12": {
+   "gloss_median": 15.5,
+   "spec_mean": 0.169
+  },
+  "mimmi": {
+   "gloss_median": 15.5,
+   "spec_mean": 0.169
+  },
+  "specularity": 3.25,
+  "udet": {
+   "gloss_median": 15.5,
+   "spec_mean": 0.169
+  }
+ },
+ "wings": {
+  "beaulieu": {
+   "gloss_median": 12.1,
+   "spec_mean": 0.089
+  },
+  "classes": {
+   "lacquer": 0.0,
+   "linen": 0.7757
+  },
+  "default": {
+   "gloss_median": 12.1,
+   "spec_mean": 0.089
+  },
+  "dutch251": {
+   "gloss_median": 12.1,
+   "spec_mean": 0.089
+  },
+  "gabriel": {
+   "gloss_median": 12.1,
+   "spec_mean": 0.089
+  },
+  "goring": {
+   "gloss_median": 12.1,
+   "spec_mean": 0.089
+  },
+  "hantelmann": {
+   "gloss_median": 12.1,
+   "spec_mean": 0.089
+  },
+  "jasta12": {
+   "gloss_median": 12.1,
+   "spec_mean": 0.089
+  },
+  "mimmi": {
+   "gloss_median": 12.1,
+   "spec_mean": 0.089
+  },
+  "specularity": 1.25,
+  "udet": {
+   "gloss_median": 12.1,
+   "spec_mean": 0.089
+  }
+ }
+}
