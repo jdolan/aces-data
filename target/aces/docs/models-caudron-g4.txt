@@ -171,3 +171,13 @@ scripts/aces/acleather.py to the material coaming, with texture coordinates alon
 it. Its coaming.jpg, coaming_norm.jpg and coaming_spec.jpg, 1024 px at 0.1 mm a texel, are generated
 by that script: crazed dark brown hide, as the Camel's padding. The moved faces follow the end of
 caudron-g4.obj, each with its line as it was.
+
+Detail layers (2026-12-19), by scripts/aces/acdetail.py from scripts/aces/detail/caudron-g4.py. The clean
+skins, the albedo that the liveries paint over, are kept in src/aces/aircraft/caudron-g4/ with their
+clean relief and a class mask, <skin>_class.png, of what each texel is made of: here aluminium, iron,
+lacquer, leather, linen, paint, rubber, wood. Over each skin, the script lays grime, wear, scratches,
+repairs, mud, castor oil, soot, pitting, grain and heat, and writes the shipped albedo, one normal map
+that every livery shares, and a specular map: a PNG whose rgb is the specular colour (hardness 1) and
+whose alpha is the gloss, which the engine reads as a scale of the material's specularity, so that each
+class shines with a highlight of its own. Two rotaries on the wings throw their castor oil aft over the
+wings and the booms. Their engine's texture is shared by both, and laid in the texture.
