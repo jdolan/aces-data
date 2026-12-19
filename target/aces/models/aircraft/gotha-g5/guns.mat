@@ -1,6 +1,8 @@
 {
 	diffusemap aircraft/gotha-g5/guns
 	roughness 3
-	hardness 2.5
-	specularity 2
+	hardness 1
+	specularity 3.5
+	normalmap aircraft/gotha-g5/guns_norm
+	specularmap aircraft/gotha-g5/guns_spec
 }

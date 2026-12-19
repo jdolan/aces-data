@@ -1,6 +1,8 @@
 {
 	diffusemap aircraft/gotha-g5/texture
 	roughness 3
-	hardness 2
-	specularity 1.5
+	hardness 1
+	specularity 3.25
+	normalmap aircraft/gotha-g5/texture_norm
+	specularmap aircraft/gotha-g5/texture_spec
 }
