@@ -83,3 +83,54 @@
 	"targetname" "air_dompierre"
 	"aircraft" "fokker-d7"
 }
+
+// The anti-aircraft defences of the fields against the night raids: two anti-aircraft guns about each
+// team's aerodrome, as the guns stood about the railheads, the dumps and the fields behind the Somme, and
+// two machine gun nests beside its field, against a raider that comes down low to bomb it. By the light of
+// the full moon their crews see a bomber some 1,200 m off, or farther by the flashes of its guns, or as it
+// burns; no searchlight is modelled. The kite balloons are hauled down, and none is guarded. The guns are
+// unnamed, and marked by what they are. See func_aaa and func_machine_gun_nest in the entity definitions.
+
+// Bertangles: its two anti-aircraft guns, and the machine gun nests beside its field
+{
+	"classname" "func_aaa_team1"
+	"origin" "-6500 2600 1000"
+	"angle" "0"
+}
+{
+	"classname" "func_aaa_team1"
+	"origin" "-6890 3960 1000"
+	"angle" "0"
+}
+{
+	"classname" "func_machine_gun_nest_team1"
+	"origin" "-6800 3060 1000"
+	"angle" "0"
+}
+{
+	"classname" "func_machine_gun_nest_team1"
+	"origin" "-6380 3580 1000"
+	"angle" "0"
+}
+
+// Cappy: its two anti-aircraft guns, and the machine gun nests beside its field
+{
+	"classname" "func_aaa_team2"
+	"origin" "6500 1950 1000"
+	"angle" "180"
+}
+{
+	"classname" "func_aaa_team2"
+	"origin" "6810 690 1000"
+	"angle" "180"
+}
+{
+	"classname" "func_machine_gun_nest_team2"
+	"origin" "6550 1040 1000"
+	"angle" "180"
+}
+{
+	"classname" "func_machine_gun_nest_team2"
+	"origin" "6250 1560 1000"
+	"angle" "180"
+}

@@ -278,3 +278,118 @@
 	"team" "herbecourt"
 	"origin" "166 -3250 1000"
 }
+
+// The anti-aircraft defences. Each team's kite balloons are guarded, as the war guarded them, by an
+// anti-aircraft gun some 450 to 700 m behind each, whose flak reaches their height and above, and by a
+// machine gun nest beside each winch, against an aircraft that comes down low on it or on the balloon as
+// it is hauled down; and each aerodrome, in the last autumn of the war, when both sides raided the other's
+// fields, by an anti-aircraft gun and two machine gun nests. The guns are unnamed, and marked by what they
+// are on the chart and among the markers. Their sites are level, and clear of woods, roads, rivers,
+// buildings and no man's land. The field gun's model stands in for both until they have their own. See
+// func_aaa and func_machine_gun_nest in the entity definitions.
+
+// The Entente's southern balloon, at -4300 -2600: its anti-aircraft gun, and the machine gun by its winch
+{
+	"classname" "func_aaa_team1"
+	"origin" "-4890 -2290 1000"
+	"angle" "0"
+}
+{
+	"classname" "func_machine_gun_nest_team1"
+	"origin" "-4540 -2750 1000"
+	"angle" "0"
+}
+
+// The Entente's middle balloon, at -3400 400: its anti-aircraft gun, and the machine gun by its winch
+{
+	"classname" "func_aaa_team1"
+	"origin" "-4000 700 1000"
+	"angle" "0"
+}
+{
+	"classname" "func_machine_gun_nest_team1"
+	"origin" "-3400 660 1000"
+	"angle" "0"
+}
+
+// The Entente's northern balloon, at -2600 2900: its anti-aircraft gun, and the machine gun by its winch
+{
+	"classname" "func_aaa_team1"
+	"origin" "-3260 2960 1000"
+	"angle" "0"
+}
+{
+	"classname" "func_machine_gun_nest_team1"
+	"origin" "-2750 2830 1000"
+	"angle" "0"
+}
+
+// The Central Powers' southern balloon, at 4300 -2900: its anti-aircraft gun, and the machine gun by its winch
+{
+	"classname" "func_aaa_team2"
+	"origin" "4900 -2600 1000"
+	"angle" "180"
+}
+{
+	"classname" "func_machine_gun_nest_team2"
+	"origin" "4420 -2840 1000"
+	"angle" "180"
+}
+
+// The Central Powers' middle balloon, at 3300 100: its anti-aircraft gun, and the machine gun by its winch
+{
+	"classname" "func_aaa_team2"
+	"origin" "3690 -120 1000"
+	"angle" "180"
+}
+{
+	"classname" "func_machine_gun_nest_team2"
+	"origin" "3420 160 1000"
+	"angle" "180"
+}
+
+// The Central Powers' northern balloon, at 2600 2600: its anti-aircraft gun, and the machine gun by its winch
+{
+	"classname" "func_aaa_team2"
+	"origin" "3210 2910 1000"
+	"angle" "180"
+}
+{
+	"classname" "func_machine_gun_nest_team2"
+	"origin" "2720 2660 1000"
+	"angle" "180"
+}
+
+// Bertangles: its anti-aircraft gun, and the machine gun nests beside its field
+{
+	"classname" "func_aaa_team1"
+	"origin" "-6500 2600 1000"
+	"angle" "0"
+}
+{
+	"classname" "func_machine_gun_nest_team1"
+	"origin" "-6800 3060 1000"
+	"angle" "0"
+}
+{
+	"classname" "func_machine_gun_nest_team1"
+	"origin" "-6380 3580 1000"
+	"angle" "0"
+}
+
+// Cappy: its anti-aircraft gun, and the machine gun nests beside its field
+{
+	"classname" "func_aaa_team2"
+	"origin" "6500 1950 1000"
+	"angle" "180"
+}
+{
+	"classname" "func_machine_gun_nest_team2"
+	"origin" "6550 1040 1000"
+	"angle" "180"
+}
+{
+	"classname" "func_machine_gun_nest_team2"
+	"origin" "6250 1560 1000"
+	"angle" "180"
+}
