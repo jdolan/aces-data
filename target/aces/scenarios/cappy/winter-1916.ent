@@ -30,6 +30,7 @@
 	"season" "winter"
 	"time" "10:30"
 	"sky" "overcast"
+	"overcast" "1"
 	"wind_speed" "4"
 	"wind_angle" "10"
 	"wind_gust" "2"

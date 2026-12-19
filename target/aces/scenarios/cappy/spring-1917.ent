@@ -34,6 +34,7 @@
 	"season" "spring"
 	"time" "07:30"
 	"sky" "overcast"
+	"overcast" "1"
 	"wind_speed" "5"
 	"wind_angle" "0"
 	"wind_gust" "2.5"

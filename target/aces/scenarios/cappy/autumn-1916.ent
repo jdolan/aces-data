@@ -37,6 +37,7 @@
 	"season" "autumn"
 	"time" "09:30"
 	"sky" "overcast"
+	"overcast" "1"
 	"wind_speed" "5"
 	"wind_angle" "5"
 	"wind_gust" "2.5"
