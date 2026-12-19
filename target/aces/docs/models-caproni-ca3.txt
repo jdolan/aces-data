@@ -167,3 +167,14 @@ airframe's own, unchanged, in its coordinates and materials, and the airframe is
 the script proves it, face for face, before it writes either. Run in the data's checkout, with Q its
 path, after acparts.py and acwheels.py:
     python3 $Q/scripts/aces/acbreak.py WORK caproni-ca3
+
+Detail layers (2026-12-19), by scripts/aces/acdetail.py from scripts/aces/detail/caproni-ca3.py. The
+clean skins, the albedo that the liveries paint over, are kept in src/aces/aircraft/caproni-ca3/ with
+their clean relief and a class mask, <skin>_class.png, of what each texel is made of: here aluminium,
+blued, iron, lacquer, linen, paint, rubber, steel, wood. Over each skin, the script lays grime, wear,
+scratches, repairs, mud, oil, soot, pitting, grain and heat, and writes the shipped albedo, one normal
+map that every livery shares, and a specular map: a PNG whose rgb is the specular colour (hardness 1) and
+whose alpha is the gloss, which the engine reads as a scale of the material's specularity, so that each
+class shines with a highlight of its own. Three Isotta Fraschini: two tractors on the booms, a pusher
+behind the nacelle. The engines' and the guns' textures are each shared by all of them, and laid in the
+texture.

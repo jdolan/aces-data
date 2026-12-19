@@ -1,0 +1,50 @@
+{
+ "engine": {
+  "classes": {
+   "iron": 1.0
+  },
+  "default": {
+   "gloss_median": 84.0,
+   "spec_mean": 0.305
+  },
+  "specularity": 3.0
+ },
+ "gun": {
+  "classes": {
+   "blued": 1.0
+  },
+  "default": {
+   "gloss_median": 64.2,
+   "spec_mean": 0.336
+  },
+  "specularity": 3.0
+ },
+ "interior": {
+  "classes": {
+   "linen": 0.6218,
+   "steel": 0.0594,
+   "wood": 0.3188
+  },
+  "default": {
+   "gloss_median": 15.5,
+   "spec_mean": 0.125
+  },
+  "specularity": 2.75
+ },
+ "texture": {
+  "classes": {
+   "aluminium": 0.0112,
+   "lacquer": 0.0102,
+   "linen": 0.5424,
+   "paint": 0.0214,
+   "rubber": 0.009,
+   "steel": 0.0016,
+   "wood": 0.0055
+  },
+  "default": {
+   "gloss_median": 13.5,
+   "spec_mean": 0.111
+  },
+  "specularity": 3.25
+ }
+}

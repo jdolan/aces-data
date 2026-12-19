@@ -1,6 +1,8 @@
 {
 	diffusemap aircraft/caproni-ca3/gun
 	roughness 2.5
-	hardness 2.5
-	specularity 2
+	hardness 1
+	specularity 3
+	normalmap aircraft/caproni-ca3/gun_norm
+	specularmap aircraft/caproni-ca3/gun_spec
 }
