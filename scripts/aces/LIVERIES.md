@@ -375,7 +375,10 @@ its `.skin` (section 4). See its docstring and `liveries/fokker-dr1.py`.
 - **A painted default.** A recipe's `SOURCES` names a directory of the checkout whose diffuse maps the liveries
   repaint, and its `DEFAULT` the steps that paint the aircraft's own diffuse maps from them, the default livery
   (`aclivery.py RECIPE default`). The D.VII's sources are the model's maps as converted, in
-  `src/aces/models/aircraft/fokker-d7/`. `palette` maps a pattern's few paints to others (a lozenge's upper
+  `src/aces/models/aircraft/fokker-d7/`. Where another tool owns the default's diffuse map (`acsurfaces.py`, the
+  Dr.I's `dr1.jpg`), the recipe's `DEFAULT_LIVERY` names a livery whose maps the default's `.mat` names instead,
+  with no `.mat` or `.skin` of its own; `acsurfaces.py` leaves a `.mat`'s `diffusemap` alone. `palette` maps a
+  pattern's few paints to others (a lozenge's upper
   colours to its lower ones), and a `draw` step's `shade` lays a pattern over a part's light and dark.
 - **Repaints read the shipped paint.** Every step tests and shades the shipped texture, not what the steps before
   it painted, so a later `fill` over a region that an earlier `recolour` evened out brings the old paint's light
@@ -494,7 +497,10 @@ A livery's `.mat` would be the `dr1.mat` with its own `diffusemap` and `specular
   skin differs: a face it leaves unresolved is not drawn.) So a Dr.I livery needs one line, for `dr1`,
   and the instruments, struts' wood and the rest stay as they are.
 - **`default` is the aircraft as it is modelled.** It is every aircraft's first livery, whatever
-  files it has, and needs none. A file named `default.skin` is ignored.
+  files it has, and needs none. A file named `default.skin` is ignored. It wears the aircraft's own
+  materials, which are what a pilot with no livery, the bots that name `default` and the respawn menu's
+  preview see. Two are painted: the D.VII's diffuse maps by its recipe's `DEFAULT`, and the Dr.I's `dr1.mat`
+  names the maps of its `factory` livery (`DEFAULT_LIVERY`).
 - **A livery is a complete material of its own.** `dr1-green.mat` has its own `diffusemap`, and
   points at the shared maps: `normalmap aircraft/fokker-dr1/dr1_norm`, and `specularmap` at the
   livery's own (section 3). Name a livery with letters, digits, hyphens and underscores only, in at
@@ -600,11 +606,21 @@ over one of these parts should not take its material from the recipe.
     cockpit's top band metal fittings.
   - Ca.3: the struts (`montants`) share the metal palette and take metal where they share it.
 - **Pfalz D.III.** The tyres and wheel covers still share the lozenge bands' texels.
-- **The Dr.I's liveries** follow modellers' and historians' accounts, which disagree:
-  - `factory`: the olive-brown streaked over tan that the National Warplane Museum's flying Dr.I wears
-    (Jay's reference; the recipe's `FACTORY` and `FACTORY_DARK`, which `lothar` and `voss` share), pale
-    blue below, white cross fields and rudder, pale blue struts. The earlier green was a guess at olive.
-    The cowling and wheel covers take the same finish; their colour varied.
+- **The Dr.I's liveries** follow modellers' and historians' accounts, which disagree. They all repaint the model's
+  own paint, `dr1.jpg`, which `acsurfaces.py` makes and which, since 2026-12-19, no material wears: a red upper wing,
+  tail and cowling, the rest olive, the fuselage olive forward and red aft. It was the default, and Jay asked for it
+  gone; no roster entry or map named it.
+  - `factory`, which the default wears (`DEFAULT_LIVERY`; it has no `.skin`): the olive-brown streaked over tan that
+    the National Warplane Museum's flying Dr.I wears (Jay's reference; the recipe's `FACTORY` and `FACTORY_DARK`,
+    which `lothar` and `voss` share), pale blue below, the fuselage's underside too, white cross fields and rudder,
+    pale blue struts. The earlier green was a guess at olive. The crosses are the model's: the cross pattee on white
+    squares, which the IdFlieg's order of 20 March 1918 replaced with the Balkenkreuz by 15 April (Wikipedia,
+    'Balkenkreuz'), so this is a Dr.I of late 1917 to early 1918. The cowling, engine cover, wing mount and skid
+    plate, and the wheel covers, which share the cowling's front ring, are a solid olive-brown, as a forum post on
+    the IL-2 Great Battles forum ('Fokker F.I standard turquoise colour') has the F.I's cowlings and panels;
+    modellers' accounts agree on the light blue undersides (modelingmadness's review of Eduard's 1/72 Dr.I) and
+    differ on the streaks' shade. Guessed: the olive-brown's shade, the struts'. `lothar` and `voss` keep the
+    model's olive on the forward fuselage's underside, and their metal panels.
   - `richthofen`, 425/17: all red, undersides too, with a white rudder, and the engine cover, wing mount
     and skid plate red. Whether its undersides were red or pale blue, and when its rudder was white, are
     disputed.

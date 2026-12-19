@@ -59,6 +59,10 @@ default's normal map) for each skin, and <livery>.skin, which names them in plac
 A recipe's SOURCES, a directory of the checkout, holds the diffuse maps the liveries repaint, in place of the
 aircraft's own; its DEFAULT ({skin: steps}) is then painted from them into the aircraft's own <skin>.jpg, the
 default livery, with no .mat or .skin. It runs with the liveries, or alone as the livery `default`.
+
+A recipe's DEFAULT_LIVERY names one of its liveries for the default to wear where another tool owns the default's
+diffuse map (acsurfaces.py, the Dr.I's): its maps are painted as any livery's, but <skin>.mat names them, and it
+has no .mat or .skin of its own.
 """
 import argparse, os, re, sys
 import numpy as np
@@ -381,15 +385,16 @@ class Painter:
         return out
 
 
-def write_mat(directory, skin, livery, aircraft, spec_map):
-    """The default's material, with the livery's diffuse and specular maps and the default's normal map."""
+def write_mat(directory, skin, livery, aircraft, spec_map, default=False):
+    """The default's material, with the livery's diffuse and specular maps and the default's normal map: as the
+    livery's own, or, for the livery the default wears, written into the default's."""
     text = open(os.path.join(directory, skin + '.mat')).read()
     body = am.BLOCK.search(text).group(1)
     name = '%s-%s' % (skin, livery)
     body = am.set_key(body, 'diffusemap', 'aircraft/%s/%s' % (aircraft, name))
     body = am.set_key(body, 'normalmap', 'aircraft/%s/%s_norm' % (aircraft, skin))
     body = am.set_key(body, 'specularmap', 'aircraft/%s/%s' % (aircraft, spec_map))
-    with open(os.path.join(directory, name + '.mat'), 'w') as f:
+    with open(os.path.join(directory, (skin if default else name) + '.mat'), 'w') as f:
         f.write('{' + body + '}\n')
 
 
@@ -449,10 +454,11 @@ def main():
                 spec_map = name + '_spec'
             else:
                 spec_map = skin + '_spec'         # no recipe to remake it from: the default's
-            write_mat(directory, skin, livery, recipe.AIRCRAFT, spec_map)
+            worn = livery == getattr(recipe, 'DEFAULT_LIVERY', None)
+            write_mat(directory, skin, livery, recipe.AIRCRAFT, spec_map, default=worn)
             lines.append('aircraft/%s/%s,aircraft/%s/%s' % (recipe.AIRCRAFT, skin, recipe.AIRCRAFT, name))
-            print('%s: %s.jpg, %s.mat' % (livery, name, name))
-        if livery == 'default':
+            print('%s: %s.jpg, %s.mat' % (livery, name, skin if worn else name))
+        if livery == 'default' or livery == getattr(recipe, 'DEFAULT_LIVERY', None):
             continue
         with open(os.path.join(directory, livery + '.skin'), 'w') as f:
             f.write('# %s\n%s\n' % (recipe.ABOUT[livery], '\n'.join(lines)))

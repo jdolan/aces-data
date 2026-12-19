@@ -1,11 +1,14 @@
-"""The Fokker Dr.I's liveries: see aclivery.py. The default is the model's own: a red upper wing, tail,
-cowling and wheels, the rest of the upper surfaces and the forward fuselage olive, the undersides pale
-blue. The parts that share texels limit what a livery can paint apart (LIVERIES.md, section 2): the
-cowling's front ring is the wheel covers' disc, and the struts are one strip."""
+"""The Fokker Dr.I's liveries: see aclivery.py. Every livery repaints the model's own paint, dr1.jpg, which
+acsurfaces.py makes and no material now wears: a red upper wing, tail, cowling and wheels, the rest of the
+upper surfaces and the forward fuselage olive, the undersides pale blue. The default wears `factory`
+(DEFAULT_LIVERY): dr1.mat names its maps. The parts that share texels limit what a livery can paint apart
+(LIVERIES.md, section 2): the cowling's front ring is the wheel covers' disc, and the struts are one strip."""
 import numpy as np
 from PIL import Image, ImageDraw
 
 AIRCRAFT = 'fokker-dr1'
+# The livery the default wears: dr1.mat names its maps, and it has no .skin of its own.
+DEFAULT_LIVERY = 'factory'
 
 # The skin's own paints, as the shipped diffuse has them.
 # STRUTS is the undercarriage legs' strip. The interplane and cabane struts' is a green of its own, not
@@ -17,6 +20,8 @@ BLUE, STRUTS = (185, 214, 218), (169, 199, 196)
 # FACTORY for the surfaces the default paints olive or red, FACTORY_DARK for the fuselage's dark panels.
 # The three liveries that wear the finish (factory, lothar, voss) all take these.
 FACTORY, FACTORY_DARK = (146, 116, 68), (100, 76, 42)
+# The factory's cowling, metal panels and wheel covers, a solid olive-brown, as the F.I's were.
+OLIVE_BROWN = (94, 84, 52)
 # A livery's.
 WHITE, YELLOW, CREAM = (232, 230, 222), (222, 182, 40), (236, 232, 214)
 JET = (40, 38, 40)                      # Jacobs's black
@@ -210,7 +215,7 @@ def band(lo, hi):
 
 ABOUT = {
     'factory': "A Dr.I as Fokker delivered it in early 1918: olive-brown streaked over tan on the upper surfaces and "
-               "sides, pale blue below, white cross fields and rudder.",
+               "sides, pale blue below, an olive-brown cowling, white cross fields and rudder. The default wears it.",
     'richthofen': "Manfred von Richthofen's 425/17, all red, with a white rudder.",
     'lothar': "Lothar von Richthofen's 454/17, March 1918: factory finish and pale blue, Jasta 11's red cowling, "
               "struts, legs and wheels, his yellow tail, the cross fields olive-brown.",
@@ -247,6 +252,12 @@ def airframe(livery):
 _LIVERIES = {
     'factory': {'dr1': factory_finish() + struts(STRUTS) + [
         dict(op='field', to=WHITE, parts=HULL, where=lambda P, N: aft(P, N) & sides(P, N)),
+        # the fuselage's underside pale blue from end to end, its forward panels too
+        dict(op='recolour', **{'from': OLIVE}, to=BLUE, parts=HULL, where=under),
+        *panels(BLUE, where=under),
+        # the cowling, the engine cover, wing mount and skid plate, and the wheel covers (its front ring's disc)
+        dict(op='fill', to=OLIVE_BROWN, contrast=0.3,
+             parts=r'/metal/(cowling(#\d+)?|engine_cover|engine_skitplate|wing_mount)$|/disk_[lr][io]$'),
     ]},
     'richthofen': {'dr1': [
         dict(op='recolour', **{'from': OLIVE}, to=RED),

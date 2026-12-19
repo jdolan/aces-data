@@ -115,11 +115,6 @@
    "roughness": 1.5,
    "specularity": 1.5
   },
-  "dr1-factory": {
-   "hardness": 2.0,
-   "roughness": 1.5,
-   "specularity": 1.5
-  },
   "dr1-jacobs": {
    "hardness": 2.0,
    "roughness": 1.5,
