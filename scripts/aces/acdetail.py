@@ -62,7 +62,7 @@ Convention: tangent space, red along +u, green down the image (Quetoo's OBJ load
 Normals are written a little longer than unit, so that a JPEG's rounding does not shorten them,
 which Toksvig would read as roughness and blunt a sharp highlight; the shader normalizes them.
 """
-import argparse, importlib.util, json, os, sys, zlib
+import argparse, importlib.util, json, os, re, sys, zlib
 import numpy as np
 from PIL import Image, ImageDraw
 from scipy import ndimage
@@ -295,10 +295,19 @@ class Geometry:
             m &= self.skin.objects(rule['parts'])
         if 'not_parts' in rule:
             m &= ~self.skin.objects(rule['not_parts'])
+        if 'any_parts' in rule:
+            # the objects whose path matches, if any do: a pattern a family of models shares
+            pat = re.compile(rule['any_parts'])
+            any_m = np.zeros_like(m)
+            for p, pm in (self.skin.masks.items() if self.skin else []):
+                if pat.search(p):
+                    any_m |= pm
+            m &= any_m
         if 'surf' in rule:
             if self.skin is None:
                 fail('a rule names a surfaces class of a skin that no surfaces recipe has')
-            m &= self.skin.mask(rule['surf'])
+            # a class the surfaces recipe has not (from_surfaces names them all) takes no texels
+            m &= self.skin.mask(rule['surf']) if rule['surf'] in self.skin.names else False
         if 'where' in rule:
             m &= np.asarray(rule['where'](self.P, self.N), bool)
         if 'texels' in rule:
@@ -638,8 +647,8 @@ def make_layers(ctx, rgb):
     # Oil: castor oil thrown aft from a rotary, and oil weeping about any engine.
     oil = np.zeros(ctx.shape, np.float32)
     wet = np.zeros(ctx.shape, np.float32)
-    eng = getattr(r, 'ENGINE', None)
-    if eng and ctx.positional:
+    engines = getattr(r, 'ENGINES', None) or ([r.ENGINE] if getattr(r, 'ENGINE', None) else [])
+    for eng in (engines if ctx.positional else []):
         hub = np.asarray(eng['hub'], np.float32)
         aft = -float(eng.get('aft', -1.0))                     # +1: the slipstream runs toward -x
         d = (hub[0] - x) * aft                                 # metres aft of the engine
@@ -993,8 +1002,10 @@ def gloss_alpha(gloss, specularity):
     return np.clip((np.power(gloss, 0.25) - 1) / specularity, 0, 1)
 
 
-def write_mat(directory, aircraft, name, skin, has_normal, specularity, base_mat=None, spec_name=None):
-    """A material's maps and shine: the default's own .mat, or a livery's, made from the default's."""
+def write_mat(directory, aircraft, name, skin, has_normal, specularity, base_mat=None, spec_name=None,
+              diffuse=None):
+    """A material's maps and shine: the default's own .mat, or a livery's, made from the default's.
+    `diffuse` names a diffuse map of another name: the livery the default wears (DEFAULT_LIVERY)."""
     path = os.path.join(directory, name + '.mat')
     src = os.path.join(directory, (base_mat or name) + '.mat')
     text = open(src).read()
@@ -1002,7 +1013,7 @@ def write_mat(directory, aircraft, name, skin, has_normal, specularity, base_mat
     if len(blocks) != 1:
         fail('%s has %d blocks' % (src, len(blocks)))
     body = blocks[0].group(1)
-    body = am.set_key(body, 'diffusemap', 'aircraft/%s/%s' % (aircraft, name))
+    body = am.set_key(body, 'diffusemap', 'aircraft/%s/%s' % (aircraft, diffuse or name))
     if has_normal:
         body = am.set_key(body, 'normalmap', 'aircraft/%s/%s_norm' % (aircraft, skin))
         vals = am.block_values(body)
@@ -1018,11 +1029,40 @@ def write_mat(directory, aircraft, name, skin, has_normal, specularity, base_mat
 
 
 def livery_skins(aircraft, skin):
-    """[(livery, steps)] of every livery that repaints `skin`."""
+    """[(livery, steps)] of every livery that repaints `skin`, the liveries recipe, and the steps that
+    paint the default from the clean skin (its DEFAULT, as aclivery.py paints it), or none."""
     lr = liveries_recipe(aircraft)
     if not lr:
-        return [], None
-    return [(name, skins[skin]) for name, skins in lr.LIVERIES.items() if skin in skins], lr
+        return [], None, None
+    default = getattr(lr, 'DEFAULT', None) or {}
+    return [(name, skins[skin]) for name, skins in lr.LIVERIES.items() if skin in skins], lr, default.get(skin)
+
+
+def update_tints(directory, aircraft, skin, material, specularity):
+    """The materials that share the skin's maps, as a tinted copy does (brushed_alloy_ccb24c takes
+    brushed_alloy's), or wear the skin itself under another name (the D.IV's propeller wears its
+    engine's): their shine is the skin's specular map's, so its hardness and specularity."""
+    import glob
+    spec_key = 'aircraft/%s/%s_spec' % (aircraft, skin)
+    for path in sorted(glob.glob(os.path.join(directory, '*.mat'))):
+        text = open(path).read()
+        blocks = list(am.BLOCK.finditer(text))
+        if len(blocks) != 1:
+            continue
+        body = blocks[0].group(1)
+        vals = am.block_values(body)
+        base = os.path.basename(vals.get('diffusemap', ''))
+        name = os.path.basename(path)[:-len('.mat')]
+        if name == material or name.startswith(material + '-'):
+            continue
+        if vals.get('specularmap') != spec_key and not (base == skin and 'specularmap' not in vals):
+            continue
+        body = am.set_key(body, 'hardness', '1')
+        body = am.set_key(body, 'specularity', am.fmt(specularity))
+        out = text[:blocks[0].start(1)] + body + text[blocks[0].end(1):]
+        if out != text:
+            with open(path, 'w') as f:
+                f.write(out)
 
 
 def build_skin(recipe, skin, record):
@@ -1064,13 +1104,17 @@ def build_skin(recipe, skin, record):
         write_normal(sx, sy, os.path.join(td, skin + '_norm.jpg'))
 
     material = skin_material(spec, skin)
+    lives, lr, default_steps = livery_skins(aircraft, skin)
+    worn = getattr(lr, 'DEFAULT_LIVERY', None)
     entries = [(None, rgb)]
-    lives, lr = livery_skins(aircraft, skin)
-    if lives:
+    if lives or default_steps:
         import aclivery
         painter = aclivery.Painter.__new__(aclivery.Painter)
         painter.w, painter.h, painter.skin = w, h, geo.skin
         painter.P, painter.N, painter.used = geo.P, geo.N, geo.used
+        if default_steps:
+            # the default, painted from the clean skin as aclivery.py paints it (the D.VII's)
+            entries = [(None, painter.apply(rgb, default_steps))]
         for livery, steps in lives:
             entries.append((livery, painter.apply(rgb, steps)))
 
@@ -1096,18 +1140,28 @@ def build_skin(recipe, skin, record):
         else:
             write_spec(sp, gloss_alpha(gl, specularity), os.path.join(td, name + '_spec.png'))
         if livery is None:
-            write_mat(td, aircraft, material, skin, has_normal, specularity)
+            if not (worn and any(l == worn for l, _, _, _ in outs)):
+                write_mat(td, aircraft, material, skin, has_normal, specularity)
+        elif livery == worn:
+            # the livery the default wears (DEFAULT_LIVERY, the Dr.I's): the default's material names
+            # its maps, and it has no material or skin of its own
+            write_mat(td, aircraft, material, skin, has_normal, specularity, spec_name=spec_name,
+                      diffuse='%s-%s' % (material, livery))
+            stale = os.path.join(td, '%s-%s.mat' % (material, livery))
+            if os.path.exists(stale):
+                os.remove(stale)
         else:
             write_mat(td, aircraft, '%s-%s' % (material, livery), skin, has_normal, specularity, base_mat=material,
                       spec_name=spec_name)
         rec[livery or 'default'] = dict(spec_mean=round(float(sp[used].mean()), 3),
                                         gloss_median=round(float(np.median(gl[used])), 1))
+    update_tints(td, aircraft, skin, material, specularity)
     rec['specularity'] = specularity
     rec['classes'] = {NAMES[i]: round(float((cls == i).mean()), 4) for i in sorted(set(np.unique(cls)) - {0})}
     print('%s: %dx%d, %d liveries, specularity %g; %s' % (
         skin, w, h, len(entries) - 1, specularity,
         ', '.join('%s %.0f%%' % (n, 100 * v) for n, v in rec['classes'].items())))
-    return [livery for livery, _ in entries if livery]
+    return [livery for livery, _ in entries if livery and livery != worn]
 
 
 def write_skins(recipe, liveries):

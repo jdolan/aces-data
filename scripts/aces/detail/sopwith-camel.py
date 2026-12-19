@@ -1,0 +1,37 @@
+"""The Sopwith Camel: what each texel is made of, and where it is worn and dirtied. See acdetail.py.
+
+Its Clerget rotary throws its castor oil aft under the cowl and along the fuselage. Its fittings are
+FlightGear's tiling textures, one class each, and their tinted copies (brushed_alloy_171414, ...)
+take their maps and shine. The centre section's cutout walls take camel_plan's linen at their own
+UVs (2026-12-19). The Vickers' flat colours are blued, its fittings steel."""
+from shared import FG, from_surfaces, places, grey
+
+AIRCRAFT = 'sopwith-camel'
+
+globals().update(places(AIRCRAFT, rotary=True))
+PATCHES = 6
+
+
+def tiling(cls, **kw):
+    return dict(classes=[cls], positional=False, surfaces=False, **kw)
+
+
+SKINS = {
+    'camel_plan': dict(classes=from_surfaces()),
+    'camel_side': dict(classes=from_surfaces(*FG)),
+    'camel_side_brown': dict(classes=from_surfaces(), positional=False),
+    'palette': dict(classes=['blued', ('steel', dict(select=grey(0.45, 1.0)))], positional=False, surfaces=False,
+                    relief=0.0, scratches=0.0),
+    'wood1': tiling('lacquer'),
+    'leather': tiling('leather'),
+    'horsehair_5f4026': tiling('leather'),
+    'wicker-small_a97617': tiling('wood'),
+    'brushed_alloy': tiling('aluminium'),
+    'brushed_brass2': tiling('brass'),
+    'brushed_brass_ffebad': tiling('brass'),
+    'cast': tiling('steel'),
+    'bolt-m8': tiling('steel'),
+    'rivet_888888': tiling('steel'),
+    'slot_screw': tiling('steel'),
+    'screw-brass-csk': tiling('brass'),
+}

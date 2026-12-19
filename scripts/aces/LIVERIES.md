@@ -375,7 +375,8 @@ its `.skin` (section 4). See its docstring and `liveries/fokker-dr1.py`.
 - **A painted default.** A recipe's `SOURCES` names a directory of the checkout whose diffuse maps the liveries
   repaint, and its `DEFAULT` the steps that paint the aircraft's own diffuse maps from them, the default livery
   (`aclivery.py RECIPE default`). The D.VII's sources are the model's maps as converted, in
-  `src/aces/models/aircraft/fokker-d7/`. Where another tool owns the default's diffuse map (`acsurfaces.py`, the
+  `src/aces/aircraft/fokker-d7/`, its clean skins since the fleet was layered: `acdetail.py` paints its
+  default and liveries now, with the same steps. Where another tool owns the default's diffuse map (`acsurfaces.py`, the
   Dr.I's `dr1.jpg`), the recipe's `DEFAULT_LIVERY` names a livery whose maps the default's `.mat` names instead,
   with no `.mat` or `.skin` of its own; `acsurfaces.py` leaves a `.mat`'s `diffusemap` alone. `palette` maps a
   pattern's few paints to others (a lozenge's upper
@@ -489,7 +490,8 @@ A livery's `.mat` would be the `dr1.mat` with its own `diffusemap` and `specular
 
 ### Detail layers: a layered aircraft
 
-The Sopwith Triplane, D.H.2, S.E.5a and SPAD XIII are layered (2026-12-19): their clean skins, the
+Every aircraft is layered (2026-12-19; the Sopwith Triplane, D.H.2, S.E.5a and SPAD XIII first, and the
+D.VIIF wears the D.VII's model): their clean skins, the
 albedo a livery paints over, are kept in `src/aces/aircraft/<aircraft>/` with their clean relief
 (acsurfaces.py's and acleather.py's normal maps) and a class mask, `<skin>_class.png`, that says what
 each texel is made of: linen, wood, lacquer, paint, steel, blued steel, aluminium, brass, leather,
@@ -503,7 +505,16 @@ walkways; `acdetail.py classes RECIPE DIR` writes the masks from it, and preview
 
 - **Paint a livery of a layered aircraft as before**, in its liveries recipe: `aclivery.py` refuses
   it, and `acdetail.py build` paints it over the clean skin with aclivery.py's own Painter, then
-  wears it as the default is worn. Its `.mat` and `.skin` are written with its maps.
+  wears it as the default is worn. Its `.mat` and `.skin` are written with its maps. A recipe's
+  `DEFAULT` (the D.VII's) paints the default from the clean skin first, and its `DEFAULT_LIVERY` (the
+  Dr.I's factory finish) is worn by the default's material, with no `.mat` or `.skin` of its own.
+- **A tinted copy** of a texture (brushed_alloy_ccb24c, which ac2obj.py writes for a coloured
+  material) keeps the untinted one's maps, and takes its hardness and specularity with them.
+- **Most recipes are short:** `shared.py`'s `from_surfaces()` classes a skin by its surfaces recipe's
+  classes (and bares grey metal and varnishes wood-coloured struts and plywood), `FG` adds
+  FlightGear's engine, exhaust and gun parts by name, and `places()` reads the engines, cockpits,
+  wheels and exhausts from aircraft.json. A texture whose texels many places share (an engine's
+  cylinders, a palette) is laid in the texture: `positional=False`.
 - **Change a clean skin in `src/`**, not the shipped one, which every build overwrites. A rerun
   writes the same bytes.
 - **Order:** the conversion and splits, `acleather.py`, `acsurfaces.py build` (which writes a layered
@@ -676,7 +687,7 @@ over one of these parts should not take its material from the recipe.
     padding, flat.
 - **The Fokker D.VII's liveries** (`liveries/fokker-d7.py`). The D.VII has no surfaces recipe: its liveries keep the
   default's normal and specular maps, and its steps name places, not parts. Every livery, the default too, is painted
-  from the model's maps as converted, in `src/aces/models/aircraft/fokker-d7/` (`SOURCES`). hull.jpg has the fuselage as four long
+  from the model's maps as converted, in `src/aces/aircraft/fokker-d7/` (`SOURCES`). hull.jpg has the fuselage as four long
   checked strips, the fin checked and the rudder white with its cross; the tail's checks are in wings.jpg's corners;
   the nose, struts and wheels are one navy. A livery repaints the checks and the navy by place and draws its
   markings by position. Measured on the OBJs: no top shares texels with its underside (112 texels in all, none on
