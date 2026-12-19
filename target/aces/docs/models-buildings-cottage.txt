@@ -7,7 +7,7 @@ wall that meets the ground is carried 0.75 m below it by a skirt that repeats th
 its foot, so that it does not float on sloping ground. Normals are faceted across edges sharper than
 40 degrees and smooth within them.
 
-skin.png is tex/house_tex.png, resized from 2048 x 2048 to 512 x 512. The normal and specular maps
+skin.png is tex/house_tex.png, resized from 2048 x 2048 to 1024 x 1024. The normal and specular maps
 are not included.
 
 The author's readme asks for credit by name and email: Vinrax, vinrax@gmail.com.

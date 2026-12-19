@@ -25,16 +25,17 @@ run() {
   echo "$name: $(cat "$SUM/$name.json")"
 }
 
-run townhouse x/ordinary/house.obj --yaw -90 --scale 4 \
+# the big houses and ruins, 10 m or more long or high, keep 1024 px of their sources; the rest take convert.py's 512
+run townhouse x/ordinary/house.obj --yaw -90 --scale 4 --max-tex 1024 \
   --mat '.*=skin:x/ordinary/texture2.png' --header 'house.obj from house_0.zip, with texture2.png'
 
-run stonehouse conv/knik-house3/house.obj --yaw 90 --scale 1.2 --opaque \
+run stonehouse conv/knik-house3/house.obj --yaw 90 --scale 1.2 --opaque --max-tex 1024 \
   --mat '.*=skin:x/knik-house3/House/house_low_poly_color.png' --header 'house.fbx from House_3.zip'
 
-run slatehouse conv/knik-house3b/house3.obj --yaw 90 --scale 0.0085 --opaque \
+run slatehouse conv/knik-house3b/house3.obj --yaw 90 --scale 0.0085 --opaque --max-tex 1024 \
   --mat '.*=skin:x/knik-house3b/House 3/Hause3_Color.png' --header 'house3.fbx from House 3_0.zip'
 
-run ruin_stonehouse conv/knik-broken/house_broken.obj --yaw 90 --scale 0.01 --opaque \
+run ruin_stonehouse conv/knik-broken/house_broken.obj --yaw 90 --scale 0.01 --opaque --max-tex 1024 \
   --mat '.*=skin:x/knik-broken/House low broken/Color.png' --header 'house_broken.fbx from House low broken.7z'
 
 run timberhouse x/psxhouse/psx_medieval_house/medieval_house.obj --yaw -90 --scale 1 \
@@ -43,7 +44,7 @@ run timberhouse x/psxhouse/psx_medieval_house/medieval_house.obj --yaw -90 --sca
 run timberhouse2 x/creature-house/MedievalHouse/House.obj --yaw -90 --scale 1 --opaque \
   --mat '.*=skin:x/creature-house/MedievalHouse/houseTexture.png' --header 'House.obj from medievalhouse_0.zip'
 
-run cottage x/smalloldhouse/House.obj --yaw 180 --scale 1 --max-tex 512 \
+run cottage x/smalloldhouse/House.obj --yaw 180 --scale 1 --max-tex 1024 \
   --mat '.*=skin:x/smalloldhouse/tex/house_tex.png' --header 'House.obj from House.zip'
 
 run thatchcottage conv/spiral-shack/small_shack.obj --yaw -90 --scale 1.1 --opaque --max-tex 512 \
@@ -71,7 +72,7 @@ run ruin_farmhouse conv/ruined-farmhouse/ruined_farmhouse.obj --up z --drop-mat 
   --mat 'Material=skin:x/ruined-farmhouse/ruined_farmhouse/ruined_farmhouseColor.png' \
   --header 'ruined_farmhouse.blend from ruined_farmhouse.7z'
 
-run ruin_longhouse conv/ruin-house8/ruin_house8.obj --up z --yaw 90 --scale 0.42 --max-tex 512 \
+run ruin_longhouse conv/ruin-house8/ruin_house8.obj --up z --yaw 90 --scale 0.42 --max-tex 1024 \
   --mat '.*=skin:x/ruin-house8/ruin_house8/texture.png' --header 'ruin_house8.blend from ruin_house8.tar.bz2'
 
 # four houses of houses_all.blend, side by side along x, sharing one texture
@@ -79,6 +80,6 @@ i=0
 for range in -183,-84 -82,-18 -13,53 58,122; do
   i=$((i + 1))
   share=""; [ $i -gt 1 ] && share="--share woodhouse1"
-  run woodhouse$i conv/sandsound/houses_all.obj --up z --keep-x=$range --yaw -90 --scale 0.11 --opaque --max-tex 512 $share \
+  run woodhouse$i conv/sandsound/houses_all.obj --up z --keep-x=$range --yaw -90 --scale 0.11 --opaque --max-tex 1024 $share \
     --mat '.*=skin:dl/sandsound-tex/house_1_v2.png' --header "house $i of houses_all.blend, with house_1_v2.png"
 done

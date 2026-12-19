@@ -8,7 +8,7 @@ Each wall that meets the ground is carried 0.75 m below it by a skirt that repea
 above its foot, so that it does not float on sloping ground. Normals are faceted across edges
 sharper than 40 degrees and smooth within them.
 
-skin.png is texture.png, resized from 1024 x 1024 to 512 x 512. The GIMP source, texture.xcf, is not
+skin.png is texture.png, at its own 1024 x 1024. The GIMP source, texture.xcf, is not
 included.
 
 Credit: Farrer (http://dnt.dnteam.org).

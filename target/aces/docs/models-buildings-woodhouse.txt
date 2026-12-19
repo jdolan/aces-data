@@ -9,7 +9,7 @@ by a skirt that repeats the texels just above its foot, so that it does not floa
 Normals are faceted across edges sharper than 40 degrees and smooth within them.
 
 They share woodhouse1/skin.png, which is house_1_v2.png, the shingled texture that the author added
-to the page, resized from 1024 x 1024 to 512 x 512, without its alpha channel, which is opaque.
+to the page, at its own 1024 x 1024, without its alpha channel, which is opaque.
 
 Credit: sandsound.
 

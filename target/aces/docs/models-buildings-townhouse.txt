@@ -7,7 +7,7 @@ centred on the origin. Each wall that meets the ground is carried 0.75 m below i
 repeats the texels just above its foot, so that it does not float on sloping ground. Normals are
 faceted across edges sharper than 40 degrees and smooth within them.
 
-skin.png is texture2.png, the greyer of its two textures, resized from 2000 x 776 to 512 x 256.
+skin.png is texture2.png, the greyer of its two textures, resized from 2000 x 776 to 1024 x 512.
 
 The author asks for no credit, but would be glad of one to drummyfish.
 
