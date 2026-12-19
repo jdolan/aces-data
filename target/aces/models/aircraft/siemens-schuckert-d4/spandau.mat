@@ -1,6 +1,8 @@
 {
 	diffusemap aircraft/siemens-schuckert-d4/spandau
 	roughness 2
-	hardness 2.5
-	specularity 2
+	hardness 1
+	specularity 3
+	normalmap aircraft/siemens-schuckert-d4/spandau_norm
+	specularmap aircraft/siemens-schuckert-d4/spandau_spec
 }

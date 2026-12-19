@@ -1,8 +1,10 @@
 {
 	diffusemap aircraft/siemens-schuckert-d4/fuselage
 	roughness 2
-	hardness 2
-	specularity 1.5
+	hardness 1
+	specularity 3.25
 	surface "alpha_test"
 	alpha_test 0.5
+	normalmap aircraft/siemens-schuckert-d4/fuselage_norm
+	specularmap aircraft/siemens-schuckert-d4/fuselage_spec
 }
