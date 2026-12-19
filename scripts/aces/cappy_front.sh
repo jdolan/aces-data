@@ -6,6 +6,10 @@
 # the game's map draws, with the front's trenches, wire and shelled ground on it. Whatever else the mask comes to
 # touch must be drawn again here too, or it goes stale when the front moves.
 #
+# It paints the gun sites too, src/aces/maps/cappy-sites.txt, which scripts/aces/gun_sites.py writes: their
+# clearings, tracks, pits and blast into each season's ground, and their clearings out of the grass and the trees.
+# Run it again when the sites move.
+#
 #   cappy_front.sh
 #
 # It runs `terrainfu` (or the command in TERRAINFU) from anywhere. The front's points are the one place the line
@@ -34,14 +38,16 @@ $terrainfu front "$maps/cappy-front.png" --size $size --pixels 2048 \
   --point 150 8300 200 --point -420 6500 230 --point -150 4800 260 --point 350 3200 220 \
   --point -80 1500 280 --point -380 0 240 --point 200 -1700 170 --point 520 -3300 250 \
   --point -100 -5000 300 --point -480 -6600 220 --point 0 -8300 200 \
-  --terrain "$maps/cappy-terrain.png" --clear-woods "$shipped/cappy-terrain.png"
-$terrainfu mask "$shipped/cappy-terrain.png" "$shipped/cappy-grass.png" --front "$maps/cappy-front.png"
+  --terrain "$maps/cappy-terrain.png" --clear-woods "$shipped/cappy-terrain.png" --sites "$maps/cappy-sites.txt"
+$terrainfu mask "$shipped/cappy-terrain.png" "$shipped/cappy-grass.png" --front "$maps/cappy-front.png" \
+  --sites "$maps/cappy-sites.txt" --size $size $size
 $terrainfu ground "$maps/cappy-heightmap.png" "$textures/cappy-ground.jpg" --size $size $size --z-range 0 800 \
-  --terrain "$maps/cappy-terrain.png" --front "$maps/cappy-front.png" --pixels 4096 --cell 184 \
-  --normalmap "$textures/cappy-ground_norm.jpg" --specularmap "$textures/cappy-ground_spec.jpg"
+  --terrain "$maps/cappy-terrain.png" --front "$maps/cappy-front.png" --sites "$maps/cappy-sites.txt" --pixels 4096 \
+  --cell 184 --normalmap "$textures/cappy-ground_norm.jpg" --specularmap "$textures/cappy-ground_spec.jpg"
 for season in autumn winter spring; do
   $terrainfu ground "$maps/cappy-heightmap.png" "$textures/cappy-ground_$season.jpg" --size $size $size --z-range 0 800 \
-    --terrain "$maps/cappy-terrain.png" --front "$maps/cappy-front.png" --pixels 4096 --cell 184 --season $season \
+    --terrain "$maps/cappy-terrain.png" --front "$maps/cappy-front.png" --sites "$maps/cappy-sites.txt" --pixels 4096 \
+    --cell 184 --season $season \
     --normalmap "$textures/cappy-ground_${season}_norm.jpg" --specularmap "$textures/cappy-ground_${season}_spec.jpg"
 done
 $terrainfu chart "$maps/cappy-heightmap.png" "$shipped/cappy-chart.jpg" --size $size $size --z-range 0 800 \

@@ -134,18 +134,20 @@
 }
 
 // The anti-aircraft defences. Each team's kite balloons are guarded, as the war guarded them, by an
-// anti-aircraft gun some 450 to 700 m behind each, whose flak reaches their height and above, and by a
-// machine gun nest beside each winch, against an aircraft that comes down low on it or on the balloon as
-// it is hauled down; and each aerodrome by two machine gun nests beside its field. The balloons hang at
-// 800 m, beneath the cloud, nearer the nests' reach than in the summer. The guns are unnamed, and marked
-// by what they are on the chart and among the markers. Their sites are level, and clear of woods, roads,
-// rivers, buildings and no man's land. The field gun's model stands in for both until they have their own.
-// See func_flak and func_machine_gun_nest in the entity definitions.
+// anti-aircraft gun some 650 m to 1.1 km behind each, by the nearest road, whose flak reaches their height
+// and above, and by a machine gun nest beside each winch, against an aircraft that comes down low on it or
+// on the balloon as it is hauled down; and each aerodrome by two machine gun nests beside its field. The
+// balloons hang at 800 m, beneath the cloud, nearer the nests' reach than in the summer. The guns are
+// unnamed, and marked by what they are on the chart and among the markers. They stand beside the roads, at
+// gun sites that the ground shows from the air (src/aces/maps/cappy-sites.txt), level and clear of woods,
+// rivers, buildings and no man's land; the machine gun nests stand by the winches and the fields, as they
+// did. The field gun's model stands in for both until they have their own. See func_flak and
+// func_machine_gun_nest in the entity definitions.
 
 // The Entente's southern balloon, at -4300 -2600: its anti-aircraft gun, and the machine gun by its winch
 {
 	"classname" "func_flak_team1"
-	"origin" "-4890 -2290 1000"
+	"origin" "-4724 -1918 1000"
 	"angle" "0"
 }
 {
@@ -157,7 +159,7 @@
 // The Entente's middle balloon, at -3400 400: its anti-aircraft gun, and the machine gun by its winch
 {
 	"classname" "func_flak_team1"
-	"origin" "-4000 700 1000"
+	"origin" "-4148 760 1000"
 	"angle" "0"
 }
 {
@@ -169,7 +171,7 @@
 // The Central Powers' southern balloon, at 4300 -2900: its anti-aircraft gun, and the machine gun by its winch
 {
 	"classname" "func_flak_team2"
-	"origin" "4900 -2600 1000"
+	"origin" "5417 -2810 1000"
 	"angle" "180"
 }
 {
@@ -181,7 +183,7 @@
 // The Central Powers' middle balloon, at 3300 100: its anti-aircraft gun, and the machine gun by its winch
 {
 	"classname" "func_flak_team2"
-	"origin" "3690 -120 1000"
+	"origin" "3731 599 1000"
 	"angle" "180"
 }
 {

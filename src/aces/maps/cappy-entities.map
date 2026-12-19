@@ -654,6 +654,18 @@
 }
 // entity 73
 {
+"classname" "info_landmark"
+"name" "Proyart"
+"origin" "-4250 1420 537"
+}
+// entity 74
+{
+"classname" "info_landmark"
+"name" "Morcourt"
+"origin" "-2550 2600 647"
+}
+// entity 75
+{
 "classname" "func_aerodrome_team1"
 "name" "Air start near Chuignes"
 "targetname" "air_chuignes"
@@ -667,7 +679,7 @@
 ( -6440 200 1450 ) ( -6440 200 1451 ) ( -6440 201 1450 ) common/trigger [ 0 1 0 0 ] [ 0 0 -1 0 ] 0 1 1 0 0 0
 }
 }
-// entity 74
+// entity 76
 {
 "classname" "func_aerodrome_team2"
 "name" "Air start near Dompierre"
@@ -682,7 +694,7 @@
 ( 6620 200 1450 ) ( 6620 200 1451 ) ( 6620 201 1450 ) common/trigger [ 0 1 0 0 ] [ 0 0 -1 0 ] 0 1 1 0 0 0
 }
 }
-// entity 75
+// entity 77
 {
 "classname" "misc_sound"
 "origin" "0 0 100"
@@ -696,7 +708,7 @@
 "rain" ".25"
 "snow" ".1"
 }
-// entity 76
+// entity 78
 {
 "classname" "misc_sound"
 "origin" "0 0 100"
@@ -710,7 +722,7 @@
 "rain" ".2"
 "snow" "0"
 }
-// entity 77
+// entity 79
 {
 "classname" "misc_sound"
 "origin" "0 0 100"
@@ -724,7 +736,7 @@
 "rain" ".35"
 "snow" "0"
 }
-// entity 78
+// entity 80
 {
 "classname" "misc_sound"
 "origin" "0 0 100"
