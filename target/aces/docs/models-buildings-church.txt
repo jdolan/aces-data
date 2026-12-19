@@ -9,7 +9,18 @@ centred on the origin. Each wall that meets the ground is carried 0.75 m below i
 repeats the texels just above its foot, so that it does not float on sloping ground. Normals are
 faceted across edges sharper than 40 degrees and smooth within them.
 
-skin.png is big-church.rgb, an SGI image of 64 x 64, converted to PNG.
+skin.png is painted anew, at 1024 x 1024, by scripts/aces/buildings/fgskins.py, with big-church.rgb,
+FlightGear's skin of 64 x 64 texels, as its map. Each face of the model draws from a region of the
+skin of its own, and each region is painted at its own face's scale, with photographs laid at their
+real size: the nave's walls, its ends and its gables are ashlar, Poly Haven's Sandstone Blocks 05;
+the annex, a presbytery of two floors, is coursed chalk, White Sandstone Blocks 02; and the roofs
+and the spire are slate, Roof Slates 03. Its openings are where FlightGear's were, of their real
+size: four two-light lancets of leaded glass down each side of the nave; in the front, a pointed oak
+door up three steps, a lancet either side above it and a small window beside it; a louvred opening
+in each gable and in each face of the spire; and in the annex, shuttered windows and plank doors.
+The foot of each wall is darkened by damp. FlightGear gave the front's 15 m a sixteenth of the
+skin's width, and so it has 17 pixels to the metre across it, and the nave's sides 34.
+skin_winter.png is the snow that seasons.py lays on its roofs.
 
 FlightGear's history holds it from the 2015 re-import of its Models directory, so its author is not
 recorded there. It is under the GPL, version 2, with the rest of FGData.

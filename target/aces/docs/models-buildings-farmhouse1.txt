@@ -8,11 +8,18 @@ metres. It was read with scripts/aces/ac2obj.py, which turns its y-up AC3D into 
 by a skirt that repeats the texels just above its foot, so that it does not float on sloping ground.
 Normals are faceted across edges sharper than 40 degrees and smooth within them.
 
-walls.png is farmhouse1.png, 64 x 32, and roof.png red-farmroof-tiles.png, 32 x 32, each as the
-model draws it: walls.png is multiplied by the model's grey (0.675), as FlightGear does.
+walls.png, 1024 x 512, and roof.png, 1024 x 1024, are painted anew by
+scripts/aces/buildings/fgskins.py, with FlightGear's farmhouse1.png, 64 x 32, and
+red-farmroof-tiles.png as their map. Both tile, and the model draws one region of walls.png on
+several faces, at scales that differ from face to face by as much as twice: the walls are laid
+at the scale their faces average, weighted by area, 15 by 7.5 m to the skin, and the windows and
+doors are where FlightGear's were, of a real size at that scale. The walls are limewashed, Poly
+Haven's Plastered Wall, with green shutters and door and an ox-blood barn door; the roof is
+pantiles, Ceramic Roof 01, 2.44 by 2.81 m of them to the skin, which the roof draws over 2.40 by
+2.88 m. roof_winter.png is the snow that seasons.py lays on it.
 
 FlightGear's history holds it from the 2015 re-import of its Models directory, so its author is not
 recorded there. It is under the GPL, version 2, with the rest of FGData.
 
-It is a brick longhouse under red tiles, whose gable carries a barn door. It measures 19.2 m by 10.2
-m and stands 4.9 m high.
+It is a limewashed longhouse under red pantiles, whose gable carries a barn door. It measures 19.2 m
+by 10.2 m and stands 4.9 m high.

@@ -1,6 +1,8 @@
 #!/bin/bash
 # Converts FlightGear's farm models, already run through ac2obj into raw/<src>/, to Quetoo buildings in build/buildings/<name>/.
 # Usage: build_fg.sh [name...]     YAW_<name> turns a building about z, in degrees
+# The skins that ship for farmhouse1 to farmhouse4 and the church are not these, FlightGear's own of
+# 64 x 32 and 64 x 64 texels, but fgskins.py's, painted from CC0 photographs: copy only their .obj.
 set -eu
 HERE=$(cd "$(dirname "$0")" && pwd)
 Q=$(cd "$HERE/../../.." && pwd)                        # this aces-data checkout

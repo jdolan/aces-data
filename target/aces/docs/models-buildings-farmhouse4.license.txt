@@ -4,6 +4,17 @@ https://www.gnu.org/licenses/old-licenses/gpl-2.0.html
 FGData, FlightGear's base data, is under the GPL, version 2, as its LICENSE.md holds:
 https://gitlab.com/flightgear/fgdata/-/blob/next/LICENSE.md
 
-The source of these files, the AC3D model and its textures, is FGData's Git repository, revision
-54618c379d7837a70140aee0dfa1019c9b96aa77 of its next branch:
+The source of the mesh, the AC3D model, is FGData's Git repository, revision
+54618c379d7837a70140aee0dfa1019c9b96aa77 of its next branch, whose textures are the map that the
+skins are painted to:
 https://gitlab.com/flightgear/fgdata/-/tree/54618c379d7837a70140aee0dfa1019c9b96aa77/Models/Agriculture/farmhouse4.ac
+
+The skins are painted anew, by scripts/aces/buildings/fgskins.py, from photographs that Poly Haven
+publishes under the CC0 1.0 Universal Public Domain Dedication, which asks no attribution:
+https://creativecommons.org/publicdomain/zero/1.0/
+https://polyhaven.com/license
+
+Clay Plaster, by Amal Kumar: https://polyhaven.com/a/clay_plaster
+Clay Roof Tiles 03, by Amal Kumar: https://polyhaven.com/a/clay_roof_tiles_03
+Distressed Painted Planks, by Rob Tuytel: https://polyhaven.com/a/distressed_painted_planks
+Wood Shutter, by Dimitrios Savva: https://polyhaven.com/a/wood_shutter

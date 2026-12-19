@@ -8,11 +8,19 @@ metres. It was read with scripts/aces/ac2obj.py, which turns its y-up AC3D into 
 by a skirt that repeats the texels just above its foot, so that it does not float on sloping ground.
 Normals are faceted across edges sharper than 40 degrees and smooth within them.
 
-walls.png is farmhouse1.png, 64 x 32, multiplied by the model's grey (0.675), and roof.png is red-
-farmroof-tiles.png, 32 x 32.
+walls.png, 1024 x 512, and roof.png, 1024 x 1024, are painted anew by
+scripts/aces/buildings/fgskins.py, with FlightGear's farmhouse1.png, 64 x 32, and
+red-farmroof-tiles.png as their map, as farmhouse1's are. Both tile, and the model draws one region
+of walls.png on several faces, at scales that differ from face to face by as much as twice: the
+walls are laid at the scale their faces average, weighted by area, 15 by 7.5 m to the skin, and the
+windows and doors are where FlightGear's were, of a real size at that scale. The walls are ochre
+limewash over cob, Poly Haven's Clay Plaster, with blue-grey shutters and door and a barn door of
+bare boards, Wood Shutter; the roof is plain tiles, Clay Roof Tiles 03, 2.6 m square of them to the
+skin, which the roof draws over 2.40 by 2.88 m. roof_winter.png is the snow that seasons.py lays on
+it.
 
 FlightGear's history names Erik Hofman as the one who added it, in 2021; its first author is not
 recorded there. It is under the GPL, version 2, with the rest of FGData.
 
-It is a brick longhouse under red tiles, shorter than farmhouse1. It measures 14.0 m by 10.2 m and
-stands 4.9 m high.
+It is a longhouse of ochre-washed cob under plain red tiles, shorter than farmhouse1. It measures
+14.0 m by 10.2 m and stands 4.9 m high.

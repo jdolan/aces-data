@@ -9,12 +9,19 @@ carried 0.75 m below it by a skirt that repeats the texels just above its foot, 
 float on sloping ground. Normals are faceted across edges sharper than 40 degrees and smooth within
 them.
 
-walls.png is farmhouse2.png, 64 x 32, and roof.png black-farmroof-tiles.png, as they are: the model
-multiplies the roof and its gable walls by 0.267, which leaves them nearly black in Quetoo's
-lighting.
+walls.png, 1024 x 512, and roof.png, 1024 x 1024, are painted anew by
+scripts/aces/buildings/fgskins.py, with FlightGear's farmhouse2.png, 64 x 32, and
+black-farmroof-tiles.png as their map. Both tile, and the model draws one region of walls.png on
+several faces, at scales that differ from face to face by as much as 1.8 times: the walls are laid
+at the scale their faces average, weighted by area, 12 by 5.15 m to the skin, and the windows and
+doors are where FlightGear's were, of a real size at that scale. The walls are a buff render, Poly
+Haven's Grey Plaster, with grey shutters and a green door; the roof is slate, Roof Slates 03, 3 by
+2.8 m of it to the skin, which the roof draws over 1.74 by 2.75 m, and so its slates a little over
+half as wide as they are. roof_winter.png is the snow that seasons.py lays on it. palette.png,
+white, colours a post inside the house, where nothing sees it, and is as it was.
 
 FlightGear's history holds it from the 2015 re-import of its Models directory, so its author is not
 recorded there. It is under the GPL, version 2, with the rest of FGData.
 
-It is a two-storey brick farmhouse with a dormer, under black tiles. It measures 7.5 m by 13.9 m and
+It is a two-storey rendered farmhouse with a dormer, under slate. It measures 7.5 m by 13.9 m and
 stands 5.1 m high.
