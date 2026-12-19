@@ -1652,7 +1652,7 @@ aa11d9ce1329750edea24706e3bae769 260673 models/aircraft/spad-s7/texture_spec.jpg
 b436c852a53635208ba6d8619c0676da 216164 models/aircraft/spad-s7/wheels.obj
 3fb987c93d29c4f43d16f23508e04635 907710 models/aircraft/spad-s7/wing-left.obj
 28612c10e7090567b58432e8bc970934 930647 models/aircraft/spad-s7/wing-right.obj
-36e1b353c8bf3f4cb179733c17b0e14d 3667 models/mapobjects/artillery/SOURCES.md
+2e1a3c3f6eff2c32e2a9d543ee3e9c14 3803 models/mapobjects/artillery/SOURCES.md
 2677399ff394f279a4ba029752eddbc7 388242 models/mapobjects/artillery/field-howitzer/field-howitzer.obj
 1b671078bf7c8bdf33f11e6c28d08e4b 1296302 models/mapobjects/artillery/field-howitzer/skin.jpg
 4f13a40106114840192213de4b1df664 99 models/mapobjects/artillery/field-howitzer/skin.mat
