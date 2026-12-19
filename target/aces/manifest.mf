@@ -159,6 +159,7 @@ c6d94d6dfb9dd8e1bff956fabf04a546 120 guns/parabellum.json
 4bb93f5344a3dad8c2a705f66ef920eb 121 guns/spandau.json
 3fbcd6fd668d0cc4406ab2e1ffa9db57 111 guns/vickers.json
 0477b04fd27111c8e8928c3f73667d4a 3478 icons/aces.svg
+950867c36e7a165ca26e441944ccd427 11788543 map-cappy.pk3
 9c2953e7b615db7b3b4ebbc6b8a49b44 1300 maps.lst
 d1cec530390542d704d10bde1ca060e1 5007095 maps/cappy-chart.jpg
 06cf7c863618d34cd053dfd34d1feec7 245227 maps/cappy-grass.png
