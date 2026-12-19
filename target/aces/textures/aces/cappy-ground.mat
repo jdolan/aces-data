@@ -9,4 +9,11 @@
 		scale.s 1081.6
 		scale.t 1081.6
 	}
+	{
+		texture aces/aerial_grass_detail
+		blend zero one_minus_src_color
+		scale.s 11000
+		scale.t 11000
+		fade 15 50
+	}
 }
