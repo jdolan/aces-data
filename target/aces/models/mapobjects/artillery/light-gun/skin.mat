@@ -1,0 +1,6 @@
+{
+	diffusemap mapobjects/artillery/light-gun/skin
+	roughness 1
+	hardness 1
+	specularity 0.5
+}
