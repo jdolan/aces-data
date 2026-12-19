@@ -1,0 +1,7 @@
+{
+	diffusemap projectiles/shell/skin
+	normalmap projectiles/shell/skin_norm
+	roughness 1.0
+	hardness 2.0
+	specularity 1.5
+}
