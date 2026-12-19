@@ -126,9 +126,10 @@ def checks(to, where=None, contrast=0.15):
             'wings': [dict(op='recolour', **{'from': c}, to=to, contrast=k, texels=tail_corners) for c, k in pairs]}
 
 
-def fuselage(colour, nose=None, nose_at=None, fin_colour=None, tail_colour=None):
+def fuselage(colour, nose=None, nose_at=None, fin_colour=None, tail_colour=None, rudder_cross=True):
     """The hull and the tail repainted: the checks and the navy `colour`, the nose `nose` where `nose_at`,
-    the fin `fin_colour` (or `colour`) and the tailplane and elevators `tail_colour` (or `colour`)."""
+    the fin `fin_colour` (or `colour`) and the tailplane and elevators `tail_colour` (or `colour`), and the
+    rudder's cross moved clear of the fin (RUDDER_CROSS) unless `rudder_cross` is False."""
     out = merged({'hull': [dict(op='recolour', **{'from': NAVY}, to=colour, contrast=0.8)]},
                  checks(colour))
     if tail_colour:
@@ -138,6 +139,8 @@ def fuselage(colour, nose=None, nose_at=None, fin_colour=None, tail_colour=None)
                         for c, k in ((NAVY, 0.8), (CHECK_WHITE, 0.15), (CHECK_BLACK, 0.05))]
     # the fin's checks, serial and navy alike
     out['hull'].append(dict(op='fill', to=fin_colour or colour, contrast=0.1, where=fin, texels=FIN_TEXELS))
+    if rudder_cross:
+        out['hull'] += RUDDER_CROSS['hull']
     return out
 
 
@@ -185,6 +188,33 @@ def lozenge_tail():
                                     (lambda P, N: tail(P, N) & (N['y'] <= 0)),
                               **({'gain': LOZENGE_GAIN} if top else {})))
     return {'wings': steps}
+
+
+def old_rudder_cross(rgb):
+    """The default's cross on each side of the rudder (hull.jpg), with a margin."""
+    h, w = rgb.shape[:2]
+    Y, X = np.mgrid[0:h, 0:w]
+    box = rects((935, 250, 1096, 378), (1601, 1494, 1730, 1684))(X, Y)
+    lum = rgb @ np.array([0.2126, 0.7152, 0.0722], np.float32)
+    return ndimage.binary_dilation(box & (lum < 0.4) & (rgb.max(-1) - rgb.min(-1) < 0.15), iterations=3)
+
+
+def rudder(P, N):
+    """The rudder's sides, from below the tailplane to its horn above the fin (forward to x -2.60)."""
+    return (P['x'] < -2.55) & (np.abs(N['z']) > 0.7)
+
+
+# The default's rudder cross is centred 8 cm aft of the hinge, so that its forward arm runs into the fin's
+# trailing edge and is cut there, 0.12 m long against the aft arm's 0.20: the rudder's leading edge (x -2.829)
+# lies 3.5 cm inside the fin's trailing edge (x -2.864), and the fin rises to 0.94 m, above the cross's arm. The
+# profiles have it whole on the rudder, clear of the fin. Every livery that keeps a cross on the rudder paints it
+# out and draws it again aft (fuselage() adds these steps), 0.38 m across with arms a fifth of that, its forward
+# arm ending 2 cm aft of the fin's trailing edge and its aft arm 7 cm short of the rudder's, at the old one's
+# height. The Dutch disc takes the same place.
+RUDDER_AT = (-3.085, 0.83)
+RUDDER_CROSS = {'hull': [dict(op='erase', select=old_rudder_cross, texels=RUDDER, grain=True),
+                         dict(op='draw', draw=lambda P, N: balkenkreuz(*RUDDER_AT, 0.38, P, N, border=0.0),
+                              where=rudder, texels=RUDDER)]}
 
 
 def bleed(*skins):
@@ -505,6 +535,7 @@ LIVERIES = {
          'wings': [dict(op='fill', to=WHITE, contrast=0.08, but_crosses=True)]},
         checks(WHITE),
         {'hull': [dict(op='fill', to=WHITE, contrast=0.1, where=fin, texels=FIN_TEXELS)]},
+        RUDDER_CROSS,
         # the struts, axle wing and wheel covers white too; the tyres stay as they are
         struts(WHITE, contrast=0.3),
         bleed('hull', 'wings', 'floaters')),
@@ -525,9 +556,13 @@ LIVERIES = {
     'dutch251': merged(
         # green over the lozenge first, so that the tail's checks are then painted out evenly
         {'hull': [], 'wings': [dict(op='fill', to=GREEN, contrast=0.15, but_crosses=True)]},
-        fuselage(GREEN),
-        {'hull': [dict(op='recolour', **{'from': WHITE}, to=GREEN, contrast=0.2, texels=RUDDER),
-                  dict(op='roundel', colours=[ORANGE_NL], texels=RUDDER),
+        fuselage(GREEN, rudder_cross=False),
+        # the rudder green, its old cross's texels evenly, and the disc where the cross is moved to
+        {'hull': [dict(op='fill', to=GREEN, contrast=0.15, where=rudder, texels=RUDDER,
+                       select=lambda rgb: ~old_rudder_cross(rgb)),
+                  dict(op='fill', to=GREEN, contrast=0.0, where=rudder, texels=RUDDER, select=old_rudder_cross),
+                  dict(op='draw', draw=lambda P, N: marks.disc(P, N, *RUDDER_AT, 0.20, ORANGE_NL), where=rudder,
+                       texels=RUDDER),
                   dict(op='draw', draw=lambda P, N: stamp(NUMBER, -1.55, -0.45, 0.0, 0.40, P, N), where=body,
                        texels=not_tail)],
          'wings': [dict(op='roundel', colours=[ORANGE_NL], scale=0.42)]},

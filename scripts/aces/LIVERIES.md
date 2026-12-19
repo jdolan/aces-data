@@ -633,6 +633,13 @@ over one of these parts should not take its material from the recipe.
   the elevators or near a cross), and the upper wing's top and underside are planforms at 242 texels a metre, so a
   disc painted there is round to within 2%. Each livery bleeds its paint into the padding, and those that keep the
   lozenge paint out the default's Mimmi! on the upper wing.
+  - **The rudder's cross.** The default paints it 8 cm aft of the hinge, but the rudder's leading edge lies 3.5 cm
+    inside the fin's trailing edge and the fin rises above the cross's arm, so its forward arm is cut off at the fin
+    (0.12 m long against the aft arm's 0.20). Its texels are the rudder's alone; it is a placement, not a seam. The
+    profiles used here (Eduard's Udet, the Commons profile of Beaulieu-Marconnay's, the built kit of Gabriel's) all
+    have the cross whole on the rudder, clear of the fin. Every livery paints it out and draws it again aft
+    (`RUDDER_CROSS`, which `fuselage()` adds), 0.38 m across, its forward arm 2 cm aft of the fin; the Dutch disc,
+    0.40 m, takes the same place. The default's own cross is still cut.
   - `udet`, Ernst Udet's red D.VII of Jasta 4, 1918, after Eduard's profile (the colour pages of the instruction
     sheet of Limited Edition 11137, 'Du doch nicht!!'): a black nose to a line slanting from the top aft of the
     engine to the lower wing's leading edge (Windsock's, in rc-network's table, has the black nose too), a red
