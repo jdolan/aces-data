@@ -22,13 +22,17 @@ Each step repaints some of the skin's texels:
 - `roundel`: each black cross the step's texels hold painted out and a disc of `colours` (outer to inner,
   in rings of equal width) painted in its place, as large as the cross (`scale` of its width, 0.6), for a
   nation's marking other than the cross.
-- `patch`: the texels painted over with clean paint from `offset` texels away, which keeps the weave and grain.
+- `patch`: the texels painted over with clean paint from `offset` texels away, which keeps the weave and grain;
+  `gain` scales the paint it copies, for a source a little lighter or darker (a wing's underside for its top).
 - `disc`: concentric discs of `colours` about `at` (x, y, radius in texels), crisp, for a wheel cover.
 - `inpaint`: the texels filled in from their edges inward with a colour boundary carried through (OpenCV; the tools venv has it), the paint's grain laid back on.
 - `erase`: the texels painted out with what lies about them, for a marking the livery does not have, with the paint's grain laid back over it with `grain`.
+- `bleed`: the unused texels within `radius` (8) of the used ones take the colour of the nearest used texel, so that
+  the mipmaps blend a part's edges with its new paint rather than the old padding.
 
 A white, grey or black `from` is matched by brightness among unsaturated texels. A step's `texels`
-is a test of each texel's place in the skin (column, row), for a marking the model's UVs place.
+is a test of each texel's place in the skin (column, row), for a marking the model's UVs place, and its
+`select` a test of the skin's own colours (an RGB image, 0 to 1), for a marking the skin is painted with.
 
 A step's texels are those of its `parts` (a pattern of the AC3D objects, as the surfaces recipe names
 them), less those of its `not_parts`, and those of its `where`, a test of each texel's place and facing on
@@ -105,6 +109,12 @@ def is_cross(ys, xs):
     return False
 
 
+def grown(m, margin):
+    """A mask grown by `margin` texels; by none at 0 (scipy grows a mask until it stops changing when told
+    0 iterations, which made the old `halo` empty)."""
+    return ndimage.binary_dilation(m, iterations=margin) if margin > 0 else m
+
+
 def crosses(rgb, used, dark=0.25, margin=2):
     """The texels of the black crosses a skin is painted with: black shapes (dark and grey, not a dark
     colour), apart from one another (4-connected), that are crosses (is_cross), as a checker's square,
@@ -117,7 +127,7 @@ def crosses(rgb, used, dark=0.25, margin=2):
         ys, xs = np.nonzero(lab[sl] == k)
         if len(ys) >= 300:
             keep[k] = is_cross(ys.astype(float), xs.astype(float))
-    return ndimage.binary_dilation(keep[lab], iterations=margin)
+    return grown(keep[lab], margin)
 
 
 def blacks(rgb, used, dark=0.3, margin=2, size=250):
@@ -128,7 +138,7 @@ def blacks(rgb, used, dark=0.3, margin=2, size=250):
     lab, n = ndimage.label(d)
     keep = np.bincount(lab.ravel(), minlength=n + 1) >= size
     keep[0] = False
-    return ndimage.binary_dilation(keep[lab], iterations=margin)
+    return grown(keep[lab], margin)
 
 
 def paint_text(rgb, step):
@@ -187,8 +197,10 @@ class Painter:
         self.N = {'x': nrm[..., 0], 'y': nrm[..., 1], 'z': nrm[..., 2]}
         self.used = count > 0
 
-    def texels(self, step):
+    def texels(self, step, rgb=None):
         m = np.ones((self.h, self.w), bool)
+        if step.get('select'):
+            m &= np.asarray(step['select'](rgb), bool)
         if step.get('parts'):
             if self.skin is None:
                 fail('a step names parts of a skin that no surfaces recipe has')
@@ -207,7 +219,7 @@ class Painter:
     def apply(self, rgb, steps):
         out = rgb.copy()
         for step in steps:
-            m = self.texels(step)
+            m = self.texels(step, rgb)
             if step.get('but_crosses'):
                 m &= ~crosses(rgb, self.used, margin=step.get('cross_margin', 2))
             if step.get('but_black'):
@@ -309,6 +321,8 @@ class Painter:
                 Y, X = np.mgrid[0:self.h, 0:self.w]
                 sy, sx = np.clip(Y + dy, 0, self.h - 1), np.clip(X + dx, 0, self.w - 1)
                 src = out[sy, sx]
+                if 'gain' in step:
+                    src = np.clip(src * np.asarray(step['gain'], np.float32), 0, 1)
                 bad = ndimage.binary_dilation(m | (luminance(out) < step.get('dark', 0.35)), iterations=3)[sy, sx]
                 _, (iy, ix) = ndimage.distance_transform_edt(m, return_indices=True)
                 soft = np.stack([ndimage.uniform_filter(out[iy, ix][..., c], step.get('soften', 15)) for c in range(3)], -1)
@@ -316,6 +330,12 @@ class Painter:
                 a = ndimage.gaussian_filter(m.astype(np.float32), step.get('feather', 3))[..., None]
                 a = np.where(m[..., None], np.maximum(a, 0.0), a)
                 out = np.where(m[..., None], fill, out * (1 - a) + fill * a)
+            elif kind == 'bleed':
+                # The unused texels within `radius` of the used ones take the colour of the nearest used texel,
+                # so that mipmaps and filtering blend a part's edges with its own paint, not the old padding.
+                near = m & ~self.used & ndimage.binary_dilation(self.used, iterations=step.get('radius', 8))
+                _, (iy, ix) = ndimage.distance_transform_edt(~self.used, return_indices=True)
+                out[near] = out[iy, ix][near]
             elif kind == 'text':
                 out = paint_text(out, step)
             elif kind == 'draw':
