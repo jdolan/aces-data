@@ -50,16 +50,34 @@ in the OBJ's axes, is the middle of the figure's bounds less its seat. That is h
 was made on 2026-12-18, from spad-s7's last pilot.obj, a figure of that conversion, and a run of
 --model reproduces it to a hundredth of a millimetre; the seats of every aircraft were recovered
 then, from its pilot.obj and crew.obj, which this script used to write, by subtracting the model, and
-those files were removed. The material, players/pilot/default.mat, and its texture, default.jpg, are
-the conversion's ww1_pilot_old.mat and ww1_pilot_old.png, which acmaterials.py made a JPEG of and set
-the hardness and specularity of (its record is players/pilot/acmaterials.json). --model writes them
-only where players/pilot has no texture, as default.png and default.mat, for acmaterials.py to be run
-on players/pilot; and default.skin. The icon, default_i.png, a portrait of the head and shoulders, is
-rendered by pilot_icon.py.
+those files were removed. The material, players/pilot/default.mat, is the conversion's
+ww1_pilot_old.mat, whose hardness and specularity acmaterials.py set (its record is players/pilot/
+acmaterials.json); --model writes it only where players/pilot has none. Its texture, default.jpg, is
+the conversion's ww1_pilot_old.png, the figure's atlas, extended as the mapping below needs, which
+--model writes as default.png every time, for acmaterials.py to be run on players/pilot, which makes a
+JPEG of it. --model also writes default.skin. The icon, default_i.png, a portrait of the head and
+shoulders, is rendered by pilot_icon.py, and is rendered again whenever the model or its texture is.
+
+The mapping. The figure's author mapped each photograph of its atlas onto it as a projection from in
+front, so that every face turned away from that view was stretched across a strip of the photograph
+(the trousers' and the jacket's sides, the outside of each arm, the sides of the head), and the
+jacket's pockets and zip lay on the trousers, the sleeves and the back. That is the author's own
+mapping, not the FlightGear port's: Bertrand Augras's X-Plane original (SOURCES' pfalz-d3, objects/
+ww1_pilot.obj), on which each part of ww1_pilot_old.ac lands, moved and turned, to a hundredth of a
+millimetre (but the right thigh, which the port reshaped), carries the same texture coordinates at the
+same places, on the same atlas, its only texture; and so does every copy of the figure in SOURCES.
+--model maps those parts anew, onto tiles that it makes, from the atlas's own texels, in
+its free column (texels 352 to 512 across, white in the original), each tile repeating, so that a face
+may lie on any copy of it: the trousers and the sleeves around each limb's axis, and the jacket's
+stretched sides and its back as projected along the axis each face is turned to, onto the jacket's
+leather; the helmet, which was a photograph of tooled leather, onto the same leather in the helmet's
+own darker colour; and the stretched sides of the head onto the face's skin. The face, the hands, the
+goggles, the scarf, the harness, the belt, the buckle and the boots keep the author's mapping.
 
 Usage: python3 scripts/aces/pilots.py WORK [name ...]
        python3 scripts/aces/pilots.py --model WORK
   WORK  a scratch directory; each aircraft is converted into WORK/<name>/. With no names, all 15.
+--model needs numpy and Pillow, as the tools' virtual environment has them.
 The conversion commands are each aircraft's own, kept with the sources (SOURCES/glass/<name>/), and
 read the inputs they were written against. They were written in a session's scratch folder, which
 is gone, and name it, and its Python, in every path: this rewrites those to SOURCES (the aces-sources
@@ -72,7 +90,7 @@ folder, so those aircraft cannot be converted again.
 An aircraft's crew can also be nudged by eye, in aircraftfu (src/tools of quetoo): its N key selects
 a seat, and Ctrl+S rewrites the seats of its aircraft.json and the matching seat of CREW below.
 """
-import glob, importlib.util, os, re, shlex, shutil, subprocess, sys
+import glob, importlib.util, math, os, re, shlex, shutil, subprocess, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 spec = importlib.util.spec_from_file_location('acjson', HERE + '/acjson.py')
@@ -107,6 +125,31 @@ REFERENCE = 'spad-s7'
 NECK, WAIST = 0.64, 0.32
 PARTS = (('head', 'h_head'), ('upper', 'u_body'), ('lower', 'l_legs'))
 SKIN = 'players/pilot/default'
+
+# The mapping of the pilot model (see the docstring). A rectangle of the atlas is (x0, y0, x1, y1), in its
+# texels, x across and y down, as an image is read; the atlas is ATLAS texels square. A face is the
+# figure's object (ww1_pilot_old.ac's name for it) that holds its three corners; and the photograph that
+# it is mapped to is the rectangle that holds two of its corners' texture coordinates.
+ATLAS = 512
+FACE, TOOLED, JACKET = (0, 0, 108, 182), (225, 116, 352, 287), (138, 286, 352, 488)
+# The jacket's leather, clear of its seams, its pockets' edges, its zip and its collar.
+LEATHER = [(188, 306, 231, 349), (268, 299, 335, 346), (185, 363, 201, 443), (210, 363, 231, 443),
+           (258, 363, 298, 426), (306, 363, 325, 426), (180, 446, 330, 459)]
+# The tiles of the free column: the panel of it that each fills, its period (each panel is at least two
+# periods across and two down, so that a face of no more than a period each way fits on a copy of it), the
+# rectangles that it is quilted from, the rectangle whose mean colour it takes, and the texels per
+# centimetre at which faces are mapped to it.
+TILES = {
+    'leather': dict(panel=(352, 0, 512, 256), period=(80, 128), samples=LEATHER, colour=(140, 290, 350, 452), density=3.0),
+    'skin': dict(panel=(352, 256, 512, 384), period=(64, 64), samples=[(4, 10, 60, 75), (4, 95, 60, 150)],
+                 colour=(0, 20, 40, 160), density=8.0),
+    'helmet': dict(panel=(352, 384, 512, 512), period=(64, 64), samples=LEATHER, colour=TOOLED, density=6.0),
+}
+SEED = 1918
+# The limbs, mapped around their axes: the thighs, the shins, the upper arms and the forearms.
+LIMBS = ('cuisseD', 'cuisseG', 'jambeD', 'jambeG', 'brasD', 'brasG', 'avantbrasD', 'avantbrasG')
+# A face mapped at fewer texels per centimetre than this, along any direction, is stretched.
+STRETCHED = 1.5
 
 # Crew, in FlightGear's model frame: x aft, y right, z up, metres. Pilots are from each model's
 # Models/Pilot/all-pilots.xml. Where that lists no observer or gunner (the Caudrons', Breguet's and
@@ -380,9 +423,15 @@ def ordered_seats(name, blocks, model_middle):
 def figure_points(path=FIGURE):
     """The positions of FIGURE's kept objects, as an OBJ of it writes them: AC3D's (x aft, y up, z
     toward the left wing), each placed by its loc and its parents', as v -x y z."""
+    return [p for points in figure_objects(path).values() for p in points]
+
+
+def figure_objects(path=FIGURE):
+    """The positions of each of FIGURE's kept objects, by its name, as figure_points gives them: in the
+    pilot model's own space, since the model's origin is the figure's."""
     lines = open(path, encoding='latin-1').read().split('\n')
     drop = re.compile(DROP.replace('^ww1_pilot_old(#[0-9]+)?/', '^'))
-    points, i = [], 0
+    objects, i = {}, 0
 
     def obj(base):
         nonlocal i
@@ -410,15 +459,239 @@ def figure_points(path=FIGURE):
                 kids = int(line.split()[1])
                 break
         here = tuple(base[k] + loc[k] for k in range(3))
-        if not drop.match(name):
-            points.extend((-(p[0] + here[0]), p[1] + here[1], p[2] + here[2]) for p in verts)
+        if verts and not drop.match(name):
+            objects.setdefault(name, []).extend((-(p[0] + here[0]), p[1] + here[1], p[2] + here[2]) for p in verts)
         for _ in range(kids):
             obj(here)
 
     while not lines[i].startswith('OBJECT'):
         i += 1
     obj((0.0, 0.0, 0.0))
-    return points
+    return objects
+
+
+def quilt_blocks(img, rects, block, keep=0.6):
+    """The blocks of the rectangles of img, block texels square, at every texel, the smoothest share keep
+    of them, smoothest first, by the mean difference of their luminance between neighbouring texels."""
+    import numpy as np
+    blocks = np.array([img[y:y + block, x:x + block] for x0, y0, x1, y1 in rects
+                       for y in range(y0, y1 - block + 1) for x in range(x0, x1 - block + 1)])
+    lum = blocks.mean(-1)
+    energy = np.abs(np.diff(lum, axis=1)).mean((1, 2)) + np.abs(np.diff(lum, axis=2)).mean((1, 2))
+    return blocks[np.argsort(energy, kind='stable')[:max(8, int(len(blocks) * keep))]]
+
+
+def min_cut(err):
+    """The path of least error down err, rows by columns: the column at which it crosses each row."""
+    import numpy as np
+    cost = err.copy()
+    for y in range(1, len(cost)):
+        prev = cost[y - 1]
+        cost[y] += np.minimum(prev, np.minimum(np.r_[np.inf, prev[:-1]], np.r_[prev[1:], np.inf]))
+    path = [int(np.argmin(cost[-1]))]
+    for y in range(len(cost) - 2, -1, -1):
+        lo = max(0, path[-1] - 1)
+        path.append(lo + int(np.argmin(cost[y, lo:path[-1] + 2])))
+    return path[::-1]
+
+
+def quilt(blocks, width, height, overlap, rng, tolerance=0.3):
+    """A texture at least width by height, quilted from the blocks as Efros and Freeman quilt one: laid in
+    rows, each block drawn from those that agree, to within tolerance of the best, with what is laid in
+    its overlaps, and joined to it along the cut of least error. The first is among the smoothest fifth."""
+    import numpy as np
+    block = blocks.shape[1]
+    step = block - overlap
+    nx, ny = -(-(width - overlap) // step), -(-(height - overlap) // step)
+    out = np.zeros((ny * step + overlap, nx * step + overlap, 3))
+    for j in range(ny):
+        for i in range(nx):
+            y, x = j * step, i * step
+            err = np.zeros(len(blocks))
+            if i:
+                err += ((blocks[:, :, :overlap] - out[y:y + block, x:x + overlap]) ** 2).sum((1, 2, 3))
+            if j:
+                err += ((blocks[:, :overlap] - out[y:y + overlap, x:x + block]) ** 2).sum((1, 2, 3))
+            good = np.flatnonzero(err <= err.min() * (1 + tolerance) + 1e-9) if i or j else np.arange(max(1, len(blocks) // 5))
+            b = blocks[rng.choice(good)]
+            mask = np.ones((block, block), bool)
+            if i:
+                for r, c in enumerate(min_cut(((b[:, :overlap] - out[y:y + block, x:x + overlap]) ** 2).sum(-1))):
+                    mask[r, :c] = False
+            if j:
+                for c, r in enumerate(min_cut(((b[:overlap] - out[y:y + overlap, x:x + block]) ** 2).sum(-1).T)):
+                    mask[:r, c] = False
+            out[y:y + block, x:x + block][mask] = b[mask]
+    return out
+
+
+def periodic(img, width, height, fade):
+    """img, at least width + fade by height + fade, made to repeat every width by height texels, by
+    cross-fading what lies beyond them back over its first fade texels, across and then down."""
+    import numpy as np
+    t = ((np.arange(fade) + 0.5) / fade)[None, :, None]
+    across = img[:, :width].copy()
+    across[:, :fade] = img[:, width:width + fade] * (1 - t) + img[:, :fade] * t
+    down = across[:height].copy()
+    t = t.transpose(1, 0, 2)
+    down[:fade] = across[height:height + fade] * (1 - t) + across[:fade] * t
+    return down
+
+
+def make_tile(img, tile, rng, block=12, overlap=4, fade=6):
+    """A tile of TILES, quilted from its samples in img, repeating every period, in its colour."""
+    width, height = tile['period']
+    t = periodic(quilt(quilt_blocks(img, tile['samples'], block), width + fade, height + fade, overlap, rng),
+                 width, height, fade)
+    x0, y0, x1, y1 = tile['colour']
+    return t * (img[y0:y1, x0:x1].reshape(-1, 3).mean(0) / t.reshape(-1, 3).mean(0))
+
+
+def extend_atlas(src, dst):
+    """Writes the atlas src to dst, each panel of the free column filled with its tile of TILES, repeated
+    from the panel's corner. The tiles are drawn from SEED, so that every run makes the same atlas."""
+    import numpy as np
+    from PIL import Image
+    img = np.asarray(Image.open(src).convert('RGB')).astype(np.float64)
+    if img.shape[:2] != (ATLAS, ATLAS):
+        sys.exit('%s: an atlas of %dx%d, not %d square' % (src, img.shape[1], img.shape[0], ATLAS))
+    out = img.copy()
+    rng = np.random.default_rng(SEED)
+    for name, tile in TILES.items():
+        x0, y0, x1, y1 = tile['panel']
+        if (img[y0:y1, x0:x1] < 250).any():
+            sys.exit('%s: the panel of the %s tile, %s, is not free' % (src, name, tile['panel']))
+        t = make_tile(img, tile, rng)
+        out[y0:y1, x0:x1] = t[(np.arange(y0, y1) - y0) % len(t)][:, (np.arange(x0, x1) - x0) % t.shape[1]]
+    Image.fromarray(np.clip(np.rint(out), 0, 255).astype(np.uint8)).save(dst)
+
+
+class Limb:
+    """A limb, mapped around its axis, the line of least squares through its points: a corner's angle
+    about the axis across the tile, and its distance along it down the tile, at the tile's density along
+    it, and around it at the density nearest it that makes the limb's mean circumference a whole number of
+    the tile's periods, so that the seam where the angle wraps does not show."""
+
+    def __init__(self, points, tile):
+        import numpy as np
+        pts = np.asarray(points)
+        self.centre = pts.mean(0)
+        self.axis = np.linalg.svd(pts - self.centre)[2][0]
+        up = np.array([0.0, 1.0, 0.0]) - self.axis * self.axis[1]   # the angle from up, about the axis
+        self.e1 = up / np.linalg.norm(up)
+        self.e2 = np.cross(self.axis, self.e1)
+        d = pts - self.centre
+        radius = np.linalg.norm(d - np.outer(d @ self.axis, self.axis), axis=1).mean()
+        density = tile['density'] * 100                              # texels per metre
+        turns = max(1, round(2 * math.pi * radius * density / tile['period'][0]))
+        self.around = turns * tile['period'][0] / (2 * math.pi)       # texels per radian
+        self.along = density
+
+    def texels(self, P):
+        """The texel coordinates of a face's corners, P, its angles taken within half a turn of its first's."""
+        import numpy as np
+        d = P - self.centre
+        theta = np.arctan2(d @ self.e2, d @ self.e1)
+        theta = theta[0] + (theta - theta[0] + math.pi) % (2 * math.pi) - math.pi
+        return list(theta * self.around), list((d @ self.axis) * self.along)
+
+
+def projected(P, normal, density):
+    """The texel coordinates of a face's corners, P, projected along the axis that its normal is nearest:
+    x, across its front or back; y, over its top or bottom; or z, over its side, where a limb's length,
+    which runs along x, runs down the tile."""
+    import numpy as np
+    a = int(np.argmax(np.abs(normal)))
+    h, v = [(P[:, 2], -P[:, 1]), (P[:, 2], P[:, 0]), (-P[:, 1], P[:, 0])][a]
+    return list(h * density * 100), list(v * density * 100)
+
+
+def place(tile, xs, ys):
+    """A face's texture coordinates, its texel coordinates xs and ys on a tile moved by whole periods to
+    lie in the tile's panel, as an OBJ's vt gives them: u across, and v up from the atlas's foot."""
+    x0, y0, x1, y1 = tile['panel']
+    px, py = tile['period']
+    dx = x0 + (min(xs) - x0) % px - min(xs)
+    dy = y0 + (min(ys) - y0) % py - min(ys)
+    if max(xs) + dx > x1 + 1e-6 or max(ys) + dy > y1 + 1e-6:
+        sys.exit('a face of %.0f by %.0f texels is larger than its tile, %s' % (max(xs) - min(xs), max(ys) - min(ys), tile['period']))
+    return ['%.5f %.5f' % ((x + dx) / ATLAS, 1 - (y + dy) / ATLAS) for x, y in zip(xs, ys)]
+
+
+def least_texels(P, uv):
+    """The fewest texels per centimetre at which a face, its corners P, is mapped along any direction."""
+    import numpy as np
+    e1, e2 = P[1] - P[0], P[2] - P[0]
+    n = np.cross(e1, e2)
+    if np.linalg.norm(n) < 1e-12 or np.linalg.norm(e1) < 1e-9:
+        return math.inf
+    x = e1 / np.linalg.norm(e1)
+    y = np.cross(n / np.linalg.norm(n), x)
+    surface = np.array([[e1 @ x, e2 @ x], [e1 @ y, e2 @ y]]) * 100
+    texture = np.array([uv[1] - uv[0], uv[2] - uv[0]]).T * ATLAS
+    return float(np.linalg.svd(texture @ np.linalg.inv(surface), compute_uv=False)[1])
+
+
+def remap(canon, vt, vn, faces):
+    """The figure's faces mapped anew where its author's mapping stretched them (see the docstring): the
+    texture coordinates, vt with the new ones after it, and the faces, those mapped anew taking them.
+    canon is the figure's positions in the model's space, its seat the origin."""
+    import numpy as np
+    objects = figure_objects()
+    cells = {}
+    for name, points in objects.items():
+        for p in points:
+            cells.setdefault(tuple(int(math.floor(c * 1000)) for c in p), []).append((p, name))
+
+    def holders(p):
+        """The objects that hold a point at p, to a tenth of a millimetre."""
+        g = tuple(int(math.floor(c * 1000)) for c in p)
+        return {name for dx in (-1, 0, 1) for dy in (-1, 0, 1) for dz in (-1, 0, 1)
+                for q, name in cells.get((g[0] + dx, g[1] + dy, g[2] + dz), ())
+                if max(abs(q[k] - p[k]) for k in range(3)) < 1e-4}
+
+    def photograph(uv):
+        """The rectangle of FACE, TOOLED and JACKET that holds two of a face's texture coordinates."""
+        for rect in (FACE, TOOLED, JACKET):
+            x0, y0, x1, y1 = rect
+            if sum(x0 <= u * ATLAS < x1 and y0 <= (1 - v) * ATLAS < y1 for u, v in uv) >= 2:
+                return rect
+        return None
+
+    limbs = {name: Limb(objects[name], TILES['leather']) for name in LIMBS}
+    vt, out, counts = list(vt), [], {}
+    for f in faces:
+        P = np.array([canon[c[0]] for c in f])
+        uv = np.array([[float(x) for x in vt[c[1]].split()[:2]] for c in f])
+        normal = sum(np.array([float(x) for x in vn[c[2]].split()]) for c in f)
+        held = set.intersection(*(holders(p) for p in P))
+        name = min(held) if held else None
+        photo = photograph(uv)
+        stretched = least_texels(P, uv) < STRETCHED
+        tile = texels = None
+        if name in LIMBS and photo == JACKET:
+            tile = 'leather'
+            limb = limbs[name]
+            if abs(normal @ limb.axis) > 0.7 * np.linalg.norm(normal):   # an end of the limb, across its axis
+                texels = projected(P, normal, TILES[tile]['density'])
+            else:
+                texels = limb.texels(P)
+        elif name == 'corps' and photo in (JACKET, TOOLED) and (stretched or normal[0] < 0):
+            tile, texels = 'leather', projected(P, normal, TILES['leather']['density'])
+        elif name == 'tete' and photo == FACE and stretched:
+            tile, texels = 'skin', projected(P, normal, TILES['skin']['density'])
+        elif name == 'tete' and photo == TOOLED:
+            tile, texels = 'helmet', projected(P, normal, TILES['helmet']['density'])
+        if tile:
+            corners = []
+            for c, t in zip(f, place(TILES[tile], *texels)):
+                vt.append(t)
+                corners.append((c[0], len(vt) - 1, c[2]))
+            out.append(corners)
+            counts[tile] = counts.get(tile, 0) + 1
+        else:
+            out.append(f)
+    return vt, out, counts
 
 
 def write_model(positions, vt, vn, faces, seat, directory=PLAYER):
@@ -473,15 +746,17 @@ def model(work):
     positions, vt, vn, faces, mat = extract(REFERENCE, out, (0.0, 0.0, 0.0))
     (figure,) = figures(REFERENCE, positions, faces, 1)
     seat = figure_seat(figure)
+    vt, faces, mapped = remap([tuple(p[k] - seat[k] for k in range(3)) for p in positions], vt, vn, faces)
     counts = write_model(positions, vt, vn, faces, seat)
     write_skin()
-    print('players/pilot: the figure of %s, its seat at %s in the conversion; %s triangles' % (
-        REFERENCE, ['%.5f' % c for c in game(seat)], counts))
-    if not any(os.path.exists('%s/default%s' % (PLAYER, e)) for e in ('.png', '.jpg')):
-        shutil.copy('%s/%s.png' % (out, MATERIAL), PLAYER + '/default.png')
+    print('players/pilot: the figure of %s, its seat at %s in the conversion; %s triangles, of which mapped anew %s' % (
+        REFERENCE, ['%.5f' % c for c in game(seat)], counts, mapped))
+    extend_atlas('%s/%s.png' % (out, MATERIAL), PLAYER + '/default.png')
+    if not os.path.exists(PLAYER + '/default.mat'):
         text = open('%s/%s.mat' % (out, MATERIAL)).read().replace(mat, SKIN)
         open(PLAYER + '/default.mat', 'w').write(text)
-        print('players/pilot: default.png and default.mat written; run acmaterials.py on players/pilot')
+        print('players/pilot: default.mat written')
+    print('players/pilot: default.png written; run acmaterials.py on players/pilot, and pilot_icon.py')
 
 
 def main():
