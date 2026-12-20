@@ -1,13 +1,14 @@
-# The Cappy practice ladder: every practice match, one entity of keys each, in the map list format.
-# The Practice tab shows one row of tiles for each tier, in the order of this file. The keys are the
-# default game's practice ladders', in ../default/practice-team.lst.
+# The Cappy campaign, the theater of the Somme about Cappy: every match, one entity of keys each, in
+# the map list format. The Campaign tab shows one row of tiles for each tier, in the order of this
+# file, and aces's tiers are the years of the war, 1915 to 1918, each of as many as five scenarios.
+# The keys are the default game's practice ladders', in ../default/practice-team.lst.
 #
 # games       aces keeps the ladder out of the other game modules.
 # gameplay    The aces game plays team deathmatch only.
 #
 # Each rung is an 8v8 brawl: the player and 7 AI pilots against 8. The AI pilots join the smaller
-# side as they spawn, so the player's side gets the 7 if they choose it. The first tier is cappy as it
-# was built; the second plays two of its scenarios, each flying the aircraft of its year.
+# side as they spawn, so the player's side gets the 7 if they choose it. Each scenario flies the
+# aircraft of its year.
 
 {
 	title "Cappy"
@@ -16,18 +17,13 @@
 	num_teams 2
 }
 {
-	tier 1
-	name cappy
-	ai "Guynemer Fonck Rickenbacker Baracca Nungesser Ball Mannock McCudden Hawker Brown Barker Richthofen Voss Lothar Jacobs"
-}
-{
-	tier 2
+	tier 1916
 	name cappy
 	scenario summer-1916
 	ai "Guynemer Fonck Rickenbacker Baracca Nungesser Ball Mannock McCudden Hawker Brown Barker Richthofen Voss Lothar Jacobs"
 }
 {
-	tier 2
+	tier 1918
 	name cappy
 	scenario autumn-1918
 	ai "Guynemer Fonck Rickenbacker Baracca Nungesser Ball Mannock McCudden Hawker Brown Barker Richthofen Voss Lothar Jacobs"
