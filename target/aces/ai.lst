@@ -51,7 +51,7 @@
 {
 	name Rickenbacker
 	skin pilot/default
-	aircraft spad-s13/rickenbacker
+	aircraft "spad-s13/rickenbacker nieuport-28/default"
 	team "Entente"
 	guid 40e36aa5-55b1-4679-8c44-7aca52bfb8a4
 	skill 0.75

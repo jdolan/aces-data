@@ -10,9 +10,10 @@
 // Each team's field keeps its fighters and its bombers, and its air start its fighters alone, so
 // that a bomber takes off and climbs with its load.
 //
-// - The Entente: the RAF S.E.5a, the Sopwith Camel and the SPAD S.XIII; the Breguet 14; and the
-//   Handley Page O/400. The Caproni Ca.3, whose squadriglie bombed from France that year, was easy
-//   meat by then, and is not kept.
+// - The Entente: the RAF S.E.5a, the Sopwith Camel and the SPAD S.XIII; the Nieuport 28, which
+//   the American pursuit squadrons flew until the SPAD S.XIII replaced it, from the end of June to
+//   August; the Breguet 14; and the Handley Page O/400. The Caproni Ca.3, whose squadriglie bombed
+//   from France that year, was easy meat by then, and is not kept.
 // - The Central Powers: the Fokker D.VII and the D.VIIF; the Albatros D.Va, the Pfalz D.III and
 //   the Fokker Dr.I, which flew on; and the Gotha G.V. The Siemens-Schuckert D.IV came only in
 //   August, and is not kept.
@@ -45,13 +46,13 @@
 {
 	"classname" "func_aerodrome_team1"
 	"targetname" "bertangles"
-	"aircraft" "raf-se5a sopwith-camel spad-s13 breguet-14 handley-page-o400"
+	"aircraft" "raf-se5a sopwith-camel spad-s13 nieuport-28 breguet-14 handley-page-o400"
 }
 
 {
 	"classname" "func_aerodrome_team1"
 	"targetname" "air_chuignes"
-	"aircraft" "raf-se5a sopwith-camel spad-s13"
+	"aircraft" "raf-se5a sopwith-camel spad-s13 nieuport-28"
 }
 
 {

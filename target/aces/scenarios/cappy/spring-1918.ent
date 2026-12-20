@@ -16,8 +16,10 @@
 // Each team's field keeps its fighters and its bombers, and its air start its fighters alone, so
 // that a bomber takes off and climbs with its load.
 //
-// - The Entente: the RAF S.E.5a, the Sopwith Camel and the SPAD S.XIII; the Breguet 14; and the
-//   Handley Page O/400, from April.
+// - The Entente: the RAF S.E.5a, the Sopwith Camel and the SPAD S.XIII; the Nieuport 28, which
+//   the first American pursuit squadrons flew from March, and in which the 94th Aero Squadron's
+//   Campbell and Winslow scored the AEF's first victories on the 14th of April; the Breguet 14; and
+//   the Handley Page O/400, from April.
 // - The Central Powers: the Albatros D.Va and D.III, the Pfalz D.III and the Fokker Dr.I; and the
 //   Gotha G.V. The Fokker D.VII is not kept: it reached its first Jastas from late April and May.
 //   Nor, from the summer, is the D.III, whose numbers at the front halved by May.
@@ -50,13 +52,13 @@
 {
 	"classname" "func_aerodrome_team1"
 	"targetname" "bertangles"
-	"aircraft" "raf-se5a sopwith-camel spad-s13 breguet-14 handley-page-o400"
+	"aircraft" "raf-se5a sopwith-camel spad-s13 nieuport-28 breguet-14 handley-page-o400"
 }
 
 {
 	"classname" "func_aerodrome_team1"
 	"targetname" "air_chuignes"
-	"aircraft" "raf-se5a sopwith-camel spad-s13"
+	"aircraft" "raf-se5a sopwith-camel spad-s13 nieuport-28"
 }
 
 {
