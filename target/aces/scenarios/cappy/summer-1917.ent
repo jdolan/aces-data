@@ -3,8 +3,9 @@
 // The war moved north, to Messines in June and Third Ypres from the 31st of July, and the Somme
 // was a quiet sector far behind the German Hindenburg Line. The Sopwith Camel reached No. 4 Naval
 // Squadron and No. 70 Squadron in June and July, and the French escadrilles were taking the SPAD
-// S.XIII. On the German side the Albatros D.V and D.Va were in every Jagdstaffel, the
-// Jagdgeschwader were formed in June, and Richthofen's circus flew them.
+// S.XIII. On the German side the Albatros D.V joined the D.III in every Jagdstaffel, the
+// Jagdgeschwader were formed in June, and Richthofen's circus flew them; the first Pfalz D.IIIs
+// reached Jasta 10, of his Geschwader, in August.
 //
 // The wind blows from the west, as it mostly did over the Western Front; an evening patrol over
 // fair weather clouds.
@@ -16,8 +17,8 @@
 //   SPAD S.VII; the Sopwith Triplane, still flown by the RNAS; and the Breguet 14, the French day
 //   bomber and observation aircraft, which reached its escadrilles that spring. The Nieuport 17
 //   and the Airco DH.2 had left the front, and the Caudron G.4 is replaced by the Breguet.
-// - The Central Powers: the Albatros D.Va; and the Albatros B.II, which stands in for the two-
-//   seaters.
+// - The Central Powers: the Albatros D.Va, which stands in for the D.V, and the D.III; the Pfalz
+//   D.III, from August; and the Albatros B.II, which stands in for the two-seaters.
 //
 // Fields, air starts and guns: the weather and the sky are a first guess, and the balloons are the
 // map's.
@@ -58,13 +59,13 @@
 {
 	"classname" "func_aerodrome_team2"
 	"targetname" "cappy"
-	"aircraft" "albatros-d5 albatros-b2"
+	"aircraft" "albatros-d5 albatros-d3 pfalz-d3 albatros-b2"
 }
 
 {
 	"classname" "func_aerodrome_team2"
 	"targetname" "air_dompierre"
-	"aircraft" "albatros-d5"
+	"aircraft" "albatros-d5 albatros-d3 pfalz-d3"
 }
 
 // The guns, which scripts/aces/cappy_guns.py stands at cappy's gun sites beside its roads

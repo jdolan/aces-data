@@ -281,7 +281,7 @@
 {
 	name Boelcke
 	skin pilot/default
-	aircraft "albatros-d5/default fokker-e3/default"
+	aircraft "albatros-d3/default fokker-e3/default"
 	team "Central Powers"
 	guid b244e0c9-7289-4bad-8ddf-83b30bcbe3ef
 	skill 0.85
@@ -301,7 +301,7 @@
 {
 	name Richthofen
 	skin pilot/default
-	aircraft "fokker-dr1/richthofen albatros-d5/richthofen"
+	aircraft "fokker-dr1/richthofen albatros-d5/richthofen albatros-d3/richthofen"
 	team "Central Powers"
 	guid d18d1b40-e8c0-4968-b4a8-55da36b07639
 	skill 0.90
@@ -311,7 +311,7 @@
 {
 	name Schleich
 	skin pilot/default
-	aircraft albatros-d5/schleich
+	aircraft "albatros-d5/schleich albatros-d3/schleich"
 	team "Central Powers"
 	guid 2ace543a-59c0-43fc-aa36-f2a47a406e3f
 	skill 0.75
@@ -321,7 +321,7 @@
 {
 	name Schaefer
 	skin pilot/default
-	aircraft albatros-d5/default
+	aircraft "albatros-d5/default albatros-d3/default"
 	team "Central Powers"
 	guid 2ce7bb34-01b0-4558-b9d6-530534144f36
 	skill 0.70
@@ -331,7 +331,7 @@
 {
 	name Mueller
 	skin pilot/default
-	aircraft albatros-d5/default
+	aircraft "albatros-d5/default albatros-d3/default"
 	team "Central Powers"
 	guid 6d530249-b71a-4ade-85f4-9b20825bdfeb
 	skill 0.75
@@ -381,7 +381,7 @@
 {
 	name Voss
 	skin pilot/default
-	aircraft "fokker-dr1/voss albatros-d5/default"
+	aircraft "fokker-dr1/voss albatros-d5/default albatros-d3/default"
 	team "Central Powers"
 	guid de9d47ee-86f5-4998-a030-30954e47c317
 	skill 0.90
@@ -391,7 +391,7 @@
 {
 	name Lothar
 	skin pilot/default
-	aircraft "fokker-dr1/lothar albatros-d5/default"
+	aircraft "fokker-dr1/lothar albatros-d5/default albatros-d3/default"
 	team "Central Powers"
 	guid f34fe2d7-f379-4f30-9b75-285a8e85f5f0
 	skill 0.75
@@ -401,7 +401,7 @@
 {
 	name Jacobs
 	skin pilot/default
-	aircraft "fokker-dr1/jacobs albatros-d5/default"
+	aircraft "fokker-dr1/jacobs albatros-d5/default albatros-d3/default"
 	team "Central Powers"
 	guid 521ed01b-31de-4632-83eb-712d8407660a
 	skill 0.80
@@ -421,7 +421,7 @@
 {
 	name Wolff
 	skin pilot/default
-	aircraft "fokker-dr1/default albatros-d5/default"
+	aircraft "fokker-dr1/default albatros-d5/default albatros-d3/default"
 	team "Central Powers"
 	guid 7651342a-cd44-4027-b8d5-2715a2b89b3a
 	skill 0.75
@@ -431,7 +431,7 @@
 {
 	name Udet
 	skin pilot/default
-	aircraft "fokker-d7/udet fokker-dr1/default albatros-d5/default"
+	aircraft "fokker-d7/udet fokker-dr1/default albatros-d5/default albatros-d3/default"
 	team "Central Powers"
 	guid 61dd4a25-9737-46a5-8caf-c15036c45a59
 	skill 0.85
@@ -461,7 +461,7 @@
 {
 	name Berthold
 	skin pilot/default
-	aircraft "fokker-d7/default albatros-d5/default"
+	aircraft "fokker-d7/default albatros-d5/default albatros-d3/default"
 	team "Central Powers"
 	guid 0649d217-e7e7-49f3-b979-d1ec788a30c8
 	skill 0.80
@@ -471,7 +471,7 @@
 {
 	name Loewenhardt
 	skin pilot/default
-	aircraft "fokker-d7/default fokker-dr1/default albatros-d5/default"
+	aircraft "fokker-d7/default fokker-dr1/default albatros-d5/default albatros-d3/default"
 	team "Central Powers"
 	guid 3d3a044e-7b62-4686-bc2c-33d65bf6cba2
 	skill 0.85
@@ -481,7 +481,7 @@
 {
 	name Baeumer
 	skin pilot/default
-	aircraft "fokker-d7/default albatros-d5/default"
+	aircraft "fokker-d7/default albatros-d5/default albatros-d3/default"
 	team "Central Powers"
 	guid 13fe1e4c-6454-40d4-9bf4-29b096861dc0
 	skill 0.80

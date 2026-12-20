@@ -14,8 +14,9 @@
 //
 // - The Entente: the RAF S.E.5a, the Sopwith Camel and the SPAD S.XIII; and the Breguet 14. The
 //   Triplane and the SPAD S.VII had left the front, and the O/400 had not yet arrived.
-// - The Central Powers: the Albatros D.Va, the Pfalz D.III and the Fokker Dr.I; and the Gotha
-//   G.V. The Albatros B.II is no longer kept, as its armed successors are not yet flown in aces.
+// - The Central Powers: the Albatros D.Va and D.III, the Pfalz D.III and the Fokker Dr.I; and the
+//   Gotha G.V. The Albatros B.II is no longer kept, as its armed successors are not yet flown in
+//   aces.
 //
 // Fields, air starts and guns: the weather and the sky are a first guess, and the balloons are the
 // map's.
@@ -58,13 +59,13 @@
 {
 	"classname" "func_aerodrome_team2"
 	"targetname" "cappy"
-	"aircraft" "albatros-d5 pfalz-d3 fokker-dr1 gotha-g5"
+	"aircraft" "albatros-d5 albatros-d3 pfalz-d3 fokker-dr1 gotha-g5"
 }
 
 {
 	"classname" "func_aerodrome_team2"
 	"targetname" "air_dompierre"
-	"aircraft" "albatros-d5 pfalz-d3 fokker-dr1"
+	"aircraft" "albatros-d5 albatros-d3 pfalz-d3 fokker-dr1"
 }
 
 // The guns, which scripts/aces/cappy_guns.py stands at cappy's gun sites beside its roads

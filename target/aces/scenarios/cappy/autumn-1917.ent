@@ -3,7 +3,7 @@
 // Passchendaele ended in November in mud, and on the 20th the British attacked at Cambrai with
 // tanks, and fighters strafed the German trenches at low level. The Fokker Dr.I reached
 // Jagdgeschwader I in August, and Richthofen flew it from the 1st of September; the Pfalz D.III
-// reached the Jastas that month; and the Gotha, which had bombed England by day, was flown by
+// had reached Jasta 10 in August; and the Gotha, which had bombed England by day, was flown by
 // night from September.
 //
 // The wind blows from the west-southwest, in the squalls of the autumn.
@@ -13,7 +13,8 @@
 //
 // - The Entente: the RAF S.E.5a, the Sopwith Camel, the SPAD S.XIII and the SPAD S.VII; the
 //   Sopwith Triplane, whose last squadron flew it until December; and the Breguet 14.
-// - The Central Powers: the Albatros D.Va; the Pfalz D.III, from the autumn; the Fokker Dr.I,
+// - The Central Powers: the Albatros D.Va, and the D.III, never more at the front than in
+//   November; the Pfalz D.III, from August; the Fokker Dr.I,
 //   from August; the Albatros B.II, which stands in for the two-seaters; and the Gotha G.V, from
 //   September, flown mostly against England and the Channel ports, and over the lines in the
 //   fighting at Cambrai.
@@ -60,13 +61,13 @@
 {
 	"classname" "func_aerodrome_team2"
 	"targetname" "cappy"
-	"aircraft" "albatros-d5 pfalz-d3 fokker-dr1 albatros-b2 gotha-g5"
+	"aircraft" "albatros-d5 albatros-d3 pfalz-d3 fokker-dr1 albatros-b2 gotha-g5"
 }
 
 {
 	"classname" "func_aerodrome_team2"
 	"targetname" "air_dompierre"
-	"aircraft" "albatros-d5 pfalz-d3 fokker-dr1"
+	"aircraft" "albatros-d5 albatros-d3 pfalz-d3 fokker-dr1"
 }
 
 // The guns, which scripts/aces/cappy_guns.py stands at cappy's gun sites beside its roads

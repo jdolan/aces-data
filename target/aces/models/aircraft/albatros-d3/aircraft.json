@@ -1,0 +1,57 @@
+{
+  // Albatros D.III, Mercedes D.IIIa, 127 kW (170 hp), on the D.Va's model and liveries, as the
+  // D.VIIF is on the D.VII's. The D.III reached the Jagdstaffeln in December 1916, and the D.V only
+  // in May 1917, offering little more, so that many pilots kept the D.III: it flies a little behind
+  // the D.Va. Published: its loaded mass of 886 kg, wing area of 20.5 m^2, 175 km/h at sea level and
+  // service ceiling of 5,500 m. Its published climbs differ, 1,000 m in 3 min 20 s or in 4 min: it
+  // climbs there in 4 min, as the D.V is published to, and its lower ceiling leaves it further behind
+  // the D.Va above, at 3,000 m in about 15 min, slower than either set's 12 min 6 s or 13 min 37 s.
+  // Estimated: its stall, climbing speed, rates, g limit and fuel, which are the D.Va's; and its
+  // never-exceed speed, a little lower, as its single-spar lower wing failed in dives in January
+  // 1917, and was strengthened only after.
+  "title": "Albatros D.III",
+  "model": "albatros-d5",
+  "faction": "central",
+  // Empty 701 kg: its loaded mass less its crew, fuel, bullets and bombs.
+  "mass": 886,
+  "emptyMass": 701,
+  "crew": 1,
+  "bullets": 500,
+  "wingArea": 20.5,
+  "bounds": { "mins": [-3.73, -3.73, -1.53], "maxs": [3.73, 3.73, 1.53] },
+  "engine": "mercedes-d3a",
+  "power": 127,
+  "fuel": 100,
+  "stallSpeed": 23,
+  "maxSpeed": 48.6,
+  "climbRate": 4.4,
+  "climbSpeed": 28,
+  "ceiling": 5500,
+  "vne": 62,
+  "rollRate": 65,
+  "pitchRate": 55,
+  "yawRate": 33,
+  "gLimit": 5,
+  "crashSpeed": 4,
+  "wheels": [2.2, 0, -1.533],
+  "skid": [-2.907, 0, -0.423],
+  "track": 1.73,
+  "propellers": [
+    { "model": "propeller", "hub": [3.404, 0, 0.133], "spin": 1, "radius": 1.4 }
+  ],
+  "guns": [
+    { "gun": "spandau", "muzzle": [2.32, 0.2, 0.745] },
+    { "gun": "spandau", "muzzle": [2.32, -0.2, 0.745] }
+  ],
+  "seats": [ { "origin": [0.97942, -0.01455, 0.06518] } ],
+  "hitBoxes": [
+    { "zone": "pilot", "mins": [0.55, -0.27, 0], "maxs": [1.65, 0.27, 0.98] },
+    { "zone": "engine", "mins": [2, -0.4, -0.35], "maxs": [3.5, 0.4, 0.95] },
+    { "zone": "elevator", "mins": [-3.74, -1.21, 0.1], "maxs": [-2.9, 1.21, 0.32] },
+    { "zone": "rudder", "mins": [-3.3, -0.12, 0.3], "maxs": [-2.2, 0.12, 1.22] },
+    { "zone": "ailerons", "mins": [0.7, 2.1, 1], "maxs": [1.36, 4.48, 1.2] },
+    { "zone": "ailerons", "mins": [0.7, -4.48, 1], "maxs": [1.36, -2.1, 1.2] },
+    { "zone": "airframe", "mins": [-3.4, -0.45, -0.45], "maxs": [2, 0.45, 0.95] },
+    { "zone": "airframe", "mins": [0.7, -4.48, -0.42], "maxs": [2.4, 4.48, 1.25] }
+  ]
+}

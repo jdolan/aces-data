@@ -6,7 +6,7 @@
 // the Nieuport 17, until the SPAD S.VIIs and Sopwith Pups answered them. Boelcke died on the 26th
 // of October, after a collision with a comrade in a fight with the DH.2s of No. 24 Squadron.
 //
-// The Albatros D.Va, the only Albatros fighter in aces, stands in for the D.I and D.II, and the
+// The Albatros D.III, which followed them in December, stands in for the D.I and D.II, and the
 // Eindecker has gone from the front, to the schools and Macedonia, so that the Central Powers fly
 // the one fighter.
 //
@@ -19,7 +19,7 @@
 // - The Entente: the Airco DH.2, in its last season; the Nieuport 17; the SPAD S.VII, which
 //   reached the French in the summer and the RFC's No. 19 Squadron in the autumn; and the Caudron
 //   G.4, the last of the Caudrons at the front. The Nieuport 11 had passed to the schools.
-// - The Central Powers: the Albatros D.Va, which stands in for the D.I and D.II; and the Albatros
+// - The Central Powers: the Albatros D.III, which stands in for the D.I and D.II; and the Albatros
 //   B.II, the unarmed two-seater, as the armed C-types are not yet flown in aces.
 //
 // Fields, air starts and guns: the weather and the sky are a first guess, and the balloons are the
@@ -64,13 +64,13 @@
 {
 	"classname" "func_aerodrome_team2"
 	"targetname" "cappy"
-	"aircraft" "albatros-d5 albatros-b2"
+	"aircraft" "albatros-d3 albatros-b2"
 }
 
 {
 	"classname" "func_aerodrome_team2"
 	"targetname" "air_dompierre"
-	"aircraft" "albatros-d5"
+	"aircraft" "albatros-d3"
 }
 
 // The guns, which scripts/aces/cappy_guns.py stands at cappy's gun sites beside its roads

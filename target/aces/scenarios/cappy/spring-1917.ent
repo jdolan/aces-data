@@ -16,8 +16,8 @@
 // - The Entente: the Nieuport 17, the SPAD S.VII, the Sopwith Triplane, the RAF S.E.5a, from
 //   April, and the Airco DH.2, which flew its last in the spring; and the Caudron G.4, the last
 //   of its type at the front.
-// - The Central Powers: the Albatros D.Va, which stands in for the D.III and the D.V; and the
-//   Albatros B.II, which stands in for the two-seaters.
+// - The Central Powers: the Albatros D.III, and the Albatros D.Va, which stands in for the D.V that
+//   reached the Jastas in May; and the Albatros B.II, which stands in for the two-seaters.
 //
 // Fields, air starts and guns: the weather and the sky are a first guess, and the balloons are the
 // map's.
@@ -61,13 +61,13 @@
 {
 	"classname" "func_aerodrome_team2"
 	"targetname" "cappy"
-	"aircraft" "albatros-d5 albatros-b2"
+	"aircraft" "albatros-d5 albatros-d3 albatros-b2"
 }
 
 {
 	"classname" "func_aerodrome_team2"
 	"targetname" "air_dompierre"
-	"aircraft" "albatros-d5"
+	"aircraft" "albatros-d5 albatros-d3"
 }
 
 // The guns, which scripts/aces/cappy_guns.py stands at cappy's gun sites beside its roads
