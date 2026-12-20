@@ -92,12 +92,14 @@ bsp: all
 # texture in each season; and the chart. The rules here for summer's ground and for the chart take the mask
 # too, so that a make paints the front as the script does.
 #
-# Six thousand trees of five species stand in the terrain map's thirty woods, a few hundred metres
-# across, and about a third of them stand alone in the fields. They are not in the map: cappy-entities.map
-# holds a misc_vegetation for each species, which the client game scatters as the level loads, from
-# the terrain map beside the map, as many as each player's cg_vegetationDensity asks. They keep clear of the
-# spawn points, and of the buildings. The spawn points face a wood 600 m
-# away, so that the size of the trees, and their shadows, can be judged at once.
+# cappy-entities.map holds a misc_vegetation for each of twenty tree models, of six species, which the
+# client game scatters as the level loads, from the terrain map beside the map: 180,000 trees at a
+# cg_vegetationDensity of 1, the menu's Trees: Low, and as many again at each step up, to 540,000 at its
+# default, High. They stand in the terrain map's thirty woods, a few hundred metres across, and about a
+# third of them alone in the fields. So many trees, and their shadows, hide the ground texture's 4 m
+# texels from low down, as no finer ground texture did. They keep clear of the spawn points, and of the
+# buildings. The spawn points face a wood 600 m away, so that the size of the trees, and their shadows,
+# can be judged at once.
 #
 # Grass grows in the fields, in tufts a pilot judges height by in a landing. cappy-entities.map holds one
 # misc_grass, which the client game builds around the camera as it moves, from cappy-grass.png, a mask
