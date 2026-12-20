@@ -1,5 +1,5 @@
 {
-  // RAF S.E.5a, Hispano-Suiza 8A, 112 kW (150 hp); its Lewis on the upper wing, and its Vickers,
+  // RAF S.E.5a, Hispano-Suiza 8A, 149 kW (200 hp); its Lewis on the upper wing, and its Vickers,
   // which its model lacks, where it would be
   "title": "RAF S.E.5a",
   "faction": "entente",
@@ -14,7 +14,7 @@
   "wingArea": 22.7,
   "bounds": { "mins": [-3.2, -3.2, -1.48], "maxs": [3.2, 3.2, 1.48] },
   "engine": "hispano-suiza-8a",
-  "power": 112,
+  "power": 149,
   "fuel": 160,
   "stallSpeed": 22.5,
   // Maximum speed 222 km/h (138 mph, 61 m/s) at sea level, the figure most sources give (migflug,
