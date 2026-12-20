@@ -29,11 +29,11 @@
 
 {
 	"classname" "worldspawn"
-	"message" "Aerodrome Raid: Summer 1918"
+	"message" "Bomber Escort: Summer 1918"
 	"objective_limit" "20"
-	"brief" "Bomb the enemy's airfields until they close.
-Each field closed scores 5 objective points for your team.
-Closing two completes the objective; 20 objective points ends the match."
+	"brief" "A Gotha raid from Cappy flies over the lines to bomb the Entente's battery at Chuignes, and goes home.
+Each crew of the raid that the Entente shoot down scores 5 objective points for them.
+Each crew that gets home scores 5 for the Central Powers. Four completes the objective; 20 objective points ends the match."
 	"season" "summer"
 	"time" "17:30"
 	"sky" "clear"
@@ -47,42 +47,65 @@ Closing two completes the objective; 20 objective points ends the match."
 	"cloud_seed" "1918"
 }
 
-// Mission, Aerodrome Raid: the four airfields are its members. Closing an enemy field by bombing it is
-// progress toward it, scoring 5 objective points. The first team to close two completes it.
+// Mission, Bomber Escort: a Gotha raid of two bombers, flying from Cappy over the front to bomb the Entente's battery at
+// Chuignes, and home. The raid is the Central Powers' and the escort the Entente's: each crew shot down scores the
+// Entente a progress, and each crew that gets home scores the Central Powers one. The first team to four completes the
+// objective; the objective limit of 20 ends the match.
 {
 	"classname" "func_objective"
-	"name" "Aerodrome Raid"
+	"name" "Bomber Escort"
 	"points" "5"
-	"count" "2"
+	"count" "4"
 }
-
+{
+	"classname" "info_waypoint"
+	"targetname" "raid_front"
+	"target" "raid_chuignes"
+	"origin" "0 1500 1800"
+	"spawnflags" "2"
+	"points" "5"
+}
+{
+	"classname" "info_waypoint"
+	"targetname" "raid_chuignes"
+	"origin" "-3950 2860 1500"
+	"spawnflags" "1"
+	"radius" "150"
+}
+{
+	"classname" "info_flight"
+	"name" "the Gotha raid"
+	"aerodrome" "cappy"
+	"target" "raid_front"
+	"aircraft" "gotha-g5"
+	"count" "2"
+	"delay" "120"
+	"respawn" "180"
+	"objective" "Bomber Escort"
+}
 
 {
 	"classname" "func_aerodrome_team1"
 	"targetname" "bertangles"
 	"aircraft" "raf-se5a sopwith-camel spad-s13 nieuport-28 breguet-14 handley-page-o400"
-	"objective" "Aerodrome Raid"
 }
 
 {
 	"classname" "func_aerodrome_team1"
 	"targetname" "air_chuignes"
 	"aircraft" "raf-se5a sopwith-camel spad-s13 nieuport-28"
-	"objective" "Aerodrome Raid"
 }
 
 {
 	"classname" "func_aerodrome_team2"
 	"targetname" "cappy"
 	"aircraft" "fokker-d7 fokker-d7f albatros-d5 pfalz-d3 fokker-dr1 gotha-g5"
-	"objective" "Aerodrome Raid"
 }
 
 {
 	"classname" "func_aerodrome_team2"
 	"targetname" "air_dompierre"
 	"aircraft" "fokker-d7 fokker-d7f albatros-d5 pfalz-d3 fokker-dr1"
-	"objective" "Aerodrome Raid"
 }
 
 // The guns, which scripts/aces/cappy_guns.py stands at cappy's gun sites beside its roads

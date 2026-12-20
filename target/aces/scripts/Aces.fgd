@@ -179,6 +179,32 @@
 	count(integer) : "How many member events a team needs to complete the objective: a whole number, 1 or more. Unset, the number of its members"
 ]
 
+@PointClass color(230 150 50) size(-16 -16 -16, 16 16 16) = info_waypoint : "Aces: a waypoint on a scripted flight's route, at its origin, which is the height the flight flies at there. The route is chained by target: each waypoint's target names the next one's targetname, and the last has none, when the flight goes home to its aerodrome. A flight flies to the waypoint, circles it for its wait, and goes on. The waypoint is a point, which nothing draws, and which the level frees as it spawns."
+[
+	spawnflags(Flags) =
+	[
+		1 : "BOMB: the flight's leader bombs the ground beneath it, within the radius, and the flight goes on once its bombs are gone" : 0
+		2 : "SPOT: the flight spots from it, and scores its points when it is home" : 0
+	]
+	targetname(string) : "The name that the previous waypoint, or the flight's target, chains to it"
+	target(string) : "The targetname of the next waypoint of the route; unset, the route ends here and the flight goes home"
+	wait(float) : "How long the flight circles the waypoint, in seconds, before it goes on. Unset: 20 seconds for a bombing waypoint, else none"
+	radius(float) : "How near, in metres, the leader comes to bomb, and how near it must come to reach the waypoint" : 150
+	points(integer) : "The objective points that a spotting waypoint scores, when its flight is home" : 5
+]
+
+@PointClass color(230 150 50) size(-16 -16 -16, 16 16 16) = info_flight : "Aces: a scripted flight: a team's aircraft that take off from an aerodrome, and fly a route of info_waypoints, bombing and spotting as they go, and that are home when they reach their aerodrome. Its crews are bots, which fly its aircraft in turn; the leader flies the route and its wingmen fly on it, in formation. A crew that is shot down is struck off, and is not respawned for the flight. The flight takes off delay seconds after the level begins, and again respawn seconds after each sortie, or never when respawn is -1. The entity is not needed once it is read."
+[
+	name(string) : "Its name, which its take-off is announced by, e.g. the Gotha raid. Default: the flight"
+	aerodrome(string) : "The name of the aerodrome that it takes off from: the aerodrome's name, not its targetname"
+	target(string) : "The targetname of its first waypoint"
+	aircraft(string) : "The aircraft that its crews fly, each <aircraft>[/<livery>], separated by spaces: the leader the first, and each wingman the next in turn"
+	ai(string) : "The AI players who crew it first, by name, separated by spaces; the rest are chosen at random from the roster"
+	count(integer) : "How many aircraft it flies, from 1 to 4" : 1
+	delay(float) : "How long, in seconds, after the level begins that it first takes off" : 120
+	respawn(float) : "How long, in seconds, after a sortie ends that it takes off again, or -1 to fly only once" : 180
+]
+
 @PointClass color(230 180 50) size(-32 -32 -32, 32 32 32) = func_cap : "Aces: a combat air patrol, a cylinder of sky that a team holds by flying more aircraft in it than the other team does. A team that holds it every moment of a minute counts that minute toward the objective it names, if any, and scores the objective's points, and so on for each minute that it holds it; the moment it changes hands, or is tied, or is empty, the minute begins again. Aircraft on the ground do not count. Everyone is told when a team takes it, and each minute that a team scores by it. The chart draws it, shaded in the color of the team that holds it, and the markers name it. Place it over the lines, by its origin alone if its defaults suit: a scenario can add one, as it has no brush."
 [
 	name(string) : "Its name, which the chart, the markers and the messages give it, as the Proyart CAP, e.g. Proyart"
