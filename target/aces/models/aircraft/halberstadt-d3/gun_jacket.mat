@@ -1,0 +1,7 @@
+{
+	diffusemap aircraft/halberstadt-d3/gun_jacket
+	hardness 2.5
+	specularity 2
+	surface "alpha_test"
+	roughness 0
+}

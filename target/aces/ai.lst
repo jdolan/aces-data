@@ -281,7 +281,7 @@
 {
 	name Boelcke
 	skin pilot/default
-	aircraft "albatros-d3/default fokker-e3/default"
+	aircraft "albatros-d3/default halberstadt-d3/default fokker-e3/default"
 	team "Central Powers"
 	guid b244e0c9-7289-4bad-8ddf-83b30bcbe3ef
 	skill 0.85
@@ -301,7 +301,7 @@
 {
 	name Richthofen
 	skin pilot/default
-	aircraft "fokker-dr1/richthofen albatros-d5/richthofen albatros-d3/richthofen"
+	aircraft "fokker-dr1/richthofen albatros-d5/richthofen albatros-d3/richthofen halberstadt-d3/default"
 	team "Central Powers"
 	guid d18d1b40-e8c0-4968-b4a8-55da36b07639
 	skill 0.90
@@ -421,7 +421,7 @@
 {
 	name Wolff
 	skin pilot/default
-	aircraft "fokker-dr1/default albatros-d5/default albatros-d3/default"
+	aircraft "fokker-dr1/default albatros-d5/default albatros-d3/default halberstadt-d3/default"
 	team "Central Powers"
 	guid 7651342a-cd44-4027-b8d5-2715a2b89b3a
 	skill 0.75
