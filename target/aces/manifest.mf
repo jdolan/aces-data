@@ -2203,7 +2203,7 @@ d8ea4f07183f232efca2b5c59502c196 9261 scenarios/cappy/winter-1916.ent
 7d5f8a71b969e48c0859eb962145fc72 10314 scenarios/cappy/winter-1918.ent
 fb4593a9bdfff600f7ab845998d8a4cc 64313 scripts/Aces.fgd
 29a19849e5abe781cde7dfe1e47ce247 64909 scripts/entities.def
-181d7552521b10fc635a8d19f32e1580 176656 sky/clear_day.jpg
+0c7b7eb6a0550d7862dfbc3ff8b496ac 1518252 sky/clear_day.jpg
 6af8c0c760ac1a41a7375130804966ab 142832 sky/clear_golden.jpg
 4e6595900dae81ac1df38f92ab6130fd 312968 sky/clear_night.jpg
 25644c44a2bd09d5071cc0ea53cbf327 589399 sky/miramar.jpg

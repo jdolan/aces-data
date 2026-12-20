@@ -34,11 +34,12 @@ photograph's own linear light:
   sun's bearing as the day passes. A night is turned as its family's table says;
 - is projected into the engine's cubemap cross, 4 x 3 faces of FACE pixels (1024, as miramar's),
   supersampled, exposed for its time, its light compressed into what an 8-bit texture holds, keeping its
-  hue, with the display's gamma, and written as a JPEG.
+  hue, with the display's gamma, dithered as it is rounded to eight bits, so that a smooth gradient does not
+  band, and written as a JPEG at full chroma and a quality that keeps the dither.
 
 The same originals give the same skies.
 """
-import argparse, hashlib, os, re, subprocess, sys, time
+import argparse, hashlib, os, re, subprocess, sys, time, zlib
 import numpy as np
 from PIL import Image
 
@@ -61,9 +62,11 @@ OUT = os.path.join(DATA, 'sky')
 # turn      turn the sky's sun side to the east (True), or by this many degrees (a number)
 # stars     find and sharpen its stars, and draw them back this many times as bright
 # tint      the colour the sky is multiplied by, as it is exposed
+# saturation how far its colours stand from their gray, in its linear light, as it is exposed: more than 1
+#           deepens a pale sky's blue, its brightness kept
 FAMILIES = {
   'clear': {
-    'day': dict(id='qwantani_puresky', exposure=.55, sun=3., repaint=25., turn=True, tint=(1., 1., 1.)),
+    'day': dict(id='qwantani_puresky', exposure=.37, saturation=2.1, sun=3., repaint=25., turn=True, tint=(.92, .94, 1.)),
     'golden': dict(id='qwantani_dusk_2_puresky', exposure=.42, sun=0., turn=True, tint=(1., 1., 1.)),
     'night': dict(id='qwantani_night_puresky', exposure=.075, glow=30., balance=(.3, .45, 1.), turn=0., stars=3.),
   },
@@ -516,6 +519,10 @@ def make(spec, path, n):
 
     lin = to_cross(rgb, n, turn) * k * np.asarray(spec.get('tint', (1., 1., 1.)), dtype=np.float32)
 
+    if spec.get('saturation', 1.) != 1.:
+        gray = luminance(lin)[..., None]
+        lin = np.maximum(gray + np.float32(spec['saturation']) * (lin - gray), 0.)
+
     if found:
         ys, xs, flux = found
         d = np.stack([np.cos(np.radians(el[ys])) * np.cos(np.radians(az[xs] + turn)),
@@ -544,7 +551,14 @@ def make(spec, path, n):
     for (cx, cy), _ in CELLS:
         mask[cy, cx] = True
     out *= np.repeat(np.repeat(mask, n, axis=0), n, axis=1)[..., None]
-    return Image.fromarray((out * 255. + .5).astype(np.uint8), 'RGB')
+
+    # dithered as it is rounded to the texture's eight bits, a texel's worth of noise either way, the same
+    # for the same photograph, so that a smooth gradient, as a deep blue sky's, rounds to its steps in
+    # noise too fine to see rather than in bands
+    rng = np.random.default_rng(zlib.crc32(spec['id'].encode()))
+    noise = rng.triangular(-1., 0., 1., out.shape).astype(np.float32)
+    texels = np.clip(out * 255. + noise + .5, 0., 255.) * (out > 0.)
+    return Image.fromarray(texels.astype(np.uint8), 'RGB')
 
 
 def main():
@@ -553,7 +567,7 @@ def main():
     parser.add_argument('--family', action='append', help='make only these families')
     parser.add_argument('--time', action='append', help='make only these times of day')
     parser.add_argument('--face', type=int, default=1024)
-    parser.add_argument('--quality', type=int, default=92)
+    parser.add_argument('--quality', type=int, default=97)
     parser.add_argument('--check', action='store_true', help='confirm each licence on its page')
     parser.add_argument('--sheet', help='also write a contact sheet of the skies, to look them over')
     args = parser.parse_args()
@@ -577,7 +591,8 @@ def main():
             path = download(args.cache, spec['id'], url, sha)
             im = make(spec, path, args.face)
             out = os.path.join(OUT, f'{family}_{t}.jpg')
-            im.save(out, quality=args.quality, optimize=True)
+            # at full chroma, and a quality that keeps the dither, which a lower one smooths into its blocks' steps
+            im.save(out, quality=args.quality, subsampling=0, optimize=True)
             print(f'{out}: {os.path.getsize(out)} bytes')
             sheet.append((f'{family}_{t}', im))
 
