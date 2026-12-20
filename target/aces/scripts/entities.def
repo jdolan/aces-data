@@ -127,6 +127,17 @@
  START_OFF : It holds its fire until it is used.
 */
 
+/*QUAKED func_cap (.9 .7 .2) (-32 -32 -32) (32 32 32)
+ Aces: a combat air patrol, a cylinder of sky that a team holds by flying more aircraft in it than the other team does. A team that holds it every moment of a minute scores its points, and so on for each minute that it holds it; the moment it changes hands, or is tied, or is empty, the minute begins again. Aircraft on the ground do not count. Everyone is told when a team takes it, and each minute that a team scores by it. The chart draws it, shaded in the color of the team that holds it, and the markers name it. Place it over the lines, by its origin alone if its defaults suit: a scenario can add one, as it has no brush.
+
+ -------- Keys --------
+ origin : The middle of the cylinder.
+ name : Its name, which the chart, the markers and the messages give it, as "the Proyart CAP" (e.g. Proyart).
+ radius : Its radius, in metres (default 1000).
+ height : Its height, in metres (default 1000): its floor is half of it below its origin, and its ceiling half of it above.
+ points : The objective points that a minute's hold scores the team that holds it, and each of its pilots in it: a whole number, 0 or more (default 5).
+*/
+
 /*QUAKED func_group (.4 .8 .4) ?
  Groups brushes together in Radiant for convenience. When the map is compiled, these entities are merged back into worldspawn.
 
@@ -470,7 +481,7 @@
 */
 
 /*QUAKED worldspawn (0 0 0) ?
- The worldspawn entity defines global conditions and behavior for the entire level. All brushes not belonging to an explicit entity implicitly belong to worldspawn. A unit is a metre. The map list's entry for the level takes precedence over the min_clients, ai, time_limit and music given here. A server setting other than "default" takes precedence over both, except for ai and music, which have no server setting.
+ The worldspawn entity defines global conditions and behavior for the entire level. All brushes not belonging to an explicit entity implicitly belong to worldspawn. A unit is a metre. The map list's entry for the level takes precedence over the min_clients, ai, time_limit, objective_limit and music given here. A server setting other than "default" takes precedence over both, except for ai and music, which have no server setting.
  -------- KEYS --------
  message : The map title.
  games : Space-delimited games this map is made for, as the game module's game.lst names them: aces.
@@ -489,6 +500,7 @@
  min_clients : The number of clients, humans and AI, the game fills to; unset, 0.
  ai : The AI players, by name and separated by spaces, that join the level first. They always join, even beyond min_clients; any others that min_clients asks for are picked at random.
  time_limit : The time limit in minutes; unset, 20.
+ objective_limit : The objective points that end a match, when a team, or a pilot without teams, has scored them, as g_objectiveLimit; unset, none. A scenario that plays objectives sets it.
  allow_icons : Whether pilots may have markers of the places on their screens, as g_allowIcons; unset, 1.
  allow_auto_mixture : Whether pilots may hold a mixture lever at its ideal, as g_allowAutoMixture; unset, 1.
  allow_auto_radiator : Whether pilots may hold a radiator at its automatic setting, as g_allowAutoRadiator; unset, 1.

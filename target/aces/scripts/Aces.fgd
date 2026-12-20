@@ -164,6 +164,14 @@
 	]
 ]
 
+@PointClass color(230 180 50) size(-32 -32 -32, 32 32 32) = func_cap : "Aces: a combat air patrol, a cylinder of sky that a team holds by flying more aircraft in it than the other team does. A team that holds it every moment of a minute scores its points, and so on for each minute that it holds it; the moment it changes hands, or is tied, or is empty, the minute begins again. Aircraft on the ground do not count. Everyone is told when a team takes it, and each minute that a team scores by it. The chart draws it, shaded in the color of the team that holds it, and the markers name it. Place it over the lines, by its origin alone if its defaults suit: a scenario can add one, as it has no brush."
+[
+	name(string) : "Its name, which the chart, the markers and the messages give it, as the Proyart CAP, e.g. Proyart"
+	radius(float) : "Its radius, in metres" : 1000
+	height(float) : "Its height, in metres: its floor is half of it below its origin, and its ceiling half of it above" : 1000
+	points(integer) : "The objective points that a minute's hold scores the team that holds it, and each of its pilots in it: a whole number, 0 or more" : 5
+]
+
 @PointClass color(230 230 230) size(-8 -8 -8, 8 8 8) = info_landmark : "A landmark, a place on the map that has a name, such as a village, a bridge or a crossroads. The client game marks it in a neutral color among the markers, and names it on the map. The game has no use for it."
 [
 	name(string) : "The landmark's name, e.g. Dompierre."
@@ -409,7 +417,7 @@
 	sound(string) : "The sound name, e.g. voices/haunting"
 ]
 
-@SolidClass base(Phong) = worldspawn : "The worldspawn entity defines global conditions and behavior for the entire level. All brushes not belonging to an explicit entity implicitly belong to worldspawn. A unit is a metre. The map list's entry for the level takes precedence over the min_clients, ai, frag_limit, time_limit and music given here. A server setting other than 'default' takes precedence over both, except for ai and music, which have no server setting."
+@SolidClass base(Phong) = worldspawn : "The worldspawn entity defines global conditions and behavior for the entire level. All brushes not belonging to an explicit entity implicitly belong to worldspawn. A unit is a metre. The map list's entry for the level takes precedence over the min_clients, ai, frag_limit, time_limit, objective_limit and music given here. A server setting other than 'default' takes precedence over both, except for ai and music, which have no server setting."
 [
 	message(string) : "The map title"
 	games(string) : "Space-delimited games this map is made for, as the game module's game.lst names them: aces" : "aces"
@@ -428,6 +436,7 @@
 	min_clients(integer) : "The number of clients, humans and AI, the game fills to; unset, 0"
 	ai(string) : "The AI players, by name and separated by spaces, that join the level first. They always join, even beyond min_clients; any others that min_clients asks for are picked at random"
 	time_limit(float) : "The time limit in minutes; unset, 20"
+	objective_limit(integer) : "The objective points that end a match, when a team, or a pilot without teams, has scored them, as g_objectiveLimit; unset, none. A scenario that plays objectives sets it"
 	allow_icons(integer) : "Whether pilots may have markers of the places on their screens, as g_allowIcons; unset, 1"
 	allow_auto_mixture(integer) : "Whether pilots may hold a mixture lever at its ideal, as g_allowAutoMixture; unset, 1"
 	allow_auto_radiator(integer) : "Whether pilots may hold a radiator at its automatic setting, as g_allowAutoRadiator; unset, 1"
