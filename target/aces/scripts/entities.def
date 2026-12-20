@@ -158,7 +158,8 @@
  name : Its name, which the chart, the markers and the messages give it, as "the Proyart CAP" (e.g. Proyart).
  radius : Its radius, in metres (default 1000).
  height : Its height, in metres (default 1000): its floor is half of it below its origin, and its ceiling half of it above.
- objective : The name of the func_objective that it counts toward, by its name: each event of it that an enemy pilot or team scores is progress toward the objective, which scores the objective's points. Unset, it counts toward none.
+ points : The score points that a minute's hold awards each of the holding team's pilots in it, as a kill does, whether or not the patrol names an objective: a whole number, 0 or more (default 5).
+ objective : The name of the func_objective that each minute's hold counts toward, if any. Unset, a minute scores no objective points.
 */
 
 /*QUAKED func_group (.4 .8 .4) ?

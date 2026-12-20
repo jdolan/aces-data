@@ -184,6 +184,8 @@
 	name(string) : "Its name, which the chart, the markers and the messages give it, as the Proyart CAP, e.g. Proyart"
 	radius(float) : "Its radius, in metres" : 1000
 	height(float) : "Its height, in metres: its floor is half of it below its origin, and its ceiling half of it above" : 1000
+	points(integer) : "The score points that a minute's hold awards each of the holding team's pilots in it, as a kill does, whether or not the patrol names an objective: a whole number, 0 or more" : 5
+	objective(string) : "The name of the func_objective that each minute's hold counts toward, if any. Unset, a minute scores no objective points"
 ]
 
 @PointClass color(230 230 230) size(-8 -8 -8, 8 8 8) = info_landmark : "A landmark, a place on the map that has a name, such as a village, a bridge or a crossroads. The client game marks it in a neutral color among the markers, and names it on the map. The game has no use for it."
