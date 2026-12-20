@@ -20,7 +20,7 @@ door up three steps, a lancet either side above it and a small window beside it;
 in each gable and in each face of the spire; and in the annex, shuttered windows and plank doors.
 The foot of each wall is darkened by damp. FlightGear gave the front's 15 m a sixteenth of the
 skin's width, and so it has 17 pixels to the metre across it, and the nave's sides 34.
-skin_winter.png is the snow that seasons.py lays on its roofs.
+skin-winter.png is the snow that seasons.py lays on its roofs.
 
 FlightGear's history holds it from the 2015 re-import of its Models directory, so its author is not
 recorded there. It is under the GPL, version 2, with the rest of FGData.

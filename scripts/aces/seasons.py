@@ -481,24 +481,24 @@ def main():
         summer = os.path.join(d, name + '.png')
         rgba = load(summer)
 
-        save(autumn_broadleaf(name, rgba), os.path.join(d, name + '_autumn.png'))
-        save(spring_broadleaf(name, rgba), os.path.join(d, name + '_spring.png'))
+        save(autumn_broadleaf(name, rgba), os.path.join(d, name + '-autumn.png'))
+        save(spring_broadleaf(name, rgba), os.path.join(d, name + '-spring.png'))
 
         diffuse, normal = winter_broadleaf(name, sheets, summer)
-        save(diffuse, os.path.join(d, name + '_winter.png'))
-        save(normal, os.path.join(d, name + '_winter_norm.png'))
+        save(diffuse, os.path.join(d, name + '-winter.png'))
+        save(normal, os.path.join(d, name + '-winter_norm.png'))
 
     for name in CONIFERS:
         print(name)
         d = os.path.join(trees, name)
-        save(winter_conifer(name, load(os.path.join(d, name + '.png'))), os.path.join(d, name + '_winter.png'))
+        save(winter_conifer(name, load(os.path.join(d, name + '.png'))), os.path.join(d, name + '-winter.png'))
 
     for name in sorted(os.listdir(grass)):
         path = os.path.join(grass, name, name + '.png')
         if os.path.exists(path):
             print(name)
-            save(autumn_grass(load(path)), os.path.join(grass, name, name + '_autumn.png'))
-            save(spring_grass(load(path)), os.path.join(grass, name, name + '_spring.png'))
+            save(autumn_grass(load(path)), os.path.join(grass, name, name + '-autumn.png'))
+            save(spring_grass(load(path)), os.path.join(grass, name, name + '-spring.png'))
 
     # each material's faces, of every building that draws from it: woodhouse2 draws woodhouse1's skin
     drawn = {}
@@ -519,7 +519,7 @@ def main():
         if cover is None:
             continue
         print(mtl)
-        save(winter_roof(mtl, rgba, cover), os.path.splitext(path)[0] + '_winter.png')
+        save(winter_roof(mtl, rgba, cover), os.path.splitext(path)[0] + '-winter.png')
 
 
 if __name__ == '__main__':

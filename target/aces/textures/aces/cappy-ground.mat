@@ -1,5 +1,6 @@
 {
 	diffusemap aces/cappy-ground
+	variant summer
 	hardness 1
 	roughness 8
 	parallax 0

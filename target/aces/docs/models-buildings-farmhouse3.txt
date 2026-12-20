@@ -17,7 +17,7 @@ at the scale their faces average, weighted by area, 12 by 5.15 m to the skin, an
 doors are where FlightGear's were, of a real size at that scale. The walls are a buff render, Poly
 Haven's Grey Plaster, with grey shutters and a green door; the roof is slate, Roof Slates 03, 3 by
 2.8 m of it to the skin, which the roof draws over 1.74 by 2.75 m, and so its slates a little over
-half as wide as they are. roof_winter.png is the snow that seasons.py lays on it. palette.png,
+half as wide as they are. roof-winter.png is the snow that seasons.py lays on it. palette.png,
 white, colours a post inside the house, where nothing sees it, and is as it was.
 
 FlightGear's history holds it from the 2015 re-import of its Models directory, so its author is not

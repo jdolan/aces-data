@@ -16,7 +16,7 @@ at the scale their faces average, weighted by area, 15 by 7.5 m to the skin, and
 doors are where FlightGear's were, of a real size at that scale. The walls are limewashed, Poly
 Haven's Plastered Wall, with green shutters and door and an ox-blood barn door; the roof is
 pantiles, Ceramic Roof 01, 2.44 by 2.81 m of them to the skin, which the roof draws over 2.40 by
-2.88 m. roof_winter.png is the snow that seasons.py lays on it.
+2.88 m. roof-winter.png is the snow that seasons.py lays on it.
 
 FlightGear's history holds it from the 2015 re-import of its Models directory, so its author is not
 recorded there. It is under the GPL, version 2, with the rest of FGData.

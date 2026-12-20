@@ -16,7 +16,7 @@ walls are laid at the scale their faces average, weighted by area, 15 by 7.5 m t
 windows and doors are where FlightGear's were, of a real size at that scale. The walls are ochre
 limewash over cob, Poly Haven's Clay Plaster, with blue-grey shutters and door and a barn door of
 bare boards, Wood Shutter; the roof is plain tiles, Clay Roof Tiles 03, 2.6 m square of them to the
-skin, which the roof draws over 2.40 by 2.88 m. roof_winter.png is the snow that seasons.py lays on
+skin, which the roof draws over 2.40 by 2.88 m. roof-winter.png is the snow that seasons.py lays on
 it.
 
 FlightGear's history names Erik Hofman as the one who added it, in 2021; its first author is not

@@ -16,7 +16,7 @@ scale their faces average, weighted by area, 9.1 by 5.9 m to walls.png and 9.2 b
 walls2.png, and the windows and doors are where FlightGear's were, of a real size at that scale. The
 walls are red brick, Poly Haven's Red Brick, with white frames, stone sills and heads of brick on
 end; the roof is interlocking tiles, Roof Tiles, 2 m square of them to the skin, which the roof
-draws over 1.55 by 2.08 m, and so its tiles a fifth narrower than they are. roof_winter.png is the
+draws over 1.55 by 2.08 m, and so its tiles a fifth narrower than they are. roof-winter.png is the
 snow that seasons.py lays on it.
 
 FlightGear's history holds it from the 2015 re-import of its Models directory, so its author is not

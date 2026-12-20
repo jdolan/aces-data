@@ -737,7 +737,7 @@ def winter(names, target):
             cover = seasons.roof_cover(drawn[mtl], (rgba.shape[1], rgba.shape[0]))
             if cover is None:
                 continue
-            seasons.save(seasons.winter_roof(mtl, rgba, cover), os.path.splitext(path)[0] + '_winter.png')
+            seasons.save(seasons.winter_roof(mtl, rgba, cover), os.path.splitext(path)[0] + '-winter.png')
 
 
 def main():

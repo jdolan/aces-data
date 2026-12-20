@@ -35,8 +35,8 @@ SHELL = /bin/bash
 MAPS = cappy
 
 .PHONY: all bsp heightmap terrain roads
-all: $(MAPS:%=$(GAME)/maps/%.map) $(MAPS:%=$(GAME)/maps/%-terrain.png) $(MAPS:%=$(GAME)/maps/%-grass.png) $(MAPS:%=$(GAME)/maps/%-chart.jpg) $(MAPS:%=$(GAME)/textures/aces/%-ground.jpg) \
-	$(MAPS:%=$(GAME)/textures/aces/%-ground_norm.jpg) $(MAPS:%=$(GAME)/textures/aces/%-ground_spec.jpg)
+all: $(MAPS:%=$(GAME)/maps/%.map) $(MAPS:%=$(GAME)/maps/%-terrain.png) $(MAPS:%=$(GAME)/maps/%-grass.png) $(MAPS:%=$(GAME)/maps/%-chart.jpg) $(MAPS:%=$(GAME)/textures/aces/%-ground-summer.jpg) \
+	$(MAPS:%=$(GAME)/textures/aces/%-ground-summer_norm.jpg) $(MAPS:%=$(GAME)/textures/aces/%-ground-summer_spec.jpg)
 
 bsp: all
 	for map in $(MAPS); do $(QUEMAP) -g aces -p $(abspath $(GAME)/..) -bsp maps/$$map.map || exit 1; done
@@ -213,14 +213,14 @@ $(GAME)/maps/cappy-grass.png: cappy-terrain.png cappy-front.png cappy-sites.txt 
 
 # summer's ground, with no man's land and the gun sites painted across it as cappy_front.sh paints them, which paints
 # the other seasons'
-$(GAME)/textures/aces/cappy-ground.jpg: cappy-heightmap.png cappy-terrain.png cappy-front.png cappy-sites.txt $(GROUND_DEPENDS)
+$(GAME)/textures/aces/cappy-ground-summer.jpg: cappy-heightmap.png cappy-terrain.png cappy-front.png cappy-sites.txt $(GROUND_DEPENDS)
 	$(TERRAINFU) ground $< $@ --size $(CAPPY_SIZE) --z-range $(CAPPY_Z) --terrain cappy-terrain.png --front cappy-front.png \
 	--sites cappy-sites.txt --pixels $(GROUND_PIXELS) --cell $(CAPPY_CELL) --normalmap $(@:.jpg=_norm.jpg) \
 	--specularmap $(@:.jpg=_spec.jpg)
 
 # terrainfu ground writes a ground's normal map and specular map with it. The normal map is a JPEG, which
 # holds no height: parallax on the ground, which a PNG would give, looked wrong over terrain this coarse
-$(GAME)/textures/aces/%-ground_norm.jpg $(GAME)/textures/aces/%-ground_spec.jpg: $(GAME)/textures/aces/%-ground.jpg ;
+$(GAME)/textures/aces/%-ground-summer_norm.jpg $(GAME)/textures/aces/%-ground-summer_spec.jpg: $(GAME)/textures/aces/%-ground-summer.jpg ;
 
 # the committed heightmap is the farmland of terrainfu heights, with the two aerodromes' fields levelled: Bertangles,
 # the Entente's, in the west, and Cappy, the Central Powers', in the east, where the land was gentlest
