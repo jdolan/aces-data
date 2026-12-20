@@ -173,6 +173,12 @@
 	]
 ]
 
+@PointClass color(0 200 230) size(-16 -16 -16, 16 16 16) = func_objective : "Aces: an objective, which the members that name it count toward: a balloon, a gun, an aerodrome or a combat air patrol, each with an `objective` key that is this one's name. Each event of a member that a team scores, by destroying it, closing its field or holding its patrol, is one of the team's progress toward the objective, and scores the objective's points to the pilot who made it, if any, and to the team. The first team to reach the count completes the objective, and everyone is told so once. A member scores its own points as it always did, whether or not it counts toward an objective. The objective is a point, which nothing draws, and which the level frees as it spawns."
+	name(string) : "Its name, which its members' objective keys name. Required, and unique in the level"
+	points(integer) : "The objective points that each member event scores, to the pilot who made it and to the team: a whole number, 0 or more" : 1
+	count(integer) : "How many member events a team needs to complete the objective: a whole number, 1 or more. Unset, the number of its members"
+]
+
 @PointClass color(230 180 50) size(-32 -32 -32, 32 32 32) = func_cap : "Aces: a combat air patrol, a cylinder of sky that a team holds by flying more aircraft in it than the other team does. A team that holds it every moment of a minute scores its points, and so on for each minute that it holds it; the moment it changes hands, or is tied, or is empty, the minute begins again. Aircraft on the ground do not count. Everyone is told when a team takes it, and each minute that a team scores by it. The chart draws it, shaded in the color of the team that holds it, and the markers name it. Place it over the lines, by its origin alone if its defaults suit: a scenario can add one, as it has no brush."
 [
 	name(string) : "Its name, which the chart, the markers and the messages give it, as the Proyart CAP, e.g. Proyart"
@@ -471,4 +477,14 @@
 	music(string) : "A comma-delimited list of music tracks; each is music/<name>.ogg, so aces's are named aces/radetzky-march and so on; unset, the tracks in music/aces, but the menu track, are shuffled"
 	author(string) : "The creator of the map, and any other credits. Metadata only: the game does not read it"
 	version(string) : "The version of the map, as major.minor.build. Metadata only: the game does not read it"
+	objective(string) : "The name of the func_objective that it counts toward, by its name: each event of it that an enemy pilot or team scores is progress toward the objective, which scores the objective's points. Unset, it counts toward none."
+	objective(string) : "The name of the func_objective that it counts toward, by its name: each event of it that an enemy pilot or team scores is progress toward the objective, which scores the objective's points. Unset, it counts toward none."
+	objective(string) : "The name of the func_objective that it counts toward, by its name: each event of it that an enemy pilot or team scores is progress toward the objective, which scores the objective's points. Unset, it counts toward none."
+	objective(string) : "The name of the func_objective that it counts toward, by its name: each event of it that an enemy pilot or team scores is progress toward the objective, which scores the objective's points. Unset, it counts toward none."
+	objective(string) : "The name of the func_objective that it counts toward, by its name: each event of it that an enemy pilot or team scores is progress toward the objective, which scores the objective's points. Unset, it counts toward none."
+	objective(string) : "The name of the func_objective that it counts toward, by its name: each event of it that an enemy pilot or team scores is progress toward the objective, which scores the objective's points. Unset, it counts toward none."
+	objective(string) : "The name of the func_objective that it counts toward, by its name: each event of it that an enemy pilot or team scores is progress toward the objective, which scores the objective's points. Unset, it counts toward none."
+	objective(string) : "The name of the func_objective that it counts toward, by its name: each event of it that an enemy pilot or team scores is progress toward the objective, which scores the objective's points. Unset, it counts toward none."
+	objective(string) : "The name of the func_objective that it counts toward, by its name: each event of it that an enemy pilot or team scores is progress toward the objective, which scores the objective's points. Unset, it counts toward none."
+	objective(string) : "The name of the func_objective that it counts toward, by its name: each event of it that an enemy pilot or team scores is progress toward the objective, which scores the objective's points. Unset, it counts toward none."
 ]

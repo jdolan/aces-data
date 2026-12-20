@@ -59,6 +59,7 @@
  health : The bombs' damage that closes its field, some six 20 lb bombs on it (default 1200).
  points : The objective points that closing its field scores the enemy pilot who did it the most harm, and their team: a whole number, 0 or more (default 5).
  repair : How long, in seconds, its field is closed for, until it is repaired (default 180).
+ objective : The name of the func_objective that it counts toward, by its name: each event of it that an enemy pilot or team scores is progress toward the objective, which scores the objective's points. Unset, it counts toward none.
 */
 
 /*QUAKED func_aerodrome_team1 (.8 .2 .2) ?
@@ -71,6 +72,7 @@
  health : The bombs' damage that closes its field, some six 20 lb bombs on it (default 1200).
  points : The objective points that closing its field scores the enemy pilot who did it the most harm, and their team: a whole number, 0 or more (default 5).
  repair : How long, in seconds, its field is closed for, until it is repaired (default 180).
+ objective : The name of the func_objective that it counts toward, by its name: each event of it that an enemy pilot or team scores is progress toward the objective, which scores the objective's points. Unset, it counts toward none.
 */
 
 /*QUAKED func_aerodrome_team2 (.2 .3 .9) ?
@@ -83,6 +85,7 @@
  health : The bombs' damage that closes its field, some six 20 lb bombs on it (default 1200).
  points : The objective points that closing its field scores the enemy pilot who did it the most harm, and their team: a whole number, 0 or more (default 5).
  repair : How long, in seconds, its field is closed for, until it is repaired (default 180).
+ objective : The name of the func_objective that it counts toward, by its name: each event of it that an enemy pilot or team scores is progress toward the objective, which scores the objective's points. Unset, it counts toward none.
 */
 
 /*QUAKED func_artillery (.6 .5 .3) (-2.5 -1.75 0) (2.5 1.75 2.25) START_OFF
@@ -100,6 +103,7 @@
 
  -------- Spawn flags --------
  START_OFF : It holds its fire until it is used.
+ objective : The name of the func_objective that it counts toward, by its name: each event of it that an enemy pilot or team scores is progress toward the objective, which scores the objective's points. Unset, it counts toward none.
 */
 
 /*QUAKED func_artillery_team1 (.8 .2 .2) (-2.5 -1.75 0) (2.5 1.75 2.25) START_OFF
@@ -117,6 +121,7 @@
 
  -------- Spawn flags --------
  START_OFF : It holds its fire until it is used.
+ objective : The name of the func_objective that it counts toward, by its name: each event of it that an enemy pilot or team scores is progress toward the objective, which scores the objective's points. Unset, it counts toward none.
 */
 
 /*QUAKED func_artillery_team2 (.2 .3 .9) (-2.5 -1.75 0) (2.5 1.75 2.25) START_OFF
@@ -134,6 +139,15 @@
 
  -------- Spawn flags --------
  START_OFF : It holds its fire until it is used.
+ objective : The name of the func_objective that it counts toward, by its name: each event of it that an enemy pilot or team scores is progress toward the objective, which scores the objective's points. Unset, it counts toward none.
+*/
+
+/*QUAKED func_objective (.2 .8 .9) (-16 -16 -16) (16 16 16)
+ Aces: an objective, which the members that name it count toward: a balloon, a gun, an aerodrome or a combat air patrol, each with an `objective` key that is this one's name. Each event of a member that a team scores, by destroying it, closing its field or holding its patrol, is one of the team's progress toward the objective, and scores the objective's points to the pilot who made it, if any, and to the team. The first team to reach the count completes the objective, and everyone is told so once. A member scores its own points as it always did, whether or not it counts toward an objective. The objective is a point, which nothing draws, and which the level frees as it spawns.
+ -------- KEYS --------
+ name : Its name, which its members' `objective` keys name. Required, and unique in the level.
+ points : The objective points that each member event scores, to the pilot who made it and to the team: a whole number, 0 or more (default 1).
+ count : How many member events a team needs to complete the objective: a whole number, 1 or more (default: the number of its members).
 */
 
 /*QUAKED func_cap (.9 .7 .2) (-32 -32 -32) (32 32 32)
@@ -145,6 +159,7 @@
  radius : Its radius, in metres (default 1000).
  height : Its height, in metres (default 1000): its floor is half of it below its origin, and its ceiling half of it above.
  points : The objective points that a minute's hold scores the team that holds it, and each of its pilots in it: a whole number, 0 or more (default 5).
+ objective : The name of the func_objective that it counts toward, by its name: each event of it that an enemy pilot or team scores is progress toward the objective, which scores the objective's points. Unset, it counts toward none.
 */
 
 /*QUAKED func_group (.4 .8 .4) ?
@@ -284,6 +299,7 @@
  health : How much damage it takes before it burns (default 250; a bullet does 10, give or take a quarter).
  angle : The heading its nose points, which is into the wind (default 180).
  points : The points that downing it scores an enemy pilot, a whole number, 0 or more (default 3; an aircraft scores 5): more for one that is well defended, or that a mission needs downed.
+ objective : The name of the func_objective that it counts toward, by its name: each event of it that an enemy pilot or team scores is progress toward the objective, which scores the objective's points. Unset, it counts toward none.
 */
 
 /*QUAKED misc_balloon_team1 (.8 .2 .2) (-12 -12 -6) (12 12 5)
@@ -294,6 +310,7 @@
  health : How much damage it takes before it burns (default 250; a bullet does 10, give or take a quarter).
  angle : The heading its nose points, which is into the wind (default 180).
  points : The points that downing it scores an enemy pilot, a whole number, 0 or more (default 3; an aircraft scores 5): more for one that is well defended, or that a mission needs downed.
+ objective : The name of the func_objective that it counts toward, by its name: each event of it that an enemy pilot or team scores is progress toward the objective, which scores the objective's points. Unset, it counts toward none.
 */
 
 /*QUAKED misc_balloon_team2 (.2 .3 .9) (-12 -12 -6) (12 12 5)
@@ -304,6 +321,7 @@
  health : How much damage it takes before it burns (default 250; a bullet does 10, give or take a quarter).
  angle : The heading its nose points, which is into the wind (default 180).
  points : The points that downing it scores an enemy pilot, a whole number, 0 or more (default 3; an aircraft scores 5): more for one that is well defended, or that a mission needs downed.
+ objective : The name of the func_objective that it counts toward, by its name: each event of it that an enemy pilot or team scores is progress toward the objective, which scores the objective's points. Unset, it counts toward none.
 */
 
 /*QUAKED misc_dust (.8 .8 .7)
