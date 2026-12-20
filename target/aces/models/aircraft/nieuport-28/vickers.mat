@@ -1,0 +1,8 @@
+{
+	diffusemap aircraft/nieuport-28/vickers
+	normalmap aircraft/nieuport-28/vickers_norm
+	specularmap aircraft/nieuport-28/vickers_spec
+	roughness 1
+	hardness 3
+	specularity 1
+}

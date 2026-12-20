@@ -2,8 +2,9 @@
 //
 // The Battle of the Somme began on the 1st of July 1916, at half past seven in the morning. The
 // Fokker Eindecker had ruled the air over the front that winter, and its reign was ending: the
-// Airco DH.2 and the Nieuport 11 and 17 had overtaken it, and the Albatros fighters were yet to
-// arrive, in September.
+// Airco DH.2 and the Nieuport 11 and 17 had overtaken it. The Halberstadt D.II, the first German
+// biplane fighter in numbers, reached the front in June, a few to each Kampfeinsitzerkommando,
+// Boelcke flying one of the first; the Albatros fighters were yet to arrive, in September.
 //
 // The wind blows from the west, as it mostly did over the Western Front.
 //
@@ -14,9 +15,10 @@
 //   Nieuport 17, from the spring; and the Caudron G.4, a day bomber from late 1915 until that
 //   autumn. The Caudron G.3 had left the front for the schools by mid-1916, and the first SPAD
 //   S.VIIs reached it only at the end of August, a handful at a time: neither is kept.
-// - The Central Powers: the Fokker E.III, at the front from December 1915; and the Albatros B.II,
-//   which stands in for the two-seaters that flew over the Somme, as the armed C-types that had
-//   replaced it are not yet flown in aces.
+// - The Central Powers: the Fokker E.III, at the front from December 1915; the Halberstadt D.III,
+//   which stands in for the D.II, the Mercedes-engined machine it differed from in its Argus engine
+//   alone; and the Albatros B.II, which stands in for the two-seaters that flew over the Somme, as
+//   the armed C-types that had replaced it are not yet flown in aces.
 //
 // The overlay's format is described in the aces game's README, under Scenarios.
 
@@ -47,13 +49,13 @@
 {
 	"classname" "func_aerodrome_team2"
 	"targetname" "cappy"
-	"aircraft" "fokker-e3 albatros-b2"
+	"aircraft" "fokker-e3 halberstadt-d3 albatros-b2"
 }
 
 {
 	"classname" "func_aerodrome_team2"
 	"targetname" "air_dompierre"
-	"aircraft" "fokker-e3"
+	"aircraft" "fokker-e3 halberstadt-d3"
 }
 
 // The guns, which scripts/aces/cappy_guns.py stands at cappy's gun sites beside its roads

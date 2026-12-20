@@ -22,9 +22,9 @@
   "stallSpeed": 20,
   "maxSpeed": 53.2,
   // Climb: 6,500 ft in 6 min, 10,000 ft in 10 min 35 s and 15,000 ft in 20 min 40 s, and a ceiling
-  // of 19,000 ft (Bruce, Mason), 6.6 m/s at first: 6.0 here, a little below the Dr.I's, as it was
-  // fitted to fight it, and low enough that a swing on its take-off roll grows before it flies off.
-  "climbRate": 6,
+  // of 19,000 ft (Bruce, Mason), 6.6 m/s at first: 6.6 here, the published figure, as the strawman;
+  // its balance against the Dr.I is tuned by profiled bot matches.
+  "climbRate": 6.6,
   "climbSpeed": 28,
   "ceiling": 5800,
   "vne": 80,

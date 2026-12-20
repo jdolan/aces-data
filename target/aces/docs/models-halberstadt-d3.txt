@@ -1,0 +1,106 @@
+Halberstadt D.III, from a CGTrader download (its upload 5259729): Halberstad+D.fbx, the aircraft, and
+txt.zip, ten of its SketchUp textures as "Diffuse Texture*.jpg/png". The FBX was written by Blender's
+FBX exporter (Blender 2.83.20, "stable FBX IO" 4.20.5) from a SketchUp model, "Halberstad D.skp", that
+had been rendered in KeyShot 9: its 365 nodes are named for SketchUp's colours and textures, and its
+materials are KeyShot's (NiceDay, SandyMetallic, Aluminum Brushed and the like), with texture paths
+in KeyShot's folder that the archive does not hold. It is in centimetres, y up, the nose toward +z,
+and stands on its wheels and tail skid, nose up. 86,661 triangles. No author or other text is in
+either file.
+
+The variant is the D.III: its engine is the Argus As.II, its six cylinders in three pairs, each pair in
+one water jacket, its valves worked by pushrods up the left side of the cylinders to rockers over the
+valve springs, with no overhead camshaft, where the D.II's Mercedes D.II worked its valves from an
+overhead camshaft. The rest is the D.II's and D.III's alike: two-bay wings, the radiator flush in the
+upper wing's centre section with its pipe up from the engine, the gun to starboard, the exhaust to
+starboard, a Morane-style tail of balanced elevator halves and a finless rudder. The D.V's four-strut
+cabane and its gun to port are not there. The centre section's cut-out is angular and its rear
+cabane an inverted vee, as Gray and Thetford have the D.II's, where they have the D.III's cut-out
+near semicircular and its centre-section struts upright: the model takes those from the D.II.
+
+Converted by scripts/aces/aircraft/halberstadt-d3/convert.py (Python 3, with numpy, scipy and
+pillow, and assimp), which its convert.sh runs with the rest of the steps below:
+
+    scripts/aces/aircraft/halberstadt-d3/convert.sh
+
+Nothing is decimated, merged or left out, and every triangle is proved to be in the files written.
+
+Attitude. The model is turned 13.8 degrees nose down, the pitch of its crankshaft, measured from the
+middles of its cylinder pairs, so that its thrust line is x: it was built in its three-point attitude,
+its wheels' lowest points and its skid's level. In halberstadt-d3.obj's coordinates (x toward the
+nose, y toward the left wing, z up, in metres; the origin the centre of the whole aircraft's bounds,
+turned) the aircraft is 7.05 m long and 9.26 m in span. The wheels' lowest points are at 2.264
++/-0.82 -1.409 and the skid's at -3.077 0 -0.093, 13.8 degrees up from them; the gun's muzzle at 2.64
+-0.25 0.76.
+
+Faces turned outward. 63 of its nodes are inside out, their faces wound, and their normals turned,
+inward: most are SketchUp's mirrored copies, the right half's wings, crosses, struts and undercarriage
+legs, and the rest the propeller, the left tyre, wheel cover and wires, and pieces of the engine and
+the cockpit. Quetoo culls back faces, so they would not be seen. They were found once, by casting rays
+at the model from 26 directions, and the converter names them; each is turned outward, its corners in
+the other order and its normals reversed. Within each node, 630 more faces wound against the faces
+they share edges with, on its rounded wingtips and elsewhere, are turned to agree with them.
+
+Texture coordinates. The model's own are SketchUp's tiling coordinates, at whatever scale each texture
+had (one tile a millimetre on the propeller), and its colours did not survive KeyShot, so every face
+is given texture coordinates of its own, each texel one place on the model, and painted. Each node's
+faces are grouped by the axis they face most, and each group's joined faces are a chart, projected
+along that axis and turned so that its length runs along the texture; a chart that overlaps itself is
+cut into its layers, and a piece smaller than 5 cm is one chart. The charts of each class are packed
+in a band of rows of their own, at one scale for the texture, which src/aces/aircraft/halberstadt-d3/
+atlas.json records for the surfaces recipe: wings (2048 px, 203 texels a metre: the wings and
+ailerons), fuselage (2048, 225: the fuselage, tail, cowl, struts, undercarriage and fittings), engine
+(2048, 375: the engine, gun, exhaust and cockpit) and propeller (1024, 410). The wires sample one
+texel of wires (16 px). The gun's perforated jacket keeps the model's texture coordinates, which are
+sound, and its diamond mesh, Diffuse Texture.006.png, alpha tested as gun_jacket; the instruments'
+glass is a blended pane, glass.
+
+Paint. The factory finish of the D.III's first batch, D.392-421/16, ordered in July 1916, as the
+type's photographs are read: dark green and rust brown sprayed in soft-edged blotches over the upper
+surfaces and the fuselage's sides, pale sky blue beneath, and the model's own black crosses on their
+white fields, on the wings, the fuselage and the rudder; the struts varnished wood with their metal
+ends, the propeller laminated wood, the panels about the engine bare aluminium, the undercarriage
+painted steel, the wheel covers clear-doped linen. The colours are chosen, not the model's: its
+SketchUp colours are named but not given. The camouflage is a smooth noise of the place on the model,
+seeded, so that a conversion paints the same.
+
+The ailerons, the elevator (both balanced halves, which pivot together through their control horns,
+with no fixed tailplane) and the rudder (which has no fin) are nodes of their own, lifted whole into
+aileron-left.obj, aileron-right.obj, elevator.obj and rudder.obj. Their hinges are measured from the
+mesh: the ailerons' along the leading edge of their straight span, the elevator's through its horns,
+the rudder's along its leading edge, leaning 8.5 degrees aft. They turn 18, 25 and 25 degrees.
+
+propeller.obj is the blades (728 triangles) and propeller-hub.obj the wooden boss, the hub plate and
+its bolts (900), each about the hub, at 3.438 0 0.233; the propeller's radius is 1.236 m.
+
+The pilot is the shared pilot model, players/pilot, seated at 1.55 0 0.195, so that his head stands in
+the upper wing's centre-section cut-out, as the D.II's and D.III's pilots sat, high; the eye, in
+model.cfg, 0.41 m aft of the seat and 0.865 m above it, as the other aircraft's are: 1.14 0 1.06.
+
+Left out of the model, as modelled: nothing. Two bracing rods above the tailplane, to starboard, stand
+clear of everything, as they do in the FBX.
+
+The wheels of halberstadt-d3 are lifted out of halberstadt-d3.obj, by scripts/aces/acwheels.py, into
+OBJs of their own: wheels (1270 triangles, radius 0.37308 m); wheels-2 (1270 triangles, radius
+0.37308 m). They are the tyres, which are found as the meshes that are flat round discs with their
+axle along y, down at the airframe's lowest point, and what lies within each tyre's own cylinder:
+the spokes, the covers and the hub. The axle between the wheels, its fairing, the legs and the
+struts stay in the airframe. The parts of its aircraft.json say where each axle is (its pivot and
+axis, in the airframe's coordinates) and the radius of its tyres, which the client game divides the
+distance that the aircraft rolls by to turn them. Each part's faces are the airframe's own,
+unchanged, in its coordinates and materials, and the airframe is the same less them: the script
+proves it, face for face, before it writes either. Run in the data's checkout, with Q its path,
+after acparts.py:
+    python3 $Q/scripts/aces/acwheels.py WORK halberstadt-d3
+
+The wings and tail of halberstadt-d3 are lifted out of halberstadt-d3.obj, by
+scripts/aces/acbreak.py, into OBJs of their own: wing-left (7773 triangles); wing-right (8805
+triangles); tail (270 triangles). They are found by where they lie: the tail is every face aft of x
+= -2.4 m, the wings every other face more than 0.36 m to a side of the centre line, so that the
+fuselage, its centre section and cabane, the engine and the undercarriage stay in the airframe. A
+wing carries its interplane struts, wires, guns and engine nacelles. The parts of its aircraft.json
+give each a pivot, at its centre of mass, which it tumbles about when it separates, and the control
+surfaces and wheels that lie within it are nested in it, so that they go with it. Each part's faces
+are the airframe's own, unchanged, in its coordinates and materials, and the airframe is the same
+less them: the script proves it, face for face, before it writes either. Run in the data's checkout,
+with Q its path, after acparts.py and acwheels.py:
+    python3 $Q/scripts/aces/acbreak.py WORK halberstadt-d3

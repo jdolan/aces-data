@@ -1,0 +1,37 @@
+#!/bin/bash
+# The Halberstadt D.III, from its FBX, at full detail, as it ships: convert.sh [OUT]. OUT defaults to
+# this checkout's target/aces/models/aircraft/halberstadt-d3, which it writes into as fbx2obj.py writes
+# the Fokker D.VII's: the steps after the conversion (the wheels, the wings and tail, the cockpit's
+# leather, the normal and specular maps and the detail layers) work on the data's own directory, and
+# the clean skins go to src/aces/aircraft/halberstadt-d3. See convert.py, and the aircraft's
+# target/aces/docs/models-halberstadt-d3.txt.
+#
+# Needs assimp, and a Python with numpy, scipy and pillow (ACES_PYTHON). The download is
+# $ACES_SOURCES/halberstadt/: Halberstad+D.fbx and txt.zip.
+set -euo pipefail
+S=${ACES_SOURCES:-$HOME/Coding/aces-sources}
+HERE=$(cd "$(dirname "$0")/.." && pwd)                # scripts/aces/aircraft
+Q=$(cd "$HERE/../../.." && pwd)                       # this aces-data checkout
+PYTHON=${ACES_PYTHON:-python3}
+NAME=halberstadt-d3
+OUT=${1:-$Q/target/aces/models/aircraft/$NAME}
+WORK=${ACES_OUT:-$Q/build/aircraft}/$NAME.work
+SURFACES=$Q/scripts/aces/surfaces/$NAME.py
+DETAIL=$Q/scripts/aces/detail/$NAME.py
+
+mkdir -p "$WORK"
+unzip -o -q "$S/halberstadt/txt.zip" -d "$WORK"
+"$PYTHON" -I "$HERE/$NAME/convert.py" "$S/halberstadt/Halberstad+D.fbx" "$WORK" "$OUT" --work "$WORK" \
+    --src "$Q/src/aces/aircraft/$NAME"
+if [ "$OUT" != "$Q/target/aces/models/aircraft/$NAME" ]; then
+    echo "converted into $OUT; the steps after it work on the data's own directory, so they are not run"
+    exit 0
+fi
+"$PYTHON" -I "$Q/scripts/aces/acwheels.py" "$WORK/acwheels" $NAME
+"$PYTHON" -I "$Q/scripts/aces/acbreak.py" "$WORK/acbreak" $NAME
+"$PYTHON" -I "$Q/scripts/aces/acleather.py" "$SURFACES"
+"$PYTHON" -I "$Q/scripts/aces/acsurfaces.py" build "$SURFACES"
+"$PYTHON" -I "$Q/scripts/aces/acdetail.py" classes "$DETAIL"
+"$PYTHON" -I "$Q/scripts/aces/acdetail.py" build "$DETAIL"
+# acsurfaces.py sets each layered material's roughness only once acdetail.py has named its normal map
+"$PYTHON" -I "$Q/scripts/aces/acsurfaces.py" mats "$SURFACES"

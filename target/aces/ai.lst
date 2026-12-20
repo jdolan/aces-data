@@ -51,7 +51,7 @@
 {
 	name Rickenbacker
 	skin pilot/default
-	aircraft spad-s13/rickenbacker
+	aircraft "spad-s13/rickenbacker nieuport-28/default"
 	team "Entente"
 	guid 40e36aa5-55b1-4679-8c44-7aca52bfb8a4
 	skill 0.75
@@ -281,7 +281,7 @@
 {
 	name Boelcke
 	skin pilot/default
-	aircraft "albatros-d3/default fokker-e3/default"
+	aircraft "albatros-d3/default halberstadt-d3/default fokker-e3/default"
 	team "Central Powers"
 	guid b244e0c9-7289-4bad-8ddf-83b30bcbe3ef
 	skill 0.85
@@ -299,9 +299,39 @@
 	awareness 0.65
 }
 {
+	name Bernert
+	skin pilot/default
+	aircraft "albatros-d3/default halberstadt-d3/default fokker-e3/default"
+	team "Central Powers"
+	guid 5227307d-6650-437d-82b3-f4a2ab2b4c68
+	skill 0.80
+	aggression 0.85
+	awareness 0.55
+}
+{
+	name Frankl
+	skin pilot/default
+	aircraft "albatros-d3/default halberstadt-d3/default fokker-e3/default"
+	team "Central Powers"
+	guid 227f70dc-2a75-4eb8-b27e-f6672f5c05a9
+	skill 0.75
+	aggression 0.80
+	awareness 0.65
+}
+{
+	name Althaus
+	skin pilot/default
+	aircraft "albatros-d5/default albatros-d3/default halberstadt-d3/default fokker-e3/default"
+	team "Central Powers"
+	guid 4623e567-3c58-4ca1-a074-fd32bda7ae4c
+	skill 0.65
+	aggression 0.60
+	awareness 0.45
+}
+{
 	name Richthofen
 	skin pilot/default
-	aircraft "fokker-dr1/richthofen albatros-d5/richthofen albatros-d3/richthofen"
+	aircraft "fokker-dr1/richthofen albatros-d5/richthofen albatros-d3/richthofen halberstadt-d3/default"
 	team "Central Powers"
 	guid d18d1b40-e8c0-4968-b4a8-55da36b07639
 	skill 0.90
@@ -421,7 +451,7 @@
 {
 	name Wolff
 	skin pilot/default
-	aircraft "fokker-dr1/default albatros-d5/default albatros-d3/default"
+	aircraft "fokker-dr1/default albatros-d5/default albatros-d3/default halberstadt-d3/default"
 	team "Central Powers"
 	guid 7651342a-cd44-4027-b8d5-2715a2b89b3a
 	skill 0.75

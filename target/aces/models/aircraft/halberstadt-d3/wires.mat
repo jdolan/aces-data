@@ -1,0 +1,8 @@
+{
+	diffusemap aircraft/halberstadt-d3/wires
+	roughness 2
+	hardness 1
+	specularity 2.75
+	normalmap aircraft/halberstadt-d3/wires_norm
+	specularmap aircraft/halberstadt-d3/wires_spec
+}

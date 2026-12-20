@@ -14,10 +14,10 @@
   "fuel": 72,
   "stallSpeed": 18,
   "maxSpeed": 51.4,
-  // Climb: 1,000 m in 2.9 min, 3,000 m in 9.3 and 5,000 m in 21.9 (Herris), 6.7 m/s at first: 6.3
-  // here, a little above the Camel's, which was fitted to fight it; and a ceiling of 6,000 m, 6,100
-  // here, which the times bear out.
-  "climbRate": 6.3,
+  // Climb: 1,000 m in 2.9 min, 3,000 m in 9.3 and 5,000 m in 21.9 (Herris), 6.7 m/s at first: 6.7
+  // here, the published figure, as the strawman; its balance against the Camel is tuned by profiled
+  // bot matches. A ceiling of 6,000 m, 6,100 here, which the times bear out.
+  "climbRate": 6.7,
   "climbSpeed": 28,
   "ceiling": 6100,
   "vne": 75,

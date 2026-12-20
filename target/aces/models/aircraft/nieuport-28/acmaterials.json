@@ -1,0 +1,75 @@
+{
+ "materials": {
+  "ammo.mat": [
+   [
+    "3",
+    "1"
+   ]
+  ],
+  "chute.mat": [
+   [
+    "3",
+    "1"
+   ]
+  ],
+  "cockpit.mat": [
+   [
+    "3",
+    "1"
+   ]
+  ],
+  "fuselage.mat": [
+   [
+    "3",
+    "1"
+   ]
+  ],
+  "gear.mat": [
+   [
+    "3",
+    "1"
+   ]
+  ],
+  "glass.mat": [
+   [
+    "3",
+    "6.0"
+   ]
+  ],
+  "screen_glass.mat": [
+   [
+    "3",
+    "6.0"
+   ]
+  ],
+  "vickers.mat": [
+   [
+    "3",
+    "1"
+   ]
+  ],
+  "wings.mat": [
+   [
+    "3",
+    "1"
+   ]
+  ],
+  "wood.mat": [
+   [
+    "3",
+    "1"
+   ]
+  ]
+ },
+ "normalmaps": {
+  "ammo_norm": "authored",
+  "chute_norm": "authored",
+  "cockpit_norm": "authored",
+  "fuselage_norm": "authored",
+  "gear_norm": "authored",
+  "vickers_norm": "authored",
+  "wings_norm": "authored"
+ },
+ "strength": 6.0,
+ "strengths": {}
+}

@@ -1,0 +1,86 @@
+{
+  // Halberstadt D.III, Argus As.II, 88 kW (120 PS): the D.II with the Argus in place of the Mercedes
+  // D.II, 50 built from orders of July and August 1916. Published: its loaded mass of 746 kg
+  // (Kroschel and Stützer), its wing area of 23.6 m^2 and 145 km/h (Herris; Gray and Thetford, 150
+  // km/h in Kroschel and Stützer). Its climb is the D.III's published times, 1,000 m in 4 min, 2,000 m
+  // in 9 and 3,000 m in 15 (Herris; Gray and Thetford): a climb that falls steadily with the height,
+  // fitted to them, is 4.5 m/s at the ground and 0.5 m/s at 5,600 m, its service ceiling, where Gray
+  // and Thetford give the D.II and D.III 6,000 m (19,600 ft) and Grosz the D.II 4,000 m, which his
+  // own times to 5,000 m outrun. Herris has the Argus lose its power a little faster with the height
+  // than the Mercedes, so that the D.III climbed a little slower than the D.II above. Estimated: its
+  // stall, from its light wing loading of 32 kg/m^2; its climbing speed, rates, never-exceed speed, g
+  // limit and fuel. Its pilots found it easy to fly, stable and without vices, and stronger than the
+  // Albatros's single-spar lower wing, and it dived well; its forward view, past the engine and the
+  // upper wing, was poor.
+  "title": "Halberstadt D.III",
+  "faction": "central",
+  // Empty 590 kg: its loaded mass less its crew, fuel, bullets and bombs (published: 525 kg empty in
+  // Herris, 536 kg in Kroschel and Stützer).
+  "mass": 746,
+  "emptyMass": 590,
+  "crew": 1,
+  "bullets": 500,
+  "wingArea": 23.6,
+  "bounds": { "mins": [-3.53, -3.53, -1.41], "maxs": [3.53, 3.53, 1.41] },
+  "engine": "argus-as2",
+  "power": 88,
+  "fuel": 80,
+  "stallSpeed": 19.5,
+  "maxSpeed": 40.3,
+  "climbRate": 4.5,
+  "climbSpeed": 26,
+  "ceiling": 5600,
+  "vne": 70,
+  "rollRate": 80,
+  "pitchRate": 70,
+  "yawRate": 40,
+  "gLimit": 6,
+  "crashSpeed": 4,
+  "wheels": [2.264, 0, -1.409],
+  "skid": [-3.077, 0, -0.093],
+  "track": 1.65,
+  "propellers": [
+    { "model": "propeller", "hub": [3.438, 0, 0.233], "spin": 1, "radius": 1.236 }
+  ],
+  // Its one lMG 08/15, to starboard of the engine.
+  "guns": [
+    { "gun": "spandau", "muzzle": [2.64, -0.25, 0.76] }
+  ],
+  "seats": [ { "origin": [1.55, 0, 0.195] } ],
+  "hitBoxes": [
+    { "zone": "pilot", "mins": [1, -0.27, 0.2], "maxs": [1.65, 0.27, 1.12] },
+    { "zone": "engine", "mins": [1.85, -0.3, -0.15], "maxs": [3.3, 0.3, 1] },
+    { "zone": "elevator", "mins": [-3.46, -1.46, 0.17], "maxs": [-2.78, 1.46, 0.37] },
+    { "zone": "rudder", "mins": [-3.53, -0.06, 0.06], "maxs": [-2.76, 0.06, 1.41] },
+    { "zone": "ailerons", "mins": [1.07, 2.46, 1.04], "maxs": [1.68, 4.64, 1.17] },
+    { "zone": "ailerons", "mins": [1.07, -4.64, 1.04], "maxs": [1.68, -2.46, 1.17] },
+    { "zone": "airframe", "mins": [-3, -0.35, -0.28], "maxs": [1.85, 0.35, 0.84] },
+    { "zone": "airframe", "mins": [0.7, -4.54, -0.26], "maxs": [2.7, 4.54, 1.23] }
+  ],
+  "parts": [
+    { "name": "wing-left", "model": "wing-left.obj", "break": "left", "pivot": [1.7458, 2.23246, 0.40755],
+      "rest": 1.75005, "radius": 2.72485,
+      "parts": [
+        { "name": "aileron-left", "model": "aileron-left.obj", "driver": "aileron",
+          "pivot": [1.6209, 3.4479, 1.1003], "axis": [0.0955, 0.9954, 0], "travel": [[-1, 18], [1, -18]] }
+      ] },
+    { "name": "wing-right", "model": "wing-right.obj", "break": "right",
+      "pivot": [1.72779, -2.21568, 0.41213], "rest": 1.75463, "radius": 5.08159,
+      "parts": [
+        { "name": "aileron-right", "model": "aileron-right.obj", "driver": "aileron",
+          "pivot": [1.6209, -3.4479, 1.0997], "axis": [-0.0955, 0.9954, 0], "travel": [[-1, -18], [1, 18]] }
+      ] },
+    { "name": "tail", "model": "tail.obj", "break": "tail", "pivot": [-2.82827, -0.09165, 0.371],
+      "rest": 0.55887, "radius": 1.19193,
+      "parts": [
+        { "name": "elevator", "model": "elevator.obj", "driver": "elevator", "pivot": [-2.9542, 0, 0.2591],
+          "axis": [0, 1, 0], "travel": [[-1, -25], [1, 25]] },
+        { "name": "rudder", "model": "rudder.obj", "driver": "rudder", "pivot": [-3.0245, 0, 0.7359],
+          "axis": [-0.1475, 0, 0.9891], "travel": [[-1, -25], [1, 25]] }
+      ] },
+    { "name": "wheels", "model": "wheels.obj", "driver": "wheels", "pivot": [2.2644, 0.8274, -1.0368],
+      "axis": [0.0014, 0.99992, 0.0129], "radius": 0.37308 },
+    { "name": "wheels-2", "model": "wheels-2.obj", "driver": "wheels", "pivot": [2.2644, -0.8181, -1.0368],
+      "axis": [-0.0014, 0.99992, -0.0129], "radius": 0.37308 }
+  ]
+}

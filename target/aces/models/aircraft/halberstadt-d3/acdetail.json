@@ -1,0 +1,77 @@
+{
+ "coaming": {
+  "classes": {
+   "leather": 1.0
+  },
+  "default": {
+   "gloss_median": 18.5,
+   "spec_mean": 0.129
+  },
+  "specularity": 1.25
+ },
+ "engine": {
+  "classes": {
+   "aluminium": 0.2623,
+   "blued": 0.0221,
+   "brass": 0.0077,
+   "exhaust": 0.0526,
+   "gauge": 0.0002,
+   "iron": 0.0544,
+   "linen": 0.0898,
+   "steel": 0.111,
+   "wood": 0.0209
+  },
+  "default": {
+   "gloss_median": 101.5,
+   "spec_mean": 0.391
+  },
+  "specularity": 3.25
+ },
+ "fuselage": {
+  "classes": {
+   "aluminium": 0.063,
+   "lacquer": 0.0502,
+   "linen": 0.2892,
+   "paint": 0.01,
+   "rubber": 0.0264,
+   "steel": 0.1008
+  },
+  "default": {
+   "gloss_median": 15.1,
+   "spec_mean": 0.231
+  },
+  "specularity": 3.25
+ },
+ "propeller": {
+  "classes": {
+   "lacquer": 0.1617,
+   "linen": 0.0361,
+   "steel": 0.0181
+  },
+  "default": {
+   "gloss_median": 208.5,
+   "spec_mean": 0.291
+  },
+  "specularity": 3.25
+ },
+ "wings": {
+  "classes": {
+   "linen": 0.6286
+  },
+  "default": {
+   "gloss_median": 12.4,
+   "spec_mean": 0.091
+  },
+  "specularity": 1.5
+ },
+ "wires": {
+  "classes": {
+   "steel": 1.0
+  },
+  "default": {
+   "gloss_median": 160.0,
+   "spec_mean": 0.5
+  },
+  "specularity": 2.75
+ }
+}

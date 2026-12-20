@@ -1,8 +1,8 @@
 {
-  // Albatros D.Va, Mercedes D.IIIa, 134 kW (180 hp), its ailerons on the upper wing alone. Its mass
+  // Albatros D.Va, Mercedes D.IIIau, 150 kW (200 hp), its ailerons on the upper wing alone. Its mass
   // of 937 kg, wing area of 21.2 m^2, maximum speed of 187 km/h and initial climb of 4.17 m/s (821
-  // feet a minute) are the published ones. The D.IIIaue was rated up to 150 kW (200 hp): the lower
-  // figure is kept, as the D.VII's engine, whose sound it shares. Its stall speed is an estimate. Its
+  // feet a minute) are the published ones. The D.IIIau is rated at 150 kW (200 hp), which the D.Va takes;
+  // the D.III keeps the D.IIIa's 127 kW. Its stall speed is an estimate. Its
   // vne is modest: the D.V's lower wing failed in dives, and the D.Va's stronger spars and ribs did
   // not entirely cure it. Its controls were heavy, so its rates are low.
   "title": "Albatros D.Va",
@@ -15,7 +15,7 @@
   "wingArea": 21.2,
   "bounds": { "mins": [-3.73, -3.73, -1.53], "maxs": [3.73, 3.73, 1.53] },
   "engine": "mercedes-d3a",
-  "power": 134,
+  "power": 150,
   "fuel": 100,
   "stallSpeed": 23,
   "maxSpeed": 51.9,
