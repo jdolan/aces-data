@@ -1,0 +1,115 @@
+Nieuport 28, a 3ds Max 2017 model exported by the FBX SDK 2017.0.1 on 24 May 2018, as
+Nieuport_28_FBX2017.FBX, with its textures in tex/: the airframe's colour and specular maps at 4096
+pixels (the folder N28_C1 that the FBX names, in the 94th Aero Squadron's livery), the Vickers gun's
+specular map, the ammunition chutes' colour, specular and bump maps, and a varnished wood. tex/'s
+4k_environment.png, a reflection map, is not used. The FBX is in centimetres, y up, nose toward -z,
+its +x the right wing: 32 nodes of meshes, which assimp 6.0 triangulates (`assimp dump -tri`) into
+260,547 triangles, every one of which is converted. Its file says nothing of where it was downloaded
+from.
+
+Left out, as not the aircraft's: the scene's backdrop (Background, 700 triangles, a studio sweep 200 m
+across), its camera, its four lights and the bones that swing the rudder's cables; and its five meshes
+of lines (89 lines, in Fusulage, Fuselage_Inside, Motor, Gear and Elevator), which have no area to
+draw. Nothing is decimated, merged or moved. In the game's coordinates (x toward the nose, y toward
+the left wing, z up, in metres; the origin the centre of the whole aircraft's bounds, propeller
+included) it measures 6.37 m long, 8.10 m in span and 2.46 m high, at rest on its wheels and skid with
+a blade upright, which is the published 6.20 m by 8.00 m (8.15 m by some), 2.48 m high.
+
+The files, by scripts/aces/aircraft/nieuport-28/convert.py, which reads the FBX through fbx2obj.py:
+  nieuport-28.obj      the airframe: the fuselage, the wings, the undercarriage, the cowl and oil
+                       tank, the two Vickers with their ammunition chutes, and the cockpit, less the
+                       parts below
+  aileron-left.obj     2,014 triangles (Aileron_left), and aileron-right.obj, 2,014: on the lower
+                       wing alone, as the Nieuport 28's were, each about its node's pivot, on the line
+                       of the pivot's own x axis, at 1.23 +/-2.761 -0.150, 20 degrees either way
+  elevator.obj         1,442 (Elevator, and its horn, Elevator_hook), about y at its node's pivot,
+                       -2.247 0 0.456, 22.5 degrees either way
+  rudder.obj             514 (Rudder, and its horns, Rudder_hooks), about z at its node's pivot,
+                       -2.383 0 0.684, 25 degrees either way; its cables (Rudder_control_L and _R),
+                       which the FBX swings by bones, stay in the airframe
+  propeller.obj        3,712 (Propeller), the blades, about the hub at the origin
+  propeller-hub.obj  103,024 (Motor), the Gnome 9N Monosoupape, whose cylinders and crankcase turn with
+                       its propeller, about the hub at the origin
+The hub, the propeller node's pivot, is at 3.075 0 0.255 in nieuport-28.obj's coordinates, and the
+propeller, 2.48 m across, spins about x. The airframe and the parts hold every triangle converted,
+corner for corner, which the script proves each time it runs. Each part's pivot is the model's own:
+the author placed a pivot at each hinge, and the script reads it from the node.
+
+The materials. The FBX's are V-Ray's, and name only their bump maps, which are the specular maps, so
+the script names each one's maps from the textures folder. Its ten materials become these:
+  fuselage       Fusulage, Fusulage_metal: Fuselage_Color and Fuselage_Specular (the fuselage, the
+                 tail, the struts, the propeller and the tyres)
+  wings          Wings-Motor, Engine: Wings-Motor_Color and _Specular (the wings, the tailplane and
+                 elevator, the inside of the fuselage and the rotary)
+  gear           Front-gear: Front_Gear_Color and _Specular (the cowl, the undercarriage and wheels,
+                 the oil tank and the fittings)
+  cockpit        Cockpit, Cockpit_Metall: Cockpit_Color and _Specular
+  vickers        Steel_MG: Vickers_Spec, its only map, darkened to 55 per cent for the diffusemap, of
+                 blued steel
+  ammo, chute    Copper: Ammo_Delivery_Diff; Steel_01: Ammo_Delivery_Spec darkened as the guns' are;
+                 both with Ammo_Delivery_Spec and _Bump
+  wood           Wood_p, the guns' wooden grips: TUTASH.JPG, 256 by 241, the "varnished wood
+                 (diffuse)" that the FBX embeds and that assimp does not tie to the material,
+                 repeated as the grips' texture coordinates (-129 to -117) repeat it
+  screen_glass   Glas2, the windscreen: the texels of Fuselage_Color under it, a grimy pane whose
+                 alpha is 103 to 255 (40 to 100 per cent), cropped into a texture of its own, 559 by
+                 736, its texture coordinates moved onto the crop; blended (surface "blend_100") with
+                 a glint
+  glass          Glas, the instruments' glasses: a pale pane at the FBX's opacity, 10 per cent,
+                 blended with a glint
+Each colour map is the diffusemap and each specular map the specularmap, resized by Lanczos to 2048
+pixels. The normal maps are made by the script from the author's bump maps (the specular maps, and
+the ammunition's own, Ammo_Delivery_Bump): the bump's relief less a 4-texel Gaussian blur of itself, its slope times 6, in Quetoo's
+convention (green down the image), confined to the texels that the material's faces use, the others
+filled from the nearest such texel before the slope is taken so that no island's edge is a step. At
+512 px they tilt 1.7 degrees on average, 6.5 at the 95th percentile, as the Nieuport 17's do.
+acmaterials.py, run with --authored, keeps them, makes every opaque texture a JPEG, and sets the
+hardness of each material to 3.
+
+The livery is the model's own, its default: a 94th Aero Squadron machine, the Hat in the Ring on each
+side of the fuselage, the American roundels and N 6160 on the rudder's stripes. It has no other.
+
+The pilot is the shared pilot model, target/aces/players/pilot, in its skin, players/pilot/default.
+Its seat, the first of aircraft.json's, is 1.35 0 0.1, convert.py's SEAT: the model's back against the
+seat's back, at x 0.96, on the leather cushion, whose top is at z 0.16, its heels by the rudder bar,
+at x 1.9. model.cfg puts the eye at the pilot model's eyes, 1.23 0 0.965, 10 cm over the windscreen,
+the head in the upper wing's cut-out behind its trailing edge. Nothing is internal (model.cfg): the
+cockpit's material is seen from outside, through the cockpit's opening.
+
+The guns are both on the left, as they were: the upper Vickers on the decking, its muzzle at 2.71 0.2
+0.739, and the lower in the cowl's side, at 2.526 0.475 0.511. acbreak.py's cut is set at 0.56 m for
+this aircraft, beyond the lower gun, which it would otherwise take with the left wing. The main wheels
+are at 2.085 +/-0.806, their axle at z -0.909, their tyres 0.32 m in radius and 1.61 m apart, the skid's
+lowest point at -2.233 0 -0.104, so that the aircraft stands 14.6 degrees nose up.
+
+Converted with scripts/aces/aircraft/nieuport-28/convert.sh (Python 3.14, with numpy, scipy and
+Pillow, and assimp 6.0), which reads the download from ACES_SOURCES/nieuport-n28 and writes into this
+checkout's target, as acwheels.py and acbreak.py, which it runs after the conversion, lift parts only
+there; then acmaterials.py. With Q this checkout:
+
+    ACES_PYTHON=~/Coding/quetoo/src/tools/.venv/bin/python3 $Q/scripts/aces/aircraft/nieuport-28/convert.sh
+
+The wheels of nieuport-28 are lifted out of nieuport-28.obj, by scripts/aces/acwheels.py, into OBJs
+of their own: wheels (11948 triangles, radius 0.31991 m). They are the tyres, which are found as the
+meshes that are flat round discs with their axle along y, down at the airframe's lowest point, and
+what lies within each tyre's own cylinder: the spokes, the covers and the hub. The axle between the
+wheels, its fairing, the legs and the struts stay in the airframe. The parts of its aircraft.json
+say where each axle is (its pivot and axis, in the airframe's coordinates) and the radius of its
+tyres, which the client game divides the distance that the aircraft rolls by to turn them. Each
+part's faces are the airframe's own, unchanged, in its coordinates and materials, and the airframe
+is the same less them: the script proves it, face for face, before it writes either. Run in the
+data's checkout, with Q its path, after acparts.py:
+    python3 $Q/scripts/aces/acwheels.py WORK nieuport-28
+
+The wings and tail of nieuport-28 are lifted out of nieuport-28.obj, by scripts/aces/acbreak.py,
+into OBJs of their own: wing-left (9476 triangles); wing-right (9073 triangles); tail (3051
+triangles). They are found by where they lie: the tail is every face aft of x = -1.6 m, the wings
+every other face more than 0.56 m to a side of the centre line, so that the fuselage, its centre
+section and cabane, the engine and the undercarriage stay in the airframe. A wing carries its
+interplane struts, wires, guns and engine nacelles. The parts of its aircraft.json give each a
+pivot, at its centre of mass, which it tumbles about when it separates, and the control surfaces and
+wheels that lie within it are nested in it, so that they go with it. Each part's faces are the
+airframe's own, unchanged, in its coordinates and materials, and the airframe is the same less them:
+the script proves it, face for face, before it writes either. Run in the data's checkout, with Q its
+path, after acparts.py and acwheels.py:
+    python3 $Q/scripts/aces/acbreak.py WORK nieuport-28

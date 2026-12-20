@@ -1,0 +1,8 @@
+{
+	diffusemap aircraft/nieuport-28/wings
+	normalmap aircraft/nieuport-28/wings_norm
+	specularmap aircraft/nieuport-28/wings_spec
+	roughness 1
+	hardness 3
+	specularity 1
+}

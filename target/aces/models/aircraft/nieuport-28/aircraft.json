@@ -1,0 +1,81 @@
+{
+  // Nieuport 28 C.1, Gnome 9N Monosoupape rotary, 119 kW (160 hp), its ailerons on the lower wing
+  // alone and its two Vickers offset to the left, one on the decking and one low on the cowl's side.
+  // Its loaded mass of 737 kg (1,625 lb), wing area of 19.97 m^2 (215 square feet), maximum speed of
+  // 196 km/h (122 mph, at 2,000 m) and fuel of 30 US gallons are the published ones (Bowers); its
+  // model's wings measure 16.7 m^2 in plan. Its stalling and climbing speeds, rates and g limit are
+  // estimates.
+  "title": "Nieuport 28",
+  "faction": "entente",
+  // Empty 542 kg: its loaded mass less its crew, fuel, bullets and bombs (published: 532 kg empty).
+  "mass": 737,
+  "emptyMass": 542,
+  "crew": 1,
+  "bullets": 500,
+  "wingArea": 19.97,
+  "bounds": { "mins": [-3.19, -3.19, -1.23], "maxs": [3.19, 3.19, 1.23] },
+  "engine": "gnome-monosoupape",
+  "power": 119,
+  "fuel": 114,
+  "stallSpeed": 21,
+  "maxSpeed": 54.4,
+  // Climb: 3,000 m in 11 min 30 s and a ceiling of 5,200 m (Bowers), 6.2 m/s at first. The 5,000 m
+  // in 21 min 15 s that others give would have it climb on to near 12,000 m, which no account of it
+  // bears out, and is not used.
+  "climbRate": 6.2,
+  "climbSpeed": 30,
+  "ceiling": 5200,
+  // The lowest that its engine's overspeed check allows; in a hard dive the fabric of its upper
+  // wing's leading edge was known to tear away.
+  "vne": 76,
+  "rollRate": 120,
+  "pitchRate": 95,
+  "yawRate": 45,
+  "gLimit": 5.5,
+  "crashSpeed": 4,
+  "wheels": [2.085, 0, -1.229],
+  "skid": [-2.233, 0, -0.104],
+  "track": 1.61,
+  "propellers": [
+    { "model": "propeller", "hub": [3.075, 0, 0.255], "spin": 1, "radius": 1.239 }
+  ],
+  "guns": [
+    { "gun": "vickers", "muzzle": [2.71, 0.2, 0.739] },
+    { "gun": "vickers", "muzzle": [2.526, 0.475, 0.511] }
+  ],
+  "seats": [ { "origin": [1.35, 0, 0.1] } ],
+  "hitBoxes": [
+    { "zone": "pilot", "mins": [0.93, -0.27, 0.02], "maxs": [1.87, 0.27, 1.02] },
+    { "zone": "engine", "mins": [2.44, -0.51, -0.26], "maxs": [3.1, 0.51, 0.76] },
+    { "zone": "elevator", "mins": [-2.74, -1.41, 0.43], "maxs": [-1.6, 1.41, 0.55] },
+    { "zone": "rudder", "mins": [-3.19, -0.12, 0.14], "maxs": [-2.0, 0.12, 1.23] },
+    { "zone": "ailerons", "mins": [0.84, 1.7, -0.21], "maxs": [1.26, 3.83, -0.1] },
+    { "zone": "ailerons", "mins": [0.84, -3.83, -0.21], "maxs": [1.26, -1.7, -0.1] },
+    { "zone": "airframe", "mins": [-2.39, -0.5, -0.26], "maxs": [2.44, 0.5, 0.75] },
+    { "zone": "airframe", "mins": [0.85, -4.05, -0.2], "maxs": [2.42, 4.05, 1.21] }
+  ],
+  "parts": [
+    { "name": "wing-left", "model": "wing-left.obj", "break": "left", "pivot": [1.65617, 2.12154, 0.64608],
+      "rest": 1.60033, "radius": 2.312,
+      "parts": [
+        { "name": "aileron-left", "model": "aileron-left.obj", "driver": "aileron",
+          "pivot": [1.23, 2.7606, -0.1504], "axis": [0, 0.9998, -0.0175], "travel": [[-1, 20], [1, -20]] }
+      ] },
+    { "name": "wing-right", "model": "wing-right.obj", "break": "right",
+      "pivot": [1.65574, -2.11731, 0.64491], "rest": 1.59916, "radius": 2.30831,
+      "parts": [
+        { "name": "aileron-right", "model": "aileron-right.obj", "driver": "aileron",
+          "pivot": [1.23, -2.7606, -0.1504], "axis": [0, 0.9998, 0.0175], "travel": [[-1, -20], [1, 20]] }
+      ] },
+    { "name": "tail", "model": "tail.obj", "break": "tail", "pivot": [-1.98687, 0, 0.41371], "rest": 0.5221,
+      "radius": 1.27589,
+      "parts": [
+        { "name": "elevator", "model": "elevator.obj", "driver": "elevator", "pivot": [-2.2467, 0, 0.4561],
+          "axis": [0, 1, 0], "travel": [[-1, -22.5], [1, 22.5]] },
+        { "name": "rudder", "model": "rudder.obj", "driver": "rudder", "pivot": [-2.3832, 0, 0.6838],
+          "axis": [0, 0, 1], "travel": [[-1, -25], [1, 25]] }
+      ] },
+    { "name": "wheels", "model": "wheels.obj", "driver": "wheels", "pivot": [2.08537, 0, -0.90894],
+      "axis": [0, 1, 0], "radius": 0.31991 }
+  ]
+}
