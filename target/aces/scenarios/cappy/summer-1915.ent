@@ -46,7 +46,11 @@
 
 {
 	"classname" "worldspawn"
-	"message" "The Somme, summer 1915"
+	"message" "Balloon Bust: Summer 1915"
+	"objective_limit" "20"
+	"brief" "Bring down the kite balloons, both teams'.
+Each one an enemy pilot downs scores 5 objective points for their team.
+Four completes the objective; 20 objective points ends the match."
 	"season" "summer"
 	"time" "09:30"
 	"sky" "clear"
@@ -60,6 +64,16 @@
 	"cloud_seed" "1915"
 	"ai" "Hawker Immelmann Boelcke"
 }
+
+// Mission, Balloon Bust: the kite balloons of both teams are its members. Each one an enemy pilot brings
+// down is progress toward it, scoring 5 objective points. The first team to four completes it.
+{
+	"classname" "func_objective"
+	"name" "Balloon Bust"
+	"points" "5"
+	"count" "4"
+}
+
 
 {
 	"classname" "misc_balloon_team1"
@@ -76,6 +90,7 @@
 	"origin" "-3400 400 1500"
 	"angle" "180"
 	"height" "700"
+	"objective" "Balloon Bust"
 }
 
 {
@@ -83,6 +98,7 @@
 	"origin" "-2600 2900 1500"
 	"angle" "160"
 	"height" "700"
+	"objective" "Balloon Bust"
 }
 
 {
@@ -90,6 +106,7 @@
 	"origin" "3300 100 1500"
 	"angle" "180"
 	"height" "700"
+	"objective" "Balloon Bust"
 }
 
 {
@@ -97,6 +114,7 @@
 	"origin" "2600 2600 1500"
 	"angle" "200"
 	"height" "700"
+	"objective" "Balloon Bust"
 }
 
 {

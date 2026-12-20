@@ -35,7 +35,11 @@
 
 {
 	"classname" "worldspawn"
-	"message" "The Somme by night, autumn 1918"
+	"message" "Aerodrome Raid by Night: Autumn 1918"
+	"objective_limit" "20"
+	"brief" "Bomb the enemy's airfields until they close.
+Each field closed scores 5 objective points for your team.
+Closing two completes the objective; 20 objective points ends the match."
 	"season" "autumn"
 	"time" "21:00"
 	"moon" "full"
@@ -49,6 +53,16 @@
 	"cloud_top" "2200"
 	"cloud_seed" "1918"
 }
+
+// Mission, Aerodrome Raid: the four airfields are its members. Closing an enemy field by bombing it is
+// progress toward it, scoring 5 objective points. The first team to close two completes it.
+{
+	"classname" "func_objective"
+	"name" "Aerodrome Raid"
+	"points" "5"
+	"count" "2"
+}
+
 
 {
 	"classname" "misc_balloon_team1"
@@ -64,24 +78,28 @@
 	"classname" "func_aerodrome_team1"
 	"targetname" "bertangles"
 	"aircraft" "handley-page-o400"
+	"objective" "Aerodrome Raid"
 }
 
 {
 	"classname" "func_aerodrome_team1"
 	"targetname" "air_chuignes"
 	"aircraft" "sopwith-camel"
+	"objective" "Aerodrome Raid"
 }
 
 {
 	"classname" "func_aerodrome_team2"
 	"targetname" "cappy"
 	"aircraft" "gotha-g5"
+	"objective" "Aerodrome Raid"
 }
 
 {
 	"classname" "func_aerodrome_team2"
 	"targetname" "air_dompierre"
 	"aircraft" "fokker-d7"
+	"objective" "Aerodrome Raid"
 }
 
 // The guns, which scripts/aces/cappy_guns.py stands at cappy's gun sites beside its roads

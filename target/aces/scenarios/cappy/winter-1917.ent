@@ -50,7 +50,11 @@
 
 {
 	"classname" "worldspawn"
-	"message" "The Somme, winter 1917"
+	"message" "War on the Western Front: Winter 1917"
+	"objective_limit" "40"
+	"brief" "The balloons, the patrol and the airfields all count toward the match.
+Bring down the kite balloons, hold the combat air patrol and bomb the enemy's fields.
+The first team to 40 objective points wins. Kills count toward your score, not the objectives."
 	"season" "winter"
 	"time" "14:30"
 	"wind_speed" "4"
@@ -72,6 +76,40 @@
 	"ai" "Guynemer Fonck Richthofen Voss"
 }
 
+// Mission, Balloon Bust: the kite balloons of both teams are its members. Each one an enemy pilot brings
+// down is progress toward it, scoring 5 objective points. The first team to four completes it.
+{
+	"classname" "func_objective"
+	"name" "Balloon Bust"
+	"points" "5"
+	"count" "4"
+}
+
+// Mission, Combat Patrol: the front's combat air patrol is its member. A team holding it scores 5 objective
+// points for each minute, and the first team to ten minutes completes the objective.
+{
+	"classname" "func_objective"
+	"name" "Combat Patrol"
+	"points" "5"
+	"count" "10"
+}
+{
+	"classname" "func_cap"
+	"name" "Front"
+	"origin" "400 0 2000"
+	"objective" "Combat Patrol"
+}
+
+// Mission, Aerodrome Raid: the four airfields are its members. Closing an enemy field by bombing it is
+// progress toward it, scoring 5 objective points. The first team to close two completes it.
+{
+	"classname" "func_objective"
+	"name" "Aerodrome Raid"
+	"points" "5"
+	"count" "2"
+}
+
+
 {
 	"classname" "misc_balloon_team1"
 	"remove" "1"
@@ -87,6 +125,7 @@
 	"origin" "-3400 400 1500"
 	"angle" "45"
 	"height" "800"
+	"objective" "Balloon Bust"
 }
 
 {
@@ -94,6 +133,7 @@
 	"origin" "-4300 -2600 1500"
 	"angle" "25"
 	"height" "800"
+	"objective" "Balloon Bust"
 }
 
 {
@@ -101,6 +141,7 @@
 	"origin" "3300 100 1500"
 	"angle" "45"
 	"height" "800"
+	"objective" "Balloon Bust"
 }
 
 {
@@ -108,30 +149,35 @@
 	"origin" "4300 -2900 1500"
 	"angle" "25"
 	"height" "800"
+	"objective" "Balloon Bust"
 }
 
 {
 	"classname" "func_aerodrome_team1"
 	"targetname" "bertangles"
 	"aircraft" "nieuport-17 spad-s7 airco-dh2 sopwith-triplane caudron-g4"
+	"objective" "Aerodrome Raid"
 }
 
 {
 	"classname" "func_aerodrome_team1"
 	"targetname" "air_chuignes"
 	"aircraft" "nieuport-17 spad-s7 airco-dh2 sopwith-triplane"
+	"objective" "Aerodrome Raid"
 }
 
 {
 	"classname" "func_aerodrome_team2"
 	"targetname" "cappy"
 	"aircraft" "albatros-d3 halberstadt-d3 albatros-b2"
+	"objective" "Aerodrome Raid"
 }
 
 {
 	"classname" "func_aerodrome_team2"
 	"targetname" "air_dompierre"
 	"aircraft" "albatros-d3 halberstadt-d3"
+	"objective" "Aerodrome Raid"
 }
 
 // The guns, which scripts/aces/cappy_guns.py stands at cappy's gun sites beside its roads

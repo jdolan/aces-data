@@ -35,7 +35,11 @@
 
 {
 	"classname" "worldspawn"
-	"message" "The Somme, autumn 1915"
+	"message" "Combat Patrol: Autumn 1915"
+	"objective_limit" "75"
+	"brief" "Hold the front's combat air patrol: the team with more aircraft in it holds it.
+Each minute held scores 5 objective points. Ten minutes completes the objective.
+75 objective points ends the match."
 	"season" "autumn"
 	"time" "11:00"
 	"sky" "overcast"
@@ -50,6 +54,22 @@
 	"cloud_top" "2000"
 	"cloud_seed" "1915"
 }
+
+// Mission, Combat Patrol: the front's combat air patrol is its member. A team holding it scores 5 objective
+// points for each minute, and the first team to ten minutes completes the objective.
+{
+	"classname" "func_objective"
+	"name" "Combat Patrol"
+	"points" "5"
+	"count" "10"
+}
+{
+	"classname" "func_cap"
+	"name" "Front"
+	"origin" "400 0 2000"
+	"objective" "Combat Patrol"
+}
+
 
 {
 	"classname" "func_aerodrome_team1"
