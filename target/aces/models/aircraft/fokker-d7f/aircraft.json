@@ -7,9 +7,9 @@
   // in 1.8 min, 2,000 m in 4.0, 3,000 m in 7.0, 5,000 m in 14.0 and 6,000 m in 18.7 (Herris and
   // Leckscheid), and its ceiling of 6,400 to 7,000 m, 7,000 here. Its published 9.5 m/s at first,
   // which falls to 7.6 between 1,000 and 2,000 m, below its full-throttle height, may owe something
-  // to the up to 240 hp that the engine gave low down for short periods (Gray and Thetford): 7.8 m/s
-  // here, which it holds to that height, and which flies its times to every height from 2,000 m
-  // within a tenth or so. Estimated: its mass, which is the D.VII's, 906 kg, no D.VIIF mass having
+  // to the up to 240 hp that the engine gave low down for short periods (Gray and Thetford). Its published 9.5 m/s at first is not held here: at 150 kW the fit overshoots, 
+  // climbing 11.6 m/s at 33 m/s, not 28, and at 8.0 m/s its vertical climb slows below the half-stall
+  // test. So 7.8 m/s here, the most its power and the tests allow, and it flies its times from 2,000 m. Estimated: its mass, which is the D.VII's, 906 kg, no D.VIIF mass having
   // been found; its stall, rates, never-exceed speed, g limit, climbing speed and fuel, which are the
   // D.VII's too.
   "title": "Fokker D.VIIF",

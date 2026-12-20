@@ -16,9 +16,8 @@
   "stallSpeed": 21,
   "maxSpeed": 43.3,
   // Climb: 2,000 m in 8 min 30 s and 3,000 m in 15 (Davilla and Soltan), and a ceiling of 4,500 to
-  // 5,500 m: 4.9 m/s at first, and 4.2 here, as a faster climb at its slow top speed leaves it too
-  // little power to spare near that speed to keep station as a wingman; and 4,800 m.
-  "climbRate": 4.2,
+  // 5,500 m: 4.9 m/s at first, the published figure, as the strawman; and 4,800 m.
+  "climbRate": 4.9,
   "climbSpeed": 28,
   "ceiling": 4800,
   "vne": 65,
