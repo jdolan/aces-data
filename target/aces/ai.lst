@@ -411,7 +411,7 @@
 {
 	name Voss
 	skin pilot/default
-	aircraft "fokker-dr1/voss albatros-d5/default albatros-d3/default"
+	aircraft "fokker-dr1/voss albatros-d5/default albatros-d3/voss"
 	team "Central Powers"
 	guid de9d47ee-86f5-4998-a030-30954e47c317
 	skill 0.90

@@ -42,7 +42,11 @@
    "gloss_median": 130.7,
    "spec_mean": 0.251
   },
-  "specularity": 3.25
+  "specularity": 3.25,
+  "voss": {
+   "gloss_median": 130.7,
+   "spec_mean": 0.251
+  }
  },
  "int-wood": {
   "classes": {
@@ -92,6 +96,10 @@
    "gloss_median": 12.3,
    "spec_mean": 0.09
   },
-  "specularity": 1.25
+  "specularity": 1.25,
+  "voss": {
+   "gloss_median": 12.3,
+   "spec_mean": 0.09
+  }
  }
 }
