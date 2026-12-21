@@ -1,0 +1,8 @@
+{
+	diffusemap aircraft/bristol-scout/bscoutcp
+	roughness 2
+	hardness 1
+	specularity 2.75
+	normalmap aircraft/bristol-scout/bscoutcp_norm
+	specularmap aircraft/bristol-scout/bscoutcp_spec
+}

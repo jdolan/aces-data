@@ -1,0 +1,7 @@
+{
+	diffusemap aircraft/bristol-scout/glass_8c9098
+	roughness 0
+	hardness 3
+	specularity 6
+	surface "blend_100"
+}

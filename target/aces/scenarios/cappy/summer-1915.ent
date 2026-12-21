@@ -120,13 +120,13 @@ Four completes the objective; 20 objective points ends the match."
 {
 	"classname" "func_aerodrome_team1"
 	"targetname" "bertangles"
-	"aircraft" "airco-dh2 caudron-g3"
+	"aircraft" "bristol-scout airco-dh2 caudron-g3"
 }
 
 {
 	"classname" "func_aerodrome_team1"
 	"targetname" "air_chuignes"
-	"aircraft" "airco-dh2"
+	"aircraft" "bristol-scout airco-dh2"
 }
 
 {

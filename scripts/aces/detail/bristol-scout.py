@@ -1,0 +1,20 @@
+"""The Bristol Scout: what each texel is made of, and where it is worn and dirtied. See acdetail.py.
+
+Its Le Rhone 9C throws its castor oil aft under the cowl and along the fuselage's aluminium panels; its
+cylinders share their texels, as its two Lewis guns share theirs, and its cockpit's walls, floor and
+controls share BScoutCp.png: each is laid in the texture."""
+from shared import COAMING, FG, from_surfaces, places
+
+AIRCRAFT = 'bristol-scout'
+
+globals().update(places(AIRCRAFT, rotary=True))
+PATCHES = 5
+
+SKINS = {
+    'bristol1': dict(classes=from_surfaces(*FG)),
+    'bristol2': dict(classes=from_surfaces()),
+    'bscoutcp': dict(classes=from_surfaces(), positional=False),
+    'lerhone-9c': dict(classes=['iron'], positional=False, oil=1.0),
+    'lewis3': dict(classes=['blued'], positional=False),
+    'coaming': COAMING,
+}
