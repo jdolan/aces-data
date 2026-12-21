@@ -1,0 +1,6 @@
+{
+	diffusemap aircraft/bristol-scout/cockpitmisc
+	roughness 2
+	hardness 3
+	specularity 2.5
+}

@@ -1,0 +1,11 @@
+Creative Commons Attribution-NonCommercial-ShareAlike 3.0 Unported (CC BY-NC-SA 3.0)
+https://creativecommons.org/licenses/by-nc-sa/3.0/
+
+FlightGear's Bristol-Scout holds this licence as its LICENCE.txt. Its Bristol-Scout-set.xml credits its
+authors: "LesterBoffo FDM/3D Models/Texturing from FS-WWI artists 3DP-ArgonV": Lester Boffo (its flight
+model, 3D model and textures), the artists of Fighter Squadron-WWI and ArgonV, whose 3D model and
+textures it was made from. It came as Bristol-Scout.zip, its model dated November 2017.
+
+The models, textures and liveries here are made from it, and are under the same licence.
+
+Credit: Lester Boffo, ArgonV, and the artists of Fighter Squadron-WWI.

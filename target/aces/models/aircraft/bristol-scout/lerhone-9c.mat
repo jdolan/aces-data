@@ -1,0 +1,8 @@
+{
+	diffusemap aircraft/bristol-scout/lerhone-9c
+	roughness 2
+	hardness 1
+	specularity 3.25
+	normalmap aircraft/bristol-scout/lerhone-9c_norm
+	specularmap aircraft/bristol-scout/lerhone-9c_spec
+}

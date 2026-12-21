@@ -50,7 +50,7 @@ each nesting the parts it turns in its own "parts" (aces-sources' plans/aircraft
 Usage: python3 scripts/aces/acparts.py WORK [name ...]
   WORK  a scratch directory; each aircraft is staged in WORK/<name>/ (its OBJs, and a copy of its
         aircraft.json with the new parts) and, once proved, its *.obj are copied into the data and
-        its parts written into the data's aircraft.json. With no names, all 16.
+        its parts written into the data's aircraft.json. With no names, all 17.
   --stage-only   stage and prove, and write nothing to the data.
 Needs numpy and Pillow (for ac2obj.py, whose AC3D reader this uses).
 """
@@ -90,6 +90,7 @@ MODELS = {
     'raf-se5a': ('se5a/dl/x/RAF-S-E-5/Models/se5.ac', 'se5a/dl/x/RAF-S-E-5/Models/se5.xml'),
     'spad-s7': ('aircraft/fg/Aircraft/SPAD-VII/Models/spadvii.ac', 'aircraft/fg/Aircraft/SPAD-VII/Models/spadvii.xml'),
     'ansaldo-sva5': ('sva5/dl/x/Ansaldo-SVA5/Models/sva5.ac', 'sva5/dl/x/Ansaldo-SVA5/Models/sva5.xml'),
+    'bristol-scout': ('bristol-scout/dl/Bristol-Scout/Models/bristol-scout.ac', 'bristol-scout/dl/Bristol-Scout/Models/BristolScoutD.xml'),
 }
 
 # Linkages, wires and rods are left in the airframe if an animation of their own moves them.
@@ -97,9 +98,10 @@ LINKAGE = re.compile(r'cable|wire|liaison|barre|axes|link|rod|tringle', re.I)
 
 # Objects that FlightGear animates with a surface's property and that are not surfaces: the Camel's
 # rudder bar is in its cockpit, and the DH.2's elevators are a plate on its nose that its control
-# linkage turns, and the D.III's stick and rudder bar are in its cockpit. (The cockpit's controls are a
-# later part's.)
-SKIP = {'sopwith-camel': {'rudder_bar'}, 'airco-dh2': {'elevators'}, 'albatros-d3': {'YokeElev', 'rudderbar'}}
+# linkage turns, and the D.III's and the Bristol Scout's sticks and rudder bars are in their cockpits.
+# (The cockpit's controls are a later part's.)
+SKIP = {'sopwith-camel': {'rudder_bar'}, 'airco-dh2': {'elevators'}, 'albatros-d3': {'YokeElev', 'rudderbar'},
+        'bristol-scout': {'joystick', 'rudderbar'}}
 
 TOLERANCE = 4e-5                                                        # metres, between a position and its match
 CELL = 1e-3
