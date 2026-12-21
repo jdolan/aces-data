@@ -20,11 +20,13 @@
   // Maximum speed 222 km/h (138 mph, 61 m/s) at sea level, the figure most sources give (migflug,
   // aergistal, acepilots); the 144 mph some give is not found in the sources.
   "maxSpeed": 61,
-  // Climb: as the 150 hp S.E.5, 6,500 ft in 8 min, 10,000 ft in 14 min 15 s and 15,000 ft in 29 min
-  // 30 s, and a ceiling of 17,000 ft (Bruce), 5.0 m/s at first.
-  "climbRate": 5,
+  // Climb: as the 200 hp Hispano S.E.5a, 6,500 ft in 6 min (Bruce) and 10,000 ft in 10 min 20 s, or
+  // 11 min 20 s by other sources; its ceilings are published from 17,000 to 22,000 ft, the 22,000 ft
+  // (6,700 m) for the 200 hp Hispano. It takes the best: 6.4 m/s at first, which climbs to 6,500 ft
+  // in 6 min 7 s and to 10,000 ft in 10 min 33 s. It had flown the 150 hp S.E.5's slower times.
+  "climbRate": 6.4,
   "climbSpeed": 32,
-  "ceiling": 5200,
+  "ceiling": 6700,
   "vne": 90,
   "rollRate": 100,
   "pitchRate": 80,

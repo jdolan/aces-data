@@ -1,9 +1,13 @@
 {
-  // Fokker D.VII, Mercedes D.IIIa, 134 kW (180 hp), its ailerons on the upper wing alone. Its
-  // mass, wing area and maximum speed are the published ones, for the 170 hp engine's 906 kg,
-  // 20.5 m^2 and 189 km/h. Its climb: 1,000 m in 4 min, 3,000 m in 13 min 48 s and 5,000 m in 38 min
-  // 5 s (Gray's Profile), 4.5 m/s at first; its ceiling, published as 6,000 m, is 5,200 m, which
-  // the times bear out better, and below which the D.VIIF's BMW gives more power at every height.
+  // Fokker D.VII, Mercedes D.IIIa, 134 kW (180 hp), its ailerons on the upper wing alone, balanced
+  // by horns at its tips. Its mass, wing area and maximum speed are the published ones, for the
+  // 170 hp engine's 906 kg, 20.5 m^2 and 189 km/h. Its published climbs differ: 1,000 m in 4 min,
+  // 3,000 m in 13 min 48 s and 5,000 m in 38 min 5 s (Gray's Profile); or 1,000 m in 3 min 48 s and
+  // 3,000 m in 12 min. It takes the best at 3,000 m, 12 min, and its published ceiling of 6,000 m:
+  // 5.75 m/s at first, which climbs to 1,000 m in 3 min 10 s, a little ahead of the published
+  // times there, and to 3,000 m in 11 min 55 s. Its thick wing's lift gives its low stall, an
+  // estimate; its roll, also an estimate, is a little above the Albatros D.III's, for its balanced
+  // ailerons.
   "title": "Fokker D.VII",
   "faction": "central",
   // Empty 722 kg: its loaded mass less its crew, fuel, bullets and bombs.
@@ -18,11 +22,11 @@
   "fuel": 100,
   "stallSpeed": 21,
   "maxSpeed": 52.5,
-  "climbRate": 4.5,
+  "climbRate": 5.75,
   "climbSpeed": 28,
-  "ceiling": 5200,
+  "ceiling": 6000,
   "vne": 70,
-  "rollRate": 90,
+  "rollRate": 110,
   "pitchRate": 70,
   "yawRate": 40,
   "gLimit": 5.5,
