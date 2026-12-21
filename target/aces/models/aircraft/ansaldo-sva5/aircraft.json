@@ -3,14 +3,15 @@
   // would be
   "title": "Ansaldo SVA.5",
   "faction": "entente",
-  // Empty 721 kg: its loaded mass less its crew, fuel, bullets and bombs.
-  // Bombs: 20 lb (9.1 kg) bombs, as the Camel carried (estimate for this type).
+  // Empty 725 kg: its loaded mass less its crew, fuel, bullets and bombs.
+  // Bombs: four of 8 kg, a stand-in: no source names its bombs.
   "mass": 1050,
-  "emptyMass": 721,
+  "emptyMass": 725,
   "crew": 1,
   "bullets": 500,
-  "bombMass": 9.1,
-  "maxBombs": 4,
+  "bombLoads": [
+    { "bomb": "8kg", "count": 4 }
+  ],
   "wingArea": 26.9,
   "bounds": { "mins": [-4.55, -4.55, -1.69], "maxs": [4.55, 4.55, 1.69] },
   "engine": "spa-6a",

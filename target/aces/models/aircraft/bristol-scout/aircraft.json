@@ -1,0 +1,97 @@
+{
+  // Bristol Scout C, Le Rhone 9C rotary, 60 kW (80 hp), as the later Cs had it (the first, the 80 hp
+  // Gnome Lambda), on FlightGear's Scout D by Lester Boffo, with the FS-WWI artists and ArgonV
+  // (target/aces/docs/models-bristol-scout.txt), which differs from a C in little but its cowling. The
+  // Scout C reached the RFC in France early in 1915, and none was sent to the squadrons in France
+  // after the summer of 1916; the Scout D, with the Monosoupape, is bristol-scout-d. Published, for
+  // the Scout D with the same 80 hp Le Rhone (Barnes, Bristol Aircraft since 1910), as the C's own
+  // figures are scarcer: its loaded mass of 1,195 lb (542 kg, which is the C's with the Le Rhone too),
+  // wing area of 198 sq ft (18.4 m^2), 94 mph (151 km/h) at sea level, 10,000 ft in 18 min 30 s,
+  // service ceiling of 16,000 ft (4,880 m) and endurance of 2 1/2 hours; a table of uncertain source
+  // gives 5,000 ft in 7 min.
+  // Its Lewis gun is the one on the mount over the upper wing, firing over the propeller, which
+  // FlightGear's model fires. Its other, on the left of the cockpit and angled outward past the
+  // propeller as Lanoe Hawker's was, is drawn and does not fire.
+  // Estimated: its stall, the lightest-loaded wing of the scouts, as the Dr.I's; its roll, pitch and
+  // yaw, as the Nieuport 11's, of its span and engine, with ailerons on both its wings; its never-
+  // exceed speed, g limit and climbing speed; and its fuel, which its endurance burns at full power in
+  // a little over two hours.
+  "title": "Bristol Scout C",
+  "faction": "entente",
+  // Empty 389 kg (published 358 kg): its loaded mass less its crew, fuel, bullets and bombs.
+  "mass": 542,
+  "emptyMass": 389,
+  "crew": 1,
+  "bullets": 500,
+  "wingArea": 18.4,
+  "bounds": { "mins": [-3.17, -3.17, -1.46], "maxs": [3.17, 3.17, 1.46] },
+  "engine": "le-rhone-9c",
+  "power": 60,
+  "fuel": 75,
+  "stallSpeed": 18,
+  "maxSpeed": 42,
+  // Fitted to the published times: 5,000 ft in 7.1 min and 10,000 ft in 18.0 min (check_Aces_BristolScout)
+  "climbRate": 4.2,
+  "climbSpeed": 27,
+  "ceiling": 4880,
+  "vne": 62,
+  "rollRate": 130,
+  "pitchRate": 100,
+  "yawRate": 50,
+  "gLimit": 5.5,
+  "crashSpeed": 4,
+  "wheels": [2.073, 0, -1.462],
+  "skid": [-2.679, 0, -0.29],
+  "track": 1.55,
+  "propellers": [
+    { "model": "propeller", "hub": [3.083, -0.003, -0.007], "spin": 1, "radius": 1.21 }
+  ],
+  "guns": [
+    { "gun": "lewis", "muzzle": [2.37, 0, 1.33] }
+  ],
+  "seats": [ { "origin": [0.66465, -0.00255, -0.14412] } ],
+  "hitBoxes": [
+    { "zone": "pilot", "mins": [0.23, -0.27, -0.18], "maxs": [1.3, 0.27, 0.77] },
+    { "zone": "engine", "mins": [2.58, -0.51, -0.52], "maxs": [3.04, 0.51, 0.5] },
+    { "zone": "elevator", "mins": [-3.17, -1.6, 0.13], "maxs": [-2.55, 1.6, 0.38] },
+    { "zone": "rudder", "mins": [-3.17, -0.11, -0.06], "maxs": [-2.3, 0.11, 0.88] },
+    { "zone": "ailerons", "mins": [1.02, 2.48, 0.98], "maxs": [1.53, 3.74, 1.08] },
+    { "zone": "ailerons", "mins": [1.02, -3.74, 0.98], "maxs": [1.53, -2.48, 1.08] },
+    { "zone": "ailerons", "mins": [0.58, 2.48, -0.37], "maxs": [1.09, 3.74, -0.27] },
+    { "zone": "ailerons", "mins": [0.58, -3.74, -0.37], "maxs": [1.09, -2.48, -0.27] },
+    { "zone": "airframe", "mins": [-2.56, -0.51, -0.49], "maxs": [2.58, 0.51, 0.51] },
+    { "zone": "airframe", "mins": [0.58, -3.74, -0.45], "maxs": [2.45, 3.74, 1.14] }
+  ],
+  "parts": [
+    { "name": "wing-left", "model": "wing-left.obj", "break": "left", "pivot": [1.58473, 1.88142, 0.35302],
+      "rest": 1.03723, "radius": 1.99252,
+      "parts": [
+        { "name": "aileron-left", "model": "aileron-left.obj", "driver": "aileron",
+          "pivot": [1.5247, 3.3434, 1.0589], "axis": [-0.001, 0.9993, 0.0383],
+          "travel": [[-1, 12], [1, -12]] },
+        { "name": "aileron-left-2", "model": "aileron-left-2.obj", "driver": "aileron",
+          "pivot": [1.0887, 3.3434, -0.2921], "axis": [-0.0023, 0.9993, 0.0379],
+          "travel": [[-1, 12], [1, -12]] }
+      ] },
+    { "name": "wing-right", "model": "wing-right.obj", "break": "right",
+      "pivot": [1.58474, -1.87554, 0.35303], "rest": 1.03834, "radius": 2.00274,
+      "parts": [
+        { "name": "aileron-right", "model": "aileron-right.obj", "driver": "aileron",
+          "pivot": [1.5247, -3.3486, 1.0589], "axis": [0.001, 0.9993, -0.0383],
+          "travel": [[-1, -12], [1, 12]] },
+        { "name": "aileron-right-2", "model": "aileron-right-2.obj", "driver": "aileron",
+          "pivot": [1.0887, -3.3486, -0.2921], "axis": [0.0023, 0.9993, -0.0379],
+          "travel": [[-1, -12], [1, 12]] }
+      ] },
+    { "name": "tail", "model": "tail.obj", "break": "tail", "pivot": [-2.08952, 0.00194, 0.20843],
+      "rest": 0.49818, "radius": 1.51836,
+      "parts": [
+        { "name": "rudder", "model": "rudder.obj", "driver": "rudder", "pivot": [-2.5563, -0.0026, 0.1199],
+          "axis": [0, 0, 1], "travel": [[-1, -28], [1, 28]] },
+        { "name": "elevator", "model": "elevator.obj", "driver": "elevator",
+          "pivot": [-2.5573, -0.0026, 0.2549], "axis": [0, 1, 0], "travel": [[-1, -17], [1, 17]] }
+      ] },
+    { "name": "wheels", "model": "wheels.obj", "driver": "wheels", "pivot": [2.07405, 0, -1.09271],
+      "axis": [0, 1, 0], "radius": 0.37136 }
+  ]
+}

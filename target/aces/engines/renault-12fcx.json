@@ -1,6 +1,7 @@
 {
   "title": "Renault 12Fcx",
   "type": "inline",
+  "exhaust": "sides",
   "rpm": 1600,
   "rpmMax": 1750,
   "temperatureMin": 60,

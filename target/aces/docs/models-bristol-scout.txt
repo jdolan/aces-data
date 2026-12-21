@@ -1,0 +1,95 @@
+Bristol Scout, the 3D model of FlightGear's Bristol-Scout, a Scout D, by Lester Boffo (its flight model,
+3D model and textures), from the 3D model and textures of the FS-WWI artists and ArgonV, as its
+Bristol-Scout-set.xml credits them ("LesterBoffo FDM/3D Models/Texturing from FS-WWI artists
+3DP-ArgonV"), and its splash screen ("3D Model and textures from Fighter Squadron WWI sim"). It came as
+Bristol-Scout.zip, whose model is dated November 2017, with its licence in LICENCE.txt.
+
+Two aircraft fly it: bristol-scout, the Scout C with the 80 hp Le Rhone, whose directory holds it, and
+bristol-scout-d, the Scout D with the 100 hp Gnome Monosoupape, whose aircraft.json names it as its
+model, and which takes its parts, liveries and model.cfg. A C differed from this D in little but its
+cowling.
+
+bristol-scout.obj is Models/bristol-scout.ac, with the instruments that Models/instruments/panel.xml
+places in its cockpit: the rev counter, the altimeter, the airspeed indicator, the compass, the two
+magneto switches and the fuel valve. propeller.obj is its propeller, its hub and spinner and its
+Le Rhone 9C, which BristolScoutD.xml spins together, as a rotary's engine turns with its propeller.
+The whole aircraft measures 6.34 m long, 7.48 m in span and 2.92 m high, level. It was converted by
+scripts/aces/aircraft/bristol-scout/convert.sh, which runs scripts/aces/ac2obj.py:
+
+    python3 $Q/scripts/aces/ac2obj.py bristol-scout.ac $Q/target/aces/models/aircraft/bristol-scout \
+        bristol-scout --add fuelvalve.ac@0.224,-0.201,0.307 --add tach.ac@0.298,-0.151,0.349 \
+        --add mag_switch.ac@0.298,-0.195,0.248 --add mag_switch.ac@0.298,-0.253,0.248 \
+        --add alt.ac@0.298,0,0.280 --add compass.ac@0.157,0.27,-0.072 --add asi.ac@0.298,0.141,0.376 \
+        --propeller '^bristol-scout/(propeller|prophub|propbol|LeRhone-9C)$' \
+        --drop '^bristol-scout/propdisk$' --hub=-1.635,0,0
+
+The fuel valve is a copy turned -90 degrees in roll, as panel.xml turns it (scripts/aces/aircraft/acturn.py),
+and the compass a copy whose glass is a copy of its glass.png, which the rev counter's glass shares under a
+material of another transparency. Its hub is the centre of the blades' bounds, on the axis that
+BristolScoutD.xml spins them about. hub.sh converts the blades alone about the same hub, and
+scripts/aces/aircraft/hubsplit.py splits the rest from them, into propeller-hub.obj, which stays solid while
+the blades blur. Left out: the propeller's blur (propdisk), the pilot, the shadow and the effects. Nothing
+is decimated.
+
+It carries two Lewis guns, both kept: one on a mount over the upper wing, firing over the propeller, which
+is the gun FlightGear's model fires and the one that fires here, and one on the left of the cockpit,
+angled outward past the propeller, as Lanoe Hawker's Scout C carried its Lewis in July 1915.
+
+Its textures were 1024 texels square or less. Its skins, the fuselage, struts, wheels and propeller
+(Bristol1), the wings and tail (Bristol2), the cockpit (BScoutCp), the engine (Lerhone-9C) and the guns
+(Lewis3), and the cockpit's canvas and fittings and the instruments, are upscaled four times by Upscayl,
+to 2048 texels at most, by scripts/aces/aircraft/bristol-scout/upscale.sh. The skins' clean copies are in
+src/aces/aircraft/bristol-scout. scripts/aces/acleather.py gives the cockpit's rim (coaming, in a leather
+photograph of its own) the fleet's leather, scripts/aces/acsurfaces.py makes the relief
+(surfaces/bristol-scout.py), its wings' and tail's ribs where they are painted, and the cowling's and the
+fuselage's metal panels, and scripts/aces/acdetail.py the wear and the shine of the default and each
+livery (detail/bristol-scout.py, liveries/bristol-scout.py). The default is the model's own paint, A1789
+clear-doped; the one livery, khaki, is FlightGear's late (Liveries/Bristol1_late.png and
+Bristol2_late.png), A1789 in the khaki-green dope that the RFC finished its aircraft in from 1916.
+convert.sh runs every step after the conversion, given the data's own directory:
+
+    scripts/aces/aircraft/bristol-scout/upscale.sh
+    scripts/aces/aircraft/bristol-scout/convert.sh $Q/target/aces/models/aircraft/bristol-scout
+
+Its pilot sits where BristolScoutD.xml seats FlightGear's pilot, 0.783 m aft of its origin and 0.137 m
+below it (scripts/aces/pilots.py). The eye, in model.cfg, is at the pilot's face, 0.15 m behind and
+0.78 m above the seat, as the other single-seaters' are. The instruments, their glass and the magneto
+switches are internal faces, drawn only from the cockpit.
+
+The control surfaces of bristol-scout are lifted out of bristol-scout.obj, by
+scripts/aces/acparts.py, into OBJs of their own: rudder (184 triangles); elevator (260 triangles);
+aileron-left (70 triangles); aileron-right (70 triangles); aileron-left-2 (50 triangles); aileron-
+right-2 (50 triangles). The parts of its aircraft.json say what turns each, from the rotate
+animations of BristolScoutD.xml that move the surface: the hinge and the travel are FlightGear's,
+and the sign of the turn is taken from the geometry, so that the elevator's trailing edge goes up,
+the right aileron's goes up and the left's down, and the rudder's goes to the right, for a stick
+aft, a stick right and a right rudder. Each part's faces are the airframe's own, unchanged, in its
+coordinates and materials, and the airframe is the same less them: the script proves it, face for
+face, before it writes either. Surfaces FlightGear scales, and the cables and linkages that it moves
+by animations of their own, stay in the airframe. Run in the data's checkout, with Q its path:
+    python3 $Q/scripts/aces/acparts.py WORK bristol-scout
+
+The wheels of bristol-scout are lifted out of bristol-scout.obj, by scripts/aces/acwheels.py, into
+OBJs of their own: wheels (336 triangles, radius 0.37136 m). They are the tyres, which are found as
+the meshes that are flat round discs with their axle along y, down at the airframe's lowest point,
+and what lies within each tyre's own cylinder: the spokes, the covers and the hub. The axle between
+the wheels, its fairing, the legs and the struts stay in the airframe. The parts of its
+aircraft.json say where each axle is (its pivot and axis, in the airframe's coordinates) and the
+radius of its tyres, which the client game divides the distance that the aircraft rolls by to turn
+them. Each part's faces are the airframe's own, unchanged, in its coordinates and materials, and the
+airframe is the same less them: the script proves it, face for face, before it writes either. Run in
+the data's checkout, with Q its path, after acparts.py:
+    python3 $Q/scripts/aces/acwheels.py WORK bristol-scout
+
+The wings and tail of bristol-scout are lifted out of bristol-scout.obj, by scripts/aces/acbreak.py,
+into OBJs of their own: wing-left (1056 triangles); wing-right (1056 triangles); tail (348
+triangles). They are found by where they lie: the tail is every face aft of x = -1.6 m, the wings
+every other face more than 0.8 m to a side of the centre line, so that the fuselage, its centre
+section and cabane, the engine and the undercarriage stay in the airframe. A wing carries its
+interplane struts, wires, guns and engine nacelles. The parts of its aircraft.json give each a
+pivot, at its centre of mass, which it tumbles about when it separates, and the control surfaces and
+wheels that lie within it are nested in it, so that they go with it. Each part's faces are the
+airframe's own, unchanged, in its coordinates and materials, and the airframe is the same less them:
+the script proves it, face for face, before it writes either. Run in the data's checkout, with Q its
+path, after acparts.py and acwheels.py:
+    python3 $Q/scripts/aces/acbreak.py WORK bristol-scout

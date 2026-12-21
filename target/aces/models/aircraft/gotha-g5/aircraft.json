@@ -4,13 +4,19 @@
   "title": "Gotha G.V",
   "faction": "central",
   // Empty 2722 kg: its loaded mass less its crew, fuel, bullets and bombs (published: 2740 kg published empty).
-  // Bombs: 14 bombs of 25 kg, 350 kg, spread over its 20 (Wikipedia).
+  // Bombs: PuW bombs, 300 to 500 kg in all: seven of 50 kg, as photographs show it loaded
+  // (flyingmachines.ru); or, estimated, four of 100 kg, one of 300 kg, or twenty of 12.5 kg.
+  // Wikipedia's fourteen of 25 kg match no PuW bomb.
   "mass": 3975,
   "emptyMass": 2722,
   "crew": 3,
   "bullets": 500,
-  "bombMass": 17.5,
-  "maxBombs": 20,
+  "bombLoads": [
+    { "bomb": "50kg", "count": 7 },
+    { "bomb": "100kg", "count": 4 },
+    { "bomb": "300kg", "count": 1 },
+    { "bomb": "12.5kg", "count": 20 }
+  ],
   "wingArea": 89.5,
   "bounds": { "mins": [-6.3, -6.3, -2.21], "maxs": [6.3, 6.3, 2.21] },
   "engine": "mercedes-d4a",
@@ -54,6 +60,8 @@
     // the rear gunner
     { "origin": [1.54229, 0, 0.26308] }
   ],
+  // its bomb sight, beneath the nose gunner, who aims
+  "bombSight": [5.4, 0, -0.75],
   "hitBoxes": [
     { "zone": "pilot", "mins": [3.513, -0.045, -0.379], "maxs": [4.455, 0.466, 0.827] },
     { "zone": "engine", "mins": [1.841, 1.888, 0.062], "maxs": [4.077, 2.665, 1.058] },

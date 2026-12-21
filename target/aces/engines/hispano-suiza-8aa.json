@@ -1,6 +1,7 @@
 {
   "title": "Hispano-Suiza 8Aa",
   "type": "inline",
+  "exhaust": "sides",
   "rpm": 1900,
   "rpmMax": 2100,
   "temperatureMin": 60,

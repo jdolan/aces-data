@@ -3,14 +3,16 @@
   // observer
   "title": "Caudron G.4",
   "faction": "entente",
-  // Empty 754 kg: its loaded mass less its crew, fuel, bullets and bombs (published: 733 kg published empty).
-  // Bombs: 113 kg (250 lb) over its 8 (Wikipedia).
+  // Empty 770 kg: its loaded mass less its crew, fuel, bullets and bombs (published: 733 kg published empty).
+  // Bombs: 113 kg (250 lb) at most (Wikipedia), as twelve of 8 kg, stand-ins: no source names its
+  // bombs.
   "mass": 1180,
-  "emptyMass": 754,
+  "emptyMass": 770,
   "crew": 2,
   "bullets": 500,
-  "bombMass": 14,
-  "maxBombs": 8,
+  "bombLoads": [
+    { "bomb": "8kg", "count": 12 }
+  ],
   "wingArea": 46,
   "bounds": { "mins": [-3.6, -3.6, -1.59], "maxs": [3.6, 3.6, 1.59] },
   "engine": "le-rhone-9c",
@@ -47,6 +49,8 @@
     // the observer, before him
     { "origin": [2.65241, 0, 0.11769] }
   ],
+  // its bomb sight, beneath the observer, who aims from the nose
+  "bombSight": [3.05, 0, -0.58],
   "hitBoxes": [
     { "zone": "pilot", "mins": [1.06, -0.3, -0.04], "maxs": [1.7, 0.3, 1.05] },
     { "zone": "engine", "mins": [2.99, 1.03, -0.165], "maxs": [3.51, 2.09, 0.78] },

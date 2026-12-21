@@ -81,7 +81,7 @@
 {
 	name Ball
 	skin pilot/default
-	aircraft "raf-se5a/default nieuport-17/default nieuport-11/default"
+	aircraft "raf-se5a/default nieuport-17/default nieuport-11/default bristol-scout/default"
 	team "Entente"
 	guid 48e5e474-5c6b-47fd-b264-4ee464a99fff
 	skill 0.80
@@ -141,7 +141,7 @@
 {
 	name Hawker
 	skin pilot/default
-	aircraft airco-dh2/default
+	aircraft "airco-dh2/default bristol-scout/default"
 	team "Entente"
 	guid 2249261e-89b7-4dd7-9244-15520fd7d94c
 	skill 0.70
@@ -341,7 +341,7 @@
 {
 	name Schleich
 	skin pilot/default
-	aircraft "albatros-d5/schleich albatros-d3/schleich"
+	aircraft "albatros-d5/schleich albatros-d3/default"
 	team "Central Powers"
 	guid 2ace543a-59c0-43fc-aa36-f2a47a406e3f
 	skill 0.75
@@ -411,7 +411,7 @@
 {
 	name Voss
 	skin pilot/default
-	aircraft "fokker-dr1/voss albatros-d5/default albatros-d3/default"
+	aircraft "fokker-dr1/voss albatros-d5/default albatros-d3/voss"
 	team "Central Powers"
 	guid de9d47ee-86f5-4998-a030-30954e47c317
 	skill 0.90
