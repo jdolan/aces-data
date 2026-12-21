@@ -90,6 +90,43 @@ Each minute held scores 5 objective points. Ten minutes completes the objective.
 	"aircraft" "albatros-d5 albatros-d3 pfalz-d3 fokker-dr1"
 }
 
+// The kite balloons, three to a team, placed for this scenario.
+{
+	"classname" "misc_balloon_team1"
+	"origin" "-4311 -2706 1500"
+	"angle" "203"
+}
+
+{
+	"classname" "misc_balloon_team1"
+	"origin" "-3499 372 1500"
+	"angle" "190"
+}
+
+{
+	"classname" "misc_balloon_team1"
+	"origin" "-2591 2557 1500"
+	"angle" "170"
+}
+
+{
+	"classname" "misc_balloon_team2"
+	"origin" "4437 -2642 1500"
+	"angle" "157"
+}
+
+{
+	"classname" "misc_balloon_team2"
+	"origin" "3403 334 1500"
+	"angle" "177"
+}
+
+{
+	"classname" "misc_balloon_team2"
+	"origin" "2758 2886 1500"
+	"angle" "209"
+}
+
 // The guns, which scripts/aces/cappy_guns.py stands at cappy's gun sites beside its roads
 // (src/aces/maps/cappy-sites.txt), where the ground shows their clearings, tracks and pits from the air.
 // The Entente: four guns, two 18-pounders, a 4.5-inch howitzer and a 6-inch howitzer, in the Cerisy
@@ -471,41 +508,4 @@ Each minute held scores 5 objective points. Ten minutes completes the objective.
 	"classname" "func_machine_gun_nest_team2"
 	"origin" "6250 1560 1000"
 	"angle" "180"
-}
-
-// The kite balloons, three to a team, placed for this scenario.
-{
-	"classname" "misc_balloon_team1"
-	"origin" "-4674 -2633 1500"
-	"angle" "187"
-}
-
-{
-	"classname" "misc_balloon_team1"
-	"origin" "-3139 -289 1500"
-	"angle" "196"
-}
-
-{
-	"classname" "misc_balloon_team1"
-	"origin" "-3021 2537 1500"
-	"angle" "166"
-}
-
-{
-	"classname" "misc_balloon_team2"
-	"origin" "4646 -2311 1500"
-	"angle" "169"
-}
-
-{
-	"classname" "misc_balloon_team2"
-	"origin" "3231 129 1500"
-	"angle" "191"
-}
-
-{
-	"classname" "misc_balloon_team2"
-	"origin" "2221 2222 1500"
-	"angle" "182"
 }

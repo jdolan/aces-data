@@ -17,14 +17,26 @@
 	num_teams 2
 }
 {
-	tier 1916
+	tier 1915
 	name cappy
-	scenario summer-1916
+	scenario summer-1915
+	ai "Guynemer Fonck Rickenbacker Baracca Nungesser Ball Mannock McCudden Hawker Brown Barker Richthofen Voss Lothar Jacobs"
+}
+{
+	tier 1917
+	name cappy
+	scenario autumn-1917
+	ai "Guynemer Fonck Rickenbacker Baracca Nungesser Ball Mannock McCudden Hawker Brown Barker Richthofen Voss Lothar Jacobs"
+}
+{
+	tier 1917
+	name cappy
+	scenario winter-1917
 	ai "Guynemer Fonck Rickenbacker Baracca Nungesser Ball Mannock McCudden Hawker Brown Barker Richthofen Voss Lothar Jacobs"
 }
 {
 	tier 1918
 	name cappy
-	scenario autumn-1918
+	scenario night-1918
 	ai "Guynemer Fonck Rickenbacker Baracca Nungesser Ball Mannock McCudden Hawker Brown Barker Richthofen Voss Lothar Jacobs"
 }

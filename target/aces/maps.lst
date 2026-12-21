@@ -9,11 +9,9 @@
 // Any other key is a level setting, which a server setting other than "default" overrides: the
 // common game's, as time_limit and min_clients, and aces's realism and wind keys.
 
-// The rotation plays cappy as it was built, and then the five scenarios that are worked out in full,
-// which span the air war over the Somme and its weather: summer 1915, summer 1916, winter 1917 and
-// autumn 1918, and then the night raids of autumn 1918, by moonlight, so that the rotation's day ends in
-// a night. The ten others, one for each remaining quarter, keep only their season's aircraft, and are
-// played with `map cappy <scenario>`.
+// The rotation plays cappy as it was built, and then its four scenarios, one for each hour of the
+// day: the balloon bust of summer 1915 at golden hour, the combat patrol of autumn 1917 in the morning,
+// the war on the Western Front of winter 1917 in the afternoon, and the night raids of autumn 1918.
 
 {
 	name cappy
@@ -24,15 +22,11 @@
 }
 {
 	name cappy
-	scenario summer-1916
+	scenario autumn-1917
 }
 {
 	name cappy
 	scenario winter-1917
-}
-{
-	name cappy
-	scenario autumn-1918
 }
 {
 	name cappy

@@ -72,58 +72,6 @@ GUNS = {
     1: ([("entente-north", (LIGHT, LIGHT), "Etinehem battery", 0)], ["entente-flak-north"], [N, M, F1]),
     2: ([("central-dompierre", (LIGHT, LIGHT), "Assevillers battery", 250)], ["central-flak-middle"], [N, M, F2]),
   },
-  "autumn-1915": {
-    1: ([("entente-middle", (LIGHT, LIGHT), "Cerisy battery", 0)], ["entente-flak-south"], [F1, F2]),
-    2: ([("central-north", (LIGHT, LIGHT), "Fay battery", -250)], ["central-flak-north"], [F1, F2]),
-  },
-  "spring-1916": {
-    1: ([("entente-chuignes", (LIGHT, LIGHT), "Morcourt battery", -250),
-         ("entente-suzanne", (FIELD,), "Vaux howitzer", 0)], ["entente-flak-south", "entente-flak-middle"], [S, M, N]),
-    2: ([("central-middle", (LIGHT, LIGHT), "Flaucourt battery", 0),
-         ("central-herbecourt", (FIELD,), "Frise howitzer", 250)], ["central-flak-middle", "central-flak-north"],
-        [S, M, N]),
-  },
-  "summer-1916": {
-    1: ([("entente-chuignes", (LIGHT, LIGHT), "Chuignes battery", 0),
-         ("entente-suzanne", (FIELD, HEAVY), "Suzanne howitzers", 0)],
-        ["entente-flak-south", "entente-flak-middle", "entente-flak-north"], [S, M, N, F1]),
-    2: ([("central-dompierre", (LIGHT, LIGHT), "Dompierre battery", 0),
-         ("central-herbecourt", (FIELD, HEAVY), "Herbecourt howitzers", 0)],
-        ["central-flak-south", "central-flak-middle", "central-flak-north"], [S, M, N, F1]),
-  },
-  "autumn-1916": {
-    1: ([("entente-north", (LIGHT, LIGHT), "Bray battery", -250),
-         ("entente-suzanne", (FIELD, FIELD), "Vaux howitzers", 250)],
-        ["entente-flak-north", "entente-flak-south", "bertangles-flak-1"], [S, M, N, F2]),
-    2: ([("central-north", (LIGHT, LIGHT), "Eclusier battery", 250),
-         ("central-middle", (FIELD, FIELD), "Biaches howitzers", -250)],
-        ["central-flak-south", "central-flak-middle", "cappy-flak-1"], [S, M, N, F1]),
-  },
-  "winter-1916": {
-    1: ([("entente-middle", (LIGHT, LIGHT), "Proyart battery", 250),
-         ("entente-chuignes", (FIELD,), "Chuignes howitzer", 250)], ["entente-flak-middle", "bertangles-flak-1"],
-        [M, N, F1]),
-    2: ([("central-herbecourt", (LIGHT, LIGHT), "Herbecourt battery", -250),
-         ("central-north", (FIELD,), "Eclusier howitzer", 0)], ["central-flak-south", "cappy-flak-2"], [S, M, F2]),
-  },
-  "spring-1917": {
-    1: ([("entente-chuignes", (LIGHT, LIGHT), "Proyart battery", 250),
-         ("entente-middle", (FIELD,), "Mericourt howitzer", -250),
-         ("entente-heavy", (HEAVY,), "Sailly heavy battery", 0)],
-        ["entente-flak-south", "entente-flak-middle", "entente-flak-north"], [S, M, N, F1]),
-    2: ([("central-north", (LIGHT, LIGHT), "Eclusier battery", -250),
-         ("central-herbecourt", (FIELD,), "Feuilleres howitzer", -250),
-         ("central-heavy", (HEAVY,), "Barleux heavy battery", 0)],
-        ["central-flak-south", "central-flak-middle", "central-flak-north"], [S, M, N, F2]),
-  },
-  "summer-1917": {
-    1: ([("entente-north", (LIGHT, LIGHT), "Etinehem battery", 250),
-         ("entente-suzanne", (FIELD, HEAVY), "Suzanne howitzers", -250)],
-        ["entente-flak-middle", "entente-flak-north", "bertangles-flak-2"], [S, M, N, F1, F2]),
-    2: ([("central-dompierre", (LIGHT, LIGHT), "Dompierre battery", -250),
-         ("central-middle", (FIELD, HEAVY), "Dompierre howitzers", 250)],
-        ["central-flak-south", "central-flak-north", "cappy-flak-2"], [S, M, N, F1, F2]),
-  },
   "autumn-1917": {
     1: ([("entente-middle", (LIGHT, LIGHT), "Cerisy battery", -250),
          ("entente-chuignes", (FIELD,), "Chuignes howitzer", 0),
@@ -143,44 +91,6 @@ GUNS = {
          ("central-herbecourt", (FIELD,), "Herbecourt howitzer", 0),
          ("central-heavy", (HEAVY,), "Cappy heavy battery", -250)],
         ["central-flak-south", "central-flak-middle"], [S, M, F1, F2]),
-  },
-  "spring-1918": {
-    1: ([("entente-north", (LIGHT, LIGHT), "Bray battery", 0),
-         ("entente-middle", (FIELD, FIELD), "Mericourt howitzers", 0),
-         ("entente-heavy", (HEAVY,), "Corbie heavy howitzer", -250)],
-        ["entente-flak-south", "entente-flak-middle", "entente-flak-north", "bertangles-flak-1"], [S, M, N, F1, F2]),
-    2: ([("central-middle", (LIGHT, LIGHT), "Biaches battery", 250),
-         ("central-herbecourt", (FIELD, FIELD), "Herbecourt howitzers", -250),
-         ("central-heavy", (HEAVY,), "Estrees heavy howitzer", 0)],
-        ["central-flak-south", "central-flak-middle", "central-flak-north", "cappy-flak-1"], [S, M, N, F1, F2]),
-  },
-  "summer-1918": {
-    1: ([("entente-chuignes", (LIGHT, LIGHT), "Chuignes battery", 250),
-         ("entente-suzanne", (FIELD, FIELD), "Vaux howitzers", -250),
-         ("entente-heavy", (HEAVY,), "Sailly heavy battery", 250)],
-        ["entente-flak-middle", "entente-flak-north", "bertangles-flak-1"], [S, M, N, F1, F2]),
-    2: ([("central-dompierre", (LIGHT, LIGHT), "Becquincourt battery", 0),
-         ("central-north", (FIELD, FIELD), "Eclusier howitzers", 250),
-         ("central-heavy", (HEAVY,), "Barleux heavy battery", -250)],
-        ["central-flak-south", "central-flak-middle", "cappy-flak-1"], [S, M, N, F1, F2]),
-  },
-  "autumn-1918": {
-    1: ([("entente-middle", (LIGHT, LIGHT), "Cerisy battery", 250),
-         ("entente-chuignes", (FIELD, FIELD), "Chuignes howitzers", -250),
-         ("entente-heavy", (HEAVY,), "Bertangles heavy battery", 0)],
-        ["entente-flak-south", "entente-flak-middle", "entente-flak-north", "bertangles-flak-1"], [S, M, N, F1, F2]),
-    2: ([("central-north", (LIGHT, LIGHT), "Fay battery", 250),
-         ("central-herbecourt", (FIELD, FIELD), "Frise howitzers", 0),
-         ("central-heavy", (HEAVY,), "Cappy heavy battery", 250)],
-        ["central-flak-south", "central-flak-middle", "central-flak-north", "cappy-flak-1"], [S, M, N, F1, F2]),
-  },
-  "winter-1918": {
-    1: ([("entente-north", (LIGHT, LIGHT), "Etinehem battery", -250),
-         ("entente-suzanne", (FIELD, FIELD), "Curlu howitzers", 0)],
-        ["entente-flak-south", "entente-flak-middle", "bertangles-flak-2"], [S, M, N, F1, F2]),
-    2: ([("central-dompierre", (LIGHT, LIGHT), "Assevillers battery", -250),
-         ("central-middle", (FIELD, FIELD), "Biaches howitzers", 250)],
-        ["central-flak-middle", "central-flak-north", "cappy-flak-2"], [S, M, N, F1, F2]),
   },
   "night-1918": {
     1: ([("entente-north", (LIGHT, LIGHT), "Etinehem battery", 0),
@@ -206,8 +116,6 @@ NOTES = {
                 "their crews see a bomber some 1,200 m off, or farther by the flashes of its guns, or as it burns; "
                 "no searchlight is modelled. The kite balloons are hauled down, and none is guarded. The batteries "
                 "fire on through the night, and their flashes show for kilometres.",
-  "autumn-1918": "In the last autumn of the war, when both sides raided the other's fields, an anti-aircraft gun "
-                 "stands by each team's aerodrome too.",
   "winter-1917": "The balloons hang at 800 m, beneath the cloud, nearer the nests' reach than in the summer.",
 }
 MARKER = "// The guns"
@@ -225,16 +133,14 @@ def read_sites():
 
 
 def balloons(text):
-  """The balloons that stand in a scenario, each team's: the map's, but where it removes them, its own."""
-  out = {1: list(BALLOONS[1]), 2: list(BALLOONS[2])}
+  """The balloons that stand in a scenario, each team's: the map has none, so each scenario's own."""
+  out = {1: [], 2: []}
   for body in re.findall(r"\{(.*?)\}", text, re.S):
     keys = dict(re.findall(r'"([^"]+)"\s+"([^"]*)"', body))
     cls = keys.get("classname", "")
     if cls.startswith("misc_balloon_team"):
       team = int(cls[-1])
-      if keys.get("remove"):
-        out[team] = []
-      elif "origin" in keys:
+      if "origin" in keys:
         out[team].append(tuple(float(v) for v in keys["origin"].split()[:2]))
   return out
 

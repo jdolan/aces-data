@@ -15,7 +15,7 @@
 // front in December 1915, stands in for the E.I that Immelmann and Boelcke flew.
 //
 // The wind blows from the west, as it mostly did over the Western Front, gently, as on a summer
-// morning, with the small eddies that warm fields breed. A few fair-weather clouds drift, high
+// evening, with the small eddies that warm fields breed. A few fair-weather clouds drift, high
 // enough to hide in.
 //
 // Each team's field keeps its fighter and its two-seater, and its air start its fighter alone, so
@@ -52,7 +52,7 @@
 Each one an enemy pilot downs scores 5 objective points for their team.
 Four completes the objective; 20 objective points ends the match."
 	"season" "summer"
-	"time" "09:30"
+	"time" "19:45"
 	"sky" "clear"
 	"wind_speed" "3"
 	"wind_angle" "0"
