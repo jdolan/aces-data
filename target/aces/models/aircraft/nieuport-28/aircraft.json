@@ -21,10 +21,10 @@
   "maxSpeed": 54.4,
   // Climb: 3,000 m in 11 min 30 s and a ceiling of 5,200 m (Bowers), 6.2 m/s at first. Others give
   // 3,000 m in 7 min 53 s (aircraftinvestigation.info, about 6.3 m/s on average) and in 9 min 30 s
-  // (Rise of Flight), and a ceiling of 5,300 to 5,800 m. The climb is raised to 6.8 m/s at first,
-  // between Bowers' and the faster figure (an estimate, not a published rate). The 5,000 m in 21 min
+  // (Rise of Flight), and a ceiling of 5,300 to 5,800 m. The climb is raised to 7.2 m/s at first, so that it
+  // outclimbs the Camel (6.6 m/s) to 3,000 m, between Bowers' and the faster figure (an estimate, not a published rate). The 5,000 m in 21 min
   // 15 s that others give would have it climb on to near 12,000 m, and is not used.
-  "climbRate": 6.8,
+  "climbRate": 7.2,
   "climbSpeed": 30,
   "ceiling": 5200,
   // The lowest that its engine's overspeed check allows; in a hard dive the fabric of its upper
