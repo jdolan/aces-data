@@ -33,7 +33,8 @@ the relief (surfaces/albatros-d3.py) and scripts/aces/acdetail.py the wear and t
 and each livery (detail/albatros-d3.py, liveries/albatros-d3.py). The liveries are FlightGear's, each a
 fuselage and a wing texture painted whole on the model's layout: the model's own paint, fuse.png and
 wings1.png (krefft), mvr (richthofen), Jasta5 (jasta5), voss (voss), base (factory) and base2 (factory-2).
-The default wears factory-2. convert.sh runs every step after the conversion, given the data's own directory:
+The default wears factory-2. One is painted here (liveries/albatros-d3.py), not FlightGear's: candy-cane, the
+red and white stripes of the box of Roden's kit 608, laid by their place on the model over the clean skin. convert.sh runs every step after the conversion, given the data's own directory:
 
     scripts/aces/aircraft/albatros-d3/upscale.sh
     scripts/aces/aircraft/albatros-d3/convert.sh $Q/target/aces/models/aircraft/albatros-d3
