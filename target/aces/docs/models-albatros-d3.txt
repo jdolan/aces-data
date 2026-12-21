@@ -31,8 +31,8 @@ neither the relief nor the wear that every livery shares. scripts/aces/acleather
 rim (coming, in a leather photograph of its own) the fleet's leather, scripts/aces/acsurfaces.py makes
 the relief (surfaces/albatros-d3.py) and scripts/aces/acdetail.py the wear and the shine of the default
 and each livery (detail/albatros-d3.py, liveries/albatros-d3.py). The liveries are FlightGear's, each a
-fuselage and a wing texture painted whole on the model's layout: mvr (richthofen), Jasta5 (jasta5), base
-(factory) and base2 (factory-2). The default wears the model's own paint, fuse.png, as a livery of the
+fuselage and a wing texture painted whole on the model's layout: mvr (richthofen), Jasta5 (jasta5), voss
+(voss), base (factory) and base2 (factory-2). The default wears the model's own paint, fuse.png, as a livery of the
 factory fuselage. convert.sh runs every step after the conversion, given the data's own directory:
 
     scripts/aces/aircraft/albatros-d3/upscale.sh

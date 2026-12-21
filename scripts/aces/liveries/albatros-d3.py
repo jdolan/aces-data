@@ -37,3 +37,7 @@ LIVERIES['factory'] = whole('basefuses', 'basewings')
 ABOUT['factory-2'] = ("The Albatros D.III as it left the factory, with its wings green and brown above and pale blue "
                       "below.")
 LIVERIES['factory-2'] = whole('basefuses2', 'basewings2')
+
+ABOUT['voss'] = ("Werner Voss's Albatros D.III of Jasta Boelcke, spring 1917: a varnished fuselage with a red heart, "
+                 "and a white swastika, the old good-luck sign, in a green wreath.")
+LIVERIES['voss'] = whole('vossfuses', 'vosswings')

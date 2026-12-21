@@ -45,6 +45,11 @@
    "roughness": 2,
    "specularity": 1.5
   },
+  "fuse-voss": {
+   "hardness": 2.0,
+   "roughness": 2,
+   "specularity": 1.5
+  },
   "gunbarrelholes": {
    "hardness": 2.5,
    "roughness": 0.0,
@@ -101,6 +106,11 @@
    "specularity": 1.5
   },
   "wings1-richthofen": {
+   "hardness": 2.0,
+   "roughness": 2,
+   "specularity": 1.5
+  },
+  "wings1-voss": {
    "hardness": 2.0,
    "roughness": 2,
    "specularity": 1.5
