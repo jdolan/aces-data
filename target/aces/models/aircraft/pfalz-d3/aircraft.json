@@ -1,9 +1,12 @@
 {
   // Pfalz D.III, Mercedes D.IIIa, 130 kW (180 hp), its ailerons on the upper wing alone. Its mass,
   // wing area and maximum speed are the published ones, for 933 kg gross, 22.17 m^2 and 165 km/h.
-  // Its climb is the British test's of a captured one, G.141: 5,000 ft in 6 min 55 s, 10,000 ft in
-  // 17 min 30 s, climbing 360 ft/min there, and 15,000 ft in 41 min 20 s, climbing 100 ft/min there
-  // (Flight, 1918), 4.3 m/s at first, and its ceiling where it climbed those 100 ft/min, 4,600 m.
+  // Its published climbs differ. The British test of a captured one, G.141, gave 5,000 ft in 6 min
+  // 55 s, 10,000 ft in 17 min 30 s and 15,000 ft in 41 min 20 s (Flight, 1918), and a ceiling of
+  // 4,600 m; another source gives 1,000 m in 3 min 15 s, and Grosz a service ceiling of 5,180 m. It
+  // takes the best, 5.7 m/s at first, which climbs to 1,000 m in 3 min 14 s, and the 5,180 m.
+  // Estimated: its stall, at the Nieuport 17's lift, as the Albatros D.III's is; and its roll, below
+  // the D.III's, as it was held less nimble than the Albatros, if stronger in a dive.
   "title": "Pfalz D.III",
   "faction": "central",
   // Empty 748 kg: its loaded mass less its crew, fuel, bullets and bombs.
@@ -16,13 +19,13 @@
   "engine": "mercedes-d3a",
   "power": 130,
   "fuel": 100,
-  "stallSpeed": 22.5,
+  "stallSpeed": 21.1,
   "maxSpeed": 45.8,
-  "climbRate": 4.3,
+  "climbRate": 5.7,
   "climbSpeed": 27,
-  "ceiling": 4600,
+  "ceiling": 5180,
   "vne": 75,
-  "rollRate": 75,
+  "rollRate": 95,
   "pitchRate": 60,
   "yawRate": 35,
   "gLimit": 6,
