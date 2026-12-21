@@ -141,9 +141,9 @@ cf4c5e17260ea80fb72cbdb1bff4431b 211 docs/textures-water.license.txt
 117abc95918da0724598aabd2584a52f 492 engines/bmw-3a.json
 ac4fc5331571e39b545368b82ca407f7 571 engines/clerget-9b.json
 885cd923c22a9b701dd44d5fd5e1aace 577 engines/gnome-monosoupape.json
-30c6a3f4fb64ed247b57e85952bd02f9 470 engines/hispano-suiza-8a.json
-73d8a65b5d2f1bf92244094991cb4221 471 engines/hispano-suiza-8aa.json
-2615b0ce4c2bc1f84e5f001fdb58ddaa 471 engines/hispano-suiza-8be.json
+e94ad4a519958c3a5bccd8814dd0b242 492 engines/hispano-suiza-8a.json
+9cee150f94bf0b8bdf33c0c550dd1203 493 engines/hispano-suiza-8aa.json
+59d3307e9b4136aff528251668f3e519 493 engines/hispano-suiza-8be.json
 8cc16b4f61da6cec70679e3e85f637dd 474 engines/isotta-fraschini-v4b.json
 a47d6a3c2e0956bb51625c4521b6d783 571 engines/le-rhone-9c.json
 acecf484dd0e47d4d4e19da60aadc80d 573 engines/le-rhone-9j.json
@@ -152,8 +152,8 @@ acecf484dd0e47d4d4e19da60aadc80d 573 engines/le-rhone-9j.json
 f2bf9ca4c7b8e8ac25d0dc1b7af2cdeb 490 engines/mercedes-d4a.json
 cd2e9e88fc1f5858f6b615c3144c7173 573 engines/oberursel-u1.json
 8529b46ba325fc2c433b3c82cccb2e22 577 engines/oberursel-ur2.json
-e5e1b8239213caeaa66bf3896dcb74c5 467 engines/renault-12fcx.json
-3bfb94dc9166e8b0463a22a8ec79a459 760 engines/rolls-royce-eagle-8.json
+23da551a50ec44ec431abe9a90e66f3d 489 engines/renault-12fcx.json
+19c32d04c98d75b390fd636d5faa8a4b 782 engines/rolls-royce-eagle-8.json
 d980b65a68491356c8272afe3bb5274e 457 engines/siemens-halske-sh3.json
 80435e60366f2e3c454064bf48f6cb98 460 engines/spa-6a.json
 805908cd652c8bb67b1f718cb6fe78f4 122 guns/fiat-revelli.json
