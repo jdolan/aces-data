@@ -49,6 +49,9 @@
     // the observer, behind him
     { "origin": [0.20803, 0, 0.14731] }
   ],
+  // its bomb sight, beneath the observer, who aims through the floor; the undercarriage hides
+  // the ground well ahead, as it did his
+  "bombSight": [0.2, 0, -0.5],
   "hitBoxes": [
     { "zone": "pilot", "mins": [0.888, -0.35, -0.093], "maxs": [1.918, 0.35, 1.058] },
     { "zone": "engine", "mins": [2.488, -0.452, -0.429], "maxs": [4.202, 0.452, 0.787] },
