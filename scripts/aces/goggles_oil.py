@@ -1,28 +1,37 @@
 #!/usr/bin/env python3
-"""Paints the oil that a hurt rotary engine throws onto the pilot's goggles,
-target/aces/pics/oil/<layer>-<n>.png: castor oil and burnt oil, amber, brown and black.
+"""Paints the oil that an engine throws onto the pilot's goggles: castor oil and burnt oil, amber,
+brown and black.
 
-    goggles_oil.py [WIDTH]
+    goggles_oil.py
 
-The oil is painted in three layers, three paintings of each, which the client game's GogglesView
-lands on the goggles one at a time, at random, each seen zoomed in on a region of its own, so that
-what is on the goggles at any moment is a mix of its own:
+A hurt engine's oil is painted in three layers, three paintings of each, target/aces/pics/oil/
+<layer>-<n>.png at 1280 x 720, which the client game's GogglesView lands on the goggles one at a time,
+at random, each seen zoomed in on a region of its own, so that what is on the goggles at any moment is
+a mix of its own:
 
 - film: smears of it that the wind spreads out from the middle of the view, low down, with the
   streaks it draws out of them and a mist of specks;
 - splash: splashes of drops, where the engine threw a gout of it, with the streaks of a few;
 - spray: drops anywhere, fewer high in the view, a fine mist of it, and streaks.
 
-Each layer carries enough oil to be seen on its own. A drop is drawn out away from the middle of the
+Each carries enough oil to be seen on its own. A drop is drawn out away from the middle of the
 view, the further the further out it struck, and leaves a thinning trail behind it; it is thicker at
 its rim, where it beads, than in its middle, and a large one is wet, with a glint. There is more of
 it low in the view, where the engine throws it from, than about the middle, where the pilot aims.
 
-The images are 16:9, WIDTH wide (1280 by default); the sizes below are a 960 pixel wide painting's,
-scaled to it. Their color is straight, not premultiplied, and where there is no oil it is brown, so
-that the edges of the drops are filtered toward oil. Each is drawn from a seeded generator, so the
-script paints the same images each time. They are drawn from nothing but noise, and carry no one's
-work.
+The paintings are 16:9; the sizes below are a 960 pixel wide painting's, scaled to each. Their color
+is straight, not premultiplied, and where there is no oil it is brown, so that the edges of the drops
+are filtered toward oil.
+
+A rotary's total-loss lubrication throws its castor oil back at its pilot as it runs: a shower of
+droplets, a few every few frames, each a sprite of its own, target/aces/sprites/oil/drop_<n>.png, which
+the client game multiplies the view by (SPRITE_DARKEN), tinted to the oil's color. Each is a mask,
+64 x 64, white where the droplet is, its head at the right and its tail thinning to the left, and black
+where it is not; the client game turns it outward from the middle of the view. Each is a little
+blurred, as a droplet on goggles is seen out of focus.
+
+Each image is drawn from a seeded generator, so the script paints the same images each time. They are
+drawn from nothing but noise, and carry no one's work.
 
 Usage: python3 -I scripts/aces/goggles_oil.py, with numpy and Pillow (quetoo's venv has both).
 """
@@ -31,13 +40,17 @@ import os
 import sys
 
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageFilter
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.normpath(os.path.join(HERE, '..', '..', 'target', 'aces', 'pics', 'oil'))
+SPRITES = os.path.normpath(os.path.join(HERE, '..', '..', 'target', 'aces', 'sprites', 'oil'))
 
 LAYERS = ('film', 'splash', 'spray')
-PAINTINGS = 3
+PAINTINGS, WIDTH = 3, 1280
+
+# the droplets' sprites: how many, and their size
+DROPLETS, DROPLET_SIZE = 6, 64
 
 # the colors of oil, as they are seen against the sky: burnt oil, nearly black; dark brown; amber
 # castor oil; and a yellower film of it
@@ -219,14 +232,39 @@ class Painting:
         return Image.fromarray(np.round(out * 255).astype(np.uint8), 'RGBA')
 
 
+def droplet(n):
+    """A droplet's mask: its head at the right, its tail thinning to the left, white on black."""
+    painting = Painting(DROPLET_SIZE, DROPLET_SIZE, seed=5000 + n)
+    painting.scale = 1
+
+    c = DROPLET_SIZE / 2
+    radius = mix(7, 12, painting.random())
+    tail = mix(.3, 1, painting.random()) * (c - 4)
+    hx, hy = c + .35 * radius, c + mix(-2, 2, painting.random())
+    painting.drop(hx - tail, c, hx, hy, .3 * radius, radius, np.ones(3, np.float32), .35, 1)
+
+    # a speck or two that it shed
+    for _ in range(int(3 * painting.random())):
+        x, y = mix(6, c, painting.random()), c + mix(-c + 8, c - 8, painting.random())
+        r = mix(1.5, 3, painting.random())
+        painting.drop(x, y, x, y, r, r, np.ones(3, np.float32), .8, .8)
+
+    alpha = np.clip(painting.rgba[..., 3], 0, 1)
+    mask = Image.fromarray(np.round(alpha * 255).astype(np.uint8), 'L')
+    return mask.filter(ImageFilter.GaussianBlur(.8)).convert('RGB')
+
+
 def main():
-    width = int(sys.argv[1]) if len(sys.argv) > 1 else 1280
-    height = width * 9 // 16
+    os.makedirs(SPRITES, exist_ok=True)
+    for n in range(DROPLETS):
+        path = os.path.join(SPRITES, f'drop_{n}.png')
+        droplet(n).save(path, optimize=True)
+        print(path)
 
     os.makedirs(OUT, exist_ok=True)
     for l, layer in enumerate(LAYERS):
         for n in range(1, PAINTINGS + 1):
-            painting = Painting(width, height, seed=1000 * (l + 1) + n)
+            painting = Painting(WIDTH, WIDTH * 9 // 16, seed=1000 * (l + 1) + n)
             getattr(painting, layer)()
             path = os.path.join(OUT, f'{layer}-{n}.png')
             painting.image().save(path, optimize=True)
