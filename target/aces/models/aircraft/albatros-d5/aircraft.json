@@ -1,10 +1,12 @@
 {
   // Albatros D.Va, Mercedes D.IIIau, 150 kW (200 hp), its ailerons on the upper wing alone. Its mass
-  // of 937 kg, wing area of 21.2 m^2, maximum speed of 187 km/h and initial climb of 4.17 m/s (821
-  // feet a minute) are the published ones. The D.IIIau is rated at 150 kW (200 hp), which the D.Va takes;
-  // the D.III keeps the D.IIIa's 127 kW. Its stall speed is an estimate. Its
-  // vne is modest: the D.V's lower wing failed in dives, and the D.Va's stronger spars and ribs did
-  // not entirely cure it. Its controls were heavy, so its rates are low.
+  // of 937 kg, wing area of 21.2 m^2 and maximum speed of 187 km/h are the published ones. The D.IIIau
+  // is rated at 150 kW (200 hp), which the D.Va takes; the D.III keeps the D.IIIa's 127 kW. Its
+  // published climb, 1,000 m in 4 min and 4.17 m/s (821 feet a minute) at first, is no better than
+  // the D.III's slowest; it climbs a little ahead of the D.III's best instead, 5.85 m/s at first, for
+  // its D.IIIau's 23 kW more (an estimate). Its stall is an estimate, the D.III's. Its vne is modest:
+  // the D.V's lower wing failed in dives, and the D.Va's stronger spars and ribs did not entirely cure
+  // it. Its controls were heavier than the D.III's, so it rolls a little slower.
   "title": "Albatros D.Va",
   "faction": "central",
   // Empty 752 kg: its loaded mass less its crew, fuel, bullets and bombs.
@@ -17,13 +19,13 @@
   "engine": "mercedes-d3a",
   "power": 150,
   "fuel": 100,
-  "stallSpeed": 23,
+  "stallSpeed": 21.6,
   "maxSpeed": 51.9,
-  "climbRate": 4.5,
+  "climbRate": 5.85,
   "climbSpeed": 28,
   "ceiling": 5800,
   "vne": 65,
-  "rollRate": 65,
+  "rollRate": 95,
   "pitchRate": 55,
   "yawRate": 33,
   "gLimit": 5,

@@ -3,12 +3,15 @@
   // D.VIIF is on the D.VII's. The D.III reached the Jagdstaffeln in December 1916, and the D.V only
   // in May 1917, offering little more, so that many pilots kept the D.III: it flies a little behind
   // the D.Va. Published: its loaded mass of 886 kg, wing area of 20.5 m^2, 175 km/h at sea level and
-  // service ceiling of 5,500 m. Its published climbs differ, 1,000 m in 3 min 20 s or in 4 min: it
-  // climbs there in 4 min, as the D.V is published to, and its lower ceiling leaves it further behind
-  // the D.Va above, at 3,000 m in about 15 min, slower than either set's 12 min 6 s or 13 min 37 s.
-  // Estimated: its stall, climbing speed, rates, g limit and fuel, which are the D.Va's; and its
-  // never-exceed speed, a little lower, as its single-spar lower wing failed in dives in January
-  // 1917, and was strengthened only after.
+  // service ceiling of 5,500 m. Its published climbs differ, 1,000 m in 3 min 18 s, 3 min 20 s or
+  // 4 min: it takes the best, 5.55 m/s at first, which climbs to 1,000 m in 3 min 19 s and to 3,000 m
+  // in 12 min 46 s, between the published 12 min 6 s and 13 min 37 s. That keeps it with the
+  // Nieuport 17 and SPAD VII it was flown against, as it was.
+  // Estimated: its stall, at the Nieuport 17's lift, as its sesquiplane wing took the Nieuport's
+  // layout; its roll, below the Nieuport's for its longer span, its ailerons on the upper wing alone
+  // as the Nieuport's were; its climbing speed, other rates, g limit and fuel, which are the D.Va's;
+  // and its never-exceed speed, a little lower, as its single-spar lower wing failed in dives in
+  // January 1917, and was strengthened only after.
   "title": "Albatros D.III",
   "model": "albatros-d5",
   "faction": "central",
@@ -22,13 +25,13 @@
   "engine": "mercedes-d3a",
   "power": 127,
   "fuel": 100,
-  "stallSpeed": 23,
+  "stallSpeed": 21.3,
   "maxSpeed": 48.6,
-  "climbRate": 4.4,
+  "climbRate": 5.55,
   "climbSpeed": 28,
   "ceiling": 5500,
   "vne": 62,
-  "rollRate": 65,
+  "rollRate": 105,
   "pitchRate": 55,
   "yawRate": 33,
   "gLimit": 5,
