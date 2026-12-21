@@ -51,14 +51,14 @@ Closing two completes the objective; 20 objective points ends the match."
 {
 	"classname" "func_aerodrome_team1"
 	"targetname" "bertangles"
-	"aircraft" "airco-dh2 nieuport-11 nieuport-17 bristol-scout caudron-g4"
+	"aircraft" "airco-dh2 nieuport-11 nieuport-17 bristol-scout-d bristol-scout caudron-g4"
 	"objective" "Aerodrome Raid"
 }
 
 {
 	"classname" "func_aerodrome_team1"
 	"targetname" "air_chuignes"
-	"aircraft" "airco-dh2 nieuport-11 nieuport-17 bristol-scout"
+	"aircraft" "airco-dh2 nieuport-11 nieuport-17 bristol-scout-d bristol-scout"
 	"objective" "Aerodrome Raid"
 }
 

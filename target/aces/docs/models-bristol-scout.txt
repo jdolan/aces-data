@@ -4,6 +4,11 @@ Bristol-Scout-set.xml credits them ("LesterBoffo FDM/3D Models/Texturing from FS
 3DP-ArgonV"), and its splash screen ("3D Model and textures from Fighter Squadron WWI sim"). It came as
 Bristol-Scout.zip, whose model is dated November 2017, with its licence in LICENCE.txt.
 
+Two aircraft fly it: bristol-scout, the Scout C with the 80 hp Le Rhone, whose directory holds it, and
+bristol-scout-d, the Scout D with the 100 hp Gnome Monosoupape, whose aircraft.json names it as its
+model, and which takes its parts, liveries and model.cfg. A C differed from this D in little but its
+cowling.
+
 bristol-scout.obj is Models/bristol-scout.ac, with the instruments that Models/instruments/panel.xml
 places in its cockpit: the rev counter, the altimeter, the airspeed indicator, the compass, the two
 magneto switches and the fuel valve. propeller.obj is its propeller, its hub and spinner and its

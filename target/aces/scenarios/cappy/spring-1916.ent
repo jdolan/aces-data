@@ -67,13 +67,13 @@ Each minute held scores 5 objective points. Ten minutes completes the objective.
 {
 	"classname" "func_aerodrome_team1"
 	"targetname" "bertangles"
-	"aircraft" "nieuport-11 nieuport-17 airco-dh2 bristol-scout caudron-g3 caudron-g4"
+	"aircraft" "nieuport-11 nieuport-17 airco-dh2 bristol-scout-d bristol-scout caudron-g3 caudron-g4"
 }
 
 {
 	"classname" "func_aerodrome_team1"
 	"targetname" "air_chuignes"
-	"aircraft" "nieuport-11 nieuport-17 airco-dh2 bristol-scout"
+	"aircraft" "nieuport-11 nieuport-17 airco-dh2 bristol-scout-d bristol-scout"
 }
 
 {
