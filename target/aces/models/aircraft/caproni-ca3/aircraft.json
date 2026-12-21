@@ -55,6 +55,8 @@
     // the co-pilot, on the right
     { "origin": [3.55494, -0.28848, -0.28943] }
   ],
+  // its bomb sight, beneath the nose and before its nose wheels, where the gunner aims
+  "bombSight": [5.5, 0, -1.0],
   "hitBoxes": [
     { "zone": "pilot", "mins": [3.13, 0.063, -0.583], "maxs": [4.074, 0.575, 0.624] },
     { "zone": "pilot", "mins": [3.13, -0.514, -0.583], "maxs": [4.074, -0.002, 0.624] },

@@ -60,6 +60,8 @@
     // the rear gunner
     { "origin": [1.54229, 0, 0.26308] }
   ],
+  // its bomb sight, beneath the nose gunner, who aims
+  "bombSight": [5.4, 0, -0.75],
   "hitBoxes": [
     { "zone": "pilot", "mins": [3.513, -0.045, -0.379], "maxs": [4.455, 0.466, 0.827] },
     { "zone": "engine", "mins": [1.841, 1.888, 0.062], "maxs": [4.077, 2.665, 1.058] },
