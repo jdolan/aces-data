@@ -10,13 +10,19 @@
   in the right, at the middle of the height, which a window as wide as 2.4:1 keeps. A narrower
   window, or a smaller one, hides them behind the pages.
 - wordmark.svg, aces's name for the corner where Quetoo's logo stands.
+- loading.svg, the logo that the loading and the update screens show, as a watermark at the foot of
+  the right, in place of Quetoo's in the middle: aces's name and the emblem, in paper, with a shadow
+  that lifts them off whatever map is loading. It is drawn 440 x 170, as aces.css sizes it, its logo
+  clear of the window's right edge by 32 and of its foot by 56, above the loading bar, which is 32
+  high: the screens align it to their bottom right, and have no margin to keep it clear by.
 
 Both name their faces, Stardos Stencil and Libre Franklin, which the page they are rendered in loads
 from target/aces/ui/fonts, and the italic from src/aces/ui. Headless Chrome renders them, as it does
 the icon's rasters, and ImageMagick makes a JPEG of the linen, at a third of its PNG's size.
 
 Usage: python3 -I scripts/aces/aces_ui.py
-Writes src/aces/ui/linen.svg and wordmark.svg, then target/aces/ui/linen.jpg and wordmark.png.
+Writes src/aces/ui/linen.svg, wordmark.svg and loading.svg, then target/aces/ui/linen.jpg,
+wordmark.png and loading.png, which the client game finds in place of Quetoo's ui/loading.png.
 CHROME names the browser, by default Google Chrome's in /Applications, and MAGICK ImageMagick's
 magick, by default the one on the PATH.
 """
@@ -90,6 +96,20 @@ def wordmark():
 '''
 
 
+def loading():
+    paper = '#f4f1ea'
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="440" height="170" viewBox="0 0 440 170">
+<title>Aces: Wind in the Wires</title>
+<filter id="lift" x="-20%" y="-20%" width="140%" height="160%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#000000" flood-opacity=".55"/></filter>
+<g opacity=".8" filter="url(#lift)">
+{emblem(358, 58, 50)}
+<text x="294" y="72" text-anchor="end" font-family="Stardos Stencil" font-size="72" fill="{paper}">ACES</text>
+<text x="294" y="100" text-anchor="end" font-family="Libre Franklin Italic" font-size="22" fill="{paper}">Wind in the Wires</text>
+</g>
+</svg>
+'''
+
+
 def render(svg, png, width, height, scale):
     faces = ''.join(f"@font-face{{font-family:'{name}';src:url('{path.as_uri()}')}}" for name, path in FACES.items())
     page = f'<!doctype html><style>{faces}html,body{{margin:0;background:transparent}}svg{{display:block}}</style>{svg.read_text()}'
@@ -108,12 +128,14 @@ def main():
     SRC.mkdir(parents=True, exist_ok=True)
     (SRC / 'linen.svg').write_text(linen())
     (SRC / 'wordmark.svg').write_text(wordmark())
+    (SRC / 'loading.svg').write_text(loading())
     with tempfile.TemporaryDirectory() as tmp:
         png = pathlib.Path(tmp) / 'linen.png'
         render(SRC / 'linen.svg', png, W, H, SCALE)
         subprocess.run([MAGICK, png, '-quality', '90', '-sampling-factor', '4:4:4', TARGET / 'linen.jpg'], check=True)
         print(TARGET / 'linen.jpg')
     render(SRC / 'wordmark.svg', TARGET / 'wordmark.png', 400, 112, 3)
+    render(SRC / 'loading.svg', TARGET / 'loading.png', 440, 170, 3)
 
 
 if __name__ == '__main__':
