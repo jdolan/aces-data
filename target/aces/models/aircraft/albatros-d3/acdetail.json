@@ -34,7 +34,7 @@
    "gloss_median": 130.7,
    "spec_mean": 0.251
   },
-  "red-line": {
+  "krefft": {
    "gloss_median": 130.7,
    "spec_mean": 0.251
   },
@@ -89,6 +89,10 @@
    "spec_mean": 0.09
   },
   "jasta5": {
+   "gloss_median": 12.3,
+   "spec_mean": 0.09
+  },
+  "krefft": {
    "gloss_median": 12.3,
    "spec_mean": 0.09
   },

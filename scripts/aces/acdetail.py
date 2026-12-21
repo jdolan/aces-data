@@ -1130,7 +1130,7 @@ def build_skin(recipe, skin, record):
         out = np.where(used[..., None], pad(out, used), paint)
         outs.append((livery, out, pad(sp, used), pad(gl, used)))
     specularity = max(specularity_for(gl, used) for _, _, _, gl in outs)
-    rec = record.setdefault(skin, {})
+    rec = record[skin] = {}                # rebuilt whole, so a livery gone from the recipe leaves no record
     for livery, out, sp, gl in outs:
         name = skin if livery is None else '%s-%s' % (skin, livery)
         write_albedo(out, alpha, os.path.join(td, name), png=path.endswith('.png'))
@@ -1183,6 +1183,10 @@ def write_skins(recipe, liveries):
             lines.append('aircraft/%s/%s,aircraft/%s/%s-%s' % (recipe.AIRCRAFT, m, recipe.AIRCRAFT, m, livery))
         with open(os.path.join(td, livery + '.skin'), 'w') as f:
             f.write('# %s\n%s\n' % (lr.ABOUT[livery], '\n'.join(lines)))
+    # the livery the default wears has no skin of its own: one it had before it was worn is stale
+    worn = getattr(lr, 'DEFAULT_LIVERY', None)
+    if worn and os.path.exists(os.path.join(td, worn + '.skin')):
+        os.remove(os.path.join(td, worn + '.skin'))
 
 
 def cmd_build(recipe, skins):

@@ -1,8 +1,8 @@
 """The Albatros D.III's liveries: see aclivery.py. Each is one of FlightGear's, painted whole by its author on the
 model's own layout, a fuselage (fuse) and a wing (wings1) texture: each is its upscale (scripts/aces/aircraft/
 albatros-d3/upscale.sh), laid over the clean skin, and acdetail.py wears it as it wears the default. The clean
-fuselage is the factory livery's (surfaces/albatros-d3.py), and the default wears the model's own paint over it,
-DEFAULT_LIVERY: a red nose and a red line along a varnished fuselage, a yellow rudder, and D.2958 on the fin."""
+fuselage is the factory livery's (surfaces/albatros-d3.py), so that no livery's markings stand in the relief or the
+grime that every livery shares. The default wears factory-2, DEFAULT_LIVERY."""
 import os
 
 AIRCRAFT = 'albatros-d3'
@@ -17,10 +17,11 @@ def whole(fuse, wings):
 
 ABOUT, LIVERIES = {}, {}
 
-ABOUT['red-line'] = ("The model's own paint: a red nose and a red line along a varnished fuselage, a yellow rudder, "
-                     "and D.2958 on the fin.")
-LIVERIES['red-line'] = {'fuse': [dict(op='image', image=os.path.join(UP, 'fuse.png'))]}
-DEFAULT_LIVERY = 'red-line'
+ABOUT['krefft'] = ("An Albatros D.III of Jasta 11, spring 1917, probably Konstantin Krefft's, the Staffel's technical "
+                   "officer: a red nose, a red snake line along the sides and top of a varnished fuselage, and a "
+                   "red-edged white band. The model's own paint; its D.2958 is the decal sheets' serial for this "
+                   "machine, which is disputed, as is its pilot.")
+LIVERIES['krefft'] = whole('fuse', 'wings1')
 
 ABOUT['richthofen'] = ("Manfred von Richthofen's red Albatros D.III of Jasta 11, spring 1917, as FlightGear's livery paints "
                        "it: red all over but the wings' pale blue undersides, the crosses kept.")
@@ -37,6 +38,7 @@ LIVERIES['factory'] = whole('basefuses', 'basewings')
 ABOUT['factory-2'] = ("The Albatros D.III as it left the factory, with its wings green and brown above and pale blue "
                       "below.")
 LIVERIES['factory-2'] = whole('basefuses2', 'basewings2')
+DEFAULT_LIVERY = 'factory-2'
 
 ABOUT['voss'] = ("Werner Voss's Albatros D.III of Jasta Boelcke, spring 1917: a varnished fuselage with a red heart, "
                  "and a white swastika, the old good-luck sign, in a green wreath.")
