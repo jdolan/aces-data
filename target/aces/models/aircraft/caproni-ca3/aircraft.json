@@ -4,13 +4,16 @@
   "title": "Caproni Ca.3",
   "faction": "entente",
   // Empty 2084 kg: its loaded mass less its crew, fuel, bullets and bombs (published: 2300 kg published empty).
-  // Bombs: 800 kg of bombs over its 16 (Wikipedia, Ca.36).
+  // Bombs: 800 kg at most (Wikipedia, Ca.36), or its normal 200 kg (skytamer.com), as bombs of 50
+  // kg, stand-ins: no source names its bombs.
   "mass": 3800,
   "emptyMass": 2084,
   "crew": 4,
   "bullets": 500,
-  "bombMass": 50,
-  "maxBombs": 16,
+  "bombLoads": [
+    { "bomb": "50kg", "count": 16 },
+    { "bomb": "50kg", "count": 4 }
+  ],
   "wingArea": 95.6,
   "bounds": { "mins": [-5.9, -5.9, -1.85], "maxs": [5.9, 5.9, 2.06] },
   "engine": "isotta-fraschini-v4b",

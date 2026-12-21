@@ -5,15 +5,16 @@
   // 88 kW (118 hp) lies between its two engines', the Le Rhone 9J's and the Clerget 9B's
   "title": "Sopwith Camel",
   "faction": "entente",
-  // Empty 409 kg: its loaded mass less its crew, fuel, bullets and bombs (published: 421 kg
+  // Empty 402 kg: its loaded mass less its crew, fuel, bullets and bombs (published: 421 kg
   // empty).
-  // Bombs: four 20 lb (9.1 kg) Cooper bombs, as it carried.
+  // Bombs: four 20 lb Cooper bombs, as it carried.
   "mass": 659,
-  "emptyMass": 409,
+  "emptyMass": 402,
   "crew": 1,
   "bullets": 500,
-  "bombMass": 9.1,
-  "maxBombs": 4,
+  "bombLoads": [
+    { "bomb": "20lb", "count": 4 }
+  ],
   "wingArea": 21.5,
   "bounds": { "mins": [-2.9, -2.9, -1.47], "maxs": [2.9, 2.9, 1.47] },
   "engine": "clerget-9b",

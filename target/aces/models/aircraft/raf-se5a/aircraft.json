@@ -3,14 +3,15 @@
   // which its model lacks, where it would be
   "title": "RAF S.E.5a",
   "faction": "entente",
-  // Empty 638 kg: its loaded mass less its crew, fuel, bullets and bombs.
-  // Bombs: 20 lb (9.1 kg) bombs, as the Camel carried (estimate for this type).
+  // Empty 631 kg: its loaded mass less its crew, fuel, bullets and bombs.
+  // Bombs: four 20 lb Cooper bombs, as it carried (Great War Forum).
   "mass": 902,
-  "emptyMass": 638,
+  "emptyMass": 631,
   "crew": 1,
   "bullets": 500,
-  "bombMass": 9.1,
-  "maxBombs": 4,
+  "bombLoads": [
+    { "bomb": "20lb", "count": 4 }
+  ],
   "wingArea": 22.7,
   "bounds": { "mins": [-3.2, -3.2, -1.48], "maxs": [3.2, 3.2, 1.48] },
   "engine": "hispano-suiza-8a",

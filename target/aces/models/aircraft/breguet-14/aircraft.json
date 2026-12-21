@@ -2,14 +2,17 @@
   // Breguet 14 B.2, Renault 12Fcx, 224 kW (300 hp); its model carries no guns
   "title": "Breguet 14",
   "faction": "entente",
-  // Empty 1037 kg: its loaded mass less its crew, fuel, bullets and bombs (published: 1017 kg published empty).
-  // Bombs: up to 355 kg over its 12 (Wikipedia, 14 B.2).
+  // Empty 1077 kg: its loaded mass less its crew, fuel, bullets and bombs (published: 1017 kg published empty).
+  // Bombs: eight 155 mm bombs of 40 kg, or 32 of Michelin's 115 mm bombs of 8 kg on its Michelin
+  // racks (institut-strategie.fr, pages14-18), within its published 355 kg (Wikipedia, 14 B.2).
   "mass": 1769,
-  "emptyMass": 1037,
+  "emptyMass": 1077,
   "crew": 2,
   "bullets": 500,
-  "bombMass": 30,
-  "maxBombs": 12,
+  "bombLoads": [
+    { "bomb": "40kg", "count": 8 },
+    { "bomb": "8kg", "count": 32 }
+  ],
   "wingArea": 49,
   "bounds": { "mins": [-4.4, -4.4, -1.65], "maxs": [4.4, 4.4, 1.65] },
   "engine": "renault-12fcx",

@@ -2,14 +2,16 @@
   // SPAD S.XIII, Hispano-Suiza 8Be, 164 kW (220 hp); its two Vickers sit on its cowl
   "title": "SPAD S.XIII",
   "faction": "entente",
-  // Empty 610 kg: its loaded mass less its crew, fuel, bullets and bombs.
-  // Bombs: 20 lb (9.1 kg) bombs, as the Camel carried (estimate for this type).
+  // Empty 603 kg: its loaded mass less its crew, fuel, bullets and bombs.
+  // Bombs: four 20 lb Cooper bombs, on the Cooper rack that some units fitted it with (estimate for
+  // this type).
   "mass": 845,
-  "emptyMass": 610,
+  "emptyMass": 603,
   "crew": 1,
   "bullets": 500,
-  "bombMass": 9.1,
-  "maxBombs": 4,
+  "bombLoads": [
+    { "bomb": "20lb", "count": 4 }
+  ],
   "wingArea": 20,
   "bounds": { "mins": [-3, -3, -1.37], "maxs": [3, 3, 1.37] },
   "engine": "hispano-suiza-8be",
