@@ -65,16 +65,6 @@ Closing two completes the objective; 20 objective points ends the match."
 
 
 {
-	"classname" "misc_balloon_team1"
-	"remove" "1"
-}
-
-{
-	"classname" "misc_balloon_team2"
-	"remove" "1"
-}
-
-{
 	"classname" "func_aerodrome_team1"
 	"targetname" "bertangles"
 	"aircraft" "handley-page-o400"

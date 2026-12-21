@@ -112,16 +112,6 @@ The first team to 40 objective points wins. Kills count toward your score, not t
 
 {
 	"classname" "misc_balloon_team1"
-	"remove" "1"
-}
-
-{
-	"classname" "misc_balloon_team2"
-	"remove" "1"
-}
-
-{
-	"classname" "misc_balloon_team1"
 	"origin" "-3400 400 1500"
 	"angle" "45"
 	"height" "800"

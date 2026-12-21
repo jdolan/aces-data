@@ -17,7 +17,7 @@
 //   unarmed two-seater, as the armed C-types that replaced it are not yet flown in aces.
 //
 // Fields, air starts and guns: the weather and the sky are a first guess, and the balloons are the
-// map's.
+// scenario's own, placed at its end.
 //
 // Mission objectives that would suit it (see GitHub issue #1229; none is built yet): combat air
 // patrol, the Eindeckers' hunting; recon, which the snow and the cloud limited; artillery.
@@ -351,4 +351,41 @@ Closing two completes the objective; 20 objective points ends the match."
 	"classname" "func_machine_gun_nest_team2"
 	"origin" "6250 1560 1000"
 	"angle" "180"
+}
+
+// The kite balloons, three to a team, placed for this scenario.
+{
+	"classname" "misc_balloon_team1"
+	"origin" "-4678 -1971 1500"
+	"angle" "216"
+}
+
+{
+	"classname" "misc_balloon_team1"
+	"origin" "-3010 545 1500"
+	"angle" "164"
+}
+
+{
+	"classname" "misc_balloon_team1"
+	"origin" "-2952 3423 1500"
+	"angle" "174"
+}
+
+{
+	"classname" "misc_balloon_team2"
+	"origin" "4424 -2594 1500"
+	"angle" "146"
+}
+
+{
+	"classname" "misc_balloon_team2"
+	"origin" "3383 -401 1500"
+	"angle" "197"
+}
+
+{
+	"classname" "misc_balloon_team2"
+	"origin" "2437 2567 1500"
+	"angle" "195"
 }

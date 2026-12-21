@@ -77,16 +77,6 @@ Four completes the objective; 20 objective points ends the match."
 
 {
 	"classname" "misc_balloon_team1"
-	"remove" "1"
-}
-
-{
-	"classname" "misc_balloon_team2"
-	"remove" "1"
-}
-
-{
-	"classname" "misc_balloon_team1"
 	"origin" "-3400 400 1500"
 	"angle" "180"
 	"height" "700"

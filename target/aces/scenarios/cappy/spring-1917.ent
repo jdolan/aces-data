@@ -22,7 +22,7 @@
 //   cracked lower wing was mended; and the Albatros B.II, which stands in for the two-seaters.
 //
 // Fields, air starts and guns: the weather and the sky are a first guess, and the balloons are the
-// map's.
+// scenario's own, placed at its end.
 //
 // Mission objectives that would suit it (see GitHub issue #1229; none is built yet): combat air
 // patrol; balloon busting, which the RFC practised in the battle of Arras; artillery, observed
@@ -473,4 +473,41 @@ Each minute held scores 5 objective points. Ten minutes completes the objective.
 	"classname" "func_machine_gun_nest_team2"
 	"origin" "6250 1560 1000"
 	"angle" "180"
+}
+
+// The kite balloons, three to a team, placed for this scenario.
+{
+	"classname" "misc_balloon_team1"
+	"origin" "-4679 -3272 1500"
+	"angle" "210"
+}
+
+{
+	"classname" "misc_balloon_team1"
+	"origin" "-3272 349 1500"
+	"angle" "196"
+}
+
+{
+	"classname" "misc_balloon_team1"
+	"origin" "-2491 3104 1500"
+	"angle" "159"
+}
+
+{
+	"classname" "misc_balloon_team2"
+	"origin" "4120 -3407 1500"
+	"angle" "179"
+}
+
+{
+	"classname" "misc_balloon_team2"
+	"origin" "2902 636 1500"
+	"angle" "190"
+}
+
+{
+	"classname" "misc_balloon_team2"
+	"origin" "2534 2860 1500"
+	"angle" "219"
 }

@@ -20,7 +20,7 @@
 //   fighting at Cambrai.
 //
 // Fields, air starts and guns: the weather and the sky are a first guess, and the balloons are the
-// map's.
+// scenario's own, placed at its end.
 //
 // Mission objectives that would suit it (see GitHub issue #1229; none is built yet): combat air
 // patrol; bombing an aerodrome, which the Gothas and the RAF's night bombers did; balloon
@@ -471,4 +471,41 @@ Each minute held scores 5 objective points. Ten minutes completes the objective.
 	"classname" "func_machine_gun_nest_team2"
 	"origin" "6250 1560 1000"
 	"angle" "180"
+}
+
+// The kite balloons, three to a team, placed for this scenario.
+{
+	"classname" "misc_balloon_team1"
+	"origin" "-4674 -2633 1500"
+	"angle" "187"
+}
+
+{
+	"classname" "misc_balloon_team1"
+	"origin" "-3139 -289 1500"
+	"angle" "196"
+}
+
+{
+	"classname" "misc_balloon_team1"
+	"origin" "-3021 2537 1500"
+	"angle" "166"
+}
+
+{
+	"classname" "misc_balloon_team2"
+	"origin" "4646 -2311 1500"
+	"angle" "169"
+}
+
+{
+	"classname" "misc_balloon_team2"
+	"origin" "3231 129 1500"
+	"angle" "191"
+}
+
+{
+	"classname" "misc_balloon_team2"
+	"origin" "2221 2222 1500"
+	"angle" "182"
 }

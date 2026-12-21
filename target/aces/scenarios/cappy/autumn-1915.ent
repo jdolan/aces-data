@@ -25,7 +25,7 @@
 //   B.II, the unarmed two-seater.
 //
 // Fields, air starts and guns: the weather and the sky are a first guess, and the balloons are the
-// map's. No balloons are changed.
+// scenario's own, placed at its end. No balloons are changed.
 //
 // Mission objectives that would suit it (see GitHub issue #1229; none is built yet): combat air
 // patrol, the Eindeckers' hunting and its escort; recon, the two-seaters' work, and artillery;
@@ -248,4 +248,41 @@ Each minute held scores 5 objective points. Ten minutes completes the objective.
 	"classname" "func_machine_gun_nest_team2"
 	"origin" "6250 1560 1000"
 	"angle" "180"
+}
+
+// The kite balloons, three to a team, placed for this scenario.
+{
+	"classname" "misc_balloon_team1"
+	"origin" "-4047 -2928 1500"
+	"angle" "210"
+}
+
+{
+	"classname" "misc_balloon_team1"
+	"origin" "-3234 -13 1500"
+	"angle" "196"
+}
+
+{
+	"classname" "misc_balloon_team1"
+	"origin" "-2905 2722 1500"
+	"angle" "173"
+}
+
+{
+	"classname" "misc_balloon_team2"
+	"origin" "4272 -2409 1500"
+	"angle" "148"
+}
+
+{
+	"classname" "misc_balloon_team2"
+	"origin" "3089 130 1500"
+	"angle" "173"
+}
+
+{
+	"classname" "misc_balloon_team2"
+	"origin" "2622 2130 1500"
+	"angle" "212"
 }

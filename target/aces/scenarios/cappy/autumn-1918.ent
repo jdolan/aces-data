@@ -497,3 +497,40 @@ Each minute held scores 5 objective points. Ten minutes completes the objective.
 	"origin" "6250 1560 1000"
 	"angle" "180"
 }
+
+// The kite balloons, three to a team, placed for this scenario.
+{
+	"classname" "misc_balloon_team1"
+	"origin" "-4395 -2630 1500"
+	"angle" "196"
+}
+
+{
+	"classname" "misc_balloon_team1"
+	"origin" "-3327 563 1500"
+	"angle" "190"
+}
+
+{
+	"classname" "misc_balloon_team1"
+	"origin" "-2376 3380 1500"
+	"angle" "156"
+}
+
+{
+	"classname" "misc_balloon_team2"
+	"origin" "4323 -2855 1500"
+	"angle" "173"
+}
+
+{
+	"classname" "misc_balloon_team2"
+	"origin" "3211 -459 1500"
+	"angle" "174"
+}
+
+{
+	"classname" "misc_balloon_team2"
+	"origin" "2712 2315 1500"
+	"angle" "194"
+}

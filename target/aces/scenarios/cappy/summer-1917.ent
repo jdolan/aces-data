@@ -21,7 +21,7 @@
 //   D.III, from August; and the Albatros B.II, which stands in for the two-seaters.
 //
 // Fields, air starts and guns: the weather and the sky are a first guess, and the balloons are the
-// map's.
+// scenario's own, placed at its end.
 //
 // Mission objectives that would suit it (see GitHub issue #1229; none is built yet): combat air
 // patrol; balloon busting; artillery; recon, by the Breguet 14.
@@ -399,4 +399,41 @@ Closing two completes the objective; 20 objective points ends the match."
 	"classname" "func_machine_gun_nest_team2"
 	"origin" "6250 1560 1000"
 	"angle" "180"
+}
+
+// The kite balloons, three to a team, placed for this scenario.
+{
+	"classname" "misc_balloon_team1"
+	"origin" "-3997 -1933 1500"
+	"angle" "203"
+}
+
+{
+	"classname" "misc_balloon_team1"
+	"origin" "-3579 1035 1500"
+	"angle" "176"
+}
+
+{
+	"classname" "misc_balloon_team1"
+	"origin" "-3098 3348 1500"
+	"angle" "152"
+}
+
+{
+	"classname" "misc_balloon_team2"
+	"origin" "4766 -3293 1500"
+	"angle" "171"
+}
+
+{
+	"classname" "misc_balloon_team2"
+	"origin" "3524 142 1500"
+	"angle" "199"
+}
+
+{
+	"classname" "misc_balloon_team2"
+	"origin" "2962 2219 1500"
+	"angle" "193"
 }

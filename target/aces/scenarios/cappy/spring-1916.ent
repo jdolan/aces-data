@@ -18,7 +18,7 @@
 //   armed C-types that had replaced it are not yet flown in aces.
 //
 // Fields, air starts and guns: the weather and the sky are a first guess, and the balloons are the
-// map's.
+// scenario's own, placed at its end.
 //
 // Mission objectives that would suit it (see GitHub issue #1229; none is built yet): balloon
 // busting, the Nieuports' work of the spring; combat air patrol; artillery, ahead of the
@@ -354,4 +354,41 @@ Each minute held scores 5 objective points. Ten minutes completes the objective.
 	"classname" "func_machine_gun_nest_team2"
 	"origin" "2720 2660 1000"
 	"angle" "180"
+}
+
+// The kite balloons, three to a team, placed for this scenario.
+{
+	"classname" "misc_balloon_team1"
+	"origin" "-4445 -2459 1500"
+	"angle" "187"
+}
+
+{
+	"classname" "misc_balloon_team1"
+	"origin" "-3139 625 1500"
+	"angle" "196"
+}
+
+{
+	"classname" "misc_balloon_team1"
+	"origin" "-2254 2906 1500"
+	"angle" "146"
+}
+
+{
+	"classname" "misc_balloon_team2"
+	"origin" "4756 -2582 1500"
+	"angle" "156"
+}
+
+{
+	"classname" "misc_balloon_team2"
+	"origin" "3199 -104 1500"
+	"angle" "180"
+}
+
+{
+	"classname" "misc_balloon_team2"
+	"origin" "3014 3070 1500"
+	"angle" "199"
 }

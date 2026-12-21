@@ -380,3 +380,40 @@ Closing two completes the objective; 20 objective points ends the match."
 	"origin" "6550 1040 1000"
 	"angle" "180"
 }
+
+// The kite balloons, three to a team, placed for this scenario.
+{
+	"classname" "misc_balloon_team1"
+	"origin" "-4298 -2544 1500"
+	"angle" "199"
+}
+
+{
+	"classname" "misc_balloon_team1"
+	"origin" "-3817 1073 1500"
+	"angle" "200"
+}
+
+{
+	"classname" "misc_balloon_team1"
+	"origin" "-2554 3311 1500"
+	"angle" "145"
+}
+
+{
+	"classname" "misc_balloon_team2"
+	"origin" "4099 -3243 1500"
+	"angle" "170"
+}
+
+{
+	"classname" "misc_balloon_team2"
+	"origin" "3692 671 1500"
+	"angle" "185"
+}
+
+{
+	"classname" "misc_balloon_team2"
+	"origin" "2582 2482 1500"
+	"angle" "218"
+}

@@ -19,7 +19,7 @@
 //   aces.
 //
 // Fields, air starts and guns: the weather and the sky are a first guess, and the balloons are the
-// map's.
+// scenario's own, placed at its end.
 //
 // Mission objectives that would suit it (see GitHub issue #1229; none is built yet): recon, to
 // see the German build-up; combat air patrol; bombing an aerodrome, by night; artillery.
@@ -397,4 +397,41 @@ Closing two completes the objective; 20 objective points ends the match."
 	"classname" "func_machine_gun_nest_team2"
 	"origin" "6250 1560 1000"
 	"angle" "180"
+}
+
+// The kite balloons, three to a team, placed for this scenario.
+{
+	"classname" "misc_balloon_team1"
+	"origin" "-4029 -2264 1500"
+	"angle" "195"
+}
+
+{
+	"classname" "misc_balloon_team1"
+	"origin" "-3291 942 1500"
+	"angle" "171"
+}
+
+{
+	"classname" "misc_balloon_team1"
+	"origin" "-2369 2453 1500"
+	"angle" "175"
+}
+
+{
+	"classname" "misc_balloon_team2"
+	"origin" "4720 -3290 1500"
+	"angle" "151"
+}
+
+{
+	"classname" "misc_balloon_team2"
+	"origin" "3699 -367 1500"
+	"angle" "175"
+}
+
+{
+	"classname" "misc_balloon_team2"
+	"origin" "2601 3017 1500"
+	"angle" "214"
 }
