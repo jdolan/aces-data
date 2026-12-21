@@ -1,0 +1,97 @@
+{
+ "coaming": {
+  "classes": {
+   "leather": 1.0
+  },
+  "default": {
+   "gloss_median": 18.5,
+   "spec_mean": 0.129
+  },
+  "specularity": 1.25
+ },
+ "fuse": {
+  "classes": {
+   "aluminium": 0.0062,
+   "exhaust": 0.0223,
+   "iron": 0.0491,
+   "lacquer": 0.2792,
+   "linen": 0.1498,
+   "wood": 0.0695
+  },
+  "default": {
+   "gloss_median": 130.7,
+   "spec_mean": 0.251
+  },
+  "factory": {
+   "gloss_median": 130.7,
+   "spec_mean": 0.251
+  },
+  "factory-2": {
+   "gloss_median": 130.7,
+   "spec_mean": 0.251
+  },
+  "jasta5": {
+   "gloss_median": 130.7,
+   "spec_mean": 0.251
+  },
+  "red-line": {
+   "gloss_median": 130.7,
+   "spec_mean": 0.251
+  },
+  "richthofen": {
+   "gloss_median": 130.7,
+   "spec_mean": 0.251
+  },
+  "specularity": 3.25
+ },
+ "int-wood": {
+  "classes": {
+   "lacquer": 0.0193,
+   "linen": 0.1006,
+   "rubber": 0.0809,
+   "steel": 0.0407,
+   "wood": 0.7585
+  },
+  "default": {
+   "gloss_median": 19.9,
+   "spec_mean": 0.117
+  },
+  "specularity": 3.25
+ },
+ "spandau": {
+  "classes": {
+   "blued": 1.0
+  },
+  "default": {
+   "gloss_median": 60.2,
+   "spec_mean": 0.332
+  },
+  "specularity": 3.5
+ },
+ "wings1": {
+  "classes": {
+   "linen": 0.5782
+  },
+  "default": {
+   "gloss_median": 12.3,
+   "spec_mean": 0.09
+  },
+  "factory": {
+   "gloss_median": 12.3,
+   "spec_mean": 0.09
+  },
+  "factory-2": {
+   "gloss_median": 12.3,
+   "spec_mean": 0.09
+  },
+  "jasta5": {
+   "gloss_median": 12.3,
+   "spec_mean": 0.09
+  },
+  "richthofen": {
+   "gloss_median": 12.3,
+   "spec_mean": 0.09
+  },
+  "specularity": 1.25
+ }
+}

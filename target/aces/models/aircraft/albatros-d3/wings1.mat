@@ -1,0 +1,8 @@
+{
+	diffusemap aircraft/albatros-d3/wings1
+	roughness 2
+	hardness 1
+	specularity 1.25
+	normalmap aircraft/albatros-d3/wings1_norm
+	specularmap aircraft/albatros-d3/wings1_spec
+}

@@ -341,7 +341,7 @@
 {
 	name Schleich
 	skin pilot/default
-	aircraft "albatros-d5/schleich albatros-d3/schleich"
+	aircraft "albatros-d5/schleich albatros-d3/default"
 	team "Central Powers"
 	guid 2ace543a-59c0-43fc-aa36-f2a47a406e3f
 	skill 0.75

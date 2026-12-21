@@ -1,8 +1,8 @@
 {
-  // Albatros D.III, Mercedes D.IIIa, 127 kW (170 hp), on the D.Va's model and liveries, as the
-  // D.VIIF is on the D.VII's. The D.III reached the Jagdstaffeln in December 1916, and the D.V only
-  // in May 1917, offering little more, so that many pilots kept the D.III: it flies a little behind
-  // the D.Va. Published: its loaded mass of 886 kg, wing area of 20.5 m^2, 175 km/h at sea level and
+  // Albatros D.III, Mercedes D.IIIa, 127 kW (170 hp), FlightGear's model by Lester Boffo and ArgonV
+  // (target/aces/docs/models-albatros-d3.txt). The D.III reached the Jagdstaffeln in December 1916,
+  // and the D.V only in May 1917, offering little more, so that many pilots kept the D.III: it flies a
+  // little behind the D.Va. Published: its loaded mass of 886 kg, wing area of 20.5 m^2, 175 km/h at sea level and
   // service ceiling of 5,500 m. Its published climbs differ, 1,000 m in 3 min 18 s, 3 min 20 s or
   // 4 min: it takes the best, 5.55 m/s at first, which climbs to 1,000 m in 3 min 19 s and to 3,000 m
   // in 12 min 46 s, between the published 12 min 6 s and 13 min 37 s. That keeps it with the
@@ -13,7 +13,6 @@
   // and its never-exceed speed, a little lower, as its single-spar lower wing failed in dives in
   // January 1917, and was strengthened only after.
   "title": "Albatros D.III",
-  "model": "albatros-d5",
   "faction": "central",
   // Empty 701 kg: its loaded mass less its crew, fuel, bullets and bombs.
   "mass": 886,
@@ -21,7 +20,7 @@
   "crew": 1,
   "bullets": 500,
   "wingArea": 20.5,
-  "bounds": { "mins": [-3.73, -3.73, -1.53], "maxs": [3.73, 3.73, 1.53] },
+  "bounds": { "mins": [-3.69, -3.69, -1.49], "maxs": [3.69, 3.69, 1.49] },
   "engine": "mercedes-d3a",
   "power": 127,
   "fuel": 100,
@@ -36,25 +35,51 @@
   "yawRate": 33,
   "gLimit": 5,
   "crashSpeed": 4,
-  "wheels": [2.2, 0, -1.533],
-  "skid": [-2.907, 0, -0.423],
-  "track": 1.73,
+  "wheels": [2.193, 0, -1.486],
+  "skid": [-2.697, 0, -0.494],
+  "track": 1.785,
   "propellers": [
-    { "model": "propeller", "hub": [3.404, 0, 0.133], "spin": 1, "radius": 1.4 }
+    { "model": "propeller", "hub": [3.543, 0, 0.178], "spin": 1, "radius": 1.307 }
   ],
   "guns": [
-    { "gun": "spandau", "muzzle": [2.32, 0.2, 0.745] },
-    { "gun": "spandau", "muzzle": [2.32, -0.2, 0.745] }
+    { "gun": "spandau", "muzzle": [2.64, 0.14, 0.76] },
+    { "gun": "spandau", "muzzle": [2.64, -0.14, 0.76] }
   ],
-  "seats": [ { "origin": [0.97942, -0.01455, 0.06518] } ],
+  "seats": [ { "origin": [0.8285, -0.01278, 0.14856] } ],
   "hitBoxes": [
-    { "zone": "pilot", "mins": [0.55, -0.27, 0], "maxs": [1.65, 0.27, 0.98] },
-    { "zone": "engine", "mins": [2, -0.4, -0.35], "maxs": [3.5, 0.4, 0.95] },
-    { "zone": "elevator", "mins": [-3.74, -1.21, 0.1], "maxs": [-2.9, 1.21, 0.32] },
-    { "zone": "rudder", "mins": [-3.3, -0.12, 0.3], "maxs": [-2.2, 0.12, 1.22] },
-    { "zone": "ailerons", "mins": [0.7, 2.1, 1], "maxs": [1.36, 4.48, 1.2] },
-    { "zone": "ailerons", "mins": [0.7, -4.48, 1], "maxs": [1.36, -2.1, 1.2] },
-    { "zone": "airframe", "mins": [-3.4, -0.45, -0.45], "maxs": [2, 0.45, 0.95] },
-    { "zone": "airframe", "mins": [0.7, -4.48, -0.42], "maxs": [2.4, 4.48, 1.25] }
+    { "zone": "pilot", "mins": [0.4, -0.27, 0.11], "maxs": [1.49, 0.27, 1.06] },
+    { "zone": "engine", "mins": [1.9, -0.42, -0.3], "maxs": [3.39, 0.42, 1.0] },
+    { "zone": "elevator", "mins": [-3.7, -1.27, 0.09], "maxs": [-2.89, 1.27, 0.29] },
+    { "zone": "rudder", "mins": [-3.07, -0.12, 0.23], "maxs": [-2.05, 0.12, 1.15] },
+    { "zone": "ailerons", "mins": [0.72, 2.38, 0.9], "maxs": [1.4, 4.5, 1.1] },
+    { "zone": "ailerons", "mins": [0.72, -4.5, 0.9], "maxs": [1.4, -2.38, 1.1] },
+    { "zone": "airframe", "mins": [-3.13, -0.45, -0.4], "maxs": [1.9, 0.45, 0.9] },
+    { "zone": "airframe", "mins": [0.72, -4.5, -0.4], "maxs": [2.45, 4.5, 1.22] }
+  ],
+  "parts": [
+    { "name": "wing-left", "model": "wing-left.obj", "break": "left", "pivot": [1.80711, 2.24679, 0.46261],
+      "rest": 1.62274, "radius": 2.66506,
+      "parts": [
+        { "name": "aileron-left", "model": "aileron-left.obj", "driver": "aileron",
+          "pivot": [1.2645, 2.3592, 1.0216], "axis": [0.0605, 0.9981, 0.0105],
+          "travel": [[-1, 20], [0, 0], [1, -20]] }
+      ] },
+    { "name": "wing-right", "model": "wing-right.obj", "break": "right",
+      "pivot": [1.79999, -2.21709, 0.45412], "rest": 1.61425, "radius": 2.64849,
+      "parts": [
+        { "name": "aileron-right", "model": "aileron-right.obj", "driver": "aileron",
+          "pivot": [1.3855, -4.3798, 1.0426], "axis": [-0.0605, 0.9981, -0.0105],
+          "travel": [[-1, -20], [0, 0], [1, 20]] }
+      ] },
+    { "name": "tail", "model": "tail.obj", "break": "tail", "pivot": [-2.18262, -0.02053, 0.22591],
+      "rest": 0.71962, "radius": 1.42253,
+      "parts": [
+        { "name": "rudder", "model": "rudder.obj", "driver": "rudder", "pivot": [-2.4845, -0.0128, 0.5286],
+          "axis": [0, 0, 1], "travel": [[-1, -40], [1, 40]] },
+        { "name": "elevator", "model": "elevator.obj", "driver": "elevator",
+          "pivot": [-3.1235, -0.0128, 0.1906], "axis": [0, 1, 0], "travel": [[-1, -22], [0, 0], [1, 22]] }
+      ] },
+    { "name": "wheels", "model": "wheels.obj", "driver": "wheels", "pivot": [2.19301, 0, -1.12057],
+      "axis": [0, 1, 0], "radius": 0.36516 }
   ]
 }

@@ -1,0 +1,6 @@
+{
+	diffusemap aircraft/albatros-d3/instruments
+	roughness 0
+	hardness 2
+	specularity 2
+}
