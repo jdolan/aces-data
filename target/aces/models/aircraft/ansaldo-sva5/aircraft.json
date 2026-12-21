@@ -17,7 +17,10 @@
   "power": 153,
   "fuel": 250,
   "stallSpeed": 22.8,
-  "maxSpeed": 63.9,
+  // Top speed: 220 km/h at sea level, from a table of the 220 hp engine's (the 205 hp's can be no
+  // faster); 219 to 230 km/h by other sources, the 230 with no altitude given. It is a clean airframe,
+  // braced by Warren struts without wires, and about as fast as the SPAD XIII, but not faster.
+  "maxSpeed": 61.1,
   // Climb: 3,000 m in 10 to 18 minutes, by source (Davilla, Camurati, Green and Swanborough), and a
   // ceiling of 6,000 m; 5 m/s at first, as Wikipedia gives it (no altitude or time
   // attached), above the 4.5 m/s the sources' times give.
