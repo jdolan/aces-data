@@ -19,8 +19,8 @@ DROPS = [r'^albatros_diii/(propfast|line)$']
 
 SKINS = {
     # Its clean skin and relief are the factory livery's, of the same layout, which every livery is painted
-    # over and worn as: the default's red line along the fuselage would stand in the relief and the grime of
-    # them all. The default wears its own paint as a livery (the liveries recipe's DEFAULT_LIVERY).
+    # over and worn as: the red line along the model's own paint (the krefft livery) would stand in the relief
+    # and the grime of them all. The default wears factory-2 (the liveries recipe's DEFAULT_LIVERY).
     'fuse': dict(
         source='Liveries/basefuses.png', texture='fuse.png', material='aircraft/albatros-d3/fuse',
         diffuse=UP + '/basefuses.png',
@@ -74,7 +74,7 @@ RIMS = [dict(name='cockpit', material='leather', box=((0.62, 0.54, -0.40), (1.41
 
 MATERIALS = [
     (r'(fuse|wings1)(-[A-Za-z0-9_-]+)?', dict(hardness=2.0, specularity=1.5)),     # and their liveries'
-    (r'int-wood', dict(hardness=2.0, specularity=1.5)),
+    (r'int-wood(-[A-Za-z0-9_-]+)?', dict(hardness=2.0, specularity=1.5)),          # and its liveries' (the wheels')
     (r'spandau', dict(hardness=3.0, specularity=2.5)),
     (r'instruments', dict(hardness=2.0, specularity=2.0)),
     # the small fittings' textures: the spreader, the sight's ring and bead, the guns' jackets, the

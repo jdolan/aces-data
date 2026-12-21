@@ -25,17 +25,22 @@
    "roughness": 2,
    "specularity": 1.5
   },
+  "fuse-candy-cane": {
+   "hardness": 2.0,
+   "roughness": 2,
+   "specularity": 1.5
+  },
   "fuse-factory": {
    "hardness": 2.0,
    "roughness": 2,
    "specularity": 1.5
   },
-  "fuse-factory-2": {
+  "fuse-jasta5": {
    "hardness": 2.0,
    "roughness": 2,
    "specularity": 1.5
   },
-  "fuse-jasta5": {
+  "fuse-krefft": {
    "hardness": 2.0,
    "roughness": 2,
    "specularity": 1.5
@@ -61,6 +66,11 @@
    "specularity": 2.0
   },
   "int-wood": {
+   "hardness": 2.0,
+   "roughness": 2,
+   "specularity": 1.5
+  },
+  "int-wood-candy-cane": {
    "hardness": 2.0,
    "roughness": 2,
    "specularity": 1.5
@@ -95,12 +105,12 @@
    "roughness": 2,
    "specularity": 1.5
   },
-  "wings1-factory-2": {
+  "wings1-jasta5": {
    "hardness": 2.0,
    "roughness": 2,
    "specularity": 1.5
   },
-  "wings1-jasta5": {
+  "wings1-krefft": {
    "hardness": 2.0,
    "roughness": 2,
    "specularity": 1.5

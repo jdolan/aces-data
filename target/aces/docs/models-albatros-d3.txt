@@ -26,14 +26,15 @@ Its textures were 1024 texels square or less. Its skins, the fuselage (fuse), th
 struts, wheels, propeller and cockpit (int-wood) and the guns (spandau), and the instruments, are
 upscaled four times by Upscayl, to 2048 texels at most, by scripts/aces/aircraft/albatros-d3/upscale.sh.
 The skins' clean copies are in src/aces/aircraft/albatros-d3: the fuselage's is FlightGear's factory
-livery (Liveries/basefuses.png), whose layout is the default's, so that the default's red line stands in
-neither the relief nor the wear that every livery shares. scripts/aces/acleather.py gives the cockpit's
+livery (Liveries/basefuses.png), whose layout is the model's own paint's, so that that paint's red line
+stands in neither the relief nor the wear that every livery shares. scripts/aces/acleather.py gives the cockpit's
 rim (coming, in a leather photograph of its own) the fleet's leather, scripts/aces/acsurfaces.py makes
 the relief (surfaces/albatros-d3.py) and scripts/aces/acdetail.py the wear and the shine of the default
 and each livery (detail/albatros-d3.py, liveries/albatros-d3.py). The liveries are FlightGear's, each a
-fuselage and a wing texture painted whole on the model's layout: mvr (richthofen), Jasta5 (jasta5), voss
-(voss), base (factory) and base2 (factory-2). The default wears the model's own paint, fuse.png, as a livery of the
-factory fuselage. convert.sh runs every step after the conversion, given the data's own directory:
+fuselage and a wing texture painted whole on the model's layout: the model's own paint, fuse.png and
+wings1.png (krefft), mvr (richthofen), Jasta5 (jasta5), voss (voss), base (factory) and base2 (factory-2).
+The default wears factory-2. One is painted here (liveries/albatros-d3.py), not FlightGear's: candy-cane, the
+red and white stripes of the box of Roden's kit 608, laid by their place on the model over the clean skin. convert.sh runs every step after the conversion, given the data's own directory:
 
     scripts/aces/aircraft/albatros-d3/upscale.sh
     scripts/aces/aircraft/albatros-d3/convert.sh $Q/target/aces/models/aircraft/albatros-d3

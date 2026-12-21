@@ -10,6 +10,10 @@
   "specularity": 1.25
  },
  "fuse": {
+  "candy-cane": {
+   "gloss_median": 130.7,
+   "spec_mean": 0.251
+  },
   "classes": {
    "aluminium": 0.0062,
    "exhaust": 0.0223,
@@ -34,7 +38,7 @@
    "gloss_median": 130.7,
    "spec_mean": 0.251
   },
-  "red-line": {
+  "krefft": {
    "gloss_median": 130.7,
    "spec_mean": 0.251
   },
@@ -49,6 +53,10 @@
   }
  },
  "int-wood": {
+  "candy-cane": {
+   "gloss_median": 19.9,
+   "spec_mean": 0.117
+  },
   "classes": {
    "lacquer": 0.0193,
    "linen": 0.1006,
@@ -89,6 +97,10 @@
    "spec_mean": 0.09
   },
   "jasta5": {
+   "gloss_median": 12.3,
+   "spec_mean": 0.09
+  },
+  "krefft": {
    "gloss_median": 12.3,
    "spec_mean": 0.09
   },
