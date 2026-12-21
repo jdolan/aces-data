@@ -50,7 +50,7 @@ each nesting the parts it turns in its own "parts" (aces-sources' plans/aircraft
 Usage: python3 scripts/aces/acparts.py WORK [name ...]
   WORK  a scratch directory; each aircraft is staged in WORK/<name>/ (its OBJs, and a copy of its
         aircraft.json with the new parts) and, once proved, its *.obj are copied into the data and
-        its parts written into the data's aircraft.json. With no names, all 15.
+        its parts written into the data's aircraft.json. With no names, all 16.
   --stage-only   stage and prove, and write nothing to the data.
 Needs numpy and Pillow (for ac2obj.py, whose AC3D reader this uses).
 """
@@ -75,6 +75,7 @@ spec.loader.exec_module(acjson)
 # Each aircraft's FlightGear AC3D model and the XML that animates it, under SOURCES.
 MODELS = {
     'albatros-b2': ('albatros-dl/x/Albatros-BII/Models/albatrosbII.ac', 'albatros-dl/x/Albatros-BII/Models/albatrosbII.xml'),
+    'albatros-d3': ('albatros-d3/dl/Models/albatros_diii.ac', 'albatros-d3/dl/Models/Albatros-DIII-model.xml'),
     'breguet-14': ('dl-Breguet-14/x/Breguet-14/Models/breguet14.ac', 'dl-Breguet-14/x/Breguet-14/Models/breguet14.xml'),
     'caproni-ca3': ('dl-Caproni-Ca3/x/Caproni-Ca3/Models/ca3.ac', 'dl-Caproni-Ca3/x/Caproni-Ca3/Models/ca3.xml'),
     'sopwith-camel': ('camel-dl/x/sopwithCamel/Models/camel.ac', 'camel-dl/x/sopwithCamel/Models/sopwithCamel-model-Y.xml'),
@@ -96,8 +97,9 @@ LINKAGE = re.compile(r'cable|wire|liaison|barre|axes|link|rod|tringle', re.I)
 
 # Objects that FlightGear animates with a surface's property and that are not surfaces: the Camel's
 # rudder bar is in its cockpit, and the DH.2's elevators are a plate on its nose that its control
-# linkage turns. (The cockpit's controls are a later part's.)
-SKIP = {'sopwith-camel': {'rudder_bar'}, 'airco-dh2': {'elevators'}}
+# linkage turns, and the D.III's stick and rudder bar are in its cockpit. (The cockpit's controls are a
+# later part's.)
+SKIP = {'sopwith-camel': {'rudder_bar'}, 'airco-dh2': {'elevators'}, 'albatros-d3': {'YokeElev', 'rudderbar'}}
 
 TOLERANCE = 4e-5                                                        # metres, between a position and its match
 CELL = 1e-3

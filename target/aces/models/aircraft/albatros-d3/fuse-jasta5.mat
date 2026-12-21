@@ -1,0 +1,8 @@
+{
+	diffusemap aircraft/albatros-d3/fuse-jasta5
+	roughness 2
+	hardness 1
+	specularity 3.25
+	normalmap aircraft/albatros-d3/fuse_norm
+	specularmap aircraft/albatros-d3/fuse_spec
+}

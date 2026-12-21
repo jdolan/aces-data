@@ -174,11 +174,15 @@ CREW = {
     'raf-se5a': [(-0.269, 0.016, -0.106)],
     'spad-s7': [(-1.348, 0.0, -0.117)],
     'ansaldo-sva5': [(-0.920, 0.030, 0.190)],
+    'albatros-d3': [(1.0, 0.0, -0.03)],                     # Albatros-DIII-model.xml's offsets of its pilot.xml
 }
 
 # Where each aircraft's conversion lives. 'wrapper' names the script that runs it with its
 # arguments; 'script' the script that holds the ac2obj.py command, when that is another.
 GLASS = SOURCES + '/glass'
+# Where a conversion written since the scripts moved into this checkout lives, as
+# CONVERSIONS/<aircraft>/convert.sh, taking OUT as its argument: it is run from there, with the figure.
+CONVERSIONS = HERE + '/aircraft'
 DR1 = SOURCES + '/restore/dr1/work/convert.sh'
 
 # What the conversions name, which this replaces: the old session's scratch folder, the Python in it,
@@ -238,7 +242,13 @@ def convert(name, work):
     shutil.rmtree(where, ignore_errors=True)
     os.makedirs(where)
     crew = CREW[name]
-    if name == 'fokker-dr1':
+    if os.path.exists('%s/%s/convert.sh' % (CONVERSIONS, name)):         # an aircraft converted since 2026-12-18
+        script = where + '/convert.sh'
+        text = open('%s/%s/convert.sh' % (CONVERSIONS, name)).read()
+        text = re.sub(r'^HERE=.*$', 'HERE=' + shlex.quote(CONVERSIONS), add_figure(text, crew), flags=re.M)
+        open(script, 'w').write(text)
+        cmd = ['bash', script, out]
+    elif name == 'fokker-dr1':
         script = where + '/convert.sh'
         if not os.path.exists(DR1):
             sys.exit('%s: its conversion, %s, is not there: SOURCES/restore lived only in a session\'s scratch folder' % (name, DR1))

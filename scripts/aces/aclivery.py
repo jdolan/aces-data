@@ -29,6 +29,8 @@ Each step repaints some of the skin's texels:
 - `erase`: the texels painted out with what lies about them, for a marking the livery does not have, with the paint's grain laid back over it with `grain`.
 - `bleed`: the unused texels within `radius` (8) of the used ones take the colour of the nearest used texel, so that
   the mipmaps blend a part's edges with its new paint rather than the old padding.
+- `image`: the texels become those of a finished image (`image`, a path), resized smoothly to the skin's size: a livery
+  painted whole on the skin's own layout, as FlightGear's are, from an upscale of it.
 - `palette`: each texel of a pattern of a few paints (`from`, a list) takes the matching paint of `to`, keeping its
   light and dark, for a lozenge's upper colours made its lower ones; texels further than `tol` from all of them
   (a cross, its border) are left. Unlike the other steps it matches what the steps before it painted.
@@ -371,6 +373,11 @@ class Painter:
                 near = m & ~self.used & ndimage.binary_dilation(self.used, iterations=step.get('radius', 8))
                 _, (iy, ix) = ndimage.distance_transform_edt(~self.used, return_indices=True)
                 out[near] = out[iy, ix][near]
+            elif kind == 'image':
+                img = Image.open(os.path.expanduser(step['image'])).convert('RGB')
+                if img.size != (self.w, self.h):
+                    img = img.resize((self.w, self.h), Image.LANCZOS)
+                out[m] = (np.asarray(img, np.float32) / 255)[m]
             elif kind == 'text':
                 out = paint_text(out, step)
             elif kind == 'draw':

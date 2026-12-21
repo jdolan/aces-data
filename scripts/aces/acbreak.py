@@ -93,7 +93,8 @@ MARGIN = 0.02
 # the x of the tail's plane, in metres. Found from the airframe: the fuselage is the mesh with the most faces among
 # those as long as half the aircraft, and the tail's plane the leading edge of the aft-most flat
 # surface that spans the centre line.
-CUT = {'airco-dh2': 0.4, 'ansaldo-sva5': 0.55, 'caproni-ca3': 0.72, 'caudron-g3': 0.5, 'caudron-g4': 0.5,
+# The Albatros D.III's exhaust pipe stands 0.58 m out to the right: beyond it, so that it stays whole.
+CUT = {'airco-dh2': 0.4, 'albatros-d3': 0.6, 'ansaldo-sva5': 0.55, 'caproni-ca3': 0.72, 'caudron-g3': 0.5, 'caudron-g4': 0.5,
        'nieuport-28': 0.56}
 TAIL = {'airco-dh2': -1.99, 'albatros-b2': -2.0, 'ansaldo-sva5': -1.8, 'caproni-ca3': -3.57, 'caudron-g3': -2.21,
         'caudron-g4': -2.24, 'fokker-dr1': -0.75, 'fokker-e3': -1.8, 'handley-page-o400': -6.95, 'siemens-schuckert-d4': -1.2,
