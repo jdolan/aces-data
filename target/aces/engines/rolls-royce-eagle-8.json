@@ -1,6 +1,7 @@
 {
   "title": "Rolls-Royce Eagle VIII",
   "type": "inline",
+  "exhaust": "sides",
   "rpm": 1800,
   "rpmMax": 1950,
   "temperatureMin": 60,
