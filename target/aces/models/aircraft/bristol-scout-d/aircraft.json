@@ -14,9 +14,9 @@
   "title": "Bristol Scout D",
   "model": "bristol-scout",
   "faction": "entente",
-  // Empty 399 kg: its loaded mass less its crew, fuel, bullets and bombs.
+  // Empty 385 kg: its loaded mass less its crew, fuel, both guns' bullets and bombs.
   "mass": 552,
-  "emptyMass": 399,
+  "emptyMass": 385,
   "crew": 1,
   "bullets": 500,
   "wingArea": 18.4,
@@ -42,7 +42,9 @@
     { "model": "propeller", "hub": [3.083, -0.003, -0.007], "spin": 1, "radius": 1.21 }
   ],
   "guns": [
-    { "gun": "lewis", "muzzle": [2.37, 0, 1.33] }
+    { "gun": "lewis", "muzzle": [2.37, 0, 1.33] },
+    // the side Lewis, on the second trigger, 29 degrees outward and 1 down, as the model's is
+    { "gun": "lewis", "muzzle": [1.8, 0.764, 0.409], "trigger": 2, "direction": [0.872, 0.489, -0.017] }
   ],
   "seats": [ { "origin": [0.66465, -0.00255, -0.14412] } ],
   "hitBoxes": [

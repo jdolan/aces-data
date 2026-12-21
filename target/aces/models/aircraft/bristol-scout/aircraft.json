@@ -9,18 +9,18 @@
   // wing area of 198 sq ft (18.4 m^2), 94 mph (151 km/h) at sea level, 10,000 ft in 18 min 30 s,
   // service ceiling of 16,000 ft (4,880 m) and endurance of 2 1/2 hours; a table of uncertain source
   // gives 5,000 ft in 7 min.
-  // Its Lewis gun is the one on the mount over the upper wing, firing over the propeller, which
-  // FlightGear's model fires. Its other, on the left of the cockpit and angled outward past the
-  // propeller as Lanoe Hawker's was, is drawn and does not fire.
+  // Its Lewis guns are the one on the mount over the upper wing, firing over the propeller, which
+  // FlightGear's model fires, and the other, on the left of the cockpit and angled outward past the
+  // propeller as Lanoe Hawker's was, which fires on the second trigger.
   // Estimated: its stall, the lightest-loaded wing of the scouts, as the Dr.I's; its roll, pitch and
   // yaw, as the Nieuport 11's, of its span and engine, with ailerons on both its wings; its never-
   // exceed speed, g limit and climbing speed; and its fuel, which its endurance burns at full power in
   // a little over two hours.
   "title": "Bristol Scout C",
   "faction": "entente",
-  // Empty 389 kg (published 358 kg): its loaded mass less its crew, fuel, bullets and bombs.
+  // Empty 375 kg (published 358 kg): its loaded mass less its crew, fuel, both guns' bullets and bombs.
   "mass": 542,
-  "emptyMass": 389,
+  "emptyMass": 375,
   "crew": 1,
   "bullets": 500,
   "wingArea": 18.4,
@@ -47,7 +47,9 @@
     { "model": "propeller", "hub": [3.083, -0.003, -0.007], "spin": 1, "radius": 1.21 }
   ],
   "guns": [
-    { "gun": "lewis", "muzzle": [2.37, 0, 1.33] }
+    { "gun": "lewis", "muzzle": [2.37, 0, 1.33] },
+    // the side Lewis, on the second trigger, 29 degrees outward and 1 down, as the model's is
+    { "gun": "lewis", "muzzle": [1.8, 0.764, 0.409], "trigger": 2, "direction": [0.872, 0.489, -0.017] }
   ],
   "seats": [ { "origin": [0.66465, -0.00255, -0.14412] } ],
   "hitBoxes": [
