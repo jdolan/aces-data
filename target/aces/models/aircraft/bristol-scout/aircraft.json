@@ -1,12 +1,14 @@
 {
-  // Bristol Scout, Le Rhone 9C rotary, 60 kW (80 hp), FlightGear's Scout D by Lester Boffo, with the
-  // FS-WWI artists and ArgonV (target/aces/docs/models-bristol-scout.txt). The Scout C reached the
-  // RFC in France early in 1915, the Scout D, little changed, a year later, and none was sent to the
-  // squadrons in France after the summer of 1916. Published, for the
-  // Scout D with the 80 hp Le Rhone (Barnes, Bristol Aircraft since 1910): its loaded mass of 1,195 lb
-  // (542 kg), wing area of 198 sq ft (18.4 m^2), 94 mph (151 km/h) at sea level, 10,000 ft in 18 min
-  // 30 s, service ceiling of 16,000 ft (4,880 m) and endurance of 2 1/2 hours; a table of uncertain
-  // source gives 5,000 ft in 7 min.
+  // Bristol Scout C, Le Rhone 9C rotary, 60 kW (80 hp), as the later Cs had it (the first, the 80 hp
+  // Gnome Lambda), on FlightGear's Scout D by Lester Boffo, with the FS-WWI artists and ArgonV
+  // (target/aces/docs/models-bristol-scout.txt), which differs from a C in little but its cowling. The
+  // Scout C reached the RFC in France early in 1915, and none was sent to the squadrons in France
+  // after the summer of 1916; the Scout D, with the Monosoupape, is bristol-scout-d. Published, for
+  // the Scout D with the same 80 hp Le Rhone (Barnes, Bristol Aircraft since 1910), as the C's own
+  // figures are scarcer: its loaded mass of 1,195 lb (542 kg, which is the C's with the Le Rhone too),
+  // wing area of 198 sq ft (18.4 m^2), 94 mph (151 km/h) at sea level, 10,000 ft in 18 min 30 s,
+  // service ceiling of 16,000 ft (4,880 m) and endurance of 2 1/2 hours; a table of uncertain source
+  // gives 5,000 ft in 7 min.
   // Its Lewis gun is the one on the mount over the upper wing, firing over the propeller, which
   // FlightGear's model fires. Its other, on the left of the cockpit and angled outward past the
   // propeller as Lanoe Hawker's was, is drawn and does not fire.
@@ -14,7 +16,7 @@
   // yaw, as the Nieuport 11's, of its span and engine, with ailerons on both its wings; its never-
   // exceed speed, g limit and climbing speed; and its fuel, which its endurance burns at full power in
   // a little over two hours.
-  "title": "Bristol Scout",
+  "title": "Bristol Scout C",
   "faction": "entente",
   // Empty 389 kg (published 358 kg): its loaded mass less its crew, fuel, bullets and bombs.
   "mass": 542,
