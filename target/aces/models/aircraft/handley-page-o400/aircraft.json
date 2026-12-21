@@ -3,14 +3,18 @@
   // model is the airliner, and unarmed
   "title": "Handley Page O/400",
   "faction": "entente",
-  // Empty 3730 kg: its loaded mass less its crew, fuel, bullets and bombs (published: 3856 kg published empty).
-  // Bombs: up to 910 kg (2000 lb) over its 20 (Wikipedia).
+  // Empty 3795 kg: its loaded mass less its crew, fuel, bullets and bombs (published: 3856 kg published empty).
+  // Bombs: sixteen 112 lb, eight 250 lb (Wikipedia), or one 1,650 lb SN, first dropped in July or
+  // August 1918 (Australian War Memorial).
   "mass": 6060,
-  "emptyMass": 3730,
+  "emptyMass": 3795,
   "crew": 4,
   "bullets": 500,
-  "bombMass": 45.5,
-  "maxBombs": 20,
+  "bombLoads": [
+    { "bomb": "112lb", "count": 16 },
+    { "bomb": "250lb", "count": 8 },
+    { "bomb": "1650lb", "count": 1 }
+  ],
   "wingArea": 153,
   "bounds": { "mins": [-9.6, -9.6, -3.34], "maxs": [9.6, 9.6, 3.34] },
   "engine": "rolls-royce-eagle-8",

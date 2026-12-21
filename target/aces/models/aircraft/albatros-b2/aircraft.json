@@ -4,13 +4,16 @@
   "title": "Albatros B.II",
   "faction": "central",
   // Empty 735 kg: its loaded mass less its crew, fuel, bullets and bombs (published: 723 kg empty).
-  // Bombs: eight 10 kg Carbonit bombs (an estimate for the type), within its published loaded mass.
+  // Bombs: eight 10 kg Carbonit bombs, dropped over the side; a 10 kg Carbonit is photographed in a
+  // cage rack on a B.II of FFA 32 (flyingmachines.ru). The count is an estimate, within its
+  // published loaded mass.
   "mass": 1071,
   "emptyMass": 735,
   "crew": 2,
   "bullets": 500,
-  "bombMass": 10,
-  "maxBombs": 8,
+  "bombLoads": [
+    { "bomb": "10kg", "count": 8 }
+  ],
   "wingArea": 41.9,
   "bounds": { "mins": [-3.8, -3.8, -1.54], "maxs": [3.8, 3.8, 1.54] },
   "engine": "mercedes-d2",

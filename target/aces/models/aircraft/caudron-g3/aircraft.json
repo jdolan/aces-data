@@ -2,14 +2,15 @@
   // Caudron G.3, Le Rhone 9C rotary, 60 kW (80 hp); unarmed, its pilot behind its observer
   "title": "Caudron G.3",
   "faction": "entente",
-  // Empty 448 kg: its loaded mass less its crew, fuel, bullets and bombs.
-  // Bombs: no figure found; estimated at hand-dropped bombs of 10 kg.
+  // Empty 452 kg: its loaded mass less its crew, fuel, bullets and bombs.
+  // Bombs: two of 8 kg, stand-ins: no figure found for its hand-dropped bombs.
   "mass": 710,
-  "emptyMass": 448,
+  "emptyMass": 452,
   "crew": 2,
   "bullets": 500,
-  "bombMass": 10,
-  "maxBombs": 2,
+  "bombLoads": [
+    { "bomb": "8kg", "count": 2 }
+  ],
   "wingArea": 27,
   "bounds": { "mins": [-3.4, -3.4, -1.59], "maxs": [3.4, 3.4, 1.59] },
   "engine": "le-rhone-9c",
