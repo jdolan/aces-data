@@ -11,7 +11,8 @@
   // climbing 11.6 m/s at 33 m/s, not 28, and at 8.0 m/s its vertical climb slows below the half-stall
   // test. So 7.8 m/s here, the most its power and the tests allow, and it flies its times from 2,000 m. Estimated: its mass, which is the D.VII's, 906 kg, no D.VIIF mass having
   // been found; its stall, rates, never-exceed speed, g limit, climbing speed and fuel, which are the
-  // D.VII's too.
+  // D.VII's too. The D.VII's best published climb now sits nearer it at sea level, 5.75 m/s to its
+  // 7.8, as its 9.5 is not held; above, where the BMW holds its power, it climbs over twice as fast.
   "title": "Fokker D.VIIF",
   "model": "fokker-d7",
   "faction": "central",
@@ -31,7 +32,7 @@
   "climbSpeed": 28,
   "ceiling": 7000,
   "vne": 70,
-  "rollRate": 90,
+  "rollRate": 110,
   "pitchRate": 70,
   "yawRate": 40,
   "gLimit": 5.5,
