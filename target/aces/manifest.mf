@@ -163,6 +163,7 @@ c6d94d6dfb9dd8e1bff956fabf04a546 120 guns/parabellum.json
 3fbcd6fd668d0cc4406ab2e1ffa9db57 111 guns/vickers.json
 0477b04fd27111c8e8928c3f73667d4a 3478 icons/aces.svg
 b0ecfdfad0e94bdbe296079fec8481a9 11504138 map-cappy.pk3
+82d72137814c28cccbd10a0231b0e22c 27230741 map-verdun.pk3
 9c2953e7b615db7b3b4ebbc6b8a49b44 1300 maps.lst
 b04fdf8266f231ac1411a0724572c295 5048949 maps/cappy-chart.jpg
 aa4e19210906fce633d497628730ac57 273052 maps/cappy-grass.png
@@ -294,7 +295,7 @@ dac0ea3e44047be2358146acd4d4d1c2 1448 models/aircraft/albatros-d5/acdetail.json
 bcac35a62d031806e8052be330b9de59 4170 models/aircraft/albatros-d5/acsurfaces.json
 cea1e30dc0af00a47d9e8b40e4b0b809 195709 models/aircraft/albatros-d5/aileron-left.obj
 ea3809d44fe092e8a7451f955a284647 117462 models/aircraft/albatros-d5/aileron-right.obj
-55bc5311f44091cae5665a8fce26c380 3847 models/aircraft/albatros-d5/aircraft.json
+2d84a256eeac5e544d628f72c0bd031a 3830 models/aircraft/albatros-d5/aircraft.json
 16f4d20077289dd74c90dd7833ab3564 5351872 models/aircraft/albatros-d5/albatros-d5.obj
 64e7c99807812669b2c04732c569b224 244302 models/aircraft/albatros-d5/coaming.jpg
 c6f9d01a754be5dd38c996410af8154e 180 models/aircraft/albatros-d5/coaming.mat
@@ -353,7 +354,7 @@ b602054c2e53f7e52f8a2464461b1df9 878445 models/aircraft/albatros-d5/wings_right_
 b85ae0a7d9d189e71ea49241aae92b4c 2950 models/aircraft/ansaldo-sva5/acsurfaces.json
 9e8216cc9773a4b2ea49cc3d607b0a55 48681 models/aircraft/ansaldo-sva5/aileron-left.obj
 b4aef725e49718529ae7a5b716c31af0 48731 models/aircraft/ansaldo-sva5/aileron-right.obj
-f6542e28f4b9d471af49d9638b7c4dae 3447 models/aircraft/ansaldo-sva5/aircraft.json
+3f00d76fdb41ec93d9bbeb3fad131c1a 3533 models/aircraft/ansaldo-sva5/aircraft.json
 c1c650dd54df3da92114bc1eb13cc2de 246367 models/aircraft/ansaldo-sva5/alt.jpg
 fab369d887e4e11a1e7543c600746593 82 models/aircraft/ansaldo-sva5/alt.mat
 828ba35488da5b4254f0e0baa326946a 24859 models/aircraft/ansaldo-sva5/alt_spec.jpg
@@ -723,12 +724,12 @@ da290f685e185030f5b4c71368f47463 173 models/aircraft/fokker-d7/wings-udet.mat
 6e9c333f6a116353917b8fbedaf16465 168 models/aircraft/fokker-d7/wings.mat
 17b9a919280e271a49ae08d1b5b11646 1012410 models/aircraft/fokker-d7/wings_norm.jpg
 d801583db02be1c2ccaaaef5fd6cd9ca 1407708 models/aircraft/fokker-d7/wings_spec.png
-69189a3dd37365627efc0608ba23c2c1 2941 models/aircraft/fokker-d7f/aircraft.json
+5a4641bedfa2f8c5ea5950a5d438dd45 3097 models/aircraft/fokker-d7f/aircraft.json
 66e96e5c7ab8487f6ad36cbd909066f7 1730 models/aircraft/fokker-dr1/acdetail.json
 80324534886e8f1af02ad8271d580882 5093 models/aircraft/fokker-dr1/acsurfaces.json
 19345679dc39a69686762b7a84b197fd 10637 models/aircraft/fokker-dr1/aileron-left.obj
 e735779d12eca70044a53afc9e58120c 10600 models/aircraft/fokker-dr1/aileron-right.obj
-59c123b74291476df237a7c66dcc36d7 3298 models/aircraft/fokker-dr1/aircraft.json
+5aaa00cc3370386ff2d4fa880025e2c9 3339 models/aircraft/fokker-dr1/aircraft.json
 a8ae44499829dc2f47556a1b3551b98c 209 models/aircraft/fokker-dr1/benzin.mat
 00701ceb6cc8f4ec7c0f262353a894a4 1395272 models/aircraft/fokker-dr1/benzin.png
 9c10cfc8d0d087df5254888e4d0950a7 653614 models/aircraft/fokker-dr1/benzin_norm.jpg
@@ -1089,7 +1090,7 @@ d7ff524c503b2777b66ffea66210ca88 84100 models/aircraft/handley-page-o400/yoke_sp
 685e4ce1aa2a7d235444a0ba41c63b0d 3078 models/aircraft/nieuport-11/acsurfaces.json
 da405c81cb07fd0c220930e7d67a14fb 23882 models/aircraft/nieuport-11/aileron-left.obj
 cce823404442e82ea8820e04dcc8d166 24108 models/aircraft/nieuport-11/aileron-right.obj
-f52faee4ed133b690ab0a38aee16c146 3426 models/aircraft/nieuport-11/aircraft.json
+2125abc1e5a45f837c5f5eb79c05ef57 3324 models/aircraft/nieuport-11/aircraft.json
 deecd64b59426a6bf60abbdfb484de86 363857 models/aircraft/nieuport-11/alt.jpg
 1fbee9a5de96addbadd8de22cf0b0a03 81 models/aircraft/nieuport-11/alt.mat
 828ba35488da5b4254f0e0baa326946a 24859 models/aircraft/nieuport-11/alt_spec.jpg
@@ -1209,7 +1210,7 @@ bedfb4a7a56eca35c50b838c5345a742 236665 models/aircraft/nieuport-17/wing-left.ob
 d8c7851de3cc44c47faf1bb424ac7f2d 784 models/aircraft/nieuport-28/acmaterials.json
 3ae5a72e56cb507d34a3c40c352eac03 158272 models/aircraft/nieuport-28/aileron-left.obj
 c39d8d4547186e07a62b1abcf5d00c57 159729 models/aircraft/nieuport-28/aileron-right.obj
-291cde04c7f88fbaeddd1ccee65d85a1 3945 models/aircraft/nieuport-28/aircraft.json
+31838f77547b5ef7eab68d776a9b3df2 4250 models/aircraft/nieuport-28/aircraft.json
 d697808d9f1835dbda4109666371ec72 256256 models/aircraft/nieuport-28/ammo.jpg
 f37ff5f0f32c2fb4c1d2650e9ae61dab 168 models/aircraft/nieuport-28/ammo.mat
 90a3b080727b5fff12c1f462b876c52f 821843 models/aircraft/nieuport-28/ammo_norm.jpg
@@ -1299,7 +1300,7 @@ e40ee03cada0e2d188b18e96ac9426f4 29814 models/aircraft/raf-se5a/aileron-left-2.o
 d6c1a84c69dad6fd4864493f744efb51 29618 models/aircraft/raf-se5a/aileron-left.obj
 1f5d4049eba0b8720c6dcaa2eab85dfc 30164 models/aircraft/raf-se5a/aileron-right-2.obj
 1c387512ec3437e06a3282c34f23b7a6 29902 models/aircraft/raf-se5a/aileron-right.obj
-1fc58be7d308b85400b4ca268d6edff5 3926 models/aircraft/raf-se5a/aircraft.json
+3330806ef55bf180cb840b9d8458d752 4104 models/aircraft/raf-se5a/aircraft.json
 ca67cc47a7a9bbded20ce4725c23636c 335038 models/aircraft/raf-se5a/alt.jpg
 180fef7329acf8649033fd16122abbfe 78 models/aircraft/raf-se5a/alt.mat
 828ba35488da5b4254f0e0baa326946a 24859 models/aircraft/raf-se5a/alt_spec.jpg
@@ -1428,7 +1429,7 @@ d541fe370061693c728b3d32c9154f38 723091 models/aircraft/siemens-schuckert-d4/win
 5b9c73e5d3305f6de92d99b2be461e1d 18698 models/aircraft/sopwith-camel/aileron-left.obj
 c182426f0e214c46aeca05bf4ddcc17c 16094 models/aircraft/sopwith-camel/aileron-right-2.obj
 1fa395646a4eb4b2d54e017811f4e4c6 18746 models/aircraft/sopwith-camel/aileron-right.obj
-470a79229df34e5fe0aead7613504b33 4471 models/aircraft/sopwith-camel/aircraft.json
+d02ee20950f737cb4d25049ccfdd70b1 4442 models/aircraft/sopwith-camel/aircraft.json
 9a4a6561098ec5292249016f72d64bf8 355265 models/aircraft/sopwith-camel/asi.jpg
 ec9023780f10fbce6a8f272ea8947563 83 models/aircraft/sopwith-camel/asi.mat
 442dbb1932a1a0cd759cd341d5d1711d 327912 models/aircraft/sopwith-camel/asi_adada9.jpg
@@ -2281,7 +2282,7 @@ b711ee27850cf73f7ec96abe145fee90 130 players/pilot/acmaterials.json
 d708329a02a60fe645f3177d4c43aeea 190158 players/pilot/head.obj
 1ad34c94173918b68fba2ab9c6985389 103840 players/pilot/lower.obj
 73b87e132263d36924974ac0818f6713 100745 players/pilot/upper.obj
-c25782d1cb43d192b636cf629f268f8c 1247 practice-cappy.lst
+23abaaa18f57cb3d4701a8cbfad5572a 1149 practice-cappy.lst
 6bafabc86d173cde26da4d72d4407cb1 7157 scenarios/cappy/autumn-1915.ent
 820795ebd717f0b48ad9511f82f54dec 10652 scenarios/cappy/autumn-1916.ent
 0823d16abb563686852144a69659264b 12262 scenarios/cappy/autumn-1917.ent
@@ -2510,6 +2511,10 @@ e86f99078927969cc1b849883859d4e0 3767864 textures/aces/cappy-ground-winter.jpg
 8084f90273a6fa29940f49836b4486c9 1093991 textures/aces/cappy-ground-winter_norm.jpg
 c60ad7ca58f64b235237d8c7d8bb4e87 528430 textures/aces/cappy-ground-winter_spec.jpg
 84e5a8910512c40d29a9a57fa39e547e 331 textures/aces/cappy-ground.mat
+11cad0d7bec8e39f73749564a1f32728 4675239 textures/aces/verdun-ground-summer.jpg
+309a24c7d03d685ad71d78f0bfe614f4 2929923 textures/aces/verdun-ground-summer_norm.jpg
+8a76ff1ed3f5c2b309dc4ee806b48a1a 425134 textures/aces/verdun-ground-summer_spec.jpg
+dcc5a7cc8cba48a6abc4908aceeee9b0 332 textures/aces/verdun-ground.mat
 732a039b05aa042b77d7bf2758aa348b 2951 textures/aces/water.jpg
 db6911259220378892c2f1ba725f5901 416 textures/aces/water.mat
 1ad8569b0be74c6a781f255cd08efd8f 65899 textures/aces/water_fx.png
@@ -2524,3 +2529,11 @@ dfcc10b269bcba29bd8716cef085b7d4 37058 textures/common/notex.jpg
 c330dc68ef54d8ed52f31a7e66e3ab02 27 textures/common/sky.mat
 a0feeecfbbb5815c43cfbdec4a7936d4 1972 textures/common/trigger.jpg
 d01cc0d7dd7fc37e18c6051d3d9e4ce3 31 textures/common/trigger.mat
+22c2ebd182fa2063111b5d3fd2f23c77 2415 ui/SOURCES.md
+322caed245acd77e9a398bf6b2277b3e 4451 ui/fonts/LibreFranklin-OFL.txt
+e2adbdb6ba2f1460c626759cfcad4625 141724 ui/fonts/LibreFranklin-Regular.ttf
+21f3145ef01445d5d67484c19b76235c 143020 ui/fonts/LibreFranklin-SemiBold.ttf
+2a29beaf1a25cb319f52799d4c4dff58 33044 ui/fonts/StardosStencil-Bold.ttf
+65a15b3cc61b1e4bb3420f6074c4abe2 4424 ui/fonts/StardosStencil-OFL.txt
+c572479935ff017115c09015e7f0796b 1718451 ui/linen.jpg
+66b66808fd4b7354880e30bd211c00ad 28587 ui/wordmark.png
