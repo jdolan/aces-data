@@ -12,8 +12,10 @@
 # write to one texture: the compass's copy names a copy of it. The propeller is the blades, with their hub
 # and bolt, about the centre of their bounds, HUB in FlightGear's frame (the spin animation's centre is
 # 0.2 m aft of it), and hub.sh splits the blades from the rest. The model's two Lewis guns, on a stand
-# before the pilot, are kept as it has them: they are its home-defence fit, firing upward, and are not
-# the gun that fires here (see aircraft.json).
+# before the pilot, are kept as it has them: its home-defence fit, firing upward, on the second trigger.
+# The Vickers that it flew with at the front, which the model lacks, is FlightGear's Sopwith Camel's
+# (vickersMG-ver6.ac, as the Camel's and the S.E.5a's are), merged into the airframe on the port side
+# of the cowl, its muzzle at aircraft.json's gun.
 set -euo pipefail
 S=${ACES_SOURCES:-$HOME/Coding/aces-sources}   # FlightGear originals and their prepared copies
 HERE=$(cd "$(dirname "$0")/.." && pwd)                # scripts/aces/aircraft
@@ -21,6 +23,11 @@ Q=$(cd "$HERE/../../.." && pwd)                       # this aces-data checkout
 PYTHON=${ACES_PYTHON:-python3}                        # needs pillow and numpy
 M=$S/raf-be12/dl/Models                               # FGMEMBERS-NONGPL/RAF-BE12, 7c6b6e9
 I=$M/instruments
+CAMEL=$S/camel-dl/x/sopwithCamel/Models               # FGAddon's sopwithCamel, r21878
+# The Vickers' AC3D origin is on its bore, 0.644 m behind its muzzle: placed here, x aft, y right and
+# z up from the model's origin, its muzzle is at 4.15 0.435 -0.01 in the airframe's (game x y z), on
+# the flat of the cowl's port side, below the exhaust pipe.
+VICKERS=-1.518,-0.435,0.15
 OUT_DEFAULT="${ACES_OUT:-$Q/build/aircraft}/raf-be12"
 OUT=${1:-$OUT_DEFAULT}
 NAME=raf-be12
@@ -71,8 +78,9 @@ cd "$S"
     --add "$I/tach/tach.ac@0.503,0,0.481" --add "$I/magneto/magneto.ac@0.505,-0.20,0.325" \
     --add "$I/throttle/throttle.ac@0.629,-0.283,0.155" --add "$I/alt/alt.ac@0.505,-0.157,0.392" \
     --add "$P/compass/compass.ac@0.57,0.235,0.179" --add "$I/asi/asi.ac@0.505,0.157,0.392" \
+    --add "$CAMEL/vickersMG-ver6.ac@$VICKERS" \
     --propeller '^rafbe12/(propeller|prophub|propbol)$' \
-    --drop '^rafbe12/propdisk$' --hub="$HUB"
+    --drop '^rafbe12/propdisk$' --drop '^vickersMG-ver6[^/]*/(cooling-jacket-low|construction)$' --hub="$HUB"
 
 if [ "$OUT" != "$DATA" ]; then
     exit 0
@@ -89,6 +97,8 @@ bash "$HERE/$NAME/hub.sh" "$P/rafbe12.ac" "$OUT" "$WORK" "$HUB"
 "$PYTHON" -I "$Q/scripts/aces/acbreak.py" "$WORK/acbreak" $NAME
 # The upscales in place of the conversion's textures: the skins', the cockpit's and the guns' as their
 # clean skins, from which acsurfaces.py and acdetail.py make what ships, and the instruments' as they ship.
+# The Vickers' textures, the Camel's, are not upscaled: the conversion's are its clean skins, as the
+# S.E.5a's are, its palette among them.
 mkdir -p "$SRC"
 "$PYTHON" -I - "$Q/scripts/aces" "$U" "$OUT" "$SRC" <<'SEED'
 import os, sys
@@ -101,6 +111,10 @@ for name in ('be12_fuse', 'be12_wings', 'cockpit_1', 'cockpit_2', 'Lewis3'):
     os.remove(os.path.join(out, name.lower() + '.png'))
 for name in ('alt', 'asi', 'tach', 'compass', 'compassdisc', 'instruments', 'earlyblimp'):
     am.save_jpeg(Image.open(os.path.join(up, name + '.png')), os.path.join(out, name.lower() + '.jpg'))
+for name in ('wood1', 'brushed_alloy', 'brushed_brass2', 'bolt-m8', 'bolt-m8_888888', 'rivet_888888'):
+    am.save_jpeg(Image.open(os.path.join(out, name + '.png')).convert('RGB'), os.path.join(src, name + '.jpg'))
+    os.remove(os.path.join(out, name + '.png'))
+os.replace(os.path.join(out, 'palette.png'), os.path.join(src, 'palette.png'))
 SEED
 "$PYTHON" -I "$Q/scripts/aces/acleather.py" "$SURFACES"
 "$PYTHON" -I "$Q/scripts/aces/acsurfaces.py" build "$SURFACES"

@@ -25,6 +25,26 @@
    "roughness": 2,
    "specularity": 1.5
   },
+  "bolt-m8": {
+   "hardness": 3.0,
+   "roughness": 2,
+   "specularity": 2.0
+  },
+  "bolt-m8_888888": {
+   "hardness": 3.0,
+   "roughness": 2,
+   "specularity": 2.0
+  },
+  "brushed_alloy": {
+   "hardness": 4.0,
+   "roughness": 2,
+   "specularity": 3.0
+  },
+  "brushed_brass2": {
+   "hardness": 4.0,
+   "roughness": 2,
+   "specularity": 3.0
+  },
   "coaming": {
    "hardness": 1.5,
    "roughness": 1.0,
@@ -85,14 +105,29 @@
    "roughness": 2,
    "specularity": 2.5
   },
+  "palette": {
+   "hardness": 3.0,
+   "roughness": 0.0,
+   "specularity": 2.0
+  },
   "ringsight": {
    "hardness": 2.5,
    "roughness": 0.0,
    "specularity": 2.0
   },
+  "rivet_888888": {
+   "hardness": 3.0,
+   "roughness": 2,
+   "specularity": 2.0
+  },
   "tach": {
    "hardness": 2.0,
    "roughness": 0.0,
+   "specularity": 2.0
+  },
+  "wood1": {
+   "hardness": 2.5,
+   "roughness": 2,
    "specularity": 2.0
   }
  },
@@ -203,6 +238,27 @@
    "spec_mean": 0.6,
    "uniform": true
   },
+  "bolt-m8": {
+   "cls": "cast",
+   "source": "../../../camel-dl/x/sopwithCamel/Models/Textures/bolt-M8.rgb",
+   "spec_mean": 0.455,
+   "tilt_mean": 1.87,
+   "tilt_p95": 5.25
+  },
+  "brushed_alloy": {
+   "cls": "alloy",
+   "source": "../../../camel-dl/x/sopwithCamel/Models/Textures/brushed_alloy.rgb",
+   "spec_mean": 0.8,
+   "tilt_mean": 3.08,
+   "tilt_p95": 6.9
+  },
+  "brushed_brass2": {
+   "cls": "alloy",
+   "source": "../../../camel-dl/x/sopwithCamel/Models/Textures/brushed_brass2.rgb",
+   "spec_mean": 0.8,
+   "tilt_mean": 2.87,
+   "tilt_p95": 6.36
+  },
   "compass": {
    "spec_mean": 0.6,
    "uniform": true
@@ -222,9 +278,23 @@
    "tilt_mean": 0.68,
    "tilt_p95": 2.49
   },
+  "rivet_888888": {
+   "cls": "cast",
+   "source": "../../../camel-dl/x/sopwithCamel/Models/Textures/rivet.rgb",
+   "spec_mean": 0.497,
+   "tilt_mean": 1.03,
+   "tilt_p95": 3.28
+  },
   "tach": {
    "spec_mean": 0.6,
    "uniform": true
+  },
+  "wood1": {
+   "cls": "varnish",
+   "source": "../../../camel-dl/x/sopwithCamel/Models/Textures/wood1.rgb",
+   "spec_mean": 0.45,
+   "tilt_mean": 3.92,
+   "tilt_p95": 7.6
   }
  }
 }

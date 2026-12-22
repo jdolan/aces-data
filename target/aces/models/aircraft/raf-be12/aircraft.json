@@ -12,11 +12,12 @@
   // rates of roll, pitch and yaw (it kept the B.E.2c's stability, and was no more manoeuvrable, and
   // perhaps less), its never-exceed speed, g limit, and its fuel: 120 litres, for the 3 hours, scaled from
   // the S.E.5a's 160 litres by their powers.
-  // Armed as it flew at the front: one synchronised Vickers, which the model lacks, on the port side
-  // of the fuselage atop the engine; its Lewis guns on the stand before the pilot are the home-defence
-  // fit, which fired upward at airships, and are left in the model, unfired. (Wikipedia, Grace's Guide: the Vickers
-  // gear was approved in May 1916.) Its bombs: it could carry up to 336 lb, three 112 lb,
-  // or the four 20 lb Coopers every fighter here carries, which are the first load.
+  // Armed as it flew at the front: one synchronised Vickers on the port side of the cowl (Wikipedia,
+  // Grace's Guide: the Vickers gear was approved in May 1916), which the model lacks: FlightGear's
+  // Sopwith Camel's, as the Camel's and the S.E.5a's are, its place along the cowl estimated from
+  // photographs. And its two Lewis guns on the stand before the pilot, the home-defence fit, which
+  // fired upward at airships, on the second trigger. Its bombs: it could carry up to 336 lb, three
+  // 112 lb, or the four 20 lb Coopers every fighter here carries, which are the first load.
   // The tail skid is the tip of the model's, which rests it at 6.5 degrees, as the model's own YASIM
   // gear does. Its wings are rigged at 3.5 degrees of incidence, the B.E.2c's, whose wings it kept:
   // "Angle of Incidence 3 1/2 degrees", measured at the front spar, in the rigging notes on the BE 2c
@@ -58,7 +59,11 @@
     { "model": "propeller", "hub": [4.274, 0, -0.16], "spin": -1, "radius": 1.165 }
   ],
   "guns": [
-    { "gun": "vickers", "muzzle": [4.1, 0.34, 0.36] }
+    // the Vickers on the cowl's port side, its muzzle at the front of the model's muzzle booster
+    { "gun": "vickers", "muzzle": [4.15, 0.435, -0.01] },
+    // the two Lewis guns on the stand before the pilot, on the second trigger, 31 degrees up, as the model's are
+    { "gun": "lewis", "muzzle": [2.777, 0.136, 1.019], "trigger": 2, "direction": [0.857, 0, 0.515] },
+    { "gun": "lewis", "muzzle": [2.777, -0.128, 1.019], "trigger": 2, "direction": [0.857, 0, 0.515] }
   ],
   "seats": [ { "origin": [0.89609, 0, -0.26648] } ],
   "hitBoxes": [
@@ -72,8 +77,8 @@
     { "zone": "airframe", "mins": [0.6, -5.63, -0.55], "maxs": [3.6, 5.63, 1.73] }
   ],
   "parts": [
-    { "name": "wing-left", "model": "wing-left.obj", "break": "left", "pivot": [1.96814, 2.79061, 0.51665],
-      "rest": 1.91519, "radius": 3.1597,
+    { "name": "wing-left", "model": "wing-left.obj", "break": "left", "pivot": [1.96683, 2.79811, 0.52188],
+      "rest": 1.92042, "radius": 3.15133,
       "parts": [
         { "name": "aileron-left", "model": "aileron-left.obj", "driver": "aileron",
           "pivot": [1.9441, 5.003, 1.6115], "axis": [-0.0012, 0.9976, 0.0698],
@@ -83,7 +88,7 @@
           "travel": [[-1, 12], [1, -12]] }
       ] },
     { "name": "wing-right", "model": "wing-right.obj", "break": "right",
-      "pivot": [1.95935, -2.82264, 0.50693], "rest": 1.90547, "radius": 3.13662,
+      "pivot": [1.95814, -2.82917, 0.51154], "rest": 1.91008, "radius": 3.12934,
       "parts": [
         { "name": "aileron-right", "model": "aileron-right.obj", "driver": "aileron",
           "pivot": [1.9441, -5.003, 1.6115], "axis": [0.0012, 0.9976, -0.0698],

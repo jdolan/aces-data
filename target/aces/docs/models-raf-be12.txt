@@ -5,7 +5,7 @@ FGMEMBERS-NONGPL's RAF-BE12, at commit 7c6b6e9 of 17 January 2018, with its lice
 
 raf-be12.obj is Models/rafbe12.ac, with the instruments that Models/instruments/panel.xml places in
 its cockpit: the rev counter, the magneto switch, the throttle quadrant, the altimeter, the
-airspeed indicator and the compass. propeller.obj is its airscrew, with its hub and its bolt, which
+airspeed indicator and the compass, and the Sopwith Camel's Vickers (below), 24,263 triangles. propeller.obj is its airscrew, with its hub and its bolt, which
 raf-be-12.xml spins together. The whole aircraft measures 8.67 m long, 11.27 m in span and 3.46 m
 high, level (its span is published as 37 ft, 11.28 m). It was converted by
 scripts/aces/aircraft/raf-be12/convert.sh, which runs scripts/aces/ac2obj.py:
@@ -14,7 +14,9 @@ scripts/aces/aircraft/raf-be12/convert.sh, which runs scripts/aces/ac2obj.py:
         --add tach.ac@0.503,0,0.481 --add magneto.ac@0.505,-0.20,0.325 \
         --add throttle.ac@0.629,-0.283,0.155 --add alt.ac@0.505,-0.157,0.392 \
         --add compass.ac@0.57,0.235,0.179 --add asi.ac@0.505,0.157,0.392 \
-        --propeller '^rafbe12/(propeller|prophub|propbol)$' --drop '^rafbe12/propdisk$' --hub=-2.286,0,0
+        --add $CAMEL/Models/vickersMG-ver6.ac@-1.518,-0.435,0.15 \
+        --propeller '^rafbe12/(propeller|prophub|propbol)$' --drop '^rafbe12/propdisk$' \
+        --drop '^vickersMG-ver6[^/]*/(cooling-jacket-low|construction)$' --hub=-2.286,0,0
 
 The compass is a copy whose glass is a copy of its glass.png, which the rev counter's glass shares under
 a material of another transparency. Its hub is the centre of the airscrew's bounds, on the axis that
@@ -25,15 +27,21 @@ while the blades blur. Left out: the airscrew's blur (propdisk), the pilot, the 
 effects and the instruments' unplaced fuel gauge. Nothing is decimated.
 
 The model carries two Lewis guns on a stand before the pilot, with their drums, angled upward: the
-home-defence fit of the B.E.12, which fired at Zeppelins. They are kept as the model has them. The gun
-that fires is the one the B.E.12 carried at the front, a Vickers, which the model lacks (see
-aircraft.json).
+home-defence fit of the B.E.12, which fired at Zeppelins. They are kept as the model has them, and fire
+on the second trigger. The Vickers that the B.E.12 carried at the front, synchronised, on the port side
+of the fuselage, the model lacks: it carries the Sopwith Camel's, Models/vickersMG-ver6.ac of
+FlightGear's Sopwith Camel (r21878, as models-sopwith-camel.txt and the S.E.5a's), with
+cooling-jacket-low and construction left out as the Camel's are, placed by the --add above on the flat
+of the cowl's port side, below the exhaust pipe and parallel to the thrust line, its muzzle at
+4.15 0.435 -0.01 (game x y z), 0.13 m behind the airscrew. Where it lay along the cowl is estimated from
+photographs. Its materials are bolt-m8 and bolt-m8_888888, brushed_alloy, brushed_brass2,
+rivet_888888 and wood1, the Camel's textures, and palette, its flat colours.
 
 Its textures were 1024 texels square or less. Its skins, the fuselage, undercarriage, engine and
 airscrew (be12_fuse), the wings, tail and struts (be12_wings), the cockpit (cockpit_1 and cockpit_2)
 and the guns (Lewis3), and the instruments, are upscaled four times by Upscayl, to 2048 texels at
 most, by scripts/aces/aircraft/raf-be12/upscale.sh. The skins' clean copies are in
-src/aces/aircraft/raf-be12. scripts/aces/acleather.py gives the cockpit's rim (coaming) the fleet's
+src/aces/aircraft/raf-be12, with the Vickers' textures and palette as converted, not upscaled. scripts/aces/acleather.py gives the cockpit's rim (coaming) the fleet's
 leather, scripts/aces/acsurfaces.py makes the relief (surfaces/raf-be12.py), and
 scripts/aces/acdetail.py the wear and the shine (detail/raf-be12.py). The aircraft has the one
 paint, the model's own: the Royal Flying Corps' PC10 khaki on the upper surfaces, with roundels and
@@ -72,9 +80,9 @@ data's checkout, with Q its path, after acparts.py:
     python3 $Q/scripts/aces/acwheels.py WORK raf-be12
 
 The wings and tail of raf-be12 are lifted out of raf-be12.obj, by scripts/aces/acbreak.py, into OBJs
-of their own: wing-left (2147 triangles); wing-right (1745 triangles); tail (260 triangles). They
+of their own: wing-left (2134 triangles); wing-right (1739 triangles); tail (260 triangles). They
 are found by where they lie: the tail is every face aft of x = -2.65 m, the wings every other face
-more than 0.46 m to a side of the centre line, so that the fuselage, its centre section and cabane,
+more than 0.52 m to a side of the centre line, so that the fuselage, its centre section and cabane,
 the engine and the undercarriage stay in the airframe. A wing carries its interplane struts, wires,
 guns and engine nacelles. The parts of its aircraft.json give each a pivot, at its centre of mass,
 which it tumbles about when it separates, and the control surfaces and wheels that lie within it are

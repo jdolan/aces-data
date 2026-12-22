@@ -2,7 +2,7 @@
 
 Its RAF 4a is a V-12 behind a front radiator, and its Lewis guns share their texels, as its cockpit's
 frame and its seat and controls share theirs: each is laid in the texture."""
-from shared import COAMING, FG, from_surfaces, places
+from shared import COAMING, FG, from_surfaces, grey, places
 
 AIRCRAFT = 'raf-be12'
 
@@ -15,5 +15,15 @@ SKINS = {
     'cockpit_1': dict(classes=from_surfaces(), positional=False),
     'cockpit_2': dict(classes=from_surfaces(), positional=False),
     'lewis3': dict(classes=['blued'], positional=False),
+    # The Vickers, FlightGear's Sopwith Camel's, as the S.E.5a's: its flat colours (FlightGear's palette,
+    # the Vickers' alone) blued, its fittings steel.
+    'palette': dict(classes=['blued', ('steel', dict(select=grey(0.45, 0.7))), ('steel', dict(select=grey(0.9, 1.0)))],
+                    positional=False, surfaces=False, relief=0.0, scratches=0.0),
+    'wood1': dict(classes=['lacquer'], positional=False, surfaces=False),
+    'brushed_alloy': dict(classes=['aluminium'], positional=False, surfaces=False),
+    'brushed_brass2': dict(classes=['brass'], positional=False, surfaces=False),
+    'bolt-m8': dict(classes=['steel'], positional=False, surfaces=False),
+    'bolt-m8_888888': dict(classes=['steel'], positional=False, surfaces=False),
+    'rivet_888888': dict(classes=['steel'], positional=False, surfaces=False),
     'coaming': COAMING,
 }
