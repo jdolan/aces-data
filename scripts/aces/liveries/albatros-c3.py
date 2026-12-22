@@ -16,7 +16,8 @@ def whole(fuse, wings):
 
 ABOUT, LIVERIES = {}, {}
 
-ABOUT['c1359'] = ("An Albatros C.III of 1916 as FlightGear paints it, from its livery named 1359: the wings' and the "
-                  "fuselage's undersides pale blue, the upper surfaces in clear-doped linen, with a white band slanting "
-                  "across the fuselage behind the observer, and a cross on a white field on each side.")
+ABOUT['c1359'] = ("An Albatros C.III of 1916 as FlightGear paints it, its fin's serial C.159/16, though FlightGear "
+                  "names the livery 1359: the wings' and the fuselage's undersides pale blue, the upper surfaces in "
+                  "clear-doped linen, with a white band slanting across the fuselage behind the observer, and a cross "
+                  "on a white field on each side.")
 LIVERIES['c1359'] = whole('ciii1359-16F', 'ciii1359-16W')
