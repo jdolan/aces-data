@@ -69,7 +69,73 @@ Each minute held scores 5 objective points. Ten minutes completes the objective.
 {
 	"classname" "func_aerodrome_team1"
 	"targetname" "bertangles"
+	"name" "Bertangles"
+	"origin" "-6821.5 3318.5 524.14"
+	"mins" "-368.73 -184.36 -5"
+	"maxs" "368.73 184.36 25"
 	"aircraft" "raf-se5a sopwith-camel spad-s13 spad-s7 sopwith-triplane breguet-14"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "bertangles"
+	"origin" "-7150.23 3196 526.14"
+	"angles" "0 0 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "bertangles"
+	"origin" "-7150.23 3231 526.14"
+	"angles" "0 0 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "bertangles"
+	"origin" "-7150.23 3266 526.14"
+	"angles" "0 0 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "bertangles"
+	"origin" "-7150.23 3301 526.14"
+	"angles" "0 0 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "bertangles"
+	"origin" "-7150.23 3336 526.14"
+	"angles" "0 0 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "bertangles"
+	"origin" "-7150.23 3371 526.14"
+	"angles" "0 0 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "bertangles"
+	"origin" "-7150.23 3406 526.14"
+	"angles" "0 0 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "bertangles"
+	"origin" "-7150.23 3441 526.14"
+	"angles" "0 0 0"
+}
+
+{
+	"classname" "misc_windsock"
+	"origin" "-6950.2 3514.9 524.26"
+	"angle" "0"
 }
 
 {
@@ -139,7 +205,73 @@ Each minute held scores 5 objective points. Ten minutes completes the objective.
 {
 	"classname" "func_aerodrome_team2"
 	"targetname" "cappy"
+	"name" "Cappy"
+	"origin" "6637.1 1290.5 421.94"
+	"mins" "-368.73 -184.36 -5"
+	"maxs" "368.73 184.36 25"
 	"aircraft" "albatros-d5 albatros-d3 pfalz-d3 fokker-dr1 albatros-b2 gotha-g5"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "cappy"
+	"origin" "6965.83 1168 423.94"
+	"angles" "0 180 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "cappy"
+	"origin" "6965.83 1203 423.94"
+	"angles" "0 180 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "cappy"
+	"origin" "6965.83 1238 423.94"
+	"angles" "0 180 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "cappy"
+	"origin" "6965.83 1273 423.94"
+	"angles" "0 180 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "cappy"
+	"origin" "6965.83 1308 423.94"
+	"angles" "0 180 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "cappy"
+	"origin" "6965.83 1343 423.94"
+	"angles" "0 180 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "cappy"
+	"origin" "6965.83 1378 423.94"
+	"angles" "0 180 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "cappy"
+	"origin" "6965.83 1413 423.94"
+	"angles" "0 180 0"
+}
+
+{
+	"classname" "misc_windsock"
+	"origin" "6765.8 1094.1 421.1"
+	"angle" "180"
 }
 
 {
@@ -623,5 +755,665 @@ Each minute held scores 5 objective points. Ten minutes completes the objective.
 {
 	"classname" "func_machine_gun_nest_team2"
 	"origin" "6250 1560 1000"
+	"angle" "180"
+}
+
+// Imported from the parts that the scenario editor offers: the sun and the start, the landmarks, the trees and grass,
+// and the ambient sound. They are this scenario's own, to change or delete.
+
+// from _world.ent
+{
+	"classname" "info_player_start"
+	"origin" "3600 -300 1124"
+	"angle" "37"
+}
+
+{
+	"classname" "light_sun"
+	"origin" "3313 197 1138"
+	"target" "sun"
+	"color" "1 0.95 0.85"
+	"intensity" "1.0"
+}
+
+{
+	"classname" "info_null"
+	"origin" "3600 -300 319"
+	"targetname" "sun"
+}
+
+// from _landmarks.ent
+{
+	"classname" "info_landmark"
+	"name" "Eclusier"
+	"origin" "1720 6810 605"
+}
+
+{
+	"classname" "info_landmark"
+	"name" "Chuignes"
+	"origin" "-4460 5610 775"
+}
+
+{
+	"classname" "info_landmark"
+	"name" "Dompierre"
+	"origin" "3625 2554 458"
+}
+
+{
+	"classname" "info_landmark"
+	"name" "Frise"
+	"origin" "1149 -3912 452"
+}
+
+{
+	"classname" "info_landmark"
+	"name" "Herbecourt"
+	"origin" "5718 -4960 509"
+}
+
+{
+	"classname" "info_landmark"
+	"name" "Suzanne"
+	"origin" "-4621 -6998 383"
+}
+
+{
+	"classname" "info_landmark"
+	"name" "Proyart"
+	"origin" "-4250 1420 537"
+}
+
+{
+	"classname" "info_landmark"
+	"name" "Morcourt"
+	"origin" "-2550 2600 647"
+}
+
+// from _vegetation.ent
+{
+	"classname" "misc_vegetation"
+	"origin" "0 0 1000"
+	"model" "models/mapobjects/trees/oak1/oak1.obj"
+	"count" "14500"
+	"size" "16224 16224"
+	"height" "15 25"
+	"mask" "maps/cappy-terrain"
+	"channel" "g"
+	"seed" "1"
+}
+
+{
+	"classname" "misc_vegetation"
+	"origin" "0 0 1000"
+	"model" "models/mapobjects/trees/oak2/oak2.obj"
+	"count" "14500"
+	"size" "16224 16224"
+	"height" "15 25"
+	"mask" "maps/cappy-terrain"
+	"channel" "g"
+	"seed" "2"
+}
+
+{
+	"classname" "misc_vegetation"
+	"origin" "0 0 1000"
+	"model" "models/mapobjects/trees/oak3/oak3.obj"
+	"count" "14500"
+	"size" "16224 16224"
+	"height" "15 25"
+	"mask" "maps/cappy-terrain"
+	"channel" "g"
+	"seed" "3"
+}
+
+{
+	"classname" "misc_vegetation"
+	"origin" "0 0 1000"
+	"model" "models/mapobjects/trees/oak4/oak4.obj"
+	"count" "14500"
+	"size" "16224 16224"
+	"height" "15 25"
+	"mask" "maps/cappy-terrain"
+	"channel" "g"
+	"seed" "4"
+}
+
+{
+	"classname" "misc_vegetation"
+	"origin" "0 0 1000"
+	"model" "models/mapobjects/trees/elm1/elm1.obj"
+	"count" "11000"
+	"size" "16224 16224"
+	"height" "15 25"
+	"mask" "maps/cappy-terrain"
+	"channel" "g"
+	"seed" "5"
+}
+
+{
+	"classname" "misc_vegetation"
+	"origin" "0 0 1000"
+	"model" "models/mapobjects/trees/elm2/elm2.obj"
+	"count" "11000"
+	"size" "16224 16224"
+	"height" "15 25"
+	"mask" "maps/cappy-terrain"
+	"channel" "g"
+	"seed" "6"
+}
+
+{
+	"classname" "misc_vegetation"
+	"origin" "0 0 1000"
+	"model" "models/mapobjects/trees/beech1/beech1.obj"
+	"count" "14000"
+	"size" "16224 16224"
+	"height" "15 25"
+	"mask" "maps/cappy-terrain"
+	"channel" "g"
+	"seed" "7"
+}
+
+{
+	"classname" "misc_vegetation"
+	"origin" "0 0 1000"
+	"model" "models/mapobjects/trees/beech2/beech2.obj"
+	"count" "14000"
+	"size" "16224 16224"
+	"height" "15 25"
+	"mask" "maps/cappy-terrain"
+	"channel" "g"
+	"seed" "8"
+}
+
+{
+	"classname" "misc_vegetation"
+	"origin" "0 0 1000"
+	"model" "models/mapobjects/trees/beech3/beech3.obj"
+	"count" "14000"
+	"size" "16224 16224"
+	"height" "15 25"
+	"mask" "maps/cappy-terrain"
+	"channel" "g"
+	"seed" "9"
+}
+
+{
+	"classname" "misc_vegetation"
+	"origin" "0 0 1000"
+	"model" "models/mapobjects/trees/poplar1/poplar1.obj"
+	"count" "13000"
+	"size" "16224 16224"
+	"height" "15 25"
+	"mask" "maps/cappy-terrain"
+	"channel" "g"
+	"seed" "10"
+}
+
+{
+	"classname" "misc_vegetation"
+	"origin" "0 0 1000"
+	"model" "models/mapobjects/trees/pine1/pine1.obj"
+	"count" "4500"
+	"size" "16224 16224"
+	"height" "15 25"
+	"mask" "maps/cappy-terrain"
+	"channel" "g"
+	"seed" "11"
+}
+
+{
+	"classname" "misc_vegetation"
+	"origin" "0 0 1000"
+	"model" "models/mapobjects/trees/pine2/pine2.obj"
+	"count" "4500"
+	"size" "16224 16224"
+	"height" "15 25"
+	"mask" "maps/cappy-terrain"
+	"channel" "g"
+	"seed" "12"
+}
+
+{
+	"classname" "misc_vegetation"
+	"origin" "0 0 1000"
+	"model" "models/mapobjects/trees/pine3/pine3.obj"
+	"count" "4500"
+	"size" "16224 16224"
+	"height" "15 25"
+	"mask" "maps/cappy-terrain"
+	"channel" "g"
+	"seed" "13"
+}
+
+{
+	"classname" "misc_vegetation"
+	"origin" "0 0 1000"
+	"model" "models/mapobjects/trees/pine4/pine4.obj"
+	"count" "4500"
+	"size" "16224 16224"
+	"height" "15 25"
+	"mask" "maps/cappy-terrain"
+	"channel" "g"
+	"seed" "14"
+}
+
+{
+	"classname" "misc_vegetation"
+	"origin" "0 0 1000"
+	"model" "models/mapobjects/trees/pine5/pine5.obj"
+	"count" "4500"
+	"size" "16224 16224"
+	"height" "15 25"
+	"mask" "maps/cappy-terrain"
+	"channel" "g"
+	"seed" "15"
+}
+
+{
+	"classname" "misc_vegetation"
+	"origin" "0 0 1000"
+	"model" "models/mapobjects/trees/pine6/pine6.obj"
+	"count" "4500"
+	"size" "16224 16224"
+	"height" "15 25"
+	"mask" "maps/cappy-terrain"
+	"channel" "g"
+	"seed" "16"
+}
+
+{
+	"classname" "misc_vegetation"
+	"origin" "0 0 1000"
+	"model" "models/mapobjects/trees/pine7/pine7.obj"
+	"count" "4500"
+	"size" "16224 16224"
+	"height" "15 25"
+	"mask" "maps/cappy-terrain"
+	"channel" "g"
+	"seed" "17"
+}
+
+{
+	"classname" "misc_vegetation"
+	"origin" "0 0 1000"
+	"model" "models/mapobjects/trees/pine8/pine8.obj"
+	"count" "4500"
+	"size" "16224 16224"
+	"height" "15 25"
+	"mask" "maps/cappy-terrain"
+	"channel" "g"
+	"seed" "18"
+}
+
+{
+	"classname" "misc_vegetation"
+	"origin" "0 0 1000"
+	"model" "models/mapobjects/trees/fir1/fir1.obj"
+	"count" "4500"
+	"size" "16224 16224"
+	"height" "15 25"
+	"mask" "maps/cappy-terrain"
+	"channel" "g"
+	"seed" "19"
+}
+
+{
+	"classname" "misc_vegetation"
+	"origin" "0 0 1000"
+	"model" "models/mapobjects/trees/fir2/fir2.obj"
+	"count" "4500"
+	"size" "16224 16224"
+	"height" "15 25"
+	"mask" "maps/cappy-terrain"
+	"channel" "g"
+	"seed" "20"
+}
+
+{
+	"classname" "misc_grass"
+	"origin" "0 0 1000"
+	"model" "models/mapobjects/grass/grass1/grass1.obj"
+	"mask" "maps/cappy-grass"
+	"colormap" "textures/aces/cappy-ground"
+	"channel" "g"
+	"size" "16224 16224"
+	"height" "0.3 0.75"
+	"spacing" "1.565"
+	"seed" "1"
+}
+
+{
+	"classname" "misc_grass"
+	"origin" "0 0 1000"
+	"model" "models/mapobjects/grass/grass2/grass2.obj"
+	"mask" "maps/cappy-grass"
+	"colormap" "textures/aces/cappy-ground"
+	"channel" "g"
+	"size" "16224 16224"
+	"height" "0.3 0.75"
+	"spacing" "1.565"
+	"seed" "2"
+}
+
+{
+	"classname" "misc_grass"
+	"origin" "0 0 1000"
+	"model" "models/mapobjects/grass/grass3/grass3.obj"
+	"mask" "maps/cappy-grass"
+	"colormap" "textures/aces/cappy-ground"
+	"channel" "g"
+	"size" "16224 16224"
+	"height" "0.3 0.75"
+	"spacing" "1.565"
+	"seed" "3"
+}
+
+// from _ambience.ent
+{
+	"classname" "misc_sound"
+	"origin" "0 0 100"
+	"sound" "ambient/birds_day"
+	"attenuation" "none"
+	"volume" "0.5"
+	"ceiling" "100"
+	"sun" "-4 100"
+	"fade" "8"
+	"seasons" "spring summer:.9 autumn:.55 winter:.25"
+	"rain" ".25"
+	"snow" ".1"
+}
+
+{
+	"classname" "misc_sound"
+	"origin" "0 0 100"
+	"sound" "ambient/birds_dawn"
+	"attenuation" "none"
+	"volume" "0.5"
+	"ceiling" "100"
+	"sun" "-6 12"
+	"fade" "6"
+	"seasons" "spring summer:.8 autumn:.3 winter:.05"
+	"rain" ".2"
+	"snow" "0"
+}
+
+{
+	"classname" "misc_sound"
+	"origin" "0 0 100"
+	"sound" "ambient/crickets_a"
+	"attenuation" "none"
+	"volume" "0.45"
+	"ceiling" "100"
+	"sun" "-90 0"
+	"fade" "8"
+	"seasons" "summer autumn:.4 spring:.15"
+	"rain" ".35"
+	"snow" "0"
+}
+
+{
+	"classname" "misc_sound"
+	"origin" "0 0 100"
+	"sound" "ambient/crickets_b"
+	"attenuation" "none"
+	"volume" "0.35"
+	"ceiling" "100"
+	"sun" "-90 0"
+	"fade" "8"
+	"seasons" "summer autumn:.4 spring:.15"
+	"rain" ".35"
+	"snow" "0"
+}
+
+// Ground fields, from the part _aerodromes: each keeps what its entry says, and the rest of the map's fields stand idle.
+
+{
+	"classname" "func_aerodrome_team1"
+	"targetname" "vert_galant"
+	"name" "Vert Galant"
+	"origin" "-6637.1 -1474.9 379"
+	"mins" "-368.73 -184.36 -5"
+	"maxs" "368.73 184.36 25"
+	"aircraft" "raf-se5a sopwith-camel spad-s13 spad-s7 sopwith-triplane"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "vert_galant"
+	"origin" "-6965.83 -1597.4 381"
+	"angles" "0 0 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "vert_galant"
+	"origin" "-6965.83 -1562.4 381"
+	"angles" "0 0 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "vert_galant"
+	"origin" "-6965.83 -1527.4 381"
+	"angles" "0 0 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "vert_galant"
+	"origin" "-6965.83 -1492.4 381"
+	"angles" "0 0 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "vert_galant"
+	"origin" "-6965.83 -1457.4 381"
+	"angles" "0 0 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "vert_galant"
+	"origin" "-6965.83 -1422.4 381"
+	"angles" "0 0 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "vert_galant"
+	"origin" "-6965.83 -1387.4 381"
+	"angles" "0 0 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "vert_galant"
+	"origin" "-6965.83 -1352.4 381"
+	"angles" "0 0 0"
+}
+
+{
+	"classname" "misc_windsock"
+	"origin" "-6765.8 -1278.5 379"
+	"angle" "0"
+}
+
+{
+	"classname" "func_aerodrome_team2"
+	"targetname" "peronne"
+	"name" "Peronne"
+	"origin" "4609.1 -3318.5 363"
+	"mins" "-368.73 -184.36 -5"
+	"maxs" "368.73 184.36 25"
+	"aircraft" "albatros-d5 albatros-d3 pfalz-d3 fokker-dr1"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "peronne"
+	"origin" "4937.83 -3441 365"
+	"angles" "0 180 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "peronne"
+	"origin" "4937.83 -3406 365"
+	"angles" "0 180 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "peronne"
+	"origin" "4937.83 -3371 365"
+	"angles" "0 180 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "peronne"
+	"origin" "4937.83 -3336 365"
+	"angles" "0 180 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "peronne"
+	"origin" "4937.83 -3301 365"
+	"angles" "0 180 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "peronne"
+	"origin" "4937.83 -3266 365"
+	"angles" "0 180 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "peronne"
+	"origin" "4937.83 -3231 365"
+	"angles" "0 180 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "peronne"
+	"origin" "4937.83 -3196 365"
+	"angles" "0 180 0"
+}
+
+{
+	"classname" "misc_windsock"
+	"origin" "4737.8 -3514.9 363"
+	"angle" "180"
+}
+
+// Bertangles hangars
+
+{
+	"classname" "misc_hangar"
+	"origin" "-7176.5 3213.5 524"
+	"angle" "0"
+}
+
+{
+	"classname" "misc_hangar"
+	"origin" "-7176.5 3283.5 524"
+	"angle" "0"
+}
+
+{
+	"classname" "misc_hangar"
+	"origin" "-7176.5 3353.5 524"
+	"angle" "0"
+}
+
+{
+	"classname" "misc_hangar"
+	"origin" "-7176.5 3423.5 524"
+	"angle" "0"
+}
+
+// Cappy hangars
+
+{
+	"classname" "misc_hangar"
+	"origin" "6992.1 1185.5 422"
+	"angle" "180"
+}
+
+{
+	"classname" "misc_hangar"
+	"origin" "6992.1 1255.5 422"
+	"angle" "180"
+}
+
+{
+	"classname" "misc_hangar"
+	"origin" "6992.1 1325.5 422"
+	"angle" "180"
+}
+
+{
+	"classname" "misc_hangar"
+	"origin" "6992.1 1395.5 422"
+	"angle" "180"
+}
+
+// Vert Galant hangars
+
+{
+	"classname" "misc_hangar"
+	"origin" "-6992.1 -1579.9 379"
+	"angle" "0"
+}
+
+{
+	"classname" "misc_hangar"
+	"origin" "-6992.1 -1509.9 379"
+	"angle" "0"
+}
+
+{
+	"classname" "misc_hangar"
+	"origin" "-6992.1 -1439.9 379"
+	"angle" "0"
+}
+
+{
+	"classname" "misc_hangar"
+	"origin" "-6992.1 -1369.9 379"
+	"angle" "0"
+}
+
+// Peronne hangars
+
+{
+	"classname" "misc_hangar"
+	"origin" "4964.1 -3423.5 363"
+	"angle" "180"
+}
+
+{
+	"classname" "misc_hangar"
+	"origin" "4964.1 -3353.5 363"
+	"angle" "180"
+}
+
+{
+	"classname" "misc_hangar"
+	"origin" "4964.1 -3283.5 363"
+	"angle" "180"
+}
+
+{
+	"classname" "misc_hangar"
+	"origin" "4964.1 -3213.5 363"
 	"angle" "180"
 }
