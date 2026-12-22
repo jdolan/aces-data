@@ -116,7 +116,65 @@ Four completes the objective; 20 objective points ends the match."
 {
 	"classname" "func_aerodrome_team1"
 	"targetname" "air_chuignes"
+	"name" "Air start near Chuignes"
+	"origin" "-5200 -120 1300"
 	"aircraft" "bristol-scout airco-dh2"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "air_chuignes"
+	"origin" "-5200 -240 1300"
+	"angle" "0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "air_chuignes"
+	"origin" "-5200 -160 1300"
+	"angle" "0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "air_chuignes"
+	"origin" "-5200 -80 1300"
+	"angle" "0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "air_chuignes"
+	"origin" "-5200 0 1300"
+	"angle" "0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "air_chuignes"
+	"origin" "-5260 -240 1330"
+	"angle" "0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "air_chuignes"
+	"origin" "-5260 -160 1330"
+	"angle" "0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "air_chuignes"
+	"origin" "-5260 -80 1330"
+	"angle" "0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "air_chuignes"
+	"origin" "-5260 0 1330"
+	"angle" "0"
 }
 
 {
@@ -128,7 +186,65 @@ Four completes the objective; 20 objective points ends the match."
 {
 	"classname" "func_aerodrome_team2"
 	"targetname" "air_dompierre"
+	"name" "Air start near Dompierre"
+	"origin" "5200 -120 1300"
 	"aircraft" "fokker-e3"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "air_dompierre"
+	"origin" "5200 -240 1300"
+	"angle" "180"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "air_dompierre"
+	"origin" "5200 -160 1300"
+	"angle" "180"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "air_dompierre"
+	"origin" "5200 -80 1300"
+	"angle" "180"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "air_dompierre"
+	"origin" "5200 0 1300"
+	"angle" "180"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "air_dompierre"
+	"origin" "5260 -240 1330"
+	"angle" "180"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "air_dompierre"
+	"origin" "5260 -160 1330"
+	"angle" "180"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "air_dompierre"
+	"origin" "5260 -80 1330"
+	"angle" "180"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "air_dompierre"
+	"origin" "5260 0 1330"
+	"angle" "180"
 }
 
 // The guns, which scripts/aces/cappy_guns.py stands at cappy's gun sites beside its roads

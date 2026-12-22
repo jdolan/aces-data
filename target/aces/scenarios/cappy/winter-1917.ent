@@ -152,8 +152,66 @@ The first team to 40 objective points wins. Kills count toward your score, not t
 {
 	"classname" "func_aerodrome_team1"
 	"targetname" "air_chuignes"
+	"name" "Air start near Chuignes"
+	"origin" "-4200 150 1400"
 	"aircraft" "nieuport-17 spad-s7 airco-dh2 sopwith-triplane"
 	"objective" "Aerodrome Raid"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "air_chuignes"
+	"origin" "-4200 30 1400"
+	"angle" "0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "air_chuignes"
+	"origin" "-4200 110 1400"
+	"angle" "0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "air_chuignes"
+	"origin" "-4200 190 1400"
+	"angle" "0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "air_chuignes"
+	"origin" "-4200 270 1400"
+	"angle" "0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "air_chuignes"
+	"origin" "-4260 30 1430"
+	"angle" "0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "air_chuignes"
+	"origin" "-4260 110 1430"
+	"angle" "0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "air_chuignes"
+	"origin" "-4260 190 1430"
+	"angle" "0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "air_chuignes"
+	"origin" "-4260 270 1430"
+	"angle" "0"
 }
 
 {
@@ -166,8 +224,66 @@ The first team to 40 objective points wins. Kills count toward your score, not t
 {
 	"classname" "func_aerodrome_team2"
 	"targetname" "air_dompierre"
+	"name" "Air start near Dompierre"
+	"origin" "4200 150 1400"
 	"aircraft" "albatros-d3 halberstadt-d3"
 	"objective" "Aerodrome Raid"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "air_dompierre"
+	"origin" "4200 30 1400"
+	"angle" "180"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "air_dompierre"
+	"origin" "4200 110 1400"
+	"angle" "180"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "air_dompierre"
+	"origin" "4200 190 1400"
+	"angle" "180"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "air_dompierre"
+	"origin" "4200 270 1400"
+	"angle" "180"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "air_dompierre"
+	"origin" "4260 30 1430"
+	"angle" "180"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "air_dompierre"
+	"origin" "4260 110 1430"
+	"angle" "180"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "air_dompierre"
+	"origin" "4260 190 1430"
+	"angle" "180"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "air_dompierre"
+	"origin" "4260 270 1430"
+	"angle" "180"
 }
 
 // The guns, which scripts/aces/cappy_guns.py stands at cappy's gun sites beside its roads

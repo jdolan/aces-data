@@ -74,8 +74,66 @@ Closing two completes the objective; 20 objective points ends the match."
 {
 	"classname" "func_aerodrome_team1"
 	"targetname" "air_chuignes"
+	"name" "Air start near Chuignes"
+	"origin" "-4600 60 1500"
 	"aircraft" "sopwith-camel"
 	"objective" "Aerodrome Raid"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "air_chuignes"
+	"origin" "-4600 -60 1500"
+	"angle" "0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "air_chuignes"
+	"origin" "-4600 20 1500"
+	"angle" "0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "air_chuignes"
+	"origin" "-4600 100 1500"
+	"angle" "0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "air_chuignes"
+	"origin" "-4600 180 1500"
+	"angle" "0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "air_chuignes"
+	"origin" "-4660 -60 1530"
+	"angle" "0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "air_chuignes"
+	"origin" "-4660 20 1530"
+	"angle" "0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "air_chuignes"
+	"origin" "-4660 100 1530"
+	"angle" "0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "air_chuignes"
+	"origin" "-4660 180 1530"
+	"angle" "0"
 }
 
 {
@@ -88,8 +146,121 @@ Closing two completes the objective; 20 objective points ends the match."
 {
 	"classname" "func_aerodrome_team2"
 	"targetname" "air_dompierre"
+	"name" "Air start near Dompierre"
+	"origin" "4600 60 1500"
 	"aircraft" "fokker-d7"
 	"objective" "Aerodrome Raid"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "air_dompierre"
+	"origin" "4600 -60 1500"
+	"angle" "180"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "air_dompierre"
+	"origin" "4600 20 1500"
+	"angle" "180"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "air_dompierre"
+	"origin" "4600 100 1500"
+	"angle" "180"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "air_dompierre"
+	"origin" "4600 180 1500"
+	"angle" "180"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "air_dompierre"
+	"origin" "4660 -60 1530"
+	"angle" "180"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "air_dompierre"
+	"origin" "4660 20 1530"
+	"angle" "180"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "air_dompierre"
+	"origin" "4660 100 1530"
+	"angle" "180"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "air_dompierre"
+	"origin" "4660 180 1530"
+	"angle" "180"
+}
+
+// The raids: each team's night bombers fly in pairs from their field over the front to bomb the other's, and
+// go home. A raid is a scripted flight: its leader flies the route and its wingman flies on it, and the team's
+// fighters that have nothing to fight fly to the bombers and escort them, while the other team's meet them.
+// The Gothas go from Cappy, some 13.5 km, to Bertangles; the Handley Pages from Bertangles to Cappy. Each flies the middle of the lines at 1,800 m, and bombs the field from 1,500.
+{
+	"classname" "info_waypoint"
+	"targetname" "gotha_front"
+	"target" "gotha_bertangles"
+	"origin" "0 2200 1800"
+	"spawnflags" "2"
+	"points" "5"
+}
+{
+	"classname" "info_waypoint"
+	"targetname" "gotha_bertangles"
+	"origin" "-6820 3320 1500"
+	"spawnflags" "1"
+	"radius" "300"
+}
+{
+	"classname" "info_flight"
+	"name" "the Gotha raid"
+	"aerodrome" "Cappy"
+	"target" "gotha_front"
+	"aircraft" "gotha-g5"
+	"count" "2"
+	"delay" "90"
+	"respawn" "240"
+}
+{
+	"classname" "info_waypoint"
+	"targetname" "handley_front"
+	"target" "handley_cappy"
+	"origin" "0 2200 1800"
+	"spawnflags" "2"
+	"points" "5"
+}
+{
+	"classname" "info_waypoint"
+	"targetname" "handley_cappy"
+	"origin" "6637 1290 1500"
+	"spawnflags" "1"
+	"radius" "300"
+}
+{
+	"classname" "info_flight"
+	"name" "the Handley Page raid"
+	"aerodrome" "Bertangles"
+	"target" "handley_front"
+	"aircraft" "handley-page-o400"
+	"count" "2"
+	"delay" "90"
+	"respawn" "240"
 }
 
 // The guns, which scripts/aces/cappy_guns.py stands at cappy's gun sites beside its roads

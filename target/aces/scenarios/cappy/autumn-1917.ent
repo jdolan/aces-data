@@ -75,7 +75,65 @@ Each minute held scores 5 objective points. Ten minutes completes the objective.
 {
 	"classname" "func_aerodrome_team1"
 	"targetname" "air_chuignes"
+	"name" "Air start near Chuignes"
+	"origin" "-4800 0 1500"
 	"aircraft" "raf-se5a sopwith-camel spad-s13 spad-s7 sopwith-triplane"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "air_chuignes"
+	"origin" "-4800 -120 1500"
+	"angle" "0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "air_chuignes"
+	"origin" "-4800 -40 1500"
+	"angle" "0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "air_chuignes"
+	"origin" "-4800 40 1500"
+	"angle" "0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "air_chuignes"
+	"origin" "-4800 120 1500"
+	"angle" "0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "air_chuignes"
+	"origin" "-4860 -120 1530"
+	"angle" "0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "air_chuignes"
+	"origin" "-4860 -40 1530"
+	"angle" "0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "air_chuignes"
+	"origin" "-4860 40 1530"
+	"angle" "0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "air_chuignes"
+	"origin" "-4860 120 1530"
+	"angle" "0"
 }
 
 {
@@ -87,7 +145,65 @@ Each minute held scores 5 objective points. Ten minutes completes the objective.
 {
 	"classname" "func_aerodrome_team2"
 	"targetname" "air_dompierre"
+	"name" "Air start near Dompierre"
+	"origin" "4800 0 1500"
 	"aircraft" "albatros-d5 albatros-d3 pfalz-d3 fokker-dr1"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "air_dompierre"
+	"origin" "4800 -120 1500"
+	"angle" "180"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "air_dompierre"
+	"origin" "4800 -40 1500"
+	"angle" "180"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "air_dompierre"
+	"origin" "4800 40 1500"
+	"angle" "180"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "air_dompierre"
+	"origin" "4800 120 1500"
+	"angle" "180"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "air_dompierre"
+	"origin" "4860 -120 1530"
+	"angle" "180"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "air_dompierre"
+	"origin" "4860 -40 1530"
+	"angle" "180"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "air_dompierre"
+	"origin" "4860 40 1530"
+	"angle" "180"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "air_dompierre"
+	"origin" "4860 120 1530"
+	"angle" "180"
 }
 
 // The kite balloons, three to a team, placed for this scenario.
