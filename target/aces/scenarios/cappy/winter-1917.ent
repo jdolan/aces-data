@@ -11,7 +11,7 @@
 // and the Nieuport 17, which the Entente matched with the SPAD S.VII, at the front since the
 // autumn, and the Sopwith Triplane, which the RNAS's No. 1 Naval Squadron began to fly in
 // February. The Halberstadts were giving way to the Albatros, but a hundred of their D.IIs and
-// D.IIIs were still at the front in January. The Albatros D.III stands in for the D.II too, and the
+// D.IIIs were still at the front in January. The Albatros D.III stands in for the D.II, beside the D.I, and the
 // Albatros B.II for the German two-seaters, whose armed C-types are not yet flown in aces.
 //
 // The wind blows from the northeast, toward the southwest: the cold of that winter came out of
@@ -27,8 +27,8 @@
 //   to the schools, nor is the Caudron G.3. The S.E.5a reached No. 56 Squadron only in April, and
 //   the Camel in June.
 // - The Central Powers: the Albatros D.III, which reached the Jagdstaffeln in December, in place of
-//   the D.II too; the Halberstadt D.III, in place of the D.II and D.III; and the Albatros B.II, in
-//   place of the two-seaters. The Albatros D.V came only in May, and is not kept.
+//   the D.II; the Albatros D.I, in its last winter at the front; the Halberstadt D.III, in place of
+//   the D.II and D.III; and the Albatros B.II, in place of the two-seaters. The Albatros D.V came only in May, and is not kept.
 //
 // The day is short and the sun is low: it is half past two on a mid-winter's afternoon, and the
 // clock runs at twice its rate, so that the sun is some 12 degrees up as the level begins and
@@ -169,14 +169,14 @@ The first team to 40 objective points wins. Kills count toward your score, not t
 {
 	"classname" "func_aerodrome_team2"
 	"targetname" "cappy"
-	"aircraft" "albatros-d3 halberstadt-d3 albatros-b2"
+	"aircraft" "albatros-d3 albatros-d1 halberstadt-d3 albatros-b2"
 	"objective" "Aerodrome Raid"
 }
 
 {
 	"classname" "func_aerodrome_team2"
 	"targetname" "air_dompierre"
-	"aircraft" "albatros-d3 halberstadt-d3"
+	"aircraft" "albatros-d3 albatros-d1 halberstadt-d3"
 	"objective" "Aerodrome Raid"
 }
 

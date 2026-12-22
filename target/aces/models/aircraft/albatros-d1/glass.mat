@@ -1,0 +1,8 @@
+{
+	diffusemap aircraft/albatros-d1/glass
+	roughness 0
+	hardness 3
+	specularity 6
+	surface "alpha_test"
+	alpha_test 0.5
+}
