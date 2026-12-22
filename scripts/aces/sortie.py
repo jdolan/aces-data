@@ -58,6 +58,8 @@ for f in files:
             if 'target' in d: need.add(re.sub(r'_\d+$','',d['target']))
         elif c=='info_notnull' and 'team' in d: notnull.setdefault(d['targetname'],b)
 chains=[b for tn,b in notnull.items() if kv(b)['team'] in need]
+# a map's guns part holds all its guns, and a scenario's own are among them
+if strip('_guns.ent'): gunsA=[];gunsB=[];chains=[]
 def tidy(b):
     return b if kv(b).get('objective')!=None or True else b
 

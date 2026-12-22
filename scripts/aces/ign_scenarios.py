@@ -1,0 +1,567 @@
+"""Writes the parts and the scenarios of one of the maps built from IGN's surveys, vosges or argonne.
+
+Each map's parts are the sun (_world), the trees and the grass (_vegetation), the eight ground fields that its heightmap
+levels (_aerodromes), and the guns along its front (_guns); its scenarios import them. The fields' places are the Maps
+agent's, from flats.json beside the map's xcf; the front is a polyline read off its front.png. Ground heights are read
+from the map's 16-bit heightmap, which needs Pillow and numpy.
+
+Usage: python3.14 scripts/aces/ign_scenarios.py <vosges|argonne> <heightmap.png> [target/aces]
+"""
+import math, os, sys
+import numpy as np
+from PIL import Image
+
+MAP = sys.argv[1]
+HM = np.array(Image.open(sys.argv[2])).astype(float)
+ROOT = sys.argv[3] if len(sys.argv) > 3 else 'target/aces'
+D = '%s/scenarios/%s' % (ROOT, MAP)
+os.makedirs(D, exist_ok=True)
+
+# the heightmap's calibration to metres, fitted to the flats, which are levelled and given in flats.json
+CAL = {'vosges': (1.90465335e-02, 2.00105445e+02), 'argonne': (4.44262901e-03, 1.03215325e+02)}[MAP]
+N = HM.shape[0]
+
+
+def ground(x, y):
+    px = min(N - 1, max(0, int((x + 9000) / 18000 * (N - 1))))
+    py = min(N - 1, max(0, int((9000 - y) / 18000 * (N - 1))))
+    return HM[py, px] * CAL[0] + CAL[1]
+
+
+def g(v):
+    return ('%.2f' % v).rstrip('0').rstrip('.')
+
+
+# F1..F4 for the Entente (French), G1..G4 for the Central Powers: id, team, x, y, z, yaw, name
+FIELDS = {
+    'vosges': [
+        ('f1', 1, 2625, -4125, 299.92, 20, 'Thann'), ('f2', 1, 0, -3187.5, 319.46, 20, 'Masevaux'),
+        ('f3', 1, -1312.5, -7312.5, 322.44, 10, 'Dannemarie'), ('f4', 1, -5062.5, -7125, 362.06, 8, 'Belfort'),
+        ('g1', 2, 5625, -6750, 282.32, 160, 'Cernay'), ('g2', 2, 6937.5, -1312.5, 272.22, 195, 'Bollwiller'),
+        ('g3', 2, 6750, 2062.5, 265.77, 186, 'Ensisheim'), ('g4', 2, 7500, 5625, 249.2, 198, 'Colmar')],
+    'argonne': [
+        ('f1', 1, 937.5, -2437.5, 184.07, 110, 'Les Islettes'), ('f2', 1, 3375, -4687.5, 217.88, 110, 'Sainte-Menehould'),
+        ('f3', 1, 6562.5, -5062.5, 248.57, 110, 'Clermont-en-Argonne'), ('f4', 1, 5062.5, -7687.5, 238.59, 110, 'Vadelaincourt'),
+        ('g1', 2, -750, 1687.5, 180.66, 287, 'Binarville'), ('g2', 2, 3750, 4875, 233.58, 277, 'Grandpre'),
+        ('g3', 2, 1312.5, 6187.5, 217.02, 280, 'Vouziers'), ('g4', 2, -4125, 7312.5, 176.37, 271, 'Buzancy')],
+}[MAP]
+NS = MAP == 'argonne'      # the fields' long axis runs north and south
+
+# the front, from the side of the Entente to the other's: a polyline, and the unit vector that points to the Central Powers
+FRONT = {
+    'vosges': [(500, 7500), (2000, 6000), (2860, 4500), (2975, 3000), (2915, 1500), (2610, 0), (2780, -1500), (3370, -3000),
+               (3670, -4500), (3735, -6000), (3480, -7500)],
+    'argonne': [(-7500, -134), (-6000, -413), (-4500, -680), (-3000, -1070), (-1500, -1150), (0, -850), (1500, -300),
+                (3000, 380), (4500, 830), (6000, 1350), (7500, 1970)],
+}[MAP]
+TOWARD = (1, 0) if MAP == 'vosges' else (0, 1)
+
+TITLE = {'vosges': 'Vosges', 'argonne': 'the Argonne'}[MAP]
+
+
+def front_at(f):
+    seg = [math.dist(FRONT[i], FRONT[i + 1]) for i in range(len(FRONT) - 1)]
+    d = f * sum(seg)
+    for i, s in enumerate(seg):
+        if d <= s or i == len(seg) - 1:
+            t = min(d / s, 1)
+            a, b = FRONT[i], FRONT[i + 1]
+            tx, ty = (b[0] - a[0]) / s, (b[1] - a[1]) / s
+            return a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, tx, ty
+        d -= s
+
+
+def normal(tx, ty):
+    nx, ny = ty, -tx
+    return (nx, ny) if nx * TOWARD[0] + ny * TOWARD[1] > 0 else (-nx, -ny)
+
+
+def side(team, f, back, along=0):
+    """A place on the front at f, back metres behind it on its team's side."""
+    x, y, tx, ty = front_at(f)
+    nx, ny = normal(tx, ty)
+    s = 1 if team == 2 else -1
+    return x + s * nx * back + tx * along, y + s * ny * back + ty * along, tx, ty, nx, ny
+
+
+# ---------------------------------------------------------------------------------------------------------- the parts
+def write(name, text):
+    open('%s/%s' % (D, name), 'w').write(text)
+
+
+write('_world.ent', '''// %s's sun, a part for the scenario editor to import: the sun's light and the target that it shines at.
+
+{
+	"intensity" "1.0"
+	"color" "1 0.95 0.85"
+	"target" "sun"
+	"origin" "0 0 4000"
+	"classname" "light_sun"
+}
+
+{
+	"targetname" "sun"
+	"origin" "0 0 0"
+	"classname" "info_null"
+}
+''' % TITLE.capitalize())
+
+TREES = [('oak1', 14500), ('oak2', 14500), ('oak3', 14500), ('oak4', 14500), ('elm1', 11000), ('elm2', 11000),
+         ('beech1', 14000), ('beech2', 14000), ('beech3', 14000), ('poplar1', 13000)] + \
+        [('pine%d' % i, 4500) for i in range(1, 9)] + [('fir1', 4500), ('fir2', 4500)]
+# a mountain map wants its conifers: the Vosges' woods are fir and beech, and a third the density again in all
+SCALE = 1.5
+veg = ['// %s\'s trees and grass, a part for the scenario editor to import: the woods and the rest over the land that the terrain map\n'
+       '// paints, and the grass between them. The client keeps them clear of the scenario\'s fields, guns, windsocks and hangars by\n'
+       '// their bounds.\n' % TITLE.capitalize()]
+for i, (m, c) in enumerate(TREES):
+    if MAP == 'vosges' and m.startswith(('pine', 'fir')):
+        c *= 3
+    veg.append('{\n\t"seed" "%d"\n\t"channel" "g"\n\t"mask" "maps/%s-terrain"\n\t"height" "15 25"\n\t"size" "18000 18000"\n'
+               '\t"count" "%d"\n\t"model" "models/mapobjects/trees/%s/%s.obj"\n\t"origin" "0 0 2000"\n\t"classname" "misc_vegetation"\n}\n'
+               % (i + 1, MAP, int(c * SCALE), m, m))
+for i in range(3):
+    veg.append('{\n\t"seed" "%d"\n\t"radius" "300"\n\t"spacing" "1.565"\n\t"height" "0.3 0.75"\n\t"size" "18000 18000"\n\t"channel" "g"\n'
+               '\t"colormap" "textures/aces/%s-ground"\n\t"mask" "maps/%s-grass"\n\t"model" "models/mapobjects/grass/grass%d/grass%d.obj"\n'
+               '\t"origin" "0 0 2000"\n\t"classname" "misc_grass"\n}\n' % (i + 1, MAP, MAP, i + 1, i + 1))
+write('_vegetation.ent', '\n'.join(veg))
+
+# the fields
+aero = ['// %s\'s ground fields, a part for the scenario editor to import: the eight flats that the map\'s heightmap levels, four to a\n'
+        '// team, each with its eight spawn points, four hangars and a windsock. None keeps an aircraft, so each is idle until a scenario\n'
+        '// gives it an `aircraft` list. A field takes off toward the front. A scenario may move or resize it.\n' % TITLE.capitalize()]
+for fid, team, x, y, z, yaw, name in FIELDS:
+    mins, maxs = ('-187.5 -375 -5', '187.5 375 25') if NS else ('-375 -187.5 -5', '375 187.5 25')
+    aero.append('\n{\n\t"classname" "func_aerodrome_team%d"\n\t"targetname" "%s"\n\t"name" "%s"\n\t"origin" "%s %s %s"\n\t"mins" "%s"\n\t"maxs" "%s"\n}\n'
+                % (team, fid, name, g(x), g(y), g(z), mins, maxs))
+    h = math.radians(yaw)
+    fx, fy = math.cos(h), math.sin(h)
+    lx, ly = -fy, fx
+    zi = int(round(z))
+    for k in range(8):
+        d, s = -335, (k - 3.5) * 35
+        aero.append('\n{\n\t"classname" "info_aircraft_spawn"\n\t"target" "%s"\n\t"origin" "%s %s %d"\n\t"angles" "0 %d 0"\n}\n'
+                    % (fid, g(x + fx * d + lx * s), g(y + fy * d + ly * s), zi + 2, yaw))
+    ang = (round(yaw / 90) * 90) % 360
+    for dy in (-105, -35, 35, 105):
+        d = -355
+        aero.append('\n{\n\t"classname" "misc_hangar"\n\t"origin" "%s %s %d"\n\t"angle" "%d"\n}\n'
+                    % (g(x + fx * d + lx * dy), g(y + fy * d + ly * dy), zi, ang))
+    aero.append('\n{\n\t"classname" "misc_windsock"\n\t"origin" "%s %s %d"\n\t"angle" "%d"\n}\n'
+                % (g(x + fx * -140 + lx * 200), g(y + fy * -140 + ly * 200), zi, yaw))
+write('_aerodromes.ent', ''.join(aero))
+
+# the guns
+LG = 'models/mapobjects/artillery/light-gun/light-gun.obj'
+FH = 'models/mapobjects/artillery/field-howitzer/field-howitzer.obj'
+HH = 'models/mapobjects/artillery/heavy-howitzer/heavy-howitzer.obj'
+# where each battery stands: its place along the front, how far behind it, and how far along, which a headless run of candidates
+# found, as those whose rounds clear the ground to their targets on these two maps' mountains and ridges
+BATTERIES = {
+    'vosges': {1: [('Thann battery', FH, .3, 600, 0), ('Hartmannswillerkopf heavy battery', HH, .5, 600, 0), ('Aspach battery', FH, .7, 600, 0), ('Burnhaupt heavy battery', HH, .88, 600, 0)],
+               2: [('Uffholtz battery', FH, .3, 1000, 0), ('Cernay heavy battery', HH, .5, 1000, 0), ('Wittelsheim battery', FH, .7, 600, 0), ('Ensisheim heavy battery', HH, .88, 600, 0)]},
+    'argonne': {1: [('Vauquois battery', FH, .3, 1400, 0), ('Les Islettes heavy battery', HH, .5, 600, 0), ('Avocourt battery', FH, .7, 1000, 0), ('Hill 304 heavy battery', HH, .88, 600, 0)],
+                2: [('Apremont battery', FH, .3, 600, 0), ('Binarville heavy battery', HH, .5, 600, 0), ('Montfaucon battery', FH, .7, 600, 0), ('Romagne heavy battery', HH, .88, 600, 0)]},
+}[MAP]
+
+
+def art(team, name, model, f, back, along):
+    ox, oy, tx, ty, nx, ny = side(team, f, back, along)
+    s = 1 if team == 2 else -1
+    cx, cy = side(team, f, -150, along)[:2]     # the enemy trench, 150 m beyond the front
+    ang = math.degrees(math.atan2(cy - oy, cx - ox)) % 360
+    key = name.lower().replace(' ', '_')
+    zo = int(ground(ox, oy)) + 500
+    out = ''
+    for k, (dx, dy, n) in enumerate(((0, 0, 1), (tx * 20, ty * 20, 4))):
+        out += '{\n\t"classname" "func_artillery_team%d"\n' % team
+        if k == 0:
+            out += '\t"name" "%s"\n' % name
+        out += '\t"model" "%s"\n\t"origin" "%d %d %d"\n\t"angle" "%d"\n\t"target" "%s_%d"\n}\n' % (model, ox + dx, oy + dy, zo, ang, key, n)
+    for n in range(6):
+        d = (n - 2.5) * 120
+        px, py = side(team, f, -150, along + d)[:2]
+        out += '{\n\t"classname" "info_notnull"\n\t"targetname" "%s_%d"\n\t"team" "%s"\n\t"origin" "%d %d %d"\n}\n' % (key, n + 1, key, px, py, int(ground(px, py)) + 500)
+    return out
+
+
+def gun(cls, team, f, back, along=0):
+    x, y, tx, ty, nx, ny = side(team, f, back, along)
+    s = 1 if team == 2 else -1
+    ang = math.degrees(math.atan2(-s * ny, -s * nx)) % 360
+    return '{\n\t"classname" "%s_team%d"\n\t"origin" "%d %d %d"\n\t"angle" "%d"\n}\n' % (cls, team, x, y, int(ground(x, y)) + 500, ang)
+
+
+gunsOut = ['// %s\'s guns, a part for the scenario editor to import: the artillery, the anti-aircraft guns and the machine-gun nests of\n'
+           '// both teams along the front, each behind its own trench. A battery shells the other team\'s trench, a pair of guns to a battery.\n' % TITLE.capitalize()]
+for team in (1, 2):
+    for name, model, f, back, along in BATTERIES[team]:
+        gunsOut.append(art(team, name, model, f, back, along))
+gunsOut.append('// The anti-aircraft guns, and the machine-gun nests\n')
+for t in (1, 2):
+    for f in (.22, .52, .8):
+        gunsOut.append(gun('func_flak', t, f, 700, 200 * t))
+    for f in (.08, .34, .6, .86):
+        gunsOut.append(gun('func_machine_gun_nest', t, f, 400))
+write('_guns.ent', '\n'.join(gunsOut))
+print('parts written to', D)
+
+
+# ------------------------------------------------------------------------------------------------------ the scenarios
+import re
+
+
+def kv(b):
+    return dict(re.findall(r'"([^"]+)" "([^"]*)"', b))
+
+
+fields = {}
+cur = None
+for b in re.findall(r'\{\n.*?\n\}\n', open(D + '/_aerodromes.ent').read(), flags=re.S):
+    d = kv(b)
+    if d['classname'].startswith('func_aerodrome'):
+        cur = d['targetname']
+        fields[cur] = {'aero': b, 'rest': [], 'd': d}
+    else:
+        fields[cur]['rest'].append(b)
+
+
+def field(tn, ac, obj=None):
+    extra = '\t"aircraft" "%s"\n' % ac + ('\t"objective" "%s"\n' % obj if obj else '')
+    return '\n'.join([fields[tn]['aero'].replace('\n}\n', '\n' + extra + '}\n')] + fields[tn]['rest'])
+
+
+def strip(f):
+    return re.sub(r'(?m)^//.*\n', '', open(D + '/' + f).read()).strip('\n')
+
+
+def airstart(tn, name, team, f, back, ac):
+    x, y, tx, ty, nx, ny = side(team, f, back)
+    s = 1 if team == 2 else -1
+    hx, hy = -s * nx, -s * ny                       # toward the front
+    ang = int(math.degrees(math.atan2(hy, hx))) % 360
+    z = int(ground(x, y)) + 1300
+    o = '{\n\t"classname" "func_aerodrome_team%d"\n\t"targetname" "%s"\n\t"name" "%s"\n\t"origin" "%d %d %d"\n\t"aircraft" "%s"\n}\n' % (team, tn, name, x, y, z, ac)
+    for rank in (0, 1):
+        for i in range(4):
+            lat = (i - 1.5) * 80
+            px, py = x - hx * 60 * rank + tx * lat, y - hy * 60 * rank + ty * lat
+            o += '\n{\n\t"classname" "info_aircraft_spawn"\n\t"target" "%s"\n\t"origin" "%d %d %d"\n\t"angle" "%d"\n}\n' % (tn, px, py, z + 30 * rank, ang)
+    return o
+
+
+def balloon(team, f, back, obj, h=700):
+    x, y = side(team, f, back)[:2]
+    ang = 180 if MAP == 'vosges' else 270
+    return '\n{\n\t"classname" "misc_balloon_team%d"\n\t"origin" "%d %d %d"\n\t"angle" "%d"\n\t"height" "%d"\n\t"objective" "%s"\n}\n' % (team, x, y, int(ground(x, y)) + 1400, ang, h, obj)
+
+
+def cap(name, f, obj):
+    x, y = front_at(f)[:2]
+    return '\n{\n\t"classname" "func_cap"\n\t"name" "%s"\n\t"origin" "%d %d %d"\n\t"radius" "1500"\n\t"objective" "%s"\n}\n' % (name, x, y, int(ground(x, y)) + 1500, obj)
+
+
+def objective(name, count, points=5):
+    return '\n{\n\t"classname" "func_objective"\n\t"name" "%s"\n\t"points" "%d"\n\t"count" "%d"\n}\n' % (name, points, count)
+
+
+def wp(tn, target, x, y, z, flags, extra=''):
+    return '{\n\t"classname" "info_waypoint"\n\t"targetname" "%s"\n%s\t"origin" "%d %d %d"\n\t"spawnflags" "%d"\n%s}\n' % (tn, ('\t"target" "%s"\n' % target) if target else '', x, y, z, flags, extra)
+
+
+def flight(name, aero, target, ac, count, delay, respawn):
+    return '{\n\t"classname" "info_flight"\n\t"name" "%s"\n\t"aerodrome" "%s"\n\t"target" "%s"\n\t"aircraft" "%s"\n\t"count" "%d"\n\t"delay" "%d"\n\t"respawn" "%d"\n}\n' % (name, aero, target, ac, count, delay, respawn)
+
+
+def raid(prefix, own, enemy, ac, count, delay, f=.5):
+    """A sortie from own field that spots over the front at f and bombs the field enemy."""
+    sx, sy = front_at(f)[:2]
+    ex, ey = fields[enemy]['d']['origin'].split()[:2]
+    ex, ey = float(ex), float(ey)
+    ez = float(fields[enemy]['d']['origin'].split()[2])
+    name = fields[own]['d']['name']
+    return (wp(prefix + '_front', prefix + '_bomb', sx, sy, int(ground(sx, sy)) + 1700, 2, '\t"wait" "60"\n\t"points" "5"\n') +
+            wp(prefix + '_bomb', None, ex, ey, int(ez) + 1100, 1, '\t"radius" "300"\n') +
+            flight('the %s sortie from %s' % (AC_TITLE.get(ac, ac), name), name, prefix + '_front', ac, count, delay, 300))
+
+
+AC_TITLE = {'albatros-c3': 'Albatros C.III', 'caudron-g4': 'Caudron G.4', 'breguet-14': 'Breguet 14', 'gotha-g5': 'Gotha G.V',
+            'albatros-b2': 'Albatros B.II', 'caudron-g3': 'Caudron G.3'}
+
+
+def build(spec):
+    w = '{\n\t"classname" "worldspawn"\n'
+    for k, v in spec['world']:
+        w += '\t"%s" "%s"\n' % (k, v)
+    w += '}\n'
+    body = spec['header'] + '\n' + w
+    for o in spec['objectives']:
+        body += objective(*o)
+    for c in spec.get('caps', []):
+        body += cap(*c)
+    for b in spec.get('balloons', []):
+        body += balloon(*b)
+    a1, a2 = spec['air']
+    body += '\n' + airstart('air_1', 'Air start over the %s' % AIR[0], 1, .5, 2200, a1) + '\n' + airstart('air_2', 'Air start over the %s' % AIR[1], 2, .5, 2200, a2) + '\n'
+    body += '\n// Ground fields, from the part _aerodromes.\n\n' + '\n'.join(field(tn, spec['keep'][tn], spec.get('fieldObjective')) for tn in ('f1', 'f2', 'f3', 'f4', 'g1', 'g2', 'g3', 'g4'))
+    if spec.get('flights'):
+        body += '\n\n' + spec['flights']
+    body += ('\n\n// Imported from the parts that the scenario editor offers: the sun, the trees and the grass. They are this scenario\'s own.\n\n' +
+             strip('_world.ent') + '\n\n' + strip('_vegetation.ent') + '\n')
+    if spec.get('guns'):
+        body += '\n// And the guns, from the part _guns.\n\n' + strip('_guns.ent') + '\n'
+    open('%s/%s.ent' % (D, spec['name']), 'w').write(body)
+
+
+AIR = {'vosges': ('Ochsenfeld', 'Rhine plain'), 'argonne': ('Aire valley', 'Argonne forest')}[MAP]
+
+
+def wind(speed, angle, gust, turb):
+    return [('wind_speed', str(speed)), ('wind_angle', str(angle)), ('wind_gust', str(gust)), ('wind_turbulence', str(turb))]
+
+
+def sky(clouds, base, top, seed, overcast=None):
+    out = [('sky', 'overcast' if overcast else 'clear')] + ([('overcast', '1')] if overcast else [])
+    return out + [('clouds', str(clouds)), ('cloud_base', str(base)), ('cloud_top', str(top)), ('cloud_seed', str(seed))]
+
+
+NOTE = {
+    'vosges': '''// The map is the Hartmannswillerkopf and the Sundgau about it, from the survey of IGN: the front runs north and south across the
+// mountain, the French to its west, in the Ochsenfeld and the Doller valley, and the Germans to its east, on the plain beyond Cernay. The
+// French fields are named for Thann, Masevaux, Dannemarie and Belfort, the German for Cernay, Bollwiller, Ensisheim and Colmar.
+// The forward fields keep the better climbers, and the rear fields the two-seaters, which take off and climb to their work; each air
+// start keeps fighters alone, already up on patrol. The sky is a first guess. The overlay's format is described in the aces game's README,
+// under Scenarios.
+''',
+    'argonne': '''// The map is the Argonne and the Aire valley about it, from the survey of IGN: the front runs east and west, through La Harazee, Vauquois
+// and Avocourt, the French to its south and the Germans to its north. The French fields are named for Les Islettes, Sainte-Menehould,
+// Clermont-en-Argonne and Vadelaincourt, the German for Binarville, Grandpre, Vouziers and Buzancy. The forward fields keep the better
+// climbers, and the rear fields the two-seaters, which take off and climb to their work; each air start keeps fighters alone, already up
+// on patrol. The sky is a first guess. The overlay's format is described in the aces game's README, under Scenarios.
+''',
+}[MAP]
+MAPNAME = {'vosges': 'the Vosges', 'argonne': 'the Argonne'}[MAP]
+
+SPECS = []
+if MAP == 'vosges':
+    SPECS.append(dict(name='winter-1915', guns=False,
+        header='''// Vosges, winter 1915: a scenario on vosges.
+//
+// The French had taken the summit of the Hartmannswillerkopf, the Old Armand, and lost it, and taken it again, through the
+// winter of 1914 and 1915, and the war in the air over the Sundgau was small: the French Caudrons went out to spot and to bomb
+// the railway at Mulhouse, and the Germans, who in December began to receive the Fokker Eindecker, went up to meet them.
+//
+// A winter morning, the air cold and still, with snow in the air and a high cloud.
+//
+// - The Entente: the Caudron G.3, and the Caudron G.4, the French twin-engined bomber and observer; and the Nieuport 11, which
+//   stands in for the first scouts.
+// - The Central Powers: the Fokker E.III, the first German fighter in numbers; the Albatros C.III, which stands in for the armed
+//   two-seaters; and the Albatros B.II.
+//
+// Mission, Combat Patrol: two combat air patrols hang over the lines, each held for a minute by the team with more aircraft in
+// it; each minute held counts toward the objective, and six complete it.
+//
+''' + NOTE,
+        world=[('message', 'Combat Patrol: Winter 1915'), ('objective_limit', '30'),
+               ('brief', 'Hold the two patrols over the lines.\nEach minute that your team holds a patrol scores 5 objective points.\nThe first team to 30 objective points wins. Kills count toward your score, not the objectives.'),
+               ('season', 'winter'), ('time', '10:30'), ('snow', '0.2')] + wind(3, 270, 1, 0.7) + sky(0.5, 2200, 2800, 1915, True) + [('ai', 'Guynemer Nungesser Boelcke Wintgens')],
+        objectives=[('Combat Patrol', 6)],
+        caps=[('North patrol', .25, 'Combat Patrol'), ('South patrol', .75, 'Combat Patrol')],
+        air=('nieuport-11 caudron-g4', 'fokker-e3'),
+        keep={'f1': 'nieuport-11 caudron-g3', 'f2': 'nieuport-11', 'f3': 'caudron-g4 caudron-g3', 'f4': 'caudron-g4 nieuport-11',
+              'g1': 'fokker-e3', 'g2': 'fokker-e3', 'g3': 'albatros-c3 fokker-e3', 'g4': 'albatros-b2 albatros-c3 fokker-e3'}))
+    SPECS.append(dict(name='summer-1916', guns=False,
+        header='''// Vosges, summer 1916: a scenario on vosges.
+//
+// The Hartmannswillerkopf had been fought over since the winter, and by the summer of 1916 the French and the Germans held
+// their lines on it and the plain beneath, and watched each other from kite balloons, over which the artillery on the mountain
+// depended. In the air the French had the Nieuport 11, and then the Nieuport 17, which took the air from the Fokker Eindecker
+// that spring; the Germans, who held the mountain's far side, flew the Fokker E.III, the last of its kind, and waited for the
+// Albatros fighters, which came in September.
+//
+// A dawn in July, the air cool and clear, the wind light from the west.
+//
+// - The Entente: the Nieuport 11, and the Nieuport 17; the Caudron G.4; and the SPAD S.VII, which reached the escadrilles
+//   that autumn.
+// - The Central Powers: the Fokker E.III; the Halberstadt D.III, which stands in for the new scouts; the Albatros C.III; and the
+//   Albatros B.II.
+//
+// Mission, Balloon Bust: the kite balloons, two to a team, are its members, each worth 5 objective points when an enemy pilot
+// downs it; four complete it.
+//
+''' + NOTE,
+        world=[('message', 'Balloon Bust: Summer 1916'), ('objective_limit', '20'),
+               ('brief', 'Bring down the kite balloons, both teams\'.\nEach one an enemy pilot downs scores 5 objective points for their team.\nFour completes the objective; 20 objective points ends the match.'),
+               ('season', 'summer'), ('time', '06:00')] + wind(2, 270, 1, 0.7) + sky(0.2, 2000, 2600, 1916) + [('ai', 'Guynemer Nungesser Boelcke Wintgens Immelmann')],
+        objectives=[('Balloon Bust', 4)],
+        balloons=[(1, .3, 1200, 'Balloon Bust'), (1, .7, 1200, 'Balloon Bust'), (2, .3, 1200, 'Balloon Bust'), (2, .7, 1200, 'Balloon Bust')],
+        air=('nieuport-17 nieuport-11', 'fokker-e3 halberstadt-d3'),
+        keep={'f1': 'nieuport-17 nieuport-11', 'f2': 'nieuport-17', 'f3': 'caudron-g4 nieuport-11', 'f4': 'caudron-g4 spad-s7',
+              'g1': 'fokker-e3', 'g2': 'fokker-e3 halberstadt-d3', 'g3': 'albatros-c3 fokker-e3', 'g4': 'albatros-b2 albatros-c3 halberstadt-d3'}))
+    fl = raid('c3', 'g3', 'f1', 'albatros-c3', 1, 150) + raid('br', 'f3', 'g1', 'breguet-14', 2, 210)
+    SPECS.append(dict(name='autumn-1917', guns=False,
+        header='''// Vosges, autumn 1917: a scenario on vosges.
+//
+// The Sundgau was a quiet sector by the autumn of 1917, held by the French on one side and the Germans on the other, and the
+// war in the air was fought in raids: the French day bombers went out to the Rhine plain's railways and fields, and the
+// Germans sent their two-seaters to photograph the French lines, under escort. The French had the SPAD S.VII and the SPAD S.XIII, which reached the
+// escadrilles that summer, and the Germans the Albatros D.V and the new Pfalz D.III.
+//
+// A bright autumn morning, the wind from the west, with a scattering of cloud.
+//
+// - The Entente: the SPAD S.VII and the SPAD S.XIII; the Nieuport 17; and the Breguet 14, the French day bomber.
+// - The Central Powers: the Albatros D.III and D.Va; the Pfalz D.III; and the Albatros C.III.
+//
+// Mission, Aerodrome Raid: each team sends a two-seater, which spots from the lines and then bombs the other's field: the
+// Albatros C.III from Ensisheim to Thann, and the Breguet 14 from Dannemarie to Cernay. Bombing a field counts toward the
+// objective; two complete it.
+//
+''' + NOTE,
+        world=[('message', 'Aerodrome Raid: Autumn 1917'), ('objective_limit', '10'),
+               ('brief', 'Bomb the enemy\'s fields, and bring down the two-seaters that fly against yours.\nEach field an enemy pilot bombs scores 5 objective points for their team.\nTwo complete the objective; 10 objective points ends the match.'),
+               ('season', 'autumn'), ('time', '09:30')] + wind(4, 270, 2, 1) + sky(0.35, 1900, 2500, 1917) + [('ai', 'Fonck Madon Guynemer Richthofen Bolle')],
+        objectives=[('Aerodrome Raid', 2)], fieldObjective='Aerodrome Raid', flights=fl,
+        air=('spad-s7 spad-s13', 'albatros-d5 pfalz-d3'),
+        keep={'f1': 'spad-s13 spad-s7', 'f2': 'spad-s13 nieuport-17', 'f3': 'breguet-14 spad-s7', 'f4': 'breguet-14 nieuport-17',
+              'g1': 'albatros-d5 albatros-d3', 'g2': 'albatros-d5 pfalz-d3', 'g3': 'albatros-c3 pfalz-d3', 'g4': 'albatros-c3 albatros-d3'}))
+    fs = raid('br', 'f3', 'g1', 'breguet-14', 2, 120) + raid('go', 'g4', 'f1', 'gotha-g5', 2, 150)
+    SPECS.append(dict(name='summer-1918', guns=True,
+        header='''// Vosges, summer 1918: a scenario on vosges.
+//
+// The Sundgau was held by the French and the Germans in 1918 as it had been for years, a quiet sector of the old war, while the
+// great battles were fought to the west. In the air the French flew the SPAD S.XIII from Belfort, and the Breguet 14 as the day bomber;
+// the Germans had the Fokker D.VII, which reached the Jastas in the spring, and the D.VIIF, with its BMW engine, from the summer, and a
+// few Fokker Dr.I in the second line; and the Gotha flew over the lines by day and by night.
+//
+// A summer afternoon, fair and warm, the wind from the west, with the small clouds that the heat breeds on the mountain.
+//
+// - The Entente: the SPAD S.XIII, and the Breguet 14; the Nieuport 28 stands in for the second line.
+// - The Central Powers: the Fokker D.VII, and the D.VIIF; the Fokker Dr.I; the Siemens-Schuckert D.IV, which flew from the
+//   summer; the Albatros C.III; and the Gotha G.V.
+//
+// Mission, War on the Western Front: the kite balloons, two to a team; two combat air patrols over the lines, each held for a
+// minute by the team with more aircraft in it; and the aerodromes, which a team bombs, as the Breguets of the French and the Gothas
+// of the Germans do, in pairs. They all count, 40 points ends the match.
+//
+''' + NOTE,
+        world=[('message', 'War on the Western Front: Summer 1918'), ('objective_limit', '40'),
+               ('brief', 'The balloons, the patrols and the airfields all count toward the match.\nBring down the kite balloons, hold the combat air patrols and bomb the enemy\'s fields.\nThe first team to 40 objective points wins. Kills count toward your score, not the objectives.'),
+               ('season', 'summer'), ('time', '15:00')] + wind(4, 270, 2, 1.2) + sky(0.35, 1800, 2500, 1918) + [('ai', 'Fonck Madon Lothar Udet Loewenhardt Goering')],
+        objectives=[('Balloon Bust', 4), ('Combat Patrol', 10), ('Aerodrome Raid', 2)],
+        caps=[('North patrol', .25, 'Combat Patrol'), ('South patrol', .75, 'Combat Patrol')],
+        balloons=[(1, .3, 1200, 'Balloon Bust'), (1, .7, 1200, 'Balloon Bust'), (2, .3, 1200, 'Balloon Bust'), (2, .7, 1200, 'Balloon Bust')],
+        air=('spad-s13 nieuport-28', 'fokker-d7 fokker-d7f'), fieldObjective='Aerodrome Raid', flights=fs,
+        keep={'f1': 'spad-s13 nieuport-28', 'f2': 'spad-s13', 'f3': 'breguet-14 spad-s13', 'f4': 'breguet-14 nieuport-28',
+              'g1': 'fokker-d7', 'g2': 'fokker-d7 fokker-d7f', 'g3': 'fokker-dr1 siemens-schuckert-d4', 'g4': 'albatros-c3 gotha-g5 fokker-d7'}))
+else:
+    SPECS.append(dict(name='spring-1915', guns=False,
+        header='''// Argonne, spring 1915: a scenario on argonne.
+//
+// The Argonne was fought over from the autumn of 1914: the French and the Germans dug in on the forest's ridges, and at Vauquois,
+// where the mines began that winter, they fought for the hill. The armies were blind in the forest, and depended on the kite balloons
+// and on the two-seaters, which went out to spot the guns; in the air over them the first scouts, the Bristol Scout of the British
+// and the Fokker Eindecker that was to come, were still few.
+//
+// A spring morning, the air clear and cool, the wind from the west.
+//
+// - The Entente: the Caudron G.3, and the Caudron G.4; and the Bristol Scout.
+// - The Central Powers: the Albatros B.II; and the Fokker E.III, which stands in for the first scouts.
+//
+// Mission, Balloon Bust: the kite balloons, two to a team, are its members, each worth 5 objective points when an enemy pilot
+// downs it; four complete it.
+//
+''' + NOTE,
+        world=[('message', 'Balloon Bust: Spring 1915'), ('objective_limit', '20'),
+               ('brief', 'Bring down the kite balloons, both teams\'.\nEach one an enemy pilot downs scores 5 objective points for their team.\nFour completes the objective; 20 objective points ends the match.'),
+               ('season', 'spring'), ('time', '09:00')] + wind(3, 270, 1, 0.8) + sky(0.25, 1800, 2400, 1915) + [('ai', 'Pegoud Garros Immelmann Boelcke')],
+        objectives=[('Balloon Bust', 4)],
+        balloons=[(1, .3, 1200, 'Balloon Bust'), (1, .7, 1200, 'Balloon Bust'), (2, .3, 1200, 'Balloon Bust'), (2, .7, 1200, 'Balloon Bust')],
+        air=('bristol-scout caudron-g3', 'fokker-e3'),
+        keep={'f1': 'bristol-scout caudron-g3', 'f2': 'bristol-scout', 'f3': 'caudron-g4 caudron-g3', 'f4': 'caudron-g4 bristol-scout',
+              'g1': 'fokker-e3', 'g2': 'fokker-e3', 'g3': 'albatros-b2 fokker-e3', 'g4': 'albatros-b2'}))
+    SPECS.append(dict(name='autumn-1916', guns=False,
+        header='''// Argonne, autumn 1916: a scenario on argonne.
+//
+// The Argonne was a quiet front in 1916, while the great battle was fought at Verdun, to its east: the mines of Vauquois went on under
+// the hill, and the air over the forest was flown by the escadrilles that rested there between the battles. The French had the Nieuport 17
+// and the SPAD S.VII, which reached them that summer and autumn, and the Germans, who had lost the Eindecker's mastery that spring, had
+// the Albatros D.I and the Halberstadt D.III, which reached the new Jagdstaffeln from September.
+//
+// A clear autumn morning, the wind from the west.
+//
+// - The Entente: the Nieuport 17 and the SPAD S.VII, of the French escadrilles; the Airco DH.2, which stands in for the other scouts;
+//   and the Caudron G.4.
+// - The Central Powers: the Albatros D.I, and the Halberstadt D.III; and the Albatros C.III and the Albatros B.II.
+//
+// Mission, Combat Patrol: two combat air patrols hang over the lines, each held for a minute by the team with more aircraft
+// in it. The kite balloons, two to a team, are the other mission.
+//
+''' + NOTE,
+        world=[('message', 'Combat Patrol: Autumn 1916'), ('objective_limit', '40'),
+               ('brief', 'Hold the two patrols over the lines, and bring down the kite balloons.\nEach minute that your team holds a patrol scores 5 objective points, and each balloon an enemy pilot downs scores 5.\nThe first team to 40 objective points wins. Kills count toward your score, not the objectives.'),
+               ('season', 'autumn'), ('time', '10:30')] + wind(5, 270, 2, 1) + sky(0.4, 1700, 2400, 1916) + [('ai', 'Guynemer Nungesser Boelcke Wintgens')],
+        objectives=[('Combat Patrol', 6), ('Balloon Bust', 4)],
+        caps=[('West patrol', .3, 'Combat Patrol'), ('East patrol', .7, 'Combat Patrol')],
+        balloons=[(1, .4, 1200, 'Balloon Bust'), (1, .8, 1200, 'Balloon Bust'), (2, .4, 1200, 'Balloon Bust'), (2, .8, 1200, 'Balloon Bust')],
+        air=('nieuport-17 spad-s7', 'albatros-d1 halberstadt-d3'),
+        keep={'f1': 'nieuport-17 airco-dh2', 'f2': 'spad-s7 nieuport-17', 'f3': 'caudron-g4 nieuport-17', 'f4': 'caudron-g4 spad-s7',
+              'g1': 'albatros-d1', 'g2': 'albatros-d1 halberstadt-d3', 'g3': 'albatros-c3 albatros-d1', 'g4': 'albatros-b2 albatros-c3 halberstadt-d3'}))
+    fl = raid('c3', 'g3', 'f1', 'albatros-c3', 1, 150) + raid('br', 'f3', 'g1', 'breguet-14', 2, 210)
+    SPECS.append(dict(name='summer-1917', guns=False,
+        header='''// Argonne, summer 1917: a scenario on argonne.
+//
+// The Argonne was held by the French and the Germans, with little to show for three years of mines and trenches, and in the summer
+// of 1917 the war in the air over it was a war of reconnaissance and of raids: the French had the SPAD S.VII and the SPAD S.XIII, which
+// reached the escadrilles that summer, and the Breguet 14, the day bomber that replaced the Voisin; the Germans the Albatros D.III and the D.V, the
+// Pfalz D.III and the Albatros C.III, and each bombed the other's fields behind the forest.
+//
+// A bright summer morning, the wind from the west, with a scattering of cloud.
+//
+// - The Entente: the SPAD S.VII and the SPAD S.XIII; the Nieuport 17; and the Breguet 14.
+// - The Central Powers: the Albatros D.III and D.Va; the Pfalz D.III; and the Albatros C.III.
+//
+// Mission, Aerodrome Raid: each team sends a two-seater, which spots from the lines and then bombs the other's field: the
+// Albatros C.III from Vouziers to Les Islettes, and the Breguet 14 from Clermont-en-Argonne to Binarville. Bombing a field counts
+// toward the objective; two complete it.
+//
+''' + NOTE,
+        world=[('message', 'Aerodrome Raid: Summer 1917'), ('objective_limit', '10'),
+               ('brief', 'Bomb the enemy\'s fields, and bring down the two-seaters that fly against yours.\nEach field an enemy pilot bombs scores 5 objective points for their team.\nTwo complete the objective; 10 objective points ends the match.'),
+               ('season', 'summer'), ('time', '09:30')] + wind(4, 270, 2, 1) + sky(0.35, 1900, 2500, 1917) + [('ai', 'Fonck Madon Guynemer Richthofen Bolle')],
+        objectives=[('Aerodrome Raid', 2)], fieldObjective='Aerodrome Raid', flights=fl,
+        air=('spad-s7 spad-s13', 'albatros-d5 pfalz-d3'),
+        keep={'f1': 'spad-s13 spad-s7', 'f2': 'spad-s13 nieuport-17', 'f3': 'breguet-14 spad-s7', 'f4': 'breguet-14 nieuport-17',
+              'g1': 'albatros-d5 albatros-d3', 'g2': 'albatros-d5 pfalz-d3', 'g3': 'albatros-c3 pfalz-d3', 'g4': 'albatros-c3 albatros-d3'}))
+    fs = raid('br', 'f3', 'g1', 'breguet-14', 2, 120) + raid('go', 'g4', 'f1', 'gotha-g5', 2, 150)
+    SPECS.append(dict(name='autumn-1918', guns=True,
+        header='''// Argonne, autumn 1918: a scenario on argonne.
+//
+// On the 26th of September 1918 the French and the Americans attacked between the Meuse and the Argonne, and the Germans, who had held
+// the forest since 1914, fought for it through the autumn. The air over it was the war's last great air battle: the French and the
+// American pursuit groups flew the SPAD S.XIII and the Nieuport 28, and the Breguet 14 bombed behind the lines; the Germans, who
+// flew the Fokker D.VII and D.VIIF, and the few Fokker Dr.I and Siemens-Schuckert D.IV that had reached them, brought the Gotha by day.
+//
+// A cold autumn afternoon, fair, the wind from the northwest.
+//
+// - The Entente: the SPAD S.XIII, the Nieuport 28, of the American pursuit squadrons, and the Breguet 14.
+// - The Central Powers: the Fokker D.VII, and the D.VIIF; the Fokker Dr.I; the Siemens-Schuckert D.IV; the Albatros C.III; and the
+//   Gotha G.V.
+//
+// Mission, War on the Western Front: the kite balloons, two to a team; two combat air patrols over the lines, each held for a
+// minute by the team with more aircraft in it; and the aerodromes, which a team bombs, as the Breguets and the Gothas do, in pairs.
+// They all count, 40 points ends the match.
+//
+''' + NOTE,
+        world=[('message', 'War on the Western Front: Autumn 1918'), ('objective_limit', '40'),
+               ('brief', 'The balloons, the patrols and the airfields all count toward the match.\nBring down the kite balloons, hold the combat air patrols and bomb the enemy\'s fields.\nThe first team to 40 objective points wins. Kills count toward your score, not the objectives.'),
+               ('season', 'autumn'), ('time', '14:30')] + wind(5, 315, 2, 1.2) + sky(0.4, 1700, 2400, 1918) + [('ai', 'Rickenbacker Fonck Luke Campbell Lothar Udet Loewenhardt')],
+        objectives=[('Balloon Bust', 4), ('Combat Patrol', 10), ('Aerodrome Raid', 2)],
+        caps=[('West patrol', .3, 'Combat Patrol'), ('East patrol', .7, 'Combat Patrol')],
+        balloons=[(1, .4, 1200, 'Balloon Bust'), (1, .8, 1200, 'Balloon Bust'), (2, .4, 1200, 'Balloon Bust'), (2, .8, 1200, 'Balloon Bust')],
+        air=('spad-s13 nieuport-28', 'fokker-d7 fokker-d7f'), fieldObjective='Aerodrome Raid', flights=fs,
+        keep={'f1': 'spad-s13 nieuport-28', 'f2': 'spad-s13', 'f3': 'breguet-14 nieuport-28', 'f4': 'breguet-14 spad-s13',
+              'g1': 'fokker-d7', 'g2': 'fokker-d7 fokker-d7f', 'g3': 'fokker-dr1 siemens-schuckert-d4', 'g4': 'albatros-c3 gotha-g5 fokker-d7'}))
+
+for spec in SPECS:
+    build(spec)
+    print(spec['name'])
