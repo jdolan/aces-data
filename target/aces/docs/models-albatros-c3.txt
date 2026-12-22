@@ -1,0 +1,80 @@
+Albatros C.III, the 3D model of FlightGear's Albatros-CIII by Lester Boffo and the artists of FS-WWI, as its
+Albatros-CIII-set.xml credits it ("LesterBoffo FDM and FS-WWI 3D and texture models"):
+https://github.com/FGMEMBERS-NONGPL/Albatros-CIII, commit 7080f71. Three textures that its albatros_ciii.ac names by
+its author's own Windows paths are his too, from his other models: albd2_F.png, the throttle's, from his Albatros D.I
+(https://github.com/FGMEMBERS-NONGPL/Albatros-DI, Models/albd2_F.png); avici_1.png, the radiator's and the spinner's,
+from his Aviatik C.I (https://github.com/FGMEMBERS-NONGPL/Aviatik-CI, commit 926807e, Models/avici_1.png); and
+aviatic-bii.png, the elevator horns', from his Aviatik B.II (https://github.com/FGMEMBERS/Aviatik-BII, commit
+f2fa2a6, Models/aviatic-bii.png).
+
+albatros-c3.obj is Models/albatros_ciii.ac, and propeller.obj its propeller, shaft and spinner, which spin together.
+The whole aircraft measures 8.43 m long with its propeller, 12.10 m in span and 3.25 m high, level; its published
+length is 8.0 m (7.9 in some sources), its span 11.69 m and its height 3.1 to 3.2 m. The span is 3.5% over, the
+length 5% and the height right, so that no one scale suits all three, and the model is used as it is drawn. It was
+converted by scripts/aces/aircraft/albatros-c3/convert.sh, which runs scripts/aces/ac2obj.py on a copy of
+albatros_ciii.ac whose textures are named by their absolute paths:
+
+    python3 $Q/scripts/aces/ac2obj.py albatros_ciii.ac $Q/target/aces/models/aircraft/albatros-c3 \
+        albatros-c3 --propeller '^albatros_ciii/(propeller|propshaft|bol)$' \
+        --drop '^albatros_ciii/propfast$' --hub=-2.0002,-0.0004,0.2617
+
+Its hub is albatros-ciii-model.xml's spin centre, which is the centre of the propeller's and shaft's bounds. hub.sh
+converts the blades alone about the same hub, and scripts/aces/aircraft/hubsplit.py splits the shaft and spinner
+from them, into propeller-hub.obj, which stays solid while the blades blur. Left out: the propeller's blur
+(propfast), its pilot and observer (Models/Pilot/pilot.xml and observer.xml, which the client game draws as its own
+pilot at each seat), and the effects. Nothing is decimated.
+
+Its textures were 1024 texels square or less. Its skins, the fuselage and undercarriage (albatros_ciii_F), the
+wings and tail (albatros_ciii_w), the interior and controls (wood2), the engine and propeller (Mercedes160) and the
+guns (spandau and Parabellum), are upscaled four times by Upscayl, to 2048 texels at most, by
+scripts/aces/aircraft/albatros-c3/upscale.sh. The skins' clean copies are in src/aces/aircraft/albatros-c3, and are
+the model's own paint: scripts/aces/acsurfaces.py makes the relief (surfaces/albatros-c3.py) and
+scripts/aces/acdetail.py the wear and the shine of the default and its livery (detail/albatros-c3.py,
+liveries/albatros-c3.py). The livery is FlightGear's, a fuselage and a wing texture painted whole on the model's layout,
+Liveries/ciii1359-16F.png and W.png (c1359). Liveries/cvii_*.tga, which no livery xml names, are the C.VII's, and are not
+used. convert.sh runs every step after the conversion, given the data's own directory:
+
+    scripts/aces/aircraft/albatros-c3/upscale.sh
+    scripts/aces/aircraft/albatros-c3/convert.sh $Q/target/aces/models/aircraft/albatros-c3
+
+Its pilot and observer sit where albatros-ciii-model.xml seats FlightGear's pilot.xml and observer.xml, 0.62 m and
+1.437 m aft of its origin and 0.162 m and 0.158 m above it (scripts/aces/pilots.py). The observer's Parabellum, on its
+ring (parabell-ring), is part of the airframe.
+
+The control surfaces of albatros-c3 are lifted out of albatros-c3.obj, by scripts/aces/acparts.py,
+into OBJs of their own: rudder (120 triangles); elevator (520 triangles); aileron-left (92
+triangles); aileron-right (92 triangles). The parts of its aircraft.json say what turns each, from
+the rotate animations of albatros-ciii-model.xml that move the surface: the hinge and the travel are
+FlightGear's, and the sign of the turn is taken from the geometry, so that the elevator's trailing
+edge goes up, the right aileron's goes up and the left's down, and the rudder's goes to the right,
+for a stick aft, a stick right and a right rudder. Each part's faces are the airframe's own,
+unchanged, in its coordinates and materials, and the airframe is the same less them: the script
+proves it, face for face, before it writes either. Surfaces FlightGear scales, and the cables and
+linkages that it moves by animations of their own, stay in the airframe. Run in the data's checkout,
+with Q its path:
+    python3 $Q/scripts/aces/acparts.py WORK albatros-c3
+
+The wheels of albatros-c3 are lifted out of albatros-c3.obj, by scripts/aces/acwheels.py, into OBJs
+of their own: wheels (752 triangles, radius 0.39481 m). They are the tyres, which are found as the
+meshes that are flat round discs with their axle along y, down at the airframe's lowest point, and
+what lies within each tyre's own cylinder: the spokes, the covers and the hub. The axle between the
+wheels, its fairing, the legs and the struts stay in the airframe. The parts of its aircraft.json
+say where each axle is (its pivot and axis, in the airframe's coordinates) and the radius of its
+tyres, which the client game divides the distance that the aircraft rolls by to turn them. Each
+part's faces are the airframe's own, unchanged, in its coordinates and materials, and the airframe
+is the same less them: the script proves it, face for face, before it writes either. Run in the
+data's checkout, with Q its path, after acparts.py:
+    python3 $Q/scripts/aces/acwheels.py WORK albatros-c3
+
+The wings and tail of albatros-c3 are lifted out of albatros-c3.obj, by scripts/aces/acbreak.py,
+into OBJs of their own: wing-left (1172 triangles); wing-right (1164 triangles); tail (688
+triangles). They are found by where they lie: the tail is every face aft of x = -1.73 m, the wings
+every other face more than 0.48 m to a side of the centre line, so that the fuselage, its centre
+section and cabane, the engine and the undercarriage stay in the airframe. A wing carries its
+interplane struts, wires, guns and engine nacelles. The parts of its aircraft.json give each a
+pivot, at its centre of mass, which it tumbles about when it separates, and the control surfaces and
+wheels that lie within it are nested in it, so that they go with it. Each part's faces are the
+airframe's own, unchanged, in its coordinates and materials, and the airframe is the same less them:
+the script proves it, face for face, before it writes either. Run in the data's checkout, with Q its
+path, after acparts.py and acwheels.py:
+    python3 $Q/scripts/aces/acbreak.py WORK albatros-c3

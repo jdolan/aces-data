@@ -12,7 +12,7 @@
 // autumn, and the Sopwith Triplane, which the RNAS's No. 1 Naval Squadron began to fly in
 // February. The Halberstadts were giving way to the Albatros, but a hundred of their D.IIs and
 // D.IIIs were still at the front in January. The Albatros D.III stands in for the D.II, beside the D.I, and the
-// Albatros B.II for the German two-seaters, whose armed C-types are not yet flown in aces.
+// Albatros B.II for the German two-seaters beside the C.III.
 //
 // The wind blows from the northeast, toward the southwest: the cold of that winter came out of
 // the east, with the Siberian air, and it reversed the usual order, so that the Entente's
@@ -28,7 +28,8 @@
 //   the Camel in June.
 // - The Central Powers: the Albatros D.III, which reached the Jagdstaffeln in December, in place of
 //   the D.II; the Albatros D.I, in its last winter at the front; the Halberstadt D.III, in place of
-//   the D.II and D.III; and the Albatros B.II, in place of the two-seaters. The Albatros D.V came only in May, and is not kept.
+//   the D.II and D.III; the Albatros C.III; and the Albatros B.II, in place of the other two-seaters.
+//   The Albatros D.V came only in May, and is not kept.
 //
 // The day is short and the sun is low: it is half past two on a mid-winter's afternoon, and the
 // clock runs at twice its rate, so that the sun is some 12 degrees up as the level begins and
@@ -169,7 +170,7 @@ The first team to 40 objective points wins. Kills count toward your score, not t
 {
 	"classname" "func_aerodrome_team2"
 	"targetname" "cappy"
-	"aircraft" "albatros-d3 albatros-d1 halberstadt-d3 albatros-b2"
+	"aircraft" "albatros-d3 albatros-d1 halberstadt-d3 albatros-c3 albatros-b2"
 	"objective" "Aerodrome Raid"
 }
 

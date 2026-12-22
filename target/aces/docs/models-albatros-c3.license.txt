@@ -1,0 +1,13 @@
+Creative Commons Attribution-NonCommercial-ShareAlike 3.0 Unported (CC BY-NC-SA 3.0)
+https://creativecommons.org/licenses/by-nc-sa/3.0/
+
+FGMEMBERS-NONGPL's Albatros-CIII holds this licence as its LICENCE.txt, and its Albatros-CIII-set.xml credits its
+authors: "LesterBoffo FDM and FS-WWI 3D and texture models". Its source:
+https://github.com/FGMEMBERS-NONGPL/Albatros-CIII, commit 7080f71
+
+The models, textures and liveries here are made from it, and are under the same licence. Three of its textures
+are the same author's, from his other models, which carry the same credit: albd2_F.png from
+https://github.com/FGMEMBERS-NONGPL/Albatros-DI (models-albatros-d1.license.txt), avici_1.png from
+https://github.com/FGMEMBERS-NONGPL/Aviatik-CI, and aviatic-bii.png from https://github.com/FGMEMBERS/Aviatik-BII.
+
+Credit: Lester Boffo and the artists of FS-WWI.

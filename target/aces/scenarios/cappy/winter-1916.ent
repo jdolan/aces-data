@@ -13,8 +13,9 @@
 //
 // - The Entente: the Nieuport 11 Bebe; the Airco DH.2, at the front by February; the Caudron G.3;
 //   and the Caudron G.4, the day bomber and observer of the winter.
-// - The Central Powers: the Fokker E.III, then in its full reign, and the Albatros B.II, the
-//   unarmed two-seater, as the armed C-types that replaced it are not yet flown in aces.
+// - The Central Powers: the Fokker E.III, then in its full reign; the Albatros C.III, the armed
+//   two-seater that reached the front in December and replaced the B.II; and the Albatros B.II, the
+//   unarmed two-seater, which stands in for the rest.
 //
 // Fields, air starts and guns: the weather and the sky are a first guess, and the balloons are the
 // map's.
@@ -73,7 +74,7 @@ Closing two completes the objective; 20 objective points ends the match."
 {
 	"classname" "func_aerodrome_team2"
 	"targetname" "cappy"
-	"aircraft" "fokker-e3 albatros-b2"
+	"aircraft" "fokker-e3 albatros-c3 albatros-b2"
 	"objective" "Aerodrome Raid"
 }
 

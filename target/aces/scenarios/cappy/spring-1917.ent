@@ -20,7 +20,8 @@
 // - The Central Powers: the Albatros D.III, and the Albatros D.Va, which stands in for the D.V that
 //   reached the Jastas in May; the Halberstadt D.III, in its last season, for the D.II and D.III,
 //   which a few Jastas kept into the spring, and which Richthofen flew in March while his Albatros's
-//   cracked lower wing was mended; and the Albatros B.II, which stands in for the two-seaters.
+//   cracked lower wing was mended; the Albatros C.III, in its last season at the front, before it was
+//   given the secondary duties and the training of the summer; and the Albatros B.II, which stands in for the other two-seaters.
 //
 // Fields, air starts and guns: the weather and the sky are a first guess, and the balloons are the
 // map's.
@@ -84,7 +85,7 @@ Each minute held scores 5 objective points. Ten minutes completes the objective.
 {
 	"classname" "func_aerodrome_team2"
 	"targetname" "cappy"
-	"aircraft" "albatros-d5 albatros-d3 halberstadt-d3 albatros-b2"
+	"aircraft" "albatros-d5 albatros-d3 halberstadt-d3 albatros-c3 albatros-b2"
 }
 
 {

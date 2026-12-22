@@ -1,0 +1,103 @@
+{
+  // Albatros C.III, Mercedes D.III, 120 kW (160 hp), FlightGear's model by Lester Boffo and the artists of FS-WWI
+  // (target/aces/docs/models-albatros-c3.txt): the armed reconnaissance two-seater of the army's flying sections,
+  // which reached the front in December 1915. Its pilot flies in front with a synchronised Spandau on the right of
+  // its engine, and its observer behind him with a Parabellum on a ring, which his mount carries (a mount's gun is
+  // his: the pilot's guns fire on +attack). A light bomb load, which the observer dropped over the side.
+  // Published: its loaded mass of 1,343 kg (Wikipedia; historyofwar gives a maximum take-off weight of 1,353 kg
+  // and an empty weight of 851 kg, Wikipedia 830 kg), wing area of 36.91 m^2, span of 11.69 m, 140 km/h at sea level
+  // (historyofwar 87 mph, Wings of Linen 135 to 150 km/h; Wikipedia's 145 km/h is the Argus engine's),
+  // service ceiling of 3,350 m, bombs of up to 91 kg (200 lb), and a climb to 1,000 m in 9 min (historyofwar and
+  // Wings of Linen, 8 to 9 min) and to 2,000 m in 22 min (Wings of Linen and armedconflicts.com). Wings of
+  // Linen also gives a best recorded 5 min to 1,000 m, 12 min 30 s to 2,000 m and 25 min to 3,000 m, and an
+  // ordinary 45 min to 3,000 m (Wikipedia's 35 min is of another engine): it takes the ordinary times, as
+  // the heaviest it flew, with its guns and bombs.
+  // Bombs: nine 10 kg Carbonit bombs, the German bomb of 1915, within its published 91 kg. The count is an
+  // estimate.
+  // Estimated: its stall, from the Albatros B.II's by the square root of their wing loadings; its rolls and rates, near
+  // the B.II's, the other two-seater of its engine's class; its climbing speed, g limit and fuel, which is
+  // that of its four hours' endurance; its never-exceed speed; and its observer's arc, which a ring gun
+  // covers aft and to the sides, but not forward past the pilot and the upper wing.
+  "title": "Albatros C.III",
+  "faction": "central",
+  // Empty 954 kg: its loaded mass less its crew, fuel, bullets and bombs (published: 830 to 851 kg empty).
+  "mass": 1343,
+  "emptyMass": 954,
+  "crew": 2,
+  "bullets": 500,
+  "bombLoads": [
+    { "bomb": "10kg", "count": 9 }
+  ],
+  "wingArea": 36.91,
+  "bounds": { "mins": [-4.21, -4.21, -1.63], "maxs": [4.21, 4.21, 1.63] },
+  "engine": "mercedes-d3",
+  "power": 120,
+  "fuel": 160,
+  "stallSpeed": 21,
+  "maxSpeed": 38.9,
+  "climbRate": 2.1,
+  "climbSpeed": 26,
+  "ceiling": 3350,
+  "vne": 55,
+  "rollRate": 50,
+  "pitchRate": 50,
+  "yawRate": 28,
+  "gLimit": 4.5,
+  "crashSpeed": 3.5,
+  "wheels": [2.383, 0, -1.627],
+  "skid": [-2.757, 0, -0.415],
+  "track": 1.8,
+  "propellers": [
+    { "model": "propeller", "hub": [4.136, 0, 0.202], "spin": 1, "radius": 1.324 }
+  ],
+  "guns": [
+    { "gun": "spandau", "muzzle": [3.243, -0.239, 0.608] }
+  ],
+  "mounts": [
+    // the observer, behind the pilot, with a Parabellum on a ring
+    { "gun": "parabellum", "muzzle": [0.7, 0, 0.78], "bearing": [100, 180], "elevation": [5, 75],
+      "hitBoxes": [ { "mins": [0.4, -0.3, -0.1], "maxs": [1.0, 0.3, 1.0] } ] }
+  ],
+  "seats": [
+    // the pilot
+    { "origin": [1.51572, -0.00079, 0.10185] },
+    // the observer, behind him
+    { "origin": [0.69872, -0.00079, 0.09785] }
+  ],
+  "hitBoxes": [
+    { "zone": "pilot", "mins": [1.1, -0.35, 0.0], "maxs": [2.0, 0.35, 1.0] },
+    { "zone": "engine", "mins": [2.65, -0.45, 0.3], "maxs": [3.95, 0.45, 1.65] },
+    { "zone": "elevator", "mins": [-4.22, -1.21, 0.1], "maxs": [-1.7, 1.21, 0.3] },
+    { "zone": "rudder", "mins": [-4.1, -0.12, -0.1], "maxs": [-3.5, 0.12, 1.05] },
+    { "zone": "ailerons", "mins": [0.9, 3.6, 1.2], "maxs": [1.75, 6.06, 1.5] },
+    { "zone": "ailerons", "mins": [0.9, -6.06, 1.2], "maxs": [1.75, -3.6, 1.5] },
+    { "zone": "airframe", "mins": [-3.55, -0.46, -0.46], "maxs": [2.65, 0.46, 0.75] },
+    { "zone": "airframe", "mins": [0.9, -6.06, -0.52], "maxs": [2.8, 6.06, 1.57] }
+  ],
+  "parts": [
+    { "name": "wing-left", "model": "wing-left.obj", "break": "left", "pivot": [1.89373, 3.02652, 0.4767],
+      "rest": 2.01461, "radius": 3.17441,
+      "parts": [
+        { "name": "aileron-left", "model": "aileron-left.obj", "driver": "aileron",
+          "pivot": [1.4827, 3.6232, 1.355], "axis": [0, 0.9995, 0.0316],
+          "travel": [[-1, 20], [0, 0], [1, -20]] }
+      ] },
+    { "name": "wing-right", "model": "wing-right.obj", "break": "right",
+      "pivot": [1.89369, -3.02825, 0.47641], "rest": 2.01433, "radius": 3.1743,
+      "parts": [
+        { "name": "aileron-right", "model": "aileron-right.obj", "driver": "aileron",
+          "pivot": [1.4827, -3.6248, 1.355], "axis": [0, 0.9995, -0.0316],
+          "travel": [[-1, -20], [0, 0], [1, 20]] }
+      ] },
+    { "name": "tail", "model": "tail.obj", "break": "tail", "pivot": [-2.69912, -0.00034, 0.22063],
+      "rest": 0.63526, "radius": 2.53553,
+      "parts": [
+        { "name": "rudder", "model": "rudder.obj", "driver": "rudder", "pivot": [-3.5673, -0.0008, 0.3468],
+          "axis": [0, 0, 1], "travel": [[-1, -40], [1, 40]] },
+        { "name": "elevator", "model": "elevator.obj", "driver": "elevator",
+          "pivot": [-3.535, -0.0008, 0.188], "axis": [0, 1, 0], "travel": [[-1, -22], [0, 0], [1, 22]] }
+      ] },
+    { "name": "wheels", "model": "wheels.obj", "driver": "wheels", "pivot": [2.38329, 0, -1.23183],
+      "axis": [0, 1, 0], "radius": 0.39481 }
+  ]
+}
