@@ -109,78 +109,6 @@ Four completes the objective; 20 objective points ends the match."
 
 {
 	"classname" "func_aerodrome_team1"
-	"targetname" "bertangles"
-	"name" "Bertangles"
-	"origin" "-6821.5 3318.5 524.14"
-	"mins" "-368.73 -184.36 -5"
-	"maxs" "368.73 184.36 25"
-	"aircraft" "bristol-scout airco-dh2 caudron-g3"
-}
-
-{
-	"classname" "info_aircraft_spawn"
-	"target" "bertangles"
-	"origin" "-7150.23 3196 526.14"
-	"angles" "0 0 0"
-}
-
-{
-	"classname" "info_aircraft_spawn"
-	"target" "bertangles"
-	"origin" "-7150.23 3231 526.14"
-	"angles" "0 0 0"
-}
-
-{
-	"classname" "info_aircraft_spawn"
-	"target" "bertangles"
-	"origin" "-7150.23 3266 526.14"
-	"angles" "0 0 0"
-}
-
-{
-	"classname" "info_aircraft_spawn"
-	"target" "bertangles"
-	"origin" "-7150.23 3301 526.14"
-	"angles" "0 0 0"
-}
-
-{
-	"classname" "info_aircraft_spawn"
-	"target" "bertangles"
-	"origin" "-7150.23 3336 526.14"
-	"angles" "0 0 0"
-}
-
-{
-	"classname" "info_aircraft_spawn"
-	"target" "bertangles"
-	"origin" "-7150.23 3371 526.14"
-	"angles" "0 0 0"
-}
-
-{
-	"classname" "info_aircraft_spawn"
-	"target" "bertangles"
-	"origin" "-7150.23 3406 526.14"
-	"angles" "0 0 0"
-}
-
-{
-	"classname" "info_aircraft_spawn"
-	"target" "bertangles"
-	"origin" "-7150.23 3441 526.14"
-	"angles" "0 0 0"
-}
-
-{
-	"classname" "misc_windsock"
-	"origin" "-6950.2 3514.9 524.26"
-	"angle" "0"
-}
-
-{
-	"classname" "func_aerodrome_team1"
 	"targetname" "air_chuignes"
 	"name" "Air start near Chuignes"
 	"origin" "-5200 -120 1300"
@@ -241,78 +169,6 @@ Four completes the objective; 20 objective points ends the match."
 	"target" "air_chuignes"
 	"origin" "-5260 0 1330"
 	"angle" "0"
-}
-
-{
-	"classname" "func_aerodrome_team2"
-	"targetname" "cappy"
-	"name" "Cappy"
-	"origin" "6637.1 1290.5 421.94"
-	"mins" "-368.73 -184.36 -5"
-	"maxs" "368.73 184.36 25"
-	"aircraft" "fokker-e3 albatros-b2"
-}
-
-{
-	"classname" "info_aircraft_spawn"
-	"target" "cappy"
-	"origin" "6965.83 1168 423.94"
-	"angles" "0 180 0"
-}
-
-{
-	"classname" "info_aircraft_spawn"
-	"target" "cappy"
-	"origin" "6965.83 1203 423.94"
-	"angles" "0 180 0"
-}
-
-{
-	"classname" "info_aircraft_spawn"
-	"target" "cappy"
-	"origin" "6965.83 1238 423.94"
-	"angles" "0 180 0"
-}
-
-{
-	"classname" "info_aircraft_spawn"
-	"target" "cappy"
-	"origin" "6965.83 1273 423.94"
-	"angles" "0 180 0"
-}
-
-{
-	"classname" "info_aircraft_spawn"
-	"target" "cappy"
-	"origin" "6965.83 1308 423.94"
-	"angles" "0 180 0"
-}
-
-{
-	"classname" "info_aircraft_spawn"
-	"target" "cappy"
-	"origin" "6965.83 1343 423.94"
-	"angles" "0 180 0"
-}
-
-{
-	"classname" "info_aircraft_spawn"
-	"target" "cappy"
-	"origin" "6965.83 1378 423.94"
-	"angles" "0 180 0"
-}
-
-{
-	"classname" "info_aircraft_spawn"
-	"target" "cappy"
-	"origin" "6965.83 1413 423.94"
-	"angles" "0 180 0"
-}
-
-{
-	"classname" "misc_windsock"
-	"origin" "6765.8 1094.1 421.1"
-	"angle" "180"
 }
 
 {
@@ -954,3 +810,148 @@ Four completes the objective; 20 objective points ends the match."
 	"snow" "0"
 }
 
+// Ground fields, from the part _aerodromes: each keeps what its entry says, and the rest of the map's fields stand idle.
+
+{
+	"classname" "func_aerodrome_team1"
+	"targetname" "allonville"
+	"name" "Allonville"
+	"origin" "-4977.8 6821.5 688"
+	"mins" "-368.73 -184.36 -5"
+	"maxs" "368.73 184.36 25"
+	"aircraft" "bristol-scout airco-dh2 caudron-g3"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "allonville"
+	"origin" "-5306.53 6699 690"
+	"angles" "0 0 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "allonville"
+	"origin" "-5306.53 6734 690"
+	"angles" "0 0 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "allonville"
+	"origin" "-5306.53 6769 690"
+	"angles" "0 0 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "allonville"
+	"origin" "-5306.53 6804 690"
+	"angles" "0 0 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "allonville"
+	"origin" "-5306.53 6839 690"
+	"angles" "0 0 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "allonville"
+	"origin" "-5306.53 6874 690"
+	"angles" "0 0 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "allonville"
+	"origin" "-5306.53 6909 690"
+	"angles" "0 0 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "allonville"
+	"origin" "-5306.53 6944 690"
+	"angles" "0 0 0"
+}
+
+{
+	"classname" "misc_windsock"
+	"origin" "-5106.5 7017.9 688"
+	"angle" "0"
+}
+
+{
+	"classname" "func_aerodrome_team2"
+	"targetname" "bernes"
+	"name" "Bernes"
+	"origin" "4977.8 3502.9 442"
+	"mins" "-368.73 -184.36 -5"
+	"maxs" "368.73 184.36 25"
+	"aircraft" "fokker-e3 albatros-b2"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "bernes"
+	"origin" "5306.53 3380.4 444"
+	"angles" "0 180 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "bernes"
+	"origin" "5306.53 3415.4 444"
+	"angles" "0 180 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "bernes"
+	"origin" "5306.53 3450.4 444"
+	"angles" "0 180 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "bernes"
+	"origin" "5306.53 3485.4 444"
+	"angles" "0 180 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "bernes"
+	"origin" "5306.53 3520.4 444"
+	"angles" "0 180 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "bernes"
+	"origin" "5306.53 3555.4 444"
+	"angles" "0 180 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "bernes"
+	"origin" "5306.53 3590.4 444"
+	"angles" "0 180 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "bernes"
+	"origin" "5306.53 3625.4 444"
+	"angles" "0 180 0"
+}
+
+{
+	"classname" "misc_windsock"
+	"origin" "5106.5 3306.5 442"
+	"angle" "180"
+}

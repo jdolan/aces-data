@@ -1168,3 +1168,148 @@ Each minute held scores 5 objective points. Ten minutes completes the objective.
 	"snow" "0"
 }
 
+// Ground fields, from the part _aerodromes: each keeps what its entry says, and the rest of the map's fields stand idle.
+
+{
+	"classname" "func_aerodrome_team1"
+	"targetname" "vert_galant"
+	"name" "Vert Galant"
+	"origin" "-6637.1 -1474.9 379"
+	"mins" "-368.73 -184.36 -5"
+	"maxs" "368.73 184.36 25"
+	"aircraft" "raf-se5a sopwith-camel spad-s13 spad-s7 sopwith-triplane"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "vert_galant"
+	"origin" "-6965.83 -1597.4 381"
+	"angles" "0 0 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "vert_galant"
+	"origin" "-6965.83 -1562.4 381"
+	"angles" "0 0 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "vert_galant"
+	"origin" "-6965.83 -1527.4 381"
+	"angles" "0 0 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "vert_galant"
+	"origin" "-6965.83 -1492.4 381"
+	"angles" "0 0 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "vert_galant"
+	"origin" "-6965.83 -1457.4 381"
+	"angles" "0 0 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "vert_galant"
+	"origin" "-6965.83 -1422.4 381"
+	"angles" "0 0 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "vert_galant"
+	"origin" "-6965.83 -1387.4 381"
+	"angles" "0 0 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "vert_galant"
+	"origin" "-6965.83 -1352.4 381"
+	"angles" "0 0 0"
+}
+
+{
+	"classname" "misc_windsock"
+	"origin" "-6765.8 -1278.5 379"
+	"angle" "0"
+}
+
+{
+	"classname" "func_aerodrome_team2"
+	"targetname" "peronne"
+	"name" "Peronne"
+	"origin" "4609.1 -3318.5 363"
+	"mins" "-368.73 -184.36 -5"
+	"maxs" "368.73 184.36 25"
+	"aircraft" "albatros-d5 albatros-d3 pfalz-d3 fokker-dr1"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "peronne"
+	"origin" "4937.83 -3441 365"
+	"angles" "0 180 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "peronne"
+	"origin" "4937.83 -3406 365"
+	"angles" "0 180 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "peronne"
+	"origin" "4937.83 -3371 365"
+	"angles" "0 180 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "peronne"
+	"origin" "4937.83 -3336 365"
+	"angles" "0 180 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "peronne"
+	"origin" "4937.83 -3301 365"
+	"angles" "0 180 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "peronne"
+	"origin" "4937.83 -3266 365"
+	"angles" "0 180 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "peronne"
+	"origin" "4937.83 -3231 365"
+	"angles" "0 180 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "peronne"
+	"origin" "4937.83 -3196 365"
+	"angles" "0 180 0"
+}
+
+{
+	"classname" "misc_windsock"
+	"origin" "4737.8 -3514.9 363"
+	"angle" "180"
+}

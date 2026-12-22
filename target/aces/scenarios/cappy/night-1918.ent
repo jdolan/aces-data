@@ -66,79 +66,6 @@ Closing two completes the objective; 20 objective points ends the match."
 
 {
 	"classname" "func_aerodrome_team1"
-	"targetname" "bertangles"
-	"name" "Bertangles"
-	"origin" "-6821.5 3318.5 524.14"
-	"mins" "-368.73 -184.36 -5"
-	"maxs" "368.73 184.36 25"
-	"aircraft" "handley-page-o400"
-	"objective" "Aerodrome Raid"
-}
-
-{
-	"classname" "info_aircraft_spawn"
-	"target" "bertangles"
-	"origin" "-7150.23 3196 526.14"
-	"angles" "0 0 0"
-}
-
-{
-	"classname" "info_aircraft_spawn"
-	"target" "bertangles"
-	"origin" "-7150.23 3231 526.14"
-	"angles" "0 0 0"
-}
-
-{
-	"classname" "info_aircraft_spawn"
-	"target" "bertangles"
-	"origin" "-7150.23 3266 526.14"
-	"angles" "0 0 0"
-}
-
-{
-	"classname" "info_aircraft_spawn"
-	"target" "bertangles"
-	"origin" "-7150.23 3301 526.14"
-	"angles" "0 0 0"
-}
-
-{
-	"classname" "info_aircraft_spawn"
-	"target" "bertangles"
-	"origin" "-7150.23 3336 526.14"
-	"angles" "0 0 0"
-}
-
-{
-	"classname" "info_aircraft_spawn"
-	"target" "bertangles"
-	"origin" "-7150.23 3371 526.14"
-	"angles" "0 0 0"
-}
-
-{
-	"classname" "info_aircraft_spawn"
-	"target" "bertangles"
-	"origin" "-7150.23 3406 526.14"
-	"angles" "0 0 0"
-}
-
-{
-	"classname" "info_aircraft_spawn"
-	"target" "bertangles"
-	"origin" "-7150.23 3441 526.14"
-	"angles" "0 0 0"
-}
-
-{
-	"classname" "misc_windsock"
-	"origin" "-6950.2 3514.9 524.26"
-	"angle" "0"
-}
-
-{
-	"classname" "func_aerodrome_team1"
 	"targetname" "air_chuignes"
 	"name" "Air start near Chuignes"
 	"origin" "-4600 60 1500"
@@ -200,79 +127,6 @@ Closing two completes the objective; 20 objective points ends the match."
 	"target" "air_chuignes"
 	"origin" "-4660 180 1530"
 	"angle" "0"
-}
-
-{
-	"classname" "func_aerodrome_team2"
-	"targetname" "cappy"
-	"name" "Cappy"
-	"origin" "6637.1 1290.5 421.94"
-	"mins" "-368.73 -184.36 -5"
-	"maxs" "368.73 184.36 25"
-	"aircraft" "gotha-g5"
-	"objective" "Aerodrome Raid"
-}
-
-{
-	"classname" "info_aircraft_spawn"
-	"target" "cappy"
-	"origin" "6965.83 1168 423.94"
-	"angles" "0 180 0"
-}
-
-{
-	"classname" "info_aircraft_spawn"
-	"target" "cappy"
-	"origin" "6965.83 1203 423.94"
-	"angles" "0 180 0"
-}
-
-{
-	"classname" "info_aircraft_spawn"
-	"target" "cappy"
-	"origin" "6965.83 1238 423.94"
-	"angles" "0 180 0"
-}
-
-{
-	"classname" "info_aircraft_spawn"
-	"target" "cappy"
-	"origin" "6965.83 1273 423.94"
-	"angles" "0 180 0"
-}
-
-{
-	"classname" "info_aircraft_spawn"
-	"target" "cappy"
-	"origin" "6965.83 1308 423.94"
-	"angles" "0 180 0"
-}
-
-{
-	"classname" "info_aircraft_spawn"
-	"target" "cappy"
-	"origin" "6965.83 1343 423.94"
-	"angles" "0 180 0"
-}
-
-{
-	"classname" "info_aircraft_spawn"
-	"target" "cappy"
-	"origin" "6965.83 1378 423.94"
-	"angles" "0 180 0"
-}
-
-{
-	"classname" "info_aircraft_spawn"
-	"target" "cappy"
-	"origin" "6965.83 1413 423.94"
-	"angles" "0 180 0"
-}
-
-{
-	"classname" "misc_windsock"
-	"origin" "6765.8 1094.1 421.1"
-	"angle" "180"
 }
 
 {
@@ -1208,3 +1062,148 @@ Closing two completes the objective; 20 objective points ends the match."
 	"snow" "0"
 }
 
+// Ground fields, from the part _aerodromes: each keeps what its entry says, and the rest of the map's fields stand idle.
+
+{
+	"classname" "func_aerodrome_team1"
+	"targetname" "vert_galant"
+	"name" "Vert Galant"
+	"origin" "-6637.1 -1474.9 379"
+	"mins" "-368.73 -184.36 -5"
+	"maxs" "368.73 184.36 25"
+	"aircraft" "handley-page-o400"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "vert_galant"
+	"origin" "-6965.83 -1597.4 381"
+	"angles" "0 0 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "vert_galant"
+	"origin" "-6965.83 -1562.4 381"
+	"angles" "0 0 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "vert_galant"
+	"origin" "-6965.83 -1527.4 381"
+	"angles" "0 0 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "vert_galant"
+	"origin" "-6965.83 -1492.4 381"
+	"angles" "0 0 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "vert_galant"
+	"origin" "-6965.83 -1457.4 381"
+	"angles" "0 0 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "vert_galant"
+	"origin" "-6965.83 -1422.4 381"
+	"angles" "0 0 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "vert_galant"
+	"origin" "-6965.83 -1387.4 381"
+	"angles" "0 0 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "vert_galant"
+	"origin" "-6965.83 -1352.4 381"
+	"angles" "0 0 0"
+}
+
+{
+	"classname" "misc_windsock"
+	"origin" "-6765.8 -1278.5 379"
+	"angle" "0"
+}
+
+{
+	"classname" "func_aerodrome_team2"
+	"targetname" "cartigny"
+	"name" "Cartigny"
+	"origin" "5346.5 -7005.8 562"
+	"mins" "-368.73 -184.36 -5"
+	"maxs" "368.73 184.36 25"
+	"aircraft" "gotha-g5"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "cartigny"
+	"origin" "5675.23 -7128.3 564"
+	"angles" "0 180 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "cartigny"
+	"origin" "5675.23 -7093.3 564"
+	"angles" "0 180 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "cartigny"
+	"origin" "5675.23 -7058.3 564"
+	"angles" "0 180 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "cartigny"
+	"origin" "5675.23 -7023.3 564"
+	"angles" "0 180 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "cartigny"
+	"origin" "5675.23 -6988.3 564"
+	"angles" "0 180 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "cartigny"
+	"origin" "5675.23 -6953.3 564"
+	"angles" "0 180 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "cartigny"
+	"origin" "5675.23 -6918.3 564"
+	"angles" "0 180 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "cartigny"
+	"origin" "5675.23 -6883.3 564"
+	"angles" "0 180 0"
+}
+
+{
+	"classname" "misc_windsock"
+	"origin" "5475.2 -7202.2 562"
+	"angle" "180"
+}
