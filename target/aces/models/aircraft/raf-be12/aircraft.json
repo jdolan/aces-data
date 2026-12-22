@@ -17,10 +17,12 @@
   // fit, which fired upward at airships, and are left in the model, unfired. (Wikipedia, Grace's Guide: the Vickers
   // gear was approved in May 1916.) Its bombs: it could carry up to 336 lb, three 112 lb,
   // or the four 20 lb Coopers every fighter here carries, which are the first load.
-  // The tail skid is where it joins the fuselage, 9.3 degrees up from the wheels' ground: the tip of the
-  // model's skid is 0.24 m lower, which would rest the aircraft at 6.5 degrees, the model's own YASIM
-  // gear. The flight model lifts an aircraft off at its resting attitude's angle of attack, and the
-  // fleet rests at 9 to 12 degrees.
+  // The tail skid is the tip of the model's, which rests it at 6.5 degrees, as the model's own YASIM
+  // gear does. Its wings are rigged at 3.5 degrees of incidence, the B.E.2c's, whose wings it kept:
+  // "Angle of Incidence 3 1/2 degrees", measured at the front spar, in the rigging notes on the BE 2c
+  // in Harold Gordon Cornell's 1917 service notebook (Australian War Memorial AWM2019.22.242, part 14,
+  // in a volunteer transcription awaiting approval). At rest they meet the air at 10 degrees, as the
+  // fleet's wings do at its 9 to 12.
   "title": "R.A.F. B.E.12",
   "faction": "entente",
   // Empty 838 kg: its loaded mass less its crew, fuel, bullets and its first load, four 20 lb Coopers.
@@ -49,8 +51,9 @@
   "gLimit": 5,
   "crashSpeed": 4,
   "wheels": [2.463, 0, -1.731],
-  "skid": [-2.323, 0, -0.946],
+  "skid": [-2.323, 0, -1.184],
   "track": 1.5,
+  "incidence": 3.5,
   "propellers": [
     { "model": "propeller", "hub": [4.274, 0, -0.16], "spin": -1, "radius": 1.165 }
   ],
