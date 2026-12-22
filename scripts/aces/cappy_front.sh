@@ -17,10 +17,10 @@
 # its mask, cappy-front.png, which fades out beyond the painted band as one drawn from points does. So paint the
 # front there, make the images, and run this again.
 #
-# The front runs north to south through the middle of the map, between the teams' places: the Entente's in the
-# west (Bertangles at -6800, 3300; the air start near Chuignes at -6530, 0), and the Central Powers' in the east
-# (Cappy at 6640, 1290; the air start near Dompierre at 6530, 0). It kinks to follow the ground as real lines did,
-# crosses rivers and roads, and is 300 to 600 metres across between the trenches. The nearest place is over 5 km away.
+# The front runs north to south through the middle of the map, between the teams' flats, cappy-flats.txt: the
+# Entente's in the west (Bertangles' at -6820, 3320), and the Central Powers' in the east (Cappy's at 6640, 1290). It
+# kinks to follow the ground as real lines did, crosses rivers and roads, and is 300 to 600 metres across between the
+# trenches. The nearest flat is 3.5 km from it.
 # It was first drawn from points, by `terrainfu front --point`, through (150 8300), (-420 6500), (-150 4800),
 # (350 3200), (-80 1500), (-380 0), (200 -1700), (520 -3300), (-100 -5000), (-480 -6600) and (0 -8300), with half
 # widths of 170 to 300, and was packed into cappy.xcf from that mask.

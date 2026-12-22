@@ -1,11 +1,12 @@
 # Builds the aces maps, and their ground textures and charts, from their sources, a heightmap, a terrain map and a
-# map of hand-placed entities, through quetoo's map tools. Run it in this directory:
+# list of the flats where scenarios lay out their aerodromes, through quetoo's map tools. Run it in this directory:
 #
 #   make            writes the maps and their charts into $(GAME)/maps, and their ground textures into $(GAME)/textures
 #   make bsp        compiles the maps with quemap into the user directory, where the game finds them first
 #   make xcf        makes cappy's images again from cappy.xcf, with terrainfu xcf, which needs GIMP 3, newer or not
 #   make pack       packs cappy's images into cappy.xcf again, with terrainfu pack, which needs GIMP 3
-#   make heightmap  makes cappy-heightmap.png again with terrainfu heights
+#   make heightmap  makes cappy-heightmap.png again with terrainfu heights, and levels its flats
+#   make flats      levels cappy-flats.txt's flats in cappy-heightmap.png that are not level, with terrainfu level
 #   make terrain    makes cappy-terrain.png again with terrainfu map, from the heightmap
 #   make roads      lays the roads and villages that balance the two sides onto cappy-terrain.png, with terrainfu roads
 #
@@ -13,8 +14,8 @@
 # front and the heightmap, as verdun.xcf's are. The images the rules read are its exports, cached: `make` makes them
 # again from it, with GIMP, only when it is newer than they are, and they are committed beside it, so that the map
 # builds without GIMP. Commit them with it. A checkout can leave cappy.xcf the newer by a moment: without GIMP, `touch
-# cappy-*.png` keeps the committed images. Its city is empty. `make heightmap`, `terrain` and `roads` make the images
-# anew instead, which `make pack` packs into cappy.xcf again; it was first packed from them.
+# cappy-*.png` keeps the committed images. Its city is empty. `make heightmap`, `flats`, `terrain` and `roads` make the
+# images anew instead, which `make pack` packs into cappy.xcf again; it was first packed from them.
 #
 # The tools are in the quetoo repository beside this one. They need Python 3, Pillow and numpy; `make
 # install-tools` in quetoo/src/tools makes a virtual environment with them, which is used if it is there.
@@ -43,7 +44,7 @@ SHELL = /bin/bash
 
 MAPS = cappy
 
-.PHONY: all bsp xcf pack heightmap terrain roads
+.PHONY: all bsp xcf pack heightmap flats terrain roads
 all: $(MAPS:%=$(GAME)/maps/%.map) $(MAPS:%=$(GAME)/maps/%-terrain.png) $(MAPS:%=$(GAME)/maps/%-grass.png) $(MAPS:%=$(GAME)/maps/%-chart.jpg) $(MAPS:%=$(GAME)/textures/aces/%-ground-summer.jpg) \
 	$(MAPS:%=$(GAME)/textures/aces/%-ground-summer_norm.jpg) $(MAPS:%=$(GAME)/textures/aces/%-ground-summer_spec.jpg)
 
@@ -93,7 +94,7 @@ bsp: all
 # fields, woods, roads and rivers, with its normal map and specular map beside it. Its material lays the
 # grain of grass over it, every 15 m.
 #
-# No man's land runs north to south through the middle, between the teams' places and over 5 km from each:
+# No man's land runs north to south through the middle, between the teams' flats and 3.5 km or more from each:
 # cratered, trench-cut ground, 300 to 600 m across between the trenches. It is painted in cappy.xcf, its layer front,
 # brown where the ground is shelled, and its mask, cappy-front.png, fades out beyond that as the shelling thins.
 # scripts/aces/cappy_front.sh paints the mask into everything it touches: the shipped
@@ -101,17 +102,21 @@ bsp: all
 # texture in each season; and the chart. The rules here for summer's ground and for the chart take the mask
 # too, so that a make paints the front as the script does.
 #
-# cappy-entities.map holds a misc_vegetation for each of twenty tree models, of six species, which the
-# client game scatters as the level loads, from the terrain map beside the map: 180,000 trees at a
+# The map holds no entity but its worldspawn and its buildings, which stand in it, in their hulls and stand-ins: the
+# rest are each scenario's, in its own .ent, which the editor builds from the parts in target/aces/scenarios/cappy
+# whose names begin with an underscore. Among them are the trees and the grass, the sun, the landmarks, and the
+# aerodromes, which a scenario lays out where it likes, but most often on one of the map's flats.
+#
+# A scenario's misc_vegetation for each of twenty tree models, of six species, has the client game scatter them
+# as the level loads, from the terrain map beside the map: 180,000 trees at a
 # cg_vegetationDensity of 1, the menu's Trees: Low, and as many again at each step up, to 540,000 at its
 # default, High. They stand in the terrain map's thirty woods, a few hundred metres across, and about a
 # third of them alone in the fields. So many trees, and their shadows, hide the ground texture's 4 m
-# texels from low down, as no finer ground texture did. They keep clear of the spawn points, and of the
-# buildings. The spawn points face a wood 600 m away, so that the size of the trees, and their shadows,
-# can be judged at once.
+# texels from low down, as no finer ground texture did. They keep clear of the buildings, and of the scenario's
+# own entities, such as its fields, by their bounds.
 #
-# Grass grows in the fields, in tufts a pilot judges height by in a landing. cappy-entities.map holds one
-# misc_grass, which the client game builds around the camera as it moves, from cappy-grass.png, a mask
+# Grass grows in the fields, in tufts a pilot judges height by in a landing. A scenario's misc_grass has the
+# client game build it around the camera as it moves, from cappy-grass.png, a mask
 # of the fields that terrainfu mask makes from the terrain map, and tinted by the ground texture beneath each
 # clump (colormap). Its models are grassfu's, from Nobiax's Grass
 # Pack #01, in target/aces/models/mapobjects/grass.
@@ -143,27 +148,20 @@ bsp: all
 # cleared from the shipped terrain map (terrainfu front --sites, in cappy_front.sh). The sites are the same in
 # every scenario, so a scenario that stands no gun at one leaves it empty, as abandoned positions were.
 #
-# Four hangars stand at the back of each aerodrome, which the roads' pass never draws: sceneryfu finds the
-# back of a field behind its ground spawn points, and arcs them there, 180 m about a point on the field's
-# middle line, over 140 degrees, their doors toward that point. The arc is as far forward as keeps them 8 m
-# apart and 15 m from the spawn points and from the strip the aircraft taxi out along, so the two in the middle
-# stand across the back of the field, and the two at the ends beside it, on the levelled ground to within
-# 0.8 m. A fifth would stand at the arc's middle, up the slope behind the field's back. For this the pass
-# merges cappy-entities.map itself, to find the aerodromes, rather than the last pass in the pipeline.
+# The map has eight flats, four behind each side's lines, where its scenarios lay out their aerodromes' fields:
+# cappy-flats.txt. Each is four terrain cells by two, 737 m by 369 m, about a cell's corner, so that its sides
+# lie on the cells' lines, levelled 20 m beyond them and easing back to the land over 300 m (`make flats`), where
+# the land was gentlest and clear of woods, roads, rivers, villages and gun sites, and inside the haze at the
+# walls. Bertangles' and Cappy's, the first scenarios' fields, were the first two. The other buildings keep 600 m
+# from each flat's middle. The Entente's take off east, toward the front, and the Central Powers' west.
 #
-# A windsock stands at each aerodrome, a misc_windsock, which the client game draws and the wind at it turns
-# and fills. The last pass stands it, after the hangars: sceneryfu finds each field's take-off run from its
-# ground spawn points, and stands the windsock 12 m beyond the field's edge on the left of it, 200 m down the
-# field from them, where a pilot waiting to take off sees it ahead of the left wing, 130 m from the nearest
-# hangar, on the levelled ground at the field's level: Bertangles' on its north edge, Cappy's on its south.
-#
-# cappy-entities.map holds the entities placed by hand: the spawn points, the sun, and the trees'
-# misc_vegetations. Each side's team spawns in the air at its own end, 13 km apart, in two ranks of four
-# at 1400 m, above the highest ground: the Entente's, team 1, in the west, facing east, and the Central
-# Powers', team 2, in the east, facing west. Each also starts eight on the ground, lined up 35 m apart at
-# the far end of its aerodrome, a func_aerodrome_team1 or _team2 over its levelled field, facing down its 737 m: the
-# Entente at Bertangles, the Central Powers at Cappy. Trees and buildings keep 600 m from each field, but
-# for the hangars at its back.
+# Four hangars stand at the back of each flat, which the roads' pass never draws: sceneryfu lays out a field on
+# the flat, with eight spawn points across its back end, 35 m apart and 40 m in from it, facing down it, and arcs
+# the hangars behind them, 180 m about a point on the field's middle line, over 140 degrees, their doors toward
+# that point. The arc is as far forward as keeps them 8 m apart and 15 m from the spawn points and from the strip
+# the aircraft taxi out along, so the two in the middle stand across the back of the field, and the two at the
+# ends beside it, on the levelled ground. A scenario's field on a flat stands its spawn points where these are,
+# and its windsock beside them, to clear the hangars.
 CAPPY_SIZE = 16224 16224
 CAPPY_Z = 0 800
 CAPPY_CELL = 184
@@ -180,17 +178,10 @@ CAPPY_KEYS = --key _tb_textures "textures/aces;textures/common;textures/quake2" 
 	--key message "Cappy" \
 	--key games aces --key sky miramar --key ambient 0.05 --key fog_edge 900 --key fog_horizon "4096 8192" \
 	--key trace_epsilon 0.01 --key voxels 0 --key chart_bounds "$(CAPPY_CHART_BOUNDS)"
-# Running water and frogs along the rivers, which sceneryfu stands as misc_sounds, at the terrain map's blue, from the
-# water's surface; a comma stands for a space in a value. The water is heard from about 450 m, and fades with the pilot's
-# height above the ground to nothing at 100 m. The frogs are heard from the banks at dusk and through the night, in
-# spring and summer, from squares of their own, shifted half a square from the water's.
-CAPPY_RIVER_SOUNDS = --terrain cappy-terrain.png \
-	--river-sound "sound=ambient/water_2 volume=0.9 radius=450 ceiling=100 snow=0.6 spacing=300 lift=1" \
-	--river-sound "sound=ambient/frogs_1 volume=0.7 radius=300 ceiling=60 sun=-90,8 fade=8 seasons=spring,summer:.7,autumn:.1 rain=0.7 snow=0 spacing=450 shift=0.5 lift=1"
 BUILDINGS = $(wildcard $(GAME)/models/mapobjects/buildings/buildings.json)
-CAPPY_BUILDINGS = $(if $(BUILDINGS),| $(SCENERYFU) --include cappy-entities.map --buildings $(BUILDINGS) \
-	--terrain cappy-terrain.png --city cappy-city.png --max-slope 15 --margin 50 --keep-out 3600 -300 80 --keep-out -6821.5 3318.5 600 \
-	--keep-out 6637.1 1290.5 600 $(CAPPY_SITES_KEEP_OUT) --yard-density 0.25 --weight shed 0.5 1 --aerodrome-buildings 4 \
+CAPPY_BUILDINGS = $(if $(BUILDINGS),| $(SCENERYFU) --buildings $(BUILDINGS) \
+	--terrain cappy-terrain.png --city cappy-city.png --max-slope 15 --margin 50 --flats cappy-flats.txt \
+	$(CAPPY_SITES_KEEP_OUT) --yard-density 0.25 --weight shed 0.5 1 --aerodrome-buildings 4 \
 	--seed 6)
 # the buildings keep 60 m from each gun site's middle, clear of its clearing
 CAPPY_SITES_KEEP_OUT = $(shell awk '{ sub(/\#.*/, "") } NF == 4 { printf "--keep-out %s %s 60 ", $$1, $$2 }' cappy-sites.txt)
@@ -199,12 +190,11 @@ CAPPY_SITES_KEEP_OUT = $(shell awk '{ sub(/\#.*/, "") } NF == 4 { printf "--keep
 STANDIN_ATLAS = $(if $(BUILDINGS),$(GAME)/textures/aces/buildings-standin.png)
 CAPPY_STANDINS = $(if $(BUILDINGS),| $(STANDINFU) --buildings $(BUILDINGS) --atlas $(STANDIN_ATLAS))
 
-$(GAME)/maps/cappy.map: cappy-heightmap.png cappy-terrain.png cappy-city.png cappy-entities.map cappy-sites.txt $(BUILDINGS) \
+$(GAME)/maps/cappy.map: cappy-heightmap.png cappy-terrain.png cappy-city.png cappy-flats.txt cappy-sites.txt $(BUILDINGS) \
 		$(DEPENDS)
 	set -o pipefail; \
 	$(TERRAINFU) brushes $< $(CAPPY_TERRAIN) $(CAPPY_KEYS) \
 	$(CAPPY_BUILDINGS) \
-	| $(SCENERYFU) $(if $(BUILDINGS),,--include cappy-entities.map) --aerodrome-windsocks $(CAPPY_RIVER_SOUNDS) \
 	$(CAPPY_STANDINS) -o $@
 
 ifneq ($(BUILDINGS),)
@@ -263,14 +253,18 @@ pack:
 	--front cappy-front.png
 	touch $(CAPPY_IMAGES)
 
-# the committed heightmap is the farmland of terrainfu heights, with the two aerodromes' fields levelled: Bertangles,
-# the Entente's, in the west, and Cappy, the Central Powers', in the east, where the land was gentlest
-# and clear of woods, roads, rivers and buildings. Each is four terrain cells by two, 737 m by 369 m,
-# levelled 20 m beyond them so that the cells' corners are all level: the terrain samples the heightmap
-# only at its cells' corners, and a cell is flat only where all four are
-CAPPY_AERODROMES = --flatten -6821.5 3318.5 777.4 408.7 --flatten 6637.1 1290.5 777.4 408.7
+# the committed heightmap is the farmland of terrainfu heights, with its flats levelled. Bertangles' and Cappy's
+# were levelled first, by terrainfu heights --flatten, easing back to the land over 150 m; the other six after, by
+# `make flats`, over 300 m. Each is levelled 20 m beyond it, so that the cells' corners about it are all level: the
+# terrain samples the heightmap only at its cells' corners, and a cell is flat only where all four are. `make flats`
+# levels only a flat that is not level, so it may run again after a flat is added to cappy-flats.txt; then `make pack`
 heightmap:
-	$(TERRAINFU) heights --preset farmland --size 16224 --pixels 1024 $(CAPPY_AERODROMES) cappy-heightmap.png
+	$(TERRAINFU) heights --preset farmland --size 16224 --pixels 1024 cappy-heightmap.png
+	$(MAKE) flats
+
+flats:
+	$(TERRAINFU) level cappy-heightmap.png cappy-heightmap.png --flats cappy-flats.txt --size $(CAPPY_SIZE) \
+	--z-range $(CAPPY_Z) --margin 20 --falloff 300
 
 # the committed terrain map's roads and woods are the farmland of terrainfu map for the heightmap before its
 # aerodromes were levelled, with the wood the spawn points face. Its rivers were drawn again alone, by terrainfu
