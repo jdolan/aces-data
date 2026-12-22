@@ -90,6 +90,7 @@ MODELS = {
     'raf-se5a': ('se5a/dl/x/RAF-S-E-5/Models/se5.ac', 'se5a/dl/x/RAF-S-E-5/Models/se5.xml'),
     'spad-s7': ('aircraft/fg/Aircraft/SPAD-VII/Models/spadvii.ac', 'aircraft/fg/Aircraft/SPAD-VII/Models/spadvii.xml'),
     'ansaldo-sva5': ('sva5/dl/x/Ansaldo-SVA5/Models/sva5.ac', 'sva5/dl/x/Ansaldo-SVA5/Models/sva5.xml'),
+    'raf-be12': ('raf-be12/dl/Models/rafbe12.ac', 'raf-be12/dl/Models/raf-be-12.xml'),
     'bristol-scout': ('bristol-scout/dl/Bristol-Scout/Models/bristol-scout.ac', 'bristol-scout/dl/Bristol-Scout/Models/BristolScoutD.xml'),
 }
 
@@ -98,10 +99,10 @@ LINKAGE = re.compile(r'cable|wire|liaison|barre|axes|link|rod|tringle', re.I)
 
 # Objects that FlightGear animates with a surface's property and that are not surfaces: the Camel's
 # rudder bar is in its cockpit, and the DH.2's elevators are a plate on its nose that its control
-# linkage turns, and the D.III's and the Bristol Scout's sticks and rudder bars are in their cockpits.
+# linkage turns, and the D.III's, the Bristol Scout's and the B.E.12's sticks and rudder bars are in their cockpits.
 # (The cockpit's controls are a later part's.)
 SKIP = {'sopwith-camel': {'rudder_bar'}, 'airco-dh2': {'elevators'}, 'albatros-d3': {'YokeElev', 'rudderbar'},
-        'bristol-scout': {'joystick', 'rudderbar'}}
+        'bristol-scout': {'joystick', 'rudderbar'}, 'raf-be12': {'joystick', 'joysticktube', 'rudderbar'}}
 
 TOLERANCE = 4e-5                                                        # metres, between a position and its match
 CELL = 1e-3

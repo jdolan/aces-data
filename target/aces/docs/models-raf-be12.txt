@@ -1,0 +1,85 @@
+R.A.F. B.E.12, the 3D model of FlightGear's RAF-BE12, by Lester Boffo (its flight model, 3D model and
+textures), from the 3D model and textures of the FS-WWI artists and ArgonV, as its RAF-BE12-set.xml
+credits them ("LesterBoffo FDM/3D Models/Texturing from FS-WWI artists 3DP-ArgonV"). It is in
+FGMEMBERS-NONGPL's RAF-BE12, at commit 7c6b6e9 of 17 January 2018, with its licence in LICENCE.txt.
+
+raf-be12.obj is Models/rafbe12.ac, with the instruments that Models/instruments/panel.xml places in
+its cockpit: the rev counter, the magneto switch, the throttle quadrant, the altimeter, the
+airspeed indicator and the compass. propeller.obj is its airscrew, with its hub and its bolt, which
+raf-be-12.xml spins together. The whole aircraft measures 8.67 m long, 11.27 m in span and 3.46 m
+high, level (its span is published as 37 ft, 11.28 m). It was converted by
+scripts/aces/aircraft/raf-be12/convert.sh, which runs scripts/aces/ac2obj.py:
+
+    python3 $Q/scripts/aces/ac2obj.py rafbe12.ac $Q/target/aces/models/aircraft/raf-be12 raf-be12 \
+        --add tach.ac@0.503,0,0.481 --add magneto.ac@0.505,-0.20,0.325 \
+        --add throttle.ac@0.629,-0.283,0.155 --add alt.ac@0.505,-0.157,0.392 \
+        --add compass.ac@0.57,0.235,0.179 --add asi.ac@0.505,0.157,0.392 \
+        --propeller '^rafbe12/(propeller|prophub|propbol)$' --drop '^rafbe12/propdisk$' --hub=-2.286,0,0
+
+The compass is a copy whose glass is a copy of its glass.png, which the rev counter's glass shares under
+a material of another transparency. Its hub is the centre of the airscrew's bounds, on the axis that
+raf-be-12.xml spins it about (its spin centre is 0.2 m aft of that, which changes nothing but where
+the airscrew is drawn). hub.sh converts the blades alone about the same hub, and
+scripts/aces/aircraft/hubsplit.py splits the rest from them, into propeller-hub.obj, which stays solid
+while the blades blur. Left out: the airscrew's blur (propdisk), the pilot, the groundcrew, the
+effects and the instruments' unplaced fuel gauge. Nothing is decimated.
+
+The model carries two Lewis guns on a stand before the pilot, with their drums, angled upward: the
+home-defence fit of the B.E.12, which fired at Zeppelins. They are kept as the model has them. The gun
+that fires is the one the B.E.12 carried at the front, a Vickers, which the model lacks (see
+aircraft.json).
+
+Its textures were 1024 texels square or less. Its skins, the fuselage, undercarriage, engine and
+airscrew (be12_fuse), the wings, tail and struts (be12_wings), the cockpit (cockpit_1 and cockpit_2)
+and the guns (Lewis3), and the instruments, are upscaled four times by Upscayl, to 2048 texels at
+most, by scripts/aces/aircraft/raf-be12/upscale.sh. The skins' clean copies are in
+src/aces/aircraft/raf-be12. scripts/aces/acleather.py gives the cockpit's rim (coaming) the fleet's
+leather, scripts/aces/acsurfaces.py makes the relief (surfaces/raf-be12.py), and
+scripts/aces/acdetail.py the wear and the shine (detail/raf-be12.py). The aircraft has the one
+paint, the model's own: the Royal Flying Corps' PC10 khaki on the upper surfaces, with roundels and
+a tricolour rudder. convert.sh runs every step after the conversion, given the data's own directory:
+
+    scripts/aces/aircraft/raf-be12/upscale.sh
+    scripts/aces/aircraft/raf-be12/convert.sh $Q/target/aces/models/aircraft/raf-be12
+
+Its pilot sits where raf-be-12.xml seats FlightGear's pilot, 1.092 m aft of its origin and 0.106 m
+below it (scripts/aces/pilots.py). The eye, in model.cfg, is at the pilot's face. The instruments,
+their glass and the magneto switch are internal faces, drawn only from the cockpit.
+
+The control surfaces of raf-be12 are lifted out of raf-be12.obj, by scripts/aces/acparts.py, into
+OBJs of their own: rudder (198 triangles); elevator (172 triangles); aileron-left (25 triangles);
+aileron-right (25 triangles); aileron-left-2 (25 triangles); aileron-right-2 (25 triangles). The
+parts of its aircraft.json say what turns each, from the rotate animations of raf-be-12.xml that
+move the surface: the hinge and the travel are FlightGear's, and the sign of the turn is taken from
+the geometry, so that the elevator's trailing edge goes up, the right aileron's goes up and the
+left's down, and the rudder's goes to the right, for a stick aft, a stick right and a right rudder.
+Each part's faces are the airframe's own, unchanged, in its coordinates and materials, and the
+airframe is the same less them: the script proves it, face for face, before it writes either.
+Surfaces FlightGear scales, and the cables and linkages that it moves by animations of their own,
+stay in the airframe. Run in the data's checkout, with Q its path:
+    python3 $Q/scripts/aces/acparts.py WORK raf-be12
+
+The wheels of raf-be12 are lifted out of raf-be12.obj, by scripts/aces/acwheels.py, into OBJs of
+their own: wheels (799 triangles, radius 0.36643 m). They are the tyres, which are found as the
+meshes that are flat round discs with their axle along y, down at the airframe's lowest point, and
+what lies within each tyre's own cylinder: the spokes, the covers and the hub. The axle between the
+wheels, its fairing, the legs and the struts stay in the airframe. The parts of its aircraft.json
+say where each axle is (its pivot and axis, in the airframe's coordinates) and the radius of its
+tyres, which the client game divides the distance that the aircraft rolls by to turn them. Each
+part's faces are the airframe's own, unchanged, in its coordinates and materials, and the airframe
+is the same less them: the script proves it, face for face, before it writes either. Run in the
+data's checkout, with Q its path, after acparts.py:
+    python3 $Q/scripts/aces/acwheels.py WORK raf-be12
+
+The wings and tail of raf-be12 are lifted out of raf-be12.obj, by scripts/aces/acbreak.py, into OBJs
+of their own: wing-left (2147 triangles); wing-right (1745 triangles); tail (260 triangles). They
+are found by where they lie: the tail is every face aft of x = -2.65 m, the wings every other face
+more than 0.46 m to a side of the centre line, so that the fuselage, its centre section and cabane,
+the engine and the undercarriage stay in the airframe. A wing carries its interplane struts, wires,
+guns and engine nacelles. The parts of its aircraft.json give each a pivot, at its centre of mass,
+which it tumbles about when it separates, and the control surfaces and wheels that lie within it are
+nested in it, so that they go with it. Each part's faces are the airframe's own, unchanged, in its
+coordinates and materials, and the airframe is the same less them: the script proves it, face for
+face, before it writes either. Run in the data's checkout, with Q its path, after acparts.py and
+acwheels.py:
+    python3 $Q/scripts/aces/acbreak.py WORK raf-be12

@@ -335,7 +335,7 @@
 	sound(string) : "The looping sound to play, or 'none' to disable" : "world/fire"
 ]
 
-@PointClass color(100 200 50) size(-16 -16 -16, 16 16 16) = misc_grass : "Client-side clumps of grass standing on the ground around the camera, to judge height by in the last metres of a landing. Built as the camera moves, in 64 metre tiles anchored at the world's origin, each placed by a sequence seeded from its coordinates. Nothing is built while the camera is higher above the ground than the radius. Grass receives shadows, casts none, shows in no reflection, does not collide, and keeps clear of misc_models, such as buildings. Each player may thin or thicken it with cg_grassDensity. The tufts are grey, and each clump is tinted by the colour of the ground it stands on, from the colormap, or by color without one. Put it at the center of the extent its mask and colormap cover, above the ground and beneath the sky: the ground is sought straight down from its height."
+@PointClass color(100 200 50) size(-16 -16 -16, 16 16 16) = misc_grass : "Client-side clumps of grass standing on the ground around the camera, to judge height by in the last metres of a landing. Built as the camera moves, in 64 metre tiles anchored at the world's origin, each placed by a sequence seeded from its coordinates. Nothing is built while the camera is higher above the ground than cg_grassDistance, the distance each player draws it to. Grass receives shadows, casts none, shows in no reflection, does not collide, and keeps clear of misc_models, such as buildings. Each player may thin or thicken it with cg_grassDensity. The tufts are grey, and each clump is tinted by the colour of the ground it stands on, from the colormap, or by color without one. Put it at the center of the extent its mask and colormap cover, above the ground and beneath the sky: the ground is sought straight down from its height."
 [
 	model(string) : "The static model every clump is, e.g. models/mapobjects/grass/grass1/grass1.obj. For several kinds of grass, place an entity for each, with seeds that differ"
 	mask(string) : "An image over the extent, top row to the north, whose channel gives the chance that a clump stands at each point (default anywhere)"
@@ -352,7 +352,6 @@
 	density(float) : "The share of the tries that make a clump where the mask is full, from 0 to 1, before cg_grassDensity" : "1"
 	spacing(float) : "The distance, in metres, between the tries; also the spacing of the clumps at full density" : "2"
 	height(string) : "The least and greatest heights the clumps stand, in metres" : "0.25 0.6"
-	radius(float) : "The distance, in metres, the grass is drawn to" : "150"
 	max_slope(float) : "The steepest ground, in degrees, a clump stands on" : "45"
 	scale(float) : "The world units in a metre (default the game module's: 1 in aces, whose units are metres)"
 ]

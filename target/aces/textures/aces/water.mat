@@ -1,7 +1,7 @@
 {
 	diffusemap aces/water
 	contents "water"
-	surface "liquid blend_66"
+	surface "liquid"
 	{
 		texture aces/water_fx
 		blend src_alpha one

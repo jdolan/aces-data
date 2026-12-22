@@ -51,12 +51,14 @@ RIDGE = dict(chord='x', tape_height=0.0, ridge=0.027, ridge_height=0.0029, sag=0
 # Jay chose for it (LIVERIES.md). ridge() gives a recipe of another ROUGHNESS ridges that draw as the
 # D.IV's, and gentler ones where its ribs stand closer than 0.30 m: a ridge's flanks are as steep
 # whatever the spacing, so that close ridges read as corrugation, as the Nieuport 17's tail did
-# (tailplane 0.6 of the wings' strength at 0.19 m, rudder 0.75 at 0.223 m).
+# (tailplane 0.6 of the wings' strength at 0.19 m, rudder 0.75 at 0.223 m). `scale` softens or
+# sharpens them from there, where a recipe's own paint wants it.
 RIDGE_DRAWN = 16.0
 
 
-def ridge(roughness, **kw):
-    return dict(RIDGE, strength=RIDGE_DRAWN / roughness * min(1.0, kw.get('spacing', 0.30) / 0.30), **kw)
+def ridge(roughness, scale=1.0, **kw):
+    return dict(RIDGE, strength=RIDGE_DRAWN / roughness * min(1.0, kw.get('spacing', 0.30) / 0.30) * scale,
+                **kw)
 
 # A cockpit's leather rim, which acleather.py moves to a material of its own: its maps are drawn for a
 # roughness of 1, whatever the aircraft's ROUGHNESS, and it shines as the Camel's leather does.

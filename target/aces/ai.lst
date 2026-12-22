@@ -159,6 +159,16 @@
 	awareness 0.45
 }
 {
+	name Watkins
+	skin pilot/default
+	aircraft "sopwith-camel/default raf-be12/default"
+	team "Entente"
+	guid 8366794b-1181-4931-a89e-d4d1b485c501
+	skill 0.6
+	aggression 0.5
+	awareness 0.5
+}
+{
 	name Brown
 	skin pilot/default
 	aircraft sopwith-camel/brown

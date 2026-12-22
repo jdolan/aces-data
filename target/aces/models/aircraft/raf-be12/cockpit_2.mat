@@ -1,0 +1,8 @@
+{
+	diffusemap aircraft/raf-be12/cockpit_2
+	roughness 2
+	hardness 1
+	specularity 2.75
+	normalmap aircraft/raf-be12/cockpit_2_norm
+	specularmap aircraft/raf-be12/cockpit_2_spec
+}
