@@ -1,0 +1,7 @@
+{
+	diffusemap players/pilot/face
+	normalmap players/pilot/face_norm
+	roughness 1
+	hardness 1.5
+	specularity 1
+}

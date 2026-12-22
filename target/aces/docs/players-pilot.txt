@@ -1,0 +1,15 @@
+Pilot - World War 1, by JohnyxTR, from Sketchfab:
+https://sketchfab.com/3d-models/pilot-world-war-1-018dba3dd728483cbfd76b1a6fa5ab52
+
+The pilot model, players/pilot, every aircraft's pilot, observers and gunners. The mesh, 11,188
+triangles, is Pilot_Yeferson_1-8.fbx, rigged, posed seated by its own rig (scripts/aces/
+pilot_figure.py) and split into head.obj, upper.obj and lower.obj, in metres, its seat at the
+origin. Nothing is decimated or left out.
+
+Its textures are the model's own, by material: the face, the leather helmet, the coat, the shirt
+and gloves, and the breeches and boots. The ambient occlusion maps are multiplied into the coat's,
+the shirt's and the breeches' colour; each texture's islands are spread over the texels that no
+face uses; the normal maps' green is inverted, for Quetoo; the face's colour is balanced warmer;
+and all are stored as JPEGs. default_i.png, the icon, is a render of the head and shoulders.
+
+Credit: JohnyxTR for the model and its textures.
