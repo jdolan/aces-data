@@ -1313,3 +1313,107 @@ Each minute held scores 5 objective points. Ten minutes completes the objective.
 	"origin" "4737.8 -3514.9 363"
 	"angle" "180"
 }
+
+// Bertangles hangars
+
+{
+	"classname" "misc_hangar"
+	"origin" "-7176.5 3213.5 524"
+	"angle" "0"
+}
+
+{
+	"classname" "misc_hangar"
+	"origin" "-7176.5 3283.5 524"
+	"angle" "0"
+}
+
+{
+	"classname" "misc_hangar"
+	"origin" "-7176.5 3353.5 524"
+	"angle" "0"
+}
+
+{
+	"classname" "misc_hangar"
+	"origin" "-7176.5 3423.5 524"
+	"angle" "0"
+}
+
+// Cappy hangars
+
+{
+	"classname" "misc_hangar"
+	"origin" "6992.1 1185.5 422"
+	"angle" "180"
+}
+
+{
+	"classname" "misc_hangar"
+	"origin" "6992.1 1255.5 422"
+	"angle" "180"
+}
+
+{
+	"classname" "misc_hangar"
+	"origin" "6992.1 1325.5 422"
+	"angle" "180"
+}
+
+{
+	"classname" "misc_hangar"
+	"origin" "6992.1 1395.5 422"
+	"angle" "180"
+}
+
+// Vert Galant hangars
+
+{
+	"classname" "misc_hangar"
+	"origin" "-6992.1 -1579.9 379"
+	"angle" "0"
+}
+
+{
+	"classname" "misc_hangar"
+	"origin" "-6992.1 -1509.9 379"
+	"angle" "0"
+}
+
+{
+	"classname" "misc_hangar"
+	"origin" "-6992.1 -1439.9 379"
+	"angle" "0"
+}
+
+{
+	"classname" "misc_hangar"
+	"origin" "-6992.1 -1369.9 379"
+	"angle" "0"
+}
+
+// Peronne hangars
+
+{
+	"classname" "misc_hangar"
+	"origin" "4964.1 -3423.5 363"
+	"angle" "180"
+}
+
+{
+	"classname" "misc_hangar"
+	"origin" "4964.1 -3353.5 363"
+	"angle" "180"
+}
+
+{
+	"classname" "misc_hangar"
+	"origin" "4964.1 -3283.5 363"
+	"angle" "180"
+}
+
+{
+	"classname" "misc_hangar"
+	"origin" "4964.1 -3213.5 363"
+	"angle" "180"
+}

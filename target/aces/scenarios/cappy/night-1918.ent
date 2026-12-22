@@ -1207,3 +1207,55 @@ Closing two completes the objective; 20 objective points ends the match."
 	"origin" "5475.2 -7202.2 562"
 	"angle" "180"
 }
+
+// Vert Galant hangars
+
+{
+	"classname" "misc_hangar"
+	"origin" "-6992.1 -1579.9 379"
+	"angle" "0"
+}
+
+{
+	"classname" "misc_hangar"
+	"origin" "-6992.1 -1509.9 379"
+	"angle" "0"
+}
+
+{
+	"classname" "misc_hangar"
+	"origin" "-6992.1 -1439.9 379"
+	"angle" "0"
+}
+
+{
+	"classname" "misc_hangar"
+	"origin" "-6992.1 -1369.9 379"
+	"angle" "0"
+}
+
+// Cartigny hangars
+
+{
+	"classname" "misc_hangar"
+	"origin" "5701.5 -7110.8 562"
+	"angle" "180"
+}
+
+{
+	"classname" "misc_hangar"
+	"origin" "5701.5 -7040.8 562"
+	"angle" "180"
+}
+
+{
+	"classname" "misc_hangar"
+	"origin" "5701.5 -6970.8 562"
+	"angle" "180"
+}
+
+{
+	"classname" "misc_hangar"
+	"origin" "5701.5 -6900.8 562"
+	"angle" "180"
+}

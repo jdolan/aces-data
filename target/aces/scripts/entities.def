@@ -525,6 +525,17 @@
  angle : The way the sock points in calm air, as a calm leaves it (default 0).
 */
 
+/*QUAKED misc_hangar (.5 .55 .4) (-15 -11.4 0) (15 11.4 11.7)
+ Aces: a canvas hangar at an aerodrome, which the scenario stands, and not the map: the map compiles in only the buildings whose box hulls it needs. The game makes it solid, as a box that does not turn, the box about the hangar's footprint turned to its angle, so that an aircraft that strikes it crashes, and shots and bombs stop on it; it can not be harmed. The client game draws its model. Stand it at the back of a field, its doors toward the field, at an angle of 0, 90, 180 or 270 degrees, where its box is no larger than the hangar: at another angle the box, which does not turn, holds the hangar's corners, and is larger.
+
+ -------- Keys --------
+ origin : The middle of its floor, on the ground.
+ angle : The way its doors face, in degrees (default 0, east).
+ model : The hangar (default models/mapobjects/buildings/hangar/hangar.obj).
+ mins : Its box, about its origin as it faces east (default -14.97 -11.36 0).
+ maxs : Its box, about its origin as it faces east (default 14.97 11.36 11.7).
+*/
+
 /*QUAKED target_speaker (1 0 0) (-8 -8 -8) (8 8 8) loop_on loop_off
  Plays a sound each time it is used, or in loop if requested.
 
