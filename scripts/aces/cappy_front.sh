@@ -6,10 +6,6 @@
 # and the chart the game's map draws, with the front's trenches, wire and shelled ground on it. Whatever else the mask comes to
 # touch must be drawn again here too, or it goes stale when the front moves.
 #
-# It paints the gun sites too, src/aces/maps/cappy-sites.txt, which scripts/aces/gun_sites.py writes: their
-# clearings, tracks, pits and blast into each season's ground, and their clearings out of the grass and the trees.
-# Run it again when the sites move.
-#
 #   cappy_front.sh
 #
 # It runs `terrainfu` (or the command in TERRAINFU) from anywhere. The front is painted in cappy.xcf, its layer
@@ -17,10 +13,10 @@
 # its mask, cappy-front.png, which fades out beyond the painted band as one drawn from points does. So paint the
 # front there, make the images, and run this again.
 #
-# The front runs north to south through the middle of the map, between the teams' flats, cappy-flats.txt: the
-# Entente's in the west (Bertangles' at -6820, 3320), and the Central Powers' in the east (Cappy's at 6640, 1290). It
-# kinks to follow the ground as real lines did, crosses rivers and roads, and is 300 to 600 metres across between the
-# trenches. The nearest flat is 3.5 km from it.
+# The front runs north to south through the middle of the map, between the teams' flats, painted level in the
+# heightmap: the Entente's in the west (Bertangles' at -6820, 3320), and the Central Powers' in the east (Cappy's at
+# 6640, 1290). It kinks to follow the ground as real lines did, crosses rivers and roads, and is 300 to 600 metres
+# across between the trenches. The nearest flat is 3.5 km from it.
 # It was first drawn from points, by `terrainfu front --point`, through (150 8300), (-420 6500), (-150 4800),
 # (350 3200), (-80 1500), (-380 0), (200 -1700), (520 -3300), (-100 -5000), (-480 -6600) and (0 -8300), with half
 # widths of 170 to 300, and was packed into cappy.xcf from that mask.
@@ -40,12 +36,11 @@ textures=$root/target/aces/textures/aces
 size=16224
 
 $terrainfu front "$maps/cappy-front.png" --size $size --mask "$maps/cappy-front.png" \
-  --terrain "$maps/cappy-terrain.png" --clear-woods "$shipped/cappy-terrain.png" --sites "$maps/cappy-sites.txt"
-$terrainfu mask "$shipped/cappy-terrain.png" "$shipped/cappy-grass.png" --front "$maps/cappy-front.png" \
-  --sites "$maps/cappy-sites.txt" --size $size $size
+  --terrain "$maps/cappy-terrain.png" --clear-woods "$shipped/cappy-terrain.png"
+$terrainfu mask "$shipped/cappy-terrain.png" "$shipped/cappy-grass.png" --front "$maps/cappy-front.png"
 for season in summer autumn winter spring; do
   $terrainfu ground "$maps/cappy-heightmap.png" "$textures/cappy-ground-$season.jpg" --size $size $size --z-range 0 800 \
-    --terrain "$maps/cappy-terrain.png" --front "$maps/cappy-front.png" --sites "$maps/cappy-sites.txt" \
+    --terrain "$maps/cappy-terrain.png" --front "$maps/cappy-front.png" \
     --city "$maps/cappy-city.png" --pixels 4096 \
     --cell 184 --season $season \
     --normalmap "$textures/cappy-ground-${season}_norm.jpg" --specularmap "$textures/cappy-ground-${season}_spec.jpg"

@@ -1,12 +1,11 @@
-# Builds the aces maps, and their ground textures and charts, from their sources, a heightmap, a terrain map and a
-# list of the flats where scenarios lay out their aerodromes, through quetoo's map tools. Run it in this directory:
+# Builds the aces maps, and their ground textures and charts, from their sources, painted in each map's .xcf, through
+# quetoo's map tools. Run it in this directory:
 #
 #   make            writes the maps and their charts into $(GAME)/maps, and their ground textures into $(GAME)/textures
 #   make bsp        compiles the maps with quemap into the user directory, where the game finds them first
 #   make xcf        makes cappy's images again from cappy.xcf, with terrainfu xcf, which needs GIMP 3, newer or not
 #   make pack       packs cappy's images into cappy.xcf again, with terrainfu pack, which needs GIMP 3
-#   make heightmap  makes cappy-heightmap.png again with terrainfu heights, and levels its flats
-#   make flats      levels cappy-flats.txt's flats in cappy-heightmap.png that are not level, with terrainfu level
+#   make heightmap  makes cappy-heightmap.png again with terrainfu heights
 #   make terrain    makes cappy-terrain.png again with terrainfu map, from the heightmap
 #   make roads      lays the roads and villages that balance the two sides onto cappy-terrain.png, with terrainfu roads
 #
@@ -14,8 +13,9 @@
 # front and the heightmap, as verdun.xcf's are. The images the rules read are its exports, cached: `make` makes them
 # again from it, with GIMP, only when it is newer than they are, and they are committed beside it, so that the map
 # builds without GIMP. Commit them with it. A checkout can leave cappy.xcf the newer by a moment: without GIMP, `touch
-# cappy-*.png` keeps the committed images. Its city is empty. `make heightmap`, `flats`, `terrain` and `roads` make the
-# images anew instead, which `make pack` packs into cappy.xcf again; it was first packed from them.
+# cappy-*.png` keeps the committed images. Its city is empty. What is painted is what the map is: no rule changes the
+# land or the masks after. `make heightmap`, `terrain` and `roads` make the images anew instead, for a map made
+# again from nothing, which `make pack` packs into cappy.xcf again; it was first packed from them.
 #
 # The tools are in the quetoo repository beside this one. They need Python 3, Pillow and numpy; `make
 # install-tools` in quetoo/src/tools makes a virtual environment with them, which is used if it is there.
@@ -37,14 +37,14 @@ SCENERYFU = $(PYTHON) $(TOOLS)/sceneryfu.py
 STANDINFU = $(PYTHON) $(TOOLS)/standinfu.py
 DEPENDS = Makefile $(TOOLS)/mapfile.py $(TOOLS)/terrainfu/brushes.py $(TOOLS)/terrainfu/water.py $(TOOLS)/sceneryfu.py \
 	$(TOOLS)/standinfu.py
-GROUND_DEPENDS = Makefile $(TOOLS)/terrainfu/ground.py $(TOOLS)/terrainfu/front.py $(TOOLS)/terrainfu/sites.py
+GROUND_DEPENDS = Makefile $(TOOLS)/terrainfu/ground.py $(TOOLS)/terrainfu/front.py
 
 # each map is a pipeline, which must stop at its first failure
 SHELL = /bin/bash
 
 MAPS = cappy
 
-.PHONY: all bsp xcf pack heightmap flats terrain roads
+.PHONY: all bsp xcf pack heightmap terrain roads
 all: $(MAPS:%=$(GAME)/maps/%.map) $(MAPS:%=$(GAME)/maps/%-terrain.png) $(MAPS:%=$(GAME)/maps/%-grass.png) $(MAPS:%=$(GAME)/maps/%-chart.jpg) $(MAPS:%=$(GAME)/textures/aces/%-ground-summer.jpg) \
 	$(MAPS:%=$(GAME)/textures/aces/%-ground-summer_norm.jpg) $(MAPS:%=$(GAME)/textures/aces/%-ground-summer_spec.jpg)
 
@@ -105,7 +105,7 @@ bsp: all
 # The map holds no entity but its worldspawn and its buildings, which stand in it, in their hulls and stand-ins: the
 # rest are each scenario's, in its own .ent, which the editor builds from the parts in target/aces/scenarios/cappy
 # whose names begin with an underscore. Among them are the trees and the grass, the sun, the landmarks, and the
-# aerodromes, which a scenario lays out where it likes, but most often on one of the map's flats.
+# aerodromes, which a scenario lays out where it likes, but most often on one of the heightmap's flats.
 #
 # A scenario's misc_vegetation for each of twenty tree models, of six species, has the client game scatter them
 # as the level loads, from the terrain map beside the map: 180,000 trees at a
@@ -128,8 +128,7 @@ bsp: all
 # shape fitted inside its mesh and coloured as its walls and roof are, which aircraft strike and the BSP draws at any
 # distance, so that the villages stand on beyond the distance the client game draws the models to: standinfu, the
 # pipeline's last pass, stands them in place of sceneryfu's hulls of clip, but for the mill, which keeps one. Their
-# colours are the atlas buildings-standin.png, which it writes. None stands within 60 m of a gun site. The pass runs
-# once the buildings' manifest is there.
+# colours are the atlas buildings-standin.png, which it writes. The pass runs once the buildings' manifest is there.
 #
 # The two sides are as well found as each other: each has four villages, and some 34 km of road (35 west of the
 # front, 33 east of it), where the terrain map gave the east four villages and 31 km and the west two and 11 km.
@@ -139,29 +138,18 @@ bsp: all
 # south from Dompierre toward the Central Powers' middle balloon. The front is where it was, through the middle,
 # 7.0 km from Bertangles and 6.8 km from Cappy.
 #
-# Every battery and anti-aircraft gun the scenarios stand on cappy stands at a gun site beside a road:
-# cappy-sites.txt, twenty of them, ten to a team, which scripts/aces/gun_sites.py finds, and at which
-# scripts/aces/cappy_guns.py stands every scenario's guns, each scenario its own of them, its own targets and its
-# own names. A pilot finds the guns by the roads, and by what the ground shows of them, which terrainfu paints in
-# every season: a clearing of trampled earth about the pieces, the track worn to it from the road, the spoil of
-# their pits and the blast before their muzzles. Its grass is trodden out (terrainfu mask --sites), and its trees
-# cleared from the shipped terrain map (terrainfu front --sites, in cappy_front.sh). The sites are the same in
-# every scenario, so a scenario that stands no gun at one leaves it empty, as abandoned positions were.
+# The gun positions the ground shows, a clearing of trampled earth about the pieces, the track worn to it from the
+# road and the spoil of their pits, are painted in cappy.xcf's roads, as roads are, and so cleared of woods and
+# grass; a script, since retired, first found twenty of them beside the roads. The trees' and grass's scatter, the
+# ground and the chart draw them as they draw the roads. A track meets its road as a lane does, which sceneryfu
+# takes for no village (--village-spur). The scenarios stand their guns where they like.
 #
-# The map has eight flats, four behind each side's lines, where its scenarios lay out their aerodromes' fields:
-# cappy-flats.txt. Each is four terrain cells by two, 737 m by 369 m, about a cell's corner, so that its sides
-# lie on the cells' lines, levelled 20 m beyond them and easing back to the land over 300 m (`make flats`), where
-# the land was gentlest and clear of woods, roads, rivers, villages and gun sites, and inside the haze at the
-# walls. Bertangles' and Cappy's, the first scenarios' fields, were the first two. The other buildings keep 600 m
-# from each flat's middle. The Entente's take off east, toward the front, and the Central Powers' west.
-#
-# Four hangars stand at the back of each flat, which the roads' pass never draws: sceneryfu lays out a field on
-# the flat, with eight spawn points across its back end, 35 m apart and 40 m in from it, facing down it, and arcs
-# the hangars behind them, 180 m about a point on the field's middle line, over 140 degrees, their doors toward
-# that point. The arc is as far forward as keeps them 8 m apart and 15 m from the spawn points and from the strip
-# the aircraft taxi out along, so the two in the middle stand across the back of the field, and the two at the
-# ends beside it, on the levelled ground. A scenario's field on a flat stands its spawn points where these are,
-# and its windsock beside them, to clear the hangars.
+# The heightmap has eight flats, four behind each side's lines, where its scenarios lay out their aerodromes'
+# fields: patches painted level, 737 m by 369 m or a little more, four terrain cells by two about a cell's corner, so
+# that the cells under them are level to their corners, easing back to the land over 150 to 300 m, where the land
+# was gentlest and clear of woods, roads, rivers, villages and gun positions, and inside the haze at the walls.
+# Bertangles' in the west and Cappy's in the east were the first scenarios' fields. The map stands no hangar: each
+# scenario stands its own, misc_hangar, behind the fields it flies from.
 CAPPY_SIZE = 16224 16224
 CAPPY_Z = 0 800
 CAPPY_CELL = 184
@@ -180,17 +168,14 @@ CAPPY_KEYS = --key _tb_textures "textures/aces;textures/common;textures/quake2" 
 	--key trace_epsilon 0.01 --key voxels 0 --key chart_bounds "$(CAPPY_CHART_BOUNDS)"
 BUILDINGS = $(wildcard $(GAME)/models/mapobjects/buildings/buildings.json)
 CAPPY_BUILDINGS = $(if $(BUILDINGS),| $(SCENERYFU) --buildings $(BUILDINGS) \
-	--terrain cappy-terrain.png --city cappy-city.png --max-slope 15 --margin 50 --flats cappy-flats.txt \
-	$(CAPPY_SITES_KEEP_OUT) --yard-density 0.25 --weight shed 0.5 1 --aerodrome-buildings 4 \
-	--seed 6)
-# the buildings keep 60 m from each gun site's middle, clear of its clearing
-CAPPY_SITES_KEEP_OUT = $(shell awk '{ sub(/\#.*/, "") } NF == 4 { printf "--keep-out %s %s 60 ", $$1, $$2 }' cappy-sites.txt)
+	--terrain cappy-terrain.png --city cappy-city.png --max-slope 15 --margin 50 \
+	--village-spur 300 --yard-density 0.25 --weight shed 0.5 1 --seed 6)
 # the buildings' stand-ins, last, after the passes that find the ground, which would take a stand-in for ground; every
 # map's are coloured from the one atlas, which this writes
 STANDIN_ATLAS = $(if $(BUILDINGS),$(GAME)/textures/aces/buildings-standin.png)
 CAPPY_STANDINS = $(if $(BUILDINGS),| $(STANDINFU) --buildings $(BUILDINGS) --atlas $(STANDIN_ATLAS))
 
-$(GAME)/maps/cappy.map: cappy-heightmap.png cappy-terrain.png cappy-city.png cappy-flats.txt cappy-sites.txt $(BUILDINGS) \
+$(GAME)/maps/cappy.map: cappy-heightmap.png cappy-terrain.png cappy-city.png $(BUILDINGS) \
 		$(DEPENDS)
 	set -o pipefail; \
 	$(TERRAINFU) brushes $< $(CAPPY_TERRAIN) $(CAPPY_KEYS) \
@@ -220,17 +205,15 @@ $(GAME)/maps/cappy-chart.jpg: cappy-heightmap.png cappy-terrain.png cappy-front.
 
 # the client game grows the grass where this says, which is the fields: what the terrain map leaves
 # once its roads, villages, woods and rivers are taken, which it has no channel of its own for, and no man's land
-# and the gun sites, as cappy_front.sh masks them
-$(GAME)/maps/cappy-grass.png: cappy-terrain.png cappy-front.png cappy-sites.txt $(TOOLS)/terrainfu/mask.py \
-		$(TOOLS)/terrainfu/sites.py
-	$(TERRAINFU) mask $< $@ --front cappy-front.png --sites cappy-sites.txt --size $(CAPPY_SIZE)
+# as cappy_front.sh masks it
+$(GAME)/maps/cappy-grass.png: cappy-terrain.png cappy-front.png $(TOOLS)/terrainfu/mask.py
+	$(TERRAINFU) mask $< $@ --front cappy-front.png
 
-# summer's ground, with no man's land and the gun sites painted across it as cappy_front.sh paints them, which paints
-# the other seasons'
-$(GAME)/textures/aces/cappy-ground-summer.jpg: cappy-heightmap.png cappy-terrain.png cappy-city.png cappy-front.png cappy-sites.txt \
+# summer's ground, with no man's land painted across it as cappy_front.sh paints it, which paints the other seasons'
+$(GAME)/textures/aces/cappy-ground-summer.jpg: cappy-heightmap.png cappy-terrain.png cappy-city.png cappy-front.png \
 		$(GROUND_DEPENDS)
 	$(TERRAINFU) ground $< $@ --size $(CAPPY_SIZE) --z-range $(CAPPY_Z) --terrain cappy-terrain.png --front cappy-front.png \
-	--sites cappy-sites.txt --city cappy-city.png --pixels $(GROUND_PIXELS) --cell $(CAPPY_CELL) --normalmap $(@:.jpg=_norm.jpg) \
+	--city cappy-city.png --pixels $(GROUND_PIXELS) --cell $(CAPPY_CELL) --normalmap $(@:.jpg=_norm.jpg) \
 	--specularmap $(@:.jpg=_spec.jpg)
 
 # terrainfu ground writes a ground's normal map and specular map with it. The normal map is a JPEG, which
@@ -253,18 +236,9 @@ pack:
 	--front cappy-front.png
 	touch $(CAPPY_IMAGES)
 
-# the committed heightmap is the farmland of terrainfu heights, with its flats levelled. Bertangles' and Cappy's
-# were levelled first, by terrainfu heights --flatten, easing back to the land over 150 m; the other six after, by
-# `make flats`, over 300 m. Each is levelled 20 m beyond it, so that the cells' corners about it are all level: the
-# terrain samples the heightmap only at its cells' corners, and a cell is flat only where all four are. `make flats`
-# levels only a flat that is not level, so it may run again after a flat is added to cappy-flats.txt; then `make pack`
+# the committed heightmap is the farmland of terrainfu heights, with its flats painted level after
 heightmap:
 	$(TERRAINFU) heights --preset farmland --size 16224 --pixels 1024 cappy-heightmap.png
-	$(MAKE) flats
-
-flats:
-	$(TERRAINFU) level cappy-heightmap.png cappy-heightmap.png --flats cappy-flats.txt --size $(CAPPY_SIZE) \
-	--z-range $(CAPPY_Z) --margin 20 --falloff 300
 
 # the committed terrain map's roads and woods are the farmland of terrainfu map for the heightmap before its
 # aerodromes were levelled, with the wood the spawn points face. Its rivers were drawn again alone, by terrainfu
@@ -277,7 +251,7 @@ terrain:
 # through the points given by the path of least effort between them, and each village a square of road where
 # sceneryfu finds it: Proyart at -4400 1350, where four roads meet, and Morcourt at -2700 2550. Where a road runs
 # along one that is there it draws nothing, so that making them again on the map that has them changes little; but
-# after `make terrain` make them again, and then the gun sites, with scripts/aces/gun_sites.py. The roads are:
+# after `make terrain` make them again, and paint the gun positions into the roads again. The roads are:
 # Chuignes south to Proyart, over the long ravine where its two rivers rise apart; Proyart down the south ravine's
 # floor to Suzanne; Proyart east by Morcourt toward the line; Proyart west, past Bertangles, off the map; and
 # Dompierre south toward the river
