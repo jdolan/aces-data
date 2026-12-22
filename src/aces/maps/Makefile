@@ -3,11 +3,17 @@
 #
 #   make            writes the maps and their charts into $(GAME)/maps, and their ground textures into $(GAME)/textures
 #   make bsp        compiles the maps with quemap into the user directory, where the game finds them first
+#   make xcf        makes cappy's images again from cappy.xcf, with terrainfu xcf, which needs GIMP 3
+#   make pack       packs cappy's images into cappy.xcf again, with terrainfu pack, which needs GIMP 3
 #   make heightmap  makes cappy-heightmap.png again with terrainfu heights
 #   make terrain    makes cappy-terrain.png again with terrainfu map, from the heightmap
 #   make roads      lays the roads and villages that balance the two sides onto cappy-terrain.png, with terrainfu roads
 #
-# The heightmap and the terrain map are sources, to be painted over by hand as well as made again.
+# cappy.xcf is the map's one source, painted in GIMP: its layers are the woods, the roads, the city, the rivers, the
+# front and the heightmap, as verdun.xcf's are. The images the rules read are made from it by `make xcf`, and are
+# committed beside it, so that the map builds without GIMP: make them again, and commit them, whenever it changes. Its
+# city is empty. `make heightmap`, `terrain` and `roads` make the images anew instead, which `make pack` packs into
+# cappy.xcf again; it was first packed from them.
 #
 # The tools are in the quetoo repository beside this one. They need Python 3, Pillow and numpy; `make
 # install-tools` in quetoo/src/tools makes a virtual environment with them, which is used if it is there.
@@ -26,7 +32,9 @@ CHART_PIXELS ?= 4096
 # terrainfu is a package in the tools directory, which PYTHONPATH puts first so that it finds mapfile there too
 TERRAINFU = PYTHONPATH=$(TOOLS) $(PYTHON) -m terrainfu
 SCENERYFU = $(PYTHON) $(TOOLS)/sceneryfu.py
-DEPENDS = Makefile $(TOOLS)/mapfile.py $(TOOLS)/terrainfu/brushes.py $(TOOLS)/terrainfu/water.py $(TOOLS)/sceneryfu.py
+STANDINFU = $(PYTHON) $(TOOLS)/standinfu.py
+DEPENDS = Makefile $(TOOLS)/mapfile.py $(TOOLS)/terrainfu/brushes.py $(TOOLS)/terrainfu/water.py $(TOOLS)/sceneryfu.py \
+	$(TOOLS)/standinfu.py
 GROUND_DEPENDS = Makefile $(TOOLS)/terrainfu/ground.py $(TOOLS)/terrainfu/front.py $(TOOLS)/terrainfu/sites.py
 
 # each map is a pipeline, which must stop at its first failure
@@ -34,7 +42,7 @@ SHELL = /bin/bash
 
 MAPS = cappy
 
-.PHONY: all bsp heightmap terrain roads
+.PHONY: all bsp xcf pack heightmap terrain roads
 all: $(MAPS:%=$(GAME)/maps/%.map) $(MAPS:%=$(GAME)/maps/%-terrain.png) $(MAPS:%=$(GAME)/maps/%-grass.png) $(MAPS:%=$(GAME)/maps/%-chart.jpg) $(MAPS:%=$(GAME)/textures/aces/%-ground-summer.jpg) \
 	$(MAPS:%=$(GAME)/textures/aces/%-ground-summer_norm.jpg) $(MAPS:%=$(GAME)/textures/aces/%-ground-summer_spec.jpg)
 
@@ -46,17 +54,16 @@ bsp: all
 # in 1918.
 #
 # The terrain fills the box inside its walls, which stop short of +/- 8192 by more than quemap pads the
-# root volume with, so that it still halves evenly into blocks. Each cell is two brushes of eight sides,
-# five faces and three axial bevels, so 88 cells across use 24% of MAX_BSP_BRUSH_SIDES, which the water
-# raised from 0x20000 to 0x80000 in quemap, and MAX_BSP_BRUSHES to 0x10000. The water, the cells refined
-# for it and the buildings' hulls bring the brushes to 63% and their sides to 65%, the nodes and leafs to
-# 74%, and the planes, nearest their limit, to 84% of MAX_BSP_PLANES: the 369 buildings that balancing the two
-# sides added took 5,480 of them, 4%.
+# root volume with, so that it still halves evenly into blocks. Each of its 88 cells across, 184 m, is a quadtree,
+# as Verdun's are: its leaves halve until the ground is within 4 m of the heightmap, down to 23 m, and to 12 m within
+# 6 m of a river's painted edge, where the shore is drawn (terrainfu brushes --tolerance). Each leaf is two brushes of
+# eight sides, five faces and three axial bevels.
 #
-# There is no distance fog: the trees and buildings dissolve where r_entityDistance stops drawing them,
-# 4096 m away. From there the land fades into the sky behind it with its distance from the eye,
-# fog_horizon, until it is lost in it at 8192 m. So what the scenery is drawn for stays clear, as does
-# an aircraft or an aerodrome within 4 km, and the bare land beyond the scenery melts away. From the
+# There is no near fog: the land fades into the sky behind it with its distance from the eye from 4096 m,
+# fog_horizon, until it is lost in it at 8192 m. So an aircraft or an aerodrome within 4 km stays clear, and the
+# land beyond melts away. The trees dissolve where cg_vegetationDistance stops drawing them, 1024 m away by default,
+# and the buildings' models where cg_buildingDistance does, at 512 m, beyond which each building's stand-in, which
+# the BSP draws at any distance, shows it. From the
 # middle of the map the nearest wall, 8112 m off, is lost in the haze at any height, so the square of
 # the land does not show; and the two sides' ranks, 13 km apart, begin lost to each other, and come out
 # of the haze as they close, clear within 4 km of each other. Toward the walls the land also fades into
@@ -86,8 +93,9 @@ bsp: all
 # grain of grass over it, every 15 m.
 #
 # No man's land runs north to south through the middle, between the teams' places and over 5 km from each:
-# cratered, trench-cut ground, 300 to 600 m across between the trenches. Its mask, cappy-front.png, is drawn
-# from a few points by scripts/aces/cappy_front.sh, which paints it into everything it touches: the shipped
+# cratered, trench-cut ground, 300 to 600 m across between the trenches. It is painted in cappy.xcf, its layer front,
+# brown where the ground is shelled, and its mask, cappy-front.png, fades out beyond that as the shelling thins.
+# scripts/aces/cappy_front.sh paints the mask into everything it touches: the shipped
 # terrain map, with the front's woods cleared so that no tree is planted there; the grass mask; the ground
 # texture in each season; and the chart. The rules here for summer's ground and for the chart take the mask
 # too, so that a make paints the front as the script does.
@@ -110,9 +118,12 @@ bsp: all
 # Buildings line the roads: houses, and a church or a mill, in the terrain map's eight villages, and farms
 # and barns thinly between them. A barn or a shed stands behind a quarter of the villages' houses, across
 # a yard, and the brick sheds are drawn half as often as sceneryfu would draw them, so that sheds are one
-# building in twenty, not one in seven, and the plank barn one in eight. Each stands in a hull of
-# clip that aircraft strike, of ten brush sides when it is turned off the axes. None stands within 60 m of a
-# gun site. The pass runs once the buildings' manifest is there.
+# building in twenty, not one in seven, and the plank barn one in eight. Each stands in its stand-in, a brush of its
+# shape fitted inside its mesh and coloured as its walls and roof are, which aircraft strike and the BSP draws at any
+# distance, so that the villages stand on beyond the distance the client game draws the models to: standinfu, the
+# pipeline's last pass, stands them in place of sceneryfu's hulls of clip, but for the mill, which keeps one. Their
+# colours are the atlas buildings-standin.png, which it writes. None stands within 60 m of a gun site. The pass runs
+# once the buildings' manifest is there.
 #
 # The two sides are as well found as each other: each has four villages, and some 34 km of road (35 west of the
 # front, 33 east of it), where the terrain map gave the east four villages and 31 km and the west two and 11 km.
@@ -155,7 +166,8 @@ bsp: all
 CAPPY_SIZE = 16224 16224
 CAPPY_Z = 0 800
 CAPPY_CELL = 184
-CAPPY_TERRAIN = --size $(CAPPY_SIZE) --cell $(CAPPY_CELL) --z-range $(CAPPY_Z) --base -64 --sky-box 6000 \
+CAPPY_TERRAIN = --size $(CAPPY_SIZE) --cell $(CAPPY_CELL) --tolerance 4 --finest 23 --shore 12 --shore-width 6 \
+	--z-range $(CAPPY_Z) --base -64 --sky-box 6000 \
 	--texture aces/cappy-ground --texture-span $(GROUND_PIXELS) $(GROUND_PIXELS) \
 	--water cappy-terrain.png --water-texture aces/water
 # the terrain is centered on the origin, from -8112 to 8112, which is what terrainfu brushes' grid lines come to for a
@@ -176,17 +188,28 @@ CAPPY_RIVER_SOUNDS = --terrain cappy-terrain.png \
 	--river-sound "sound=ambient/frogs_1 volume=0.7 radius=300 ceiling=60 sun=-90,8 fade=8 seasons=spring,summer:.7,autumn:.1 rain=0.7 snow=0 spacing=450 shift=0.5 lift=1"
 BUILDINGS = $(wildcard $(GAME)/models/mapobjects/buildings/buildings.json)
 CAPPY_BUILDINGS = $(if $(BUILDINGS),| $(SCENERYFU) --include cappy-entities.map --buildings $(BUILDINGS) \
-	--terrain cappy-terrain.png --max-slope 15 --margin 50 --keep-out 3600 -300 80 --keep-out -6821.5 3318.5 600 \
+	--terrain cappy-terrain.png --city cappy-city.png --max-slope 15 --margin 50 --keep-out 3600 -300 80 --keep-out -6821.5 3318.5 600 \
 	--keep-out 6637.1 1290.5 600 $(CAPPY_SITES_KEEP_OUT) --yard-density 0.25 --weight shed 0.5 1 --aerodrome-buildings 4 \
 	--seed 6)
 # the buildings keep 60 m from each gun site's middle, clear of its clearing
 CAPPY_SITES_KEEP_OUT = $(shell awk '{ sub(/\#.*/, "") } NF == 4 { printf "--keep-out %s %s 60 ", $$1, $$2 }' cappy-sites.txt)
+# the buildings' stand-ins, last, after the passes that find the ground, which would take a stand-in for ground; every
+# map's are coloured from the one atlas, which this writes
+STANDIN_ATLAS = $(if $(BUILDINGS),$(GAME)/textures/aces/buildings-standin.png)
+CAPPY_STANDINS = $(if $(BUILDINGS),| $(STANDINFU) --buildings $(BUILDINGS) --atlas $(STANDIN_ATLAS))
 
-$(GAME)/maps/cappy.map: cappy-heightmap.png cappy-terrain.png cappy-entities.map cappy-sites.txt $(BUILDINGS) $(DEPENDS)
+$(GAME)/maps/cappy.map: cappy-heightmap.png cappy-terrain.png cappy-city.png cappy-entities.map cappy-sites.txt $(BUILDINGS) \
+		$(DEPENDS)
 	set -o pipefail; \
 	$(TERRAINFU) brushes $< $(CAPPY_TERRAIN) $(CAPPY_KEYS) \
 	$(CAPPY_BUILDINGS) \
-	| $(SCENERYFU) $(if $(BUILDINGS),,--include cappy-entities.map) --aerodrome-windsocks $(CAPPY_RIVER_SOUNDS) -o $@
+	| $(SCENERYFU) $(if $(BUILDINGS),,--include cappy-entities.map) --aerodrome-windsocks $(CAPPY_RIVER_SOUNDS) \
+	$(CAPPY_STANDINS) -o $@
+
+ifneq ($(BUILDINGS),)
+all: $(STANDIN_ATLAS)
+$(STANDIN_ATLAS): $(GAME)/maps/cappy.map ;
+endif
 
 # the client game scatters the trees from the terrain map, which ships beside the map
 $(GAME)/maps/%-terrain.png: %-terrain.png
@@ -213,14 +236,24 @@ $(GAME)/maps/cappy-grass.png: cappy-terrain.png cappy-front.png cappy-sites.txt 
 
 # summer's ground, with no man's land and the gun sites painted across it as cappy_front.sh paints them, which paints
 # the other seasons'
-$(GAME)/textures/aces/cappy-ground-summer.jpg: cappy-heightmap.png cappy-terrain.png cappy-front.png cappy-sites.txt $(GROUND_DEPENDS)
+$(GAME)/textures/aces/cappy-ground-summer.jpg: cappy-heightmap.png cappy-terrain.png cappy-city.png cappy-front.png cappy-sites.txt \
+		$(GROUND_DEPENDS)
 	$(TERRAINFU) ground $< $@ --size $(CAPPY_SIZE) --z-range $(CAPPY_Z) --terrain cappy-terrain.png --front cappy-front.png \
-	--sites cappy-sites.txt --pixels $(GROUND_PIXELS) --cell $(CAPPY_CELL) --normalmap $(@:.jpg=_norm.jpg) \
+	--sites cappy-sites.txt --city cappy-city.png --pixels $(GROUND_PIXELS) --cell $(CAPPY_CELL) --normalmap $(@:.jpg=_norm.jpg) \
 	--specularmap $(@:.jpg=_spec.jpg)
 
 # terrainfu ground writes a ground's normal map and specular map with it. The normal map is a JPEG, which
 # holds no height: parallax on the ground, which a PNG would give, looked wrong over terrain this coarse
 $(GAME)/textures/aces/%-ground-summer_norm.jpg $(GAME)/textures/aces/%-ground-summer_spec.jpg: $(GAME)/textures/aces/%-ground-summer.jpg ;
+
+# cappy's images, from cappy.xcf, and into it: its heightmap is painted at twice its size, each pixel a block of four,
+# which the export gives back as their mean, and in 16 bits, so it is not smoothed
+xcf:
+	$(TERRAINFU) xcf cappy.xcf . --size 16224 --heightmap-pixels 1024
+
+pack:
+	$(TERRAINFU) pack cappy.xcf --heightmap cappy-heightmap.png --terrain cappy-terrain.png --city cappy-city.png \
+	--front cappy-front.png
 
 # the committed heightmap is the farmland of terrainfu heights, with the two aerodromes' fields levelled: Bertangles,
 # the Entente's, in the west, and Cappy, the Central Powers', in the east, where the land was gentlest
