@@ -94,6 +94,7 @@ mkdir -p "$WORK"
 bash "$HERE/$NAME/hub.sh" "$P/rafbe12.ac" "$OUT" "$WORK" "$HUB"
 "$PYTHON" -I "$Q/scripts/aces/acparts.py" "$WORK/acparts" $NAME
 "$PYTHON" -I "$Q/scripts/aces/acwheels.py" "$WORK/acwheels" $NAME
+"$PYTHON" -I "$Q/scripts/aces/acround.py" $NAME
 "$PYTHON" -I "$Q/scripts/aces/acbreak.py" "$WORK/acbreak" $NAME
 # The upscales in place of the conversion's textures: the skins', the cockpit's and the guns' as their
 # clean skins, from which acsurfaces.py and acdetail.py make what ships, and the instruments' as they ship.

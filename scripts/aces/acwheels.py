@@ -24,8 +24,9 @@ and the aircraft's models-<name>.txt is written, and nothing else in aircraft.js
 (acjson.py); no texture or .mat is touched. Run again, it reassembles the original from the airframe and
 its wheels first, so it can be run over a converted aircraft. Run it after acparts.py, xp2obj.py or
 fbx2obj.py, which write the parts afresh, and which give the wheels back to the airframe they read, and
-before acbreak.py, which divides a bomber's wheels between its wings: run that again after it, as the
-wheels it writes nest in no part.
+before acround.py, which rounds the wheels that have fewer sides than the Fokker D.VII's, and acbreak.py,
+which divides a bomber's wheels between its wings: run those again after it, as the wheels it writes are as
+the airframe had them, and nest in no part.
 
 The parts it writes are aircraft.json's, as acparts.py's are, with the driver wheels, which has no
 travel, at the top level, after the parts that are not the wheels; a part made again keeps the hit

@@ -79,6 +79,14 @@ is the same less them: the script proves it, face for face, before it writes eit
 data's checkout, with Q its path, after acparts.py:
     python3 $Q/scripts/aces/acwheels.py WORK raf-be12
 
+The wheels of raf-be12 are rounded by scripts/aces/acround.py: wheels, 2 meshes of 16 sides to 32
+(797 triangles to 3188). Each round mesh, a tyre, a cover or a hub, that had fewer than 32 sides,
+the Fokker D.VII's, has each triangle cut into smaller ones, with the new corners on the round
+surface the old ones lie on; the old corners are where they were, so each keeps its profile, and
+only the chords between its sides are arcs. The script proves it before it writes. Run in the data's
+checkout, with Q its path, after acwheels.py:
+    python3 $Q/scripts/aces/acround.py raf-be12
+
 The wings and tail of raf-be12 are lifted out of raf-be12.obj, by scripts/aces/acbreak.py, into OBJs
 of their own: wing-left (2134 triangles); wing-right (1739 triangles); tail (260 triangles). They
 are found by where they lie: the tail is every face aft of x = -2.65 m, the wings every other face

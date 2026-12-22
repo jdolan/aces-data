@@ -146,6 +146,14 @@ is the same less them: the script proves it, face for face, before it writes eit
 data's checkout, with Q its path, after acparts.py:
     python3 $Q/scripts/aces/acwheels.py WORK fokker-dr1
 
+The wheels of fokker-dr1 are rounded by scripts/aces/acround.py: wheels, 4 meshes of 8 sides to 32
+(32 triangles to 512). Each round mesh, a tyre, a cover or a hub, that had fewer than 32 sides, the
+Fokker D.VII's, has each triangle cut into smaller ones, with the new corners on the round surface
+the old ones lie on; the old corners are where they were, so each keeps its profile, and only the
+chords between its sides are arcs. The script proves it before it writes. Run in the data's
+checkout, with Q its path, after acwheels.py:
+    python3 $Q/scripts/aces/acround.py fokker-dr1
+
 The wings and tail of fokker-dr1 are lifted out of fokker-dr1.obj, by scripts/aces/acbreak.py, into
 OBJs of their own: wing-left (3524 triangles); wing-right (1916 triangles); tail (82 triangles).
 They are found by where they lie: the tail is every face aft of x = -0.75 m, the wings every other

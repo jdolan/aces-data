@@ -160,6 +160,14 @@ airframe is the same less them: the script proves it, face for face, before it w
 the data's checkout, with Q its path, after acparts.py:
     python3 $Q/scripts/aces/acwheels.py WORK sopwith-camel
 
+The wheels of sopwith-camel are rounded by scripts/aces/acround.py: wheels, 4 meshes of 23 sides to
+46 (92 triangles to 368). Each round mesh, a tyre, a cover or a hub, that had fewer than 32 sides,
+the Fokker D.VII's, has each triangle cut into smaller ones, with the new corners on the round
+surface the old ones lie on; the old corners are where they were, so each keeps its profile, and
+only the chords between its sides are arcs. The script proves it before it writes. Run in the data's
+checkout, with Q its path, after acwheels.py:
+    python3 $Q/scripts/aces/acround.py sopwith-camel
+
 The wings and tail of sopwith-camel are lifted out of sopwith-camel.obj, by scripts/aces/acbreak.py,
 into OBJs of their own: wing-left (7458 triangles); wing-right (7804 triangles); tail (1147
 triangles). They are found by where they lie: the tail is every face aft of x = -1.71 m, the wings

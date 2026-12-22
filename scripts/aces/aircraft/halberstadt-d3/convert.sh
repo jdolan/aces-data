@@ -28,6 +28,7 @@ if [ "$OUT" != "$Q/target/aces/models/aircraft/$NAME" ]; then
     exit 0
 fi
 "$PYTHON" -I "$Q/scripts/aces/acwheels.py" "$WORK/acwheels" $NAME
+"$PYTHON" -I "$Q/scripts/aces/acround.py" $NAME
 "$PYTHON" -I "$Q/scripts/aces/acbreak.py" "$WORK/acbreak" $NAME
 "$PYTHON" -I "$Q/scripts/aces/acleather.py" "$SURFACES"
 "$PYTHON" -I "$Q/scripts/aces/acsurfaces.py" build "$SURFACES"
