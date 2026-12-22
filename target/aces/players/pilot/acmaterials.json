@@ -1,13 +1,43 @@
 {
  "materials": {
-  "default.mat": [
+  "face.mat": [
+   [
+    "1.5",
+    "1"
+   ]
+  ],
+  "helmet.mat": [
+   [
+    "1.5",
+    "1"
+   ]
+  ],
+  "jacket.mat": [
+   [
+    "1.5",
+    "1"
+   ]
+  ],
+  "legs.mat": [
+   [
+    "1.5",
+    "1"
+   ]
+  ],
+  "shirt.mat": [
    [
     "1.5",
     "1"
    ]
   ]
  },
- "normalmaps": {},
+ "normalmaps": {
+  "face_norm": "authored",
+  "helmet_norm": "authored",
+  "jacket_norm": "authored",
+  "legs_norm": "authored",
+  "shirt_norm": "authored"
+ },
  "strength": 6.0,
  "strengths": {}
 }

@@ -1,0 +1,7 @@
+{
+	diffusemap players/pilot/helmet
+	normalmap players/pilot/helmet_norm
+	roughness 1
+	hardness 1.5
+	specularity 1
+}

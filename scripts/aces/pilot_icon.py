@@ -2,7 +2,8 @@
 """Renders a pilot model's icon, players/<model>/<skin>_i.png: a portrait of its head and shoulders, as
 Quetoo's player icons are, 256 pixels square, on a clear background.
 
-The model's head.obj and upper.obj are drawn in the skin's texture (the model's <skin>.jpg or .png),
+The model's head.obj and upper.obj are drawn, each mesh in the texture of the material that the skin
+(<skin>.skin) dresses it in, the diffusemap of that material's .mat in the model's directory,
 lit by a warm light from before them and above and a cool one from their right, with OpenGL's fixed
 function, at four times the size, in a hidden window; and drawn again in white alone, for its
 coverage. The colour of the figure and its coverage are filtered down together, so that its edges are
@@ -10,7 +11,8 @@ neither dark nor fringed. The camera stands before the figure, 28 degrees to its
 1.75 m from a point on its middle 0.22 m below the top of its head, with a field of view of 17
 degrees.
 
-players/pilot/default_i.png was rendered so, on 2026-12-18.
+players/pilot/default_i.png was rendered so, on 2026-12-18, and again on 2026-12-22, of the figure that
+pilot_figure.py writes.
 
 Usage: python3 scripts/aces/pilot_icon.py [MODEL_DIR [SKIN]]
   MODEL_DIR  the model's directory (default: target/aces/players/pilot)
@@ -18,7 +20,7 @@ Usage: python3 scripts/aces/pilot_icon.py [MODEL_DIR [SKIN]]
 Needs pygame, PyOpenGL, numpy and Pillow, as quetoo's tools' virtual environment has them
 (quetoo/src/tools/.venv, made by `make install-tools`).
 """
-import math, os, sys
+import math, os, re, sys
 from pathlib import Path
 
 import numpy as np
@@ -30,8 +32,9 @@ SCALE = 4
 
 
 def load(path):
-    """An OBJ's triangles, in the game's axes (x forward, y left, z up), with their texcoords and normals."""
-    v, vt, vn, tris = [], [], [], []
+    """An OBJ's triangles, in the game's axes (x forward, y left, z up), with their texcoords and normals, and
+    the mesh (usemtl) of each."""
+    v, vt, vn, tris, meshes, mesh = [], [], [], [], [], None
     for line in open(path):
         k, _, rest = line.strip().partition(' ')
         if k == 'v':
@@ -43,17 +46,35 @@ def load(path):
         elif k == 'vn':
             x, y, z = (float(c) for c in rest.split())
             vn.append((x, z, y))
+        elif k == 'usemtl':
+            mesh = rest.strip().lower()
         elif k == 'f':
             tris.append([tuple(int(i) - 1 for i in c.split('/')) for c in rest.split()])
-    return v, vt, vn, tris
+            meshes.append(mesh)
+    return v, vt, vn, tris, meshes
 
 
-def texture_path(model, skin):
+def image_path(model, name):
     for ext in ('.jpg', '.png', '.tga'):
-        path = model / (skin + ext)
+        path = model / (name + ext)
         if path.is_file():
             return path
-    sys.exit('%s: no texture for the skin %s' % (model, skin))
+    sys.exit('%s: no texture %s' % (model, name))
+
+
+def skin_textures(model, skin):
+    """Each mesh's texture, by the skin: the diffusemap of the material it is dressed in."""
+    textures = {}
+    for line in open(model / ('%s.skin' % skin)):
+        if ',' not in line:
+            continue
+        mesh, material = (x.strip() for x in line.split(',', 1))
+        mat = model / ('%s.mat' % material.rsplit('/', 1)[-1])
+        diffuse = re.search(r'^\s*diffusemap\s+(\S+)', mat.read_text(), re.M) if mat.is_file() else None
+        if not diffuse:
+            sys.exit('%s: %s has no diffusemap' % (model, mat.name))
+        textures[mesh.lower()] = image_path(model, diffuse.group(1).rsplit('/', 1)[-1])
+    return textures
 
 
 def main():
@@ -69,13 +90,15 @@ def main():
     w = h = SIZE * SCALE
     pygame.display.set_mode((w, h), pygame.DOUBLEBUF | pygame.OPENGL | pygame.HIDDEN)
 
-    image = Image.open(texture_path(model, skin)).convert('RGBA')
-    texture = GL.glGenTextures(1)
-    GL.glBindTexture(GL.GL_TEXTURE_2D, texture)
-    GL.glTexParameteri(GL.GL_TEXTURE_2D, GL.GL_TEXTURE_MIN_FILTER, GL.GL_LINEAR)
-    GL.glTexParameteri(GL.GL_TEXTURE_2D, GL.GL_TEXTURE_MAG_FILTER, GL.GL_LINEAR)
-    GL.glTexImage2D(GL.GL_TEXTURE_2D, 0, GL.GL_RGBA, image.width, image.height, 0, GL.GL_RGBA, GL.GL_UNSIGNED_BYTE,
-                    image.transpose(Image.Transpose.FLIP_TOP_BOTTOM).tobytes())
+    textures = {}
+    for mesh, path in skin_textures(model, skin).items():
+        image = Image.open(path).convert('RGBA')
+        textures[mesh] = GL.glGenTextures(1)
+        GL.glBindTexture(GL.GL_TEXTURE_2D, textures[mesh])
+        GL.glTexParameteri(GL.GL_TEXTURE_2D, GL.GL_TEXTURE_MIN_FILTER, GL.GL_LINEAR)
+        GL.glTexParameteri(GL.GL_TEXTURE_2D, GL.GL_TEXTURE_MAG_FILTER, GL.GL_LINEAR)
+        GL.glTexImage2D(GL.GL_TEXTURE_2D, 0, GL.GL_RGBA, image.width, image.height, 0, GL.GL_RGBA, GL.GL_UNSIGNED_BYTE,
+                        image.transpose(Image.Transpose.FLIP_TOP_BOTTOM).tobytes())
 
     meshes = [load(model / ('%s.obj' % part)) for part in ('head', 'upper')]
 
@@ -116,14 +139,20 @@ def main():
             GL.glDisable(GL.GL_TEXTURE_2D)
             GL.glDisable(GL.GL_LIGHTING)
         GL.glColor3f(1, 1, 1)
-        GL.glBegin(GL.GL_TRIANGLES)
-        for v, vt, vn, tris in meshes:
-            for tri in tris:
-                for vi, ti, ni in tri:
-                    GL.glTexCoord2f(*vt[ti])
-                    GL.glNormal3f(*vn[ni])
-                    GL.glVertex3f(*v[vi])
-        GL.glEnd()
+        for v, vt, vn, tris, names in meshes:
+            for mesh in sorted(set(names)):
+                if mesh not in textures:
+                    sys.exit('%s: the skin does not dress the mesh %s' % (model, mesh))
+                GL.glBindTexture(GL.GL_TEXTURE_2D, textures[mesh])
+                GL.glBegin(GL.GL_TRIANGLES)
+                for tri, name in zip(tris, names):
+                    if name != mesh:
+                        continue
+                    for vi, ti, ni in tri:
+                        GL.glTexCoord2f(*vt[ti])
+                        GL.glNormal3f(*vn[ni])
+                        GL.glVertex3f(*v[vi])
+                GL.glEnd()
         GL.glFinish()
         data = GL.glReadPixels(0, 0, w, h, GL.GL_RGB, GL.GL_UNSIGNED_BYTE)
         return np.frombuffer(bytes(data), np.uint8).reshape(h, w, 3)[::-1].astype(np.float64) / 255.0

@@ -99,7 +99,9 @@ Usage: python3 scripts/aces/xp2obj.py SRC OUT NAME [options]
                        Nothing of the pilot is written. The model is --figure, the data's
                        target/aces/players/pilot by default (a directory of head.obj, upper.obj and
                        lower.obj, or one OBJ), whose seat is --figure-origin X,Y,Z in its own frame,
-                       in the game's axes (default 0,0,0: the pilot model's origin is its seat)
+                       in the game's axes (default 0,0,0: the pilot model's origin is its seat).
+                       The seats it printed before 2026-12-22 were ww1_pilot_old's, whose head
+                       reached 0.04 m higher above its eyes than the pilot model's does now
   --offset FILE=X,Y,Z  where the aircraft's .acf places this --object, in X-Plane's frame (x right, y up,
                        z aft) in metres, which the .acf gives in feet: the Albatros D.Va's is several
                        objects, each placed from the aircraft's origin. Its hinges move with it.

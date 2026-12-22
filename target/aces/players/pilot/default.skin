@@ -1,3 +1,5 @@
-h_head,players/pilot/default
-u_body,players/pilot/default
-l_legs,players/pilot/default
+h_face,players/pilot/face
+h_helmet,players/pilot/helmet
+u_jacket,players/pilot/jacket
+u_shirt,players/pilot/shirt
+l_legs,players/pilot/legs
