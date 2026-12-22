@@ -32,3 +32,10 @@
 	name cappy
 	scenario night-1918
 }
+
+// And verdun, which has one scenario so far: the combat patrol of autumn 1916, in the late morning.
+
+{
+	name verdun
+	scenario autumn-1916
+}
