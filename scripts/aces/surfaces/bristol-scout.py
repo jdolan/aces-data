@@ -10,6 +10,10 @@ AIRCRAFT = 'bristol-scout'
 # The relief as the engine draws it: the maps' slopes times this.
 ROUGHNESS = 2
 
+# The ribs' ridges, of the D.IV's that ridge() draws: on its pale clear dope, at a rib every 0.24 m,
+# those read as corrugated iron (Jay, 2026-12-21).
+RIBS = 0.5
+
 # FlightGear's Bristol-Scout/Models, converted as target/aces/docs/models-bristol-scout.txt says. Its
 # fuselage, cowl, rudder, struts, wheels and propeller are Bristol1.png, its wings, tailplane and
 # elevator Bristol2.png, and its cockpit, its rigging and its controls BScoutCp.png. Its fuselage is
@@ -32,17 +36,22 @@ SKINS = {
             (r'ailerhorn$', 'fittings'),
             (r'.', 'fabric'),
         ],
-        ribs=[ridge(ROUGHNESS, name='rudder', objects=r'/rudder$', span='y', spacing=0.2, offset=0.0)],
+        ribs=[ridge(ROUGHNESS, RIBS, name='rudder', objects=r'/rudder$', span='y', spacing=0.2, offset=0.0)],
     ),
     'bristol2': dict(
         source='Bristol2.png', material='aircraft/bristol-scout/bristol2', diffuse=UP + '/Bristol2.png',
         rules=[(r'/(L|R)-wingskid$', 'strut'), (r'.', 'ribbed')],
         # The paint draws the rib tapes as pale lines, the wings' 0.24 m apart: a comb laid on them, island by
-        # island, and on the tailplane's and elevator's at the spacing their paint repeats.
+        # island, and on the tailplane's and elevator's at the spacing their paint repeats. The upper wings
+        # share their texels, the left's mirrored over the right's, so the span is the distance from the centre
+        # line (mirror), whose direction in the texture a comb is laid along: the span itself, which runs
+        # from one wing's tip to the other's over the same texels, fits no direction, and laid the comb
+        # askew across the chord. The right upper aileron, on islands of its own of about 42,000 texels,
+        # takes ribs as the left, which shares the wing's, does.
         ribs=[
-            ridge(ROUGHNESS, name='wings', objects=r'/(L|R|C)-(up|low)wing(#2)?$|/(L|R)-(up|low)aileron$',
-                  span='z', stations='comb', spacing=0.24, min_island=100000),
-            ridge(ROUGHNESS, name='tailplane and elevator', objects=r'/(stabilizer|elevators)$', span='z',
+            ridge(ROUGHNESS, RIBS, name='wings', objects=r'/(L|R|C)-(up|low)wing(#2)?$|/(L|R)-(up|low)aileron$',
+                  span='z', mirror=True, stations='comb', spacing=0.24, min_island=40000),
+            ridge(ROUGHNESS, RIBS, name='tailplane and elevator', objects=r'/(stabilizer|elevators)$', span='z',
                   stations='comb', min_island=50000),
         ],
     ),

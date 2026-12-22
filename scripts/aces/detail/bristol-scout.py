@@ -10,6 +10,11 @@ AIRCRAFT = 'bristol-scout'
 globals().update(places(AIRCRAFT, rotary=True))
 PATCHES = 5
 
+# Its clear dope shows grime that a camouflage hides, over the weathering its paint already draws, and
+# the fleet's wear and grime left it too worn (Jay, 2026-12-21).
+GRIME = 0.6
+WEAR = 0.7
+
 SKINS = {
     'bristol1': dict(classes=from_surfaces(*FG)),
     'bristol2': dict(classes=from_surfaces()),
