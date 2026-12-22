@@ -26,6 +26,46 @@
   },
   "specularity": 3.25
  },
+ "bolt-m8": {
+  "classes": {
+   "steel": 1.0
+  },
+  "default": {
+   "gloss_median": 150.8,
+   "spec_mean": 0.47
+  },
+  "specularity": 2.75
+ },
+ "bolt-m8_888888": {
+  "classes": {
+   "steel": 1.0
+  },
+  "default": {
+   "gloss_median": 150.6,
+   "spec_mean": 0.471
+  },
+  "specularity": 2.75
+ },
+ "brushed_alloy": {
+  "classes": {
+   "aluminium": 1.0
+  },
+  "default": {
+   "gloss_median": 106.1,
+   "spec_mean": 0.531
+  },
+  "specularity": 2.25
+ },
+ "brushed_brass2": {
+  "classes": {
+   "brass": 1.0
+  },
+  "default": {
+   "gloss_median": 211.1,
+   "spec_mean": 0.56
+  },
+  "specularity": 3.0
+ },
  "coaming": {
   "classes": {
    "leather": 1.0
@@ -68,5 +108,36 @@
    "spec_mean": 0.335
   },
   "specularity": 3.0
+ },
+ "palette": {
+  "classes": {
+   "blued": 0.75,
+   "steel": 0.25
+  },
+  "default": {
+   "gloss_median": 66.4,
+   "spec_mean": 0.372
+  },
+  "specularity": 3.0
+ },
+ "rivet_888888": {
+  "classes": {
+   "steel": 1.0
+  },
+  "default": {
+   "gloss_median": 139.8,
+   "spec_mean": 0.44
+  },
+  "specularity": 2.75
+ },
+ "wood1": {
+  "classes": {
+   "lacquer": 1.0
+  },
+  "default": {
+   "gloss_median": 283.0,
+   "spec_mean": 0.376
+  },
+  "specularity": 3.25
  }
 }

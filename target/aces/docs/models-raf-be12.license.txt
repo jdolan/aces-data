@@ -10,3 +10,5 @@ use". It is in FGMEMBERS-NONGPL's RAF-BE12, at commit 7c6b6e9 of 17 January 2018
 The models and textures here are made from it, and are under the same licence.
 
 Credit: Lester Boffo, ArgonV, and the artists of Fighter Squadron-WWI.
+
+Its Vickers is FlightGear's Sopwith Camel's (vickersMG-ver6.ac), by AJ MacLeod and Vivian Meazza, under the GPL (models-sopwith-camel.license.txt).
