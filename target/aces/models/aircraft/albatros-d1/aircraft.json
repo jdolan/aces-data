@@ -1,0 +1,82 @@
+{
+  // Albatros D.I, Mercedes D.III, 120 kW (160 hp), FlightGear's model by Lester Boffo
+  // (target/aces/docs/models-albatros-d1.txt). The first of the Albatros fighters, it reached Jasta 2 on
+  // 16 September 1916 and gave the Jagdstaffeln the air with two guns, before the D.II and the D.III
+  // that followed it. Published (Herris, Albatros Aircraft of WWI, with Kondratyev; Thetford and Gray's and
+  // Green and Swanborough's agree on all but the wing area, 22.9 m^2, and the climb): its loaded mass of
+  // 921.5 kg (published empty 694 kg), wing area of 24.9 m^2, 175 km/h at sea level, service ceiling of
+  // 5,180 m (17,000 ft), and climbs to 1,000 m in 4 min, to 2,000 m in 9 min 30 s, to 3,000 m in 15 min, to
+  // 4,000 m in 23 min and to 5,000 m in 40 min. Green and Swanborough give 6 min to 1,000 m: it takes the best,
+  // which the Albatros D.III's published figures also do.
+  // Estimated: its stall, from its wing loading at the lift of a thick-sectioned biplane wing (CL max 1.4); its
+  // rolls, below the D.III's for its greater weight and its ailerons on the upper wing alone; its climbing
+  // speed, other rates, g limit and fuel, which are the D.III's; and its never-exceed speed.
+  "title": "Albatros D.I",
+  "faction": "central",
+  // Empty 737 kg: its loaded mass less its crew, fuel and bullets.
+  "mass": 921.5,
+  "emptyMass": 737,
+  "crew": 1,
+  "bullets": 500,
+  "wingArea": 24.9,
+  "bounds": { "mins": [-3.88, -3.88, -1.38], "maxs": [3.88, 3.88, 1.38] },
+  "engine": "mercedes-d3",
+  "power": 120,
+  "fuel": 100,
+  "stallSpeed": 21,
+  "maxSpeed": 48.6,
+  "climbRate": 4.6,
+  "climbSpeed": 28,
+  "ceiling": 5180,
+  "vne": 62,
+  "rollRate": 90,
+  "pitchRate": 55,
+  "yawRate": 33,
+  "gLimit": 5,
+  "crashSpeed": 4,
+  "wheels": [2.245, 0, -1.378],
+  "skid": [-3.112, 0, -0.484],
+  "track": 1.7,
+  "propellers": [
+    { "model": "propeller", "hub": [3.722, 0, 0.202], "spin": 1, "radius": 1.272 }
+  ],
+  "guns": [
+    { "gun": "spandau", "muzzle": [2.522, 0.14, 0.84] },
+    { "gun": "spandau", "muzzle": [2.522, -0.14, 0.84] }
+  ],
+  "seats": [ { "origin": [0.73651, 0.00002, 0.17041] } ],
+  "hitBoxes": [
+    { "zone": "pilot", "mins": [0.31, -0.27, 0.13], "maxs": [1.4, 0.27, 1.07] },
+    { "zone": "engine", "mins": [1.9, -0.45, -0.3], "maxs": [3.5, 0.45, 1.0] },
+    { "zone": "elevator", "mins": [-3.9, -1.26, 0.1], "maxs": [-1.66, 1.26, 0.31] },
+    { "zone": "rudder", "mins": [-3.48, -0.12, 0.23], "maxs": [-2.5, 0.12, 1.2] },
+    { "zone": "ailerons", "mins": [0.77, 2.15, 1.1], "maxs": [1.3, 4.3, 1.4] },
+    { "zone": "ailerons", "mins": [0.77, -4.3, 1.1], "maxs": [1.3, -2.15, 1.4] },
+    { "zone": "airframe", "mins": [-3.3, -0.48, -0.42], "maxs": [1.9, 0.48, 0.82] },
+    { "zone": "airframe", "mins": [0.8, -4.3, -0.25], "maxs": [2.55, 4.3, 1.4] }
+  ],
+  "parts": [
+    { "name": "wing-left", "model": "wing-left.obj", "break": "left", "pivot": [1.70128, 2.30205, 0.5542],
+      "rest": 1.59472, "radius": 2.55573,
+      "parts": [
+        { "name": "aileron-left", "model": "aileron-left.obj", "driver": "aileron",
+          "pivot": [1.2855, 3.18, 1.2784], "axis": [0, 1, 0], "travel": [[-1, 16], [0, 0], [1, -16]] }
+      ] },
+    { "name": "wing-right", "model": "wing-right.obj", "break": "right",
+      "pivot": [1.70063, -2.30243, 0.55388], "rest": 1.5944, "radius": 2.55638,
+      "parts": [
+        { "name": "aileron-right", "model": "aileron-right.obj", "driver": "aileron",
+          "pivot": [1.2855, -3.18, 1.2784], "axis": [0, 1, 0], "travel": [[-1, -16], [0, 0], [1, 16]] }
+      ] },
+    { "name": "tail", "model": "tail.obj", "break": "tail", "pivot": [-2.5049, -0.00486, 0.26317],
+      "rest": 0.74695, "radius": 1.34437,
+      "parts": [
+        { "name": "rudder", "model": "rudder.obj", "driver": "rudder", "pivot": [-2.9595, 0, 0.5534],
+          "axis": [0, 0, 1], "travel": [[-1, -24], [1, 24]] },
+        { "name": "elevator", "model": "elevator.obj", "driver": "elevator", "pivot": [-3.3175, 0, 0.2034],
+          "axis": [0, 1, 0], "travel": [[-1, -18], [0, 0], [1, 18]] }
+      ] },
+    { "name": "wheels", "model": "wheels.obj", "driver": "wheels", "pivot": [2.24451, 0, -1.01283],
+      "axis": [0, 1, 0], "radius": 0.36516 }
+  ]
+}
