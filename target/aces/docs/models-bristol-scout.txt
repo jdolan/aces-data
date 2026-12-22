@@ -81,6 +81,14 @@ airframe is the same less them: the script proves it, face for face, before it w
 the data's checkout, with Q its path, after acparts.py:
     python3 $Q/scripts/aces/acwheels.py WORK bristol-scout
 
+The wheels of bristol-scout are rounded by scripts/aces/acround.py: wheels, 2 meshes of 12 sides to
+36 (336 triangles to 3024). Each round mesh, a tyre, a cover or a hub, that had fewer than 32 sides,
+the Fokker D.VII's, has each triangle cut into smaller ones, with the new corners on the round
+surface the old ones lie on; the old corners are where they were, so each keeps its profile, and
+only the chords between its sides are arcs. The script proves it before it writes. Run in the data's
+checkout, with Q its path, after acwheels.py:
+    python3 $Q/scripts/aces/acround.py bristol-scout
+
 The wings and tail of bristol-scout are lifted out of bristol-scout.obj, by scripts/aces/acbreak.py,
 into OBJs of their own: wing-left (1056 triangles); wing-right (1056 triangles); tail (348
 triangles). They are found by where they lie: the tail is every face aft of x = -1.6 m, the wings

@@ -243,8 +243,8 @@ wrong paint (wood), split them. Where the paint is right but the class is not (a
 To change UVs otherwise, edit them in the source model:
 - **FlightGear.** Edit the UVs (or the texture) of the AC3D object in a copy of the source, and
   rerun the conversion command in the model notes (`scripts/aces/ac2obj.py`), then
-  `scripts/aces/acparts.py` for the control surfaces and then `scripts/aces/acwheels.py` for the
-  wheels.
+  `scripts/aces/acparts.py` for the control surfaces, then `scripts/aces/acwheels.py` for the
+  wheels and `scripts/aces/acround.py` to round them.
   - When rerunning a converter, copy only the `.obj` files over the aircraft's directory. Its
     textures are the upscaled ones, which the converter would overwrite.
   - The Dr.I's conversion read prepared copies of the AC3D files: absolute texture paths,

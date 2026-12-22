@@ -27,8 +27,9 @@ apart) are made by `acturn.py` into `OUT.prep`.
 
 `halberstadt-d3/convert.sh` is the exception: its model is an FBX of a SketchUp model, whose paint
 was lost, so its own `convert.py` gives it texture coordinates and paints it, and the script runs
-every step after the conversion too (`acwheels.py`, `acbreak.py`, `acleather.py`, `acsurfaces.py`
-and `acdetail.py`), so that it rebuilds the aircraft as it ships, in the data's own directory.
+every step after the conversion too (`acwheels.py`, `acround.py`, `acbreak.py`, `acleather.py`,
+`acsurfaces.py` and `acdetail.py`), so that it rebuilds the aircraft as it ships, in the data's own
+directory.
 
 - `acturn.py` writes a turned copy of an AC3D file, with its objects' locations baked in.
 - `hubsplit.py` splits a combined propeller into blades and hub.

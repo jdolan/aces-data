@@ -13,5 +13,6 @@ OUT=$Q/target/aces/models/aircraft/nieuport-28
 WORK=${ACES_WORK:-${TMPDIR:-/tmp}/nieuport-28}
 "$PYTHON" -I "$HERE/nieuport-28/convert.py" "$F/Nieuport_28_FBX2017.FBX" "$F/tex" "$OUT" --work "$WORK/fbx"
 "$PYTHON" -I "$Q/scripts/aces/acwheels.py" "$WORK/wheels" nieuport-28
+"$PYTHON" -I "$Q/scripts/aces/acround.py" nieuport-28
 "$PYTHON" -I "$Q/scripts/aces/acbreak.py" "$WORK/break" nieuport-28
 "$PYTHON" -I "$Q/scripts/aces/acmaterials.py" --authored "$OUT"
