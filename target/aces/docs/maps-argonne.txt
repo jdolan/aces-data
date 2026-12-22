@@ -1,0 +1,30 @@
+Argonne, maps/argonne.bsp, is 18 km of the Argonne and the valley of the Aire about Varennes: the forest from La
+Harazée and Le Four de Paris to the Haute-Chevauchée, the butte of Vauquois, the Aire from Neuvilly to Apremont,
+and the open country east to Avocourt and Montfaucon. It is drawn from the surveys of IGN, France's national
+mapping agency, as they are today, painted into the layers of argonne.xcf and built from them.
+
+Its ground is IGN's RGE ALTI, the terrain model of 1 m, fetched from the Géoplateforme's map service,
+https://data.geopf.fr/wms-r, layer ELEVATION.ELEVATIONGRIDCOVERAGE.HIGHRES, on 2026-12-22, on the service's own
+grid of latitude and longitude, and laid bilinearly onto the map's square: 18 km about the point (848679,
+6901951) of Lambert-93, turned 1.48 degrees so that up is true north.
+
+Its woods, roads, water, towns and villages are drawn from IGN's BD TOPO, fetched from the Géoplateforme's
+feature service, https://data.geopf.fr/wfs/ows, on the same day, its features last updated 2026-09-18:
+
+  the woods, from its zones of vegetation, by their kind;
+  the roads, from its sections of road of importance 1 to 4, and the villages' streets within them;
+  the water, from its surfaces of water and its ponds of 0.3 ha or more, and the Aire and the Biesme along
+    their courses;
+  the towns, from where its houses stand densest;
+  the villages, at their churches.
+
+The map is not the land as IGN surveys it. Its eight airfields are levelled; its front is painted, and the woods
+cleared from it; and its buildings are aces's own models, which stand along the roads of its villages. Its roads
+and villages are today's: Vauquois, which the war destroyed, was not rebuilt, and Montfaucon was rebuilt below its
+hill.
+
+The front is drawn by hand through the line the armies held from 1915 to September 1918: north of La Harazée and
+Le Four de Paris, across the Haute-Chevauchée, south of Boureuilles, over the butte of Vauquois, and north of
+Avocourt. It is not a survey of the trenches.
+
+docs/maps-argonne.license.txt gives the licence of IGN's data, under which the map is shared.
