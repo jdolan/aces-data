@@ -1,0 +1,103 @@
+{
+  // R.A.F. B.E.12, RAF 4a, 112 kW (150 hp), FlightGear's model by Lester Boffo and ArgonV
+  // (target/aces/docs/models-raf-be12.txt). The B.E.12 was the B.E.2c with the RAF 4a and a single
+  // seat, built as a fighter and for home defence; No. 19 Squadron took it to France on 1 August
+  // 1916, and No. 21 on the 25th, and it left the front in March 1917. Published: its loaded mass of
+  // 2,352 lb (1,067 kg), wing area of 371 sq ft (34.5 m^2), 102 mph at sea level (45.6 m/s), service
+  // ceiling of 12,500 ft (3,810 m, fitted by Pm_InitAircraft), and its climbs, to 3,000 ft in 6 min and
+  // to 6,000 ft in 14 min (historyofwar.org), and to 5,000 ft in 11 min (Wikipedia): its 2.75 m/s at
+  // first climbs to 3,000 ft in 6 min 10 s, to 5,000 ft in 11 min 14 s and to 6,000 ft in 14 min 13 s.
+  // Its 3 hours' endurance and its 150 hp (some sources say 140) are published too.
+  // Estimated: its stall, at the CL of 1.4 a biplane wing of its section held; its climbing speed, the
+  // rates of roll, pitch and yaw (it kept the B.E.2c's stability, and was no more manoeuvrable, and
+  // perhaps less), its never-exceed speed, g limit, and its fuel: 120 litres, for the 3 hours, scaled from
+  // the S.E.5a's 160 litres by their powers.
+  // Armed as it flew at the front: one synchronised Vickers, which the model lacks, on the port side
+  // of the fuselage atop the engine; its Lewis guns on the stand before the pilot are the home-defence
+  // fit, which fired upward at airships, and are left in the model, unfired. (Wikipedia, Grace's Guide: the Vickers
+  // gear was approved in May 1916.) Its bombs: it could carry up to 336 lb, three 112 lb,
+  // or the four 20 lb Coopers every fighter here carries, which are the first load.
+  // The tail skid is where it joins the fuselage, 9.3 degrees up from the wheels' ground: the tip of the
+  // model's skid is 0.24 m lower, which would rest the aircraft at 6.5 degrees, the model's own YASIM
+  // gear. The flight model lifts an aircraft off at its resting attitude's angle of attack, and the
+  // fleet rests at 9 to 12 degrees.
+  "title": "R.A.F. B.E.12",
+  "faction": "entente",
+  // Empty 838 kg: its loaded mass less its crew, fuel, bullets and its first load, four 20 lb Coopers.
+  "mass": 1067,
+  "emptyMass": 838,
+  "crew": 1,
+  "bullets": 500,
+  "bombLoads": [
+    { "bomb": "20lb", "count": 4 },
+    { "bomb": "112lb", "count": 3 }
+  ],
+  "wingArea": 34.5,
+  "bounds": { "mins": [-4.43, -4.43, -1.73], "maxs": [4.43, 4.43, 1.73] },
+  "engine": "raf-4a",
+  "power": 112,
+  "fuel": 120,
+  "stallSpeed": 19,
+  "maxSpeed": 45.6,
+  "climbRate": 2.75,
+  "climbSpeed": 25,
+  "ceiling": 3800,
+  "vne": 56,
+  "rollRate": 60,
+  "pitchRate": 50,
+  "yawRate": 28,
+  "gLimit": 5,
+  "crashSpeed": 4,
+  "wheels": [2.463, 0, -1.731],
+  "skid": [-2.323, 0, -0.946],
+  "track": 1.5,
+  "propellers": [
+    { "model": "propeller", "hub": [4.274, 0, -0.16], "spin": -1, "radius": 1.165 }
+  ],
+  "guns": [
+    { "gun": "vickers", "muzzle": [4.1, 0.34, 0.36] }
+  ],
+  "seats": [ { "origin": [0.89609, 0, -0.26648] } ],
+  "hitBoxes": [
+    { "zone": "pilot", "mins": [0.47, -0.27, -0.31], "maxs": [1.56, 0.27, 0.64] },
+    { "zone": "engine", "mins": [2.3, -0.42, -0.72], "maxs": [4.25, 0.42, 0.42] },
+    { "zone": "elevator", "mins": [-4.12, -2.26, -0.36], "maxs": [-3.48, 2.26, -0.13] },
+    { "zone": "rudder", "mins": [-4.43, -0.12, -0.69], "maxs": [-3.48, 0.12, 0.89] },
+    { "zone": "ailerons", "mins": [0.6, 3.1, -0.53], "maxs": [1.95, 5.52, 1.68] },
+    { "zone": "ailerons", "mins": [0.6, -5.52, -0.53], "maxs": [1.95, -3.1, 1.68] },
+    { "zone": "airframe", "mins": [-3.5, -0.42, -0.72], "maxs": [2.3, 0.42, 0.42] },
+    { "zone": "airframe", "mins": [0.6, -5.63, -0.55], "maxs": [3.6, 5.63, 1.73] }
+  ],
+  "parts": [
+    { "name": "wing-left", "model": "wing-left.obj", "break": "left", "pivot": [1.96814, 2.79061, 0.51665],
+      "rest": 1.91519, "radius": 3.1597,
+      "parts": [
+        { "name": "aileron-left", "model": "aileron-left.obj", "driver": "aileron",
+          "pivot": [1.9441, 5.003, 1.6115], "axis": [-0.0012, 0.9976, 0.0698],
+          "travel": [[-1, 12], [1, -12]] },
+        { "name": "aileron-left-2", "model": "aileron-left-2.obj", "driver": "aileron",
+          "pivot": [1.1061, 5.004, -0.3079], "axis": [-0.0016, 0.9975, 0.0702],
+          "travel": [[-1, 12], [1, -12]] }
+      ] },
+    { "name": "wing-right", "model": "wing-right.obj", "break": "right",
+      "pivot": [1.95935, -2.82264, 0.50693], "rest": 1.90547, "radius": 3.13662,
+      "parts": [
+        { "name": "aileron-right", "model": "aileron-right.obj", "driver": "aileron",
+          "pivot": [1.9441, -5.003, 1.6115], "axis": [0.0012, 0.9976, -0.0698],
+          "travel": [[-1, -12], [1, 12]] },
+        { "name": "aileron-right-2", "model": "aileron-right-2.obj", "driver": "aileron",
+          "pivot": [1.1061, -5.004, -0.3079], "axis": [0.0016, 0.9975, -0.0702],
+          "travel": [[-1, -12], [1, 12]] }
+      ] },
+    { "name": "tail", "model": "tail.obj", "break": "tail", "pivot": [-3.0403, -0.00152, -0.22785],
+      "rest": 0.35913, "radius": 2.29899,
+      "parts": [
+        { "name": "rudder", "model": "rudder.obj", "driver": "rudder", "pivot": [-3.4799, 0, 0.0286],
+          "axis": [0, 0, 1], "travel": [[-1, -28], [1, 28]] },
+        { "name": "elevator", "model": "elevator.obj", "driver": "elevator", "pivot": [-3.4909, 0, -0.2469],
+          "axis": [0, 1, 0], "travel": [[-1, -17], [1, 17]] }
+      ] },
+    { "name": "wheels", "model": "wheels.obj", "driver": "wheels", "pivot": [2.46319, 0, -1.36455],
+      "axis": [0, 1, 0], "radius": 0.36643 }
+  ]
+}

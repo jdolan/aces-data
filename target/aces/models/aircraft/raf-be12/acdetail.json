@@ -1,0 +1,72 @@
+{
+ "be12_fuse": {
+  "classes": {
+   "aluminium": 0.0016,
+   "lacquer": 0.0206,
+   "linen": 0.8329,
+   "paint": 0.0242,
+   "rubber": 0.0186,
+   "wood": 0.0116
+  },
+  "default": {
+   "gloss_median": 19.2,
+   "spec_mean": 0.102
+  },
+  "specularity": 3.25
+ },
+ "be12_wings": {
+  "classes": {
+   "lacquer": 0.0231,
+   "linen": 0.7214,
+   "wood": 0.0351
+  },
+  "default": {
+   "gloss_median": 12.4,
+   "spec_mean": 0.098
+  },
+  "specularity": 3.25
+ },
+ "coaming": {
+  "classes": {
+   "leather": 1.0
+  },
+  "default": {
+   "gloss_median": 18.5,
+   "spec_mean": 0.129
+  },
+  "specularity": 1.25
+ },
+ "cockpit_1": {
+  "classes": {
+   "linen": 0.6961,
+   "wood": 0.3039
+  },
+  "default": {
+   "gloss_median": 15.2,
+   "spec_mean": 0.101
+  },
+  "specularity": 1.25
+ },
+ "cockpit_2": {
+  "classes": {
+   "linen": 0.7149,
+   "steel": 0.0953,
+   "wood": 0.1897
+  },
+  "default": {
+   "gloss_median": 15.2,
+   "spec_mean": 0.135
+  },
+  "specularity": 2.75
+ },
+ "lewis3": {
+  "classes": {
+   "blued": 1.0
+  },
+  "default": {
+   "gloss_median": 61.5,
+   "spec_mean": 0.335
+  },
+  "specularity": 3.0
+ }
+}

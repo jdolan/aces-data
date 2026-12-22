@@ -1,0 +1,12 @@
+Creative Commons Attribution-NonCommercial-ShareAlike 3.0 Unported (CC BY-NC-SA 3.0)
+https://creativecommons.org/licenses/by-nc-sa/3.0/
+
+FlightGear's RAF-BE12 holds this licence as its LICENCE.txt. Its RAF-BE12-set.xml credits its authors:
+"LesterBoffo FDM/3D Models/Texturing from FS-WWI artists 3DP-ArgonV": Lester Boffo (its flight model,
+3D model and textures), the artists of Fighter Squadron-WWI and ArgonV, whose 3D model and textures it
+was made from, and its splash screen says "Released as a Creative Commons Artist Attribute Non-Commercial
+use". It is in FGMEMBERS-NONGPL's RAF-BE12, at commit 7c6b6e9 of 17 January 2018.
+
+The models and textures here are made from it, and are under the same licence.
+
+Credit: Lester Boffo, ArgonV, and the artists of Fighter Squadron-WWI.
