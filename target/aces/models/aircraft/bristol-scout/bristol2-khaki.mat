@@ -2,7 +2,7 @@
 	diffusemap aircraft/bristol-scout/bristol2-khaki
 	roughness 2
 	hardness 1
-	specularity 3
+	specularity 3.25
 	normalmap aircraft/bristol-scout/bristol2_norm
 	specularmap aircraft/bristol-scout/bristol2_spec
 }
