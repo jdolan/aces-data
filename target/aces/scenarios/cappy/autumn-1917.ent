@@ -1417,3 +1417,57 @@ Each minute held scores 5 objective points. Ten minutes completes the objective.
 	"origin" "4964.1 -3213.5 363"
 	"angle" "180"
 }
+
+// The raids: the Gotha G.V, which flew by day until the autumn, goes from Cappy some 13.5 km to Bertangles, and the
+// French Breguet 14, which the Entente's day bombers flew, from Bertangles to Cappy. Each pair flies the middle of the
+// lines at 1,800 m, and bombs the field from 1,500. Their fighters escort them, and the other team's meet them.
+{
+	"classname" "info_waypoint"
+	"targetname" "gotha_front"
+	"target" "gotha_bertangles"
+	"origin" "0 2200 1800"
+	"spawnflags" "2"
+	"points" "5"
+}
+{
+	"classname" "info_waypoint"
+	"targetname" "gotha_bertangles"
+	"origin" "-6820 3320 1500"
+	"spawnflags" "1"
+	"radius" "300"
+}
+{
+	"classname" "info_flight"
+	"name" "the Gotha raid"
+	"aerodrome" "Cappy"
+	"target" "gotha_front"
+	"aircraft" "gotha-g5"
+	"count" "2"
+	"delay" "120"
+	"respawn" "300"
+}
+{
+	"classname" "info_waypoint"
+	"targetname" "breguet_front"
+	"target" "breguet_cappy"
+	"origin" "0 2200 1800"
+	"spawnflags" "2"
+	"points" "5"
+}
+{
+	"classname" "info_waypoint"
+	"targetname" "breguet_cappy"
+	"origin" "6637 1290 1500"
+	"spawnflags" "1"
+	"radius" "300"
+}
+{
+	"classname" "info_flight"
+	"name" "the Breguet raid"
+	"aerodrome" "Bertangles"
+	"target" "breguet_front"
+	"aircraft" "breguet-14"
+	"count" "2"
+	"delay" "120"
+	"respawn" "300"
+}
