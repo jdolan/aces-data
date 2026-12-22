@@ -56,3 +56,49 @@
 	name verdun
 	scenario winter-1917
 }
+
+// And vosges, the Hartmannswillerkopf and the Sundgau, which plays as it was built, and then its four scenarios: the combat patrol of winter 1915 in the
+// morning, the balloon bust of summer 1916 at dawn, the aerodrome raid of autumn 1917, and the war on the Western Front of summer 1918 in the afternoon.
+
+{
+	name vosges
+}
+{
+	name vosges
+	scenario winter-1915
+}
+{
+	name vosges
+	scenario summer-1916
+}
+{
+	name vosges
+	scenario autumn-1917
+}
+{
+	name vosges
+	scenario summer-1918
+}
+
+// And argonne, the forest and the Aire valley: the balloon bust of spring 1915, the combat patrol of autumn 1916, the aerodrome raid of summer 1917 and the
+// war on the Western Front of autumn 1918, when the Americans came.
+
+{
+	name argonne
+}
+{
+	name argonne
+	scenario spring-1915
+}
+{
+	name argonne
+	scenario autumn-1916
+}
+{
+	name argonne
+	scenario summer-1917
+}
+{
+	name argonne
+	scenario autumn-1918
+}

@@ -1,0 +1,285 @@
+// The argonne's trees and grass, a part for the scenario editor to import: the woods and the rest over the land that the terrain map
+// paints, and the grass between them. The client keeps them clear of the scenario's fields, guns, windsocks and hangars by
+// their bounds.
+
+{
+	"seed" "1"
+	"channel" "g"
+	"mask" "maps/argonne-terrain"
+	"height" "15 25"
+	"size" "18000 18000"
+	"count" "21750"
+	"model" "models/mapobjects/trees/oak1/oak1.obj"
+	"origin" "0 0 2000"
+	"classname" "misc_vegetation"
+}
+
+{
+	"seed" "2"
+	"channel" "g"
+	"mask" "maps/argonne-terrain"
+	"height" "15 25"
+	"size" "18000 18000"
+	"count" "21750"
+	"model" "models/mapobjects/trees/oak2/oak2.obj"
+	"origin" "0 0 2000"
+	"classname" "misc_vegetation"
+}
+
+{
+	"seed" "3"
+	"channel" "g"
+	"mask" "maps/argonne-terrain"
+	"height" "15 25"
+	"size" "18000 18000"
+	"count" "21750"
+	"model" "models/mapobjects/trees/oak3/oak3.obj"
+	"origin" "0 0 2000"
+	"classname" "misc_vegetation"
+}
+
+{
+	"seed" "4"
+	"channel" "g"
+	"mask" "maps/argonne-terrain"
+	"height" "15 25"
+	"size" "18000 18000"
+	"count" "21750"
+	"model" "models/mapobjects/trees/oak4/oak4.obj"
+	"origin" "0 0 2000"
+	"classname" "misc_vegetation"
+}
+
+{
+	"seed" "5"
+	"channel" "g"
+	"mask" "maps/argonne-terrain"
+	"height" "15 25"
+	"size" "18000 18000"
+	"count" "16500"
+	"model" "models/mapobjects/trees/elm1/elm1.obj"
+	"origin" "0 0 2000"
+	"classname" "misc_vegetation"
+}
+
+{
+	"seed" "6"
+	"channel" "g"
+	"mask" "maps/argonne-terrain"
+	"height" "15 25"
+	"size" "18000 18000"
+	"count" "16500"
+	"model" "models/mapobjects/trees/elm2/elm2.obj"
+	"origin" "0 0 2000"
+	"classname" "misc_vegetation"
+}
+
+{
+	"seed" "7"
+	"channel" "g"
+	"mask" "maps/argonne-terrain"
+	"height" "15 25"
+	"size" "18000 18000"
+	"count" "21000"
+	"model" "models/mapobjects/trees/beech1/beech1.obj"
+	"origin" "0 0 2000"
+	"classname" "misc_vegetation"
+}
+
+{
+	"seed" "8"
+	"channel" "g"
+	"mask" "maps/argonne-terrain"
+	"height" "15 25"
+	"size" "18000 18000"
+	"count" "21000"
+	"model" "models/mapobjects/trees/beech2/beech2.obj"
+	"origin" "0 0 2000"
+	"classname" "misc_vegetation"
+}
+
+{
+	"seed" "9"
+	"channel" "g"
+	"mask" "maps/argonne-terrain"
+	"height" "15 25"
+	"size" "18000 18000"
+	"count" "21000"
+	"model" "models/mapobjects/trees/beech3/beech3.obj"
+	"origin" "0 0 2000"
+	"classname" "misc_vegetation"
+}
+
+{
+	"seed" "10"
+	"channel" "g"
+	"mask" "maps/argonne-terrain"
+	"height" "15 25"
+	"size" "18000 18000"
+	"count" "19500"
+	"model" "models/mapobjects/trees/poplar1/poplar1.obj"
+	"origin" "0 0 2000"
+	"classname" "misc_vegetation"
+}
+
+{
+	"seed" "11"
+	"channel" "g"
+	"mask" "maps/argonne-terrain"
+	"height" "15 25"
+	"size" "18000 18000"
+	"count" "6750"
+	"model" "models/mapobjects/trees/pine1/pine1.obj"
+	"origin" "0 0 2000"
+	"classname" "misc_vegetation"
+}
+
+{
+	"seed" "12"
+	"channel" "g"
+	"mask" "maps/argonne-terrain"
+	"height" "15 25"
+	"size" "18000 18000"
+	"count" "6750"
+	"model" "models/mapobjects/trees/pine2/pine2.obj"
+	"origin" "0 0 2000"
+	"classname" "misc_vegetation"
+}
+
+{
+	"seed" "13"
+	"channel" "g"
+	"mask" "maps/argonne-terrain"
+	"height" "15 25"
+	"size" "18000 18000"
+	"count" "6750"
+	"model" "models/mapobjects/trees/pine3/pine3.obj"
+	"origin" "0 0 2000"
+	"classname" "misc_vegetation"
+}
+
+{
+	"seed" "14"
+	"channel" "g"
+	"mask" "maps/argonne-terrain"
+	"height" "15 25"
+	"size" "18000 18000"
+	"count" "6750"
+	"model" "models/mapobjects/trees/pine4/pine4.obj"
+	"origin" "0 0 2000"
+	"classname" "misc_vegetation"
+}
+
+{
+	"seed" "15"
+	"channel" "g"
+	"mask" "maps/argonne-terrain"
+	"height" "15 25"
+	"size" "18000 18000"
+	"count" "6750"
+	"model" "models/mapobjects/trees/pine5/pine5.obj"
+	"origin" "0 0 2000"
+	"classname" "misc_vegetation"
+}
+
+{
+	"seed" "16"
+	"channel" "g"
+	"mask" "maps/argonne-terrain"
+	"height" "15 25"
+	"size" "18000 18000"
+	"count" "6750"
+	"model" "models/mapobjects/trees/pine6/pine6.obj"
+	"origin" "0 0 2000"
+	"classname" "misc_vegetation"
+}
+
+{
+	"seed" "17"
+	"channel" "g"
+	"mask" "maps/argonne-terrain"
+	"height" "15 25"
+	"size" "18000 18000"
+	"count" "6750"
+	"model" "models/mapobjects/trees/pine7/pine7.obj"
+	"origin" "0 0 2000"
+	"classname" "misc_vegetation"
+}
+
+{
+	"seed" "18"
+	"channel" "g"
+	"mask" "maps/argonne-terrain"
+	"height" "15 25"
+	"size" "18000 18000"
+	"count" "6750"
+	"model" "models/mapobjects/trees/pine8/pine8.obj"
+	"origin" "0 0 2000"
+	"classname" "misc_vegetation"
+}
+
+{
+	"seed" "19"
+	"channel" "g"
+	"mask" "maps/argonne-terrain"
+	"height" "15 25"
+	"size" "18000 18000"
+	"count" "6750"
+	"model" "models/mapobjects/trees/fir1/fir1.obj"
+	"origin" "0 0 2000"
+	"classname" "misc_vegetation"
+}
+
+{
+	"seed" "20"
+	"channel" "g"
+	"mask" "maps/argonne-terrain"
+	"height" "15 25"
+	"size" "18000 18000"
+	"count" "6750"
+	"model" "models/mapobjects/trees/fir2/fir2.obj"
+	"origin" "0 0 2000"
+	"classname" "misc_vegetation"
+}
+
+{
+	"seed" "1"
+	"radius" "300"
+	"spacing" "1.565"
+	"height" "0.3 0.75"
+	"size" "18000 18000"
+	"channel" "g"
+	"colormap" "textures/aces/argonne-ground"
+	"mask" "maps/argonne-grass"
+	"model" "models/mapobjects/grass/grass1/grass1.obj"
+	"origin" "0 0 2000"
+	"classname" "misc_grass"
+}
+
+{
+	"seed" "2"
+	"radius" "300"
+	"spacing" "1.565"
+	"height" "0.3 0.75"
+	"size" "18000 18000"
+	"channel" "g"
+	"colormap" "textures/aces/argonne-ground"
+	"mask" "maps/argonne-grass"
+	"model" "models/mapobjects/grass/grass2/grass2.obj"
+	"origin" "0 0 2000"
+	"classname" "misc_grass"
+}
+
+{
+	"seed" "3"
+	"radius" "300"
+	"spacing" "1.565"
+	"height" "0.3 0.75"
+	"size" "18000 18000"
+	"channel" "g"
+	"colormap" "textures/aces/argonne-ground"
+	"mask" "maps/argonne-grass"
+	"model" "models/mapobjects/grass/grass3/grass3.obj"
+	"origin" "0 0 2000"
+	"classname" "misc_grass"
+}

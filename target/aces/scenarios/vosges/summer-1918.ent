@@ -1,0 +1,1876 @@
+// Vosges, summer 1918: a scenario on vosges.
+//
+// The Sundgau was held by the French and the Germans in 1918 as it had been for years, a quiet sector of the old war, while the
+// great battles were fought to the west. In the air the French flew the SPAD S.XIII from Belfort, and the Breguet 14 as the day bomber;
+// the Germans had the Fokker D.VII, which reached the Jastas in the spring, and the D.VIIF, with its BMW engine, from the summer, and a
+// few Fokker Dr.I in the second line; and the Gotha flew over the lines by day and by night.
+//
+// A summer afternoon, fair and warm, the wind from the west, with the small clouds that the heat breeds on the mountain.
+//
+// - The Entente: the SPAD S.XIII, and the Breguet 14; the Nieuport 28 stands in for the second line.
+// - The Central Powers: the Fokker D.VII, and the D.VIIF; the Fokker Dr.I; the Siemens-Schuckert D.IV, which flew from the
+//   summer; the Albatros C.III; and the Gotha G.V.
+//
+// Mission, War on the Western Front: the kite balloons, two to a team; two combat air patrols over the lines, each held for a
+// minute by the team with more aircraft in it; and the aerodromes, which a team bombs, as the Breguets of the French and the Gothas
+// of the Germans do, in pairs. They all count, 40 points ends the match.
+//
+// The map is the Hartmannswillerkopf and the Sundgau about it, from the survey of IGN: the front runs north and south across the
+// mountain, the French to its west, in the Ochsenfeld and the Doller valley, and the Germans to its east, on the plain beyond Cernay. The
+// French fields are named for Thann, Masevaux, Dannemarie and Belfort, the German for Cernay, Bollwiller, Ensisheim and Colmar.
+// The forward fields keep the better climbers, and the rear fields the two-seaters, which take off and climb to their work; each air
+// start keeps fighters alone, already up on patrol. The sky is a first guess. The overlay's format is described in the aces game's README,
+// under Scenarios.
+
+{
+	"classname" "worldspawn"
+	"message" "War on the Western Front: Summer 1918"
+	"objective_limit" "40"
+	"brief" "The balloons, the patrols and the airfields all count toward the match.
+Bring down the kite balloons, hold the combat air patrols and bomb the enemy's fields.
+The first team to 40 objective points wins. Kills count toward your score, not the objectives."
+	"season" "summer"
+	"time" "15:00"
+	"wind_speed" "4"
+	"wind_angle" "270"
+	"wind_gust" "2"
+	"wind_turbulence" "1.2"
+	"sky" "clear"
+	"clouds" "0.35"
+	"cloud_base" "1800"
+	"cloud_top" "2500"
+	"cloud_seed" "1918"
+	"ai" "Fonck Madon Lothar Udet Loewenhardt Goering"
+}
+
+{
+	"classname" "func_objective"
+	"name" "Balloon Bust"
+	"points" "5"
+	"count" "4"
+}
+
+{
+	"classname" "func_objective"
+	"name" "Combat Patrol"
+	"points" "5"
+	"count" "10"
+}
+
+{
+	"classname" "func_objective"
+	"name" "Aerodrome Raid"
+	"points" "5"
+	"count" "2"
+}
+
+{
+	"classname" "func_cap"
+	"name" "North patrol"
+	"origin" "2872 4335 2172"
+	"radius" "1500"
+	"objective" "Combat Patrol"
+}
+
+{
+	"classname" "func_cap"
+	"name" "South patrol"
+	"origin" "3475 -3527 1797"
+	"radius" "1500"
+	"objective" "Combat Patrol"
+}
+
+{
+	"classname" "misc_balloon_team1"
+	"origin" "1737 3443 2135"
+	"angle" "180"
+	"height" "700"
+	"objective" "Balloon Bust"
+}
+
+{
+	"classname" "misc_balloon_team1"
+	"origin" "2156 -3192 1706"
+	"angle" "180"
+	"height" "700"
+	"objective" "Balloon Bust"
+}
+
+{
+	"classname" "misc_balloon_team2"
+	"origin" "4130 3626 1817"
+	"angle" "180"
+	"height" "700"
+	"objective" "Balloon Bust"
+}
+
+{
+	"classname" "misc_balloon_team2"
+	"origin" "4389 -2313 1693"
+	"angle" "180"
+	"height" "700"
+	"objective" "Balloon Bust"
+}
+
+{
+	"classname" "func_aerodrome_team1"
+	"targetname" "air_1"
+	"name" "Air start over the Ochsenfeld"
+	"origin" "525 787 1875"
+	"aircraft" "spad-s13 nieuport-28"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "air_1"
+	"origin" "549 905 1875"
+	"angle" "349"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "air_1"
+	"origin" "533 826 1875"
+	"angle" "349"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "air_1"
+	"origin" "517 748 1875"
+	"angle" "349"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "air_1"
+	"origin" "501 669 1875"
+	"angle" "349"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "air_1"
+	"origin" "490 917 1905"
+	"angle" "349"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "air_1"
+	"origin" "474 838 1905"
+	"angle" "349"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "air_1"
+	"origin" "458 760 1905"
+	"angle" "349"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "air_1"
+	"origin" "442 681 1905"
+	"angle" "349"
+}
+
+{
+	"classname" "func_aerodrome_team2"
+	"targetname" "air_2"
+	"name" "Air start over the Rhine plain"
+	"origin" "4836 -89 1588"
+	"aircraft" "fokker-d7 fokker-d7f"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "air_2"
+	"origin" "4860 28 1588"
+	"angle" "168"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "air_2"
+	"origin" "4844 -50 1588"
+	"angle" "168"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "air_2"
+	"origin" "4828 -128 1588"
+	"angle" "168"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "air_2"
+	"origin" "4812 -206 1588"
+	"angle" "168"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "air_2"
+	"origin" "4919 16 1618"
+	"angle" "168"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "air_2"
+	"origin" "4903 -61 1618"
+	"angle" "168"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "air_2"
+	"origin" "4887 -140 1618"
+	"angle" "168"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "air_2"
+	"origin" "4871 -218 1618"
+	"angle" "168"
+}
+
+
+// Ground fields, from the part _aerodromes.
+
+{
+	"classname" "func_aerodrome_team1"
+	"targetname" "f1"
+	"name" "Thann"
+	"origin" "2625 -4125 299.92"
+	"mins" "-375 -187.5 -5"
+	"maxs" "375 187.5 25"
+	"aircraft" "spad-s13 nieuport-28"
+	"objective" "Aerodrome Raid"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "f1"
+	"origin" "2352.1 -4354.69 302"
+	"angles" "0 20 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "f1"
+	"origin" "2340.13 -4321.8 302"
+	"angles" "0 20 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "f1"
+	"origin" "2328.16 -4288.91 302"
+	"angles" "0 20 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "f1"
+	"origin" "2316.19 -4256.02 302"
+	"angles" "0 20 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "f1"
+	"origin" "2304.22 -4223.13 302"
+	"angles" "0 20 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "f1"
+	"origin" "2292.25 -4190.24 302"
+	"angles" "0 20 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "f1"
+	"origin" "2280.28 -4157.35 302"
+	"angles" "0 20 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "f1"
+	"origin" "2268.31 -4124.46 302"
+	"angles" "0 20 0"
+}
+
+{
+	"classname" "misc_hangar"
+	"origin" "2327.32 -4345.08 300"
+	"angle" "0"
+}
+
+{
+	"classname" "misc_hangar"
+	"origin" "2303.38 -4279.31 300"
+	"angle" "0"
+}
+
+{
+	"classname" "misc_hangar"
+	"origin" "2279.44 -4213.53 300"
+	"angle" "0"
+}
+
+{
+	"classname" "misc_hangar"
+	"origin" "2255.5 -4147.75 300"
+	"angle" "0"
+}
+
+{
+	"classname" "misc_windsock"
+	"origin" "2425.04 -3984.94 300"
+	"angle" "20"
+}
+
+{
+	"classname" "func_aerodrome_team1"
+	"targetname" "f2"
+	"name" "Masevaux"
+	"origin" "0 -3187.5 319.46"
+	"mins" "-375 -187.5 -5"
+	"maxs" "375 187.5 25"
+	"aircraft" "spad-s13"
+	"objective" "Aerodrome Raid"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "f2"
+	"origin" "-272.9 -3417.19 321"
+	"angles" "0 20 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "f2"
+	"origin" "-284.87 -3384.3 321"
+	"angles" "0 20 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "f2"
+	"origin" "-296.84 -3351.41 321"
+	"angles" "0 20 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "f2"
+	"origin" "-308.81 -3318.52 321"
+	"angles" "0 20 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "f2"
+	"origin" "-320.78 -3285.63 321"
+	"angles" "0 20 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "f2"
+	"origin" "-332.75 -3252.74 321"
+	"angles" "0 20 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "f2"
+	"origin" "-344.72 -3219.85 321"
+	"angles" "0 20 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "f2"
+	"origin" "-356.69 -3186.96 321"
+	"angles" "0 20 0"
+}
+
+{
+	"classname" "misc_hangar"
+	"origin" "-297.68 -3407.58 319"
+	"angle" "0"
+}
+
+{
+	"classname" "misc_hangar"
+	"origin" "-321.62 -3341.81 319"
+	"angle" "0"
+}
+
+{
+	"classname" "misc_hangar"
+	"origin" "-345.56 -3276.03 319"
+	"angle" "0"
+}
+
+{
+	"classname" "misc_hangar"
+	"origin" "-369.5 -3210.25 319"
+	"angle" "0"
+}
+
+{
+	"classname" "misc_windsock"
+	"origin" "-199.96 -3047.44 319"
+	"angle" "20"
+}
+
+{
+	"classname" "func_aerodrome_team1"
+	"targetname" "f3"
+	"name" "Dannemarie"
+	"origin" "-1312.5 -7312.5 322.44"
+	"mins" "-375 -187.5 -5"
+	"maxs" "375 187.5 25"
+	"aircraft" "breguet-14 spad-s13"
+	"objective" "Aerodrome Raid"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "f3"
+	"origin" "-1621.14 -7491.31 324"
+	"angles" "0 10 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "f3"
+	"origin" "-1627.22 -7456.84 324"
+	"angles" "0 10 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "f3"
+	"origin" "-1633.29 -7422.37 324"
+	"angles" "0 10 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "f3"
+	"origin" "-1639.37 -7387.91 324"
+	"angles" "0 10 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "f3"
+	"origin" "-1645.45 -7353.44 324"
+	"angles" "0 10 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "f3"
+	"origin" "-1651.53 -7318.97 324"
+	"angles" "0 10 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "f3"
+	"origin" "-1657.6 -7284.5 324"
+	"angles" "0 10 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "f3"
+	"origin" "-1663.68 -7250.03 324"
+	"angles" "0 10 0"
+}
+
+{
+	"classname" "misc_hangar"
+	"origin" "-1643.87 -7477.55 322"
+	"angle" "0"
+}
+
+{
+	"classname" "misc_hangar"
+	"origin" "-1656.03 -7408.61 322"
+	"angle" "0"
+}
+
+{
+	"classname" "misc_hangar"
+	"origin" "-1668.18 -7339.68 322"
+	"angle" "0"
+}
+
+{
+	"classname" "misc_hangar"
+	"origin" "-1680.34 -7270.74 322"
+	"angle" "0"
+}
+
+{
+	"classname" "misc_windsock"
+	"origin" "-1485.1 -7139.85 322"
+	"angle" "10"
+}
+
+{
+	"classname" "func_aerodrome_team1"
+	"targetname" "f4"
+	"name" "Belfort"
+	"origin" "-5062.5 -7125 362.06"
+	"mins" "-375 -187.5 -5"
+	"maxs" "375 187.5 25"
+	"aircraft" "breguet-14 nieuport-28"
+	"objective" "Aerodrome Raid"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "f4"
+	"origin" "-5377.19 -7292.93 364"
+	"angles" "0 8 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "f4"
+	"origin" "-5382.06 -7258.27 364"
+	"angles" "0 8 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "f4"
+	"origin" "-5386.93 -7223.61 364"
+	"angles" "0 8 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "f4"
+	"origin" "-5391.8 -7188.95 364"
+	"angles" "0 8 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "f4"
+	"origin" "-5396.68 -7154.29 364"
+	"angles" "0 8 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "f4"
+	"origin" "-5401.55 -7119.63 364"
+	"angles" "0 8 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "f4"
+	"origin" "-5406.42 -7084.97 364"
+	"angles" "0 8 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "f4"
+	"origin" "-5411.29 -7050.32 364"
+	"angles" "0 8 0"
+}
+
+{
+	"classname" "misc_hangar"
+	"origin" "-5399.43 -7278.38 362"
+	"angle" "0"
+}
+
+{
+	"classname" "misc_hangar"
+	"origin" "-5409.17 -7209.07 362"
+	"angle" "0"
+}
+
+{
+	"classname" "misc_hangar"
+	"origin" "-5418.92 -7139.75 362"
+	"angle" "0"
+}
+
+{
+	"classname" "misc_hangar"
+	"origin" "-5428.66 -7070.43 362"
+	"angle" "0"
+}
+
+{
+	"classname" "misc_windsock"
+	"origin" "-5228.97 -6946.43 362"
+	"angle" "8"
+}
+
+{
+	"classname" "func_aerodrome_team2"
+	"targetname" "g1"
+	"name" "Cernay"
+	"origin" "5625 -6750 282.32"
+	"mins" "-375 -187.5 -5"
+	"maxs" "375 187.5 25"
+	"aircraft" "fokker-d7"
+	"objective" "Aerodrome Raid"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "g1"
+	"origin" "5981.69 -6749.46 284"
+	"angles" "0 160 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "g1"
+	"origin" "5969.72 -6782.35 284"
+	"angles" "0 160 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "g1"
+	"origin" "5957.75 -6815.24 284"
+	"angles" "0 160 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "g1"
+	"origin" "5945.78 -6848.13 284"
+	"angles" "0 160 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "g1"
+	"origin" "5933.81 -6881.02 284"
+	"angles" "0 160 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "g1"
+	"origin" "5921.84 -6913.91 284"
+	"angles" "0 160 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "g1"
+	"origin" "5909.87 -6946.8 284"
+	"angles" "0 160 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "g1"
+	"origin" "5897.9 -6979.69 284"
+	"angles" "0 160 0"
+}
+
+{
+	"classname" "misc_hangar"
+	"origin" "5994.5 -6772.75 282"
+	"angle" "180"
+}
+
+{
+	"classname" "misc_hangar"
+	"origin" "5970.56 -6838.53 282"
+	"angle" "180"
+}
+
+{
+	"classname" "misc_hangar"
+	"origin" "5946.62 -6904.31 282"
+	"angle" "180"
+}
+
+{
+	"classname" "misc_hangar"
+	"origin" "5922.68 -6970.08 282"
+	"angle" "180"
+}
+
+{
+	"classname" "misc_windsock"
+	"origin" "5688.15 -6985.82 282"
+	"angle" "160"
+}
+
+{
+	"classname" "func_aerodrome_team2"
+	"targetname" "g2"
+	"name" "Bollwiller"
+	"origin" "6937.5 -1312.5 272.22"
+	"mins" "-375 -187.5 -5"
+	"maxs" "375 187.5 25"
+	"aircraft" "fokker-d7 fokker-d7f"
+	"objective" "Aerodrome Raid"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "g2"
+	"origin" "7229.38 -1107.47 274"
+	"angles" "0 195 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "g2"
+	"origin" "7238.44 -1141.28 274"
+	"angles" "0 195 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "g2"
+	"origin" "7247.5 -1175.08 274"
+	"angles" "0 195 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "g2"
+	"origin" "7256.56 -1208.89 274"
+	"angles" "0 195 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "g2"
+	"origin" "7265.61 -1242.7 274"
+	"angles" "0 195 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "g2"
+	"origin" "7274.67 -1276.51 274"
+	"angles" "0 195 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "g2"
+	"origin" "7283.73 -1310.31 274"
+	"angles" "0 195 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "g2"
+	"origin" "7292.79 -1344.12 274"
+	"angles" "0 195 0"
+}
+
+{
+	"classname" "misc_hangar"
+	"origin" "7253.23 -1119.2 272"
+	"angle" "180"
+}
+
+{
+	"classname" "misc_hangar"
+	"origin" "7271.35 -1186.81 272"
+	"angle" "180"
+}
+
+{
+	"classname" "misc_hangar"
+	"origin" "7289.46 -1254.43 272"
+	"angle" "180"
+}
+
+{
+	"classname" "misc_hangar"
+	"origin" "7307.58 -1322.04 272"
+	"angle" "180"
+}
+
+{
+	"classname" "misc_windsock"
+	"origin" "7124.49 -1469.45 272"
+	"angle" "195"
+}
+
+{
+	"classname" "func_aerodrome_team2"
+	"targetname" "g3"
+	"name" "Ensisheim"
+	"origin" "6750 2062.5 265.77"
+	"mins" "-375 -187.5 -5"
+	"maxs" "375 187.5 25"
+	"aircraft" "fokker-dr1 siemens-schuckert-d4"
+	"objective" "Aerodrome Raid"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "g3"
+	"origin" "7070.36 2219.35 268"
+	"angles" "0 186 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "g3"
+	"origin" "7074.02 2184.54 268"
+	"angles" "0 186 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "g3"
+	"origin" "7077.68 2149.73 268"
+	"angles" "0 186 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "g3"
+	"origin" "7081.34 2114.92 268"
+	"angles" "0 186 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "g3"
+	"origin" "7084.99 2080.11 268"
+	"angles" "0 186 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "g3"
+	"origin" "7088.65 2045.3 268"
+	"angles" "0 186 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "g3"
+	"origin" "7092.31 2010.5 268"
+	"angles" "0 186 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "g3"
+	"origin" "7095.97 1975.69 268"
+	"angles" "0 186 0"
+}
+
+{
+	"classname" "misc_hangar"
+	"origin" "7092.08 2204.03 266"
+	"angle" "180"
+}
+
+{
+	"classname" "misc_hangar"
+	"origin" "7099.4 2134.42 266"
+	"angle" "180"
+}
+
+{
+	"classname" "misc_hangar"
+	"origin" "7106.71 2064.8 266"
+	"angle" "180"
+}
+
+{
+	"classname" "misc_hangar"
+	"origin" "7114.03 1995.18 266"
+	"angle" "180"
+}
+
+{
+	"classname" "misc_windsock"
+	"origin" "6910.14 1878.23 266"
+	"angle" "186"
+}
+
+{
+	"classname" "func_aerodrome_team2"
+	"targetname" "g4"
+	"name" "Colmar"
+	"origin" "7500 5625 249.2"
+	"mins" "-375 -187.5 -5"
+	"maxs" "375 187.5 25"
+	"aircraft" "albatros-c3 gotha-g5 fokker-d7"
+	"objective" "Aerodrome Raid"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "g4"
+	"origin" "7780.75 5845.03 251"
+	"angles" "0 198 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "g4"
+	"origin" "7791.56 5811.74 251"
+	"angles" "0 198 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "g4"
+	"origin" "7802.38 5778.45 251"
+	"angles" "0 198 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "g4"
+	"origin" "7813.2 5745.16 251"
+	"angles" "0 198 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "g4"
+	"origin" "7824.01 5711.88 251"
+	"angles" "0 198 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "g4"
+	"origin" "7834.83 5678.59 251"
+	"angles" "0 198 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "g4"
+	"origin" "7845.64 5645.3 251"
+	"angles" "0 198 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "g4"
+	"origin" "7856.46 5612.02 251"
+	"angles" "0 198 0"
+}
+
+{
+	"classname" "misc_hangar"
+	"origin" "7805.18 5834.56 249"
+	"angle" "180"
+}
+
+{
+	"classname" "misc_hangar"
+	"origin" "7826.81 5767.99 249"
+	"angle" "180"
+}
+
+{
+	"classname" "misc_hangar"
+	"origin" "7848.44 5701.41 249"
+	"angle" "180"
+}
+
+{
+	"classname" "misc_hangar"
+	"origin" "7870.07 5634.84 249"
+	"angle" "180"
+}
+
+{
+	"classname" "misc_windsock"
+	"origin" "7694.95 5478.05 249"
+	"angle" "198"
+}
+
+
+{
+	"classname" "info_waypoint"
+	"targetname" "br_front"
+	"target" "br_bomb"
+	"origin" "2680 349 2049"
+	"spawnflags" "2"
+	"wait" "60"
+	"points" "5"
+}
+{
+	"classname" "info_waypoint"
+	"targetname" "br_bomb"
+	"origin" "5625 -6750 1382"
+	"spawnflags" "1"
+	"radius" "300"
+}
+{
+	"classname" "info_flight"
+	"name" "the Breguet 14 sortie from Dannemarie"
+	"aerodrome" "Dannemarie"
+	"target" "br_front"
+	"aircraft" "breguet-14"
+	"count" "2"
+	"delay" "120"
+	"respawn" "300"
+}
+{
+	"classname" "info_waypoint"
+	"targetname" "go_front"
+	"target" "go_bomb"
+	"origin" "2680 349 2049"
+	"spawnflags" "2"
+	"wait" "60"
+	"points" "5"
+}
+{
+	"classname" "info_waypoint"
+	"targetname" "go_bomb"
+	"origin" "2625 -4125 1399"
+	"spawnflags" "1"
+	"radius" "300"
+}
+{
+	"classname" "info_flight"
+	"name" "the Gotha G.V sortie from Colmar"
+	"aerodrome" "Colmar"
+	"target" "go_front"
+	"aircraft" "gotha-g5"
+	"count" "2"
+	"delay" "150"
+	"respawn" "300"
+}
+
+
+// Imported from the parts that the scenario editor offers: the sun, the trees and the grass. They are this scenario's own.
+
+{
+	"intensity" "1.0"
+	"color" "1 0.95 0.85"
+	"target" "sun"
+	"origin" "0 0 4000"
+	"classname" "light_sun"
+}
+
+{
+	"targetname" "sun"
+	"origin" "0 0 0"
+	"classname" "info_null"
+}
+
+{
+	"seed" "1"
+	"channel" "g"
+	"mask" "maps/vosges-terrain"
+	"height" "15 25"
+	"size" "18000 18000"
+	"count" "21750"
+	"model" "models/mapobjects/trees/oak1/oak1.obj"
+	"origin" "0 0 2000"
+	"classname" "misc_vegetation"
+}
+
+{
+	"seed" "2"
+	"channel" "g"
+	"mask" "maps/vosges-terrain"
+	"height" "15 25"
+	"size" "18000 18000"
+	"count" "21750"
+	"model" "models/mapobjects/trees/oak2/oak2.obj"
+	"origin" "0 0 2000"
+	"classname" "misc_vegetation"
+}
+
+{
+	"seed" "3"
+	"channel" "g"
+	"mask" "maps/vosges-terrain"
+	"height" "15 25"
+	"size" "18000 18000"
+	"count" "21750"
+	"model" "models/mapobjects/trees/oak3/oak3.obj"
+	"origin" "0 0 2000"
+	"classname" "misc_vegetation"
+}
+
+{
+	"seed" "4"
+	"channel" "g"
+	"mask" "maps/vosges-terrain"
+	"height" "15 25"
+	"size" "18000 18000"
+	"count" "21750"
+	"model" "models/mapobjects/trees/oak4/oak4.obj"
+	"origin" "0 0 2000"
+	"classname" "misc_vegetation"
+}
+
+{
+	"seed" "5"
+	"channel" "g"
+	"mask" "maps/vosges-terrain"
+	"height" "15 25"
+	"size" "18000 18000"
+	"count" "16500"
+	"model" "models/mapobjects/trees/elm1/elm1.obj"
+	"origin" "0 0 2000"
+	"classname" "misc_vegetation"
+}
+
+{
+	"seed" "6"
+	"channel" "g"
+	"mask" "maps/vosges-terrain"
+	"height" "15 25"
+	"size" "18000 18000"
+	"count" "16500"
+	"model" "models/mapobjects/trees/elm2/elm2.obj"
+	"origin" "0 0 2000"
+	"classname" "misc_vegetation"
+}
+
+{
+	"seed" "7"
+	"channel" "g"
+	"mask" "maps/vosges-terrain"
+	"height" "15 25"
+	"size" "18000 18000"
+	"count" "21000"
+	"model" "models/mapobjects/trees/beech1/beech1.obj"
+	"origin" "0 0 2000"
+	"classname" "misc_vegetation"
+}
+
+{
+	"seed" "8"
+	"channel" "g"
+	"mask" "maps/vosges-terrain"
+	"height" "15 25"
+	"size" "18000 18000"
+	"count" "21000"
+	"model" "models/mapobjects/trees/beech2/beech2.obj"
+	"origin" "0 0 2000"
+	"classname" "misc_vegetation"
+}
+
+{
+	"seed" "9"
+	"channel" "g"
+	"mask" "maps/vosges-terrain"
+	"height" "15 25"
+	"size" "18000 18000"
+	"count" "21000"
+	"model" "models/mapobjects/trees/beech3/beech3.obj"
+	"origin" "0 0 2000"
+	"classname" "misc_vegetation"
+}
+
+{
+	"seed" "10"
+	"channel" "g"
+	"mask" "maps/vosges-terrain"
+	"height" "15 25"
+	"size" "18000 18000"
+	"count" "19500"
+	"model" "models/mapobjects/trees/poplar1/poplar1.obj"
+	"origin" "0 0 2000"
+	"classname" "misc_vegetation"
+}
+
+{
+	"seed" "11"
+	"channel" "g"
+	"mask" "maps/vosges-terrain"
+	"height" "15 25"
+	"size" "18000 18000"
+	"count" "20250"
+	"model" "models/mapobjects/trees/pine1/pine1.obj"
+	"origin" "0 0 2000"
+	"classname" "misc_vegetation"
+}
+
+{
+	"seed" "12"
+	"channel" "g"
+	"mask" "maps/vosges-terrain"
+	"height" "15 25"
+	"size" "18000 18000"
+	"count" "20250"
+	"model" "models/mapobjects/trees/pine2/pine2.obj"
+	"origin" "0 0 2000"
+	"classname" "misc_vegetation"
+}
+
+{
+	"seed" "13"
+	"channel" "g"
+	"mask" "maps/vosges-terrain"
+	"height" "15 25"
+	"size" "18000 18000"
+	"count" "20250"
+	"model" "models/mapobjects/trees/pine3/pine3.obj"
+	"origin" "0 0 2000"
+	"classname" "misc_vegetation"
+}
+
+{
+	"seed" "14"
+	"channel" "g"
+	"mask" "maps/vosges-terrain"
+	"height" "15 25"
+	"size" "18000 18000"
+	"count" "20250"
+	"model" "models/mapobjects/trees/pine4/pine4.obj"
+	"origin" "0 0 2000"
+	"classname" "misc_vegetation"
+}
+
+{
+	"seed" "15"
+	"channel" "g"
+	"mask" "maps/vosges-terrain"
+	"height" "15 25"
+	"size" "18000 18000"
+	"count" "20250"
+	"model" "models/mapobjects/trees/pine5/pine5.obj"
+	"origin" "0 0 2000"
+	"classname" "misc_vegetation"
+}
+
+{
+	"seed" "16"
+	"channel" "g"
+	"mask" "maps/vosges-terrain"
+	"height" "15 25"
+	"size" "18000 18000"
+	"count" "20250"
+	"model" "models/mapobjects/trees/pine6/pine6.obj"
+	"origin" "0 0 2000"
+	"classname" "misc_vegetation"
+}
+
+{
+	"seed" "17"
+	"channel" "g"
+	"mask" "maps/vosges-terrain"
+	"height" "15 25"
+	"size" "18000 18000"
+	"count" "20250"
+	"model" "models/mapobjects/trees/pine7/pine7.obj"
+	"origin" "0 0 2000"
+	"classname" "misc_vegetation"
+}
+
+{
+	"seed" "18"
+	"channel" "g"
+	"mask" "maps/vosges-terrain"
+	"height" "15 25"
+	"size" "18000 18000"
+	"count" "20250"
+	"model" "models/mapobjects/trees/pine8/pine8.obj"
+	"origin" "0 0 2000"
+	"classname" "misc_vegetation"
+}
+
+{
+	"seed" "19"
+	"channel" "g"
+	"mask" "maps/vosges-terrain"
+	"height" "15 25"
+	"size" "18000 18000"
+	"count" "20250"
+	"model" "models/mapobjects/trees/fir1/fir1.obj"
+	"origin" "0 0 2000"
+	"classname" "misc_vegetation"
+}
+
+{
+	"seed" "20"
+	"channel" "g"
+	"mask" "maps/vosges-terrain"
+	"height" "15 25"
+	"size" "18000 18000"
+	"count" "20250"
+	"model" "models/mapobjects/trees/fir2/fir2.obj"
+	"origin" "0 0 2000"
+	"classname" "misc_vegetation"
+}
+
+{
+	"seed" "1"
+	"radius" "300"
+	"spacing" "1.565"
+	"height" "0.3 0.75"
+	"size" "18000 18000"
+	"channel" "g"
+	"colormap" "textures/aces/vosges-ground"
+	"mask" "maps/vosges-grass"
+	"model" "models/mapobjects/grass/grass1/grass1.obj"
+	"origin" "0 0 2000"
+	"classname" "misc_grass"
+}
+
+{
+	"seed" "2"
+	"radius" "300"
+	"spacing" "1.565"
+	"height" "0.3 0.75"
+	"size" "18000 18000"
+	"channel" "g"
+	"colormap" "textures/aces/vosges-ground"
+	"mask" "maps/vosges-grass"
+	"model" "models/mapobjects/grass/grass2/grass2.obj"
+	"origin" "0 0 2000"
+	"classname" "misc_grass"
+}
+
+{
+	"seed" "3"
+	"radius" "300"
+	"spacing" "1.565"
+	"height" "0.3 0.75"
+	"size" "18000 18000"
+	"channel" "g"
+	"colormap" "textures/aces/vosges-ground"
+	"mask" "maps/vosges-grass"
+	"model" "models/mapobjects/grass/grass3/grass3.obj"
+	"origin" "0 0 2000"
+	"classname" "misc_grass"
+}
+
+// And the guns, from the part _guns.
+
+{
+	"classname" "func_artillery_team1"
+	"name" "Thann battery"
+	"model" "models/mapobjects/artillery/field-howitzer/field-howitzer.obj"
+	"origin" "2335 3489 1098"
+	"angle" "4"
+	"target" "thann_battery_1"
+}
+{
+	"classname" "func_artillery_team1"
+	"model" "models/mapobjects/artillery/field-howitzer/field-howitzer.obj"
+	"origin" "2337 3469 1098"
+	"angle" "4"
+	"target" "thann_battery_4"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "thann_battery_1"
+	"team" "thann_battery"
+	"origin" "3060 3845 1078"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "thann_battery_2"
+	"team" "thann_battery"
+	"origin" "3069 3725 1070"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "thann_battery_3"
+	"team" "thann_battery"
+	"origin" "3078 3606 1048"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "thann_battery_4"
+	"team" "thann_battery"
+	"origin" "3088 3486 1034"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "thann_battery_5"
+	"team" "thann_battery"
+	"origin" "3097 3366 1006"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "thann_battery_6"
+	"team" "thann_battery"
+	"origin" "3106 3247 983"
+}
+
+{
+	"classname" "func_artillery_team1"
+	"name" "Hartmannswillerkopf heavy battery"
+	"model" "models/mapobjects/artillery/heavy-howitzer/heavy-howitzer.obj"
+	"origin" "2093 468 847"
+	"angle" "348"
+	"target" "hartmannswillerkopf_heavy_battery_1"
+}
+{
+	"classname" "func_artillery_team1"
+	"model" "models/mapobjects/artillery/heavy-howitzer/heavy-howitzer.obj"
+	"origin" "2089 449 847"
+	"angle" "348"
+	"target" "hartmannswillerkopf_heavy_battery_4"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "hartmannswillerkopf_heavy_battery_1"
+	"team" "hartmannswillerkopf_heavy_battery"
+	"origin" "2887 613 862"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "hartmannswillerkopf_heavy_battery_2"
+	"team" "hartmannswillerkopf_heavy_battery"
+	"origin" "2863 495 860"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "hartmannswillerkopf_heavy_battery_3"
+	"team" "hartmannswillerkopf_heavy_battery"
+	"origin" "2839 378 852"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "hartmannswillerkopf_heavy_battery_4"
+	"team" "hartmannswillerkopf_heavy_battery"
+	"origin" "2816 260 839"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "hartmannswillerkopf_heavy_battery_5"
+	"team" "hartmannswillerkopf_heavy_battery"
+	"origin" "2792 142 828"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "hartmannswillerkopf_heavy_battery_6"
+	"team" "hartmannswillerkopf_heavy_battery"
+	"origin" "2768 25 819"
+}
+
+{
+	"classname" "func_artillery_team1"
+	"name" "Aspach battery"
+	"model" "models/mapobjects/artillery/field-howitzer/field-howitzer.obj"
+	"origin" "2714 -2972 803"
+	"angle" "21"
+	"target" "aspach_battery_1"
+}
+{
+	"classname" "func_artillery_team1"
+	"model" "models/mapobjects/artillery/field-howitzer/field-howitzer.obj"
+	"origin" "2721 -2991 803"
+	"angle" "21"
+	"target" "aspach_battery_4"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "aspach_battery_1"
+	"team" "aspach_battery"
+	"origin" "3302 -2418 802"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "aspach_battery_2"
+	"team" "aspach_battery"
+	"origin" "3346 -2530 794"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "aspach_battery_3"
+	"team" "aspach_battery"
+	"origin" "3390 -2642 791"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "aspach_battery_4"
+	"team" "aspach_battery"
+	"origin" "3434 -2753 799"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "aspach_battery_5"
+	"team" "aspach_battery"
+	"origin" "3478 -2865 791"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "aspach_battery_6"
+	"team" "aspach_battery"
+	"origin" "3522 -2977 791"
+}
+
+{
+	"classname" "func_artillery_team1"
+	"name" "Burnhaupt heavy battery"
+	"model" "models/mapobjects/artillery/heavy-howitzer/heavy-howitzer.obj"
+	"origin" "3117 -5620 800"
+	"angle" "2"
+	"target" "burnhaupt_heavy_battery_1"
+}
+{
+	"classname" "func_artillery_team1"
+	"model" "models/mapobjects/artillery/heavy-howitzer/heavy-howitzer.obj"
+	"origin" "3118 -5640 800"
+	"angle" "2"
+	"target" "burnhaupt_heavy_battery_4"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "burnhaupt_heavy_battery_1"
+	"team" "burnhaupt_heavy_battery"
+	"origin" "3854 -5288 791"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "burnhaupt_heavy_battery_2"
+	"team" "burnhaupt_heavy_battery"
+	"origin" "3859 -5408 792"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "burnhaupt_heavy_battery_3"
+	"team" "burnhaupt_heavy_battery"
+	"origin" "3864 -5528 795"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "burnhaupt_heavy_battery_4"
+	"team" "burnhaupt_heavy_battery"
+	"origin" "3869 -5648 795"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "burnhaupt_heavy_battery_5"
+	"team" "burnhaupt_heavy_battery"
+	"origin" "3875 -5767 792"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "burnhaupt_heavy_battery_6"
+	"team" "burnhaupt_heavy_battery"
+	"origin" "3880 -5887 791"
+}
+
+{
+	"classname" "func_artillery_team2"
+	"name" "Uffholtz battery"
+	"model" "models/mapobjects/artillery/field-howitzer/field-howitzer.obj"
+	"origin" "3931 3611 936"
+	"angle" "184"
+	"target" "uffholtz_battery_1"
+}
+{
+	"classname" "func_artillery_team2"
+	"model" "models/mapobjects/artillery/field-howitzer/field-howitzer.obj"
+	"origin" "3932 3591 936"
+	"angle" "184"
+	"target" "uffholtz_battery_4"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "uffholtz_battery_1"
+	"team" "uffholtz_battery"
+	"origin" "2761 3822 1132"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "uffholtz_battery_2"
+	"team" "uffholtz_battery"
+	"origin" "2770 3702 1109"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "uffholtz_battery_3"
+	"team" "uffholtz_battery"
+	"origin" "2779 3583 1077"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "uffholtz_battery_4"
+	"team" "uffholtz_battery"
+	"origin" "2789 3463 1030"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "uffholtz_battery_5"
+	"team" "uffholtz_battery"
+	"origin" "2798 3344 976"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "uffholtz_battery_6"
+	"team" "uffholtz_battery"
+	"origin" "2807 3224 952"
+}
+
+{
+	"classname" "func_artillery_team2"
+	"name" "Cernay heavy battery"
+	"model" "models/mapobjects/artillery/heavy-howitzer/heavy-howitzer.obj"
+	"origin" "3660 149 796"
+	"angle" "168"
+	"target" "cernay_heavy_battery_1"
+}
+{
+	"classname" "func_artillery_team2"
+	"model" "models/mapobjects/artillery/heavy-howitzer/heavy-howitzer.obj"
+	"origin" "3656 130 796"
+	"angle" "168"
+	"target" "cernay_heavy_battery_4"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "cernay_heavy_battery_1"
+	"team" "cernay_heavy_battery"
+	"origin" "2593 673 869"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "cernay_heavy_battery_2"
+	"team" "cernay_heavy_battery"
+	"origin" "2569 555 863"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "cernay_heavy_battery_3"
+	"team" "cernay_heavy_battery"
+	"origin" "2545 437 851"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "cernay_heavy_battery_4"
+	"team" "cernay_heavy_battery"
+	"origin" "2522 320 831"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "cernay_heavy_battery_5"
+	"team" "cernay_heavy_battery"
+	"origin" "2498 202 832"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "cernay_heavy_battery_6"
+	"team" "cernay_heavy_battery"
+	"origin" "2474 85 830"
+}
+
+{
+	"classname" "func_artillery_team2"
+	"name" "Wittelsheim battery"
+	"model" "models/mapobjects/artillery/field-howitzer/field-howitzer.obj"
+	"origin" "3831 -2533 797"
+	"angle" "201"
+	"target" "wittelsheim_battery_1"
+}
+{
+	"classname" "func_artillery_team2"
+	"model" "models/mapobjects/artillery/field-howitzer/field-howitzer.obj"
+	"origin" "3838 -2551 797"
+	"angle" "201"
+	"target" "wittelsheim_battery_4"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "wittelsheim_battery_1"
+	"team" "wittelsheim_battery"
+	"origin" "3023 -2528 802"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "wittelsheim_battery_2"
+	"team" "wittelsheim_battery"
+	"origin" "3067 -2640 802"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "wittelsheim_battery_3"
+	"team" "wittelsheim_battery"
+	"origin" "3111 -2751 801"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "wittelsheim_battery_4"
+	"team" "wittelsheim_battery"
+	"origin" "3155 -2863 801"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "wittelsheim_battery_5"
+	"team" "wittelsheim_battery"
+	"origin" "3199 -2975 805"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "wittelsheim_battery_6"
+	"team" "wittelsheim_battery"
+	"origin" "3243 -3086 793"
+}
+
+{
+	"classname" "func_artillery_team2"
+	"name" "Ensisheim heavy battery"
+	"model" "models/mapobjects/artillery/heavy-howitzer/heavy-howitzer.obj"
+	"origin" "4316 -5568 790"
+	"angle" "182"
+	"target" "ensisheim_heavy_battery_1"
+}
+{
+	"classname" "func_artillery_team2"
+	"model" "models/mapobjects/artillery/heavy-howitzer/heavy-howitzer.obj"
+	"origin" "4317 -5588 790"
+	"angle" "182"
+	"target" "ensisheim_heavy_battery_4"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "ensisheim_heavy_battery_1"
+	"team" "ensisheim_heavy_battery"
+	"origin" "3554 -5301 793"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "ensisheim_heavy_battery_2"
+	"team" "ensisheim_heavy_battery"
+	"origin" "3559 -5421 795"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "ensisheim_heavy_battery_3"
+	"team" "ensisheim_heavy_battery"
+	"origin" "3564 -5541 800"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "ensisheim_heavy_battery_4"
+	"team" "ensisheim_heavy_battery"
+	"origin" "3570 -5661 798"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "ensisheim_heavy_battery_5"
+	"team" "ensisheim_heavy_battery"
+	"origin" "3575 -5780 794"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "ensisheim_heavy_battery_6"
+	"team" "ensisheim_heavy_battery"
+	"origin" "3580 -5900 799"
+}
+
+
+{
+	"classname" "func_flak_team1"
+	"origin" "2194 4253 1281"
+	"angle" "29"
+}
+
+{
+	"classname" "func_flak_team1"
+	"origin" "1891 -22 862"
+	"angle" "348"
+}
+
+{
+	"classname" "func_flak_team1"
+	"origin" "2985 -4647 796"
+	"angle" "11"
+}
+
+{
+	"classname" "func_machine_gun_nest_team1"
+	"origin" "1125 6308 1187"
+	"angle" "45"
+}
+
+{
+	"classname" "func_machine_gun_nest_team1"
+	"origin" "2571 2910 1020"
+	"angle" "357"
+}
+
+{
+	"classname" "func_machine_gun_nest_team1"
+	"origin" "2353 -1286 806"
+	"angle" "6"
+}
+
+{
+	"classname" "func_machine_gun_nest_team1"
+	"origin" "3303 -5291 794"
+	"angle" "2"
+}
+
+{
+	"classname" "func_flak_team2"
+	"origin" "3508 4776 1184"
+	"angle" "209"
+}
+
+{
+	"classname" "func_flak_team2"
+	"origin" "3223 -497 802"
+	"angle" "168"
+}
+
+{
+	"classname" "func_flak_team2"
+	"origin" "4397 -4569 788"
+	"angle" "191"
+}
+
+{
+	"classname" "func_machine_gun_nest_team2"
+	"origin" "1691 6874 1100"
+	"angle" "225"
+}
+
+{
+	"classname" "func_machine_gun_nest_team2"
+	"origin" "3370 2878 931"
+	"angle" "177"
+}
+
+{
+	"classname" "func_machine_gun_nest_team2"
+	"origin" "3148 -1196 800"
+	"angle" "186"
+}
+
+{
+	"classname" "func_machine_gun_nest_team2"
+	"origin" "4103 -5256 790"
+	"angle" "182"
+}
