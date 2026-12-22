@@ -549,7 +549,6 @@
 "size" "16224 16224"
 "height" "0.3 0.75"
 "spacing" "1.565"
-"radius" "300"
 "seed" "1"
 }
 // entity 59
@@ -563,7 +562,6 @@
 "size" "16224 16224"
 "height" "0.3 0.75"
 "spacing" "1.565"
-"radius" "300"
 "seed" "2"
 }
 // entity 60
@@ -577,7 +575,6 @@
 "size" "16224 16224"
 "height" "0.3 0.75"
 "spacing" "1.565"
-"radius" "300"
 "seed" "3"
 }
 // entity 61
