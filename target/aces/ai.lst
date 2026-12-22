@@ -169,6 +169,36 @@
 	awareness 0.5
 }
 {
+	name Baker
+	skin pilot/default
+	aircraft raf-be12/default
+	team "Entente"
+	guid 3d4d0529-37d7-498d-bc2b-4e1dc2c5a94e
+	skill 0.55
+	aggression 0.55
+	awareness 0.5
+}
+{
+	name Carline
+	skin pilot/default
+	aircraft raf-be12/default
+	team "Entente"
+	guid 3a94730a-8133-4fec-93ae-2499079dcb00
+	skill 0.5
+	aggression 0.5
+	awareness 0.45
+}
+{
+	name Fenwick
+	skin pilot/default
+	aircraft raf-be12/default
+	team "Entente"
+	guid 41a69c17-2e07-4e0c-9276-f8077a0d5f00
+	skill 0.45
+	aggression 0.5
+	awareness 0.45
+}
+{
 	name Brown
 	skin pilot/default
 	aircraft sopwith-camel/brown
