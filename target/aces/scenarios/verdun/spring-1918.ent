@@ -1,16 +1,16 @@
-// Verdun, spring 1916: a scenario on verdun.
+// Verdun, spring 1918: a scenario on verdun.
 //
-// The Germans attacked on the 21st of February, and by the spring the air over Verdun was the first great battle of the air
-// war: Falkenhayn had gathered his Fokker Eindeckers over the sector to sweep the French from it, and the French answered with
-// the escadrilles of Commandant de Rose, who flew the little Nieuport 11, the Bébé, and from the spring the Nieuport 17. The
-// kite balloons that spotted for the guns were the prize: Charles Nungesser and Jean Navarre hunted them at dawn, and the
-// German balloon companies hauled them down as the Nieuports came.
+// The Germans' spring offensives of 1918 were fought far to the west, and the Verdun sector, quiet since 1916, was a place
+// to rest and to train: the first American pursuit squadrons, the 94th and the 95th, flew their Nieuport 28s from Toul
+// that April, and the French beside them flew the SPAD S.XIII. The Germans, who had the new Fokker D.VII from the
+// spring and the Fokker Dr.I of the last year, flew to meet them, and the kite balloons, which the artillery on both
+// sides still depended on, were the prize.
 //
-// A dawn in April, the air cold and clear, the wind light from the west.
+// A dawn in May, the air cold and clear, the wind light from the west.
 //
-// - The Entente: the Nieuport 11, the Bébé, and the Nieuport 17, from the spring; and the Caudron G.4, the French two-seater.
-// - The Central Powers: the Fokker E.III, the Eindecker; the Albatros C.III, which reached the front in December 1915, and the
-//   Albatros B.II, which it was replacing.
+// - The Entente: the SPAD S.XIII; the Nieuport 28; and the Breguet 14, the French two-seater.
+// - The Central Powers: the Fokker D.VII; the Fokker Dr.I and the Albatros D.V, which still flew in the second line; the Pfalz D.III;
+//   and the Albatros B.II, which stands in for the two-seaters.
 //
 // Mission, Balloon Bust: the kite balloons, two to a team, are its members, each worth 5 objective points when an enemy pilot
 // downs it; four complete it.
@@ -23,7 +23,7 @@
 
 {
 	"classname" "worldspawn"
-	"message" "Balloon Bust: Spring 1916"
+	"message" "Balloon Bust: Spring 1918"
 	"objective_limit" "20"
 	"brief" "Bring down the kite balloons, both teams'.
 Each one an enemy pilot downs scores 5 objective points for their team.
@@ -38,8 +38,8 @@ Four completes the objective; 20 objective points ends the match."
 	"clouds" "0.2"
 	"cloud_base" "2000"
 	"cloud_top" "2600"
-	"cloud_seed" "1916"
-	"ai" "Nungesser Navarre Boelcke Immelmann"
+	"cloud_seed" "1918"
+	"ai" "Luke Rickenbacker Fonck Udet Lothar Loewenhardt"
 }
 
 {
@@ -86,7 +86,7 @@ Four completes the objective; 20 objective points ends the match."
 	"targetname" "air_west"
 	"name" "Air start over the Meuse"
 	"origin" "-500 -200 1400"
-	"aircraft" "nieuport-11 nieuport-17"
+	"aircraft" "spad-s13 nieuport-28"
 }
 
 {
@@ -150,7 +150,7 @@ Four completes the objective; 20 objective points ends the match."
 	"targetname" "air_east"
 	"name" "Air start over the Woevre"
 	"origin" "2400 600 1400"
-	"aircraft" "fokker-e3"
+	"aircraft" "fokker-d7 fokker-dr1"
 }
 
 {
@@ -219,7 +219,7 @@ Four completes the objective; 20 objective points ends the match."
 	"origin" "-4125 -4125 315"
 	"mins" "-375 -187.5 -5"
 	"maxs" "375 187.5 25"
-	"aircraft" "nieuport-11 nieuport-17"
+	"aircraft" "nieuport-28 spad-s13"
 }
 
 {
@@ -315,7 +315,7 @@ Four completes the objective; 20 objective points ends the match."
 	"origin" "-3187.5 4687.5 226"
 	"mins" "-375 -187.5 -5"
 	"maxs" "375 187.5 25"
-	"aircraft" "nieuport-17"
+	"aircraft" "spad-s13"
 }
 
 {
@@ -411,7 +411,7 @@ Four completes the objective; 20 objective points ends the match."
 	"origin" "-4312.5 -375 198"
 	"mins" "-375 -187.5 -5"
 	"maxs" "375 187.5 25"
-	"aircraft" "caudron-g4 nieuport-11"
+	"aircraft" "breguet-14 nieuport-28"
 }
 
 {
@@ -507,7 +507,7 @@ Four completes the objective; 20 objective points ends the match."
 	"origin" "-3562.5 2062.5 306"
 	"mins" "-375 -187.5 -5"
 	"maxs" "375 187.5 25"
-	"aircraft" "caudron-g4 nieuport-17"
+	"aircraft" "breguet-14 spad-s13"
 }
 
 {
@@ -603,7 +603,7 @@ Four completes the objective; 20 objective points ends the match."
 	"origin" "4125 3750 264"
 	"mins" "-375 -187.5 -5"
 	"maxs" "375 187.5 25"
-	"aircraft" "fokker-e3"
+	"aircraft" "fokker-d7"
 }
 
 {
@@ -699,7 +699,7 @@ Four completes the objective; 20 objective points ends the match."
 	"origin" "4875 1125 232"
 	"mins" "-375 -187.5 -5"
 	"maxs" "375 187.5 25"
-	"aircraft" "fokker-e3"
+	"aircraft" "fokker-d7 fokker-dr1"
 }
 
 {
@@ -795,7 +795,7 @@ Four completes the objective; 20 objective points ends the match."
 	"origin" "4500 -937.5 276"
 	"mins" "-375 -187.5 -5"
 	"maxs" "375 187.5 25"
-	"aircraft" "albatros-c3 fokker-e3"
+	"aircraft" "pfalz-d3 albatros-d5"
 }
 
 {
@@ -891,7 +891,7 @@ Four completes the objective; 20 objective points ends the match."
 	"origin" "3000 -4687.5 232"
 	"mins" "-375 -187.5 -5"
 	"maxs" "375 187.5 25"
-	"aircraft" "albatros-b2 albatros-c3"
+	"aircraft" "albatros-b2 albatros-d5 fokker-d7"
 }
 
 {
