@@ -1,0 +1,30 @@
+Vosges, maps/vosges.bsp, is 18 km of the southern Vosges about the Hartmannswillerkopf, from the Thur valley
+above Thann to the plain east of Cernay, and south across the Ochsenfeld to the Doller. It is drawn from the
+surveys of IGN, France's national mapping agency, as they are today, painted into the layers of vosges.xcf and
+built from them.
+
+Its ground is IGN's RGE ALTI, the terrain model of 1 m, fetched from the Géoplateforme's map service,
+https://data.geopf.fr/wms-r, layer ELEVATION.ELEVATIONGRIDCOVERAGE.HIGHRES, on 2026-12-22, on the service's own
+grid of latitude and longitude, and laid bilinearly onto the map's square: 18 km about the point (1008682,
+6754023) of Lambert-93, turned 2.99 degrees so that up is true north.
+
+Its woods, roads, water, towns and villages are drawn from IGN's BD TOPO, fetched from the Géoplateforme's
+feature service, https://data.geopf.fr/wfs/ows, on the same day, its features last updated 2026-09-18:
+
+  the woods, from its zones of vegetation, by their kind;
+  the roads, from its sections of road of importance 1 to 4, without the motorway, its slip roads and the
+    dual carriageways outside the towns, which are not of the war's time, and the towns' streets within them;
+  the water, from its surfaces of water and its lakes of 0.3 ha or more, and the Thur, the Doller and the
+    canal from Thann to Cernay along their courses;
+  the towns, from where its houses stand densest;
+  the villages, at their churches.
+
+The map is not the land as IGN surveys it. Its eight airfields are levelled; six ponds are dammed in its side
+valleys, and their dams raised; its front is painted, and the woods cleared from it; and its buildings are aces's
+own models, which stand along the roads of its towns and villages. Its roads and lakes are today's, but for the
+motorway: the Lac de Michelbach is a reservoir of the 1980s, and the lakes of the Thur's plain are gravel pits.
+
+The front is drawn by hand through the line the armies held from 1915, across the summit of the
+Hartmannswillerkopf. It is not a survey of the trenches.
+
+docs/maps-vosges.license.txt gives the licence of IGN's data, under which the map is shared.
