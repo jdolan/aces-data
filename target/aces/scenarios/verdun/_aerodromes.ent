@@ -1,0 +1,764 @@
+// Verdun's ground fields, a part for the scenario editor to import: the eight flats that the map's heightmap levels,
+// four to a team, each with its eight spawn points, four hangars and a windsock. None keeps an aircraft, so each is
+// idle until a scenario gives it an `aircraft` list. A field takes off toward the front. A scenario may move or resize it.
+
+{
+	"classname" "func_aerodrome_team1"
+	"targetname" "f1"
+	"name" "Vadelaincourt"
+	"origin" "-4125 -4125 315"
+	"mins" "-375 -187.5 -5"
+	"maxs" "375 187.5 25"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "f1"
+	"origin" "-4453.13 -4264.86 317"
+	"angles" "0 3 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "f1"
+	"origin" "-4454.96 -4229.91 317"
+	"angles" "0 3 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "f1"
+	"origin" "-4456.79 -4194.96 317"
+	"angles" "0 3 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "f1"
+	"origin" "-4458.63 -4160.01 317"
+	"angles" "0 3 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "f1"
+	"origin" "-4460.46 -4125.06 317"
+	"angles" "0 3 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "f1"
+	"origin" "-4462.29 -4090.1 317"
+	"angles" "0 3 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "f1"
+	"origin" "-4464.12 -4055.15 317"
+	"angles" "0 3 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "f1"
+	"origin" "-4465.95 -4020.2 317"
+	"angles" "0 3 0"
+}
+
+{
+	"classname" "misc_hangar"
+	"origin" "-4474.02 -4248.44 315"
+	"angle" "0"
+}
+
+{
+	"classname" "misc_hangar"
+	"origin" "-4477.68 -4178.53 315"
+	"angle" "0"
+}
+
+{
+	"classname" "misc_hangar"
+	"origin" "-4481.35 -4108.63 315"
+	"angle" "0"
+}
+
+{
+	"classname" "misc_hangar"
+	"origin" "-4485.01 -4038.72 315"
+	"angle" "0"
+}
+
+{
+	"classname" "misc_windsock"
+	"origin" "-4275.28 -3932.6 315"
+	"angle" "3"
+}
+
+{
+	"classname" "func_aerodrome_team1"
+	"targetname" "f2"
+	"name" "Dugny"
+	"origin" "-3187.5 4687.5 226"
+	"mins" "-375 -187.5 -5"
+	"maxs" "375 187.5 25"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "f2"
+	"origin" "-3499.21 4514.1 228"
+	"angles" "0 9 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "f2"
+	"origin" "-3504.69 4548.67 228"
+	"angles" "0 9 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "f2"
+	"origin" "-3510.16 4583.24 228"
+	"angles" "0 9 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "f2"
+	"origin" "-3515.64 4617.81 228"
+	"angles" "0 9 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "f2"
+	"origin" "-3521.11 4652.38 228"
+	"angles" "0 9 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "f2"
+	"origin" "-3526.59 4686.95 228"
+	"angles" "0 9 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "f2"
+	"origin" "-3532.06 4721.52 228"
+	"angles" "0 9 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "f2"
+	"origin" "-3537.54 4756.09 228"
+	"angles" "0 9 0"
+}
+
+{
+	"classname" "misc_hangar"
+	"origin" "-3521.7 4528.26 226"
+	"angle" "0"
+}
+
+{
+	"classname" "misc_hangar"
+	"origin" "-3532.65 4597.4 226"
+	"angle" "0"
+}
+
+{
+	"classname" "misc_hangar"
+	"origin" "-3543.6 4666.53 226"
+	"angle" "0"
+}
+
+{
+	"classname" "misc_hangar"
+	"origin" "-3554.55 4735.67 226"
+	"angle" "0"
+}
+
+{
+	"classname" "misc_windsock"
+	"origin" "-3357.06 4863.14 226"
+	"angle" "9"
+}
+
+{
+	"classname" "func_aerodrome_team1"
+	"targetname" "f3"
+	"name" "Souilly"
+	"origin" "-4312.5 -375 198"
+	"mins" "-375 -187.5 -5"
+	"maxs" "375 187.5 25"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "f3"
+	"origin" "-4669.19 -375.54 200"
+	"angles" "0 340 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "f3"
+	"origin" "-4657.22 -342.65 200"
+	"angles" "0 340 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "f3"
+	"origin" "-4645.25 -309.76 200"
+	"angles" "0 340 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "f3"
+	"origin" "-4633.28 -276.87 200"
+	"angles" "0 340 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "f3"
+	"origin" "-4621.31 -243.98 200"
+	"angles" "0 340 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "f3"
+	"origin" "-4609.34 -211.09 200"
+	"angles" "0 340 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "f3"
+	"origin" "-4597.37 -178.2 200"
+	"angles" "0 340 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "f3"
+	"origin" "-4585.4 -145.31 200"
+	"angles" "0 340 0"
+}
+
+{
+	"classname" "misc_hangar"
+	"origin" "-4682 -352.25 198"
+	"angle" "0"
+}
+
+{
+	"classname" "misc_hangar"
+	"origin" "-4658.06 -286.47 198"
+	"angle" "0"
+}
+
+{
+	"classname" "misc_hangar"
+	"origin" "-4634.12 -220.69 198"
+	"angle" "0"
+}
+
+{
+	"classname" "misc_hangar"
+	"origin" "-4610.18 -154.92 198"
+	"angle" "0"
+}
+
+{
+	"classname" "misc_windsock"
+	"origin" "-4375.65 -139.18 198"
+	"angle" "340"
+}
+
+{
+	"classname" "func_aerodrome_team1"
+	"targetname" "f4"
+	"name" "Lemmes"
+	"origin" "-3562.5 2062.5 306"
+	"mins" "-375 -187.5 -5"
+	"maxs" "375 187.5 25"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "f4"
+	"origin" "-3912.54 1993.91 308"
+	"angles" "0 351 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "f4"
+	"origin" "-3907.06 2028.48 308"
+	"angles" "0 351 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "f4"
+	"origin" "-3901.59 2063.05 308"
+	"angles" "0 351 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "f4"
+	"origin" "-3896.11 2097.62 308"
+	"angles" "0 351 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "f4"
+	"origin" "-3890.64 2132.19 308"
+	"angles" "0 351 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "f4"
+	"origin" "-3885.16 2166.76 308"
+	"angles" "0 351 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "f4"
+	"origin" "-3879.69 2201.33 308"
+	"angles" "0 351 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "f4"
+	"origin" "-3874.21 2235.9 308"
+	"angles" "0 351 0"
+}
+
+{
+	"classname" "misc_hangar"
+	"origin" "-3929.55 2014.33 306"
+	"angle" "0"
+}
+
+{
+	"classname" "misc_hangar"
+	"origin" "-3918.6 2083.47 306"
+	"angle" "0"
+}
+
+{
+	"classname" "misc_hangar"
+	"origin" "-3907.65 2152.6 306"
+	"angle" "0"
+}
+
+{
+	"classname" "misc_hangar"
+	"origin" "-3896.7 2221.74 306"
+	"angle" "0"
+}
+
+{
+	"classname" "misc_windsock"
+	"origin" "-3669.49 2281.94 306"
+	"angle" "351"
+}
+
+{
+	"classname" "func_aerodrome_team2"
+	"targetname" "g1"
+	"name" "Brieulles"
+	"origin" "4125 3750 264"
+	"mins" "-375 -187.5 -5"
+	"maxs" "375 187.5 25"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "g1"
+	"origin" "4397.9 3979.69 266"
+	"angles" "0 200 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "g1"
+	"origin" "4409.87 3946.8 266"
+	"angles" "0 200 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "g1"
+	"origin" "4421.84 3913.91 266"
+	"angles" "0 200 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "g1"
+	"origin" "4433.81 3881.02 266"
+	"angles" "0 200 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "g1"
+	"origin" "4445.78 3848.13 266"
+	"angles" "0 200 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "g1"
+	"origin" "4457.75 3815.24 266"
+	"angles" "0 200 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "g1"
+	"origin" "4469.72 3782.35 266"
+	"angles" "0 200 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "g1"
+	"origin" "4481.69 3749.46 266"
+	"angles" "0 200 0"
+}
+
+{
+	"classname" "misc_hangar"
+	"origin" "4422.68 3970.08 264"
+	"angle" "180"
+}
+
+{
+	"classname" "misc_hangar"
+	"origin" "4446.62 3904.31 264"
+	"angle" "180"
+}
+
+{
+	"classname" "misc_hangar"
+	"origin" "4470.56 3838.53 264"
+	"angle" "180"
+}
+
+{
+	"classname" "misc_hangar"
+	"origin" "4494.5 3772.75 264"
+	"angle" "180"
+}
+
+{
+	"classname" "misc_windsock"
+	"origin" "4324.96 3609.94 264"
+	"angle" "200"
+}
+
+{
+	"classname" "func_aerodrome_team2"
+	"targetname" "g2"
+	"name" "Dun-sur-Meuse"
+	"origin" "4875 1125 232"
+	"mins" "-375 -187.5 -5"
+	"maxs" "375 187.5 25"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "g2"
+	"origin" "5226.18 1187.47 234"
+	"angles" "0 170 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "g2"
+	"origin" "5220.1 1153 234"
+	"angles" "0 170 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "g2"
+	"origin" "5214.03 1118.53 234"
+	"angles" "0 170 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "g2"
+	"origin" "5207.95 1084.06 234"
+	"angles" "0 170 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "g2"
+	"origin" "5201.87 1049.59 234"
+	"angles" "0 170 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "g2"
+	"origin" "5195.79 1015.13 234"
+	"angles" "0 170 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "g2"
+	"origin" "5189.72 980.66 234"
+	"angles" "0 170 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "g2"
+	"origin" "5183.64 946.19 234"
+	"angles" "0 170 0"
+}
+
+{
+	"classname" "misc_hangar"
+	"origin" "5242.84 1166.76 232"
+	"angle" "180"
+}
+
+{
+	"classname" "misc_hangar"
+	"origin" "5230.68 1097.82 232"
+	"angle" "180"
+}
+
+{
+	"classname" "misc_hangar"
+	"origin" "5218.53 1028.89 232"
+	"angle" "180"
+}
+
+{
+	"classname" "misc_hangar"
+	"origin" "5206.37 959.95 232"
+	"angle" "180"
+}
+
+{
+	"classname" "misc_windsock"
+	"origin" "4978.14 903.73 232"
+	"angle" "170"
+}
+
+{
+	"classname" "func_aerodrome_team2"
+	"targetname" "g3"
+	"name" "Mangiennes"
+	"origin" "4500 -937.5 276"
+	"mins" "-375 -187.5 -5"
+	"maxs" "375 187.5 25"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "g3"
+	"origin" "4856.69 -936.96 278"
+	"angles" "0 160 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "g3"
+	"origin" "4844.72 -969.85 278"
+	"angles" "0 160 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "g3"
+	"origin" "4832.75 -1002.74 278"
+	"angles" "0 160 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "g3"
+	"origin" "4820.78 -1035.63 278"
+	"angles" "0 160 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "g3"
+	"origin" "4808.81 -1068.52 278"
+	"angles" "0 160 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "g3"
+	"origin" "4796.84 -1101.41 278"
+	"angles" "0 160 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "g3"
+	"origin" "4784.87 -1134.3 278"
+	"angles" "0 160 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "g3"
+	"origin" "4772.9 -1167.19 278"
+	"angles" "0 160 0"
+}
+
+{
+	"classname" "misc_hangar"
+	"origin" "4869.5 -960.25 276"
+	"angle" "180"
+}
+
+{
+	"classname" "misc_hangar"
+	"origin" "4845.56 -1026.03 276"
+	"angle" "180"
+}
+
+{
+	"classname" "misc_hangar"
+	"origin" "4821.62 -1091.81 276"
+	"angle" "180"
+}
+
+{
+	"classname" "misc_hangar"
+	"origin" "4797.68 -1157.58 276"
+	"angle" "180"
+}
+
+{
+	"classname" "misc_windsock"
+	"origin" "4563.15 -1173.32 276"
+	"angle" "160"
+}
+
+{
+	"classname" "func_aerodrome_team2"
+	"targetname" "g4"
+	"name" "Spincourt"
+	"origin" "3000 -4687.5 232"
+	"mins" "-375 -187.5 -5"
+	"maxs" "375 187.5 25"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "g4"
+	"origin" "3356.69 -4686.96 234"
+	"angles" "0 160 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "g4"
+	"origin" "3344.72 -4719.85 234"
+	"angles" "0 160 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "g4"
+	"origin" "3332.75 -4752.74 234"
+	"angles" "0 160 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "g4"
+	"origin" "3320.78 -4785.63 234"
+	"angles" "0 160 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "g4"
+	"origin" "3308.81 -4818.52 234"
+	"angles" "0 160 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "g4"
+	"origin" "3296.84 -4851.41 234"
+	"angles" "0 160 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "g4"
+	"origin" "3284.87 -4884.3 234"
+	"angles" "0 160 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "g4"
+	"origin" "3272.9 -4917.19 234"
+	"angles" "0 160 0"
+}
+
+{
+	"classname" "misc_hangar"
+	"origin" "3369.5 -4710.25 232"
+	"angle" "180"
+}
+
+{
+	"classname" "misc_hangar"
+	"origin" "3345.56 -4776.03 232"
+	"angle" "180"
+}
+
+{
+	"classname" "misc_hangar"
+	"origin" "3321.62 -4841.81 232"
+	"angle" "180"
+}
+
+{
+	"classname" "misc_hangar"
+	"origin" "3297.68 -4907.58 232"
+	"angle" "180"
+}
+
+{
+	"classname" "misc_windsock"
+	"origin" "3063.15 -4923.32 232"
+	"angle" "160"
+}
+

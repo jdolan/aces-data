@@ -1,0 +1,15 @@
+// Verdun's sun, a part for the scenario editor to import: the sun's light and the target that it shines at.
+
+{
+	"intensity" "1.0"
+	"color" "1 0.95 0.85"
+	"target" "sun"
+	"origin" "0 0 4000"
+	"classname" "light_sun"
+}
+
+{
+	"targetname" "sun"
+	"origin" "0 0 0"
+	"classname" "info_null"
+}
