@@ -33,20 +33,20 @@
 	scenario night-1918
 }
 
-// And verdun, which plays as it was built, and then its four scenarios, as cappy's do: the balloon bust of spring 1916 at dawn, the
-// war on the Western Front of summer 1916 in the afternoon, the combat patrol of autumn 1916 in the late morning, and the
-// aerodrome raid of winter 1917 at dusk.
+// And verdun, which plays as it was built, and then its four scenarios, as cappy's do: the balloon bust of spring 1918 at dawn, the
+// war on the Western Front of summer 1918 in the afternoon, the combat patrol of autumn 1916 in the late morning, and the
+// aerodrome raid of winter 1917 at dusk. Two of them are of the late war, where the best aircraft fly.
 
 {
 	name verdun
 }
 {
 	name verdun
-	scenario spring-1916
+	scenario spring-1918
 }
 {
 	name verdun
-	scenario summer-1916
+	scenario summer-1918
 }
 {
 	name verdun
