@@ -1844,3 +1844,34 @@ The first team to 40 objective points wins. Kills count toward your score, not t
 	"origin" "5701.5 -6900.8 562"
 	"angle" "180"
 }
+
+// The Albatros C.III sortie: the C.III, the Germans' armed two-seater of the winter, bombed as it spotted. It
+// carries nine 10 kg bombs, and its window is winter 1916 to spring 1917. From Peronne it flies to the lines
+// at 1,500 m and spots from them, for a minute, for the guns; then it goes down to 1,000 m over the Entente's
+// Chuignes battery and bombs it, and goes home. It is a scripted flight, so that the roster's pilots do not fly it.
+{
+	"classname" "info_waypoint"
+	"targetname" "c3_spot"
+	"target" "c3_bomb"
+	"origin" "-1200 2200 1500"
+	"spawnflags" "2"
+	"wait" "60"
+	"points" "5"
+}
+{
+	"classname" "info_waypoint"
+	"targetname" "c3_bomb"
+	"origin" "-4054 2870 1000"
+	"spawnflags" "1"
+	"radius" "250"
+}
+{
+	"classname" "info_flight"
+	"name" "the Albatros C.III sortie"
+	"aerodrome" "Peronne"
+	"target" "c3_spot"
+	"aircraft" "albatros-c3"
+	"count" "1"
+	"delay" "150"
+	"respawn" "300"
+}
