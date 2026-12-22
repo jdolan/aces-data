@@ -1,0 +1,571 @@
+// Cappy's ground fields, a part for the scenario editor to import: the eight flats that the map's heightmap levels,
+// four to a team, each with its eight spawn points and its windsock. None keeps an aircraft, so each is idle until a
+// scenario gives it an `aircraft` list. A field is a point with mins and maxs, so a scenario may move or resize it.
+
+{
+	"classname" "func_aerodrome_team1"
+	"targetname" "bertangles"
+	"name" "Bertangles"
+	"origin" "-6821.5 3318.5 524"
+	"mins" "-368.73 -184.36 -5"
+	"maxs" "368.73 184.36 25"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "bertangles"
+	"origin" "-7150.23 3196 526"
+	"angles" "0 0 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "bertangles"
+	"origin" "-7150.23 3231 526"
+	"angles" "0 0 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "bertangles"
+	"origin" "-7150.23 3266 526"
+	"angles" "0 0 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "bertangles"
+	"origin" "-7150.23 3301 526"
+	"angles" "0 0 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "bertangles"
+	"origin" "-7150.23 3336 526"
+	"angles" "0 0 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "bertangles"
+	"origin" "-7150.23 3371 526"
+	"angles" "0 0 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "bertangles"
+	"origin" "-7150.23 3406 526"
+	"angles" "0 0 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "bertangles"
+	"origin" "-7150.23 3441 526"
+	"angles" "0 0 0"
+}
+
+{
+	"classname" "misc_windsock"
+	"origin" "-6950.2 3514.9 524"
+	"angle" "0"
+}
+
+{
+	"classname" "func_aerodrome_team1"
+	"targetname" "allonville"
+	"name" "Allonville"
+	"origin" "-4977.8 6821.5 688"
+	"mins" "-368.73 -184.36 -5"
+	"maxs" "368.73 184.36 25"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "allonville"
+	"origin" "-5306.53 6699 690"
+	"angles" "0 0 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "allonville"
+	"origin" "-5306.53 6734 690"
+	"angles" "0 0 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "allonville"
+	"origin" "-5306.53 6769 690"
+	"angles" "0 0 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "allonville"
+	"origin" "-5306.53 6804 690"
+	"angles" "0 0 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "allonville"
+	"origin" "-5306.53 6839 690"
+	"angles" "0 0 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "allonville"
+	"origin" "-5306.53 6874 690"
+	"angles" "0 0 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "allonville"
+	"origin" "-5306.53 6909 690"
+	"angles" "0 0 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "allonville"
+	"origin" "-5306.53 6944 690"
+	"angles" "0 0 0"
+}
+
+{
+	"classname" "misc_windsock"
+	"origin" "-5106.5 7017.9 688"
+	"angle" "0"
+}
+
+{
+	"classname" "func_aerodrome_team1"
+	"targetname" "vert_galant"
+	"name" "Vert Galant"
+	"origin" "-6637.1 -1474.9 379"
+	"mins" "-368.73 -184.36 -5"
+	"maxs" "368.73 184.36 25"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "vert_galant"
+	"origin" "-6965.83 -1597.4 381"
+	"angles" "0 0 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "vert_galant"
+	"origin" "-6965.83 -1562.4 381"
+	"angles" "0 0 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "vert_galant"
+	"origin" "-6965.83 -1527.4 381"
+	"angles" "0 0 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "vert_galant"
+	"origin" "-6965.83 -1492.4 381"
+	"angles" "0 0 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "vert_galant"
+	"origin" "-6965.83 -1457.4 381"
+	"angles" "0 0 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "vert_galant"
+	"origin" "-6965.83 -1422.4 381"
+	"angles" "0 0 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "vert_galant"
+	"origin" "-6965.83 -1387.4 381"
+	"angles" "0 0 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "vert_galant"
+	"origin" "-6965.83 -1352.4 381"
+	"angles" "0 0 0"
+}
+
+{
+	"classname" "misc_windsock"
+	"origin" "-6765.8 -1278.5 379"
+	"angle" "0"
+}
+
+{
+	"classname" "func_aerodrome_team1"
+	"targetname" "villers_bretonneux"
+	"name" "Villers-Bretonneux"
+	"origin" "-6637.1 -3687.3 421"
+	"mins" "-368.73 -184.36 -5"
+	"maxs" "368.73 184.36 25"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "villers_bretonneux"
+	"origin" "-6965.83 -3809.8 423"
+	"angles" "0 0 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "villers_bretonneux"
+	"origin" "-6965.83 -3774.8 423"
+	"angles" "0 0 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "villers_bretonneux"
+	"origin" "-6965.83 -3739.8 423"
+	"angles" "0 0 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "villers_bretonneux"
+	"origin" "-6965.83 -3704.8 423"
+	"angles" "0 0 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "villers_bretonneux"
+	"origin" "-6965.83 -3669.8 423"
+	"angles" "0 0 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "villers_bretonneux"
+	"origin" "-6965.83 -3634.8 423"
+	"angles" "0 0 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "villers_bretonneux"
+	"origin" "-6965.83 -3599.8 423"
+	"angles" "0 0 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "villers_bretonneux"
+	"origin" "-6965.83 -3564.8 423"
+	"angles" "0 0 0"
+}
+
+{
+	"classname" "misc_windsock"
+	"origin" "-6765.8 -3490.9 421"
+	"angle" "0"
+}
+
+{
+	"classname" "func_aerodrome_team2"
+	"targetname" "cappy"
+	"name" "Cappy"
+	"origin" "6637.1 1290.5 422"
+	"mins" "-368.73 -184.36 -5"
+	"maxs" "368.73 184.36 25"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "cappy"
+	"origin" "6965.83 1168 424"
+	"angles" "0 180 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "cappy"
+	"origin" "6965.83 1203 424"
+	"angles" "0 180 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "cappy"
+	"origin" "6965.83 1238 424"
+	"angles" "0 180 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "cappy"
+	"origin" "6965.83 1273 424"
+	"angles" "0 180 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "cappy"
+	"origin" "6965.83 1308 424"
+	"angles" "0 180 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "cappy"
+	"origin" "6965.83 1343 424"
+	"angles" "0 180 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "cappy"
+	"origin" "6965.83 1378 424"
+	"angles" "0 180 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "cappy"
+	"origin" "6965.83 1413 424"
+	"angles" "0 180 0"
+}
+
+{
+	"classname" "misc_windsock"
+	"origin" "6765.8 1094.1 422"
+	"angle" "180"
+}
+
+{
+	"classname" "func_aerodrome_team2"
+	"targetname" "bernes"
+	"name" "Bernes"
+	"origin" "4977.8 3502.9 442"
+	"mins" "-368.73 -184.36 -5"
+	"maxs" "368.73 184.36 25"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "bernes"
+	"origin" "5306.53 3380.4 444"
+	"angles" "0 180 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "bernes"
+	"origin" "5306.53 3415.4 444"
+	"angles" "0 180 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "bernes"
+	"origin" "5306.53 3450.4 444"
+	"angles" "0 180 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "bernes"
+	"origin" "5306.53 3485.4 444"
+	"angles" "0 180 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "bernes"
+	"origin" "5306.53 3520.4 444"
+	"angles" "0 180 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "bernes"
+	"origin" "5306.53 3555.4 444"
+	"angles" "0 180 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "bernes"
+	"origin" "5306.53 3590.4 444"
+	"angles" "0 180 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "bernes"
+	"origin" "5306.53 3625.4 444"
+	"angles" "0 180 0"
+}
+
+{
+	"classname" "misc_windsock"
+	"origin" "5106.5 3306.5 442"
+	"angle" "180"
+}
+
+{
+	"classname" "func_aerodrome_team2"
+	"targetname" "peronne"
+	"name" "Peronne"
+	"origin" "4609.1 -3318.5 363"
+	"mins" "-368.73 -184.36 -5"
+	"maxs" "368.73 184.36 25"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "peronne"
+	"origin" "4937.83 -3441 365"
+	"angles" "0 180 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "peronne"
+	"origin" "4937.83 -3406 365"
+	"angles" "0 180 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "peronne"
+	"origin" "4937.83 -3371 365"
+	"angles" "0 180 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "peronne"
+	"origin" "4937.83 -3336 365"
+	"angles" "0 180 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "peronne"
+	"origin" "4937.83 -3301 365"
+	"angles" "0 180 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "peronne"
+	"origin" "4937.83 -3266 365"
+	"angles" "0 180 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "peronne"
+	"origin" "4937.83 -3231 365"
+	"angles" "0 180 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "peronne"
+	"origin" "4937.83 -3196 365"
+	"angles" "0 180 0"
+}
+
+{
+	"classname" "misc_windsock"
+	"origin" "4737.8 -3514.9 363"
+	"angle" "180"
+}
+
+{
+	"classname" "func_aerodrome_team2"
+	"targetname" "cartigny"
+	"name" "Cartigny"
+	"origin" "5346.5 -7005.8 562"
+	"mins" "-368.73 -184.36 -5"
+	"maxs" "368.73 184.36 25"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "cartigny"
+	"origin" "5675.23 -7128.3 564"
+	"angles" "0 180 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "cartigny"
+	"origin" "5675.23 -7093.3 564"
+	"angles" "0 180 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "cartigny"
+	"origin" "5675.23 -7058.3 564"
+	"angles" "0 180 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "cartigny"
+	"origin" "5675.23 -7023.3 564"
+	"angles" "0 180 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "cartigny"
+	"origin" "5675.23 -6988.3 564"
+	"angles" "0 180 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "cartigny"
+	"origin" "5675.23 -6953.3 564"
+	"angles" "0 180 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "cartigny"
+	"origin" "5675.23 -6918.3 564"
+	"angles" "0 180 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "cartigny"
+	"origin" "5675.23 -6883.3 564"
+	"angles" "0 180 0"
+}
+
+{
+	"classname" "misc_windsock"
+	"origin" "5475.2 -7202.2 562"
+	"angle" "180"
+}
