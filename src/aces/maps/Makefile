@@ -3,17 +3,18 @@
 #
 #   make            writes the maps and their charts into $(GAME)/maps, and their ground textures into $(GAME)/textures
 #   make bsp        compiles the maps with quemap into the user directory, where the game finds them first
-#   make xcf        makes cappy's images again from cappy.xcf, with terrainfu xcf, which needs GIMP 3
+#   make xcf        makes cappy's images again from cappy.xcf, with terrainfu xcf, which needs GIMP 3, newer or not
 #   make pack       packs cappy's images into cappy.xcf again, with terrainfu pack, which needs GIMP 3
 #   make heightmap  makes cappy-heightmap.png again with terrainfu heights
 #   make terrain    makes cappy-terrain.png again with terrainfu map, from the heightmap
 #   make roads      lays the roads and villages that balance the two sides onto cappy-terrain.png, with terrainfu roads
 #
 # cappy.xcf is the map's one source, painted in GIMP: its layers are the woods, the roads, the city, the rivers, the
-# front and the heightmap, as verdun.xcf's are. The images the rules read are made from it by `make xcf`, and are
-# committed beside it, so that the map builds without GIMP: make them again, and commit them, whenever it changes. Its
-# city is empty. `make heightmap`, `terrain` and `roads` make the images anew instead, which `make pack` packs into
-# cappy.xcf again; it was first packed from them.
+# front and the heightmap, as verdun.xcf's are. The images the rules read are its exports, cached: `make` makes them
+# again from it, with GIMP, only when it is newer than they are, and they are committed beside it, so that the map
+# builds without GIMP. Commit them with it. A checkout can leave cappy.xcf the newer by a moment: without GIMP, `touch
+# cappy-*.png` keeps the committed images. Its city is empty. `make heightmap`, `terrain` and `roads` make the images
+# anew instead, which `make pack` packs into cappy.xcf again; it was first packed from them.
 #
 # The tools are in the quetoo repository beside this one. They need Python 3, Pillow and numpy; `make
 # install-tools` in quetoo/src/tools makes a virtual environment with them, which is used if it is there.
@@ -247,13 +248,20 @@ $(GAME)/textures/aces/cappy-ground-summer.jpg: cappy-heightmap.png cappy-terrain
 $(GAME)/textures/aces/%-ground-summer_norm.jpg $(GAME)/textures/aces/%-ground-summer_spec.jpg: $(GAME)/textures/aces/%-ground-summer.jpg ;
 
 # cappy's images, from cappy.xcf, and into it: its heightmap is painted at twice its size, each pixel a block of four,
-# which the export gives back as their mean, and in 16 bits, so it is not smoothed
+# which the export gives back as their mean, and in 16 bits, so it is not smoothed. The images are made together, by
+# one export, as a pattern rule's targets are; packing them leaves them the newer, so that they are not exported again
+CAPPY_IMAGES = cappy-heightmap.png cappy-terrain.png cappy-city.png cappy-front.png
+CAPPY_XCF = $(TERRAINFU) xcf cappy.xcf . --size 16224 --heightmap-pixels 1024
+cappy-heightmap%png cappy-terrain%png cappy-city%png cappy-front%png: cappy%xcf
+	$(CAPPY_XCF)
+
 xcf:
-	$(TERRAINFU) xcf cappy.xcf . --size 16224 --heightmap-pixels 1024
+	$(CAPPY_XCF)
 
 pack:
 	$(TERRAINFU) pack cappy.xcf --heightmap cappy-heightmap.png --terrain cappy-terrain.png --city cappy-city.png \
 	--front cappy-front.png
+	touch $(CAPPY_IMAGES)
 
 # the committed heightmap is the farmland of terrainfu heights, with the two aerodromes' fields levelled: Bertangles,
 # the Entente's, in the west, and Cappy, the Central Powers', in the east, where the land was gentlest
