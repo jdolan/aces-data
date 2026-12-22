@@ -33,9 +33,26 @@
 	scenario night-1918
 }
 
-// And verdun, which has one scenario so far: the combat patrol of autumn 1916, in the late morning.
+// And verdun, which plays as it was built, and then its four scenarios, as cappy's do: the balloon bust of spring 1916 at dawn, the
+// war on the Western Front of summer 1916 in the afternoon, the combat patrol of autumn 1916 in the late morning, and the
+// aerodrome raid of winter 1917 at dusk.
 
 {
 	name verdun
+}
+{
+	name verdun
+	scenario spring-1916
+}
+{
+	name verdun
+	scenario summer-1916
+}
+{
+	name verdun
 	scenario autumn-1916
+}
+{
+	name verdun
+	scenario winter-1917
 }
