@@ -14,8 +14,8 @@
 //
 // - The Entente: the Nieuport 11 and the Nieuport 17, which reached the French from March; the
 //   Airco DH.2; the Caudron G.3, in its last months at the front; and the Caudron G.4.
-// - The Central Powers: the Fokker E.III; and the Albatros B.II, the unarmed two-seater, as the
-//   armed C-types that had replaced it are not yet flown in aces.
+// - The Central Powers: the Fokker E.III; the Albatros C.III, the armed two-seater that had
+//   replaced the B.II; and the Albatros B.II, the unarmed two-seater, which stands in for the rest.
 //
 // Fields, air starts and guns: the weather and the sky are a first guess, and the balloons are the
 // map's.
@@ -79,7 +79,7 @@ Each minute held scores 5 objective points. Ten minutes completes the objective.
 {
 	"classname" "func_aerodrome_team2"
 	"targetname" "cappy"
-	"aircraft" "fokker-e3 albatros-b2"
+	"aircraft" "fokker-e3 albatros-c3 albatros-b2"
 }
 
 {

@@ -23,8 +23,8 @@
 //   reached the French in the summer and the RFC's No. 19 Squadron in the autumn; and the Caudron
 //   G.4, the last of the Caudrons at the front. The Nieuport 11 had passed to the schools.
 // - The Central Powers: the Albatros D.I, which stands in for the D.II; the Halberstadt D.III, for
-//   the D.II and D.III; and the Albatros B.II, the unarmed two-seater, as the armed C-types are not
-//   yet flown in aces.
+//   the D.II and D.III; the Albatros C.III, the armed two-seater; and the Albatros B.II, the
+//   unarmed two-seater, which stands in for the rest.
 //
 // Fields, air starts and guns: the weather and the sky are a first guess, and the balloons are the
 // map's.
@@ -88,7 +88,7 @@ Each minute held scores 5 objective points. Ten minutes completes the objective.
 {
 	"classname" "func_aerodrome_team2"
 	"targetname" "cappy"
-	"aircraft" "albatros-d1 halberstadt-d3 albatros-b2"
+	"aircraft" "albatros-d1 halberstadt-d3 albatros-c3 albatros-b2"
 }
 
 {

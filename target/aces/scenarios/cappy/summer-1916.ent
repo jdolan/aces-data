@@ -18,8 +18,8 @@
 //   S.VIIs reached it only at the end of August, a handful at a time: neither is kept.
 // - The Central Powers: the Fokker E.III, at the front from December 1915; the Halberstadt D.III,
 //   which stands in for the D.II, the Mercedes-engined machine it differed from in its Argus engine
-//   alone; and the Albatros B.II, which stands in for the two-seaters that flew over the Somme, as
-//   the armed C-types that had replaced it are not yet flown in aces.
+//   alone; the Albatros C.III, the armed two-seater that flew over the Somme, at its peak in August;
+//   and the Albatros B.II, which stands in for the other two-seaters.
 //
 // The overlay's format is described in the aces game's README, under Scenarios.
 
@@ -66,7 +66,7 @@ Closing two completes the objective; 20 objective points ends the match."
 {
 	"classname" "func_aerodrome_team2"
 	"targetname" "cappy"
-	"aircraft" "fokker-e3 halberstadt-d3 albatros-b2"
+	"aircraft" "fokker-e3 halberstadt-d3 albatros-c3 albatros-b2"
 	"objective" "Aerodrome Raid"
 }
 
