@@ -59,6 +59,16 @@
 	awareness 0.70
 }
 {
+	name Campbell
+	skin pilot/default
+	aircraft nieuport-28/default
+	team "Entente"
+	guid 44695177-bf5e-466a-8e69-66a7a4137afa
+	skill 0.70
+	aggression 0.70
+	awareness 0.65
+}
+{
 	name Luke
 	skin pilot/default
 	aircraft spad-s13/luke
