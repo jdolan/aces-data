@@ -1,0 +1,8 @@
+{
+	diffusemap aircraft/albatros-d1/albd2_w-jasta10
+	roughness 2
+	hardness 1
+	specularity 1.25
+	normalmap aircraft/albatros-d1/albd2_w_norm
+	specularmap aircraft/albatros-d1/albd2_w_spec
+}

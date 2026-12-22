@@ -1,0 +1,33 @@
+"""The Albatros D.I's liveries: see aclivery.py. Each is one of FlightGear's, painted whole by its author on the
+model's own layout, a fuselage (albd2_f) and a wing (albd2_w) texture: each is its upscale (scripts/aces/aircraft/
+albatros-d1/upscale.sh), laid over the clean skin, and acdetail.py wears it as it wears the default, the model's own
+albd2_F and albd2_W."""
+import os
+
+AIRCRAFT = 'albatros-d1'
+UP = os.path.join(os.environ.get('ACES_SOURCES', '~/Coding/aces-sources'), 'albatros-d1', 'up')
+
+
+def whole(fuse, wings):
+    """A livery of FlightGear's fuselage and wing textures, by their upscales' names."""
+    return {'albd2_f': [dict(op='image', image=os.path.join(UP, fuse + '.png'))],
+            'albd2_w': [dict(op='image', image=os.path.join(UP, wings + '.png'))]}
+
+
+ABOUT, LIVERIES = {}, {}
+
+ABOUT['jasta4'] = ("An Albatros D.I of Jasta 4, autumn 1916, as FlightGear paints its serial D.460/16: a varnished plywood "
+                   "fuselage, the tail green, the wings green and mauve above and pale blue below.")
+LIVERIES['jasta4'] = whole('460-16F', '460-16W')
+
+ABOUT['jasta7'] = ("An Albatros D.I of Jasta 7, autumn 1916, as FlightGear paints its serial D.1782/16: a varnished "
+                   "fuselage with a broad red band, a death's head on either side of it, and a red wheel cover.")
+LIVERIES['jasta7'] = whole('1782-16F', '1782-16W')
+
+ABOUT['jasta10'] = ("An Albatros D.I of Jasta 10, autumn 1916, as FlightGear paints its serial D.1773/16: a varnished "
+                    "fuselage with a white letter along its side.")
+LIVERIES['jasta10'] = whole('1773-16F', '1773-16W')
+
+ABOUT['jasta16'] = ("An Albatros D.I of Jasta 16, autumn 1916, as FlightGear paints its serial D.910/16: the fuselage "
+                    "painted in the same green and mauve as the wings, with a blue band and a white figure eight.")
+LIVERIES['jasta16'] = whole('910-16F', '910-16W')

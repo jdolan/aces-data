@@ -174,6 +174,8 @@ CREW = {
     'raf-se5a': [(-0.269, 0.016, -0.106)],
     'spad-s7': [(-1.348, 0.0, -0.117)],
     'ansaldo-sva5': [(-0.920, 0.030, 0.190)],
+    'albatros-d1': [(1.022, 0.0, -0.032)],                  # albatros-di-model.xml's offsets of its pilot
+    'albatros-c3': [(0.62, 0.0, 0.162), (1.437, 0.0, 0.158)],   # albatros-ciii-model.xml's offsets of its pilot.xml and observer.xml
     'albatros-d3': [(1.0, 0.0, -0.03)],                     # Albatros-DIII-model.xml's offsets of its pilot.xml
     'raf-be12': [(1.092, 0.0, -0.106)],                     # raf-be-12.xml's offsets of its pilot.xml
     'bristol-scout': [(0.783, 0.0, -0.137)],                # BristolScoutD.xml's offsets of its Pilot/pilot.xml

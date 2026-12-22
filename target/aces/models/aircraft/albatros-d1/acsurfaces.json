@@ -1,0 +1,198 @@
+{
+ "materials": {
+  "albd2_f": {
+   "hardness": 2.0,
+   "roughness": 2,
+   "specularity": 1.5
+  },
+  "albd2_f-jasta10": {
+   "hardness": 2.0,
+   "roughness": 2,
+   "specularity": 1.5
+  },
+  "albd2_f-jasta16": {
+   "hardness": 2.0,
+   "roughness": 2,
+   "specularity": 1.5
+  },
+  "albd2_f-jasta4": {
+   "hardness": 2.0,
+   "roughness": 2,
+   "specularity": 1.5
+  },
+  "albd2_f-jasta7": {
+   "hardness": 2.0,
+   "roughness": 2,
+   "specularity": 1.5
+  },
+  "albd2_w": {
+   "hardness": 2.0,
+   "roughness": 2,
+   "specularity": 1.5
+  },
+  "albd2_w-jasta10": {
+   "hardness": 2.0,
+   "roughness": 2,
+   "specularity": 1.5
+  },
+  "albd2_w-jasta16": {
+   "hardness": 2.0,
+   "roughness": 2,
+   "specularity": 1.5
+  },
+  "albd2_w-jasta4": {
+   "hardness": 2.0,
+   "roughness": 2,
+   "specularity": 1.5
+  },
+  "albd2_w-jasta7": {
+   "hardness": 2.0,
+   "roughness": 2,
+   "specularity": 1.5
+  },
+  "albintwalls": {
+   "hardness": 2.0,
+   "roughness": 2,
+   "specularity": 1.5
+  },
+  "glass": {
+   "hardness": 3.0,
+   "roughness": 0.0,
+   "specularity": 6.0
+  },
+  "gunbarrelholes": {
+   "hardness": 2.5,
+   "roughness": 0.0,
+   "specularity": 2.0
+  },
+  "spandau": {
+   "hardness": 3.0,
+   "roughness": 2,
+   "specularity": 2.5
+  },
+  "wood2": {
+   "hardness": 2.0,
+   "roughness": 2,
+   "specularity": 1.5
+  }
+ },
+ "skins": {
+  "albd2_f": {
+   "classes": {
+    "fittings": {
+     "spec_mean": 0.486,
+     "texels": 55155,
+     "tilt_mean": 0.89,
+     "tilt_p95": 2.89
+    },
+    "metal": {
+     "spec_mean": 0.544,
+     "texels": 186999,
+     "tilt_mean": 0.52,
+     "tilt_p95": 1.52
+    },
+    "plywood": {
+     "spec_mean": 0.298,
+     "texels": 1867337,
+     "tilt_mean": 1.68,
+     "tilt_p95": 3.92
+    },
+    "prop": {
+     "spec_mean": 0.448,
+     "texels": 56163,
+     "tilt_mean": 3.35,
+     "tilt_p95": 8.29
+    },
+    "ribbed": {
+     "spec_mean": 0.175,
+     "texels": 121531,
+     "tilt_mean": 2.89,
+     "tilt_p95": 7.46
+    },
+    "strut": {
+     "spec_mean": 0.299,
+     "texels": 122415,
+     "tilt_mean": 0.48,
+     "tilt_p95": 1.03
+    },
+    "tyre": {
+     "spec_mean": 0.101,
+     "texels": 110639,
+     "tilt_mean": 0.0,
+     "tilt_p95": 0.0
+    }
+   },
+   "diffuse": {
+    "source": "~/Coding/aces-sources/albatros-d1/up/albd2_F.png",
+    "tint_spread": 0.0242
+   },
+   "source": "albd2_F.png"
+  },
+  "albd2_w": {
+   "classes": {
+    "ribbed": {
+     "spec_mean": 0.177,
+     "texels": 2767290,
+     "tilt_mean": 10.39,
+     "tilt_p95": 27.54
+    },
+    "strut": {
+     "spec_mean": 0.3,
+     "texels": 25933,
+     "tilt_mean": 0.47,
+     "tilt_p95": 1.08
+    }
+   },
+   "diffuse": {
+    "source": "~/Coding/aces-sources/albatros-d1/up/albd2_W.png",
+    "tint_spread": 0.0198
+   },
+   "source": "albd2_W.png"
+  },
+  "albintwalls": {
+   "classes": {
+    "fittings": {
+     "spec_mean": 0.499,
+     "texels": 236374,
+     "tilt_mean": 1.07,
+     "tilt_p95": 3.05
+    },
+    "interior": {
+     "spec_mean": 0.297,
+     "texels": 1284637,
+     "tilt_mean": 1.95,
+     "tilt_p95": 4.93
+    }
+   },
+   "diffuse": {
+    "source": "~/Coding/aces-sources/albatros-d1/up/albintwalls.png",
+    "tint_spread": 0.0
+   },
+   "source": "albintwalls.png"
+  },
+  "wood2": {
+   "classes": {
+    "interior": {
+     "spec_mean": 0.296,
+     "texels": 161692,
+     "tilt_mean": 2.05,
+     "tilt_p95": 5.58
+    }
+   },
+   "diffuse": {
+    "source": "~/Coding/aces-sources/albatros-d1/up/wood2.png",
+    "tint_spread": 0.0
+   },
+   "source": "wood2.png"
+  }
+ },
+ "textures": {
+  "spandau": {
+   "cls": "gunmetal",
+   "source": "spandau.png",
+   "spec_mean": 0.436,
+   "tilt_mean": 0.53,
+   "tilt_p95": 1.38
+  }
+ }
+}

@@ -1,0 +1,74 @@
+Albatros D.I, the 3D model of FlightGear's Albatros-DI by Lester Boffo, as its Albatros-DI-set.xml credits it
+("LesterBoffo FDM and 3D Models"): https://github.com/FGMEMBERS-NONGPL/Albatros-DI, commit 9ee195b
+(2016-11-23).
+
+albatros-d1.obj is Models/albatros_d.i.ac, and propeller.obj its propeller and spinner, which spin together.
+The whole aircraft measures 7.76 m long with its propeller, 8.60 m in span and 2.76 m high, level; its
+published length is 7.40 m, its span 8.50 m and its height 2.95 m, and the model is used as it is drawn. It was
+converted by scripts/aces/aircraft/albatros-d1/convert.sh, which runs scripts/aces/ac2obj.py on a copy of
+albatros_d.i.ac whose textures are named by their absolute paths:
+
+    python3 $Q/scripts/aces/ac2obj.py albatros_d.i.ac $Q/target/aces/models/aircraft/albatros-d1 \
+        albatros-d1 --propeller '^albatros_d.i/(propeller|spinner)$' \
+        --drop '^albatros_d.i/propdisc$' --hub=-1.963,-0.001,0
+
+Its hub is the centre of the propeller's and spinner's bounds, which albatros-di-model.xml's spin centre,
+x-m -1.872, lies within, and about which nothing moves in y or z. hub.sh converts the blades alone about the
+same hub, and scripts/aces/aircraft/hubsplit.py splits the spinner from them, into propeller-hub.obj, which
+stays solid while the blades blur. Left out: the propeller's blur (propdisc), the pilot, and the effects.
+Nothing is decimated.
+
+Its textures were 1024 texels square or less. Its skins, the fuselage, wheels, propeller and fittings (albd2_F),
+the wings, tailplane and elevator (albd2_W), the cockpit (albintwalls), its seat (wood2) and the guns (spandau),
+are upscaled four times by Upscayl, to 2048 texels at most, by scripts/aces/aircraft/albatros-d1/upscale.sh. The
+skins' clean copies are in src/aces/aircraft/albatros-d1, and are the model's own paint, albd2_F.png and albd2_W.png:
+scripts/aces/acsurfaces.py makes the relief (surfaces/albatros-d1.py) and scripts/aces/acdetail.py the wear and
+the shine of the default and each livery (detail/albatros-d1.py, liveries/albatros-d1.py). The liveries are
+FlightGear's, each a fuselage and a wing texture painted whole on the model's layout: Liveries/460-16 (jasta4),
+910-16 (jasta16), 1773-16 (jasta10) and 1782-16 (jasta7), as Liveries/Jasta-N.xml pairs them. The model's own
+paint is the default. FlightGear's Liveries/Jasta4F.tga and Jasta4W.tga, which no Jasta-N.xml names, are another
+layout, and are not used. convert.sh runs every step after the conversion, given the data's own directory:
+
+    scripts/aces/aircraft/albatros-d1/upscale.sh
+    scripts/aces/aircraft/albatros-d1/convert.sh $Q/target/aces/models/aircraft/albatros-d1
+
+Its pilot sits where albatros-di-model.xml seats FlightGear's pilot, 1.022 m aft of its origin and 0.032 m below
+it (scripts/aces/pilots.py).
+
+The control surfaces of albatros-d1 are lifted out of albatros-d1.obj, by scripts/aces/acparts.py,
+into OBJs of their own: rudder (144 triangles); elevator (88 triangles); aileron-left (46
+triangles); aileron-right (46 triangles). The parts of its aircraft.json say what turns each, from
+the rotate animations of albatros-di-model.xml that move the surface: the hinge and the travel are
+FlightGear's, and the sign of the turn is taken from the geometry, so that the elevator's trailing
+edge goes up, the right aileron's goes up and the left's down, and the rudder's goes to the right,
+for a stick aft, a stick right and a right rudder. Each part's faces are the airframe's own,
+unchanged, in its coordinates and materials, and the airframe is the same less them: the script
+proves it, face for face, before it writes either. Surfaces FlightGear scales, and the cables and
+linkages that it moves by animations of their own, stay in the airframe. Run in the data's checkout,
+with Q its path:
+    python3 $Q/scripts/aces/acparts.py WORK albatros-d1
+
+The wheels of albatros-d1 are lifted out of albatros-d1.obj, by scripts/aces/acwheels.py, into OBJs
+of their own: wheels (1920 triangles, radius 0.36516 m). They are the tyres, which are found as the
+meshes that are flat round discs with their axle along y, down at the airframe's lowest point, and
+what lies within each tyre's own cylinder: the spokes, the covers and the hub. The axle between the
+wheels, its fairing, the legs and the struts stay in the airframe. The parts of its aircraft.json
+say where each axle is (its pivot and axis, in the airframe's coordinates) and the radius of its
+tyres, which the client game divides the distance that the aircraft rolls by to turn them. Each
+part's faces are the airframe's own, unchanged, in its coordinates and materials, and the airframe
+is the same less them: the script proves it, face for face, before it writes either. Run in the
+data's checkout, with Q its path, after acparts.py:
+    python3 $Q/scripts/aces/acwheels.py WORK albatros-d1
+
+The wings and tail of albatros-d1 are lifted out of albatros-d1.obj, by scripts/aces/acbreak.py,
+into OBJs of their own: wing-left (2507 triangles); wing-right (2507 triangles); tail (484
+triangles). They are found by where they lie: the tail is every face aft of x = -1.67 m, the wings
+every other face more than 0.5 m to a side of the centre line, so that the fuselage, its centre
+section and cabane, the engine and the undercarriage stay in the airframe. A wing carries its
+interplane struts, wires, guns and engine nacelles. The parts of its aircraft.json give each a
+pivot, at its centre of mass, which it tumbles about when it separates, and the control surfaces and
+wheels that lie within it are nested in it, so that they go with it. Each part's faces are the
+airframe's own, unchanged, in its coordinates and materials, and the airframe is the same less them:
+the script proves it, face for face, before it writes either. Run in the data's checkout, with Q its
+path, after acparts.py and acwheels.py:
+    python3 $Q/scripts/aces/acbreak.py WORK albatros-d1

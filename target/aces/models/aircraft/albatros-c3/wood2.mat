@@ -1,0 +1,8 @@
+{
+	diffusemap aircraft/albatros-c3/wood2
+	roughness 2
+	hardness 1
+	specularity 2.75
+	normalmap aircraft/albatros-c3/wood2_norm
+	specularmap aircraft/albatros-c3/wood2_spec
+}
