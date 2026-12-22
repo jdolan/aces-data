@@ -12,7 +12,8 @@
 // so that a two-seater takes off, and climbs to its work.
 //
 // - The Entente: the Airco DH.2, in France from February 1916; the Nieuport 11, from January; the
-//   Nieuport 17, from the spring; and the Caudron G.4, a day bomber from late 1915 until that
+//   Nieuport 17, from the spring; the R.A.F. B.E.12, whose No. 19 Squadron reached France on the 1st of
+//   August; and the Caudron G.4, a day bomber from late 1915 until that
 //   autumn. The Caudron G.3 had left the front for the schools by mid-1916, and the first SPAD
 //   S.VIIs reached it only at the end of August, a handful at a time: neither is kept.
 // - The Central Powers: the Fokker E.III, at the front from December 1915; the Halberstadt D.III,
@@ -51,14 +52,14 @@ Closing two completes the objective; 20 objective points ends the match."
 {
 	"classname" "func_aerodrome_team1"
 	"targetname" "bertangles"
-	"aircraft" "airco-dh2 nieuport-11 nieuport-17 bristol-scout-d bristol-scout caudron-g4"
+	"aircraft" "airco-dh2 raf-be12 nieuport-11 nieuport-17 bristol-scout-d bristol-scout caudron-g4"
 	"objective" "Aerodrome Raid"
 }
 
 {
 	"classname" "func_aerodrome_team1"
 	"targetname" "air_chuignes"
-	"aircraft" "airco-dh2 nieuport-11 nieuport-17 bristol-scout-d bristol-scout"
+	"aircraft" "airco-dh2 raf-be12 nieuport-11 nieuport-17 bristol-scout-d bristol-scout"
 	"objective" "Aerodrome Raid"
 }
 

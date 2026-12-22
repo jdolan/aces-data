@@ -1,0 +1,230 @@
+{
+ "materials": {
+  "alt": {
+   "hardness": 2.0,
+   "roughness": 0.0,
+   "specularity": 2.0
+  },
+  "alt_8c9098_glass": {
+   "hardness": 3.0,
+   "roughness": 0.0,
+   "specularity": 6.0
+  },
+  "asi": {
+   "hardness": 2.0,
+   "roughness": 0.0,
+   "specularity": 2.0
+  },
+  "be12_fuse": {
+   "hardness": 2.0,
+   "roughness": 2,
+   "specularity": 1.5
+  },
+  "be12_wings": {
+   "hardness": 2.0,
+   "roughness": 2,
+   "specularity": 1.5
+  },
+  "coaming": {
+   "hardness": 1.5,
+   "roughness": 1.0,
+   "specularity": 1.5
+  },
+  "cockpit_1": {
+   "hardness": 2.0,
+   "roughness": 2,
+   "specularity": 1.5
+  },
+  "cockpit_2": {
+   "hardness": 2.0,
+   "roughness": 2,
+   "specularity": 1.5
+  },
+  "compass": {
+   "hardness": 2.0,
+   "roughness": 0.0,
+   "specularity": 2.0
+  },
+  "compass-glass_8c9098_glass": {
+   "hardness": 3.0,
+   "roughness": 0.0,
+   "specularity": 6.0
+  },
+  "compassdisc": {
+   "hardness": 2.0,
+   "roughness": 0.0,
+   "specularity": 2.0
+  },
+  "earlyblimp": {
+   "hardness": 2.5,
+   "roughness": 0.0,
+   "specularity": 2.0
+  },
+  "glass_8c9098": {
+   "hardness": 3.0,
+   "roughness": 0.0,
+   "specularity": 6.0
+  },
+  "glass_8c9098_glass": {
+   "hardness": 3.0,
+   "roughness": 0.0,
+   "specularity": 6.0
+  },
+  "glass_cce6f2": {
+   "hardness": 3.0,
+   "roughness": 0.0,
+   "specularity": 6.0
+  },
+  "instruments": {
+   "hardness": 2.0,
+   "roughness": 0.0,
+   "specularity": 2.0
+  },
+  "lewis3": {
+   "hardness": 3.0,
+   "roughness": 2,
+   "specularity": 2.5
+  },
+  "ringsight": {
+   "hardness": 2.5,
+   "roughness": 0.0,
+   "specularity": 2.0
+  },
+  "tach": {
+   "hardness": 2.0,
+   "roughness": 0.0,
+   "specularity": 2.0
+  }
+ },
+ "skins": {
+  "be12_fuse": {
+   "classes": {
+    "fabric": {
+     "spec_mean": 0.177,
+     "texels": 3427748,
+     "tilt_mean": 4.81,
+     "tilt_p95": 13.85
+    },
+    "metal": {
+     "spec_mean": 0.548,
+     "texels": 108036,
+     "tilt_mean": 0.43,
+     "tilt_p95": 1.28
+    },
+    "prop": {
+     "spec_mean": 0.44,
+     "texels": 75769,
+     "tilt_mean": 2.38,
+     "tilt_p95": 6.4
+    },
+    "strut": {
+     "spec_mean": 0.301,
+     "texels": 59169,
+     "tilt_mean": 0.41,
+     "tilt_p95": 0.99
+    },
+    "tyre": {
+     "spec_mean": 0.094,
+     "texels": 77870,
+     "tilt_mean": 0.0,
+     "tilt_p95": 0.0
+    }
+   },
+   "diffuse": {
+    "source": "~/Coding/aces-sources/raf-be12/up/be12_fuse.png",
+    "tint_spread": 0.0199
+   },
+   "source": "be12_fuse.png"
+  },
+  "be12_wings": {
+   "classes": {
+    "ribbed": {
+     "spec_mean": 0.177,
+     "texels": 2851870,
+     "tilt_mean": 5.64,
+     "tilt_p95": 13.25
+    },
+    "strut": {
+     "spec_mean": 0.298,
+     "texels": 182966,
+     "tilt_mean": 0.44,
+     "tilt_p95": 1.02
+    }
+   },
+   "diffuse": {
+    "source": "~/Coding/aces-sources/raf-be12/up/be12_wings.png",
+    "tint_spread": 0.0203
+   },
+   "source": "be12_wings.png"
+  },
+  "cockpit_1": {
+   "classes": {
+    "interior": {
+     "spec_mean": 0.288,
+     "texels": 1274744,
+     "tilt_mean": 3.13,
+     "tilt_p95": 8.24
+    }
+   },
+   "diffuse": {
+    "source": "~/Coding/aces-sources/raf-be12/up/cockpit_1.png",
+    "tint_spread": 0.0
+   },
+   "source": "cockpit_1.png"
+  },
+  "cockpit_2": {
+   "classes": {
+    "fittings": {
+     "spec_mean": 0.468,
+     "texels": 399905,
+     "tilt_mean": 1.03,
+     "tilt_p95": 3.15
+    },
+    "interior": {
+     "spec_mean": 0.294,
+     "texels": 795733,
+     "tilt_mean": 2.24,
+     "tilt_p95": 6.77
+    }
+   },
+   "diffuse": {
+    "source": "~/Coding/aces-sources/raf-be12/up/cockpit_2.png",
+    "tint_spread": 0.0
+   },
+   "source": "cockpit_2.png"
+  }
+ },
+ "textures": {
+  "alt": {
+   "spec_mean": 0.6,
+   "uniform": true
+  },
+  "asi": {
+   "spec_mean": 0.6,
+   "uniform": true
+  },
+  "compass": {
+   "spec_mean": 0.6,
+   "uniform": true
+  },
+  "compassdisc": {
+   "spec_mean": 0.6,
+   "uniform": true
+  },
+  "instruments": {
+   "spec_mean": 0.6,
+   "uniform": true
+  },
+  "lewis3": {
+   "cls": "gunmetal",
+   "source": "Lewis3.png",
+   "spec_mean": 0.442,
+   "tilt_mean": 0.68,
+   "tilt_p95": 2.49
+  },
+  "tach": {
+   "spec_mean": 0.6,
+   "uniform": true
+  }
+ }
+}

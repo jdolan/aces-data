@@ -14,7 +14,8 @@
 // so that a two-seater takes off and climbs to its work.
 //
 // - The Entente: the Nieuport 17, the SPAD S.VII, the Sopwith Triplane, the RAF S.E.5a, from
-//   April, and the Airco DH.2, which flew its last in the spring; and the Caudron G.4, the last
+//   April, the Airco DH.2, which flew its last in the spring, and the R.A.F. B.E.12, which left the
+//   front in March; and the Caudron G.4, the last
 //   of its type at the front.
 // - The Central Powers: the Albatros D.III, and the Albatros D.Va, which stands in for the D.V that
 //   reached the Jastas in May; the Halberstadt D.III, in its last season, for the D.II and D.III,
@@ -71,13 +72,13 @@ Each minute held scores 5 objective points. Ten minutes completes the objective.
 {
 	"classname" "func_aerodrome_team1"
 	"targetname" "bertangles"
-	"aircraft" "nieuport-17 spad-s7 sopwith-triplane raf-se5a airco-dh2 caudron-g4"
+	"aircraft" "nieuport-17 spad-s7 sopwith-triplane raf-se5a airco-dh2 raf-be12 caudron-g4"
 }
 
 {
 	"classname" "func_aerodrome_team1"
 	"targetname" "air_chuignes"
-	"aircraft" "nieuport-17 spad-s7 sopwith-triplane raf-se5a airco-dh2"
+	"aircraft" "nieuport-17 spad-s7 sopwith-triplane raf-se5a airco-dh2 raf-be12"
 }
 
 {

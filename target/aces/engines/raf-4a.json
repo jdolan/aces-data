@@ -1,0 +1,24 @@
+{
+  // R.A.F. 4a: the Royal Aircraft Factory's air-cooled 60 degree V-12, 150 hp (112 kW) at 1,800 rpm, as
+  // the B.E.12 flew it, through a 0.5:1 reduction gear to a left-hand tractor airscrew (Wikipedia's
+  // RAF 4 article). Its rear cylinders cooled badly. Aces has one engine type for every inline, with a
+  // radiator lever: the radiator stands for the airflow its air-cooled cylinders needed, and its
+  // temperatures and heat are the Eagle's and the Hispano-Suiza's, estimated.
+  "title": "R.A.F. 4a",
+  "type": "inline",
+  "exhaust": "sides",
+  "rpm": 1800,
+  "rpmMax": 1900,
+  "temperatureMin": 60,
+  "temperatureMax": 85,
+  "reduction": 0.5,
+  "heat": 1.5,
+  "cooling": 0.00856,
+  "airflow": 1.92,
+  "fuelBurn": 0.42,
+  "sound": {
+    "running": { "sample": "aircraft/spad-s7/running", "offset": 0, "factor": 0.00066, "min": 0, "max": 2 },
+    "idle": { "sample": "aircraft/spad-s7/slowrunning", "offset": 0, "factor": 0.0006, "min": 0.4, "max": 3 },
+    "crossing": 1100
+  }
+}

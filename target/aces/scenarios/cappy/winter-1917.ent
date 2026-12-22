@@ -21,8 +21,8 @@
 // Each team's field keeps its fighters and its two-seater, and its air start its fighters alone,
 // so that a two-seater takes off and climbs to its work, in the snow.
 //
-// - The Entente: the Nieuport 17, the SPAD S.VII, the Airco DH.2 in its last winter, and the
-//   Sopwith Triplane, from February; and the Caudron G.4, still flown by the French as an
+// - The Entente: the Nieuport 17, the SPAD S.VII, the Airco DH.2 in its last winter, the R.A.F.
+//   B.E.12, and the Sopwith Triplane, from February; and the Caudron G.4, still flown by the French as an
 //   observation aircraft and a night bomber. The Nieuport 11 is no longer kept, as it had passed
 //   to the schools, nor is the Caudron G.3. The S.E.5a reached No. 56 Squadron only in April, and
 //   the Camel in June.
@@ -155,14 +155,14 @@ The first team to 40 objective points wins. Kills count toward your score, not t
 {
 	"classname" "func_aerodrome_team1"
 	"targetname" "bertangles"
-	"aircraft" "nieuport-17 spad-s7 airco-dh2 sopwith-triplane caudron-g4"
+	"aircraft" "nieuport-17 spad-s7 airco-dh2 raf-be12 sopwith-triplane caudron-g4"
 	"objective" "Aerodrome Raid"
 }
 
 {
 	"classname" "func_aerodrome_team1"
 	"targetname" "air_chuignes"
-	"aircraft" "nieuport-17 spad-s7 airco-dh2 sopwith-triplane"
+	"aircraft" "nieuport-17 spad-s7 airco-dh2 raf-be12 sopwith-triplane"
 	"objective" "Aerodrome Raid"
 }
 
