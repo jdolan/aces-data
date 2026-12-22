@@ -1,0 +1,22 @@
+// Cappy's sun and the player's start, a part for the scenario editor to import: the sun's light and the
+// target that it shines at, and where a player starts that no aerodrome places.
+
+{
+	"classname" "info_player_start"
+	"origin" "3600 -300 1124"
+	"angle" "37"
+}
+
+{
+	"classname" "light_sun"
+	"origin" "3313 197 1138"
+	"target" "sun"
+	"color" "1 0.95 0.85"
+	"intensity" "1.0"
+}
+
+{
+	"classname" "info_null"
+	"origin" "3600 -300 319"
+	"targetname" "sun"
+}
