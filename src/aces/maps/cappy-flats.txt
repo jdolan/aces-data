@@ -1,0 +1,14 @@
+# cappy's flats: the level ground where its scenarios lay out their aerodromes' fields, and where sceneryfu stands
+# hangars at the back of each, behind each side's lines, clear of its woods, roads, rivers, villages and gun sites.
+# Each is four terrain cells by two, 737 m by 369 m, about a cell's corner, so that its sides lie on the cells' lines,
+# and is levelled 20 m beyond them, by `make flats`. A line is X Y LENGTH WIDTH HEADING, the way the aircraft take off
+# along it: the Entente's east, toward the front, from their spawn points at its west end, and the Central Powers' west.
+# The map declares no aerodrome: a scenario lays a field out on a flat, or wherever it likes.
+-6821.5 3318.5 737.45 368.73 0  # Entente: Bertangles' field in the first scenarios
+-4977.8 6821.5 737.45 368.73 0  # Entente: the north
+-6637.1 -1474.9 737.45 368.73 0  # Entente: the south
+-6637.1 -3687.3 737.45 368.73 0  # Entente: the far south
+6637.1 1290.5 737.45 368.73 180  # Central Powers: Cappy's field in the first scenarios
+4977.8 3502.9 737.45 368.73 180  # Central Powers: the north
+4609.1 -3318.5 737.45 368.73 180  # Central Powers: the south
+5346.5 -7005.8 737.45 368.73 180  # Central Powers: the far south
