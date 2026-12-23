@@ -366,7 +366,7 @@
 
 {
 	"classname" "misc_hangar"
-	"origin" "-8375.18 -7532.58 224"
+	"origin" "-8380.18 -7532.58 224"
 	"angle" "0"
 	"model" "models/mapobjects/buildings/hangar/hangar-large.obj"
 	"mins" "-22.5 -26 0"
@@ -767,7 +767,7 @@
 
 {
 	"classname" "misc_hangar"
-	"origin" "7437.68 2095.08 229"
+	"origin" "7442.68 2095.08 229"
 	"angle" "180"
 	"model" "models/mapobjects/buildings/hangar/hangar-large.obj"
 	"mins" "-22.5 -26 0"
