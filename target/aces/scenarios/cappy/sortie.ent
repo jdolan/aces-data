@@ -2118,8 +2118,6 @@
 	"density" "15.5"
 	"size" "16224 16224"
 	"height" "15 25"
-	"mask" "maps/cappy-terrain"
-	"channel" "g"
 	"seed" "1"
 }
 
@@ -2130,8 +2128,6 @@
 	"density" "15.5"
 	"size" "16224 16224"
 	"height" "15 25"
-	"mask" "maps/cappy-terrain"
-	"channel" "g"
 	"seed" "2"
 }
 
@@ -2142,8 +2138,6 @@
 	"density" "15.5"
 	"size" "16224 16224"
 	"height" "15 25"
-	"mask" "maps/cappy-terrain"
-	"channel" "g"
 	"seed" "3"
 }
 
@@ -2154,8 +2148,6 @@
 	"density" "15.5"
 	"size" "16224 16224"
 	"height" "15 25"
-	"mask" "maps/cappy-terrain"
-	"channel" "g"
 	"seed" "4"
 }
 
@@ -2166,8 +2158,6 @@
 	"density" "11.7"
 	"size" "16224 16224"
 	"height" "15 25"
-	"mask" "maps/cappy-terrain"
-	"channel" "g"
 	"seed" "5"
 }
 
@@ -2178,8 +2168,6 @@
 	"density" "11.7"
 	"size" "16224 16224"
 	"height" "15 25"
-	"mask" "maps/cappy-terrain"
-	"channel" "g"
 	"seed" "6"
 }
 
@@ -2190,8 +2178,6 @@
 	"density" "14.9"
 	"size" "16224 16224"
 	"height" "15 25"
-	"mask" "maps/cappy-terrain"
-	"channel" "g"
 	"seed" "7"
 }
 
@@ -2202,8 +2188,6 @@
 	"density" "14.9"
 	"size" "16224 16224"
 	"height" "15 25"
-	"mask" "maps/cappy-terrain"
-	"channel" "g"
 	"seed" "8"
 }
 
@@ -2214,8 +2198,6 @@
 	"density" "14.9"
 	"size" "16224 16224"
 	"height" "15 25"
-	"mask" "maps/cappy-terrain"
-	"channel" "g"
 	"seed" "9"
 }
 
@@ -2226,8 +2208,6 @@
 	"density" "13.9"
 	"size" "16224 16224"
 	"height" "15 25"
-	"mask" "maps/cappy-terrain"
-	"channel" "g"
 	"seed" "10"
 }
 
@@ -2238,8 +2218,6 @@
 	"density" "4.8"
 	"size" "16224 16224"
 	"height" "15 25"
-	"mask" "maps/cappy-terrain"
-	"channel" "g"
 	"seed" "11"
 }
 
@@ -2250,8 +2228,6 @@
 	"density" "4.8"
 	"size" "16224 16224"
 	"height" "15 25"
-	"mask" "maps/cappy-terrain"
-	"channel" "g"
 	"seed" "12"
 }
 
@@ -2262,8 +2238,6 @@
 	"density" "4.8"
 	"size" "16224 16224"
 	"height" "15 25"
-	"mask" "maps/cappy-terrain"
-	"channel" "g"
 	"seed" "13"
 }
 
@@ -2274,8 +2248,6 @@
 	"density" "4.8"
 	"size" "16224 16224"
 	"height" "15 25"
-	"mask" "maps/cappy-terrain"
-	"channel" "g"
 	"seed" "14"
 }
 
@@ -2286,8 +2258,6 @@
 	"density" "4.8"
 	"size" "16224 16224"
 	"height" "15 25"
-	"mask" "maps/cappy-terrain"
-	"channel" "g"
 	"seed" "15"
 }
 
@@ -2298,8 +2268,6 @@
 	"density" "4.8"
 	"size" "16224 16224"
 	"height" "15 25"
-	"mask" "maps/cappy-terrain"
-	"channel" "g"
 	"seed" "16"
 }
 
@@ -2310,8 +2278,6 @@
 	"density" "4.8"
 	"size" "16224 16224"
 	"height" "15 25"
-	"mask" "maps/cappy-terrain"
-	"channel" "g"
 	"seed" "17"
 }
 
@@ -2322,8 +2288,6 @@
 	"density" "4.8"
 	"size" "16224 16224"
 	"height" "15 25"
-	"mask" "maps/cappy-terrain"
-	"channel" "g"
 	"seed" "18"
 }
 
@@ -2334,8 +2298,6 @@
 	"density" "4.8"
 	"size" "16224 16224"
 	"height" "15 25"
-	"mask" "maps/cappy-terrain"
-	"channel" "g"
 	"seed" "19"
 }
 
@@ -2346,8 +2308,6 @@
 	"density" "4.8"
 	"size" "16224 16224"
 	"height" "15 25"
-	"mask" "maps/cappy-terrain"
-	"channel" "g"
 	"seed" "20"
 }
 
@@ -2355,9 +2315,6 @@
 	"classname" "misc_grass"
 	"origin" "0 0 1000"
 	"model" "models/mapobjects/grass/grass1/grass1.obj"
-	"mask" "maps/cappy-grass"
-	"colormap" "textures/aces/cappy-ground"
-	"channel" "g"
 	"size" "16224 16224"
 	"height" "0.3 0.75"
 	"spacing" "1.565"
@@ -2368,9 +2325,6 @@
 	"classname" "misc_grass"
 	"origin" "0 0 1000"
 	"model" "models/mapobjects/grass/grass2/grass2.obj"
-	"mask" "maps/cappy-grass"
-	"colormap" "textures/aces/cappy-ground"
-	"channel" "g"
 	"size" "16224 16224"
 	"height" "0.3 0.75"
 	"spacing" "1.565"
@@ -2381,9 +2335,6 @@
 	"classname" "misc_grass"
 	"origin" "0 0 1000"
 	"model" "models/mapobjects/grass/grass3/grass3.obj"
-	"mask" "maps/cappy-grass"
-	"colormap" "textures/aces/cappy-ground"
-	"channel" "g"
 	"size" "16224 16224"
 	"height" "0.3 0.75"
 	"spacing" "1.565"

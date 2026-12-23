@@ -408,12 +408,12 @@
 
  -------- Keys --------
  model : The static model every clump is, e.g. models/mapobjects/grass/grass1/grass1.obj. For several kinds of grass, place an entity for each, with seeds that differ. Required.
- mask : An image over the extent, its top row to the north, whose channel is where grass grows: a clump stands where it is at least the threshold, and nowhere else (default anywhere).
+ mask : An image over the extent, its top row to the north, whose channel is where grass grows: a clump stands where it is at least the threshold, and nowhere else (default the level's grass mask, charts/<map>/grass; "" grows grass anywhere).
  channel : The mask's channel: r, g or b (default g).
  threshold : The value of the mask, from 0 to 1, from which it grows grass (default 0.5).
- colormap : An image over the same extent as the mask, its top row to the north, whose colour at each clump tints it, e.g. a map's ground texture, textures/aces/cappy-ground. Read once and shared by every misc_grass that names it, scaled down to 1024 pixels along its longer side (default none).
+ colormap : An image over the same extent as the mask, its top row to the north, whose colour at each clump tints it, e.g. a map's ground texture. Read once and shared by every misc_grass that reads it, scaled down to 1024 pixels along its longer side (default the level's ground, textures/<map>/ground; "" tints every clump by color).
  color : The RGB, each from 0 to 1, that tints every clump when there is no colormap (default 0.44 0.58 0.33, the green the tufts were once painted).
- size : The extent of the ground, X and Y, about this entity's origin, that the mask and colormap cover. Required with either. No grass grows beyond a mask's extent.
+ size : The extent of the ground, X and Y, about this entity's origin, that the mask and colormap cover. Required with either, as they are by default. No grass grows beyond a mask's extent.
  seed : The seed of the tiles (default 0).
  density : The share of the tries that make a clump where the mask is full, from 0 to 1, before cg_grassDensity (default 1).
  spacing : The distance, in metres, between the tries, which each stand at a random point of a square of that edge, so that it is also the spacing of the clumps at full density (default 2).
@@ -442,7 +442,7 @@
  density : How many to place to each hectare of the ground that the mask grows on, at cg_vegetationDensity 1. The trees follow from the map's forest, with no count and no cap. Required.
  size : The extent of the ground, X and Y, about this entity's origin, that the scatter covers, and the mask with it. Required.
  height : The least and greatest heights the models stand, from which each one's scale is chosen (default the model's own height).
- mask : An image over the extent, its top row to the north, whose channel is the forest: a model stands where it is at least the threshold, and nowhere else (default anywhere).
+ mask : An image over the extent, its top row to the north, whose channel is the forest: a model stands where it is at least the threshold, and nowhere else (default the level's terrain map, charts/<map>/terrain, whose green is its woods; "" plants anywhere).
  channel : The mask's channel: r, g or b (default g).
  threshold : The value of the mask, from 0 to 1, from which it grows anything: a faint value, as the haze that a painting leaves, is no forest (default 0.5).
  max_slope : The steepest ground, in degrees, a model stands on (default 90).
@@ -570,7 +570,7 @@
  trace_epsilon : The distance, in units, that traces stop short of brushes; it must be greater than 0. Unset, TRACE_EPSILON, about 3 mm where a unit is an inch. A world built a unit to a metre, as aces's are, wants 0.01, so that a resting aircraft does not sink into the ground and pop back up as it moves.
  voxels : Set to 0 to skip the voxel grid when lighting: a map lit by the sun alone, such as a large outdoor map, has no use for it, and a dense grid across such a map would not fit the voxels lump. The renderer substitutes one voxel. Unset, voxels are built.
  block_size : The size, in units, above which the BSP tree is split in half on its longest axis; unset, BSP_BLOCK_SIZE.
- chart_bounds : The rectangle of the world that the level's chart, <map>-chart.jpg beside it, covers, as four numbers, min x, min y, max x, max y, in metres (e.g. -8112 -8112 8112 8112). The map's build writes it, with the chart: do not set it by hand. The client game places the chart, the aerodromes and the landmarks by it, and the bots keep to it. Unset, the level has no chart, and the world model's bounds stand in.
+ chart_bounds : The rectangle of the world that the level's chart, charts/<map>/chart.jpg, covers, as four numbers, min x, min y, max x, max y, in metres (e.g. -8112 -8112 8112 8112). The map's build writes it, with the chart: do not set it by hand. The client game places the chart, the aerodromes and the landmarks by it, and the bots keep to it. Unset, the level has no chart, and the world model's bounds stand in.
  min_clients : The number of clients, humans and AI, the game fills to; unset, 0.
  ai : The AI players, by name and separated by spaces, that join the level first. They always join, even beyond min_clients; any others that min_clients asks for are picked at random.
  time_limit : The time limit in minutes; unset, 20.

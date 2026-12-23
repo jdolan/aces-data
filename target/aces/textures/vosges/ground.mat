@@ -1,5 +1,5 @@
 {
-	diffusemap aces/verdun-ground
+	diffusemap vosges/ground
 	variant summer
 	hardness 1
 	roughness 8

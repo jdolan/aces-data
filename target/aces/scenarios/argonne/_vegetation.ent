@@ -4,8 +4,6 @@
 
 {
 	"seed" "1"
-	"channel" "g"
-	"mask" "maps/argonne-terrain"
 	"height" "15 25"
 	"size" "18000 18000"
 	"density" "2.65"
@@ -16,8 +14,6 @@
 
 {
 	"seed" "2"
-	"channel" "g"
-	"mask" "maps/argonne-terrain"
 	"height" "15 25"
 	"size" "18000 18000"
 	"density" "2.65"
@@ -28,8 +24,6 @@
 
 {
 	"seed" "3"
-	"channel" "g"
-	"mask" "maps/argonne-terrain"
 	"height" "15 25"
 	"size" "18000 18000"
 	"density" "2.65"
@@ -40,8 +34,6 @@
 
 {
 	"seed" "4"
-	"channel" "g"
-	"mask" "maps/argonne-terrain"
 	"height" "15 25"
 	"size" "18000 18000"
 	"density" "2.65"
@@ -52,8 +44,6 @@
 
 {
 	"seed" "5"
-	"channel" "g"
-	"mask" "maps/argonne-terrain"
 	"height" "15 25"
 	"size" "18000 18000"
 	"density" "2"
@@ -64,8 +54,6 @@
 
 {
 	"seed" "6"
-	"channel" "g"
-	"mask" "maps/argonne-terrain"
 	"height" "15 25"
 	"size" "18000 18000"
 	"density" "2"
@@ -76,8 +64,6 @@
 
 {
 	"seed" "7"
-	"channel" "g"
-	"mask" "maps/argonne-terrain"
 	"height" "15 25"
 	"size" "18000 18000"
 	"density" "2.55"
@@ -88,8 +74,6 @@
 
 {
 	"seed" "8"
-	"channel" "g"
-	"mask" "maps/argonne-terrain"
 	"height" "15 25"
 	"size" "18000 18000"
 	"density" "2.55"
@@ -100,8 +84,6 @@
 
 {
 	"seed" "9"
-	"channel" "g"
-	"mask" "maps/argonne-terrain"
 	"height" "15 25"
 	"size" "18000 18000"
 	"density" "2.55"
@@ -112,8 +94,6 @@
 
 {
 	"seed" "10"
-	"channel" "g"
-	"mask" "maps/argonne-terrain"
 	"height" "15 25"
 	"size" "18000 18000"
 	"density" "2.35"
@@ -124,8 +104,6 @@
 
 {
 	"seed" "11"
-	"channel" "g"
-	"mask" "maps/argonne-terrain"
 	"height" "15 25"
 	"size" "18000 18000"
 	"density" "0.8"
@@ -136,8 +114,6 @@
 
 {
 	"seed" "12"
-	"channel" "g"
-	"mask" "maps/argonne-terrain"
 	"height" "15 25"
 	"size" "18000 18000"
 	"density" "0.8"
@@ -148,8 +124,6 @@
 
 {
 	"seed" "13"
-	"channel" "g"
-	"mask" "maps/argonne-terrain"
 	"height" "15 25"
 	"size" "18000 18000"
 	"density" "0.8"
@@ -160,8 +134,6 @@
 
 {
 	"seed" "14"
-	"channel" "g"
-	"mask" "maps/argonne-terrain"
 	"height" "15 25"
 	"size" "18000 18000"
 	"density" "0.8"
@@ -172,8 +144,6 @@
 
 {
 	"seed" "15"
-	"channel" "g"
-	"mask" "maps/argonne-terrain"
 	"height" "15 25"
 	"size" "18000 18000"
 	"density" "0.8"
@@ -184,8 +154,6 @@
 
 {
 	"seed" "16"
-	"channel" "g"
-	"mask" "maps/argonne-terrain"
 	"height" "15 25"
 	"size" "18000 18000"
 	"density" "0.8"
@@ -196,8 +164,6 @@
 
 {
 	"seed" "17"
-	"channel" "g"
-	"mask" "maps/argonne-terrain"
 	"height" "15 25"
 	"size" "18000 18000"
 	"density" "0.8"
@@ -208,8 +174,6 @@
 
 {
 	"seed" "18"
-	"channel" "g"
-	"mask" "maps/argonne-terrain"
 	"height" "15 25"
 	"size" "18000 18000"
 	"density" "0.8"
@@ -220,8 +184,6 @@
 
 {
 	"seed" "19"
-	"channel" "g"
-	"mask" "maps/argonne-terrain"
 	"height" "15 25"
 	"size" "18000 18000"
 	"density" "0.8"
@@ -232,8 +194,6 @@
 
 {
 	"seed" "20"
-	"channel" "g"
-	"mask" "maps/argonne-terrain"
 	"height" "15 25"
 	"size" "18000 18000"
 	"density" "0.8"
@@ -248,9 +208,6 @@
 	"spacing" "1.565"
 	"height" "0.3 0.75"
 	"size" "18000 18000"
-	"channel" "g"
-	"colormap" "textures/aces/argonne-ground"
-	"mask" "maps/argonne-grass"
 	"model" "models/mapobjects/grass/grass1/grass1.obj"
 	"origin" "0 0 2000"
 	"classname" "misc_grass"
@@ -262,9 +219,6 @@
 	"spacing" "1.565"
 	"height" "0.3 0.75"
 	"size" "18000 18000"
-	"channel" "g"
-	"colormap" "textures/aces/argonne-ground"
-	"mask" "maps/argonne-grass"
 	"model" "models/mapobjects/grass/grass2/grass2.obj"
 	"origin" "0 0 2000"
 	"classname" "misc_grass"
@@ -276,9 +230,6 @@
 	"spacing" "1.565"
 	"height" "0.3 0.75"
 	"size" "18000 18000"
-	"channel" "g"
-	"colormap" "textures/aces/argonne-ground"
-	"mask" "maps/argonne-grass"
 	"model" "models/mapobjects/grass/grass3/grass3.obj"
 	"origin" "0 0 2000"
 	"classname" "misc_grass"

@@ -118,13 +118,15 @@ veg = ['// %s\'s trees and grass, a part for the scenario editor to import: the 
        '// The client keeps them clear of the scenario\'s fields, guns, windsocks and hangars by their bounds.\n' % TITLE.capitalize()]
 for i, (m, d) in enumerate(TREES):
     d *= THIN * (2 if MAP == 'vosges' and m.startswith(('pine', 'fir')) else 1)
-    veg.append('{\n\t"seed" "%d"\n\t"channel" "g"\n\t"mask" "maps/%s-terrain"\n\t"height" "15 25"\n\t"size" "18000 18000"\n'
+    # the mask is the level's terrain map, charts/<map>/terrain, its green, which the client game reads by default
+    veg.append('{\n\t"seed" "%d"\n\t"height" "15 25"\n\t"size" "18000 18000"\n'
                '\t"density" "%s"\n\t"model" "models/mapobjects/trees/%s/%s.obj"\n\t"origin" "0 0 2000"\n\t"classname" "misc_vegetation"\n}\n'
-               % (i + 1, MAP, g(d), m, m))
+               % (i + 1, g(d), m, m))
 for i in range(3):
-    veg.append('{\n\t"seed" "%d"\n\t"radius" "300"\n\t"spacing" "1.565"\n\t"height" "0.3 0.75"\n\t"size" "18000 18000"\n\t"channel" "g"\n'
-               '\t"colormap" "textures/aces/%s-ground"\n\t"mask" "maps/%s-grass"\n\t"model" "models/mapobjects/grass/grass%d/grass%d.obj"\n'
-               '\t"origin" "0 0 2000"\n\t"classname" "misc_grass"\n}\n' % (i + 1, MAP, MAP, i + 1, i + 1))
+    # the mask is the level's grass mask, charts/<map>/grass, and the colour map its ground, textures/<map>/ground, by default
+    veg.append('{\n\t"seed" "%d"\n\t"radius" "300"\n\t"spacing" "1.565"\n\t"height" "0.3 0.75"\n\t"size" "18000 18000"\n'
+               '\t"model" "models/mapobjects/grass/grass%d/grass%d.obj"\n'
+               '\t"origin" "0 0 2000"\n\t"classname" "misc_grass"\n}\n' % (i + 1, i + 1, i + 1))
 write('_vegetation.ent', '\n'.join(veg))
 
 # the fields

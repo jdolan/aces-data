@@ -3,26 +3,30 @@
 TARGET = target
 BUILD = build
 
-# Every game directory that holds maps: aces.
-GAMES = $(patsubst $(TARGET)/%/maps,%,$(wildcard $(TARGET)/*/maps))
+# Every game directory that has maps built: aces.
+GAMES = $(patsubst $(BUILD)/%/maps,%,$(wildcard $(BUILD)/*/maps))
 
 default: maps
 
-# BSPs are intermediates, built outside $(TARGET) so that only the pk3 ships.
-# A loose maps/*.bsp anywhere on the search path shadows the one built here.
+# A map's .map and its BSP are intermediates, built outside $(TARGET) so that only the
+# pk3 ships: src/<game>/maps writes each .map into $(BUILD)/<game>/maps, and this
+# compiles it there. A loose maps/*.bsp anywhere on the search path shadows the one
+# built here.
 #
-# Each pk3 holds only the map's .bsp and .mf. quemap skips assets that resolve into
+# Each pk3 holds the map's .bsp, its .mf, and the .map it was compiled from, which
+# quemap's manifest lists, and packs because it lies outside the data dir: a
+# terrain's brushes make a .map too large to commit loose, over GitHub's 100 MB, and
+# the pk3 compresses it to a tenth or less. quemap skips the assets that resolve into
 # its data dir, so that dir (e.g. /usr/local/share/quetoo) must resolve to this
 # $(TARGET), or every texture, sound and model is packed too. quemap names the pk3
 # map-<name>-<pid>.pk3, so the glob assumes that no map in a game is named another
 # map's name in that game plus a dash.
 define GAME_MAPS
-$(1)_MAPS = $$(wildcard $(TARGET)/$(1)/maps/*.map)
-BSPS += $$(patsubst $(TARGET)/$(1)/maps/%.map,$(BUILD)/$(1)/maps/%.bsp,$$($(1)_MAPS))
-PK3S += $$(patsubst $(TARGET)/$(1)/maps/%.map,$(TARGET)/$(1)/map-%.pk3,$$($(1)_MAPS))
+$(1)_MAPS = $$(wildcard $(BUILD)/$(1)/maps/*.map)
+BSPS += $$(patsubst $(BUILD)/$(1)/maps/%.map,$(BUILD)/$(1)/maps/%.bsp,$$($(1)_MAPS))
+PK3S += $$(patsubst $(BUILD)/$(1)/maps/%.map,$(TARGET)/$(1)/map-%.pk3,$$($(1)_MAPS))
 
-$(BUILD)/$(1)/maps/%.bsp: $(TARGET)/$(1)/maps/%.map
-	@mkdir -p $(BUILD)/$(1)/maps
+$(BUILD)/$(1)/maps/%.bsp: $(BUILD)/$(1)/maps/%.map
 	python3 scripts/map-fu/map_fu.py $$< && \
 		quemap -g $(1) -p $(CURDIR)/$(TARGET) -w $(CURDIR)/$(BUILD)/$(1) -bsp maps/$$*.map
 

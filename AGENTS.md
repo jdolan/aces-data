@@ -16,9 +16,9 @@ The paths are those the content had in `quetoo-data`, from which it was split wi
 on 2026-12-18:
 
 - `target/aces/` is what ships and what the engine loads as the `aces` game directory.
-- `src/aces/` holds authoring sources: the heightmaps, terrain maps and hand-placed entities that
-  `src/aces/maps/Makefile` builds `target/aces/maps/*.map` from, with the tools in
-  `../quetoo/src/tools`.
+- `src/aces/` holds authoring sources: the layered `.xcf` each map is painted in, the images exported
+  from it, and the hand-placed entities that `src/aces/maps/Makefile` generates `build/aces/maps/*.map`
+  from, with the tools in `../quetoo/src/tools`.
 - `scripts/aces/` holds the conversion scripts for aircraft, liveries, pilots, scenery and seasons.
 - `scripts/map-fu/` and `manifest.py` are copied from `quetoo-data`. A fix to either belongs in
   both.
@@ -57,8 +57,16 @@ the push up at its next start-up.
 
 ## Maps ship as pk3s
 
-`make` compiles each `target/aces/maps/<name>.map` to `build/aces/maps/<name>.bsp` (not committed),
-and packs that BSP and its `.mf` into `target/aces/map-<name>.pk3`.
+`make -C src/aces/maps` generates each `build/aces/maps/<name>.map`. `make` compiles it to
+`build/aces/maps/<name>.bsp` and packs that BSP, its `.mf` and the `.map` itself into
+`target/aces/map-<name>.pk3`. Neither the `.map` nor the BSP is committed: a terrain's `.map` is over the
+100 MB a file here may be, and compresses to about a tenth of it in the pk3. quemap packs the `.map` because
+it lies outside the data dir.
+
+A map's other files are kept by kind, in a directory of its name: `charts/<name>/` holds its chart,
+terrain map and grass mask; `textures/<name>/` its ground, the material `<name>/ground`; and
+`scenarios/<name>/` and `mapshots/<name>/` the same. The client game reads the masks and the ground
+from these paths when a scenario's `misc_vegetation` and `misc_grass` name none.
 
 These rules fail silently:
 
@@ -71,10 +79,10 @@ These rules fail silently:
   before `make`.
 - **A loose BSP or manifest shadows the build.** A `maps/<name>.bsp` or `maps/<name>.mf` anywhere
   on the search path, including the user directory, wins over `build/`. You MUST NOT commit
-  `target/aces/maps/*.bsp` or `target/aces/maps/*.mf`.
+  `target/aces/maps/*.bsp`, `*.mf` or `*.map`.
 
 After a rebake, check the pk3: `unzip -l target/aces/map-<name>.pk3` MUST list exactly
-`maps/<name>.bsp` and `maps/<name>.mf`.
+`maps/<name>.bsp`, `maps/<name>.map` and `maps/<name>.mf`.
 
 ## Constraints that live outside this repository
 
