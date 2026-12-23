@@ -17,6 +17,9 @@
 # skill       0 to 1: aim, turn speed and reaction time (required).
 # aggression  0 to 1: retreat, chase and combat style (required).
 # awareness   0 to 1: item range and weapon choice (required).
+# helmet, shirt, pants
+#             The colours of the pilot's helmet, flying coat and breeches, as six hex digits, so
+#             that others in the team tell them apart; without them, the pilot model's own.
 
 {
 	name Guynemer
@@ -24,6 +27,9 @@
 	aircraft "spad-s13/guynemer spad-s7/guynemer nieuport-17/default"
 	team "Entente"
 	guid 83f8f653-3212-47ef-9468-76d612de9819
+	helmet 5a3a24
+	shirt 1e1e20
+	pants c8b68a
 	skill 0.85
 	aggression 0.80
 	awareness 0.75
@@ -34,6 +40,9 @@
 	aircraft "spad-s13/default spad-s7/baracca nieuport-11/default"
 	team "Entente"
 	guid 486b79f7-6b7c-4552-9c83-d6723ab81b9d
+	helmet c8b68a
+	shirt 5e6238
+	pants 8a8a86
 	skill 0.75
 	aggression 0.70
 	awareness 0.70
@@ -44,6 +53,9 @@
 	aircraft "spad-s13/fonck spad-s7/default"
 	team "Entente"
 	guid 2b0c6057-5019-4c15-b43f-338e46f9a76a
+	helmet 3b2618
+	shirt 7e9cb8
+	pants 8a7a4a
 	skill 0.90
 	aggression 0.55
 	awareness 0.85
@@ -54,6 +66,9 @@
 	aircraft "spad-s13/rickenbacker nieuport-28/default"
 	team "Entente"
 	guid 40e36aa5-55b1-4679-8c44-7aca52bfb8a4
+	helmet b08d57
+	shirt 8a7a4a
+	pants 5a3a24
 	skill 0.75
 	aggression 0.65
 	awareness 0.70
@@ -64,6 +79,9 @@
 	aircraft nieuport-28/default
 	team "Entente"
 	guid 44695177-bf5e-466a-8e69-66a7a4137afa
+	helmet 5e6238
+	shirt b08d57
+	pants 8a7a4a
 	skill 0.70
 	aggression 0.70
 	awareness 0.65
@@ -74,6 +92,9 @@
 	aircraft spad-s13/luke
 	team "Entente"
 	guid 1239e826-c3ae-4656-84a3-7ce3bbf6de9a
+	helmet 5a3a24
+	shirt a0522d
+	pants 8a7a4a
 	skill 0.70
 	aggression 0.95
 	awareness 0.45
@@ -84,6 +105,9 @@
 	aircraft nieuport-11/navarre
 	team "Entente"
 	guid 447d7ab4-83c3-416a-a10d-6611986337a7
+	helmet b02a22
+	shirt b02a22
+	pants 1e1e20
 	skill 0.65
 	aggression 0.90
 	awareness 0.50
@@ -94,6 +118,9 @@
 	aircraft "raf-se5a/default nieuport-17/default nieuport-11/default bristol-scout/default"
 	team "Entente"
 	guid 48e5e474-5c6b-47fd-b264-4ee464a99fff
+	helmet b08d57
+	shirt 3b2618
+	pants c8b68a
 	skill 0.80
 	aggression 0.95
 	awareness 0.55
@@ -104,6 +131,9 @@
 	aircraft "nieuport-17/nungesser nieuport-11/default"
 	team "Entente"
 	guid d9563805-4c75-4d1f-b722-ab51d38dc549
+	helmet dcd6c4
+	shirt 1e1e20
+	pants 1e1e20
 	skill 0.75
 	aggression 0.90
 	awareness 0.60
@@ -114,6 +144,9 @@
 	aircraft "raf-se5a/default nieuport-17/default"
 	team "Entente"
 	guid b95713e7-7411-450c-921c-4a581324255a
+	helmet b08d57
+	shirt 222c48
+	pants 8a7a4a
 	skill 0.85
 	aggression 0.80
 	awareness 0.65
@@ -124,6 +157,9 @@
 	aircraft "spad-s13/default spad-s7/default nieuport-17/default"
 	team "Entente"
 	guid 8e45930a-3386-4dd1-9f7f-f9fe7d1994a0
+	helmet b8902a
+	shirt 7e9cb8
+	pants 5a3a24
 	skill 0.75
 	aggression 0.70
 	awareness 0.70
@@ -134,6 +170,9 @@
 	aircraft ansaldo-sva5/default
 	team "Entente"
 	guid fbcdb983-ee95-4136-91c0-17440d48ddc5
+	helmet b08d57
+	shirt 2f5a34
+	pants 8a8a86
 	skill 0.65
 	aggression 0.80
 	awareness 0.60
@@ -144,6 +183,9 @@
 	aircraft ansaldo-sva5/default
 	team "Entente"
 	guid f58f4818-1287-43ba-a9b2-1f98ec58fd99
+	helmet 5a3a24
+	shirt 5a8ac0
+	pants c8b68a
 	skill 0.70
 	aggression 0.85
 	awareness 0.60
@@ -154,6 +196,9 @@
 	aircraft "airco-dh2/default bristol-scout/default"
 	team "Entente"
 	guid 2249261e-89b7-4dd7-9244-15520fd7d94c
+	helmet 3b2618
+	shirt c8b68a
+	pants 8a7a4a
 	skill 0.70
 	aggression 0.85
 	awareness 0.65
@@ -164,6 +209,9 @@
 	aircraft airco-dh2/default
 	team "Entente"
 	guid 2a99c3ff-4457-47d9-b20f-e136e14b996c
+	helmet 5a3a24
+	shirt 8a8a86
+	pants 3b2618
 	skill 0.65
 	aggression 0.95
 	awareness 0.45
@@ -174,6 +222,9 @@
 	aircraft "sopwith-camel/default raf-be12/default"
 	team "Entente"
 	guid 8366794b-1181-4931-a89e-d4d1b485c501
+	helmet 8a8a86
+	shirt 5a3a24
+	pants 8a7a4a
 	skill 0.6
 	aggression 0.5
 	awareness 0.5
@@ -184,6 +235,9 @@
 	aircraft raf-be12/default
 	team "Entente"
 	guid 3d4d0529-37d7-498d-bc2b-4e1dc2c5a94e
+	helmet 3b2618
+	shirt 2f6b68
+	pants b08d57
 	skill 0.55
 	aggression 0.55
 	awareness 0.5
@@ -194,6 +248,9 @@
 	aircraft raf-be12/default
 	team "Entente"
 	guid 3a94730a-8133-4fec-93ae-2499079dcb00
+	helmet c8661e
+	shirt 3b2618
+	pants c8b68a
 	skill 0.5
 	aggression 0.5
 	awareness 0.45
@@ -204,6 +261,9 @@
 	aircraft raf-be12/default
 	team "Entente"
 	guid 41a69c17-2e07-4e0c-9276-f8077a0d5f00
+	helmet c8b68a
+	shirt 5b2c52
+	pants 8a8a86
 	skill 0.45
 	aggression 0.5
 	awareness 0.45
@@ -214,6 +274,9 @@
 	aircraft sopwith-camel/brown
 	team "Entente"
 	guid 379957c3-7197-4113-968b-7b022b473b5a
+	helmet 3b2618
+	shirt 2f4f8f
+	pants 8a7a4a
 	skill 0.65
 	aggression 0.70
 	awareness 0.70
@@ -224,6 +287,9 @@
 	aircraft sopwith-camel/barker
 	team "Entente"
 	guid bc0af4d1-3708-4062-906b-023c965a23db
+	helmet 5a3a24
+	shirt 6e1f24
+	pants c8b68a
 	skill 0.80
 	aggression 0.90
 	awareness 0.70
@@ -234,6 +300,9 @@
 	aircraft sopwith-camel/aero148
 	team "Entente"
 	guid ad4fb02a-3ca7-4a36-841a-73f64bf88bae
+	helmet b8902a
+	shirt 5e6238
+	pants 3b2618
 	skill 0.75
 	aggression 0.70
 	awareness 0.65
@@ -244,6 +313,9 @@
 	aircraft "raf-se5a/default nieuport-17/default"
 	team "Entente"
 	guid b00d84b2-bb77-46b6-bae5-ee971adb4677
+	helmet 2f5a34
+	shirt 2f5a34
+	pants 8a7a4a
 	skill 0.85
 	aggression 0.75
 	awareness 0.90
@@ -254,6 +326,9 @@
 	aircraft "raf-se5a/mccudden airco-dh2/default"
 	team "Entente"
 	guid bea84d86-98da-4b8c-a3e7-8b8c8bcd9332
+	helmet 8a7a4a
+	shirt 5a3a24
+	pants c8b68a
 	skill 0.85
 	aggression 0.60
 	awareness 0.85
@@ -264,6 +339,9 @@
 	aircraft raf-se5a/default
 	team "Entente"
 	guid 6b3a4dfb-1717-4d1e-8e49-2d0b163144db
+	helmet 5a3a24
+	shirt b8902a
+	pants 8a7a4a
 	skill 0.80
 	aggression 0.65
 	awareness 0.80
@@ -274,6 +352,9 @@
 	aircraft "sopwith-camel/default sopwith-triplane/default"
 	team "Entente"
 	guid 428f1ef0-394b-4633-9f15-6e754acd56a1
+	helmet 1e1e20
+	shirt 8a7a4a
+	pants 8a7a4a
 	skill 0.80
 	aggression 0.75
 	awareness 0.75
@@ -284,6 +365,9 @@
 	aircraft sopwith-triplane/black-death
 	team "Entente"
 	guid 11193992-3ecc-4ad8-8c17-8a679c7a8d49
+	helmet 1e1e20
+	shirt 2f6b68
+	pants 5a3a24
 	skill 0.65
 	aggression 0.75
 	awareness 0.60
@@ -294,6 +378,9 @@
 	aircraft sopwith-triplane/black-prince
 	team "Entente"
 	guid c9a8409a-6327-466e-a0bf-7e2417011850
+	helmet 1e1e20
+	shirt 222c48
+	pants c8b68a
 	skill 0.65
 	aggression 0.70
 	awareness 0.65
@@ -304,6 +391,9 @@
 	aircraft sopwith-triplane/black-roger
 	team "Entente"
 	guid 0e67c142-7029-4951-93dc-3a9ff9ca41c1
+	helmet 1e1e20
+	shirt 6e1f24
+	pants 8a7a4a
 	skill 0.65
 	aggression 0.65
 	awareness 0.65
@@ -314,6 +404,9 @@
 	aircraft sopwith-triplane/black-sheep
 	team "Entente"
 	guid 3620de11-830a-44b6-b5ba-33129bc40aae
+	helmet 1e1e20
+	shirt 5e6238
+	pants c8b68a
 	skill 0.60
 	aggression 0.75
 	awareness 0.55
@@ -324,6 +417,9 @@
 	aircraft fokker-e3/default
 	team "Central Powers"
 	guid cf87cca8-d55d-4d1f-b3b5-c154a9158daf
+	helmet 1e1e20
+	shirt 6b6f5e
+	pants 8a8a86
 	skill 0.75
 	aggression 0.75
 	awareness 0.70
@@ -334,6 +430,9 @@
 	aircraft "albatros-d3/default albatros-d1/default halberstadt-d3/default fokker-e3/default"
 	team "Central Powers"
 	guid b244e0c9-7289-4bad-8ddf-83b30bcbe3ef
+	helmet 5a3a24
+	shirt 6b6f5e
+	pants 6b6f5e
 	skill 0.85
 	aggression 0.70
 	awareness 0.90
@@ -344,6 +443,9 @@
 	aircraft fokker-e3/default
 	team "Central Powers"
 	guid 59dc1f3e-fa97-48e0-af91-e1f0aa588c40
+	helmet b08d57
+	shirt 8a8a86
+	pants 6b6f5e
 	skill 0.70
 	aggression 0.80
 	awareness 0.65
@@ -354,6 +456,9 @@
 	aircraft "albatros-d3/default albatros-d1/default halberstadt-d3/default fokker-e3/default"
 	team "Central Powers"
 	guid 5227307d-6650-437d-82b3-f4a2ab2b4c68
+	helmet 8a8a86
+	shirt 3b2618
+	pants 6b6f5e
 	skill 0.80
 	aggression 0.85
 	awareness 0.55
@@ -364,6 +469,9 @@
 	aircraft "albatros-d3/default albatros-d1/default halberstadt-d3/default fokker-e3/default"
 	team "Central Powers"
 	guid 227f70dc-2a75-4eb8-b27e-f6672f5c05a9
+	helmet b8902a
+	shirt 6b6f5e
+	pants 5a3a24
 	skill 0.75
 	aggression 0.80
 	awareness 0.65
@@ -374,6 +482,9 @@
 	aircraft "albatros-d5/default albatros-d3/default halberstadt-d3/default fokker-e3/default"
 	team "Central Powers"
 	guid 4623e567-3c58-4ca1-a074-fd32bda7ae4c
+	helmet 3b2618
+	shirt 5e6238
+	pants 6b6f5e
 	skill 0.65
 	aggression 0.60
 	awareness 0.45
@@ -384,6 +495,9 @@
 	aircraft "fokker-dr1/richthofen albatros-d5/richthofen albatros-d3/richthofen albatros-d1/default halberstadt-d3/default"
 	team "Central Powers"
 	guid d18d1b40-e8c0-4968-b4a8-55da36b07639
+	helmet b02a22
+	shirt 6e1f24
+	pants 6b6f5e
 	skill 0.90
 	aggression 0.70
 	awareness 0.90
@@ -394,6 +508,9 @@
 	aircraft "albatros-d5/schleich albatros-d3/default"
 	team "Central Powers"
 	guid 2ace543a-59c0-43fc-aa36-f2a47a406e3f
+	helmet 1e1e20
+	shirt 1e1e20
+	pants 8a8a86
 	skill 0.75
 	aggression 0.65
 	awareness 0.75
@@ -404,6 +521,9 @@
 	aircraft "albatros-d5/default albatros-d3/default"
 	team "Central Powers"
 	guid 2ce7bb34-01b0-4558-b9d6-530534144f36
+	helmet 5a3a24
+	shirt 2f6b68
+	pants 6b6f5e
 	skill 0.70
 	aggression 0.90
 	awareness 0.50
@@ -414,6 +534,9 @@
 	aircraft "albatros-d5/default albatros-d3/default"
 	team "Central Powers"
 	guid 6d530249-b71a-4ade-85f4-9b20825bdfeb
+	helmet b08d57
+	shirt 5a3a24
+	pants 8a8a86
 	skill 0.75
 	aggression 0.80
 	awareness 0.60
@@ -424,6 +547,9 @@
 	aircraft "fokker-d7/default pfalz-d3/default"
 	team "Central Powers"
 	guid 92309d4c-03a3-4e48-96e0-cd0d81ef6bde
+	helmet c8b68a
+	shirt 222c48
+	pants 6b6f5e
 	skill 0.65
 	aggression 0.60
 	awareness 0.65
@@ -434,6 +560,9 @@
 	aircraft "fokker-d7/default pfalz-d3/default"
 	team "Central Powers"
 	guid 8acf6584-eb70-4e91-8dfc-b71a49220582
+	helmet dcd6c4
+	shirt 6b6f5e
+	pants 3b2618
 	skill 0.75
 	aggression 0.65
 	awareness 0.75
@@ -444,6 +573,9 @@
 	aircraft siemens-schuckert-d4/default
 	team "Central Powers"
 	guid bd5b8608-db19-4d5b-bb9b-b5dafa01ac95
+	helmet 5e6238
+	shirt 8a8a86
+	pants 3b2618
 	skill 0.65
 	aggression 0.65
 	awareness 0.70
@@ -454,6 +586,9 @@
 	aircraft siemens-schuckert-d4/default
 	team "Central Powers"
 	guid 13047db8-663b-4b63-88a6-df8a0f99205f
+	helmet a0522d
+	shirt 3e3e42
+	pants 6b6f5e
 	skill 0.60
 	aggression 0.70
 	awareness 0.60
@@ -464,6 +599,9 @@
 	aircraft "fokker-dr1/voss albatros-d5/default albatros-d3/voss"
 	team "Central Powers"
 	guid de9d47ee-86f5-4998-a030-30954e47c317
+	helmet b08d57
+	shirt 2f4f8f
+	pants c8b68a
 	skill 0.90
 	aggression 0.90
 	awareness 0.70
@@ -474,6 +612,9 @@
 	aircraft "fokker-dr1/lothar albatros-d5/default albatros-d3/default"
 	team "Central Powers"
 	guid f34fe2d7-f379-4f30-9b75-285a8e85f5f0
+	helmet d4b02a
+	shirt 5a3a24
+	pants 6b6f5e
 	skill 0.75
 	aggression 0.85
 	awareness 0.60
@@ -484,6 +625,9 @@
 	aircraft "fokker-dr1/jacobs albatros-d5/default albatros-d3/default"
 	team "Central Powers"
 	guid 521ed01b-31de-4632-83eb-712d8407660a
+	helmet 1e1e20
+	shirt 3e3e42
+	pants 1e1e20
 	skill 0.80
 	aggression 0.70
 	awareness 0.75
@@ -494,6 +638,9 @@
 	aircraft fokker-dr1/jasta26
 	team "Central Powers"
 	guid 8d89d6fe-9227-4480-b126-5f0090abad25
+	helmet c8b68a
+	shirt 3b2618
+	pants 6b6f5e
 	skill 0.65
 	aggression 0.75
 	awareness 0.60
@@ -504,6 +651,9 @@
 	aircraft "fokker-dr1/default albatros-d5/default albatros-d3/default halberstadt-d3/default"
 	team "Central Powers"
 	guid 7651342a-cd44-4027-b8d5-2715a2b89b3a
+	helmet 2f6b68
+	shirt 6b6f5e
+	pants 8a8a86
 	skill 0.75
 	aggression 0.85
 	awareness 0.65
@@ -514,6 +664,9 @@
 	aircraft "fokker-d7/udet fokker-dr1/default albatros-d5/default albatros-d3/default"
 	team "Central Powers"
 	guid 61dd4a25-9737-46a5-8caf-c15036c45a59
+	helmet c8b68a
+	shirt 6b6f5e
+	pants 6b6f5e
 	skill 0.85
 	aggression 0.80
 	awareness 0.70
@@ -524,6 +677,9 @@
 	aircraft fokker-d7/hantelmann
 	team "Central Powers"
 	guid c08c8947-30ea-4a6f-a863-28f10900db9f
+	helmet dcd6c4
+	shirt 1e1e20
+	pants 6b6f5e
 	skill 0.75
 	aggression 0.80
 	awareness 0.65
@@ -534,6 +690,9 @@
 	aircraft fokker-d7/jasta12
 	team "Central Powers"
 	guid 80beb59d-321c-491b-ab19-980d6f22eb63
+	helmet 5a3a24
+	shirt 5b2c52
+	pants 8a8a86
 	skill 0.70
 	aggression 0.65
 	awareness 0.70
@@ -544,6 +703,9 @@
 	aircraft "fokker-d7/default albatros-d5/default albatros-d3/default"
 	team "Central Powers"
 	guid 0649d217-e7e7-49f3-b979-d1ec788a30c8
+	helmet b02a22
+	shirt 222c48
+	pants 6b6f5e
 	skill 0.80
 	aggression 0.90
 	awareness 0.60
@@ -554,6 +716,9 @@
 	aircraft "fokker-d7/default fokker-dr1/default albatros-d5/default albatros-d3/default"
 	team "Central Powers"
 	guid 3d3a044e-7b62-4686-bc2c-33d65bf6cba2
+	helmet d4b02a
+	shirt b8902a
+	pants 6b6f5e
 	skill 0.85
 	aggression 0.85
 	awareness 0.70
@@ -564,6 +729,9 @@
 	aircraft "fokker-d7/default albatros-d5/default albatros-d3/default"
 	team "Central Powers"
 	guid 13fe1e4c-6454-40d4-9bf4-29b096861dc0
+	helmet 5a8ac0
+	shirt 3b2618
+	pants 8a8a86
 	skill 0.80
 	aggression 0.75
 	awareness 0.75
@@ -574,6 +742,9 @@
 	aircraft "fokker-d7/default albatros-d5/default"
 	team "Central Powers"
 	guid 0af72d19-114c-418c-8f5e-3e4e4bf2b0c9
+	helmet 6e1f24
+	shirt 8a8a86
+	pants 6b6f5e
 	skill 0.75
 	aggression 0.65
 	awareness 0.80
@@ -584,6 +755,9 @@
 	aircraft "fokker-d7f/goring fokker-dr1/default albatros-d5/default"
 	team "Central Powers"
 	guid af3a4138-a17d-4831-98cc-d8805f462403
+	helmet dcd6c4
+	shirt dcd6c4
+	pants 8a8a86
 	skill 0.70
 	aggression 0.70
 	awareness 0.55
@@ -594,6 +768,9 @@
 	aircraft fokker-d7f/default
 	team "Central Powers"
 	guid ba258538-e81a-45fa-8086-93c3f2c0b59f
+	helmet 2f5a34
+	shirt 5a3a24
+	pants 6b6f5e
 	skill 0.65
 	aggression 0.65
 	awareness 0.65
