@@ -32,6 +32,8 @@ PLAN = {
                 'g1': 'MSMS', 'g2': 'SMMS', 'g3': 'SSSM', 'g4': ('LMSS', 11.0)},
     'cappy': {'bertangles': 'MSSM', 'allonville': 'SSMS', 'vert_galant': ('LSMS', 6.5), 'villers_bretonneux': 'SMMS',
               'cappy': ('LMSS', 6.5), 'bernes': 'SMSS', 'peronne': 'MSMS', 'cartigny': ('LSSM', 6.5)},
+    'flanders': {'f1': 'SMSS', 'f2': 'MSSM', 'f3': ('LSMS', 15.5), 'f4': 'SSMS',
+                 'g1': 'MSMS', 'g2': 'SMMS', 'g3': 'SSSM', 'g4': ('LMSS', 18.0)},
     'verdun': {'f1': 'SSMS', 'f2': 'MSMS', 'f3': 'SMSS', 'f4': ('LSMS', 14.0),
                'g1': 'MSSM', 'g2': 'SSSM', 'g3': 'SMMS', 'g4': ('LSMM', 20.0)},
     'vosges': {'f1': 'SMMS', 'f2': 'SMSS', 'f3': 'MSSM', 'f4': ('LMSS', 13.5),
