@@ -179,3 +179,9 @@ map that every livery shares, and a specular map: a PNG whose rgb is the specula
 whose alpha is the gloss, which the engine reads as a scale of the material's specularity, so that each
 class shines with a highlight of its own. Its Renault 12F's exhausts are its own parts, stacks up each
 side of the cowl.
+
+observer-gun.obj is the Bristol Scout's Lewis from its upper wing (models-bristol-scout.txt), and
+observer-post.obj the Albatros C.III's pivot post and a copy of its observer's ring
+(models-albatros-c3.txt), which scripts/aces/acweapon.py borrows for the observer, as this model has no
+gun or ring for him. Both are under their sources' licence, CC BY-NC-SA 3.0, rather than the GPL of the
+rest of this model, and are separate files.

@@ -206,3 +206,8 @@ class shines with a highlight of its own. Two Mercedes D.IVa pushers on the wing
 onto the wings' trailing edges and the tail. The engines' and guns' textures are each shared, and laid in
 the texture. Some of its faces tile a texture many times over, and are left out of its texels' places
 (max_uv_span).
+
+nose-gun.obj and rear-gun.obj are its two Parabellums, which scripts/aces/acweapon.py lifts from the
+airframe, to be held by its gunners. nose-post.obj and rear-post.obj are copies of the Albatros C.III's
+pivot post (models-albatros-c3.txt), stretched into pillars: they are under its licence, CC BY-NC-SA 3.0,
+rather than the GPL of the rest of this model, and are separate files.

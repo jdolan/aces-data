@@ -39,8 +39,11 @@
     { "model": "propeller", "hub": [4.274, 0, 0.134], "spin": 1, "radius": 1.359 }
   ],
   "mounts": [
-    // the observer, behind the pilot
+    // the observer, behind the pilot, with the Bristol Scout's Lewis on the Albatros C.III's ring
+    // (scripts/aces/acweapon.py), which its own model has neither of
     { "gun": "lewis", "muzzle": [0.22, 0, 0.8], "bearing": [122, 170], "elevation": [10, 78],
+      "weapon": "observer-gun.obj", "post": "observer-post.obj",
+      "tip": [0.914, 0.002, 0.074], "pivot": [0.179, -0.001, 0.076], "hang": [-25, -60],
       "hitBoxes": [ { "mins": [-0.08, -0.3, -0.05], "maxs": [0.52, 0.3, 1.1] } ] }
   ],
   "seats": [

@@ -86,3 +86,9 @@ airframe's own, unchanged, in its coordinates and materials, and the airframe is
 the script proves it, face for face, before it writes either. Run in the data's checkout, with Q its
 path, after acparts.py and acwheels.py:
     python3 $Q/scripts/aces/acbreak.py WORK albatros-c3
+
+observer-gun.obj and observer-post.obj are the observer's Parabellum and its pivot post, which
+scripts/aces/acweapon.py lifts from the airframe, turning the gun straight on its post: he holds it in the
+game.
+The posts of the other gunners' guns are copies of this post, and the Caudron G.4's, Breguet 14's and
+O/400's rings copies of its ring.
