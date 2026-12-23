@@ -1,5 +1,6 @@
 {
 	diffusemap players/pilot/legs
+	tintmap.tint_g_default 0.466 0.371 0.322
 	normalmap players/pilot/legs_norm
 	roughness 1
 	hardness 1.5

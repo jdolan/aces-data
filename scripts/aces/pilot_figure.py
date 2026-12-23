@@ -62,6 +62,14 @@ them (a height field's map is integrable only one way round, and at coarse scale
 face's, the coat's and the legs' are so; the shirt's is undecided); an MD3's t is 1 - v, as Quetoo's OBJ
 loader negates v, so green is inverted for the normalmap. The face's photograph is cold, a lavender that the game's light makes
 a corpse's: its colour is balanced to a fair skin's (SKIN), its brightness kept.
+
+A player colours his pilot: the helmet the leather helmet, the shirt the flying coat, and the pants the
+breeches; the gloves, boots, belt and face stay as they are. Their tintmaps, <texture>_tint.png, and the
+.mat colours that leave an untinted pilot as the textures paint him, are built by quetoo's tintfu from
+pilot_tint.json, which this script does not run: build them again after it, or after a texture changes:
+
+  cd quetoo/src/tools
+  .venv/bin/python3 tintfu.py --data aces-data/target/aces --model pilot build --recipe aces-data/scripts/aces/pilot_tint.json
 """
 import json, math, os, subprocess, sys
 

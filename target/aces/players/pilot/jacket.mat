@@ -1,5 +1,6 @@
 {
 	diffusemap players/pilot/jacket
+	tintmap.tint_r_default 0.427 0.286 0.242
 	normalmap players/pilot/jacket_norm
 	roughness 1
 	hardness 1.5
