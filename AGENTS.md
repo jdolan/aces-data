@@ -16,9 +16,8 @@ The paths are those the content had in `quetoo-data`, from which it was split wi
 on 2026-12-18:
 
 - `target/aces/` is what ships and what the engine loads as the `aces` game directory.
-- `src/aces/` holds authoring sources: the layered `.xcf` each map is painted in, the images exported
-  from it, and the hand-placed entities that `src/aces/maps/Makefile` generates `build/aces/maps/*.map`
-  from, with the tools in `../quetoo/src/tools`.
+- `src/aces/` holds authoring sources: the layered `.xcf` each map is painted in, from which
+  `src/aces/maps/Makefile` makes the map, with the tools in `../quetoo/src/tools`.
 - `scripts/aces/` holds the conversion scripts for aircraft, liveries, pilots, scenery and seasons.
 - `scripts/map-fu/` and `manifest.py` are copied from `quetoo-data`. A fix to either belongs in
   both.
@@ -57,11 +56,17 @@ the push up at its next start-up.
 
 ## Maps ship as pk3s
 
-`make -C src/aces/maps` generates each `build/aces/maps/<name>.map`. `make` compiles it to
-`build/aces/maps/<name>.bsp` and packs that BSP, its `.mf` and the `.map` itself into
-`target/aces/map-<name>.pk3`. Neither the `.map` nor the BSP is committed: a terrain's `.map` is over the
-100 MB a file here may be, and compresses to about a tenth of it in the pk3. quemap packs the `.map` because
-it lies outside the data dir.
+A map's one source is `src/aces/maps/<name>.xcf`, painted in GIMP, with its settings in the Makefile
+beside it. Everything else is made from them, and nothing else is a source: do not commit an image
+exported from an `.xcf`, or a script that builds one map alone. An `.xcf` is up to 70 MB, and each
+new version adds its whole size to the history for good, so commit one only when it is final.
+
+`make -C src/aces/maps` exports each map's images into `build/aces/images/`, which needs GIMP 3,
+paints its ground, chart and masks, and generates `build/aces/maps/<name>.map`. `make` compiles it
+to `build/aces/maps/<name>.bsp` and packs that BSP, its `.mf` and the `.map` itself into
+`target/aces/map-<name>.pk3`. Neither the `.map` nor the BSP is committed: a terrain's `.map` is
+over the 100 MB a file here may be, and compresses to about a tenth of it in the pk3. quemap packs
+the `.map` because it lies outside the data dir.
 
 A map's other files are kept by kind, in a directory of its name: `charts/<name>/` holds its chart,
 terrain map and grass mask; `textures/<name>/` its ground, the material `<name>/ground`; and

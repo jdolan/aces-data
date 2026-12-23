@@ -18,21 +18,32 @@ default: maps
 # terrain's brushes make a .map too large to commit loose, over GitHub's 100 MB, and
 # the pk3 compresses it to a tenth or less. quemap skips the assets that resolve into
 # its data dir, so that dir (e.g. /usr/local/share/quetoo) must resolve to this
-# $(TARGET), or every texture, sound and model is packed too. quemap names the pk3
-# map-<name>-<pid>.pk3, so the glob assumes that no map in a game is named another
-# map's name in that game plus a dash.
+# $(TARGET), or every texture, sound and model is packed too: the pk3 is refused if it
+# holds anything but those three. quemap names the pk3 map-<name>-<pid>.pk3, so the
+# glob assumes that no map in a game is named another map's name in that game plus a
+# dash.
+#
+# A terrain of a hundred thousand brushes and more needs a deeper stack than a shell
+# gives. quemap says "Empty map", where a map's flood finds no point entity in the air,
+# and still exits 0, so what it says is read. It is kept beside the BSP, in <name>.log.
 define GAME_MAPS
 $(1)_MAPS = $$(wildcard $(BUILD)/$(1)/maps/*.map)
 BSPS += $$(patsubst $(BUILD)/$(1)/maps/%.map,$(BUILD)/$(1)/maps/%.bsp,$$($(1)_MAPS))
 PK3S += $$(patsubst $(BUILD)/$(1)/maps/%.map,$(TARGET)/$(1)/map-%.pk3,$$($(1)_MAPS))
 
 $(BUILD)/$(1)/maps/%.bsp: $(BUILD)/$(1)/maps/%.map
-	python3 scripts/map-fu/map_fu.py $$< && \
-		quemap -g $(1) -p $(CURDIR)/$(TARGET) -w $(CURDIR)/$(BUILD)/$(1) -bsp maps/$$*.map
+	python3 scripts/map-fu/map_fu.py $$<
+	ulimit -s 65520; \
+	quemap -g $(1) -p $(CURDIR)/$(TARGET) -w $(CURDIR)/$(BUILD)/$(1) -bsp maps/$$*.map > $$(@:.bsp=.log) 2>&1 || \
+		{ tail -5 $$(@:.bsp=.log); rm -f $$@; exit 1; }
+	@! grep -a -o "Empty map.*\|ERROR.*" $$(@:.bsp=.log) || { rm -f $$@; exit 1; }
 
 $(TARGET)/$(1)/map-%.pk3: $(BUILD)/$(1)/maps/%.bsp
 	@rm -f $(BUILD)/$(1)/map-$$*-*.pk3
 	quemap -g $(1) -p $(CURDIR)/$(TARGET) -w $(CURDIR)/$(BUILD)/$(1) -zip maps/$$*.bsp
+	@test "$$$$(unzip -Z1 $(BUILD)/$(1)/map-$$*-*.pk3 | sort | tr '\n' ' ')" = \
+		"maps/$$*.bsp maps/$$*.map maps/$$*.mf " || \
+		{ unzip -l $(BUILD)/$(1)/map-$$*-*.pk3 | tail -20; echo "map-$$*: the pk3 must hold only the map: does the data dir's $(1) link to $(CURDIR)/$(TARGET)/$(1)?"; exit 1; }
 	mv $(BUILD)/$(1)/map-$$*-*.pk3 $$@
 endef
 
