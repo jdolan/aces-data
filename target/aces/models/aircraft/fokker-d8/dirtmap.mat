@@ -1,0 +1,8 @@
+{
+	diffusemap aircraft/fokker-d8/dirtmap
+	roughness 1
+	hardness 1
+	specularity 2.25
+	normalmap aircraft/fokker-d8/dirtmap_norm
+	specularmap aircraft/fokker-d8/dirtmap_spec
+}

@@ -158,7 +158,7 @@
 	"targetname" "air_2"
 	"name" "Air start over the Rhine plain"
 	"origin" "4836 -89 1588"
-	"aircraft" "albatros-b2 albatros-c3 albatros-d1 albatros-d3 albatros-d5 fokker-d7 fokker-d7f fokker-dr1 fokker-e3 gotha-g5 halberstadt-d3 pfalz-d3 siemens-schuckert-d4"
+	"aircraft" "albatros-b2 albatros-c3 albatros-d1 albatros-d3 albatros-d5 fokker-d7 fokker-d7f fokker-d8 fokker-dr1 fokker-e3 gotha-g5 halberstadt-d3 pfalz-d3 siemens-schuckert-d4"
 	"objective" "Aerodrome Raid"
 }
 
@@ -613,7 +613,7 @@
 	"origin" "5625 -6750 282.32"
 	"mins" "-375 -187.5 -5"
 	"maxs" "375 187.5 25"
-	"aircraft" "albatros-b2 albatros-c3 albatros-d1 albatros-d3 albatros-d5 fokker-d7 fokker-d7f fokker-dr1 fokker-e3 gotha-g5 halberstadt-d3 pfalz-d3 siemens-schuckert-d4"
+	"aircraft" "albatros-b2 albatros-c3 albatros-d1 albatros-d3 albatros-d5 fokker-d7 fokker-d7f fokker-d8 fokker-dr1 fokker-e3 gotha-g5 halberstadt-d3 pfalz-d3 siemens-schuckert-d4"
 	"objective" "Aerodrome Raid"
 }
 
@@ -710,7 +710,7 @@
 	"origin" "6937.5 -1312.5 272.22"
 	"mins" "-375 -187.5 -5"
 	"maxs" "375 187.5 25"
-	"aircraft" "albatros-b2 albatros-c3 albatros-d1 albatros-d3 albatros-d5 fokker-d7 fokker-d7f fokker-dr1 fokker-e3 gotha-g5 halberstadt-d3 pfalz-d3 siemens-schuckert-d4"
+	"aircraft" "albatros-b2 albatros-c3 albatros-d1 albatros-d3 albatros-d5 fokker-d7 fokker-d7f fokker-d8 fokker-dr1 fokker-e3 gotha-g5 halberstadt-d3 pfalz-d3 siemens-schuckert-d4"
 	"objective" "Aerodrome Raid"
 }
 
@@ -807,7 +807,7 @@
 	"origin" "6750 2062.5 265.77"
 	"mins" "-375 -187.5 -5"
 	"maxs" "375 187.5 25"
-	"aircraft" "albatros-b2 albatros-c3 albatros-d1 albatros-d3 albatros-d5 fokker-d7 fokker-d7f fokker-dr1 fokker-e3 gotha-g5 halberstadt-d3 pfalz-d3 siemens-schuckert-d4"
+	"aircraft" "albatros-b2 albatros-c3 albatros-d1 albatros-d3 albatros-d5 fokker-d7 fokker-d7f fokker-d8 fokker-dr1 fokker-e3 gotha-g5 halberstadt-d3 pfalz-d3 siemens-schuckert-d4"
 	"objective" "Aerodrome Raid"
 }
 
@@ -904,7 +904,7 @@
 	"origin" "7500 5625 249.2"
 	"mins" "-375 -187.5 -5"
 	"maxs" "375 187.5 25"
-	"aircraft" "albatros-b2 albatros-c3 albatros-d1 albatros-d3 albatros-d5 fokker-d7 fokker-d7f fokker-dr1 fokker-e3 gotha-g5 halberstadt-d3 pfalz-d3 siemens-schuckert-d4"
+	"aircraft" "albatros-b2 albatros-c3 albatros-d1 albatros-d3 albatros-d5 fokker-d7 fokker-d7f fokker-d8 fokker-dr1 fokker-e3 gotha-g5 halberstadt-d3 pfalz-d3 siemens-schuckert-d4"
 	"objective" "Aerodrome Raid"
 }
 

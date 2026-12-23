@@ -40,6 +40,11 @@ every step after the conversion too (`acwheels.py`, `acround.py`, `acbreak.py`, 
 `acsurfaces.py` and `acdetail.py`), so that it rebuilds the aircraft as it ships, in the data's own
 directory.
 
+`fokker-d8/convert.sh` is another: its model, a Blender mesh from Sketchfab, was never painted and has no
+cockpit, so its `convert.py` paints it, takes the Fokker Dr.I's cockpit from the shipped `fokker-dr1.obj`,
+and the script runs every step after. What it shares with the Halberstadt's (the UVs, the baked paint and
+the proved OBJs) is in `../acatlas.py`.
+
 A flexible gun that the airframe models can be lifted out into a model of its own, which the game
 draws in its gunner's hands, and a mount whose airframe models none can borrow another's: `../acweapon.py`.
 Run it after a conversion, on what ships, as `albatros-c3/convert.sh` runs it; its other aircraft's

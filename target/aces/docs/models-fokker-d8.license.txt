@@ -1,0 +1,13 @@
+The model: "Fokker D8" by Jonpupu, https://sketchfab.com/3d-models/fokker-d8-56f51d33022447f187c416a7b8bdcedc
+Creative Commons Attribution 4.0 International (CC BY 4.0), https://creativecommons.org/licenses/by/4.0/
+Changed here: scaled, turned into the game's axes, its polygons triangulated, painted, its control
+surfaces, wheels, wings and tail lifted into models of their own, the inside of its fuselage added
+about the cockpit, and its ambient occlusion baked into its vertices.
+
+The cockpit (its faces in fokker-d8.obj and their textures: brushed_alloy*, dirtmap*, spring, wood1*)
+is that of FlightGear's Fokker Dr.1 by Erik Hofman, from FGAddon, as converted for aces's Fokker Dr.I:
+GNU General Public License, version 2 or later, https://www.gnu.org/licenses/old-licenses/gpl-2.0.html
+See models-fokker-dr1.license.txt for its source.
+
+The paint is made by aces's own scripts (scripts/aces/aircraft/fokker-d8/convert.py and
+scripts/aces/liveries/fokker-d8.py).

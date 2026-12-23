@@ -1,0 +1,8 @@
+{
+	diffusemap aircraft/fokker-d8/spring
+	roughness 0
+	hardness 4
+	specularity 3
+	surface "alpha_test"
+	alpha_test 0.5
+}

@@ -1,0 +1,84 @@
+{
+ "alloy": {
+  "classes": {
+   "aluminium": 1.0
+  },
+  "default": {
+   "gloss_median": 110.0,
+   "spec_mean": 0.55
+  },
+  "specularity": 2.25
+ },
+ "fuselage": {
+  "classes": {
+   "lacquer": 0.0043,
+   "linen": 0.2669,
+   "paint": 0.164,
+   "rubber": 0.0227,
+   "steel": 0.0407,
+   "wood": 0.0937
+  },
+  "default": {
+   "gloss_median": 21.5,
+   "spec_mean": 0.175
+  },
+  "specularity": 3.25
+ },
+ "gun": {
+  "classes": {
+   "blued": 1.0
+  },
+  "default": {
+   "gloss_median": 60.0,
+   "spec_mean": 0.34
+  },
+  "specularity": 2.0
+ },
+ "iron": {
+  "classes": {
+   "iron": 1.0
+  },
+  "default": {
+   "gloss_median": 70.0,
+   "spec_mean": 0.32
+  },
+  "specularity": 2.0
+ },
+ "propeller": {
+  "classes": {
+   "lacquer": 0.1914,
+   "linen": 0.0303,
+   "steel": 0.0029
+  },
+  "default": {
+   "gloss_median": 270.8,
+   "spec_mean": 0.329
+  },
+  "specularity": 3.25
+ },
+ "tail": {
+  "classes": {
+   "linen": 0.5084
+  },
+  "default": {
+   "gloss_median": 14.9,
+   "spec_mean": 0.103
+  },
+  "jasta6": {
+   "gloss_median": 14.9,
+   "spec_mean": 0.103
+  },
+  "specularity": 1.25
+ },
+ "wings": {
+  "classes": {
+   "linen": 0.0579,
+   "paint": 0.3384
+  },
+  "default": {
+   "gloss_median": 61.9,
+   "spec_mean": 0.233
+  },
+  "specularity": 2.5
+ }
+}

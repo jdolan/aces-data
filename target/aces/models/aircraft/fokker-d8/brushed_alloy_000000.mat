@@ -1,0 +1,8 @@
+{
+	diffusemap aircraft/fokker-d8/brushed_alloy_000000
+	normalmap aircraft/fokker-d8/brushed_alloy_norm
+	roughness 1.5
+	hardness 1
+	specularity 2.25
+	specularmap aircraft/fokker-d8/brushed_alloy_spec
+}
