@@ -47,7 +47,7 @@
     // the pilot
     { "origin": [1.37803, -0.01, 0.14731] },
     // the observer, behind him
-    { "origin": [0.20803, 0, 0.14731] }
+    { "origin": [0.20803, 0, 0.14731], "stance": "standing" }
   ],
   // its bomb sight, beneath the observer, who aims through the floor; the undercarriage hides
   // the ground well ahead, as it did his

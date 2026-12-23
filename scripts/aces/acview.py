@@ -24,9 +24,9 @@ writes which pixels a material covers.
               [--mark-tangentless] [--mask MATERIAL]
 
 Game axes: x nose, y left, z up (the OBJ is written v X Z Y). The crew are the pilot model,
-target/aces/players/pilot, its head, upper and lower body, drawn whole at each of the aircraft.json's
-seats in its default skin, as the client game draws them; the pilot's, the first, is left out unless
---pilot, as the cockpit view leaves it out.
+target/aces/players/pilot, its head, upper and lower body hung on their tags (pilot_md3.py), at each of
+the aircraft.json's seats in its default skin, seated or standing, at ease or at a gun, as the client
+game starts them; the pilot's, the first, is left out unless --pilot, as the cockpit view leaves it out.
 The propeller and its hub are placed by the propellers of the aircraft.json in AIRCRAFT_DIR, or, for a
 copy without one, of the data's models/aircraft/<name>/aircraft.json. --name gives the aircraft's
 name for a copy of its directory under another name, to compare two versions. --sun-azimuth keeps the
@@ -40,10 +40,12 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 spec = importlib.util.spec_from_file_location('acjson', HERE + '/acjson.py')
 acjson = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(acjson)
+spec = importlib.util.spec_from_file_location('pilot_md3', HERE + '/pilot_md3.py')
+pilot_md3 = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(pilot_md3)
 
-# The pilot model, which sits at each seat, its parts, and the skin that dresses their meshes.
+# The pilot model, which sits or stands at each seat, and the skin that dresses its meshes.
 PLAYER = os.path.normpath(os.path.join(HERE, '..', '..', 'target', 'aces', 'players', 'pilot'))
-PLAYER_PARTS = ('head', 'upper', 'lower')
 BLOCK = re.compile(r'\{(.*?)\}', re.S)
 
 # cappy's light: its light_sun at 3313 197 1138, aimed at 3600 -300 319, and its worldspawn's ambient.
@@ -185,6 +187,13 @@ def load_obj(path, offset=(0.0, 0.0, 0.0)):
     return np.array(v)[T[..., 0]], np.array(vt)[T[..., 1]], np.array(vn)[T[..., 2]], mats, T
 
 
+def load_figure(pose, offset):
+    """The pilot model in the pose, (legs, torso), at the seat, as load_obj gives an OBJ."""
+    v, vt, vn, tris, names = pilot_md3.figure(PLAYER, *pose, offset=offset)
+    T = np.array(tris)
+    return np.array(v)[T[..., 0]], np.array(vt)[T[..., 1]], np.array(vn)[T[..., 2]], names, T
+
+
 def tangents(P, UV, N, key):
     """Winding_Tangents: per vertex (key: one id per distinct position, UV and normal of a material's
     face group), the sum of the s and t directions of its triangles that have area in the texture
@@ -255,18 +264,19 @@ def main():
     for path in sorted(glob.glob(os.path.join(directory, '*.obj'))):
         base = os.path.basename(path)[:-4]
         prop = next((h for m, h in hubs.items() if base == m or base == m + '-hub'), None)
-        meshes.append((path, prop or (0.0, 0.0, 0.0)))
+        meshes.append(lambda path=path, offset=prop or (0.0, 0.0, 0.0): load_obj(path, offset))
+    poses = pilot_md3.poses(craft)
     for s, seat in enumerate(craft.get('seats') or []):
         if s or args.pilot:
-            meshes += [(os.path.join(PLAYER, part + '.obj'), tuple(float(x) for x in seat['origin'])) for part in PLAYER_PARTS]
+            meshes.append(lambda pose=poses[s], offset=tuple(float(x) for x in seat['origin']): load_figure(pose, offset))
     skin = {}
     for line in open(os.path.join(PLAYER, 'default.skin')):
         if ',' in line:
             mesh, material = (x.strip() for x in line.split(',', 1))
             skin[mesh] = material
     P, UV, NN, M, K = [], [], [], [], []
-    for f, (path, offset) in enumerate(meshes):
-        p, uv, n, mats, idx = load_obj(path, offset)
+    for f, load in enumerate(meshes):
+        p, uv, n, mats, idx = load()
         names = sorted(set(mats))
         mid = np.array([names.index(m) for m in mats])
         # The engine dedupes vertices per face group (an OBJ's material): position, UV and normal.

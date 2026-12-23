@@ -1,5 +1,6 @@
 h_face,players/pilot/face
 h_helmet,players/pilot/helmet
+l_jacket,players/pilot/jacket
+l_legs,players/pilot/legs
 u_jacket,players/pilot/jacket
 u_shirt,players/pilot/shirt
-l_legs,players/pilot/legs
