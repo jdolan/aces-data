@@ -357,7 +357,7 @@ Four completes the objective; 20 objective points ends the match."
 	"classname" "info_notnull"
 	"targetname" "assevillers_battery_3"
 	"team" "assevillers_battery"
-	"origin" "-202 2000 1000"
+	"origin" "-337 1953 1000"
 }
 {
 	"classname" "info_notnull"

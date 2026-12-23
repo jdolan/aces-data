@@ -392,7 +392,7 @@ Closing two completes the objective; 20 objective points ends the match."
 	"classname" "info_notnull"
 	"targetname" "corbie_heavy_howitzer_1"
 	"team" "corbie_heavy_howitzer"
-	"origin" "202 1500 1000"
+	"origin" "337 1557 1000"
 }
 {
 	"classname" "info_notnull"

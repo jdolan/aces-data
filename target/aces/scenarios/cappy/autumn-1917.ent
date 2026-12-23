@@ -505,7 +505,7 @@ Each minute held scores 5 objective points. Ten minutes completes the objective.
 	"classname" "info_notnull"
 	"targetname" "corbie_heavy_howitzer_1"
 	"team" "corbie_heavy_howitzer"
-	"origin" "202 1500 1000"
+	"origin" "337 1557 1000"
 }
 {
 	"classname" "info_notnull"
@@ -659,7 +659,7 @@ Each minute held scores 5 objective points. Ten minutes completes the objective.
 	"classname" "info_notnull"
 	"targetname" "assevillers_howitzer_4"
 	"team" "assevillers_howitzer"
-	"origin" "-202 2000 1000"
+	"origin" "-337 1953 1000"
 }
 {
 	"classname" "info_notnull"
