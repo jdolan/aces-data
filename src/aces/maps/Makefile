@@ -69,7 +69,8 @@ bsp: all
 #   _BUILDINGS  how its villages are built, besides what every map's are
 #
 # Buildings line the roads. A barn or a shed stands behind a quarter of the houses, and sheds are drawn half as often as
-# sceneryfu would draw them, so that they are one building in twenty, not one in seven. The land fades into the sky from
+# sceneryfu would draw them, so that they are one building in twenty, not one in seven. None stands on the fields of
+# the map's sortie, which has every aerodrome, or within 100 m of them. The land fades into the sky from
 # 4096 m until it is lost at 8192 m (fog_horizon), and toward the walls (fog_edge).
 
 # cappy: rolling chalk farmland on the Somme, invented, 16 km across, named for the village whose field Richthofen's
@@ -182,7 +183,7 @@ $(IMAGES_DIR)/$(1)-heightmap.png: $(1).xcf $(TOOLS)/terrainfu/xcf.py
 $(IMAGES_DIR)/$(1)-terrain.png $(IMAGES_DIR)/$(1)-city.png $(IMAGES_DIR)/$(1)-front.png: $(IMAGES_DIR)/$(1)-heightmap.png ;
 
 $(MAPS_DIR)/$(1).map: $(IMAGES_DIR)/$(1)-heightmap.png $(IMAGES_DIR)/$(1)-terrain.png $(IMAGES_DIR)/$(1)-city.png \
-		$(BUILDINGS) $(MAP_DEPENDS)
+		$(BUILDINGS) $(GAME)/scenarios/$(1)/sortie.ent $(MAP_DEPENDS)
 	@mkdir -p $$(@D)
 	set -o pipefail; \
 	$$(TERRAINFU) brushes $$< --size $$($(1)_SIZE) $$($(1)_SIZE) --z-range $$($(1)_Z) $$($(1)_TERRAIN) \
@@ -193,6 +194,7 @@ $(MAPS_DIR)/$(1).map: $(IMAGES_DIR)/$(1)-heightmap.png $(IMAGES_DIR)/$(1)-terrai
 	--key ambient 0.05 --key fog_edge 900 --key fog_horizon "4096 8192" --key trace_epsilon 0.01 --key voxels 0 \
 	--key chart_bounds "-$$($(1)_HALF) -$$($(1)_HALF) $$($(1)_HALF) $$($(1)_HALF)" \
 	| $$(SCENERYFU) --buildings $(BUILDINGS) --terrain $(IMAGES_DIR)/$(1)-terrain.png --city $(IMAGES_DIR)/$(1)-city.png \
+	--fields $(GAME)/scenarios/$(1)/sortie.ent \
 	--max-slope 15 --margin 50 --yard-density 0.25 --weight shed 0.5 1 --seed 6 $$($(1)_BUILDINGS) \
 	| $$(STANDINFU) --buildings $(BUILDINGS) --atlas $(IMAGES_DIR)/$(1)-standin.png -o $$@
 	@cmp -s $(IMAGES_DIR)/$(1)-standin.png $(STANDIN_ATLAS) || cp $(IMAGES_DIR)/$(1)-standin.png $(STANDIN_ATLAS)
