@@ -3,9 +3,10 @@ https://sketchfab.com/3d-models/pilot-world-war-1-018dba3dd728483cbfd76b1a6fa5ab
 
 The pilot model, players/pilot, every aircraft's pilot, observers and gunners. The mesh, 11,188
 triangles, is Pilot_Yeferson_1-8.fbx, rigged, posed and animated by its own rig (scripts/aces/
-pilot_figure.py), seated or standing, and split into head.md3, upper.md3 and lower.md3, a Quake 3
-player model's parts, with Quake 3's sequences in animation.cfg: at ease, at a gun, looking about,
-waving, and dead. Nothing is decimated or left out.
+pilot_figure.py), seated or standing, and split into head.md3, upper.md3 and lower.md3, a Quake
+3 player model's parts, with Quake 3's sequences in animation.cfg: at ease, at a gun, looking
+about, waving, and dead. Nothing is decimated; only the cornea before each eye, which the model
+leaves clear and which would hide the eye drawn solid, is left out.
 
 Its textures are the model's own, by material: the face, the leather helmet, the coat, the shirt
 and gloves, and the breeches and boots. The ambient occlusion maps are multiplied into the coat's,
@@ -13,4 +14,13 @@ the shirt's and the breeches' colour; each texture's islands are spread over the
 face uses; the normal maps' green is inverted, for Quetoo; the face's colour is balanced warmer;
 and all are stored as JPEGs. default_i.png, the icon, is a render of the head and shoulders.
 
-Credit: JohnyxTR for the model and its textures.
+His goggles, two meshes of the head's (h_goggles and h_glass, 1,032 triangles), are "Aviation
+Goggles Revised" by Jayie, from Sketchfab, CC BY 4.0:
+https://sketchfab.com/3d-models/aviation-goggles-revised-527125e118f9490191fea19f6da71553
+
+They are scaled to his face, their lenses put before his eyes and their strap drawn out about
+the helmet; the lenses, clear in the source, are a mesh of their own (h_glass), blended as an
+aircraft's glass is, and the specular map is made from the roughness and metalness maps. Their
+textures are 1024 pixels, the specular map's 512.
+
+Credit: JohnyxTR for the model and its textures; Jayie for the goggles.

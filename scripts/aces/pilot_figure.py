@@ -7,24 +7,25 @@ to write.
 
 Usage: python3 scripts/aces/pilot_figure.py [SOURCE]
   SOURCE  the downloaded model: source/Pilot_Yeferson_1-8.fbx and textures/ (default: SOURCES/pilot, the
-          aces-sources folder, ~/Coding/aces-sources or $ACES_SOURCES)
+          aces-sources folder, ~/Coding/aces-sources or $ACES_SOURCES). His goggles are read from
+          SOURCES/goggles (GOGGLES): source/Goggles_final.fbx and textures/
 It runs Blender ($BLENDER, or /Applications/Blender.app) headless on this same file to pose each frame and
 write the MD3s, and then, with numpy and Pillow (quetoo's tools' virtual environment), the textures, the
 materials and the skin; then acmaterials.py on players/pilot, which keeps the authored normal maps, caps
 the textures at 2048 and stores them as JPEGs. Render the icon afterwards with pilot_icon.py.
 
-The figure. The FBX is a Mixamo rig of 49 bones, standing, and eight meshes, about 11,200 triangles,
-each skinned to it. It is posed seated, from its rest pose: the spine leans back RECLINE degrees and the
-neck and the head turn its eyes level again; each leg and each arm is set by two-bone inverse kinematics,
-its knee or its elbow bent toward a pole, the ankles to the rudder bar (FEET), the right wrist to the
-stick and the left to the throttle (HANDS, from each shoulder, for the figure's arms are short); the feet
-are raised ANKLE degrees from horizontal, toes forward, and each finger's three joints curl CURL degrees.
-The posed meshes, with the rig applied, are what is written: nothing is decimated or left out. Standing, as
-a gunner at a ring, his hips rise and move back and aside (STAND_FORWARD, STAND_ASIDE), his soles on a floor
-STAND_FLOOR below the seat, so that the ring is about his chest; he leans in (GUNNER_LEAN), and his hands hold
-a gun (GRIPS) whose trigger is at TAG_WEAPON, its stock at his right shoulder. The upper body's tag_weapon is
-there too, which the client game hangs his gun on (acweapon.py); his chest is turned right to it
-(GUNNER_BLADE), and his head back to face along it.
+The figure. The FBX is a Mixamo rig of 49 bones, standing, and eight meshes, about 11,200 triangles, each skinned to
+it. It is posed seated, from its rest pose: the spine leans back RECLINE degrees and the neck and the head turn its
+eyes level again; each leg and each arm is set by two-bone inverse kinematics, its knee or its elbow bent toward a
+pole, the ankles to the rudder bar (FEET), the right wrist to the stick and the left to the throttle (HANDS, from
+each shoulder, for the figure's arms are short); the feet are raised ANKLE degrees from horizontal, toes forward,
+and each finger's three joints curl CURL degrees. The posed meshes, with the rig applied, are what is written:
+nothing is decimated, and nothing is left out but the cornea before each eye, which its albedo leaves clear, and
+which, drawn opaque, would hide the eye. Standing, as a gunner at a ring, his hips rise and move back and aside
+(STAND_FORWARD, STAND_ASIDE), his soles on a floor STAND_FLOOR below the seat, so that the ring is about his chest;
+he leans in (GUNNER_LEAN), and his hands hold a gun (GRIPS) whose trigger is at TAG_WEAPON, its stock at his right
+shoulder. The upper body's tag_weapon is there too, which the client game hangs his gun on (acweapon.py); his chest
+is turned right to it (GUNNER_BLADE), and his head back to face along it.
 
 Its seat. Every aircraft's seats were fitted to ww1_pilot_old (pilots.py), whose origin is its seat and
 whose eyes are EYE from it. This figure is placed so that its eyes, the middle of its eyeballs (the head
@@ -44,6 +45,13 @@ Blender deforms them. Each surface is a material of its part, named for the part
 dresses: h_face and h_helmet, u_jacket and u_shirt, l_jacket and l_legs, in players/pilot/face, helmet,
 jacket, shirt and legs.
 
+Its goggles, Jayie's "Aviation Goggles Revised" (Sketchfab, CC BY 4.0), are two surfaces of the head's, so
+that they turn and slump with it: h_goggles, their frame and strap, and h_glass, their lenses, the faces
+that the source's albedo leaves clear, which are blended as the aircraft's glass is (GLASS). They are scaled
+to his face (GOGGLES_SCALE), the lenses put before his eyes (GOGGLES_AT), and the strap, which was made for a
+narrower head, drawn out about the leather helmet (goggles_surfaces). The frame and strap shine as their
+roughness and metalness have them (goggles_spec).
+
 Its sequences, animation.cfg's, are Quake 3's 25, in their order, overloaded for a crewman (SEQUENCES), and
 each frame is posed by pose_frame. The legs sit (LEGS_IDLECR, a crouch's, closer to sitting than standing
 is), or stand at a ring (LEGS_IDLE), and twitch on the rudder bar or shift their weight. The torso is at
@@ -55,15 +63,15 @@ BOTH_DEADn is its last frame. A standing gunner steps about as he turns to his t
 of the legs' sequences, which aces never plays, are each one frame of the seated legs. The head has one frame,
 at ease: its turns are its tag's.
 
-Its textures, by material: the FBX names none, so they are matched by their names (MATERIALS). The face's
-and the helmet's are the two "head" maps: AlbedoHead2-0 is the face and AlbedoMapHead, despite its name,
-the helmet. Each albedo, with its ambient occlusion multiplied in where it has one, is the diffusemap, its
-islands spread outward over the texels no face uses (the helmet's and the legs' are transparent there),
-so that the mipmaps do not bleed at the seams. The normal maps are OpenGL's, green up, as Sketchfab takes
-them (a height field's map is integrable only one way round, and at coarse scales the helmet's, the
-face's, the coat's and the legs' are so; the shirt's is undecided); an MD3's t is 1 - v, as Quetoo's OBJ
-loader negates v, so green is inverted for the normalmap. The face's photograph is cold, a lavender that the game's light makes
-a corpse's: its colour is balanced to a fair skin's (SKIN), its brightness kept.
+Its textures, by material: the FBX names none, so they are matched by their names (MATERIALS). The face's and the
+helmet's are the two "head" maps: AlbedoHead2-0 is the face and AlbedoMapHead, despite its name, the helmet. Each
+albedo, with its ambient occlusion multiplied in where it has one, is the diffusemap, its islands spread outward
+over the texels no face uses (the helmet's and the legs' are transparent there), so that the mipmaps do not bleed at
+the seams. The normal maps are OpenGL's, green up, as Sketchfab takes them (a height field's map is integrable only
+one way round, and at coarse scales the helmet's, the face's, the coat's and the legs' are so; the shirt's is
+undecided); an MD3's t is 1 - v, as Quetoo's OBJ loader negates v, so green is inverted for the normalmap. The
+face's photograph is cold, a lavender that the game's light makes a corpse's: its colour is balanced to a fair
+skin's (SKIN), its brightness kept, and the eyes, an inset of their own (EYE_INSET), are left white.
 
 A player colours his pilot: the helmet the leather helmet, the shirt the flying coat, and the pants the
 breeches; the gloves, boots, belt and face stay as they are. Their tintmaps, <texture>_tint.png, and the
@@ -113,6 +121,24 @@ MATERIALS = {
     'shirt': ('u_shirt', 'ShirtGuantes_AlbedoMap1-1.tga.png', 'ShirtGuantes_NormalMap.tga.png', 'Base_AmbientOcc_ShirtGuantes.tga.png'),
     'legs': ('l_legs', 'Legs_AlbedoMap1_3.tga.png', 'Legs_NormalMap.tga.png', 'Base_AmbientOcc_Legs.tga.png'),
 }
+# The goggles: their model, in SOURCES; the middle of their lenses in their own frame, in the game's axes;
+# their size on this head; and where the middle of their lenses goes, from the head's tag, before his eyes,
+# whose fronts are 0.088 forward of it and 0.092 above it.
+GOGGLES = '/goggles'
+GOGGLES_LENS = (0.088, 0.0, 1.723)
+GOGGLES_SCALE = 0.88
+GOGGLES_AT = (0.102, 0.0, 0.095)
+# The head's upright axis, from its tag, forward; the strap's clearance of the helmet; and the angle from
+# the front, in degrees, at which the frame, rigid, gives way to the strap, drawn about the head, and over
+# how many more.
+GOGGLES_AXIS = 0.008
+GOGGLES_CLEAR = 0.0015
+GOGGLES_WRAP = (42.0, 25.0)
+# The lenses' glass, in sRGB and alpha: faintly cool, and clear.
+GLASS = (190, 205, 215, 40)
+# The face's eyes, an inset of its albedo: left, top, right and bottom, as parts of its size.
+EYE_INSET = (0.86, 0.74, 0.97, 0.84)
+
 # The texels an island is spread over, outward from its edge.
 SPREAD = 32
 # The face's skin, balanced to these ratios of red and of blue to green, its brightness kept: its photograph
@@ -463,11 +489,14 @@ def blender_main(fbx, out):
     # has it; each triangle's corners in the order the OBJs had them (the engine's)
     canon = evaluated()
     surfaces = {'head': {}, 'upper': {}, 'lower': {}}
+    face_alpha = alpha_of(os.path.dirname(os.path.dirname(fbx)) + '/textures/' + MATERIALS['face'][1])
     for ob in meshes:
         part, mesh = MESHES[ob.name]
         positions, normals, loops, triangles = canon[ob.name]
         legged, hips = topology[ob.name]
         for tri in triangles:
+            if mesh == 'h_face' and face_alpha([loops[k][1] for k in tri]) < 0.5:
+                continue                                                      # a cornea
             if part == 'head':
                 where, name = 'head', mesh
             else:
@@ -548,6 +577,9 @@ def blender_main(fbx, out):
                 lower.append((f['lower'], f['tags']['lower']))
         cfg.append('%d\t%d\t%d\t%d\t\t// %s' % (first, n, n if loops else 0, fps, name))
 
+    for name, (surface, vertices) in goggles_surfaces(SOURCES + GOGGLES, surfaces['head'], head_frame).items():
+        surfaces['head'][name], head_frame[name] = surface, vertices
+
     write_md3('%s/head.md3' % out, 'head', [(head_frame, [])], surfaces['head'])
     write_md3('%s/upper.md3' % out, 'upper', upper, surfaces['upper'])
     write_md3('%s/lower.md3' % out, 'lower', lower, surfaces['lower'])
@@ -559,6 +591,90 @@ def blender_main(fbx, out):
     counts = {'%s %s' % (part, name): (len(s['triangles']), len(s['corners'])) for part in surfaces for name, s in surfaces[part].items()}
     print('PILOT_FIGURE ' + json.dumps({'eye': list(eye_seat), 'misses': misses, 'worst': worst, 'surfaces': counts,
                                         'frames': {'upper': len(upper), 'lower': len(lower)}}))
+
+
+def alpha_of(path):
+    """An image's alpha, in Blender, at the middle of a triangle's uvs."""
+    import bpy
+    image = bpy.data.images.load(path)
+    width, height = image.size
+    texels = image.pixels[:]
+
+    def alpha(uvs):
+        u, v = (sum(c[i] for c in uvs) / len(uvs) % 1.0 for i in (0, 1))
+        return texels[(int(v * (height - 1)) * width + int(u * (width - 1))) * 4 + 3]
+
+    return alpha
+
+
+def goggles_surfaces(source, head, frame):
+    """The goggles' surfaces of the head, by name, each with its positions and normals in the head's frame:
+    their lenses put before its eyes, and their strap drawn about the helmet, whose outline, by angle about
+    the head's axis and by height, the head's other surfaces give."""
+    import bpy
+    from mathutils import Matrix, Vector
+    from mathutils.bvhtree import BVHTree
+
+    points, triangles = [], []
+    for name, s in head.items():
+        at = len(points)
+        points += [Vector(p) / SCALE for p in frame[name][0]]
+        triangles += [tuple(at + k for k in t) for t in s['triangles']]
+    outline = BVHTree.FromPolygons(points, triangles)
+
+    before = set(bpy.data.objects)
+    bpy.ops.import_scene.fbx(filepath=source + '/source/Goggles_final.fbx')
+    ob = next(o for o in set(bpy.data.objects) - before if o.type == 'MESH')
+    me = ob.data
+    me.calc_loop_triangles()
+    m = ob.matrix_world
+    nm = m.to_3x3().inverted().transposed()
+    turn = Matrix(((0.0, -1.0, 0.0), (1.0, 0.0, 0.0), (0.0, 0.0, 1.0)))     # to the game's axes, as to_game
+    at, lens = Vector(GOGGLES_AT), Vector(GOGGLES_LENS)
+    placed = [(turn @ (m @ v.co) - lens) * GOGGLES_SCALE + at for v in me.vertices]
+
+    axis = Vector((GOGGLES_AXIS, 0.0, 0.0))
+    around = [(math.atan2(p.y, p.x - axis.x), math.hypot(p.x - axis.x, p.y), p.z) for p in placed]
+    start, over = (math.radians(a) for a in GOGGLES_WRAP)
+    out = []
+    for p, (angle, radius, height) in zip(placed, around):
+        w = max(0.0, min(1.0, (abs(angle) - start) / over))
+        w = w * w * (3.0 - 2.0 * w)
+        way = Vector((math.cos(angle), math.sin(angle), 0.0))
+        hit = outline.ray_cast(axis + Vector((0.0, 0.0, height)) + way * 0.5, -way)[0]
+        if w and hit is not None:
+            # the strap's inner face here: the least radius of its own vertices about this angle and height
+            inner = min(r for a, r, h in around
+                        if abs(math.remainder(a - angle, 2 * math.pi)) < math.radians(8) and abs(h - height) < 0.02)
+            helmet = math.hypot(hit.x - axis.x, hit.y)
+            radius += w * (helmet + GOGGLES_CLEAR - inner)
+            p = axis + Vector((0.0, 0.0, height)) + way * radius
+        out.append(p)
+
+    uv = me.uv_layers.active.data
+    alpha = alpha_of(source + '/textures/Goggles_Albedo.png')
+
+    out_surfaces = {}
+    for name, lens in (('h_goggles', False), ('h_glass', True)):
+        keys, corners, faces, xyz, nrm = {}, [], [], [], []
+        for lt in me.loop_triangles:
+            if (alpha([uv[k].uv for k in lt.loops]) < 0.98) != lens:
+                continue
+            face = []
+            for k in (lt.loops[0], lt.loops[2], lt.loops[1]):
+                v = me.loops[k].vertex_index
+                st = tuple(uv[k].uv)
+                n = (turn @ (nm @ me.corner_normals[k].vector)).normalized()
+                key = (v, round(st[0], 5), round(st[1], 5), round(n.x, 3), round(n.y, 3), round(n.z, 3))
+                if key not in keys:
+                    keys[key] = len(corners)
+                    corners.append((ob.name, v, k, st))
+                    xyz.append(tuple(out[v] * SCALE))
+                    nrm.append(tuple(n))
+                face.append(keys[key])
+            faces.append(tuple(face))
+        out_surfaces[name] = {'corners': corners, 'triangles': faces}, (xyz, nrm)
+    return out_surfaces
 
 
 def write_md3(path, name, frames, surfaces):
@@ -656,6 +772,42 @@ def balance(rgb, valid, ratios):
     return rgb * gains
 
 
+def goggles_textures(source):
+    """Writes the goggles' diffusemap, normalmap and specularmap, small, for they are, and their .mat, each
+    part's shine from its roughness, the metal's the brightest; and their lenses' glass, glass.png and
+    glass.mat, as an aircraft's."""
+    import numpy as np
+    from PIL import Image
+
+    def load(name, mode, size):
+        return np.asarray(Image.open('%s/textures/Goggles_%s.png' % (source, name)).convert(mode)
+                          .resize((size, size), Image.LANCZOS)).astype(np.float32)
+
+    # where the albedo is clear, under the lenses' glass, it is darkened, so that it does not bleed into
+    # the rims' mipmaps
+    a = load('Albedo', 'RGBA', 1024)
+    alpha, ao = a[..., 3:] / 255.0, load('Occlusion', 'L', 1024)[..., None] / 255.0
+    rgb = a[..., :3] * alpha * ao
+    Image.fromarray(np.clip(rgb + 0.5, 0, 255).astype(np.uint8)).save(PLAYER + '/goggles.png')
+    n = load('Normal', 'RGB', 1024).astype(np.uint8)
+    n[..., 1] = 255 - n[..., 1]
+    Image.fromarray(n).save(PLAYER + '/goggles_norm.png')
+
+    shine = 0.12 + 0.55 * load('Metallic', 'L', 512) / 255.0
+    gloss = 1.0 - load('Roughness', 'L', 512) / 255.0
+    spec = np.dstack([shine, shine, shine, gloss])
+    Image.fromarray((spec * 255 + 0.5).astype(np.uint8), 'RGBA').save(PLAYER + '/goggles_spec.png')
+
+    # acmaterials.py triples the hardness, to the pilot's 1.5
+    open(PLAYER + '/goggles.mat', 'w').write(
+        '{\n\tdiffusemap players/pilot/goggles\n\tnormalmap players/pilot/goggles_norm\n'
+        '\tspecularmap players/pilot/goggles_spec\n\thardness 0.5\n\tspecularity 4\n}\n')
+    Image.new('RGBA', (16, 16), GLASS).save(PLAYER + '/glass.png')
+    open(PLAYER + '/glass.mat', 'w').write(
+        '{\n\tdiffusemap players/pilot/glass\n\troughness 0\n\thardness 3\n\tspecularity 6\n\tsurface "blend_100"\n}\n')
+    print('players/pilot: goggles, from %s/textures' % source)
+
+
 def textures(source, surfaces):
     """Writes each material's diffusemap and normalmap as PNGs, its .mat, and default.skin, which dresses each
     surface (h_face, l_jacket, ...) in the material its name ends with."""
@@ -670,7 +822,12 @@ def textures(source, surfaces):
             ao = np.where(o[..., 3:] >= 128, o[..., :3].mean(axis=2, keepdims=True) / 255.0, 1.0)
             rgb = rgb * ao
         if name == 'face':
+            h, w = rgb.shape[:2]
+            left, top, right, bottom = EYE_INSET
+            eyes = np.s_[int(top * h):int(bottom * h), int(left * w):int(right * w)]
+            white = rgb[eyes].copy()
             rgb = balance(rgb, valid, SKIN)
+            rgb[eyes] = white
         rgb = spread(rgb, valid, SPREAD)
         Image.fromarray(np.clip(rgb + 0.5, 0, 255).astype(np.uint8)).save('%s/%s.png' % (PLAYER, name))
         n = np.asarray(Image.open(tex + normal).convert('RGB')).copy()
@@ -679,6 +836,7 @@ def textures(source, surfaces):
         open('%s/%s.mat' % (PLAYER, name), 'w').write(
             '{\n\tdiffusemap players/pilot/%s\n\tnormalmap players/pilot/%s_norm\n}\n' % (name, name))
         print('players/pilot: %s, from %s%s and %s, green inverted' % (name, albedo, ' with ' + occlusion if occlusion else '', normal))
+    goggles_textures(SOURCES + GOGGLES)
     lines = ['%s,players/pilot/%s\n' % (s, s.split('_', 1)[1]) for s in surfaces]
     open(PLAYER + '/default.skin', 'w').write(''.join(lines))
 
