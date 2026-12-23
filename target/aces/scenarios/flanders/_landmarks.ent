@@ -1,0 +1,55 @@
+// Flanders's landmarks, a part for the scenario editor to import: the villages that the chart names.
+
+{
+	"classname" "info_landmark"
+	"name" "Ypres"
+	"origin" "-3807 -1578 31"
+}
+
+{
+	"classname" "info_landmark"
+	"name" "Boezinge"
+	"origin" "-5854 3300 22"
+}
+
+{
+	"classname" "info_landmark"
+	"name" "Elverdinge"
+	"origin" "-8469 2400 23"
+}
+
+{
+	"classname" "info_landmark"
+	"name" "Langemarck"
+	"origin" "-1540 5373 22"
+}
+
+{
+	"classname" "info_landmark"
+	"name" "Passchendaele"
+	"origin" "5670 3930 61"
+}
+
+{
+	"classname" "info_landmark"
+	"name" "Zonnebeke"
+	"origin" "3322 847 44"
+}
+
+{
+	"classname" "info_landmark"
+	"name" "Zillebeke"
+	"origin" "-1350 -3089 39"
+}
+
+{
+	"classname" "info_landmark"
+	"name" "Gheluvelt"
+	"origin" "3945 -3447 64"
+}
+
+{
+	"classname" "info_landmark"
+	"name" "St Eloi"
+	"origin" "-3383 -6151 56"
+}

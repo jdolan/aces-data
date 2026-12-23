@@ -102,3 +102,26 @@
 	name argonne
 	scenario autumn-1918
 }
+
+// And flanders, the Ypres salient: the balloon bust of spring 1915 at golden hour, the combat patrol of summer 1917 in the morning,
+// the night raids of autumn 1917, and the war on the Western Front of spring 1918 in the afternoon.
+
+{
+	name flanders
+}
+{
+	name flanders
+	scenario spring-1915
+}
+{
+	name flanders
+	scenario summer-1917
+}
+{
+	name flanders
+	scenario autumn-1917
+}
+{
+	name flanders
+	scenario spring-1918
+}
