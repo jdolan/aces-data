@@ -35,7 +35,7 @@ Writes balloon.obj, parachute.obj, and each material's .mat and .png (and the en
 map, a JPEG), and prints the triangle counts. SIZE is the envelope's width and height in pixels (2048 by
 default). The OBJ is written v X Z Y, as the engine reads them (see acview.py).
 """
-import argparse, math, os
+import argparse, math, os, sys
 import numpy as np
 from PIL import Image
 
@@ -720,6 +720,11 @@ def main():
             f.write(text)
     print('balloon.obj: %d vertices, %d triangles' % (len(b.v), b.triangles()))
     print('parachute.obj: %d vertices, %d triangles' % (len(p.v), p.triangles()))
+
+    sys.path.insert(0, HERE)
+    import acocclusion  # the ambient occlusion of what was written, which writing it dropped
+    for name in ('balloon.obj', 'parachute.obj'):
+        acocclusion.one(os.path.join(args.out, name))
 
 
 if __name__ == '__main__':

@@ -161,6 +161,11 @@ def main():
     path = os.path.join(args.sources, 'Meshy_AI_Low_Poly_WW1_%s_%s_texture.zip' % (piece, STAMP))
     convert(path, name, wheels, band, args.out)
 
+  sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+  import acocclusion  # the ambient occlusion of what was written, which writing it dropped
+  for _, name, _, _ in PIECES:
+    acocclusion.one(os.path.join(args.out, name, name + '.obj'))
+
 
 if __name__ == '__main__':
   main()

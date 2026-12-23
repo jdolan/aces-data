@@ -819,6 +819,11 @@ def main():
     for k, n in sorted(stats.items()):
         print('%s: %d' % (k, n))
 
+    sys.path.insert(0, HERE)
+    import acocclusion  # the ambient occlusion of what was written, which writing it dropped
+    for name in ['pole', 'frame'] + ['sock%d' % k for k in range(len(SEGMENTS))]:
+        acocclusion.one(os.path.join(args.out, name + '.obj'))
+
 
 if __name__ == '__main__':
     main()

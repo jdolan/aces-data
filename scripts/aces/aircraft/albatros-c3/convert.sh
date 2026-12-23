@@ -86,3 +86,5 @@ SEED
 "$PYTHON" -I "$Q/scripts/aces/acsurfaces.py" mats "$SURFACES"
 # last: the observer's Parabellum and its post leave the airframe, to be drawn in his hands
 "$PYTHON" -I "$Q/scripts/aces/acweapon.py" $NAME
+# the ambient occlusion of what ships, last: whatever writes an OBJ again drops it
+"$PYTHON" -I "$Q/scripts/aces/acocclusion.py" albatros-c3
