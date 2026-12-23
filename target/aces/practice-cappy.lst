@@ -6,9 +6,12 @@
 # games       aces keeps the ladder out of the other game modules.
 # gameplay    The aces game plays team deathmatch only.
 #
-# Each rung is an 8v8 brawl: the player and 7 AI pilots against 8. The AI pilots join the smaller
-# side as they spawn, so the player's side gets the 7 if they choose it. Each scenario flies the
-# aircraft of its year.
+# Each rung is a brawl of eight against seven: seven AI pilots a team, who flew in the rung's year, in
+# the machines that its fields keep where they have them, and the player, who makes eight of whichever
+# team they choose. Each pilot joins their own team (ai.lst), and a practice match takes every pilot
+# named, whatever `min_clients` says, so no more balance than this is to be had by the names alone. The
+# teams are named by turns, so that neither goes short where scripted flights take up slots. Each
+# scenario flies the aircraft of its year.
 
 {
 	title "Cappy"
@@ -20,23 +23,23 @@
 	tier 1915
 	name cappy
 	scenario summer-1915
-	ai "Guynemer Fonck Rickenbacker Baracca Nungesser Ball Mannock McCudden Hawker Brown Barker Richthofen Voss Lothar Jacobs"
+	ai "Hawker Boelcke Rees Immelmann McCudden Wintgens Navarre Frankl Nungesser Althaus Guynemer Berthold Fonck Bernert"
 }
 {
 	tier 1917
 	name cappy
 	scenario autumn-1917
-	ai "Guynemer Fonck Rickenbacker Baracca Nungesser Ball Mannock McCudden Hawker Brown Barker Richthofen Voss Lothar Jacobs"
+	ai "Fonck Richthofen McCudden Voss Mannock Lothar Bishop Udet Barker Jacobs Brown Schleich Collishaw Mueller"
 }
 {
 	tier 1917
 	name cappy
 	scenario winter-1917
-	ai "Guynemer Fonck Rickenbacker Baracca Nungesser Ball Mannock McCudden Hawker Brown Barker Richthofen Voss Lothar Jacobs"
+	ai "McCudden Richthofen Nungesser Udet Fonck Mueller Madon Schleich Baracca Lothar Mannock Baeumer Alexander Jacobs"
 }
 {
 	tier 1918
 	name cappy
 	scenario night-1918
-	ai "Guynemer Fonck Rickenbacker Baracca Nungesser Ball Mannock McCudden Hawker Brown Barker Richthofen Voss Lothar Jacobs"
+	ai "Barker Udet Fonck Jacobs Rickenbacker Baeumer Luke Degelow Collishaw Hantelmann Kindley Becker Beauchamp-Proctor Goering"
 }
