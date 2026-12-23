@@ -594,6 +594,32 @@
 	awareness 0.60
 }
 {
+	name Rolff
+	skin pilot/default
+	aircraft "fokker-d8/jasta6 fokker-d7/default albatros-d5/default"
+	team "Central Powers"
+	guid 25d1f3ca-2045-46fd-b06f-72b313faf685
+	helmet 8a8a86
+	shirt 5e6238
+	pants 3b2618
+	skill 0.70
+	aggression 0.80
+	awareness 0.60
+}
+{
+	name Bluemener
+	skin pilot/default
+	aircraft "fokker-d8/jasta6 fokker-d7/default albatros-d5/default"
+	team "Central Powers"
+	guid b2dad529-f00a-47d5-a145-26ac14650c74
+	helmet 5a3a24
+	shirt 3e3e42
+	pants 6b6f5e
+	skill 0.60
+	aggression 0.70
+	awareness 0.65
+}
+{
 	name Voss
 	skin pilot/default
 	aircraft "fokker-dr1/voss albatros-d5/default albatros-d3/voss"

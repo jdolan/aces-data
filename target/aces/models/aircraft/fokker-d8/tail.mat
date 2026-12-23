@@ -1,0 +1,8 @@
+{
+	diffusemap aircraft/fokker-d8/tail
+	roughness 2
+	hardness 1
+	specularity 1.25
+	normalmap aircraft/fokker-d8/tail_norm
+	specularmap aircraft/fokker-d8/tail_spec
+}

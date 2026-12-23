@@ -637,7 +637,7 @@ The first team to 40 objective points wins. Kills count toward your score, not t
 	"origin" "-750 1687.5 180.66"
 	"mins" "-187.5 -375 -5"
 	"maxs" "187.5 375 25"
-	"aircraft" "fokker-d7"
+	"aircraft" "fokker-d7 fokker-d8"
 	"objective" "Aerodrome Raid"
 }
 
@@ -831,7 +831,7 @@ The first team to 40 objective points wins. Kills count toward your score, not t
 	"origin" "1312.5 6187.5 217.02"
 	"mins" "-187.5 -375 -5"
 	"maxs" "187.5 375 25"
-	"aircraft" "fokker-dr1 siemens-schuckert-d4"
+	"aircraft" "fokker-dr1 siemens-schuckert-d4 fokker-d8"
 	"objective" "Aerodrome Raid"
 }
 

@@ -1,0 +1,53 @@
+Fokker D.VIII (the E.V), Jonpupu's "Fokker D8", from Sketchfab: fokker-d8.zip, its download in its
+source format, a zip that holds the OBJ Blender 3.4.1 wrote, without its material file or any
+texture. 141,522 triangles by Sketchfab's count, in 46 objects, many named in German (rad, stützen,
+achse, hänger). Downloaded 23 December 2026. Licence: models-fokker-d8.license.txt.
+
+Converted by scripts/aces/aircraft/fokker-d8/convert.py (Python 3, with numpy, scipy and pillow),
+which its convert.sh runs with the rest of the steps: the wheels, the wings and tail, the surface and
+detail maps, the liveries and the ambient occlusion.
+
+    scripts/aces/aircraft/fokker-d8/convert.sh
+
+Nothing is decimated or left out, and every triangle is proved to be in the files written. The model's
+polygons, some of more than a hundred corners, are triangulated by clipping ears.
+
+Scale: the model's span is 7.72 units and its length 5.55. At 1.07 m a unit it is 8.26 m in span and
+5.94 m long, against the published 8.34 m and 5.86 m.
+
+The cockpit: the model has none but a floor plate. The Fokker Dr.I's is taken from the shipped
+fokker-dr1.obj, without its skin and rim, made 12% narrower, its eye at the middle of the D.VIII's
+rim and its floor 3 cm above the fuselage's. The fuselage is a single skin, so about the cockpit it is
+lined with its own faces turned inward. The pilot's own eye is 0.2 m above the rim, just under the wing, and 0.15 m behind its middle.
+
+The paint: the factory finish of August 1918 as a model-kit review and the general practice of Fokker's
+have it: five-colour printed fabric on the fuselage and tail, olive cowling and upper decking, straight
+crosses, white rudder. The plywood wing's finish is disputed (plain olive, or streaked): it is painted
+streaked dark green over pale blue, which is a guess. The printed fabric's colours and pattern are
+approximations of the five-colour lozenge, generated. The livery jasta6 stripes the tailplane and
+elevator black and white, Jasta 6's marking.
+
+The wheels of fokker-d8 are lifted out of fokker-d8.obj, by scripts/aces/acwheels.py, into OBJs of
+their own: wheels (3448 triangles, radius 0.36456 m). They are the tyres, which are found as the
+meshes that are flat round discs with their axle along y, down at the airframe's lowest point, and
+what lies within each tyre's own cylinder: the spokes, the covers and the hub. The axle between the
+wheels, its fairing, the legs and the struts stay in the airframe. The parts of its aircraft.json
+say where each axle is (its pivot and axis, in the airframe's coordinates) and the radius of its
+tyres, which the client game divides the distance that the aircraft rolls by to turn them. Each
+part's faces are the airframe's own, unchanged, in its coordinates and materials, and the airframe
+is the same less them: the script proves it, face for face, before it writes either. Run in the
+data's checkout, with Q its path, after acparts.py:
+    python3 $Q/scripts/aces/acwheels.py WORK fokker-d8
+
+The wings and tail of fokker-d8 are lifted out of fokker-d8.obj, by scripts/aces/acbreak.py, into
+OBJs of their own: wing-left (3216 triangles); wing-right (3216 triangles); tail (6859 triangles).
+They are found by where they lie: the tail is every face aft of x = -0.76 m, the wings every other
+face more than 0.56 m to a side of the centre line, so that the fuselage, its centre section and
+cabane, the engine and the undercarriage stay in the airframe. A wing carries its interplane struts,
+wires, guns and engine nacelles. The parts of its aircraft.json give each a pivot, at its centre of
+mass, which it tumbles about when it separates, and the control surfaces and wheels that lie within
+it are nested in it, so that they go with it. Each part's faces are the airframe's own, unchanged,
+in its coordinates and materials, and the airframe is the same less them: the script proves it, face
+for face, before it writes either. Run in the data's checkout, with Q its path, after acparts.py and
+acwheels.py:
+    python3 $Q/scripts/aces/acbreak.py WORK fokker-d8

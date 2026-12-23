@@ -1,0 +1,81 @@
+{
+  // Fokker D.VIII (the E.V), Oberursel Ur.II rotary, 82 kW (110 hp): the parasol monoplane that
+  // reached Jasta 6 in the summer of 1918. Published: span 8.34 m, length 5.86 m, wing area 10.7 m^2,
+  // empty 405 kg and loaded 605 kg, and 204 km/h (Gray and Thetford; Grosz and Koos; Kroschel and
+  // Stützer give 200 km/h). Its climb is its published times, 1,000 m in 2 min, 2,000 m in 4.5,
+  // 3,000 m in 7.5, 4,000 m in 10.75, 5,000 m in 15 and 6,000 m in 19.5, and 8 m/s at the ground. Its
+  // ceiling is Kroschel and Stützer's 7,000 m, which those times bear out: Grosz and Koos give
+  // 6,300 m and Gray and Thetford 6,000 m, under which it could not have climbed to 6,000 m in 19.5
+  // min. Estimated: its stall, from its wing loading of 57 kg/m^2, the highest of the single-seaters,
+  // and its thick wing; its climbing speed, rates, never-exceed speed and g limit. Its pilots found
+  // it agile and easy to fly. Early wings failed in the air, for their building: that is not flown.
+  "title": "Fokker D.VIII",
+  "faction": "central",
+  // Empty 441 kg: its loaded mass less its crew, fuel, bullets and bombs (published: 405 kg).
+  "mass": 605,
+  "emptyMass": 441,
+  "crew": 1,
+  "bullets": 500,
+  "wingArea": 10.7,
+  "bounds": { "mins": [-2.97, -2.97, -1.33], "maxs": [2.97, 2.97, 1.33] },
+  "engine": "oberursel-ur2",
+  "power": 82,
+  "fuel": 72,
+  "stallSpeed": 22.5,
+  "maxSpeed": 56.7,
+  "climbRate": 8.3,
+  "climbSpeed": 31,
+  "ceiling": 7000,
+  "vne": 80,
+  "rollRate": 130,
+  "pitchRate": 105,
+  "yawRate": 45,
+  "gLimit": 6,
+  "crashSpeed": 4,
+  "wheels": [2.02, 0, -1.33],
+  "skid": [-2.5, 0, -0.15],
+  "track": 1.78,
+  "propellers": [
+    { "model": "propeller", "hub": [2.859, 0, 0.284], "spin": 1, "radius": 1.296 }
+  ],
+  // Its two lMG 08/15s, through the propeller.
+  "guns": [
+    { "gun": "spandau", "muzzle": [2.28, 0.15, 0.84] },
+    { "gun": "spandau", "muzzle": [2.28, -0.15, 0.84] }
+  ],
+  "seats": [ { "origin": [0.923, 0, 0.252] } ],
+  "hitBoxes": [
+    { "zone": "pilot", "mins": [0.47, -0.3, 0.3], "maxs": [1.12, 0.3, 1.2] },
+    { "zone": "engine", "mins": [2.4, -0.5, -0.22], "maxs": [2.97, 0.5, 0.78] },
+    { "zone": "elevator", "mins": [-2.77, -1.53, 0.5], "maxs": [-2.28, 1.53, 0.74] },
+    { "zone": "rudder", "mins": [-2.97, -0.06, 0.11], "maxs": [-2.3, 0.06, 1.27] },
+    { "zone": "ailerons", "mins": [0.85, 2.3, 1.07], "maxs": [1.35, 3.86, 1.23] },
+    { "zone": "ailerons", "mins": [0.85, -3.86, 1.07], "maxs": [1.35, -2.3, 1.23] },
+    { "zone": "airframe", "mins": [-2.5, -0.45, -0.1], "maxs": [2.4, 0.45, 0.82] },
+    { "zone": "airframe", "mins": [0.7, -4.13, 1.05], "maxs": [2.25, 4.13, 1.33] }
+  ],
+  "parts": [
+    { "name": "wing-left", "model": "wing-left.obj", "break": "left", "pivot": [1.58806, 2.05535, 1.12051],
+      "rest": 2.18672, "radius": 2.58192,
+      "parts": [
+        { "name": "aileron-left", "model": "aileron-left.obj", "driver": "aileron",
+          "pivot": [1.2372, 2.9582, 1.1481], "axis": [0.1187, 0.9929, 0], "travel": [[-1, 18], [1, -18]] }
+      ] },
+    { "name": "wing-right", "model": "wing-right.obj", "break": "right",
+      "pivot": [1.58806, -2.05527, 1.12051], "rest": 2.18672, "radius": 2.58414,
+      "parts": [
+        { "name": "aileron-right", "model": "aileron-right.obj", "driver": "aileron",
+          "pivot": [1.2372, -2.9581, 1.1481], "axis": [-0.1187, 0.9929, 0], "travel": [[-1, -18], [1, 18]] }
+      ] },
+    { "name": "tail", "model": "tail.obj", "break": "tail", "pivot": [-1.65435, -0.00317, 0.49726],
+      "rest": 0.65072, "radius": 1.54979,
+      "parts": [
+        { "name": "elevator", "model": "elevator.obj", "driver": "elevator", "pivot": [-2.28, 0, 0.6226],
+          "axis": [0, 1, 0], "travel": [[-1, -25], [1, 25]] },
+        { "name": "rudder", "model": "rudder.obj", "driver": "rudder", "pivot": [-2.3843, 0, 0.6903],
+          "axis": [0, 0, 1], "travel": [[-1, -25], [1, 25]] }
+      ] },
+    { "name": "wheels", "model": "wheels.obj", "driver": "wheels", "pivot": [2.02415, 0, -0.96349],
+      "axis": [0, 1, 0], "radius": 0.36456 }
+  ]
+}

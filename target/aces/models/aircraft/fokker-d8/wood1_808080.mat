@@ -1,0 +1,8 @@
+{
+	diffusemap aircraft/fokker-d8/wood1_808080
+	normalmap aircraft/fokker-d8/wood1_norm
+	roughness 1.5
+	hardness 1
+	specularity 3.25
+	specularmap aircraft/fokker-d8/wood1_spec
+}

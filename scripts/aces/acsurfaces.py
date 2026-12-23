@@ -985,12 +985,15 @@ def build_uniform(recipe, name, value, directory, record):
 def write_mats(recipe, directory, record):
     """Each .mat's normal and specular maps, its roughness and its hardness and specularity, from
     MATERIALS: the first pattern that matches its name, and the recipe's ROUGHNESS. Every other key is
-    left alone."""
+    left alone, and a rule of no values leaves its material as it is: one borrowed from another aircraft,
+    which that aircraft's own recipes made."""
     for path in sorted(glob.glob(os.path.join(directory, '*.mat'))):
         name = os.path.basename(path)[:-len('.mat')]
         rule = next((v for k, v in recipe.MATERIALS if re.fullmatch(k, name)), None)
         if rule is None:
             fail('no MATERIALS rule for %s.mat' % name)
+        if not rule:
+            continue
         text = open(path).read()
         blocks = list(am.BLOCK.finditer(text))
         if len(blocks) != 1:
