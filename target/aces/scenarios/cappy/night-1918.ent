@@ -467,14 +467,14 @@ Closing two completes the objective; 20 objective points ends the match."
 	"classname" "func_artillery_team2"
 	"name" "Flaucourt battery"
 	"model" "models/mapobjects/artillery/light-gun/light-gun.obj"
-	"origin" "3618 1410 1000"
+	"origin" "3300 1400 1000"
 	"angle" "191"
 	"target" "flaucourt_battery_1"
 }
 {
 	"classname" "func_artillery_team2"
 	"model" "models/mapobjects/artillery/light-gun/light-gun.obj"
-	"origin" "3622 1390 1000"
+	"origin" "3304 1380 1000"
 	"angle" "191"
 	"target" "flaucourt_battery_4"
 }
