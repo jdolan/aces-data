@@ -97,8 +97,8 @@ Usage: python3 scripts/aces/xp2obj.py SRC OUT NAME [options]
                        the model's head is where the author's pilot's head is, by the centroid of the
                        topmost 0.15 m, is printed, for the first of the "seats" of its aircraft.json.
                        Nothing of the pilot is written. The model is --figure, the data's
-                       target/aces/players/pilot by default (a directory of head.obj, upper.obj and
-                       lower.obj, or one OBJ), whose seat is --figure-origin X,Y,Z in its own frame,
+                       target/aces/players/pilot by default (its directory, seated at ease, or one
+                       OBJ), whose seat is --figure-origin X,Y,Z in its own frame,
                        in the game's axes (default 0,0,0: the pilot model's origin is its seat).
                        The seats it printed before 2026-12-22 were ww1_pilot_old's, whose head
                        reached 0.04 m higher above its eyes than the pilot model's does now
@@ -832,13 +832,17 @@ def head(points):
 
 def seat_pilot(pilot, figure_path, figure_origin, centre, at):
     """Prints the seat of the shared pilot model, in the airframe, where its head is the author's
-    pilot's: the first of the "seats" of the aircraft.json. The model is an OBJ, or a directory of the
-    pilot model's parts, whose seat is figure_origin in its own frame."""
-    paths = [os.path.join(figure_path, part + '.obj') for part in ('head', 'upper', 'lower')] \
-        if os.path.isdir(figure_path) else [figure_path]
+    pilot's: the first of the "seats" of the aircraft.json. The model is an OBJ, or the pilot model's
+    directory, its MD3s hung on their tags and seated at ease (pilot_md3.py), whose seat is
+    figure_origin in its own frame."""
     ours = []
-    for path in paths:
-        for line in open(path):
+    if os.path.isdir(figure_path):
+        spec = importlib.util.spec_from_file_location('pilot_md3', os.path.join(HERE, 'pilot_md3.py'))
+        pilot_md3 = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(pilot_md3)
+        ours = pilot_md3.figure(figure_path)[0]
+    else:
+        for line in open(figure_path):
             if line.startswith('v '):
                 a, b, c = (float(x) for x in line.split()[1:4])
                 ours.append((a, c, b))                                  # v a b c is (a, c, b)

@@ -56,9 +56,9 @@
     // the pilot
     { "origin": [3.93665, 0.17982, -0.08639] },
     // the nose gunner
-    { "origin": [5.31229, 0, 0.26308] },
+    { "origin": [5.31229, 0, 0.26308], "stance": "standing" },
     // the rear gunner
-    { "origin": [1.54229, 0, 0.26308] }
+    { "origin": [1.54229, 0, 0.26308], "stance": "standing" }
   ],
   // its bomb sight, beneath the nose gunner, who aims
   "bombSight": [5.4, 0, -0.75],

@@ -47,7 +47,7 @@
     // the pilot
     { "origin": [1.56941, 0, 0.11769] },
     // the observer, before him
-    { "origin": [2.65241, 0, 0.11769] }
+    { "origin": [2.65241, 0, 0.11769], "stance": "standing" }
   ],
   // its bomb sight, beneath the observer, who aims from the nose
   "bombSight": [3.05, 0, -0.58],

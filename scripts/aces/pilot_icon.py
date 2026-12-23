@@ -2,7 +2,8 @@
 """Renders a pilot model's icon, players/<model>/<skin>_i.png: a portrait of its head and shoulders, as
 Quetoo's player icons are, 256 pixels square, on a clear background.
 
-The model's head.obj and upper.obj are drawn, each mesh in the texture of the material that the skin
+The model's head and upper body are drawn, its head.md3 on its upper.md3's tag_head, at ease, in the first frames of
+TORSO_STAND1 and LEGS_IDLECR, as pilot_md3.py hangs them, each mesh in the texture of the material that the skin
 (<skin>.skin) dresses it in, the diffusemap of that material's .mat in the model's directory,
 lit by a warm light from before them and above and a cool one from their right, with OpenGL's fixed
 function, at four times the size, in a hidden window; and drawn again in white alone, for its
@@ -12,7 +13,7 @@ neither dark nor fringed. The camera stands before the figure, 28 degrees to its
 degrees.
 
 players/pilot/default_i.png was rendered so, on 2026-12-18, and again on 2026-12-22, of the figure that
-pilot_figure.py writes.
+pilot_figure.py writes, static and then animated.
 
 Usage: python3 scripts/aces/pilot_icon.py [MODEL_DIR [SKIN]]
   MODEL_DIR  the model's directory (default: target/aces/players/pilot)
@@ -20,7 +21,7 @@ Usage: python3 scripts/aces/pilot_icon.py [MODEL_DIR [SKIN]]
 Needs pygame, PyOpenGL, numpy and Pillow, as quetoo's tools' virtual environment has them
 (quetoo/src/tools/.venv, made by `make install-tools`).
 """
-import math, os, re, sys
+import importlib.util, math, os, re, sys
 from pathlib import Path
 
 import numpy as np
@@ -30,28 +31,9 @@ DATA = Path(__file__).resolve().parents[2]
 SIZE = 256
 SCALE = 4
 
-
-def load(path):
-    """An OBJ's triangles, in the game's axes (x forward, y left, z up), with their texcoords and normals, and
-    the mesh (usemtl) of each."""
-    v, vt, vn, tris, meshes, mesh = [], [], [], [], [], None
-    for line in open(path):
-        k, _, rest = line.strip().partition(' ')
-        if k == 'v':
-            x, y, z = (float(c) for c in rest.split())
-            v.append((x, z, y))
-        elif k == 'vt':
-            s, t = (float(c) for c in rest.split()[:2])
-            vt.append((s, t))
-        elif k == 'vn':
-            x, y, z = (float(c) for c in rest.split())
-            vn.append((x, z, y))
-        elif k == 'usemtl':
-            mesh = rest.strip().lower()
-        elif k == 'f':
-            tris.append([tuple(int(i) - 1 for i in c.split('/')) for c in rest.split()])
-            meshes.append(mesh)
-    return v, vt, vn, tris, meshes
+spec = importlib.util.spec_from_file_location('pilot_md3', Path(__file__).resolve().parent / 'pilot_md3.py')
+pilot_md3 = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(pilot_md3)
 
 
 def image_path(model, name):
@@ -100,7 +82,7 @@ def main():
         GL.glTexImage2D(GL.GL_TEXTURE_2D, 0, GL.GL_RGBA, image.width, image.height, 0, GL.GL_RGBA, GL.GL_UNSIGNED_BYTE,
                         image.transpose(Image.Transpose.FLIP_TOP_BOTTOM).tobytes())
 
-    meshes = [load(model / ('%s.obj' % part)) for part in ('head', 'upper')]
+    meshes = [pilot_md3.figure(model, parts=(part,)) for part in ('head', 'upper')]
 
     # the head's middle, which the portrait centres a little below, to take in the shoulders
     head = np.array(meshes[0][0])
