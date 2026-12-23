@@ -338,7 +338,8 @@
 @PointClass color(100 200 50) size(-16 -16 -16, 16 16 16) = misc_grass : "Client-side clumps of grass standing on the ground around the camera, to judge height by in the last metres of a landing. Built as the camera moves, in 64 metre tiles anchored at the world's origin, each placed by a sequence seeded from its coordinates. Nothing is built while the camera is higher above the ground than cg_grassDistance, the distance each player draws it to. Grass receives shadows, casts none, shows in no reflection, does not collide, and keeps clear of misc_models, such as buildings. Each player may thin or thicken it with cg_grassDensity. The tufts are grey, and each clump is tinted by the colour of the ground it stands on, from the colormap, or by color without one. Put it at the center of the extent its mask and colormap cover, above the ground and beneath the sky: the ground is sought straight down from its height."
 [
 	model(string) : "The static model every clump is, e.g. models/mapobjects/grass/grass1/grass1.obj. For several kinds of grass, place an entity for each, with seeds that differ"
-	mask(string) : "An image over the extent, top row to the north, whose channel gives the chance that a clump stands at each point (default anywhere)"
+	mask(string) : "An image over the extent, top row to the north, whose channel is where grass grows: a clump stands where it is at least the threshold, and nowhere else (default anywhere)"
+	threshold(float) : "The value, from 0 to 1, from which the mask grows grass" : "0.5"
 	channel(choices) : "The mask's channel" : "g" =
 	[
 		"r" : "Red"
@@ -367,10 +368,11 @@
 @PointClass color(50 150 80) size(-16 -16 -16, 16 16 16) = misc_vegetation : "Client-side scattering of a species of tree, or another plant, over the ground, as the level loads, in place of thousands of misc_models. Each player may thin or thicken it with cg_vegetationDensity, and every player sees the same models. Each stands on the ground beneath its try, traced down from this entity's height, so place it above the highest ground it covers. Models keep clear of misc_models, such as buildings, and do not collide."
 [
 	model(string) : "The static model name, e.g. models/mapobjects/pine/pine.obj"
-	count(integer) : "How many to place at cg_vegetationDensity 1"
+	density(float) : "How many to place to each hectare of the ground that its mask grows on, at cg_vegetationDensity 1: the trees follow from the map's forest, not from a count"
 	size(string) : "The extent of the ground, X and Y, about this entity's origin, that the scatter and its mask cover"
 	height(string) : "The least and greatest heights the models stand (default the model's own height)"
-	mask(string) : "An image over the extent, top row to the north, whose channel gives the chance that a model stands at each point"
+	mask(string) : "An image over the extent, top row to the north, whose channel is the forest: a model stands where it is at least the threshold, and nowhere else"
+	threshold(float) : "The value, from 0 to 1, from which the mask grows anything: a faint value, as the haze a painting leaves, is no forest" : "0.5"
 	channel(choices) : "The mask's channel" : "g" =
 	[
 		"r" : "Red"

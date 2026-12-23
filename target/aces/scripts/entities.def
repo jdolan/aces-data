@@ -408,8 +408,9 @@
 
  -------- Keys --------
  model : The static model every clump is, e.g. models/mapobjects/grass/grass1/grass1.obj. For several kinds of grass, place an entity for each, with seeds that differ. Required.
- mask : An image over the extent, its top row to the north, whose channel gives the chance that a clump stands at each point (default anywhere).
+ mask : An image over the extent, its top row to the north, whose channel is where grass grows: a clump stands where it is at least the threshold, and nowhere else (default anywhere).
  channel : The mask's channel: r, g or b (default g).
+ threshold : The value of the mask, from 0 to 1, from which it grows grass (default 0.5).
  colormap : An image over the same extent as the mask, its top row to the north, whose colour at each clump tints it, e.g. a map's ground texture, textures/aces/cappy-ground. Read once and shared by every misc_grass that names it, scaled down to 1024 pixels along its longer side (default none).
  color : The RGB, each from 0 to 1, that tints every clump when there is no colormap (default 0.44 0.58 0.33, the green the tufts were once painted).
  size : The extent of the ground, X and Y, about this entity's origin, that the mask and colormap cover. Required with either. No grass grows beyond a mask's extent.
@@ -438,11 +439,12 @@
 
  -------- Keys --------
  model : The static model name, e.g. models/mapobjects/pine/pine.obj. Required.
- count : How many to place at cg_vegetationDensity 1. Required.
+ density : How many to place to each hectare of the ground that the mask grows on, at cg_vegetationDensity 1. The trees follow from the map's forest, with no count and no cap. Required.
  size : The extent of the ground, X and Y, about this entity's origin, that the scatter covers, and the mask with it. Required.
  height : The least and greatest heights the models stand, from which each one's scale is chosen (default the model's own height).
- mask : An image over the extent, its top row to the north, whose channel gives the chance that a model stands at each point (default anywhere).
+ mask : An image over the extent, its top row to the north, whose channel is the forest: a model stands where it is at least the threshold, and nowhere else (default anywhere).
  channel : The mask's channel: r, g or b (default g).
+ threshold : The value of the mask, from 0 to 1, from which it grows anything: a faint value, as the haze that a painting leaves, is no forest (default 0.5).
  max_slope : The steepest ground, in degrees, a model stands on (default 90).
  keep_out : Circles, as X Y RADIUS, up to 16 of them one after another, in which none stands.
  cell : The edge, in units, of the grid cells the models are instanced and drawn together in, in place of the map's BSP blocks (default 0, the blocks).

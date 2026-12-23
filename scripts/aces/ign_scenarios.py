@@ -106,20 +106,21 @@ write('_world.ent', '''// %s's sun, a part for the scenario editor to import: th
 }
 ''' % TITLE.capitalize())
 
-TREES = [('oak1', 14500), ('oak2', 14500), ('oak3', 14500), ('oak4', 14500), ('elm1', 11000), ('elm2', 11000),
-         ('beech1', 14000), ('beech2', 14000), ('beech3', 14000), ('poplar1', 13000)] + \
-        [('pine%d' % i, 4500) for i in range(1, 9)] + [('fir1', 4500), ('fir2', 4500)]
-# a mountain map wants its conifers: the Vosges' woods are fir and beech, and a third the density again in all
-SCALE = 1.5
-veg = ['// %s\'s trees and grass, a part for the scenario editor to import: the woods and the rest over the land that the terrain map\n'
-       '// paints, and the grass between them. The client keeps them clear of the scenario\'s fields, guns, windsocks and hangars by\n'
-       '// their bounds.\n' % TITLE.capitalize()]
-for i, (m, c) in enumerate(TREES):
-    if MAP == 'vosges' and m.startswith(('pine', 'fir')):
-        c *= 3
+# The trees, to the hectare of the forest that the terrain map paints (a pixel whose green is half or more): Verdun's, which its
+# four hundred and fifty thousand trees a map were converted to, halved here, as this map has a hundred and fifty times its forest
+# and a player sees far less of each tree on it. The Vosges' conifers are doubled, as the mountain's are fir and beech.
+TREES = [('oak1', 5.3), ('oak2', 5.3), ('oak3', 5.3), ('oak4', 5.3), ('elm1', 4.0), ('elm2', 4.0),
+         ('beech1', 5.1), ('beech2', 5.1), ('beech3', 5.1), ('poplar1', 4.7)] + \
+        [('pine%d' % i, 1.6) for i in range(1, 9)] + [('fir1', 1.6), ('fir2', 1.6)]
+THIN = .5
+veg = ['// %s\'s trees and grass, a part for the scenario editor to import: the woods that the terrain map paints, and the grass between\n'
+       '// them, which grow where their masks are half or more and nowhere else, and the trees at so many to the hectare of the forest.\n'
+       '// The client keeps them clear of the scenario\'s fields, guns, windsocks and hangars by their bounds.\n' % TITLE.capitalize()]
+for i, (m, d) in enumerate(TREES):
+    d *= THIN * (2 if MAP == 'vosges' and m.startswith(('pine', 'fir')) else 1)
     veg.append('{\n\t"seed" "%d"\n\t"channel" "g"\n\t"mask" "maps/%s-terrain"\n\t"height" "15 25"\n\t"size" "18000 18000"\n'
-               '\t"count" "%d"\n\t"model" "models/mapobjects/trees/%s/%s.obj"\n\t"origin" "0 0 2000"\n\t"classname" "misc_vegetation"\n}\n'
-               % (i + 1, MAP, int(c * SCALE), m, m))
+               '\t"density" "%s"\n\t"model" "models/mapobjects/trees/%s/%s.obj"\n\t"origin" "0 0 2000"\n\t"classname" "misc_vegetation"\n}\n'
+               % (i + 1, MAP, g(d), m, m))
 for i in range(3):
     veg.append('{\n\t"seed" "%d"\n\t"radius" "300"\n\t"spacing" "1.565"\n\t"height" "0.3 0.75"\n\t"size" "18000 18000"\n\t"channel" "g"\n'
                '\t"colormap" "textures/aces/%s-ground"\n\t"mask" "maps/%s-grass"\n\t"model" "models/mapobjects/grass/grass%d/grass%d.obj"\n'
