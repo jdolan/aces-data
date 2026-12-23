@@ -1,0 +1,6 @@
+The mesh: "t2 hangar" by ElectricL, https://sketchfab.com/3d-models/t2-hangar-a059de1574c84b0a8a2a00930782006f
+Creative Commons Attribution 4.0 International (CC BY 4.0), https://creativecommons.org/licenses/by/4.0/
+Changed here: fitted to three footprints, its door rails shortened and its skirt lengthened, its textures replaced, its
+faces triangulated, its ambient occlusion baked into its vertices.
+
+The textures are made by aces's own script, scripts/aces/hangar.py.

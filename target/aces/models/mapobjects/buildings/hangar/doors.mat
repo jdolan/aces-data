@@ -1,0 +1,7 @@
+{
+	diffusemap mapobjects/buildings/hangar/doors
+	normalmap mapobjects/buildings/hangar/doors_norm
+	roughness 1
+	hardness 0.3
+	specularity 0.4
+}
