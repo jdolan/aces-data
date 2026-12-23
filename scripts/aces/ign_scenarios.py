@@ -1,11 +1,12 @@
 """Writes the parts and the scenarios of one of the maps built from IGN's surveys, vosges or argonne.
 
 Each map's parts are the sun (_world), the trees and the grass (_vegetation), the eight ground fields that its heightmap
-levels (_aerodromes), and the guns along its front (_guns); its scenarios import them. The fields' places are the Maps
-agent's, from flats.json beside the map's xcf; the front is a polyline read off its front.png. Ground heights are read
-from the map's 16-bit heightmap, which needs Pillow and numpy.
+levels (_aerodromes), and the guns along its front (_guns); its scenarios import them. The fields are on the flats
+painted into the map's xcf; the front is a polyline read off its front.png. Ground heights are read from the 16-bit
+heightmap that the map's build exports from the xcf, `make vosges` or `make argonne` in src/aces/maps. The script needs
+Pillow and numpy.
 
-Usage: python3.14 scripts/aces/ign_scenarios.py <vosges|argonne> <heightmap.png> [target/aces]
+Usage: python3.14 scripts/aces/ign_scenarios.py <vosges|argonne> build/aces/images/<map>-heightmap.png [target/aces]
 """
 import math, os, sys
 import numpy as np
@@ -17,15 +18,15 @@ ROOT = sys.argv[3] if len(sys.argv) > 3 else 'target/aces'
 D = '%s/scenarios/%s' % (ROOT, MAP)
 os.makedirs(D, exist_ok=True)
 
-# the heightmap's calibration to metres, fitted to the flats, which are levelled and given in flats.json
-CAL = {'vosges': (1.90465335e-02, 2.00105445e+02), 'argonne': (4.44262901e-03, 1.03215325e+02)}[MAP]
+# the heights, in metres, of the heightmap's black and white, as the Makefile in src/aces/maps gives them
+LOW, HIGH = {'vosges': (200, 1450), 'argonne': (100, 400)}[MAP]
 N = HM.shape[0]
 
 
 def ground(x, y):
     px = min(N - 1, max(0, int((x + 9000) / 18000 * (N - 1))))
     py = min(N - 1, max(0, int((9000 - y) / 18000 * (N - 1))))
-    return HM[py, px] * CAL[0] + CAL[1]
+    return HM[py, px] / 65535 * (HIGH - LOW) + LOW
 
 
 def g(v):
