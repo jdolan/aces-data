@@ -550,19 +550,19 @@ The first team to 40 objective points wins. Kills count toward your score, not t
 	"classname" "info_notnull"
 	"targetname" "corbie_heavy_battery_1"
 	"team" "corbie_heavy_battery"
-	"origin" "107 1000 1000"
+	"origin" "44 978 1000"
 }
 {
 	"classname" "info_notnull"
 	"targetname" "corbie_heavy_battery_2"
 	"team" "corbie_heavy_battery"
-	"origin" "139 1250 1000"
+	"origin" "-44 1161 1000"
 }
 {
 	"classname" "info_notnull"
 	"targetname" "corbie_heavy_battery_3"
 	"team" "corbie_heavy_battery"
-	"origin" "202 1500 1000"
+	"origin" "337 1557 1000"
 }
 {
 	"classname" "info_notnull"
@@ -647,7 +647,7 @@ The first team to 40 objective points wins. Kills count toward your score, not t
 	"classname" "info_notnull"
 	"targetname" "becquincourt_battery_3"
 	"team" "becquincourt_battery"
-	"origin" "-202 2000 1000"
+	"origin" "-337 1953 1000"
 }
 {
 	"classname" "info_notnull"
