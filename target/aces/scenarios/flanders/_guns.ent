@@ -1,0 +1,504 @@
+// Flanders's guns, a part for the scenario editor to import: the artillery, the anti-aircraft guns and the machine-gun nests of
+// both teams along the front, each behind its own trench. A battery shells the other team's trench, a pair of guns to a battery.
+
+{
+	"classname" "func_artillery_team1"
+	"name" "Boezinge battery"
+	"model" "models/mapobjects/artillery/field-howitzer/field-howitzer.obj"
+	"origin" "-6455 3382 512"
+	"angle" "30"
+	"target" "boezinge_battery_1"
+}
+{
+	"classname" "func_artillery_team1"
+	"model" "models/mapobjects/artillery/field-howitzer/field-howitzer.obj"
+	"origin" "-6445 3365 512"
+	"angle" "30"
+	"target" "boezinge_battery_4"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "boezinge_battery_1"
+	"team" "boezinge_battery"
+	"origin" "-5869 4067 514"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "boezinge_battery_2"
+	"team" "boezinge_battery"
+	"origin" "-5809 3963 513"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "boezinge_battery_3"
+	"team" "boezinge_battery"
+	"origin" "-5749 3859 511"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "boezinge_battery_4"
+	"team" "boezinge_battery"
+	"origin" "-5689 3756 509"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "boezinge_battery_5"
+	"team" "boezinge_battery"
+	"origin" "-5629 3652 510"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "boezinge_battery_6"
+	"team" "boezinge_battery"
+	"origin" "-5569 3548 507"
+}
+
+{
+	"classname" "func_artillery_team1"
+	"name" "St Jean heavy battery"
+	"model" "models/mapobjects/artillery/heavy-howitzer/heavy-howitzer.obj"
+	"origin" "-2362 337 530"
+	"angle" "78"
+	"target" "st_jean_heavy_battery_1"
+}
+{
+	"classname" "func_artillery_team1"
+	"model" "models/mapobjects/artillery/heavy-howitzer/heavy-howitzer.obj"
+	"origin" "-2342 333 530"
+	"angle" "78"
+	"target" "st_jean_heavy_battery_4"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "st_jean_heavy_battery_1"
+	"team" "st_jean_heavy_battery"
+	"origin" "-2443 1426 524"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "st_jean_heavy_battery_2"
+	"team" "st_jean_heavy_battery"
+	"origin" "-2325 1402 525"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "st_jean_heavy_battery_3"
+	"team" "st_jean_heavy_battery"
+	"origin" "-2208 1378 524"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "st_jean_heavy_battery_4"
+	"team" "st_jean_heavy_battery"
+	"origin" "-2090 1353 524"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "st_jean_heavy_battery_5"
+	"team" "st_jean_heavy_battery"
+	"origin" "-1973 1329 523"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "st_jean_heavy_battery_6"
+	"team" "st_jean_heavy_battery"
+	"origin" "-1855 1305 522"
+}
+
+{
+	"classname" "func_artillery_team1"
+	"name" "Zillebeke battery"
+	"model" "models/mapobjects/artillery/field-howitzer/field-howitzer.obj"
+	"origin" "-143 -1973 535"
+	"angle" "344"
+	"target" "zillebeke_battery_1"
+}
+{
+	"classname" "func_artillery_team1"
+	"model" "models/mapobjects/artillery/field-howitzer/field-howitzer.obj"
+	"origin" "-149 -1992 535"
+	"angle" "344"
+	"target" "zillebeke_battery_4"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "zillebeke_battery_1"
+	"team" "zillebeke_battery"
+	"origin" "755 -1906 545"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "zillebeke_battery_2"
+	"team" "zillebeke_battery"
+	"origin" "723 -2022 547"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "zillebeke_battery_3"
+	"team" "zillebeke_battery"
+	"origin" "692 -2138 550"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "zillebeke_battery_4"
+	"team" "zillebeke_battery"
+	"origin" "660 -2254 547"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "zillebeke_battery_5"
+	"team" "zillebeke_battery"
+	"origin" "629 -2369 545"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "zillebeke_battery_6"
+	"team" "zillebeke_battery"
+	"origin" "597 -2485 542"
+}
+
+{
+	"classname" "func_artillery_team1"
+	"name" "Voormezele heavy battery"
+	"model" "models/mapobjects/artillery/heavy-howitzer/heavy-howitzer.obj"
+	"origin" "-2663 -4759 535"
+	"angle" "297"
+	"target" "voormezele_heavy_battery_1"
+}
+{
+	"classname" "func_artillery_team1"
+	"model" "models/mapobjects/artillery/heavy-howitzer/heavy-howitzer.obj"
+	"origin" "-2680 -4768 535"
+	"angle" "297"
+	"target" "voormezele_heavy_battery_4"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "voormezele_heavy_battery_1"
+	"team" "voormezele_heavy_battery"
+	"origin" "-1909 -5549 544"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "voormezele_heavy_battery_2"
+	"team" "voormezele_heavy_battery"
+	"origin" "-2015 -5605 540"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "voormezele_heavy_battery_3"
+	"team" "voormezele_heavy_battery"
+	"origin" "-2121 -5661 548"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "voormezele_heavy_battery_4"
+	"team" "voormezele_heavy_battery"
+	"origin" "-2228 -5717 547"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "voormezele_heavy_battery_5"
+	"team" "voormezele_heavy_battery"
+	"origin" "-2334 -5772 549"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "voormezele_heavy_battery_6"
+	"team" "voormezele_heavy_battery"
+	"origin" "-2440 -5828 543"
+}
+
+{
+	"classname" "func_artillery_team2"
+	"name" "Langemarck battery"
+	"model" "models/mapobjects/artillery/field-howitzer/field-howitzer.obj"
+	"origin" "-5243 4083 519"
+	"angle" "210"
+	"target" "langemarck_battery_1"
+}
+{
+	"classname" "func_artillery_team2"
+	"model" "models/mapobjects/artillery/field-howitzer/field-howitzer.obj"
+	"origin" "-5233 4066 519"
+	"angle" "210"
+	"target" "langemarck_battery_4"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "langemarck_battery_1"
+	"team" "langemarck_battery"
+	"origin" "-6129 3917 509"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "langemarck_battery_2"
+	"team" "langemarck_battery"
+	"origin" "-6069 3813 509"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "langemarck_battery_3"
+	"team" "langemarck_battery"
+	"origin" "-6009 3709 508"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "langemarck_battery_4"
+	"team" "langemarck_battery"
+	"origin" "-5949 3605 510"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "langemarck_battery_5"
+	"team" "langemarck_battery"
+	"origin" "-5889 3501 510"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "langemarck_battery_6"
+	"team" "langemarck_battery"
+	"origin" "-5829 3398 511"
+}
+
+{
+	"classname" "func_artillery_team2"
+	"name" "Pilckem heavy battery"
+	"model" "models/mapobjects/artillery/heavy-howitzer/heavy-howitzer.obj"
+	"origin" "-1997 2100 523"
+	"angle" "258"
+	"target" "pilckem_heavy_battery_1"
+}
+{
+	"classname" "func_artillery_team2"
+	"model" "models/mapobjects/artillery/heavy-howitzer/heavy-howitzer.obj"
+	"origin" "-1978 2096 523"
+	"angle" "258"
+	"target" "pilckem_heavy_battery_4"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "pilckem_heavy_battery_1"
+	"team" "pilckem_heavy_battery"
+	"origin" "-2504 1132 523"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "pilckem_heavy_battery_2"
+	"team" "pilckem_heavy_battery"
+	"origin" "-2386 1108 522"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "pilckem_heavy_battery_3"
+	"team" "pilckem_heavy_battery"
+	"origin" "-2269 1084 522"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "pilckem_heavy_battery_4"
+	"team" "pilckem_heavy_battery"
+	"origin" "-2151 1060 522"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "pilckem_heavy_battery_5"
+	"team" "pilckem_heavy_battery"
+	"origin" "-2034 1035 522"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "pilckem_heavy_battery_6"
+	"team" "pilckem_heavy_battery"
+	"origin" "-1916 1011 522"
+}
+
+{
+	"classname" "func_artillery_team2"
+	"name" "Gheluvelt battery"
+	"model" "models/mapobjects/artillery/field-howitzer/field-howitzer.obj"
+	"origin" "1207 -2340 560"
+	"angle" "164"
+	"target" "gheluvelt_battery_1"
+}
+{
+	"classname" "func_artillery_team2"
+	"model" "models/mapobjects/artillery/field-howitzer/field-howitzer.obj"
+	"origin" "1201 -2359 560"
+	"angle" "164"
+	"target" "gheluvelt_battery_4"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "gheluvelt_battery_1"
+	"team" "gheluvelt_battery"
+	"origin" "465 -1828 541"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "gheluvelt_battery_2"
+	"team" "gheluvelt_battery"
+	"origin" "434 -1943 544"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "gheluvelt_battery_3"
+	"team" "gheluvelt_battery"
+	"origin" "402 -2059 548"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "gheluvelt_battery_4"
+	"team" "gheluvelt_battery"
+	"origin" "371 -2175 546"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "gheluvelt_battery_5"
+	"team" "gheluvelt_battery"
+	"origin" "339 -2291 541"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "gheluvelt_battery_6"
+	"team" "gheluvelt_battery"
+	"origin" "308 -2407 537"
+}
+
+{
+	"classname" "func_artillery_team2"
+	"name" "Hollebeke heavy battery"
+	"model" "models/mapobjects/artillery/heavy-howitzer/heavy-howitzer.obj"
+	"origin" "-2224 -6562 557"
+	"angle" "117"
+	"target" "hollebeke_heavy_battery_1"
+}
+{
+	"classname" "func_artillery_team2"
+	"model" "models/mapobjects/artillery/heavy-howitzer/heavy-howitzer.obj"
+	"origin" "-2242 -6571 557"
+	"angle" "117"
+	"target" "hollebeke_heavy_battery_4"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "hollebeke_heavy_battery_1"
+	"team" "hollebeke_heavy_battery"
+	"origin" "-2447 -5493 540"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "hollebeke_heavy_battery_2"
+	"team" "hollebeke_heavy_battery"
+	"origin" "-2553 -5549 542"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "hollebeke_heavy_battery_3"
+	"team" "hollebeke_heavy_battery"
+	"origin" "-2659 -5604 539"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "hollebeke_heavy_battery_4"
+	"team" "hollebeke_heavy_battery"
+	"origin" "-2765 -5660 535"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "hollebeke_heavy_battery_5"
+	"team" "hollebeke_heavy_battery"
+	"origin" "-2872 -5716 534"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "hollebeke_heavy_battery_6"
+	"team" "hollebeke_heavy_battery"
+	"origin" "-2978 -5772 533"
+}
+
+// The anti-aircraft guns, and the machine-gun nests
+
+{
+	"classname" "func_flak_team1"
+	"origin" "-4785 2110 512"
+	"angle" "65"
+}
+
+{
+	"classname" "func_flak_team1"
+	"origin" "-423 -917 531"
+	"angle" "40"
+}
+
+{
+	"classname" "func_flak_team1"
+	"origin" "-1962 -4550 537"
+	"angle" "304"
+}
+
+{
+	"classname" "func_machine_gun_nest_team1"
+	"origin" "-6891 4754 508"
+	"angle" "28"
+}
+
+{
+	"classname" "func_machine_gun_nest_team1"
+	"origin" "-3178 1190 523"
+	"angle" "47"
+}
+
+{
+	"classname" "func_machine_gun_nest_team1"
+	"origin" "355 -1892 542"
+	"angle" "23"
+}
+
+{
+	"classname" "func_machine_gun_nest_team1"
+	"origin" "-2607 -5295 535"
+	"angle" "297"
+}
+
+{
+	"classname" "func_flak_team2"
+	"origin" "-4161 3365 520"
+	"angle" "245"
+}
+
+{
+	"classname" "func_flak_team2"
+	"origin" "872 -282 539"
+	"angle" "220"
+}
+
+{
+	"classname" "func_flak_team2"
+	"origin" "-1399 -5739 553"
+	"angle" "124"
+}
+
+{
+	"classname" "func_machine_gun_nest_team2"
+	"origin" "-6191 5140 510"
+	"angle" "208"
+}
+
+{
+	"classname" "func_machine_gun_nest_team2"
+	"origin" "-2638 1780 517"
+	"angle" "227"
+}
+
+{
+	"classname" "func_machine_gun_nest_team2"
+	"origin" "996 -1611 541"
+	"angle" "203"
+}
+
+{
+	"classname" "func_machine_gun_nest_team2"
+	"origin" "-2235 -6003 556"
+	"angle" "117"
+}
