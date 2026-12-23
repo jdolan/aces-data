@@ -1,0 +1,22 @@
+Flanders, maps/flanders.bsp, is 16 km of the Ypres salient: the city of Ypres inside its ramparts, the Yser canal from
+Boezinge, the lakes of Zillebeke and Dikkebus, and the low ridges from Wytschaete round to Passchendaele.
+
+Its ground is the Digitaal Hoogtemodel Vlaanderen II, the terrain model of Digitaal Vlaanderen, fetched from its
+coverage service (DHMVII_DTM_1m, Belgian Lambert 72) on 2026-12-20 at 8 m, and laid onto the map's square: 16,224 m
+about 2.94 E, 50.865 N, with true north up.
+
+Its waterways are the channels of the Vlaamse Hydrografische Atlas and the named streams of Flanders's surface
+waters, of the Vlaamse Milieumaatschappij, fetched on the same day. Dikkebus's lake, which they leave out, is drawn
+from the flat water in the terrain model. Its villages stand where Wikidata, which is CC0, places them.
+
+The map is not the land as it is surveyed today. The motorway, the ring road by Ypres, an industrial estate along the
+canal, a flood basin, an amusement park and a building left in the terrain model are painted out of the ground. Its
+roads, woods and the streets of Ypres are drawn by hand, after the country of 1914 and not to any survey of it, with
+hedges, lines of trees and orchards added. Its eight airfields are levelled, its front is painted, and its buildings
+are aces's own models.
+
+The front is drawn by hand through the line the armies held from the middle of 1915 to the middle of 1917: from
+Steenstraat down the canal to Boezinge, round the salient east of Ypres by Wieltje, Hooge and Hill 60 to St Eloi, and
+on south past Wytschaete. It is not a survey of the trenches.
+
+docs/maps-flanders.license.txt gives the licence of the Flemish data, under which the map is shared.

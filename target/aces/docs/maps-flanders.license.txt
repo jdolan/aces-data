@@ -1,0 +1,9 @@
+Modellicentie voor gratis hergebruik v1.0 (model licence for free reuse), of the government of Flanders, under which
+Digitaal Vlaanderen publishes the Digitaal Hoogtemodel Vlaanderen II and the Vlaamse Milieumaatschappij publishes the
+Vlaamse Hydrografische Atlas. It allows the data to be reused for any purpose, commercial or not, free of charge, on
+condition that its source is credited.
+
+Bron: Digitaal Vlaanderen (Digitaal Hoogtemodel Vlaanderen II, fetched 2026-12-20).
+Bron: Vlaamse Milieumaatschappij (Vlaamse Hydrografische Atlas, fetched 2026-12-20).
+
+https://www.vlaanderen.be/digitaal-vlaanderen/onze-diensten-en-platformen/open-data/voorwaarden-voor-het-hergebruik-van-overheidsinformatie/modellicentie-gratis-hergebruik
