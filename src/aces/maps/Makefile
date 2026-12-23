@@ -1,8 +1,10 @@
 # Builds the aces maps, and their ground textures and charts, from their sources, painted in each map's .xcf, through
 # quetoo's map tools. Run it in this directory:
 #
-#   make            writes the maps and their charts into $(GAME)/maps, and their ground textures into $(GAME)/textures
-#   make bsp        compiles the maps with quemap into the user directory, where the game finds them first
+#   make            writes each map into $(MAPS_DIR), its chart and masks into $(GAME)/charts/<map>, and its ground
+#                   textures into $(GAME)/textures/<map>
+#   make bsp        compiles the maps with quemap, and packs each with its .map into $(GAME)/map-<map>.pk3, as make
+#                   does in the repository's root
 #   make xcf        makes cappy's images again from cappy.xcf, with terrainfu xcf, which needs GIMP 3, newer or not
 #   make pack       packs cappy's images into cappy.xcf again, with terrainfu pack, which needs GIMP 3
 #   make heightmap  makes cappy-heightmap.png again with terrainfu heights
@@ -25,6 +27,11 @@ PYTHON ?= $(if $(wildcard $(TOOLS)/.venv/bin/python3),$(TOOLS)/.venv/bin/python3
 GAME ?= ../../../target/aces
 QUEMAP ?= quemap
 
+# the generated .map is built beside its BSP, outside $(GAME): it ships in the map's pk3, for a terrain's brushes make a
+# large one, over the 100 MB a file in this repository may be, which compresses to a tenth of it or less. A map's other
+# files are kept by kind, in a directory of its name: charts/<map>/ and textures/<map>/, as scenarios/<map>/ are
+MAPS_DIR ?= ../../../build/aces/maps
+
 # a ground texture is a material: four layers of its size, uncompressed, about 340 MB at 4096
 GROUND_PIXELS ?= 4096
 
@@ -45,11 +52,12 @@ SHELL = /bin/bash
 MAPS = cappy
 
 .PHONY: all bsp xcf pack heightmap terrain roads
-all: $(MAPS:%=$(GAME)/maps/%.map) $(MAPS:%=$(GAME)/maps/%-terrain.png) $(MAPS:%=$(GAME)/maps/%-grass.png) $(MAPS:%=$(GAME)/maps/%-chart.jpg) $(MAPS:%=$(GAME)/textures/aces/%-ground-summer.jpg) \
-	$(MAPS:%=$(GAME)/textures/aces/%-ground-summer_norm.jpg) $(MAPS:%=$(GAME)/textures/aces/%-ground-summer_spec.jpg)
+all: $(MAPS:%=$(MAPS_DIR)/%.map) $(MAPS:%=$(GAME)/charts/%/terrain.png) $(MAPS:%=$(GAME)/charts/%/grass.png) \
+	$(MAPS:%=$(GAME)/charts/%/chart.jpg) $(MAPS:%=$(GAME)/textures/%/ground-summer.jpg) \
+	$(MAPS:%=$(GAME)/textures/%/ground-summer_norm.jpg) $(MAPS:%=$(GAME)/textures/%/ground-summer_spec.jpg)
 
 bsp: all
-	for map in $(MAPS); do $(QUEMAP) -g aces -p $(abspath $(GAME)/..) -bsp maps/$$map.map || exit 1; done
+	$(MAKE) -C ../../.. maps
 
 # cappy: rolling chalk farmland on the Somme, 16 km across, from 0 to 800 m, inside a box of sky 6 km
 # high, where a unit is a metre. It is named for the village whose field Richthofen's JG I flew from
@@ -57,9 +65,10 @@ bsp: all
 #
 # The terrain fills the box inside its walls, which stop short of +/- 8192 by more than quemap pads the
 # root volume with, so that it still halves evenly into blocks. Each of its 88 cells across, 184 m, is a quadtree,
-# as Verdun's are: its leaves halve until the ground is within 4 m of the heightmap, down to 23 m, and to 12 m within
-# 6 m of a river's painted edge, where the shore is drawn (terrainfu brushes --tolerance). Each leaf is two brushes of
-# eight sides, five faces and three axial bevels.
+# as Verdun's are: its leaves halve until the ground is within 4 m of the heightmap, down to 23 m, and to 6 m within
+# 6 m of a river's painted edge, where the shore is drawn (terrainfu brushes --tolerance, --shore). Each leaf is two
+# brushes of eight sides, five faces and three axial bevels. The shore's leaves are most of the map's 176,000
+# brushes: at 12 m there were 76,000, and the water's edge stepped along them. The lakes below add 3,000.
 #
 # There is no near fog: the land fades into the sky behind it with its distance from the eye from 4096 m,
 # fog_horizon, until it is lost in it at 8192 m. So an aircraft or an aerodrome within 4 km stays clear, and the
@@ -80,9 +89,21 @@ bsp: all
 # body of water could not fall both ways from it. The south ravine's rises just below the road across its
 # head. They are carved into the terrain where the terrain map's blue is, and filled with water.
 # terrainfu brushes plans each one relative to the ground it runs on, its water a little below its banks,
-# falling down its course and never rising; the heightmap stays the land's shape. It splits the cells that
-# the water touches, and a cell more about them, into four by four, 46 m across, and moves the vertices
-# nearest each river onto its middle, so that it runs along their edges. The ground at the vertices in the
+# falling down its course and never rising. Where a river runs through a closed hollow of the heightmap, then, its
+# water lies as low as the hollow's floor all the way over its rim, and the river sinks into a gorge: the long
+# ravine's river crossed a hollow with its floor at 320 m and its rim at 353 m, and lay 30 m under its banks over the
+# rim. So the hollows the rivers run through are lakes, as water left in them would be, filled to their rims, where
+# the rivers spill on: nine of them, 349 hectares, the largest 123 ha and 33 m deep where that river crosses the
+# front. The east river ends in its lake, 97 ha, at 144 m, 12 m under its rim and 24 m and more from the road beside
+# it, and no longer runs on over the rim to the map's edge; the south ravine's ends on the floor of the hollow 174 m
+# deep, as it did, and the hollows it crosses on its way down to it are lakes. A hollow under 2 m deep, which leaves
+# its river little lower than its banks, is no lake, nor one whose lake would cover a road. The lakes are painted in
+# cappy.xcf, its layer water-lakes, blue to each lake's shore, by aces-sources/cappy-rivers/lakes.py, which erased
+# the east river's reach past its lake from the layer water, and the woods in the lakes from the forest layers. The
+# heightmap is the land as it was painted. The banks stand a median 2.4 m above the water, and 2% of the water lies
+# more than 10 m under them, all of it on the south ravine's steep tributary, which falls 250 m in 1.2 km, where the
+# water lies as low as the water just below it. The leaves along the water are the finest, as above, and the vertices
+# nearest each river move onto its middle, so that it runs along their edges. The ground at the vertices in the
 # river, and the water at those on its banks, are set so that the shore falls on the river's edge as the
 # ground texture paints it: a median 0.8 m from it, and within 3 m of it nine times in ten. Where a narrow
 # river runs between two rows of vertices, or two meet, the water still reaches a vertex beside it. The
@@ -97,10 +118,10 @@ bsp: all
 # No man's land runs north to south through the middle, between the teams' flats and 3.5 km or more from each:
 # cratered, trench-cut ground, 300 to 600 m across between the trenches. It is painted in cappy.xcf, its layer front,
 # brown where the ground is shelled, and its mask, cappy-front.png, fades out beyond that as the shelling thins.
-# scripts/aces/cappy_front.sh paints the mask into everything it touches: the shipped
-# terrain map, with the front's woods cleared so that no tree is planted there; the grass mask; the ground
-# texture in each season; and the chart. The rules here for summer's ground and for the chart take the mask
-# too, so that a make paints the front as the script does.
+# scripts/aces/cappy_front.sh paints the mask into everything it touches: the shipped terrain map,
+# charts/cappy/terrain.png, with the front's woods cleared so that no tree is planted there; the grass mask; the
+# ground texture in each season; and the chart. The rules here for summer's ground and for the chart take the mask
+# too, so that a make paints the front as the script does. Run it after make, which copies the terrain map uncleared.
 #
 # The map holds no entity but its worldspawn and its buildings, which stand in it, in their hulls and stand-ins: the
 # rest are each scenario's, in its own .ent, which the editor builds from the parts in target/aces/scenarios/cappy
@@ -108,7 +129,7 @@ bsp: all
 # aerodromes, which a scenario lays out where it likes, but most often on one of the heightmap's flats.
 #
 # A scenario's misc_vegetation for each of twenty tree models, of six species, has the client game scatter them
-# as the level loads, from the terrain map beside the map: 180,000 trees at a
+# as the level loads, from the terrain map in its charts, charts/cappy/terrain.png: 180,000 trees at a
 # cg_vegetationDensity of 1, the menu's Trees: Low, and as many again at each step up, to 540,000 at its
 # default, High. They stand in the terrain map's thirty woods, a few hundred metres across, and about a
 # third of them alone in the fields. So many trees, and their shadows, hide the ground texture's 4 m
@@ -116,7 +137,7 @@ bsp: all
 # own entities, such as its fields, by their bounds.
 #
 # Grass grows in the fields, in tufts a pilot judges height by in a landing. A scenario's misc_grass has the
-# client game build it around the camera as it moves, from cappy-grass.png, a mask
+# client game build it around the camera as it moves, from charts/cappy/grass.png, a mask
 # of the fields that terrainfu mask makes from the terrain map, and tinted by the ground texture beneath each
 # clump (colormap). Its models are grassfu's, from Nobiax's Grass
 # Pack #01, in target/aces/models/mapobjects/grass.
@@ -153,16 +174,16 @@ bsp: all
 CAPPY_SIZE = 16224 16224
 CAPPY_Z = 0 800
 CAPPY_CELL = 184
-CAPPY_TERRAIN = --size $(CAPPY_SIZE) --cell $(CAPPY_CELL) --tolerance 4 --finest 23 --shore 12 --shore-width 6 \
+CAPPY_TERRAIN = --size $(CAPPY_SIZE) --cell $(CAPPY_CELL) --tolerance 4 --finest 23 --shore 6 --shore-width 6 \
 	--z-range $(CAPPY_Z) --base -64 --sky-box 6000 \
-	--texture aces/cappy-ground --texture-span $(GROUND_PIXELS) $(GROUND_PIXELS) \
+	--texture cappy/ground --texture-span $(GROUND_PIXELS) $(GROUND_PIXELS) \
 	--water cappy-terrain.png --water-texture aces/water
 # the terrain is centered on the origin, from -8112 to 8112, which is what terrainfu brushes' grid lines come to for a
 # size of 16224; the chart covers exactly that, and chart_bounds tells the client game where it lies: min x, min y, max x, max y
 CAPPY_CHART_BOUNDS = -8112 -8112 8112 8112
 # _tb_def points TrenchBroom at aces' own entity definitions, ../scripts/Aces.fgd beside the maps, rather than at
 # the Quetoo game config's Quetoo.fgd; TrenchBroom resolves a relative path from the map's own directory
-CAPPY_KEYS = --key _tb_textures "textures/aces;textures/common;textures/quake2" --key _tb_def "external:../scripts/Aces.fgd" \
+CAPPY_KEYS = --key _tb_textures "textures/cappy;textures/aces;textures/common;textures/quake2" --key _tb_def "external:../scripts/Aces.fgd" \
 	--key message "Cappy" \
 	--key games aces --key sky miramar --key ambient 0.05 --key fog_edge 900 --key fog_horizon "4096 8192" \
 	--key trace_epsilon 0.01 --key voxels 0 --key chart_bounds "$(CAPPY_CHART_BOUNDS)"
@@ -175,8 +196,9 @@ CAPPY_BUILDINGS = $(if $(BUILDINGS),| $(SCENERYFU) --buildings $(BUILDINGS) \
 STANDIN_ATLAS = $(if $(BUILDINGS),$(GAME)/textures/aces/buildings-standin.png)
 CAPPY_STANDINS = $(if $(BUILDINGS),| $(STANDINFU) --buildings $(BUILDINGS) --atlas $(STANDIN_ATLAS))
 
-$(GAME)/maps/cappy.map: cappy-heightmap.png cappy-terrain.png cappy-city.png $(BUILDINGS) \
+$(MAPS_DIR)/cappy.map: cappy-heightmap.png cappy-terrain.png cappy-city.png $(BUILDINGS) \
 		$(DEPENDS)
+	@mkdir -p $(@D)
 	set -o pipefail; \
 	$(TERRAINFU) brushes $< $(CAPPY_TERRAIN) $(CAPPY_KEYS) \
 	$(CAPPY_BUILDINGS) \
@@ -184,11 +206,12 @@ $(GAME)/maps/cappy.map: cappy-heightmap.png cappy-terrain.png cappy-city.png $(B
 
 ifneq ($(BUILDINGS),)
 all: $(STANDIN_ATLAS)
-$(STANDIN_ATLAS): $(GAME)/maps/cappy.map ;
+$(STANDIN_ATLAS): $(MAPS_DIR)/cappy.map ;
 endif
 
-# the client game scatters the trees from the terrain map, which ships beside the map
-$(GAME)/maps/%-terrain.png: %-terrain.png
+# the client game scatters the trees from the terrain map, which ships in the map's charts
+$(GAME)/charts/%/terrain.png: %-terrain.png
+	@mkdir -p $(@D)
 	cp $< $@
 
 # the client game draws the map from this chart: the whole terrain, north up, as a hand-drawn trench map of paper, relief,
@@ -198,19 +221,20 @@ $(GAME)/maps/%-terrain.png: %-terrain.png
 # clears them from the source terrain map by the mask, as cappy_front.sh clears the shipped one. The names, marks and
 # letters are not in it; the game draws them over it, live, by the map's chart_bounds and info_landmarks. It is
 # committed, as the ground texture is
-$(GAME)/maps/cappy-chart.jpg: cappy-heightmap.png cappy-terrain.png cappy-front.png $(GAME)/maps/cappy.map \
+$(GAME)/charts/cappy/chart.jpg: cappy-heightmap.png cappy-terrain.png cappy-front.png $(MAPS_DIR)/cappy.map \
 		$(GAME)/models/mapobjects/buildings/buildings.json Makefile $(TOOLS)/terrainfu/chart.py $(TOOLS)/terrainfu/front.py
 	$(TERRAINFU) chart $< $@ --size $(CAPPY_SIZE) --z-range $(CAPPY_Z) --terrain cappy-terrain.png --front cappy-front.png \
-	--map $(GAME)/maps/cappy.map --buildings $(GAME)/models/mapobjects/buildings/buildings.json --pixels $(CHART_PIXELS)
+	--map $(MAPS_DIR)/cappy.map --buildings $(GAME)/models/mapobjects/buildings/buildings.json --pixels $(CHART_PIXELS)
 
 # the client game grows the grass where this says, which is the fields: what the terrain map leaves
 # once its roads, villages, woods and rivers are taken, which it has no channel of its own for, and no man's land
 # as cappy_front.sh masks it
-$(GAME)/maps/cappy-grass.png: cappy-terrain.png cappy-front.png $(TOOLS)/terrainfu/mask.py
+$(GAME)/charts/cappy/grass.png: cappy-terrain.png cappy-front.png $(TOOLS)/terrainfu/mask.py
+	@mkdir -p $(@D)
 	$(TERRAINFU) mask $< $@ --front cappy-front.png
 
 # summer's ground, with no man's land painted across it as cappy_front.sh paints it, which paints the other seasons'
-$(GAME)/textures/aces/cappy-ground-summer.jpg: cappy-heightmap.png cappy-terrain.png cappy-city.png cappy-front.png \
+$(GAME)/textures/cappy/ground-summer.jpg: cappy-heightmap.png cappy-terrain.png cappy-city.png cappy-front.png \
 		$(GROUND_DEPENDS)
 	$(TERRAINFU) ground $< $@ --size $(CAPPY_SIZE) --z-range $(CAPPY_Z) --terrain cappy-terrain.png --front cappy-front.png \
 	--city cappy-city.png --pixels $(GROUND_PIXELS) --cell $(CAPPY_CELL) --normalmap $(@:.jpg=_norm.jpg) \
@@ -218,7 +242,7 @@ $(GAME)/textures/aces/cappy-ground-summer.jpg: cappy-heightmap.png cappy-terrain
 
 # terrainfu ground writes a ground's normal map and specular map with it. The normal map is a JPEG, which
 # holds no height: parallax on the ground, which a PNG would give, looked wrong over terrain this coarse
-$(GAME)/textures/aces/%-ground-summer_norm.jpg $(GAME)/textures/aces/%-ground-summer_spec.jpg: $(GAME)/textures/aces/%-ground-summer.jpg ;
+$(GAME)/textures/%/ground-summer_norm.jpg $(GAME)/textures/%/ground-summer_spec.jpg: $(GAME)/textures/%/ground-summer.jpg ;
 
 # cappy's images, from cappy.xcf, and into it: its heightmap is painted at twice its size, each pixel a block of four,
 # which the export gives back as their mean, and in 16 bits, so it is not smoothed. The images are made together, by

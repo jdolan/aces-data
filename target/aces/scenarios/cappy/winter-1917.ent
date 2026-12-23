@@ -874,8 +874,6 @@ The first team to 40 objective points wins. Kills count toward your score, not t
 	"density" "15.5"
 	"size" "16224 16224"
 	"height" "15 25"
-	"mask" "maps/cappy-terrain"
-	"channel" "g"
 	"seed" "1"
 }
 
@@ -886,8 +884,6 @@ The first team to 40 objective points wins. Kills count toward your score, not t
 	"density" "15.5"
 	"size" "16224 16224"
 	"height" "15 25"
-	"mask" "maps/cappy-terrain"
-	"channel" "g"
 	"seed" "2"
 }
 
@@ -898,8 +894,6 @@ The first team to 40 objective points wins. Kills count toward your score, not t
 	"density" "15.5"
 	"size" "16224 16224"
 	"height" "15 25"
-	"mask" "maps/cappy-terrain"
-	"channel" "g"
 	"seed" "3"
 }
 
@@ -910,8 +904,6 @@ The first team to 40 objective points wins. Kills count toward your score, not t
 	"density" "15.5"
 	"size" "16224 16224"
 	"height" "15 25"
-	"mask" "maps/cappy-terrain"
-	"channel" "g"
 	"seed" "4"
 }
 
@@ -922,8 +914,6 @@ The first team to 40 objective points wins. Kills count toward your score, not t
 	"density" "11.7"
 	"size" "16224 16224"
 	"height" "15 25"
-	"mask" "maps/cappy-terrain"
-	"channel" "g"
 	"seed" "5"
 }
 
@@ -934,8 +924,6 @@ The first team to 40 objective points wins. Kills count toward your score, not t
 	"density" "11.7"
 	"size" "16224 16224"
 	"height" "15 25"
-	"mask" "maps/cappy-terrain"
-	"channel" "g"
 	"seed" "6"
 }
 
@@ -946,8 +934,6 @@ The first team to 40 objective points wins. Kills count toward your score, not t
 	"density" "14.9"
 	"size" "16224 16224"
 	"height" "15 25"
-	"mask" "maps/cappy-terrain"
-	"channel" "g"
 	"seed" "7"
 }
 
@@ -958,8 +944,6 @@ The first team to 40 objective points wins. Kills count toward your score, not t
 	"density" "14.9"
 	"size" "16224 16224"
 	"height" "15 25"
-	"mask" "maps/cappy-terrain"
-	"channel" "g"
 	"seed" "8"
 }
 
@@ -970,8 +954,6 @@ The first team to 40 objective points wins. Kills count toward your score, not t
 	"density" "14.9"
 	"size" "16224 16224"
 	"height" "15 25"
-	"mask" "maps/cappy-terrain"
-	"channel" "g"
 	"seed" "9"
 }
 
@@ -982,8 +964,6 @@ The first team to 40 objective points wins. Kills count toward your score, not t
 	"density" "13.9"
 	"size" "16224 16224"
 	"height" "15 25"
-	"mask" "maps/cappy-terrain"
-	"channel" "g"
 	"seed" "10"
 }
 
@@ -994,8 +974,6 @@ The first team to 40 objective points wins. Kills count toward your score, not t
 	"density" "4.8"
 	"size" "16224 16224"
 	"height" "15 25"
-	"mask" "maps/cappy-terrain"
-	"channel" "g"
 	"seed" "11"
 }
 
@@ -1006,8 +984,6 @@ The first team to 40 objective points wins. Kills count toward your score, not t
 	"density" "4.8"
 	"size" "16224 16224"
 	"height" "15 25"
-	"mask" "maps/cappy-terrain"
-	"channel" "g"
 	"seed" "12"
 }
 
@@ -1018,8 +994,6 @@ The first team to 40 objective points wins. Kills count toward your score, not t
 	"density" "4.8"
 	"size" "16224 16224"
 	"height" "15 25"
-	"mask" "maps/cappy-terrain"
-	"channel" "g"
 	"seed" "13"
 }
 
@@ -1030,8 +1004,6 @@ The first team to 40 objective points wins. Kills count toward your score, not t
 	"density" "4.8"
 	"size" "16224 16224"
 	"height" "15 25"
-	"mask" "maps/cappy-terrain"
-	"channel" "g"
 	"seed" "14"
 }
 
@@ -1042,8 +1014,6 @@ The first team to 40 objective points wins. Kills count toward your score, not t
 	"density" "4.8"
 	"size" "16224 16224"
 	"height" "15 25"
-	"mask" "maps/cappy-terrain"
-	"channel" "g"
 	"seed" "15"
 }
 
@@ -1054,8 +1024,6 @@ The first team to 40 objective points wins. Kills count toward your score, not t
 	"density" "4.8"
 	"size" "16224 16224"
 	"height" "15 25"
-	"mask" "maps/cappy-terrain"
-	"channel" "g"
 	"seed" "16"
 }
 
@@ -1066,8 +1034,6 @@ The first team to 40 objective points wins. Kills count toward your score, not t
 	"density" "4.8"
 	"size" "16224 16224"
 	"height" "15 25"
-	"mask" "maps/cappy-terrain"
-	"channel" "g"
 	"seed" "17"
 }
 
@@ -1078,8 +1044,6 @@ The first team to 40 objective points wins. Kills count toward your score, not t
 	"density" "4.8"
 	"size" "16224 16224"
 	"height" "15 25"
-	"mask" "maps/cappy-terrain"
-	"channel" "g"
 	"seed" "18"
 }
 
@@ -1090,8 +1054,6 @@ The first team to 40 objective points wins. Kills count toward your score, not t
 	"density" "4.8"
 	"size" "16224 16224"
 	"height" "15 25"
-	"mask" "maps/cappy-terrain"
-	"channel" "g"
 	"seed" "19"
 }
 
@@ -1102,8 +1064,6 @@ The first team to 40 objective points wins. Kills count toward your score, not t
 	"density" "4.8"
 	"size" "16224 16224"
 	"height" "15 25"
-	"mask" "maps/cappy-terrain"
-	"channel" "g"
 	"seed" "20"
 }
 
@@ -1111,9 +1071,6 @@ The first team to 40 objective points wins. Kills count toward your score, not t
 	"classname" "misc_grass"
 	"origin" "0 0 1000"
 	"model" "models/mapobjects/grass/grass1/grass1.obj"
-	"mask" "maps/cappy-grass"
-	"colormap" "textures/aces/cappy-ground"
-	"channel" "g"
 	"size" "16224 16224"
 	"height" "0.3 0.75"
 	"spacing" "1.565"
@@ -1124,9 +1081,6 @@ The first team to 40 objective points wins. Kills count toward your score, not t
 	"classname" "misc_grass"
 	"origin" "0 0 1000"
 	"model" "models/mapobjects/grass/grass2/grass2.obj"
-	"mask" "maps/cappy-grass"
-	"colormap" "textures/aces/cappy-ground"
-	"channel" "g"
 	"size" "16224 16224"
 	"height" "0.3 0.75"
 	"spacing" "1.565"
@@ -1137,9 +1091,6 @@ The first team to 40 objective points wins. Kills count toward your score, not t
 	"classname" "misc_grass"
 	"origin" "0 0 1000"
 	"model" "models/mapobjects/grass/grass3/grass3.obj"
-	"mask" "maps/cappy-grass"
-	"colormap" "textures/aces/cappy-ground"
-	"channel" "g"
 	"size" "16224 16224"
 	"height" "0.3 0.75"
 	"spacing" "1.565"

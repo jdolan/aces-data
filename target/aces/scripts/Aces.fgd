@@ -338,7 +338,7 @@
 @PointClass color(100 200 50) size(-16 -16 -16, 16 16 16) = misc_grass : "Client-side clumps of grass standing on the ground around the camera, to judge height by in the last metres of a landing. Built as the camera moves, in 64 metre tiles anchored at the world's origin, each placed by a sequence seeded from its coordinates. Nothing is built while the camera is higher above the ground than cg_grassDistance, the distance each player draws it to. Grass receives shadows, casts none, shows in no reflection, does not collide, and keeps clear of misc_models, such as buildings. Each player may thin or thicken it with cg_grassDensity. The tufts are grey, and each clump is tinted by the colour of the ground it stands on, from the colormap, or by color without one. Put it at the center of the extent its mask and colormap cover, above the ground and beneath the sky: the ground is sought straight down from its height."
 [
 	model(string) : "The static model every clump is, e.g. models/mapobjects/grass/grass1/grass1.obj. For several kinds of grass, place an entity for each, with seeds that differ"
-	mask(string) : "An image over the extent, top row to the north, whose channel is where grass grows: a clump stands where it is at least the threshold, and nowhere else (default anywhere)"
+	mask(string) : "An image over the extent, top row to the north, whose channel is where grass grows: a clump stands where it is at least the threshold, and nowhere else (default the level's grass mask, charts/<map>/grass; an empty value grows grass anywhere)"
 	threshold(float) : "The value, from 0 to 1, from which the mask grows grass" : "0.5"
 	channel(choices) : "The mask's channel" : "g" =
 	[
@@ -346,9 +346,9 @@
 		"g" : "Green"
 		"b" : "Blue"
 	]
-	colormap(string) : "An image over the same extent as the mask, top row to the north, whose colour at each clump tints it, e.g. a map's ground texture, textures/aces/cappy-ground. Read once, shared by every misc_grass that names it, and scaled down to 1024 pixels along its longer side"
+	colormap(string) : "An image over the same extent as the mask, top row to the north, whose colour at each clump tints it, e.g. a map's ground texture. Read once, shared by every misc_grass that reads it, and scaled down to 1024 pixels along its longer side (default the level's ground, textures/<map>/ground; an empty value tints every clump by color)"
 	color(string) : "The RGB, each from 0 to 1, that tints every clump when there is no colormap" : "0.44 0.58 0.33"
-	size(string) : "The extent of the ground, X and Y, about this entity's origin, that the mask and colormap cover. Required with either; no grass grows beyond a mask's extent"
+	size(string) : "The extent of the ground, X and Y, about this entity's origin, that the mask and colormap cover. Required with either, as they are by default; no grass grows beyond a mask's extent"
 	seed(integer) : "The seed of the tiles" : 0
 	density(float) : "The share of the tries that make a clump where the mask is full, from 0 to 1, before cg_grassDensity" : "1"
 	spacing(float) : "The distance, in metres, between the tries; also the spacing of the clumps at full density" : "2"
@@ -371,7 +371,7 @@
 	density(float) : "How many to place to each hectare of the ground that its mask grows on, at cg_vegetationDensity 1: the trees follow from the map's forest, not from a count"
 	size(string) : "The extent of the ground, X and Y, about this entity's origin, that the scatter and its mask cover"
 	height(string) : "The least and greatest heights the models stand (default the model's own height)"
-	mask(string) : "An image over the extent, top row to the north, whose channel is the forest: a model stands where it is at least the threshold, and nowhere else"
+	mask(string) : "An image over the extent, top row to the north, whose channel is the forest: a model stands where it is at least the threshold, and nowhere else (default the level's terrain map, charts/<map>/terrain, whose green is its woods; an empty value plants anywhere)"
 	threshold(float) : "The value, from 0 to 1, from which the mask grows anything: a faint value, as the haze a painting leaves, is no forest" : "0.5"
 	channel(choices) : "The mask's channel" : "g" =
 	[
@@ -483,7 +483,7 @@
 	trace_epsilon(float) : "The distance, in units, that traces stop short of brushes; it must be greater than 0. Unset, TRACE_EPSILON, about 3 mm where a unit is an inch. A world built a unit to a metre, as aces's are, wants 0.01, so that a resting aircraft does not sink into the ground and pop back up as it moves"
 	voxels(integer) : "Set to 0 to skip the voxel grid when lighting: a map lit by the sun alone, such as a large outdoor map, has no use for it, and a dense grid across such a map would not fit the voxels lump. The renderer substitutes one voxel. Unset, voxels are built"
 	block_size(float) : "The size, in units, above which the BSP tree is split in half on its longest axis; unset, BSP_BLOCK_SIZE"
-	chart_bounds(string) : "The rectangle of the world that the level's chart covers, min x, min y, max x, max y, in metres. The map's build writes it, with the chart: do not set it by hand. Unset, the level has no chart"
+	chart_bounds(string) : "The rectangle of the world that the level's chart, charts/<map>/chart.jpg, covers, min x, min y, max x, max y, in metres. The map's build writes it, with the chart: do not set it by hand. Unset, the level has no chart"
 	min_clients(integer) : "The number of clients, humans and AI, the game fills to; unset, 0"
 	ai(string) : "The AI players, by name and separated by spaces, that join the level first. They always join, even beyond min_clients; any others that min_clients asks for are picked at random"
 	time_limit(float) : "The time limit in minutes; unset, 20"

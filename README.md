@@ -25,8 +25,8 @@ ln -sfn ~/Coding/quetoo-data/target/default /usr/local/share/quetoo/default
 ## Building maps
 
 ```sh
-make -C src/aces/maps     # the .map, ground textures and chart, from the sources
-make                      # each target/aces/maps/*.map, compiled and packed into a pk3
+make -C src/aces/maps     # build/aces/maps/<map>.map, its ground textures and chart, from the sources
+make                      # each build/aces/maps/*.map, compiled and packed with its BSP into a pk3
 make manifest             # target/aces/manifest.mf
 ```
 

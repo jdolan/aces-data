@@ -839,8 +839,6 @@ Each minute held scores 5 objective points. Ten minutes completes the objective.
 	"density" "15.5"
 	"size" "16224 16224"
 	"height" "15 25"
-	"mask" "maps/cappy-terrain"
-	"channel" "g"
 	"seed" "1"
 }
 
@@ -851,8 +849,6 @@ Each minute held scores 5 objective points. Ten minutes completes the objective.
 	"density" "15.5"
 	"size" "16224 16224"
 	"height" "15 25"
-	"mask" "maps/cappy-terrain"
-	"channel" "g"
 	"seed" "2"
 }
 
@@ -863,8 +859,6 @@ Each minute held scores 5 objective points. Ten minutes completes the objective.
 	"density" "15.5"
 	"size" "16224 16224"
 	"height" "15 25"
-	"mask" "maps/cappy-terrain"
-	"channel" "g"
 	"seed" "3"
 }
 
@@ -875,8 +869,6 @@ Each minute held scores 5 objective points. Ten minutes completes the objective.
 	"density" "15.5"
 	"size" "16224 16224"
 	"height" "15 25"
-	"mask" "maps/cappy-terrain"
-	"channel" "g"
 	"seed" "4"
 }
 
@@ -887,8 +879,6 @@ Each minute held scores 5 objective points. Ten minutes completes the objective.
 	"density" "11.7"
 	"size" "16224 16224"
 	"height" "15 25"
-	"mask" "maps/cappy-terrain"
-	"channel" "g"
 	"seed" "5"
 }
 
@@ -899,8 +889,6 @@ Each minute held scores 5 objective points. Ten minutes completes the objective.
 	"density" "11.7"
 	"size" "16224 16224"
 	"height" "15 25"
-	"mask" "maps/cappy-terrain"
-	"channel" "g"
 	"seed" "6"
 }
 
@@ -911,8 +899,6 @@ Each minute held scores 5 objective points. Ten minutes completes the objective.
 	"density" "14.9"
 	"size" "16224 16224"
 	"height" "15 25"
-	"mask" "maps/cappy-terrain"
-	"channel" "g"
 	"seed" "7"
 }
 
@@ -923,8 +909,6 @@ Each minute held scores 5 objective points. Ten minutes completes the objective.
 	"density" "14.9"
 	"size" "16224 16224"
 	"height" "15 25"
-	"mask" "maps/cappy-terrain"
-	"channel" "g"
 	"seed" "8"
 }
 
@@ -935,8 +919,6 @@ Each minute held scores 5 objective points. Ten minutes completes the objective.
 	"density" "14.9"
 	"size" "16224 16224"
 	"height" "15 25"
-	"mask" "maps/cappy-terrain"
-	"channel" "g"
 	"seed" "9"
 }
 
@@ -947,8 +929,6 @@ Each minute held scores 5 objective points. Ten minutes completes the objective.
 	"density" "13.9"
 	"size" "16224 16224"
 	"height" "15 25"
-	"mask" "maps/cappy-terrain"
-	"channel" "g"
 	"seed" "10"
 }
 
@@ -959,8 +939,6 @@ Each minute held scores 5 objective points. Ten minutes completes the objective.
 	"density" "4.8"
 	"size" "16224 16224"
 	"height" "15 25"
-	"mask" "maps/cappy-terrain"
-	"channel" "g"
 	"seed" "11"
 }
 
@@ -971,8 +949,6 @@ Each minute held scores 5 objective points. Ten minutes completes the objective.
 	"density" "4.8"
 	"size" "16224 16224"
 	"height" "15 25"
-	"mask" "maps/cappy-terrain"
-	"channel" "g"
 	"seed" "12"
 }
 
@@ -983,8 +959,6 @@ Each minute held scores 5 objective points. Ten minutes completes the objective.
 	"density" "4.8"
 	"size" "16224 16224"
 	"height" "15 25"
-	"mask" "maps/cappy-terrain"
-	"channel" "g"
 	"seed" "13"
 }
 
@@ -995,8 +969,6 @@ Each minute held scores 5 objective points. Ten minutes completes the objective.
 	"density" "4.8"
 	"size" "16224 16224"
 	"height" "15 25"
-	"mask" "maps/cappy-terrain"
-	"channel" "g"
 	"seed" "14"
 }
 
@@ -1007,8 +979,6 @@ Each minute held scores 5 objective points. Ten minutes completes the objective.
 	"density" "4.8"
 	"size" "16224 16224"
 	"height" "15 25"
-	"mask" "maps/cappy-terrain"
-	"channel" "g"
 	"seed" "15"
 }
 
@@ -1019,8 +989,6 @@ Each minute held scores 5 objective points. Ten minutes completes the objective.
 	"density" "4.8"
 	"size" "16224 16224"
 	"height" "15 25"
-	"mask" "maps/cappy-terrain"
-	"channel" "g"
 	"seed" "16"
 }
 
@@ -1031,8 +999,6 @@ Each minute held scores 5 objective points. Ten minutes completes the objective.
 	"density" "4.8"
 	"size" "16224 16224"
 	"height" "15 25"
-	"mask" "maps/cappy-terrain"
-	"channel" "g"
 	"seed" "17"
 }
 
@@ -1043,8 +1009,6 @@ Each minute held scores 5 objective points. Ten minutes completes the objective.
 	"density" "4.8"
 	"size" "16224 16224"
 	"height" "15 25"
-	"mask" "maps/cappy-terrain"
-	"channel" "g"
 	"seed" "18"
 }
 
@@ -1055,8 +1019,6 @@ Each minute held scores 5 objective points. Ten minutes completes the objective.
 	"density" "4.8"
 	"size" "16224 16224"
 	"height" "15 25"
-	"mask" "maps/cappy-terrain"
-	"channel" "g"
 	"seed" "19"
 }
 
@@ -1067,8 +1029,6 @@ Each minute held scores 5 objective points. Ten minutes completes the objective.
 	"density" "4.8"
 	"size" "16224 16224"
 	"height" "15 25"
-	"mask" "maps/cappy-terrain"
-	"channel" "g"
 	"seed" "20"
 }
 
@@ -1076,9 +1036,6 @@ Each minute held scores 5 objective points. Ten minutes completes the objective.
 	"classname" "misc_grass"
 	"origin" "0 0 1000"
 	"model" "models/mapobjects/grass/grass1/grass1.obj"
-	"mask" "maps/cappy-grass"
-	"colormap" "textures/aces/cappy-ground"
-	"channel" "g"
 	"size" "16224 16224"
 	"height" "0.3 0.75"
 	"spacing" "1.565"
@@ -1089,9 +1046,6 @@ Each minute held scores 5 objective points. Ten minutes completes the objective.
 	"classname" "misc_grass"
 	"origin" "0 0 1000"
 	"model" "models/mapobjects/grass/grass2/grass2.obj"
-	"mask" "maps/cappy-grass"
-	"colormap" "textures/aces/cappy-ground"
-	"channel" "g"
 	"size" "16224 16224"
 	"height" "0.3 0.75"
 	"spacing" "1.565"
@@ -1102,9 +1056,6 @@ Each minute held scores 5 objective points. Ten minutes completes the objective.
 	"classname" "misc_grass"
 	"origin" "0 0 1000"
 	"model" "models/mapobjects/grass/grass3/grass3.obj"
-	"mask" "maps/cappy-grass"
-	"colormap" "textures/aces/cappy-ground"
-	"channel" "g"
 	"size" "16224 16224"
 	"height" "0.3 0.75"
 	"spacing" "1.565"

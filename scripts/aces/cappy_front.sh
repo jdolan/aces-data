@@ -1,10 +1,12 @@
 #!/bin/sh
 # Paints cappy's front, no man's land, into the map again: the terrain map without the woods the front has
 # shelled, the grass mask without the grass, the ground texture with its normal and specular maps, each season's as
-# cappy-ground-<season>, summer's too, with _norm and _spec after the season (the engine looks for the season's
-# first, and falls back to summer's, which cappy-ground.mat names as its variant, for there is no cappy-ground.jpg),
-# and the chart the game's map draws, with the front's trenches, wire and shelled ground on it. Whatever else the mask comes to
-# touch must be drawn again here too, or it goes stale when the front moves.
+# textures/cappy/ground-<season>, summer's too, with _norm and _spec after the season (the engine looks for the
+# season's first, and falls back to summer's, which textures/cappy/ground.mat names as its variant, for there is no
+# ground.jpg), and the chart the game's map draws, with the front's trenches, wire and shelled ground on it. The
+# terrain map, the grass mask and the chart are in charts/cappy/. Whatever else the mask comes to touch must be drawn
+# again here too, or it goes stale when the front moves. The ground is shaded by the heightmap too, so run this
+# again when the heightmap changes.
 #
 #   cappy_front.sh
 #
@@ -26,25 +28,27 @@
 # drawn again with `terrainfu map`, run this again. The ground and the chart are painted from the source's, and clear
 # the woods themselves by the mask, the chart drawing those that stood as shattered.
 #
-# The chart also draws the buildings the shipped cappy.map stands, so make the map first if they have moved.
+# The chart also draws the buildings the generated cappy.map stands, build/aces/maps/cappy.map, which `make` in
+# src/aces/maps writes, so make the map first.
 set -e
 root=$(cd "$(dirname "$0")/../.." && pwd)
 terrainfu=${TERRAINFU:-terrainfu}
 maps=$root/src/aces/maps
-shipped=$root/target/aces/maps
-textures=$root/target/aces/textures/aces
+charts=$root/target/aces/charts/cappy
+textures=$root/target/aces/textures/cappy
 size=16224
 
+mkdir -p "$charts" "$textures"
 $terrainfu front "$maps/cappy-front.png" --size $size --mask "$maps/cappy-front.png" \
-  --terrain "$maps/cappy-terrain.png" --clear-woods "$shipped/cappy-terrain.png"
-$terrainfu mask "$shipped/cappy-terrain.png" "$shipped/cappy-grass.png" --front "$maps/cappy-front.png"
+  --terrain "$maps/cappy-terrain.png" --clear-woods "$charts/terrain.png"
+$terrainfu mask "$charts/terrain.png" "$charts/grass.png" --front "$maps/cappy-front.png"
 for season in summer autumn winter spring; do
-  $terrainfu ground "$maps/cappy-heightmap.png" "$textures/cappy-ground-$season.jpg" --size $size $size --z-range 0 800 \
+  $terrainfu ground "$maps/cappy-heightmap.png" "$textures/ground-$season.jpg" --size $size $size --z-range 0 800 \
     --terrain "$maps/cappy-terrain.png" --front "$maps/cappy-front.png" \
     --city "$maps/cappy-city.png" --pixels 4096 \
     --cell 184 --season $season \
-    --normalmap "$textures/cappy-ground-${season}_norm.jpg" --specularmap "$textures/cappy-ground-${season}_spec.jpg"
+    --normalmap "$textures/ground-${season}_norm.jpg" --specularmap "$textures/ground-${season}_spec.jpg"
 done
-$terrainfu chart "$maps/cappy-heightmap.png" "$shipped/cappy-chart.jpg" --size $size $size --z-range 0 800 \
-  --terrain "$maps/cappy-terrain.png" --front "$maps/cappy-front.png" --map "$shipped/cappy.map" \
+$terrainfu chart "$maps/cappy-heightmap.png" "$charts/chart.jpg" --size $size $size --z-range 0 800 \
+  --terrain "$maps/cappy-terrain.png" --front "$maps/cappy-front.png" --map "$root/build/aces/maps/cappy.map" \
   --buildings "$root/target/aces/models/mapobjects/buildings/buildings.json" --pixels 4096
