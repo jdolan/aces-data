@@ -6,7 +6,7 @@ The model's head and upper body are drawn, its head.md3 on its upper.md3's tag_h
 TORSO_STAND1 and LEGS_IDLECR, as pilot_md3.py hangs them, each mesh in the texture of the material that the skin
 (<skin>.skin) dresses it in, the diffusemap of that material's .mat in the model's directory,
 lit by a warm light from before them and above and a cool one from their right, with OpenGL's fixed
-function, at four times the size, in a hidden window; and drawn again in white alone, for its
+function, at four times the size, what blends, as glass does, over the rest, in a hidden window; and drawn again in white alone, for its
 coverage. The colour of the figure and its coverage are filtered down together, so that its edges are
 neither dark nor fringed. The camera stands before the figure, 28 degrees to its left and 8 above,
 1.75 m from a point on its middle 0.22 m below the top of its head, with a field of view of 17
@@ -45,8 +45,9 @@ def image_path(model, name):
 
 
 def skin_textures(model, skin):
-    """Each mesh's texture, by the skin: the diffusemap of the material it is dressed in."""
-    textures = {}
+    """Each mesh's texture, by the skin: the diffusemap of the material it is dressed in; and the meshes whose
+    material blends, as glass does."""
+    textures, blended = {}, set()
     for line in open(model / ('%s.skin' % skin)):
         if ',' not in line:
             continue
@@ -56,7 +57,9 @@ def skin_textures(model, skin):
         if not diffuse:
             sys.exit('%s: %s has no diffusemap' % (model, mat.name))
         textures[mesh.lower()] = image_path(model, diffuse.group(1).rsplit('/', 1)[-1])
-    return textures
+        if re.search(r'^\s*surface\s+"?blend', mat.read_text(), re.M):
+            blended.add(mesh.lower())
+    return textures, blended
 
 
 def main():
@@ -73,7 +76,8 @@ def main():
     pygame.display.set_mode((w, h), pygame.DOUBLEBUF | pygame.OPENGL | pygame.HIDDEN)
 
     textures = {}
-    for mesh, path in skin_textures(model, skin).items():
+    paths, blended = skin_textures(model, skin)
+    for mesh, path in paths.items():
         image = Image.open(path).convert('RGBA')
         textures[mesh] = GL.glGenTextures(1)
         GL.glBindTexture(GL.GL_TEXTURE_2D, textures[mesh])
@@ -121,20 +125,27 @@ def main():
             GL.glDisable(GL.GL_TEXTURE_2D)
             GL.glDisable(GL.GL_LIGHTING)
         GL.glColor3f(1, 1, 1)
-        for v, vt, vn, tris, names in meshes:
-            for mesh in sorted(set(names)):
-                if mesh not in textures:
-                    sys.exit('%s: the skin does not dress the mesh %s' % (model, mesh))
-                GL.glBindTexture(GL.GL_TEXTURE_2D, textures[mesh])
-                GL.glBegin(GL.GL_TRIANGLES)
-                for tri, name in zip(tris, names):
-                    if name != mesh:
-                        continue
-                    for vi, ti, ni in tri:
-                        GL.glTexCoord2f(*vt[ti])
-                        GL.glNormal3f(*vn[ni])
-                        GL.glVertex3f(*v[vi])
-                GL.glEnd()
+        GL.glBlendFunc(GL.GL_SRC_ALPHA, GL.GL_ONE_MINUS_SRC_ALPHA)
+        # what blends is drawn over the rest, and hides nothing
+        drawn = [(figure, mesh) for figure in meshes for mesh in sorted(set(figure[4]))]
+        for (v, vt, vn, tris, names), mesh in sorted(drawn, key=lambda d: d[1] in blended):
+            if lit and mesh in blended:
+                GL.glEnable(GL.GL_BLEND)
+                GL.glDepthMask(GL.GL_FALSE)
+            if mesh not in textures:
+                sys.exit('%s: the skin does not dress the mesh %s' % (model, mesh))
+            GL.glBindTexture(GL.GL_TEXTURE_2D, textures[mesh])
+            GL.glBegin(GL.GL_TRIANGLES)
+            for tri, name in zip(tris, names):
+                if name != mesh:
+                    continue
+                for vi, ti, ni in tri:
+                    GL.glTexCoord2f(*vt[ti])
+                    GL.glNormal3f(*vn[ni])
+                    GL.glVertex3f(*v[vi])
+            GL.glEnd()
+        GL.glDisable(GL.GL_BLEND)
+        GL.glDepthMask(GL.GL_TRUE)
         GL.glFinish()
         data = GL.glReadPixels(0, 0, w, h, GL.GL_RGB, GL.GL_UNSIGNED_BYTE)
         return np.frombuffer(bytes(data), np.uint8).reshape(h, w, 3)[::-1].astype(np.float64) / 255.0
