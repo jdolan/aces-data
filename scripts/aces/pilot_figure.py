@@ -20,9 +20,11 @@ its knee or its elbow bent toward a pole, the ankles to the rudder bar (FEET), t
 stick and the left to the throttle (HANDS, from each shoulder, for the figure's arms are short); the feet
 are raised ANKLE degrees from horizontal, toes forward, and each finger's three joints curl CURL degrees.
 The posed meshes, with the rig applied, are what is written: nothing is decimated or left out. Standing, as
-a gunner at a ring, his hips rise and come forward (STAND_FORWARD), his soles on a floor STAND_FLOOR below
-the seat, so that the ring is about his chest; he leans in (GUNNER_LEAN), and his hands hold a gun's grips
-(GRIPS) before his shoulders.
+a gunner at a ring, his hips rise and move back and aside (STAND_FORWARD, STAND_ASIDE), his soles on a floor
+STAND_FLOOR below the seat, so that the ring is about his chest; he leans in (GUNNER_LEAN), and his hands hold
+a gun (GRIPS) whose trigger is at TAG_WEAPON, its stock at his right shoulder. The upper body's tag_weapon is
+there too, which the client game hangs his gun on (acweapon.py); his chest is turned right to it
+(GUNNER_BLADE), and his head back to face along it.
 
 Its seat. Every aircraft's seats were fitted to ww1_pilot_old (pilots.py), whose origin is its seat and
 whose eyes are EYE from it. This figure is placed so that its eyes, the middle of its eyeballs (the head
@@ -121,20 +123,29 @@ SKIN = (1.28, 0.82)
 # a position in steps of 1/64 of its unit, which would be 1.6 cm in metres.
 SCALE = 64
 
-# Where a standing crewman stands, about the seat: his hips forward of a seated man's by STAND_FORWARD, his
+# Where a standing crewman stands, about the seat: his hips forward of a seated man's by STAND_FORWARD, so behind
+# them, as a gunner stands to have his gun's stock at his shoulder, and left of them by STAND_ASIDE, his
 # knees bent STAND_BEND, and his ankles (FEET_STANDING) on the floor, STAND_FLOOR below the seat, so that a seat's
 # origin is its seat, whether its crewman sits or stands. A gunner stands at his ring with it about his chest and
 # his gun at his shoulder: each mount's muzzle is 0.56 to 0.68 m above its gunner's seat, and his hands, so, at 0.65.
-STAND_FORWARD = 0.10
+STAND_FORWARD = -0.08
+STAND_ASIDE = 0.08
 STAND_BEND = 0.03
 STAND_FLOOR = 0.50
 FEET_STANDING = {'Right': (0.12, -0.13), 'Left': (-0.06, 0.13)}
 KNEES_STANDING = {'Right': (0.60, -0.15, 0.50), 'Left': (0.60, 0.15, 0.50)}
 
-# A gunner's wrists at his gun, from each shoulder, and his elbows' poles from the torso's pivot.
-GRIPS = {'Right': (0.40, 0.14, -0.12), 'Left': (0.42, -0.14, -0.06)}
+# A gunner's wrists at his gun, from TAG_WEAPON, and his elbows' poles from the torso's pivot: the right hand
+# on its pistol grip, and the left under its receiver, behind its post. A hand hangs a few centimetres below its
+# wrist.
+GRIPS = {'Right': (-0.08, -0.04, 0.04), 'Left': (0.085, 0.06, 0.045)}
 GUNNER_ELBOWS = {'Right': (0.10, -0.50, 0.10), 'Left': (0.10, 0.50, 0.10)}
 GUNNER_LEAN = -5.0
+GUNNER_BLADE = -25.0                          # his chest turned right, his right shoulder back to the stock
+
+# Where a standing gunner holds his gun's trigger, about the seat: the upper body's tag_weapon is there, and
+# follows his right hand, level and facing as he does. acweapon.py's guns are modelled from it.
+TAG_WEAPON = (0.15, 0.0, 0.58)
 
 # The sequences, in the order of Quetoo's EntityAnimation, as animation.cfg lists them: each its name, the parts
 # it moves (both, the torso or the legs), its frames, its frames per second, and whether it loops.
@@ -237,7 +248,7 @@ def pose_frame(name, i, n, base):
         return to(pilot, lean=RECLINE + 1.0 * math.sin(phase), head=(6.0 * math.sin(phase + 1.0), 2.0 * math.sin(2 * phase), 0.0))
     if name == 'TORSO_STAND2':
         return to(gunner, lean=GUNNER_LEAN + 1.0 * math.sin(phase),
-                  head=(20.0 * math.sin(phase), 3.0 + 2.0 * math.sin(2 * phase), 0.0))
+                  head=(20.0 * math.sin(phase) - GUNNER_BLADE, 3.0 + 2.0 * math.sin(2 * phase), 0.0))
     if name == 'LEGS_IDLE':
         return to(gunner, hips=(0.0, 0.01 * math.sin(phase), 0.005 * math.sin(2 * phase)))
     if name == 'LEGS_IDLECR':
@@ -372,29 +383,30 @@ def blender_main(fbx, out):
     seat = eye() - to_world(EYE)
     pivot = to_game(head('Spine') - seat)
     shoulder = {s: to_game(head(s + 'Arm') - seat) for s in ('Right', 'Left')}
-    reset()
-    torso(dict(seated, lean=GUNNER_LEAN))
-    gunner_shoulder = {s: to_game(head(s + 'Arm') - seat) for s in ('Right', 'Left')}
 
     # standing, the hips rise by as much as the seat is above the soles at rest, less the knees' bend, from the floor
-    stand_hips = (STAND_FORWARD, 0.0, seat.z - sole - STAND_BEND - STAND_FLOOR)
+    stand_hips = (STAND_FORWARD, STAND_ASIDE, seat.z - sole - STAND_BEND - STAND_FLOOR)
     ankle_height = min(head('RightFoot').z, head('LeftFoot').z) - sole
 
     def from_pivot(g, at=pivot):
         return tuple(g[k] - at[k] for k in range(3))
 
-    def at_shoulder(s, g, shoulders=shoulder):
-        return from_pivot(tuple(shoulders[s][k] + g[k] for k in range(3)))
+    def at_shoulder(s, g):
+        return from_pivot(tuple(shoulder[s][k] + g[k] for k in range(3)))
 
     pilot = dict(seated, right=at_shoulder('Right', HANDS['Right']), left=at_shoulder('Left', HANDS['Left']),
                  right_elbow=from_pivot(ELBOWS['Right']), left_elbow=from_pivot(ELBOWS['Left']),
                  feet=(FEET['Right'], FEET['Left']), knees=(KNEES['Right'], KNEES['Left']), ankle=ANKLE, curl=CURL, curl_left=CURL)
     standing_pivot = tuple(pivot[k] + stand_hips[k] for k in range(3))
     sx = standing_pivot[0]
-    gunner = dict(pilot, stand=1.0, lean=GUNNER_LEAN, right=at_shoulder('Right', GRIPS['Right'], gunner_shoulder),
-                  left=at_shoulder('Left', GRIPS['Left'], gunner_shoulder),
+    def at_gun(s):
+        return from_pivot(tuple(TAG_WEAPON[k] + GRIPS[s][k] for k in range(3)), standing_pivot)
+
+    gunner = dict(pilot, stand=1.0, lean=GUNNER_LEAN, twist=GUNNER_BLADE, head=(-GUNNER_BLADE, 0.0, 0.0),
+                  right=at_gun('Right'), left=at_gun('Left'),
                   right_elbow=GUNNER_ELBOWS['Right'], left_elbow=GUNNER_ELBOWS['Left'],
-                  feet=tuple((sx + FEET_STANDING[s][0], FEET_STANDING[s][1], ankle_height - STAND_FLOOR) for s in ('Right', 'Left')),
+                  feet=tuple((sx + FEET_STANDING[s][0], STAND_ASIDE + FEET_STANDING[s][1], ankle_height - STAND_FLOOR)
+                             for s in ('Right', 'Left')),
                   knees=(KNEES_STANDING['Right'], KNEES_STANDING['Left']), ankle=0.0, curl=CURL)
     base = {
         'pilot': pilot, 'gunner': gunner,
@@ -406,6 +418,8 @@ def blender_main(fbx, out):
     }
 
     # the canonical pose is the shipped figure's: its eyes and its limbs' misses are checked
+    misses = pose(gunner)
+    grip = Vector(TAG_WEAPON) - to_game(head('RightHand') - seat)
     misses = pose(pilot)
     eye_seat = to_game(eye() - seat)
 
@@ -504,7 +518,9 @@ def blender_main(fbx, out):
         r, o = t_head
         head_in_torso = (t_torso[0].transposed() @ r, local(t_torso, o))
         frames['tags'] = {'lower': [('tag_torso', t_torso[0], t_torso[1] * SCALE)],
-                          'upper': [('tag_head', head_in_torso[0], head_in_torso[1] * SCALE)]}
+                          'upper': [('tag_head', head_in_torso[0], head_in_torso[1] * SCALE),
+                                    ('tag_weapon', t_torso[0].transposed(),
+                                     local(t_torso, to_game(head('RightHand') - seat) + grip) * SCALE)]}
         return frames
 
     # the frames: the head's one, as the canonical pose has it; then every sequence's, the torso's and the legs'

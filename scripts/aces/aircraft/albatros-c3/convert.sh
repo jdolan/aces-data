@@ -3,8 +3,8 @@
 # convert.sh [OUT]. OUT defaults to build/aircraft/albatros-c3. Given this checkout's
 # target/aces/models/aircraft/albatros-c3, it writes into it, and runs every step after the conversion, which
 # work on the data's own directory: the control surfaces, the wheels, the wings and tail, the upscales
-# (upscale.sh, run first) as the clean skins in src/aces/aircraft/albatros-c3, the normal and specular maps, and
-# the detail layers over the default and the livery. pilots.py seats the pilot and the observer, from a
+# (upscale.sh, run first) as the clean skins in src/aces/aircraft/albatros-c3, the normal and specular maps, the
+# detail layers over the default and the livery, and the observer's gun, lifted out for his hands. pilots.py seats the pilot and the observer, from a
 # conversion of its own. The prepared .ac goes to build/aircraft/albatros-c3.prep. Its .ac names four textures by
 # its author's Windows paths: albd2_F.png (the throttle's), from his Albatros D.I, avici_1.png (the radiator's
 # and the spinner's), from his Aviatik C.I, and aviatic-bii.png (the elevator horns'), from the Aviatik B.II.
@@ -84,3 +84,5 @@ SEED
 "$PYTHON" -I "$Q/scripts/aces/acdetail.py" build "$DETAIL"
 # acsurfaces.py sets each layered material's roughness only once acdetail.py has named its normal map
 "$PYTHON" -I "$Q/scripts/aces/acsurfaces.py" mats "$SURFACES"
+# last: the observer's Parabellum and its post leave the airframe, to be drawn in his hands
+"$PYTHON" -I "$Q/scripts/aces/acweapon.py" $NAME

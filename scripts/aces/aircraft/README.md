@@ -31,6 +31,10 @@ every step after the conversion too (`acwheels.py`, `acround.py`, `acbreak.py`, 
 `acsurfaces.py` and `acdetail.py`), so that it rebuilds the aircraft as it ships, in the data's own
 directory.
 
+A flexible gun that the airframe models can be lifted out into a model of its own, which the game
+draws in its gunner's hands: `../acweapon.py`, run last, on what ships, as `albatros-c3/convert.sh`
+runs it. It prints the `aircraft.json` mount's `weapon`, `post`, `tip` and `pivot`.
+
 - `acturn.py` writes a turned copy of an AC3D file, with its objects' locations baked in.
 - `hubsplit.py` splits a combined propeller into blades and hub.
 - `disc.py` and `spindisc.py` make an aircraft's propeller disc.
