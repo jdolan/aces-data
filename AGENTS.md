@@ -69,7 +69,8 @@ over the 100 MB a file here may be, and compresses to about a tenth of it in the
 the `.map` because it lies outside the data dir.
 
 A map's other files are kept by kind, in a directory of its name: `charts/<name>/` holds its chart,
-terrain map and grass mask; `textures/<name>/` its ground, the material `<name>/ground`; and
+terrain map, grass mask and the grid of whose ground each place is on, `teams.dat`;
+`textures/<name>/` its ground, the material `<name>/ground`; and
 `scenarios/<name>/` and `mapshots/<name>/` the same. The client game reads the masks and the ground
 from these paths when a scenario's `misc_vegetation` and `misc_grass` name none.
 

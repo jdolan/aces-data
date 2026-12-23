@@ -160,11 +160,17 @@ vosges_BUILDINGS = --city-density 0.1 --village-radius 180 \
 # villages, woods and rivers are taken, and no man's land. It draws the map from chart.jpg, a trench map of the painted
 # land, its front and the buildings that the generated .map stands, and draws the names and marks over it, live.
 #
+# The game tells whose ground an aircraft has come down on by teams.dat: 512 squares a side over the terrain, a byte to
+# each and nothing else, 0 in no man's land, 1 on team 1's ground and 2 on team 2's. The front, as it is painted, cuts
+# the map in two, and the aerodromes of its sortie, which has them all, say whose each part is.
+# $(IMAGES_DIR)/<map>-teams.jpg shows it over the chart, team 1's ground blue and team 2's red.
+#
 # A ground's normal map is a JPEG, which holds no height: parallax on the ground, which a PNG would give, looked wrong
 # over terrain this coarse
 define MAP_RULES
 
 $(1): $(MAPS_DIR)/$(1).map $(GAME)/charts/$(1)/terrain.png $(GAME)/charts/$(1)/grass.png $(GAME)/charts/$(1)/chart.jpg \
+	$(GAME)/charts/$(1)/teams.dat \
 	$(SEASONS:%=$(GAME)/textures/$(1)/ground-%.jpg)
 
 $(IMAGES_DIR)/$(1)-heightmap.png: $(1).xcf $(TOOLS)/terrainfu/xcf.py
@@ -206,6 +212,11 @@ $(GAME)/charts/$(1)/chart.jpg: $(IMAGES_DIR)/$(1)-heightmap.png $(IMAGES_DIR)/$(
 	$$(TERRAINFU) chart $$< $$@ --size $$($(1)_SIZE) $$($(1)_SIZE) --z-range $$($(1)_Z) \
 	--terrain $(IMAGES_DIR)/$(1)-terrain.png --front $(IMAGES_DIR)/$(1)-front.png --map $(MAPS_DIR)/$(1).map \
 	--buildings $(BUILDINGS) --pixels $$(CHART_PIXELS)
+
+$(GAME)/charts/$(1)/teams.dat: $(IMAGES_DIR)/$(1)-front.png $(GAME)/scenarios/$(1)/sortie.ent $(GAME)/charts/$(1)/chart.jpg \
+		$(TOOLS)/terrainfu/teams.py
+	$$(TERRAINFU) teams $$< $$@ --size $$($(1)_SIZE) --scenario $(GAME)/scenarios/$(1)/sortie.ent \
+	--chart $(GAME)/charts/$(1)/chart.jpg --picture $(IMAGES_DIR)/$(1)-teams.jpg
 
 $(SEASONS:%=$(GAME)/textures/$(1)/ground-%.jpg): $(GAME)/textures/$(1)/ground-%.jpg: $(IMAGES_DIR)/$(1)-heightmap.png \
 		$(IMAGES_DIR)/$(1)-terrain.png $(IMAGES_DIR)/$(1)-city.png $(IMAGES_DIR)/$(1)-front.png $(GROUND_DEPENDS)
