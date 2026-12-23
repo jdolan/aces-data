@@ -65,9 +65,10 @@ bsp: all
 #
 # The terrain fills the box inside its walls, which stop short of +/- 8192 by more than quemap pads the
 # root volume with, so that it still halves evenly into blocks. Each of its 88 cells across, 184 m, is a quadtree,
-# as Verdun's are: its leaves halve until the ground is within 4 m of the heightmap, down to 23 m, and to 12 m within
-# 6 m of a river's painted edge, where the shore is drawn (terrainfu brushes --tolerance). Each leaf is two brushes of
-# eight sides, five faces and three axial bevels.
+# as Verdun's are: its leaves halve until the ground is within 4 m of the heightmap, down to 23 m, and to 6 m within
+# 6 m of a river's painted edge, where the shore is drawn (terrainfu brushes --tolerance, --shore). Each leaf is two
+# brushes of eight sides, five faces and three axial bevels. The shore's leaves are most of the map's 176,000
+# brushes: at 12 m there were 76,000, and the water's edge stepped along them. The lakes below add 3,000.
 #
 # There is no near fog: the land fades into the sky behind it with its distance from the eye from 4096 m,
 # fog_horizon, until it is lost in it at 8192 m. So an aircraft or an aerodrome within 4 km stays clear, and the
@@ -88,9 +89,21 @@ bsp: all
 # body of water could not fall both ways from it. The south ravine's rises just below the road across its
 # head. They are carved into the terrain where the terrain map's blue is, and filled with water.
 # terrainfu brushes plans each one relative to the ground it runs on, its water a little below its banks,
-# falling down its course and never rising; the heightmap stays the land's shape. It splits the cells that
-# the water touches, and a cell more about them, into four by four, 46 m across, and moves the vertices
-# nearest each river onto its middle, so that it runs along their edges. The ground at the vertices in the
+# falling down its course and never rising. Where a river runs through a closed hollow of the heightmap, then, its
+# water lies as low as the hollow's floor all the way over its rim, and the river sinks into a gorge: the long
+# ravine's river crossed a hollow with its floor at 320 m and its rim at 353 m, and lay 30 m under its banks over the
+# rim. So the hollows the rivers run through are lakes, as water left in them would be, filled to their rims, where
+# the rivers spill on: nine of them, 349 hectares, the largest 123 ha and 33 m deep where that river crosses the
+# front. The east river ends in its lake, 97 ha, at 144 m, 12 m under its rim and 24 m and more from the road beside
+# it, and no longer runs on over the rim to the map's edge; the south ravine's ends on the floor of the hollow 174 m
+# deep, as it did, and the hollows it crosses on its way down to it are lakes. A hollow under 2 m deep, which leaves
+# its river little lower than its banks, is no lake, nor one whose lake would cover a road. The lakes are painted in
+# cappy.xcf, its layer water-lakes, blue to each lake's shore, by aces-sources/cappy-rivers/lakes.py, which erased
+# the east river's reach past its lake from the layer water, and the woods in the lakes from the forest layers. The
+# heightmap is the land as it was painted. The banks stand a median 2.4 m above the water, and 2% of the water lies
+# more than 10 m under them, all of it on the south ravine's steep tributary, which falls 250 m in 1.2 km, where the
+# water lies as low as the water just below it. The leaves along the water are the finest, as above, and the vertices
+# nearest each river move onto its middle, so that it runs along their edges. The ground at the vertices in the
 # river, and the water at those on its banks, are set so that the shore falls on the river's edge as the
 # ground texture paints it: a median 0.8 m from it, and within 3 m of it nine times in ten. Where a narrow
 # river runs between two rows of vertices, or two meet, the water still reaches a vertex beside it. The
@@ -161,7 +174,7 @@ bsp: all
 CAPPY_SIZE = 16224 16224
 CAPPY_Z = 0 800
 CAPPY_CELL = 184
-CAPPY_TERRAIN = --size $(CAPPY_SIZE) --cell $(CAPPY_CELL) --tolerance 4 --finest 23 --shore 12 --shore-width 6 \
+CAPPY_TERRAIN = --size $(CAPPY_SIZE) --cell $(CAPPY_CELL) --tolerance 4 --finest 23 --shore 6 --shore-width 6 \
 	--z-range $(CAPPY_Z) --base -64 --sky-box 6000 \
 	--texture cappy/ground --texture-span $(GROUND_PIXELS) $(GROUND_PIXELS) \
 	--water cappy-terrain.png --water-texture aces/water
