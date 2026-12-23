@@ -2,7 +2,7 @@
 #
 #   make            writes each map into $(MAPS_DIR), its chart and masks into $(GAME)/charts/<map>, and its ground
 #                   in each season into $(GAME)/textures/<map>
-#   make <map>      does so for one map: cappy, verdun, argonne or vosges
+#   make <map>      does so for one map: cappy, verdun, argonne, vosges or flanders
 #   make bsp        makes them all, then compiles each and packs it into $(GAME)/map-<map>.pk3, as make does in the
 #                   repository's root
 #
@@ -30,7 +30,7 @@ GROUND_PIXELS ?= 4096
 # the chart is an image of the whole terrain
 CHART_PIXELS ?= 4096
 
-MAPS = cappy verdun argonne vosges
+MAPS = cappy verdun argonne vosges flanders
 SEASONS = spring summer autumn winter
 
 # terrainfu is a package in the tools directory, which PYTHONPATH puts first so that it finds mapfile there too
@@ -67,6 +67,7 @@ bsp: all
 #   _TERRAIN    how the land is cut into brushes. Each cell is a quadtree, whose leaves halve until the ground is within
 #               --tolerance of the heightmap, down to --finest, and to --shore along the water's painted edge
 #   _BUILDINGS  how its villages are built, besides what every map's are
+#   _RUINS      where a map has ruins of its own: how they stand, in a pass before _BUILDINGS' that draws ruins alone
 #
 # Buildings line the roads. A barn or a shed stands behind a quarter of the houses, and sheds are drawn half as often as
 # sceneryfu would draw them, so that they are one building in twenty, not one in seven. None stands on the fields of
@@ -147,6 +148,45 @@ vosges_BUILDINGS = --city-density 0.1 --village-radius 180 \
 	--village -2741 -3607 --village -4300 -2757 --village -2044 -2263 --village -97 -715 --village -5127 -8806 \
 	--village 6512 -7565 --village 2515 -2528
 
+# flanders: the Ypres salient, 16 km across, from the surveys that target/aces/docs/maps-flanders.txt credits, with
+# what has been built since 1918 painted out. The front is the salient as it stood from mid-1915 to mid-1917. Ypres
+# and the villages near the lines are ruins, stood by a pass of their own, and the whole villages behind them are kept
+# off a strip along the front, off Ypres and off the ruined villages
+flanders_NAME = Flanders
+flanders_SIZE = 16224
+flanders_HALF = 8112
+flanders_Z = 0 100
+flanders_GROUND = --cell 184
+flanders_TERRAIN = --cell 184 --tolerance 4 --finest 23 --shore 12 --shore-width 6 --base -64 --sky-box 6000 \
+	--water-margin 2
+flanders_RUINS = --city-density 0.35 --village-density 0.9 --farm-density 0 --village 247 -2069 \
+	--village -1233 -3493 --village -1338 445 --village -2464 -333 --village -2042 -1001 --village -5804 3374 \
+	--village -2814 3561 --village 0 2559 --village 704 -222 --village 3322 847 --village -3383 -6151 \
+	--village -4651 -5338 --village -1540 5373
+flanders_BUILDINGS = --city-density 0 --village -8394 -1195 --village -8093 2265 --village -5843 115 \
+	--village -7674 -4967 --village 1231 5930 --village 5670 3930 --village 4357 1181 --village 3945 -3447 \
+	--village 2897 -5806 --village -134 -6641 --village 4169 7233 --village 6057 -1999 --keep-out -8048 8350 750 \
+	--keep-out -7803 7682 750 --keep-out -7558 7014 750 --keep-out -7313 6346 750 --keep-out -6985 5752 750 \
+	--keep-out -6658 5159 750 --keep-out -6331 4565 750 --keep-out -5944 3897 750 --keep-out -5558 3229 750 \
+	--keep-out -4820 2895 750 --keep-out -4081 2560 750 --keep-out -3636 2152 750 --keep-out -3190 1744 750 \
+	--keep-out -2745 1336 750 --keep-out -1936 1168 750 --keep-out -1126 1001 750 --keep-out -563 334 750 \
+	--keep-out -0 -334 750 --keep-out 317 -1057 750 --keep-out 634 -1780 750 --keep-out 423 -2559 750 \
+	--keep-out 211 -3337 750 --keep-out -176 -3894 750 --keep-out -564 -4450 750 --keep-out -1304 -4950 750 \
+	--keep-out -2044 -5451 750 --keep-out -2784 -5839 750 --keep-out -3524 -6228 750 --keep-out -4159 -6673 750 \
+	--keep-out -4794 -7117 750 --keep-out -5076 -7729 750 --keep-out -5359 -8341 750 --keep-out -3873 -1556 850 \
+	--keep-out 247 -2069 350 --keep-out -1233 -3493 350 --keep-out -1338 445 350 --keep-out -2464 -333 350 \
+	--keep-out -2042 -1001 350 --keep-out -5804 3374 350 --keep-out -2814 3561 350 --keep-out 0 2559 350 \
+	--keep-out 704 -222 350 --keep-out 3322 847 350 --keep-out -3383 -6151 350 --keep-out -4651 -5338 350 \
+	--keep-out -1540 5373 350
+
+# the manifest of the ruins alone, which a map's _RUINS pass stands
+RUINS = $(IMAGES_DIR)/ruins.json
+
+$(RUINS): $(BUILDINGS)
+	@mkdir -p $(@D)
+	$(PYTHON) -c 'import json, sys; m = json.load(open(sys.argv[1])); \
+		m["buildings"] = [b for b in m["buildings"] if b["category"] == "ruin"]; json.dump(m, open(sys.argv[2], "w"))' $< $@
+
 # The rules for one map, $(1).
 #
 # One export makes its four images: the heightmap stands for them all, and is the oldest.
@@ -183,7 +223,7 @@ $(IMAGES_DIR)/$(1)-heightmap.png: $(1).xcf $(TOOLS)/terrainfu/xcf.py
 $(IMAGES_DIR)/$(1)-terrain.png $(IMAGES_DIR)/$(1)-city.png $(IMAGES_DIR)/$(1)-front.png: $(IMAGES_DIR)/$(1)-heightmap.png ;
 
 $(MAPS_DIR)/$(1).map: $(IMAGES_DIR)/$(1)-heightmap.png $(IMAGES_DIR)/$(1)-terrain.png $(IMAGES_DIR)/$(1)-city.png \
-		$(BUILDINGS) $(GAME)/scenarios/$(1)/sortie.ent $(MAP_DEPENDS)
+		$(BUILDINGS) $(if $($(1)_RUINS),$(RUINS)) $(GAME)/scenarios/$(1)/sortie.ent $(MAP_DEPENDS)
 	@mkdir -p $$(@D)
 	set -o pipefail; \
 	$$(TERRAINFU) brushes $$< --size $$($(1)_SIZE) $$($(1)_SIZE) --z-range $$($(1)_Z) $$($(1)_TERRAIN) \
@@ -193,6 +233,7 @@ $(MAPS_DIR)/$(1).map: $(IMAGES_DIR)/$(1)-heightmap.png $(IMAGES_DIR)/$(1)-terrai
 	--key _tb_def "external:../scripts/Aces.fgd" --key message "$$($(1)_NAME)" --key games aces --key sky miramar \
 	--key ambient 0.05 --key fog_edge 900 --key fog_horizon "4096 8192" --key trace_epsilon 0.01 --key voxels 0 \
 	--key chart_bounds "-$$($(1)_HALF) -$$($(1)_HALF) $$($(1)_HALF) $$($(1)_HALF)" \
+	$(if $($(1)_RUINS),| $$(SCENERYFU) --buildings $$(RUINS) --terrain $$(IMAGES_DIR)/$(1)-terrain.png --city $$(IMAGES_DIR)/$(1)-city.png --fields $$(GAME)/scenarios/$(1)/sortie.ent --max-slope 15 --margin 50 --seed 7 $$($(1)_RUINS)) \
 	| $$(SCENERYFU) --buildings $(BUILDINGS) --terrain $(IMAGES_DIR)/$(1)-terrain.png --city $(IMAGES_DIR)/$(1)-city.png \
 	--fields $(GAME)/scenarios/$(1)/sortie.ent \
 	--max-slope 15 --margin 50 --yard-density 0.25 --weight shed 0.5 1 --seed 6 $$($(1)_BUILDINGS) \
