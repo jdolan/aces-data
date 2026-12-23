@@ -89,14 +89,15 @@ def add_blade(mesh, grid, flip):
     centre = [np.mean(row, axis=0) for row in grid]
     first = len(mesh.vt)
     ids = np.zeros((J, N + 1), dtype=int)
+    normals = [[unit(np.cross(grid[min(J - 1, j + 1)][i % N] - grid[max(0, j - 1)][i % N],
+                              grid[j][(i + 1) % N] - grid[j][(i - 1) % N])) for i in range(N + 1)] for j in range(J)]
+    # one way is out over the whole skin, the way most of it faces from its section's middle. Point by point
+    # that test fails on a cambered section, whose face lies beyond its middle about mid-chord.
+    out = math.copysign(1.0, sum(np.dot(normals[j][i], grid[j][i % N] - centre[j]) for j in range(J) for i in range(N + 1)))
     for j in range(J):
         for i in range(N + 1):
             p = grid[j][i % N]
-            along = grid[min(J - 1, j + 1)][i % N] - grid[max(0, j - 1)][i % N]
-            around = grid[j][(i + 1) % N] - grid[j][(i - 1) % N]
-            n = unit(np.cross(along, around))
-            if np.dot(n, p - centre[j]) < 0:
-                n = -n
+            n = out * normals[j][i]
             u = 0.04 + 0.92 * (STATIONS[j][0] - STATIONS[0][0]) / (STATIONS[-1][0] - STATIONS[0][0])
             v = WOOD_TOP + 0.04 + (1 - WOOD_TOP - 0.08) * i / N
             ids[j][i] = mesh.add(turn(p) if flip else p, turn(n) if flip else n, (u, v))
