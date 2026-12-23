@@ -1,0 +1,8 @@
+{
+	diffusemap players/pilot/goggles
+	normalmap players/pilot/goggles_norm
+	specularmap players/pilot/goggles_spec
+	hardness 1.5
+	specularity 4
+	roughness 1
+}

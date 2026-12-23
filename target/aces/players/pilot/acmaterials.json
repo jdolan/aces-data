@@ -6,6 +6,12 @@
     "1"
    ]
   ],
+  "goggles.mat": [
+   [
+    "1.5",
+    "4"
+   ]
+  ],
   "helmet.mat": [
    [
     "1.5",
@@ -33,6 +39,7 @@
  },
  "normalmaps": {
   "face_norm": "authored",
+  "goggles_norm": "authored",
   "helmet_norm": "authored",
   "jacket_norm": "authored",
   "legs_norm": "authored",

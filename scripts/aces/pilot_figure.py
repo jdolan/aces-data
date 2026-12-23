@@ -7,7 +7,8 @@ to write.
 
 Usage: python3 scripts/aces/pilot_figure.py [SOURCE]
   SOURCE  the downloaded model: source/Pilot_Yeferson_1-8.fbx and textures/ (default: SOURCES/pilot, the
-          aces-sources folder, ~/Coding/aces-sources or $ACES_SOURCES)
+          aces-sources folder, ~/Coding/aces-sources or $ACES_SOURCES). His goggles are read from
+          SOURCES/goggles (GOGGLES): source/Goggles_final.fbx and textures/
 It runs Blender ($BLENDER, or /Applications/Blender.app) headless on this same file to pose each frame and
 write the MD3s, and then, with numpy and Pillow (quetoo's tools' virtual environment), the textures, the
 materials and the skin; then acmaterials.py on players/pilot, which keeps the authored normal maps, caps
@@ -43,6 +44,12 @@ model.cfg's world scale undoes; each face keeps the winding the OBJs had, and no
 Blender deforms them. Each surface is a material of its part, named for the part, which default.skin
 dresses: h_face and h_helmet, u_jacket and u_shirt, l_jacket and l_legs, in players/pilot/face, helmet,
 jacket, shirt and legs.
+
+Its goggles, Jayie's "Aviation Goggles Revised" (Sketchfab, CC BY 4.0), are a surface of the head's, h_goggles,
+so that they turn and slump with it. They are scaled to his face (GOGGLES_SCALE), their lenses put before his
+eyes (GOGGLES_AT), and their strap, which was made for a narrower head, drawn out about the leather helmet
+(goggles_surface). Their lenses, clear in the source, are painted as dark glass (LENS), and they shine as
+their roughness has them (goggles_spec).
 
 Its sequences, animation.cfg's, are Quake 3's 25, in their order, overloaded for a crewman (SEQUENCES), and
 each frame is posed by pose_frame. The legs sit (LEGS_IDLECR, a crouch's, closer to sitting than standing
@@ -113,6 +120,22 @@ MATERIALS = {
     'shirt': ('u_shirt', 'ShirtGuantes_AlbedoMap1-1.tga.png', 'ShirtGuantes_NormalMap.tga.png', 'Base_AmbientOcc_ShirtGuantes.tga.png'),
     'legs': ('l_legs', 'Legs_AlbedoMap1_3.tga.png', 'Legs_NormalMap.tga.png', 'Base_AmbientOcc_Legs.tga.png'),
 }
+# The goggles: their model, in SOURCES; the middle of their lenses in their own frame, in the game's axes;
+# their size on this head; and where the middle of their lenses goes, from the head's tag, before his eyes,
+# whose fronts are 0.088 forward of it and 0.092 above it.
+GOGGLES = '/goggles'
+GOGGLES_LENS = (0.088, 0.0, 1.723)
+GOGGLES_SCALE = 0.88
+GOGGLES_AT = (0.102, 0.0, 0.095)
+# The head's upright axis, from its tag, forward; the strap's clearance of the helmet; and the angle from
+# the front, in degrees, at which the frame, rigid, gives way to the strap, drawn about the head, and over
+# how many more.
+GOGGLES_AXIS = 0.008
+GOGGLES_CLEAR = 0.0015
+GOGGLES_WRAP = (42.0, 25.0)
+# The dark glass of the lenses, in sRGB, under what the source's albedo keeps of them.
+LENS = (30, 36, 40)
+
 # The texels an island is spread over, outward from its edge.
 SPREAD = 32
 # The face's skin, balanced to these ratios of red and of blue to green, its brightness kept: its photograph
@@ -548,6 +571,10 @@ def blender_main(fbx, out):
                 lower.append((f['lower'], f['tags']['lower']))
         cfg.append('%d\t%d\t%d\t%d\t\t// %s' % (first, n, n if loops else 0, fps, name))
 
+    surfaces['head']['h_goggles'], head_frame['h_goggles'] = goggles_surface(
+        SOURCES + GOGGLES + '/source/Goggles_final.fbx',
+        surfaces['head'], head_frame)
+
     write_md3('%s/head.md3' % out, 'head', [(head_frame, [])], surfaces['head'])
     write_md3('%s/upper.md3' % out, 'upper', upper, surfaces['upper'])
     write_md3('%s/lower.md3' % out, 'lower', lower, surfaces['lower'])
@@ -559,6 +586,69 @@ def blender_main(fbx, out):
     counts = {'%s %s' % (part, name): (len(s['triangles']), len(s['corners'])) for part in surfaces for name, s in surfaces[part].items()}
     print('PILOT_FIGURE ' + json.dumps({'eye': list(eye_seat), 'misses': misses, 'worst': worst, 'surfaces': counts,
                                         'frames': {'upper': len(upper), 'lower': len(lower)}}))
+
+
+def goggles_surface(path, head, frame):
+    """The goggles' surface of the head, and its positions and normals in the head's frame: their lenses put
+    before its eyes, and their strap drawn about the helmet, whose outline, by angle about the head's axis
+    and by height, the head's other surfaces give."""
+    import bpy
+    from mathutils import Matrix, Vector
+    from mathutils.bvhtree import BVHTree
+
+    points, triangles = [], []
+    for name, s in head.items():
+        at = len(points)
+        points += [Vector(p) / SCALE for p in frame[name][0]]
+        triangles += [tuple(at + k for k in t) for t in s['triangles']]
+    outline = BVHTree.FromPolygons(points, triangles)
+
+    before = set(bpy.data.objects)
+    bpy.ops.import_scene.fbx(filepath=path)
+    ob = next(o for o in set(bpy.data.objects) - before if o.type == 'MESH')
+    me = ob.data
+    me.calc_loop_triangles()
+    m = ob.matrix_world
+    nm = m.to_3x3().inverted().transposed()
+    turn = Matrix(((0.0, -1.0, 0.0), (1.0, 0.0, 0.0), (0.0, 0.0, 1.0)))     # to the game's axes, as to_game
+    at, lens = Vector(GOGGLES_AT), Vector(GOGGLES_LENS)
+    placed = [(turn @ (m @ v.co) - lens) * GOGGLES_SCALE + at for v in me.vertices]
+
+    axis = Vector((GOGGLES_AXIS, 0.0, 0.0))
+    around = [(math.atan2(p.y, p.x - axis.x), math.hypot(p.x - axis.x, p.y), p.z) for p in placed]
+    start, over = (math.radians(a) for a in GOGGLES_WRAP)
+    out = []
+    for p, (angle, radius, height) in zip(placed, around):
+        w = max(0.0, min(1.0, (abs(angle) - start) / over))
+        w = w * w * (3.0 - 2.0 * w)
+        way = Vector((math.cos(angle), math.sin(angle), 0.0))
+        hit = outline.ray_cast(axis + Vector((0.0, 0.0, height)) + way * 0.5, -way)[0]
+        if w and hit is not None:
+            # the strap's inner face here: the least radius of its own vertices about this angle and height
+            inner = min(r for a, r, h in around
+                        if abs(math.remainder(a - angle, 2 * math.pi)) < math.radians(8) and abs(h - height) < 0.02)
+            helmet = math.hypot(hit.x - axis.x, hit.y)
+            radius += w * (helmet + GOGGLES_CLEAR - inner)
+            p = axis + Vector((0.0, 0.0, height)) + way * radius
+        out.append(p)
+
+    uv = me.uv_layers.active.data
+    keys, corners, faces, xyz, nrm = {}, [], [], [], []
+    for lt in me.loop_triangles:
+        face = []
+        for k in (lt.loops[0], lt.loops[2], lt.loops[1]):
+            v = me.loops[k].vertex_index
+            st = tuple(uv[k].uv)
+            n = (turn @ (nm @ me.corner_normals[k].vector)).normalized()
+            key = (v, round(st[0], 5), round(st[1], 5), round(n.x, 3), round(n.y, 3), round(n.z, 3))
+            if key not in keys:
+                keys[key] = len(corners)
+                corners.append((ob.name, v, k, st))
+                xyz.append(tuple(out[v] * SCALE))
+                nrm.append(tuple(n))
+            face.append(keys[key])
+        faces.append(tuple(face))
+    return {'corners': corners, 'triangles': faces}, (xyz, nrm)
 
 
 def write_md3(path, name, frames, surfaces):
@@ -656,6 +746,39 @@ def balance(rgb, valid, ratios):
     return rgb * gains
 
 
+def goggles_textures(source):
+    """Writes the goggles' diffusemap, normalmap and specularmap, small, for they are, and their .mat: the
+    lenses, clear in the source, over dark glass, and every part's shine from its roughness, the glass's
+    and the metal's the brightest."""
+    import numpy as np
+    from PIL import Image
+
+    def load(name, mode, size):
+        return np.asarray(Image.open('%s/textures/Goggles_%s.png' % (source, name)).convert(mode)
+                          .resize((size, size), Image.LANCZOS)).astype(np.float32)
+
+    a = load('Albedo', 'RGBA', 1024)
+    alpha, ao = a[..., 3:] / 255.0, load('Occlusion', 'L', 1024)[..., None] / 255.0
+    rgb = (a[..., :3] * alpha + np.array(LENS, np.float32) * (1.0 - alpha)) * ao
+    Image.fromarray(np.clip(rgb + 0.5, 0, 255).astype(np.uint8)).save(PLAYER + '/goggles.png')
+    n = load('Normal', 'RGB', 1024).astype(np.uint8)
+    n[..., 1] = 255 - n[..., 1]
+    Image.fromarray(n).save(PLAYER + '/goggles_norm.png')
+
+    glass = 1.0 - load('Albedo', 'RGBA', 512)[..., 3] / 255.0
+    metal = load('Metallic', 'L', 512) / 255.0
+    gloss = 1.0 - load('Roughness', 'L', 512) / 255.0
+    shine = np.clip(0.12 + 0.55 * metal + 0.75 * glass, 0.0, 1.0)
+    spec = np.dstack([shine, shine, shine, np.clip(np.maximum(gloss, glass), 0.0, 1.0)])
+    Image.fromarray((spec * 255 + 0.5).astype(np.uint8), 'RGBA').save(PLAYER + '/goggles_spec.png')
+
+    # acmaterials.py triples the hardness, to the pilot's 1.5
+    open(PLAYER + '/goggles.mat', 'w').write(
+        '{\n\tdiffusemap players/pilot/goggles\n\tnormalmap players/pilot/goggles_norm\n'
+        '\tspecularmap players/pilot/goggles_spec\n\thardness 0.5\n\tspecularity 4\n}\n')
+    print('players/pilot: goggles, from %s/textures' % source)
+
+
 def textures(source, surfaces):
     """Writes each material's diffusemap and normalmap as PNGs, its .mat, and default.skin, which dresses each
     surface (h_face, l_jacket, ...) in the material its name ends with."""
@@ -679,6 +802,7 @@ def textures(source, surfaces):
         open('%s/%s.mat' % (PLAYER, name), 'w').write(
             '{\n\tdiffusemap players/pilot/%s\n\tnormalmap players/pilot/%s_norm\n}\n' % (name, name))
         print('players/pilot: %s, from %s%s and %s, green inverted' % (name, albedo, ' with ' + occlusion if occlusion else '', normal))
+    goggles_textures(SOURCES + GOGGLES)
     lines = ['%s,players/pilot/%s\n' % (s, s.split('_', 1)[1]) for s in surfaces]
     open(PLAYER + '/default.skin', 'w').write(''.join(lines))
 

@@ -13,4 +13,12 @@ the shirt's and the breeches' colour; each texture's islands are spread over the
 face uses; the normal maps' green is inverted, for Quetoo; the face's colour is balanced warmer;
 and all are stored as JPEGs. default_i.png, the icon, is a render of the head and shoulders.
 
-Credit: JohnyxTR for the model and its textures.
+His goggles, a surface of the head's (h_goggles, 1,032 triangles), are "Aviation Goggles Revised" by
+Jayie, from Sketchfab, CC BY 4.0:
+https://sketchfab.com/3d-models/aviation-goggles-revised-527125e118f9490191fea19f6da71553
+
+They are scaled to his face, their lenses put before his eyes and their strap drawn out about the
+helmet; the lenses, clear in the source, are painted as dark glass, and their specular map is made
+from the roughness and metalness maps. Their textures are 1024 pixels, the specular map's 512.
+
+Credit: JohnyxTR for the model and its textures; Jayie for the goggles.
