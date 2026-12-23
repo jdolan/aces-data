@@ -1,5 +1,8 @@
 """Writes the parts and the scenarios of one of the maps built from IGN's surveys, vosges or argonne.
 
+Flanders, whose terrain is not yet built, gets its sun and its fields alone, which need no heightmap:
+`python3 scripts/aces/ign_scenarios.py flanders`.
+
 Each map's parts are the sun (_world), the trees and the grass (_vegetation), the eight ground fields that its heightmap
 levels (_aerodromes), and the guns along its front (_guns); its scenarios import them. The fields are on the flats
 painted into the map's xcf; the front is a polyline read off its front.png. Ground heights are read from the 16-bit
@@ -9,18 +12,21 @@ Pillow and numpy.
 Usage: python3.14 scripts/aces/ign_scenarios.py <vosges|argonne> build/aces/images/<map>-heightmap.png [target/aces]
 """
 import math, os, sys
-import numpy as np
-from PIL import Image
 
 MAP = sys.argv[1]
-HM = np.array(Image.open(sys.argv[2])).astype(float)
+# Flanders' terrain is not yet built: only its sun and its fields are written, which need no heights
+FIELDS_ONLY = MAP == 'flanders'
+if not FIELDS_ONLY:
+    import numpy as np
+    from PIL import Image
+    HM = np.array(Image.open(sys.argv[2])).astype(float)
 ROOT = sys.argv[3] if len(sys.argv) > 3 else 'target/aces'
 D = '%s/scenarios/%s' % (ROOT, MAP)
 os.makedirs(D, exist_ok=True)
 
 # the heights, in metres, of the heightmap's black and white, as the Makefile in src/aces/maps gives them
-LOW, HIGH = {'vosges': (200, 1450), 'argonne': (100, 400)}[MAP]
-N = HM.shape[0]
+LOW, HIGH = {'vosges': (200, 1450), 'argonne': (100, 400), 'flanders': (0, 0)}[MAP]
+N = 0 if FIELDS_ONLY else HM.shape[0]
 
 
 def ground(x, y):
@@ -45,6 +51,11 @@ FIELDS = {
         ('f3', 1, 6562.5, -5062.5, 248.57, 110, 'Clermont-en-Argonne'), ('f4', 1, 5062.5, -7687.5, 238.59, 110, 'Vadelaincourt'),
         ('g1', 2, -750, 1687.5, 180.66, 287, 'Binarville'), ('g2', 2, 3750, 4875, 233.58, 277, 'Grandpre'),
         ('g3', 2, 1312.5, 6187.5, 217.02, 280, 'Vouziers'), ('g4', 2, -4125, 7312.5, 176.37, 271, 'Buzancy')],
+    'flanders': [
+        ('f1', 1, -6375, 1312.5, 17.54, 350, 'Brielen'), ('f2', 1, -3562.5, -2812.5, 22.82, 15, 'Kruisstraat'),
+        ('f3', 1, -6000, -2062.5, 23.56, 8, 'Vlamertinge'), ('f4', 1, -7500, -3937.5, 24.09, 15, 'Dikkebus'),
+        ('g1', 2, -1687.5, -6562.5, 56.27, 165, 'Hollebeke'), ('g2', 2, -4500, 4312.5, 18.77, 190, 'Bikschote'),
+        ('g3', 2, 3562.5, -6750, 21.48, 165, 'Zandvoorde'), ('g4', 2, 2062.5, 6187.5, 25.29, 195, 'Poelcappelle')],
 }[MAP]
 NS = MAP == 'argonne'      # the fields' long axis runs north and south
 
@@ -54,10 +65,10 @@ FRONT = {
                (3670, -4500), (3735, -6000), (3480, -7500)],
     'argonne': [(-7500, -134), (-6000, -413), (-4500, -680), (-3000, -1070), (-1500, -1150), (0, -850), (1500, -300),
                 (3000, 380), (4500, 830), (6000, 1350), (7500, 1970)],
-}[MAP]
+}.get(MAP)
 TOWARD = (1, 0) if MAP == 'vosges' else (0, 1)
 
-TITLE = {'vosges': 'Vosges', 'argonne': 'the Argonne'}[MAP]
+TITLE = {'vosges': 'Vosges', 'argonne': 'the Argonne', 'flanders': 'Flanders'}[MAP]
 
 
 def front_at(f):
@@ -128,7 +139,8 @@ for i in range(3):
     veg.append('{\n\t"seed" "%d"\n\t"radius" "300"\n\t"spacing" "1.565"\n\t"height" "0.3 0.75"\n\t"size" "18000 18000"\n'
                '\t"model" "models/mapobjects/grass/grass%d/grass%d.obj"\n'
                '\t"origin" "0 0 2000"\n\t"classname" "misc_grass"\n}\n' % (i + 1, i + 1, i + 1))
-write('_vegetation.ent', '\n'.join(veg))
+if not FIELDS_ONLY:
+    write('_vegetation.ent', '\n'.join(veg))
 
 # the fields
 aero = ['// %s\'s ground fields, a part for the scenario editor to import: the eight flats that the map\'s heightmap levels, four to a\n'
@@ -154,6 +166,9 @@ for fid, team, x, y, z, yaw, name in FIELDS:
     aero.append('\n{\n\t"classname" "misc_windsock"\n\t"origin" "%s %s %d"\n\t"angle" "%d"\n}\n'
                 % (g(x + fx * -140 + lx * 200), g(y + fy * -140 + ly * 200), zi, yaw))
 write('_aerodromes.ent', ''.join(aero))
+if FIELDS_ONLY:
+    print('the sun and the fields written to', D)
+    sys.exit(0)
 
 # the guns
 LG = 'models/mapobjects/artillery/light-gun/light-gun.obj'

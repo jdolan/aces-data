@@ -1,14 +1,15 @@
 """Builds scenarios/<map>/sortie.ent from the map's parts and scenarios: every aerodrome keeping every aircraft of its team,
 the balloons and the guns that the map's scenarios place (and a part, _guns.ent, if it has one), and a bomber raid from every
-field to the nearest enemy one. The base scenario lends its air starts and its patrols.
+field to the nearest enemy one. The base scenario lends its air starts and its patrols; a map that has no scenario
+yet has neither.
 
-Usage: python3 scripts/aces/sortie.py target/aces/scenarios/<map> <base scenario>
+Usage: python3 scripts/aces/sortie.py target/aces/scenarios/<map> [<base scenario>]
 """
 import re,sys,glob,os,math
-D=sys.argv[1].rstrip('/'); BASE=sys.argv[2]
+D=sys.argv[1].rstrip('/'); BASE=sys.argv[2] if len(sys.argv)>2 else None
 MAP=os.path.basename(D)
 ENTENTE='airco-dh2 ansaldo-sva5 breguet-14 bristol-scout bristol-scout-d caproni-ca3 caudron-g3 caudron-g4 handley-page-o400 nieuport-11 nieuport-17 nieuport-28 raf-be12 raf-se5a sopwith-camel sopwith-triplane spad-s13 spad-s7'
-CENTRAL='albatros-b2 albatros-c3 albatros-d1 albatros-d3 albatros-d5 fokker-d7 fokker-d7f fokker-dr1 fokker-e3 gotha-g5 halberstadt-d3 pfalz-d3 siemens-schuckert-d4'
+CENTRAL='albatros-b2 albatros-c3 albatros-d1 albatros-d3 albatros-d5 fokker-d7 fokker-d7f fokker-d8 fokker-dr1 fokker-e3 gotha-g5 halberstadt-d3 pfalz-d3 siemens-schuckert-d4'
 BOMBERS={1:[('breguet-14',2),('handley-page-o400',2),('caproni-ca3',2),('breguet-14',2)],2:[('gotha-g5',2),('gotha-g5',2),('albatros-c3',1),('gotha-g5',2)]}
 BLOCK=r'(?:^//[^\n]*\n)*\{\n.*?\n\}\n'
 def blocks(t): return re.findall(BLOCK,t,flags=re.S|re.M)
@@ -32,7 +33,7 @@ for b in blocks(part):
 def team(tn): return int(fields[tn]['d']['classname'][-1])
 def pos(tn): return origin(fields[tn]['aero'])
 
-base=blocks(read(BASE+'.ent'))
+base=blocks(read(BASE+'.ent')) if BASE else []
 airstarts=[]
 for b in base:
     d=kv(b)
@@ -99,7 +100,7 @@ hdr='''// %s, a sortie: the scenario that the Sortie menu rewrites for each flig
 
 '''%MAP.capitalize()
 body=hdr+w+'\n'
-body+=obj('Balloon Bust',5,4)+obj('Combat Patrol',5,10)+obj('Aerodrome Raid',5,len(order)//2)+'\n'
+body+=(obj('Balloon Bust',5,4) if balloons else '')+(obj('Combat Patrol',5,10) if caps else '')+obj('Aerodrome Raid',5,len(order)//2)+'\n'
 body+='\n'.join(caps)+'\n'
 body+='\n'.join(balloons)+'\n'
 for b in air:
