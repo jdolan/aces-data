@@ -257,12 +257,18 @@ Two complete the objective; 10 objective points ends the match."
 	"classname" "misc_hangar"
 	"origin" "2303.38 -4279.31 300"
 	"angle" "0"
+	"model" "models/mapobjects/buildings/hangar/hangar-medium.obj"
+	"mins" "-14.97 -11.36 0"
+	"maxs" "14.97 11.36 10.8"
 }
 
 {
 	"classname" "misc_hangar"
 	"origin" "2279.44 -4213.53 300"
 	"angle" "0"
+	"model" "models/mapobjects/buildings/hangar/hangar-medium.obj"
+	"mins" "-14.97 -11.36 0"
+	"maxs" "14.97 11.36 10.8"
 }
 
 {
@@ -354,6 +360,9 @@ Two complete the objective; 10 objective points ends the match."
 	"classname" "misc_hangar"
 	"origin" "-321.62 -3341.81 319"
 	"angle" "0"
+	"model" "models/mapobjects/buildings/hangar/hangar-medium.obj"
+	"mins" "-14.97 -11.36 0"
+	"maxs" "14.97 11.36 10.8"
 }
 
 {
@@ -445,6 +454,9 @@ Two complete the objective; 10 objective points ends the match."
 	"classname" "misc_hangar"
 	"origin" "-1643.87 -7477.55 322"
 	"angle" "0"
+	"model" "models/mapobjects/buildings/hangar/hangar-medium.obj"
+	"mins" "-14.97 -11.36 0"
+	"maxs" "14.97 11.36 10.8"
 }
 
 {
@@ -463,6 +475,9 @@ Two complete the objective; 10 objective points ends the match."
 	"classname" "misc_hangar"
 	"origin" "-1680.34 -7270.74 322"
 	"angle" "0"
+	"model" "models/mapobjects/buildings/hangar/hangar-medium.obj"
+	"mins" "-14.97 -11.36 0"
+	"maxs" "14.97 11.36 10.8"
 }
 
 {
@@ -540,14 +555,20 @@ Two complete the objective; 10 objective points ends the match."
 
 {
 	"classname" "misc_hangar"
-	"origin" "-5399.43 -7278.38 362"
+	"origin" "-5412.93 -7278.38 362"
 	"angle" "0"
+	"model" "models/mapobjects/buildings/hangar/hangar-large.obj"
+	"mins" "-22.5 -26 0"
+	"maxs" "22.5 26 12.8"
 }
 
 {
 	"classname" "misc_hangar"
 	"origin" "-5409.17 -7209.07 362"
 	"angle" "0"
+	"model" "models/mapobjects/buildings/hangar/hangar-medium.obj"
+	"mins" "-14.97 -11.36 0"
+	"maxs" "14.97 11.36 10.8"
 }
 
 {
@@ -651,6 +672,9 @@ Two complete the objective; 10 objective points ends the match."
 	"classname" "misc_hangar"
 	"origin" "5946.62 -6904.31 282"
 	"angle" "180"
+	"model" "models/mapobjects/buildings/hangar/hangar-medium.obj"
+	"mins" "-14.97 -11.36 0"
+	"maxs" "14.97 11.36 10.8"
 }
 
 {
@@ -736,6 +760,9 @@ Two complete the objective; 10 objective points ends the match."
 	"classname" "misc_hangar"
 	"origin" "7253.23 -1119.2 272"
 	"angle" "180"
+	"model" "models/mapobjects/buildings/hangar/hangar-medium.obj"
+	"mins" "-14.97 -11.36 0"
+	"maxs" "14.97 11.36 10.8"
 }
 
 {
@@ -748,6 +775,9 @@ Two complete the objective; 10 objective points ends the match."
 	"classname" "misc_hangar"
 	"origin" "7289.46 -1254.43 272"
 	"angle" "180"
+	"model" "models/mapobjects/buildings/hangar/hangar-medium.obj"
+	"mins" "-14.97 -11.36 0"
+	"maxs" "14.97 11.36 10.8"
 }
 
 {
@@ -851,6 +881,9 @@ Two complete the objective; 10 objective points ends the match."
 	"classname" "misc_hangar"
 	"origin" "7114.03 1995.18 266"
 	"angle" "180"
+	"model" "models/mapobjects/buildings/hangar/hangar-medium.obj"
+	"mins" "-14.97 -11.36 0"
+	"maxs" "14.97 11.36 10.8"
 }
 
 {
@@ -936,6 +969,9 @@ Two complete the objective; 10 objective points ends the match."
 	"classname" "misc_hangar"
 	"origin" "7826.81 5767.99 249"
 	"angle" "180"
+	"model" "models/mapobjects/buildings/hangar/hangar-medium.obj"
+	"mins" "-14.97 -11.36 0"
+	"maxs" "14.97 11.36 10.8"
 }
 
 {
@@ -946,8 +982,11 @@ Two complete the objective; 10 objective points ends the match."
 
 {
 	"classname" "misc_hangar"
-	"origin" "7870.07 5634.84 249"
+	"origin" "7888.57 5634.84 249"
 	"angle" "180"
+	"model" "models/mapobjects/buildings/hangar/hangar-large.obj"
+	"mins" "-22.5 -26 0"
+	"maxs" "22.5 26 12.8"
 }
 
 {

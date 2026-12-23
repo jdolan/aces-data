@@ -1,0 +1,7 @@
+{
+	diffusemap mapobjects/buildings/hangar/planks
+	normalmap mapobjects/buildings/hangar/planks_norm
+	roughness 1
+	hardness 0.3
+	specularity 0.4
+}

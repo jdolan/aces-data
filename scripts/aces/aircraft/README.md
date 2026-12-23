@@ -20,8 +20,8 @@ ships is copied from there once it is final.
 Every still model ships with its ambient occlusion baked into its vertices, by `../acocclusion.py`, which uses
 quetoo's `aofu.py`. **Bake last, what ships.** Whatever writes an OBJ again drops its greys, so run
 `../acocclusion.py <aircraft>` after it: the conversions that write into `target/` end with it, as do
-`artillery.py`, `balloon.py`, `windsock.py` and `shell.py`, and one that writes to `build/` needs it once its models
-are copied over and split into their parts. `--all` bakes every still model but the card trees and the grass, whose
+`artillery.py`, `balloon.py`, `windsock.py`, `shell.py` and `hangar.py`, and one that writes to `build/` needs it once
+its models are copied over and split into their parts. `--all` bakes every still model but the card trees and the grass, whose
 corners are all in the open, so that there is nothing to shade.
 
 ## Aircraft

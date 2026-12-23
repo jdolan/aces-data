@@ -326,6 +326,9 @@ The first team to 40 objective points wins. Kills count toward your score, not t
 	"classname" "misc_hangar"
 	"origin" "-4481.35 -4108.63 315"
 	"angle" "0"
+	"model" "models/mapobjects/buildings/hangar/hangar-medium.obj"
+	"mins" "-14.97 -11.36 0"
+	"maxs" "14.97 11.36 10.8"
 }
 
 {
@@ -411,6 +414,9 @@ The first team to 40 objective points wins. Kills count toward your score, not t
 	"classname" "misc_hangar"
 	"origin" "-3521.7 4528.26 226"
 	"angle" "0"
+	"model" "models/mapobjects/buildings/hangar/hangar-medium.obj"
+	"mins" "-14.97 -11.36 0"
+	"maxs" "14.97 11.36 10.8"
 }
 
 {
@@ -423,6 +429,9 @@ The first team to 40 objective points wins. Kills count toward your score, not t
 	"classname" "misc_hangar"
 	"origin" "-3543.6 4666.53 226"
 	"angle" "0"
+	"model" "models/mapobjects/buildings/hangar/hangar-medium.obj"
+	"mins" "-14.97 -11.36 0"
+	"maxs" "14.97 11.36 10.8"
 }
 
 {
@@ -514,6 +523,9 @@ The first team to 40 objective points wins. Kills count toward your score, not t
 	"classname" "misc_hangar"
 	"origin" "-4658.06 -286.47 198"
 	"angle" "0"
+	"model" "models/mapobjects/buildings/hangar/hangar-medium.obj"
+	"mins" "-14.97 -11.36 0"
+	"maxs" "14.97 11.36 10.8"
 }
 
 {
@@ -603,8 +615,11 @@ The first team to 40 objective points wins. Kills count toward your score, not t
 
 {
 	"classname" "misc_hangar"
-	"origin" "-3929.55 2014.33 306"
+	"origin" "-3943.55 2014.33 306"
 	"angle" "0"
+	"model" "models/mapobjects/buildings/hangar/hangar-large.obj"
+	"mins" "-22.5 -26 0"
+	"maxs" "22.5 26 12.8"
 }
 
 {
@@ -617,6 +632,9 @@ The first team to 40 objective points wins. Kills count toward your score, not t
 	"classname" "misc_hangar"
 	"origin" "-3907.65 2152.6 306"
 	"angle" "0"
+	"model" "models/mapobjects/buildings/hangar/hangar-medium.obj"
+	"mins" "-14.97 -11.36 0"
+	"maxs" "14.97 11.36 10.8"
 }
 
 {
@@ -702,6 +720,9 @@ The first team to 40 objective points wins. Kills count toward your score, not t
 	"classname" "misc_hangar"
 	"origin" "4422.68 3970.08 264"
 	"angle" "180"
+	"model" "models/mapobjects/buildings/hangar/hangar-medium.obj"
+	"mins" "-14.97 -11.36 0"
+	"maxs" "14.97 11.36 10.8"
 }
 
 {
@@ -720,6 +741,9 @@ The first team to 40 objective points wins. Kills count toward your score, not t
 	"classname" "misc_hangar"
 	"origin" "4494.5 3772.75 264"
 	"angle" "180"
+	"model" "models/mapobjects/buildings/hangar/hangar-medium.obj"
+	"mins" "-14.97 -11.36 0"
+	"maxs" "14.97 11.36 10.8"
 }
 
 {
@@ -817,6 +841,9 @@ The first team to 40 objective points wins. Kills count toward your score, not t
 	"classname" "misc_hangar"
 	"origin" "5206.37 959.95 232"
 	"angle" "180"
+	"model" "models/mapobjects/buildings/hangar/hangar-medium.obj"
+	"mins" "-14.97 -11.36 0"
+	"maxs" "14.97 11.36 10.8"
 }
 
 {
@@ -902,12 +929,18 @@ The first team to 40 objective points wins. Kills count toward your score, not t
 	"classname" "misc_hangar"
 	"origin" "4845.56 -1026.03 276"
 	"angle" "180"
+	"model" "models/mapobjects/buildings/hangar/hangar-medium.obj"
+	"mins" "-14.97 -11.36 0"
+	"maxs" "14.97 11.36 10.8"
 }
 
 {
 	"classname" "misc_hangar"
 	"origin" "4821.62 -1091.81 276"
 	"angle" "180"
+	"model" "models/mapobjects/buildings/hangar/hangar-medium.obj"
+	"mins" "-14.97 -11.36 0"
+	"maxs" "14.97 11.36 10.8"
 }
 
 {
@@ -991,8 +1024,11 @@ The first team to 40 objective points wins. Kills count toward your score, not t
 
 {
 	"classname" "misc_hangar"
-	"origin" "3369.5 -4710.25 232"
+	"origin" "3389.5 -4710.25 232"
 	"angle" "180"
+	"model" "models/mapobjects/buildings/hangar/hangar-large.obj"
+	"mins" "-22.5 -26 0"
+	"maxs" "22.5 26 12.8"
 }
 
 {
@@ -1005,12 +1041,18 @@ The first team to 40 objective points wins. Kills count toward your score, not t
 	"classname" "misc_hangar"
 	"origin" "3321.62 -4841.81 232"
 	"angle" "180"
+	"model" "models/mapobjects/buildings/hangar/hangar-medium.obj"
+	"mins" "-14.97 -11.36 0"
+	"maxs" "14.97 11.36 10.8"
 }
 
 {
 	"classname" "misc_hangar"
 	"origin" "3297.68 -4907.58 232"
 	"angle" "180"
+	"model" "models/mapobjects/buildings/hangar/hangar-medium.obj"
+	"mins" "-14.97 -11.36 0"
+	"maxs" "14.97 11.36 10.8"
 }
 
 {

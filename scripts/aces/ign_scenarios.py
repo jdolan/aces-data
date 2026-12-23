@@ -456,7 +456,7 @@ if MAP == 'vosges':
         balloons=[(1, .3, 1200, 'Balloon Bust'), (1, .7, 1200, 'Balloon Bust'), (2, .3, 1200, 'Balloon Bust'), (2, .7, 1200, 'Balloon Bust')],
         air=('spad-s13 nieuport-28', 'fokker-d7 fokker-d7f'), fieldObjective='Aerodrome Raid', flights=fs,
         keep={'f1': 'spad-s13 nieuport-28', 'f2': 'spad-s13', 'f3': 'breguet-14 spad-s13', 'f4': 'breguet-14 nieuport-28',
-              'g1': 'fokker-d7', 'g2': 'fokker-d7 fokker-d7f', 'g3': 'fokker-dr1 siemens-schuckert-d4', 'g4': 'albatros-c3 gotha-g5 fokker-d7'}))
+              'g1': 'fokker-d7 fokker-d8', 'g2': 'fokker-d7 fokker-d7f', 'g3': 'fokker-dr1 siemens-schuckert-d4 fokker-d8', 'g4': 'albatros-c3 gotha-g5 fokker-d7'}))
 else:
     SPECS.append(dict(name='spring-1915', guns=False,
         header='''// Argonne, spring 1915: a scenario on argonne.
@@ -565,8 +565,13 @@ else:
         balloons=[(1, .4, 1200, 'Balloon Bust'), (1, .8, 1200, 'Balloon Bust'), (2, .4, 1200, 'Balloon Bust'), (2, .8, 1200, 'Balloon Bust')],
         air=('spad-s13 nieuport-28', 'fokker-d7 fokker-d7f'), fieldObjective='Aerodrome Raid', flights=fs,
         keep={'f1': 'spad-s13 nieuport-28', 'f2': 'spad-s13', 'f3': 'breguet-14 nieuport-28', 'f4': 'breguet-14 spad-s13',
-              'g1': 'fokker-d7', 'g2': 'fokker-d7 fokker-d7f', 'g3': 'fokker-dr1 siemens-schuckert-d4', 'g4': 'albatros-c3 gotha-g5 fokker-d7'}))
+              'g1': 'fokker-d7 fokker-d8', 'g2': 'fokker-d7 fokker-d7f', 'g3': 'fokker-dr1 siemens-schuckert-d4 fokker-d8', 'g4': 'albatros-c3 gotha-g5 fokker-d7'}))
 
 for spec in SPECS:
     build(spec)
     print(spec['name'])
+
+# the hangars, sized as every other map's are
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from place_hangars import place
+place(D)
