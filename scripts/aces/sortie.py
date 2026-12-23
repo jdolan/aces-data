@@ -8,8 +8,6 @@ Usage: python3 scripts/aces/sortie.py target/aces/scenarios/<map> [<base scenari
 import re,sys,glob,os,math
 D=sys.argv[1].rstrip('/'); BASE=sys.argv[2] if len(sys.argv)>2 else None
 MAP=os.path.basename(D)
-ENTENTE='airco-dh2 ansaldo-sva5 breguet-14 bristol-scout bristol-scout-d caproni-ca3 caudron-g3 caudron-g4 handley-page-o400 nieuport-11 nieuport-17 nieuport-28 raf-be12 raf-se5a sopwith-camel sopwith-triplane spad-s13 spad-s7'
-CENTRAL='albatros-b2 albatros-c3 albatros-d1 albatros-d3 albatros-d5 fokker-d7 fokker-d7f fokker-d8 fokker-dr1 fokker-e3 gotha-g5 halberstadt-d3 pfalz-d3 siemens-schuckert-d4'
 BOMBERS={1:[('breguet-14',2),('handley-page-o400',2),('caproni-ca3',2),('breguet-14',2)],2:[('gotha-g5',2),('gotha-g5',2),('albatros-c3',1),('gotha-g5',2)]}
 BLOCK=r'(?:^//[^\n]*\n)*\{\n.*?\n\}\n'
 def blocks(t): return re.findall(BLOCK,t,flags=re.S|re.M)
@@ -82,8 +80,6 @@ def flights():
         out+='{\n\t"classname" "info_waypoint"\n\t"targetname" "raid_%s_target"\n\t"origin" "%d %d 1500"\n\t"spawnflags" "1"\n\t"radius" "300"\n}\n'%(tn,z[0],z[1])
         out+='{\n\t"classname" "info_flight"\n\t"name" "the raid from %s"\n\t"aerodrome" "%s"\n\t"target" "raid_%s_front"\n\t"aircraft" "%s"\n\t"count" "%d"\n\t"delay" "90"\n\t"respawn" "300"\n}\n'%(name,name,tn,ac,count)
     return out
-def setair(b,ac):
-    return setkey(b,'aircraft',ac)
 def obj(name,points,count): return '{\n\t"classname" "func_objective"\n\t"name" "%s"\n\t"points" "%d"\n\t"count" "%d"\n}\n'%(name,points,count)
 
 w='{\n\t"classname" "worldspawn"\n\t"message" "Sortie"\n\t"brief" "A free flight: fly where you like, against whom you like."\n\t"season" "summer"\n\t"time" "10:30"\n\t"wind_speed" "3"\n\t"wind_angle" "270"\n\t"clouds" "0.3"\n\t"sky" "clear"\n}\n'
@@ -98,16 +94,16 @@ hdr='''// %s, a sortie: the scenario that the Sortie menu rewrites for each flig
 // Built by the generator in aces-data's scripts/aces/sortie.py from the map's parts and scenarios.
 // The overlay's format is described in the aces game's README, under Scenarios.
 
-'''%MAP.capitalize()
+'''%MAP.title()
 body=hdr+w+'\n'
 body+=(obj('Balloon Bust',5,4) if balloons else '')+(obj('Combat Patrol',5,10) if caps else '')+obj('Aerodrome Raid',5,len(order)//2)+'\n'
 body+='\n'.join(caps)+'\n'
 body+='\n'.join(balloons)+'\n'
 for b in air:
-    if kv(b)['classname'].startswith('func_aerodrome'): b=setair(b,ENTENTE if kv(b)['classname'].endswith('1') else CENTRAL); b=setkey(b,'objective','Aerodrome Raid')
+    if kv(b)['classname'].startswith('func_aerodrome'): b=setkey(b,'aircraft','all'); b=setkey(b,'objective','Aerodrome Raid')
     body+=b+'\n'
 for tn in order:
-    f=fields[tn]; a=setair(f['aero'],ENTENTE if team(tn)==1 else CENTRAL); a=setkey(a,'objective','Aerodrome Raid')
+    f=fields[tn]; a=setkey(f['aero'],'aircraft','all'); a=setkey(a,'objective','Aerodrome Raid')
     body+=a+'\n'+'\n'.join(f['rest'])+'\n'
 body+='\n// Guns.\n\n'+'\n'.join(gunsA+chains+gunsB)+'\n'
 if strip('_guns.ent'): body+='\n'+strip('_guns.ent')+'\n'
