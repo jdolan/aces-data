@@ -1,0 +1,20 @@
+{
+  "textures": {
+    "helmet": {
+      "surfaces": {"h_helmet": "helmet"}
+    },
+    "jacket": {
+      "surfaces": {"u_jacket": "shirt", "l_jacket": "shirt"},
+      "regions": {
+        "4": "none", "10": "none",
+        "17": "none", "18": "none", "19": "none", "21": "none", "22": "none", "23": "none", "24": "none", "25": "none", "26": "none"
+      }
+    },
+    "legs": {
+      "surfaces": {"l_legs": "pants"},
+      "regions": {
+        "2": "none", "3": "none", "4": "none", "5": "none", "7": "none", "8": "none", "14": "none", "17": "none"
+      }
+    }
+  }
+}

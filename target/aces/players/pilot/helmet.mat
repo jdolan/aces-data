@@ -1,5 +1,6 @@
 {
 	diffusemap players/pilot/helmet
+	tintmap.tint_b_default 0.490 0.252 0.179
 	normalmap players/pilot/helmet_norm
 	roughness 1
 	hardness 1.5
