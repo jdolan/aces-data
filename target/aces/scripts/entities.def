@@ -58,7 +58,7 @@
  maxs : With `mins`, the high corner of the field's box, relative to its origin, e.g. 400 150 30.
  name : Its name, unique in the level, which the chart labels it and the spawn setting chooses it by, e.g. "Bertangles".
  targetname : The name its spawn points target it by.
- aircraft : The aircraft it keeps, by their names, separated by spaces, e.g. "spad-s7 nieuport-17"; each must be one its team flew. With none it keeps none, and is idle: no aerodrome of the level, nor are the spawn points that target it. A map carries every field that a scenario might use, with no aircraft, and each scenario sets the aircraft of those it flies from.
+ aircraft : The aircraft it keeps, by their names, separated by spaces, e.g. "spad-s7 nieuport-17"; each must be one its team flew. Or "all", for every aircraft of its team's. With none it keeps none, and is idle: no aerodrome of the level, nor are the spawn points that target it. A map carries every field that a scenario might use, with no aircraft, and each scenario sets the aircraft of those it flies from.
  health : The bombs' damage that closes its field, some six 20 lb bombs on it (default 1200).
  points : The points that closing its field scores the enemy pilot who did it the most harm, as a destruction's do: a whole number, 0 or more (default 5).
  repair : How long, in seconds, its field is closed for, until it is repaired (default 180).
@@ -74,7 +74,7 @@
  maxs : With `mins`, the high corner of the field's box, relative to its origin, e.g. 400 150 30.
  name : Its name, unique in the level, which the chart labels it and the spawn setting chooses it by, e.g. "Bertangles".
  targetname : The name its spawn points target it by.
- aircraft : The aircraft it keeps, by their names, separated by spaces, e.g. "spad-s7 nieuport-17"; each must be one its team flew. With none it keeps none, and is idle: no aerodrome of the level, nor are the spawn points that target it. A map carries every field that a scenario might use, with no aircraft, and each scenario sets the aircraft of those it flies from.
+ aircraft : The aircraft it keeps, by their names, separated by spaces, e.g. "spad-s7 nieuport-17"; each must be one its team flew. Or "all", for every aircraft of its team's. With none it keeps none, and is idle: no aerodrome of the level, nor are the spawn points that target it. A map carries every field that a scenario might use, with no aircraft, and each scenario sets the aircraft of those it flies from.
  health : The bombs' damage that closes its field, some six 20 lb bombs on it (default 1200).
  points : The points that closing its field scores the enemy pilot who did it the most harm, as a destruction's do: a whole number, 0 or more (default 5).
  repair : How long, in seconds, its field is closed for, until it is repaired (default 180).
@@ -90,7 +90,7 @@
  maxs : With `mins`, the high corner of the field's box, relative to its origin, e.g. 400 150 30.
  name : Its name, unique in the level, which the chart labels it and the spawn setting chooses it by, e.g. "Bertangles".
  targetname : The name its spawn points target it by.
- aircraft : The aircraft it keeps, by their names, separated by spaces, e.g. "spad-s7 nieuport-17"; each must be one its team flew. With none it keeps none, and is idle: no aerodrome of the level, nor are the spawn points that target it. A map carries every field that a scenario might use, with no aircraft, and each scenario sets the aircraft of those it flies from.
+ aircraft : The aircraft it keeps, by their names, separated by spaces, e.g. "spad-s7 nieuport-17"; each must be one its team flew. Or "all", for every aircraft of its team's. With none it keeps none, and is idle: no aerodrome of the level, nor are the spawn points that target it. A map carries every field that a scenario might use, with no aircraft, and each scenario sets the aircraft of those it flies from.
  health : The bombs' damage that closes its field, some six 20 lb bombs on it (default 1200).
  points : The points that closing its field scores the enemy pilot who did it the most harm, as a destruction's do: a whole number, 0 or more (default 5).
  repair : How long, in seconds, its field is closed for, until it is repaired (default 180).
