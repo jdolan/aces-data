@@ -35,7 +35,7 @@
 	"origin" "-6375 1312.5 17.54"
 	"mins" "-375 -187.5 -5"
 	"maxs" "375 187.5 25"
-	"aircraft" "airco-dh2 ansaldo-sva5 breguet-14 bristol-scout bristol-scout-d caproni-ca3 caudron-g3 caudron-g4 handley-page-o400 nieuport-11 nieuport-17 nieuport-28 raf-be12 raf-se5a sopwith-camel sopwith-triplane spad-s13 spad-s7"
+	"aircraft" "all"
 	"objective" "Aerodrome Raid"
 }
 
@@ -135,7 +135,7 @@
 	"origin" "-3562.5 -2812.5 22.82"
 	"mins" "-375 -187.5 -5"
 	"maxs" "375 187.5 25"
-	"aircraft" "airco-dh2 ansaldo-sva5 breguet-14 bristol-scout bristol-scout-d caproni-ca3 caudron-g3 caudron-g4 handley-page-o400 nieuport-11 nieuport-17 nieuport-28 raf-be12 raf-se5a sopwith-camel sopwith-triplane spad-s13 spad-s7"
+	"aircraft" "all"
 	"objective" "Aerodrome Raid"
 }
 
@@ -238,7 +238,7 @@
 	"origin" "-6000 -2062.5 23.56"
 	"mins" "-375 -187.5 -5"
 	"maxs" "375 187.5 25"
-	"aircraft" "airco-dh2 ansaldo-sva5 breguet-14 bristol-scout bristol-scout-d caproni-ca3 caudron-g3 caudron-g4 handley-page-o400 nieuport-11 nieuport-17 nieuport-28 raf-be12 raf-se5a sopwith-camel sopwith-triplane spad-s13 spad-s7"
+	"aircraft" "all"
 	"objective" "Aerodrome Raid"
 }
 
@@ -341,7 +341,7 @@
 	"origin" "-7500 -3937.5 24.09"
 	"mins" "-375 -187.5 -5"
 	"maxs" "375 187.5 25"
-	"aircraft" "airco-dh2 ansaldo-sva5 breguet-14 bristol-scout bristol-scout-d caproni-ca3 caudron-g3 caudron-g4 handley-page-o400 nieuport-11 nieuport-17 nieuport-28 raf-be12 raf-se5a sopwith-camel sopwith-triplane spad-s13 spad-s7"
+	"aircraft" "all"
 	"objective" "Aerodrome Raid"
 }
 
@@ -441,7 +441,7 @@
 	"origin" "-1687.5 -6562.5 56.27"
 	"mins" "-375 -187.5 -5"
 	"maxs" "375 187.5 25"
-	"aircraft" "albatros-b2 albatros-c3 albatros-d1 albatros-d3 albatros-d5 fokker-d7 fokker-d7f fokker-d8 fokker-dr1 fokker-e3 gotha-g5 halberstadt-d3 pfalz-d3 siemens-schuckert-d4"
+	"aircraft" "all"
 	"objective" "Aerodrome Raid"
 }
 
@@ -544,7 +544,7 @@
 	"origin" "-4500 4312.5 18.77"
 	"mins" "-375 -187.5 -5"
 	"maxs" "375 187.5 25"
-	"aircraft" "albatros-b2 albatros-c3 albatros-d1 albatros-d3 albatros-d5 fokker-d7 fokker-d7f fokker-d8 fokker-dr1 fokker-e3 gotha-g5 halberstadt-d3 pfalz-d3 siemens-schuckert-d4"
+	"aircraft" "all"
 	"objective" "Aerodrome Raid"
 }
 
@@ -647,7 +647,7 @@
 	"origin" "3562.5 -6750 21.48"
 	"mins" "-375 -187.5 -5"
 	"maxs" "375 187.5 25"
-	"aircraft" "albatros-b2 albatros-c3 albatros-d1 albatros-d3 albatros-d5 fokker-d7 fokker-d7f fokker-d8 fokker-dr1 fokker-e3 gotha-g5 halberstadt-d3 pfalz-d3 siemens-schuckert-d4"
+	"aircraft" "all"
 	"objective" "Aerodrome Raid"
 }
 
@@ -747,7 +747,7 @@
 	"origin" "2062.5 6187.5 25.29"
 	"mins" "-375 -187.5 -5"
 	"maxs" "375 187.5 25"
-	"aircraft" "albatros-b2 albatros-c3 albatros-d1 albatros-d3 albatros-d5 fokker-d7 fokker-d7f fokker-d8 fokker-dr1 fokker-e3 gotha-g5 halberstadt-d3 pfalz-d3 siemens-schuckert-d4"
+	"aircraft" "all"
 	"objective" "Aerodrome Raid"
 }
 

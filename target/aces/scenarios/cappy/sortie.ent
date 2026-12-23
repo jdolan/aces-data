@@ -137,7 +137,7 @@
 	"targetname" "air_chuignes"
 	"name" "Air start near Chuignes"
 	"origin" "-4200 150 1400"
-	"aircraft" "airco-dh2 ansaldo-sva5 breguet-14 bristol-scout bristol-scout-d caproni-ca3 caudron-g3 caudron-g4 handley-page-o400 nieuport-11 nieuport-17 nieuport-28 raf-be12 raf-se5a sopwith-camel sopwith-triplane spad-s13 spad-s7"
+	"aircraft" "all"
 	"objective" "Aerodrome Raid"
 }
 
@@ -202,7 +202,7 @@
 	"targetname" "air_dompierre"
 	"name" "Air start near Dompierre"
 	"origin" "4200 150 1400"
-	"aircraft" "albatros-b2 albatros-c3 albatros-d1 albatros-d3 albatros-d5 fokker-d7 fokker-d7f fokker-d8 fokker-dr1 fokker-e3 gotha-g5 halberstadt-d3 pfalz-d3 siemens-schuckert-d4"
+	"aircraft" "all"
 	"objective" "Aerodrome Raid"
 }
 
@@ -269,7 +269,7 @@
 	"origin" "-6821.5 3318.5 524"
 	"mins" "-368.73 -184.36 -5"
 	"maxs" "368.73 184.36 25"
-	"aircraft" "airco-dh2 ansaldo-sva5 breguet-14 bristol-scout bristol-scout-d caproni-ca3 caudron-g3 caudron-g4 handley-page-o400 nieuport-11 nieuport-17 nieuport-28 raf-be12 raf-se5a sopwith-camel sopwith-triplane spad-s13 spad-s7"
+	"aircraft" "all"
 	"objective" "Aerodrome Raid"
 }
 
@@ -342,7 +342,7 @@
 	"origin" "-4977.8 6821.5 688"
 	"mins" "-368.73 -184.36 -5"
 	"maxs" "368.73 184.36 25"
-	"aircraft" "airco-dh2 ansaldo-sva5 breguet-14 bristol-scout bristol-scout-d caproni-ca3 caudron-g3 caudron-g4 handley-page-o400 nieuport-11 nieuport-17 nieuport-28 raf-be12 raf-se5a sopwith-camel sopwith-triplane spad-s13 spad-s7"
+	"aircraft" "all"
 	"objective" "Aerodrome Raid"
 }
 
@@ -415,7 +415,7 @@
 	"origin" "-6637.1 -1474.9 379"
 	"mins" "-368.73 -184.36 -5"
 	"maxs" "368.73 184.36 25"
-	"aircraft" "airco-dh2 ansaldo-sva5 breguet-14 bristol-scout bristol-scout-d caproni-ca3 caudron-g3 caudron-g4 handley-page-o400 nieuport-11 nieuport-17 nieuport-28 raf-be12 raf-se5a sopwith-camel sopwith-triplane spad-s13 spad-s7"
+	"aircraft" "all"
 	"objective" "Aerodrome Raid"
 }
 
@@ -488,7 +488,7 @@
 	"origin" "-6637.1 -3687.3 421"
 	"mins" "-368.73 -184.36 -5"
 	"maxs" "368.73 184.36 25"
-	"aircraft" "airco-dh2 ansaldo-sva5 breguet-14 bristol-scout bristol-scout-d caproni-ca3 caudron-g3 caudron-g4 handley-page-o400 nieuport-11 nieuport-17 nieuport-28 raf-be12 raf-se5a sopwith-camel sopwith-triplane spad-s13 spad-s7"
+	"aircraft" "all"
 	"objective" "Aerodrome Raid"
 }
 
@@ -561,7 +561,7 @@
 	"origin" "6637.1 1290.5 422"
 	"mins" "-368.73 -184.36 -5"
 	"maxs" "368.73 184.36 25"
-	"aircraft" "albatros-b2 albatros-c3 albatros-d1 albatros-d3 albatros-d5 fokker-d7 fokker-d7f fokker-d8 fokker-dr1 fokker-e3 gotha-g5 halberstadt-d3 pfalz-d3 siemens-schuckert-d4"
+	"aircraft" "all"
 	"objective" "Aerodrome Raid"
 }
 
@@ -634,7 +634,7 @@
 	"origin" "4977.8 3502.9 442"
 	"mins" "-368.73 -184.36 -5"
 	"maxs" "368.73 184.36 25"
-	"aircraft" "albatros-b2 albatros-c3 albatros-d1 albatros-d3 albatros-d5 fokker-d7 fokker-d7f fokker-d8 fokker-dr1 fokker-e3 gotha-g5 halberstadt-d3 pfalz-d3 siemens-schuckert-d4"
+	"aircraft" "all"
 	"objective" "Aerodrome Raid"
 }
 
@@ -707,7 +707,7 @@
 	"origin" "4609.1 -3318.5 363"
 	"mins" "-368.73 -184.36 -5"
 	"maxs" "368.73 184.36 25"
-	"aircraft" "albatros-b2 albatros-c3 albatros-d1 albatros-d3 albatros-d5 fokker-d7 fokker-d7f fokker-d8 fokker-dr1 fokker-e3 gotha-g5 halberstadt-d3 pfalz-d3 siemens-schuckert-d4"
+	"aircraft" "all"
 	"objective" "Aerodrome Raid"
 }
 
@@ -780,7 +780,7 @@
 	"origin" "5346.5 -7005.8 562"
 	"mins" "-368.73 -184.36 -5"
 	"maxs" "368.73 184.36 25"
-	"aircraft" "albatros-b2 albatros-c3 albatros-d1 albatros-d3 albatros-d5 fokker-d7 fokker-d7f fokker-d8 fokker-dr1 fokker-e3 gotha-g5 halberstadt-d3 pfalz-d3 siemens-schuckert-d4"
+	"aircraft" "all"
 	"objective" "Aerodrome Raid"
 }
 
