@@ -45,11 +45,15 @@
     { "model": "propeller-right", "hub": [1.621, -2.155, 0.249], "spin": -1, "radius": 1.565 }
   ],
   "mounts": [
-    // the nose gunner
+    // the nose gunner, whose gun he holds on a pillar (scripts/aces/acweapon.py)
     { "gun": "parabellum", "muzzle": [5.42, 0, 0.85], "bearing": [0, 90], "elevation": [-45, 78],
+      "weapon": "nose-gun.obj", "post": "nose-post.obj",
+      "tip": [0.706, 0.001, 0.033], "pivot": [0.179, -0.001, 0.076], "hang": [-30, -30],
       "hitBoxes": [ { "mins": [5.12, -0.3, 0], "maxs": [5.72, 0.3, 1.15] } ] },
-    // the rear gunner
+    // the rear gunner, the same
     { "gun": "parabellum", "muzzle": [1.65, 0, 0.85], "bearing": [122, 152], "elevation": [-45, 78],
+      "weapon": "rear-gun.obj", "post": "rear-post.obj",
+      "tip": [0.706, 0.001, 0.033], "pivot": [0.179, -0.001, 0.076], "hang": [-30, -30],
       "hitBoxes": [ { "mins": [1.35, -0.3, 0], "maxs": [1.95, 0.3, 1.15] } ] }
   ],
   "seats": [

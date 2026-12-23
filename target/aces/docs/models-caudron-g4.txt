@@ -181,3 +181,9 @@ that every livery shares, and a specular map: a PNG whose rgb is the specular co
 whose alpha is the gloss, which the engine reads as a scale of the material's specularity, so that each
 class shines with a highlight of its own. Two rotaries on the wings throw their castor oil aft over the
 wings and the booms. Their engine's texture is shared by both, and laid in the texture.
+
+observer-gun.obj is the Bristol Scout's Lewis from its upper wing (models-bristol-scout.txt), and
+observer-post.obj the Albatros C.III's pivot post and a copy of its observer's ring
+(models-albatros-c3.txt), which scripts/aces/acweapon.py borrows for the observer, as this model has no
+gun or ring for him. Both are under their sources' licence, CC BY-NC-SA 3.0, rather than the GPL of the
+rest of this model, and are separate files.

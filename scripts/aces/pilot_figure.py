@@ -221,9 +221,9 @@ def pose_frame(name, i, n, base):
         return key([(0.0, pilot), (1.0, end)]) if name == 'BOTH_DEATH2' else end
     if name in ('BOTH_DEATH3', 'BOTH_DEAD3'):
         mid = to(gunner, stand=0.6, lean=-15.0, head=(0.0, 25.0, 0.0))
+        # his feet stay on the floor where he stood, so that they do not go out through a short nose
         end = to(lap(gunner, base['lap']['Right'], base['lap']['Left']), stand=0.0, lean=-35.0, head=(0.0, 50.0, -10.0),
-                 curl=15.0, curl_left=15.0, right_elbow=pilot['right_elbow'], left_elbow=pilot['left_elbow'], knees=base['knees_spread'],
-                 feet=pilot['feet'], ankle=pilot['ankle'])
+                 curl=15.0, curl_left=15.0, right_elbow=pilot['right_elbow'], left_elbow=pilot['left_elbow'])
         return key([(0.0, gunner), (0.4, mid), (1.0, end)]) if name == 'BOTH_DEATH3' else end
     if name == 'TORSO_GESTURE':
         up = to(pilot, left=base['wave'], left_elbow=base['wave_elbow'], head=(30.0, -5.0, 0.0), curl_left=0.0)
