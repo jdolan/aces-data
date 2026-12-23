@@ -480,7 +480,7 @@
 {
 	"classname" "func_aerodrome_team2"
 	"targetname" "g2"
-	"name" "Bikschote"
+	"name" "Pilckem"
 	"origin" "-4500 4312.5 18.77"
 	"mins" "-375 -187.5 -5"
 	"maxs" "375 187.5 25"

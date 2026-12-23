@@ -54,7 +54,7 @@ FIELDS = {
     'flanders': [
         ('f1', 1, -6375, 1312.5, 17.54, 350, 'Brielen'), ('f2', 1, -3562.5, -2812.5, 22.82, 15, 'Kruisstraat'),
         ('f3', 1, -6000, -2062.5, 23.56, 8, 'Vlamertinge'), ('f4', 1, -7500, -3937.5, 24.09, 15, 'Dikkebus'),
-        ('g1', 2, -1687.5, -6562.5, 56.27, 165, 'Hollebeke'), ('g2', 2, -4500, 4312.5, 18.77, 190, 'Bikschote'),
+        ('g1', 2, -1687.5, -6562.5, 56.27, 165, 'Hollebeke'), ('g2', 2, -4500, 4312.5, 18.77, 190, 'Pilckem'),
         ('g3', 2, 3562.5, -6750, 21.48, 165, 'Zandvoorde'), ('g4', 2, 2062.5, 6187.5, 25.29, 195, 'Poelcappelle')],
 }[MAP]
 NS = MAP == 'argonne'      # the fields' long axis runs north and south

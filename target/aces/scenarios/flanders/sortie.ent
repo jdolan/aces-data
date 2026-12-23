@@ -516,7 +516,7 @@
 {
 	"classname" "func_aerodrome_team2"
 	"targetname" "g2"
-	"name" "Bikschote"
+	"name" "Pilckem"
 	"origin" "-4500 4312.5 18.77"
 	"mins" "-375 -187.5 -5"
 	"maxs" "375 187.5 25"
@@ -950,8 +950,8 @@
 }
 {
 	"classname" "info_flight"
-	"name" "the raid from Bikschote"
-	"aerodrome" "Bikschote"
+	"name" "the raid from Pilckem"
+	"aerodrome" "Pilckem"
 	"target" "raid_g2_front"
 	"aircraft" "gotha-g5"
 	"count" "2"
