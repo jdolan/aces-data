@@ -925,6 +925,9 @@ Four completes the objective; 20 objective points ends the match."
 	"classname" "misc_hangar"
 	"origin" "-5332.8 6856.5 688"
 	"angle" "0"
+	"model" "models/mapobjects/buildings/hangar/hangar-medium.obj"
+	"mins" "-14.97 -11.36 0"
+	"maxs" "14.97 11.36 10.8"
 }
 
 {
@@ -951,6 +954,9 @@ Four completes the objective; 20 objective points ends the match."
 	"classname" "misc_hangar"
 	"origin" "5332.8 3537.9 442"
 	"angle" "180"
+	"model" "models/mapobjects/buildings/hangar/hangar-medium.obj"
+	"mins" "-14.97 -11.36 0"
+	"maxs" "14.97 11.36 10.8"
 }
 
 {
