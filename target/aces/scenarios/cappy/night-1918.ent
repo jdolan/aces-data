@@ -197,26 +197,27 @@ Closing two completes the objective; 20 objective points ends the match."
 // The raids: each team's night bombers fly in pairs from their field over the front to bomb the other's, and
 // go home. A raid is a scripted flight: its leader flies the route and its wingman flies on it, and the team's
 // fighters that have nothing to fight fly to the bombers and escort them, while the other team's meet them.
-// The Gothas go from Cappy, some 13.5 km, to Bertangles; the Handley Pages from Bertangles to Cappy. Each flies the middle of the lines at 1,800 m, and bombs the field from 1,500.
+// The Gothas go from Cartigny, some 13 km, to Vert Galant; the Handley Pages from Vert Galant to Cartigny. Each
+// crosses the middle of the lines at 1,800 m, and bombs the hangars from 1,500.
 {
 	"classname" "info_waypoint"
 	"targetname" "gotha_front"
-	"target" "gotha_bertangles"
-	"origin" "0 2200 1800"
+	"target" "gotha_vert_galant"
+	"origin" "0 -4200 1800"
 	"spawnflags" "2"
 	"points" "5"
 }
 {
 	"classname" "info_waypoint"
-	"targetname" "gotha_bertangles"
-	"origin" "-6820 3320 1500"
+	"targetname" "gotha_vert_galant"
+	"origin" "-6992 -1475 1500"
 	"spawnflags" "1"
 	"radius" "300"
 }
 {
 	"classname" "info_flight"
 	"name" "the Gotha raid"
-	"aerodrome" "Cappy"
+	"aerodrome" "Cartigny"
 	"target" "gotha_front"
 	"aircraft" "gotha-g5"
 	"count" "2"
@@ -226,22 +227,22 @@ Closing two completes the objective; 20 objective points ends the match."
 {
 	"classname" "info_waypoint"
 	"targetname" "handley_front"
-	"target" "handley_cappy"
-	"origin" "0 2200 1800"
+	"target" "handley_cartigny"
+	"origin" "0 -4200 1800"
 	"spawnflags" "2"
 	"points" "5"
 }
 {
 	"classname" "info_waypoint"
-	"targetname" "handley_cappy"
-	"origin" "6637 1290 1500"
+	"targetname" "handley_cartigny"
+	"origin" "5701 -7006 1500"
 	"spawnflags" "1"
 	"radius" "300"
 }
 {
 	"classname" "info_flight"
 	"name" "the Handley Page raid"
-	"aerodrome" "Bertangles"
+	"aerodrome" "Vert Galant"
 	"target" "handley_front"
 	"aircraft" "handley-page-o400"
 	"count" "2"
