@@ -1,7 +1,7 @@
-The music of Aces: a menu track and the in-match playlist, all in music/aces/. Each is a recording by a
-band of the United States armed forces of a march in the public domain, and each recording is a work of
-the United States federal government, in the public domain in the United States (17 U.S.C. 105). None
-needs attribution; the performers are credited here as a courtesy.
+The music of Aces: a menu track and the in-match playlist, all in music/aces/. Each but Preußens Gloria is a
+recording by a band of the United States armed forces of a march in the public domain, a work of the United
+States federal government, in the public domain in the United States (17 U.S.C. 105). None of those needs
+attribution; the performers are credited here as a courtesy.
 
 The files are the Wikimedia Commons recordings, decoded, loudness-normalised (EBU R128, linear, to the
 integrated loudness of Quetoo's gtdstudio-explore, -15.6 LUFS, with a true peak below -1.5 dBTP), and
@@ -53,5 +53,10 @@ yorckscher-marsch.ogg
   A. Rakers, 2007. -16.7 LUFS, with peaks at full scale, so its loudest, 0.004% of its samples, are limited.
   https://commons.wikimedia.org/wiki/File:Yorckscher_Marsch_-_U.S._Marine_Band.ogg
 
-The nine marches other than the menu track are the in-match playlist, which a level that names no music of
+preussens-gloria.ogg
+  Preußens Gloria, Johann Gottfried Piefke (1871). The Großes Odeon-Orchester, Odeon O-2246 b, 1927, from
+  Wikimedia Commons. -18.0 LUFS; the needle noise at its ends is trimmed.
+  https://commons.wikimedia.org/wiki/File:Preu%C3%9Fens_Gloria.wav
+
+The ten marches other than the menu track are the in-match playlist, which a level that names no music of
 its own plays, shuffled.
