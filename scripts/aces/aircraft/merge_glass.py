@@ -24,7 +24,7 @@ def parse(lines):
     v, vt, vn, faces, mat = [], [], [], [], None
     for line in lines:
         if line.startswith('v '):
-            v.append(line[2:])
+            v.append(' '.join(line.split()[1:4]))    # a baked model's greys are left out
         elif line.startswith('vt '):
             vt.append(line[3:])
         elif line.startswith('vn '):

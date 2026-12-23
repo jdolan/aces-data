@@ -257,7 +257,7 @@ def read_obj(path):
     mat = None
     for line in open(path):
         k, _, rest = line.rstrip('\n').partition(' ')
-        if k == 'v': o.v.append(rest)
+        if k == 'v': o.v.append(' '.join(rest.split()[:3]))    # a baked model's greys are left out
         elif k == 'vt': o.vt.append(rest)
         elif k == 'vn': o.vn.append(rest)
         elif k == 'usemtl':

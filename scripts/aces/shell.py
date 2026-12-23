@@ -349,6 +349,10 @@ def main():
     if stats['agree with vn'] != stats['faces'] or stats['outward'] != stats['faces']:
         fail('some faces face the wrong way')
 
+    sys.path.insert(0, HERE)
+    import acocclusion  # the ambient occlusion of what was written, which writing it dropped
+    acocclusion.one(path)
+
 
 if __name__ == '__main__':
     main()

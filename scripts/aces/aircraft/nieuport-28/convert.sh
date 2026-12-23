@@ -16,3 +16,5 @@ WORK=${ACES_WORK:-${TMPDIR:-/tmp}/nieuport-28}
 "$PYTHON" -I "$Q/scripts/aces/acround.py" nieuport-28
 "$PYTHON" -I "$Q/scripts/aces/acbreak.py" "$WORK/break" nieuport-28
 "$PYTHON" -I "$Q/scripts/aces/acmaterials.py" --authored "$OUT"
+# the ambient occlusion of what ships, last: whatever writes an OBJ again drops it
+"$PYTHON" -I "$Q/scripts/aces/acocclusion.py" nieuport-28
