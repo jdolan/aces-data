@@ -1594,6 +1594,9 @@ The first team to 40 objective points wins. Kills count toward your score, not t
 	"classname" "misc_hangar"
 	"origin" "-7176.5 3213.5 524"
 	"angle" "0"
+	"model" "models/mapobjects/buildings/hangar/hangar-medium.obj"
+	"mins" "-14.97 -11.36 0"
+	"maxs" "14.97 11.36 10.8"
 }
 
 {
@@ -1612,6 +1615,9 @@ The first team to 40 objective points wins. Kills count toward your score, not t
 	"classname" "misc_hangar"
 	"origin" "-7176.5 3423.5 524"
 	"angle" "0"
+	"model" "models/mapobjects/buildings/hangar/hangar-medium.obj"
+	"mins" "-14.97 -11.36 0"
+	"maxs" "14.97 11.36 10.8"
 }
 
 // Cappy hangars
@@ -1632,12 +1638,18 @@ The first team to 40 objective points wins. Kills count toward your score, not t
 	"classname" "misc_hangar"
 	"origin" "6992.1 1325.5 422"
 	"angle" "180"
+	"model" "models/mapobjects/buildings/hangar/hangar-medium.obj"
+	"mins" "-14.97 -11.36 0"
+	"maxs" "14.97 11.36 10.8"
 }
 
 {
 	"classname" "misc_hangar"
-	"origin" "6992.1 1395.5 422"
+	"origin" "6998.6 1395.5 422"
 	"angle" "180"
+	"model" "models/mapobjects/buildings/hangar/hangar-large.obj"
+	"mins" "-22.5 -26 0"
+	"maxs" "22.5 26 12.8"
 }
 
 // Allonville hangars
@@ -1658,6 +1670,9 @@ The first team to 40 objective points wins. Kills count toward your score, not t
 	"classname" "misc_hangar"
 	"origin" "-5332.8 6856.5 688"
 	"angle" "0"
+	"model" "models/mapobjects/buildings/hangar/hangar-medium.obj"
+	"mins" "-14.97 -11.36 0"
+	"maxs" "14.97 11.36 10.8"
 }
 
 {
@@ -1670,8 +1685,11 @@ The first team to 40 objective points wins. Kills count toward your score, not t
 
 {
 	"classname" "misc_hangar"
-	"origin" "-6992.1 -1579.9 379"
+	"origin" "-6998.6 -1579.9 379"
 	"angle" "0"
+	"model" "models/mapobjects/buildings/hangar/hangar-large.obj"
+	"mins" "-22.5 -26 0"
+	"maxs" "22.5 26 12.8"
 }
 
 {
@@ -1684,6 +1702,9 @@ The first team to 40 objective points wins. Kills count toward your score, not t
 	"classname" "misc_hangar"
 	"origin" "-6992.1 -1439.9 379"
 	"angle" "0"
+	"model" "models/mapobjects/buildings/hangar/hangar-medium.obj"
+	"mins" "-14.97 -11.36 0"
+	"maxs" "14.97 11.36 10.8"
 }
 
 {
@@ -1704,12 +1725,18 @@ The first team to 40 objective points wins. Kills count toward your score, not t
 	"classname" "misc_hangar"
 	"origin" "-6992.1 -3722.3 421"
 	"angle" "0"
+	"model" "models/mapobjects/buildings/hangar/hangar-medium.obj"
+	"mins" "-14.97 -11.36 0"
+	"maxs" "14.97 11.36 10.8"
 }
 
 {
 	"classname" "misc_hangar"
 	"origin" "-6992.1 -3652.3 421"
 	"angle" "0"
+	"model" "models/mapobjects/buildings/hangar/hangar-medium.obj"
+	"mins" "-14.97 -11.36 0"
+	"maxs" "14.97 11.36 10.8"
 }
 
 {
@@ -1736,6 +1763,9 @@ The first team to 40 objective points wins. Kills count toward your score, not t
 	"classname" "misc_hangar"
 	"origin" "5332.8 3537.9 442"
 	"angle" "180"
+	"model" "models/mapobjects/buildings/hangar/hangar-medium.obj"
+	"mins" "-14.97 -11.36 0"
+	"maxs" "14.97 11.36 10.8"
 }
 
 {
@@ -1756,6 +1786,9 @@ The first team to 40 objective points wins. Kills count toward your score, not t
 	"classname" "misc_hangar"
 	"origin" "4964.1 -3353.5 363"
 	"angle" "180"
+	"model" "models/mapobjects/buildings/hangar/hangar-medium.obj"
+	"mins" "-14.97 -11.36 0"
+	"maxs" "14.97 11.36 10.8"
 }
 
 {
@@ -1768,6 +1801,9 @@ The first team to 40 objective points wins. Kills count toward your score, not t
 	"classname" "misc_hangar"
 	"origin" "4964.1 -3213.5 363"
 	"angle" "180"
+	"model" "models/mapobjects/buildings/hangar/hangar-medium.obj"
+	"mins" "-14.97 -11.36 0"
+	"maxs" "14.97 11.36 10.8"
 }
 
 // Cartigny hangars
@@ -1776,6 +1812,9 @@ The first team to 40 objective points wins. Kills count toward your score, not t
 	"classname" "misc_hangar"
 	"origin" "5701.5 -7110.8 562"
 	"angle" "180"
+	"model" "models/mapobjects/buildings/hangar/hangar-medium.obj"
+	"mins" "-14.97 -11.36 0"
+	"maxs" "14.97 11.36 10.8"
 }
 
 {
@@ -1792,8 +1831,11 @@ The first team to 40 objective points wins. Kills count toward your score, not t
 
 {
 	"classname" "misc_hangar"
-	"origin" "5701.5 -6900.8 562"
+	"origin" "5708 -6900.8 562"
 	"angle" "180"
+	"model" "models/mapobjects/buildings/hangar/hangar-large.obj"
+	"mins" "-22.5 -26 0"
+	"maxs" "22.5 26 12.8"
 }
 
 // The Albatros C.III sortie: the C.III, the Germans' armed two-seater of the winter, bombed as it spotted. It

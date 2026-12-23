@@ -450,12 +450,12 @@
 	angle(float) : "The way the sock points in calm air, as a calm leaves it" : "0"
 ]
 
-@PointClass color(128 140 102) size(-15 -11.4 0, 15 11.4 11.7) model({ "path": "models/mapobjects/buildings/hangar/hangar.obj" }) = misc_hangar : "Aces: a canvas hangar at an aerodrome, which the scenario stands, and not the map: the map compiles in only the buildings whose box hulls it needs. The game makes it solid, as a box that does not turn, the box about the hangar's footprint turned to its angle, so that an aircraft that strikes it crashes, and shots and bombs stop on it; it can not be harmed. The client game draws its model. Stand it at the back of a field, its doors toward the field, at an angle of 0, 90, 180 or 270 degrees, where its box is no larger than the hangar: at another angle the box, which does not turn, holds the hangar's corners, and is larger."
+@PointClass color(128 140 102) size(-15 -11.4 0, 15 11.4 8.1) model({ "path": "models/mapobjects/buildings/hangar/hangar.obj" }) = misc_hangar : "Aces: a timber hangar at an aerodrome, which the scenario stands, and not the map: the map compiles in only the buildings whose box hulls it needs. The game makes it solid, as a box that does not turn, the box about the hangar's footprint turned to its angle, so that an aircraft that strikes it crashes, and shots and bombs stop on it; it can not be damaged. The client game draws its model. It comes in three sizes, each its model and its box: hangar.obj (8.1 m to the ridge, the default), hangar-medium.obj (10.8 m, mins -14.97 -11.36 0, maxs 14.97 11.36 10.8) and hangar-large.obj (45 by 52 m, for the bombers, mins -22.5 -26 0, maxs 22.5 26 12.8). aces-data's scripts/aces/place_hangars.py gives each field its sizes. Stand it at the back of a field, its doors toward the field, at an angle of 0, 90, 180 or 270 degrees, where its box is no larger than the hangar: at another angle the box, which does not turn, holds the hangar's corners, and is larger."
 [
 	angle(float) : "The way its doors face, in degrees" : "0"
 	model(string) : "The hangar" : "models/mapobjects/buildings/hangar/hangar.obj"
 	mins(string) : "Its box, about its origin as it faces east" : "-14.97 -11.36 0"
-	maxs(string) : "Its box, about its origin as it faces east" : "14.97 11.36 11.7"
+	maxs(string) : "Its box, about its origin as it faces east" : "14.97 11.36 8.1"
 ]
 
 @PointClass base(Targetname) color(40 120 40) size(-8 -8 -8, 8 8 8) = target_speaker : "Plays a sound each time it is used, or in loop if requested. Use this entity only when a sound must be triggered by another entity. For ambient sounds, use the client-side version, misc_sound."
