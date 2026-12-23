@@ -2,7 +2,7 @@
 #
 #   make            writes each map into $(MAPS_DIR), its chart and masks into $(GAME)/charts/<map>, and its ground
 #                   in each season into $(GAME)/textures/<map>
-#   make <map>      does so for one map: cappy, verdun, argonne, vosges or flanders
+#   make <map>      does so for one map: cappy, verdun, argonne, vosges, flanders or st-mihiel
 #   make bsp        makes them all, then compiles each and packs it into $(GAME)/map-<map>.pk3, as make does in the
 #                   repository's root
 #
@@ -30,7 +30,7 @@ GROUND_PIXELS ?= 4096
 # the chart is an image of the whole terrain
 CHART_PIXELS ?= 4096
 
-MAPS = cappy verdun argonne vosges flanders
+MAPS = cappy verdun argonne vosges flanders st-mihiel
 SEASONS = spring summer autumn winter
 
 # terrainfu is a package in the tools directory, which PYTHONPATH puts first so that it finds mapfile there too
@@ -159,7 +159,7 @@ flanders_Z = 0 100
 flanders_GROUND = --cell 184
 flanders_TERRAIN = --cell 184 --tolerance 4 --finest 23 --shore 12 --shore-width 6 --base -64 --sky-box 6000 \
 	--water-margin 2
-flanders_RUINS = --city-density 0.35 --village-density 0.9 --farm-density 0 --village 247 -2069 \
+flanders_RUINS = --city $(IMAGES_DIR)/flanders-city.png --city-density 0.35 --village-density 0.9 --farm-density 0 --village 247 -2069 \
 	--village -1233 -3493 --village -1338 445 --village -2464 -333 --village -2042 -1001 --village -5804 3374 \
 	--village -2814 3561 --village 0 2559 --village 704 -222 --village 3322 847 --village -3383 -6151 \
 	--village -4651 -5338 --village -1540 5373
@@ -178,6 +178,41 @@ flanders_BUILDINGS = --city-density 0 --village -8394 -1195 --village -8093 2265
 	--keep-out -2042 -1001 350 --keep-out -5804 3374 350 --keep-out -2814 3561 350 --keep-out 0 2559 350 \
 	--keep-out 704 -222 350 --keep-out 3322 847 350 --keep-out -3383 -6151 350 --keep-out -4651 -5338 350 \
 	--keep-out -1540 5373 350
+
+# st-mihiel: the salient as it stood on 11 September 1918, 18 km across, from the surveys that
+# target/aces/docs/maps-st-mihiel.txt credits, as argonne is, with what has been made since 1918 painted out of the
+# ground, the lake of Madine and the high-speed railway above all. St-Mihiel is its painted city. The villages within
+# about a kilometre of the front are ruins, and the whole ones are kept off a strip along it
+st-mihiel_NAME = St-Mihiel
+st-mihiel_SIZE = 18000
+st-mihiel_HALF = 9000
+st-mihiel_Z = 150 450
+st-mihiel_XCF = --heightmap-pixels 4096
+st-mihiel_FRONT = --pixels 4096
+st-mihiel_GROUND = --cell 120
+st-mihiel_TERRAIN = --cell 188 --tolerance 6 --finest 23 --shore 23 --shore-width 6 --base 86 --sky-box 6000 \
+	--water-margin 2 --water-river-depth 5
+st-mihiel_RUINS = --village-radius 180 --village-density 0.9 --farm-density 0 --village -5733 3739 \
+	--village -3829 5501 --village -5224 8563 --village -5738 -4573 --village 676 -6136 --village -6605 -4835 \
+	--village 2969 -4427 --village 8319 -5013 --village -8439 -116
+st-mihiel_BUILDINGS = --city-density 0.1 --village-radius 180 --village -8876 1730 --village -8281 3907 \
+	--village -2750 5374 --village -1007 2484 --village -8566 6923 --village -759 7904 --village -582 -7507 \
+	--village -3363 -8379 --village -6458 -2309 --village -6077 -2484 --village -7399 -6957 --village -7065 -1379 \
+	--village 5445 7825 --village 6510 -2210 --village 1944 -4240 --village 2779 6133 --village 608 4149 \
+	--village 2567 -422 --village 6605 -7399 --village 2228 -1470 --village 4870 2452 --village 3181 659 \
+	--village -2680 3502 --village 715 837 --keep-out -3659 9732 750 --keep-out -3904 8898 750 \
+	--keep-out -4148 8064 750 --keep-out -4393 7230 750 --keep-out -4760 6452 750 --keep-out -5126 5674 750 \
+	--keep-out -5493 4896 750 --keep-out -5860 4118 750 --keep-out -6227 3340 750 --keep-out -6595 2599 750 \
+	--keep-out -6962 1858 750 --keep-out -7329 1117 750 --keep-out -7697 376 750 --keep-out -8064 -364 750 \
+	--keep-out -8431 -1105 750 --keep-out -8212 -1745 750 --keep-out -7993 -2385 750 --keep-out -7774 -3024 750 \
+	--keep-out -7555 -3664 750 --keep-out -6767 -4026 750 --keep-out -5979 -4389 750 --keep-out -5191 -4751 750 \
+	--keep-out -4402 -5113 750 --keep-out -3669 -5280 750 --keep-out -2935 -5447 750 --keep-out -2202 -5614 750 \
+	--keep-out -1468 -5781 750 --keep-out -734 -5948 750 --keep-out -1 -6116 750 --keep-out 880 -5982 750 \
+	--keep-out 1760 -5848 750 --keep-out 2641 -5714 750 --keep-out 3521 -5581 750 --keep-out 4401 -5447 750 \
+	--keep-out 5135 -5424 750 --keep-out 5869 -5401 750 --keep-out 6602 -5378 750 --keep-out 7336 -5355 750 \
+	--keep-out 8070 -5332 750 --keep-out 8803 -5145 750 --keep-out 9536 -4959 750 --keep-out -5733 3739 350 \
+	--keep-out -3829 5501 350 --keep-out -5224 8563 350 --keep-out -5738 -4573 350 --keep-out 676 -6136 350 \
+	--keep-out -6605 -4835 350 --keep-out 2969 -4427 350 --keep-out 8319 -5013 350 --keep-out -8439 -116 350
 
 # the manifest of the ruins alone, which a map's _RUINS pass stands
 RUINS = $(IMAGES_DIR)/ruins.json
@@ -233,7 +268,7 @@ $(MAPS_DIR)/$(1).map: $(IMAGES_DIR)/$(1)-heightmap.png $(IMAGES_DIR)/$(1)-terrai
 	--key _tb_def "external:../scripts/Aces.fgd" --key message "$$($(1)_NAME)" --key games aces --key sky miramar \
 	--key ambient 0.05 --key fog_edge 900 --key fog_horizon "4096 8192" --key trace_epsilon 0.01 --key voxels 0 \
 	--key chart_bounds "-$$($(1)_HALF) -$$($(1)_HALF) $$($(1)_HALF) $$($(1)_HALF)" \
-	$(if $($(1)_RUINS),| $$(SCENERYFU) --buildings $$(RUINS) --terrain $$(IMAGES_DIR)/$(1)-terrain.png --city $$(IMAGES_DIR)/$(1)-city.png --fields $$(GAME)/scenarios/$(1)/sortie.ent --max-slope 15 --margin 50 --seed 7 $$($(1)_RUINS)) \
+	$(if $($(1)_RUINS),| $$(SCENERYFU) --buildings $$(RUINS) --terrain $$(IMAGES_DIR)/$(1)-terrain.png --fields $$(GAME)/scenarios/$(1)/sortie.ent --max-slope 15 --margin 50 --seed 7 $$($(1)_RUINS)) \
 	| $$(SCENERYFU) --buildings $(BUILDINGS) --terrain $(IMAGES_DIR)/$(1)-terrain.png --city $(IMAGES_DIR)/$(1)-city.png \
 	--fields $(GAME)/scenarios/$(1)/sortie.ent \
 	--max-slope 15 --margin 50 --yard-density 0.25 --weight shed 0.5 1 --seed 6 $$($(1)_BUILDINGS) \

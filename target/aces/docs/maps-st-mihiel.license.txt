@@ -1,0 +1,8 @@
+Licence Ouverte / Open Licence, version 2.0, of Etalab, under which IGN publishes the RGE ALTI and the BD TOPO.
+It allows the data to be reused, changed and shared, commercially or not, on condition that its source is
+credited: its producer, and the date of its last update.
+
+Source: IGN, RGE ALTI and BD TOPO, as the Géoplateforme served them on 2026-12-23; the BD TOPO last updated
+2026-09-18.
+
+https://www.etalab.gouv.fr/licence-ouverte-open-licence/

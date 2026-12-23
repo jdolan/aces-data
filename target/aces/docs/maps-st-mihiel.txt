@@ -1,0 +1,27 @@
+St-Mihiel, maps/st-mihiel.bsp, is 18 km of the St-Mihiel salient: the town on the Meuse, the wooded heights of the
+Meuse east of it, the butte of Montsec, and the ponds of the plain of the Woevre. It is drawn from the surveys of IGN,
+France's national mapping agency, as they are today, painted into the layers of st-mihiel.xcf and built from them.
+
+Its ground is IGN's RGE ALTI, the terrain model of 1 m, fetched from the Géoplateforme's map service,
+https://data.geopf.fr/wms-r, layer ELEVATION.ELEVATIONGRIDCOVERAGE.HIGHRES, on 2026-12-23, on the service's own grid of
+latitude and longitude, and laid bilinearly onto the map's square: 18 km about the point (892740, 6870988) of
+Lambert-93, turned 1.91 degrees so that up is true north.
+
+Its woods, roads, water, town and villages are drawn from IGN's BD TOPO, fetched from the Géoplateforme's feature
+service, https://data.geopf.fr/wfs/ows, on the same day, its features last updated 2026-09-18:
+
+  the woods, from its zones of vegetation, by their kind;
+  the roads, from its sections of road of importance 1 to 4, and the villages' streets within them;
+  the water, from its surfaces of water and its ponds of 0.3 ha or more, and the Meuse and the larger streams along
+    their courses;
+  the town and the villages, from where their houses stand densest, and at their churches.
+
+The map is not the land as IGN surveys it. The lake of Madine, made in the 1970s, is left out, and the ground where it
+lies is filled from its shores; the high-speed railway across the north is taken out of the ground. Its eight airfields
+are levelled; its front is painted, and the woods cleared from it; and its buildings are aces's own models, in ruins
+near the lines. Its roads, woods and villages are today's.
+
+The front is drawn by hand through the line the armies held until 12 September 1918: from Les Éparges down to the west
+of St-Mihiel, and east by Apremont, Seicheprey and Flirey. It is not a survey of the trenches.
+
+docs/maps-st-mihiel.license.txt gives the licence of IGN's data, under which the map is shared.
