@@ -1048,7 +1048,26 @@ def livery_skins(aircraft, skin):
     return [(name, skins[skin]) for name, skins in lr.LIVERIES.items() if skin in skins], lr, default.get(skin)
 
 
-def update_tints(directory, aircraft, skin, material, specularity):
+def write_also(directory, aircraft, material, spec, liveries):
+    """The materials that the recipe's `also` names, which wear the skin under another name for faces that take a
+    finish of their own: each a copy of the skin's material, and of its liveries', with its own values. The values
+    of its `finish`, as tuned by eye, stand over what was computed for the skin's own material."""
+    finishes = dict(spec.get('also', {}))
+    if spec.get('finish'):
+        finishes[material] = spec['finish']
+    for other, finish in finishes.items():
+        for livery in [None] + list(liveries):
+            suffix = '-%s' % livery if livery else ''
+            text = open(os.path.join(directory, material + suffix + '.mat')).read()
+            block = am.BLOCK.search(text)
+            body = block.group(1)
+            for key, value in finish.items():
+                body = am.set_key(body, key, am.fmt(value))
+            with open(os.path.join(directory, other + suffix + '.mat'), 'w') as f:
+                f.write(text[:block.start(1)] + body + text[block.end(1):])
+
+
+def update_tints(directory, aircraft, skin, material, specularity, others=()):
     """The materials that share the skin's maps, as a tinted copy does (brushed_alloy_ccb24c takes
     brushed_alloy's), or wear the skin itself under another name (the D.IV's propeller wears its
     engine's): their shine is the skin's specular map's, so its hardness and specularity."""
@@ -1063,7 +1082,7 @@ def update_tints(directory, aircraft, skin, material, specularity):
         vals = am.block_values(body)
         base = os.path.basename(vals.get('diffusemap', ''))
         name = os.path.basename(path)[:-len('.mat')]
-        if name == material or name.startswith(material + '-'):
+        if any(name == m or name.startswith(m + '-') for m in (material,) + tuple(others)):
             continue
         if vals.get('specularmap') != spec_key and not (base == skin and 'specularmap' not in vals):
             continue
@@ -1171,7 +1190,8 @@ def build_skin(recipe, skin, record):
                       spec_name=spec_name)
         rec[livery or 'default'] = dict(spec_mean=round(float(sp[used].mean()), 3),
                                         gloss_median=round(float(np.median(gl[used])), 1))
-    update_tints(td, aircraft, skin, material, specularity)
+    update_tints(td, aircraft, skin, material, specularity, tuple(spec.get('also', {})))
+    write_also(td, aircraft, material, spec, [livery for livery, _ in entries if livery and livery != worn])
     rec['specularity'] = specularity
     rec['classes'] = {NAMES[i]: round(float((cls == i).mean()), 4) for i in sorted(set(np.unique(cls)) - {0})}
     print('%s: %dx%d, %d liveries, specularity %g; %s' % (
@@ -1190,7 +1210,8 @@ def write_skins(recipe, liveries):
             if skin not in recipe.SKINS:
                 fail('livery %s repaints %s, which the recipe has no classes for' % (livery, skin))
             m = skin_material(recipe.SKINS[skin], skin)
-            lines.append('aircraft/%s/%s,aircraft/%s/%s-%s' % (recipe.AIRCRAFT, m, recipe.AIRCRAFT, m, livery))
+            for name in [m] + list(recipe.SKINS[skin].get('also', {})):
+                lines.append('aircraft/%s/%s,aircraft/%s/%s-%s' % (recipe.AIRCRAFT, name, recipe.AIRCRAFT, name, livery))
         with open(os.path.join(td, livery + '.skin'), 'w') as f:
             f.write('# %s\n%s\n' % (lr.ABOUT[livery], '\n'.join(lines)))
     # the livery the default wears has no skin of its own: one it had before it was worn is stale

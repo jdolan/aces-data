@@ -580,7 +580,7 @@ def steady_mpp(mpp, mask, spread=2.0):
     return out
 
 
-def steady_span(pos, mask, axis, tol=0.02, min_island=20000, mirror=False):
+def steady_span(pos, mask, axis, tol=0.02, min_island=20000, mirror=False, whole=False):
     """`pos` with each island's span coordinate made one smooth surface over the island. A texel's
     position is that of one of the faces that cover it (acmaterials.places), and where faces overlap in the texture (a
     stabiliser and its elevator, mapped over one another a few centimetres apart; a fitting's fan of
@@ -608,7 +608,7 @@ def steady_span(pos, mask, axis, tol=0.02, min_island=20000, mirror=False):
             c = np.linalg.lstsq(A[keep], z[keep], rcond=None)[0]
             res = np.abs(A @ c - z)
             keep = res < tol
-        bad = ~keep
+        bad = np.ones(len(z), bool) if whole else ~keep     # whole: no jump within the tolerance is kept either
         out[ys[bad], xs[bad], k] = (A @ c)[bad]
     return out
 
@@ -616,7 +616,7 @@ def steady_span(pos, mask, axis, tol=0.02, min_island=20000, mirror=False):
 def rib_height(pos, mpp, mask, rs):
     """The rib set's height, in metres, at the texels in `mask` (acmaterials.profile)."""
     if rs.get('steady'):
-        pos = steady_span(pos, mask, rs['span'], mirror=rs.get('mirror', False))
+        pos = steady_span(pos, mask, rs['span'], mirror=rs.get('mirror', False), whole=rs['steady'] == 'whole')
     P = {a: pos[..., k][mask] for a, k in AXES.items()}
     soft = np.maximum(rs.get('tape_soft', 0.003), 1.5 * mpp[mask])
     hgt = np.zeros(mask.shape, np.float32)

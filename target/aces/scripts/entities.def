@@ -421,7 +421,7 @@
  seed : The seed of the tiles (default 0).
  density : The share of the tries that make a clump where the mask is full, from 0 to 1, before cg_grassDensity (default 1).
  spacing : The distance, in metres, between the tries, which each stand at a random point of a square of that edge, so that it is also the spacing of the clumps at full density (default 2).
- height : The least and greatest heights the clumps stand, in metres (default 0.25 0.6).
+ height : The least and greatest heights the clumps stand, in metres, on an aerodrome's field, which is mown; anywhere else they stand twice as tall (default 0.25 0.6).
  max_slope : The steepest ground, in degrees, a clump stands on (default 45).
  scale : The world units in a metre (default the game module's: 1 in aces, whose units are metres).
 */

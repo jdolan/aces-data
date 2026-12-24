@@ -1,6 +1,6 @@
 {
 	diffusemap aircraft/albatros-c3/gunbarrelholes
-	roughness 0
+	roughness 1
 	hardness 2.5
 	specularity 2
 	surface "alpha_test"

@@ -6,15 +6,15 @@
    "wood": 0.0199
   },
   "default": {
-   "gloss_median": 14.2,
+   "gloss_median": 14.3,
    "spec_mean": 0.107
   },
   "nungesser": {
-   "gloss_median": 14.2,
+   "gloss_median": 14.3,
    "spec_mean": 0.107
   },
   "rfc": {
-   "gloss_median": 14.2,
+   "gloss_median": 14.3,
    "spec_mean": 0.107
   },
   "specularity": 3.25
@@ -52,15 +52,15 @@
   },
   "default": {
    "gloss_median": 18.1,
-   "spec_mean": 0.198
+   "spec_mean": 0.202
   },
   "nungesser": {
    "gloss_median": 18.1,
-   "spec_mean": 0.198
+   "spec_mean": 0.202
   },
   "rfc": {
    "gloss_median": 18.1,
-   "spec_mean": 0.198
+   "spec_mean": 0.202
   },
   "specularity": 3.25
  },

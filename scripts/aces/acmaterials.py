@@ -544,10 +544,17 @@ def places(directory, faces, materials, w, h, max_uv_span=None):
         used[u] = True
 
     lay(faces, over=False)
+    # a thin surface doubled back to back in another part's OBJ, as a wing's centre section in the fuselage's,
+    # takes its upper side, as the wings do
+    up = faces.N[:, 1] / np.maximum(np.linalg.norm(faces.N, axis=1), 1e-300)
+    p, n, _, u = flat(subset(faces, up > 0.5))
+    q, _, _, under = flat(subset(faces, up < -0.5))
+    twin = u & under & (np.linalg.norm(p - q, axis=-1) <= DOUBLED) & (np.linalg.norm(p - pos, axis=-1) <= DOUBLED)
+    nrm[twin] = n[twin]
     doubled, upper = np.zeros((h, w), bool), np.zeros((h, w, 3), np.float32)
     surface = np.zeros((h, w, 3), np.float32)      # the way the part whose surface a texel is faces
     wings = np.zeros((h, w), bool)                 # whether that part is a wing, else of the tail
-    for name in ('rudder', 'elevator', 'tail', 'wing-right', 'wing-left'):
+    for name in ('rudder', 'elevator', 'tail', 'aileron-right', 'aileron-left', 'wing-right', 'wing-left'):
         part = parts(name)
         if not len(part):
             continue
@@ -556,7 +563,7 @@ def places(directory, faces, materials, w, h, max_uv_span=None):
         facing = part.N[:, across] / np.maximum(np.linalg.norm(part.N, axis=1), 1e-300)
         lay(subset(part, np.abs(facing) > 0.5), over=True)
         covered = flat(subset(part, np.abs(facing) > 0.5))[3]
-        surface[covered], wings[covered] = np.eye(3)[across], name.startswith('wing')
+        surface[covered], wings[covered] = np.eye(3)[across], name.startswith(('wing', 'aileron'))
         p, n, m, u = flat(subset(part, facing > 0.5))
         apart = np.linalg.norm(p - pos, axis=-1) > DOUBLED
         take = u & apart

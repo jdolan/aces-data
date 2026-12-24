@@ -1,6 +1,6 @@
 {
 	diffusemap aircraft/albatros-c3/avici_1
-	roughness 0
+	roughness 2.18
 	hardness 2.5
-	specularity 2
+	specularity 3.07
 }

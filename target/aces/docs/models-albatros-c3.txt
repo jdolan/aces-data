@@ -98,3 +98,7 @@ shifts the upper wing's panel inboard of each aileron's slot back into step, and
 tailplane's and elevator's mapping, whose fan of triangles lay over itself; convert.sh runs both before anything
 is baked. paint_out.py, run by upscale.sh, paints out the 45 cm of each painted aileron, and its slot, that run
 in past the model's own.
+
+2026-12-24. The wing radiator, which drew its frame and core from a corner of avici_1, has its own textures by
+scripts/aces/aircraft/albatros-c3/radiator.py: radiator, a finned core in a riveted frame on its core faces, and
+radiator_case on the header tank, sides and filler cap. The ring sight's card is gunmetal (scripts/aces/acringsight.py).

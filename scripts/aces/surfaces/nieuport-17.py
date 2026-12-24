@@ -64,7 +64,7 @@ SKINS = {
             dict(RIDGE, name='upper wing', objects=r'^upper wing$', span='z', stations=N17_UPPER, steady=True),
             dict(RIDGE, name='lower wing', objects=r'^lower wing$', span='z', stations=N17_LOWER, steady=True),
             dict(RIDGE, name='tailplane', objects=r'^tailplane$', span='z', mirror=True, spacing=0.19,
-                 offset=0.17, steady=True, strength=TAIL_STRENGTH),
+                 offset=0.17, steady='whole', strength=TAIL_STRENGTH),
         ],
     ),
     'fuso': dict(
@@ -115,5 +115,6 @@ MATERIALS = [
     (r'panel|clock', dict(hardness=2.0, specularity=2.0)),
     (r'propeller', dict(hardness=2.5, specularity=2.0)),
     (r'screen_glass', dict(hardness=3.0, specularity=6.0)),
+    (r'shade', dict(hardness=0.0, specularity=1.0)),       # mend.py's, which only darkens
     COAMING,
 ]

@@ -354,7 +354,7 @@
 	seed(integer) : "The seed of the tiles" : 0
 	density(float) : "The share of the tries that make a clump where the mask is full, from 0 to 1, before cg_grassDensity" : "1"
 	spacing(float) : "The distance, in metres, between the tries; also the spacing of the clumps at full density" : "2"
-	height(string) : "The least and greatest heights the clumps stand, in metres" : "0.25 0.6"
+	height(string) : "The least and greatest heights the clumps stand, in metres, on an aerodrome's field, which is mown; anywhere else they stand twice as tall" : "0.25 0.6"
 	max_slope(float) : "The steepest ground, in degrees, a clump stands on" : "45"
 	scale(float) : "The world units in a metre (default the game module's: 1 in aces, whose units are metres)"
 ]

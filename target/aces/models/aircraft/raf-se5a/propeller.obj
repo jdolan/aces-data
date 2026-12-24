@@ -795,6 +795,7 @@ vn 0.33188 -0.72560 0.60280
 vn 0.39959 -0.76226 0.50920
 vn 0.42744 -0.68932 0.58491
 usemtl aircraft/raf-se5a/texture
+usemtl aircraft/raf-se5a/texture_wood
 f 1/1/1 2/2/2 3/3/3
 f 2/2/2 1/1/1 4/4/4
 f 4/4/4 5/5/5 2/2/2

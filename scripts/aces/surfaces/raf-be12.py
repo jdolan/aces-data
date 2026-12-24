@@ -84,7 +84,8 @@ MATERIALS = [
     (r'lewis3', dict(hardness=3.0, specularity=2.5)),
     (r'instruments|alt|asi|tach|compass|compassdisc', dict(hardness=2.0, specularity=2.0)),
     # the small fittings' textures: the magneto's and the sight's ring
-    (r'earlyblimp|ringsight', dict(hardness=2.5, specularity=2.0)),
+    (r'ringsight', dict(hardness=1.0, specularity=2.0)),            # black (acringsight.py)
+    (r'earlyblimp', dict(hardness=2.5, specularity=2.0)),
     # the Vickers', as the S.E.5a's are
     (r'wood1(_[0-9a-f]{6})?', dict(hardness=2.5, specularity=2.0, normalmap='wood1', specularmap='wood1')),
     (r'brushed_alloy(_[0-9a-f]{6})?', dict(hardness=4.0, specularity=3.0, normalmap='brushed_alloy',
