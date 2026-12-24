@@ -1480,6 +1480,7 @@ vn 1.00000 -0.00084 -0.00145
 vn 1.00000 -0.00041 -0.00160
 vn 1.00000 -0.00029 -0.00165
 usemtl aircraft/raf-se5a/texture
+usemtl aircraft/raf-se5a/texture_cowl
 f 1/1/1 2/2/2 3/3/2
 f 2/2/2 1/1/1 4/4/3
 f 5/5/4 4/4/3 1/1/1
