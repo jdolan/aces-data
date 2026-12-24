@@ -57,13 +57,13 @@ def air_start(team, target, name, x, y, z, aircraft, yaw, spawns=4):
     return text
 
 
-def flight(name, aerodrome, aircraft, count, ai='', route=None, delay=0):
+def flight(name, aerodrome, aircraft, count, ai='', route=None, delay=0, **extra):
     keys = dict(name=name, aerodrome=aerodrome, aircraft=aircraft, count=count, delay=delay, respawn=-1)
     if ai:
         keys['ai'] = ai
     if route:
         keys['target'] = route[0]
-    return ent('info_flight', **keys)
+    return ent('info_flight', **keys, **extra)
 
 
 def route(prefix, points, loop=True):
@@ -402,6 +402,124 @@ far east and it is a long way back.''',
     + ent('misc_balloon_team2', origin='3600 -5200 1500', angle=170, height=800)
     + ent('misc_balloon_team2', origin='3600 3200 1500', angle=170, height=800),
 ], parts=('_world', '_landmarks', '_ambience', '_vegetation'), flak=True)
+
+
+# 7 June 1917: Messines, with No. 10 (Naval)'s Black Flight
+
+MISSIONS['campaign-britain-1917-06-07'] = dict(map='flanders', header='''// Flanders, 7 June 1917: a mission of the British campaign, on flanders, and a big one.
+//
+// At ten past three on the 7th of June 1917 the British fired the mines under the Messines ridge and took it. No. 10
+// (Naval) Squadron, at Droglandt, west of this map, flew Sopwith Triplanes in the battle, and its B Flight, Raymond
+// Collishaw's, all Canadians, painted theirs black: the Black Flight, with Reid's Black Roger, Sharman's Black Death,
+// Alexander's Black Prince and Nash's Black Sheep. Collishaw's own was Black Maria, the
+// Triplane as modelled.
+//
+// The player, lent to Naval Ten, flies Nash's aircraft beside the others, holds the air over St Eloi, the north shoulder
+// of the attack, for three minutes, shoots down two of the enemy and lands. The mission, the flights and their times are
+// ours, and the ridge itself lies south of the map. Both armies' guns are firing.
+''', body=lambda: [
+    worldspawn('Messines: 7 June 1917', '''The mines went up at ten past three, and our
+infantry are on Messines ridge. Naval Ten has
+borrowed you for Collishaw's Black Flight.
+Nash is grounded: you fly his Black Sheep.
+Keep the Germans off our spotters. Hold the air
+over St Eloi for three minutes, shoot down two,
+and land.''',
+               dict(time_limit=25, season='summer', time='05:00', sky='clear', wind_speed=4, wind_angle=0, wind_gust=1,
+                    wind_turbulence=0.7, clouds=0.25, cloud_base=2100, cloud_top=2700, cloud_seed=607),
+               mission_objective='St Eloi', mission_downs=2, mission_home=1, mission_livery='black-sheep'),
+    ent('func_objective', name='St Eloi', count=3)
+    + ent('func_cap', name='St Eloi', origin='-2800 -5200 1700', radius=1500, height=2200, objective='St Eloi')
+    + '// the player starts in the air with the Black Flight behind Ypres, and lands at Vlamertinge or any field of ours\n'
+    + air_start('team1', 'black_flight', 'Air start, B Flight', -5800, -3000, 1800, 'sopwith-triplane', 340, 5),
+    aerodromes('flanders', {'f3': 'sopwith-triplane'}),
+    '// the Black Flight, A Flight of Naval Ten, No. 56\'s S.E.5s and No. 1\'s Nieuports, which all hunt\n'
+    + air_start('team1', 'a_flight', 'Air start, A Flight', -6500, -600, 2200, 'sopwith-triplane', 340, 4)
+    + air_start('team1', 'no_56', 'Air start, No. 56', -7000, -5000, 2400, 'raf-se5a', 0, 4)
+    + air_start('team1', 'no_1', 'Air start, No. 1', -6600, 1400, 2000, 'nieuport-17', 320, 4)
+    + flight('the Black Flight', 'Air start, B Flight', 'sopwith-triplane', 4, 'Collishaw Reid Sharman Alexander')
+    + flight('A Flight, Naval Ten', 'Air start, A Flight', 'sopwith-triplane', 4, ' '.join(['airmen-britain'] * 4))
+    + flight('No. 56', 'Air start, No. 56', 'raf-se5a', 4, ' '.join(['airmen-britain'] * 4), delay=120)
+    + flight('No. 1', 'Air start, No. 1', 'nieuport-17', 4, ' '.join(['airmen-britain'] * 4), delay=240),
+    '// the machines that spot for our guns on the ridge\n'
+    + air_start('team1', 'spotters', 'Air start, the spotters', -6000, -5600, 1000, 'raf-be12', 0, 3)
+    + flight('the spotters', 'Air start, the spotters', 'raf-be12', 3, ' '.join(['airmen-britain'] * 3), path('ridge'))
+    + route('ridge', [(-3600, -5600, 1000, SPOT), (-3200, -6600, 900), (-4600, -5000, 1000, SPOT)]),
+    '// the German scouts, which come over the salient and up from the south-east, and hunt\n'
+    + air_start('team2', 'jasta_8', 'Air start, Jasta 8', 2600, -4800, 2200, 'albatros-d3', 180)
+    + air_start('team2', 'jasta_18', 'Air start, Jasta 18', 1000, -7000, 2500, 'albatros-d3', 150)
+    + air_start('team2', 'halberstadts', 'Air start, the Halberstadts', 4200, -1800, 2300, 'halberstadt-d3', 200)
+    + air_start('team2', 'jasta_4', 'Air start, the last scouts', 4800, 1400, 2500, 'albatros-d3', 210)
+    + flight('Jasta 8', 'Air start, Jasta 8', 'albatros-d3', 4, ' '.join(['airmen-germany'] * 4), delay=20)
+    + flight('Jasta 18', 'Air start, Jasta 18', 'albatros-d3', 4, ' '.join(['airmen-germany'] * 4), delay=90)
+    + flight('the Halberstadts', 'Air start, the Halberstadts', 'halberstadt-d3', 4, ' '.join(['airmen-germany'] * 4),
+             delay=200)
+    + flight('the last scouts', 'Air start, the last scouts', 'albatros-d3', 4, ' '.join(['airmen-germany'] * 4),
+             delay=330),
+    '// their two-seaters, which come to see how far we are on, and one high up\n'
+    + air_start('team2', 'two_seaters', 'Air start, the two-seaters', 400, -6600, 1200, 'albatros-c3', 180, 3)
+    + air_start('team2', 'rumplers', 'Air start, the Rumplers', 5600, -3600, 3400, 'rumpler-c4', 180, 2)
+    + flight('the two-seaters', 'Air start, the two-seaters', 'albatros-c3', 3, ' '.join(['airmen-germany'] * 3),
+             path('look'))
+    + flight('the Rumplers', 'Air start, the Rumplers', 'rumpler-c4', 2, ' '.join(['airmen-germany'] * 2),
+             path('high'), 300)
+    + route('look', [(-2400, -5200, 1200, SPOT), (-1400, -6400, 1200), (600, -4800, 1300)])
+    + route('high', [(-2400, -3600, 3400), (-4800, -1600, 3400), (-1000, -1000, 3400)])
+    + ent('misc_balloon_team1', origin='-6200 -4200 1000', angle=190, height=700)
+    + ent('misc_balloon_team1', origin='-6200 2000 1000', angle=190, height=700)
+    + ent('misc_balloon_team2', origin='1800 -4200 1000', angle=170, height=700)
+    + ent('misc_balloon_team2', origin='1400 1800 1000', angle=170, height=700),
+], parts=('_world', '_landmarks', '_vegetation'), flak=True)
+
+
+
+# 23 September 1917: the lone triplane
+
+MISSIONS['campaign-britain-1917-09-23'] = dict(map='flanders', header='''// Flanders, 23 September 1917, evening: a mission of the British campaign, on flanders.
+//
+// That evening Captain J. T. B. McCudden of No. 56 Squadron had just destroyed a German two-seater when he saw an
+// S.E.5 in combat with a Fokker triplane. Its pilot, Werner Voss of Jasta 10, fought seven of No. 56 alone, a
+// red-nosed Albatros with him for a time, and would not leave, until he was shot down near Poelcappelle.
+//
+// The player, in McCudden's flight, shoots down one of the enemy, sees the triplane brought down, by anyone, and
+// lands. The triplane is a flight of one, whose crew counts toward the mission's objective when it is shot down.
+// The places, the times and the other flights are ours. Both armies' guns are firing.
+''', body=lambda: [
+    worldspawn('The Triplane: 23 September 1917', '''Evening patrol with McCudden's flight of
+No. 56. Their two-seaters are still at work over
+our lines: go and put a stop to it.
+One of their scouts today is a triplane, and
+whoever flies it does not run. It is not to get
+home. Shoot down one of theirs yourself, see the
+triplane fall, and land.''',
+               dict(time_limit=25, season='autumn', time='17:40', sky='clear', wind_speed=6, wind_angle=0, wind_gust=1.5,
+                    wind_turbulence=0.8, clouds=0.5, cloud_base=2600, cloud_top=3200, cloud_seed=923),
+               mission_objective='triplane', mission_downs=1, mission_home=1, mission_livery='default'),
+    ent('func_objective', name='triplane', count=1)
+    + '// the player starts in the air with McCudden, and lands at Vlamertinge or any field of ours\n'
+    + air_start('team1', 'b_flight', 'Air start, B Flight', -5400, -1400, 2300, 'raf-se5a', 20, 3),
+    aerodromes('flanders', {'f3': 'raf-se5a'}),
+    '// McCudden\'s flight, A Flight, and the SPADs of No. 23, which all hunt\n'
+    + air_start('team1', 'a_flight', 'Air start, A Flight', -6800, 400, 2800, 'raf-se5a', 10, 4)
+    + air_start('team1', 'no_23', 'Air start, No. 23', -6600, -4200, 2500, 'spad-s7', 30, 4)
+    + flight('B Flight', 'Air start, B Flight', 'raf-se5a', 2, 'McCudden Rhys-Davids')
+    + flight('A Flight', 'Air start, A Flight', 'raf-se5a', 4, ' '.join(['airmen-britain'] * 4), delay=90)
+    + flight('No. 23', 'Air start, No. 23', 'spad-s7', 4, ' '.join(['airmen-britain'] * 4), delay=240),
+    '// their two-seaters, spotting over our side of Ypres\n'
+    + air_start('team2', 'two_seaters', 'Air start, the two-seaters', 1600, 600, 1700, 'rumpler-c4', 180, 3)
+    + flight('the two-seaters', 'Air start, the two-seaters', 'rumpler-c4', 3, ' '.join(['airmen-germany'] * 3),
+             path('look'))
+    + route('look', [(-2600, 200, 1700, SPOT), (-3000, -2600, 1700), (-800, -1600, 1800, SPOT), (-600, 2000, 1800)]),
+    '// the triplane, which hunts and does not go home, its companion, and Jasta 10 behind them\n'
+    + air_start('team2', 'triplane', 'Air start, the triplane', 1800, 5400, 2500, 'fokker-dr1', 220, 1)
+    + air_start('team2', 'red_nose', 'Air start, the Albatros', 2600, 5000, 2700, 'albatros-d5', 220, 1)
+    + air_start('team2', 'jasta_10', 'Air start, Jasta 10', 5200, 2600, 2600, 'albatros-d5', 190, 4)
+    + flight('the triplane', 'Air start, the triplane', 'fokker-dr1', 1, 'Voss', delay=60, objective='triplane', single_life=1)
+    + flight('the Albatros', 'Air start, the Albatros', 'albatros-d5', 1, 'airmen-germany', delay=75)
+    + flight('Jasta 10', 'Air start, Jasta 10', 'albatros-d5', 4, ' '.join(['airmen-germany'] * 4), delay=270)
+    + ent('misc_balloon_team1', origin='-6200 -4200 1000', angle=190, height=700)
+    + ent('misc_balloon_team2', origin='3800 2600 1000', angle=170, height=700),
+], parts=('_world', '_landmarks', '_vegetation'), flak=True)
 
 
 def write(name):
