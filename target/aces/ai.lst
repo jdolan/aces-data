@@ -15,7 +15,7 @@
 # team        The team the pilot flew for, which they always join: Entente or "Central Powers".
 # guid        The stable UUID by which stats track the AI player.
 # skill       0 to 1: aim, turn speed and reaction time (required).
-# aggression  0 to 1: retreat, chase and combat style (required).
+# aggression  0 to 1: how far afield the pilot favours a target, and how far off they fire (required).
 # awareness   0 to 1: item range and weapon choice (required).
 # helmet, shirt, pants
 #             The colours of the pilot's helmet, flying coat and breeches, as six hex digits, so
