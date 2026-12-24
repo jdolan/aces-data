@@ -27,8 +27,10 @@
 	"message" "War on the Western Front: Summer 1918"
 	"objective_limit" "40"
 	"brief" "The balloons, the patrols and the airfields all count toward the match.
-Bring down the kite balloons, hold the combat air patrols and bomb the enemy's fields.
-The first team to 40 objective points wins. Kills count toward your score, not the objectives."
+Bring down the kite balloons,
+hold the combat air patrols and bomb the enemy's fields.
+The first team to 40 objective points wins.
+Kills count toward your score, not the objectives."
 	"season" "summer"
 	"time" "15:00"
 	"wind_speed" "4"
