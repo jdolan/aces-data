@@ -1,6 +1,6 @@
 {
 	diffusemap aircraft/sopwith-camel/steelwork
-	roughness 1.25
-	hardness 1.5
-	specularity 2
+	roughness 0.38
+	hardness 4.37
+	specularity 2.07
 }

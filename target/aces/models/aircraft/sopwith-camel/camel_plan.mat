@@ -1,6 +1,6 @@
 {
 	diffusemap aircraft/sopwith-camel/camel_plan
-	roughness 1.25
+	roughness 2.46
 	hardness 1
 	specularity 2.5
 	normalmap aircraft/sopwith-camel/camel_plan_norm

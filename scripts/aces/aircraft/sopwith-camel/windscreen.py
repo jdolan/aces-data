@@ -52,7 +52,7 @@ def alloy():
     shine = np.repeat((140 * (1 + 0.06 * fine + 0.05 * broad))[..., None], 3, axis=2)
     save(np.dstack((shine, 208 + 10 * fine)), 'aluminium_spec.png')
     open(os.path.join(folder, 'aluminium.mat'), 'w').write(
-        '{\n\tdiffusemap %s\n\troughness 1\n\thardness 1\n\tspecularity 2.75\n}\n' % ALLOY)
+        '{\n\tdiffusemap %s\n\troughness 0.54\n\thardness 2.05\n\tspecularity 2.75\n}\n' % ALLOY)
 
 
 def main():
