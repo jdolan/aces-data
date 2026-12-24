@@ -1,0 +1,8 @@
+{
+	diffusemap aircraft/sopwith-dolphin/fittings
+	roughness 2
+	hardness 1
+	specularity 3.25
+	normalmap aircraft/sopwith-dolphin/fittings_norm
+	specularmap aircraft/sopwith-dolphin/fittings_spec
+}
