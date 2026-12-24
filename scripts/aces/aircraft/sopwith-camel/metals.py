@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Gives the Sopwith Camel's small metal parts metals of their own, in the shipped OBJs. FlightGear draws them in two
-near-white swatches of its palette: the bracing wires and struts' fittings, the hub's plates, the pitot tube, the
+near-white swatches of its palette, and the control surfaces' horns in a black one: the bracing wires and struts' fittings, the hub's plates, the pitot tube, the
 axle and the tail skid's shoe, and the Clerget's induction pipes. They move to the material steelwork, and the
 induction pipes to copper.
 
@@ -18,6 +18,7 @@ FOLDER = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '.
                       'models', 'aircraft', 'sopwith-camel')
 PALETTE = 'aircraft/sopwith-camel/palette'
 SWATCHES = ((245, 243, 244), (212, 211, 209))       # the palette's near-whites
+HORNS = (12, 14, 13)                                # and the black of the control surfaces' horns
 TILE = 0.12                                         # metres to one repeat of the grain
 # each metal: its colour, its specular colour, its gloss, and its material's values
 METALS = {
@@ -61,6 +62,7 @@ def main():
     h, w = swatches.shape[:2]
     for path in sorted(glob.glob(os.path.join(FOLDER, '*.obj'))):
         lines = open(path).read().split('\n')
+        control = os.path.basename(path).startswith(('aileron', 'elevator', 'rudder'))
         v = np.array([[float(a) for a in l.split()[1:4]] for l in lines if l.startswith('v ')])
         vt = [[float(a) for a in l.split()[1:3]] for l in lines if l.startswith('vt ')]
         kept, mapped, moved, material = [], [], {name: [] for name in METALS}, None
@@ -71,7 +73,7 @@ def main():
                 corners = [c.split('/') for c in line.split()[1:]]
                 u, t = np.mean([vt[int(c[1]) - 1] for c in corners], axis=0)
                 texel = swatches[int((1 - t % 1) * h) % h, int((u % 1) * w) % w]
-                if any(np.abs(texel - s).max() <= 6 for s in SWATCHES):
+                if any(np.abs(texel - s).max() <= 6 for s in SWATCHES + ((HORNS,) if control else ())):
                     p = v[[int(c[0]) - 1 for c in corners]]
                     across = np.abs(np.cross(p[1] - p[0], p[2] - p[0]))
                     a, b = [i for i in range(3) if i != int(np.argmax(across))]
