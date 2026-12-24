@@ -347,6 +347,32 @@
 	awareness 0.80
 }
 {
+	name Carter
+	skin pilot/default
+	aircraft "sopwith-dolphin/default spad-s13/default spad-s7/default"
+	team "Entente"
+	guid d7bc87f3-f05d-4572-aa01-26c17281c767
+	helmet 4a3a28
+	shirt 6b5a3c
+	pants b8a888
+	skill 0.80
+	aggression 0.80
+	awareness 0.70
+}
+{
+	name Gillet
+	skin pilot/default
+	aircraft sopwith-dolphin/default
+	team "Entente"
+	guid 7edb2097-e4d9-4867-93ee-064d1434d3da
+	helmet 6b4a2e
+	shirt 3a3c34
+	pants a89878
+	skill 0.75
+	aggression 0.75
+	awareness 0.65
+}
+{
 	name Collishaw
 	skin pilot/default
 	aircraft "sopwith-camel/default sopwith-triplane/default sopwith-pup/default sopwith-strutter/default"
