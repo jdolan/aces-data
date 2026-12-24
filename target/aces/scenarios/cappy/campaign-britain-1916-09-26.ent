@@ -1,0 +1,776 @@
+// The Somme, 26 September 1916: a mission of the British campaign, on cappy.
+//
+// The infantry took Thiepval that day, and the III Brigade of the Royal Flying Corps went for the German
+// kite balloons: two that were caught in the air were shot down in flames by Le Prieur rockets fired by
+// Nieuports of No. 60 Squadron (The War in the Air, vol. 2, p. 293). Where the balloons hung, at what
+// hour and who flew is not said, nor the Nieuport's type, so their places, the hour, the guns under them
+// and the scouts over them are ours, and the Nieuport 17 stands in. The squadron was then at Savy, off the
+// map: Vert Galant, its field of that summer, stands in. Aces has no rockets, so guns burn balloons.
+//
+// The player flies one Nieuport 17 from Vert Galant, and wins by burning two of the three balloons. Two
+// Albatros D.I from Bernes patrol over them.
+//
+// The overlay's format is described in the aces game's README, under Scenarios.
+
+{
+	"classname" "worldspawn"
+	"message" "Balloons: 26 September 1916"
+	"brief" "Our infantry attack Thiepval today, and German kite balloons
+direct the guns against them.
+Burn two of the balloons. Guns lie under them, and scouts fly over."
+	"single_life" "1"
+	"mission_team" "Entente"
+	"mission_objective" "Balloons"
+	"time_limit" "20"
+	"season" "autumn"
+	"time" "11:45"
+	"sky" "clear"
+	"wind_speed" "4"
+	"wind_angle" "0"
+	"wind_gust" "1"
+	"wind_turbulence" "0.8"
+	"clouds" "0.4"
+	"cloud_base" "1400"
+	"cloud_top" "2100"
+	"cloud_seed" "1926"
+}
+// two of the three balloons win it
+{
+	"classname" "func_objective"
+	"name" "Balloons"
+	"count" "2"
+}
+// the world, its landmarks, sounds and vegetation, as the map has them
+{
+	"classname" "info_player_start"
+	"origin" "3600 -300 1124"
+	"angle" "37"
+}
+{
+	"classname" "light_sun"
+	"origin" "3313 197 1138"
+	"target" "sun"
+	"color" "1 0.95 0.85"
+	"intensity" "1.0"
+}
+{
+	"classname" "info_null"
+	"origin" "3600 -300 319"
+	"targetname" "sun"
+}
+{
+	"classname" "info_landmark"
+	"name" "Eclusier"
+	"origin" "1720 6810 605"
+}
+{
+	"classname" "info_landmark"
+	"name" "Chuignes"
+	"origin" "-4460 5610 775"
+}
+{
+	"classname" "info_landmark"
+	"name" "Dompierre"
+	"origin" "3625 2554 458"
+}
+{
+	"classname" "info_landmark"
+	"name" "Frise"
+	"origin" "1149 -3912 452"
+}
+{
+	"classname" "info_landmark"
+	"name" "Herbecourt"
+	"origin" "5718 -4960 509"
+}
+{
+	"classname" "info_landmark"
+	"name" "Suzanne"
+	"origin" "-4621 -6998 383"
+}
+{
+	"classname" "info_landmark"
+	"name" "Proyart"
+	"origin" "-4250 1420 537"
+}
+{
+	"classname" "info_landmark"
+	"name" "Morcourt"
+	"origin" "-2550 2600 647"
+}
+{
+	"classname" "misc_sound"
+	"origin" "0 0 100"
+	"sound" "ambient/birds_day"
+	"attenuation" "none"
+	"volume" "0.5"
+	"ceiling" "100"
+	"sun" "-4 100"
+	"fade" "8"
+	"seasons" "spring summer:.9 autumn:.55 winter:.25"
+	"rain" ".25"
+	"snow" ".1"
+}
+{
+	"classname" "misc_sound"
+	"origin" "0 0 100"
+	"sound" "ambient/birds_dawn"
+	"attenuation" "none"
+	"volume" "0.5"
+	"ceiling" "100"
+	"sun" "-6 12"
+	"fade" "6"
+	"seasons" "spring summer:.8 autumn:.3 winter:.05"
+	"rain" ".2"
+	"snow" "0"
+}
+{
+	"classname" "misc_sound"
+	"origin" "0 0 100"
+	"sound" "ambient/crickets_a"
+	"attenuation" "none"
+	"volume" "0.45"
+	"ceiling" "100"
+	"sun" "-90 0"
+	"fade" "8"
+	"seasons" "summer autumn:.4 spring:.15"
+	"rain" ".35"
+	"snow" "0"
+}
+{
+	"classname" "misc_sound"
+	"origin" "0 0 100"
+	"sound" "ambient/crickets_b"
+	"attenuation" "none"
+	"volume" "0.35"
+	"ceiling" "100"
+	"sun" "-90 0"
+	"fade" "8"
+	"seasons" "summer autumn:.4 spring:.15"
+	"rain" ".35"
+	"snow" "0"
+}
+{
+	"classname" "misc_vegetation"
+	"origin" "0 0 1000"
+	"model" "models/mapobjects/trees/oak1/oak1.obj"
+	"density" "15.5"
+	"size" "16224 16224"
+	"height" "15 25"
+	"seed" "1"
+}
+{
+	"classname" "misc_vegetation"
+	"origin" "0 0 1000"
+	"model" "models/mapobjects/trees/oak2/oak2.obj"
+	"density" "15.5"
+	"size" "16224 16224"
+	"height" "15 25"
+	"seed" "2"
+}
+{
+	"classname" "misc_vegetation"
+	"origin" "0 0 1000"
+	"model" "models/mapobjects/trees/oak3/oak3.obj"
+	"density" "15.5"
+	"size" "16224 16224"
+	"height" "15 25"
+	"seed" "3"
+}
+{
+	"classname" "misc_vegetation"
+	"origin" "0 0 1000"
+	"model" "models/mapobjects/trees/oak4/oak4.obj"
+	"density" "15.5"
+	"size" "16224 16224"
+	"height" "15 25"
+	"seed" "4"
+}
+{
+	"classname" "misc_vegetation"
+	"origin" "0 0 1000"
+	"model" "models/mapobjects/trees/elm1/elm1.obj"
+	"density" "11.7"
+	"size" "16224 16224"
+	"height" "15 25"
+	"seed" "5"
+}
+{
+	"classname" "misc_vegetation"
+	"origin" "0 0 1000"
+	"model" "models/mapobjects/trees/elm2/elm2.obj"
+	"density" "11.7"
+	"size" "16224 16224"
+	"height" "15 25"
+	"seed" "6"
+}
+{
+	"classname" "misc_vegetation"
+	"origin" "0 0 1000"
+	"model" "models/mapobjects/trees/beech1/beech1.obj"
+	"density" "14.9"
+	"size" "16224 16224"
+	"height" "15 25"
+	"seed" "7"
+}
+{
+	"classname" "misc_vegetation"
+	"origin" "0 0 1000"
+	"model" "models/mapobjects/trees/beech2/beech2.obj"
+	"density" "14.9"
+	"size" "16224 16224"
+	"height" "15 25"
+	"seed" "8"
+}
+{
+	"classname" "misc_vegetation"
+	"origin" "0 0 1000"
+	"model" "models/mapobjects/trees/beech3/beech3.obj"
+	"density" "14.9"
+	"size" "16224 16224"
+	"height" "15 25"
+	"seed" "9"
+}
+{
+	"classname" "misc_vegetation"
+	"origin" "0 0 1000"
+	"model" "models/mapobjects/trees/poplar1/poplar1.obj"
+	"density" "13.9"
+	"size" "16224 16224"
+	"height" "15 25"
+	"seed" "10"
+}
+{
+	"classname" "misc_vegetation"
+	"origin" "0 0 1000"
+	"model" "models/mapobjects/trees/pine1/pine1.obj"
+	"density" "4.8"
+	"size" "16224 16224"
+	"height" "15 25"
+	"seed" "11"
+}
+{
+	"classname" "misc_vegetation"
+	"origin" "0 0 1000"
+	"model" "models/mapobjects/trees/pine2/pine2.obj"
+	"density" "4.8"
+	"size" "16224 16224"
+	"height" "15 25"
+	"seed" "12"
+}
+{
+	"classname" "misc_vegetation"
+	"origin" "0 0 1000"
+	"model" "models/mapobjects/trees/pine3/pine3.obj"
+	"density" "4.8"
+	"size" "16224 16224"
+	"height" "15 25"
+	"seed" "13"
+}
+{
+	"classname" "misc_vegetation"
+	"origin" "0 0 1000"
+	"model" "models/mapobjects/trees/pine4/pine4.obj"
+	"density" "4.8"
+	"size" "16224 16224"
+	"height" "15 25"
+	"seed" "14"
+}
+{
+	"classname" "misc_vegetation"
+	"origin" "0 0 1000"
+	"model" "models/mapobjects/trees/pine5/pine5.obj"
+	"density" "4.8"
+	"size" "16224 16224"
+	"height" "15 25"
+	"seed" "15"
+}
+{
+	"classname" "misc_vegetation"
+	"origin" "0 0 1000"
+	"model" "models/mapobjects/trees/pine6/pine6.obj"
+	"density" "4.8"
+	"size" "16224 16224"
+	"height" "15 25"
+	"seed" "16"
+}
+{
+	"classname" "misc_vegetation"
+	"origin" "0 0 1000"
+	"model" "models/mapobjects/trees/pine7/pine7.obj"
+	"density" "4.8"
+	"size" "16224 16224"
+	"height" "15 25"
+	"seed" "17"
+}
+{
+	"classname" "misc_vegetation"
+	"origin" "0 0 1000"
+	"model" "models/mapobjects/trees/pine8/pine8.obj"
+	"density" "4.8"
+	"size" "16224 16224"
+	"height" "15 25"
+	"seed" "18"
+}
+{
+	"classname" "misc_vegetation"
+	"origin" "0 0 1000"
+	"model" "models/mapobjects/trees/fir1/fir1.obj"
+	"density" "4.8"
+	"size" "16224 16224"
+	"height" "15 25"
+	"seed" "19"
+}
+{
+	"classname" "misc_vegetation"
+	"origin" "0 0 1000"
+	"model" "models/mapobjects/trees/fir2/fir2.obj"
+	"density" "4.8"
+	"size" "16224 16224"
+	"height" "15 25"
+	"seed" "20"
+}
+{
+	"classname" "misc_grass"
+	"origin" "0 0 1000"
+	"model" "models/mapobjects/grass/grass1/grass1.obj"
+	"size" "16224 16224"
+	"height" "0.3 0.75"
+	"spacing" "1.565"
+	"seed" "1"
+}
+{
+	"classname" "misc_grass"
+	"origin" "0 0 1000"
+	"model" "models/mapobjects/grass/grass2/grass2.obj"
+	"size" "16224 16224"
+	"height" "0.3 0.75"
+	"spacing" "1.565"
+	"seed" "2"
+}
+{
+	"classname" "misc_grass"
+	"origin" "0 0 1000"
+	"model" "models/mapobjects/grass/grass3/grass3.obj"
+	"size" "16224 16224"
+	"height" "0.3 0.75"
+	"spacing" "1.565"
+	"seed" "3"
+}
+// Vert Galant, the player's field, and Bernes, whence the scouts fly
+{
+	"classname" "func_aerodrome_team1"
+	"targetname" "vert_galant"
+	"name" "Vert Galant"
+	"origin" "-6637.1 -1474.9 379"
+	"mins" "-368.73 -184.36 -5"
+	"maxs" "368.73 184.36 25"
+	"aircraft" "nieuport-17"
+}
+{
+	"classname" "info_aircraft_spawn"
+	"target" "vert_galant"
+	"origin" "-6937.1 -1640.28 381"
+	"angles" "0 0 0"
+}
+{
+	"classname" "info_aircraft_spawn"
+	"target" "vert_galant"
+	"origin" "-6937.1 -1593.03 381"
+	"angles" "0 0 0"
+}
+{
+	"classname" "info_aircraft_spawn"
+	"target" "vert_galant"
+	"origin" "-6937.1 -1545.78 381"
+	"angles" "0 0 0"
+}
+{
+	"classname" "info_aircraft_spawn"
+	"target" "vert_galant"
+	"origin" "-6937.1 -1498.53 381"
+	"angles" "0 0 0"
+}
+{
+	"classname" "info_aircraft_spawn"
+	"target" "vert_galant"
+	"origin" "-6937.1 -1451.28 381"
+	"angles" "0 0 0"
+}
+{
+	"classname" "info_aircraft_spawn"
+	"target" "vert_galant"
+	"origin" "-6937.1 -1404.03 381"
+	"angles" "0 0 0"
+}
+{
+	"classname" "info_aircraft_spawn"
+	"target" "vert_galant"
+	"origin" "-6937.1 -1356.78 381"
+	"angles" "0 0 0"
+}
+{
+	"classname" "info_aircraft_spawn"
+	"target" "vert_galant"
+	"origin" "-6937.1 -1309.53 381"
+	"angles" "0 0 0"
+}
+{
+	"classname" "misc_windsock"
+	"origin" "-6950.2 3514.9 524"
+	"angle" "0"
+}
+{
+	"classname" "misc_windsock"
+	"origin" "-5106.5 7017.9 688"
+	"angle" "0"
+}
+{
+	"classname" "misc_windsock"
+	"origin" "-6765.8 -1278.5 379"
+	"angle" "0"
+}
+{
+	"classname" "misc_windsock"
+	"origin" "-6765.8 -3490.9 421"
+	"angle" "0"
+}
+{
+	"classname" "misc_windsock"
+	"origin" "6765.8 1094.1 422"
+	"angle" "180"
+}
+{
+	"classname" "func_aerodrome_team2"
+	"targetname" "bernes"
+	"name" "Bernes"
+	"origin" "4977.8 3502.9 442"
+	"mins" "-368.73 -184.36 -5"
+	"maxs" "368.73 184.36 25"
+	"aircraft" "albatros-d1"
+}
+{
+	"classname" "info_aircraft_spawn"
+	"target" "bernes"
+	"origin" "5277.8 3337.53 444"
+	"angles" "0 180 0"
+}
+{
+	"classname" "info_aircraft_spawn"
+	"target" "bernes"
+	"origin" "5277.8 3384.78 444"
+	"angles" "0 180 0"
+}
+{
+	"classname" "info_aircraft_spawn"
+	"target" "bernes"
+	"origin" "5277.8 3432.03 444"
+	"angles" "0 180 0"
+}
+{
+	"classname" "info_aircraft_spawn"
+	"target" "bernes"
+	"origin" "5277.8 3479.28 444"
+	"angles" "0 180 0"
+}
+{
+	"classname" "info_aircraft_spawn"
+	"target" "bernes"
+	"origin" "5277.8 3526.53 444"
+	"angles" "0 180 0"
+}
+{
+	"classname" "info_aircraft_spawn"
+	"target" "bernes"
+	"origin" "5277.8 3573.78 444"
+	"angles" "0 180 0"
+}
+{
+	"classname" "info_aircraft_spawn"
+	"target" "bernes"
+	"origin" "5277.8 3621.03 444"
+	"angles" "0 180 0"
+}
+{
+	"classname" "info_aircraft_spawn"
+	"target" "bernes"
+	"origin" "5277.8 3668.28 444"
+	"angles" "0 180 0"
+}
+{
+	"classname" "misc_windsock"
+	"origin" "5106.5 3306.5 442"
+	"angle" "180"
+}
+{
+	"classname" "misc_windsock"
+	"origin" "4737.8 -3514.9 363"
+	"angle" "180"
+}
+{
+	"classname" "misc_windsock"
+	"origin" "5475.2 -7202.2 562"
+	"angle" "180"
+}
+{
+	"classname" "misc_hangar"
+	"origin" "-7176.5 3213.5 524"
+	"angle" "0"
+	"model" "models/mapobjects/buildings/hangar/hangar-medium.obj"
+	"mins" "-14.97 -11.36 0"
+	"maxs" "14.97 11.36 10.8"
+}
+{
+	"classname" "misc_hangar"
+	"origin" "-7176.5 3283.5 524"
+	"angle" "0"
+}
+{
+	"classname" "misc_hangar"
+	"origin" "-7176.5 3353.5 524"
+	"angle" "0"
+}
+{
+	"classname" "misc_hangar"
+	"origin" "-7176.5 3423.5 524"
+	"angle" "0"
+	"model" "models/mapobjects/buildings/hangar/hangar-medium.obj"
+	"mins" "-14.97 -11.36 0"
+	"maxs" "14.97 11.36 10.8"
+}
+{
+	"classname" "misc_hangar"
+	"origin" "-5332.8 6716.5 688"
+	"angle" "0"
+}
+{
+	"classname" "misc_hangar"
+	"origin" "-5332.8 6786.5 688"
+	"angle" "0"
+}
+{
+	"classname" "misc_hangar"
+	"origin" "-5332.8 6856.5 688"
+	"angle" "0"
+	"model" "models/mapobjects/buildings/hangar/hangar-medium.obj"
+	"mins" "-14.97 -11.36 0"
+	"maxs" "14.97 11.36 10.8"
+}
+{
+	"classname" "misc_hangar"
+	"origin" "-5332.8 6926.5 688"
+	"angle" "0"
+}
+{
+	"classname" "misc_hangar"
+	"origin" "-6998.6 -1579.9 379"
+	"angle" "0"
+	"model" "models/mapobjects/buildings/hangar/hangar-large.obj"
+	"mins" "-22.5 -26 0"
+	"maxs" "22.5 26 12.8"
+}
+{
+	"classname" "misc_hangar"
+	"origin" "-6992.1 -1509.9 379"
+	"angle" "0"
+}
+{
+	"classname" "misc_hangar"
+	"origin" "-6992.1 -1439.9 379"
+	"angle" "0"
+	"model" "models/mapobjects/buildings/hangar/hangar-medium.obj"
+	"mins" "-14.97 -11.36 0"
+	"maxs" "14.97 11.36 10.8"
+}
+{
+	"classname" "misc_hangar"
+	"origin" "-6992.1 -1369.9 379"
+	"angle" "0"
+}
+{
+	"classname" "misc_hangar"
+	"origin" "-6992.1 -3792.3 421"
+	"angle" "0"
+}
+{
+	"classname" "misc_hangar"
+	"origin" "-6992.1 -3722.3 421"
+	"angle" "0"
+	"model" "models/mapobjects/buildings/hangar/hangar-medium.obj"
+	"mins" "-14.97 -11.36 0"
+	"maxs" "14.97 11.36 10.8"
+}
+{
+	"classname" "misc_hangar"
+	"origin" "-6992.1 -3652.3 421"
+	"angle" "0"
+	"model" "models/mapobjects/buildings/hangar/hangar-medium.obj"
+	"mins" "-14.97 -11.36 0"
+	"maxs" "14.97 11.36 10.8"
+}
+{
+	"classname" "misc_hangar"
+	"origin" "-6992.1 -3582.3 421"
+	"angle" "0"
+}
+{
+	"classname" "misc_hangar"
+	"origin" "6992.1 1185.5 422"
+	"angle" "180"
+}
+{
+	"classname" "misc_hangar"
+	"origin" "6992.1 1255.5 422"
+	"angle" "180"
+}
+{
+	"classname" "misc_hangar"
+	"origin" "6992.1 1325.5 422"
+	"angle" "180"
+	"model" "models/mapobjects/buildings/hangar/hangar-medium.obj"
+	"mins" "-14.97 -11.36 0"
+	"maxs" "14.97 11.36 10.8"
+}
+{
+	"classname" "misc_hangar"
+	"origin" "6998.6 1395.5 422"
+	"angle" "180"
+	"model" "models/mapobjects/buildings/hangar/hangar-large.obj"
+	"mins" "-22.5 -26 0"
+	"maxs" "22.5 26 12.8"
+}
+{
+	"classname" "misc_hangar"
+	"origin" "5332.8 3397.9 442"
+	"angle" "180"
+}
+{
+	"classname" "misc_hangar"
+	"origin" "5332.8 3467.9 442"
+	"angle" "180"
+}
+{
+	"classname" "misc_hangar"
+	"origin" "5332.8 3537.9 442"
+	"angle" "180"
+	"model" "models/mapobjects/buildings/hangar/hangar-medium.obj"
+	"mins" "-14.97 -11.36 0"
+	"maxs" "14.97 11.36 10.8"
+}
+{
+	"classname" "misc_hangar"
+	"origin" "5332.8 3607.9 442"
+	"angle" "180"
+}
+{
+	"classname" "misc_hangar"
+	"origin" "4964.1 -3423.5 363"
+	"angle" "180"
+}
+{
+	"classname" "misc_hangar"
+	"origin" "4964.1 -3353.5 363"
+	"angle" "180"
+	"model" "models/mapobjects/buildings/hangar/hangar-medium.obj"
+	"mins" "-14.97 -11.36 0"
+	"maxs" "14.97 11.36 10.8"
+}
+{
+	"classname" "misc_hangar"
+	"origin" "4964.1 -3283.5 363"
+	"angle" "180"
+}
+{
+	"classname" "misc_hangar"
+	"origin" "4964.1 -3213.5 363"
+	"angle" "180"
+	"model" "models/mapobjects/buildings/hangar/hangar-medium.obj"
+	"mins" "-14.97 -11.36 0"
+	"maxs" "14.97 11.36 10.8"
+}
+{
+	"classname" "misc_hangar"
+	"origin" "5701.5 -7110.8 562"
+	"angle" "180"
+	"model" "models/mapobjects/buildings/hangar/hangar-medium.obj"
+	"mins" "-14.97 -11.36 0"
+	"maxs" "14.97 11.36 10.8"
+}
+{
+	"classname" "misc_hangar"
+	"origin" "5701.5 -7040.8 562"
+	"angle" "180"
+}
+{
+	"classname" "misc_hangar"
+	"origin" "5701.5 -6970.8 562"
+	"angle" "180"
+}
+{
+	"classname" "misc_hangar"
+	"origin" "5708 -6900.8 562"
+	"angle" "180"
+	"model" "models/mapobjects/buildings/hangar/hangar-large.obj"
+	"mins" "-22.5 -26 0"
+	"maxs" "22.5 26 12.8"
+}
+{
+	"classname" "misc_balloon_team2"
+	"origin" "3400 4900 1500"
+	"angle" "180"
+	"height" "760"
+	"objective" "Balloons"
+}
+{
+	"classname" "misc_balloon_team2"
+	"origin" "2600 2600 1500"
+	"angle" "200"
+	"height" "760"
+	"objective" "Balloons"
+}
+{
+	"classname" "misc_balloon_team2"
+	"origin" "3300 300 1500"
+	"angle" "160"
+	"height" "760"
+	"objective" "Balloons"
+}
+// the guns under the balloons
+{
+	"classname" "func_flak_team2"
+	"origin" "3731 599 1000"
+	"angle" "180"
+}
+{
+	"classname" "func_flak_team2"
+	"origin" "3900 4700 1000"
+	"angle" "180"
+}
+{
+	"classname" "func_machine_gun_nest_team2"
+	"origin" "3420 160 1000"
+	"angle" "180"
+}
+// The scouts, out from Bernes over the balloons, round and round until they are shot down
+{
+	"classname" "info_waypoint"
+	"targetname" "scouts_north"
+	"target" "scouts_south"
+	"origin" "2800 5000 1300"
+}
+{
+	"classname" "info_waypoint"
+	"targetname" "scouts_south"
+	"target" "scouts_north"
+	"origin" "2800 200 1300"
+}
+{
+	"classname" "info_flight"
+	"name" "the Albatros scouts"
+	"aerodrome" "Bernes"
+	"target" "scouts_north"
+	"aircraft" "albatros-d1"
+	"count" "2"
+	"delay" "30"
+	"respawn" "-1"
+}
