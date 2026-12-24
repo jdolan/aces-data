@@ -232,7 +232,7 @@ MISSIONS['campaign-britain-1916-11-23'] = dict(map='cappy', header='''// The Som
 You fly with B Flight over Dompierre, where a
 two-seater is working with the new Albatros
 scouts above it. They are faster than we are,
-but we turn the tighter.
+but we turn tighter.
 Shoot down two, and land.''',
                dict(time_limit=25, season='autumn', time='13:00', sky='clear', wind_speed=6, wind_angle=0, wind_gust=2,
                     wind_turbulence=1, clouds=0.3, cloud_base=2400, cloud_top=3000, cloud_seed=19161123),
