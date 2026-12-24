@@ -215,6 +215,80 @@ Bring the two-seater home, and yourself.''',
     + route('lurk', [(-600, 2600, 1500), (1800, 3000, 1500), (600, 800, 1400)]),
 ], parts=('_world', '_landmarks', '_vegetation'), flak=False)
 
+# 1 July 1916: the first day of the Somme, a big one
+
+MISSIONS['campaign-britain-1916-07-01'] = dict(map='cappy', header='''// The Somme, 1 July 1916: a mission of the British campaign, on cappy, and a big one.
+//
+// On the first morning of the Somme No. 24's D.H.2s, with three Bristol Scouts and two Moranes, patrolled a line from
+// Peronne through Pys to Gommecourt, the first out at 6.45, and kept German machines off the corps aircraft that watched
+// the infantry. Hawker's whole order of the 30th of June was "Attack Everything".
+//
+// The player is one of No. 24's, and holds the air over Peronne for three minutes with the squadron about, shoots down
+// one of the enemy and lands. The French, who attacked south of the river, have their Nieuports up; No. 70's Strutters
+// come later; Caudron G.3s stand in for the corps aircraft. Both armies' guns are firing.
+''', body=lambda: [
+    worldspawn('Somme: 1 July 1916', '''Our whole line goes over at half past seven.
+Major Hawker's order is two words: attack
+everything. Keep the Germans off the two-seaters
+that watch our infantry. Hold the air over
+Peronne for three minutes, shoot one down, and
+come home.''',
+               dict(time_limit=30, season='summer', time='07:00', sky='clear', wind_speed=3, wind_angle=0, wind_gust=1,
+                    wind_turbulence=0.6, clouds=0.15, cloud_base=2600, cloud_top=3200, cloud_seed=19160701),
+               mission_downs=1, mission_home=1, mission_objective='Peronne'),
+    ent('func_objective', name='Peronne', count=3)
+    + ent('func_cap', name='Peronne', origin='2400 -3000 2000', radius=1500, height=2200, objective='Peronne')
+    + '// the player starts in the air with A Flight behind our lines, and lands at Bertangles or any field of ours\n'
+    + air_start('team1', 'no_24', 'Air start, No. 24', -2800, -2200, 1900, 'airco-dh2', 0, 4),
+    aerodromes('cappy', {'bertangles': 'airco-dh2'}),
+    '// No. 24, and the others that are up this morning\n'
+    + air_start('team1', 'b_flight', 'Air start, B Flight', -3600, -3800, 1900, 'airco-dh2 bristol-scout', 0, 8)
+    + air_start('team1', 'french', 'Air start, the French', -3000, -6200, 1800, 'nieuport-11', 30)
+    + air_start('team1', 'corps', 'Air start, the corps aircraft', -2200, 600, 900, 'caudron-g3', 0)
+    + air_start('team1', 'no_70', 'Air start, No. 70', -5600, -600, 2100, 'sopwith-strutter', 0)
+    + flight('A Flight, No. 24', 'Air start, No. 24', 'airco-dh2', 3, ' '.join(['airmen-britain'] * 3), path('patrol'))
+    + flight('B Flight, No. 24', 'Air start, B Flight', 'airco-dh2', 4, ' '.join(['airmen-britain'] * 4), path('patrol'))
+    + flight('the Bristols', 'Air start, B Flight', 'bristol-scout', 3, ' '.join(['airmen-britain'] * 3), path('cover'),
+             30)
+    + flight('the corps aircraft', 'Air start, the corps aircraft', 'caudron-g3', 3, ' '.join(['airmen-britain'] * 3),
+             path('contact'))
+    + flight('the French', 'Air start, the French', 'nieuport-11', 4, ' '.join(['airmen-france'] * 4), path('french'))
+    + flight('No. 70\'s Strutters', 'Air start, No. 70', 'sopwith-strutter', 3, ' '.join(['airmen-britain'] * 3),
+             path('photo'), 240)
+    + route('patrol', [(0, -2400, 2000), (2400, -2600, 2000, dict(wait=40)), (2600, -3900, 2100),
+                       (1400, -2600, 2000, dict(wait=40))])
+    + route('cover', [(200, 200, 2300), (2200, 1200, 2300), (2400, -2200, 2300), (400, -1800, 2300)])
+    + route('contact', [(-300, -2800, 900, SPOT), (-600, 2000, 850), (200, 3800, 900, SPOT), (-900, -600, 850)])
+    + route('french', [(0, -5200, 1900), (2800, -4800, 2000), (3200, -3000, 2000), (800, -3600, 1900)])
+    + route('photo', [(-600, -200, 2200), (3600, 800, 2200, SPOT), (3800, -2600, 2200, SPOT)], loop=False),
+    '// the Germans: two-seaters from Bapaume and over the battle, and the scouts that come to clear the way for them\n'
+    + air_start('team2', 'bapaume', 'Air start from Bapaume', 4600, 5200, 1500, 'albatros-c3', 225)
+    + air_start('team2', 'clery', 'Air start over Clery', 3600, -400, 1400, 'albatros-c3', 180)
+    + air_start('team2', 'flers', 'Air start, the B.IIs', 3200, -6400, 1000, 'albatros-b2', 135)
+    + air_start('team2', 'fokkers', 'Air start, the Fokkers', 6000, -2200, 2300, 'fokker-e3', 180, 8)
+    + air_start('team2', 'halberstadts', 'Air start, the Halberstadts', 6400, 1800, 2400, 'halberstadt-d3', 180)
+    + flight('the Bapaume two-seaters', 'Air start from Bapaume', 'albatros-c3', 3, ' '.join(['airmen-germany'] * 3),
+             path('bapaume'))
+    + flight('the two-seaters over Clery', 'Air start over Clery', 'albatros-c3', 3, ' '.join(['airmen-germany'] * 3),
+             path('clery'))
+    + flight('the B.IIs', 'Air start, the B.IIs', 'albatros-b2', 3, ' '.join(['airmen-germany'] * 3), path('flers'))
+    + flight('the Fokkers', 'Air start, the Fokkers', 'fokker-e3', 4, ' '.join(['airmen-germany'] * 4),
+             path('hunt'), 30)
+    + flight('the Halberstadts', 'Air start, the Halberstadts', 'halberstadt-d3', 4, ' '.join(['airmen-germany'] * 4),
+             path('sweep'), 90)
+    + flight('the second Fokkers', 'Air start, the Fokkers', 'fokker-e3', 4, ' '.join(['airmen-germany'] * 4),
+             path('hunt'), 270)
+    + route('bapaume', [(1400, 3600, 1500), (400, 1200, 1400, SPOT), (1600, 2800, 1500)])
+    + route('clery', [(1000, -800, 1400), (400, -3600, 1300, SPOT), (2000, -2000, 1400)])
+    + route('flers', [(600, -5200, 1000, SPOT), (400, -4000, 1000), (1800, -5600, 1000)])
+    + route('hunt', [(2400, -2600, 2200), (1000, -4200, 2200), (600, -1400, 2200)])
+    + route('sweep', [(2600, 1600, 2400), (1200, -600, 2400), (2600, -3000, 2400)])
+    + ent('misc_balloon_team1', origin='-3500 -3200 1500', angle=190, height=800)
+    + ent('misc_balloon_team1', origin='-3500 3300 1500', angle=190, height=800)
+    + ent('misc_balloon_team2', origin='3600 -5200 1500', angle=170, height=800)
+    + ent('misc_balloon_team2', origin='3600 3200 1500', angle=170, height=800),
+], parts=('_world', '_landmarks', '_ambience', '_vegetation'), flak=True)
+
 # 23 November 1916: Hawker's last patrol. The player flies with another flight, and Hawker is not in the mission, so
 # that nothing the player does touches his death
 
