@@ -1,0 +1,347 @@
+// London's aerodromes, a part for the scenario editor to import: the Entente's four Home Defence fields, level and clear, with their spawns, hangars and windsocks, and the Central Powers' air starts in the east.
+
+{
+	"classname" "func_aerodrome_team1"
+	"targetname" "f1"
+	"name" "Hampstead Heath"
+	"origin" "-6900 6300 88.1"
+	"mins" "-180 -180 -5"
+	"maxs" "180 180 30"
+	"aircraft" "raf-be12 airco-dh2 bristol-scout sopwith-pup sopwith-strutter sopwith-camel raf-se5a"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "f1"
+	"origin" "-7000 6248 90.1"
+	"angles" "0 0 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "f1"
+	"origin" "-7000 6283 90.1"
+	"angles" "0 0 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "f1"
+	"origin" "-7000 6317 90.1"
+	"angles" "0 0 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "f1"
+	"origin" "-7000 6352 90.1"
+	"angles" "0 0 0"
+}
+
+{
+	"classname" "misc_hangar"
+	"origin" "-7050 6196 88.1"
+	"angle" "0"
+}
+
+{
+	"classname" "misc_hangar"
+	"origin" "-7050 6265 88.1"
+	"angle" "0"
+	"model" "models/mapobjects/buildings/hangar/hangar-medium.obj"
+	"mins" "-14.97 -11.36 0"
+	"maxs" "14.97 11.36 10.8"
+}
+
+{
+	"classname" "misc_hangar"
+	"origin" "-7050 6335 88.1"
+	"angle" "0"
+}
+
+{
+	"classname" "misc_hangar"
+	"origin" "-7050 6404 88.1"
+	"angle" "0"
+}
+
+{
+	"classname" "misc_windsock"
+	"origin" "-6750 6450 88.1"
+}
+
+{
+	"classname" "func_aerodrome_team1"
+	"targetname" "f2"
+	"name" "Wanstead Flats"
+	"origin" "6500 6400 14.2"
+	"mins" "-180 -180 -5"
+	"maxs" "180 180 30"
+	"aircraft" "raf-be12 airco-dh2 bristol-scout sopwith-pup sopwith-strutter sopwith-camel raf-se5a"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "f2"
+	"origin" "6400 6348 16.2"
+	"angles" "0 0 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "f2"
+	"origin" "6400 6383 16.2"
+	"angles" "0 0 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "f2"
+	"origin" "6400 6417 16.2"
+	"angles" "0 0 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "f2"
+	"origin" "6400 6452 16.2"
+	"angles" "0 0 0"
+}
+
+{
+	"classname" "misc_hangar"
+	"origin" "6350 6296 14.2"
+	"angle" "0"
+	"model" "models/mapobjects/buildings/hangar/hangar-medium.obj"
+	"mins" "-14.97 -11.36 0"
+	"maxs" "14.97 11.36 10.8"
+}
+
+{
+	"classname" "misc_hangar"
+	"origin" "6350 6365 14.2"
+	"angle" "0"
+}
+
+{
+	"classname" "misc_hangar"
+	"origin" "6350 6435 14.2"
+	"angle" "0"
+}
+
+{
+	"classname" "misc_hangar"
+	"origin" "6350 6504 14.2"
+	"angle" "0"
+	"model" "models/mapobjects/buildings/hangar/hangar-medium.obj"
+	"mins" "-14.97 -11.36 0"
+	"maxs" "14.97 11.36 10.8"
+}
+
+{
+	"classname" "misc_windsock"
+	"origin" "6650 6550 14.2"
+}
+
+{
+	"classname" "func_aerodrome_team1"
+	"targetname" "f3"
+	"name" "Blackheath"
+	"origin" "4600 -3400 45.3"
+	"mins" "-180 -180 -5"
+	"maxs" "180 180 30"
+	"aircraft" "raf-be12 airco-dh2 bristol-scout sopwith-pup sopwith-strutter sopwith-camel raf-se5a"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "f3"
+	"origin" "4500 -3452 47.3"
+	"angles" "0 0 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "f3"
+	"origin" "4500 -3417 47.3"
+	"angles" "0 0 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "f3"
+	"origin" "4500 -3383 47.3"
+	"angles" "0 0 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "f3"
+	"origin" "4500 -3348 47.3"
+	"angles" "0 0 0"
+}
+
+{
+	"classname" "misc_hangar"
+	"origin" "4438 -3504 45.3"
+	"angle" "0"
+	"model" "models/mapobjects/buildings/hangar/hangar-large.obj"
+	"mins" "-22.5 -26 0"
+	"maxs" "22.5 26 12.8"
+}
+
+{
+	"classname" "misc_hangar"
+	"origin" "4450 -3435 45.3"
+	"angle" "0"
+}
+
+{
+	"classname" "misc_hangar"
+	"origin" "4450 -3365 45.3"
+	"angle" "0"
+	"model" "models/mapobjects/buildings/hangar/hangar-medium.obj"
+	"mins" "-14.97 -11.36 0"
+	"maxs" "14.97 11.36 10.8"
+}
+
+{
+	"classname" "misc_hangar"
+	"origin" "4450 -3296 45.3"
+	"angle" "0"
+}
+
+{
+	"classname" "misc_windsock"
+	"origin" "4750 -3250 45.3"
+}
+
+{
+	"classname" "func_aerodrome_team1"
+	"targetname" "f4"
+	"name" "Clapham Common"
+	"origin" "-5500 -5100 25.6"
+	"mins" "-180 -180 -5"
+	"maxs" "180 180 30"
+	"aircraft" "raf-be12 airco-dh2 bristol-scout sopwith-pup sopwith-strutter sopwith-camel raf-se5a"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "f4"
+	"origin" "-5600 -5152 27.6"
+	"angles" "0 0 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "f4"
+	"origin" "-5600 -5117 27.6"
+	"angles" "0 0 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "f4"
+	"origin" "-5600 -5083 27.6"
+	"angles" "0 0 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "f4"
+	"origin" "-5600 -5048 27.6"
+	"angles" "0 0 0"
+}
+
+{
+	"classname" "misc_hangar"
+	"origin" "-5650 -5204 25.6"
+	"angle" "0"
+}
+
+{
+	"classname" "misc_hangar"
+	"origin" "-5650 -5135 25.6"
+	"angle" "0"
+}
+
+{
+	"classname" "misc_hangar"
+	"origin" "-5650 -5065 25.6"
+	"angle" "0"
+	"model" "models/mapobjects/buildings/hangar/hangar-medium.obj"
+	"mins" "-14.97 -11.36 0"
+	"maxs" "14.97 11.36 10.8"
+}
+
+{
+	"classname" "misc_hangar"
+	"origin" "-5650 -4996 25.6"
+	"angle" "0"
+}
+
+{
+	"classname" "misc_windsock"
+	"origin" "-5350 -4950 25.6"
+}
+
+{
+	"classname" "func_aerodrome_team2"
+	"targetname" "g1"
+	"name" "Over Essex, north"
+	"origin" "8500 4500 3500"
+	"aircraft" "gotha-g5 staaken-r6 zeppelin-l30"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "g1"
+	"origin" "8500 4500 3500"
+	"angles" "0 180 0"
+}
+
+{
+	"classname" "func_aerodrome_team2"
+	"targetname" "g2"
+	"name" "Over Essex"
+	"origin" "8500 2000 3500"
+	"aircraft" "gotha-g5 staaken-r6 zeppelin-l30"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "g2"
+	"origin" "8500 2000 3500"
+	"angles" "0 180 0"
+}
+
+{
+	"classname" "func_aerodrome_team2"
+	"targetname" "g3"
+	"name" "Over the estuary"
+	"origin" "8500 -500 3500"
+	"aircraft" "gotha-g5 staaken-r6 zeppelin-l30"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "g3"
+	"origin" "8500 -500 3500"
+	"angles" "0 180 0"
+}
+
+{
+	"classname" "func_aerodrome_team2"
+	"targetname" "g4"
+	"name" "Over Epping"
+	"origin" "7500 6000 3500"
+	"aircraft" "gotha-g5 staaken-r6 zeppelin-l30"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "g4"
+	"origin" "7500 6000 3500"
+	"angles" "0 180 0"
+}

@@ -1,0 +1,6 @@
+Contains OS data (c) Crown copyright and database rights 2026.
+
+The survey data is Ordnance Survey's, released under the Open Government Licence, version 3.0, which allows it to be
+copied, adapted and published, commercially or not, on condition that its source is credited as above.
+
+https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
