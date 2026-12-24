@@ -76,7 +76,7 @@ COVERS = {
     'textures-aerial_grass_detail': [TUYTEL], 'textures-water': [],
     'sky-clear': ['Greg Zaal', 'Jarod Guest'], 'sky-overcast': ['Greg Zaal', 'Jarod Guest', 'Sergey Rudavin'],
     'sprites-cumulus': [],
-    'sounds-gibs': ['Slave2theLight'], 'sounds-machinegun-fire': [], 'quetoo-data': ['Jockum Skoglund aka hipshot (www.zfight.com)'],
+    'sounds-gibs': ['Slave2theLight'], 'sounds-machinegun-fire': ['Q009'], 'quetoo-data': ['Jockum Skoglund aka hipshot (www.zfight.com)'],
     'music': [MARINES, NAVY, 'Großes Odeon-Orchester', 'John Philip Sousa', 'Ludwig van Beethoven',
               'Johann Strauss the Elder', 'Johann Gottfried Piefke', 'Josef Franz Wagner', 'Julius Fučík'],
     # the records beside their files
