@@ -1,7 +1,10 @@
 {
   // Zeppelin L 30 (LZ 62), the R class: 198 m, 23.9 m through, six Maybach HSLu of 240 hp each (en.wikipedia.org, Zeppelin L 30
-  // and Zeppelin R Class, from Robinson, Giants in the Sky). Its model is a draft (Flight's, from Rasmus.Eist's "Zeppelin", CC BY 4.0; docs/models-zeppelin-l30.txt),
-  // to be finished by the Aircraft agent: the flight is the Flight agent's, the geometry the Aircraft agent's.
+  // and Zeppelin R Class, from Robinson, Giants in the Sky). Its model is scripts/aces/aircraft/zeppelin-l30/convert.py's,
+  // its hull's proportions from Rasmus.Eist's "Zeppelin" (CC BY 4.0; docs/models-zeppelin-l30.txt).
+  // Its forward car's engine drives a pusher astern of it, each wing car's a pusher, and the after car's three engines
+  // a pusher and, by shafts, the two propellers on outriggers. Its gunners: on the bow platform, in the stern, and at a
+  // hatch of the after car. The Parabellum is the Rumpler's.
   "title": "Zeppelin L 30",
   "faction": "central",
   // Empty 36,150 kg (36,106 to 36,186). Gross lift 64,000 kg at sea level: 55,200 m3 of hydrogen at 1.16 kg/m3. Raiding
@@ -18,7 +21,7 @@
   ],
   "gasVolume": 55200,
   "gasLift": 1.16,
-  "bounds": { "mins": [-99, -11.95, -12.5], "maxs": [99, 11.95, 12.5] },
+  "bounds": { "mins": [-99, -16.4, -17.2], "maxs": [99, 16.4, 12.6] },
   "engine": "maybach-hslu",
   "power": 1074,
   // 3,900 l published; the game counts no more than 3,276 (see emptyMass)
@@ -35,40 +38,56 @@
   "crashSpeed": 5,
   "wakes": false,
   "propellers": [
-    { "model": "propeller", "hub": [62, 0, -14.5], "spin": 1, "radius": 2.75 },
-    { "model": "propeller", "hub": [-8, 12.5, -13], "spin": 1, "radius": 2.75 },
-    { "model": "propeller", "hub": [-8, -12.5, -13], "spin": 1, "radius": 2.75 },
-    { "model": "propeller", "hub": [-62, 0, -14.5], "spin": 1, "radius": 2.75 },
-    { "model": "propeller", "hub": [-60, 13.5, -10], "spin": 1, "radius": 2.75 },
-    { "model": "propeller", "hub": [-60, -13.5, -10], "spin": 1, "radius": 2.75 }
+    // the forward car's, the after car's, the wing cars' and the outriggers'
+    { "model": "propeller", "hub": [50.4, 0, -15.4], "spin": 1, "radius": 2.75 },
+    { "model": "propeller", "hub": [-13.0, 12.6, -13.2], "spin": 1, "radius": 2.75 },
+    { "model": "propeller", "hub": [-13.0, -12.6, -13.2], "spin": 1, "radius": 2.75 },
+    { "model": "propeller", "hub": [-66.2, 0, -14.4], "spin": 1, "radius": 2.75 },
+    { "model": "propeller", "hub": [-61.45, 13.6, -9.8], "spin": 1, "radius": 2.75 },
+    { "model": "propeller", "hub": [-61.45, -13.6, -9.8], "spin": 1, "radius": 2.75 }
   ],
-  // its three gunners: on the platform on its back, in its tail and in the control car's rear; they have no gun
-  // drawn (a draft), and the arcs are estimates, to be settled with the mount tests
+  // its three gunners, each with the Rumpler's Parabellum on a pillar; their arcs are estimates, clear of its own
+  // hull, propellers and cars
   "mounts": [
-    { "gun": "parabellum", "muzzle": [20, 0, 12.5], "bearing": [0, 180], "elevation": [-5, 80],
-      "hitBoxes": [ { "mins": [19, -0.5, 11.5], "maxs": [21, 0.5, 13.5] } ] },
-    { "gun": "parabellum", "muzzle": [-96, 0, 0], "bearing": [100, 180], "elevation": [-30, 30],
-      "hitBoxes": [ { "mins": [-97, -0.5, -1], "maxs": [-95, 0.5, 1] } ] },
-    { "gun": "parabellum", "muzzle": [54, 0, -13.5], "bearing": [90, 180], "elevation": [-45, 20],
-      "hitBoxes": [ { "mins": [53, -0.5, -14.4], "maxs": [55, 0.5, -12.6] } ] }
+    { "gun": "parabellum", "muzzle": [70.3, 0, 12.22], "bearing": [0, 180], "elevation": [3, 85],
+      "weapon": "gun.obj", "post": "post.obj", "tip": [1.213, 0, 0.1], "pivot": [0.179, -0.001, 0.076], "hang": [-20, -30],
+      "hitBoxes": [ { "mins": [69.6, -0.45, 11.1], "maxs": [70.9, 0.45, 12.9] } ] },
+    { "gun": "parabellum", "muzzle": [-98.75, 0, 0.45], "bearing": [100, 180], "elevation": [-35, 35],
+      "weapon": "gun.obj", "post": "post.obj", "tip": [1.213, 0, 0.1], "pivot": [0.179, -0.001, 0.076], "hang": [-20, 30],
+      "hitBoxes": [ { "mins": [-99.0, -0.6, -0.7], "maxs": [-98.0, 0.6, 0.9] } ] },
+    { "gun": "parabellum", "muzzle": [-62.2, 0, -12.35], "bearing": [45, 135], "elevation": [-45, -3],
+      "weapon": "gun.obj", "post": "post.obj", "tip": [1.213, 0, 0.1], "pivot": [0.179, -0.001, 0.076], "hang": [-20, 30],
+      "hitBoxes": [ { "mins": [-62.6, -0.45, -13.0], "maxs": [-61.6, 0.45, -11.97] } ] }
   ],
   "seats": [
-    { "origin": [58, 0, -13.5] },
-    { "origin": [20, 0, 12.5], "stance": "standing" },
-    { "origin": [-96, 0, 0], "stance": "standing" },
-    { "origin": [54, 0, -13.5], "stance": "standing" }
+    // the helmsman, in the forward car
+    { "origin": [59.15, 0, -15.47] },
+    { "origin": [70.0, 0, 11.57], "stance": "standing" },
+    { "origin": [-98.6, 0, -0.2], "stance": "standing" },
+    { "origin": [-62.0, 0, -13.0], "stance": "standing" }
   ],
   "hitBoxes": [
-    { "zone": "pilot", "mins": [57, -0.5, -14.4], "maxs": [59, 0.5, -12.4] },
-    { "zone": "engine", "mins": [61, -1, -15.5], "maxs": [63, 1, -13.5] },
-    { "zone": "engine", "mins": [-9, 11.5, -14], "maxs": [-7, 13.5, -12] },
-    { "zone": "engine", "mins": [-9, -13.5, -14], "maxs": [-7, -11.5, -12] },
-    { "zone": "engine", "mins": [-63, -1, -15.5], "maxs": [-61, 1, -13.5] },
-    { "zone": "engine", "mins": [-61, 12.5, -11], "maxs": [-59, 14.5, -9] },
-    { "zone": "engine", "mins": [-61, -14.5, -11], "maxs": [-59, -12.5, -9] },
-    { "zone": "elevator", "mins": [-99, -12, -2], "maxs": [-80, 12, 2] },
-    { "zone": "rudder", "mins": [-99, -2, 2], "maxs": [-80, 2, 12.5] },
+    { "zone": "pilot", "mins": [58.7, -0.5, -15.9], "maxs": [59.7, 0.5, -14.4] },
+    { "zone": "engine", "mins": [51.5, -1.3, -16.6], "maxs": [54.5, 1.3, -14.2] },
+    { "zone": "engine", "mins": [-11.5, 11.55, -14.35], "maxs": [-6.5, 13.65, -12.05] },
+    { "zone": "engine", "mins": [-11.5, -13.65, -14.35], "maxs": [-6.5, -11.55, -12.05] },
+    { "zone": "engine", "mins": [-65.0, -1.5, -15.85], "maxs": [-56.0, 1.5, -13.0] },
+    { "zone": "engine", "mins": [-61.1, 13.15, -10.25], "maxs": [-58.9, 14.05, -9.35] },
+    { "zone": "engine", "mins": [-61.1, -14.05, -10.25], "maxs": [-58.9, -13.15, -9.35] },
+    { "zone": "airframe", "mins": [54.5, -1.5, -16.85], "maxs": [64.75, 1.5, -13.95] },
+    { "zone": "elevator", "mins": [-96.6, -12.5, -0.5], "maxs": [-89.0, 12.5, 0.5] },
+    { "zone": "rudder", "mins": [-96.6, -0.5, -12.5], "maxs": [-89.0, 0.5, 12.5] },
     // its hull, one box of the whole of it, which the damage cuts into eight sections along its length by `bounds`
     { "zone": "gas", "mins": [-99, -11.95, -11.95], "maxs": [99, 11.95, 11.95] }
+  ],
+  "parts": [
+    { "name": "rudder", "model": "rudder.obj", "driver": "rudder", "pivot": [-89.0, 0, 9.0], "axis": [0, 0, 1],
+      "travel": [[-1, -20], [1, 20]] },
+    { "name": "rudder-2", "model": "rudder-2.obj", "driver": "rudder", "pivot": [-89.0, 0, -9.0], "axis": [0, 0, 1],
+      "travel": [[-1, -20], [1, 20]] },
+    { "name": "elevator", "model": "elevator.obj", "driver": "elevator", "pivot": [-89.0, 9.0, 0], "axis": [0, 1, 0],
+      "travel": [[-1, -20], [1, 20]] },
+    { "name": "elevator-2", "model": "elevator-2.obj", "driver": "elevator", "pivot": [-89.0, -9.0, 0], "axis": [0, 1, 0],
+      "travel": [[-1, -20], [1, 20]] }
   ]
 }
