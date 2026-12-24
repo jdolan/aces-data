@@ -116,9 +116,10 @@ MATERIALS = [
      dict(hardness=2.0, specularity=2.0)),
     (r'thread(_[0-9a-f]{6})?', dict(hardness=1.5, specularity=1.0)),
     (r'palette', dict(hardness=3.0, specularity=2.0)),
-    (r'aluminium', dict(hardness=1.0, specularity=2.75)),                          # windscreen.py's
-    (r'clerget', dict(hardness=2.0, specularity=2.75)),                            # engine.py's
-    (r'steelwork|copper', dict(hardness=1.5, specularity=2.0)),                   # metals.py's
-    (r'camel_nose(-[A-Za-z0-9_-]+)?', dict(hardness=1.75, specularity=2.0)),      # the detail recipe's `also`
+    (r'aluminium', dict(hardness=2.05, specularity=2.75)),                          # windscreen.py's
+    (r'clerget', dict(hardness=2.43, specularity=2.75)),                            # engine.py's
+    (r'steelwork', dict(hardness=4.37, specularity=2.07)),                        # metals.py's
+    (r'copper', dict(hardness=1.5, specularity=2.0)),
+    (r'camel_nose(-[A-Za-z0-9_-]+)?', dict(hardness=4.47, specularity=2.36)),      # the detail recipe's `also`
     (r'.*glass.*', dict(hardness=3.0, specularity=6.0)),
 ]

@@ -41,7 +41,7 @@ def textures():
     gloss = 196 + 14 * broad + 50 * oil[..., 0]                    # oil is glossier than steel
     save(np.dstack((shine, shine, shine * 1.02, gloss)), 'clerget_spec.png')
     open(os.path.join(FOLDER, 'clerget.mat'), 'w').write(
-        '{\n\tdiffusemap %s\n\troughness 1.5\n\thardness 2\n\tspecularity 2.75\n}\n' % ENGINE)
+        '{\n\tdiffusemap %s\n\troughness 1.49\n\thardness 2.43\n\tspecularity 2.75\n}\n' % ENGINE)
 
 
 def main():

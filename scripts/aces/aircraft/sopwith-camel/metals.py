@@ -22,7 +22,7 @@ HORNS = (12, 14, 13)                                # and the black of the contr
 TILE = 0.12                                         # metres to one repeat of the grain
 # each metal: its colour, its specular colour, its gloss, and its material's values
 METALS = {
-    'steelwork': dict(colour=(66, 68, 72), shine=120, gloss=200, roughness=1.25, hardness=1.5, specularity=2.0),
+    'steelwork': dict(colour=(66, 68, 72), shine=120, gloss=200, roughness=0.38, hardness=4.37, specularity=2.07),
     'copper': dict(colour=(112, 62, 40), shine=(170, 110, 80), gloss=200, roughness=1.25, hardness=1.5,
                    specularity=2.0),
 }
