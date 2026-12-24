@@ -1,0 +1,6 @@
+{
+	diffusemap aircraft/aeg-g4/crankcase
+	roughness 1.25
+	hardness 1.5
+	specularity 2
+}

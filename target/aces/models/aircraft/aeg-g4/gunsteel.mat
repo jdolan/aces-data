@@ -1,0 +1,6 @@
+{
+	diffusemap aircraft/aeg-g4/gunsteel
+	roughness 0.7
+	hardness 1.5
+	specularity 2
+}
