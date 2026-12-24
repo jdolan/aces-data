@@ -1,0 +1,14 @@
+Zeppelin L 30 (LZ 62), a draft: the hull and fins of Rasmus.Eist's "Zeppelin" (Week of 3D model nr.1,
+Sketchfab, https://sketchfab.com/3d-models/zeppelin-week-of-3d-model-nr1-aa0c76cb8ecd40c5a61846b83df143d0),
+under CC BY 4.0 (http://creativecommons.org/licenses/by/4.0/), with its ground and trees left out.
+
+zeppelin-l30.obj is the model's hull mesh ("Sphere001", 2,664 triangles), turned about its long axis to x
+(toward its rounded nose, the fins at its tail, y to the left, z up), and scaled to the L 30's 198 m
+by 23.9 m (its length by 0.77 and its section by 0.63, the model being stouter than the L 30), with its
+own texture coordinates; texture.jpg is the model's baked paint, its colours made dark, for a raid by night
+(1024 by 1024). Four gondolas, a platform on its back and its propeller, propeller.obj, a Lorenzen's two
+blades of 5.5 m, about its hub at the origin, were built by hand, of boxes and cylinders, for the gondola
+material (gondola.jpg, one dark grey). All by scripts/aces/aircraft/zeppelin-l30/convert.py, followed by
+scripts/aces/acocclusion.py zeppelin-l30.
+
+Its figures, and the sources of them, are in aircraft.json. To be finished by the Aircraft agent.

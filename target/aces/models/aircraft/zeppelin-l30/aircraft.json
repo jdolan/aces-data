@@ -1,7 +1,7 @@
 {
   // Zeppelin L 30 (LZ 62), the R class: 198 m, 23.9 m through, six Maybach HSLu of 240 hp each (en.wikipedia.org, Zeppelin L 30
-  // and Zeppelin R Class, from Robinson, Giants in the Sky). A plain hull, until its model: the flight is the Flight agent's,
-  // the geometry the Aircraft agent's.
+  // and Zeppelin R Class, from Robinson, Giants in the Sky). Its model is a draft (Flight's, from Rasmus.Eist's "Zeppelin", CC BY 4.0; docs/models-zeppelin-l30.txt),
+  // to be finished by the Aircraft agent: the flight is the Flight agent's, the geometry the Aircraft agent's.
   "title": "Zeppelin L 30",
   "faction": "central",
   // Empty 36,150 kg (36,106 to 36,186). Gross lift 64,000 kg at sea level: 55,200 m3 of hydrogen at 1.16 kg/m3. Raiding
@@ -36,11 +36,24 @@
     { "model": "propeller", "hub": [-8, 12.5, -13], "spin": 1, "radius": 2.75 },
     { "model": "propeller", "hub": [-8, -12.5, -13], "spin": 1, "radius": 2.75 },
     { "model": "propeller", "hub": [-62, 0, -14.5], "spin": 1, "radius": 2.75 },
-    { "model": "propeller", "hub": [-60, 9, -9], "spin": 1, "radius": 2.75 },
-    { "model": "propeller", "hub": [-60, -9, -9], "spin": 1, "radius": 2.75 }
+    { "model": "propeller", "hub": [-60, 13.5, -10], "spin": 1, "radius": 2.75 },
+    { "model": "propeller", "hub": [-60, -13.5, -10], "spin": 1, "radius": 2.75 }
+  ],
+  // its three gunners: on the platform on its back, in its tail and in the control car's rear; they have no gun
+  // drawn (a draft), and the arcs are estimates, to be settled with the mount tests
+  "mounts": [
+    { "gun": "parabellum", "muzzle": [20, 0, 12.5], "bearing": [0, 180], "elevation": [-5, 80],
+      "hitBoxes": [ { "mins": [19, -0.5, 11.5], "maxs": [21, 0.5, 13.5] } ] },
+    { "gun": "parabellum", "muzzle": [-96, 0, 0], "bearing": [100, 180], "elevation": [-30, 30],
+      "hitBoxes": [ { "mins": [-97, -0.5, -1], "maxs": [-95, 0.5, 1] } ] },
+    { "gun": "parabellum", "muzzle": [54, 0, -13.5], "bearing": [90, 180], "elevation": [-45, 20],
+      "hitBoxes": [ { "mins": [53, -0.5, -14.4], "maxs": [55, 0.5, -12.6] } ] }
   ],
   "seats": [
-    { "origin": [58, 0, -13.5] }
+    { "origin": [58, 0, -13.5] },
+    { "origin": [20, 0, 12.5], "stance": "standing" },
+    { "origin": [-96, 0, 0], "stance": "standing" },
+    { "origin": [54, 0, -13.5], "stance": "standing" }
   ],
   "hitBoxes": [
     { "zone": "pilot", "mins": [57, -0.5, -14.4], "maxs": [59, 0.5, -12.4] },
@@ -48,8 +61,8 @@
     { "zone": "engine", "mins": [-9, 11.5, -14], "maxs": [-7, 13.5, -12] },
     { "zone": "engine", "mins": [-9, -13.5, -14], "maxs": [-7, -11.5, -12] },
     { "zone": "engine", "mins": [-63, -1, -15.5], "maxs": [-61, 1, -13.5] },
-    { "zone": "engine", "mins": [-61, 8, -10], "maxs": [-59, 10, -8] },
-    { "zone": "engine", "mins": [-61, -10, -10], "maxs": [-59, -8, -8] },
+    { "zone": "engine", "mins": [-61, 12.5, -11], "maxs": [-59, 14.5, -9] },
+    { "zone": "engine", "mins": [-61, -14.5, -11], "maxs": [-59, -12.5, -9] },
     { "zone": "elevator", "mins": [-99, -12, -2], "maxs": [-80, 12, 2] },
     { "zone": "rudder", "mins": [-99, -2, 2], "maxs": [-80, 2, 12.5] },
     // its hull, one box of the whole of it, which the damage cuts into eight sections along its length by `bounds`

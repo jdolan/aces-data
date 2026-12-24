@@ -1,0 +1,6 @@
+{
+	diffusemap aircraft/zeppelin-l30/texture
+	roughness 3
+	hardness 1
+	specularity 1
+}
