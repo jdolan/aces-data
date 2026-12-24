@@ -1,5 +1,5 @@
 """The Sopwith Camel's liveries: see aclivery.py. The default is an RFC one, a dark green fuselage with a
-roundel, B | and | letter bars and the serial F6314, a white cowl, and a tricolour rudder."""
+roundel, B | and | letter bars and the serial F6314, a cowling of brushed aluminium, and a tricolour rudder."""
 import os
 import numpy as np
 from PIL import Image, ImageDraw
@@ -87,6 +87,9 @@ def rudder_text(P, N):
     return marks.layers(*items)
 
 
+ALUMINIUM = (146, 146, 142)         # the nose's metal (aircraft/sopwith-camel/aluminium_nose.py)
+
+
 def boxes(*rects):
     return lambda X, Y: np.any([(X >= x0) & (X < x1) & (Y >= y0) & (Y < y1) for x0, y0, x1, y1 in rects], axis=0)
 
@@ -125,8 +128,8 @@ LIVERIES = {
             dict(op='erase', texels=painted(LETTERS, keep_circles=ROUNDELS), soften=11, grain=True),
             dict(op='erase', texels=painted(PLATES, bright=False, margin=3), soften=5),
             dict(op='erase', texels=painted(RUDDER_TEXT, bright=False, margin=3), soften=5),
-            # the cowl, white in the texture at its left edge
-            dict(op='recolour', **{'from': (230, 230, 230)}, to=BLACK, contrast=0.6, tol=40,
+            # the cowl and nose, aluminium in the texture at its left edge
+            dict(op='recolour', **{'from': ALUMINIUM}, to=BLACK, contrast=0.6, tol=40,
                  texels=boxes((0, 380, 500, 820), (0, 1250, 500, 1650))),
             dict(op='fill', to=BLACK, contrast=0.5, where=forward,
                  parts=r'/(cowl|tank-fuel|fuselage-duct|engine-air-intake|cartridge-chute|fuselage-cover-plate-[PS]|top-deck|fuselage-mid|fuselage-aft)$'),
@@ -180,7 +183,7 @@ ABOUT['brown'] = ("Roy Brown's Sopwith Camel B7270 of 209 Squadron, April 1918: 
                   "on the fuselage's plate and the rudder.")
 LIVERIES['brown'] = {
     'camel_side': painted_out() + [
-        dict(op='recolour', **{'from': (230, 230, 230)}, to=RED_COWL, contrast=0.6, tol=40,
+        dict(op='recolour', **{'from': ALUMINIUM}, to=RED_COWL, contrast=0.6, tol=40,
              texels=boxes((0, 380, 500, 820), (0, 1250, 500, 1650))),
         dict(op='fill', to=RED_COWL, contrast=0.5, parts=COWL_PARTS),
         dict(op='draw', draw=BROWN_PLATE, parts=r'/fuselage-aft$'),
@@ -211,7 +214,7 @@ ABOUT['aero148'] = ("A Sopwith Camel of the 148th Aero Squadron, 1918, as photog
                     "aft of the roundel and the serial D9516, on the default's green with the cowl painted to match.")
 LIVERIES['aero148'] = {
     'camel_side': painted_out() + [
-        dict(op='recolour', **{'from': (230, 230, 230)}, to=PC10, contrast=0.6, tol=40,
+        dict(op='recolour', **{'from': ALUMINIUM}, to=PC10, contrast=0.6, tol=40,
              texels=boxes((0, 380, 500, 820), (0, 1250, 500, 1650))),
         dict(op='fill', to=PC10, contrast=0.5, parts=COWL_PARTS),
         dict(op='draw', draw=triangle, parts=r'/fuselage-aft$'),
