@@ -19,7 +19,7 @@ SKINS = {
     'texture': dict(
         source='texture.png', material='aircraft/raf-se5a/texture', diffuse=SOURCE + '/texture.png',
         aliases=['aircraft/raf-se5a/texture_' + n                       # finishes.py's parts that are not fabric
-                 for n in ('cowl', 'radiator', 'engine', 'exhaust', 'wood', 'fittings')],
+                 for n in ('cowl', 'exhaust', 'wood', 'fittings')],
         rules=[
             (r'/(ailes[HB2]|aileron[DG][BH]|derive|direction|profondeur)$', 'ribbed'),
             (r'/fuselage$', 'fabric'),
@@ -76,6 +76,9 @@ MATERIALS = [
     (r'interior', dict(hardness=2.0, specularity=1.5)),
     (r'panel', dict(roughness=1.36, hardness=1.58, specularity=1.04)),
     (r'gunsteel', dict(roughness=0.7, hardness=1.5, specularity=2.0)),                # acgunmetal.py's
+    (r'radiator', dict(roughness=1.25, hardness=1.5, specularity=2.0)),               # engine_bay.py's
+    (r'valvecover', dict(roughness=1.0, hardness=1.5, specularity=2.0)),
+    (r'noseshell|fillercap', dict(roughness=1.0, hardness=1.5, specularity=2.0)),
     (r'ai|alt|asi|tach|vsi', dict(hardness=2.0, specularity=2.0)),
     (r'wood1(_[0-9a-f]{6})?', dict(hardness=2.5, specularity=2.0, normalmap='wood1', specularmap='wood1')),
     (r'brushed_alloy(_[0-9a-f]{6})?', dict(hardness=4.0, specularity=3.0, normalmap='brushed_alloy',

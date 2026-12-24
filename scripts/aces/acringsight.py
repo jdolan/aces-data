@@ -1,33 +1,33 @@
 #!/usr/bin/env python3
 """
-Darkens the ring sight's card to gunmetal. Its ring was painted a middle grey, which its hardness lit to near white.
+Paints the ring sight's card as black as a gun, with a hardness of 1. Its ring was a middle grey, which a hardness
+of 2.5 lit to near white.
 
     acringsight.py
 
-Run with Python's -I; needs numpy and Pillow. It takes every aircraft's ringsight.png, keeps its cut-out, and leaves
-one already dark alone.
+Run with Python's -I; needs numpy and Pillow. It takes every aircraft's ringsight.png, and keeps its cut-out.
 """
-import glob, os
+import glob, os, re
 import numpy as np
 from PIL import Image
 
 MODELS = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'target', 'aces', 'models', 'aircraft')
+BLACK = (10, 11, 12)
 
 
 def main():
     for path in sorted(glob.glob(os.path.join(MODELS, '*', 'ringsight.png'))):
         a = np.array(Image.open(path).convert('RGBA'))
-        solid = a[..., 3] >= 128
-        if a[solid][:, :3].mean() < 60:
-            continue
-        a[..., :3] = (30, 32, 36)
+        a[..., :3] = BLACK
         Image.fromarray(a).save(path, optimize=True)
-        spec = os.path.splitext(path)[0] + '_spec.png'
-        if os.path.exists(spec):
-            s = np.array(Image.open(spec).convert('RGBA'))
-            s[..., :3] = 40
-            Image.fromarray(s).save(spec, optimize=True)
-        print('darkened %s' % os.path.relpath(path, MODELS))
+        stem = os.path.splitext(path)[0]
+        if os.path.exists(stem + '_spec.png'):
+            s = np.array(Image.open(stem + '_spec.png').convert('RGBA'))
+            s[..., :3] = 25
+            Image.fromarray(s).save(stem + '_spec.png', optimize=True)
+        mat = open(stem + '.mat').read()
+        open(stem + '.mat', 'w').write(re.sub(r'hardness \S+', 'hardness 1', mat))
+        print('blackened %s' % os.path.relpath(path, MODELS))
 
 
 if __name__ == '__main__':

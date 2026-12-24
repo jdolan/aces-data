@@ -36,8 +36,6 @@ SKINS = {
     ], finish=dict(roughness=2.75, hardness=1.56, specularity=2.18),     # the fabric, as Jay set it
        # the parts that are not fabric, each with a finish of its own (aircraft/raf-se5a/finishes.py)
        also=dict(texture_cowl=dict(roughness=2.0, hardness=2.5, specularity=2.25),
-                 texture_radiator=dict(roughness=2.5, hardness=3.0, specularity=2.5),
-                 texture_engine=dict(roughness=1.0, hardness=1.8, specularity=2.0),
                  texture_exhaust=dict(roughness=1.5, hardness=0.7, specularity=1.2),
                  texture_wood=dict(roughness=1.5, hardness=2.5, specularity=3.0),
                  texture_fittings=dict(roughness=1.0, hardness=3.0, specularity=2.5))),
