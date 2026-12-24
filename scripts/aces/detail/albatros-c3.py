@@ -13,8 +13,11 @@ SKINS = {
     'albatros_ciii_f': dict(classes=from_surfaces(*FG, ('exhaust', dict(any_parts=r'/exhaust$')))),
     'albatros_ciii_w': dict(classes=from_surfaces()),
     'wood2': dict(classes=from_surfaces(), positional=False),
-    'mercedes160': dict(classes=from_surfaces(*FG, ('exhaust', dict(any_parts=r'/exhaust$')))),
-    'spandau': dict(classes=['blued'], positional=False),
+    # their finishes as Jay set them in the aircraft viewer
+    'mercedes160': dict(classes=from_surfaces(*FG, ('exhaust', dict(any_parts=r'/exhaust$'))),
+                        finish=dict(roughness=3, hardness=2, specularity=3.25)),
+    'spandau': dict(classes=['blued'], positional=False, finish=dict(roughness=2, hardness=2.52, specularity=3.5)),
     # the stock is wood, and the rest of it blued steel
-    'parabellum': dict(classes=['blued', ('lacquer', dict(select=hue(*WOOD_HUE)))], positional=False),
+    'parabellum': dict(classes=['blued', ('lacquer', dict(select=hue(*WOOD_HUE)))], positional=False,
+                       finish=dict(roughness=1.87, hardness=1.81, specularity=3.25)),
 }
