@@ -145,12 +145,8 @@ def alias(to, wood):
 
 
 def rewood(path, name, moved):
-    """Moves the faces that the aircraft's rules choose in one OBJ, and counts them in `moved`. What follows
-    acleather.py's mark is its own, which it takes back when it runs again, so the faces go before it, and
-    its texture coordinates are numbered after theirs."""
-    lines = open(path).read().rstrip('\n').split('\n')
-    k = lines.index(MARK) if MARK in lines else len(lines)
-    body, rest = lines[:k], lines[k:]
+    """Moves the faces that the aircraft's rules choose in one OBJ, and counts them in `moved`."""
+    body, rest = read_obj(path)
     v = np.array([[float(a) for a in s.split()[1:4]] for s in body if s.startswith('v ')])
     vt = [[float(a) for a in s.split()[1:3]] for s in body if s.startswith('vt ')]
     faces, material = {}, None              # each material's faces: {line: corners}
@@ -192,6 +188,21 @@ def rewood(path, name, moved):
     switches = [i for i, s in enumerate(out) if s.startswith('usemtl ')] + [len(out)]
     empty = {i for i, after in zip(switches, switches[1:]) if not any(s.startswith('f ') for s in out[i:after])}
     out = [s for i, s in enumerate(out) if i not in empty]
+    write_obj(path, out, rest, len(vt), fresh, new)
+
+
+def read_obj(path):
+    """An OBJ's lines, before acleather.py's mark and after it: what follows the mark is acleather.py's,
+    which it takes back when it runs again, so a change goes before it."""
+    lines = open(path).read().rstrip('\n').split('\n')
+    k = lines.index(MARK) if MARK in lines else len(lines)
+    return lines[:k], lines[k:]
+
+
+def write_obj(path, body, rest, vts, fresh, new):
+    """Writes an OBJ's lines back with new texture coordinates, after its `vts` before the mark, and new
+    faces by material, numbering the coordinates after the mark past the new ones."""
+    out = list(body)
     last = max(i for i, s in enumerate(out) if s.startswith('vt ')) + 1
     out[last:last] = fresh
     for to, its in new.items():
@@ -203,7 +214,7 @@ def rewood(path, name, moved):
             return s
         corners = [c.split('/') for c in s.split()[1:]]
         for c in corners:
-            if int(c[1]) > len(vt):
+            if int(c[1]) > vts:
                 c[1] = str(int(c[1]) + len(fresh))
         return 'f ' + ' '.join('/'.join(c) for c in corners)
 
