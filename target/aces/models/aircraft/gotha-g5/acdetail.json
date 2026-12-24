@@ -63,7 +63,7 @@
   },
   "default": {
    "gloss_median": 13.3,
-   "spec_mean": 0.14
+   "spec_mean": 0.141
   },
   "specularity": 3.25
  }

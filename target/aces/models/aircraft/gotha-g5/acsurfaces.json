@@ -173,15 +173,15 @@
      "tilt_p95": 1.27
     },
     "prop": {
-     "spec_mean": 0.45,
+     "spec_mean": 0.449,
      "texels": 96623,
-     "tilt_mean": 1.49,
-     "tilt_p95": 3.58
+     "tilt_mean": 3.25,
+     "tilt_p95": 8.02
     },
     "ribbed": {
      "spec_mean": 0.176,
      "texels": 3799110,
-     "tilt_mean": 5.12,
+     "tilt_mean": 5.03,
      "tilt_p95": 15.72
     },
     "strut": {

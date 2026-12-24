@@ -57,8 +57,9 @@ LOZENGE = [dict(rect=(60, 620, 1640, 880), scale=124.2, curled=True),
 WEARS_LOZENGE = r'^(ailes[HB2]|aileron[DG][BH]|profondeur)$'
 DROPPED = r'^(propdisc|propblur|HDR)'
 HEX = 0.25              # a hexagon across its flats, in metres
-# The source's four colours, the pale one dulled: the viewer's sun turns a pale grey white.
-COLOURS = np.array([(36, 48, 70), (104, 100, 124), (58, 82, 46), (140, 144, 116)], np.float32) / 255
+# The source's four colours, drawn nearer to one another: the viewer's sun turns its pale grey and its violet
+# white, and beside the Fokker D.VII's the lozenge read as a tiled floor.
+COLOURS = np.array([(42, 54, 76), (88, 84, 108), (58, 82, 46), (120, 122, 96)], np.float32) / 255
 
 # The fabric: how much of the source's shading is kept, and what its colour is multiplied by.
 FABRIC_SHADING = 0.5
@@ -233,7 +234,8 @@ def hexagons(X, Y):
     which = (rq + 2 * rr) % 4
     shade = ((rq * 73856093) ^ (rr * 19349663)) % 1024 / 1023.0        # each hexagon's own
     rgb = COLOURS[which] * (0.95 + 0.10 * shade[..., None]).astype(np.float32)
-    return rgb.reshape(h, n, w, n, 3).mean((1, 3))
+    # A brushed edge, not a ruled one.
+    return ndimage.gaussian_filter(rgb.reshape(h, n, w, n, 3).mean((1, 3)), (0.8, 0.8, 0))
 
 
 def blobs(src, zone):
