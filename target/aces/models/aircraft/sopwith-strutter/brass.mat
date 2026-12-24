@@ -1,0 +1,8 @@
+{
+	diffusemap aircraft/sopwith-strutter/brass
+	roughness 2
+	hardness 1
+	specularity 3
+	normalmap aircraft/sopwith-strutter/brass_norm
+	specularmap aircraft/sopwith-strutter/brass_spec
+}

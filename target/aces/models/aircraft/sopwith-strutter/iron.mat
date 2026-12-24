@@ -1,0 +1,8 @@
+{
+	diffusemap aircraft/sopwith-strutter/iron
+	roughness 2
+	hardness 1
+	specularity 2
+	normalmap aircraft/sopwith-strutter/iron_norm
+	specularmap aircraft/sopwith-strutter/iron_spec
+}

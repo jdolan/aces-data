@@ -75,6 +75,15 @@ GUNS = {
         'mount': 'albatros-c3',
         'floor': 0.05,
     }],
+    # the Strutter's own Lewis, which its conversion levels (aircraft/mgg8.py), on a pillar; its Scarff ring stays
+    'sopwith-strutter': [{
+        'name': 'observer',
+        'seat': (0.7042, 0.0, 0.1704),
+        'from': ('sopwith-strutter', 'aircraft/sopwith-strutter/parabellum', ((0.278, -0.215, 0.533), (1.319, 0.095, 0.836))),
+        'anchor': (0.418, -0.060, 0.630),
+        'mount': 'albatros-c3',
+        'floor': 0.05,
+    }],
     # the Rumpler's own Parabellum, which its conversion levels (aircraft/mgg8.py), on a pillar
     'rumpler-c4': [{
         'name': 'observer',

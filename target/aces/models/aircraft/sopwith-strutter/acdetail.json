@@ -1,0 +1,120 @@
+{
+ "alloy": {
+  "classes": {
+   "aluminium": 1.0
+  },
+  "default": {
+   "gloss_median": 110.0,
+   "spec_mean": 0.55
+  },
+  "specularity": 2.25
+ },
+ "brass": {
+  "classes": {
+   "brass": 1.0
+  },
+  "default": {
+   "gloss_median": 220.0,
+   "spec_mean": 0.58
+  },
+  "specularity": 3.0
+ },
+ "dials": {
+  "classes": {
+   "gauge": 1.0
+  },
+  "default": {
+   "gloss_median": 531.8,
+   "spec_mean": 0.479
+  },
+  "specularity": 3.6
+ },
+ "fittings": {
+  "classes": {
+   "lacquer": 0.051,
+   "leather": 0.0451,
+   "linen": 0.0496,
+   "paint": 0.2089,
+   "rubber": 0.0292,
+   "wood": 0.1951
+  },
+  "default": {
+   "gloss_median": 44.8,
+   "spec_mean": 0.182
+  },
+  "specularity": 3.25
+ },
+ "fuselage": {
+  "classes": {
+   "linen": 0.5076,
+   "paint": 0.0823
+  },
+  "default": {
+   "gloss_median": 15.7,
+   "spec_mean": 0.126
+  },
+  "specularity": 3.25
+ },
+ "gun": {
+  "classes": {
+   "linen": 0.1914
+  },
+  "default": {
+   "gloss_median": 10.3,
+   "spec_mean": 0.077
+  },
+  "specularity": 1.0
+ },
+ "iron": {
+  "classes": {
+   "iron": 1.0
+  },
+  "default": {
+   "gloss_median": 70.0,
+   "spec_mean": 0.32
+  },
+  "specularity": 2.0
+ },
+ "parabellum": {
+  "classes": {
+   "blued": 0.6843,
+   "linen": 0.1091
+  },
+  "default": {
+   "gloss_median": 107.1,
+   "spec_mean": 0.353
+  },
+  "specularity": 3.25
+ },
+ "propeller": {
+  "classes": {
+   "lacquer": 0.7326,
+   "linen": 0.1274
+  },
+  "default": {
+   "gloss_median": 258.1,
+   "spec_mean": 0.312
+  },
+  "specularity": 3.25
+ },
+ "tail": {
+  "classes": {
+   "linen": 0.7094
+  },
+  "default": {
+   "gloss_median": 12.7,
+   "spec_mean": 0.092
+  },
+  "specularity": 1.25
+ },
+ "wings": {
+  "classes": {
+   "linen": 0.755
+  },
+  "default": {
+   "gloss_median": 12.7,
+   "spec_mean": 0.093
+  },
+  "specularity": 2.25
+ }
+}
