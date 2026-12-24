@@ -209,7 +209,7 @@ Each minute held scores 5 objective points. Ten minutes completes the objective.
 	"origin" "6637.1 1290.5 421.94"
 	"mins" "-368.73 -184.36 -5"
 	"maxs" "368.73 184.36 25"
-	"aircraft" "albatros-d5 albatros-d3 pfalz-d3 fokker-dr1 albatros-b2 gotha-g5"
+	"aircraft" "albatros-d5 albatros-d3 pfalz-d3 fokker-dr1 rumpler-c4 albatros-b2 gotha-g5"
 }
 
 {

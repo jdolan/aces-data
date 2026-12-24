@@ -34,6 +34,10 @@ which `hubsplit.py` takes the hub. `ac2obj.py` only translates what it adds, so 
 that `panel.xml` and `engine.xml` ask for (a compass, nine cylinder blocks rolled 40 degrees
 apart) are made by `acturn.py` into `OUT.prep`.
 
+`mgg8.py` converts the aircraft of mgg8's Sketchfab models, which are built alike, each by the
+description in its `<aircraft>/spec.py`, and its `<aircraft>/convert.sh` runs it and every step after,
+in the data's own directory.
+
 `halberstadt-d3/convert.sh` is the exception: its model is an FBX of a SketchUp model, whose paint
 was lost, so its own `convert.py` gives it texture coordinates and paints it, and the script runs
 every step after the conversion too (`acwheels.py`, `acround.py`, `acbreak.py`, `acleather.py`,

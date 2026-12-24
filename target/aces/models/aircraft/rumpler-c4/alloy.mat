@@ -1,0 +1,8 @@
+{
+	diffusemap aircraft/rumpler-c4/alloy
+	roughness 2
+	hardness 1
+	specularity 2.25
+	normalmap aircraft/rumpler-c4/alloy_norm
+	specularmap aircraft/rumpler-c4/alloy_spec
+}

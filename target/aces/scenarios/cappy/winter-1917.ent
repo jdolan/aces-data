@@ -288,7 +288,7 @@ The first team to 40 objective points wins. Kills count toward your score, not t
 	"origin" "6637.1 1290.5 421.94"
 	"mins" "-368.73 -184.36 -5"
 	"maxs" "368.73 184.36 25"
-	"aircraft" "albatros-d3 albatros-d1 halberstadt-d3 albatros-c3 albatros-b2"
+	"aircraft" "albatros-d3 albatros-d1 halberstadt-d3 rumpler-c4 albatros-c3 albatros-b2"
 	"objective" "Aerodrome Raid"
 }
 
@@ -1451,7 +1451,7 @@ The first team to 40 objective points wins. Kills count toward your score, not t
 	"origin" "4609.1 -3318.5 363"
 	"mins" "-368.73 -184.36 -5"
 	"maxs" "368.73 184.36 25"
-	"aircraft" "albatros-c3 albatros-b2 albatros-d1"
+	"aircraft" "rumpler-c4 albatros-c3 albatros-b2 albatros-d1"
 }
 
 {
@@ -1863,7 +1863,7 @@ The first team to 40 objective points wins. Kills count toward your score, not t
 	"name" "the Albatros C.III sortie"
 	"aerodrome" "Peronne"
 	"target" "c3_spot"
-	"aircraft" "albatros-c3"
+	"aircraft" "rumpler-c4 albatros-c3"
 	"count" "1"
 	"delay" "150"
 	"respawn" "300"

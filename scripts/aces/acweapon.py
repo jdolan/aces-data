@@ -42,6 +42,15 @@ TAG_WEAPON = (0.15, 0.0, 0.58)                     # the grip, from the seat, in
 # of it that lands on the grip, in that airframe's axes, whose post and ring go with it, and, with the post
 # alone, how high above the seat the pillar's foot is.
 GUNS = {
+    # the Rumpler's own Parabellum, which its conversion levels (aircraft/mgg8.py), on a pillar
+    'rumpler-c4': [{
+        'name': 'observer',
+        'seat': (0.3431, 0.0, -0.0255),
+        'from': ('rumpler-c4', 'aircraft/rumpler-c4/parabellum', ((0.1, 0.1, 0.5), (1.5, 0.45, 0.9))),
+        'anchor': (0.246, 0.251, 0.636),
+        'mount': 'albatros-c3',
+        'floor': 0.05,
+    }],
     'albatros-c3': [{
         'name': 'observer',
         'seat': (0.69872, -0.00079, 0.09785),
