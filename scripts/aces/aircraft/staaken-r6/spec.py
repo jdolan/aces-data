@@ -88,7 +88,7 @@ GRIP = (0.12, -0.10)
 
 # The cabin, lined within: the box of the fuselage that is turned in, and the paint it takes there.
 LINING = ((7.3, -0.95, 2.2), (10.0, 0.95, 4.1))
-LINING_PAINT = '#6b5433'
+LINING_PAINT = '#a08c68'
 
 # The pilot's eye, on the right, behind the windscreen; and the seats, as aircraft.json takes them.
 EYE = (8.72, -0.36, 2.42)

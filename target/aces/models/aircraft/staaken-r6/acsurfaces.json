@@ -109,10 +109,10 @@
   "fittings": {
    "classes": {
     "interior": {
-     "spec_mean": 0.3,
+     "spec_mean": 0.298,
      "texels": 44077,
-     "tilt_mean": 1.9,
-     "tilt_p95": 4.33
+     "tilt_mean": 2.47,
+     "tilt_p95": 6.1
     },
     "leather": {
      "spec_mean": 0.3,
