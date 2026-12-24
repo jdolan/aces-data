@@ -1094,7 +1094,17 @@ def build_skin(recipe, skin, record):
     used = cls > 0
     ctx = Context(recipe, skin, (h, w), geo)
     ctx.cls = cls
-    L = make_layers(ctx, rgb)
+    lives, lr, default_steps = livery_skins(aircraft, skin)
+    # what of the clean skin is a marking and not the airframe (its recipe's UNDER), painted out before it is
+    # weathered, so that no livery shows its ghost
+    under = (getattr(lr, 'UNDER', None) or {}).get(skin)
+    painter = None
+    if lives or default_steps or under:
+        import aclivery
+        painter = aclivery.Painter.__new__(aclivery.Painter)
+        painter.w, painter.h, painter.skin = w, h, geo.skin
+        painter.P, painter.N, painter.used = geo.P, geo.N, geo.used
+    L = make_layers(ctx, painter.apply(rgb, under) if under else rgb)
     if spec.get('plain'):
         # its faces sample a point each (a wire's): one shine, no detail
         for k, v in vars(L).items():
@@ -1114,14 +1124,9 @@ def build_skin(recipe, skin, record):
         write_normal(sx, sy, os.path.join(td, skin + '_norm.jpg'))
 
     material = skin_material(spec, skin)
-    lives, lr, default_steps = livery_skins(aircraft, skin)
     worn = getattr(lr, 'DEFAULT_LIVERY', None)
     entries = [(None, rgb)]
     if lives or default_steps:
-        import aclivery
-        painter = aclivery.Painter.__new__(aclivery.Painter)
-        painter.w, painter.h, painter.skin = w, h, geo.skin
-        painter.P, painter.N, painter.used = geo.P, geo.N, geo.used
         if default_steps:
             # the default, painted from the clean skin as aclivery.py paints it (the D.VII's)
             entries = [(None, painter.apply(rgb, default_steps))]

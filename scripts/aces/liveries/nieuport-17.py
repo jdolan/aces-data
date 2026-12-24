@@ -9,6 +9,7 @@ import marks
 
 AIRCRAFT = 'nieuport-17'
 SERIF = '/System/Library/Fonts/Supplemental/Times New Roman.ttf'
+BOLD = '/System/Library/Fonts/Supplemental/Arial Bold.ttf'
 HERE = os.path.dirname(os.path.abspath(__file__))
 SHIPPED = os.path.join(HERE, '..', '..', '..', 'target', 'aces', 'models', 'aircraft', AIRCRAFT)
 
@@ -141,13 +142,16 @@ def rudder_digits(P, N):
     return marks.side(DIGITS, -2.55 - w / 2, -2.55 + w / 2, 0.875 - h / 2, 0.875 + h / 2, P, N)
 
 
-def roundel(P, N, centres, radius, top):
+FRENCH, BRITISH = (RED, WHITE, BLUE), (BLUE, WHITE, RED)        # a roundel's rings, from the outer one
+
+
+def roundel(P, N, centres, radius, top, rings=FRENCH):
     d = np.full(P['x'].shape, 9.0, np.float32)
     for cx, cz in centres:
         d = np.minimum(d, np.hypot(P['x'] - cx, P['z'] - cz))
     facing = (N['y'] > 0.7) if top else (N['y'] < -0.7)
     items = [(marks.colours(rgb, d.shape), np.where(facing, marks.cover(radius * k - d), 0).astype(np.float32))
-             for k, rgb in ((1.0, RED), (0.66, WHITE), (0.33, BLUE))]
+             for k, rgb in zip((1.0, 0.66, 0.33), rings)]
     return marks.layers(*items)
 
 
@@ -159,6 +163,42 @@ def lower_roundels(P, N):
     return roundel(P, N, [(1.26, 2.2), (1.26, -2.2)], 0.32, False)
 
 
+def rfc_upper_roundels(P, N):
+    return roundel(P, N, [(1.69, 2.35), (1.69, -2.35)], 0.45, True, BRITISH)
+
+
+def rfc_lower_roundels(P, N):
+    return roundel(P, N, [(1.26, 2.2), (1.26, -2.2)], 0.32, False, BRITISH)
+
+
+def roundel_picture(size=512):
+    S = 4
+    big = Image.new('RGBA', (size * S, size * S), (0, 0, 0, 0))
+    d = ImageDraw.Draw(big)
+    for k, rgb in zip((1.0, 0.66, 0.33), BRITISH):
+        r = size * S * k / 2
+        d.ellipse([size * S / 2 - r, size * S / 2 - r, size * S / 2 + r, size * S / 2 + r], fill=rgb + (255,))
+    return big.resize((size, size), Image.LANCZOS)
+
+
+ROUNDEL = roundel_picture()
+
+
+def fuselage_roundels(P, N):
+    """On each side of the fuselage, behind the cockpit, 0.50 m across."""
+    return marks.side(ROUNDEL, 0.0 - 0.25, 0.0 + 0.25, 0.19 - 0.25, 0.19 + 0.25, P, N)
+
+
+SERIAL = marks.lettering('A213', 400, BOLD, colour=(28, 28, 30, 255))
+
+
+def rfc_serial(P, N):
+    """The serial on each side of the rudder's white, where the Italian N 2614 was."""
+    w = 0.30
+    h = w * SERIAL.height / SERIAL.width
+    return marks.side(SERIAL, -2.55 - w / 2, -2.55 + w / 2, 0.93 - h / 2, 0.93 + h / 2, P, N)
+
+
 def box(*rects):
     return lambda X, Y: np.any([(X >= x0) & (X < x1) & (Y >= y0) & (Y < y1) for x0, y0, x1, y1 in rects], axis=0)
 
@@ -166,9 +206,38 @@ def box(*rects):
 ABOUT = {
     'nungesser': "Charles Nungesser's Nieuport 17 N1895 of the French escadrille N65, 1916: the silver machine with "
                  "the black heart, skull, coffin and candles on each side, and the French roundels and rudder.",
+    'rfc': "A Nieuport 17 of No. 60 Squadron, Royal Flying Corps, A213, September 1916: the French silver dope, "
+           "British roundels on the wings and fuselage, and the striped rudder with its serial.",
 }
 
+# the Italian wings' green and red undersides' tips, as the grey of the rest
+GREY_TIPS = [dict(op='recolour', **{'from': colour}, to=GREY, texels=box((0, 0, 560, 800), (1490, 0, 2048, 800)),
+                  contrast=0.5) for colour in (GREEN, (168, 42, 32))]
+
+# Baracca's horses and his serial are no part of the airframe: it is weathered as though they were not there
+UNDER = {'fuso': [
+    dict(op='patch', texels=horses, offset=(260, 13), soften=15, dark=0.5),
+    dict(op='erase', texels=box((1577, 1528, 1658, 1630), (1851, 1528, 1935, 1630)), soften=9),
+]}
+
 LIVERIES = {
+    'rfc': {
+        'fuso': [
+            dict(op='patch', texels=horses, offset=(260, 13), soften=15, dark=0.5),
+            # the rudder: blue at its post, white, red, and the Italian serial gone
+            dict(op='fill', to=BLUE, texels=box((1470, 1490, 1570, 1790), (1750, 1490, 1850, 1790)),
+                 contrast=0.9),
+            dict(op='fill', to=RED, texels=box((1659, 1490, 1760, 1790), (1938, 1490, 2048, 1790)),
+                 contrast=0.9),
+            dict(op='erase', texels=box((1577, 1528, 1658, 1630), (1851, 1528, 1935, 1630)), soften=9),
+            dict(op='draw', draw=rfc_serial, parts=r'^rudder$'),
+            dict(op='draw', draw=fuselage_roundels, parts=r'^fuselage$'),
+        ],
+        'ali': GREY_TIPS + [
+            dict(op='draw', draw=rfc_upper_roundels, parts=r'^upper wing$'),
+            dict(op='draw', draw=rfc_lower_roundels, parts=r'^lower wing$'),
+        ],
+    },
     'nungesser': {
         'fuso': [
             dict(op='patch', texels=horses, offset=(260, 13), soften=15, dark=0.5),
@@ -181,11 +250,7 @@ LIVERIES = {
             dict(op='erase', texels=box((1577, 1590, 1658, 1626), (1851, 1590, 1934, 1627)), soften=9),
             dict(op='draw', draw=rudder_digits, parts=r'^rudder$'),
         ],
-        'ali': [
-            # the Italian wings' green and red undersides' tips, as the grey of the rest
-            dict(op='recolour', **{'from': GREEN}, to=GREY, texels=box((0, 0, 560, 800), (1490, 0, 2048, 800)), contrast=0.5),
-            dict(op='recolour', **{'from': (168, 42, 32)}, to=GREY, texels=box((0, 0, 560, 800), (1490, 0, 2048, 800)),
-                 contrast=0.5),
+        'ali': GREY_TIPS + [
             dict(op='draw', draw=upper_roundels, parts=r'^upper wing$'),
             dict(op='draw', draw=lower_roundels, parts=r'^lower wing$'),
         ],

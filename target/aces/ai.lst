@@ -117,7 +117,7 @@
 {
 	name Ball
 	skin pilot/default
-	aircraft "raf-se5a/default nieuport-17/default nieuport-11/default bristol-scout/default"
+	aircraft "raf-se5a/default nieuport-17/rfc nieuport-11/default bristol-scout/default"
 	team "Entente"
 	guid 48e5e474-5c6b-47fd-b264-4ee464a99fff
 	helmet b08d57
@@ -143,7 +143,7 @@
 {
 	name Bishop
 	skin pilot/default
-	aircraft "raf-se5a/default nieuport-17/default"
+	aircraft "raf-se5a/default nieuport-17/rfc"
 	team "Entente"
 	guid b95713e7-7411-450c-921c-4a581324255a
 	helmet b08d57
@@ -312,7 +312,7 @@
 {
 	name Mannock
 	skin pilot/default
-	aircraft "raf-se5a/default nieuport-17/default"
+	aircraft "raf-se5a/default nieuport-17/rfc"
 	team "Entente"
 	guid b00d84b2-bb77-46b6-bae5-ee971adb4677
 	helmet 2f5a34
