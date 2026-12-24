@@ -198,56 +198,56 @@ Two complete the objective; 10 objective points ends the match."
 {
 	"classname" "info_aircraft_spawn"
 	"target" "f1"
-	"origin" "-4453.13 -4264.86 317"
+	"origin" "-4415.93 -4305.85 317"
 	"angles" "0 3 0"
 }
 
 {
 	"classname" "info_aircraft_spawn"
 	"target" "f1"
-	"origin" "-4454.96 -4229.91 317"
+	"origin" "-4418.41 -4258.66 317"
 	"angles" "0 3 0"
 }
 
 {
 	"classname" "info_aircraft_spawn"
 	"target" "f1"
-	"origin" "-4456.79 -4194.96 317"
+	"origin" "-4420.88 -4211.48 317"
 	"angles" "0 3 0"
 }
 
 {
 	"classname" "info_aircraft_spawn"
 	"target" "f1"
-	"origin" "-4458.63 -4160.01 317"
+	"origin" "-4423.35 -4164.29 317"
 	"angles" "0 3 0"
 }
 
 {
 	"classname" "info_aircraft_spawn"
 	"target" "f1"
-	"origin" "-4460.46 -4125.06 317"
+	"origin" "-4425.83 -4117.11 317"
 	"angles" "0 3 0"
 }
 
 {
 	"classname" "info_aircraft_spawn"
 	"target" "f1"
-	"origin" "-4462.29 -4090.1 317"
+	"origin" "-4428.3 -4069.92 317"
 	"angles" "0 3 0"
 }
 
 {
 	"classname" "info_aircraft_spawn"
 	"target" "f1"
-	"origin" "-4464.12 -4055.15 317"
+	"origin" "-4430.77 -4022.74 317"
 	"angles" "0 3 0"
 }
 
 {
 	"classname" "info_aircraft_spawn"
 	"target" "f1"
-	"origin" "-4465.95 -4020.2 317"
+	"origin" "-4433.24 -3975.55 317"
 	"angles" "0 3 0"
 }
 
@@ -298,56 +298,56 @@ Two complete the objective; 10 objective points ends the match."
 {
 	"classname" "info_aircraft_spawn"
 	"target" "f2"
-	"origin" "-3499.21 4514.1 228"
+	"origin" "-3457.94 4477.23 228"
 	"angles" "0 9 0"
 }
 
 {
 	"classname" "info_aircraft_spawn"
 	"target" "f2"
-	"origin" "-3504.69 4548.67 228"
+	"origin" "-3465.33 4523.9 228"
 	"angles" "0 9 0"
 }
 
 {
 	"classname" "info_aircraft_spawn"
 	"target" "f2"
-	"origin" "-3510.16 4583.24 228"
+	"origin" "-3472.72 4570.57 228"
 	"angles" "0 9 0"
 }
 
 {
 	"classname" "info_aircraft_spawn"
 	"target" "f2"
-	"origin" "-3515.64 4617.81 228"
+	"origin" "-3480.11 4617.24 228"
 	"angles" "0 9 0"
 }
 
 {
 	"classname" "info_aircraft_spawn"
 	"target" "f2"
-	"origin" "-3521.11 4652.38 228"
+	"origin" "-3487.5 4663.9 228"
 	"angles" "0 9 0"
 }
 
 {
 	"classname" "info_aircraft_spawn"
 	"target" "f2"
-	"origin" "-3526.59 4686.95 228"
+	"origin" "-3494.89 4710.57 228"
 	"angles" "0 9 0"
 }
 
 {
 	"classname" "info_aircraft_spawn"
 	"target" "f2"
-	"origin" "-3532.06 4721.52 228"
+	"origin" "-3502.29 4757.24 228"
 	"angles" "0 9 0"
 }
 
 {
 	"classname" "info_aircraft_spawn"
 	"target" "f2"
-	"origin" "-3537.54 4756.09 228"
+	"origin" "-3509.68 4803.91 228"
 	"angles" "0 9 0"
 }
 
@@ -401,56 +401,56 @@ Two complete the objective; 10 objective points ends the match."
 {
 	"classname" "info_aircraft_spawn"
 	"target" "f3"
-	"origin" "-4669.19 -375.54 200"
+	"origin" "-4650.97 -427.8 200"
 	"angles" "0 340 0"
 }
 
 {
 	"classname" "info_aircraft_spawn"
 	"target" "f3"
-	"origin" "-4657.22 -342.65 200"
+	"origin" "-4634.81 -383.4 200"
 	"angles" "0 340 0"
 }
 
 {
 	"classname" "info_aircraft_spawn"
 	"target" "f3"
-	"origin" "-4645.25 -309.76 200"
+	"origin" "-4618.65 -338.99 200"
 	"angles" "0 340 0"
 }
 
 {
 	"classname" "info_aircraft_spawn"
 	"target" "f3"
-	"origin" "-4633.28 -276.87 200"
+	"origin" "-4602.49 -294.59 200"
 	"angles" "0 340 0"
 }
 
 {
 	"classname" "info_aircraft_spawn"
 	"target" "f3"
-	"origin" "-4621.31 -243.98 200"
+	"origin" "-4586.33 -250.19 200"
 	"angles" "0 340 0"
 }
 
 {
 	"classname" "info_aircraft_spawn"
 	"target" "f3"
-	"origin" "-4609.34 -211.09 200"
+	"origin" "-4570.17 -205.79 200"
 	"angles" "0 340 0"
 }
 
 {
 	"classname" "info_aircraft_spawn"
 	"target" "f3"
-	"origin" "-4597.37 -178.2 200"
+	"origin" "-4554.01 -161.39 200"
 	"angles" "0 340 0"
 }
 
 {
 	"classname" "info_aircraft_spawn"
 	"target" "f3"
-	"origin" "-4585.4 -145.31 200"
+	"origin" "-4537.85 -116.99 200"
 	"angles" "0 340 0"
 }
 
@@ -501,56 +501,56 @@ Two complete the objective; 10 objective points ends the match."
 {
 	"classname" "info_aircraft_spawn"
 	"target" "f4"
-	"origin" "-3912.54 1993.91 308"
+	"origin" "-3884.68 1946.09 308"
 	"angles" "0 351 0"
 }
 
 {
 	"classname" "info_aircraft_spawn"
 	"target" "f4"
-	"origin" "-3907.06 2028.48 308"
+	"origin" "-3877.29 1992.76 308"
 	"angles" "0 351 0"
 }
 
 {
 	"classname" "info_aircraft_spawn"
 	"target" "f4"
-	"origin" "-3901.59 2063.05 308"
+	"origin" "-3869.89 2039.43 308"
 	"angles" "0 351 0"
 }
 
 {
 	"classname" "info_aircraft_spawn"
 	"target" "f4"
-	"origin" "-3896.11 2097.62 308"
+	"origin" "-3862.5 2086.1 308"
 	"angles" "0 351 0"
 }
 
 {
 	"classname" "info_aircraft_spawn"
 	"target" "f4"
-	"origin" "-3890.64 2132.19 308"
+	"origin" "-3855.11 2132.76 308"
 	"angles" "0 351 0"
 }
 
 {
 	"classname" "info_aircraft_spawn"
 	"target" "f4"
-	"origin" "-3885.16 2166.76 308"
+	"origin" "-3847.72 2179.43 308"
 	"angles" "0 351 0"
 }
 
 {
 	"classname" "info_aircraft_spawn"
 	"target" "f4"
-	"origin" "-3879.69 2201.33 308"
+	"origin" "-3840.33 2226.1 308"
 	"angles" "0 351 0"
 }
 
 {
 	"classname" "info_aircraft_spawn"
 	"target" "f4"
-	"origin" "-3874.21 2235.9 308"
+	"origin" "-3832.94 2272.77 308"
 	"angles" "0 351 0"
 }
 
@@ -604,56 +604,56 @@ Two complete the objective; 10 objective points ends the match."
 {
 	"classname" "info_aircraft_spawn"
 	"target" "g1"
-	"origin" "4397.9 3979.69 266"
+	"origin" "4350.35 4008.01 266"
 	"angles" "0 200 0"
 }
 
 {
 	"classname" "info_aircraft_spawn"
 	"target" "g1"
-	"origin" "4409.87 3946.8 266"
+	"origin" "4366.51 3963.61 266"
 	"angles" "0 200 0"
 }
 
 {
 	"classname" "info_aircraft_spawn"
 	"target" "g1"
-	"origin" "4421.84 3913.91 266"
+	"origin" "4382.67 3919.21 266"
 	"angles" "0 200 0"
 }
 
 {
 	"classname" "info_aircraft_spawn"
 	"target" "g1"
-	"origin" "4433.81 3881.02 266"
+	"origin" "4398.83 3874.81 266"
 	"angles" "0 200 0"
 }
 
 {
 	"classname" "info_aircraft_spawn"
 	"target" "g1"
-	"origin" "4445.78 3848.13 266"
+	"origin" "4414.99 3830.41 266"
 	"angles" "0 200 0"
 }
 
 {
 	"classname" "info_aircraft_spawn"
 	"target" "g1"
-	"origin" "4457.75 3815.24 266"
+	"origin" "4431.15 3786.01 266"
 	"angles" "0 200 0"
 }
 
 {
 	"classname" "info_aircraft_spawn"
 	"target" "g1"
-	"origin" "4469.72 3782.35 266"
+	"origin" "4447.31 3741.6 266"
 	"angles" "0 200 0"
 }
 
 {
 	"classname" "info_aircraft_spawn"
 	"target" "g1"
-	"origin" "4481.69 3749.46 266"
+	"origin" "4463.47 3697.2 266"
 	"angles" "0 200 0"
 }
 
@@ -707,56 +707,56 @@ Two complete the objective; 10 objective points ends the match."
 {
 	"classname" "info_aircraft_spawn"
 	"target" "g2"
-	"origin" "5226.18 1187.47 234"
+	"origin" "5199.16 1235.77 234"
 	"angles" "0 170 0"
 }
 
 {
 	"classname" "info_aircraft_spawn"
 	"target" "g2"
-	"origin" "5220.1 1153 234"
+	"origin" "5190.95 1189.24 234"
 	"angles" "0 170 0"
 }
 
 {
 	"classname" "info_aircraft_spawn"
 	"target" "g2"
-	"origin" "5214.03 1118.53 234"
+	"origin" "5182.75 1142.7 234"
 	"angles" "0 170 0"
 }
 
 {
 	"classname" "info_aircraft_spawn"
 	"target" "g2"
-	"origin" "5207.95 1084.06 234"
+	"origin" "5174.54 1096.17 234"
 	"angles" "0 170 0"
 }
 
 {
 	"classname" "info_aircraft_spawn"
 	"target" "g2"
-	"origin" "5201.87 1049.59 234"
+	"origin" "5166.34 1049.64 234"
 	"angles" "0 170 0"
 }
 
 {
 	"classname" "info_aircraft_spawn"
 	"target" "g2"
-	"origin" "5195.79 1015.13 234"
+	"origin" "5158.14 1003.11 234"
 	"angles" "0 170 0"
 }
 
 {
 	"classname" "info_aircraft_spawn"
 	"target" "g2"
-	"origin" "5189.72 980.66 234"
+	"origin" "5149.93 956.58 234"
 	"angles" "0 170 0"
 }
 
 {
 	"classname" "info_aircraft_spawn"
 	"target" "g2"
-	"origin" "5183.64 946.19 234"
+	"origin" "5141.73 910.04 234"
 	"angles" "0 170 0"
 }
 
@@ -807,56 +807,56 @@ Two complete the objective; 10 objective points ends the match."
 {
 	"classname" "info_aircraft_spawn"
 	"target" "g3"
-	"origin" "4856.69 -936.96 278"
+	"origin" "4838.47 -884.7 278"
 	"angles" "0 160 0"
 }
 
 {
 	"classname" "info_aircraft_spawn"
 	"target" "g3"
-	"origin" "4844.72 -969.85 278"
+	"origin" "4822.31 -929.1 278"
 	"angles" "0 160 0"
 }
 
 {
 	"classname" "info_aircraft_spawn"
 	"target" "g3"
-	"origin" "4832.75 -1002.74 278"
+	"origin" "4806.15 -973.51 278"
 	"angles" "0 160 0"
 }
 
 {
 	"classname" "info_aircraft_spawn"
 	"target" "g3"
-	"origin" "4820.78 -1035.63 278"
+	"origin" "4789.99 -1017.91 278"
 	"angles" "0 160 0"
 }
 
 {
 	"classname" "info_aircraft_spawn"
 	"target" "g3"
-	"origin" "4808.81 -1068.52 278"
+	"origin" "4773.83 -1062.31 278"
 	"angles" "0 160 0"
 }
 
 {
 	"classname" "info_aircraft_spawn"
 	"target" "g3"
-	"origin" "4796.84 -1101.41 278"
+	"origin" "4757.67 -1106.71 278"
 	"angles" "0 160 0"
 }
 
 {
 	"classname" "info_aircraft_spawn"
 	"target" "g3"
-	"origin" "4784.87 -1134.3 278"
+	"origin" "4741.51 -1151.11 278"
 	"angles" "0 160 0"
 }
 
 {
 	"classname" "info_aircraft_spawn"
 	"target" "g3"
-	"origin" "4772.9 -1167.19 278"
+	"origin" "4725.35 -1195.51 278"
 	"angles" "0 160 0"
 }
 
@@ -910,56 +910,56 @@ Two complete the objective; 10 objective points ends the match."
 {
 	"classname" "info_aircraft_spawn"
 	"target" "g4"
-	"origin" "3356.69 -4686.96 234"
+	"origin" "3338.47 -4634.7 234"
 	"angles" "0 160 0"
 }
 
 {
 	"classname" "info_aircraft_spawn"
 	"target" "g4"
-	"origin" "3344.72 -4719.85 234"
+	"origin" "3322.31 -4679.1 234"
 	"angles" "0 160 0"
 }
 
 {
 	"classname" "info_aircraft_spawn"
 	"target" "g4"
-	"origin" "3332.75 -4752.74 234"
+	"origin" "3306.15 -4723.51 234"
 	"angles" "0 160 0"
 }
 
 {
 	"classname" "info_aircraft_spawn"
 	"target" "g4"
-	"origin" "3320.78 -4785.63 234"
+	"origin" "3289.99 -4767.91 234"
 	"angles" "0 160 0"
 }
 
 {
 	"classname" "info_aircraft_spawn"
 	"target" "g4"
-	"origin" "3308.81 -4818.52 234"
+	"origin" "3273.83 -4812.31 234"
 	"angles" "0 160 0"
 }
 
 {
 	"classname" "info_aircraft_spawn"
 	"target" "g4"
-	"origin" "3296.84 -4851.41 234"
+	"origin" "3257.67 -4856.71 234"
 	"angles" "0 160 0"
 }
 
 {
 	"classname" "info_aircraft_spawn"
 	"target" "g4"
-	"origin" "3284.87 -4884.3 234"
+	"origin" "3241.51 -4901.11 234"
 	"angles" "0 160 0"
 }
 
 {
 	"classname" "info_aircraft_spawn"
 	"target" "g4"
-	"origin" "3272.9 -4917.19 234"
+	"origin" "3225.35 -4945.51 234"
 	"angles" "0 160 0"
 }
 

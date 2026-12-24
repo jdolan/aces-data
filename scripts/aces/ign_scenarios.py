@@ -170,8 +170,10 @@ for fid, team, x, y, z, yaw, name in FIELDS:
     fx, fy = math.cos(h), math.sin(h)
     lx, ly = -fy, fx
     zi = int(round(z))
+    # the spawns stand 40 m ahead of the hangars' doors, which leaves the chase camera room behind a tail, and
+    # 47.25 m apart, which keeps the widest bomber, 42 m across, 5 m clear of the next
     for k in range(8):
-        d, s = -335, (k - 3.5) * 35
+        d, s = -300, (k - 3.5) * 47.25
         aero.append('\n{\n\t"classname" "info_aircraft_spawn"\n\t"target" "%s"\n\t"origin" "%s %s %d"\n\t"angles" "0 %d 0"\n}\n'
                     % (fid, g(x + fx * d + lx * s), g(y + fy * d + ly * s), zi + 2, yaw))
     ang = (round(yaw / 90) * 90) % 360

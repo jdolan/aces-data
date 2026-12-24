@@ -14,56 +14,56 @@
 {
 	"classname" "info_aircraft_spawn"
 	"target" "f1"
-	"origin" "1485.9 -8374.21 245"
+	"origin" "1522.77 -8332.94 245"
 	"angles" "0 99 0"
 }
 
 {
 	"classname" "info_aircraft_spawn"
 	"target" "f1"
-	"origin" "1451.33 -8379.69 245"
+	"origin" "1476.1 -8340.33 245"
 	"angles" "0 99 0"
 }
 
 {
 	"classname" "info_aircraft_spawn"
 	"target" "f1"
-	"origin" "1416.76 -8385.16 245"
+	"origin" "1429.43 -8347.72 245"
 	"angles" "0 99 0"
 }
 
 {
 	"classname" "info_aircraft_spawn"
 	"target" "f1"
-	"origin" "1382.19 -8390.64 245"
+	"origin" "1382.76 -8355.11 245"
 	"angles" "0 99 0"
 }
 
 {
 	"classname" "info_aircraft_spawn"
 	"target" "f1"
-	"origin" "1347.62 -8396.11 245"
+	"origin" "1336.1 -8362.5 245"
 	"angles" "0 99 0"
 }
 
 {
 	"classname" "info_aircraft_spawn"
 	"target" "f1"
-	"origin" "1313.05 -8401.59 245"
+	"origin" "1289.43 -8369.89 245"
 	"angles" "0 99 0"
 }
 
 {
 	"classname" "info_aircraft_spawn"
 	"target" "f1"
-	"origin" "1278.48 -8407.06 245"
+	"origin" "1242.76 -8377.29 245"
 	"angles" "0 99 0"
 }
 
 {
 	"classname" "info_aircraft_spawn"
 	"target" "f1"
-	"origin" "1243.91 -8412.54 245"
+	"origin" "1196.09 -8384.68 245"
 	"angles" "0 99 0"
 }
 
@@ -112,56 +112,56 @@
 {
 	"classname" "info_aircraft_spawn"
 	"target" "f2"
-	"origin" "-8044.19 5811.96 219"
+	"origin" "-8025.97 5759.7 219"
 	"angles" "0 340 0"
 }
 
 {
 	"classname" "info_aircraft_spawn"
 	"target" "f2"
-	"origin" "-8032.22 5844.85 219"
+	"origin" "-8009.81 5804.1 219"
 	"angles" "0 340 0"
 }
 
 {
 	"classname" "info_aircraft_spawn"
 	"target" "f2"
-	"origin" "-8020.25 5877.74 219"
+	"origin" "-7993.65 5848.51 219"
 	"angles" "0 340 0"
 }
 
 {
 	"classname" "info_aircraft_spawn"
 	"target" "f2"
-	"origin" "-8008.28 5910.63 219"
+	"origin" "-7977.49 5892.91 219"
 	"angles" "0 340 0"
 }
 
 {
 	"classname" "info_aircraft_spawn"
 	"target" "f2"
-	"origin" "-7996.31 5943.52 219"
+	"origin" "-7961.33 5937.31 219"
 	"angles" "0 340 0"
 }
 
 {
 	"classname" "info_aircraft_spawn"
 	"target" "f2"
-	"origin" "-7984.34 5976.41 219"
+	"origin" "-7945.17 5981.71 219"
 	"angles" "0 340 0"
 }
 
 {
 	"classname" "info_aircraft_spawn"
 	"target" "f2"
-	"origin" "-7972.37 6009.3 219"
+	"origin" "-7929.01 6026.11 219"
 	"angles" "0 340 0"
 }
 
 {
 	"classname" "info_aircraft_spawn"
 	"target" "f2"
-	"origin" "-7960.4 6042.19 219"
+	"origin" "-7912.85 6070.51 219"
 	"angles" "0 340 0"
 }
 
@@ -213,56 +213,56 @@
 {
 	"classname" "info_aircraft_spawn"
 	"target" "f3"
-	"origin" "8606.69 -6936.96 231"
+	"origin" "8588.47 -6884.7 231"
 	"angles" "0 160 0"
 }
 
 {
 	"classname" "info_aircraft_spawn"
 	"target" "f3"
-	"origin" "8594.72 -6969.85 231"
+	"origin" "8572.31 -6929.1 231"
 	"angles" "0 160 0"
 }
 
 {
 	"classname" "info_aircraft_spawn"
 	"target" "f3"
-	"origin" "8582.75 -7002.74 231"
+	"origin" "8556.15 -6973.51 231"
 	"angles" "0 160 0"
 }
 
 {
 	"classname" "info_aircraft_spawn"
 	"target" "f3"
-	"origin" "8570.78 -7035.63 231"
+	"origin" "8539.99 -7017.91 231"
 	"angles" "0 160 0"
 }
 
 {
 	"classname" "info_aircraft_spawn"
 	"target" "f3"
-	"origin" "8558.81 -7068.52 231"
+	"origin" "8523.83 -7062.31 231"
 	"angles" "0 160 0"
 }
 
 {
 	"classname" "info_aircraft_spawn"
 	"target" "f3"
-	"origin" "8546.84 -7101.41 231"
+	"origin" "8507.67 -7106.71 231"
 	"angles" "0 160 0"
 }
 
 {
 	"classname" "info_aircraft_spawn"
 	"target" "f3"
-	"origin" "8534.87 -7134.3 231"
+	"origin" "8491.51 -7151.11 231"
 	"angles" "0 160 0"
 }
 
 {
 	"classname" "info_aircraft_spawn"
 	"target" "f3"
-	"origin" "8522.9 -7167.19 231"
+	"origin" "8475.35 -7195.51 231"
 	"angles" "0 160 0"
 }
 
@@ -311,56 +311,56 @@
 {
 	"classname" "info_aircraft_spawn"
 	"target" "f4"
-	"origin" "-8335.4 -7542.19 226"
+	"origin" "-8287.85 -7570.51 226"
 	"angles" "0 20 0"
 }
 
 {
 	"classname" "info_aircraft_spawn"
 	"target" "f4"
-	"origin" "-8347.37 -7509.3 226"
+	"origin" "-8304.01 -7526.11 226"
 	"angles" "0 20 0"
 }
 
 {
 	"classname" "info_aircraft_spawn"
 	"target" "f4"
-	"origin" "-8359.34 -7476.41 226"
+	"origin" "-8320.17 -7481.71 226"
 	"angles" "0 20 0"
 }
 
 {
 	"classname" "info_aircraft_spawn"
 	"target" "f4"
-	"origin" "-8371.31 -7443.52 226"
+	"origin" "-8336.33 -7437.31 226"
 	"angles" "0 20 0"
 }
 
 {
 	"classname" "info_aircraft_spawn"
 	"target" "f4"
-	"origin" "-8383.28 -7410.63 226"
+	"origin" "-8352.49 -7392.91 226"
 	"angles" "0 20 0"
 }
 
 {
 	"classname" "info_aircraft_spawn"
 	"target" "f4"
-	"origin" "-8395.25 -7377.74 226"
+	"origin" "-8368.65 -7348.51 226"
 	"angles" "0 20 0"
 }
 
 {
 	"classname" "info_aircraft_spawn"
 	"target" "f4"
-	"origin" "-8407.22 -7344.85 226"
+	"origin" "-8384.81 -7304.1 226"
 	"angles" "0 20 0"
 }
 
 {
 	"classname" "info_aircraft_spawn"
 	"target" "f4"
-	"origin" "-8419.19 -7311.96 226"
+	"origin" "-8400.97 -7259.7 226"
 	"angles" "0 20 0"
 }
 
@@ -412,56 +412,56 @@
 {
 	"classname" "info_aircraft_spawn"
 	"target" "g1"
-	"origin" "7960.4 -3895.31 231"
+	"origin" "7912.85 -3866.99 231"
 	"angles" "0 200 0"
 }
 
 {
 	"classname" "info_aircraft_spawn"
 	"target" "g1"
-	"origin" "7972.37 -3928.2 231"
+	"origin" "7929.01 -3911.39 231"
 	"angles" "0 200 0"
 }
 
 {
 	"classname" "info_aircraft_spawn"
 	"target" "g1"
-	"origin" "7984.34 -3961.09 231"
+	"origin" "7945.17 -3955.79 231"
 	"angles" "0 200 0"
 }
 
 {
 	"classname" "info_aircraft_spawn"
 	"target" "g1"
-	"origin" "7996.31 -3993.98 231"
+	"origin" "7961.33 -4000.19 231"
 	"angles" "0 200 0"
 }
 
 {
 	"classname" "info_aircraft_spawn"
 	"target" "g1"
-	"origin" "8008.28 -4026.87 231"
+	"origin" "7977.49 -4044.59 231"
 	"angles" "0 200 0"
 }
 
 {
 	"classname" "info_aircraft_spawn"
 	"target" "g1"
-	"origin" "8020.25 -4059.76 231"
+	"origin" "7993.65 -4088.99 231"
 	"angles" "0 200 0"
 }
 
 {
 	"classname" "info_aircraft_spawn"
 	"target" "g1"
-	"origin" "8032.22 -4092.65 231"
+	"origin" "8009.81 -4133.4 231"
 	"angles" "0 200 0"
 }
 
 {
 	"classname" "info_aircraft_spawn"
 	"target" "g1"
-	"origin" "8044.19 -4125.54 231"
+	"origin" "8025.97 -4177.8 231"
 	"angles" "0 200 0"
 }
 
@@ -513,56 +513,56 @@
 {
 	"classname" "info_aircraft_spawn"
 	"target" "g2"
-	"origin" "-3397.78 6431.33 285"
+	"origin" "-3423.96 6480.09 285"
 	"angles" "0 169 0"
 }
 
 {
 	"classname" "info_aircraft_spawn"
 	"target" "g2"
-	"origin" "-3404.46 6396.97 285"
+	"origin" "-3432.97 6433.71 285"
 	"angles" "0 169 0"
 }
 
 {
 	"classname" "info_aircraft_spawn"
 	"target" "g2"
-	"origin" "-3411.14 6362.61 285"
+	"origin" "-3441.99 6387.33 285"
 	"angles" "0 169 0"
 }
 
 {
 	"classname" "info_aircraft_spawn"
 	"target" "g2"
-	"origin" "-3417.82 6328.26 285"
+	"origin" "-3451 6340.95 285"
 	"angles" "0 169 0"
 }
 
 {
 	"classname" "info_aircraft_spawn"
 	"target" "g2"
-	"origin" "-3424.49 6293.9 285"
+	"origin" "-3460.02 6294.57 285"
 	"angles" "0 169 0"
 }
 
 {
 	"classname" "info_aircraft_spawn"
 	"target" "g2"
-	"origin" "-3431.17 6259.54 285"
+	"origin" "-3469.04 6248.18 285"
 	"angles" "0 169 0"
 }
 
 {
 	"classname" "info_aircraft_spawn"
 	"target" "g2"
-	"origin" "-3437.85 6225.19 285"
+	"origin" "-3478.05 6201.8 285"
 	"angles" "0 169 0"
 }
 
 {
 	"classname" "info_aircraft_spawn"
 	"target" "g2"
-	"origin" "-3444.53 6190.83 285"
+	"origin" "-3487.07 6155.42 285"
 	"angles" "0 169 0"
 }
 
@@ -614,56 +614,56 @@
 {
 	"classname" "info_aircraft_spawn"
 	"target" "g3"
-	"origin" "4772.9 -520.31 235"
+	"origin" "4725.35 -491.99 235"
 	"angles" "0 200 0"
 }
 
 {
 	"classname" "info_aircraft_spawn"
 	"target" "g3"
-	"origin" "4784.87 -553.2 235"
+	"origin" "4741.51 -536.39 235"
 	"angles" "0 200 0"
 }
 
 {
 	"classname" "info_aircraft_spawn"
 	"target" "g3"
-	"origin" "4796.84 -586.09 235"
+	"origin" "4757.67 -580.79 235"
 	"angles" "0 200 0"
 }
 
 {
 	"classname" "info_aircraft_spawn"
 	"target" "g3"
-	"origin" "4808.81 -618.98 235"
+	"origin" "4773.83 -625.19 235"
 	"angles" "0 200 0"
 }
 
 {
 	"classname" "info_aircraft_spawn"
 	"target" "g3"
-	"origin" "4820.78 -651.87 235"
+	"origin" "4789.99 -669.59 235"
 	"angles" "0 200 0"
 }
 
 {
 	"classname" "info_aircraft_spawn"
 	"target" "g3"
-	"origin" "4832.75 -684.76 235"
+	"origin" "4806.15 -713.99 235"
 	"angles" "0 200 0"
 }
 
 {
 	"classname" "info_aircraft_spawn"
 	"target" "g3"
-	"origin" "4844.72 -717.65 235"
+	"origin" "4822.31 -758.4 235"
 	"angles" "0 200 0"
 }
 
 {
 	"classname" "info_aircraft_spawn"
 	"target" "g3"
-	"origin" "4856.69 -750.54 235"
+	"origin" "4838.47 -802.8 235"
 	"angles" "0 200 0"
 }
 
@@ -712,56 +712,56 @@
 {
 	"classname" "info_aircraft_spawn"
 	"target" "g4"
-	"origin" "7397.9 2104.69 231"
+	"origin" "7350.35 2133.01 231"
 	"angles" "0 200 0"
 }
 
 {
 	"classname" "info_aircraft_spawn"
 	"target" "g4"
-	"origin" "7409.87 2071.8 231"
+	"origin" "7366.51 2088.61 231"
 	"angles" "0 200 0"
 }
 
 {
 	"classname" "info_aircraft_spawn"
 	"target" "g4"
-	"origin" "7421.84 2038.91 231"
+	"origin" "7382.67 2044.21 231"
 	"angles" "0 200 0"
 }
 
 {
 	"classname" "info_aircraft_spawn"
 	"target" "g4"
-	"origin" "7433.81 2006.02 231"
+	"origin" "7398.83 1999.81 231"
 	"angles" "0 200 0"
 }
 
 {
 	"classname" "info_aircraft_spawn"
 	"target" "g4"
-	"origin" "7445.78 1973.13 231"
+	"origin" "7414.99 1955.41 231"
 	"angles" "0 200 0"
 }
 
 {
 	"classname" "info_aircraft_spawn"
 	"target" "g4"
-	"origin" "7457.75 1940.24 231"
+	"origin" "7431.15 1911.01 231"
 	"angles" "0 200 0"
 }
 
 {
 	"classname" "info_aircraft_spawn"
 	"target" "g4"
-	"origin" "7469.72 1907.35 231"
+	"origin" "7447.31 1866.6 231"
 	"angles" "0 200 0"
 }
 
 {
 	"classname" "info_aircraft_spawn"
 	"target" "g4"
-	"origin" "7481.69 1874.46 231"
+	"origin" "7463.47 1822.2 231"
 	"angles" "0 200 0"
 }
 

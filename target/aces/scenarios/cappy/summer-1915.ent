@@ -776,56 +776,56 @@ Four completes the objective; 20 objective points ends the match."
 {
 	"classname" "info_aircraft_spawn"
 	"target" "allonville"
-	"origin" "-5306.53 6699 690"
+	"origin" "-5277.8 6656.12 690"
 	"angles" "0 0 0"
 }
 
 {
 	"classname" "info_aircraft_spawn"
 	"target" "allonville"
-	"origin" "-5306.53 6734 690"
+	"origin" "-5277.8 6703.38 690"
 	"angles" "0 0 0"
 }
 
 {
 	"classname" "info_aircraft_spawn"
 	"target" "allonville"
-	"origin" "-5306.53 6769 690"
+	"origin" "-5277.8 6750.62 690"
 	"angles" "0 0 0"
 }
 
 {
 	"classname" "info_aircraft_spawn"
 	"target" "allonville"
-	"origin" "-5306.53 6804 690"
+	"origin" "-5277.8 6797.88 690"
 	"angles" "0 0 0"
 }
 
 {
 	"classname" "info_aircraft_spawn"
 	"target" "allonville"
-	"origin" "-5306.53 6839 690"
+	"origin" "-5277.8 6845.12 690"
 	"angles" "0 0 0"
 }
 
 {
 	"classname" "info_aircraft_spawn"
 	"target" "allonville"
-	"origin" "-5306.53 6874 690"
+	"origin" "-5277.8 6892.38 690"
 	"angles" "0 0 0"
 }
 
 {
 	"classname" "info_aircraft_spawn"
 	"target" "allonville"
-	"origin" "-5306.53 6909 690"
+	"origin" "-5277.8 6939.62 690"
 	"angles" "0 0 0"
 }
 
 {
 	"classname" "info_aircraft_spawn"
 	"target" "allonville"
-	"origin" "-5306.53 6944 690"
+	"origin" "-5277.8 6986.88 690"
 	"angles" "0 0 0"
 }
 
@@ -848,56 +848,56 @@ Four completes the objective; 20 objective points ends the match."
 {
 	"classname" "info_aircraft_spawn"
 	"target" "bernes"
-	"origin" "5306.53 3380.4 444"
+	"origin" "5277.8 3337.53 444"
 	"angles" "0 180 0"
 }
 
 {
 	"classname" "info_aircraft_spawn"
 	"target" "bernes"
-	"origin" "5306.53 3415.4 444"
+	"origin" "5277.8 3384.78 444"
 	"angles" "0 180 0"
 }
 
 {
 	"classname" "info_aircraft_spawn"
 	"target" "bernes"
-	"origin" "5306.53 3450.4 444"
+	"origin" "5277.8 3432.03 444"
 	"angles" "0 180 0"
 }
 
 {
 	"classname" "info_aircraft_spawn"
 	"target" "bernes"
-	"origin" "5306.53 3485.4 444"
+	"origin" "5277.8 3479.28 444"
 	"angles" "0 180 0"
 }
 
 {
 	"classname" "info_aircraft_spawn"
 	"target" "bernes"
-	"origin" "5306.53 3520.4 444"
+	"origin" "5277.8 3526.53 444"
 	"angles" "0 180 0"
 }
 
 {
 	"classname" "info_aircraft_spawn"
 	"target" "bernes"
-	"origin" "5306.53 3555.4 444"
+	"origin" "5277.8 3573.78 444"
 	"angles" "0 180 0"
 }
 
 {
 	"classname" "info_aircraft_spawn"
 	"target" "bernes"
-	"origin" "5306.53 3590.4 444"
+	"origin" "5277.8 3621.03 444"
 	"angles" "0 180 0"
 }
 
 {
 	"classname" "info_aircraft_spawn"
 	"target" "bernes"
-	"origin" "5306.53 3625.4 444"
+	"origin" "5277.8 3668.28 444"
 	"angles" "0 180 0"
 }
 
