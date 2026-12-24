@@ -95,6 +95,9 @@ After a rebake, check the pk3: `unzip -l target/aces/map-<name>.pk3` MUST list e
 - **BSP format changes pair releases** with the engine's, as in `quetoo-data`.
 - **Map doc names are read by quemap.** `docs/maps-<name>.txt` and `docs/maps-<name>.license.txt`
   are spelled in `../quetoo/src/quemap/manifest.c`.
+- **The game's Credits page is `docs/credits.json`.** Whoever's work goes into `target/aces/` is named there, in the
+  same commit, as their terms ask to be: `scripts/aces/checkcredits.py` finds what is not covered. The page is
+  `CreditsViewController` in `../quetoo`.
 - **Material keywords are a content format**, parsed by `Material_Load` in `../quetoo`.
 - **An entity is defined in four places across three repositories:** the QUAKED comment beside its
   spawn function in `../quetoo/src/game/aces/` (or `src/game/common/` for one every game shares),
