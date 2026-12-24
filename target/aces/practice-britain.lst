@@ -1,0 +1,31 @@
+# Britain's campaign: the missions of a British pilot, in date order, in the map list format. The Campaign
+# tab shows one row of tiles for each year of the war, and each mission opens as the one before it is won.
+# The keys are the default game's practice ladders', in ../default/practice-team.lst.
+#
+# games        aces keeps the ladder out of the other game modules.
+# max_clients  A mission names no AI players: its scenario's flights bring them, and want room.
+#
+# A mission's scenario says what wins it, by its worldspawn's `mission_*` keys.
+
+{
+	title "Britain"
+	games aces
+	gameplay team_deathmatch
+	num_teams 2
+	max_clients 16
+}
+{
+	tier 1916
+	name cappy
+	scenario campaign-britain-1916-04-02
+}
+{
+	tier 1916
+	name cappy
+	scenario campaign-britain-1916-04-25
+}
+{
+	tier 1916
+	name cappy
+	scenario campaign-britain-1916-09-26
+}

@@ -1,0 +1,277 @@
+// Grappa's raids for the Sortie template, a part that sortie.py takes.
+
+{
+	"classname" "info_waypoint"
+	"targetname" "raid_f1_via0"
+	"target" "raid_f1_front"
+	"origin" "5900 -2000 1299"
+	"spawnflags" "0"
+}
+{
+	"classname" "info_waypoint"
+	"targetname" "raid_f1_front"
+	"target" "raid_f1_out0"
+	"origin" "5995 210 1306"
+	"spawnflags" "2"
+	"wait" "60"
+	"points" "5"
+}
+{
+	"classname" "info_waypoint"
+	"targetname" "raid_f1_out0"
+	"target" "raid_f1_bomb"
+	"origin" "5700 2800 1269"
+	"spawnflags" "0"
+}
+{
+	"classname" "info_waypoint"
+	"targetname" "raid_f1_bomb"
+	"target" "raid_f1_back0"
+	"origin" "4415 4655 1750"
+	"spawnflags" "1"
+	"radius" "300"
+}
+{
+	"classname" "info_waypoint"
+	"targetname" "raid_f1_back0"
+	"target" "raid_f1_back1"
+	"origin" "5700 2800 1269"
+	"spawnflags" "0"
+}
+{
+	"classname" "info_waypoint"
+	"targetname" "raid_f1_back1"
+	"origin" "5900 -2000 1299"
+	"spawnflags" "0"
+}
+{
+	"classname" "info_flight"
+	"name" "the Breguet 14 sortie from Casoni"
+	"aerodrome" "Casoni"
+	"target" "raid_f1_via0"
+	"aircraft" "breguet-14"
+	"count" "2"
+	"delay" "90"
+	"respawn" "300"
+}
+{
+	"classname" "info_waypoint"
+	"targetname" "raid_f2_via0"
+	"target" "raid_f2_front"
+	"origin" "5900 -2000 1299"
+	"spawnflags" "0"
+}
+{
+	"classname" "info_waypoint"
+	"targetname" "raid_f2_front"
+	"target" "raid_f2_out0"
+	"origin" "5995 210 1306"
+	"spawnflags" "2"
+	"wait" "60"
+	"points" "5"
+}
+{
+	"classname" "info_waypoint"
+	"targetname" "raid_f2_out0"
+	"target" "raid_f2_bomb"
+	"origin" "5700 2800 1269"
+	"spawnflags" "0"
+}
+{
+	"classname" "info_waypoint"
+	"targetname" "raid_f2_bomb"
+	"target" "raid_f2_back0"
+	"origin" "4415 4655 1750"
+	"spawnflags" "1"
+	"radius" "300"
+}
+{
+	"classname" "info_waypoint"
+	"targetname" "raid_f2_back0"
+	"target" "raid_f2_back1"
+	"origin" "5700 2800 1269"
+	"spawnflags" "0"
+}
+{
+	"classname" "info_waypoint"
+	"targetname" "raid_f2_back1"
+	"origin" "5900 -2000 1299"
+	"spawnflags" "0"
+}
+{
+	"classname" "info_flight"
+	"name" "the Handley Page sortie from Asolo"
+	"aerodrome" "Asolo"
+	"target" "raid_f2_via0"
+	"aircraft" "handley-page-o400"
+	"count" "2"
+	"delay" "90"
+	"respawn" "300"
+}
+{
+	"classname" "info_waypoint"
+	"targetname" "raid_f3_via0"
+	"target" "raid_f3_front"
+	"origin" "5900 -2000 1299"
+	"spawnflags" "0"
+}
+{
+	"classname" "info_waypoint"
+	"targetname" "raid_f3_front"
+	"target" "raid_f3_bomb"
+	"origin" "5995 210 1306"
+	"spawnflags" "2"
+	"wait" "60"
+	"points" "5"
+}
+{
+	"classname" "info_waypoint"
+	"targetname" "raid_f3_bomb"
+	"target" "raid_f3_back0"
+	"origin" "7025 1935 1665"
+	"spawnflags" "1"
+	"radius" "300"
+}
+{
+	"classname" "info_waypoint"
+	"targetname" "raid_f3_back0"
+	"origin" "5900 -2000 1299"
+	"spawnflags" "0"
+}
+{
+	"classname" "info_flight"
+	"name" "the Caproni sortie from Cornuda"
+	"aerodrome" "Cornuda"
+	"target" "raid_f3_via0"
+	"aircraft" "caproni-ca3"
+	"count" "2"
+	"delay" "90"
+	"respawn" "300"
+}
+{
+	"classname" "info_waypoint"
+	"targetname" "raid_f4_via0"
+	"target" "raid_f4_front"
+	"origin" "5900 -2000 1299"
+	"spawnflags" "0"
+}
+{
+	"classname" "info_waypoint"
+	"targetname" "raid_f4_front"
+	"target" "raid_f4_bomb"
+	"origin" "5995 210 1306"
+	"spawnflags" "2"
+	"wait" "60"
+	"points" "5"
+}
+{
+	"classname" "info_waypoint"
+	"targetname" "raid_f4_bomb"
+	"target" "raid_f4_back0"
+	"origin" "7025 1935 1665"
+	"spawnflags" "1"
+	"radius" "300"
+}
+{
+	"classname" "info_waypoint"
+	"targetname" "raid_f4_back0"
+	"origin" "5900 -2000 1299"
+	"spawnflags" "0"
+}
+{
+	"classname" "info_flight"
+	"name" "the Breguet 14 sortie from Cavaso"
+	"aerodrome" "Cavaso"
+	"target" "raid_f4_via0"
+	"aircraft" "breguet-14"
+	"count" "2"
+	"delay" "90"
+	"respawn" "300"
+}
+{
+	"classname" "info_waypoint"
+	"targetname" "raid_g2_via0"
+	"target" "raid_g2_front"
+	"origin" "5700 2800 1269"
+	"spawnflags" "0"
+}
+{
+	"classname" "info_waypoint"
+	"targetname" "raid_g2_front"
+	"target" "raid_g2_out0"
+	"origin" "5995 210 1306"
+	"spawnflags" "2"
+	"wait" "60"
+	"points" "5"
+}
+{
+	"classname" "info_waypoint"
+	"targetname" "raid_g2_out0"
+	"target" "raid_g2_bomb"
+	"origin" "5900 -2000 1299"
+	"spawnflags" "0"
+}
+{
+	"classname" "info_waypoint"
+	"targetname" "raid_g2_bomb"
+	"target" "raid_g2_back0"
+	"origin" "-5450 -7965 1657"
+	"spawnflags" "1"
+	"radius" "300"
+}
+{
+	"classname" "info_waypoint"
+	"targetname" "raid_g2_back0"
+	"target" "raid_g2_back1"
+	"origin" "5900 -2000 1299"
+	"spawnflags" "0"
+}
+{
+	"classname" "info_waypoint"
+	"targetname" "raid_g2_back1"
+	"origin" "5700 2800 1269"
+	"spawnflags" "0"
+}
+{
+	"classname" "info_flight"
+	"name" "the Gotha G.V sortie from Quero"
+	"aerodrome" "Quero"
+	"target" "raid_g2_via0"
+	"aircraft" "gotha-g5"
+	"count" "2"
+	"delay" "90"
+	"respawn" "300"
+}
+{
+	"classname" "info_waypoint"
+	"targetname" "raid_g3_front"
+	"target" "raid_g3_bomb"
+	"origin" "5995 210 1306"
+	"spawnflags" "2"
+	"wait" "60"
+	"points" "5"
+}
+{
+	"classname" "info_waypoint"
+	"targetname" "raid_g3_bomb"
+	"target" "raid_g3_back0"
+	"origin" "2875 -2195 1707"
+	"spawnflags" "1"
+	"radius" "300"
+}
+{
+	"classname" "info_waypoint"
+	"targetname" "raid_g3_back0"
+	"origin" "5900 -2000 1299"
+	"spawnflags" "0"
+}
+{
+	"classname" "info_flight"
+	"name" "the Albatros C.III sortie from Segusino"
+	"aerodrome" "Segusino"
+	"target" "raid_g3_front"
+	"aircraft" "albatros-c3"
+	"count" "1"
+	"delay" "90"
+	"respawn" "300"
+}

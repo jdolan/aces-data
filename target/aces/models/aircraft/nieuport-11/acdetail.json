@@ -32,19 +32,19 @@
   },
   "default": {
    "gloss_median": 14.6,
-   "spec_mean": 0.114
+   "spec_mean": 0.113
   },
   "navarre": {
    "gloss_median": 14.6,
-   "spec_mean": 0.114
+   "spec_mean": 0.113
   },
   "redair": {
    "gloss_median": 14.6,
-   "spec_mean": 0.114
+   "spec_mean": 0.113
   },
   "rose": {
    "gloss_median": 14.6,
-   "spec_mean": 0.114
+   "spec_mean": 0.113
   },
   "specularity": 3.25
  }

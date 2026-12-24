@@ -523,6 +523,13 @@ def make_layers(ctx, rgb):
     """Every layer of one skin, from its clean paint and its places."""
     r = ctx.recipe
     geo = ctx.geo
+    # what is placed by position falls only where a texel is one place: a recipe's `regions` with placed=0 are
+    # parts of a skin that lie over one another, as a triplane's undersides. Their height, which jumps from one
+    # to another in wedges, is held level, so that the blotches and grime sampled by place run unbroken.
+    placed = region_field(ctx, 'placed', 1.0)
+    shared = placed < 0.5
+    if shared.any():
+        geo.pos[shared, 1] = np.median(geo.pos[shared, 1])
     P, N = geo.pos, geo.nrm
     x, y, z = P[..., 0], P[..., 1], P[..., 2]
     L = Layers()
@@ -716,6 +723,8 @@ def make_layers(ctx, rgb):
     patchy = smoothstep(-0.6, 1.2, noise(ctx, 0.04, 'pit-patches', 3))
     L.pits = pits * (0.35 + 0.65 * patchy)
     L.rust = smoothstep(0.9, 2.2, noise(ctx, 0.015, 'rust', 3)) * (0.4 + L.grime)
+    for name in ('oil', 'wet', 'soot', 'mud'):
+        setattr(L, name, getattr(L, name) * placed)
     return L
 
 # ---------------------------------------------------------------------------------------------
