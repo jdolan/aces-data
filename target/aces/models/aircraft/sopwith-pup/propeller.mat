@@ -1,0 +1,8 @@
+{
+	diffusemap aircraft/sopwith-pup/propeller
+	roughness 2
+	hardness 1
+	specularity 3.25
+	normalmap aircraft/sopwith-pup/propeller_norm
+	specularmap aircraft/sopwith-pup/propeller_spec
+}

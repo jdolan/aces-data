@@ -1,0 +1,7 @@
+{
+	diffusemap aircraft/sopwith-pup/glass
+	roughness 0
+	hardness 3
+	specularity 6
+	surface "blend_100"
+}
