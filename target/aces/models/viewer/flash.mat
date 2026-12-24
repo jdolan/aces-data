@@ -1,0 +1,7 @@
+{
+	diffusemap viewer/flash
+	hardness 0
+	{
+		texture viewer/flash
+	}
+}
