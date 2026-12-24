@@ -10,7 +10,8 @@ Run with Python's -I; needs numpy and Pillow. Run it again and nothing moves: th
 longer of the skins it reads.
 
 Each part is a piece of the faces chosen, joined at their corners. Each face is laid flat on the axis it
-most faces, its u along the part's grain, so a part's faces run on into each other at their edges.
+most faces, its u along the part's grain, so a part's faces run on into each other at their edges. A strut,
+a long thin piece painted as wood, is wrapped instead: u along its length, v about it.
 """
 import glob, os, sys
 import numpy as np
@@ -34,6 +35,8 @@ RECIPES = {
         dict(material='aircraft/spad-s7/panel', to='aircraft/spad-s7/boards', wood='pine', grain=ACROSS),
         # The cockpit's walls where they are wood, most of them a single column of texels.
         dict(material='aircraft/spad-s7/interior', to='woods/pine', wood='pine', painted=True),
+        # The interplane and cabane struts, a few pixels each of the airframe's skin.
+        dict(material='aircraft/spad-s7/texture', to='woods/spruce', wood='spruce', struts=True),
     ],
 }
 
@@ -92,6 +95,47 @@ def lay(faces, v, grain, rng):
     return uvs
 
 
+def lengths(p):
+    """A piece's corners about their middle, its own axes, longest first, and its extent along each."""
+    c = p - p.mean(0)
+    axes = np.linalg.svd(c, full_matrices=False)[2]
+    return c, axes, np.ptp(c @ axes.T, axis=0)
+
+
+def struts(faces, v, vt, skin):
+    """Which of the faces, by index, are wood on struts: pieces over 25 cm long and under 8 cm across, four
+    times as long as they are across, that the skin mostly paints as wood. Its bindings of tape and its
+    fittings, which it paints otherwise, stay on the skin."""
+    chosen = []
+    for part in pieces(faces, v):
+        p = np.array([v[int(c.split('/')[0]) - 1] for i in part for c in faces[i]])
+        extent = lengths(p)[2]
+        if not (extent[0] > 0.25 and extent[1] < 0.08 and extent[0] > 4 * extent[1]):
+            continue
+        wood = [i for i in part if painted_wood(skin, [vt[int(c.split('/')[1]) - 1] for c in faces[i]])]
+        if len(wood) >= 0.8 * len(part):
+            chosen += wood
+    return chosen
+
+
+def wrap(faces, v, rng):
+    """Each face's texture coordinates on a wood wrapped about its piece, the grain along its length."""
+    uvs = [None] * len(faces)
+    for part in pieces(faces, v):
+        p = np.array([v[int(c.split('/')[0]) - 1] for i in part for c in faces[i]])
+        middle = p.mean(0)
+        c, axes, _ = lengths(p)
+        round_ = np.hypot(c @ axes[1], c @ axes[2]).mean()
+        offset = rng.uniform(0, 1, 2)
+        for i in part:
+            q = np.array([v[int(k.split('/')[0]) - 1] for k in faces[i]]) - middle
+            phi = np.arctan2(q @ axes[2], q @ axes[1])
+            if np.ptp(phi) > np.pi:
+                phi[phi < 0] += 2 * np.pi
+            uvs[i] = np.stack([q @ axes[0], phi * round_], -1) * 100.0 / woods.TILE_CM + offset
+    return uvs
+
+
 def alias(to, wood):
     """The material `to`, which draws `wood` under a name of an aircraft's own."""
     path = os.path.join(MODELS, to + '.mat')
@@ -119,13 +163,18 @@ def rewood(path, name, moved):
     for rule in RECIPES[name]:
         mine = faces.get(rule['material'], {})
         at = list(mine)
-        if rule.get('painted') and at:
+        if (rule.get('painted') or rule.get('struts')) and at:
             skin = np.asarray(Image.open(os.path.join(MODELS, rule['material'] + '.jpg')).convert('RGB'))
-            at = [i for i in at if painted_wood(skin, [vt[int(c.split('/')[1]) - 1] for c in mine[i]])]
+            if rule.get('painted'):
+                at = [i for i in at if painted_wood(skin, [vt[int(c.split('/')[1]) - 1] for c in mine[i]])]
+            else:
+                at = [at[k] for k in struts([mine[i] for i in at], v, vt, skin)]
         if not at:
             continue
         chosen = [mine[i] for i in at]
-        for face, uv in zip(chosen, lay(chosen, v, rule.get('grain'), np.random.default_rng(len(chosen)))):
+        rng = np.random.default_rng(len(chosen))
+        uvs = wrap(chosen, v, rng) if rule.get('struts') else lay(chosen, v, rule.get('grain'), rng)
+        for face, uv in zip(chosen, uvs):
             corners = []
             for corner, to in zip(face, uv):
                 c = corner.split('/')

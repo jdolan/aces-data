@@ -1,9 +1,10 @@
 The woods, painted by script:
 
-The woods that the aircraft share, in models/woods/: varnished pine, a tile 160 cm each way that repeats
-without a seam, its grain along u, with its normal and specular maps. scripts/aces/woods.py computes them;
-nothing in them is drawn from another image.
+The woods that the aircraft share, in models/woods/: varnished pine and spruce, tiles 160 cm each way that
+repeat without a seam, their grain along u, with their normal and specular maps. scripts/aces/woods.py
+computes them; nothing in them is drawn from another image.
 
 scripts/aces/rewood.py moves an aircraft's wooden faces onto them, at their scale, the grain along each
 part. The SPAD S.VII's board before the pilot and its cockpit's wooden walls take the pine, the board under
-a material of its own, aircraft/spad-s7/boards, which model.cfg lists as internal.
+a material of its own, aircraft/spad-s7/boards, which model.cfg lists as internal; and its struts' wood
+takes the spruce, wrapped about them, while their bindings of tape stay on its skin.
