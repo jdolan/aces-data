@@ -36,7 +36,7 @@
   "yawRate": 1.8,
   "gLimit": 2,
   "crashSpeed": 5,
-  // How many Camels' gunfire the aircraft itself takes, never the man in it; not a published figure (a judgement): unused for its hull, which is its gas cells; only its girders take it; a Camel is 1.
+  // A scale of how much gunfire the aircraft itself takes, never the man in it, on which the Camel is 1.35; not a published figure (a judgement): unused for its hull, which is its gas cells; only its girders take it.
   "robustness": 1,
   "wakes": false,
   "propellers": [

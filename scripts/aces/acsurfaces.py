@@ -666,6 +666,30 @@ def rib_slopes(skin, geom, lum, rs, label):
     return sx, sy, mask
 
 
+def soften(sx, sy, mask, roughness):
+    """A rib set's slopes, softened so that its flanks are drawn no steeper than RIB_LIMIT (surfaces/common.py):
+    the slope that the engine shades is the map's times the material's roughness. Its flanks are taken as the
+    98th in a hundred of its slopes that are not flat."""
+    slopes = np.hypot(sx, sy)[mask]
+    slopes = slopes[slopes > 1e-3]
+    if not slopes.size or roughness <= 0:
+        return sx, sy
+    import common                  # the recipes' own, beside them, which load_recipe has put on the path
+    scale = min(1.0, np.tan(np.radians(common.RIB_LIMIT)) / (np.percentile(slopes, 98) * roughness))
+    return sx * scale, sy * scale
+
+
+def drawn_roughness(recipe, directory, material):
+    """The roughness that a skin's material is drawn with: its .mat's, as it may have been saved from the viewer,
+    else the recipe's."""
+    path = os.path.join(directory, os.path.basename(material) + '.mat')
+    if os.path.exists(path):
+        found = re.search(r'^[ \t]*roughness[ \t]+(\S+)', open(path).read(), re.M)
+        if found:
+            return float(found.group(1))
+    return getattr(recipe, 'ROUGHNESS', 1.0)
+
+
 def detail_slopes(rgb, bands, edge_fade=(0.02, 0.06)):
     """acmaterials' detail: luminance less a guided blur of itself, colour steps faded out."""
     lum = luminance(rgb)
@@ -870,10 +894,12 @@ def build_skin(recipe, name, directory, faces, record):
             sy += ay * a['strength'] * m
 
     sets = []
+    rough = drawn_roughness(recipe, directory, spec['material'])
     for rs in spec.get('ribs', []):
         rx, ry, m = rib_slopes(skin, geom, lum, rs, rs['name'])
         m &= skin.mask(rs.get('class', 'ribbed'))
-        sets.append((rs, rx * m, ry * m, m))
+        rx, ry = soften(rx * m, ry * m, m, rough)
+        sets.append((rs, rx, ry, m))
     ribbed = np.zeros((h, w), bool)
     for rs, rx, ry, m in sets:
         ribbed |= m

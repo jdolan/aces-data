@@ -37,8 +37,8 @@
   "yawRate": 40,
   "gLimit": 5.5,
   "crashSpeed": 4,
-  // How many Camels' gunfire the aircraft itself takes, never the man in it; not a published figure (its ground is a page that was opened): the D.VII's airframe with a stronger engine; a Camel is 1.
-  "robustness": 1.7,
+  // A scale of how much gunfire the aircraft itself takes, never the man in it, on which the Camel is 1.35; not a published figure (its ground is a page that was opened): the D.VII's airframe with a stronger engine.
+  "robustness": 2,
   "wheels": [2.086, 0, -1.446],
   "skid": [-2.928, 0, -0.274],
   "track": 1.87,
