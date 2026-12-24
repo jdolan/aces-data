@@ -3864,7 +3864,6 @@ vn 0.50347 0.80981 -0.30122
 vn -0.39361 0.86849 -0.30132
 vn -0.52181 0.83932 -0.15248
 vn -0.55547 0.77503 -0.30131
-usemtl aircraft/albatros-b2/texture
 usemtl aircraft/albatros-b2/texture_wheel
 f 1/1/1 2/2/2 3/1/3
 f 2/2/2 1/1/1 4/2/4

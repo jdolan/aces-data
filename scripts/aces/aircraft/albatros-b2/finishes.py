@@ -16,7 +16,7 @@ import collections, glob, os, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 SCRIPTS = os.path.dirname(os.path.dirname(HERE))
 sys.path[:0] = [SCRIPTS, os.path.join(SCRIPTS, 'surfaces')]
-import acsurfaces
+import acsurfaces, rewood
 
 FOLDER = os.path.join(SCRIPTS, '..', '..', 'target', 'aces', 'models', 'aircraft', 'albatros-b2')
 SKIN = 'aircraft/albatros-b2/texture'
@@ -68,10 +68,10 @@ def main():
     at = parts_at()
     total = collections.Counter()
     for path in sorted(glob.glob(os.path.join(FOLDER, '*.obj'))):
-        lines = open(path).read().split('\n')
-        vt = [[float(a) for a in l.split()[1:3]] for l in lines if l.startswith('vt ')]
+        body, rest = rewood.read_obj(path)       # what follows acleather.py's mark is acleather.py's: ours goes before
+        vt = [[float(a) for a in l.split()[1:3]] for l in body if l.startswith('vt ')]
         kept, moved, material = [], collections.defaultdict(list), None
-        for line in lines:
+        for line in body:
             if line.startswith('usemtl '):
                 material = line.split()[1]
             if line.startswith('f ') and material == SKIN:
@@ -86,14 +86,13 @@ def main():
             kept.append(line)
         if not moved:
             continue
-        while kept and not kept[-1]:
-            kept.pop()
+        kept = [l for i, l in enumerate(kept)                        # no group is left empty
+                if not l.startswith('usemtl ') or (i + 1 < len(kept) and kept[i + 1].startswith('f '))]
+        new = {'%s_%s' % (SKIN, name): moved[name] for name in PARTS if moved[name]}
         for name in PARTS:
-            if moved[name]:
-                kept += ['usemtl %s_%s' % (SKIN, name)] + moved[name]
-                total[name] += len(moved[name])
-        open(path, 'w').write('\n'.join(kept) + '\n')
-    print(', '.join('%d faces to %s' % (n, name) for name, n in total.items()) or 'the parts have their materials')
+            total[name] += len(moved[name])
+        rewood.write_obj(path, kept, rest, len(vt), [], new)
+    print(', '.join('%d faces to %s' % (n, name) for name, n in total.items() if n) or 'the parts have their materials')
 
 
 if __name__ == '__main__':

@@ -761,7 +761,6 @@ vn -0.47224 -0.71569 0.51456
 vn -0.41736 -0.86835 0.26792
 vn -0.62623 -0.63509 0.45221
 vn 0.07111 -0.80114 0.59423
-usemtl aircraft/albatros-b2/texture
 usemtl aircraft/albatros-b2/texture_prop
 f 1/1/1 2/2/2 3/3/3
 f 2/2/2 1/1/1 4/4/4
