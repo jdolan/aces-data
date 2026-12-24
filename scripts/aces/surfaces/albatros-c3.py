@@ -70,5 +70,7 @@ MATERIALS = [
     # the small fittings' textures: the radiator's, the elevator horns', the throttle's, the cabanes', the sight, the
     # guns' barrel jackets and the wires
     (r'albd2_f|avici_1|aviatic-bii|ammochute|ringsight|gunbarrelholes|arame_1', dict(hardness=2.5, specularity=2.0)),
+    (r'radiator', dict(roughness=1.25, hardness=2.5, specularity=2.0)),             # radiator.py's
+    (r'radiator_case', dict(roughness=1.5, hardness=2.5, specularity=2.25)),
     (r'.*glass.*', dict(hardness=3.0, specularity=6.0)),
 ]
