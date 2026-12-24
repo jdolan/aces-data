@@ -148,13 +148,14 @@ MISSIONS['campaign-britain-1915-09-25'] = dict(map='flanders', header='''// Flan
 // That there were two-seaters over Bellewaarde that morning is ours. They are Albatros B.IIs, which carry no gun, the
 // Albatros C.III being of 1916.
 ''', body=lambda: [
-    worldspawn('Bellewaarde: 25 Sept 1915', '''Captain Hawker has gone home to raise a squadron of
-his own. He says he will send for you.
+    worldspawn('Bellewaarde: 25 Sept 1915', '''Captain Hawker has been sent home to form No. 24
+Squadron, and command it. He says he will send
+for you.
 This morning we attack at Bellewaarde, in the rain,
 and German two-seaters are ranging their guns on our
 men. Find them under the cloud.
 Shoot one down, and land.''',
-               dict(time_limit=20, season='summer', time='06:40', sky='overcast', rain=0.3, wind_speed=6, wind_angle=45,
+               dict(time_limit=20, season='autumn', time='06:40', sky='overcast', rain=0.3, wind_speed=6, wind_angle=45,
                     wind_gust=2, wind_turbulence=1, clouds=0.5, cloud_base=1100, cloud_top=1700, cloud_seed=19150925),
                mission_downs=1, mission_home=1),
     '// the player starts in the air behind Ypres, and lands at Vlamertinge or any field of ours\n'

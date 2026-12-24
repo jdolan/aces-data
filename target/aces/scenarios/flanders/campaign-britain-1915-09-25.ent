@@ -12,8 +12,9 @@
 {
 	"classname" "worldspawn"
 	"message" "Bellewaarde: 25 Sept 1915"
-	"brief" "Captain Hawker has gone home to raise a squadron of
-his own. He says he will send for you.
+	"brief" "Captain Hawker has been sent home to form No. 24
+Squadron, and command it. He says he will send
+for you.
 This morning we attack at Bellewaarde, in the rain,
 and German two-seaters are ranging their guns on our
 men. Find them under the cloud.
@@ -23,7 +24,7 @@ Shoot one down, and land."
 	"mission_downs" "1"
 	"mission_home" "1"
 	"time_limit" "20"
-	"season" "summer"
+	"season" "autumn"
 	"time" "06:40"
 	"sky" "overcast"
 	"rain" "0.3"

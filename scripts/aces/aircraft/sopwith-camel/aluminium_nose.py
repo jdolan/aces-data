@@ -25,7 +25,7 @@ SKIN = os.path.join(os.environ.get('ACES_SOURCES', os.path.expanduser('~/Coding/
 METAL = ('cowl', 'fuselage-cover-plate-P', 'fuselage-cover-plate-S', 'engine-air-intake', 'fuselage-duct',
          'cartridge-chute', 'tank-fuel', 'fuselage')
 NOSE = 500          # columns of the 2048 sheet that hold the nose's art
-ALUMINIUM = np.array((150.0, 150.0, 146.0))
+ALUMINIUM = np.array((92.0, 95.0, 98.0))
 
 
 def mask(size):
