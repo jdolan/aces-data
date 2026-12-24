@@ -460,7 +460,7 @@ def paint_hull():
         area = (slice(y0 - G // 2, y0 + h + G // 2), slice(0, SIZE))
         side = name.endswith('left') or name.endswith('right')
         wooden = np.clip((along - PLY) / 0.01, 0, 1)             # plywood forward, linen aft
-        tone = 1 + 0.07 * cloud[area] + 0.035 * mottle[area] + 0.03 * streak[area]
+        tone = 1 + 0.045 * cloud[area] + 0.03 * mottle[area] + 0.02 * streak[area]
         c = (linen[None, None] * (1 - wooden[..., None]) + ply[None, None] * wooden[..., None]) * tone[..., None]
         z = 0.03 * weave[area] * (1 - wooden)
         s = 25 + 9 * wooden + 2.5 * cloud[area]
@@ -469,7 +469,7 @@ def paint_hull():
 
         # the frames under the linen, and the plywood's seams
         d = np.abs((along + 8.84 + 0.31) % 0.62 - 0.31) + 9.0 * ((along > PLY - 0.3) | (along < -8.9))
-        z += 0.55 * ridge(d, 0.016) * fabric
+        z += 1.5 * ridge(d, 0.016) * fabric
         c *= (1 + 0.035 * ridge(d, 0.012) * fabric)[..., None]
         for seam in (PLY, 7.64, 8.36):
             line = ridge(along - seam, 0.004)
@@ -479,11 +479,11 @@ def paint_hull():
             up, low = np.interp(along, top[:, 0], top[:, 1]), np.interp(along, bottom[:, 0], bottom[:, 1])
             for edge, sign in ((up, -1), (low, 1)):              # the longerons, and their tapes
                 d = across - (edge + sign * 0.045)
-                z += 0.5 * ridge(d, 0.018) * fabric
+                z += 1.2 * ridge(d, 0.018) * fabric
                 c *= (1 + 0.03 * ridge(d, 0.02) * fabric)[..., None]
             for part in (0.36, 0.68):                            # the stringers between them
                 d = across - (low + (up - low) * part)
-                z += 0.3 * ridge(d, 0.014) * fabric * (along < 2.0)
+                z += 0.7 * ridge(d, 0.014) * fabric * (along < 2.0)
             grime = np.clip(1 - (across - low) / 0.45, 0, 1) ** 2
             c *= (1 - 0.22 * grime * (0.7 + 0.3 * np.clip(streak[area], -1, 1)))[..., None]
             x, y, r = ROUNDEL
@@ -497,7 +497,7 @@ def paint_hull():
             half = np.interp(along, [-9.6, -8.84, 2.01, 4.59, 5.87, 7.64, 8.6, 9.6], [0.5, 0.54, 0.65, 0.71, 0.70, 0.58, 0.52, 0.3])
             for sign in (-1, 1):                                 # the longerons
                 d = across - sign * (half - 0.045)
-                z += 0.5 * ridge(d, 0.018) * fabric
+                z += 1.2 * ridge(d, 0.018) * fabric
             lace = ridge(across, 0.006) * fabric * (along < 1.5 if name.endswith('top') else along < PLY)
             z -= 0.45 * lace                                     # the seam along the middle, laced
             c *= (1 - 0.18 * lace)[..., None]

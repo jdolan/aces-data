@@ -121,9 +121,8 @@ def paint():
     seed = 1916
     cloud = noise((SIZE, SIZE), 70, seed).astype(np.float32)
     mottle = noise((SIZE, SIZE), 16, seed + 1).astype(np.float32)
-    streak = noise((SIZE, SIZE), (60, 4), seed + 2).astype(np.float32)             # along the chord
     linen = np.array((67.0, 64.0, 50.0), np.float32)                              # PC10, as the hull wears it
-    tone = 1 + 0.07 * cloud + 0.035 * mottle + 0.025 * streak
+    tone = 1 + 0.045 * cloud + 0.03 * mottle
     colour = linen[None, None] * tone[..., None]
     height = np.zeros((SIZE, SIZE), np.float32)
     shine = 25 + 2.5 * cloud
@@ -140,10 +139,10 @@ def paint():
         d = np.abs((out - offset + spacing / 2) % spacing - spacing / 2)
         wing = name.startswith(('upper', 'lower'))
         nose = np.clip((5.86 - along) / 0.35, 0.3, 1) if wing else np.clip((-6.98 - along) / 0.2, 0.3, 1)
-        z = 0.34 * ridge(d, 0.021) * nose
+        z = 1.9 * ridge(d, 0.021) * nose
         c = colour[area] * (1 + 0.03 * ridge(d, 0.019) * nose)[..., None]          # the tapes over the ribs
         for spar in ((5.25, 3.75) if wing else (-7.45,)):
-            z += 0.10 * ridge(along - spar, 0.03)
+            z += 0.5 * ridge(along - spar, 0.03)
         if name.endswith('under'):
             c *= 0.93
         if name in ROUNDELS:
@@ -159,7 +158,7 @@ def paint():
         along = (station + (xs - x0 + 0.5) * m).astype(np.float32)
         up = ((bottom - ys - 0.5) * m - 0.6).astype(np.float32)
         d = np.abs((up + 0.125) % 0.25 - 0.125)
-        z = 0.34 * ridge(d, 0.021)
+        z = 1.9 * ridge(d, 0.021)
         c = colour[area] * (1 + 0.03 * ridge(d, 0.019))[..., None]
         if name == 'rudder':
             for a, b, rgb in ((-8.20, -7.0, BLUE), (-8.70, -8.20, WHITE), (-9.6, -8.70, RED)):
