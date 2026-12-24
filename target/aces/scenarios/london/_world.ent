@@ -1,0 +1,15 @@
+// London's sun, a part for the scenario editor to import.
+
+{
+	"classname" "light_sun"
+	"intensity" "1.0"
+	"color" "1 0.95 0.85"
+	"target" "sun"
+	"origin" "0 0 4000"
+}
+
+{
+	"classname" "info_null"
+	"targetname" "sun"
+	"origin" "0 0 0"
+}
