@@ -51,13 +51,13 @@ class Mesh:
         self.tri(material, [a, b, c])
         self.tri(material, [a, c, d])
 
-    def write(self, path, comment):
+    def write(self, path, comment, prefix=MATERIAL):
         v, vt, vn, faces = {}, {}, {}, []
         by_material = {}
         for material, corners in self.tris:
             by_material.setdefault(material, []).append(corners)
         for material in sorted(by_material):
-            faces.append('usemtl %s/%s' % (MATERIAL, material))
+            faces.append('usemtl %s/%s' % (prefix, material))
             for corners in by_material[material]:
                 corner = []
                 for p, uv, n in (corners[0], corners[2], corners[1]):   # turned back in the mirrored axes

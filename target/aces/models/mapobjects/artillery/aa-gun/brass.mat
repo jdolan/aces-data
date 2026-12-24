@@ -1,0 +1,6 @@
+{
+	diffusemap mapobjects/artillery/aa-gun/brass
+	roughness 1
+	hardness 3
+	specularity 2
+}

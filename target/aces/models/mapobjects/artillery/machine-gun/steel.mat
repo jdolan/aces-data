@@ -1,0 +1,6 @@
+{
+	diffusemap mapobjects/artillery/machine-gun/steel
+	roughness 1
+	hardness 2
+	specularity 1.4
+}
