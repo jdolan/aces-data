@@ -1,0 +1,13 @@
+Cappy, maps/cappy.bsp, is 16 km of rolling chalk farmland on the Somme, invented, and named for the village whose
+field Richthofen's JG I flew from in 1918. It is drawn from no survey: its villages borrow the names of real places,
+and not their land.
+
+Its ground is generated from fractal noise by terrainfu heights, its farmland preset, seed 1915, over 16,224 m, at
+1024 pixels. It was made on 2026-12-13 for aces's test map, aces-box, which became Cappy. Its eight airfields were
+levelled in it afterwards.
+
+Its woods, rivers, roads and villages are drawn over that ground by terrainfu map and terrainfu roads, and its
+hedgerows, rows of trees, river banks, copses and orchards by terrainfu detail. The lakes in the hollows that its
+rivers run through, and the clearings and tracks of its gun positions, were painted in after, and its front is drawn
+from points. All of it is in the layers of cappy.xcf, from which the map is built, and its buildings are aces's own
+models.
