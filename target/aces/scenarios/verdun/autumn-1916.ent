@@ -27,10 +27,8 @@
 	"message" "Combat Patrol: Autumn 1916"
 	"objective_limit" "40"
 	"brief" "Hold the two patrols over the lines, and bring down the kite balloons.
-Each minute that your team holds a patrol scores 5 objective points,
-and each balloon an enemy pilot downs scores 5.
-The first team to 40 objective points wins.
-Kills count toward your score, not the objectives."
+Each minute that your team holds a patrol scores 5 objective points, and each balloon an enemy pilot downs scores 5.
+The first team to 40 objective points wins. Kills count toward your score, not the objectives."
 	"season" "autumn"
 	"time" "10:30"
 	"sky" "clear"

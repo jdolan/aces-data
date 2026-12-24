@@ -26,8 +26,7 @@
 	"objective_limit" "30"
 	"brief" "Hold the two patrols over the lines.
 Each minute that your team holds a patrol scores 5 objective points.
-The first team to 30 objective points wins.
-Kills count toward your score, not the objectives."
+The first team to 30 objective points wins. Kills count toward your score, not the objectives."
 	"season" "summer"
 	"time" "07:00"
 	"wind_speed" "3"
