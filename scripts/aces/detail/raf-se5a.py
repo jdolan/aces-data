@@ -41,9 +41,6 @@ SKINS = {
                  texture_exhaust=dict(roughness=2.0, hardness=2.5, specularity=1.75),
                  texture_wood=dict(roughness=1.5, hardness=2.5, specularity=3.0),
                  texture_fittings=dict(roughness=1.0, hardness=3.0, specularity=2.5))),
-    # The Lewis on the Foster mount: blackened steel, worn bright at its edges.
-    'gun': dict(classes=['blued', ('lacquer', dict(select=hue(25, 22, 0.35, 0.15)))], blacken=1.0, scratches=1.5,
-                machining=2.0, finish=dict(roughness=5.38, hardness=3.47, specularity=2.36)),
     # The Vickers' flat colors (FlightGear's palette): its body blued, its fittings steel.
     'palette': dict(classes=['blued', ('steel', dict(select=grey(0.45, 0.7))), ('steel', dict(select=grey(0.9, 1.0)))],
                     positional=False, surfaces=False, relief=0.0, scratches=0.0),
