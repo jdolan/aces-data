@@ -531,7 +531,7 @@
 	cloud_top(float) : "The altitude of the highest of the clouds' tops, in metres, as g_cloudTop; unset, 2400"
 	cloud_seed(integer) : "The seed of the clouds' field, from which every cloud's place and shape follows, as g_cloudSeed; unset, 0"
 	overcast(float) : "The share of the sky that a sheet of cloud covers, high above the cumulus, from 0, none, to 1, all of it, which hides the sun and the moon at every height, whether or not it rains, as g_overcast; unset, 0. A level whose sky is the overcast family sets 1"
-	music(string) : "A comma-delimited list of music tracks; each is music/<name>.ogg, so aces's are named aces/radetzky-march and so on; unset, the tracks in music/aces, but the menu track, are shuffled"
+	music(string) : "A comma-delimited list of music tracks; each is music/<name>.ogg, so aces's are named aces/central/radetzky-march and so on; unset, four of each team's, from music/aces/entente and music/aces/central. A pilot hears only their own team's, a track whose name begins aces/entente/ or aces/central/, where the level has any of them"
 	author(string) : "The creator of the map, and any other credits. Metadata only: the game does not read it"
 	version(string) : "The version of the map, as major.minor.build. Metadata only: the game does not read it"
 	objective(string) : "The name of the func_objective that it counts toward, by its name: each event of it that an enemy pilot or team scores is progress toward the objective, which scores the objective's points. Unset, it counts toward none."
