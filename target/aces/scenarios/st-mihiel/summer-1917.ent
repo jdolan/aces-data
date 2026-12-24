@@ -925,7 +925,7 @@ Four completes the objective; 20 objective points ends the match."
 	"origin" "7125 1875 228.78"
 	"mins" "-375 -187.5 -5"
 	"maxs" "375 187.5 25"
-	"aircraft" "albatros-c3 rumpler-c4 halberstadt-d3"
+	"aircraft" "albatros-c3 rumpler-c4 halberstadt-d3 aeg-g4"
 }
 
 {
