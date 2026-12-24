@@ -85,6 +85,8 @@ bsp: all
 #               no grass; with --cobbles its streets are cobbled and with --walls its back yards are walled, both as models
 #               that it writes under --models with their textures; and its clumps of trees are planted by
 #               charts/<map>/trees.png, by the misc_vegetation of its scenarios that name it
+#   _TOWN        where a map's painted city takes in the cores of villages besides the town that its terraces build: a
+#                point in the town, for `terrainfu town`. The terraces, their gardens and their bare yards keep to it
 #
 # Buildings line the roads. A barn or a shed stands behind a quarter of the houses, and sheds are drawn half as often as
 # sceneryfu would draw them, so that they are one building in twenty, not one in seven. None stands on the fields of
@@ -200,8 +202,9 @@ flanders_BUILDINGS = --city-density 0 --village -8394 -1195 --village -8093 2265
 
 # st-mihiel: the salient as it stood on 11 September 1918, 18 km across, from the surveys that
 # target/aces/docs/maps-st-mihiel.txt credits, as argonne is, with what has been made since 1918 painted out of the
-# ground, the lake of Madine and the high-speed railway above all. St-Mihiel is its painted city. The villages within
-# about a kilometre of the front are ruins, and the whole ones are kept off a strip along it
+# ground, the lake of Madine and the high-speed railway above all. St-Mihiel is its painted city, built up in terraces,
+# as Verdun's is. The villages within about a kilometre of the front are ruins, and the whole ones are kept off a
+# strip along it
 st-mihiel_NAME = St-Mihiel
 st-mihiel_SIZE = 18000
 st-mihiel_HALF = 9000
@@ -232,6 +235,8 @@ st-mihiel_BUILDINGS = --city-density 0.1 --village-radius 180 --village -8876 17
 	--keep-out 8070 -5332 750 --keep-out 8803 -5145 750 --keep-out 9536 -4959 750 --keep-out -5733 3739 350 \
 	--keep-out -3829 5501 350 --keep-out -5224 8563 350 --keep-out -5738 -4573 350 --keep-out 676 -6136 350 \
 	--keep-out -6605 -4835 350 --keep-out 2969 -4427 350 --keep-out 8319 -5013 350 --keep-out -8439 -116 350
+st-mihiel_TERRACES = --cobbles --walls --models $(GAME)/models/mapobjects/streets/st-mihiel
+st-mihiel_TOWN = -6379 -2138
 
 # the manifest of the ruins alone, which a map's _RUINS pass stands
 RUINS = $(IMAGES_DIR)/ruins.json
@@ -299,9 +304,13 @@ $(IMAGES_DIR)/$(1)-heightmap.png: $(1).xcf $(TOOLS)/terrainfu/xcf.py
 
 $(IMAGES_DIR)/$(1)-terrain.png $(IMAGES_DIR)/$(1)-city.png $(IMAGES_DIR)/$(1)-front.png: $(IMAGES_DIR)/$(1)-heightmap.png ;
 
+$(IMAGES_DIR)/$(1)-town.png: $(IMAGES_DIR)/$(1)-city.png $(TOOLS)/terrainfu/town.py
+	$$(TERRAINFU) town $$< $$@ --size $$($(1)_SIZE) $$($(1)_SIZE) --at $$($(1)_TOWN)
+
 $(MAPS_DIR)/$(1).map: $(IMAGES_DIR)/$(1)-heightmap.png $(IMAGES_DIR)/$(1)-terrain.png $(IMAGES_DIR)/$(1)-city.png \
 		$(BUILDINGS) $(if $($(1)_RUINS),$(RUINS)) $(GAME)/scenarios/$(1)/sortie.ent $(MAP_DEPENDS) \
-		$(if $($(1)_TERRACES),$(TOOLS)/terracefu.py) $(if $($(1)_BLOCKS),$(TOOLS)/blockfu.py $(wildcard $(1)-landmarks.json))
+		$(if $($(1)_TERRACES),$(TOOLS)/terracefu.py) $(if $($(1)_BLOCKS),$(TOOLS)/blockfu.py $(wildcard $(1)-landmarks.json)) \
+		$(if $($(1)_TOWN),$(IMAGES_DIR)/$(1)-town.png)
 	@mkdir -p $$(@D) $(GAME)/charts/$(1)
 	set -o pipefail; \
 	$$(TERRAINFU) brushes $$< --size $$($(1)_SIZE) $$($(1)_SIZE) --z-range $$($(1)_Z) $$($(1)_TERRAIN) \
@@ -316,7 +325,7 @@ $(MAPS_DIR)/$(1).map: $(IMAGES_DIR)/$(1)-heightmap.png $(IMAGES_DIR)/$(1)-terrai
 	| $$(SCENERYFU) --buildings $(BUILDINGS) --terrain $(IMAGES_DIR)/$(1)-terrain.png --city $(IMAGES_DIR)/$(1)-city.png \
 	--fields $(GAME)/scenarios/$(1)/sortie.ent \
 	--max-slope 15 --margin 50 --yard-density 0.25 --weight shed 0.5 1 --seed 6 $$($(1)_BUILDINGS)) \
-	$(if $($(1)_TERRACES),| $$(TERRACEFU) --buildings $(BUILDINGS) --terrain $(IMAGES_DIR)/$(1)-terrain.png --city $(IMAGES_DIR)/$(1)-city.png --fields $(GAME)/scenarios/$(1)/sortie.ent --trees $(GAME)/charts/$(1)/trees.png $$($(1)_TERRACES)) \
+	$(if $($(1)_TERRACES),| $$(TERRACEFU) --buildings $(BUILDINGS) --terrain $(IMAGES_DIR)/$(1)-terrain.png --city $(IMAGES_DIR)/$(1)-$(if $($(1)_TOWN),town,city).png --fields $(GAME)/scenarios/$(1)/sortie.ent --trees $(GAME)/charts/$(1)/trees.png $$($(1)_TERRACES)) \
 	| $$(STANDINFU) --buildings $(BUILDINGS) --atlas $(IMAGES_DIR)/$(1)-standin.png -o $$@
 	@cmp -s $(IMAGES_DIR)/$(1)-standin.png $(STANDIN_ATLAS) || cp $(IMAGES_DIR)/$(1)-standin.png $(STANDIN_ATLAS)
 
@@ -327,8 +336,8 @@ $(GAME)/charts/$(1)/terrain.png: $(IMAGES_DIR)/$(1)-terrain.png $(IMAGES_DIR)/$(
 	@rm -f $(IMAGES_DIR)/$(1)-front-again.png
 
 $(GAME)/charts/$(1)/grass.png: $(GAME)/charts/$(1)/terrain.png $(IMAGES_DIR)/$(1)-front.png $(TOOLS)/terrainfu/mask.py \
-		$(if $($(1)_TERRACES)$($(1)_BLOCKS),$(IMAGES_DIR)/$(1)-city.png)
-	$$(TERRAINFU) mask $$< $$@ --front $(IMAGES_DIR)/$(1)-front.png $(if $($(1)_TERRACES)$($(1)_BLOCKS),--city $(IMAGES_DIR)/$(1)-city.png)
+		$(if $($(1)_TERRACES)$($(1)_BLOCKS),$(IMAGES_DIR)/$(1)-$(if $($(1)_TOWN),town,city).png)
+	$$(TERRAINFU) mask $$< $$@ --front $(IMAGES_DIR)/$(1)-front.png $(if $($(1)_TERRACES)$($(1)_BLOCKS),--city $(IMAGES_DIR)/$(1)-$(if $($(1)_TOWN),town,city).png)
 
 $(GAME)/charts/$(1)/chart.jpg: $(IMAGES_DIR)/$(1)-heightmap.png $(IMAGES_DIR)/$(1)-terrain.png $(IMAGES_DIR)/$(1)-front.png \
 		$(MAPS_DIR)/$(1).map $(BUILDINGS) $(CHART_DEPENDS)
@@ -343,11 +352,12 @@ $(GAME)/charts/$(1)/teams.dat: $(IMAGES_DIR)/$(1)-front.png $(GAME)/scenarios/$(
 	--chart $(GAME)/charts/$(1)/chart.jpg --picture $(IMAGES_DIR)/$(1)-teams.jpg
 
 $(SEASONS:%=$(GAME)/textures/$(1)/ground-%.jpg): $(GAME)/textures/$(1)/ground-%.jpg: $(IMAGES_DIR)/$(1)-heightmap.png \
-		$(IMAGES_DIR)/$(1)-terrain.png $(IMAGES_DIR)/$(1)-city.png $(IMAGES_DIR)/$(1)-front.png $(GROUND_DEPENDS)
+		$(IMAGES_DIR)/$(1)-terrain.png $(IMAGES_DIR)/$(1)-city.png $(IMAGES_DIR)/$(1)-front.png $(GROUND_DEPENDS) \
+		$(if $($(1)_TOWN),$(IMAGES_DIR)/$(1)-town.png)
 	@mkdir -p $$(@D)
 	$$(TERRAINFU) ground $$< $$@ --size $$($(1)_SIZE) $$($(1)_SIZE) --z-range $$($(1)_Z) $$($(1)_GROUND) --season $$* \
 	--terrain $(IMAGES_DIR)/$(1)-terrain.png --front $(IMAGES_DIR)/$(1)-front.png --city $(IMAGES_DIR)/$(1)-city.png \
-	--pixels $$(GROUND_PIXELS) --normalmap $$(@:.jpg=_norm.jpg) --specularmap $$(@:.jpg=_spec.jpg) $(if $($(1)_TERRACES),--gardens)
+	--pixels $$(GROUND_PIXELS) --normalmap $$(@:.jpg=_norm.jpg) --specularmap $$(@:.jpg=_spec.jpg) $(if $($(1)_TERRACES),--gardens $(if $($(1)_TOWN),$(IMAGES_DIR)/$(1)-town.png))
 
 endef
 

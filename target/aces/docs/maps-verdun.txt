@@ -1,0 +1,10 @@
+Verdun, maps/verdun.bsp, is 12 km of hills about a walled town on the Meuse, invented: it borrows the names of Verdun
+and its river, and not their land. It is drawn from no survey.
+
+It is painted in GIMP, from 2026-12-20, in the layers of verdun.xcf, from which the map is built. Its ground is noise
+that GIMP's cell noise filter generated, with the valleys of its rivers cut into it by a copy of the painted rivers,
+darkened and blurred. Its rivers and lakes, its roads and town, its woods and its front are painted over that.
+
+terrainfu grade then evened the ground along the rivers, so that water lies in them, and eight airfields were
+levelled. terrainfu detail added the hedgerows, rows of trees, river banks, copses and orchards. Its buildings,
+terraces, cobbles and walls are made by aces's tools, and are aces's own.

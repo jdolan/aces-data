@@ -19,7 +19,8 @@ service, https://data.geopf.fr/wfs/ows, on the same day, its features last updat
 The map is not the land as IGN surveys it. The lake of Madine, made in the 1970s, is left out, and the ground where it
 lies is filled from its shores; the high-speed railway across the north is taken out of the ground. Its eight airfields
 are levelled; its front is painted, and the woods cleared from it; and its buildings are aces's own models, in ruins
-near the lines. Its roads, woods and villages are today's.
+near the lines, and terraces, with cobbled streets and walled yards, in the town of St-Mihiel. Its roads, woods and
+villages are today's.
 
 The front is drawn by hand through the line the armies held until 12 September 1918: from Les Éparges down to the west
 of St-Mihiel, and east by Apremont, Seicheprey and Flirey. It is not a survey of the trenches.

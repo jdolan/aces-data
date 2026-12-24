@@ -1281,6 +1281,28 @@ The first team to 30 objective points wins. Kills count toward your score, not t
 }
 
 {
+	"seed" "31"
+	"height" "5 8"
+	"size" "18000 18000"
+	"density" "150"
+	"mask" "charts/st-mihiel/trees"
+	"model" "models/mapobjects/trees/beech1/beech1.obj"
+	"origin" "0 0 2000"
+	"classname" "misc_vegetation"
+}
+
+{
+	"seed" "32"
+	"height" "5 8"
+	"size" "18000 18000"
+	"density" "150"
+	"mask" "charts/st-mihiel/trees"
+	"model" "models/mapobjects/trees/elm1/elm1.obj"
+	"origin" "0 0 2000"
+	"classname" "misc_vegetation"
+}
+
+{
 	"seed" "1"
 	"radius" "300"
 	"spacing" "1.565"
