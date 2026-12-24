@@ -204,15 +204,14 @@ Bring the two-seater home, and yourself.''',
     + flight('the escort', 'Air start behind Ypres', 'bristol-scout', 1, 'airmen-britain', path('recon'))
     + route('recon', [(-4200, -1300, 1100, dict(wait=15)), (-600, 900, 1200), (3000, 2700, 1200, SPOT),
                       (2600, 500, 1200, SPOT), (-1200, -600, 1100), (-4600, -1400, 1100)], loop=False),
-    '// the Fokkers, a pair that meets the reconnaissance as it crosses, and another that comes later\n'
+    '// the Fokkers, a pair that meets the reconnaissance as it crosses, and another that comes later; they hunt, with no\n'
+    '// route, since a flight on a route attacks only what comes close\n'
     + air_start('team2', 'fokkers_east', 'Air start beyond Zonnebeke', 6200, -200, 1700, 'fokker-e3', 180)
     + air_start('team2', 'fokkers_north', 'Air start beyond Langemarck', 1200, 6400, 1600, 'fokker-e3', 180)
     + flight('the Fokker pair', 'Air start beyond Zonnebeke', 'fokker-e3', 2, 'airmen-germany airmen-germany',
-             path('hunt'), 150)
+             delay=150)
     + flight('the Langemarck Fokkers', 'Air start beyond Langemarck', 'fokker-e3', 2, 'airmen-germany airmen-germany',
-             path('lurk'), 240)
-    + route('hunt', [(2600, 1800, 1600), (4600, 3400, 1500), (3600, 0, 1500)])
-    + route('lurk', [(-600, 2600, 1500), (1800, 3000, 1500), (600, 800, 1400)]),
+             delay=240),
 ], parts=('_world', '_landmarks', '_vegetation'), flak=False)
 
 # 1 July 1916: the first day of the Somme, a big one
