@@ -1771,14 +1771,14 @@ Kills count toward your score, not the objectives."
 	"classname" "func_artillery_team2"
 	"name" "Camp des Romains battery"
 	"model" "models/mapobjects/artillery/field-howitzer/field-howitzer.obj"
-	"origin" "-5616 -3344 805"
+	"origin" "-4775 -3730 764"
 	"angle" "245"
 	"target" "camp_des_romains_battery_1"
 }
 {
 	"classname" "func_artillery_team2"
 	"model" "models/mapobjects/artillery/field-howitzer/field-howitzer.obj"
-	"origin" "-5598 -3352 805"
+	"origin" "-4756 -3739 764"
 	"angle" "245"
 	"target" "camp_des_romains_battery_4"
 }
@@ -1786,37 +1786,37 @@ Kills count toward your score, not the objectives."
 	"classname" "info_notnull"
 	"targetname" "camp_des_romains_battery_1"
 	"team" "camp_des_romains_battery"
-	"origin" "-6411 -4354 721"
+	"origin" "-5569 -4741 730"
 }
 {
 	"classname" "info_notnull"
 	"targetname" "camp_des_romains_battery_2"
 	"team" "camp_des_romains_battery"
-	"origin" "-6302 -4404 721"
+	"origin" "-5460 -4791 741"
 }
 {
 	"classname" "info_notnull"
 	"targetname" "camp_des_romains_battery_3"
 	"team" "camp_des_romains_battery"
-	"origin" "-6193 -4454 720"
+	"origin" "-5351 -4841 774"
 }
 {
 	"classname" "info_notnull"
 	"targetname" "camp_des_romains_battery_4"
 	"team" "camp_des_romains_battery"
-	"origin" "-6084 -4505 720"
+	"origin" "-5242 -4891 790"
 }
 {
 	"classname" "info_notnull"
 	"targetname" "camp_des_romains_battery_5"
 	"team" "camp_des_romains_battery"
-	"origin" "-5975 -4555 723"
+	"origin" "-5133 -4941 781"
 }
 {
 	"classname" "info_notnull"
 	"targetname" "camp_des_romains_battery_6"
 	"team" "camp_des_romains_battery"
-	"origin" "-5866 -4605 722"
+	"origin" "-5024 -4992 796"
 }
 
 {

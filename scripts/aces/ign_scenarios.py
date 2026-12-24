@@ -219,7 +219,7 @@ BATTERIES = {
     'flanders': {1: [('Boezinge battery', FH, .15, 700, 0), ('St Jean heavy battery', HH, .38, 900, 0), ('Zillebeke battery', FH, .62, 700, 0), ('Voormezele heavy battery', HH, .85, 900, 0)],
                  2: [('Langemarck battery', FH, .15, 700, 0), ('Pilckem heavy battery', HH, .38, 900, 0), ('Gheluvelt battery', FH, .62, 700, 0), ('Hollebeke heavy battery', HH, .85, 900, 450)]},
     'st-mihiel': {1: [('Rouvrois battery', FH, .18, 900, 0), ('Maizey heavy battery', HH, .3, 500, 0), ('Ailly battery', FH, .55, 800, 0), ('Rambucourt heavy battery', HH, .93, 900, 0)],
-                  2: [('Lamorville battery', FH, .12, 700, 0), ('Spada heavy battery', HH, .18, 900, 0), ('Camp des Romains battery', FH, .5, 1100, 0), ('Montsec heavy battery', HH, .9, 1900, 100)]},
+                  2: [('Lamorville battery', FH, .12, 700, 0), ('Spada heavy battery', HH, .18, 900, 0), ('Camp des Romains battery', FH, .53, 1100, 0), ('Montsec heavy battery', HH, .9, 1900, 100)]},
 }[MAP]
 
 
