@@ -35,8 +35,8 @@
   "yawRate": 45,
   "gLimit": 5.5,
   "crashSpeed": 4,
-  // How many Camels' gunfire the aircraft itself takes, never the man in it; not a published figure (its ground is a page that was opened): the upper wing's leading edge could part in a hard pull-out and American pilots lost trust in it; its Gnome fuel system was fire-prone (its Wikipedia article); a Camel is 1.
-  "robustness": 0.5,
+  // How many Camels' gunfire the aircraft itself takes, never the man in it; not a published figure (its ground is a page that was opened): two-spar wings, but a fire-prone Gnome fuel system (its Wikipedia article); a Camel is 1.
+  "robustness": 0.75,
   "wheels": [2.085, 0, -1.229],
   "skid": [-2.233, 0, -0.104],
   "track": 1.61,

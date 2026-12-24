@@ -26,8 +26,8 @@
   "yawRate": 50,
   "gLimit": 6,
   "crashSpeed": 4,
-  // How many Camels' gunfire the aircraft itself takes, never the man in it; not a published figure (its ground is a page that was opened): two broke up in October 1917 from wet and badly built wings and more failed in 1918; mended, but a thin margin; a Camel is 1.
-  "robustness": 0.75,
+  // How many Camels' gunfire the aircraft itself takes, never the man in it; not a published figure (a judgement): light, a welded steel-tube fuselage and three wings with many struts; its wing failures were of workmanship, since mended; a Camel is 1.
+  "robustness": 0.9,
   "wheels": [2.14, 0, -1.48],
   "skid": [-2.07, 0, -0.21],
   "track": 1.53,

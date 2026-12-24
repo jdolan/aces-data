@@ -32,8 +32,8 @@
   "yawRate": 45,
   "gLimit": 6,
   "crashSpeed": 4,
-  // How many Camels' gunfire the aircraft itself takes, never the man in it; not a published figure (its ground is a page that was opened): wings failed in August 1918 from bad timber; a correctly built wing had a considerable margin (its Wikipedia article); a Camel is 1.
-  "robustness": 0.85,
+  // How many Camels' gunfire the aircraft itself takes, never the man in it; not a published figure (a judgement): a light parasol with a cantilever wing and a steel-tube fuselage; its wing failures were of timber, since mended; a Camel is 1.
+  "robustness": 0.9,
   "wheels": [2.02, 0, -1.33],
   "skid": [-2.5, 0, -0.15],
   "track": 1.78,

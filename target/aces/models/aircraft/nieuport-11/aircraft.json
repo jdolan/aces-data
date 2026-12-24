@@ -26,8 +26,8 @@
   "yawRate": 50,
   "gLimit": 5.5,
   "crashSpeed": 4,
-  // How many Camels' gunfire the aircraft itself takes, never the man in it; not a published figure (a judgement): a light sesquiplane, strong beside the monoplanes of its day, but its lone-spar lower wing could flutter; a Camel is 1.
-  "robustness": 0.6,
+  // How many Camels' gunfire the aircraft itself takes, never the man in it; not a published figure (a judgement): a light sesquiplane with one spar to lose in its lower wing, its fuel and engine forward; a Camel is 1.
+  "robustness": 0.7,
   "wheels": [2.15, 0, -1.3],
   "skid": [-2.18, 0, -0.15],
   "track": 1.58,
