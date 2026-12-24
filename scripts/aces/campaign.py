@@ -1,6 +1,6 @@
 """The missions of the British campaign that are written from their maps' parts: each is a scenario, named for its
-date, that practice-britain.lst lists in order. It takes the map's sun, landmarks, vegetation, guns and machine-gun
-nests from the parts beside it, so that a mission flies over the same ground as the map's matches, and adds what is
+date, that practice-britain.lst lists in order. It takes the map's sun, landmarks, vegetation, guns, where the map has
+a part of them, and machine-gun nests from the parts beside it, so that a mission flies over the same ground as the map's matches, and adds what is
 the mission's own: its worldspawn, the fields it uses, its air starts, flights and routes.
 
 The missions that this does not list were written by hand, and it leaves them alone.
@@ -214,13 +214,54 @@ Bring the two-seater home, and yourself.''',
     + route('lurk', [(-600, 2600, 1500), (1800, 3000, 1500), (600, 800, 1400)]),
 ], parts=('_world', '_landmarks', '_vegetation'), flak=False)
 
+# 23 November 1916: Hawker's last patrol. The player flies with another flight, and Hawker is not in the mission, so
+# that nothing the player does touches his death
+
+MISSIONS['campaign-britain-1916-11-23'] = dict(map='cappy', header='''// The Somme, 23 November 1916: a mission of the British campaign, on cappy.
+//
+// At one that afternoon Major Lanoe Hawker left Bertangles with No. 24's A Flight, attacked two German two-seaters over
+// Achiet, was come down upon by the Albatros scouts of Jasta 2, and after a long fight with Manfred von Richthofen was
+// killed.
+//
+// The player flies with another flight, and shoots down two of the enemy and lands: a two-seater over Dompierre and the
+// Albatros D.I's above it. Hawker is not in the mission, and no German here is named. The flight and its enemies are
+// ours; the D.I stands in for the D.II that Richthofen flew.
+''', body=lambda: [
+    worldspawn('B Flight: 23 November 1916', '''Major Hawker has gone on ahead with A Flight.
+You fly with B Flight over Dompierre, where a
+two-seater is working with the new Albatros
+scouts above it. They are faster than we are,
+but we turn the tighter.
+Shoot down two, and land.''',
+               dict(time_limit=25, season='autumn', time='13:00', sky='clear', wind_speed=6, wind_angle=0, wind_gust=2,
+                    wind_turbulence=1, clouds=0.3, cloud_base=2400, cloud_top=3000, cloud_seed=19161123),
+               mission_downs=2, mission_home=1),
+    '// the player starts in the air with B Flight behind our lines, and lands at Bertangles or any field of ours\n'
+    + air_start('team1', 'b_flight', 'Air start over Proyart', -3400, 1800, 1800, 'airco-dh2', 0, 3),
+    aerodromes('cappy', {'bertangles': 'airco-dh2'}),
+    '// B Flight\n'
+    + flight('B Flight', 'Air start over Proyart', 'airco-dh2', 2, 'airmen-britain airmen-britain', path('b_flight'))
+    + route('b_flight', [(-2600, 1900, 1800, dict(wait=15)), (1200, 2600, 1900), (2400, 400, 1900),
+                         (-200, 900, 1850)]),
+    '// the two-seater over Dompierre, and Jasta 2 above it\n'
+    + air_start('team2', 'over_dompierre', 'Air start over Dompierre', 3400, 2600, 1500, 'albatros-c3', 180)
+    + air_start('team2', 'jasta_2', 'Air start beyond Eclusier', 5800, 5200, 2500, 'albatros-d1', 225)
+    + flight('the Dompierre two-seater', 'Air start over Dompierre', 'albatros-c3', 1, 'airmen-germany',
+             path('photo'))
+    + flight('Jasta 2', 'Air start beyond Eclusier', 'albatros-d1', 3,
+             'airmen-germany airmen-germany airmen-germany', path('jasta'), 45)
+    + route('photo', [(1400, 3000, 1500), (1500, 600, 1500), (3600, 1800, 1500)])
+    + route('jasta', [(2600, 3000, 2300), (800, 1600, 2300), (2800, 400, 2300), (4200, 3600, 2300)]),
+], parts=('_world', '_landmarks', '_ambience', '_vegetation'))
+
 
 def write(name):
     mission = MISSIONS[name]
     body = mission['body']()
     nests = part(mission['map'], '_nests')
+    flak = mission.get('flak')
     text = mission['header'] + NOTE + '\n' + body[0] + ''.join(part(mission['map'], p) for p in mission['parts']) + \
-        guns(mission['map'], mission['flak']) + ''.join(body[1:]) + '\n' + NESTS_BEGIN + nests + NESTS_END
+        ('' if flak is None else guns(mission['map'], flak)) + ''.join(body[1:]) + '\n' + NESTS_BEGIN + nests + NESTS_END
     out = os.path.join(ROOT, mission['map'], name + '.ent')
     open(out, 'w').write(text)
     print(out)

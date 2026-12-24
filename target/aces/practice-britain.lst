@@ -45,6 +45,11 @@
 	scenario campaign-britain-1916-09-26
 }
 {
+	tier 1916
+	name cappy
+	scenario campaign-britain-1916-11-23
+}
+{
 	tier 1918
 	name cappy
 	scenario campaign-britain-1918-04-21
