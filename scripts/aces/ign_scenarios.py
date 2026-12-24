@@ -221,7 +221,9 @@ VILLAGES = {
 }.get(MAP, [])
 if VILLAGES:
     marks = ['// %s\'s landmarks, a part for the scenario editor to import: the villages that the chart names.\n' % (TITLE[0].upper() + TITLE[1:])]
-    for name, x, y in VILLAGES:
+    # a field's marker names its village, and a landmark of the same name would be drawn as a second field
+    names = {f[6] for f in FIELDS}
+    for name, x, y in [v for v in VILLAGES if v[0] not in names]:
         marks.append('{\n\t"classname" "info_landmark"\n\t"name" "%s"\n\t"origin" "%d %d %d"\n}\n' % (name, x, y, int(ground(x, y)) + 10))
     write('_landmarks.ent', '\n'.join(marks))
 

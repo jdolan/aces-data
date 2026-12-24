@@ -1064,18 +1064,6 @@ Four completes the objective; 20 objective points ends the match."
 
 {
 	"classname" "info_landmark"
-	"name" "Quero"
-	"origin" "4158 4978 261"
-}
-
-{
-	"classname" "info_landmark"
-	"name" "Asolo"
-	"origin" "3823 -8087 184"
-}
-
-{
-	"classname" "info_landmark"
 	"name" "Possagno"
 	"origin" "843 -2726 252"
 }
@@ -1094,26 +1082,8 @@ Four completes the objective; 20 objective points ends the match."
 
 {
 	"classname" "info_landmark"
-	"name" "Cavaso"
-	"origin" "2002 -786 341"
-}
-
-{
-	"classname" "info_landmark"
 	"name" "Pederobba"
 	"origin" "5625 278 229"
-}
-
-{
-	"classname" "info_landmark"
-	"name" "Alano"
-	"origin" "2283 3754 310"
-}
-
-{
-	"classname" "info_landmark"
-	"name" "Segusino"
-	"origin" "5477 5036 189"
 }
 
 {
