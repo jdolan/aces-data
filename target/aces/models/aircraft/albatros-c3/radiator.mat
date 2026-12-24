@@ -1,0 +1,6 @@
+{
+	diffusemap aircraft/albatros-c3/radiator
+	roughness 1.25
+	hardness 2.5
+	specularity 2
+}
