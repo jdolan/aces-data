@@ -64,7 +64,7 @@ MATERIALS = [
     (r'dials', dict(hardness=2.5, specularity=3.0)),
     (r'glass', dict()),
     # the engines', propellers' and guns' own, which aircraft/aeg-g4/metals.py writes whole, last: the same values
-    (r'cylinder|casting', dict(roughness=1.0, hardness=1.5, specularity=2.0)),
+    (r'cylinder', dict(roughness=1.0, hardness=1.5, specularity=2.0)),
     (r'gunjacket', dict(roughness=1.0, hardness=1.25, specularity=2.0)),
     (r'crankcase', dict(roughness=1.25, hardness=1.25, specularity=2.0)),
     (r'radiator', dict(roughness=1.25, hardness=1.25, specularity=2.0)),
