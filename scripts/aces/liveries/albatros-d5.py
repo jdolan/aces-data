@@ -50,7 +50,7 @@ def cross(rect, border):
             np.isfinite(P['x']) & ((P['x'] != 0) | (P['y'] != 0))
         # by percentiles: a few of the dark texels are a seam's or a shadow's, far from the cross
         (xa, xb), (ya, yb) = np.percentile(P['x'][dark], [1, 99]), np.percentile(P['y'][dark], [1, 99])
-        cx, cy, R = (xa + xb) / 2, (ya + yb) / 2, (xb - xa + yb - ya) / 4
+        cx, cy, R = (xa + xb) / 2, (ya + yb) / 2, 0.95 * (xb - xa + yb - ya) / 4      # its border within the panel
         side = np.sign(np.nanmean(N['z'][dark]))
         u, v = np.abs(P['x'] - cx), np.abs(P['y'] - cy)
 
