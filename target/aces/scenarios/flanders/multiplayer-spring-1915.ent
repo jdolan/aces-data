@@ -1319,3 +1319,66 @@ Four completes the objective; 20 objective points ends the match."
 	"spacing" "1.565"
 	"seed" "3"
 }
+
+// The machine guns along the front, by scripts/aces/nestline.py
+{
+	"classname" "func_machine_gun_nest_team1"
+	"origin" "-4411 -6357 150"
+	"angle" "305"
+}
+{
+	"classname" "func_machine_gun_nest_team1"
+	"origin" "0 -1743 150"
+	"angle" "18"
+}
+{
+	"classname" "func_machine_gun_nest_team1"
+	"origin" "-1260 375 150"
+	"angle" "47"
+}
+{
+	"classname" "func_machine_gun_nest_team1"
+	"origin" "-4008 1774 150"
+	"angle" "47"
+}
+{
+	"classname" "func_machine_gun_nest_team1"
+	"origin" "-6141 3474 150"
+	"angle" "30"
+}
+{
+	"classname" "func_machine_gun_nest_team1"
+	"origin" "-7400 5547 150"
+	"angle" "30"
+}
+{
+	"classname" "func_machine_gun_nest_team2"
+	"origin" "269 -4058 150"
+	"angle" "147"
+}
+{
+	"classname" "func_machine_gun_nest_team2"
+	"origin" "876 -924 150"
+	"angle" "205"
+}
+{
+	"classname" "func_machine_gun_nest_team2"
+	"origin" "-845 1220 150"
+	"angle" "232"
+}
+{
+	"classname" "func_machine_gun_nest_team2"
+	"origin" "-3679 2900 150"
+	"angle" "232"
+}
+{
+	"classname" "func_machine_gun_nest_team2"
+	"origin" "-6027 4829 150"
+	"angle" "210"
+}
+{
+	"classname" "func_machine_gun_nest_team2"
+	"origin" "-7095 7215 150"
+	"angle" "198"
+}
+// The end of the machine guns along the front

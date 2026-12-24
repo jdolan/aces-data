@@ -1502,30 +1502,6 @@
 }
 
 {
-	"classname" "func_machine_gun_nest_team1"
-	"origin" "-6342 -756 662"
-	"angle" "79"
-}
-
-{
-	"classname" "func_machine_gun_nest_team1"
-	"origin" "-2299 -1507 706"
-	"angle" "86"
-}
-
-{
-	"classname" "func_machine_gun_nest_team1"
-	"origin" "1813 -597 695"
-	"angle" "114"
-}
-
-{
-	"classname" "func_machine_gun_nest_team1"
-	"origin" "5594 785 741"
-	"angle" "109"
-}
-
-{
 	"classname" "func_flak_team2"
 	"origin" "-3555 -202 746"
 	"angle" "255"
@@ -1540,30 +1516,6 @@
 {
 	"classname" "func_flak_team2"
 	"origin" "4724 1648 720"
-	"angle" "289"
-}
-
-{
-	"classname" "func_machine_gun_nest_team2"
-	"origin" "-6195 30 715"
-	"angle" "259"
-}
-
-{
-	"classname" "func_machine_gun_nest_team2"
-	"origin" "-2257 -709 680"
-	"angle" "266"
-}
-
-{
-	"classname" "func_machine_gun_nest_team2"
-	"origin" "1483 131 715"
-	"angle" "294"
-}
-
-{
-	"classname" "func_machine_gun_nest_team2"
-	"origin" "5332 1541 730"
 	"angle" "289"
 }
 
@@ -2016,3 +1968,66 @@
 	"origin" "0 0 2000"
 	"classname" "misc_grass"
 }
+
+// The machine guns along the front, by scripts/aces/nestline.py
+{
+	"classname" "func_machine_gun_nest_team1"
+	"origin" "-7739 -472 450"
+	"angle" "67"
+}
+{
+	"classname" "func_machine_gun_nest_team1"
+	"origin" "-4649 -1139 450"
+	"angle" "76"
+}
+{
+	"classname" "func_machine_gun_nest_team1"
+	"origin" "-275 -1512 450"
+	"angle" "110"
+}
+{
+	"classname" "func_machine_gun_nest_team1"
+	"origin" "1395 -920 450"
+	"angle" "106"
+}
+{
+	"classname" "func_machine_gun_nest_team1"
+	"origin" "4019 288 450"
+	"angle" "104"
+}
+{
+	"classname" "func_machine_gun_nest_team1"
+	"origin" "6971 1297 450"
+	"angle" "117"
+}
+{
+	"classname" "func_machine_gun_nest_team2"
+	"origin" "-6673 60 450"
+	"angle" "261"
+}
+{
+	"classname" "func_machine_gun_nest_team2"
+	"origin" "-3639 -436 450"
+	"angle" "270"
+}
+{
+	"classname" "func_machine_gun_nest_team2"
+	"origin" "-686 -556 450"
+	"angle" "270"
+}
+{
+	"classname" "func_machine_gun_nest_team2"
+	"origin" "2125 628 450"
+	"angle" "293"
+}
+{
+	"classname" "func_machine_gun_nest_team2"
+	"origin" "3610 872 450"
+	"angle" "284"
+}
+{
+	"classname" "func_machine_gun_nest_team2"
+	"origin" "7727 2585 450"
+	"angle" "286"
+}
+// The end of the machine guns along the front

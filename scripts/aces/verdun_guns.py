@@ -45,9 +45,8 @@ for name,model,f,along in (('Fleury heavy battery',HH,.25,0),('Souville battery'
     out.append(art(1,name,model,f,800,along))
 for name,model,f in (('Ornes battery',FH,.12),('Damvillers heavy battery',HH,.38),('Azannes heavy battery',HH,.62),('Romagne battery',FH,.88)):
     out.append(art(2,name,model,f,800))
-out.append('// The anti-aircraft guns, and the machine-gun nests\n')
+out.append('// The anti-aircraft guns\n')
 for t in (1,2):
     for f in (.22,.52,.8): out.append(gun('func_flak',t,f,700,200*t))
-    for f in (.08,.34,.6,.86): out.append(gun('func_machine_gun_nest',t,f,400))
 open(OUT,'w').write('\n'.join(out))
 print(OUT)

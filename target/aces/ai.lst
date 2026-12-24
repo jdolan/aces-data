@@ -827,3 +827,81 @@
 	aggression 0.65
 	awareness 0.65
 }
+{
+	name Brumowski
+	skin pilot/default
+	aircraft albatros-d3/richthofen
+	team "Central Powers"
+	guid a59a6dd3-5e1c-4773-bb4b-cf5f5cb072c2
+	helmet 5a3a24
+	shirt 7d8087
+	pants 6b6f5e
+	skill 0.80
+	aggression 0.70
+	awareness 0.75
+}
+{
+	name Linke-Crawford
+	skin pilot/default
+	aircraft albatros-d3/default
+	team "Central Powers"
+	guid fe3870ee-a364-4d28-bd97-2e5c3cb39ed7
+	helmet 9a1f1f
+	shirt 7d8087
+	pants dcd6c4
+	skill 0.75
+	aggression 0.75
+	awareness 0.70
+}
+{
+	name Arigi
+	skin pilot/default
+	aircraft albatros-d3/default
+	team "Central Powers"
+	guid 7381a736-9368-4548-97d2-4b33259b07d4
+	helmet 2e2a26
+	shirt 7d8087
+	pants 7d8087
+	skill 0.85
+	aggression 0.65
+	awareness 0.70
+}
+{
+	name Fiala
+	skin pilot/default
+	aircraft albatros-d3/default
+	team "Central Powers"
+	guid 94f07a8f-d314-4bad-85aa-bff28cc67403
+	helmet 3d3a33
+	shirt 7d8087
+	pants 5a564d
+	skill 0.75
+	aggression 0.60
+	awareness 0.80
+}
+{
+	name Scaroni
+	skin pilot/default
+	aircraft "nieuport-17/default spad-s7/default"
+	team "Entente"
+	guid f2ba2c33-117c-409b-8f25-f76b37a53c6e
+	helmet 3d3a33
+	shirt 5e6238
+	pants 8a8a86
+	skill 0.80
+	aggression 0.70
+	awareness 0.65
+}
+{
+	name Piccio
+	skin pilot/default
+	aircraft "spad-s7/default nieuport-17/default"
+	team "Entente"
+	guid d6a0d31b-9bdb-4b18-b16f-67cc1629a07f
+	helmet 2e2a26
+	shirt 5e6238
+	pants 5e6238
+	skill 0.70
+	aggression 0.60
+	awareness 0.80
+}

@@ -1,6 +1,6 @@
 """Builds scenarios/<map>/sortie-template.ent from the map's parts and scenarios: every aerodrome keeping every aircraft of its team,
 the balloons and the guns that the map's scenarios place (and a part, _guns.ent, if it has one), and a bomber raid from every
-field to the nearest enemy one. The base scenario lends its air starts and its patrols; a map that has no scenario
+field to the nearest enemy one, or the raids of a part, _raids.ent, where it has one. The base scenario lends its air starts and its patrols; a map that has no scenario
 yet has neither.
 
 Usage: python3 scripts/aces/sortie.py target/aces/scenarios/<map> [<base scenario>]
@@ -13,6 +13,8 @@ BLOCK=r'(?:^//[^\n]*\n)*\{\n.*?\n\}\n'
 def blocks(t): return re.findall(BLOCK,t,flags=re.S|re.M)
 def kv(b): return dict(re.findall(r'"([^"]+)" "([^"]*)"',b))
 def read(f): return open(D+'/'+f).read()
+# the machine guns along the front, which nestline.py puts into each scenario, and the template has from their part
+NESTS=r'// The machine guns along the front, by scripts/aces/nestline\.py\n.*?// The end of the machine guns along the front\n'
 def strip(f):
     p=D+'/'+f
     return re.sub(r'(?m)^//.*\n','',open(p).read()).strip('\n') if os.path.exists(p) else ''
@@ -47,7 +49,7 @@ gunsA=[];gunsB=[];balloons=[];seen=set();need=set();notnull={}
 files=sorted(glob.glob(D+'/multiplayer-*.ent'))
 files.sort(key=lambda f:(os.path.basename(f)[:-4]!=BASE,f))
 for f in files:
-    for b in blocks(open(f).read()):
+    for b in blocks(re.sub(NESTS,'',open(f).read(),flags=re.S)):
         d=kv(b); c=d['classname']
         if re.match(r'func_(artillery|flak|machine_gun_nest)_team|misc_balloon_team',c):
             k=(c,d['origin'])
@@ -107,7 +109,8 @@ for tn in order:
     body+=a+'\n'+'\n'.join(f['rest'])+'\n'
 body+='\n// Guns.\n\n'+'\n'.join(gunsA+chains+gunsB)+'\n'
 if strip('_guns.ent'): body+='\n'+strip('_guns.ent')+'\n'
-body+='\n// Raids.\n\n'+flights()
+if strip('_nests.ent'): body+='\n// The machine guns along the front, by scripts/aces/nestline.py\n'+strip('_nests.ent')+'\n// The end of the machine guns along the front\n'
+body+='\n// Raids.\n\n'+(strip('_raids.ent') or flights())
 for p in ('_world.ent','_landmarks.ent','_ambience.ent','_vegetation.ent'):
     s=strip(p)
     if s: body+='\n'+s+'\n'

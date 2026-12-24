@@ -149,3 +149,27 @@
 	name st-mihiel
 	scenario multiplayer-autumn-1918
 }
+
+// And grappa, Monte Grappa and the Piave, which plays as it was built, and then its four scenarios: the balloon bust of winter 1917 at
+// golden hour, the combat patrol of spring 1918 in the morning, the night raids of summer 1918, and the last offensive of October 1918
+// in the afternoon.
+
+{
+	name grappa
+}
+{
+	name grappa
+	scenario multiplayer-winter-1917
+}
+{
+	name grappa
+	scenario multiplayer-spring-1918
+}
+{
+	name grappa
+	scenario multiplayer-summer-1918
+}
+{
+	name grappa
+	scenario multiplayer-autumn-1918
+}
