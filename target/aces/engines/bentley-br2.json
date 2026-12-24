@@ -1,0 +1,25 @@
+{
+  // Bentley B.R.2, the Snipe's: 9 cylinders, 24.9 l, 140 x 180 mm, 230 hp (Wikipedia, from Jane's), at 1,300 rpm,
+  // burning 20 gallons an hour (91 l, 0.53 l per kWh). Its thermal figures are the Clerget 9B's, and its sound:
+  // estimated, for Flight to tune.
+  "title": "Bentley B.R.2",
+  "type": "rotary",
+  "rpm": 1300,
+  "rpmMax": 1400,
+  "temperatureMin": 130,
+  "temperatureMax": 210,
+  "heat": 7.7,
+  "cooling": 0.0267,
+  "airflow": 1.3,
+  "spinAirflow": 0.33,
+  "speedAirflow": 0.25,
+  "fuelBurn": 0.53,
+  "sound": {
+    // The Clerget 9B's, from the Shuttleworth Collection's Sopwith Camel, standing in.
+    "layers": [
+      { "sample": "aircraft/sopwith-camel/slowrunning", "rpm": 800 },
+      { "sample": "aircraft/sopwith-camel/running", "rpm": 940 },
+      { "sample": "aircraft/sopwith-camel/fastrunning", "rpm": 1160 }
+    ]
+  }
+}

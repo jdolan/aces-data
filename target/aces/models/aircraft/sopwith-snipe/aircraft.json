@@ -1,0 +1,91 @@
+{
+  // Sopwith 7F.1 Snipe, Bentley B.R.2, 172 kW (230 hp), mgg8's model (target/aces/docs/models-sopwith-snipe.txt):
+  // the Camel's successor, with two synchronised Vickers, which reached the front at the end of August 1918.
+  // Published (J. M. Bruce, British Aeroplanes 1914-18, as Wikipedia has it): loaded 916 kg, empty 595 kg, wing
+  // area 25.2 m^2, span 9.47 m, length 6.05 m, 175 l of fuel for three hours, 195 km/h at 3,000 m, 6,500 ft in
+  // 5 min 10 s and 15,000 ft in 18 min 50 s, service ceiling 5,900 m, and four 25 lb bombs. No. 43 Squadron
+  // took it on at Fienvillers on 30 August 1918.
+  // Bombs: four 20 lb Coopers.
+  // Estimated, for Flight to tune: its sea-level speed and climb, above its figures at height; its stall, by its
+  // wing loading; its climbing and never-exceed speeds, its rolls and rates, its g limit and its bullets.
+  "title": "Sopwith Snipe",
+  "faction": "entente",
+  // Empty 597 kg: its loaded mass less its crew, fuel, bullets and bombs (published: 595 kg empty).
+  "mass": 916,
+  "emptyMass": 597,
+  "crew": 1,
+  "bullets": 800,
+  "bombLoads": [
+    { "bomb": "20lb", "count": 4 }
+  ],
+  "wingArea": 25.2,
+  "bounds": { "mins": [-3.03, -3.03, -1.42], "maxs": [3.03, 3.03, 1.42] },
+  "engine": "bentley-br2",
+  "power": 172,
+  "fuel": 175,
+  // its wings' incidence to its fuselage, as the model has it: their chord 16.5 degrees nose up as it stands 14.2
+  "incidence": 2.2,
+  "stallSpeed": 22,
+  "maxSpeed": 56,
+  "climbRate": 7.4,
+  "climbSpeed": 33,
+  "ceiling": 5900,
+  "vne": 80,
+  "rollRate": 110,
+  "pitchRate": 95,
+  "yawRate": 46,
+  "gLimit": 7,
+  "crashSpeed": 4,
+  "wheels": [2.134, 0, -1.423],
+  "skid": [-2.485, 0, -0.268],
+  "track": 1.5,
+  "propellers": [
+    { "model": "propeller", "hub": [2.9219, 0, 0.1375], "spin": 1, "radius": 1.338 }
+  ],
+  "guns": [
+    { "gun": "vickers", "muzzle": [2.49, 0.11, 0.83] },
+    { "gun": "vickers", "muzzle": [2.49, -0.11, 0.83] }
+  ],
+  "seats": [ { "origin": [1.3187, 0, 0.159] } ],
+  "hitBoxes": [
+    { "zone": "pilot", "mins": [0.75, -0.3, -0.1], "maxs": [1.55, 0.3, 1.0] },
+    { "zone": "engine", "mins": [2.0, -0.5, -0.35], "maxs": [2.9, 0.5, 0.65] },
+    { "zone": "elevator", "mins": [-2.8, -1.46, 0.3], "maxs": [-2.34, 1.46, 0.5] },
+    { "zone": "rudder", "mins": [-3.03, -0.1, -0.01], "maxs": [-2.06, 0.1, 1.18] },
+    { "zone": "ailerons", "mins": [0.95, 2.69, 1.17], "maxs": [1.92, 4.74, 1.41] },
+    { "zone": "ailerons", "mins": [0.95, -4.74, 1.17], "maxs": [1.92, -2.69, 1.41] },
+    { "zone": "ailerons", "mins": [0.57, 2.52, -0.15], "maxs": [1.51, 4.56, 0.1] },
+    { "zone": "ailerons", "mins": [0.57, -4.56, -0.15], "maxs": [1.51, -2.52, 0.1] },
+    { "zone": "airframe", "mins": [-2.34, -0.5, -0.45], "maxs": [2.0, 0.5, 0.75] },
+    { "zone": "airframe", "mins": [0.95, -4.5, 1.13], "maxs": [2.5, 4.5, 1.42] },
+    { "zone": "airframe", "mins": [0.57, -4.32, -0.39], "maxs": [2.12, 4.32, 0.1] }
+  ],
+  "parts": [
+    { "name": "wing-left", "model": "wing-left.obj", "break": "left", "pivot": [1.65238, 2.3304, 0.56537],
+      "rest": 1.66847, "radius": 2.43618,
+      "parts": [
+        { "name": "aileron-left", "model": "aileron-left.obj", "driver": "aileron",
+          "pivot": [1.9015, 3.7164, 1.3419], "axis": [-0.0083, 1, 0], "travel": [[-1, 18], [1, -18]] },
+        { "name": "aileron-left-2", "model": "aileron-left-2.obj", "driver": "aileron",
+          "pivot": [1.4992, 3.544, -0.0597], "axis": [0.0122, 0.9999, 0], "travel": [[-1, 18], [1, -18]] }
+      ] },
+    { "name": "wing-right", "model": "wing-right.obj", "break": "right",
+      "pivot": [1.65237, -2.33028, 0.56536], "rest": 1.66846, "radius": 2.43609,
+      "parts": [
+        { "name": "aileron-right", "model": "aileron-right.obj", "driver": "aileron",
+          "pivot": [1.9209, -3.7164, 1.3419], "axis": [-0.0295, 0.9996, 0], "travel": [[-1, -18], [1, 18]] },
+        { "name": "aileron-right-2", "model": "aileron-right-2.obj", "driver": "aileron",
+          "pivot": [1.4994, -3.544, -0.0597], "axis": [-0.0108, 0.9999, 0], "travel": [[-1, -18], [1, 18]] }
+      ] },
+    { "name": "tail", "model": "tail.obj", "break": "tail", "pivot": [-2.03198, 0, 0.37158], "rest": 0.63958,
+      "radius": 1.64619,
+      "parts": [
+        { "name": "elevator", "model": "elevator.obj", "driver": "elevator", "pivot": [-2.3354, 0, 0.4072],
+          "axis": [0, 1, 0], "travel": [[-1, -25], [1, 25]] },
+        { "name": "rudder", "model": "rudder.obj", "driver": "rudder", "pivot": [-2.3006, 0.0001, 0.5857],
+          "axis": [0.0001, 0, 1], "travel": [[-1, -25], [1, 25]] }
+      ] },
+    { "name": "wheels", "model": "wheels.obj", "driver": "wheels", "pivot": [2.1344, 0, -1.0766],
+      "axis": [0, 1, 0], "radius": 0.35415 }
+  ]
+}
