@@ -5,6 +5,16 @@
    "roughness": 2.0,
    "specularity": 2.0
   },
+  "crankcase": {
+   "hardness": 1.5,
+   "roughness": 1.25,
+   "specularity": 2.0
+  },
+  "cylinder": {
+   "hardness": 1.5,
+   "roughness": 1.0,
+   "specularity": 2.0
+  },
   "dials": {
    "hardness": 2.5,
    "roughness": 2.0,
@@ -25,10 +35,25 @@
    "roughness": 2.0,
    "specularity": 1.5
   },
+  "gunjacket": {
+   "hardness": 1.5,
+   "roughness": 1.0,
+   "specularity": 2.0
+  },
+  "gunstock": {
+   "hardness": 1.0,
+   "roughness": 1.0,
+   "specularity": 2.5
+  },
   "iron": {
    "hardness": 2.0,
    "roughness": 2.0,
    "specularity": 2.0
+  },
+  "manifold": {
+   "hardness": 1.0,
+   "roughness": 1.25,
+   "specularity": 1.5
   },
   "parabellum": {
    "hardness": 2.0,
@@ -36,9 +61,14 @@
    "specularity": 2.0
   },
   "propeller": {
-   "hardness": 2.5,
-   "roughness": 2.0,
+   "hardness": 1.25,
+   "roughness": 0.75,
    "specularity": 3.0
+  },
+  "radiator": {
+   "hardness": 1.25,
+   "roughness": 1.25,
+   "specularity": 2.0
   },
   "tail": {
    "hardness": 2.0,
