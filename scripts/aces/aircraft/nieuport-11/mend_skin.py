@@ -5,7 +5,8 @@ Mends the Nieuport 11's clean skin, from which acdetail.py makes the default and
 FlightGear's model wears a die on each side of the fuselage and on its wheel covers, a machine's of no record:
 each fuselage die takes the camouflage beside it, and each wheel's the cover's green, its hub and valve kept.
 And its two cover plates behind the cowling (caches) are painted as brown boards: they are aluminium, each with
-a row of louvres and the engine's exhaust port.
+a row of louvres and the engine's exhaust port. And the belly, which belly_uvs.py lays flat in a band of its own,
+takes the linen of the lower wing's underside.
 
     mend_skin.py
 
@@ -22,6 +23,9 @@ SKIN = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..'
 # each fuselage die, a rectangle of the 2048 sheet about it, and how far along the camouflage beside it is
 SIDES = [((1112, 114, 1260, 264), -170), ((505, 457, 653, 607), 170)]
 FEATHER = 4
+
+# the belly's band (belly_uvs.py's), and the lower wing's underside that stands for its linen
+BELLY, UNDERSIDE = (4, 629, 500, 749), (720, 1700)
 
 # the two cover plates, each a rectangle of the sheet that only the caches map
 PLATES = [(1786, 772, 1918, 1124), (1918, 772, 2048, 1124)]
@@ -92,16 +96,25 @@ def main():
     a = np.array(Image.open(SKIN).convert('RGB'), float)
     if a.shape[0] != 2048:
         raise SystemExit('%s is not 2048 square' % SKIN)
-    if (a[114:264, 1112:1260].min(-1) > 190).mean() < 0.1:
+    x0, y0, x1, y1 = BELLY
+    u, v = UNDERSIDE
+    linen = a[v:v + y1 - y0, u:u + x1 - x0].copy()
+    changed = []
+    if (a[114:264, 1112:1260].min(-1) > 190).mean() >= 0.1:
+        for box, shift in SIDES:
+            side(a, box, shift)
+        wheel(a)
+        for box in PLATES:
+            plate(a, box)
+        changed.append('the dice painted out and the cover plates aluminium')
+    if np.abs(a[y0:y1, x0:x1] - linen).mean() > 6:
+        a[y0:y1, x0:x1] = linen
+        changed.append('the belly linen')
+    if not changed:
         print('the skin is mended')
         return
-    for box, shift in SIDES:
-        side(a, box, shift)
-    wheel(a)
-    for box in PLATES:
-        plate(a, box)
     Image.fromarray(np.clip(a, 0, 255).round().astype(np.uint8)).save(SKIN, quality=97, subsampling=0)
-    print('mended texture.jpg: the dice painted out and the cover plates aluminium')
+    print('mended texture.jpg: %s' % ', '.join(changed))
 
 
 if __name__ == '__main__':

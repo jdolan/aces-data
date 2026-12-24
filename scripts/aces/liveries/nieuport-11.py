@@ -14,6 +14,7 @@ INK = (24, 22, 22)
 
 # The default's roundels (texel centre and the two radii, just outside the red): the upper wing's top, the lower wing's underside.
 ROUNDELS = [(190, 928, 113, 123), (1546, 928, 113, 123), (132, 1779, 55, 60), (1364, 1779, 55, 60)]
+BELLY = (4, 629, 500, 749)                                                 # the belly's band (belly_uvs.py's)
 WHEEL = (1923, 386, 99)                                                    # a wheel cover's disc: centre and radius
 # The rudder's two panels: the white band's texels, and where its lettering was (N, 131, 110, 63).
 PANELS = [dict(white=(1856, 1937), blue=(1755, 1851, 1300, 1565), y=0), dict(white=(1842, 1923), blue=(1940, 2035, 1570, 1840), y=270)]
@@ -58,7 +59,8 @@ def rudder_blue():
 def linen():
     """The camouflage and the khaki undersides all repainted clear doped linen, the roundels left."""
     parts = r'/(fuselage|ailes[HB2]|aileron[DG]|profondeur)$'
-    return [dict(op='fill', to=LINEN, contrast=0.35, parts=parts, texels=outside(*ROUNDELS))]
+    return [dict(op='fill', to=LINEN, contrast=0.35, parts=parts, texels=outside(*ROUNDELS)),
+            dict(op='fill', to=LINEN, contrast=0.35, texels=boxes(BELLY))]
 
 
 ABOUT, LIVERIES = {}, {}
@@ -152,6 +154,7 @@ LIVERIES['redair'] = {
         # the fuselage: pale green over red-brown
         dict(op='fill', to=GREEN_P, contrast=0.35, parts=r'/fuselage$'),
         dict(op='fill', to=RB, contrast=0.35, parts=r'/fuselage$', where=nose),
+        dict(op='fill', to=LINEN, contrast=0.35, texels=boxes(BELLY)),
         # wings and tailplane: pale green tops with red-brown tips, red-brown tailplane, clear undersides
         dict(op='fill', to=GREEN_P, contrast=0.35, parts=r'/(ailes[HB]|aileron[DG])$', where=top, texels=outside(*ROUNDELS)),
         dict(op='fill', to=RB, contrast=0.35, parts=r'/(ailes[HB]|aileron[DG])$', where=tips, texels=outside(*ROUNDELS)),
