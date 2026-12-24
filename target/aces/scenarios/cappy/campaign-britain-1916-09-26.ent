@@ -23,6 +23,7 @@ Burn two of the balloons. Guns lie under them,
 and bet that scouts will be there to defend them."
 	"single_life" "1"
 	"mission_team" "Entente"
+	"mission_livery" "rfc"
 	"mission_objective" "Balloons"
 	"time_limit" "20"
 	"season" "autumn"
