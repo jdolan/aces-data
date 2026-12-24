@@ -1061,6 +1061,19 @@ for spec in SPECS:
     build(spec)
     print(spec['name'])
 
+# the Sortie template's raids on Grappa, which the sortie builder takes in place of its straight ones: by the valley of the
+# Piave, as the matches' are, one from every field but Feltre and Alano, whose bombers cannot climb out, each in the aircraft that the builder gives that field
+if MAP == 'grappa':
+    low, gorge = (5900, -2000), (5700, 2800)
+    south = dict(via=[low], out=[gorge], back=[gorge, low])
+    short = dict(via=[low], back=[low])
+    north = dict(via=[gorge], out=[low], back=[low, gorge])
+    write('_raids.ent', '// Grappa\'s raids for the Sortie template, a part that sortie.py takes.\n\n' + ''.join(
+        raid('raid_%s' % own, own, enemy, ac, count, 90, .8, 1100, 1500, **route) for own, enemy, ac, count, route in (
+            ('f1', 'g2', 'breguet-14', 2, south), ('f2', 'g2', 'handley-page-o400', 2, south),
+            ('f3', 'g3', 'caproni-ca3', 2, short), ('f4', 'g3', 'breguet-14', 2, short),
+            ('g2', 'f1', 'gotha-g5', 2, north), ('g3', 'f4', 'albatros-c3', 1, dict(back=[low])))))
+
 # the hangars, sized as every other map's are
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from place_hangars import place
