@@ -38,8 +38,8 @@
   "yawRate": 42,
   "gLimit": 6,
   "crashSpeed": 4,
-  // How many Camels' gunfire its airframe takes (judgement): sound, held together under damage; a water-cooled engine with a radiator to hit. Not a published figure; a Camel is 1.
-  "robustness": 1.2,
+  // How many Camels' gunfire the aircraft itself takes, never the man in it; not a published figure (a judgement): a sound design; its Mk II was strengthened; its radiators and oxygen tanks were exposed; a Camel is 1.
+  "robustness": 1.1,
   "wheels": [2.2, 0, -1.389],
   "skid": [-2.77, 0, -0.239],
   "track": 1.47,
@@ -54,7 +54,7 @@
   ],
   "seats": [ { "origin": [1.5054, 0, 0.402] } ],
   "hitBoxes": [
-    { "zone": "pilot", "mins": [0.9, -0.3, 0.1], "maxs": [1.75, 0.3, 1.3] },
+    { "zone": "pilot", "mins": [0.9, -0.275, 0.152], "maxs": [1.75, 0.275, 1.252] },
     { "zone": "engine", "mins": [1.94, -0.45, -0.4], "maxs": [3.1, 0.45, 0.65] },
     { "zone": "elevator", "mins": [-3.34, -1.65, 0.2], "maxs": [-2.62, 1.65, 0.42] },
     { "zone": "rudder", "mins": [-3.34, -0.1, -0.01], "maxs": [-2.6, 0.1, 1.09] },

@@ -31,8 +31,8 @@
   "yawRate": 42,
   "gLimit": 6.5,
   "crashSpeed": 4,
-  // How many Camels' gunfire its airframe takes (judgement): conventional wire-braced wood; a light rotary machine; no record. Not a published figure; a Camel is 1.
-  "robustness": 0.95,
+  // How many Camels' gunfire the aircraft itself takes, never the man in it; not a published figure (a judgement): narrow wings and a light rotary machine; nothing found of its strength; a Camel is 1.
+  "robustness": 0.9,
   "wheels": [1.943, 0, -1.579],
   "skid": [-2.04, 0, -0.384],
   "track": 1.72,
@@ -45,7 +45,7 @@
   ],
   "seats": [ { "origin": [0.8104, -0.00768, 0.0382] } ],
   "hitBoxes": [
-    { "zone": "pilot", "mins": [0.39, -0.27, 0], "maxs": [1.48, 0.27, 0.96] },
+    { "zone": "pilot", "mins": [0.39, -0.283, -0.212], "maxs": [1.48, 0.267, 0.888] },
     { "zone": "engine", "mins": [1.5, -0.47, -0.4], "maxs": [2.87, 0.47, 0.85] },
     { "zone": "elevator", "mins": [-2.84, -1.06, 0], "maxs": [-1.75, 1.06, 0.22] },
     { "zone": "rudder", "mins": [-2.87, -0.12, 0.25], "maxs": [-1.72, 0.12, 1.28] },

@@ -29,8 +29,8 @@
   "yawRate": 35,
   "gLimit": 6,
   "crashSpeed": 4,
-  // How many Camels' gunfire its airframe takes (published ground): heavy, stout structure, a name for diving hard. Not a published figure; a Camel is 1.
-  "robustness": 1.4,
+  // How many Camels' gunfire the aircraft itself takes, never the man in it; not a published figure (its ground is a page that was opened): called rugged, with a sturdy airframe that dived well (its Wikipedia article); a Camel is 1.
+  "robustness": 1.6,
   "wheels": [2.3, 0, -1.32],
   "skid": [-2.09, 0, -0.17],
   "track": 1.43,
@@ -42,7 +42,7 @@
   ],
   "seats": [ { "origin": [1.36043, 0, -0.11494] } ],
   "hitBoxes": [
-    { "zone": "pilot", "mins": [0.45, -0.35, -0.25], "maxs": [1.35, 0.35, 0.95] },
+    { "zone": "pilot", "mins": [0.45, -0.275, -0.365], "maxs": [1.35, 0.275, 0.735] },
     { "zone": "engine", "mins": [1.75, -0.45, -0.55], "maxs": [2.95, 0.45, 0.5] },
     { "zone": "elevator", "mins": [-3.02, -1.41, -0.2], "maxs": [-2.4, 1.41, 0.25] },
     { "zone": "rudder", "mins": [-3.02, -0.12, 0.25], "maxs": [-2.45, 0.12, 1.22] },

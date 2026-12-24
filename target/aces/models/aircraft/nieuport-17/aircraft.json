@@ -27,8 +27,8 @@
   "yawRate": 50,
   "gLimit": 5.5,
   "crashSpeed": 4,
-  // How many Camels' gunfire its airframe takes (published ground): sesquiplane whose single-spar lower wing flexed and shed fabric in dives (Bruce, Cheesman). Not a published figure; a Camel is 1.
-  "robustness": 0.75,
+  // How many Camels' gunfire the aircraft itself takes, never the man in it; not a published figure (its ground is a page that was opened): its single-spar lower wing could twist, and perhaps fail, at speed (its Wikipedia article); a Camel is 1.
+  "robustness": 0.55,
   "wheels": [2.236, 0, -1.33],
   "skid": [-2.239, 0, -0.154],
   "track": 1.47,
@@ -40,7 +40,7 @@
   ],
   "seats": [ { "origin": [1.43432, -0.01528, -0.0687] } ],
   "hitBoxes": [
-    { "zone": "pilot", "mins": [1.01, -0.27, -0.15], "maxs": [1.95, 0.27, 0.85] },
+    { "zone": "pilot", "mins": [1.01, -0.29, -0.319], "maxs": [1.95, 0.26, 0.781] },
     { "zone": "engine", "mins": [2.46, -0.47, -0.33], "maxs": [3.05, 0.47, 0.59] },
     { "zone": "elevator", "mins": [-2.58, -1.23, 0.12], "maxs": [-1.67, 1.23, 0.52] },
     { "zone": "rudder", "mins": [-3.05, -0.1, 0.2], "maxs": [-1.98, 0.1, 1.25] },

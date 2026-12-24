@@ -26,8 +26,8 @@
   "yawRate": 50,
   "gLimit": 6,
   "crashSpeed": 4,
-  // How many Camels' gunfire its airframe takes (published ground): three wings failed in October 1917 (Gontermann killed); mended, but a thin margin. Not a published figure; a Camel is 1.
-  "robustness": 0.85,
+  // How many Camels' gunfire the aircraft itself takes, never the man in it; not a published figure (its ground is a page that was opened): two broke up in October 1917 from wet and badly built wings and more failed in 1918; mended, but a thin margin; a Camel is 1.
+  "robustness": 0.75,
   "wheels": [2.14, 0, -1.48],
   "skid": [-2.07, 0, -0.21],
   "track": 1.53,
@@ -40,7 +40,7 @@
   ],
   "seats": [ { "origin": [0.95411, -0.03652, -0.04681] } ],
   "hitBoxes": [
-    { "zone": "pilot", "mins": [0.5, -0.34, 0], "maxs": [1.15, 0.34, 1] },
+    { "zone": "pilot", "mins": [0.5, -0.312, -0.297], "maxs": [1.15, 0.238, 0.803] },
     { "zone": "engine", "mins": [2, -0.5, -0.45], "maxs": [2.85, 0.5, 0.55] },
     { "zone": "elevator", "mins": [-2.87, -1.45, -0.21], "maxs": [-2.3, 1.45, 0.2] },
     { "zone": "rudder", "mins": [-2.87, -0.1, 0.2], "maxs": [-2.3, 0.1, 0.9] },

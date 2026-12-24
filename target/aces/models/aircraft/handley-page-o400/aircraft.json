@@ -33,7 +33,7 @@
   "yawRate": 15,
   "gLimit": 3,
   "crashSpeed": 3,
-  // How many Camels' gunfire its airframe takes (judgement): a 6 t twin, which flew on night raids that AA, not fighters, ended. Not a published figure; a Camel is 1.
+  // How many Camels' gunfire the aircraft itself takes, never the man in it; not a published figure (a judgement): a 6 t spruce twin whose raids were ended by engines and AA more than fighters, by its mass as a square root; a Camel is 1.
   "robustness": 3,
   "wheels": [5.23, 0, -3.35],
   "skid": [-7.38, 0, -1.27],
@@ -64,7 +64,7 @@
   // its bomb sight, which hangs beneath the nose on the left, where the observer aims from
   "bombSight": [8.82, 0.26, -1.92],
   "hitBoxes": [
-    { "zone": "pilot", "mins": [7.56, -0.47, -1.06], "maxs": [8.46, 0.01, 0.16] },
+    { "zone": "pilot", "mins": [7.56, -0.545, -1.023], "maxs": [8.46, 0.005, 0.077] },
     { "zone": "engine", "mins": [3.903, 1.961, -0.715], "maxs": [6.849, 2.799, 0.576] },
     { "zone": "engine", "mins": [3.903, -2.799, -0.715], "maxs": [6.849, -1.961, 0.576] },
     { "zone": "elevator", "mins": [-8.667, -2.954, -0.49], "maxs": [-8.005, 2.954, 1.808] },

@@ -36,7 +36,7 @@
   "yawRate": 40,
   "gLimit": 6,
   "crashSpeed": 4,
-  // How many Camels' gunfire its airframe takes (judgement): conventional wood and fabric; no failures recorded. Not a published figure; a Camel is 1.
+  // How many Camels' gunfire the aircraft itself takes, never the man in it; not a published figure (a judgement): nothing found of its structure; a Camel is 1.
   "robustness": 1,
   "wheels": [2.264, 0, -1.409],
   "skid": [-3.077, 0, -0.093],
@@ -50,7 +50,7 @@
   ],
   "seats": [ { "origin": [1.55, 0, 0.195] } ],
   "hitBoxes": [
-    { "zone": "pilot", "mins": [1, -0.27, 0.2], "maxs": [1.65, 0.27, 1.12] },
+    { "zone": "pilot", "mins": [1, -0.275, -0.055], "maxs": [1.65, 0.275, 1.045] },
     { "zone": "engine", "mins": [1.85, -0.3, -0.15], "maxs": [3.3, 0.3, 1] },
     { "zone": "elevator", "mins": [-3.46, -1.46, 0.17], "maxs": [-2.78, 1.46, 0.37] },
     { "zone": "rudder", "mins": [-3.53, -0.06, 0.06], "maxs": [-2.76, 0.06, 1.41] },

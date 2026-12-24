@@ -30,7 +30,7 @@
   "yawRate": 33,
   "gLimit": 5,
   "crashSpeed": 4,
-  // How many Camels' gunfire its airframe takes (published ground): as the D.III: strong fuselage, a lower wing that went on failing. Not a published figure; a Camel is 1.
+  // How many Camels' gunfire the aircraft itself takes, never the man in it; not a published figure (its ground is a page that was opened): as the D.III: a lower wing that still failed, which its vne and gLimit hold; a Camel is 1.
   "robustness": 1,
   "wheels": [2.2, 0, -1.533],
   "skid": [-2.907, 0, -0.423],
@@ -44,7 +44,7 @@
   ],
   "seats": [ { "origin": [0.97942, -0.01455, 0.06518] } ],
   "hitBoxes": [
-    { "zone": "pilot", "mins": [0.55, -0.27, 0], "maxs": [1.65, 0.27, 0.98] },
+    { "zone": "pilot", "mins": [0.55, -0.29, -0.185], "maxs": [1.65, 0.26, 0.915] },
     { "zone": "engine", "mins": [2, -0.4, -0.35], "maxs": [3.5, 0.4, 0.95] },
     { "zone": "elevator", "mins": [-3.74, -1.21, 0.1], "maxs": [-2.9, 1.21, 0.32] },
     { "zone": "rudder", "mins": [-3.3, -0.12, 0.3], "maxs": [-2.2, 0.12, 1.22] },

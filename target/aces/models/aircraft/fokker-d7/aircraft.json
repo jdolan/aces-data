@@ -31,8 +31,8 @@
   "yawRate": 40,
   "gLimit": 5.5,
   "crashSpeed": 4,
-  // How many Camels' gunfire its airframe takes (published ground): welded steel tube, thick cantilever wing, a name for taking punishment and for diving (Grosz, Cooksley). Not a published figure; a Camel is 1.
-  "robustness": 1.35,
+  // How many Camels' gunfire the aircraft itself takes, never the man in it; not a published figure (its ground is a page that was opened): could be dived without fear of structural failure, thick cantilever-style wings; some rib failures and tanks that split at the seams (its Wikipedia article); a Camel is 1.
+  "robustness": 1.7,
   "wheels": [2.086, 0, -1.446],
   "skid": [-2.928, 0, -0.274],
   "track": 1.87,
@@ -45,7 +45,7 @@
   ],
   "seats": [ { "origin": [0.62, 0, 0.135] } ],
   "hitBoxes": [
-    { "zone": "pilot", "mins": [0.2, -0.33, 0.17], "maxs": [1, 0.33, 1.3] },
+    { "zone": "pilot", "mins": [0.2, -0.275, -0.115], "maxs": [1, 0.275, 0.985] },
     { "zone": "engine", "mins": [1.62, -0.4, -0.34], "maxs": [3.18, 0.4, 0.72] },
     { "zone": "elevator", "mins": [-3.256, -1.387, 0.45], "maxs": [-2.5, 1.387, 0.64] },
     { "zone": "rudder", "mins": [-3.353, -0.15, -0.03], "maxs": [-2.6, 0.15, 1.246] },
