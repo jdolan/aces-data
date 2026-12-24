@@ -9,6 +9,7 @@ The hull has 24 girders and main frames every 10 m, its fabric sagging between t
 rudders and elevators, which turn. The cars are where the R class carried them: the forward car, whose engine
 drives a pusher astern of it; a wing car amidships to each side; and the after car, whose engines drive a
 pusher and, by shafts, the two propellers on outriggers. Gunners stand on the bow platform, in the stern and
-at a hatch of the after car, with the Rumpler's Parabellum (gun.obj and post.obj, copied from rumpler-c4).
+at a hatch of the after car, with the Rumpler's Parabellum (gun.obj, copied from rumpler-c4) on a pillar (post.obj, from
+scripts/aces/pillar.py: see models-mounts.txt).
 
 Its figures, and the sources of them, are in aircraft.json.
