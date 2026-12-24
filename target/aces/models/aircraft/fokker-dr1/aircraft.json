@@ -12,7 +12,9 @@
   "engine": "oberursel-ur2",
   "power": 82,
   "fuel": 72,
-  "stallSpeed": 18,
+  // Stall 72 km/h (19.5 m/s here), as Wikipedia's specification has it, with no mass or area given, and 70 km/h by
+  // aircraftinvestigation.info's calculation from its mass and wing area, which calls its figures "indication not as facts".
+  "stallSpeed": 19.5,
   "maxSpeed": 51.4,
   // Climb: 1,000 m in 2.9 min, 3,000 m in 9.3 and 5,000 m in 21.9 (Herris), 6.7 m/s at first: 6.7
   // here, the published figure, as the strawman; its balance against the Camel is tuned by profiled
