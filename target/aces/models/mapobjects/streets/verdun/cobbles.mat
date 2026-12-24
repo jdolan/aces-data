@@ -1,0 +1,6 @@
+{
+	diffusemap mapobjects/streets/verdun/cobbles
+	roughness 1.5
+	hardness 1
+	specularity 0.3
+}

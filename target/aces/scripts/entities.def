@@ -258,6 +258,10 @@
  START_OFF : It holds its fire until it is used.
 */
 
+/*QUAKED func_wall (0 .5 .8) ?
+ Aces: a solid brush model of its own, which quemap compiles apart from the world, so that nothing of the ground is cut along it: the terraces of a town are one to a square. Aircraft strike it as they strike the ground.
+*/
+
 /*QUAKED info_aircraft_spawn (0 .5 1) (-16 -16 -24) (16 16 32)
  Aces: a spawn point, where an aircraft starts: on a field, at rest, facing down it, or aloft, flying the way it faces. It targets the func_aerodrome it belongs to, whose team, aircraft and name it takes; one that targets none is dropped.
 

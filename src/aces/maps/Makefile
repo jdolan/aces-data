@@ -37,6 +37,7 @@ SEASONS = spring summer autumn winter
 TERRAINFU = PYTHONPATH=$(TOOLS) $(PYTHON) -m terrainfu
 SCENERYFU = $(PYTHON) $(TOOLS)/sceneryfu.py
 STANDINFU = $(PYTHON) $(TOOLS)/standinfu.py
+TERRACEFU = $(PYTHON) $(TOOLS)/terracefu.py
 MAP_DEPENDS = Makefile $(TOOLS)/mapfile.py $(TOOLS)/terrainfu/brushes.py $(TOOLS)/terrainfu/water.py \
 	$(TOOLS)/sceneryfu.py $(TOOLS)/standinfu.py
 GROUND_DEPENDS = Makefile $(TOOLS)/terrainfu/ground.py $(TOOLS)/terrainfu/front.py
@@ -44,6 +45,9 @@ CHART_DEPENDS = Makefile $(TOOLS)/terrainfu/chart.py $(TOOLS)/terrainfu/front.py
 
 BUILDINGS = $(GAME)/models/mapobjects/buildings/buildings.json
 STANDIN_ATLAS = $(GAME)/textures/aces/buildings-standin.png
+
+# every terraced city's texture, which terracefu paints with its normal map and winter's; its material is terraces.mat
+TERRACE_TEXTURE = $(GAME)/textures/aces/terraces.jpg
 
 # each map is a pipeline, which must stop at its first failure
 SHELL = /bin/bash
@@ -68,6 +72,11 @@ bsp: all
 #               --tolerance of the heightmap, down to --finest, and to --shore along the water's painted edge
 #   _BUILDINGS  how its villages are built, besides what every map's are
 #   _RUINS      where a map has ruins of its own: how they stand, in a pass before _BUILDINGS' that draws ruins alone
+#   _TERRACES   where a map's painted city is built up in terraces, which take the place of its buildings: what
+#               terracefu needs besides. Its streets have pavements, its open ground is painted as gardens, and it grows
+#               no grass; with --cobbles its streets are cobbled and with --walls its back yards are walled, both as models
+#               that it writes under --models with their textures; and its clumps of trees are planted by
+#               charts/<map>/trees.png, by the misc_vegetation of its scenarios that name it
 #
 # Buildings line the roads. A barn or a shed stands behind a quarter of the houses, and sheds are drawn half as often as
 # sceneryfu would draw them, so that they are one building in twenty, not one in seven. None stands on the fields of
@@ -96,8 +105,9 @@ cappy_GROUND = --cell 184
 cappy_TERRAIN = --cell 184 --tolerance 4 --finest 23 --shore 6 --shore-width 6 --base -64 --sky-box 6000
 cappy_BUILDINGS = --village-spur 300
 
-# verdun: the hills about a walled town on the Meuse, invented, 12 km across. Its painted city is filled with buildings,
-# and its land is coarser than cappy's, to leave the brushes for them
+# verdun: the hills about a walled town on the Meuse, invented, 12 km across. Its painted city is built up in terraces,
+# brushes of the BSP, and its land is coarser than cappy's, to leave room for them. Its terraces keep off the winch of a
+# balloon that stands in the town
 verdun_NAME = Verdun
 verdun_SIZE = 12000
 verdun_HALF = 6000
@@ -106,6 +116,7 @@ verdun_GROUND = --cell 120
 verdun_TERRAIN = --cell 188 --tolerance 6 --finest 23 --shore 23 --shore-width 6 --base -64 --sky-box 6000 \
 	--water-margin 2 --water-river-depth 5
 verdun_BUILDINGS = --city-density 0.1
+verdun_TERRACES = --cobbles --walls --models $(GAME)/models/mapobjects/streets/verdun --keep-out -1200 3000 20
 
 # argonne: the real forest and the valleys about it, 18 km across, painted from the surveys that
 # target/aces/docs/maps-argonne.txt credits. Its villages are the real ones, at their churches, and its towns' cores are
@@ -222,6 +233,10 @@ $(RUINS): $(BUILDINGS)
 	$(PYTHON) -c 'import json, sys; m = json.load(open(sys.argv[1])); \
 		m["buildings"] = [b for b in m["buildings"] if b["category"] == "ruin"]; json.dump(m, open(sys.argv[2], "w"))' $< $@
 
+$(TERRACE_TEXTURE): $(TOOLS)/terracefu.py
+	@mkdir -p $(@D)
+	$(TERRACEFU) --paint $@
+
 # The rules for one map, $(1).
 #
 # One export makes its four images: the heightmap stands for them all, and is the oldest.
@@ -247,7 +262,7 @@ define MAP_RULES
 
 $(1): $(MAPS_DIR)/$(1).map $(GAME)/charts/$(1)/terrain.png $(GAME)/charts/$(1)/grass.png $(GAME)/charts/$(1)/chart.jpg \
 	$(GAME)/charts/$(1)/teams.dat \
-	$(SEASONS:%=$(GAME)/textures/$(1)/ground-%.jpg)
+	$(SEASONS:%=$(GAME)/textures/$(1)/ground-%.jpg) $(if $($(1)_TERRACES),$(TERRACE_TEXTURE))
 
 $(IMAGES_DIR)/$(1)-heightmap.png: $(1).xcf $(TOOLS)/terrainfu/xcf.py
 	@mkdir -p $$(@D)
@@ -258,8 +273,9 @@ $(IMAGES_DIR)/$(1)-heightmap.png: $(1).xcf $(TOOLS)/terrainfu/xcf.py
 $(IMAGES_DIR)/$(1)-terrain.png $(IMAGES_DIR)/$(1)-city.png $(IMAGES_DIR)/$(1)-front.png: $(IMAGES_DIR)/$(1)-heightmap.png ;
 
 $(MAPS_DIR)/$(1).map: $(IMAGES_DIR)/$(1)-heightmap.png $(IMAGES_DIR)/$(1)-terrain.png $(IMAGES_DIR)/$(1)-city.png \
-		$(BUILDINGS) $(if $($(1)_RUINS),$(RUINS)) $(GAME)/scenarios/$(1)/sortie.ent $(MAP_DEPENDS)
-	@mkdir -p $$(@D)
+		$(BUILDINGS) $(if $($(1)_RUINS),$(RUINS)) $(GAME)/scenarios/$(1)/sortie.ent $(MAP_DEPENDS) \
+		$(if $($(1)_TERRACES),$(TOOLS)/terracefu.py)
+	@mkdir -p $$(@D) $(GAME)/charts/$(1)
 	set -o pipefail; \
 	$$(TERRAINFU) brushes $$< --size $$($(1)_SIZE) $$($(1)_SIZE) --z-range $$($(1)_Z) $$($(1)_TERRAIN) \
 	--texture $(1)/ground --texture-span $$(GROUND_PIXELS) $$(GROUND_PIXELS) \
@@ -272,6 +288,7 @@ $(MAPS_DIR)/$(1).map: $(IMAGES_DIR)/$(1)-heightmap.png $(IMAGES_DIR)/$(1)-terrai
 	| $$(SCENERYFU) --buildings $(BUILDINGS) --terrain $(IMAGES_DIR)/$(1)-terrain.png --city $(IMAGES_DIR)/$(1)-city.png \
 	--fields $(GAME)/scenarios/$(1)/sortie.ent \
 	--max-slope 15 --margin 50 --yard-density 0.25 --weight shed 0.5 1 --seed 6 $$($(1)_BUILDINGS) \
+	$(if $($(1)_TERRACES),| $$(TERRACEFU) --buildings $(BUILDINGS) --terrain $(IMAGES_DIR)/$(1)-terrain.png --city $(IMAGES_DIR)/$(1)-city.png --fields $(GAME)/scenarios/$(1)/sortie.ent --trees $(GAME)/charts/$(1)/trees.png $$($(1)_TERRACES)) \
 	| $$(STANDINFU) --buildings $(BUILDINGS) --atlas $(IMAGES_DIR)/$(1)-standin.png -o $$@
 	@cmp -s $(IMAGES_DIR)/$(1)-standin.png $(STANDIN_ATLAS) || cp $(IMAGES_DIR)/$(1)-standin.png $(STANDIN_ATLAS)
 
@@ -281,8 +298,9 @@ $(GAME)/charts/$(1)/terrain.png: $(IMAGES_DIR)/$(1)-terrain.png $(IMAGES_DIR)/$(
 	--mask $(IMAGES_DIR)/$(1)-front.png --terrain $$< --clear-woods $$@
 	@rm -f $(IMAGES_DIR)/$(1)-front-again.png
 
-$(GAME)/charts/$(1)/grass.png: $(GAME)/charts/$(1)/terrain.png $(IMAGES_DIR)/$(1)-front.png $(TOOLS)/terrainfu/mask.py
-	$$(TERRAINFU) mask $$< $$@ --front $(IMAGES_DIR)/$(1)-front.png
+$(GAME)/charts/$(1)/grass.png: $(GAME)/charts/$(1)/terrain.png $(IMAGES_DIR)/$(1)-front.png $(TOOLS)/terrainfu/mask.py \
+		$(if $($(1)_TERRACES),$(IMAGES_DIR)/$(1)-city.png)
+	$$(TERRAINFU) mask $$< $$@ --front $(IMAGES_DIR)/$(1)-front.png $(if $($(1)_TERRACES),--city $(IMAGES_DIR)/$(1)-city.png)
 
 $(GAME)/charts/$(1)/chart.jpg: $(IMAGES_DIR)/$(1)-heightmap.png $(IMAGES_DIR)/$(1)-terrain.png $(IMAGES_DIR)/$(1)-front.png \
 		$(MAPS_DIR)/$(1).map $(BUILDINGS) $(CHART_DEPENDS)
@@ -301,7 +319,7 @@ $(SEASONS:%=$(GAME)/textures/$(1)/ground-%.jpg): $(GAME)/textures/$(1)/ground-%.
 	@mkdir -p $$(@D)
 	$$(TERRAINFU) ground $$< $$@ --size $$($(1)_SIZE) $$($(1)_SIZE) --z-range $$($(1)_Z) $$($(1)_GROUND) --season $$* \
 	--terrain $(IMAGES_DIR)/$(1)-terrain.png --front $(IMAGES_DIR)/$(1)-front.png --city $(IMAGES_DIR)/$(1)-city.png \
-	--pixels $$(GROUND_PIXELS) --normalmap $$(@:.jpg=_norm.jpg) --specularmap $$(@:.jpg=_spec.jpg)
+	--pixels $$(GROUND_PIXELS) --normalmap $$(@:.jpg=_norm.jpg) --specularmap $$(@:.jpg=_spec.jpg) $(if $($(1)_TERRACES),--gardens)
 
 endef
 
