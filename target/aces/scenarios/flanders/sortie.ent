@@ -16,7 +16,7 @@
 	"season" "summer"
 	"time" "10:30"
 	"wind_speed" "3"
-	"wind_angle" "270"
+	"wind_angle" "0"
 	"clouds" "0.3"
 	"sky" "clear"
 }

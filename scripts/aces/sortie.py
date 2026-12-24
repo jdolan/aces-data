@@ -82,7 +82,7 @@ def flights():
     return out
 def obj(name,points,count): return '{\n\t"classname" "func_objective"\n\t"name" "%s"\n\t"points" "%d"\n\t"count" "%d"\n}\n'%(name,points,count)
 
-w='{\n\t"classname" "worldspawn"\n\t"message" "Sortie"\n\t"brief" "A free flight: fly where you like, against whom you like."\n\t"season" "summer"\n\t"time" "10:30"\n\t"wind_speed" "3"\n\t"wind_angle" "270"\n\t"clouds" "0.3"\n\t"sky" "clear"\n}\n'
+w='{\n\t"classname" "worldspawn"\n\t"message" "Sortie"\n\t"brief" "A free flight: fly where you like, against whom you like."\n\t"season" "summer"\n\t"time" "10:30"\n\t"wind_speed" "3"\n\t"wind_angle" "0"\n\t"clouds" "0.3"\n\t"sky" "clear"\n}\n'
 hdr='''// %s, a sortie: the scenario that the Sortie menu rewrites for each flight, and no scenario to play as it stands.
 //
 // It holds everything that the map can have: every aerodrome, each keeping every aircraft of its team (a sandbox, which

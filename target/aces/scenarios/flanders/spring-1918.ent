@@ -31,7 +31,7 @@ The first team to 40 objective points wins. Kills count toward your score, not t
 	"season" "spring"
 	"time" "14:30"
 	"wind_speed" "6"
-	"wind_angle" "260"
+	"wind_angle" "10"
 	"wind_gust" "2"
 	"wind_turbulence" "1.3"
 	"sky" "clear"
