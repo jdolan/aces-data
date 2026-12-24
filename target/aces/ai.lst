@@ -284,7 +284,7 @@
 {
 	name Barker
 	skin pilot/default
-	aircraft sopwith-camel/barker
+	aircraft "sopwith-snipe/default sopwith-camel/barker"
 	team "Entente"
 	guid bc0af4d1-3708-4062-906b-023c965a23db
 	helmet 5a3a24
@@ -349,7 +349,7 @@
 {
 	name Collishaw
 	skin pilot/default
-	aircraft "sopwith-camel/default sopwith-triplane/default"
+	aircraft "sopwith-camel/default sopwith-triplane/default sopwith-pup/default sopwith-strutter/default"
 	team "Entente"
 	guid 428f1ef0-394b-4633-9f15-6e754acd56a1
 	helmet 1e1e20
