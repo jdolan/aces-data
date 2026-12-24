@@ -34,8 +34,8 @@
   "yawRate": 42,
   "gLimit": 6,
   "crashSpeed": 4,
-  // How many Camels' gunfire the aircraft itself takes, never the man in it; not a published figure (a judgement): the standard: wire-braced wood, 90% of its weight in the front 7 feet; a Camel is 1.
-  "robustness": 1,
+  // How many Camels' gunfire the aircraft itself takes, never the man in it; not a published figure (a judgement): the standard: wire-braced wood, 90% of its weight in the front 7 feet; a Camel is 1.35.
+  "robustness": 1.35,
   "wheels": [1.97, 0, -1.48],
   "skid": [-2.45, 0, -0.31],
   "track": 1.32,
