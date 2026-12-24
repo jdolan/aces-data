@@ -117,7 +117,7 @@ propeller: keep your man ahead and to your left,
 and use the second trigger.
 Shoot down two, and land.''',
                dict(time_limit=25, season='summer', time='19:00', sky='clear', wind_speed=3, wind_angle=0, wind_gust=1,
-                    wind_turbulence=0.6, clouds=0.2, cloud_base=1900, cloud_top=2500, cloud_seed=19150725),
+                    wind_turbulence=0.6, clouds=0.2, cloud_base=1900, cloud_top=2500, cloud_seed=725),
                mission_downs=2, mission_home=1),
     '// the player starts in the air beside Hawker, behind our lines at Ypres, and lands at Vlamertinge or any field of ours\n'
     + air_start('team1', 'with_hawker', 'Air start, with Hawker', -2600, -900, 1300, 'bristol-scout', 30, 2),
@@ -156,7 +156,7 @@ and German two-seaters are ranging their guns on our
 men. Find them under the cloud.
 Shoot one down, and land.''',
                dict(time_limit=20, season='autumn', time='06:40', sky='overcast', rain=0.3, wind_speed=6, wind_angle=45,
-                    wind_gust=2, wind_turbulence=1, clouds=0.5, cloud_base=1100, cloud_top=1700, cloud_seed=19150925),
+                    wind_gust=2, wind_turbulence=1, clouds=0.5, cloud_base=1100, cloud_top=1700, cloud_seed=925),
                mission_downs=1, mission_home=1),
     '// the player starts in the air behind Ypres, and lands at Vlamertinge or any field of ours\n'
     + air_start('team1', 'behind_ypres', 'Air start behind Ypres', -4600, -1400, 800, 'bristol-scout', 0, 2),
@@ -184,16 +184,16 @@ MISSIONS['campaign-britain-1916-01-17'] = dict(map='flanders', header='''// Flan
 // order asked: the mission is won when it is home, and the player too. The B.E.2c that such a crew would fly is not in the
 // game, and the Caudron G.3 stands in.
 ''', body=lambda: [
-    worldspawn('Fokkers: 17 January 1916', '''A German single-seater now fires through its own
+    worldspawn('Fokkers: 17 January 1916', '''A new German single-seater fires through its own
 propeller, and nobody goes over alone.
 A two-seater is to photograph Passchendaele.
-Our third has a bad engine, so it is you and one
+Our third scout has a bad engine, so it is up to you and one
 other to take it there and back.
 Hawker writes that there will be a place for you in
 his squadron.
 Bring the two-seater home, and yourself.''',
                dict(time_limit=30, season='winter', time='11:30', sky='overcast', wind_speed=4, wind_angle=0, wind_gust=1,
-                    wind_turbulence=0.8, clouds=0.45, cloud_base=1700, cloud_top=2400, cloud_seed=19160117),
+                    wind_turbulence=0.8, clouds=0.45, cloud_base=1700, cloud_top=2400, cloud_seed=117),
                mission_escort='the reconnaissance', mission_home=1),
     '// the player meets the reconnaissance in the air behind Ypres, and lands at Vlamertinge or any field of ours\n'
     + air_start('team1', 'rendezvous', 'Air start behind Ypres', -5400, -1800, 1080, 'bristol-scout', 0, 2)
@@ -234,7 +234,7 @@ that watch our infantry. Hold the air over
 Peronne for three minutes, shoot one down, and
 come home.''',
                dict(time_limit=30, season='summer', time='07:00', sky='clear', wind_speed=3, wind_angle=0, wind_gust=1,
-                    wind_turbulence=0.6, clouds=0.15, cloud_base=2600, cloud_top=3200, cloud_seed=19160701),
+                    wind_turbulence=0.6, clouds=0.15, cloud_base=2600, cloud_top=3200, cloud_seed=701),
                mission_downs=1, mission_home=1, mission_objective='Peronne'),
     ent('func_objective', name='Peronne', count=3)
     + ent('func_cap', name='Peronne', origin='2400 -3000 2000', radius=1500, height=2200, objective='Peronne')
@@ -309,7 +309,7 @@ scouts above it. They are faster than we are,
 but we turn tighter.
 Shoot down two, and land.''',
                dict(time_limit=25, season='autumn', time='13:00', sky='clear', wind_speed=6, wind_angle=0, wind_gust=2,
-                    wind_turbulence=1, clouds=0.3, cloud_base=2400, cloud_top=3000, cloud_seed=19161123),
+                    wind_turbulence=1, clouds=0.3, cloud_base=2400, cloud_top=3000, cloud_seed=1123),
                mission_downs=2, mission_home=1),
     '// the player starts in the air with B Flight behind our lines, and lands at Bertangles or any field of ours\n'
     + air_start('team1', 'b_flight', 'Air start over Proyart', -3400, 1800, 1800, 'airco-dh2', 0, 3),

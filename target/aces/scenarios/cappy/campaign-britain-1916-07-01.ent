@@ -34,7 +34,7 @@ come home."
 	"clouds" "0.15"
 	"cloud_base" "2600"
 	"cloud_top" "3200"
-	"cloud_seed" "19160701"
+	"cloud_seed" "701"
 }
 {
 	"classname" "info_player_start"

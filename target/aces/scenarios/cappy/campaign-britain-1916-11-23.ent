@@ -33,7 +33,7 @@ Shoot down two, and land."
 	"clouds" "0.3"
 	"cloud_base" "2400"
 	"cloud_top" "3000"
-	"cloud_seed" "19161123"
+	"cloud_seed" "1123"
 }
 {
 	"classname" "info_player_start"

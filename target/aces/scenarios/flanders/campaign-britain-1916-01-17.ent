@@ -12,10 +12,10 @@
 {
 	"classname" "worldspawn"
 	"message" "Fokkers: 17 January 1916"
-	"brief" "A German single-seater now fires through its own
+	"brief" "A new German single-seater fires through its own
 propeller, and nobody goes over alone.
 A two-seater is to photograph Passchendaele.
-Our third has a bad engine, so it is you and one
+Our third scout has a bad engine, so it is up to you and one
 other to take it there and back.
 Hawker writes that there will be a place for you in
 his squadron.
@@ -35,7 +35,7 @@ Bring the two-seater home, and yourself."
 	"clouds" "0.45"
 	"cloud_base" "1700"
 	"cloud_top" "2400"
-	"cloud_seed" "19160117"
+	"cloud_seed" "117"
 }
 {
 	"intensity" "1.0"
