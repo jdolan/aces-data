@@ -37,8 +37,9 @@ Some pieces are not where the aircraft could have had them, as the FBX itself ha
 (Color_005.005 and .011) are the centre section's front pair, hung in the air by the nose: each is moved,
 whole, to stand with its apex under the front spar and its feet on the fuselage's side (FRONT_CABANE), where
 their lengths fit. Five rods that end in the air about the tail, and the dots at their ends, are left out
-(LOOSE). The covering is cut at the cowl's front, COWL_X, where the aluminium begins, and the decking is lapped
-over the fuselage's side where their edges fall short of each other (SEAM).
+(LOOSE). One of the rear cabane's crossed struts is misplaced, and is its twin mirrored (MIRRORED). The
+covering is cut at the cowl's front, COWL_X, where the aluminium begins, and the decking is lapped over the
+fuselage's side where their edges fall short of each other (SEAM).
 
 The ailerons, the elevator, a pair of balanced halves with no fixed tailplane, and the rudder, which
 has no fin, are each nodes of their own, and are lifted whole. Their hinges are measured from the
@@ -184,6 +185,10 @@ LOOSE = ('[Color_000].001', '[Color_000].002', 'Color_008.006', 'Color_008.007',
 # shorter's aft, on the fuselage's side.
 FRONT_CABANE = {'Color_005.005': 1, 'Color_005.011': -1}
 CABANE_APEX, CABANE_FORE, CABANE_AFT = (2.35, 0.40, 1.14), (2.75, 0.265, 0.43), (2.13, 0.325, 0.43)
+
+# The rear cabane's crossed pair: the FBX places the second about 10 cm low and inboard, short of both the wing
+# and the fuselage, though it is as long as its twin. It is the twin's mirror instead.
+MIRRORED = {'Color_005.010': 'Color_005.004'}
 
 # The fuselage's side and its decking meet along SEAM[1] high with their edges 2 to 3 mm apart, which shows
 # the inside: the decking's edge there is lapped SEAM[2] down over the side.
@@ -460,6 +465,11 @@ def to_game(nodes):
                     tris.append(Tri(name, r, ROLE[r][0], *face))
             else:
                 tris.append(Tri(name, role, ROLE[role][0], q[k], m[k], uv[k]))
+    for name, twin in MIRRORED.items():
+        flip = np.array((1.0, -1.0, 1.0))
+        tris = [t for t in tris if t.node != name] + [
+            Tri(name, t.role, t.material, t.p[[0, 2, 1]] * flip, t.n[[0, 2, 1]] * flip, t.uv[[0, 2, 1]])
+            for t in tris if t.node == twin]
     print('turned outward %d nodes, and %d faces wound against their neighbours; left out %d loose nodes; '
           'stood %d vees as the front cabane' % (len(INSIDE_OUT), turned_faces, len(LOOSE), len(FRONT_CABANE)))
     return tris
