@@ -1,0 +1,57 @@
+{
+  // Zeppelin L 30 (LZ 62), the R class: 198 m, 23.9 m through, six Maybach HSLu of 240 hp each (en.wikipedia.org, Zeppelin L 30
+  // and Zeppelin R Class, from Robinson, Giants in the Sky). A plain hull, until its model: the flight is the Flight agent's,
+  // the geometry the Aircraft agent's.
+  "title": "Zeppelin L 30",
+  "faction": "central",
+  // Empty 36,150 kg (36,106 to 36,186). Gross lift 64,000 kg at sea level: 55,200 m3 of hydrogen at 1.16 kg/m3. Raiding
+  // mass: 43,000 kg, with 2,440 kg of bombs: the full payload of 27,721 kg floats it only at sea level, and they burnt fuel
+  // and dropped ballast to reach their 3 to 4 km; the 7,600 kg of bombs was for short, low raids.
+  "mass": 42980,
+  "emptyMass": 36150,
+  "crew": 17,
+  "bullets": 5000,
+  "bombLoads": [
+    { "bomb": "112lb", "count": 48 }
+  ],
+  "gasVolume": 55200,
+  "gasLift": 1.16,
+  "bounds": { "mins": [-99, -11.95, -12.5], "maxs": [99, 11.95, 12.5] },
+  "engine": "maybach-hslu",
+  "power": 1074,
+  "fuel": 3900,
+  // 103 km/h (28.6 m/s) of L 30, 100.6 (27.9) for the class. Never exceed ESTIMATED. Ceiling 3,900 m: its maximum altitude.
+  "maxSpeed": 28,
+  "ceiling": 3900,
+  "vne": 33,
+  "rollRate": 1,
+  "pitchRate": 1,
+  // A turn of 180 degrees in some 100 s at 28 m/s, a radius of some 890 m: ESTIMATED
+  "yawRate": 1.8,
+  "gLimit": 2,
+  "crashSpeed": 5,
+  "wakes": false,
+  "propellers": [
+    { "model": "propeller", "hub": [62, 0, -14.5], "spin": 1, "radius": 2.75 },
+    { "model": "propeller", "hub": [-8, 12.5, -13], "spin": 1, "radius": 2.75 },
+    { "model": "propeller", "hub": [-8, -12.5, -13], "spin": 1, "radius": 2.75 },
+    { "model": "propeller", "hub": [-62, 0, -14.5], "spin": 1, "radius": 2.75 },
+    { "model": "propeller", "hub": [-60, 9, -9], "spin": 1, "radius": 2.75 },
+    { "model": "propeller", "hub": [-60, -9, -9], "spin": 1, "radius": 2.75 }
+  ],
+  "seats": [
+    { "origin": [58, 0, -13.5] }
+  ],
+  "hitBoxes": [
+    { "zone": "pilot", "mins": [57, -0.5, -14.4], "maxs": [59, 0.5, -12.4] },
+    { "zone": "engine", "mins": [61, -1, -15.5], "maxs": [63, 1, -13.5] },
+    { "zone": "engine", "mins": [-9, 11.5, -14], "maxs": [-7, 13.5, -12] },
+    { "zone": "engine", "mins": [-9, -13.5, -14], "maxs": [-7, -11.5, -12] },
+    { "zone": "engine", "mins": [-63, -1, -15.5], "maxs": [-61, 1, -13.5] },
+    { "zone": "engine", "mins": [-61, 8, -10], "maxs": [-59, 10, -8] },
+    { "zone": "engine", "mins": [-61, -10, -10], "maxs": [-59, -8, -8] },
+    { "zone": "elevator", "mins": [-99, -12, -2], "maxs": [-80, 12, 2] },
+    { "zone": "rudder", "mins": [-99, -2, 2], "maxs": [-80, 2, 12.5] },
+    { "zone": "airframe", "mins": [-99, -11.95, -11.95], "maxs": [99, 11.95, 11.95] }
+  ]
+}
