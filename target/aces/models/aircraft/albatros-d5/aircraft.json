@@ -30,7 +30,7 @@
   "yawRate": 33,
   "gLimit": 5,
   "crashSpeed": 4,
-  // How many Camels' gunfire the aircraft itself takes, never the man in it; not a published figure (its ground is a page that was opened): as the D.III: a lower wing that still failed, which its vne and gLimit hold; a Camel is 1.35.
+  // A scale of how much gunfire the aircraft itself takes, never the man in it, on which the Camel is 1.35; not a published figure (its ground is a page that was opened): as the D.III: a lower wing that still failed, which its vne and gLimit hold.
   "robustness": 1.4,
   "wheels": [2.2, 0, -1.533],
   "skid": [-2.907, 0, -0.423],

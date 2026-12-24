@@ -36,7 +36,7 @@
   "yawRate": 46,
   "gLimit": 7,
   "crashSpeed": 4,
-  // How many Camels' gunfire the aircraft itself takes, never the man in it; not a published figure (its ground is a page that was opened): heavier and much stronger than the earlier Sopwith fighters (its Wikipedia article); a Camel is 1.35.
+  // A scale of how much gunfire the aircraft itself takes, never the man in it, on which the Camel is 1.35; not a published figure (its ground is a page that was opened): heavier and much stronger than the earlier Sopwith fighters (its Wikipedia article).
   "robustness": 2,
   "wheels": [2.134, 0, -1.423],
   "skid": [-2.485, 0, -0.268],

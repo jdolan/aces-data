@@ -38,7 +38,7 @@
   "yawRate": 42,
   "gLimit": 6,
   "crashSpeed": 4,
-  // How many Camels' gunfire the aircraft itself takes, never the man in it; not a published figure (a judgement): a sound design; its Mk II was strengthened; its radiators and oxygen tanks were exposed; a Camel is 1.35.
+  // A scale of how much gunfire the aircraft itself takes, never the man in it, on which the Camel is 1.35; not a published figure (a judgement): a sound design; its Mk II was strengthened; its radiators and oxygen tanks were exposed.
   "robustness": 2.5,
   "wheels": [2.2, 0, -1.389],
   "skid": [-2.77, 0, -0.239],

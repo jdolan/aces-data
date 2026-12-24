@@ -35,7 +35,7 @@
   "yawRate": 45,
   "gLimit": 5.5,
   "crashSpeed": 4,
-  // How many Camels' gunfire the aircraft itself takes, never the man in it; not a published figure (its ground is a page that was opened): two-spar wings, but a fire-prone Gnome fuel system (its Wikipedia article); a Camel is 1.35.
+  // A scale of how much gunfire the aircraft itself takes, never the man in it, on which the Camel is 1.35; not a published figure (its ground is a page that was opened): two-spar wings, but a fire-prone Gnome fuel system (its Wikipedia article).
   "robustness": 1.35,
   "wheels": [2.085, 0, -1.229],
   "skid": [-2.233, 0, -0.104],

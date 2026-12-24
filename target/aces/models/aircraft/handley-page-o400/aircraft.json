@@ -33,7 +33,7 @@
   "yawRate": 15,
   "gLimit": 3,
   "crashSpeed": 3,
-  // How many Camels' gunfire the aircraft itself takes, never the man in it; not a published figure (a judgement): a 6 t spruce twin whose raids were ended by engines and AA more than fighters, by its mass as a square root; a Camel is 1.35.
+  // A scale of how much gunfire the aircraft itself takes, never the man in it, on which the Camel is 1.35; not a published figure (a judgement): a 6 t spruce twin whose raids were ended by engines and AA more than fighters, by its mass as a square root.
   "robustness": 3,
   "wheels": [5.23, 0, -3.35],
   "skid": [-7.38, 0, -1.27],

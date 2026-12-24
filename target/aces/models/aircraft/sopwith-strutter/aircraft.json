@@ -39,7 +39,7 @@
   "yawRate": 32,
   "gLimit": 4.5,
   "crashSpeed": 3.5,
-  // How many Camels' gunfire the aircraft itself takes, never the man in it; not a published figure (its ground is a page that was opened): very lightly built and did not stand up well to hard service (its Wikipedia article); a Camel is 1.35.
+  // A scale of how much gunfire the aircraft itself takes, never the man in it, on which the Camel is 1.35; not a published figure (its ground is a page that was opened): very lightly built and did not stand up well to hard service (its Wikipedia article).
   "robustness": 1.2,
   "wheels": [2.434, 0, -1.566],
   "skid": [-3.273, 0, -0.318],

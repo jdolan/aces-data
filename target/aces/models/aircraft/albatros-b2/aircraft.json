@@ -32,7 +32,7 @@
   "yawRate": 30,
   "gLimit": 4.5,
   "crashSpeed": 3.5,
-  // How many Camels' gunfire the aircraft itself takes, never the man in it; not a published figure (its ground is a page that was opened): a plywood fuselage, atypically strong (its Wikipedia article); a Camel is 1.35.
+  // A scale of how much gunfire the aircraft itself takes, never the man in it, on which the Camel is 1.35; not a published figure (its ground is a page that was opened): a plywood fuselage, atypically strong (its Wikipedia article).
   "robustness": 1.15,
   "wheels": [2.37, 0, -1.55],
   "skid": [-2.95, 0, -0.54],

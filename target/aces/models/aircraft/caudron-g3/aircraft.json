@@ -29,7 +29,7 @@
   "yawRate": 30,
   "gLimit": 4,
   "crashSpeed": 3.5,
-  // How many Camels' gunfire the aircraft itself takes, never the man in it; not a published figure (its ground is a page that was opened): an open boom, withdrawn from the front by mid-1916 as too vulnerable (its Wikipedia article); a Camel is 1.35.
+  // A scale of how much gunfire the aircraft itself takes, never the man in it, on which the Camel is 1.35; not a published figure (its ground is a page that was opened): an open boom, withdrawn from the front by mid-1916 as too vulnerable (its Wikipedia article).
   "robustness": 0.8,
   "wheels": [2.53, 0, -1.59],
   "skid": [-2.61, 0, -0.83],

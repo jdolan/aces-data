@@ -33,7 +33,7 @@
   "yawRate": 20,
   "gLimit": 3.5,
   "crashSpeed": 3,
-  // How many Camels' gunfire the aircraft itself takes, never the man in it; not a published figure (a judgement): a 3.8 t wood and fabric three-engine bomber, by its mass as a square root; lost to fighters by day; a Camel is 1.35.
+  // A scale of how much gunfire the aircraft itself takes, never the man in it, on which the Camel is 1.35; not a published figure (a judgement): a 3.8 t wood and fabric three-engine bomber, by its mass as a square root; lost to fighters by day.
   "robustness": 2.2,
   "wheels": [1.88, 0, -1.96],
   "skid": [-4.81, 0, -0.78],
