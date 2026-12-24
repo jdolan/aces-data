@@ -360,7 +360,7 @@ def textures(source, out, tris, size):
     if 'glass' in used:
         Image.new('RGBA', (16, 16), GLASS_COLOUR + (round(GLASS_ALPHA * 255),)).save('%s/glass.png' % out)
         write_mat(out, 'glass', ['diffusemap aircraft/%s/glass' % NAME, 'roughness 0', 'hardness 3.0', 'specularity 6.0',
-                                 'surface "blend_100"'])
+                                 'surface "blend_100"', '{', '\tenvmap sky', '}'])
         print('wrote glass: a blended pane')
 
 
@@ -445,7 +445,7 @@ def main():
     textures(args.textures, out, tris, args.size)
     crop.save('%s/screen_glass.png' % out, optimize=True)
     write_mat(out, 'screen_glass', ['diffusemap aircraft/%s/screen_glass' % NAME, 'roughness 0', 'hardness 3.0',
-                                    'specularity 6.0', 'surface "blend_100"'])
+                                    'specularity 6.0', 'surface "blend_100"', '{', '\tenvmap sky', '}'])
     print('wrote screen_glass: %dx%d, cropped from %s, blended' % (crop.size + (TEXTURES['fuselage'][0],)))
 
     print('pilot seat (game x y z, in the airframe), aircraft.json\'s first: { "origin": [%s] }' % ', '.join(fbx.fmt(x) for x in SEAT))

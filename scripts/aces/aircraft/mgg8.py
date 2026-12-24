@@ -779,7 +779,7 @@ def main():
     if glass:
         Image.new('RGBA', (16, 16), spec.GLASS).save(os.path.join(out, 'glass.png'))
         write_mat(out, 'glass', ['diffusemap aircraft/%s/glass' % name, 'roughness 0', 'hardness 3',
-                                 'specularity 6', 'surface "blend_100"'])
+                                 'specularity 6', 'surface "blend_100"', '{', '\tenvmap sky', '}'])
 
     eye = np.round(np.array(spec.EYE) - centre, 3) + 0.0
     open(os.path.join(out, 'model.cfg'), 'w').write(
