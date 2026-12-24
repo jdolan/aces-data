@@ -492,7 +492,7 @@ One of their scouts today is a triplane, and
 whoever flies it does not run. It is not to get
 home. Shoot down one of theirs yourself, see the
 triplane fall, and land.''',
-               dict(time_limit=25, season='autumn', time='17:40', sky='clear', wind_speed=6, wind_angle=0, wind_gust=1.5,
+               dict(time_limit=25, season='autumn', time='16:40', sky='clear', wind_speed=6, wind_angle=0, wind_gust=1.5,
                     wind_turbulence=0.8, clouds=0.5, cloud_base=2600, cloud_top=3200, cloud_seed=923),
                mission_objective='triplane', mission_downs=1, mission_home=1, mission_livery='default'),
     ent('func_objective', name='triplane', count=1)
@@ -519,6 +519,56 @@ triplane fall, and land.''',
     + flight('Jasta 10', 'Air start, Jasta 10', 'albatros-d5', 4, ' '.join(['airmen-germany'] * 4), delay=270)
     + ent('misc_balloon_team1', origin='-6200 -4200 1000', angle=190, height=700)
     + ent('misc_balloon_team2', origin='3800 2600 1000', angle=170, height=700),
+], parts=('_world', '_landmarks', '_vegetation'), flak=True)
+
+
+# 3 December 1917: a balloon over the Piave with Barker
+
+MISSIONS['campaign-britain-1917-12-03'] = dict(map='grappa', header='''// Italy, 3 December 1917, midday: a mission of the British campaign, on grappa.
+//
+// After the Italian defeat at Caporetto, British squadrons went to Italy to help hold the Piave. No. 28 Squadron's
+// Sopwith Camels moved to Grossa, west of this map, and William Barker led one of its flights. On the 3rd of December
+// 1917 he shot down an Albatros north east of Conegliano, and on the 29th of December he burnt a German balloon.
+//
+// The player, in Barker's flight, burns the German balloon beyond Alano, shoots down one of the enemy and lands. The
+// mission, its place and the other flights are ours: the real fighting that day was east of this map.
+''', body=lambda: [
+    worldspawn('Over the Piave: 3 December 1917', '''The line broke at Caporetto, and No. 28 has
+come to Italy to help hold what is left. You
+fly with Captain Barker. A German balloon
+beyond Alano has been watching every gun we
+move. Burn it. Their scouts will come down
+from the north: shoot one down, and come home
+to Asolo.''',
+               dict(time_limit=25, season='winter', time='12:10', sky='clear', wind_speed=4, wind_angle=0, wind_gust=1,
+                    wind_turbulence=1, clouds=0.2, cloud_base=2900, cloud_top=3400, cloud_seed=1203),
+               mission_objective='balloon', mission_downs=1, mission_home=1, mission_livery='default'),
+    ent('func_objective', name='balloon', count=1)
+    + '// the player starts in the air with Barker, and lands at Asolo or any field of ours\n'
+    + air_start('team1', 'c_flight', 'Air start, C Flight', -400, -5600, 2300, 'sopwith-camel', 75, 3),
+    aerodromes('grappa', {'f2': 'sopwith-camel'}),
+    '// Barker\'s flight, the rest of No. 28, and an Italian flight over the mountain, which all hunt\n'
+    + air_start('team1', 'b_flight', 'Air start, B Flight', 2600, -6800, 2500, 'sopwith-camel', 90, 4)
+    + air_start('team1', 'italians', 'Air start, the Italians', -6000, -4200, 3000, 'spad-s7', 45, 4)
+    + flight('C Flight', 'Air start, C Flight', 'sopwith-camel/barker sopwith-camel', 2, 'Barker airmen-britain')
+    + flight('B Flight', 'Air start, B Flight', 'sopwith-camel', 4, ' '.join(['airmen-britain'] * 4), delay=120)
+    + flight('the Italians', 'Air start, the Italians', 'spad-s7', 3, 'Baracca airmen-italy airmen-italy',
+             delay=240),
+    '// their two-seaters, which work along the Piave\n'
+    + air_start('team2', 'two_seaters', 'Air start, the two-seaters', 6200, 5200, 2000, 'albatros-c3', 200, 2)
+    + flight('the two-seaters', 'Air start, the two-seaters', 'albatros-c3', 2, ' '.join(['airmen-germany'] * 2),
+             path('spot'))
+    + route('spot', [(3600, 2400, 1800, SPOT), (6200, 1600, 1600, SPOT), (6400, 4600, 1900)]),
+    '// the German scouts of Jasta 39 and Jasta 1, and the Austrians from Feltre, which hunt\n'
+    + air_start('team2', 'jasta_39', 'Air start, Jasta 39', 6400, 6600, 2600, 'albatros-d5', 220, 4)
+    + air_start('team2', 'jasta_1', 'Air start, Jasta 1', 800, 7800, 3000, 'albatros-d5', 270, 4)
+    + air_start('team2', 'flik', 'Air start, the Austrians', -3800, 7600, 2800, 'albatros-d3', 290, 3)
+    + flight('Jasta 39', 'Air start, Jasta 39', 'albatros-d5', 4, ' '.join(['airmen-germany'] * 4), delay=45)
+    + flight('Jasta 1', 'Air start, Jasta 1', 'albatros-d5', 3, ' '.join(['airmen-germany'] * 3), delay=180)
+    + flight('the Austrians', 'Air start, the Austrians', 'albatros-d3', 3, ' '.join(['airmen-austria'] * 3),
+             delay=300)
+    + ent('misc_balloon_team2', origin='2200 4200 2000', angle=180, height=700, objective='balloon')
+    + ent('misc_balloon_team1', origin='-1800 -3200 2000', angle=0, height=600),
 ], parts=('_world', '_landmarks', '_vegetation'), flak=True)
 
 
