@@ -1,6 +1,6 @@
 {
 	diffusemap aircraft/albatros-c3/ammochute
-	roughness 0
+	roughness 3.17
 	hardness 2.5
 	specularity 2
 }

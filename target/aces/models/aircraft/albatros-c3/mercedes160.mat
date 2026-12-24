@@ -1,7 +1,7 @@
 {
 	diffusemap aircraft/albatros-c3/mercedes160
-	roughness 2
-	hardness 1
+	roughness 3
+	hardness 2
 	specularity 3.25
 	normalmap aircraft/albatros-c3/mercedes160_norm
 	specularmap aircraft/albatros-c3/mercedes160_spec
