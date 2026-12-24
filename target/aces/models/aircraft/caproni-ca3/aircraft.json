@@ -41,12 +41,13 @@
     { "model": "propeller-left", "hub": [2.849, 2.09, -0.112], "spin": 1, "radius": 1.154 },
     { "model": "propeller-right", "hub": [2.849, -2.09, -0.112], "spin": 1, "radius": 1.154 }
   ],
+  // Each mount's "bearing", "elevation" and "masks" are written by scripts/aces/acarcs.py from the model; rerun it after a conversion.
   "mounts": [
     // the nose gunner
-    { "gun": "fiat-revelli", "muzzle": [4.55, 0, 0.55], "bearing": [0, 92], "elevation": [2, 78],
+    { "gun": "fiat-revelli", "muzzle": [4.55, 0, 0.55], "bearing": [0, 110], "elevation": [-7.5, 85], "masks": [[0, 2.5, 10, 22.5], [0, 20, 22.5, 35], [20, 110, -7.5, -5], [97.5, 110, -5, 12.5]],
       "hitBoxes": [ { "mins": [4.25, -0.3, -0.3], "maxs": [4.85, 0.3, 0.85] } ] },
     // the rear gunner, behind the pusher
-    { "gun": "fiat-revelli", "muzzle": [-0.9, 0, 1.25], "bearing": [122, 178], "elevation": [10, 78],
+    { "gun": "fiat-revelli", "muzzle": [-0.9, 0, 1.25], "bearing": [70, 180], "elevation": [-22.5, 85], "masks": [[70, 85, -22.5, 10], [112.5, 180, -22.5, 5], [135, 155, -10, 5], [155, 180, 57.5, 85]],
       "hitBoxes": [ { "mins": [-1.2, -0.3, 0.4], "maxs": [-0.6, 0.3, 1.55] } ] }
   ],
   "seats": [

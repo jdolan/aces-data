@@ -44,14 +44,15 @@
     { "model": "propeller-left", "hub": [1.621, 2.155, 0.249], "spin": 1, "radius": 1.565 },
     { "model": "propeller-right", "hub": [1.621, -2.155, 0.249], "spin": -1, "radius": 1.565 }
   ],
+  // Each mount's "bearing", "elevation" and "masks" are written by scripts/aces/acarcs.py from the model; rerun it after a conversion.
   "mounts": [
     // the nose gunner, whose gun he holds on a pillar (scripts/aces/acweapon.py)
-    { "gun": "parabellum", "muzzle": [5.42, 0, 0.85], "bearing": [0, 90], "elevation": [-45, 78],
+    { "gun": "parabellum", "muzzle": [5.42, 0, 0.85], "bearing": [0, 110], "elevation": [-45, 85], "masks": [[27.5, 77.5, -45, -32.5], [80, 110, -45, -27.5], [90, 110, -27.5, -22.5], [95, 110, -20, 20]],
       "weapon": "nose-gun.obj", "post": "nose-post.obj",
       "tip": [0.706, 0.001, 0.033], "pivot": [0.179, -0.001, 0.076], "hang": [-30, -30],
       "hitBoxes": [ { "mins": [5.12, -0.3, 0], "maxs": [5.72, 0.3, 1.15] } ] },
     // the rear gunner, the same
-    { "gun": "parabellum", "muzzle": [1.65, 0, 0.85], "bearing": [122, 152], "elevation": [-45, 78],
+    { "gun": "parabellum", "muzzle": [1.65, 0, 0.85], "bearing": [70, 180], "elevation": [-27.5, 85], "masks": [[70, 140, -27.5, 32.5], [142.5, 165, -27.5, -12.5], [157.5, 165, -17.5, -2.5], [165, 180, -27.5, 12.5]],
       "weapon": "rear-gun.obj", "post": "rear-post.obj",
       "tip": [0.706, 0.001, 0.033], "pivot": [0.179, -0.001, 0.076], "hang": [-30, -30],
       "hitBoxes": [ { "mins": [1.35, -0.3, 0], "maxs": [1.95, 0.3, 1.15] } ] }

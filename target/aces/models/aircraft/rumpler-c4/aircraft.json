@@ -48,9 +48,10 @@
   "guns": [
     { "gun": "spandau", "muzzle": [2.93, 0.26, 0.69] }
   ],
+  // Each mount's "bearing", "elevation" and "masks" are written by scripts/aces/acarcs.py from the model; rerun it after a conversion.
   "mounts": [
     // the observer, behind the pilot, with a Parabellum on a ring, which he holds (scripts/aces/acweapon.py)
-    { "gun": "parabellum", "muzzle": [0.34, 0, 0.66], "bearing": [100, 180], "elevation": [9, 75],
+    { "gun": "parabellum", "muzzle": [0.34, 0, 0.66], "bearing": [70, 180], "elevation": [2.5, 85], "masks": [[70, 72.5, 32.5, 45], [70, 80, 2.5, 37.5], [82.5, 82.5, 15, 25], [82.5, 180, 2.5, 17.5]],
       "weapon": "observer-gun.obj", "post": "observer-post.obj",
       "tip": [1.213, 0, 0.1], "pivot": [0.179, -0.001, 0.076], "hang": [-25, 110],
       "hitBoxes": [ { "mins": [0.05, -0.3, -0.1], "maxs": [0.65, 0.3, 0.9] } ] }
