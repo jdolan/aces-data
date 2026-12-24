@@ -90,7 +90,7 @@ def valvecover():
     flange = (u < 0.035) | (u > 0.965)
     colour[flange] = (34.0, 33.0, 30.0)
     shine[flange] = 60
-    height[flange] += 3
+    height[flange] = 3                                      # no grain: the caps draw it very large
     for at in (0.14, 0.86):                                 # the bolts of its lower flanges
         for c in np.linspace(0.08, 0.92, 8):
             d = np.hypot((u - c) * 0.71, (v - at) * 0.41) / 0.008
@@ -125,7 +125,7 @@ def noseshell(faces):
     streak = noise((h, w), (30, 3), 1924)
     colour = np.array((48.0, 49.0, 45.0)) * (1 + 0.025 * fine + 0.09 * broad + 0.05 * streak)[..., None]
     shine = 56 * (1 + 0.1 * broad + 0.07 * streak)
-    height = 0.12 * fine
+    height = 0.03 * fine
     y, x = np.mgrid[0:h, 0:w]
     rivets = []
     for r, c in zip(*np.nonzero(np.abs(inside - 11) < 0.6)):
@@ -177,6 +177,9 @@ def planar(p):
 def wrapped(p, axes, lengths):
     """A cover face's texture coordinates, about its cover's axis, the seam underneath."""
     axis = axes[p[:, 2].mean() > 0]
+    n = np.abs(np.cross(p[1] - p[0], p[2] - p[0]))
+    if n[0] > 0.18 * np.linalg.norm(n):                 # a rounded end cap, on the flange's plain colour
+        return [(0.017 + 0.2 * (q[2] - axis[1]), 0.5 + 0.5 * (q[1] - axis[0])) for q in p]
     around = [np.arctan2(q[2] - axis[1], q[1] - axis[0]) / (2 * np.pi) + 0.5 for q in p]
     if max(around) - min(around) > 0.5:
         around = [a + 1 if a < 0.5 else a for a in around]
