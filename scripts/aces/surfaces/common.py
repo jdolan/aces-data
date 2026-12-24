@@ -55,6 +55,12 @@ RIDGE = dict(chord='x', tape_height=0.0, ridge=0.027, ridge_height=0.0029, sag=0
 # sharpens them from there, where a recipe's own paint wants it.
 RIDGE_DRAWN = 16.0
 
+# The one limit on ribs and tapes, for every aircraft: the steepest that a rib set's flanks are drawn, in degrees,
+# as the engine shades them (its normal map times its material's roughness, the one saved in its .mat).
+# acsurfaces.py softens any set that is steeper, and makes none stronger. Lower it, and rebuild, to soften the
+# ribs everywhere. The Albatroses that Jay found too strong drew 46 to 48; at 30 the B.II's ribs still read.
+RIB_LIMIT = 30.0
+
 
 def ridge(roughness, scale=1.0, **kw):
     return dict(RIDGE, strength=RIDGE_DRAWN / roughness * min(1.0, kw.get('spacing', 0.30) / 0.30) * scale,
