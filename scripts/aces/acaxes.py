@@ -32,11 +32,13 @@ MIN_RIM = 8
 
 
 def read_obj(path):
-    """The vertices of the OBJ, and its faces as lists of vertex indices."""
+    """The vertices of the OBJ in the aircraft's axes (x toward the nose, y to the left, z up: the file's z and y
+    swapped), and its faces as lists of vertex indices."""
     verts, faces = [], []
     for line in open(path):
         if line.startswith('v '):
-            verts.append(tuple(map(float, line.split()[1:4])))
+            x, y, z = map(float, line.split()[1:4])
+            verts.append((x, z, y))
         elif line.startswith('f '):
             idx = [int(w.split('/')[0]) for w in line.split()[1:]]
             faces.append([i - 1 if i > 0 else len(verts) + i for i in idx])
