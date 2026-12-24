@@ -24,7 +24,7 @@
    "blued": 1.0
   },
   "default": {
-   "gloss_median": 61.1,
+   "gloss_median": 62.3,
    "spec_mean": 0.334
   },
   "specularity": 3.5
@@ -53,17 +53,17 @@
  },
  "texture": {
   "classes": {
-   "aluminium": 0.012,
-   "lacquer": 0.0117,
-   "linen": 0.3722,
-   "paint": 0.0181,
-   "rubber": 0.0097,
-   "steel": 0.0284,
-   "wood": 0.0396
+   "aluminium": 0.0112,
+   "lacquer": 0.0064,
+   "linen": 0.3473,
+   "paint": 0.0168,
+   "rubber": 0.0089,
+   "steel": 0.0231,
+   "wood": 0.0368
   },
   "default": {
-   "gloss_median": 12.8,
-   "spec_mean": 0.135
+   "gloss_median": 13.3,
+   "spec_mean": 0.131
   },
   "specularity": 3.25
  }
