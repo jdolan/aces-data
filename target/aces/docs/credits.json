@@ -1,0 +1,102 @@
+[
+  { "section": "Aircraft", "credits": [
+    {"who": "Emmanuel Baranger", "what": "D.H.2, Albatros B.II, SVA.5, Breguet 14, Ca.3, G.3, G.4, E.III, Gotha, O/400, Nieuport 11, S.E.5a, SPAD VII", "terms": "GPL 2"},
+    {"who": "mgg8", "what": "AEG G.IV, Rumpler C.IV, Staaken R.VI, 1½ Strutter, Dolphin, Pup, Snipe", "terms": "CC0"},
+    {"who": "Lester Boffo", "what": "Albatros C.III, D.I and D.III, Bristol Scout, B.E.12, gunners' posts and rings", "terms": "CC BY-NC-SA 3.0"},
+    {"who": "ArgonV", "what": "Albatros D.III, Bristol Scout and B.E.12", "terms": "CC BY-NC-SA 3.0"},
+    {"who": "3DP", "what": "Bristol Scout and B.E.12", "terms": "CC BY-NC-SA 3.0"},
+    {"who": "The artists of Fighter Squadron-WWI", "what": "Textures of the Albatros C.III and D.III", "terms": "CC BY-NC-SA 3.0"},
+    {"who": "Erik Hofman", "what": "Fokker Dr.I, and the cockpit of the D.VIII", "terms": "GPL 2"},
+    {"who": "AJ MacLeod", "what": "Sopwith Camel", "terms": "GPL 2"},
+    {"who": "Vivian Meazza", "what": "Sopwith Camel, and the Vickers of the S.E.5a, SPAD XIII and Nieuport 17", "terms": "GPL 2"},
+    {"who": "Paolo Matricardi", "what": "SPAD XIII, Nieuport 17", "terms": "X-Plane General License"},
+    {"who": "Dan Hopgood", "what": "Nieuport 17, Pfalz D.III"},
+    {"who": "Timothy Rogers", "what": "Pfalz D.III"},
+    {"who": "W. E. Stephens", "what": "Albatros D.Va", "terms": "Freeware"},
+    {"who": "Kurt Schwabauer", "what": "The Albatros D.Va's instrument panel", "terms": "Freeware"},
+    {"who": "Jonpupu", "what": "Fokker D.VIII", "terms": "CC BY 4.0"},
+    {"who": "Gasthood", "what": "Siemens-Schuckert D.IV"},
+    {"who": "BSquared18 (aka Bill)", "what": "Sopwith Triplane"},
+    {"who": "Rasmus.Eist", "what": "The shape of the Zeppelin L 30's hull", "terms": "CC BY 4.0"},
+    {"who": "Mystic Mike (Mike Hosker)", "what": "The bombs", "terms": "GPL 2"},
+    {"who": "Kutejnikov", "what": "The shells", "terms": "CC BY 4.0"}
+  ] },
+  { "section": "The pilot", "credits": [
+    {"who": "JohnyxTR", "what": "Pilot - World War 1: every pilot, observer and gunner", "terms": "CC BY 4.0"},
+    {"who": "Jayie", "what": "Aviation Goggles Revised", "terms": "CC BY 4.0"}
+  ] },
+  { "section": "Buildings", "credits": [
+    {"who": "FlightGear's authors", "what": "Church, farmhouses, farm and log sheds, thatched farm", "terms": "GPL 2"},
+    {"who": "ElectricL", "what": "Hangar", "terms": "CC BY 4.0"},
+    {"who": "knik1985", "what": "Stone house, slate house, ruined stone house", "terms": "CC BY 3.0"},
+    {"who": "bobjh", "what": "Ruined farmhouse, dovecote", "terms": "CC BY 4.0, CC BY-SA 4.0"},
+    {"who": "Andreas F. Borchert", "what": "The photograph on the ruined farmhouse", "terms": "CC BY-SA 3.0"},
+    {"who": "Farrer (http://dnt.dnteam.org)", "what": "Ruined house", "terms": "CC BY 3.0"},
+    {"who": "Vinrax, vinrax@gmail.com", "what": "Small old house", "terms": "CC BY 3.0"},
+    {"who": "Enetheru", "what": "Windmill", "terms": "CC BY-SA 3.0"},
+    {"who": "sandsound", "what": "Wooden houses", "terms": "CC BY-SA 3.0"},
+    {"who": "_Creature_", "what": "Medieval houses", "terms": "CC0"},
+    {"who": "yd", "what": "Chapel", "terms": "CC0"},
+    {"who": "System G6 (Qoma)", "what": "Shed", "terms": "CC0"},
+    {"who": "Spiral Softworks", "what": "Thatched cottage", "terms": "CC0"},
+    {"who": "Drummyfish", "what": "Town house", "terms": "CC0"},
+    {"who": "FlakDeau", "what": "Textures of the medieval houses", "terms": "CC0"},
+    {"who": "Rob Tuytel", "what": "Stone, brick, slate, roof, plaster and plank textures, from Poly Haven", "terms": "CC0"},
+    {"who": "Amal Kumar", "what": "Plaster and tile textures, from Poly Haven", "terms": "CC0"},
+    {"who": "Stephan Seeliger", "what": "Roof tiles, from Poly Haven", "terms": "CC0"},
+    {"who": "Dimitrios Savva", "what": "Door and shutter textures, from Poly Haven", "terms": "CC0"},
+    {"who": "Jay Dolan, with Meshy (meshy.ai)", "what": "Field gun and howitzers", "terms": "CC BY 4.0"},
+    {"who": "Erik Hofman", "what": "Windsock", "terms": "GPL 2"}
+  ] },
+  { "section": "Trees and grass", "credits": [
+    {"who": "FlightGear's authors", "what": "The trees seen from the air", "terms": "GPL 2"},
+    {"who": "Julius Krischan Makowka (Julius)", "what": "JKM's tree set, old oak tree", "terms": "CC BY-SA 3.0"},
+    {"who": "lauris71", "what": "Oak tree", "terms": "CC BY-SA 3.0"},
+    {"who": "Moser Juan José (jjmoser)", "what": "Pine trees", "terms": "CC BY 3.0"},
+    {"who": "geekygnome", "what": "Low Poly Tree", "terms": "CC0"},
+    {"who": "Nobiax (yughues)", "what": "Grass, and two trees", "terms": "CC0"},
+    {"who": "musdasch", "what": "A tree, with Yughues", "terms": "CC0"},
+    {"who": "Rob Tuytel", "what": "The grain of the grass, from Poly Haven", "terms": "CC0"}
+  ] },
+  { "section": "Sky and clouds", "credits": [
+    {"who": "Greg Zaal", "what": "Skies, from Poly Haven", "terms": "CC0"},
+    {"who": "Jarod Guest", "what": "Sky edits and processing, from Poly Haven", "terms": "CC0"},
+    {"who": "Sergey Rudavin", "what": "An overcast sky, from Poly Haven", "terms": "CC0"},
+    {"who": "Jockum Skoglund aka hipshot (www.zfight.com)", "what": "The miramar sky", "terms": "free with credit"}
+  ] },
+  { "section": "Sounds", "credits": [
+    {"who": "The Shuttleworth Trust", "what": "The rotary engines, from its Sopwith Camel, Pup and Bristol M.1C"},
+    {"who": "AJ MacLeod", "what": "The Siemens-Halske's engine, from FlightGear's Camel", "terms": "GPL 2"},
+    {"who": "Vivian Meazza", "what": "The Siemens-Halske's engine, from FlightGear's Camel", "terms": "GPL 2"},
+    {"who": "Emmanuel Baranger", "what": "The inline engines, from FlightGear's SPAD VII", "terms": "GPL 2"},
+    {"who": "Nik lapolice", "what": "The SPAD VII's engine", "terms": "GPL 2"},
+    {"who": "isaiah658", "what": "Birds by day and at dawn", "terms": "CC0"},
+    {"who": "syncopika", "what": "Birds at dawn, crickets", "terms": "CC0"},
+    {"who": "Wolfgang_", "what": "Crickets", "terms": "CC0"},
+    {"who": "Flixberry Entertainment", "what": "strong wind blowing: the rush of the air past the cockpit", "terms": "CC BY 4.0"},
+    {"who": "U.S. Army", "what": "Recall, the bugle call", "terms": "Public domain"},
+    {"who": "Slave2theLight", "what": "A pilot leaving the game", "terms": "CC BY 3.0"}
+  ] },
+  { "section": "Music", "credits": [
+    {"who": "The United States Marine Band", "what": "Marches by Sousa, the Radetzky March and the Yorckscher Marsch", "terms": "Public domain"},
+    {"who": "The United States Navy Band", "what": "Florentiner Marsch, Under the Double Eagle", "terms": "Public domain"},
+    {"who": "Großes Odeon-Orchester", "what": "Preußens Gloria, recorded for Odeon in 1927", "terms": "Public domain"},
+    {"who": "John Philip Sousa", "what": "Hands Across the Sea, Columbia's Pride, Sabre and Spurs and three more", "terms": "Public domain"},
+    {"who": "Ludwig van Beethoven", "what": "Yorckscher Marsch, 1809", "terms": "Public domain"},
+    {"who": "Johann Strauss the Elder", "what": "Radetzky March, 1848", "terms": "Public domain"},
+    {"who": "Johann Gottfried Piefke", "what": "Preußens Gloria, 1871", "terms": "Public domain"},
+    {"who": "Josef Franz Wagner", "what": "Under the Double Eagle, 1893", "terms": "Public domain"},
+    {"who": "Julius Fučík", "what": "Florentiner Marsch, 1907", "terms": "Public domain"}
+  ] },
+  { "section": "Maps", "credits": [
+    {"who": "IGN", "what": "Source: IGN, RGE ALTI and BD TOPO, last updated 2026-09-18", "terms": "Licence Ouverte 2.0"},
+    {"who": "Ordnance Survey", "what": "Contains OS data (c) Crown copyright and database rights 2026", "terms": "Open Government Licence 3"},
+    {"who": "Digitaal Vlaanderen", "what": "Bron: Digitaal Vlaanderen (Digitaal Hoogtemodel Vlaanderen II, fetched 2026-12-20).", "terms": "Modellicentie Gratis Hergebruik 1.0"},
+    {"who": "Vlaamse Milieumaatschappij", "what": "Bron: Vlaamse Milieumaatschappij (Vlaamse Hydrografische Atlas, fetched 2026-12-20).", "terms": "Modellicentie Gratis Hergebruik 1.0"},
+    {"who": "Wikidata", "what": "Where the villages of Flanders stand", "terms": "CC0"}
+  ] },
+  { "section": "Lettering", "credits": [
+    {"who": "Vernon Adams", "what": "Stardos Stencil", "terms": "SIL OFL 1.1"},
+    {"who": "Impallari Type", "what": "Libre Franklin", "terms": "SIL OFL 1.1"}
+  ] }
+]
