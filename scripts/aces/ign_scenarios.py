@@ -1,4 +1,4 @@
-"""Writes the parts and the scenarios of one of the maps built from surveys: vosges, argonne or flanders.
+"""Writes the parts and the scenarios of one of the maps built from surveys: vosges, argonne, flanders or st-mihiel.
 
 Each map's parts are the sun (_world), the trees and the grass (_vegetation), the eight ground fields that its heightmap
 levels (_aerodromes), and the guns along its front (_guns); its scenarios import them. Flanders keeps the trees and the
@@ -6,23 +6,28 @@ grass that it has, and has the villages that the chart names besides (_landmarks
 into the map's xcf; the front is a polyline read off its front.png. Ground heights are read from the 16-bit heightmap
 that the map's build exports from the xcf, `make <map>` in src/aces/maps. The script needs Pillow and numpy.
 
-Usage: python3.14 scripts/aces/ign_scenarios.py <vosges|argonne|flanders> build/aces/images/<map>-heightmap.png [target/aces]
+A map whose terrain is not yet built is given no heightmap, or `-`: it gets its sun, its trees and grass and its fields alone,
+whose heights the table below has, which is what its build needs of a sortie.
+
+Usage: python3.14 scripts/aces/ign_scenarios.py <map> [build/aces/images/<map>-heightmap.png|-] [target/aces]
 """
 import math, os, sys
 
 MAP = sys.argv[1]
-import numpy as np
-from PIL import Image
-HM = np.array(Image.open(sys.argv[2])).astype(float)
+HM = None
+if len(sys.argv) > 2 and sys.argv[2] != '-':
+    import numpy as np
+    from PIL import Image
+    HM = np.array(Image.open(sys.argv[2])).astype(float)
 ROOT = sys.argv[3] if len(sys.argv) > 3 else 'target/aces'
 D = '%s/scenarios/%s' % (ROOT, MAP)
 os.makedirs(D, exist_ok=True)
 
 # the heights, in metres, of the heightmap's black and white, as the Makefile in src/aces/maps gives them
-LOW, HIGH = {'vosges': (200, 1450), 'argonne': (100, 400), 'flanders': (0, 100)}[MAP]
+LOW, HIGH = {'vosges': (200, 1450), 'argonne': (100, 400), 'flanders': (0, 100), 'st-mihiel': (150, 450)}[MAP]
 # and the half of the map's side, in metres
-HALF = {'vosges': 9000, 'argonne': 9000, 'flanders': 8112}[MAP]
-N = HM.shape[0]
+HALF = {'vosges': 9000, 'argonne': 9000, 'flanders': 8112, 'st-mihiel': 9000}[MAP]
+N = 0 if HM is None else HM.shape[0]
 
 
 def ground(x, y):
@@ -52,8 +57,14 @@ FIELDS = {
         ('f3', 1, -6000, -2062.5, 23.56, 8, 'Vlamertinge'), ('f4', 1, -7500, -3937.5, 24.09, 15, 'Dikkebus'),
         ('g1', 2, -1687.5, -6562.5, 56.27, 165, 'Hollebeke'), ('g2', 2, -4500, 4312.5, 18.77, 190, 'Pilckem'),
         ('g3', 2, 3562.5, -6750, 21.48, 165, 'Zandvoorde'), ('g4', 2, 2062.5, 6187.5, 25.29, 195, 'Poelcappelle')],
+    'st-mihiel': [
+        ('f1', 1, 1312.5, -8062.5, 242.92, 99, 'Saint-Agnant'), ('f2', 1, -7687.5, 5812.5, 217.35, 340, 'Lacroix'),
+        ('f3', 1, 8250, -6937.5, 229.32, 160, 'Bouconville'), ('f4', 1, -8062.5, -7312.5, 224.18, 20, 'Han-sur-Meuse'),
+        ('g1', 2, 7687.5, -4125, 228.56, 200, 'Richecourt'), ('g2', 2, -3750, 6375, 283.35, 169, 'Spada'),
+        ('g3', 2, 4500, -750, 233.19, 200, 'Buxieres'), ('g4', 2, 7125, 1875, 228.78, 200, 'Nonsard')],
 }[MAP]
-NS = MAP == 'argonne'      # the fields' long axis runs north and south
+# the fields whose long axis runs north and south
+NS = {'argonne': [f[0] for f in FIELDS], 'st-mihiel': ['f1']}.get(MAP, [])
 
 # the front, from the side of the Entente to the other's: a polyline, and the unit vector that points to the Central Powers
 FRONT = {
@@ -63,10 +74,10 @@ FRONT = {
                 (3000, 380), (4500, 830), (6000, 1350), (7500, 1970)],
     'flanders': [(-7313, 6346), (-6331, 4565), (-5558, 3229), (-4081, 2560), (-2745, 1336), (-1126, 1001), (0, -334),
                  (634, -1780), (211, -3337), (-564, -4450), (-2044, -5451), (-3524, -6228), (-4794, -7117)],
-}[MAP]
+}.get(MAP)
 TOWARD = (0, 1) if MAP == 'argonne' else (1, 0)
 
-TITLE = {'vosges': 'Vosges', 'argonne': 'the Argonne', 'flanders': 'Flanders'}[MAP]
+TITLE = {'vosges': 'Vosges', 'argonne': 'the Argonne', 'flanders': 'Flanders', 'st-mihiel': 'St-Mihiel'}[MAP]
 
 
 def front_at(f):
@@ -114,7 +125,7 @@ write('_world.ent', '''// %s's sun, a part for the scenario editor to import: th
 	"origin" "0 0 0"
 	"classname" "info_null"
 }
-''' % TITLE.capitalize())
+''' % (TITLE[0].upper() + TITLE[1:]))
 
 # The trees, to the hectare of the forest that the terrain map paints (a pixel whose green is half or more): Verdun's, which its
 # four hundred and fifty thousand trees a map were converted to, halved here, as this map has a hundred and fifty times its forest
@@ -125,7 +136,7 @@ TREES = [('oak1', 5.3), ('oak2', 5.3), ('oak3', 5.3), ('oak4', 5.3), ('elm1', 4.
 THIN = .5
 veg = ['// %s\'s trees and grass, a part for the scenario editor to import: the woods that the terrain map paints, and the grass between\n'
        '// them, which grow where their masks are half or more and nowhere else, and the trees at so many to the hectare of the forest.\n'
-       '// The client keeps them clear of the scenario\'s fields, guns, windsocks and hangars by their bounds.\n' % TITLE.capitalize()]
+       '// The client keeps them clear of the scenario\'s fields, guns, windsocks and hangars by their bounds.\n' % (TITLE[0].upper() + TITLE[1:])]
 for i, (m, d) in enumerate(TREES):
     d *= THIN * (2 if MAP == 'vosges' and m.startswith(('pine', 'fir')) else 1)
     # the mask is the level's terrain map, charts/<map>/terrain, its green, which the client game reads by default
@@ -144,9 +155,9 @@ if MAP != 'flanders':
 # the fields
 aero = ['// %s\'s ground fields, a part for the scenario editor to import: the eight flats that the map\'s heightmap levels, four to a\n'
         '// team, each with its eight spawn points, four hangars and a windsock. None keeps an aircraft, so each is idle until a scenario\n'
-        '// gives it an `aircraft` list. A field takes off toward the front. A scenario may move or resize it.\n' % TITLE.capitalize()]
+        '// gives it an `aircraft` list. A field takes off toward the front. A scenario may move or resize it.\n' % (TITLE[0].upper() + TITLE[1:])]
 for fid, team, x, y, z, yaw, name in FIELDS:
-    mins, maxs = ('-187.5 -375 -5', '187.5 375 25') if NS else ('-375 -187.5 -5', '375 187.5 25')
+    mins, maxs = ('-187.5 -375 -5', '187.5 375 25') if fid in NS else ('-375 -187.5 -5', '375 187.5 25')
     aero.append('\n{\n\t"classname" "func_aerodrome_team%d"\n\t"targetname" "%s"\n\t"name" "%s"\n\t"origin" "%s %s %s"\n\t"mins" "%s"\n\t"maxs" "%s"\n}\n'
                 % (team, fid, name, g(x), g(y), g(z), mins, maxs))
     h = math.radians(yaw)
@@ -165,6 +176,13 @@ for fid, team, x, y, z, yaw, name in FIELDS:
     aero.append('\n{\n\t"classname" "misc_windsock"\n\t"origin" "%s %s %d"\n\t"angle" "%d"\n}\n'
                 % (g(x + fx * -140 + lx * 200), g(y + fy * -140 + ly * 200), zi, yaw))
 write('_aerodromes.ent', ''.join(aero))
+
+if HM is None:
+    print('the sun, the trees and the fields written to', D)
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    from place_hangars import place
+    place(D)
+    sys.exit(0)
 
 # the villages that the chart names, where Wikidata places them
 if MAP == 'flanders':

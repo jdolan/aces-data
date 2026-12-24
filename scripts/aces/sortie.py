@@ -94,7 +94,7 @@ hdr='''// %s, a sortie: the scenario that the Sortie menu rewrites for each flig
 // Built by the generator in aces-data's scripts/aces/sortie.py from the map's parts and scenarios.
 // The overlay's format is described in the aces game's README, under Scenarios.
 
-'''%MAP.capitalize()
+'''%MAP.title()
 body=hdr+w+'\n'
 body+=(obj('Balloon Bust',5,4) if balloons else '')+(obj('Combat Patrol',5,10) if caps else '')+obj('Aerodrome Raid',5,len(order)//2)+'\n'
 body+='\n'.join(caps)+'\n'
