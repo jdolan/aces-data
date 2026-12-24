@@ -7,10 +7,10 @@ elevator, and grey-green metal, with no pilot's markings.
 It is painted from the package's own 'Gisi' livery, the author's plywood, at the archive's 1024 px. Two skins are
 written to albatros-d5a/up/, which runup.sh then upscales:
 
-- Albatros_DVa_fuselage_plywood.png: the bare airframe, with no cross or letter on it. The clean skin that the
+- Albatros_DVa_fuselage_plywood.png: the bare airframe, with no cross, letter or stencil on it. The clean skin that the
   relief and the wear are made from, so that no livery shows another's markings through its paint.
-- Albatros_DVa_fuselage_plain.png: the same with the Eisernes Kreuz on the fuselage and the rudder, which the
-  liveries recipe paints on the default.
+- Albatros_DVa_fuselage_plain.png: the same with the weight table, which the liveries recipe paints on the default,
+  and the Eisernes Kreuz on the fuselage and the rudder, by which it places the crosses that it draws.
 
 The pilot's name, the serial and the crosses are painted out from the wood about them, with the figure of clean wood
 laid back over them. The tailplane's black is painted as plywood, the fuselage's own, laid as panels.
@@ -29,6 +29,8 @@ OUT = os.path.join(S, 'albatros-d5a/up')
 # Texels of the 1024 px skin: (x0, y0, x1, y1).
 # The pilot's name and the cross on each side of the fuselage, and the serial on each side of the fin.
 LETTERS = [(586, 40, 708, 128), (533, 200, 660, 286), (527, 618, 632, 674), (676, 618, 772, 674)]
+# The weight table stencilled on the right side, which the plain machine alone has.
+STENCIL = [(517, 76, 575, 110)]
 # The crosses: the fuselage's two, then the rudder's two.
 FUSELAGE_CROSSES = [(708, 40, 786, 122), (452, 200, 532, 286)]
 RUDDER_CROSSES = [(384, 566, 510, 694), (788, 566, 916, 694)]
@@ -136,7 +138,7 @@ def main():
         rgb[rudder] = np.median(rgb[white], axis=0)
     cross = marks(source, RUDDER_CROSSES, 2, on_wood=False)
 
-    bare = paint_out(paint_out(rgb, marks(rgb, LETTERS, 3)), marks(rgb, FUSELAGE_CROSSES, 3))
+    bare = paint_out(paint_out(rgb, marks(rgb, LETTERS, 3)), marks(rgb, FUSELAGE_CROSSES, 3) | marks(rgb, STENCIL, 2))
     marked = paint_out(rgb, marks(rgb, LETTERS, 3))
     marked[cross] = source[cross]
 

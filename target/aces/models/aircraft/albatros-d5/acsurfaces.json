@@ -15,6 +15,11 @@
    "roughness": 2,
    "specularity": 1.5
   },
+  "fuselage-kissenberth": {
+   "hardness": 2.0,
+   "roughness": 2,
+   "specularity": 1.5
+  },
   "fuselage-richthofen": {
    "hardness": 2.0,
    "roughness": 2,
@@ -27,12 +32,12 @@
   },
   "ias": {
    "hardness": 2.0,
-   "roughness": 0.0,
+   "roughness": 2,
    "specularity": 2.0
   },
   "instruments": {
    "hardness": 2.0,
-   "roughness": 0.0,
+   "roughness": 2,
    "specularity": 2.0
   },
   "parts": {
@@ -47,7 +52,7 @@
   },
   "screen_glass": {
    "hardness": 3.0,
-   "roughness": 0.0,
+   "roughness": 2,
    "specularity": 6.0
   },
   "wheels": {
@@ -70,35 +75,35 @@
   "fuselage": {
    "classes": {
     "fabric": {
-     "spec_mean": 0.17,
-     "texels": 705156,
-     "tilt_mean": 1.24,
-     "tilt_p95": 3.26
+     "spec_mean": 0.179,
+     "texels": 364757,
+     "tilt_mean": 1.46,
+     "tilt_p95": 4.34
     },
     "metal": {
      "spec_mean": 0.55,
      "texels": 85904,
-     "tilt_mean": 0.03,
-     "tilt_p95": 0.2
+     "tilt_mean": 0.21,
+     "tilt_p95": 0.56
     },
     "plywood": {
-     "spec_mean": 0.28,
-     "texels": 884706,
-     "tilt_mean": 0.42,
-     "tilt_p95": 0.89
+     "spec_mean": 0.3,
+     "texels": 1225105,
+     "tilt_mean": 0.72,
+     "tilt_p95": 1.76
     },
     "strut": {
-     "spec_mean": 0.283,
+     "spec_mean": 0.299,
      "texels": 142372,
      "tilt_mean": 0.45,
      "tilt_p95": 0.92
     }
    },
    "diffuse": {
-    "source": "~/Coding/aces-sources/albatros-d5a/up/Albatros_DVa_fuselage_remacri-4x.png",
-    "tint_spread": 0.0213
+    "source": "~/Coding/aces-sources/albatros-d5a/up/Albatros_DVa_fuselage_plywood_remacri-4x.png",
+    "tint_spread": 0.0223
    },
-   "source": "objects/Albatros_DVa_fuselage.png"
+   "source": "/Users/jdolan/Coding/aces-sources/albatros-d5a/up/Albatros_DVa_fuselage_plywood.png"
   },
   "parts": {
    "classes": {
@@ -144,13 +149,13 @@
    "classes": {
     "fabric": {
      "spec_mean": 0.172,
-     "texels": 1529369,
+     "texels": 1530156,
      "tilt_mean": 1.38,
      "tilt_p95": 3.75
     },
     "tyre": {
      "spec_mean": 0.1,
-     "texels": 113386,
+     "texels": 112963,
      "tilt_mean": 0.0,
      "tilt_p95": 0.0
     }
@@ -195,7 +200,7 @@
     "ribbed": {
      "spec_mean": 0.174,
      "texels": 2642604,
-     "tilt_mean": 9.07,
+     "tilt_mean": 9.1,
      "tilt_p95": 27.55
     },
     "strut": {

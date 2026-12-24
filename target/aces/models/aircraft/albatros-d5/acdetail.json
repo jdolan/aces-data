@@ -11,24 +11,28 @@
  },
  "fuselage": {
   "classes": {
-   "lacquer": 0.0003,
-   "linen": 0.1895,
+   "lacquer": 0.015,
+   "linen": 0.1026,
    "paint": 0.0209,
-   "wood": 0.2745
+   "wood": 0.3466
   },
   "default": {
-   "gloss_median": 15.7,
-   "spec_mean": 0.098
+   "gloss_median": 18.2,
+   "spec_mean": 0.109
+  },
+  "kissenberth": {
+   "gloss_median": 18.2,
+   "spec_mean": 0.109
   },
   "richthofen": {
-   "gloss_median": 15.7,
-   "spec_mean": 0.098
+   "gloss_median": 18.2,
+   "spec_mean": 0.109
   },
   "schleich": {
-   "gloss_median": 15.7,
-   "spec_mean": 0.098
+   "gloss_median": 18.2,
+   "spec_mean": 0.109
   },
-  "specularity": 2.5
+  "specularity": 3.25
  },
  "parts": {
   "classes": {
@@ -56,8 +60,8 @@
  },
  "wheels": {
   "classes": {
-   "linen": 0.973,
-   "rubber": 0.027
+   "linen": 0.9731,
+   "rubber": 0.0269
   },
   "default": {
    "gloss_median": 14.7,
@@ -72,8 +76,8 @@
    "wood": 0.0543
   },
   "default": {
-   "gloss_median": 12.3,
-   "spec_mean": 0.089
+   "gloss_median": 12.4,
+   "spec_mean": 0.09
   },
   "specularity": 1.75
  },
