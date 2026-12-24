@@ -28,6 +28,9 @@ WOODS = {
     # varnished pine, the orange-brown of a cockpit's boards
     'pine': dict(early=(174, 101, 38), late=(128, 68, 24), rings=(0.3, 1.1), waver=(0.9, 45.0),
                  fibres=0.07, pores=0.08, figure=0.12, seed=3),
+    # varnished spruce, the struts': browned by its varnish, straight, its rings fine
+    'spruce': dict(early=(138, 86, 40), late=(102, 61, 26), rings=(0.2, 0.6), waver=(0.3, 60.0),
+                   fibres=0.06, pores=0.04, figure=0.09, seed=11),
 }
 
 MAT = """{
