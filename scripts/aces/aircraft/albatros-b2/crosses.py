@@ -6,7 +6,7 @@ each cross sits on a white square with a dirty edge and its stair-stepped edge i
     crosses.py UPSCALED.png OUT.png
 
 The source's sheet (the model's texture.png, 2048 px) says where the crosses are and what shape they have. Each
-cross's window is filled with the fabric about it (a harmonic fill, grained from the upscale's own fabric), and the
+cross's window is filled with the fabric about it (a harmonic fill from the fabric about it; acsurfaces.py lays the weave and grain after), and the
 cross is drawn into it from its own smoothed outline, black, with a narrow white edge in place of the square.
 Run with Python's -I; needs numpy, scipy and Pillow.
 """
@@ -37,10 +37,10 @@ def crosses(src):
     return found
 
 
-def harmonic(window, mask, steps=400):
-    """`window` (h, w, 3) with the texels under `mask` filled smoothly from those about it."""
+def harmonic(window, mask, known, steps=400):
+    """`window` (h, w, 3) with the texels under `mask` filled smoothly from the `known` ones about it."""
     out = window.copy()
-    out[mask] = window[~mask].mean(0)
+    out[mask] = window[known].mean(0)
     for _ in range(steps):
         blur = ndimage.uniform_filter(out, size=(3, 3, 1), mode='nearest')
         out[mask] = blur[mask]
@@ -76,15 +76,10 @@ def main():
         mask[pad:-pad, pad:-pad] = True
         ring = np.zeros_like(mask)
         ring[:6, :] = ring[-6:, :] = ring[:, :6] = ring[:, -6:] = True
-        fill = harmonic(win, ~ring)
-        # grain: the upscale's own fabric, high-passed, from the window's neighbour
-        shift = (x1 - x0) * k * 1.0
-        sx = int(gx0 - shift) if gx0 - shift > 0 else int(gx1 + shift - 0)
-        if sx + (gx1 - gx0) <= up.shape[1] and sx >= 0:
-            patch = up[gy0:gy1, sx:sx + (gx1 - gx0)]
-            if patch.shape == win.shape:
-                high = patch - ndimage.gaussian_filter(patch, (6, 6, 0))
-                fill = fill + high * 0.8
+        # the fabric about it alone: a window beside a metal island must not take the metal's colour
+        median = np.median(win[ring], axis=0)
+        known = ring & (np.abs(win - median).max(2) < 18)
+        fill = harmonic(win, ~ring, known)
         tone = (fill.mean(2, keepdims=True) / max(float(fill.mean()), 1.0))
         white = WHITE[None, None] * np.clip(tone, 0.7, 1.15)
         img = fill * (1 - edge[..., None]) + white * edge[..., None]
