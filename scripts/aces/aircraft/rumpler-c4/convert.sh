@@ -1,0 +1,43 @@
+#!/bin/bash
+# The Rumpler C.IV, from mgg8's model, at full detail, as it ships: convert.sh [OUT]. OUT defaults to this
+# checkout's target/aces/models/aircraft/rumpler-c4, which it writes into: the steps after the conversion (the
+# wheels, the wings and tail, the normal and specular maps, the wear, the observer's gun and the ambient
+# occlusion) work on the data's own directory, and the clean skins go to src/aces/aircraft/rumpler-c4. See
+# ../mgg8.py and spec.py, and target/aces/docs/models-rumpler-c4.txt.
+#
+# Needs a Python with numpy, scipy and pillow (ACES_PYTHON). The download is $ACES_SOURCES/rumper-c4/.
+set -euo pipefail
+HERE=$(cd "$(dirname "$0")/.." && pwd)                # scripts/aces/aircraft
+Q=$(cd "$HERE/../../.." && pwd)                       # this aces-data checkout
+PYTHON=${ACES_PYTHON:-python3}
+NAME=rumpler-c4
+DATA=$Q/target/aces/models/aircraft/$NAME
+OUT=${1:-$DATA}
+WORK=${ACES_OUT:-$Q/build/aircraft}/$NAME.work
+SURFACES=$Q/scripts/aces/surfaces/$NAME.py
+DETAIL=$Q/scripts/aces/detail/$NAME.py
+
+mkdir -p "$WORK"
+if [ "$OUT" = "$DATA" ]; then
+    # the parts are lifted from the airframe afresh
+    rm -f "$OUT"/*.obj
+    "$PYTHON" -I -c 'import sys; sys.path.insert(0, sys.argv[1]); import acjson; acjson.write_parts(sys.argv[2], [])' \
+        "$Q/scripts/aces" "$OUT/aircraft.json"
+fi
+"$PYTHON" -I "$HERE/mgg8.py" $NAME "$OUT" --src "$Q/src/aces/aircraft/$NAME"
+if [ "$OUT" != "$DATA" ]; then
+    echo "converted into $OUT; the steps after it work on the data's own directory, so they are not run"
+    exit 0
+fi
+"$PYTHON" -I "$Q/scripts/aces/acwheels.py" "$WORK/acwheels" $NAME
+"$PYTHON" -I "$Q/scripts/aces/acround.py" $NAME
+"$PYTHON" -I "$Q/scripts/aces/acbreak.py" "$WORK/acbreak" $NAME
+"$PYTHON" -I "$Q/scripts/aces/acsurfaces.py" build "$SURFACES"
+"$PYTHON" -I "$Q/scripts/aces/acdetail.py" classes "$DETAIL"
+"$PYTHON" -I "$Q/scripts/aces/acdetail.py" build "$DETAIL"
+# acsurfaces.py sets each layered material's roughness only once acdetail.py has named its normal map
+"$PYTHON" -I "$Q/scripts/aces/acsurfaces.py" mats "$SURFACES"
+# the observer's Parabellum and its post leave the airframe, to be drawn in his hands
+"$PYTHON" -I "$Q/scripts/aces/acweapon.py" $NAME
+# the ambient occlusion of what ships, last: whatever writes an OBJ again drops it
+"$PYTHON" -I "$Q/scripts/aces/acocclusion.py" $NAME

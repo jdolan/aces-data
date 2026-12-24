@@ -1,0 +1,537 @@
+#!/usr/bin/env python3
+"""
+Converts one of mgg8's Sketchfab aircraft (a .glb) to the files aces expects of an aircraft: the airframe
+as <name>.obj, its ailerons, elevator and rudder as parts of their own with their parts in aircraft.json,
+its propeller and its spinner as propeller.obj and propeller-hub.obj, a .mat for each material, its clean
+skins, and a model.cfg. It keeps ac2obj.py's OBJ conventions. Nothing is decimated or left out.
+
+The models are alike. Their paint is a few planar textures, one to each side of the wings and the
+fuselage, with faint normal maps that mark the ribs, seams and lacing; everything else, the markings too,
+takes one colour of a palette. An aircraft's spec.py, <name>/spec.py, says what each colour is (its
+role), and where its observer's gun, cockpit and crew are. Which pieces of the painted surfaces are
+ailerons, elevator and rudder follows from their shapes and places.
+
+Each skin is given UVs of its own, every texel one place on the model (acatlas.py), and painted for its
+place: the source's paint, sampled, with its seams drawn in, or the colour its palette gives the face.
+So the weathering (acdetail.py) and the ribs (acsurfaces.py) lie where they belong, on the markings as on
+the paint about them. The flat colours of the engine, the guns and the small metal fittings each take a
+texture of one colour.
+
+They are posed standing on their wheels and skids, and are levelled to fly (spec.PITCH).
+
+Usage: python3 -I mgg8.py NAME OUT [--src DIR]
+  NAME    the aircraft, which has NAME/spec.py beside this script
+  OUT     target/aces/models/aircraft/NAME, whose aircraft.json must exist
+  --src   where the clean skins go (src/aces/aircraft/NAME of this checkout)
+The download is $ACES_SOURCES/<spec.SOURCE> (default ~/Coding/aces-sources).
+Needs numpy, scipy and Pillow.
+"""
+import argparse, collections, importlib.util, io, json, os, struct, sys
+import numpy as np
+from PIL import Image
+from scipy.sparse import coo_matrix
+from scipy.sparse.csgraph import connected_components
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+SCRIPTS = os.path.dirname(HERE)                                     # scripts/aces
+DATA = os.path.dirname(os.path.dirname(SCRIPTS))                    # this aces-data checkout
+SOURCES = os.path.expanduser(os.environ.get('ACES_SOURCES', '~/Coding/aces-sources'))
+
+sys.path.insert(0, SCRIPTS)
+import acjson
+from acatlas import Tri, atlas, bake, fail, fmt, mottle, part_list, points, prove, save_jpeg, write_mat, write_obj
+
+# ---------------------------------------------------------------------------------------------------
+# What each role is: its skin, its class in the surfaces recipe, and its finish. 'paint' samples the
+# source's paint; 'colour' takes the palette's colour; 'dial' draws an instrument's face.
+
+ROLE = {
+    'wing':          ('wings', 'ribbed', 'paint'),
+    'wing mark':     ('wings', 'ribbed', 'colour'),
+    'tail':          ('tail', 'ribbed', 'paint'),
+    'tail mark':     ('tail', 'ribbed', 'colour'),
+    'fuselage':      ('fuselage', 'fabric', 'paint'),
+    'cowl':          ('fuselage', 'metal', 'paint'),
+    'fuselage mark': ('fuselage', 'fabric', 'colour'),
+    'spinner':       ('fuselage', 'metal', 'colour'),
+    'strut':         ('fittings', 'strut', 'colour'),
+    'tyre':          ('fittings', 'tyre', 'colour'),
+    'leather':       ('fittings', 'leather', 'colour'),
+    'interior':      ('fittings', 'interior', 'colour'),
+    'radiator':      ('fittings', 'metal', 'colour'),
+    'dial':          ('dials', 'gauge', 'dial'),
+    'blade':         ('propeller', 'prop', 'colour'),
+    'iron':          ('iron', 'fittings', 'colour'),
+    'alloy':         ('alloy', 'fittings', 'colour'),
+    'brass':         ('brass', 'fittings', 'colour'),
+    'exhaust':       ('exhaust', 'fittings', 'colour'),
+    'gunmetal':      ('gun', 'gunmetal', 'colour'),
+    'observer gun':  ('parabellum', 'gunmetal', 'colour'),
+    'glass':         ('glass', None, None),
+}
+
+# Each skin's atlas: its size, its margin about each chart, in texels, and its classes, each of whose
+# charts are packed into a band of rows of their own (acatlas.atlas); or, a skin of one colour, `point`.
+SKINS = {
+    'wings': dict(size=(2048, 2048), margin=6),
+    'fuselage': dict(size=(2048, 2048), margin=4),
+    'tail': dict(size=(1024, 1024), margin=4),
+    'fittings': dict(size=(2048, 2048), margin=3),
+    'propeller': dict(size=(512, 512), margin=4),
+    'dials': dict(size=(256, 256), margin=3),
+    'parabellum': dict(size=(512, 512), margin=3),
+    'iron': dict(size=(16, 16), margin=0, point=True),
+    'alloy': dict(size=(16, 16), margin=0, point=True),
+    'brass': dict(size=(16, 16), margin=0, point=True),
+    'exhaust': dict(size=(16, 16), margin=0, point=True),
+    'gun': dict(size=(16, 16), margin=0, point=True),
+}
+TRAVEL = {'elevator': 25, 'rudder': 25, 'aileron': 18}
+# The source's seams, ribs and lacing, where its normal map tilts, are drawn into the paint this much darker.
+SEAMS = 0.16
+
+# ---------------------------------------------------------------------------------------------------
+# The source
+
+COUNT = {'SCALAR': 1, 'VEC2': 2, 'VEC3': 3, 'VEC4': 4, 'MAT4': 16}
+TYPE = {5120: np.int8, 5121: np.uint8, 5122: np.int16, 5123: np.uint16, 5125: np.uint32, 5126: np.float32}
+
+
+class Glb:
+    """A .glb: its JSON, its triangles in the game's axes (x nose, y left, z up, metres) and its images."""
+
+    def __init__(self, path):
+        data = open(path, 'rb').read()
+        off, self.js, self.binary = 12, None, b''
+        while off < len(data):
+            n, kind = struct.unpack_from('<II', data, off)
+            chunk = data[off + 8:off + 8 + n]
+            if kind == 0x4E4F534A:
+                self.js = json.loads(chunk)
+            elif kind == 0x004E4942:
+                self.binary = chunk
+            off += 8 + n
+
+    def accessor(self, i):
+        a = self.js['accessors'][i]
+        v = self.js['bufferViews'][a['bufferView']]
+        t, c = TYPE[a['componentType']], COUNT[a['type']]
+        size = t().itemsize * c
+        stride = v.get('byteStride') or size
+        raw = np.frombuffer(self.binary, np.uint8, stride * (a['count'] - 1) + size,
+                            v.get('byteOffset', 0) + a.get('byteOffset', 0))
+        rows = np.lib.stride_tricks.as_strided(raw, (a['count'], size), (stride, 1))
+        return rows.copy().view(t).reshape(a['count'], c)
+
+    def image(self, texture):
+        v = self.js['bufferViews'][self.js['images'][self.js['textures'][texture]['source']]['bufferView']]
+        data = self.binary[v.get('byteOffset', 0):v.get('byteOffset', 0) + v['byteLength']]
+        return np.array(Image.open(io.BytesIO(data)).convert('RGB'))
+
+    def meshes(self):
+        """Each primitive: its material, positions, normals, UVs (glTF's, v down) and triangles."""
+        axes = np.array([[0, 0, 1], [1, 0, 0], [0, 1, 0]], float)       # the model's z, x and y
+        out = []
+
+        def local(node):
+            if 'matrix' in node:
+                return np.array(node['matrix'], float).reshape(4, 4).T
+            m = np.eye(4)
+            x, y, z, w = node.get('rotation', (0, 0, 0, 1))
+            r = np.array([[1 - 2 * (y * y + z * z), 2 * (x * y - z * w), 2 * (x * z + y * w)],
+                          [2 * (x * y + z * w), 1 - 2 * (x * x + z * z), 2 * (y * z - x * w)],
+                          [2 * (x * z - y * w), 2 * (y * z + x * w), 1 - 2 * (x * x + y * y)]])
+            m[:3, :3] = r * np.array(node.get('scale', (1, 1, 1)))
+            m[:3, 3] = node.get('translation', (0, 0, 0))
+            return m
+
+        def walk(i, parent):
+            node = self.js['nodes'][i]
+            m = parent @ local(node)
+            for prim in self.js['meshes'][node['mesh']]['primitives'] if 'mesh' in node else ():
+                if prim.get('mode', 4) != 4 or 'indices' not in prim:
+                    fail('a primitive that is not a list of triangles')
+                at = prim['attributes']
+                p = (self.accessor(at['POSITION']) @ m[:3, :3].T + m[:3, 3]) @ axes.T
+                n = self.accessor(at['NORMAL']) @ np.linalg.inv(m[:3, :3]) @ axes.T
+                n /= np.maximum(np.linalg.norm(n, axis=1, keepdims=True), 1e-12)
+                uv = self.accessor(at['TEXCOORD_0']).astype(float)
+                idx = self.accessor(prim['indices']).astype(int).reshape(-1, 3)
+                if np.linalg.det(m[:3, :3]) < 0:
+                    idx = idx[:, [0, 2, 1]]
+                out.append((prim['material'], p, n, uv, idx))
+            for c in node.get('children', []):
+                walk(c, m)
+
+        for root in self.js['scenes'][self.js.get('scene', 0)]['nodes']:
+            walk(root, np.eye(4))
+        return out
+
+
+def read_source(glb):
+    """Every triangle: its corners (k, 3, 3), normals, source UVs, label (a paint material's name, or a
+    palette colour as #rrggbb), and the piece it is of: the faces of one label joined at their corners."""
+    materials = glb.js['materials']
+    P, N, U, label = [], [], [], []
+    for mi, p, n, uv, idx in glb.meshes():
+        m = materials[mi]
+        P.append(p[idx])
+        N.append(n[idx])
+        U.append(uv[idx])
+        if m['name'].startswith('Palette'):
+            swatches = glb.image(m['pbrMetallicRoughness']['baseColorTexture']['index'])
+            h, w = swatches.shape[:2]
+            mid = uv[idx].mean(axis=1) % 1
+            label += ['#%02x%02x%02x' % tuple(c) for c in swatches[(mid[:, 1] * h).astype(int), (mid[:, 0] * w).astype(int)]]
+        else:
+            label += [m['name']] * len(idx)
+    P, N, U, label = np.concatenate(P), np.concatenate(N), np.concatenate(U), np.array(label)
+    _, vertex = np.unique(np.round(P.reshape(-1, 3), 4), axis=0, return_inverse=True)
+    _, kind = np.unique(label, return_inverse=True)
+    _, ids = np.unique(kind.repeat(3) * (vertex.max() + 1) + vertex, return_inverse=True)
+    ids = ids.reshape(-1, 3)
+    n = ids.max() + 1
+    rows = np.concatenate([ids[:, 0], ids[:, 1]])
+    cols = np.concatenate([ids[:, 1], ids[:, 2]])
+    _, comp = connected_components(coo_matrix((np.ones(len(rows)), (rows, cols)), shape=(n, n)), directed=False)
+    return P, N, U, label, comp[ids[:, 0]]
+
+
+def sample(image, uv):
+    """An image's colour (n, 3) at glTF UVs, bilinear."""
+    h, w = image.shape[:2]
+    x, y = (uv[:, 0] % 1) * w - 0.5, (uv[:, 1] % 1) * h - 0.5
+    x0, y0 = np.floor(x).astype(int), np.floor(y).astype(int)
+    fx, fy = (x - x0)[:, None], (y - y0)[:, None]
+    at = lambda i, j: image[j % h, i % w].astype(float)
+    return ((at(x0, y0) * (1 - fx) + at(x0 + 1, y0) * fx) * (1 - fy)
+            + (at(x0, y0 + 1) * (1 - fx) + at(x0 + 1, y0 + 1) * fx) * fy)
+
+
+# ---------------------------------------------------------------------------------------------------
+# Roles
+
+def pieces(P, piece):
+    for k in np.unique(piece):
+        at = np.nonzero(piece == k)[0]
+        q = P[at].reshape(-1, 3)
+        yield at, q.min(0), q.max(0)
+
+
+def surfaces(P, label, piece, spec):
+    """The painted surfaces' pieces, sorted: each face's role among the paint ('wing', 'tail',
+    'fuselage', 'cowl'), and the control surfaces, by name, as the faces of each. An aileron is a painted
+    piece of a short chord that lies outboard on a wing; the elevator and rudder are the aftmost
+    horizontal and upright pieces."""
+    role = np.full(len(P), None, object)
+    painted = np.array([not s.startswith('#') for s in label])
+    found = [(at, lo, hi) for at, lo, hi in pieces(P, piece) if painted[at[0]]]
+    half = max(hi[1] for _, _, hi in found)
+    tail = [(at, lo, hi) for at, lo, hi in found if (lo[0] + hi[0]) / 2 < spec.TAIL_X]
+    flat = [t for t in tail if t[2][2] - t[1][2] < 0.6 * (t[2][1] - t[1][1])]
+    upright = [t for t in tail if t[2][1] - t[1][1] < 0.3]
+    elevator = min(hi[0] for _, _, hi in flat)          # the aftmost flat piece's leading edge
+    rudder = min(hi[0] for _, _, hi in upright)
+    parts = collections.defaultdict(list)
+    for at, lo, hi in found:
+        mid, size = (lo + hi) / 2, hi - lo
+        if mid[0] < spec.TAIL_X:
+            role[at] = 'tail'
+            if size[2] < 0.6 * size[1] and hi[0] < elevator + 0.05:
+                parts['elevator'] += list(at)
+            elif size[1] < 0.3 and hi[0] < rudder + 0.05:
+                parts['rudder'] += list(at)
+        elif abs(mid[1]) > 0.35 * half or size[1] > half:
+            role[at] = 'wing'
+            if abs(mid[1]) > 0.35 * half and size[0] < spec.AILERON_CHORD and size[1] < 0.7 * half:
+                name = 'aileron-' + ('left' if mid[1] > 0 else 'right')
+                parts[name + ('' if mid[2] > spec.UPPER_Z else '-2')] += list(at)
+        else:
+            role[at] = 'fuselage'
+    cowl = (role == 'fuselage') & (P[..., 0].mean(axis=1) > spec.COWL_X)
+    role[cowl] = 'cowl'
+    return role, {k: np.array(v) for k, v in parts.items()}
+
+
+def assign(P, label, piece, spec):
+    """Each face's role, and the parts: the control surfaces with the markings that lie on them."""
+    role, parts = surfaces(P, label, piece, spec)
+    centre = P.mean(axis=1)
+
+    for at, lo, hi in pieces(P, piece):
+        colour = label[at[0]]
+        if not colour.startswith('#'):
+            continue
+        mid = (lo + hi) / 2
+        what = next((r for r, test in spec.PLACES if test(colour, lo, hi, len(at))), None) or spec.COLOURS.get(colour)
+        if what is None:
+            fail('no role for the colour %s (a piece at %.2f %.2f %.2f, %d triangles)' % (colour, *mid, len(at)))
+        if what == 'marking':
+            what = ('tail mark' if mid[0] < spec.TAIL_X else
+                    'wing mark' if abs(mid[1]) > spec.WING_Y else 'fuselage mark')
+        role[at] = what
+
+    # the markings on a control surface move with it: those lying as it does, flat or upright, within its
+    # bounds
+    marks = np.nonzero(np.isin(role, ['wing mark', 'tail mark']))[0]
+    facing = np.cross(P[marks, 1] - P[marks, 0], P[marks, 2] - P[marks, 0])
+    facing /= np.maximum(np.linalg.norm(facing, axis=1, keepdims=True), 1e-12)
+    for name, faces in parts.items():
+        lo, hi = P[faces].reshape(-1, 3).min(0), P[faces].reshape(-1, 3).max(0)
+        upright = name.startswith('rudder')
+        reach = np.array((0.02, 0.06, 0.02) if upright else (0.02, 0.02, 0.12))
+        lies = np.abs(facing[:, 1 if upright else 2]) > 0.6
+        on = marks[lies & np.all((centre[marks] >= lo - reach) & (centre[marks] <= hi + reach), axis=1)]
+        parts[name] = np.concatenate([faces, on])
+    claimed = np.concatenate(list(parts.values()))
+    if len(claimed) != len(np.unique(claimed)):
+        fail('a face is claimed by two control surfaces')
+    return role, parts
+
+
+# ---------------------------------------------------------------------------------------------------
+# Hinges
+
+def hinge_line(p, along, forward=0):
+    """The line through the foremost points of p, in bands along the axis `along`, short of its ends: its
+    slope and offset in `forward`."""
+    s = p[:, along]
+    lo, hi = s.min() + 0.08 * np.ptp(s), s.max() - 0.2 * np.ptp(s)
+    at, front = [], []
+    for s0 in np.arange(lo, hi, 0.1):
+        band = p[(s >= s0) & (s < s0 + 0.1)]
+        if len(band):
+            at.append(s0 + 0.05)
+            front.append(band[:, forward].max())
+    if len(at) < 2:
+        return 0.0, float(p[:, forward].max()), (lo + hi) / 2
+    slope, offset = np.polyfit(at, front, 1)
+    return float(slope), float(offset), (lo + hi) / 2
+
+
+def hinges(P, parts):
+    """Each part's (name, driver, pivot, axis, travel), from its foremost edge."""
+    cfg = []
+    for name in sorted(parts):
+        p = P[parts[name]].reshape(-1, 3)
+        driver = name.split('-')[0]
+        t = TRAVEL[driver]
+        if driver == 'rudder':
+            slope, offset, z = hinge_line(p, 2)
+            pivot = (slope * z + offset, float(p[:, 1].mean()), z)
+            axis, travel = np.array([slope, 0.0, 1.0]), [(-1, -t), (1, t)]
+        else:
+            slope, offset, y = hinge_line(p, 1)
+            if driver == 'elevator':
+                slope, offset, y = 0.0, float(p[:, 0].max()), 0.0
+            pivot = (slope * y + offset, y, float(np.median(p[:, 2])))
+            axis = np.array([slope, 1.0, 0.0])
+            sign = 1 if 'right' in name else -1
+            travel = [(-1, -sign * t), (1, sign * t)] if driver == 'aileron' else [(-1, -t), (1, t)]
+        cfg.append((name, driver, pivot, axis / np.linalg.norm(axis), travel))
+    return cfg
+
+
+# ---------------------------------------------------------------------------------------------------
+# The observer's gun
+
+def level(P, N, faces, spec):
+    """Turns the observer's gun, stowed tilted, level and pointing ahead about its middle, in place, for
+    acweapon.py to lift; returns where his hand grips it."""
+    p = P[faces].reshape(-1, 3)
+    middle = p.mean(0)
+    _, _, axes = np.linalg.svd(p - middle, full_matrices=False)
+    d = axes[0] if axes[0][0] > 0 else -axes[0]
+    # turned about the axis square to the barrel and the nose, through the angle between them
+    ahead = np.array([1.0, 0.0, 0.0])
+    k = np.cross(d, ahead)
+    s, c = np.linalg.norm(k), float(d @ ahead)
+    k = k / max(s, 1e-12)
+    K = np.array([[0, -k[2], k[1]], [k[2], 0, -k[0]], [-k[1], k[0], 0]])
+    R = np.eye(3) + s * K + (1 - c) * (K @ K)
+    P[faces] = (P[faces] - middle) @ R.T + middle
+    N[faces] = N[faces] @ R.T
+    p = P[faces].reshape(-1, 3)
+    front = p[p[:, 0] > p[:, 0].max() - 0.05]
+    grip = (p[:, 0].min() + spec.GRIP[0], front[:, 1].mean(), front[:, 2].mean() + spec.GRIP[1])
+    print('observer gun: levelled from %.0f degrees; grip (source) %.3f %.3f %.3f, box %s .. %s' % (
+        np.degrees(np.arccos(np.clip(c, -1, 1))), *grip, np.round(p.min(0), 3), np.round(p.max(0), 3)))
+    return np.array(grip), p.min(0), p.max(0)
+
+
+# ---------------------------------------------------------------------------------------------------
+
+def load_spec(name):
+    spec = importlib.util.spec_from_file_location('spec', os.path.join(HERE, name, 'spec.py'))
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__.split('\n\n')[0])
+    ap.add_argument('name')
+    ap.add_argument('out')
+    ap.add_argument('--src')
+    args = ap.parse_args()
+    name, out = args.name, args.out
+    src = args.src or os.path.join(DATA, 'src', 'aces', 'aircraft', name)
+    spec = load_spec(name)
+    os.makedirs(out, exist_ok=True)
+    os.makedirs(src, exist_ok=True)
+    if not os.path.exists(acjson.aircraft_json(out)):
+        fail('%s has no aircraft.json to write the parts into' % out)
+
+    glb = Glb(os.path.join(SOURCES, spec.SOURCE))
+    P, N, U, label, piece = read_source(glb)
+    role, parts = assign(P, label, piece, spec)
+    # the model stands on its wheels and skid, nose up: levelled, its thrust line along x
+    c, s = np.cos(np.radians(spec.PITCH)), np.sin(np.radians(spec.PITCH))
+    R = np.array([[c, 0, s], [0, 1, 0], [-s, 0, c]])
+    P, N = P @ R.T, N @ R.T
+    P[role == 'dial'] += (spec.DIAL_PROUD, 0.0, 0.0)
+    grip, gun_lo, gun_hi = level(P, N, np.nonzero(role == 'observer gun')[0], spec)
+
+    centre = np.round((P.reshape(-1, 3).min(0) + P.reshape(-1, 3).max(0)) / 2, 4)
+    # to 0.1 mm, so that what is written reads back exactly (acatlas.prove compares to 0.1 mm)
+    P, N = np.round(P - centre, 4), np.round(N, 4)
+
+    # each face a Tri: its node the role's skin, so that acatlas charts its pieces apart; its uv the source's
+    keys = ['%s %d' % (r, k) for r, k in zip(role, piece)]
+    tris = [Tri(keys[i], role[i], ROLE[role[i]][0], P[i], N[i], U[i]) for i in range(len(P))]
+
+    # the paint, sampled, its seams drawn in; and the colour of each piece of one colour
+    paint_of, seams_of = {}, {}
+    for m in glb.js['materials']:
+        if not m['name'].startswith('Palette'):
+            paint_of[m['name']] = glb.image(m['pbrMetallicRoughness']['baseColorTexture']['index'])
+            if 'normalTexture' in m:
+                seams_of[m['name']] = glb.image(m['normalTexture']['index'])
+    dials = {}
+    for k in np.unique(piece[role == 'dial']):
+        q = P[piece == k].reshape(-1, 3)
+        dials[k] = ((q.min(0) + q.max(0)) / 2, (q[:, 1].max() - q[:, 1].min()) / 2)
+
+    colour = np.array([[int(s[k:k + 2], 16) for k in (1, 3, 5)] if s.startswith('#') else (0, 0, 0)
+                       for s in label], float)
+
+    def texels(how, p, n, at):
+        """The colour of texels of a finish at places p, with `at` their faces' source UVs and, third, which
+        face each is."""
+        face = np.rint(at[:, 2]).astype(int)
+        if how == 'colour':
+            return colour[face] * mottle(p, 0.08)[:, None]
+        if how.startswith('dial '):
+            return dial(p, *dials[int(how[5:])], int(how[5:]))
+        rgb = sample(paint_of[how], at[:, :2])
+        if how in seams_of:
+            tilt = sample(seams_of[how], at[:, :2])[:, :2] - 128
+            rgb = rgb * (1 - SEAMS * np.clip(np.hypot(*tilt.T) / 8, 0, 1))[:, None]
+        return rgb * mottle(p, 0.06)[:, None]
+
+    def finish(i):
+        """How face i is painted: the name of the paint it samples, its palette's colour, or a dial's face."""
+        kind = ROLE[role[i]][2]
+        return label[i] if kind == 'paint' else 'dial %d' % piece[i] if kind == 'dial' else 'colour'
+
+    # The UVs, each skin's own, and its paint: each texel's colour from its face's source. acatlas.bake
+    # paints by role, so each face's role to it is its finish.
+    uv = np.zeros((len(tris), 3, 2))
+    layout = {}
+    for skin, how in SKINS.items():
+        idx = [k for k, t in enumerate(tris) if t.material == skin]
+        if not idx:
+            continue
+        sub = [tris[k] for k in idx]
+        classes = sorted({ROLE[t.role][1] for t in sub})
+        u, px, scale, bands = atlas(sub, skin, dict(how, classes=classes), lambda t: ROLE[t.role][1])
+        layout[skin] = {c: list(b) for c, b in bands.items()}
+        uv[idx] = u
+        baked = [t._replace(role=finish(i)) for t, i in zip(sub, idx)]
+        at = np.array([np.column_stack([t.uv, (i, i, i)]) for t, i in zip(sub, idx)])
+        img, used = bake(baked, px, at, how['size'], texels)
+        save_jpeg(img, os.path.join(src, skin + '.jpg'))
+        save_jpeg(img, os.path.join(out, skin + '.jpg'))
+        print('wrote %s: %dx%d, %.0f%% of it used' % (skin, img.shape[1], img.shape[0], 100 * used.mean()))
+    with open(os.path.join(src, 'atlas.json'), 'w') as f:
+        json.dump(layout, f, indent=1, sort_keys=True)
+        f.write('\n')
+    glass = [k for k, t in enumerate(tris) if t.material == 'glass']
+    uv[glass] = 0.5
+
+    # the parts, and the propeller and its spinner about their hub
+    blades = [k for k, t in enumerate(tris) if t.role == 'blade']
+    spun = [k for k, t in enumerate(tris) if t.role == 'spinner']
+    bp = points([tris[k] for k in blades])
+    hub = np.round((bp.min(0) + bp.max(0)) / 2, 4)
+    hub[1] = 0.0
+    radius = float(np.max(np.linalg.norm(bp[:, 1:] - hub[1:], axis=1)))
+    cfg = hinges(P, parts)
+    lifted = set(np.concatenate(list(parts.values())).tolist())
+    airframe = [k for k in range(len(tris)) if k not in lifted and k not in set(blades) | set(spun)]
+
+    files = []
+
+    def emit(file, ks, origin, what):
+        path = os.path.join(out, file)
+        write_obj(path, name, [tris[k] for k in ks], uv[ks], origin, '%s of mgg8\'s %s by scripts/aces/aircraft/mgg8.py%s' % (
+            what, spec.TITLE, ', its hub at the origin' if np.any(origin) else ''))
+        files.append((path, origin))
+
+    emit(name + '.obj', airframe, np.zeros(3), 'The %s, less its control surfaces,' % spec.TITLE)
+    for part in sorted(parts):
+        emit(part + '.obj', sorted(parts[part].tolist()), np.zeros(3), part)
+    emit('propeller.obj', blades, hub, 'the propeller')
+    emit('propeller-hub.obj', spun, hub, 'the spinner')
+    prove(tris, files)
+    acjson.write_flat(acjson.aircraft_json(out), part_list(cfg))
+    for part, driver, pivot, axis, table in cfg:
+        print('part %s: pivot %s axis %s' % (part, ' '.join(fmt(v) for v in pivot), ' '.join(fmt(v) for v in axis)))
+
+    # the materials: each skin's (acsurfaces.py and acdetail.py write their maps and values), and glass
+    used = sorted({t.material for t in tris} - {'glass'})
+    for skin in used:
+        write_mat(out, skin, ['diffusemap aircraft/%s/%s' % (name, skin), 'roughness 1', 'hardness 1', 'specularity 1'])
+    if glass:
+        Image.new('RGBA', (16, 16), spec.GLASS).save(os.path.join(out, 'glass.png'))
+        write_mat(out, 'glass', ['diffusemap aircraft/%s/glass' % name, 'roughness 0', 'hardness 3',
+                                 'specularity 6', 'surface "blend_100"'])
+
+    eye = np.round(np.array(spec.EYE) - centre, 3) + 0.0
+    open(os.path.join(out, 'model.cfg'), 'w').write(
+        '{\n"type" "eye"\n"origin" "%s"\n}\n' % ' '.join(fmt(v) for v in eye))
+
+    # what aircraft.json takes from the model
+    print('centre (source): %s' % centre)
+    print('eye %s' % eye)
+    for what, at in spec.SEATS:
+        print('seat, %s: [%s]' % (what, ', '.join(fmt(v) for v in np.array(at) - centre)))
+    print('propeller hub [%s], radius %.3f' % (', '.join(fmt(v) for v in hub), radius))
+    print('observer gun, for acweapon.py: anchor (%s), box (%s)' % (
+        ', '.join('%.3f' % v for v in grip - centre),
+        ', '.join(str(tuple(np.round(b - centre + s * 0.01, 3).tolist())) for b, s in ((gun_lo, -1), (gun_hi, 1)))))
+    low, high = P.reshape(-1, 3).min(0), P.reshape(-1, 3).max(0)
+    print('bounds min %.3f %.3f %.3f max %.3f %.3f %.3f' % (*low, *high))
+    for r in sorted(set(role)):
+        q = P[role == r].reshape(-1, 3)
+        print('%-14s %6d  min %6.2f %6.2f %6.2f  max %6.2f %6.2f %6.2f' % (r, (role == r).sum(), *q.min(0), *q.max(0)))
+
+
+def dial(p, middle, radius, seed):
+    """An instrument's face at the places p: white, black ticks round it, a needle and a dark bezel."""
+    u, v = p[:, 1] - middle[1], p[:, 2] - middle[2]
+    r = np.hypot(u, v) / radius
+    a = np.arctan2(-u, v)                                       # clockwise from the top, seen from behind
+    rgb = np.array((214, 208, 190), float)[None].repeat(len(p), 0)
+    tick = (np.abs((a / (np.pi / 6) + 0.5) % 1 - 0.5) < 0.07) & (r > 0.58) & (r < 0.8)
+    needle = np.array([-2.0, -0.6, 0.9])[seed % 3]
+    along = np.cos(a - needle) * r
+    across = np.abs(np.sin(a - needle)) * r
+    hand = (along > -0.15) & (along < 0.7) & (across < 0.05)
+    rgb[tick | hand | (r < 0.1)] = (24, 22, 20)
+    rgb[r > 0.84] = (38, 32, 24)
+    return rgb
+
+
+if __name__ == '__main__':
+    main()

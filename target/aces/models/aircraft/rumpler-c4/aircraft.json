@@ -1,0 +1,97 @@
+{
+  // Rumpler C.IV, Mercedes D.IVa, 190 kW (260 hp), mgg8's model (target/aces/docs/models-rumpler-c4.txt): the
+  // German armed reconnaissance two-seater of early 1917, fast and high-flying for its day. Its pilot flies in
+  // front with a synchronised Spandau on the left of its engine, and its observer behind him with a Parabellum
+  // on a ring, which his mount carries. A light bomb load, which the observer dropped over the side.
+  // Published (Gray and Thetford, German Aircraft of the First World War, as Wikipedia has them, and Gray,
+  // Lamberton and Argus as Wings of Linen has them): loaded 1,530 kg, empty 1,080 kg, wing area 33.5 m^2, span
+  // 12.66 m, length 8.41 m, 171 km/h at 500 m, service ceiling 6,400 m, bombs of 100 kg, an endurance of 3.5 to
+  // 4 hours, and a climb to 1,000 m in 3 min 45 s, to 2,000 m in 8 min 24 s and to 3,000 m in 14 min 15 s.
+  // It reached the front in February 1917.
+  // Bombs: eight 12.5 kg PuW, its 100 kg. The count is an estimate.
+  // Estimated, for Flight to tune: its stall, from the Albatros C.III's by the square root of their wing
+  // loadings; its climb at sea level, a little above its mean to 1,000 m; its climbing and never-exceed speeds,
+  // its rolls and rates, its g limit, and its fuel, four hours' of its engine; and its observer's arc.
+  "title": "Rumpler C.IV",
+  "faction": "central",
+  // Empty 1,053 kg: its loaded mass less its crew, fuel, bullets and bombs (published: 1,080 kg empty).
+  "mass": 1530,
+  "emptyMass": 1053,
+  "crew": 2,
+  "bullets": 500,
+  "bombLoads": [
+    { "bomb": "12.5kg", "count": 8 }
+  ],
+  "wingArea": 33.5,
+  "bounds": { "mins": [-4.2, -4.2, -1.58], "maxs": [4.2, 4.2, 1.58] },
+  "engine": "mercedes-d4a",
+  "power": 190,
+  "fuel": 250,
+  "stallSpeed": 23.5,
+  "maxSpeed": 47.5,
+  "climbRate": 4.8,
+  "climbSpeed": 31,
+  "ceiling": 6400,
+  "vne": 66,
+  "rollRate": 50,
+  "pitchRate": 50,
+  "yawRate": 28,
+  "gLimit": 4.5,
+  "crashSpeed": 3.5,
+  "wheels": [2.3, 0, -1.582],
+  "skid": [-3.39, 0, -0.227],
+  "track": 1.9,
+  "propellers": [
+    { "model": "propeller", "hub": [4.0321, 0, 0.1129], "spin": 1, "radius": 1.552 }
+  ],
+  "guns": [
+    { "gun": "spandau", "muzzle": [2.93, 0.26, 0.69] }
+  ],
+  "mounts": [
+    // the observer, behind the pilot, with a Parabellum on a ring, which he holds (scripts/aces/acweapon.py)
+    { "gun": "parabellum", "muzzle": [0.34, 0, 0.66], "bearing": [100, 180], "elevation": [9, 75],
+      "weapon": "observer-gun.obj", "post": "observer-post.obj",
+      "tip": [0.763, -0.001, 0.102], "pivot": [0.179, -0.001, 0.076], "hang": [-25, 110],
+      "hitBoxes": [ { "mins": [0.05, -0.3, -0.1], "maxs": [0.65, 0.3, 0.9] } ] }
+  ],
+  "seats": [
+    // the pilot
+    { "origin": [1.3531, 0, 0.0345] },
+    // the observer, behind him
+    { "origin": [0.3431, 0, -0.0255], "stance": "standing" }
+  ],
+  "hitBoxes": [
+    { "zone": "pilot", "mins": [0.95, -0.35, -0.05], "maxs": [1.85, 0.35, 0.95] },
+    { "zone": "engine", "mins": [2.15, -0.5, -0.1], "maxs": [3.8, 0.45, 1.5] },
+    { "zone": "elevator", "mins": [-4.2, -1.86, 0.1], "maxs": [-3.35, 1.86, 0.3] },
+    { "zone": "rudder", "mins": [-4.2, -0.12, 0.0], "maxs": [-3.5, 0.12, 1.13] },
+    { "zone": "ailerons", "mins": [0.67, 3.6, 1.3], "maxs": [1.52, 6.32, 1.6] },
+    { "zone": "ailerons", "mins": [0.67, -6.32, 1.3], "maxs": [1.52, -3.6, 1.6] },
+    { "zone": "airframe", "mins": [-3.55, -0.46, -0.55], "maxs": [2.15, 0.46, 0.65] },
+    { "zone": "airframe", "mins": [0.67, -6.32, -0.5], "maxs": [2.72, 6.32, 1.58] }
+  ],
+  "parts": [
+    { "name": "wing-left", "model": "wing-left.obj", "break": "left", "pivot": [1.67885, 3.26077, 0.55433],
+      "rest": 1.77223, "radius": 3.36487,
+      "parts": [
+        { "name": "aileron-left", "model": "aileron-left.obj", "driver": "aileron",
+          "pivot": [1.4924, 4.8015, 1.4713], "axis": [0.0354, 0.9994, 0], "travel": [[-1, 18], [1, -18]] }
+      ] },
+    { "name": "wing-right", "model": "wing-right.obj", "break": "right",
+      "pivot": [1.67955, -3.25882, 0.55492], "rest": 1.77282, "radius": 3.36343,
+      "parts": [
+        { "name": "aileron-right", "model": "aileron-right.obj", "driver": "aileron",
+          "pivot": [1.4841, -5.1274, 1.4709], "axis": [0.0395, 0.9992, 0], "travel": [[-1, -18], [1, 18]] }
+      ] },
+    { "name": "tail", "model": "tail.obj", "break": "tail", "pivot": [-2.98916, -0.00001, 0.20824],
+      "rest": 0.43484, "radius": 1.75368,
+      "parts": [
+        { "name": "elevator", "model": "elevator.obj", "driver": "elevator", "pivot": [-3.3939, 0, 0.208],
+          "axis": [0, 1, 0], "travel": [[-1, -25], [1, 25]] },
+        { "name": "rudder", "model": "rudder.obj", "driver": "rudder", "pivot": [-3.5539, 0, 0.4758],
+          "axis": [0.0001, 0, 1], "travel": [[-1, -25], [1, 25]] }
+      ] },
+    { "name": "wheels", "model": "wheels.obj", "driver": "wheels", "pivot": [2.30005, 0, -1.1823],
+      "axis": [0, 1, 0], "radius": 0.40982 }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+	diffusemap aircraft/rumpler-c4/fittings
+	roughness 2
+	hardness 1
+	specularity 2.75
+	normalmap aircraft/rumpler-c4/fittings_norm
+	specularmap aircraft/rumpler-c4/fittings_spec
+}
