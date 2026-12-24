@@ -9,16 +9,26 @@ detail maps, the liveries and the ambient occlusion.
 
     scripts/aces/aircraft/fokker-d8/convert.sh
 
-Nothing is decimated or left out, and every triangle is proved to be in the files written. The model's
+Nothing is decimated, and every triangle but the model's cockpit tub and seat (below) is proved to be in the files
+written. The model's
 polygons, some of more than a hundred corners, are triangulated by clipping ears.
 
 Scale: the model's span is 7.72 units and its length 5.55. At 1.07 m a unit it is 8.26 m in span and
 5.94 m long, against the published 8.34 m and 5.86 m.
 
-The cockpit: the model has none but a floor plate. The Fokker Dr.I's is taken from the shipped
-fokker-dr1.obj, without its skin and rim, made 12% narrower, its eye at the middle of the D.VIII's
-rim and its floor 3 cm above the fuselage's. The fuselage is a single skin, so about the cockpit it is
-lined with its own faces turned inward. The pilot's own eye is 0.2 m above the rim, just under the wing, and 0.15 m behind its middle.
+The cockpit: the model closes its hole off with a tub, painted as the outer fabric, its floor a third of a metre
+above the belly, and a seat of its own above where the pilot sits; both are left out, and the coaming's lip
+kept. The floor, the upright aluminium firewall, the welded tubes along the fuselage's own section and the
+instrument board are built by convert.py. The seat, stick, rudder bar, throttle, compass and the hanging
+instrument are the Fokker Dr.I's, taken from the shipped fokker-dr1.obj and stood on this floor, and the
+airspeed dial and tachometer on the board are the Fokker E.III's (scripts/aces/acborrow.py). The conversion
+fails if a corner of any of it comes out through the skin. The fuselage is a single skin, so about the cockpit
+it is lined with its own faces turned inward.
+
+The printed fabric has a skin of its own (fabric), and no relief from its polygons' edges; the tail skid is the
+shared spruce (woods/spruce).
+
+The pilot's own eye is 0.2 m above the rim, just under the wing, and 0.15 m behind its middle.
 
 The paint: the factory finish of August 1918 as a model-kit review and the general practice of Fokker's
 have it: five-colour printed fabric on the fuselage and tail, olive cowling and upper decking, straight

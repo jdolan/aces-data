@@ -5,6 +5,11 @@
    "roughness": 2.0,
    "specularity": 2.0
   },
+  "fabric": {
+   "hardness": 2.0,
+   "roughness": 2.0,
+   "specularity": 1.5
+  },
   "fuselage": {
    "hardness": 2.0,
    "roughness": 2.0,
@@ -53,41 +58,52 @@
    },
    "source": "alloy.jpg"
   },
+  "fabric": {
+   "classes": {
+    "fabric": {
+     "spec_mean": 0.178,
+     "texels": 2039306,
+     "tilt_mean": 0.81,
+     "tilt_p95": 1.61
+    }
+   },
+   "source": "fabric.jpg"
+  },
   "fuselage": {
    "classes": {
     "fabric": {
-     "spec_mean": 0.179,
-     "texels": 805699,
-     "tilt_mean": 2.76,
-     "tilt_p95": 7.76
+     "spec_mean": 0.18,
+     "texels": 230485,
+     "tilt_mean": 0.78,
+     "tilt_p95": 1.6
     },
     "fittings": {
      "spec_mean": 0.5,
-     "texels": 46593,
-     "tilt_mean": 0.16,
-     "tilt_p95": 0.64
+     "texels": 59159,
+     "tilt_mean": 0.13,
+     "tilt_p95": 0.57
     },
     "interior": {
      "spec_mean": 0.299,
-     "texels": 341245,
-     "tilt_mean": 0.99,
-     "tilt_p95": 2.11
+     "texels": 541043,
+     "tilt_mean": 0.85,
+     "tilt_p95": 1.79
     },
     "metal": {
      "spec_mean": 0.55,
-     "texels": 190771,
-     "tilt_mean": 0.15,
-     "tilt_p95": 0.4
+     "texels": 302063,
+     "tilt_mean": 0.14,
+     "tilt_p95": 0.39
     },
     "strut": {
      "spec_mean": 0.3,
-     "texels": 234777,
+     "texels": 358350,
      "tilt_mean": 0.0,
      "tilt_p95": 0.0
     },
     "tyre": {
      "spec_mean": 0.1,
-     "texels": 54393,
+     "texels": 85618,
      "tilt_mean": 0.0,
      "tilt_p95": 0.0
     }
@@ -137,9 +153,9 @@
    "classes": {
     "ribbed": {
      "spec_mean": 0.18,
-     "texels": 394641,
-     "tilt_mean": 8.99,
-     "tilt_p95": 24.3
+     "texels": 1716948,
+     "tilt_mean": 8.41,
+     "tilt_p95": 24.18
     }
    },
    "source": "tail.jpg"
@@ -155,8 +171,8 @@
     "ribbed": {
      "spec_mean": 0.174,
      "texels": 147816,
-     "tilt_mean": 1.11,
-     "tilt_p95": 2.5
+     "tilt_mean": 0.75,
+     "tilt_p95": 1.58
     }
    },
    "source": "wings.jpg"

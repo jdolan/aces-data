@@ -23,6 +23,7 @@ SKINS = {
     'wings': dict(classes=from_surfaces(plywood='paint'), wear=0.25, scratches=0.3),
     # its struts and undercarriage are steel tube, painted
     'fuselage': dict(classes=from_surfaces(strut='paint')),
+    'fabric': dict(classes=from_surfaces()),
     'tail': dict(classes=from_surfaces()),
     'propeller': dict(classes=from_surfaces()),
     'iron': plain('iron'),
