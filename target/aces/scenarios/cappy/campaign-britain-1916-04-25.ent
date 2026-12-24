@@ -36,7 +36,7 @@ Drive down a Fokker, and bring the two-seater home."
 	"clouds" "0.35"
 	"cloud_base" "1600"
 	"cloud_top" "2300"
-	"cloud_seed" "19160425"
+	"cloud_seed" "425"
 }
 // the world, its landmarks, sounds and vegetation, as the map has them
 {
