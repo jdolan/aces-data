@@ -32,6 +32,8 @@ fi
 "$PYTHON" -I "$Q/scripts/aces/acwheels.py" "$WORK/acwheels" $NAME
 "$PYTHON" -I "$Q/scripts/aces/acround.py" $NAME
 "$PYTHON" -I "$Q/scripts/aces/acbreak.py" "$WORK/acbreak" $NAME
+# the cockpits' rims take leather of their own
+"$PYTHON" -I "$Q/scripts/aces/acleather.py" "$SURFACES"
 "$PYTHON" -I "$Q/scripts/aces/acsurfaces.py" build "$SURFACES"
 "$PYTHON" -I "$Q/scripts/aces/acdetail.py" classes "$DETAIL"
 "$PYTHON" -I "$Q/scripts/aces/acdetail.py" build "$DETAIL"

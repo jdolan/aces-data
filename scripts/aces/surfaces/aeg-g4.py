@@ -5,7 +5,7 @@ on the model to each texel, and packed the charts of each class into a band of r
 skins' atlas.json records the bands, which REGIONS classes by rectangle. Its source is the clean skins
 themselves: the maker's night paint, printed hexagons, laid by place."""
 import json, os
-from common import CLASSES, ridge
+from common import CLASSES, ridge, COAMING
 
 AIRCRAFT = 'aeg-g4'
 
@@ -51,13 +51,21 @@ SKINS = {
     'exhaust': skin('exhaust', 'fittings'),
 }
 
+# The three cockpits' padded rims, pieces of the fittings, in leather of their own (acleather.py): the nose
+# gunner's ring, the pilot's and the rear gunner's.
+RIMS = [dict(name='nose', material='fittings', box=((3.64, 0.28, -0.48), (4.60, 0.50, 0.48))),
+        dict(name='pilot', material='fittings', box=((1.79, 0.32, -0.51), (2.97, 0.48, 0.51))),
+        dict(name='rear', material='fittings', box=((0.39, 0.23, -0.57), (1.33, 0.43, 0.57)))]
+
 MATERIALS = [
+    COAMING,
     (r'wings|fuselage|tail(-[a-z0-9]+)?', dict(hardness=2.0, specularity=1.5)),
     (r'fittings|parabellum|iron|alloy|exhaust', dict(hardness=2.0, specularity=2.0)),
     (r'dials', dict(hardness=2.5, specularity=3.0)),
     (r'glass', dict()),
     # the engines', propellers' and guns' own, which aircraft/aeg-g4/metals.py writes whole, last: the same values
-    (r'cylinder|gunjacket|casting', dict(roughness=1.0, hardness=1.5, specularity=2.0)),
+    (r'cylinder|casting', dict(roughness=1.0, hardness=1.5, specularity=2.0)),
+    (r'gunjacket', dict(roughness=1.0, hardness=1.25, specularity=2.0)),
     (r'crankcase', dict(roughness=1.25, hardness=1.25, specularity=2.0)),
     (r'radiator', dict(roughness=1.25, hardness=1.25, specularity=2.0)),
     (r'manifold', dict(roughness=1.25, hardness=1.0, specularity=1.5)),

@@ -10,7 +10,7 @@ webs under its bearings. The other castings and fittings take casting, the same 
 steel, each a tile laid at its scale along the part. The propellers keep their texture coordinates and take a new
 picture, from where each texel is on the blade: plies of two woods, cut through by the blade's shape, the grain
 along it, and a steel plate with its bolts on the boss. The radiators, which wore the fittings' skin, take radiator: a painted shell about two
-cores of honeycomb; their caps take the shared brass, and the tyres the shared rubber. The Parabellums take gunjacket, the slotted jacket of the
+cores of honeycomb; their caps take the shared brass, and the tyres the shared rubber. The tail skid takes the shared spruce. The Parabellums take gunjacket, the slotted jacket of the
 barrel, the shared gun steel, and gunstock, the walnut of its butt and grip.
 
     metals.py
@@ -38,7 +38,8 @@ ALLOY = (50.0, 53.0, 56.0)      # cast aluminium, far darker than it looks: the 
 # The castings keep a tile of their own, the crankcase's metal: on a pipe in the sun the shared brushed aluminium
 # reads white, and the shared engine metal, a rotary's, speckled with rust.
 BLUED, CAST, BRASS, RUBBER = 'materials/gunsteel', 'casting', 'materials/brass', 'materials/rubber'
-STEEL, SHINE = (36.0, 40.0, 48.0), (60.0, 66.0, 78.0)       # the shared gun steel's colour and specular colour
+SPRUCE, WOOD_TILE = 'woods/spruce', 1.6          # the tail skid's wood, shared (woods.py), and its tile in metres
+STEEL, SHINE = (20.0, 21.0, 23.0), (56.0, 58.0, 62.0)       # the jacket's steel, as dark as the D.III's Spandau
 # A radiator, in metres: its depth along x, its height, and its width off the centre line; its cores and the slot
 # between them, each ((across, up) from its lower inner corner, half its width, half its height).
 RADIATOR = ((3.18, 3.385), (0.245, 1.075), (2.19, 2.59))
@@ -49,7 +50,7 @@ PLY = 0.02                      # a propeller's plies, in metres
 # Each material's roughness, hardness and specularity. surfaces/aeg-g4.py holds the same.
 FINISH = {
     'cylinder': (1.0, 1.5, 2.0), 'crankcase': (1.25, 1.25, 2.0), 'casting': (1.0, 1.5, 2.0), 'manifold': (1.25, 1.0, 1.5),
-    'propeller': (0.75, 1.25, 3.0), 'gunjacket': (1.0, 1.5, 2.0), 'gunstock': (1.0, 1.0, 2.5),
+    'propeller': (0.75, 1.25, 3.0), 'gunjacket': (1.0, 1.25, 2.0), 'gunstock': (1.0, 1.0, 2.5),
     'radiator': (1.25, 1.25, 2.0),
 }
 # the conversion's materials that nothing wears after this, and those of this script's that the shared ones replaced
@@ -441,6 +442,8 @@ def tile_of(material, tile=None):
     """The metres that one repeat of a material covers, along u and v: a shared material's are its own."""
     if material.startswith('materials/'):
         return SHARED[material.split('/')[1]][1]
+    if material.startswith('woods/'):
+        return (WOOD_TILE,) * 2
     return (tile or TILE,) * 2
 
 
@@ -579,6 +582,18 @@ def lay_tyres(places):
     return out
 
 
+def lay_skid(places):
+    """The tail skid, among the tail's fittings: what hangs lowest. It wore one flat orange; spruce, its grain
+    along it."""
+    out = [None] * len(places)
+    for part in pieces(places):
+        some = np.concatenate([places[i] for i in part])
+        if (some.min(0)[UP] + some.max(0)[UP]) / 2 < -0.6:
+            for i in part:
+                out[i] = (SPRUCE, box(places[i], tile_of(SPRUCE)))
+    return out
+
+
 def lay_exhaust(places):
     """The exhaust's faces: the pipes on burnt steel; the hubs' small nuts, of its colour, on blued steel; the
     radiators' caps on brass."""
@@ -676,6 +691,8 @@ def main():
         total['exhaust'] += move(path, 'exhaust', lay_exhaust)
         total['parabellum'] += move(path, 'parabellum', lay_gun, scale)
         total['fittings'] += move(path, 'fittings', lay_radiator)
+        if os.path.basename(path) == 'tail.obj':
+            total['fittings'] += move(path, 'fittings', lay_skid)
         if os.path.basename(path).startswith('wheels'):
             total['fittings'] += move(path, 'fittings', lay_tyres)
     for name in FLAT:

@@ -52,7 +52,13 @@ EYE = (2.55, -0.12, 2.05)
 SEATS = [('the pilot', (2.70, -0.12, 1.28)), ('the nose gunner, standing at his ring', (4.45, 0.0, 1.42)),
          ('the rear gunner, standing at his ring', (1.15, 0.0, 1.37))]
 
-GLASS = (200, 215, 225, 50)     # the windscreen's
+# The windscreen's, as the fleet's screen_glass, and fainter: it is a slab, seen through both its faces.
+GLASS = (211, 209, 228, 18)
+
+# The source's pale rib tapes, kept faint: whole, they read as white stripes on the night's dark fabric.
+TAPES = 0.3
+# The wings, 155 square metres of them, on a larger atlas.
+SKINS = dict(wings=dict(size=(4096, 4096), margin=12))
 
 # The source paints the cockpits' inside the night's black; bare wood and canvas, as they were.
 PAINT = {'tub': '#5c4830'}
