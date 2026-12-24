@@ -31,8 +31,8 @@
   "yawRate": 25,
   "gLimit": 4,
   "crashSpeed": 3.5,
-  // How many Camels' gunfire the aircraft itself takes, never the man in it; not a published figure (its ground is a page that was opened): flew on one engine, but was withdrawn from day bombing in the autumn of 1916 for its losses; a Camel is 1.
-  "robustness": 0.9,
+  // A scale of how much gunfire the aircraft itself takes, never the man in it, on which the Camel is 1.35; not a published figure (its ground is a page that was opened): flew on one engine, but was withdrawn from day bombing in the autumn of 1916 for its losses.
+  "robustness": 0.8,
   "wheels": [2.73, 0, -1.59],
   "skid": [-2.75, 0, -0.66],
   "track": 3.8,

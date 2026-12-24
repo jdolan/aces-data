@@ -51,8 +51,8 @@
   "yawRate": 28,
   "gLimit": 5,
   "crashSpeed": 4,
-  // How many Camels' gunfire the aircraft itself takes, never the man in it; not a published figure (its ground is a page that was opened): a B.E.2c with a big tank where the front cockpit was; withdrawn in March 1917 as too vulnerable (its Wikipedia article); a Camel is 1.
-  "robustness": 0.9,
+  // A scale of how much gunfire the aircraft itself takes, never the man in it, on which the Camel is 1.35; not a published figure (its ground is a page that was opened): a B.E.2c with a big tank where the front cockpit was; withdrawn in March 1917 as too vulnerable (its Wikipedia article).
+  "robustness": 0.95,
   "wheels": [2.463, 0, -1.731],
   "skid": [-2.323, 0, -1.184],
   "track": 1.5,

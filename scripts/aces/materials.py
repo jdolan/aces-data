@@ -30,6 +30,7 @@ FINISH = {
     'aluminium':  ((0.54, 2.05, 2.75), (1.0, 0.25)),    # brushed
     'steel':      ((0.38, 4.37, 2.07), (0.15, 0.15)),   # bare steel fittings, bright
     'engine':     ((1.49, 2.43, 2.75), (0.5, 0.5)),     # dark cast and turned metal
+    'casting':    ((1.0, 1.5, 2.0), (0.25, 0.25)),      # cast aluminium, the AEG's: pipes and fittings
     'copper':     ((1.25, 1.5, 2.0), (0.15, 0.15)),
     'gunsteel':   ((0.7, 1.5, 2.0), (0.25, 0.25)),      # blued steel, the guns'
     'enamel':     ((1.0, 1.5, 2.0), (0.25, 0.25)),      # black, on engine castings
@@ -68,6 +69,11 @@ def write():
     broad, streak = noise(shape, 14, 1915), noise(shape, (1.5, 12), 1916)
     computed('gunsteel', flat((36.0, 40.0, 48.0), 1 + 0.035 * broad + 0.02 * streak), 0.04 * streak,
              flat((60.0, 66.0, 78.0), 1 + 0.05 * broad + 0.04 * streak), 188 + 3 * broad)
+    # a sand casting's skin, far darker than it looks in the sun: clouded, a soft mottle, a faint streak along u
+    wide = (512, 512)
+    broad, mottle, streak = noise(wide, 30, 1925), noise(wide, 4.0, 1926), noise(wide, (3, 30), 1927)
+    computed('casting', flat((50.0, 53.0, 56.0), 1 + 0.05 * broad + 0.012 * mottle + 0.03 * streak), 0.2 * mottle,
+             66 * (1 + 0.08 * broad + 0.03 * mottle), 168 + 8 * broad)
     fine, broad = noise(shape, 1.0, 1919), noise(shape, 30, 1920)
     computed('enamel', flat((27.0, 26.0, 24.0), 1 + 0.03 * fine + 0.1 * broad), 0.05 * fine,
              52 * (1 + 0.1 * broad), 205)

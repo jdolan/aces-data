@@ -34,8 +34,8 @@
   "yawRate": 35,
   "gLimit": 5,
   "crashSpeed": 4,
-  // How many Camels' gunfire the aircraft itself takes, never the man in it; not a published figure (a judgement): plywood-skinned fuselage, no spanwise wires; nothing on damage found; a Camel is 1.
-  "robustness": 1,
+  // A scale of how much gunfire the aircraft itself takes, never the man in it, on which the Camel is 1.35; not a published figure (a judgement): plywood-skinned fuselage, no spanwise wires; nothing on damage found.
+  "robustness": 1.05,
   "wheels": [2.74, 0, -1.69],
   "skid": [-2.97, 0, -0.58],
   "track": 1.66,

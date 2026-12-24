@@ -34,8 +34,8 @@
   "yawRate": 33,
   "gLimit": 5,
   "crashSpeed": 4,
-  // How many Camels' gunfire the aircraft itself takes, never the man in it; not a published figure (its ground is a page that was opened): a plywood semi-monocoque fuselage, lighter and stronger than the box girder before it; a Camel is 1.
-  "robustness": 1.1,
+  // A scale of how much gunfire the aircraft itself takes, never the man in it, on which the Camel is 1.35; not a published figure (its ground is a page that was opened): a plywood semi-monocoque fuselage, lighter and stronger than the box girder before it.
+  "robustness": 1.15,
   "wheels": [2.245, 0, -1.378],
   "skid": [-3.112, 0, -0.484],
   "track": 1.7,
