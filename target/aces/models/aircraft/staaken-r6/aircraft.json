@@ -43,8 +43,8 @@
   "yawRate": 10,
   "gLimit": 2.5,
   "crashSpeed": 3,
-  // How many Camels' gunfire the aircraft itself takes, never the man in it; not a published figure (a judgement): an 11.8 t wooden giant: 30 sorties over Britain and none lost to combat; by its mass as a square root; a Camel is 1.
-  "robustness": 4.5,
+  // How many Camels' gunfire the aircraft itself takes, never the man in it; not a published figure (a judgement): an 11.8 t wooden giant: 30 sorties over Britain and none lost to combat; by its mass as a square root; a Camel is 1.35.
+  "robustness": 4.4,
   // main bogies of eight wheels beneath each nacelle, and a skid under the tail: its nose wheels stand clear
   "wheels": [4.37, 0, -3.137],
   "skid": [-9.48, 0, -1.195],
