@@ -5,8 +5,13 @@
    "roughness": 2.0,
    "specularity": 2.0
   },
-  "crankcase": {
+  "casting": {
    "hardness": 1.5,
+   "roughness": 1.0,
+   "specularity": 2.0
+  },
+  "crankcase": {
+   "hardness": 1.25,
    "roughness": 1.25,
    "specularity": 2.0
   },
@@ -199,8 +204,8 @@
     "ribbed": {
      "spec_mean": 0.177,
      "texels": 589677,
-     "tilt_mean": 6.36,
-     "tilt_p95": 26.61
+     "tilt_mean": 4.48,
+     "tilt_p95": 18.02
     }
    },
    "source": "tail.jpg"
@@ -210,8 +215,8 @@
     "ribbed": {
      "spec_mean": 0.176,
      "texels": 2188936,
-     "tilt_mean": 8.76,
-     "tilt_p95": 27.31
+     "tilt_mean": 6.07,
+     "tilt_p95": 18.81
     }
    },
    "source": "wings.jpg"

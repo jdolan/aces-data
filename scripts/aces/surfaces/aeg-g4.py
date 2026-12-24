@@ -33,7 +33,9 @@ def skin(name, cls, **kw):
 
 
 # The wings' ribs, fore and aft, every 0.34 m, mirrored about the centre line, where the maker paints them.
-RIBS = dict(span='z', mirror=True, spacing=0.34, offset=0.17)
+# The paint marks each with a pale tape already, so their relief is softer than the fleet's: both together read
+# as stripes.
+RIBS = dict(span='z', mirror=True, spacing=0.34, offset=0.17, scale=0.65)
 
 SKINS = {
     'wings': skin('wings', 'ribbed', ribs=[ridge(ROUGHNESS, name='wings', objects=r'^wings$', **RIBS)]),
@@ -56,7 +58,7 @@ MATERIALS = [
     (r'glass', dict()),
     # the engines', propellers' and guns' own, which aircraft/aeg-g4/metals.py writes whole, last: the same values
     (r'cylinder|gunjacket|casting', dict(roughness=1.0, hardness=1.5, specularity=2.0)),
-    (r'crankcase', dict(roughness=1.25, hardness=1.5, specularity=2.0)),
+    (r'crankcase', dict(roughness=1.25, hardness=1.25, specularity=2.0)),
     (r'radiator', dict(roughness=1.25, hardness=1.25, specularity=2.0)),
     (r'manifold', dict(roughness=1.25, hardness=1.0, specularity=1.5)),
     (r'gunstock', dict(roughness=1.0, hardness=1.0, specularity=2.5)),

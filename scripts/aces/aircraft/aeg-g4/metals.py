@@ -48,7 +48,7 @@ PLY = 0.02                      # a propeller's plies, in metres
 
 # Each material's roughness, hardness and specularity. surfaces/aeg-g4.py holds the same.
 FINISH = {
-    'cylinder': (1.0, 1.5, 2.0), 'crankcase': (1.25, 1.5, 2.0), 'casting': (1.0, 1.5, 2.0), 'manifold': (1.25, 1.0, 1.5),
+    'cylinder': (1.0, 1.5, 2.0), 'crankcase': (1.25, 1.25, 2.0), 'casting': (1.0, 1.5, 2.0), 'manifold': (1.25, 1.0, 1.5),
     'propeller': (0.75, 1.25, 3.0), 'gunjacket': (1.0, 1.5, 2.0), 'gunstock': (1.0, 1.0, 2.5),
     'radiator': (1.25, 1.25, 2.0),
 }
