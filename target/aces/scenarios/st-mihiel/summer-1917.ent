@@ -8,9 +8,9 @@
 // A summer evening, the sun low over the heights of the Meuse, and a light wind from the west.
 //
 // - The Entente: the Nieuport 17, the SPAD S.VII and the SPAD S.XIII, which reached the escadrilles that summer; and the
-//   Caudron G.4.
-// - The Central Powers: the Albatros D.III and D.Va; the Pfalz D.III, which reached the front that August; the Halberstadt D.III,
-//   which stayed longest on the quiet sectors; the Albatros C.III; and the Rumpler C.IV.
+//   Caudron G.4 and the Sopwith 1 1/2 Strutter.
+// - The Central Powers: the Albatros D.III and D.Va; the Pfalz D.III, which reached the front that August; the Halberstadt
+//   D.III, which stayed longest on the quiet sectors; the Albatros C.III and the Rumpler C.IV; and the AEG G.IV.
 //
 // Mission, Balloon Bust: the kite balloons, two to a team, are its members, each worth 5 objective points when an enemy pilot
 // downs it; four complete it.
@@ -520,7 +520,7 @@ Four completes the objective; 20 objective points ends the match."
 	"origin" "-8062.5 -7312.5 224.18"
 	"mins" "-375 -187.5 -5"
 	"maxs" "375 187.5 25"
-	"aircraft" "caudron-g4 nieuport-17"
+	"aircraft" "caudron-g4 nieuport-17 sopwith-strutter"
 }
 
 {

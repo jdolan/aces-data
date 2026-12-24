@@ -6,8 +6,9 @@
 //
 // A winter afternoon near dusk, the light failing, with snow in the air and a low cloud, the wind from the east.
 //
-// - The Entente: the SPAD S.VII, the Nieuport 17, and the Caudron G.4.
-// - The Central Powers: the Albatros D.I and D.III, the Halberstadt D.III, the Albatros C.III and the Albatros B.II.
+// - The Entente: the SPAD S.VII, the Nieuport 17, the Caudron G.4 and the Sopwith 1 1/2 Strutter.
+// - The Central Powers: the Albatros D.I and D.III, the Halberstadt D.III, the Albatros C.III and B.II, the Rumpler C.IV
+//   and the AEG G.IV.
 //
 // Mission, Aerodrome Raid: each team sends a two-seater on a sortie, which spots from the lines, and then bombs the other's
 // field: the Albatros C.III from Mangiennes to Dugny, and the Caudron G.4 from Souilly to Brieulles. Bombing a field counts
@@ -394,7 +395,7 @@ Two complete the objective; 10 objective points ends the match."
 	"origin" "-4312.5 -375 198"
 	"mins" "-375 -187.5 -5"
 	"maxs" "375 187.5 25"
-	"aircraft" "caudron-g4 nieuport-17"
+	"aircraft" "caudron-g4 nieuport-17 sopwith-strutter"
 	"objective" "Aerodrome Raid"
 }
 
@@ -494,7 +495,7 @@ Two complete the objective; 10 objective points ends the match."
 	"origin" "-3562.5 2062.5 306"
 	"mins" "-375 -187.5 -5"
 	"maxs" "375 187.5 25"
-	"aircraft" "caudron-g4 spad-s7"
+	"aircraft" "caudron-g4 spad-s7 sopwith-strutter"
 	"objective" "Aerodrome Raid"
 }
 

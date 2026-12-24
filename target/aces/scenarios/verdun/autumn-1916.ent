@@ -11,7 +11,7 @@
 // two-seaters, which take off and climb to their work; the air start keeps fighters alone, already up on patrol.
 //
 // - The Entente: the Nieuport 17 and the SPAD S.VII, of the French escadrilles; the Airco DH.2, which stands in for the
-//   other scouts; and the Caudron G.4, the French two-seater.
+//   other scouts; and the Caudron G.4 and the Sopwith 1 1/2 Strutter, the French two-seaters.
 // - The Central Powers: the Albatros D.I, and the Halberstadt D.III, which stands in for the D.II; and the Albatros B.II,
 //   which stands in for the two-seaters.
 //
@@ -444,7 +444,7 @@ The first team to 40 objective points wins. Kills count toward your score, not t
 	"origin" "-4312.5 -375 198"
 	"mins" "-375 -187.5 -5"
 	"maxs" "375 187.5 25"
-	"aircraft" "caudron-g4 nieuport-17"
+	"aircraft" "caudron-g4 nieuport-17 sopwith-strutter"
 }
 
 {
@@ -543,7 +543,7 @@ The first team to 40 objective points wins. Kills count toward your score, not t
 	"origin" "-3562.5 2062.5 306"
 	"mins" "-375 -187.5 -5"
 	"maxs" "375 187.5 25"
-	"aircraft" "caudron-g4 spad-s7 airco-dh2"
+	"aircraft" "caudron-g4 spad-s7 airco-dh2 sopwith-strutter"
 }
 
 {

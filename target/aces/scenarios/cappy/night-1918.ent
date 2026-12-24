@@ -23,10 +23,10 @@
 // fighter, already up on patrol as the raid comes: so that the bots fly both.
 //
 // - The Entente: the Handley Page O/400, the night bomber, from the field; and the Sopwith Camel,
-//   No. 151 Squadron's night fighter, aloft.
-// - The Central Powers: the Gotha G.V, the night bomber, from the field; and the Fokker D.VII, the
-//   Jastas' fighter of 1918, aloft. The Germans had no squadron of night fighters to match No. 151's,
-//   and the D.VII stands in for the few that flew at night.
+//   No. 151 Squadron's night fighter, and the Sopwith Snipe, which reached the front at the end of that August, aloft.
+// - The Central Powers: the Gotha G.V, the night bomber, with the Staaken R.VI and the AEG G.IV, from the field; and the
+//   Fokker D.VII, the Jastas' fighter of 1918, aloft. The Germans had no squadron of night fighters to match No. 151's, and
+//   the D.VII stands in for the few that flew at night.
 //
 // Mission objectives that would suit it (see GitHub issue #1229; none is built yet): bombing the
 // other side's aerodrome by night, and intercepting the raid; recon by moonlight least.
@@ -69,7 +69,7 @@ Closing two completes the objective; 20 objective points ends the match."
 	"targetname" "air_chuignes"
 	"name" "Air start near Chuignes"
 	"origin" "-4600 60 1500"
-	"aircraft" "sopwith-camel"
+	"aircraft" "sopwith-camel sopwith-snipe"
 	"objective" "Aerodrome Raid"
 }
 
@@ -1095,7 +1095,7 @@ Closing two completes the objective; 20 objective points ends the match."
 	"origin" "5346.5 -7005.8 562"
 	"mins" "-368.73 -184.36 -5"
 	"maxs" "368.73 184.36 25"
-	"aircraft" "gotha-g5 aeg-g4"
+	"aircraft" "gotha-g5 aeg-g4 staaken-r6"
 }
 
 {

@@ -7,9 +7,10 @@
 //
 // A winter night under a full moon, snow on the Woevre.
 //
-// - The Entente: the Handley Page O/400, which stands in for the O/100 of the 41st Wing; the Caproni Ca.3; the Sopwith Camel,
-//   the SPAD S.VII and S.XIII, and the Nieuport 17.
-// - The Central Powers: the Gotha G.V; the Albatros D.Va and C.III, the Rumpler C.IV, the Pfalz D.III and the Fokker Dr.I.
+// - The Entente: the Handley Page O/400, which stands in for the O/100 of the 41st Wing; the Caproni Ca.3; the Sopwith
+//   Camel, the SPAD S.VII and S.XIII, and the Nieuport 17.
+// - The Central Powers: the Gotha G.V, the Staaken R.VI and the AEG G.IV; the Albatros D.Va and C.III, the Rumpler
+//   C.IV, the Pfalz D.III and the Fokker Dr.I.
 //
 // Mission, Aerodrome Raid by night: each team sends its bombers, which spot from the lines and then bomb the other's fields: the
 // Handley Pages from Han-sur-Meuse to Buxieres, the Caproni from Bouconville to Richecourt, and the Gothas from Nonsard to
@@ -902,7 +903,7 @@ Two complete the objective; 10 objective points ends the match."
 	"origin" "7125 1875 228.78"
 	"mins" "-375 -187.5 -5"
 	"maxs" "375 187.5 25"
-	"aircraft" "gotha-g5 albatros-d5 aeg-g4"
+	"aircraft" "gotha-g5 albatros-d5 aeg-g4 staaken-r6"
 	"objective" "Aerodrome Raid"
 }
 

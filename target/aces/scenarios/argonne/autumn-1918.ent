@@ -8,8 +8,8 @@
 // A cold autumn afternoon, fair, the wind from the northwest.
 //
 // - The Entente: the SPAD S.XIII, the Nieuport 28, of the American pursuit squadrons, and the Breguet 14.
-// - The Central Powers: the Fokker D.VII, and the D.VIIF; the Fokker Dr.I; the Siemens-Schuckert D.IV; the Albatros C.III; and the
-//   Gotha G.V.
+// - The Central Powers: the Fokker D.VII, and the D.VIIF; the Fokker Dr.I; the Siemens-Schuckert D.IV; the Albatros C.III;
+//   and the Gotha G.V, the Staaken R.VI and the AEG G.IV; and the Rumpler C.IV.
 //
 // Mission, War on the Western Front: the kite balloons, two to a team; two combat air patrols over the lines, each held for a
 // minute by the team with more aircraft in it; and the aerodromes, which a team bombs, as the Breguets and the Gothas do, in pairs.
@@ -961,7 +961,7 @@ The first team to 40 objective points wins. Kills count toward your score, not t
 	"origin" "-4125 7312.5 176.37"
 	"mins" "-187.5 -375 -5"
 	"maxs" "187.5 375 25"
-	"aircraft" "rumpler-c4 albatros-c3 gotha-g5 fokker-d7 aeg-g4"
+	"aircraft" "rumpler-c4 albatros-c3 gotha-g5 fokker-d7 aeg-g4 staaken-r6"
 	"objective" "Aerodrome Raid"
 }
 

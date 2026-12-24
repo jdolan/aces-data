@@ -447,10 +447,10 @@ if MAP == 'vosges':
 //
 // A winter morning, the air cold and still, with snow in the air and a high cloud.
 //
-// - The Entente: the Caudron G.3, and the Caudron G.4, the French twin-engined bomber and observer; and the Nieuport 11, which
-//   stands in for the first scouts.
-// - The Central Powers: the Fokker E.III, the first German fighter in numbers; the Albatros C.III, which stands in for the armed
-//   two-seaters; and the Albatros B.II.
+// - The Entente: the Caudron G.3, and the Caudron G.4, the French twin-engined bomber and observer; and the Nieuport 11,
+//   which stands in for the first scouts.
+// - The Central Powers: the Fokker E.III, the first German fighter in numbers; the Albatros C.III, which stands in for the
+//   armed two-seaters; and the Albatros B.II.
 //
 // Mission, Combat Patrol: two combat air patrols hang over the lines, each held for a minute by the team with more aircraft in
 // it; each minute held counts toward the objective, and six complete it.
@@ -475,10 +475,10 @@ if MAP == 'vosges':
 //
 // A dawn in July, the air cool and clear, the wind light from the west.
 //
-// - The Entente: the Nieuport 11, and the Nieuport 17; the Caudron G.4; and the SPAD S.VII, which reached the escadrilles
-//   that autumn.
-// - The Central Powers: the Fokker E.III; the Halberstadt D.III, which stands in for the new scouts; the Albatros C.III; and the
-//   Albatros B.II.
+// - The Entente: the Nieuport 11, and the Nieuport 17; the Caudron G.4 and the Sopwith 1 1/2 Strutter; and the SPAD S.VII,
+//   which reached the escadrilles that autumn.
+// - The Central Powers: the Fokker E.III; the Halberstadt D.III, which stands in for the new scouts; the Albatros C.III;
+//   and the Albatros B.II.
 //
 // Mission, Balloon Bust: the kite balloons, two to a team, are its members, each worth 5 objective points when an enemy pilot
 // downs it; four complete it.
@@ -490,7 +490,7 @@ if MAP == 'vosges':
         objectives=[('Balloon Bust', 4)],
         balloons=[(1, .3, 1200, 'Balloon Bust'), (1, .7, 1200, 'Balloon Bust'), (2, .3, 1200, 'Balloon Bust'), (2, .7, 1200, 'Balloon Bust')],
         air=('nieuport-17 nieuport-11', 'fokker-e3 halberstadt-d3'),
-        keep={'f1': 'nieuport-17 nieuport-11', 'f2': 'nieuport-17', 'f3': 'caudron-g4 nieuport-11', 'f4': 'caudron-g4 spad-s7',
+        keep={'f1': 'nieuport-17 nieuport-11', 'f2': 'nieuport-17', 'f3': 'caudron-g4 nieuport-11 sopwith-strutter', 'f4': 'caudron-g4 spad-s7 sopwith-strutter',
               'g1': 'fokker-e3', 'g2': 'fokker-e3 halberstadt-d3', 'g3': 'albatros-c3 fokker-e3', 'g4': 'albatros-b2 albatros-c3 halberstadt-d3'}))
     fl = raid('c3', 'g3', 'f1', 'albatros-c3', 1, 150) + raid('br', 'f3', 'g1', 'breguet-14', 2, 210)
     SPECS.append(dict(name='autumn-1917', guns=False,
@@ -503,8 +503,10 @@ if MAP == 'vosges':
 //
 // A bright autumn morning, the wind from the west, with a scattering of cloud.
 //
-// - The Entente: the SPAD S.VII and the SPAD S.XIII; the Nieuport 17; and the Breguet 14, the French day bomber.
-// - The Central Powers: the Albatros D.III and D.Va; the Pfalz D.III; and the Albatros C.III.
+// - The Entente: the SPAD S.VII and the SPAD S.XIII; the Nieuport 17; and the Breguet 14, the French day bomber; and the
+//   Sopwith 1 1/2 Strutter.
+// - The Central Powers: the Albatros D.III and D.Va; the Pfalz D.III; the Albatros C.III and the Rumpler C.IV; and the AEG
+//   G.IV.
 //
 // Mission, Aerodrome Raid: each team sends a two-seater, which spots from the lines and then bombs the other's field: the
 // Albatros C.III from Ensisheim to Thann, and the Breguet 14 from Dannemarie to Cernay. Bombing a field counts toward the
@@ -516,7 +518,7 @@ if MAP == 'vosges':
                ('season', 'autumn'), ('time', '09:30')] + wind(4, 0, 2, 1) + sky(0.35, 1900, 2500, 1917) + [('ai', 'Fonck Madon Guynemer Richthofen Bolle')],
         objectives=[('Aerodrome Raid', 2)], fieldObjective='Aerodrome Raid', flights=fl,
         air=('spad-s7 spad-s13', 'albatros-d5 pfalz-d3'),
-        keep={'f1': 'spad-s13 spad-s7', 'f2': 'spad-s13 nieuport-17', 'f3': 'breguet-14 spad-s7', 'f4': 'breguet-14 nieuport-17',
+        keep={'f1': 'spad-s13 spad-s7', 'f2': 'spad-s13 nieuport-17', 'f3': 'breguet-14 spad-s7 sopwith-strutter', 'f4': 'breguet-14 nieuport-17 sopwith-strutter',
               'g1': 'albatros-d5 albatros-d3', 'g2': 'albatros-d5 pfalz-d3', 'g3': 'rumpler-c4 albatros-c3 pfalz-d3', 'g4': 'rumpler-c4 albatros-c3 albatros-d3 aeg-g4'}))
     fs = raid('br', 'f3', 'g1', 'breguet-14', 2, 120) + raid('go', 'g4', 'f1', 'gotha-g5', 2, 150)
     SPECS.append(dict(name='summer-1918', guns=True,
@@ -531,7 +533,7 @@ if MAP == 'vosges':
 //
 // - The Entente: the SPAD S.XIII, and the Breguet 14; the Nieuport 28 stands in for the second line.
 // - The Central Powers: the Fokker D.VII, and the D.VIIF; the Fokker Dr.I; the Siemens-Schuckert D.IV, which flew from the
-//   summer; the Albatros C.III; and the Gotha G.V.
+//   summer; the Albatros C.III and the Rumpler C.IV; and the Gotha G.V, the Staaken R.VI and the AEG G.IV.
 //
 // Mission, War on the Western Front: the kite balloons, two to a team; two combat air patrols over the lines, each held for a
 // minute by the team with more aircraft in it; and the aerodromes, which a team bombs, as the Breguets of the French and the Gothas
@@ -546,7 +548,7 @@ if MAP == 'vosges':
         balloons=[(1, .3, 1200, 'Balloon Bust'), (1, .7, 1200, 'Balloon Bust'), (2, .3, 1200, 'Balloon Bust'), (2, .7, 1200, 'Balloon Bust')],
         air=('spad-s13 nieuport-28', 'fokker-d7 fokker-d7f'), fieldObjective='Aerodrome Raid', flights=fs,
         keep={'f1': 'spad-s13 nieuport-28', 'f2': 'spad-s13', 'f3': 'breguet-14 spad-s13', 'f4': 'breguet-14 nieuport-28',
-              'g1': 'fokker-d7 fokker-d8', 'g2': 'fokker-d7 fokker-d7f', 'g3': 'fokker-dr1 siemens-schuckert-d4 fokker-d8', 'g4': 'rumpler-c4 albatros-c3 gotha-g5 fokker-d7 aeg-g4'}))
+              'g1': 'fokker-d7 fokker-d8', 'g2': 'fokker-d7 fokker-d7f', 'g3': 'fokker-dr1 siemens-schuckert-d4 fokker-d8', 'g4': 'rumpler-c4 albatros-c3 gotha-g5 fokker-d7 aeg-g4 staaken-r6'}))
 elif MAP == 'argonne':
     SPECS.append(dict(name='spring-1915', guns=False,
         header='''// Argonne, spring 1915: a scenario on argonne.
@@ -558,8 +560,8 @@ elif MAP == 'argonne':
 //
 // A spring morning, the air clear and cool, the wind from the west.
 //
-// - The Entente: the Caudron G.3; the Caudron G.4, which reached the front that November and stands in for the Voisin III, the bomber of
-//   the spring; and the Bristol Scout.
+// - The Entente: the Caudron G.3; the Caudron G.4, which reached the front that November and stands in for the Voisin III,
+//   the bomber of the spring; and the Bristol Scout.
 // - The Central Powers: the Albatros B.II; and the Fokker E.III, which stands in for the first scouts.
 //
 // Mission, Balloon Bust: the kite balloons, two to a team, are its members, each worth 5 objective points when an enemy pilot
@@ -584,8 +586,8 @@ elif MAP == 'argonne':
 //
 // A clear autumn morning, the wind from the west.
 //
-// - The Entente: the Nieuport 17 and the SPAD S.VII, of the French escadrilles; the Airco DH.2, which stands in for the other scouts;
-//   and the Caudron G.4.
+// - The Entente: the Nieuport 17 and the SPAD S.VII, of the French escadrilles; the Airco DH.2, which stands in for the
+//   other scouts; the Caudron G.4; and the Sopwith 1 1/2 Strutter, which the French built in thousands.
 // - The Central Powers: the Albatros D.I, and the Halberstadt D.III; and the Albatros C.III and the Albatros B.II.
 //
 // Mission, Combat Patrol: two combat air patrols hang over the lines, each held for a minute by the team with more aircraft
@@ -599,7 +601,7 @@ elif MAP == 'argonne':
         caps=[('West patrol', .3, 'Combat Patrol'), ('East patrol', .7, 'Combat Patrol')],
         balloons=[(1, .4, 1200, 'Balloon Bust'), (1, .8, 1200, 'Balloon Bust'), (2, .4, 1200, 'Balloon Bust'), (2, .8, 1200, 'Balloon Bust')],
         air=('nieuport-17 spad-s7', 'albatros-d1 halberstadt-d3'),
-        keep={'f1': 'nieuport-17 airco-dh2', 'f2': 'spad-s7 nieuport-17', 'f3': 'caudron-g4 nieuport-17', 'f4': 'caudron-g4 spad-s7',
+        keep={'f1': 'nieuport-17 airco-dh2', 'f2': 'spad-s7 nieuport-17', 'f3': 'caudron-g4 nieuport-17 sopwith-strutter', 'f4': 'caudron-g4 spad-s7 sopwith-strutter',
               'g1': 'albatros-d1', 'g2': 'albatros-d1 halberstadt-d3', 'g3': 'albatros-c3 albatros-d1', 'g4': 'albatros-b2 albatros-c3 halberstadt-d3'}))
     fl = raid('c3', 'g3', 'f1', 'albatros-c3', 1, 150) + raid('br', 'f3', 'g1', 'breguet-14', 2, 210)
     SPECS.append(dict(name='summer-1917', guns=False,
@@ -612,8 +614,10 @@ elif MAP == 'argonne':
 //
 // A bright summer morning, the wind from the west, with a scattering of cloud.
 //
-// - The Entente: the SPAD S.VII and the SPAD S.XIII; the Nieuport 17; and the Breguet 14.
-// - The Central Powers: the Albatros D.III and D.Va; the Pfalz D.III; and the Albatros C.III.
+// - The Entente: the SPAD S.VII and the SPAD S.XIII; the Nieuport 17; the Breguet 14; and the Sopwith 1 1/2 Strutter, in
+//   its last year with the French.
+// - The Central Powers: the Albatros D.III and D.Va; the Pfalz D.III; the Albatros C.III and the Rumpler C.IV; and the AEG
+//   G.IV.
 //
 // Mission, Aerodrome Raid: each team sends a two-seater, which spots from the lines and then bombs the other's field: the
 // Albatros C.III from Vouziers to Les Islettes, and the Breguet 14 from Clermont-en-Argonne to Binarville. Bombing a field counts
@@ -625,7 +629,7 @@ elif MAP == 'argonne':
                ('season', 'summer'), ('time', '09:30')] + wind(4, 0, 2, 1) + sky(0.35, 1900, 2500, 1917) + [('ai', 'Fonck Madon Guynemer Richthofen Bolle')],
         objectives=[('Aerodrome Raid', 2)], fieldObjective='Aerodrome Raid', flights=fl,
         air=('spad-s7 spad-s13', 'albatros-d5 pfalz-d3'),
-        keep={'f1': 'spad-s13 spad-s7', 'f2': 'spad-s13 nieuport-17', 'f3': 'breguet-14 spad-s7', 'f4': 'breguet-14 nieuport-17',
+        keep={'f1': 'spad-s13 spad-s7', 'f2': 'spad-s13 nieuport-17', 'f3': 'breguet-14 spad-s7 sopwith-strutter', 'f4': 'breguet-14 nieuport-17 sopwith-strutter',
               'g1': 'albatros-d5 albatros-d3', 'g2': 'albatros-d5 pfalz-d3', 'g3': 'rumpler-c4 albatros-c3 pfalz-d3', 'g4': 'rumpler-c4 albatros-c3 albatros-d3 aeg-g4'}))
     fs = raid('br', 'f3', 'g1', 'breguet-14', 2, 120) + raid('go', 'g4', 'f1', 'gotha-g5', 2, 150)
     SPECS.append(dict(name='autumn-1918', guns=True,
@@ -639,8 +643,8 @@ elif MAP == 'argonne':
 // A cold autumn afternoon, fair, the wind from the northwest.
 //
 // - The Entente: the SPAD S.XIII, the Nieuport 28, of the American pursuit squadrons, and the Breguet 14.
-// - The Central Powers: the Fokker D.VII, and the D.VIIF; the Fokker Dr.I; the Siemens-Schuckert D.IV; the Albatros C.III; and the
-//   Gotha G.V.
+// - The Central Powers: the Fokker D.VII, and the D.VIIF; the Fokker Dr.I; the Siemens-Schuckert D.IV; the Albatros C.III;
+//   and the Gotha G.V, the Staaken R.VI and the AEG G.IV; and the Rumpler C.IV.
 //
 // Mission, War on the Western Front: the kite balloons, two to a team; two combat air patrols over the lines, each held for a
 // minute by the team with more aircraft in it; and the aerodromes, which a team bombs, as the Breguets and the Gothas do, in pairs.
@@ -655,7 +659,7 @@ elif MAP == 'argonne':
         balloons=[(1, .4, 1200, 'Balloon Bust'), (1, .8, 1200, 'Balloon Bust'), (2, .4, 1200, 'Balloon Bust'), (2, .8, 1200, 'Balloon Bust')],
         air=('spad-s13 nieuport-28', 'fokker-d7 fokker-d7f'), fieldObjective='Aerodrome Raid', flights=fs,
         keep={'f1': 'spad-s13 nieuport-28', 'f2': 'spad-s13', 'f3': 'breguet-14 nieuport-28', 'f4': 'breguet-14 spad-s13',
-              'g1': 'fokker-d7 fokker-d8', 'g2': 'fokker-d7 fokker-d7f', 'g3': 'fokker-dr1 siemens-schuckert-d4 fokker-d8', 'g4': 'rumpler-c4 albatros-c3 gotha-g5 fokker-d7 aeg-g4'}))
+              'g1': 'fokker-d7 fokker-d8', 'g2': 'fokker-d7 fokker-d7f', 'g3': 'fokker-dr1 siemens-schuckert-d4 fokker-d8', 'g4': 'rumpler-c4 albatros-c3 gotha-g5 fokker-d7 aeg-g4 staaken-r6'}))
 
 elif MAP == 'flanders':
     SPECS.append(dict(name='spring-1915', guns=False,
@@ -668,8 +672,8 @@ elif MAP == 'flanders':
 //
 // A spring evening, the sun low over the Yser, and a light wind from the northeast, as the gas had it.
 //
-// - The Entente: the Caudron G.3; the Caudron G.4, which reached the front that November and stands in for the bombers of the
-//   spring; and the Bristol Scout.
+// - The Entente: the Caudron G.3; the Caudron G.4, which reached the front that November and stands in for the bombers of
+//   the spring; and the Bristol Scout.
 // - The Central Powers: the Albatros B.II; and the Fokker E.III, which stands in for the first scouts.
 //
 // Mission, Balloon Bust: the kite balloons, two to a team, are its members, each worth 5 objective points when an enemy pilot
@@ -693,9 +697,10 @@ elif MAP == 'flanders':
 //
 // A bright summer morning, the wind from the west, with a scattering of cloud.
 //
-// - The Entente: the RAF S.E.5a, the Sopwith Camel, which reached the front that summer, the Sopwith Triplane, the SPAD S.VII and
-//   the Nieuport 17.
-// - The Central Powers: the Albatros D.III and D.Va; the Pfalz D.III, which reached the front that August; and the Albatros C.III.
+// - The Entente: the RAF S.E.5a, the Sopwith Camel, which reached the front that summer, the Sopwith Triplane, the Sopwith
+//   Pup, the SPAD S.VII, the Nieuport 17 and the Sopwith 1 1/2 Strutter.
+// - The Central Powers: the Albatros D.III and D.Va; the Pfalz D.III, which reached the front that August; the Albatros
+//   C.III and the Rumpler C.IV; and the AEG G.IV.
 //
 // Mission, Combat Patrol: two combat air patrols hang over the lines, each held for a minute by the team with more aircraft in
 // it; each minute held counts toward the objective, and six complete it.
@@ -706,8 +711,8 @@ elif MAP == 'flanders':
                ('season', 'summer'), ('time', '07:00')] + wind(3, 0, 1, 0.8) + sky(0.3, 1900, 2500, 31) + [('ai', 'Guynemer McCudden Collishaw Voss Richthofen Wolff')],
         objectives=[('Combat Patrol', 6)],
         caps=[('North patrol', .35, 'Combat Patrol'), ('South patrol', .65, 'Combat Patrol')],
-        air=('raf-se5a sopwith-camel', 'albatros-d5 pfalz-d3'),
-        keep={'f1': 'sopwith-camel raf-se5a', 'f2': 'raf-se5a sopwith-triplane', 'f3': 'spad-s7 sopwith-triplane', 'f4': 'spad-s7 nieuport-17',
+        air=('raf-se5a sopwith-camel sopwith-pup', 'albatros-d5 pfalz-d3'),
+        keep={'f1': 'sopwith-camel raf-se5a sopwith-pup', 'f2': 'raf-se5a sopwith-triplane sopwith-pup', 'f3': 'spad-s7 sopwith-triplane sopwith-strutter', 'f4': 'spad-s7 nieuport-17',
               'g1': 'albatros-d5 albatros-d3', 'g2': 'albatros-d5 pfalz-d3', 'g3': 'albatros-d3 rumpler-c4 albatros-c3', 'g4': 'rumpler-c4 albatros-c3 pfalz-d3 aeg-g4'}))
     fn = raid('hp', 'f3', 'g1', 'handley-page-o400', 2, 120) + raid('go', 'g4', 'f1', 'gotha-g5', 2, 150)
     SPECS.append(dict(name='autumn-1917', guns=False,
@@ -720,9 +725,10 @@ elif MAP == 'flanders':
 //
 // A clear autumn night, under a full moon.
 //
-// - The Entente: the Handley Page O/400, which stands in for the O/100 of the naval squadrons; the Sopwith Camel, the S.E.5a and
-//   the SPAD S.VII.
-// - The Central Powers: the Gotha G.V; the Albatros D.Va and C.III, the Pfalz D.III and the Fokker Dr.I.
+// - The Entente: the Handley Page O/400, which stands in for the O/100 of the naval squadrons; the Sopwith Camel, the
+//   S.E.5a and the SPAD S.VII; and the Sopwith 1 1/2 Strutter, which the naval squadrons flew.
+// - The Central Powers: the Gotha G.V, the Staaken R.VI and the AEG G.IV; the Albatros D.Va and C.III, the Rumpler
+//   C.IV, the Pfalz D.III and the Fokker Dr.I.
 //
 // Mission, Aerodrome Raid by night: each team sends two bombers, which spot from the lines and then bomb the other's field: the
 // Gothas from Poelcappelle to Brielen, and the Handley Pages from Vlamertinge to Hollebeke. Closing a field counts toward the
@@ -734,8 +740,8 @@ elif MAP == 'flanders':
                ('season', 'autumn'), ('time', '21:30'), ('moon', 'full')] + wind(3, 20, 1, 0.5) + sky(0.2, 1600, 2200, 32) + [('ai', 'Barker Mannock Jacobs Loerzer')],
         objectives=[('Aerodrome Raid', 2)], fieldObjective='Aerodrome Raid', flights=fn,
         air=('sopwith-camel', 'albatros-d5'),
-        keep={'f1': 'sopwith-camel raf-se5a', 'f2': 'raf-se5a', 'f3': 'handley-page-o400 spad-s7', 'f4': 'handley-page-o400 sopwith-camel',
-              'g1': 'albatros-d5', 'g2': 'fokker-dr1 albatros-d5', 'g3': 'pfalz-d3 rumpler-c4 albatros-c3', 'g4': 'gotha-g5 albatros-d5 aeg-g4'}))
+        keep={'f1': 'sopwith-camel raf-se5a', 'f2': 'raf-se5a', 'f3': 'handley-page-o400 spad-s7 sopwith-strutter', 'f4': 'handley-page-o400 sopwith-camel',
+              'g1': 'albatros-d5', 'g2': 'fokker-dr1 albatros-d5', 'g3': 'pfalz-d3 rumpler-c4 albatros-c3', 'g4': 'gotha-g5 albatros-d5 aeg-g4 staaken-r6'}))
     fs = raid('br', 'f3', 'g1', 'breguet-14', 2, 120) + raid('go', 'g4', 'f1', 'gotha-g5', 2, 150)
     SPECS.append(dict(name='spring-1918', guns=True,
         header='''// Flanders, spring 1918: a scenario on flanders.
@@ -746,9 +752,10 @@ elif MAP == 'flanders':
 //
 // A spring afternoon, fair and blustery, with showers about.
 //
-// - The Entente: the Sopwith Camel, the S.E.5a and the SPAD S.XIII; and the Breguet 14.
-// - The Central Powers: the Fokker Dr.I; the Albatros D.Va and C.III; the Pfalz D.III; the Fokker D.VII, which reached the front
-//   that April; and the Gotha G.V.
+// - The Entente: the Sopwith Camel, the S.E.5a, the SPAD S.XIII and the Sopwith Dolphin, which reached the front
+//   that February; and the Breguet 14.
+// - The Central Powers: the Fokker Dr.I; the Albatros D.Va and C.III; the Pfalz D.III; the Fokker D.VII, which reached the
+//   front that April; the Gotha G.V, the Staaken R.VI and the AEG G.IV; and the Rumpler C.IV.
 //
 // Mission, War on the Western Front: the kite balloons, two to a team; two combat air patrols over the lines, each held for a
 // minute by the team with more aircraft in it; and the aerodromes, which a team bombs, as the Breguets and the Gothas do, in pairs.
@@ -761,9 +768,9 @@ elif MAP == 'flanders':
         objectives=[('Balloon Bust', 4), ('Combat Patrol', 10), ('Aerodrome Raid', 2)],
         caps=[('North patrol', .35, 'Combat Patrol'), ('South patrol', .65, 'Combat Patrol')],
         balloons=[(1, .35, 1200, 'Balloon Bust'), (1, .65, 1200, 'Balloon Bust'), (2, .35, 1200, 'Balloon Bust'), (2, .65, 1200, 'Balloon Bust')],
-        air=('spad-s13 raf-se5a', 'fokker-dr1 fokker-d7'), fieldObjective='Aerodrome Raid', flights=fs,
-        keep={'f1': 'sopwith-camel raf-se5a', 'f2': 'raf-se5a spad-s13', 'f3': 'breguet-14 sopwith-camel', 'f4': 'breguet-14 spad-s13',
-              'g1': 'fokker-dr1 albatros-d5', 'g2': 'fokker-d7 albatros-d5', 'g3': 'fokker-dr1 pfalz-d3', 'g4': 'gotha-g5 rumpler-c4 albatros-c3 fokker-d7 aeg-g4'}))
+        air=('spad-s13 raf-se5a sopwith-dolphin', 'fokker-dr1 fokker-d7'), fieldObjective='Aerodrome Raid', flights=fs,
+        keep={'f1': 'sopwith-camel raf-se5a sopwith-dolphin', 'f2': 'raf-se5a spad-s13 sopwith-dolphin', 'f3': 'breguet-14 sopwith-camel', 'f4': 'breguet-14 spad-s13',
+              'g1': 'fokker-dr1 albatros-d5', 'g2': 'fokker-d7 albatros-d5', 'g3': 'fokker-dr1 pfalz-d3', 'g4': 'gotha-g5 rumpler-c4 albatros-c3 fokker-d7 aeg-g4 staaken-r6'}))
 
 elif MAP == 'st-mihiel':
     balloons = [(1, .22, 1200, 'Balloon Bust'), (1, .66, 1200, 'Balloon Bust', 700, 500),
@@ -779,9 +786,9 @@ elif MAP == 'st-mihiel':
 // A summer evening, the sun low over the heights of the Meuse, and a light wind from the west.
 //
 // - The Entente: the Nieuport 17, the SPAD S.VII and the SPAD S.XIII, which reached the escadrilles that summer; and the
-//   Caudron G.4.
-// - The Central Powers: the Albatros D.III and D.Va; the Pfalz D.III, which reached the front that August; the Halberstadt D.III,
-//   which stayed longest on the quiet sectors; the Albatros C.III; and the Rumpler C.IV.
+//   Caudron G.4 and the Sopwith 1 1/2 Strutter.
+// - The Central Powers: the Albatros D.III and D.Va; the Pfalz D.III, which reached the front that August; the Halberstadt
+//   D.III, which stayed longest on the quiet sectors; the Albatros C.III and the Rumpler C.IV; and the AEG G.IV.
 //
 // Mission, Balloon Bust: the kite balloons, two to a team, are its members, each worth 5 objective points when an enemy pilot
 // downs it; four complete it.
@@ -793,7 +800,7 @@ elif MAP == 'st-mihiel':
         objectives=[('Balloon Bust', 4)],
         balloons=balloons,
         air=('nieuport-17 spad-s7', 'albatros-d5 pfalz-d3'),
-        keep={'f1': 'nieuport-17 spad-s7', 'f2': 'nieuport-17', 'f3': 'spad-s7 spad-s13', 'f4': 'caudron-g4 nieuport-17',
+        keep={'f1': 'nieuport-17 spad-s7', 'f2': 'nieuport-17', 'f3': 'spad-s7 spad-s13', 'f4': 'caudron-g4 nieuport-17 sopwith-strutter',
               'g1': 'albatros-d5 albatros-d3', 'g2': 'albatros-d3 pfalz-d3', 'g3': 'albatros-c3 rumpler-c4 albatros-d5',
               'g4': 'albatros-c3 rumpler-c4 halberstadt-d3 aeg-g4'}))
     fn = (raid('hp', 'f4', 'g3', 'handley-page-o400', 2, 120, .5) + raid('ca', 'f3', 'g1', 'caproni-ca3', 1, 180, .85) +
@@ -808,9 +815,10 @@ elif MAP == 'st-mihiel':
 //
 // A winter night under a full moon, snow on the Woevre.
 //
-// - The Entente: the Handley Page O/400, which stands in for the O/100 of the 41st Wing; the Caproni Ca.3; the Sopwith Camel,
-//   the SPAD S.VII and S.XIII, and the Nieuport 17.
-// - The Central Powers: the Gotha G.V; the Albatros D.Va and C.III, the Rumpler C.IV, the Pfalz D.III and the Fokker Dr.I.
+// - The Entente: the Handley Page O/400, which stands in for the O/100 of the 41st Wing; the Caproni Ca.3; the Sopwith
+//   Camel, the SPAD S.VII and S.XIII, and the Nieuport 17.
+// - The Central Powers: the Gotha G.V, the Staaken R.VI and the AEG G.IV; the Albatros D.Va and C.III, the Rumpler
+//   C.IV, the Pfalz D.III and the Fokker Dr.I.
 //
 // Mission, Aerodrome Raid by night: each team sends its bombers, which spot from the lines and then bomb the other's fields: the
 // Handley Pages from Han-sur-Meuse to Buxieres, the Caproni from Bouconville to Richecourt, and the Gothas from Nonsard to
@@ -823,7 +831,7 @@ elif MAP == 'st-mihiel':
         objectives=[('Aerodrome Raid', 2)], fieldObjective='Aerodrome Raid', flights=fn,
         air=('sopwith-camel spad-s7', 'albatros-d5 pfalz-d3'),
         keep={'f1': 'sopwith-camel spad-s7', 'f2': 'spad-s7 nieuport-17', 'f3': 'caproni-ca3 spad-s13', 'f4': 'handley-page-o400 sopwith-camel',
-              'g1': 'albatros-d5 pfalz-d3', 'g2': 'fokker-dr1 albatros-d5', 'g3': 'albatros-c3 rumpler-c4 pfalz-d3', 'g4': 'gotha-g5 albatros-d5 aeg-g4'}))
+              'g1': 'albatros-d5 pfalz-d3', 'g2': 'fokker-dr1 albatros-d5', 'g3': 'albatros-c3 rumpler-c4 pfalz-d3', 'g4': 'gotha-g5 albatros-d5 aeg-g4 staaken-r6'}))
     SPECS.append(dict(name='spring-1918', guns=False,
         header='''// St-Mihiel, spring 1918: a scenario on st-mihiel.
 //
@@ -835,7 +843,7 @@ elif MAP == 'st-mihiel':
 // A spring afternoon, fair and fresh, the wind from the west.
 //
 // - The Entente: the Nieuport 28; the SPAD S.VII and S.XIII; and the Breguet 14.
-// - The Central Powers: the Albatros D.Va and C.III; the Pfalz D.III; the Fokker Dr.I; and the Rumpler C.IV.
+// - The Central Powers: the Albatros D.Va and C.III; the Pfalz D.III; the Fokker Dr.I; the Rumpler C.IV; and the AEG G.IV.
 //
 // Mission, Combat Patrol: two combat air patrols hang over the lines, one over the Meuse at the salient's tip and one below
 // Montsec, each held for a minute by the team with more aircraft in it; each minute held counts toward the objective, and six
@@ -866,8 +874,8 @@ elif MAP == 'st-mihiel':
 // A September morning, overcast, with rain, the cloud low and the wind strong from the southwest.
 //
 // - The Entente: the SPAD S.XIII and the Nieuport 28, and the Breguet 14 of the American day bombers.
-// - The Central Powers: the Fokker D.VII and D.VIIF; the Siemens-Schuckert D.IV, which the Jagdgeschwader II flew; the Albatros
-//   C.III and the Rumpler C.IV; and the Gotha G.V.
+// - The Central Powers: the Fokker D.VII and D.VIIF; the Siemens-Schuckert D.IV, which the Jagdgeschwader II flew; the
+//   Albatros C.III and the Rumpler C.IV; and the Gotha G.V, the Staaken R.VI and the AEG G.IV.
 //
 // Mission, War on the Western Front: the kite balloons, two to a team; two combat air patrols over the lines, each held for a
 // minute by the team with more aircraft in it; and the aerodromes, which a team bombs, as the flight of Breguets from
@@ -883,7 +891,7 @@ elif MAP == 'st-mihiel':
         air=('spad-s13 nieuport-28', 'fokker-d7 fokker-d7f'), fieldObjective='Aerodrome Raid', flights=fs,
         keep={'f1': 'spad-s13', 'f2': 'spad-s13 nieuport-28', 'f3': 'breguet-14 spad-s13', 'f4': 'breguet-14 nieuport-28',
               'g1': 'fokker-d7 fokker-d7f', 'g2': 'albatros-c3 rumpler-c4 fokker-d7', 'g3': 'fokker-d7f siemens-schuckert-d4',
-              'g4': 'gotha-g5 fokker-d7 aeg-g4'}))
+              'g4': 'gotha-g5 fokker-d7 aeg-g4 staaken-r6'}))
 
 for spec in SPECS:
     build(spec)

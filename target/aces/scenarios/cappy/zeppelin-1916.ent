@@ -5,7 +5,7 @@
 // dwindled. This night the L 30 comes from the east at 1,800 m, at some 90 km/h, to bomb the aerodromes at
 // Villers-Bretonneux and Bertangles, with the L 31 behind it for Allonville and Bertangles, and the L 32 behind
 // that for Villers-Bretonneux and Allonville. Searchlights sweep for them about the fields and under their way, and
-// the Home Defence's B.E.12s, Scouts, Strutters and Nieuports climb to find them. The Jagdstaffeln's scouts, which
+// the Home Defence's B.E.12s, Scouts, Strutters, Pups and Nieuports climb to find them. The Jagdstaffeln's scouts, which
 // could not have escorted them so far, are a matter of play rather than history.
 //
 // To set a Zeppelin alight scores 10 objective points for the one who does it. Its bombs score 3 for the first that
@@ -133,7 +133,7 @@ Burn one for 10 points; each field they bomb is 3 for them. 20 win."
 	"origin" "-4977.8 6821.5 688"
 	"mins" "-368.73 -184.36 -5"
 	"maxs" "368.73 184.36 25"
-	"aircraft" "raf-be12 airco-dh2 bristol-scout"
+	"aircraft" "raf-be12 airco-dh2 bristol-scout sopwith-pup"
 }
 {
 	"classname" "info_aircraft_spawn"
