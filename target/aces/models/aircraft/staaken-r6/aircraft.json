@@ -43,6 +43,8 @@
   "yawRate": 10,
   "gLimit": 2.5,
   "crashSpeed": 3,
+  // How many Camels' gunfire the aircraft itself takes, never the man in it; not a published figure (a judgement): an 11.8 t wooden giant: 30 sorties over Britain and none lost to combat; by its mass as a square root; a Camel is 1.
+  "robustness": 4.5,
   // main bogies of eight wheels beneath each nacelle, and a skid under the tail: its nose wheels stand clear
   "wheels": [4.37, 0, -3.137],
   "skid": [-9.48, 0, -1.195],
@@ -82,8 +84,8 @@
   // its bomb sight, before and beneath its nose, clear of its nose wheels
   "bombSight": [11.1, 0, -1.2],
   "hitBoxes": [
-    { "zone": "pilot", "mins": [8.1, -0.75, -1.0], "maxs": [9.35, 0.0, 0.25] },
-    { "zone": "pilot", "mins": [8.1, 0.0, -1.0], "maxs": [9.35, 0.75, 0.25] },
+    { "zone": "pilot", "mins": [8.1, -0.635, -1.058], "maxs": [9.35, -0.085, 0.041] },
+    { "zone": "pilot", "mins": [8.1, 0.085, -1.058], "maxs": [9.35, 0.635, 0.041] },
     { "zone": "engine", "mins": [4.8, 3.45, -0.65], "maxs": [7.21, 4.65, 0.75] },
     { "zone": "engine", "mins": [4.8, -4.65, -0.65], "maxs": [7.21, -3.45, 0.75] },
     { "zone": "engine", "mins": [1.69, 3.45, -0.65], "maxs": [4.1, 4.65, 0.75] },

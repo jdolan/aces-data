@@ -32,6 +32,8 @@
   "yawRate": 35,
   "gLimit": 4.5,
   "crashSpeed": 3.5,
+  // How many Camels' gunfire the aircraft itself takes, never the man in it; not a published figure (its ground is a page that was opened): duralumin longerons and spars, a steel-tube tail, lighter and stronger than wood (its Wikipedia article); a Camel is 1.
+  "robustness": 1.5,
   "wheels": [2.86, 0, -1.65],
   "skid": [-3.83, 0, -0.28],
   "track": 2.1,
@@ -57,7 +59,7 @@
   // the ground well ahead, as it did his
   "bombSight": [0.2, 0, -0.5],
   "hitBoxes": [
-    { "zone": "pilot", "mins": [0.888, -0.35, -0.093], "maxs": [1.918, 0.35, 1.058] },
+    { "zone": "pilot", "mins": [0.888, -0.285, -0.103], "maxs": [1.918, 0.265, 0.997] },
     { "zone": "engine", "mins": [2.488, -0.452, -0.429], "maxs": [4.202, 0.452, 0.787] },
     { "zone": "elevator", "mins": [-3.965, -2.177, 0.517], "maxs": [-2.32, 2.177, 0.735] },
     { "zone": "rudder", "mins": [-4.377, -0.109, -0.005], "maxs": [-2.012, 0.109, 1.49] },

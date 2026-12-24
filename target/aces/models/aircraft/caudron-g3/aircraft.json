@@ -29,6 +29,8 @@
   "yawRate": 30,
   "gLimit": 4,
   "crashSpeed": 3.5,
+  // How many Camels' gunfire the aircraft itself takes, never the man in it; not a published figure (its ground is a page that was opened): an open boom, withdrawn from the front by mid-1916 as too vulnerable (its Wikipedia article); a Camel is 1.
+  "robustness": 0.7,
   "wheels": [2.53, 0, -1.59],
   "skid": [-2.61, 0, -0.83],
   "track": 3.8,
@@ -42,7 +44,7 @@
     { "origin": [1.90693, 0, 0.12288] }
   ],
   "hitBoxes": [
-    { "zone": "pilot", "mins": [0.6, -0.3, -0.05], "maxs": [1.35, 0.3, 1.05] },
+    { "zone": "pilot", "mins": [0.6, -0.275, -0.127], "maxs": [1.35, 0.275, 0.973] },
     { "zone": "engine", "mins": [2.809, -0.44, -0.161], "maxs": [3.263, 0.445, 0.715] },
     { "zone": "elevator", "mins": [-3.369, -2.284, -0.441], "maxs": [-2.205, 2.284, 0.142] },
     { "zone": "rudder", "mins": [-3.261, 0.611, -0.172], "maxs": [-2.208, 0.898, 1.199] },
