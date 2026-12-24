@@ -773,32 +773,32 @@ Drive down a Fokker, and bring the two-seater home."
 // Where the Fokkers come from: in the air behind their lines, so that they meet the two-seaters as they cross
 {
 	"classname" "func_aerodrome_team2"
-	"targetname" "bapaume"
-	"name" "Bapaume"
+	"targetname" "dompierre"
+	"name" "Air start near Dompierre"
 	"origin" "3600 3000 1100"
 	"aircraft" "fokker-e3"
 }
 {
 	"classname" "info_aircraft_spawn"
-	"target" "bapaume"
+	"target" "dompierre"
 	"origin" "3600 2880 1100"
 	"angles" "0 180 0"
 }
 {
 	"classname" "info_aircraft_spawn"
-	"target" "bapaume"
+	"target" "dompierre"
 	"origin" "3600 2960 1100"
 	"angles" "0 180 0"
 }
 {
 	"classname" "info_aircraft_spawn"
-	"target" "bapaume"
+	"target" "dompierre"
 	"origin" "3660 3040 1100"
 	"angles" "0 180 0"
 }
 {
 	"classname" "info_aircraft_spawn"
-	"target" "bapaume"
+	"target" "dompierre"
 	"origin" "3660 3120 1100"
 	"angles" "0 180 0"
 }
@@ -824,7 +824,7 @@ Drive down a Fokker, and bring the two-seater home."
 {
 	"classname" "info_flight"
 	"name" "the Fokkers"
-	"aerodrome" "Bapaume"
+	"aerodrome" "Air start near Dompierre"
 	"target" "fokker_cross"
 	"aircraft" "fokker-e3"
 	"count" "3"
