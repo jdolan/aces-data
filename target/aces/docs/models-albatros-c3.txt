@@ -92,3 +92,9 @@ scripts/aces/acweapon.py lifts from the airframe, turning the gun straight on it
 game.
 The posts of the other gunners' guns are copies of this post, and the Caudron G.4's, Breguet 14's and
 O/400's rings copies of its ring.
+
+The source's mapping and paint are mended in three places. scripts/aces/aircraft/albatros-c3/slot_uvs.py
+shifts the upper wing's panel inboard of each aileron's slot back into step, and tail_uvs.py flattens the
+tailplane's and elevator's mapping, whose fan of triangles lay over itself; convert.sh runs both before anything
+is baked. paint_out.py, run by upscale.sh, paints out the 45 cm of each painted aileron, and its slot, that run
+in past the model's own.
