@@ -62,7 +62,7 @@ Convention: tangent space, red along +u, green down the image (Quetoo's OBJ load
 Normals are written a little longer than unit, so that a JPEG's rounding does not shorten them,
 which Toksvig would read as roughness and blunt a sharp highlight; the shader normalizes them.
 """
-import argparse, importlib.util, json, os, re, sys, zlib
+import argparse, glob, importlib.util, json, os, re, sys, zlib
 import numpy as np
 from PIL import Image, ImageDraw
 from scipy import ndimage
@@ -256,6 +256,22 @@ def faces_of(directory):
     return _FACES[directory]
 
 
+def parts_of(directory, pattern, materials):
+    """The faces of `materials` in the OBJs whose name matches `pattern`."""
+    faces = am.load_objs(sorted(o for o in glob.glob(os.path.join(directory, '*.obj'))
+                                if re.match(pattern, os.path.basename(o))))
+    return am.Faces.concat([faces[m] for m in materials if m in faces])
+
+
+def subset(faces, keep):
+    return am.Faces(faces.P[keep], faces.N[keep], faces.T[keep])
+
+
+def span_within(faces, span):
+    """The faces whose UVs span no more than `span` textures."""
+    return subset(faces, np.ptp(faces.T, axis=1).max(1) <= span)
+
+
 class Geometry:
     """One skin's texels' places on the model and their parts, as aclivery.py's Painter has them, with
     each texel's metres per texel."""
@@ -270,13 +286,7 @@ class Geometry:
         else:
             self.skin = None
             f = faces['aircraft/%s/%s' % (aircraft, material)]
-        if max_uv_span:
-            # a face whose UVs span the texture many times over (the Gotha's tiling strips) takes every
-            # texel at once, and rasterizing it wants a grid as large as its span: its place says nothing
-            keep = np.ptp(f.T, axis=1).max(1) <= max_uv_span
-            f = am.Faces(f.P[keep], f.N[keep], f.T[keep])
-        pos, nrm, mpp, count, index, _ = am.rasterize(f, w, h)
-        self.used = count > 0
+        pos, nrm, mpp, self.used = self.places(directory, aircraft, surfaces, skin, material, f, max_uv_span)
         # the unused texels about the used take their nearest's place, so that padding is laid alike
         _, (iy, ix) = ndimage.distance_transform_edt(~self.used, return_indices=True)
         self.pos = pos[iy, ix]
@@ -287,6 +297,41 @@ class Geometry:
         self.median_mpp = med
         self.P = {'x': self.pos[..., 0], 'y': self.pos[..., 1], 'z': self.pos[..., 2]}
         self.N = {'x': self.nrm[..., 0], 'y': self.nrm[..., 1], 'z': self.nrm[..., 2]}
+
+    def places(self, directory, aircraft, surfaces, skin, material, faces, max_uv_span):
+        """Each texel's place, normal and metres per texel on the model, and which texels are used.
+
+        Where faces share texels, the largest keeps them, and weathering laid at its place shows on the
+        others as its shape: the Camel's lower wing had a patch sewn on it by an edge of its ailerons.
+        So the wings' two surfaces keep theirs over any other face, the upper over the lower, which is
+        how a pilot sees them. A right-hand part mirrors the left's, triangulated apart from it: taking
+        turns, the two are mottled in blocks, so it fills only what nothing else covers."""
+        materials = ([surfaces.SKINS[skin]['material']] + surfaces.SKINS[skin].get('aliases', []) if self.skin
+                     else ['aircraft/%s/%s' % (aircraft, material)])
+
+        def rasterize(f):
+            if max_uv_span:
+                # a face whose UVs span the texture many times over (the Gotha's tiling strips) takes every
+                # texel at once, and rasterizing it wants a grid as large as its span: its place says nothing
+                f = span_within(f, max_uv_span)
+            pos, nrm, mpp, count, _, _ = am.rasterize(f, self.w, self.h)
+            return pos, nrm, mpp, count > 0
+
+        pos, nrm, mpp, used = rasterize(parts_of(directory, r'(?!.*-right|pilot|crew)', materials))
+
+        def lay(f, over):
+            p, n, m, u = rasterize(f)
+            take = u if over else u & ~used
+            pos[take], nrm[take], mpp[take] = p[take], n[take], m[take]
+            used[u] = True
+
+        lay(faces, over=False)
+        wings = [parts_of(directory, 'wing-' + side, materials) for side in ('right', 'left')]
+        for facing in (-1, 1):
+            for wing in wings:
+                up = wing.N[:, 1] / np.maximum(np.linalg.norm(wing.N, axis=1), 1e-300)
+                lay(subset(wing, up * facing > 0.5), over=True)
+        return pos, nrm, mpp, used
 
     def texels(self, rule, rgb):
         """The texels a class rule takes: aclivery.py's tests, `surf` (a class of the surfaces
