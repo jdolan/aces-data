@@ -171,3 +171,9 @@ cover plates behind the cowling, painted as brown boards, are aluminium with lou
 
 The belly, which the source maps along the sides' edge, is laid flat in a band of the skin of its own by
 scripts/aces/aircraft/nieuport-11/belly_uvs.py, and wears the lower wing's underside linen.
+
+The V struts and the longerons, a few pixels each of the skin, are moved onto the shared spruce by
+scripts/aces/rewood.py, run on the shipped OBJs.
+
+The skins are bled past their faces after acdetail.py builds them, by scripts/aces/acbleed.py nieuport-11
+texture, so that the wings' rims sample their paint and no bare sheet.

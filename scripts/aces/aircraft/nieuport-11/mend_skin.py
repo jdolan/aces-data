@@ -6,7 +6,8 @@ FlightGear's model wears a die on each side of the fuselage and on its wheel cov
 each fuselage die takes the camouflage beside it, and each wheel's the cover's green, its hub and valve kept.
 And its two cover plates behind the cowling (caches) are painted as brown boards: they are aluminium, each with
 a row of louvres and the engine's exhaust port. And the belly, which belly_uvs.py lays flat in a band of its own,
-takes the linen of the lower wing's underside.
+takes the linen of the lower wing's underside. And the upper wing's underside is painted short of where the
+rim's faces reach, which showed as saw teeth along the tips: its paint is carried out past them.
 
     mend_skin.py
 
@@ -29,6 +30,9 @@ BELLY, UNDERSIDE = (4, 629, 500, 749), (720, 1700)
 
 # the two cover plates, each a rectangle of the sheet that only the caches map
 PLATES = [(1786, 772, 1918, 1124), (1918, 772, 2048, 1124)]
+
+# the upper wing's underside on the sheet, how far its paint is carried out, and a rim texel it falls short of
+RIM, BLEED, SHORT = (0, 1120, 1750, 1500), 26, (1722, 1300)
 
 WHEEL = (1923, 386)
 COVER, HUB = 99.0, 15.0             # the cover's radius and the hub's
@@ -54,6 +58,26 @@ def wheel(a):
     weave = 1.0 + (np.random.default_rng(1916).random(r.shape) - 0.5) * 0.06
     k = np.clip(COVER - r, 0, 1)[..., None] * ~keep[..., None]
     a[:] = a * (1 - k) + green[None, None] * (lit * weave)[..., None] * k
+
+
+def pale(a):
+    """The sheet's bare tone, paler than the underside's paint."""
+    return a.sum(-1) > 356
+
+
+def bleed(a):
+    """The underside's paint, its large piece, carried BLEED texels out over the sheet's bare tone."""
+    x0, y0, x1, y1 = RIM
+    part = a[y0:y1, x0:x1]
+    bare = pale(part)
+    pieces, n = ndimage.label(~bare & (part.sum(-1) > 180))
+    sizes = ndimage.sum(np.ones_like(pieces), pieces, np.arange(1, n + 1))
+    paint = pieces == 1 + int(np.argmax(sizes))
+    far, (row, column) = ndimage.distance_transform_edt(~paint, return_indices=True)
+    fill = bare & (far <= BLEED)
+    part[fill] = part[row[fill], column[fill]]
+    soft = ndimage.gaussian_filter(part, (2.5, 2.5, 0))      # unstreaked
+    part[fill] = soft[fill]
 
 
 def plate(a, box):
@@ -110,6 +134,9 @@ def main():
     if np.abs(a[y0:y1, x0:x1] - linen).mean() > 6:
         a[y0:y1, x0:x1] = linen
         changed.append('the belly linen')
+    if pale(a[SHORT[1], SHORT[0]]):
+        bleed(a)
+        changed.append("the underside's paint carried past the rim")
     if not changed:
         print('the skin is mended')
         return

@@ -19,6 +19,7 @@ DROPS = [r'^nieuport11/(propblur|propdisc|freins)$', r'/HDR[^/]*$', r'^rhone9C/m
 SKINS = {
     'texture': dict(
         source='texture.png', material='aircraft/nieuport-11/texture', diffuse=SOURCE + '/texture.png',
+        rewooded=True,
         rules=[
             (r'/(ailes[HB2]|aileron[DG]|direction|profondeur)$', 'ribbed'),
             (r'/fuselage$', 'fabric'),

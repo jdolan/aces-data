@@ -38,6 +38,10 @@ RECIPES = {
         # The interplane and cabane struts, a few pixels each of the airframe's skin.
         dict(material='aircraft/spad-s7/texture', to='woods/spruce', wood='spruce', struts=True),
     ],
+    'nieuport-11': [
+        # The interplane and cabane struts, a few pixels each of the airframe's skin.
+        dict(material='aircraft/nieuport-11/texture', to='woods/spruce', wood='spruce', struts=True),
+    ],
 }
 
 
@@ -107,20 +111,48 @@ def lengths(p):
     return c, axes, np.ptp(c @ axes.T, axis=0)
 
 
+def long_thin(p, across=0.08):
+    """Whether corners are a strut's: over 25 cm long, under `across` metres across, four times as long as
+    across."""
+    extent = lengths(p)[2]
+    return extent[0] > 0.25 and extent[1] < across and extent[0] > 4 * extent[1]
+
+
+def legs(part, faces, v):
+    """A piece that is a V of two struts joined at its foot, seen from the side, as its two legs, any other as
+    it is: each with how far across it may be and be a strut. A V's leg is a blade, up to 25 cm."""
+    corners = lambda some: np.array([v[int(c.split('/')[0]) - 1] for i in some for c in faces[i]])
+    p = corners(part)
+    if long_thin(p) or np.ptp(p[:, UP]) < 0.25:
+        return [(part, 0.08)]
+    foot = p[p[:, UP] < p[:, UP].min() + 0.05].mean(0)
+    middles = np.array([corners([i]).mean(0) for i in part])
+    angle = np.arctan2(middles[:, X] - foot[X], middles[:, UP] - foot[UP])
+    high = middles[:, UP] > foot[UP] + 0.2
+    if not high.any():
+        return [(part, 0.08)]
+    half = (angle[high].min() + angle[high].max()) / 2
+    two = [[i for i, a in zip(part, angle) if a < half], [i for i, a in zip(part, angle) if a >= half]]
+    if all(some and long_thin(corners(some), 0.25) for some in two):
+        axis = [lengths(corners(some))[1][0] for some in two]
+        if abs(axis[0] @ axis[1]) < np.cos(np.radians(15)):      # a blade split along itself is not a V
+            return [(some, 0.25) for some in two]
+    return [(part, 0.08)]
+
+
 def struts(faces, v, vt, skin):
     """The struts among the faces: pieces over 25 cm long and under 8 cm across, four times as long as they
-    are across, that the skin paints mostly as wood. Each as (its faces, by index, its middle, its axis, and
+    are across, or the legs of a V of two such, that the skin paints mostly as wood. Each as (its faces, by index, its middle, its axis, and
     the bands along it, [(from, to)] in metres from its middle, that the skin paints otherwise: its bindings
     of tape and its fittings)."""
     found = []
     steps = 80          # a strut's faces are up to half a metre long, and its bindings a few centimetres
     bary = np.array([(a, b, steps - a - b) for a in range(steps + 1) for b in range(steps + 1 - a)], float) / steps
-    for part in pieces(faces, v):
+    for part, across in (leg for piece in pieces(faces, v) for leg in legs(piece, faces, v)):
         p = np.array([v[int(c.split('/')[0]) - 1] for i in part for c in faces[i]])
-        _, axes, extent = lengths(p)
-        if not (extent[0] > 0.25 and extent[1] < 0.08 and extent[0] > 4 * extent[1]):
+        if not long_thin(p, across):
             continue
-        middle, axis = p.mean(0), axes[0]
+        middle, axis = p.mean(0), lengths(p)[1][0]
         along, wood = [], []
         for i in part:
             corners = [c.split('/') for c in faces[i]]
@@ -267,7 +299,10 @@ def rewood(path, name, moved):
             continue
         # the split corners' indices follow the OBJ's own, then the new texture coordinates
         everything = np.concatenate([v, np.array([[float(a) for a in s.split()[1:4]] for s in added['v']]).reshape(-1, 3)])
-        uvs = wrap(chosen, everything, rng) if rule.get('struts') else lay(chosen, v, rule.get('grain'), rng)
+        if rule.get('struts'):      # each strut by itself, so that a V's legs are not wrapped as one
+            uvs = [uv for wood, _ in split_ for uv in wrap(wood, everything, rng)]
+        else:
+            uvs = lay(chosen, v, rule.get('grain'), rng)
         for face, uv in zip(chosen, uvs):
             corners = []
             for corner, to in zip(face, uv):
