@@ -502,6 +502,56 @@ def rasterize(faces, w, h):
     return pos, nrm, mpp, count, index, frames
 
 
+DOUBLED = 0.002       # faces nearer each other than this, in metres, are one face's two sides
+
+
+def subset(faces, keep):
+    return Faces(faces.P[keep], faces.N[keep], faces.T[keep])
+
+
+def places(directory, faces, materials, w, h, max_uv_span=None):
+    """Each texel's place, normal and metres per texel on the model, and which texels are used, of an
+    aircraft's `faces` of `materials`, its OBJs in `directory`.
+
+    Where faces share texels, the largest keeps them, and what is laid at its place shows on the others
+    as its shape: the Camel's lower wing had a patch sewn on it by an edge of its ailerons, and ribs
+    spaced along a span lie slanted on a wing whose texels another part has. So the wings' two surfaces
+    keep theirs over any other part, and where the upper and the lower share them, apart from each
+    other, the upper does, which is how a pilot sees them. A face doubled, facing both ways at one
+    place, is left to the largest. A right-hand part mirrors the left's, triangulated apart from it:
+    taking turns, the two are mottled in blocks, so it fills only what nothing else covers."""
+    def parts(pattern):
+        found = load_objs(sorted(o for o in glob.glob(os.path.join(directory, '*.obj'))
+                                 if re.match(pattern, os.path.basename(o))))
+        return Faces.concat([found[m] for m in materials if m in found])
+
+    def flat(f):
+        if max_uv_span:
+            # a face whose UVs span the texture many times over (the Gotha's tiling strips) takes every
+            # texel at once, and rasterizing it wants a grid as large as its span: its place says nothing
+            f = subset(f, np.ptp(f.T, axis=1).max(1) <= max_uv_span)
+        pos, nrm, mpp, count, _, _ = rasterize(f, w, h)
+        return pos, nrm, mpp, count > 0
+
+    pos, nrm, mpp, used = flat(parts(r'(?!.*-right|pilot|crew)'))
+
+    def lay(f, over):
+        p, n, m, u = flat(f)
+        take = u if over else u & ~used
+        pos[take], nrm[take], mpp[take] = p[take], n[take], m[take]
+        used[u] = True
+
+    lay(faces, over=False)
+    for side in ('right', 'left'):
+        wing = parts('wing-' + side)
+        up = wing.N[:, 1] / np.maximum(np.linalg.norm(wing.N, axis=1), 1e-300)
+        lay(subset(wing, np.abs(up) > 0.5), over=True)
+        p, n, m, u = flat(subset(wing, up > 0.5))
+        take = u & (np.linalg.norm(p - pos, axis=-1) > DOUBLED)
+        pos[take], nrm[take], mpp[take] = p[take], n[take], m[take]
+    return pos, nrm, mpp, used
+
+
 # ---------------------------------------------------------------------------------------------
 # Relief
 

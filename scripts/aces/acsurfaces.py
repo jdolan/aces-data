@@ -430,12 +430,15 @@ def skin_faces(faces, spec):
 
 
 def check_uvs(faces, spec, skin, w, h):
-    """The source's UVs must be the shipped model's: compare the texels each uses."""
+    """The source's UVs must be the shipped model's: compare the texels each uses. A skin whose recipe
+    says `rewooded`, some of whose faces rewood.py has moved onto shared woods, is used by the shipped
+    model for less than by its source, and its OBJs' texels need only lie within the source's."""
     material = spec['material']
     obj = am.rasterize(skin_faces(faces, spec), w, h)[3] > 0
     src = skin.label >= 0
-    iou = (src & obj).sum() / max((src | obj).sum(), 1)
-    print('%s: source and OBJ UVs overlap, IoU %.3f' % (material, iou))
+    of = obj if spec.get('rewooded') else src | obj
+    iou = (src & obj).sum() / max(of.sum(), 1)
+    print('%s: source and OBJ UVs overlap, %.3f' % (material, iou))
     if iou < 0.95:
         fail('%s: the source model\'s UVs are not the OBJ\'s (IoU %.3f); check FILES and DROPS'
              % (material, iou))
@@ -579,7 +582,7 @@ def steady_mpp(mpp, mask, spread=2.0):
 
 def steady_span(pos, mask, axis, tol=0.02, min_island=20000, mirror=False):
     """`pos` with each island's span coordinate made one smooth surface over the island. A texel's
-    position is that of the largest face that covers it, and where faces overlap in the texture (a
+    position is that of one of the faces that cover it (acmaterials.places), and where faces overlap in the texture (a
     stabiliser and its elevator, mapped over one another a few centimetres apart; a fitting's fan of
     slivers across a wing) the winner changes from texel to texel, so that a rib's phase jumps there and
     its slopes make streaks of the jump. Each island of `mask` has a cubic fitted to its span coordinate
@@ -837,8 +840,9 @@ def build_skin(recipe, name, directory, faces, record):
     if marks:
         rgb = marks(rgb)
     lum = luminance(rgb)
-    pos, _, mpp, count, _, _ = am.rasterize(skin_faces(faces, spec), w, h)
-    geom = dict(pos=pos, mpp=mpp, count=count)
+    pos, _, mpp, used_by = am.places(directory, skin_faces(faces, spec),
+                                     [spec['material']] + spec.get('aliases', []), w, h)
+    geom = dict(pos=pos, mpp=mpp, count=used_by)
     print('%s: %dx%d, from %s' % (name, w, h, spec['source']))
 
     # A skin whose steps are relief, not markings (an engine's fins), keeps them: edge_fade (1.0, 2.0).

@@ -22,6 +22,7 @@ SKINS = {
     'texture': dict(
         source='texture.png', material='aircraft/spad-s7/texture',
         diffuse='~/Coding/aces-sources/up/spad7_texture.png',
+        rewooded=True,
         rules=[
             (r'/(ailes[HB]|aileron[DG]|derive|direction|profondeur)$', 'ribbed'),
             (r'/fuselage$', 'fabric'),
@@ -42,8 +43,7 @@ SKINS = {
         ],
     ),
     'interior': dict(source='Interior/interior.png', material='aircraft/spad-s7/interior',
-                     rules=[(r'.', 'interior')]),
-    'panel': dict(source='Interior/Panel/panel.png', material='aircraft/spad-s7/panel', rules=[(r'.', 'interior')]),
+                     rules=[(r'.', 'interior')], rewooded=True),
     'seat': dict(source='Interior/Seat/seat.png', material='aircraft/spad-s7/seat', rules=[(r'.', 'interior')]),
 }
 

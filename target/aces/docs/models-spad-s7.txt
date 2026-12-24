@@ -161,3 +161,6 @@ mud, oil, soot, pitting, grain and heat, and writes the shipped albedo, one norm
 shares, and a specular map: a PNG whose rgb is the specular colour (hardness 1) and whose alpha is the
 gloss, which the engine reads as a scale of the material's specularity, so that each class shines with a
 highlight of its own. Its Hispano-Suiza's exhausts are its own parts, stubs each side of the cowl.
+
+The airspeed dial and tachometer at the ends of its board are the Caudron G.3's (models-caudron-g3.txt), set
+there by scripts/aces/acborrow.py, which turns each to face the pilot; they draw the Caudron's textures.

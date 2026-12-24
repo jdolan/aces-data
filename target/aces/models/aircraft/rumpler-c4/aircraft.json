@@ -72,25 +72,25 @@
     { "zone": "airframe", "mins": [0.67, -6.32, -0.5], "maxs": [2.72, 6.32, 1.58] }
   ],
   "parts": [
-    { "name": "wing-left", "model": "wing-left.obj", "break": "left", "pivot": [1.67885, 3.26077, 0.55433],
-      "rest": 1.77223, "radius": 3.36487,
+    { "name": "wing-left", "model": "wing-left.obj", "break": "left", "pivot": [1.67803, 3.26818, 0.55823],
+      "rest": 1.77613, "radius": 3.37321,
       "parts": [
         { "name": "aileron-left", "model": "aileron-left.obj", "driver": "aileron",
-          "pivot": [1.4924, 4.8015, 1.4713], "axis": [0.0354, 0.9994, 0], "travel": [[-1, 18], [1, -18]] }
+          "pivot": [1.4108, 4.9645, 1.4553], "axis": [-0.0338, 0.9994, 0], "travel": [[-1, 18], [1, -18]] }
       ] },
     { "name": "wing-right", "model": "wing-right.obj", "break": "right",
-      "pivot": [1.67955, -3.25882, 0.55492], "rest": 1.77282, "radius": 3.36343,
+      "pivot": [1.67872, -3.26627, 0.55882], "rest": 1.77672, "radius": 3.3718,
       "parts": [
         { "name": "aileron-right", "model": "aileron-right.obj", "driver": "aileron",
-          "pivot": [1.4841, -5.1274, 1.4709], "axis": [0.0395, 0.9992, 0], "travel": [[-1, -18], [1, 18]] }
+          "pivot": [1.4112, -4.9645, 1.4553], "axis": [0.032, 0.9995, 0], "travel": [[-1, -18], [1, 18]] }
       ] },
     { "name": "tail", "model": "tail.obj", "break": "tail", "pivot": [-2.98916, -0.00001, 0.20824],
       "rest": 0.43484, "radius": 1.75368,
       "parts": [
-        { "name": "elevator", "model": "elevator.obj", "driver": "elevator", "pivot": [-3.3939, 0, 0.208],
+        { "name": "elevator", "model": "elevator.obj", "driver": "elevator", "pivot": [-3.3947, 0, 0.208],
           "axis": [0, 1, 0], "travel": [[-1, -25], [1, 25]] },
-        { "name": "rudder", "model": "rudder.obj", "driver": "rudder", "pivot": [-3.5539, 0, 0.4758],
-          "axis": [0.0001, 0, 1], "travel": [[-1, -25], [1, 25]] }
+        { "name": "rudder", "model": "rudder.obj", "driver": "rudder", "pivot": [-3.5539, 0, 0.5458],
+          "axis": [0, 0, 1], "travel": [[-1, -25], [1, 25]] }
       ] },
     { "name": "wheels", "model": "wheels.obj", "driver": "wheels", "pivot": [2.30005, 0, -1.1823],
       "axis": [0, 1, 0], "radius": 0.40982 }

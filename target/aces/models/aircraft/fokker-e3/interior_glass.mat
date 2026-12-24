@@ -4,4 +4,7 @@
 	hardness 3
 	specularity 6
 	surface "blend_100"
+	{
+		envmap sky
+	}
 }

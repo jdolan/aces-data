@@ -270,13 +270,9 @@ class Geometry:
         else:
             self.skin = None
             f = faces['aircraft/%s/%s' % (aircraft, material)]
-        if max_uv_span:
-            # a face whose UVs span the texture many times over (the Gotha's tiling strips) takes every
-            # texel at once, and rasterizing it wants a grid as large as its span: its place says nothing
-            keep = np.ptp(f.T, axis=1).max(1) <= max_uv_span
-            f = am.Faces(f.P[keep], f.N[keep], f.T[keep])
-        pos, nrm, mpp, count, index, _ = am.rasterize(f, w, h)
-        self.used = count > 0
+        materials = ([surfaces.SKINS[skin]['material']] + surfaces.SKINS[skin].get('aliases', []) if self.skin
+                     else ['aircraft/%s/%s' % (aircraft, material)])
+        pos, nrm, mpp, self.used = am.places(directory, f, materials, w, h, max_uv_span)
         # the unused texels about the used take their nearest's place, so that padding is laid alike
         _, (iy, ix) = ndimage.distance_transform_edt(~self.used, return_indices=True)
         self.pos = pos[iy, ix]

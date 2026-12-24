@@ -80,6 +80,9 @@ GLASS_MAT = """{
 	hardness 3.0
 	specularity 6.0
 	surface "blend_100"
+	{
+		envmap sky
+	}
 }
 """
 GLASS_SIZE, GLASS_MARGIN, GLASS_TRANS = 16, 2, 0.1
