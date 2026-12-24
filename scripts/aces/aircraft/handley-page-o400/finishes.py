@@ -9,7 +9,7 @@ along their tops, its undercarriage near white. Here each part takes what it is 
   both nacelles on one chart, mirrored; their ends from ahead and behind. Painted sheet metal, in panels, with rivets.
 - the radiators in the nacelles' fronts: the shared honeycomb. The slots that the exhausts leave by: soot, in nacelle.
 - the struts and the tail skid: the shared spruce, its grain along each one.
-- the undercarriage's legs and the exhaust pipes: the shared engine metal. The propellers' bosses: the shared steel.
+- the undercarriage's legs and the exhaust pipes: the shared engine metal. The propellers' bosses wear it too.
 - the tyres: the shared rubber, all the way round.
 - the propellers: propeller, laminated mahogany, its grain along each blade.
 
@@ -35,7 +35,7 @@ SPRUCE, ENGINE, STEEL, RUBBER, RADIATOR = 'woods/spruce', 'materials/engine', 'm
 TILE = {SPRUCE: (1.6, 1.6), ENGINE: (0.5, 0.5), STEEL: (0.15, 0.15), RUBBER: (0.2, 0.2), RADIATOR: (0.098, 0.097)}
 
 # the source's parts that are rods, and what each is made of
-RODS = (('montants', SPRUCE), ('pate', SPRUCE), ('essieus', ENGINE), ('echappe', ENGINE), ('bol', STEEL))
+RODS = (('montants', SPRUCE), ('pate', SPRUCE), ('essieus', ENGINE), ('echappe', ENGINE), ('bol', ENGINE))
 
 # A nacelle: its axis, in metres out from the centre line and up; where its chart begins, along; the texels to a metre.
 AXIS = (2.38, -0.065)
