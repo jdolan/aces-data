@@ -1,0 +1,614 @@
+// London by night, autumn 1916: a scenario on london. Zeppelins come in from the north-east in the dark.
+//
+// Through 1915 and 1916 the German navy and army sent their airships against London. The L 13 bombed the City on 8
+// September 1915; a year on, the Entente's Home Defence had incendiary bullets and burnt them, the L 32 on 24 September
+// 1916 and the L 31 on 2 October. This night three L 30s come at 1,700 m and some 90 km/h: the first for the City and
+// the London Docks, the second for the West India Docks, on the Isle of Dogs, and the Royal Victoria Dock, and the third
+// for Westminster and the Surrey Commercial Docks. Searchlights look for them from the parks, along the river and under
+// their way in, and the Home Defence climbs from Hampstead Heath, Wanstead Flats, Blackheath and Clapham Common to find
+// them. The Jagdstaffeln's scouts, which could not have escorted them so far, are a matter of play rather than history.
+//
+// They set out 4, 6 and 8 minutes into the match, and their first bombs fall about 14 minutes in. A Nieuport 17, a Bristol
+// Scout or a Sopwith Pup is at 1,700 m in about 6 minutes, and a B.E.12 in 14. Their bombs gone, the airships climb to some
+// 2,300 m on their way home.
+//
+// To set a Zeppelin alight scores 10 objective points for the one who does it. Its bombs score 3 for the first that
+// falls on each mark that it came for. 20 objective points win the match. A Zeppelin comes again ten minutes after its
+// sortie ends, whether home or burnt.
+//
+// London had its anti-aircraft guns; they are left out, as they burnt the airships, which hold one course, before a
+// pilot could reach them.
+//
+// The overlay's format is described in the aces game's README, under Scenarios.
+
+{
+	"classname" "worldspawn"
+	"message" "Zeppelins over London: Autumn 1916"
+	"objective_limit" "20"
+	"brief" "Zeppelins come by night from the north-east to bomb London.
+Burn one for 10 points; each mark they bomb is 3 for them. 20 win."
+	"season" "autumn"
+	"time" "22:30"
+	"moon" "full"
+	"sky" "clear"
+	"wind_speed" "2"
+	"wind_angle" "10"
+	"wind_gust" "0.5"
+	"wind_turbulence" "0.3"
+	"clouds" "0.1"
+	"cloud_base" "2600"
+	"cloud_top" "3100"
+	"cloud_seed" "1916"
+}
+
+// The fields, and the Central Powers' air starts in the east, where the Zeppelins come from
+{
+	"classname" "func_aerodrome_team1"
+	"targetname" "f1"
+	"name" "Hampstead Heath"
+	"origin" "-6900 6300 88.1"
+	"mins" "-180 -180 -5"
+	"maxs" "180 180 30"
+	"aircraft" "bristol-scout-d raf-be12 nieuport-17"
+}
+{
+	"classname" "info_aircraft_spawn"
+	"target" "f1"
+	"origin" "-7000 6248 90.1"
+	"angles" "0 0 0"
+}
+{
+	"classname" "info_aircraft_spawn"
+	"target" "f1"
+	"origin" "-7000 6283 90.1"
+	"angles" "0 0 0"
+}
+{
+	"classname" "info_aircraft_spawn"
+	"target" "f1"
+	"origin" "-7000 6317 90.1"
+	"angles" "0 0 0"
+}
+{
+	"classname" "info_aircraft_spawn"
+	"target" "f1"
+	"origin" "-7000 6352 90.1"
+	"angles" "0 0 0"
+}
+{
+	"classname" "misc_hangar"
+	"origin" "-7050 6196 88.1"
+	"angle" "0"
+}
+{
+	"classname" "misc_hangar"
+	"origin" "-7050 6265 88.1"
+	"angle" "0"
+	"model" "models/mapobjects/buildings/hangar/hangar-medium.obj"
+	"mins" "-14.97 -11.36 0"
+	"maxs" "14.97 11.36 10.8"
+}
+{
+	"classname" "misc_hangar"
+	"origin" "-7050 6335 88.1"
+	"angle" "0"
+}
+{
+	"classname" "misc_hangar"
+	"origin" "-7050 6404 88.1"
+	"angle" "0"
+}
+{
+	"classname" "misc_windsock"
+	"origin" "-6750 6450 88.1"
+}
+{
+	"classname" "func_aerodrome_team1"
+	"targetname" "f2"
+	"name" "Wanstead Flats"
+	"origin" "6500 6400 14.2"
+	"mins" "-180 -180 -5"
+	"maxs" "180 180 30"
+	"aircraft" "bristol-scout-d raf-be12 sopwith-pup"
+}
+{
+	"classname" "info_aircraft_spawn"
+	"target" "f2"
+	"origin" "6400 6348 16.2"
+	"angles" "0 0 0"
+}
+{
+	"classname" "info_aircraft_spawn"
+	"target" "f2"
+	"origin" "6400 6383 16.2"
+	"angles" "0 0 0"
+}
+{
+	"classname" "info_aircraft_spawn"
+	"target" "f2"
+	"origin" "6400 6417 16.2"
+	"angles" "0 0 0"
+}
+{
+	"classname" "info_aircraft_spawn"
+	"target" "f2"
+	"origin" "6400 6452 16.2"
+	"angles" "0 0 0"
+}
+{
+	"classname" "misc_hangar"
+	"origin" "6350 6296 14.2"
+	"angle" "0"
+	"model" "models/mapobjects/buildings/hangar/hangar-medium.obj"
+	"mins" "-14.97 -11.36 0"
+	"maxs" "14.97 11.36 10.8"
+}
+{
+	"classname" "misc_hangar"
+	"origin" "6350 6365 14.2"
+	"angle" "0"
+}
+{
+	"classname" "misc_hangar"
+	"origin" "6350 6435 14.2"
+	"angle" "0"
+}
+{
+	"classname" "misc_hangar"
+	"origin" "6350 6504 14.2"
+	"angle" "0"
+	"model" "models/mapobjects/buildings/hangar/hangar-medium.obj"
+	"mins" "-14.97 -11.36 0"
+	"maxs" "14.97 11.36 10.8"
+}
+{
+	"classname" "misc_windsock"
+	"origin" "6650 6550 14.2"
+}
+{
+	"classname" "func_aerodrome_team1"
+	"targetname" "f3"
+	"name" "Blackheath"
+	"origin" "4600 -3400 45.3"
+	"mins" "-180 -180 -5"
+	"maxs" "180 180 30"
+	"aircraft" "raf-be12 bristol-scout-d sopwith-strutter"
+}
+{
+	"classname" "info_aircraft_spawn"
+	"target" "f3"
+	"origin" "4500 -3452 47.3"
+	"angles" "0 0 0"
+}
+{
+	"classname" "info_aircraft_spawn"
+	"target" "f3"
+	"origin" "4500 -3417 47.3"
+	"angles" "0 0 0"
+}
+{
+	"classname" "info_aircraft_spawn"
+	"target" "f3"
+	"origin" "4500 -3383 47.3"
+	"angles" "0 0 0"
+}
+{
+	"classname" "info_aircraft_spawn"
+	"target" "f3"
+	"origin" "4500 -3348 47.3"
+	"angles" "0 0 0"
+}
+{
+	"classname" "misc_hangar"
+	"origin" "4438 -3504 45.3"
+	"angle" "0"
+	"model" "models/mapobjects/buildings/hangar/hangar-large.obj"
+	"mins" "-22.5 -26 0"
+	"maxs" "22.5 26 12.8"
+}
+{
+	"classname" "misc_hangar"
+	"origin" "4450 -3435 45.3"
+	"angle" "0"
+}
+{
+	"classname" "misc_hangar"
+	"origin" "4450 -3365 45.3"
+	"angle" "0"
+	"model" "models/mapobjects/buildings/hangar/hangar-medium.obj"
+	"mins" "-14.97 -11.36 0"
+	"maxs" "14.97 11.36 10.8"
+}
+{
+	"classname" "misc_hangar"
+	"origin" "4450 -3296 45.3"
+	"angle" "0"
+}
+{
+	"classname" "misc_windsock"
+	"origin" "4750 -3250 45.3"
+}
+{
+	"classname" "func_aerodrome_team1"
+	"targetname" "f4"
+	"name" "Clapham Common"
+	"origin" "-5500 -5100 25.6"
+	"mins" "-180 -180 -5"
+	"maxs" "180 180 30"
+	"aircraft" "airco-dh2 raf-be12 sopwith-pup"
+}
+{
+	"classname" "info_aircraft_spawn"
+	"target" "f4"
+	"origin" "-5600 -5152 27.6"
+	"angles" "0 0 0"
+}
+{
+	"classname" "info_aircraft_spawn"
+	"target" "f4"
+	"origin" "-5600 -5117 27.6"
+	"angles" "0 0 0"
+}
+{
+	"classname" "info_aircraft_spawn"
+	"target" "f4"
+	"origin" "-5600 -5083 27.6"
+	"angles" "0 0 0"
+}
+{
+	"classname" "info_aircraft_spawn"
+	"target" "f4"
+	"origin" "-5600 -5048 27.6"
+	"angles" "0 0 0"
+}
+{
+	"classname" "misc_hangar"
+	"origin" "-5650 -5204 25.6"
+	"angle" "0"
+}
+{
+	"classname" "misc_hangar"
+	"origin" "-5650 -5135 25.6"
+	"angle" "0"
+}
+{
+	"classname" "misc_hangar"
+	"origin" "-5650 -5065 25.6"
+	"angle" "0"
+	"model" "models/mapobjects/buildings/hangar/hangar-medium.obj"
+	"mins" "-14.97 -11.36 0"
+	"maxs" "14.97 11.36 10.8"
+}
+{
+	"classname" "misc_hangar"
+	"origin" "-5650 -4996 25.6"
+	"angle" "0"
+}
+{
+	"classname" "misc_windsock"
+	"origin" "-5350 -4950 25.6"
+}
+{
+	"classname" "func_aerodrome_team2"
+	"targetname" "g1"
+	"name" "Over Essex, north"
+	"origin" "8500 4500 1700"
+	"aircraft" "albatros-d1 halberstadt-d3"
+}
+{
+	"classname" "info_aircraft_spawn"
+	"target" "g1"
+	"origin" "8500 4500 1700"
+	"angles" "0 180 0"
+}
+{
+	"classname" "func_aerodrome_team2"
+	"targetname" "g2"
+	"name" "Over Essex"
+	"origin" "8500 2000 1700"
+	"aircraft" "albatros-d1 halberstadt-d3"
+}
+{
+	"classname" "info_aircraft_spawn"
+	"target" "g2"
+	"origin" "8500 2000 1700"
+	"angles" "0 180 0"
+}
+{
+	"classname" "func_aerodrome_team2"
+	"targetname" "g3"
+	"name" "Over the estuary"
+	"origin" "8500 -500 1700"
+	"aircraft" "albatros-d1 halberstadt-d3"
+}
+{
+	"classname" "info_aircraft_spawn"
+	"target" "g3"
+	"origin" "8500 -500 1700"
+	"angles" "0 180 0"
+}
+{
+	"classname" "func_aerodrome_team2"
+	"targetname" "g4"
+	"name" "Over Epping"
+	"origin" "7500 6000 1700"
+	"aircraft" "albatros-d1 halberstadt-d3"
+}
+{
+	"classname" "info_aircraft_spawn"
+	"target" "g4"
+	"origin" "7500 6000 1700"
+	"angles" "0 180 0"
+}
+
+// The Zeppelins: scripted flights in from the north-east, each by a turning point north of London, over two marks, and
+// home. Their height is their routes': their cells are filled to float just above it as they set out, and they climb as
+// their bombs lighten them.
+
+// The City, then the London Docks
+{
+	"classname" "info_waypoint"
+	"targetname" "l30_in"
+	"target" "l30_city"
+	"origin" "2000 4500 1700"
+	"radius" "600"
+}
+{
+	"classname" "info_waypoint"
+	"targetname" "l30_city"
+	"target" "l30_london_docks"
+	"origin" "-2450 1100 1700"
+	"spawnflags" "1"
+	"radius" "300"
+	"wait" "1"
+	"points" "3"
+}
+{
+	"classname" "info_waypoint"
+	"targetname" "l30_london_docks"
+	"origin" "200 550 1700"
+	"spawnflags" "1"
+	"radius" "300"
+	"wait" "1"
+	"points" "3"
+}
+{
+	"classname" "info_flight"
+	"name" "the Zeppelin L 30"
+	"aerodrome" "Over Essex, north"
+	"target" "l30_in"
+	"aircraft" "zeppelin-l30"
+	"count" "1"
+	"delay" "240"
+	"respawn" "600"
+}
+
+// The West India Docks, on the Isle of Dogs, then the Royal Victoria Dock on the way home
+{
+	"classname" "info_waypoint"
+	"targetname" "l31_in"
+	"target" "l31_west_india"
+	"origin" "3000 4000 1700"
+	"radius" "600"
+}
+{
+	"classname" "info_waypoint"
+	"targetname" "l31_west_india"
+	"target" "l31_victoria"
+	"origin" "3000 300 1700"
+	"spawnflags" "1"
+	"radius" "300"
+	"wait" "1"
+	"points" "3"
+}
+{
+	"classname" "info_waypoint"
+	"targetname" "l31_victoria"
+	"origin" "6000 700 1700"
+	"spawnflags" "1"
+	"radius" "300"
+	"wait" "1"
+	"points" "3"
+}
+{
+	"classname" "info_flight"
+	"name" "the Zeppelin L 31"
+	"aerodrome" "Over Epping"
+	"target" "l31_in"
+	"aircraft" "zeppelin-l30"
+	"count" "1"
+	"delay" "360"
+	"respawn" "600"
+}
+
+// Westminster, then the Surrey Commercial Docks
+{
+	"classname" "info_waypoint"
+	"targetname" "l32_in"
+	"target" "l32_westminster"
+	"origin" "500 3500 1700"
+	"radius" "600"
+}
+{
+	"classname" "info_waypoint"
+	"targetname" "l32_westminster"
+	"target" "l32_surrey"
+	"origin" "-4000 -500 1700"
+	"spawnflags" "1"
+	"radius" "300"
+	"wait" "1"
+	"points" "3"
+}
+{
+	"classname" "info_waypoint"
+	"targetname" "l32_surrey"
+	"origin" "1600 -300 1700"
+	"spawnflags" "1"
+	"radius" "300"
+	"wait" "1"
+	"points" "3"
+}
+{
+	"classname" "info_flight"
+	"name" "the Zeppelin L 32"
+	"aerodrome" "Over Essex"
+	"target" "l32_in"
+	"aircraft" "zeppelin-l30"
+	"count" "1"
+	"delay" "480"
+	"respawn" "600"
+}
+
+// The searchlights that look for them
+{
+	"classname" "misc_searchlight_team1"
+	"origin" "-7000 500 500"
+	"angle" "0"
+}
+{
+	"classname" "misc_searchlight_team1"
+	"origin" "-6500 3000 500"
+	"angle" "0"
+}
+{
+	"classname" "misc_searchlight_team1"
+	"origin" "1500 4000 500"
+	"angle" "0"
+}
+{
+	"classname" "misc_searchlight_team1"
+	"origin" "-6500 -3000 500"
+	"angle" "0"
+}
+{
+	"classname" "misc_searchlight_team1"
+	"origin" "4400 -2800 500"
+	"angle" "0"
+}
+{
+	"classname" "misc_searchlight_team1"
+	"origin" "-4000 1600 500"
+	"angle" "0"
+}
+{
+	"classname" "misc_searchlight_team1"
+	"origin" "-1500 1400 500"
+	"angle" "0"
+}
+{
+	"classname" "misc_searchlight_team1"
+	"origin" "700 -900 500"
+	"angle" "0"
+}
+{
+	"classname" "misc_searchlight_team1"
+	"origin" "2400 1500 500"
+	"angle" "0"
+}
+{
+	"classname" "misc_searchlight_team1"
+	"origin" "3400 -1100 500"
+	"angle" "0"
+}
+{
+	"classname" "misc_searchlight_team1"
+	"origin" "5000 1500 500"
+	"angle" "0"
+}
+{
+	"classname" "misc_searchlight_team1"
+	"origin" "6800 -1200 500"
+	"angle" "0"
+}
+{
+	"classname" "misc_searchlight_team1"
+	"origin" "6500 3500 500"
+	"angle" "0"
+}
+{
+	"classname" "misc_searchlight_team1"
+	"origin" "4000 3800 500"
+	"angle" "0"
+}
+{
+	"classname" "misc_searchlight_team1"
+	"origin" "2000 5500 500"
+	"angle" "0"
+}
+{
+	"classname" "misc_searchlight_team1"
+	"origin" "-500 3500 500"
+	"angle" "0"
+}
+{
+	"classname" "misc_searchlight_team1"
+	"origin" "-6500 6000 500"
+	"angle" "0"
+}
+{
+	"classname" "misc_searchlight_team1"
+	"origin" "6100 6000 500"
+	"angle" "0"
+}
+{
+	"classname" "misc_searchlight_team1"
+	"origin" "4200 -3800 500"
+	"angle" "0"
+}
+{
+	"classname" "misc_searchlight_team1"
+	"origin" "-5100 -4700 500"
+	"angle" "0"
+}
+
+// from _world.ent
+{
+	"classname" "light_sun"
+	"intensity" "1.0"
+	"color" "1 0.95 0.85"
+	"target" "sun"
+	"origin" "0 0 4000"
+}
+{
+	"classname" "info_null"
+	"targetname" "sun"
+	"origin" "0 0 0"
+}
+
+// from _vegetation.ent
+{
+	"classname" "misc_vegetation"
+	"seed" "1"
+	"height" "12 20"
+	"size" "18000 18000"
+	"density" "3"
+	"model" "models/mapobjects/trees/oak1/oak1.obj"
+	"origin" "0 0 1000"
+}
+{
+	"classname" "misc_vegetation"
+	"seed" "2"
+	"height" "12 20"
+	"size" "18000 18000"
+	"density" "3"
+	"model" "models/mapobjects/trees/oak2/oak2.obj"
+	"origin" "0 0 1000"
+}
+{
+	"classname" "misc_vegetation"
+	"seed" "3"
+	"height" "12 20"
+	"size" "18000 18000"
+	"density" "3"
+	"model" "models/mapobjects/trees/beech1/beech1.obj"
+	"origin" "0 0 1000"
+}
+{
+	"classname" "misc_vegetation"
+	"seed" "4"
+	"height" "12 20"
+	"size" "18000 18000"
+	"density" "3"
+	"model" "models/mapobjects/trees/elm1/elm1.obj"
+	"origin" "0 0 1000"
+}
