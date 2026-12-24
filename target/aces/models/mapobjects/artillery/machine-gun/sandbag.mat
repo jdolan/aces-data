@@ -1,0 +1,7 @@
+{
+	diffusemap mapobjects/artillery/machine-gun/sandbag
+	normalmap mapobjects/artillery/machine-gun/sandbag_norm
+	roughness 1
+	hardness 1
+	specularity 0.1
+}

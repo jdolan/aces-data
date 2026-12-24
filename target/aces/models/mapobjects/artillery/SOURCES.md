@@ -53,3 +53,12 @@ muzzle velocities, ranges and rates of fire, are in the quetoo repository's
 - Every triangle is kept, and none is decimated.
 - Each texture, opaque and 2048 px, is written as `skin.jpg`, a JPEG at quality 92.
 - `skin.mat` and the `usemtl` that names it are this repository's; the `.mtl` is not used.
+
+## The anti-aircraft gun and the machine gun nest
+
+`aa-gun/`, a 13-pounder of 9 cwt on its high-angle mounting, and `machine-gun/`, a Vickers on an
+anti-aircraft post in a pit of sandbags, are built from nothing by `scripts/aces/groundguns.py`, with their
+textures. Each is `base.obj`, which stands still, `mount.obj`, which turns with the piece's yaw, and
+`gun.obj`, which turns with it and elevates about its origin, the trunnion, over the piece's origin: 1.55 m
+up in the anti-aircraft gun, its muzzle 1.75 m along the barrel, and 1.75 m up in the nest, its muzzle
+0.76 m along.
