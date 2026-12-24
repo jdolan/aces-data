@@ -1,0 +1,6 @@
+{
+	diffusemap mapobjects/searchlight/wood
+	roughness 1
+	hardness 1
+	specularity 0.2
+}

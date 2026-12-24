@@ -1,0 +1,6 @@
+{
+	diffusemap mapobjects/searchlight/glass
+	roughness 1
+	hardness 4
+	specularity 3
+}

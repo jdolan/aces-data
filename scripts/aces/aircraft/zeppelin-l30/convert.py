@@ -28,6 +28,7 @@ NAME = 'zeppelin-l30'
 OUT = os.path.join(AIRCRAFT, NAME)
 
 R = 11.95                   # half the 23.9 m through
+STERN = -97.2               # where the hull ends, and the stern gunner's tub begins
 GIRDERS = 24
 SUB = 4                     # faces across each bay between girders
 FRAME = 10.0                # a main frame every this many metres
@@ -174,9 +175,9 @@ def hull_point(x, k, s):
 
 
 def hull(mesh):
-    xs = np.unique(np.concatenate([np.arange(-99, 99.01, 1.25), np.arange(84, 99.01, 0.5), [0.0]]))
-    for material, part in (('hull_aft', xs[xs <= 0]), ('hull_fore', xs[xs >= 0])):
-        x0 = part[0]
+    xs = np.unique(np.concatenate([np.arange(-99, 99.01, 1.25), np.arange(84, 99.01, 0.5), [0.0, STERN]]))
+    xs = xs[xs >= STERN]
+    for material, x0, part in (('hull_aft', -99.0, xs[xs <= 0]), ('hull_fore', 0.0, xs[xs >= 0])):
         for k in range(GIRDERS):
             s = np.linspace(0, 1, SUB + 1)
             X = np.repeat(part[:, None], len(s), 1)
@@ -188,6 +189,14 @@ def hull(mesh):
             N = grid_normals(P, outward)
             UV = np.stack([(X - x0) / 99.0, (k + S) / GIRDERS], -1)
             grid(mesh, material, P, UV, N)
+    # the stern's end, closed
+    astern = np.array((-1.0, 0.0, 0.0))
+    for k in range(GIRDERS):
+        s = np.linspace(0, 1, SUB + 1)
+        rim = hull_point(np.full(len(s), STERN), k, s)
+        for i in range(SUB):
+            mesh.tri('metal', [((STERN, 0.0, 0.0), (0.5, 0.5), astern), (rim[i], (0.5, 0.5), astern),
+                               (rim[i + 1], (0.5, 0.5), astern)])
 
 
 # ---------------------------------------------------------------------------------------------------
@@ -291,6 +300,28 @@ def lofted(mesh, material, centre, length, width, height, band, nose=2.6, tail=1
                                 (P[end, j + 1], UV[end, j + 1], normal)])
 
 
+def roof(name, x):
+    """The height of a car's roof at x, as lofted() draws it."""
+    (cx, _, cz), length, _, height, _ = CARS[name]
+    t = 2 * (x - cx) / length
+    n = 2.6 if t > 0 else 1.7
+    return cz + height / 2 * max(0.14, (1 - abs(t) ** n) ** (1 / n))
+
+
+HATCH = -62.0              # the after car's gunner's hatch
+
+
+def hatch(mesh):
+    """The coaming about the hatch in the after car's roof."""
+    z = roof('after', HATCH)
+    a = np.linspace(0, 2 * math.pi, 17)
+    ring = [np.array((HATCH + 0.55 * math.cos(t), 0.55 * math.sin(t), z + 0.14)) for t in a]
+    for p, q in zip(ring, ring[1:]):
+        cylinder(mesh, 'metal', p, q, 0.07, 6)
+    for p in ring[::4]:
+        cylinder(mesh, 'metal', p, p - (0, 0, 0.35), 0.04, 4)
+
+
 def hull_at(x, y, z, inset=0.3):
     """The point of the hull at x nearest, round it, to (y, z)."""
     a = math.atan2(y, -z)
@@ -331,7 +362,9 @@ def cars(mesh):
 
 
 def platforms(mesh):
-    """The bow gunner's platform and its rail, the stern gunner's cockpit, and the keel's walk."""
+    """The bow gunner's platform and its rail, the stern gunner's cockpit, the after car's hatch, and the
+    keel's walk."""
+    hatch(mesh)
     top = float(radius(70.0))
     box(mesh, 'metal', (68.2, -1.4, top - 0.45), (72.0, 1.4, top + 0.05))
     for x in (68.4, 71.8):
@@ -345,10 +378,17 @@ def platforms(mesh):
         a0, a1 = 2 * math.pi * i / 20, 2 * math.pi * (i + 1) / 20
         for r, sign in ((0.85, 1.0), (0.75, -1.0)):
             def p(a, z, r=r):
-                return np.array((-98.6 + r * math.cos(a), r * math.sin(a), z))
+                return np.array((-98.05 + r * math.cos(a), r * math.sin(a), z))
             n0, n1 = (np.array((math.cos(a), math.sin(a), 0.0)) * sign for a in (a0, a1))
             mesh.quad('cars', (p(a0, -0.7), (0.1, 0.05), n0), (p(a1, -0.7), (0.2, 0.05), n1),
                       (p(a1, 0.45), (0.2, 0.15), n1), (p(a0, 0.45), (0.1, 0.15), n0))
+    # the tub's floor
+    for i in range(20):
+        a0, a1 = 2 * math.pi * i / 20, 2 * math.pi * (i + 1) / 20
+        up = np.array((0.0, 0.0, 1.0))
+        rim = [np.array((-98.05 + 0.8 * math.cos(a), 0.8 * math.sin(a), -0.7)) for a in (a0, a1)]
+        for n in (up, -up):
+            mesh.tri('metal', [((-98.05, 0.0, -0.7), (0.5, 0.5), n), (rim[0], (0.5, 0.5), n), (rim[1], (0.5, 0.5), n)])
     for x0 in np.arange(-70.0, 65.0, 5.0):
         x1 = x0 + 5.0
         cylinder(mesh, 'metal', (x0, 0.0, -float(radius(x0)) - 0.2), (x1, 0.0, -float(radius(x1)) - 0.2), 0.22, 6)
@@ -412,14 +452,19 @@ def near(d, width):
     return np.exp(-np.square(d / width))
 
 
-def cross(du, dv, half):
-    """A black pattee cross on a white square, `half` metres from its middle to its edge: 0 outside it,
-    1 the white, 2 the cross."""
-    square = (np.abs(du) < half) & (np.abs(dv) < half)
+def cross(du, dv, half, texel):
+    """A black pattee cross on a white square, `half` metres from its middle to its edge: how much of each
+    texel, `texel` metres across, the square covers, and how much the cross."""
     k = half * 0.9
-    arms = (np.abs(du) < k) & (np.abs(dv) < k) & ((np.abs(dv) <= 0.14 * half + 0.4 * np.abs(du))
-                                                  | (np.abs(du) <= 0.14 * half + 0.4 * np.abs(dv)))
-    return np.where(square, np.where(arms, 2, 1), 0)
+    white, black = np.zeros(du.shape, np.float32), np.zeros(du.shape, np.float32)
+    for a in (-0.375, -0.125, 0.125, 0.375):
+        for b in (-0.375, -0.125, 0.125, 0.375):
+            u, v = np.abs(du + a * texel), np.abs(dv + b * texel)
+            square = (u < half) & (v < half)
+            arms = (u < k) & (v < k) & ((v <= 0.14 * half + 0.4 * u) | (u <= 0.14 * half + 0.4 * v))
+            white += square
+            black += square & arms
+    return white / 16, black / 16
 
 
 def lettering(text, size):
@@ -484,17 +529,18 @@ def hull_skin(material, x0):
         soot *= 0.75 + 0.25 * noise((H, W), (12, 120))
         rgb *= (1 - 0.55 * np.clip(soot, 0, 1))[..., None]
     # the girders and frames under the fabric, and the lacing along them
-    rgb *= (1 - 0.3 * near(girder, 0.07) - 0.22 * near(frame, 0.08) - 0.07 * near(stringer, 0.04))[..., None]
-    rgb *= (1 + 0.22 * near(girder - 0.16, 0.05) * (1 - 0.6 * dope))[..., None]
+    thick = smooth(2.0, 7.0, r)                           # the lines fade where the hull is thin, and crowd them
+    rgb *= (1 - thick * (0.3 * near(girder, 0.07) + 0.22 * near(frame, 0.08) + 0.07 * near(stringer, 0.04)))[..., None]
+    rgb *= (1 + 0.22 * thick * near(girder - 0.16, 0.05) * (1 - 0.6 * dope))[..., None]
 
     # the crosses near the bow on either side, and its number ahead of them
     worn = 1 + 0.1 * noise((H, W), (25, 25))
     mask = lettering('L 30', (900, 300))
     for side, at in ((1, math.pi / 2), (-1, 3 * math.pi / 2)):
         dv = np.angle(np.exp(1j * (a - at))) * r
-        kind = cross(x - 56.0, dv, 3.6)
-        rgb = paint(rgb, kind == 1, (176, 172, 160), worn)
-        rgb = paint(rgb, kind == 2, (14, 14, 16), worn)
+        white, black = cross(x - 56.0, dv, 3.6, 99.0 / W)
+        rgb = paint(rgb, white, (176, 172, 160), worn)
+        rgb = paint(rgb, black, (14, 14, 16), worn)
         # read from outside: on the port side the bow is to the reader's left, and up is round toward the back
         tu = (78.0 - x) / 10.0 if side > 0 else (x - 68.0) / 10.0
         tv = 0.5 - dv * side / 3.4
@@ -504,8 +550,8 @@ def hull_skin(material, x0):
         rgb = paint(rgb, m, (176, 172, 160), worn)
     save(rgb, material + '.jpg')
 
-    bumps = (0.05 * near(girder, 0.09) + 0.035 * near(frame, 0.1) + 0.008 * near(stringer, 0.05)
-             + 0.0015 * noise((H, W), (2, 2)) + 0.004 * noise((H, W), (14, 40))).astype(np.float32)
+    bumps = (thick * (0.05 * near(girder, 0.09) + 0.035 * near(frame, 0.1) + 0.008 * near(stringer, 0.05)
+                      + 0.0015 * noise((H, W), (2, 2)) + 0.004 * noise((H, W), (14, 40)))).astype(np.float32)
     normal_map(bumps, 99.0 / W, 2 * math.pi * np.maximum(r, 1.5) / H, os.path.join(OUT, material + '_norm.jpg'))
 
 
@@ -520,9 +566,9 @@ def fins_skin():
     rgb *= (1 + 0.08 * noise((H, W), (80, 80)) + 0.05 * noise((H, W), (6, 6)))[..., None]
     rgb *= (1 - 0.3 * near(rib, 0.05) + 0.25 * near(rib - 0.12, 0.05) - 0.75 * near(x - HINGE, 0.12))[..., None]
     worn = 1 + 0.1 * noise((H, W), (20, 20))
-    kind = cross(x + 77.5, s - 9.0, 2.6)
-    rgb = paint(rgb, kind == 1, (176, 172, 160), worn)
-    rgb = paint(rgb, kind == 2, (14, 14, 16), worn)
+    white, black = cross(x + 77.5, s - 9.0, 2.6, 37.0 / W)
+    rgb = paint(rgb, white, (176, 172, 160), worn)
+    rgb = paint(rgb, black, (14, 14, 16), worn)
     save(rgb, 'fins.jpg')
     bumps = (0.03 * near(rib, 0.07) + 0.001 * noise((H, W), (2, 2))).astype(np.float32)
     normal_map(bumps, 37.0 / W, 13.0 / H, os.path.join(OUT, 'fins_norm.jpg'))
@@ -609,12 +655,12 @@ def main():
     fins_skin()
     cars_skin()
     small_skins()
-    material('hull_fore', normal=True)
-    material('hull_aft', normal=True)
-    material('fins', normal=True)
-    material('cars', normal=True, specularity=2.0)
-    material('wood', specularity=2.5)
-    material('metal', specularity=2.0)
+    material('hull_fore', normal=True, specularity=0.6)
+    material('hull_aft', normal=True, specularity=0.6)
+    material('fins', normal=True, specularity=0.6)
+    material('cars', normal=True, specularity=1.0)
+    material('wood', specularity=2.0)
+    material('metal', specularity=1.0)
     material('radiator', roughness=3)
     with open(os.path.join(OUT, 'model.cfg'), 'w') as f:
         f.write('{\n"type" "eye"\n"origin" "59 0 -14.7"\n}\n')
