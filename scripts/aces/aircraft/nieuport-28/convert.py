@@ -79,6 +79,7 @@ def module(name):
 
 fbx = module('fbx2obj')
 acjson = fbx.acjson
+acaxes = module('acaxes')
 
 NAME = 'nieuport-28'
 CENTIMETRES = 0.01
@@ -416,9 +417,20 @@ def main():
         fail('the propeller is not on the centre line: %s' % hub)
     hub[1] = 0.0
 
+    # the rotary and the propeller turn about the line through the centres of the rotary's round parts, and not through
+    # the FBX node's pivot, which is up to two millimetres from it, so that the hub does not wobble as it turns
+    spun = [t for t in tris if t.node in SPINNER]
+    verts = np.array([t.p[k] for t in spun for k in range(3)])
+    centres = []
+    for m in acaxes.meshes(verts, [[3 * i, 3 * i + 1, 3 * i + 2] for i in range(len(spun))]):
+        found = acaxes.round_mesh(m[:, 1:3])
+        if found:
+            centres.append(found[0])
+    if centres:
+        hub[1], hub[2] = np.round(np.mean(centres, axis=0), 5)
+
     parts, cfg = surfaces(tris, nodes, point)
     lifted = {id(t) for ts in parts.values() for t in ts}
-    spun = [t for t in tris if t.node in SPINNER]
     airframe = [t for t in tris if t.node not in PROPELLER + SPINNER and id(t) not in lifted]
 
     files = []

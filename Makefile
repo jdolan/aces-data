@@ -60,6 +60,12 @@ ACES_DATA_S3_BUCKET ?= s3://wickedoldgames-aces-data
 # manifest.mf, so every game directory MUST have one.
 GAME_DIRS = $(patsubst $(TARGET)/%/,%,$(wildcard $(TARGET)/*/))
 
+# Each propeller's hub and rotary, and each wheel and tyre, is round about the axis that it turns about, within a
+# millimetre: scripts/aces/acaxes.py.
+.PHONY: axes
+axes:
+	python3 scripts/aces/acaxes.py
+
 .PHONY: manifest
 manifest:
 	@for game in $(GAME_DIRS); do \
