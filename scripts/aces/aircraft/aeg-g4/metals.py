@@ -25,14 +25,18 @@ from scipy import ndimage
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.dirname(os.path.dirname(HERE)))
 from acmaps import noise, write_material
+from materials import FINISH as SHARED
 
 FOLDER = os.path.normpath(os.path.join(HERE, '..', '..', '..', '..', 'target', 'aces', 'models', 'aircraft', 'aeg-g4'))
 M = 'aircraft/aeg-g4/'
 X, UP, ACROSS = 0, 1, 2         # an OBJ's axes: toward the nose, up, toward a wing
-TILE = 0.25                     # metres to one repeat of a metal
+TILE = 0.25                     # metres to one repeat of a metal of its own
 GUN = 64.0                      # a gunner's gun is at 64 to the metre (acweapon.py)
 ALLOY = (60.0, 63.0, 66.0)      # cast aluminium, far darker than it looks: the sun is strong
-STEEL, SHINE = (25.0, 28.0, 34.0), (52.0, 57.0, 68.0)       # blued steel and its specular colour
+# The metals that the aircraft share (materials.py), which a part here wears by name: a finish that Jay tunes
+# reaches them. The airscrews' flanges, the small nuts and the guns' steel; the castings; the filler caps.
+BLUED, CAST, BRASS = 'materials/gunsteel', 'materials/aluminium', 'materials/brass'
+STEEL, SHINE = (36.0, 40.0, 48.0), (60.0, 66.0, 78.0)       # the shared gun steel's colour and specular colour
 # A radiator, in metres: its depth along x, its height, and its width off the centre line; its cores and the slot
 # between them, each ((across, up) from its lower inner corner, half its width, half its height).
 RADIATOR = ((3.18, 3.385), (0.245, 1.075), (2.19, 2.59))
@@ -42,12 +46,13 @@ PLY = 0.02                      # a propeller's plies, in metres
 
 # Each material's roughness, hardness and specularity. surfaces/aeg-g4.py holds the same.
 FINISH = {
-    'cylinder': (1.0, 1.5, 2.0), 'crankcase': (1.25, 1.5, 2.0), 'aluminium': (1.0, 1.5, 2.0),
-    'manifold': (1.25, 1.0, 1.5), 'propeller': (0.75, 1.5, 3.0), 'gunjacket': (1.0, 1.5, 2.0),
-    'gunsteel': (0.7, 1.5, 2.0), 'gunstock': (1.0, 1.25, 2.5), 'radiator': (1.25, 1.25, 2.0),
-    'brass': (1.0, 1.5, 2.0),
+    'cylinder': (1.0, 1.5, 2.0), 'crankcase': (1.25, 1.5, 2.0), 'manifold': (1.25, 1.0, 1.5),
+    'propeller': (0.75, 1.5, 3.0), 'gunjacket': (1.0, 1.5, 2.0), 'gunstock': (1.0, 1.25, 2.5),
+    'radiator': (1.25, 1.25, 2.0),
 }
-FLAT = ('iron', 'alloy', 'exhaust', 'parabellum')       # the conversion's materials that nothing wears after this
+# the conversion's materials that nothing wears after this, and those of this script's that the shared ones replaced
+FLAT = ('iron', 'alloy', 'exhaust', 'parabellum', 'aluminium', 'gunsteel', 'brass')
+SOURCES = ('iron', 'alloy', 'exhaust', 'parabellum')
 
 
 def grid(w, h):
@@ -173,15 +178,6 @@ def crankcase():
                    FINISH['crankcase'])
 
 
-def aluminium():
-    """Cast aluminium, a tile: clouded, its skin a soft mottle, a faint streak along u."""
-    w = h = 512
-    broad, mottle, streak = cast((h, w), 1925)
-    tone = 1 + 0.05 * broad + 0.012 * mottle + 0.03 * streak
-    write_material(FOLDER, M, 'aluminium', np.array(ALLOY) * tone[..., None], 0.2 * mottle,
-                   np.dstack((84 * (1 + 0.08 * broad + 0.03 * mottle),) * 3), 168 + 8 * broad, FINISH['aluminium'])
-
-
 def manifold():
     """An exhaust pipe's steel, a tile: burnt brown, blued and rusted in patches, scaled, its length along u."""
     w = h = 512
@@ -195,14 +191,6 @@ def manifold():
     shine = 46 * (1 - 0.45 * rust[..., 0]) * (1 + 0.1 * streak)
     write_material(FOLDER, M, 'manifold', colour, 0.4 * scale + 0.2 * patch, np.dstack((shine,) * 3),
                    105 - 30 * rust[..., 0], FINISH['manifold'])
-
-
-def brass():
-    """Dull brass, a small tile."""
-    fine, broad = noise((64, 64), 2.0, 1925), noise((64, 64), 8, 1926)
-    tone = (1 + 0.03 * fine + 0.12 * broad)[..., None]
-    write_material(FOLDER, M, 'brass', np.array((84.0, 62.0, 30.0)) * tone, 0.2 * fine,
-                   np.array((110.0, 90.0, 52.0)) * tone, 195, FINISH['brass'])
 
 
 def radiator():
@@ -259,14 +247,6 @@ def radiator():
     shine[plain] = 58
     write_material(FOLDER, M, 'radiator', colour, height, np.dstack((shine,) * 3), 150 + 8 * broad,
                    FINISH['radiator'])
-
-
-def gunsteel():
-    """Smooth blued steel, a tile: broad clouding and a faint brushing along u, which is a part's length."""
-    broad, streak = noise((256, 256), 14, 1915), noise((256, 256), (1.5, 12), 1916)
-    colour = np.array(STEEL) * (1 + 0.05 * broad + 0.03 * streak)[..., None]
-    shine = np.array(SHINE) * (1 + 0.05 * broad + 0.04 * streak)[..., None]
-    write_material(FOLDER, M, 'gunsteel', colour, 0.05 * streak, shine, 188 + 3 * broad, FINISH['gunsteel'])
 
 
 def gunjacket():
@@ -446,10 +426,17 @@ def pieces(places):
     return list(parts.values())
 
 
-def box(p, tile=TILE):
+def tile_of(material, tile=None):
+    """The metres that one repeat of a material covers, along u and v: a shared material's are its own."""
+    if material.startswith('materials/'):
+        return SHARED[material.split('/')[1]][1]
+    return (tile or TILE,) * 2
+
+
+def box(p, tile):
     """A face's texture coordinates, flat across the axis it most faces."""
     a, b = [i for i in range(3) if i != int(np.argmax(np.abs(facing(p))))]
-    return [(q[a] / tile, q[b] / tile) for q in p]
+    return [(q[a] / tile[0], q[b] / tile[1]) for q in p]
 
 
 def about(q, one, two):
@@ -460,7 +447,7 @@ def about(q, one, two):
     return phi
 
 
-def wrap(part, tile=TILE):
+def wrap(part, tile):
     """A long part's faces wrapped about its length on a tile: u along it, v about it, a whole number of repeats
     round; its ends flat."""
     points = np.concatenate(part)
@@ -468,14 +455,14 @@ def wrap(part, tile=TILE):
     c = points - middle
     axes = np.linalg.svd(c, full_matrices=False)[2]
     round_ = np.hypot(c @ axes[1], c @ axes[2]).mean()
-    turns = max(1, int(round(2 * np.pi * round_ / tile)))
+    turns = max(1, int(round(2 * np.pi * round_ / tile[1])))
     out = []
     for p in part:
         q = p - middle
         if abs(facing(p) @ axes[0]) > 0.8:
-            out.append([(a / tile, b / tile) for a, b in zip(q @ axes[1], q @ axes[2])])
+            out.append([(a / tile[0], b / tile[1]) for a, b in zip(q @ axes[1], q @ axes[2])])
         else:
-            out.append(list(zip(q @ axes[0] / tile, about(q, axes[1], axes[2]) * turns)))
+            out.append(list(zip(q @ axes[0] / tile[0], about(q, axes[1], axes[2]) * turns)))
     return out
 
 
@@ -486,8 +473,9 @@ def long(part):
     return extent[0] > 2 * extent[1]
 
 
-def lay_tile(places, material, tile=TILE):
+def lay_tile(places, material, tile=None):
     """Faces laid on a tile: a long part wrapped, any other flat by each face."""
+    tile = tile_of(material, tile)
     out = [None] * len(places)
     for part in pieces(places):
         some = [places[i] for i in part]
@@ -526,7 +514,7 @@ def lay_alloy(places):
         low, high = some.min(0), some.max(0)
         size = high - low
         if size[X] < 0.05 and min(size[UP], size[ACROSS]) > 0.2:        # an airscrew's flange: steel
-            for i, laid in zip(part, lay_tile([places[i] for i in part], 'gunsteel')):
+            for i, laid in zip(part, lay_tile([places[i] for i in part], BLUED)):
                 out[i] = laid
             continue
         if len(part) < 1000 or size[X] < 1.0:
@@ -540,7 +528,7 @@ def lay_alloy(places):
             else:
                 out[i] = ('crankcase', list(zip((p[:, X] - low[X]) / (high[X] - low[X]),
                                                 about(p - middle, up, across) + 0.5)))
-    for i, laid in zip(rest, lay_tile([places[i] for i in rest], 'aluminium')):
+    for i, laid in zip(rest, lay_tile([places[i] for i in rest], CAST)):
         out[i] = laid
     return out
 
@@ -577,7 +565,7 @@ def lay_exhaust(places):
         points = np.concatenate(some)
         size = np.ptp(points, axis=0).max()
         cap = size < 0.1 and points[:, UP].mean() > 0.9         # the radiator's filler cap
-        laid = lay_tile(some, 'brass' if cap else 'gunsteel' if size < 0.03 else 'manifold', TILE / 2)
+        laid = lay_tile(some, BRASS if cap else BLUED if size < 0.03 else 'manifold', TILE / 2)
         for i, one in zip(part, laid):
             out[i] = one
     return out
@@ -603,12 +591,12 @@ def lay_gun(places):
             for face in some:
                 q = face - middle
                 if abs(facing(face) @ axes[0]) > 0.8:
-                    laid.append(('gunsteel', box(face, 0.12)))
+                    laid.append((BLUED, box(face, tile_of(BLUED))))
                 else:
                     laid.append(('gunjacket', list(zip((q @ axes[0] - reach.min()) / np.ptp(reach),
                                                        about(q, axes[1], axes[2])))))
         else:
-            laid = lay_tile(some, 'gunsteel', 0.12)
+            laid = lay_tile(some, BLUED)
         for i, one in zip(part, laid):
             out[i] = one
     return out
@@ -637,7 +625,7 @@ def move(path, source, lay, scale=1.0):
         for c, at in zip(corners, uv):
             mapped.append('vt %.5f %.5f' % tuple(at))
             c[1] = str(vts + len(mapped))
-        groups.setdefault(target, []).append('f ' + ' '.join('/'.join(c) for c in corners))
+        groups.setdefault(target if '/' in target else M + target, []).append('f ' + ' '.join('/'.join(c) for c in corners))
     if not groups:
         return 0
     kept = [l for k, l in enumerate(lines) if laid.get(k) is None]
@@ -647,17 +635,17 @@ def move(path, source, lay, scale=1.0):
         kept.pop()
     kept += mapped
     for target in sorted(groups):
-        kept += ['usemtl ' + M + target] + groups[target]
+        kept += ['usemtl ' + target] + groups[target]
     open(path, 'w').write('\n'.join(kept) + '\n')
-    return len(mapped and [k for k in mine if laid[k] is not None])
+    return sum(len(faces) for faces in groups.values())
 
 
 def main():
     paths = sorted(glob.glob(os.path.join(FOLDER, '*.obj')))
-    for paint in (cylinder, crankcase, aluminium, manifold, brass, radiator, gunsteel, gunjacket, gunstock):
+    for paint in (cylinder, crankcase, manifold, radiator, gunjacket, gunstock):
         paint()
     propeller([p for p in paths if os.path.basename(p).startswith('propeller')])
-    total = dict.fromkeys(FLAT + ('fittings',), 0)
+    total = dict.fromkeys(SOURCES + ('fittings',), 0)
     for path in paths:
         scale = GUN if os.path.basename(path).endswith('-gun.obj') else 1.0
         total['iron'] += move(path, 'iron', lay_iron)
@@ -665,7 +653,7 @@ def main():
         total['exhaust'] += move(path, 'exhaust', lay_exhaust)
         total['parabellum'] += move(path, 'parabellum', lay_gun, scale)
         total['fittings'] += move(path, 'fittings', lay_radiator)
-    for name in FLAT:                                   # the conversion's flat materials, which nothing wears now
+    for name in FLAT:
         for file in glob.glob(os.path.join(FOLDER, name + '.*')) + glob.glob(os.path.join(FOLDER, name + '_*')):
             os.remove(file)
     print(', '.join('%d %s faces' % (n, name) for name, n in total.items()) if any(total.values())
