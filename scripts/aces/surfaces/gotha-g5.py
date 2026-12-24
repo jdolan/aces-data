@@ -1,5 +1,7 @@
 """The Gotha G.V: what each of its parts is made of, and how each looks. See acsurfaces.py. An AI
 bomber, so less polished than the fighters."""
+import os
+
 from common import CLASSES, RIDGE, COAMING
 
 AIRCRAFT = 'gotha-g5'
@@ -9,10 +11,13 @@ AIRCRAFT = 'gotha-g5'
 # 0.17, the D.IV's (the D.VII's is 0.19). See LIVERIES.md.
 ROUGHNESS = 3
 
-# The fuselage's paint is a blocky enlargement, which the linen's full detail raises into a hammered
-# skin.
+# The skin is aircraft/gotha-g5/repaint.py's, drawn afresh at 4096 from the source's, whose paint is a
+# blocky enlargement: build/aircraft/gotha-g5/repaint/texture.png. Run it first. Its fabric is smooth, so
+# the linen's detail raises nothing but what little shading the source has: 2, as before.
 # ROUGHNESS multiplies this too: 2 at roughness 3 draws as 6 did at 1.
 CLASSES = dict(CLASSES, fabric=dict(CLASSES['fabric'], detail=2.0))
+REPAINT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..', 'build',
+                                        'aircraft', 'gotha-g5', 'repaint', 'texture.png'))
 
 # FGAddon's Gotha-G-V/Models, converted as target/aces/docs/models-gotha-g5.txt says. Its tailplane is
 # ailes2, its elevator profondeur and its rudder direction. The instruments' faces take textures of
@@ -24,7 +29,7 @@ DROPS = [r'^GV/(propdisc|propblur)[GD]$', r'/HDR[^/]*$']
 
 SKINS = {
     'texture': dict(
-        source='texture.png', material='aircraft/gotha-g5/texture', diffuse=SOURCE + '/texture.png',
+        source=REPAINT, texture='texture.png', material='aircraft/gotha-g5/texture', diffuse=REPAINT,
         rules=[
             (r'/(ailes[HB2]|aileron[DG][BH]|profondeur|direction)$', 'ribbed'),
             (r'/(fuselage|bosse)$', 'fabric'),
@@ -52,7 +57,7 @@ SKINS = {
 
 # The rudder's and elevator's horns sample a square of the metal palette, which the struts, tank,
 # holes, bomb racks and rods share: it is steel, not the surfaces' linen.
-REGIONS = [dict(skin='texture', rect=(1092, 1811, 1204, 2013), cls='fittings')]
+REGIONS = [dict(skin='texture', rect=(2184, 3622, 2408, 4026), cls='fittings')]
 
 UNIFORM = {k: 0.6 for k in ('airtemp', 'asi', 'bank', 'compass', 'mag-switch', 'man', 'rpm', 'selector', 'yoke')}
 
