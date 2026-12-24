@@ -148,8 +148,9 @@ MISSIONS['campaign-britain-1915-09-25'] = dict(map='flanders', header='''// Flan
 // That there were two-seaters over Bellewaarde that morning is ours. They are Albatros B.IIs, which carry no gun, the
 // Albatros C.III being of 1916.
 ''', body=lambda: [
-    worldspawn('Bellewaarde: 25 Sept 1915', '''Captain Hawker has gone home to raise a squadron of
-his own. He says he will send for you.
+    worldspawn('Bellewaarde: 25 Sept 1915', '''Captain Hawker has been sent home to form No. 24
+Squadron, and command it. He says he will send
+for you.
 This morning we attack at Bellewaarde, in the rain,
 and German two-seaters are ranging their guns on our
 men. Find them under the cloud.
