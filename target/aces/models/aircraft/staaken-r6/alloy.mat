@@ -1,0 +1,8 @@
+{
+	diffusemap aircraft/staaken-r6/alloy
+	roughness 2
+	hardness 1
+	specularity 2.25
+	normalmap aircraft/staaken-r6/alloy_norm
+	specularmap aircraft/staaken-r6/alloy_spec
+}

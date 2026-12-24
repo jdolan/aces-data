@@ -1,0 +1,8 @@
+{
+	diffusemap aircraft/staaken-r6/brass
+	roughness 2
+	hardness 1
+	specularity 3
+	normalmap aircraft/staaken-r6/brass_norm
+	specularmap aircraft/staaken-r6/brass_spec
+}

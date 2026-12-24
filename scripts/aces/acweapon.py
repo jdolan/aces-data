@@ -58,6 +58,23 @@ GUNS = {
         'mount': 'albatros-c3',
         'floor': 0.05,
     }],
+    # the Staaken's own nose and dorsal Parabellums, the dorsal twinned, which its conversion levels (aircraft/mgg8.py);
+    # its ventral gunner is within the fuselage, and holds none
+    'staaken-r6': [{
+        'name': 'nose',
+        'seat': (10.1959, 0.0, -0.7985),
+        'from': ('staaken-r6', 'aircraft/staaken-r6/parabellum', ((9.797, -0.075, -0.333), (11.17, 0.136, -0.022))),
+        'anchor': (9.937, 0.020, -0.244),
+        'mount': 'albatros-c3',
+        'floor': 0.05,
+    }, {
+        'name': 'rear',
+        'seat': (0.3959, 0.0, -0.3885),
+        'from': ('staaken-r6', 'aircraft/staaken-r6/parabellum', ((-0.506, -0.28, 0.12), (0.874, 0.33, 0.447))),
+        'anchor': (-0.366, 0.022, 0.228),
+        'mount': 'albatros-c3',
+        'floor': 0.05,
+    }],
     # the Rumpler's own Parabellum, which its conversion levels (aircraft/mgg8.py), on a pillar
     'rumpler-c4': [{
         'name': 'observer',

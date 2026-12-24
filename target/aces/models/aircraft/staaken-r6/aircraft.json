@@ -1,0 +1,136 @@
+{
+  // Zeppelin-Staaken R.VI, R.39/16, four Mercedes D.IVa, 194 kW (260 hp) each, two in each nacelle, a tractor
+  // and a pusher, mgg8's model (target/aces/docs/models-staaken-r6.txt): the German giant night bomber of 1917,
+  // which flew from Ghent against England and behind the front. An enclosed cabin for its pilots, a gunner in
+  // its nose, one on its back and one beneath it, and no gun for its pilot.
+  // Published (Haddow and Grosz, The German Giants, as Wikipedia has them): empty 7,921 kg, loaded 11,848 kg,
+  // wing area 332 m^2, span 42.2 m, length 22.1 m, 135 km/h, climb 1.67 m/s at sea level and 1,000 m in
+  // 10 min, service ceiling 4,320 m, 3,000 l of fuel for 7 to 10 hours, 2,000 kg of bombs, its Parabellums
+  // in nose, dorsal, ventral and upper-wing positions, and a crew of 7 to 10. It reached the front in the
+  // summer of 1917.
+  // Bombs: PuW bombs, the bay's three racks of seven: eight of 100 kg, twenty of 50 kg, or six of 300 kg. Its
+  // 1,000 kg PuW is not among the game's bombs.
+  // Estimated, for Flight to tune: its stall, from the Gotha's and the O/400's by the square root of their wing
+  // loadings; its climbing and never-exceed speeds, its rolls and rates, below the O/400's; its g limit; and
+  // its gunners' arcs.
+  "title": "Staaken R.VI",
+  "faction": "central",
+  // Empty 8,264 kg: its loaded mass less its crew, fuel, bullets and bombs (published: 7,921 kg empty).
+  "mass": 11848,
+  "emptyMass": 8264,
+  "crew": 7,
+  "bullets": 750,
+  "bombLoads": [
+    { "bomb": "100kg", "count": 8 },
+    { "bomb": "50kg", "count": 20 },
+    { "bomb": "300kg", "count": 6 }
+  ],
+  "wingArea": 332,
+  "bounds": { "mins": [-11.15, -11.15, -3.14], "maxs": [11.15, 11.15, 3.14] },
+  "engine": "mercedes-d4a",
+  "power": 776,
+  "fuel": 3000,
+  // its wings' incidence to its fuselage, as the model has it: their chord 11 degrees nose up as it stands 8
+  "incidence": 3,
+  "stallSpeed": 20,
+  "maxSpeed": 37.5,
+  "climbRate": 1.67,
+  "climbSpeed": 27,
+  "ceiling": 4320,
+  "vne": 52,
+  "rollRate": 15,
+  "pitchRate": 18,
+  "yawRate": 10,
+  "gLimit": 2.5,
+  "crashSpeed": 3,
+  // main bogies of eight wheels beneath each nacelle, and a skid under the tail: its nose wheels stand clear
+  "wheels": [4.37, 0, -3.137],
+  "skid": [-9.48, 0, -1.195],
+  "track": 8.1,
+  "propellers": [
+    { "model": "propeller-left", "hub": [7.37, 4.0499, 0.0003], "spin": 1, "radius": 2.003 },
+    { "model": "propeller-right", "hub": [7.37, -4.0502, 0.0002], "spin": 1, "radius": 2.003 },
+    { "model": "propeller-left-rear", "hub": [1.45, 4.05, 0.003], "spin": -1, "radius": 2.002 },
+    { "model": "propeller-right-rear", "hub": [1.45, -4.0502, 0.003], "spin": -1, "radius": 2.003 }
+  ],
+  "mounts": [
+    // the nose gunner, at his ring
+    { "gun": "parabellum", "muzzle": [10.45, 0, -0.1], "bearing": [0, 100], "elevation": [-15, 75],
+      "weapon": "nose-gun.obj", "post": "nose-post.obj",
+      "tip": [1.213, 0, 0.1], "pivot": [0.179, -0.001, 0.076], "hang": [-30, -30],
+      "hitBoxes": [ { "mins": [9.85, -0.35, -0.8], "maxs": [10.55, 0.35, 0.35] } ] },
+    // the rear gunner, at the ring on its back, with his twin guns
+    { "gun": "parabellum", "muzzle": [0.45, 0, 0.45], "bearing": [90, 180], "elevation": [12, 75],
+      "weapon": "rear-gun.obj", "post": "rear-post.obj",
+      "tip": [1.22, 0.264, 0.098], "pivot": [0.179, -0.001, 0.076], "hang": [-30, 30],
+      "hitBoxes": [ { "mins": [0.05, -0.35, -0.4], "maxs": [0.75, 0.35, 0.65] } ] },
+    // the gunner beneath its belly, within its fuselage; his gun is drawn where it is stowed
+    { "gun": "parabellum", "muzzle": [-0.76, 0, -1.65], "bearing": [120, 180], "elevation": [-60, -10],
+      "hitBoxes": [ { "mins": [-0.85, -0.3, -1.75], "maxs": [0.3, 0.3, -0.9] } ] }
+  ],
+  "seats": [
+    // the pilot, on the right
+    { "origin": [8.4159, -0.36, -0.8085] },
+    // the second pilot, on the left
+    { "origin": [8.4159, 0.36, -0.8085] },
+    // the nose gunner
+    { "origin": [10.1959, 0, -0.7985], "stance": "standing" },
+    // the rear gunner
+    { "origin": [0.3959, 0, -0.3885], "stance": "standing" }
+  ],
+  // its bomb sight, before and beneath its nose, clear of its nose wheels
+  "bombSight": [11.1, 0, -1.2],
+  "hitBoxes": [
+    { "zone": "pilot", "mins": [8.1, -0.75, -1.0], "maxs": [9.35, 0.0, 0.25] },
+    { "zone": "pilot", "mins": [8.1, 0.0, -1.0], "maxs": [9.35, 0.75, 0.25] },
+    { "zone": "engine", "mins": [4.8, 3.45, -0.65], "maxs": [7.21, 4.65, 0.75] },
+    { "zone": "engine", "mins": [4.8, -4.65, -0.65], "maxs": [7.21, -3.45, 0.75] },
+    { "zone": "engine", "mins": [1.69, 3.45, -0.65], "maxs": [4.1, 4.65, 0.75] },
+    { "zone": "engine", "mins": [1.69, -4.65, -0.65], "maxs": [4.1, -3.45, 0.75] },
+    { "zone": "elevator", "mins": [-11.15, -4.41, 1.7], "maxs": [-10.09, 4.41, 1.95] },
+    { "zone": "elevator", "mins": [-10.9, -4.41, -0.4], "maxs": [-9.8, 4.41, -0.2] },
+    { "zone": "rudder", "mins": [-10.94, 1.7, 0.0], "maxs": [-9.27, 1.85, 1.6] },
+    { "zone": "rudder", "mins": [-10.94, -1.85, 0.0], "maxs": [-9.27, -1.7, 1.6] },
+    { "zone": "ailerons", "mins": [1.6, 14.0, 2.45], "maxs": [2.55, 21.1, 2.95] },
+    { "zone": "ailerons", "mins": [1.6, -21.1, 2.45], "maxs": [2.55, -14.0, 2.95] },
+    { "zone": "airframe", "mins": [-11.0, -0.88, -1.85], "maxs": [10.95, 0.88, 0.22] },
+    { "zone": "airframe", "mins": [1.6, -21.1, 2.45], "maxs": [6.25, 21.1, 3.14] },
+    // the lower wing, stepped up with its dihedral
+    { "zone": "airframe", "mins": [1.6, -7.0, -1.9], "maxs": [6.2, 7.0, -1.05] },
+    { "zone": "airframe", "mins": [1.6, 7.0, -1.55], "maxs": [6.2, 14.0, -0.85] },
+    { "zone": "airframe", "mins": [1.6, -14.0, -1.55], "maxs": [6.2, -7.0, -0.85] },
+    { "zone": "airframe", "mins": [1.6, 14.0, -1.05], "maxs": [6.2, 21.1, -0.6] },
+    { "zone": "airframe", "mins": [1.6, -21.1, -1.05], "maxs": [6.2, -14.0, -0.6] },
+    { "zone": "airframe", "mins": [-11.15, -4.6, -0.38], "maxs": [-7.71, 4.6, 1.88] }
+  ],
+  "parts": [
+    { "name": "wing-left", "model": "wing-left.obj", "break": "left", "pivot": [3.83855, 9.81724, 0.7732],
+      "rest": 3.4862, "radius": 11.62667,
+      "parts": [
+        { "name": "aileron-left", "model": "aileron-left.obj", "driver": "aileron",
+          "pivot": [2.5416, 17.5503, 2.6853], "axis": [-0.0008, 1, 0], "travel": [[-1, 18], [1, -18]] },
+        { "name": "wheels-left", "model": "wheels-left.obj", "driver": "wheels",
+          "pivot": [4.4287, 0, -2.67255], "axis": [0, 1, 0], "radius": 0.47486 }
+      ] },
+    { "name": "wing-right", "model": "wing-right.obj", "break": "right",
+      "pivot": [3.83844, -9.81766, 0.77318], "rest": 3.48618, "radius": 11.62624,
+      "parts": [
+        { "name": "aileron-right", "model": "aileron-right.obj", "driver": "aileron",
+          "pivot": [2.5417, -17.5503, 2.6853], "axis": [0.0006, 1, 0], "travel": [[-1, -18], [1, 18]] },
+        { "name": "wheels-right", "model": "wheels-right.obj", "driver": "wheels",
+          "pivot": [4.4287, 0, -2.67255], "axis": [0, 1, 0], "radius": 0.47486 }
+      ] },
+    { "name": "tail", "model": "tail.obj", "break": "tail", "pivot": [-9.48604, -0.00021, 0.48667],
+      "rest": 1.68127, "radius": 4.91606,
+      "parts": [
+        { "name": "elevator", "model": "elevator.obj", "driver": "elevator", "pivot": [-10.0929, 0, 1.8383],
+          "axis": [0, 1, 0], "travel": [[-1, -25], [1, 25]] },
+        { "name": "elevator-2", "model": "elevator-2.obj", "driver": "elevator",
+          "pivot": [-10.094, 0, -0.2617], "axis": [0, 1, 0], "travel": [[-1, -25], [1, 25]] },
+        { "name": "rudder-left", "model": "rudder-left.obj", "driver": "rudder",
+          "pivot": [-9.2709, 1.7839, 0.7683], "axis": [0.0004, 0, 1], "travel": [[-1, -25], [1, 25]] },
+        { "name": "rudder-right", "model": "rudder-right.obj", "driver": "rudder",
+          "pivot": [-9.2709, -1.7838, 0.7683], "axis": [0.0004, 0, 1], "travel": [[-1, -25], [1, 25]] }
+      ] }
+  ]
+}
