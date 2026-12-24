@@ -1,0 +1,138 @@
+#!/usr/bin/env python3
+"""
+The metals and other surfaces that the aircraft share: target/aces/models/materials/<name>.jpg, its normal and
+specular maps and its .mat, each a tile. An aircraft uses one as it uses a wood (woods.py), by name, so that a finish
+changed here or saved from the viewer reaches every aircraft that wears it.
+
+    materials.py                                    writes them all
+    materials.py --assign AIRCRAFT FROM NAME        moves every face of the aircraft's material FROM to NAME,
+                                                    mapped across each face at the tile's size, u toward the nose
+
+FROM is a material's name, as `aircraft/<aircraft>/gun`. Run it last in an aircraft's scripts; run again it moves
+nothing. Run with Python's -I; needs numpy, scipy and Pillow.
+
+The aluminium, steel, engine metal and copper are the Sopwith Camel's, as Jay approved them: their pictures are
+copied from it. The rest are computed here, as is every picture the Camel's are made of: no other work is in them.
+A finish Jay saves from the viewer into one of these .mat files must be put in FINISH below.
+"""
+import glob, os, shutil, sys
+import numpy as np
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+from acmaps import noise, write_material
+
+MODELS = os.path.join(HERE, '..', '..', 'target', 'aces', 'models')
+OUT = os.path.join(MODELS, 'materials')
+
+# each material: its roughness, hardness and specularity, and the metres that one repeat of its picture covers
+FINISH = {
+    'aluminium':  ((0.54, 2.05, 2.75), (1.0, 0.25)),    # brushed
+    'steel':      ((0.38, 4.37, 2.07), (0.15, 0.15)),   # bare steel fittings, bright
+    'engine':     ((1.49, 2.43, 2.75), (0.5, 0.5)),     # dark cast and turned metal
+    'copper':     ((1.25, 1.5, 2.0), (0.15, 0.15)),
+    'gunsteel':   ((0.7, 1.5, 2.0), (0.25, 0.25)),      # blued steel, the guns'
+    'enamel':     ((1.0, 1.5, 2.0), (0.25, 0.25)),      # black, on engine castings
+    'brass':      ((1.0, 1.5, 2.0), (0.1, 0.1)),
+    'rubber':     ((1.25, 1.0, 1.0), (0.2, 0.2)),       # tyres
+    'radiator':   ((1.25, 1.5, 2.0), (0.098, 0.097)),   # a honeycomb core, 7 mm cells
+}
+CAMEL = {'aluminium': 'aluminium', 'steel': 'steelwork', 'engine': 'clerget', 'copper': 'copper'}
+
+
+def copied(name, source):
+    folder = os.path.join(MODELS, 'aircraft', 'sopwith-camel')
+    for suffix in ('', '_norm', '_spec'):
+        path = next(os.path.join(folder, source + suffix + e) for e in ('.jpg', '.png')
+                    if os.path.exists(os.path.join(folder, source + suffix + e)))
+        shutil.copyfile(path, os.path.join(OUT, name + suffix + os.path.splitext(path)[1]))
+    r, h, s = FINISH[name][0]
+    with open(os.path.join(OUT, name + '.mat'), 'w') as f:
+        f.write('{\n\tdiffusemap materials/%s\n\troughness %g\n\thardness %g\n\tspecularity %g\n}\n' % (name, r, h, s))
+
+
+def computed(name, colour, height, shine, gloss):
+    write_material(OUT, 'materials/', name, colour, height, np.dstack((shine,) * 3) if shine.ndim == 2 else shine,
+                   gloss, FINISH[name][0])
+
+
+def flat(rgb, tone):
+    return np.array(rgb)[None, None] * tone[..., None]
+
+
+def write():
+    os.makedirs(OUT, exist_ok=True)
+    for name, source in CAMEL.items():
+        copied(name, source)
+    shape = (256, 256)
+    broad, streak = noise(shape, 14, 1915), noise(shape, (1.5, 12), 1916)
+    computed('gunsteel', flat((36.0, 40.0, 48.0), 1 + 0.035 * broad + 0.02 * streak), 0.04 * streak,
+             flat((60.0, 66.0, 78.0), 1 + 0.05 * broad + 0.04 * streak), 188 + 3 * broad)
+    fine, broad = noise(shape, 1.0, 1919), noise(shape, 30, 1920)
+    computed('enamel', flat((27.0, 26.0, 24.0), 1 + 0.03 * fine + 0.1 * broad), 0.05 * fine,
+             52 * (1 + 0.1 * broad), 205)
+    broad = noise(shape, 8, 1926)
+    computed('brass', flat((104.0, 78.0, 38.0), 1 + 0.12 * broad), 0.05 * fine,
+             flat((110.0, 90.0, 52.0), 1 + 0.12 * broad), 200)
+    computed('rubber', flat((24.0, 23.0, 22.0), 1 + 0.06 * fine + 0.08 * broad), 0.25 * fine,
+             16 * (1 + 0.1 * broad), 90)
+    # the radiator's core: a whole number of cells each way, so that it repeats without a seam
+    w, h = shape[1], shape[0]
+    across, up = FINISH['radiator'][1]
+    a, u = np.meshgrid((np.arange(w) + 0.5) / w * across, (np.arange(h) + 0.5) / h * up)
+    cell, rows = across / 14, 16
+    row = np.round(u / (up / rows))
+    col = np.round(a / cell - (row % 2) * 0.5)
+    r = np.hypot(a - (col + (row % 2) * 0.5) * cell, u - row * up / rows) / (cell * 0.5)
+    wall = np.clip((r - 0.55) / 0.35, 0, 1)
+    computed('radiator', np.array((7.0, 6.0, 5.0)) + wall[..., None] * np.array((50.0, 36.0, 22.0)), 1.2 * wall,
+             8 + 30 * wall, 200)
+
+
+def assign(aircraft, source, name):
+    tile = FINISH[name][1]
+    total = 0
+    for path in sorted(glob.glob(os.path.join(MODELS, 'aircraft', aircraft, '*.obj'))):
+        unit = 64 if path.endswith(('-gun.obj', '-post.obj')) else 1        # a gunner's gun is at 64 to the metre
+        lines = open(path).read().split('\n')
+        v = np.array([[float(a) for a in l.split()[1:4]] for l in lines if l.startswith('v ')]) / unit
+        vts = sum(l.startswith('vt ') for l in lines)
+        kept, mapped, moved, material = [], [], [], None
+        for line in lines:
+            if line.startswith('usemtl '):
+                material = line.split()[1]
+            if line.startswith('f ') and material == source:
+                corners = [c.split('/') for c in line.split()[1:]]
+                p = v[[int(c[0]) - 1 for c in corners]]
+                n = np.abs(np.cross(p[1] - p[0], p[2] - p[0]))
+                i, j = [k for k in range(3) if k != int(np.argmax(n))]      # x, the nose's way, comes first
+                for c, q in zip(corners, p):
+                    mapped.append('vt %.5f %.5f' % (q[i] / tile[0], q[j] / tile[1]))
+                    while len(c) < 2:
+                        c.append('')
+                    c[1] = str(vts + len(mapped))
+                moved.append('f ' + ' '.join('/'.join(c) for c in corners))
+                continue
+            kept.append(line)
+        if not moved:
+            continue
+        kept = [l for i, l in enumerate(kept)                        # no group is left empty
+                if not l.startswith('usemtl ') or (i + 1 < len(kept) and kept[i + 1].startswith('f '))]
+        while kept and not kept[-1]:
+            kept.pop()
+        open(path, 'w').write('\n'.join(kept + mapped + ['usemtl materials/' + name] + moved) + '\n')
+        total += len(moved)
+    print('%d faces to materials/%s' % (total, name))
+
+
+def main():
+    if sys.argv[1:2] == ['--assign'] and len(sys.argv) == 5:
+        assign(*sys.argv[2:])
+    elif len(sys.argv) == 1:
+        write()
+    else:
+        sys.exit(__doc__.strip())
+
+
+if __name__ == '__main__':
+    main()
