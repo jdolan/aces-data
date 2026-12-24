@@ -18,7 +18,8 @@ def tiling(cls, **kw):
 
 SKINS = {
     'camel_plan': dict(classes=from_surfaces()),
-    'camel_side': dict(classes=from_surfaces(*FG)),
+    # the nose's aluminium, wiped down as the fabric is not: half the Clerget's oil and dirt
+    'camel_side': dict(classes=from_surfaces(*FG), regions=[dict(rect=(0, 380, 500, 1100), placed=0.5, grime=0.35)]),
     'camel_side_brown': dict(classes=from_surfaces(), positional=False),
     'palette': dict(classes=['blued', ('steel', dict(select=grey(0.45, 1.0)))], positional=False, surfaces=False,
                     relief=0.0, scratches=0.0),

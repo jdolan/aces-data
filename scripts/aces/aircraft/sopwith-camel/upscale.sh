@@ -12,3 +12,4 @@ for f in "$S"/camel-out/*.png; do
     esac
     ${ACES_PYTHON:-python3} -I "$HERE/upscale.py" "$f" "$S/camel/up/$n.png" "$m"
 done
+"${ACES_PYTHON:-python3}" -I "$HERE/sopwith-camel/aluminium_nose.py"    # the cowl and nose, brushed aluminium
