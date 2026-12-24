@@ -58,6 +58,7 @@ ROLE = {
     'tyre':          ('fittings', 'tyre', 'colour'),
     'leather':       ('fittings', 'leather', 'colour'),
     'interior':      ('fittings', 'interior', 'colour'),
+    'tub':           ('fittings', 'interior', 'colour'),            # a cockpit's inside, repainted (spec.PAINT)
     'radiator':      ('fittings', 'metal', 'colour'),
     'dial':          ('dials', 'gauge', 'dial'),
     'blade':         ('propeller', 'prop', 'colour'),
@@ -293,20 +294,25 @@ def assign(P, label, piece, spec):
 # Hinges
 
 def hinge_line(p, along, forward=0):
-    """The line through the foremost points of p, in bands along the axis `along`, short of its ends: its
-    slope and offset in `forward`."""
+    """The hinge of a control surface, from its front edge: the line that the foremost points of the most of its
+    bands along `along` lie on, to 3 cm, which its balances, standing proud of it, do not."""
     s = p[:, along]
-    lo, hi = s.min() + 0.08 * np.ptp(s), s.max() - 0.2 * np.ptp(s)
     at, front = [], []
-    for s0 in np.arange(lo, hi, 0.1):
+    for s0 in np.arange(s.min(), s.max(), 0.1):
         band = p[(s >= s0) & (s < s0 + 0.1)]
         if len(band):
             at.append(s0 + 0.05)
             front.append(band[:, forward].max())
-    if len(at) < 2:
-        return 0.0, float(p[:, forward].max()), (lo + hi) / 2
-    slope, offset = np.polyfit(at, front, 1)
-    return float(slope), float(offset), (lo + hi) / 2
+    at, front = np.array(at), np.array(front)
+    best = np.abs(front - np.median(front)) < 0.03
+    for i in range(len(at)):
+        for j in range(i + 1, len(at)):
+            slope = (front[j] - front[i]) / (at[j] - at[i])
+            near = np.abs(front - front[i] - slope * (at - at[i])) < 0.03
+            if near.sum() > best.sum():
+                best = near
+    slope, offset = np.polyfit(at[best], front[best], 1) if best.sum() > 1 else (0.0, np.median(front))
+    return float(slope), float(offset), float((s.min() + s.max()) / 2)
 
 
 def hinges(P, parts):
@@ -323,7 +329,7 @@ def hinges(P, parts):
         else:
             slope, offset, y = hinge_line(p, 1)
             if driver == 'elevator':
-                slope, offset, y = 0.0, float(p[:, 0].max()), 0.0
+                offset, slope, y = offset + slope * y, 0.0, 0.0
             pivot = (slope * y + offset, y, float(np.median(p[:, 2])))
             axis = np.array([slope, 1.0, 0.0])
             sign = 1 if 'right' in name else -1
@@ -335,13 +341,29 @@ def hinges(P, parts):
 # ---------------------------------------------------------------------------------------------------
 # The observer's gun
 
-def level(P, N, faces, spec):
-    """Turns the observer's gun, stowed tilted, level and pointing ahead about its middle, in place, for
-    acweapon.py to lift; returns where his hand grips it."""
+def guns(P, role, piece, spec):
+    """The observers' guns, by name, as the faces of each: a spec with more than one, its GUNS, tells them
+    apart by where their pieces are."""
+    which = getattr(spec, 'GUNS', [('observer', lambda mid: True)])
+    out = collections.defaultdict(list)
+    for at, lo, hi in pieces(P, piece):
+        if role[at[0]] == 'observer gun':
+            out[next(name for name, test in which if test((lo + hi) / 2))] += list(at)
+    return {name: np.array(faces) for name, faces in out.items()}
+
+
+def level(P, N, faces, stock, name, spec):
+    """Turns an observer's gun, stowed tilted, level and pointing ahead about its middle, in place, for
+    acweapon.py to lift; returns where his hand grips it. Its muzzle is at the far end from its stock."""
     p = P[faces].reshape(-1, 3)
     middle = p.mean(0)
     _, _, axes = np.linalg.svd(p - middle, full_matrices=False)
-    d = axes[0] if axes[0][0] > 0 else -axes[0]
+    d = axes[0] if axes[0] @ (middle - P[stock].reshape(-1, 3).mean(0)) > 0 else -axes[0]
+    if d[0] < 0:        # stowed aft: turned about first
+        turn = np.array([-1.0, -1.0, 1.0])
+        P[faces] = (P[faces] - middle) * turn + middle
+        N[faces] = N[faces] * turn
+        d = d * turn
     # turned about the axis square to the barrel and the nose, through the angle between them
     ahead = np.array([1.0, 0.0, 0.0])
     k = np.cross(d, ahead)
@@ -354,9 +376,47 @@ def level(P, N, faces, spec):
     p = P[faces].reshape(-1, 3)
     front = p[p[:, 0] > p[:, 0].max() - 0.05]
     grip = (p[:, 0].min() + spec.GRIP[0], front[:, 1].mean(), front[:, 2].mean() + spec.GRIP[1])
-    print('observer gun: levelled from %.0f degrees; grip (source) %.3f %.3f %.3f, box %s .. %s' % (
-        np.degrees(np.arccos(np.clip(c, -1, 1))), *grip, np.round(p.min(0), 3), np.round(p.max(0), 3)))
+    print('%s gun: levelled from %.0f degrees' % (name, np.degrees(np.arccos(np.clip(c, -1, 1)))))
     return np.array(grip), p.min(0), p.max(0)
+
+
+# ---------------------------------------------------------------------------------------------------
+# A panel for a cockpit that has none
+
+def panel(spec):
+    """A wooden board across the cockpit, at spec.PANEL, with three dials on its face to the pilot: its
+    faces' corners, normals, labels, pieces (from 0) and roles."""
+    x, y, z = spec.PANEL
+    P, N, label, piece, role = [], [], [], [], []
+
+    def quad(corners, normal, colour, what, k):
+        for i, j, m in ((0, 1, 2), (0, 2, 3)):
+            P.append([corners[i], corners[j], corners[m]])
+            N.append([normal] * 3)
+            label.append(colour)
+            piece.append(k)
+            role.append(what)
+
+    half, tall, deep = 0.21, 0.075, 0.01
+    lo, hi = np.array((x - deep, y - half, z - tall)), np.array((x + deep, y + half, z + tall))
+    for axis in range(3):
+        for side in (0, 1):
+            u, v = (axis + 1) % 3, (axis + 2) % 3
+            corner = lambda a, b: np.where(np.arange(3) == axis, (lo, hi)[side][axis],
+                                           np.where(np.arange(3) == u, (lo, hi)[a][u], (lo, hi)[b][v]))
+            order = ((0, 0), (1, 0), (1, 1), (0, 1)) if side else ((0, 0), (0, 1), (1, 1), (1, 0))
+            normal = np.where(np.arange(3) == axis, 1.0 if side else -1.0, 0.0)
+            quad([corner(a, b) for a, b in order], normal, '#6b4526', 'interior', 0)
+    for k, (across, up, r) in enumerate(((0.0, 0.005, 0.042), (0.125, 0.0, 0.03), (-0.125, 0.0, 0.03))):
+        middle = np.array((x - deep - 0.003, y + across, z + up))
+        rim = [middle + (0, r * np.cos(a), r * np.sin(a)) for a in np.linspace(0, 2 * np.pi, 25)]
+        for a, b in zip(rim, rim[1:]):
+            P.append([middle, b, a])
+            N.append([(-1.0, 0.0, 0.0)] * 3)
+            label.append('#dfd9c2')
+            piece.append(1 + k)
+            role.append('dial')
+    return (np.array(P), np.array(N), np.array(label), np.array(piece), np.array(role, object))
 
 
 # ---------------------------------------------------------------------------------------------------
@@ -389,8 +449,17 @@ def main():
     c, s = np.cos(np.radians(spec.PITCH)), np.sin(np.radians(spec.PITCH))
     R = np.array([[c, 0, s], [0, 1, 0], [-s, 0, c]])
     P, N = P @ R.T, N @ R.T
-    P[role == 'dial'] += (spec.DIAL_PROUD, 0.0, 0.0)
-    grip, gun_lo, gun_hi = level(P, N, np.nonzero(role == 'observer gun')[0], spec)
+    P[role == 'dial'] += (getattr(spec, 'DIAL_PROUD', 0.0), 0.0, 0.0)
+    grips = {}
+    for gun, faces in guns(P, role, piece, spec).items():
+        stock = faces[np.isin(label[faces], spec.STOCKS)]
+        grips[gun] = level(P, N, faces, stock, gun, spec)
+
+    if hasattr(spec, 'PANEL'):
+        q, n, names, ks, what = panel(spec)
+        P, N, U = np.concatenate([P, q]), np.concatenate([N, n]), np.concatenate([U, np.zeros((len(q), 3, 2))])
+        label, role = np.concatenate([label, names]), np.concatenate([role, what])
+        piece = np.concatenate([piece, piece.max() + 1 + ks])
 
     centre = np.round((P.reshape(-1, 3).min(0) + P.reshape(-1, 3).max(0)) / 2, 4)
     # to 0.1 mm, so that what is written reads back exactly (acatlas.prove compares to 0.1 mm)
@@ -412,8 +481,12 @@ def main():
         q = P[piece == k].reshape(-1, 3)
         dials[k] = ((q.min(0) + q.max(0)) / 2, (q[:, 1].max() - q[:, 1].min()) / 2)
 
+    # each face's palette colour, or the one that its aircraft paints its role
+    shown = label.copy()
+    for what, to in getattr(spec, 'PAINT', {}).items():
+        shown[role == what] = to
     colour = np.array([[int(s[k:k + 2], 16) for k in (1, 3, 5)] if s.startswith('#') else (0, 0, 0)
-                       for s in label], float)
+                       for s in shown], float)
 
     def texels(how, p, n, at):
         """The colour of texels of a finish at places p, with `at` their faces' source UVs and, third, which
@@ -459,16 +532,23 @@ def main():
     glass = [k for k, t in enumerate(tris) if t.material == 'glass']
     uv[glass] = 0.5
 
-    # the parts, and the propeller and its spinner about their hub
-    blades = [k for k, t in enumerate(tris) if t.role == 'blade']
-    spun = [k for k, t in enumerate(tris) if t.role == 'spinner']
-    bp = points([tris[k] for k in blades])
-    hub = np.round((bp.min(0) + bp.max(0)) / 2, 4)
-    hub[1] = 0.0
-    radius = float(np.max(np.linalg.norm(bp[:, 1:] - hub[1:], axis=1)))
+    # the parts, and each propeller and its spinner about their hub
+    spinning = [k for k, t in enumerate(tris) if t.role in ('blade', 'spinner')]
+    side = {k: P[k, :, 1].mean() for k in spinning}
+    twin = all(abs(P[k, :, 1].mean()) > 0.5 for k in spinning if tris[k].role == 'blade')     # none at the middle
+    props = []          # (file, its blades, its spinner, its hub, its radius)
+    for suffix, sign in (('-left', 1), ('-right', -1)) if twin else (('', 0),):
+        mine = [k for k in spinning if not sign or side[k] * sign > 0]
+        blades = [k for k in mine if tris[k].role == 'blade']
+        spun = [k for k in mine if tris[k].role == 'spinner']
+        bp = points([tris[k] for k in blades])
+        hub = np.round((bp.min(0) + bp.max(0)) / 2, 4)
+        if not sign:
+            hub[1] = 0.0
+        props.append(('propeller' + suffix, blades, spun, hub, float(np.max(np.linalg.norm(bp[:, 1:] - hub[1:], axis=1)))))
     cfg = hinges(P, parts)
     lifted = set(np.concatenate(list(parts.values())).tolist())
-    airframe = [k for k in range(len(tris)) if k not in lifted and k not in set(blades) | set(spun)]
+    airframe = [k for k in range(len(tris)) if k not in lifted and k not in set(spinning)]
 
     files = []
 
@@ -481,8 +561,10 @@ def main():
     emit(name + '.obj', airframe, np.zeros(3), 'The %s, less its control surfaces,' % spec.TITLE)
     for part in sorted(parts):
         emit(part + '.obj', sorted(parts[part].tolist()), np.zeros(3), part)
-    emit('propeller.obj', blades, hub, 'the propeller')
-    emit('propeller-hub.obj', spun, hub, 'the spinner')
+    for file, blades, spun, hub, radius in props:
+        emit(file + '.obj', blades, hub, 'the propeller')
+        if spun:
+            emit(file + '-hub.obj', spun, hub, 'the spinner')
     prove(tris, files)
     acjson.write_flat(acjson.aircraft_json(out), part_list(cfg))
     for part, driver, pivot, axis, table in cfg:
@@ -506,10 +588,12 @@ def main():
     print('eye %s' % eye)
     for what, at in spec.SEATS:
         print('seat, %s: [%s]' % (what, ', '.join(fmt(v) for v in np.array(at) - centre)))
-    print('propeller hub [%s], radius %.3f' % (', '.join(fmt(v) for v in hub), radius))
-    print('observer gun, for acweapon.py: anchor (%s), box (%s)' % (
-        ', '.join('%.3f' % v for v in grip - centre),
-        ', '.join(str(tuple(np.round(b - centre + s * 0.01, 3).tolist())) for b, s in ((gun_lo, -1), (gun_hi, 1)))))
+    for file, blades, spun, hub, radius in props:
+        print('%s hub [%s], radius %.3f' % (file, ', '.join(fmt(v) for v in hub), radius))
+    for gun, (grip, lo, hi) in grips.items():
+        print('%s gun, for acweapon.py: anchor (%s), box (%s)' % (
+            gun, ', '.join('%.3f' % v for v in grip - centre),
+            ', '.join(str(tuple(np.round(b - centre + s * 0.01, 3).tolist())) for b, s in ((lo, -1), (hi, 1)))))
     low, high = P.reshape(-1, 3).min(0), P.reshape(-1, 3).max(0)
     print('bounds min %.3f %.3f %.3f max %.3f %.3f %.3f' % (*low, *high))
     for r in sorted(set(role)):

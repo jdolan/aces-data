@@ -898,7 +898,7 @@ Two complete the objective; 10 objective points ends the match."
 	"origin" "-4125 7312.5 176.37"
 	"mins" "-187.5 -375 -5"
 	"maxs" "187.5 375 25"
-	"aircraft" "rumpler-c4 albatros-c3 albatros-d3"
+	"aircraft" "rumpler-c4 albatros-c3 albatros-d3 aeg-g4"
 	"objective" "Aerodrome Raid"
 }
 

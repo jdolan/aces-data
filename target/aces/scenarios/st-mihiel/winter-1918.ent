@@ -902,7 +902,7 @@ Two complete the objective; 10 objective points ends the match."
 	"origin" "7125 1875 228.78"
 	"mins" "-375 -187.5 -5"
 	"maxs" "375 187.5 25"
-	"aircraft" "gotha-g5 albatros-d5"
+	"aircraft" "gotha-g5 albatros-d5 aeg-g4"
 	"objective" "Aerodrome Raid"
 }
 

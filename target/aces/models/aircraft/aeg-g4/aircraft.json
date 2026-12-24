@@ -1,0 +1,112 @@
+{
+  // AEG G.IV, two Mercedes D.IVa, 194 kW (260 hp) each, tractors, mgg8's model (target/aces/docs/models-aeg-g4.txt):
+  // the German twin-engined tactical bomber of 1917, smaller than the Gotha, which flew short raids, by night
+  // mostly, over and behind the front. A gunner in its nose, who aimed its bombs, and one behind the pilot,
+  // each with a Parabellum on a ring, and no gun for its pilot.
+  // Published (Gray and Thetford, German Aircraft of the First World War, as Wikipedia and historyofwar have
+  // them): loaded 3,630 kg, empty 2,400 kg, wing area 67 m^2, span 18.4 m, length 9.7 m, 165 km/h, a climb to
+  // 1,000 m in 5 min, service ceiling 4,500 m, 560 l of fuel for 4 to 5 hours, and 400 kg of bombs. It reached
+  // the front early in 1917.
+  // Bombs: PuW bombs of 400 kg: eight of 50 kg, or four of 100 kg, or thirty-two of 12.5 kg. The counts are
+  // estimates.
+  // Estimated, for Flight to tune: its stall, from the Gotha's by the square root of their wing loadings,
+  // rounded down; its climb at sea level, a little above its mean to 1,000 m; its climbing and never-exceed
+  // speeds, its rolls and rates, between the Gotha's and a two-seater's, its g limit; and its gunners' arcs.
+  "title": "AEG G.IV",
+  "faction": "central",
+  // Empty 2,544 kg: its loaded mass less its crew, fuel, bullets and bombs (published: 2,400 kg empty).
+  "mass": 3630,
+  "emptyMass": 2544,
+  "crew": 3,
+  "bullets": 500,
+  "bombLoads": [
+    { "bomb": "50kg", "count": 8 },
+    { "bomb": "100kg", "count": 4 },
+    { "bomb": "12.5kg", "count": 32 }
+  ],
+  "wingArea": 67,
+  "bounds": { "mins": [-4.96, -4.96, -1.92], "maxs": [4.96, 4.96, 1.92] },
+  "engine": "mercedes-d4a",
+  "power": 388,
+  "fuel": 560,
+  "stallSpeed": 24,
+  "maxSpeed": 45.8,
+  "climbRate": 3.8,
+  "climbSpeed": 32,
+  "ceiling": 4500,
+  "vne": 62,
+  "rollRate": 35,
+  "pitchRate": 40,
+  "yawRate": 22,
+  "gLimit": 3.5,
+  "crashSpeed": 3,
+  "wheels": [2.75, 0, -1.924],
+  "skid": [-4.137, 0, -0.914],
+  "track": 4.0,
+  "propellers": [
+    { "model": "propeller-left", "hub": [3.5428, 2.39, 0.0939], "spin": 1, "radius": 1.573 },
+    { "model": "propeller-right", "hub": [3.5428, -2.39, 0.094], "spin": 1, "radius": 1.572 }
+  ],
+  "mounts": [
+    // the nose gunner, whose gun he holds on a pillar (scripts/aces/acweapon.py)
+    { "gun": "parabellum", "muzzle": [4.2, 0, 0.66], "bearing": [0, 90], "elevation": [-12, 75],
+      "weapon": "nose-gun.obj", "post": "nose-post.obj",
+      "tip": [1.213, 0, 0.1], "pivot": [0.179, -0.001, 0.076], "hang": [-30, -30],
+      "hitBoxes": [ { "mins": [3.8, -0.3, -0.25], "maxs": [4.4, 0.3, 0.95] } ] },
+    // the rear gunner, the same
+    { "gun": "parabellum", "muzzle": [0.78, 0, 0.56], "bearing": [100, 180], "elevation": [16, 75],
+      "weapon": "rear-gun.obj", "post": "rear-post.obj",
+      "tip": [1.213, 0, 0.1], "pivot": [0.179, -0.001, 0.076], "hang": [-30, 30],
+      "hitBoxes": [ { "mins": [0.5, -0.3, -0.3], "maxs": [1.1, 0.3, 0.9] } ] }
+  ],
+  "seats": [
+    // the pilot, on the right
+    { "origin": [2.3255, -0.12, -0.1883] },
+    // the nose gunner
+    { "origin": [4.0755, 0, -0.0483], "stance": "standing" },
+    // the rear gunner
+    { "origin": [0.7755, 0, -0.0983], "stance": "standing" }
+  ],
+  // its bomb sight, beneath the nose gunner, who aims
+  "bombSight": [4.2, 0, -1.0],
+  "hitBoxes": [
+    { "zone": "pilot", "mins": [1.9, -0.45, -0.25], "maxs": [2.8, 0.2, 0.75] },
+    { "zone": "engine", "mins": [1.92, 2.15, 0.0], "maxs": [3.65, 2.62, 1.13] },
+    { "zone": "engine", "mins": [1.92, -2.62, 0.0], "maxs": [3.65, -2.15, 1.13] },
+    { "zone": "elevator", "mins": [-4.55, -2.08, -0.2], "maxs": [-3.35, 2.08, -0.05] },
+    { "zone": "rudder", "mins": [-4.96, -0.1, -0.48], "maxs": [-4.1, 0.1, 1.81] },
+    { "zone": "ailerons", "mins": [0.78, 5.58, 1.55], "maxs": [1.74, 9.2, 1.75] },
+    { "zone": "ailerons", "mins": [0.78, -9.2, 1.55], "maxs": [1.74, -5.58, 1.75] },
+    { "zone": "airframe", "mins": [-4.1, -0.71, -0.97], "maxs": [4.2, 0.71, 0.48] },
+    { "zone": "airframe", "mins": [4.2, -0.45, -0.55], "maxs": [4.75, 0.45, 0.36] },
+    { "zone": "airframe", "mins": [0.78, -9.2, -0.86], "maxs": [3.39, 9.2, 1.92] }
+  ],
+  "parts": [
+    { "name": "wing-left", "model": "wing-left.obj", "break": "left", "pivot": [2.09211, 3.87085, 0.42142],
+      "rest": 1.97762, "radius": 5.00984,
+      "parts": [
+        { "name": "aileron-left", "model": "aileron-left.obj", "driver": "aileron",
+          "pivot": [1.3422, 7.3891, 1.6465], "axis": [-0.0042, 1, 0], "travel": [[-1, 18], [1, -18]] },
+        { "name": "wheels-left", "model": "wheels-left.obj", "driver": "wheels",
+          "pivot": [2.7531, 0, -1.5201], "axis": [0, 1, 0], "radius": 0.41569 }
+      ] },
+    { "name": "wing-right", "model": "wing-right.obj", "break": "right",
+      "pivot": [2.09208, -3.87054, 0.42124], "rest": 1.97744, "radius": 5.01018,
+      "parts": [
+        { "name": "aileron-right", "model": "aileron-right.obj", "driver": "aileron",
+          "pivot": [1.3413, -7.3891, 1.6465], "axis": [0.0058, 1, 0], "travel": [[-1, -18], [1, 18]] },
+        { "name": "wheels-right", "model": "wheels-right.obj", "driver": "wheels",
+          "pivot": [2.7531, 0, -1.5201], "axis": [0, 1, 0], "radius": 0.41569 }
+      ] },
+    { "name": "tail", "model": "tail.obj", "break": "tail", "pivot": [-3.20898, -0.00003, -0.12538],
+      "rest": 0.78882, "radius": 1.7085,
+      "parts": [
+        { "name": "elevator", "model": "elevator.obj", "driver": "elevator", "pivot": [-3.7287, 0, -0.1358],
+          "axis": [0, 1, 0], "travel": [[-1, -25], [1, 25]] },
+        { "name": "rudder", "model": "rudder.obj", "driver": "rudder", "pivot": [-4.1013, 0, 0.6637],
+          "axis": [-0.0102, 0, 0.9999], "travel": [[-1, -25], [1, 25]] }
+      ] },
+    { "name": "wheels", "model": "wheels.obj", "driver": "wheels", "pivot": [2.7531, 0, -1.5201],
+      "axis": [0, 1, 0], "radius": 0.41569 }
+  ]
+}

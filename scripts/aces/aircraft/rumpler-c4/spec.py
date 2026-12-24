@@ -46,7 +46,8 @@ UPPER_Z = 1.9               # and one above this is on the upper wing
 COWL_X = 3.0                # the fuselage ahead of this is the engine's metal cowl
 WING_Y = 0.9                # a marking farther out than this is on a wing
 
-# The observer's grip: ahead of his gun's butt, and under its barrel.
+# The observer's gun's stock, by its colour; and his grip: ahead of its butt, and under its barrel.
+STOCKS = ('#a97339',)
 GRIP = (0.12, -0.10)
 
 # The pilot's eye, under the upper wing and over the coaming; and the seats, as aircraft.json takes them.
