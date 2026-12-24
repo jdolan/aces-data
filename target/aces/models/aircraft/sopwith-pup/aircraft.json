@@ -32,6 +32,8 @@
   "yawRate": 48,
   "gLimit": 5,
   "crashSpeed": 3.5,
+  // How many Camels' gunfire the aircraft itself takes, never the man in it; not a published figure (a judgement): ordinary wire-braced wood and fabric; nothing found either way; a Camel is 1.
+  "robustness": 1,
   "wheels": [1.96, 0, -1.413],
   "skid": [-2.548, 0, -0.026],
   "track": 1.39,
@@ -43,7 +45,7 @@
   ],
   "seats": [ { "origin": [1.1396, 0, 0.0905] } ],
   "hitBoxes": [
-    { "zone": "pilot", "mins": [0.65, -0.3, -0.1], "maxs": [1.45, 0.3, 1.0] },
+    { "zone": "pilot", "mins": [0.65, -0.275, -0.16], "maxs": [1.45, 0.275, 0.941] },
     { "zone": "engine", "mins": [1.9, -0.45, -0.35], "maxs": [2.85, 0.45, 0.65] },
     { "zone": "elevator", "mins": [-2.87, -1.57, 0.45], "maxs": [-2.4, 1.57, 0.65] },
     { "zone": "rudder", "mins": [-2.95, -0.1, 0.23], "maxs": [-2.43, 0.1, 1.25] },

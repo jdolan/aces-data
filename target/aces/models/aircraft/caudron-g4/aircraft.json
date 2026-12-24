@@ -31,6 +31,8 @@
   "yawRate": 25,
   "gLimit": 4,
   "crashSpeed": 3.5,
+  // How many Camels' gunfire the aircraft itself takes, never the man in it; not a published figure (its ground is a page that was opened): flew on one engine, but was withdrawn from day bombing in the autumn of 1916 for its losses; a Camel is 1.
+  "robustness": 0.9,
   "wheels": [2.73, 0, -1.59],
   "skid": [-2.75, 0, -0.66],
   "track": 3.8,
@@ -56,7 +58,7 @@
   // its bomb sight, beneath the observer, who aims from the nose
   "bombSight": [3.05, 0, -0.58],
   "hitBoxes": [
-    { "zone": "pilot", "mins": [1.06, -0.3, -0.04], "maxs": [1.7, 0.3, 1.05] },
+    { "zone": "pilot", "mins": [1.06, -0.275, -0.132], "maxs": [1.7, 0.275, 0.968] },
     { "zone": "engine", "mins": [2.99, 1.03, -0.165], "maxs": [3.51, 2.09, 0.78] },
     { "zone": "engine", "mins": [2.99, -2.09, -0.165], "maxs": [3.51, -1.03, 0.78] },
     { "zone": "elevator", "mins": [-3.61, -2.24, -0.32], "maxs": [-2.24, 2.24, 0.27] },

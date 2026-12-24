@@ -37,6 +37,8 @@
   "yawRate": 20,
   "gLimit": 3.5,
   "crashSpeed": 3,
+  // How many Camels' gunfire the aircraft itself takes, never the man in it; not a published figure (a judgement): a 4 t plywood-skinned twin; landings, not fighters, were most of its losses; by its mass as a square root; a Camel is 1.
+  "robustness": 2.5,
   "wheels": [3.12, 0, -2.23],
   "skid": [-4.54, 0, -0.58],
   "track": 5.4,
@@ -68,7 +70,7 @@
   // its bomb sight, beneath the nose gunner, who aims
   "bombSight": [5.4, 0, -0.75],
   "hitBoxes": [
-    { "zone": "pilot", "mins": [3.513, -0.045, -0.379], "maxs": [4.455, 0.466, 0.827] },
+    { "zone": "pilot", "mins": [3.513, -0.095, -0.336], "maxs": [4.455, 0.455, 0.764] },
     { "zone": "engine", "mins": [1.841, 1.888, 0.062], "maxs": [4.077, 2.665, 1.058] },
     { "zone": "engine", "mins": [1.841, -2.432, 0.062], "maxs": [4.077, -1.655, 1.058] },
     { "zone": "elevator", "mins": [-5.662, -2.097, 0.234], "maxs": [-3.473, 2.097, 0.447] },

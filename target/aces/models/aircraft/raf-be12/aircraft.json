@@ -51,6 +51,8 @@
   "yawRate": 28,
   "gLimit": 5,
   "crashSpeed": 4,
+  // How many Camels' gunfire the aircraft itself takes, never the man in it; not a published figure (its ground is a page that was opened): a B.E.2c with a big tank where the front cockpit was; withdrawn in March 1917 as too vulnerable (its Wikipedia article); a Camel is 1.
+  "robustness": 0.9,
   "wheels": [2.463, 0, -1.731],
   "skid": [-2.323, 0, -1.184],
   "track": 1.5,
@@ -67,7 +69,7 @@
   ],
   "seats": [ { "origin": [0.89609, 0, -0.26648] } ],
   "hitBoxes": [
-    { "zone": "pilot", "mins": [0.47, -0.27, -0.31], "maxs": [1.56, 0.27, 0.64] },
+    { "zone": "pilot", "mins": [0.47, -0.275, -0.516], "maxs": [1.56, 0.275, 0.584] },
     { "zone": "engine", "mins": [2.3, -0.42, -0.72], "maxs": [4.25, 0.42, 0.42] },
     { "zone": "elevator", "mins": [-4.12, -2.26, -0.36], "maxs": [-3.48, 2.26, -0.13] },
     { "zone": "rudder", "mins": [-4.43, -0.12, -0.69], "maxs": [-3.48, 0.12, 0.89] },
