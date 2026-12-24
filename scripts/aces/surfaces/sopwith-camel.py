@@ -47,6 +47,7 @@ SKINS = {
     ),
     'camel_side': dict(
         source='Liveries/camel_side.png', material='aircraft/sopwith-camel/camel_side', diffuse=UP + 'camel_side.png',
+        aliases=['aircraft/sopwith-camel/camel_nose'],                   # the nose's metal, split off by nose.py
         rules=[
             (r'/(rudder-surface|tail)$', 'ribbed'),
             (r'/(cowl|fuselage-cover-plate-[PS]|tank-fuel|fuselage-duct|engine-air-intake|cartridge-chute)$', 'metal'),
@@ -117,5 +118,7 @@ MATERIALS = [
     (r'palette', dict(hardness=3.0, specularity=2.0)),
     (r'aluminium', dict(hardness=1.0, specularity=2.75)),                          # windscreen.py's
     (r'clerget', dict(hardness=2.0, specularity=2.75)),                            # engine.py's
+    (r'steelwork|copper', dict(hardness=1.5, specularity=2.0)),                   # metals.py's
+    (r'camel_nose(-[A-Za-z0-9_-]+)?', dict(hardness=1.75, specularity=2.0)),      # the detail recipe's `also`
     (r'.*glass.*', dict(hardness=3.0, specularity=6.0)),
 ]
