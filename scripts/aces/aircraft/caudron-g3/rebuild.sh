@@ -6,7 +6,7 @@ HERE=$(cd "$(dirname "$0")" && pwd); A=$(cd "$HERE/../.." && pwd); N=${1:-caudro
 PY="${PYTHON:-/Users/jdolan/Coding/quetoo/src/tools/.venv/bin/python3} -I -B"
 set -e
 $PY "$HERE/struts.py" $N        # struts, booms and skids onto the shared spruce
-$PY "$HERE/finishes.py" $N      # cowls onto the shared aluminium
+$PY "$HERE/finishes.py" $N      # cowls onto an aluminium sheet of their own
 $PY "$HERE/bulkhead.py" $N      # the bulkhead and its instruments
 cd "$A"
 $PY acsurfaces.py build surfaces/$N.py

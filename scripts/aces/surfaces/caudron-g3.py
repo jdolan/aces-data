@@ -27,7 +27,7 @@ DROPS = [r'^g3/(propblur|propdisc|freins|aileH|aileB)$', r'^rhone/moteurlow$', r
 SKINS = {
     'texture': dict(
         source='texture.png', material='aircraft/caudron-g3/texture', diffuse=SOURCE + '/texture.png',
-        # struts.py and finishes.py have moved its struts and cowls onto the shared spruce and aluminium
+        # struts.py and finishes.py have moved its struts and cowls onto the shared spruce and an aluminium of their own
         rewooded=True,
         rules=[
             (r'tissus[BH]?$|/(derivecouvre|dir[DG]couvre)$', 'ribbed'),
@@ -68,6 +68,7 @@ MATERIALS = [
     # the dials and the glass keep the values that they have: a rebuild would give them the recipe's roughness
     (r'alt|asi|tach|.*glass.*', {}),
     COAMING,
-    # the bulkhead's pine and its dials (bulkhead.py), whose .mat files are its own
-    (r'bulkhead|board_.*', {}),
+    # the bulkhead's pine and its dials (bulkhead.py) and the cowls' aluminium (finishes.py), whose .mat
+    # files are their own scripts'
+    (r'bulkhead|board_.*|cowl', {}),
 ]
