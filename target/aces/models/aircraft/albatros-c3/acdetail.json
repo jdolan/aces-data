@@ -20,15 +20,15 @@
  },
  "albatros_ciii_w": {
   "c1359": {
-   "gloss_median": 14.0,
-   "spec_mean": 0.097
+   "gloss_median": 13.6,
+   "spec_mean": 0.095
   },
   "classes": {
    "linen": 0.5356
   },
   "default": {
-   "gloss_median": 14.0,
-   "spec_mean": 0.097
+   "gloss_median": 13.6,
+   "spec_mean": 0.095
   },
   "specularity": 1.25
  },

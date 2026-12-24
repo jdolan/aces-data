@@ -18,4 +18,6 @@ up() {
 for t in albatros_ciii_F albatros_ciii_w wood2 Mercedes160 Parabellum spandau; do up "$M/$t.png" ultramix-balanced-4x; done
 up "$M/Liveries/ciii1359-16F.png" ultramix-balanced-4x
 up "$M/Liveries/ciii1359-16W.png" ultramix-balanced-4x
+# the painted ailerons' inboard ends, painted out
+"$PY" -I "$HERE/albatros-c3/paint_out.py"
 echo done
