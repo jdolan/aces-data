@@ -2,7 +2,7 @@
   // Caudron G.4, two Le Rhone 9C rotaries, 60 kW (80 hp) each; unarmed, its pilot behind its
   // observer
   "title": "Caudron G.4",
-  "faction": "entente",
+  "nations": [ "france", "britain", "italy" ],
   // Empty 770 kg: its loaded mass less its crew, fuel, bullets and bombs (published: 733 kg published empty).
   // Bombs: 113 kg (250 lb) at most (Wikipedia), as twelve of 8 kg, stand-ins: no source names its
   // bombs.

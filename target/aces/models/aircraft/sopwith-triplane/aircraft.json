@@ -8,7 +8,7 @@
   // estimates. It was known
   // for its climb and its roll, and for wings that did not take a long dive well.
   "title": "Sopwith Triplane",
-  "faction": "entente",
+  "nations": [ "britain", "france" ],
   // Empty 528 kg: its loaded mass less its crew, fuel, bullets and bombs.
   "mass": 699,
   "emptyMass": 528,

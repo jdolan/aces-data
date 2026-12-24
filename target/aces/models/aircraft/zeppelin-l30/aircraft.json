@@ -6,7 +6,7 @@
   // a pusher and, by shafts, the two propellers on outriggers. Its gunners: on the bow platform, in the stern, and at a
   // hatch of the after car. The Parabellum is the Rumpler's.
   "title": "Zeppelin L 30",
-  "faction": "central",
+  "nations": [ "germany" ],
   // Empty 36,150 kg (36,106 to 36,186). Gross lift 64,000 kg at sea level: 55,200 m3 of hydrogen at 1.16 kg/m3. Raiding
   // mass: 43,000 kg, with 2,440 kg of bombs: the full payload of 27,721 kg floats it only at sea level, and they burnt fuel
   // and dropped ballast to reach their 3 to 4 km; the 7,600 kg of bombs was for short, low raids.

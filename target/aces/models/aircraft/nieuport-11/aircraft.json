@@ -2,7 +2,7 @@
   // Nieuport 11 Bebe, Le Rhone 9C rotary, 60 kW (80 hp); its Lewis on the upper wing, firing
   // over the propeller
   "title": "Nieuport 11",
-  "faction": "entente",
+  "nations": [ "france", "britain", "italy" ],
   // Empty 331 kg: its loaded mass less its crew, fuel, bullets and bombs.
   "mass": 480,
   "emptyMass": 331,

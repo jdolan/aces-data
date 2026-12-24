@@ -9,7 +9,7 @@
   // rates, g limit and fuel are estimates, and its vne is the lowest that its engine's overspeed
   // check allows.
   "title": "Siemens-Schuckert D.IV",
-  "faction": "central",
+  "nations": [ "germany" ],
   // Empty 561 kg: its loaded mass less its crew, fuel, bullets and bombs.
   "mass": 735,
   "emptyMass": 561,

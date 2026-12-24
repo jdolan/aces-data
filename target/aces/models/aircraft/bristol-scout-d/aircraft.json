@@ -13,7 +13,7 @@
   // at full throttle before it; and its stall, rates, g limit and guns, which are the C's.
   "title": "Bristol Scout D",
   "model": "bristol-scout",
-  "faction": "entente",
+  "nations": [ "britain" ],
   // Empty 385 kg: its loaded mass less its crew, fuel, both guns' bullets and bombs.
   "mass": 552,
   "emptyMass": 385,

@@ -13,7 +13,7 @@
   // rounded down; its climb at sea level, a little above its mean to 1,000 m; its climbing and never-exceed
   // speeds, its rolls and rates, between the Gotha's and a two-seater's, its g limit; and its gunners' arcs.
   "title": "AEG G.IV",
-  "faction": "central",
+  "nations": [ "germany" ],
   // Empty 2,544 kg: its loaded mass less its crew, fuel, bullets and bombs (published: 2,400 kg empty).
   "mass": 3630,
   "emptyMass": 2544,

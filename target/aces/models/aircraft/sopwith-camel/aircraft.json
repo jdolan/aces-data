@@ -4,7 +4,7 @@
   // at a little more speed, 3-5 mph faster level, climbing a little slower, with less rudder. Its
   // 88 kW (118 hp) lies between its two engines', the Le Rhone 9J's and the Clerget 9B's
   "title": "Sopwith Camel",
-  "faction": "entente",
+  "nations": [ "britain", "usa" ],
   // Empty 402 kg: its loaded mass less its crew, fuel, bullets and bombs (published: 421 kg
   // empty).
   // Bombs: four 20 lb Cooper bombs, as it carried.

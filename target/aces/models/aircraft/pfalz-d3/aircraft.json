@@ -8,7 +8,7 @@
   // Estimated: its stall, at the Nieuport 17's lift, as the Albatros D.III's is; and its roll, below
   // the D.III's, as it was held less nimble than the Albatros, if stronger in a dive.
   "title": "Pfalz D.III",
-  "faction": "central",
+  "nations": [ "germany" ],
   // Empty 748 kg: its loaded mass less its crew, fuel, bullets and bombs.
   "mass": 933,
   "emptyMass": 748,

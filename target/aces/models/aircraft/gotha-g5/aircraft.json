@@ -2,7 +2,7 @@
   // Gotha G.V, two Mercedes D.IVa, 194 kW (260 hp) each, pushing; a bomber, its propellers
   // turning opposite ways, as its model has them, and no gun for its pilot
   "title": "Gotha G.V",
-  "faction": "central",
+  "nations": [ "germany" ],
   // Empty 2722 kg: its loaded mass less its crew, fuel, bullets and bombs (published: 2740 kg published empty).
   // Bombs: PuW bombs, 300 to 500 kg in all: seven of 50 kg, as photographs show it loaded
   // (flyingmachines.ru); or, estimated, four of 100 kg, one of 300 kg, or twenty of 12.5 kg.

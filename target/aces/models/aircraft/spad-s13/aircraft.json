@@ -1,7 +1,7 @@
 {
   // SPAD S.XIII, Hispano-Suiza 8Be, 164 kW (220 hp); its two Vickers sit on its cowl
   "title": "SPAD S.XIII",
-  "faction": "entente",
+  "nations": [ "france", "britain", "italy", "usa" ],
   // Empty 603 kg: its loaded mass less its crew, fuel, bullets and bombs.
   // Bombs: four 20 lb Cooper bombs, on the Cooper rack that some units fitted it with (estimate for
   // this type).
