@@ -11,8 +11,8 @@
  },
  "interior": {
   "classes": {
-   "linen": 0.0083,
-   "wood": 0.2452
+   "linen": 0.0085,
+   "wood": 0.2451
   },
   "default": {
    "gloss_median": 18.5,
@@ -22,18 +22,15 @@
  },
  "texture": {
   "classes": {
-   "aluminium": 0.0171,
-   "iron": 0.0197,
-   "lacquer": 0.0229,
-   "linen": 0.3718,
-   "paint": 0.0445,
-   "rubber": 0.0127,
-   "steel": 0.0025,
-   "wood": 0.1435
+   "lacquer": 0.0091,
+   "linen": 0.3589,
+   "rubber": 0.012,
+   "steel": 0.0033,
+   "wood": 0.1336
   },
   "default": {
-   "gloss_median": 14.8,
-   "spec_mean": 0.131
+   "gloss_median": 13.8,
+   "spec_mean": 0.099
   },
   "specularity": 3.25
  }

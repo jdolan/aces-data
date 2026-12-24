@@ -19,10 +19,16 @@ SOURCE = '~/Coding/aces-sources/albatros-dl/x/Albatros-BII/Models'
 FILES = [('albatrosbII.ac', 'albatrosbII'), ('Interior/interior.ac', 'interior'), ('Interior/Panel/panel.ac', 'panel'),
          ('Interior/Seat/seat.ac', 'seat'), ('Interior/Panel/Instruments/compass/compass.ac', 'compass')]
 DROPS = [r'^albatrosbII/(propblur|propdisc)$', r'/HDR[^/]*$']
+# The parts that no longer wear the skin (aircraft/albatros-b2/shared.py put them on the shared metals and woods)
+# are as good as dropped from it: their texture coordinates are no longer the source's.
+DROPS += [r'/(moteur|radiateurs|reservoir|capot|trous|tourvitres|events|structure|bequille|axes|bol|cables?[A-Za-z]*)$']
+
+# The sheet upscaled to 4096 px (aircraft/upscale4096.py, remacri-4x), its crosses redrawn (aircraft/albatros-b2/crosses.py).
+UP = '~/Coding/aces-sources/albatros-b2-up'
 
 SKINS = {
     'texture': dict(
-        source='texture.png', material='aircraft/albatros-b2/texture', diffuse=SOURCE + '/texture.png',
+        source='texture.png', material='aircraft/albatros-b2/texture', diffuse=UP + '/texture4k.png',
         aliases=['aircraft/albatros-b2/texture_' + n for n in ALSO],       # finishes.py's parts that are not wings
         rules=[
             (r'/(ailes[HB2]|aileron[DG]|direction|profondeur)$', 'ribbed'),
@@ -69,7 +75,9 @@ UNIFORM = {k: 0.6 for k in ('alt', 'asi', 'tach', 'turn', 'divers', 'fuelselecto
 RIMS = [dict(name='cockpit', material='interior', skin='interior', objects=r'/inttour$')]
 
 MATERIALS = [
-    (r'texture', dict(hardness=2.0, specularity=1.5)),
+    (r'.*glass.*', dict(hardness=3.0, specularity=6.0)),
+    # the fabric and the parts that wear its picture, as Jay set them in the aircraft viewer
+    (r'texture(_[a-z]+)?', dict(roughness=2.0, hardness=1.0, specularity=3.25)),
     (r'interior|panel|seat|compass', dict(hardness=2.0, specularity=1.5)),
     (r'alt|asi|tach|turn|divers|fuelselector|pump', dict(hardness=2.0, specularity=2.0)),
     (r'.*glass.*', dict(hardness=3.0, specularity=6.0)),

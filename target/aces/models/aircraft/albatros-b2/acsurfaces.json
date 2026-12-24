@@ -2,12 +2,12 @@
  "materials": {
   "alt": {
    "hardness": 2.0,
-   "roughness": 0.0,
+   "roughness": 2,
    "specularity": 2.0
   },
   "asi": {
    "hardness": 2.0,
-   "roughness": 0.0,
+   "roughness": 2,
    "specularity": 2.0
   },
   "coaming": {
@@ -22,17 +22,17 @@
   },
   "divers": {
    "hardness": 2.0,
-   "roughness": 0.0,
+   "roughness": 2,
    "specularity": 2.0
   },
   "fuelselector": {
    "hardness": 2.0,
-   "roughness": 0.0,
+   "roughness": 2,
    "specularity": 2.0
   },
   "glass_ffffff": {
    "hardness": 3.0,
-   "roughness": 0.0,
+   "roughness": 2,
    "specularity": 6.0
   },
   "interior": {
@@ -42,7 +42,7 @@
   },
   "interior_glass": {
    "hardness": 3.0,
-   "roughness": 0.0,
+   "roughness": 2,
    "specularity": 6.0
   },
   "panel": {
@@ -52,7 +52,7 @@
   },
   "pump": {
    "hardness": 2.0,
-   "roughness": 0.0,
+   "roughness": 2,
    "specularity": 2.0
   },
   "seat": {
@@ -62,22 +62,47 @@
   },
   "tach": {
    "hardness": 2.0,
-   "roughness": 0.0,
+   "roughness": 2,
    "specularity": 2.0
   },
   "texture": {
-   "hardness": 2.0,
-   "roughness": 2,
-   "specularity": 1.5
+   "hardness": 1.0,
+   "roughness": 2.0,
+   "specularity": 3.25
+  },
+  "texture_fuselage": {
+   "hardness": 1.0,
+   "roughness": 2.0,
+   "specularity": 3.25
   },
   "texture_glass": {
    "hardness": 3.0,
-   "roughness": 0.0,
+   "roughness": 2,
    "specularity": 6.0
+  },
+  "texture_prop": {
+   "hardness": 1.0,
+   "roughness": 2.0,
+   "specularity": 3.25
+  },
+  "texture_tail": {
+   "hardness": 1.0,
+   "roughness": 2.0,
+   "specularity": 3.25
+  },
+  "texture_wheel": {
+   "hardness": 1.0,
+   "roughness": 2.0,
+   "specularity": 3.25
+  },
+  "texture_wood": {
+   "hardness": 1.0,
+   "roughness": 2.0,
+   "specularity": 3.25
   },
   "turn": {
    "hardness": 2.0,
-   "roughness": 0.0,
+   "roughness": 2,
    "specularity": 2.0
   }
  },
@@ -109,7 +134,7 @@
    "classes": {
     "interior": {
      "spec_mean": 0.3,
-     "texels": 968026,
+     "texels": 967806,
      "tilt_mean": 0.89,
      "tilt_p95": 2.62
     }
@@ -142,50 +167,38 @@
    "classes": {
     "fittings": {
      "spec_mean": 0.5,
-     "texels": 7206,
+     "texels": 52635,
      "tilt_mean": 0.55,
-     "tilt_p95": 1.13
-    },
-    "metal": {
-     "spec_mean": 0.549,
-     "texels": 287641,
-     "tilt_mean": 0.61,
-     "tilt_p95": 1.58
+     "tilt_p95": 1.12
     },
     "plywood": {
-     "spec_mean": 0.303,
-     "texels": 554721,
-     "tilt_mean": 0.76,
-     "tilt_p95": 1.6
+     "spec_mean": 0.3,
+     "texels": 2162313,
+     "tilt_mean": 0.57,
+     "tilt_p95": 1.24
     },
     "prop": {
-     "spec_mean": 0.451,
-     "texels": 35341,
-     "tilt_mean": 3.37,
-     "tilt_p95": 8.65
+     "spec_mean": 0.45,
+     "texels": 128253,
+     "tilt_mean": 3.06,
+     "tilt_p95": 7.34
     },
     "ribbed": {
-     "spec_mean": 0.181,
-     "texels": 1398119,
-     "tilt_mean": 10.57,
-     "tilt_p95": 27.34
-    },
-    "strut": {
-     "spec_mean": 0.3,
-     "texels": 51850,
-     "tilt_mean": 0.48,
-     "tilt_p95": 1.05
+     "spec_mean": 0.18,
+     "texels": 5727059,
+     "tilt_mean": 6.2,
+     "tilt_p95": 16.11
     },
     "tyre": {
-     "spec_mean": 0.099,
-     "texels": 47850,
+     "spec_mean": 0.093,
+     "texels": 190685,
      "tilt_mean": 0.0,
      "tilt_p95": 0.0
     }
    },
    "diffuse": {
-    "source": "~/Coding/aces-sources/albatros-dl/x/Albatros-BII/Models/texture.png",
-    "tint_spread": 0.02
+    "source": "~/Coding/aces-sources/albatros-b2-up/texture4k.png",
+    "tint_spread": 0.0198
    },
    "source": "texture.png"
   }
