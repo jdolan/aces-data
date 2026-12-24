@@ -1,0 +1,6 @@
+{
+	diffusemap materials/aluminium
+	roughness 0.54
+	hardness 2.05
+	specularity 2.75
+}
