@@ -39,8 +39,8 @@
   "yawRate": 28,
   "gLimit": 4.5,
   "crashSpeed": 3.5,
-  // How many Camels' gunfire the aircraft itself takes, never the man in it; not a published figure (a judgement): safe by its 6,400 m ceiling more than its structure, which its article does not describe; a Camel is 1.
-  "robustness": 1.2,
+  // How many Camels' gunfire the aircraft itself takes, never the man in it; not a published figure (a judgement): safe by its 6,400 m ceiling more than its structure, which its article does not describe; a Camel is 1.35.
+  "robustness": 2.4,
   "wheels": [2.3, 0, -1.582],
   "skid": [-3.39, 0, -0.227],
   "track": 1.9,

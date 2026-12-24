@@ -30,7 +30,7 @@
   "yawRate": 35,
   "gLimit": 6,
   "crashSpeed": 4,
-  // How many Camels' gunfire the aircraft itself takes, never the man in it; not a published figure (its ground is a page that was opened): a plywood monocoque, its twin-spar lower wing let it dive safely where the Albatros failed (its Wikipedia article); a Camel is 1.
+  // How many Camels' gunfire the aircraft itself takes, never the man in it; not a published figure (its ground is a page that was opened): a plywood monocoque, its twin-spar lower wing let it dive safely where the Albatros failed (its Wikipedia article); a Camel is 1.35.
   "robustness": 1.6,
   "wheels": [2.207, 0, -1.513],
   "skid": [-3.062, 0, -0.235],
