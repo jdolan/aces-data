@@ -1,0 +1,190 @@
+{
+ "materials": {
+  "alloy": {
+   "hardness": 2.0,
+   "roughness": 2.0,
+   "specularity": 2.0
+  },
+  "brass": {
+   "hardness": 2.0,
+   "roughness": 2.0,
+   "specularity": 2.0
+  },
+  "dials": {
+   "hardness": 2.5,
+   "roughness": 2.0,
+   "specularity": 3.0
+  },
+  "fittings": {
+   "hardness": 2.0,
+   "roughness": 2.0,
+   "specularity": 2.0
+  },
+  "fuselage": {
+   "hardness": 2.0,
+   "roughness": 2.0,
+   "specularity": 1.5
+  },
+  "gun": {
+   "hardness": 2.0,
+   "roughness": 2.0,
+   "specularity": 2.0
+  },
+  "iron": {
+   "hardness": 2.0,
+   "roughness": 2.0,
+   "specularity": 2.0
+  },
+  "propeller": {
+   "hardness": 2.5,
+   "roughness": 2.0,
+   "specularity": 3.0
+  },
+  "tail": {
+   "hardness": 2.0,
+   "roughness": 2.0,
+   "specularity": 1.5
+  },
+  "wings": {
+   "hardness": 2.0,
+   "roughness": 2.0,
+   "specularity": 1.5
+  }
+ },
+ "skins": {
+  "alloy": {
+   "classes": {
+    "fittings": {
+     "spec_mean": 0.5,
+     "texels": 1,
+     "tilt_mean": 0.0,
+     "tilt_p95": 0.0
+    }
+   },
+   "source": "alloy.jpg"
+  },
+  "brass": {
+   "classes": {
+    "fittings": {
+     "spec_mean": 0.5,
+     "texels": 1,
+     "tilt_mean": 0.0,
+     "tilt_p95": 0.0
+    }
+   },
+   "source": "brass.jpg"
+  },
+  "dials": {
+   "classes": {
+    "gauge": {
+     "spec_mean": 0.601,
+     "texels": 35090,
+     "tilt_mean": 0.0,
+     "tilt_p95": 0.0
+    }
+   },
+   "source": "dials.jpg"
+  },
+  "fittings": {
+   "classes": {
+    "interior": {
+     "spec_mean": 0.3,
+     "texels": 455783,
+     "tilt_mean": 0.65,
+     "tilt_p95": 1.58
+    },
+    "leather": {
+     "spec_mean": 0.3,
+     "texels": 62636,
+     "tilt_mean": 0.24,
+     "tilt_p95": 1.11
+    },
+    "strut": {
+     "spec_mean": 0.302,
+     "texels": 583074,
+     "tilt_mean": 0.24,
+     "tilt_p95": 0.86
+    },
+    "tyre": {
+     "spec_mean": 0.1,
+     "texels": 82262,
+     "tilt_mean": 0.0,
+     "tilt_p95": 0.0
+    }
+   },
+   "source": "fittings.jpg"
+  },
+  "fuselage": {
+   "classes": {
+    "fabric": {
+     "spec_mean": 0.18,
+     "texels": 1216601,
+     "tilt_mean": 1.26,
+     "tilt_p95": 3.2
+    },
+    "metal": {
+     "spec_mean": 0.552,
+     "texels": 682406,
+     "tilt_mean": 0.21,
+     "tilt_p95": 0.56
+    }
+   },
+   "source": "fuselage.jpg"
+  },
+  "gun": {
+   "classes": {
+    "gunmetal": {
+     "spec_mean": 0.45,
+     "texels": 1,
+     "tilt_mean": 0.0,
+     "tilt_p95": 0.0
+    }
+   },
+   "source": "gun.jpg"
+  },
+  "iron": {
+   "classes": {
+    "fittings": {
+     "spec_mean": 0.5,
+     "texels": 1,
+     "tilt_mean": 0.0,
+     "tilt_p95": 0.0
+    }
+   },
+   "source": "iron.jpg"
+  },
+  "propeller": {
+   "classes": {
+    "prop": {
+     "spec_mean": 0.445,
+     "texels": 117815,
+     "tilt_mean": 1.19,
+     "tilt_p95": 2.69
+    }
+   },
+   "source": "propeller.jpg"
+  },
+  "tail": {
+   "classes": {
+    "ribbed": {
+     "spec_mean": 0.177,
+     "texels": 574720,
+     "tilt_mean": 6.95,
+     "tilt_p95": 27.07
+    }
+   },
+   "source": "tail.jpg"
+  },
+  "wings": {
+   "classes": {
+    "ribbed": {
+     "spec_mean": 0.18,
+     "texels": 2281987,
+     "tilt_mean": 9.2,
+     "tilt_p95": 27.4
+    }
+   },
+   "source": "wings.jpg"
+  }
+ }
+}
