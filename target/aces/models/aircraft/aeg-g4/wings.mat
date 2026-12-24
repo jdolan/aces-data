@@ -1,8 +1,6 @@
 {
 	diffusemap aircraft/aeg-g4/wings
-	roughness 2
+	roughness 1
 	hardness 1
-	specularity 1.25
-	normalmap aircraft/aeg-g4/wings_norm
-	specularmap aircraft/aeg-g4/wings_spec
+	specularity 1
 }

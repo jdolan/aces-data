@@ -1,8 +1,6 @@
 {
 	diffusemap aircraft/aeg-g4/fittings
-	roughness 2
+	roughness 1
 	hardness 1
-	specularity 2.5
-	normalmap aircraft/aeg-g4/fittings_norm
-	specularmap aircraft/aeg-g4/fittings_spec
+	specularity 1
 }
