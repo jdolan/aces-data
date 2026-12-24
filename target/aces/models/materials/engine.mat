@@ -1,0 +1,6 @@
+{
+	diffusemap materials/engine
+	roughness 1.49
+	hardness 2.43
+	specularity 2.75
+}
