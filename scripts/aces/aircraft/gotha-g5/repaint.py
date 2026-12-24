@@ -50,14 +50,19 @@ KEPT = [(0, 1792, 1540, 2048), (1792, 806, 2048, 1385), (1900, 1560, 2048, 2048)
 
 # The lozenge: where the source has it, and each place's texels a metre in the repaint (the wings' and the
 # tailplane's faces, laid flat and to scale, measured from the source model).
-LOZENGE = [dict(rect=(60, 620, 1640, 880), scale=124.2), dict(rect=(60, 990, 1640, 1230), scale=124.2),
-           dict(rect=(10, 1400, 510, 1680), scale=211.3)]
+LOZENGE = [dict(rect=(60, 620, 1640, 880), scale=124.2, curled=True),
+           dict(rect=(60, 990, 1640, 1230), scale=124.2, curled=True),
+           dict(rect=(10, 1400, 510, 1680), scale=211.3, curled=False)]
 # The parts that wear it on their upper faces, and those the conversion drops.
 WEARS_LOZENGE = r'^(ailes[HB2]|aileron[DG][BH]|profondeur)$'
 DROPPED = r'^(propdisc|propblur|HDR)'
 HEX = 0.25              # a hexagon across its flats, in metres
 # The source's four colours, the pale one dulled: the viewer's sun turns a pale grey white.
-COLOURS = np.array([(36, 48, 70), (104, 100, 124), (58, 82, 46), (160, 164, 136)], np.float32) / 255
+COLOURS = np.array([(36, 48, 70), (104, 100, 124), (58, 82, 46), (140, 144, 116)], np.float32) / 255
+
+# The fabric: how much of the source's shading is kept, and what its colour is multiplied by.
+FABRIC_SHADING = 0.5
+FABRIC_TONE = np.array((0.78, 0.83, 0.88), np.float32)
 
 SERPENT = np.array((60, 86, 46), np.float32) / 255
 SERPENT_EDGE = 0.72     # its rim, darker
@@ -93,6 +98,9 @@ def fabric(src, marked, kept):
     filled = np.where(near[..., None] > 0.05, filled / np.maximum(near, 0.05)[..., None], middle)
     plain = np.where(marked[..., None], filled, src)
     smooth = np.stack([ndimage.gaussian_filter(plain[..., c], 2.5) for c in range(3)], -1)
+    # Its shading at half its depth, about the fabric's middle colour, and the whole darker and bluer: in
+    # the viewer's sun the source's pale grey-blue is white.
+    smooth = (middle + (smooth - middle) * FABRIC_SHADING) * FABRIC_TONE
     plain = np.where(kept[..., None], src, smooth)
     img = Image.fromarray(np.round(np.clip(plain, 0, 1) * 255).astype(np.uint8), 'RGB')
     size = (src.shape[1] * K, src.shape[0] * K)
@@ -121,6 +129,9 @@ def lozenge_mask(src, zone, crosses):
     h, w = painted.shape
     label = Image.new('L', (w, h), 0)
     d = ImageDraw.Draw(label)
+    # A lozenge face's metres to a texel of the source, along the texture's x and its y.
+    metric = [Image.new('F', (w, h), 0.0), Image.new('F', (w, h), 0.0)]
+    md = [ImageDraw.Draw(m) for m in metric]
     mats, world = ac2obj.read_ac(MODEL, 'GV')
 
     def visit(o, lozenge):
@@ -138,6 +149,12 @@ def lozenge_mask(src, zone, crosses):
                 mine = bool(re.search(WEARS_LOZENGE, o.name)) and painted[some[:, 1], some[:, 0]].mean() >= 0.5
                 if mine == lozenge:
                     d.polygon([tuple(a) for a in at], fill=2 if mine else 1, outline=2 if mine else 1)
+                    if mine:
+                        p = np.array([o.verts[r[0]] for r in refs])
+                        j, *_ = np.linalg.lstsq(at[1:] - at[0], p[1:] - p[0], rcond=None)
+                        if np.linalg.matrix_rank(at[1:] - at[0]) == 2:
+                            for k in (0, 1):
+                                md[k].polygon([tuple(a) for a in at], fill=float(np.linalg.norm(j[k])))
         for kid in o.kids:
             visit(kid, lozenge)
 
@@ -145,7 +162,7 @@ def lozenge_mask(src, zone, crosses):
     visit(world, True)
     label = np.asarray(label)
     far, (iy, ix) = ndimage.distance_transform_edt(label == 0, return_indices=True)
-    return (label[iy, ix] == 2) & (far <= 24), painted
+    return (label[iy, ix] == 2) & (far <= 24), painted, [np.asarray(m)[iy, ix] for m in metric]
 
 
 def enlarge(mask):
@@ -157,13 +174,43 @@ def enlarge(mask):
     return big.reshape(h // 2, 2, w // 2, 2).mean((1, 3))
 
 
-def hexagons(w, h, scale, x0, y0):
-    """Lozenge over a rectangle of the repaint from (x0, y0), `scale` texels a metre: pointed hexagons in
-    columns, no two that touch of one colour, each a little off its colour as a brush leaves it."""
+def surface(metric, mask, rect, scale, curled):
+    """Where each texel of a place is on the part's own surface, in metres along the texture's x and y, at
+    the source's size. The skin is the wings seen from above, so the faces that curl round a leading edge
+    have many centimetres to a texel, and hexagons of one size in texels smear into stripes there: these
+    are lengths along the surface instead. Each column is fixed at the middle of its chord, where the wing
+    is flat, so that what a leading edge adds never shifts the rest. The tailplane is thin, and its leading
+    edges are swept across the texture: it is not `curled`, and is taken as flat."""
+    x0, y0, x1, y1 = rect
+    flat = K / scale                                    # metres to a texel of the source where it lies flat
+    gx, gy = (np.clip(np.where(m[y0:y1, x0:x1] > 0, m[y0:y1, x0:x1], flat), flat, cap * flat)
+              for m, cap in zip(metric, (2.0, 16.0) if curled else (1.0, 1.0)))
+    inside = mask[y0:y1, x0:x1]
+    # One face's length beside another's steps: a sliver's is left out (the median along the span), and the
+    # rest eased, so that no hexagon's edge is toothed.
+    gx, gy = (np.exp(ndimage.gaussian_filter(ndimage.median_filter(np.log(g), size=(1, 25)), (1.0, 6.0)))
+              for g in (gx, gy))
+    gx, gy = np.where(inside, gx, flat), np.where(inside, gy, flat)
+    X = np.cumsum(gx, 1) + x0 * flat
+    Y = np.cumsum(gy, 0)
+    rows = np.arange(y1 - y0)[:, None]
+    count = np.maximum(inside.sum(0), 1)
+    middle = np.clip(np.round((inside * rows).sum(0) / count).astype(int), 0, y1 - y0 - 1)
+    cols = np.arange(x1 - x0)
+    Y += ((middle + y0) * flat - Y[middle, cols])[None]
+    # Across the span the surface is flat but at a wing's tip: fix each row at the middle of the place.
+    X += (((x0 + x1) // 2) * flat - X[:, (x1 - x0) // 2])[:, None]
+    return X, Y
+
+
+def hexagons(X, Y):
+    """Lozenge where each texel of the source is at (X, Y) metres on its part: pointed hexagons in columns,
+    no two that touch of one colour, each a little off its colour as a brush leaves it. At the repaint's
+    size."""
     n = 3
-    ys, xs = np.mgrid[0:h * n, 0:w * n].astype(np.float32)
-    px = (xs / n + x0) / scale / (HEX / np.sqrt(3))        # in a hexagon's side
-    py = (ys / n + y0) / scale / (HEX / np.sqrt(3))
+    h, w = X.shape[0] * K, X.shape[1] * K
+    px = ndimage.zoom(X, K * n, order=1, mode='nearest', grid_mode=True) / (HEX / np.sqrt(3))     # in a hexagon's side
+    py = ndimage.zoom(Y, K * n, order=1, mode='nearest', grid_mode=True) / (HEX / np.sqrt(3))
     q = np.sqrt(3) / 3 * px - py / 3
     r = 2 / 3 * py
     s = -q - r
@@ -320,15 +367,15 @@ def main():
     lum = luminance(src)
     r, g, b = src[..., 0], src[..., 1], src[..., 2]
     crosses, chevrons = blobs(src, zone)
-    lozenge, painted = lozenge_mask(src, zone, crosses)
+    lozenge, painted, metric = lozenge_mask(src, zone, crosses)
     marked = zone & ((lum < 0.45) | (lum > 0.78) | (g - (r + b) / 2 > 0.03) | lozenge | painted)
     marked = ndimage.binary_dilation(marked, iterations=4)
     rgb = fabric(src, marked, kept)
 
     cover = enlarge(lozenge)
     for place in LOZENGE:
+        paint = hexagons(*surface(metric, lozenge, place['rect'], place['scale'], place['curled']))
         x0, y0, x1, y1 = (a * K for a in place['rect'])
-        paint = hexagons(x1 - x0, y1 - y0, place['scale'], x0, y0)
         c = cover[y0:y1, x0:x1, None]
         rgb[y0:y1, x0:x1] = rgb[y0:y1, x0:x1] * (1 - c) + paint * c
 

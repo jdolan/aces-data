@@ -158,12 +158,12 @@
      "spec_mean": 0.18,
      "texels": 1586062,
      "tilt_mean": 0.82,
-     "tilt_p95": 1.63
+     "tilt_p95": 1.62
     },
     "fittings": {
      "spec_mean": 0.5,
      "texels": 288368,
-     "tilt_mean": 0.65,
+     "tilt_mean": 0.61,
      "tilt_p95": 3.32
     },
     "metal": {
@@ -179,10 +179,10 @@
      "tilt_p95": 4.63
     },
     "ribbed": {
-     "spec_mean": 0.174,
+     "spec_mean": 0.176,
      "texels": 3799110,
-     "tilt_mean": 9.23,
-     "tilt_p95": 27.22
+     "tilt_mean": 5.28,
+     "tilt_p95": 15.72
     },
     "strut": {
      "spec_mean": 0.3,

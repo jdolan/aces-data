@@ -2,7 +2,7 @@
 bomber, so less polished than the fighters."""
 import os
 
-from common import CLASSES, RIDGE, COAMING
+from common import CLASSES, ridge, COAMING
 
 AIRCRAFT = 'gotha-g5'
 
@@ -10,6 +10,7 @@ AIRCRAFT = 'gotha-g5'
 # the change the maps make to the wings at 0.078 of their brightness at 1; this brings it to about
 # 0.17, the D.IV's (the D.VII's is 0.19). See LIVERIES.md.
 ROUGHNESS = 3
+SOFT = 0.85
 
 # The skin is aircraft/gotha-g5/repaint.py's, drawn afresh at 4096 from the source's, whose paint is a
 # blocky enlargement: build/aircraft/gotha-g5/repaint/texture.png. Run it first. Its fabric is smooth, so
@@ -40,11 +41,14 @@ SKINS = {
             (r'.', 'strut'),
         ],
         ribs=[
-            dict(RIDGE, name='wings', objects=r'/(ailes[HB]|aileron[DG][BH])$', span='z', mirror=True, spacing=0.35,
-                 offset=0.0),
-            dict(RIDGE, name='tailplane and elevator', objects=r'/(ailes2|profondeur)$', span='z', mirror=True,
-                 spacing=0.25, offset=0.0),
-            dict(RIDGE, name='rudder', objects=r'/direction$', span='y', spacing=0.25, offset=0.0),
+            # The D.IV's ridges as the engine draws them, softened a little, as the checklist asks of every
+            # aircraft: they were RIDGE at this roughness, half as strong again, and the rudder's read as
+            # corrugated iron.
+            ridge(ROUGHNESS, SOFT, name='wings', objects=r'/(ailes[HB]|aileron[DG][BH])$', span='z', mirror=True,
+                  spacing=0.35, offset=0.0),
+            ridge(ROUGHNESS, SOFT, name='tailplane and elevator', objects=r'/(ailes2|profondeur)$', span='z',
+                  mirror=True, spacing=0.25, offset=0.0),
+            ridge(ROUGHNESS, SOFT, name='rudder', objects=r'/direction$', span='y', spacing=0.25, offset=0.0),
         ],
     ),
     'interior': dict(source='Interior/interior.png', material='aircraft/gotha-g5/interior',
