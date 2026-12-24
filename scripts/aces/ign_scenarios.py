@@ -515,7 +515,7 @@ if MAP == 'vosges':
         objectives=[('Aerodrome Raid', 2)], fieldObjective='Aerodrome Raid', flights=fl,
         air=('spad-s7 spad-s13', 'albatros-d5 pfalz-d3'),
         keep={'f1': 'spad-s13 spad-s7', 'f2': 'spad-s13 nieuport-17', 'f3': 'breguet-14 spad-s7', 'f4': 'breguet-14 nieuport-17',
-              'g1': 'albatros-d5 albatros-d3', 'g2': 'albatros-d5 pfalz-d3', 'g3': 'rumpler-c4 albatros-c3 pfalz-d3', 'g4': 'rumpler-c4 albatros-c3 albatros-d3'}))
+              'g1': 'albatros-d5 albatros-d3', 'g2': 'albatros-d5 pfalz-d3', 'g3': 'rumpler-c4 albatros-c3 pfalz-d3', 'g4': 'rumpler-c4 albatros-c3 albatros-d3 aeg-g4'}))
     fs = raid('br', 'f3', 'g1', 'breguet-14', 2, 120) + raid('go', 'g4', 'f1', 'gotha-g5', 2, 150)
     SPECS.append(dict(name='summer-1918', guns=True,
         header='''// Vosges, summer 1918: a scenario on vosges.
@@ -544,7 +544,7 @@ if MAP == 'vosges':
         balloons=[(1, .3, 1200, 'Balloon Bust'), (1, .7, 1200, 'Balloon Bust'), (2, .3, 1200, 'Balloon Bust'), (2, .7, 1200, 'Balloon Bust')],
         air=('spad-s13 nieuport-28', 'fokker-d7 fokker-d7f'), fieldObjective='Aerodrome Raid', flights=fs,
         keep={'f1': 'spad-s13 nieuport-28', 'f2': 'spad-s13', 'f3': 'breguet-14 spad-s13', 'f4': 'breguet-14 nieuport-28',
-              'g1': 'fokker-d7 fokker-d8', 'g2': 'fokker-d7 fokker-d7f', 'g3': 'fokker-dr1 siemens-schuckert-d4 fokker-d8', 'g4': 'rumpler-c4 albatros-c3 gotha-g5 fokker-d7'}))
+              'g1': 'fokker-d7 fokker-d8', 'g2': 'fokker-d7 fokker-d7f', 'g3': 'fokker-dr1 siemens-schuckert-d4 fokker-d8', 'g4': 'rumpler-c4 albatros-c3 gotha-g5 fokker-d7 aeg-g4'}))
 elif MAP == 'argonne':
     SPECS.append(dict(name='spring-1915', guns=False,
         header='''// Argonne, spring 1915: a scenario on argonne.
@@ -624,7 +624,7 @@ elif MAP == 'argonne':
         objectives=[('Aerodrome Raid', 2)], fieldObjective='Aerodrome Raid', flights=fl,
         air=('spad-s7 spad-s13', 'albatros-d5 pfalz-d3'),
         keep={'f1': 'spad-s13 spad-s7', 'f2': 'spad-s13 nieuport-17', 'f3': 'breguet-14 spad-s7', 'f4': 'breguet-14 nieuport-17',
-              'g1': 'albatros-d5 albatros-d3', 'g2': 'albatros-d5 pfalz-d3', 'g3': 'rumpler-c4 albatros-c3 pfalz-d3', 'g4': 'rumpler-c4 albatros-c3 albatros-d3'}))
+              'g1': 'albatros-d5 albatros-d3', 'g2': 'albatros-d5 pfalz-d3', 'g3': 'rumpler-c4 albatros-c3 pfalz-d3', 'g4': 'rumpler-c4 albatros-c3 albatros-d3 aeg-g4'}))
     fs = raid('br', 'f3', 'g1', 'breguet-14', 2, 120) + raid('go', 'g4', 'f1', 'gotha-g5', 2, 150)
     SPECS.append(dict(name='autumn-1918', guns=True,
         header='''// Argonne, autumn 1918: a scenario on argonne.
@@ -653,7 +653,7 @@ elif MAP == 'argonne':
         balloons=[(1, .4, 1200, 'Balloon Bust'), (1, .8, 1200, 'Balloon Bust'), (2, .4, 1200, 'Balloon Bust'), (2, .8, 1200, 'Balloon Bust')],
         air=('spad-s13 nieuport-28', 'fokker-d7 fokker-d7f'), fieldObjective='Aerodrome Raid', flights=fs,
         keep={'f1': 'spad-s13 nieuport-28', 'f2': 'spad-s13', 'f3': 'breguet-14 nieuport-28', 'f4': 'breguet-14 spad-s13',
-              'g1': 'fokker-d7 fokker-d8', 'g2': 'fokker-d7 fokker-d7f', 'g3': 'fokker-dr1 siemens-schuckert-d4 fokker-d8', 'g4': 'rumpler-c4 albatros-c3 gotha-g5 fokker-d7'}))
+              'g1': 'fokker-d7 fokker-d8', 'g2': 'fokker-d7 fokker-d7f', 'g3': 'fokker-dr1 siemens-schuckert-d4 fokker-d8', 'g4': 'rumpler-c4 albatros-c3 gotha-g5 fokker-d7 aeg-g4'}))
 
 elif MAP == 'flanders':
     SPECS.append(dict(name='spring-1915', guns=False,
@@ -706,7 +706,7 @@ elif MAP == 'flanders':
         caps=[('North patrol', .35, 'Combat Patrol'), ('South patrol', .65, 'Combat Patrol')],
         air=('raf-se5a sopwith-camel', 'albatros-d5 pfalz-d3'),
         keep={'f1': 'sopwith-camel raf-se5a', 'f2': 'raf-se5a sopwith-triplane', 'f3': 'spad-s7 sopwith-triplane', 'f4': 'spad-s7 nieuport-17',
-              'g1': 'albatros-d5 albatros-d3', 'g2': 'albatros-d5 pfalz-d3', 'g3': 'albatros-d3 rumpler-c4 albatros-c3', 'g4': 'rumpler-c4 albatros-c3 pfalz-d3'}))
+              'g1': 'albatros-d5 albatros-d3', 'g2': 'albatros-d5 pfalz-d3', 'g3': 'albatros-d3 rumpler-c4 albatros-c3', 'g4': 'rumpler-c4 albatros-c3 pfalz-d3 aeg-g4'}))
     fn = raid('hp', 'f3', 'g1', 'handley-page-o400', 2, 120) + raid('go', 'g4', 'f1', 'gotha-g5', 2, 150)
     SPECS.append(dict(name='autumn-1917', guns=False,
         header='''// Flanders, autumn 1917: a scenario on flanders.
@@ -733,7 +733,7 @@ elif MAP == 'flanders':
         objectives=[('Aerodrome Raid', 2)], fieldObjective='Aerodrome Raid', flights=fn,
         air=('sopwith-camel', 'albatros-d5'),
         keep={'f1': 'sopwith-camel raf-se5a', 'f2': 'raf-se5a', 'f3': 'handley-page-o400 spad-s7', 'f4': 'handley-page-o400 sopwith-camel',
-              'g1': 'albatros-d5', 'g2': 'fokker-dr1 albatros-d5', 'g3': 'pfalz-d3 rumpler-c4 albatros-c3', 'g4': 'gotha-g5 albatros-d5'}))
+              'g1': 'albatros-d5', 'g2': 'fokker-dr1 albatros-d5', 'g3': 'pfalz-d3 rumpler-c4 albatros-c3', 'g4': 'gotha-g5 albatros-d5 aeg-g4'}))
     fs = raid('br', 'f3', 'g1', 'breguet-14', 2, 120) + raid('go', 'g4', 'f1', 'gotha-g5', 2, 150)
     SPECS.append(dict(name='spring-1918', guns=True,
         header='''// Flanders, spring 1918: a scenario on flanders.
@@ -761,7 +761,7 @@ elif MAP == 'flanders':
         balloons=[(1, .35, 1200, 'Balloon Bust'), (1, .65, 1200, 'Balloon Bust'), (2, .35, 1200, 'Balloon Bust'), (2, .65, 1200, 'Balloon Bust')],
         air=('spad-s13 raf-se5a', 'fokker-dr1 fokker-d7'), fieldObjective='Aerodrome Raid', flights=fs,
         keep={'f1': 'sopwith-camel raf-se5a', 'f2': 'raf-se5a spad-s13', 'f3': 'breguet-14 sopwith-camel', 'f4': 'breguet-14 spad-s13',
-              'g1': 'fokker-dr1 albatros-d5', 'g2': 'fokker-d7 albatros-d5', 'g3': 'fokker-dr1 pfalz-d3', 'g4': 'gotha-g5 rumpler-c4 albatros-c3 fokker-d7'}))
+              'g1': 'fokker-dr1 albatros-d5', 'g2': 'fokker-d7 albatros-d5', 'g3': 'fokker-dr1 pfalz-d3', 'g4': 'gotha-g5 rumpler-c4 albatros-c3 fokker-d7 aeg-g4'}))
 
 elif MAP == 'st-mihiel':
     balloons = [(1, .22, 1200, 'Balloon Bust'), (1, .66, 1200, 'Balloon Bust', 700, 500),

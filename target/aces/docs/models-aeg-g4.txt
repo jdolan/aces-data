@@ -1,0 +1,39 @@
+AEG G.IV, mgg8's "AEG G.IV — 574/18", from Sketchfab: aeg_g.iv__57418.glb. 131,940 triangles, its
+paint a few planar textures, everything else, the markings too, one colour of a palette. Downloaded 23
+December 2026. Licence: models-aeg-g4.license.txt.
+
+Converted by scripts/aces/aircraft/mgg8.py, which all of mgg8's aircraft share, by the description in
+scripts/aces/aircraft/aeg-g4/spec.py; aeg-g4/convert.sh runs it with the rest of the steps.
+
+    scripts/aces/aircraft/aeg-g4/convert.sh
+
+Nothing is decimated or left out, and every triangle is proved to be in the files written. The model stands
+on its wheels and skid: it is levelled by 8.54 degrees, as its propellers lie. Its two gunners' Parabellums
+are levelled, the rear one turned about from its rest aft, and lifted into their hands. The source has no instruments: a wooden
+panel with three dials is added under the pilot's front coaming. Its cockpits' inside, painted the
+night's black in the source, is painted bare wood and canvas.
+
+The wheels of aeg-g4 are lifted out of aeg-g4.obj, by scripts/aces/acwheels.py, into OBJs of their
+own: wheels (11904 triangles, radius 0.41569 m). They are the tyres, which are found as the meshes
+that are flat round discs with their axle along y, down at the airframe's lowest point, and what
+lies within each tyre's own cylinder: the spokes, the covers and the hub. The axle between the
+wheels, its fairing, the legs and the struts stay in the airframe. The parts of its aircraft.json
+say where each axle is (its pivot and axis, in the airframe's coordinates) and the radius of its
+tyres, which the client game divides the distance that the aircraft rolls by to turn them. Each
+part's faces are the airframe's own, unchanged, in its coordinates and materials, and the airframe
+is the same less them: the script proves it, face for face, before it writes either. Run in the
+data's checkout, with Q its path, after acparts.py:
+    python3 $Q/scripts/aces/acwheels.py WORK aeg-g4
+
+The wings and tail of aeg-g4 are lifted out of aeg-g4.obj, by scripts/aces/acbreak.py, into OBJs of
+their own: wing-left (30431 triangles); wing-right (30623 triangles); tail (11280 triangles). They
+are found by where they lie: the tail is every face aft of x = -2.36 m, the wings every other face
+more than 0.62 m to a side of the centre line, so that the fuselage, its centre section and cabane,
+the engine and the undercarriage stay in the airframe. A wing carries its interplane struts, wires,
+guns and engine nacelles. The parts of its aircraft.json give each a pivot, at its centre of mass,
+which it tumbles about when it separates, and the control surfaces and wheels that lie within it are
+nested in it, so that they go with it. Each part's faces are the airframe's own, unchanged, in its
+coordinates and materials, and the airframe is the same less them: the script proves it, face for
+face, before it writes either. Run in the data's checkout, with Q its path, after acparts.py and
+acwheels.py:
+    python3 $Q/scripts/aces/acbreak.py WORK aeg-g4

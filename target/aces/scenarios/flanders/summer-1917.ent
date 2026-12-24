@@ -907,7 +907,7 @@ The first team to 30 objective points wins. Kills count toward your score, not t
 	"origin" "2062.5 6187.5 25.29"
 	"mins" "-375 -187.5 -5"
 	"maxs" "375 187.5 25"
-	"aircraft" "rumpler-c4 albatros-c3 pfalz-d3"
+	"aircraft" "rumpler-c4 albatros-c3 pfalz-d3 aeg-g4"
 }
 
 {

@@ -1095,7 +1095,7 @@ Closing two completes the objective; 20 objective points ends the match."
 	"origin" "5346.5 -7005.8 562"
 	"mins" "-368.73 -184.36 -5"
 	"maxs" "368.73 184.36 25"
-	"aircraft" "gotha-g5"
+	"aircraft" "gotha-g5 aeg-g4"
 }
 
 {
