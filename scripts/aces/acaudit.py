@@ -160,6 +160,24 @@ def grain(material, p, uv, axis):
     return float(np.degrees(np.abs((difference + np.pi / 2) % np.pi - np.pi / 2)))
 
 
+def relief(material):
+    """The steepest slope that a material's normal map is drawn with, in degrees: the 98th in a hundred of those
+    that are not flat, its roughness applied. On a ribbed skin it is its ribs' flanks, a few degrees more where
+    the weave lies over them."""
+    if not material.normal:
+        return 0.0
+    n = picture(material.normal)[..., :3].astype(np.float32) / 127.5 - 1
+    s = np.hypot(n[..., 0], n[..., 1]) / np.maximum(n[..., 2], 0.05) * float(material.keys.get('roughness', 1))
+    s = s[s > 0.05]
+    return float(np.degrees(np.arctan(np.percentile(s, 98)))) if s.size else 0.0
+
+
+def rib_limit():
+    """RIB_LIMIT, as surfaces/common.py has it."""
+    with open(os.path.join(HERE, 'surfaces', 'common.py')) as f:
+        return float(re.search(r'^RIB_LIMIT = (\S+)', f.read(), re.M).group(1))
+
+
 def audit(name):
     folder = os.path.join(MODELS, 'aircraft', name)
     with open(os.path.join(folder, 'aircraft.json')) as f:
@@ -289,7 +307,9 @@ def audit(name):
     megabytes = sum(os.path.getsize(f) for f in used) / 1e6
 
     n_rods = len(rods)
+    ribs = max((relief(materials[n]) for n in skins), default=0.0)
     report = {
+        'ribs': ribs,
         'texels/m': median,
         'rods on a skin': on_skin['rods'], 'engine on a skin': on_skin['engine'], 'gun on a skin': on_skin['gun'],
         'maps': len(missing) + len(wrong), 'pale': len(pale), 'glare': len(glare), 'grain across': len(across),
@@ -312,6 +332,8 @@ def audit(name):
         % (median, SHARP, report['blurred %'], worst(low) or '-'),
         '             stretched past %g to 1: %.0f%% (%s); on one texel: %.0f%% (%s)'
         % (STRETCH, report['stretched %'], worst(stretched) or '-', report['one texel %'], worst(one) or '-'),
+        '6 ribs       the steepest relief on the skins is %.0f degrees (the rib limit is %.0f, ribs alone)'
+        % (ribs, rib_limit()),
         '7 shape      %s' % ('; '.join(off)[:300] or 'round parts are on their axes'),
         '9 liveries   %d, %d broken %s' % (len(liveries), len(broken), ', '.join(broken)),
         'size         %.1f MB of textures; %d triangles' % (megabytes, len(p)),
