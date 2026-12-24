@@ -317,14 +317,14 @@
 	"classname" "func_artillery_team2"
 	"name" "Alano battery"
 	"model" "models/mapobjects/artillery/field-howitzer/field-howitzer.obj"
-	"origin" "1647 3462 837"
+	"origin" "1404 2914 828"
 	"angle" "246"
 	"target" "alano_battery_1"
 }
 {
 	"classname" "func_artillery_team2"
 	"model" "models/mapobjects/artillery/field-howitzer/field-howitzer.obj"
-	"origin" "1665 3454 837"
+	"origin" "1423 2906 828"
 	"angle" "246"
 	"target" "alano_battery_4"
 }

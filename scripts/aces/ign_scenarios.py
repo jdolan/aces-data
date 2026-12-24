@@ -243,7 +243,7 @@ BATTERIES = {
     'st-mihiel': {1: [('Rouvrois battery', FH, .18, 900, 0), ('Maizey heavy battery', HH, .3, 500, 0), ('Ailly battery', FH, .55, 800, 0), ('Rambucourt heavy battery', HH, .93, 900, 0)],
                   2: [('Lamorville battery', FH, .12, 700, 0), ('Spada heavy battery', HH, .18, 900, 0), ('Camp des Romains battery', FH, .53, 1100, 0), ('Montsec heavy battery', HH, .9, 1900, 100)]},
     'grappa': {1: [('Col Caprile battery', FH, .15, 2600, 0), ('Pertica heavy battery', HH, .36, 2000, 0), ('Pederobba battery', FH, .72, 1600, 0), ('Onigo heavy battery', HH, .75, 2600, 0)],
-               2: [('Cismon battery', FH, .13, 1600, 0), ('Schievenin heavy battery', HH, .42, 2800, 0), ('Alano battery', FH, .55, 2000, 0), ('Fener heavy battery', HH, .75, 2400, 0)]},
+               2: [('Cismon battery', FH, .13, 1600, 0), ('Schievenin heavy battery', HH, .42, 2800, 0), ('Alano battery', FH, .55, 1400, 0), ('Fener heavy battery', HH, .75, 2400, 0)]},
 }.get(MAP)
 # a map whose batteries are yet to be placed has its parts above, and no guns or scenarios
 if BATTERIES is None:
