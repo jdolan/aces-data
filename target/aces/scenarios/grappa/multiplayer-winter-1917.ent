@@ -1,0 +1,1320 @@
+// Grappa, winter 1917: a scenario on grappa.
+//
+// After the rout at Caporetto that autumn, the Italian army turned and held on Monte Grappa and along the Piave. The Austrians
+// and the Germans with them attacked the mountain from the 13th to the 26th of November and again from the 11th to the 21st of
+// December, and were held. Britain sent squadrons of Sopwith Camels and R.E.8s to Italy, and on the 26th of December the
+// Central Powers' aircraft came over to bomb the British on their field at Istrana. Each army's kite balloons watched the
+// front from behind the ridges.
+//
+// A winter afternoon, clear and cold, the sun low over the snow of the mountain, the wind from the north.
+//
+// - The Entente: the Nieuport 17, the SPAD S.VII and the Sopwith Camel; and the Sopwith 1 1/2 Strutter, which stands in for
+//   the R.E.8.
+// - The Central Powers: the Albatros D.III, which Austria-Hungary built too, and the D.Va; the Pfalz D.III; the Albatros
+//   C.III and the Rumpler C.IV.
+//
+// Mission, Balloon Bust: the kite balloons, two to a team, are its members, each worth 5 objective points when an enemy pilot
+// downs it; four complete it.
+//
+// The map is Monte Grappa and the Piave about it: the front runs east from the Brenta over Grappa's northern ridges and Monte Tomba
+// to the Piave, and down the river, Italy and its allies to the south and Austria-Hungary and Germany to the north. The fields behind
+// the Entente's lines are named for Casoni, Asolo, Cornuda and Cavaso, and behind the Central Powers' for Feltre, Quero, Segusino and
+// Alano. The forward fields keep fighters, and the rear fields the bombers and two-seaters too; each air start keeps fighters alone,
+// already up on patrol. The clouds lie above the summit. No pilot of Austria-Hungary is on the roster yet, so German pilots fly for
+// the Central Powers. The overlay's format is described in the aces game's README, under Scenarios.
+
+{
+	"classname" "worldspawn"
+	"message" "Balloon Bust: Winter 1917"
+	"objective_limit" "20"
+	"brief" "Bring down the kite balloons, both teams'.
+Each one an enemy pilot downs scores 5 objective points for their team.
+Four completes the objective; 20 objective points ends the match."
+	"season" "winter"
+	"time" "15:30"
+	"wind_speed" "3"
+	"wind_angle" "270"
+	"wind_gust" "1"
+	"wind_turbulence" "0.6"
+	"sky" "clear"
+	"clouds" "0.2"
+	"cloud_base" "2300"
+	"cloud_top" "2900"
+	"cloud_seed" "1217"
+	"ai" "Baracca Barker Bernert Loerzer"
+}
+
+{
+	"classname" "func_objective"
+	"name" "Balloon Bust"
+	"points" "5"
+	"count" "4"
+}
+
+{
+	"classname" "misc_balloon_team1"
+	"origin" "-6622 494 3013"
+	"angle" "180"
+	"height" "700"
+	"objective" "Balloon Bust"
+}
+
+{
+	"classname" "misc_balloon_team1"
+	"origin" "3512 -609 1625"
+	"angle" "180"
+	"height" "700"
+	"objective" "Balloon Bust"
+}
+
+{
+	"classname" "misc_balloon_team2"
+	"origin" "-6552 2390 2681"
+	"angle" "180"
+	"height" "700"
+	"objective" "Balloon Bust"
+}
+
+{
+	"classname" "misc_balloon_team2"
+	"origin" "4277 2044 1991"
+	"angle" "180"
+	"height" "700"
+	"objective" "Balloon Bust"
+}
+
+{
+	"classname" "func_aerodrome_team1"
+	"targetname" "air_1"
+	"name" "Air start over the Venetian plain"
+	"origin" "-1033 56 2145"
+	"aircraft" "sopwith-camel nieuport-17"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "air_1"
+	"origin" "-1143 104 2145"
+	"angle" "66"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "air_1"
+	"origin" "-1069 72 2145"
+	"angle" "66"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "air_1"
+	"origin" "-996 40 2145"
+	"angle" "66"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "air_1"
+	"origin" "-923 7 2145"
+	"angle" "66"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "air_1"
+	"origin" "-1167 50 2175"
+	"angle" "66"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "air_1"
+	"origin" "-1094 17 2175"
+	"angle" "66"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "air_1"
+	"origin" "-1021 -14 2175"
+	"angle" "66"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "air_1"
+	"origin" "-947 -47 2175"
+	"angle" "66"
+}
+
+{
+	"classname" "func_aerodrome_team2"
+	"targetname" "air_2"
+	"name" "Air start over the Feltre valley"
+	"origin" "747 4079 1986"
+	"aircraft" "albatros-d3 albatros-d5"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "air_2"
+	"origin" "637 4128 1986"
+	"angle" "247"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "air_2"
+	"origin" "710 4096 1986"
+	"angle" "247"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "air_2"
+	"origin" "784 4063 1986"
+	"angle" "247"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "air_2"
+	"origin" "857 4031 1986"
+	"angle" "247"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "air_2"
+	"origin" "662 4183 2016"
+	"angle" "247"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "air_2"
+	"origin" "735 4151 2016"
+	"angle" "247"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "air_2"
+	"origin" "808 4118 2016"
+	"angle" "247"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "air_2"
+	"origin" "881 4086 2016"
+	"angle" "247"
+}
+
+
+// Ground fields, from the part _aerodromes.
+
+{
+	"classname" "func_aerodrome_team1"
+	"targetname" "f1"
+	"name" "Casoni"
+	"origin" "-5450 -7965 157.35"
+	"mins" "-187.5 -375 -5"
+	"maxs" "187.5 375 25"
+	"aircraft" "spad-s7 nieuport-17"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "f1"
+	"origin" "-5284.62 -8265 159"
+	"angles" "0 90 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "f1"
+	"origin" "-5331.88 -8265 159"
+	"angles" "0 90 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "f1"
+	"origin" "-5379.12 -8265 159"
+	"angles" "0 90 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "f1"
+	"origin" "-5426.38 -8265 159"
+	"angles" "0 90 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "f1"
+	"origin" "-5473.62 -8265 159"
+	"angles" "0 90 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "f1"
+	"origin" "-5520.88 -8265 159"
+	"angles" "0 90 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "f1"
+	"origin" "-5568.12 -8265 159"
+	"angles" "0 90 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "f1"
+	"origin" "-5615.38 -8265 159"
+	"angles" "0 90 0"
+}
+
+{
+	"classname" "misc_hangar"
+	"origin" "-5345 -8332 157"
+	"angle" "90"
+	"model" "models/mapobjects/buildings/hangar/hangar-large.obj"
+	"mins" "-22.5 -26 0"
+	"maxs" "22.5 26 12.8"
+}
+
+{
+	"classname" "misc_hangar"
+	"origin" "-5415 -8320 157"
+	"angle" "90"
+	"model" "models/mapobjects/buildings/hangar/hangar-medium.obj"
+	"mins" "-14.97 -11.36 0"
+	"maxs" "14.97 11.36 10.8"
+}
+
+{
+	"classname" "misc_hangar"
+	"origin" "-5485 -8320 157"
+	"angle" "90"
+}
+
+{
+	"classname" "misc_hangar"
+	"origin" "-5555 -8320 157"
+	"angle" "90"
+}
+
+{
+	"classname" "misc_windsock"
+	"origin" "-5650 -8105 157"
+	"angle" "90"
+}
+
+{
+	"classname" "func_aerodrome_team1"
+	"targetname" "f2"
+	"name" "Asolo"
+	"origin" "2100 -9200 96.71"
+	"mins" "-187.5 -375 -5"
+	"maxs" "187.5 375 25"
+	"aircraft" "nieuport-17 spad-s7"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "f2"
+	"origin" "2265.38 -9500 99"
+	"angles" "0 90 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "f2"
+	"origin" "2218.12 -9500 99"
+	"angles" "0 90 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "f2"
+	"origin" "2170.88 -9500 99"
+	"angles" "0 90 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "f2"
+	"origin" "2123.62 -9500 99"
+	"angles" "0 90 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "f2"
+	"origin" "2076.38 -9500 99"
+	"angles" "0 90 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "f2"
+	"origin" "2029.12 -9500 99"
+	"angles" "0 90 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "f2"
+	"origin" "1981.88 -9500 99"
+	"angles" "0 90 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "f2"
+	"origin" "1934.62 -9500 99"
+	"angles" "0 90 0"
+}
+
+{
+	"classname" "misc_hangar"
+	"origin" "2205 -9555 97"
+	"angle" "90"
+	"model" "models/mapobjects/buildings/hangar/hangar-medium.obj"
+	"mins" "-14.97 -11.36 0"
+	"maxs" "14.97 11.36 10.8"
+}
+
+{
+	"classname" "misc_hangar"
+	"origin" "2135 -9555 97"
+	"angle" "90"
+}
+
+{
+	"classname" "misc_hangar"
+	"origin" "2065 -9555 97"
+	"angle" "90"
+}
+
+{
+	"classname" "misc_hangar"
+	"origin" "1995 -9555 97"
+	"angle" "90"
+	"model" "models/mapobjects/buildings/hangar/hangar-medium.obj"
+	"mins" "-14.97 -11.36 0"
+	"maxs" "14.97 11.36 10.8"
+}
+
+{
+	"classname" "misc_windsock"
+	"origin" "1900 -9340 97"
+	"angle" "90"
+}
+
+{
+	"classname" "func_aerodrome_team1"
+	"targetname" "f3"
+	"name" "Cornuda"
+	"origin" "9000 -8100 124.18"
+	"mins" "-187.5 -375 -5"
+	"maxs" "187.5 375 25"
+	"aircraft" "sopwith-camel sopwith-strutter"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "f3"
+	"origin" "9165.38 -8400 126"
+	"angles" "0 90 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "f3"
+	"origin" "9118.12 -8400 126"
+	"angles" "0 90 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "f3"
+	"origin" "9070.88 -8400 126"
+	"angles" "0 90 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "f3"
+	"origin" "9023.62 -8400 126"
+	"angles" "0 90 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "f3"
+	"origin" "8976.38 -8400 126"
+	"angles" "0 90 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "f3"
+	"origin" "8929.12 -8400 126"
+	"angles" "0 90 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "f3"
+	"origin" "8881.88 -8400 126"
+	"angles" "0 90 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "f3"
+	"origin" "8834.62 -8400 126"
+	"angles" "0 90 0"
+}
+
+{
+	"classname" "misc_hangar"
+	"origin" "9105 -8455 124"
+	"angle" "90"
+}
+
+{
+	"classname" "misc_hangar"
+	"origin" "9035 -8455 124"
+	"angle" "90"
+	"model" "models/mapobjects/buildings/hangar/hangar-medium.obj"
+	"mins" "-14.97 -11.36 0"
+	"maxs" "14.97 11.36 10.8"
+}
+
+{
+	"classname" "misc_hangar"
+	"origin" "8965 -8455 124"
+	"angle" "90"
+}
+
+{
+	"classname" "misc_hangar"
+	"origin" "8895 -8455 124"
+	"angle" "90"
+}
+
+{
+	"classname" "misc_windsock"
+	"origin" "8800 -8240 124"
+	"angle" "90"
+}
+
+{
+	"classname" "func_aerodrome_team1"
+	"targetname" "f4"
+	"name" "Cavaso"
+	"origin" "2875 -2195 207.16"
+	"mins" "-187.5 -375 -5"
+	"maxs" "187.5 375 25"
+	"aircraft" "nieuport-17 spad-s7"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "f4"
+	"origin" "3040.38 -2495 209"
+	"angles" "0 90 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "f4"
+	"origin" "2993.12 -2495 209"
+	"angles" "0 90 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "f4"
+	"origin" "2945.88 -2495 209"
+	"angles" "0 90 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "f4"
+	"origin" "2898.62 -2495 209"
+	"angles" "0 90 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "f4"
+	"origin" "2851.38 -2495 209"
+	"angles" "0 90 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "f4"
+	"origin" "2804.12 -2495 209"
+	"angles" "0 90 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "f4"
+	"origin" "2756.88 -2495 209"
+	"angles" "0 90 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "f4"
+	"origin" "2709.62 -2495 209"
+	"angles" "0 90 0"
+}
+
+{
+	"classname" "misc_hangar"
+	"origin" "2980 -2550 207"
+	"angle" "90"
+}
+
+{
+	"classname" "misc_hangar"
+	"origin" "2910 -2550 207"
+	"angle" "90"
+}
+
+{
+	"classname" "misc_hangar"
+	"origin" "2840 -2550 207"
+	"angle" "90"
+	"model" "models/mapobjects/buildings/hangar/hangar-medium.obj"
+	"mins" "-14.97 -11.36 0"
+	"maxs" "14.97 11.36 10.8"
+}
+
+{
+	"classname" "misc_hangar"
+	"origin" "2770 -2550 207"
+	"angle" "90"
+}
+
+{
+	"classname" "misc_windsock"
+	"origin" "2675 -2335 207"
+	"angle" "90"
+}
+
+{
+	"classname" "func_aerodrome_team2"
+	"targetname" "g1"
+	"name" "Feltre"
+	"origin" "-3675 9250 429.48"
+	"mins" "-187.5 -375 -5"
+	"maxs" "187.5 375 25"
+	"aircraft" "albatros-d3 albatros-d5"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "g1"
+	"origin" "-3840.38 9550 431"
+	"angles" "0 270 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "g1"
+	"origin" "-3793.12 9550 431"
+	"angles" "0 270 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "g1"
+	"origin" "-3745.88 9550 431"
+	"angles" "0 270 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "g1"
+	"origin" "-3698.62 9550 431"
+	"angles" "0 270 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "g1"
+	"origin" "-3651.38 9550 431"
+	"angles" "0 270 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "g1"
+	"origin" "-3604.12 9550 431"
+	"angles" "0 270 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "g1"
+	"origin" "-3556.88 9550 431"
+	"angles" "0 270 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "g1"
+	"origin" "-3509.62 9550 431"
+	"angles" "0 270 0"
+}
+
+{
+	"classname" "misc_hangar"
+	"origin" "-3780 9617 429"
+	"angle" "270"
+	"model" "models/mapobjects/buildings/hangar/hangar-large.obj"
+	"mins" "-22.5 -26 0"
+	"maxs" "22.5 26 12.8"
+}
+
+{
+	"classname" "misc_hangar"
+	"origin" "-3710 9605 429"
+	"angle" "270"
+}
+
+{
+	"classname" "misc_hangar"
+	"origin" "-3640 9605 429"
+	"angle" "270"
+	"model" "models/mapobjects/buildings/hangar/hangar-medium.obj"
+	"mins" "-14.97 -11.36 0"
+	"maxs" "14.97 11.36 10.8"
+}
+
+{
+	"classname" "misc_hangar"
+	"origin" "-3570 9605 429"
+	"angle" "270"
+}
+
+{
+	"classname" "misc_windsock"
+	"origin" "-3475 9390 429"
+	"angle" "270"
+}
+
+{
+	"classname" "func_aerodrome_team2"
+	"targetname" "g2"
+	"name" "Quero"
+	"origin" "4415 4655 250.22"
+	"mins" "-187.5 -375 -5"
+	"maxs" "187.5 375 25"
+	"aircraft" "albatros-c3 rumpler-c4 albatros-d3"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "g2"
+	"origin" "4249.62 4955 252"
+	"angles" "0 270 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "g2"
+	"origin" "4296.88 4955 252"
+	"angles" "0 270 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "g2"
+	"origin" "4344.12 4955 252"
+	"angles" "0 270 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "g2"
+	"origin" "4391.38 4955 252"
+	"angles" "0 270 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "g2"
+	"origin" "4438.62 4955 252"
+	"angles" "0 270 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "g2"
+	"origin" "4485.88 4955 252"
+	"angles" "0 270 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "g2"
+	"origin" "4533.12 4955 252"
+	"angles" "0 270 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "g2"
+	"origin" "4580.38 4955 252"
+	"angles" "0 270 0"
+}
+
+{
+	"classname" "misc_hangar"
+	"origin" "4310 5010 250"
+	"angle" "270"
+}
+
+{
+	"classname" "misc_hangar"
+	"origin" "4380 5010 250"
+	"angle" "270"
+	"model" "models/mapobjects/buildings/hangar/hangar-medium.obj"
+	"mins" "-14.97 -11.36 0"
+	"maxs" "14.97 11.36 10.8"
+}
+
+{
+	"classname" "misc_hangar"
+	"origin" "4450 5010 250"
+	"angle" "270"
+	"model" "models/mapobjects/buildings/hangar/hangar-medium.obj"
+	"mins" "-14.97 -11.36 0"
+	"maxs" "14.97 11.36 10.8"
+}
+
+{
+	"classname" "misc_hangar"
+	"origin" "4520 5010 250"
+	"angle" "270"
+}
+
+{
+	"classname" "misc_windsock"
+	"origin" "4615 4795 250"
+	"angle" "270"
+}
+
+{
+	"classname" "func_aerodrome_team2"
+	"targetname" "g3"
+	"name" "Segusino"
+	"origin" "7025 1935 165.59"
+	"mins" "-187.5 -375 -5"
+	"maxs" "187.5 375 25"
+	"aircraft" "albatros-d3 pfalz-d3"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "g3"
+	"origin" "6859.62 2235 168"
+	"angles" "0 270 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "g3"
+	"origin" "6906.88 2235 168"
+	"angles" "0 270 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "g3"
+	"origin" "6954.12 2235 168"
+	"angles" "0 270 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "g3"
+	"origin" "7001.38 2235 168"
+	"angles" "0 270 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "g3"
+	"origin" "7048.62 2235 168"
+	"angles" "0 270 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "g3"
+	"origin" "7095.88 2235 168"
+	"angles" "0 270 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "g3"
+	"origin" "7143.12 2235 168"
+	"angles" "0 270 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "g3"
+	"origin" "7190.38 2235 168"
+	"angles" "0 270 0"
+}
+
+{
+	"classname" "misc_hangar"
+	"origin" "6920 2290 166"
+	"angle" "270"
+}
+
+{
+	"classname" "misc_hangar"
+	"origin" "6990 2290 166"
+	"angle" "270"
+}
+
+{
+	"classname" "misc_hangar"
+	"origin" "7060 2290 166"
+	"angle" "270"
+}
+
+{
+	"classname" "misc_hangar"
+	"origin" "7130 2290 166"
+	"angle" "270"
+	"model" "models/mapobjects/buildings/hangar/hangar-medium.obj"
+	"mins" "-14.97 -11.36 0"
+	"maxs" "14.97 11.36 10.8"
+}
+
+{
+	"classname" "misc_windsock"
+	"origin" "7225 2075 166"
+	"angle" "270"
+}
+
+{
+	"classname" "func_aerodrome_team2"
+	"targetname" "g4"
+	"name" "Alano"
+	"origin" "1665 3455 337.53"
+	"mins" "-187.5 -375 -5"
+	"maxs" "187.5 375 25"
+	"aircraft" "albatros-d3"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "g4"
+	"origin" "1499.62 3755 340"
+	"angles" "0 270 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "g4"
+	"origin" "1546.88 3755 340"
+	"angles" "0 270 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "g4"
+	"origin" "1594.12 3755 340"
+	"angles" "0 270 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "g4"
+	"origin" "1641.38 3755 340"
+	"angles" "0 270 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "g4"
+	"origin" "1688.62 3755 340"
+	"angles" "0 270 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "g4"
+	"origin" "1735.88 3755 340"
+	"angles" "0 270 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "g4"
+	"origin" "1783.12 3755 340"
+	"angles" "0 270 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "g4"
+	"origin" "1830.38 3755 340"
+	"angles" "0 270 0"
+}
+
+{
+	"classname" "misc_hangar"
+	"origin" "1560 3810 338"
+	"angle" "270"
+	"model" "models/mapobjects/buildings/hangar/hangar-medium.obj"
+	"mins" "-14.97 -11.36 0"
+	"maxs" "14.97 11.36 10.8"
+}
+
+{
+	"classname" "misc_hangar"
+	"origin" "1630 3810 338"
+	"angle" "270"
+}
+
+{
+	"classname" "misc_hangar"
+	"origin" "1700 3810 338"
+	"angle" "270"
+	"model" "models/mapobjects/buildings/hangar/hangar-medium.obj"
+	"mins" "-14.97 -11.36 0"
+	"maxs" "14.97 11.36 10.8"
+}
+
+{
+	"classname" "misc_hangar"
+	"origin" "1770 3810 338"
+	"angle" "270"
+}
+
+{
+	"classname" "misc_windsock"
+	"origin" "1865 3595 338"
+	"angle" "270"
+}
+
+
+// Imported from the parts that the scenario editor offers: the sun, the trees and the grass. They are this scenario's own.
+
+{
+	"intensity" "1.4"
+	"color" "1 0.95 0.85"
+	"target" "sun"
+	"origin" "0 0 4000"
+	"classname" "light_sun"
+}
+
+{
+	"targetname" "sun"
+	"origin" "0 0 0"
+	"classname" "info_null"
+}
+
+{
+	"classname" "info_landmark"
+	"name" "Monte Grappa"
+	"origin" "-5861 -600 1782"
+}
+
+{
+	"classname" "info_landmark"
+	"name" "Monte Tomba"
+	"origin" "1319 1476 870"
+}
+
+{
+	"classname" "info_landmark"
+	"name" "Monte Solarolo"
+	"origin" "-3554 4392 1596"
+}
+
+{
+	"classname" "info_landmark"
+	"name" "Piave"
+	"origin" "5997 3216 266"
+}
+
+{
+	"classname" "info_landmark"
+	"name" "Possagno"
+	"origin" "843 -2726 252"
+}
+
+{
+	"classname" "info_landmark"
+	"name" "Crespano"
+	"origin" "-2563 -5325 309"
+}
+
+{
+	"classname" "info_landmark"
+	"name" "Semonzo"
+	"origin" "-7293 -7664 202"
+}
+
+{
+	"classname" "info_landmark"
+	"name" "Pederobba"
+	"origin" "5625 278 229"
+}
+
+{
+	"seed" "1"
+	"height" "15 25"
+	"size" "20000 20000"
+	"density" "2.65"
+	"model" "models/mapobjects/trees/oak1/oak1.obj"
+	"origin" "0 0 2000"
+	"classname" "misc_vegetation"
+}
+
+{
+	"seed" "2"
+	"height" "15 25"
+	"size" "20000 20000"
+	"density" "2.65"
+	"model" "models/mapobjects/trees/oak2/oak2.obj"
+	"origin" "0 0 2000"
+	"classname" "misc_vegetation"
+}
+
+{
+	"seed" "3"
+	"height" "15 25"
+	"size" "20000 20000"
+	"density" "2.65"
+	"model" "models/mapobjects/trees/oak3/oak3.obj"
+	"origin" "0 0 2000"
+	"classname" "misc_vegetation"
+}
+
+{
+	"seed" "4"
+	"height" "15 25"
+	"size" "20000 20000"
+	"density" "2.65"
+	"model" "models/mapobjects/trees/oak4/oak4.obj"
+	"origin" "0 0 2000"
+	"classname" "misc_vegetation"
+}
+
+{
+	"seed" "5"
+	"height" "15 25"
+	"size" "20000 20000"
+	"density" "2"
+	"model" "models/mapobjects/trees/elm1/elm1.obj"
+	"origin" "0 0 2000"
+	"classname" "misc_vegetation"
+}
+
+{
+	"seed" "6"
+	"height" "15 25"
+	"size" "20000 20000"
+	"density" "2"
+	"model" "models/mapobjects/trees/elm2/elm2.obj"
+	"origin" "0 0 2000"
+	"classname" "misc_vegetation"
+}
+
+{
+	"seed" "7"
+	"height" "15 25"
+	"size" "20000 20000"
+	"density" "2.55"
+	"model" "models/mapobjects/trees/beech1/beech1.obj"
+	"origin" "0 0 2000"
+	"classname" "misc_vegetation"
+}
+
+{
+	"seed" "8"
+	"height" "15 25"
+	"size" "20000 20000"
+	"density" "2.55"
+	"model" "models/mapobjects/trees/beech2/beech2.obj"
+	"origin" "0 0 2000"
+	"classname" "misc_vegetation"
+}
+
+{
+	"seed" "9"
+	"height" "15 25"
+	"size" "20000 20000"
+	"density" "2.55"
+	"model" "models/mapobjects/trees/beech3/beech3.obj"
+	"origin" "0 0 2000"
+	"classname" "misc_vegetation"
+}
+
+{
+	"seed" "10"
+	"height" "15 25"
+	"size" "20000 20000"
+	"density" "2.35"
+	"model" "models/mapobjects/trees/poplar1/poplar1.obj"
+	"origin" "0 0 2000"
+	"classname" "misc_vegetation"
+}
+
+{
+	"seed" "11"
+	"height" "15 25"
+	"size" "20000 20000"
+	"density" "1.6"
+	"model" "models/mapobjects/trees/pine1/pine1.obj"
+	"origin" "0 0 2000"
+	"classname" "misc_vegetation"
+}
+
+{
+	"seed" "12"
+	"height" "15 25"
+	"size" "20000 20000"
+	"density" "1.6"
+	"model" "models/mapobjects/trees/pine2/pine2.obj"
+	"origin" "0 0 2000"
+	"classname" "misc_vegetation"
+}
+
+{
+	"seed" "13"
+	"height" "15 25"
+	"size" "20000 20000"
+	"density" "1.6"
+	"model" "models/mapobjects/trees/pine3/pine3.obj"
+	"origin" "0 0 2000"
+	"classname" "misc_vegetation"
+}
+
+{
+	"seed" "14"
+	"height" "15 25"
+	"size" "20000 20000"
+	"density" "1.6"
+	"model" "models/mapobjects/trees/pine4/pine4.obj"
+	"origin" "0 0 2000"
+	"classname" "misc_vegetation"
+}
+
+{
+	"seed" "15"
+	"height" "15 25"
+	"size" "20000 20000"
+	"density" "1.6"
+	"model" "models/mapobjects/trees/pine5/pine5.obj"
+	"origin" "0 0 2000"
+	"classname" "misc_vegetation"
+}
+
+{
+	"seed" "16"
+	"height" "15 25"
+	"size" "20000 20000"
+	"density" "1.6"
+	"model" "models/mapobjects/trees/pine6/pine6.obj"
+	"origin" "0 0 2000"
+	"classname" "misc_vegetation"
+}
+
+{
+	"seed" "17"
+	"height" "15 25"
+	"size" "20000 20000"
+	"density" "1.6"
+	"model" "models/mapobjects/trees/pine7/pine7.obj"
+	"origin" "0 0 2000"
+	"classname" "misc_vegetation"
+}
+
+{
+	"seed" "18"
+	"height" "15 25"
+	"size" "20000 20000"
+	"density" "1.6"
+	"model" "models/mapobjects/trees/pine8/pine8.obj"
+	"origin" "0 0 2000"
+	"classname" "misc_vegetation"
+}
+
+{
+	"seed" "19"
+	"height" "15 25"
+	"size" "20000 20000"
+	"density" "1.6"
+	"model" "models/mapobjects/trees/fir1/fir1.obj"
+	"origin" "0 0 2000"
+	"classname" "misc_vegetation"
+}
+
+{
+	"seed" "20"
+	"height" "15 25"
+	"size" "20000 20000"
+	"density" "1.6"
+	"model" "models/mapobjects/trees/fir2/fir2.obj"
+	"origin" "0 0 2000"
+	"classname" "misc_vegetation"
+}
+
+{
+	"seed" "1"
+	"radius" "300"
+	"spacing" "1.565"
+	"height" "0.3 0.75"
+	"size" "20000 20000"
+	"model" "models/mapobjects/grass/grass1/grass1.obj"
+	"origin" "0 0 2000"
+	"classname" "misc_grass"
+}
+
+{
+	"seed" "2"
+	"radius" "300"
+	"spacing" "1.565"
+	"height" "0.3 0.75"
+	"size" "20000 20000"
+	"model" "models/mapobjects/grass/grass2/grass2.obj"
+	"origin" "0 0 2000"
+	"classname" "misc_grass"
+}
+
+{
+	"seed" "3"
+	"radius" "300"
+	"spacing" "1.565"
+	"height" "0.3 0.75"
+	"size" "20000 20000"
+	"model" "models/mapobjects/grass/grass3/grass3.obj"
+	"origin" "0 0 2000"
+	"classname" "misc_grass"
+}

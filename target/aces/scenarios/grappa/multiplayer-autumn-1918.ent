@@ -1,0 +1,2042 @@
+// Grappa, autumn 1918: a scenario on grappa.
+//
+// On the 24th of October 1918, a year to the day after Caporetto, Italy's last offensive opened with an attack on Monte Grappa,
+// to draw the Austrian reserves to the mountain before it crossed the Piave. By the 30th it was in Vittorio Veneto, and on the
+// 4th of November the fighting stopped.
+//
+// An autumn afternoon under broken cloud, with a gusty wind from the north.
+//
+// - The Entente: the SPAD S.XIII, the Sopwith Camel and the Nieuport 17; the Ansaldo SVA.5 and the Caproni Ca.3.
+// - The Central Powers: the Albatros D.III and D.Va and the Pfalz D.III; the Albatros C.III; and the Gotha G.V, which stands
+//   in for Austria-Hungary's bombers.
+//
+// Mission, War on the Italian Front: the kite balloons, two to a team; two combat air patrols over the lines, each held for a
+// minute by the team with more aircraft in it; and the aerodromes, which a team bombs, as the flight of Capronis from Asolo,
+// the SVAs from Cornuda, the Gothas from Segusino and the two-seaters from Quero do. They all count, 40 points ends the match.
+//
+// The map is Monte Grappa and the Piave about it: the front runs east from the Brenta over Grappa's northern ridges and Monte Tomba
+// to the Piave, and down the river, Italy and its allies to the south and Austria-Hungary and Germany to the north. The fields behind
+// the Entente's lines are named for Casoni, Asolo, Cornuda and Cavaso, and behind the Central Powers' for Feltre, Quero, Segusino and
+// Alano. The forward fields keep fighters, and the rear fields the bombers and two-seaters too; each air start keeps fighters alone,
+// already up on patrol. The clouds lie above the summit. No pilot of Austria-Hungary is on the roster yet, so German pilots fly for
+// the Central Powers. The overlay's format is described in the aces game's README, under Scenarios.
+
+{
+	"classname" "worldspawn"
+	"message" "War on the Italian Front: Autumn 1918"
+	"objective_limit" "40"
+	"brief" "The balloons, the patrols and the airfields all count toward the match.
+Bring down the kite balloons, hold the combat air patrols and bomb the enemy's fields.
+The first team to 40 objective points wins. Kills count toward your score, not the objectives."
+	"season" "autumn"
+	"time" "14:00"
+	"wind_speed" "4"
+	"wind_angle" "270"
+	"wind_gust" "2"
+	"wind_turbulence" "1.1"
+	"sky" "clear"
+	"clouds" "0.45"
+	"cloud_base" "2300"
+	"cloud_top" "3000"
+	"cloud_seed" "1024"
+	"ai" "Locatelli Palli Schleich Loerzer Jacobs"
+}
+
+{
+	"classname" "func_objective"
+	"name" "Balloon Bust"
+	"points" "5"
+	"count" "4"
+}
+
+{
+	"classname" "func_objective"
+	"name" "Combat Patrol"
+	"points" "5"
+	"count" "10"
+}
+
+{
+	"classname" "func_objective"
+	"name" "Aerodrome Raid"
+	"points" "5"
+	"count" "2"
+}
+
+{
+	"classname" "func_cap"
+	"name" "Grappa patrol"
+	"origin" "-5325 2020 2098"
+	"radius" "1500"
+	"objective" "Combat Patrol"
+}
+
+{
+	"classname" "func_cap"
+	"name" "Piave patrol"
+	"origin" "5995 210 1706"
+	"radius" "1500"
+	"objective" "Combat Patrol"
+}
+
+{
+	"classname" "misc_balloon_team1"
+	"origin" "-6622 494 3013"
+	"angle" "180"
+	"height" "700"
+	"objective" "Balloon Bust"
+}
+
+{
+	"classname" "misc_balloon_team1"
+	"origin" "3512 -609 1625"
+	"angle" "180"
+	"height" "700"
+	"objective" "Balloon Bust"
+}
+
+{
+	"classname" "misc_balloon_team2"
+	"origin" "-6552 2390 2681"
+	"angle" "180"
+	"height" "700"
+	"objective" "Balloon Bust"
+}
+
+{
+	"classname" "misc_balloon_team2"
+	"origin" "4277 2044 1991"
+	"angle" "180"
+	"height" "700"
+	"objective" "Balloon Bust"
+}
+
+{
+	"classname" "func_aerodrome_team1"
+	"targetname" "air_1"
+	"name" "Air start over the Venetian plain"
+	"origin" "-1033 56 2145"
+	"aircraft" "spad-s13 sopwith-camel"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "air_1"
+	"origin" "-1143 104 2145"
+	"angle" "66"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "air_1"
+	"origin" "-1069 72 2145"
+	"angle" "66"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "air_1"
+	"origin" "-996 40 2145"
+	"angle" "66"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "air_1"
+	"origin" "-923 7 2145"
+	"angle" "66"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "air_1"
+	"origin" "-1167 50 2175"
+	"angle" "66"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "air_1"
+	"origin" "-1094 17 2175"
+	"angle" "66"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "air_1"
+	"origin" "-1021 -14 2175"
+	"angle" "66"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "air_1"
+	"origin" "-947 -47 2175"
+	"angle" "66"
+}
+
+{
+	"classname" "func_aerodrome_team2"
+	"targetname" "air_2"
+	"name" "Air start over the Feltre valley"
+	"origin" "747 4079 1986"
+	"aircraft" "albatros-d5 albatros-d3"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "air_2"
+	"origin" "637 4128 1986"
+	"angle" "247"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "air_2"
+	"origin" "710 4096 1986"
+	"angle" "247"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "air_2"
+	"origin" "784 4063 1986"
+	"angle" "247"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "air_2"
+	"origin" "857 4031 1986"
+	"angle" "247"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "air_2"
+	"origin" "662 4183 2016"
+	"angle" "247"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "air_2"
+	"origin" "735 4151 2016"
+	"angle" "247"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "air_2"
+	"origin" "808 4118 2016"
+	"angle" "247"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "air_2"
+	"origin" "881 4086 2016"
+	"angle" "247"
+}
+
+
+// Ground fields, from the part _aerodromes.
+
+{
+	"classname" "func_aerodrome_team1"
+	"targetname" "f1"
+	"name" "Casoni"
+	"origin" "-5450 -7965 157.35"
+	"mins" "-187.5 -375 -5"
+	"maxs" "187.5 375 25"
+	"aircraft" "spad-s13 nieuport-17"
+	"objective" "Aerodrome Raid"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "f1"
+	"origin" "-5284.62 -8265 159"
+	"angles" "0 90 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "f1"
+	"origin" "-5331.88 -8265 159"
+	"angles" "0 90 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "f1"
+	"origin" "-5379.12 -8265 159"
+	"angles" "0 90 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "f1"
+	"origin" "-5426.38 -8265 159"
+	"angles" "0 90 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "f1"
+	"origin" "-5473.62 -8265 159"
+	"angles" "0 90 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "f1"
+	"origin" "-5520.88 -8265 159"
+	"angles" "0 90 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "f1"
+	"origin" "-5568.12 -8265 159"
+	"angles" "0 90 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "f1"
+	"origin" "-5615.38 -8265 159"
+	"angles" "0 90 0"
+}
+
+{
+	"classname" "misc_hangar"
+	"origin" "-5345 -8332 157"
+	"angle" "90"
+	"model" "models/mapobjects/buildings/hangar/hangar-large.obj"
+	"mins" "-22.5 -26 0"
+	"maxs" "22.5 26 12.8"
+}
+
+{
+	"classname" "misc_hangar"
+	"origin" "-5415 -8320 157"
+	"angle" "90"
+	"model" "models/mapobjects/buildings/hangar/hangar-medium.obj"
+	"mins" "-14.97 -11.36 0"
+	"maxs" "14.97 11.36 10.8"
+}
+
+{
+	"classname" "misc_hangar"
+	"origin" "-5485 -8320 157"
+	"angle" "90"
+}
+
+{
+	"classname" "misc_hangar"
+	"origin" "-5555 -8320 157"
+	"angle" "90"
+}
+
+{
+	"classname" "misc_windsock"
+	"origin" "-5650 -8105 157"
+	"angle" "90"
+}
+
+{
+	"classname" "func_aerodrome_team1"
+	"targetname" "f2"
+	"name" "Asolo"
+	"origin" "2100 -9200 96.71"
+	"mins" "-187.5 -375 -5"
+	"maxs" "187.5 375 25"
+	"aircraft" "caproni-ca3 nieuport-17"
+	"objective" "Aerodrome Raid"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "f2"
+	"origin" "2265.38 -9500 99"
+	"angles" "0 90 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "f2"
+	"origin" "2218.12 -9500 99"
+	"angles" "0 90 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "f2"
+	"origin" "2170.88 -9500 99"
+	"angles" "0 90 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "f2"
+	"origin" "2123.62 -9500 99"
+	"angles" "0 90 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "f2"
+	"origin" "2076.38 -9500 99"
+	"angles" "0 90 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "f2"
+	"origin" "2029.12 -9500 99"
+	"angles" "0 90 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "f2"
+	"origin" "1981.88 -9500 99"
+	"angles" "0 90 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "f2"
+	"origin" "1934.62 -9500 99"
+	"angles" "0 90 0"
+}
+
+{
+	"classname" "misc_hangar"
+	"origin" "2205 -9555 97"
+	"angle" "90"
+	"model" "models/mapobjects/buildings/hangar/hangar-medium.obj"
+	"mins" "-14.97 -11.36 0"
+	"maxs" "14.97 11.36 10.8"
+}
+
+{
+	"classname" "misc_hangar"
+	"origin" "2135 -9555 97"
+	"angle" "90"
+}
+
+{
+	"classname" "misc_hangar"
+	"origin" "2065 -9555 97"
+	"angle" "90"
+}
+
+{
+	"classname" "misc_hangar"
+	"origin" "1995 -9555 97"
+	"angle" "90"
+	"model" "models/mapobjects/buildings/hangar/hangar-medium.obj"
+	"mins" "-14.97 -11.36 0"
+	"maxs" "14.97 11.36 10.8"
+}
+
+{
+	"classname" "misc_windsock"
+	"origin" "1900 -9340 97"
+	"angle" "90"
+}
+
+{
+	"classname" "func_aerodrome_team1"
+	"targetname" "f3"
+	"name" "Cornuda"
+	"origin" "9000 -8100 124.18"
+	"mins" "-187.5 -375 -5"
+	"maxs" "187.5 375 25"
+	"aircraft" "ansaldo-sva5 spad-s13"
+	"objective" "Aerodrome Raid"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "f3"
+	"origin" "9165.38 -8400 126"
+	"angles" "0 90 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "f3"
+	"origin" "9118.12 -8400 126"
+	"angles" "0 90 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "f3"
+	"origin" "9070.88 -8400 126"
+	"angles" "0 90 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "f3"
+	"origin" "9023.62 -8400 126"
+	"angles" "0 90 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "f3"
+	"origin" "8976.38 -8400 126"
+	"angles" "0 90 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "f3"
+	"origin" "8929.12 -8400 126"
+	"angles" "0 90 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "f3"
+	"origin" "8881.88 -8400 126"
+	"angles" "0 90 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "f3"
+	"origin" "8834.62 -8400 126"
+	"angles" "0 90 0"
+}
+
+{
+	"classname" "misc_hangar"
+	"origin" "9105 -8455 124"
+	"angle" "90"
+}
+
+{
+	"classname" "misc_hangar"
+	"origin" "9035 -8455 124"
+	"angle" "90"
+	"model" "models/mapobjects/buildings/hangar/hangar-medium.obj"
+	"mins" "-14.97 -11.36 0"
+	"maxs" "14.97 11.36 10.8"
+}
+
+{
+	"classname" "misc_hangar"
+	"origin" "8965 -8455 124"
+	"angle" "90"
+}
+
+{
+	"classname" "misc_hangar"
+	"origin" "8895 -8455 124"
+	"angle" "90"
+}
+
+{
+	"classname" "misc_windsock"
+	"origin" "8800 -8240 124"
+	"angle" "90"
+}
+
+{
+	"classname" "func_aerodrome_team1"
+	"targetname" "f4"
+	"name" "Cavaso"
+	"origin" "2875 -2195 207.16"
+	"mins" "-187.5 -375 -5"
+	"maxs" "187.5 375 25"
+	"aircraft" "sopwith-camel spad-s13"
+	"objective" "Aerodrome Raid"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "f4"
+	"origin" "3040.38 -2495 209"
+	"angles" "0 90 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "f4"
+	"origin" "2993.12 -2495 209"
+	"angles" "0 90 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "f4"
+	"origin" "2945.88 -2495 209"
+	"angles" "0 90 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "f4"
+	"origin" "2898.62 -2495 209"
+	"angles" "0 90 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "f4"
+	"origin" "2851.38 -2495 209"
+	"angles" "0 90 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "f4"
+	"origin" "2804.12 -2495 209"
+	"angles" "0 90 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "f4"
+	"origin" "2756.88 -2495 209"
+	"angles" "0 90 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "f4"
+	"origin" "2709.62 -2495 209"
+	"angles" "0 90 0"
+}
+
+{
+	"classname" "misc_hangar"
+	"origin" "2980 -2550 207"
+	"angle" "90"
+}
+
+{
+	"classname" "misc_hangar"
+	"origin" "2910 -2550 207"
+	"angle" "90"
+}
+
+{
+	"classname" "misc_hangar"
+	"origin" "2840 -2550 207"
+	"angle" "90"
+	"model" "models/mapobjects/buildings/hangar/hangar-medium.obj"
+	"mins" "-14.97 -11.36 0"
+	"maxs" "14.97 11.36 10.8"
+}
+
+{
+	"classname" "misc_hangar"
+	"origin" "2770 -2550 207"
+	"angle" "90"
+}
+
+{
+	"classname" "misc_windsock"
+	"origin" "2675 -2335 207"
+	"angle" "90"
+}
+
+{
+	"classname" "func_aerodrome_team2"
+	"targetname" "g1"
+	"name" "Feltre"
+	"origin" "-3675 9250 429.48"
+	"mins" "-187.5 -375 -5"
+	"maxs" "187.5 375 25"
+	"aircraft" "albatros-d5 albatros-d3"
+	"objective" "Aerodrome Raid"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "g1"
+	"origin" "-3840.38 9550 431"
+	"angles" "0 270 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "g1"
+	"origin" "-3793.12 9550 431"
+	"angles" "0 270 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "g1"
+	"origin" "-3745.88 9550 431"
+	"angles" "0 270 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "g1"
+	"origin" "-3698.62 9550 431"
+	"angles" "0 270 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "g1"
+	"origin" "-3651.38 9550 431"
+	"angles" "0 270 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "g1"
+	"origin" "-3604.12 9550 431"
+	"angles" "0 270 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "g1"
+	"origin" "-3556.88 9550 431"
+	"angles" "0 270 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "g1"
+	"origin" "-3509.62 9550 431"
+	"angles" "0 270 0"
+}
+
+{
+	"classname" "misc_hangar"
+	"origin" "-3780 9617 429"
+	"angle" "270"
+	"model" "models/mapobjects/buildings/hangar/hangar-large.obj"
+	"mins" "-22.5 -26 0"
+	"maxs" "22.5 26 12.8"
+}
+
+{
+	"classname" "misc_hangar"
+	"origin" "-3710 9605 429"
+	"angle" "270"
+}
+
+{
+	"classname" "misc_hangar"
+	"origin" "-3640 9605 429"
+	"angle" "270"
+	"model" "models/mapobjects/buildings/hangar/hangar-medium.obj"
+	"mins" "-14.97 -11.36 0"
+	"maxs" "14.97 11.36 10.8"
+}
+
+{
+	"classname" "misc_hangar"
+	"origin" "-3570 9605 429"
+	"angle" "270"
+}
+
+{
+	"classname" "misc_windsock"
+	"origin" "-3475 9390 429"
+	"angle" "270"
+}
+
+{
+	"classname" "func_aerodrome_team2"
+	"targetname" "g2"
+	"name" "Quero"
+	"origin" "4415 4655 250.22"
+	"mins" "-187.5 -375 -5"
+	"maxs" "187.5 375 25"
+	"aircraft" "albatros-c3 albatros-d3"
+	"objective" "Aerodrome Raid"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "g2"
+	"origin" "4249.62 4955 252"
+	"angles" "0 270 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "g2"
+	"origin" "4296.88 4955 252"
+	"angles" "0 270 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "g2"
+	"origin" "4344.12 4955 252"
+	"angles" "0 270 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "g2"
+	"origin" "4391.38 4955 252"
+	"angles" "0 270 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "g2"
+	"origin" "4438.62 4955 252"
+	"angles" "0 270 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "g2"
+	"origin" "4485.88 4955 252"
+	"angles" "0 270 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "g2"
+	"origin" "4533.12 4955 252"
+	"angles" "0 270 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "g2"
+	"origin" "4580.38 4955 252"
+	"angles" "0 270 0"
+}
+
+{
+	"classname" "misc_hangar"
+	"origin" "4310 5010 250"
+	"angle" "270"
+}
+
+{
+	"classname" "misc_hangar"
+	"origin" "4380 5010 250"
+	"angle" "270"
+	"model" "models/mapobjects/buildings/hangar/hangar-medium.obj"
+	"mins" "-14.97 -11.36 0"
+	"maxs" "14.97 11.36 10.8"
+}
+
+{
+	"classname" "misc_hangar"
+	"origin" "4450 5010 250"
+	"angle" "270"
+	"model" "models/mapobjects/buildings/hangar/hangar-medium.obj"
+	"mins" "-14.97 -11.36 0"
+	"maxs" "14.97 11.36 10.8"
+}
+
+{
+	"classname" "misc_hangar"
+	"origin" "4520 5010 250"
+	"angle" "270"
+}
+
+{
+	"classname" "misc_windsock"
+	"origin" "4615 4795 250"
+	"angle" "270"
+}
+
+{
+	"classname" "func_aerodrome_team2"
+	"targetname" "g3"
+	"name" "Segusino"
+	"origin" "7025 1935 165.59"
+	"mins" "-187.5 -375 -5"
+	"maxs" "187.5 375 25"
+	"aircraft" "gotha-g5 pfalz-d3"
+	"objective" "Aerodrome Raid"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "g3"
+	"origin" "6859.62 2235 168"
+	"angles" "0 270 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "g3"
+	"origin" "6906.88 2235 168"
+	"angles" "0 270 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "g3"
+	"origin" "6954.12 2235 168"
+	"angles" "0 270 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "g3"
+	"origin" "7001.38 2235 168"
+	"angles" "0 270 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "g3"
+	"origin" "7048.62 2235 168"
+	"angles" "0 270 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "g3"
+	"origin" "7095.88 2235 168"
+	"angles" "0 270 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "g3"
+	"origin" "7143.12 2235 168"
+	"angles" "0 270 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "g3"
+	"origin" "7190.38 2235 168"
+	"angles" "0 270 0"
+}
+
+{
+	"classname" "misc_hangar"
+	"origin" "6920 2290 166"
+	"angle" "270"
+}
+
+{
+	"classname" "misc_hangar"
+	"origin" "6990 2290 166"
+	"angle" "270"
+}
+
+{
+	"classname" "misc_hangar"
+	"origin" "7060 2290 166"
+	"angle" "270"
+}
+
+{
+	"classname" "misc_hangar"
+	"origin" "7130 2290 166"
+	"angle" "270"
+	"model" "models/mapobjects/buildings/hangar/hangar-medium.obj"
+	"mins" "-14.97 -11.36 0"
+	"maxs" "14.97 11.36 10.8"
+}
+
+{
+	"classname" "misc_windsock"
+	"origin" "7225 2075 166"
+	"angle" "270"
+}
+
+{
+	"classname" "func_aerodrome_team2"
+	"targetname" "g4"
+	"name" "Alano"
+	"origin" "1665 3455 337.53"
+	"mins" "-187.5 -375 -5"
+	"maxs" "187.5 375 25"
+	"aircraft" "albatros-d3 pfalz-d3"
+	"objective" "Aerodrome Raid"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "g4"
+	"origin" "1499.62 3755 340"
+	"angles" "0 270 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "g4"
+	"origin" "1546.88 3755 340"
+	"angles" "0 270 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "g4"
+	"origin" "1594.12 3755 340"
+	"angles" "0 270 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "g4"
+	"origin" "1641.38 3755 340"
+	"angles" "0 270 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "g4"
+	"origin" "1688.62 3755 340"
+	"angles" "0 270 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "g4"
+	"origin" "1735.88 3755 340"
+	"angles" "0 270 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "g4"
+	"origin" "1783.12 3755 340"
+	"angles" "0 270 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "g4"
+	"origin" "1830.38 3755 340"
+	"angles" "0 270 0"
+}
+
+{
+	"classname" "misc_hangar"
+	"origin" "1560 3810 338"
+	"angle" "270"
+	"model" "models/mapobjects/buildings/hangar/hangar-medium.obj"
+	"mins" "-14.97 -11.36 0"
+	"maxs" "14.97 11.36 10.8"
+}
+
+{
+	"classname" "misc_hangar"
+	"origin" "1630 3810 338"
+	"angle" "270"
+}
+
+{
+	"classname" "misc_hangar"
+	"origin" "1700 3810 338"
+	"angle" "270"
+	"model" "models/mapobjects/buildings/hangar/hangar-medium.obj"
+	"mins" "-14.97 -11.36 0"
+	"maxs" "14.97 11.36 10.8"
+}
+
+{
+	"classname" "misc_hangar"
+	"origin" "1770 3810 338"
+	"angle" "270"
+}
+
+{
+	"classname" "misc_windsock"
+	"origin" "1865 3595 338"
+	"angle" "270"
+}
+
+
+{
+	"classname" "info_waypoint"
+	"targetname" "ca_via0"
+	"target" "ca_front"
+	"origin" "5900 -2000 1299"
+	"spawnflags" "0"
+}
+{
+	"classname" "info_waypoint"
+	"targetname" "ca_front"
+	"target" "ca_out0"
+	"origin" "5995 210 1306"
+	"spawnflags" "2"
+	"wait" "60"
+	"points" "5"
+}
+{
+	"classname" "info_waypoint"
+	"targetname" "ca_out0"
+	"target" "ca_bomb"
+	"origin" "5700 2800 1269"
+	"spawnflags" "0"
+}
+{
+	"classname" "info_waypoint"
+	"targetname" "ca_bomb"
+	"target" "ca_back0"
+	"origin" "4415 4655 1750"
+	"spawnflags" "1"
+	"radius" "300"
+}
+{
+	"classname" "info_waypoint"
+	"targetname" "ca_back0"
+	"target" "ca_back1"
+	"origin" "5700 2800 1269"
+	"spawnflags" "0"
+}
+{
+	"classname" "info_waypoint"
+	"targetname" "ca_back1"
+	"origin" "5900 -2000 1299"
+	"spawnflags" "0"
+}
+{
+	"classname" "info_flight"
+	"name" "the Caproni sortie from Asolo"
+	"aerodrome" "Asolo"
+	"target" "ca_via0"
+	"aircraft" "caproni-ca3"
+	"count" "1"
+	"delay" "150"
+	"respawn" "300"
+}
+{
+	"classname" "info_waypoint"
+	"targetname" "sv_via0"
+	"target" "sv_front"
+	"origin" "5900 -2000 1299"
+	"spawnflags" "0"
+}
+{
+	"classname" "info_waypoint"
+	"targetname" "sv_front"
+	"target" "sv_bomb"
+	"origin" "5995 210 1306"
+	"spawnflags" "2"
+	"wait" "60"
+	"points" "5"
+}
+{
+	"classname" "info_waypoint"
+	"targetname" "sv_bomb"
+	"target" "sv_back0"
+	"origin" "7025 1935 1665"
+	"spawnflags" "1"
+	"radius" "300"
+}
+{
+	"classname" "info_waypoint"
+	"targetname" "sv_back0"
+	"origin" "5900 -2000 1299"
+	"spawnflags" "0"
+}
+{
+	"classname" "info_flight"
+	"name" "the SVA.5 sortie from Cornuda"
+	"aerodrome" "Cornuda"
+	"target" "sv_via0"
+	"aircraft" "ansaldo-sva5"
+	"count" "2"
+	"delay" "90"
+	"respawn" "300"
+}
+{
+	"classname" "info_waypoint"
+	"targetname" "go_front"
+	"target" "go_bomb"
+	"origin" "5995 210 1306"
+	"spawnflags" "2"
+	"wait" "60"
+	"points" "5"
+}
+{
+	"classname" "info_waypoint"
+	"targetname" "go_bomb"
+	"target" "go_back0"
+	"origin" "2875 -2195 1707"
+	"spawnflags" "1"
+	"radius" "300"
+}
+{
+	"classname" "info_waypoint"
+	"targetname" "go_back0"
+	"origin" "5900 -2000 1299"
+	"spawnflags" "0"
+}
+{
+	"classname" "info_flight"
+	"name" "the Gotha G.V sortie from Segusino"
+	"aerodrome" "Segusino"
+	"target" "go_front"
+	"aircraft" "gotha-g5"
+	"count" "2"
+	"delay" "150"
+	"respawn" "300"
+}
+{
+	"classname" "info_waypoint"
+	"targetname" "al_via0"
+	"target" "al_front"
+	"origin" "5700 2800 1269"
+	"spawnflags" "0"
+}
+{
+	"classname" "info_waypoint"
+	"targetname" "al_front"
+	"target" "al_out0"
+	"origin" "5995 210 1306"
+	"spawnflags" "2"
+	"wait" "60"
+	"points" "5"
+}
+{
+	"classname" "info_waypoint"
+	"targetname" "al_out0"
+	"target" "al_bomb"
+	"origin" "5900 -2000 1299"
+	"spawnflags" "0"
+}
+{
+	"classname" "info_waypoint"
+	"targetname" "al_bomb"
+	"target" "al_back0"
+	"origin" "-5450 -7965 1657"
+	"spawnflags" "1"
+	"radius" "300"
+}
+{
+	"classname" "info_waypoint"
+	"targetname" "al_back0"
+	"target" "al_back1"
+	"origin" "5900 -2000 1299"
+	"spawnflags" "0"
+}
+{
+	"classname" "info_waypoint"
+	"targetname" "al_back1"
+	"origin" "5700 2800 1269"
+	"spawnflags" "0"
+}
+{
+	"classname" "info_flight"
+	"name" "the Albatros C.III sortie from Quero"
+	"aerodrome" "Quero"
+	"target" "al_via0"
+	"aircraft" "albatros-c3"
+	"count" "2"
+	"delay" "210"
+	"respawn" "300"
+}
+
+
+// Imported from the parts that the scenario editor offers: the sun, the trees and the grass. They are this scenario's own.
+
+{
+	"intensity" "1.4"
+	"color" "1 0.95 0.85"
+	"target" "sun"
+	"origin" "0 0 4000"
+	"classname" "light_sun"
+}
+
+{
+	"targetname" "sun"
+	"origin" "0 0 0"
+	"classname" "info_null"
+}
+
+{
+	"classname" "info_landmark"
+	"name" "Monte Grappa"
+	"origin" "-5861 -600 1782"
+}
+
+{
+	"classname" "info_landmark"
+	"name" "Monte Tomba"
+	"origin" "1319 1476 870"
+}
+
+{
+	"classname" "info_landmark"
+	"name" "Monte Solarolo"
+	"origin" "-3554 4392 1596"
+}
+
+{
+	"classname" "info_landmark"
+	"name" "Piave"
+	"origin" "5997 3216 266"
+}
+
+{
+	"classname" "info_landmark"
+	"name" "Possagno"
+	"origin" "843 -2726 252"
+}
+
+{
+	"classname" "info_landmark"
+	"name" "Crespano"
+	"origin" "-2563 -5325 309"
+}
+
+{
+	"classname" "info_landmark"
+	"name" "Semonzo"
+	"origin" "-7293 -7664 202"
+}
+
+{
+	"classname" "info_landmark"
+	"name" "Pederobba"
+	"origin" "5625 278 229"
+}
+
+{
+	"seed" "1"
+	"height" "15 25"
+	"size" "20000 20000"
+	"density" "2.65"
+	"model" "models/mapobjects/trees/oak1/oak1.obj"
+	"origin" "0 0 2000"
+	"classname" "misc_vegetation"
+}
+
+{
+	"seed" "2"
+	"height" "15 25"
+	"size" "20000 20000"
+	"density" "2.65"
+	"model" "models/mapobjects/trees/oak2/oak2.obj"
+	"origin" "0 0 2000"
+	"classname" "misc_vegetation"
+}
+
+{
+	"seed" "3"
+	"height" "15 25"
+	"size" "20000 20000"
+	"density" "2.65"
+	"model" "models/mapobjects/trees/oak3/oak3.obj"
+	"origin" "0 0 2000"
+	"classname" "misc_vegetation"
+}
+
+{
+	"seed" "4"
+	"height" "15 25"
+	"size" "20000 20000"
+	"density" "2.65"
+	"model" "models/mapobjects/trees/oak4/oak4.obj"
+	"origin" "0 0 2000"
+	"classname" "misc_vegetation"
+}
+
+{
+	"seed" "5"
+	"height" "15 25"
+	"size" "20000 20000"
+	"density" "2"
+	"model" "models/mapobjects/trees/elm1/elm1.obj"
+	"origin" "0 0 2000"
+	"classname" "misc_vegetation"
+}
+
+{
+	"seed" "6"
+	"height" "15 25"
+	"size" "20000 20000"
+	"density" "2"
+	"model" "models/mapobjects/trees/elm2/elm2.obj"
+	"origin" "0 0 2000"
+	"classname" "misc_vegetation"
+}
+
+{
+	"seed" "7"
+	"height" "15 25"
+	"size" "20000 20000"
+	"density" "2.55"
+	"model" "models/mapobjects/trees/beech1/beech1.obj"
+	"origin" "0 0 2000"
+	"classname" "misc_vegetation"
+}
+
+{
+	"seed" "8"
+	"height" "15 25"
+	"size" "20000 20000"
+	"density" "2.55"
+	"model" "models/mapobjects/trees/beech2/beech2.obj"
+	"origin" "0 0 2000"
+	"classname" "misc_vegetation"
+}
+
+{
+	"seed" "9"
+	"height" "15 25"
+	"size" "20000 20000"
+	"density" "2.55"
+	"model" "models/mapobjects/trees/beech3/beech3.obj"
+	"origin" "0 0 2000"
+	"classname" "misc_vegetation"
+}
+
+{
+	"seed" "10"
+	"height" "15 25"
+	"size" "20000 20000"
+	"density" "2.35"
+	"model" "models/mapobjects/trees/poplar1/poplar1.obj"
+	"origin" "0 0 2000"
+	"classname" "misc_vegetation"
+}
+
+{
+	"seed" "11"
+	"height" "15 25"
+	"size" "20000 20000"
+	"density" "1.6"
+	"model" "models/mapobjects/trees/pine1/pine1.obj"
+	"origin" "0 0 2000"
+	"classname" "misc_vegetation"
+}
+
+{
+	"seed" "12"
+	"height" "15 25"
+	"size" "20000 20000"
+	"density" "1.6"
+	"model" "models/mapobjects/trees/pine2/pine2.obj"
+	"origin" "0 0 2000"
+	"classname" "misc_vegetation"
+}
+
+{
+	"seed" "13"
+	"height" "15 25"
+	"size" "20000 20000"
+	"density" "1.6"
+	"model" "models/mapobjects/trees/pine3/pine3.obj"
+	"origin" "0 0 2000"
+	"classname" "misc_vegetation"
+}
+
+{
+	"seed" "14"
+	"height" "15 25"
+	"size" "20000 20000"
+	"density" "1.6"
+	"model" "models/mapobjects/trees/pine4/pine4.obj"
+	"origin" "0 0 2000"
+	"classname" "misc_vegetation"
+}
+
+{
+	"seed" "15"
+	"height" "15 25"
+	"size" "20000 20000"
+	"density" "1.6"
+	"model" "models/mapobjects/trees/pine5/pine5.obj"
+	"origin" "0 0 2000"
+	"classname" "misc_vegetation"
+}
+
+{
+	"seed" "16"
+	"height" "15 25"
+	"size" "20000 20000"
+	"density" "1.6"
+	"model" "models/mapobjects/trees/pine6/pine6.obj"
+	"origin" "0 0 2000"
+	"classname" "misc_vegetation"
+}
+
+{
+	"seed" "17"
+	"height" "15 25"
+	"size" "20000 20000"
+	"density" "1.6"
+	"model" "models/mapobjects/trees/pine7/pine7.obj"
+	"origin" "0 0 2000"
+	"classname" "misc_vegetation"
+}
+
+{
+	"seed" "18"
+	"height" "15 25"
+	"size" "20000 20000"
+	"density" "1.6"
+	"model" "models/mapobjects/trees/pine8/pine8.obj"
+	"origin" "0 0 2000"
+	"classname" "misc_vegetation"
+}
+
+{
+	"seed" "19"
+	"height" "15 25"
+	"size" "20000 20000"
+	"density" "1.6"
+	"model" "models/mapobjects/trees/fir1/fir1.obj"
+	"origin" "0 0 2000"
+	"classname" "misc_vegetation"
+}
+
+{
+	"seed" "20"
+	"height" "15 25"
+	"size" "20000 20000"
+	"density" "1.6"
+	"model" "models/mapobjects/trees/fir2/fir2.obj"
+	"origin" "0 0 2000"
+	"classname" "misc_vegetation"
+}
+
+{
+	"seed" "1"
+	"radius" "300"
+	"spacing" "1.565"
+	"height" "0.3 0.75"
+	"size" "20000 20000"
+	"model" "models/mapobjects/grass/grass1/grass1.obj"
+	"origin" "0 0 2000"
+	"classname" "misc_grass"
+}
+
+{
+	"seed" "2"
+	"radius" "300"
+	"spacing" "1.565"
+	"height" "0.3 0.75"
+	"size" "20000 20000"
+	"model" "models/mapobjects/grass/grass2/grass2.obj"
+	"origin" "0 0 2000"
+	"classname" "misc_grass"
+}
+
+{
+	"seed" "3"
+	"radius" "300"
+	"spacing" "1.565"
+	"height" "0.3 0.75"
+	"size" "20000 20000"
+	"model" "models/mapobjects/grass/grass3/grass3.obj"
+	"origin" "0 0 2000"
+	"classname" "misc_grass"
+}
+
+// And the guns, from the part _guns.
+
+{
+	"classname" "func_artillery_team1"
+	"name" "Col Caprile battery"
+	"model" "models/mapobjects/artillery/field-howitzer/field-howitzer.obj"
+	"origin" "-8393 -388 1690"
+	"angle" "66"
+	"target" "col_caprile_battery_1"
+}
+{
+	"classname" "func_artillery_team1"
+	"model" "models/mapobjects/artillery/field-howitzer/field-howitzer.obj"
+	"origin" "-8374 -396 1690"
+	"angle" "66"
+	"target" "col_caprile_battery_4"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "col_caprile_battery_1"
+	"team" "col_caprile_battery"
+	"origin" "-7562 2250 1953"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "col_caprile_battery_2"
+	"team" "col_caprile_battery"
+	"origin" "-7452 2202 1909"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "col_caprile_battery_3"
+	"team" "col_caprile_battery"
+	"origin" "-7342 2153 1840"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "col_caprile_battery_4"
+	"team" "col_caprile_battery"
+	"origin" "-7232 2105 1784"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "col_caprile_battery_5"
+	"team" "col_caprile_battery"
+	"origin" "-7123 2057 1760"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "col_caprile_battery_6"
+	"team" "col_caprile_battery"
+	"origin" "-7013 2009 1757"
+}
+
+{
+	"classname" "func_artillery_team1"
+	"name" "Pertica heavy battery"
+	"model" "models/mapobjects/artillery/heavy-howitzer/heavy-howitzer.obj"
+	"origin" "-3321 695 1952"
+	"angle" "82"
+	"target" "pertica_heavy_battery_1"
+}
+{
+	"classname" "func_artillery_team1"
+	"model" "models/mapobjects/artillery/heavy-howitzer/heavy-howitzer.obj"
+	"origin" "-3301 693 1952"
+	"angle" "82"
+	"target" "pertica_heavy_battery_4"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "pertica_heavy_battery_1"
+	"team" "pertica_heavy_battery"
+	"origin" "-3337 2866 1742"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "pertica_heavy_battery_2"
+	"team" "pertica_heavy_battery"
+	"origin" "-3218 2850 1709"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "pertica_heavy_battery_3"
+	"team" "pertica_heavy_battery"
+	"origin" "-3099 2835 1694"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "pertica_heavy_battery_4"
+	"team" "pertica_heavy_battery"
+	"origin" "-2980 2819 1700"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "pertica_heavy_battery_5"
+	"team" "pertica_heavy_battery"
+	"origin" "-2862 2803 1717"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "pertica_heavy_battery_6"
+	"team" "pertica_heavy_battery"
+	"origin" "-2743 2788 1752"
+}
+
+{
+	"classname" "func_artillery_team1"
+	"name" "Pederobba battery"
+	"model" "models/mapobjects/artillery/field-howitzer/field-howitzer.obj"
+	"origin" "4022 -1059 702"
+	"angle" "79"
+	"target" "pederobba_battery_1"
+}
+{
+	"classname" "func_artillery_team1"
+	"model" "models/mapobjects/artillery/field-howitzer/field-howitzer.obj"
+	"origin" "4042 -1063 702"
+	"angle" "79"
+	"target" "pederobba_battery_4"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "pederobba_battery_1"
+	"team" "pederobba_battery"
+	"origin" "4037 715 933"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "pederobba_battery_2"
+	"team" "pederobba_battery"
+	"origin" "4155 694 914"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "pederobba_battery_3"
+	"team" "pederobba_battery"
+	"origin" "4273 673 920"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "pederobba_battery_4"
+	"team" "pederobba_battery"
+	"origin" "4391 651 882"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "pederobba_battery_5"
+	"team" "pederobba_battery"
+	"origin" "4510 630 823"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "pederobba_battery_6"
+	"team" "pederobba_battery"
+	"origin" "4628 609 821"
+}
+
+{
+	"classname" "func_artillery_team1"
+	"name" "Onigo heavy battery"
+	"model" "models/mapobjects/artillery/heavy-howitzer/heavy-howitzer.obj"
+	"origin" "4478 -2158 688"
+	"angle" "79"
+	"target" "onigo_heavy_battery_1"
+}
+{
+	"classname" "func_artillery_team1"
+	"model" "models/mapobjects/artillery/heavy-howitzer/heavy-howitzer.obj"
+	"origin" "4498 -2161 688"
+	"angle" "79"
+	"target" "onigo_heavy_battery_4"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "onigo_heavy_battery_1"
+	"team" "onigo_heavy_battery"
+	"origin" "4671 601 796"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "onigo_heavy_battery_2"
+	"team" "onigo_heavy_battery"
+	"origin" "4789 580 802"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "onigo_heavy_battery_3"
+	"team" "onigo_heavy_battery"
+	"origin" "4907 558 811"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "onigo_heavy_battery_4"
+	"team" "onigo_heavy_battery"
+	"origin" "5025 537 790"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "onigo_heavy_battery_5"
+	"team" "onigo_heavy_battery"
+	"origin" "5143 516 772"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "onigo_heavy_battery_6"
+	"team" "onigo_heavy_battery"
+	"origin" "5261 495 754"
+}
+
+{
+	"classname" "func_artillery_team2"
+	"name" "Cismon battery"
+	"model" "models/mapobjects/artillery/field-howitzer/field-howitzer.obj"
+	"origin" "-7098 3630 1891"
+	"angle" "246"
+	"target" "cismon_battery_1"
+}
+{
+	"classname" "func_artillery_team2"
+	"model" "models/mapobjects/artillery/field-howitzer/field-howitzer.obj"
+	"origin" "-7079 3622 1891"
+	"angle" "246"
+	"target" "cismon_battery_4"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "cismon_battery_1"
+	"team" "cismon_battery"
+	"origin" "-8076 2148 1737"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "cismon_battery_2"
+	"team" "cismon_battery"
+	"origin" "-7966 2099 1794"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "cismon_battery_3"
+	"team" "cismon_battery"
+	"origin" "-7856 2051 1847"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "cismon_battery_4"
+	"team" "cismon_battery"
+	"origin" "-7746 2003 1897"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "cismon_battery_5"
+	"team" "cismon_battery"
+	"origin" "-7636 1955 1944"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "cismon_battery_6"
+	"team" "cismon_battery"
+	"origin" "-7526 1907 1906"
+}
+
+{
+	"classname" "func_artillery_team2"
+	"name" "Schievenin heavy battery"
+	"model" "models/mapobjects/artillery/heavy-howitzer/heavy-howitzer.obj"
+	"origin" "-1417 5286 1691"
+	"angle" "262"
+	"target" "schievenin_heavy_battery_1"
+}
+{
+	"classname" "func_artillery_team2"
+	"model" "models/mapobjects/artillery/heavy-howitzer/heavy-howitzer.obj"
+	"origin" "-1397 5283 1691"
+	"angle" "262"
+	"target" "schievenin_heavy_battery_4"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "schievenin_heavy_battery_1"
+	"team" "schievenin_heavy_battery"
+	"origin" "-2100 2400 1786"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "schievenin_heavy_battery_2"
+	"team" "schievenin_heavy_battery"
+	"origin" "-1981 2385 1726"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "schievenin_heavy_battery_3"
+	"team" "schievenin_heavy_battery"
+	"origin" "-1862 2369 1663"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "schievenin_heavy_battery_4"
+	"team" "schievenin_heavy_battery"
+	"origin" "-1743 2353 1562"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "schievenin_heavy_battery_5"
+	"team" "schievenin_heavy_battery"
+	"origin" "-1624 2338 1508"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "schievenin_heavy_battery_6"
+	"team" "schievenin_heavy_battery"
+	"origin" "-1505 2322 1506"
+}
+
+{
+	"classname" "func_artillery_team2"
+	"name" "Alano battery"
+	"model" "models/mapobjects/artillery/field-howitzer/field-howitzer.obj"
+	"origin" "1404 2914 828"
+	"angle" "246"
+	"target" "alano_battery_1"
+}
+{
+	"classname" "func_artillery_team2"
+	"model" "models/mapobjects/artillery/field-howitzer/field-howitzer.obj"
+	"origin" "1423 2906 828"
+	"angle" "246"
+	"target" "alano_battery_4"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "alano_battery_1"
+	"team" "alano_battery"
+	"origin" "503 1618 1057"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "alano_battery_2"
+	"team" "alano_battery"
+	"origin" "612 1569 1028"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "alano_battery_3"
+	"team" "alano_battery"
+	"origin" "722 1521 1111"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "alano_battery_4"
+	"team" "alano_battery"
+	"origin" "832 1472 1180"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "alano_battery_5"
+	"team" "alano_battery"
+	"origin" "942 1423 1264"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "alano_battery_6"
+	"team" "alano_battery"
+	"origin" "1051 1375 1326"
+}
+
+{
+	"classname" "func_artillery_team2"
+	"name" "Fener heavy battery"
+	"model" "models/mapobjects/artillery/heavy-howitzer/heavy-howitzer.obj"
+	"origin" "5365 2762 673"
+	"angle" "259"
+	"target" "fener_heavy_battery_1"
+}
+{
+	"classname" "func_artillery_team2"
+	"model" "models/mapobjects/artillery/heavy-howitzer/heavy-howitzer.obj"
+	"origin" "5385 2759 673"
+	"angle" "259"
+	"target" "fener_heavy_battery_4"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "fener_heavy_battery_1"
+	"team" "fener_heavy_battery"
+	"origin" "4618 306 775"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "fener_heavy_battery_2"
+	"team" "fener_heavy_battery"
+	"origin" "4736 284 768"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "fener_heavy_battery_3"
+	"team" "fener_heavy_battery"
+	"origin" "4854 263 769"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "fener_heavy_battery_4"
+	"team" "fener_heavy_battery"
+	"origin" "4972 242 755"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "fener_heavy_battery_5"
+	"team" "fener_heavy_battery"
+	"origin" "5090 221 753"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "fener_heavy_battery_6"
+	"team" "fener_heavy_battery"
+	"origin" "5208 199 742"
+}
+
+
+{
+	"classname" "func_flak_team1"
+	"origin" "-4878 692 1936"
+	"angle" "106"
+}
+
+{
+	"classname" "func_flak_team1"
+	"origin" "301 1270 1118"
+	"angle" "66"
+}
+
+{
+	"classname" "func_flak_team1"
+	"origin" "6068 -513 694"
+	"angle" "79"
+}
+
+{
+	"classname" "func_machine_gun_nest_team1"
+	"origin" "-8915 2407 1448"
+	"angle" "66"
+}
+
+{
+	"classname" "func_machine_gun_nest_team1"
+	"origin" "-3388 2274 1763"
+	"angle" "106"
+}
+
+{
+	"classname" "func_machine_gun_nest_team1"
+	"origin" "1475 748 1247"
+	"angle" "72"
+}
+
+{
+	"classname" "func_machine_gun_nest_team1"
+	"origin" "7044 -570 697"
+	"angle" "66"
+}
+
+{
+	"classname" "func_flak_team2"
+	"origin" "-5688 2747 1626"
+	"angle" "286"
+}
+
+{
+	"classname" "func_flak_team2"
+	"origin" "746 2276 901"
+	"angle" "246"
+}
+
+{
+	"classname" "func_flak_team2"
+	"origin" "6513 828 706"
+	"angle" "259"
+}
+
+{
+	"classname" "func_machine_gun_nest_team2"
+	"origin" "-8439 2744 1608"
+	"angle" "246"
+}
+
+{
+	"classname" "func_machine_gun_nest_team2"
+	"origin" "-3584 2946 1842"
+	"angle" "286"
+}
+
+{
+	"classname" "func_machine_gun_nest_team2"
+	"origin" "1960 1645 1334"
+	"angle" "252"
+}
+
+{
+	"classname" "func_machine_gun_nest_team2"
+	"origin" "7367 161 658"
+	"angle" "246"
+}
