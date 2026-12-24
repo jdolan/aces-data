@@ -1029,56 +1029,56 @@ Closing two completes the objective; 20 objective points ends the match."
 {
 	"classname" "info_aircraft_spawn"
 	"target" "vert_galant"
-	"origin" "-6965.83 -1597.4 381"
+	"origin" "-6937.1 -1640.28 381"
 	"angles" "0 0 0"
 }
 
 {
 	"classname" "info_aircraft_spawn"
 	"target" "vert_galant"
-	"origin" "-6965.83 -1562.4 381"
+	"origin" "-6937.1 -1593.03 381"
 	"angles" "0 0 0"
 }
 
 {
 	"classname" "info_aircraft_spawn"
 	"target" "vert_galant"
-	"origin" "-6965.83 -1527.4 381"
+	"origin" "-6937.1 -1545.78 381"
 	"angles" "0 0 0"
 }
 
 {
 	"classname" "info_aircraft_spawn"
 	"target" "vert_galant"
-	"origin" "-6965.83 -1492.4 381"
+	"origin" "-6937.1 -1498.53 381"
 	"angles" "0 0 0"
 }
 
 {
 	"classname" "info_aircraft_spawn"
 	"target" "vert_galant"
-	"origin" "-6965.83 -1457.4 381"
+	"origin" "-6937.1 -1451.28 381"
 	"angles" "0 0 0"
 }
 
 {
 	"classname" "info_aircraft_spawn"
 	"target" "vert_galant"
-	"origin" "-6965.83 -1422.4 381"
+	"origin" "-6937.1 -1404.03 381"
 	"angles" "0 0 0"
 }
 
 {
 	"classname" "info_aircraft_spawn"
 	"target" "vert_galant"
-	"origin" "-6965.83 -1387.4 381"
+	"origin" "-6937.1 -1356.78 381"
 	"angles" "0 0 0"
 }
 
 {
 	"classname" "info_aircraft_spawn"
 	"target" "vert_galant"
-	"origin" "-6965.83 -1352.4 381"
+	"origin" "-6937.1 -1309.53 381"
 	"angles" "0 0 0"
 }
 
@@ -1101,56 +1101,56 @@ Closing two completes the objective; 20 objective points ends the match."
 {
 	"classname" "info_aircraft_spawn"
 	"target" "cartigny"
-	"origin" "5675.23 -7128.3 564"
+	"origin" "5646.5 -7171.18 564"
 	"angles" "0 180 0"
 }
 
 {
 	"classname" "info_aircraft_spawn"
 	"target" "cartigny"
-	"origin" "5675.23 -7093.3 564"
+	"origin" "5646.5 -7123.93 564"
 	"angles" "0 180 0"
 }
 
 {
 	"classname" "info_aircraft_spawn"
 	"target" "cartigny"
-	"origin" "5675.23 -7058.3 564"
+	"origin" "5646.5 -7076.68 564"
 	"angles" "0 180 0"
 }
 
 {
 	"classname" "info_aircraft_spawn"
 	"target" "cartigny"
-	"origin" "5675.23 -7023.3 564"
+	"origin" "5646.5 -7029.43 564"
 	"angles" "0 180 0"
 }
 
 {
 	"classname" "info_aircraft_spawn"
 	"target" "cartigny"
-	"origin" "5675.23 -6988.3 564"
+	"origin" "5646.5 -6982.18 564"
 	"angles" "0 180 0"
 }
 
 {
 	"classname" "info_aircraft_spawn"
 	"target" "cartigny"
-	"origin" "5675.23 -6953.3 564"
+	"origin" "5646.5 -6934.93 564"
 	"angles" "0 180 0"
 }
 
 {
 	"classname" "info_aircraft_spawn"
 	"target" "cartigny"
-	"origin" "5675.23 -6918.3 564"
+	"origin" "5646.5 -6887.68 564"
 	"angles" "0 180 0"
 }
 
 {
 	"classname" "info_aircraft_spawn"
 	"target" "cartigny"
-	"origin" "5675.23 -6883.3 564"
+	"origin" "5646.5 -6840.43 564"
 	"angles" "0 180 0"
 }
 

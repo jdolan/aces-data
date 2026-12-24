@@ -79,56 +79,56 @@ Each minute held scores 5 objective points. Ten minutes completes the objective.
 {
 	"classname" "info_aircraft_spawn"
 	"target" "bertangles"
-	"origin" "-7150.23 3196 526.14"
+	"origin" "-7121.5 3153.12 526.14"
 	"angles" "0 0 0"
 }
 
 {
 	"classname" "info_aircraft_spawn"
 	"target" "bertangles"
-	"origin" "-7150.23 3231 526.14"
+	"origin" "-7121.5 3200.38 526.14"
 	"angles" "0 0 0"
 }
 
 {
 	"classname" "info_aircraft_spawn"
 	"target" "bertangles"
-	"origin" "-7150.23 3266 526.14"
+	"origin" "-7121.5 3247.62 526.14"
 	"angles" "0 0 0"
 }
 
 {
 	"classname" "info_aircraft_spawn"
 	"target" "bertangles"
-	"origin" "-7150.23 3301 526.14"
+	"origin" "-7121.5 3294.88 526.14"
 	"angles" "0 0 0"
 }
 
 {
 	"classname" "info_aircraft_spawn"
 	"target" "bertangles"
-	"origin" "-7150.23 3336 526.14"
+	"origin" "-7121.5 3342.12 526.14"
 	"angles" "0 0 0"
 }
 
 {
 	"classname" "info_aircraft_spawn"
 	"target" "bertangles"
-	"origin" "-7150.23 3371 526.14"
+	"origin" "-7121.5 3389.38 526.14"
 	"angles" "0 0 0"
 }
 
 {
 	"classname" "info_aircraft_spawn"
 	"target" "bertangles"
-	"origin" "-7150.23 3406 526.14"
+	"origin" "-7121.5 3436.62 526.14"
 	"angles" "0 0 0"
 }
 
 {
 	"classname" "info_aircraft_spawn"
 	"target" "bertangles"
-	"origin" "-7150.23 3441 526.14"
+	"origin" "-7121.5 3483.88 526.14"
 	"angles" "0 0 0"
 }
 
@@ -215,56 +215,56 @@ Each minute held scores 5 objective points. Ten minutes completes the objective.
 {
 	"classname" "info_aircraft_spawn"
 	"target" "cappy"
-	"origin" "6965.83 1168 423.94"
+	"origin" "6937.1 1125.12 423.94"
 	"angles" "0 180 0"
 }
 
 {
 	"classname" "info_aircraft_spawn"
 	"target" "cappy"
-	"origin" "6965.83 1203 423.94"
+	"origin" "6937.1 1172.38 423.94"
 	"angles" "0 180 0"
 }
 
 {
 	"classname" "info_aircraft_spawn"
 	"target" "cappy"
-	"origin" "6965.83 1238 423.94"
+	"origin" "6937.1 1219.62 423.94"
 	"angles" "0 180 0"
 }
 
 {
 	"classname" "info_aircraft_spawn"
 	"target" "cappy"
-	"origin" "6965.83 1273 423.94"
+	"origin" "6937.1 1266.88 423.94"
 	"angles" "0 180 0"
 }
 
 {
 	"classname" "info_aircraft_spawn"
 	"target" "cappy"
-	"origin" "6965.83 1308 423.94"
+	"origin" "6937.1 1314.12 423.94"
 	"angles" "0 180 0"
 }
 
 {
 	"classname" "info_aircraft_spawn"
 	"target" "cappy"
-	"origin" "6965.83 1343 423.94"
+	"origin" "6937.1 1361.38 423.94"
 	"angles" "0 180 0"
 }
 
 {
 	"classname" "info_aircraft_spawn"
 	"target" "cappy"
-	"origin" "6965.83 1378 423.94"
+	"origin" "6937.1 1408.62 423.94"
 	"angles" "0 180 0"
 }
 
 {
 	"classname" "info_aircraft_spawn"
 	"target" "cappy"
-	"origin" "6965.83 1413 423.94"
+	"origin" "6937.1 1455.88 423.94"
 	"angles" "0 180 0"
 }
 
@@ -1134,56 +1134,56 @@ Each minute held scores 5 objective points. Ten minutes completes the objective.
 {
 	"classname" "info_aircraft_spawn"
 	"target" "vert_galant"
-	"origin" "-6965.83 -1597.4 381"
+	"origin" "-6937.1 -1640.28 381"
 	"angles" "0 0 0"
 }
 
 {
 	"classname" "info_aircraft_spawn"
 	"target" "vert_galant"
-	"origin" "-6965.83 -1562.4 381"
+	"origin" "-6937.1 -1593.03 381"
 	"angles" "0 0 0"
 }
 
 {
 	"classname" "info_aircraft_spawn"
 	"target" "vert_galant"
-	"origin" "-6965.83 -1527.4 381"
+	"origin" "-6937.1 -1545.78 381"
 	"angles" "0 0 0"
 }
 
 {
 	"classname" "info_aircraft_spawn"
 	"target" "vert_galant"
-	"origin" "-6965.83 -1492.4 381"
+	"origin" "-6937.1 -1498.53 381"
 	"angles" "0 0 0"
 }
 
 {
 	"classname" "info_aircraft_spawn"
 	"target" "vert_galant"
-	"origin" "-6965.83 -1457.4 381"
+	"origin" "-6937.1 -1451.28 381"
 	"angles" "0 0 0"
 }
 
 {
 	"classname" "info_aircraft_spawn"
 	"target" "vert_galant"
-	"origin" "-6965.83 -1422.4 381"
+	"origin" "-6937.1 -1404.03 381"
 	"angles" "0 0 0"
 }
 
 {
 	"classname" "info_aircraft_spawn"
 	"target" "vert_galant"
-	"origin" "-6965.83 -1387.4 381"
+	"origin" "-6937.1 -1356.78 381"
 	"angles" "0 0 0"
 }
 
 {
 	"classname" "info_aircraft_spawn"
 	"target" "vert_galant"
-	"origin" "-6965.83 -1352.4 381"
+	"origin" "-6937.1 -1309.53 381"
 	"angles" "0 0 0"
 }
 
@@ -1206,56 +1206,56 @@ Each minute held scores 5 objective points. Ten minutes completes the objective.
 {
 	"classname" "info_aircraft_spawn"
 	"target" "peronne"
-	"origin" "4937.83 -3441 365"
+	"origin" "4909.1 -3483.88 365"
 	"angles" "0 180 0"
 }
 
 {
 	"classname" "info_aircraft_spawn"
 	"target" "peronne"
-	"origin" "4937.83 -3406 365"
+	"origin" "4909.1 -3436.62 365"
 	"angles" "0 180 0"
 }
 
 {
 	"classname" "info_aircraft_spawn"
 	"target" "peronne"
-	"origin" "4937.83 -3371 365"
+	"origin" "4909.1 -3389.38 365"
 	"angles" "0 180 0"
 }
 
 {
 	"classname" "info_aircraft_spawn"
 	"target" "peronne"
-	"origin" "4937.83 -3336 365"
+	"origin" "4909.1 -3342.12 365"
 	"angles" "0 180 0"
 }
 
 {
 	"classname" "info_aircraft_spawn"
 	"target" "peronne"
-	"origin" "4937.83 -3301 365"
+	"origin" "4909.1 -3294.88 365"
 	"angles" "0 180 0"
 }
 
 {
 	"classname" "info_aircraft_spawn"
 	"target" "peronne"
-	"origin" "4937.83 -3266 365"
+	"origin" "4909.1 -3247.62 365"
 	"angles" "0 180 0"
 }
 
 {
 	"classname" "info_aircraft_spawn"
 	"target" "peronne"
-	"origin" "4937.83 -3231 365"
+	"origin" "4909.1 -3200.38 365"
 	"angles" "0 180 0"
 }
 
 {
 	"classname" "info_aircraft_spawn"
 	"target" "peronne"
-	"origin" "4937.83 -3196 365"
+	"origin" "4909.1 -3153.12 365"
 	"angles" "0 180 0"
 }
 
