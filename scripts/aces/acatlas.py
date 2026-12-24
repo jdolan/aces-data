@@ -351,7 +351,8 @@ def write_obj(path, name, tris, uv, origin, comment):
     for k, t in enumerate(tris):
         by_material[t.material].append(k)
     for material in sorted(by_material):
-        faces.append('usemtl aircraft/%s/%s' % (name, material))
+        # a material of the aircraft's own, or a shared one's path, as woods/spruce
+        faces.append('usemtl %s' % (material if '/' in material else 'aircraft/%s/%s' % (name, material)))
         for k in by_material[material]:
             t = tris[k]
             corner = []
@@ -380,7 +381,7 @@ def read_obj(path, origin=(0, 0, 0)):
             x, z, y = (float(a) for a in rest.split())
             vn.append(np.array([x, y, z]))
         elif key == 'usemtl':
-            material = rest.split('/')[-1]
+            material = rest.split('/', 2)[2] if rest.startswith('aircraft/') else rest
         elif key == 'f':
             c = [tuple(int(i) - 1 for i in s.split('/')) for s in rest.split()]
             c = [c[0], c[2], c[1]]

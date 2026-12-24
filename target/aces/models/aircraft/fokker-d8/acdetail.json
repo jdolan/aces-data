@@ -9,18 +9,27 @@
   },
   "specularity": 2.25
  },
- "fuselage": {
+ "fabric": {
   "classes": {
-   "lacquer": 0.0043,
-   "linen": 0.2669,
-   "paint": 0.164,
-   "rubber": 0.0227,
-   "steel": 0.0407,
-   "wood": 0.0937
+   "linen": 0.5353
   },
   "default": {
-   "gloss_median": 21.5,
-   "spec_mean": 0.175
+   "gloss_median": 15.3,
+   "spec_mean": 0.104
+  },
+  "specularity": 2.25
+ },
+ "fuselage": {
+  "classes": {
+   "linen": 0.1111,
+   "paint": 0.2392,
+   "rubber": 0.033,
+   "steel": 0.044,
+   "wood": 0.1434
+  },
+  "default": {
+   "gloss_median": 48.5,
+   "spec_mean": 0.198
   },
   "specularity": 3.25
  },
@@ -58,14 +67,14 @@
  },
  "tail": {
   "classes": {
-   "linen": 0.5084
+   "linen": 0.4777
   },
   "default": {
-   "gloss_median": 14.9,
+   "gloss_median": 15.1,
    "spec_mean": 0.103
   },
   "jasta6": {
-   "gloss_median": 14.9,
+   "gloss_median": 15.1,
    "spec_mean": 0.103
   },
   "specularity": 1.25

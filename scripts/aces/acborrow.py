@@ -18,6 +18,12 @@ from rewood import MODELS, read_obj, write_obj
 # Each aircraft's borrowings: the donor, its instrument's material, where its dial's middle goes, in the OBJ's
 # axes (nose, up, left), and its size beside the donor's.
 BORROWED = {
+    # The Fokker E.III's airspeed dial and tachometer, German as the D.VIII's, on the board that its converter
+    # hangs under the decking.
+    'fokker-d8': [
+        dict(donor='fokker-e3', material='asi', at=(1.183, 0.428, -0.065), scale=0.8),
+        dict(donor='fokker-e3', material='tach', at=(1.183, 0.428, 0.065), scale=0.8),
+    ],
     # The Caudron G.3's airspeed dial and tachometer, French as the SPAD's own, at the ends of its board.
     'spad-s7': [
         dict(donor='caudron-g3', material='asi', at=(1.605, 0.545, -0.236), scale=0.82),
