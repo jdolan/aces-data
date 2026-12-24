@@ -40,8 +40,8 @@ PROUD = 0.006                       # how far a dial's face stands aft of it
 AIRCRAFT = {
     'caudron-g3': dict(x=1.47, foot=0.412, stations=(1.40, 1.44, 1.455), panel=(0.165, 0.835, 0.04),
                        row=0.785, size=0.55, dials=(('alt', 0.105), ('tach', 0.0), ('asi', -0.105))),
-    'caudron-g4': dict(x=1.72, foot=0.385, stations=(1.72,), row=0.48, size=1.0,
-                       dials=(('alt', 0.17), ('tach', 0.0), ('asi', -0.17))),
+    'caudron-g4': dict(x=1.72, foot=0.43, stations=(1.72,), row=0.56, size=0.8,
+                       dials=(('alt', 0.15), ('tach', 0.0), ('asi', -0.15))),
 }
 
 DIAL_MAT = """{

@@ -1,6 +1,6 @@
 """The Caudron G.4: what each of its parts is made of, and how each looks. See acsurfaces.py."""
 from acmaterials import G4_LOWER, G4_UPPER
-from common import CLASSES, RIDGE, COAMING
+from common import CLASSES, COAMING, ridge
 
 AIRCRAFT = 'caudron-g4'
 
@@ -8,6 +8,12 @@ AIRCRAFT = 'caudron-g4'
 # the change the maps make to the wings at 0.099 of their brightness at 1; this brings it to about
 # 0.17, the D.IV's (the D.VII's is 0.19). See LIVERIES.md.
 ROUGHNESS = 2
+
+# The ribs: the Albatros D.III's (common.ridge, which draws them as the D.IV's and eases them where they stand
+# closer than 0.30 m), softened a little, and the tail's more: Jay found the tailplane's and the rudders' too
+# strong, the rudders' most, whose ribs are 0.2 m apart.
+SOFT = 0.85
+TAIL = 0.7
 
 # FGAddon's Caudron-G4/Models, converted as target/aces/docs/models-caudron-g4.txt says (from a copy of
 # g4.ac with its fabric made opaque; its UVs are the original's). The engines' turned cylinder blocks
@@ -23,6 +29,8 @@ DROPS = [r'^g4/(freins|aileH|aileB|propblur[DG]|propdisc[DG])$', r'^rhone[^/]*/m
 SKINS = {
     'texture': dict(
         source='texture.png', material='aircraft/caudron-g4/texture', diffuse=SOURCE + '/texture.png',
+        # struts.py and finishes.py have moved its struts and cowls onto the shared spruce and aluminium
+        rewooded=True,
         rules=[
             (r'tissus[BH]?$|/(derivecouvre|dir[DG]couvre[EI])$', 'ribbed'),
             (r'/fuselage$', 'fabric'),
@@ -34,12 +42,12 @@ SKINS = {
         # The livery paints no ribs: they are drawn from the model, at the stations of the wings' own
         # ribs (acmaterials.py's) and at acmaterials.py's spacings on the tail.
         ribs=[
-            dict(RIDGE, name='upper wing', objects=r'/(ailetissusH|aileron[DG]tissus)$', span='z', mirror=True,
+            ridge(ROUGHNESS, SOFT, name='upper wing', objects=r'/(ailetissusH|aileron[DG]tissus)$', span='z', mirror=True,
                  stations=G4_UPPER),
-            dict(RIDGE, name='lower wing', objects=r'/ailetissusB$', span='z', mirror=True, stations=G4_LOWER),
-            dict(RIDGE, name='tailplane and elevator', objects=r'/proftissus$', span='z', mirror=True,
+            ridge(ROUGHNESS, SOFT, name='lower wing', objects=r'/ailetissusB$', span='z', mirror=True, stations=G4_LOWER),
+            ridge(ROUGHNESS, TAIL, name='tailplane and elevator', objects=r'/proftissus$', span='z', mirror=True,
                  spacing=0.29, offset=0.268),
-            dict(RIDGE, name='fins and rudders', objects=r'/(derivetissus|derivecouvre|dir[DG]couvre[EI])$', span='y',
+            ridge(ROUGHNESS, TAIL, name='fins and rudders', objects=r'/(derivetissus|derivecouvre|dir[DG]couvre[EI])$', span='y',
                  spacing=0.2, offset=0.0),
         ],
     ),
@@ -58,4 +66,6 @@ MATERIALS = [
     (r'engine', dict(hardness=3.0, specularity=2.0)),
     (r'.*glass.*', dict(hardness=3.0, specularity=6.0)),
     COAMING,
+    # the bulkhead's pine and its dials (bulkhead.py), whose .mat files are its own
+    (r'bulkhead|board_.*', {}),
 ]
