@@ -22,24 +22,24 @@
 {
 	tier 1915
 	name cappy
-	scenario summer-1915
+	scenario multiplayer-summer-1915
 	ai "Hawker Boelcke Rees Immelmann McCudden Wintgens Navarre Frankl Nungesser Althaus Guynemer Berthold Fonck Bernert"
 }
 {
 	tier 1917
 	name cappy
-	scenario autumn-1917
+	scenario multiplayer-autumn-1917
 	ai "Fonck Richthofen McCudden Voss Mannock Lothar Bishop Udet Barker Jacobs Brown Schleich Collishaw Mueller"
 }
 {
 	tier 1917
 	name cappy
-	scenario winter-1917
+	scenario multiplayer-winter-1917
 	ai "McCudden Richthofen Nungesser Udet Fonck Mueller Madon Schleich Baracca Lothar Mannock Baeumer Alexander Jacobs"
 }
 {
 	tier 1918
 	name cappy
-	scenario night-1918
+	scenario multiplayer-night-1918
 	ai "Barker Udet Fonck Jacobs Rickenbacker Baeumer Luke Degelow Collishaw Hantelmann Kindley Becker Beauchamp-Proctor Goering"
 }
