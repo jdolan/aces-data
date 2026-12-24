@@ -8,7 +8,9 @@
   // mass: 43,000 kg, with 2,440 kg of bombs: the full payload of 27,721 kg floats it only at sea level, and they burnt fuel
   // and dropped ballast to reach their 3 to 4 km; the 7,600 kg of bombs was for short, low raids.
   "mass": 42980,
-  "emptyMass": 36150,
+  // Empty 36,150 kg as published, and 504 kg of water ballast, which stands for the 700 l of its 3,900 l of fuel that the game cannot
+  // count (fuel is carried in decilitres, in 16 bits): its raiding mass is what it was.
+  "emptyMass": 36654,
   "crew": 17,
   "bullets": 5000,
   "bombLoads": [
@@ -19,7 +21,8 @@
   "bounds": { "mins": [-99, -11.95, -12.5], "maxs": [99, 11.95, 12.5] },
   "engine": "maybach-hslu",
   "power": 1074,
-  "fuel": 3900,
+  // 3,900 l published; the game counts no more than 3,276 (see emptyMass)
+  "fuel": 3200,
   // 103 km/h (28.6 m/s) of L 30, 100.6 (27.9) for the class. Never exceed ESTIMATED. Ceiling 3,900 m: its maximum altitude.
   "maxSpeed": 28,
   "ceiling": 3900,
