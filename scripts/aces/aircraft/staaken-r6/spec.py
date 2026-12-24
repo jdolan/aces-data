@@ -58,6 +58,9 @@ UPPER_Z = 3.0
 COWL_X = 99.0
 WING_Y = 1.0                # a marking farther out than this is on a wing
 
+# The crosses' black lies in the plane of their white, which it would flicker against: it stands 3 mm proud.
+PROUD = {'#0e0e12': 0.003}
+
 # The nacelles are sheet metal.
 PAINTED = {'rvi_nac_': 'cowl'}
 

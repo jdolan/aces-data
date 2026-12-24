@@ -145,7 +145,7 @@
    "classes": {
     "fabric": {
      "spec_mean": 0.177,
-     "texels": 1250153,
+     "texels": 1251026,
      "tilt_mean": 1.12,
      "tilt_p95": 2.48
     },
@@ -206,9 +206,9 @@
    "classes": {
     "ribbed": {
      "spec_mean": 0.173,
-     "texels": 441017,
-     "tilt_mean": 5.13,
-     "tilt_p95": 24.17
+     "texels": 442050,
+     "tilt_mean": 5.14,
+     "tilt_p95": 24.15
     }
    },
    "source": "tail.jpg"
@@ -217,7 +217,7 @@
    "classes": {
     "ribbed": {
      "spec_mean": 0.178,
-     "texels": 1734818,
+     "texels": 1733955,
      "tilt_mean": 6.37,
      "tilt_p95": 22.9
     }

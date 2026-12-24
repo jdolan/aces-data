@@ -540,6 +540,9 @@ def main():
 
     glb = Glb(os.path.join(SOURCES, spec.SOURCE))
     P, N, U, label, piece = cut(*read_source(glb), spec)
+    # faces that lie in the very plane of others, to flicker against them, stand proud of them (spec.PROUD)
+    for shade, proud in getattr(spec, 'PROUD', {}).items():
+        P[label == shade] += proud * N[label == shade]
     role, parts = assign(P, label, piece, spec)
     P, N, U, label, piece, role = line(P, N, U, label, piece, role, spec)
     # the model stands on its wheels and skid, nose up: levelled, its thrust line along x
