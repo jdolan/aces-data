@@ -52,6 +52,7 @@
     { "zone": "engine", "mins": [-61, -10, -10], "maxs": [-59, -8, -8] },
     { "zone": "elevator", "mins": [-99, -12, -2], "maxs": [-80, 12, 2] },
     { "zone": "rudder", "mins": [-99, -2, 2], "maxs": [-80, 2, 12.5] },
-    { "zone": "airframe", "mins": [-99, -11.95, -11.95], "maxs": [99, 11.95, 11.95] }
+    // its hull, one box of the whole of it, which the damage cuts into eight sections along its length by `bounds`
+    { "zone": "gas", "mins": [-99, -11.95, -11.95], "maxs": [99, 11.95, 11.95] }
   ]
 }
