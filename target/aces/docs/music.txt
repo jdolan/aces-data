@@ -1,4 +1,5 @@
-The music of Aces: a menu track and the in-match playlist, all in music/aces/. Each but Preußens Gloria is a
+The music of Aces: a menu track, in music/aces/, and each team's marches, in music/aces/entente/ and
+music/aces/central/. Each but Preußens Gloria is a
 recording by a band of the United States armed forces of a march in the public domain, a work of the United
 States federal government, in the public domain in the United States (17 U.S.C. 105). None of those needs
 attribution; the performers are credited here as a courtesy.
@@ -12,51 +13,51 @@ hands-across-the-sea.ogg, the menu track
   2018. -19.3 LUFS.
   https://commons.wikimedia.org/wiki/File:Sousa's_%22Hands_Across_The_Sea%22_-_United_States_Marine_Band_(2018).ogg
 
-radetzky-march.ogg
+central/radetzky-march.ogg
   Radetzky March, Johann Strauss the Elder (1848). The United States Marine Band, 1992, from the album
   "Sound Off!". -22.2 LUFS.
   https://commons.wikimedia.org/wiki/File:Radetzky_March.ogg
 
-columbias-pride.ogg
+entente/columbias-pride.ogg
   Columbia's Pride, John Philip Sousa (1914). The United States Marine Band, directed by Col. Jason K.
   Fettig, 2018. -19.0 LUFS.
   https://commons.wikimedia.org/wiki/File:%22Columbia's_Pride%22_(1914)_by_John_Philip_Sousa,_performed_by_the_U.S._Marine_Band_directed_by_Col._Jason_K._Fettig.ogg
 
-bullets-and-bayonets.ogg
+entente/bullets-and-bayonets.ogg
   Bullets and Bayonets, John Philip Sousa (1918). The United States Marine Band, January 2009. -18.0 LUFS.
   https://commons.wikimedia.org/wiki/File:Bullets_and_Bayonets_-_U.S._Marine_Band.ogg
 
-sabre-and-spurs.ogg
+entente/sabre-and-spurs.ogg
   Sabre and Spurs, John Philip Sousa (1918). The United States Marine Band, 1989. -17.6 LUFS.
   https://commons.wikimedia.org/wiki/File:Sabre_and_Spurs_-_U.S._Marine_Band.ogg
 
-the-united-states-field-artillery.ogg
+entente/the-united-states-field-artillery.ogg
   The United States Field Artillery, John Philip Sousa (1917). The United States Marine Band, 2004 (the
   year in the file's tags). -17.8 LUFS.
   https://commons.wikimedia.org/wiki/File:The_United_States_Field_Artillery_-_U.S._Marine_Band.ogg
 
-the-pathfinder-of-panama.ogg
+entente/the-pathfinder-of-panama.ogg
   The Pathfinder of Panama, John Philip Sousa (1915). The United States Marine Band, 2018. -18.8 LUFS.
   https://commons.wikimedia.org/wiki/File:Sousa's_%22The_Pathfinder_of_Panama%22_-_United_States_Marine_Band_(2018).ogg
 
-florentiner-marsch.ogg
+central/florentiner-marsch.ogg
   Florentiner Marsch, Julius Fucik (1907). The United States Navy Band, 2006, from the album "World Class
   Marches". -18.4 LUFS.
   https://commons.wikimedia.org/wiki/File:Florentiner_March,_performed_by_the_United_States_Navy_Band.wav
 
-under-the-double-eagle.ogg
+central/under-the-double-eagle.ogg
   Under the Double Eagle, Josef Franz Wagner (1893). The United States Navy Band, 2006. -18.0 LUFS.
   https://commons.wikimedia.org/wiki/File:%22Under_the_Double_Eagle%22,_performed_by_the_United_States_Navy_Band.wav
 
-yorckscher-marsch.ogg
+central/yorckscher-marsch.ogg
   Yorckscher Marsch, Ludwig van Beethoven (1809). The United States Marine Band, directed by Capt. Michelle
   A. Rakers, 2007. -16.7 LUFS, with peaks at full scale, so its loudest, 0.004% of its samples, are limited.
   https://commons.wikimedia.org/wiki/File:Yorckscher_Marsch_-_U.S._Marine_Band.ogg
 
-preussens-gloria.ogg
+central/preussens-gloria.ogg
   Preußens Gloria, Johann Gottfried Piefke (1871). The Großes Odeon-Orchester, Odeon O-2246 b, 1927, from
   Wikimedia Commons. -18.0 LUFS; the needle noise at its ends is trimmed.
   https://commons.wikimedia.org/wiki/File:Preu%C3%9Fens_Gloria.wav
 
-The ten marches other than the menu track are the in-match playlist, which a level that names no music of
-its own plays, shuffled.
+A level that names no music of its own has four of each team's marches, shuffled, and a pilot hears only their
+own team's; a spectator hears both. The Entente's are American, and the Central Powers' German and Austrian.
