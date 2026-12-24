@@ -42,14 +42,19 @@ RECIPES = {
 
 
 def painted_wood(skin, uv):
-    """Whether the skin's colour at a face's middle is wood's: an orange or a brown, not too dark."""
+    """Whether the skin's colour at a face's middle is wood's."""
+    return bool(wood_at(skin, np.mean(uv, axis=0)[None])[0])
+
+
+def wood_at(skin, uv):
+    """Whether the skin's colour at each texture coordinate (n, 2) is wood's: an orange or a brown, not too
+    dark."""
     h, w = skin.shape[:2]
-    u, t = np.mean(uv, axis=0)
-    r, g, b = skin[int((1 - t % 1) * h) % h, int((u % 1) * w) % w] / 255.0
-    hi, lo = max(r, g, b), min(r, g, b)
-    if hi < 0.2 or hi - lo < 0.4 * hi or hi != r:
-        return False
-    return 12 <= 60 * (g - b) / (hi - lo) <= 45
+    rgb = skin[((1 - uv[:, 1] % 1) * h).astype(int) % h, ((uv[:, 0] % 1) * w).astype(int) % w].astype(float) / 255
+    r, g, b = rgb.T
+    hi, lo = rgb.max(1), rgb.min(1)
+    hue = 60 * (g - b) / np.maximum(hi - lo, 1e-6)
+    return (hi >= 0.2) & (hi - lo >= 0.4 * hi) & (hi == r) & (hue >= 12) & (hue <= 45)
 
 
 def pieces(faces, v):
@@ -103,19 +108,92 @@ def lengths(p):
 
 
 def struts(faces, v, vt, skin):
-    """Which of the faces, by index, are wood on struts: pieces over 25 cm long and under 8 cm across, four
-    times as long as they are across, that the skin mostly paints as wood. Its bindings of tape and its
-    fittings, which it paints otherwise, stay on the skin."""
-    chosen = []
+    """The struts among the faces: pieces over 25 cm long and under 8 cm across, four times as long as they
+    are across, that the skin paints mostly as wood. Each as (its faces, by index, its middle, its axis, and
+    the bands along it, [(from, to)] in metres from its middle, that the skin paints otherwise: its bindings
+    of tape and its fittings)."""
+    found = []
+    steps = 80          # a strut's faces are up to half a metre long, and its bindings a few centimetres
+    bary = np.array([(a, b, steps - a - b) for a in range(steps + 1) for b in range(steps + 1 - a)], float) / steps
     for part in pieces(faces, v):
         p = np.array([v[int(c.split('/')[0]) - 1] for i in part for c in faces[i]])
-        extent = lengths(p)[2]
+        _, axes, extent = lengths(p)
         if not (extent[0] > 0.25 and extent[1] < 0.08 and extent[0] > 4 * extent[1]):
             continue
-        wood = [i for i in part if painted_wood(skin, [vt[int(c.split('/')[1]) - 1] for c in faces[i]])]
-        if len(wood) >= 0.8 * len(part):
-            chosen += wood
-    return chosen
+        middle, axis = p.mean(0), axes[0]
+        along, wood = [], []
+        for i in part:
+            corners = [c.split('/') for c in faces[i]]
+            for k in range(1, len(corners) - 1):
+                tri = [corners[0], corners[k], corners[k + 1]]
+                q = bary @ np.array([v[int(c[0]) - 1] for c in tri])
+                along.append((q - middle) @ axis)
+                wood.append(wood_at(skin, bary @ np.array([vt[int(c[1]) - 1] for c in tri])))
+        along, wood = np.concatenate(along), np.concatenate(wood)
+        if wood.mean() < 0.8:
+            continue
+        # by the centimetre along it, where the paint is mostly not wood, for 2 cm or more
+        first = along.min()
+        at = ((along - first) / 0.01).astype(int)
+        count = np.bincount(at)
+        share = np.bincount(at, weights=wood) / np.maximum(count, 1)
+        share = np.interp(np.arange(len(count)), np.nonzero(count)[0], share[count > 0])
+        other = share < 0.5
+        bands, start = [], None
+        for k, o in enumerate(np.append(other, False)):
+            if o and start is None:
+                start = k
+            elif not o and start is not None:
+                if k - start >= 2:
+                    bands.append((first + start * 0.01, first + k * 0.01))
+                start = None
+        found.append((part, middle, axis, bands))
+    return found
+
+
+def cut(corners, plane):
+    """A face's corners, each a row of position, texture coordinate, normal and grey, split where plane(row)
+    is zero: its triangles on each side."""
+    d = np.array([plane(c) for c in corners])
+    out = []
+    for keep in (1, -1):
+        poly = []
+        for i in range(len(corners)):
+            j = (i + 1) % len(corners)
+            if keep * d[i] >= 0:
+                poly.append(corners[i])
+            if d[i] * d[j] < 0:
+                poly.append(corners[i] + (corners[j] - corners[i]) * (d[i] / (d[i] - d[j])))
+        out += [np.array([poly[0], poly[m], poly[m + 1]]) for m in range(1, len(poly) - 1)]
+    return out
+
+
+def unbind(faces, part, middle, axis, bands, v, vt, vn, greys, add):
+    """A strut's faces cut at its bands' ends: (its wood's faces, those of its bands), each a list of corner
+    strings, `add` giving the new corners their indices."""
+    wood, bound = [], []
+    edges = [e for band in bands for e in band]
+    for i in part:
+        corners = [c.split('/') for c in faces[i]]
+        row = [np.concatenate([v[int(c[0]) - 1], vt[int(c[1]) - 1], vn[int(c[2]) - 1], greys[int(c[0]) - 1]])
+               for c in corners]
+        tris = [np.array([row[0], row[k], row[k + 1]]) for k in range(1, len(row) - 1)]
+        whole = True
+        for edge in edges:
+            after = []
+            for t in tris:
+                d = (t[:, :3] - middle) @ axis - edge
+                if d.max() > 1e-4 and d.min() < -1e-4:
+                    after += cut(t, lambda c: (c[:3] - middle) @ axis - edge)
+                    whole = False
+                else:
+                    after.append(t)
+            tris = after
+        for t in tris:
+            at = (t[:, :3].mean(0) - middle) @ axis
+            target = bound if any(a <= at <= b for a, b in bands) else wood
+            target.append(faces[i] if whole else [add(c) for c in t])
+    return wood, bound
 
 
 def wrap(faces, v, rng):
@@ -148,38 +226,60 @@ def rewood(path, name, moved):
     """Moves the faces that the aircraft's rules choose in one OBJ, and counts them in `moved`."""
     body, rest = read_obj(path)
     v = np.array([[float(a) for a in s.split()[1:4]] for s in body if s.startswith('v ')])
+    greys = np.array([[float(a) for a in s.split()[4:]] for s in body if s.startswith('v ')])
     vt = [[float(a) for a in s.split()[1:3]] for s in body if s.startswith('vt ')]
+    vn = np.array([[float(a) for a in s.split()[1:4]] for s in body if s.startswith('vn ')])
+    added = {'v': [], 'vt': [], 'vn': []}
+
+    def add(row):
+        """A new corner from a row of position, texture coordinate, normal and grey: its indices."""
+        p, uv, n, g = row[:3], row[3:5], row[5:8], row[8:]
+        added['v'].append('v %.5f %.5f %.5f' % tuple(p) + ''.join(' %g' % round(float(a), 2) for a in g))
+        added['vt'].append('vt %.6f %.6f' % tuple(uv))
+        added['vn'].append('vn %.5f %.5f %.5f' % tuple(n / np.linalg.norm(n)))
+        return '%d/%d/%d' % (len(v) + len(added['v']), len(vt) + len(added['vt']), len(vn) + len(added['vn']))
+
     faces, material = {}, None              # each material's faces: {line: corners}
     for i, s in enumerate(body):
         if s.startswith('usemtl '):
             material = s.split()[1]
         elif s.startswith('f '):
             faces.setdefault(material, {})[i] = s.split()[1:]
-    fresh, new, gone = [], {}, set()
+    new, gone = {}, set()
     for rule in RECIPES[name]:
         mine = faces.get(rule['material'], {})
         at = list(mine)
         if (rule.get('painted') or rule.get('struts')) and at:
             skin = np.asarray(Image.open(os.path.join(MODELS, rule['material'] + '.jpg')).convert('RGB'))
-            if rule.get('painted'):
-                at = [i for i in at if painted_wood(skin, [vt[int(c.split('/')[1]) - 1] for c in mine[i]])]
-            else:
-                at = [at[k] for k in struts([mine[i] for i in at], v, vt, skin)]
+        if rule.get('painted'):
+            at = [i for i in at if painted_wood(skin, [vt[int(c.split('/')[1]) - 1] for c in mine[i]])]
         if not at:
             continue
-        chosen = [mine[i] for i in at]
+        chosen, kept = [mine[i] for i in at], []
         rng = np.random.default_rng(len(chosen))
-        uvs = wrap(chosen, v, rng) if rule.get('struts') else lay(chosen, v, rule.get('grain'), rng)
+        if rule.get('struts'):
+            found = struts(chosen, v, vt, skin)
+            split_ = [unbind(chosen, *strut, v, vt, vn, greys, add) for strut in found]
+            at = [at[k] for part, *_ in found for k in part]
+            chosen = [f for wood, _ in split_ for f in wood]
+            kept = [f for _, bound in split_ for f in bound]
+        if not at:
+            continue
+        # the split corners' indices follow the OBJ's own, then the new texture coordinates
+        everything = np.concatenate([v, np.array([[float(a) for a in s.split()[1:4]] for s in added['v']]).reshape(-1, 3)])
+        uvs = wrap(chosen, everything, rng) if rule.get('struts') else lay(chosen, v, rule.get('grain'), rng)
         for face, uv in zip(chosen, uvs):
             corners = []
             for corner, to in zip(face, uv):
                 c = corner.split('/')
-                fresh.append('vt %.6f %.6f' % tuple(to))
-                c[1] = str(len(vt) + len(fresh))
+                added['vt'].append('vt %.6f %.6f' % tuple(to))
+                c[1] = str(len(vt) + len(added['vt']))
                 corners.append('/'.join(c))
             new.setdefault(rule['to'], []).append('f ' + ' '.join(corners))
+        for face in kept:
+            new.setdefault(rule['material'], []).append('f ' + ' '.join(face))
         gone.update(at)
-        moved[rule['material']] += len(at)
+        moved[rule['material']] += len(chosen)
     if not gone:
         return
 
@@ -188,7 +288,10 @@ def rewood(path, name, moved):
     switches = [i for i, s in enumerate(out) if s.startswith('usemtl ')] + [len(out)]
     empty = {i for i, after in zip(switches, switches[1:]) if not any(s.startswith('f ') for s in out[i:after])}
     out = [s for i, s in enumerate(out) if i not in empty]
-    write_obj(path, out, rest, len(vt), fresh, new)
+    for kind in ('v', 'vn'):
+        last = max(i for i, s in enumerate(out) if s.startswith(kind + ' ')) + 1
+        out[last:last] = added[kind]
+    write_obj(path, out, rest, len(vt), added['vt'], new)
 
 
 def read_obj(path):
