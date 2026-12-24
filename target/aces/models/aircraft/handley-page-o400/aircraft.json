@@ -57,11 +57,10 @@
       "tip": [0.914, 0.002, 0.074], "pivot": [0.179, -0.001, 0.076], "hang": [-25, -60],
       "hitBoxes": [ { "mins": [1.7, -0.3, -0.38], "maxs": [2.3, 0.3, 0.77] } ] },
     // the ventral gunner, who fires down and aft through the trapdoor in the floor: its muzzle is at the trapdoor,
-    // where he held it lying prone, though he is drawn standing over it, for want of that stance
+    // where he held it lying prone. He is drawn standing over it, for want of that stance, and so with no gun in his
+    // hands, which would be drawn a metre above where it fires from
     { "gun": "lewis", "muzzle": [0.86, 0, -1.42], "bearing": [70, 180], "elevation": [-85, -2.5], "masks": [[70, 92.5, -10, -7.5], [70, 110, -5, -2.5], [112.5, 132.5, -2.5, -2.5], [165, 180, -7.5, -2.5]],
-      "weapon": "nose-gun.obj",
-      "tip": [0.914, 0.002, 0.074], "pivot": [0.179, -0.001, 0.076], "hang": [-25, -60],
-      "hitBoxes": [ { "mins": [0.95, -0.3, -1.15], "maxs": [1.55, 0.3, 0.0] } ] }
+      "hitBoxes": [ { "mins": [0.55, -0.3, -1.5], "maxs": [1.55, 0.3, 0.0] } ] }
   ],
   "seats": [
     // the pilot, on the right
