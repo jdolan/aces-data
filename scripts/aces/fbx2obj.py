@@ -362,7 +362,7 @@ def textures(source, out, used, size):
             # As ac2obj.py writes glass: a pane of one colour, its alpha the pane's, blended, with a glint.
             Image.new('RGBA', (16, 16), GLASS_COLOUR + (round(GLASS_ALPHA * 255),)).save('%s/%s.png' % (out, name))
             open('%s/%s.mat' % (out, name), 'w').write(
-                '{\n\tdiffusemap aircraft/%s/%s\n\troughness 0\n\thardness 3.0\n\tspecularity 6.0\n\tsurface "blend_100"\n}\n' % (NAME, name))
+                '{\n\tdiffusemap aircraft/%s/%s\n\troughness 0\n\thardness 3.0\n\tspecularity 6.0\n\tsurface "blend_100"\n\t{\n\t\tenvmap sky\n\t}\n}\n' % (NAME, name))
             print('wrote %s: a blended pane' % name)
             continue
         base = '%s/%s/%s/%s_' % (source, LIVERY, directory, prefix)

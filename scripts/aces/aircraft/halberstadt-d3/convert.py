@@ -627,7 +627,7 @@ def main():
                                        'surface "alpha_test"'])
     Image.new('RGBA', (16, 16), GLASS_COLOUR + (round(GLASS_ALPHA * 255),)).save(os.path.join(args.out, 'glass.png'))
     write_mat(args.out, 'glass', ['diffusemap aircraft/%s/glass' % NAME, 'roughness 0', 'hardness 3.0',
-                                  'specularity 6.0', 'surface "blend_100"'])
+                                  'specularity 6.0', 'surface "blend_100"', '{', '\tenvmap sky', '}'])
 
     open(os.path.join(args.out, 'model.cfg'), 'w').write(
         '{\n"type" "eye"\n"origin" "%s"\n}\n{\n"type" "internal"\n"face" "glass"\n}\n' % ' '.join(fmt(x) for x in EYE))
