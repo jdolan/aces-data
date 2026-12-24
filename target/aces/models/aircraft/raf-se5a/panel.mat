@@ -1,6 +1,6 @@
 {
 	diffusemap aircraft/raf-se5a/panel
-	roughness 1.25
-	hardness 2
-	specularity 1.5
+	roughness 1.36
+	hardness 1.58
+	specularity 1.04
 }

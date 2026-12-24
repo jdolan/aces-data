@@ -99,6 +99,21 @@ def noise(shape, sigma, seed):
     return (a - a.mean()) / max(a.std(), 1e-9)
 
 
+def write_material(folder, prefix, name, colour, height, shine, gloss, finish):
+    """Writes a material of its own into a folder: its colour, the normal map of its relief in texels, its specular
+    colour and gloss, and the .mat, whose textures are named `prefix` and `name`. `finish` is its roughness, hardness
+    and specularity."""
+    save = lambda a, file: Image.fromarray(np.clip(a, 0, 255).round().astype(np.uint8)).save(
+        os.path.join(folder, file), quality=92)
+    slope = lambda axis: (np.roll(height, -1, axis) - np.roll(height, 1, axis)) * 0.5
+    n = np.dstack((-slope(1), slope(0), np.ones(height.shape)))
+    save(colour, name + '.jpg')
+    save((n / np.linalg.norm(n, axis=2)[..., None] * 0.5 + 0.5) * 255, name + '_norm.jpg')
+    save(np.dstack((shine, np.broadcast_to(gloss, height.shape))), name + '_spec.png')
+    open(os.path.join(folder, name + '.mat'), 'w').write(
+        '{\n\tdiffusemap %s%s\n\troughness %g\n\thardness %g\n\tspecularity %g\n}\n' % ((prefix, name) + finish))
+
+
 def normal_map(grey, finish):
     """The relief that the diffuse's fine detail and the finish's grain raise: none where the diffuse is one flat
     colour, whose faces mostly sit on a single texel of it."""

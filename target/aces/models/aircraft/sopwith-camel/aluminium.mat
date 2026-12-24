@@ -1,6 +1,6 @@
 {
 	diffusemap aircraft/sopwith-camel/aluminium
-	roughness 1
-	hardness 1
+	roughness 0.54
+	hardness 2.05
 	specularity 2.75
 }

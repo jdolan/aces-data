@@ -7,8 +7,8 @@ Mends four faults of the converted Nieuport 17, in the shipped OBJ.
 - The foot step on each side, a shadow that X-Plane draws all but clear over the fuselage's skin, came out solid
   black likewise: it takes a material of its own, shade, which darkens what lies under it.
 - The control wires ran a few centimetres under the holes painted for them: their fore ends move to the holes.
-- The lower wing's centre section stood up to 4 cm proud of the wing panels that run under it, each side of the
-  fuselage: its raised faces go.
+- The top of the lower centre section aft of its crest shares its texels with the outer wing, a metre out, and
+  so wore that cleaner paint, as a pale patch at each root: it takes the paint of the panel that lies under it.
 
     mend.py
 
@@ -39,6 +39,59 @@ def within(p, lo, hi):
     mid = p.mean(0)
     mid[2] = abs(mid[2])
     return (mid >= lo).all() and (mid <= hi).all()
+
+
+def rooted(lines, faces, v, vt):
+    """The centre section's top aft of its crest, mapped where the panel under it is."""
+    top = [(k, f, t) for material, k, f, t in faces if material == M + 'ali'
+           and v[f, 0].min() > 0.95 and v[f, 0].max() < 1.26 and np.abs(v[f, 2]).max() < 0.62
+           and -0.36 < v[f, 1].mean() < -0.27 and v[f, 1].max() > -0.31]
+    under = []                                  # the panels' upper faces there: (x, left) and uv
+    for name in ('wing-left.obj', 'wing-right.obj'):
+        wing = open(os.path.join(FOLDER, name)).read().split('\n')
+        wv = np.array([[float(a) for a in l.split()[1:4]] for l in wing if l.startswith('v ')])
+        wt = np.array([[float(a) for a in l.split()[1:3]] for l in wing if l.startswith('vt ')])
+        wn = np.array([[float(a) for a in l.split()[1:4]] for l in wing if l.startswith('vn ')])
+        material = None
+        for line in wing:
+            if line.startswith('usemtl '):
+                material = line.split()[1]
+            elif line.startswith('f ') and material == M + 'ali':
+                c = [[int(a) - 1 for a in q.split('/')] for q in line.split()[1:]]
+                p = wv[[q[0] for q in c]]
+                if (wn[[q[2] for q in c], 1].mean() > 0.5 and -0.36 < p[:, 1].mean() < -0.31
+                        and np.abs(p[:, 2]).mean() < 0.9 and 0.9 < p[:, 0].mean() < 1.3):
+                    under.append((p[:3, ::2], wt[[q[1] for q in c[:3]]]))
+
+    def mapped(point):
+        """The uv of the panel at (x, left): of the triangle that holds it, or else the nearest, carried on."""
+        best = None
+        for p, uv in under:
+            a = np.array((p[1] - p[0], p[2] - p[0])).T
+            if abs(np.linalg.det(a)) < 1e-9:
+                continue
+            b = np.linalg.solve(a, point - p[0])
+            w = np.array((1 - b.sum(), *b))
+            off = -min(w.min(), 0.0), np.linalg.norm(p.mean(0) - point)
+            if best is None or off < best[0]:
+                best = off, w @ uv
+        return best[1]
+
+    new, count = [], 0
+    for k, f, t in top:
+        uv = [mapped(v[i, ::2]) for i in f]
+        if np.abs(uv - vt[t]).max() < 1e-3:
+            continue                            # already there
+        parts = [q.split('/') for q in lines[k].split()[1:]]
+        for q, at_uv in zip(parts, uv):
+            new.append('vt %.6f %.6f' % tuple(at_uv))
+            q[1] = str(len(vt) + len(new))
+        lines[k] = 'f ' + ' '.join('/'.join(q) for q in parts)
+        count += 1
+    if new:
+        last = max(i for i, l in enumerate(lines) if l.startswith('vt '))
+        lines[last + 1:last + 1] = new
+    return count
 
 
 def main():
@@ -104,11 +157,7 @@ def main():
                 lines[at[i]] = ' '.join(['v'] + ['%.5f' % (float(a) + d) for a, d in zip(s[1:4], step)] + s[4:])
             shifted += 1
 
-    raised = [k for material, k, f, _ in faces if material == M + 'ali'
-              and v[f, 0].min() > 0.95 and v[f, 0].max() < 1.26 and np.abs(v[f, 2]).max() < 0.62
-              and -0.36 < v[f, 1].mean() < -0.27 and v[f, 1].max() > -0.31]
-
-    gone = {k for ks in moved.values() for k in ks} | set(raised)
+    gone = {k for ks in moved.values() for k in ks}
     kept = [l for k, l in enumerate(lines) if k not in gone]
     while kept and not kept[-1]:
         kept.pop()
@@ -116,8 +165,22 @@ def main():
         if ks:
             kept += ['usemtl ' + name] + [lines[k] for k in ks]
     open(path, 'w').write('\n'.join(kept) + '\n')
-    print('%d faces to glass, %d to shade, %d wires moved to their holes, %d raised faces of the wing root gone' % (
-        len(moved[M + 'screen_glass']), len(moved[M + 'shade']), shifted, len(raised)))
+
+    # the wing root, once the groups are in their places
+    lines = open(path).read().split('\n')
+    vt = np.array([[float(a) for a in l.split()[1:3]] for l in lines if l.startswith('vt ')])
+    faces, material = [], None
+    for k, line in enumerate(lines):
+        if line.startswith('usemtl '):
+            material = line.split()[1]
+        elif line.startswith('f '):
+            c = [q.split('/') for q in line.split()[1:]]
+            faces.append((material, k, [int(q[0]) - 1 for q in c], [int(q[1]) - 1 for q in c]))
+    remapped = rooted(lines, faces, v, vt)
+    open(path, 'w').write('\n'.join(lines).rstrip('\n') + '\n')
+    print('%d faces of the wing root mapped as their panel' % remapped)
+    print('%d faces to glass, %d to shade, %d wires moved to their holes' % (
+        len(moved[M + 'screen_glass']), len(moved[M + 'shade']), shifted))
 
 
 if __name__ == '__main__':

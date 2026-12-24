@@ -191,3 +191,9 @@ its own. Each material's specularity is the sharpest its skin holds. The layers 
 exhausts' pipes are heat-tinted toward their manifolds and stain the fuselage aft of their open ends; oil
 weeps from the cowl; mud spatters behind the wheels. The Lewis is charcoal, its wooden grip varnished,
 worn bright where its paint draws a crest.
+
+2026-12-24. The parts that are not fabric have materials of their own, by
+scripts/aces/aircraft/raf-se5a/finishes.py, wearing the main skin: texture_cowl, texture_radiator,
+texture_engine, texture_exhaust, texture_wood and texture_fittings. The Lewis, whose skin was a flat black
+cut-out, is blued steel with grain by scripts/aces/acgunmetal.py, its spade grip in wood1, its convex edges
+light in the vertex colors; its gun skin is gone.

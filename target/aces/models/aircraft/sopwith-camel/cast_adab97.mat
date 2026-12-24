@@ -1,7 +1,7 @@
 {
 	diffusemap aircraft/sopwith-camel/cast_adab97
 	normalmap aircraft/sopwith-camel/cast_norm
-	roughness 1.25
+	roughness 1.12
 	hardness 1
 	specularity 2.75
 	specularmap aircraft/sopwith-camel/cast_spec

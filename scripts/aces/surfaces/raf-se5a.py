@@ -18,6 +18,8 @@ DROPS = [r'^se5/(propblur|propdisc)$', r'/HDR[^/]*$']
 SKINS = {
     'texture': dict(
         source='texture.png', material='aircraft/raf-se5a/texture', diffuse=SOURCE + '/texture.png',
+        aliases=['aircraft/raf-se5a/texture_' + n                       # finishes.py's parts that are not fabric
+                 for n in ('cowl', 'exhaust', 'wood', 'fittings')],
         rules=[
             (r'/(ailes[HB2]|aileron[DG][BH]|derive|direction|profondeur)$', 'ribbed'),
             (r'/fuselage$', 'fabric'),
@@ -39,7 +41,6 @@ SKINS = {
     'interior': dict(source='Interior/interior.png', material='aircraft/raf-se5a/interior',
                      rules=[(r'.', 'interior')]),
     'panel': dict(source='Interior/Panel/panel.png', material='aircraft/raf-se5a/panel', rules=[(r'.', 'interior')]),
-    'gun': dict(source='Effects/Weapons/3D/gun.png', material='aircraft/raf-se5a/gun', rules=[(r'.', 'gunmetal')]),
 }
 
 # The Vickers on the fuselage is FlightGear's Sopwith Camel's (vickersMG-ver6.ac): its textures are the Camel's,
@@ -69,9 +70,15 @@ REGIONS = [dict(skin='texture', rect=(1350, 1620, 1790, 1960), cls='strut')]
 UNIFORM = dict({k: 0.6 for k in ('ai', 'alt', 'asi', 'tach', 'vsi')}, palette=0.5)
 
 MATERIALS = [
-    (r'texture(-[A-Za-z0-9_-]+)?', dict(hardness=2.0, specularity=1.5)),     # and its liveries'
-    (r'interior|panel', dict(hardness=2.0, specularity=1.5)),
-    (r'gun', dict(hardness=2.0, specularity=1.5)),
+    # the fabric and the panel as Jay set them in the aircraft viewer
+    (r'texture(-[A-Za-z0-9_-]+)?', dict(roughness=2.75, hardness=1.56, specularity=2.18)),     # and its liveries'
+    (r'texture_[a-z]+(-[A-Za-z0-9_-]+)?', dict(hardness=2.0, specularity=2.0)),      # the detail recipe's `also`
+    (r'interior', dict(hardness=2.0, specularity=1.5)),
+    (r'panel', dict(roughness=1.36, hardness=1.58, specularity=1.04)),
+    (r'gunsteel', dict(roughness=0.7, hardness=1.5, specularity=2.0)),                # acgunmetal.py's
+    (r'radiator', dict(roughness=1.25, hardness=1.5, specularity=2.0)),               # engine_bay.py's
+    (r'valvecover', dict(roughness=1.0, hardness=1.5, specularity=2.0)),
+    (r'noseshell|fillercap', dict(roughness=1.0, hardness=1.5, specularity=2.0)),
     (r'ai|alt|asi|tach|vsi', dict(hardness=2.0, specularity=2.0)),
     (r'wood1(_[0-9a-f]{6})?', dict(hardness=2.5, specularity=2.0, normalmap='wood1', specularmap='wood1')),
     (r'brushed_alloy(_[0-9a-f]{6})?', dict(hardness=4.0, specularity=3.0, normalmap='brushed_alloy',

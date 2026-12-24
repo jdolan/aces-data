@@ -132,8 +132,8 @@ scripts/aces/aircraft/sopwith-camel/nose.py on the shipped OBJ, so that their fi
 the fabric's: it wears camel_side's skin and liveries (the detail recipe's `also`).
 
 The small metal parts, by scripts/aces/aircraft/sopwith-camel/metals.py on the shipped OBJs. They wore
-two near-white swatches of the palette: the bracing, the hub's plates, the pitot tube, the axle and the
-tail skid's shoe take steelwork, and the Clerget's induction pipes copper.
+two near-white swatches of the palette: the bracing, the hub's plates, the pitot tube, the axle, the
+tail skid's shoe and the control surfaces' horns (which wore its black) take steelwork, and the Clerget's induction pipes copper.
 
 These derivatives stay under the GPL, version 2 or later, as their sources are.
 

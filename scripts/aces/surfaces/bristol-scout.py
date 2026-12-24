@@ -120,6 +120,7 @@ MATERIALS = [
     (r'lewis3|lerhone-9c|cockpitmisc', dict(hardness=3.0, specularity=2.5)),
     (r'instruments|alt|asi|tach|compass|compassdisc', dict(hardness=2.0, specularity=2.0)),
     # the small fittings' textures: the magneto switches' brass, the sight's ring and the palette's parts
-    (r'brushed_brass(_[0-9a-f]+)?|ringsight|palette', dict(hardness=2.5, specularity=2.0)),
+    (r'ringsight', dict(hardness=1.0, specularity=2.0)),            # black (acringsight.py)
+    (r'brushed_brass(_[0-9a-f]+)?|palette', dict(hardness=2.5, specularity=2.0)),
     COAMING,
 ]

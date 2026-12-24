@@ -1050,8 +1050,12 @@ def livery_skins(aircraft, skin):
 
 def write_also(directory, aircraft, material, spec, liveries):
     """The materials that the recipe's `also` names, which wear the skin under another name for faces that take a
-    finish of their own: each a copy of the skin's material, and of its liveries', with its own values."""
-    for other, finish in spec.get('also', {}).items():
+    finish of their own: each a copy of the skin's material, and of its liveries', with its own values. The values
+    of its `finish`, as tuned by eye, stand over what was computed for the skin's own material."""
+    finishes = dict(spec.get('also', {}))
+    if spec.get('finish'):
+        finishes[material] = spec['finish']
+    for other, finish in finishes.items():
         for livery in [None] + list(liveries):
             suffix = '-%s' % livery if livery else ''
             text = open(os.path.join(directory, material + suffix + '.mat')).read()

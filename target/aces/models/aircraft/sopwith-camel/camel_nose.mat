@@ -1,8 +1,8 @@
 {
 	diffusemap aircraft/sopwith-camel/camel_side
-	roughness 1.75
-	hardness 1.75
-	specularity 2
+	roughness 3.15
+	hardness 4.47
+	specularity 2.36
 	normalmap aircraft/sopwith-camel/camel_side_norm
 	specularmap aircraft/sopwith-camel/camel_side_spec
 }

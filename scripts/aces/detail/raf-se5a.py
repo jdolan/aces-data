@@ -33,10 +33,12 @@ SKINS = {
         ('lacquer', dict(parts=r'/helice$')),
         ('linen', dict(parts=r'/roue[DG]$')),                    # the wheel covers
         ('rubber', dict(parts=r'/roue[DG]$', select=dark(0.3))),
-    ]),
-    # The Lewis on the Foster mount: blackened steel, worn bright at its edges.
-    'gun': dict(classes=['blued', ('lacquer', dict(select=hue(25, 22, 0.35, 0.15)))], blacken=1.0, scratches=1.5,
-                machining=2.0),
+    ], finish=dict(roughness=2.75, hardness=1.56, specularity=2.18),     # the fabric, as Jay set it
+       # the parts that are not fabric, each with a finish of its own (aircraft/raf-se5a/finishes.py)
+       also=dict(texture_cowl=dict(roughness=2.0, hardness=1.5, specularity=2.25),
+                 texture_exhaust=dict(roughness=1.5, hardness=0.7, specularity=1.2),
+                 texture_wood=dict(roughness=1.5, hardness=2.5, specularity=3.0),
+                 texture_fittings=dict(roughness=1.0, hardness=3.0, specularity=2.5))),
     # The Vickers' flat colors (FlightGear's palette): its body blued, its fittings steel.
     'palette': dict(classes=['blued', ('steel', dict(select=grey(0.45, 0.7))), ('steel', dict(select=grey(0.9, 1.0)))],
                     positional=False, surfaces=False, relief=0.0, scratches=0.0),
