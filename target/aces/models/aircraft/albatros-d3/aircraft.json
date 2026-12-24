@@ -35,6 +35,8 @@
   "yawRate": 33,
   "gLimit": 5,
   "crashSpeed": 4,
+  // How many Camels' gunfire the aircraft itself takes, never the man in it; not a published figure (its ground is a page that was opened): the plywood fuselage is strong; its lower wing twisted and failed in dives, which is its own breaking, not gunfire's: see its vne and gLimit; a Camel is 1.
+  "robustness": 1,
   "wheels": [2.193, 0, -1.486],
   "skid": [-2.697, 0, -0.494],
   "track": 1.785,
@@ -47,7 +49,7 @@
   ],
   "seats": [ { "origin": [0.8285, -0.01278, 0.14856] } ],
   "hitBoxes": [
-    { "zone": "pilot", "mins": [0.4, -0.27, 0.11], "maxs": [1.49, 0.27, 1.06] },
+    { "zone": "pilot", "mins": [0.4, -0.288, -0.101], "maxs": [1.49, 0.262, 0.999] },
     { "zone": "engine", "mins": [1.9, -0.42, -0.3], "maxs": [3.39, 0.42, 1.0] },
     { "zone": "elevator", "mins": [-3.7, -1.27, 0.09], "maxs": [-2.89, 1.27, 0.29] },
     { "zone": "rudder", "mins": [-3.07, -0.12, 0.23], "maxs": [-2.05, 0.12, 1.15] },

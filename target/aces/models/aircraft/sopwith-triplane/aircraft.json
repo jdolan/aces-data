@@ -30,6 +30,8 @@
   "yawRate": 45,
   "gLimit": 5.5,
   "crashSpeed": 4,
+  // How many Camels' gunfire the aircraft itself takes, never the man in it; not a published figure (a judgement): three narrow braced wings on a Pup fuselage; its dive collapses are held by its vne; a Camel is 1.
+  "robustness": 0.9,
   "wheels": [2, 0, -1.667],
   "skid": [-2.559, 0, -0.289],
   "track": 1.71,
@@ -41,7 +43,7 @@
   ],
   "seats": [ { "origin": [1.25811, -0.05135, -0.38192] } ],
   "hitBoxes": [
-    { "zone": "pilot", "mins": [0.833, -0.285, -0.424], "maxs": [1.921, 0.228, 0.532] },
+    { "zone": "pilot", "mins": [0.833, -0.326, -0.632], "maxs": [1.921, 0.224, 0.468] },
     { "zone": "engine", "mins": [2.25, -0.5, -0.67], "maxs": [2.95, 0.5, 0.4] },
     { "zone": "elevator", "mins": [-2.86, -1.2, 0.2], "maxs": [-1.6, 1.2, 0.5] },
     { "zone": "rudder", "mins": [-2.95, -0.1, -0.2], "maxs": [-2.1, 0.1, 1.05] },
