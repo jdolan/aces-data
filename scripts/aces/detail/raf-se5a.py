@@ -37,8 +37,8 @@ SKINS = {
        # the parts that are not fabric, each with a finish of its own (aircraft/raf-se5a/finishes.py)
        also=dict(texture_cowl=dict(roughness=2.0, hardness=2.5, specularity=2.25),
                  texture_radiator=dict(roughness=2.5, hardness=3.0, specularity=2.5),
-                 texture_engine=dict(roughness=2.5, hardness=3.5, specularity=2.25),
-                 texture_exhaust=dict(roughness=2.0, hardness=2.5, specularity=1.75),
+                 texture_engine=dict(roughness=1.0, hardness=1.8, specularity=2.0),
+                 texture_exhaust=dict(roughness=1.5, hardness=0.7, specularity=1.2),
                  texture_wood=dict(roughness=1.5, hardness=2.5, specularity=3.0),
                  texture_fittings=dict(roughness=1.0, hardness=3.0, specularity=2.5))),
     # The Vickers' flat colors (FlightGear's palette): its body blued, its fittings steel.

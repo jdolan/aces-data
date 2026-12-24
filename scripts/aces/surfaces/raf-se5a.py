@@ -75,7 +75,7 @@ MATERIALS = [
     (r'texture_[a-z]+(-[A-Za-z0-9_-]+)?', dict(hardness=2.0, specularity=2.0)),      # the detail recipe's `also`
     (r'interior', dict(hardness=2.0, specularity=1.5)),
     (r'panel', dict(roughness=1.36, hardness=1.58, specularity=1.04)),
-    (r'gunsteel', dict(roughness=1.5, hardness=3.47, specularity=2.36)),             # acgunmetal.py's
+    (r'gunsteel', dict(roughness=0.7, hardness=1.5, specularity=2.0)),                # acgunmetal.py's
     (r'ai|alt|asi|tach|vsi', dict(hardness=2.0, specularity=2.0)),
     (r'wood1(_[0-9a-f]{6})?', dict(hardness=2.5, specularity=2.0, normalmap='wood1', specularmap='wood1')),
     (r'brushed_alloy(_[0-9a-f]{6})?', dict(hardness=4.0, specularity=3.0, normalmap='brushed_alloy',

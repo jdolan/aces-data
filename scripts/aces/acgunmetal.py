@@ -15,8 +15,8 @@ from scipy import ndimage
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'target', 'aces', 'models')
 TILE = 0.25                                     # metres to one repeat of the grain
-STEEL, SHINE = (44.0, 48.0, 56.0), (108.0, 114.0, 126.0)
-FINISH = dict(roughness=1.5, hardness=3.47, specularity=2.36)      # hardness and specularity as Jay set the gun's
+STEEL, SHINE = (40.0, 44.0, 52.0), (68.0, 74.0, 86.0)
+FINISH = dict(roughness=0.7, hardness=1.5, specularity=2.0)
 
 
 def textures(folder, material):
@@ -27,12 +27,12 @@ def textures(folder, material):
     save = lambda a, name: Image.fromarray(np.clip(a, 0, 255).round().astype(np.uint8)).save(
         os.path.join(folder, name), quality=92)
     save(np.array(STEEL)[None, None] * (1 + 0.08 * fine + 0.025 * broad)[..., None], 'gunsteel.jpg')
-    height = 0.3 * fine + 0.2 * noise(2.5)
+    height = 0.12 * fine + 0.1 * noise(2.5)
     slope = lambda axis: (np.roll(height, -1, axis) - np.roll(height, 1, axis)) * 0.5
     n = np.dstack((-slope(1), slope(0), np.ones(height.shape)))
     save((n / np.linalg.norm(n, axis=2)[..., None] * 0.5 + 0.5) * 255, 'gunsteel_norm.jpg')
     shine = np.array(SHINE)[None, None] * (1 + 0.14 * fine + 0.04 * broad)[..., None]
-    save(np.dstack((shine, 204 + 5 * broad)), 'gunsteel_spec.png')
+    save(np.dstack((shine, 188 + 5 * broad)), 'gunsteel_spec.png')
     open(os.path.join(folder, 'gunsteel.mat'), 'w').write(
         '{\n\tdiffusemap %s/gunsteel\n\troughness %g\n\thardness %g\n\tspecularity %g\n}\n'
         % (material.rsplit('/', 1)[0], FINISH['roughness'], FINISH['hardness'], FINISH['specularity']))
