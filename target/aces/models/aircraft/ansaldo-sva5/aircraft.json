@@ -34,6 +34,8 @@
   "yawRate": 35,
   "gLimit": 5,
   "crashSpeed": 4,
+  // How many Camels' gunfire its airframe takes (judgement): wood and wire; nothing found either way. Not a published figure; a Camel is 1.
+  "robustness": 1,
   "wheels": [2.74, 0, -1.69],
   "skid": [-2.97, 0, -0.58],
   "track": 1.66,

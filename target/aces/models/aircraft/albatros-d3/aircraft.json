@@ -35,6 +35,8 @@
   "yawRate": 33,
   "gLimit": 5,
   "crashSpeed": 4,
+  // How many Camels' gunfire its airframe takes (published ground): strong monocoque, but its single-spar lower wing failed in dives; inquiry of January 1917. Not a published figure; a Camel is 1.
+  "robustness": 1,
   "wheels": [2.193, 0, -1.486],
   "skid": [-2.697, 0, -0.494],
   "track": 1.785,

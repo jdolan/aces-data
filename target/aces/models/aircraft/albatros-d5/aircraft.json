@@ -30,6 +30,8 @@
   "yawRate": 33,
   "gLimit": 5,
   "crashSpeed": 4,
+  // How many Camels' gunfire its airframe takes (published ground): as the D.III: strong fuselage, a lower wing that went on failing. Not a published figure; a Camel is 1.
+  "robustness": 1,
   "wheels": [2.2, 0, -1.533],
   "skid": [-2.907, 0, -0.423],
   "track": 1.73,

@@ -43,6 +43,8 @@
   "yawRate": 10,
   "gLimit": 2.5,
   "crashSpeed": 3,
+  // How many Camels' gunfire its airframe takes (judgement): an 11.8 t giant: its mass as the square root, and not one lost to a fighter over England. Not a published figure; a Camel is 1.
+  "robustness": 4.5,
   // main bogies of eight wheels beneath each nacelle, and a skid under the tail: its nose wheels stand clear
   "wheels": [4.37, 0, -3.137],
   "skid": [-9.48, 0, -1.195],

@@ -31,6 +31,8 @@
   "yawRate": 25,
   "gLimit": 4,
   "crashSpeed": 3.5,
+  // How many Camels' gunfire its airframe takes (published ground): twin: flew on one engine, an exposed wood and fabric pod. Not a published figure; a Camel is 1.
+  "robustness": 1.1,
   "wheels": [2.73, 0, -1.59],
   "skid": [-2.75, 0, -0.66],
   "track": 3.8,

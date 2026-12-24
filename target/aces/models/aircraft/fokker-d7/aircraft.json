@@ -31,6 +31,8 @@
   "yawRate": 40,
   "gLimit": 5.5,
   "crashSpeed": 4,
+  // How many Camels' gunfire its airframe takes (published ground): welded steel tube, thick cantilever wing, a name for taking punishment and for diving (Grosz, Cooksley). Not a published figure; a Camel is 1.
+  "robustness": 1.35,
   "wheels": [2.086, 0, -1.446],
   "skid": [-2.928, 0, -0.274],
   "track": 1.87,

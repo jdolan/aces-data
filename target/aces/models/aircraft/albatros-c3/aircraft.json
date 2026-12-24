@@ -44,6 +44,8 @@
   "yawRate": 28,
   "gLimit": 4.5,
   "crashSpeed": 3.5,
+  // How many Camels' gunfire its airframe takes (judgement): plywood fuselage, steel-tube controls, a heavier two-seater. Not a published figure; a Camel is 1.
+  "robustness": 1.4,
   "wheels": [2.383, 0, -1.627],
   "skid": [-2.757, 0, -0.415],
   "track": 1.8,

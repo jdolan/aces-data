@@ -39,6 +39,8 @@
   "yawRate": 28,
   "gLimit": 4.5,
   "crashSpeed": 3.5,
+  // How many Camels' gunfire its airframe takes (judgement): plywood German two-seater; safe by its ceiling, not by its structure. Not a published figure; a Camel is 1.
+  "robustness": 1.4,
   "wheels": [2.3, 0, -1.582],
   "skid": [-3.39, 0, -0.227],
   "track": 1.9,

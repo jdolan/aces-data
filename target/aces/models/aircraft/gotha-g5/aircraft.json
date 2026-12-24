@@ -37,6 +37,8 @@
   "yawRate": 20,
   "gLimit": 3.5,
   "crashSpeed": 3,
+  // How many Camels' gunfire its airframe takes (judgement): a 4 t wood and fabric twin: its mass over a Camel's, as the square root. Not a published figure; a Camel is 1.
+  "robustness": 2.5,
   "wheels": [3.12, 0, -2.23],
   "skid": [-4.54, 0, -0.58],
   "track": 5.4,

@@ -38,6 +38,8 @@
   "yawRate": 42,
   "gLimit": 6,
   "crashSpeed": 4,
+  // How many Camels' gunfire its airframe takes (judgement): sound, held together under damage; a water-cooled engine with a radiator to hit. Not a published figure; a Camel is 1.
+  "robustness": 1.2,
   "wheels": [2.2, 0, -1.389],
   "skid": [-2.77, 0, -0.239],
   "track": 1.47,

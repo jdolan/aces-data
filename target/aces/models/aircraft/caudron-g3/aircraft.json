@@ -29,6 +29,8 @@
   "yawRate": 30,
   "gLimit": 4,
   "crashSpeed": 3.5,
+  // How many Camels' gunfire its airframe takes (published ground): open tail truss, withdrawn from the front as too vulnerable (Donald). Not a published figure; a Camel is 1.
+  "robustness": 0.8,
   "wheels": [2.53, 0, -1.59],
   "skid": [-2.61, 0, -0.83],
   "track": 3.8,

@@ -30,6 +30,8 @@
   "yawRate": 45,
   "gLimit": 5.5,
   "crashSpeed": 4,
+  // How many Camels' gunfire its airframe takes (judgement): three narrow wings braced stiffly, a light rotary machine. Not a published figure; a Camel is 1.
+  "robustness": 1,
   "wheels": [2, 0, -1.667],
   "skid": [-2.559, 0, -0.289],
   "track": 1.71,

@@ -34,6 +34,8 @@
   "yawRate": 40,
   "gLimit": 6.5,
   "crashSpeed": 4,
+  // How many Camels' gunfire its airframe takes (published ground): stout braced box fuselage, praised for taking a hard dive and punishment (Bruce, Cheesman). Not a published figure; a Camel is 1.
+  "robustness": 1.5,
   "wheels": [1.84, 0, -1.49],
   "skid": [-2.9, 0, -0.49],
   "track": 1.29,

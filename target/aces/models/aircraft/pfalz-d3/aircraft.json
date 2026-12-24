@@ -30,6 +30,8 @@
   "yawRate": 35,
   "gLimit": 6,
   "crashSpeed": 4,
+  // How many Camels' gunfire its airframe takes (published ground): spiral-wound plywood monocoque fuselage, known for strength and diving (Grosz). Not a published figure; a Camel is 1.
+  "robustness": 1.3,
   "wheels": [2.207, 0, -1.513],
   "skid": [-3.062, 0, -0.235],
   "track": 1.58,

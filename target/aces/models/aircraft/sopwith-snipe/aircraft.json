@@ -36,6 +36,8 @@
   "yawRate": 46,
   "gLimit": 7,
   "crashSpeed": 4,
+  // How many Camels' gunfire its airframe takes (judgement): a Camel's lineage, sturdier and heavier built (Davilla & Soltan). Not a published figure; a Camel is 1.
+  "robustness": 1.2,
   "wheels": [2.134, 0, -1.423],
   "skid": [-2.485, 0, -0.268],
   "track": 1.5,

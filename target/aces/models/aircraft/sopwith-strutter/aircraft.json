@@ -39,6 +39,8 @@
   "yawRate": 32,
   "gLimit": 4.5,
   "crashSpeed": 3.5,
+  // How many Camels' gunfire its airframe takes (published ground): "very lightly built", did not stand up to hard service. Not a published figure; a Camel is 1.
+  "robustness": 0.9,
   "wheels": [2.434, 0, -1.566],
   "skid": [-3.273, 0, -0.318],
   "track": 1.69,

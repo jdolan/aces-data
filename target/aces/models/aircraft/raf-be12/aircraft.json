@@ -51,6 +51,8 @@
   "yawRate": 28,
   "gLimit": 5,
   "crashSpeed": 4,
+  // How many Camels' gunfire its airframe takes (judgement): B.E.2's sturdy lineage, heavy and slow; nothing found of damage. Not a published figure; a Camel is 1.
+  "robustness": 1.1,
   "wheels": [2.463, 0, -1.731],
   "skid": [-2.323, 0, -1.184],
   "track": 1.5,

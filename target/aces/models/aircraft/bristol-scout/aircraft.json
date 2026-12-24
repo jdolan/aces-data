@@ -40,6 +40,8 @@
   "yawRate": 50,
   "gLimit": 5.5,
   "crashSpeed": 4,
+  // How many Camels' gunfire its airframe takes (judgement): small, light, wire-braced fabric fuselage; no strength record found. Not a published figure; a Camel is 1.
+  "robustness": 0.8,
   "wheels": [2.073, 0, -1.462],
   "skid": [-2.679, 0, -0.29],
   "track": 1.55,

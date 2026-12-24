@@ -32,6 +32,8 @@
   "yawRate": 45,
   "gLimit": 6,
   "crashSpeed": 4,
+  // How many Camels' gunfire its airframe takes (published ground): wing failures at its start, from workmanship; withdrawn, mended. Not a published figure; a Camel is 1.
+  "robustness": 0.85,
   "wheels": [2.02, 0, -1.33],
   "skid": [-2.5, 0, -0.15],
   "track": 1.78,

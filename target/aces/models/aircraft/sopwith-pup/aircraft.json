@@ -32,6 +32,8 @@
   "yawRate": 48,
   "gLimit": 5,
   "crashSpeed": 3.5,
+  // How many Camels' gunfire its airframe takes (judgement): ordinary sound wire-braced wood construction. Not a published figure; a Camel is 1.
+  "robustness": 1,
   "wheels": [1.96, 0, -1.413],
   "skid": [-2.548, 0, -0.026],
   "track": 1.39,

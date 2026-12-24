@@ -26,6 +26,8 @@
   "yawRate": 50,
   "gLimit": 5.5,
   "crashSpeed": 4,
+  // How many Camels' gunfire its airframe takes (judgement): light sesquiplane, a single-spar lower wing weak by design (Bruce). Not a published figure; a Camel is 1.
+  "robustness": 0.8,
   "wheels": [2.15, 0, -1.3],
   "skid": [-2.18, 0, -0.15],
   "track": 1.58,

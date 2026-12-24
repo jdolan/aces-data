@@ -33,6 +33,8 @@
   "yawRate": 15,
   "gLimit": 3,
   "crashSpeed": 3,
+  // How many Camels' gunfire its airframe takes (judgement): a 6 t twin, which flew on night raids that AA, not fighters, ended. Not a published figure; a Camel is 1.
+  "robustness": 3,
   "wheels": [5.23, 0, -3.35],
   "skid": [-7.38, 0, -1.27],
   "track": 4.36,

@@ -33,6 +33,8 @@
   "yawRate": 20,
   "gLimit": 3.5,
   "crashSpeed": 3,
+  // How many Camels' gunfire its airframe takes (judgement): a 3.8 t wood and canvas three-engine bomber: by its mass; lost to fighters in daylight. Not a published figure; a Camel is 1.
+  "robustness": 2.5,
   "wheels": [1.88, 0, -1.96],
   "skid": [-4.81, 0, -0.78],
   "track": 4.8,

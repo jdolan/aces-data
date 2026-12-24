@@ -32,6 +32,8 @@
   "yawRate": 35,
   "gLimit": 4.5,
   "crashSpeed": 3.5,
+  // How many Camels' gunfire its airframe takes (published ground): duralumin spars and steel-tube tail, one of the first of metal (Bruce, Davilla & Soltan). Not a published figure; a Camel is 1.
+  "robustness": 1.6,
   "wheels": [2.86, 0, -1.65],
   "skid": [-3.83, 0, -0.28],
   "track": 2.1,

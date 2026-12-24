@@ -27,6 +27,8 @@
   "yawRate": 50,
   "gLimit": 5,
   "crashSpeed": 4,
+  // How many Camels' gunfire its airframe takes (judgement): pusher on a light boom, the rotary behind the pilot shields him but the tank is beside him (Bruce). Not a published figure; a Camel is 1.
+  "robustness": 0.9,
   "wheels": [1.87, 0, -1.48],
   "skid": [-3.28, 0, -0.48],
   "track": 1.81,
