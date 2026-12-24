@@ -171,6 +171,8 @@ def audit(name):
     for path in sorted(glob.glob(os.path.join(shape, '*.obj'))):
         read = read_obj(path)
         if read:
+            if os.path.basename(path).endswith(('-gun.obj', '-post.obj')):     # a gunner's, at 64 units to the metre
+                read = (read[0] / 64,) + read[1:]
             meshes.append((os.path.basename(path)[:-4],) + read)
             surfaces = max(surfaces, len(set(read[3])))
     p = np.concatenate([m[1] for m in meshes])
