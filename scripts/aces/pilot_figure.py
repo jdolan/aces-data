@@ -793,8 +793,8 @@ def goggles_textures(source):
     n[..., 1] = 255 - n[..., 1]
     Image.fromarray(n).save(PLAYER + '/goggles_norm.png')
 
-    shine = 0.12 + 0.55 * load('Metallic', 'L', 512) / 255.0
-    gloss = 1.0 - load('Roughness', 'L', 512) / 255.0
+    shine = 0.12 + 0.55 * load('Metallic', 'L', 1024) / 255.0
+    gloss = 1.0 - load('Roughness', 'L', 1024) / 255.0
     spec = np.dstack([shine, shine, shine, gloss])
     Image.fromarray((spec * 255 + 0.5).astype(np.uint8), 'RGBA').save(PLAYER + '/goggles_spec.png')
 
