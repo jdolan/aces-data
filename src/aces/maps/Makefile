@@ -85,8 +85,8 @@ bsp: all
 #               no grass; with --cobbles its streets are cobbled and with --walls its back yards are walled, both as models
 #               that it writes under --models with their textures; and its clumps of trees are planted by
 #               charts/<map>/trees.png, by the misc_vegetation of its scenarios that name it
-#   _TOWN        where a map's painted city takes in the cores of villages besides the town that its terraces build: a
-#                point in the town, for `terrainfu town`. The terraces, their gardens and their bare yards keep to it
+#   _TOWN        where a map's painted city takes in the cores of villages besides the towns that its terraces build:
+#                an --at point in each town, for `terrainfu town`. The terraces, their gardens and bare yards keep to them
 #
 # Buildings line the roads. A barn or a shed stands behind a quarter of the houses, and sheds are drawn half as often as
 # sceneryfu would draw them, so that they are one building in twenty, not one in seven. None stands on the fields of
@@ -168,6 +168,9 @@ vosges_BUILDINGS = --city-density 0.1 --village-radius 180 \
 	--village -680 -5782 --village 289 -4427 --village 1659 -5864 --village -3531 1839 --village -4061 3273 \
 	--village -2741 -3607 --village -4300 -2757 --village -2044 -2263 --village -97 -715 --village -5127 -8806 \
 	--village 6512 -7565 --village 2515 -2528
+vosges_TERRACES = --cobbles --walls --models $(GAME)/models/mapobjects/streets/vosges
+# Thann and Soultz. Cernay, which the war all but destroyed, is left as it is
+vosges_TOWN = --at -1945 -272 --at 7630 7792
 
 # flanders: the Ypres salient, 16 km across, from the surveys that target/aces/docs/maps-flanders.txt credits, with
 # what has been built since 1918 painted out. The front is the salient as it stood from mid-1915 to mid-1917. Ypres
@@ -236,7 +239,7 @@ st-mihiel_BUILDINGS = --city-density 0.1 --village-radius 180 --village -8876 17
 	--keep-out -3829 5501 350 --keep-out -5224 8563 350 --keep-out -5738 -4573 350 --keep-out 676 -6136 350 \
 	--keep-out -6605 -4835 350 --keep-out 2969 -4427 350 --keep-out 8319 -5013 350 --keep-out -8439 -116 350
 st-mihiel_TERRACES = --cobbles --walls --models $(GAME)/models/mapobjects/streets/st-mihiel
-st-mihiel_TOWN = -6379 -2138
+st-mihiel_TOWN = --at -6379 -2138
 
 # the manifest of the ruins alone, which a map's _RUINS pass stands
 RUINS = $(IMAGES_DIR)/ruins.json
@@ -305,7 +308,7 @@ $(IMAGES_DIR)/$(1)-heightmap.png: $(1).xcf $(TOOLS)/terrainfu/xcf.py
 $(IMAGES_DIR)/$(1)-terrain.png $(IMAGES_DIR)/$(1)-city.png $(IMAGES_DIR)/$(1)-front.png: $(IMAGES_DIR)/$(1)-heightmap.png ;
 
 $(IMAGES_DIR)/$(1)-town.png: $(IMAGES_DIR)/$(1)-city.png $(TOOLS)/terrainfu/town.py
-	$$(TERRAINFU) town $$< $$@ --size $$($(1)_SIZE) $$($(1)_SIZE) --at $$($(1)_TOWN)
+	$$(TERRAINFU) town $$< $$@ --size $$($(1)_SIZE) $$($(1)_SIZE) $$($(1)_TOWN)
 
 $(MAPS_DIR)/$(1).map: $(IMAGES_DIR)/$(1)-heightmap.png $(IMAGES_DIR)/$(1)-terrain.png $(IMAGES_DIR)/$(1)-city.png \
 		$(BUILDINGS) $(if $($(1)_RUINS),$(RUINS)) $(GAME)/scenarios/$(1)/sortie.ent $(MAP_DEPENDS) \

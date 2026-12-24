@@ -20,9 +20,10 @@ feature service, https://data.geopf.fr/wfs/ows, on the same day, its features la
   the villages, at their churches.
 
 The map is not the land as IGN surveys it. Its eight airfields are levelled; six ponds are dammed in its side
-valleys, and their dams raised; its front is painted, and the woods cleared from it; and its buildings are aces's
-own models, which stand along the roads of its towns and villages. Its roads and lakes are today's, but for the
-motorway: the Lac de Michelbach is a reservoir of the 1980s, and the lakes of the Thur's plain are gravel pits.
+valleys, and their dams raised; its front is painted, and the woods cleared from it; and its buildings are aces's own
+models, which stand along the roads of its towns and villages, and in Thann and Soultz terraces, with cobbled streets
+and walled yards. Its roads and lakes are today's, but for the motorway: the Lac de Michelbach is a reservoir of the
+1980s, and the lakes of the Thur's plain are gravel pits.
 
 The front is drawn by hand through the line the armies held from 1915, across the summit of the
 Hartmannswillerkopf. It is not a survey of the trenches.
