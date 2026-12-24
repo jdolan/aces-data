@@ -13,6 +13,8 @@
 #             are drawn, and spawn, where it is offered; where it keeps none of them, they fly another
 #             it keeps, in a livery drawn by their slot.
 # team        The team the pilot flew for, which they always join: Entente or "Central Powers".
+# group       A group of airmen that nobody would know. One of a group joins only when a flight's "ai" key
+#             names the group, or the pilot (optional).
 # guid        The stable UUID by which stats track the AI player.
 # skill       0 to 1: aim, turn speed and reaction time (required).
 # aggression  0 to 1: how far afield the pilot favours a target, and how far off they fire (required).
@@ -904,4 +906,1411 @@
 	skill 0.70
 	aggression 0.60
 	awareness 0.80
+}
+
+# The crews that nobody would know, in a group of each nation. An AI player of a group is never drawn at random: a
+# flight asks for one by the group's name in its "ai" key, so a big mission has a few aces among plain airmen.
+{
+	name "2/Lt Smith"
+	skin pilot/default
+	team "Entente"
+	group airmen-britain
+	guid a8533a6b-4c64-5e6b-91e6-6169fdfc1738
+	helmet 5a3a24
+	shirt 5e5236
+	pants 6e6040
+	skill 0.60
+	aggression 0.60
+	awareness 0.50
+}
+{
+	name "Lt Jones"
+	skin pilot/default
+	team "Entente"
+	group airmen-britain
+	guid 8e492a5f-4a64-5930-b325-bdd7000a9c4e
+	helmet 3b2618
+	shirt 7a6a46
+	pants 6e6040
+	skill 0.55
+	aggression 0.60
+	awareness 0.45
+}
+{
+	name "Sgt Williams"
+	skin pilot/default
+	team "Entente"
+	group airmen-britain
+	guid 5b9e4e00-6696-575b-bda8-1b58a68ed833
+	helmet 3b2618
+	shirt 5e5236
+	pants 6e6040
+	skill 0.55
+	aggression 0.65
+	awareness 0.60
+}
+{
+	name "2/Lt Taylor"
+	skin pilot/default
+	team "Entente"
+	group airmen-britain
+	guid f207a880-77a2-5bdd-90b0-53a9e71475e1
+	helmet 5a3a24
+	shirt 5e5236
+	pants 6e6040
+	skill 0.55
+	aggression 0.45
+	awareness 0.50
+}
+{
+	name "Lt Davies"
+	skin pilot/default
+	team "Entente"
+	group airmen-britain
+	guid 6c6cb8a1-4264-536a-b61d-31a0a90d9476
+	helmet 3b2618
+	shirt 5e5236
+	pants 6e6040
+	skill 0.50
+	aggression 0.65
+	awareness 0.45
+}
+{
+	name "Sgt Evans"
+	skin pilot/default
+	team "Entente"
+	group airmen-britain
+	guid 483898cd-db15-55bf-9821-88598c3a071e
+	helmet 3b2618
+	shirt 5e5236
+	pants 6e6040
+	skill 0.50
+	aggression 0.50
+	awareness 0.50
+}
+{
+	name "2/Lt Wilson"
+	skin pilot/default
+	team "Entente"
+	group airmen-britain
+	guid 008075ee-d815-522a-9f43-4f8eea5c2226
+	helmet 3b2618
+	shirt 5e5236
+	pants 8a7a4a
+	skill 0.50
+	aggression 0.70
+	awareness 0.65
+}
+{
+	name "Lt Thomas"
+	skin pilot/default
+	team "Entente"
+	group airmen-britain
+	guid 555f1dc8-2ddc-5c62-8484-faf0fbdafc0f
+	helmet 5a3a24
+	shirt 5e5236
+	pants 6e6040
+	skill 0.50
+	aggression 0.55
+	awareness 0.60
+}
+{
+	name "2/Lt Roberts"
+	skin pilot/default
+	team "Entente"
+	group airmen-britain
+	guid 7942bb78-ce30-58f0-ab81-9ae1a2a2deaa
+	helmet 3b2618
+	shirt 7a6a46
+	pants 8a7a4a
+	skill 0.60
+	aggression 0.55
+	awareness 0.45
+}
+{
+	name "Sgt Johnson"
+	skin pilot/default
+	team "Entente"
+	group airmen-britain
+	guid 7d16341e-0b39-5a96-ba0a-5e74e704b840
+	helmet 5a3a24
+	shirt 5e5236
+	pants 6e6040
+	skill 0.55
+	aggression 0.50
+	awareness 0.45
+}
+{
+	name "Lt Walker"
+	skin pilot/default
+	team "Entente"
+	group airmen-britain
+	guid 362c05ed-a2c6-53f5-b224-92a47b2d19de
+	helmet 3b2618
+	shirt 5e5236
+	pants 6e6040
+	skill 0.65
+	aggression 0.55
+	awareness 0.60
+}
+{
+	name "2/Lt Wright"
+	skin pilot/default
+	team "Entente"
+	group airmen-britain
+	guid f789afaa-1a81-58a8-8979-e7c4837f0360
+	helmet 3b2618
+	shirt 7a6a46
+	pants 8a7a4a
+	skill 0.45
+	aggression 0.45
+	awareness 0.60
+}
+{
+	name "Sgt Robinson"
+	skin pilot/default
+	team "Entente"
+	group airmen-britain
+	guid b2b1119d-0c08-5a91-8bb4-860dccd82dcc
+	helmet 5a3a24
+	shirt 5e5236
+	pants 8a7a4a
+	skill 0.55
+	aggression 0.50
+	awareness 0.40
+}
+{
+	name "2/Lt Thompson"
+	skin pilot/default
+	team "Entente"
+	group airmen-britain
+	guid a9383d06-25f4-565c-9865-e51f599ef6e0
+	helmet 3b2618
+	shirt 7a6a46
+	pants 6e6040
+	skill 0.45
+	aggression 0.70
+	awareness 0.60
+}
+{
+	name "Lt White"
+	skin pilot/default
+	team "Entente"
+	group airmen-britain
+	guid 2ddd2269-32d2-576f-9008-53aa670ac6a2
+	helmet 3b2618
+	shirt 5e5236
+	pants 8a7a4a
+	skill 0.55
+	aggression 0.45
+	awareness 0.65
+}
+{
+	name "Sgt Hughes"
+	skin pilot/default
+	team "Entente"
+	group airmen-britain
+	guid f2289ec0-630c-590f-8325-d475aa9ef1ea
+	helmet 3b2618
+	shirt 7a6a46
+	pants 6e6040
+	skill 0.65
+	aggression 0.50
+	awareness 0.55
+}
+{
+	name "2/Lt Edwards"
+	skin pilot/default
+	team "Entente"
+	group airmen-britain
+	guid d1232215-702a-5423-8be4-761f00324bb0
+	helmet 5a3a24
+	shirt 7a6a46
+	pants 6e6040
+	skill 0.55
+	aggression 0.55
+	awareness 0.40
+}
+{
+	name "Lt Green"
+	skin pilot/default
+	team "Entente"
+	group airmen-britain
+	guid ecae27db-95d6-5509-a183-258207d7ed23
+	helmet 3b2618
+	shirt 7a6a46
+	pants 8a7a4a
+	skill 0.55
+	aggression 0.70
+	awareness 0.50
+}
+{
+	name "Sgt Hall"
+	skin pilot/default
+	team "Entente"
+	group airmen-britain
+	guid b5e8df53-296c-55da-b5f0-9012b6a5cd83
+	helmet 3b2618
+	shirt 5e5236
+	pants 6e6040
+	skill 0.55
+	aggression 0.45
+	awareness 0.45
+}
+{
+	name "2/Lt Wood"
+	skin pilot/default
+	team "Entente"
+	group airmen-britain
+	guid 348647bb-ad19-5e24-bd4b-42bb719613ce
+	helmet 3b2618
+	shirt 7a6a46
+	pants 8a7a4a
+	skill 0.60
+	aggression 0.70
+	awareness 0.60
+}
+{
+	name "Lt Harris"
+	skin pilot/default
+	team "Entente"
+	group airmen-britain
+	guid 065c7578-193b-50e9-aa85-98b35116bbab
+	helmet 5a3a24
+	shirt 7a6a46
+	pants 8a7a4a
+	skill 0.45
+	aggression 0.60
+	awareness 0.55
+}
+{
+	name "Sgt Clarke"
+	skin pilot/default
+	team "Entente"
+	group airmen-britain
+	guid 0b7f4697-85f1-536c-8b8e-cc79de190619
+	helmet 3b2618
+	shirt 7a6a46
+	pants 6e6040
+	skill 0.55
+	aggression 0.50
+	awareness 0.65
+}
+{
+	name "2/Lt Turner"
+	skin pilot/default
+	team "Entente"
+	group airmen-britain
+	guid 80184faa-15ce-5f63-af9c-fd546f5b741c
+	helmet 3b2618
+	shirt 5e5236
+	pants 8a7a4a
+	skill 0.45
+	aggression 0.55
+	awareness 0.45
+}
+{
+	name "Lt Cooper"
+	skin pilot/default
+	team "Entente"
+	group airmen-britain
+	guid b36ca337-13df-5fd6-916c-0c14cb00cadd
+	helmet 3b2618
+	shirt 5e5236
+	pants 8a7a4a
+	skill 0.50
+	aggression 0.45
+	awareness 0.65
+}
+{
+	name "Sgt Hill"
+	skin pilot/default
+	team "Entente"
+	group airmen-britain
+	guid 063e1539-5aea-5ac0-ad32-e2761c889e11
+	helmet 3b2618
+	shirt 7a6a46
+	pants 6e6040
+	skill 0.65
+	aggression 0.70
+	awareness 0.55
+}
+{
+	name "2/Lt Ward"
+	skin pilot/default
+	team "Entente"
+	group airmen-britain
+	guid c77cc65f-39fe-5e9f-8f7d-382ee38f7a8f
+	helmet 5a3a24
+	shirt 7a6a46
+	pants 8a7a4a
+	skill 0.45
+	aggression 0.55
+	awareness 0.60
+}
+{
+	name "Ltn Schmidt"
+	skin pilot/default
+	team "Central Powers"
+	group airmen-germany
+	guid e4ed85da-e36d-5eae-afc2-e82d2fe3eb64
+	helmet 1e1e20
+	shirt 6a6e5a
+	pants 5e6238
+	skill 0.50
+	aggression 0.55
+	awareness 0.50
+}
+{
+	name "Vzfw Schneider"
+	skin pilot/default
+	team "Central Powers"
+	group airmen-germany
+	guid 752115f7-a7f1-56ec-b421-790fb9bc965d
+	helmet 3b2618
+	shirt 54584a
+	pants 46492c
+	skill 0.65
+	aggression 0.55
+	awareness 0.40
+}
+{
+	name "Ltn Fischer"
+	skin pilot/default
+	team "Central Powers"
+	group airmen-germany
+	guid 966d3757-fccf-5bf1-8f3a-86d860c7869c
+	helmet 1e1e20
+	shirt 6a6e5a
+	pants 5e6238
+	skill 0.60
+	aggression 0.60
+	awareness 0.55
+}
+{
+	name "Uffz Weber"
+	skin pilot/default
+	team "Central Powers"
+	group airmen-germany
+	guid fda8fce9-b411-514f-8a6a-a477bef25e43
+	helmet 1e1e20
+	shirt 54584a
+	pants 5e6238
+	skill 0.55
+	aggression 0.50
+	awareness 0.45
+}
+{
+	name "Ltn Meyer"
+	skin pilot/default
+	team "Central Powers"
+	group airmen-germany
+	guid 45ef50c3-640c-5a27-98ad-395ea4c0d618
+	helmet 1e1e20
+	shirt 6a6e5a
+	pants 46492c
+	skill 0.55
+	aggression 0.45
+	awareness 0.55
+}
+{
+	name "Vzfw Wagner"
+	skin pilot/default
+	team "Central Powers"
+	group airmen-germany
+	guid bc347595-fd4f-5380-b3dc-6598273f3643
+	helmet 3b2618
+	shirt 54584a
+	pants 46492c
+	skill 0.55
+	aggression 0.60
+	awareness 0.40
+}
+{
+	name "Ltn Schulz"
+	skin pilot/default
+	team "Central Powers"
+	group airmen-germany
+	guid 306a5f94-ae14-5927-b82b-5891c0fbe570
+	helmet 1e1e20
+	shirt 6a6e5a
+	pants 46492c
+	skill 0.45
+	aggression 0.50
+	awareness 0.60
+}
+{
+	name "Uffz Hoffmann"
+	skin pilot/default
+	team "Central Powers"
+	group airmen-germany
+	guid eb40bad8-e692-57ae-9004-d29081ac3ebb
+	helmet 3b2618
+	shirt 6a6e5a
+	pants 5e6238
+	skill 0.50
+	aggression 0.65
+	awareness 0.65
+}
+{
+	name "Ltn Koch"
+	skin pilot/default
+	team "Central Powers"
+	group airmen-germany
+	guid 82738e82-45f9-56b8-840b-590c80a9f8a1
+	helmet 1e1e20
+	shirt 54584a
+	pants 5e6238
+	skill 0.55
+	aggression 0.50
+	awareness 0.55
+}
+{
+	name "Vzfw Bauer"
+	skin pilot/default
+	team "Central Powers"
+	group airmen-germany
+	guid 14633fa0-a4f1-5d77-a4b5-1f2d61a46f24
+	helmet 1e1e20
+	shirt 6a6e5a
+	pants 5e6238
+	skill 0.65
+	aggression 0.50
+	awareness 0.60
+}
+{
+	name "Ltn Richter"
+	skin pilot/default
+	team "Central Powers"
+	group airmen-germany
+	guid 17f62b27-8332-5594-8c71-de293622cff2
+	helmet 1e1e20
+	shirt 54584a
+	pants 46492c
+	skill 0.65
+	aggression 0.45
+	awareness 0.45
+}
+{
+	name "Uffz Klein"
+	skin pilot/default
+	team "Central Powers"
+	group airmen-germany
+	guid 27718ad2-945c-5ce4-b6eb-b42339d7c941
+	helmet 3b2618
+	shirt 54584a
+	pants 5e6238
+	skill 0.55
+	aggression 0.65
+	awareness 0.65
+}
+{
+	name "Ltn Neumann"
+	skin pilot/default
+	team "Central Powers"
+	group airmen-germany
+	guid 76e08fa3-880e-55a0-9988-cfba0c37a7bc
+	helmet 1e1e20
+	shirt 54584a
+	pants 5e6238
+	skill 0.65
+	aggression 0.65
+	awareness 0.50
+}
+{
+	name "Vzfw Schwarz"
+	skin pilot/default
+	team "Central Powers"
+	group airmen-germany
+	guid b3aabf96-fd01-5141-bbd8-e0bebcc79752
+	helmet 3b2618
+	shirt 54584a
+	pants 5e6238
+	skill 0.65
+	aggression 0.60
+	awareness 0.60
+}
+{
+	name "Uffz Zimmermann"
+	skin pilot/default
+	team "Central Powers"
+	group airmen-germany
+	guid 8b9e0095-4cbb-55a4-be1c-4c273fd85eaf
+	helmet 1e1e20
+	shirt 54584a
+	pants 5e6238
+	skill 0.45
+	aggression 0.70
+	awareness 0.65
+}
+{
+	name "Ltn Braun"
+	skin pilot/default
+	team "Central Powers"
+	group airmen-germany
+	guid 569c5c05-85dd-51c9-ba16-5e69c5a9306c
+	helmet 3b2618
+	shirt 6a6e5a
+	pants 5e6238
+	skill 0.60
+	aggression 0.65
+	awareness 0.45
+}
+{
+	name "Vzfw Krueger"
+	skin pilot/default
+	team "Central Powers"
+	group airmen-germany
+	guid ae6fea60-e24d-54ed-8063-75cc4a8f06d3
+	helmet 3b2618
+	shirt 54584a
+	pants 5e6238
+	skill 0.50
+	aggression 0.50
+	awareness 0.55
+}
+{
+	name "Ltn Lange"
+	skin pilot/default
+	team "Central Powers"
+	group airmen-germany
+	guid 6362ea29-e8ba-51f4-bb64-7531565f0052
+	helmet 3b2618
+	shirt 6a6e5a
+	pants 5e6238
+	skill 0.50
+	aggression 0.65
+	awareness 0.40
+}
+{
+	name "Uffz Werner"
+	skin pilot/default
+	team "Central Powers"
+	group airmen-germany
+	guid 9741eb41-e0de-516d-9e97-d39404203836
+	helmet 1e1e20
+	shirt 6a6e5a
+	pants 46492c
+	skill 0.45
+	aggression 0.50
+	awareness 0.60
+}
+{
+	name "Ltn Krause"
+	skin pilot/default
+	team "Central Powers"
+	group airmen-germany
+	guid 8f7f86ef-f9c7-5f42-a4a2-147613252a6c
+	helmet 1e1e20
+	shirt 6a6e5a
+	pants 5e6238
+	skill 0.45
+	aggression 0.50
+	awareness 0.45
+}
+{
+	name "Vzfw Lehmann"
+	skin pilot/default
+	team "Central Powers"
+	group airmen-germany
+	guid bd951382-d04f-5b7d-b509-a902e2c31727
+	helmet 3b2618
+	shirt 54584a
+	pants 46492c
+	skill 0.65
+	aggression 0.55
+	awareness 0.50
+}
+{
+	name "Ltn Huber"
+	skin pilot/default
+	team "Central Powers"
+	group airmen-germany
+	guid ff5325eb-abb8-5130-b825-8ec005868f69
+	helmet 3b2618
+	shirt 6a6e5a
+	pants 5e6238
+	skill 0.45
+	aggression 0.65
+	awareness 0.65
+}
+{
+	name "Uffz Kaiser"
+	skin pilot/default
+	team "Central Powers"
+	group airmen-germany
+	guid 03672d0a-6998-52d1-b832-a3e472045985
+	helmet 1e1e20
+	shirt 54584a
+	pants 46492c
+	skill 0.65
+	aggression 0.65
+	awareness 0.45
+}
+{
+	name "Ltn Fuchs"
+	skin pilot/default
+	team "Central Powers"
+	group airmen-germany
+	guid a3c88ce1-5a0e-510a-a358-41c0555da87c
+	helmet 1e1e20
+	shirt 6a6e5a
+	pants 5e6238
+	skill 0.60
+	aggression 0.65
+	awareness 0.40
+}
+{
+	name "Vzfw Peters"
+	skin pilot/default
+	team "Central Powers"
+	group airmen-germany
+	guid f53bceea-f637-5033-a4ba-226d1521a519
+	helmet 1e1e20
+	shirt 6a6e5a
+	pants 46492c
+	skill 0.50
+	aggression 0.50
+	awareness 0.40
+}
+{
+	name "Ltn Scholz"
+	skin pilot/default
+	team "Central Powers"
+	group airmen-germany
+	guid b62c3ae3-0859-576d-abf9-506f1eebeb42
+	helmet 3b2618
+	shirt 6a6e5a
+	pants 46492c
+	skill 0.60
+	aggression 0.60
+	awareness 0.40
+}
+{
+	name "Sgt Martin"
+	skin pilot/default
+	team "Entente"
+	group airmen-france
+	guid 1a2aa6c4-85a3-53aa-83ac-38bedd8aa7c4
+	helmet 5a3a24
+	shirt 7e9cb8
+	pants 6e6040
+	skill 0.60
+	aggression 0.70
+	awareness 0.45
+}
+{
+	name "Cpl Bernard"
+	skin pilot/default
+	team "Entente"
+	group airmen-france
+	guid bd7c80fe-ab56-5793-b1dc-ab217668ff84
+	helmet 3b2618
+	shirt 66819c
+	pants 8a7a4a
+	skill 0.60
+	aggression 0.50
+	awareness 0.55
+}
+{
+	name "Adj Dubois"
+	skin pilot/default
+	team "Entente"
+	group airmen-france
+	guid 501d67f9-2f67-5335-a887-9efdacacf957
+	helmet 5a3a24
+	shirt 66819c
+	pants 8a7a4a
+	skill 0.60
+	aggression 0.60
+	awareness 0.55
+}
+{
+	name "S/Lt Robert"
+	skin pilot/default
+	team "Entente"
+	group airmen-france
+	guid 17ef1305-6a6d-5c6a-80dd-d13103787571
+	helmet 5a3a24
+	shirt 7e9cb8
+	pants 8a7a4a
+	skill 0.65
+	aggression 0.65
+	awareness 0.45
+}
+{
+	name "Sgt Richard"
+	skin pilot/default
+	team "Entente"
+	group airmen-france
+	guid 8d09231a-0540-5228-981c-f7ebd4021e49
+	helmet 5a3a24
+	shirt 66819c
+	pants 6e6040
+	skill 0.45
+	aggression 0.45
+	awareness 0.55
+}
+{
+	name "Cpl Petit"
+	skin pilot/default
+	team "Entente"
+	group airmen-france
+	guid dcc9b160-e0d3-506a-ae77-8fde687d26b7
+	helmet 5a3a24
+	shirt 66819c
+	pants 6e6040
+	skill 0.60
+	aggression 0.55
+	awareness 0.50
+}
+{
+	name "Sgt Durand"
+	skin pilot/default
+	team "Entente"
+	group airmen-france
+	guid 9cc28dc9-afae-543d-b084-7546a26d7309
+	helmet 3b2618
+	shirt 66819c
+	pants 8a7a4a
+	skill 0.55
+	aggression 0.50
+	awareness 0.50
+}
+{
+	name "Adj Leroy"
+	skin pilot/default
+	team "Entente"
+	group airmen-france
+	guid d2983f4c-dff5-52b6-83d3-dd87a6f694c9
+	helmet 5a3a24
+	shirt 7e9cb8
+	pants 8a7a4a
+	skill 0.45
+	aggression 0.70
+	awareness 0.60
+}
+{
+	name "Cpl Moreau"
+	skin pilot/default
+	team "Entente"
+	group airmen-france
+	guid b581aaf1-11da-5018-aed0-ec1ee8ed0ced
+	helmet 5a3a24
+	shirt 66819c
+	pants 8a7a4a
+	skill 0.60
+	aggression 0.50
+	awareness 0.40
+}
+{
+	name "S/Lt Simon"
+	skin pilot/default
+	team "Entente"
+	group airmen-france
+	guid 87ce4bd1-a6ff-5b29-9c75-ba99781da504
+	helmet 5a3a24
+	shirt 7e9cb8
+	pants 8a7a4a
+	skill 0.50
+	aggression 0.50
+	awareness 0.60
+}
+{
+	name "Sgt Laurent"
+	skin pilot/default
+	team "Entente"
+	group airmen-france
+	guid 92c8a107-838b-5908-a671-2910274e0599
+	helmet 3b2618
+	shirt 7e9cb8
+	pants 6e6040
+	skill 0.45
+	aggression 0.65
+	awareness 0.60
+}
+{
+	name "Cpl Lefebvre"
+	skin pilot/default
+	team "Entente"
+	group airmen-france
+	guid 462b17c7-60f4-5859-9d47-1971e117b4d8
+	helmet 3b2618
+	shirt 7e9cb8
+	pants 6e6040
+	skill 0.65
+	aggression 0.55
+	awareness 0.45
+}
+{
+	name "Sgt Michel"
+	skin pilot/default
+	team "Entente"
+	group airmen-france
+	guid f9d14cc6-3c69-51ef-98eb-aa05d634abf5
+	helmet 5a3a24
+	shirt 7e9cb8
+	pants 8a7a4a
+	skill 0.55
+	aggression 0.60
+	awareness 0.55
+}
+{
+	name "Adj David"
+	skin pilot/default
+	team "Entente"
+	group airmen-france
+	guid 1b479a56-956a-501a-9cec-483f061e7cb2
+	helmet 5a3a24
+	shirt 7e9cb8
+	pants 6e6040
+	skill 0.60
+	aggression 0.65
+	awareness 0.55
+}
+{
+	name "Cpl Bertrand"
+	skin pilot/default
+	team "Entente"
+	group airmen-france
+	guid 721e78ca-b02f-5ab7-b7fe-78a4950ab165
+	helmet 3b2618
+	shirt 7e9cb8
+	pants 8a7a4a
+	skill 0.50
+	aggression 0.65
+	awareness 0.55
+}
+{
+	name "Sgt Roux"
+	skin pilot/default
+	team "Entente"
+	group airmen-france
+	guid c5f358b2-b590-509c-9e17-3ca1ba4745bd
+	helmet 3b2618
+	shirt 7e9cb8
+	pants 6e6040
+	skill 0.55
+	aggression 0.65
+	awareness 0.40
+}
+{
+	name "S/Lt Vincent"
+	skin pilot/default
+	team "Entente"
+	group airmen-france
+	guid 94b05bf2-29ab-538c-b689-1ed05f400a96
+	helmet 3b2618
+	shirt 66819c
+	pants 8a7a4a
+	skill 0.50
+	aggression 0.50
+	awareness 0.60
+}
+{
+	name "Cpl Fournier"
+	skin pilot/default
+	team "Entente"
+	group airmen-france
+	guid 2d6269e3-4d1e-5b2f-9a80-d524aadeb9cd
+	helmet 3b2618
+	shirt 7e9cb8
+	pants 6e6040
+	skill 0.65
+	aggression 0.50
+	awareness 0.45
+}
+{
+	name "Sgt Morel"
+	skin pilot/default
+	team "Entente"
+	group airmen-france
+	guid f0b94623-40c4-529e-a369-86ef90e87827
+	helmet 3b2618
+	shirt 7e9cb8
+	pants 6e6040
+	skill 0.55
+	aggression 0.55
+	awareness 0.55
+}
+{
+	name "Adj Girard"
+	skin pilot/default
+	team "Entente"
+	group airmen-france
+	guid fe1fe737-1eb0-59ac-bd1c-326b61b6617b
+	helmet 3b2618
+	shirt 7e9cb8
+	pants 6e6040
+	skill 0.55
+	aggression 0.45
+	awareness 0.65
+}
+{
+	name "Lt Miller"
+	skin pilot/default
+	team "Entente"
+	group airmen-usa
+	guid 3b5865a0-cdd8-5c97-8038-78dfd538f3a8
+	helmet 5a3a24
+	shirt 7a7048
+	pants 8a7a4a
+	skill 0.45
+	aggression 0.55
+	awareness 0.45
+}
+{
+	name "Lt Davis"
+	skin pilot/default
+	team "Entente"
+	group airmen-usa
+	guid 1196014c-a0e3-5d19-9907-3c59dec82890
+	helmet 3b2618
+	shirt 7a7048
+	pants 6e6040
+	skill 0.50
+	aggression 0.55
+	awareness 0.55
+}
+{
+	name "Lt Anderson"
+	skin pilot/default
+	team "Entente"
+	group airmen-usa
+	guid 10c68c02-cba6-5e38-a475-645fe73d793b
+	helmet 5a3a24
+	shirt 7a7048
+	pants 8a7a4a
+	skill 0.50
+	aggression 0.55
+	awareness 0.45
+}
+{
+	name "Lt Moore"
+	skin pilot/default
+	team "Entente"
+	group airmen-usa
+	guid fb88ad9a-f302-5789-91ba-651edc80e65c
+	helmet 5a3a24
+	shirt 5e5636
+	pants 6e6040
+	skill 0.45
+	aggression 0.50
+	awareness 0.40
+}
+{
+	name "Lt Young"
+	skin pilot/default
+	team "Entente"
+	group airmen-usa
+	guid 86bc3fea-e7b5-5b57-8492-2c0630acc54a
+	helmet 5a3a24
+	shirt 5e5636
+	pants 6e6040
+	skill 0.65
+	aggression 0.70
+	awareness 0.65
+}
+{
+	name "Lt Allen"
+	skin pilot/default
+	team "Entente"
+	group airmen-usa
+	guid 0961f06d-3634-5508-998a-9a2919ac4e4a
+	helmet 3b2618
+	shirt 5e5636
+	pants 6e6040
+	skill 0.55
+	aggression 0.45
+	awareness 0.50
+}
+{
+	name "Lt King"
+	skin pilot/default
+	team "Entente"
+	group airmen-usa
+	guid 585e957a-8c12-5f71-8a28-68f951b1d1d0
+	helmet 3b2618
+	shirt 7a7048
+	pants 6e6040
+	skill 0.65
+	aggression 0.50
+	awareness 0.40
+}
+{
+	name "Lt Scott"
+	skin pilot/default
+	team "Entente"
+	group airmen-usa
+	guid 938e19d5-cc7d-5572-bb95-a3cdc8fb7753
+	helmet 3b2618
+	shirt 7a7048
+	pants 8a7a4a
+	skill 0.65
+	aggression 0.60
+	awareness 0.55
+}
+{
+	name "Lt Adams"
+	skin pilot/default
+	team "Entente"
+	group airmen-usa
+	guid 49c4f098-9074-55f4-9d92-a302bb0b2905
+	helmet 5a3a24
+	shirt 5e5636
+	pants 8a7a4a
+	skill 0.45
+	aggression 0.50
+	awareness 0.40
+}
+{
+	name "Lt Nelson"
+	skin pilot/default
+	team "Entente"
+	group airmen-usa
+	guid aa0f6f23-143e-5ed8-a9c2-da4f0a7d6d1f
+	helmet 5a3a24
+	shirt 5e5636
+	pants 8a7a4a
+	skill 0.60
+	aggression 0.60
+	awareness 0.45
+}
+{
+	name "Lt Mitchell"
+	skin pilot/default
+	team "Entente"
+	group airmen-usa
+	guid 13127fbd-902b-5e1d-b80c-24b27987889b
+	helmet 3b2618
+	shirt 7a7048
+	pants 6e6040
+	skill 0.60
+	aggression 0.60
+	awareness 0.60
+}
+{
+	name "Lt Parker"
+	skin pilot/default
+	team "Entente"
+	group airmen-usa
+	guid 4e43080e-f38d-590e-80a9-da163ac283db
+	helmet 3b2618
+	shirt 7a7048
+	pants 6e6040
+	skill 0.55
+	aggression 0.70
+	awareness 0.65
+}
+{
+	name "Serg Rossi"
+	skin pilot/default
+	team "Entente"
+	group airmen-italy
+	guid 33ea31ab-0f8a-5392-abe6-92a33aeadfe5
+	helmet 1e1e20
+	shirt 585c4e
+	pants 5e6238
+	skill 0.45
+	aggression 0.45
+	awareness 0.60
+}
+{
+	name "Ten Russo"
+	skin pilot/default
+	team "Entente"
+	group airmen-italy
+	guid 030ccaba-2161-5698-ae23-3f3f0837a0dd
+	helmet 1e1e20
+	shirt 6e7262
+	pants 5e6238
+	skill 0.55
+	aggression 0.45
+	awareness 0.45
+}
+{
+	name "Serg Ferrari"
+	skin pilot/default
+	team "Entente"
+	group airmen-italy
+	guid 4754b5b3-c71d-540b-8175-9b51c8e93c55
+	helmet 1e1e20
+	shirt 585c4e
+	pants 5e6238
+	skill 0.55
+	aggression 0.45
+	awareness 0.65
+}
+{
+	name "Cpl Esposito"
+	skin pilot/default
+	team "Entente"
+	group airmen-italy
+	guid ee9a331d-c660-539a-9866-17dddfea891c
+	helmet 1e1e20
+	shirt 6e7262
+	pants 5e6238
+	skill 0.55
+	aggression 0.55
+	awareness 0.55
+}
+{
+	name "Ten Bianchi"
+	skin pilot/default
+	team "Entente"
+	group airmen-italy
+	guid 938488f4-59e7-568a-8988-4c159e3ea9ff
+	helmet 1e1e20
+	shirt 585c4e
+	pants 5e6238
+	skill 0.50
+	aggression 0.60
+	awareness 0.50
+}
+{
+	name "Serg Romano"
+	skin pilot/default
+	team "Entente"
+	group airmen-italy
+	guid 182f3403-6a00-5c0a-b8b0-e506095a38da
+	helmet 3b2618
+	shirt 6e7262
+	pants 5e6238
+	skill 0.60
+	aggression 0.70
+	awareness 0.55
+}
+{
+	name "Cpl Colombo"
+	skin pilot/default
+	team "Entente"
+	group airmen-italy
+	guid f9d7754d-014e-5f25-bd70-ce285916605f
+	helmet 1e1e20
+	shirt 6e7262
+	pants 46492c
+	skill 0.45
+	aggression 0.65
+	awareness 0.55
+}
+{
+	name "Serg Ricci"
+	skin pilot/default
+	team "Entente"
+	group airmen-italy
+	guid 4a3886c7-f906-5e81-a4f8-1e875edebec5
+	helmet 1e1e20
+	shirt 585c4e
+	pants 5e6238
+	skill 0.55
+	aggression 0.70
+	awareness 0.60
+}
+{
+	name "Ten Marino"
+	skin pilot/default
+	team "Entente"
+	group airmen-italy
+	guid 325de4fe-c682-5b93-8a4f-196a625cd20f
+	helmet 3b2618
+	shirt 585c4e
+	pants 5e6238
+	skill 0.65
+	aggression 0.50
+	awareness 0.55
+}
+{
+	name "Serg Greco"
+	skin pilot/default
+	team "Entente"
+	group airmen-italy
+	guid 2dfe8239-81ac-509a-b00f-f48f1cd94b3b
+	helmet 3b2618
+	shirt 6e7262
+	pants 5e6238
+	skill 0.50
+	aggression 0.65
+	awareness 0.60
+}
+{
+	name "Cpl Bruno"
+	skin pilot/default
+	team "Entente"
+	group airmen-italy
+	guid 91947233-dd35-5e35-8376-803469bd02dc
+	helmet 1e1e20
+	shirt 6e7262
+	pants 5e6238
+	skill 0.65
+	aggression 0.60
+	awareness 0.50
+}
+{
+	name "Ten Gallo"
+	skin pilot/default
+	team "Entente"
+	group airmen-italy
+	guid d60dda1e-4fda-5f4c-bd44-6fe1e8052d58
+	helmet 1e1e20
+	shirt 6e7262
+	pants 46492c
+	skill 0.45
+	aggression 0.55
+	awareness 0.45
+}
+{
+	name "Zgsf Gruber"
+	skin pilot/default
+	team "Central Powers"
+	group airmen-austria
+	guid 5b302c7f-a34a-5f4b-9c2e-8c7f8e7243ce
+	helmet 1e1e20
+	shirt 585c54
+	pants 5a5e54
+	skill 0.65
+	aggression 0.45
+	awareness 0.45
+}
+{
+	name "Fw Pichler"
+	skin pilot/default
+	team "Central Powers"
+	group airmen-austria
+	guid 4cc4f6b4-d0b4-56a0-91ba-0621c95ea155
+	helmet 3b2618
+	shirt 6e7268
+	pants 5a5e54
+	skill 0.50
+	aggression 0.55
+	awareness 0.60
+}
+{
+	name "Ltn Steiner"
+	skin pilot/default
+	team "Central Powers"
+	group airmen-austria
+	guid 851fedff-284f-5520-be79-eb1ffcd931e2
+	helmet 3b2618
+	shirt 585c54
+	pants 44483e
+	skill 0.45
+	aggression 0.65
+	awareness 0.65
+}
+{
+	name "Zgsf Moser"
+	skin pilot/default
+	team "Central Powers"
+	group airmen-austria
+	guid df5138bb-2602-5f7b-b01d-76ef5ca11fc5
+	helmet 3b2618
+	shirt 6e7268
+	pants 5a5e54
+	skill 0.55
+	aggression 0.55
+	awareness 0.45
+}
+{
+	name "Fw Mayer"
+	skin pilot/default
+	team "Central Powers"
+	group airmen-austria
+	guid f0c79a1a-bcc7-513b-a72e-228bebc47414
+	helmet 1e1e20
+	shirt 6e7268
+	pants 44483e
+	skill 0.55
+	aggression 0.70
+	awareness 0.60
+}
+{
+	name "Ltn Hofer"
+	skin pilot/default
+	team "Central Powers"
+	group airmen-austria
+	guid e1867539-acc0-5f57-9697-33c0cc1e3b07
+	helmet 3b2618
+	shirt 6e7268
+	pants 5a5e54
+	skill 0.65
+	aggression 0.45
+	awareness 0.40
+}
+{
+	name "Zgsf Leitner"
+	skin pilot/default
+	team "Central Powers"
+	group airmen-austria
+	guid 3cf74a16-c603-5345-990d-a5115d066258
+	helmet 1e1e20
+	shirt 585c54
+	pants 44483e
+	skill 0.60
+	aggression 0.55
+	awareness 0.50
+}
+{
+	name "Fw Berger"
+	skin pilot/default
+	team "Central Powers"
+	group airmen-austria
+	guid 8511c07c-7f1d-5852-931f-bf32fdc5da9e
+	helmet 1e1e20
+	shirt 6e7268
+	pants 5a5e54
+	skill 0.45
+	aggression 0.60
+	awareness 0.65
+}
+{
+	name "Zgsf Eder"
+	skin pilot/default
+	team "Central Powers"
+	group airmen-austria
+	guid 826d887f-684a-500e-9bf8-0af455497877
+	helmet 1e1e20
+	shirt 585c54
+	pants 5a5e54
+	skill 0.60
+	aggression 0.50
+	awareness 0.40
+}
+{
+	name "Fw Winkler"
+	skin pilot/default
+	team "Central Powers"
+	group airmen-austria
+	guid d46bb7d3-7bd1-5e30-be20-2bd34d23eb5f
+	helmet 1e1e20
+	shirt 6e7268
+	pants 5a5e54
+	skill 0.50
+	aggression 0.45
+	awareness 0.55
+}
+{
+	name "Zgsf Nagy"
+	skin pilot/default
+	team "Central Powers"
+	group airmen-austria
+	guid 290dd55e-b610-59ca-9895-b0bceec04d49
+	helmet 3b2618
+	shirt 6e7268
+	pants 44483e
+	skill 0.55
+	aggression 0.70
+	awareness 0.40
+}
+{
+	name "Ltn Kovacs"
+	skin pilot/default
+	team "Central Powers"
+	group airmen-austria
+	guid 5d22c446-582b-5426-9c3b-bad4d5a2e2d9
+	helmet 1e1e20
+	shirt 585c54
+	pants 5a5e54
+	skill 0.50
+	aggression 0.55
+	awareness 0.55
 }

@@ -16,6 +16,9 @@
 // C.IIIs; the other squadrons, the French, the Pfalz and the Rumplers, their times and heights, the
 // balloons and the guns are ours, so that the sky is as full as it was that spring.
 //
+// Most crews are plain airmen, of the roster's groups, and a few are named, so that to meet Richthofen means
+// something.
+//
 // The overlay's format is described in the aces game's README, under Scenarios.
 
 {
@@ -656,7 +659,7 @@ and land at a field of ours. The wind is in the east."
 	"count" "3"
 	"delay" "0"
 	"respawn" "-1"
-	"ai" "Brown Carter Alexander"
+	"ai" "Brown airmen-britain"
 }
 {
 	"classname" "func_aerodrome_team1"
@@ -697,7 +700,7 @@ and land at a field of ours. The wind is in the east."
 	"count" "4"
 	"delay" "0"
 	"respawn" "-1"
-	"ai" "Mannock Collishaw Barker Gillet"
+	"ai" "Mannock airmen-britain"
 }
 {
 	"classname" "func_aerodrome_team1"
@@ -738,7 +741,7 @@ and land at a field of ours. The wind is in the east."
 	"count" "2"
 	"delay" "0"
 	"respawn" "-1"
-	"ai" "Rees Campbell"
+	"ai" "airmen-britain"
 	"target" "re8_0"
 }
 {
@@ -780,7 +783,7 @@ and land at a field of ours. The wind is in the east."
 	"count" "4"
 	"delay" "20"
 	"respawn" "-1"
-	"ai" "Fenwick Baker Carline Watkins"
+	"ai" "airmen-britain"
 }
 {
 	"classname" "func_aerodrome_team1"
@@ -821,7 +824,7 @@ and land at a field of ours. The wind is in the east."
 	"count" "4"
 	"delay" "240"
 	"respawn" "-1"
-	"ai" "McCudden Bishop Beauchamp-Proctor Kindley"
+	"ai" "McCudden airmen-britain"
 }
 {
 	"classname" "func_aerodrome_team1"
@@ -862,7 +865,7 @@ and land at a field of ours. The wind is in the east."
 	"count" "3"
 	"delay" "360"
 	"respawn" "-1"
-	"ai" "Fonck Madon Nungesser"
+	"ai" "Fonck airmen-france"
 }
 // team2: the flights of the Central Powers, each from its air start
 {
@@ -904,7 +907,7 @@ and land at a field of ours. The wind is in the east."
 	"count" "4"
 	"delay" "0"
 	"respawn" "-1"
-	"ai" "Loewenhardt Stark Udet Becker"
+	"ai" "Udet airmen-germany"
 }
 {
 	"classname" "func_aerodrome_team2"
@@ -945,7 +948,7 @@ and land at a field of ours. The wind is in the east."
 	"count" "2"
 	"delay" "0"
 	"respawn" "-1"
-	"ai" "Althaus Bernert"
+	"ai" "airmen-germany"
 	"target" "c3_0"
 }
 {
@@ -987,7 +990,7 @@ and land at a field of ours. The wind is in the east."
 	"count" "4"
 	"delay" "20"
 	"respawn" "-1"
-	"ai" "Richthofen Wenzl Hantelmann Lenz"
+	"ai" "Richthofen Wenzl airmen-germany"
 }
 {
 	"classname" "func_aerodrome_team2"
@@ -1028,7 +1031,7 @@ and land at a field of ours. The wind is in the east."
 	"count" "4"
 	"delay" "120"
 	"respawn" "-1"
-	"ai" "Rumey Baeumer Jacobs Degelow"
+	"ai" "airmen-germany"
 }
 {
 	"classname" "func_aerodrome_team2"
@@ -1069,7 +1072,7 @@ and land at a field of ours. The wind is in the east."
 	"count" "4"
 	"delay" "270"
 	"respawn" "-1"
-	"ai" "Goering Loerzer Schleich Bluemener"
+	"ai" "airmen-germany"
 }
 {
 	"classname" "func_aerodrome_team2"
@@ -1110,7 +1113,7 @@ and land at a field of ours. The wind is in the east."
 	"count" "3"
 	"delay" "390"
 	"respawn" "-1"
-	"ai" "Bohnenkamp Rolff Berthold"
+	"ai" "airmen-germany"
 }
 {
 	"classname" "func_aerodrome_team2"
@@ -1152,6 +1155,7 @@ and land at a field of ours. The wind is in the east."
 	"delay" "420"
 	"respawn" "-1"
 	"target" "rumpler_0"
+	"ai" "airmen-germany"
 }
 // home: the field of the patrol
 {
