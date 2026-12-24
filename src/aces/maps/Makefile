@@ -2,7 +2,7 @@
 #
 #   make            writes each map into $(MAPS_DIR), its chart and masks into $(GAME)/charts/<map>, and its ground
 #                   in each season into $(GAME)/textures/<map>
-#   make <map>      does so for one map: cappy, verdun, argonne, vosges, flanders or st-mihiel
+#   make <map>      does so for one map: cappy, verdun, argonne, vosges, flanders, st-mihiel, london or grappa
 #   make bsp        makes them all, then compiles each and packs it into $(GAME)/map-<map>.pk3, as make does in the
 #                   repository's root
 #
@@ -30,7 +30,7 @@ GROUND_PIXELS ?= 4096
 # the chart is an image of the whole terrain
 CHART_PIXELS ?= 4096
 
-MAPS = cappy verdun argonne vosges flanders st-mihiel london
+MAPS = cappy verdun argonne vosges flanders st-mihiel london grappa
 SEASONS = spring summer autumn winter
 
 # terrainfu is a package in the tools directory, which PYTHONPATH puts first so that it finds mapfile there too
@@ -77,6 +77,7 @@ bsp: all
 #   _BUILDINGS  how its villages are built, besides what every map's are
 #   _RUINS      where a map has ruins of its own: how they stand, in a pass before _BUILDINGS' that draws ruins alone
 #   _WATER      where a map's water has a material of its own, its name, in place of aces/water
+#   _KEYS       worldspawn keys of the map's own, which follow and so override those that every map has
 #   _BLOCKS     where a map's city is too large for houses, and each of its street blocks is one solid block: what
 #               blockfu needs besides. Such a map has no villages, grows no grass in its city, and has no front line,
 #               and so no teams.dat
@@ -241,6 +242,38 @@ st-mihiel_BUILDINGS = --city-density 0.1 --village-radius 180 --village -8876 17
 st-mihiel_TERRACES = --cobbles --walls --models $(GAME)/models/mapobjects/streets/st-mihiel
 st-mihiel_TOWN = --at -6379 -2138
 
+# grappa: Monte Grappa and the Piave as the front stood through 1918, 20 km across, from the surveys that
+# target/aces/docs/maps-grappa.txt credits. Its ground is the alpine preset's, with snow above 1,150 m in spring, and
+# its land is laid 12 m true rather than 6, for its mountains' brushes are many. The villages within 3 km of the front
+# are ruins, and the whole ones are kept off a strip along it
+grappa_NAME = Grappa
+grappa_SIZE = 20000
+grappa_HALF = 10000
+grappa_Z = 0 2000
+grappa_XCF = --heightmap-pixels 4096
+grappa_FRONT = --pixels 4096
+grappa_GROUND = --cell 188 --preset alpine --snowline 1150
+grappa_TERRAIN = --cell 188 --tolerance 12 --finest 31 --shore 31 --shore-width 6 --base -64 --sky-box 7000 \
+	--water-margin 2 --water-river-depth 5
+# the land is lost in the haze farther off, so that the mountains show, and the clouds ride above Grappa
+grappa_KEYS = --key fog_horizon "8192 24576" --key cloud_base 2300 --key cloud_top 3200
+grappa_RUINS = --village-radius 180 --village-density 0.9 --farm-density 0 --village 2002 -786 --village 2284 3754 \
+	--village 9179 -1013 --village 5625 278 --village 4248 2644
+grappa_BUILDINGS = --city-density 0.1 --village-radius 180 --village -5356 -6879 --village 974 -4575 --village -2563 -5325 \
+	--village 3930 -4546 --village -917 -5304 --village 843 -2726 --village -7293 -7665 --village 8859 -5866 \
+	--village 4158 4978 --village 5477 5036 --village -331 -9608 --village 3823 -8087 --village -1662 -3709 \
+	--village -4131 -6792 --village 4871 8039 --keep-out -10262 2065 450 --keep-out -9637 2381 450 \
+	--keep-out -9013 2697 450 --keep-out -8985 2711 450 --keep-out -8344 2430 450 --keep-out -7703 2148 450 \
+	--keep-out -7062 1867 450 --keep-out -6577 1654 450 --keep-out -5905 1851 450 --keep-out -5233 2047 450 \
+	--keep-out -4561 2244 450 --keep-out -3890 2440 450 --keep-out -3218 2637 450 --keep-out -3070 2680 450 \
+	--keep-out -2376 2589 450 --keep-out -1682 2497 450 --keep-out -988 2406 450 --keep-out -870 2390 450 \
+	--keep-out -230 2107 450 --keep-out 410 1823 450 --keep-out 1050 1540 450 --keep-out 1299 1430 450 \
+	--keep-out 1968 1225 450 --keep-out 2637 1019 450 --keep-out 3307 814 450 --keep-out 3976 608 450 \
+	--keep-out 4244 526 450 --keep-out 4933 402 450 --keep-out 5622 278 450 --keep-out 6311 154 450 \
+	--keep-out 6453 128 450 --keep-out 7093 -154 450 --keep-out 7734 -437 450 --keep-out 8374 -719 450 \
+	--keep-out 8625 -830 450 --keep-out 9287 -1056 450 --keep-out 9950 -1283 450 --keep-out 2002 -786 350 \
+	--keep-out 2284 3754 350 --keep-out 9179 -1013 350 --keep-out 5625 278 350 --keep-out 4248 2644 350
+
 # the manifest of the ruins alone, which a map's _RUINS pass stands
 RUINS = $(IMAGES_DIR)/ruins.json
 
@@ -322,7 +355,7 @@ $(MAPS_DIR)/$(1).map: $(IMAGES_DIR)/$(1)-heightmap.png $(IMAGES_DIR)/$(1)-terrai
 	--key _tb_textures "textures/$(1);textures/aces;textures/common;textures/quake2" \
 	--key _tb_def "external:../scripts/Aces.fgd" --key message "$$($(1)_NAME)" --key games aces --key sky miramar \
 	--key ambient 0.05 --key fog_edge 900 --key fog_horizon "4096 8192" --key trace_epsilon 0.01 --key voxels 0 \
-	--key chart_bounds "-$$($(1)_HALF) -$$($(1)_HALF) $$($(1)_HALF) $$($(1)_HALF)" \
+	--key chart_bounds "-$$($(1)_HALF) -$$($(1)_HALF) $$($(1)_HALF) $$($(1)_HALF)" $$($(1)_KEYS) \
 	$(if $($(1)_RUINS),| $$(SCENERYFU) --buildings $$(RUINS) --terrain $$(IMAGES_DIR)/$(1)-terrain.png --fields $$(GAME)/scenarios/$(1)/sortie-template.ent --max-slope 15 --margin 50 --seed 7 $$($(1)_RUINS)) \
 	$(if $($(1)_BLOCKS),| $$(BLOCKFU) --terrain $(IMAGES_DIR)/$(1)-terrain.png --city $(IMAGES_DIR)/$(1)-city.png $$($(1)_BLOCKS),\
 	| $$(SCENERYFU) --buildings $(BUILDINGS) --terrain $(IMAGES_DIR)/$(1)-terrain.png --city $(IMAGES_DIR)/$(1)-city.png \

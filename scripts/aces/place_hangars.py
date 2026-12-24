@@ -34,6 +34,8 @@ PLAN = {
               'cappy': ('LMSS', 6.5), 'bernes': 'SMSS', 'peronne': 'MSMS', 'cartigny': ('LSSM', 6.5)},
     'flanders': {'f1': 'SMSS', 'f2': 'MSSM', 'f3': ('LSMS', 15.5), 'f4': 'SSMS',
                  'g1': 'MSMS', 'g2': 'SMMS', 'g3': 'SSSM', 'g4': ('LMSS', 18.0)},
+    'grappa': {'f1': ('LMSS', 12.0), 'f2': 'MSSM', 'f3': 'SMSS', 'f4': 'SSMS',
+               'g1': ('LSMS', 12.0), 'g2': 'SMMS', 'g3': 'SSSM', 'g4': 'MSMS'},
     'london': {'f1': 'SMSS', 'f2': 'MSSM', 'f3': ('LSMS', 12.0), 'f4': 'SSMS'},
     'st-mihiel': {'f1': 'SMSS', 'f2': 'MSSM', 'f3': 'SSMS', 'f4': ('LSMS', 20.0),
                   'g1': 'MSMS', 'g2': 'SMMS', 'g3': 'SSSM', 'g4': ('LMSS', 20.0)},
