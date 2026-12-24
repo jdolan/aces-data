@@ -240,7 +240,6 @@ The first team to 40 objective points wins. Kills count toward your score, not t
 	"angle" "168"
 }
 
-
 // Ground fields, from the part _aerodromes.
 
 {
@@ -1058,7 +1057,6 @@ The first team to 40 objective points wins. Kills count toward your score, not t
 	"angle" "198"
 }
 
-
 {
 	"classname" "info_waypoint"
 	"targetname" "br_front"
@@ -1111,7 +1109,6 @@ The first team to 40 objective points wins. Kills count toward your score, not t
 	"delay" "150"
 	"respawn" "300"
 }
-
 
 // Imported from the parts that the scenario editor offers: the sun, the trees and the grass. They are this scenario's own.
 
@@ -1802,7 +1799,6 @@ The first team to 40 objective points wins. Kills count toward your score, not t
 	"origin" "3580 -5900 799"
 }
 
-
 {
 	"classname" "func_flak_team1"
 	"origin" "2194 4253 1281"
@@ -1819,30 +1815,6 @@ The first team to 40 objective points wins. Kills count toward your score, not t
 	"classname" "func_flak_team1"
 	"origin" "2985 -4647 796"
 	"angle" "11"
-}
-
-{
-	"classname" "func_machine_gun_nest_team1"
-	"origin" "1125 6308 1187"
-	"angle" "45"
-}
-
-{
-	"classname" "func_machine_gun_nest_team1"
-	"origin" "2571 2910 1020"
-	"angle" "357"
-}
-
-{
-	"classname" "func_machine_gun_nest_team1"
-	"origin" "2353 -1286 806"
-	"angle" "6"
-}
-
-{
-	"classname" "func_machine_gun_nest_team1"
-	"origin" "3303 -5291 794"
-	"angle" "2"
 }
 
 {
@@ -1863,26 +1835,65 @@ The first team to 40 objective points wins. Kills count toward your score, not t
 	"angle" "191"
 }
 
+// The machine guns along the front, by scripts/aces/nestline.py
+{
+	"classname" "func_machine_gun_nest_team1"
+	"origin" "3032 -7637 1500"
+	"angle" "356"
+}
+{
+	"classname" "func_machine_gun_nest_team1"
+	"origin" "3145 -4654 1500"
+	"angle" "7"
+}
+{
+	"classname" "func_machine_gun_nest_team1"
+	"origin" "2355 -1754 1500"
+	"angle" "14"
+}
+{
+	"classname" "func_machine_gun_nest_team1"
+	"origin" "2207 718 1500"
+	"angle" "346"
+}
+{
+	"classname" "func_machine_gun_nest_team1"
+	"origin" "2534 4271 1500"
+	"angle" "0"
+}
+{
+	"classname" "func_machine_gun_nest_team1"
+	"origin" "284 7069 1500"
+	"angle" "45"
+}
 {
 	"classname" "func_machine_gun_nest_team2"
-	"origin" "1691 6874 1100"
+	"origin" "4065 -6734 1500"
+	"angle" "166"
+}
+{
+	"classname" "func_machine_gun_nest_team2"
+	"origin" "4123 -3705 1500"
+	"angle" "197"
+}
+{
+	"classname" "func_machine_gun_nest_team2"
+	"origin" "3051 -822 1500"
+	"angle" "202"
+}
+{
+	"classname" "func_machine_gun_nest_team2"
+	"origin" "3497 2232 1500"
+	"angle" "180"
+}
+{
+	"classname" "func_machine_gun_nest_team2"
+	"origin" "3011 5197 1500"
+	"angle" "203"
+}
+{
+	"classname" "func_machine_gun_nest_team2"
+	"origin" "771 7837 1500"
 	"angle" "225"
 }
-
-{
-	"classname" "func_machine_gun_nest_team2"
-	"origin" "3370 2878 931"
-	"angle" "177"
-}
-
-{
-	"classname" "func_machine_gun_nest_team2"
-	"origin" "3148 -1196 800"
-	"angle" "186"
-}
-
-{
-	"classname" "func_machine_gun_nest_team2"
-	"origin" "4103 -5256 790"
-	"angle" "182"
-}
+// The end of the machine guns along the front

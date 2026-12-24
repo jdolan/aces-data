@@ -731,3 +731,66 @@ Shoot it down, and come home to Bertangles."
 	"delay" "20"
 	"respawn" "-1"
 }
+
+// The machine guns along the front, by scripts/aces/nestline.py
+{
+	"classname" "func_machine_gun_nest_team1"
+	"origin" "-863 -7019 850"
+	"angle" "0"
+}
+{
+	"classname" "func_machine_gun_nest_team1"
+	"origin" "-546 -4369 850"
+	"angle" "348"
+}
+{
+	"classname" "func_machine_gun_nest_team1"
+	"origin" "-335 -1717 850"
+	"angle" "16"
+}
+{
+	"classname" "func_machine_gun_nest_team1"
+	"origin" "-862 919 850"
+	"angle" "350"
+}
+{
+	"classname" "func_machine_gun_nest_team1"
+	"origin" "-259 3569 850"
+	"angle" "13"
+}
+{
+	"classname" "func_machine_gun_nest_team1"
+	"origin" "-870 6195 850"
+	"angle" "0"
+}
+{
+	"classname" "func_machine_gun_nest_team2"
+	"origin" "197 -6049 850"
+	"angle" "175"
+}
+{
+	"classname" "func_machine_gun_nest_team2"
+	"origin" "992 -3504 850"
+	"angle" "172"
+}
+{
+	"classname" "func_machine_gun_nest_team2"
+	"origin" "456 -894 850"
+	"angle" "201"
+}
+{
+	"classname" "func_machine_gun_nest_team2"
+	"origin" "704 1681 850"
+	"angle" "171"
+}
+{
+	"classname" "func_machine_gun_nest_team2"
+	"origin" "542 4300 850"
+	"angle" "198"
+}
+{
+	"classname" "func_machine_gun_nest_team2"
+	"origin" "329 6893 850"
+	"angle" "172"
+}
+// The end of the machine guns along the front

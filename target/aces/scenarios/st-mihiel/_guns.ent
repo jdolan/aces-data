@@ -417,7 +417,7 @@
 	"origin" "6347 -5536 731"
 }
 
-// The anti-aircraft guns, and the machine-gun nests
+// The anti-aircraft guns
 
 {
 	"classname" "func_flak_team1"
@@ -438,30 +438,6 @@
 }
 
 {
-	"classname" "func_machine_gun_nest_team1"
-	"origin" "-4931 6792 813"
-	"angle" "334"
-}
-
-{
-	"classname" "func_machine_gun_nest_team1"
-	"origin" "-8608 -338 718"
-	"angle" "333"
-}
-
-{
-	"classname" "func_machine_gun_nest_team1"
-	"origin" "-2669 -5815 837"
-	"angle" "77"
-}
-
-{
-	"classname" "func_machine_gun_nest_team1"
-	"origin" "4717 -5737 734"
-	"angle" "91"
-}
-
-{
 	"classname" "func_flak_team2"
 	"origin" "-6065 2090 741"
 	"angle" "153"
@@ -477,30 +453,6 @@
 	"classname" "func_flak_team2"
 	"origin" "3064 -4942 750"
 	"angle" "278"
-}
-
-{
-	"classname" "func_machine_gun_nest_team2"
-	"origin" "-4297 6493 781"
-	"angle" "154"
-}
-
-{
-	"classname" "func_machine_gun_nest_team2"
-	"origin" "-7802 -737 717"
-	"angle" "153"
-}
-
-{
-	"classname" "func_machine_gun_nest_team2"
-	"origin" "-3413 -5030 853"
-	"angle" "257"
-}
-
-{
-	"classname" "func_machine_gun_nest_team2"
-	"origin" "4395 -5046 740"
-	"angle" "271"
 }
 
 {

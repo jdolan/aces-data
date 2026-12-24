@@ -1,0 +1,63 @@
+// Vosges's machine guns along the front, a part that scripts/aces/nestline.py writes, and puts into each of
+// the map's scenarios.
+
+{
+	"classname" "func_machine_gun_nest_team1"
+	"origin" "3032 -7637 1500"
+	"angle" "356"
+}
+{
+	"classname" "func_machine_gun_nest_team1"
+	"origin" "3145 -4654 1500"
+	"angle" "7"
+}
+{
+	"classname" "func_machine_gun_nest_team1"
+	"origin" "2355 -1754 1500"
+	"angle" "14"
+}
+{
+	"classname" "func_machine_gun_nest_team1"
+	"origin" "2207 718 1500"
+	"angle" "346"
+}
+{
+	"classname" "func_machine_gun_nest_team1"
+	"origin" "2534 4271 1500"
+	"angle" "0"
+}
+{
+	"classname" "func_machine_gun_nest_team1"
+	"origin" "284 7069 1500"
+	"angle" "45"
+}
+{
+	"classname" "func_machine_gun_nest_team2"
+	"origin" "4065 -6734 1500"
+	"angle" "166"
+}
+{
+	"classname" "func_machine_gun_nest_team2"
+	"origin" "4123 -3705 1500"
+	"angle" "197"
+}
+{
+	"classname" "func_machine_gun_nest_team2"
+	"origin" "3051 -822 1500"
+	"angle" "202"
+}
+{
+	"classname" "func_machine_gun_nest_team2"
+	"origin" "3497 2232 1500"
+	"angle" "180"
+}
+{
+	"classname" "func_machine_gun_nest_team2"
+	"origin" "3011 5197 1500"
+	"angle" "203"
+}
+{
+	"classname" "func_machine_gun_nest_team2"
+	"origin" "771 7837 1500"
+	"angle" "225"
+}
