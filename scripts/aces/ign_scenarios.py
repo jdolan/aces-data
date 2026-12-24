@@ -219,7 +219,7 @@ BATTERIES = {
     'flanders': {1: [('Boezinge battery', FH, .15, 700, 0), ('St Jean heavy battery', HH, .38, 900, 0), ('Zillebeke battery', FH, .62, 700, 0), ('Voormezele heavy battery', HH, .85, 900, 0)],
                  2: [('Langemarck battery', FH, .15, 700, 0), ('Pilckem heavy battery', HH, .38, 900, 0), ('Gheluvelt battery', FH, .62, 700, 0), ('Hollebeke heavy battery', HH, .85, 900, 450)]},
     'st-mihiel': {1: [('Rouvrois battery', FH, .18, 900, 0), ('Maizey heavy battery', HH, .3, 500, 0), ('Ailly battery', FH, .55, 800, 0), ('Rambucourt heavy battery', HH, .93, 900, 0)],
-                  2: [('Lamorville battery', FH, .12, 700, 0), ('Spada heavy battery', HH, .18, 900, 0), ('Camp des Romains battery', FH, .5, 1100, 0), ('Montsec heavy battery', HH, .9, 1900, 100)]},
+                  2: [('Lamorville battery', FH, .12, 700, 0), ('Spada heavy battery', HH, .18, 900, 0), ('Camp des Romains battery', FH, .53, 1100, 0), ('Montsec heavy battery', HH, .9, 1900, 100)]},
 }[MAP]
 
 
@@ -455,7 +455,7 @@ if MAP == 'vosges':
 //
 ''' + NOTE,
         world=[('message', 'Combat Patrol: Winter 1915'), ('objective_limit', '30'),
-               ('brief', 'Hold the two patrols over the lines.\nEach minute that your team holds a patrol scores 5 objective points.\nThe first team to 30 objective points wins. Kills count toward your score, not the objectives.'),
+               ('brief', 'Hold the two patrols over the lines.\nEach minute that your team holds a patrol scores 5 objective points.\nThe first team to 30 objective points wins.\nKills count toward your score, not the objectives.'),
                ('season', 'winter'), ('time', '10:30'), ('snow', '0.2')] + wind(3, 0, 1, 0.7) + sky(0.5, 2200, 2800, 1915, True) + [('ai', 'Guynemer Nungesser Boelcke Wintgens')],
         objectives=[('Combat Patrol', 6)],
         caps=[('North patrol', .25, 'Combat Patrol'), ('South patrol', .75, 'Combat Patrol')],
@@ -537,7 +537,7 @@ if MAP == 'vosges':
 //
 ''' + NOTE,
         world=[('message', 'War on the Western Front: Summer 1918'), ('objective_limit', '40'),
-               ('brief', 'The balloons, the patrols and the airfields all count toward the match.\nBring down the kite balloons, hold the combat air patrols and bomb the enemy\'s fields.\nThe first team to 40 objective points wins. Kills count toward your score, not the objectives.'),
+               ('brief', 'The balloons, the patrols and the airfields all count toward the match.\nBring down the kite balloons,\nhold the combat air patrols and bomb the enemy\'s fields.\nThe first team to 40 objective points wins.\nKills count toward your score, not the objectives.'),
                ('season', 'summer'), ('time', '15:00')] + wind(4, 0, 2, 1.2) + sky(0.35, 1800, 2500, 1918) + [('ai', 'Fonck Madon Lothar Udet Loewenhardt Goering')],
         objectives=[('Balloon Bust', 4), ('Combat Patrol', 10), ('Aerodrome Raid', 2)],
         caps=[('North patrol', .25, 'Combat Patrol'), ('South patrol', .75, 'Combat Patrol')],
@@ -591,7 +591,7 @@ elif MAP == 'argonne':
 //
 ''' + NOTE,
         world=[('message', 'Combat Patrol: Autumn 1916'), ('objective_limit', '40'),
-               ('brief', 'Hold the two patrols over the lines, and bring down the kite balloons.\nEach minute that your team holds a patrol scores 5 objective points, and each balloon an enemy pilot downs scores 5.\nThe first team to 40 objective points wins. Kills count toward your score, not the objectives.'),
+               ('brief', 'Hold the two patrols over the lines, and bring down the kite balloons.\nEach minute that your team holds a patrol scores 5 objective points,\nand each balloon an enemy pilot downs scores 5.\nThe first team to 40 objective points wins.\nKills count toward your score, not the objectives.'),
                ('season', 'autumn'), ('time', '10:30')] + wind(5, 0, 2, 1) + sky(0.4, 1700, 2400, 1916) + [('ai', 'Guynemer Nungesser Boelcke Wintgens')],
         objectives=[('Combat Patrol', 6), ('Balloon Bust', 4)],
         caps=[('West patrol', .3, 'Combat Patrol'), ('East patrol', .7, 'Combat Patrol')],
@@ -646,7 +646,7 @@ elif MAP == 'argonne':
 //
 ''' + NOTE,
         world=[('message', 'War on the Western Front: Autumn 1918'), ('objective_limit', '40'),
-               ('brief', 'The balloons, the patrols and the airfields all count toward the match.\nBring down the kite balloons, hold the combat air patrols and bomb the enemy\'s fields.\nThe first team to 40 objective points wins. Kills count toward your score, not the objectives.'),
+               ('brief', 'The balloons, the patrols and the airfields all count toward the match.\nBring down the kite balloons,\nhold the combat air patrols and bomb the enemy\'s fields.\nThe first team to 40 objective points wins.\nKills count toward your score, not the objectives.'),
                ('season', 'autumn'), ('time', '14:30')] + wind(5, 315, 2, 1.2) + sky(0.4, 1700, 2400, 1918) + [('ai', 'Rickenbacker Fonck Luke Campbell Lothar Udet Loewenhardt')],
         objectives=[('Balloon Bust', 4), ('Combat Patrol', 10), ('Aerodrome Raid', 2)],
         caps=[('West patrol', .3, 'Combat Patrol'), ('East patrol', .7, 'Combat Patrol')],
@@ -700,7 +700,7 @@ elif MAP == 'flanders':
 //
 ''' + NOTE,
         world=[('message', 'Combat Patrol: Summer 1917'), ('objective_limit', '30'),
-               ('brief', 'Hold the two patrols over the lines.\nEach minute that your team holds a patrol scores 5 objective points.\nThe first team to 30 objective points wins. Kills count toward your score, not the objectives.'),
+               ('brief', 'Hold the two patrols over the lines.\nEach minute that your team holds a patrol scores 5 objective points.\nThe first team to 30 objective points wins.\nKills count toward your score, not the objectives.'),
                ('season', 'summer'), ('time', '07:00')] + wind(3, 0, 1, 0.8) + sky(0.3, 1900, 2500, 31) + [('ai', 'Guynemer McCudden Collishaw Voss Richthofen Wolff')],
         objectives=[('Combat Patrol', 6)],
         caps=[('North patrol', .35, 'Combat Patrol'), ('South patrol', .65, 'Combat Patrol')],
@@ -728,7 +728,7 @@ elif MAP == 'flanders':
 //
 ''' + NOTE,
         world=[('message', 'Aerodrome Raid by Night: Autumn 1917'), ('objective_limit', '10'),
-               ('brief', 'Bomb the enemy\'s fields until they close, and bring down the bombers that fly against yours.\nEach field closed scores 5 objective points for your team.\nTwo complete the objective; 10 objective points ends the match.'),
+               ('brief', 'Bomb the enemy\'s fields until they close,\nand bring down the bombers that fly against yours.\nEach field closed scores 5 objective points for your team.\nTwo complete the objective; 10 objective points ends the match.'),
                ('season', 'autumn'), ('time', '21:30'), ('moon', 'full')] + wind(3, 20, 1, 0.5) + sky(0.2, 1600, 2200, 32) + [('ai', 'Barker Mannock Jacobs Loerzer')],
         objectives=[('Aerodrome Raid', 2)], fieldObjective='Aerodrome Raid', flights=fn,
         air=('sopwith-camel', 'albatros-d5'),
@@ -754,7 +754,7 @@ elif MAP == 'flanders':
 //
 ''' + NOTE,
         world=[('message', 'War on the Western Front: Spring 1918'), ('objective_limit', '40'),
-               ('brief', 'The balloons, the patrols and the airfields all count toward the match.\nBring down the kite balloons, hold the combat air patrols and bomb the enemy\'s fields.\nThe first team to 40 objective points wins. Kills count toward your score, not the objectives.'),
+               ('brief', 'The balloons, the patrols and the airfields all count toward the match.\nBring down the kite balloons,\nhold the combat air patrols and bomb the enemy\'s fields.\nThe first team to 40 objective points wins.\nKills count toward your score, not the objectives.'),
                ('season', 'spring'), ('time', '14:30')] + wind(6, 10, 2, 1.3) + sky(0.5, 1700, 2400, 18) + [('ai', 'Mannock Kindley Bishop Udet Lothar Jacobs')],
         objectives=[('Balloon Bust', 4), ('Combat Patrol', 10), ('Aerodrome Raid', 2)],
         caps=[('North patrol', .35, 'Combat Patrol'), ('South patrol', .65, 'Combat Patrol')],
@@ -816,7 +816,7 @@ elif MAP == 'st-mihiel':
 //
 ''' + NOTE,
         world=[('message', 'Aerodrome Raid by Night: Winter 1918'), ('objective_limit', '10'),
-               ('brief', 'Bomb the enemy\'s fields until they close, and bring down the bombers that fly against yours.\nEach field closed scores 5 objective points for your team.\nTwo complete the objective; 10 objective points ends the match.'),
+               ('brief', 'Bomb the enemy\'s fields until they close,\nand bring down the bombers that fly against yours.\nEach field closed scores 5 objective points for your team.\nTwo complete the objective; 10 objective points ends the match.'),
                ('season', 'winter'), ('time', '22:00'), ('moon', 'full'), ('snow', '0.1')] + wind(3, 0, 1, 0.5) + sky(0.3, 1700, 2300, 118) + [('ai', 'Barker Nungesser Fonck Jacobs Loerzer Udet')],
         objectives=[('Aerodrome Raid', 2)], fieldObjective='Aerodrome Raid', flights=fn,
         air=('sopwith-camel spad-s7', 'albatros-d5 pfalz-d3'),
@@ -841,7 +841,7 @@ elif MAP == 'st-mihiel':
 //
 ''' + NOTE,
         world=[('message', 'Combat Patrol: Spring 1918'), ('objective_limit', '30'),
-               ('brief', 'Hold the two patrols over the lines.\nEach minute that your team holds a patrol scores 5 objective points.\nThe first team to 30 objective points wins. Kills count toward your score, not the objectives.'),
+               ('brief', 'Hold the two patrols over the lines.\nEach minute that your team holds a patrol scores 5 objective points.\nThe first team to 30 objective points wins.\nKills count toward your score, not the objectives.'),
                ('season', 'spring'), ('time', '16:00')] + wind(4, 0, 1.5, 0.9) + sky(0.35, 1700, 2400, 418) + [('ai', 'Campbell Winslow Rickenbacker Lufbery Buchner Boenigk')],
         objectives=[('Combat Patrol', 6)],
         caps=[('Meuse patrol', .25, 'Combat Patrol'), ('Montsec patrol', .87, 'Combat Patrol')],
@@ -873,7 +873,7 @@ elif MAP == 'st-mihiel':
 //
 ''' + NOTE,
         world=[('message', 'War on the Western Front: Autumn 1918'), ('objective_limit', '40'),
-               ('brief', 'The balloons, the patrols and the airfields all count toward the match.\nBring down the kite balloons, hold the combat air patrols and bomb the enemy\'s fields.\nThe first team to 40 objective points wins. Kills count toward your score, not the objectives.'),
+               ('brief', 'The balloons, the patrols and the airfields all count toward the match.\nBring down the kite balloons,\nhold the combat air patrols and bomb the enemy\'s fields.\nThe first team to 40 objective points wins.\nKills count toward your score, not the objectives.'),
                ('season', 'autumn'), ('time', '08:00'), ('rain', '0.25')] + wind(6, 45, 2.5, 1.3) + sky(0.6, 1200, 1900, 912, True) + [('ai', 'Rickenbacker Luke Hartney Boenigk Buchner Veltjens')],
         objectives=[('Balloon Bust', 4), ('Combat Patrol', 10), ('Aerodrome Raid', 2)],
         caps=[('Meuse patrol', .25, 'Combat Patrol', 700), ('Montsec patrol', .87, 'Combat Patrol', 700)],
