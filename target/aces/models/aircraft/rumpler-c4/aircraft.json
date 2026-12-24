@@ -9,8 +9,7 @@
   // 4 hours, and a climb to 1,000 m in 3 min 45 s, to 2,000 m in 8 min 24 s and to 3,000 m in 14 min 15 s.
   // It reached the front in February 1917.
   // Bombs: eight 12.5 kg PuW, its 100 kg. The count is an estimate.
-  // Estimated, for Flight to tune: its stall, from the Albatros C.III's by the square root of their wing
-  // loadings; its climb at sea level, a little above its mean to 1,000 m; its climbing and never-exceed speeds,
+  // Estimated, for Flight to tune: its stall, by the lift coefficient that its wing loading's company has; its climb at sea level, a little above its mean to 1,000 m; its climbing and never-exceed speeds,
   // its rolls and rates, its g limit, and its fuel, four hours' of its engine; and its observer's arc.
   "title": "Rumpler C.IV",
   "faction": "central",
@@ -27,7 +26,9 @@
   "engine": "mercedes-d4a",
   "power": 190,
   "fuel": 250,
-  "stallSpeed": 23.5,
+  // Stall 22 m/s, estimated: a wing loading of 45.7 kg/m2 and a maximum lift coefficient of 1.5, as the Pfalz D.III's and
+  // the D.VII's of as heavy a loading have, as a thick wing of 33.5 m2 and its chord has.
+  "stallSpeed": 22,
   "maxSpeed": 47.5,
   "climbRate": 4.8,
   "climbSpeed": 31,
