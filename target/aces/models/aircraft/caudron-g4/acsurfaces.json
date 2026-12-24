@@ -24,11 +24,6 @@
    "hardness": 2.0,
    "roughness": 2,
    "specularity": 1.5
-  },
-  "texture_8c9098_glass": {
-   "hardness": 3.0,
-   "roughness": 0.0,
-   "specularity": 6.0
   }
  },
  "skins": {
@@ -88,8 +83,8 @@
     "ribbed": {
      "spec_mean": 0.18,
      "texels": 1670581,
-     "tilt_mean": 8.58,
-     "tilt_p95": 26.63
+     "tilt_mean": 5.6,
+     "tilt_p95": 15.94
     },
     "strut": {
      "spec_mean": 0.3,
