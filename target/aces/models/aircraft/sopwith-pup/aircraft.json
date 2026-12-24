@@ -1,0 +1,86 @@
+{
+  // Sopwith Pup, Le Rhône 9C, 59 kW (80 hp), mgg8's model (target/aces/docs/models-sopwith-pup.txt): the light
+  // British single-seater of late 1916, with one synchronised Vickers, much liked for its handling.
+  // Published (Thetford, British Naval Aircraft since 1912, as Wikipedia has it): loaded 556 kg, empty 357 kg,
+  // wing area 23.6 m^2, span 8.08 m, length 5.89 m, 180 km/h, 10,000 ft in 14 min, service ceiling 5,300 m and
+  // three hours' endurance. It reached the front with No. 8 Squadron RNAS in October 1916, and the RFC in
+  // December.
+  // Estimated, for Flight to tune: its stall, by its light wing loading; its climb at sea level, above its mean to
+  // 10,000 ft; its climbing and never-exceed speeds, its rolls and rates, its g limit, its fuel and bullets.
+  "title": "Sopwith Pup",
+  "faction": "entente",
+  // Empty 387 kg: its loaded mass less its crew, fuel and bullets (published: 357 kg empty).
+  "mass": 556,
+  "emptyMass": 387,
+  "crew": 1,
+  "bullets": 500,
+  "wingArea": 23.6,
+  "bounds": { "mins": [-2.95, -2.95, -1.41], "maxs": [2.95, 2.95, 1.41] },
+  "engine": "le-rhone-9c",
+  "power": 59,
+  "fuel": 70,
+  // its wings' incidence to its fuselage, as the model has it: their chord 18.9 degrees nose up as it stands 17.6
+  "incidence": 1.2,
+  "stallSpeed": 16.5,
+  "maxSpeed": 50,
+  "climbRate": 5.2,
+  "climbSpeed": 27,
+  "ceiling": 5300,
+  "vne": 71,
+  "rollRate": 110,
+  "pitchRate": 100,
+  "yawRate": 48,
+  "gLimit": 5,
+  "crashSpeed": 3.5,
+  "wheels": [1.96, 0, -1.413],
+  "skid": [-2.548, 0, -0.026],
+  "track": 1.39,
+  "propellers": [
+    { "model": "propeller", "hub": [2.844, 0, 0.144], "spin": 1, "radius": 1.182 }
+  ],
+  "guns": [
+    { "gun": "vickers", "muzzle": [2.42, 0, 0.74] }
+  ],
+  "seats": [ { "origin": [1.1396, 0, 0.0905] } ],
+  "hitBoxes": [
+    { "zone": "pilot", "mins": [0.65, -0.3, -0.1], "maxs": [1.45, 0.3, 1.0] },
+    { "zone": "engine", "mins": [1.9, -0.45, -0.35], "maxs": [2.85, 0.45, 0.65] },
+    { "zone": "elevator", "mins": [-2.87, -1.57, 0.45], "maxs": [-2.4, 1.57, 0.65] },
+    { "zone": "rudder", "mins": [-2.95, -0.1, 0.23], "maxs": [-2.43, 0.1, 1.25] },
+    { "zone": "ailerons", "mins": [0.89, 2.38, 1.2], "maxs": [1.53, 4.04, 1.41] },
+    { "zone": "ailerons", "mins": [0.89, -4.04, 1.2], "maxs": [1.53, -2.38, 1.41] },
+    { "zone": "ailerons", "mins": [0.43, 2.38, -0.15], "maxs": [1.35, 4.04, 0.1] },
+    { "zone": "ailerons", "mins": [0.43, -4.04, -0.15], "maxs": [1.35, -2.38, 0.1] },
+    { "zone": "airframe", "mins": [-2.4, -0.38, -0.35], "maxs": [1.9, 0.38, 0.75] },
+    { "zone": "airframe", "mins": [0.89, -4.04, 1.21], "maxs": [2.45, 4.04, 1.41] },
+    { "zone": "airframe", "mins": [0.43, -4.04, -0.15], "maxs": [1.99, 4.04, 0.1] }
+  ],
+  "parts": [
+    { "name": "wing-left", "model": "wing-left.obj", "break": "left", "pivot": [1.58275, 1.97249, 0.56976],
+      "rest": 1.65856, "radius": 2.32486,
+      "parts": [
+        { "name": "aileron-left", "model": "aileron-left.obj", "driver": "aileron",
+          "pivot": [1.5016, 3.1411, 1.3094], "axis": [-0.0198, 0.9998, 0], "travel": [[-1, 18], [1, -18]] },
+        { "name": "aileron-left-2", "model": "aileron-left-2.obj", "driver": "aileron",
+          "pivot": [1.3329, 3.1986, -0.0464], "axis": [0.0024, 1, 0], "travel": [[-1, 18], [1, -18]] }
+      ] },
+    { "name": "wing-right", "model": "wing-right.obj", "break": "right", "pivot": [1.58271, -1.9725, 0.56968],
+      "rest": 1.65848, "radius": 2.3249,
+      "parts": [
+        { "name": "aileron-right", "model": "aileron-right.obj", "driver": "aileron",
+          "pivot": [1.5032, -3.1477, 1.3094], "axis": [0.0219, 0.9998, 0], "travel": [[-1, -18], [1, 18]] },
+        { "name": "aileron-right-2", "model": "aileron-right-2.obj", "driver": "aileron",
+          "pivot": [1.3278, -3.1927, -0.0464], "axis": [0.0014, 1, 0], "travel": [[-1, -18], [1, 18]] }
+      ] },
+    { "name": "tail", "model": "tail.obj", "break": "tail", "pivot": [-2.07361, 0, 0.53228], "rest": 0.59048,
+      "radius": 1.61101,
+      "parts": [
+        { "name": "elevator", "model": "elevator.obj", "driver": "elevator", "pivot": [-2.4005, 0, 0.5439],
+          "axis": [0, 1, 0], "travel": [[-1, -25], [1, 25]] },
+        { "name": "rudder", "model": "rudder.obj", "driver": "rudder", "pivot": [-2.435, 0, 0.7403],
+          "axis": [0, 0, 1], "travel": [[-1, -25], [1, 25]] }
+      ] },
+    { "name": "wheels", "model": "wheels.obj", "driver": "wheels", "pivot": [1.95985, 0, -1.06215],
+      "axis": [0, 1, 0], "radius": 0.35906 }
+  ]
+}

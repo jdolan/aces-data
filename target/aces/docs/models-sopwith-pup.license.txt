@@ -1,0 +1,5 @@
+The model: "Sopwith Pup" by mgg8, https://sketchfab.com/3d-models/sopwith-pup-0b8d70181611439993b92387c4d8c57c
+CC0 1.0 Universal (public domain), https://creativecommons.org/publicdomain/zero/1.0/
+Changed here: turned into the game's axes and levelled, repainted onto UVs of its own, its control
+surfaces, wheels, wings and tail lifted into models of their own, its upper ailerons cut from the wing, and
+its ambient occlusion baked into its vertices.
