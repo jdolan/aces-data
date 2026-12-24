@@ -10,6 +10,11 @@
    "roughness": 1.0,
    "specularity": 2.0
   },
+  "coaming": {
+   "hardness": 1.5,
+   "roughness": 1.0,
+   "specularity": 1.5
+  },
   "crankcase": {
    "hardness": 1.25,
    "roughness": 1.25,
@@ -41,7 +46,7 @@
    "specularity": 1.5
   },
   "gunjacket": {
-   "hardness": 1.5,
+   "hardness": 1.25,
    "roughness": 1.0,
    "specularity": 2.0
   },
@@ -130,9 +135,9 @@
     },
     "leather": {
      "spec_mean": 0.3,
-     "texels": 29545,
-     "tilt_mean": 0.19,
-     "tilt_p95": 1.08
+     "texels": 8742,
+     "tilt_mean": 0.41,
+     "tilt_p95": 1.57
     },
     "metal": {
      "spec_mean": 0.551,
@@ -160,8 +165,8 @@
     "fabric": {
      "spec_mean": 0.178,
      "texels": 1648640,
-     "tilt_mean": 1.39,
-     "tilt_p95": 4.49
+     "tilt_mean": 1.35,
+     "tilt_p95": 4.06
     }
    },
    "source": "fuselage.jpg"
@@ -202,10 +207,10 @@
   "tail": {
    "classes": {
     "ribbed": {
-     "spec_mean": 0.177,
+     "spec_mean": 0.179,
      "texels": 589677,
-     "tilt_mean": 4.48,
-     "tilt_p95": 18.02
+     "tilt_mean": 4.5,
+     "tilt_p95": 18.06
     }
    },
    "source": "tail.jpg"
@@ -213,10 +218,10 @@
   "wings": {
    "classes": {
     "ribbed": {
-     "spec_mean": 0.176,
-     "texels": 2188936,
-     "tilt_mean": 6.07,
-     "tilt_p95": 18.81
+     "spec_mean": 0.178,
+     "texels": 8678446,
+     "tilt_mean": 5.94,
+     "tilt_p95": 18.92
     }
    },
    "source": "wings.jpg"
