@@ -308,5 +308,6 @@ neither shows as a ghost in another livery.
 Three faults of the conversion are mended on the shipped OBJ by scripts/aces/aircraft/nieuport-17/mend.py
 (2026-12-24): the centre section's window takes the windscreen's glass and the foot steps a clear shade,
 both having come out black without the skins' alpha; and the control wires' fore ends move up into the holes
-painted for them. The weathering was run again with it: a surface doubled back to back, and the ailerons,
+painted for them; and the lower centre section's raised faces at its roots, which stood proud of the wing
+panels, are gone. The weathering was run again with it: a surface doubled back to back, and the ailerons,
 take the upper side, and the tailplane's ribs are fitted whole, without the grooves of overlapping faces.

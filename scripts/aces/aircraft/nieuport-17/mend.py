@@ -1,12 +1,14 @@
 #!/usr/bin/env python3
 """
-Mends three faults of the converted Nieuport 17, in the shipped OBJ.
+Mends four faults of the converted Nieuport 17, in the shipped OBJ.
 
 - The centre section's window, celluloid that X-Plane draws a third opaque, came out solid black in the JPEG skin:
   it takes the windscreen's glass.
 - The foot step on each side, a shadow that X-Plane draws all but clear over the fuselage's skin, came out solid
   black likewise: it takes a material of its own, shade, which darkens what lies under it.
 - The control wires ran a few centimetres under the holes painted for them: their fore ends move to the holes.
+- The lower wing's centre section stood up to 4 cm proud of the wing panels that run under it, each side of the
+  fuselage: its raised faces go.
 
     mend.py
 
@@ -102,7 +104,11 @@ def main():
                 lines[at[i]] = ' '.join(['v'] + ['%.5f' % (float(a) + d) for a, d in zip(s[1:4], step)] + s[4:])
             shifted += 1
 
-    gone = {k for ks in moved.values() for k in ks}
+    raised = [k for material, k, f, _ in faces if material == M + 'ali'
+              and v[f, 0].min() > 0.95 and v[f, 0].max() < 1.26 and np.abs(v[f, 2]).max() < 0.62
+              and -0.36 < v[f, 1].mean() < -0.27 and v[f, 1].max() > -0.31]
+
+    gone = {k for ks in moved.values() for k in ks} | set(raised)
     kept = [l for k, l in enumerate(lines) if k not in gone]
     while kept and not kept[-1]:
         kept.pop()
@@ -110,8 +116,8 @@ def main():
         if ks:
             kept += ['usemtl ' + name] + [lines[k] for k in ks]
     open(path, 'w').write('\n'.join(kept) + '\n')
-    print('%d faces to glass, %d to shade, %d wires moved to their holes' % (
-        len(moved[M + 'screen_glass']), len(moved[M + 'shade']), shifted))
+    print('%d faces to glass, %d to shade, %d wires moved to their holes, %d raised faces of the wing root gone' % (
+        len(moved[M + 'screen_glass']), len(moved[M + 'shade']), shifted, len(raised)))
 
 
 if __name__ == '__main__':
