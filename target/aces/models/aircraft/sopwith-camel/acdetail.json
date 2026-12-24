@@ -53,15 +53,15 @@
  "camel_side": {
   "aero148": {
    "gloss_median": 14.9,
-   "spec_mean": 0.137
+   "spec_mean": 0.141
   },
   "barker": {
    "gloss_median": 14.9,
-   "spec_mean": 0.137
+   "spec_mean": 0.141
   },
   "brown": {
    "gloss_median": 14.9,
-   "spec_mean": 0.137
+   "spec_mean": 0.141
   },
   "classes": {
    "aluminium": 0.0283,
@@ -69,9 +69,9 @@
   },
   "default": {
    "gloss_median": 14.9,
-   "spec_mean": 0.137
+   "spec_mean": 0.141
   },
-  "specularity": 3.25
+  "specularity": 2.75
  },
  "camel_side_brown": {
   "classes": {
