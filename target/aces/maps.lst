@@ -18,19 +18,19 @@
 }
 {
 	name cappy
-	scenario summer-1915
+	scenario multiplayer-summer-1915
 }
 {
 	name cappy
-	scenario autumn-1917
+	scenario multiplayer-autumn-1917
 }
 {
 	name cappy
-	scenario winter-1917
+	scenario multiplayer-winter-1917
 }
 {
 	name cappy
-	scenario night-1918
+	scenario multiplayer-night-1918
 }
 
 // And verdun, which plays as it was built, and then its four scenarios, as cappy's do: the balloon bust of spring 1918 at dawn, the
@@ -42,19 +42,19 @@
 }
 {
 	name verdun
-	scenario spring-1918
+	scenario multiplayer-spring-1918
 }
 {
 	name verdun
-	scenario summer-1918
+	scenario multiplayer-summer-1918
 }
 {
 	name verdun
-	scenario autumn-1916
+	scenario multiplayer-autumn-1916
 }
 {
 	name verdun
-	scenario winter-1917
+	scenario multiplayer-winter-1917
 }
 
 // And vosges, the Hartmannswillerkopf and the Sundgau, which plays as it was built, and then its four scenarios: the combat patrol of winter 1915 in the
@@ -65,19 +65,19 @@
 }
 {
 	name vosges
-	scenario winter-1915
+	scenario multiplayer-winter-1915
 }
 {
 	name vosges
-	scenario summer-1916
+	scenario multiplayer-summer-1916
 }
 {
 	name vosges
-	scenario autumn-1917
+	scenario multiplayer-autumn-1917
 }
 {
 	name vosges
-	scenario summer-1918
+	scenario multiplayer-summer-1918
 }
 
 // And argonne, the forest and the Aire valley: the balloon bust of spring 1915, the combat patrol of autumn 1916, the aerodrome raid of summer 1917 and the
@@ -88,19 +88,19 @@
 }
 {
 	name argonne
-	scenario spring-1915
+	scenario multiplayer-spring-1915
 }
 {
 	name argonne
-	scenario autumn-1916
+	scenario multiplayer-autumn-1916
 }
 {
 	name argonne
-	scenario summer-1917
+	scenario multiplayer-summer-1917
 }
 {
 	name argonne
-	scenario autumn-1918
+	scenario multiplayer-autumn-1918
 }
 
 // And flanders, the Ypres salient: the balloon bust of spring 1915 at golden hour, the combat patrol of summer 1917 in the morning,
@@ -111,19 +111,19 @@
 }
 {
 	name flanders
-	scenario spring-1915
+	scenario multiplayer-spring-1915
 }
 {
 	name flanders
-	scenario summer-1917
+	scenario multiplayer-summer-1917
 }
 {
 	name flanders
-	scenario autumn-1917
+	scenario multiplayer-autumn-1917
 }
 {
 	name flanders
-	scenario spring-1918
+	scenario multiplayer-spring-1918
 }
 
 // And st-mihiel, the salient and Montsec, which plays as it was built, and then its four scenarios: the balloon bust of summer 1917 at
@@ -135,17 +135,17 @@
 }
 {
 	name st-mihiel
-	scenario summer-1917
+	scenario multiplayer-summer-1917
 }
 {
 	name st-mihiel
-	scenario winter-1918
+	scenario multiplayer-winter-1918
 }
 {
 	name st-mihiel
-	scenario spring-1918
+	scenario multiplayer-spring-1918
 }
 {
 	name st-mihiel
-	scenario autumn-1918
+	scenario multiplayer-autumn-1918
 }
