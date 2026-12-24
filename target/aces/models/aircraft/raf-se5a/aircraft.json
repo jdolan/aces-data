@@ -34,8 +34,8 @@
   "yawRate": 40,
   "gLimit": 6.5,
   "crashSpeed": 4,
-  // How many Camels' gunfire the aircraft itself takes, never the man in it; not a published figure (its ground is a page that was opened): considered strong and resistant to battle damage, and could be dived very fast (its Wikipedia article); a Camel is 1.
-  "robustness": 1.8,
+  // A scale of how much gunfire the aircraft itself takes, never the man in it, on which the Camel is 1.35; not a published figure (its ground is a page that was opened): considered strong and resistant to battle damage, and could be dived very fast (its Wikipedia article).
+  "robustness": 1.45,
   "wheels": [1.84, 0, -1.49],
   "skid": [-2.9, 0, -0.49],
   "track": 1.29,
