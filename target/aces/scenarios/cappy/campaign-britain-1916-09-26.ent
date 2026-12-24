@@ -8,7 +8,8 @@
 // map: Vert Galant, its field of that summer, stands in. Aces has no rockets, so guns burn balloons.
 //
 // The player flies one Nieuport 17 from Vert Galant, and wins by burning two of the three balloons. Two
-// Albatros D.I from Bernes patrol over them.
+// Albatros D.I come up from Bernes four minutes in, to patrol over them, so that a pilot who flies straight
+// there has the first of them before the scouts arrive.
 //
 // The overlay's format is described in the aces game's README, under Scenarios.
 
@@ -17,7 +18,8 @@
 	"message" "Balloons: 26 September 1916"
 	"brief" "Our infantry attack Thiepval today, and German kite balloons
 direct the guns against them.
-Burn two of the balloons. Guns lie under them, and scouts fly over."
+Burn two of the balloons. Guns lie under them,
+and scouts will come up to guard them."
 	"single_life" "1"
 	"mission_team" "Entente"
 	"mission_objective" "Balloons"
@@ -771,6 +773,6 @@ Burn two of the balloons. Guns lie under them, and scouts fly over."
 	"target" "scouts_north"
 	"aircraft" "albatros-d1"
 	"count" "2"
-	"delay" "30"
+	"delay" "240"
 	"respawn" "-1"
 }
