@@ -6,9 +6,10 @@
 //
 // A bright summer morning, the wind from the west, with a scattering of cloud.
 //
-// - The Entente: the RAF S.E.5a, the Sopwith Camel, which reached the front that summer, the Sopwith Triplane, the SPAD S.VII and
-//   the Nieuport 17.
-// - The Central Powers: the Albatros D.III and D.Va; the Pfalz D.III, which reached the front that August; and the Albatros C.III.
+// - The Entente: the RAF S.E.5a, the Sopwith Camel, which reached the front that summer, the Sopwith Triplane, the Sopwith
+//   Pup, the SPAD S.VII, the Nieuport 17 and the Sopwith 1 1/2 Strutter.
+// - The Central Powers: the Albatros D.III and D.Va; the Pfalz D.III, which reached the front that August; the Albatros
+//   C.III and the Rumpler C.IV; and the AEG G.IV.
 //
 // Mission, Combat Patrol: two combat air patrols hang over the lines, each held for a minute by the team with more aircraft in
 // it; each minute held counts toward the objective, and six complete it.
@@ -69,7 +70,7 @@ The first team to 30 objective points wins. Kills count toward your score, not t
 	"targetname" "air_1"
 	"name" "Air start over the Yser"
 	"origin" "-1956 -1426 1333"
-	"aircraft" "raf-se5a sopwith-camel"
+	"aircraft" "raf-se5a sopwith-camel sopwith-pup"
 }
 
 {
@@ -202,7 +203,7 @@ The first team to 30 objective points wins. Kills count toward your score, not t
 	"origin" "-6375 1312.5 17.54"
 	"mins" "-375 -187.5 -5"
 	"maxs" "375 187.5 25"
-	"aircraft" "sopwith-camel raf-se5a"
+	"aircraft" "sopwith-camel raf-se5a sopwith-pup"
 }
 
 {
@@ -301,7 +302,7 @@ The first team to 30 objective points wins. Kills count toward your score, not t
 	"origin" "-3562.5 -2812.5 22.82"
 	"mins" "-375 -187.5 -5"
 	"maxs" "375 187.5 25"
-	"aircraft" "raf-se5a sopwith-triplane"
+	"aircraft" "raf-se5a sopwith-triplane sopwith-pup"
 }
 
 {
@@ -403,7 +404,7 @@ The first team to 30 objective points wins. Kills count toward your score, not t
 	"origin" "-6000 -2062.5 23.56"
 	"mins" "-375 -187.5 -5"
 	"maxs" "375 187.5 25"
-	"aircraft" "spad-s7 sopwith-triplane"
+	"aircraft" "spad-s7 sopwith-triplane sopwith-strutter"
 }
 
 {

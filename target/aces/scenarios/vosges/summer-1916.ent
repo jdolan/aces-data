@@ -8,10 +8,10 @@
 //
 // A dawn in July, the air cool and clear, the wind light from the west.
 //
-// - The Entente: the Nieuport 11, and the Nieuport 17; the Caudron G.4; and the SPAD S.VII, which reached the escadrilles
-//   that autumn.
-// - The Central Powers: the Fokker E.III; the Halberstadt D.III, which stands in for the new scouts; the Albatros C.III; and the
-//   Albatros B.II.
+// - The Entente: the Nieuport 11, and the Nieuport 17; the Caudron G.4 and the Sopwith 1 1/2 Strutter; and the SPAD S.VII,
+//   which reached the escadrilles that autumn.
+// - The Central Powers: the Fokker E.III; the Halberstadt D.III, which stands in for the new scouts; the Albatros C.III;
+//   and the Albatros B.II.
 //
 // Mission, Balloon Bust: the kite balloons, two to a team, are its members, each worth 5 objective points when an enemy pilot
 // downs it; four complete it.
@@ -422,7 +422,7 @@ Four completes the objective; 20 objective points ends the match."
 	"origin" "-1312.5 -7312.5 322.44"
 	"mins" "-375 -187.5 -5"
 	"maxs" "375 187.5 25"
-	"aircraft" "caudron-g4 nieuport-11"
+	"aircraft" "caudron-g4 nieuport-11 sopwith-strutter"
 }
 
 {
@@ -524,7 +524,7 @@ Four completes the objective; 20 objective points ends the match."
 	"origin" "-5062.5 -7125 362.06"
 	"mins" "-375 -187.5 -5"
 	"maxs" "375 187.5 25"
-	"aircraft" "caudron-g4 spad-s7"
+	"aircraft" "caudron-g4 spad-s7 sopwith-strutter"
 }
 
 {

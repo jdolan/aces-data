@@ -21,14 +21,14 @@
 // Each team's field keeps its fighters and its two-seater, and its air start its fighters alone,
 // so that a two-seater takes off and climbs to its work, in the snow.
 //
-// - The Entente: the Nieuport 17, the SPAD S.VII, the Airco DH.2 in its last winter, the R.A.F.
-//   B.E.12, and the Sopwith Triplane, from February; and the Caudron G.4, still flown by the French as an
-//   observation aircraft and a night bomber. The Nieuport 11 is no longer kept, as it had passed
-//   to the schools, nor is the Caudron G.3. The S.E.5a reached No. 56 Squadron only in April, and
-//   the Camel in June.
+// - The Entente: the Nieuport 17, the SPAD S.VII, the Airco DH.2 in its last winter, the R.A.F. B.E.12, the Sopwith
+//   Triplane, from February, and the Sopwith Pup; the Sopwith 1 1/2 Strutter, the two-seater; and the Caudron G.4, still
+//   flown by the French as an observation aircraft and a night bomber. The Nieuport 11 is no longer kept, as it had passed
+//   to the schools, nor is the Caudron G.3. The S.E.5a reached No. 56 Squadron only in April, and the Camel in June.
 // - The Central Powers: the Albatros D.III, which reached the Jagdstaffeln in December, in place of
 //   the D.II; the Albatros D.I, in its last winter at the front; the Halberstadt D.III, in place of
-//   the D.II and D.III; the Albatros C.III; and the Albatros B.II, in place of the other two-seaters.
+//   the D.II and D.III; the Albatros C.III; the Albatros B.II, in place of the other two-seaters; the Rumpler C.IV,
+//   from February; and the AEG G.IV.
 //   The Albatros D.V came only in May, and is not kept.
 //
 // The day is short and the sun is low: it is half past two on a mid-winter's afternoon, and the
@@ -150,7 +150,7 @@ The first team to 40 objective points wins. Kills count toward your score, not t
 	"origin" "-6821.5 3318.5 524.14"
 	"mins" "-368.73 -184.36 -5"
 	"maxs" "368.73 184.36 25"
-	"aircraft" "nieuport-17 spad-s7 airco-dh2 raf-be12 sopwith-triplane caudron-g4"
+	"aircraft" "nieuport-17 spad-s7 airco-dh2 raf-be12 sopwith-triplane caudron-g4 sopwith-strutter sopwith-pup"
 	"objective" "Aerodrome Raid"
 }
 
@@ -221,7 +221,7 @@ The first team to 40 objective points wins. Kills count toward your score, not t
 	"targetname" "air_chuignes"
 	"name" "Air start near Chuignes"
 	"origin" "-4200 150 1400"
-	"aircraft" "nieuport-17 spad-s7 airco-dh2 raf-be12 sopwith-triplane"
+	"aircraft" "nieuport-17 spad-s7 airco-dh2 raf-be12 sopwith-triplane sopwith-pup"
 	"objective" "Aerodrome Raid"
 }
 
@@ -1163,7 +1163,7 @@ The first team to 40 objective points wins. Kills count toward your score, not t
 	"origin" "-4977.8 6821.5 688"
 	"mins" "-368.73 -184.36 -5"
 	"maxs" "368.73 184.36 25"
-	"aircraft" "nieuport-17 spad-s7 airco-dh2 sopwith-triplane"
+	"aircraft" "nieuport-17 spad-s7 airco-dh2 sopwith-triplane sopwith-pup"
 }
 
 {
@@ -1235,7 +1235,7 @@ The first team to 40 objective points wins. Kills count toward your score, not t
 	"origin" "-6637.1 -1474.9 379"
 	"mins" "-368.73 -184.36 -5"
 	"maxs" "368.73 184.36 25"
-	"aircraft" "raf-be12 caudron-g4 airco-dh2"
+	"aircraft" "raf-be12 caudron-g4 airco-dh2 sopwith-strutter"
 }
 
 {
@@ -1307,7 +1307,7 @@ The first team to 40 objective points wins. Kills count toward your score, not t
 	"origin" "-6637.1 -3687.3 421"
 	"mins" "-368.73 -184.36 -5"
 	"maxs" "368.73 184.36 25"
-	"aircraft" "nieuport-17 spad-s7 sopwith-triplane"
+	"aircraft" "nieuport-17 spad-s7 sopwith-triplane sopwith-pup"
 }
 
 {

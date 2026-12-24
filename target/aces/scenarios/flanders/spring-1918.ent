@@ -6,9 +6,10 @@
 //
 // A spring afternoon, fair and blustery, with showers about.
 //
-// - The Entente: the Sopwith Camel, the S.E.5a and the SPAD S.XIII; and the Breguet 14.
-// - The Central Powers: the Fokker Dr.I; the Albatros D.Va and C.III; the Pfalz D.III; the Fokker D.VII, which reached the front
-//   that April; and the Gotha G.V.
+// - The Entente: the Sopwith Camel, the S.E.5a, the SPAD S.XIII and the Sopwith Dolphin, which reached the front
+//   that February; and the Breguet 14.
+// - The Central Powers: the Fokker Dr.I; the Albatros D.Va and C.III; the Pfalz D.III; the Fokker D.VII, which reached the
+//   front that April; the Gotha G.V, the Staaken R.VI and the AEG G.IV; and the Rumpler C.IV.
 //
 // Mission, War on the Western Front: the kite balloons, two to a team; two combat air patrols over the lines, each held for a
 // minute by the team with more aircraft in it; and the aerodromes, which a team bombs, as the Breguets and the Gothas do, in pairs.
@@ -116,7 +117,7 @@ The first team to 40 objective points wins. Kills count toward your score, not t
 	"targetname" "air_1"
 	"name" "Air start over the Yser"
 	"origin" "-1956 -1426 1333"
-	"aircraft" "spad-s13 raf-se5a"
+	"aircraft" "spad-s13 raf-se5a sopwith-dolphin"
 }
 
 {
@@ -249,7 +250,7 @@ The first team to 40 objective points wins. Kills count toward your score, not t
 	"origin" "-6375 1312.5 17.54"
 	"mins" "-375 -187.5 -5"
 	"maxs" "375 187.5 25"
-	"aircraft" "sopwith-camel raf-se5a"
+	"aircraft" "sopwith-camel raf-se5a sopwith-dolphin"
 	"objective" "Aerodrome Raid"
 }
 
@@ -349,7 +350,7 @@ The first team to 40 objective points wins. Kills count toward your score, not t
 	"origin" "-3562.5 -2812.5 22.82"
 	"mins" "-375 -187.5 -5"
 	"maxs" "375 187.5 25"
-	"aircraft" "raf-se5a spad-s13"
+	"aircraft" "raf-se5a spad-s13 sopwith-dolphin"
 	"objective" "Aerodrome Raid"
 }
 
@@ -961,7 +962,7 @@ The first team to 40 objective points wins. Kills count toward your score, not t
 	"origin" "2062.5 6187.5 25.29"
 	"mins" "-375 -187.5 -5"
 	"maxs" "375 187.5 25"
-	"aircraft" "gotha-g5 rumpler-c4 albatros-c3 fokker-d7 aeg-g4"
+	"aircraft" "gotha-g5 rumpler-c4 albatros-c3 fokker-d7 aeg-g4 staaken-r6"
 	"objective" "Aerodrome Raid"
 }
 

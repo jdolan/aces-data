@@ -9,8 +9,8 @@
 // A September morning, overcast, with rain, the cloud low and the wind strong from the southwest.
 //
 // - The Entente: the SPAD S.XIII and the Nieuport 28, and the Breguet 14 of the American day bombers.
-// - The Central Powers: the Fokker D.VII and D.VIIF; the Siemens-Schuckert D.IV, which the Jagdgeschwader II flew; the Albatros
-//   C.III and the Rumpler C.IV; and the Gotha G.V.
+// - The Central Powers: the Fokker D.VII and D.VIIF; the Siemens-Schuckert D.IV, which the Jagdgeschwader II flew; the
+//   Albatros C.III and the Rumpler C.IV; and the Gotha G.V, the Staaken R.VI and the AEG G.IV.
 //
 // Mission, War on the Western Front: the kite balloons, two to a team; two combat air patrols over the lines, each held for a
 // minute by the team with more aircraft in it; and the aerodromes, which a team bombs, as the flight of Breguets from
@@ -965,7 +965,7 @@ The first team to 40 objective points wins. Kills count toward your score, not t
 	"origin" "7125 1875 228.78"
 	"mins" "-375 -187.5 -5"
 	"maxs" "375 187.5 25"
-	"aircraft" "gotha-g5 fokker-d7 aeg-g4"
+	"aircraft" "gotha-g5 fokker-d7 aeg-g4 staaken-r6"
 	"objective" "Aerodrome Raid"
 }
 

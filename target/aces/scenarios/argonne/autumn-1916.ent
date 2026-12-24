@@ -7,8 +7,8 @@
 //
 // A clear autumn morning, the wind from the west.
 //
-// - The Entente: the Nieuport 17 and the SPAD S.VII, of the French escadrilles; the Airco DH.2, which stands in for the other scouts;
-//   and the Caudron G.4.
+// - The Entente: the Nieuport 17 and the SPAD S.VII, of the French escadrilles; the Airco DH.2, which stands in for the
+//   other scouts; the Caudron G.4; and the Sopwith 1 1/2 Strutter, which the French built in thousands.
 // - The Central Powers: the Albatros D.I, and the Halberstadt D.III; and the Albatros C.III and the Albatros B.II.
 //
 // Mission, Combat Patrol: two combat air patrols hang over the lines, each held for a minute by the team with more aircraft
@@ -442,7 +442,7 @@ The first team to 40 objective points wins. Kills count toward your score, not t
 	"origin" "6562.5 -5062.5 248.57"
 	"mins" "-187.5 -375 -5"
 	"maxs" "187.5 375 25"
-	"aircraft" "caudron-g4 nieuport-17"
+	"aircraft" "caudron-g4 nieuport-17 sopwith-strutter"
 }
 
 {
@@ -544,7 +544,7 @@ The first team to 40 objective points wins. Kills count toward your score, not t
 	"origin" "5062.5 -7687.5 238.59"
 	"mins" "-187.5 -375 -5"
 	"maxs" "187.5 375 25"
-	"aircraft" "caudron-g4 spad-s7"
+	"aircraft" "caudron-g4 spad-s7 sopwith-strutter"
 }
 
 {

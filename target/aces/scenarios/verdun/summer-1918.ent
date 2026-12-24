@@ -10,7 +10,8 @@
 //
 // - The Entente: the SPAD S.XIII; the Nieuport 28, the Americans' first fighter; and the Breguet 14.
 // - The Central Powers: the Fokker D.VII, and the D.VIIF; the Albatros D.V, which stands in for the D.Va; the Pfalz D.III;
-//   the Albatros B.II, which stands in for the two-seaters; and the Gotha G.V.
+//   the Albatros B.II, which stands in for the two-seaters; the Rumpler C.IV; and the Gotha G.V, the Staaken
+//   R.VI and the AEG G.IV.
 //
 // Mission, War on the Western Front: the kite balloons, two to a team; two combat air patrols over the lines, each held for a
 // minute by the team with more aircraft in it; and the aerodromes, which a team bombs, as the Breguets of the French and the
@@ -962,7 +963,7 @@ The first team to 40 objective points wins. Kills count toward your score, not t
 	"origin" "3000 -4687.5 232"
 	"mins" "-375 -187.5 -5"
 	"maxs" "375 187.5 25"
-	"aircraft" "rumpler-c4 albatros-b2 albatros-d5 gotha-g5 aeg-g4"
+	"aircraft" "rumpler-c4 albatros-b2 albatros-d5 gotha-g5 aeg-g4 staaken-r6"
 	"objective" "Aerodrome Raid"
 }
 

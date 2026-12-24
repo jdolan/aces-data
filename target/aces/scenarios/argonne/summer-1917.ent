@@ -7,8 +7,10 @@
 //
 // A bright summer morning, the wind from the west, with a scattering of cloud.
 //
-// - The Entente: the SPAD S.VII and the SPAD S.XIII; the Nieuport 17; and the Breguet 14.
-// - The Central Powers: the Albatros D.III and D.Va; the Pfalz D.III; and the Albatros C.III.
+// - The Entente: the SPAD S.VII and the SPAD S.XIII; the Nieuport 17; the Breguet 14; and the Sopwith 1 1/2 Strutter, in
+//   its last year with the French.
+// - The Central Powers: the Albatros D.III and D.Va; the Pfalz D.III; the Albatros C.III and the Rumpler C.IV; and the AEG
+//   G.IV.
 //
 // Mission, Aerodrome Raid: each team sends a two-seater, which spots from the lines and then bombs the other's field: the
 // Albatros C.III from Vouziers to Les Islettes, and the Breguet 14 from Clermont-en-Argonne to Binarville. Bombing a field counts
@@ -389,7 +391,7 @@ Two complete the objective; 10 objective points ends the match."
 	"origin" "6562.5 -5062.5 248.57"
 	"mins" "-187.5 -375 -5"
 	"maxs" "187.5 375 25"
-	"aircraft" "breguet-14 spad-s7"
+	"aircraft" "breguet-14 spad-s7 sopwith-strutter"
 	"objective" "Aerodrome Raid"
 }
 
@@ -492,7 +494,7 @@ Two complete the objective; 10 objective points ends the match."
 	"origin" "5062.5 -7687.5 238.59"
 	"mins" "-187.5 -375 -5"
 	"maxs" "187.5 375 25"
-	"aircraft" "breguet-14 nieuport-17"
+	"aircraft" "breguet-14 nieuport-17 sopwith-strutter"
 	"objective" "Aerodrome Raid"
 }
 

@@ -7,9 +7,10 @@
 //
 // A clear autumn night, under a full moon.
 //
-// - The Entente: the Handley Page O/400, which stands in for the O/100 of the naval squadrons; the Sopwith Camel, the S.E.5a and
-//   the SPAD S.VII.
-// - The Central Powers: the Gotha G.V; the Albatros D.Va and C.III, the Pfalz D.III and the Fokker Dr.I.
+// - The Entente: the Handley Page O/400, which stands in for the O/100 of the naval squadrons; the Sopwith Camel, the
+//   S.E.5a and the SPAD S.VII; and the Sopwith 1 1/2 Strutter, which the naval squadrons flew.
+// - The Central Powers: the Gotha G.V, the Staaken R.VI and the AEG G.IV; the Albatros D.Va and C.III, the Rumpler
+//   C.IV, the Pfalz D.III and the Fokker Dr.I.
 //
 // Mission, Aerodrome Raid by night: each team sends two bombers, which spot from the lines and then bomb the other's field: the
 // Gothas from Poelcappelle to Brielen, and the Handley Pages from Vlamertinge to Hollebeke. Closing a field counts toward the
@@ -392,7 +393,7 @@ Two complete the objective; 10 objective points ends the match."
 	"origin" "-6000 -2062.5 23.56"
 	"mins" "-375 -187.5 -5"
 	"maxs" "375 187.5 25"
-	"aircraft" "handley-page-o400 spad-s7"
+	"aircraft" "handley-page-o400 spad-s7 sopwith-strutter"
 	"objective" "Aerodrome Raid"
 }
 
@@ -901,7 +902,7 @@ Two complete the objective; 10 objective points ends the match."
 	"origin" "2062.5 6187.5 25.29"
 	"mins" "-375 -187.5 -5"
 	"maxs" "375 187.5 25"
-	"aircraft" "gotha-g5 albatros-d5 aeg-g4"
+	"aircraft" "gotha-g5 albatros-d5 aeg-g4 staaken-r6"
 	"objective" "Aerodrome Raid"
 }
 
