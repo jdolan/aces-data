@@ -65,6 +65,10 @@ bash "$HERE/$NAME/hub.sh" "$P/albatros_ciii.ac" "$OUT" "$WORK" "$HUB"
 "$PYTHON" -I "$Q/scripts/aces/acwheels.py" "$WORK/acwheels" $NAME
 "$PYTHON" -I "$Q/scripts/aces/acround.py" $NAME
 "$PYTHON" -I "$Q/scripts/aces/acbreak.py" "$WORK/acbreak" $NAME
+# the source's mapping mended, before anything is baked through it: the wing at the ailerons' slots, and the
+# tail flattened
+"$PYTHON" -I "$HERE/$NAME/slot_uvs.py"
+"$PYTHON" -I "$HERE/$NAME/tail_uvs.py"
 # The upscales in place of the conversion's textures, as the clean skins from which acsurfaces.py and
 # acdetail.py make what ships.
 mkdir -p "$SRC"

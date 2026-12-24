@@ -108,6 +108,16 @@ keeping their layout at 0.95 of their texel density, and painted it the wing's k
 68 83 74). It costs no video memory; the corner was unused. Only sopwith-camel.obj changed, its
 faces' vt indices and 83 new vt lines after its others. Rerunning the split moves nothing.
 
+The nose's metal, by scripts/aces/aircraft/sopwith-camel/aluminium_nose.py, run by upscale.sh.
+FlightGear paints the cowling, cover plates, intake and duct flat white in camel_side.png; their
+texels of the upscaled skin are repainted as brushed aluminium, and the liveries that paint the cowl
+find it by that colour.
+
+The windscreen frame, by scripts/aces/aircraft/sopwith-camel/windscreen.py, run on the shipped OBJ.
+FlightGear's square tube of 188 faces, in the palette's near-white, is replaced by a flat tube of
+eight sides swept along the glass's own outline, with the same section and so the same seat for its
+screws, in aluminium.jpg, which the script writes with its .mat. Rerunning it moves nothing.
+
 These derivatives stay under the GPL, version 2 or later, as their sources are.
 
 The control surfaces of sopwith-camel are lifted out of sopwith-camel.obj, by

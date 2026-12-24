@@ -1,26 +1,21 @@
 """The Nieuport 11's liveries: see aclivery.py. The default is a French machine of the factory's camouflage, in green
-and brown, with French roundels, a white cube with a black dot on each side of the fuselage, and N 131 on a
-tricolour rudder."""
+and brown, with French roundels and N 131 on a tricolour rudder."""
 import os
 import numpy as np
-from PIL import Image
-from scipy import ndimage
 import marks, emblems
 
 AIRCRAFT = 'nieuport-11'
 SERIF = '/System/Library/Fonts/Supplemental/Times New Roman.ttf'
 BOLD_SERIF = '/System/Library/Fonts/Supplemental/Times New Roman Bold.ttf'
 
-HERE = os.path.dirname(os.path.abspath(__file__))
-SHIPPED = os.path.join(HERE, '..', '..', '..', 'target', 'aces', 'models', 'aircraft', AIRCRAFT)
 RED, WHITE, BLUE = (190, 40, 40), (238, 236, 230), (46, 72, 150)
 LINEN = (232, 216, 176)
 INK = (24, 22, 22)
 
 # The default's roundels (texel centre and the two radii, just outside the red): the upper wing's top, the lower wing's underside.
 ROUNDELS = [(190, 928, 113, 123), (1546, 928, 113, 123), (132, 1779, 55, 60), (1364, 1779, 55, 60)]
-CUBES = [(1096, 96, 1274, 284), (486, 436, 664, 624)]                      # the white cubes on the fuselage's sides
-WHEEL = (1922, 390, 112)                                                   # a wheel's disc: centre and radius
+BELLY = (4, 629, 500, 749)                                                 # the belly's band (belly_uvs.py's)
+WHEEL = (1923, 386, 99)                                                    # a wheel cover's disc: centre and radius
 # The rudder's two panels: the white band's texels, and where its lettering was (N, 131, 110, 63).
 PANELS = [dict(white=(1856, 1937), blue=(1755, 1851, 1300, 1565), y=0), dict(white=(1842, 1923), blue=(1940, 2035, 1570, 1840), y=270)]
 FRENCH_BLUE_PANELS = [(1755, 1300, 1851, 1565), (1940, 1570, 2035, 1840)]
@@ -30,23 +25,15 @@ def boxes(*rects):
     return lambda X, Y: np.any([(X >= x0) & (X < x1) & (Y >= y0) & (Y < y1) for x0, y0, x1, y1 in rects], axis=0)
 
 
-def cubes(X, Y):
-    """The texels of the default's white cubes and their black dots and edges, from the shipped texture."""
-    rgb = np.asarray(Image.open(os.path.join(SHIPPED, 'texture.jpg')).convert('RGB'), np.float32) / 255
-    lum = rgb @ np.array([0.2126, 0.7152, 0.0722], np.float32)
-    box = boxes(*CUBES)(X, Y)
-    return ndimage.binary_dilation(box & ((lum > 0.5) | (lum < 0.12)), iterations=9)
-
-
 def ellipses(*cs, grow=0):
     return lambda X, Y: np.any([((X - x) / (rx + grow)) ** 2 + ((Y - y) / (ry + grow)) ** 2 < 1 for x, y, rx, ry in cs],
                                axis=0)
 
 
 def outside(*cs):
-    """Everything but the roundels, and but the struts' wood in the corner (its texels are shared with the tailplane's)."""
+    """Everything but the roundels, and but the struts' wood and the wheel in the corner."""
     inside = ellipses(*cs)
-    wood = boxes((1690, 0, 2048, 530))
+    wood = boxes((1786, 0, 2048, 530))
     return lambda X, Y: ~(inside(X, Y) | wood(X, Y))
 
 
@@ -70,11 +57,10 @@ def rudder_blue():
 
 
 def linen():
-    """The camouflage and the khaki undersides all repainted clear doped linen, the roundels left, the cubes painted
-    out."""
+    """The camouflage and the khaki undersides all repainted clear doped linen, the roundels left."""
     parts = r'/(fuselage|ailes[HB2]|aileron[DG]|profondeur)$'
     return [dict(op='fill', to=LINEN, contrast=0.35, parts=parts, texels=outside(*ROUNDELS)),
-            dict(op='inpaint', texels=cubes)]
+            dict(op='fill', to=LINEN, contrast=0.35, texels=boxes(BELLY))]
 
 
 ABOUT, LIVERIES = {}, {}
@@ -168,7 +154,7 @@ LIVERIES['redair'] = {
         # the fuselage: pale green over red-brown
         dict(op='fill', to=GREEN_P, contrast=0.35, parts=r'/fuselage$'),
         dict(op='fill', to=RB, contrast=0.35, parts=r'/fuselage$', where=nose),
-        dict(op='inpaint', texels=cubes),
+        dict(op='fill', to=LINEN, contrast=0.35, texels=boxes(BELLY)),
         # wings and tailplane: pale green tops with red-brown tips, red-brown tailplane, clear undersides
         dict(op='fill', to=GREEN_P, contrast=0.35, parts=r'/(ailes[HB]|aileron[DG])$', where=top, texels=outside(*ROUNDELS)),
         dict(op='fill', to=RB, contrast=0.35, parts=r'/(ailes[HB]|aileron[DG])$', where=tips, texels=outside(*ROUNDELS)),

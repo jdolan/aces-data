@@ -48,36 +48,36 @@
    "wood": 0.0061
   },
   "default": {
-   "gloss_median": 18.3,
+   "gloss_median": 18.0,
    "spec_mean": 0.121
   },
   "factory": {
-   "gloss_median": 18.3,
+   "gloss_median": 18.0,
    "spec_mean": 0.121
   },
   "jacobs": {
-   "gloss_median": 18.3,
+   "gloss_median": 18.0,
    "spec_mean": 0.121
   },
   "jasta18": {
-   "gloss_median": 18.3,
+   "gloss_median": 18.0,
    "spec_mean": 0.121
   },
   "jasta26": {
-   "gloss_median": 18.3,
+   "gloss_median": 18.0,
    "spec_mean": 0.121
   },
   "lothar": {
-   "gloss_median": 18.3,
+   "gloss_median": 18.0,
    "spec_mean": 0.121
   },
   "richthofen": {
-   "gloss_median": 18.3,
+   "gloss_median": 18.0,
    "spec_mean": 0.121
   },
   "specularity": 3.25,
   "voss": {
-   "gloss_median": 18.3,
+   "gloss_median": 18.0,
    "spec_mean": 0.121
   }
  },

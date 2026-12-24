@@ -185,3 +185,9 @@ rotary throws its castor oil aft under the cowl and along the fuselage. Its defa
 livery (the liveries recipe's DEFAULT_LIVERY): dr1.mat names its maps. Its fittings are FlightGear's
 tiling textures, one class each, and their tinted copies (brushed_alloy_ccb24c, dirtmap_0f131d,
 wood1_ee80ee, ...) take their maps and shine.
+
+The upscaled skin is mended before anything is baked, by scripts/aces/aircraft/fokker-dr1/pad_islands.py: each
+part is padded out into the white ground, whose fringe showed as a zipper down the seams, and the crosses on the
+fuselage and rudder are drawn anew (scripts/aces/markings.py). The liveries are then bled out past their faces
+(pad_skins.py, after acdetail.py builds them), the underwing crosses in dr1trans drawn anew (crosses.py), and
+the wings' shared patches are weathered without what is placed by position (the detail recipe's placed=0).

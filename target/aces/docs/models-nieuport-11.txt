@@ -164,3 +164,10 @@ that every livery shares, and a specular map: a PNG whose rgb is the specular co
 whose alpha is the gloss, which the engine reads as a scale of the material's specularity, so that each
 class shines with a highlight of its own. Its Le Rhone 9C throws its castor oil aft under the cowl and
 along the fuselage; its cylinders share their texels, laid in the texture.
+
+The clean skin that acdetail.py paints from is mended by scripts/aces/aircraft/nieuport-11/mend_skin.py: the
+source's dice, a machine's of no record, are painted out of the fuselage and the wheel covers, and the two
+cover plates behind the cowling, painted as brown boards, are aluminium with louvres and an exhaust port.
+
+The belly, which the source maps along the sides' edge, is laid flat in a band of the skin of its own by
+scripts/aces/aircraft/nieuport-11/belly_uvs.py, and wears the lower wing's underside linen.

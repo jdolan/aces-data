@@ -36,6 +36,8 @@
   "yawRate": 40,
   "gLimit": 6,
   "crashSpeed": 4,
+  // How many Camels' gunfire the aircraft itself takes, never the man in it; not a published figure (a judgement): nothing found of its structure; a Camel is 1.
+  "robustness": 1,
   "wheels": [2.264, 0, -1.409],
   "skid": [-3.077, 0, -0.093],
   "track": 1.65,
@@ -48,7 +50,7 @@
   ],
   "seats": [ { "origin": [1.55, 0, 0.195] } ],
   "hitBoxes": [
-    { "zone": "pilot", "mins": [1, -0.27, 0.2], "maxs": [1.65, 0.27, 1.12] },
+    { "zone": "pilot", "mins": [1, -0.275, -0.055], "maxs": [1.65, 0.275, 1.045] },
     { "zone": "engine", "mins": [1.85, -0.3, -0.15], "maxs": [3.3, 0.3, 1] },
     { "zone": "elevator", "mins": [-3.46, -1.46, 0.17], "maxs": [-2.78, 1.46, 0.37] },
     { "zone": "rudder", "mins": [-3.53, -0.06, 0.06], "maxs": [-2.76, 0.06, 1.41] },
@@ -58,20 +60,20 @@
     { "zone": "airframe", "mins": [0.7, -4.54, -0.26], "maxs": [2.7, 4.54, 1.23] }
   ],
   "parts": [
-    { "name": "wing-left", "model": "wing-left.obj", "break": "left", "pivot": [1.7458, 2.23246, 0.40755],
-      "rest": 1.75005, "radius": 2.72485,
+    { "name": "wing-left", "model": "wing-left.obj", "break": "left", "pivot": [1.74384, 2.26182, 0.41395],
+      "rest": 1.75645, "radius": 2.75273,
       "parts": [
         { "name": "aileron-left", "model": "aileron-left.obj", "driver": "aileron",
           "pivot": [1.6209, 3.4479, 1.1003], "axis": [0.0955, 0.9954, 0], "travel": [[-1, 18], [1, -18]] }
       ] },
     { "name": "wing-right", "model": "wing-right.obj", "break": "right",
-      "pivot": [1.72779, -2.21568, 0.41213], "rest": 1.75463, "radius": 5.08159,
+      "pivot": [1.73966, -2.25091, 0.41544], "rest": 1.75794, "radius": 2.75297,
       "parts": [
         { "name": "aileron-right", "model": "aileron-right.obj", "driver": "aileron",
           "pivot": [1.6209, -3.4479, 1.0997], "axis": [-0.0955, 0.9954, 0], "travel": [[-1, -18], [1, 18]] }
       ] },
-    { "name": "tail", "model": "tail.obj", "break": "tail", "pivot": [-2.82827, -0.09165, 0.371],
-      "rest": 0.55887, "radius": 1.19193,
+    { "name": "tail", "model": "tail.obj", "break": "tail", "pivot": [-2.83631, -0.00236, 0.1038],
+      "rest": 0.1969, "radius": 0.50527,
       "parts": [
         { "name": "elevator", "model": "elevator.obj", "driver": "elevator", "pivot": [-2.9542, 0, 0.2591],
           "axis": [0, 1, 0], "travel": [[-1, -25], [1, 25]] },
