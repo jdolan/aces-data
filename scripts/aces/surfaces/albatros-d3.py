@@ -79,7 +79,8 @@ MATERIALS = [
     (r'instruments', dict(hardness=2.0, specularity=2.0)),
     # the small fittings' textures: the spreader, the sight's ring and bead, the guns' jackets, the
     # wires, and the palette's coloured parts
-    (r'albd2_f|ringsight|colorsint|gunbarrelholes|arame_1|palette', dict(hardness=2.5, specularity=2.0)),
+    (r'ringsight', dict(hardness=1.0, specularity=2.0)),            # black (acringsight.py)
+    (r'albd2_f|colorsint|gunbarrelholes|arame_1|palette', dict(hardness=2.5, specularity=2.0)),
     (r'.*glass.*', dict(hardness=3.0, specularity=6.0)),
     COAMING,
 ]

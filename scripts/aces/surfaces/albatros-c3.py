@@ -71,10 +71,10 @@ MATERIALS = [
     (r'ammochute', dict(roughness=3.17, hardness=2.5, specularity=2.0)),
     (r'avici_1', dict(roughness=2.18, hardness=2.5, specularity=3.07)),
     (r'gunbarrelholes', dict(roughness=1.0, hardness=2.5, specularity=2.0)),
-    (r'ringsight', dict(roughness=0.87, hardness=2.5, specularity=2.0)),
+    (r'ringsight', dict(roughness=0.87, hardness=1.0, specularity=2.0)),                # black (acringsight.py)
     # the small fittings' textures: the radiator's, the elevator horns', the throttle's, the cabanes', the sight, the
     # guns' barrel jackets and the wires
-    (r'albd2_f|avici_1|aviatic-bii|ammochute|ringsight|gunbarrelholes|arame_1', dict(hardness=2.5, specularity=2.0)),
+    (r'albd2_f|avici_1|aviatic-bii|ammochute|gunbarrelholes|arame_1', dict(hardness=2.5, specularity=2.0)),
     (r'radiator', dict(roughness=1.25, hardness=2.5, specularity=2.0)),             # radiator.py's
     (r'radiator_case', dict(roughness=1.5, hardness=2.5, specularity=2.25)),
     (r'.*glass.*', dict(hardness=3.0, specularity=6.0)),
