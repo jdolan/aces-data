@@ -10,7 +10,7 @@ webs under its bearings. The other castings and fittings take casting, the same 
 steel, each a tile laid at its scale along the part. The propellers keep their texture coordinates and take a new
 picture, from where each texel is on the blade: plies of two woods, cut through by the blade's shape, the grain
 along it, and a steel plate with its bolts on the boss. The radiators, which wore the fittings' skin, take radiator: a painted shell about two
-cores of honeycomb; their caps take the shared brass. The Parabellums take gunjacket, the slotted jacket of the
+cores of honeycomb; their caps take the shared brass, and the tyres the shared rubber. The Parabellums take gunjacket, the slotted jacket of the
 barrel, the shared gun steel, and gunstock, the walnut of its butt and grip.
 
     metals.py
@@ -32,12 +32,12 @@ M = 'aircraft/aeg-g4/'
 X, UP, ACROSS = 0, 1, 2         # an OBJ's axes: toward the nose, up, toward a wing
 TILE = 0.25                     # metres to one repeat of a metal of its own
 GUN = 64.0                      # a gunner's gun is at 64 to the metre (acweapon.py)
-ALLOY = (60.0, 63.0, 66.0)      # cast aluminium, far darker than it looks: the sun is strong
+ALLOY = (50.0, 53.0, 56.0)      # cast aluminium, far darker than it looks: the sun is strong
 # The metals that the aircraft share (materials.py), which a part here wears by name: a finish that Jay tunes
-# reaches them. The airscrews' flanges, the small nuts and the guns' steel; the filler caps.
+# reaches them. The airscrews' flanges, the small nuts and the guns' steel; the filler caps; the tyres.
 # The castings keep a tile of their own, the crankcase's metal: on a pipe in the sun the shared brushed aluminium
 # reads white, and the shared engine metal, a rotary's, speckled with rust.
-BLUED, CAST, BRASS = 'materials/gunsteel', 'casting', 'materials/brass'
+BLUED, CAST, BRASS, RUBBER = 'materials/gunsteel', 'casting', 'materials/brass', 'materials/rubber'
 STEEL, SHINE = (36.0, 40.0, 48.0), (60.0, 66.0, 78.0)       # the shared gun steel's colour and specular colour
 # A radiator, in metres: its depth along x, its height, and its width off the centre line; its cores and the slot
 # between them, each ((across, up) from its lower inner corner, half its width, half its height).
@@ -147,7 +147,7 @@ def crankcase():
     broad, mottle, streak = cast((h, w), 1921)
     tone = 1 + 0.08 * broad + 0.015 * mottle + 0.03 * streak
     colour = np.array(ALLOY) * tone[..., None]
-    shine = 84 * (1 + 0.08 * broad + 0.03 * mottle)
+    shine = 66 * (1 + 0.08 * broad + 0.03 * mottle)
     height = 0.3 * mottle
     for side in (0.25, 0.75):                           # the joint: two flanges, a line between, a row of bolts
         d = np.abs(v - side) / 0.022
@@ -186,7 +186,7 @@ def casting():
     broad, mottle, streak = cast((h, w), 1925)
     tone = 1 + 0.05 * broad + 0.012 * mottle + 0.03 * streak
     write_material(FOLDER, M, 'casting', np.array(ALLOY) * tone[..., None], 0.2 * mottle,
-                   np.dstack((84 * (1 + 0.08 * broad + 0.03 * mottle),) * 3), 168 + 8 * broad, FINISH['casting'])
+                   np.dstack((66 * (1 + 0.08 * broad + 0.03 * mottle),) * 3), 168 + 8 * broad, FINISH['casting'])
 
 
 def manifold():
@@ -567,6 +567,18 @@ def lay_radiator(places):
     return out
 
 
+def lay_tyres(places):
+    """The tyres, among a wheel file's fittings: each a ring over 70 cm across and 10 cm wide. They wore the
+    fittings' skin, grimed green; rubber is black all the way round."""
+    out = [None] * len(places)
+    for part in pieces(places):
+        size = np.ptp(np.concatenate([places[i] for i in part]), axis=0)
+        if min(size[X], size[UP]) > 0.7 and size[ACROSS] > 0.1:
+            for i, laid in zip(part, lay_tile([places[i] for i in part], RUBBER)):
+                out[i] = laid
+    return out
+
+
 def lay_exhaust(places):
     """The exhaust's faces: the pipes on burnt steel; the hubs' small nuts, of its colour, on blued steel; the
     radiators' caps on brass."""
@@ -664,6 +676,8 @@ def main():
         total['exhaust'] += move(path, 'exhaust', lay_exhaust)
         total['parabellum'] += move(path, 'parabellum', lay_gun, scale)
         total['fittings'] += move(path, 'fittings', lay_radiator)
+        if os.path.basename(path).startswith('wheels'):
+            total['fittings'] += move(path, 'fittings', lay_tyres)
     for name in FLAT:
         for file in glob.glob(os.path.join(FOLDER, name + '.*')) + glob.glob(os.path.join(FOLDER, name + '_*')):
             os.remove(file)
