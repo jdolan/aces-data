@@ -28,6 +28,7 @@ COVERS = {
     'maps-argonne': ['IGN'], 'maps-st-mihiel': ['IGN'], 'maps-vosges': ['IGN'],
     'maps-flanders': ['Digitaal Vlaanderen', 'Vlaamse Milieumaatschappij', 'Wikidata'],
     'maps-london': ['Ordnance Survey'],
+    'maps-cappy': [], 'maps-verdun': [],
     'models-aeg-g4': [MGG8], 'models-rumpler-c4': [MGG8], 'models-staaken-r6': [MGG8],
     'models-sopwith-strutter': [MGG8], 'models-sopwith-dolphin': [MGG8], 'models-sopwith-pup': [MGG8],
     'models-sopwith-snipe': [MGG8],
