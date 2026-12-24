@@ -64,6 +64,16 @@ COLOURS = np.array([(36, 48, 70), (104, 100, 124), (58, 82, 46), (140, 144, 116)
 FABRIC_SHADING = 0.5
 FABRIC_TONE = np.array((0.78, 0.83, 0.88), np.float32)
 
+# The propeller's picture, in the source's texels, and within it its boss's plate; a lamination's width in
+# the repaint's texels (a blade is 80 across), and the wood's two colours, dark so that the varnish's shine
+# does not turn them orange.
+PROPELLER = (1900, 1560, 2048, 2048)
+BOSS = (1925, 1984, 2020, 2034)
+PROPELLER_PLY = 15.0
+PLY_DARK = np.array((72, 43, 24), np.float32) / 255
+PLY_LIGHT = np.array((94, 59, 32), np.float32) / 255
+BOSS_STEEL = np.array((52, 54, 58), np.float32) / 255
+
 SERPENT = np.array((60, 86, 46), np.float32) / 255
 SERPENT_EDGE = 0.72     # its rim, darker
 BLACK = np.array((16, 16, 16), np.float32) / 255
@@ -284,7 +294,52 @@ def chevron(points):
             (end_x + (1 if left else 0), bottom)]
 
 
-def serpent(src, zone, rows):
+def sides(w, h, margin):
+    """The texels of the fuselage's two sides, less `margin` texels at their edges: its faces that are not
+    slivers (aircraft/gotha-g5/deck.py gives those texels of their own)."""
+    img = Image.new('L', (w, h), 0)
+    d = ImageDraw.Draw(img)
+    mats, world = ac2obj.read_ac(MODEL, 'GV')
+
+    def visit(o):
+        if o.name == 'fuselage':
+            for flags, mat, refs in o.surfs:
+                if flags & 0xF or len(refs) < 3:
+                    continue
+                at = np.array([(r[1] * o.texrep[0] + o.texoff[0], r[2] * o.texrep[1] + o.texoff[1]) for r in refs]) * (w, -h) + (0, h)
+                p = np.array([o.verts[r[0]] for r in refs])
+                area = np.linalg.norm(np.cross(p[1] - p[0], p[2] - p[0]))
+                e1, e2 = at[1] - at[0], at[2] - at[0]
+                if area > 1e-9 and np.sqrt(abs(e1[0] * e2[1] - e1[1] * e2[0]) / area) > 75:      # texels a metre
+                    d.polygon([tuple(a) for a in at], fill=255)
+        for kid in o.kids:
+            visit(kid)
+
+    visit(world)
+    return ndimage.binary_erosion(np.asarray(img) > 0, iterations=margin)
+
+
+def propeller(rgb):
+    """The propeller's picture, drawn afresh over the source's (a glossy red, like plastic): laminated wood,
+    light and dark by turns, the laminations running along the blade and wandering as a carved blade's
+    do, under a fine grain; and at its root the boss's plate (bol), which samples the same texels, in dark
+    steel."""
+    x0, y0, x1, y1 = (a * K for a in PROPELLER)
+    ys, xs = np.mgrid[y0:y1, x0:x1].astype(np.float32)
+    across = xs + 14 * np.sin(ys / 150.0) + 6 * np.sin(ys / 47.0 + 1.3)
+    wave = 0.5 + 0.5 * np.tanh(np.sin(across * 2 * np.pi / PROPELLER_PLY) * 3.0)
+    wood = PLY_DARK + (PLY_LIGHT - PLY_DARK) * wave[..., None]
+    rng = np.random.default_rng(7)
+    grain = ndimage.gaussian_filter(rng.normal(size=wave.shape).astype(np.float32), (24, 0.8))
+    wood = wood * (1 + 0.05 * grain / grain.std())[..., None]
+    bx0, by0, bx1, by1 = (a * K for a in BOSS)
+    steel = (ys >= by0) & (ys < by1) & (xs >= bx0) & (xs < bx1)
+    cloud = ndimage.gaussian_filter(rng.normal(size=wave.shape).astype(np.float32), 9)
+    plate = BOSS_STEEL * (1 + 0.04 * cloud / cloud.std())[..., None]
+    rgb[y0:y1, x0:x1] = np.where(steel[..., None], plate, wood)
+
+
+def serpent(src, zone, rows, side):
     """A side's serpent, measured in the rows (y0, y1) of the source: its body's curve as (x, y) every
     quarter texel from its tail's tip to its neck, its width, and the way its head faces (-1: left)."""
     y0, y1 = rows
@@ -311,7 +366,11 @@ def serpent(src, zone, rows):
         x, y = x, y                 # tail first already
     else:
         x, y = x[::-1], y[::-1]
-    return np.stack([x, y], -1), width, head
+    # The source's tail runs off the side's upper edge, onto the deck: it begins where the whole of it is
+    # on the side.
+    on = side[np.clip(np.round(y).astype(int), 0, side.shape[0] - 1), np.clip(np.round(x).astype(int), 0, side.shape[1] - 1)]
+    first = int(np.argmax(on))
+    return np.stack([x[first:], y[first:]], -1), width, head
 
 
 def draw_serpent(curve, width, head):
@@ -379,8 +438,10 @@ def main():
         c = cover[y0:y1, x0:x1, None]
         rgb[y0:y1, x0:x1] = rgb[y0:y1, x0:x1] * (1 - c) + paint * c
 
+    propeller(rgb)
+    side = sides(w, h, 5)
     for rows in ((243, 432), (432, 620)):
-        curve, width, head = serpent(src, zone, rows)
+        curve, width, head = serpent(src, zone, rows, side)
         box, whole, inner, eye, pupil = draw_serpent(curve, width, head)
         over(rgb, box, whole, SERPENT * SERPENT_EDGE)
         over(rgb, box, inner, SERPENT)

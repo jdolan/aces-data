@@ -156,8 +156,8 @@
    "classes": {
     "fabric": {
      "spec_mean": 0.18,
-     "texels": 1586062,
-     "tilt_mean": 0.82,
+     "texels": 1899915,
+     "tilt_mean": 0.81,
      "tilt_p95": 1.62
     },
     "fittings": {
@@ -167,28 +167,28 @@
      "tilt_p95": 3.32
     },
     "metal": {
-     "spec_mean": 0.549,
-     "texels": 437969,
-     "tilt_mean": 0.45,
-     "tilt_p95": 1.62
+     "spec_mean": 0.55,
+     "texels": 1007080,
+     "tilt_mean": 0.22,
+     "tilt_p95": 1.27
     },
     "prop": {
-     "spec_mean": 0.44,
+     "spec_mean": 0.45,
      "texels": 96623,
-     "tilt_mean": 2.11,
-     "tilt_p95": 4.63
+     "tilt_mean": 1.49,
+     "tilt_p95": 3.58
     },
     "ribbed": {
      "spec_mean": 0.176,
      "texels": 3799110,
-     "tilt_mean": 5.28,
+     "tilt_mean": 5.12,
      "tilt_p95": 15.72
     },
     "strut": {
-     "spec_mean": 0.3,
-     "texels": 622756,
-     "tilt_mean": 0.51,
-     "tilt_p95": 1.09
+     "spec_mean": 0.299,
+     "texels": 53645,
+     "tilt_mean": 0.43,
+     "tilt_p95": 0.96
     },
     "tyre": {
      "spec_mean": 0.09,
@@ -199,7 +199,7 @@
    },
    "diffuse": {
     "source": "/Users/jdolan/Coding/aces-data-gotha/build/aircraft/gotha-g5/repaint/texture.png",
-    "tint_spread": 0.0209
+    "tint_spread": 0.0198
    },
    "source": "/Users/jdolan/Coding/aces-data-gotha/build/aircraft/gotha-g5/repaint/texture.png"
   }

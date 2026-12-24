@@ -55,15 +55,15 @@
   "classes": {
    "aluminium": 0.0112,
    "lacquer": 0.0064,
-   "linen": 0.3473,
-   "paint": 0.0168,
+   "linen": 0.3709,
+   "paint": 0.0534,
    "rubber": 0.0089,
    "steel": 0.0231,
-   "wood": 0.0368
+   "wood": 0.0002
   },
   "default": {
    "gloss_median": 13.3,
-   "spec_mean": 0.131
+   "spec_mean": 0.14
   },
   "specularity": 3.25
  }

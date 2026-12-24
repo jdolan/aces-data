@@ -34,7 +34,9 @@ SKINS = {
         rules=[
             (r'/(ailes[HB2]|aileron[DG][BH]|profondeur|direction)$', 'ribbed'),
             (r'/(fuselage|bosse)$', 'fabric'),
-            (r'/(reservoir|trous|trous\.002|bol[DG])$', 'metal'),
+            # The nacelles (supports) are smooth painted shells: as struts they took a wood's grain, coarse
+            # and deep, like sacking.
+            (r'/(reservoir|trous|trous\.002|bol[DG]|supports)$', 'metal'),
             (r'/(supportbombes|supportcables|axesprof|tiges)$', 'fittings'),
             (r'/roues[DG]$', 'tyre'),
             (r'/helice[DG]$', 'prop'),
@@ -48,7 +50,9 @@ SKINS = {
                   spacing=0.35, offset=0.0),
             ridge(ROUGHNESS, SOFT, name='tailplane and elevator', objects=r'/(ailes2|profondeur)$', span='z',
                   mirror=True, spacing=0.25, offset=0.0),
-            ridge(ROUGHNESS, SOFT, name='rudder', objects=r'/direction$', span='y', spacing=0.25, offset=0.0),
+            # The rudder stands upright in the sun, which rakes across its ridges: at the wings' strength it
+            # read as corrugated iron beside the plain fin. A fifth of theirs.
+            ridge(ROUGHNESS, SOFT * 0.2, name='rudder', objects=r'/direction$', span='y', spacing=0.25, offset=0.0),
         ],
     ),
     'interior': dict(source='Interior/interior.png', material='aircraft/gotha-g5/interior',
@@ -62,6 +66,21 @@ SKINS = {
 # The rudder's and elevator's horns sample a square of the metal palette, which the struts, tank,
 # holes, bomb racks and rods share: it is steel, not the surfaces' linen.
 REGIONS = [dict(skin='texture', rect=(2184, 3622, 2408, 4026), cls='fittings')]
+
+def moved_already(P, N):
+    """No face: aircraft/gotha-g5/deck.py moved them."""
+    return P['x'] > 1e9
+
+
+# The fuselage's top and bottom, which aircraft/gotha-g5/deck.py laid flat in the free band along the skin's
+# top: no source object's texture coordinates reach there, so the model's faces say that it is fabric. The
+# repaint has plain fabric there already: each is "painted" with itself.
+SPLITS = [
+    dict(name='top deck', skin='texture', objects=r'/fuselage$', wearing=[], test=moved_already,
+         rect=(0, 0, 2110, 240), copy=(0, 0, 2110, 240), cls='fabric'),
+    dict(name='bottom', skin='texture', objects=r'/fuselage$', wearing=[], test=moved_already,
+         rect=(0, 240, 1560, 420), copy=(0, 240, 1560, 420), cls='fabric'),
+]
 
 UNIFORM = {k: 0.6 for k in ('airtemp', 'asi', 'bank', 'compass', 'mag-switch', 'man', 'rpm', 'selector', 'yoke')}
 
