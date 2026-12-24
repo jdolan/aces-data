@@ -36,7 +36,7 @@ COWL_X = 1.5                # the nose, ahead of the cockpit, is sheet metal
 WING_Y = 1.0                # a marking farther out than this is on a wing
 
 # The pilot's eye, along his sights; and the seat.
-EYE = (1.55, 0.0, 1.85)
-SEATS = [('the pilot', (1.70, 0.0, 1.08))]
+EYE = (1.44, 0.0, 1.76)
+SEATS = [('the pilot', (1.59, 0.0, 0.99))]
 
 GLASS = (200, 215, 225, 50)     # the windscreen's
