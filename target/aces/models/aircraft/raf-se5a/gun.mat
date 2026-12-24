@@ -1,8 +1,8 @@
 {
 	diffusemap aircraft/raf-se5a/gun
-	roughness 1.25
-	hardness 1
-	specularity 3.25
+	roughness 5.38
+	hardness 3.47
+	specularity 2.36
 	normalmap aircraft/raf-se5a/gun_norm
 	specularmap aircraft/raf-se5a/gun_spec
 }
