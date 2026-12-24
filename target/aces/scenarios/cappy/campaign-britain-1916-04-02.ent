@@ -14,7 +14,8 @@
 {
 	"classname" "worldspawn"
 	"message" "First Victory: 2 April 1916"
-	"brief" "No. 24 Squadron has flown for weeks, and has no victory yet.
+	"brief" "Major Hawker has sent for you, as he said he would.
+No. 24 Squadron has flown for weeks, and has no victory yet.
 A German two-seater is over our lines, towards Albert.
 Shoot it down, and come home to Bertangles."
 	"single_life" "1"

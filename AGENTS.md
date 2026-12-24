@@ -79,7 +79,8 @@ A scenario's file name says what it is, and each menu lists only its own kind:
 - `_<part>.ent`: a part, which the editor imports into a scenario, and no one plays.
 - `multiplayer-<name>.ent`: a match, which Host and the vote for the next match list.
 - `sortie-<name>.ent`: the Sortie page's, which copies `sortie-template.ent` to `sortie-tmp.ent` and plays it.
-- `campaign-<nation>-<date>.ent`: a mission of a campaign, which the Campaign tab alone lists.
+- `campaign-<nation>-<date>.ent`: a mission of a campaign, which the Campaign tab alone lists. Some are written by
+  `scripts/aces/campaign.py`, and say so at their head: change those there.
 
 A scenario's mapshot takes its whole name, `mapshots/<map>/multiplayer-<name>.jpg`. A name with none of these, as a
 player's own, is a multiplayer match's.

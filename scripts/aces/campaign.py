@@ -1,0 +1,230 @@
+"""The missions of the British campaign that are written from their maps' parts: each is a scenario, named for its
+date, that practice-britain.lst lists in order. It takes the map's sun, landmarks, vegetation, guns and machine-gun
+nests from the parts beside it, so that a mission flies over the same ground as the map's matches, and adds what is
+the mission's own: its worldspawn, the fields it uses, its air starts, flights and routes.
+
+The missions that this does not list were written by hand, and it leaves them alone.
+
+Usage: python3 scripts/aces/campaign.py [<mission>...]
+"""
+
+import os
+import re
+import sys
+
+ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'target', 'aces', 'scenarios')
+
+NESTS_BEGIN = '// The machine guns along the front, by scripts/aces/nestline.py\n'
+NESTS_END = '// The end of the machine guns along the front\n'
+
+NOTE = '// Written by scripts/aces/campaign.py. The overlay\'s format is described in the aces game\'s README, under Scenarios.\n'
+
+
+def ent(classname, **keys):
+    return '{\n\t"classname" "%s"\n' % classname + ''.join('\t"%s" "%s"\n' % (k, v) for k, v in keys.items()) + '}\n'
+
+
+def part(map_name, name):
+    """The entities of a part, without the comments that head it."""
+    text = open(os.path.join(ROOT, map_name, name + '.ent')).read()
+    return text[text.index('{'):].rstrip('\n') + '\n'
+
+
+def guns(map_name, flak):
+    """The map's guns. The early missions are flown low and without their anti-aircraft guns, which would bring down the
+    scripted pilots before the player had met anyone."""
+    text = part(map_name, '_guns')
+    if not flak:
+        text = ''.join(b for b in re.findall(r'\{\n.*?\n\}\n+', text, re.S) if 'func_flak' not in b)
+    return text
+
+
+def aerodromes(map_name, fields):
+    """The map's fields, each of those named keeping the aircraft given; the rest keep none, and are idle."""
+    text = part(map_name, '_aerodromes')
+    for field, aircraft in fields.items():
+        text, count = re.subn(r'("targetname" "%s"\n)' % field, r'\1\t"aircraft" "%s"\n' % aircraft, text)
+        assert count == 1, field
+    return text
+
+
+def air_start(team, target, name, x, y, z, aircraft, yaw, spawns=4):
+    text = ent('func_aerodrome_%s' % team, targetname=target, name=name, origin='%d %d %d' % (x, y, z),
+               aircraft=aircraft)
+    for i in range(spawns):
+        text += ent('info_aircraft_spawn', target=target, origin='%d %d %d' % (x, y + 60 * i, z),
+                    angles='0 %d 0' % yaw)
+    return text
+
+
+def flight(name, aerodrome, aircraft, count, ai='', route=None, delay=0):
+    keys = dict(name=name, aerodrome=aerodrome, aircraft=aircraft, count=count, delay=delay, respawn=-1)
+    if ai:
+        keys['ai'] = ai
+    if route:
+        keys['target'] = route[0]
+    return ent('info_flight', **keys)
+
+
+def route(prefix, points, loop=True):
+    """A route of waypoints, each (x, y, z) or (x, y, z, keys), round and round, or home at its end."""
+    text = ''
+    for i, point in enumerate(points):
+        keys = dict(targetname='%s_%d' % (prefix, i), origin='%d %d %d' % point[:3])
+        if i + 1 < len(points):
+            keys['target'] = '%s_%d' % (prefix, i + 1)
+        elif loop:
+            keys['target'] = '%s_0' % prefix
+        if len(point) > 3:
+            keys.update(point[3])
+        text += ent('info_waypoint', **keys)
+    return text
+
+
+def path(prefix):
+    return ('%s_0' % prefix,)
+
+
+def worldspawn(message, brief, weather, **mission):
+    keys = dict(message=message, brief=brief, single_life=1, mission_team='Entente')
+    keys.update(mission)
+    keys.update(weather)
+    return ent('worldspawn', **keys)
+
+
+SPOT = dict(spawnflags=2, points=5)
+
+MISSIONS = {}
+
+# 25 July 1915: Hawker's evening of three fights over Passchendaele, in which he won the first Victoria Cross given
+# for air fighting. The player flies beside him.
+
+MISSIONS['campaign-britain-1915-07-25'] = dict(map='flanders', header='''// Flanders, 25 July 1915: the first mission of the British campaign, on flanders.
+//
+// On the evening of the 25th of July 1915 Captain Lanoe Hawker of No. 6 Squadron, flying a Bristol Scout with a Lewis gun
+// mounted beside the cockpit to fire past the propeller, met three German two-seaters one after another near Passchendaele
+// and drove down all three, and was given the Victoria Cross for it.
+//
+// The player is a second lieutenant new to the squadron, who takes off already beside Hawker over our lines, shoots down
+// two of the two-seaters and lands. That he flew beside anyone is ours. The two-seaters are Albatros B.IIs, which stand in
+// for the Albatros C.I, and carry no gun; a crew shot down flies again from its air start.
+''', body=lambda: [
+    worldspawn('Beside Hawker: 25 July 1915', '''Welcome to No. 6 Squadron. This evening you fly
+beside Captain Hawker, to Passchendaele, where the
+German two-seaters have been busy.
+Your second Lewis fires out to the left, past the
+propeller: keep your man ahead and to your left,
+and use the second trigger.
+Shoot down two, and land.''',
+               dict(time_limit=25, season='summer', time='19:00', sky='clear', wind_speed=3, wind_angle=0, wind_gust=1,
+                    wind_turbulence=0.6, clouds=0.2, cloud_base=1900, cloud_top=2500, cloud_seed=19150725),
+               mission_downs=2, mission_home=1),
+    '// the player starts in the air beside Hawker, behind our lines at Ypres, and lands at Vlamertinge or any field of ours\n'
+    + air_start('team1', 'with_hawker', 'Air start, with Hawker', -2600, -900, 1300, 'bristol-scout', 30, 2),
+    aerodromes('flanders', {'f3': 'bristol-scout'}),
+    '// Hawker, who waits for you a moment before he leads the way to Passchendaele\n'
+    + flight('Captain Hawker', 'Air start, with Hawker', 'bristol-scout', 1, 'Hawker', path('hawker'))
+    + route('hawker', [(-2000, -600, 1300, dict(wait=20)), (400, 800, 1400), (3400, 2800, 1400), (3000, 600, 1300),
+                       (4400, 1800, 1400)]),
+    '// the German two-seaters, over Passchendaele and over Gheluvelt\n'
+    + air_start('team2', 'over_passchendaele', 'Air start over Passchendaele', 4400, 3000, 1300, 'albatros-b2', 180)
+    + air_start('team2', 'over_gheluvelt', 'Air start over Gheluvelt', 3800, -2800, 1100, 'albatros-b2', 180)
+    + flight('the Passchendaele pair', 'Air start over Passchendaele', 'albatros-b2', 2, 'airmen-germany airmen-germany',
+             path('north'))
+    + flight('the Gheluvelt two-seater', 'Air start over Gheluvelt', 'albatros-b2', 1, 'airmen-germany', path('south'), 20)
+    + route('north', [(3600, 2600, 1300), (2000, 1200, 1250), (3800, 1400, 1200)])
+    + route('south', [(2800, -2600, 1100), (1200, -2200, 1100), (2400, -3600, 1150)]),
+], parts=('_world', '_landmarks', '_vegetation'), flak=False)
+
+# 25 September 1915: the day Loos opened, and V Corps attacked at Bellewaarde in the rain
+
+MISSIONS['campaign-britain-1915-09-25'] = dict(map='flanders', header='''// Flanders, 25 September 1915: a mission of the British campaign, on flanders.
+//
+// On the 25th of September 1915 the British attacked at Loos, and to hold the Germans about Ypres, V Corps attacked at
+// Bellewaarde, east of the town, at dawn and in rain; the air was thick, and little could be seen. Hawker had gone home
+// that month to raise No. 24 Squadron.
+//
+// The player drives off the German two-seaters that range their batteries on the attack: shoots one down, and lands.
+// That there were two-seaters over Bellewaarde that morning is ours. They are Albatros B.IIs, which carry no gun, the
+// Albatros C.III being of 1916.
+''', body=lambda: [
+    worldspawn('Bellewaarde: 25 Sept 1915', '''Captain Hawker has gone home to raise a squadron of
+his own. He says he will send for you.
+This morning we attack at Bellewaarde, in the rain,
+and German two-seaters are ranging their guns on our
+men. Find them under the cloud.
+Shoot one down, and land.''',
+               dict(time_limit=20, season='autumn', time='06:40', sky='overcast', rain=0.3, wind_speed=6, wind_angle=45,
+                    wind_gust=2, wind_turbulence=1, clouds=0.5, cloud_base=1100, cloud_top=1700, cloud_seed=19150925),
+               mission_downs=1, mission_home=1),
+    '// the player starts in the air behind Ypres, and lands at Vlamertinge or any field of ours\n'
+    + air_start('team1', 'behind_ypres', 'Air start behind Ypres', -4600, -1400, 800, 'bristol-scout', 0, 2),
+    aerodromes('flanders', {'f3': 'bristol-scout'}),
+    '// the German two-seaters, which range their guns on Bellewaarde and on the salient\'s north\n'
+    + air_start('team2', 'east_of_bellewaarde', 'Air start east of Bellewaarde', 3400, -1600, 800, 'albatros-b2', 180)
+    + air_start('team2', 'over_langemarck', 'Air start over Langemarck', 800, 4400, 900, 'albatros-b2', 180)
+    + flight('the Bellewaarde two-seater', 'Air start east of Bellewaarde', 'albatros-b2', 1, 'airmen-germany',
+             path('bellewaarde'))
+    + flight('the Langemarck two-seater', 'Air start over Langemarck', 'albatros-b2', 1, 'airmen-germany',
+             path('salient'), 30)
+    + route('bellewaarde', [(1400, -1500, 800), (-900, -1300, 750, SPOT), (-1100, -2700, 750), (900, -2500, 800)])
+    + route('salient', [(-600, 3000, 850), (-2600, 1900, 800, SPOT), (-2400, 300, 800), (-400, 1800, 850)]),
+], parts=('_world', '_landmarks', '_vegetation'), flak=False)
+
+# January 1916: the Fokker scourge, and a reconnaissance with an escort
+
+MISSIONS['campaign-britain-1916-01-17'] = dict(map='flanders', header='''// Flanders, 17 January 1916: a mission of the British campaign, on flanders.
+//
+// The Fokker Eindecker, whose gun fired through its propeller, had the British corps squadrons suffering that winter, and
+// on the 14th of January the Royal Flying Corps ordered that no reconnaissance go over without three fighting machines in
+// close company. A reconnaissance was lost by Passchendaele on the 17th.
+//
+// The player and another of No. 6 escort a two-seater of another squadron there and back, one short of the three that the
+// order asked: the mission is won when it is home, and the player too. The B.E.2c that such a crew would fly is not in the
+// game, and the Caudron G.3 stands in.
+''', body=lambda: [
+    worldspawn('Fokkers: 17 January 1916', '''A German single-seater now fires through its own
+propeller, and nobody goes over alone.
+A two-seater must see the ground by Passchendaele.
+Our third has a bad engine, so it is you and one
+other to take it there and back.
+Hawker writes that there will be a place for you in
+his squadron.
+Bring the two-seater home, and yourself.''',
+               dict(time_limit=30, season='winter', time='11:30', sky='overcast', wind_speed=4, wind_angle=0, wind_gust=1,
+                    wind_turbulence=0.8, clouds=0.45, cloud_base=1700, cloud_top=2400, cloud_seed=19160117),
+               mission_escort='the reconnaissance', mission_home=1),
+    '// the player meets the reconnaissance in the air behind Ypres, and lands at Vlamertinge or any field of ours\n'
+    + air_start('team1', 'rendezvous', 'Air start behind Ypres', -5400, -1800, 1080, 'bristol-scout', 0, 2)
+    + air_start('team1', 'two_seater', 'Air start over Vlamertinge', -4600, -1000, 1000, 'caudron-g3', 0, 1),
+    aerodromes('flanders', {'f3': 'bristol-scout'}),
+    '// the reconnaissance, which waits a moment for its escort, and its other escort\n'
+    + flight('the reconnaissance', 'Air start over Vlamertinge', 'caudron-g3', 1, 'airmen-britain', path('recon'))
+    + flight('the escort', 'Air start behind Ypres', 'bristol-scout', 1, 'airmen-britain', path('recon'))
+    + route('recon', [(-4200, -1300, 1100, dict(wait=15)), (-600, 900, 1200), (3000, 2700, 1200, SPOT),
+                      (2600, 500, 1200, SPOT), (-1200, -600, 1100), (-4600, -1400, 1100)], loop=False),
+    '// the Fokkers, a pair that meets the reconnaissance as it crosses, and another that comes later\n'
+    + air_start('team2', 'fokkers_east', 'Air start beyond Zonnebeke', 6200, -200, 1700, 'fokker-e3', 180)
+    + air_start('team2', 'fokkers_north', 'Air start beyond Langemarck', 1200, 6400, 1600, 'fokker-e3', 180)
+    + flight('the Fokker pair', 'Air start beyond Zonnebeke', 'fokker-e3', 2, 'airmen-germany airmen-germany',
+             path('hunt'), 150)
+    + flight('the Langemarck Fokkers', 'Air start beyond Langemarck', 'fokker-e3', 2, 'airmen-germany airmen-germany',
+             path('lurk'), 240)
+    + route('hunt', [(2600, 1800, 1600), (4600, 3400, 1500), (3600, 0, 1500)])
+    + route('lurk', [(-600, 2600, 1500), (1800, 3000, 1500), (600, 800, 1400)]),
+], parts=('_world', '_landmarks', '_vegetation'), flak=False)
+
+
+def write(name):
+    mission = MISSIONS[name]
+    body = mission['body']()
+    nests = part(mission['map'], '_nests')
+    text = mission['header'] + NOTE + '\n' + body[0] + ''.join(part(mission['map'], p) for p in mission['parts']) + \
+        guns(mission['map'], mission['flak']) + ''.join(body[1:]) + '\n' + NESTS_BEGIN + nests + NESTS_END
+    out = os.path.join(ROOT, mission['map'], name + '.ent')
+    open(out, 'w').write(text)
+    print(out)
+
+
+for name in sys.argv[1:] or MISSIONS:
+    write(name)
