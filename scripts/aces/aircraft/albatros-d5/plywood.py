@@ -42,6 +42,8 @@ TAILPLANE = [(0, 240, 316, 524), (0, 526, 316, 812)]
 CLEAN = (366, 47, 516, 83)
 # Varnish: the source's pale birch, warmed and darkened to honey (the viewer's sun is strong).
 VARNISH = (0.80, 0.63, 0.42)
+# Clear-doped linen, the rudder's and the elevator's: the source's white, toward unbleached cloth.
+LINEN = (0.86, 0.83, 0.74)
 
 
 def luminance(rgb):
@@ -145,6 +147,12 @@ def main():
     for name, img in (('plywood', bare), ('plain', marked)):
         wood = ndimage.gaussian_filter(is_wood(img).astype(np.float32), 0.7)[..., None]
         img = img * (1 - wood) + img * np.array(VARNISH, np.float32) * wood
+        cloth = np.zeros(shape, bool)
+        for r in TAILPLANE + [lens for lens, aft in RUDDERS]:
+            cloth |= box(r, shape)
+        cloth &= (luminance(img) > 0.7) & (img.max(-1) - img.min(-1) < 0.1)
+        cloth = ndimage.gaussian_filter(cloth.astype(np.float32), 0.7)[..., None]
+        img = img * (1 - cloth) + img * np.array(LINEN, np.float32) * cloth
         path = os.path.join(OUT, 'Albatros_DVa_fuselage_%s.png' % name)
         Image.fromarray(np.round(np.clip(img, 0, 1) * 255).astype(np.uint8), 'RGB').save(path)
         print(path)
