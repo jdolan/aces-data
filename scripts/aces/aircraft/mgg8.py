@@ -209,6 +209,69 @@ def sample(image, uv):
             + (at(x0, y0 + 1) * (1 - fx) + at(x0 + 1, y0 + 1) * fx) * fy)
 
 
+def cut(P, N, U, label, piece, spec):
+    """Cuts the control surfaces that the source has welded into their wings out of them, along the hinge:
+    spec.CUTS, each (test(label, lo, hi) of the pieces, the hinge's x, the |y| outboard of which it lies).
+    The faces that cross the hinge are split there, and those aft of it are pieces of their own."""
+    P, N, U, label, piece = list(P), list(N), list(U), list(label), list(piece)
+    for test, x, outboard in getattr(spec, 'CUTS', ()):
+        q = np.array(P)
+        k = np.array(piece)
+        chosen = [j for j in np.unique(k) if test(label[int(np.nonzero(k == j)[0][0])], q[k == j].reshape(-1, 3).min(0),
+                                                 q[k == j].reshape(-1, 3).max(0))]
+        if not chosen:
+            fail('no piece to cut at x %g' % x)
+        for j in chosen:
+            fresh = {side: max(piece) + n for n, side in ((1, 1), (2, -1))}
+            for i in np.nonzero(k == j)[0]:
+                v = np.array(P[i])
+                if np.abs(v[:, 1]).min() < outboard - 0.005:
+                    continue
+                side = 1 if v[:, 1].mean() > 0 else -1
+                d = v[:, 0] - x
+                if d.max() <= 1e-4:
+                    piece[i] = fresh[side]
+                elif d.min() < -1e-4:
+                    first = True
+                    for keep, to in ((1, piece[i]), (-1, fresh[side])):
+                        poly = []       # (position, normal, uv) of the face's part on this side, in its winding
+                        for a in range(3):
+                            b = (a + 1) % 3
+                            here = (P[i][a], N[i][a], U[i][a])
+                            if keep * d[a] >= 0:
+                                poly.append(here)
+                            if d[a] * d[b] < 0:
+                                t = d[a] / (d[a] - d[b])
+                                poly.append(tuple(c[a] + (c[b] - c[a]) * t for c in (P[i], N[i], U[i])))
+                        for m in range(1, len(poly) - 1):
+                            face = [np.array([poly[0][c], poly[m][c], poly[m + 1][c]]) for c in range(3)]
+                            if first:
+                                whole = i
+                                first = False
+                                new = face, to
+                            else:
+                                P.append(face[0]), N.append(face[1]), U.append(face[2])
+                                label.append(label[i]), piece.append(to)
+                    (P[whole], N[whole], U[whole]), piece[whole] = new
+    return np.array(P), np.array(N), np.array(U), np.array(label), np.array(piece)
+
+
+def line(P, N, U, label, piece, role, spec):
+    """A cabin's inside: the source's walls have one face, outward, so that from within they are not
+    there. spec.LINING, (lo, hi), lines the painted fuselage within that box with faces turned in."""
+    if not hasattr(spec, 'LINING'):
+        return P, N, U, label, piece, role
+    lo, hi = np.array(spec.LINING, float)
+    wall = np.array([not s.startswith('#') for s in label]) & (role == 'fuselage')
+    at = np.nonzero(wall & np.all((P >= lo) & (P <= hi), axis=(1, 2)))[0]
+    turned = [0, 2, 1]
+    inside = P[at][:, turned] - 0.008 * N[at][:, turned]
+    _, ks = np.unique(piece[at], return_inverse=True)
+    return (np.concatenate([P, inside]), np.concatenate([N, -N[at][:, turned]]),
+            np.concatenate([U, U[at][:, turned]]), np.concatenate([label, np.full(len(at), spec.LINING_PAINT)]),
+            np.concatenate([piece, piece.max() + 1 + ks]), np.concatenate([role, np.full(len(at), 'tub', object)]))
+
+
 # ---------------------------------------------------------------------------------------------------
 # Roles
 
@@ -251,6 +314,15 @@ def surfaces(P, label, piece, spec):
             role[at] = 'fuselage'
     cowl = (role == 'fuselage') & (P[..., 0].mean(axis=1) > spec.COWL_X)
     role[cowl] = 'cowl'
+    for prefix, what in getattr(spec, 'PAINTED', {}).items():
+        role[painted & np.array([s.startswith(prefix) for s in label])] = what
+    if hasattr(spec, 'CONTROLS'):
+        # named by the aircraft, piece by piece, where the rules of shape do not serve
+        parts = collections.defaultdict(list)
+        for at, lo, hi in found:
+            name = spec.CONTROLS(label[at[0]], lo, hi)
+            if name:
+                parts[name] += list(at)
     return role, {k: np.array(v) for k, v in parts.items()}
 
 
@@ -381,6 +453,30 @@ def level(P, N, faces, stock, name, spec):
 
 
 # ---------------------------------------------------------------------------------------------------
+# The propellers
+
+def propellers(P, piece, spinning):
+    """Each propeller's (suffix, faces): the pieces of blades and spinners whose middles lie within 2.5 m
+    of one another, seen from above. Its suffix is its side, '-left', '-right' or none amidships, and
+    '-rear' behind another on that side; in that order, the foremost first."""
+    spinning = np.array(spinning)
+    ks = np.unique(piece[spinning])
+    middle = np.array([P[spinning[piece[spinning] == k]].reshape(-1, 3).mean(0)[:2] for k in ks])
+    near = np.linalg.norm(middle[:, None] - middle[None], axis=2) < 2.5
+    _, group = connected_components(coo_matrix(near), directed=False)
+    found = []
+    for g in np.unique(group):
+        x, y = middle[group == g].mean(0)
+        found.append((float(x), 1 if y > 0.5 else -1 if y < -0.5 else 0,
+                      [int(k) for k in spinning[np.isin(piece[spinning], ks[group == g])]]))
+    out = []
+    for x, side, faces in found:
+        ahead = sum(1 for x2, side2, _ in found if side2 == side and x2 > x)
+        out.append((ahead, -side, {1: '-left', -1: '-right', 0: ''}[side] + ('-rear' if ahead else ''), faces))
+    return [(suffix, faces) for _, _, suffix, faces in sorted(out, key=lambda o: o[:2])]
+
+
+# ---------------------------------------------------------------------------------------------------
 # A panel for a cockpit that has none
 
 def panel(spec):
@@ -443,8 +539,9 @@ def main():
         fail('%s has no aircraft.json to write the parts into' % out)
 
     glb = Glb(os.path.join(SOURCES, spec.SOURCE))
-    P, N, U, label, piece = read_source(glb)
+    P, N, U, label, piece = cut(*read_source(glb), spec)
     role, parts = assign(P, label, piece, spec)
+    P, N, U, label, piece, role = line(P, N, U, label, piece, role, spec)
     # the model stands on its wheels and skid, nose up: levelled, its thrust line along x
     c, s = np.cos(np.radians(spec.PITCH)), np.sin(np.radians(spec.PITCH))
     R = np.array([[c, 0, s], [0, 1, 0], [-s, 0, c]])
@@ -534,16 +631,13 @@ def main():
 
     # the parts, and each propeller and its spinner about their hub
     spinning = [k for k, t in enumerate(tris) if t.role in ('blade', 'spinner')]
-    side = {k: P[k, :, 1].mean() for k in spinning}
-    twin = all(abs(P[k, :, 1].mean()) > 0.5 for k in spinning if tris[k].role == 'blade')     # none at the middle
     props = []          # (file, its blades, its spinner, its hub, its radius)
-    for suffix, sign in (('-left', 1), ('-right', -1)) if twin else (('', 0),):
-        mine = [k for k in spinning if not sign or side[k] * sign > 0]
+    for suffix, mine in propellers(P, piece, spinning):
         blades = [k for k in mine if tris[k].role == 'blade']
         spun = [k for k in mine if tris[k].role == 'spinner']
         bp = points([tris[k] for k in blades])
         hub = np.round((bp.min(0) + bp.max(0)) / 2, 4)
-        if not sign:
+        if suffix in ('', '-rear'):
             hub[1] = 0.0
         props.append(('propeller' + suffix, blades, spun, hub, float(np.max(np.linalg.norm(bp[:, 1:] - hub[1:], axis=1)))))
     cfg = hinges(P, parts)
