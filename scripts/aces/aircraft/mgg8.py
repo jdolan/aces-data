@@ -210,6 +210,24 @@ def sample(image, uv):
             + (at(x0, y0 + 1) * (1 - fx) + at(x0 + 1, y0 + 1) * fx) * fy)
 
 
+def split(P, N, U, d):
+    """A face cut where d, linear across it, is zero: the triangles of its part where d >= 0 and of its
+    part where d <= 0, each [(positions, normals, UVs)], in its winding."""
+    halves = []
+    for keep in (1, -1):
+        poly = []       # (position, normal, uv)
+        for a in range(3):
+            b = (a + 1) % 3
+            if keep * d[a] >= 0:
+                poly.append((P[a], N[a], U[a]))
+            if d[a] * d[b] < 0:
+                t = d[a] / (d[a] - d[b])
+                poly.append(tuple(c[a] + (c[b] - c[a]) * t for c in (P, N, U)))
+        halves.append([[np.array([poly[0][c], poly[m][c], poly[m + 1][c]]) for c in range(3)]
+                       for m in range(1, len(poly) - 1)])
+    return halves
+
+
 def cut(P, N, U, label, piece, spec):
     """Cuts the control surfaces that the source has welded into their wings out of them, along the hinge:
     spec.CUTS, each (test(label, lo, hi) of the pieces, the hinge's x, the |y| outboard of which it lies).
@@ -233,27 +251,12 @@ def cut(P, N, U, label, piece, spec):
                 if d.max() <= 1e-4:
                     piece[i] = fresh[side]
                 elif d.min() < -1e-4:
-                    first = True
-                    for keep, to in ((1, piece[i]), (-1, fresh[side])):
-                        poly = []       # (position, normal, uv) of the face's part on this side, in its winding
-                        for a in range(3):
-                            b = (a + 1) % 3
-                            here = (P[i][a], N[i][a], U[i][a])
-                            if keep * d[a] >= 0:
-                                poly.append(here)
-                            if d[a] * d[b] < 0:
-                                t = d[a] / (d[a] - d[b])
-                                poly.append(tuple(c[a] + (c[b] - c[a]) * t for c in (P[i], N[i], U[i])))
-                        for m in range(1, len(poly) - 1):
-                            face = [np.array([poly[0][c], poly[m][c], poly[m + 1][c]]) for c in range(3)]
-                            if first:
-                                whole = i
-                                first = False
-                                new = face, to
-                            else:
-                                P.append(face[0]), N.append(face[1]), U.append(face[2])
-                                label.append(label[i]), piece.append(to)
-                    (P[whole], N[whole], U[whole]), piece[whole] = new
+                    ahead, aft = split(P[i], N[i], U[i], d)
+                    faces = [(f, piece[i]) for f in ahead] + [(f, fresh[side]) for f in aft]
+                    for face, to in faces[1:]:
+                        P.append(face[0]), N.append(face[1]), U.append(face[2])
+                        label.append(label[i]), piece.append(to)
+                    (P[i], N[i], U[i]), piece[i] = faces[0]
     return np.array(P), np.array(N), np.array(U), np.array(label), np.array(piece)
 
 
@@ -327,10 +330,76 @@ def surfaces(P, label, piece, spec):
     return role, {k: np.array(v) for k, v in parts.items()}
 
 
-def assign(P, label, piece, spec):
-    """Each face's role, and the parts: the control surfaces with the markings that lie on them."""
-    role, parts = surfaces(P, label, piece, spec)
-    centre = P.mean(axis=1)
+def reached(o, d, tri, reach):
+    """Which of the rays from o along d, each (n, 3), meet a triangle of tri (m, 3, 3) within reach."""
+    out = np.zeros(len(o), bool)
+    a, e1, e2 = tri[:, 0], tri[:, 1] - tri[:, 0], tri[:, 2] - tri[:, 0]
+    for i in range(0, len(o), 256):
+        oo, dd = o[i:i + 256, None], d[i:i + 256, None]
+        h = np.cross(dd, e2[None])
+        det = (e1[None] * h).sum(-1)
+        ok = np.abs(det) > 1e-10
+        f = ok / np.where(ok, det, 1.0)
+        rel = oo - a[None]
+        u = f * (rel * h).sum(-1)
+        q = np.cross(rel, e1[None])
+        v = f * (q * dd).sum(-1)
+        t = f * (q * e2[None]).sum(-1)
+        out[i:i + 256] = (ok & (u >= -1e-6) & (v >= -1e-6) & (u + v <= 1 + 1e-6) & (t > 0) & (t <= reach)).any(1)
+    return out
+
+
+def facing(P):
+    """Each face's unit normal, by its winding."""
+    n = np.cross(P[:, 1] - P[:, 0], P[:, 2] - P[:, 0])
+    return n / np.maximum(np.linalg.norm(n, axis=1, keepdims=True), 1e-12)
+
+
+def outward(P, N, U, role, piece):
+    """Turns out, in place, the markings that the source winds into the surface they lie on, where the game,
+    which draws no face from behind, shows none of them: of its roundels, most. A piece most of whose faces
+    have the paint ahead of them, within 2 cm, and not behind, is turned, but for the faces that already
+    look away from it."""
+    marks = np.isin(role, ['wing mark', 'tail mark', 'fuselage mark'])
+    paint = P[np.isin(role, ['wing', 'tail', 'fuselage', 'cowl'])]
+    lo, hi = paint.min(1), paint.max(1)
+    turned = 0
+    for k in np.unique(piece[marks]):
+        at = np.nonzero(marks & (piece == k))[0]
+        q = P[at].reshape(-1, 3)
+        near = paint[np.all((hi >= q.min(0) - 0.02) & (lo <= q.max(0) + 0.02), axis=1)]
+        if not len(near):
+            continue
+        centre, out = P[at].mean(axis=1), facing(P[at])
+        ahead, behind = reached(centre, out, near, 0.02), reached(centre, -out, near, 0.02)
+        inward, away = ahead & ~behind, behind & ~ahead
+        if inward.sum() > away.sum():
+            at = at[~away]
+            P[at], U[at], N[at] = P[at][:, [0, 2, 1]], U[at][:, [0, 2, 1]], -N[at][:, [0, 2, 1]]
+            turned += len(at)
+    print('turned %d faces of the markings out of their surfaces' % turned)
+
+
+def covers(tri, p):
+    """Which of the points p (n, 2) lie on any of the flat triangles tri (m, 3, 2)."""
+    out = np.zeros(len(p), bool)
+    a, e1, e2 = tri[:, 0], tri[:, 1] - tri[:, 0], tri[:, 2] - tri[:, 0]
+    det = e1[:, 0] * e2[:, 1] - e1[:, 1] * e2[:, 0]
+    ok = np.abs(det) > 1e-9
+    a, e1, e2, det = a[ok], e1[ok], e2[ok], det[ok]
+    for i in range(0, len(p), 256):
+        rel = p[i:i + 256, None] - a[None]
+        u = (rel[..., 0] * e2[:, 1] - rel[..., 1] * e2[:, 0]) / det
+        v = (e1[:, 0] * rel[..., 1] - e1[:, 1] * rel[..., 0]) / det
+        out[i:i + 256] = ((u >= -1e-6) & (v >= -1e-6) & (u + v <= 1 + 1e-6)).any(1)
+    return out
+
+
+def assign(P, N, U, label, piece, spec):
+    """Each face's role, and the parts: the control surfaces with the markings that lie on them, and their
+    painted faces alone, from which their hinges are found. The markings are turned outward, and cut at
+    the hinges, so the faces, their normals, UVs, labels and pieces are returned anew."""
+    role, skins = surfaces(P, label, piece, spec)
 
     for at, lo, hi in pieces(P, piece):
         colour = label[at[0]]
@@ -344,23 +413,51 @@ def assign(P, label, piece, spec):
             what = ('tail mark' if mid[0] < spec.TAIL_X else
                     'wing mark' if abs(mid[1]) > spec.WING_Y else 'fuselage mark')
         role[at] = what
+    outward(P, N, U, role, piece)
 
-    # the markings on a control surface move with it: those lying as it does, flat or upright, within its
-    # bounds
-    marks = np.nonzero(np.isin(role, ['wing mark', 'tail mark']))[0]
-    facing = np.cross(P[marks, 1] - P[marks, 0], P[marks, 2] - P[marks, 0])
-    facing /= np.maximum(np.linalg.norm(facing, axis=1, keepdims=True), 1e-12)
-    for name, faces in parts.items():
-        lo, hi = P[faces].reshape(-1, 3).min(0), P[faces].reshape(-1, 3).max(0)
+    # The markings on a control surface move with it: those lying as it does, flat or upright, within its
+    # bounds, aft of its hinge or on a horn that stands ahead of it. A marking across the hinge is cut there.
+    P, N, U, label, piece, role = list(P), list(N), list(U), list(label), list(piece), list(role)
+    parts = dict(skins)
+    for name, faces in skins.items():
+        painted = np.array([P[i] for i in faces])
+        lo, hi = painted.reshape(-1, 3).min(0), painted.reshape(-1, 3).max(0)
         upright = name.startswith('rudder')
+        along = 2 if upright else 1
+        slope, offset = hinge(painted.reshape(-1, 3), name.split('-')[0])
         reach = np.array((0.02, 0.06, 0.02) if upright else (0.02, 0.02, 0.12))
-        lies = np.abs(facing[:, 1 if upright else 2]) > 0.6
-        on = marks[lies & np.all((centre[marks] >= lo - reach) & (centre[marks] <= hi + reach), axis=1)]
+
+        def lying():
+            """The markings' faces that lie on this surface's side of their piece's bounds."""
+            q = np.array(P)
+            marks = np.nonzero(np.isin(role, ['wing mark', 'tail mark']))[0]
+            flat = np.abs(facing(q[marks])[:, 1 if upright else 2]) > 0.6
+            return marks[flat]
+
+        for i in lying():
+            v = P[i]
+            if np.any(v.max(0) < lo - reach) or np.any(v.min(0) > hi + reach):
+                continue
+            d = v[:, 0] - (slope * v[:, along] + offset)
+            if d.max() > 1e-4 and d.min() < -1e-4:
+                halves = split(P[i], N[i], U[i], d)
+                cuts = halves[0] + halves[1]
+                for face in cuts[1:]:
+                    P.append(face[0]), N.append(face[1]), U.append(face[2])
+                    label.append(label[i]), piece.append(piece[i]), role.append(role[i])
+                P[i], N[i], U[i] = cuts[0]
+        marks = lying()
+        centre = np.array([P[i].mean(0) for i in marks])
+        within = np.all((centre >= lo - reach) & (centre <= hi + reach), axis=1)
+        marks, centre = marks[within], centre[within]
+        aft = centre[:, 0] <= slope * centre[:, along] + offset
+        on = marks[aft | covers(painted[..., (0, along)], centre[:, (0, along)])]
         parts[name] = np.concatenate([faces, on])
     claimed = np.concatenate(list(parts.values()))
     if len(claimed) != len(np.unique(claimed)):
         fail('a face is claimed by two control surfaces')
-    return role, parts
+    return (np.array(P), np.array(N), np.array(U), np.array(label), np.array(piece), np.array(role, object),
+            parts, skins)
 
 
 # ---------------------------------------------------------------------------------------------------
@@ -388,21 +485,28 @@ def hinge_line(p, along, forward=0):
     return float(slope), float(offset), float((s.min() + s.max()) / 2)
 
 
-def hinges(P, parts):
-    """Each part's (name, driver, pivot, axis, travel), from its foremost edge."""
+def hinge(p, driver):
+    """The slope and offset of a control surface's hinge, from its painted corners p: x at its height, for
+    the rudder, or along its span; the elevator's is square across."""
+    slope, offset, mid = hinge_line(p, 2 if driver == 'rudder' else 1)
+    return (0.0, offset + slope * mid) if driver == 'elevator' else (slope, offset)
+
+
+def hinges(P, skins):
+    """Each part's (name, driver, pivot, axis, travel), from the foremost edge of its painted faces: a
+    marking cut or claimed with it stands nowhere ahead of them."""
     cfg = []
-    for name in sorted(parts):
-        p = P[parts[name]].reshape(-1, 3)
+    for name in sorted(skins):
+        p = P[skins[name]].reshape(-1, 3)
         driver = name.split('-')[0]
         t = TRAVEL[driver]
+        slope, offset = hinge(p, driver)
         if driver == 'rudder':
-            slope, offset, z = hinge_line(p, 2)
+            z = float((p[:, 2].min() + p[:, 2].max()) / 2)
             pivot = (slope * z + offset, float(p[:, 1].mean()), z)
             axis, travel = np.array([slope, 0.0, 1.0]), [(-1, -t), (1, t)]
         else:
-            slope, offset, y = hinge_line(p, 1)
-            if driver == 'elevator':
-                offset, slope, y = offset + slope * y, 0.0, 0.0
+            y = 0.0 if driver == 'elevator' else float((p[:, 1].min() + p[:, 1].max()) / 2)
             pivot = (slope * y + offset, y, float(np.median(p[:, 2])))
             axis = np.array([slope, 1.0, 0.0])
             sign = 1 if 'right' in name else -1
@@ -544,7 +648,7 @@ def main():
     # faces that lie in the very plane of others, to flicker against them, stand proud of them (spec.PROUD)
     for shade, proud in getattr(spec, 'PROUD', {}).items():
         P[label == shade] += proud * N[label == shade]
-    role, parts = assign(P, label, piece, spec)
+    P, N, U, label, piece, role, parts, skins = assign(P, N, U, label, piece, spec)
     P, N, U, label, piece, role = line(P, N, U, label, piece, role, spec)
     # the model stands on its wheels and skid, nose up: levelled, its thrust line along x
     c, s = np.cos(np.radians(spec.PITCH)), np.sin(np.radians(spec.PITCH))
@@ -644,7 +748,7 @@ def main():
         if suffix in ('', '-rear'):
             hub[1] = 0.0
         props.append(('propeller' + suffix, blades, spun, hub, float(np.max(np.linalg.norm(bp[:, 1:] - hub[1:], axis=1)))))
-    cfg = hinges(P, parts)
+    cfg = hinges(P, skins)
     lifted = set(np.concatenate(list(parts.values())).tolist())
     airframe = [k for k in range(len(tris)) if k not in lifted and k not in set(spinning)]
 
