@@ -77,7 +77,7 @@ bsp: all
 #   _BUILDINGS  how its villages are built, besides what every map's are
 #   _RUINS      where a map has ruins of its own: how they stand, in a pass before _BUILDINGS' that draws ruins alone
 #   _WATER      where a map's water has a material of its own, its name, in place of aces/water
-#   _FOG        the two distances of the haze that the land is lost in, where not 4096 and 8192 units
+#   _KEYS       worldspawn keys of the map's own, which follow and so override those that every map has
 #   _BLOCKS     where a map's city is too large for houses, and each of its street blocks is one solid block: what
 #               blockfu needs besides. Such a map has no villages, grows no grass in its city, and has no front line,
 #               and so no teams.dat
@@ -243,7 +243,7 @@ st-mihiel_TERRACES = --cobbles --walls --models $(GAME)/models/mapobjects/street
 st-mihiel_TOWN = --at -6379 -2138
 
 # grappa: Monte Grappa and the Piave as the front stood through 1918, 20 km across, from the surveys that
-# target/aces/docs/maps-grappa.txt credits. Its ground is the alpine preset's, with snow above 1,350 m in spring, and
+# target/aces/docs/maps-grappa.txt credits. Its ground is the alpine preset's, with snow above 1,150 m in spring, and
 # its land is laid 12 m true rather than 6, for its mountains' brushes are many. The villages within 3 km of the front
 # are ruins, and the whole ones are kept off a strip along it
 grappa_NAME = Grappa
@@ -252,10 +252,11 @@ grappa_HALF = 10000
 grappa_Z = 0 2000
 grappa_XCF = --heightmap-pixels 4096
 grappa_FRONT = --pixels 4096
-grappa_GROUND = --cell 188 --preset alpine --snowline 1350
+grappa_GROUND = --cell 188 --preset alpine --snowline 1150
 grappa_TERRAIN = --cell 188 --tolerance 12 --finest 31 --shore 31 --shore-width 6 --base -64 --sky-box 7000 \
 	--water-margin 2 --water-river-depth 5
-grappa_FOG = 8192 24576
+# the land is lost in the haze farther off, so that the mountains show, and the clouds ride above Grappa
+grappa_KEYS = --key fog_horizon "8192 24576" --key cloud_base 2300 --key cloud_top 3200
 grappa_RUINS = --village-radius 180 --village-density 0.9 --farm-density 0 --village 2002 -786 --village 2284 3754 \
 	--village 9179 -1013 --village 5625 278 --village 4248 2644
 grappa_BUILDINGS = --city-density 0.1 --village-radius 180 --village -5356 -6879 --village 974 -4575 --village -2563 -5325 \
@@ -353,8 +354,8 @@ $(MAPS_DIR)/$(1).map: $(IMAGES_DIR)/$(1)-heightmap.png $(IMAGES_DIR)/$(1)-terrai
 	--water $(IMAGES_DIR)/$(1)-terrain.png --water-texture $$(or $$($(1)_WATER),aces/water) \
 	--key _tb_textures "textures/$(1);textures/aces;textures/common;textures/quake2" \
 	--key _tb_def "external:../scripts/Aces.fgd" --key message "$$($(1)_NAME)" --key games aces --key sky miramar \
-	--key ambient 0.05 --key fog_edge 900 --key fog_horizon "$$(or $$($(1)_FOG),4096 8192)" --key trace_epsilon 0.01 --key voxels 0 \
-	--key chart_bounds "-$$($(1)_HALF) -$$($(1)_HALF) $$($(1)_HALF) $$($(1)_HALF)" \
+	--key ambient 0.05 --key fog_edge 900 --key fog_horizon "4096 8192" --key trace_epsilon 0.01 --key voxels 0 \
+	--key chart_bounds "-$$($(1)_HALF) -$$($(1)_HALF) $$($(1)_HALF) $$($(1)_HALF)" $$($(1)_KEYS) \
 	$(if $($(1)_RUINS),| $$(SCENERYFU) --buildings $$(RUINS) --terrain $$(IMAGES_DIR)/$(1)-terrain.png --fields $$(GAME)/scenarios/$(1)/sortie-template.ent --max-slope 15 --margin 50 --seed 7 $$($(1)_RUINS)) \
 	$(if $($(1)_BLOCKS),| $$(BLOCKFU) --terrain $(IMAGES_DIR)/$(1)-terrain.png --city $(IMAGES_DIR)/$(1)-city.png $$($(1)_BLOCKS),\
 	| $$(SCENERYFU) --buildings $(BUILDINGS) --terrain $(IMAGES_DIR)/$(1)-terrain.png --city $(IMAGES_DIR)/$(1)-city.png \

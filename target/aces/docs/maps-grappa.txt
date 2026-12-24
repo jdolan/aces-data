@@ -17,9 +17,9 @@ on 2026-12-24:
   the villages, where Wikidata (CC0) places them, but for Quero, Vas and Liedolo, placed by hand.
 
 The map is not the land as it is surveyed. Its eight airfields are levelled; the Lake of Corlo, dammed in the
-1950s, is painted out; its front is painted, and the woods cleared from it; its snow is painted by height; and
-its buildings are aces's own models, which stand along the roads about its villages, those within 3 km of the
-front as ruins. Its woods, roads and villages are otherwise today's.
+1950s, is painted out; its front is painted, and the woods cleared from it; its snow is painted above 1,150 m
+in spring; and its buildings are aces's own models, which stand along the roads about its villages, those within
+3 km of the front as ruins. Its woods, roads and villages are otherwise today's.
 
 The front is drawn by hand through the line the armies held from November 1917, from the Brenta over Grappa's
 northern ridges and Monte Tomba to the Piave. It is not a survey of the trenches.

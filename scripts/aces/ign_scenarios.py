@@ -127,10 +127,13 @@ def write(name, text):
     open('%s/%s' % (D, name), 'w').write(text)
 
 
+# the sun's strength at noon: Italy's, where snow would else be lit no brighter than the haze
+SUN = {'grappa': '1.4'}.get(MAP, '1.0')
+
 write('_world.ent', '''// %s's sun, a part for the scenario editor to import: the sun's light and the target that it shines at.
 
 {
-	"intensity" "1.0"
+	"intensity" "%s"
 	"color" "1 0.95 0.85"
 	"target" "sun"
 	"origin" "0 0 4000"
@@ -142,7 +145,7 @@ write('_world.ent', '''// %s's sun, a part for the scenario editor to import: th
 	"origin" "0 0 0"
 	"classname" "info_null"
 }
-''' % (TITLE[0].upper() + TITLE[1:]))
+''' % (TITLE[0].upper() + TITLE[1:], SUN))
 
 # The trees, to the hectare of the forest that the terrain map paints (a pixel whose green is half or more): Verdun's, which its
 # four hundred and fifty thousand trees a map were converted to, halved here, as this map has a hundred and fifty times its forest

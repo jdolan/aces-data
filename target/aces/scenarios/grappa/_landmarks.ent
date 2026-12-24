@@ -1,0 +1,79 @@
+// Grappa's landmarks, a part for the scenario editor to import: the villages that the chart names.
+
+{
+	"classname" "info_landmark"
+	"name" "Monte Grappa"
+	"origin" "-5861 -600 1782"
+}
+
+{
+	"classname" "info_landmark"
+	"name" "Monte Tomba"
+	"origin" "1319 1476 870"
+}
+
+{
+	"classname" "info_landmark"
+	"name" "Monte Solarolo"
+	"origin" "-3554 4392 1596"
+}
+
+{
+	"classname" "info_landmark"
+	"name" "Piave"
+	"origin" "5997 3216 266"
+}
+
+{
+	"classname" "info_landmark"
+	"name" "Quero"
+	"origin" "4158 4978 261"
+}
+
+{
+	"classname" "info_landmark"
+	"name" "Asolo"
+	"origin" "3823 -8087 184"
+}
+
+{
+	"classname" "info_landmark"
+	"name" "Possagno"
+	"origin" "843 -2726 252"
+}
+
+{
+	"classname" "info_landmark"
+	"name" "Crespano"
+	"origin" "-2563 -5325 309"
+}
+
+{
+	"classname" "info_landmark"
+	"name" "Semonzo"
+	"origin" "-7293 -7664 202"
+}
+
+{
+	"classname" "info_landmark"
+	"name" "Cavaso"
+	"origin" "2002 -786 341"
+}
+
+{
+	"classname" "info_landmark"
+	"name" "Pederobba"
+	"origin" "5625 278 229"
+}
+
+{
+	"classname" "info_landmark"
+	"name" "Alano"
+	"origin" "2283 3754 310"
+}
+
+{
+	"classname" "info_landmark"
+	"name" "Segusino"
+	"origin" "5477 5036 189"
+}
