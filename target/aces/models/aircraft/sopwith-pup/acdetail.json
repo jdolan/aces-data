@@ -31,16 +31,16 @@
  },
  "fittings": {
   "classes": {
-   "lacquer": 0.1784,
-   "leather": 0.0554,
-   "linen": 0.0488,
-   "paint": 0.1367,
-   "rubber": 0.0592,
-   "wood": 0.1539
+   "lacquer": 0.1826,
+   "leather": 0.0549,
+   "linen": 0.0507,
+   "paint": 0.1365,
+   "rubber": 0.0587,
+   "wood": 0.1519
   },
   "default": {
-   "gloss_median": 53.6,
-   "spec_mean": 0.203
+   "gloss_median": 54.0,
+   "spec_mean": 0.204
   },
   "specularity": 3.25
  },

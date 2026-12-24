@@ -261,11 +261,12 @@ def cut(P, N, U, label, piece, spec):
 
 
 def window(P, N, U, label, piece, spec):
-    """Cuts spec.WINDOWS through the faces of their colours, each (colour, x from, x to, half the width),
-    in the source's frame: what of each face lies outside the window remains."""
+    """Cuts spec.WINDOWS through the faces of their colours, each (colour, x from, x to, half the width,
+    the walls' colour), in the source's frame: what of each face lies outside the window remains, and walls
+    close the window's four sides between the skins above and below, so that no one sees into them."""
     P, N, U, label, piece = list(P), list(N), list(U), list(label), list(piece)
     gone = set()
-    for colour, x0, x1, half in getattr(spec, 'WINDOWS', ()):
+    for colour, x0, x1, half, wall in getattr(spec, 'WINDOWS', ()):
         chosen = [i for i in range(len(P)) if label[i] == colour]
         if not chosen:
             fail('no face of %s to cut a window through' % colour)
@@ -287,6 +288,39 @@ def window(P, N, U, label, piece, spec):
             for face in out[1:]:
                 P.append(face[0]), N.append(face[1]), U.append(face[2])
                 label.append(label[i]), piece.append(piece[i])
+
+        # the walls, each between the cut edges of the upper and lower skins along one side
+        skins = [i for i in range(len(P)) if label[i] == colour and i not in gone]
+        own = max(piece) + 1
+        sides = ((0, x0, 1, -half, half, 1), (0, x1, 1, -half, half, -1),
+                 (1, -half, 0, x0, x1, 1), (1, half, 0, x0, x1, -1))
+        for axis, at, along, lo, hi, inward in sides:
+            edges = []
+            for way in (1, -1):
+                q = np.array([v for i in skins if np.sign(np.mean(N[i][:, 2])) == way for v in P[i]
+                              if abs(v[axis] - at) < 1e-5 and lo - 1e-5 <= v[along] <= hi + 1e-5])
+                if len(q) < 2:
+                    fail('the window at %g of axis %d has no edge to wall' % (at, axis))
+                edges.append(q[np.argsort(q[:, along])])
+            top, bottom = edges
+            stations = np.unique(np.round(np.concatenate([top[:, along], bottom[:, along], (lo, hi)]), 4))
+            corner = np.zeros((2, len(stations), 3))
+            corner[..., axis], corner[..., along] = at, stations
+            for k, edge in enumerate(edges):
+                corner[k, :, 2] = np.interp(stations, edge[:, along], edge[:, 2])
+            normal = np.zeros(3)
+            normal[axis] = inward
+            for j in range(len(stations) - 1):
+                a, b, c, d = corner[0, j], corner[0, j + 1], corner[1, j + 1], corner[1, j]
+                for p in ((a, b, c), (a, c, d)):
+                    p = np.array(p)
+                    g = np.cross(p[1] - p[0], p[2] - p[0])
+                    if np.linalg.norm(g) < 1e-9:
+                        continue
+                    if g @ normal < 0:
+                        p = p[[0, 2, 1]]
+                    P.append(p), N.append(np.tile(normal, (3, 1))), U.append(np.zeros((3, 2)))
+                    label.append(wall), piece.append(own)
     keep = [i for i in range(len(P)) if i not in gone]
     return tuple(np.array(a)[keep] for a in (P, N, U, label, piece))
 

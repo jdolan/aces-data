@@ -28,7 +28,7 @@ PLACES = []
 # edge, and has no cut-out there. Its top is painted as the wing beside it, and the Pup's window is cut
 # through it.
 REPAINT = {'#d7d3b2': '#575130'}
-WINDOWS = [('#d7d3b2', 1.10, 1.77, 0.19)]
+WINDOWS = [('#d7d3b2', 1.10, 1.77, 0.19, '#b9702b')]          # walled in the ribs' wood
 
 # The upper wing's ailerons are welded into it, their hinges painted on: cut there.
 CUTS = [(lambda label, lo, hi: label.startswith('pup_wings_paint') and hi[1] - lo[1] > 7 and lo[2] > 2.0, 1.11, 2.42)]

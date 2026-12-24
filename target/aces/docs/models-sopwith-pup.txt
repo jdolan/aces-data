@@ -8,7 +8,8 @@ scripts/aces/aircraft/sopwith-pup/spec.py; sopwith-pup/convert.sh runs it with t
     scripts/aces/aircraft/sopwith-pup/convert.sh
 
 The source sheets the front of the centre section with linen, over the ribs, with no cut-out: the sheet's top
-is painted as the wing beside it, and a window is cut through it (spec.py's REPAINT and WINDOWS). Nothing else
+is painted as the wing beside it, and a window is cut through it, walled in wood between its two skins
+(spec.py's REPAINT and WINDOWS). Nothing else
 is decimated or left out, and every triangle is proved to be in the files written. The model stands
 on its wheels and skid: it is levelled by 17.64 degrees, as its rotary and airscrew lie. Its upper ailerons,
 welded into the wing and marked only by the mesh's rows and the paint, are cut from it at x 1.11, where the
