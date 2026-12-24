@@ -42,7 +42,6 @@ SKINS = {
     # of one colour.
     'iron': skin('iron', 'fittings'),
     'alloy': skin('alloy', 'fittings'),
-    'gun': skin('gun', 'fittings'),
 }
 
 MATERIALS = [

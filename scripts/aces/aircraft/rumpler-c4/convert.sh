@@ -38,6 +38,8 @@ fi
 # acsurfaces.py sets each layered material's roughness only once acdetail.py has named its normal map
 "$PYTHON" -I "$Q/scripts/aces/acsurfaces.py" mats "$SURFACES"
 # the observer's Parabellum and its post leave the airframe, to be drawn in his hands
+# the pilot's Spandau, the Albatros D.III's
+"$PYTHON" -I "$Q/scripts/aces/acborrow.py" $NAME
 "$PYTHON" -I "$Q/scripts/aces/acweapon.py" $NAME
 # the ambient occlusion of what ships, last: whatever writes an OBJ again drops it
 "$PYTHON" -I "$Q/scripts/aces/acocclusion.py" $NAME

@@ -1,19 +1,24 @@
 #!/usr/bin/env python3
 """
-Sets instruments of one aircraft on another's panel: copies each, with the glass over it, turned to face the
-pilot, into the other's airframe, where they draw the donor's textures. Rewrites the shipped OBJ in place.
+Sets what one aircraft has and another lacks into the other's airframe, drawing the donor's textures, and
+rewrites the shipped OBJ in place:
+
+- instruments, each with the glass over it, turned to face the pilot, on the other's panel;
+- the Albatros D.III's Spandau, its slotted jacket and breech, in place of an aircraft's own flat or bare one,
+  at each of that aircraft's muzzles.
 
     acborrow.py AIRCRAFT
 
-Run with Python's -I; needs numpy. Run it again and nothing moves: an instrument already there is left.
+Run with Python's -I; needs numpy and scipy. Run it again and nothing moves: what is already there is left.
 An instrument borrowed for an aircraft's own cockpit wants its material in the aircraft's model.cfg, as
 internal.
 """
-import collections, os, sys
+import collections, json, os, sys
 import numpy as np
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from rewood import MODELS, read_obj, write_obj
+from rewood import MODELS, pieces, read_obj, write_obj
+import acjson
 
 # Each aircraft's borrowings: the donor, its instrument's material, where its dial's middle goes, in the OBJ's
 # axes (nose, up, left), and its size beside the donor's.
@@ -30,6 +35,121 @@ BORROWED = {
         dict(donor='caudron-g3', material='tach', at=(1.605, 0.542, 0.250), scale=0.82),
     ],
 }
+
+
+# The donor's gun: its materials, the muzzle of its starboard gun, in the OBJ's axes (nose, up, left), and the
+# box about that muzzle which holds it and nothing else, metres aft, to either side, and above and below.
+SPANDAU = dict(donor='albatros-d3', materials=('spandau', 'gunbarrelholes'), muzzle=(2.64, 0.76, -0.14),
+               box=(1.25, 0.10, 0.12))
+
+# Each aircraft that takes it, and the materials its own guns are drawn with: a piece of these that lies wholly
+# about one of its muzzles is its gun, and goes.
+REARMED = {
+    'fokker-d8': ('gun',),
+    'fokker-dr1': ('dirtmap', 'dirtmap_0f131d', 'dirtmap_1a1a1a', 'dirtmap_262e2b', 'dirtmap_808080',
+                   'dirtmap_888888', 'leather'),
+    'fokker-e3': ('texture',),
+    'rumpler-c4': ('gun',),
+    'siemens-schuckert-d4': ('spandau',),
+}
+
+
+def muzzles(name):
+    """The aircraft's Spandaus' muzzles, in the OBJ's axes."""
+    table = acjson.load(os.path.join(MODELS, 'aircraft', name, 'aircraft.json'))[0]
+    return [np.array((float(x), float(up), float(left))) for x, left, up in (g['muzzle'] for g in table['guns'] if g['gun'] == 'spandau')]
+
+
+def within(corners, muzzle, box):
+    """Whether corners (n, 3) all lie in the box about a muzzle."""
+    aft, side, height = box
+    d = corners - muzzle
+    return (d[:, 0].min() > -aft and d[:, 0].max() < 0.07 and np.abs(d[:, 2]).max() < side
+            and np.abs(d[:, 1]).max() < height)
+
+
+def rearm(name):
+    path = os.path.join(MODELS, 'aircraft', name, name + '.obj')
+    donor = SPANDAU['donor']
+    materials = ['aircraft/%s/%s' % (donor, m) for m in SPANDAU['materials']]
+    if any(line == 'usemtl ' + materials[0] + '\n' for line in open(path)):
+        print('%s: the Spandaus are there' % name)
+        return
+
+    # the donor's gun
+    v, vt, vn, faces = parse(os.path.join(MODELS, 'aircraft', donor, donor + '.obj'))
+    at = np.array([p[:3] for p in v])
+    from_ = np.array(SPANDAU['muzzle'])
+    gun = {m: [f for f in faces[m] if within(at[[c[0] for c in f]], from_, SPANDAU['box'])] for m in materials}
+
+    # its own guns' faces
+    body, rest = read_obj(path)
+    own = np.array([[float(a) for a in s.split()[1:4]] for s in body if s.startswith('v ')])
+    mine, material = [], None
+    for i, s in enumerate(body):
+        if s.startswith('usemtl '):
+            material = s.split()[1]
+        elif s.startswith('f ') and material.split('/')[-1] in REARMED[name]:
+            mine.append((i, s.split()[1:]))
+    gone = set()
+    for part in pieces([f for _, f in mine], own):
+        corners = own[[int(c.split('/')[0]) - 1 for k in part for c in mine[k][1]]]
+        if any(within(corners, m, (1.5, 0.11, 0.16)) for m in muzzles(name)):
+            gone.update(mine[k][0] for k in part)
+
+    counts = {k: sum(1 for l in body if l.startswith(k + ' ')) for k in ('v', 'vt', 'vn')}
+    lines, new = {'v': [], 'vt': [], 'vn': []}, {}
+    for muzzle in muzzles(name):
+        index = {'v': {}, 'vt': {}, 'vn': {}}
+
+        def point(kind, i):
+            """The new index of the donor's v, vt or vn i, moved to this muzzle, counted from 1."""
+            if i not in index[kind]:
+                if kind == 'v':
+                    lines[kind].append('v %.5f %.5f %.5f' % tuple(at[i] - from_ + muzzle)
+                                       + ''.join(' %g' % g for g in v[i][3:]))
+                elif kind == 'vt':
+                    lines[kind].append('vt %.6f %.6f' % tuple(vt[i]))
+                else:
+                    lines[kind].append('vn %.5f %.5f %.5f' % tuple(vn[i]))
+                index[kind][i] = counts[kind] + len(lines[kind])
+            return index[kind][i]
+
+        for m, its in gun.items():
+            for face in its:
+                new.setdefault(m, []).append('f ' + ' '.join(
+                    '%d/%d/%d' % (point('v', k[0]), point('vt', k[1]), point('vn', k[2])) for k in face))
+
+    out = [s for i, s in enumerate(body) if i not in gone]
+    # a material with no faces left to it is switched to no more
+    switches = [i for i, s in enumerate(out) if s.startswith('usemtl ')] + [len(out)]
+    empty = {i for i, after in zip(switches, switches[1:]) if not any(s.startswith('f ') for s in out[i:after])}
+    out = [s for i, s in enumerate(out) if i not in empty]
+    for kind in ('v', 'vn'):
+        last = max(i for i, l in enumerate(out) if l.startswith(kind + ' ')) + 1
+        out[last:last] = lines[kind]
+    write_obj(path, out, rest, counts['vt'], lines['vt'], new)
+    discard(name)
+    print('%s: %d faces of its own guns for %d Spandaus of %d faces each' % (
+        name, len(gone), len(muzzles(name)), sum(len(f) for f in gun.values())))
+
+
+def discard(name):
+    """Removes the textures of the aircraft's own guns that no face or material wears now."""
+    folder = os.path.join(MODELS, 'aircraft', name)
+    for m in REARMED[name]:
+        material = 'aircraft/%s/%s' % (name, m)
+        worn = any(line.rstrip('\n') == 'usemtl ' + material
+                   for f in os.listdir(folder) if f.endswith('.obj') for line in open(os.path.join(folder, f)))
+        named = any(material in open(os.path.join(folder, f)).read().split()
+                    for f in os.listdir(folder) if f.endswith(('.mat', '.skin')) and f != m + '.mat')
+        if worn or named:
+            continue
+        for tail in ('.jpg', '.png', '.mat', '_norm.jpg', '_spec.png', '_spec.jpg'):
+            path = os.path.join(folder, m + tail)
+            if os.path.exists(path):
+                os.remove(path)
+                print('  removed %s' % (m + tail))
 
 
 def parse(path):
@@ -120,4 +240,7 @@ def borrow(name):
 
 
 if __name__ == '__main__':
-    borrow(sys.argv[1])
+    if sys.argv[1] in BORROWED:
+        borrow(sys.argv[1])
+    if sys.argv[1] in REARMED:
+        rearm(sys.argv[1])

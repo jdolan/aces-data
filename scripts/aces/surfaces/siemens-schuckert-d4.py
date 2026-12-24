@@ -54,8 +54,6 @@ SKINS = {
     'engine': dict(source='objects/moteur_paint.png', material='aircraft/siemens-schuckert-d4/engine',
                    aliases=['aircraft/siemens-schuckert-d4/propeller'], parts=[('engine', None, 'metal')],
                    edge_fade=(1.0, 2.0)),
-    'spandau': dict(source='objects/spandau_paint.png', material='aircraft/siemens-schuckert-d4/spandau',
-                    parts=[('guns', None, 'gunmetal')]),
 }
 
 # The wings' undersides off-white, not lozenge, and the two broad interplane struts aluminium: Jay's
@@ -95,6 +93,5 @@ RIMS = [dict(name='cockpit', material='fuselage', box=((0.49, 0.52, -0.41), (1.1
 MATERIALS = [
     (r'wings|fuselage|interior', dict(hardness=2.0, specularity=1.5)),
     (r'engine|propeller', dict(hardness=2.5, specularity=2.0)),
-    (r'spandau', dict(hardness=2.5, specularity=2.0)),
     COAMING,
 ]

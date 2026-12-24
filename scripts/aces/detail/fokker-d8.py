@@ -28,5 +28,4 @@ SKINS = {
     'propeller': dict(classes=from_surfaces()),
     'iron': plain('iron'),
     'alloy': plain('aluminium'),
-    'gun': plain('blued'),
 }

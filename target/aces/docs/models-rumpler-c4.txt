@@ -41,3 +41,7 @@ path, after acparts.py and acwheels.py:
     python3 $Q/scripts/aces/acbreak.py WORK rumpler-c4
 
 The observer's pillar (observer-post.obj) is built by scripts/aces/pillar.py: see models-mounts.txt.
+
+The Spandaus are the Albatros D.III's, slotted jacket and breech, set at this aircraft's muzzles by
+scripts/aces/acborrow.py, after its surface maps, in place of its pilot's gun, with a chequered jacket. They
+draw the D.III's textures and are under its licence, models-albatros-d3.license.txt.
