@@ -1,0 +1,20 @@
+{
+  // Maybach HSLu, 240 hp (180 kW) at 1,400 rpm: the Zeppelin R class's six-cylinder. Estimated beyond the power and the
+  // speed: it is cooled and burns as the Mercedes D.IIIa does, and sounds as it does.
+  "title": "Maybach HSLu",
+  "type": "inline",
+  "rpm": 1400,
+  "rpmMax": 1500,
+  "temperatureMin": 60,
+  "temperatureMax": 85,
+  "autoMixture": true,
+  "heat": 1.5,
+  "cooling": 0.00856,
+  "airflow": 1.92,
+  "fuelBurn": 0.42,
+  "sound": {
+    "running": { "sample": "aircraft/spad-s7/running", "offset": 0, "factor": 0.00066, "min": 0, "max": 2 },
+    "idle": { "sample": "aircraft/spad-s7/slowrunning", "offset": 0, "factor": 0.0006, "min": 0.4, "max": 3 },
+    "crossing": 1000
+  }
+}
