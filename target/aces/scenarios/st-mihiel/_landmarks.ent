@@ -1,0 +1,61 @@
+// St-Mihiel's landmarks, a part for the scenario editor to import: the villages that the chart names.
+
+{
+	"classname" "info_landmark"
+	"name" "Montsec"
+	"origin" "6067 -2285 384"
+}
+
+{
+	"classname" "info_landmark"
+	"name" "St-Mihiel"
+	"origin" "-6597 -2289 229"
+}
+
+{
+	"classname" "info_landmark"
+	"name" "Camp des Romains"
+	"origin" "-6622 -3764 395"
+}
+
+{
+	"classname" "info_landmark"
+	"name" "Chauvoncourt"
+	"origin" "-7799 -993 239"
+}
+
+{
+	"classname" "info_landmark"
+	"name" "Apremont"
+	"origin" "671 -6085 274"
+}
+
+{
+	"classname" "info_landmark"
+	"name" "Loupmont"
+	"origin" "3217 -4387 281"
+}
+
+{
+	"classname" "info_landmark"
+	"name" "Woinville"
+	"origin" "2182 -1450 282"
+}
+
+{
+	"classname" "info_landmark"
+	"name" "Heudicourt"
+	"origin" "4988 2500 250"
+}
+
+{
+	"classname" "info_landmark"
+	"name" "Chaillon"
+	"origin" "712 4139 271"
+}
+
+{
+	"classname" "info_landmark"
+	"name" "Vigneulles"
+	"origin" "5395 7906 270"
+}
