@@ -22,7 +22,8 @@ pillow, and assimp), which its convert.sh runs with the rest of the steps below:
 
     scripts/aces/aircraft/halberstadt-d3/convert.sh
 
-Nothing is decimated, merged or left out, and every triangle is proved to be in the files written.
+Nothing is decimated or merged, and nothing left out but the loose rods (below): every other triangle is
+proved to be in the files written.
 
 Attitude. The model is turned 13.8 degrees nose down, the pitch of its crankshaft, measured from the
 middles of its cylinder pairs, so that its thrust line is x: it was built in its three-point attitude,
@@ -50,15 +51,19 @@ in a band of rows of their own, at one scale for the texture, which src/aces/air
 atlas.json records for the surfaces recipe: wings (2048 px, 203 texels a metre: the wings and
 ailerons), fuselage (2048, 225: the fuselage, tail, cowl, struts, undercarriage and fittings), engine
 (2048, 375: the engine, gun, exhaust and cockpit) and propeller (1024, 410). The wires sample one
-texel of wires (16 px). The gun's perforated jacket keeps the model's texture coordinates, which are
-sound, and its diamond mesh, Diffuse Texture.006.png, alpha tested as gun_jacket; the instruments'
-glass is a blended pane, glass.
+texel of wires (16 px). A piece of one flat colour made of facets narrower than the texels, as the struts and
+much of the engine, takes a single texel of its colour, or its facets would sample their neighbours and come
+out striped. The gun's perforated jacket is wrapped in texture coordinates of the converter's own, about its
+tube (the model's wound its mesh into a spiral), in a swatch that the converter draws, gunmetal with staggered
+oval slots, as an LMG 08/15's, alpha tested as gun_jacket, with a normal map of the slots' lips; the
+instruments' glass is a blended pane, glass.
 
 Paint. The factory finish of the D.III's first batch, D.392-421/16, ordered in July 1916, as the
 type's photographs are read: dark green and rust brown sprayed in soft-edged blotches over the upper
 surfaces and the fuselage's sides, pale sky blue beneath, and the model's own black crosses on their
 white fields, on the wings, the fuselage and the rudder; the struts varnished wood with their metal
-ends, the propeller laminated wood, the panels about the engine bare aluminium, the undercarriage
+ends, the propeller laminated wood, its plies painted across the blade by place so that they run unbroken,
+the panels about the engine bare aluminium, the undercarriage
 painted steel, the wheel covers clear-doped linen. The colours are chosen, not the model's: its
 SketchUp colours are named but not given. The camouflage is a smooth noise of the place on the model,
 seeded, so that a conversion paints the same.
@@ -76,8 +81,19 @@ The pilot is the shared pilot model, players/pilot, seated at 1.55 0 0.195, so t
 the upper wing's centre-section cut-out, as the D.II's and D.III's pilots sat, high; the eye, in
 model.cfg, 0.41 m aft of the seat and 0.865 m above it, as the other aircraft's are: 1.14 0 1.06.
 
-Left out of the model, as modelled: nothing. Two bracing rods above the tailplane, to starboard, stand
-clear of everything, as they do in the FBX.
+Mended, where the FBX has the aircraft wrong (convert.py's constants say which nodes):
+
+- The centre section's front struts, two vees of one shape, hung by the nose with their apexes in the air,
+  one of them swung out past the wing root. Each is moved whole to stand with its apex under the front spar
+  at x 2.35 and its feet on the fuselage's side, where their lengths fit: the front cabane, which the model
+  otherwise lacks. acbreak.py keeps the wings' cut beyond their apexes, at 0.42 m.
+- Five rods about the tail that end in the air, and the three small dots at their ends, are left out: a
+  crossed pair above the starboard tail plane, two that run from nothing to a dot, and a bare post ahead of
+  the rudder that no wire runs to.
+- The covering is cut at the cowl's front, x 1.70, so that the aluminium ends on a straight line rather than
+  face by face.
+- The decking's lower edge is lapped 6 mm over the fuselage's side, where their edges fell 2 to 3 mm short of
+  each other and showed the inside.
 
 The wheels of halberstadt-d3 are lifted out of halberstadt-d3.obj, by scripts/aces/acwheels.py, into
 OBJs of their own: wheels (1270 triangles, radius 0.37308 m); wheels-2 (1270 triangles, radius
@@ -102,9 +118,9 @@ acwheels.py:
     python3 $Q/scripts/aces/acround.py halberstadt-d3
 
 The wings and tail of halberstadt-d3 are lifted out of halberstadt-d3.obj, by
-scripts/aces/acbreak.py, into OBJs of their own: wing-left (7773 triangles); wing-right (8805
-triangles); tail (270 triangles). They are found by where they lie: the tail is every face aft of x
-= -2.4 m, the wings every other face more than 0.36 m to a side of the centre line, so that the
+scripts/aces/acbreak.py, into OBJs of their own: wing-left (7550 triangles); wing-right (8292
+triangles); tail (214 triangles). They are found by where they lie: the tail is every face aft of x
+= -2.4 m, the wings every other face more than 0.42 m to a side of the centre line, so that the
 fuselage, its centre section and cabane, the engine and the undercarriage stay in the airframe. A
 wing carries its interplane struts, wires, guns and engine nacelles. The parts of its aircraft.json
 give each a pivot, at its centre of mass, which it tumbles about when it separates, and the control

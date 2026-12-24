@@ -9,9 +9,9 @@ clean skins, and a model.cfg. It keeps ac2obj.py's OBJ conventions (see there), 
 The FBX is read as fbx2obj.py reads the Fokker D.VII's: `assimp dump` writes it as XML, each node's
 matrix composed down the tree, and the scene turned into the game's axes (x toward the nose, y toward
 the left wing, z up, in metres, about the centre of the bounds of everything converted). It is in
-centimetres, y up, nose toward +z, with +x the left wing, as the D.VII's is. Nothing is decimated,
-merged or left out: every triangle is written, and every file is read back and proved to hold, with
-the others, each triangle converted, corner for corner.
+centimetres, y up, nose toward +z, with +x the left wing, as the D.VII's is. Nothing is decimated or
+merged, and nothing left out but the loose rods (LOOSE): every other triangle is written, and every file
+is read back and proved to hold, with the others, each triangle converted, corner for corner.
 
 Its paint is lost. Its nodes are named for the SketchUp colours they wore (Color_A03 above, <Beige>
 below), and KeyShot gave them materials of its own whose colours did not survive the export, so the
@@ -29,8 +29,17 @@ projected along that axis at one scale for the skin and turned so that its longe
 the texture's width, as a strut's grain or a wing's span. A chart that would overlap itself is cut
 into its faces. The charts of each material class are packed into a band of their own (SKINS), so
 that the surfaces recipe can class them by rectangle (REGIONS there), and baked: each texel painted
-as PAINT says for its place, its facing and its role. The gun's perforated jacket keeps its own UVs,
-which are sound, and its diamond-mesh texture, alpha-tested; the instruments' glass is a blended pane.
+as PAINT says for its place, its facing and its role. The gun's perforated jacket is wrapped in texture
+coordinates of the converter's own, about its tube, and in a swatch it draws: gunmetal with staggered oval
+slots, as an LMG 08/15's, alpha-tested. The instruments' glass is a blended pane.
+
+Some pieces are not where the aircraft could have had them, as the FBX itself has them. The two vee struts
+(Color_005.005 and .011) are the centre section's front pair, hung in the air by the nose: each is moved,
+whole, to stand with its apex under the front spar and its feet on the fuselage's side (FRONT_CABANE), where
+their lengths fit. Five rods that end in the air about the tail, and the dots at their ends, are left out
+(LOOSE). One of the rear cabane's crossed struts is misplaced, and is its twin mirrored (MIRRORED). The
+covering is cut at the cowl's front, COWL_X, where the aluminium begins, and the decking is lapped over the
+fuselage's side where their edges fall short of each other (SEAM).
 
 The ailerons, the elevator, a pair of balanced halves with no fixed tailplane, and the rudder, which
 has no fin, are each nodes of their own, and are lifted whole. Their hinges are measured from the
@@ -62,7 +71,7 @@ DATA = os.path.dirname(os.path.dirname(SCRIPTS))                    # this aces-
 
 sys.path.insert(0, SCRIPTS)
 import acjson
-from acatlas import (Tri, atlas, bake, face_normals, fail, fmt, lattice_noise, mottle, part_list, points, prove,
+from acatlas import (Tri, atlas, bake, components, face_normals, fail, fmt, lattice_noise, mottle, part_list, points, prove,
                      save_jpeg, write_mat, write_obj)
 
 NAME = 'halberstadt-d3'
@@ -166,6 +175,25 @@ INSIDE_OUT = (
     '[Color_E19]', '[Wood_ Floor].004', '[Wood_ Floor].005', '[Wood_ Floor].006', '[Wood_ Floor].007',
 )
 
+# Rods about the tail that end in the air, and the dots at their ends that float with them: the crossed pair
+# above the starboard tail plane, two that stretch from nothing to a dot each, and a bare post ahead of the
+# rudder that no wire runs to.
+LOOSE = ('[Color_000].001', '[Color_000].002', 'Color_008.006', 'Color_008.007', 'Color_008.008',
+         'Wood_Bamboo_Dark.004', 'Wood_Bamboo_Dark.005', 'Wood_Bamboo_Dark.006')
+# The front cabane's vees, and the side each stands on (+1 port). Each vee's three corners go to these, mirrored
+# by its side (game axes, metres): its apex under the front spar, its longer leg's foot forward and its
+# shorter's aft, on the fuselage's side.
+FRONT_CABANE = {'Color_005.005': 1, 'Color_005.011': -1}
+CABANE_APEX, CABANE_FORE, CABANE_AFT = (2.35, 0.40, 1.14), (2.75, 0.265, 0.43), (2.13, 0.325, 0.43)
+
+# The rear cabane's crossed pair: the FBX places the second about 10 cm low and inboard, short of both the wing
+# and the fuselage, though it is as long as its twin. It is the twin's mirror instead.
+MIRRORED = {'Color_005.010': 'Color_005.004'}
+
+# The fuselage's side and its decking meet along SEAM[1] high with their edges 2 to 3 mm apart, which shows
+# the inside: the decking's edge there is lapped SEAM[2] down over the side.
+SEAM = ('Color_A03.012', 0.5045, 0.006)
+
 # The parts, each the nodes it is made of.
 PARTS = {
     'aileron-left': ('<Beige>1.001', 'Color_A03.002', 'Color_000.001', 'Color_009.001'),
@@ -266,8 +294,6 @@ SKINS = {
 
 # The instruments' glass: a pane of one colour, blended, as fbx2obj.py writes it.
 GLASS_COLOUR, GLASS_ALPHA = (220, 235, 240), 0.3
-# The gun's jacket: SketchUp's diamond mesh, whose UVs are sound, alpha-tested.
-JACKET = 'Diffuse Texture.006.png'
 # SketchUp's swatches that are laid by place, at a tile of the given metres.
 SWATCHES = {'radiator': ('Diffuse Texture.010.jpg', 0.08), 'spring': ('Diffuse Texture.008.jpg', 0.025)}
 
@@ -408,11 +434,14 @@ def to_game(nodes):
     print('turned %.2f degrees nose down, to its thrust line' % np.degrees(pitch))
 
     tris = []
-    missing = set(INSIDE_OUT) - {name for name, _, _, _ in nodes}
+    missing = (set(INSIDE_OUT) | set(LOOSE) | set(FRONT_CABANE)) - {name for name, _, _, _ in nodes}
     if missing:
-        fail('no nodes %s to turn outward' % sorted(missing))
+        fail('no nodes %s to turn outward, leave out or move' % sorted(missing))
     turned_faces = 0
     for name, p, n, uv in nodes:
+        # the bounds, and so the centre, were taken over every node, so that nothing else moves
+        if name in LOOSE:
+            continue
         if name in INSIDE_OUT:
             p, n, uv = p[:, [0, 2, 1]], -n[:, [0, 2, 1]], uv[:, [0, 2, 1]]
         wrong = misoriented(p)
@@ -423,13 +452,73 @@ def to_game(nodes):
         q = (game(p) - centre) * CENTIMETRES
         m = game(n)
         role = role_of(name)
+        if name in FRONT_CABANE:
+            q, m = stand_vee(q, m, FRONT_CABANE[name])
+        if name == SEAM[0]:
+            at = (np.abs(q[..., 2] - SEAM[1]) < 0.001) & (np.abs(q[..., 1]) > 0.2)
+            q = q - at[..., None] * np.array((0.0, 0.0, SEAM[2]))
         for k in range(len(q)):
-            r = role
-            if role in ('fuselage', 'decking') and q[k][:, 0].mean() > COWL_X:
-                r = 'cowl'
-            tris.append(Tri(name, r, ROLE[r][0], q[k], m[k], uv[k]))
-    print('turned outward %d nodes, and %d faces wound against their neighbours' % (len(INSIDE_OUT), turned_faces))
+            if role in ('fuselage', 'decking'):
+                # the aluminium begins at a plane across the fuselage, not face by face
+                for front, face in split_at(q[k], m[k], uv[k], COWL_X):
+                    r = 'cowl' if front else role
+                    tris.append(Tri(name, r, ROLE[r][0], *face))
+            else:
+                tris.append(Tri(name, role, ROLE[role][0], q[k], m[k], uv[k]))
+    for name, twin in MIRRORED.items():
+        flip = np.array((1.0, -1.0, 1.0))
+        tris = [t for t in tris if t.node != name] + [
+            Tri(name, t.role, t.material, t.p[[0, 2, 1]] * flip, t.n[[0, 2, 1]] * flip, t.uv[[0, 2, 1]])
+            for t in tris if t.node == twin]
+    print('turned outward %d nodes, and %d faces wound against their neighbours; left out %d loose nodes; '
+          'stood %d vees as the front cabane' % (len(INSIDE_OUT), turned_faces, len(LOOSE), len(FRONT_CABANE)))
     return tris
+
+
+def stand_vee(p, n, side):
+    """A vee strut, p and n (k, 3, 3), moved whole so that its three corners come to the front cabane's on
+    its side: its apex, its corner farthest forward, to CABANE_APEX, and of the others the farther from it
+    to CABANE_FORE and the nearer to CABANE_AFT."""
+    v = np.unique(p.reshape(-1, 3).round(5), axis=0)
+    d = np.linalg.norm(v[:, None] - v[None], axis=2)
+    i, j = np.unravel_index(d.argmax(), d.shape)
+    along = (v[j] - v[i]) / d[i, j]
+    off = np.linalg.norm((v - v[i]) - ((v - v[i]) @ along)[:, None] * along, axis=1)
+    corners = [v[np.linalg.norm(v - c, axis=1) < 0.04].mean(0) for c in (v[i], v[j], v[off.argmax()])]
+    apex = max(corners, key=lambda c: c[0])
+    feet = sorted((c for c in corners if c is not apex), key=lambda c: -np.linalg.norm(c - apex))
+    source = np.array([apex, *feet])
+    target = np.array([CABANE_APEX, CABANE_FORE, CABANE_AFT]) * (1, side, 1)
+    a, b = source - source.mean(0), target - target.mean(0)
+    u, _, vt = np.linalg.svd(a.T @ b)
+    turn = vt.T @ np.diag((1, 1, np.sign(np.linalg.det(vt.T @ u.T)))) @ u.T
+    moved = (p - source.mean(0)) @ turn.T + target.mean(0)
+    miss = np.linalg.norm((source - source.mean(0)) @ turn.T + target.mean(0) - target, axis=1)
+    if miss.max() > 0.03:
+        fail('a vee misses its place in the front cabane by %.0f mm' % (miss.max() * 1000))
+    return moved, n @ turn.T
+
+
+def split_at(p, n, uv, x):
+    """A face cut by the plane at x: its pieces, each (ahead of x, (p, n, uv)), in its winding."""
+    d = p[:, 0] - x
+    if (d <= 0).all() or (d >= 0).all():
+        return [(bool(d.mean() > 0), (p, n, uv))]
+    out = []
+    for keep in (1, -1):
+        poly = []
+        for a in range(3):
+            b = (a + 1) % 3
+            if keep * d[a] >= 0:
+                poly.append((p[a], n[a], uv[a]))
+            if d[a] * d[b] < 0:
+                t = d[a] / (d[a] - d[b])
+                poly.append(tuple(c[a] + (c[b] - c[a]) * t for c in (p, n, uv)))
+        for k in range(1, len(poly) - 1):
+            face = tuple(np.array([poly[0][c], poly[k][c], poly[k + 1][c]]) for c in range(3))
+            if np.linalg.norm(np.cross(face[0][1] - face[0][0], face[0][2] - face[0][0])) > 1e-10:
+                out.append((keep > 0, face))
+    return out
 
 
 # ---------------------------------------------------------------------------------------------------
@@ -487,6 +576,108 @@ def hinges(parts):
 # ---------------------------------------------------------------------------------------------------
 # Paint
 
+# The blades' run out from the hub, set by laminations() for blade_place(): the hub, and the unit vector along
+# them in (y, z).
+BLADES = {}
+
+
+def laminations(blades, hub):
+    """Measures the blades, for their laminations: the hub, and which way they run out from it in (y, z)."""
+    q = points(blades) - hub
+    d = np.linalg.eigh(q[:, 1:].T @ q[:, 1:])[1][:, -1]
+    BLADES.update(hub=hub, way=d)
+
+
+def blade_place(p):
+    """Places (n, 3) as (how far out along the blades, how far across the laminations): across the blades and
+    along the shaft together, so that the stripes cross the twisted blade from root to tip without a break."""
+    q = p - BLADES['hub']
+    d = BLADES['way']
+    along = q[:, 1] * d[0] + q[:, 2] * d[1]
+    return along, -q[:, 1] * d[1] + q[:, 2] * d[0] + q[:, 0]
+
+
+def flatten_slivers(tris, uv):
+    """A thin piece, a strut of the FBX's many narrow facets, comes out striped: a facet narrower than the
+    texels it lies on samples its neighbours' charts. Where its role is one flat colour, a piece whose area is
+    mostly such facets takes one texel of that colour, from the middle of the widest face that wears it."""
+    p = np.array([t.p for t in tris])
+    edges = np.linalg.norm(p - np.roll(p, -1, axis=1), axis=2)
+    area = np.linalg.norm(np.cross(p[:, 1] - p[:, 0], p[:, 2] - p[:, 0]), axis=1) / 2
+    width = 2 * area / np.maximum(edges.max(axis=1), 1e-9)
+    # the width in texels: each face's scale, from its own area in the skin and on the model
+    size = np.array([SKINS[t.material]['size'][0] if t.material in SKINS else 0 for t in tris])
+    a, b = uv[:, 1] - uv[:, 0], uv[:, 2] - uv[:, 0]
+    texels = np.abs(a[:, 0] * b[:, 1] - a[:, 1] * b[:, 0]) / 2 * size ** 2
+    across = width * np.sqrt(texels / np.maximum(area, 1e-12))
+    colours = collections.defaultdict(list)
+    for k, t in enumerate(tris):
+        finish = ROLE[t.role][2]
+        if isinstance(finish, tuple) and t.material in SKINS and t.material != 'wires':
+            colours[t.material, finish].append(k)
+    names = sorted({t.node for t in tris})
+    piece = components(p, np.array([names.index(t.node) for t in tris]))
+    moved = 0
+    for at in colours.values():
+        at = np.array(at)
+        best = at[across[at].argmax()]
+        for one in np.unique(piece[at]):
+            mine = at[piece[at] == one]
+            if area[mine][across[mine] < 3].sum() > 0.5 * area[mine].sum():
+                uv[mine[mine != best]] = np.tile(uv[best].mean(0), (3, 1))
+                moved += len(mine)
+    print('%d facets of thin pieces of flat colours take one texel' % moved)
+
+
+# ---------------------------------------------------------------------------------------------------
+# The gun's jacket
+
+# Its slots: so many about the tube, each pitch long, in rows staggered, and the swatch's texels of one
+# column and two rows.
+SLOTS, SLOT_PITCH, SWATCH = 8, 0.035, (96, 192)
+
+
+def wrap_jacket(tris):
+    """Texture coordinates for the jacket's faces, wrapped about its tube: u a turn to SLOTS, v a slot pitch
+    to half; its end rings lie on a solid part of the swatch."""
+    at = [k for k, t in enumerate(tris) if t.material == 'gun_jacket']
+    q = points([tris[k] for k in at])
+    middle = (q.min(0) + q.max(0)) / 2
+    out = {}
+    for k in at:
+        p = tris[k].p - middle
+        g = np.cross(tris[k].p[1] - tris[k].p[0], tris[k].p[2] - tris[k].p[0])
+        if abs(g[0]) > 0.7 * np.linalg.norm(g):
+            out[k] = np.tile((0.02, 0.02), (3, 1))          # an end ring: solid metal
+            continue
+        phi = np.arctan2(p[:, 2], p[:, 1])
+        if np.ptp(phi) > np.pi:
+            phi[phi < 0] += 2 * np.pi
+        out[k] = np.stack([phi / (2 * np.pi) * SLOTS, (tris[k].p[:, 0] - q[:, 0].min()) / (2 * SLOT_PITCH)], 1)
+    return out
+
+
+def jacket_swatch():
+    """The jacket's swatch (h, w, 4) and its normal map: blued gunmetal, two rows of oval slots staggered by half
+    a column, each with a raised lip."""
+    w, h = SWATCH
+    y, x = np.mgrid[0:h, 0:w] + 0.5
+    # the slots' centres, the second row's split across the swatch's edges so that it tiles
+    far = np.full((h, w), np.inf)
+    for cx, cy in ((w / 2, h / 4), (0, 3 * h / 4), (w, 3 * h / 4)):
+        far = np.minimum(far, np.hypot((x - cx) / (0.27 * w), (y - cy) / (0.17 * h)))
+    hole = far < 1.0
+    lip = np.clip(1.0 - np.abs(far - 1.18) / 0.18, 0, 1)
+    shade = 0.85 + 0.3 * lattice_noise(np.stack([x / w * 3, y / h * 6, x * 0], 1).reshape(-1, 3), 0.25, 415).reshape(h, w)
+    rgb = np.array((36, 39, 44), float)[None, None] * shade[..., None] + lip[..., None] * np.array((34, 34, 36), float)
+    rgba = np.dstack([np.clip(rgb, 0, 255), np.where(hole, 0, 255)]).astype(np.uint8)
+    height = lip * 3.0
+    dx = np.roll(height, -1, 1) - np.roll(height, 1, 1)
+    dy = np.roll(height, -1, 0) - np.roll(height, 1, 0)
+    nrm = np.dstack([-dx / 2, -dy / 2, np.ones_like(height)])
+    nrm /= np.linalg.norm(nrm, axis=2, keepdims=True)
+    return rgba, ((nrm * 0.5 + 0.5) * 255).round().astype(np.uint8)
+
 def camouflage(p):
     """The sprayed camouflage of the places p: dark green and rust brown in blotches of about a
     metre, their edges soft over a few centimetres."""
@@ -522,9 +713,12 @@ def paint(role, p, n, uv, textures):
         streak = lattice_noise(np.stack([uv[:, 0] * 0.08, uv[:, 1] * 6.0, p[:, 2] * 0], 1), 0.2, 11)
         return np.array(WOOD, float)[None] * (0.88 + 0.24 * streak)[:, None]
     if finish == 'propeller':
-        # Laminated walnut and mahogany, in plies along the blade.
-        ply = (np.floor(uv[:, 1] / 0.012) % 2)[:, None]
-        streak = lattice_noise(np.stack([uv[:, 0] * 0.1, uv[:, 1] * 4.0, p[:, 2] * 0], 1), 0.2, 13)[:, None]
+        # Laminated walnut and mahogany, in plies along the blade: by each texel's place across the chord, so
+        # that the stripes run on unbroken where the blade twists and the charts meet.
+        along, across = blade_place(p)
+        # each ply 12 mm, its edges softened over 2 mm so that they do not step by the texel
+        ply = np.clip(np.sin(np.pi * across / 0.012) * 0.012 / np.pi / 0.002 + 0.5, 0, 1)[:, None]
+        streak = lattice_noise(np.stack([along * 0.1, across * 4.0, across * 0], 1), 0.2, 13)[:, None]
         base = np.array((112, 66, 36), float) * (1 - ply) + np.array((138, 86, 46), float) * ply
         return base * (0.9 + 0.2 * streak)
     if finish in SWATCHES:
@@ -556,7 +750,18 @@ def main():
     tris = to_game(read_scene(dump(args.fbx, args.work)))
     print('read %d triangles in %d nodes' % (len(tris), len({t.node for t in tris})))
 
-    # The UVs: each skin's own, the jacket's as SketchUp laid them, and the glass's none to speak of.
+    # The propeller, about its hub, which its laminations are measured from.
+    blades = [k for k, t in enumerate(tris) if t.role in PROPELLER]
+    spun = [k for k, t in enumerate(tris) if t.role in SPINNER]
+    if not blades:
+        fail('the FBX has no propeller')
+    bp = points([tris[k] for k in blades])
+    hub = np.round((bp.min(0) + bp.max(0)) / 2, 5)
+    hub[1] = 0.0
+    radius = float(np.max(np.linalg.norm(bp[:, 1:] - hub[1:], axis=1)))
+    laminations([tris[k] for k in blades], hub)
+
+    # The UVs: each skin's own, the jacket's wrapped about it, and the glass's none to speak of.
     uv = np.zeros((len(tris), 3, 2))
     layout = {}
     for skin in SKINS:
@@ -574,19 +779,9 @@ def main():
     with open(os.path.join(args.src, 'atlas.json'), 'w') as f:
         json.dump(layout, f, indent=1, sort_keys=True)
         f.write('\n')
-    for k, t in enumerate(tris):
-        if t.material == 'gun_jacket':
-            uv[k] = t.uv
-
-    # The propeller and what turns with it, about its hub.
-    blades = [k for k, t in enumerate(tris) if t.role in PROPELLER]
-    spun = [k for k, t in enumerate(tris) if t.role in SPINNER]
-    if not blades:
-        fail('the FBX has no propeller')
-    bp = points([tris[k] for k in blades])
-    hub = np.round((bp.min(0) + bp.max(0)) / 2, 5)
-    hub[1] = 0.0
-    radius = float(np.max(np.linalg.norm(bp[:, 1:] - hub[1:], axis=1)))
+    for k, wrapped in wrap_jacket(tris).items():
+        uv[k] = wrapped
+    flatten_slivers(tris, uv)
 
     parts = {name: [tris[k] for k, t in enumerate(tris) if t.node in nodes] for name, nodes in PARTS.items()}
     for name, ts in parts.items():
@@ -621,10 +816,12 @@ def main():
     for skin in SKINS:
         write_mat(args.out, skin, ['diffusemap aircraft/%s/%s' % (NAME, skin), 'roughness 1', 'hardness 1',
                                    'specularity 1'])
-    jacket = np.asarray(Image.open(os.path.join(textures, JACKET)).convert('RGBA'))
+    jacket, relief = jacket_swatch()
     Image.fromarray(jacket).save(os.path.join(args.out, 'gun_jacket.png'), optimize=True)
-    write_mat(args.out, 'gun_jacket', ['diffusemap aircraft/%s/gun_jacket' % NAME, 'hardness 1.5', 'specularity 2',
-                                       'surface "alpha_test"'])
+    Image.fromarray(relief).save(os.path.join(args.out, 'gun_jacket_norm.png'), optimize=True)
+    write_mat(args.out, 'gun_jacket', ['diffusemap aircraft/%s/gun_jacket' % NAME,
+                                       'normalmap aircraft/%s/gun_jacket_norm' % NAME, 'roughness 1', 'hardness 1.5',
+                                       'specularity 2', 'surface "alpha_test"'])
     Image.new('RGBA', (16, 16), GLASS_COLOUR + (round(GLASS_ALPHA * 255),)).save(os.path.join(args.out, 'glass.png'))
     write_mat(args.out, 'glass', ['diffusemap aircraft/%s/glass' % NAME, 'roughness 0', 'hardness 3.0',
                                   'specularity 6.0', 'surface "blend_100"', '{', '\tenvmap sky', '}'])
