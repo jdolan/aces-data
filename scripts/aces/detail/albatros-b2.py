@@ -11,7 +11,7 @@ PATCHES = 6
 SKINS = {
     # the parts that are not wings (aircraft/albatros-b2/finishes.py), at the values of the skin until they are tuned
     'texture': dict(classes=from_surfaces(*FG),
-                    also={'texture_' + n: dict(roughness=2, hardness=2, specularity=1.5)
+                    also={'texture_' + n: dict(roughness=2, hardness=1, specularity=3.25)
                           for n in ('fuselage', 'tail', 'wood', 'prop', 'wheel')}),
     'interior': dict(classes=from_surfaces()),
     'coaming': COAMING,
