@@ -6,21 +6,21 @@ dials stand on the observer's panel, behind the observer's back.
 
     bulkhead.py [caudron-g3 | caudron-g4]
 
-The bulkhead closes the upper part of the arch's mouth, where it faces the pilot, and leaves his legs their
-way under it: a board 12 mm thick of the shared pine (woods.py), cut to the arch's own outline, which is read
-from the cockpit's faces where they cross the bulkhead's station. On it, in a row, are the G.3's own
-altimeter, tachometer and air speed indicator: copies of the three on the observer's panel, each turned about
-the vertical to face straight aft. They wear materials of their own names (`board_alt` and so on, which draw
-the same textures), since the observer's are internal faces, drawn from the cockpit alone, and the bulkhead
-is seen from outside. The G.4, which has no instruments at all, takes the G.3's.
-
-The G.3's eye stood 26 cm ahead of its pilot's seat, over the arch and at the observer's back; every other
-aircraft's is behind its seat's origin, at the pilot's head. It is moved there, where the board is before it.
+The G.3's stands at the arch's forward mouth, on the aft rim of the observer's cockpit, and rises above the
+deck as a low board: the pilot's eye, as Jay tuned it, is over the deck and ahead of the arch's aft mouth, so
+a wall there is behind it, and one below the deck is hidden by the deck. The G.4's closes the upper part of
+the arch's aft mouth, which faces its pilot. Either leaves the pilot's legs their way under it: a board 12 mm
+thick of the shared pine (woods.py), cut to the arch's own outline, which is read from the cockpit's faces
+where they cross the stations given. On it, in a row, are the G.3's own altimeter, tachometer and air speed
+indicator: copies of the three on the observer's panel, each turned about the vertical to face straight aft,
+and scaled to the board. They wear materials of their own names (`board_alt` and so on, which draw the same
+textures), since the observer's are internal faces, drawn from the cockpit alone, and the bulkhead is seen
+from outside. The G.4, which has no instruments at all, takes the G.3's.
 
 Run with Python's -I; needs numpy and scipy. Run it again and nothing moves: an OBJ that has a bulkhead is left
 alone.
 """
-import os, re, sys
+import os, sys
 import numpy as np
 from scipy.spatial import ConvexHull
 
@@ -31,14 +31,17 @@ import rewood, woods
 MODELS = rewood.MODELS
 DIALS = 'caudron-g3'                # whose instruments they are
 THICK = 0.012                       # the board, metres
-PROUD = 0.012                       # how far a dial's face stands aft of it
+PROUD = 0.006                       # how far a dial's face stands aft of it
 
-# Each aircraft: the bulkhead's station and its lower edge, the height of the dials' row and their places
-# across it (toward the left wing), left to right as the pilot sees them, and the eye, if it moves.
+# Each aircraft: the bulkhead's station and its lower edge; the stations at which the arch's outline is read;
+# a panel that stands above the deck, as its half width, top and corner radius; the height of the dials' row,
+# their size as a part of the G.3's own (13 cm across) and their places across it (toward the left wing), left
+# to right as the pilot sees them.
 AIRCRAFT = {
-    'caudron-g3': dict(x=1.24, foot=0.40, row=0.53, dials=(('alt', 0.20), ('tach', 0.0), ('asi', -0.20)),
-                       eye='0.86 0 0.86'),
-    'caudron-g4': dict(x=1.72, foot=0.385, row=0.48, dials=(('alt', 0.17), ('tach', 0.0), ('asi', -0.17))),
+    'caudron-g3': dict(x=1.47, foot=0.412, stations=(1.40, 1.44, 1.455), panel=(0.165, 0.835, 0.04),
+                       row=0.785, size=0.55, dials=(('alt', 0.105), ('tach', 0.0), ('asi', -0.105))),
+    'caudron-g4': dict(x=1.72, foot=0.385, stations=(1.72,), row=0.48, size=1.0,
+                       dials=(('alt', 0.17), ('tach', 0.0), ('asi', -0.17))),
 }
 
 DIAL_MAT = """{
@@ -66,22 +69,29 @@ def read(path):
     return body, rest, v, vt, vn, faces
 
 
-def outline(v, faces, x, foot):
-    """The arch's outline at the station x, above `foot`: the convex hull of where the cockpit's faces cross
-    it, as (across, up) corners, in order about it."""
+def outline(v, faces, stations, foot, panel=None):
+    """The bulkhead's outline: the convex hull of where the cockpit's faces cross the stations, above `foot`,
+    and of the panel that stands above the deck, as (across, up) corners, in order about it."""
     points = []
-    for face in faces:
-        p = v[[c[0] for c in face], :3]
-        for a, b in zip(p, np.roll(p, -1, axis=0)):
-            if (a[0] - x) * (b[0] - x) < 0:
-                points.append((a + (b - a) * (x - a[0]) / (b[0] - a[0]))[[2, 1]])
+    for x in stations:
+        for face in faces:
+            p = v[[c[0] for c in face], :3]
+            for a, b in zip(p, np.roll(p, -1, axis=0)):
+                if (a[0] - x) * (b[0] - x) < 0:
+                    points.append((a + (b - a) * (x - a[0]) / (b[0] - a[0]))[[2, 1]])
     points = np.array(points)
     if not len(points) or points[:, 1].max() < foot + 0.2:
-        sys.exit('bulkhead: no arch at x %g' % x)
+        sys.exit('bulkhead: no arch at x %s' % (stations,))
     # the wall at the foot's height, each side, and all that is above it
     low = points[np.abs(points[:, 1] - foot) < 0.08]
     half = np.abs(low[:, 0]).max()
     points = np.concatenate([points[points[:, 1] > foot], [[half, foot], [-half, foot]]])
+    if panel:
+        wide, top, radius = panel
+        turn = np.linspace(0, np.pi / 2, 7)
+        for side in (1, -1):
+            points = np.concatenate([points, np.stack([side * (wide - radius + radius * np.cos(turn)),
+                                                       top - radius + radius * np.sin(turn)], 1)])
     hull = ConvexHull(points)
     return points[hull.vertices]
 
@@ -117,9 +127,9 @@ def facing(tri, normal):
     return tri if np.cross(p[1] - p[0], p[2] - p[0]) @ np.array(normal) > 0 else tri[::-1]
 
 
-def dial(v, vt, vn, faces, to):
+def dial(v, vt, vn, faces, to, size):
     """An instrument's faces, turned about the vertical so that its dial faces aft, its dial's middle at
-    `to`: corners as board() gives them. The dial is the faces that draw the lower left quarter of its
+    `to`, at `size` times its own: corners as board() gives them. The dial is the faces that draw the lower left quarter of its
     texture."""
     front, weight, middle = np.zeros(3), 0.0, np.zeros(3)
     for face in faces:
@@ -134,7 +144,7 @@ def dial(v, vt, vn, faces, to):
     turn = np.array([[-n[0], 0, -n[2]], [0, 1, 0], [n[2], 0, -n[0]]])      # takes n to straight aft
     out = []
     for face in faces:
-        out.append([((v[c[0], :3] - middle) @ turn.T + to, vt[c[1]], vn[c[2]] @ turn.T, float(v[c[0], 3]))
+        out.append([((v[c[0], :3] - middle) * size @ turn.T + to, vt[c[1]], vn[c[2]] @ turn.T, float(v[c[0], 3]))
                     for c in face])
     return out
 
@@ -149,13 +159,13 @@ def main():
     if wood in faces:
         print('%s: has its bulkhead' % name)
         return
-    shape = outline(v, faces['aircraft/%s/interior' % name], spec['x'], spec['foot'])
+    shape = outline(v, faces['aircraft/%s/interior' % name], spec['stations'], spec['foot'], spec.get('panel'))
     new = {wood: board(shape, spec['x'])}
     _, _, dv, dvt, dvn, dfaces = read(os.path.join(MODELS, 'aircraft', DIALS, DIALS + '.obj'))
     for kind, across in spec['dials']:
         new['aircraft/%s/board_%s' % (DIALS, kind)] = dial(
             dv, dvt, dvn, dfaces['aircraft/%s/%s' % (DIALS, kind)],
-            np.array([spec['x'] - PROUD, spec['row'], across]))
+            np.array([spec['x'] - PROUD, spec['row'], across]), spec['size'])
 
     # every corner is a vertex, a texture coordinate and a normal of its own, but that equal ones are shared
     lines = {'v': [], 'vt': [], 'vn': []}
@@ -188,13 +198,6 @@ def main():
     for kind, _ in spec['dials']:
         with open(os.path.join(MODELS, 'aircraft', DIALS, 'board_%s.mat' % kind), 'w') as f:
             f.write(DIAL_MAT % dict(aircraft=DIALS, name=kind))
-    if 'eye' in spec:
-        cfg = os.path.join(directory, 'model.cfg')
-        text = open(cfg).read()
-        moved, n = re.subn(r'("type" "eye"\s*"origin" ")[^"]*(")', r'\g<1>%s\2' % spec['eye'], text)
-        if n != 1:
-            sys.exit('bulkhead: no eye in %s' % cfg)
-        open(cfg, 'w').write(moved)
     print('%s: a bulkhead of %d corners at x %g, and %s' % (
         name, len(shape), spec['x'], ', '.join(kind for kind, _ in spec['dials'])))
 
