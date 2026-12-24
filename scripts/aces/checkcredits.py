@@ -73,7 +73,7 @@ COVERS = {
     'models-pine': ['Moser Juan José (jjmoser)'], 'models-pine2': ['Moser Juan José (jjmoser)'],
     'models-tree': ['Nobiax (yughues)'], 'models-tree2': ['musdasch', 'Nobiax (yughues)'],
     'models-grass': ['Nobiax (yughues)'], 'models-trees': [FG],
-    'textures-aerial_grass_detail': [TUYTEL], 'textures-water': [],
+    'textures-aerial_grass_detail': [TUYTEL], 'textures-water': [], 'models-woods': [],
     'sky-clear': ['Greg Zaal', 'Jarod Guest'], 'sky-overcast': ['Greg Zaal', 'Jarod Guest', 'Sergey Rudavin'],
     'sprites-cumulus': [],
     'sounds-gibs': ['Slave2theLight'], 'sounds-machinegun-fire': ['Q009'], 'quetoo-data': ['Jockum Skoglund aka hipshot (www.zfight.com)'],
