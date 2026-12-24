@@ -37,3 +37,5 @@ are the airframe's own, unchanged, in its coordinates and materials, and the air
 less them: the script proves it, face for face, before it writes either. Run in the data's checkout,
 with Q its path, after acparts.py and acwheels.py:
     python3 $Q/scripts/aces/acbreak.py WORK sopwith-strutter
+
+The observer's pillar (observer-post.obj) is built by scripts/aces/pillar.py: see models-mounts.txt.

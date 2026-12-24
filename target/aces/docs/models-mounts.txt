@@ -1,0 +1,6 @@
+The gunners' pillar mounting, made for aces.
+
+It and its paint, models/mounts/, are built from nothing by scripts/aces/pillar.py: no outside mesh or
+image is used, and they are the work of this project. It is modelled after the fixed pillar mountings that
+carried a flexible gun in the war's two-seaters and bombers: a bolted foot with gussets, a column with a
+collar that sets its height and locks with a lever, and a swivelling fork that the gun lies in, on its pin.

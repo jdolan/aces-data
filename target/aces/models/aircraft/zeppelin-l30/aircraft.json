@@ -55,7 +55,7 @@
     { "gun": "parabellum", "muzzle": [-98.2, 0, 0.45], "bearing": [100, 180], "elevation": [-35, 35],
       "weapon": "gun.obj", "post": "post.obj", "tip": [1.213, 0, 0.1], "pivot": [0.179, -0.001, 0.076], "hang": [-20, 30],
       "hitBoxes": [ { "mins": [-98.6, -0.6, -0.7], "maxs": [-97.4, 0.6, 0.9] } ] },
-    { "gun": "parabellum", "muzzle": [-62.2, 0, -12.35], "bearing": [45, 135], "elevation": [-45, -3],
+    { "gun": "parabellum", "muzzle": [-62.2, 0, -13.08], "bearing": [45, 135], "elevation": [-12, 25],
       "weapon": "gun.obj", "post": "post.obj", "tip": [1.213, 0, 0.1], "pivot": [0.179, -0.001, 0.076], "hang": [-20, 30],
       "hitBoxes": [ { "mins": [-62.5, -0.45, -13.25], "maxs": [-61.5, 0.45, -12.2] } ] }
   ],

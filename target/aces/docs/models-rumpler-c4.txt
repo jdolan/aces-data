@@ -39,3 +39,5 @@ airframe's own, unchanged, in its coordinates and materials, and the airframe is
 the script proves it, face for face, before it writes either. Run in the data's checkout, with Q its
 path, after acparts.py and acwheels.py:
     python3 $Q/scripts/aces/acbreak.py WORK rumpler-c4
+
+The observer's pillar (observer-post.obj) is built by scripts/aces/pillar.py: see models-mounts.txt.

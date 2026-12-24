@@ -15,8 +15,8 @@ ships: acparts.py and acbreak.py, run again on their own, do not give the gun ba
 
 A gun modelled level and pointing ahead is set with a point of it on the grip instead: an airframe's own,
 which leaves it, or one borrowed from another's, for a mount whose airframe models none, which stays there.
-Its post and ring are another aircraft's, copied, or its post alone, stretched down into the cockpit as a
-pillar, where a ring would not meet the rim.
+Its post is the pillar of this repository's own (pillar.py); or its post and ring are another aircraft's,
+copied, or its post alone, stretched down into the cockpit as a pillar, where a ring would not meet the rim.
 
 Usage: python3 scripts/aces/acweapon.py <aircraft> [...]
   Prints each gun's "tip", its drawn muzzle from the grip, and "pivot", the head of its post, which the
@@ -48,14 +48,14 @@ GUNS = {
         'seat': (4.0755, 0.0, -0.0483),
         'from': ('aeg-g4', 'aircraft/aeg-g4/parabellum', ((3.55, -0.15, 0.33), (5.05, 0.2, 0.73))),
         'anchor': (3.744, 0.021, 0.473),
-        'mount': 'albatros-c3',
+        'mount': 'pillar',
         'floor': 0.05,
     }, {
         'name': 'rear',
         'seat': (0.7755, 0.0, -0.0983),
         'from': ('aeg-g4', 'aircraft/aeg-g4/parabellum', ((-0.2, -0.15, 0.3), (1.3, 0.15, 0.71))),
         'anchor': (-0.004, 0.018, 0.408),
-        'mount': 'albatros-c3',
+        'mount': 'pillar',
         'floor': 0.05,
     }],
     # the Staaken's own nose and dorsal Parabellums, the dorsal twinned, which its conversion levels (aircraft/mgg8.py);
@@ -65,14 +65,14 @@ GUNS = {
         'seat': (10.1959, 0.0, -0.7985),
         'from': ('staaken-r6', 'aircraft/staaken-r6/parabellum', ((9.797, -0.075, -0.333), (11.17, 0.136, -0.022))),
         'anchor': (9.937, 0.020, -0.244),
-        'mount': 'albatros-c3',
+        'mount': 'pillar',
         'floor': 0.05,
     }, {
         'name': 'rear',
         'seat': (0.3959, 0.0, -0.3885),
         'from': ('staaken-r6', 'aircraft/staaken-r6/parabellum', ((-0.506, -0.28, 0.12), (0.874, 0.33, 0.447))),
         'anchor': (-0.366, 0.022, 0.228),
-        'mount': 'albatros-c3',
+        'mount': 'pillar',
         'floor': 0.05,
     }],
     # the Strutter's own Lewis, which its conversion levels (aircraft/mgg8.py), on a pillar; its Scarff ring stays
@@ -81,7 +81,7 @@ GUNS = {
         'seat': (0.7042, 0.0, 0.1704),
         'from': ('sopwith-strutter', 'aircraft/sopwith-strutter/parabellum', ((0.278, -0.215, 0.533), (1.319, 0.095, 0.836))),
         'anchor': (0.418, -0.060, 0.630),
-        'mount': 'albatros-c3',
+        'mount': 'pillar',
         'floor': 0.05,
     }],
     # the Rumpler's own Parabellum, which its conversion levels (aircraft/mgg8.py), on a pillar
@@ -90,7 +90,7 @@ GUNS = {
         'seat': (0.3431, 0.0, -0.0255),
         'from': ('rumpler-c4', 'aircraft/rumpler-c4/parabellum', ((0.1, 0.1, 0.5), (1.5, 0.45, 0.9))),
         'anchor': (0.246, 0.251, 0.636),
-        'mount': 'albatros-c3',
+        'mount': 'pillar',
         'floor': 0.05,
     }],
     'albatros-c3': [{
@@ -198,8 +198,14 @@ def rewrite(name, airframe, kept):
 
 
 def mounting(name, gun):
-    """Writes the post of a gun set on the grip: another aircraft's, with its ring, or stretched into a pillar."""
+    """Writes the post of a gun set on the grip: the pillar of this repository's own (pillar.py), or another
+    aircraft's, with its ring, or stretched into a pillar."""
     mount = gun['mount']
+    if mount == 'pillar':
+        sys.path.insert(0, HERE)
+        import pillar                       # it needs numpy and Pillow, which the rest doesn't
+        return pillar.write('%s/%s/%s-post.obj' % (AIRCRAFT, name, gun['name']),
+                            (gun['floor'] - TAG_WEAPON[2]))
     post = acparts.read_obj('%s/%s/%s-post.obj' % (AIRCRAFT, mount, GUNS[mount][0]['name']))
 
     # the head, which the gun tips about, in metres
