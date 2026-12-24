@@ -1,4 +1,4 @@
-"""Builds scenarios/<map>/sortie.ent from the map's parts and scenarios: every aerodrome keeping every aircraft of its team,
+"""Builds scenarios/<map>/sortie-template.ent from the map's parts and scenarios: every aerodrome keeping every aircraft of its team,
 the balloons and the guns that the map's scenarios place (and a part, _guns.ent, if it has one), and a bomber raid from every
 field to the nearest enemy one. The base scenario lends its air starts and its patrols; a map that has no scenario
 yet has neither.
@@ -44,7 +44,7 @@ caps=[b for b in base if kv(b)['classname']=='func_cap']
 
 # guns and balloons: the union of the map's scenarios, by where they stand
 gunsA=[];gunsB=[];balloons=[];seen=set();need=set();notnull={}
-files=[f for f in sorted(glob.glob(D+'/*.ent')) if not os.path.basename(f).startswith('_') and os.path.basename(f)!='sortie.ent']
+files=sorted(glob.glob(D+'/multiplayer-*.ent'))
 files.sort(key=lambda f:(os.path.basename(f)[:-4]!=BASE,f))
 for f in files:
     for b in blocks(open(f).read()):
@@ -111,5 +111,5 @@ body+='\n// Raids.\n\n'+flights()
 for p in ('_world.ent','_landmarks.ent','_ambience.ent','_vegetation.ent'):
     s=strip(p)
     if s: body+='\n'+s+'\n'
-open(D+'/sortie.ent','w').write(re.sub(r'\n{3,}','\n\n',body))
+open(D+'/sortie-template.ent','w').write(re.sub(r'\n{3,}','\n\n',body))
 print(MAP,len(order),'fields',len(air),'air blocks',len(gunsA),'artillery',len(gunsB),'flak+nests',len(balloons),'balloons',len(chains),'chain points')
