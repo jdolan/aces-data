@@ -31,7 +31,7 @@ FLYING = ('aile', 'profondeur', 'derive', 'direction')
 
 # Each chart of a surface seen from above or below: its row's top, its height, where it begins across the picture, and
 # the station that its lower edge is at.
-UPPER, LOWER, TAIL = int(3.67 * SCALE), int(3.14 * SCALE), int(1.78 * SCALE)
+UPPER, LOWER, TAIL = int(3.67 * SCALE), int(3.14 * SCALE), int(1.82 * SCALE)
 ROWS = np.concatenate(([G], G + np.cumsum([UPPER + G, UPPER + G, LOWER + G, LOWER + G])))
 FLAT = {
     'upper-top': (ROWS[0], UPPER, G, 2.25), 'upper-under': (ROWS[1], UPPER, G, 2.25),
@@ -92,17 +92,18 @@ def lay_out(obj, at):
 
 
 def chart_at(x, y):
-    """The chart that a texel is in."""
+    """The chart that a texel is in, or is nearest."""
+    boxes = {}
+    top = FLAT['lower-top'][0]
     for name, (x0, row, station) in SIDE.items():
-        top = FLAT['lower-top'][0]
-        if x0 - 40 <= x < x0 + 480 and top - 2 <= y <= top + LOWER + 2:
-            return name
-    best = None
+        boxes[name] = (x0 - 40, x0 + 480, top, top + LOWER)
     for name, (top, height, x0, station) in FLAT.items():
-        wide = 800 if name.startswith(('high', 'low-')) else SIZE
-        if top - 2 <= y <= top + height + 2 and x0 - 2 <= x < x0 + wide:
-            best = name
-    assert best, (x, y)
+        tail = name.startswith(('high', 'low-'))
+        boxes[name] = (x0, x0 + (800 - G if tail else SIDE['rudder'][0] - 60 if name.startswith('lower') else SIZE),
+                       top, top + height)
+    away = lambda b: max(b[0] - x, x - b[1], b[2] - y, y - b[3], 0)
+    best = min(boxes, key=lambda name: away(boxes[name]))
+    assert away(boxes[best]) < G / 2, (x, y)
     return best
 
 
