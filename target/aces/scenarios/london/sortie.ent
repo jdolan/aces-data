@@ -316,7 +316,7 @@
 	"targetname" "g1"
 	"name" "Over Essex, north"
 	"origin" "8500 4500 3500"
-	"aircraft" "gotha-g5 staaken-r6 zeppelin-l30"
+	"aircraft" "gotha-g5 staaken-r6"
 }
 
 {
@@ -331,7 +331,7 @@
 	"targetname" "g2"
 	"name" "Over Essex"
 	"origin" "8500 2000 3500"
-	"aircraft" "gotha-g5 staaken-r6 zeppelin-l30"
+	"aircraft" "gotha-g5 staaken-r6"
 }
 
 {
@@ -346,7 +346,7 @@
 	"targetname" "g3"
 	"name" "Over the estuary"
 	"origin" "8500 -500 3500"
-	"aircraft" "gotha-g5 staaken-r6 zeppelin-l30"
+	"aircraft" "gotha-g5 staaken-r6"
 }
 
 {
@@ -361,7 +361,7 @@
 	"targetname" "g4"
 	"name" "Over Epping"
 	"origin" "7500 6000 3500"
-	"aircraft" "gotha-g5 staaken-r6 zeppelin-l30"
+	"aircraft" "gotha-g5 staaken-r6"
 }
 
 {
