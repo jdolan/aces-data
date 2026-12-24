@@ -8,3 +8,4 @@ scripts/aces/rewood.py moves an aircraft's wooden faces onto them, at their scal
 part. The SPAD S.VII's board before the pilot and its cockpit's wooden walls take the pine, the board under
 a material of its own, aircraft/spad-s7/boards, which model.cfg lists as internal; and its struts' wood
 takes the spruce, wrapped about them, while their bindings of tape stay on its skin.
+The Nieuport 11's V struts, each leg by itself, and its longerons take the spruce too.
