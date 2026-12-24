@@ -7,11 +7,12 @@ scripts/aces/aircraft/sopwith-pup/spec.py; sopwith-pup/convert.sh runs it with t
 
     scripts/aces/aircraft/sopwith-pup/convert.sh
 
-Nothing is decimated or left out, and every triangle is proved to be in the files written. The model stands
+The source sheets the front of the centre section with linen, over the ribs, with no cut-out: the sheet's top
+is painted as the wing beside it, and a window is cut through it (spec.py's REPAINT and WINDOWS). Nothing else
+is decimated or left out, and every triangle is proved to be in the files written. The model stands
 on its wheels and skid: it is levelled by 17.64 degrees, as its rotary and airscrew lie. Its upper ailerons,
 welded into the wing and marked only by the mesh's rows and the paint, are cut from it at x 1.11, where the
 lower ailerons hinge. The Vickers is fixed.
-
 
 The wheels of sopwith-pup are lifted out of sopwith-pup.obj, by scripts/aces/acwheels.py, into OBJs
 of their own: wheels (6080 triangles, radius 0.35906 m). They are the tyres, which are found as the
@@ -26,7 +27,7 @@ data's checkout, with Q its path, after acparts.py:
     python3 $Q/scripts/aces/acwheels.py WORK sopwith-pup
 
 The wings and tail of sopwith-pup are lifted out of sopwith-pup.obj, by scripts/aces/acbreak.py,
-into OBJs of their own: wing-left (17932 triangles); wing-right (17933 triangles); tail (11709
+into OBJs of their own: wing-left (20523 triangles); wing-right (20523 triangles); tail (11709
 triangles). They are found by where they lie: the tail is every face aft of x = -1.67 m, the wings
 every other face more than 0.4 m to a side of the centre line, so that the fuselage, its centre
 section and cabane, the engine and the undercarriage stay in the airframe. A wing carries its

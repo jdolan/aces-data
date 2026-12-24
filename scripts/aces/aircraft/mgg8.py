@@ -260,6 +260,37 @@ def cut(P, N, U, label, piece, spec):
     return np.array(P), np.array(N), np.array(U), np.array(label), np.array(piece)
 
 
+def window(P, N, U, label, piece, spec):
+    """Cuts spec.WINDOWS through the faces of their colours, each (colour, x from, x to, half the width),
+    in the source's frame: what of each face lies outside the window remains."""
+    P, N, U, label, piece = list(P), list(N), list(U), list(label), list(piece)
+    gone = set()
+    for colour, x0, x1, half in getattr(spec, 'WINDOWS', ()):
+        chosen = [i for i in range(len(P)) if label[i] == colour]
+        if not chosen:
+            fail('no face of %s to cut a window through' % colour)
+        for i in chosen:
+            left, out = [(P[i], N[i], U[i])], []
+            for axis, sign, at in ((0, -1, x0), (0, 1, x1), (1, -1, -half), (1, 1, half)):
+                within = []
+                for face in left:
+                    outside, rest = split(*face, sign * (face[0][:, axis] - at))
+                    out += outside
+                    within += rest
+                left = within
+            if not left:        # none of it lies in the window
+                continue
+            if not out:         # all of it does
+                gone.add(i)
+                continue
+            P[i], N[i], U[i] = out[0]
+            for face in out[1:]:
+                P.append(face[0]), N.append(face[1]), U.append(face[2])
+                label.append(label[i]), piece.append(piece[i])
+    keep = [i for i in range(len(P)) if i not in gone]
+    return tuple(np.array(a)[keep] for a in (P, N, U, label, piece))
+
+
 def line(P, N, U, label, piece, role, spec):
     """A cabin's inside: the source's walls have one face, outward, so that from within they are not
     there. spec.LINING, (lo, hi), lines the painted fuselage within that box with faces turned in."""
@@ -645,6 +676,7 @@ def main():
 
     glb = Glb(os.path.join(SOURCES, spec.SOURCE))
     P, N, U, label, piece = cut(*read_source(glb), spec)
+    P, N, U, label, piece = window(P, N, U, label, piece, spec)
     # faces that lie in the very plane of others, to flicker against them, stand proud of them (spec.PROUD)
     for shade, proud in getattr(spec, 'PROUD', {}).items():
         P[label == shade] += proud * N[label == shade]
@@ -690,6 +722,9 @@ def main():
     shown = label.copy()
     for what, to in getattr(spec, 'PAINT', {}).items():
         shown[role == what] = to
+    # the top of what the source paints a colour that it should not be (spec.REPAINT); its underside keeps it
+    for of, to in getattr(spec, 'REPAINT', {}).items():
+        shown[(label == of) & (N[..., 2].mean(-1) > 0)] = to
     colour = np.array([[int(s[k:k + 2], 16) for k in (1, 3, 5)] if s.startswith('#') else (0, 0, 0)
                        for s in shown], float)
 
