@@ -23,13 +23,6 @@ The paintings are 16:9; the sizes below are a 960 pixel wide painting's, scaled 
 is straight, not premultiplied, and where there is no oil it is brown, so that the edges of the drops
 are filtered toward oil.
 
-A rotary's total-loss lubrication throws its castor oil back at its pilot as it runs: a shower of
-droplets, a few every few frames, each a sprite of its own, target/aces/sprites/oil/drop_<n>.png, which
-the client game multiplies the view by (SPRITE_DARKEN), tinted to the oil's color. Each is a mask,
-64 x 64, white where the droplet is, its head at the right and its tail thinning to the left, and black
-where it is not; the client game turns it outward from the middle of the view. Each is a little
-blurred, as a droplet on goggles is seen out of focus.
-
 Each image is drawn from a seeded generator, so the script paints the same images each time. They are
 drawn from nothing but noise, and carry no one's work.
 
@@ -40,17 +33,13 @@ import os
 import sys
 
 import numpy as np
-from PIL import Image, ImageFilter
+from PIL import Image
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.normpath(os.path.join(HERE, '..', '..', 'target', 'aces', 'pics', 'oil'))
-SPRITES = os.path.normpath(os.path.join(HERE, '..', '..', 'target', 'aces', 'sprites', 'oil'))
 
 LAYERS = ('film', 'splash', 'spray')
 PAINTINGS, WIDTH = 3, 1280
-
-# the droplets' sprites: how many, and their size
-DROPLETS, DROPLET_SIZE = 6, 64
 
 # the colors of oil, as they are seen against the sky: burnt oil, nearly black; dark brown; amber
 # castor oil; and a yellower film of it
@@ -232,35 +221,7 @@ class Painting:
         return Image.fromarray(np.round(out * 255).astype(np.uint8), 'RGBA')
 
 
-def droplet(n):
-    """A droplet's mask: its head at the right, its tail thinning to the left, white on black."""
-    painting = Painting(DROPLET_SIZE, DROPLET_SIZE, seed=5000 + n)
-    painting.scale = 1
-
-    c = DROPLET_SIZE / 2
-    radius = mix(7, 12, painting.random())
-    tail = mix(.3, 1, painting.random()) * (c - 4)
-    hx, hy = c + .35 * radius, c + mix(-2, 2, painting.random())
-    painting.drop(hx - tail, c, hx, hy, .3 * radius, radius, np.ones(3, np.float32), .35, 1)
-
-    # a speck or two that it shed
-    for _ in range(int(3 * painting.random())):
-        x, y = mix(6, c, painting.random()), c + mix(-c + 8, c - 8, painting.random())
-        r = mix(1.5, 3, painting.random())
-        painting.drop(x, y, x, y, r, r, np.ones(3, np.float32), .8, .8)
-
-    alpha = np.clip(painting.rgba[..., 3], 0, 1)
-    mask = Image.fromarray(np.round(alpha * 255).astype(np.uint8), 'L')
-    return mask.filter(ImageFilter.GaussianBlur(.8)).convert('RGB')
-
-
 def main():
-    os.makedirs(SPRITES, exist_ok=True)
-    for n in range(DROPLETS):
-        path = os.path.join(SPRITES, f'drop_{n}.png')
-        droplet(n).save(path, optimize=True)
-        print(path)
-
     os.makedirs(OUT, exist_ok=True)
     for l, layer in enumerate(LAYERS):
         for n in range(1, PAINTINGS + 1):
