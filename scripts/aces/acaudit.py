@@ -6,7 +6,9 @@ finds, a count a point, so that before and after can be compared.
     acaudit.py AIRCRAFT ...         one report each
     acaudit.py --table [AIRCRAFT ...]   one line each, the worst first; with none, every aircraft
 
-The counts are leads, not verdicts: a viewer's picture decides. A "skin" is a material that covers a tenth of the
+The counts are leads, not verdicts: a viewer's picture decides. The table's score only orders the work and compares
+an aircraft with itself, before and after: the N.28, the bar, scores worse than some that fall well short of it.
+Sharpness is given in texels a metre, the N.28's beside it. A "skin" is a material that covers a tenth of the
 model or more, the fabric or a whole painted sheet. A "rod" is a part 0.35 m long or more and an eighth of that
 across or less: a strut, a spar, a pipe or a wire. Run with Python's -I; needs numpy, scipy and Pillow.
 """
@@ -286,6 +288,7 @@ def audit(name):
 
     n_rods = len(rods)
     report = {
+        'texels/m': median,
         'rods on a skin': on_skin['rods'], 'engine on a skin': on_skin['engine'], 'gun on a skin': on_skin['gun'],
         'maps': len(missing) + len(wrong), 'pale': len(pale), 'glare': len(glare), 'grain across': len(across),
         'no grain': plain, 'blurred %': 100 * area[low].sum() / total,
@@ -303,7 +306,7 @@ def audit(name):
            ', '.join(sorted({m.split('/')[-1] for _, m in pale}))[:120] or '-', ', '.join(glare)[:160] or '-'),
         '4 wood       of %d rods, %d have their grain across and %d show none  %s'
         % (n_rods, len(across), plain, ', '.join(sorted({m.split('/')[-1] for _, m in across}))[:100]),
-        '5 sharpness  median %.0f texels/m; under %d: %.0f%% of the area (%s)'
+        "5 sharpness  median %.0f texels/m (the N.28's: {bar}); under %d: %.0f%% of the area (%s)"
         % (median, SHARP, report['blurred %'], worst(low) or '-'),
         '             stretched past %g to 1: %.0f%% (%s); on one texel: %.0f%% (%s)'
         % (STRETCH, report['stretched %'], worst(stretched) or '-', report['one texel %'], worst(one) or '-'),
@@ -322,19 +325,23 @@ def score(r):
 
 
 def main():
-    names = [a for a in sys.argv[1:] if a != '--table']
+    every = sorted(os.path.basename(os.path.dirname(f))
+                   for f in glob.glob(os.path.join(MODELS, 'aircraft', '*', 'aircraft.json')))
+    names = [a for a in sys.argv[1:] if not a.startswith('-')]
+    wrong = [a for a in sys.argv[1:] if a.startswith('-') and a != '--table'] + [n for n in names if n not in every]
+    if wrong or not sys.argv[1:]:
+        sys.exit(__doc__.strip() + ('\n\nunknown: %s' % ', '.join(wrong) if set(wrong) - {'-h', '--help'} else ''))
     if '--table' not in sys.argv:
+        bar = '%.0f' % audit('nieuport-28')[1]['texels/m']
         for name in names:
-            print(audit(name)[0])
+            print(audit(name)[0].replace('{bar}', bar))
         return
-    names = names or sorted(os.path.basename(os.path.dirname(f))
-                            for f in glob.glob(os.path.join(MODELS, 'aircraft', '*', 'aircraft.json')))
     rows = []
-    for name in names:
+    for name in names or every:
         report = audit(name)[1]
         rows.append((score(report), name, report))
         pictures.clear()
-    keys = list(rows[0][2])
+    keys = [k for k in rows[0][2] if k != 'blurred %']
     print('%-20s %6s  %s' % ('aircraft', 'score', '  '.join(keys)))
     for total, name, r in sorted(rows, reverse=True):
         print('%-20s %6.0f  %s' % (name, total, '  '.join('%*.0f' % (len(k), r[k]) for k in keys)))
