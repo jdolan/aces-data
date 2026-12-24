@@ -66,6 +66,12 @@ GAME_DIRS = $(patsubst $(TARGET)/%/,%,$(wildcard $(TARGET)/*/))
 axes:
 	python3 scripts/aces/acaxes.py
 
+# Each flexible gun's arcs and masks are what scripts/aces/acarcs.py finds for its aircraft's model: fails where a
+# reconversion has moved a tail, a wing or a mount.
+.PHONY: arcs
+arcs:
+	python3 scripts/aces/acarcs.py --check
+
 .PHONY: manifest
 manifest:
 	@for game in $(GAME_DIRS); do \

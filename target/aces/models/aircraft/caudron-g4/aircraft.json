@@ -38,6 +38,7 @@
     { "model": "propeller-left", "hub": [3.552, 1.562, 0.269], "spin": 1, "radius": 1.316 },
     { "model": "propeller-right", "hub": [3.552, -1.562, 0.269], "spin": 1, "radius": 1.317 }
   ],
+  // Each mount's "bearing", "elevation" and "masks" are written by scripts/aces/acarcs.py from the model; rerun it after a conversion.
   "mounts": [
     // the observer, in the nose of its nacelle, who fires over the propellers, with the Bristol Scout's Lewis on
     // the Albatros C.III's ring (scripts/aces/acweapon.py), which its own model has neither of
