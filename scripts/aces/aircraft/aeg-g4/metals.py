@@ -6,7 +6,7 @@ here is computed: nothing is drawn from another image.
 
 The cylinders take cylinder, black steel unrolled about each: its flange and nuts, its barrel, its welded water
 jacket and its head. The crankcases take crankcase, cast aluminium unrolled about each: its joint and bolts, the
-webs under its bearings. The other castings and fittings take the shared engine metal, and the exhaust pipes manifold, burnt
+webs under its bearings. The other castings and fittings take casting, the same metal as a tile, and the exhaust pipes manifold, burnt
 steel, each a tile laid at its scale along the part. The propellers keep their texture coordinates and take a new
 picture, from where each texel is on the blade: plies of two woods, cut through by the blade's shape, the grain
 along it, and a steel plate with its bolts on the boss. The radiators, which wore the fittings' skin, take radiator: a painted shell about two
@@ -34,9 +34,10 @@ TILE = 0.25                     # metres to one repeat of a metal of its own
 GUN = 64.0                      # a gunner's gun is at 64 to the metre (acweapon.py)
 ALLOY = (60.0, 63.0, 66.0)      # cast aluminium, far darker than it looks: the sun is strong
 # The metals that the aircraft share (materials.py), which a part here wears by name: a finish that Jay tunes
-# reaches them. The airscrews' flanges, the small nuts and the guns' steel; the castings; the filler caps.
-# The castings wear the dark engine metal: the brushed aluminium reads white on a pipe in the sun.
-BLUED, CAST, BRASS = 'materials/gunsteel', 'materials/engine', 'materials/brass'
+# reaches them. The airscrews' flanges, the small nuts and the guns' steel; the filler caps.
+# The castings keep a tile of their own, the crankcase's metal: on a pipe in the sun the shared brushed aluminium
+# reads white, and the shared engine metal, a rotary's, speckled with rust.
+BLUED, CAST, BRASS = 'materials/gunsteel', 'casting', 'materials/brass'
 STEEL, SHINE = (36.0, 40.0, 48.0), (60.0, 66.0, 78.0)       # the shared gun steel's colour and specular colour
 # A radiator, in metres: its depth along x, its height, and its width off the centre line; its cores and the slot
 # between them, each ((across, up) from its lower inner corner, half its width, half its height).
@@ -47,7 +48,7 @@ PLY = 0.02                      # a propeller's plies, in metres
 
 # Each material's roughness, hardness and specularity. surfaces/aeg-g4.py holds the same.
 FINISH = {
-    'cylinder': (1.0, 1.5, 2.0), 'crankcase': (1.25, 1.5, 2.0), 'manifold': (1.25, 1.0, 1.5),
+    'cylinder': (1.0, 1.5, 2.0), 'crankcase': (1.25, 1.5, 2.0), 'casting': (1.0, 1.5, 2.0), 'manifold': (1.25, 1.0, 1.5),
     'propeller': (0.75, 1.25, 3.0), 'gunjacket': (1.0, 1.5, 2.0), 'gunstock': (1.0, 1.0, 2.5),
     'radiator': (1.25, 1.25, 2.0),
 }
@@ -177,6 +178,15 @@ def crankcase():
     colour *= (1 - 0.45 * oil)[..., None]               # oil and dust, underneath
     write_material(FOLDER, M, 'crankcase', colour, height, np.dstack((shine,) * 3), 165 + 8 * broad,
                    FINISH['crankcase'])
+
+
+def casting():
+    """Cast aluminium, a tile: clouded, its skin a soft mottle, a faint streak along u."""
+    w = h = 512
+    broad, mottle, streak = cast((h, w), 1925)
+    tone = 1 + 0.05 * broad + 0.012 * mottle + 0.03 * streak
+    write_material(FOLDER, M, 'casting', np.array(ALLOY) * tone[..., None], 0.2 * mottle,
+                   np.dstack((84 * (1 + 0.08 * broad + 0.03 * mottle),) * 3), 168 + 8 * broad, FINISH['casting'])
 
 
 def manifold():
@@ -367,13 +377,13 @@ def propeller(paths):
     t = pos[..., X] / PLY + 0.06 * figure
     k, f = np.floor(t), t - np.floor(t)
     edge = np.minimum(f, 1 - f)
-    walnut, ash = np.array((33.0, 19.0, 11.0)), np.array((45.0, 28.0, 15.0))
+    walnut, ash = np.array((27.0, 17.0, 11.0)), np.array((36.0, 24.0, 14.0))
     colour = np.where((k % 2 == 0)[..., None], walnut, ash) * (1 + 0.07 * rings + 0.03 * fibres + 0.06 * figure)[..., None]
     glue = np.clip(1 - edge / 0.06, 0, 1)
     colour *= (1 - 0.2 * glue)[..., None]
     shine = 64 * (1 + 0.05 * figure)
     gloss = 205 + 6 * figure
-    height = 0.08 * fibres + 0.12 * rings
+    height = 0.05 * fibres + 0.08 * rings
     # the boss's plates, fore and aft: steel, eight bolts on a circle
     plate = (radius < 0.098) & (np.abs(nrm[..., X]) > 0.7)
     cloud = noise((size, size), 30, 1944)
@@ -643,7 +653,7 @@ def move(path, source, lay, scale=1.0):
 
 def main():
     paths = sorted(glob.glob(os.path.join(FOLDER, '*.obj')))
-    for paint in (cylinder, crankcase, manifold, radiator, gunjacket, gunstock):
+    for paint in (cylinder, crankcase, casting, manifold, radiator, gunjacket, gunstock):
         paint()
     propeller([p for p in paths if os.path.basename(p).startswith('propeller')])
     total = dict.fromkeys(SOURCES + ('fittings',), 0)
