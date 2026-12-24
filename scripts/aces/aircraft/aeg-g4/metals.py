@@ -6,17 +6,17 @@ here is computed: nothing is drawn from another image.
 
 The cylinders take cylinder, black steel unrolled about each: its flange and nuts, its barrel, its welded water
 jacket and its head. The crankcases take crankcase, cast aluminium unrolled about each: its joint and bolts, the
-webs under its bearings. The other castings and fittings take aluminium, and the exhaust pipes manifold, burnt
+webs under its bearings. The other castings and fittings take the shared engine metal, and the exhaust pipes manifold, burnt
 steel, each a tile laid at its scale along the part. The propellers keep their texture coordinates and take a new
 picture, from where each texel is on the blade: plies of two woods, cut through by the blade's shape, the grain
 along it, and a steel plate with its bolts on the boss. The radiators, which wore the fittings' skin, take radiator: a painted shell about two
-cores of honeycomb; their caps take brass. The Parabellums take gunjacket, the slotted jacket of the
-barrel, gunsteel, blued steel, and gunstock, the walnut of its butt and grip.
+cores of honeycomb; their caps take the shared brass. The Parabellums take gunjacket, the slotted jacket of the
+barrel, the shared gun steel, and gunstock, the walnut of its butt and grip.
 
     metals.py
 
 Run with Python's -I; needs numpy, scipy and Pillow. Run it after acweapon.py. Run it again and only the textures are
-written.
+written, the same.
 """
 import glob, os, sys
 import numpy as np
@@ -35,7 +35,8 @@ GUN = 64.0                      # a gunner's gun is at 64 to the metre (acweapon
 ALLOY = (60.0, 63.0, 66.0)      # cast aluminium, far darker than it looks: the sun is strong
 # The metals that the aircraft share (materials.py), which a part here wears by name: a finish that Jay tunes
 # reaches them. The airscrews' flanges, the small nuts and the guns' steel; the castings; the filler caps.
-BLUED, CAST, BRASS = 'materials/gunsteel', 'materials/aluminium', 'materials/brass'
+# The castings wear the dark engine metal: the brushed aluminium reads white on a pipe in the sun.
+BLUED, CAST, BRASS = 'materials/gunsteel', 'materials/engine', 'materials/brass'
 STEEL, SHINE = (36.0, 40.0, 48.0), (60.0, 66.0, 78.0)       # the shared gun steel's colour and specular colour
 # A radiator, in metres: its depth along x, its height, and its width off the centre line; its cores and the slot
 # between them, each ((across, up) from its lower inner corner, half its width, half its height).
@@ -47,7 +48,7 @@ PLY = 0.02                      # a propeller's plies, in metres
 # Each material's roughness, hardness and specularity. surfaces/aeg-g4.py holds the same.
 FINISH = {
     'cylinder': (1.0, 1.5, 2.0), 'crankcase': (1.25, 1.5, 2.0), 'manifold': (1.25, 1.0, 1.5),
-    'propeller': (0.75, 1.5, 3.0), 'gunjacket': (1.0, 1.5, 2.0), 'gunstock': (1.0, 1.25, 2.5),
+    'propeller': (0.75, 1.25, 3.0), 'gunjacket': (1.0, 1.5, 2.0), 'gunstock': (1.0, 1.0, 2.5),
     'radiator': (1.25, 1.25, 2.0),
 }
 # the conversion's materials that nothing wears after this, and those of this script's that the shared ones replaced
@@ -287,7 +288,7 @@ def gunstock():
     rings = noise((h, w), (1.6, 40), 1935)
     figure, fibres = noise((h, w), (10, 50), 1936), noise((h, w), (1.2, 14), 1937)
     late = np.clip(0.5 + 0.6 * np.sin(18 * np.pi * grid(w, h)[1] + 1.4 * rings + 2.0 * figure), 0, 1)[..., None]
-    colour = (np.array((44.0, 26.0, 15.0)) * (1 - late) + np.array((27.0, 15.0, 9.0)) * late)
+    colour = (np.array((29.0, 17.0, 10.0)) * (1 - late) + np.array((18.0, 10.0, 6.0)) * late)
     colour *= (1 + 0.08 * figure + 0.05 * fibres)[..., None]
     write_material(FOLDER, M, 'gunstock', colour, 0.25 * fibres + 0.3 * late[..., 0],
                    np.dstack((44 * (1 + 0.06 * figure),) * 3), 170 + 6 * figure, FINISH['gunstock'])
@@ -358,7 +359,7 @@ def propeller(paths):
 
     # the wood's grain along the blade, from tiles that repeat: 2 mm a texel
     tile = 1024
-    fibres, rings = noise((tile, tile), (1.3, 30), 1941), noise((tile, tile), (3.5, 120), 1942)
+    fibres, rings = noise((tile, tile), (3.0, 40), 1941), noise((tile, tile), (5.0, 120), 1942)
     figure = noise((tile, tile), (25, 90), 1943)
     at = (np.round(chord / 0.0006).astype(int) % tile, np.round(along / 0.002).astype(int) % tile)
     fibres, rings, figure = fibres[at], rings[at], figure[at]
@@ -366,13 +367,13 @@ def propeller(paths):
     t = pos[..., X] / PLY + 0.06 * figure
     k, f = np.floor(t), t - np.floor(t)
     edge = np.minimum(f, 1 - f)
-    walnut, ash = np.array((44.0, 25.0, 14.0)), np.array((70.0, 43.0, 22.0))
-    colour = np.where((k % 2 == 0)[..., None], walnut, ash) * (1 + 0.10 * rings + 0.05 * fibres + 0.06 * figure)[..., None]
+    walnut, ash = np.array((33.0, 19.0, 11.0)), np.array((45.0, 28.0, 15.0))
+    colour = np.where((k % 2 == 0)[..., None], walnut, ash) * (1 + 0.07 * rings + 0.03 * fibres + 0.06 * figure)[..., None]
     glue = np.clip(1 - edge / 0.06, 0, 1)
-    colour *= (1 - 0.3 * glue)[..., None]
+    colour *= (1 - 0.2 * glue)[..., None]
     shine = 64 * (1 + 0.05 * figure)
     gloss = 205 + 6 * figure
-    height = 0.2 * fibres + 0.25 * rings
+    height = 0.08 * fibres + 0.12 * rings
     # the boss's plates, fore and aft: steel, eight bolts on a circle
     plate = (radius < 0.098) & (np.abs(nrm[..., X]) > 0.7)
     cloud = noise((size, size), 30, 1944)

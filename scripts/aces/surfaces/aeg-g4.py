@@ -52,6 +52,13 @@ SKINS = {
 MATERIALS = [
     (r'wings|fuselage|tail(-[a-z0-9]+)?', dict(hardness=2.0, specularity=1.5)),
     (r'fittings|parabellum|iron|alloy|exhaust', dict(hardness=2.0, specularity=2.0)),
-    (r'propeller|dials', dict(hardness=2.5, specularity=3.0)),
-    (r'glass', dict()),                       # the windscreen, blended, as an aircraft's glass is
+    (r'dials', dict(hardness=2.5, specularity=3.0)),
+    (r'glass', dict()),
+    # the engines', propellers' and guns' own, which aircraft/aeg-g4/metals.py writes whole, last: the same values
+    (r'cylinder|gunjacket', dict(roughness=1.0, hardness=1.5, specularity=2.0)),
+    (r'crankcase', dict(roughness=1.25, hardness=1.5, specularity=2.0)),
+    (r'radiator', dict(roughness=1.25, hardness=1.25, specularity=2.0)),
+    (r'manifold', dict(roughness=1.25, hardness=1.0, specularity=1.5)),
+    (r'gunstock', dict(roughness=1.0, hardness=1.0, specularity=2.5)),
+    (r'propeller', dict(roughness=0.75, hardness=1.25, specularity=3.0)),                       # the windscreen, blended, as an aircraft's glass is
 ]

@@ -18,7 +18,8 @@ SKINS = {
     'wings': dict(classes=from_surfaces(), wear=0.45, scratches=0.35),
     'fuselage': dict(classes=from_surfaces(metal='paint')),
     'tail': dict(classes=from_surfaces()),
-    'fittings': dict(classes=from_surfaces(strut='paint')),
+    # steel tube in black paint, a hand's width across: chips and scratches a texel wide speckle it white
+    'fittings': dict(classes=from_surfaces(strut='paint'), wear=0.0, scratches=0.0),
     'propeller': dict(classes=from_surfaces()),
     'dials': dict(classes=['gauge'], positional=False),
     'parabellum': dict(classes=from_surfaces()),
