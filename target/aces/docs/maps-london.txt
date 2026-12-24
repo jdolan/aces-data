@@ -1,0 +1,7 @@
+London, by night, about 1916.
+
+The land, the Thames, its docks, its streets, its parks and its built ground are painted from Ordnance Survey's open data:
+OS Terrain 50, OS VectorMap District and OS Open Greenspace, downloaded 23 December 2026.
+
+Changed by hand toward 1916: docks since filled in are water again, the King George V Dock (opened 1921) is left out, and
+ground built on since at Beckton, Kidbrooke and Eltham is open. The streets are today's.

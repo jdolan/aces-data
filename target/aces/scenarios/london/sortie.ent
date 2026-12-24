@@ -1,0 +1,298 @@
+{
+	"classname" "worldspawn"
+	"message" "Sortie"
+	"brief" "A free flight over London by night."
+	"season" "autumn"
+	"time" "22:30"
+	"wind_speed" "3"
+	"wind_angle" "200"
+	"clouds" "0"
+	"moon" "full"
+	"sky" "clear"
+}
+
+{
+	"classname" "light_sun"
+	"intensity" "1.0"
+	"color" "1 0.95 0.85"
+	"target" "sun"
+	"origin" "0 0 4000"
+}
+
+{
+	"classname" "info_null"
+	"targetname" "sun"
+	"origin" "0 0 0"
+}
+
+{
+	"classname" "func_aerodrome_team1"
+	"targetname" "field0"
+	"name" "Hampstead Heath"
+	"origin" "-6900 6300 88.1"
+	"mins" "-180 -180 -5"
+	"maxs" "180 180 30"
+	"aircraft" "airco-dh2 bristol-scout"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "field0"
+	"origin" "-7020 6240 89.1"
+	"angles" "0 0 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "field0"
+	"origin" "-7020 6280 89.1"
+	"angles" "0 0 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "field0"
+	"origin" "-7020 6320 89.1"
+	"angles" "0 0 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "field0"
+	"origin" "-7020 6360 89.1"
+	"angles" "0 0 0"
+}
+
+{
+	"classname" "misc_windsock"
+	"origin" "-6750 6450 88.1"
+}
+
+{
+	"classname" "func_aerodrome_team1"
+	"targetname" "field1"
+	"name" "Wanstead Flats"
+	"origin" "6500 6400 14.2"
+	"mins" "-180 -180 -5"
+	"maxs" "180 180 30"
+	"aircraft" "airco-dh2 bristol-scout"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "field1"
+	"origin" "6380 6340 15.2"
+	"angles" "0 0 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "field1"
+	"origin" "6380 6380 15.2"
+	"angles" "0 0 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "field1"
+	"origin" "6380 6420 15.2"
+	"angles" "0 0 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "field1"
+	"origin" "6380 6460 15.2"
+	"angles" "0 0 0"
+}
+
+{
+	"classname" "misc_windsock"
+	"origin" "6650 6550 14.2"
+}
+
+{
+	"classname" "func_aerodrome_team1"
+	"targetname" "field2"
+	"name" "Blackheath"
+	"origin" "4600 -3400 45.3"
+	"mins" "-180 -180 -5"
+	"maxs" "180 180 30"
+	"aircraft" "airco-dh2 bristol-scout"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "field2"
+	"origin" "4480 -3460 46.3"
+	"angles" "0 0 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "field2"
+	"origin" "4480 -3420 46.3"
+	"angles" "0 0 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "field2"
+	"origin" "4480 -3380 46.3"
+	"angles" "0 0 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "field2"
+	"origin" "4480 -3340 46.3"
+	"angles" "0 0 0"
+}
+
+{
+	"classname" "misc_windsock"
+	"origin" "4750 -3250 45.3"
+}
+
+{
+	"classname" "func_aerodrome_team1"
+	"targetname" "field3"
+	"name" "Clapham Common"
+	"origin" "-5500 -5100 25.6"
+	"mins" "-180 -180 -5"
+	"maxs" "180 180 30"
+	"aircraft" "airco-dh2 bristol-scout"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "field3"
+	"origin" "-5620 -5160 26.6"
+	"angles" "0 0 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "field3"
+	"origin" "-5620 -5120 26.6"
+	"angles" "0 0 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "field3"
+	"origin" "-5620 -5080 26.6"
+	"angles" "0 0 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "field3"
+	"origin" "-5620 -5040 26.6"
+	"angles" "0 0 0"
+}
+
+{
+	"classname" "misc_windsock"
+	"origin" "-5350 -4950 25.6"
+}
+
+{
+	"classname" "func_aerodrome_team2"
+	"targetname" "air0"
+	"name" "Over Essex, north"
+	"origin" "8500 4500 3500"
+	"aircraft" "albatros-d3 gotha-g5"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "air0"
+	"origin" "8500 4500 3500"
+	"angles" "0 180 0"
+}
+
+{
+	"classname" "func_aerodrome_team2"
+	"targetname" "air1"
+	"name" "Over Essex"
+	"origin" "8500 2000 3500"
+	"aircraft" "albatros-d3 gotha-g5"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "air1"
+	"origin" "8500 2000 3500"
+	"angles" "0 180 0"
+}
+
+{
+	"classname" "func_aerodrome_team2"
+	"targetname" "air2"
+	"name" "Over the estuary"
+	"origin" "8500 -500 3500"
+	"aircraft" "albatros-d3 gotha-g5"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "air2"
+	"origin" "8500 -500 3500"
+	"angles" "0 180 0"
+}
+
+{
+	"classname" "func_aerodrome_team2"
+	"targetname" "air3"
+	"name" "Over Epping"
+	"origin" "7500 6000 3500"
+	"aircraft" "albatros-d3 gotha-g5"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "air3"
+	"origin" "7500 6000 3500"
+	"angles" "0 180 0"
+}
+
+{
+	"classname" "misc_vegetation"
+	"seed" "1"
+	"height" "12 20"
+	"size" "18000 18000"
+	"density" "3"
+	"model" "models/mapobjects/trees/oak1/oak1.obj"
+	"origin" "0 0 1000"
+}
+
+{
+	"classname" "misc_vegetation"
+	"seed" "2"
+	"height" "12 20"
+	"size" "18000 18000"
+	"density" "3"
+	"model" "models/mapobjects/trees/oak2/oak2.obj"
+	"origin" "0 0 1000"
+}
+
+{
+	"classname" "misc_vegetation"
+	"seed" "3"
+	"height" "12 20"
+	"size" "18000 18000"
+	"density" "3"
+	"model" "models/mapobjects/trees/beech1/beech1.obj"
+	"origin" "0 0 1000"
+}
+
+{
+	"classname" "misc_vegetation"
+	"seed" "4"
+	"height" "12 20"
+	"size" "18000 18000"
+	"density" "3"
+	"model" "models/mapobjects/trees/elm1/elm1.obj"
+	"origin" "0 0 1000"
+}

@@ -30,7 +30,7 @@ GROUND_PIXELS ?= 4096
 # the chart is an image of the whole terrain
 CHART_PIXELS ?= 4096
 
-MAPS = cappy verdun argonne vosges flanders st-mihiel
+MAPS = cappy verdun argonne vosges flanders st-mihiel london
 SEASONS = spring summer autumn winter
 
 # terrainfu is a package in the tools directory, which PYTHONPATH puts first so that it finds mapfile there too
@@ -38,6 +38,7 @@ TERRAINFU = PYTHONPATH=$(TOOLS) $(PYTHON) -m terrainfu
 SCENERYFU = $(PYTHON) $(TOOLS)/sceneryfu.py
 STANDINFU = $(PYTHON) $(TOOLS)/standinfu.py
 TERRACEFU = $(PYTHON) $(TOOLS)/terracefu.py
+BLOCKFU = $(PYTHON) $(TOOLS)/blockfu.py
 MAP_DEPENDS = Makefile $(TOOLS)/mapfile.py $(TOOLS)/terrainfu/brushes.py $(TOOLS)/terrainfu/water.py \
 	$(TOOLS)/sceneryfu.py $(TOOLS)/standinfu.py
 GROUND_DEPENDS = Makefile $(TOOLS)/terrainfu/ground.py $(TOOLS)/terrainfu/front.py
@@ -48,6 +49,9 @@ STANDIN_ATLAS = $(GAME)/textures/aces/buildings-standin.png
 
 # every terraced city's texture, which terracefu paints with its normal map and winter's; its material is terraces.mat
 TERRACE_TEXTURE = $(GAME)/textures/aces/terraces.jpg
+# every town of blocks' roofs, which blockfu paints as they are seen from above; its material is roofs.mat, and its
+# blocks' walls show the terraces' texture
+ROOFS_TEXTURE = $(GAME)/textures/aces/roofs.jpg
 
 # each map is a pipeline, which must stop at its first failure
 SHELL = /bin/bash
@@ -72,6 +76,10 @@ bsp: all
 #               --tolerance of the heightmap, down to --finest, and to --shore along the water's painted edge
 #   _BUILDINGS  how its villages are built, besides what every map's are
 #   _RUINS      where a map has ruins of its own: how they stand, in a pass before _BUILDINGS' that draws ruins alone
+#   _WATER      where a map's water has a material of its own, its name, in place of aces/water
+#   _BLOCKS     where a map's city is too large for houses, and each of its street blocks is one solid block: what
+#               blockfu needs besides. Such a map has no villages, grows no grass in its city, and has no front line,
+#               and so no teams.dat
 #   _TERRACES   where a map's painted city is built up in terraces, which take the place of its buildings: what
 #               terracefu needs besides. Its streets have pavements, its open ground is painted as gardens, and it grows
 #               no grass; with --cobbles its streets are cobbled and with --walls its back yards are walled, both as models
@@ -237,6 +245,25 @@ $(TERRACE_TEXTURE): $(TOOLS)/terracefu.py
 	@mkdir -p $(@D)
 	$(TERRACEFU) --paint $@
 
+# london: the city by night as a Zeppelin found it, 18 km from Hampstead to the Royal Docks, painted from the survey
+# that target/aces/docs/maps-london.txt credits
+london_NAME = London
+london_SIZE = 18000
+london_HALF = 9000
+london_Z = -20 180
+london_XCF = --heightmap-pixels 4096
+london_FRONT = --pixels 4096
+london_GROUND = --cell 120
+london_TERRAIN = --cell 281 --tolerance 12 --finest 70 --shore 46 --shore-width 6 --base -64 --sky-box 6000 \
+	--water-margin 1 --water-river-depth 3
+# its river is paler than the other maps', to catch the moon, which the raiders steered by
+london_WATER = aces/water-london
+london_BLOCKS = --heights 8 13 --bridges --landmarks london-landmarks.json
+
+$(ROOFS_TEXTURE): $(TOOLS)/blockfu.py
+	@mkdir -p $(@D)
+	$(BLOCKFU) --paint $@
+
 # The rules for one map, $(1).
 #
 # One export makes its four images: the heightmap stands for them all, and is the oldest.
@@ -261,7 +288,7 @@ $(TERRACE_TEXTURE): $(TOOLS)/terracefu.py
 define MAP_RULES
 
 $(1): $(MAPS_DIR)/$(1).map $(GAME)/charts/$(1)/terrain.png $(GAME)/charts/$(1)/grass.png $(GAME)/charts/$(1)/chart.jpg \
-	$(GAME)/charts/$(1)/teams.dat \
+	$(if $($(1)_BLOCKS),$(ROOFS_TEXTURE) $(TERRACE_TEXTURE),$(GAME)/charts/$(1)/teams.dat) \
 	$(SEASONS:%=$(GAME)/textures/$(1)/ground-%.jpg) $(if $($(1)_TERRACES),$(TERRACE_TEXTURE))
 
 $(IMAGES_DIR)/$(1)-heightmap.png: $(1).xcf $(TOOLS)/terrainfu/xcf.py
@@ -274,20 +301,21 @@ $(IMAGES_DIR)/$(1)-terrain.png $(IMAGES_DIR)/$(1)-city.png $(IMAGES_DIR)/$(1)-fr
 
 $(MAPS_DIR)/$(1).map: $(IMAGES_DIR)/$(1)-heightmap.png $(IMAGES_DIR)/$(1)-terrain.png $(IMAGES_DIR)/$(1)-city.png \
 		$(BUILDINGS) $(if $($(1)_RUINS),$(RUINS)) $(GAME)/scenarios/$(1)/sortie.ent $(MAP_DEPENDS) \
-		$(if $($(1)_TERRACES),$(TOOLS)/terracefu.py)
+		$(if $($(1)_TERRACES),$(TOOLS)/terracefu.py) $(if $($(1)_BLOCKS),$(TOOLS)/blockfu.py $(wildcard $(1)-landmarks.json))
 	@mkdir -p $$(@D) $(GAME)/charts/$(1)
 	set -o pipefail; \
 	$$(TERRAINFU) brushes $$< --size $$($(1)_SIZE) $$($(1)_SIZE) --z-range $$($(1)_Z) $$($(1)_TERRAIN) \
 	--texture $(1)/ground --texture-span $$(GROUND_PIXELS) $$(GROUND_PIXELS) \
-	--water $(IMAGES_DIR)/$(1)-terrain.png --water-texture aces/water \
+	--water $(IMAGES_DIR)/$(1)-terrain.png --water-texture $$(or $$($(1)_WATER),aces/water) \
 	--key _tb_textures "textures/$(1);textures/aces;textures/common;textures/quake2" \
 	--key _tb_def "external:../scripts/Aces.fgd" --key message "$$($(1)_NAME)" --key games aces --key sky miramar \
 	--key ambient 0.05 --key fog_edge 900 --key fog_horizon "4096 8192" --key trace_epsilon 0.01 --key voxels 0 \
 	--key chart_bounds "-$$($(1)_HALF) -$$($(1)_HALF) $$($(1)_HALF) $$($(1)_HALF)" \
 	$(if $($(1)_RUINS),| $$(SCENERYFU) --buildings $$(RUINS) --terrain $$(IMAGES_DIR)/$(1)-terrain.png --fields $$(GAME)/scenarios/$(1)/sortie.ent --max-slope 15 --margin 50 --seed 7 $$($(1)_RUINS)) \
+	$(if $($(1)_BLOCKS),| $$(BLOCKFU) --terrain $(IMAGES_DIR)/$(1)-terrain.png --city $(IMAGES_DIR)/$(1)-city.png $$($(1)_BLOCKS),\
 	| $$(SCENERYFU) --buildings $(BUILDINGS) --terrain $(IMAGES_DIR)/$(1)-terrain.png --city $(IMAGES_DIR)/$(1)-city.png \
 	--fields $(GAME)/scenarios/$(1)/sortie.ent \
-	--max-slope 15 --margin 50 --yard-density 0.25 --weight shed 0.5 1 --seed 6 $$($(1)_BUILDINGS) \
+	--max-slope 15 --margin 50 --yard-density 0.25 --weight shed 0.5 1 --seed 6 $$($(1)_BUILDINGS)) \
 	$(if $($(1)_TERRACES),| $$(TERRACEFU) --buildings $(BUILDINGS) --terrain $(IMAGES_DIR)/$(1)-terrain.png --city $(IMAGES_DIR)/$(1)-city.png --fields $(GAME)/scenarios/$(1)/sortie.ent --trees $(GAME)/charts/$(1)/trees.png $$($(1)_TERRACES)) \
 	| $$(STANDINFU) --buildings $(BUILDINGS) --atlas $(IMAGES_DIR)/$(1)-standin.png -o $$@
 	@cmp -s $(IMAGES_DIR)/$(1)-standin.png $(STANDIN_ATLAS) || cp $(IMAGES_DIR)/$(1)-standin.png $(STANDIN_ATLAS)
@@ -299,8 +327,8 @@ $(GAME)/charts/$(1)/terrain.png: $(IMAGES_DIR)/$(1)-terrain.png $(IMAGES_DIR)/$(
 	@rm -f $(IMAGES_DIR)/$(1)-front-again.png
 
 $(GAME)/charts/$(1)/grass.png: $(GAME)/charts/$(1)/terrain.png $(IMAGES_DIR)/$(1)-front.png $(TOOLS)/terrainfu/mask.py \
-		$(if $($(1)_TERRACES),$(IMAGES_DIR)/$(1)-city.png)
-	$$(TERRAINFU) mask $$< $$@ --front $(IMAGES_DIR)/$(1)-front.png $(if $($(1)_TERRACES),--city $(IMAGES_DIR)/$(1)-city.png)
+		$(if $($(1)_TERRACES)$($(1)_BLOCKS),$(IMAGES_DIR)/$(1)-city.png)
+	$$(TERRAINFU) mask $$< $$@ --front $(IMAGES_DIR)/$(1)-front.png $(if $($(1)_TERRACES)$($(1)_BLOCKS),--city $(IMAGES_DIR)/$(1)-city.png)
 
 $(GAME)/charts/$(1)/chart.jpg: $(IMAGES_DIR)/$(1)-heightmap.png $(IMAGES_DIR)/$(1)-terrain.png $(IMAGES_DIR)/$(1)-front.png \
 		$(MAPS_DIR)/$(1).map $(BUILDINGS) $(CHART_DEPENDS)
