@@ -4,7 +4,7 @@ Makes the Handley Page O/400's airliner the bomber of 1918, in the shipped OBJs,
 own, hull, at 4096.
 
 The model is the transport that flew after the war: a closed cabin with windows and a door. This closes the windows and
-the door with fabric, and opens the two gun positions aft of the wings: a hatch in the spine with a raised rim, where
+the door with fabric, and opens the two gun positions aft of the wings: a hatch in the spine as wide as his gun's ring, where
 the dorsal gunner stands on a platform, and a trapdoor in the floor aft of it, which the ventral gunner fires down and
 aft through. The cabin's ceiling and floor are cut with the skin, so both are seen into.
 
@@ -35,9 +35,8 @@ MARK = '# wartime.py: the gun positions are cut'
 
 # The positions, in the OBJ's axes: x toward the nose, then up, then toward the left wing, in metres.
 DORSAL = (2.0, 0.33)                            # the hatch in the spine: its centre along the fuselage, and its radius
-RIM = (0.375, 0.445)                            # its rim's outer radius, and its top
 VENTRAL = ((0.62, 1.10), 0.30, 0.07)            # the trapdoor: fore and aft, its half width, and its corners' chamfer
-PLATFORM = ((1.72, 2.28), 0.30, -0.59)          # the dorsal gunner's: fore and aft, its half width, and its top
+PLATFORM = ((1.72, 2.28), 0.30, -0.58)          # the dorsal gunner's: fore and aft, its half width, and its top
 
 SIZE = 4096
 HULL_SCALE = 296.0                              # texels to the metre
@@ -315,7 +314,7 @@ def box(obj, faces, lo, hi):
 
 
 def gun_positions(obj):
-    """Cuts the hatch and the trapdoor through the skin and the cabin, and builds the rim, the well and the platform."""
+    """Cuts the hatch and the trapdoor through the skin and the cabin, and builds the hatch's wall, the well and the platform."""
     hull, cabin = M + 'hull', M + 'interior'
     top = lambda n, p: n[1] > 0.9 and p[:, 1].min() > 0.3
     ceiling = lambda n, p: n[1] < -0.9 and p[:, 1].min() > 0.3
@@ -330,16 +329,14 @@ def gun_positions(obj):
 
     wood = obj.groups.setdefault(M + 'woodwork', [])
     at = lambda fit, q: fit @ (q[0], q[1], 1.0)
-    # the hatch's rim: its wall up from the ceiling, its top, and its outer face down to the skin
-    outer = ring(DORSAL[0], RIM[0])
+    # the hatch's wall, from the ceiling up to the skin: the gunner's ring, which is as wide, stands on the skin about it
+    skin = height_of(obj, hull, lambda n, p: top(n, p) and p[:, 0].min() > 1.0 and p[:, 0].max() < 3.0)
     centre = np.array([DORSAL[0], 0.0])
     for i, a in enumerate(hatch):
-        b, c, d = hatch[(i + 1) % len(hatch)], outer[(i + 1) % len(hatch)], outer[i]
+        b = hatch[(i + 1) % len(hatch)]
         inward = np.append(centre - (a + b) / 2, 0)[[0, 2, 1]]
-        quad(obj, wood, [(a[0], at(roof, a), a[1]), (b[0], at(roof, b), b[1]), (b[0], RIM[1], b[1]), (a[0], RIM[1], a[1])],
-             inward)
-        quad(obj, wood, [(a[0], RIM[1], a[1]), (b[0], RIM[1], b[1]), (c[0], RIM[1], c[1]), (d[0], RIM[1], d[1])], (0, 1, 0))
-        quad(obj, wood, [(d[0], 0.39, d[1]), (c[0], 0.39, c[1]), (c[0], RIM[1], c[1]), (d[0], RIM[1], d[1])], -inward)
+        quad(obj, wood, [(a[0], at(roof, a), a[1]), (b[0], at(roof, b), b[1]), (b[0], at(skin, b), b[1]),
+                         (a[0], at(skin, a), a[1])], inward)
     # the trapdoor's well, from the skin up to the floor
     centre = np.mean(door, axis=0)
     for i, a in enumerate(door):
@@ -413,7 +410,7 @@ def place(chart, p, arc):
 
 def lay_out(obj, arc):
     for face in obj.groups.get(M + 'hull', []):
-        p = np.array([obj.p[c[0] - 1] for c in face])
+        p = np.round(np.array([obj.p[c[0] - 1] for c in face]), 6)      # as they are written, so that a second run agrees
         chart = chart_of(obj.facing(face), p)
         for i, (v, t, n) in enumerate(face):
             x, y = place(chart, p[i], arc)
@@ -465,7 +462,7 @@ def paint_hull():
         wooden = np.clip((along - PLY) / 0.01, 0, 1)             # plywood forward, linen aft
         tone = 1 + 0.07 * cloud[area] + 0.035 * mottle[area] + 0.03 * streak[area]
         c = (linen[None, None] * (1 - wooden[..., None]) + ply[None, None] * wooden[..., None]) * tone[..., None]
-        z = 0.12 * weave[area] * (1 - wooden)
+        z = 0.03 * weave[area] * (1 - wooden)
         s = 25 + 9 * wooden + 2.5 * cloud[area]
         g = 72 + 30 * wooden
         fabric = 1 - wooden
