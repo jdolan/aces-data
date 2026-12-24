@@ -52,24 +52,24 @@
  },
  "camel_side": {
   "aero148": {
-   "gloss_median": 14.9,
-   "spec_mean": 0.141
+   "gloss_median": 15.1,
+   "spec_mean": 0.157
   },
   "barker": {
-   "gloss_median": 14.9,
-   "spec_mean": 0.141
+   "gloss_median": 15.1,
+   "spec_mean": 0.157
   },
   "brown": {
-   "gloss_median": 14.9,
-   "spec_mean": 0.141
+   "gloss_median": 15.1,
+   "spec_mean": 0.157
   },
   "classes": {
-   "aluminium": 0.0283,
-   "linen": 0.2394
+   "aluminium": 0.0382,
+   "linen": 0.2295
   },
   "default": {
-   "gloss_median": 14.9,
-   "spec_mean": 0.141
+   "gloss_median": 15.1,
+   "spec_mean": 0.157
   },
   "specularity": 2.75
  },

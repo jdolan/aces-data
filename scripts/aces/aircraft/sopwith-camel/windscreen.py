@@ -34,15 +34,25 @@ FOOT_UP, FOOT_LEFT = 0.683, 0.232   # the frame's feet are below this and outboa
 
 
 def alloy():
-    """The aluminium's texture and material: fine streaks along the tube, tiling both ways."""
+    """The aluminium's textures and material: fine brushed streaks along the tube, tiling both ways, their relief
+    and their shine."""
     rng = np.random.default_rng(1917)
     noise = lambda sigma: (lambda a: (a - a.mean()) / a.std())(
         ndimage.gaussian_filter(rng.random((128, 512)), sigma, mode='wrap'))
-    a = ALUMINIUM[None, None] * (1 + 0.035 * noise((0.6, 9)) + 0.03 * noise((8, 40)))[..., None]
+    fine, broad = noise((0.6, 9)), noise((8, 40))
+    a = ALUMINIUM[None, None] * (1 + 0.035 * fine + 0.03 * broad)[..., None]
     folder = os.path.dirname(PATH)
-    Image.fromarray(np.clip(a, 0, 255).round().astype(np.uint8)).save(os.path.join(folder, 'aluminium.jpg'), quality=93)
+    save = lambda im, name: Image.fromarray(np.clip(im, 0, 255).round().astype(np.uint8)).save(
+        os.path.join(folder, name), quality=93)
+    save(a, 'aluminium.jpg')
+    height = 0.35 * fine + 0.25 * noise((1.5, 3))
+    slope = lambda axis: (np.roll(height, -1, axis) - np.roll(height, 1, axis)) * 0.5
+    n = np.dstack((-slope(1), slope(0), np.ones(height.shape)))
+    save((n / np.linalg.norm(n, axis=2)[..., None] * 0.5 + 0.5) * 255, 'aluminium_norm.jpg')
+    shine = np.repeat((140 * (1 + 0.06 * fine + 0.05 * broad))[..., None], 3, axis=2)
+    save(np.dstack((shine, 208 + 10 * fine)), 'aluminium_spec.png')
     open(os.path.join(folder, 'aluminium.mat'), 'w').write(
-        '{\n\tdiffusemap %s\n\troughness 1\n\thardness 2\n\tspecularity 2.25\n}\n' % ALLOY)
+        '{\n\tdiffusemap %s\n\troughness 1\n\thardness 1\n\tspecularity 2.75\n}\n' % ALLOY)
 
 
 def main():

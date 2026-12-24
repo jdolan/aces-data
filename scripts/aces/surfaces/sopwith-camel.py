@@ -115,5 +115,7 @@ MATERIALS = [
      dict(hardness=2.0, specularity=2.0)),
     (r'thread(_[0-9a-f]{6})?', dict(hardness=1.5, specularity=1.0)),
     (r'palette', dict(hardness=3.0, specularity=2.0)),
+    (r'aluminium', dict(hardness=1.0, specularity=2.75)),                          # windscreen.py's
+    (r'clerget', dict(hardness=2.0, specularity=2.75)),                            # engine.py's
     (r'.*glass.*', dict(hardness=3.0, specularity=6.0)),
 ]
