@@ -3,6 +3,9 @@ from common import CLASSES, RIDGE, COAMING
 
 AIRCRAFT = 'albatros-b2'
 
+# the parts that finishes.py gave a material of their own, which wear the skin until they have a picture of theirs
+ALSO = ('fuselage', 'tail', 'wood', 'prop', 'wheel')
+
 # The relief as the engine draws it: the maps' slopes times this. acview's engine-lit renders put
 # the change the maps make to the wings at 0.101 of their brightness at 1; this brings it to about
 # 0.17, the D.IV's (the D.VII's is 0.19). See LIVERIES.md.
@@ -20,6 +23,7 @@ DROPS = [r'^albatrosbII/(propblur|propdisc)$', r'/HDR[^/]*$']
 SKINS = {
     'texture': dict(
         source='texture.png', material='aircraft/albatros-b2/texture', diffuse=SOURCE + '/texture.png',
+        aliases=['aircraft/albatros-b2/texture_' + n for n in ALSO],       # finishes.py's parts that are not wings
         rules=[
             (r'/(ailes[HB2]|aileron[DG]|direction|profondeur)$', 'ribbed'),
             (r'/fuselage$', 'plywood'),

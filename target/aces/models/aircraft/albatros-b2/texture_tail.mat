@@ -1,0 +1,8 @@
+{
+	diffusemap aircraft/albatros-b2/texture
+	roughness 2
+	hardness 2
+	specularity 1.5
+	normalmap aircraft/albatros-b2/texture_norm
+	specularmap aircraft/albatros-b2/texture_spec
+}
