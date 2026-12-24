@@ -1,0 +1,5 @@
+The model: "Sopwith 1 1/2 Strutter" by mgg8, https://sketchfab.com/3d-models/sopwith-1-12-strutter-ae411f6e7066492f8e16f8c68df03620
+CC0 1.0 Universal (public domain), https://creativecommons.org/publicdomain/zero/1.0/
+Changed here: turned into the game's axes and levelled, repainted onto UVs of its own, its control
+surfaces, wheels, wings, tail and observer's gun lifted into models of their own, and its ambient occlusion
+baked into its vertices.

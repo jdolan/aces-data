@@ -54,6 +54,7 @@ ROLE = {
     'cowl':          ('fuselage', 'metal', 'paint'),
     'fuselage mark': ('fuselage', 'fabric', 'colour'),
     'spinner':       ('fuselage', 'metal', 'colour'),
+    'cowl colour':   ('fuselage', 'metal', 'colour'),               # a cowl of the palette's colour
     'strut':         ('fittings', 'strut', 'colour'),
     'tyre':          ('fittings', 'tyre', 'colour'),
     'leather':       ('fittings', 'leather', 'colour'),

@@ -1,0 +1,105 @@
+{
+  // Sopwith 1 1/2 Strutter, Clerget 9B, 97 kW (130 hp), mgg8's model (target/aces/docs/models-sopwith-strutter.txt):
+  // the British two-seater of 1916, the first British aircraft in service with a synchronised gun. Its pilot flies
+  // in front with a Vickers firing through the airscrew, and his observer behind him with a Lewis on a Scarff
+  // ring. A light bomb load under its belly.
+  // Published (J. M. Bruce, British Aeroplanes 1914-18, as Wikipedia has it): loaded 975 kg, empty 592 kg, wing
+  // area 32.1 m^2, span 10.21 m, length 7.70 m, 160 km/h at 1,981 m, that height (6,500 ft) in 9 min 10 s, service
+  // ceiling 4,700 m, an endurance of 3 h 45 min, and bombs of up to 60 kg. It reached the RNAS in France in April
+  // 1916, and the RFC in July.
+  // Bombs: four 20 lb Coopers. The count is an estimate.
+  // Estimated, for Flight to tune: its stall, by its wing loading; its sea-level speed and climb, a little above
+  // its figures at height; its climbing and never-exceed speeds, its rolls and rates, its g limit, its fuel, its
+  // endurance of its engine, and its observer's arc.
+  "title": "Sopwith 1 1/2 Strutter",
+  "faction": "entente",
+  // Empty 575 kg: its loaded mass less its crew, fuel, bullets and bombs (published: 592 kg empty).
+  "mass": 975,
+  "emptyMass": 575,
+  "crew": 2,
+  "bullets": 600,
+  "bombLoads": [
+    { "bomb": "20lb", "count": 4 }
+  ],
+  "wingArea": 32.1,
+  "bounds": { "mins": [-3.87, -3.87, -1.57], "maxs": [3.87, 3.87, 1.57] },
+  "engine": "clerget-9b",
+  "power": 97,
+  "fuel": 200,
+  // its wings' incidence to its fuselage, as the model has it: their chord 14.4 degrees nose up as it stands 12.7
+  "incidence": 1.7,
+  "stallSpeed": 20.5,
+  "maxSpeed": 46,
+  "climbRate": 4.4,
+  "climbSpeed": 29,
+  "ceiling": 4700,
+  "vne": 65,
+  "rollRate": 60,
+  "pitchRate": 60,
+  "yawRate": 32,
+  "gLimit": 4.5,
+  "crashSpeed": 3.5,
+  "wheels": [2.434, 0, -1.566],
+  "skid": [-3.273, 0, -0.318],
+  "track": 1.69,
+  "propellers": [
+    { "model": "propeller", "hub": [3.7519, 0, 0.051], "spin": 1, "radius": 1.373 }
+  ],
+  "guns": [
+    { "gun": "vickers", "muzzle": [3.66, 0, 0.51] }
+  ],
+  "mounts": [
+    // the observer, behind the pilot, with a Lewis on a Scarff ring, which his mount carries
+    { "gun": "lewis", "muzzle": [0.7, 0, 0.84], "bearing": [90, 180], "elevation": [6, 75],
+      "weapon": "observer-gun.obj", "post": "observer-post.obj",
+      "tip": [0.881, 0, 0.1], "pivot": [0.179, -0.001, 0.076], "hang": [-25, -60],
+      "hitBoxes": [ { "mins": [0.4, -0.3, 0.05], "maxs": [1.0, 0.3, 1.0] } ] }
+  ],
+  "seats": [
+    // the pilot
+    { "origin": [2.2342, 0, -0.0096] },
+    // the observer, behind him
+    { "origin": [0.7042, 0, 0.1704], "stance": "standing" }
+  ],
+  "hitBoxes": [
+    { "zone": "pilot", "mins": [1.9, -0.35, -0.1], "maxs": [2.75, 0.35, 0.75] },
+    { "zone": "engine", "mins": [2.69, -0.57, -0.55], "maxs": [3.66, 0.57, 0.62] },
+    { "zone": "elevator", "mins": [-3.86, -2.04, 0.2], "maxs": [-3.15, 2.04, 0.42] },
+    { "zone": "rudder", "mins": [-3.86, -0.1, 0.0], "maxs": [-3.1, 0.1, 1.15] },
+    { "zone": "ailerons", "mins": [1.26, 3.33, 1.35], "maxs": [1.89, 5.12, 1.57] },
+    { "zone": "ailerons", "mins": [1.26, -5.12, 1.35], "maxs": [1.89, -3.33, 1.57] },
+    { "zone": "ailerons", "mins": [0.64, 3.33, -0.35], "maxs": [1.27, 5.12, -0.1] },
+    { "zone": "ailerons", "mins": [0.64, -5.12, -0.35], "maxs": [1.27, -3.33, -0.1] },
+    { "zone": "airframe", "mins": [-3.15, -0.5, -0.47], "maxs": [2.69, 0.5, 0.55] },
+    { "zone": "airframe", "mins": [1.26, -5.12, 1.25], "maxs": [2.86, 5.12, 1.57] },
+    { "zone": "airframe", "mins": [0.6, -5.12, -0.45], "maxs": [2.3, 5.12, -0.12] }
+  ],
+  "parts": [
+    { "name": "wing-left", "model": "wing-left.obj", "break": "left", "pivot": [1.83572, 2.70783, 0.51136],
+      "rest": 1.76076, "radius": 4.80406,
+      "parts": [
+        { "name": "aileron-left", "model": "aileron-left.obj", "driver": "aileron",
+          "pivot": [1.8837, 4.2121, 1.4383], "axis": [0.0257, 0.9997, 0], "travel": [[-1, 18], [1, -18]] },
+        { "name": "aileron-left-2", "model": "aileron-left-2.obj", "driver": "aileron",
+          "pivot": [1.264, 4.2121, -0.2668], "axis": [0.0254, 0.9997, 0], "travel": [[-1, 18], [1, -18]] }
+      ] },
+    { "name": "wing-right", "model": "wing-right.obj", "break": "right",
+      "pivot": [1.83533, -2.70841, 0.51153], "rest": 1.76093, "radius": 4.80399,
+      "parts": [
+        { "name": "aileron-right", "model": "aileron-right.obj", "driver": "aileron",
+          "pivot": [1.8754, -4.2121, 1.4383], "axis": [-0.0111, 0.9999, 0], "travel": [[-1, -18], [1, 18]] },
+        { "name": "aileron-right-2", "model": "aileron-right-2.obj", "driver": "aileron",
+          "pivot": [1.2558, -4.2121, -0.2668], "axis": [-0.011, 0.9999, 0], "travel": [[-1, -18], [1, 18]] }
+      ] },
+    { "name": "tail", "model": "tail.obj", "break": "tail", "pivot": [-2.83637, 0, 0.31759], "rest": 0.63519,
+      "radius": 2.07861,
+      "parts": [
+        { "name": "elevator", "model": "elevator.obj", "driver": "elevator", "pivot": [-3.191, 0, 0.3001],
+          "axis": [0, 1, 0], "travel": [[-1, -25], [1, 25]] },
+        { "name": "rudder", "model": "rudder.obj", "driver": "rudder", "pivot": [-3.1409, 0, 0.5927],
+          "axis": [-0.0002, 0, 1], "travel": [[-1, -25], [1, 25]] }
+      ] },
+    { "name": "wheels", "model": "wheels.obj", "driver": "wheels", "pivot": [2.4342, 0, -1.21525],
+      "axis": [0, 1, 0], "radius": 0.35893 }
+  ]
+}
