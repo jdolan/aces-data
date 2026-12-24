@@ -515,10 +515,12 @@ def places(directory, faces, materials, w, h, max_uv_span=None):
 
     Where faces share texels, the largest keeps them, and what is laid at its place shows on the others
     as its shape: the Camel's lower wing had a patch sewn on it by an edge of its ailerons, and ribs
-    spaced along a span lie slanted on a wing whose texels another part has. So the wings' two surfaces
-    keep theirs over any other part, and where the upper and the lower share them, apart from each
-    other, the upper does, which is how a pilot sees them. A face doubled, facing both ways at one
-    place, is left to the largest. A right-hand part mirrors the left's, triangulated apart from it:
+    spaced along a span lie slanted on a wing whose texels another part has. So the wings' and the tail's
+    two surfaces keep theirs over any other part, the wings' over the tail's, and where a surface's two
+    sides share them, apart from each other, the upper does, or the fin's left, which is how a pilot sees
+    them. A face doubled, facing both ways at one place, takes the side of the nearest single face of the
+    wings, or of the tail, whichever it is of, and the upper where there is none near: pair by pair, the
+    Albatros C.III's tail was weathered in wedges, fanned like a sunburst. A right-hand part mirrors the left's, triangulated apart from it:
     taking turns, the two are mottled in blocks, so it fills only what nothing else covers."""
     def parts(pattern):
         found = load_objs(sorted(o for o in glob.glob(os.path.join(directory, '*.obj'))
@@ -542,13 +544,40 @@ def places(directory, faces, materials, w, h, max_uv_span=None):
         used[u] = True
 
     lay(faces, over=False)
-    for side in ('right', 'left'):
-        wing = parts('wing-' + side)
-        up = wing.N[:, 1] / np.maximum(np.linalg.norm(wing.N, axis=1), 1e-300)
-        lay(subset(wing, np.abs(up) > 0.5), over=True)
-        p, n, m, u = flat(subset(wing, up > 0.5))
-        take = u & (np.linalg.norm(p - pos, axis=-1) > DOUBLED)
+    doubled, upper = np.zeros((h, w), bool), np.zeros((h, w, 3), np.float32)
+    surface = np.zeros((h, w, 3), np.float32)      # the way the part whose surface a texel is faces
+    wings = np.zeros((h, w), bool)                 # whether that part is a wing, else of the tail
+    for name in ('rudder', 'elevator', 'tail', 'wing-right', 'wing-left'):
+        part = parts(name)
+        if not len(part):
+            continue
+        # the way its surfaces face: up for a wing or tailplane, to the side for a fin
+        across = int(np.argmax(np.abs(part.N).sum(0)))
+        facing = part.N[:, across] / np.maximum(np.linalg.norm(part.N, axis=1), 1e-300)
+        lay(subset(part, np.abs(facing) > 0.5), over=True)
+        covered = flat(subset(part, np.abs(facing) > 0.5))[3]
+        surface[covered], wings[covered] = np.eye(3)[across], name.startswith('wing')
+        p, n, m, u = flat(subset(part, facing > 0.5))
+        apart = np.linalg.norm(p - pos, axis=-1) > DOUBLED
+        take = u & apart
         pos[take], nrm[take], mpp[take] = p[take], n[take], m[take]
+        below, _, _, under = flat(subset(part, facing < -0.5))
+        twin = u & under & (np.linalg.norm(p - below, axis=-1) <= DOUBLED) & ~apart
+        doubled = (doubled & ~u) | twin
+        upper[twin] = n[twin]
+
+    single = (np.abs((nrm * surface).sum(-1)) > 0.5) & ~doubled
+    up = np.ones((h, w), bool)
+    for axis in range(3):
+        for of_wings in (False, True):
+            mine = (surface[..., axis] > 0.5) & (wings == of_wings)
+            if not (single & mine).any() or not (doubled & mine).any():
+                continue
+            away, (iy, ix) = ndimage.distance_transform_edt(~(single & mine), return_indices=True)
+            at = doubled & mine & (away < h / 5)
+            up[at] = nrm[iy[at], ix[at], axis] >= 0
+    turned = doubled & (((nrm * upper).sum(-1) >= 0) != up)
+    nrm[turned] = -nrm[turned]
     return pos, nrm, mpp, used
 
 
