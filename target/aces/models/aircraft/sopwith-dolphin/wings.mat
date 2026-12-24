@@ -1,0 +1,8 @@
+{
+	diffusemap aircraft/sopwith-dolphin/wings
+	roughness 2
+	hardness 1
+	specularity 1.5
+	normalmap aircraft/sopwith-dolphin/wings_norm
+	specularmap aircraft/sopwith-dolphin/wings_spec
+}

@@ -1,0 +1,8 @@
+{
+	diffusemap aircraft/sopwith-dolphin/exhaust
+	roughness 2
+	hardness 1
+	specularity 2
+	normalmap aircraft/sopwith-dolphin/exhaust_norm
+	specularmap aircraft/sopwith-dolphin/exhaust_spec
+}

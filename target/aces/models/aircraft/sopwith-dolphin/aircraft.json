@@ -1,0 +1,95 @@
+{
+  // Sopwith 5F.1 Dolphin, Hispano-Suiza 8B, 149 kW (200 hp), mgg8's model (target/aces/docs/models-sopwith-dolphin.txt):
+  // the British fighter of 1918 with back-staggered wings, its pilot's head above the upper wing. Two synchronised
+  // Vickers, and two Lewis on its centre section's frame, aimed up and forward, which fire on the second trigger.
+  // Published: span 9.91 m, length 6.78 m, wing area 24.4 m^2, empty 635 kg, loaded 903 kg, service ceiling
+  // 6,400 m, two hours' endurance and four 25 lb bombs (Robertson, Sopwith: The Man and His Aircraft, as
+  // Wikipedia has it); and 121.5 mph at 10,000 ft, which it reached in 12 min 5 s (historyofwar, which Wikipedia's
+  // 16 min 30 s does not square with). It reached the front in February 1918, with Nos. 19 and 79 Squadrons.
+  // Bombs: four 20 lb Coopers.
+  // Estimated, for Flight to tune: its sea-level speed and climb, above its figures at height; its stall, by its
+  // wing loading; its climbing and never-exceed speeds, its rolls and rates, its g limit, its fuel, its bullets,
+  // and the Lewis guns' angle, as the model holds them: 35 degrees up.
+  "title": "Sopwith Dolphin",
+  "faction": "entente",
+  // Empty 623 kg: its loaded mass less its crew, fuel, bullets and bombs (published: 635 kg empty).
+  "mass": 903,
+  "emptyMass": 623,
+  "crew": 1,
+  "bullets": 900,
+  "bombLoads": [
+    { "bomb": "20lb", "count": 4 }
+  ],
+  "wingArea": 24.4,
+  "bounds": { "mins": [-3.34, -3.34, -1.39], "maxs": [3.34, 3.34, 1.39] },
+  "engine": "hispano-suiza-8be",
+  "power": 149,
+  "fuel": 110,
+  // its wings' incidence to its fuselage, as the model has it: their chord 15.5 degrees nose up as it stands 13.4
+  "incidence": 2.1,
+  "stallSpeed": 22,
+  "maxSpeed": 58,
+  "climbRate": 5.8,
+  "climbSpeed": 33,
+  "ceiling": 6400,
+  "vne": 88,
+  "rollRate": 100,
+  "pitchRate": 90,
+  "yawRate": 42,
+  "gLimit": 6,
+  "crashSpeed": 4,
+  "wheels": [2.2, 0, -1.389],
+  "skid": [-2.77, 0, -0.239],
+  "track": 1.47,
+  "propellers": [
+    { "model": "propeller", "hub": [3.2196, 0, 0.2106], "spin": -1, "radius": 1.433 }
+  ],
+  "guns": [
+    { "gun": "vickers", "muzzle": [2.557, 0.08, 0.779] },
+    { "gun": "vickers", "muzzle": [2.557, -0.08, 0.779] },
+    { "gun": "lewis", "muzzle": [2.608, 0.19, 1.383], "trigger": 2, "direction": [0.819, 0, 0.574] },
+    { "gun": "lewis", "muzzle": [2.608, -0.19, 1.383], "trigger": 2, "direction": [0.819, 0, 0.574] }
+  ],
+  "seats": [ { "origin": [1.5054, 0, 0.402] } ],
+  "hitBoxes": [
+    { "zone": "pilot", "mins": [0.9, -0.3, 0.1], "maxs": [1.75, 0.3, 1.3] },
+    { "zone": "engine", "mins": [1.94, -0.45, -0.4], "maxs": [3.1, 0.45, 0.65] },
+    { "zone": "elevator", "mins": [-3.34, -1.65, 0.2], "maxs": [-2.62, 1.65, 0.42] },
+    { "zone": "rudder", "mins": [-3.34, -0.1, -0.01], "maxs": [-2.6, 0.1, 1.09] },
+    { "zone": "ailerons", "mins": [0.8, 3.07, 0.95], "maxs": [1.31, 4.97, 1.16] },
+    { "zone": "ailerons", "mins": [0.8, -4.97, 0.95], "maxs": [1.31, -3.07, 1.16] },
+    { "zone": "ailerons", "mins": [1.15, 3.07, -0.35], "maxs": [1.63, 4.97, -0.15] },
+    { "zone": "ailerons", "mins": [1.15, -4.97, -0.35], "maxs": [1.63, -3.07, -0.15] },
+    { "zone": "airframe", "mins": [-2.62, -0.39, -0.5], "maxs": [1.94, 0.39, 0.75] },
+    { "zone": "airframe", "mins": [0.8, -4.97, 0.9], "maxs": [2.0, 4.97, 1.16] },
+    { "zone": "airframe", "mins": [1.15, -4.97, -0.47], "maxs": [2.49, 4.97, -0.12] }
+  ],
+  "parts": [
+    { "name": "wing-left", "model": "wing-left.obj", "break": "left", "pivot": [1.72769, 2.40402, 0.32888],
+      "rest": 1.40608, "radius": 4.2202,
+      "parts": [
+        { "name": "aileron-left", "model": "aileron-left.obj", "driver": "aileron",
+          "pivot": [1.3078, 4.0146, 1.0628], "axis": [-0.0038, 1, 0], "travel": [[-1, 18], [1, -18]] },
+        { "name": "aileron-left-2", "model": "aileron-left-2.obj", "driver": "aileron",
+          "pivot": [1.6283, 4.0146, -0.242], "axis": [-0.004, 1, 0], "travel": [[-1, 18], [1, -18]] }
+      ] },
+    { "name": "wing-right", "model": "wing-right.obj", "break": "right",
+      "pivot": [1.72768, -2.40403, 0.32892], "rest": 1.40612, "radius": 4.2202,
+      "parts": [
+        { "name": "aileron-right", "model": "aileron-right.obj", "driver": "aileron",
+          "pivot": [1.308, -4.0146, 1.0628], "axis": [0.0031, 1, 0], "travel": [[-1, -18], [1, 18]] },
+        { "name": "aileron-right-2", "model": "aileron-right-2.obj", "driver": "aileron",
+          "pivot": [1.6286, -4.0146, -0.242], "axis": [0.0033, 1, 0], "travel": [[-1, -18], [1, 18]] }
+      ] },
+    { "name": "tail", "model": "tail.obj", "break": "tail", "pivot": [-2.35769, 0, 0.31014], "rest": 0.54874,
+      "radius": 1.67422,
+      "parts": [
+        { "name": "elevator", "model": "elevator.obj", "driver": "elevator", "pivot": [-2.6242, 0, 0.3079],
+          "axis": [0, 1, 0], "travel": [[-1, -25], [1, 25]] },
+        { "name": "rudder", "model": "rudder.obj", "driver": "rudder", "pivot": [-2.7022, 0, 0.5389],
+          "axis": [-0.0001, 0, 1], "travel": [[-1, -25], [1, 25]] }
+      ] },
+    { "name": "wheels", "model": "wheels.obj", "driver": "wheels", "pivot": [2.20335, 0, -1.043],
+      "axis": [0, 1, 0], "radius": 0.35406 }
+  ]
+}
