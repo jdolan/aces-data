@@ -430,12 +430,15 @@ def skin_faces(faces, spec):
 
 
 def check_uvs(faces, spec, skin, w, h):
-    """The source's UVs must be the shipped model's: compare the texels each uses."""
+    """The source's UVs must be the shipped model's: compare the texels each uses. A skin whose recipe
+    says `rewooded`, some of whose faces rewood.py has moved onto shared woods, is used by the shipped
+    model for less than by its source, and its OBJs' texels need only lie within the source's."""
     material = spec['material']
     obj = am.rasterize(skin_faces(faces, spec), w, h)[3] > 0
     src = skin.label >= 0
-    iou = (src & obj).sum() / max((src | obj).sum(), 1)
-    print('%s: source and OBJ UVs overlap, IoU %.3f' % (material, iou))
+    of = obj if spec.get('rewooded') else src | obj
+    iou = (src & obj).sum() / max(of.sum(), 1)
+    print('%s: source and OBJ UVs overlap, %.3f' % (material, iou))
     if iou < 0.95:
         fail('%s: the source model\'s UVs are not the OBJ\'s (IoU %.3f); check FILES and DROPS'
              % (material, iou))
