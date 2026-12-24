@@ -45,7 +45,6 @@ SKINS = {
     'alloy': skin('alloy', 'fittings'),
     'brass': skin('brass', 'fittings'),
     'exhaust': skin('exhaust', 'fittings'),
-    'gun': skin('gun', 'gunmetal'),
 }
 
 MATERIALS = [

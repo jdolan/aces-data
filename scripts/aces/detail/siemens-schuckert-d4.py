@@ -17,6 +17,5 @@ SKINS = {
     'fuselage': dict(classes=from_surfaces(), positional=False, oil=0.35, grain=3.0),
     'engine': dict(classes=['iron', ('lacquer', dict(surf='prop'))], positional=False, oil=0.0,
                    regions=[dict(rect=(0, 0, 1790, 2048), oil=0.9)]),
-    'spandau': dict(classes=['blued'], positional=False, machining=2.0),
     'coaming': COAMING,
 }

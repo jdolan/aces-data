@@ -61,3 +61,7 @@ in its coordinates and materials, and the airframe is the same less them: the sc
 for face, before it writes either. Run in the data's checkout, with Q its path, after acparts.py and
 acwheels.py:
     python3 $Q/scripts/aces/acbreak.py WORK fokker-d8
+
+The Spandaus are the Albatros D.III's, slotted jacket and breech, set at this aircraft's muzzles by
+scripts/aces/acborrow.py, after its surface maps, in place of its two guns, a flat black. They draw the
+D.III's textures and are under its licence, models-albatros-d3.license.txt.

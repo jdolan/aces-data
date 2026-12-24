@@ -175,3 +175,8 @@ that every livery shares, and a specular map: a PNG whose rgb is the specular co
 whose alpha is the gloss, which the engine reads as a scale of the material's specularity, so that each
 class shines with a highlight of its own. Its Oberursel rotary throws its castor oil aft along the
 fuselage; its gun is blued.
+
+The Spandaus are the Albatros D.III's, slotted jacket and breech, set at this aircraft's muzzles by
+scripts/aces/acborrow.py, after its surface maps, in place of its gun, a flat tube and box. They draw the
+D.III's textures and are under its licence, models-albatros-d3.license.txt. The muzzle is at 3.35, forward of
+the old gun's 3.16, so that the longer gun's breech stays where it was.

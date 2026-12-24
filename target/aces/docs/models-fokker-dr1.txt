@@ -191,3 +191,7 @@ part is padded out into the white ground, whose fringe showed as a zipper down t
 fuselage and rudder are drawn anew (scripts/aces/markings.py). The liveries are then bled out past their faces
 (scripts/aces/acbleed.py fokker-dr1 dr1, after acdetail.py builds them), the underwing crosses in dr1trans drawn anew (crosses.py), and
 the wings' shared patches are weathered without what is placed by position (the detail recipe's placed=0).
+
+The Spandaus are the Albatros D.III's, slotted jacket and breech, set at this aircraft's muzzles by
+scripts/aces/acborrow.py, after its surface maps, in place of its two guns, a bare cage. They draw the D.III's
+textures and are under its licence, models-albatros-d3.license.txt.

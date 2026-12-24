@@ -27,5 +27,4 @@ SKINS = {
     'alloy': plain('aluminium'),
     'brass': plain('brass'),
     'exhaust': plain('exhaust'),
-    'gun': plain('blued'),
 }

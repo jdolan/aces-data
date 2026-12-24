@@ -272,3 +272,7 @@ Sh.III, a rotary whose crankcase and propeller turn apart, throws its castor oil
 Its wings have UVs of their own (acunwrap.py), laid by place; the fuselage, engine and guns are palettes
 (surfaces/siemens-schuckert-d4.py's REGIONS), laid in the texture. The propeller wears the engine's
 texture.
+
+The Spandaus are the Albatros D.III's, slotted jacket and breech, set at this aircraft's muzzles by
+scripts/aces/acborrow.py, after its surface maps, in place of its two guns, a flat black. They draw the
+D.III's textures and are under its licence, models-albatros-d3.license.txt.
