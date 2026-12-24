@@ -61,28 +61,28 @@
     { "zone": "airframe", "mins": [0.57, -4.32, -0.39], "maxs": [2.12, 4.32, 0.1] }
   ],
   "parts": [
-    { "name": "wing-left", "model": "wing-left.obj", "break": "left", "pivot": [1.65238, 2.3304, 0.56537],
-      "rest": 1.66847, "radius": 2.43618,
+    { "name": "wing-left", "model": "wing-left.obj", "break": "left", "pivot": [1.64762, 2.36516, 0.5684],
+      "rest": 1.6715, "radius": 2.46375,
       "parts": [
         { "name": "aileron-left", "model": "aileron-left.obj", "driver": "aileron",
-          "pivot": [1.9015, 3.7164, 1.3419], "axis": [-0.0083, 1, 0], "travel": [[-1, 18], [1, -18]] },
+          "pivot": [1.5311, 3.7164, 1.3213], "axis": [-0.0046, 1, 0], "travel": [[-1, 18], [1, -18]] },
         { "name": "aileron-left-2", "model": "aileron-left-2.obj", "driver": "aileron",
-          "pivot": [1.4992, 3.544, -0.0597], "axis": [0.0122, 0.9999, 0], "travel": [[-1, 18], [1, -18]] }
+          "pivot": [1.1461, 3.544, -0.0026], "axis": [-0.004, 1, 0], "travel": [[-1, 18], [1, -18]] }
       ] },
     { "name": "wing-right", "model": "wing-right.obj", "break": "right",
-      "pivot": [1.65237, -2.33028, 0.56536], "rest": 1.66846, "radius": 2.43609,
+      "pivot": [1.64763, -2.36522, 0.56842], "rest": 1.67152, "radius": 2.46381,
       "parts": [
         { "name": "aileron-right", "model": "aileron-right.obj", "driver": "aileron",
-          "pivot": [1.9209, -3.7164, 1.3419], "axis": [-0.0295, 0.9996, 0], "travel": [[-1, -18], [1, 18]] },
+          "pivot": [1.5314, -3.7164, 1.3213], "axis": [0.0026, 1, 0], "travel": [[-1, -18], [1, 18]] },
         { "name": "aileron-right-2", "model": "aileron-right-2.obj", "driver": "aileron",
-          "pivot": [1.4994, -3.544, -0.0597], "axis": [-0.0108, 0.9999, 0], "travel": [[-1, -18], [1, 18]] }
+          "pivot": [1.1465, -3.544, -0.0026], "axis": [0.0028, 1, 0], "travel": [[-1, -18], [1, 18]] }
       ] },
     { "name": "tail", "model": "tail.obj", "break": "tail", "pivot": [-2.03198, 0, 0.37158], "rest": 0.63958,
       "radius": 1.64619,
       "parts": [
         { "name": "elevator", "model": "elevator.obj", "driver": "elevator", "pivot": [-2.3354, 0, 0.4072],
           "axis": [0, 1, 0], "travel": [[-1, -25], [1, 25]] },
-        { "name": "rudder", "model": "rudder.obj", "driver": "rudder", "pivot": [-2.3006, 0.0001, 0.5857],
+        { "name": "rudder", "model": "rudder.obj", "driver": "rudder", "pivot": [-2.3006, 0, 0.5857],
           "axis": [0.0001, 0, 1], "travel": [[-1, -25], [1, 25]] }
       ] },
     { "name": "wheels", "model": "wheels.obj", "driver": "wheels", "pivot": [2.1344, 0, -1.0766],

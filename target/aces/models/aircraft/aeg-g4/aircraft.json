@@ -82,19 +82,19 @@
     { "zone": "airframe", "mins": [0.78, -9.2, -0.86], "maxs": [3.39, 9.2, 1.92] }
   ],
   "parts": [
-    { "name": "wing-left", "model": "wing-left.obj", "break": "left", "pivot": [2.09211, 3.87085, 0.42142],
-      "rest": 1.97762, "radius": 5.00984,
+    { "name": "wing-left", "model": "wing-left.obj", "break": "left", "pivot": [2.09186, 3.87165, 0.42205],
+      "rest": 1.97825, "radius": 5.00888,
       "parts": [
         { "name": "aileron-left", "model": "aileron-left.obj", "driver": "aileron",
-          "pivot": [1.3422, 7.3891, 1.6465], "axis": [-0.0042, 1, 0], "travel": [[-1, 18], [1, -18]] },
+          "pivot": [1.3405, 7.4024, 1.6415], "axis": [-0.006, 1, 0], "travel": [[-1, 18], [1, -18]] },
         { "name": "wheels-left", "model": "wheels-left.obj", "driver": "wheels",
           "pivot": [2.7531, 0, -1.5201], "axis": [0, 1, 0], "radius": 0.41569 }
       ] },
     { "name": "wing-right", "model": "wing-right.obj", "break": "right",
-      "pivot": [2.09208, -3.87054, 0.42124], "rest": 1.97744, "radius": 5.01018,
+      "pivot": [2.09182, -3.87134, 0.42187], "rest": 1.97807, "radius": 5.00921,
       "parts": [
         { "name": "aileron-right", "model": "aileron-right.obj", "driver": "aileron",
-          "pivot": [1.3413, -7.3891, 1.6465], "axis": [0.0058, 1, 0], "travel": [[-1, -18], [1, 18]] },
+          "pivot": [1.3409, -7.4024, 1.6415], "axis": [0.0053, 1, 0], "travel": [[-1, -18], [1, 18]] },
         { "name": "wheels-right", "model": "wheels-right.obj", "driver": "wheels",
           "pivot": [2.7531, 0, -1.5201], "axis": [0, 1, 0], "radius": 0.41569 }
       ] },
