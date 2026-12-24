@@ -1487,28 +1487,120 @@
 	"angle" "259"
 }
 
+// The machine guns along the front, by scripts/aces/nestline.py
+{
+	"classname" "func_machine_gun_nest_team1"
+	"origin" "-7627 1708 2050"
+	"angle" "79"
+}
+{
+	"classname" "func_machine_gun_nest_team1"
+	"origin" "-5026 1616 2050"
+	"angle" "107"
+}
+{
+	"classname" "func_machine_gun_nest_team1"
+	"origin" "-2094 2178 2050"
+	"angle" "112"
+}
+{
+	"classname" "func_machine_gun_nest_team1"
+	"origin" "1361 931 2050"
+	"angle" "68"
+}
+{
+	"classname" "func_machine_gun_nest_team1"
+	"origin" "4566 97 2050"
+	"angle" "79"
+}
+{
+	"classname" "func_machine_gun_nest_team1"
+	"origin" "7586 -846 2050"
+	"angle" "66"
+}
+{
+	"classname" "func_machine_gun_nest_team2"
+	"origin" "-7285 2396 2050"
+	"angle" "270"
+}
+{
+	"classname" "func_machine_gun_nest_team2"
+	"origin" "-4238 2770 2050"
+	"angle" "270"
+}
+{
+	"classname" "func_machine_gun_nest_team2"
+	"origin" "-2051 2993 2050"
+	"angle" "270"
+}
+{
+	"classname" "func_machine_gun_nest_team2"
+	"origin" "2008 1760 2050"
+	"angle" "246"
+}
+{
+	"classname" "func_machine_gun_nest_team2"
+	"origin" "5732 559 2050"
+	"angle" "246"
+}
+{
+	"classname" "func_machine_gun_nest_team2"
+	"origin" "8857 -574 2050"
+	"angle" "246"
+}
+// The end of the machine guns along the front
+
 // Raids.
 
 {
 	"classname" "info_waypoint"
+	"targetname" "raid_f1_via0"
+	"target" "raid_f1_front"
+	"origin" "5900 -2000 1299"
+	"spawnflags" "0"
+}
+{
+	"classname" "info_waypoint"
 	"targetname" "raid_f1_front"
-	"target" "raid_f1_target"
-	"origin" "-1892 -2255 1800"
+	"target" "raid_f1_out0"
+	"origin" "5995 210 1306"
 	"spawnflags" "2"
+	"wait" "60"
 	"points" "5"
 }
 {
 	"classname" "info_waypoint"
-	"targetname" "raid_f1_target"
-	"origin" "1665 3455 1500"
+	"targetname" "raid_f1_out0"
+	"target" "raid_f1_bomb"
+	"origin" "5700 2800 1269"
+	"spawnflags" "0"
+}
+{
+	"classname" "info_waypoint"
+	"targetname" "raid_f1_bomb"
+	"target" "raid_f1_back0"
+	"origin" "4415 4655 1750"
 	"spawnflags" "1"
 	"radius" "300"
 }
 {
+	"classname" "info_waypoint"
+	"targetname" "raid_f1_back0"
+	"target" "raid_f1_back1"
+	"origin" "5700 2800 1269"
+	"spawnflags" "0"
+}
+{
+	"classname" "info_waypoint"
+	"targetname" "raid_f1_back1"
+	"origin" "5900 -2000 1299"
+	"spawnflags" "0"
+}
+{
 	"classname" "info_flight"
-	"name" "the raid from Casoni"
+	"name" "the Breguet 14 sortie from Casoni"
 	"aerodrome" "Casoni"
-	"target" "raid_f1_front"
+	"target" "raid_f1_via0"
 	"aircraft" "breguet-14"
 	"count" "2"
 	"delay" "90"
@@ -1516,24 +1608,53 @@
 }
 {
 	"classname" "info_waypoint"
+	"targetname" "raid_f2_via0"
+	"target" "raid_f2_front"
+	"origin" "5900 -2000 1299"
+	"spawnflags" "0"
+}
+{
+	"classname" "info_waypoint"
 	"targetname" "raid_f2_front"
-	"target" "raid_f2_target"
-	"origin" "4562 -3632 1800"
+	"target" "raid_f2_out0"
+	"origin" "5995 210 1306"
 	"spawnflags" "2"
+	"wait" "60"
 	"points" "5"
 }
 {
 	"classname" "info_waypoint"
-	"targetname" "raid_f2_target"
-	"origin" "7025 1935 1500"
+	"targetname" "raid_f2_out0"
+	"target" "raid_f2_bomb"
+	"origin" "5700 2800 1269"
+	"spawnflags" "0"
+}
+{
+	"classname" "info_waypoint"
+	"targetname" "raid_f2_bomb"
+	"target" "raid_f2_back0"
+	"origin" "4415 4655 1750"
 	"spawnflags" "1"
 	"radius" "300"
 }
 {
+	"classname" "info_waypoint"
+	"targetname" "raid_f2_back0"
+	"target" "raid_f2_back1"
+	"origin" "5700 2800 1269"
+	"spawnflags" "0"
+}
+{
+	"classname" "info_waypoint"
+	"targetname" "raid_f2_back1"
+	"origin" "5900 -2000 1299"
+	"spawnflags" "0"
+}
+{
 	"classname" "info_flight"
-	"name" "the raid from Asolo"
+	"name" "the Handley Page sortie from Asolo"
 	"aerodrome" "Asolo"
-	"target" "raid_f2_front"
+	"target" "raid_f2_via0"
 	"aircraft" "handley-page-o400"
 	"count" "2"
 	"delay" "90"
@@ -1541,24 +1662,39 @@
 }
 {
 	"classname" "info_waypoint"
+	"targetname" "raid_f3_via0"
+	"target" "raid_f3_front"
+	"origin" "5900 -2000 1299"
+	"spawnflags" "0"
+}
+{
+	"classname" "info_waypoint"
 	"targetname" "raid_f3_front"
-	"target" "raid_f3_target"
-	"origin" "8012 -3082 1800"
+	"target" "raid_f3_bomb"
+	"origin" "5995 210 1306"
 	"spawnflags" "2"
+	"wait" "60"
 	"points" "5"
 }
 {
 	"classname" "info_waypoint"
-	"targetname" "raid_f3_target"
-	"origin" "7025 1935 1500"
+	"targetname" "raid_f3_bomb"
+	"target" "raid_f3_back0"
+	"origin" "7025 1935 1665"
 	"spawnflags" "1"
 	"radius" "300"
 }
 {
+	"classname" "info_waypoint"
+	"targetname" "raid_f3_back0"
+	"origin" "5900 -2000 1299"
+	"spawnflags" "0"
+}
+{
 	"classname" "info_flight"
-	"name" "the raid from Cornuda"
+	"name" "the Caproni sortie from Cornuda"
 	"aerodrome" "Cornuda"
-	"target" "raid_f3_front"
+	"target" "raid_f3_via0"
 	"aircraft" "caproni-ca3"
 	"count" "2"
 	"delay" "90"
@@ -1566,24 +1702,39 @@
 }
 {
 	"classname" "info_waypoint"
+	"targetname" "raid_f4_via0"
+	"target" "raid_f4_front"
+	"origin" "5900 -2000 1299"
+	"spawnflags" "0"
+}
+{
+	"classname" "info_waypoint"
 	"targetname" "raid_f4_front"
-	"target" "raid_f4_target"
-	"origin" "2270 630 1800"
+	"target" "raid_f4_bomb"
+	"origin" "5995 210 1306"
 	"spawnflags" "2"
+	"wait" "60"
 	"points" "5"
 }
 {
 	"classname" "info_waypoint"
-	"targetname" "raid_f4_target"
-	"origin" "1665 3455 1500"
+	"targetname" "raid_f4_bomb"
+	"target" "raid_f4_back0"
+	"origin" "7025 1935 1665"
 	"spawnflags" "1"
 	"radius" "300"
 }
 {
+	"classname" "info_waypoint"
+	"targetname" "raid_f4_back0"
+	"origin" "5900 -2000 1299"
+	"spawnflags" "0"
+}
+{
 	"classname" "info_flight"
-	"name" "the raid from Cavaso"
+	"name" "the Breguet 14 sortie from Cavaso"
 	"aerodrome" "Cavaso"
-	"target" "raid_f4_front"
+	"target" "raid_f4_via0"
 	"aircraft" "breguet-14"
 	"count" "2"
 	"delay" "90"
@@ -1591,49 +1742,53 @@
 }
 {
 	"classname" "info_waypoint"
-	"targetname" "raid_g1_front"
-	"target" "raid_g1_target"
-	"origin" "-400 3527 1800"
-	"spawnflags" "2"
-	"points" "5"
-}
-{
-	"classname" "info_waypoint"
-	"targetname" "raid_g1_target"
-	"origin" "2875 -2195 1500"
-	"spawnflags" "1"
-	"radius" "300"
-}
-{
-	"classname" "info_flight"
-	"name" "the raid from Feltre"
-	"aerodrome" "Feltre"
-	"target" "raid_g1_front"
-	"aircraft" "gotha-g5"
-	"count" "2"
-	"delay" "90"
-	"respawn" "300"
+	"targetname" "raid_g2_via0"
+	"target" "raid_g2_front"
+	"origin" "5700 2800 1269"
+	"spawnflags" "0"
 }
 {
 	"classname" "info_waypoint"
 	"targetname" "raid_g2_front"
-	"target" "raid_g2_target"
-	"origin" "3645 1230 1800"
+	"target" "raid_g2_out0"
+	"origin" "5995 210 1306"
 	"spawnflags" "2"
+	"wait" "60"
 	"points" "5"
 }
 {
 	"classname" "info_waypoint"
-	"targetname" "raid_g2_target"
-	"origin" "2875 -2195 1500"
+	"targetname" "raid_g2_out0"
+	"target" "raid_g2_bomb"
+	"origin" "5900 -2000 1299"
+	"spawnflags" "0"
+}
+{
+	"classname" "info_waypoint"
+	"targetname" "raid_g2_bomb"
+	"target" "raid_g2_back0"
+	"origin" "-5450 -7965 1657"
 	"spawnflags" "1"
 	"radius" "300"
 }
 {
+	"classname" "info_waypoint"
+	"targetname" "raid_g2_back0"
+	"target" "raid_g2_back1"
+	"origin" "5900 -2000 1299"
+	"spawnflags" "0"
+}
+{
+	"classname" "info_waypoint"
+	"targetname" "raid_g2_back1"
+	"origin" "5700 2800 1269"
+	"spawnflags" "0"
+}
+{
 	"classname" "info_flight"
-	"name" "the raid from Quero"
+	"name" "the Gotha G.V sortie from Quero"
 	"aerodrome" "Quero"
-	"target" "raid_g2_front"
+	"target" "raid_g2_via0"
 	"aircraft" "gotha-g5"
 	"count" "2"
 	"delay" "90"
@@ -1642,21 +1797,29 @@
 {
 	"classname" "info_waypoint"
 	"targetname" "raid_g3_front"
-	"target" "raid_g3_target"
-	"origin" "4950 -130 1800"
+	"target" "raid_g3_bomb"
+	"origin" "5995 210 1306"
 	"spawnflags" "2"
+	"wait" "60"
 	"points" "5"
 }
 {
 	"classname" "info_waypoint"
-	"targetname" "raid_g3_target"
-	"origin" "2875 -2195 1500"
+	"targetname" "raid_g3_bomb"
+	"target" "raid_g3_back0"
+	"origin" "2875 -2195 1707"
 	"spawnflags" "1"
 	"radius" "300"
 }
 {
+	"classname" "info_waypoint"
+	"targetname" "raid_g3_back0"
+	"origin" "5900 -2000 1299"
+	"spawnflags" "0"
+}
+{
 	"classname" "info_flight"
-	"name" "the raid from Segusino"
+	"name" "the Albatros C.III sortie from Segusino"
 	"aerodrome" "Segusino"
 	"target" "raid_g3_front"
 	"aircraft" "albatros-c3"
@@ -1664,32 +1827,6 @@
 	"delay" "90"
 	"respawn" "300"
 }
-{
-	"classname" "info_waypoint"
-	"targetname" "raid_g4_front"
-	"target" "raid_g4_target"
-	"origin" "2270 630 1800"
-	"spawnflags" "2"
-	"points" "5"
-}
-{
-	"classname" "info_waypoint"
-	"targetname" "raid_g4_target"
-	"origin" "2875 -2195 1500"
-	"spawnflags" "1"
-	"radius" "300"
-}
-{
-	"classname" "info_flight"
-	"name" "the raid from Alano"
-	"aerodrome" "Alano"
-	"target" "raid_g4_front"
-	"aircraft" "gotha-g5"
-	"count" "2"
-	"delay" "90"
-	"respawn" "300"
-}
-
 {
 	"intensity" "1.4"
 	"color" "1 0.95 0.85"
@@ -1984,66 +2121,3 @@
 	"origin" "0 0 2000"
 	"classname" "misc_grass"
 }
-
-// The machine guns along the front, by scripts/aces/nestline.py
-{
-	"classname" "func_machine_gun_nest_team1"
-	"origin" "-7627 1708 2050"
-	"angle" "79"
-}
-{
-	"classname" "func_machine_gun_nest_team1"
-	"origin" "-5026 1616 2050"
-	"angle" "107"
-}
-{
-	"classname" "func_machine_gun_nest_team1"
-	"origin" "-2094 2178 2050"
-	"angle" "112"
-}
-{
-	"classname" "func_machine_gun_nest_team1"
-	"origin" "1361 931 2050"
-	"angle" "68"
-}
-{
-	"classname" "func_machine_gun_nest_team1"
-	"origin" "4566 97 2050"
-	"angle" "79"
-}
-{
-	"classname" "func_machine_gun_nest_team1"
-	"origin" "7586 -846 2050"
-	"angle" "66"
-}
-{
-	"classname" "func_machine_gun_nest_team2"
-	"origin" "-7285 2396 2050"
-	"angle" "270"
-}
-{
-	"classname" "func_machine_gun_nest_team2"
-	"origin" "-4238 2770 2050"
-	"angle" "270"
-}
-{
-	"classname" "func_machine_gun_nest_team2"
-	"origin" "-2051 2993 2050"
-	"angle" "270"
-}
-{
-	"classname" "func_machine_gun_nest_team2"
-	"origin" "2008 1760 2050"
-	"angle" "246"
-}
-{
-	"classname" "func_machine_gun_nest_team2"
-	"origin" "5732 559 2050"
-	"angle" "246"
-}
-{
-	"classname" "func_machine_gun_nest_team2"
-	"origin" "8857 -574 2050"
-	"angle" "246"
-}
-// The end of the machine guns along the front

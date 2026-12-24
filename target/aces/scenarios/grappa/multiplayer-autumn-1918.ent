@@ -239,6 +239,7 @@ The first team to 40 objective points wins. Kills count toward your score, not t
 	"angle" "247"
 }
 
+
 // Ground fields, from the part _aerodromes.
 
 {
@@ -1056,6 +1057,7 @@ The first team to 40 objective points wins. Kills count toward your score, not t
 	"angle" "270"
 }
 
+
 {
 	"classname" "info_waypoint"
 	"targetname" "ca_via0"
@@ -1237,6 +1239,7 @@ The first team to 40 objective points wins. Kills count toward your score, not t
 	"delay" "210"
 	"respawn" "300"
 }
+
 
 // Imported from the parts that the scenario editor offers: the sun, the trees and the grass. They are this scenario's own.
 
@@ -1952,6 +1955,7 @@ The first team to 40 objective points wins. Kills count toward your score, not t
 	"team" "fener_heavy_battery"
 	"origin" "5208 199 742"
 }
+
 
 {
 	"classname" "func_flak_team1"
