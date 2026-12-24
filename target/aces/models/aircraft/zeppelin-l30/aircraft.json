@@ -52,19 +52,20 @@
     { "gun": "parabellum", "muzzle": [70.3, 0, 12.22], "bearing": [0, 180], "elevation": [3, 85],
       "weapon": "gun.obj", "post": "post.obj", "tip": [1.213, 0, 0.1], "pivot": [0.179, -0.001, 0.076], "hang": [-20, -30],
       "hitBoxes": [ { "mins": [69.6, -0.45, 11.1], "maxs": [70.9, 0.45, 12.9] } ] },
-    { "gun": "parabellum", "muzzle": [-98.75, 0, 0.45], "bearing": [100, 180], "elevation": [-35, 35],
+    { "gun": "parabellum", "muzzle": [-98.2, 0, 0.45], "bearing": [100, 180], "elevation": [-35, 35],
       "weapon": "gun.obj", "post": "post.obj", "tip": [1.213, 0, 0.1], "pivot": [0.179, -0.001, 0.076], "hang": [-20, 30],
-      "hitBoxes": [ { "mins": [-99.0, -0.6, -0.7], "maxs": [-98.0, 0.6, 0.9] } ] },
+      "hitBoxes": [ { "mins": [-98.6, -0.6, -0.7], "maxs": [-97.4, 0.6, 0.9] } ] },
     { "gun": "parabellum", "muzzle": [-62.2, 0, -12.35], "bearing": [45, 135], "elevation": [-45, -3],
       "weapon": "gun.obj", "post": "post.obj", "tip": [1.213, 0, 0.1], "pivot": [0.179, -0.001, 0.076], "hang": [-20, 30],
-      "hitBoxes": [ { "mins": [-62.6, -0.45, -13.0], "maxs": [-61.6, 0.45, -11.97] } ] }
+      "hitBoxes": [ { "mins": [-62.5, -0.45, -13.25], "maxs": [-61.5, 0.45, -12.2] } ] }
   ],
   "seats": [
     // the helmsman, in the forward car
     { "origin": [59.15, 0, -15.47] },
     { "origin": [70.0, 0, 11.57], "stance": "standing" },
-    { "origin": [-98.6, 0, -0.2], "stance": "standing" },
-    { "origin": [-62.0, 0, -13.0], "stance": "standing" }
+    { "origin": [-98.0, 0, -0.2], "stance": "standing" },
+    // in the after car's hatch, to his chest
+    { "origin": [-62.0, 0, -13.73], "stance": "standing" }
   ],
   "hitBoxes": [
     { "zone": "pilot", "mins": [58.7, -0.5, -15.9], "maxs": [59.7, 0.5, -14.4] },
