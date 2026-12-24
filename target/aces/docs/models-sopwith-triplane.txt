@@ -280,3 +280,7 @@ had three, raised strips 0.47, 0.73 and 0.99 m off the centre line, where the ta
 and 0.83 m off it, so none went on from a tailplane rib. The inner two of each half are moved onto the
 tailplane's 0.55 and 0.83 m, measured from tail.obj, and the outer one, which no tailplane rib meets (the
 tailplane's tip is a fairing), is taken away: 362 faces. Run it again after a fresh conversion.
+
+The source spins the propeller and rotary about a point 27 mm under the middle of the engine and cowl, and
+draws the boss and the blades each about a point of its own. scripts/aces/aircraft/sopwith-triplane/
+centre_hub.py raises the hub to the engine's middle and centres the engine, the boss and the blades on it.

@@ -34,7 +34,7 @@
   "skid": [-2.559, 0, -0.289],
   "track": 1.71,
   "propellers": [
-    { "model": "propeller", "hub": [2.862, -0.038, -0.163], "spin": 1, "radius": 1.22 }
+    { "model": "propeller", "hub": [2.862, -0.043, -0.133], "spin": 1, "radius": 1.22 }
   ],
   "guns": [
     { "gun": "vickers", "muzzle": [2.275, -0.029, 0.454] }
