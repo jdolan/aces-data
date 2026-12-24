@@ -12,7 +12,7 @@
 	games aces
 	gameplay team_deathmatch
 	num_teams 2
-	max_clients 16
+	max_clients 48
 }
 {
 	tier 1916
@@ -28,4 +28,9 @@
 	tier 1916
 	name cappy
 	scenario campaign-britain-1916-09-26
+}
+{
+	tier 1918
+	name cappy
+	scenario campaign-britain-1918-04-21
 }
