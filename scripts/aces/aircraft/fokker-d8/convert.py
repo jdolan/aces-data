@@ -4,7 +4,8 @@ Converts the Fokker D.VIII, Jonpupu's "Fokker D8" (Sketchfab, exported from Blen
 expects of an aircraft: the airframe as fokker-d8.obj, its ailerons, elevator and rudder as parts of
 their own with their parts in aircraft.json, its propeller as propeller.obj and the rotary engine that
 turns with it as propeller-hub.obj, a .mat for each material, its clean skins, and a model.cfg. It
-keeps ac2obj.py's OBJ conventions (see there). Nothing is decimated or left out.
+keeps ac2obj.py's OBJ conventions (see there). Nothing is decimated, and nothing left out but the tub and the
+seat that close off the model's cockpit under its rim.
 
 The model has no paint and no cockpit. ROLES says what each of its objects is, by its name, and ROLE
 how each is painted: the factory finish of the E.V's of August 1918, the fuselage and tail in five-colour
@@ -13,10 +14,10 @@ printed fabric, the cowling and upper decking olive, the plywood wing streaked d
 texel one place on the model (acatlas.py), and painted for its place. The liveries are painted over
 these clean skins by acdetail.py, from scripts/aces/liveries/fokker-d8.py.
 
-The cockpit is the Fokker Dr.I's, FlightGear's, taken out of the shipped fokker-dr1.obj: its tube frame,
-floor, walls, seat, controls and instruments, which suit the D.VIII, built on the same kind of welded
-steel fuselage. The D.VIII's fuselage is a single skin, so about the cockpit it is lined with a copy of
-itself facing inward.
+The cockpit's seat, controls and instruments are the Fokker Dr.I's, FlightGear's, taken out of the shipped
+fokker-dr1.obj and stood on this aircraft's floor. The floor, the firewall and the welded tubes about them are
+built to this fuselage's own section. The D.VIII's fuselage is a single skin, so about the cockpit it is lined
+with a copy of itself facing inward. No part of the cockpit may come out through the skin, which is checked.
 
 The model is y up, nose toward +z, +x the left wing, its centre line at x = 0.61, and a little small:
 SCALE brings its span to 8.26 m (published 8.34) and its length to 5.94 m (published 5.86).
@@ -37,6 +38,7 @@ DATA = os.path.dirname(os.path.dirname(SCRIPTS))                    # this aces-
 
 sys.path.insert(0, SCRIPTS)
 import acjson
+import woods
 from acatlas import (Tri, atlas, bake, components, fail, fmt, lattice_noise, mottle, part_list, points, prove,
                      save_jpeg, write_mat, write_obj)
 
@@ -87,7 +89,7 @@ ROLE = {
     'wing': ('wings', 'plywood', 'wing'),
     'wing fitting': ('wings', 'plywood', 'wing'),
     'aileron': ('wings', 'ribbed', 'wing'),
-    'fuselage': ('fuselage', 'fabric', 'lozenge'),
+    'fuselage': ('fabric', 'fabric', 'lozenge'),
     'cowl': ('fuselage', 'metal', OLIVE),
     'decking': ('fuselage', 'fabric', OLIVE),
     'firewall': ('fuselage', 'metal', OLIVE),
@@ -96,7 +98,7 @@ ROLE = {
     'axle wing': ('fuselage', 'strut', OLIVE),
     'axle': ('fuselage', 'fittings', FITTING),
     'fitting': ('fuselage', 'fittings', FITTING),
-    'skid': ('fuselage', 'strut', 'wood'),
+    'skid': ('woods/spruce', 'strut', None),
     'rim': ('fuselage', 'interior', LEATHER),
     'tyre': ('fuselage', 'tyre', TYRE),
     'wheel cover': ('fuselage', 'fabric', OLIVE),
@@ -119,7 +121,9 @@ ROLE = {
 SKINS = {
     'wings': dict(size=(2048, 2048), margin=6, classes=['plywood', 'ribbed']),
     'fuselage': dict(size=(2048, 2048), margin=4, classes=['fabric', 'metal', 'strut', 'fittings', 'tyre', 'interior']),
-    'tail': dict(size=(1024, 1024), margin=4, classes=['ribbed']),
+    # the printed fabric has a skin of its own, so that its polygons' edges have the texels
+    'fabric': dict(size=(2048, 2048), margin=4, classes=['fabric']),
+    'tail': dict(size=(2048, 2048), margin=4, classes=['ribbed']),
     'propeller': dict(size=(1024, 1024), margin=6, classes=['prop', 'fittings']),
     'iron': dict(size=(16, 16), margin=0, classes=['fittings'], point=True),
     'alloy': dict(size=(16, 16), margin=0, classes=['fittings'], point=True),
@@ -150,16 +154,33 @@ EYE_BACK = 0.15
 SEAT = (0.30, 0.0, -0.76)
 
 # The Dr.I's cockpit: what of fokker-dr1.obj lies in this box (game axes) and is not its rim, about its
-# eye, and how much narrower it is made to fit. Its instruments stand higher than the box, above this
-# aircraft's shallow coaming: of what is higher, only the small pieces are taken, wholly between
-# DR1_HIGH and DR1_TOP, so that the frame's tubes do not cross the pilot's view, and they are lowered by
-# DR1_LOWER and moved aft by DR1_AFT, to show in this aircraft's shorter opening. Of its skin (DR1_SKIN), too, only the small pieces are taken, the instruments' faces, their paint
-# packed into a texture of their own (DIALS).
+# eye. Its instruments stand higher than the box: of what is higher, only the small pieces are taken, wholly
+# between DR1_HIGH and DR1_TOP. Of its skin (DR1_SKIN), too, only the small pieces are taken, the instruments'
+# faces, their paint packed into a texture of their own (DIALS). DR1_FLOOR is the height of its floor.
 DR1 = 'fokker-dr1'
 DR1_BOX = ((-0.2, -0.45, -0.75), (1.75, 0.45, 0.33))
 DR1_SKIN, DR1_SKIP, DIALS, DIAL_SIZE = 'dr1', ('leather', 'dr1trans'), 'dials', 0.25
-DR1_EYE_X, DR1_FLOOR, DR1_NARROW = 0.8, -0.53, 0.88
-DR1_HIGH, DR1_TOP, DR1_LOWER, DR1_AFT = 0.22, 0.50, 0.16, 0.18
+DR1_EYE_X, DR1_FLOOR = 0.8, -0.13
+DR1_HIGH, DR1_TOP = 0.22, 0.50
+# A piece larger than this is of the Dr.I's own frame, floor or walls, and is left, but for those kept.
+DR1_PART = 0.35
+DR1_SIDE, DR1_INWARD = 0.25, 0.045
+MODEL_SEAT = 'Circle.002'                                   # the model's own seat, too high
+TUB = 0.34                                                  # the radius of the model's cockpit tub
+
+
+def dr1_takes(material, lo, hi):
+    """Whether a piece of the Dr.I's cockpit, of these bounds, is of its fittings, which this aircraft takes."""
+    size, mid = hi - lo, (lo + hi) / 2
+    if mid[2] > 0.3 and abs(mid[1]) > 0.1 and material == 'dirtmap_99cce6' and size.max() > 0.1:
+        return False                                        # the ends of the frame's tubes about its coaming
+    if size.max() <= DR1_PART:
+        return True
+    seat = material == 'wood1_808080'
+    stick = size[1] < 0.05 and abs(mid[1]) < 0.03 and 1.0 < mid[0] < 1.2
+    rudder_bar = size[1] > 0.5 and size[0] < 0.05 and size[2] < 0.05 and mid[2] < 0.0
+    return seat or stick or rudder_bar
+
 
 def role_of(name):
     for pattern, role in ROLES:
@@ -319,6 +340,28 @@ def cockpit_frame(tris):
     return x, float(rim[:, 2].max()), float(below[:, 2].min())
 
 
+def open_cockpit(tris, x, floor):
+    """The tris less what the model closes its cockpit off with, under the rim: a tub, its wall TUB from the
+    rim's middle and its floor a third of a metre above the belly, painted as the outer fabric; and a seat
+    above where the pilot sits. The coaming's lip, above the tub, is kept."""
+    out = []
+    for t in tris:
+        c = t.p.mean(0)
+        g = np.cross(t.p[1] - t.p[0], t.p[2] - t.p[0])
+        g /= np.linalg.norm(g)
+        radius = np.hypot(t.p[:, 0] - x, t.p[:, 1])
+        tub = False
+        if t.node == 'ok' and floor + 0.2 < c[2] < floor + 0.86:
+            wall = (radius.min() > TUB - 0.012 and radius.max() < TUB + 0.015 and t.p[:, 2].min() > floor + 0.28
+                    and g[0] * (c[0] - x) + g[1] * c[1] < 0)
+            bottom = radius.max() < TUB + 0.015 and abs(g[2]) > 0.9 and c[2] < floor + 0.4
+            tub = wall or bottom
+        if not tub and t.node != MODEL_SEAT:
+            out.append(t)
+    print('left out %d faces of the model\'s tub and seat' % (len(tris) - len(out)))
+    return out
+
+
 def lining(tris, x):
     """The inside of the fuselage about the cockpit: each outward face of it again, facing inward, 4 mm
     inside."""
@@ -339,7 +382,7 @@ def lining(tris, x):
 
 
 def dr1_cockpit(models, x, floor):
-    """The Dr.I's cockpit, moved to this one: its faces as Tris, their materials' names kept, and their
+    """The Dr.I's fittings, moved to this cockpit: their faces as Tris, their materials' names kept, and their
     own UVs. Its eye comes to the middle of the rim, and its floor 3 cm above this floor."""
     v, vt, vn, faces, material = [], [], [], [], None
     for line in open(os.path.join(models, DR1, DR1 + '.obj'), encoding='utf-8'):
@@ -374,18 +417,165 @@ def dr1_cockpit(models, x, floor):
             continue
         high = small and q[:, 2].min() > DR1_HIGH and q[:, 2].max() < DR1_TOP
         top = (DR1_BOX[1][0], DR1_BOX[1][1], DR1_TOP if high else DR1_BOX[1][2])
-        for material, p, n, uv in at:
-            if (p < DR1_BOX[0]).any() or (p > top).any():
-                continue
-            moved = (DR1_AFT, 0, DR1_LOWER) if high else (0, 0, 0)
-            p = (p - moved) * (1, DR1_NARROW, 1) + (x - DR1_EYE_X, 0, floor + 0.03 - DR1_FLOOR)
-            n = n / (1, DR1_NARROW, 1)
-            n /= np.linalg.norm(n, axis=1, keepdims=True)
+        inside = [f for f in at if not ((f[1] < DR1_BOX[0]).any() or (f[1] > top).any())]
+        if not inside:
+            continue
+        taken = np.concatenate([f[1] for f in inside])
+        if not dr1_takes(at[0][0], taken.min(0), taken.max(0)):
+            continue
+        # what stands at the Dr.I's sides, whose fuselage is wider low down, comes in
+        side = (taken.min(0)[1] + taken.max(0)[1]) / 2
+        inward = -np.sign(side) * DR1_INWARD if abs(side) > DR1_SIDE else 0.0
+        for material, p, n, uv in inside:
+            p = p + (x - DR1_EYE_X, inward, floor + 0.03 - DR1_FLOOR)
             out.append(Tri('cockpit', 'cockpit', DIALS if material == DR1_SKIN else material, p, n, uv))
     if not out:
         fail('%s has nothing in the cockpit\'s box' % DR1)
     print('took %d faces of the Dr.I\'s cockpit, %d of them its dials' % (
         len(out), sum(t.material == DIALS for t in out)))
+    return out
+
+
+# This cockpit's own structure, about the middle of the rim (x) and the floor: where its floor and firewall
+# stand, its tubes' radius, how high the upper longerons run above the floor, and how far inside the skin all
+# of it keeps.
+AFT, FORE = 0.45, 0.65
+TUBE, UPPER, INSIDE = 0.014, 0.56, 0.012
+BOARD = 0.43                                                # the instrument board, ahead of the rim's middle
+# What convert.sh borrows onto the board, which only the pilot sees (acborrow.py).
+BORROWED = ['asi', 'tach', 'glass_ffffff']
+FRAME = 'dirtmap_99cce6'                                    # the paint of the Dr.I's tubes
+
+
+def section(skin, x):
+    """Where the fuselage's skin crosses the plane at x: segments, (n, 2, 2) of (y, z)."""
+    out = []
+    for p in skin:
+        d = p[:, 0] - x
+        cut = [p[i] + (p[j] - p[i]) * (d[i] / (d[i] - d[j])) for i, j in ((0, 1), (1, 2), (2, 0)) if d[i] * d[j] < 0]
+        if len(cut) == 2:
+            out.append((cut[0][1:], cut[1][1:]))
+    return np.array(out)
+
+
+def reach(segments, origin, way):
+    """How far from origin (y, z) along the unit vector way the farthest of the segments lies; -1 for none."""
+    a, b = segments[:, 0] - origin, segments[:, 1] - segments[:, 0]
+    den = way[0] * b[:, 1] - way[1] * b[:, 0]
+    ok = np.abs(den) > 1e-12
+    t = (a[ok, 0] * b[ok, 1] - a[ok, 1] * b[ok, 0]) / den[ok]
+    u = (a[ok, 0] * way[1] - a[ok, 1] * way[0]) / den[ok]
+    hit = t[(u >= -1e-6) & (u <= 1 + 1e-6) & (t > 0)]
+    return float(hit.max()) if len(hit) else -1.0
+
+
+def half_width(skin, x, z):
+    """The fuselage's half width inside at x and height z, the narrower side's."""
+    s = section(skin, x)
+    w = min(reach(s, (0.0, z), (1.0, 0.0)), reach(s, (0.0, z), (-1.0, 0.0)))
+    if w < 0:
+        fail('no fuselage at x %.2f z %.2f' % (x, z))
+    return w
+
+
+def face(material, p, n, uv):
+    """A Tri of the cockpit, wound to face along n."""
+    p, uv = np.array(p, float), np.array(uv, float)
+    n = np.tile(np.array(n, float), (3, 1)) if np.ndim(n) == 1 else np.array(n, float)
+    if np.cross(p[1] - p[0], p[2] - p[0]) @ n.sum(0) < 0:
+        p, n, uv = p[[0, 2, 1]], n[[0, 2, 1]], uv[[0, 2, 1]]
+    return Tri('cockpit', 'cockpit', material, p, n, uv)
+
+
+def tube(a, b, sides=8):
+    """A tube of the frame from a to b."""
+    a, b = np.array(a, float), np.array(b, float)
+    along = (b - a) / np.linalg.norm(b - a)
+    side = np.cross(along, (0, 0, 1) if abs(along[2]) < 0.9 else (1, 0, 0))
+    side /= np.linalg.norm(side)
+    other = np.cross(along, side)
+    ring = [side * np.cos(t) + other * np.sin(t) for t in np.linspace(0, 2 * np.pi, sides + 1)]
+    out = []
+    for k in range(sides):
+        p = [a + TUBE * ring[k], a + TUBE * ring[k + 1], b + TUBE * ring[k + 1], b + TUBE * ring[k]]
+        n = [ring[k], ring[k + 1], ring[k + 1], ring[k]]
+        uv = [(0, k / sides), (0, (k + 1) / sides), (1, (k + 1) / sides), (1, k / sides)]
+        for i, j, m in ((0, 1, 2), (0, 2, 3)):
+            out.append(face(FRAME, [p[i], p[j], p[m]], [n[i], n[j], n[m]], [uv[i], uv[j], uv[m]]))
+    return out
+
+
+def structure(tris, x, floor):
+    """The floor, the firewall and the frame's tubes, built to this fuselage's section."""
+    skin = [t.p for t in tris if t.node == 'ok']
+    out, deck, low, high = [], floor + 0.02, floor + 0.02 + TUBE, floor + UPPER
+    aft, fore = x - AFT, x + FORE
+    tile = woods.TILE_CM / 100.0
+
+    # the floor, its grain fore and aft
+    stations = np.linspace(aft, fore, 9)
+    for a, b in zip(stations, stations[1:]):
+        wa, wb = half_width(skin, a, deck) - INSIDE, half_width(skin, b, deck) - INSIDE
+        p = [(a, -wa, deck), (b, -wb, deck), (b, wb, deck), (a, wa, deck)]
+        uv = [(q[0] / tile, q[1] / tile) for q in p]
+        for i, j, m in ((0, 1, 2), (0, 2, 3)):
+            out.append(face('woods/pine', [p[i], p[j], p[m]], (0, 0, 1), [uv[i], uv[j], uv[m]]))
+
+    # the firewall, a sheet of aluminium upright behind the engine, to the section's shape
+    s = section(skin, fore)
+    middle = np.array((0.0, floor + 0.4))
+    edge = []
+    for t in np.linspace(0, 2 * np.pi, 49):
+        way = np.array((np.cos(t), np.sin(t)))
+        r = reach(s, middle, way)
+        if r < 0:
+            fail('the fuselage\'s section at x %.2f is open' % fore)
+        q = middle + way * (r - INSIDE)
+        edge.append((fore, q[0], max(q[1], deck)))
+    centre = (fore, middle[0], middle[1])
+    for a, b in zip(edge, edge[1:]):
+        out.append(face('brushed_alloy', [centre, a, b], (-1, 0, 0), [(q[1] / 0.5, q[2] / 0.5) for q in (centre, a, b)]))
+
+    # the frame: four longerons, three frames of uprights and crosspieces, and a brace in each side's bay
+    def corner(at, side, z):
+        return (at, side * (half_width(skin, at, z) - INSIDE - TUBE), z)
+
+    frames = (aft, x + 0.12, fore - TUBE)
+    for side in (1, -1):
+        for z in (low, high):
+            run = np.linspace(aft, fore - TUBE, 6)
+            for a, b in zip(run, run[1:]):
+                out += tube(corner(a, side, z), corner(b, side, z))
+        for at in frames:
+            out += tube(corner(at, side, low), corner(at, side, high))
+        out += tube(corner(frames[1], side, low), corner(frames[2], side, high))
+    for at in (frames[0], frames[2]):
+        for z in (low, high):
+            out += tube(corner(at, 1, z), corner(at, -1, z))
+    # the instrument board, hung on a crosspiece under the decking; convert.sh stands the dials on it
+    at = x + BOARD
+    out += tube(corner(at, 1, high), corner(at, -1, high))
+    p = [(at - TUBE, side, up) for side, up in ((-0.15, floor + 0.44), (0.15, floor + 0.44), (0.15, floor + 0.62),
+                                                 (-0.15, floor + 0.62))]
+    uv = [(q[1] / tile, q[2] / tile) for q in p]
+    for i, j, m in ((0, 1, 2), (0, 2, 3)):
+        out.append(face('woods/pine', [p[i], p[j], p[m]], (-1, 0, 0), [uv[i], uv[j], uv[m]]))
+    return out
+
+
+def outside(tris, cockpit):
+    """The cockpit's corners that come out through the fuselage's skin, sideways or below: (material, corner)."""
+    skin = [t.p for t in tris if t.node == 'ok']
+    sections, out, seen = {}, [], set()
+    for t in cockpit:
+        for q in t.p:
+            key = tuple(np.round(q, 3))
+            if key in seen:
+                continue
+            seen.add(key)
+            s = sections.setdefault(round(float(q[0]), 2), section(skin, round(float(q[0]), 2) + 1e-4))
+            if any(reach(s, q[1:], way) < 0 for way in ((1.0, 0.0), (-1.0, 0.0), (0.0, -1.0))):
+                out.append((t.material, key))
     return out
 
 
@@ -580,6 +770,26 @@ def paint(role, p, n, uv):
     fail('no finish %s' % finish)
 
 
+def wrap_wood(tris, uv):
+    """Texture coordinates on a shared wood, wrapped about each piece, its grain along its length."""
+    at = [k for k, t in enumerate(tris) if t.material.startswith('woods/')]
+    p = np.array([tris[k].p for k in at])
+    piece = components(p, np.zeros(len(at), int))
+    tile = woods.TILE_CM / 100.0
+    for label in np.unique(piece):
+        mine = piece == label
+        q = p[mine].reshape(-1, 3)
+        middle = q.mean(0)
+        axes = np.linalg.svd(q - middle)[2]
+        round_ = np.hypot((q - middle) @ axes[1], (q - middle) @ axes[2]).mean()
+        for k, corners in zip(np.array(at)[mine], p[mine]):
+            c = corners - middle
+            phi = np.arctan2(c @ axes[2], c @ axes[1])
+            if np.ptp(phi) > np.pi:
+                phi[phi < 0] += 2 * np.pi
+            uv[k] = np.stack([c @ axes[0], phi * round_], -1) / tile
+
+
 # ---------------------------------------------------------------------------------------------------
 # Hinges
 
@@ -639,8 +849,13 @@ def main():
 
     tris = to_game(*read_source(args.zip))
     x, rim, floor = cockpit_frame(tris)
+    tris = open_cockpit(tris, x, floor)
     tris += lining(tris, x)
-    cockpit = crop_dials(models, args.out, dr1_cockpit(models, x, floor))
+    cockpit = crop_dials(models, args.out, dr1_cockpit(models, x, floor)) + structure(tris, x, floor)
+    through = outside(tris, cockpit)
+    if through:
+        fail('%d corners of the cockpit come out through the skin: %s' % (len(through), ', '.join(
+            '%s at %.2f %.2f %.2f' % (m, *q) for m, q in through[:8])))
 
     everything = points(tris + cockpit)
     centre = np.round((everything.min(0) + everything.max(0)) / 2, 4)
@@ -666,6 +881,7 @@ def main():
         json.dump(layout, f, indent=1, sort_keys=True)
         f.write('\n')
 
+    wrap_wood(tris, uv)
     tris += cockpit
     uv = np.concatenate([uv, np.array([t.uv for t in cockpit])])
 
@@ -682,6 +898,11 @@ def main():
         if not ts:
             fail('no faces for part %s' % name)
     cfg = hinges(parts) + tail_hinges(parts, tris)
+    # parts are hidden from others by their material's name, so none of the cockpit's may be seen outside
+    seen = {t.material.split('/')[-1] for t in tris[:len(tris) - len(cockpit)]}
+    both = seen & {t.material.split('/')[-1] for t in cockpit}
+    if both:
+        fail('%s is both outside and in the cockpit' % ', '.join(sorted(both)))
     lifted = {k for k, t in enumerate(tris) if any(t.node in nodes for nodes in PARTS.values())}
     airframe = [k for k in range(len(tris)) if k not in lifted and k not in blades and k not in spun]
 
@@ -710,11 +931,11 @@ def main():
         write_mat(args.out, skin, ['diffusemap aircraft/%s/%s' % (NAME, skin), 'roughness 1', 'hardness 1',
                                    'specularity 1'])
     borrowed = sorted({t.material for t in cockpit})
-    copy_materials(models, args.out, [m for m in borrowed if m != DIALS])
+    copy_materials(models, args.out, [m for m in borrowed if m != DIALS and '/' not in m])
 
     open(os.path.join(args.out, 'model.cfg'), 'w').write(
         '{\n"type" "eye"\n"origin" "%s"\n}\n{\n"type" "internal"\n%s}\n' % (
-            ' '.join(fmt(v) for v in eye), ''.join('"face" "%s"\n' % m for m in borrowed)))
+            ' '.join(fmt(v) for v in eye), ''.join('"face" "%s"\n' % m for m in [m.split('/')[-1] for m in borrowed] + BORROWED)))
 
     seat = eye + SEAT
     print('propeller hub (game x y z): %s, radius %.3f' % (' '.join(fmt(v) for v in hub), radius))

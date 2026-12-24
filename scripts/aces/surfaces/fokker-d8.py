@@ -25,10 +25,14 @@ def skin(name, cls, **kw):
     return dict(source=name + '.jpg', material='aircraft/%s/%s' % (AIRCRAFT, name), parts=[(name, None, cls)], **kw)
 
 
+# The fabric is printed in its colours, so nothing of its paint is relief: no edge of a polygon stands up.
+CLASSES = dict(CLASSES, **{c: dict(CLASSES[c], detail=0.0) for c in ('fabric', 'ribbed')})
+
 SKINS = {
     # The wing is skinned in plywood, smooth; its ailerons are fabric.
     'wings': skin('wings', 'plywood'),
     'fuselage': skin('fuselage', 'fabric'),
+    'fabric': skin('fabric', 'fabric'),
     # The tailplane and elevator, doped linen over ribs that run fore and aft, at a spacing guessed
     # (0.25 m), mirrored about the centre line.
     'tail': skin('tail', 'ribbed', ribs=[ridge(ROUGHNESS, name='tail', objects=r'^tail$', span='z', mirror=True,
@@ -42,7 +46,7 @@ SKINS = {
 }
 
 MATERIALS = [
-    (r'wings|fuselage|tail(-[a-z0-9]+)?', dict(hardness=2.0, specularity=1.5)),             # and its liveries'
+    (r'wings|fuselage|fabric|tail(-[a-z0-9]+)?', dict(hardness=2.0, specularity=1.5)),             # and its liveries'
     (r'propeller|iron|alloy|gun', dict(hardness=2.5, specularity=2.0)),
     # the Dr.I's cockpit, as the Dr.I's recipes made it
     (r'(brushed_alloy|dirtmap|wood1)(_[0-9a-f]{6})?|spring|dials', dict()),
