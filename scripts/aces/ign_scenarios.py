@@ -275,16 +275,11 @@ def art(team, name, model, f, back, along):
 
 
 # where a gun would stand in water, on a road or in a building, how far behind the front and along it it stands instead
-NUDGE = {'flanders': {('func_flak', 1, .22): (700, 350), ('func_machine_gun_nest', 1, .6): (300, 0),
-                      ('func_flak', 2, .52): (700, 550), ('func_flak', 2, .8): (600, 400)},
-         'st-mihiel': {('func_machine_gun_nest', 1, .08): (300, 0), ('func_machine_gun_nest', 1, .34): (500, 0),
-                       ('func_machine_gun_nest', 1, .6): (300, 600), ('func_machine_gun_nest', 1, .86): (300, 0),
-                       ('func_machine_gun_nest', 2, .6): (300, -300), ('func_machine_gun_nest', 2, .86): (400, -300),
-                       ('func_flak', 2, .8): (700, 300)},
+NUDGE = {'flanders': {('func_flak', 1, .22): (700, 350), ('func_flak', 2, .52): (700, 550),
+                      ('func_flak', 2, .8): (600, 400)},
+         'st-mihiel': {('func_flak', 2, .8): (700, 300)},
          'grappa': {('func_flak', 1, .22): (1400, 700), ('func_flak', 1, .52): (550, 300), ('func_flak', 2, .22): (800, 500),
-                    ('func_flak', 2, .52): (550, 300), ('func_machine_gun_nest', 1, .08): (250, -100),
-                    ('func_machine_gun_nest', 1, .34): (300, 0), ('func_machine_gun_nest', 1, .6): (600, -200),
-                    ('func_machine_gun_nest', 2, .08): (250, 200)}}.get(MAP, {})
+                    ('func_flak', 2, .52): (550, 300)}}.get(MAP, {})
 
 
 def gun(cls, team, f, back, along=0):
@@ -301,12 +296,10 @@ gunsOut = ['// %s\'s guns, a part for the scenario editor to import: the artille
 for team in (1, 2):
     for name, model, f, back, along in BATTERIES[team]:
         gunsOut.append(art(team, name, model, f, back, along))
-gunsOut.append('// The anti-aircraft guns, and the machine-gun nests\n')
+gunsOut.append('// The anti-aircraft guns\n')
 for t in (1, 2):
     for f in (.22, .52, .8):
         gunsOut.append(gun('func_flak', t, f, 700, 200 * t))
-    for f in (.08, .34, .6, .86):
-        gunsOut.append(gun('func_machine_gun_nest', t, f, 400))
 if MAP == 'st-mihiel':
     # and a nest on the summit of Montsec, from which the Germans watched the plain for four years
     gunsOut.append('{\n\t"classname" "func_machine_gun_nest_team2"\n\t"origin" "6067 -2285 %d"\n\t"angle" "270"\n}\n'
@@ -1072,3 +1065,8 @@ for spec in SPECS:
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from place_hangars import place
 place(D)
+
+# and the machine guns along the front, where the map's chart gives it
+if os.path.exists('%s/charts/%s/teams.dat' % (ROOT, MAP)):
+    from nestline import write as nestLine
+    nestLine(ROOT, MAP)

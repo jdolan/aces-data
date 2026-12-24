@@ -89,25 +89,25 @@
    "classes": {
     "interior": {
      "spec_mean": 0.3,
-     "texels": 586414,
+     "texels": 583118,
      "tilt_mean": 0.57,
      "tilt_p95": 1.49
     },
     "leather": {
      "spec_mean": 0.3,
-     "texels": 139885,
+     "texels": 139630,
      "tilt_mean": 0.28,
-     "tilt_p95": 1.08
+     "tilt_p95": 1.07
     },
     "strut": {
-     "spec_mean": 0.298,
-     "texels": 969981,
+     "spec_mean": 0.297,
+     "texels": 989752,
      "tilt_mean": 0.42,
      "tilt_p95": 0.91
     },
     "tyre": {
      "spec_mean": 0.1,
-     "texels": 165918,
+     "texels": 165324,
      "tilt_mean": 0.0,
      "tilt_p95": 0.0
     }

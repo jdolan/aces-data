@@ -1299,3 +1299,66 @@ The first team to 30 objective points wins. Kills count toward your score, not t
 	"origin" "0 0 2000"
 	"classname" "misc_grass"
 }
+
+// The machine guns along the front, by scripts/aces/nestline.py
+{
+	"classname" "func_machine_gun_nest_team1"
+	"origin" "-7627 1708 2050"
+	"angle" "79"
+}
+{
+	"classname" "func_machine_gun_nest_team1"
+	"origin" "-5026 1616 2050"
+	"angle" "107"
+}
+{
+	"classname" "func_machine_gun_nest_team1"
+	"origin" "-2094 2178 2050"
+	"angle" "112"
+}
+{
+	"classname" "func_machine_gun_nest_team1"
+	"origin" "1361 931 2050"
+	"angle" "68"
+}
+{
+	"classname" "func_machine_gun_nest_team1"
+	"origin" "4566 97 2050"
+	"angle" "79"
+}
+{
+	"classname" "func_machine_gun_nest_team1"
+	"origin" "7586 -846 2050"
+	"angle" "66"
+}
+{
+	"classname" "func_machine_gun_nest_team2"
+	"origin" "-7285 2396 2050"
+	"angle" "270"
+}
+{
+	"classname" "func_machine_gun_nest_team2"
+	"origin" "-4238 2770 2050"
+	"angle" "270"
+}
+{
+	"classname" "func_machine_gun_nest_team2"
+	"origin" "-2051 2993 2050"
+	"angle" "270"
+}
+{
+	"classname" "func_machine_gun_nest_team2"
+	"origin" "2008 1760 2050"
+	"angle" "246"
+}
+{
+	"classname" "func_machine_gun_nest_team2"
+	"origin" "5732 559 2050"
+	"angle" "246"
+}
+{
+	"classname" "func_machine_gun_nest_team2"
+	"origin" "8857 -574 2050"
+	"angle" "246"
+}
+// The end of the machine guns along the front
