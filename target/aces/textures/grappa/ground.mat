@@ -1,0 +1,21 @@
+{
+	diffusemap grappa/ground
+	variant summer
+	hardness 1
+	roughness 8
+	parallax 0
+	footsteps grass
+	{
+		texture aces/aerial_grass_detail
+		blend zero one_minus_src_color
+		scale.s 1202
+		scale.t 1202
+	}
+	{
+		texture aces/aerial_grass_detail
+		blend zero one_minus_src_color
+		scale.s 12222
+		scale.t 12222
+		fade 15 50
+	}
+}

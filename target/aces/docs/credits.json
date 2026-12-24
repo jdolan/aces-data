@@ -92,6 +92,9 @@
   { "section": "Maps", "credits": [
     {"who": "IGN", "what": "Source: IGN, RGE ALTI and BD TOPO, last updated 2026-09-18", "terms": "Licence Ouverte 2.0"},
     {"who": "Ordnance Survey", "what": "Contains OS data (c) Crown copyright and database rights 2026", "terms": "Open Government Licence 3"},
+    {"who": "INGV", "what": "TINITALY 1.1 (Tarquini et al. 2023)", "terms": "CC BY 4.0"},
+    {"who": "Regione del Veneto", "what": "Source: Regione del Veneto", "terms": "IODL 2.0"},
+    {"who": "ESA WorldCover", "what": "(c) ESA WorldCover project / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium", "terms": "CC BY 4.0"},
     {"who": "Digitaal Vlaanderen", "what": "Bron: Digitaal Vlaanderen (Digitaal Hoogtemodel Vlaanderen II, fetched 2026-12-20).", "terms": "Modellicentie Gratis Hergebruik 1.0"},
     {"who": "Vlaamse Milieumaatschappij", "what": "Bron: Vlaamse Milieumaatschappij (Vlaamse Hydrografische Atlas, fetched 2026-12-20).", "terms": "Modellicentie Gratis Hergebruik 1.0"},
     {"who": "Wikidata", "what": "Where the villages of Flanders stand", "terms": "CC0"}

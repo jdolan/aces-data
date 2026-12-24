@@ -1,7 +1,8 @@
-"""Writes the parts and the scenarios of one of the maps built from surveys: vosges, argonne, flanders or st-mihiel.
+"""Writes the parts and the scenarios of one of the maps built from surveys: vosges, argonne, flanders, st-mihiel or grappa.
 
 Each map's parts are the sun (_world), the trees and the grass (_vegetation), the eight ground fields that its heightmap
-levels (_aerodromes), and the guns along its front (_guns); its scenarios import them. Flanders keeps the trees and the
+levels (_aerodromes), and the guns along its front (_guns); its scenarios import them. Grappa has as yet its sun, its trees and grass and
+its fields alone, its heights those in the table below. Flanders keeps the trees and the
 grass that it has, and has the villages that the chart names besides (_landmarks). The fields are on the flats painted
 into the map's xcf; the front is a polyline read off its front.png. Ground heights are read from the 16-bit heightmap
 that the map's build exports from the xcf, `make <map>` in src/aces/maps. The script needs Pillow and numpy.
@@ -24,9 +25,10 @@ D = '%s/scenarios/%s' % (ROOT, MAP)
 os.makedirs(D, exist_ok=True)
 
 # the heights, in metres, of the heightmap's black and white, as the Makefile in src/aces/maps gives them
-LOW, HIGH = {'vosges': (200, 1450), 'argonne': (100, 400), 'flanders': (0, 100), 'st-mihiel': (150, 450)}[MAP]
+LOW, HIGH = {'vosges': (200, 1450), 'argonne': (100, 400), 'flanders': (0, 100), 'st-mihiel': (150, 450),
+             'grappa': (0, 2000)}[MAP]
 # and the half of the map's side, in metres
-HALF = {'vosges': 9000, 'argonne': 9000, 'flanders': 8112, 'st-mihiel': 9000}[MAP]
+HALF = {'vosges': 9000, 'argonne': 9000, 'flanders': 8112, 'st-mihiel': 9000, 'grappa': 10000}[MAP]
 N = 0 if HM is None else HM.shape[0]
 
 
@@ -62,9 +64,15 @@ FIELDS = {
         ('f3', 1, 8250, -6937.5, 229.32, 160, 'Bouconville'), ('f4', 1, -8062.5, -7312.5, 224.18, 20, 'Han-sur-Meuse'),
         ('g1', 2, 7687.5, -4125, 228.56, 200, 'Richecourt'), ('g2', 2, -3750, 6375, 283.35, 169, 'Spada'),
         ('g3', 2, 4500, -750, 233.19, 200, 'Buxieres'), ('g4', 2, 7125, 1875, 228.78, 200, 'Nonsard')],
+    # Italy's to the south, with Casoni where the box can hold it, and Austria-Hungary's up the valleys behind Grappa
+    'grappa': [
+        ('f1', 1, -5450, -7965, 157.35, 90, 'Casoni'), ('f2', 1, 2100, -9200, 96.71, 90, 'Asolo'),
+        ('f3', 1, 9000, -8100, 124.18, 90, 'Cornuda'), ('f4', 1, 2875, -2195, 207.16, 90, 'Cavaso'),
+        ('g1', 2, -3675, 9250, 429.48, 270, 'Feltre'), ('g2', 2, 4415, 4655, 250.22, 270, 'Quero'),
+        ('g3', 2, 7025, 1935, 165.59, 270, 'Segusino'), ('g4', 2, 1665, 3455, 337.53, 270, 'Alano')],
 }[MAP]
 # the fields whose long axis runs north and south
-NS = {'argonne': [f[0] for f in FIELDS], 'st-mihiel': ['f1']}.get(MAP, [])
+NS = {'argonne': [f[0] for f in FIELDS], 'st-mihiel': ['f1'], 'grappa': [f[0] for f in FIELDS]}.get(MAP, [])
 
 # the front, from the side of the Entente to the other's: a polyline, and the unit vector that points to the Central Powers
 FRONT = {
@@ -77,11 +85,14 @@ FRONT = {
     # the salient, from the north edge round its tip by the Meuse to the east edge
     'st-mihiel': [(-3873, 9000), (-4393, 7230), (-6227, 3340), (-8431, -1105), (-7555, -3664), (-4402, -5113), (0, -6116),
                   (4401, -5447), (8070, -5332), (9000, -5095)],
+    # from the Brenta over Grappa's northern ridges and Monte Tomba to the Piave, and down it
+    'grappa': [(-10262, 2065), (-8985, 2711), (-6577, 1654), (-3070, 2680), (-870, 2390), (1299, 1430), (4244, 526),
+               (6453, 128), (8625, -830), (10000, -1300)],
 }.get(MAP)
 # St-Mihiel's front curves about, and no one bearing points across it: the Central Powers are on its left
-TOWARD = {'argonne': (0, 1), 'st-mihiel': None}.get(MAP, (1, 0))
+TOWARD = {'argonne': (0, 1), 'st-mihiel': None, 'grappa': (0, 1)}.get(MAP, (1, 0))
 
-TITLE = {'vosges': 'Vosges', 'argonne': 'the Argonne', 'flanders': 'Flanders', 'st-mihiel': 'St-Mihiel'}[MAP]
+TITLE = {'vosges': 'Vosges', 'argonne': 'the Argonne', 'flanders': 'Flanders', 'st-mihiel': 'St-Mihiel', 'grappa': 'Grappa'}[MAP]
 
 
 def front_at(f):
@@ -144,16 +155,16 @@ veg = ['// %s\'s trees and grass, a part for the scenario editor to import: the 
        '// them, which grow where their masks are half or more and nowhere else, and the trees at so many to the hectare of the forest.\n'
        '// The client keeps them clear of the scenario\'s fields, guns, windsocks and hangars by their bounds.\n' % (TITLE[0].upper() + TITLE[1:])]
 for i, (m, d) in enumerate(TREES):
-    d *= THIN * (2 if MAP == 'vosges' and m.startswith(('pine', 'fir')) else 1)
+    d *= THIN * (2 if MAP in ('vosges', 'grappa') and m.startswith(('pine', 'fir')) else 1)
     # the mask is the level's terrain map, charts/<map>/terrain, its green, which the client game reads by default
-    veg.append('{\n\t"seed" "%d"\n\t"height" "15 25"\n\t"size" "18000 18000"\n'
+    veg.append('{\n\t"seed" "%d"\n\t"height" "15 25"\n\t"size" "%d %d"\n'
                '\t"density" "%s"\n\t"model" "models/mapobjects/trees/%s/%s.obj"\n\t"origin" "0 0 2000"\n\t"classname" "misc_vegetation"\n}\n'
-               % (i + 1, g(d), m, m))
+               % (i + 1, 2 * HALF, 2 * HALF, g(d), m, m))
 for i in range(3):
     # the mask is the level's grass mask, charts/<map>/grass, and the colour map its ground, textures/<map>/ground, by default
-    veg.append('{\n\t"seed" "%d"\n\t"radius" "300"\n\t"spacing" "1.565"\n\t"height" "0.3 0.75"\n\t"size" "18000 18000"\n'
+    veg.append('{\n\t"seed" "%d"\n\t"radius" "300"\n\t"spacing" "1.565"\n\t"height" "0.3 0.75"\n\t"size" "%d %d"\n'
                '\t"model" "models/mapobjects/grass/grass%d/grass%d.obj"\n'
-               '\t"origin" "0 0 2000"\n\t"classname" "misc_grass"\n}\n' % (i + 1, i + 1, i + 1))
+               '\t"origin" "0 0 2000"\n\t"classname" "misc_grass"\n}\n' % (i + 1, 2 * HALF, 2 * HALF, i + 1, i + 1))
 # Flanders keeps Cappy's blocks, which it has
 if MAP != 'flanders':
     write('_vegetation.ent', '\n'.join(veg))
@@ -200,6 +211,10 @@ VILLAGES = {
     'st-mihiel': [('Montsec', 6067, -2285), ('St-Mihiel', -6597, -2289), ('Camp des Romains', -6622, -3764),
                   ('Chauvoncourt', -7799, -993), ('Apremont', 671, -6085), ('Loupmont', 3217, -4387), ('Woinville', 2182, -1450),
                   ('Heudicourt', 4988, 2500), ('Chaillon', 712, 4139), ('Vigneulles', 5395, 7906)],
+    'grappa': [('Monte Grappa', -5861, -600), ('Monte Tomba', 1319, 1476), ('Monte Solarolo', -3554, 4392),
+               ('Piave', 5997, 3216), ('Quero', 4158, 4978), ('Asolo', 3823, -8087), ('Possagno', 843, -2726),
+               ('Crespano', -2563, -5325), ('Semonzo', -7293, -7664), ('Cavaso', 2002, -786), ('Pederobba', 5625, 278),
+               ('Alano', 2283, 3754), ('Segusino', 5477, 5036)],
 }.get(MAP, [])
 if VILLAGES:
     marks = ['// %s\'s landmarks, a part for the scenario editor to import: the villages that the chart names.\n' % (TITLE[0].upper() + TITLE[1:])]
@@ -222,7 +237,14 @@ BATTERIES = {
                  2: [('Langemarck battery', FH, .15, 700, 0), ('Pilckem heavy battery', HH, .38, 900, 0), ('Gheluvelt battery', FH, .62, 700, 0), ('Hollebeke heavy battery', HH, .85, 900, 450)]},
     'st-mihiel': {1: [('Rouvrois battery', FH, .18, 900, 0), ('Maizey heavy battery', HH, .3, 500, 0), ('Ailly battery', FH, .55, 800, 0), ('Rambucourt heavy battery', HH, .93, 900, 0)],
                   2: [('Lamorville battery', FH, .12, 700, 0), ('Spada heavy battery', HH, .18, 900, 0), ('Camp des Romains battery', FH, .53, 1100, 0), ('Montsec heavy battery', HH, .9, 1900, 100)]},
-}[MAP]
+}.get(MAP)
+# a map whose batteries are yet to be placed has its parts above, and no guns or scenarios
+if BATTERIES is None:
+    print('the sun, the trees, the fields and the landmarks written to', D)
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    from place_hangars import place
+    place(D)
+    sys.exit(0)
 
 
 def art(team, name, model, f, back, along):

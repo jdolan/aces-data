@@ -1,0 +1,802 @@
+// Grappa's ground fields, a part for the scenario editor to import: the eight flats that the map's heightmap levels, four to a
+// team, each with its eight spawn points, four hangars and a windsock. None keeps an aircraft, so each is idle until a scenario
+// gives it an `aircraft` list. A field takes off toward the front. A scenario may move or resize it.
+
+{
+	"classname" "func_aerodrome_team1"
+	"targetname" "f1"
+	"name" "Casoni"
+	"origin" "-5450 -7965 157.35"
+	"mins" "-187.5 -375 -5"
+	"maxs" "187.5 375 25"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "f1"
+	"origin" "-5284.62 -8265 159"
+	"angles" "0 90 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "f1"
+	"origin" "-5331.88 -8265 159"
+	"angles" "0 90 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "f1"
+	"origin" "-5379.12 -8265 159"
+	"angles" "0 90 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "f1"
+	"origin" "-5426.38 -8265 159"
+	"angles" "0 90 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "f1"
+	"origin" "-5473.62 -8265 159"
+	"angles" "0 90 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "f1"
+	"origin" "-5520.88 -8265 159"
+	"angles" "0 90 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "f1"
+	"origin" "-5568.12 -8265 159"
+	"angles" "0 90 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "f1"
+	"origin" "-5615.38 -8265 159"
+	"angles" "0 90 0"
+}
+
+{
+	"classname" "misc_hangar"
+	"origin" "-5345 -8332 157"
+	"angle" "90"
+	"model" "models/mapobjects/buildings/hangar/hangar-large.obj"
+	"mins" "-22.5 -26 0"
+	"maxs" "22.5 26 12.8"
+}
+
+{
+	"classname" "misc_hangar"
+	"origin" "-5415 -8320 157"
+	"angle" "90"
+	"model" "models/mapobjects/buildings/hangar/hangar-medium.obj"
+	"mins" "-14.97 -11.36 0"
+	"maxs" "14.97 11.36 10.8"
+}
+
+{
+	"classname" "misc_hangar"
+	"origin" "-5485 -8320 157"
+	"angle" "90"
+}
+
+{
+	"classname" "misc_hangar"
+	"origin" "-5555 -8320 157"
+	"angle" "90"
+}
+
+{
+	"classname" "misc_windsock"
+	"origin" "-5650 -8105 157"
+	"angle" "90"
+}
+
+{
+	"classname" "func_aerodrome_team1"
+	"targetname" "f2"
+	"name" "Asolo"
+	"origin" "2100 -9200 96.71"
+	"mins" "-187.5 -375 -5"
+	"maxs" "187.5 375 25"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "f2"
+	"origin" "2265.38 -9500 99"
+	"angles" "0 90 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "f2"
+	"origin" "2218.12 -9500 99"
+	"angles" "0 90 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "f2"
+	"origin" "2170.88 -9500 99"
+	"angles" "0 90 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "f2"
+	"origin" "2123.62 -9500 99"
+	"angles" "0 90 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "f2"
+	"origin" "2076.38 -9500 99"
+	"angles" "0 90 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "f2"
+	"origin" "2029.12 -9500 99"
+	"angles" "0 90 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "f2"
+	"origin" "1981.88 -9500 99"
+	"angles" "0 90 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "f2"
+	"origin" "1934.62 -9500 99"
+	"angles" "0 90 0"
+}
+
+{
+	"classname" "misc_hangar"
+	"origin" "2205 -9555 97"
+	"angle" "90"
+	"model" "models/mapobjects/buildings/hangar/hangar-medium.obj"
+	"mins" "-14.97 -11.36 0"
+	"maxs" "14.97 11.36 10.8"
+}
+
+{
+	"classname" "misc_hangar"
+	"origin" "2135 -9555 97"
+	"angle" "90"
+}
+
+{
+	"classname" "misc_hangar"
+	"origin" "2065 -9555 97"
+	"angle" "90"
+}
+
+{
+	"classname" "misc_hangar"
+	"origin" "1995 -9555 97"
+	"angle" "90"
+	"model" "models/mapobjects/buildings/hangar/hangar-medium.obj"
+	"mins" "-14.97 -11.36 0"
+	"maxs" "14.97 11.36 10.8"
+}
+
+{
+	"classname" "misc_windsock"
+	"origin" "1900 -9340 97"
+	"angle" "90"
+}
+
+{
+	"classname" "func_aerodrome_team1"
+	"targetname" "f3"
+	"name" "Cornuda"
+	"origin" "9000 -8100 124.18"
+	"mins" "-187.5 -375 -5"
+	"maxs" "187.5 375 25"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "f3"
+	"origin" "9165.38 -8400 126"
+	"angles" "0 90 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "f3"
+	"origin" "9118.12 -8400 126"
+	"angles" "0 90 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "f3"
+	"origin" "9070.88 -8400 126"
+	"angles" "0 90 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "f3"
+	"origin" "9023.62 -8400 126"
+	"angles" "0 90 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "f3"
+	"origin" "8976.38 -8400 126"
+	"angles" "0 90 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "f3"
+	"origin" "8929.12 -8400 126"
+	"angles" "0 90 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "f3"
+	"origin" "8881.88 -8400 126"
+	"angles" "0 90 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "f3"
+	"origin" "8834.62 -8400 126"
+	"angles" "0 90 0"
+}
+
+{
+	"classname" "misc_hangar"
+	"origin" "9105 -8455 124"
+	"angle" "90"
+}
+
+{
+	"classname" "misc_hangar"
+	"origin" "9035 -8455 124"
+	"angle" "90"
+	"model" "models/mapobjects/buildings/hangar/hangar-medium.obj"
+	"mins" "-14.97 -11.36 0"
+	"maxs" "14.97 11.36 10.8"
+}
+
+{
+	"classname" "misc_hangar"
+	"origin" "8965 -8455 124"
+	"angle" "90"
+}
+
+{
+	"classname" "misc_hangar"
+	"origin" "8895 -8455 124"
+	"angle" "90"
+}
+
+{
+	"classname" "misc_windsock"
+	"origin" "8800 -8240 124"
+	"angle" "90"
+}
+
+{
+	"classname" "func_aerodrome_team1"
+	"targetname" "f4"
+	"name" "Cavaso"
+	"origin" "2875 -2195 207.16"
+	"mins" "-187.5 -375 -5"
+	"maxs" "187.5 375 25"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "f4"
+	"origin" "3040.38 -2495 209"
+	"angles" "0 90 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "f4"
+	"origin" "2993.12 -2495 209"
+	"angles" "0 90 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "f4"
+	"origin" "2945.88 -2495 209"
+	"angles" "0 90 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "f4"
+	"origin" "2898.62 -2495 209"
+	"angles" "0 90 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "f4"
+	"origin" "2851.38 -2495 209"
+	"angles" "0 90 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "f4"
+	"origin" "2804.12 -2495 209"
+	"angles" "0 90 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "f4"
+	"origin" "2756.88 -2495 209"
+	"angles" "0 90 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "f4"
+	"origin" "2709.62 -2495 209"
+	"angles" "0 90 0"
+}
+
+{
+	"classname" "misc_hangar"
+	"origin" "2980 -2550 207"
+	"angle" "90"
+}
+
+{
+	"classname" "misc_hangar"
+	"origin" "2910 -2550 207"
+	"angle" "90"
+}
+
+{
+	"classname" "misc_hangar"
+	"origin" "2840 -2550 207"
+	"angle" "90"
+	"model" "models/mapobjects/buildings/hangar/hangar-medium.obj"
+	"mins" "-14.97 -11.36 0"
+	"maxs" "14.97 11.36 10.8"
+}
+
+{
+	"classname" "misc_hangar"
+	"origin" "2770 -2550 207"
+	"angle" "90"
+}
+
+{
+	"classname" "misc_windsock"
+	"origin" "2675 -2335 207"
+	"angle" "90"
+}
+
+{
+	"classname" "func_aerodrome_team2"
+	"targetname" "g1"
+	"name" "Feltre"
+	"origin" "-3675 9250 429.48"
+	"mins" "-187.5 -375 -5"
+	"maxs" "187.5 375 25"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "g1"
+	"origin" "-3840.38 9550 431"
+	"angles" "0 270 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "g1"
+	"origin" "-3793.12 9550 431"
+	"angles" "0 270 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "g1"
+	"origin" "-3745.88 9550 431"
+	"angles" "0 270 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "g1"
+	"origin" "-3698.62 9550 431"
+	"angles" "0 270 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "g1"
+	"origin" "-3651.38 9550 431"
+	"angles" "0 270 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "g1"
+	"origin" "-3604.12 9550 431"
+	"angles" "0 270 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "g1"
+	"origin" "-3556.88 9550 431"
+	"angles" "0 270 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "g1"
+	"origin" "-3509.62 9550 431"
+	"angles" "0 270 0"
+}
+
+{
+	"classname" "misc_hangar"
+	"origin" "-3780 9617 429"
+	"angle" "270"
+	"model" "models/mapobjects/buildings/hangar/hangar-large.obj"
+	"mins" "-22.5 -26 0"
+	"maxs" "22.5 26 12.8"
+}
+
+{
+	"classname" "misc_hangar"
+	"origin" "-3710 9605 429"
+	"angle" "270"
+}
+
+{
+	"classname" "misc_hangar"
+	"origin" "-3640 9605 429"
+	"angle" "270"
+	"model" "models/mapobjects/buildings/hangar/hangar-medium.obj"
+	"mins" "-14.97 -11.36 0"
+	"maxs" "14.97 11.36 10.8"
+}
+
+{
+	"classname" "misc_hangar"
+	"origin" "-3570 9605 429"
+	"angle" "270"
+}
+
+{
+	"classname" "misc_windsock"
+	"origin" "-3475 9390 429"
+	"angle" "270"
+}
+
+{
+	"classname" "func_aerodrome_team2"
+	"targetname" "g2"
+	"name" "Quero"
+	"origin" "4415 4655 250.22"
+	"mins" "-187.5 -375 -5"
+	"maxs" "187.5 375 25"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "g2"
+	"origin" "4249.62 4955 252"
+	"angles" "0 270 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "g2"
+	"origin" "4296.88 4955 252"
+	"angles" "0 270 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "g2"
+	"origin" "4344.12 4955 252"
+	"angles" "0 270 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "g2"
+	"origin" "4391.38 4955 252"
+	"angles" "0 270 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "g2"
+	"origin" "4438.62 4955 252"
+	"angles" "0 270 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "g2"
+	"origin" "4485.88 4955 252"
+	"angles" "0 270 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "g2"
+	"origin" "4533.12 4955 252"
+	"angles" "0 270 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "g2"
+	"origin" "4580.38 4955 252"
+	"angles" "0 270 0"
+}
+
+{
+	"classname" "misc_hangar"
+	"origin" "4310 5010 250"
+	"angle" "270"
+}
+
+{
+	"classname" "misc_hangar"
+	"origin" "4380 5010 250"
+	"angle" "270"
+	"model" "models/mapobjects/buildings/hangar/hangar-medium.obj"
+	"mins" "-14.97 -11.36 0"
+	"maxs" "14.97 11.36 10.8"
+}
+
+{
+	"classname" "misc_hangar"
+	"origin" "4450 5010 250"
+	"angle" "270"
+	"model" "models/mapobjects/buildings/hangar/hangar-medium.obj"
+	"mins" "-14.97 -11.36 0"
+	"maxs" "14.97 11.36 10.8"
+}
+
+{
+	"classname" "misc_hangar"
+	"origin" "4520 5010 250"
+	"angle" "270"
+}
+
+{
+	"classname" "misc_windsock"
+	"origin" "4615 4795 250"
+	"angle" "270"
+}
+
+{
+	"classname" "func_aerodrome_team2"
+	"targetname" "g3"
+	"name" "Segusino"
+	"origin" "7025 1935 165.59"
+	"mins" "-187.5 -375 -5"
+	"maxs" "187.5 375 25"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "g3"
+	"origin" "6859.62 2235 168"
+	"angles" "0 270 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "g3"
+	"origin" "6906.88 2235 168"
+	"angles" "0 270 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "g3"
+	"origin" "6954.12 2235 168"
+	"angles" "0 270 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "g3"
+	"origin" "7001.38 2235 168"
+	"angles" "0 270 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "g3"
+	"origin" "7048.62 2235 168"
+	"angles" "0 270 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "g3"
+	"origin" "7095.88 2235 168"
+	"angles" "0 270 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "g3"
+	"origin" "7143.12 2235 168"
+	"angles" "0 270 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "g3"
+	"origin" "7190.38 2235 168"
+	"angles" "0 270 0"
+}
+
+{
+	"classname" "misc_hangar"
+	"origin" "6920 2290 166"
+	"angle" "270"
+}
+
+{
+	"classname" "misc_hangar"
+	"origin" "6990 2290 166"
+	"angle" "270"
+}
+
+{
+	"classname" "misc_hangar"
+	"origin" "7060 2290 166"
+	"angle" "270"
+}
+
+{
+	"classname" "misc_hangar"
+	"origin" "7130 2290 166"
+	"angle" "270"
+	"model" "models/mapobjects/buildings/hangar/hangar-medium.obj"
+	"mins" "-14.97 -11.36 0"
+	"maxs" "14.97 11.36 10.8"
+}
+
+{
+	"classname" "misc_windsock"
+	"origin" "7225 2075 166"
+	"angle" "270"
+}
+
+{
+	"classname" "func_aerodrome_team2"
+	"targetname" "g4"
+	"name" "Alano"
+	"origin" "1665 3455 337.53"
+	"mins" "-187.5 -375 -5"
+	"maxs" "187.5 375 25"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "g4"
+	"origin" "1499.62 3755 340"
+	"angles" "0 270 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "g4"
+	"origin" "1546.88 3755 340"
+	"angles" "0 270 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "g4"
+	"origin" "1594.12 3755 340"
+	"angles" "0 270 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "g4"
+	"origin" "1641.38 3755 340"
+	"angles" "0 270 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "g4"
+	"origin" "1688.62 3755 340"
+	"angles" "0 270 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "g4"
+	"origin" "1735.88 3755 340"
+	"angles" "0 270 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "g4"
+	"origin" "1783.12 3755 340"
+	"angles" "0 270 0"
+}
+
+{
+	"classname" "info_aircraft_spawn"
+	"target" "g4"
+	"origin" "1830.38 3755 340"
+	"angles" "0 270 0"
+}
+
+{
+	"classname" "misc_hangar"
+	"origin" "1560 3810 338"
+	"angle" "270"
+	"model" "models/mapobjects/buildings/hangar/hangar-medium.obj"
+	"mins" "-14.97 -11.36 0"
+	"maxs" "14.97 11.36 10.8"
+}
+
+{
+	"classname" "misc_hangar"
+	"origin" "1630 3810 338"
+	"angle" "270"
+}
+
+{
+	"classname" "misc_hangar"
+	"origin" "1700 3810 338"
+	"angle" "270"
+	"model" "models/mapobjects/buildings/hangar/hangar-medium.obj"
+	"mins" "-14.97 -11.36 0"
+	"maxs" "14.97 11.36 10.8"
+}
+
+{
+	"classname" "misc_hangar"
+	"origin" "1770 3810 338"
+	"angle" "270"
+}
+
+{
+	"classname" "misc_windsock"
+	"origin" "1865 3595 338"
+	"angle" "270"
+}

@@ -1,0 +1,27 @@
+Grappa, maps/grappa.bsp, is 20 km of the Venetian Prealps about Monte Grappa, from the plain about Asolo
+north to the valleys behind the mountain, and east to the Piave. It is drawn from surveys as the land is today,
+painted into the layers of grappa.xcf and built from them.
+
+Its ground is TINITALY 1.1, the Istituto Nazionale di Geofisica e Vulcanologia's terrain model of Italy of 10 m,
+turned 2 degrees so that up is true north.
+
+Its woods, roads and water are drawn from surveys of the Region of Veneto and from ESA WorldCover, both fetched
+on 2026-12-24:
+
+  the woods, from the forests of the Region's land cover map of 2021, thinned from 1,200 m and gone by 1,550 m,
+    for the upper mountain was then pasture;
+  the roads, from the Region's road network: its provincial roads and larger, and the local lanes that run on
+    for 1.5 km or more, without tunnels;
+  the rivers and lakes, where ESA WorldCover 2021 sees water in the river beds and lakes of the land cover map,
+    and the beds' shingle from both;
+  the villages, where Wikidata (CC0) places them, but for Quero, Vas and Liedolo, placed by hand.
+
+The map is not the land as it is surveyed. Its eight airfields are levelled; the Lake of Corlo, dammed in the
+1950s, is painted out; its front is painted, and the woods cleared from it; its snow is painted by height; and
+its buildings are aces's own models, which stand along the roads about its villages, those within 3 km of the
+front as ruins. Its woods, roads and villages are otherwise today's.
+
+The front is drawn by hand through the line the armies held from November 1917, from the Brenta over Grappa's
+northern ridges and Monte Tomba to the Piave. It is not a survey of the trenches.
+
+docs/maps-grappa.license.txt gives the licences of the data, under which the map is shared.
