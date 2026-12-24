@@ -223,29 +223,30 @@ MISSIONS['campaign-britain-1916-07-01'] = dict(map='cappy', header='''// The Som
 // Peronne through Pys to Gommecourt, the first out at 6.45, and kept German machines off the corps aircraft that watched
 // the infantry. Hawker's whole order of the 30th of June was "Attack Everything".
 //
-// The player is one of No. 24's, and holds the air over Peronne for three minutes with the squadron about, shoots down
-// one of the enemy and lands. The French, who attacked south of the river, have their Nieuports up; No. 70's Strutters
-// come later; Caudron G.3s stand in for the corps aircraft. Both armies' guns are firing.
+// The player, lent to No. 70 and its Strutters, the first of which had come to France that spring, holds the air over
+// Peronne for three minutes, shoots down one of the enemy and lands. That the player was lent is ours. The French, who
+// attacked south of the river, have their Nieuports up; Caudron G.3s stand in for the corps aircraft. Both armies' guns
+// are firing.
 ''', body=lambda: [
     worldspawn('Somme: 1 July 1916', '''Our whole line goes over at half past seven.
-Major Hawker's order is two words: attack
-everything. Keep the Germans off the two-seaters
-that watch our infantry. Hold the air over
-Peronne for three minutes, shoot one down, and
-come home.''',
+Major Hawker has lent you to No. 70 and its new
+two-seaters. His order goes with you: attack
+everything. Hold the air over Peronne for three
+minutes, shoot one down, and come home.
+Your observer guards your tail.''',
                dict(time_limit=30, season='summer', time='07:00', sky='clear', wind_speed=3, wind_angle=0, wind_gust=1,
                     wind_turbulence=0.6, clouds=0.15, cloud_base=2600, cloud_top=3200, cloud_seed=701),
                mission_downs=1, mission_home=1, mission_objective='Peronne'),
     ent('func_objective', name='Peronne', count=3)
     + ent('func_cap', name='Peronne', origin='2400 -3000 2000', radius=1500, height=2200, objective='Peronne')
-    + '// the player starts in the air with A Flight behind our lines, and lands at Bertangles or any field of ours\n'
-    + air_start('team1', 'no_24', 'Air start, No. 24', -2800, -2200, 1900, 'airco-dh2', 0, 4),
-    aerodromes('cappy', {'bertangles': 'airco-dh2'}),
+    + '// the player starts in the air with No. 70 behind our lines, and lands at Bertangles or any field of ours\n'
+    + air_start('team1', 'no_70', 'Air start, No. 70', -2800, -2200, 1900, 'sopwith-strutter', 0, 4),
+    aerodromes('cappy', {'bertangles': 'sopwith-strutter airco-dh2'}),
     '// No. 24, and the others that are up this morning\n'
     + air_start('team1', 'b_flight', 'Air start, B Flight', -3600, -3800, 1900, 'airco-dh2 bristol-scout', 0, 8)
     + air_start('team1', 'french', 'Air start, the French', -3000, -6200, 1800, 'nieuport-11', 30)
     + air_start('team1', 'corps', 'Air start, the corps aircraft', -2200, 600, 900, 'caudron-g3', 0)
-    + air_start('team1', 'no_70', 'Air start, No. 70', -5600, -600, 2100, 'sopwith-strutter', 0)
+    + air_start('team1', 'no_24', 'Air start, No. 24', -3400, -1600, 2000, 'airco-dh2', 0, 4)
     + flight('A Flight, No. 24', 'Air start, No. 24', 'airco-dh2', 3, ' '.join(['airmen-britain'] * 3), path('patrol'))
     + flight('B Flight, No. 24', 'Air start, B Flight', 'airco-dh2', 4, ' '.join(['airmen-britain'] * 4), path('patrol'))
     + flight('the Bristols', 'Air start, B Flight', 'bristol-scout', 3, ' '.join(['airmen-britain'] * 3), path('cover'),
@@ -254,13 +255,12 @@ come home.''',
              path('contact'))
     + flight('the French', 'Air start, the French', 'nieuport-11', 4, ' '.join(['airmen-france'] * 4), path('french'))
     + flight('No. 70\'s Strutters', 'Air start, No. 70', 'sopwith-strutter', 3, ' '.join(['airmen-britain'] * 3),
-             path('photo'), 240)
+             path('patrol'))
     + route('patrol', [(0, -2400, 2000), (2400, -2600, 2000, dict(wait=40)), (2600, -3900, 2100),
                        (1400, -2600, 2000, dict(wait=40))])
     + route('cover', [(200, 200, 2300), (2200, 1200, 2300), (2400, -2200, 2300), (400, -1800, 2300)])
     + route('contact', [(-300, -2800, 900, SPOT), (-600, 2000, 850), (200, 3800, 900, SPOT), (-900, -600, 850)])
-    + route('french', [(0, -5200, 1900), (2800, -4800, 2000), (3200, -3000, 2000), (800, -3600, 1900)])
-    + route('photo', [(-600, -200, 2200), (3600, 800, 2200, SPOT), (3800, -2600, 2200, SPOT)], loop=False),
+    + route('french', [(0, -5200, 1900), (2800, -4800, 2000), (3200, -3000, 2000), (800, -3600, 1900)]),
     '// the Germans: two-seaters from Bapaume and over the battle, and the scouts that come to clear the way for them\n'
     + air_start('team2', 'bapaume', 'Air start from Bapaume', 4600, 5200, 1500, 'albatros-c3', 225)
     + air_start('team2', 'clery', 'Air start over Clery', 3600, -400, 1400, 'albatros-c3', 180)
@@ -328,6 +328,81 @@ Shoot down two, and land.''',
     + route('photo', [(1400, 3000, 1500), (1500, 600, 1500), (3600, 1800, 1500)])
     + route('jasta', [(2600, 3000, 2300), (800, 1600, 2300), (2800, 400, 2300), (4200, 3600, 2300)]),
 ], parts=('_world', '_landmarks', '_ambience', '_vegetation'))
+
+# April 1917: the worst month the Royal Flying Corps had, and a big one
+
+MISSIONS['campaign-britain-1917-04-07'] = dict(map='cappy', header='''// The Somme, 7 April 1917: a mission of the British campaign, on cappy, and a big one.
+//
+// In April 1917, while the British attacked at Arras, the Royal Flying Corps lost more aircraft than in any month before.
+// Its corps and reconnaissance machines had to cross the lines whatever waited for them, and Richthofen's Jasta 11, on
+// Albatros D.IIIs, waited. No. 66 Squadron had brought its Sopwith Pups to Vert Galant on the 12th of March.
+//
+// The player leads A Flight of No. 66, sees two camera two-seaters over the German lines and back, shoots down one of the
+// enemy and lands. The mission, its day and its flights are ours, and the battle it stands in was fought to the north of
+// this map. The camera machines are unarmed Caudron G.4s, which stand in for the corps squadrons' two-seaters, and
+// Strutters escort them; No. 8 (Naval)'s Triplanes and No. 60's Nieuports are up too. Both armies' guns are firing.
+''', body=lambda: [
+    worldspawn('Bloody April: 7 April 1917', '''You have a flight of your own now, in No. 66,
+and this is the worst month the Corps has had.
+Two two-seaters go over to photograph the German
+lines, and Jasta 11 will be waiting for them.
+Bring at least one of them home, shoot down one
+of theirs, and land.
+The wind is from the west, and strong: chase too
+far east and it is a long way back.''',
+               dict(time_limit=25, season='spring', time='16:40', sky='clear', wind_speed=9, wind_angle=0, wind_gust=2,
+                    wind_turbulence=1, clouds=0.45, cloud_base=2800, cloud_top=3500, cloud_seed=407),
+               mission_escort='the camera', mission_escort_home=1, mission_downs=1, mission_home=1),
+    '// the player starts in the air at the head of A Flight behind our lines, and lands at Vert Galant or any field of '
+    'ours\n'
+    + air_start('team1', 'a_flight', 'Air start, A Flight', -3600, -1500, 2100, 'sopwith-pup', 0, 4),
+    aerodromes('cappy', {'vert_galant': 'sopwith-pup'}),
+    '// the camera machines and two of No. 70 close about them, which fly their route, and A Flight, which hunts\n'
+    + air_start('team1', 'camera', 'Air start, the camera', -3000, -1400, 1700, 'caudron-g4 sopwith-strutter', 0, 4)
+    + flight('the camera', 'Air start, the camera', 'caudron-g4', 2, 'airmen-britain airmen-britain',
+             path('camera'))
+    + flight('the close escort', 'Air start, the camera', 'sopwith-strutter', 2, 'airmen-britain airmen-britain',
+             path('camera'))
+    + flight('A Flight, No. 66', 'Air start, A Flight', 'sopwith-pup', 3, ' '.join(['airmen-britain'] * 3))
+    + route('camera', [(-1200, -1300, 1700), (1800, -1800, 1700, SPOT), (3000, 0, 1700, SPOT),
+                       (2000, 1400, 1700, SPOT), (-800, -600, 1700), (-3600, -1400, 1700)], loop=False),
+    '// the rest of the Corps that is up this afternoon: B Flight, No. 60, the Triplanes of No. 8 (Naval) and the\n'
+    '// machines that spot for the guns\n'
+    + air_start('team1', 'b_flight', 'Air start, B Flight', -3800, -4200, 2300, 'sopwith-pup', 0, 4)
+    + air_start('team1', 'no_60', 'Air start, No. 60', -3600, 3000, 2400, 'nieuport-17', 0, 4)
+    + air_start('team1', 'naval_8', 'Air start, the Triplanes', -5200, 400, 2700, 'sopwith-triplane', 0, 3)
+    + air_start('team1', 'corps', 'Air start, the corps aircraft', -2400, 4600, 1000, 'raf-be12', 0, 3)
+    + flight('B Flight, No. 66', 'Air start, B Flight', 'sopwith-pup', 4, ' '.join(['airmen-britain'] * 4))
+    + flight('No. 60', 'Air start, No. 60', 'nieuport-17', 4, ' '.join(['airmen-britain'] * 4), delay=90)
+    + flight('the Triplanes', 'Air start, the Triplanes', 'sopwith-triplane', 3, ' '.join(['airmen-britain'] * 3),
+             delay=300)
+    + flight('the corps aircraft', 'Air start, the corps aircraft', 'raf-be12', 3, ' '.join(['airmen-britain'] * 3),
+             path('contact'))
+    + route('contact', [(-600, 4000, 1000, SPOT), (-400, 1600, 900), (-1200, 5200, 1000, SPOT)]),
+    '// Jasta 11, its leader\'s flight first, and the Germans that come after: their scouts hunt, with no route\n'
+    + air_start('team2', 'jasta_11', 'Air start, Jasta 11', 4800, 800, 2600, 'albatros-d3', 180)
+    + air_start('team2', 'jasta_11b', 'Air start, the second flight', 5200, -2600, 2700, 'albatros-d3', 180)
+    + air_start('team2', 'halberstadts', 'Air start, the Halberstadts', 5600, 4400, 2300, 'halberstadt-d3', 180)
+    + air_start('team2', 'jasta_2', 'Air start, Jasta 2', 4600, 3200, 2400, 'albatros-d3', 200)
+    + air_start('team2', 'two_seaters', 'Air start, the two-seaters', 3000, -4600, 1200, 'albatros-c3', 180, 3)
+    + air_start('team2', 'rumplers', 'Air start, the Rumplers', 5800, 2200, 3600, 'rumpler-c4', 180, 2)
+    + flight('Jasta 11', 'Air start, Jasta 11', 'albatros-d3', 4, 'Richthofen Lothar Wolff Schaefer', delay=30)
+    + flight('the second flight', 'Air start, the second flight', 'albatros-d3', 4, ' '.join(['airmen-germany'] * 4),
+             delay=120)
+    + flight('the Halberstadts', 'Air start, the Halberstadts', 'halberstadt-d3', 4, ' '.join(['airmen-germany'] * 4),
+             delay=200)
+    + flight('Jasta 2', 'Air start, Jasta 2', 'albatros-d3', 4, ' '.join(['airmen-germany'] * 4), delay=210)
+    + flight('the two-seaters', 'Air start, the two-seaters', 'albatros-c3', 3, ' '.join(['airmen-germany'] * 3),
+             path('spot'))
+    + flight('the Rumplers', 'Air start, the Rumplers', 'rumpler-c4', 2, ' '.join(['airmen-germany'] * 2),
+             path('photo'), 360)
+    + route('spot', [(800, -4400, 1100, SPOT), (400, -2800, 1100), (2400, -5200, 1200)])
+    + route('photo', [(-1200, 600, 3600), (-1000, -2800, 3600), (2600, -800, 3600)])
+    + ent('misc_balloon_team1', origin='-3500 -3200 1500', angle=190, height=800)
+    + ent('misc_balloon_team1', origin='-3500 3300 1500', angle=190, height=800)
+    + ent('misc_balloon_team2', origin='3600 -5200 1500', angle=170, height=800)
+    + ent('misc_balloon_team2', origin='3600 3200 1500', angle=170, height=800),
+], parts=('_world', '_landmarks', '_ambience', '_vegetation'), flak=True)
 
 
 def write(name):

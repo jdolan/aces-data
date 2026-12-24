@@ -4,20 +4,21 @@
 // Peronne through Pys to Gommecourt, the first out at 6.45, and kept German machines off the corps aircraft that watched
 // the infantry. Hawker's whole order of the 30th of June was "Attack Everything".
 //
-// The player is one of No. 24's, and holds the air over Peronne for three minutes with the squadron about, shoots down
-// one of the enemy and lands. The French, who attacked south of the river, have their Nieuports up; No. 70's Strutters
-// come later; Caudron G.3s stand in for the corps aircraft. Both armies' guns are firing.
+// The player, lent to No. 70 and its Strutters, the first of which had come to France that spring, holds the air over
+// Peronne for three minutes, shoots down one of the enemy and lands. That the player was lent is ours. The French, who
+// attacked south of the river, have their Nieuports up; Caudron G.3s stand in for the corps aircraft. Both armies' guns
+// are firing.
 // Written by scripts/aces/campaign.py. The overlay's format is described in the aces game's README, under Scenarios.
 
 {
 	"classname" "worldspawn"
 	"message" "Somme: 1 July 1916"
 	"brief" "Our whole line goes over at half past seven.
-Major Hawker's order is two words: attack
-everything. Keep the Germans off the two-seaters
-that watch our infantry. Hold the air over
-Peronne for three minutes, shoot one down, and
-come home."
+Major Hawker has lent you to No. 70 and its new
+two-seaters. His order goes with you: attack
+everything. Hold the air over Peronne for three
+minutes, shoot one down, and come home.
+Your observer guards your tail."
 	"single_life" "1"
 	"mission_team" "Entente"
 	"mission_downs" "1"
@@ -1055,42 +1056,42 @@ come home."
 	"height" "2200"
 	"objective" "Peronne"
 }
-// the player starts in the air with A Flight behind our lines, and lands at Bertangles or any field of ours
+// the player starts in the air with No. 70 behind our lines, and lands at Bertangles or any field of ours
 {
 	"classname" "func_aerodrome_team1"
-	"targetname" "no_24"
-	"name" "Air start, No. 24"
+	"targetname" "no_70"
+	"name" "Air start, No. 70"
 	"origin" "-2800 -2200 1900"
-	"aircraft" "airco-dh2"
+	"aircraft" "sopwith-strutter"
 }
 {
 	"classname" "info_aircraft_spawn"
-	"target" "no_24"
+	"target" "no_70"
 	"origin" "-2800 -2200 1900"
 	"angles" "0 0 0"
 }
 {
 	"classname" "info_aircraft_spawn"
-	"target" "no_24"
+	"target" "no_70"
 	"origin" "-2800 -2140 1900"
 	"angles" "0 0 0"
 }
 {
 	"classname" "info_aircraft_spawn"
-	"target" "no_24"
+	"target" "no_70"
 	"origin" "-2800 -2080 1900"
 	"angles" "0 0 0"
 }
 {
 	"classname" "info_aircraft_spawn"
-	"target" "no_24"
+	"target" "no_70"
 	"origin" "-2800 -2020 1900"
 	"angles" "0 0 0"
 }
 {
 	"classname" "func_aerodrome_team1"
 	"targetname" "bertangles"
-	"aircraft" "airco-dh2"
+	"aircraft" "sopwith-strutter airco-dh2"
 	"name" "Bertangles"
 	"origin" "-6821.5 3318.5 524"
 	"mins" "-368.73 -184.36 -5"
@@ -2025,33 +2026,33 @@ come home."
 }
 {
 	"classname" "func_aerodrome_team1"
-	"targetname" "no_70"
-	"name" "Air start, No. 70"
-	"origin" "-5600 -600 2100"
-	"aircraft" "sopwith-strutter"
+	"targetname" "no_24"
+	"name" "Air start, No. 24"
+	"origin" "-3400 -1600 2000"
+	"aircraft" "airco-dh2"
 }
 {
 	"classname" "info_aircraft_spawn"
-	"target" "no_70"
-	"origin" "-5600 -600 2100"
+	"target" "no_24"
+	"origin" "-3400 -1600 2000"
 	"angles" "0 0 0"
 }
 {
 	"classname" "info_aircraft_spawn"
-	"target" "no_70"
-	"origin" "-5600 -540 2100"
+	"target" "no_24"
+	"origin" "-3400 -1540 2000"
 	"angles" "0 0 0"
 }
 {
 	"classname" "info_aircraft_spawn"
-	"target" "no_70"
-	"origin" "-5600 -480 2100"
+	"target" "no_24"
+	"origin" "-3400 -1480 2000"
 	"angles" "0 0 0"
 }
 {
 	"classname" "info_aircraft_spawn"
-	"target" "no_70"
-	"origin" "-5600 -420 2100"
+	"target" "no_24"
+	"origin" "-3400 -1420 2000"
 	"angles" "0 0 0"
 }
 {
@@ -2115,10 +2116,10 @@ come home."
 	"aerodrome" "Air start, No. 70"
 	"aircraft" "sopwith-strutter"
 	"count" "3"
-	"delay" "240"
+	"delay" "0"
 	"respawn" "-1"
 	"ai" "airmen-britain airmen-britain airmen-britain"
-	"target" "photo_0"
+	"target" "patrol_0"
 }
 {
 	"classname" "info_waypoint"
@@ -2221,27 +2222,6 @@ come home."
 	"targetname" "french_3"
 	"origin" "800 -3600 1900"
 	"target" "french_0"
-}
-{
-	"classname" "info_waypoint"
-	"targetname" "photo_0"
-	"origin" "-600 -200 2200"
-	"target" "photo_1"
-}
-{
-	"classname" "info_waypoint"
-	"targetname" "photo_1"
-	"origin" "3600 800 2200"
-	"target" "photo_2"
-	"spawnflags" "2"
-	"points" "5"
-}
-{
-	"classname" "info_waypoint"
-	"targetname" "photo_2"
-	"origin" "3800 -2600 2200"
-	"spawnflags" "2"
-	"points" "5"
 }
 // the Germans: two-seaters from Bapaume and over the battle, and the scouts that come to clear the way for them
 {
