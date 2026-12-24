@@ -1,7 +1,7 @@
 {
   // Fokker Dr.I, Oberursel Ur.II rotary, 82 kW (110 hp)
   "title": "Fokker Dr.I",
-  "faction": "central",
+  "nations": [ "germany" ],
   // Empty 422 kg: its loaded mass less its crew, fuel, bullets and bombs.
   "mass": 586,
   "emptyMass": 422,

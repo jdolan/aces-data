@@ -2,7 +2,7 @@
   // RAF S.E.5a, Hispano-Suiza 8A, 149 kW (200 hp); its Lewis on the upper wing, and its Vickers,
   // the Sopwith Camel's, which its model lacked (target/aces/docs/models-raf-se5a.txt)
   "title": "RAF S.E.5a",
-  "faction": "entente",
+  "nations": [ "britain", "usa" ],
   // Empty 631 kg: its loaded mass less its crew, fuel, bullets and bombs.
   // Bombs: four 20 lb Cooper bombs, as it carried (Great War Forum).
   "mass": 902,

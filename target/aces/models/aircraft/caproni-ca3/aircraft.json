@@ -2,7 +2,7 @@
   // Caproni Ca.3, three Isotta-Fraschini V.4B, 112 kW (150 hp) each: two tractors and a pusher;
   // its gunners' guns are not its pilots'
   "title": "Caproni Ca.3",
-  "faction": "entente",
+  "nations": [ "italy", "france", "usa" ],
   // Empty 2084 kg: its loaded mass less its crew, fuel, bullets and bombs (published: 2300 kg published empty).
   // Bombs: 800 kg at most (Wikipedia, Ca.36), or its normal 200 kg (skytamer.com), as bombs of 50
   // kg, stand-ins: no source names its bombs.

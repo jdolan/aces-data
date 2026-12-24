@@ -17,7 +17,7 @@
   // exceed speed, g limit and climbing speed; and its fuel, which its endurance burns at full power in
   // a little over two hours.
   "title": "Bristol Scout C",
-  "faction": "entente",
+  "nations": [ "britain" ],
   // Empty 375 kg (published 358 kg): its loaded mass less its crew, fuel, both guns' bullets and bombs.
   "mass": 542,
   "emptyMass": 375,

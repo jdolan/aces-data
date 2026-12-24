@@ -9,7 +9,7 @@
   // Estimated, for Flight to tune: its sea-level speed and climb, above its figures at height; its stall, by its
   // wing loading; its climbing and never-exceed speeds, its rolls and rates, its g limit and its bullets.
   "title": "Sopwith Snipe",
-  "faction": "entente",
+  "nations": [ "britain" ],
   // Empty 597 kg: its loaded mass less its crew, fuel, bullets and bombs (published: 595 kg empty).
   "mass": 916,
   "emptyMass": 597,

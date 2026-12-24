@@ -2,7 +2,7 @@
   // Airco DH.2, Gnome Monosoupape rotary, 75 kW (100 hp), pushing; its Lewis in the nose of its
   // nacelle, its tail on booms
   "title": "Airco DH.2",
-  "faction": "entente",
+  "nations": [ "britain" ],
   // Empty 483 kg: its loaded mass less its crew, fuel, bullets and bombs.
   "mass": 654,
   "emptyMass": 483,

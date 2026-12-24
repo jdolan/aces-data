@@ -4,7 +4,7 @@
   // climb is that of 2000 m in 5 minutes 30 seconds (6.1 m/s on average) and 3000 m in 9 minutes. Its
   // stall speed, rates, vne, g limit and fuel are estimates.
   "title": "Nieuport 17",
-  "faction": "entente",
+  "nations": [ "france", "britain", "italy" ],
   // Empty 411 kg: its loaded mass less its crew, fuel, bullets and bombs.
   "mass": 560,
   "emptyMass": 411,

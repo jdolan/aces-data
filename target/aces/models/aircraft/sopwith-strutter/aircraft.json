@@ -12,7 +12,7 @@
   // its figures at height; its climbing and never-exceed speeds, its rolls and rates, its g limit, its fuel, its
   // endurance of its engine, and its observer's arc.
   "title": "Sopwith 1 1/2 Strutter",
-  "faction": "entente",
+  "nations": [ "britain", "france", "usa" ],
   // Empty 575 kg: its loaded mass less its crew, fuel, bullets and bombs (published: 592 kg empty).
   "mass": 975,
   "emptyMass": 575,

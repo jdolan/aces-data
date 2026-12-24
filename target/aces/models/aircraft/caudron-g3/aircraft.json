@@ -1,7 +1,7 @@
 {
   // Caudron G.3, Le Rhone 9C rotary, 60 kW (80 hp); unarmed, its pilot behind its observer
   "title": "Caudron G.3",
-  "faction": "entente",
+  "nations": [ "france", "britain", "italy" ],
   // Empty 452 kg: its loaded mass less its crew, fuel, bullets and bombs.
   // Bombs: two of 8 kg, stand-ins: no figure found for its hand-dropped bombs.
   "mass": 710,

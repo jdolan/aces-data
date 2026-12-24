@@ -14,7 +14,7 @@
   // loadings; its climbing and never-exceed speeds, its rolls and rates, below the O/400's; its g limit; and
   // its gunners' arcs.
   "title": "Staaken R.VI",
-  "faction": "central",
+  "nations": [ "germany" ],
   // Empty 8,264 kg: its loaded mass less its crew, fuel, bullets and bombs (published: 7,921 kg empty).
   "mass": 11848,
   "emptyMass": 8264,

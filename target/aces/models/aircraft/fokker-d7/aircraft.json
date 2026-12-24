@@ -9,7 +9,7 @@
   // estimate; its roll, also an estimate, is a little above the Albatros D.III's, for its balanced
   // ailerons.
   "title": "Fokker D.VII",
-  "faction": "central",
+  "nations": [ "germany" ],
   // Empty 722 kg: its loaded mass less its crew, fuel, bullets and bombs.
   "mass": 906,
   "emptyMass": 722,
