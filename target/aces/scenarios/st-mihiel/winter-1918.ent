@@ -26,8 +26,7 @@
 	"classname" "worldspawn"
 	"message" "Aerodrome Raid by Night: Winter 1918"
 	"objective_limit" "10"
-	"brief" "Bomb the enemy's fields until they close,
-and bring down the bombers that fly against yours.
+	"brief" "Bomb the enemy's fields until they close, and bring down the bombers that fly against yours.
 Each field closed scores 5 objective points for your team.
 Two complete the objective; 10 objective points ends the match."
 	"season" "winter"
