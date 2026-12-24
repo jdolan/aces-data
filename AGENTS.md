@@ -74,6 +74,16 @@ terrain map, grass mask and the grid of whose ground each place is on, `teams.da
 `scenarios/<name>/` and `mapshots/<name>/` the same. The client game reads the masks and the ground
 from these paths when a scenario's `misc_vegetation` and `misc_grass` name none.
 
+A scenario's file name says what it is, and each menu lists only its own kind:
+
+- `_<part>.ent`: a part, which the editor imports into a scenario, and no one plays.
+- `multiplayer-<name>.ent`: a match, which Host and the vote for the next match list.
+- `sortie-<name>.ent`: the Sortie page's, which copies `sortie-template.ent` to `sortie-tmp.ent` and plays it.
+- `campaign-<nation>-<date>.ent`: a mission of a campaign, which the Campaign tab alone lists.
+
+A scenario's mapshot takes its whole name, `mapshots/<map>/multiplayer-<name>.jpg`. A name with none of these, as a
+player's own, is a multiplayer match's.
+
 These rules fail silently:
 
 - **`/usr/local/share/quetoo/aces` MUST be a symbolic link to this `target/aces`**, and

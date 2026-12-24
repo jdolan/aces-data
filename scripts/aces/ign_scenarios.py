@@ -389,7 +389,7 @@ def build(spec):
              strip('_vegetation.ent') + '\n')
     if spec.get('guns'):
         body += '\n// And the guns, from the part _guns.\n\n' + strip('_guns.ent') + '\n'
-    open('%s/%s.ent' % (D, spec['name']), 'w').write(body)
+    open('%s/multiplayer-%s.ent' % (D, spec['name']), 'w').write(body)
 
 
 AIR = {'vosges': ('Ochsenfeld', 'Rhine plain'), 'argonne': ('Aire valley', 'Argonne forest'),
