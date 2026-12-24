@@ -8,37 +8,18 @@ core in a riveted frame laid across them; its header tank, sides and filler cap 
 
 Run with Python's -I; needs numpy, scipy and Pillow. Run it again and only the textures are written.
 """
-import glob, os
+import glob, os, sys
 import numpy as np
-from PIL import Image
-from scipy import ndimage
 
-FOLDER = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..', '..', 'target', 'aces', 'models',
-                      'aircraft', 'albatros-c3')
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.dirname(os.path.dirname(HERE)))
+from acmaps import noise, write_material
+
+FOLDER = os.path.join(HERE, '..', '..', '..', '..', 'target', 'aces', 'models', 'aircraft', 'albatros-c3')
 M = 'aircraft/albatros-c3/'
 SKIN = M + 'avici_1'
 CORE_LEFT, CORE_UP = (-0.554, 0.550), (1.015, 1.395)          # the core's rectangle, in metres
 W, H = 1024, 352
-
-
-def noise(shape, sigma, seed):
-    a = ndimage.gaussian_filter(np.random.default_rng(seed).random(shape), sigma, mode='wrap')
-    return (a - a.mean()) / a.std()
-
-
-def save(a, name):
-    Image.fromarray(np.clip(a, 0, 255).round().astype(np.uint8)).save(os.path.join(FOLDER, name), quality=92)
-
-
-def maps(name, colour, height, shine, gloss, finish):
-    """A material's textures and its .mat, from its colour, its relief in texels and its specular colour."""
-    slope = lambda axis: (np.roll(height, -1, axis) - np.roll(height, 1, axis)) * 0.5
-    n = np.dstack((-slope(1), slope(0), np.ones(height.shape)))
-    save(colour, name + '.jpg')
-    save((n / np.linalg.norm(n, axis=2)[..., None] * 0.5 + 0.5) * 255, name + '_norm.jpg')
-    save(np.dstack((shine, np.full(height.shape, gloss))), name + '_spec.png')
-    open(os.path.join(FOLDER, name + '.mat'), 'w').write(
-        '{\n\tdiffusemap %s%s\n\troughness %g\n\thardness %g\n\tspecularity %g\n}\n' % ((M, name) + finish))
 
 
 def textures():
@@ -68,12 +49,12 @@ def textures():
         colour[(d >= 4.5) & (d < 6.0)] *= 0.55
     inner = (edge >= 18) & (edge < 24)
     colour[inner] *= 0.45                                    # the core sits back from its frame
-    maps('radiator', colour, height, shine, 205, (1.25, 2.5, 2.0))
+    write_material(FOLDER, M, 'radiator', colour, height, shine, 205, (1.25, 2.5, 2.0))
 
     fine, broad, mottle = noise((256, 256), 1.0, 7), noise((256, 256), 18, 8), noise((256, 256), 6, 9)
     colour = np.array((124.0, 126.0, 120.0))[None, None] * (1 + 0.04 * fine + 0.06 * broad + 0.02 * mottle)[..., None]
     shine = np.array((118.0, 120.0, 122.0))[None, None] * (1 + 0.08 * fine + 0.1 * broad)[..., None]
-    maps('radiator_case', colour, 0.25 * fine + 0.5 * mottle, shine, 200, (1.5, 2.5, 2.25))
+    write_material(FOLDER, M, 'radiator_case', colour, 0.25 * fine + 0.5 * mottle, shine, 200, (1.5, 2.5, 2.25))
 
 
 def main():
