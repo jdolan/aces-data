@@ -221,7 +221,9 @@ VILLAGES = {
 }.get(MAP, [])
 if VILLAGES:
     marks = ['// %s\'s landmarks, a part for the scenario editor to import: the villages that the chart names.\n' % (TITLE[0].upper() + TITLE[1:])]
-    for name, x, y in VILLAGES:
+    # a field's marker names its village, and a landmark of the same name would be drawn as a second field
+    names = {f[6] for f in FIELDS}
+    for name, x, y in [v for v in VILLAGES if v[0] not in names]:
         marks.append('{\n\t"classname" "info_landmark"\n\t"name" "%s"\n\t"origin" "%d %d %d"\n}\n' % (name, x, y, int(ground(x, y)) + 10))
     write('_landmarks.ent', '\n'.join(marks))
 
@@ -240,6 +242,8 @@ BATTERIES = {
                  2: [('Langemarck battery', FH, .15, 700, 0), ('Pilckem heavy battery', HH, .38, 900, 0), ('Gheluvelt battery', FH, .62, 700, 0), ('Hollebeke heavy battery', HH, .85, 900, 450)]},
     'st-mihiel': {1: [('Rouvrois battery', FH, .18, 900, 0), ('Maizey heavy battery', HH, .3, 500, 0), ('Ailly battery', FH, .55, 800, 0), ('Rambucourt heavy battery', HH, .93, 900, 0)],
                   2: [('Lamorville battery', FH, .12, 700, 0), ('Spada heavy battery', HH, .18, 900, 0), ('Camp des Romains battery', FH, .53, 1100, 0), ('Montsec heavy battery', HH, .9, 1900, 100)]},
+    'grappa': {1: [('Col Caprile battery', FH, .15, 2600, 0), ('Pertica heavy battery', HH, .36, 2000, 0), ('Pederobba battery', FH, .72, 1600, 0), ('Onigo heavy battery', HH, .75, 2600, 0)],
+               2: [('Cismon battery', FH, .13, 1600, 0), ('Schievenin heavy battery', HH, .42, 2800, 0), ('Alano battery', FH, .55, 1400, 0), ('Fener heavy battery', HH, .75, 2400, 0)]},
 }.get(MAP)
 # a map whose batteries are yet to be placed has its parts above, and no guns or scenarios
 if BATTERIES is None:
@@ -271,12 +275,11 @@ def art(team, name, model, f, back, along):
 
 
 # where a gun would stand in water, on a road or in a building, how far behind the front and along it it stands instead
-NUDGE = {'flanders': {('func_flak', 1, .22): (700, 350), ('func_machine_gun_nest', 1, .6): (300, 0),
-                      ('func_flak', 2, .52): (700, 550), ('func_flak', 2, .8): (600, 400)},
-         'st-mihiel': {('func_machine_gun_nest', 1, .08): (300, 0), ('func_machine_gun_nest', 1, .34): (500, 0),
-                       ('func_machine_gun_nest', 1, .6): (300, 600), ('func_machine_gun_nest', 1, .86): (300, 0),
-                       ('func_machine_gun_nest', 2, .6): (300, -300), ('func_machine_gun_nest', 2, .86): (400, -300),
-                       ('func_flak', 2, .8): (700, 300)}}.get(MAP, {})
+NUDGE = {'flanders': {('func_flak', 1, .22): (700, 350), ('func_flak', 2, .52): (700, 550),
+                      ('func_flak', 2, .8): (600, 400)},
+         'st-mihiel': {('func_flak', 2, .8): (700, 300)},
+         'grappa': {('func_flak', 1, .22): (1400, 700), ('func_flak', 1, .52): (550, 300), ('func_flak', 2, .22): (800, 500),
+                    ('func_flak', 2, .52): (550, 300)}}.get(MAP, {})
 
 
 def gun(cls, team, f, back, along=0):
@@ -293,12 +296,10 @@ gunsOut = ['// %s\'s guns, a part for the scenario editor to import: the artille
 for team in (1, 2):
     for name, model, f, back, along in BATTERIES[team]:
         gunsOut.append(art(team, name, model, f, back, along))
-gunsOut.append('// The anti-aircraft guns, and the machine-gun nests\n')
+gunsOut.append('// The anti-aircraft guns\n')
 for t in (1, 2):
     for f in (.22, .52, .8):
         gunsOut.append(gun('func_flak', t, f, 700, 200 * t))
-    for f in (.08, .34, .6, .86):
-        gunsOut.append(gun('func_machine_gun_nest', t, f, 400))
 if MAP == 'st-mihiel':
     # and a nest on the summit of Montsec, from which the Germans watched the plain for four years
     gunsOut.append('{\n\t"classname" "func_machine_gun_nest_team2"\n\t"origin" "6067 -2285 %d"\n\t"angle" "270"\n}\n'
@@ -373,21 +374,30 @@ def flight(name, aero, target, ac, count, delay, respawn):
     return '{\n\t"classname" "info_flight"\n\t"name" "%s"\n\t"aerodrome" "%s"\n\t"target" "%s"\n\t"aircraft" "%s"\n\t"count" "%d"\n\t"delay" "%d"\n\t"respawn" "%d"\n}\n' % (name, aero, target, ac, count, delay, respawn)
 
 
-def raid(prefix, own, enemy, ac, count, delay, f=.5, spot=1700, bomb=1100):
-    """A sortie from own field that spots over the front at f and bombs the field enemy, at heights above the ground."""
+def raid(prefix, own, enemy, ac, count, delay, f=.5, spot=1700, bomb=1100, via=(), out=(), back=()):
+    """A sortie from own field that spots over the front at f and bombs the field enemy, at heights above the ground. It flies
+    to the front by way of `via`, on to the field by way of `out`, and home by way of `back`, each a list of points."""
     sx, sy = front_at(f)[:2]
     ex, ey = fields[enemy]['d']['origin'].split()[:2]
     ex, ey = float(ex), float(ey)
     ez = float(fields[enemy]['d']['origin'].split()[2])
     name = fields[own]['d']['name']
-    return (wp(prefix + '_front', prefix + '_bomb', sx, sy, int(ground(sx, sy)) + spot, 2, '\t"wait" "60"\n\t"points" "5"\n') +
-            wp(prefix + '_bomb', None, ex, ey, int(ez) + bomb, 1, '\t"radius" "300"\n') +
-            flight('the %s sortie from %s' % (AC_TITLE.get(ac, ac), name), name, prefix + '_front', ac, count, delay, 300))
+    over = lambda x, y: int(ground(x, y)) + spot
+    route = [('%s_via%d' % (prefix, i), x, y, over(x, y), 0, '') for i, (x, y) in enumerate(via)]
+    route.append((prefix + '_front', sx, sy, over(sx, sy), 2, '\t"wait" "60"\n\t"points" "5"\n'))
+    route += [('%s_out%d' % (prefix, i), x, y, over(x, y), 0, '') for i, (x, y) in enumerate(out)]
+    route.append((prefix + '_bomb', ex, ey, int(ez) + bomb, 1, '\t"radius" "300"\n'))
+    route += [('%s_back%d' % (prefix, i), x, y, over(x, y), 0, '') for i, (x, y) in enumerate(back)]
+    out_ = ''
+    for i, (tn, x, y, z, flags, extra) in enumerate(route):
+        out_ += wp(tn, route[i + 1][0] if i + 1 < len(route) else None, x, y, z, flags, extra)
+    return out_ + flight('the %s sortie from %s' % (AC_TITLE.get(ac, ac), name), name, route[0][0], ac, count, delay, 300)
 
 
 AC_TITLE = {'rumpler-c4': 'Rumpler C.IV', 'albatros-c3': 'Albatros C.III', 'caudron-g4': 'Caudron G.4', 'breguet-14': 'Breguet 14', 'gotha-g5': 'Gotha G.V',
             'handley-page-o400': 'Handley Page',
-            'albatros-b2': 'Albatros B.II', 'caudron-g3': 'Caudron G.3', 'caproni-ca3': 'Caproni', 'rumpler-c4': 'Rumpler C.IV'}
+            'albatros-b2': 'Albatros B.II', 'caudron-g3': 'Caudron G.3', 'caproni-ca3': 'Caproni', 'rumpler-c4': 'Rumpler C.IV',
+            'ansaldo-sva5': 'SVA.5'}
 
 
 def build(spec):
@@ -418,7 +428,7 @@ def build(spec):
 
 
 AIR = {'vosges': ('Ochsenfeld', 'Rhine plain'), 'argonne': ('Aire valley', 'Argonne forest'),
-       'flanders': ('Yser', 'Passchendaele ridge'), 'st-mihiel': ('Meuse', 'Woevre')}[MAP]
+       'flanders': ('Yser', 'Passchendaele ridge'), 'st-mihiel': ('Meuse', 'Woevre'), 'grappa': ('Venetian plain', 'Feltre valley')}[MAP]
 
 
 def wind(speed, angle, gust, turb):
@@ -458,6 +468,13 @@ NOTE = {
 // Bouconville and Han-sur-Meuse, and behind the German for Richecourt, Spada, Buxieres and Nonsard. The forward fields keep the
 // better climbers, and the rear fields the two-seaters, which take off and climb to their work; each air start keeps fighters alone,
 // already up on patrol. The overlay's format is described in the aces game's README, under Scenarios.
+''',
+    'grappa': '''// The map is Monte Grappa and the Piave about it: the front runs east from the Brenta over Grappa's northern ridges and Monte Tomba
+// to the Piave, and down the river, Italy and its allies to the south and Austria-Hungary and Germany to the north. The fields behind
+// the Entente's lines are named for Casoni, Asolo, Cornuda and Cavaso, and behind the Central Powers' for Feltre, Quero, Segusino and
+// Alano. The forward fields keep fighters, and the rear fields the bombers and two-seaters too; each air start keeps fighters alone,
+// already up on patrol. The clouds lie above the summit. No pilot of Austria-Hungary is on the roster yet, so German pilots fly for
+// the Central Powers. The overlay's format is described in the aces game's README, under Scenarios.
 ''',
 }[MAP]
 
@@ -918,11 +935,151 @@ elif MAP == 'st-mihiel':
               'g1': 'fokker-d7 fokker-d7f', 'g2': 'albatros-c3 rumpler-c4 fokker-d7', 'g3': 'fokker-d7f siemens-schuckert-d4',
               'g4': 'gotha-g5 fokker-d7 aeg-g4 staaken-r6'}))
 
+if MAP == 'grappa':
+    balloons = [(1, .2, 1100, 'Balloon Bust', 700, -600), (1, .7, 1300, 'Balloon Bust'),
+                (2, .2, 700, 'Balloon Bust'), (2, .72, 1500, 'Balloon Bust', 700, -300)]
+    SPECS.append(dict(name='winter-1917', guns=False,
+        header='''// Grappa, winter 1917: a scenario on grappa.
+//
+// After the rout at Caporetto that autumn, the Italian army turned and held on Monte Grappa and along the Piave. The Austrians
+// and the Germans with them attacked the mountain from the 13th to the 26th of November and again from the 11th to the 21st of
+// December, and were held. Britain sent squadrons of Sopwith Camels and R.E.8s to Italy, and on the 26th of December the
+// Central Powers' aircraft came over to bomb the British on their field at Istrana. Each army's kite balloons watched the
+// front from behind the ridges.
+//
+// A winter afternoon, clear and cold, the sun low over the snow of the mountain, the wind from the north.
+//
+// - The Entente: the Nieuport 17, the SPAD S.VII and the Sopwith Camel; and the Sopwith 1 1/2 Strutter, which stands in for
+//   the R.E.8.
+// - The Central Powers: the Albatros D.III, which Austria-Hungary built too, and the D.Va; the Pfalz D.III; the Albatros
+//   C.III and the Rumpler C.IV.
+//
+// Mission, Balloon Bust: the kite balloons, two to a team, are its members, each worth 5 objective points when an enemy pilot
+// downs it; four complete it.
+//
+''' + NOTE,
+        world=[('message', 'Balloon Bust: Winter 1917'), ('objective_limit', '20'),
+               ('brief', 'Bring down the kite balloons, both teams\'.\nEach one an enemy pilot downs scores 5 objective points for their team.\nFour completes the objective; 20 objective points ends the match.'),
+               ('season', 'winter'), ('time', '15:30')] + wind(3, 270, 1, 0.6) + sky(0.2, 2300, 2900, 1217) + [('ai', 'Baracca Barker Brumowski Arigi')],
+        objectives=[('Balloon Bust', 4)],
+        balloons=balloons,
+        air=('sopwith-camel nieuport-17', 'albatros-d3 albatros-d5'),
+        keep={'f1': 'spad-s7 nieuport-17', 'f2': 'nieuport-17 spad-s7', 'f3': 'sopwith-camel sopwith-strutter', 'f4': 'nieuport-17 spad-s7',
+              'g1': 'albatros-d3 albatros-d5', 'g2': 'albatros-c3 rumpler-c4 albatros-d3', 'g3': 'albatros-d3 pfalz-d3',
+              'g4': 'albatros-d3'}))
+    SPECS.append(dict(name='spring-1918', guns=False,
+        header='''// Grappa, spring 1918: a scenario on grappa.
+//
+// Through the winter and the spring of 1918 the front on Grappa held still while both armies got ready, Austria-Hungary for one
+// more great offensive, in June, and Italy to meet it. In the air each watched the other's side of the mountain and kept the
+// other's aircraft from watching its own.
+//
+// A spring morning, fair and fresh, the wind from the north.
+//
+// - The Entente: the SPAD S.VII and S.XIII, the Nieuport 17, the Sopwith Camel, and the Ansaldo SVA.5, which Italy sent out
+//   that spring.
+// - The Central Powers: the Albatros D.III and D.Va and the Pfalz D.III; the Albatros C.III and the Rumpler C.IV.
+//
+// Mission, Combat Patrol: two combat air patrols hang over the lines, one over Grappa and one over the Piave, each held for a
+// minute by the team with more aircraft in it; each minute held counts toward the objective, and six complete it.
+//
+''' + NOTE,
+        world=[('message', 'Combat Patrol: Spring 1918'), ('objective_limit', '30'),
+               ('brief', 'Hold the two patrols over the lines.\nEach minute that your team holds a patrol scores 5 objective points.\nThe first team to 30 objective points wins. Kills count toward your score, not the objectives.'),
+               ('season', 'spring'), ('time', '08:30')] + wind(3, 270, 1.5, 0.9) + sky(0.3, 2400, 3100, 418) + [('ai', 'Baracca Scaroni Brumowski Linke-Crawford')],
+        objectives=[('Combat Patrol', 6)],
+        caps=[('Grappa patrol', .25, 'Combat Patrol', 800), ('Piave patrol', .8, 'Combat Patrol', 1500)],
+        air=('spad-s13 nieuport-17', 'albatros-d5 albatros-d3'),
+        keep={'f1': 'spad-s7 spad-s13', 'f2': 'ansaldo-sva5 nieuport-17', 'f3': 'sopwith-camel', 'f4': 'nieuport-17 spad-s7',
+              'g1': 'albatros-d5 albatros-d3', 'g2': 'albatros-c3 rumpler-c4', 'g3': 'albatros-d5 pfalz-d3', 'g4': 'albatros-d3'}))
+    # the raids keep to the valley of the Piave: the mountains on either side of it rise faster than a bomber climbs, and Feltre,
+    # ringed by them, launches none
+    low, gorge = (5900, -2000), (5700, 2800)
+    fn = (raid('ca', 'f2', 'g2', 'caproni-ca3', 1, 150, .8, 1100, 1500, via=[low], out=[gorge], back=[gorge, low]) +
+          raid('sv', 'f3', 'g3', 'ansaldo-sva5', 2, 90, .8, 1100, 1500, via=[low], back=[low]) +
+          raid('go', 'g3', 'f4', 'gotha-g5', 2, 150, .8, 1100, 1500, back=[low]))
+    SPECS.append(dict(name='summer-1918', guns=False,
+        header='''// Grappa, summer 1918: a scenario on grappa.
+//
+// On the 15th of June 1918 Austria-Hungary attacked on Grappa, on the Montello and across the Piave, its last offensive, and
+// by the 23rd it had failed. Italy's Caproni bombers and fighters and the British flew against it.
+//
+// A summer night under a bright moon, the wind down off the mountains.
+//
+// - The Entente: the Caproni Ca.3; the Ansaldo SVA.5; the SPAD S.VII and S.XIII, the Sopwith Camel and the Nieuport 17.
+// - The Central Powers: the Gotha G.V, which stands in for Austria-Hungary's bombers; the Albatros D.III and D.Va and the
+//   Pfalz D.III; the Albatros C.III and the Rumpler C.IV.
+//
+// Mission, Aerodrome Raid by night: each team sends its bombers, which spot from the lines and then bomb the other's fields: the
+// Caproni from Asolo to Quero, the SVAs from Cornuda to Segusino, and the Gothas from Segusino to Cavaso, all by way of the
+// valley of the Piave. Closing a field counts toward the objective; two complete it.
+//
+''' + NOTE,
+        world=[('message', 'Aerodrome Raid by Night: Summer 1918'), ('objective_limit', '10'),
+               ('brief', 'Bomb the enemy\'s fields until they close, and bring down the bombers that fly against yours.\nEach field closed scores 5 objective points for your team.\nTwo complete the objective; 10 objective points ends the match.'),
+               ('season', 'summer'), ('time', '22:30'), ('moon', 'full')] + wind(3, 270, 1, 0.5) + sky(0.2, 2500, 3200, 618) + [('ai', 'Scaroni Piccio Barker Brumowski Linke-Crawford')],
+        objectives=[('Aerodrome Raid', 2)], fieldObjective='Aerodrome Raid', flights=fn,
+        air=('sopwith-camel spad-s7', 'albatros-d5 pfalz-d3'),
+        keep={'f1': 'spad-s7 spad-s13', 'f2': 'caproni-ca3 sopwith-camel', 'f3': 'ansaldo-sva5 spad-s13', 'f4': 'sopwith-camel nieuport-17',
+              'g1': 'albatros-d5 albatros-d3', 'g2': 'rumpler-c4 albatros-c3', 'g3': 'gotha-g5 albatros-d5',
+              'g4': 'albatros-d3 pfalz-d3'}))
+    low, gorge = (5900, -2000), (5700, 2800)
+    fs = (raid('ca', 'f2', 'g2', 'caproni-ca3', 1, 150, .8, 1100, 1500, via=[low], out=[gorge], back=[gorge, low]) +
+          raid('sv', 'f3', 'g3', 'ansaldo-sva5', 2, 90, .8, 1100, 1500, via=[low], back=[low]) +
+          raid('go', 'g3', 'f4', 'gotha-g5', 2, 150, .8, 1100, 1500, back=[low]) +
+          raid('al', 'g2', 'f1', 'albatros-c3', 2, 210, .8, 1100, 1500, via=[gorge], out=[low], back=[low, gorge]))
+    SPECS.append(dict(name='autumn-1918', guns=True,
+        header='''// Grappa, autumn 1918: a scenario on grappa.
+//
+// On the 24th of October 1918, a year to the day after Caporetto, Italy's last offensive opened with an attack on Monte Grappa,
+// to draw the Austrian reserves to the mountain before it crossed the Piave. By the 30th it was in Vittorio Veneto, and on the
+// 4th of November the fighting stopped.
+//
+// An autumn afternoon under broken cloud, with a gusty wind from the north.
+//
+// - The Entente: the SPAD S.XIII, the Sopwith Camel and the Nieuport 17; the Ansaldo SVA.5 and the Caproni Ca.3.
+// - The Central Powers: the Albatros D.III and D.Va and the Pfalz D.III; the Albatros C.III; and the Gotha G.V, which stands
+//   in for Austria-Hungary's bombers.
+//
+// Mission, War on the Italian Front: the kite balloons, two to a team; two combat air patrols over the lines, each held for a
+// minute by the team with more aircraft in it; and the aerodromes, which a team bombs, as the flight of Capronis from Asolo,
+// the SVAs from Cornuda, the Gothas from Segusino and the two-seaters from Quero do. They all count, 40 points ends the match.
+//
+''' + NOTE,
+        world=[('message', 'War on the Italian Front: Autumn 1918'), ('objective_limit', '40'),
+               ('brief', 'The balloons, the patrols and the airfields all count toward the match.\nBring down the kite balloons, hold the combat air patrols and bomb the enemy\'s fields.\nThe first team to 40 objective points wins. Kills count toward your score, not the objectives.'),
+               ('season', 'autumn'), ('time', '14:00')] + wind(4, 270, 2, 1.1) + sky(0.45, 2300, 3000, 1024) + [('ai', 'Piccio Locatelli Palli Brumowski Arigi Fiala')],
+        objectives=[('Balloon Bust', 4), ('Combat Patrol', 10), ('Aerodrome Raid', 2)],
+        caps=[('Grappa patrol', .25, 'Combat Patrol', 800), ('Piave patrol', .8, 'Combat Patrol', 1500)],
+        balloons=balloons,
+        air=('spad-s13 sopwith-camel', 'albatros-d5 albatros-d3'), fieldObjective='Aerodrome Raid', flights=fs,
+        keep={'f1': 'spad-s13 nieuport-17', 'f2': 'caproni-ca3 nieuport-17', 'f3': 'ansaldo-sva5 spad-s13', 'f4': 'sopwith-camel spad-s13',
+              'g1': 'albatros-d5 albatros-d3', 'g2': 'albatros-c3 albatros-d3', 'g3': 'gotha-g5 pfalz-d3',
+              'g4': 'albatros-d3 pfalz-d3'}))
+
 for spec in SPECS:
     build(spec)
     print(spec['name'])
+
+# the Sortie template's raids on Grappa, which the sortie builder takes in place of its straight ones: by the valley of the
+# Piave, as the matches' are, one from every field but Feltre and Alano, whose bombers cannot climb out, each in the aircraft that the builder gives that field
+if MAP == 'grappa':
+    low, gorge = (5900, -2000), (5700, 2800)
+    south = dict(via=[low], out=[gorge], back=[gorge, low])
+    short = dict(via=[low], back=[low])
+    north = dict(via=[gorge], out=[low], back=[low, gorge])
+    write('_raids.ent', '// Grappa\'s raids for the Sortie template, a part that sortie.py takes.\n\n' + ''.join(
+        raid('raid_%s' % own, own, enemy, ac, count, 90, .8, 1100, 1500, **route) for own, enemy, ac, count, route in (
+            ('f1', 'g2', 'breguet-14', 2, south), ('f2', 'g2', 'handley-page-o400', 2, south),
+            ('f3', 'g3', 'caproni-ca3', 2, short), ('f4', 'g3', 'breguet-14', 2, short),
+            ('g2', 'f1', 'gotha-g5', 2, north), ('g3', 'f4', 'albatros-c3', 1, dict(back=[low])))))
 
 # the hangars, sized as every other map's are
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from place_hangars import place
 place(D)
+
+# and the machine guns along the front, where the map's chart gives it
+if os.path.exists('%s/charts/%s/teams.dat' % (ROOT, MAP)):
+    from nestline import write as nestLine
+    nestLine(ROOT, MAP)
