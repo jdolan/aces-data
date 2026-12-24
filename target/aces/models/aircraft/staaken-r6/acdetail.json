@@ -49,7 +49,7 @@
    "wood": 0.0147
   },
   "default": {
-   "gloss_median": 55.9,
+   "gloss_median": 55.8,
    "spec_mean": 0.211
   },
   "specularity": 2.5
@@ -119,7 +119,7 @@
  },
  "wings": {
   "classes": {
-   "linen": 0.7481
+   "linen": 0.7533
   },
   "default": {
    "gloss_median": 12.6,

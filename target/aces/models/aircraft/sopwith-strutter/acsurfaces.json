@@ -123,7 +123,7 @@
    "classes": {
     "fabric": {
      "spec_mean": 0.179,
-     "texels": 1815801,
+     "texels": 1815748,
      "tilt_mean": 1.23,
      "tilt_p95": 3.26
     },
@@ -195,9 +195,9 @@
    "classes": {
     "ribbed": {
      "spec_mean": 0.179,
-     "texels": 2430913,
+     "texels": 2430426,
      "tilt_mean": 9.2,
-     "tilt_p95": 27.41
+     "tilt_p95": 27.42
     }
    },
    "source": "wings.jpg"

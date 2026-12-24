@@ -46,7 +46,7 @@
  },
  "fuselage": {
   "classes": {
-   "linen": 0.4823
+   "linen": 0.4824
   },
   "default": {
    "gloss_median": 13.0,
@@ -98,7 +98,7 @@
  },
  "wings": {
   "classes": {
-   "linen": 0.6825
+   "linen": 0.6833
   },
   "default": {
    "gloss_median": 12.1,

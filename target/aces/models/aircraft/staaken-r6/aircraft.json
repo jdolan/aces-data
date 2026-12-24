@@ -104,19 +104,19 @@
     { "zone": "airframe", "mins": [-11.15, -4.6, -0.38], "maxs": [-7.71, 4.6, 1.88] }
   ],
   "parts": [
-    { "name": "wing-left", "model": "wing-left.obj", "break": "left", "pivot": [3.83857, 9.817, 0.77322],
-      "rest": 3.48622, "radius": 11.62691,
+    { "name": "wing-left", "model": "wing-left.obj", "break": "left", "pivot": [3.83831, 9.81859, 0.77365],
+      "rest": 3.48665, "radius": 11.62538,
       "parts": [
         { "name": "aileron-left", "model": "aileron-left.obj", "driver": "aileron",
-          "pivot": [2.5421, 17.5503, 2.6853], "axis": [-0.0007, 1, 0], "travel": [[-1, 18], [1, -18]] },
+          "pivot": [2.5336, 17.5503, 2.6433], "axis": [-0.0007, 1, 0], "travel": [[-1, 18], [1, -18]] },
         { "name": "wheels-left", "model": "wheels-left.obj", "driver": "wheels",
           "pivot": [4.4287, 0, -2.67255], "axis": [0, 1, 0], "radius": 0.47486 }
       ] },
-    { "name": "wing-right", "model": "wing-right.obj", "break": "right", "pivot": [3.83846, -9.81741, 0.7732],
-      "rest": 3.4862, "radius": 11.62648,
+    { "name": "wing-right", "model": "wing-right.obj", "break": "right", "pivot": [3.8382, -9.81895, 0.77362],
+      "rest": 3.48662, "radius": 11.625,
       "parts": [
         { "name": "aileron-right", "model": "aileron-right.obj", "driver": "aileron",
-          "pivot": [2.5422, -17.5503, 2.6853], "axis": [0.0006, 1, 0], "travel": [[-1, -18], [1, 18]] },
+          "pivot": [2.5338, -17.5503, 2.6433], "axis": [0.0005, 1, 0], "travel": [[-1, -18], [1, 18]] },
         { "name": "wheels-right", "model": "wheels-right.obj", "driver": "wheels",
           "pivot": [4.4287, 0, -2.67255], "axis": [0, 1, 0], "radius": 0.47486 }
       ] },
@@ -128,9 +128,9 @@
         { "name": "elevator-2", "model": "elevator-2.obj", "driver": "elevator",
           "pivot": [-10.094, 0, -0.2617], "axis": [0, 1, 0], "travel": [[-1, -25], [1, 25]] },
         { "name": "rudder-left", "model": "rudder-left.obj", "driver": "rudder",
-          "pivot": [-9.2709, 1.7845, 0.7683], "axis": [0.0004, 0, 1], "travel": [[-1, -25], [1, 25]] },
+          "pivot": [-9.2709, 1.7499, 0.7683], "axis": [0.0004, 0, 1], "travel": [[-1, -25], [1, 25]] },
         { "name": "rudder-right", "model": "rudder-right.obj", "driver": "rudder",
-          "pivot": [-9.2709, -1.7844, 0.7683], "axis": [0.0004, 0, 1], "travel": [[-1, -25], [1, 25]] }
+          "pivot": [-9.2709, -1.7499, 0.7683], "axis": [0.0004, 0, 1], "travel": [[-1, -25], [1, 25]] }
       ] }
   ]
 }

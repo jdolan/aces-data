@@ -75,21 +75,21 @@
     { "zone": "airframe", "mins": [0.6, -5.12, -0.45], "maxs": [2.3, 5.12, -0.12] }
   ],
   "parts": [
-    { "name": "wing-left", "model": "wing-left.obj", "break": "left", "pivot": [1.83572, 2.70783, 0.51136],
-      "rest": 1.76076, "radius": 4.80406,
+    { "name": "wing-left", "model": "wing-left.obj", "break": "left", "pivot": [1.83439, 2.71257, 0.51084],
+      "rest": 1.76024, "radius": 4.80505,
       "parts": [
         { "name": "aileron-left", "model": "aileron-left.obj", "driver": "aileron",
-          "pivot": [1.8837, 4.2121, 1.4383], "axis": [0.0257, 0.9997, 0], "travel": [[-1, 18], [1, -18]] },
+          "pivot": [1.8195, 4.2121, 1.4285], "axis": [-0.0005, 1, 0], "travel": [[-1, 18], [1, -18]] },
         { "name": "aileron-left-2", "model": "aileron-left-2.obj", "driver": "aileron",
-          "pivot": [1.264, 4.2121, -0.2668], "axis": [0.0254, 0.9997, 0], "travel": [[-1, 18], [1, -18]] }
+          "pivot": [1.2, 4.2121, -0.2673], "axis": [-0.0006, 1, 0], "travel": [[-1, 18], [1, -18]] }
       ] },
-    { "name": "wing-right", "model": "wing-right.obj", "break": "right",
-      "pivot": [1.83533, -2.70841, 0.51153], "rest": 1.76093, "radius": 4.80399,
+    { "name": "wing-right", "model": "wing-right.obj", "break": "right", "pivot": [1.83399, -2.7131, 0.51096],
+      "rest": 1.76036, "radius": 4.80495,
       "parts": [
         { "name": "aileron-right", "model": "aileron-right.obj", "driver": "aileron",
-          "pivot": [1.8754, -4.2121, 1.4383], "axis": [-0.0111, 0.9999, 0], "travel": [[-1, -18], [1, 18]] },
+          "pivot": [1.8195, -4.2121, 1.4285], "axis": [0.0006, 1, 0], "travel": [[-1, -18], [1, 18]] },
         { "name": "aileron-right-2", "model": "aileron-right-2.obj", "driver": "aileron",
-          "pivot": [1.2558, -4.2121, -0.2668], "axis": [-0.011, 0.9999, 0], "travel": [[-1, -18], [1, 18]] }
+          "pivot": [1.2, -4.2121, -0.2673], "axis": [0.0004, 1, 0], "travel": [[-1, -18], [1, 18]] }
       ] },
     { "name": "tail", "model": "tail.obj", "break": "tail", "pivot": [-2.83637, 0, 0.31759], "rest": 0.63519,
       "radius": 2.07861,
