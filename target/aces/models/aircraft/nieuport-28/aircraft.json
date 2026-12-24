@@ -6,7 +6,7 @@
   // model's wings measure 16.7 m^2 in plan. Its stalling and climbing speeds, rates and g limit are
   // estimates.
   "title": "Nieuport 28",
-  "faction": "entente",
+  "nations": [ "france", "usa" ],
   // Empty 542 kg: its loaded mass less its crew, fuel, bullets and bombs (published: 532 kg empty).
   "mass": 737,
   "emptyMass": 542,

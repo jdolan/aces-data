@@ -2,7 +2,7 @@
   // Fokker E.III, Oberursel U.I rotary, 75 kW (100 hp); it rolls by warping its wings, whose
   // outer panels are its ailerons' zones
   "title": "Fokker E.III",
-  "faction": "central",
+  "nations": [ "germany", "austria-hungary" ],
   // Empty 454 kg: its loaded mass less its crew, fuel, bullets and bombs.
   "mass": 610,
   "emptyMass": 454,

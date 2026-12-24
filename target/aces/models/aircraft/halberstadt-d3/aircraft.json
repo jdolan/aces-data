@@ -13,7 +13,7 @@
   // Albatros's single-spar lower wing, and it dived well; its forward view, past the engine and the
   // upper wing, was poor.
   "title": "Halberstadt D.III",
-  "faction": "central",
+  "nations": [ "germany" ],
   // Empty 590 kg: its loaded mass less its crew, fuel, bullets and bombs (published: 525 kg empty in
   // Herris, 536 kg in Kroschel and Stützer).
   "mass": 746,

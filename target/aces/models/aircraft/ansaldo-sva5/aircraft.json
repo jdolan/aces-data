@@ -2,7 +2,7 @@
   // Ansaldo SVA.5, SPA 6A, 153 kW (205 hp); its two Vickers, which its model lacks, where they
   // would be
   "title": "Ansaldo SVA.5",
-  "faction": "entente",
+  "nations": [ "italy" ],
   // Empty 725 kg: its loaded mass less its crew, fuel, bullets and bombs.
   // Bombs: four of 8 kg, a stand-in: no source names its bombs.
   "mass": 1050,

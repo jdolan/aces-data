@@ -2,7 +2,7 @@
   // Handley Page O/400, two Rolls-Royce Eagle VIII, 268 kW (360 hp) each; a bomber, though its
   // model is the airliner, and unarmed
   "title": "Handley Page O/400",
-  "faction": "entente",
+  "nations": [ "britain", "usa" ],
   // Empty 3795 kg: its loaded mass less its crew, fuel, bullets and bombs (published: 3856 kg published empty).
   // Bombs: sixteen 112 lb, eight 250 lb (Wikipedia), or one 1,650 lb SN, first dropped in July or
   // August 1918 (Australian War Memorial).

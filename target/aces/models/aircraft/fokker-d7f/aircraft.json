@@ -15,7 +15,7 @@
   // 7.8, as its 9.5 is not held; above, where the BMW holds its power, it climbs over twice as fast.
   "title": "Fokker D.VIIF",
   "model": "fokker-d7",
-  "faction": "central",
+  "nations": [ "germany" ],
   // Empty 722 kg: its loaded mass less its crew, fuel, bullets and bombs.
   "mass": 906,
   "emptyMass": 722,

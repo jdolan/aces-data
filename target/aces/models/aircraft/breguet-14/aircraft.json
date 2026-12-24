@@ -1,7 +1,7 @@
 {
   // Breguet 14 B.2, Renault 12Fcx, 224 kW (300 hp); its model carries no guns
   "title": "Breguet 14",
-  "faction": "entente",
+  "nations": [ "france", "usa" ],
   // Empty 1077 kg: its loaded mass less its crew, fuel, bullets and bombs (published: 1017 kg published empty).
   // Bombs: eight 155 mm bombs of 40 kg, or 32 of Michelin's 115 mm bombs of 8 kg on its Michelin
   // racks (institut-strategie.fr, pages14-18), within its published 355 kg (Wikipedia, 14 B.2).

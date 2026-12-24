@@ -10,7 +10,7 @@
   // and its thick wing; its climbing speed, rates, never-exceed speed and g limit. Its pilots found
   // it agile and easy to fly. Early wings failed in the air, for their building: that is not flown.
   "title": "Fokker D.VIII",
-  "faction": "central",
+  "nations": [ "germany" ],
   // Empty 441 kg: its loaded mass less its crew, fuel, bullets and bombs (published: 405 kg).
   "mass": 605,
   "emptyMass": 441,

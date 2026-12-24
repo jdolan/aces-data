@@ -2,7 +2,7 @@
   // Albatros B.II, Mercedes D.II, 89 kW (120 hp); no gun, its pilot in front, as its model has
   // him, and its observer behind with a few light bombs, which he dropped over the side
   "title": "Albatros B.II",
-  "faction": "central",
+  "nations": [ "germany", "austria-hungary" ],
   // Empty 735 kg: its loaded mass less its crew, fuel, bullets and bombs (published: 723 kg empty).
   // Bombs: eight 10 kg Carbonit bombs, dropped over the side; a 10 kg Carbonit is photographed in a
   // cage rack on a B.II of FFA 32 (flyingmachines.ru). The count is an estimate, within its

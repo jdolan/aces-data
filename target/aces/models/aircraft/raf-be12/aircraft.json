@@ -25,7 +25,7 @@
   // in a volunteer transcription awaiting approval). At rest they meet the air at 10 degrees, as the
   // fleet's wings do at its 9 to 12.
   "title": "R.A.F. B.E.12",
-  "faction": "entente",
+  "nations": [ "britain" ],
   // Empty 838 kg: its loaded mass less its crew, fuel, bullets and its first load, four 20 lb Coopers.
   "mass": 1067,
   "emptyMass": 838,

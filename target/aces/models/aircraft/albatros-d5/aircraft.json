@@ -8,7 +8,7 @@
   // the D.V's lower wing failed in dives, and the D.Va's stronger spars and ribs did not entirely cure
   // it. Its controls were heavier than the D.III's, so it rolls a little slower.
   "title": "Albatros D.Va",
-  "faction": "central",
+  "nations": [ "germany" ],
   // Empty 752 kg: its loaded mass less its crew, fuel, bullets and bombs.
   "mass": 937,
   "emptyMass": 752,

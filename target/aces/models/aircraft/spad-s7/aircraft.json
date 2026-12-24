@@ -1,7 +1,7 @@
 {
   // SPAD S.VII, Hispano-Suiza 8Aa, 110 kW (150 hp)
   "title": "SPAD S.VII",
-  "faction": "entente",
+  "nations": [ "france", "britain", "italy", "usa" ],
   // Empty 491 kg: its loaded mass less its crew, fuel, bullets and bombs.
   // Bombs: four 20 lb Cooper bombs, as the Camel carried (estimate for this type).
   "mass": 705,

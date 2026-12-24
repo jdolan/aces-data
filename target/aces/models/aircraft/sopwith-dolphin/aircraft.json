@@ -11,7 +11,7 @@
   // wing loading; its climbing and never-exceed speeds, its rolls and rates, its g limit, its fuel, its bullets,
   // and the Lewis guns' angle, as the model holds them: 35 degrees up.
   "title": "Sopwith Dolphin",
-  "faction": "entente",
+  "nations": [ "britain" ],
   // Empty 623 kg: its loaded mass less its crew, fuel, bullets and bombs (published: 635 kg empty).
   "mass": 903,
   "emptyMass": 623,

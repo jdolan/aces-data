@@ -13,7 +13,7 @@
   // and its never-exceed speed, a little lower, as its single-spar lower wing failed in dives in
   // January 1917, and was strengthened only after.
   "title": "Albatros D.III",
-  "faction": "central",
+  "nations": [ "germany", "austria-hungary" ],
   // Empty 701 kg: its loaded mass less its crew, fuel, bullets and bombs.
   "mass": 886,
   "emptyMass": 701,

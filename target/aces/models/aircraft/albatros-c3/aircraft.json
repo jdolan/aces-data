@@ -19,7 +19,7 @@
   // that of its four hours' endurance; its never-exceed speed; and its observer's arc, which a ring gun
   // covers aft and to the sides, but not forward past the pilot and the upper wing.
   "title": "Albatros C.III",
-  "faction": "central",
+  "nations": [ "germany" ],
   // Empty 954 kg: its loaded mass less its crew, fuel, bullets and bombs (published: 830 to 851 kg empty).
   "mass": 1343,
   "emptyMass": 954,

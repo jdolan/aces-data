@@ -12,7 +12,7 @@
   // rolls, below the D.III's for its greater weight and its ailerons on the upper wing alone; its climbing
   // speed, other rates, g limit and fuel, which are the D.III's; and its never-exceed speed.
   "title": "Albatros D.I",
-  "faction": "central",
+  "nations": [ "germany" ],
   // Empty 737 kg: its loaded mass less its crew, fuel and bullets.
   "mass": 921.5,
   "emptyMass": 737,

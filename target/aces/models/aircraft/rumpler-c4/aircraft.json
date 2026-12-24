@@ -12,7 +12,7 @@
   // Estimated, for Flight to tune: its stall, by the lift coefficient that its wing loading's company has; its climb at sea level, a little above its mean to 1,000 m; its climbing and never-exceed speeds,
   // its rolls and rates, its g limit, and its fuel, four hours' of its engine; and its observer's arc.
   "title": "Rumpler C.IV",
-  "faction": "central",
+  "nations": [ "germany" ],
   // Empty 1,053 kg: its loaded mass less its crew, fuel, bullets and bombs (published: 1,080 kg empty).
   "mass": 1530,
   "emptyMass": 1053,
