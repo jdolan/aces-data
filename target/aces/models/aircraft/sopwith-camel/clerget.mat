@@ -1,0 +1,6 @@
+{
+	diffusemap aircraft/sopwith-camel/clerget
+	roughness 1.5
+	hardness 2
+	specularity 2.75
+}

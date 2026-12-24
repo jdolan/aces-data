@@ -87,7 +87,7 @@ def rudder_text(P, N):
     return marks.layers(*items)
 
 
-ALUMINIUM = (146, 146, 142)         # the nose's metal (aircraft/sopwith-camel/aluminium_nose.py)
+ALUMINIUM = (91, 95, 98)             # the nose's metal (aircraft/sopwith-camel/aluminium_nose.py)
 
 
 def boxes(*rects):

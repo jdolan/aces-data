@@ -116,7 +116,16 @@ find it by that colour.
 The windscreen frame, by scripts/aces/aircraft/sopwith-camel/windscreen.py, run on the shipped OBJ.
 FlightGear's square tube of 188 faces, in the palette's near-white, is replaced by a flat tube of
 eight sides swept along the glass's own outline, with the same section and so the same seat for its
-screws, in aluminium.jpg, which the script writes with its .mat. Rerunning it moves nothing.
+screws, in aluminium.jpg, which the script writes with its normal and specular maps and .mat.
+Rerunning it moves nothing.
+
+The Clerget's metal, by scripts/aces/aircraft/sopwith-camel/engine.py, run on the shipped OBJ. The
+whole engine wore one flat light grey swatch of the palette. Its faces take the material clerget,
+dark steel with the cast fittings' grain and castor oil, mapped across them.
+
+The nose's aluminium is darker than FlightGear's paint by far, since the game's sun and exposure
+lift a mid grey to near white, and every grey texel of the nose's art takes the shine of
+aluminium (scripts/aces/detail/sopwith-camel.py, NOSE_METAL).
 
 These derivatives stay under the GPL, version 2 or later, as their sources are.
 
