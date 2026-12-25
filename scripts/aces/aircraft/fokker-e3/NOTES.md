@@ -8,7 +8,7 @@ cream linen with sharp crosses above and below the wings, a pale satin aluminium
 and a riveted band, round black tyres, cream wheel covers, thin rudder and elevator, a laminated orange-brown airscrew.
 
 **Rebuild**, from `scripts/aces`, with `P=~/Coding/quetoo/src/tools/.venv/bin/python3` and
-`H=~/Coding/aces-sources/tools/pictures/heavy.sh`, in this order:
+`H=scripts/aces/tools/heavy.sh`, in this order:
 1. `$P -I -B aircraft/fokker-e3/finishes.py` (materials of its own: cowl, band, linen, lining, floor, propeller, gunsteel, glass)
 2. `$P -I -B aircraft/fokker-e3/wires.py` (wire ends 1 cm under the first skin)
 3. `$P -I -B aircraft/fokker-e3/shape.py` (tyres as tori, rudder and elevator 25 mm thick, compass flat on the board)

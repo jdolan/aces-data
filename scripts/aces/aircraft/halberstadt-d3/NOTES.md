@@ -7,7 +7,7 @@
   `~/Coding/aces-sources/pictures/halberstadt-d3-16d3be2f+/`, Althaus in `-257fed94+/`.
 - **Rebuild:** from a clean checkout, one command, which runs every step in order (convert.py, acwheels, acround,
   acbreak, acleather, acsurfaces build, acdetail classes and build, acsurfaces mats, skins.py, acocclusion):
-  `~/Coding/aces-sources/tools/pictures/heavy.sh scripts/aces/aircraft/halberstadt-d3/convert.sh`
+  `scripts/aces/tools/heavy.sh scripts/aces/aircraft/halberstadt-d3/convert.sh`
   Everything in the aircraft's target folder is made by it; nothing is hand-edited and nothing must be kept back. Do
   not run a single step alone after it but acocclusion last: whatever writes an OBJ again drops the occlusion. Do not
   edit a recipe while it runs (it failed twice so). The rebuild-twice proof was never run by me (skipped that night).

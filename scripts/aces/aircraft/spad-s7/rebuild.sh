@@ -6,7 +6,7 @@ set -euo pipefail
 cd "$(dirname "$0")/../../../.."
 P="${PYTHON:-/Users/jdolan/Coding/quetoo/src/tools/.venv/bin/python3} -I -B"
 A=scripts/aces
-H=${HEAVY-/Users/jdolan/Coding/aces-sources/tools/pictures/heavy.sh}      # takes a turn among the heavy jobs
+H=${HEAVY-$A/tools/heavy.sh}      # takes a turn among the heavy jobs
 D=target/aces/models/aircraft/spad-s7
 $P $A/aircraft/spad-s7/plain.py
 $P $A/aircraft/spad-s7/finishes.py

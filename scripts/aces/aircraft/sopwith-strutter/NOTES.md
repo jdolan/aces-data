@@ -7,7 +7,7 @@ aluminium, the frame lines are soft: clearly better than the old main, not yet t
 
 **Rebuild** (about 8 minutes; one command does it all, in order: mgg8.py, seams.py, acsurfaces, acdetail, acweapon,
 metals.py, acocclusion):
-`ACES_SOURCES=$HOME/Coding/aces-sources ACES_PYTHON=$HOME/Coding/quetoo/src/tools/.venv/bin/python3 ~/Coding/aces-sources/tools/pictures/heavy.sh bash scripts/aces/aircraft/sopwith-strutter/convert.sh`
+`ACES_SOURCES=$HOME/Coding/aces-sources ACES_PYTHON=$HOME/Coding/quetoo/src/tools/.venv/bin/python3 scripts/aces/tools/heavy.sh bash scripts/aces/aircraft/sopwith-strutter/convert.sh`
 - Don't run `metals.py` alone after changing how it lays faces: the faces have moved already, so it only rewrites the
   textures. A change of laying needs the whole convert.sh.
 - `seams.py` must run once, after mgg8.py and before `acsurfaces.py build`; it keeps a digest in

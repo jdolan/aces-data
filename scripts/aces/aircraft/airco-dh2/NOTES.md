@@ -36,7 +36,6 @@ commit 08c40344. finishes.py and board.py are safe to run again on split OBJs ("
 **Outside the repository:**
 - `~/Coding/aces-sources/dh2/dl/x/Airco-DH2/Models/` (the FlightGear source: dh2.ac, texture.png, Interior/, Engine/)
 - `~/Coding/aces-sources/dh2/up/{skin,interior,seat,panel}.png` (written by skin.py and cockpit.py, read by acsurfaces)
-- `~/Coding/aces-sources/tools/pictures/heavy.sh`
 - `~/Coding/aces-sources/photos/airco-dh2/` (13 photographs and sources.md; looked at only)
 - Pictures: `~/Coding/aces-sources/pictures/airco-dh2-08c40344/` (before), `airco-dh2-9e084406/`, `airco-dh2-7e3fb5f7/`.
 

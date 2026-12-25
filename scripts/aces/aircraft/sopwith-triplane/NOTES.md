@@ -3,7 +3,7 @@
 - **State:** the branch `polish-sopwith-triplane` (worktree `~/Coding/polish-sopwith-triplane`), handed over for aces-data
   main. Khaki-grey default with a plain serial, dull aluminium cowl, varnished struts, laminated airscrew, dark steel
   wires; the Black Flight in dark grey with a sheen, plus `black-maria` (Collishaw) and `dixie` (white fin, name).
-- **Rebuild:** from the checkout's root, `~/Coding/aces-sources/tools/pictures/heavy.sh bash
+- **Rebuild:** from the checkout's root, `scripts/aces/tools/heavy.sh bash
   scripts/aces/aircraft/sopwith-triplane/rebuild.sh` (finishes.py, acsurfaces build, acdetail classes, acdetail build,
   finishes.py again, then a checkout of the six `.mat` files Jay saved). A rerun changes nothing.
   - After ANY `acdetail.py build` (also of one skin) run `finishes.py` again: the build rewrites every livery's

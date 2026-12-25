@@ -37,7 +37,6 @@ G.3 cowl metal (Hendon 3066), G.4 cowls cream (C1720), kept by the Orchestrator;
 **Outside the repository:** ~/Coding/aces-sources/caudron-g3/dl/x/Caudron-G3/Models and
 ~/Coding/aces-sources/caudron-g4/dl/x/Caudron-G4/Models (the source models, SOURCE in the recipes);
 ~/Coding/aces-sources/caudron-g3-up/texture.png and caudron-g4-up/texture.png (the 4096 skins, made by
-scripts/aces/aircraft/upscale4096.py SOURCE/texture.png OUT remacri-4x); ~/Coding/aces-sources/tools/pictures/heavy.sh
-(optional queue); photographs in ~/Coding/aces-sources/photos/caudron-g3 and caudron-g4 (read only by people).
+scripts/aces/aircraft/upscale4096.py SOURCE/texture.png OUT remacri-4x); photographs in ~/Coding/aces-sources/photos/caudron-g3 and caudron-g4 (read only by people).
 
 # Handover: caudron

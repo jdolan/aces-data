@@ -4,7 +4,7 @@
 open-ended crosses, black struts and covers, ivory radiators, orange propellers; the Orchestrator called it finished.
 
 **Rebuild** (from a clean aces-data checkout; about ten minutes; a second run changes nothing):
-`ACES_SOURCES=~/Coding/aces-sources ACES_PYTHON=~/Coding/quetoo/src/tools/.venv/bin/python3 ~/Coding/aces-sources/tools/pictures/heavy.sh bash scripts/aces/aircraft/aeg-g4/convert.sh`
+`ACES_SOURCES=~/Coding/aces-sources ACES_PYTHON=~/Coding/quetoo/src/tools/.venv/bin/python3 scripts/aces/tools/heavy.sh bash scripts/aces/aircraft/aeg-g4/convert.sh`
 Order inside it: mgg8.py (spec.py) → struts.py → nose.py → night.py → crosses.py → acwheels, acround, acbreak,
 acleather → acsurfaces build → acdetail → acsurfaces mats → acweapon → metals.py → darn.py → acocclusion → the
 listing's note (notes.txt). Never run nose.py, night.py or crosses.py alone and leave it: each rewrites the clean
@@ -34,9 +34,9 @@ covers and skid; ivory radiators; honey-orange propellers (72,39,15)/(78,43,17),
 crosses' white open at the arms' ends; fuselage wear 0.45, PATCHES 0. All by the Ottawa survivor's photographs.
 
 **Outside the repository:** the source model under `~/Coding/aces-sources` (ACES_SOURCES; mgg8.py reads the AEG's
-originals there); `~/Coding/aces-sources/tools/pictures/heavy.sh`, `views.sh`, `shot.sh`; the photographs and
+originals there); the photographs and
 `sources.md` in `~/Coding/aces-sources/photos/aeg-g4/`; python at `~/Coding/quetoo/src/tools/.venv/bin/python3`;
 the parts lister `~/Coding/aces-sources/plans/aircraft-polish/pictures/aeg-g4/wip/parts.py`; the crosses'
-renderer `~/Coding/aces-sources/tools/pictures/aeg-crosses-render.py`. Pictures: `~/Coding/aces-sources/pictures/aeg-g4-1483a84a/`.
+renderer `scripts/aces/aircraft/aeg-g4/render_crosses.py`. Pictures: `~/Coding/aces-sources/pictures/aeg-g4-1483a84a/`.
 
 # Handover: aeg

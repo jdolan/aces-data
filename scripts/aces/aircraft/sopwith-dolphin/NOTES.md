@@ -4,7 +4,7 @@
   the wings' edges in plain paint, a light grey nose and cabane frame, gun-steel boss, honey spruce struts, all four
   dials on a T-shaped pine board between the guns' breeches, livery `no19`.
 - **Rebuild:** `ACES_PYTHON=~/Coding/quetoo/src/tools/.venv/bin/python3
-  ~/Coding/aces-sources/tools/pictures/heavy.sh scripts/aces/aircraft/sopwith-dolphin/convert.sh`, from the checkout's
+  scripts/aces/tools/heavy.sh scripts/aces/aircraft/sopwith-dolphin/convert.sh`, from the checkout's
   root, then `acmaps.py --list`. One command, proven three times on 25 December: paint.py, finishes.py and board.py run
   inside it. After a change to finishes.py or board.py alone: those two, then `acocclusion.py sopwith-dolphin`.
   Do NOT run `acdetail.py build scripts/aces/detail/sopwith-dolphin.py` alone, without a skin's name, on shipped data:

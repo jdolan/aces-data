@@ -10,7 +10,7 @@ set -euo pipefail
 HERE=$(cd "$(dirname "$0")" && pwd); A=$(cd "$HERE/../.." && pwd); ROOT=$(cd "$A/../.." && pwd)
 PY=${ACES_PYTHON:-python3}
 # the heavy steps wait for a turn, where many aircraft are built at once
-HEAVY=$HOME/Coding/aces-sources/tools/pictures/heavy.sh; [ -x "$HEAVY" ] || HEAVY=
+HEAVY=$A/tools/heavy.sh; [ -x "$HEAVY" ] || HEAVY=
 cd "$ROOT"
 $PY -I -B "$HERE/paint.py"
 # before acsurfaces.py, so that the skins are made for the faces that still wear them

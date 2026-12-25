@@ -7,7 +7,7 @@
   1. `for f in $(git ls-tree --name-only c791adf3 $D/ | grep '\.obj$'); do git checkout c791adf3 -- $f; done`
      The scripts mark an OBJ's head when a step is done and skip it afterwards (dials, rings), so a change to those steps
      shows only from the first pass's OBJs (c791adf3), not from main's. `dorsal-post.obj` isn't in c791adf3: leave it.
-  2. `ACES_PYTHON=$P ~/Coding/aces-sources/tools/pictures/heavy.sh scripts/aces/aircraft/handley-page-o400/polish.sh`
+  2. `ACES_PYTHON=$P scripts/aces/tools/heavy.sh scripts/aces/aircraft/handley-page-o400/polish.sh`
      (wartime.py, finishes.py, wings.py, fittings.py, then acocclusion.py). A second run must change nothing.
   3. Only if a gunner's seat or muzzle moved: `$P -I -B scripts/aces/acarcs.py --write handley-page-o400`, then check_g_aces.
   Do NOT rebuild `alt`, `asi`, `turn`, `pedals`, `yoke`, `glass_ffffff`: they are the model's own, no script makes them.

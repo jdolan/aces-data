@@ -10,7 +10,7 @@ set -euo pipefail
 HERE=$(cd "$(dirname "$0")" && pwd); A=$(cd "$HERE/.." && cd .. && pwd); ROOT=$(cd "$A/../.." && pwd)
 PY=${ACES_PYTHON:-python3}
 # the heavy steps wait for a turn, where many aircraft are built at once
-HEAVY=$HOME/Coding/aces-sources/tools/pictures/heavy.sh; [ -x "$HEAVY" ] || HEAVY=
+HEAVY=$A/tools/heavy.sh; [ -x "$HEAVY" ] || HEAVY=
 cd "$ROOT"
 D=target/aces/models/aircraft/albatros-c3
 KEEP=$(mktemp -d)

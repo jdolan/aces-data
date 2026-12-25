@@ -4,7 +4,7 @@
 varnished wood struts, legs and propeller, cream undersides with crisp roundels, and a pine cockpit; the nose sides
 are still fabric tan and the fin still banded.
 
-**Rebuild:** from the worktree's root, `~/Coding/aces-sources/tools/pictures/heavy.sh scripts/aces/aircraft/raf-se5a/rebuild.sh`.
+**Rebuild:** from the worktree's root, `scripts/aces/tools/heavy.sh scripts/aces/aircraft/raf-se5a/rebuild.sh`.
 Its order: finishes.py, engine_bay.py, cockpit.py, parts.py, `acsurfaces.py build`, `acdetail.py classes`,
 `acdetail.py build`, then engine_bay.py, cockpit.py, parts.py again, then `acsurfaces.py mats`.
 - cockpit.py and parts.py find their faces by the material worn, and find nothing once run. To change their rules,

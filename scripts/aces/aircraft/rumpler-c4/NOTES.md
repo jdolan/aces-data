@@ -4,7 +4,7 @@
   lozenge (dark above, pale below), olive-grey nose and cowl in an even coat, a dark walnut propeller by its own painter, black crosses with white borders, as the Deutsches Museum's
   machine; 20 of 64 surfaces, no rod, engine or gun part on a skin, ribs faint.
 - **Rebuild**, from the worktree's root, about 9 minutes, through the heavy queue:
-  `ACES_SOURCES=~/Coding/aces-sources ACES_PYTHON=~/Coding/quetoo/src/tools/.venv/bin/python3 ~/Coding/aces-sources/tools/pictures/heavy.sh bash scripts/aces/aircraft/rumpler-c4/convert.sh`
+  `ACES_SOURCES=~/Coding/aces-sources ACES_PYTHON=~/Coding/quetoo/src/tools/.venv/bin/python3 scripts/aces/tools/heavy.sh bash scripts/aces/aircraft/rumpler-c4/convert.sh`
   then `git checkout target/aces/docs/models-rumpler-c4.txt`, then
   `ACES_DATA=$PWD/target/aces <python> -I -B scripts/aces/acaudit.py rumpler-c4` and `<python> -I -B scripts/aces/acmaps.py --list`.
   Always the whole convert.sh: `acweapon.py` cannot run twice on one conversion, and the steps' order matters
@@ -29,8 +29,8 @@
   unit's arrow and "3" are removed (`spec.REMOVE`, axes x, sideways, up): a plain machine of its nation. Values:
   `OLIVE`/`COWL_PAINT` (76, 78, 62); `TAPES` 0.075; `RIB_LIMIT` 8; weave 0.008; `GRIME` 0.5, `EXHAUSTS` [];
   cloth `wear=0, scratches=0`; skins 4096 (wings, fuselage) and 2048 (tail). No value was saved from the viewer.
-- **Outside the repository:** the source model `~/Coding/aces-sources/rumper-c4/` (spelled so); the queue
-  `~/Coding/aces-sources/tools/pictures/heavy.sh`; photographs, looked at only,
+- **Outside the repository:** the source model `~/Coding/aces-sources/rumper-c4/` (spelled so);
+  photographs, looked at only,
   `~/Coding/aces-sources/photos/rumpler-c4/` with `sources.md` (12 frames, one machine); pictures
   `~/Coding/aces-sources/pictures/rumpler-c4-7a546ef1/` (before: `-71a7ac61`); audits
   `plans/aircraft-polish/pictures/rumpler-audit-before.txt` and `-after.txt`.

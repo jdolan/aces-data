@@ -4,7 +4,7 @@ chocolate PC10 above, clear linen sides, bare aluminium cowl and nose panels, sp
 behind the cockpit. Clearly better than it was; not yet the N.28's standard (see Left to do).
 
 **Rebuild** (from a clean checkout, about four minutes):
-`ACES_SOURCES=~/Coding/aces-sources ACES_PYTHON=~/Coding/quetoo/src/tools/.venv/bin/python3 ~/Coding/aces-sources/tools/pictures/heavy.sh bash scripts/aces/aircraft/sopwith-pup/convert.sh`
+`ACES_SOURCES=~/Coding/aces-sources ACES_PYTHON=~/Coding/quetoo/src/tools/.venv/bin/python3 scripts/aces/tools/heavy.sh bash scripts/aces/aircraft/sopwith-pup/convert.sh`
 Its order: mgg8 -> pc10.py (mine: repaints the clean skins) -> acwheels, acround, acbreak -> acsurfaces build -> acdetail
 -> acsurfaces mats -> finishes.py (mine: moves faces to their own and shared materials) -> acocclusion.
 Always the whole conversion: finishes.py finds nothing on OBJs it has already moved, and pc10.py must come before
@@ -22,7 +22,7 @@ acsurfaces. A second conversion to prove the first was never run by me. Textures
 6. Not done: a rebuild to prove the last one, and a blind look at this state.
 
 **How the cockpit was looked at:** the viewer cannot look down, so `board.py`-style: an orthographic, unlit render of the
-faces that face the pilot between x 1.0 and 1.6 (see knowledge.md, 25 Dec, Pup). The dials sat 2 cm BEHIND the board.
+faces that face the pilot between x 1.0 and 1.6 (see ../POLISHING.md, Cockpit and crew). The dials sat 2 cm BEHIND the board.
 
 **Tried, and no good:** aeg `lay_tile`/wrap on struts with the shared spruce (squeezes the grain twentyfold: use
 `lay_wood`); shared casting on the crankcase (reads as fur: gunsteel); aeg.propeller's relief and shine on this

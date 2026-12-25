@@ -4,7 +4,7 @@ riveted dark-green cowl, blacked gun ring on stanchions, bare wire wheels, rudde
 audit: 2 of 108 rods on a skin, 199 texels/m, ribs 21 degrees, 18.9 MB.
 
 **Rebuild** (from the repository's root or anywhere; it cds itself):
-`~/Coding/aces-sources/tools/pictures/heavy.sh scripts/aces/aircraft/breguet-14/rebuild.sh`
+`scripts/aces/tools/heavy.sh scripts/aces/aircraft/breguet-14/rebuild.sh`
 It runs skin.py, parts.py, fittings.py, `acsurfaces.py build`, `acdetail.py classes` and `build`, `acocclusion.py`,
 `acmaps.py --list`. Afterwards restore Jay's coaming, which the rebuild overwrites:
 `git checkout HEAD -- target/aces/models/aircraft/breguet-14/coaming.mat coaming.jpg coaming_spec.png` (full paths).
