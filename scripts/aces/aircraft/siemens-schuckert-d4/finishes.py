@@ -22,7 +22,7 @@ Run with Python's -I; needs numpy, scipy and Pillow. Run it again and nothing mo
 """
 import glob, importlib.util, os, sys
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageDraw, ImageFont
 from scipy import ndimage
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -91,6 +91,20 @@ TAPE = np.array((66, 90, 100), np.float32)    # the rib tapes: pale blue
 LOZ_UNDER = [(46, 58, 76), (50, 72, 68), (66, 56, 72), (90, 78, 56), (50, 62, 48)]
 BLACK, WHITE = np.array((26, 24, 24), np.float32), np.array((180, 178, 169), np.float32)    # the sun lifts a mid grey to white
 PLY = np.array((54, 32, 23), np.float32)        # plywood stained dark red-brown, varnished
+# The instrument board: the front wall of the cockpit, which stood bare on the cockpit's sheet. Its picture spans, in
+# metres, from the pilot's left edge (z) and its foot (y), this wide and this tall; the wall stands at this depth (x).
+BOARD = (0.225, 0.486, 0.45, 0.225)
+BOARD_X = (1.095, 1.112)
+LETTERS = os.path.join(FOLDER, '..', '..', '..', 'ui', 'fonts', 'LibreFranklin-SemiBold.ttf')    # aces-data's own
+# name, unit, the pilot's left (z) and up (y) in metres, radius, the scale's low and high ends, a major mark each so
+# much, a minor mark each so much, numbers or not, the hand's reading, the sweep in degrees. The guns hide the board
+# but for its middle, a hand either side of the centre: the tachometer is there, and the two small gauges below it;
+# the altimeter and the fuel pressure are outboard, behind the guns' breeches, seen when the pilot leans.
+DIALS = (('UMDR.', 'x 100', 0.0, 0.587, 0.040, 0, 20, 4, 1, True, 16, 270),
+         ('HÖHE', 'km', 0.132, 0.598, 0.036, 0, 8, 1, 0.2, True, 2.4, 360),
+         ('BENZIN', '', -0.132, 0.604, 0.028, 0, 5, 1, 0.5, False, 2.5, 270),
+         ('ÖL', '', 0.056, 0.524, 0.018, 0, 4, 1, 1, False, 2.2, 270),
+         ('UHR', '', -0.056, 0.524, 0.018, 0, 12, 1, 1, False, 10.2, 360))
 COWL_GREY = np.array((17, 17, 18), np.float32)  # black enamel, which the sun still lifts
 STRUT_PAINT = np.array((54, 60, 66), np.float32)
 PLY_THICK = 0.022                               # a ply of the propeller, in metres
@@ -667,6 +681,132 @@ def paint_propeller(objs):
     write_material(FOLDER, M, 'propeller', colour, height, np.dstack((shine,) * 3), gloss, (2.0, 1.0, 1.75))
 
 
+def smooth(obj, material, crease=0.6):
+    """The spinner and the cowl were shaded facet by facet, and their gloss showed every one. Each corner takes the
+    sum of the facets about it that look within 53 degrees of its own face's, so that a fold stays sharp; a face
+    keeps the side that its file's normals give it, which also keeps a twin of the other winding apart. Returns how
+    many corners changed."""
+    faces = obj.groups.get(material, [])
+    if not faces:
+        return 0
+    for k, n in enumerate(obj.n):                       # the file's own, so that a second run changes nothing
+        obj.found.setdefault(('n',) + tuple(np.round(n, 4)), k + 1)
+    g = []
+    for face in faces:
+        p = [obj.p[c[0] - 1] for c in face]
+        n = np.cross(p[1] - p[0], p[2] - p[0])          # its area, as the length
+        g.append(n if n @ np.sum([obj.n[c[2] - 1] for c in face], axis=0) >= 0 else -n)
+    g = np.array(g)
+    unit = g / (np.linalg.norm(g, axis=1, keepdims=True) + 1e-12)
+    at = {}
+    for i, face in enumerate(faces):
+        for v, _, _ in face:
+            at.setdefault(tuple(np.round(obj.p[v - 1], 5)), []).append(i)
+    changed = 0
+    for i, face in enumerate(faces):
+        corners = []
+        for v, t, n in face:
+            near = [j for j in at[tuple(np.round(obj.p[v - 1], 5))] if unit[j] @ unit[i] > crease]
+            total = g[near].sum(axis=0)
+            want = np.array([float('%.4f' % a) for a in total / (np.linalg.norm(total) + 1e-12)])
+            k = obj.normal(want)
+            changed += k != n
+            corners.append((v, t, k))
+        faces[i] = corners
+    return changed
+
+
+def cap(obj):
+    """The headrest's rounded front was left on the source's palette sheet, and showed red beside the pilot's head.
+    Each corner takes the texture coordinate of the nearest corner of the hull, so that the cap is the hull's own
+    plywood, seamless where it meets the headrest. Returns how many faces moved."""
+    faces = obj.groups.get(FUSELAGE, [])
+    hull = [c for face in obj.groups.get(HULL, []) for c in face]
+    if not faces or not hull:
+        return 0
+    tree = cKDTree(np.array([obj.p[c[0] - 1] for c in hull]))
+    moved = [[(v, obj.texture(obj.t[hull[tree.query(obj.p[v - 1])[1]][1] - 1]), n) for v, t, n in face]
+             for face in faces]
+    obj.groups[FUSELAGE] = []
+    obj.groups[HULL].extend(moved)
+    return len(moved)
+
+
+def board(obj):
+    """The front wall's faces off the cockpit's sheet, flat on the board's picture; how many moved."""
+    left, foot, wide, tall = BOARD
+    clamp = lambda a: min(max(a, 0.002), 0.998)
+    kept, moved = [], []
+    for face in obj.groups.get(M + 'interior', []):
+        m = np.mean([obj.p[c[0] - 1] for c in face], axis=0)
+        if BOARD_X[0] < m[0] < BOARD_X[1] and foot < m[1] < foot + tall and abs(m[2]) < left \
+                and abs(obj.facing(face)[0]) > 0.9:
+            moved.append([(v, obj.texture((clamp((left - obj.p[v - 1][2]) / wide),
+                                           clamp((obj.p[v - 1][1] - foot) / tall))), n) for v, t, n in face])
+        else:
+            kept.append(face)
+    if moved:
+        obj.groups[M + 'interior'] = kept
+        obj.groups.setdefault(M + 'board', []).extend(moved)
+    return len(moved)
+
+
+def paint_board(w=1024, h=512):
+    """Varnished plywood, and on it the dials, white on black behind glass in black steel rims."""
+    left, foot, wide, tall = BOARD
+    s = 2                                               # drawn at twice the size, then halved
+    scale = w / wide * s
+    at = lambda z, y: ((left - z) * scale, (foot + tall - y) * scale)
+    layers = {k: Image.new('L', (w * s, h * s), 0) for k in ('rim', 'face', 'mark', 'hand')}
+    draw = {k: ImageDraw.Draw(im) for k, im in layers.items()}
+    font = lambda metres: ImageFont.truetype(LETTERS, max(8, int(metres * scale)))
+    for name, unit, z, y, r, low, high, major, minor, numbers, value, sweep in DIALS:
+        (cx, cy), r = at(z, y), r * scale
+        draw['rim'].ellipse((cx - 1.16 * r, cy - 1.16 * r, cx + 1.16 * r, cy + 1.16 * r), fill=255)
+        draw['face'].ellipse((cx - r, cy - r, cx + r, cy + r), fill=255)
+        start = 90 + sweep / 2 if sweep < 360 else 90  # the scale's low end, degrees counter-clockwise from the right
+        turn = lambda val: np.radians(start - sweep * (val - low) / (high - low))
+        edge = 0.9 * r
+        count = int(round((high - low) / minor))
+        for i in range(count + (1 if sweep < 360 else 0)):
+            val = low + i * minor
+            a = turn(val)
+            big = abs(val / major - round(val / major)) < 1e-6
+            inner = edge - (0.18 if big else 0.09) * r
+            draw['mark'].line((cx + inner * np.cos(a), cy - inner * np.sin(a), cx + edge * np.cos(a),
+                               cy - edge * np.sin(a)), fill=255, width=max(2, int((0.05 if big else 0.025) * r)))
+            if big and numbers:
+                out = edge - 0.36 * r
+                draw['mark'].text((cx + out * np.cos(a), cy - out * np.sin(a)), '%g' % val,
+                                  font=font(0.24 * r / scale), fill=255, anchor='mm')
+        draw['mark'].text((cx, cy - 0.3 * r), name, font=font(0.17 * r / scale), fill=255, anchor='mm')
+        if unit:
+            draw['mark'].text((cx, cy + 0.32 * r), unit, font=font(0.13 * r / scale), fill=255, anchor='mm')
+        a, tip, tail, half = turn(value), 0.76 * r, 0.2 * r, 0.055 * r
+        draw['hand'].polygon([(cx + tip * np.cos(a), cy - tip * np.sin(a)),
+                              (cx + half * np.sin(a), cy + half * np.cos(a)),
+                              (cx - tail * np.cos(a), cy + tail * np.sin(a)),
+                              (cx - half * np.sin(a), cy - half * np.cos(a))], fill=255)
+        draw['hand'].ellipse((cx - 0.09 * r, cy - 0.09 * r, cx + 0.09 * r, cy + 0.09 * r), fill=255)
+    get = lambda im: np.asarray(im.resize((w, h), Image.LANCZOS), dtype=np.float32) / 255
+    rim, face, mark, hand = (get(layers[k]) for k in ('rim', 'face', 'mark', 'hand'))
+    rows = np.mgrid[0:h, 0:w][1] / w                    # the grain runs across the board
+    grain = noise((h, w), 3, 1940).astype(np.float32)
+    figure = np.sin((rows * 9 + 0.15 * grain + 0.05 * noise((h, w), 40, 1941)) * 2 * np.pi)
+    colour = np.array((96.0, 62.0, 36.0), np.float32) * (1 + 0.05 * figure + 0.05 * grain)[..., None]
+    height = 0.12 * figure + 0.1 * grain
+    shine = np.full((h, w), 30.0, np.float32)
+    gloss = np.full((h, w), 150.0, np.float32)
+    for mask, rgb, bright, high, sheen in ((rim, (22, 22, 23), 60, 2.4, 200), (face, (12, 12, 13), 70, 0.6, 230),
+                                           (mark * face, (224, 220, 204), 70, 0.6, 230),
+                                           (hand, (230, 228, 216), 80, 0.6, 230)):
+        colour = colour * (1 - mask[..., None]) + np.array(rgb, np.float32) * mask[..., None]
+        height = height * (1 - mask) + high * mask
+        shine = shine * (1 - mask) + bright * mask
+        gloss = gloss * (1 - mask) + sheen * mask
+    write_material(FOLDER, M, 'board', colour, height, np.dstack((shine,) * 3), gloss, (1.0, 1.5, 2.0))
+
+
 def plain(name, rgb, shine, gloss, finish, n=256, cloud=0.03, seed=1930):
     c = np.empty((n, n, 3), np.float32)
     c[:] = np.array(rgb, np.float32)
@@ -716,10 +856,19 @@ def main():
         smoothed += one_sheet(objs[name], 1, TAIL_Y, lambda m: m[1] < 0.25)
     lay_propeller(objs['propeller.obj'])
     strays = own_texels(objs)
+    boarded = board(objs['siemens-schuckert-d4.obj'])
+    capped = cap(objs['siemens-schuckert-d4.obj'])
+    smoothed_cowl = sum(smooth(obj, COWL) for obj in objs.values())
     for obj in objs.values():
         obj.write()
     if smoothed:
         print('%d faces of the tail shaded as sheets' % smoothed)
+    if capped:
+        print("%d faces of the headrest's cap to the hull's plywood" % capped)
+    if boarded:
+        print('%d faces to the instrument board' % boarded)
+    if smoothed_cowl:
+        print('%d corners of the spinner and cowl smoothed' % smoothed_cowl)
     if strays:
         print("%d faces of the wings' tops given texels of their own" % strays)
     if centred:
@@ -728,6 +877,11 @@ def main():
     paint_hull(objs)
     paint_propeller(objs)
     paint_interior()
+    paint_board()
+    cfg = os.path.join(FOLDER, 'model.cfg')             # the board is of the cockpit, as the sheet that it left is
+    text = open(cfg).read()
+    if '"face" "board"' not in text:
+        open(cfg, 'w').write(text.replace('"face" "interior"\n', '"face" "board"\n"face" "interior"\n'))
     plain('cowl', COWL_GREY, 60, 240, (1.0, 2.0, 3.5), 512, 0.025)
     plain('paint', STRUT_PAINT, 22, 96, (1.0, 1.2, 1.5), seed=1931)
     plain('tyre', (30, 30, 31), 8, 60, (1.0, 1.0, 1.0), cloud=0.04, seed=1934)
