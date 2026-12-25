@@ -56,3 +56,8 @@ SEATS = [('the pilot', (1.67, 0.0, 1.01)), ('the observer, standing at his ring'
 
 GLASS = (200, 215, 225, 50)     # the windscreen's
 DIAL_PROUD = -0.01              # the source sinks its dials into the panel: moved aft, to stand proud of it
+
+# Its paint's rib tapes, as the AEG's: the museum's C.IV shows hardly a rib on its wings (Deutsches Museum photographs,
+# see knowledge.md), so the tapes are a faint trace; and the wings' atlas at 4096, for the texel density that they want.
+TAPES = 0.15
+SKINS = dict(wings=dict(size=(4096, 4096), margin=12), fuselage=dict(size=(4096, 4096), margin=8))

@@ -2,7 +2,7 @@
 	diffusemap aircraft/rumpler-c4/wings
 	roughness 2
 	hardness 1
-	specularity 1.75
+	specularity 1.5
 	normalmap aircraft/rumpler-c4/wings_norm
 	specularmap aircraft/rumpler-c4/wings_spec
 }
