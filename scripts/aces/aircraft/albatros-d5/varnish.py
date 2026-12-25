@@ -10,7 +10,7 @@ map, on fuselage.mat and on no livery's. Run with Python's -I. A rerun changes n
 """
 import os, re, sys
 
-HARDNESS = '2.5'
+HARDNESS = '3.25'
 HERE = os.path.dirname(os.path.abspath(__file__))
 DATA = sys.argv[1] if len(sys.argv) > 1 else os.environ.get(
     'ACES_DATA', os.path.join(HERE, '..', '..', '..', '..', 'target', 'aces'))

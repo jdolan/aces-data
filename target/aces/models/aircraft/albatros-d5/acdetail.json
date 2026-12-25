@@ -36,11 +36,11 @@
  },
  "parts": {
   "classes": {
-   "blued": 0.0459,
-   "iron": 0.1849,
-   "linen": 0.7132,
+   "blued": 0.0458,
+   "iron": 0.1839,
+   "linen": 0.7138,
    "steel": 0.0008,
-   "wood": 0.0553
+   "wood": 0.0557
   },
   "default": {
    "gloss_median": 16.0,

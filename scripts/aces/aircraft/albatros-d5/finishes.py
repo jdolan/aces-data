@@ -5,7 +5,7 @@ in the shipped OBJs. The struts and the covers take the grey-green paint of the 
 script also makes (greygreen.mat and its maps): both surviving machines wear it there, in the photographs "Albatross
 DVa at the Australian War Memorial July 2015.jpg" and "Albatros D.Va (10437095424).jpg" (the Smithsonian's) on
 Wikimedia Commons. The tyres take the shared rubber. They wore the wings' and the wheels' skins, the struts black and
-flat, the covers black with pale blotches.
+flat, the covers black with pale blotches. The exhaust manifold takes the shared casting (see SWATCHES).
 
     finishes.py
 
@@ -24,6 +24,11 @@ FOLDER = os.path.abspath(os.path.join(SCRIPTS, '..', '..', 'target', 'aces', 'mo
 # skin, the part of it in the surfaces recipe, the material its faces take here, and the shared one after, if any
 MOVES = [('wings_left', 'struts', 'greygreen', None), ('wings_right', 'struts', 'greygreen', None),
          ('wheels', 'covers', 'greygreen', None), ('wheels', 'tyres', 'tyres', 'rubber')]
+# faces that sample one swatch of a skin: the skin's material, the swatch in the source's 1024 texels, where on the
+# model, the material here and the shared one after. The exhaust manifold wore two brown swatches of the parts skin,
+# which the sun turned salmon: the photographs show dark, burnt steel ("Albatros D.Va replica 'ZK-TGY'
+# (20640168676).jpg", "Nose of the Albatross DVa at the Australian War Memorial July 2015.jpg").
+SWATCHES = [('aircraft/albatros-d5/parts', (322, 604, 420, 660), lambda p: p[:, 0].min() > 1.9, 'exhaust', 'casting')]
 GREYGREEN = (78, 88, 74)        # the nose's and the undercarriage's paint, as the fuselage skin has it
 
 
@@ -56,6 +61,21 @@ def key(uvs):
     return tuple(sorted((round(float(u), 5), round(float(v), 5)) for u, v in uvs))
 
 
+def swatch(material, line, v, vt):
+    """The material that a face takes for the swatch it samples, if any."""
+    import numpy as np
+    for skin, (x0, y0, x1, y1), where, name, _ in SWATCHES:
+        if material != skin:
+            continue
+        corners = [c.split('/') for c in line.split()[1:]]
+        uv = np.array([[float(a) for a in vt[int(c[1]) - 1]] for c in corners])
+        x, y = uv[:, 0] * 1024, (1 - uv[:, 1]) * 1024
+        if x.min() >= x0 and x.max() <= x1 and y.min() >= y0 and y.max() <= y1 and \
+                where(np.array([[float(a) for a in v[int(c[0]) - 1]] for c in corners])):
+            return 'aircraft/albatros-d5/' + name
+    return None
+
+
 def main():
     recipe = acsurfaces.load_recipe(os.path.join(SCRIPTS, 'surfaces', 'albatros-d5.py'))
     faces = acsurfaces.load_faces(FOLDER)
@@ -75,12 +95,18 @@ def main():
         if len(lines) != text.count('\n') + 1:
             open(path, 'w').write('\n'.join(lines))
         vt = [l.split()[1:3] for l in lines if l.startswith('vt ')]
+        v = [l.split()[1:4] for l in lines if l.startswith('v ')]
         kept, moved, material = [], collections.defaultdict(list), None
         for line in lines:
             if line.startswith('usemtl '):
                 material = line.split()[1]
             if line.startswith('f ') and material in wanted:
                 to = wanted[material].get(key(vt[int(c.split('/')[1]) - 1] for c in line.split()[1:]))
+                if to:
+                    moved[to].append(line)
+                    continue
+            if line.startswith('f '):
+                to = swatch(material, line, v, vt)
                 if to:
                     moved[to].append(line)
                     continue
@@ -97,7 +123,7 @@ def main():
         open(path, 'w').write('\n'.join(kept) + '\n')
     print(', '.join('%d faces to %s' % (n, to) for to, n in sorted(total.items())) or 'the parts have their materials')
     paint()
-    for name, shared in sorted({(m[2], m[3]) for m in MOVES if m[3]}):
+    for name, shared in sorted({(m[2], m[3]) for m in MOVES if m[3]} | {(m[3], m[4]) for m in SWATCHES}):
         subprocess.check_call([sys.executable, '-I', '-B', os.path.join(SCRIPTS, 'materials.py'), '--assign',
                                'albatros-d5', 'aircraft/albatros-d5/' + name, shared])
 

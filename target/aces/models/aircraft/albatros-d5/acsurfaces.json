@@ -82,7 +82,7 @@
     "fabric": {
      "spec_mean": 0.179,
      "texels": 364757,
-     "tilt_mean": 1.62,
+     "tilt_mean": 1.61,
      "tilt_p95": 5.0
     },
     "metal": {
@@ -94,8 +94,8 @@
     "plywood": {
      "spec_mean": 0.3,
      "texels": 1225105,
-     "tilt_mean": 0.71,
-     "tilt_p95": 1.75
+     "tilt_mean": 0.68,
+     "tilt_p95": 1.68
     },
     "strut": {
      "spec_mean": 0.299,
@@ -120,19 +120,19 @@
     },
     "gunmetal": {
      "spec_mean": 0.476,
-     "texels": 192392,
+     "texels": 192206,
      "tilt_mean": 0.49,
      "tilt_p95": 1.33
     },
     "interior": {
      "spec_mean": 0.3,
-     "texels": 231772,
-     "tilt_mean": 1.67,
-     "tilt_p95": 5.29
+     "texels": 233797,
+     "tilt_mean": 1.69,
+     "tilt_p95": 5.3
     },
     "metal": {
-     "spec_mean": 0.545,
-     "texels": 775376,
+     "spec_mean": 0.546,
+     "texels": 771300,
      "tilt_mean": 0.4,
      "tilt_p95": 1.27
     }

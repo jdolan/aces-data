@@ -40,8 +40,11 @@ RUDDERS = [((330, 540, 650, 720), (330, 540, 525, 720)), ((650, 540, 970, 720), 
 TAILPLANE = [(0, 240, 316, 524), (0, 526, 316, 812)]
 # Clean plywood that the tailplane's is laid from: the fuselage's side, forward of the stencil.
 CLEAN = (366, 47, 516, 83)
-# Varnish: the source's pale birch, warmed and darkened to honey (the viewer's sun is strong).
-VARNISH = (0.80, 0.63, 0.42)
+# Varnish: the source's pale birch, warmed and darkened to amber (the viewer's sun is strong). The surviving machines
+# and the flying replicas are all amber to orange under a clear gloss: "Albatros D.Va (10437095424).jpg" (the
+# Smithsonian's), "Albatros D.Va replica 'ZK-TGY' (20640168676).jpg" on Wikimedia Commons. Ours follows those two;
+# the Australian War Memorial's is browner and more orange.
+VARNISH = (0.80, 0.58, 0.33)
 # The grey-green of the cowl, the spinner and the undercarriage, darkened: in the game's sun a mid grey reads white.
 METAL = (0.72, 0.74, 0.70)
 # Clear-doped linen, the rudder's and the elevator's: the source's white, toward unbleached cloth.
