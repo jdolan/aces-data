@@ -11,7 +11,7 @@ blur behind white bars, its nose the fuselage's smeared camouflage. Here each pa
   windscreen's and windows' frames, the wires and the control horns: the shared cast metal, which reads as grey steel.
 - the struts, the undercarriage and the fairing between the wheels: strut, a painted material of its own.
 - the exhaust: exhaust, burnt steel. The tyres: the shared rubber. The wheel covers: cover, painted fabric.
-- the tail skid: the shared spruce. The propeller: propeller, laminated walnut, its grain along each blade.
+- the tail skid: the struts' dark paint (bourget-3.jpg: a dull, dark skid). The propeller: propeller, laminated walnut, its grain along each blade.
 
     parts.py
 
@@ -42,10 +42,11 @@ M = 'aircraft/breguet-14/'
 SKIN = M + 'texture'
 SPRUCE, CASTING, RUBBER, RADIATOR = 'woods/spruce', 'materials/casting', 'materials/rubber', 'materials/radiator'
 COWL, STRUT, EXHAUST, COVER, PROPELLER = M + 'cowl', M + 'strut', M + 'exhaust', M + 'cover', M + 'propeller'
+BELLY = M + 'belly'
 
 hp.SKIN, hp.M, hp.FOLDER = SKIN, M, FOLDER
 hp.BLADE = (1.4, 0.26)                          # a blade's length and its width, in metres
-hp.TILE.update({STRUT: (0.25, 0.25), EXHAUST: (0.25, 0.25)})
+hp.TILE.update({STRUT: (0.25, 0.25), EXHAUST: (0.25, 0.25), BELLY: (0.5, 0.5)})
 
 BAY = 2.35                  # the fuselage forward of this, in metres, is the engine's metal panels
 COWL_SIZE = (2048, 1024)    # the cowl's sheet: along the nose, and round it
@@ -58,6 +59,7 @@ PAINT = dict(
     cowl=(52.0, 64.0, 50.0),          # the dark green over the louvred panels (Le Bourget's no. 2016, bourget-3.jpg)
     strut=(50.0, 64.0, 54.0),         # its struts and undercarriage legs, the same green
     cover=(96.0, 92.0, 78.0),
+    belly=(176.0, 170.0, 152.0),      # the undersides' pale grey-cream (bourget-2.jpg, bourget-3.jpg)
     exhaust=(26.0, 25.0, 25.0),       # its stack: black, dull
     walnut=(0.56, 0.60, 0.70),        # its propeller, dark walnut: the O/400's mahogany, times this
 )
@@ -213,6 +215,8 @@ def main():
         take = lambda test: hp.take(obj, at, test)
         cut(obj, at, BAY)
         lay_cowl(obj, take(lambda parts, p, n: parts == {'fuselage'} and p[:, 0].mean() > BAY))
+        # the fuselage is drawn from abeam, so its underside wore the sides' lowest row of texels, in blocks
+        hp.lay_flat(obj, take(lambda parts, p, n: parts == {'fuselage'} and n[1] < -0.6), BELLY, (0, 2))
         hp.lay_flat(obj, take(lambda parts, p, n: parts == {'trous'} and p[:, 0].min() > 4.1 and n[0] > 0.9), RADIATOR, (2, 1))
         # wires and control horns share a swatch; the struts' feet share one with the fuselage
         hp.lay_rods(obj, take(lambda parts, p, n: 'cables' in parts or only(parts, 'aileron', 'direction', 'profondeur')
@@ -221,7 +225,7 @@ def main():
         hp.lay_flat(obj, take(lambda parts, p, n: parts == {'entreroues'}), STRUT, (0, 2))
         hp.lay_rods(obj, take(lambda parts, p, n: only(parts, 'grille', 'bouchon', 'bol', 'tourparbrise', 'tourvitres')), CASTING)
         hp.lay_rods(obj, take(lambda parts, p, n: parts == {'echappe'}), EXHAUST)
-        hp.lay_rods(obj, take(lambda parts, p, n: parts == {'pate'}), SPRUCE)
+        hp.lay_rods(obj, take(lambda parts, p, n: parts == {'pate'}), STRUT)
         if hp.lay_tyres(obj, at):
             lay_covers(obj, take(lambda parts, p, n: only(parts, 'roue')))
         blades = take(lambda parts, p, n: parts == {'helice'})
@@ -235,6 +239,7 @@ def main():
         obj.write()
     paint_cowl()
     paint_plain('strut', PAINT['strut'], 30, 110, (1.0, 1.5, 2.0), 5301)
+    paint_plain('belly', PAINT['belly'], 14, 60, (1.0, 1.0, 1.25), 5303)
     paint_plain('exhaust', PAINT['exhaust'], 16, 70, (1.0, 1.0, 1.0), 5302)
     paint_cover()
     hp.paint_propeller()

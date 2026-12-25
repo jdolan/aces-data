@@ -12,27 +12,27 @@
  },
  "texture": {
   "classes": {
-   "aluminium": 0.0165,
+   "aluminium": 0.0149,
    "lacquer": 0.0008,
-   "linen": 0.6847,
-   "paint": 0.0035,
+   "linen": 0.6863,
+   "paint": 0.0051,
    "wood": 0.0065
   },
   "default": {
    "gloss_median": 15.2,
-   "spec_mean": 0.116
+   "spec_mean": 0.115
   },
   "navarre": {
    "gloss_median": 15.2,
-   "spec_mean": 0.116
+   "spec_mean": 0.115
   },
   "redair": {
    "gloss_median": 15.2,
-   "spec_mean": 0.116
+   "spec_mean": 0.115
   },
   "rose": {
    "gloss_median": 15.2,
-   "spec_mean": 0.116
+   "spec_mean": 0.115
   },
   "specularity": 2.75
  }

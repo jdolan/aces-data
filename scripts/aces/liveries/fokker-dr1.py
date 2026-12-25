@@ -307,7 +307,11 @@ def hull_streaks(P, N):
     # down the fuselage's sides, a little aslant, and across its decking
     # the strokes are measured round the fuselage, down a side and on across the decking, so that they meet at the
     # longerons
-    return streaked(P['x'] + 0.22 * P['y'] + 40.0, P['y'] - np.abs(P['z']))
+    # (the decking between the tailplane's halves takes the tailplane's strokes: its own, athwart, made a herringbone
+    # against them)
+    tail = (P['x'] < -1.05) & (N['y'] > 0.7)
+    return streaked(np.where(tail, np.abs(P['z']) + SLANT * P['x'], P['x'] + 0.22 * P['y'] + 40.0),
+                    np.where(tail, P['x'], P['y'] - np.abs(P['z'])))
 
 
 def plain(colour, vary=0.035):
@@ -335,7 +339,9 @@ def hull_region(X, Y):
     k = len(X[0]) / 2048
     x, y = X / k, Y / k
     sides = (y >= 1040) & (y < 1500) & (x >= 120) & (x < 1185)
-    decks = (y >= 1560) & (y < 1900) & (x >= 150)
+    # (from 400: the tailplane's island lies left of the decking's, and took the fuselage's strokes at its root,
+    # a herringbone against its own)
+    decks = (y >= 1560) & (y < 1900) & (x >= 400)
     dials = ((x >= 1510) & (x < 1840) & (y >= 1400) & (y < 1720)) | ((x >= 340) & (x < 630) & (y >= 1440) & (y < 1720))
     return (sides | decks) & ~dials
 

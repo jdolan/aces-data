@@ -11,7 +11,7 @@ from PIL import Image
 
 AIRCRAFT = 'albatros-d5'
 UP = os.path.expanduser(os.path.join(os.environ.get('ACES_SOURCES', '~/Coding/aces-sources'), 'albatros-d5a/up'))
-PLAIN = os.path.join(UP, 'Albatros_DVa_fuselage_plain_remacri-4x.png')
+PLAIN = os.path.join(UP, 'Albatros_DVa_fuselage_plain_seam.png')
 KISSENBERTH = os.path.join(UP, 'Albatros_DVa_fuselage_remacri-4x.png')
 NARROW = '/System/Library/Fonts/Supplemental/Arial Narrow Bold.ttf'
 
@@ -52,6 +52,13 @@ def cross(rect, border):
         (xa, xb), (ya, yb) = np.percentile(P['x'][dark], [1, 99]), np.percentile(P['y'][dark], [1, 99])
         cx, cy, R = (xa + xb) / 2, (ya + yb) / 2, 0.95 * (xb - xa + yb - ya) / 4      # its border within the panel
         side = np.sign(np.nanmean(N['z'][dark]))
+        # whole, on the side: no taller than what of the airframe faces sideways at its station, so that no arm
+        # runs under the belly or over the back
+        flank = np.isfinite(P['x']) & (np.abs(P['x'] - cx) < 0.1) & (np.sign(N['z']) == side) & \
+            (np.abs(N['z']) > 0.5) & (np.abs(P['y'] - cy) < 2 * R)
+        lo, hi = np.percentile(P['y'][flank], [1, 99])
+        R = min(R, (hi - lo) / 2 - border - 0.01)
+        cy = float(np.clip(cy, lo + R + border + 0.01, hi - R - border - 0.01))
         u, v = np.abs(P['x'] - cx), np.abs(P['y'] - cy)
 
         def arm(a, b):
@@ -61,7 +68,9 @@ def cross(rect, border):
         inner = np.clip(0.5 + d / 0.004, 0, 1)
         outer = np.clip(0.5 + (d + border) / 0.004, 0, 1) if border else inner
         colour = (np.array(WHITE, np.float32) * (1 - inner[..., None]) + np.array(BLACK, np.float32) * inner[..., None]) / 255
-        return colour, (outer * (near & (np.sign(N['z']) == side))).astype(np.float32)
+        reach = R + border + 0.02
+        on = (np.sign(N['z']) == side) & (np.nan_to_num(u, nan=9) < reach) & (np.nan_to_num(v, nan=9) < reach)
+        return colour, (outer * on).astype(np.float32)
     return draw
 
 
@@ -80,14 +89,23 @@ def painted(colour):
 
 
 # The plain machine: the weight table stencilled on its right side, a white-bordered cross on the plywood, and a plain one on the rudder's clear dope.
-DEFAULT = {'fuselage': [dict(op='image', image=PLAIN, texels=boxes([STENCIL]))] + crosses(0.035, 0)}
+# No weight stencil: the package's is a few texels a letter, a smear at any size, and none is better than that.
+DEFAULT = {'fuselage': crosses(0.035, 0)}
 
 ABOUT, LIVERIES = {}, {}
 
 # <<kissenberth>>
 ABOUT['kissenberth'] = ("Otto Kissenberth's black Albatros D.Va D.2263/17 of Jasta 23b, 1918: a black fuselage and tail "
                         "with the edelweiss on both sides, and D.2263 on the rudder.")
-LIVERIES['kissenberth'] = {'fuselage': [dict(op='image', image=KISSENBERTH)]}
+# Its crosses and its serial are drawn anew over the package's, which were lumpy, with a ghost of another serial.
+LIVERIES['kissenberth'] = {
+    'fuselage': [dict(op='image', image=KISSENBERTH),
+                 dict(op='fill', to=(22, 20, 18), contrast=0, texels=boxes(
+                     [(x0 - 22, y0 - 22, x1 + 22, y1 + 22) for x0, y0, x1, y1 in PLAIN_CROSSES]))] + crosses(0.03) + [
+        dict(op='text', rect=SERIALS[0], text='D.2263', font=NARROW, colour=WHITE, ground=(22, 20, 18), fill=0.8),
+        dict(op='text', rect=SERIALS[1], text='D.2263', font=NARROW, colour=WHITE, ground=(22, 20, 18), fill=0.8),
+    ],
+}
 # <</kissenberth>>
 
 # <<richthofen>>

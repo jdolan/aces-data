@@ -107,11 +107,11 @@ def tint(up):
     lum = up @ np.array([0.299, 0.587, 0.114], np.float32)
     ply = np.clip(lum / max(float(np.median(lum[wood])), 1.0), 0.35, 1.6)[..., None]
     up[wood] = np.clip(VARNISH[None] * ply[wood] ** 1.1, 0, 255)
-    # the linen's brown streaks at half their strength (the Sk 1's linen is clean): each texel half way to the
-    # cloth about it, a blur within the cloth alone
-    weight = ndimage.gaussian_filter(cloth.astype(np.float32), 60)
-    about = np.stack([ndimage.gaussian_filter(up[..., i] * cloth, 60) for i in range(3)], -1) / np.maximum(weight, 1e-3)[..., None]
-    up[cloth] = (0.5 * up + 0.5 * about)[cloth]
+    # the linen's brown streaks nearly gone (the Sk 1's linen is clean): each texel half way to the
+    # cloth about it, a blur within the cloth alone, wider than the patches (some 400 texels)
+    weight = ndimage.gaussian_filter(cloth.astype(np.float32), 320)
+    about = np.stack([ndimage.gaussian_filter(up[..., i] * cloth, 320) for i in range(3)], -1) / np.maximum(weight, 1e-3)[..., None]
+    up[cloth] = (0.12 * up + 0.88 * about)[cloth]
     # the rudder and fin, whose painted rib shadows band them: nearly all the way (the Sk 1's are plain cloth)
     rudder = ndimage.binary_dilation(rudder, iterations=4) & cloth
     up[rudder] = (0.3 * up + 0.7 * about)[rudder]

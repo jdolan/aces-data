@@ -21,7 +21,8 @@ FOLDER = os.path.join(HERE, '..', '..', '..', '..', 'target', 'aces', 'models', 
 for name in VARNISHED + PAINTED:
     path = os.path.join(FOLDER, name + '.mat')
     text = out = open(path).read()
-    for key, value in (('roughness', ROUGHNESS),) + ((('hardness', HARDNESS),) if name in VARNISHED else ()):
+    # (a glossy sheet carries no relief at all: the highlight shows the picture's 8 by 8 blocks otherwise)
+    for key, value in ((('roughness', '0'), ('hardness', HARDNESS)) if name in VARNISHED else (('roughness', ROUGHNESS),)):
         out, n = re.subn(r'(?m)^(\s*%s\s+)\S+' % key, lambda m: m.group(1) + value, out)
         if n != 1:
             sys.exit('%s: no %s to set' % (path, key))

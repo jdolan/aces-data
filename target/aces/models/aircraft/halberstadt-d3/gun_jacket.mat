@@ -2,7 +2,7 @@
 	diffusemap aircraft/halberstadt-d3/gun_jacket
 	normalmap aircraft/halberstadt-d3/gun_jacket_norm
 	roughness 2
-	hardness 2.5
+	hardness 1.5
 	specularity 2
 	surface "alpha_test"
 }

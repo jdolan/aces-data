@@ -39,18 +39,18 @@ BLUE, WHITE, RED = (26.0, 44.0, 100.0), (214.0, 210.0, 200.0), (150.0, 26.0, 24.
 CAMOUFLAGE = (
     (90.0, 0.27, (150.0, 126.0, 84.0)),         # tan, on the fuselage: sand
     (70.0, 0.26, (150.0, 126.0, 84.0)),         # and on the wings, which the source shades darker
-    (62.0, 0.39, (56.0, 72.0, 50.0)),           # olive brown: dark green
-    (52.0, 0.42, (56.0, 72.0, 50.0)),
+    (62.0, 0.39, (62.0, 80.0, 56.0)),           # olive brown: dark green
+    (52.0, 0.42, (62.0, 80.0, 56.0)),
     (98.0, 0.10, (104.0, 118.0, 84.0)),         # grey green: light green
     (70.0, 0.10, (88.0, 62.0, 46.0)),           # grey brown: chestnut
-    (30.0, 0.45, (40.0, 36.0, 32.0)),           # black brown
-    (118.0, 0.05, (150.0, 146.0, 130.0)),       # the undersides' grey: pale grey-cream
-    (152.0, 0.04, (150.0, 146.0, 130.0)),
+    (30.0, 0.45, (70.0, 56.0, 48.0)),           # black brown: dark brown, for the survivor has little black
+    (118.0, 0.05, (176.0, 170.0, 152.0)),       # the undersides' grey: pale grey-cream
+    (152.0, 0.04, (176.0, 170.0, 152.0)),
 )
 PALETTE = tuple(CAMOUFLAGE[i][2] for i in (0, 2, 4, 5, 6))
 # the undersides' charts on the source (columns, rows): one paint there, whatever the source's shading makes of it
-UNDERSIDES = (((0, 1400), (1040, 1245)), ((30, 1380), (1455, 1680)), ((455, 930), (1680, 1850)), ((1400, 1680), (975, 1110)))
-UNDER = (150.0, 146.0, 130.0)
+UNDERSIDES = (((0, 1460), (1096, 1313)), ((30, 1440), (1550, 1765)), ((480, 975), (1775, 1970)), ((1493, 1760), (1040, 1173)))
+UNDER = (176.0, 170.0, 152.0)
 # each rectangle on the source: its columns, its rows, and which of its ends is aft (the other is under the cowl)
 PANELS = (((485, 878), (171, 464), 1), ((1083, 1476), (565, 857), -1))
 
@@ -91,13 +91,18 @@ def repaint(up):
     paint = (spread < 45) & (light < 170) & ~((np.abs(up - np.array((204.0, 197.0, 197.0), np.float32)).max(2) < 6))
     total = np.zeros(light.shape, np.float32)
     out = np.zeros(up.shape, np.float32)
+    k = up.shape[0] // 2048
+    under = np.zeros(light.shape, np.float32)
+    for (x0, x1), (y0, y1) in UNDERSIDES:
+        under[y0 * k:y1 * k, x0 * k:x1 * k] = 1
     for l0, w0, rgb in CAMOUFLAGE:
-        weight = np.exp(-((light - l0) / 14.0) ** 2 - ((warmth - w0) / 0.07) ** 2).astype(np.float32) + 1e-6
+        # the undersides' paint lies on the undersides' charts alone: a greyed strip of an upper surface is camouflage
+        mask = under if rgb == UNDER else 1.0
+        weight = mask * np.exp(-((light - l0) / 14.0) ** 2 - ((warmth - w0) / 0.07) ** 2).astype(np.float32) + 1e-6
         shade = np.clip(light / l0, 0.7, 1.2)
         out += (weight * shade)[..., None] * np.array(rgb, np.float32)
         total += weight
     out /= total[..., None]
-    k = up.shape[0] // 2048
     for (x0, x1), (y0, y1) in UNDERSIDES:
         box = (slice(y0 * k, y1 * k), slice(x0 * k, x1 * k))
         out[box] = np.clip(light[box] / 118.0, 0.6, 1.15)[..., None] * np.array(UNDER, np.float32)

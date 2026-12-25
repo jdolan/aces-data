@@ -22,13 +22,15 @@ and in the maps: it is painted out of the clean skin, and liveries/nieuport-11.p
 
 Run with Python's -I; needs numpy, scipy and Pillow. Run it again and nothing changes.
 """
-import os
+import json, os
 import numpy as np
 from PIL import Image
 from scipy import ndimage
 
 SKIN = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..', '..', 'src', 'aces',
                     'aircraft', 'nieuport-11', 'texture.jpg')
+
+DECK = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'deck.json')   # deck_uvs.py's: where the decking lay
 
 # each fuselage die, a rectangle of the 2048 sheet about it, and how far along the camouflage beside it is
 SIDES = [((1112, 114, 1260, 264), -170), ((505, 457, 653, 607), 170)]
@@ -221,6 +223,44 @@ def plate(a, box):
     a[y0:y1, x0:x1] = out
 
 
+def decking(a):
+    """The paint of the decking's two parts of the sheet (deck_uvs.py's): each half takes the paint of its own side
+    of the fuselage, from that side's upper edge at the decking's rim to deeper in it at the middle, so that the
+    camouflage's patches run on over the top and meet along it."""
+    d = json.load(open(DECK))
+    e = np.array(d['edges'])
+    x0, x1, split = d['x0'], d['x1'], d['split']
+    sides = []
+    for sign in (1, -1):
+        q = e[(sign * e[:, 1] > 0.05) & (e[:, 0] > -1.5)]
+        along = np.polyfit(q[:, 0], q[:, 2], 1)                 # the side's column for a place along the fuselage
+        marks = np.linspace(-1.5, x1, 40)
+        rim = np.array([np.percentile(q[np.abs(q[:, 0] - m) < 0.15, 3], 90) if (np.abs(q[:, 0] - m) < 0.15).any()
+                        else np.nan for m in marks])
+        ok = ~np.isnan(rim)
+        rim = ndimage.gaussian_filter1d(np.interp(marks, marks[ok], rim[ok]), 2, mode='nearest')
+        sides.append((along, marks, rim))
+    painted = []
+    for box, fore in ((d['aft'], False), (d['fore'], True)):
+        c0, r0, c1, r1 = box
+        R, C = np.mgrid[r0:r1, c0:c1].astype(float)
+        if fore:
+            x, across = split + (R - r0) / (r1 - r0) * (x1 - split), (C - c0) / (c1 - c0)
+        else:
+            x, across = x0 + (C - c0) / (c1 - c0) * (split - x0), (r1 - R) / (r1 - r0)
+        x = np.clip(x, -1.9, x1 - 0.04)
+        depth = 6 + (1.0 - np.abs(across - 0.5) * 2) * np.interp(x, [-1.9, 0.5, x1], [36, 110, 130])
+        halves = []
+        for along, marks, rim in sides:
+            at = [np.interp(x, marks, rim) + depth, np.polyval(along, x)]
+            halves.append(np.stack([ndimage.map_coordinates(a[..., k], at, order=1, mode='nearest')
+                                    for k in range(3)], -1))
+        w = np.clip((across - 0.5) / 0.06, -1, 1)
+        w = (0.5 + 0.5 * w * (1.5 - 0.5 * w * w))[..., None]
+        painted.append((box, halves[0] * w + halves[1] * (1 - w)))
+    return painted
+
+
 def main():
     a = np.array(Image.open(SKIN).convert('RGB'), float)
     if a.shape[0] != 2048:
@@ -255,6 +295,11 @@ def main():
         changed.append('the roundels drawn again')
     if unlettered(a):
         changed.append("the rudder's lettering painted out")
+    for (c0, r0, c1, r1), paint in decking(a):
+        if np.abs(a[r0:r1, c0:c1] - paint).mean() > 3:
+            a[r0:r1, c0:c1] = paint
+            if 'the decking painted' not in changed:
+                changed.append('the decking painted')
     if timber(INTERIOR, SPRUCE):
         print('mended interior.jpg: the timber a dull spruce')
     if timber(PANEL, WALNUT):

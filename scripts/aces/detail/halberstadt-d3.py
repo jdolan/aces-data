@@ -13,11 +13,13 @@ EXHAUSTS = [dict(at=_obj((0.977, -0.468, 0.541)), mirror=False, length=1.6, spre
                  side=0.25, amount=0.6)]
 # A fighter a few weeks at the front: its cloth is clean but for the exhaust's soot, with a fraction of the
 # fleet's grime and oil, which drew the linen in brown streaks like a wood's grain.
-PATCHES = 2
-OIL = 0.3
-GRIME = 0.25
-FADE = 0.4
-SCRATCHES = 0.3
+PATCHES = 0
+OIL = 0.15
+GRIME = 0.12
+FADE = 0.3
+# no mud thrown up by the wheels: under the pale wings it read as lichen on stone
+WHEELS = []
+SCRATCHES = 0.15
 
 SKINS = {
     'wings': dict(classes=from_surfaces()),

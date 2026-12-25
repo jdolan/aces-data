@@ -87,6 +87,10 @@
      "tilt_p95": 3.58
     }
    },
+   "diffuse": {
+    "source": "~/Coding/aces-sources/dh2/up/panel.png",
+    "tint_spread": 0.0
+   },
    "source": "Interior/Panel/panel.png"
   },
   "seat": {

@@ -35,7 +35,7 @@ OUT = os.path.join(os.environ.get('ACES_OUT', os.path.join(ROOT, 'build', 'aircr
 FIN = (1000, 560, 2000, 780)            # the fin's two sides on the sheet: left, top, right, bottom, of 2048
 WING = (100, 1150, 900, 1350)           # a stretch of the lower wing's upper surface, plain khaki
 MODEL = os.path.join(ROOT, 'target', 'aces', 'models', 'aircraft', 'raf-be12')
-KEPT = 0.25                             # how much of the fabric's own light and dark is kept
+KEPT = 0.12                             # how much of the fabric's own light and dark is kept
 
 
 def facing(skin, size):
@@ -64,7 +64,7 @@ def even(a, skin):
         if not part.any():
             continue
         # the cream's stains are as deep as 60 levels, so only what differs by more still is kept whole there
-        edge = 70.0 if light[part].mean() > 110 else 25.0
+        edge = 70.0 if light[part].mean() > 110 else 55.0
         weight = ndimage.gaussian_filter(part.astype(float), sigma)
         about = np.dstack([ndimage.gaussian_filter(a[..., k] * part, sigma) for k in range(3)]) / np.maximum(
             weight, 1e-3)[..., None]

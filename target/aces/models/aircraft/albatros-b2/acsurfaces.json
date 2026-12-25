@@ -10,6 +10,11 @@
    "roughness": 2,
    "specularity": 2.0
   },
+  "belly": {
+   "hardness": 1.0,
+   "roughness": 1.0,
+   "specularity": 3.25
+  },
   "coaming": {
    "hardness": 1.5,
    "roughness": 1.0,

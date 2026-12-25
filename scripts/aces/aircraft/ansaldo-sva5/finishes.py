@@ -13,7 +13,10 @@ names the photographs):
   the shared casting's grey;
 - the exhaust stubs: exhaust, a burnt steel of this aircraft's own, plain;
 - the engine's panels at the nose: cowl, bare aluminium sheet, dull, with no relief, wrapped about the nose;
-- the radiator's face: the shared radiator core; its filler: the shared brass; the louvres' slots: the black enamel;
+- the radiator's face: the shared radiator core; its filler: the shared brass;
+- the louvres, which the model makes as slats that stand on the panels: louvre, the panels' aluminium pressed up
+  toward its aft edge, where the slot is dark;
+- the cockpit's rim, which wore a checkered corner of the sheet: leather, a plain dark brown;
 - the tyres: the shared rubber; the wheels' covers: disc, plain cream doped linen;
 - the tail skid: the shared spruce, its grain along it;
 - the propeller: propeller, a picture from where each texel is on the blade (aircraft/aeg-g4/metals.py), in the
@@ -63,6 +66,7 @@ CABLES = 'cable'
 def parts_at():
     """The source's parts that have a corner at each texture coordinate of the skin, to a texel of 2048."""
     recipe = acsurfaces.load_recipe(os.path.join(SCRIPTS, 'surfaces', 'ansaldo-sva5.py'))
+    recipe.DROPS = recipe.DROPS[:2]                 # the recipe drops what this script moves: here they are wanted
     at = collections.defaultdict(set)
     for path, tris in acsurfaces.source_objects(recipe, 'texture.png').items():
         for tri in tris:
@@ -114,6 +118,8 @@ def kind(parts, p, uv):
         return 'skid'
     if parts == {'trous'} and middle[X] > 2.8:
         return 'slots'
+    if 'bord' in parts:
+        return 'rim'
     if 'fuselage' in parts:
         if within(uv, FACE):
             return 'core'
@@ -143,6 +149,20 @@ def lay_core(places):
     """The radiator's face, flat across the nose."""
     tile = aeg.tile_of(CORE)
     return [(CORE, [(q[ACROSS] / tile[0], q[UP] / tile[1]) for q in p]) for p in places]
+
+
+def lay_louvres(places):
+    """The louvres: each slat's faces along its length, and across it from its forward edge to its aft one, where
+    the picture's slot is."""
+    out = [None] * len(places)
+    for part in aeg.pieces(places):
+        points = np.concatenate([places[i] for i in part])
+        fore, aft = points[:, X].max(), points[:, X].min()
+        long_ = int(np.argmax(np.ptp(points[:, (UP, ACROSS)], axis=0))) + 1
+        for i in part:
+            p = places[i]
+            out[i] = ('louvre', list(zip(p[:, long_] / 0.25, 0.02 + 0.96 * (fore - p[:, X]) / max(fore - aft, 1e-6))))
+    return out
 
 
 def lay_wheel(places):
@@ -188,6 +208,27 @@ def exhaust():
     fine = noise((size, size), 1.5, 1919)
     colour = np.array((46.0, 40.0, 36.0)) * (1 + 0.03 * fine)[..., None]
     write_material(FOLDER, M, 'exhaust', colour, 0.04 * fine, np.full((size, size, 3), 40.0), 120, BURNT)
+
+
+def louvre():
+    """A louvre, across it: the panel's aluminium rising from its forward edge to a pressed lip, then the slot,
+    dark, under the lip's aft edge. It is the same all along the slat."""
+    w, h = 32, 128
+    t = ((np.arange(h) + 0.5) / h)[:, None] * np.ones((1, w))        # 0 at the forward edge, 1 at the aft
+    slot = (t > 0.45) & (t < 0.94)
+    rise = np.where(t <= 0.45, 7.0 * (t / 0.45) ** 1.5, np.where(slot, 0.0, 1.0))
+    colour = np.where(slot[..., None], np.array((15.0, 15.0, 16.0)), np.array((88.0, 90.0, 92.0)) * (0.92 + 0.12 * t)[..., None])
+    shine = np.where(slot, 8.0, 84.0)
+    for flip, name in ((False, 'louvre'),):
+        write_material(FOLDER, M, name, colour, rise, np.dstack((shine,) * 3), np.where(slot, 40, 180), (1.0, 2.0, 2.5))
+
+
+def leather():
+    """The cockpit rim's leather, a small tile: dark brown, a soft grain, hardly a shine."""
+    size = 256
+    grain, broad = noise((size, size), 2.5, 1921), noise((size, size), 40, 1922)
+    colour = np.array((52.0, 33.0, 22.0)) * (1 + 0.05 * grain + 0.05 * broad)[..., None]
+    write_material(FOLDER, M, 'leather', colour, 0.25 * grain, np.full((size, size, 3), 30.0), 110, (1.0, 1.0, 1.5))
 
 
 def disc():
@@ -242,7 +283,7 @@ def move(path, at):
         places, uvs = [f[2] for f in faces], [f[3] for f in faces]
         laid = {'nose': lay_nose, 'core': lay_core, 'wheel left': lay_wheel, 'wheel right': lay_wheel,
                 'tubes': tile(ENAMEL), 'wires': tile(BLUED), 'fittings': tile(CAST), 'exhaust': tile(M + 'exhaust'),
-                'filler': tile(BRASS), 'slots': tile(ENAMEL), 'skid': tile(SPRUCE),
+                'filler': tile(BRASS), 'slots': lay_louvres, 'rim': tile(M + 'leather'), 'skid': tile(SPRUCE),
                 'propeller': lambda q: lay_propeller(q, uvs)}[what](places)
         for (k, corners, _, _), (target, uv) in zip(faces, laid):
             for c, one in zip(corners, uv):
@@ -266,6 +307,8 @@ def main():
     for path in paths:
         total.update(move(path, at))
     cowl()
+    louvre()
+    leather()
     exhaust()
     disc()
     aeg.propeller([os.path.join(FOLDER, 'propeller.obj')])

@@ -505,7 +505,7 @@ def paint_panel():
 
 COWL = M + 'cowl'
 CW, CH, CROWS = 1024, 512, 384          # the cowl's sheet: its shell rolled out in the top rows, plain sheet below
-COWL_FROM, COWL_LONG, COWL_AXIS = 1.05, 2.4, 0.2
+COWL_FROM, COWL_LONG, COWL_AXIS = 1.05, 2.55, 0.2
 COWL_JOINTS = (1.95, 2.62)              # the panels' joints, round the nose
 COWL_LINES = (0.0, 0.52, 1.0)           # and along it, as parts of the half turn from the top: the hinge, the side, the keel
 
@@ -517,7 +517,8 @@ def lay_cowl(obj):
     faces = obj.groups.get(COWL, [])
     out = []
     for group in o400.components(obj, faces):
-        shell = len(group) > 200
+        p = np.array([obj.p[c[0] - 1] for face in group for c in face])
+        shell = len(group) > 140 and np.ptp(p, axis=0).min() > 0.15     # sheet with a body: a diagonal wire fills a box too, but has few faces
         for face in group:
             uv = []
             for v, _, n in face:
@@ -601,8 +602,7 @@ def main():
         moved = lay_out(obj, name, section)
         if name == 'propeller.obj':
             lay_propeller(obj)
-        if name == 'pfalz-d3.obj':
-            lay_cowl(obj)
+        lay_cowl(obj)                                   # every file: the wings' wires wear the cowl's sheet too
         obj.groups = {k: v for k, v in obj.groups.items() if v}
         obj.write()
         if moved:
