@@ -192,7 +192,7 @@ def hull_point(x, k, s):
 
 
 BAYS = 20                   # the bays between main frames, from the stern
-BLACK = 8                   # the bays between girders, up either side from the keel, that wear black dope: to 120 degrees
+BLACK = 8                   # the bays between girders, up either side from the keel, that the black livery dopes: to 120 degrees
 PW, PH, COLS, ROWS = 1024, 256, 2, 8     # a panel of the fabrics' atlases, 10 m by a bay between girders, and their grid
 TABLE = np.random.default_rng(30).integers(0, 1 << 16, (BAYS, GIRDERS))
 TONES = [int(t) for t in np.random.default_rng(62).permutation(np.arange(BAYS) % 4)]
@@ -243,7 +243,7 @@ def hull(mesh):
             U = np.clip((X[rows] - x0) / 10.0, 0, 1)
             side = marked(b, k)
             if side is None:
-                material = 'hull_black' if min(k, GIRDERS - 1 - k) < BLACK else 'hull'
+                material = 'hull_lower' if min(k, GIRDERS - 1 - k) < BLACK else 'hull'
                 UV = atlas_uv(b, k, U, S[rows])
             else:
                 material = 'markings'
@@ -807,17 +807,22 @@ def main():
     for src, dst in (('observer-gun.obj', 'gun.obj'), ('observer-post.obj', 'post.obj')):
         shutil.copyfile(os.path.join(AIRCRAFT, 'rumpler-c4', src), os.path.join(OUT, dst))
 
+    # the default is L 30 as she was delivered in 1916: clear-doped cotton all over, the cross and a dark number on
+    # the bare cloth. The hull below the widest line is a material of its own, wearing the same picture, so that a
+    # livery can dope it.
     cotton = fabric('hull', COTTON, -0.16, (1.0, 1.5, 0.8), 36, 90)
+    for end in ('.mat', '_norm.jpg', '_spec.png'):        # its maps are found by the material's name
+        shutil.copyfile(os.path.join(OUT, 'hull' + end), os.path.join(OUT, 'hull_lower' + end))
+    markings_skin('markings', cotton, (1.0, 1.5, 0.8), 90, None, (30, 30, 32))
+    fins_skin('fins', COTTON, (1.0, 1.5, 0.8), 36, 90, None)
+    # the livery of the night raiders of 1917: dull black dope from the keel to above the widest line, and the fins
     black = fabric('hull_black', DOPE, 0.22, (1.0, 1.5, 0.6), 14, 110)
-    markings_skin('markings', black, (1.0, 1.5, 0.6), 110)
-    fins_skin('fins', DOPE, (1.0, 1.5, 0.6), 14, 110)
-    # the livery of 1916: clear-doped cotton all over, the cross and a dark number on the bare cloth
-    markings_skin('markings-1916', cotton, (1.0, 1.5, 0.8), 90, None, (30, 30, 32))
-    fins_skin('fins-1916', COTTON, (1.0, 1.5, 0.8), 36, 90, None)
-    with open(os.path.join(OUT, '1916.skin'), 'w') as f:
-        f.write('# The L 30 as she was delivered in 1916, before the night raiders\' black dope: clear-doped cotton '
-                'all over, with the cross and a dark number on the bare cloth.\n')
-        for old, new in (('hull_black', 'hull'), ('markings', 'markings-1916'), ('fins', 'fins-1916')):
+    markings_skin('markings-black', black, (1.0, 1.5, 0.6), 110)
+    fins_skin('fins-black', DOPE, (1.0, 1.5, 0.6), 14, 110)
+    with open(os.path.join(OUT, 'black.skin'), 'w') as f:
+        f.write('# The L 30 as the night raiders of 1917 were doped: dull black from the keel to above the widest line '
+                'and over the fins, the cotton left clear on top, with the cross on a pale field and a pale number.\n')
+        for old, new in (('hull_lower', 'hull_black'), ('markings', 'markings-black'), ('fins', 'fins-black')):
             f.write('aircraft/%s/%s,aircraft/%s/%s\n' % (NAME, old, NAME, new))
     cars_skin((1.0, 1.5, 1.0))
     small_skins()
