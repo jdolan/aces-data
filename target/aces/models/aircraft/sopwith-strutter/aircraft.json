@@ -102,7 +102,7 @@
         { "name": "rudder", "model": "rudder.obj", "driver": "rudder", "pivot": [-3.1409, 0, 0.5927],
           "axis": [-0.0002, 0, 1], "travel": [[-1, -25], [1, 25]] }
       ] },
-    { "name": "wheels", "model": "wheels.obj", "driver": "wheels", "pivot": [2.4342, 0, -1.21525],
+    { "name": "wheels", "model": "wheels.obj", "driver": "wheels", "pivot": [2.43427, 0, -1.21909],
       "axis": [0, 1, 0], "radius": 0.35893 }
   ]
 }

@@ -1,0 +1,6 @@
+{
+	diffusemap aircraft/fokker-e3/cowl
+	roughness 0.5
+	hardness 1.75
+	specularity 2
+}

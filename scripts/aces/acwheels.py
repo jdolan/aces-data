@@ -62,6 +62,9 @@ acparts = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(acparts)
 read_obj, write_obj, face_key, fmt, fail = acparts.read_obj, acparts.write_obj, acparts.face_key, acparts.fmt, acparts.fail
 acjson, num = acparts.acjson, acparts.num
+spec = importlib.util.spec_from_file_location('acaxes', HERE + '/acaxes.py')    # its circle about a round mesh
+acaxes = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(acaxes)
 
 # A tyre's shape: its thickness, at most, as a fraction of its diameter; how far from round it may be, as
 # a fraction of its diameter; the radii that a wheel may have, in metres; and how far above the airframe's
@@ -178,6 +181,13 @@ def tyre_axis(mesh):
     return axis if axis[1] > 0 else -axis
 
 
+def circle(tyre):
+    """A tyre's centre (x, z) and radius: those of the smallest circle that holds it, seen along its axle. The middle of
+    its box is not its centre where it has an odd number of sides."""
+    c, r = acaxes.enclosing(tyre.points[:, [0, 2]])
+    return (float(c[0]), float(c[1])), float(r)
+
+
 def find_axles(meshes):
     """Returns the aircraft's axles of wheels, the main axle first: the tyres on one centre and radius,
     which must be on both sides, and be level. A tyre that is canted, as a splayed undercarriage's are,
@@ -185,8 +195,7 @@ def find_axles(meshes):
     floor = min(m.lo[2] for m in meshes)
     groups = []
     for t in sorted((m for m in meshes if is_tyre(m, floor)), key=lambda m: -(m.hi[0] - m.lo[0])):
-        c = ((t.lo[0] + t.hi[0]) / 2, (t.lo[2] + t.hi[2]) / 2)
-        r = max(t.hi[0] - t.lo[0], t.hi[2] - t.lo[2]) / 2
+        c, r = circle(t)
         for g in groups:
             if abs(g['c'][0] - c[0]) < SAME_AXLE and abs(g['c'][1] - c[1]) < SAME_AXLE and abs(g['r'] - r) < SAME_AXLE:
                 g['tyres'].append(t)
@@ -203,8 +212,7 @@ def find_axles(meshes):
             continue
         tilts = [float(np.degrees(np.arccos(min(1.0, tyre_axis(t)[1])))) for t in tyres]
         if max(tilts) <= TILT:
-            cx = float(np.mean([(t.lo[0] + t.hi[0]) / 2 for t in tyres]))
-            cz = float(np.mean([(t.lo[2] + t.hi[2]) / 2 for t in tyres]))
+            cx, cz = (float(x) for x in np.mean([circle(t)[0] for t in tyres], axis=0))
             axles.append(Axle(tyres, (cx, 0.0, cz), (0.0, 1.0, 0.0)))
         else:
             for t in tyres:
