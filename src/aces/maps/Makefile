@@ -24,7 +24,7 @@ GAME ?= ../../../target/aces
 IMAGES_DIR ?= ../../../build/aces/images
 MAPS_DIR ?= ../../../build/aces/maps
 
-# a ground texture is a material: four layers of its size, which the engine compresses, 64 MB at 4096 and 256 at 8192
+# a ground texture is a material: three layers of its size, which the engine compresses, 64 MB at 4096 and 256 at 8192
 # in graphics memory. A map may paint its ground finer, with <map>_PIXELS; its normal and specular maps stay at
 # GROUND_PIXELS, which the engine stretches
 GROUND_PIXELS ?= 4096
