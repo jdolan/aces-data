@@ -15,10 +15,11 @@ for exhaust in EXHAUSTS:                         # the stubs stand clear of the 
 for wheel in WHEELS:                             # a little of the wheels' mud under the lower wing, not a crust
     wheel['amount'] = 0.2 * wheel.get('amount', 1.0)
 FADE = 0.25                                      # the sun's bleaching stood on the clean linen as clouds
+SHADE = 0.3                                      # and each panel's own shade as clouds half a metre across
 PATCHES = 0
 OIL = 0.15
 
 SKINS = {
-    'texture': dict(classes=from_surfaces(*FG), grime=0.12, relief=0.3, scratches=0.15, wear=0.1),
+    'texture': dict(classes=from_surfaces(*FG), grime=0.12, relief=0.3, scratches=0.0, wear=0.1, grain=0.5),
     'interior': dict(classes=from_surfaces(), positional=False),
 }

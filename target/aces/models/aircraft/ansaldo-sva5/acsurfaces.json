@@ -116,8 +116,8 @@
     "plywood": {
      "spec_mean": 0.5,
      "texels": 2052945,
-     "tilt_mean": 0.33,
-     "tilt_p95": 0.63
+     "tilt_mean": 0.0,
+     "tilt_p95": 0.0
     },
     "ribbed": {
      "spec_mean": 0.18,

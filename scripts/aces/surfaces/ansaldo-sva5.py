@@ -10,6 +10,7 @@ CLASSES = dict(CLASSES)
 for _c in ('ribbed', 'plywood', 'metal'):
     CLASSES[_c] = dict(CLASSES[_c], detail=0.0, grime=0.0)
 CLASSES['plywood']['spec'] = 0.5
+CLASSES['plywood']['grain'] = 0.0    # the grain's relief broke the deck's highlight into wool; the picture has the grain
 
 # The relief as the engine draws it: the maps' slopes times this. acview's engine-lit renders put
 # the change the maps make to the wings at 0.128 of their brightness at 1; this brings it to about
