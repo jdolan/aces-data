@@ -105,7 +105,7 @@
     }
    },
    "diffuse": {
-    "source": "~/Coding/aces-sources/albatros-d5a/up/Albatros_DVa_fuselage_plywood_remacri-4x.png",
+    "source": "~/Coding/aces-sources/albatros-d5a/up/Albatros_DVa_fuselage_plywood_seam.png",
     "tint_spread": 0.0223
    },
    "source": "/Users/jdolan/Coding/aces-sources/albatros-d5a/up/Albatros_DVa_fuselage_plywood.png"
@@ -126,7 +126,7 @@
     },
     "metal": {
      "spec_mean": 0.549,
-     "texels": 651063,
+     "texels": 650905,
      "tilt_mean": 0.21,
      "tilt_p95": 0.66
     }
