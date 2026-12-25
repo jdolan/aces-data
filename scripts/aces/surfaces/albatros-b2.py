@@ -26,6 +26,10 @@ DROPS += [r'/(moteur|radiateurs|reservoir|capot|trous|tourvitres|events|structur
 # The sheet upscaled to 4096 px (aircraft/upscale4096.py, remacri-4x), its crosses redrawn (aircraft/albatros-b2/crosses.py).
 UP = '~/Coding/aces-sources/albatros-b2-up'
 
+# Gentler ribs than the common 30 degrees: Malmen's Sk 1 (photos/albatros-b2, "Albatros B.II (Sk-1) 04 (7713136876).jpg")
+# has taut wings on which the ribs barely show. A rib's strength past the limit changes nothing: the limit is the control.
+RIB_LIMIT = 16
+
 SKINS = {
     'texture': dict(
         source='texture.png', material='aircraft/albatros-b2/texture', diffuse=UP + '/texture4k.png',
@@ -39,12 +43,9 @@ SKINS = {
             (r'.', 'strut'),
         ],
         ribs=[
-            # gentler than the common strength: Malmen's Sk 1 (photos/albatros-b2, "Albatros B.II (Sk-1) 04") has taut
-            # wings on which the ribs barely show
             dict(RIDGE, name='upper wing', objects=r'/(ailesH|aileron[DG])$', span='z', mirror=True, spacing=0.30,
-                 offset=0.0, strength=4.5),
-            dict(RIDGE, name='lower wing', objects=r'/ailesB$', span='z', mirror=True, spacing=0.30, offset=0.48,
-                 strength=4.5),
+                 offset=0.0),
+            dict(RIDGE, name='lower wing', objects=r'/ailesB$', span='z', mirror=True, spacing=0.30, offset=0.48),
             dict(RIDGE, name='tailplane and elevator', objects=r'/(ailes2|profondeur)$', span='z', mirror=True,
                  spacing=0.25, offset=0.0, strength=5.0),       # closer ribs than the wings': gentler (common.py ridge())
             dict(RIDGE, name='rudder', objects=r'/direction$', span='y', spacing=0.22, offset=0.0, strength=1.5),
@@ -85,7 +86,7 @@ MATERIALS = [
     (r'texture(_[a-z]+)?', dict(roughness=2.0, hardness=1.0, specularity=3.25)),
     (r'propeller', dict(roughness=0.75, hardness=1.25, specularity=2.5)),     # aircraft/albatros-b2/propeller.py
     (r'belly', dict(roughness=1.0, hardness=1.0, specularity=3.25)),       # aircraft/albatros-b2/smooth.py
-    (r'exhaust', dict(roughness=0.5, hardness=1.0, specularity=1.5)),      # aircraft/albatros-b2/shared.py pipes() rewrites it
+    (r'exhaust', dict(roughness=0.5, hardness=0.35, specularity=1.0)),      # aircraft/albatros-b2/shared.py pipes() rewrites it
     (r'legs', dict(roughness=1.0, hardness=1.0, specularity=1.0)),         # aircraft/albatros-b2/shared.py legs() rewrites it
     (r'cowl', dict(roughness=0.1, hardness=1.5, specularity=2.0)),     # the shared casting's picture, a gentler relief
     (r'interior|panel|seat|compass', dict(hardness=2.0, specularity=1.5)),

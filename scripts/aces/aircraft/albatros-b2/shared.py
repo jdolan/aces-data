@@ -131,13 +131,13 @@ PIPES = 'aircraft/albatros-b2/exhaust'
 
 def pipes():
     """The exhaust stubs' own material: the shared copper's picture gone dark and brown with heat, and plainer (Krakow's
-    B.IIa has plain brown-rust pipes; the shared copper is a bright salmon, and speckled at this size), its maps the copper's."""
+    B.IIa has plain brown-rust pipes; the shared copper is a bright salmon, and speckled at this size), its maps the copper's, whose shine is salmon: hence the low hardness."""
     src = os.path.join(materials.MODELS, 'materials', 'copper.jpg')
     rgb = np.asarray(rewood.Image.open(src).convert('RGB')).astype(np.float32)
     rgb = (0.3 * rgb + 0.7 * rgb.mean((0, 1))) * np.array((0.5, 0.42, 0.38), np.float32)
     rewood.Image.fromarray(np.clip(rgb, 0, 255).astype(np.uint8)).save(os.path.join(FOLDER, 'exhaust.jpg'), quality=95, subsampling=0)
     with open(os.path.join(FOLDER, 'exhaust.mat'), 'w') as f:
-        f.write('{\n\tdiffusemap %s\n\troughness 0.5\n\thardness 1\n\tspecularity 1.5\n'
+        f.write('{\n\tdiffusemap %s\n\troughness 0.5\n\thardness 0.35\n\tspecularity 1\n'
                 '\tnormalmap materials/copper_norm\n\tspecularmap materials/copper_spec\n}\n' % PIPES)
 
 

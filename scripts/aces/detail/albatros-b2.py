@@ -5,7 +5,7 @@ from shared import COAMING, FG, from_surfaces, places, grey, hue, dark
 
 AIRCRAFT = 'albatros-b2'
 
-globals().update(places(AIRCRAFT, exhausts='right', oil=0.3))      # a clean machine: the oil streaked the lower wing's underside
+globals().update(places(AIRCRAFT, exhausts=None, oil=0.3))      # a clean machine: no soot trail, little oil
 PATCHES = 0         # no repair patches: two showed as grey squares on the upper wing
 GRIME = 0.2         # acdetail's blotches of grime, 35 cm across, read as brown clouds on every wing: the Sk 1's linen is clean
 
