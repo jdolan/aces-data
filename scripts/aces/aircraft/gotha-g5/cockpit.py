@@ -37,6 +37,8 @@ IRON = (50.0, 52.0, 54.0)
 LINEN = (146.0, 134.0, 104.0)
 FACE = (10.0, 10.0, 10.0)
 WHITE = (224.0, 220.0, 204.0)
+PAPER = (198.0, 192.0, 174.0)                   # a dial's face, aged
+INK = (16.0, 16.0, 16.0)
 
 
 # --- pictures -----------------------------------------------------------------------------------------------------------
@@ -196,8 +198,9 @@ def paint_dial(name, quarter, face, others, bezel=None, finish=(0.0, 2.0, 2.0)):
         cx, cy = quarter
         box = (slice(cy * q, (cy + 1) * q), slice(cx * q, (cx + 1) * q))
         white = np.asarray(face(q), dtype=np.float32) / 255
-        c = np.array(FACE) * (1 - white[..., None]) + np.array(WHITE) * white[..., None]
-        s = 50 + 20 * white
+        # black figures on a white face, as the wartime photograph of a Gotha G.IV's cockpit shows most of them
+        c = np.array(PAPER) * (1 - white[..., None]) + np.array(INK) * white[..., None]
+        s = 50 - 10 * white
         if bezel:
             ys, xs = np.mgrid[0:q, 0:q]
             rim = np.hypot(xs - q / 2, ys - q / 2) > bezel * q

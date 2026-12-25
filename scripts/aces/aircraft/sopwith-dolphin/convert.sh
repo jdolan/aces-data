@@ -45,5 +45,6 @@ rm -f "$OUT"/gun.jpg "$OUT"/gun.mat "$OUT"/gun_norm.jpg "$OUT"/gun_spec.png
 # the nose's cover, the tubes, the exhausts, the struts, the wires, the wheels and the airscrew take materials of
 # their own, and the shared metals and wood
 "$PYTHON" -I "$HERE/$NAME/finishes.py"
+"$PYTHON" -I "$HERE/$NAME/board.py"
 # the ambient occlusion of what ships, last: whatever writes an OBJ again drops it
 "$PYTHON" -I "$Q/scripts/aces/acocclusion.py" $NAME

@@ -47,7 +47,9 @@ SKINS = {
     ),
     'interior': dict(source='Interior/interior.png', material='aircraft/airco-dh2/interior', diffuse=UP + '/interior.png',
                      rules=[(r'.', 'interior')]),
-    'panel': dict(source='Interior/Panel/panel.png', material='aircraft/airco-dh2/panel', rules=[(r'.', 'interior')]),
+    # aircraft/airco-dh2/board.py dropped the panel's slabs for the bulkhead: only the shelf under the gun is left
+    'panel': dict(source='Interior/Panel/panel.png', material='aircraft/airco-dh2/panel', diffuse=UP + '/panel.png',
+                  rewooded=True, rules=[(r'.', 'interior')]),
     'seat': dict(source='Interior/Seat/seat.png', material='aircraft/airco-dh2/seat', diffuse=UP + '/seat.png', rules=[(r'.', 'interior')]),
     'gnome': dict(source='Engine/gnome.png', material='aircraft/airco-dh2/gnome', rules=[(r'.', 'fittings')]),
 }
@@ -61,6 +63,8 @@ RIMS = [dict(name='cockpit', material='interior', skin='interior', objects=r'/re
 
 MATERIALS = [
     (r'texture', dict(hardness=2.0, specularity=1.5)),
+    # a livery's skin, which acdetail.py writes with the default's finish: left as it is
+    (r'texture-.*', {}),
     (r'interior|panel|seat', dict(hardness=2.0, specularity=1.5)),
     (r'gnome', dict(hardness=3.0, specularity=2.0)),
     # written whole by aircraft/airco-dh2/finishes.py, with their finishes: left as they are

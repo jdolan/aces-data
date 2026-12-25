@@ -72,8 +72,8 @@
         { "name": "aileron-right", "model": "aileron-right.obj", "driver": "aileron",
           "pivot": [1.6209, -3.4479, 1.0997], "axis": [-0.0955, 0.9954, 0], "travel": [[-1, -18], [1, 18]] }
       ] },
-    { "name": "tail", "model": "tail.obj", "break": "tail", "pivot": [-2.83631, -0.00236, 0.1038],
-      "rest": 0.1969, "radius": 0.50527,
+    { "name": "tail", "model": "tail.obj", "break": "tail", "pivot": [-2.81896, -0.00216, 0.11705],
+      "rest": 0.21015, "radius": 0.87618,
       "parts": [
         { "name": "elevator", "model": "elevator.obj", "driver": "elevator", "pivot": [-2.9542, 0, 0.2591],
           "axis": [0, 1, 0], "travel": [[-1, -25], [1, 25]] },

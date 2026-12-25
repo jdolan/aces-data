@@ -8,7 +8,8 @@ Rounds what the Albatros D.III's author left with corners, in the shipped OBJs:
   surface, above and below, with the surface's own texture carried out to it. Straight edges and true corners (a
   hinge's end, a cut-out's) are left;
 - the cockpit's rim, an octagon, and the exhaust manifold, of eight flat sides: each is subdivided once (Loop's
-  scheme), which doubles their sides, and shaded smooth.
+  scheme), which doubles their sides, and shaded smooth;
+- the spinner, round about a point 4 mm off the line that it turns about, is moved onto it.
 
     shape.py
 
@@ -21,6 +22,7 @@ import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__))
 SCRIPTS = os.path.dirname(os.path.dirname(HERE))
 FOLDER = os.path.abspath(os.path.join(SCRIPTS, '..', '..', 'target', 'aces', 'models', 'aircraft', 'albatros-d3'))
+sys.path[:0] = [SCRIPTS]
 A = 'aircraft/albatros-d3/'
 MARK = '# shape.py: rounded'
 # file: (material, the axis that its outline is seen along: 1 up, 2 across)
@@ -293,7 +295,52 @@ def subdivide(obj, material):
     return len(faces)
 
 
+def centre(path):
+    """The spinner, round about a point 4 mm off the line that it turns about, moved onto it: each mesh of the file
+    that is round (acaxes.py's test) is moved whole. Whether it moved one."""
+    import acaxes
+    lines = open(path).read().split('\n')
+    rows = [k for k, l in enumerate(lines) if l.startswith('v ')]
+    verts, faces = acaxes.read_obj(path)                    # x, the file's z, the file's y
+    u, w = acaxes.across([1, 0, 0])
+    key, groups = {}, collections.defaultdict(set)
+    parent = []
+
+    def find(i):
+        while parent[i] != i:
+            parent[i] = parent[parent[i]]
+            i = parent[i]
+        return i
+    ids = []
+    for q in verts:
+        k = tuple(np.round(q, 5))
+        if k not in key:
+            key[k] = len(parent)
+            parent.append(len(parent))
+        ids.append(key[k])
+    for f in faces:
+        for a, b in zip(f, f[1:]):
+            parent[find(ids[a])] = find(ids[b])
+    for f in faces:
+        groups[find(ids[f[0]])].update(f)
+    moved = False
+    for group in groups.values():
+        index = sorted(group)
+        found = acaxes.round_mesh(np.stack([verts[index] @ u, verts[index] @ w], axis=1))
+        if found and np.linalg.norm(found[0]) > 0.0002:
+            verts[index] -= found[0][0] * u + found[0][1] * w
+            moved = True
+    if moved:
+        for k, q in zip(rows, verts):
+            rest = lines[k].split()[4:]
+            lines[k] = 'v %.5f %.5f %.5f %s' % (q[0], q[2], q[1], ' '.join(rest))
+        open(path, 'w').write('\n'.join(lines))
+    return moved
+
+
 def main():
+    if centre(os.path.join(FOLDER, 'propeller-hub.obj')):
+        print('propeller-hub.obj: moved onto its axis')
     for path in sorted(glob.glob(os.path.join(FOLDER, '*.obj'))):
         name = os.path.basename(path)
         if name not in OUTLINES and name not in SMOOTH:

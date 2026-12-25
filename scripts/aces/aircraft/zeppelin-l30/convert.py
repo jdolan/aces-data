@@ -365,8 +365,10 @@ def lofted(mesh, material, centre, length, width, height, chart, nose=2.6, tail=
         fw = fh = np.maximum(f, 0.14)
         ex = np.full(len(a), 3.0)
     else:
-        fw = np.maximum(np.where(t > 0, np.power(np.clip(1 - np.abs(t) ** 3.5, 0, 1), 1 / 3.5), f), 0.10)
-        fh = np.maximum(f, 0.5)
+        # the stern ends in a flat oval plate about the shaft, as at Brussels; the control cabin's bow keeps its
+        # height, so that its windows stay level with the commander's eye
+        fw = np.maximum(np.where(t > 0, np.power(np.clip(1 - np.abs(t) ** 3.5, 0, 1), 1 / 3.5), f), np.where(t > 0, 0.10, 0.45))
+        fh = np.maximum(f, np.where((t > 0) & (chart == 'forward'), 0.85, 0.5))
         ex = np.where(np.cos(a) > 0, 6.0, 3.0)            # the floor and bilge; the roof
     cy = np.sign(np.sin(a)) * np.abs(np.sin(a)) ** (2 / ex)
     cz = -np.sign(np.cos(a)) * np.abs(np.cos(a)) ** (2 / ex)

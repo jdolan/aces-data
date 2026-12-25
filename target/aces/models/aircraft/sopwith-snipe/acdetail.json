@@ -39,8 +39,8 @@
    "wood": 0.1191
   },
   "default": {
-   "gloss_median": 66.4,
-   "spec_mean": 0.204
+   "gloss_median": 65.9,
+   "spec_mean": 0.202
   },
   "specularity": 3.25
  },
@@ -51,20 +51,20 @@
    "paint": 0.0099
   },
   "default": {
-   "gloss_median": 17.4,
-   "spec_mean": 0.258
+   "gloss_median": 15.8,
+   "spec_mean": 0.26
   },
-  "specularity": 2.75
+  "specularity": 2.25
  },
  "gun": {
   "classes": {
    "linen": 0.1914
   },
   "default": {
-   "gloss_median": 22.2,
-   "spec_mean": 0.111
+   "gloss_median": 15.4,
+   "spec_mean": 0.105
   },
-  "specularity": 1.25
+  "specularity": 1.0
  },
  "iron": {
   "classes": {
@@ -82,8 +82,8 @@
    "linen": 0.0858
   },
   "default": {
-   "gloss_median": 308.4,
-   "spec_mean": 0.364
+   "gloss_median": 308.7,
+   "spec_mean": 0.365
   },
   "specularity": 3.25
  },
@@ -92,10 +92,10 @@
    "linen": 0.7019
   },
   "default": {
-   "gloss_median": 15.6,
+   "gloss_median": 15.5,
    "spec_mean": 0.107
   },
-  "specularity": 1.25
+  "specularity": 1.0
  },
  "wings": {
   "classes": {
@@ -105,6 +105,6 @@
    "gloss_median": 15.4,
    "spec_mean": 0.107
   },
-  "specularity": 2.0
+  "specularity": 1.0
  }
 }

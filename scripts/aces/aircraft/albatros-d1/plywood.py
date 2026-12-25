@@ -31,6 +31,15 @@ EVEN = 0.75                         # how far the plywood's broad stains are eve
 NOSE = ((1500, 1000, 2048, 1125), (1500, 1295, 2048, 1420), (1930, 640, 2048, 1800), (1760, 0, 2048, 300))
 # the two wheels on the sheet
 WHEELS = (0, 230, 540, 512)
+# clean plywood on the default's sheet, aft of the cockpit; the plywood ahead of the louvre on either side; and the
+# fuselage's islands, above the skid
+PLAIN = (830, 820, 1100, 1000)
+FORWARD = ((1655, 640, 1960, 1005), (1655, 1395, 1960, 1765))
+FUSELAGE = (0, 735, 1960, 1790)
+# the wing sheets, and the printed plates by the lower wing's roots, above and below
+WINGS = ('albd2_W', '460-16W', '1782-16W', '1773-16W', '910-16W')
+PLATES = ((722, 842, 803, 873), (722, 969, 803, 998), (788, 876, 818, 915), (766, 1202, 808, 1262),
+          (722, 1287, 808, 1378))
 # the cockpit's opening and its rim, whose dark leather is no stain
 RIM = (1140, 1040, 1420, 1350)
 # the default's crosses with their white fields, in the upscale's 2048 texels from its top left: the fuselage's two,
@@ -121,6 +130,34 @@ for name in SHEETS:
     metal = ndimage.gaussian_filter(metal, 1.0)[..., None] * (1 - wood)
     out = out * (1 - metal) + out * METAL * metal
     out = clean(out, wood[..., 0], metal[..., 0])
+    if name == SHEETS[0]:
+        x0, y0, x1, y1 = PLAIN
+        block = out[y0:y1, x0:x1]
+        block = np.concatenate([block, block[:, ::-1]], 1)
+        block = np.concatenate([block, block[::-1]], 0)
+        TILE = np.tile(block, (out.shape[0] // block.shape[0] + 1, out.shape[1] // block.shape[1] + 1, 1))
+        TILE = TILE[:out.shape[0], :out.shape[1]]
+    if wood.mean() > 0.2:
+        # The plywood ahead of the louvre, mottled brown with dark stains round its fittings, painted plain from the
+        # clean plywood aft of it (the default's, mirrored and tiled); what is not coloured there stays: the
+        # fittings, their outlines and the panel lines. On the default, the dark smudges of the decks the same way.
+        coloured = 1 - ndimage.maximum_filter(((sat < 0.22) | (r - b < 0.07)).astype(np.float32), 5)
+        for x0, y0, x1, y1 in CROSSES + NOSE:
+            coloured[y0 - 8:y1 + 8, x0 - 8:x1 + 8] = 0
+        over = np.zeros(lum.shape, np.float32)
+        for x0, y0, x1, y1 in FORWARD:
+            over[y0:y1, x0:x1] = 1
+        if name == SHEETS[0]:
+            now = out.mean(-1)
+            dark = (now < 0.8 * np.median(now[wood[..., 0] > 0.9])).astype(np.float32)
+            x0, y0, x1, y1 = FUSELAGE
+            stains = np.zeros(lum.shape, np.float32)
+            stains[y0:y1, x0:x1] = ndimage.maximum_filter(dark, 9)[y0:y1, x0:x1]
+            x0, y0, x1, y1 = RIM
+            stains[y0:y1, x0:x1] = 0
+            over = np.maximum(over, stains)
+        over = ndimage.gaussian_filter(over * coloured, 2.5)[..., None]
+        out = out * (1 - over) + TILE * over
     out = np.round(np.clip(out, 0, 1) * 255).astype(np.uint8)
     Image.fromarray(out).save(os.path.join(UP, name + '_varnished.png'))
     if name == SHEETS[0]:
@@ -128,3 +165,14 @@ for name in SHEETS:
         small = Image.open(os.path.join(UP, name + '.png')).convert('RGB').resize((1024, 1024), Image.LANCZOS)
         Image.fromarray(bare(np.asarray(small))).save(os.path.join(UP, name + '_bare_source.png'))
     print(name, 'wood %.2f metal %.2f' % (wood.mean(), metal.mean()))
+
+# The wing sheets, without the printed plates by the lower wing's roots: each filled column by column, along the
+# ribs, from the cloth above and below it; the right wing's are the left's mirrored about the sheet's middle.
+for name in WINGS:
+    rgb = np.asarray(Image.open(os.path.join(UP, name + '.png')).convert('RGB')).copy()
+    size = rgb.shape[1]
+    for x0, y0, x1, y1 in PLATES + tuple((size - 207 - x1, y0, size - 207 - x0, y1) for x0, y0, x1, y1 in PLATES):
+        above, below = rgb[y0 - 6:y0 - 2, x0:x1].mean(0), rgb[y1 + 2:y1 + 6, x0:x1].mean(0)
+        t = np.linspace(0, 1, y1 - y0)[:, None, None]
+        rgb[y0:y1, x0:x1] = np.round(above[None] * (1 - t) + below[None] * t).astype(np.uint8)
+    Image.fromarray(rgb).save(os.path.join(UP, name + '_clean.png'))

@@ -158,14 +158,15 @@ def wearing(name, picture):
 
 def skins():
     """Each Black Flight livery's .skin puts the cowl, the fin and the wheels' covers in black; Dixie II's the cowl
-    and the covers, its fin being fabric."""
+    and the covers, and its fin in white."""
     for livery in BLACK_FLIGHT + ('dixie',):
         path = os.path.join(FOLDER, livery + '.skin')
         if not os.path.exists(path):
             continue
         lines = open(path).read().rstrip('\n').split('\n')
-        for name in SWAPS if livery in BLACK_FLIGHT else ('cowl', 'covers'):
-            line = '%s%s,%sblack' % (M, name, M)
+        for name in SWAPS:
+            # Dixie II's fin is white (its triangle is not drawn: the fin is a plain paint)
+            line = '%s%s,%s%s' % (M, name, M, 'white' if (livery, name) == ('dixie', 'fin') else 'black')
             if line not in lines:
                 lines.append(line)
         open(path, 'w').write('\n'.join(lines) + '\n')
@@ -342,8 +343,9 @@ def main():
         total.update(move(path))
     total['stray'] += strays(os.path.join(FOLDER, 'rudder.obj'), 'fuselage')
     total += collections.Counter()                              # none is no count
-    paint('black', (24, 24, 25), 50, 140)           # far darker than it reads in the viewer's sun
+    paint('black', (54, 55, 58), 62, 150)           # a dark grey with a sheen: at near black its shape was lost in shade
     paint('cowl', COWL, 60, 165, cloud=0.012)
+    paint('white', (150, 149, 142), 28, 75)         # doped white: a mid grey reads white in the sun
     paint('olive', KHAKI, 26, 70)
     wearing('fin', 'olive')
     wearing('covers', 'olive')

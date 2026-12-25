@@ -4,8 +4,8 @@
    "leather": 1.0
   },
   "default": {
-   "gloss_median": 21.3,
-   "spec_mean": 0.145
+   "gloss_median": 21.8,
+   "spec_mean": 0.148
   },
   "specularity": 1.25
  },
@@ -17,28 +17,32 @@
    "wood": 0.1366
   },
   "default": {
-   "gloss_median": 15.4,
-   "spec_mean": 0.122
+   "gloss_median": 15.6,
+   "spec_mean": 0.123
   },
   "specularity": 2.75
  },
  "fuselage": {
+  "althaus": {
+   "gloss_median": 15.5,
+   "spec_mean": 0.106
+  },
   "classes": {
    "linen": 0.62
   },
   "default": {
-   "gloss_median": 15.1,
-   "spec_mean": 0.104
+   "gloss_median": 15.5,
+   "spec_mean": 0.106
   },
-  "specularity": 1.25
+  "specularity": 1.0
  },
  "lower": {
   "classes": {
    "linen": 0.613
   },
   "default": {
-   "gloss_median": 15.0,
-   "spec_mean": 0.104
+   "gloss_median": 15.6,
+   "spec_mean": 0.108
   },
   "specularity": 1.25
  },
@@ -48,8 +52,8 @@
    "linen": 0.0312
   },
   "default": {
-   "gloss_median": 294.3,
-   "spec_mean": 0.339
+   "gloss_median": 309.2,
+   "spec_mean": 0.349
   },
   "specularity": 3.25
  },
@@ -58,8 +62,8 @@
    "linen": 0.5085
   },
   "default": {
-   "gloss_median": 15.1,
-   "spec_mean": 0.105
+   "gloss_median": 15.5,
+   "spec_mean": 0.108
   },
   "specularity": 1.25
  }

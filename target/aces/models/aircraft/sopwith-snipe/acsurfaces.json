@@ -60,6 +60,11 @@
    "roughness": 2.0,
    "specularity": 1.5
   },
+  "vickers": {
+   "hardness": 1.5,
+   "roughness": 0.7,
+   "specularity": 2.0
+  },
   "wings": {
    "hardness": 2.0,
    "roughness": 2.0,
