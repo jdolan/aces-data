@@ -1,0 +1,46 @@
+# caproni-ca3: where its polishing stands, 25 December 2026
+
+**State:** branch `polish-caproni-ca3` at 6e80bd6a, merged to main; worktree `~/Coding/polish-caproni-ca3`. The default is the
+Dayton machine's finish (honey linen with plain ribs, varnished plywood nacelle lettered "Ca.3 11504", mahogany propellers,
+bound struts), the livery `vigna` is Vigna di Valle's ivory, and two gunners stand at guns that turn with them.
+
+**Rebuild:** from a clean checkout, `scripts/aces/aircraft/caproni-ca3/polish.sh` (python: quetoo/src/tools/.venv, `-I -B`).
+It expects the OBJs as the conversion left them (commit 08c40344's, all wearing `aircraft/caproni-ca3/texture`): restore
+those first (`git show 08c40344:<obj> > <obj>` for each OBJ, and delete `*-gun.obj`, `*-post.obj`), or it only repaints.
+Order inside it: finishes.py (faces to materials, cockpit, boom smoothing, all textures and the livery), swatches.py
+(engine, panel), acgunmetal.py caproni-ca3 gun, guns.py (gunners' guns, mountings, step), finishes.py --tidy.
+After guns.py changes anything: `acarcs.py --write caproni-ca3`, then check_g_aces WITHOUT CK_FORK=no.
+Do NOT run `acsurfaces.py build` / `acdetail.py build` on the polished files: they paint the old skin's blotches back and
+expect `texture`, which is gone. Do NOT rerun `smooth()` on smoothed files (it runs only as faces leave the old sheet):
+it never settles. `gun.jpg` must stay: acgunmetal.py reads it. aircraft.json's seats, mounts' tip/pivot/muzzle/hitBoxes are
+by hand, from guns.py's printed figures.
+
+**Left to do, worst first:**
+1. A full rebuild from `convert.sh` has never been run; the recipe (`surfaces/caproni-ca3.py`) still describes the `texture`
+   skin, which may want `rewooded=True` or DROPS before acsurfaces passes. Prove it or say so in the recipe.
+2. Gunners seen at rest only. Swing both to the ends of their arcs (in game; the viewer can't) and look at the nose stand
+   and the rear post on its ring (seat is 4 cm off the ring's centre).
+3. The nose gunner's step (guns.py `step()`) was never seen in a picture; he also stands close behind the co-pilot.
+4. Serial letters are LibreFranklin (sans); the photograph's are a bold roman with serifs: draw them by hand in paint.py.
+5. Strut bands fall each 55 cm from each strut's chart start, not at its ends (paint.strut tile; cure: lay struts from an end).
+6. Nacelle and boom corners are projected, not unrolled; boom noses' outline is coarse (normals smoothed only).
+7. Engines darkish under the wing (swatches.py colours); radiators the shared flat black.
+8. `vigna` and default both keep wheel covers; Dayton's wheels are bare spokes (needs geometry or a cut-out).
+9. Instrument board: left as the model's pedestal between the pilots, on purpose (no wall exists ahead of them).
+
+**Tried, and no good:** darkening paint against glare (main then lowered the light: restored); shared rubber on tyres
+(its relief read as lumps: own flat `tyre`); `lay_rods` on cockpit rims (parquet: `lay_flat`); the tripod turning on the
+nose's rim (feet hang over the cockpit: now a narrow floor stand); smoothing on every pass; CK_FORK=no for check_g_aces
+(four false failures); one chart for both nacelle sides (lettering mirrored: starboard has its own).
+
+**Decisions that must survive:** Jay chose Dayton's finish as the default, 24 Dec; Vigna's is livery `vigna`. Red under the
+PORT lower wing outboard, green starboard (both museums; the source model had them reversed, and the photo helper's note
+says the reverse too: the photographs show port red). Rudders green at the hinge. engine/panel `.mat` values are Jay's
+saved ones (2.5/1.0/3.0, 2.5/2.0/1.5): keep. Orchestrator: guns.py stays outside acweapon.py; the pedestal stays.
+
+**Outside the repository:** the rebuild reads the source model, `~/Coding/aces-sources/dl-Caproni-Ca3/x/Caproni-Ca3/Models`
+(the recipe's SOURCE; finishes.py `parts_at()` reads its parts' names through `acsurfaces.source_objects`, to tell wheels,
+tanks and struts apart): without that folder polish.sh cannot split a fresh conversion. In the repository but not mine:
+the font `target/aces/ui/fonts/LibreFranklin-SemiBold.ttf`, and `scripts/aces/aircraft/handley-page-o400/{wartime,finishes}.py`
+(imported). Reference only: photographs and sources.md in `~/Coding/aces-sources/photos/caproni-ca3/`; pictures in
+`~/Coding/aces-sources/pictures/caproni-ca3-*/`. Nothing of worth is left in a scratch folder.

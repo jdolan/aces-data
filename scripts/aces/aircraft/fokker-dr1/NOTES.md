@@ -1,0 +1,47 @@
+# fokker-dr1: where its polishing stands, 25 December 2026
+
+**State:** branch `polish-fokker-dr1`; b2eae732 was handed over and merged; the last commit, 48af9bc8, adds only
+`aircraft/fokker-dr1/preview.py`. The default is a factory machine: fine brushed olive
+streaks over linen, turquoise below, crosses on white panels and a white band, white rudder; six liveries whole.
+
+**Rebuild** (from the aces-data checkout, through heavy.sh; no fresh conversion needed):
+`~/Coding/aces-sources/tools/pictures/heavy.sh scripts/aces/aircraft/fokker-dr1/rebuild.sh`
+which runs, in order: `finishes.py` (materials, wing skids, propeller on its axis, under-wing cross UVs, tail
+undersides), `board.py` (ammunition box), `crosses.py` (dr1trans.png), `acleather.py surfaces/fokker-dr1.py`,
+`acsurfaces.py build`, `acdetail.py classes`, `acdetail.py build`. One skin alone: `acdetail.py build
+scripts/aces/detail/fokker-dr1.py dr1` (two minutes). Preview a livery in seconds: `aircraft/fokker-dr1/preview.py`.
+- Do NOT run `convert.sh` unless you must: it brings back the box in `dirtmap_808080`, the magenta wing skids and
+  the old UVs (the scripts above then redo them), and `pad_islands.py` must not run twice on the upscale.
+- Do NOT run `acsurfaces.py mats` alone: it writes the recipe's values over the detail pass's `.mat` values.
+- Do NOT put `dirtmap` back into the detail recipe's SKINS: no face wears it, and acdetail dies (KeyError).
+- The whole rebuild was not run twice since round 2 (only the `dr1` skin was rebuilt for the last three commits):
+  run it once and check `git status` is clean before trusting it.
+
+**Left to do**, worst first:
+1. Marking edges step close up (fuselage and rudder crosses, liveries' birds and faces): the sheet is 2048 at about
+   200 texels/m. The gauges' top-left quarter of `dr1` looks unused (the OBJ has only `benzin`): confirm with the
+   used mask, then lay the fuselage sides and rudder there larger, or go to 4096.
+2. 16 of 40 rods wear the skin; the nose wears the wings' picture (3.2 m2): `aircraft/raf-se5a/parts.py`, rewood.
+3. Wheels 2.5 mm off their axis (wheels.obj): as `centre()` in finishes.py, but about the axle (across), each wheel.
+4. The under-wing white panels are the size of the model's cross quads, short of full chord: enlarge the quads.
+5. Cowl speckled and facetted (05); a grey stub drum on the fuselage side; the tail skid cast-grey, should be ash.
+6. Cockpit: no board (right: the Dr.I had none), but the fuel gauge is noise in the viewer (1024 face, 29 px).
+7. Rib relief 31 degrees against a limit of 30; trailing-edge saw-teeth are right (Orchestrator): leave them.
+
+**Tried, and no good:** streaks at 75% cover with 5 cm strokes (zebra); a `3*P.y` term (curved stripes); scipy
+`mode='wrap'` (a seam; use `grid-wrap`); a field test by `|N.z|` on rim texels (zipper); `material='dirtmap_808080'`
+in the detail recipe (a `.mat` naming a missing `_spec`); the box on `brushed_alloy_a3a5a0` (in model.cfg's
+`internal` list: drawn for the player's own aircraft alone); new UVs for the tailplane (not needed: the
+herringbone was the decking's strokes, cured in `hull_streaks`); a white-edged cross on turquoise under the wing.
+
+**Decisions that must survive:** the default is the plain factory machine, all-red is the `richthofen` livery.
+By the photographs (photos/fokker-dr1/sources.md, Carlson's 403/17 first): STREAK (56,68,40), LINEN (140,128,84),
+TURQUOISE (166,214,208), interplane struts turquoise, cabanes and legs olive, strokes near vertical on the fuselage
+and SLANT 0.45 across the wings, cover 0.88 with a thin wash, crosses under the lower wing on white panels, the
+fuselage field a band. `.mat` values are held in the surfaces recipe's MATERIALS (dr1trans hardness 0.5,
+specularity 1; dirtmap tints roughness 0, hardness 1, specularity 2.25): `git diff -- '*.mat'` after a build.
+
+**Outside the repository:** `~/Coding/aces-sources/up/dr1_dr1.png` (the upscaled skin acsurfaces reads),
+`~/Coding/aces-sources/fg-src/dr1/Models` (convert.sh and the surfaces recipe's SOURCE),
+`~/Coding/aces-sources/photos/fokker-dr1/` (15 photographs, sources.md; look only).
+Pictures: `~/Coding/aces-sources/pictures/fokker-dr1-08c40344/` (before), `fokker-dr1-round2..4/` (after).

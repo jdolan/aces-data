@@ -1,0 +1,43 @@
+# aeg-g4: where its polishing stands, 25 December 2026
+
+**State:** polish-aeg 1483a84a, merged to main. A blue-black night bomber with a sheen, thin crisp rib tapes, clean
+open-ended crosses, black struts and covers, ivory radiators, orange propellers; the Orchestrator called it finished.
+
+**Rebuild** (from a clean aces-data checkout; about ten minutes; a second run changes nothing):
+`ACES_SOURCES=~/Coding/aces-sources ACES_PYTHON=~/Coding/quetoo/src/tools/.venv/bin/python3 ~/Coding/aces-sources/tools/pictures/heavy.sh bash scripts/aces/aircraft/aeg-g4/convert.sh`
+Order inside it: mgg8.py (spec.py) → struts.py → nose.py → night.py → crosses.py → acwheels, acround, acbreak,
+acleather → acsurfaces build → acdetail → acsurfaces mats → acweapon → metals.py → darn.py → acocclusion → the
+listing's note (notes.txt). Never run nose.py, night.py or crosses.py alone and leave it: each rewrites the clean
+skin AND overwrites the shipped, weathered one with it; rebuild fully afterwards. OBJ edits belong in metals.py,
+just before acocclusion; any step that writes an OBJ after that drops the baked occlusion. Don't edit convert.sh
+while it runs. model.cfg holds only the eye; aircraft.json is not rebuilt.
+
+**Left to do**, worst first:
+1. Shade is near black everywhere under the wings (04, 09): the dark finish under the game's light; a livery or the light, not the model.
+2. Bombs under the lower wing root are the source's 24 stair-stepped slabs; the survivor carries racks. Cure: model racks, or drop the slabs (spec.py PLACES 'strut' rule finds them).
+3. Tail outlines faceted and a crease and ring line on the nose cap: the source's mesh; acround on the tail's edge, or leave.
+4. Upper-wing crosses: a dark slit on the aft arm at the aileron's inboard edge (both marking layers have a hole); close the faces in metals.py.
+5. Bulkhead behind the pilot's board is one flat brown texel (metals.py bulkhead()); give it a chart of wood.
+6. One grey pinhole on the left fuselage cross's upright; arm ends stair-step a texel; the caps' black is flat.
+7. Crankcase is the shared casting's grey; the survivor's is bright aluminium.
+8. Rear gun's stalk may end short of the coaming (picture 08 at 1370,585 of 2576): never examined.
+9. Aileron horns and both cockpits never checked against a photograph (none shows them); museum pages and Flickr never searched.
+
+**Tried, and no good:** DARK 0.68 in night.py (too dark, hue off; 0.85 with HUE (0.90,0.98,1.12) stands); struts
+(33,35,38) (lose their form; 42,44,47 stands); grey-green wheel covers and bare ash skid (both black on the
+survivor); cream radiator below (128,122,104) reads khaki; detail PATCHES = 0 does not remove the nose patch (it is
+in the clean skin: nose.py); rib strength past RIB_LIMIT changes nothing; a brightness guard for night.py's second
+run (use the hue guard); painting only the crosses' end caps (ticks remain: paint the whole arm, any facing).
+
+**Decisions that must survive:** night finish DARK 0.85 and bluer; hardness 2.5 on fuselage, wings, tail (SHEEN in
+metals.py, since acdetail writes 1); RIB_LIMIT 15; TAPES 0.8 and 2 cm crisp tapes; struts (42,44,47); black wheel
+covers and skid; ivory radiators; honey-orange propellers (72,39,15)/(78,43,17), roughness 0.3; no windscreen;
+crosses' white open at the arms' ends; fuselage wear 0.45, PATCHES 0. All by the Ottawa survivor's photographs.
+
+**Outside the repository:** the source model under `~/Coding/aces-sources` (ACES_SOURCES; mgg8.py reads the AEG's
+originals there); `~/Coding/aces-sources/tools/pictures/heavy.sh`, `views.sh`, `shot.sh`; the photographs and
+`sources.md` in `~/Coding/aces-sources/photos/aeg-g4/`; python at `~/Coding/quetoo/src/tools/.venv/bin/python3`;
+the parts lister `~/Coding/aces-sources/plans/aircraft-polish/pictures/aeg-g4/wip/parts.py`; the crosses'
+renderer `~/Coding/aces-sources/tools/pictures/aeg-crosses-render.py`. Pictures: `~/Coding/aces-sources/pictures/aeg-g4-1483a84a/`.
+
+# Handover: aeg

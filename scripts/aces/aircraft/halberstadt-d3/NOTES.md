@@ -1,0 +1,42 @@
+# halberstadt-d3: where its polishing stands, 25 December 2026
+
+- **State:** branch `polish-halberstadt-d3` at `3a2f703e` (worktree `~/Coding/polish-halberstadt-d3`), handed over and
+  merged by the Orchestrator. Six rounds. It reads as a clean two-colour camouflaged scout with a white fuselage field,
+  a slotted grey gun jacket, drawn dials, and a second livery `althaus` (umber fuselage and cowl, white octagon on the
+  rudder, yellow A). Last pictures: `~/Coding/aces-sources/pictures/halberstadt-d3-ebd4ba4c+/`, Althaus in `-257fed94+/`.
+- **Rebuild:** from a clean checkout, one command, which runs every step in order (convert.py, acwheels, acround,
+  acbreak, acleather, acsurfaces build, acdetail classes and build, acsurfaces mats, skins.py, acocclusion):
+  `~/Coding/aces-sources/tools/pictures/heavy.sh scripts/aces/aircraft/halberstadt-d3/convert.sh`
+  Everything in the aircraft's target folder is made by it; nothing is hand-edited and nothing must be kept back. Do
+  not run a single step alone after it but acocclusion last: whatever writes an OBJ again drops the occlusion. Do not
+  edit a recipe while it runs (it failed twice so). The rebuild-twice proof was never run by me (skipped that night).
+- **Left to do**, worst first:
+  1. Pilot's view: the eye is level with the upper wing, which fills the horizon; only the tachometer is in frame.
+     Jay's decision (`aircraft.json`, the eye); I did not move it.
+  2. Cowl's underside near black in shade: the `cowl` paint (56,66,44) under occlusion. A lighter paint or less
+     occlusion on the nose would cure it; not tried.
+  3. Wheel cover's faint radial fan: the cover's cone of thin triangles, smoothed per face. Add `wheel cover` to
+     `SMOOTH` in convert.py; not tried.
+  4. Gun breech flat black: the shared `materials/gunsteel`. Stays, by the Orchestrator's word.
+  5. Exhaust runs aft along the side where most photographs show a vertical stack: the model's shape. Stays.
+  6. Aileron's trailing edge stands above the wing's: the model's; kept (German ailerons were often so; no drawing).
+  7. #1346's saw-tooth ahead of the cockpit and the propeller's spikes at the hub: seen in no view since round 2, but
+     not proven gone by a measure.
+- **Tried, and no good:**
+  - Painting the wing crosses into the cloth and dropping their plates (`take_marks`): the plates ARE the wing's
+    surface there, so the wing got holes. Removed.
+  - Alpha-tested slots in the gun jacket with light texels beneath: at distance the mips average the alpha away and
+    the jacket goes solid. The holes' own RGB must be dark (14,14,15).
+  - Cutting the weave on class `fabric` alone: the white field and crosses are class `ribbed`. Cut on both.
+  - Moving the tank onto the `wings` skin: no gain; it is on the `cowl` paint.
+  - `acaxes.py --fix-report`: no such flag. The wheels' 2.7 mm are cured in convert.py (`centre_wheels`).
+  - The dark rectangle under the exhaust is the pipe's cast shadow, not a bad normal. Leave it.
+- **Decisions that must survive:** `RIBS = 0.25`, weave 0.005 / tint_weave 0.004 on fabric and ribbed; detail recipe
+  PATCHES 0, OIL 0.15, GRIME 0.12, FADE 0.3, SCRATCHES 0.15; paints `tube` (98,108,94), `cowl` (56,66,44),
+  `exhaust` (66,50,42); gun jacket steel (88,89,92), one step darker at the Orchestrator's word; Althaus's umber
+  BROWN (70,62,58), A yellow (236,204,60), octagon 0.50 m; under-wing rib shade 10%; `SMOOTH_ANGLE = 50`.
+  The `.mat` values come from `surfaces/halberstadt-d3.py`'s MATERIALS (rules are full-match regexes), never by hand.
+- **Outside the repository:** `~/Coding/aces-sources/halberstadt/Halberstad+D.fbx` and
+  `~/Coding/aces-sources/halberstadt/txt.zip` (the rebuild reads both); `assimp`; the Python at
+  `~/Coding/quetoo/src/tools/.venv/bin/python3`. Photographs (look only):
+  `~/Coding/aces-sources/photos/halberstadt-d3/` with `sources.md`.
