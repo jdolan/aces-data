@@ -1,8 +1,0 @@
-{
-	diffusemap aircraft/bristol-scout/lewis3
-	roughness 2
-	hardness 1
-	specularity 2.5
-	normalmap aircraft/bristol-scout/lewis3_norm
-	specularmap aircraft/bristol-scout/lewis3_spec
-}
