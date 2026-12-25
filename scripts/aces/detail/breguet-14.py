@@ -6,11 +6,11 @@ from shared import COAMING, FG, from_surfaces, places, grey, hue, dark
 AIRCRAFT = 'breguet-14'
 
 globals().update(places(AIRCRAFT))
-PATCHES = 4
+PATCHES = 2
 # Le Bourget's machine is clean and even, above and below (bourget-2.jpg, bourget-3.jpg): the dirt and the fading at
 # their full strength lay on the pale undersides as blotches, like a second camouflage.
 DIRT = 0.2
-FADE_AMOUNT = 0.25
+FADE_AMOUNT = 0.15
 OIL = 0.5
 
 SKINS = {

@@ -42,15 +42,15 @@ CAMOUFLAGE = (
     (62.0, 0.39, (62.0, 80.0, 56.0)),           # olive brown: dark green
     (52.0, 0.42, (62.0, 80.0, 56.0)),
     (98.0, 0.10, (104.0, 118.0, 84.0)),         # grey green: light green
-    (70.0, 0.10, (88.0, 62.0, 46.0)),           # grey brown: chestnut
-    (30.0, 0.45, (70.0, 56.0, 48.0)),           # black brown: dark brown, for the survivor has little black
-    (118.0, 0.05, (176.0, 170.0, 152.0)),       # the undersides' grey: pale grey-cream
-    (152.0, 0.04, (176.0, 170.0, 152.0)),
+    (70.0, 0.10, (74.0, 58.0, 50.0)),           # grey brown: chestnut
+    (30.0, 0.45, (74.0, 58.0, 50.0)),           # black brown: dark brown, for the survivor has little black
+    (118.0, 0.05, (180.0, 180.0, 172.0)),       # the undersides' grey: pale grey-cream
+    (152.0, 0.04, (180.0, 180.0, 172.0)),
 )
 PALETTE = tuple(CAMOUFLAGE[i][2] for i in (0, 2, 4, 5, 6))
 # the undersides' charts on the source (columns, rows): one paint there, whatever the source's shading makes of it
 UNDERSIDES = (((0, 1460), (1096, 1313)), ((30, 1440), (1550, 1765)), ((480, 975), (1775, 1970)), ((1493, 1760), (1040, 1173)))
-UNDER = (176.0, 170.0, 152.0)
+UNDER = (180.0, 180.0, 172.0)
 LOWER_WING, UNDER_LOWER_WING = 1300.0, 1653.0     # the lower wing's top chart is below this row; its underside's middle row
 # each rectangle on the source: its columns, its rows, and which of its ends is aft (the other is under the cowl)
 PANELS = (((485, 878), (171, 464), 1), ((1083, 1476), (565, 857), -1))
@@ -100,8 +100,8 @@ def repaint(up):
         # the undersides' paint lies on the undersides' charts alone: a greyed strip of an upper surface is camouflage
         mask = under if rgb == UNDER else 1.0
         weight = mask * np.exp(-((light - l0) / 14.0) ** 2 - ((warmth - w0) / 0.07) ** 2).astype(np.float32) + 1e-6
-        # half the source's shading: its painted rib shadows crossed the wings as streaks (bourget-5.jpg: hardly a rib)
-        shade = 1 + 0.5 * (np.clip(light / l0, 0.7, 1.2) - 1)
+        # a third of the source's shading: its painted rib shadows crossed the wings as streaks (bourget-5.jpg: hardly a rib)
+        shade = 1 + 0.3 * (np.clip(light / l0, 0.7, 1.2) - 1)
         out += (weight * shade)[..., None] * np.array(rgb, np.float32)
         total += weight
     out /= total[..., None]
