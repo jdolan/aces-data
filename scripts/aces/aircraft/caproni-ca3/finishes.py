@@ -188,6 +188,7 @@ def split(obj, at):
     obj.groups[SKIN] = []
     rods = collections.defaultdict(list)
     wheels, wings, hull, blades, cores = [], [], [], [], []
+    rims = ([], [])
     for face in faces:
         uv = [obj.t[c[1] - 1] for c in face]
         parts = o400.part_of(at, uv)
@@ -210,8 +211,10 @@ def split(obj, at):
             cores.append(face)
         elif swatch == 'pale' and o400.named(parts, 'reservoirs'):
             rods[TANK].append(face)
+        elif swatch == 'orange' and (o400.named(parts, 'avant') or o400.named(parts, 'rebord')):
+            rims[1 if abs(n[1]) > 0.7 else 0].append(face)      # the cockpits' rims: one grain, along the nacelle
         elif swatch in ('orange', 'prop'):
-            rods[SPRUCE].append(face)                   # struts, skids, the cockpits' rims
+            rods[SPRUCE].append(face)                   # struts, skids
         elif swatch == 'pale' or o400.named(parts, 'tuyeaux') or o400.named(parts, 'radiators'):
             rods[CASTING].append(face)                  # pipes, pulleys, the radiators' shells
         else:
@@ -219,6 +222,8 @@ def split(obj, at):
     for material, taken in rods.items():
         o400.lay_rods(obj, taken, material)
     o400.lay_flat(obj, cores, RADIATOR, (2, 1))
+    o400.lay_flat(obj, rims[0], SPRUCE, (0, 1))
+    o400.lay_flat(obj, rims[1], SPRUCE, (0, 2))
     # the wheels: a tyre is a wheel's faces beyond its cover, in rubber, round the wheel and across it
     tile = o400.TILE[RUBBER]
     rubber = obj.groups.setdefault(RUBBER, [])
