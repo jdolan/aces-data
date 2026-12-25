@@ -62,10 +62,10 @@ def louvres(recipe, P, N, Q, dark):
 
 # whole pieces of a skin, by their bounds: the skin, the test, the material here and the shared one after, if any.
 # The engine and the guns wore the parts skin, a 1024-texel sheet of small swatches, which drew the valve boxes
-# and the water pipe near white. The guns take the shared gunsteel, the engine the shared engine (dark, oily iron:
+# and the water pipe near white. The guns take the shared gunsteel, the engine the shared black enamel (its cylinders are black:
 # "Nose of the Albatross DVa at the Australian War Memorial July 2015.jpg"), the pipe the nose's grey-green.
 # The vents on the nose's flanks take the grey-green too: black on neither survivor.
-PIECES = [('parts', guns, 'guns', 'gunsteel'), ('parts', engine, 'engine', 'engine'),
+PIECES = [('parts', guns, 'guns', 'gunsteel'), ('parts', engine, 'engine', 'enamel'),
           ('parts', pipe, 'greygreen', None), ('parts', louvres, 'greygreen', None)]
 PARTS_SHEET = '~/Coding/aces-sources/albatros-d5a/x/Albatros_DVa/objects/Parts.png'      # for what it draws black
 GREYGREEN = (78, 88, 74)        # the nose's and the undercarriage's paint, as the fuselage skin has it
@@ -94,6 +94,29 @@ def paint():
     open(base + '.mat', 'w').write('{\n\tdiffusemap aircraft/albatros-d5/greygreen\n\troughness 1\n\thardness 1.5\n'
                                    '\tspecularity 3\n\tnormalmap aircraft/albatros-d5/greygreen_norm\n'
                                    '\tspecularmap aircraft/albatros-d5/greygreen_spec\n}\n')
+
+
+def rim():
+    """The tyre's inner ring of faces, whole: some twenty of them, whose centres lie a hair inside the cover's rim,
+    went to the cover's paint with it, and drew its edge against the tyre as a saw."""
+    path = os.path.join(FOLDER, 'wheels.obj')
+    lines = open(path).read().split('\n')
+    v = np.array([[float(a) for a in l.split()[1:4]] for l in lines if l.startswith('v ')])
+    r = np.hypot(v[:, 0] - 2.19993, v[:, 1] + 1.13727)
+    kept, moved, material = [], [], None
+    for line in lines:
+        if line.startswith('usemtl '):
+            material = line.split()[1]
+        if line.startswith('f ') and material == 'aircraft/albatros-d5/greygreen' and \
+                r[[int(c.split('/')[0]) - 1 for c in line.split()[1:]]].min() > 0.28:
+            moved.append(line)
+            continue
+        kept.append(line)
+    if moved:
+        while kept and not kept[-1]:
+            kept.pop()
+        open(path, 'w').write('\n'.join(kept + ['usemtl materials/rubber'] + moved) + '\n')
+        print('%d faces of the tyres\' inner ring to materials/rubber' % len(moved))
 
 
 def key(uvs):
@@ -175,6 +198,10 @@ def main():
         open(path, 'w').write('\n'.join(kept) + '\n')
     print(', '.join('%d faces to %s' % (n, to) for to, n in sorted(total.items())) or 'the parts have their materials')
     paint()
+    rim()
+    # a build that first gave the engine the shared `engine`, grey with rust, moves it on
+    subprocess.check_call([sys.executable, '-I', '-B', os.path.join(SCRIPTS, 'materials.py'), '--assign',
+                           'albatros-d5', 'materials/engine', 'enamel'])
     for name, shared in sorted({(m[2], m[3]) for m in MOVES + PIECES if m[3]} | {(m[3], m[4]) for m in SWATCHES}):
         subprocess.check_call([sys.executable, '-I', '-B', os.path.join(SCRIPTS, 'materials.py'), '--assign',
                                'albatros-d5', 'aircraft/albatros-d5/' + name, shared])

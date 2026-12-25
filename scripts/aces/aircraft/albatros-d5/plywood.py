@@ -46,6 +46,8 @@ CLEAN = (366, 47, 516, 83)
 # the Australian War Memorial's is browner and more orange.
 VARNISH = (0.80, 0.58, 0.33)
 # The grey-green of the cowl, the spinner and the undercarriage, darkened: in the game's sun a mid grey reads white.
+PANEL = 1500                    # texels of the source in the least of the metal's panels
+SPILL = 8                       # texels of the source that the metal's paint is carried past its edge
 METAL = (0.72, 0.74, 0.70)
 # Clear-doped linen, the rudder's and the elevator's: the source's white, toward unbleached cloth.
 LINEN = (0.86, 0.83, 0.74)
@@ -150,7 +152,16 @@ def paint_metal(img):
     beside = ndimage.binary_dilation(wood, iterations=6) & ndimage.binary_dilation(metal, iterations=6)
     under = np.where(beside[..., None], img[iy, ix], img)
     cover = np.where(beside, cover, metal.astype(np.float32))[..., None]
-    return under * (1 - cover) + paint * cover
+    out = under * (1 - cover) + paint * cover
+    # The metal's faces reach a little past its paint, onto the sheet's pale ground: a ragged white edge at the
+    # engine's opening. The paint is carried SPILL texels out over the ground (bluish, as neither wood nor linen is).
+    ground = (img[..., 2] > img[..., 1]) & (img[..., 2] > img[..., 0]) & ~ndimage.binary_dilation(is_wood(img), iterations=2)
+    parts, n = ndimage.label(metal)                 # the panels alone: the ground has specks that pass for metal
+    sizes = ndimage.sum(metal, parts, range(1, n + 1))
+    panel = np.isin(parts, np.flatnonzero(sizes > PANEL) + 1)
+    spill = ndimage.binary_dilation(panel, iterations=SPILL) & ground & ~metal
+    out[spill] = paint[spill]
+    return out
 
 
 def main():
