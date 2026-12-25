@@ -57,7 +57,7 @@ FUSES = {      # tail: the fields of its tailplane above; rudder: 'linen', 'flat
     'fuse': dict(tail=2, rudder='flat'),            # Krefft's: a yellow rudder
     'vossfuses': dict(tail=None, rudder='flat', fin='flat'),     # Voss's: the tail whitewashed, D.2958 under it
     'Jasta5F': dict(tail=None, rudder=None),        # its tail is its own: green edged in red, Bavarian lozenges
-    'mvrfuses': dict(tail=1, rudder=None),          # red all over, the crosses dark in the red
+    'mvrfuses': dict(tail=1, rudder=None, serial=False),          # red all over, the crosses dark in the red
 }
 # sheet: its camouflage fields above, and the sheet that its stripes were painted over, if it has any
 WINGS = {'basewings': (2, None), 'basewings2': (3, None), 'wings1': (2, None), 'Jasta5W': (2, 'basewings'),
@@ -346,6 +346,37 @@ def fuse_sheet(name, base, bare, hole, M, spec, plain=False, crossless=False):
             out = stamp(out, cx, (y0 + y1) / 2, whole / 1.085, whole - whole / 1.085)
         else:
             out = stamp(out, cx, cy, R * (0.92 if border else 1.0), R * 0.085 if border else 0.0)
+    if spec.get('serial') is False:
+        out = unnumbered(out, M)
+    return spine(out)
+
+
+def spine(out):
+    """The fuselage's top, a wedge along the sheet's upper edge, with its own wood carried 12 texels past its two
+    long edges: the author's sheet is black there, and the black showed as a jagged dark seam where the top meets
+    the left side."""
+    Y, X = np.mgrid[0:176, 0:N]
+    top, bottom = 21 + (X - 908) * 0.0386, 140 - (X - 908) * 0.0386       # the wedge's edges, from the model's UVs
+    inside = (X > 908) & (Y > top + 2) & (Y < bottom - 2)
+    margin = (X > 908) & (Y > top - 12) & (Y < bottom + 12) & ~inside
+    iy, ix = ndimage.distance_transform_edt(~inside, return_indices=True)[1]
+    strip = out[:176]
+    strip[margin] = strip[iy, ix][margin]
+    return out
+
+
+def unnumbered(out, M):
+    """The sheet with no serial on its fin: the author's D.2958 is another machine's. The fin's darker texels ahead
+    of its cross take the paint about them."""
+    X = np.mgrid[0:N, 0:N][1]
+    fin = M['fin'] & (X < 1748)
+    L = lum(out)
+    ink = grow(fin & (L < np.median(L[fin]) - 14), 3) & grow(fin, 2)
+    keep = (grow(fin, 6) & ~ink).astype(np.float32)
+    near = ndimage.gaussian_filter(keep, 10)
+    for c in range(3):
+        fill = ndimage.gaussian_filter(out[..., c] * keep, 10) / np.maximum(near, 1e-3)
+        out[..., c][ink] = fill[ink]
     return out
 
 

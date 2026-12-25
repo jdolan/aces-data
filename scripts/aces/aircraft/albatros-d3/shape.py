@@ -40,7 +40,7 @@ BESIDE = {
     'wing-left.obj': ['aileron-left.obj'], 'wing-right.obj': ['aileron-right.obj'],
     'aileron-left.obj': ['wing-left.obj'], 'aileron-right.obj': ['wing-right.obj'],
 }
-SMOOTH = {'albatros-d3.obj': ['coaming', 'exhaust']}
+SMOOTH = {'albatros-d3.obj': ['coaming', 'exhaust'], 'propeller-hub.obj': ['fuse']}     # the last: the spinner
 FLAT, SHARP = 4.0, 62.0         # degrees an outline turns at a corner: less is a straight run, more a true corner
 LEAST = 0.0015                  # metres: a curve that leaves its edge by less is not worth its triangles
 
