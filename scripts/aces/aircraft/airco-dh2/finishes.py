@@ -4,11 +4,12 @@ Gives the parts of the Airco D.H.2 that are not fabric materials of their own, i
 drew them all from swatches at the edge of the airframe's skin: the struts were banded red and white as one flight's
 were, the booms read as plaster, the Lewis and its drums as white noise, and the propeller as an orange plank.
 
-- the interplane and centre section struts and the tail skid: the shared spruce, its grain along each;
-- the tail booms, their struts, the undercarriage, the axle and the rudder's post: paint, the grey that the D.H.2's
+- the interplane and centre section struts, the uprights between the booms and the tail skid: the shared spruce, its
+  grain along each;
+- the tail booms, their cross members, the undercarriage, the axle and the rudder's post: paint, the grey that the D.H.2's
   steel tube and wooden members were both painted, a small tile of this aircraft's own with no relief;
 - the wires: the shared gun steel;
-- the Lewis, its drums and their racks: the shared gun steel;
+- the Lewis and its spare drums: the shared gun steel; the drums' racks: the grey paint;
 - the control horns, the arches behind the seat and the fittings: the shared casting;
 - the tyres: the shared rubber; the wheels' covers: cover, plain doped fabric, a tile of this aircraft's own;
 - the propeller: propeller, laminated and varnished, each of its four blades along the picture, painted as the
@@ -29,6 +30,7 @@ SCRIPTS = os.path.dirname(os.path.dirname(HERE))
 sys.path[:0] = [SCRIPTS, os.path.join(SCRIPTS, 'surfaces')]
 import acsurfaces, rewood
 from acmaps import noise, write_material
+from PIL import Image
 
 
 def borrowed(name, *path):
@@ -55,7 +57,7 @@ PAINT = (1.0, 1.0, 1.5)
 LINEN = (1.0, 1.0, 1.5)
 # the paint's colour and the wheel covers': photos/airco-dh2/sources.md says which photographs settled them
 GREY = (104.0, 108.0, 108.0)
-CLOTH = (96.0, 88.0, 52.0)
+CLOTH = (88.0, 82.0, 52.0)
 WIRES = ('cable', 'liaison')
 
 
@@ -100,7 +102,7 @@ def kind(parts, p):
         return 'structure'
     if parts & {'roueD', 'roueG'}:
         return 'wheel'
-    for name, what in (('helice', 'propeller'), ('patte', 'skid'), ('gun', 'gun'), ('portemunitions', 'gun'),
+    for name, what in (('helice', 'propeller'), ('patte', 'skid'), ('gun', 'gun'), ('portemunitions', 'rack'),
                        ('trous', 'fittings'), ('anneaux', 'fittings'), ('elevators', 'fittings')):
         if name in parts:
             return what
@@ -118,11 +120,25 @@ def lay_structure(places):
         points = np.concatenate(some)
         size = np.ptp(points, axis=0)
         strut = points[:, X].min() > 1.0 and points[:, UP].min() > -0.3 and size[UP] > 0.8 and size[X] < 0.2
+        # the uprights between the booms are varnished wood on 5964 and NX292EM (photos/airco-dh2), the booms grey
+        strut |= points[:, X].max() < 1.0 and size[UP] > 0.6 and size[X] < 0.2 and size[ACROSS] < 0.1
         if strut:
             laid = aeg.lay_tile(some, SPRUCE, GRAIN)
         else:
             laid = aeg.lay_tile(some, M + 'paint', 0.5)
         for i, one in zip(part, laid):
+            out[i] = one
+    return out
+
+
+def lay_rack(places):
+    """The drums' racks on the nacelle's sides, trays a hand deep, in the nacelle's grey paint, as the Omaka machine's
+    are; the spare drums in them, thin discs, on gun steel."""
+    out = [None] * len(places)
+    for part in aeg.pieces(places):
+        some = [places[i] for i in part]
+        tray = np.ptp(np.concatenate(some)[:, ACROSS]) > 0.05
+        for i, one in zip(part, aeg.lay_tile(some, M + 'paint', 0.5) if tray else aeg.lay_tile(some, BLUED)):
             out[i] = one
     return out
 
@@ -167,8 +183,53 @@ LAY = {
     'skid': lambda q: aeg.lay_tile(q, SPRUCE, GRAIN),
     'wires': lambda q: aeg.lay_tile(q, BLUED),
     'gun': lambda q: aeg.lay_tile(q, BLUED),
+    'rack': lay_rack,
     'fittings': lambda q: aeg.lay_tile(q, CAST),
 }
+
+
+def edges(path, at, sheet):
+    """The wings' edge faces at the cut-out for the propeller lie along the border of an island of the sheet, half on
+    the sheet's ground, and showed as a band of another colour. Each is moved wholly inside its island: toward the
+    side where the source's sheet is dope, not ground. Returns how many moved."""
+    body, rest = rewood.read_obj(path)
+    v = np.array([[float(a) for a in l.split()[1:4]] for l in body if l.startswith('v ')])
+    vt = np.array([[float(a) for a in l.split()[1:3]] for l in body if l.startswith('vt ')])
+    size = sheet.shape[0]
+    ground = sheet[5, size // 2]
+
+    def dope(u, w):
+        x, y = int(u % 1 * size), int((1 - w % 1) * size)
+        return np.abs(sheet[min(max(y, 0), size - 1), min(x, size - 1)] - ground).sum() > 90
+
+    fresh, material, moved = [], None, 0
+    for k, line in enumerate(body):
+        if line.startswith('usemtl '):
+            material = line.split()[1]
+        elif line.startswith('f ') and material == SKIN:
+            corners = [c.split('/') for c in line.split()[1:]]
+            p = v[[int(c[0]) - 1 for c in corners]]
+            uv = vt[[int(c[1]) - 1 for c in corners]]
+            parts = parts_of(at, uv)
+            if not parts or not all(name.startswith('ailes') for name in parts):
+                continue
+            if abs(aeg.facing(p)[X]) < 0.8 or p[:, X].max() > 1.0:
+                continue
+            middle = uv.mean(0)
+            if np.ptp(uv[:, 1]) < 1e-6 or (all(dope(u, w) for u, w in uv) and dope(*middle)):
+                continue                                            # already inside
+            step = next((d for d in (6, -6, 12, -12, 20, -20) if dope(middle[0], middle[1] + d / 2048)
+                         and dope(middle[0], middle[1] + 1.5 * d / 2048)), None)
+            if step is None:
+                continue
+            for c, (u, w) in zip(corners, uv):
+                fresh.append('vt %.5f %.5f' % (u, middle[1] + 1.5 * step / 2048))
+                c[1] = str(len(vt) + len(fresh))
+            body[k] = 'f ' + ' '.join('/'.join(c) for c in corners)
+            moved += 1
+    if moved:
+        rewood.write_obj(path, body, rest, len(vt), fresh, {})
+    return moved
 
 
 # ---- this aircraft's own pictures
@@ -189,7 +250,13 @@ def cover():
     radius = np.hypot(x, y) / 0.5
     broad, weave = noise((size, size), 40, 1915), noise((size, size), 0.8, 1916)
     tone = 1 + 0.03 * broad + 0.012 * weave - 0.05 * np.clip((radius - 0.6) / 0.4, 0, 1) ** 2
-    write_material(FOLDER, M, 'cover', np.array(CLOTH) * tone[..., None], 0.05 * weave,
+    # the spokes under the cloth, as the Omaka machine's inner covers show them: sixteen faint lines from the hub
+    # to the rim, the cloth a little hollow between; a plate at the hub and a seam by the rim
+    angle = np.arctan2(y, x)
+    spoke = np.cos(angle * 16) ** 8 * np.clip((radius - 0.12) / 0.1, 0, 1) * np.clip((0.95 - radius) / 0.1, 0, 1)
+    tone *= 1 + 0.035 * spoke
+    tone *= 1 - 0.12 * np.exp(-((radius - 0.9) / 0.012) ** 2) - 0.25 * (radius < 0.1) - 0.2 * np.exp(-((radius - 0.1) / 0.01) ** 2)
+    write_material(FOLDER, M, 'cover', np.array(CLOTH) * tone[..., None], 0.05 * weave + 0.5 * spoke,
                    np.full((size, size, 3), 28.0), 60, LINEN)
 
 
@@ -197,6 +264,10 @@ def propeller():
     """Laminated wood, varnished: the O/400's painting, at this propeller's size."""
     o400.FOLDER, o400.M, o400.BLADE = FOLDER, M, BLADE
     o400.paint_propeller()
+    # the O/400's is a dark mahogany; the replicas' airscrews are a lighter, honey-coloured varnished wood
+    path = os.path.join(FOLDER, 'propeller.jpg')
+    wood = np.asarray(Image.open(path).convert('RGB'), float) * (1.5, 1.7, 1.65)
+    Image.fromarray(np.clip(wood, 0, 255).astype(np.uint8)).save(path, quality=92)
 
 
 # ---- moving the faces
@@ -238,12 +309,15 @@ def move(path, at):
 def main():
     at = parts_at()
     total = collections.Counter()
+    sheet = np.asarray(Image.open(os.path.join(os.path.expanduser(acsurfaces.load_recipe(os.path.join(
+        SCRIPTS, 'surfaces', 'airco-dh2.py')).SOURCE), 'texture.png')).convert('RGB'), float)
     for path in sorted(glob.glob(os.path.join(FOLDER, '*.obj'))):
         total.update(move(path, at))
+        total['edge'] += edges(path, at, sheet)
     paint()
     cover()
     propeller()
-    print(', '.join('%d %s faces' % (n, what) for what, n in sorted(total.items())) or 'the parts have their materials')
+    print(', '.join('%d %s faces' % (n, what) for what, n in sorted(total.items()) if n) or 'the parts have their materials')
 
 
 if __name__ == '__main__':

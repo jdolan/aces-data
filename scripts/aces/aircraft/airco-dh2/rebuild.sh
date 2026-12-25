@@ -8,6 +8,7 @@ PY="${ACES_PYTHON:-/Users/jdolan/Coding/quetoo/src/tools/.venv/bin/python3} -I -
 HEAVY=${ACES_HEAVY-$HOME/Coding/aces-sources/tools/pictures/heavy.sh}
 $PY "$A/aircraft/airco-dh2/finishes.py"
 $PY "$A/aircraft/airco-dh2/skin.py"
+$PY "$A/aircraft/airco-dh2/cockpit.py"
 $HEAVY $PY "$A/acsurfaces.py" build "$A/surfaces/airco-dh2.py"
 $PY "$A/acdetail.py" classes "$A/detail/airco-dh2.py"
 $HEAVY $PY "$A/acdetail.py" build "$A/detail/airco-dh2.py"
