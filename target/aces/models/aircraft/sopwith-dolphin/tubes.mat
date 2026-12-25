@@ -1,0 +1,6 @@
+{
+	diffusemap aircraft/sopwith-dolphin/tubes
+	roughness 1
+	hardness 1.25
+	specularity 2
+}

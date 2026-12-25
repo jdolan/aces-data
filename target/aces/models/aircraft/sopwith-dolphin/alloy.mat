@@ -1,8 +1,0 @@
-{
-	diffusemap aircraft/sopwith-dolphin/alloy
-	roughness 2
-	hardness 1
-	specularity 2.25
-	normalmap aircraft/sopwith-dolphin/alloy_norm
-	specularmap aircraft/sopwith-dolphin/alloy_spec
-}

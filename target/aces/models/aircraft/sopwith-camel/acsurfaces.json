@@ -1,18 +1,23 @@
 {
  "materials": {
+  "aluminium": {
+   "hardness": 2.05,
+   "roughness": 1.25,
+   "specularity": 2.75
+  },
   "asi": {
    "hardness": 2.0,
-   "roughness": 0.0,
+   "roughness": 1.25,
    "specularity": 2.0
   },
   "asi_adada9": {
    "hardness": 2.0,
-   "roughness": 0.0,
+   "roughness": 1.25,
    "specularity": 2.0
   },
   "asi_ffffc7": {
    "hardness": 2.0,
-   "roughness": 0.0,
+   "roughness": 1.25,
    "specularity": 2.0
   },
   "bolt-m8": {
@@ -27,7 +32,7 @@
   },
   "brass_000212_glass": {
    "hardness": 3.0,
-   "roughness": 0.0,
+   "roughness": 1.25,
    "specularity": 6.0
   },
   "brushed_alloy": {
@@ -117,13 +122,33 @@
   },
   "camel-psi": {
    "hardness": 2.0,
-   "roughness": 0.0,
+   "roughness": 1.25,
    "specularity": 2.0
   },
   "camel-tacho_ffffc7": {
    "hardness": 2.0,
-   "roughness": 0.0,
+   "roughness": 1.25,
    "specularity": 2.0
+  },
+  "camel_nose": {
+   "hardness": 4.47,
+   "roughness": 1.25,
+   "specularity": 2.36
+  },
+  "camel_nose-aero148": {
+   "hardness": 4.47,
+   "roughness": 1.25,
+   "specularity": 2.36
+  },
+  "camel_nose-barker": {
+   "hardness": 4.47,
+   "roughness": 1.25,
+   "specularity": 2.36
+  },
+  "camel_nose-brown": {
+   "hardness": 4.47,
+   "roughness": 1.25,
+   "specularity": 2.36
   },
   "camel_plan": {
    "hardness": 2.0,
@@ -146,11 +171,6 @@
    "specularity": 1.5
   },
   "camel_side-brown": {
-   "hardness": 2.0,
-   "roughness": 1.25,
-   "specularity": 1.5
-  },
-  "camel_side_brown": {
    "hardness": 2.0,
    "roughness": 1.25,
    "specularity": 1.5
@@ -180,34 +200,44 @@
    "roughness": 1.25,
    "specularity": 2.0
   },
+  "clerget": {
+   "hardness": 2.43,
+   "roughness": 1.25,
+   "specularity": 2.75
+  },
   "comp_ffebad": {
    "hardness": 2.0,
-   "roughness": 0.0,
+   "roughness": 1.25,
+   "specularity": 2.0
+  },
+  "copper": {
+   "hardness": 1.5,
+   "roughness": 1.25,
    "specularity": 2.0
   },
   "glass_003a5a": {
    "hardness": 3.0,
-   "roughness": 0.0,
+   "roughness": 1.25,
    "specularity": 6.0
   },
   "glass_352900": {
    "hardness": 3.0,
-   "roughness": 0.0,
+   "roughness": 1.25,
    "specularity": 6.0
   },
   "glass_bd3145": {
    "hardness": 3.0,
-   "roughness": 0.0,
+   "roughness": 1.25,
    "specularity": 6.0
   },
   "glass_cccccc": {
    "hardness": 3.0,
-   "roughness": 0.0,
+   "roughness": 1.25,
    "specularity": 6.0
   },
   "glass_ffffff": {
    "hardness": 3.0,
-   "roughness": 0.0,
+   "roughness": 1.25,
    "specularity": 6.0
   },
   "horsehair_5f4026": {
@@ -222,27 +252,27 @@
   },
   "markvaaltimeter": {
    "hardness": 2.0,
-   "roughness": 0.0,
+   "roughness": 1.25,
    "specularity": 2.0
   },
   "mkv_face": {
    "hardness": 2.0,
-   "roughness": 0.0,
+   "roughness": 1.25,
    "specularity": 2.0
   },
   "palette": {
    "hardness": 3.0,
-   "roughness": 0.0,
+   "roughness": 1.25,
    "specularity": 2.0
   },
   "panel-shot": {
    "hardness": 2.0,
-   "roughness": 0.0,
+   "roughness": 1.25,
    "specularity": 2.0
   },
   "quadrant": {
    "hardness": 2.0,
-   "roughness": 0.0,
+   "roughness": 1.25,
    "specularity": 2.0
   },
   "rivet_888888": {
@@ -270,14 +300,19 @@
    "roughness": 1.25,
    "specularity": 2.0
   },
+  "steelwork": {
+   "hardness": 4.37,
+   "roughness": 1.25,
+   "specularity": 2.07
+  },
   "thread": {
    "hardness": 1.5,
-   "roughness": 0.0,
+   "roughness": 1.25,
    "specularity": 1.0
   },
   "thread_a6a5a3": {
    "hardness": 1.5,
-   "roughness": 0.0,
+   "roughness": 1.25,
    "specularity": 1.0
   },
   "wicker-small_a97617": {
@@ -327,8 +362,8 @@
     "ribbed": {
      "spec_mean": 0.178,
      "texels": 2964732,
-     "tilt_mean": 2.98,
-     "tilt_p95": 10.94
+     "tilt_mean": 1.91,
+     "tilt_p95": 7.17
     },
     "strut": {
      "spec_mean": 0.3,
@@ -348,8 +383,8 @@
     "fabric": {
      "spec_mean": 0.173,
      "texels": 809556,
-     "tilt_mean": 1.68,
-     "tilt_p95": 6.88
+     "tilt_mean": 1.0,
+     "tilt_p95": 2.41
     },
     "metal": {
      "spec_mean": 0.55,
@@ -369,17 +404,6 @@
     "tint_spread": 0.0196
    },
    "source": "Liveries/camel_side.png"
-  },
-  "camel_side_brown": {
-   "classes": {
-    "fabric": {
-     "spec_mean": 0.179,
-     "texels": 44466,
-     "tilt_mean": 4.54,
-     "tilt_p95": 11.73
-    }
-   },
-   "source": "Liveries/camel_side_brown.png"
   }
  },
  "textures": {
@@ -462,10 +486,6 @@
   },
   "mkv_face": {
    "spec_mean": 0.6,
-   "uniform": true
-  },
-  "palette": {
-   "spec_mean": 0.5,
    "uniform": true
   },
   "panel-shot": {

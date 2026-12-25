@@ -1,0 +1,6 @@
+{
+	diffusemap aircraft/sopwith-snipe/strut
+	roughness 1
+	hardness 1.25
+	specularity 1.5
+}

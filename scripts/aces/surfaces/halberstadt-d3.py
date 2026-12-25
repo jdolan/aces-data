@@ -16,18 +16,13 @@ SOURCE = os.path.normpath(os.path.join(HERE, '..', '..', '..', 'src', 'aces', 'a
 # The relief as the engine draws it, the D.IV's (see LIVERIES.md).
 ROUGHNESS = 2.0
 
-# The engine's own: its painted cylinder jackets, its cast aluminium crankcase and intake, its
-# exhaust's steel and its coolant pipe's brass.
-CLASSES = dict(
-    CLASSES,
-    fins=dict(CLASSES['metal'], colour=(120, 100, 90), about="the cylinders' water jackets, painted black",
-              detail=4.0, spec=0.35, grime=0.5),
-    alloy=dict(CLASSES['metal'], colour=(80, 200, 255), about='cast aluminium: the crankcase and the intake',
-               detail=3.0, spec=0.5, grime=0.45),
-    pipe=dict(CLASSES['metal'], colour=(200, 60, 200), about='the exhaust manifold and its pipe: steel',
-              detail=4.0, spec=0.4, grime=0.5),
-    brass=dict(CLASSES['fittings'], colour=(230, 190, 60), about='the coolant pipe: brass', spec=0.55),
-)
+# The ribs, at half the fleet's ridge: the Halberstadt CL.II at Krakow and the CL.IV at Dayton, the maker's
+# surviving wings, show their ribs as low, soft swells under taut cloth, not as bands.
+RIBS = 0.5
+
+# The cloth is painted in its colours, so nothing of its paint is relief: no edge of a blotch or a cross
+# stands up, and no mottle of the paint is raised into stucco.
+CLASSES = dict(CLASSES, **{c: dict(CLASSES[c], detail=0.0) for c in ('fabric', 'ribbed')})
 
 # Each band of the conversion's atlases, classed by its rectangle.
 ATLAS = json.load(open(os.path.join(SOURCE, 'atlas.json')))
@@ -38,27 +33,33 @@ SKINS = {
     # The wings and ailerons, doped linen over ribs: smooth ridges at a spacing guessed (0.30 m), as the
     # D.IV's are, square to the span, mirrored about the centre line.
     'wings': dict(source='wings.jpg', material='aircraft/%s/wings' % AIRCRAFT, parts=[('wings', None, 'ribbed')],
-                  ribs=[ridge(ROUGHNESS, name='wings', objects=r'^wings$', span='z', mirror=True, spacing=0.30,
+                  ribs=[ridge(ROUGHNESS, RIBS, name='wings', objects=r'^wings$', span='z', mirror=True, spacing=0.30,
                               offset=0.0)]),
-    # The fuselage and tail, the cowl, the radiator, the struts, the undercarriage and the fittings.
+    # The lower wing, as the upper.
+    'lower': dict(source='lower.jpg', material='aircraft/%s/lower' % AIRCRAFT, parts=[('lower', None, 'ribbed')],
+                  ribs=[ridge(ROUGHNESS, RIBS, name='lower', objects=r'^lower$', span='z', mirror=True, spacing=0.30,
+                              offset=0.0)]),
+    # The fuselage and the tail. What is not cloth wears a shared wood or metal, or a paint of its own, which
+    # the conversion lays (convert.py's ROLE and PAINTS).
     'fuselage': dict(source='fuselage.jpg', material='aircraft/%s/fuselage' % AIRCRAFT,
                      parts=[('airframe', None, 'fabric')]),
-    # The engine, the gun, the exhaust and the cockpit.
-    'engine': dict(source='engine.jpg', material='aircraft/%s/engine' % AIRCRAFT, parts=[('engine', None, 'fittings')],
-                   edge_fade=(1.0, 2.0)),
+    # The cockpit: its seat, its instruments and their dials.
+    'cockpit': dict(source='cockpit.jpg', material='aircraft/%s/cockpit' % AIRCRAFT,
+                    parts=[('cockpit', None, 'interior')], edge_fade=(1.0, 2.0)),
     'propeller': dict(source='propeller.jpg', material='aircraft/%s/propeller' % AIRCRAFT,
                       parts=[('propeller', None, 'prop')]),
-    'wires': dict(source='wires.jpg', material='aircraft/%s/wires' % AIRCRAFT, parts=[('wires', None, 'fittings')]),
 }
 
-# The cockpit's padded rim, in leather of its own (acleather.py): the engine skin's ring about the
+# The cockpit's padded rim, in leather of its own (acleather.py): the cockpit skin's ring about the
 # cockpit's opening, in the OBJ's axes (x toward the nose, y up, z toward the left wing).
-RIMS = [dict(name='cockpit', material='engine', box=((0.98, 0.62, -0.31), (1.65, 0.85, 0.31)))]
+RIMS = [dict(name='cockpit', material='cockpit', box=((0.98, 0.62, -0.31), (1.65, 0.85, 0.31)))]
 
 MATERIALS = [
-    (r'wings|fuselage|wires', dict(hardness=2.0, specularity=1.5)),
-    (r'engine|propeller', dict(hardness=2.5, specularity=2.0)),
+    (r'wings|lower|fuselage', dict(hardness=2.0, specularity=1.5)),
+    (r'cockpit|propeller', dict(hardness=2.5, specularity=2.0)),
     (r'gun_jacket', dict(hardness=2.5, specularity=2.0)),
-    (r'glass', dict(hardness=3.0, specularity=6.0)),
+    (r'glass', dict(hardness=3.0, specularity=6.0, roughness=0.0)),
+    # the conversion's own paints, whose finish it writes
+    (r'tube|cowl|cover|exhaust', dict()),
     COAMING,
 ]
