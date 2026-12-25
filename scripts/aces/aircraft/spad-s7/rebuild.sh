@@ -8,6 +8,7 @@ P="${PYTHON:-/Users/jdolan/Coding/quetoo/src/tools/.venv/bin/python3} -I -B"
 A=scripts/aces
 H=${HEAVY-/Users/jdolan/Coding/aces-sources/tools/pictures/heavy.sh}      # takes a turn among the heavy jobs
 D=target/aces/models/aircraft/spad-s7
+$P $A/aircraft/spad-s7/plain.py
 $P $A/aircraft/spad-s7/finishes.py
 $H $P $A/acsurfaces.py build $A/surfaces/spad-s7.py
 $P $A/acdetail.py classes $A/detail/spad-s7.py

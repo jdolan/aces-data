@@ -60,6 +60,21 @@
    "roughness": 1.5,
    "specularity": 3.25
   },
+  "texture_cowl": {
+   "hardness": 1.5,
+   "roughness": 1.5,
+   "specularity": 2.25
+  },
+  "texture_cowl-baracca": {
+   "hardness": 1.5,
+   "roughness": 1.5,
+   "specularity": 2.25
+  },
+  "texture_cowl-guynemer": {
+   "hardness": 1.5,
+   "roughness": 1.5,
+   "specularity": 2.25
+  },
   "texture_glass": {
    "hardness": 3.0,
    "roughness": 0.0,
@@ -122,7 +137,7 @@
     }
    },
    "diffuse": {
-    "source": "~/Coding/aces-sources/up/spad7_texture.png",
+    "source": "/Users/jdolan/Coding/polish-spad-s7/scripts/aces/surfaces/../../../build/aircraft/spad-s7/texture_plain.png",
     "tint_spread": 0.0199
    },
    "source": "texture.png"

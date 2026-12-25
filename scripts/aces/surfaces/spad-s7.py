@@ -22,10 +22,15 @@ FILES = [('spadvii.ac', 'spadvii'), ('Interior/interior.ac', 'interior'), ('Inte
 # no face of the OBJs samples their texels.
 DROPS = [r'^spadvii/(propblur|propdisc|guns|echappes|cables|tourvitres|roue[DG]|axes|helice|bol)$', r'/HDR[^/]*$']
 
+import os
+PLAIN = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..', 'build', 'aircraft', 'spad-s7',
+                     'texture_plain.png')
+
 SKINS = {
     'texture': dict(
         source='texture.png', material='aircraft/spad-s7/texture',
-        diffuse='~/Coding/aces-sources/up/spad7_texture.png',
+        # the upscaled skin with the source's own V and bird painted out (aircraft/spad-s7/plain.py)
+        diffuse=PLAIN,
         rewooded=True,
         aliases=['aircraft/spad-s7/texture_cowl'],      # finishes.py's engine panels: the skin's picture, a finish of their own
         rules=[

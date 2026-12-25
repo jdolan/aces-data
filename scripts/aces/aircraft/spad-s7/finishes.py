@@ -141,13 +141,13 @@ def exhaust():
     size = 256
     fine, broad = noise((size, size), 1.5, 1918), noise((size, size), 40, 1919)
     colour = np.array(PIPE_COLOUR) * (1 + 0.025 * fine + 0.03 * broad)[..., None]
-    shine = 40 * (1 + 0.04 * broad)
+    shine = 30 * (1 + 0.04 * broad)
     write_material(FOLDER, M, 'exhaust', colour, 0.05 * fine, np.dstack((shine,) * 3), 120, EXHAUST)
 
 
 # colours that the photographs settle (surfaces/spad-s7.py names them)
 COVER_COLOUR = (196.0, 182.0, 148.0)
-PIPE_COLOUR = (58.0, 47.0, 40.0)
+PIPE_COLOUR = (33.0, 29.0, 27.0)       # a brown as dark as (58, 47, 40) read salmon in the sun
 
 
 # ---- moving the faces

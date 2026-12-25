@@ -22,7 +22,7 @@
  },
  "texture": {
   "baracca": {
-   "gloss_median": 12.9,
+   "gloss_median": 13.0,
    "spec_mean": 0.112
   },
   "classes": {
@@ -32,11 +32,11 @@
    "wood": 0.0049
   },
   "default": {
-   "gloss_median": 12.9,
+   "gloss_median": 13.0,
    "spec_mean": 0.112
   },
   "guynemer": {
-   "gloss_median": 12.9,
+   "gloss_median": 13.0,
    "spec_mean": 0.112
   },
   "specularity": 3.25
