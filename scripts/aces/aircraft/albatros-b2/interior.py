@@ -25,4 +25,14 @@ wood = np.clip((sat - 0.25) / 0.2, 0, 1)[..., None] * (rgb[..., 0] > rgb[..., 2]
 tone = (0.5 + 0.5 * lum / max(float(np.median(lum[wood[..., 0] > 0.5])), 1.0))[..., None]
 out = rgb * (1 - wood) + PLY[None, None] * tone * wood
 Image.fromarray(np.clip(out, 0, 255).astype(np.uint8)).save(OUT, quality=92, subsampling=0)
+
+# the instrument board (panel.jpg, its lower left quarter an orange plank whose grain swirls on the board): the same
+# plywood, with a fine straight grain and no figure
+board = np.asarray(Image.open(os.path.join(S, 'albatros-b2-up', 'panel-orig.jpg')).convert('RGB')).astype(np.float32)
+h, w = board.shape[:2]
+rng = np.random.default_rng(1915)
+lines = np.repeat(rng.normal(0, 1, (h - h // 2, 1)), w // 2, 1)
+lines = (lines + np.roll(lines, 1, 0) + np.roll(lines, -1, 0)) / 3
+board[h // 2:, :w // 2] = PLY[None, None] * 1.1 * (1 + 0.04 * lines)[..., None]
+Image.fromarray(np.clip(board, 0, 255).astype(np.uint8)).save(OUT.replace('interior.jpg', 'panel.jpg'), quality=92, subsampling=0)
 print('the cockpits in plain plywood')
