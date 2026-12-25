@@ -34,7 +34,7 @@ W=$(mktemp -d /private/tmp/aces-shot.XXXXXX); mkdir -p "$W/home"
 ROOT=$P; [ "$P" = - ] && ROOT=/usr/local/share/quetoo
 for d in "$ROOT/aces/models/aircraft/$AC"; do mkdir -p "$W/aces/models/aircraft/$AC"; cp "$d"/*.mat "$W/aces/models/aircraft/$AC/" 2>/dev/null; done
 # the pictures take the renderer's settings from the user's own config, but for the window
-{ grep -E '^set r_' "$HOME/Library/Application Support/WickedOldGames/Aces/default/aces.cfg" 2>/dev/null | grep -vE 'r_fullscreen|r_window|r_width|r_height|r_swapInterval|r_drawStats|r_display'
+{ grep -E '^set r_' "$HOME/Library/Application Support/WickedOldGames/Aces/default/aces.cfg" 2>/dev/null | grep -vE 'r_fullscreen|r_window|r_width|r_height|r_swapInterval|r_drawStats|r_display|r_textureCompression'
   echo 'set r_fullscreen "0"'; echo 'set r_windowWidth "1920"'; echo 'set r_windowHeight "1080"'; echo 'set s_volume "0"'; } > "$W/aces.cfg"
 { echo "sleep 7000"
   for v in "$@"; do
@@ -43,13 +43,15 @@ for d in "$ROOT/aces/models/aircraft/$AC"; do mkdir -p "$W/aces/models/aircraft/
   done
   echo "cmd quit"; } > "$W/drive.txt"
 LIB=(); [ "$P" != - ] && LIB=(-p "$P")
+# the game compresses a material's textures at first load and keeps them in the write directory, which is new for
+# every run: without compression nothing is redone or left behind, and the pictures are the same
 # a busy machine drops a picture now and then, and every later one would take the wrong name: count them, and try again
 for try in 1 2 3; do
 rm -rf "$W"/aces/screenshots "$W"/screenshots "$W"/default/screenshots
 jay && { echo "a game of the user's is running: not launching"; exit 1; }
 HOME=$W/home CFFIXED_USER_HOME=$W/home SDL_MAC_BACKGROUND_APP=1 SDL_WINDOW_ACTIVATE_WHEN_SHOWN=0 ALSOFT_DRIVERS=null SDL_AUDIO_DRIVER=dummy \
   DRIVE_SCRIPT="$W/drive.txt" DYLD_INSERT_LIBRARIES=$DRIVE \
-  "$ACES" "${LIB[@]}" -w "$W" +set net_port $PORT +set sv_public 0 > "$W/run.log" 2>&1 &
+  "$ACES" "${LIB[@]}" -w "$W" +set net_port $PORT +set sv_public 0 +set r_textureCompression 0 > "$W/run.log" 2>&1 &
 p=$!
 for i in $(seq 1 $((80 + 10 * $#))); do kill -0 $p 2>/dev/null || break; sleep 0.5; done
 kill -0 $p 2>/dev/null && { echo "stopping my game $p"; kill $p; }
