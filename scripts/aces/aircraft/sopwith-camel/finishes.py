@@ -18,6 +18,7 @@ are no longer of the materials it reads; only the textures are written again, th
 """
 import glob, importlib.util, os, zlib
 import numpy as np
+from PIL import Image
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 FOLDER = os.path.normpath(os.path.join(HERE, '..', '..', '..', '..', 'target', 'aces', 'models', 'aircraft',
@@ -34,6 +35,8 @@ X, UP, ACROSS = G.X, G.UP, G.ACROSS
 
 SPRUCE, WOOD_TILE = 'woods/spruce', 1.6     # woods.py's tile, in metres
 PC10 = (71.0, 84.0, 77.0)                   # the fuselage's green, from the clean sheet
+MAHOGANY = (2.1, 1.7, 1.5)                  # the gain on the walnut's red, green and blue
+PLIES = 0.55                                # how much of the plies' contrast is kept: at full they stood as stripes
 
 
 def wrap(some):
@@ -66,6 +69,31 @@ def struts(chosen):
                     out[i] = (SPRUCE, uv)
         return out
     return lay
+
+
+def frame(places):
+    """What is left of the fuselage's frame and the cockpit's woodwork, each piece on the spruce at its scale: a
+    long piece wrapped, any other laid flat by each face with the grain along the piece's longest axis. The source
+    stretched one tile over each, a longeron of two metres as over a block of five centimetres."""
+    out = [None] * len(places)
+    for part in G.pieces(places):
+        some = [places[i] for i in part]
+        if G.long(some):
+            uvs = wrap(some)
+        else:
+            c = np.concatenate(some)
+            along = int(np.argmax(np.ptp(c, axis=0)))
+            seed = zlib.crc32(np.round(c.mean(0), 2).tobytes())
+            offset = np.array((seed % 97 / 97.0, seed % 89 / 89.0))
+            uvs = []
+            for p in some:
+                flat = [a for a in (X, UP, ACROSS) if a != int(np.argmax(np.abs(G.facing(p))))]
+                a = along if along in flat else flat[0]
+                b = flat[0] if flat[1] == a else flat[1]
+                uvs.append(p[:, (a, b)] / WOOD_TILE + offset)
+        for i, uv in zip(part, uvs):
+            out[i] = (SPRUCE, uv)
+    return out
 
 
 def undercarriage(p):
@@ -131,9 +159,51 @@ def disc():
                      110 + 6 * broad, G.FINISH['disc'])
 
 
+def edges(path):
+    """An aileron's edge faces, which stand upright along its hinge and at its ends, sampled the upper centre
+    section's texels, far from the aileron; the weathering shaded those texels as the hinge's gap, and the centre
+    section wore the hard-edged shapes of an aileron's edges. Each corner of an edge face takes the UV that the
+    aileron's own skin has at that corner. Returns the number of faces changed."""
+    lines = open(path).read().split('\n')
+    v = np.array([[float(x) for x in l.split()[1:4]] for l in lines if l.startswith('v ')])
+    skin, material, at = [], None, {}
+    for n, l in enumerate(lines):
+        if l.startswith('usemtl '):
+            material = l.split()[1]
+        elif l.startswith('f ') and material and material.endswith('/camel_plan'):
+            corners = [c.split('/') for c in l.split()[1:]]
+            p = v[[int(c[0]) - 1 for c in corners]]
+            normal = np.cross(p[1] - p[0], p[2] - p[0])
+            flat = abs(normal[UP]) > 0.5 * np.linalg.norm(normal)
+            skin.append((n, corners, flat))
+            if flat:
+                for c in corners:
+                    at.setdefault(tuple(np.round(v[int(c[0]) - 1], 4)), c[1])
+    changed = 0
+    for n, corners, flat in skin:
+        if not flat:
+            new = [[c[0], at.get(tuple(np.round(v[int(c[0]) - 1], 4)), c[1])] + c[2:] for c in corners]
+            if new != corners:
+                lines[n] = 'f ' + ' '.join('/'.join(c) for c in new)
+                changed += 1
+    if changed:
+        open(path, 'w').write('\n'.join(lines))
+    return changed
+
+
+def mahogany():
+    """Lifts the airscrew's wood from the AEG's near-black walnut, drawn for a stronger sun, to varnished mahogany: a
+    red brown, its plies still close in tone. The boss's steel plates, which are grey, stay as they are."""
+    path = os.path.join(FOLDER, 'propeller.jpg')
+    a = np.asarray(Image.open(path).convert('RGB')).astype(float)
+    wood = a[..., 0] > 1.4 * a[..., 2]
+    a[wood] = (a[wood].mean(0) + PLIES * (a[wood] - a[wood].mean(0))) * MAHOGANY
+    Image.fromarray(np.clip(a, 0, 255).round().astype(np.uint8)).save(path, quality=92)
+
+
 def main():
     paths = sorted(glob.glob(os.path.join(FOLDER, '*.obj')))
-    total = dict.fromkeys(('struts', 'airscrew', 'covers', 'tyres', 'guns'), 0)
+    total = dict.fromkeys(('struts', 'airscrew', 'covers', 'tyres', 'guns', 'frame', 'edges'), 0)
     for path in paths:
         name = os.path.basename(path)
         if name.startswith('wing-'):
@@ -142,15 +212,20 @@ def main():
             total['struts'] += G.move(path, 'wood1', struts(undercarriage))
             total['struts'] += G.move(path, 'wood1_a97617', struts(spar))
             total['guns'] += G.move(path, 'palette', guns)
+            for wood in ('wood1', 'wood1_a97617'):
+                total['frame'] += G.move(path, wood, frame)
         if name.startswith('rudder'):
             total['struts'] += G.move(path, 'wood1_521515', struts(lambda p: True))
         if name.startswith('propeller'):
             total['airscrew'] += G.move(path, 'wood1_a04040', airscrew)
+        if name.startswith('aileron-'):
+            total['edges'] += edges(path)
         if name == 'wheels.obj':
             total['covers'] += G.move(path, 'camel_side_brown', covers)
             total['tyres'] += G.move(path, 'palette', tyres)
     disc()
     G.propeller([p for p in paths if os.path.basename(p).startswith('propeller')])
+    mahogany()
     print(', '.join('%d faces of the %s' % (n, k) for k, n in total.items()))
 
 

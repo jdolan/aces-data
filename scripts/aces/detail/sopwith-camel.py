@@ -27,7 +27,7 @@ SKINS = {
                        also=dict(camel_nose=dict(roughness=3.15, hardness=4.47, specularity=2.36))),
     'palette': dict(classes=['blued', ('steel', dict(select=grey(0.45, 1.0)))], positional=False, surfaces=False,
                     relief=0.0, scratches=0.0),
-    'wood1': tiling('lacquer'),
+    # no 'wood1': finishes.py moved its untinted faces to the shared spruce, and a sheet no face wears cannot be built
     'leather': tiling('leather'),
     'horsehair_5f4026': tiling('leather'),
     'wicker-small_a97617': tiling('wood'),
