@@ -22,6 +22,7 @@ sources (ACES_SOURCES). Run it again and nothing moves.
 """
 import collections, glob, importlib.util, os, sys
 import numpy as np
+from PIL import Image
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SCRIPTS = os.path.dirname(os.path.dirname(HERE))
@@ -54,9 +55,11 @@ WHEEL = (2.865, -1.245, 0.42)                   # a wheel's centre, along and up
 # The paints, as the photographs show them (see ~/Coding/aces-sources/photos/breguet-14/sources.md), far darker than
 # they look: the viewer's sun is strong.
 PAINT = dict(
-    cowl=(70.0, 72.0, 60.0),
-    strut=(60.0, 62.0, 56.0),
+    cowl=(52.0, 64.0, 50.0),          # the dark green over the louvred panels (Le Bourget's no. 2016, bourget-3.jpg)
+    strut=(50.0, 64.0, 54.0),         # its struts and undercarriage legs, the same green
     cover=(96.0, 92.0, 78.0),
+    exhaust=(26.0, 25.0, 25.0),       # its stack: black, dull
+    walnut=(0.56, 0.60, 0.70),        # its propeller, dark walnut: the O/400's mahogany, times this
 )
 
 
@@ -232,9 +235,12 @@ def main():
         obj.write()
     paint_cowl()
     paint_plain('strut', PAINT['strut'], 30, 110, (1.0, 1.5, 2.0), 5301)
-    paint_plain('exhaust', (47.0, 41.0, 37.0), 14, 60, (1.0, 1.0, 1.0), 5302)
+    paint_plain('exhaust', PAINT['exhaust'], 16, 70, (1.0, 1.0, 1.0), 5302)
     paint_cover()
     hp.paint_propeller()
+    path = os.path.join(FOLDER, 'propeller.jpg')
+    dark = np.asarray(Image.open(path).convert('RGB')).astype(np.float32) * np.array(PAINT['walnut'], np.float32)
+    Image.fromarray(dark.round().astype(np.uint8)).save(path, quality=92)
     print(('faces to their own materials: ' + ', '.join(said)) if said else 'every part wears its own')
 
 

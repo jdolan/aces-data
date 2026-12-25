@@ -11,7 +11,7 @@ surfaces/breguet-14.py names: $ACES_SOURCES/breguet-14-up/army4k.png.
 
     skin.py
 
-It also seeds the shipped texture.jpg at 4096 the first time, as acsurfaces.py makes its maps at the shipped size.
+It also seeds the clean skin under src/ at 4096 the first time, as acsurfaces.py makes its maps at that size.
 Run with Python's -I; needs numpy, scipy and Pillow. Run it again and it writes the same file.
 """
 import os, sys
@@ -103,10 +103,11 @@ def main():
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     Image.fromarray(np.clip(up, 0, 255).round().astype(np.uint8)).save(OUT)
     print(OUT)
-    shipped = os.path.join(FOLDER, 'texture.jpg')
-    if Image.open(shipped).size[0] != n:
-        Image.open(OUT).save(shipped, quality=92)
-        print('seeded', shipped)
+    # acsurfaces.py makes its maps at the size of the clean skin (src/aces/aircraft/breguet-14/texture.jpg)
+    clean = os.path.normpath(os.path.join(SCRIPTS, '..', '..', 'src', 'aces', 'aircraft', 'breguet-14', 'texture.jpg'))
+    if Image.open(clean).size[0] != n:
+        Image.open(OUT).save(clean, quality=92)
+        print('seeded', clean)
 
 
 if __name__ == '__main__':

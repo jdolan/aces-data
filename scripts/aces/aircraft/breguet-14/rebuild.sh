@@ -13,3 +13,7 @@ A=scripts/aces/aircraft/breguet-14
 "$PY" -I -B scripts/aces/acdetail.py build scripts/aces/detail/breguet-14.py
 "$PY" -I -B scripts/aces/acocclusion.py breguet-14 > /dev/null
 "$PY" -I -B scripts/aces/acmaps.py --list
+# the build writes the cockpit's maps again, a little differently each time: they have not changed, so take them back
+F=target/aces/models/aircraft/breguet-14
+git checkout HEAD -- $F/interior.jpg $F/interior_norm.jpg $F/interior_spec.png src/aces/aircraft/breguet-14/interior_norm.jpg \
+  src/aces/aircraft/breguet-14/interior_class.png
