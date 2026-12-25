@@ -1,6 +1,6 @@
 # sopwith-triplane: where its polishing stands, 25 December 2026
 
-- **State:** `14818ab0` on `polish-sopwith-triplane` (worktree `~/Coding/polish-sopwith-triplane`), all of it on aces-data
+- **State:** the branch `polish-sopwith-triplane` (worktree `~/Coding/polish-sopwith-triplane`), handed over for aces-data
   main. Khaki-grey default with a plain serial, dull aluminium cowl, varnished struts, laminated airscrew, dark steel
   wires; the Black Flight in dark grey with a sheen, plus `black-maria` (Collishaw) and `dixie` (white fin, name).
 - **Rebuild:** from the checkout's root, `~/Coding/aces-sources/tools/pictures/heavy.sh bash
