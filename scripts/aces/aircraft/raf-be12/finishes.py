@@ -43,6 +43,8 @@ spec.loader.exec_module(aeg)
 
 FOLDER = os.path.normpath(os.path.join(SCRIPTS, '..', '..', 'target', 'aces', 'models', 'aircraft', 'raf-be12'))
 SHEETS = os.path.join(os.path.expanduser(os.environ.get('ACES_SOURCES', '~/Coding/aces-sources')), 'raf-be12', 'up')
+MAHOGANY = (44.0, 26.0, 15.0)                   # the airscrew's wood: main shipped (31, 21, 14), near black
+PLIES = 0.5                                     # how much of the painter's light and dark between plies is kept
 GREY = (60.0, 64.0, 66.0)                       # the cowl's paint
 # The part of the fuselage's sheet that holds every metal panel: its left half, its upper five eighths. The panels'
 # picture is that part alone.
@@ -196,6 +198,18 @@ def panels():
                    np.full(part.shape, 140.0), FINISH['panels'])
 
 
+def mahogany():
+    """The airscrew's wood, brought to this aircraft's own colour whatever the AEG's painter draws it in: a dark
+    red-brown varnished mahogany, its plies close in tone, as the B.E.2e replicas' (be2e-replica-a2943-a). The boss's
+    steel plates, which are grey, stay as they are."""
+    path = os.path.join(FOLDER, 'propeller.jpg')
+    a = np.asarray(Image.open(path).convert('RGB')).astype(float)
+    wood = a[..., 0] > 1.4 * a[..., 2]
+    mean = a[wood].mean(0)
+    a[wood] = np.array(MAHOGANY) * (1 + PLIES * (a[wood] - mean) / mean)
+    Image.fromarray(np.clip(a, 0, 255).round().astype(np.uint8)).save(path, quality=92)
+
+
 def cowl():
     """The engine's panels: grey paint on sheet metal, smooth. Clouded faintly and broadly, so that a face laid flat
     beside another shows no seam; no relief at all, which a face-by-face mapping would turn to flecks."""
@@ -342,7 +356,10 @@ def main():
     panels()
     exhaust()
     cover()
+    # the AEG's painter draws the wood; its colour and its finish are this aircraft's own, whatever the AEG's become
+    aeg.FINISH = dict(aeg.FINISH, propeller=(0.75, 1.25, 3.0))
     aeg.propeller([os.path.join(FOLDER, 'propeller.obj')])
+    mahogany()
     total['pieces of the boss centred'] = centre(os.path.join(FOLDER, 'propeller-hub.obj'))
     total = +total
     print(', '.join('%d %s' % (n, what if ' ' in what else what + ' faces') for what, n in sorted(total.items())) or 'the parts have their materials')
