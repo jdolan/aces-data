@@ -361,7 +361,7 @@ def lofted(mesh, material, centre, length, width, height, chart, nose=2.6, tail=
                  np.power(np.clip(1 - np.abs(t) ** tail, 0, 1), 1 / tail))
     f = np.maximum(f, 0.14)
     a = np.linspace(0, 2 * math.pi, 33)
-    ex = 3.0
+    ex = 3.0 if chart == 'gearbox' else 4.5         # the cars are slab-sided, as L 30's at Brussels
     cy = np.sign(np.sin(a)) * np.abs(np.sin(a)) ** (2 / ex)
     cz = -np.sign(np.cos(a)) * np.abs(np.cos(a)) ** (2 / ex)
     X = centre[0] + t[:, None] * length / 2 + 0 * a[None, :]
@@ -690,7 +690,7 @@ def cars_skin(finish):
     rgb = np.broadcast_to(np.array(PAINT, np.float32), (H, W, 3)).copy()
     rgb *= (1 + 0.08 * noise((H, W), (200, 200)) + 0.04 * noise((H, W), (14, 14)))[..., None]
     high = np.zeros((H, W), np.float32)
-    shine = np.full((H, W), 52, np.float32)
+    shine = np.full((H, W), 30, np.float32)
     for name, (x0, y0, w, h, length, girth, windows) in CHARTS.items():
         col, row = np.meshgrid((np.arange(w, dtype=np.float32) + 0.5) / w, (np.arange(h, dtype=np.float32) + 0.5) / h)
         xm, up = col * length, 1.0 - row                  # metres from the stern; from the keel up to the roof
@@ -713,13 +713,13 @@ def cars_skin(finish):
         t *= 1 + 0.25 * rivets
         # the roof: doped fabric over its frames, a little paler
         frame = np.abs((xm / 0.5 + 0.5) % 1 - 0.5) * 0.5
-        t *= 1 + top * (0.10 - 0.08 * near(frame, 2 * px))
+        t *= 1 - top * (0.04 + 0.08 * near(frame, 2 * px))
         hi += 0.4 * top * near(frame, 3 * px)
         # chipped and rubbed paint, and soot toward the stern
         t *= 1 + 0.10 * np.clip(noise((h, w), (26, 40)) - 0.45, 0, 1) * (1 - top)
         t *= 1 - 0.4 * np.clip(1 - col / 0.3, 0, 1) * (0.7 + 0.3 * noise((h, w), (30, 100)))
         part = rgb[y0:y0 + h, x0:x0 + w] * t[..., None]
-        sh = np.full((h, w), 52, np.float32) * (1 - 0.5 * top)
+        sh = np.full((h, w), 30, np.float32) * (1 - 0.5 * top)
         if windows:
             glass = (up > 0.56) & (up < 0.74) & (col > windows[0]) & (col < windows[1])
             glass &= np.abs((xm / 0.9 + 0.5) % 1 - 0.5) > 0.07
