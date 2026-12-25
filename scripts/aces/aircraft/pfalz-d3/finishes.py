@@ -58,7 +58,7 @@ def kind(name, material, faces, lo, hi):
     if name.startswith('aileron'):
         return None
     if n == 68 and y > 1.1 and 1.5 < x < 2.4 and 0.2 < abs(z) < 0.7:
-        return RADIATOR if z < 0 else None                           # the wing's radiator; its gravity tank is painted sheet
+        return EXHAUST if z < 0 else None                           # the wing's radiator; its gravity tank is painted sheet
     if name == 'wheels.obj':
         return RUBBER if n > 1000 else STEEL if n < 100 else None
     if name == 'propeller-hub.obj':
@@ -113,7 +113,7 @@ def kind(name, material, faces, lo, hi):
     return STEEL
 
 
-BOXED = (ALUMINIUM, CASTING, RADIATOR, COPPER, COWL)
+BOXED = (ALUMINIUM, CASTING, RADIATOR, COPPER, COWL, EXHAUST)
 
 # The cowling's rear edge: forward of this, the fuselage's shell is the engine's metal panels. Its sides' edge slants
 # back at the bottom, as the source's black panels did.
