@@ -96,6 +96,15 @@ def write():
              8 + 30 * wall, 200)
 
 
+def emptied(lines, i):
+    """Whether the group that the usemtl at `i` opens has no face left. Comments may stand between it and its
+    faces, as acleather.py's do."""
+    for line in lines[i + 1:]:
+        if line.startswith(('f ', 'usemtl ')):
+            return line.startswith('usemtl ')
+    return True
+
+
 def assign(aircraft, source, name):
     tile = FINISH[name][1]
     total = 0
@@ -123,8 +132,7 @@ def assign(aircraft, source, name):
             kept.append(line)
         if not moved:
             continue
-        kept = [l for i, l in enumerate(kept)                        # no group is left empty
-                if not l.startswith('usemtl ') or (i + 1 < len(kept) and kept[i + 1].startswith('f '))]
+        kept = [l for i, l in enumerate(kept) if not (l.startswith('usemtl ') and emptied(kept, i))]
         while kept and not kept[-1]:
             kept.pop()
         open(path, 'w').write('\n'.join(kept + mapped + ['usemtl materials/' + name] + moved) + '\n')
