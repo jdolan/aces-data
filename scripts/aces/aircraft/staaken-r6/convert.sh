@@ -44,6 +44,8 @@ fi
 "$PYTHON" -I "$HERE/$NAME/metals.py"
 # the three dials grow, and are copied along the source's bare instrument board
 "$PYTHON" -I "$HERE/$NAME/board.py"
+# the cabin lined in plywood of its own, and its windows clear
+"$PYTHON" -I "$HERE/$NAME/cabin.py"
 # the ambient occlusion of what ships, last: whatever writes an OBJ again drops it
 "$PYTHON" -I "$Q/scripts/aces/acocclusion.py" $NAME
 # the wings' and the fittings' .mat are as Jay saved them in the viewer, which the recipe's defaults would change

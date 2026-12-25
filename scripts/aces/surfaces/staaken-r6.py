@@ -36,6 +36,9 @@ def skin(name, cls, **kw):
 # On the surviving AEG G.IV (photos/aeg-g4/AEG_GIV_57418_2011-10-08_Andre_Gerwing_Collection_ID_000008.jpg) the ribs
 # are a line of tape and a gentle rise, no more: softer than the fleet's; and softer again on the tail, whose
 # upright fins and rudders show a relief several times as strongly as a wing does.
+# the ribs show under the polygons only as faint fine lines (photos/staaken-r6/r27-16-nacelle-wheels-wing-underside.jpg):
+# at the common limit of 30 degrees their flanks shade as broad dark bands across the wings
+RIB_LIMIT = 14.0
 RIBS = dict(span='z', mirror=True, spacing=0.45, offset=0.22, scale=0.6)
 TAIL_RIBS = dict(RIBS, scale=0.35)
 

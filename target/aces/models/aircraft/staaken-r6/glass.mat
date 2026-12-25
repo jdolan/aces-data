@@ -2,9 +2,6 @@
 	diffusemap aircraft/staaken-r6/glass
 	roughness 0
 	hardness 3
-	specularity 6
+	specularity 1.5
 	surface "blend_100"
-	{
-		envmap sky
-	}
 }
