@@ -64,6 +64,6 @@ MATERIALS = [
     (r'gun_jacket', dict(hardness=1.5, specularity=2.0)),
     (r'dials', dict(hardness=2.0, specularity=4.0, roughness=0.0)),
     # the conversion's own paints, whose finish it writes
-    (r'tube|cowl|cover|exhaust', dict()),
+    (r'tube|cowl(-.*)?|cover|exhaust', dict()),
     COAMING,
 ]

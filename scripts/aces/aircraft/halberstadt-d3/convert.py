@@ -126,7 +126,7 @@ ROLES = [
     # The radiator in the upper wing's centre section.
     (r'^\[Blinds_Vertical_Stripe_Gray\]$', 'radiator core'),
     (r'^\[Color_003\]\.026$', 'radiator'),
-    # The gravity tank beside it, under the wing's own cloth and paint.
+    # The gravity tank beside it.
     (r'^\[Color_003\]\.027$', 'tank'),
     # The gun, low to starboard of the engine, its breech before the cockpit, and its sight.
     (r'^Fencing_Diamond_Mesh$', 'gun jacket'),
@@ -250,7 +250,8 @@ ROLE = {
     'cowl': ('cowl', None, None),
     'nose': ('cowl', None, None),
     'radiator': ('tube', None, None),
-    'tank': ('wings', 'ribbed', 'upper'),
+    # painted metal, in the camouflage's green as the nose: on the wings' skin it cost them a fifth of their texels
+    'tank': ('cowl', None, None),
     'wire': ('materials/gunsteel', None, None),
     # the interplane struts were steel tube, as the cabane and the undercarriage (Gray and Thetford), not wood
     'strut': ('tube', None, None),
@@ -301,11 +302,14 @@ PAINTS = {
     'tube': ((98, 108, 94), 70, 150, (1.0, 1.5, 2.5)),
     # the metal panels about the engine, the nose plate and the radiator's shell, painted: as dark as the
     # fuselage in the period photographs, and the CL.IV's nose is a dark blue-grey
-    'cowl': ((52, 56, 58), 60, 130, (1.0, 1.5, 2.0)),
+    # the nose's panels were painted as the fuselage, not left bare (the period photographs of Jasta 4's D.IIIs):
+    # the camouflage's green, and the livery althaus's brown
+    'cowl': ((56, 66, 44), 45, 110, (1.0, 1.5, 1.5)),
+    'cowl-althaus': ((70, 62, 58), 45, 110, (1.0, 1.5, 1.5)),       # the liveries recipe's BROWN
     # the wheels' cloth covers, doped
     'cover': ((132, 124, 100), 40, 90, (1.0, 1.0, 1.5)),
     # the exhaust's burnt steel
-    'exhaust': ((40, 34, 31), 30, 80, (1.0, 1.0, 1.5)),
+    'exhaust': ((66, 50, 42), 30, 80, (1.0, 1.0, 1.5)),
 }
 PAINT_TILE = 1.0
 
@@ -534,7 +538,7 @@ def to_game(nodes):
 # The roles whose facets are shaded as one round surface: SketchUp's tubes and the propeller come with a normal
 # to each facet, so a strut shows its sides and the boss its triangles.
 SMOOTH = ('strut', 'strut band', 'strut end', 'cabane', 'undercarriage', 'axle', 'tail strut', 'blade', 'boss',
-          'exhaust', 'coolant pipe', 'tyre', 'skid')
+          'exhaust', 'coolant pipe', 'tyre', 'skid', 'cowl', 'nose', 'decking')
 SMOOTH_ANGLE = 50.0
 
 
@@ -887,8 +891,8 @@ def write_paints(out):
     """The aircraft's own paints: each an even coat, faintly clouded, flat, with a soft sheen."""
     size = 256
     for name, (colour, shine, gloss, finish) in sorted(PAINTS.items()):
-        if name == 'cowl':
-            write_cowl(out, colour, shine, gloss, finish)
+        if name.startswith('cowl'):
+            write_cowl(out, name, colour, shine, gloss, finish)
             continue
         cloud = noise((size, size), 40, 392 + len(name))
         rgb = np.array(colour, float)[None, None] * (1 + 0.015 * cloud[..., None])
@@ -904,7 +908,7 @@ COWL_TILE = 2.0
 COWL_SEAMS_X, COWL_SEAM_Z, FASTENER = (2.10, 2.62, 3.12), 0.40, 0.11
 
 
-def write_cowl(out, colour, shine, gloss, finish):
+def write_cowl(out, name, colour, shine, gloss, finish):
     size = 1024
     cloud = noise((size, size), 60, 399)
     row, col = np.mgrid[0:size, 0:size] + 0.5
@@ -928,7 +932,7 @@ def write_cowl(out, colour, shine, gloss, finish):
     dots = np.maximum(dots, np.clip(2.5 - np.hypot(off(z, COWL_SEAM_Z - 0.018), along) / texel, 0, 1))
     rgb = np.array(colour, float)[None, None] * ((1 + 0.015 * cloud) * (1 - 0.45 * seam) * (1 + 0.25 * dots))[..., None]
     height = -1.2 * seam + 0.8 * dots
-    write_material(out, 'aircraft/%s/' % NAME, 'cowl', rgb, height, shine * (1 + 0.03 * cloud) * (1 - 0.5 * seam), gloss,
+    write_material(out, 'aircraft/%s/' % NAME, name, rgb, height, shine * (1 + 0.03 * cloud) * (1 - 0.5 * seam), gloss,
                    finish)
 
 
@@ -1006,11 +1010,21 @@ def swatch(textures, name, tile, uv):
     return img[y, x]
 
 
+# The ribs' spacing along the span, the surfaces recipe's, and the half-width of a rib's shade.
+RIB_SPACING, UNDER_RIB = 0.30, 0.012
+
+
 def paint(role, p, n, uv, textures):
     """The colour (n, 3) of the texels of a role at places p, facing n, at chart places uv (metres)."""
     finish = ROLE[role][2]
     if isinstance(finish, tuple):
-        return np.array(finish, float)[None].repeat(len(p), 0) * mottle(p, 0.06)[:, None]
+        colour = np.array(finish, float)[None].repeat(len(p), 0) * mottle(p, 0.06)[:, None]
+        if role.endswith(' under'):
+            # the ribs show through a wing's pale underside as lines of shade (the period photographs): one
+            # at each rib of the surfaces recipe, UNDER_RIB metres wide
+            off = np.abs((np.abs(p[:, 1]) + RIB_SPACING / 2) % RIB_SPACING - RIB_SPACING / 2)
+            colour *= (1 - 0.10 * np.exp(-(off / UNDER_RIB) ** 2))[:, None]
+        return colour
     if finish == 'camouflage':
         return camouflage(p) * mottle(p, 0.05)[:, None]
     if finish in ('upper', 'sides'):

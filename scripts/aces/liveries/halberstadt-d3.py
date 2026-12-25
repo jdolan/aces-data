@@ -5,6 +5,7 @@ See aclivery.py; acdetail.py paints and wears them.
   "A" on each side aft of the cross's white field, and the rudder's cross stood on a white octagon. The livery
   repaints the fuselage's skin alone: its camouflage, the fuselage's, the rudder's and the top of the elevator's
   (the aircraft has no fin or tailplane), becomes the brown, and the pale blue beneath stays, as the wings do.
+  The cowl's panels take the brown in a material of their own (SWAPS).
   The letter is drawn as an outline of this recipe's own, a roman capital, and it and the octagon from each
   texel's place on the model: nothing of them is in the clean skin, so nothing of them lies under the default."""
 import numpy as np
@@ -13,7 +14,9 @@ AIRCRAFT = 'halberstadt-d3'
 
 YELLOW = np.array((236, 204, 60), np.float32) / 255
 WHITE = np.array((230, 228, 220), np.float32) / 255             # the conversion's white, the crosses' fields
-BROWN = (80, 62, 50)                                            # Althaus's dark brown
+# Althaus's dark brown: a grey umber, as his profile is painted, which the sun warms. The conversion's
+# cowl-althaus (convert.py's PAINTS) is the same paint.
+BROWN = (70, 62, 58)
 
 # The rudder's cross, in the OBJ's axes: its middle, and half the white octagon about it across its flats. The
 # cross is 0.36 m by 0.42 m, and the rudder ends 0.03 m aft of the octagon.
@@ -90,12 +93,18 @@ def octagon(at, half):
 
 LIVERIES = {
     'althaus': {'fuselage': [
-        # the green and the rust brown are as light as one another, so what the brown keeps is the cloth's
-        # mottle, not the blotches
-        dict(op='fill', to=BROWN, select=camouflage),
+        # one even paint: nothing of the camouflage's light and dark is kept
+        dict(op='fill', to=BROWN, contrast=0, select=camouflage),
         dict(op='draw', draw=octagon(RUDDER_CROSS, OCTAGON), select=not_black),
         dict(op='draw', draw=letter(A, LETTER_X, LETTER_Y, LETTER_HEIGHT)),
     ]},
+}
+
+# The materials a livery swaps that are no skin of the detail recipe, each for its `<material>-<livery>`: the
+# cowl's panels are a paint of the conversion's own. acdetail.py writes a .skin from the LIVERIES' skins alone,
+# so the conversion adds these lines after it (convert.sh).
+SWAPS = {
+    'althaus': ['cowl'],
 }
 
 # What each livery is, for its <livery>.skin.
