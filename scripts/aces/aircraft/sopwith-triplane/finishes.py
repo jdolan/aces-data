@@ -172,10 +172,9 @@ def skins():
 
 def propeller(path):
     """The airscrew, which wore a photograph of one, blotched orange, with red tips, and whose faces' texture
-    coordinates were scattered over that sheet: each face is laid flat on the airscrew's disc, what faces ahead
-    on one half of a picture of its own and what faces aft on the other, the blades' length up the picture.
-    aeg.propeller() paints it from where each texel is on the blade (its plies and its boss's plate), and the
-    varnish warms that to mahogany. Faces already laid so are left."""
+    coordinates were scattered over that sheet: it takes a picture of its own, laid by depth and by the blades'
+    length. aeg.propeller() paints it from where each texel is in the blade (its plies and its boss's plates),
+    and the varnish warms that to mahogany. Faces already laid so are left."""
     body, rest = rewood.read_obj(path)
     v = np.array([[float(a) for a in l.split()[1:4]] for l in body if l.startswith('v ')])
     vt = np.array([[float(a) for a in l.split()[1:3]] for l in body if l.startswith('vt ')])
@@ -187,21 +186,24 @@ def propeller(path):
             mine.append((k, [c.split('/') for c in line.split()[1:]]))
     points = v[sorted({int(c[0]) - 1 for _, corners in mine for c in corners})]
     reach = np.abs(points).max(0) * 1.04
-    # which face of the blade a face is of: ahead of the blade's middle there, or aft of it. The faces' winding
-    # doesn't say: by it, faces of both sides fell on the same texels, and the plies showed as shards.
-    cell = lambda q: (np.clip(((q[..., 1] / reach[1] + 1) * 60).astype(int), 0, 119),
-                      np.clip(((q[..., 2] / reach[2] + 1) * 8).astype(int), 0, 15))
-    total, count = np.zeros((120, 16)), np.zeros((120, 16))
-    np.add.at(total, cell(points), points[:, 0])
-    np.add.at(count, cell(points), 1)
-    near = ndimage.distance_transform_edt(count == 0, return_distances=False, return_indices=True)
-    middle = (total / np.maximum(count, 1))[near[0], near[1]]
+    low, high = points[:, 0].min() - 0.002, points[:, 0].max() + 0.002
+    # Where a face goes on the picture: across it by its depth along the airscrew's axis, up it by its place along
+    # the blades. The plies are slices of that depth, so whatever lies at one depth wears one ply, on either face
+    # of the blade and however the source's faces overlap: laid flat on the disc instead, a face took the ply of
+    # its neighbour on the blade's other side, and the blade broke into shards. The boss's plates face along the
+    # axis and would be laid on a line: they lie flat, fore and aft, beside the blades.
+    PLATE, SPAN = 0.1, 0.12                                  # the plates' reach, in metres and of the picture
     fresh, laid, same = [], [], True
     for _, corners in mine:
         q = v[[int(c[0]) - 1 for c in corners]]
-        side = 0.05 if q[:, 0].mean() >= middle[cell(q.mean(0))] else 0.55
+        n = np.cross(q[1] - q[0], q[2] - q[0])
+        n /= max(np.linalg.norm(n), 1e-12)
+        plate = abs(n[0]) > 0.7 and np.hypot(q[:, 1], q[:, 2]).max() < PLATE
         for c, one in zip(corners, q):
-            uv = (side + 0.4 * (one[2] / reach[2] + 1) / 2, (one[1] / reach[1] + 1) / 2)
+            if plate:
+                uv = (0.8 + one[2] / PLATE * SPAN, (0.25 if n[0] > 0 else 0.75) + one[1] / PLATE * SPAN)
+            else:
+                uv = (0.03 + 0.5 * (one[0] - low) / (high - low), 0.02 + 0.96 * (one[1] / reach[1] + 1) / 2)
             same = same and material == M + 'airscrew' and np.abs(vt[int(c[1]) - 1] - uv).max() < 2e-5
             fresh.append('vt %.5f %.5f' % uv)
             c[1] = str(len(vt) + len(fresh))
@@ -220,36 +222,21 @@ def propeller(path):
     faces_of, write = aeg.faces_of, aeg.write_material
     aeg.faces_of = lambda file, name, scale=1.0: faces_of(file, 'airscrew', scale)
     aeg.write_material = lambda folder, prefix, name, *more: write(folder, prefix, 'airscrew', *more)
-    # each texel's place is known from the layout, and its depth from the blade as a section at each station along
-    # it: the chord's line (a fit through that station's points), and a parabola of the blade's thickness either
-    # side of it. Read from the faces that cover a texel, a stray inner face shows as a shard of another ply; read
-    # from the points' own heights, smoothed, the plies' edges swirl like marble. So the edges of the plies run
-    # in fair curves along the blade, as a laminated airscrew's do.
-    rows = 120
-    row = np.clip(((points[:, 1] / reach[1] + 1) * rows / 2).astype(int), 0, rows - 1)
-    section = np.full((rows, 6), np.nan)                    # level, slope, top, bottom, the chord's middle, its half
-    for k in range(rows):
-        q = points[row == k]
-        if len(q) >= 8 and np.ptp(q[:, 2]) > 0.01:
-            slope, level = np.polyfit(q[:, 2], q[:, 0], 1)
-            left = q[:, 0] - (level + slope * q[:, 2])
-            section[k] = (level, slope, left.max(), left.min(), (q[:, 2].max() + q[:, 2].min()) / 2,
-                          np.ptp(q[:, 2]) / 2)
-    known = ~np.isnan(section[:, 0])
-    section = np.stack([ndimage.gaussian_filter1d(np.interp(np.arange(rows), np.flatnonzero(known), s[known]), 2.5)
-                        for s in section.T], 1)
     raster = aeg.raster
 
     def placed(size, uvs, places):
+        """Each texel's place, from the layout alone: its depth and its place along the blade, and for the grain
+        its depth again as its place across, so that the fibres run along the blade."""
         pos, nrm = raster(size, uvs, places)
         y, x = (np.mgrid[0:size, 0:size] + 0.5) / size
-        back = x >= 0.5
-        up = ((1 - y) * 2 - 1) * reach[1]
-        across = (((x - np.where(back, 0.55, 0.05)) / 0.4) * 2 - 1) * reach[2]
-        at = np.clip((up / reach[1] + 1) * rows / 2 - 0.5, 0, rows - 1)
-        level, slope, top, bottom, mid, half = (np.interp(at, np.arange(rows), s) for s in section.T)
-        swell = np.clip(1 - ((across - mid) / np.maximum(half, 1e-4)) ** 2, 0, 1)
-        depth = level + slope * across + np.where(back, bottom, top) * swell
+        depth = low + (x - 0.03) / 0.5 * (high - low)
+        up = ((1 - y - 0.02) / 0.96 * 2 - 1) * reach[1]
+        across = depth * 3
+        for middle, at in ((0.25, high), (0.75, low)):
+            here = (np.abs(x - 0.8) <= SPAN * 1.1) & (np.abs(1 - y - middle) <= SPAN * 1.1)
+            depth = np.where(here, at, depth)
+            up = np.where(here, (1 - y - middle) / SPAN * PLATE, up)
+            across = np.where(here, (x - 0.8) / SPAN * PLATE, across)
         return np.dstack((depth, up, across)), nrm
 
     aeg.raster = placed
