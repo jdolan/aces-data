@@ -9,7 +9,7 @@ AIRCRAFT = 'raf-se5a'
 
 ENGINE = dict(hub=(2.45, 0.1, 0.0), radius=0.55, rotary=False, weep=1.2)
 # The pipes' open ends, under the cockpit, and their manifolds' hot ends, each side.
-EXHAUSTS = [dict(at=(-0.22, 0.28, 0.36), length=1.6, spread=0.05, widen=0.09, drop=0.06, side=0.25, amount=1.6)]
+EXHAUSTS = [dict(at=(-0.22, 0.28, 0.36), length=1.6, spread=0.05, widen=0.09, drop=0.06, side=0.25, amount=0.8)]
 PORTS = [dict(at=(2.5, 0.33, 0.36), reach=0.7)]
 COCKPITS = [dict(at=(0.3, 0.45, 0.0), radius=0.55)]
 WALKWAYS = [((0.3, -0.45, 0.35), (1.5, 0.05, 1.0))]
