@@ -31,10 +31,9 @@ PLACES = [
     ('observer gun', lambda c, lo, hi, n: c in ('#2a2e2c', '#5f3a22') and _mid(lo, hi)[2] > 1.7
      and abs(_mid(lo, hi)[1]) < 0.25),
     ('tub', lambda c, lo, hi, n: c == '#121012' and (hi - lo)[0] > 3),          # the cockpits' inside
-    # the bombs on their racks under the lower wing, the markings' black: small boxes, where a marking is flat
-    # and larger (a cross on a wing that slopes is some centimetres deep, so the test is of its shape)
-    ('strut', lambda c, lo, hi, n: c == '#121012' and (hi - lo).max() < 0.7
-     and (hi - lo).min() > 0.3 * (hi - lo).max()),
+    # the bombs on their racks under the lower wing, the markings' black: 24 pieces of 108 triangles, each
+    # 0.31 m long, 0.13 high and 0.035 across. (A test of thickness alone takes the crosses too: the wings slope.)
+    ('strut', lambda c, lo, hi, n: c == '#121012' and n == 108 and (hi - lo).max() < 0.4),
 ]
 GUNS = [('nose', lambda mid: mid[0] > 2.5), ('rear', lambda mid: mid[0] <= 2.5)]
 

@@ -22,13 +22,12 @@
  },
  "texture": {
   "classes": {
-   "linen": 0.5484,
-   "steel": 0.0006
+   "linen": 0.549
   },
   "default": {
    "gloss_median": 14.5,
    "spec_mean": 0.101
   },
-  "specularity": 2.75
+  "specularity": 1.75
  }
 }
