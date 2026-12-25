@@ -9,10 +9,12 @@ AIRCRAFT = 'fokker-e3'
 
 globals().update(places(AIRCRAFT, rotary=True))
 PATCHES = 2
+FADE_AMOUNT = 0.15          # the dope's bleaching, which came out in clouds on the wings' tops
+WEAR = 0.5
 OIL = 0.3
 
 SKINS = {
-    'texture': dict(classes=from_surfaces(*FG), grime=0.5),       # the cockpit's grime stays as it was
+    'texture': dict(classes=from_surfaces(*FG), grime=0.15),       # the cockpit's grime stays as it was
     'interior': dict(classes=from_surfaces(), positional=False),
     'coaming': COAMING,
 }
