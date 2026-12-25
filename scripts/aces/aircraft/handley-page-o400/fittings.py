@@ -174,15 +174,13 @@ def pipes(obj):
 
 
 def paint_exhaust():
-    """Steel pipe that has run hot: rust brown, scaled, darker in patches, dull. A tile of 25 cm."""
+    """Steel pipe that has run hot: one even, dark grey-brown, dull, with no patches (patches and scale on a tile that
+    repeats round a thin pipe read as wicker). A tile of 25 cm."""
     n = 256
-    tile = lambda scale, seed: noise((n, n), scale, seed)
-    broad, scale, fine = tile(40, 3401), tile(9, 3402), tile(2.5, 3403)
-    tone = 1 + 0.16 * broad + 0.12 * scale + 0.05 * fine
-    burnt = np.clip(0.5 + 0.9 * broad, 0, 1)[..., None]
-    colour = (np.array((74.0, 46.0, 30.0)) * (1 - burnt) + np.array((52.0, 38.0, 31.0)) * burnt) * tone[..., None]
-    shine = 16 * (1 + 0.15 * scale)
-    write_material(FOLDER, M, 'exhaust', colour, 0.5 * scale + 0.2 * fine, np.dstack((shine,) * 3), 60, (1.5, 1.0, 1.0))
+    fine = noise((n, n), 2.5, 3403)
+    colour = np.array((47.0, 41.0, 37.0)) * (1 + 0.03 * fine)[..., None]
+    shine = np.full((n, n), 14.0)
+    write_material(FOLDER, M, 'exhaust', colour, 0.12 * fine, np.dstack((shine,) * 3), 60, (1.5, 1.0, 1.0))
     with open(os.path.join(FOLDER, 'exhaust.mat'), 'w') as f:
         f.write('{\n\tdiffusemap %sexhaust\n\troughness 1.5\n\thardness 1\n\tspecularity 1\n\tnormalmap %sexhaust_norm\n'
                 '\tspecularmap %sexhaust_spec\n}\n' % (M, M, M))
