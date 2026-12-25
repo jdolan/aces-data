@@ -12,15 +12,20 @@
  },
  "texture": {
   "classes": {
-   "lacquer": 0.1229,
-   "linen": 0.2675,
-   "paint": 0.0033,
-   "steel": 0.0027,
-   "wood": 0.0121
+   "aluminium": 0.0,
+   "lacquer": 0.1177,
+   "linen": 0.2511,
+   "paint": 0.0011,
+   "steel": 0.0023,
+   "wood": 0.0107
   },
   "default": {
-   "gloss_median": 15.4,
-   "spec_mean": 0.192
+   "gloss_median": 15.5,
+   "spec_mean": 0.196
+  },
+  "serenissima": {
+   "gloss_median": 15.5,
+   "spec_mean": 0.196
   },
   "specularity": 3.25
  }
