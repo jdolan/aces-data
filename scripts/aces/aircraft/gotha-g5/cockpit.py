@@ -111,6 +111,13 @@ def paint_seat():
     save('seat', colour, height, shine, 150, (1.0, 1.5, 1.5))
 
 
+def paint_coaming():
+    """The cockpits' padded rims: plain dark leather, where a black and white speckle read as gravel. Its faces tile the
+    picture many times over, so it is plain."""
+    colour, height, shine = plain((512, 512), LEATHER, 4401, 40)
+    save('coaming', colour, height, shine, 110, (1.0, 1.0, 1.25))
+
+
 def draw_dial(q, radius, low, high, step, minor, name, unit, fmt='%d', rest=0.0):
     """A round face, white on black, twice the size it is used at: an arc of 270 degrees, the needle at `rest`."""
     q *= 2
@@ -340,6 +347,7 @@ def main():
     paint_interior()
     paint_panel()
     paint_seat()
+    paint_coaming()
     paint_dials()
     model = Model(os.path.join(FOLDER, 'gotha-g5.obj'))
     print('padding: %d faces laid on the leather' % padding(model))
