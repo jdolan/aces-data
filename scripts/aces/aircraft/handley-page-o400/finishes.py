@@ -9,7 +9,8 @@ along their tops, its undercarriage near white. Here each part takes what it is 
   both nacelles on one chart, mirrored; their ends from ahead and behind. Painted sheet metal, in panels, with rivets.
 - the radiators in the nacelles' fronts: the shared honeycomb. The slots that the exhausts leave by: soot, in nacelle.
 - the struts and the tail skid: the shared spruce, its grain along each one.
-- the undercarriage's legs and the exhaust pipes: the shared engine metal. The propellers' bosses wear it too.
+- the undercarriage's legs: the shared blued steel, dark and smooth, as painted steel is. The exhaust pipes and the
+  propellers' bosses: the shared cast metal.
 - the tyres: the shared rubber, all the way round.
 - the propellers: propeller, laminated mahogany, its grain along each blade.
 
@@ -29,13 +30,13 @@ from wartime import Obj, FOLDER, M, ridge
 from acmaps import noise, write_material
 
 SKIN = M + 'texture'
-SPRUCE, ENGINE, STEEL, RUBBER, RADIATOR = 'woods/spruce', 'materials/engine', 'materials/steel', 'materials/rubber', \
-    'materials/radiator'
+SPRUCE, GUNSTEEL, CASTING, RUBBER, RADIATOR = 'woods/spruce', 'materials/gunsteel', 'materials/casting', \
+    'materials/rubber', 'materials/radiator'
 # the metres that one repeat of each shared picture covers (woods.py's TILE_CM, materials.py's FINISH)
-TILE = {SPRUCE: (1.6, 1.6), ENGINE: (0.5, 0.5), STEEL: (0.15, 0.15), RUBBER: (0.2, 0.2), RADIATOR: (0.098, 0.097)}
+TILE = {SPRUCE: (1.6, 1.6), GUNSTEEL: (0.25, 0.25), CASTING: (0.25, 0.25), RUBBER: (0.2, 0.2), RADIATOR: (0.098, 0.097)}
 
 # the source's parts that are rods, and what each is made of
-RODS = (('montants', SPRUCE), ('pate', SPRUCE), ('essieus', ENGINE), ('echappe', ENGINE), ('bol', ENGINE))
+RODS = (('montants', SPRUCE), ('pate', SPRUCE), ('essieus', GUNSTEEL), ('echappe', CASTING), ('bol', CASTING))
 
 # A nacelle: its axis, in metres out from the centre line and up; where its chart begins, along; the texels to a metre.
 AXIS = (2.38, -0.065)
@@ -358,7 +359,10 @@ def main():
         # the nacelles, the radiators in their fronts, and the slots in their sides
         near = lambda p: p[:, 0].min() > 3.8 and 1.9 < np.abs(p[:, 2]).mean() < 2.9 and -0.8 < p[:, 1].mean() < 0.7
         nacelle = obj.groups.setdefault(M + 'nacelle', [])
-        nacelle += take(obj, at, lambda parts, p, n: 'moteurs' in parts and near(p))
+        # (a face keeps no coordinate of the old sheet, which might lie where the slots' soot is)
+        nowhere = obj.texture((0.0, 1.0))
+        nacelle += [[(v, nowhere, n) for v, t, n in face]
+                    for face in take(obj, at, lambda parts, p, n: 'moteurs' in parts and near(p))]
         lay_flat(obj, take(obj, at, lambda parts, p, n: named(parts, 'trous') and near(p) and n[0] > 0.9
                            and p[:, 0].min() > 6.7), RADIATOR, (2, 1))
         slots = take(obj, at, lambda parts, p, n: named(parts, 'trous') and near(p))

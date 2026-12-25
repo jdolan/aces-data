@@ -442,7 +442,6 @@ def paint_hull():
     gloss = np.empty((SIZE, SIZE), np.float32)
     cloud = noise((SIZE, SIZE), 60, rng_seed).astype(np.float32)
     mottle = noise((SIZE, SIZE), 14, rng_seed + 1).astype(np.float32)
-    streak = noise((SIZE, SIZE), (3, 70), rng_seed + 2).astype(np.float32)
     weave = noise((SIZE, SIZE), 1.6, rng_seed + 3).astype(np.float32)
     linen = np.array((67.0, 64.0, 50.0), np.float32)            # PC10, as the wings wear it
     ply = np.array((62.0, 59.0, 45.0), np.float32)
@@ -460,10 +459,14 @@ def paint_hull():
         area = (slice(y0 - G // 2, y0 + h + G // 2), slice(0, SIZE))
         side = name.endswith('left') or name.endswith('right')
         wooden = np.clip((along - PLY) / 0.01, 0, 1)             # plywood forward, linen aft
-        tone = 1 + 0.045 * cloud[area] + 0.03 * mottle[area] + 0.02 * streak[area]
+        # the clouding by where a place is on the fuselage, not in the picture, so that it runs on across the charts
+        face = {'left': 0, 'right': 0, 'top': 700, 'under': 1400}[name.split('-')[1]]
+        here = (np.clip(((across + 2.0) * 148).astype(int) + face, 0, SIZE - 1),
+                np.clip(((along + 10.0) * 148).astype(int), 0, SIZE - 1))
+        tone = 1 + 0.045 * cloud[here] + 0.03 * mottle[here]
         c = (linen[None, None] * (1 - wooden[..., None]) + ply[None, None] * wooden[..., None]) * tone[..., None]
         z = 0.03 * weave[area] * (1 - wooden)
-        s = 25 + 9 * wooden + 2.5 * cloud[area]
+        s = 25 + 9 * wooden + 2.5 * cloud[here]
         g = 72 + 30 * wooden
         fabric = 1 - wooden
 
@@ -485,7 +488,7 @@ def paint_hull():
                 d = across - (low + (up - low) * part)
                 z += 0.7 * ridge(d, 0.014) * fabric * (along < 2.0)
             grime = np.clip(1 - (across - low) / 0.45, 0, 1) ** 2
-            c *= (1 - 0.22 * grime * (0.7 + 0.3 * np.clip(streak[area], -1, 1)))[..., None]
+            c *= (1 - 0.22 * grime * (0.7 + 0.3 * np.clip(mottle[here], -1, 1)))[..., None]
             x, y, r = ROUNDEL
             d = np.hypot(along - x, across - y)
             for radius, paint in ((r, BLUE), (r * 0.62, WHITE), (r * 0.30, RED)):
@@ -502,7 +505,7 @@ def paint_hull():
             z -= 0.45 * lace                                     # the seam along the middle, laced
             c *= (1 - 0.18 * lace)[..., None]
             if name.endswith('under'):
-                oil = np.clip(0.5 + 0.5 * streak[area], 0, 1) * np.clip((along + 2.0) / 6.0, 0.25, 1)
+                oil = np.clip(0.5 + 0.5 * cloud[here], 0, 1) * np.clip((along + 2.0) / 6.0, 0.25, 1)
                 c *= (1 - 0.2 * oil)[..., None]
                 s = s + 6 * oil
         colour[area], height[area], shine[area], gloss[area] = c, z, s, g
