@@ -70,7 +70,7 @@ TEXTURES = {
 MATERIALS = [
     (r'(albd2_f|albd2_w)(-[A-Za-z0-9_-]+)?', dict(hardness=2.0, specularity=1.5)),     # and their liveries'
     (r'albintwalls|wood2', dict(hardness=2.0, specularity=1.5)),
-    (r'greygreen|exhaust', {}),                       # finishes.py's own paints: their .mat files are left alone
+    (r'greygreen|exhaust|cylinder|crankcase', {}),    # finishes.py's and engine.py's own: their .mat files are left alone
     (r'spandau', dict(hardness=3.0, specularity=2.5)),
     (r'gunbarrelholes', dict(hardness=2.5, specularity=2.0, roughness=0.0)),
     (r'.*glass.*', dict(hardness=3.0, specularity=6.0, roughness=0.0)),

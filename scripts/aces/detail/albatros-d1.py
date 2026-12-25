@@ -24,7 +24,8 @@ SKINS = {
     # Albatros D.Va's is. The propeller the same: as lacquer its blade speckled white.
     # No repair patches on it: a patch is doped linen, and on the plywood each one stood as a faint pale rectangle.
     'albd2_f': dict(classes=from_surfaces(('wood', dict(surf='plywood')), ('wood', dict(surf='prop'))), patches=0),
-    'albd2_w': dict(classes=from_surfaces()),
+    # the wings' linen hardly worn: at the recipe's wear its pale blotches clouded the undersides' blue from below
+    'albd2_w': dict(classes=from_surfaces(), wear=0.25, scratches=0.3),
     'albintwalls': dict(classes=from_surfaces(), positional=False),
     'wood2': dict(classes=from_surfaces(), positional=False),
     'spandau': dict(classes=['blued'], positional=False),

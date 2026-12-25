@@ -35,9 +35,10 @@ PLATES = ((722, 842, 803, 873), (722, 969, 803, 998), (788, 876, 818, 915), (766
           (722, 1287, 808, 1378))
 ALUMINIUM = 0.6                     # how far the cockpit's palest bare metal is darkened
 BLUE = (166, 190, 200)              # the undersides' pale blue
-COAT = 0.85                         # how much of the underside is the even coat, the rest the source's own surface
+COAT = 0.95                         # how much of the underside is the even coat, the rest the source's own surface
 SHIFT = 50                          # how far apart two colours are that the coat still makes one, of 255
 BAY = 30                            # texels: broader than a painted stripe, narrower than a field of colour
+STAIN = (1020, 1935, 1290, 2048)     # the speckled stain under the elevator's rear centre, in the sheet's texels
 SMEAR = 60                          # texels: the breadth of the underside's grey smears
 
 
@@ -98,6 +99,21 @@ def main():
         plates(rgb)
         for (x0, y0, x1, y1), under in CLOTH:
             rgb[y0:y1, x0:x1] = fields(rgb[y0:y1, x0:x1], under)
+        # the source's rust-brown and black speckle at the elevator's rear centre, underneath: the coat laid over
+        # it. (Tried over all the undersides, by colour: it ate the crosses' edges.)
+        x0, y0, x1, y1 = STAIN
+        wide = rgb[y0:y1, x0 - 160:x1 + 160].astype(np.float32)
+        cloth = np.abs(wide - np.array(GROUND)).max(-1) > 5
+        cloth = ndimage.binary_fill_holes(ndimage.binary_closing(cloth, iterations=4))      # its black specks too
+        beside = cloth.copy()
+        beside[:, 160:-160] = False
+        if beside.sum() > 100:
+            coat = np.median(wide[beside], axis=0)          # the coat beside the stain, in the same rows
+            stain = cloth & (np.abs(wide - coat).max(-1) > 8)
+            stain[:, :160] = stain[:, -160:] = False
+            w = ndimage.gaussian_filter(ndimage.binary_dilation(stain, iterations=4).astype(np.float32), 2) * cloth
+            wide = wide * (1 - w[..., None]) + coat * w[..., None]
+            rgb[y0:y1, x0 - 160:x1 + 160] = np.round(wide).astype(np.uint8)
         Image.fromarray(rgb).save(os.path.join(UP, name + '_clean.png'))
         print(name)
 

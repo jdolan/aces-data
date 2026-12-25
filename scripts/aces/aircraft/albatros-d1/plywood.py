@@ -50,6 +50,11 @@ LEATHER = (92, 50, 38)
 ROLL = 26
 # the cockpit's opening and its rim, whose dark leather is no stain
 RIM = (1140, 1040, 1420, 1350)
+# the engine's bay in the nose's top, in the OBJ's metres: along x, and across z; its shadow; and the box of the sheet
+# where the source drew the exhaust stubs' holes
+BAY = ((2.50, 3.53), (-0.094, 0.082))
+SHADOW = (24, 26, 24)
+STUBS = (1655, 1240, 1905, 1310)
 # the default's crosses with their white fields, in the upscale's 2048 texels from its top left: the fuselage's two,
 # and the two on the fin and rudder
 CROSSES = ((578, 818, 778, 1020), (578, 1374, 778, 1573), (52, 1086, 272, 1301), (280, 1714, 497, 1930))
@@ -235,6 +240,55 @@ def repaint(out, name):
     return out
 
 
+def opening(obj):
+    """Where the engine's bay lies on the sheet: the texels of the nose's top whose place is under the cylinders. The
+    nose is a closed skin, and the engine stands through it; the source drew a pit there, black with pale rims."""
+    lines = open(obj).read().split('\n')
+    v = np.array([[float(a) for a in l.split()[1:4]] for l in lines if l.startswith('v ')])
+    vt = np.array([[float(a) for a in l.split()[1:3]] for l in lines if l.startswith('vt ')])
+    mask, material = np.zeros((2048, 2048), bool), None
+    (x0, x1), (z0, z1) = BAY
+    for l in lines:
+        if l.startswith('usemtl '):
+            material = l.split()[1].split('/')[-1]
+        elif l.startswith('f ') and material == 'albd2_f':
+            corners = [c.split('/') for c in l.split()[1:]]
+            p = v[[int(c[0]) - 1 for c in corners]]
+            if not (p[:, 1].min() > 0.38 and abs(p[:, 2]).max() < 0.25 and p[:, 0].max() > x0 and p[:, 0].min() < x1):
+                continue
+            uv = vt[[int(c[1]) - 1 for c in corners]] * (2048, -2048) + (0, 2048)
+            for k in range(1, len(corners) - 1):
+                t, q = uv[[0, k, k + 1]], p[[0, k, k + 1]]
+                lo, hi = np.floor(t.min(0)).astype(int), np.ceil(t.max(0)).astype(int)
+                ys, xs = np.mgrid[lo[1]:hi[1] + 1, lo[0]:hi[0] + 1]
+                m = np.array([[t[1][0] - t[0][0], t[2][0] - t[0][0]], [t[1][1] - t[0][1], t[2][1] - t[0][1]]])
+                if abs(np.linalg.det(m)) < 1e-9:
+                    continue
+                w = np.linalg.solve(m, np.stack((xs.ravel() + 0.5 - t[0][0], ys.ravel() + 0.5 - t[0][1])))
+                inside = (w[0] >= -0.01) & (w[1] >= -0.01) & (w[0] + w[1] <= 1.01)
+                place = q[0] + np.outer(w[0], q[1] - q[0]) + np.outer(w[1], q[2] - q[0])
+                under = inside & (place[:, 0] > x0) & (place[:, 0] < x1) & (place[:, 2] > z0) & (place[:, 2] < z1)
+                mask[np.clip(ys.ravel()[under], 0, 2047), np.clip(xs.ravel()[under], 0, 2047)] = True
+    return mask
+
+
+def bay(out):
+    """The engine's bay painted as an opening in shadow, one even dark, where the source drew a black pit with
+    white rings in it that showed between the cylinders as marbling; and the holes that it drew for the exhaust's
+    stubs on the starboard panel painted over in the panel's own grey-green, for the stubs pass above it now."""
+    x0, y0, x1, y1 = STUBS
+    box = out[y0:y1, x0:x1]
+    lum = box @ np.array((0.299, 0.587, 0.114), np.float32)
+    dark = (lum < 0.3) & ~ndimage.binary_dilation(OPENING, iterations=4)[y0:y1, x0:x1]
+    if dark.any():
+        plain = ~ndimage.binary_dilation(lum < 0.3, iterations=8) & ~OPENING[y0:y1, x0:x1]
+        paint = np.median(box[plain], axis=0)
+        over = ndimage.gaussian_filter(ndimage.binary_dilation(dark, iterations=6).astype(np.float32), 1.5)[..., None]
+        out[y0:y1, x0:x1] = box * (1 - over) + paint * over
+    soft = ndimage.gaussian_filter(OPENING.astype(np.float32), 1.2)[..., None]
+    return out * (1 - soft) + np.array(SHADOW, np.float32) / 255 * soft
+
+
 def ramp(x, a, b):
     return np.clip((x - a) / (b - a), 0, 1)
 
@@ -242,6 +296,8 @@ def ramp(x, a, b):
 FIGURE = figure(2048)
 RUDDER = island(os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(
     os.path.abspath(__file__)))))), 'target/aces/models/aircraft/albatros-d1/rudder.obj'))
+OPENING = opening(os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(
+    os.path.abspath(__file__)))))), 'target/aces/models/aircraft/albatros-d1/albatros-d1.obj'))
 for name in SHEETS:
     img = np.asarray(Image.open(os.path.join(UP, name + '.png')).convert('RGB'), np.float32) / 255
     r, g, b = img[..., 0], img[..., 1], img[..., 2]
@@ -302,6 +358,7 @@ for name in SHEETS:
         out = out * (1 - over) + fresh * over
     out = rim(out, img)
     out = repaint(out, name)
+    out = bay(out)
     out = np.round(np.clip(out, 0, 1) * 255).astype(np.uint8)
     Image.fromarray(out).save(os.path.join(UP, name + '_varnished.png'))
     if name == SHEETS[0]:
