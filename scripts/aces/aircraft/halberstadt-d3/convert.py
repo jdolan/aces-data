@@ -347,12 +347,12 @@ DIAL_SIZE = 256
 # SketchUp's swatches that are laid by place, at a tile of the given metres.
 SWATCHES = {'radiator': ('Diffuse Texture.010.jpg', 0.08), 'spring': ('Diffuse Texture.008.jpg', 0.025)}
 
-# Where the pilot sits (aircraft.json's first seat) and the eye, which is 0.41 m aft of the seat and
-# 0.865 m above it, as the other aircraft's are. The seat is raised, as the D.II's and D.III's were, so
-# that the pilot's head stands in the cut-out of the upper wing's centre section, his eyes about level
-# with the wing, and he sits on the seat's pan.
-EYE = (1.14, 0.0, 1.06)
-SEAT = (EYE[0] + 0.41, EYE[1], EYE[2] - 0.865)
+# Where the pilot sits, aircraft.json's first seat. It is raised, as the D.II's and D.III's were, so that the
+# pilot's head stands in the cut-out of the upper wing's centre section and he sits on the seat's pan.
+SEAT = (1.55, 0.0, 0.195)
+# The eye is 0.41 m aft of the seat, and 0.745 m above it, 0.12 m lower than the head's own: from the head's
+# height the upper wing lay across the horizon and hid it, and the tachometer was the only dial in sight.
+EYE = (1.14, 0.0, 0.94)
 
 # ---------------------------------------------------------------------------------------------------
 # The FBX

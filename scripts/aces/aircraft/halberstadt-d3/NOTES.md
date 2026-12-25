@@ -12,8 +12,6 @@
   not run a single step alone after it but acocclusion last: whatever writes an OBJ again drops the occlusion. Do not
   edit a recipe while it runs (it failed twice so). The rebuild-twice proof was never run by me (skipped that night).
 - **Left to do**, worst first:
-  1. Pilot's view: the eye is level with the upper wing, which fills the horizon; only the tachometer is in frame.
-     Jay's decision (`aircraft.json`, the eye); I did not move it.
   2. Gun breech flat black: the shared `materials/gunsteel`. Stays, by the Orchestrator's word.
   3. Exhaust runs aft along the side where most photographs show a vertical stack: the model's shape. Stays.
   4. Aileron's trailing edge stands above the wing's: the model's; kept (German ailerons were often so; no drawing).
