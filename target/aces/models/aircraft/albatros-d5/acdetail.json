@@ -86,7 +86,7 @@
    "steel": 0.0034
   },
   "default": {
-   "gloss_median": 12.4,
+   "gloss_median": 12.3,
    "spec_mean": 0.103
   },
   "specularity": 2.5

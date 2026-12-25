@@ -8,6 +8,8 @@ Reads the two wing skins' upscales in albatros-d5a/up/ and writes each beside it
 surfaces recipe takes for the wings' diffuse maps. Each tape is a short run of the tape's blue along a row of the
 skin: it is filled from the lozenge on either side of it, and a little of the tape left over that. The tape along a
 wing's edge, a long run, is left as it is. The relief's ribs are still found from the source's own tapes.
+The wings' crosses, whose edges the upscale left ragged, are cut again: each one's black and its white border are
+smoothed as shapes and laid back with a clean edge.
 Run with Python's -I. A rerun writes the same bytes.
 """
 import os, sys
@@ -21,6 +23,34 @@ TAPE = (114, 169, 185)          # the tapes' blue
 NEAR = 34                       # how far from it a texel may be, in 0..255
 WIDEST = 48                     # texels at 4096: a longer run is an edge's tape, or the skin's ground
 LEFT = 0.16                     # how much of the tape stays
+# each skin's crosses, as boxes in its 4096 texels
+CROSSES = dict(left=[(600, 110, 1620, 1110), (1620, 3300, 2330, 4010)],
+               right=[(2160, 50, 3170, 1050), (490, 3310, 1200, 4010)])
+BLACK, WHITE = (44, 42, 40), (226, 224, 216)
+SMOOTH = 5.0                    # texels: how far an edge's raggedness is smoothed away
+
+
+def recut(rgb, box):
+    """One cross, its black and its border cut again with clean edges."""
+    x0, y0, x1, y1 = box
+    part = rgb[y0:y1, x0:x1]
+    lum, sat = part.mean(-1), part.max(-1) - part.min(-1)
+    grey = sat < 40
+    black = ndimage.binary_opening(grey & (lum < 90), iterations=4)
+    lab, n = ndimage.label(black)
+    if not n:
+        return
+    black = lab == 1 + int(np.argmax(ndimage.sum(black, lab, range(1, n + 1))))      # the cross alone
+    black = ndimage.binary_fill_holes(black)
+    near = ndimage.binary_dilation(black, iterations=60)
+    white = ndimage.binary_opening(grey & (lum > 165) & near, iterations=3) | black
+    white = ndimage.binary_fill_holes(white)
+    for mask, colour in ((white, WHITE), (black, BLACK)):
+        soft = ndimage.gaussian_filter(mask.astype(np.float32), SMOOTH)
+        a = np.clip((soft - 0.5) * 4 + 0.5, 0, 1)[..., None]                         # an edge two texels soft
+        # the upscale's own shading of the paint is kept, faintly
+        shade = (ndimage.gaussian_filter(lum, 3) / max(float(np.median(lum[mask])), 1) - 1) * 0.25 + 1
+        part[:] = part * (1 - a) + np.clip(np.array(colour, np.float32) * shade[..., None], 0, 255) * a
 
 
 def soften(rgb):
@@ -45,6 +75,8 @@ for side in ('left', 'right'):
     src = os.path.join(UP, 'Albatros_DVa_%s_wings_remacri-4x.png' % side)
     rgb = np.asarray(Image.open(src).convert('RGB'), np.float32)
     out, n = soften(rgb)
+    for box in CROSSES[side]:
+        recut(out, box)
     path = os.path.join(UP, 'Albatros_DVa_%s_wings_tapes_remacri-4x.png' % side)
     Image.fromarray(np.round(out).astype(np.uint8), 'RGB').save(path)
     print('%s: %d texels of tape softened' % (path, n))
