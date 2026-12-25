@@ -149,7 +149,8 @@ photograph, leave the fleet's defaults.
   `lacquer` (which glints white on every grain).
 - Weathering mirrored about the centre line reads as an ink blot on a deck: `mirror=False` on the skin.
 - Two faces on one patch of a sheet can't be painted apart. Parts that share texels (a triplane's undersides) get
-  `placed=0` in a `regions` entry, drawn round those parts alone.
+  `placed=0` in a `regions` entry, drawn round those parts alone. Faint broken shapes in the grime, angular as
+  triangles, are such texels with no `placed=0`: their places jump from one part to another.
 - A hard dark shape on a sunlit side is often a cast shadow (the pilot's head, a pipe): find what casts it first.
 
 ### Materials and finishes
