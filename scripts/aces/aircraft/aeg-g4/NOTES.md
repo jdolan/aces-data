@@ -16,8 +16,7 @@ while it runs. model.cfg holds only the eye; aircraft.json is not rebuilt.
 1. Shade is near black everywhere under the wings (04, 09): the dark finish under the game's light; a livery or the light, not the model.
 2. Bombs under the lower wing root are the source's 24 stair-stepped slabs; the survivor carries racks. Cure: model racks, or drop the slabs (spec.py PLACES 'strut' rule finds them).
 3. Tail outlines faceted and a crease and ring line on the nose cap: the source's mesh; acround on the tail's edge, or leave.
-4. Upper-wing crosses: a dark slit on the aft arm at the aileron's inboard edge (both marking layers have a hole); close the faces in metals.py.
-5. Bulkhead behind the pilot's board is one flat brown texel (metals.py bulkhead()); give it a chart of wood.
+4. Upper-wing crosses: a dark slit on the aft arm at the aileron's inboard edge (both marking layers have a hole). Tried, 25 Dec, and no good: crosses.py painting the fabric under each arm black (alpha[tone <= BLACK] = 0 instead of < 85) closes the slit but also blackens a strip 0.04 m past each arm's end, and a second run still repaints ~5000 wing texels (a FABRIC threshold at 28 did not help). Next try: limit the fabric to the black's own length, measured before any painting; or add black faces over the hole in metals.py.
 6. One grey pinhole on the left fuselage cross's upright; arm ends stair-step a texel; the caps' black is flat.
 7. Crankcase is the shared casting's grey; the survivor's is bright aluminium.
 8. Rear gun's stalk may end short of the coaming (picture 08 at 1370,585 of 2576): never examined.

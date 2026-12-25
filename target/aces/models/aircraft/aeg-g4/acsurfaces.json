@@ -170,8 +170,8 @@
     "fabric": {
      "spec_mean": 0.178,
      "texels": 1631237,
-     "tilt_mean": 1.51,
-     "tilt_p95": 4.84
+     "tilt_mean": 1.5,
+     "tilt_p95": 4.78
     }
    },
    "source": "fuselage.jpg"
@@ -223,10 +223,10 @@
   "wings": {
    "classes": {
     "ribbed": {
-     "spec_mean": 0.174,
+     "spec_mean": 0.173,
      "texels": 8586919,
      "tilt_mean": 4.82,
-     "tilt_p95": 14.79
+     "tilt_p95": 14.78
     }
    },
    "source": "wings.jpg"

@@ -1,0 +1,8 @@
+{
+	diffusemap aircraft/aeg-g4/bulkhead
+	roughness 2
+	hardness 1
+	specularity 2.5
+	normalmap aircraft/aeg-g4/bulkhead_norm
+	specularmap aircraft/aeg-g4/bulkhead_spec
+}
