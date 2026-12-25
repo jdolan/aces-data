@@ -119,7 +119,9 @@ def hull_chart(parts, p, n, cover=False):
     if o400.named(parts, 'fuselage'):
         if axis == 0:
             return 'nacelle-front' if n[0] > 0 else 'nacelle-back'
-        return 'nacelle-side' if axis == 2 else ('nacelle-top' if n[1] > 0 else 'nacelle-under')
+        if axis == 2:
+            return 'nacelle-side' if n[2] > 0 else 'nacelle-starboard'
+        return 'nacelle-top' if n[1] > 0 else 'nacelle-under'
     if axis == 0:
         return 'boom-end'
     if axis == 1:
@@ -135,7 +137,7 @@ def hull_place(chart, p, centre=None):
         return x0 + (p[0] - RUDDER[0]) * HS, y0 + h - (p[1] - RUDDER[1]) * HS
     if chart.startswith('tail'):
         return x0 + abs(p[2]) * HS, y0 + h - (p[0] - TAIL) * HS
-    if chart == 'nacelle-side':
+    if chart in ('nacelle-side', 'nacelle-starboard'):
         return x0 + (p[0] - NACELLE[0]) * HS, y0 + h - (p[1] - NACELLE[1]) * HS
     if chart in ('nacelle-front', 'nacelle-back'):
         return x0 + w / 2 + p[2] * HS, y0 + h - (p[1] - NACELLE[1]) * HS

@@ -18,6 +18,9 @@ GREEN, WHITE, RED = (38, 98, 44), (204, 202, 192), (150, 30, 28)
 # What a livery changes (livery(), below): the name its materials take, how plain the ribs' tapes are, the nacelle's
 # woods where it is varnished plywood and not paint (its nose section's, and the rest's), the propellers' and the tanks'.
 SUFFIX = ''
+SERIAL = ''
+SIDES = ('nacelle-side', 'nacelle-starboard')
+FONT = '/System/Library/Fonts/Supplemental/Times New Roman Bold.ttf'      # the serial's letters
 TAPES = 1.0
 WOODS = None
 PROP = np.array((128.0, 90.0, 50.0), np.float32)
@@ -90,8 +93,8 @@ def hull(folder, prefix):
     shine = 25 + 2.5 * cloud
     gloss = np.full((SIZE, SIZE), 72, np.float32)
     if WOODS is not None:
-        grain = noise((SIZE, SIZE), (1.2, 90), 1931).astype(np.float32)
-        broad = noise((SIZE, SIZE), (30, 200), 1932).astype(np.float32)
+        grain = noise((SIZE, SIZE), (0.8, 160), 1931).astype(np.float32)
+        broad = noise((SIZE, SIZE), (60, 400), 1932).astype(np.float32)
     for name, (x0, y0, w, h) in CHARTS.items():
         area = (slice(max(0, y0 - G // 2), y0 + h + G // 2), slice(max(0, x0 - G // 2), min(SIZE, x0 + w + G // 2)))
         ys, xs = np.mgrid[area[0], area[1]]
@@ -125,13 +128,25 @@ def hull(folder, prefix):
             c = PLY[None, None] * (c / LINEN[None, None])
             along = NACELLE[0] + px
             if WOODS is not None:                               # varnished plywood, its grain along the nacelle
-                fore = np.clip((along - 3.75) * HS / 2 + 0.5, 0, 1) if name in ('nacelle-side', 'nacelle-top', 'nacelle-under') \
+                fore = np.clip((along - 3.75) * HS / 10 + 0.5, 0, 1) if name in SIDES + ('nacelle-top', 'nacelle-under') \
                     else np.full(px.shape, 1.0 if name == 'nacelle-front' else 0.0)
                 wood = WOODS[1][None, None] * (1 - fore[..., None]) + WOODS[0][None, None] * fore[..., None]
-                c = wood * (1 + 0.07 * grain[area] + 0.05 * broad[area] + 0.02 * cloud[area])[..., None]
+                c = wood * (1 + 0.04 * grain[area] + 0.025 * broad[area] + 0.02 * cloud[area])[..., None]
                 z = 0.08 * grain[area]
                 shine[area] = 30
-            if name == 'nacelle-side':
+            if SERIAL and name in SIDES:                        # in black on the nose section, behind its join
+                from PIL import Image, ImageDraw, ImageFont
+                high = int(0.21 * HS)
+                font = ImageFont.truetype(FONT, high)
+                mask = Image.new('L', (px.shape[1], px.shape[0]), 0)
+                at = ((3.86 - NACELLE[0]) * HS + (x0 - area[1].start), (y0 - area[0].start) + h - (-0.02 - NACELLE[1]) * HS)
+                ImageDraw.Draw(mask).text(at, SERIAL, fill=255, font=font)
+                ink = np.asarray(mask, np.float32) / 255
+                if name == 'nacelle-side':                      # the port side is seen from its other face
+                    cols = np.nonzero(ink.max(0) > 0)[0]
+                    ink[:, cols[0]:cols[-1] + 1] = ink[:, cols[0]:cols[-1] + 1][:, ::-1].copy()
+                c = c * (1 - 0.9 * ink)[..., None] + 0.9 * ink[..., None] * np.array((22.0, 20.0, 19.0), np.float32)
+            if name in SIDES:
                 for station in (0.75, 1.75, 2.75, 3.75):        # the panels' joints
                     z = z - 0.5 * ridge(along - station, 0.004)
                     c = c * (1 - 0.10 * ridge(along - station, 0.004))[..., None]
@@ -247,23 +262,22 @@ def lining(folder, prefix):
 
 # Each livery: what its .skin says of it, and what it sets above.
 LIVERIES = {
-    # the Ca.36 at Dayton, serial 11504 (photos/caproni-ca3/dayton-*.jpg): its serial is not drawn, as the nacelle's
-    # two sides share a chart, and one would read backwards
+    # the Ca.36 at Dayton, serial 11504 (photos/caproni-ca3/dayton-*.jpg)
     'dayton': ("A Ca.3 as the restored 11504 at Dayton wears it: clear-doped linen gone to honey, every rib plain through "
                "it, the nacelle varnished plywood, pale at its nose and mahogany behind, mahogany propellers and grey "
                "tanks.",
                dict(LINEN=(176, 152, 100), PLY=(176, 152, 100), TAPES=1.8, WOODS=((168, 138, 84), (128, 68, 30)),
-                    PROP=(96, 48, 26), TANK=(92, 96, 98))),
+                    PROP=(96, 48, 26), TANK=(92, 96, 98), SERIAL='Ca. 11504')),
 }
 SWAPPED = ('wings', 'hull', 'tank', 'propeller')
 
 
 def liveries(folder, prefix):
     """Paints each livery's wings, hull, tanks and propellers beside the default's, and writes its .skin."""
-    kept = {k: globals()[k] for k in ('SUFFIX', 'LINEN', 'PLY', 'TAPES', 'WOODS', 'PROP', 'TANK')}
+    kept = {k: globals()[k] for k in ('SUFFIX', 'LINEN', 'PLY', 'TAPES', 'WOODS', 'PROP', 'TANK', 'SERIAL')}
     for name, (about, sets) in LIVERIES.items():
         for k, v in sets.items():
-            globals()[k] = v if k == 'TAPES' else (tuple(np.array(w, np.float32) for w in v) if k == 'WOODS'
+            globals()[k] = v if k in ('TAPES', 'SERIAL') else (tuple(np.array(w, np.float32) for w in v) if k == 'WOODS'
                                                    else np.array(v, np.float32))
         globals()['SUFFIX'] = '-' + name
         wings(folder, prefix)
