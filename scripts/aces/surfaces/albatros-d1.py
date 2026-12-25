@@ -23,11 +23,12 @@ DROPS = [r'^albatros_d.i/(propdisc|Pipe|engineVis|wingcables|LG-rigging|cabanes|
 # The source's painted wood figure and cloth mottle, raised as relief, stood as stucco on the plywood and as ripples
 # on the fin and rudder: a varnished plywood skin is smooth (the flying D.II replicas' photographs, photos/albatros-d1).
 CLASSES = dict(CLASSES, plywood=dict(CLASSES['plywood'], detail=0.8, grain=0.004),
-               ribbed=dict(CLASSES['ribbed'], detail=3.0), metal=dict(CLASSES['metal'], detail=0.8))
+               ribbed=dict(CLASSES['ribbed'], detail=3.0), metal=dict(CLASSES['metal'], detail=0.8),
+               prop=dict(CLASSES['prop'], detail=2.0, grain=0.01))
 
 SKINS = {
     'albd2_f': dict(
-        source='albd2_F.png', material='aircraft/albatros-d1/albd2_f', diffuse=UP + '/albd2_F.png',
+        source='albd2_F.png', material='aircraft/albatros-d1/albd2_f', diffuse=UP + '/albd2_F_varnished.png',     # aircraft/albatros-d1/plywood.py's
         rewooded=True,
         rules=[
             (r'/Rudder$', 'ribbed'),
@@ -67,6 +68,6 @@ MATERIALS = [
     (r'albintwalls|wood2', dict(hardness=2.0, specularity=1.5)),
     (r'greygreen', {}),                               # finishes.py's own paint: its .mat is left alone
     (r'spandau', dict(hardness=3.0, specularity=2.5)),
-    (r'gunbarrelholes', dict(hardness=2.5, specularity=2.0)),
-    (r'.*glass.*', dict(hardness=3.0, specularity=6.0)),
+    (r'gunbarrelholes', dict(hardness=2.5, specularity=2.0, roughness=0.0)),
+    (r'.*glass.*', dict(hardness=3.0, specularity=6.0, roughness=0.0)),
 ]

@@ -10,7 +10,7 @@ UP = os.path.join(os.environ.get('ACES_SOURCES', '~/Coding/aces-sources'), 'alba
 
 def whole(fuse, wings):
     """A livery of FlightGear's fuselage and wing textures, by their upscales' names."""
-    return {'albd2_f': [dict(op='image', image=os.path.join(UP, fuse + '.png'))],
+    return {'albd2_f': [dict(op='image', image=os.path.join(UP, fuse + '_varnished.png'))],     # plywood.py's
             'albd2_w': [dict(op='image', image=os.path.join(UP, wings + '.png'))]}
 
 
