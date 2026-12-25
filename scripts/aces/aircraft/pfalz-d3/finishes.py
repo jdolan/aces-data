@@ -37,13 +37,15 @@ SKIN = M + 'pfalz'
 PANEL = M + 'panel'
 
 SPRUCE, STEEL, ENGINE, CASTING, GUNSTEEL, RUBBER, ALUMINIUM, ENAMEL, BRASS = (
-    'woods/spruce', 'materials/steel', 'materials/engine', 'materials/casting', 'materials/gunsteel',
+    'woods/spruce', M + 'iron', 'materials/engine', 'materials/casting', 'materials/gunsteel',
     'materials/rubber', 'materials/aluminium', 'materials/enamel', 'materials/brass')
 RADIATOR, COPPER = 'materials/radiator', 'materials/copper'
+# the shared steel is a tinfoil glitter on a turnbuckle or a hinge: the aircraft's own iron, dull and dark, stands in for it
+EXHAUST = M + 'exhaust'                             # pipes and manifold: burnt black steel, without the shared engine's rust
 COWL = M + 'cowl'                                   # the nose's sheet: its own dull grey, not the shared bright aluminium
 # the metres that one repeat of each picture covers (woods.py's TILE_CM, materials.py's FINISH)
 o400.TILE.update({STEEL: (0.15, 0.15), ENGINE: (0.5, 0.5), CASTING: (0.25, 0.25), ENAMEL: (0.25, 0.25),
-                  BRASS: (0.1, 0.1), ALUMINIUM: (1.0, 0.25), RADIATOR: (0.098, 0.097), COPPER: (0.15, 0.15), COWL: (1.0, 1.0)})
+                  BRASS: (0.1, 0.1), ALUMINIUM: (1.0, 0.25), RADIATOR: (0.098, 0.097), COPPER: (0.15, 0.15), COWL: (1.0, 1.0), EXHAUST: (0.5, 0.5)})
 
 
 def kind(name, material, faces, lo, hi):
@@ -56,7 +58,7 @@ def kind(name, material, faces, lo, hi):
     if name.startswith('aileron'):
         return None
     if n == 68 and y > 1.1 and 1.5 < x < 2.4 and 0.2 < abs(z) < 0.7:
-        return RADIATOR if z < 0 else COPPER                         # the wing's radiator, and its gravity tank
+        return RADIATOR if z < 0 else None                           # the wing's radiator; its gravity tank is painted sheet
     if name == 'wheels.obj':
         return RUBBER if n > 1000 else STEEL if n < 100 else None
     if name == 'propeller-hub.obj':
@@ -72,6 +74,8 @@ def kind(name, material, faces, lo, hi):
             return SPRUCE if size[1] > 0.1 else RUBBER                  # the skid, and its bungee
         if size[0] > 0.5 and size[1] > 0.3 and size[2] < 0.1:
             return None                                                 # the fin's plate: skin, laid out by skin.py
+        if n >= 200 and long < 0.2:
+            return None                                                 # the cables' fairings: skin, painted the hull's grey
         return STEEL if long < 0.12 or n < 150 else None                # the horns, hinges and cables stay iron
     if name.startswith('wing'):
         if material == PANEL:
@@ -84,14 +88,14 @@ def kind(name, material, faces, lo, hi):
     # pfalz-d3.obj
     if material == PANEL:
         if x > 1.85 and y > 0.3:
-            return ENGINE                                               # the engine's pipes, which wore the cockpit's atlas
+            return EXHAUST                                              # the engine's pipes, which wore the cockpit's atlas
         return STEEL if rod else None
     if n >= 1200 and size[0] > 1.0:
         return None                                                     # the fuselage's skin, the centre section
     if 1.0 < x < 2.6 and lo[1] < 0.85 and hi[1] > 1.0 and size[1] > 0.35 and hi[2] - lo[2] < 1.0 and n < 1200:
         return SPRUCE                                                   # the centre-section struts
     if lo[1] > 0.95 and n > 100:
-        return ENGINE                                                   # the radiator's hoses
+        return EXHAUST                                                  # the radiator's hoses
     if 0.45 < x < 2.2 and 0.45 < y < 0.9 and abs(z) < 0.3:
         return GUNSTEEL
     if abs(y) > 1.0 and size[2] > 1.2:
@@ -102,8 +106,8 @@ def kind(name, material, faces, lo, hi):
         if size[1] > 0.25 and size[0] < 0.2:
             return ENGINE                                               # a cylinder
         if long > 0.3 and not rod:
-            return ENGINE if lo[1] > 0.5 else CASTING                   # the exhaust is dark; the crankcase below it is cast
-        return STEEL if long < 0.04 else ENGINE                        # pipes and jackets are black enamel
+            return EXHAUST if lo[1] > 0.5 else CASTING                   # the exhaust is dark; the crankcase below it is cast
+        return STEEL if long < 0.04 else EXHAUST if rod else ENGINE                        # pipes and jackets are black enamel
     if x > 3.3:
         return COWL
     return STEEL

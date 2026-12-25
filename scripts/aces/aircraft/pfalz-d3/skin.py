@@ -59,9 +59,11 @@ SIDE = {'rudder': (2000, G + TAIL + G, -3.56, 0.28)}     # its left, its top, an
 RUDDER = (int(1.10 * SCALE), int(1.02 * SCALE))
 
 RIBS = {'upper': (0.278, 0.0), 'lower': (0.278, 0.139), 'tail': (0.22, 0.0)}
-LOZ_TOP = [(112, 98, 66), (50, 64, 78), (62, 50, 66), (74, 38, 32), (38, 44, 38)]
-LOZ_UNDER = [(132, 122, 94), (82, 98, 112), (88, 76, 90), (100, 66, 58), (64, 72, 64)]
-HEX = 0.27                                       # a hexagon across its flats, in metres
+LOZ_TOP = [(100, 90, 64), (74, 80, 62), (76, 86, 96), (90, 76, 86), (94, 66, 56)]         # ochre, olive, blue-grey, mauve, rust
+LOZ_UNDER = [(150, 138, 106), (120, 128, 104), (126, 138, 152), (140, 122, 134), (144, 112, 100)]
+CELL = 0.19                                      # the printed polygons' size, in metres: irregular, 15 to 25 cm
+BOLT = 1.35                                      # the width of a bolt of the fabric, which is laid with its joins
+TAPE = np.array((176, 170, 152), np.float32)
 BLACK, WHITE = np.array((26, 24, 24), np.float32), np.array((214, 212, 204), np.float32)
 CROSSES = {'upper-top': (3.30, 1.65, 0.95), 'lower-under': (2.35, 1.48, 0.80)}      # out, along, size
 RUDDER_CROSS = (-3.00, 0.80, 0.62)               # along, up, size
@@ -70,7 +72,8 @@ RUDDER_CROSS = (-3.00, 0.80, 0.62)               # along, up, size
 HULL_X0, HULL_TOP, HULL_START = G, G, -2.82
 SILVER = np.array((76, 79, 78), np.float32)
 HULL_CROSS = -0.13                               # along, on each side; the size
-HULL_CROSS_SIZE = 0.58
+HULL_CROSS_SIZE = 0.52
+PLAIN = (400, 700, 1.0, 0.9)                      # a patch of the hull's plain grey for flat sheet: left, top, metres across and down
 COVERS = (G, 700, 0.9)                           # the wheel covers' chart: its left, its top and its metres across
 
 
@@ -110,13 +113,19 @@ class Section:
     def arc(self, x, y, z):
         """The distance from the top, round the section, of a point."""
         yc, b, a = self.at(x)
-        theta = np.arctan2(abs(z) / a, (y - yc) / b)
-        half = np.pi * (3 * (a + b) - np.sqrt((3 * a + b) * (a + 3 * b))) / 2
-        return theta / np.pi * half
+        return self.length(a, b, np.arctan2(abs(z) / a, (y - yc) / b))
+
+    @staticmethod
+    def length(a, b, theta):
+        """The true length along the ellipse from its top to the angle theta: the surface's own measure."""
+        t = theta * np.linspace(0, 1, 65)
+        f = np.sqrt((a * np.cos(t)) ** 2 + (b * np.sin(t)) ** 2)
+        return float(np.trapz(f, t) if hasattr(np, 'trapz') else np.trapezoid(f, t))
 
     def quarter(self, x):
+        """Halfway down the side, where the surface faces abeam."""
         yc, b, a = self.at(x)
-        return np.pi * (3 * (a + b) - np.sqrt((3 * a + b) * (a + 3 * b))) / 4
+        return self.length(a, b, np.pi / 2)
 
 
 def wing_chart(parts, p, n):
@@ -168,6 +177,10 @@ def lay_out(obj, name, section):
             kind = 'rudder'
         elif name == 'tail.obj' and size[0] > 0.5 and size[1] > 0.3 and size[2] < 0.1:
             kind = 'plain'                                        # the fin's plate, in the hull's own grey
+        elif name == 'tail.obj' and n >= 200 and size.max() < 0.2:
+            kind = 'plain'                                        # the cables' fairings
+        elif name.startswith('wing') and size.max() < 1.2 and n == 68:
+            kind = 'plain'                                        # the gravity tank's plate, in painted sheet
         elif name == 'elevator.obj' or (name == 'tail.obj' and size[2] > 2.0 and size[0] < 1.0):
             kind = 'tail'
         elif name.startswith('wing') and size[2] > 3.0:
@@ -186,7 +199,9 @@ def lay_out(obj, name, section):
                 xy = [hull_place(section, v) for v in q]
                 put(obj, HULL, face, xy, (HW, HH))
             elif kind == 'plain':
-                put(obj, HULL, face, [(HULL_X0 + (-1.0 - HULL_START) * HSCALE, HULL_TOP + 0.5 * HSCALE)] * len(q), (HW, HH))
+                i, j = sorted(np.argsort(size)[-2:])
+                put(obj, HULL, face, [(PLAIN[0] + (v[i] - lo[i]) * HSCALE, PLAIN[1] + (v[j] - lo[j]) * HSCALE) for v in q],
+                    (HW, HH))
             elif kind == 'cover':
                 side = 1 if q[:, 2].mean() > 0 else -1
                 centre = np.array((2.215, -1.13, 0.0))
@@ -202,24 +217,45 @@ def lay_out(obj, name, section):
     return moved
 
 
-def hexagons(out, along, colours, seed):
-    """Lozenge where each texel is at (out, along) metres: pointed hexagons, no two that touch of one colour, each a
-    little off its colour as a brush leaves it, and a faint seam between."""
-    side = HEX / np.sqrt(3)
-    px, py = out / side, along / side
-    q = np.sqrt(3) / 3 * px - py / 3
-    r = 2 / 3 * py
-    s = -q - r
-    rq, rr, rs = np.round(q), np.round(r), np.round(s)
-    dq, dr, ds = np.abs(rq - q), np.abs(rr - r), np.abs(rs - s)
-    fix_q = (dq > dr) & (dq > ds)
-    fix_r = ~fix_q & (dr > ds)
-    rq = np.where(fix_q, -rr - rs, rq).astype(np.int64)
-    rr = np.where(fix_r, -rq - rs, rr).astype(np.int64)
-    which = (rq + 2 * rr) % 5
-    shade = ((rq * 73856093 + seed) ^ (rr * 19349663)) % 1024 / 1023.0
-    rgb = np.array(colours, np.float32)[which] * (0.94 + 0.12 * shade)[..., None].astype(np.float32)
-    return ndimage.gaussian_filter(rgb, (0.9, 0.9, 0))
+def hash_(*a):
+    h = np.zeros(np.broadcast(*a).shape, np.int64)
+    for v in a:
+        h = (h * 1000003 + np.asarray(v, np.int64) * 2654435761 + 12345) & 0x7FFFFFFF
+        h ^= h >> 13
+        h = (h * 1274126177) & 0x7FFFFFFF
+    return h
+
+
+def lozenge(out, along, colours, seed):
+    """Printed lozenge: irregular polygons about CELL across (a jittered Voronoi), five muted colours, on bolts BOLT wide
+    each printed from its own start, so that the pattern breaks at a join, where the cloth overlaps a little.
+    Returns the colour and the join's relief."""
+    bolt = np.floor(out / BOLT).astype(np.int64)
+    angle = (hash_(bolt, seed, 1) % 1000 / 1000.0 - 0.5) * 0.3
+    u = out - bolt * BOLT + (hash_(bolt, seed, 2) % 1000) / 1000.0 * CELL * 3
+    v = along + (hash_(bolt, seed, 3) % 1000) / 1000.0 * CELL * 3
+    p = np.stack((u * np.cos(angle) - v * np.sin(angle), u * np.sin(angle) + v * np.cos(angle)), -1) / CELL
+    base = np.floor(p).astype(np.int64)
+    d1 = np.full(out.shape, 9.0, np.float32)
+    best = np.zeros(out.shape + (2,), np.int64)
+    for dx in (-1, 0, 1):
+        for dy in (-1, 0, 1):
+            cell = base + np.array((dx, dy))
+            jx = hash_(cell[..., 0], cell[..., 1], seed, bolt) % 1000 / 1000.0
+            jy = hash_(cell[..., 1], cell[..., 0], seed + 7, bolt) % 1000 / 1000.0
+            sx, sy = cell[..., 0] + 0.5 + (jx - 0.5) * 0.85, cell[..., 1] + 0.5 + (jy - 0.5) * 0.85
+            d = ((p[..., 0] - sx) ** 2 + (p[..., 1] - sy) ** 2).astype(np.float32)
+            near = d < d1
+            d1 = np.where(near, d, d1)
+            best = np.where(near[..., None], cell, best)
+    which = hash_(best[..., 0], best[..., 1], bolt, seed) % 5
+    shade = hash_(best[..., 1], best[..., 0], bolt) % 1000 / 1000.0
+    rgb = np.array(colours, np.float32)[which] * (0.95 + 0.10 * shade)[..., None].astype(np.float32)
+    rgb = ndimage.gaussian_filter(rgb, (0.8, 0.8, 0))
+    join = np.abs((out % BOLT + BOLT / 2) % BOLT - BOLT / 2)
+    seam = ridge(join, 0.012).astype(np.float32)
+    rgb = rgb * (1 + 0.06 * seam)[..., None]
+    return rgb, seam
 
 
 def cross_mask(size_texels):
@@ -246,7 +282,7 @@ def paint_wings():
     colour = np.empty((WH, WW, 3), np.float32)
     colour[:] = np.array((120, 116, 104), np.float32)
     height = np.zeros((WH, WW), np.float32)
-    shine = np.full((WH, WW), 30, np.float32)
+    shine = np.full((WH, WW), 14, np.float32)
     gloss = np.full((WH, WW), 74, np.float32)
     m = 1.0 / SCALE
     for name, (top, tall, x0, station) in FLAT.items():
@@ -256,13 +292,14 @@ def paint_wings():
         out = ((xs - x0 + 0.5) * m).astype(np.float32)
         along = (station + (top + tall - ys - 0.5) * m).astype(np.float32)
         palette = LOZ_UNDER if name.endswith('under') else LOZ_TOP
-        c = hexagons(out, along, palette, len(name))
-        c *= (1 + 0.035 * cloud[area] + 0.02 * mottle[area] + 0.012 * weave[area])[..., None]
+        c, seam = lozenge(out, along, palette, len(name))
+        c *= (1 + 0.015 * cloud[area] + 0.008 * mottle[area] + 0.006 * weave[area])[..., None]
         spacing, offset = RIBS[name.split('-')[0]]
         d = np.abs((out - offset + spacing / 2) % spacing - spacing / 2)
-        z = 1.5 * ridge(d, 0.020)
-        c *= (1 - 0.04 * ridge(d, 0.016))[..., None]                       # a tape over each rib, a little paler in grain
-        z += 0.12 * weave[area]
+        z = 1.0 * ridge(d, 0.020)
+        tape = ridge(d, 0.022).astype(np.float32)
+        c = c * (1 - 0.16 * tape)[..., None] + TAPE * (0.16 * tape)[..., None]      # a pale tape over each rib
+        z += 0.4 * seam
         colour[area], height[area] = c, z
         if name in CROSSES:
             o, a, size = CROSSES[name]
@@ -274,14 +311,14 @@ def paint_wings():
     ys, xs = np.mgrid[area[0], area[1]]
     along = (station + (xs - x0 + 0.5) * m).astype(np.float32)
     up = (base + (top + RUDDER[1] - ys - 0.5) * m).astype(np.float32)
-    c = np.array((206, 204, 194), np.float32)[None, None] * (1 + 0.04 * cloud[area] + 0.02 * mottle[area])[..., None]
+    c = np.array((206, 204, 194), np.float32)[None, None] * (1 + 0.015 * cloud[area] + 0.006 * mottle[area])[..., None]
     d = np.abs((up + 0.11) % 0.22 - 0.11)
-    z = 1.3 * ridge(d, 0.020) + 0.12 * weave[area]
+    z = 0.9 * ridge(d, 0.020)
     c = c * (1 - 0.04 * ridge(d, 0.016))[..., None]
     colour[area], height[area] = c, z
     cx, cy = x0 + (RUDDER_CROSS[0] - station) * SCALE, top + RUDDER[1] - (RUDDER_CROSS[1] - base) * SCALE
     stamp(colour, gloss, (cx, cy), RUDDER_CROSS[2], SCALE, edge=WHITE)
-    shine = np.round((shine + 2.5 * cloud) / 2) * 2
+    shine = np.round((shine + 0.8 * cloud) / 2) * 2
     write_material(FOLDER, M, 'wings', colour, height, np.dstack((shine,) * 3), gloss, (1.5, 1.0, 3.25))
 
 
@@ -300,19 +337,18 @@ def paint_hull():
     ys, xs = np.mgrid[rows, G // 2:HW]
     x = (HULL_START + (xs - HULL_X0 + 0.5) * m).astype(np.float32)
     s = ((ys - HULL_TOP + 0.5) * m).astype(np.float32)
-    base = SILVER[None, None] * (1 + 0.03 * cloud[rows, G // 2:HW] + 0.018 * mottle[rows, G // 2:HW]
-                                 + 0.02 * streak[rows, G // 2:HW])[..., None]
-    # the veneer's strips, laid on at a slant, show faintly through the paint; the halves' joints, along the top and
-    # the bottom, are taped
-    strip = np.abs((x * 0.8 + s * 1.2) % 0.09 - 0.045) / 0.045
-    base *= (1 - 0.012 * ridge(1 - strip, 0.12))[..., None]
-    z = 0.2 * ridge(1 - strip, 0.12)
+    base = SILVER[None, None] * (1 + 0.025 * cloud[rows, G // 2:HW] + 0.008 * mottle[rows, G // 2:HW]
+                                 + 0.004 * streak[rows, G // 2:HW])[..., None]
+    # smooth plywood under the paint: the halves' joints, along the top and the bottom, are taped, and that is all
+    z = np.zeros(base.shape[:2], np.float32)
     top = ridge(s, 0.012)
-    base *= (1 + 0.05 * top)[..., None]
-    z += 0.6 * top
+    base *= (1 + 0.03 * top)[..., None]
+    z += 0.3 * top
     colour[rows, G // 2:HW], height[rows, G // 2:HW] = base, z
     # the wheel covers: doped fabric in the same grey
     top0, side = COVERS[1], int(COVERS[2] * HSCALE)
+    plain = (slice(PLAIN[1], PLAIN[1] + int(PLAIN[3] * HSCALE)), slice(PLAIN[0], PLAIN[0] + int(PLAIN[2] * HSCALE)))
+    colour[plain] = SILVER[None, None] * (1 + 0.02 * cloud[plain])[..., None]
     covers = (slice(top0, top0 + side), slice(COVERS[0], COVERS[0] + side))
     colour[covers] = SILVER[None, None] * (1 + 0.04 * cloud[covers] + 0.02 * mottle[covers])[..., None]
     return colour, height, shine, gloss, cloud
@@ -327,14 +363,34 @@ def hull_crosses(colour, gloss, section):
 
 def paint_cowl():
     n = 512
-    cloud = noise((n, n), 40, 1930).astype(np.float32)
-    streak = noise((n, n), 3, 1931).astype(np.float32)
+    cloud = noise((n, n), 90, 1930).astype(np.float32)
     colour = np.empty((n, n, 3), np.float32)
     colour[:] = np.array((86, 88, 88), np.float32)
-    colour *= (1 + 0.05 * cloud + 0.03 * streak)[..., None]
-    height = 0.25 * streak
-    write_material(FOLDER, M, 'cowl', colour, height, np.dstack((np.full((n, n), 42.0),) * 3), np.full((n, n), 120.0),
-                   (1.0, 1.3, 2.0))
+    colour *= (1 + 0.025 * cloud)[..., None]
+    write_material(FOLDER, M, 'cowl', colour, np.zeros((n, n), np.float32), np.dstack((np.full((n, n), 36.0),) * 3),
+                   np.full((n, n), 110.0), (1.0, 1.3, 1.5))
+
+
+def paint_exhaust():
+    n = 256
+    cloud = noise((n, n), 40, 1934).astype(np.float32)
+    colour = np.empty((n, n, 3), np.float32)
+    colour[:] = np.array((50, 49, 50), np.float32)
+    colour *= (1 + 0.08 * cloud)[..., None]
+    write_material(FOLDER, M, 'exhaust', colour, np.zeros((n, n), np.float32), np.dstack((np.full((n, n), 30.0),) * 3),
+                   np.full((n, n), 100.0), (1.0, 1.3, 1.5))
+
+
+def paint_iron():
+    """Small fittings, wire ends and hinges: dull dark iron, which the shared steel's glitter is not."""
+    n = 256
+    cloud = noise((n, n), 30, 1932).astype(np.float32)
+    grain = noise((n, n), 2, 1933).astype(np.float32)
+    colour = np.empty((n, n, 3), np.float32)
+    colour[:] = np.array((62, 63, 64), np.float32)
+    colour *= (1 + 0.06 * cloud + 0.03 * grain)[..., None]
+    write_material(FOLDER, M, 'iron', colour, 0.1 * grain, np.dstack((np.full((n, n), 34.0),) * 3),
+                   np.full((n, n), 100.0), (1.0, 1.3, 1.5))
 
 
 def main():
@@ -349,6 +405,8 @@ def main():
             said.append('%d of %s' % (moved, name))
     paint_wings()
     paint_cowl()
+    paint_iron()
+    paint_exhaust()
     colour, height, shine, gloss, cloud = paint_hull()
     hull_crosses(colour, gloss, section)
     write_material(FOLDER, M, 'hull', colour, height, np.dstack((np.round((shine + 3 * cloud) / 2) * 2,) * 3), gloss,
