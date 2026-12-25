@@ -24,7 +24,9 @@ GAME ?= ../../../target/aces
 IMAGES_DIR ?= ../../../build/aces/images
 MAPS_DIR ?= ../../../build/aces/maps
 
-# a ground texture is a material: four layers of its size, uncompressed, about 340 MB at 4096
+# a ground texture is a material: four layers of its size, which the engine compresses, 64 MB at 4096 and 256 at 8192
+# in graphics memory. A map may paint its ground finer, with <map>_PIXELS; its normal and specular maps stay at
+# GROUND_PIXELS, which the engine stretches
 GROUND_PIXELS ?= 4096
 
 # the chart is an image of the whole terrain
@@ -41,7 +43,7 @@ TERRACEFU = $(PYTHON) $(TOOLS)/terracefu.py
 BLOCKFU = $(PYTHON) $(TOOLS)/blockfu.py
 MAP_DEPENDS = Makefile $(TOOLS)/mapfile.py $(TOOLS)/terrainfu/brushes.py $(TOOLS)/terrainfu/water.py \
 	$(TOOLS)/sceneryfu.py $(TOOLS)/standinfu.py
-GROUND_DEPENDS = Makefile $(TOOLS)/terrainfu/ground.py $(TOOLS)/terrainfu/front.py
+GROUND_DEPENDS = Makefile $(TOOLS)/terrainfu/ground.py $(TOOLS)/terrainfu/front.py $(TOOLS)/terrainfu/country.py
 CHART_DEPENDS = Makefile $(TOOLS)/terrainfu/chart.py $(TOOLS)/terrainfu/front.py
 
 BUILDINGS = $(GAME)/models/mapobjects/buildings/buildings.json
@@ -72,6 +74,9 @@ bsp: all
 #   _XCF        what the export needs besides: --heightmap-pixels, where the heightmap is not of the default size
 #   _FRONT      what the front's mask needs besides: its --pixels, where it is not of the default size
 #   _GROUND     how the ground is painted: --cell, the span of the relief that its normal map leaves to the brushes
+#   _PIXELS     the ground texture's width and height, where it is finer than GROUND_PIXELS
+#   _SETTLED    its preset paints about the villages' buildings and behind the front, which the .map and the
+#               scenarios' airfields and guns give
 #   _TERRAIN    how the land is cut into brushes. Each cell is a quadtree, whose leaves halve until the ground is within
 #               --tolerance of the heightmap, down to --finest, and to --shore along the water's painted edge
 #   _BUILDINGS  how its villages are built, besides what every map's are
@@ -112,7 +117,9 @@ cappy_SIZE = 16224
 cappy_HALF = 8112
 cappy_Z = 0 800
 cappy_XCF = --heightmap-pixels 1024
-cappy_GROUND = --cell 184
+cappy_GROUND = --cell 184 --preset picardy
+cappy_PIXELS = 8192
+cappy_SETTLED = 1
 cappy_TERRAIN = --cell 184 --tolerance 4 --finest 23 --shore 6 --shore-width 6 --base -64 --sky-box 6000
 cappy_BUILDINGS = --village-spur 300
 
@@ -350,7 +357,7 @@ $(MAPS_DIR)/$(1).map: $(IMAGES_DIR)/$(1)-heightmap.png $(IMAGES_DIR)/$(1)-terrai
 	@mkdir -p $$(@D) $(GAME)/charts/$(1)
 	set -o pipefail; \
 	$$(TERRAINFU) brushes $$< --size $$($(1)_SIZE) $$($(1)_SIZE) --z-range $$($(1)_Z) $$($(1)_TERRAIN) \
-	--texture $(1)/ground --texture-span $$(GROUND_PIXELS) $$(GROUND_PIXELS) \
+	--texture $(1)/ground --texture-span $$(or $$($(1)_PIXELS),$$(GROUND_PIXELS)) $$(or $$($(1)_PIXELS),$$(GROUND_PIXELS)) \
 	--water $(IMAGES_DIR)/$(1)-terrain.png --water-texture $$(or $$($(1)_WATER),aces/water) \
 	--key _tb_textures "textures/$(1);textures/aces;textures/common;textures/quake2" \
 	--key _tb_def "external:../scripts/Aces.fgd" --key message "$$($(1)_NAME)" --key games aces --key sky miramar \
@@ -389,11 +396,14 @@ $(GAME)/charts/$(1)/teams.dat: $(IMAGES_DIR)/$(1)-front.png $(GAME)/scenarios/$(
 
 $(SEASONS:%=$(GAME)/textures/$(1)/ground-%.jpg): $(GAME)/textures/$(1)/ground-%.jpg: $(IMAGES_DIR)/$(1)-heightmap.png \
 		$(IMAGES_DIR)/$(1)-terrain.png $(IMAGES_DIR)/$(1)-city.png $(IMAGES_DIR)/$(1)-front.png $(GROUND_DEPENDS) \
-		$(if $($(1)_TOWN),$(IMAGES_DIR)/$(1)-town.png)
+		$(if $($(1)_TOWN),$(IMAGES_DIR)/$(1)-town.png) $(if $($(1)_SETTLED),$(MAPS_DIR)/$(1).map)
 	@mkdir -p $$(@D)
 	$$(TERRAINFU) ground $$< $$@ --size $$($(1)_SIZE) $$($(1)_SIZE) --z-range $$($(1)_Z) $$($(1)_GROUND) --season $$* \
 	--terrain $(IMAGES_DIR)/$(1)-terrain.png --front $(IMAGES_DIR)/$(1)-front.png --city $(IMAGES_DIR)/$(1)-city.png \
-	--pixels $$(GROUND_PIXELS) --normalmap $$(@:.jpg=_norm.jpg) --specularmap $$(@:.jpg=_spec.jpg) $(if $($(1)_TERRACES),--gardens $(if $($(1)_TOWN),$(IMAGES_DIR)/$(1)-town.png))
+	--pixels $$(or $$($(1)_PIXELS),$$(GROUND_PIXELS)) --relief-pixels $$(GROUND_PIXELS) \
+	--normalmap $$(@:.jpg=_norm.jpg) --specularmap $$(@:.jpg=_spec.jpg) $(if $($(1)_TERRACES),--gardens $(if $($(1)_TOWN),$(IMAGES_DIR)/$(1)-town.png)) \
+	$(if $($(1)_SETTLED),--map $(MAPS_DIR)/$(1).map --buildings $(BUILDINGS) \
+	--keep-off $(GAME)/scenarios/$(1)/_aerodromes.ent $(GAME)/scenarios/$(1)/_guns.ent)
 
 endef
 
