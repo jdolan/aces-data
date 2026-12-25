@@ -14,7 +14,8 @@ ROUGHNESS = 1.25
 # turned cylinder blocks take its texture as blocpiston.ac does. The instruments' faces take textures
 # of their own, flat.
 SOURCE = '~/Coding/aces-sources/dh2/dl/x/Airco-DH2/Models'
-# the skin drawn afresh at 4096 by aircraft/airco-dh2/skin.py: tapes for the inked rib lines, the roundels sharp
+# the skin drawn afresh at 4096 by aircraft/airco-dh2/skin.py: tapes for the inked rib lines, the roundels sharp;
+# the cockpit's boards toned down by cockpit.py
 UP = '~/Coding/aces-sources/dh2/up'
 FILES = [('dh2.ac', 'dh2'), ('Interior/interior.ac', 'interior'), ('Interior/Panel/panel.ac', 'panel'),
          ('Interior/Seat/seat.ac', 'seat'), ('Engine/gnome.ac', 'gnome'), ('Engine/blocpiston.ac', 'blocpiston')]
@@ -44,10 +45,10 @@ SKINS = {
             ridge(ROUGHNESS, 0.33, name='rudder', objects=r'/direction$', span='y', spacing=0.2, offset=-0.15),
         ],
     ),
-    'interior': dict(source='Interior/interior.png', material='aircraft/airco-dh2/interior',
+    'interior': dict(source='Interior/interior.png', material='aircraft/airco-dh2/interior', diffuse=UP + '/interior.png',
                      rules=[(r'.', 'interior')]),
     'panel': dict(source='Interior/Panel/panel.png', material='aircraft/airco-dh2/panel', rules=[(r'.', 'interior')]),
-    'seat': dict(source='Interior/Seat/seat.png', material='aircraft/airco-dh2/seat', rules=[(r'.', 'interior')]),
+    'seat': dict(source='Interior/Seat/seat.png', material='aircraft/airco-dh2/seat', diffuse=UP + '/seat.png', rules=[(r'.', 'interior')]),
     'gnome': dict(source='Engine/gnome.png', material='aircraft/airco-dh2/gnome', rules=[(r'.', 'fittings')]),
 }
 
@@ -64,6 +65,8 @@ MATERIALS = [
     (r'gnome', dict(hardness=3.0, specularity=2.0)),
     # written whole by aircraft/airco-dh2/finishes.py, with their finishes: left as they are
     (r'paint|cover|propeller', {}),
+    # the wall behind the board and its dials, written whole by aircraft/caudron-g3/bulkhead.py
+    (r'bulkhead|board_.*', {}),
     # the dials' faces and the glass are flat: a roughness of 0, which a rebuild must not raise
     (r'alt|asi|rpm', dict(hardness=2.0, specularity=2.0, roughness=0.0)),
     (r'.*glass.*', dict(hardness=3.0, specularity=6.0, roughness=0.0)),

@@ -129,6 +129,8 @@ MATERIALS = [
     (r'ringsight', dict(hardness=1.0, specularity=2.0)),            # black (acringsight.py)
     (r'brushed_brass(_[0-9a-f]+)?|palette', dict(hardness=2.5, specularity=2.0)),
     # finishes.py's own: the cowl's aluminium, the wheel covers' linen and the propeller, which keep its values
-    (r'cowl|linen|propeller|walnut', {}),
+    (r'cowl|linen|propeller|walnut|cane|ash|strut', {}),
+    # the guns' sheet, which the Breguet 14's and the O/400's guns wear by its name: kept as it is
+    (r'lewis3', {}),
     COAMING,
 ]

@@ -27,7 +27,7 @@ OUT = os.path.join(os.environ.get('ACES_OUT', os.path.join(ROOT, 'build', 'aircr
                    'Bristol1.png')
 # The panels' aluminium: pale enough that acdetail.py classes it bare aluminium and not paint (which it chips to
 # a paler metal), and as light in the sun, under the skin's finish, as the cowl is under its own.
-METAL = (124.0, 126.0, 127.0)
+METAL = (112.0, 114.0, 115.0)
 # the windows that hold panels, in texels of the 2048 skin, and the least texels of a piece in each: the decking, the
 # two sides with the strips at their noses, the rear decking's front and the strip beside the belly; and the belly's
 # panel, which is whole

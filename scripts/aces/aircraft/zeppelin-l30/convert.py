@@ -377,13 +377,29 @@ def lofted(mesh, material, centre, length, width, height, chart, nose=2.6, tail=
     outward = unit(np.stack([0.6 * t[:, None] ** 5 + 0 * X, (Y - centre[1]) / width, (Z - centre[2]) / height], -1))
     N = grid_normals(P, outward)
     UV = chart_uv(chart, (t[:, None] + 1) / 2 + 0 * X, 1 - np.abs(a[None, :] - math.pi) / math.pi + 0 * X)
-    grid(mesh, material, P, UV, N)
+    if chart == 'forward':
+        # the control cabin: its windows are open bays between duralumin posts, and the hull has an inside, since
+        # the commander's eye is within it
+        up = 1 - np.abs((a[:-1] + a[1:]) / 2 - math.pi) / math.pi
+        band = (up > 0.5625) & (up < 0.75)
+        for i in range(len(t) - 1):
+            for j in range(len(a) - 1):
+                if band[j] and 14 <= i < 31:
+                    continue
+                for n in (N, -N):
+                    mesh.quad(material, *[(P[k], UV[k], n[k]) for k in ((i, j), (i + 1, j), (i + 1, j + 1), (i, j + 1))])
+        for j0 in (np.flatnonzero(band & (a[:-1] < math.pi)), np.flatnonzero(band & (a[:-1] > math.pi))):
+            for i in range(14, 32, 2):
+                cylinder(mesh, 'metal', P[i, j0[0]], P[i, j0[-1] + 1], 0.03, 6)
+    else:
+        grid(mesh, material, P, UV, N)
     for end, sign in ((0, -1.0), (len(t) - 1, 1.0)):
         mid = np.array((X[end, 0], centre[1], centre[2]))
         normal = np.array((sign, 0.0, 0.0))
         for j in range(len(a) - 1):
-            mesh.tri(material, [(mid, tuple(chart_uv(chart, (sign + 1) / 2, 0.3)), normal), (P[end, j], UV[end, j], normal),
-                                (P[end, j + 1], UV[end, j + 1], normal)])
+            for n in (normal, -normal) if chart == 'forward' else (normal,):
+                mesh.tri(material, [(mid, tuple(chart_uv(chart, (sign + 1) / 2, 0.3)), n), (P[end, j], UV[end, j], n),
+                                    (P[end, j + 1], UV[end, j + 1], n)])
 
 
 def roof(name, x):
@@ -423,9 +439,9 @@ def cars(mesh):
         for dx in (-0.3 * length, 0.3 * length):
             top = roof(name, cx + dx)
             for dy in (-0.22 * width, 0.22 * width):
-                foot = (cx + dx, cy + dy, top - 0.3)
+                foot = (cx + dx, cy + dy, top - 0.08)
                 cylinder(mesh, 'metal', foot, hull_at(cx + dx * 1.15, cy + 3.2 * dy, top), 0.11)
-            cylinder(mesh, 'metal', (cx + dx, cy - 0.25 * width, top - 0.3),
+            cylinder(mesh, 'metal', (cx + dx, cy - 0.25 * width, top - 0.08),
                      hull_at(cx - dx, cy + 0.6 * width, cz), 0.035, 4)
         # exhaust pipes along the engine cars, and a radiator over each engine's end
         if name != 'forward':
@@ -456,11 +472,11 @@ def cars(mesh):
 
 
 def platforms(mesh):
-    """The bow gunner's platform and its rail, the stern gunner's cockpit, the after car's hatch, and the
-    keel's walk."""
+    """The bow gunner's platform and its rail, the stern gunner's cockpit, and the after car's hatch. The R class's
+    keel ran inside the hull, so nothing hangs below it."""
     hatch(mesh)
     top = float(radius(70.0))
-    box(mesh, 'metal', (68.2, -1.4, top - 0.45), (72.0, 1.4, top + 0.05))
+    box(mesh, WIRE, (68.2, -1.4, top - 0.45), (72.0, 1.4, top + 0.05))
     for x in (68.4, 71.8):
         for y in (-1.3, 1.3):
             cylinder(mesh, 'metal', (x, y, top), (x, y, top + 0.95), 0.05, 6)
@@ -485,9 +501,6 @@ def platforms(mesh):
         for n in (up, -up):
             mesh.tri(ROD, [((-98.05, 0.0, -0.7), (0.5, 0.5), n), (rim[0], tuple(0.5 + (rim[0][:2] + (98.05, 0)) / TILE), n),
                            (rim[1], tuple(0.5 + (rim[1][:2] + (98.05, 0)) / TILE), n)])
-    for x0 in np.arange(-70.0, 65.0, 5.0):
-        x1 = x0 + 5.0
-        cylinder(mesh, 'metal', (x0, 0.0, -float(radius(x0)) - 0.2), (x1, 0.0, -float(radius(x1)) - 0.2), 0.22, 6)
 
 
 # ---------------------------------------------------------------------------------------------------
@@ -500,7 +513,7 @@ def propeller():
         sections = []
         for r in radii:
             t = (r - 0.18) / 2.57
-            chord = 0.16 + 0.3 * math.sin(math.pi * min(0.96, 0.08 + 0.9 * t)) ** 0.8
+            chord = 0.22 + 0.46 * math.sin(math.pi * min(0.96, 0.08 + 0.9 * t)) ** 0.8
             thick = max(0.015, 0.13 * (1 - t) ** 1.5)
             beta = math.atan2(3.2, 2 * math.pi * r)          # the pitch angle, from the disc
             ca, sa = math.cos(beta), math.sin(beta)
@@ -612,14 +625,14 @@ def fabric(name, base, strip, finish, shine, gloss):
     detail = 1.0 if strip < 0 else 1.2
     for idx in range(COLS * ROWS):
         t = (0.965, 0.99, 1.01, 1.035)[idx // 4] * (1 + 0.015 * (RNG.random() - 0.5))     # more, and the hull is a quilt
-        t = t * (1 + detail * 0.07 * noise((PH, PW), (90, 220)) + 0.02 * noise((PH, PW), (6, 6)))
+        t = t * (1 + detail * 0.035 * noise((PH, PW), (90, 220)) + 0.02 * noise((PH, PW), (6, 6)))
         t *= 1 - detail * 0.09 * np.clip(noise((PH, PW), (120, 5)) - 0.2, 0, 1) * smooth(0.0, 0.5, ex)       # streaks, round the hull
         for _ in range(int(RNG.integers(0, 3))):                                                     # patches
             cx, cy, hw, hh = RNG.random() * PW, RNG.random() * PH, RNG.integers(12, 40), RNG.integers(10, 30)
             t[max(0, int(cy - hh)):int(cy + hh), max(0, int(cx - hw)):int(cx + hw)] *= 1.0 + 0.07 * (RNG.random() - 0.4)
         t *= 1 + strip * lacing
         t *= 1 - 0.04 * near(xm - 5.0, 0.03)
-        t *= 1 - 0.14 * near(ey, 0.05)
+        t *= 1 - 0.22 * near(ey, 0.06)                    # the longitudinals, as plain as the rings in L 30's picture
         if strip < 0:
             t *= 1 + 0.03 * near(ey - 0.13, 0.05)
         x0, y0 = (idx % COLS) * PW, (ROWS - 1 - idx // COLS) * PH
@@ -671,7 +684,7 @@ def markings_skin(name, black, finish, gloss, field=(150, 147, 138), ink=(150, 1
         # read from outside: on the port side the bow is to the reader's left, and up is round toward the back
         up = 1 if sd == 0 else -1
         tu = (78.0 - x) / 10.0 if sd == 0 else (x - 68.0) / 10.0
-        tv = 0.5 - dv * up / 3.4
+        tv = 0.5 - (dv * up + 2.9) / 3.4                  # low on the flank, by the widest line, as L 30 wore it
         inside = (side == sd) & (tu >= 0) & (tu < 1) & (tv >= 0) & (tv < 1)
         m = np.zeros((H, W), np.float32)
         m[inside] = mask[(tv[inside] * 299).astype(int), (tu[inside] * 899).astype(int)]
@@ -702,7 +715,7 @@ def fins_skin(name, base, finish, shine, gloss, field=(150, 147, 138)):
                    gloss, finish)
 
 
-PAINT = (60, 63, 66)        # the cars' blue-grey paint, as L 30's own wing car wears it at Brussels
+PAINT = (92, 100, 106)       # the cars' blue-grey paint, as L 30's own wing car wears it at Brussels
 
 
 def cars_skin(finish):
@@ -766,8 +779,8 @@ def small_skins():
     edge = np.abs((np.abs(row - 0.5) / 0.4 * 7 + 0.5) % 1 - 0.5)
     tone = np.where(ply % 2 == 0, 1.0, 1.18) * (1 + 0.05 * np.sin(ply * 2.4))
     grain = 1 + 0.07 * noise((W, W), (4, 90)) + 0.04 * noise((W, W), (2, 40))
-    wood = np.array((70, 43, 25), np.float32) * (tone * grain * (1 - 0.18 * near(edge, 0.06)))[..., None]
-    write_material(OUT, 'aircraft/%s/' % NAME, 'wood', wood, 0.15 * noise((W, W), (4, 90)), np.full((W, W), 70, np.float32),
+    wood = np.array((46, 29, 18), np.float32) * (tone * grain * (1 - 0.18 * near(edge, 0.06)))[..., None]
+    write_material(OUT, 'aircraft/%s/' % NAME, 'wood', wood, 0.15 * noise((W, W), (4, 90)), np.full((W, W), 40, np.float32),
                    150, (1.0, 1.5, 2.0))
 
 
