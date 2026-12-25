@@ -5,8 +5,7 @@ drew them all from corners of the airframe's skin, a few texels each, and the en
 the cowling read as lichen, the tubes as camouflage, the pushrods as white sticks.
 
 - the cowling, the nose's panels and the deck under the gun: cowl, Fokker's dragged finish on bare aluminium, a
-  tile of this aircraft's own wrapped about the engine's axis: curved strokes of a brush, a hand long, laid over one
-  another, each of which shines by the way that it runs. Nothing is drawn from a photograph;
+  tile of this aircraft's own wrapped about the engine's axis: bright curved lines a hand long, on brushed metal. Nothing is drawn from a photograph;
 - the undercarriage's and the cabane's tubes, the lifting handles, the rudder's post and the tail skid's frame: the
   shared casting, a dark grey that takes the light as painted steel tube does;
 - the wires: the shared gun steel;
@@ -177,51 +176,40 @@ def lay_engine(places, uvs):
 
 
 def cowl():
-    """Fokker's dragged aluminium, a tile half a metre square that repeats: some 420 strokes of a brush, each 8 to
-    12 cm long and 2 to 3 cm wide and curved as an S, laid over one another at every angle, as the reproduction 246/16
-    and the display replica show them (surfaces/fokker-e3.py names the photographs). The metal's colour changes little:
-    a stroke lives mostly in the shine. Its scratches run along it, so it flashes where it runs across the light, by
-    its direction, in lanes as the brush's wires left them, with a narrow bright line along its edge."""
+    """Fokker's dragged aluminium, a tile half a metre square that repeats: bright lines a centimetre wide and 8 to
+    12 cm long, each curved as an S, some doubled, at every angle, as the San Diego museum's reproduction 246/16
+    shows them (surfaces/fokker-e3.py names the photographs). Between them the metal is brushed, nearly plain and a
+    shade darker. The lines are mostly in the shine, and a little in the colour, so that they show out of the
+    highlight too."""
     size, ss = 1024, 2
     rng = np.random.default_rng(1915)
     big = size * ss
     scale = big / TURNED                                            # texels to a metre, as drawn
-    tone = Image.new('L', (big, big), 128)
-    draw = ImageDraw.Draw(tone)
-    for _ in range(420):
-        length, width = rng.uniform(0.08, 0.12) * scale, rng.uniform(0.02, 0.03) * scale
+    lines = Image.new('L', (big, big), 0)
+    draw = ImageDraw.Draw(lines)
+    for _ in range(190):
+        length, width = rng.uniform(0.08, 0.12) * scale, rng.uniform(0.008, 0.012) * scale
         steps = 24
         along = np.linspace(0, 1, steps + 1)
-        bend = rng.uniform(1.6, 3.0) * rng.choice((-1, 1))          # how far each half of the S turns, in radians
-        heading = rng.uniform(0, 2 * np.pi) + bend * (1 - np.cos(2 * np.pi * along)) / (2 * np.pi) * np.pi \
-            * np.where(along < 0.5, 1, -1) * 0.5
-        step = length / steps
-        points = np.cumsum(np.stack([np.cos(heading), np.sin(heading)], 1) * step, 0)
+        bend = rng.uniform(1.4, 2.8) * rng.choice((-1, 1))          # how far each half of the S turns, in radians
+        heading = rng.uniform(0, 2 * np.pi) + bend * np.sin(2 * np.pi * along) / 2
+        points = np.cumsum(np.stack([np.cos(heading), np.sin(heading)], 1) * length / steps, 0)
         points += rng.uniform(0, big, 2) - points.mean(0)
         normal = np.stack([-np.sin(heading), np.cos(heading)], 1)
-        lanes = 7
-        jitter = rng.uniform(-22, 22, lanes)
-        shifts = [(dx, dy) for dx in (-big, 0, big) for dy in (-big, 0, big)
-                  if points[:, 0].min() + dx < big + width and points[:, 0].max() + dx > -width
-                  and points[:, 1].min() + dy < big + width and points[:, 1].max() + dy > -width]
-        for dx, dy in shifts:                                       # so that the tile repeats
-            line = [(q[0] + dx, q[1] + dy) for q in points]
-            draw.line(line, fill=250, width=int(round(width)), joint='curve')        # the bright edge
-            inner = width - 0.003 * scale
-            for lane in range(lanes):
-                off = (lane + 0.5) / lanes - 0.5
-                for i in range(steps):
-                    level = 128 + 78 * np.cos(2 * (heading[i] - 0.6)) + jitter[lane]
-                    a, c = points[i] + normal[i] * off * inner, points[i + 1] + normal[i + 1] * off * inner
-                    draw.line([(a[0] + dx, a[1] + dy), (c[0] + dx, c[1] + dy)], fill=int(np.clip(level, 20, 228)),
-                              width=int(np.ceil(inner / lanes)) + 1)
-    t = np.asarray(tone.resize((size, size), Image.BOX), float) / 128 - 1       # -0.85 to 0.95
-    t = ndimage.gaussian_filter(t, 0.6, mode='wrap')
+        level = int(rng.uniform(170, 255))
+        for off in ((0.0, 1.9 * width) if rng.random() < 0.3 else (0.0,)):      # some are doubled
+            for dx in (-big, 0, big):                               # so that the tile repeats
+                for dy in (-big, 0, big):
+                    line = [(q[0] + n[0] * off + dx, q[1] + n[1] * off + dy) for q, n in zip(points, normal)]
+                    draw.line(line, fill=level, width=int(round(width)), joint='curve')
+    t = np.asarray(lines.resize((size, size), Image.BOX), float) / 255         # 0 between the lines, to 1 on one
+    t = ndimage.gaussian_filter(t, 1.0, mode='wrap')
+    brushed = noise((size, size), (1.2, 30), 1916)                  # the sheet's own brushing, along the fuselage
     broad = noise((size, size), 80, 1917)
-    colour = np.array((92.0, 95.0, 98.0)) * (1 + 0.11 * t + 0.03 * broad)[..., None]
-    shine = np.clip(104 * (1 + 0.6 * t + 0.04 * broad), 20, 235)
-    write_material(FOLDER, M, 'cowl', colour, 0.22 * ndimage.gaussian_filter(t, 1.5, mode='wrap'),
-                   np.dstack((shine, shine, shine * 1.03)), 196 + 14 * t, COWL)
+    colour = np.array((84.0, 87.0, 90.0)) * (1 + 0.22 * t + 0.025 * brushed + 0.03 * broad)[..., None]
+    shine = np.clip(88 * (1 + 1.1 * t + 0.06 * brushed + 0.04 * broad), 20, 240)
+    write_material(FOLDER, M, 'cowl', colour, 0.12 * ndimage.gaussian_filter(t, 1.5, mode='wrap') + 0.02 * brushed,
+                   np.dstack((shine, shine, shine * 1.03)), 186 + 30 * t, COWL)
 
 
 def varnish():
