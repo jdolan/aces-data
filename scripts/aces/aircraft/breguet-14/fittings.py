@@ -73,7 +73,7 @@ def stanchions(obj):
 # The wheels. The source's are covered with discs, as the replicas' are; the survivor at Le Bourget stands on bare
 # wire wheels (bourget-3.jpg, bourget-6.jpg). The covers' cones come away, the hub's cap stays, and steel spokes are
 # laced from two flanges on a barrel to a rim inside the tyre, as the Caudron G.3's are (aircraft/caudron-g3).
-AXLE = (2.865, -1.245)                          # a wheel's middle: along, up
+AXLE = (2.86464, -1.24217)                        # a wheel's middle: along, up
 HUB, RIM = 0.045, 0.253                         # the flanges' radius and the rim's, in metres
 FLANGES = ((1.185, 1.075), (0.995, 1.025))      # each flange's place across, and where its spokes meet the rim
 SPOKES, SPOKE, LACE = 16, 0.003, 0.45           # to a flange; a spoke's radius; how far round it leans, in radians
