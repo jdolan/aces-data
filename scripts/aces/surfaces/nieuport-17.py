@@ -52,8 +52,8 @@ def SLAB(pc):
 # Photographs of silver Nieuports (photos/nieuport-17/sources.md) show the tail's ribs as faint lines under taut
 # fabric, and an upright surface in the sun shows the same relief several times as strongly as a wing (the O/400's
 # lesson): a third of that.
-TAIL_STRENGTH = 2.4
-RUDDER_STRENGTH = 1.0
+TAIL_STRENGTH = 1.5
+RUDDER_STRENGTH = 0.4
 
 SKINS = {
     'ali': dict(
@@ -87,7 +87,7 @@ SKINS = {
         # map's seams and panels for the rest.
         ribs=[dict(RIDGE, name='rudder', objects=r'^rudder$', span='y', spacing=0.223, offset=0.43,
                     strength=RUDDER_STRENGTH)],
-        authored=dict(path='objects/FUSO_NML.png', strength=3.0, smooth=1.5,
+        authored=dict(path='objects/FUSO_NML.png', strength=1.2, smooth=1.5,
                       classes=['fabric', 'metal']),
     ),
     'dentro': dict(

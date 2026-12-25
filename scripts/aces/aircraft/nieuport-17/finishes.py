@@ -138,6 +138,7 @@ def lay_wheel(places):
     return out
 
 
+CRANK = 0.2                                     # the crankcase's radius
 SHEET_OF = []                                   # the engine's sheet, as its author painted it, read once
 
 
@@ -155,7 +156,9 @@ def lay_engine(places, uvs):
         r, g, b = sheet[min(int((1 - v) * h), h - 1), min(int(u * w), w - 1)]
         # the cylinders wore the dark swatch at the sheet's lower right; the shared engine metal's rust reads as
         # camouflage on a crankcase (the E.III's lesson), so all else that is not copper is the casting's grey
-        to = COPPER if r > 1.5 * b and r > 90 else IRON if u > 0.86 and v < 0.47 else CAST
+        # and its nose, within CRANK of the axis, wore the cylinders' swatch too
+        out_there = np.hypot(p[:, UP].mean() - AXIS, p[:, ACROSS].mean()) > CRANK
+        to = COPPER if r > 1.5 * b and r > 90 else IRON if u > 0.86 and v < 0.47 and out_there else CAST
         out.append((to, aeg.box(p, aeg.tile_of(to))))
     return out
 
