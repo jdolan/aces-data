@@ -643,7 +643,7 @@ def unglazed(path):
 def bulkhead(path):
     """Stands a bulkhead across the cockpits' tub behind the pilot's instrument board, which hung free in it: the
     source's tub is one trough from the nose gunner to the pilot, who saw the gunner's legs under his board. The
-    bulkhead is the fuselage's section there, in the tub's own paint, drawn from both sides. A file that has it is
+    bulkhead is the fuselage's section there, in the shared pine, drawn from both sides. A file that has it is
     left."""
     text = open(path).read()
     if BULKHEAD in text:
@@ -687,16 +687,18 @@ def bulkhead(path):
     from scipy.spatial import ConvexHull
     hull = cut[ConvexHull(cut).vertices]
     hull = middle + 0.985 * (hull - middle)
-    vt = faces[tub[0]][1][0][1]                         # one texel of the tub's paint
+    grain = sum(l.startswith('vt ') for l in lines)       # the pine's own, drawn across the plane at 0.8 m a repeat
     out = [BULKHEAD]
     base = len(v)
     out += ['v %.5f %.5f %.5f 0.70 0.70 0.70' % (x, q[1], q[0]) for q in hull]        # x, up, across
-    out += ['vn -1 0 0', 'vn 1 0 0', 'usemtl ' + M + 'fittings']
+    out += ['vt %.4f %.4f' % (q[0] / 0.8, q[1] / 0.8) for q in hull]
+    out += ['vn -1 0 0', 'vn 1 0 0', 'usemtl woods/pine']
     aft, fore = normals + 1, normals + 2
     for k in range(1, len(hull) - 1):
         a, b, c = base + 1, base + k + 1, base + k + 2
-        out.append('f %d/%d/%d %d/%d/%d %d/%d/%d' % (a, vt, aft, b, vt, aft, c, vt, aft))
-        out.append('f %d/%d/%d %d/%d/%d %d/%d/%d' % (a, vt, fore, c, vt, fore, b, vt, fore))
+        ta, tb, tc = grain + 1, grain + k + 1, grain + k + 2
+        out.append('f %d/%d/%d %d/%d/%d %d/%d/%d' % (a, ta, aft, b, tb, aft, c, tc, aft))
+        out.append('f %d/%d/%d %d/%d/%d %d/%d/%d' % (a, ta, fore, c, tc, fore, b, tb, fore))
     while lines and not lines[-1]:
         lines.pop()
     open(path, 'w').write('\n'.join(lines + out) + '\n')

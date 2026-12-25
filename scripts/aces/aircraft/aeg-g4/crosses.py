@@ -196,10 +196,12 @@ def open_ends(image, pos, side, far, owner, faces, name):
         if len(arms) < 4:
             continue
         found += 1
-        alpha[tone < 0.5 * (WHITE + BLACK)] = 0         # the fabric and the black, and what is dark already, are left
+        # The black is left. The fabric between the arms' edges is painted too: where the black layer and the white
+        # have a hole (a wing's cross lies over the aileron's hinge), the fabric under shows as a dark slit.
+        alpha[tone <= BLACK] = 0
         # white well within an arm is paint to be done. Its edge is not: it is soft once painted, and the width
         # measured moves by a part of a texel from one run to the next, which would paint the edge again each time.
-        strays = int((is_white & deep).sum())
+        strays = int((measured & deep & (tone > BLACK)).sum())
         if strays <= FEW:
             alpha[:] = 0                                # painted already: a JPEG's stray texels at the most
         n = int((alpha > 0).sum())
