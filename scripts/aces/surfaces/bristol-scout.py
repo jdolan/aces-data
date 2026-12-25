@@ -28,7 +28,7 @@ WORK = os.path.join(os.environ.get('ACES_OUT', os.path.join(os.path.dirname(os.p
 # a1742-and-1264.jpg: plain satin panels on both machines).
 CLASSES = dict(CLASSES, metal=dict(CLASSES['metal'], detail=0.0),
                # the source's painted mottle, raised as relief, read as stucco under the wings in shade
-               ribbed=dict(CLASSES['ribbed'], detail=4.0), fabric=dict(CLASSES['fabric'], detail=6.0))
+               ribbed=dict(CLASSES['ribbed'], detail=4.0), fabric=dict(CLASSES['fabric'], detail=2.5))    # the X of bracing embossed too deep at 6
 FILES = [('bristol-scout.ac', 'bristol-scout')]
 # What aircraft/bristol-scout/finishes.py takes off the skins, onto materials of its own and the shared ones: the
 # cowling, the struts and skids, the wheels, the propeller, the horns and axles, and the wires.
@@ -49,7 +49,7 @@ SKINS = {
         ribs=[ridge(ROUGHNESS, RIBS * 0.4, name='rudder', objects=r'/rudder$', span='y', spacing=0.2, offset=0.0)],
     ),
     'bristol2': dict(
-        source='Bristol2.png', material='aircraft/bristol-scout/bristol2', diffuse=UP + '/Bristol2.png',
+        source='Bristol2.png', material='aircraft/bristol-scout/bristol2', diffuse=WORK + '/Bristol2.png',
         rules=[(r'.', 'ribbed')],
         # The paint draws the rib tapes as pale lines, the wings' 0.24 m apart: a comb laid on them, island by
         # island, and on the tailplane's and elevator's at the spacing their paint repeats. The upper wings
@@ -58,10 +58,11 @@ SKINS = {
         # from one wing's tip to the other's over the same texels, fits no direction, and laid the comb
         # askew across the chord. The right upper aileron, on islands of its own of about 42,000 texels,
         # takes ribs as the left, which shares the wing's, does.
+        # Half the fleet's rib: on 1264 and A1742 no rib stands in full sun (1264-unionflag-2015.jpg, a1742-b.jpg).
         ribs=[
-            ridge(ROUGHNESS, RIBS, name='wings', objects=r'/(L|R|C)-(up|low)wing(#2)?$|/(L|R)-(up|low)aileron$',
+            ridge(ROUGHNESS, RIBS * 0.5, name='wings', objects=r'/(L|R|C)-(up|low)wing(#2)?$|/(L|R)-(up|low)aileron$',
                   span='z', mirror=True, stations='comb', spacing=0.24, min_island=40000),
-            ridge(ROUGHNESS, RIBS, name='tailplane and elevator', objects=r'/(stabilizer|elevators)$', span='z',
+            ridge(ROUGHNESS, RIBS * 0.5, name='tailplane and elevator', objects=r'/(stabilizer|elevators)$', span='z',
                   stations='comb', min_island=50000),
         ],
     ),

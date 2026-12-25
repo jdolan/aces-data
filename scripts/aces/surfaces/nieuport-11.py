@@ -57,7 +57,7 @@ SKINS = {
 UNIFORM = {k: 0.6 for k in ('alt', 'asi', 'fuel', 'turn')}
 
 MATERIALS = [
-    (r'cowl|propeller', {}),                    # aircraft/nieuport-11/finishes.py's own, with their finishes
+    (r'cowl|propeller|tube', {}),                    # aircraft/nieuport-11/finishes.py's own, with their finishes
     (r'texture(-[A-Za-z0-9_-]+)?', dict(hardness=2.0, specularity=1.5)),
     (r'interior|panel', dict(hardness=2.0, specularity=1.5)),
     (r'alt|asi|fuel|turn', dict(hardness=2.0, specularity=2.0, roughness=0.0)),

@@ -12,7 +12,7 @@ struts, wires, tyres and woodwork into the fittings' skin, a few texels to a par
 - the interplane struts, the tail skid and the wing-tip skids: the shared spruce, the grain along each; the
   centre-section's steel tubes, the undercarriage's legs and axle, the struts' sockets and the fittings: paint, a
   dark grey;
-- the wires: the shared casting, grey; the tyres: the shared rubber; the wheels' covers: cover, doped fabric in khaki;
+- the wires: the shared casting, grey; the tyres: tyre, a near-black rubber; the wheels' covers: cover, doped fabric in khaki;
 - the cockpits' walls, floors, bulkhead and board: the shared pine, at its scale, the grain along the fuselage;
 - the propeller: a picture from where each texel is on the blade (aircraft/aeg-g4/metals.py), in mahogany.
 
@@ -51,8 +51,9 @@ AXIS = 0.05                                     # the engine's axis, above the O
 SHEET = 0.5                                     # metres to one repeat of the cowl's aluminium
 
 # Each material's roughness, hardness and specularity. surfaces/sopwith-strutter.py holds the same.
-FINISH = {'cylinder': (1.0, 1.5, 2.0), 'cowl': (0.5, 1.5, 2.0), 'cover': (1.0, 1.0, 1.25),
-          'propeller': (0.75, 1.25, 3.0), 'steel': (0.7, 1.0, 1.5), 'paint': (1.0, 1.0, 1.25),
+FINISH = {'cylinder': (1.0, 1.5, 2.0), 'cowl': (0.5, 1.25, 2.0), 'cover': (1.0, 1.0, 1.25),
+          'propeller': (0.75, 1.0, 3.0), 'steel': (0.7, 1.0, 1.5), 'paint': (1.0, 1.0, 1.25),
+          'tyre': (1.0, 0.6, 1.0),
           'gunstock': (1.0, 1.0, 2.5)}
 # the conversion's materials that nothing wears after this
 FLAT = ('iron', 'alloy', 'brass', 'gun', 'parabellum')
@@ -85,7 +86,7 @@ def cowl():
     no relief at all, so that no face turns the light against its neighbour."""
     w = h = 512
     broad, brushed = noise((h, w), 60, 1973), noise((h, w), (60, 2.0), 1974)
-    colour = np.array((76.0, 78.0, 78.0)) * (1 + 0.04 * broad + 0.015 * brushed)[..., None]
+    colour = np.array((68.0, 70.0, 70.0)) * (1 + 0.04 * broad + 0.015 * brushed)[..., None]
     shine = 42 * (1 + 0.06 * broad + 0.04 * brushed)
     write_material(FOLDER, M, 'cowl', colour, np.zeros((h, w)), np.dstack((shine,) * 3), 150 + 6 * broad,
                    FINISH['cowl'])
@@ -122,6 +123,15 @@ def paint():
     colour = np.array((40.0, 42.0, 40.0)) * (1 + 0.05 * broad + 0.015 * soft)[..., None]
     write_material(FOLDER, M, 'paint', colour, np.zeros((h, w)), np.dstack((30 * (1 + 0.08 * broad),) * 3),
                    115 + 6 * broad, FINISH['paint'])
+
+
+def tyre():
+    """The tyres' rubber, a tile: near black, clouded, dull. The shared rubber reads a mottled grey-brown here."""
+    w = h = 256
+    broad, soft = noise((h, w), 30, 1981), noise((h, w), 3.0, 1982)
+    colour = np.array((24.0, 24.0, 25.0)) * (1 + 0.05 * broad + 0.02 * soft)[..., None]
+    write_material(FOLDER, M, 'tyre', colour, np.zeros((h, w)), np.dstack((18 * (1 + 0.08 * broad),) * 3),
+                   90 + 6 * broad, FINISH['tyre'])
 
 
 def mahogany():
@@ -278,7 +288,7 @@ def lay_fittings(places, colours):
         elif what == 'interior':
             laid = boards(some, PINE, rng, ACROSS if (high - low)[X] < 0.05 else X)
         elif what == 'tyre':
-            laid = tiled(some, RUBBER)
+            laid = tiled(some, 'tyre')
         elif what == 'disc':
             laid = [('cover', [(q[X] / 0.5, q[UP] / 0.5) for q in p]) for p in some]
         elif what == 'wire':
@@ -354,7 +364,7 @@ def main():
         if os.path.basename(path).startswith('wheels'):         # the covers' outer faces, in a squadron's red and white
             total['fittings'] += move(path, 'fuselage', lay_covers)
     aeg.FINISH = dict(aeg.FINISH, propeller=FINISH['propeller'], gunstock=FINISH['gunstock'])
-    for picture in (cylinder, cowl, cover, steel, paint, aeg.gunstock):
+    for picture in (cylinder, cowl, cover, steel, paint, tyre, aeg.gunstock):
         picture()
     aeg.propeller([p for p in paths if os.path.basename(p).startswith('propeller')])
     mahogany()

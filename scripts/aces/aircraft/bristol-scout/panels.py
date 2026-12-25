@@ -60,12 +60,43 @@ def main():
     im = np.asarray(Image.open(os.path.join(UP, 'Bristol1.png')).convert('RGB'), np.float32) / 255
     assert im.shape[0] == 2048, 'the skin is 2048 texels square'
     panel = mask(im)
-    paint(im, panel, out)
+    paint(linen(im), panel, out)
+    wings = np.asarray(Image.open(os.path.join(UP, 'Bristol2.png')).convert('RGB'), np.float32) / 255
+    Image.fromarray((np.clip(linen(wings), 0, 1) * 255 + 0.5).astype(np.uint8)).save(
+        os.path.join(os.path.dirname(out), 'Bristol2.png'))
     # the khaki livery's fuselage, whose panels are where the default's are (liveries/bristol-scout.py)
     late = np.asarray(Image.open(LATE).convert('RGB').resize((2048, 2048), Image.LANCZOS), np.float32) / 255
     paint(late, panel, os.path.join(os.path.dirname(out), 'Bristol1_late.png'))
     engine(os.path.join(os.path.dirname(out), 'Lerhone-9C.png'))
     cockpit(os.path.join(os.path.dirname(out), 'BScoutCp.png'))
+
+
+LINEN = np.array((226.0, 216.0, 186.0), np.float32) / 255     # clear doped linen: a pale cream (1264-unionflag-2015.jpg)
+
+
+def linen(im):
+    """The skin with its linen cleaned: the source painted yellow-brown clouds, stains and a pepper of specks into
+    the dope, which read as mould under the wings and on the tailplane, where 1264's and A1742's linen is even. The
+    linen's texels (cream: red over green over blue, neither grey nor strongly coloured) take one pale cream; their
+    broad light and dark is kept at a third, their fine light (the rib tapes) whole and their fine dark at a third."""
+    from scipy import ndimage
+    r, g, b = im[..., 0], im[..., 1], im[..., 2]
+    top = np.maximum(im.max(-1), 1e-3)
+    sat = (top - im.min(-1)) / top
+    lum = im.mean(-1)
+    is_linen = (r >= g - 0.01) & (g >= b - 0.01) & (sat > 0.07) & (sat < 0.62) & (lum > 0.33) & (r - b < 0.5)
+    is_linen = ndimage.binary_opening(is_linen, iterations=2)
+    w = ndimage.gaussian_filter(is_linen.astype(np.float32), 1.0)
+    if is_linen.sum() < 1000:
+        return im
+    weight = ndimage.gaussian_filter(is_linen.astype(np.float32), 10) + 1e-4
+    broad = ndimage.gaussian_filter(lum * is_linen, 10) / weight
+    mid = np.median(lum[is_linen])
+    fine = lum - broad
+    fine = np.where(fine < 0, 0.35 * fine, fine)
+    new = (mid + 0.33 * (broad - mid) + fine)[..., None] * (LINEN / LINEN.mean()) * (LINEN.mean() / mid)
+    print('linen: %.0f%% of the texels cleaned' % (100 * is_linen.mean()))
+    return im * (1 - w[..., None]) + new * w[..., None]
 
 
 def cockpit(out):

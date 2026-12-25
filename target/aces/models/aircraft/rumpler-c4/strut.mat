@@ -1,0 +1,6 @@
+{
+	diffusemap aircraft/rumpler-c4/strut
+	roughness 1
+	hardness 1.5
+	specularity 2
+}

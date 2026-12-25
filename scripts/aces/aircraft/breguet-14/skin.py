@@ -39,18 +39,18 @@ BLUE, WHITE, RED = (26.0, 44.0, 100.0), (214.0, 210.0, 200.0), (150.0, 26.0, 24.
 CAMOUFLAGE = (
     (90.0, 0.27, (150.0, 126.0, 84.0)),         # tan, on the fuselage: sand
     (70.0, 0.26, (150.0, 126.0, 84.0)),         # and on the wings, which the source shades darker
-    (62.0, 0.39, (56.0, 72.0, 50.0)),           # olive brown: dark green
-    (52.0, 0.42, (56.0, 72.0, 50.0)),
+    (62.0, 0.39, (62.0, 80.0, 56.0)),           # olive brown: dark green
+    (52.0, 0.42, (62.0, 80.0, 56.0)),
     (98.0, 0.10, (104.0, 118.0, 84.0)),         # grey green: light green
     (70.0, 0.10, (88.0, 62.0, 46.0)),           # grey brown: chestnut
-    (30.0, 0.45, (40.0, 36.0, 32.0)),           # black brown
-    (118.0, 0.05, (150.0, 146.0, 130.0)),       # the undersides' grey: pale grey-cream
-    (152.0, 0.04, (150.0, 146.0, 130.0)),
+    (30.0, 0.45, (70.0, 56.0, 48.0)),           # black brown: dark brown, for the survivor has little black
+    (118.0, 0.05, (176.0, 170.0, 152.0)),       # the undersides' grey: pale grey-cream
+    (152.0, 0.04, (176.0, 170.0, 152.0)),
 )
 PALETTE = tuple(CAMOUFLAGE[i][2] for i in (0, 2, 4, 5, 6))
 # the undersides' charts on the source (columns, rows): one paint there, whatever the source's shading makes of it
 UNDERSIDES = (((0, 1400), (1040, 1245)), ((30, 1380), (1455, 1680)), ((455, 930), (1680, 1850)), ((1400, 1680), (975, 1110)))
-UNDER = (150.0, 146.0, 130.0)
+UNDER = (176.0, 170.0, 152.0)
 # each rectangle on the source: its columns, its rows, and which of its ends is aft (the other is under the cowl)
 PANELS = (((485, 878), (171, 464), 1), ((1083, 1476), (565, 857), -1))
 

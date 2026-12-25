@@ -48,10 +48,12 @@ RINGED = '# fittings.py: the gun rings'
 
 DIALS = '# fittings.py: the board\'s dials'
 # what stands on the board: the model's instrument, and how far toward the left wing its copy stands from it
-# each copy: the dial it is taken from, how far left it goes, and its quarter of the gauges' picture (across, up)
-COPIES = (('asi', 0.265, (0, 1)), ('asi', 0.135, (1, 0)), ('asi', 0.56, (1, 1)), ('asi', -0.16, (0, 0)))
+# each copy: the dial it is taken from, how far left it goes, its quarter of the gauges' picture (across, up), and how
+# far its needle turns from upright, anticlockwise as the pilot sees it: the aircraft stands on the ground, its engines
+# stopped, so the tachometer and the oil are at their lowest marks and the radiator at about 10
+COPIES = (('asi', 0.265, (0, 1), 0), ('asi', 0.135, (1, 0), 108), ('asi', 0.56, (1, 1), 135), ('asi', -0.16, (0, 0), 135))
 GAUGES = 1024                                   # the gauges' picture: compass and tachometer above, oil and radiator below
-LETTERS = '/System/Library/Fonts/Supplemental/Arial Narrow Bold.ttf'
+LETTERS = os.path.join(FOLDER, '..', '..', '..', 'ui', 'fonts', 'LibreFranklin-SemiBold.ttf')    # aces-data's own
 BOARD = (1024, 512)                             # the board's picture
 BOARD_AT = ((-0.53, 1.06), (-0.49, 0.345))      # its left edge and width, its foot and height, in metres
 COVER = 0.30                                    # a wheel cover's radius, to the picture's edge
@@ -235,8 +237,17 @@ def board(obj):
     added = 0
     first = {m: list(obj.groups[m]) for m in (M + 'alt', M + 'asi', M + 'glass_ffffff')}     # the model's own
     gauges = obj.groups.setdefault(M + 'gauges', [])
-    for name, shift, (qx, qy) in COPIES:
+    for name, shift, (qx, qy), turn in COPIES:
         faces = first[M + name]
+        needle, hub = set(), None           # the needle is the dial's narrow part; its hub is the face's middle
+        for part in finishes.components(obj, faces):
+            q = np.array([obj.p[c[0] - 1] for face in part for c in face])
+            uv = np.array([obj.t[c[1] - 1] for face in part for c in face], dtype=float)
+            if np.ptp(q[:, 2]) < 0.01:
+                needle = {c[0] for face in part for c in face}
+            elif uv[:, 0].mean() > 0.5 and uv[:, 1].mean() > 0.5 and np.ptp(q[:, 0]) < 0.001:
+                hub = (q.min(0) + q.max(0)) / 2
+        cos, sin = math.cos(math.radians(turn)), math.sin(math.radians(turn))
         p = np.array([obj.p[c[0] - 1] for face in faces for c in face])
         low, high = p.min(0) - 0.01, p.max(0) + 0.01
         for material in (M + name, M + 'glass_ffffff'):
@@ -249,9 +260,15 @@ def board(obj):
                 for v, t, n in face:
                     if v not in new:
                         words = obj.v[v - 1].split()
-                        words[3] = '%.6f' % (float(words[3]) + shift)
+                        at = np.array(obj.p[v - 1], dtype=float)
+                        if v in needle and turn and hub is not None:
+                            up, left = at[1] - hub[1], at[2] - hub[2]
+                            at[1], at[2] = hub[1] + up * cos - left * sin, hub[2] + up * sin + left * cos
+                            words[2] = '%.6f' % at[1]
+                        at[2] += shift
+                        words[3] = '%.6f' % at[2]
                         obj.v.append(' '.join(words))
-                        obj.p.append(obj.p[v - 1] + (0, 0, shift))
+                        obj.p.append(at)
                         new[v] = len(obj.v)
                     corners.append((new[v], t, n))
                 uv = np.array([obj.t[t - 1] for _, t, _ in corners], dtype=float)
@@ -278,7 +295,7 @@ def paint_gauges():
         im = Image.new('L', (q, q), 0)
         d = ImageDraw.Draw(im)
         c, r = q / 2, 0.44 * q
-        big, small = ImageFont.truetype(LETTERS, int(0.085 * q)), ImageFont.truetype(LETTERS, int(0.062 * q))
+        big, small = ImageFont.truetype(LETTERS, int(0.075 * q)), ImageFont.truetype(LETTERS, int(0.05 * q))
         d.arc((c - r, c - r, c + r, c + r), 135, 45, fill=255, width=int(0.008 * q))
         count = round((high - low) / minor)
         for i in range(count + 1):
@@ -299,7 +316,7 @@ def paint_gauges():
         im = Image.new('L', (q, q), 0)
         d = ImageDraw.Draw(im)
         c, r = q / 2, 0.44 * q
-        big, small = ImageFont.truetype(LETTERS, int(0.11 * q)), ImageFont.truetype(LETTERS, int(0.06 * q))
+        big, small = ImageFont.truetype(LETTERS, int(0.1 * q)), ImageFont.truetype(LETTERS, int(0.052 * q))
         d.ellipse((c - r, c - r, c + r, c + r), outline=255, width=int(0.008 * q))
         for degrees in range(0, 360, 5):
             a = math.radians(90 - degrees)

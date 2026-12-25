@@ -46,6 +46,8 @@ SPRUCE, GUNSTEEL, CASTING, RUBBER, RADIATOR = o400.SPRUCE, o400.GUNSTEEL, o400.C
 WINGS, HULL, TANK, PROPELLER = M + 'wings', M + 'hull', M + 'tank', M + 'propeller'
 TYRE, TRIM, BOSS = M + 'tyre', M + 'trim', M + 'boss'
 INTERIOR, PLY, LINING = M + 'interior', M + 'ply', M + 'lining'
+STRUT = M + 'strut'
+o400.TILE[STRUT] = (1.1, 1.1)
 o400.TILE[PLY] = (1.0, 1.0)
 o400.TILE[LINING] = (0.5, 0.5)
 o400.TILE[TANK] = (1.0, 1.0)
@@ -242,7 +244,7 @@ def split(obj, at):
         elif swatch == 'orange' and (o400.named(parts, 'avant') or o400.named(parts, 'rebord')):
             rims[1 if abs(n[1]) > 0.7 else 0].append(face)      # the cockpits' rims: one grain, along the nacelle
         elif swatch in ('orange', 'prop'):
-            rods[SPRUCE].append(face)                   # struts, skids
+            rods[STRUT].append(face)                    # struts, legs and skids: bound spruce                   # struts, skids
         elif swatch == 'pale' or o400.named(parts, 'tuyeaux') or o400.named(parts, 'radiators'):
             rods[CASTING].append(face)                  # pipes, pulleys, the radiators' shells
         else:
@@ -370,6 +372,7 @@ def main():
     paint.boss(FOLDER, M)
     paint.ply(FOLDER, M)
     paint.lining(FOLDER, M)
+    paint.strut(FOLDER, M)
     paint.liveries(FOLDER, M)
     print(('faces to their own materials: ' + ', '.join(said)) if said else 'every part wears its own')
 

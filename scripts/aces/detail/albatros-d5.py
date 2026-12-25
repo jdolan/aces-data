@@ -14,7 +14,9 @@ SKINS = {
     # Every livery shares the fuselage's shine, and all but the default are painted: its plywood and its metal are
     # classed as painted, whatever the plain machine's varnish and grey-green look like, and the default's own
     # material takes its varnish's sheen (aircraft/albatros-d5/varnish.py).
-    'fuselage': dict(classes=from_surfaces(('wood', dict(surf='plywood')), ('paint', dict(surf='metal')))),
+    # Little wear and few scratches: the survivors' varnish and paint are whole, and smooth about the cockpit.
+    'fuselage': dict(classes=from_surfaces(('wood', dict(surf='plywood')), ('paint', dict(surf='metal'))),
+                     wear=0.35, scratches=0.2),
     'wings_left': dict(classes=from_surfaces()),
     'wings_right': dict(classes=from_surfaces()),
     'parts': dict(classes=from_surfaces(('iron', dict(parts=r'^engine$'))), positional=False, oil=0.4,

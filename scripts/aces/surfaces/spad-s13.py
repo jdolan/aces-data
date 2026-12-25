@@ -2,6 +2,7 @@
 
 X-Plane's OBJ8 names no parts, so each texture's faces are split by where they lie on the model, in
 spad-s13.obj's axes: x toward the nose, y up, z toward the left wing."""
+import os
 from common import CLASSES, ridge, COAMING
 
 AIRCRAFT = 'spad-s13'
@@ -35,7 +36,10 @@ def lower_wing(P, N):
 
 SKINS = {
     'ali': dict(
-        source='objects/ALI.png', material='aircraft/spad-s13/ali', diffuse=UP + 'ALI_ultrasharp-4x.png',
+        # the bare airframe, which plain.py paints with no squadron's markings on it, so that no livery shows
+        # another's through its paint, in its relief or its wear
+        source=os.path.expanduser(UP + 'ALI_bare.png'), material='aircraft/spad-s13/ali',
+        diffuse=UP + 'ALI_bare_ultrasharp-4x.png',
         parts=[
             ('upper wing', lambda P, N: upper_wing(P, N) & (abs(N['y']) > 0.3), 'ribbed'),
             ('lower wing', lambda P, N: lower_wing(P, N) & (abs(N['y']) > 0.3), 'ribbed'),
@@ -54,7 +58,8 @@ SKINS = {
                    min_island=100000)],
     ),
     'fuso': dict(
-        source='objects/FUSO.png', material='aircraft/spad-s13/fuso', diffuse=UP + 'FUSO_ultrasharp-4x.png',
+        source=os.path.expanduser(UP + 'FUSO_bare.png'), material='aircraft/spad-s13/fuso',
+        diffuse=UP + 'FUSO_bare_ultrasharp-4x.png',
         parts=[
             ('fin and rudder', lambda P, N: (P['x'] < -2.0) & (P['y'] > 0.4) & (abs(N['z']) > 0.5), 'ribbed'),
             ('wheel covers', lambda P, N: (P['y'] < -0.8) & (P['x'] > 1.6) & (abs(N['z']) > 0.7), 'fabric'),
@@ -69,7 +74,9 @@ SKINS = {
                    offset=0.0)],
     ),
     'dentro': dict(
-        source='objects/DENTRO.png', material='aircraft/spad-s13/dentro',
+        # cockpit.py's: the walls doped linen and the tank painted, where the package had them red and blue
+        source=os.path.expanduser(UP + 'DENTRO_plain.png'), material='aircraft/spad-s13/dentro',
+        diffuse=UP + 'DENTRO_plain_ultrasharp-4x.png',
         parts=[('cockpit', None, 'interior')],
         rewooded=True,
     ),
@@ -92,6 +99,7 @@ MATERIALS = [
     (r'panel', dict(hardness=2.0, specularity=2.0)),
     (r'propeller', dict(hardness=2.5, specularity=2.0)),
     (r'fuso_glass', dict(hardness=3.0, specularity=6.0, roughness=0.0)),
-    (r'exhaust', dict(hardness=1.0, specularity=1.5, roughness=1.0)),      # finishes.py's own
+    (r'exhaust', dict(hardness=1.0, specularity=2.2, roughness=1.0)),      # finishes.py's own
+    (r'strut', dict(hardness=1.0, specularity=3.25, roughness=1.25)),      # the shared spruce's values
     COAMING,
 ]

@@ -24,18 +24,26 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.dirname(HERE))
 import mgg8
 
-HEX = 0.34                      # a hexagon across, in metres
-JITTER = 0.30                   # how far a hexagon's middle strays, of HEX
+# A hexagon across, in metres. The R.VI's were far larger than the AEG's foot or so: two or three to the depth of its
+# fuselage, in the photographs of R.VIs outside their sheds (photos/staaken-r6/r25-16-tail-fuselage-hexagons.jpg).
+HEX = 0.75
+JITTER = 0.33                   # how far a hexagon's middle strays, of HEX
 SEAM = 0.006                    # half the width of the seam between two, in metres
-SEAM_DARK = 0.80
+SEAM_DARK = 0.95                # the seam's tone: hardly a line, as the colours of painted cloth meet with none
 # The hexagons' colours, far darker than the paint looks, as the viewer's sun is strong: slate blue, charcoal, grey,
 # a brownish grey, a mauve grey; and how often each comes.
-COLOURS = np.array([(38, 43, 52), (29, 31, 35), (50, 52, 55), (51, 47, 43), (46, 44, 51)], float)
+COLOURS = np.array([(38, 43, 51), (30, 32, 36), (50, 52, 55), (47, 44, 41), (45, 43, 49)], float)
 OFTEN = np.array([0.26, 0.22, 0.20, 0.16, 0.16])
 VARY = 0.07                     # each hexagon's own lightness, about its colour's
 SOURCE = 43.0                   # the source paint's mean lightness
 SHADE = 0.6                     # how much of the source's shade the new paint keeps
-NACELLE = (36.0, 40.0, 46.0)    # the nacelles' sheet metal, in one dark paint
+# The nacelles' sheet metal, in black paint with a satin sheen, as the one R.VI nacelle that survives, R.36/16's in Krakow
+# (photos/staaken-r6/krakow-nacelle-r36-16.jpg): near black, and never blue.
+NACELLE = (25.0, 26.0, 28.0)
+# Its hoops of strap, in metres, in the aircraft as shipped (the front propellers' hubs are at x = 7.37, the nacelles'
+# axes at y = +-4.05, z = 0): the first hoop's x and their spacing, the seam's height, a strap's width.
+HOOP_FROM, HOOP_EVERY, SEAM_Z, NACELLE_Y, STRAP = 6.85, 0.8, 0.0, 4.05, 0.03
+STRAP_COLOUR, RIVET_COLOUR = (33.0, 34.0, 36.0), (46.0, 47.0, 49.0)
 
 # What the palette's colours become: near blacks of the struts to a dark grey, the wires' pale grey to steel, the
 # radiators' to a darker one, the crosses' white to a duller one. (colour, to, how near in each channel)
@@ -68,16 +76,91 @@ class Field:
 
 
 FIELDS = [Field(61), Field(62), Field(63)]      # for faces that look along x, along y, up or down
+ROUND = Field(64)                               # for the fuselage, unrolled about its length
+HULL = None                                     # the fuselage's sections, while its skin is painted: see hull()
 
 
-def hexagons(p, n):
-    """The fabric's colour at places p whose faces look along n: each is painted flat across the axis it most faces."""
+def hull(tris):
+    """The fuselage's sections, from the faces that wear its paint: at each quarter metre of its length, the height
+    of its middle and its half height and half width. None for a skin that holds no fuselage. Its fins, which wear
+    the same paint, stand off its sides or on its centre line, and are left out."""
+    points = []
+    for t in tris:
+        if not str(t.role).startswith('rvi_fus_'):
+            continue
+        if np.abs(t.p[:, 1]).max() > 1.0 or (np.abs(t.p[:, 1]).max() < 0.06 and abs(t.n[0][1]) > 0.7):
+            continue
+        points.append(t.p)
+    if not points:
+        return None
+    q = np.concatenate(points)
+    if np.ptp(q[:, 0]) < 10:
+        return None
+    edges = np.arange(q[:, 0].min(), q[:, 0].max() + 0.25, 0.25)
+    which = np.clip(np.digitize(q[:, 0], edges) - 1, 0, len(edges) - 2)
+    xs, mid, half, wide = [], [], [], []
+    for k in range(len(edges) - 1):
+        mine = q[which == k]
+        if len(mine) < 3:
+            continue
+        xs.append((edges[k] + edges[k + 1]) / 2)
+        mid.append((mine[:, 2].min() + mine[:, 2].max()) / 2)
+        half.append(max(np.ptp(mine[:, 2]) / 2, 0.05))
+        wide.append(max(np.abs(mine[:, 1]).max(), 0.05))
+    return tuple(np.array(a) for a in (xs, mid, half, wide))
+
+
+def unrolled(p):
+    """Places on the fuselage as (x, the way round its section): each section is taken as a box of its own half
+    width and half height, and a place lies where the ray to it from the section's middle leaves that box, measured
+    round the box from the middle of its underside. The hexagons then run on over its corners, unbroken but at its
+    lower left edge."""
+    xs, mid, half, wide = HULL
+    h, w = np.interp(p[:, 0], xs, half), np.interp(p[:, 0], xs, wide)
+    y, z = p[:, 1], p[:, 2] - np.interp(p[:, 0], xs, mid)
+    t = 1.0 / np.maximum(np.maximum(np.abs(y) / w, np.abs(z) / h), 1e-6)
+    y, z = y * t, z * t
+    side = np.abs(y) / w >= np.abs(z) / h
+    s = np.where(side & (y > 0), w + (z + h),
+                 np.where(side, 3 * w + 2 * h + (h - z),
+                          np.where(z > 0, w + 2 * h + (w - y), y)))
+    return np.column_stack([p[:, 0], s])
+
+
+def hexagons(p, n, how=''):
+    """The fabric's colour at places p whose faces look along n: the fuselage's unrolled about its length, so that
+    its hexagons run over its corners; anything else, and the fuselage's ends, flat across the axis it most faces."""
     out = np.zeros((len(p), 3))
     axis = np.argmax(np.abs(n), axis=1)
+    done = np.zeros(len(p), bool)
+    if HULL is not None and how.startswith('rvi_fus_'):
+        fin = (np.abs(p[:, 1]) > 1.0) | ((np.abs(p[:, 1]) < 0.06) & (np.abs(n[:, 1]) > 0.7))
+        done = ~fin & (np.abs(n[:, 0]) < 0.7)
+        if done.any():
+            out[done] = ROUND.paint(unrolled(p[done]))
     for a in range(3):
-        at = axis == a
+        at = (axis == a) & ~done
         if at.any():
             out[at] = FIELDS[a].paint(p[at][:, [i for i in range(3) if i != a]])
+    return out
+
+
+def nacelle(p, n):
+    """A nacelle's black sheet at places p: its panels are joined under hoops of strap every 0.8 m and along a seam
+    at mid height on either side, each with a row of fasteners, as the Krakow nacelle's are."""
+    out = np.tile(np.array(NACELLE), (len(p), 1))
+    along = (HOOP_FROM - p[:, 0]) / HOOP_EVERY
+    hoop = np.abs(along - np.rint(along)) * HOOP_EVERY
+    seam = np.where(np.abs(n[:, 1]) > 0.5, np.abs(p[:, 2] - SEAM_Z), 1.0)
+    d = np.minimum(hoop, seam)
+    strap = d < STRAP / 2
+    out[strap] = STRAP_COLOUR
+    out[(d >= STRAP / 2) & (d < STRAP / 2 + 0.006)] *= 0.7             # the strap's edge, in shadow
+    # the fasteners: one every 12 cm along a strap, round its hoop or along its seam
+    run = np.where(hoop < seam, np.hypot(np.abs(p[:, 1]) - NACELLE_Y, p[:, 2] - SEAM_Z) * np.arctan2(
+        p[:, 2] - SEAM_Z, np.abs(p[:, 1]) - NACELLE_Y), p[:, 0])
+    head = strap & (np.hypot(d, np.abs(run / 0.12 - np.rint(run / 0.12)) * 0.12) < 0.009)
+    out[head] = RIVET_COLOUR
     return out
 
 
@@ -87,8 +170,8 @@ def painter(texels):
         if how.startswith('rvi_'):
             shade = np.clip(rgb.mean(-1) / SOURCE, 0.7, 1.25) ** SHADE
             if how.startswith('rvi_nac_'):
-                return np.array(NACELLE) * shade[:, None]
-            return hexagons(p, n) * shade[:, None]
+                return nacelle(p, n) * shade[:, None]
+            return hexagons(p, n, how) * shade[:, None]
         if how == 'colour':
             for colour, to, near in REPAINT:
                 mine = np.abs(rgb - np.array(colour, float)).max(-1) < near
@@ -107,7 +190,13 @@ def main():
         n = n / max(np.linalg.norm(n), 1e-12)
         return t._replace(n=np.tile(n if (n @ t.n.mean(0)) >= 0 else -n, (3, 1)))
 
-    mgg8.bake = lambda tris, px, uvm, size, paint: bake([flat(t) for t in tris], px, uvm, size, painter(paint))
+    def baked(tris, px, uvm, size, paint):
+        global HULL
+        tris = [flat(t) for t in tris]
+        HULL = hull(tris)
+        return bake(tris, px, uvm, size, painter(paint))
+
+    mgg8.bake = baked
     mgg8.main()
 
 

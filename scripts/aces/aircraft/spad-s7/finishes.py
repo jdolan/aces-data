@@ -207,7 +207,8 @@ def move(path, at):
                 gone.add(k)
             continue
         laid = {'wheel': lay_wheel,
-                'axle': lambda q: aeg.lay_tile(q, CAST), 'boss': lambda q: aeg.lay_tile(q, BLUED),
+                'axle': lambda q: [(M + 'legs', uv) for _, uv in aeg.lay_tile(q, CAST, (PIPE, PIPE))],       # the fairing, painted as the legs
+                'boss': lambda q: aeg.lay_tile(q, BLUED),
                 'legs': lambda q: [(M + 'legs', uv) for _, uv in aeg.lay_tile(q, CAST, (PIPE, PIPE))],
                 'wires': lambda q: aeg.lay_tile(q, BLUED), 'gun': lambda q: aeg.lay_tile(q, BLUED),
                 'exhaust': lambda q: [(M + 'exhaust', uv) for _, uv in aeg.lay_tile(q, CAST, (PIPE, PIPE))],

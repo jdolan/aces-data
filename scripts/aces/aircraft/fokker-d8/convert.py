@@ -31,6 +31,7 @@ Needs numpy, scipy and Pillow.
 import argparse, collections, io, json, os, re, shutil, sys, zipfile
 import numpy as np
 from PIL import Image
+from scipy.ndimage import gaussian_filter
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SCRIPTS = os.path.dirname(os.path.dirname(HERE))                    # scripts/aces
@@ -734,14 +735,16 @@ def marks(tris):
         x, MARKS['fuselage'][1], near[:, 2].min(), near[:, 2].max()))
     rudder = points([t for t in tris if t.node == 'ruder.001'])
     lo, hi = rudder.min(0), rudder.max(0)
-    MARKS['rudder'] = (float(lo[0] + 0.45 * (hi[0] - lo[0])), float((lo[2] + hi[2]) / 2), 0.42)
+    # the rudder's whole depth, as the fuselage's is the side's
+    MARKS['rudder'] = (float(lo[0] + 0.45 * (hi[0] - lo[0])), float((lo[2] + hi[2]) / 2), float(0.86 * (hi[2] - lo[2])))
 
 
 def paint(role, p, n, uv):
     """The colour (n, 3) of the texels of a role at places p, facing n, at chart places uv (metres)."""
     finish = ROLE[role][2]
     if isinstance(finish, tuple):
-        return np.array(finish, float)[None].repeat(len(p), 0) * mottle(p, 0.08)[:, None]
+        # one even paint: at 0.08 the cowl was clouded in blotches
+        return np.array(finish, float)[None].repeat(len(p), 0) * mottle(p, 0.025)[:, None]
     under = np.clip((-n[:, 2] - 0.35) / 0.2, 0, 1)[:, None]
     if finish == 'wing':
         # Streaked by brush along the chord: dark green with browner drags above; pale blue below, smooth and
@@ -890,6 +893,11 @@ def main():
         layout[skin] = {c: list(b) for c, b in bands.items()}
         uv[idx] = u
         img, used = bake(sub, px, px / scale, spec['size'], paint)
+        # Softened by a texel, within what is painted: the printed fabric's polygons and the crosses are drawn by
+        # texel, and their slanted edges were stair-stepped close up.
+        mask = (used if used.ndim == 2 else used[..., 0]).astype(float)
+        soft = gaussian_filter(img.astype(float) * mask[..., None], (0.8, 0.8, 0)) / np.maximum(gaussian_filter(mask, 0.8), 1e-3)[..., None]
+        img = np.where(mask[..., None] > 0, np.clip(soft, 0, 255), img).astype(img.dtype)
         save_jpeg(img, os.path.join(args.src, skin + '.jpg'))
         save_jpeg(img, os.path.join(args.out, skin + '.jpg'))
         print('wrote %s: %dx%d, %.0f%% of it used' % (skin, img.shape[1], img.shape[0], 100 * used.mean()))
