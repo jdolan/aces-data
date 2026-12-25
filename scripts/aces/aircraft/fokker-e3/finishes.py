@@ -221,9 +221,9 @@ def cowl():
                                    mode='wrap')                     # -0.11 to 0.11
     broad = noise((size, size), 80, 1917)
     colour = np.array((168.0, 166.0, 159.0)) * (1 + 0.05 * t + 0.04 * lane + 0.02 * broad)[..., None]
-    shine = ndimage.gaussian_filter(np.clip(120 * (1 + 0.9 * t + 0.7 * lane + 0.04 * broad), 40, 250), 1.0, mode='wrap')
-    write_material(FOLDER, M, 'cowl', colour, 0.04 * ndimage.gaussian_filter(t, 1.5, mode='wrap') + 0.05 * ndimage.gaussian_filter(lane, 1.5, mode='wrap'),
-                   np.dstack((shine, shine, shine * 1.02)), 190 + 40 * t, COWL)
+    shine = ndimage.gaussian_filter(np.clip(120 * (1 + 0.9 * t + 0.7 * lane + 0.04 * broad), 40, 250), 1.5, mode='wrap')
+    write_material(FOLDER, M, 'cowl', colour, 0.02 * ndimage.gaussian_filter(t + lane, 3.0, mode='wrap'),
+                   np.dstack((shine, shine, shine * 1.02)), 200, COWL)
 
 
 def varnish():
