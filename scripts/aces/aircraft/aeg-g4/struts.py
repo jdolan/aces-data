@@ -22,7 +22,7 @@ CLEAN = os.path.join(ROOT, 'src', 'aces', 'aircraft', 'aeg-g4')
 SHIPPED = os.path.join(ROOT, 'target', 'aces', 'models', 'aircraft', 'aeg-g4')
 # the palette's, for struts and wheel covers; and the markings' black, which the bombs on their racks wear
 BLACKS = [(0x1b, 0x1d, 0x20), (0x19, 0x1b, 0x19), (0x12, 0x10, 0x12)]
-GREY = (33.0, 35.0, 38.0)                               # near black, as the survivor's tubes are, but not flat
+GREY = (42.0, 44.0, 47.0)                               # near black, as the survivor's tubes are, and pale enough to keep their form
 NEAR = 7.0                                              # a texel this near a black, each channel, is one of them
 
 

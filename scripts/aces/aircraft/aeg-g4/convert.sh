@@ -49,6 +49,8 @@ fi
 "$PYTHON" -I "$Q/scripts/aces/acweapon.py" $NAME
 # the engines, propellers and guns take materials of their own, and the shared metals
 "$PYTHON" -I "$HERE/$NAME/metals.py"
+# the nose cap's two small charts, which acdetail.py paints as flat diamonds
+"$PYTHON" -I "$HERE/$NAME/darn.py"
 # the ambient occlusion of what ships, last: whatever writes an OBJ again drops it
 "$PYTHON" -I "$Q/scripts/aces/acocclusion.py" $NAME
 # the note on the gunners' pillars, which no step above writes, at the listing's end
