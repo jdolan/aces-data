@@ -159,6 +159,7 @@ SEAT = (0.30, 0.0, -0.76)
 # between DR1_HIGH and DR1_TOP. Of its skin (DR1_SKIN), too, only the small pieces are taken, the instruments'
 # faces, their paint packed into a texture of their own (DIALS). DR1_FLOOR is the height of its floor.
 DR1 = 'fokker-dr1'
+DR1_SHARED = {'materials/casting': 'dirtmap'}
 DR1_BOX = ((-0.2, -0.45, -0.75), (1.75, 0.45, 0.33))
 DR1_SKIN, DR1_SKIP, DIALS, DIAL_SIZE = 'dr1', ('leather', 'dr1trans'), 'dials', 0.25
 DR1_EYE_X, DR1_FLOOR = 0.8, -0.13
@@ -399,8 +400,19 @@ def dr1_cockpit(models, x, floor):
             X, Z, Y = map(float, a[1:4])
             vn.append((X, Y, Z))
         elif a[0] == 'usemtl':
-            material = a[1].split('/')[-1]
-        elif a[0] == 'f' and material not in DR1_SKIP:
+            # The Dr.I's own materials by their bare names, which copy_materials() copies here. Its fittings that
+            # its polishing moved to a shared material come back to the material they wore (DR1_SHARED): here
+            # they are the cockpit's, drawn from within alone (model.cfg's "face"), which a shared material,
+            # worn by the engine too, can't be. What it borrows of another aircraft (its Spandaus) is left.
+            if a[1].startswith('aircraft/%s/' % DR1):
+                material = a[1].split('/')[-1]
+            elif a[1].startswith('aircraft/'):
+                material = None
+            elif a[1] in DR1_SHARED:
+                material = DR1_SHARED[a[1]]
+            else:
+                fail('%s wears %s, which DR1_SHARED does not name' % (DR1, a[1]))
+        elif a[0] == 'f' and material is not None and material not in DR1_SKIP:
             # the file's faces are reversed, as write_obj writes them
             c = [tuple(int(i) - 1 for i in s.split('/')) for s in a[1:]]
             c = [c[0], c[2], c[1]]

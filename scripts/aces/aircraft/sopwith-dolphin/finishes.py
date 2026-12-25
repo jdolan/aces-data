@@ -44,9 +44,9 @@ NAME = 'sopwith-dolphin'
 FOLDER = os.path.join(ROOT, 'target', 'aces', 'models', 'aircraft', NAME)
 CLEAN = os.path.join(ROOT, 'src', 'aces', 'aircraft', NAME)
 M = 'aircraft/%s/' % NAME
-aeg.FOLDER, aeg.M = FOLDER, M                   # its propeller's picture, written here
-aeg.FINISH = dict(aeg.FINISH, propeller=(0.5, 1.25, 3.0))
-aeg.PLY = 0.028                                 # seven or so plies through the boss, as the photographs show
+aeg.FOLDER, aeg.M = FOLDER, M                   # its helpers find this aircraft's faces by its materials' names
+PROPELLER = (0.5, 1.25, 3.0)                    # the airscrew's roughness, hardness and specularity
+PLY = 0.028                                     # seven or so plies through the boss, as the photographs show
 X, UP, ACROSS = 0, 1, 2                         # an OBJ's axes: toward the nose, up, toward a wing
 BLUED, RUBBER, CORE, SPRUCE = 'materials/gunsteel', 'materials/rubber', 'materials/radiator', M + 'spruce'
 # The struts' spruce, pale honey under a clear varnish as C3988's are (photos/sopwith-dolphin/
@@ -92,8 +92,62 @@ def spruce():
     woods.paint('spruce', HONEY)
 
 
+def propeller(paths):
+    """Paints the propeller's texture: each file's faces lie about its hub, the airscrew's axis along x. It is this
+    aircraft's own painter, in walnut and ash by turns, as the Albatros C.III's is: the AEG G.IV's, which it once
+    borrowed, now paints the one warm brown of the survivor in Ottawa."""
+    size = 2048
+    faces = [f for path in paths for f in aeg.faces_of(path, 'propeller')]
+    if not faces:
+        return
+    pos, nrm = aeg.raster(size, [uv for _, uv in faces], [p for p, _ in faces])
+    flat = np.concatenate([p for p, _ in faces])[:, (UP, ACROSS)]
+    blade = np.linalg.svd(flat - flat.mean(0), full_matrices=False)[2][0]      # the blades' line, in the disc
+    along = pos[..., UP] * blade[0] + pos[..., ACROSS] * blade[1]
+    chord = pos[..., ACROSS] * blade[0] - pos[..., UP] * blade[1]
+    radius = np.hypot(pos[..., UP], pos[..., ACROSS])
+
+    # the wood's grain along the blade, from tiles that repeat: 2 mm a texel
+    tile = 1024
+    fibres, rings = noise((tile, tile), (3.0, 40), 1941), noise((tile, tile), (5.0, 120), 1942)
+    figure = noise((tile, tile), (25, 90), 1943)
+    at = (np.round(chord / 0.0006).astype(int) % tile, np.round(along / 0.002).astype(int) % tile)
+    fibres, rings, figure = fibres[at], rings[at], figure[at]
+    # the plies, through the blade: walnut and ash by turns, a glue line between
+    t = pos[..., X] / PLY + 0.06 * figure
+    k, f = np.floor(t), t - np.floor(t)
+    edge = np.minimum(f, 1 - f)
+    walnut, ash = np.array((27.0, 17.0, 11.0)), np.array((36.0, 24.0, 14.0))
+    colour = np.where((k % 2 == 0)[..., None], walnut, ash) * (1 + 0.07 * rings + 0.03 * fibres + 0.06 * figure)[..., None]
+    glue = np.clip(1 - edge / 0.06, 0, 1)
+    colour *= (1 - 0.2 * glue)[..., None]
+    shine = 64 * (1 + 0.05 * figure)
+    gloss = 205 + 6 * figure
+    height = 0.05 * fibres + 0.08 * rings
+    # the boss's plates, fore and aft: steel, eight bolts on a circle
+    plate = (radius < 0.098) & (np.abs(nrm[..., X]) > 0.7)
+    cloud = noise((size, size), 30, 1944)
+    colour[plate] = (np.array((34.0, 36.0, 40.0)) * (1 + 0.07 * cloud)[..., None])[plate]
+    shine[plate] = 80
+    gloss[plate] = 190
+    height[plate] = 0
+    for i in range(8):
+        a = (i + 0.5) * np.pi / 4
+        d = np.hypot(pos[..., UP] - 0.068 * np.cos(a), pos[..., ACROSS] - 0.068 * np.sin(a)) / 0.011
+        nut = plate & (d < 1)
+        colour[plate & (d >= 1) & (d < 1.4)] *= 0.55
+        colour[nut] = (64.0, 63.0, 60.0)
+        height[nut] = 3 * (0.4 + aeg.bump(d[nut]))
+    bore = plate & (radius < 0.028)
+    colour[bore] = (24.0, 24.0, 25.0)
+    shine[bore] = 40
+    ring = plate & (np.abs(radius - 0.094) < 0.003)
+    colour[ring] *= 0.6
+    write_material(FOLDER, M, 'propeller', colour, height, np.dstack((shine,) * 3), gloss, PROPELLER)
+
+
 def blades(path):
-    """Paints the airscrew's blades grey beyond its boss, over the wood that aeg.propeller() drew: the paint ends
+    """Paints the airscrew's blades grey beyond its boss, over the wood that propeller() drew: the paint ends
     in a soft line across each blade."""
     faces = aeg.faces_of(path, 'propeller')
     files = [os.path.join(FOLDER, 'propeller' + end) for end in ('.jpg', '_spec.png', '_norm.jpg')]
@@ -269,7 +323,7 @@ def main():
         if PAINTS[name][3]:
             paint(name)
     spruce()
-    aeg.propeller([p for p in paths if os.path.basename(p) == 'propeller.obj'])
+    propeller([p for p in paths if os.path.basename(p) == 'propeller.obj'])
     blades(os.path.join(FOLDER, 'propeller.obj'))
     skin = np.array(Image.open(os.path.join(CLEAN, 'fittings.jpg')).convert('RGB'))
     lay_fittings = fittings(skin, json.load(open(os.path.join(CLEAN, 'atlas.json')))['fittings'])

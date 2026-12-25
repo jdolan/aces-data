@@ -15,17 +15,17 @@
    "wood": 0.2451
   },
   "default": {
-   "gloss_median": 21.2,
-   "spec_mean": 0.106
+   "gloss_median": 21.4,
+   "spec_mean": 0.107
   },
   "specularity": 1.5
  },
  "texture": {
   "classes": {
-   "lacquer": 0.1113,
-   "linen": 0.3508,
+   "lacquer": 0.1107,
+   "linen": 0.3576,
    "steel": 0.0022,
-   "wood": 0.0256
+   "wood": 0.0263
   },
   "default": {
    "gloss_median": 15.6,

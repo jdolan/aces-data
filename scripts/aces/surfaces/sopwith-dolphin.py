@@ -16,8 +16,9 @@ SOURCE = os.path.normpath(os.path.join(HERE, '..', '..', '..', 'src', 'aces', 'a
 ROUGHNESS = 2.0
 # The RAF Museum's C3988 shows low ridges on the lower wing's top at a raking angle, and under the upper wing flat
 # linen with the ribs marked by their tapes' lines alone (photos/sopwith-dolphin/hendon-wing-top-tail-right.jpg,
-# hendon-underside-lower-wing-left.jpg). At 30, and at the 35 that the audit measured, they were dark bands.
-RIB_LIMIT = 22.0
+# hendon-underside-lower-wing-left.jpg). acsurfaces.py softens a ridge's flanks to this limit and no further, so
+# ridges as wide as these shade as broad dark bands at 30 and at 22 alike: at 8 they are low ridges.
+RIB_LIMIT = 8.0
 
 CLASSES = dict(CLASSES,
                # the source's paint is mottled and streaked: raised as relief it is stucco on flat linen
@@ -56,7 +57,7 @@ SKINS = {
 }
 
 MATERIALS = [
-    (r'wings|fuselage|tail(-[a-z0-9]+)?', dict(hardness=2.0, specularity=1.5)),
+    (r'(wings|fuselage|tail)(-[a-z0-9]+)?', dict(hardness=2.0, specularity=1.5)),
     (r'fittings|alloy|gun|exhaust', dict(hardness=2.0, specularity=2.0)),
     (r'dials', dict(hardness=2.5, specularity=3.0)),
     # the airscrew's own picture, which aircraft/sopwith-dolphin/finishes.py writes whole, last: the same values

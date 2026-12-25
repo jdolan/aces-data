@@ -4,8 +4,8 @@
    "linen": 0.2492
   },
   "default": {
-   "gloss_median": 12.3,
-   "spec_mean": 0.087
+   "gloss_median": 13.9,
+   "spec_mean": 0.096
   },
   "specularity": 1.5
  },
@@ -14,8 +14,8 @@
    "linen": 0.7207
   },
   "default": {
-   "gloss_median": 12.4,
-   "spec_mean": 0.091
+   "gloss_median": 14.2,
+   "spec_mean": 0.1
   },
   "specularity": 1.25
  },
@@ -24,8 +24,8 @@
    "steel": 1.0
   },
   "default": {
-   "gloss_median": 150.8,
-   "spec_mean": 0.47
+   "gloss_median": 155.9,
+   "spec_mean": 0.481
   },
   "specularity": 2.75
  },
@@ -34,8 +34,8 @@
    "steel": 1.0
   },
   "default": {
-   "gloss_median": 150.6,
-   "spec_mean": 0.471
+   "gloss_median": 155.2,
+   "spec_mean": 0.481
   },
   "specularity": 2.75
  },
@@ -44,8 +44,8 @@
    "aluminium": 1.0
   },
   "default": {
-   "gloss_median": 106.1,
-   "spec_mean": 0.531
+   "gloss_median": 107.9,
+   "spec_mean": 0.54
   },
   "specularity": 2.25
  },
@@ -54,8 +54,8 @@
    "brass": 1.0
   },
   "default": {
-   "gloss_median": 211.1,
-   "spec_mean": 0.56
+   "gloss_median": 215.2,
+   "spec_mean": 0.57
   },
   "specularity": 3.0
  },
@@ -64,8 +64,8 @@
    "leather": 1.0
   },
   "default": {
-   "gloss_median": 18.5,
-   "spec_mean": 0.129
+   "gloss_median": 20.4,
+   "spec_mean": 0.14
   },
   "specularity": 1.25
  },
@@ -75,8 +75,8 @@
    "wood": 0.3039
   },
   "default": {
-   "gloss_median": 15.2,
-   "spec_mean": 0.101
+   "gloss_median": 15.4,
+   "spec_mean": 0.106
   },
   "specularity": 1.25
  },
@@ -87,8 +87,8 @@
    "wood": 0.1897
   },
   "default": {
-   "gloss_median": 15.2,
-   "spec_mean": 0.135
+   "gloss_median": 15.4,
+   "spec_mean": 0.141
   },
   "specularity": 2.75
  },
@@ -97,8 +97,8 @@
    "blued": 1.0
   },
   "default": {
-   "gloss_median": 61.5,
-   "spec_mean": 0.335
+   "gloss_median": 63.1,
+   "spec_mean": 0.341
   },
   "specularity": 3.0
  },
@@ -108,8 +108,8 @@
    "steel": 0.25
   },
   "default": {
-   "gloss_median": 66.4,
-   "spec_mean": 0.372
+   "gloss_median": 68.2,
+   "spec_mean": 0.378
   },
   "specularity": 3.0
  },
@@ -118,8 +118,8 @@
    "steel": 1.0
   },
   "default": {
-   "gloss_median": 139.8,
-   "spec_mean": 0.44
+   "gloss_median": 150.7,
+   "spec_mean": 0.464
   },
   "specularity": 2.75
  },
@@ -128,8 +128,8 @@
    "lacquer": 1.0
   },
   "default": {
-   "gloss_median": 283.0,
-   "spec_mean": 0.376
+   "gloss_median": 300.6,
+   "spec_mean": 0.396
   },
   "specularity": 3.25
  }

@@ -94,5 +94,22 @@ def main():
     print('plain skins in', OUT)
 
 
+def cockpit():
+    """The cockpit's skin with its wood calmer: the package's is a saturated orange and yellow, which reads as
+    plastic beside the struts' honey varnish. Its wood keeps three quarters of its colour and loses a tenth of its
+    light; nothing else changes."""
+    source = os.path.join(S, 'nieuport-n17', 'x', 'Nieuport XVII_12_0_4', 'objects', 'DENTRO.png')
+    im = Image.open(source).convert('RGBA')
+    a = np.asarray(im, float)
+    rgb = a[..., :3]
+    top = rgb.max(-1, keepdims=True)
+    sat = (top[..., 0] - rgb.min(-1)) / np.maximum(top[..., 0], 1)
+    wood = ndimage.gaussian_filter(((sat > 0.35) & (rgb[..., 0] > 1.3 * rgb[..., 2])).astype(float), 1.0)[..., None]
+    calm = (top - (top - rgb) * 0.75) * 0.9
+    a[..., :3] = rgb * (1 - wood) + calm * wood
+    Image.fromarray(np.clip(a, 0, 255).astype(np.uint8), 'RGBA').save(os.path.join(OUT, 'DENTRO.png'))
+
+
 if __name__ == '__main__':
     main()
+    cockpit()

@@ -45,7 +45,7 @@ SKINS = {
             # nearly flat on the Shuttleworth machine, F904 (photos/raf-se5a/f904-ground-rear-wing-top.jpg), where the
             # wings' ribs stand as ridges: a third of the wings' strength
             dict(TAPE, name='fin and rudder', objects=r'/(derive|direction)$', span='y', spacing=0.2, offset=0.0,
-                 strength=1.6),
+                 strength=0.8),
         ],
     ),
     # the cockpit's walls wear the shared pine (aircraft/raf-se5a/cockpit.py): the interior's skin is gone
@@ -58,8 +58,8 @@ SKINS = {
 # f904-fuselage-serial-lacing.jpg), an olive khaki on the RAF Museum's F938 (f938-side-underside.jpg). PC10 here lies
 # between them, laid over the model's paint so that some of its mottle stays. The roundels were 89 texels in radius
 # with stepped edges: drawn again where they were, with the thin white ring that an upper surface's has.
-PC10 = (62, 52, 36)
-PANEL = (56, 53, 47)            # the engine bay's metal panels: a dark grey brown (f904-cowling-panel.jpg)
+PC10 = (43, 33, 24)             # a dark chocolate, as F904 wears it (f904-ground-side.jpg); it draws far lighter
+PANEL = (36, 35, 33)            # the engine bay's metal panels: a dark grey brown (f904-cowling-panel.jpg)
 CREAM = (196, 184, 152)         # clear-doped linen, underneath (f904-flying-underside.jpg)
 BLUE, WHITE, RED = (40, 54, 108), (228, 226, 218), (188, 44, 38)
 BAY = 1.75                      # the fuselage forward of this is metal, as aircraft/raf-se5a/finishes.py has it
@@ -70,21 +70,32 @@ def flat(rgb, cover):
 
 
 def dope(P, N):
-    """PC10 over the fuselage and the fin, and the panels' paint over the engine bay. The fin's painted bands and
-    rivet dots go under it: the photographs show smooth fabric."""
+    """PC10 over the fuselage, the panels' paint over the engine bay, and the roundel on each side that every
+    S.E.5a wore, where McCudden's livery lays its own (liveries/raf-se5a.py)."""
     x = P['x']
-    return marks.layers(flat(PC10, np.full(x.shape, 0.82)), flat(PANEL, np.where(x > BAY, 0.9, 0.0)))
+    R = 0.205
+    return marks.layers(flat(PC10, np.full(x.shape, 0.82)), flat(PANEL, np.where(x > BAY, 0.9, 0.0)),
+                        *[marks.disc(P, N, -1.40, 0.11, r, rgb) for r, rgb in ((R, BLUE), (R * 0.66, WHITE), (R * 0.33, RED))])
 
 
 def fin(P, N):
-    return flat(PC10, np.full(P['x'].shape, 0.92))
+    return flat(PC10, np.full(P['x'].shape, 0.97))
 
 
 def surfaces(P, N):
     """PC10 over what faces up of the wings and the tail; clear-doped cream over what faces down, where the model's
-    paint is a mottled grey with a dark line about every edge."""
+    paint is a mottled grey with a dark line about every edge. The ribs and the two spars show through the cream as
+    shadows, as light through the linen shows them (photos/raf-se5a/f904-flying-underside.jpg)."""
+    x, y, z = P['x'], P['y'], np.abs(P['z'])
     up = N['y'] > 0
-    return marks.layers(flat(PC10, np.where(up, 0.82, 0.0)), flat(CREAM, np.where(up, 0.0, 0.8)))
+    tail = x < -2.0
+    pitch = np.where(tail, 0.22, 0.30)
+    rib = marks.cover(0.011 - np.abs((z + pitch / 2) % pitch - pitch / 2), 0.006)
+    lead = np.where(y > 0.9, 2.13, 1.64)                        # the wings' leading edges: upper, lower
+    spar = np.maximum(marks.cover(0.02 - np.abs(x - (lead - 0.22)), 0.01), marks.cover(0.02 - np.abs(x - (lead - 0.98)), 0.01))
+    shadow = np.where(up, 0.0, np.maximum(0.42 * rib, np.where(tail, 0.0, 0.3 * spar)))
+    return marks.layers(flat(PC10, np.where(up, 0.82, 0.0)), flat(CREAM, np.where(up, 0.0, 0.9)),
+                        flat(tuple(0.6 * c for c in CREAM), shadow))
 
 
 def rudder(P, N):

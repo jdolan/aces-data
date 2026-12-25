@@ -21,10 +21,12 @@ scripts/aces/detail/fokker-dr1.py dr1` (two minutes). Preview a livery in second
 1. Marking edges step close up (fuselage and rudder crosses, liveries' birds and faces): the sheet is 2048 at about
    200 texels/m. The gauges' top-left quarter of `dr1` looks unused (the OBJ has only `benzin`): confirm with the
    used mask, then lay the fuselage sides and rudder there larger, or go to 4096.
-2. 16 of 40 rods wear the skin; the nose wears the wings' picture (3.2 m2): `aircraft/raf-se5a/parts.py`, rewood.
-3. Wheels 2.5 mm off their axis (wheels.obj): as `centre()` in finishes.py, but about the axle (across), each wheel.
+2. (Not tried in the last pass.) 16 of 40 rods wear the skin; the nose wears the wings' picture (3.2 m2): `aircraft/raf-se5a/parts.py`, rewood.
+3. (Wheels on their axle and the tail skid in ash: done in finishes.py's `wheels()` and `tail_skid()`, 25 Dec.)
 4. The under-wing white panels are the size of the model's cross quads, short of full chord: enlarge the quads.
-5. Cowl speckled and facetted (05); a grey stub drum on the fuselage side; the tail skid cast-grey, should be ash.
+5. Cowl speckled and facetted (05); a grey stub drum on the fuselage side. The cowling's texels (x 195-1178, y 1086-1830
+   of 2048) lie among the hull sides' rows, so a `regions` rectangle can't isolate them: take them by part in acdetail
+   (`any_parts` class) with less oil and grime, or give the cowl a skin of its own.
 6. Cockpit: no board (right: the Dr.I had none), but the fuel gauge is noise in the viewer (1024 face, 29 px).
 7. Rib relief 31 degrees against a limit of 30; trailing-edge saw-teeth are right (Orchestrator): leave them.
 
