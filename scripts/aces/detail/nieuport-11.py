@@ -7,8 +7,11 @@ AIRCRAFT = 'nieuport-11'
 
 globals().update(places(AIRCRAFT, rotary=True))
 PATCHES = 5
+# The weathering's oil and grime lay long dark streaks down the chord and along the fuselage, which read as bark on
+# the camouflage: a third of the oil, and less than half of the grime on the airframe's skin.
+OIL = 0.3
 
 SKINS = {
-    'texture': dict(classes=from_surfaces(*FG)),
+    'texture': dict(classes=from_surfaces(*FG), grime=0.4),
     'interior': dict(classes=from_surfaces(), positional=False),
 }
