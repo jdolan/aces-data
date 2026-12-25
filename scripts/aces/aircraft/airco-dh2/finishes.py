@@ -9,7 +9,7 @@ were, the booms read as plaster, the Lewis and its drums as white noise, and the
 - the tail booms, their cross members, the undercarriage, the axle and the rudder's post: paint, the grey that the D.H.2's
   steel tube and wooden members were both painted, a small tile of this aircraft's own with no relief;
 - the wires: the shared gun steel;
-- the Lewis and its spare drums: the shared gun steel; the drums' racks: the grey paint;
+- the Lewis and its spare drums: the shared gun steel; the drums' racks: the same;
 - the control horns, the arches behind the seat and the fittings: the shared casting;
 - the tyres: the shared rubber; the wheels' covers: cover, plain doped fabric, a tile of this aircraft's own;
 - the propeller: propeller, laminated and varnished, each of its four blades along the picture, painted as the
@@ -133,18 +133,6 @@ def lay_structure(places):
     return out
 
 
-def lay_rack(places):
-    """The drums' racks on the nacelle's sides, trays a hand deep, in the nacelle's grey paint, as the Omaka machine's
-    are; the spare drums in them, thin discs, on gun steel."""
-    out = [None] * len(places)
-    for part in painters.pieces(places):
-        some = [places[i] for i in part]
-        tray = np.ptp(np.concatenate(some)[:, ACROSS]) > 0.05
-        for i, one in zip(part, painters.lay_tile(some, M + 'paint', 0.5) if tray else painters.lay_tile(some, BLUED)):
-            out[i] = one
-    return out
-
-
 def lay_wheel(places):
     """The wheels: each cover, within COVER of the axle, flat across the wheel; its tyre on rubber."""
     points = np.concatenate(places)
@@ -185,7 +173,8 @@ LAY = {
     'skid': lambda q: painters.lay_tile(q, M + 'skid', GRAIN),
     'wires': lambda q: painters.lay_tile(q, BLUED),
     'gun': lambda q: painters.lay_tile(q, BLUED),
-    'rack': lay_rack,
+    # the racks beside the cockpit, painted metal as their drums are: in the grey paint their flanged ends read white
+    'rack': lambda q: painters.lay_tile(q, BLUED),
     'fittings': lambda q: painters.lay_tile(q, CAST),
 }
 

@@ -12,6 +12,9 @@ Its order: finishes.py, engine_bay.py, cockpit.py, parts.py, `acsurfaces.py buil
 - `acgunmetal.py raf-se5a` was run once by hand and is not in rebuild.sh. Don't run it again without looking.
 - The second proving rebuild (same bytes twice) was never run. Nor the audit after round one, nor check_aces after it.
 
+**The cut-out's edge** (Jay: striped from the pilot's seat) is laid flat on the underside's cloth by finishes.py's edges(); it is
+safe to run again.
+
 **Left to do, worst first:**
 1. Exhaust front is a flat cap; wheel covers are flat discs with a dot hub: geometry.
 2. One livery only (McCudden). Texel density 162 a metre: the skin was not laid out again.
