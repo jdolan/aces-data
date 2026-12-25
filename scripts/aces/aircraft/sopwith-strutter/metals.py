@@ -153,7 +153,7 @@ def mahogany():
     wood = image[..., 0] > image[..., 2] * 1.25               # not the boss's steel
     soft = np.dstack([ndimage.gaussian_filter(image[..., k], 14) for k in range(3)])
     image[wood] = (0.15 * image + 0.85 * soft)[wood]          # the plies nearer one another, or they read as stripes
-    image[wood] = np.clip(image[wood] * np.array((1.2, 1.05, 0.95)), 0, 255)
+    image[wood] = np.clip(image[wood] * np.array((0.95, 0.85, 0.85)), 0, 255)
     Image.fromarray(image.round().astype(np.uint8)).save(path, quality=92)
 
 
