@@ -9,6 +9,10 @@ AIRCRAFT = 'rumpler-c4'
 
 globals().update(places(AIRCRAFT, exhausts='right'))
 PATCHES = 5
+# Its stack throws its smoke up over the upper wing, so no soot runs along a side; and its fabric is the cleaner for
+# its paint being soft-edged, which grime's streaks would only blur further.
+EXHAUSTS = []
+GRIME = 0.5
 
 
 def plain(cls):

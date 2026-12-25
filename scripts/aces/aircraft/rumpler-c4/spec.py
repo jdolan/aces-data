@@ -62,6 +62,12 @@ DIAL_PROUD = -0.01              # the source sinks its dials into the panel: mov
 TAPES = 0.15
 SKINS = dict(wings=dict(size=(4096, 4096), margin=12), fuselage=dict(size=(4096, 4096), margin=8))
 
-# A plain machine of its nation, not one unit's: the white arrow along the fuselage and the 3 beside it (the crosses'
-# white fields lie farther aft, aft of x -0.95; the wings' farther out).
-REMOVE = [lambda c, lo, hi, n: c == '#e9eee6' and -0.95 < _mid(lo, hi)[0] < 0.8]
+# A plain machine of its nation, not one unit's: the white arrow along each side of the fuselage and the one on its
+# back, and the 3 beside them. Here the axes are the source's: x, then sideways, then up. The fuselage crosses' white
+# fields lie aft of x -0.95 on its sides; the wings' are 4 m and more from the centre line.
+def _unit(c, lo, hi, n):
+    x, side, up = _mid(lo, hi)
+    return c == '#e9eee6' and abs(side) < 0.7 and (-0.95 < x < 1.6 or (abs(side) < 0.1 and -1.3 < x < 0 and up > 1.1))
+
+
+REMOVE = [_unit]
