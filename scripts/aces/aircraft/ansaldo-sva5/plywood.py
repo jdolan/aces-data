@@ -179,7 +179,10 @@ def serenissima(a, mask):
     paint = ndimage.gaussian_filter((paint & inside).astype(float), 0.8)
     tone = a.mean(2)
     ink = np.clip((46 - tone) / 20, 0, 1) * inside * (1 - np.clip(paint * 2, 0, 1))
-    gold = ndimage.gaussian_filter((yellow & inside).astype(float), 0.7)
+    # the lines' steps are the source's own texels, upscaled: rounded off before the lines are drawn
+    line = ndimage.gaussian_filter((yellow & inside).astype(float), 2.0 * K) > 0.42
+    line = np.where(ndimage.binary_dilation(body, iterations=4 * K), yellow & inside, line)     # not the lion's book
+    gold = ndimage.gaussian_filter(line.astype(float), 0.8)
     soft = lambda m: ndimage.gaussian_filter((m & inside).astype(float), 1.0)[..., None]
     return paint[..., None], ndimage.gaussian_filter(ink, 0.5)[..., None], gold[..., None], soft(field), soft(body)
 
