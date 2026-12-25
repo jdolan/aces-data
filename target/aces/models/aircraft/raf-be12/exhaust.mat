@@ -1,0 +1,6 @@
+{
+	diffusemap aircraft/raf-be12/exhaust
+	roughness 0.75
+	hardness 1
+	specularity 1.5
+}
