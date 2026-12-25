@@ -19,9 +19,10 @@ def plain(cls):
 
 
 SKINS = {
-    'wings': dict(classes=from_surfaces(), wear=0.3, scratches=0.2),
+    # the wings' and the tail's grime lay in dark bands beside every rib: a quarter of the fleet's
+    'wings': dict(classes=from_surfaces(), wear=0.2, scratches=0.2, grime=0.25),
     'fuselage': dict(classes=from_surfaces(metal='paint')),
-    'tail': dict(classes=from_surfaces()),
+    'tail': dict(classes=from_surfaces(), wear=0.4, grime=0.25),
     'fittings': dict(classes=from_surfaces(strut='paint')),
     'propeller': dict(classes=from_surfaces()),
     'dials': dict(classes=['gauge'], positional=False),
