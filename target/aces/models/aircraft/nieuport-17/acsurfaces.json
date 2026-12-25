@@ -109,6 +109,11 @@
    "hardness": 0.0,
    "roughness": 2.25,
    "specularity": 1.0
+  },
+  "strut": {
+   "hardness": 1.25,
+   "roughness": 0.75,
+   "specularity": 2.0
   }
  },
  "skins": {
@@ -117,19 +122,19 @@
     "fabric": {
      "spec_mean": 0.18,
      "texels": 17790,
-     "tilt_mean": 0.71,
-     "tilt_p95": 1.52
+     "tilt_mean": 0.23,
+     "tilt_p95": 0.49
     },
     "ribbed": {
      "spec_mean": 0.179,
      "texels": 2252351,
-     "tilt_mean": 4.55,
-     "tilt_p95": 13.97
+     "tilt_mean": 2.53,
+     "tilt_p95": 7.98
     }
    },
    "diffuse": {
     "source": "/Users/jdolan/Coding/polish-nieuport-17/scripts/aces/surfaces/../../../build/aircraft/nieuport-17/ALI.png",
-    "tint_spread": 0.0198
+    "tint_spread": 0.0059
    },
    "source": "objects/ALI.png"
   },
@@ -170,15 +175,19 @@
      "tilt_p95": 6.11
     }
    },
+   "diffuse": {
+    "source": "/Users/jdolan/Coding/polish-nieuport-17/scripts/aces/surfaces/../../../build/aircraft/nieuport-17/DENTRO.png",
+    "tint_spread": 0.0
+   },
    "source": "objects/DENTRO.png"
   },
   "fuso": {
    "classes": {
     "fabric": {
      "spec_mean": 0.18,
-     "texels": 1165086,
-     "tilt_mean": 1.07,
-     "tilt_p95": 1.94
+     "texels": 1164118,
+     "tilt_mean": 0.65,
+     "tilt_p95": 0.91
     },
     "metal": {
      "spec_mean": 0.548,
@@ -187,15 +196,15 @@
      "tilt_p95": 4.03
     },
     "ribbed": {
-     "spec_mean": 0.172,
-     "texels": 82028,
-     "tilt_mean": 1.11,
-     "tilt_p95": 2.25
+     "spec_mean": 0.173,
+     "texels": 82996,
+     "tilt_mean": 0.76,
+     "tilt_p95": 1.67
     }
    },
    "diffuse": {
     "source": "/Users/jdolan/Coding/polish-nieuport-17/scripts/aces/surfaces/../../../build/aircraft/nieuport-17/FUSO.png",
-    "tint_spread": 0.0196
+    "tint_spread": 0.0059
    },
    "source": "objects/FUSO.png"
   },
