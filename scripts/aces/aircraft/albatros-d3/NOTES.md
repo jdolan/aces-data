@@ -12,11 +12,9 @@
   Do NOT touch the cockpit's instruments and board, nor the Spandau (`spandau`, `gunbarrelholes`): five other aircraft
   wear it (fokker-dr1, -e3, -d8, siemens-schuckert-d4, rumpler-c4); it is unchanged from 0221c410.
 - **Left to do**, worst first:
-  1. Nose cowl behind the spinner is faceted (05, 09): smooth its normals in shape.py, as `SMOOTH` does the spinner
-     (find the cowl's group in albatros-d3.obj; centre round parts AFTER smoothing, or acaxes fails).
-  2. Upper wing's ribs read as broad bands close above (07): `RIB_LIMIT = 16` in `surfaces/albatros-d3.py`
-     (more strength past the limit changes nothing, the B.II found).
-  3. Voss's, Krefft's and Jasta 5's crosses and lozenges have ragged edges: they are the original author's pixels,
+  1. (done 937cb4ac) the cowl ('greygreen') is Loop-smoothed by `SMOOTH` in shape.py; its fillets still show some facets at
+     a low angle (05), and RIB_LIMIT is 16: the upper wing's bands are softer waves now (07).
+  2. Voss's, Krefft's and Jasta 5's crosses and lozenges have ragged edges: they are the original author's pixels,
      upscaled; draw them afresh in paint.py / `liveries/albatros-d3.py` (`draw` ops, as candy-cane's are).
   4. Tail cross straddles the elevator's hinge on four liveries: the author's layout; left alone.
   5. Wheel cover keeps a few scratch lines; steepest relief is 31° against the audit's 30, cause not found.
