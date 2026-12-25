@@ -25,6 +25,7 @@ SKINS = {
     # struts, tyres and fittings off this skin): no chips, which stood white all over the cowl, little grime and
     # a third of the relief, so that the paint reads as paint on metal and not as stone.
     'fuselage': dict(classes=from_surfaces(metal='lacquer', strut='paint'), wear=0.0, scratches=0.2, grime=0.3, relief=0.3),
-    'fabric': dict(classes=from_surfaces()),
-    'tail': dict(classes=from_surfaces()),
+    # cloth drawn tight and doped: less of the wear's relief and few scratches, which read as creases
+    'fabric': dict(classes=from_surfaces(), relief=0.4, scratches=0.3),
+    'tail': dict(classes=from_surfaces(), relief=0.4, scratches=0.3),
 }

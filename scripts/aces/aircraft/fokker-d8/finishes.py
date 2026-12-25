@@ -12,6 +12,8 @@ fokker-d8/atlas.json), so a face's part is read from the band its texture coordi
 The rotary engine and the propeller's boss plate wore `iron` and `alloy`, each one flat colour, the plate near
 white: both go to the shared cast metal too, and their own files go.
 
+The tail skid, flat orange on the shared spruce, takes ash of its own in the propeller's honey.
+
 The cockpit's tube frame, sky blue in the borrowed Dr.I's cockpit, is painted the tubes' dark grey-green.
 
 What is left on the skin is the cowl, the decking, the axle's wing, the wheel covers and the cockpit's lining.
@@ -108,6 +110,48 @@ def propeller():
     Image.fromarray(flat, 'RGB').resize(size).save(os.path.join(FOLDER, 'propeller_norm.jpg'), quality=92)
 
 
+def aeg_metals():
+    """The AEG G.IV's script, set to write this aircraft's files."""
+    spec = importlib.util.spec_from_file_location('aeg_metals', os.path.join(HERE, '..', 'aeg-g4', 'metals.py'))
+    aeg = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(aeg)
+    aeg.FOLDER, aeg.M = FOLDER, 'aircraft/%s/' % AIRCRAFT
+    return aeg
+
+
+def skid():
+    """The tail skid, which wore the shared spruce and read as flat orange: ash of its own, varnished, the
+    propeller's honey, its grain along it. The AEG's skid is painted black; this takes its grain and is
+    coloured as wood."""
+    aeg = aeg_metals()
+    aeg.FINISH = dict(aeg.FINISH, skid=(1.0, 1.0, 2.5))
+    aeg.skid()
+    file = os.path.join(FOLDER, 'skid.jpg')
+    rgb = np.asarray(Image.open(file).convert('RGB')).astype(np.float32) * np.array((4.3, 3.2, 1.9), np.float32)
+    Image.fromarray(np.clip(rgb, 0, 255).round().astype(np.uint8), 'RGB').save(file, quality=92)
+    to = 'aircraft/%s/skid' % AIRCRAFT
+    for path in sorted(glob.glob(os.path.join(FOLDER, '*.obj'))):
+        body, rest = rewood.read_obj(path)
+        v = np.array([[float(a) for a in s.split()[1:4]] for s in body + rest if s.startswith('v ')])
+        vts = sum(s.startswith('vt ') for s in body)
+        kept, fresh, new, material = [], [], [], None
+        for line in body:
+            if line.startswith('usemtl '):
+                material = line.split()[1]
+            if line.startswith('f ') and material == 'woods/spruce':
+                corners = [c.split('/') for c in line.split()[1:]]
+                for c, at in zip(corners, aeg.box(v[[int(c[0]) - 1 for c in corners]], (0.4, 0.4))):
+                    fresh.append('vt %.5f %.5f' % tuple(at))
+                    c[1] = str(vts + len(fresh))
+                new.append('f ' + ' '.join('/'.join(c) for c in corners))
+                continue
+            kept.append(line)
+        if new:
+            kept = [s for i, s in enumerate(kept) if not (s.startswith('usemtl ') and materials.emptied(kept, i))]
+            rewood.write_obj(path, kept, rest, vts, fresh, {to: new})
+            print('%s: %d faces of the skid' % (os.path.basename(path), len(new)))
+
+
 def frame():
     """The cockpit's steel tube frame in the cabane's dark grey-green, as the fuselage at Trento has it
     (photos/fokker-d8/trento-cockpit-interior.jpg): the Dr.I's cockpit, which the conversion borrows, has it sky
@@ -161,6 +205,7 @@ def main():
     paint()
     propeller()
     frame()
+    skid()
     for path in sorted(glob.glob(os.path.join(FOLDER, '*.obj'))):
         n = move(path)
         if n:

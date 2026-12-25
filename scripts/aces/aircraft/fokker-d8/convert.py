@@ -642,7 +642,7 @@ def copy_materials(models, out, names):
 
 # The five colours of the printed fabric, above; below, each is paler. Dark and muted, well apart in tone, as Old
 # Rhinebeck's reproduction and the photograph of E.V 138/18 show them (aces-sources photos/fokker-d8).
-LOZENGE = np.array([(62, 58, 88), (70, 88, 60), (50, 76, 98), (132, 114, 70), (104, 76, 92)], float)
+LOZENGE = np.array([(66, 62, 84), (72, 84, 64), (56, 76, 92), (116, 104, 72), (98, 78, 88)], float)
 PALE = np.array((182, 188, 186), float)
 WHITE = np.array((228, 224, 214), float)
 BLACK = np.array((26, 24, 24), float)
@@ -702,7 +702,7 @@ def box(u, v, a, b):
 
 def cross(rgb, u, v, size, border=True):
     """Lays a straight-armed cross of 1918 over rgb at (u, v) from its middle: black, edged white."""
-    half, arm = size / 2, size * 0.125
+    half, arm = size / 2, size * 0.085                  # narrow arms, as E.V 138/18's
     for grow, colour in (((size * 0.035), WHITE),) * border + ((0.0, BLACK),):
         d = np.minimum(box(u, v, half + grow, arm + grow), box(u, v, arm + grow, half + grow))
         k = np.clip(0.5 - d / 0.006, 0, 1)[:, None]
