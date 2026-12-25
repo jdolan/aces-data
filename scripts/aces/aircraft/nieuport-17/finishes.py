@@ -13,7 +13,7 @@ cloth, the struts as orange planks, the tyres as mustard, the fittings as white 
 - the wires: the shared gun steel;
 - the fittings, horns, pulleys, axle and the tailplane's braces: the shared casting, a dark grey that takes the
   light as steel does;
-- the tail skid and its fin: the shared spruce;
+- the tail skid and its fin: strut's plain wood, between two of its tapes;
 - the Le Rhone: its sheet was swatches of flat colour, a few texels to a part, which the weathering blotched: its
   crankcase, pushrods and plates, the pale swatch, on the casting's grey; its cylinders, the dark ones, on the shared
   engine metal; its induction pipes, the orange ones, on the shared copper;
@@ -58,7 +58,13 @@ DOPE = (150.0, 152.0, 150.0)
 # sheen and no mirror: a satin aluminium, a little darker than the dope, and a broad, weak highlight.
 BARE = (116.0, 118.0, 120.0)
 # roughness, hardness, specularity
-FINISH = {'cowl': (0.5, 1.25, 1.5), 'dope': (1.0, 1.0, 1.5)}
+FINISH = {'cowl': (0.5, 1.25, 1.5), 'dope': (1.0, 1.0, 1.5), 'strut': (0.75, 1.25, 2.0)}
+# The interplane struts: spruce under a honey varnish, bound with four bands of pale tape a leg.
+HONEY, TAPED = (188.0, 132.0, 58.0), (150.0, 154.0, 158.0)
+TAPES, TAPE = (0.20, 0.40, 0.62, 0.82), 0.035   # where the bands lie up a leg, foot to head, and how wide they are
+SHOE, HEAD = 0.05, 0.965                        # the aluminium shoe ends here, and the head's fitting begins here
+PLAIN = (0.66, 0.80)                            # the picture's plain wood between two tapes, for the skid and sticks
+GIRTH = 0.25                                    # metres across the grain to one repeat of the picture
 
 
 def kind(name, source, n, lo, hi):
@@ -169,8 +175,29 @@ def lay_propeller(places, uvs):
     return [('propeller', list(map(tuple, 0.02 + 0.96 * (one - low) / span))) for one in uvs]
 
 
+def lay_wood(places):
+    """The struts, the centre section's sticks and the skid, on the varnished wood's picture, whose grain runs up it.
+    An interplane strut's legs are laid by height, foot to head, so that its tapes and its shoe fall where the
+    picture has them; a smaller piece along its length, on the picture's plain wood between two tapes."""
+    out = [None] * len(places)
+    for part in aeg.pieces(places):
+        points = np.concatenate([places[i] for i in part])
+        lo, size = points.min(0), np.ptp(points, axis=0)
+        strut = size[UP] > 1.0
+        along = UP if strut else int(np.argmax(size))
+        for i in part:
+            p = places[i]
+            t = (p[:, along] - lo[along]) / size[along]
+            v = t if strut else PLAIN[0] + (PLAIN[1] - PLAIN[0]) * t
+            n = np.abs(aeg.facing(p))
+            n[along] = 0
+            across = [k for k in (X, UP, ACROSS) if k != along and k != int(np.argmax(n))][0]
+            out[i] = ('strut', list(zip(p[:, across] / GIRTH, v)))
+    return out
+
+
 LAY = {'hull': lay_hull, 'wheel': lay_wheel,
-       'wood': lambda q: aeg.lay_tile(q, SPRUCE), 'paint': lambda q: aeg.lay_tile(q, 'dope', 0.25),
+       'wood': lay_wood, 'paint': lambda q: aeg.lay_tile(q, 'dope', 0.25),
        'wire': lambda q: aeg.lay_tile(q, BLUED), 'metal': lambda q: aeg.lay_tile(q, CAST)}
 
 
@@ -194,6 +221,27 @@ def dope():
     tone = 1 + 0.03 * broad + 0.008 * fine
     write_material(FOLDER, M, 'dope', np.array(DOPE) * tone[..., None], 0.03 * fine,
                    np.full((size, size, 3), 46.0), 110 + 6 * broad, FINISH['dope'])
+
+
+def strut():
+    """The interplane struts' wood, foot to head up the picture: a honey varnish, four bands of pale grey tape about
+    each leg, an aluminium shoe at the foot and a steel fitting at the head, as the Brussels and the Zhukovsky
+    machines have them (photos/nieuport-17/brussels-rmm.jpg). The grain runs up it; across, it repeats."""
+    h, w = 1024, 128
+    grain, fine, broad = noise((h, w), (60, 1.2), 1920), noise((h, w), (25, 0.6), 1921), noise((h, w), 40, 1922)
+    wood = np.array(HONEY) * (1 + 0.07 * grain + 0.04 * fine + 0.03 * broad)[..., None]
+    t = 1 - (np.arange(h) + 0.5) / h                                    # the foot is the picture's last row
+    tape = np.zeros(h)
+    for at in TAPES:
+        tape = np.maximum(tape, np.clip((TAPE / 2 - np.abs(t - at)) / 0.003 + 0.5, 0, 1))
+    metal = np.clip((SHOE - t) / 0.003 + 0.5, 0, 1) + np.clip((t - HEAD) / 0.003 + 0.5, 0, 1)
+    colour = wood * (1 - tape[:, None, None]) + np.array(TAPED) * (1 + 0.03 * fine)[..., None] * tape[:, None, None]
+    colour = colour * (1 - metal[:, None, None]) + np.array(BARE) * metal[:, None, None]
+    cloth = (tape * (1 - metal))[:, None]
+    height = 0.25 * grain * (1 - cloth) * (1 - metal[:, None]) + 0.6 * cloth
+    shine = (70 * (1 - cloth) + 30 * cloth) * np.ones((h, w))
+    write_material(FOLDER, M, 'strut', colour, height, np.dstack((shine, shine, shine)),
+                   260 * (1 - cloth) + 40 * cloth + 0 * grain, FINISH['strut'])
 
 
 def varnish():
@@ -342,6 +390,7 @@ def main():
         total.update(move(path))
     cowl()
     dope()
+    strut()
     aeg.propeller(PROPELLERS)
     varnish()
     if not any(ENGINE in open(path).read() for path in glob.glob(os.path.join(FOLDER, '*.obj'))):

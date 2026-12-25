@@ -25,8 +25,17 @@ PLAIN = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..
 
 # Where an authored map gives the relief, the paint's own detail would only double it; on the wings,
 # it would raise the ribs' painted lines into crisp seams over their ridges.
-CLASSES = dict(CLASSES, ribbed=dict(CLASSES['ribbed'], detail=0.0),
-               fabric=dict(CLASSES['fabric'], detail=0.0))
+# Aluminium dope fills the cloth: the photographs (photos/nieuport-17/sources.md) show a smooth silver skin with no
+# weave to see, so a third of the linen's.
+CLASSES = dict(CLASSES, ribbed=dict(CLASSES['ribbed'], detail=0.0, weave=0.008, tint_weave=0.006),
+               fabric=dict(CLASSES['fabric'], detail=0.0, weave=0.008, tint_weave=0.006))
+
+# The wings' ribs at RIDGE's strength of 8 drew as broad dark bands along every rib in a low sun; the Zhukovsky and the
+# Fantasy of Flight machines show them from above as thin, faint lines.
+WING = dict(RIDGE, strength=3.5)
+# acsurfaces.py softens any rib set to RIB_LIMIT, so that a wide ridge always ends at the limit and shades as a band
+# (the B.E.12's finding): the limit itself is what makes these ribs faint.
+RIB_LIMIT = 12
 
 # The ribs' lines that ALI.png paints on the wings' tops, in metres along z (toward the left wing);
 # its undersides paint few. Each wing's paint misses one, where the author's normal map has it or the
@@ -69,8 +78,8 @@ SKINS = {
         # on the tailplane at the spacing of its lines, in place of ALI_NML.png's ribs, which were
         # crisp lines and stitched tapes.
         ribs=[
-            dict(RIDGE, name='upper wing', objects=r'^upper wing$', span='z', stations=N17_UPPER, steady=True),
-            dict(RIDGE, name='lower wing', objects=r'^lower wing$', span='z', stations=N17_LOWER, steady=True),
+            dict(WING, name='upper wing', objects=r'^upper wing$', span='z', stations=N17_UPPER, steady=True),
+            dict(WING, name='lower wing', objects=r'^lower wing$', span='z', stations=N17_LOWER, steady=True),
             dict(RIDGE, name='tailplane', objects=r'^tailplane$', span='z', mirror=True, spacing=0.19,
                  offset=0.17, steady='whole', strength=TAIL_STRENGTH),
         ],
@@ -118,6 +127,7 @@ MATERIALS = [
     (r'propeller', dict(roughness=0.75, hardness=1.25, specularity=3.0)),
     (r'cowl', dict(roughness=0.5, hardness=1.25, specularity=1.5)),
     (r'dope', dict(roughness=1.0, hardness=1.0, specularity=1.5)),
+    (r'strut', dict(roughness=0.75, hardness=1.25, specularity=2.0)),
     (r'screen_glass', dict(hardness=3.0, specularity=6.0)),
     (r'shade', dict(hardness=0.0, specularity=1.0)),       # mend.py's, which only darkens
     COAMING,
