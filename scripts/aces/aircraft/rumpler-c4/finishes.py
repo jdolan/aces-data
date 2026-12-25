@@ -326,11 +326,12 @@ def wire():
 
 
 def thin(part):
-    """Whether a part is a rod or wire thinner than 6 cm across."""
+    """Whether a part is a wire or a small rod: its mean radius under 1.75 cm. The wires measure 0.2 cm and the small
+    rods up to 1.3; the struts start at 1.9, and the interplane struts are 2.95, which a limit of 3 took for wires."""
     c = np.concatenate(part)
     c = c - c.mean(0)
     axes = np.linalg.svd(c, full_matrices=False)[2]
-    return np.hypot(c @ axes[1], c @ axes[2]).mean() < 0.03
+    return np.hypot(c @ axes[1], c @ axes[2]).mean() < 0.0175
 
 
 def lay_wires(places, uvs=None):
@@ -376,9 +377,9 @@ def lay_bay(places, uvs):
         size, mid = np.ptp(pts, axis=0), pts.mean(0)
         if mid[X] < 1.4 or size.max() > 0.8 or not all((1 - uvs[i][:, 1].mean()) * 4096 < BAND_TOP for i in part):
             continue
-        if thin(some) and aeg.long(some):
-            for i, laid in zip(part, lay_at(some, 'strut', STRUT_TILE[0])):
-                out[i] = laid
+        if thin(some) and aeg.long(some):                   # on the wire's steel: the strut's picture is lozenge cloth
+            for i, uv in zip(part, aeg.wrap(some, WIRE_TILE)):
+                out[i] = ('wire', uv)
         else:
             for i, laid in zip(part, lay_at(some, ENAMEL, 0.25)):
                 out[i] = laid

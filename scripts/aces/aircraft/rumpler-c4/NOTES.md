@@ -13,13 +13,9 @@
   `metals.py` and `struts.py`: when main changes those, the crankcase comes out different (the propeller is painted here) (and it has
   broken once: a name the AEG dropped). A second identical-files rebuild and `check_aces` were never run.
 - **Left to do:**
-  1. Interplane and cabane struts: still olive-black. `strut()` in `finishes.py` now paints the lozenge tile (dark set,
-     repeating at 0.5 x 0.25 m), but only the axle's fairing and the undercarriage wear it: the wing struts are in
-     `wing-left/right.obj` on the `wire` material, because `thin()` calls anything under 3 cm of mean radius a wire.
-     Cure: where the wings' rods are laid (`lay_wires`, and the `thin(some)` test in `lay_struts`), call a wire only
-     what is under about 1.2 cm, and lay the rest with `lay_at(some, 'strut', STRUT_TILE[0])`. Two edits of mine for
-     this failed their own assertions and never reached the file; it is untried, not disproved.
-  2. Cockpit: untouched; its control column and pipes wear the strut tile, so they are lozenge now: give them a paint.
+  1. (done) The struts wear the lozenge: `thin()` is 1.75 cm of mean radius (wires 0.2, small rods to 1.3, struts from 1.9).
+  2. Cockpit: untouched, but for its column, bar and pipes on the wire's steel (`lay_bay`). The audit now says the nose
+     wears the wings' picture over 4.0 m2 (was 1.6); not looked into.
   3. Wheel covers are plain dark discs (the museum's wheels are spoked, uncovered); cylinders read as stacked rings.
   4. The audit's ribs line says 18 degrees against a limit of 8: the rest is weave and stitching times roughness 2.
   5. From straight below the undersides are still dim in the viewer's shade, though `UNDER` is now x1.16.
