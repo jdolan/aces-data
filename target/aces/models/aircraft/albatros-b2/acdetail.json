@@ -22,10 +22,10 @@
  },
  "texture": {
   "classes": {
-   "lacquer": 0.1114,
+   "lacquer": 0.1113,
    "linen": 0.3508,
    "steel": 0.0022,
-   "wood": 0.0255
+   "wood": 0.0256
   },
   "default": {
    "gloss_median": 14.0,

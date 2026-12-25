@@ -10,12 +10,14 @@ $PY -I -B $A/finishes.py
 $PY -I -B $A/shared.py
 $PY -I -B $A/trailing.py
 $PY -I -B $A/smooth.py
+$PY -I -B $A/smooth.py mat
 $PY -I -B $A/propeller.py
 $PY -I -B $A/crosses.py $ACES_SOURCES/albatros-b2-up/texture.png $ACES_SOURCES/albatros-b2-up/texture4k.png
 $PY -I -B scripts/aces/acsurfaces.py build scripts/aces/surfaces/albatros-b2.py
 $PY -I -B scripts/aces/acdetail.py classes scripts/aces/detail/albatros-b2.py
 $PY -I -B scripts/aces/acdetail.py build scripts/aces/detail/albatros-b2.py
 $PY -I -B $A/shared.py mat
+$PY -I -B $A/smooth.py mat
 $PY -I -B $A/propeller.py
 # the build resets the instruments' and the glass's .mat and the interior's maps: take them back
 git checkout HEAD -- $F/alt.mat $F/asi.mat $F/divers.mat $F/fuelselector.mat $F/glass_ffffff.mat $F/interior_glass.mat \
