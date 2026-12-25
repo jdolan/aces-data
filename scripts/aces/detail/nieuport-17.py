@@ -12,7 +12,7 @@ globals().update(places(AIRCRAFT, rotary=True))
 # on aluminium dope.
 PATCHES = 0
 OIL = 0.2
-GRIME = 0.15
+GRIME = 0.06
 # and the dope's fading in clouds and its scratches, which read as soiled linen: the photographs show an even silver
 FADE = 0.3
 SCRATCHES = 0.4
