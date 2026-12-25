@@ -22,25 +22,26 @@ RIBS = 0.5
 SOURCE = '~/Coding/aces-sources/bristol-scout/dl/Bristol-Scout/Models'
 UP = os.path.join(os.environ.get('ACES_SOURCES', '~/Coding/aces-sources'), 'bristol-scout', 'up')
 FILES = [('bristol-scout.ac', 'bristol-scout')]
-DROPS = [r'^bristol-scout/propdisk$']
+# What aircraft/bristol-scout/finishes.py takes off the skins, onto materials of its own and the shared ones: the
+# cowling, the struts and skids, the wheels, the propeller, the horns and axles, and the wires.
+DROPS = [r'^bristol-scout/propdisk$',
+         r'/(engcowl-ext|engcowl-int|firewall|intakes|eng-axle|axle|propbol|propeller|prophub)$',
+         r'/(LG-struts|cabanes|R-cabanes|L-wingstruts|R-wingstruts|LG-spreader|tailskid|leftwheel|rightwheel)$',
+         r'ailerhorn$', r'/(L|R)-wingskid$', r'ailercable$',
+         r'/(rigging|cabane-rigg|dragwires|LGwires|upelev-cables|lowelev-cables|Rrudd-cable|Lrudd-cable)$']
 
 SKINS = {
     'bristol1': dict(
         source='Bristol1.png', material='aircraft/bristol-scout/bristol1', diffuse=UP + '/Bristol1.png',
         rules=[
             (r'/rudder$', 'ribbed'),
-            (r'/(leftwheel|rightwheel)$', 'tyre'),
-            (r'/propeller$', 'prop'),
-            (r'/(engcowl-ext|engcowl-int|intakes|firewall|prophub|propbol|eng-axle|axle)$', 'metal'),
-            (r'/(LG-struts|cabanes|R-cabanes|L-wingstruts|R-wingstruts|LG-spreader|tailskid)$', 'strut'),
-            (r'ailerhorn$', 'fittings'),
             (r'.', 'fabric'),
         ],
         ribs=[ridge(ROUGHNESS, RIBS, name='rudder', objects=r'/rudder$', span='y', spacing=0.2, offset=0.0)],
     ),
     'bristol2': dict(
         source='Bristol2.png', material='aircraft/bristol-scout/bristol2', diffuse=UP + '/Bristol2.png',
-        rules=[(r'/(L|R)-wingskid$', 'strut'), (r'.', 'ribbed')],
+        rules=[(r'.', 'ribbed')],
         # The paint draws the rib tapes as pale lines, the wings' 0.24 m apart: a comb laid on them, island by
         # island, and on the tailplane's and elevator's at the spacing their paint repeats. The upper wings
         # share their texels, the left's mirrored over the right's, so the span is the distance from the centre
@@ -58,9 +59,6 @@ SKINS = {
     'bscoutcp': dict(
         source='BScoutCp.png', material='aircraft/bristol-scout/bscoutcp', diffuse=UP + '/BScoutCp.png',
         rules=[
-            (r'/(rigging|cabane-rigg|dragwires|LGwires|upelev-cables|lowelev-cables|Rrudd-cable|Lrudd-cable)$',
-             'strut'),
-            (r'ailercable$', 'strut'),
             (r'/(joystick|rudderbar|throttle-quad|throttlelever|pumphandle|pumpcyl|windshield-frame|mapbox)$',
              'fittings'),
             (r'.', 'interior'),
@@ -122,5 +120,7 @@ MATERIALS = [
     # the small fittings' textures: the magneto switches' brass, the sight's ring and the palette's parts
     (r'ringsight', dict(hardness=1.0, specularity=2.0)),            # black (acringsight.py)
     (r'brushed_brass(_[0-9a-f]+)?|palette', dict(hardness=2.5, specularity=2.0)),
+    # finishes.py's own: the cowl's aluminium, the wheel covers' linen and the propeller, which keep its values
+    (r'cowl|linen|propeller', {}),
     COAMING,
 ]
