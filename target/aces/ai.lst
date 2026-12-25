@@ -39,7 +39,7 @@
 {
 	name Baracca
 	skin pilot/default
-	aircraft "spad-s13/default spad-s7/baracca nieuport-11/default"
+	aircraft "spad-s13/default spad-s7/baracca nieuport-17/baracca nieuport-11/default"
 	team "Entente"
 	guid 486b79f7-6b7c-4552-9c83-d6723ab81b9d
 	helmet c8b68a
@@ -377,7 +377,7 @@
 {
 	name Collishaw
 	skin pilot/default
-	aircraft "sopwith-camel/default sopwith-triplane/default sopwith-pup/default sopwith-strutter/default"
+	aircraft "sopwith-camel/default sopwith-triplane/black-maria sopwith-pup/default sopwith-strutter/default"
 	team "Entente"
 	guid 428f1ef0-394b-4633-9f15-6e754acd56a1
 	helmet 1e1e20
@@ -438,6 +438,19 @@
 	skill 0.60
 	aggression 0.75
 	awareness 0.55
+}
+{
+	name Rhys-Davids
+	skin pilot/default
+	aircraft raf-se5a/default
+	team "Entente"
+	guid 481a9c81-8102-41c5-a8e9-96e90bdc4b39
+	helmet 3a2a1a
+	shirt 7a6a4a
+	pants 8a7a4a
+	skill 0.80
+	aggression 0.80
+	awareness 0.70
 }
 {
 	name Immelmann
@@ -884,7 +897,7 @@
 {
 	name Scaroni
 	skin pilot/default
-	aircraft "nieuport-17/default spad-s7/default"
+	aircraft "nieuport-17/italian spad-s7/default"
 	team "Entente"
 	guid f2ba2c33-117c-409b-8f25-f76b37a53c6e
 	helmet 3d3a33
@@ -897,7 +910,7 @@
 {
 	name Piccio
 	skin pilot/default
-	aircraft "spad-s7/default nieuport-17/default"
+	aircraft "spad-s7/default nieuport-17/italian"
 	team "Entente"
 	guid d6a0d31b-9bdb-4b18-b16f-67cc1629a07f
 	helmet 2e2a26

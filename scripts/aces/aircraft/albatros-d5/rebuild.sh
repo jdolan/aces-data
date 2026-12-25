@@ -1,0 +1,22 @@
+#!/bin/bash
+# Rebuilds the Albatros D.Va's skins and its liveries, in this checkout, from the sources.
+#   rebuild.sh
+# The plain plywood is painted and upscaled (runup.sh, which skips what exists), its relief and clean skin made
+# (acsurfaces.py), its texels classed and its liveries painted and worn (acdetail.py), and the default's varnish set
+# (varnish.py), and its struts and tyres given the shared enamel and rubber (finishes.py).
+set -e
+HERE=$(cd "$(dirname "$0")" && pwd); A=$(cd "$HERE/.." && cd .. && pwd); ROOT=$(cd "$A/../.." && pwd)
+PY=${ACES_PYTHON:-python3}
+# the heavy steps wait for a turn, where many aircraft are built at once
+HEAVY=$HOME/Coding/aces-sources/tools/pictures/heavy.sh; [ -x "$HEAVY" ] || HEAVY=
+ACES_PYTHON=$PY bash "$HERE/runup.sh"
+D=target/aces/models/aircraft/albatros-d5; SRC=src/aces/aircraft/albatros-d5
+cd "$ROOT"
+# first, so that the skins are made for the faces that still wear them
+$PY -I -B "$HERE/finishes.py"
+$PY -I -B "$HERE/level_wheels.py"
+$HEAVY $PY -I -B "$A/acsurfaces.py" build "$A/surfaces/albatros-d5.py"
+$PY -I -B "$A/acdetail.py" classes "$A/detail/albatros-d5.py"
+$HEAVY $PY -I -B "$A/acdetail.py" build "$A/detail/albatros-d5.py"
+$PY -I -B "$HERE/varnish.py" "$ROOT/target/aces"
+echo done

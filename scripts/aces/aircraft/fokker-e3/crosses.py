@@ -5,12 +5,17 @@ showed ragged edges, the fuselage's most. The skin and its maps are enlarged to 
 its old place, in the shape measured from the old one, its edges smooth; its field and its ink keep their grime.
 Run after a conversion and the weathering.
 
+Then two things that the photographs show and the source's skin lacks (surfaces/fokker-e3.py names them):
+- a cross under each wing, on its white field: the upper one's, copied to the lower surface's own place on the sheet;
+- a faint line along each rib of the wings and the elevator, where the fabric lies on it, in the colour alone: from
+  above the relief hardly shows them. The ribs stand where the recipe's rib sets put them.
+
     crosses.py
 
 Run with Python's -I; needs numpy, scipy and Pillow. It marks the texture.jpg that it writes, and leaves one so marked
 alone: a weathering run again writes one without the mark.
 """
-import os
+import glob, os
 import numpy as np
 from PIL import Image, ImageDraw
 from scipy import ndimage
@@ -98,6 +103,59 @@ def redraw(sheet, box):
     return int(round(2 * length))
 
 
+# the lower surfaces' islands lie this far below the upper ones' on the old sheet, laid out alike
+UNDER = 346
+RIBS = (('wing', 0.30, 0.37), ('elevator', 0.22, 0.0))     # spacing and offset, in metres: the recipe's rib sets
+TAPE, SHADE = 0.007, 0.87                                   # a line's half-width in metres, and how dark it is
+
+
+def under(sheet):
+    """Copies each wing's cross and field to the same place under the wing."""
+    for box in BOXES[:2]:
+        x0, y0, x1, y1 = (c * SIZE // 2048 for c in box)
+        m, d = 14 * SIZE // 2048, UNDER * SIZE // 2048      # the field reaches a little past the box
+        sheet[y0 - m + d:y1 + m + d, x0 - m:x1 + m] = sheet[y0 - m:y1 + m, x0 - m:x1 + m]
+
+
+def tapes(sheet):
+    """Darkens the skin a little along each rib: each face of a wing's or the elevator's upper and lower surfaces
+    gives its texels their place along the span. Counts the texels lined."""
+    shade = np.ones(sheet.shape[:2])
+    for path in sorted(glob.glob(os.path.join(FOLDER, '*.obj'))):
+        v, vt, material = [], [], None
+        for line in open(path):
+            if line.startswith('v '):
+                v.append([float(a) for a in line.split()[1:4]])
+            elif line.startswith('vt '):
+                vt.append([float(a) for a in line.split()[1:3]])
+            elif line.startswith('usemtl '):
+                material = line.split()[1]
+            elif line.startswith('f ') and material == 'aircraft/fokker-e3/texture':
+                corners = [c.split('/') for c in line.split()[1:4]]
+                p = np.array([v[int(c[0]) - 1] for c in corners])
+                uv = np.array([vt[int(c[1]) - 1] for c in corners])
+                n = np.cross(p[1] - p[0], p[2] - p[0])
+                if abs(p[:, 2]).min() < 0.05 or abs(n[1]) < 0.7 * np.linalg.norm(n):
+                    continue                                    # the fuselage and the rudder; edges
+                spacing, offset = RIBS[1][1:] if p[:, 0].mean() < -2.0 else RIBS[0][1:]
+                xy = np.stack([uv[:, 0] % 1 * SIZE, (1 - uv[:, 1] % 1) * SIZE], 1)
+                x0, y0 = np.floor(xy.min(0)).astype(int)
+                x1, y1 = np.ceil(xy.max(0)).astype(int) + 1
+                e = np.array([xy[1] - xy[0], xy[2] - xy[0]]).T
+                if abs(np.linalg.det(e)) < 1e-9 or x1 - x0 > SIZE // 2:
+                    continue
+                ys, xs = np.mgrid[y0:y1, x0:x1]
+                w = np.linalg.solve(e, np.stack([xs.ravel() + 0.5 - xy[0, 0], ys.ravel() + 0.5 - xy[0, 1]]))
+                inside = (w[0] >= -0.01) & (w[1] >= -0.01) & (w[0] + w[1] <= 1.01)
+                z = np.abs(p[0, 2] + w[0] * (p[1, 2] - p[0, 2]) + w[1] * (p[2, 2] - p[0, 2]))
+                away = np.abs((z - offset + spacing / 2) % spacing - spacing / 2)
+                line = np.clip(1.5 - away / TAPE, 0, 1) * (z > offset - TAPE) * inside
+                at = (ys.ravel() % SIZE, xs.ravel() % SIZE)
+                shade[at] = np.minimum(shade[at], 1 - (1 - SHADE) * line)
+    sheet[:] = np.clip(sheet * shade[..., None], 0, 255).round()
+    return int((shade < 1).sum())
+
+
 def main():
     path = os.path.join(FOLDER, 'texture.jpg')
     if Image.open(path).info.get('comment') == MARK:
@@ -105,6 +163,8 @@ def main():
         return
     sheet = np.array(Image.open(path).convert('RGB').resize((SIZE, SIZE), Image.LANCZOS))
     print('crosses %s texels across' % ', '.join(str(redraw(sheet, box)) for box in BOXES))
+    under(sheet)
+    print('ribs lined over %d texels' % tapes(sheet))
     Image.fromarray(sheet).save(path, quality=90, comment=MARK)
     for name, extra in (('texture_norm.jpg', dict(quality=90)), ('texture_spec.png', dict(optimize=True))):
         p = os.path.join(FOLDER, name)

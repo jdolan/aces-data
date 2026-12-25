@@ -1,8 +1,0 @@
-{
-	diffusemap aircraft/fokker-d8/iron
-	roughness 2
-	hardness 1
-	specularity 2
-	normalmap aircraft/fokker-d8/iron_norm
-	specularmap aircraft/fokker-d8/iron_spec
-}

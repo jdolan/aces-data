@@ -12,7 +12,7 @@ set -euo pipefail
 S=${ACES_SOURCES:-$HOME/Coding/aces-sources}
 HERE=$(cd "$(dirname "$0")/.." && pwd)                # scripts/aces/aircraft
 Q=$(cd "$HERE/../../.." && pwd)                       # this aces-data checkout
-PYTHON=${ACES_PYTHON:-python3}
+PYTHON=${ACES_PYTHON:-/Users/jdolan/Coding/quetoo/src/tools/.venv/bin/python3}
 NAME=halberstadt-d3
 OUT=${1:-$Q/target/aces/models/aircraft/$NAME}
 WORK=${ACES_OUT:-$Q/build/aircraft}/$NAME.work

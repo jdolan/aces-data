@@ -27,7 +27,7 @@
   },
   "ammochute": {
    "hardness": 2.5,
-   "roughness": 0.0,
+   "roughness": 3.17,
    "specularity": 2.0
   },
   "arame_1": {
@@ -40,29 +40,49 @@
    "roughness": 0.0,
    "specularity": 2.0
   },
-  "avici_1": {
-   "hardness": 2.5,
-   "roughness": 0.0,
-   "specularity": 2.0
+  "greygreen": {
+   "hardness": 1.5,
+   "roughness": 1.0,
+   "specularity": 3.0
   },
   "gunbarrelholes": {
    "hardness": 2.5,
-   "roughness": 0.0,
+   "roughness": 1.0,
    "specularity": 2.0
+  },
+  "manifold": {
+   "hardness": 1.0,
+   "roughness": 1.0,
+   "specularity": 1.5
   },
   "mercedes160": {
    "hardness": 2.0,
-   "roughness": 2,
+   "roughness": 3.0,
    "specularity": 1.5
   },
   "parabellum": {
    "hardness": 3.0,
-   "roughness": 2,
+   "roughness": 1.87,
    "specularity": 2.5
   },
-  "ringsight": {
+  "propeller": {
+   "hardness": 1.25,
+   "roughness": 0.75,
+   "specularity": 3.0
+  },
+  "radiator": {
    "hardness": 2.5,
-   "roughness": 0.0,
+   "roughness": 1.25,
+   "specularity": 2.0
+  },
+  "radiator_case": {
+   "hardness": 2.5,
+   "roughness": 1.5,
+   "specularity": 2.25
+  },
+  "ringsight": {
+   "hardness": 1.0,
+   "roughness": 0.87,
    "specularity": 2.0
   },
   "spandau": {
@@ -86,10 +106,10 @@
      "tilt_p95": 3.25
     },
     "interior": {
-     "spec_mean": 0.301,
-     "texels": 3246,
-     "tilt_mean": 0.65,
-     "tilt_p95": 2.17
+     "spec_mean": 0.3,
+     "texels": 31610,
+     "tilt_mean": 4.03,
+     "tilt_p95": 8.23
     },
     "metal": {
      "spec_mean": 0.55,
@@ -100,25 +120,13 @@
     "plywood": {
      "spec_mean": 0.3,
      "texels": 1394279,
-     "tilt_mean": 1.51,
-     "tilt_p95": 3.56
-    },
-    "strut": {
-     "spec_mean": 0.302,
-     "texels": 93583,
-     "tilt_mean": 0.45,
-     "tilt_p95": 1.05
-    },
-    "tyre": {
-     "spec_mean": 0.105,
-     "texels": 43719,
-     "tilt_mean": 0.0,
-     "tilt_p95": 0.0
+     "tilt_mean": 0.51,
+     "tilt_p95": 1.08
     }
    },
    "diffuse": {
-    "source": "~/Coding/aces-sources/albatros-c3/up/albatros_ciii_F.png",
-    "tint_spread": 0.0273
+    "source": "~/Coding/aces-sources/albatros-c3/up/albatros_ciii_F-clean.png",
+    "tint_spread": 0.0
    },
    "source": "albatros_ciii_F.png"
   },
@@ -127,12 +135,12 @@
     "ribbed": {
      "spec_mean": 0.179,
      "texels": 2064471,
-     "tilt_mean": 10.33,
-     "tilt_p95": 27.44
+     "tilt_mean": 5.21,
+     "tilt_p95": 15.69
     }
    },
    "diffuse": {
-    "source": "~/Coding/aces-sources/albatros-c3/up/albatros_ciii_w.png",
+    "source": "~/Coding/aces-sources/albatros-c3/up/albatros_ciii_w-clean.png",
     "tint_spread": 0.0197
    },
    "source": "albatros_ciii_w.png"
@@ -140,20 +148,14 @@
   "mercedes160": {
    "classes": {
     "metal": {
-     "spec_mean": 0.542,
-     "texels": 687851,
+     "spec_mean": 0.54,
+     "texels": 511038,
      "tilt_mean": 0.24,
-     "tilt_p95": 0.68
-    },
-    "prop": {
-     "spec_mean": 0.45,
-     "texels": 130550,
-     "tilt_mean": 1.72,
-     "tilt_p95": 4.01
+     "tilt_p95": 0.72
     }
    },
    "diffuse": {
-    "source": "~/Coding/aces-sources/albatros-c3/up/Mercedes160.png",
+    "source": "~/Coding/aces-sources/albatros-c3/up/Mercedes160-engine.png",
     "tint_spread": 0.0
    },
    "source": "Mercedes160.png"
@@ -171,17 +173,11 @@
      "texels": 990648,
      "tilt_mean": 2.32,
      "tilt_p95": 5.48
-    },
-    "strut": {
-     "spec_mean": 0.292,
-     "texels": 50247,
-     "tilt_mean": 0.47,
-     "tilt_p95": 0.94
     }
    },
    "diffuse": {
     "source": "~/Coding/aces-sources/albatros-c3/up/wood2.png",
-    "tint_spread": 0.0282
+    "tint_spread": 0.0
    },
    "source": "wood2.png"
   }

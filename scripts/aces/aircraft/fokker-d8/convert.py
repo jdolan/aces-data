@@ -640,15 +640,19 @@ def copy_materials(models, out, names):
 # ---------------------------------------------------------------------------------------------------
 # Paint
 
-# The five colours of the printed fabric, above; below, each is paler.
-LOZENGE = np.array([(88, 82, 104), (84, 100, 88), (74, 88, 112), (116, 106, 82), (118, 94, 98)], float)
+# The five colours of the printed fabric, above; below, each is paler. Dark and muted, well apart in tone, as Old
+# Rhinebeck's reproduction and the photograph of E.V 138/18 show them (aces-sources photos/fokker-d8).
+LOZENGE = np.array([(66, 62, 84), (72, 84, 64), (56, 76, 92), (116, 104, 72), (98, 78, 88)], float)
 PALE = np.array((182, 188, 186), float)
 WHITE = np.array((228, 224, 214), float)
 BLACK = np.array((26, 24, 24), float)
 WING = np.array((72, 80, 56), float)
 WING_BROWN = np.array((92, 74, 52), float)
+# Pale blue under the wing: Jay's choice (24 Dec 2026), though the reproductions and the photograph of E.V 138/18
+# show the stain below as above. It stays, whatever a photograph says.
 WING_UNDER = np.array((142, 160, 170), float)
-CELL = 0.17                     # the printed fabric's polygons, in metres
+CELL = 0.125                    # the printed fabric's polygons, in metres across; they are 1.7 times as long
+BOLT = 1.35                     # the width of a bolt of the fabric
 
 # Where the crosses are, in the centred axes, set by `marks` from the model.
 MARKS = {}
@@ -662,8 +666,16 @@ def scramble(i, j, k):
 
 
 def lozenge(u, v):
-    """The colour of the printed fabric at (u, v), metres: irregular six-sided patches of five colours."""
-    row = CELL * 0.85
+    """The colour of the printed fabric at (u, v), metres: irregular six-sided patches of five colours, longer
+    along v than they are wide, and leaning. It is laid in bolts BOLT wide along u, each printed from its own
+    start, so that the pattern breaks at a join, which shows as a narrow darker line where the cloth overlaps
+    (the Pfalz D.III's fabric, aircraft/pfalz-d3/skin.py, is drawn so)."""
+    bolt = np.floor(u / BOLT).astype(np.int64)
+    join = np.abs(u - np.round(u / BOLT) * BOLT)
+    start = np.array([scramble(b, 7, 5) for b in range(int(bolt.min()), int(bolt.max()) + 1)])[bolt - int(bolt.min())]
+    v = v + start * CELL * 5
+    u = u + 0.3 * v + start * CELL * 3
+    row = CELL * 1.7
     j0 = np.floor(v / row).astype(np.int64)
     best, colour = np.full(len(u), np.inf), np.zeros(len(u), np.int64)
     for dj in (-1, 0, 1):
@@ -672,13 +684,14 @@ def lozenge(u, v):
         i0 = np.floor(u / CELL - shift).astype(np.int64)
         for di in (-1, 0, 1):
             i = i0 + di
-            su = (i + 0.5 + shift + 0.45 * (scramble(i, j, 1) - 0.5)) * CELL
-            sv = (j + 0.5 + 0.45 * (scramble(i, j, 2) - 0.5)) * row
+            su = (i + 0.5 + shift + 0.6 * (scramble(i, j, 1) - 0.5)) * CELL
+            sv = (j + 0.5 + 0.6 * (scramble(i, j, 2) - 0.5)) * row
             d = (u - su) ** 2 + (v - sv) ** 2
             near = d < best
             best = np.where(near, d, best)
-            colour = np.where(near, (i * 2 + j * 3 + np.floor_divide(j, 2)) % 5, colour)
-    return LOZENGE[colour]
+            colour = np.where(near, (i * 2 + j * 3 + np.floor_divide(j, 2) + (scramble(i, j, 3) < 0.2) + bolt) % 5,
+                              colour)
+    return LOZENGE[colour] * (1 - 0.1 * np.clip(1 - join / 0.012, 0, 1))[:, None]
 
 
 def box(u, v, a, b):
@@ -689,8 +702,8 @@ def box(u, v, a, b):
 
 def cross(rgb, u, v, size, border=True):
     """Lays a straight-armed cross of 1918 over rgb at (u, v) from its middle: black, edged white."""
-    half, arm = size / 2, size * 0.125
-    for grow, colour in (((size * 0.07), WHITE),) * border + ((0.0, BLACK),):
+    half, arm = size / 2, size * 0.085                  # narrow arms, as E.V 138/18's
+    for grow, colour in (((size * 0.035), WHITE),) * border + ((0.0, BLACK),):
         d = np.minimum(box(u, v, half + grow, arm + grow), box(u, v, arm + grow, half + grow))
         k = np.clip(0.5 - d / 0.006, 0, 1)[:, None]
         rgb = rgb * (1 - k) + colour * k
@@ -714,7 +727,9 @@ def marks(tris):
     flat = flat[np.abs(flat[:, 0] - x) < 0.5]
     skin = points([t for t in tris if t.node == 'ok'])
     near = skin[np.abs(skin[:, 0] - x) < 0.35]
-    MARKS['fuselage'] = (x, float((near[:, 2].min() + near[:, 2].max()) / 2), 0.46)
+    # the side's whole depth, as on E.V 138/18
+    MARKS['fuselage'] = (x, float((near[:, 2].min() + near[:, 2].max()) / 2),
+                         float(0.94 * (near[:, 2].max() - near[:, 2].min())))
     print('fuselage cross at x %.2f z %.2f (the side there from %.2f to %.2f)' % (
         x, MARKS['fuselage'][1], near[:, 2].min(), near[:, 2].max()))
     rudder = points([t for t in tris if t.node == 'ruder.001'])
@@ -729,11 +744,12 @@ def paint(role, p, n, uv):
         return np.array(finish, float)[None].repeat(len(p), 0) * mottle(p, 0.08)[:, None]
     under = np.clip((-n[:, 2] - 0.35) / 0.2, 0, 1)[:, None]
     if finish == 'wing':
-        # Streaked by brush along the chord: dark green with browner drags above, pale blue below.
+        # Streaked by brush along the chord: dark green with browner drags above; pale blue below, smooth and
+        # clean, which is Jay's choice (see WING_UNDER).
         streak = lattice_noise(p * (0.6, 11.0, 4.0), 1.0, 1918)
         drag = 0.45 * np.clip((lattice_noise(p * (1.1, 5.0, 2.0), 1.0, 157) - 0.55) / 0.3, 0, 1)[:, None]
         above = (WING * (1 - drag) + WING_BROWN * drag) * (0.74 + 0.52 * streak)[:, None]
-        below = WING_UNDER * mottle(p, 0.08, 0.09)[:, None]
+        below = WING_UNDER * mottle(p, 0.08, 0.05)[:, None]
         rgb = above * (1 - under) + below * under
         x, y, size = MARKS['wing']
         for side in (-1, 1):

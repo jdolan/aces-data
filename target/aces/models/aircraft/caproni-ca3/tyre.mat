@@ -1,0 +1,8 @@
+{
+	diffusemap aircraft/caproni-ca3/tyre
+	roughness 1
+	hardness 1
+	specularity 1
+	normalmap aircraft/caproni-ca3/tyre_norm
+	specularmap aircraft/caproni-ca3/tyre_spec
+}

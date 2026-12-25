@@ -463,7 +463,8 @@ def paint_hull():
         face = {'left': 0, 'right': 0, 'top': 700, 'under': 1400}[name.split('-')[1]]
         here = (np.clip(((across + 2.0) * 148).astype(int) + face, 0, SIZE - 1),
                 np.clip(((along + 10.0) * 148).astype(int), 0, SIZE - 1))
-        tone = 1 + 0.045 * cloud[here] + 0.03 * mottle[here]
+        calm = 0.4 if name.split('-')[1] == 'under' else 1.0       # in the shade the clouding reads as blotches
+        tone = 1 + calm * (0.045 * cloud[here] + 0.03 * mottle[here])
         c = (linen[None, None] * (1 - wooden[..., None]) + ply[None, None] * wooden[..., None]) * tone[..., None]
         z = 0.03 * weave[area] * (1 - wooden)
         s = 25 + 9 * wooden + 2.5 * cloud[here]
@@ -472,8 +473,8 @@ def paint_hull():
 
         # the frames under the linen, and the plywood's seams
         d = np.abs((along + 8.84 + 0.31) % 0.62 - 0.31) + 9.0 * ((along > PLY - 0.3) | (along < -8.9))
-        z += 0.5 * ridge(d, 0.016) * fabric
-        c *= (1 + 0.02 * ridge(d, 0.012) * fabric)[..., None]
+        z += 0.35 * ridge(d, 0.016) * fabric
+        c *= (1 + 0.012 * ridge(d, 0.012) * fabric)[..., None]
         for seam in (PLY, 7.64, 8.36):
             line = ridge(along - seam, 0.004)
             z -= 0.5 * line
@@ -482,8 +483,8 @@ def paint_hull():
             up, low = np.interp(along, top[:, 0], top[:, 1]), np.interp(along, bottom[:, 0], bottom[:, 1])
             for edge, sign in ((up, -1), (low, 1)):              # the longerons, and their tapes
                 d = across - (edge + sign * 0.045)
-                z += 0.45 * ridge(d, 0.018) * fabric
-                c *= (1 + 0.03 * ridge(d, 0.02) * fabric)[..., None]
+                z += 0.3 * ridge(d, 0.018) * fabric
+                c *= (1 + 0.015 * ridge(d, 0.02) * fabric)[..., None]
             for part in (0.36, 0.68):                            # the stringers between them
                 d = across - (low + (up - low) * part)
                 z += 0.28 * ridge(d, 0.014) * fabric * (along < 2.0)
@@ -500,7 +501,7 @@ def paint_hull():
             half = np.interp(along, [-9.6, -8.84, 2.01, 4.59, 5.87, 7.64, 8.6, 9.6], [0.5, 0.54, 0.65, 0.71, 0.70, 0.58, 0.52, 0.3])
             for sign in (-1, 1):                                 # the longerons
                 d = across - sign * (half - 0.045)
-                z += 0.45 * ridge(d, 0.018) * fabric
+                z += 0.3 * ridge(d, 0.018) * fabric
             lace = ridge(across, 0.006) * fabric * (along < 1.5 if name.endswith('top') else along < PLY)
             z -= 0.45 * lace                                     # the seam along the middle, laced
             c *= (1 - 0.18 * lace)[..., None]
@@ -533,10 +534,10 @@ def paint_woodwork():
     tone = 1 + 0.10 * rings * 0.5 + 0.08 * grain + 0.05 * fine + 0.06 * broad
     colour = np.array((92.0, 62.0, 33.0)) * tone[..., None]
     height = 0.25 * rings + 0.2 * grain
-    shine = 46 * (1 + 0.08 * grain)
-    write_material(FOLDER, M, 'woodwork', colour, height, np.dstack((shine,) * 3), 150, (1.0, 1.5, 2.0))
+    shine = 20 * (1 + 0.08 * grain)          # dull: a brighter one shows the sky in the hatch, like a hole
+    write_material(FOLDER, M, 'woodwork', colour, height, np.dstack((shine,) * 3), 80, (1.5, 1.0, 1.0))
     with open(os.path.join(FOLDER, 'woodwork.mat'), 'w') as f:
-        f.write('{\n\tdiffusemap %swoodwork\n\troughness 1\n\thardness 1.5\n\tspecularity 2\n\tnormalmap %swoodwork_norm\n'
+        f.write('{\n\tdiffusemap %swoodwork\n\troughness 1.5\n\thardness 1\n\tspecularity 1\n\tnormalmap %swoodwork_norm\n'
                 '\tspecularmap %swoodwork_spec\n}\n' % (M, M, M))
 
 

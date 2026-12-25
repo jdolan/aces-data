@@ -34,8 +34,13 @@ UPPER_Z = 1.6
 COWL_X = 2.0                # the nose, ahead of the cockpit, is sheet metal
 WING_Y = 1.0                # a marking farther out than this is on a wing
 
-# The pilot's eye, between the Lewis guns, his head above the centre section; and the seat.
-EYE = (1.55, 0.0, 2.02)
+# The pilot's eye, his head above the centre section, behind the Lewis guns' drums and high enough that they
+# stand below the line ahead: nearer, they hid the view as two great discs. And the seat.
+EYE = (1.45, 0.0, 2.12)
 SEATS = [('the pilot', (1.70, 0.0, 1.25))]
 
 GLASS = (200, 215, 225, 50)     # the windscreen's
+
+# The tail's skin at 2048: at 1024 the fin and rudder had 150 texels to the metre, and the linen's weave on them was
+# a coarse cross-hatch, the rudder's stripes soft.
+SKINS = dict(tail=dict(size=(2048, 2048), margin=6))

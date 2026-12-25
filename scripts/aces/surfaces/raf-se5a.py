@@ -1,5 +1,12 @@
 """The RAF S.E.5a: what each of its parts is made of, and how each looks. See acsurfaces.py."""
+import os, sys
+import numpy as np
 from common import CLASSES, TAPE, COAMING
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'liveries'))
+import marks
+
+# The fuselage's linen read as stucco: its relief was the source's painted mottle, raised. Less of it, on the wings too.
+CLASSES = dict(CLASSES, fabric=dict(CLASSES['fabric'], detail=1.5), ribbed=dict(CLASSES['ribbed'], detail=3.0))
 
 AIRCRAFT = 'raf-se5a'
 
@@ -18,8 +25,8 @@ DROPS = [r'^se5/(propblur|propdisc)$', r'/HDR[^/]*$']
 SKINS = {
     'texture': dict(
         source='texture.png', material='aircraft/raf-se5a/texture', diffuse=SOURCE + '/texture.png',
-        aliases=['aircraft/raf-se5a/texture_' + n                       # finishes.py's parts that are not fabric
-                 for n in ('cowl', 'exhaust', 'wood', 'fittings')],
+        aliases=['aircraft/raf-se5a/texture_cowl'],                     # finishes.py's nose panels, which keep the skin
+        rewooded=True,                                                  # parts.py took the struts, wires, wheels and pipes
         rules=[
             (r'/(ailes[HB2]|aileron[DG][BH]|derive|direction|profondeur)$', 'ribbed'),
             (r'/fuselage$', 'fabric'),
@@ -35,13 +42,59 @@ SKINS = {
                  offset=0.30),
             dict(TAPE, name='tailplane and elevator', objects=r'/(ailes2|profondeur)$', span='z', mirror=True,
                  spacing=0.22, offset=0.0),
-            dict(TAPE, name='fin and rudder', objects=r'/(derive|direction)$', span='y', spacing=0.2, offset=0.0),
+            # nearly flat on the Shuttleworth machine, F904 (photos/raf-se5a/f904-ground-rear-wing-top.jpg), where the
+            # wings' ribs stand as ridges: a third of the wings' strength
+            dict(TAPE, name='fin and rudder', objects=r'/(derive|direction)$', span='y', spacing=0.2, offset=0.0,
+                 strength=1.6),
         ],
     ),
     'interior': dict(source='Interior/interior.png', material='aircraft/raf-se5a/interior',
                      rules=[(r'.', 'interior')]),
     'panel': dict(source='Interior/Panel/panel.png', material='aircraft/raf-se5a/panel', rules=[(r'.', 'interior')]),
 }
+
+# The dope and the roundels, drawn into the source and the remade diffuse (acsurfaces.py's MARKS). The model's khaki is
+# a bright mustard, blotched, with a heavy soot stain down each side; the surviving machines' PC10 is far darker: a
+# chocolate brown on the Shuttleworth Collection's F904 (photos/raf-se5a/f904-ground-rear-wing-top.jpg,
+# f904-fuselage-serial-lacing.jpg), an olive khaki on the RAF Museum's F938 (f938-side-underside.jpg). PC10 here lies
+# between them, laid over the model's paint so that some of its mottle stays. The roundels were 89 texels in radius
+# with stepped edges: drawn again where they were, with the thin white ring that an upper surface's has.
+PC10 = (72, 61, 40)
+BLUE, WHITE, RED = (40, 54, 108), (228, 226, 218), (188, 44, 38)
+
+
+def dope(P, N):
+    """PC10 over the fuselage and the fin, and over what faces up of the wings and the tail."""
+    return marks.colours(PC10, P['x'].shape), np.full(P['x'].shape, 0.62, np.float32)
+
+
+def dope_above(P, N):
+    return marks.colours(PC10, P['x'].shape), np.where(N['y'] > 0, 0.62, 0).astype(np.float32)
+
+
+def rings(P, facing, x, z, radii):
+    d = np.minimum(np.hypot(P['x'] - x, P['z'] - z), np.hypot(P['x'] - x, P['z'] + z))
+    return marks.layers(*[(marks.colours(rgb, d.shape), np.where(facing, marks.cover(r - d), 0).astype(np.float32))
+                          for r, rgb in radii])
+
+
+def roundels_above(P, N):
+    """The upper wing's, 1.09 m across with its white ring."""
+    return rings(P, (N['y'] > 0.5) & (P['y'] > 0.9), 1.372, 2.823,
+                 ((0.545, WHITE), (0.515, BLUE), (0.335, WHITE), (0.165, RED)))
+
+
+def roundels_below(P, N):
+    """The lower wing's, under it, with no ring on the clear-doped linen."""
+    return rings(P, (N['y'] < -0.5) & (P['y'] < 0.1), 0.884, 2.825, ((0.545, BLUE), (0.355, WHITE), (0.175, RED)))
+
+
+MARKS = {'texture': [
+    dict(op='draw', draw=dope, parts=r'/(fuselage|derive)$'),
+    dict(op='draw', draw=dope_above, parts=r'/(ailes[HB2]|aileron[DG][BH]|profondeur)$'),
+    dict(op='draw', draw=roundels_above, parts=r'/(ailesH|aileron[DG]H)$'),
+    dict(op='draw', draw=roundels_below, parts=r'/(ailesB|aileron[DG]B)$'),
+]}
 
 # The Vickers on the fuselage is FlightGear's Sopwith Camel's (vickersMG-ver6.ac): its textures are the Camel's,
 # which target/aces/docs/models-raf-se5a.txt says were appended, so their sources are that aircraft's.
@@ -72,14 +125,18 @@ UNIFORM = dict({k: 0.6 for k in ('ai', 'alt', 'asi', 'tach', 'vsi')}, palette=0.
 MATERIALS = [
     # the fabric and the panel as Jay set them in the aircraft viewer
     (r'texture(-[A-Za-z0-9_-]+)?', dict(roughness=2.75, hardness=1.56, specularity=2.18)),     # and its liveries'
-    (r'texture_[a-z]+(-[A-Za-z0-9_-]+)?', dict(hardness=2.0, specularity=2.0)),      # the detail recipe's `also`
+    (r'.*glass.*', dict(roughness=0.0, hardness=3.0, specularity=6.0)),
+    (r'texture_cowl(-[A-Za-z0-9_-]+)?', dict(roughness=2.0, hardness=1.5, specularity=2.25)),   # the detail recipe's `also`
     (r'interior', dict(hardness=2.0, specularity=1.5)),
     (r'panel', dict(roughness=1.36, hardness=1.58, specularity=1.04)),
     (r'gunsteel', dict(roughness=0.7, hardness=1.5, specularity=2.0)),                # acgunmetal.py's
     (r'radiator', dict(roughness=1.25, hardness=1.5, specularity=2.0)),               # engine_bay.py's
+    (r'dope', dict(roughness=1.0, hardness=1.56, specularity=2.18)),                  # parts.py's
+    (r'exhaust', dict(roughness=1.0, hardness=1.0, specularity=1.5)),
+    (r'propeller', dict(roughness=0.75, hardness=1.25, specularity=3.0)),
     (r'valvecover', dict(roughness=1.0, hardness=1.5, specularity=2.0)),
     (r'noseshell|fillercap', dict(roughness=1.0, hardness=1.5, specularity=2.0)),
-    (r'ai|alt|asi|tach|vsi', dict(hardness=2.0, specularity=2.0)),
+    (r'ai|alt|asi|tach|vsi', dict(roughness=0.0, hardness=2.0, specularity=2.0)),
     (r'wood1(_[0-9a-f]{6})?', dict(hardness=2.5, specularity=2.0, normalmap='wood1', specularmap='wood1')),
     (r'brushed_alloy(_[0-9a-f]{6})?', dict(hardness=4.0, specularity=3.0, normalmap='brushed_alloy',
                                            specularmap='brushed_alloy')),
@@ -87,7 +144,6 @@ MATERIALS = [
                                             specularmap='brushed_brass2')),
     (r'bolt-m8(_[0-9a-f]{6})?', dict(hardness=3.0, specularity=2.0, normalmap='bolt-m8', specularmap='bolt-m8')),
     (r'rivet_888888', dict(hardness=3.0, specularity=2.0)),
-    (r'palette', dict(hardness=3.0, specularity=2.0)),
-    (r'.*glass.*', dict(hardness=3.0, specularity=6.0)),
+    (r'palette', dict(roughness=0.0, hardness=3.0, specularity=2.0)),
     COAMING,
 ]

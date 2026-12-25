@@ -8,34 +8,47 @@ AIRCRAFT = 'fokker-e3'
 # 0.17, the D.IV's (the D.VII's is 0.19). See LIVERIES.md.
 ROUGHNESS = 2.25
 
+# The ribs, the linen's colour and the finish go by modern colour photographs (Wikimedia Commons), looked at only:
+# - "Fokker E111 Eindecker (reproduction) 246 16 (51761127337).jpg", a replica in clear-doped linen: the wing's ribs
+#   show as fine lines and hardly stand, the fuselage's sides are flat and smooth, and the rudder and elevator, on
+#   frames of steel tube, show no ribs at all;
+# - "Replica Fokker E.III Eindecker '105 15' (49766249941).jpg", the same from the side, out of doors: a smooth
+#   rudder, grey tubes, plain fabric wheel covers;
+# - "Fokker E.III 'Eindecker' replica display front close-up.jpg": the cowling's dragged aluminium, the laminated
+#   propeller, the dark gun.
+# So the wing's ridges are drawn under the fleet's limit, and the rudder takes none. At 15 they hardly showed in the
+# viewer, where both replicas show every rib as a fine line with the fabric sagging a little between.
+RIB_LIMIT = 24.0
+
+# The source's own relief on the linen is its painted mottle, which the engine drew as stucco on the fuselage's flat
+# sides and as ripples on the rudder: nearly none of it is kept. The weave stays.
+CLASSES = dict(CLASSES, fabric=dict(CLASSES['fabric'], detail=1.5), ribbed=dict(CLASSES['ribbed'], detail=1.5))
+
 # FGAddon's Fokker-Eindecker-EIII/Models, converted as target/aces/docs/models-fokker-e3.txt says.
-# The turned copies of the compass and of the cylinder blocks keep the originals' UVs. The wing is
-# ailes and the warping panels ailesD1 to 3 and ailesG1 to 3. The instruments' faces take textures of
-# their own, flat.
+# The turned copy of the compass keeps the original's UVs. The wing is ailes and the warping panels ailesD1 to 3
+# and ailesG1 to 3. The instruments' faces take textures of their own, flat.
 SOURCE = '~/Coding/aces-sources/fokker-e3/dl/x/Fokker-Eindecker-EIII/Models'
 FILES = [('eiii.ac', 'eiii'), ('Interior/interior.ac', 'interior'), ('Interior/Panel/panel.ac', 'panel'),
-         ('Interior/Panel/Instruments/compass/compass.ac', 'compass'), ('Engine/Oberursel-UI.ac', 'Oberursel-UI'),
-         ('Engine/blocpiston.ac', 'bloc')]
-DROPS = [r'^eiii/(propblur|propdisc)$', r'/HDR[^/]*$', r'^Oberursel-UI/moteurlow$']
+         ('Interior/Panel/Instruments/compass/compass.ac', 'compass')]
+# Of the airframe, only the fabric still wears the skin. acborrow.py set the Albatros D.III's Spandau in the place of
+# eiii/gun, and aircraft/fokker-e3/finishes.py moved the cowling (capot, trous), the tubes (structure, axeD, axeG,
+# poignees), the wires (cables), the tail skid (patte), the wheels and the propeller to materials of their own, and
+# the engine with them: no face of the OBJs samples their texels.
+DROPS = [r'^eiii/(propblur|propdisc|gun|capot|trous|structure|axe[DG]|poignees|cables|patte|roue[DG]|helice)$',
+         r'^interior/(interieur|planchet)$',    # the cockpit's lining and floor, which finishes.py moved to their own
+         r'/HDR[^/]*$']
 
 SKINS = {
     'texture': dict(
         source='texture.png', material='aircraft/fokker-e3/texture', diffuse=SOURCE + '/texture.png',
         rules=[
-            (r'/(ailes|ailes[DG][123]|profondeur|direction)$', 'ribbed'),
-            (r'/fuselage$', 'fabric'),
-            (r'/(capot|protection|trous)$', 'metal'),
-            (r'/gun$', 'gunmetal'),
-            (r'/poignees$', 'fittings'),
-            (r'/roue[DG]$', 'tyre'),
-            (r'/helice$', 'prop'),
-            (r'.', 'strut'),
+            (r'/(ailes|ailes[DG][123]|profondeur)$', 'ribbed'),
+            (r'/(fuselage|direction)$', 'fabric'),
         ],
         ribs=[
             dict(RIDGE, name='wing', objects=r'/(ailes|ailes[DG][123])$', span='z', mirror=True, spacing=0.30,
                  offset=0.37),
             dict(RIDGE, name='elevator', objects=r'/profondeur$', span='z', mirror=True, spacing=0.22, offset=0.0),
-            dict(RIDGE, name='rudder', objects=r'/direction$', span='y', spacing=0.2, offset=0.0),
         ],
     ),
     'interior': dict(source='Interior/interior.png', material='aircraft/fokker-e3/interior',
@@ -43,13 +56,7 @@ SKINS = {
     'panel': dict(source='Interior/Panel/panel.png', material='aircraft/fokker-e3/panel', rules=[(r'.', 'interior')]),
     'compass': dict(source='Interior/Panel/Instruments/compass/compass.png', material='aircraft/fokker-e3/compass',
                     rules=[(r'/(face|marques)$', 'gauge'), (r'/tour$', 'fittings'), (r'.', 'interior')]),
-    'oberursel-ui': dict(source='Engine/Oberursel-UI.png', material='aircraft/fokker-e3/oberursel-ui',
-                         rules=[(r'.', 'fittings')]),
 }
-
-# The rudder's post samples the handles' strip of metal, which its linen class took: it is steel. The
-# cockpit's bracing and stick sample the seat's paint, so they are taken as the seat is.
-REGIONS = [dict(skin='texture', rect=(1836, 1092, 1850, 1194), cls='fittings')]
 
 UNIFORM = {k: 0.6 for k in ('alt', 'asi', 'tach', 'turn')}
 
@@ -59,8 +66,10 @@ RIMS = [dict(name='cockpit', material='texture', skin='texture', objects=r'/prot
 MATERIALS = [
     (r'texture', dict(hardness=2.0, specularity=1.5)),
     (r'interior|panel|compass', dict(hardness=2.0, specularity=1.5)),
-    (r'oberursel-ui', dict(hardness=3.0, specularity=2.0)),
-    (r'alt|asi|tach|turn', dict(hardness=2.0, specularity=2.0)),
-    (r'.*glass.*', dict(hardness=3.0, specularity=6.0)),
+    # written whole by aircraft/fokker-e3/finishes.py, with their finishes: left as they are
+    (r'cowl|band|linen|lining|floor|propeller|gunsteel', {}),
+    # the dials' faces and the glass are flat: a roughness of 0, which a rebuild must not raise
+    (r'alt|asi|tach|turn', dict(hardness=2.0, specularity=2.0, roughness=0.0)),
+    (r'.*glass.*', dict(hardness=3.0, specularity=6.0, roughness=0.0)),
     COAMING,
 ]

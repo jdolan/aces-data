@@ -33,10 +33,11 @@ SKIN = M + 'texture'
 SPRUCE, GUNSTEEL, CASTING, RUBBER, RADIATOR = 'woods/spruce', 'materials/gunsteel', 'materials/casting', \
     'materials/rubber', 'materials/radiator'
 # the metres that one repeat of each shared picture covers (woods.py's TILE_CM, materials.py's FINISH)
-TILE = {SPRUCE: (1.6, 1.6), GUNSTEEL: (0.25, 0.25), CASTING: (0.25, 0.25), RUBBER: (0.2, 0.2), RADIATOR: (0.098, 0.097)}
+EXHAUST = M + 'exhaust'                 # the pipes' own: burnt, rusted steel (fittings.py paints it)
+TILE = {SPRUCE: (1.6, 1.6), GUNSTEEL: (0.25, 0.25), CASTING: (0.25, 0.25), EXHAUST: (0.25, 0.25), RUBBER: (0.2, 0.2), RADIATOR: (0.098, 0.097)}
 
 # the source's parts that are rods, and what each is made of
-RODS = (('montants', SPRUCE), ('pate', SPRUCE), ('essieus', GUNSTEEL), ('echappe', CASTING), ('bol', CASTING))
+RODS = (('montants', SPRUCE), ('pate', SPRUCE), ('essieus', GUNSTEEL), ('echappe', EXHAUST), ('bol', CASTING))
 
 # A nacelle: its axis, in metres out from the centre line and up; where its chart begins, along; the texels to a metre.
 AXIS = (2.38, -0.065)
@@ -333,15 +334,19 @@ def paint_propeller():
     across = ((np.arange(h) + 0.5) / h * BLADE[1])[:, None] * np.ones((1, w))
     along = ((np.arange(w) + 0.5) / w * BLADE[0])[None, :] * np.ones((h, 1))
     layer = np.floor((across + 0.004 * broad) / 0.02)                               # 2 cm laminations
-    shade = np.where(layer % 2 == 0, 1.0, 0.86)
-    glue = ridge((across + 0.004 * broad) % 0.02, 0.0012)
+    # by the boss, where two blades' charts meet on a diagonal, the wood is plain: no grain or ply to break there
+    root = np.clip((along - 0.12) / 0.2, 0, 1) ** 2 * (3 - 2 * np.clip((along - 0.12) / 0.2, 0, 1))
+    shade = 1 - root * np.where(layer % 2 == 0, 0.0, 0.14)
+    glue = root * ridge((across + 0.004 * broad) % 0.02, 0.0012)
+    grain, broad = grain * root, broad * root
     tone = shade * (1 + 0.09 * grain + 0.05 * fine + 0.07 * broad) * (1 - 0.3 * glue)
     colour = np.array((84.0, 45.0, 24.0)) * tone[..., None]
     boss = np.clip(1 - along / 0.16, 0, 1)
     colour *= (1 - 0.3 * boss)[..., None]
     height = 0.2 * grain - 0.3 * glue
-    shine = 50 * (1 + 0.06 * grain)
-    write_material(FOLDER, M, 'propeller', colour, height, np.dstack((shine,) * 3), 165, (1.0, 1.5, 2.0))
+    # (a brighter varnish turned the blade that faces the sun pale beside its neighbour, a hard edge at the boss)
+    shine = 28 * (1 + 0.06 * grain)
+    write_material(FOLDER, M, 'propeller', colour, height, np.dstack((shine,) * 3), 110, (1.0, 1.5, 2.0))
     with open(os.path.join(FOLDER, 'propeller.mat'), 'w') as f:
         f.write('{\n\tdiffusemap %spropeller\n\troughness 1\n\thardness 1.5\n\tspecularity 2\n\tnormalmap %spropeller_norm\n'
                 '\tspecularmap %spropeller_spec\n}\n' % (M, M, M))

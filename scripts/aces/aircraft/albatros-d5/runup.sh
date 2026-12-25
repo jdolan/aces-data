@@ -20,4 +20,12 @@ for m in remacri-4x ultrasharp-4x; do
     [ -f "$U/${n}_$m.png" ] || $PY -I $UP "$f" "$U/${n}_$m.png" $m
   done
 done
+# The plain machine's fuselage, which plywood.py paints from the package's Gisi livery: the bare airframe, and the
+# same with its crosses.
+$PY -I -B "$(dirname "$0")/plywood.py" "$S"
+for n in Albatros_DVa_fuselage_plywood Albatros_DVa_fuselage_plain; do
+  [ "$U/${n}_remacri-4x.png" -nt "$U/$n.png" ] || $PY -I $UP "$U/$n.png" "$U/${n}_remacri-4x.png" remacri-4x
+done
+# The wings' rib tapes, softened.
+$PY -I -B "$(dirname "$0")/tapes.py" "$S"
 echo done

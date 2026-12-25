@@ -33,6 +33,8 @@ from scipy.interpolate import UnivariateSpline
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, '..', '..'))
 import ac2obj
+sys.path.insert(0, HERE)
+import edges
 
 ROOT = os.path.normpath(os.path.join(HERE, '..', '..', '..', '..'))
 SOURCES = os.environ.get('ACES_SOURCES', os.path.expanduser('~/Coding/aces-sources'))
@@ -69,8 +71,9 @@ FABRIC_TONE = np.array((0.78, 0.83, 0.88), np.float32)
 # the repaint's texels (a blade is 80 across), and the wood's two colours, dark so that the varnish's shine
 # does not turn them orange.
 PROPELLER = (1900, 1560, 2048, 2048)
+WHEEL = (0, 1792, 256, 2048)       # the wheel's swatch, in the source's texels
 BOSS = (1925, 1984, 2020, 2034)
-PROPELLER_PLY = 15.0
+PROPELLER_PLY = 44.0       # a light and a dark lamination, in texels: seven or so across the blade
 PLY_DARK = np.array((72, 43, 24), np.float32) / 255
 PLY_LIGHT = np.array((94, 59, 32), np.float32) / 255
 BOSS_STEEL = np.array((52, 54, 58), np.float32) / 255
@@ -185,43 +188,77 @@ def enlarge(mask):
     return big.reshape(h // 2, 2, w // 2, 2).mean((1, 3))
 
 
-def surface(metric, mask, rect, scale, curled):
-    """Where each texel of a place is on the part's own surface, in metres along the texture's x and y, at
-    the source's size. The skin is the wings seen from above, so the faces that curl round a leading edge
-    have many centimetres to a texel, and hexagons of one size in texels smear into stripes there: these
-    are lengths along the surface instead. Each column is fixed at the middle of its chord, where the wing
-    is flat, so that what a leading edge adds never shifts the rest. The tailplane is thin, and its leading
-    edges are swept across the texture: it is not `curled`, and is taken as flat."""
+def flat_places(rect, scale):
+    """Where each texel of a flat place (the tailplane) is on it, in metres along the texture's x and y, at the
+    source's size."""
     x0, y0, x1, y1 = rect
-    flat = K / scale                                    # metres to a texel of the source where it lies flat
-    gx, gy = (np.clip(np.where(m[y0:y1, x0:x1] > 0, m[y0:y1, x0:x1], flat), flat, cap * flat)
-              for m, cap in zip(metric, (2.0, 16.0) if curled else (1.0, 1.0)))
-    inside = mask[y0:y1, x0:x1]
-    # One face's length beside another's steps: a sliver's is left out (the median along the span), and the
-    # rest eased, so that no hexagon's edge is toothed.
-    gx, gy = (np.exp(ndimage.gaussian_filter(ndimage.median_filter(np.log(g), size=(1, 25)), (1.0, 6.0)))
-              for g in (gx, gy))
-    gx, gy = np.where(inside, gx, flat), np.where(inside, gy, flat)
-    X = np.cumsum(gx, 1) + x0 * flat
-    Y = np.cumsum(gy, 0)
-    rows = np.arange(y1 - y0)[:, None]
-    count = np.maximum(inside.sum(0), 1)
-    middle = np.clip(np.round((inside * rows).sum(0) / count).astype(int), 0, y1 - y0 - 1)
-    cols = np.arange(x1 - x0)
-    Y += ((middle + y0) * flat - Y[middle, cols])[None]
-    # Across the span the surface is flat but at a wing's tip: fix each row at the middle of the place.
-    X += (((x0 + x1) // 2) * flat - X[:, (x1 - x0) // 2])[:, None]
-    return X, Y
+    ys, xs = np.mgrid[y0:y1, x0:x1].astype(np.float32)
+    return xs * K / scale, ys * K / scale
 
 
-def hexagons(X, Y):
-    """Lozenge where each texel of the source is at (X, Y) metres on its part: pointed hexagons in columns,
-    no two that touch of one colour, each a little off its colour as a brush leaves it. At the repaint's
-    size."""
+def wing_places():
+    """Where each texel of the wings' upper faces and of their leading edges' strips (edges.py) is on its wing,
+    at the repaint's size: metres along the span, and metres from the wing's foremost line back over the wing,
+    along its surface (below that line, in a strip, counted negative); and which texels a face covers. From the
+    shipped model's faces, since edges.py moves them. So hexagons of one size lie on the wing and run on round
+    its edge, where the source's, of one size in texels, smeared into bands."""
+    size = edges.SIZE
+    X, Y, got = (np.zeros((size, size), np.float32) for _ in range(3))
+    lines_of = edges.leading_edges()
+    import glob
+    for path in sorted(glob.glob(os.path.join(edges.MODEL, '*.obj'))):
+        lines, v, vt, vn = edges.read(path)
+        for i, corners in edges.skin_faces(lines):
+            p = v[[c[0] - 1 for c in corners]]
+            at = vt[[c[1] - 1 for c in corners]] * (size, -size) + (0, size)
+            mid = at.mean(0)
+            x0, y0, x1, y1 = edges.WINGS
+            in_views = x0 < mid[0] < x1 and y0 < mid[1] < y1
+            x0, y0, x1, y1 = edges.EDGE_RECT
+            in_strips = x0 <= mid[0] < x1 and y0 <= mid[1] < y1
+            wing = edges.which_wing(p) if in_views or in_strips else None
+            if not wing or (in_views and vn[[c[2] - 1 for c in corners], 1].mean() <= 0):
+                continue
+            z, ex, ey = lines_of[wing]
+            dx = np.interp(p[:, 2], z, ex) - p[:, 0]
+            dy = p[:, 1] - np.interp(p[:, 2], z, ey)
+            arc = 0.8 * np.hypot(dx, dy) + 0.2 * (np.abs(dx) + np.abs(dy))
+            if in_strips:
+                arc = np.where(dy < 0, -arc, arc)
+            for k in range(1, len(corners) - 1):
+                tri = [0, k, k + 1]
+                a, b, c = at[tri]
+                lo = np.floor(np.minimum(np.minimum(a, b), c)).astype(int) - 1
+                hi = np.ceil(np.maximum(np.maximum(a, b), c)).astype(int) + 2
+                lo, hi = np.clip(lo, 0, size), np.clip(hi, 0, size)
+                det = (b[0] - a[0]) * (c[1] - a[1]) - (c[0] - a[0]) * (b[1] - a[1])
+                if abs(det) < 1e-9 or (hi <= lo).any():
+                    continue
+                ys, xs = np.mgrid[lo[1]:hi[1], lo[0]:hi[0]] + 0.5
+                wb = ((xs - a[0]) * (c[1] - a[1]) - (c[0] - a[0]) * (ys - a[1])) / det
+                wc = ((b[0] - a[0]) * (ys - a[1]) - (xs - a[0]) * (b[1] - a[1])) / det
+                inside = (wb >= -0.02) & (wc >= -0.02) & (wb + wc <= 1.02)
+                box = (slice(lo[1], hi[1]), slice(lo[0], hi[0]))
+                X[box][inside] = (p[tri[0], 2] + wb * (p[tri[1], 2] - p[tri[0], 2]) + wc * (p[tri[2], 2] - p[tri[0], 2]))[inside]
+                Y[box][inside] = (arc[tri[0]] + wb * (arc[tri[1]] - arc[tri[0]]) + wc * (arc[tri[2]] - arc[tri[0]]))[inside]
+                got[box][inside] = 1
+    return X, Y, got > 0
+
+
+def spread(X, Y, got):
+    """The places of the texels that no face covers: those of the nearest that one does."""
+    far, (iy, ix) = ndimage.distance_transform_edt(~got, return_indices=True)
+    return X[iy, ix], Y[iy, ix]
+
+
+def hexagons(X, Y, zoom=K):
+    """Lozenge where each texel is at (X, Y) metres on its part: pointed hexagons in columns, no two that touch
+    of one colour, each a little off its colour as a brush leaves it. X and Y are of the source's size, or with
+    a zoom of 1 the repaint's; at the repaint's size."""
     n = 3
-    h, w = X.shape[0] * K, X.shape[1] * K
-    px = ndimage.zoom(X, K * n, order=1, mode='nearest', grid_mode=True) / (HEX / np.sqrt(3))     # in a hexagon's side
-    py = ndimage.zoom(Y, K * n, order=1, mode='nearest', grid_mode=True) / (HEX / np.sqrt(3))
+    h, w = X.shape[0] * zoom, X.shape[1] * zoom
+    px = ndimage.zoom(X, zoom * n, order=1, mode='nearest', grid_mode=True) / (HEX / np.sqrt(3))     # in a hexagon's side
+    py = ndimage.zoom(Y, zoom * n, order=1, mode='nearest', grid_mode=True) / (HEX / np.sqrt(3))
     q = np.sqrt(3) / 3 * px - py / 3
     r = 2 / 3 * py
     s = -q - r
@@ -323,17 +360,17 @@ def sides(w, h, margin):
 
 def propeller(rgb):
     """The propeller's picture, drawn afresh over the source's (a glossy red, like plastic): laminated wood,
-    light and dark by turns, the laminations running along the blade and wandering as a carved blade's
-    do, under a fine grain; and at its root the boss's plate (bol), which samples the same texels, in dark
+    light and dark by turns, a few broad laminations running straight along the blade, as the Halberstadt
+    CL.IV's at the Udvar-Hazy Center shows them, under a fine grain; and at its root the boss's plate (bol), which samples the same texels, in dark
     steel."""
     x0, y0, x1, y1 = (a * K for a in PROPELLER)
     ys, xs = np.mgrid[y0:y1, x0:x1].astype(np.float32)
-    across = xs + 14 * np.sin(ys / 150.0) + 6 * np.sin(ys / 47.0 + 1.3)
-    wave = 0.5 + 0.5 * np.tanh(np.sin(across * 2 * np.pi / PROPELLER_PLY) * 3.0)
+    across = xs + 5 * np.sin(ys / 330.0)
+    wave = 0.5 + 0.5 * np.tanh(np.sin(across * 2 * np.pi / PROPELLER_PLY) * 2.0)
     wood = PLY_DARK + (PLY_LIGHT - PLY_DARK) * wave[..., None]
     rng = np.random.default_rng(7)
-    grain = ndimage.gaussian_filter(rng.normal(size=wave.shape).astype(np.float32), (24, 0.8))
-    wood = wood * (1 + 0.05 * grain / grain.std())[..., None]
+    grain = ndimage.gaussian_filter(rng.normal(size=wave.shape).astype(np.float32), (40, 1.2))
+    wood = wood * (1 + 0.03 * grain / grain.std())[..., None]
     bx0, by0, bx1, by1 = (a * K for a in BOSS)
     steel = (ys >= by0) & (ys < by1) & (xs >= bx0) & (xs < bx1)
     cloud = ndimage.gaussian_filter(rng.normal(size=wave.shape).astype(np.float32), 9)
@@ -428,15 +465,39 @@ def main():
     lum = luminance(src)
     r, g, b = src[..., 0], src[..., 1], src[..., 2]
     crosses, chevrons = blobs(src, zone)
-    lozenge, painted, metric = lozenge_mask(src, zone, crosses)
+    lozenge, painted, _ = lozenge_mask(src, zone, crosses)
     marked = zone & ((lum < 0.45) | (lum > 0.78) | (g - (r + b) / 2 > 0.03) | lozenge | painted)
     marked = ndimage.binary_dilation(marked, iterations=4)
     rgb = fabric(src, marked, kept)
 
     cover = enlarge(lozenge)
+    WX, WY, on_wing = wing_places()
+    # What edges.py and the wheels take of the swatches: plain fabric first.
+    plain = np.median(rgb[40:200, 2300:3300].reshape(-1, 3), axis=0)
+    x0, y0, x1, y1 = edges.EDGE_RECT
+    rgb[y0:y1, x0:x1] = plain
+    # The leading edges' strips: lozenge from the wing's foremost line up, as the upper face has it, and the
+    # underside's plain fabric below it.
+    strip = on_wing[y0:y1, x0:x1]
+    sx, sy = spread(WX[y0:y1, x0:x1], WY[y0:y1, x0:x1], strip)
+    above = ndimage.gaussian_filter((sy >= 0).astype(np.float32), 0.7)[..., None]
+    rgb[y0:y1, x0:x1] = hexagons(sx, sy, zoom=1) * above + rgb[y0:y1, x0:x1] * (1 - above)
+    # The nacelles' fronts, backs, tops and bellies: their sides' paint.
+    x0, y0, x1, y1 = edges.NACELLE_RECT
+    rgb[y0:y1, x0:x1] = np.median(rgb[3000:3300, 2200:2900].reshape(-1, 3), axis=0)       # the middle of a side
+    # The wheels' covers: the source's are smeared to the hub. Plain doped fabric, a little darker than the
+    # airframe's, as a cover in the undercarriage's shade is; the tyre about it stays.
+    x0, y0, x1, y1 = (a * K for a in WHEEL)
+    disc = np.kron(luminance(src[WHEEL[1]:WHEEL[3], WHEEL[0]:WHEEL[2]]) > 0.3, np.ones((K, K), bool))
+    disc = ndimage.binary_fill_holes(ndimage.binary_opening(disc, iterations=3))
+    soft = ndimage.gaussian_filter(disc.astype(np.float32), 1.5)[..., None]
+    rgb[y0:y1, x0:x1] = rgb[y0:y1, x0:x1] * (1 - soft) + plain * 0.9 * soft
     for place in LOZENGE:
-        paint = hexagons(*surface(metric, lozenge, place['rect'], place['scale'], place['curled']))
         x0, y0, x1, y1 = (a * K for a in place['rect'])
+        if place['curled']:
+            paint = hexagons(*spread(WX[y0:y1, x0:x1], WY[y0:y1, x0:x1], on_wing[y0:y1, x0:x1]), zoom=1)
+        else:
+            paint = hexagons(*flat_places(place['rect'], place['scale']))
         c = cover[y0:y1, x0:x1, None]
         rgb[y0:y1, x0:x1] = rgb[y0:y1, x0:x1] * (1 - c) + paint * c
 
