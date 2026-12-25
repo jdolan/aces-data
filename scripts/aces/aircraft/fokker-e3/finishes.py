@@ -179,8 +179,8 @@ def lay_engine(places, uvs):
 def cowl():
     """Fokker's dragged aluminium, a tile half a metre square that repeats: some 420 strokes of a brush, each 8 to
     12 cm long and 2 to 3 cm wide and curved as an S, laid over one another at every angle, as the reproduction 246/16
-    and the display replica show them (surfaces/fokker-e3.py names the photographs). The metal's colour is nearly
-    even: a stroke lives in the shine. Its scratches run along it, so it flashes where it runs across the light, by
+    and the display replica show them (surfaces/fokker-e3.py names the photographs). The metal's colour changes little:
+    a stroke lives mostly in the shine. Its scratches run along it, so it flashes where it runs across the light, by
     its direction, in lanes as the brush's wires left them, with a narrow bright line along its edge."""
     size, ss = 1024, 2
     rng = np.random.default_rng(1915)
@@ -218,7 +218,7 @@ def cowl():
     t = np.asarray(tone.resize((size, size), Image.BOX), float) / 128 - 1       # -0.85 to 0.95
     t = ndimage.gaussian_filter(t, 0.6, mode='wrap')
     broad = noise((size, size), 80, 1917)
-    colour = np.array((80.0, 83.0, 86.0)) * (1 + 0.035 * t + 0.03 * broad)[..., None]
+    colour = np.array((92.0, 95.0, 98.0)) * (1 + 0.11 * t + 0.03 * broad)[..., None]
     shine = np.clip(104 * (1 + 0.6 * t + 0.04 * broad), 20, 235)
     write_material(FOLDER, M, 'cowl', colour, 0.22 * ndimage.gaussian_filter(t, 1.5, mode='wrap'),
                    np.dstack((shine, shine, shine * 1.03)), 196 + 14 * t, COWL)
