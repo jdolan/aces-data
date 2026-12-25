@@ -12,6 +12,6 @@ PATCHES = 5
 OIL = 0.3
 
 SKINS = {
-    'texture': dict(classes=from_surfaces(*FG), grime=0.4),
+    'texture': dict(classes=from_surfaces(*FG), grime=0.4, wear=0.6),
     'interior': dict(classes=from_surfaces(), positional=False),
 }
