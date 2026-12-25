@@ -59,12 +59,16 @@ def wings(folder, prefix):
         for spar in (2.15, 1.1):
             z += 0.5 * ridge(along - spar, 0.03)
         tape = ridge(d, 0.017) * nose
-        c = colour[area] * (1 - 0.035 * tape)[..., None]       # through clear dope a rib shows a little darker
-        if name.endswith('under') or 'under' in name:          # in the shade the clouding reads as blotches: less
-            c = 0.94 * (0.6 * LINEN[None, None] * (1 - 0.035 * tape)[..., None] + 0.4 * c)
+        under = 'under' in name
+        # through clear dope a rib shows darker, and from below, against the light, darker still
+        lines = 1 - (0.09 if under else 0.045) * tape
+        c = colour[area] * lines[..., None]
+        if under:                                              # in the shade any clouding reads as blotches
+            c = 0.94 * (0.85 * LINEN[None, None] * lines[..., None] + 0.15 * c)
         if name.startswith('lower-under'):
             cover = np.clip((out - UNDER_FROM) * SCALE / 1.5, 0, 1)
-            c = over(c, GREEN if name.endswith('left') else RED, cover, cloud[area], mottle[area])
+            c = over(c, GREEN if name.endswith('left') else RED, cover, 0.2 * cloud[area], 0.2 * mottle[area])
+            c = c * (1 - 0.05 * tape * cover)[..., None]       # the ribs show through the paint too
             gloss[area] = np.where(cover > 0.5, 80, gloss[area])
         colour[area], height[area] = c, z
     material(folder, prefix, 'wings', colour, height, shine, gloss)
@@ -85,9 +89,11 @@ def hull(folder, prefix):
             along = TAIL + (h / HS - py)
             nose = np.clip((-3.62 - along) / 0.2, 0.3, 1)
             z = RIB * HS / SCALE * ridge(d, 0.019) * nose + 0.5 * ridge(along + 4.62, 0.03)
-            c = c * (1 - 0.035 * ridge(d, 0.016) * nose)[..., None]
-            if name.endswith('under'):
-                c = 0.94 * (0.6 * LINEN[None, None] * (1 - 0.035 * ridge(d, 0.016) * nose)[..., None] + 0.4 * c)
+            under = name.endswith('under')
+            lines = 1 - (0.09 if under else 0.045) * ridge(d, 0.016) * nose
+            c = c * lines[..., None]
+            if under:
+                c = 0.94 * (0.85 * LINEN[None, None] * lines[..., None] + 0.15 * c)
         elif name == 'rudder':
             along, up = RUDDER[0] + px, RUDDER[1] + (h / HS - py)
             d = np.abs((up - 0.14 + 0.125) % 0.25 - 0.125)
@@ -132,6 +138,18 @@ def tank(folder, prefix):
 
 
 def propeller(folder, prefix):
-    """The O/400's laminated blade, at this propeller's size."""
-    o400.FOLDER, o400.M, o400.BLADE = folder, prefix, BLADE
-    o400.paint_propeller()
+    """Laminated walnut, varnished: seven plies across a blade, straight, close in colour, the grain long and fine
+    along it. By the boss, where the two blades' charts meet, the wood is plain."""
+    h, w = 512, 2048
+    grain = noise((h, w), (1.2, 260), 2301).astype(np.float32)
+    broad = noise((h, w), (40, 300), 2302).astype(np.float32)
+    across = ((np.arange(h) + 0.5) / h * BLADE[1])[:, None] * np.ones((1, w), np.float32)
+    along = ((np.arange(w) + 0.5) / w * BLADE[0])[None, :] * np.ones((h, 1), np.float32)
+    ply = BLADE[1] / 7
+    root = np.clip((along - 0.10) / 0.15, 0, 1)
+    shade = 1 - root * np.where(np.floor(across / ply) % 2 == 0, 0.0, 0.10)
+    glue = root * ridge(across % ply, 0.001)
+    tone = shade * (1 + 0.05 * grain * root + 0.03 * broad) * (1 - 0.25 * glue)
+    colour = np.array((82.0, 52.0, 31.0), np.float32)[None, None] * tone[..., None]
+    material(folder, prefix, 'propeller', colour, 0.1 * grain * root - 0.2 * glue, 28 * (1 + 0.04 * grain), 110,
+             (1.0, 1.5, 2.0))
