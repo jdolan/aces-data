@@ -456,11 +456,11 @@ def cars(mesh):
 
 
 def platforms(mesh):
-    """The bow gunner's platform and its rail, the stern gunner's cockpit, the after car's hatch, and the
-    keel's walk."""
+    """The bow gunner's platform and its rail, the stern gunner's cockpit, and the after car's hatch. The R class's
+    keel ran inside the hull, so nothing hangs below it."""
     hatch(mesh)
     top = float(radius(70.0))
-    box(mesh, 'metal', (68.2, -1.4, top - 0.45), (72.0, 1.4, top + 0.05))
+    box(mesh, WIRE, (68.2, -1.4, top - 0.45), (72.0, 1.4, top + 0.05))
     for x in (68.4, 71.8):
         for y in (-1.3, 1.3):
             cylinder(mesh, 'metal', (x, y, top), (x, y, top + 0.95), 0.05, 6)
@@ -485,9 +485,6 @@ def platforms(mesh):
         for n in (up, -up):
             mesh.tri(ROD, [((-98.05, 0.0, -0.7), (0.5, 0.5), n), (rim[0], tuple(0.5 + (rim[0][:2] + (98.05, 0)) / TILE), n),
                            (rim[1], tuple(0.5 + (rim[1][:2] + (98.05, 0)) / TILE), n)])
-    for x0 in np.arange(-70.0, 65.0, 5.0):
-        x1 = x0 + 5.0
-        cylinder(mesh, 'metal', (x0, 0.0, -float(radius(x0)) - 0.2), (x1, 0.0, -float(radius(x1)) - 0.2), 0.22, 6)
 
 
 # ---------------------------------------------------------------------------------------------------
@@ -702,7 +699,7 @@ def fins_skin(name, base, finish, shine, gloss, field=(150, 147, 138)):
                    gloss, finish)
 
 
-PAINT = (60, 63, 66)        # the cars' blue-grey paint, as L 30's own wing car wears it at Brussels
+PAINT = (92, 100, 106)       # the cars' blue-grey paint, as L 30's own wing car wears it at Brussels
 
 
 def cars_skin(finish):
