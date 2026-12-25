@@ -31,7 +31,7 @@ SKINS = {
     # the whole of the undercarriage's and the wires' sheets, onto the shared spruce, rubber and gun steel and
     # plain paints of this aircraft's own.
     'fuselage': skin('fuse_and_dark_colors_texture', 'fuselage', 'fabric', rewooded=True),
-    'gun': skin('vickers_texture_01', 'gun', 'gunmetal'),
+    'gun': skin('vickers_texture_01', 'gun', 'gunmetal', rewooded=True),      # less the windscreen's padding
     'tank': skin('fuel_tank_pressure_prop_texture', 'tank', 'metal'),
     'cockpit': skin('cockpit_shell_texture', 'cockpit', 'interior'),
 }

@@ -16,6 +16,8 @@ from one flat black, the tyres from a sheet of tread that read as brickwork.
 - the rest of what was black, the undercarriage's legs and the fittings: black, a paint with no relief, dark grey so
   that it takes the light;
 - the tyres (the undercarriage's tread): the shared rubber;
+- the padding about the windscreen, which sampled an orange swatch of the gun's sheet and read as sponge: coaming,
+  the cockpit rim's leather (acleather.py's);
 - the airscrew: airscrew, a picture of its own, laminated (propeller());
 - the Clerget (propeller-hub.obj): its grey on the shared casting, its olive on the shared engine metal, its black on
   the shared enamel.
@@ -54,6 +56,7 @@ BLACK = (580, 966, 936, 1336)
 TREAD = (32, 48, 2000, 1448)                # the undercarriage's
 GREY = (1240, 0, 1430, 230)                 # the propeller's sheet: the engine's three
 OLIVE = (1430, 20, 1900, 415)
+PAD = (32, 1020, 1040, 1600)                # the gun's sheet: the orange that the windscreen's padding samples
 # the paints' finish: roughness, hardness, specularity
 PAINT = (0.0, 1.5, 2.0)
 COWL = (60, 62, 63)                         # bare aluminium gone dull: a dark base, which the viewer's sun lifts
@@ -80,6 +83,8 @@ def kind(material, uv, hub):
         return 'struts' if within(uv, STRUTS) else 'black' if within(uv, BLACK) else None
     if material == M + 'gear':
         return 'tyres' if within(uv, TREAD) else 'covers'
+    if material == M + 'gun':
+        return 'pad' if within(uv, PAD) else None
     if material == M + 'propeller' and hub:
         return 'grey' if within(uv, GREY) else 'olive' if within(uv, OLIVE) else 'enamel'
     return None
@@ -111,6 +116,7 @@ LAY = {
     'struts': lambda q: aeg.lay_tile(q, SPRUCE),
     'tyres': lambda q: aeg.lay_tile(q, RUBBER),
     'covers': lambda q: [('covers', aeg.box(p, (0.5, 0.5))) for p in q],
+    'pad': lambda q: [('coaming', aeg.box(p, (0.25, 0.25))) for p in q],
     'grey': lambda q: aeg.lay_tile(q, CAST),
     'olive': lambda q: aeg.lay_tile(q, IRON),
     'enamel': lambda q: aeg.lay_tile(q, ENAMEL),
