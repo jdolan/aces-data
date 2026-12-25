@@ -55,7 +55,8 @@ FUSES = {      # tail: the fields of its tailplane above; rudder: 'linen', 'flat
     'basefuses': dict(tail=2, rudder='linen'),
     'basefuses2': dict(tail=2, rudder='linen'),
     'fuse': dict(tail=2, rudder='flat'),            # Krefft's: a yellow rudder
-    'vossfuses': dict(tail=None, rudder='flat', fin='flat'),     # Voss's: the tail whitewashed, D.2958 under it
+    'vossfuses': dict(tail=None, rudder='flat', fin='flat',      # Voss's: the tail whitewashed, D.2958 under it
+                      wreaths=((1217, 445), (1213, 835))),      # and the middle of the wreath on either side
     'Jasta5F': dict(tail=None, rudder=None),        # its tail is its own: green edged in red, Bavarian lozenges
     'mvrfuses': dict(tail=1, rudder=None, serial=False),          # red all over, the crosses dark in the red
 }
@@ -267,8 +268,23 @@ def tail_strip(base, M):
     return tail & grow(((r - b > 45) & (r > g + 12)) | (sat(base) < 16), 6)
 
 
+def unemblemed(sheet, wood, wreaths):
+    """The sheet with the good-luck sign that the author painted in each wreath left out, for a release may not show
+    it: he painted it on the base sheet's plywood, so about each wreath's middle all but its green leaves takes
+    `wood`, the same sheet's without it, grain and all."""
+    Y, X = np.mgrid[0:N, 0:N]
+    leaves = grow((sheet[..., 1] > sheet[..., 0] + 40) & (sheet[..., 1] > sheet[..., 2]), 1)     # not its blue-grey edge
+    out = sheet.copy()
+    for cx, cy in wreaths:
+        within = (np.abs(X - cx) < 50) & (np.abs(Y - cy) < 46) & ~leaves
+        out[within] = wood[within]
+    return out
+
+
 def fuse_sheet(name, base, bare, hole, M, spec, plain=False, crossless=False):
     sheet = load(name)
+    if spec.get('wreaths'):
+        sheet = unemblemed(sheet, bare, spec['wreaths'])
     Y, X = np.mgrid[0:N, 0:N]
     # the fuselage's part of the sheet, its unused margins too, which a face's edge may sample: all but the tail's
     # doped surfaces
