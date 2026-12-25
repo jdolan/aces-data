@@ -123,8 +123,8 @@
     "ribbed": {
      "spec_mean": 0.179,
      "texels": 2252351,
-     "tilt_mean": 4.59,
-     "tilt_p95": 14.0
+     "tilt_mean": 4.55,
+     "tilt_p95": 13.97
     }
    },
    "diffuse": {
@@ -177,20 +177,20 @@
     "fabric": {
      "spec_mean": 0.18,
      "texels": 1165086,
-     "tilt_mean": 1.66,
-     "tilt_p95": 2.57
+     "tilt_mean": 1.07,
+     "tilt_p95": 1.94
     },
     "metal": {
      "spec_mean": 0.548,
      "texels": 391058,
-     "tilt_mean": 2.57,
-     "tilt_p95": 9.67
+     "tilt_mean": 1.3,
+     "tilt_p95": 4.03
     },
     "ribbed": {
      "spec_mean": 0.172,
      "texels": 82028,
-     "tilt_mean": 2.0,
-     "tilt_p95": 4.3
+     "tilt_mean": 1.11,
+     "tilt_p95": 2.25
     }
    },
    "diffuse": {

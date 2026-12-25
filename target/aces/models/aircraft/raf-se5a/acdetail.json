@@ -49,16 +49,6 @@
   },
   "specularity": 1.25
  },
- "interior": {
-  "classes": {
-   "wood": 0.1597
-  },
-  "default": {
-   "gloss_median": 19.3,
-   "spec_mean": 0.097
-  },
-  "specularity": 1.25
- },
  "palette": {
   "classes": {
    "blued": 0.75,
@@ -86,11 +76,11 @@
    "paint": 0.0284
   },
   "default": {
-   "gloss_median": 13.3,
+   "gloss_median": 13.4,
    "spec_mean": 0.101
   },
   "mccudden": {
-   "gloss_median": 13.3,
+   "gloss_median": 13.4,
    "spec_mean": 0.101
   },
   "specularity": 2.25

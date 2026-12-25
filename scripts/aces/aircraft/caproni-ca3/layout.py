@@ -25,6 +25,8 @@ CHARTS = {
     'boom-top': (G, ROWS[5], m(7.1), m(0.62)), 'boom-under': (G, ROWS[6], m(7.1), m(0.62)),
     'tail-top': (G, ROWS[7], m(4.0), m(1.68)), 'tail-under': (1700, ROWS[7], m(4.0), m(1.68)),
     'rudder': (G, ROWS[8], m(2.3), m(1.31)), 'cover': (1000, ROWS[8], m(0.6), m(0.6)),
+    # the nacelle's starboard side, apart from its port ('nacelle-side'), so that lettering reads on both
+    'nacelle-starboard': (1300, ROWS[8], m(5.3), m(0.98)),
 }
 NACELLE = (-0.27, -0.64)                         # the nacelle's charts begin here: along, up
 BOOM = (-4.35, -0.64, 1.77)                      # the booms': along, up, out

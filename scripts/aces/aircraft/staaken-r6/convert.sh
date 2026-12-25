@@ -42,7 +42,9 @@ fi
 "$PYTHON" -I "$Q/scripts/aces/acweapon.py" $NAME
 # the engines, exhausts, propellers, wheels and guns take materials of their own, and the shared metals
 "$PYTHON" -I "$HERE/$NAME/metals.py"
+# the three dials grow, and are copied along the source's bare instrument board
+"$PYTHON" -I "$HERE/$NAME/board.py"
 # the ambient occlusion of what ships, last: whatever writes an OBJ again drops it
 "$PYTHON" -I "$Q/scripts/aces/acocclusion.py" $NAME
-# the wings' .mat is as Jay saved it in the viewer (specularity 1), which the recipe's defaults would raise
-git -C "$Q" checkout -- "target/aces/models/aircraft/$NAME/wings.mat"
+# the wings' and the fittings' .mat are as Jay saved them in the viewer, which the recipe's defaults would change
+git -C "$Q" checkout -- "target/aces/models/aircraft/$NAME/wings.mat" "target/aces/models/aircraft/$NAME/fittings.mat"

@@ -22,7 +22,7 @@
   },
   "cowl": {
    "hardness": 1.5,
-   "roughness": 0.5,
+   "roughness": 0.1,
    "specularity": 2.0
   },
   "divers": {
@@ -55,6 +55,11 @@
    "roughness": 2,
    "specularity": 1.5
   },
+  "propeller": {
+   "hardness": 1.25,
+   "roughness": 0.75,
+   "specularity": 2.5
+  },
   "pump": {
    "hardness": 2.0,
    "roughness": 2,
@@ -85,14 +90,9 @@
    "roughness": 2,
    "specularity": 6.0
   },
-  "texture_prop": {
-   "hardness": 1.0,
-   "roughness": 2.0,
-   "specularity": 3.25
-  },
   "texture_tail": {
    "hardness": 1.0,
-   "roughness": 2.0,
+   "roughness": 1.0,
    "specularity": 3.25
   },
   "texture_wood": {
@@ -176,12 +176,6 @@
      "texels": 2214948,
      "tilt_mean": 0.57,
      "tilt_p95": 1.23
-    },
-    "prop": {
-     "spec_mean": 0.451,
-     "texels": 204470,
-     "tilt_mean": 3.22,
-     "tilt_p95": 7.53
     },
     "ribbed": {
      "spec_mean": 0.18,

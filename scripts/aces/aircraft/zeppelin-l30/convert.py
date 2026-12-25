@@ -365,8 +365,10 @@ def lofted(mesh, material, centre, length, width, height, chart, nose=2.6, tail=
         fw = fh = np.maximum(f, 0.14)
         ex = np.full(len(a), 3.0)
     else:
-        fw = np.maximum(np.where(t > 0, np.power(np.clip(1 - np.abs(t) ** 3.5, 0, 1), 1 / 3.5), f), 0.10)
-        fh = np.maximum(f, 0.5)
+        # the stern ends in a flat oval plate about the shaft, as at Brussels; the control cabin's bow keeps its
+        # height, so that its windows stay level with the commander's eye
+        fw = np.maximum(np.where(t > 0, np.power(np.clip(1 - np.abs(t) ** 3.5, 0, 1), 1 / 3.5), f), np.where(t > 0, 0.10, 0.45))
+        fh = np.maximum(f, np.where((t > 0) & (chart == 'forward'), 0.85, 0.5))
         ex = np.where(np.cos(a) > 0, 6.0, 3.0)            # the floor and bilge; the roof
     cy = np.sign(np.sin(a)) * np.abs(np.sin(a)) ** (2 / ex)
     cz = -np.sign(np.cos(a)) * np.abs(np.cos(a)) ** (2 / ex)
@@ -377,13 +379,30 @@ def lofted(mesh, material, centre, length, width, height, chart, nose=2.6, tail=
     outward = unit(np.stack([0.6 * t[:, None] ** 5 + 0 * X, (Y - centre[1]) / width, (Z - centre[2]) / height], -1))
     N = grid_normals(P, outward)
     UV = chart_uv(chart, (t[:, None] + 1) / 2 + 0 * X, 1 - np.abs(a[None, :] - math.pi) / math.pi + 0 * X)
-    grid(mesh, material, P, UV, N)
+    if chart == 'forward':
+        # the control cabin: its windows are open bays between duralumin posts, and the hull has an inside, since
+        # the commander's eye is within it
+        up = 1 - np.abs((a[:-1] + a[1:]) / 2 - math.pi) / math.pi
+        band = (up > 0.5625) & (up < 0.75)
+        for i in range(len(t) - 1):
+            for j in range(len(a) - 1):
+                # round the bow too, and higher there, where the roof comes down: the commander looks ahead
+                if i >= 14 and (band[j] or (i >= 26 and 0.5625 < up[j] < 0.875)):
+                    continue
+                for n in (N, -N):
+                    mesh.quad(material, *[(P[k], UV[k], n[k]) for k in ((i, j), (i + 1, j), (i + 1, j + 1), (i, j + 1))])
+        for j0 in (np.flatnonzero(band & (a[:-1] < math.pi)), np.flatnonzero(band & (a[:-1] > math.pi))):
+            for i in range(14, 32, 2):
+                cylinder(mesh, 'metal', P[i, j0[0]], P[i, j0[-1] + 1], 0.03, 6)
+    else:
+        grid(mesh, material, P, UV, N)
     for end, sign in ((0, -1.0), (len(t) - 1, 1.0)):
         mid = np.array((X[end, 0], centre[1], centre[2]))
         normal = np.array((sign, 0.0, 0.0))
         for j in range(len(a) - 1):
-            mesh.tri(material, [(mid, tuple(chart_uv(chart, (sign + 1) / 2, 0.3)), normal), (P[end, j], UV[end, j], normal),
-                                (P[end, j + 1], UV[end, j + 1], normal)])
+            for n in (normal, -normal) if chart == 'forward' else (normal,):
+                mesh.tri(material, [(mid, tuple(chart_uv(chart, (sign + 1) / 2, 0.3)), n), (P[end, j], UV[end, j], n),
+                                    (P[end, j + 1], UV[end, j + 1], n)])
 
 
 def roof(name, x):
@@ -423,9 +442,9 @@ def cars(mesh):
         for dx in (-0.3 * length, 0.3 * length):
             top = roof(name, cx + dx)
             for dy in (-0.22 * width, 0.22 * width):
-                foot = (cx + dx, cy + dy, top - 0.3)
+                foot = (cx + dx, cy + dy, top - 0.03)
                 cylinder(mesh, 'metal', foot, hull_at(cx + dx * 1.15, cy + 3.2 * dy, top), 0.11)
-            cylinder(mesh, 'metal', (cx + dx, cy - 0.25 * width, top - 0.3),
+            cylinder(mesh, 'metal', (cx + dx, cy - 0.25 * width, top - 0.03),
                      hull_at(cx - dx, cy + 0.6 * width, cz), 0.035, 4)
         # exhaust pipes along the engine cars, and a radiator over each engine's end
         if name != 'forward':
@@ -497,7 +516,7 @@ def propeller():
         sections = []
         for r in radii:
             t = (r - 0.18) / 2.57
-            chord = 0.16 + 0.3 * math.sin(math.pi * min(0.96, 0.08 + 0.9 * t)) ** 0.8
+            chord = 0.22 + 0.46 * math.sin(math.pi * min(0.96, 0.08 + 0.9 * t)) ** 0.8
             thick = max(0.015, 0.13 * (1 - t) ** 1.5)
             beta = math.atan2(3.2, 2 * math.pi * r)          # the pitch angle, from the disc
             ca, sa = math.cos(beta), math.sin(beta)
@@ -609,14 +628,14 @@ def fabric(name, base, strip, finish, shine, gloss):
     detail = 1.0 if strip < 0 else 1.2
     for idx in range(COLS * ROWS):
         t = (0.965, 0.99, 1.01, 1.035)[idx // 4] * (1 + 0.015 * (RNG.random() - 0.5))     # more, and the hull is a quilt
-        t = t * (1 + detail * 0.07 * noise((PH, PW), (90, 220)) + 0.02 * noise((PH, PW), (6, 6)))
+        t = t * (1 + detail * 0.035 * noise((PH, PW), (90, 220)) + 0.02 * noise((PH, PW), (6, 6)))
         t *= 1 - detail * 0.09 * np.clip(noise((PH, PW), (120, 5)) - 0.2, 0, 1) * smooth(0.0, 0.5, ex)       # streaks, round the hull
         for _ in range(int(RNG.integers(0, 3))):                                                     # patches
             cx, cy, hw, hh = RNG.random() * PW, RNG.random() * PH, RNG.integers(12, 40), RNG.integers(10, 30)
             t[max(0, int(cy - hh)):int(cy + hh), max(0, int(cx - hw)):int(cx + hw)] *= 1.0 + 0.07 * (RNG.random() - 0.4)
         t *= 1 + strip * lacing
         t *= 1 - 0.04 * near(xm - 5.0, 0.03)
-        t *= 1 - 0.14 * near(ey, 0.05)
+        t *= 1 - 0.22 * near(ey, 0.06)                    # the longitudinals, as plain as the rings in L 30's picture
         if strip < 0:
             t *= 1 + 0.03 * near(ey - 0.13, 0.05)
         x0, y0 = (idx % COLS) * PW, (ROWS - 1 - idx // COLS) * PH
@@ -661,14 +680,14 @@ def markings_skin(name, black, finish, gloss, field=(150, 147, 138), ink=(150, 1
         dv = (a - (k0 + 1.5) * 2 * math.pi / GIRDERS) * r
         white, blackened = cross(x - 56.0, dv, 3.6, 30.0 / W)
         white, blackened = white * (side == sd), blackened * (side == sd)
-        if field:
-            rgb = paint(rgb, white, field, worn)
+        if field:                                         # a pale outline about the cross, as L 48 wore on the black
+            rgb = paint(rgb, np.maximum(ndimage.maximum_filter(blackened, 33), blackened), field, worn)
         rgb = paint(rgb, blackened, (12, 12, 13), worn)
         shine = shine * (1 - 0.7 * blackened)             # black paint on bright cloth must not take its shine
         # read from outside: on the port side the bow is to the reader's left, and up is round toward the back
         up = 1 if sd == 0 else -1
         tu = (78.0 - x) / 10.0 if sd == 0 else (x - 68.0) / 10.0
-        tv = 0.5 - dv * up / 3.4
+        tv = 0.5 - (dv * up + 2.9) / 3.4                  # low on the flank, by the widest line, as L 30 wore it
         inside = (side == sd) & (tu >= 0) & (tu < 1) & (tv >= 0) & (tv < 1)
         m = np.zeros((H, W), np.float32)
         m[inside] = mask[(tv[inside] * 299).astype(int), (tu[inside] * 899).astype(int)]
@@ -691,7 +710,7 @@ def fins_skin(name, base, finish, shine, gloss, field=(150, 147, 138)):
     worn = 1 + 0.06 * noise((H, W), (40, 40))
     white, black = cross(x + 77.5, s - 9.0, 2.6, 37.0 / W)
     if field:
-        rgb = paint(rgb, white, field, worn)
+        rgb = paint(rgb, np.maximum(ndimage.maximum_filter(black, 27), black), field, worn)
     rgb = paint(rgb, black, (12, 12, 13), worn)
     shine = np.full((H, W), shine, np.float32) * (1 - 0.7 * black)
     # an upright surface shows its ribs four times as strongly as a wing: keep them faint
@@ -763,8 +782,8 @@ def small_skins():
     edge = np.abs((np.abs(row - 0.5) / 0.4 * 7 + 0.5) % 1 - 0.5)
     tone = np.where(ply % 2 == 0, 1.0, 1.18) * (1 + 0.05 * np.sin(ply * 2.4))
     grain = 1 + 0.07 * noise((W, W), (4, 90)) + 0.04 * noise((W, W), (2, 40))
-    wood = np.array((70, 43, 25), np.float32) * (tone * grain * (1 - 0.18 * near(edge, 0.06)))[..., None]
-    write_material(OUT, 'aircraft/%s/' % NAME, 'wood', wood, 0.15 * noise((W, W), (4, 90)), np.full((W, W), 70, np.float32),
+    wood = np.array((46, 29, 18), np.float32) * (tone * grain * (1 - 0.18 * near(edge, 0.06)))[..., None]
+    write_material(OUT, 'aircraft/%s/' % NAME, 'wood', wood, 0.15 * noise((W, W), (4, 90)), np.full((W, W), 40, np.float32),
                    150, (1.0, 1.5, 2.0))
 
 
