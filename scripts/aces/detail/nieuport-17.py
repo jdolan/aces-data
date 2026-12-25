@@ -11,8 +11,11 @@ globals().update(places(AIRCRAFT, rotary=True))
 # A plain machine: no repair patches, and far less of the castor oil and the grime, which read as brown blotches
 # on aluminium dope.
 PATCHES = 0
-OIL = 0.3
-GRIME = 0.4
+OIL = 0.2
+GRIME = 0.15
+# and the dope's fading in clouds and its scratches, which read as soiled linen: the photographs show an even silver
+FADE = 0.3
+SCRATCHES = 0.4
 
 SKINS = {
     'ali': dict(classes=from_surfaces()),

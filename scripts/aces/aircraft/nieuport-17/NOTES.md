@@ -13,22 +13,20 @@
   (main before this work), then rebuild. Nobody has yet run the whole rebuild twice and compared the files.
   `pieces.py` lists every connected piece of the skins (box, count, UV, colour); its folder path is written into it.
 - **Left to do**, worst first:
-  1. Fabric reads as grubby woven linen (01, 05); photographs show smooth silver dope (about 190,195,198). Cure: less weave
-     and GRIME in `detail/nieuport-17.py`; the panels ahead of the cockpit (x > 1.55) are class metal but wear the weave.
-  2. Broad dark bands along the wings' ribs (03, 07). Not in the clean diffuse (see below): look in the wings' relief
-     (RIDGE strength 8 in `surfaces/nieuport-17.py`) and in acdetail's shading of it.
-  3. Interplane struts and skid on shared `woods/spruce`, too dark, no tapes. Photographs: honey varnish (215,150,50), four
-     pale grey bands a leg, aluminium foot. Cure: a `strut` material of its own in finishes.py, laid along each leg.
-  4. Rudder: dark horizontal streaks over its colours and stair-stepped band edges (10): the weathering, and `rudder()` in
-     `liveries/nieuport-17.py` cutting the thirds hard at a texel; give it a soft edge.
-  5. Cowl: no rivets at its rim, facets show (05). It has no relief at all; a rivet line in its normal map would do.
-  6. Cockpit: `dentro` wood orange and untouched (14 rods without grain, 2 across, are there); from the seat you see into two
-     open wood-lined boxes in the upper wing (the aileron pulleys' wells): close or darken them.
-  7. Pits along the fuselage's lower edge are fainter, not gone: they are in `FUSO_NML.png` (authored strength now 1.2).
-  8. Rust on the ring behind the crankcase (faces beyond CRANK 0.2 on `materials/engine`); the airscrew's boss shows plies
-     as orange stripes (aeg.propeller's picture, varnished by VARNISH).
+  1. The wings' ribs may now be too faint from above (RIB_LIMIT 12): the photographs show thin faint lines. Try 18.
+  2. Rudder: stair-stepped band edges: `rudder()` in `liveries/nieuport-17.py` cuts the thirds hard at a texel.
+  3. Cowl: no rivets at its rim, facets show. It has no relief at all; a rivet line in its normal map would do.
+  4. Cockpit: `dentro` wood orange and untouched; from the seat you see into two open wood-lined boxes in the upper
+     wing (the aileron pulleys' wells): close or darken them.
+  5. The panels ahead of the cockpit (x > 1.55) are class metal but look like the fabric; photographs show brushed
+     aluminium, a little darker and shinier, with rivets.
+  6. Rust on the ring behind the crankcase (faces beyond CRANK 0.2 on `materials/engine`); the airscrew's boss shows
+     plies as orange stripes (aeg.propeller's picture, varnished by VARNISH).
+- **Fixed, 25 Dec:** the broad dark bands along the ribs (RIB_LIMIT 12: acsurfaces softens every rib set to the limit,
+  so the limit is the only number that thins them); the fabric as smooth silver dope (weave a third, GRIME 0.15,
+  FADE 0.3, SCRATCHES 0.4); the struts, sticks and skid on `strut`, honey varnish with four tapes and a shoe.
 - **Tried, and no good:** halving what clean.py keeps of the source's rib lines on the wings (RIBS 0.3 for 0.6) did not
-  change the dark bands. Bare cowl at 104 read stark white, at 60 dark grey with a mirror's highlight; 116 is right.
+  change the dark bands, nor did a rib set's strength: only RIB_LIMIT does. Bare cowl at 104 read stark white, at 60 dark grey with a mirror's highlight; 116 is right.
   Testing a wheel cover by its farthest corner sent the whole wheel to rubber (`.min() < COVER` is right). `marks.side`
   could not tell the rudder's sides apart: they shared texels until `rudder_sides()`.
 - **Decisions that must survive:** the default is plain French (`DEFAULT_LIVERY = 'french'`, N 1831), at the Orchestrator's

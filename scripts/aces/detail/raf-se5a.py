@@ -33,7 +33,8 @@ SKINS = {
         ('lacquer', dict(parts=r'/helice$')),
         ('linen', dict(parts=r'/roue[DG]$')),                    # the wheel covers
         ('rubber', dict(parts=r'/roue[DG]$', select=dark(0.3))),
-    ], wear=0.05,                                                        # chips read as pale flakes on the cowl
+    ], wear=0.05, grime=0.45,                                            # dirt mottled the cream undersides
+                                                              # chips read as pale flakes on the cowl
        finish=dict(roughness=2.75, hardness=1.56, specularity=2.18),     # the fabric, as Jay set it
        # the parts that are not fabric, each with a finish of its own (aircraft/raf-se5a/finishes.py)
        also=dict(texture_cowl=dict(roughness=2.0, hardness=1.5, specularity=2.25))),

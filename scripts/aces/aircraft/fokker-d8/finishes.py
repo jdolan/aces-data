@@ -61,6 +61,10 @@ PROPELLER = (1.0, 1.0, 3.25)
 FLAT = ('iron', 'alloy')
 
 
+PLIES = 0.07
+HONEY = (122.0, 87.0, 48.0)             # the propeller's wood, its mean: Trento's and Old Rhinebeck's
+
+
 def paint():
     """The tube's paint and its maps: an even coat, faintly clouded, no relief, a satin sheen. No grain: on a
     rod a texel's width of noise sparkles, and a streak reads as wood."""
@@ -101,9 +105,12 @@ def propeller():
     wood = (rgb[..., 0] > rgb[..., 2] * 1.35)[..., None]
     # and its plies nearer one another in tone, half their contrast: seven stripes of walnut and ash read as a zebra's
     light = rgb.sum(-1, keepdims=True)
-    even = (light[wood].mean() / np.maximum(light, 1)) ** 0.7
-    # honey, not orange: less red to the green, and the plies' widths uneven by a slow drift of tone along them
-    rgb = np.where(wood, rgb * even * np.array((1.9, 2.15, 1.75), np.float32), rgb)
+    # To a set colour and a set contrast between its plies, whatever the AEG's painter gives: honey-brown, the
+    # plies 7% apart. Lightened by a factor it came out bright orange, as plastic; evened by a power, without plies.
+    lum = light[..., 0]
+    z = np.clip((lum - lum[wood[..., 0]].mean()) / max(lum[wood[..., 0]].std(), 1e-3), -2, 2)
+    tone = np.array(HONEY, np.float32) * (1 + PLIES * z)[..., None]
+    rgb = np.where(wood, tone, rgb)
     Image.fromarray(np.clip(rgb, 0, 255).round().astype(np.uint8), 'RGB').save(file, quality=92)
     # No relief: the blades' charts are slivers, across which the grain's slopes broke the varnish's highlight
     # into pale flecks along each blade.

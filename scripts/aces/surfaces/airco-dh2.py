@@ -68,7 +68,7 @@ MATERIALS = [
     (r'interior|panel|seat', dict(hardness=2.0, specularity=1.5)),
     (r'gnome', dict(hardness=3.0, specularity=2.0)),
     # written whole by aircraft/airco-dh2/finishes.py, with their finishes: left as they are
-    (r'paint|cover|propeller', {}),
+    (r'paint|cover|propeller|skid', {}),
     # the wall behind the board and its dials, written whole by aircraft/caudron-g3/bulkhead.py
     (r'bulkhead|board_.*', {}),
     # the dials' faces and the glass are flat: a roughness of 0, which a rebuild must not raise

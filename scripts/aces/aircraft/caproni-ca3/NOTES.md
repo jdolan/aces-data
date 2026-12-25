@@ -16,19 +16,18 @@ it never settles. `gun.jpg` must stay: acgunmetal.py reads it. aircraft.json's s
 by hand, from guns.py's printed figures.
 
 **Left to do, worst first:**
-1. A full rebuild from `convert.sh` has never been run; the recipe (`surfaces/caproni-ca3.py`) still describes the `texture`
-   skin, which may want `rewooded=True` or DROPS before acsurfaces passes. Prove it or say so in the recipe.
+1. A full rebuild from `convert.sh` has never been run (the recipe's header says what it needs, unproved): it may want
+   `rewooded=True` or DROPS before acsurfaces passes.
 2. Gunners seen at rest only. Swing both to the ends of their arcs (in game; the viewer can't) and look at the nose stand
    and the rear post on its ring (seat is 4 cm off the ring's centre).
 3. The nose gunner's step (guns.py `step()`) was never seen in a picture; he also stands close behind the co-pilot.
-4. Serial letters are LibreFranklin (sans); the photograph's are a bold roman with serifs: draw them by hand in paint.py.
-5. Strut bands fall each 55 cm from each strut's chart start, not at its ends (paint.strut tile; cure: lay struts from an end).
 6. Nacelle and boom corners are projected, not unrolled; boom noses' outline is coarse (normals smoothed only).
 7. Engines darkish under the wing (swatches.py colours); radiators the shared flat black.
 8. `vigna` and default both keep wheel covers; Dayton's wheels are bare spokes (needs geometry or a cut-out).
 9. Instrument board: left as the model's pedestal between the pilots, on purpose (no wall exists ahead of them).
 
-**Tried, and no good:** darkening paint against glare (main then lowered the light: restored); shared rubber on tyres
+**Tried, and no good:** the serif serial from the shipped fonts: Stardos is a stencil, so its bridges are closed by
+a max/min filter (paint.hull `k`), which works; a font of the Mac's (Times) cannot hang a recipe; darkening paint against glare (main then lowered the light: restored); shared rubber on tyres
 (its relief read as lumps: own flat `tyre`); `lay_rods` on cockpit rims (parquet: `lay_flat`); the tripod turning on the
 nose's rim (feet hang over the cockpit: now a narrow floor stand); smoothing on every pass; CK_FORK=no for check_g_aces
 (four false failures); one chart for both nacelle sides (lettering mirrored: starboard has its own).
@@ -41,6 +40,6 @@ saved ones (2.5/1.0/3.0, 2.5/2.0/1.5): keep. Orchestrator: guns.py stays outside
 **Outside the repository:** the rebuild reads the source model, `~/Coding/aces-sources/dl-Caproni-Ca3/x/Caproni-Ca3/Models`
 (the recipe's SOURCE; finishes.py `parts_at()` reads its parts' names through `acsurfaces.source_objects`, to tell wheels,
 tanks and struts apart): without that folder polish.sh cannot split a fresh conversion. In the repository but not mine:
-the font `target/aces/ui/fonts/LibreFranklin-SemiBold.ttf`, and `scripts/aces/aircraft/handley-page-o400/{wartime,finishes}.py`
+the font `target/aces/ui/fonts/StardosStencil-Bold.ttf`, and `scripts/aces/aircraft/handley-page-o400/{wartime,finishes}.py`
 (imported). Reference only: photographs and sources.md in `~/Coding/aces-sources/photos/caproni-ca3/`; pictures in
 `~/Coding/aces-sources/pictures/caproni-ca3-*/`. Nothing of worth is left in a scratch folder.
