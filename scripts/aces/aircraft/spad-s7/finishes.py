@@ -5,15 +5,15 @@ them all from the airframe's one skin: the Vickers from a strip 400 texels long,
 wheels from one disc with its tyre, and the engine's metal panels from the fuselage's side view with the linen.
 
 - the engine's panels, the fuselage forward of BAY, with their louvres and the radiator's shell (trous): cowl. They
-  keep the skin's picture, and so each livery's paint, under a finish of their own, smooth painted sheet
-  (the detail recipe's `also`);
+  move to texture_cowl, from which cowl.py lays them out on a picture of their own;
 - the Vickers and its long blast tube: the shared gun steel, its edges left light and its hollows dark in the vertex
   colours, as acgunmetal.py wears a gun;
 - the exhaust pipes: exhaust, a plain tile of this aircraft's own, burnt steel;
 - the wires (cables) and the windscreen's frame: the shared gun steel; the axle: the shared casting;
+- the undercarriage's legs: legs, a plain tile of the nose's paint;
 - the tyres: the shared rubber; the wheels' covers: linen, a tile of this aircraft's own, plain doped fabric;
 - the propeller: propeller, a picture from where each texel is on the blade, laminated (aircraft/aeg-g4/metals.py),
-  and the boss in the radiator's middle: the shared casting.
+  and the boss in the radiator's middle: the shared gun steel (the casting's mottle read as stone on it).
 
     finishes.py
 
@@ -92,9 +92,9 @@ def kind(parts, p, file):
         return 'propeller'
     if parts == {'bol'}:
         return 'boss'
-    if parts == {'trous'} and middle[X] > BAY:
-        return 'cowl'
-    if parts == {'fuselage'} and middle[X] > BAY:
+    if parts == {'jambes'}:
+        return 'legs'
+    if parts and parts <= {'fuselage', 'trous'} and middle[X] > BAY:       # a face on texels that both use, too
         return 'cowl'
     return None
 
@@ -145,8 +145,28 @@ def exhaust():
     write_material(FOLDER, M, 'exhaust', colour, 0.05 * fine, np.dstack((shine,) * 3), 120, EXHAUST)
 
 
+def legs():
+    """The undercarriage's legs, painted as the nose is: one plain colour, as a tile on a long thin part must be."""
+    size = 256
+    fine, broad = noise((size, size), 1.5, 1920), noise((size, size), 50, 1921)
+    colour = np.array(LEG_COLOUR) * (1 + 0.015 * fine + 0.03 * broad)[..., None]
+    shine = 46 * (1 + 0.04 * broad)
+    write_material(FOLDER, M, 'legs', colour, 0.03 * fine, np.dstack((shine,) * 3), 140, (1.0, 1.5, 2.0))
+
+
+def varnish():
+    """The propeller's wood, lighter: aeg.propeller() paints the AEG's near-black walnut and ash, and the SPADs'
+    airscrews in the photographs run from a red-brown (Le Bourget) through mid-brown with clear plies (San Diego) to
+    blond: a mid-brown. The boss's steel is left."""
+    path = os.path.join(FOLDER, 'propeller.jpg')
+    a = np.asarray(Image.open(path).convert('RGB'), float)
+    wood = (a[..., 0] > 1.25 * a[..., 2])[..., None]
+    Image.fromarray(np.clip(np.where(wood, a * (2.5, 2.1, 1.7), a), 0, 255).astype(np.uint8)).save(path, quality=92)
+
+
 # colours that the photographs settle (surfaces/spad-s7.py names them)
 COVER_COLOUR = (196.0, 182.0, 148.0)
+LEG_COLOUR = (112.0, 103.0, 84.0)      # the pale beige of the Le Bourget and Kbely machines' legs
 PIPE_COLOUR = (33.0, 29.0, 27.0)       # a brown as dark as (58, 47, 40) read salmon in the sun
 
 
@@ -187,7 +207,8 @@ def move(path, at):
                 gone.add(k)
             continue
         laid = {'wheel': lay_wheel,
-                'axle': lambda q: aeg.lay_tile(q, CAST), 'boss': lambda q: aeg.lay_tile(q, CAST),
+                'axle': lambda q: aeg.lay_tile(q, CAST), 'boss': lambda q: aeg.lay_tile(q, BLUED),
+                'legs': lambda q: [(M + 'legs', uv) for _, uv in aeg.lay_tile(q, CAST, (PIPE, PIPE))],
                 'wires': lambda q: aeg.lay_tile(q, BLUED), 'gun': lambda q: aeg.lay_tile(q, BLUED),
                 'exhaust': lambda q: [(M + 'exhaust', uv) for _, uv in aeg.lay_tile(q, CAST, (PIPE, PIPE))],
                 'propeller': lambda q: lay_propeller(uvs)}[what](places)
@@ -214,7 +235,9 @@ def main():
         total.update(move(path, at))
     linen()
     exhaust()
+    legs()
     aeg.propeller([os.path.join(FOLDER, 'propeller.obj')])
+    varnish()
     print(', '.join('%d %s faces' % (n, what) for what, n in sorted(total.items())) or 'the parts have their materials')
 
 

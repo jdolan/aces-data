@@ -1,6 +1,6 @@
 #!/bin/bash
 # rebuild.sh : the Gotha G.V's struts, deck, metal parts, edges, skin and maps, from its scripts. Run it twice: the second run changes
-# nothing. acsurfaces.py and acdetail.py remake the engine's and the guns' maps too, and reset the roughness of the
+# nothing. acsurfaces.py and acdetail.py remake the engine's and the guns' maps too (engine.py paints the engine's again), and reset the roughness of the
 # flat materials (the glass, the instruments), all of which are as Jay left them: those are put back from git.
 cd "$(dirname "$0")/../../../.." || exit 1
 set -o pipefail
@@ -16,6 +16,8 @@ $P $A/aircraft/gotha-g5/repaint.py | tail -1 &&
 $H $P $A/acsurfaces.py build $A/surfaces/gotha-g5.py | grep -i "texture\|ribbed" &&
 $P $A/acdetail.py classes $A/detail/gotha-g5.py | tail -2 &&
 $H $P $A/acdetail.py build $A/detail/gotha-g5.py texture | tail -1 || exit 1
-git checkout -- $D/engine.jpg $D/engine_norm.jpg $D/engine_spec.png $D/guns.jpg $D/guns_norm.jpg $D/guns_spec.png
+$P $A/aircraft/gotha-g5/engine.py
+[ -f $A/aircraft/gotha-g5/cockpit.py ] && $P $A/aircraft/gotha-g5/cockpit.py
+git checkout -- $D/guns.jpg $D/guns_norm.jpg $D/guns_spec.png
 for f in $(git status --short $D | awk '{print $2}' | grep '\.mat$' | grep -v '/texture\.mat$'); do git checkout -- "$f"; done
 git status --short
