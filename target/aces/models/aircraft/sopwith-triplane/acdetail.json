@@ -70,8 +70,8 @@
    "linen": 0.8965
   },
   "default": {
-   "gloss_median": 14.9,
-   "spec_mean": 0.147
+   "gloss_median": 15.1,
+   "spec_mean": 0.15
   },
   "specularity": 2.25
  }
