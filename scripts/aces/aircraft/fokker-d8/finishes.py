@@ -90,7 +90,7 @@ def propeller():
     aeg = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(aeg)
     aeg.FOLDER, aeg.M = FOLDER, 'aircraft/%s/' % AIRCRAFT
-    aeg.PLY = 0.03                                   # seven plies through a boss 22 cm deep
+    aeg.PLY = 0.017                                  # finer plies: at 0.03 seven broad stripes read as a zebra's
     aeg.FINISH = dict(aeg.FINISH, propeller=PROPELLER)
     aeg.propeller([os.path.join(FOLDER, 'propeller.obj'), os.path.join(FOLDER, 'propeller-hub.obj')])
     # The wood lighter and more golden than the AEG's walnut: the propeller at Trento and Old Rhinebeck's are
@@ -101,8 +101,9 @@ def propeller():
     wood = (rgb[..., 0] > rgb[..., 2] * 1.35)[..., None]
     # and its plies nearer one another in tone, half their contrast: seven stripes of walnut and ash read as a zebra's
     light = rgb.sum(-1, keepdims=True)
-    even = (light[wood].mean() / np.maximum(light, 1)) ** 0.5
-    rgb = np.where(wood, rgb * even * np.array((2.13, 2.2, 1.85), np.float32), rgb)
+    even = (light[wood].mean() / np.maximum(light, 1)) ** 0.7
+    # honey, not orange: less red to the green, and the plies' widths uneven by a slow drift of tone along them
+    rgb = np.where(wood, rgb * even * np.array((1.9, 2.15, 1.75), np.float32), rgb)
     Image.fromarray(np.clip(rgb, 0, 255).round().astype(np.uint8), 'RGB').save(file, quality=92)
     # No relief: the blades' charts are slivers, across which the grain's slopes broke the varnish's highlight
     # into pale flecks along each blade.
@@ -187,6 +188,19 @@ def guns():
             print('%s: %d faces of the guns' % (os.path.basename(path), len(new)))
 
 
+def bulkhead():
+    """The cockpit's forward wall and the sheet about the instruments, bare brushed alloy that read as white
+    walls from the seat (jdolan/quetoo#1342): dulled to a grey-green paint, its brushing kept. To a set
+    brightness, so that a second run leaves it."""
+    file = os.path.join(FOLDER, 'brushed_alloy.jpg')
+    rgb = np.asarray(Image.open(file).convert('RGB')).astype(np.float32)
+    grey = rgb.mean(-1, keepdims=True)
+    if abs(grey.mean() - 84) < 2:
+        return
+    rgb = grey / grey.mean() * np.array((82.0, 88.0, 80.0), np.float32)
+    Image.fromarray(np.clip(rgb, 0, 255).round().astype(np.uint8), 'RGB').save(file, quality=92)
+
+
 def frame():
     """The cockpit's steel tube frame in the cabane's dark grey-green, as the fuselage at Trento has it
     (photos/fokker-d8/trento-cockpit-interior.jpg): the Dr.I's cockpit, which the conversion borrows, has it sky
@@ -242,6 +256,7 @@ def main():
     paint()
     propeller()
     frame()
+    bulkhead()
     skid()
     for path in sorted(glob.glob(os.path.join(FOLDER, '*.obj'))):
         n = move(path)
