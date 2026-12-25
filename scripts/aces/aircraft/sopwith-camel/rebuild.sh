@@ -11,12 +11,14 @@ HEAVY="$HOME/Coding/aces-sources/tools/pictures/heavy.sh"; [ -x "$HEAVY" ] || HE
 KEEP=$(mktemp -d); cp "$D"/*.mat "$KEEP"/
 trap 'cp "$KEEP"/*.mat "$D"/; rm -rf "$KEEP"' EXIT        # put back even when a step fails
 $PY "$HERE/nose.py"             # the nose's metal faces, a material of their own
-$PY "$HERE/finishes.py"         # struts and skid to spruce, the airscrew, wheel covers and tyres
+$PY "$HERE/finishes.py"         # struts and skid to spruce, the airscrew, covers, tyres, the undersides and edges
 cd "$A"
 $HEAVY $PY acsurfaces.py build surfaces/sopwith-camel.py
 $PY "$HERE/pc10.py"             # the linen in PC10's drab olive, on the clean sheets the weathering reads
+$PY "$HERE/ply.py" clean        # the forward fuselage's varnished ply, on the clean side sheet
 $HEAVY $PY acdetail.py build detail/sopwith-camel.py
 $PY "$HERE/windscreen.py"       # the windscreen's frame and glass
 $PY "$HERE/engine.py"           # the Clerget's steel
 $PY "$HERE/metals.py"           # steel fittings and copper pipes
 $PY "$HERE/finishes.py"         # the airscrew's and the covers' textures again, should a build have touched them
+$PY "$HERE/ply.py" maps         # the ply's varnish in the shipped side sheet's relief and shine

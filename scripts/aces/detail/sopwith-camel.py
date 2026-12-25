@@ -12,6 +12,8 @@ globals().update(places(AIRCRAFT, rotary=True))
 # No repair patches: each is a thin square outline, and one fell inside the fuselage's roundel, which showed
 # through it: it read as a fault, not a repair.
 PATCHES = 0
+# No mud from the wheels: it fell as dark specks on the fuselage's belly and the wings behind them.
+WHEELS = []
 
 
 def tiling(cls, **kw):

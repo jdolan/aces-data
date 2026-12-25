@@ -7,8 +7,9 @@ in the same tile tinted red, and draws the wheel covers from a second, salmon co
 Here the interplane, cabane and undercarriage struts and the tail skid move to the shared spruce
 (woods.py), wrapped at its scale with the grain along each; the airscrew to a material of its own,
 `propeller`, laminated mahogany drawn on the blades as they are carved; the wheel covers to `disc`, doped
-fabric in the fuselage's green; the tyres to the shared rubber; and the two Vickers, which wore one black texel,
-to the shared blued steel.
+fabric in the fuselage's green; the tyres to the shared rubber; the two Vickers, which wore one black texel,
+to the shared blued steel; and the wings' and tailplane's undersides, which wore their tops' texels, to a cream
+sheet of their own, `underside`, their edges to the covers' linen.
 
     finishes.py
 
@@ -34,9 +35,26 @@ G.FINISH = dict(G.FINISH, disc=(1.0, 1.0, 1.25))
 X, UP, ACROSS = G.X, G.UP, G.ACROSS
 
 SPRUCE, WOOD_TILE = 'woods/spruce', 1.6     # woods.py's tile, in metres
-PC10 = (79.5, 80.0, 64.5)                   # the fuselage's drab olive, as pc10.py paints it
+PC10 = (79.5, 80.0, 64.5)                   # the linen's drab olive, as pc10.py paints it
 MAHOGANY = (62.8, 33.1, 17.8)               # the airscrew's wood, whatever tone the AEG's walnut is drawn in
 PLIES = 0.55                                # how much of the plies' contrast is kept: at full they stood as stripes
+
+# The undersides, clear-doped linen with rib tapes and, under the lower wing alone, the roundels (photographs: Hendon's
+# F6314 from below, NASM's B6291). The source drew them from the tops' texels, so that they wore the tops' olive and
+# its roundels. Here they have a sheet of their own, laid out by place: each band is one wing or the tailplane, its
+# two halves on the same texels about the centre line; u runs out along the span, down the sheet runs aft.
+CREAM = (212.0, 202.0, 178.0)               # clear-doped linen: at the B.E.12's (190, 177, 145) it read khaki in the
+                                            # wing's shade beside the clear-doped belly; the viewer's warm light keeps
+                                            # less of blue (0.47) than of red and green (0.56), so the cream is paler
+UNDER, SCALE, MARGIN = 1024, 235.0, 6.0     # the sheet's texels, texels a metre (the tops' are about 240), first column
+BANDS = dict(upper=(8, 2.40, 0.95, 4.3),    # first row, foremost and aftmost x, half span: metres
+             lower=(365, 1.95, 0.50, 4.3),
+             tail=(722, -1.66, -2.78, 1.3))
+RIBS = dict(upper=0.26, lower=0.26, tail=0.24)          # metres between rib tapes, the surfaces recipe's combs
+TAPE_WIDTH = 0.035
+ROUNDEL = (1.225, 3.3, 1.10)                # under the lower wing: its middle's x and distance out, its width
+RINGS = [(1.0, (92.0, 103.0, 136.0)), (0.68, (236.0, 234.0, 226.0)), (0.28, (205.0, 60.0, 46.0))]  # the tops' own
+LINEN = (1.0, 1.0, 1.5)                     # roughness, hardness, specularity: the fleet's linen
 
 
 def wrap(some):
@@ -159,36 +177,94 @@ def disc():
                      110 + 6 * broad, G.FINISH['disc'])
 
 
-def edges(path):
-    """An aileron's edge faces, which stand upright along its hinge and at its ends, sampled the upper centre
-    section's texels, far from the aileron; the weathering shaded those texels as the hinge's gap, and the centre
-    section wore the hard-edged shapes of an aileron's edges. Each corner of an edge face takes the UV that the
-    aileron's own skin has at that corner. Returns the number of faces changed."""
+def band(m):
+    """The undersides' band that a face lies in, by its middle."""
+    return 'tail' if m[X] < -1.5 else 'upper' if m[UP] > 0.5 else 'lower'
+
+
+def under_uv(q, name):
+    """A corner's texture coordinates on the undersides' sheet."""
+    top, front, back, half = BANDS[name]
+    column = MARGIN + min(abs(q[ACROSS]), half) * SCALE
+    row = top + (front - np.clip(q[X], back, front)) * SCALE
+    return column / UNDER, 1 - row / UNDER
+
+
+def surfaces(places):
+    """The wings' and tailplane's faces of the plan sheet that are not their tops. Those that face down go to the
+    undersides' sheet. Those that stand upright, the edges, the tips and the walls at the hinges, go to the wheel
+    covers' olive linen: they sampled the upper centre section's texels, which the weathering then shaded as a gap,
+    and the centre section wore a thin dark cross of their shapes. The axle's faces, which the surfaces recipe
+    splits, stay."""
+    out, edges = [None] * len(places), []
+    for i, p in enumerate(places):
+        m = p.mean(0)
+        if m[UP] < -0.9:
+            continue
+        n = G.facing(p)
+        if n[UP] < -0.5:
+            out[i] = ('underside', [under_uv(q, band(m)) for q in p])
+        elif n[UP] <= 0.5:
+            edges.append(i)
+    for i, laid in zip(edges, G.lay_tile([places[i] for i in edges], 'disc')):
+        out[i] = laid
+    return out
+
+
+def underside():
+    """The undersides' sheet: the cream linen, faintly clouded; the rib tapes, a shade darker for their dope and
+    standing a little; the castor oil that the rotary throws back under the lower wing's roots and the tailplane;
+    and the lower wing's roundels, in the tops' own rings and colours."""
+    rows, columns = np.mgrid[:UNDER, :UNDER] + 0.5
+    broad, soft = G.noise((UNDER, UNDER), 40, 1960), G.noise((UNDER, UNDER), 1.5, 1961)
+    colour = np.array(CREAM) * (1 + 0.025 * broad + 0.01 * soft)[..., None]
+    height = np.zeros((UNDER, UNDER))
+    shine = 36 * (1 + 0.04 * broad)
+    z = (columns - MARGIN) / SCALE
+    for name, (top, front, back, half) in BANDS.items():
+        x = front - (rows - top) / SCALE
+        here = (rows >= top - 4) & (rows < top + (front - back) * SCALE + 4)
+        oil = {'upper': 0.04, 'lower': 0.12, 'tail': 0.08}[name] * np.exp(-(z / 0.8) ** 2) * (1 + 0.5 * broad)
+        stained = colour * (1 - oil)[..., None] * np.array((1.0, 0.97, 0.9))
+        colour[here] = stained[here]
+        if name == 'lower':
+            cx, cz, width = ROUNDEL
+            rho = np.hypot(x - cx, z - cz) / (width / 2)
+            edge = 1.2 / (SCALE * width / 2)
+            for radius, paint in RINGS:
+                a = np.clip((radius - rho) / edge + 0.5, 0, 1) * here
+                colour = colour * (1 - a[..., None]) + np.array(paint) * a[..., None]
+                shine = shine * (1 - a) + 44 * a
+        d = np.abs((z / RIBS[name] - 0.5) % 1 - 0.5) * RIBS[name]
+        tape = np.clip((TAPE_WIDTH / 2 - d) / 0.004 + 0.5, 0, 1) * here
+        colour *= (1 - 0.05 * tape)[..., None]
+        height += 0.35 * tape
+    from scipy import ndimage
+    height = ndimage.gaussian_filter(height, 1.5) + 0.02 * soft
+    G.write_material(FOLDER, M, 'underside', colour, height, np.dstack((np.round(shine / 2) * 2,) * 3), 100, LINEN)
+
+
+def gather(path):
+    """Each material's faces in one block of the file. Every move, here and in the other scripts, appends a block, and
+    the engine takes each block for a mesh of its own and loads no model of over 64 (MAX_MESH_FACES): the fuselage's
+    file had 64, with the shared spruce in four. Returns the blocks there were and are."""
     lines = open(path).read().split('\n')
-    v = np.array([[float(x) for x in l.split()[1:4]] for l in lines if l.startswith('v ')])
-    skin, material, at = [], None, {}
-    for n, l in enumerate(lines):
-        if l.startswith('usemtl '):
-            material = l.split()[1]
-        elif l.startswith('f ') and material and material.endswith('/camel_plan'):
-            corners = [c.split('/') for c in l.split()[1:]]
-            p = v[[int(c[0]) - 1 for c in corners]]
-            normal = np.cross(p[1] - p[0], p[2] - p[0])
-            flat = abs(normal[UP]) > 0.5 * np.linalg.norm(normal)
-            skin.append((n, corners, flat))
-            if flat:
-                for c in corners:
-                    at.setdefault(tuple(np.round(v[int(c[0]) - 1], 4)), c[1])
-    changed = 0
-    for n, corners, flat in skin:
-        if not flat:
-            new = [[c[0], at.get(tuple(np.round(v[int(c[0]) - 1], 4)), c[1])] + c[2:] for c in corners]
-            if new != corners:
-                lines[n] = 'f ' + ' '.join('/'.join(c) for c in new)
-                changed += 1
-    if changed:
-        open(path, 'w').write('\n'.join(lines))
-    return changed
+    head, blocks, material, count = [], {}, None, 0
+    for line in lines:
+        if line.startswith('usemtl '):
+            material = line.split()[1]
+            count += 1
+        elif line.startswith('f '):
+            blocks.setdefault(material, []).append(line)
+        elif line:
+            head.append(line)
+    if count == len(blocks):
+        return count, count
+    out = head[:]
+    for material, faces in blocks.items():
+        out += (['usemtl ' + material] if material else []) + faces
+    open(path, 'w').write('\n'.join(out) + '\n')
+    return count, len(blocks)
 
 
 def mahogany():
@@ -204,7 +280,7 @@ def mahogany():
 
 def main():
     paths = sorted(glob.glob(os.path.join(FOLDER, '*.obj')))
-    total = dict.fromkeys(('struts', 'airscrew', 'covers', 'tyres', 'guns', 'frame', 'edges'), 0)
+    total = dict.fromkeys(('struts', 'airscrew', 'covers', 'tyres', 'guns', 'frame', 'wings'), 0)
     for path in paths:
         name = os.path.basename(path)
         if name.startswith('wing-'):
@@ -219,15 +295,20 @@ def main():
             total['struts'] += G.move(path, 'wood1_521515', struts(lambda p: True))
         if name.startswith('propeller'):
             total['airscrew'] += G.move(path, 'wood1_a04040', airscrew)
-        if name.startswith('aileron-'):     # the ailerons alone: with the wings' walls moved too, acsurfaces finds
-            total['edges'] += edges(path)   # the OBJ's UVs no longer the source's, and stops
+        if name.startswith(('wing-', 'aileron-', 'elevator', 'tail')) or name == 'sopwith-camel.obj':
+            total['wings'] += G.move(path, 'camel_plan', surfaces)
         if name == 'wheels.obj':
             total['covers'] += G.move(path, 'camel_side_brown', covers)
             total['tyres'] += G.move(path, 'palette', tyres)
     disc()
+    underside()
     G.propeller([p for p in paths if os.path.basename(p).startswith('propeller')])
     mahogany()
     print(', '.join('%d faces of the %s' % (n, k) for k, n in total.items()))
+    for path in paths:
+        was, now = gather(path)
+        if was != now:
+            print('%s: %d blocks of faces, now %d' % (os.path.basename(path), was, now))
 
 
 if __name__ == '__main__':

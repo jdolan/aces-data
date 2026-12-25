@@ -32,6 +32,9 @@ CLASSES = dict(
 SKINS = {
     'camel_plan': dict(
         source='Liveries/camel_plan.png', material='aircraft/sopwith-camel/camel_plan', diffuse=UP + 'camel_plan.png',
+        # finishes.py moves the undersides to a sheet of their own and the edges to the wheel covers' linen: the OBJs
+        # use this sheet for less than the source, by its tops alone
+        rewooded=True,
         rules=[
             (r'/(wing-upper-top|wing-upper-(centre|bottom)|aileron-(upper|lower)-[a-z]+(-[PS])?|wing-lower-centre'
              r'|wing-(top|bottom)|elevator-surface|horizontal_stabiliser_fixed)$', 'ribbed'),
@@ -100,7 +103,7 @@ UNIFORM = {'asi': 0.6, 'asi_adada9': 0.6, 'asi_ffffc7': 0.6, 'camel-psi': 0.6, '
 
 MATERIALS = [
     (r'(camel_plan|camel_side)(-[A-Za-z0-9_-]+)?', dict(hardness=2.0, specularity=1.5)),     # and their liveries'
-    (r'propeller|disc', {}),                                                        # finishes.py's, with their own maps
+    (r'propeller|disc|underside', {}),                                              # finishes.py's, with their own maps
     (r'wood1(_[0-9a-f]{6})?', dict(hardness=2.5, specularity=2.0, normalmap='wood1', specularmap='wood1')),
     (r'leather|horsehair_5f4026', dict(hardness=1.5, specularity=1.5)),
     (r'wicker-small_a97617|woundstring', dict(hardness=1.5, specularity=1.5)),
