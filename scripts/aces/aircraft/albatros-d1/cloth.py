@@ -32,7 +32,6 @@ CLOTH = (((0, 0, 1860, 372), False), ((0, 372, 1860, 752), True),
 # the printed plates by the lower wing's roots, above and below; the right wing's are these mirrored
 PLATES = ((722, 842, 803, 873), (722, 969, 803, 998), (788, 876, 818, 915), (766, 1202, 808, 1262),
           (722, 1287, 808, 1378))
-BOXES, ALUMINIUM = (1440, 1560, 2048, 2048), 0.62      # the cockpit's metal on the sheet, and how far it is darkened
 BAY = 30                            # texels: broader than a painted stripe, narrower than a field of colour
 SMEAR = 60                          # texels: the breadth of the underside's grey smears
 
@@ -83,13 +82,6 @@ def main():
         plates(rgb)
         for (x0, y0, x1, y1), under in CLOTH:
             rgb[y0:y1, x0:x1] = fields(rgb[y0:y1, x0:x1], under)
-        # the cockpit's ammunition boxes and the metal about them: the source's pale grey reads white in the sun,
-        # where the flying D.II's are brushed aluminium, a middle grey (tval-d2-cockpit-cavit-15866705884.jpg)
-        x0, y0, x1, y1 = BOXES
-        part = rgb[y0:y1, x0:x1].astype(np.float32)
-        pale = (part.max(-1) - part.min(-1) < 0.2 * part.max(-1)) & (part.mean(-1) > 90)
-        pale = ndimage.gaussian_filter(pale.astype(np.float32), 1.0)[..., None]
-        rgb[y0:y1, x0:x1] = np.round(part * (1 - (1 - ALUMINIUM) * pale)).astype(np.uint8)
         Image.fromarray(rgb).save(os.path.join(UP, name + '_clean.png'))
         print(name)
 
