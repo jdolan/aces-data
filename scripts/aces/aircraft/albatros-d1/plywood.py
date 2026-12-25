@@ -29,6 +29,8 @@ EVEN = 0.75                         # how far the plywood's broad stains are eve
 # the nose on the sheet, in the upscale's 2048 texels from its top left: the cowl's top panels, the ring behind the
 # spinner at the fuselage's forward end, and the spinner
 NOSE = ((1500, 1000, 2048, 1125), (1500, 1295, 2048, 1420), (1930, 640, 2048, 1800), (1760, 0, 2048, 300))
+# the two wheels on the sheet
+WHEELS = (0, 230, 540, 512)
 # the cockpit's opening and its rim, whose dark leather is no stain
 RIM = (1140, 1040, 1420, 1350)
 # the default's crosses with their white fields, in the upscale's 2048 texels from its top left: the fuselage's two,
@@ -89,7 +91,16 @@ def clean(img, wood, metal):
     fine = out - low(out, np.maximum(metal, 1e-3), 4)
     fine = np.where(fine > 0, 0.25 * fine, 1.3 * fine)           # pale scratches go, dark lines are crisper
     flat = coat[None, None] + fine
-    return out * (1 - nose[..., None]) + flat * nose[..., None]
+    out = out * (1 - nose[..., None]) + flat * nose[..., None]
+    # the wheel covers: the source's pale blue cloth to the same grey-green (the flying D.II's are the cowl's colour,
+    # tval-d2-zk-jnb-cavit-46529308644.jpg), keeping its light and shade; a livery's red cover is no blue, and stays
+    x0, y0, x1, y1 = WHEELS
+    part = out[y0:y1, x0:x1]
+    blue = ndimage.gaussian_filter(ramp(part[..., 2] - part[..., 0], 0.015, 0.05), 1.0)[..., None]
+    shade = part.mean(-1, keepdims=True)
+    shade = 1 + 0.5 * (shade / np.maximum(np.median(shade[blue[..., 0] > 0.5]), 1e-3) - 1)
+    out[y0:y1, x0:x1] = part * (1 - blue) + coat[None, None] * shade * blue
+    return out
 
 
 def ramp(x, a, b):
@@ -103,6 +114,7 @@ for name in SHEETS:
     sat = (img.max(-1) - img.min(-1)) / np.maximum(img.max(-1), 1e-6)
     # wood: orange, red over green over blue, well saturated
     wood = ramp(r - b, 0.12, 0.24) * ramp(r - g, 0.04, 0.10) * ramp(g - b, 0.02, 0.06)
+    wood[WHEELS[1]:WHEELS[3], WHEELS[0]:WHEELS[2]] = 0          # a livery's red wheel cover is no wood
     wood = ndimage.gaussian_filter(wood, 1.0)[..., None]
     out = img * (1 - wood) + img * np.array(VARNISH, np.float32) * wood
     # grey-green paint: hardly saturated, no bluer than green, between dark and pale: not the crosses' white
