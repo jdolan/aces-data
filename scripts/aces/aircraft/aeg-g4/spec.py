@@ -31,6 +31,8 @@ PLACES = [
     ('observer gun', lambda c, lo, hi, n: c in ('#2a2e2c', '#5f3a22') and _mid(lo, hi)[2] > 1.7
      and abs(_mid(lo, hi)[1]) < 0.25),
     ('tub', lambda c, lo, hi, n: c == '#121012' and (hi - lo)[0] > 3),          # the cockpits' inside
+    # the bombs on their racks under the lower wing, the markings' black: boxes, where a marking is flat
+    ('strut', lambda c, lo, hi, n: c == '#121012' and (hi - lo).min() > 0.03),
 ]
 GUNS = [('nose', lambda mid: mid[0] > 2.5), ('rear', lambda mid: mid[0] <= 2.5)]
 
@@ -56,7 +58,7 @@ SEATS = [('the pilot', (2.70, -0.12, 1.28)), ('the nose gunner, standing at his 
 GLASS = (211, 209, 228, 18)
 
 # The source's pale rib tapes, kept faint: whole, they read as white stripes on the night's dark fabric.
-TAPES = 0.3
+TAPES = 0.15
 # The wings, 155 square metres of them, on a larger atlas.
 SKINS = dict(wings=dict(size=(4096, 4096), margin=12))
 

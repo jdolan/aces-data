@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """
 Paints the AEG G.IV's struts, bearers, legs and bomb racks dark grey, in its clean skin. The source's palette gives
-them two near blacks, which the conversion bakes into the fittings' skin: in the game they are black slabs whose
+them near blacks, which the conversion bakes into the fittings' skin: in the game they are black slabs whose
 roundness doesn't show. Steel tube in dark grey paint takes the light.
 
     struts.py
 
-Run it after mgg8.py and before acsurfaces.py build. It changes only texels of the two blacks, in the band of the
+Run it after mgg8.py and before acsurfaces.py build. It changes only texels of those blacks, in the band of the
 skin that holds the struts, and only while they are a twentieth of the band or more: run again it changes nothing. Run with Python's -I; needs numpy and Pillow.
 """
 import json, os, sys
@@ -20,7 +20,8 @@ import acmaterials as am
 
 CLEAN = os.path.join(ROOT, 'src', 'aces', 'aircraft', 'aeg-g4')
 SHIPPED = os.path.join(ROOT, 'target', 'aces', 'models', 'aircraft', 'aeg-g4')
-BLACKS = [(0x1b, 0x1d, 0x20), (0x19, 0x1b, 0x19)]       # the palette's, for struts and wheel covers
+# the palette's, for struts and wheel covers; and the markings' black, which the bombs on their racks wear
+BLACKS = [(0x1b, 0x1d, 0x20), (0x19, 0x1b, 0x19), (0x12, 0x10, 0x12)]
 GREY = (50.0, 53.0, 57.0)                               # far darker than the paint looks: the sun is strong
 NEAR = 7.0                                              # a texel this near a black, each channel, is one of them
 
