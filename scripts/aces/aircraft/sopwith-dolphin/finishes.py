@@ -10,7 +10,8 @@ read as chalk, the tubes as white sticks, the struts as orange planks and the ai
 - the cabane's frame, the undercarriage's legs and axle, the rudder's post, the strut ends, the radiators' frames
   and the other small fittings: tubes, steel in dark grey paint;
 - the exhaust manifolds and their pipes: manifold, burnt steel, one even colour (a patched tile rings a thin pipe);
-- the interplane and cabane struts and the tail skid: the shared spruce, its grain along each; the cockpit's
+- the interplane struts and the tail skid: spruce, woods.py's in a paler honey of this aircraft's own, its grain
+  along each; the cockpit's
   walls, floor and board, which were a few orange texels stretched: the shared pine;
 - the wires: the shared gun steel; the tyres: the shared rubber; the radiators' cores: the shared radiator;
 - the wheels' covers: disc, doped fabric in the airframe's khaki;
@@ -32,7 +33,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 SCRIPTS = os.path.dirname(os.path.dirname(HERE))
 ROOT = os.path.normpath(os.path.join(SCRIPTS, '..', '..'))
 sys.path.insert(0, SCRIPTS)
-import materials
+import materials, woods
 from acmaps import noise, write_material
 
 spec = importlib.util.spec_from_file_location('aeg_metals', os.path.join(SCRIPTS, 'aircraft', 'aeg-g4', 'metals.py'))
@@ -47,7 +48,10 @@ aeg.FOLDER, aeg.M = FOLDER, M                   # its propeller's picture, writt
 aeg.FINISH = dict(aeg.FINISH, propeller=(0.5, 1.25, 3.0))
 aeg.PLY = 0.028                                 # seven or so plies through the boss, as the photographs show
 X, UP, ACROSS = 0, 1, 2                         # an OBJ's axes: toward the nose, up, toward a wing
-BLUED, RUBBER, CORE, SPRUCE = 'materials/gunsteel', 'materials/rubber', 'materials/radiator', 'woods/spruce'
+BLUED, RUBBER, CORE, SPRUCE = 'materials/gunsteel', 'materials/rubber', 'materials/radiator', M + 'spruce'
+# The struts' spruce, pale honey under a clear varnish as C3988's are (photos/sopwith-dolphin/
+# cosford-struts-fuselage-left.jpg): the shared spruce, browned by its varnish, read as mahogany beside them.
+HONEY = dict(woods.WOODS['spruce'], early=(190, 140, 70), late=(150, 105, 48))
 PINE = 'woods/pine'
 BOSS = 0.20                                     # the airscrew's boss is varnished out to here, in metres from its axis
 WOOD_TILE = 1.6                                 # metres to one repeat of a shared wood (woods.py)
@@ -58,7 +62,7 @@ WIRE = 0.012                                    # a wire is no thicker than this
 # names them in MATERIALS, so that a rebuild leaves them alone.
 PAINTS = {
     # the nose's sheet metal in light grey paint, as the RAF Museum's C3988 has it (hendon-nose-detail.jpg)
-    'cowl': ((84.0, 88.0, 88.0), 46, 150, (1.0, 1.25, 2.0)),
+    'cowl': ((112.0, 118.0, 120.0), 46, 150, (1.0, 1.25, 2.0)),
     # steel tube and fittings in dark grey paint; the radiators' frames, black on C3988
     'tubes': ((40.0, 42.0, 42.0), 44, 150, (1.0, 1.25, 2.0)),
     # an exhaust's steel in black enamel, burnt dull, a little brown (hendon-front-fuselage-detail.jpg)
@@ -80,6 +84,12 @@ def paint(name):
     colour = np.array(rgb) * (1 + 0.05 * broad + 0.015 * soft)[..., None]
     write_material(FOLDER, M, name, colour, np.zeros((h, w)), np.dstack((shine * (1 + 0.06 * broad),) * 3),
                    gloss + 5 * broad, finish)
+
+
+def spruce():
+    """The struts' wood, a tile of this aircraft's own: woods.py's spruce in a paler colour."""
+    woods.OUT, woods.MAT = FOLDER, woods.MAT.replace('woods/%(name)s', M + '%(name)s')
+    woods.paint('spruce', HONEY)
 
 
 def blades(path):
@@ -219,7 +229,8 @@ def fittings(skin, bands):
 # ---- the flat colours
 
 def lay_alloy(places, uvs):
-    """The pale alloy's faces: the engine's cover, the great piece on the nose, on the cowl's grey; the rest, tubes,
+    """The pale alloy's faces: the engine's cover, the great piece on the nose, and the cabane's frame on the cowl's
+    grey; the rest, tubes,
     fittings and the radiators' frames, on the dark grey."""
     out = [None] * len(places)
     for part in aeg.pieces(places):
@@ -227,6 +238,8 @@ def lay_alloy(places, uvs):
         low, high = points.min(0), points.max(0)
         size = high - low
         cover = len(part) > 1000 and size[X] > 1.0
+        # the cabane: the frame over the cockpit and its uprights, pale grey as the nose on C3988
+        cover = cover or (low[UP] > 0.45 and 0.8 < low[X] and high[X] < 2.2 and abs(points[:, ACROSS].mean()) < 0.5)
         for i, one in tiled(places, part, 'cowl' if cover else 'tubes'):
             out[i] = one
     return out
@@ -255,6 +268,7 @@ def main():
     for name in PAINTS:
         if PAINTS[name][3]:
             paint(name)
+    spruce()
     aeg.propeller([p for p in paths if os.path.basename(p) == 'propeller.obj'])
     blades(os.path.join(FOLDER, 'propeller.obj'))
     skin = np.array(Image.open(os.path.join(CLEAN, 'fittings.jpg')).convert('RGB'))
