@@ -10,6 +10,7 @@ $PY -I -B $A/finishes.py
 $PY -I -B $A/shared.py
 $PY -I -B $A/trailing.py
 $PY -I -B $A/leading.py
+$PY -I -B $A/taut.py
 $PY -I -B $A/smooth.py
 $PY -I -B $A/smooth.py mat
 $PY -I -B $A/nose.py
