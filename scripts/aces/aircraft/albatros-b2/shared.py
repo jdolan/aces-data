@@ -102,10 +102,14 @@ def on_cover(q):
 
 
 def cowl():
-    """The cowl's own material: the shared cast aluminium's picture, with a gentler relief (the casting's pebbles
-    show in the cowl's shade)."""
+    """The cowl's own material: the shared cast aluminium's picture, a third lighter (the Sk 1's nose is one pale grey
+    all round; the casting's own is dark for a part in shade) and with a gentler relief, its maps the casting's."""
+    src = os.path.join(materials.MODELS, 'materials', 'casting.jpg')
+    grey = np.clip(np.asarray(rewood.Image.open(src).convert('RGB')).astype(np.float32) * 1.6, 0, 255).astype(np.uint8)
+    rewood.Image.fromarray(grey).save(os.path.join(FOLDER, 'cowl.jpg'), quality=95, subsampling=0)
     with open(os.path.join(FOLDER, 'cowl.mat'), 'w') as f:
-        f.write('{\n\tdiffusemap materials/casting\n\troughness 0.5\n\thardness 1.5\n\tspecularity 2\n}\n')
+        f.write('{\n\tdiffusemap aircraft/albatros-b2/cowl\n\troughness 0.5\n\thardness 1.5\n\tspecularity 2\n'
+                '\tnormalmap materials/casting_norm\n\tspecularmap materials/casting_spec\n}\n')
 
 
 def short_thin(p, across=0.08):
@@ -133,8 +137,8 @@ def main():
     # the wheels: the covers plain painted grey steel, the tyres black rubber (Malmen's Sk 1: dark grey covers, black tyres)
     reassign('wheel', 'gunsteel', planar('gunsteel'), only=('wheels.obj',), pick=on_cover)
     reassign('wheel', 'rubber', planar('rubber'), only=('wheels.obj',))
-    # the legs and axle fairing are painted steel tube, not polished: the bright steel stays on the hub alone
-    reassign('materials/steel', 'gunsteel', planar('gunsteel'), skip=('propeller-hub.obj',))
+    # the legs, the axle fairing and the hub are dull steel, painted or blued, not polished: it glitters in the sun
+    reassign('materials/steel', 'gunsteel', planar('gunsteel'))
     rewood.RECIPES[AIRCRAFT] = [dict(material=SKIN + '_wood', to='woods/spruce', wood='spruce', struts=True)]
     rewood.wood_at = reddish
     rewood.long_thin = short_thin        # the V struts' red feet and the small stays, which rewood's 25 cm leaves red

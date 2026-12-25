@@ -104,6 +104,16 @@ def tint(up):
     ply = np.clip(lum / max(float(np.median(lum[wood])), 1.0), 0.35, 1.6)[..., None]
     up[wood] = np.clip(VARNISH[None] * ply[wood] ** 1.1, 0, 255)
     up[cloth] = np.clip(up[cloth] * FABRIC[None], 0, 255)
+    # the plywood's panel joints and the nail lines beside them: faint, a darker line a texel or two wide and rows of
+    # dots, across the fuselage every 0.47 of the sheet's width a hundredth
+    xs = np.arange(w)[None, :]
+    ys = np.arange(h)[:, None]
+    gap = int(round(w * 0.115))
+    near = (xs - 300) % gap
+    seam = wood & (np.minimum(near, gap - near) < max(2, w // 2000))
+    nails = wood & (np.abs(np.minimum(near, gap - near) - w // 280) < max(2, w // 2000)) & (ys % max(8, w // 150) < max(2, w // 2000))
+    up[seam] *= 0.90
+    up[nails] *= 0.84
     return up
 
 

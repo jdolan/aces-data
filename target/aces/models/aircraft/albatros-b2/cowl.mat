@@ -1,6 +1,8 @@
 {
-	diffusemap materials/casting
+	diffusemap aircraft/albatros-b2/cowl
 	roughness 0.5
 	hardness 1.5
 	specularity 2
+	normalmap materials/casting_norm
+	specularmap materials/casting_spec
 }

@@ -22,7 +22,7 @@
   },
   "cowl": {
    "hardness": 1.5,
-   "roughness": 0.0,
+   "roughness": 0.5,
    "specularity": 2.0
   },
   "divers": {
@@ -186,7 +186,7 @@
     "ribbed": {
      "spec_mean": 0.18,
      "texels": 5568044,
-     "tilt_mean": 6.06,
+     "tilt_mean": 5.95,
      "tilt_p95": 15.97
     }
    },

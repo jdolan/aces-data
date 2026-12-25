@@ -44,7 +44,7 @@ SKINS = {
             dict(RIDGE, name='lower wing', objects=r'/ailesB$', span='z', mirror=True, spacing=0.30, offset=0.48),
             dict(RIDGE, name='tailplane and elevator', objects=r'/(ailes2|profondeur)$', span='z', mirror=True,
                  spacing=0.25, offset=0.0, strength=5.0),       # closer ribs than the wings': gentler (common.py ridge())
-            dict(RIDGE, name='rudder', objects=r'/direction$', span='y', spacing=0.22, offset=0.0, strength=3.0),
+            dict(RIDGE, name='rudder', objects=r'/direction$', span='y', spacing=0.22, offset=0.0, strength=1.5),
         ],
     ),
     'interior': dict(source='Interior/interior.png', material='aircraft/albatros-b2/interior',
