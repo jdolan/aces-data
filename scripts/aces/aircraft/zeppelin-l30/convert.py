@@ -326,7 +326,7 @@ def bracing(mesh):
             a = angle + turn
             inside = float(radius(root_x)) - 0.25              # within the fabric, which lies inside the girders' circle
             root = np.array((root_x, inside * math.sin(a), -inside * math.cos(a)))
-            cylinder(mesh, 'metal', np.array((tip_x, 0.0, 0.0)) + 12.2 * out, root, 0.04, 4)
+            cylinder(mesh, 'metal', np.array((tip_x, 0.0, 0.0)) + 12.2 * out, root, 0.02, 4)
 
 
 # ---------------------------------------------------------------------------------------------------
@@ -383,13 +383,16 @@ def taper(t, chart, nose=2.6, tail=1.7):
     g = 1 - np.clip((-t - 0.15) / 0.85, 0, 1) ** 1.7
     blunt = np.power(np.clip(1 - np.abs(t) ** 3.5, 0, 1), 1 / 3.5)
     fw = np.where(t > 0, np.maximum(blunt, 0.10), 0.42 + 0.58 * g)
+    if chart == 'wing':                                   # the wing car's front is a flat bulkhead, as at Brussels
+        bluff = np.power(np.clip(1 - np.abs(t) ** 8, 0, 1), 1 / 8)
+        return np.where(t > 0, np.maximum(bluff, 0.8), fw), np.where(t > 0, np.maximum(bluff, 0.8), 0.55 + 0.45 * g)
     # the control cabin's bow keeps its height, so that its windows stay level with the commander's eye
     fh = np.where(t > 0, np.maximum(f, 0.85 if chart == 'forward' else 0.5), 0.55 + 0.45 * g)
     return fw, fh
 
 
 def cabin_uv(x, z=None, rel=None, band='wall'):
-    """The control cabin's inside, on its own sheet, which repeats every 2 m along the car: its wall by height from
+    """The control cabin's inside, on its own sheet, which repeats every metre along the car: its wall by height from
     the floor to the roof's crown, its floor across the car, its roof from the windows' heads to the crown."""
     if band == 'wall':
         v = 0.42 * np.clip((z - CABIN_FLOOR) / 2.5, 0.01, 0.99)
@@ -397,7 +400,7 @@ def cabin_uv(x, z=None, rel=None, band='wall'):
         v = 0.44 + 0.26 * np.clip(rel, 0.02, 0.98)
     else:
         v = 0.72 + 0.28 * np.clip(rel, 0.02, 0.98)
-    return np.stack([np.asarray(x, float) / 2.0, v + 0 * np.asarray(x, float)], -1)
+    return np.stack([np.asarray(x, float) + 0.0, v + 0 * np.asarray(x, float)], -1)
 
 
 def lofted(mesh, material, centre, length, width, height, chart):
@@ -418,7 +421,7 @@ def lofted(mesh, material, centre, length, width, height, chart):
     UV = chart_uv(chart, (t[:, None] + 1) / 2 + 0 * X, 1 - np.abs(a[None, :] - math.pi) / math.pi + 0 * X)
     if chart in WINDOWS:
         # the windows are open bays between duralumin posts, and the hull has an inside to be seen through them; the
-        # control cabin's run round its bow, and higher there, where the roof comes down: the commander looks ahead
+        # control cabin's run round its bow
         i0, i1 = WINDOWS[chart]
         up = 1 - np.abs((a[:-1] + a[1:]) / 2 - math.pi) / math.pi
         band = (up > 0.5625) & (up < 0.75)
@@ -426,7 +429,7 @@ def lofted(mesh, material, centre, length, width, height, chart):
         rel = 1 - np.abs(a - math.pi) / (0.25 * math.pi)             # up the roof, from the windows' heads to its crown
         for i in range(len(t) - 1):
             for j in range(len(a) - 1):
-                if i0 <= i < i1 and (band[j] or (cabin and i >= 26 and 0.5625 < up[j] < 0.875)):
+                if i0 <= i < i1 and band[j]:
                     continue
                 ks = ((i, j), (i + 1, j), (i + 1, j + 1), (i, j + 1))
                 mesh.quad(material, *[(P[k], UV[k], N[k]) for k in ks])
@@ -480,13 +483,8 @@ def roof(name, x):
 
 
 def strut(mesh, foot, head, r, fair):
-    """A faired strut from a car to within the hull, in two lengths, so that the shade baked within the hull stays
-    in the last hand's breadth of it."""
-    foot = np.array(foot, float)
-    out = hull_at(*head, inset=-0.12)
-    out = foot + (out - foot) * min(1.0, np.linalg.norm(out - foot) / max(1e-6, np.linalg.norm(hull_at(*head) - foot)))
-    cylinder(mesh, 'metal', foot, out, r, 10, fair)
-    cylinder(mesh, 'metal', out, hull_at(*head), r, 10, fair)
+    """A faired strut from a car to within the hull."""
+    cylinder(mesh, 'metal', foot, hull_at(*head), r, 10, fair)
 
 
 HATCH = -62.0              # the after car's gunner's hatch
@@ -539,11 +537,11 @@ def cars(mesh):
         # a radiator over each engine: a honeycomb core in a frame, on two legs
         rx = cx + (0.28 * length if name != 'forward' else -0.22 * length)
         z0 = roof(name, rx) + 0.12
-        box(mesh, 'materials/radiator', (rx - 0.07, cy - 0.68, z0 + 0.06), (rx + 0.07, cy + 0.68, z0 + 0.94), 0.098)
-        for lo, hi in (((-0.74, 0.0), (0.74, 0.06)), ((-0.74, 0.94), (0.74, 1.0)), ((-0.74, 0.0), (-0.68, 1.0)),
-                       ((0.68, 0.0), (0.74, 1.0))):
-            box(mesh, WIRE, (rx - 0.1, cy + lo[0], z0 + lo[1]), (rx + 0.1, cy + hi[0], z0 + hi[1]))
-        for dy in (-0.45, 0.45):
+        box(mesh, 'materials/radiator', (rx - 0.06, cy - 0.5, z0 + 0.05), (rx + 0.06, cy + 0.5, z0 + 0.6), 0.098)
+        for lo, hi in (((-0.55, 0.0), (0.55, 0.05)), ((-0.55, 0.6), (0.55, 0.65)), ((-0.55, 0.0), (-0.5, 0.65)),
+                       ((0.5, 0.0), (0.55, 0.65))):
+            box(mesh, WIRE, (rx - 0.08, cy + lo[0], z0 + lo[1]), (rx + 0.08, cy + hi[0], z0 + hi[1]))
+        for dy in (-0.35, 0.35):
             cylinder(mesh, 'metal', (rx, cy + dy, z0 + 0.03), (rx, cy + dy, z0 - 0.45), 0.05, 6)
     # the control cabin's fittings: the rudder wheel at the bow and the elevator wheel to port, each on its pedestal;
     # the compass beside the helmsman; the engine telegraphs to starboard; the board of instruments under the bow's
@@ -553,10 +551,10 @@ def cars(mesh):
     X_, Y_, Z_ = np.array((1.0, 0, 0)), np.array((0.0, 1.0, 0)), np.array((0.0, 0, 1.0))
     for hub, e in ((np.array((cx + 0.36 * length, 0.0, floor + 1.05)), Y_), (np.array((cx + 0.22 * length, 1.0, floor + 1.05)), X_)):
         cylinder(mesh, ROD, (hub[0], hub[1], floor), hub, 0.045, 8)
-        for k in range(16):
-            a0, a1 = 2 * math.pi * k / 16, 2 * math.pi * (k + 1) / 16
+        for k in range(28):
+            a0, a1 = 2 * math.pi * k / 28, 2 * math.pi * (k + 1) / 28
             cylinder(mesh, 'wood', hub + 0.30 * (math.cos(a0) * e + math.sin(a0) * Z_),
-                     hub + 0.30 * (math.cos(a1) * e + math.sin(a1) * Z_), 0.016, 6)
+                     hub + 0.30 * (math.cos(a1) * e + math.sin(a1) * Z_), 0.02, 6)
         for k in range(4):
             a0 = math.pi * k / 4
             cylinder(mesh, BRASS, hub - 0.30 * (math.cos(a0) * e + math.sin(a0) * Z_),
@@ -571,14 +569,14 @@ def cars(mesh):
     for x in (cx + 0.16 * length, cx + 0.22 * length):
         head = np.array((x, -1.05, floor + 1.05))
         cylinder(mesh, ROD, (x, -1.05, floor), head, 0.035, 8)
-        cylinder(mesh, BRASS, head - 0.05 * Y_, head + 0.05 * Y_, 0.13, 14)
+        cylinder(mesh, ROD, head - 0.05 * Y_, head + 0.05 * Y_, 0.13, 16)
         cylinder(mesh, 'materials/enamel', head + 0.05 * Y_, head + 0.053 * Y_, 0.11, 14)
         cylinder(mesh, BRASS, head, head + 0.24 * unit(Z_ + 0.4 * X_), 0.012, 5)
     # the board: altimeter, variometer, inclinometer and the gas cells' thermometers, brass-rimmed, facing aft
-    bx = cx + 0.43 * length
-    box(mesh, 'wood', (bx, 0.35, floor + 1.08), (bx + 0.03, 1.15, floor + 1.42), 1.0)
-    for y, z, r in ((0.5, 1.3, 0.075), (0.72, 1.3, 0.075), (0.96, 1.29, 0.09), (0.5, 1.16, 0.045), (0.66, 1.16, 0.045),
-                    (0.82, 1.16, 0.045)):
+    bx = cx + 0.40 * length
+    box(mesh, 'wood', (bx, 0.25, floor + 0.98), (bx + 0.03, 1.3, floor + 1.45), 1.0)
+    for y, z, r in ((0.45, 1.3, 0.11), (0.75, 1.3, 0.11), (1.08, 1.29, 0.13), (0.42, 1.08, 0.065), (0.62, 1.08, 0.065),
+                    (0.82, 1.08, 0.065), (1.02, 1.08, 0.065)):
         dial = np.array((bx, y, floor + z))
         cylinder(mesh, BRASS, dial, dial - 0.02 * X_, r, 12)
         cylinder(mesh, 'materials/enamel', dial - 0.02 * X_, dial - 0.022 * X_, 0.82 * r, 12)
@@ -595,8 +593,8 @@ def cars(mesh):
     for gx, gy, gz in GEARBOXES:
         side = 1 if gy > 0 else -1
         lofted(mesh, 'cars', (gx, gy, gz), 2.2, 0.9, 0.9, 'gearbox')
-        for dx, dz in ((-3.0, 1.5), (3.0, 1.5), (0.0, -3.0)):
-            strut(mesh, (gx, gy, gz), (gx + dx, gy, gz + dz), 0.045, 2.2)
+        for dx, dz in ((-3.0, 1.5), (3.0, 1.5), (-2.0, -3.0), (2.0, -3.0)):
+            strut(mesh, (gx, gy, gz), (gx + dx, gy, gz + dz), 0.09, 2.5)
         cylinder(mesh, 'metal', (gx + 0.5, gy - side * 0.4, gz), (-56.0, side * 1.3, -13.9), 0.09)
         cylinder(mesh, 'metal', (gx, gy, gz), (gx - 1.45, gy, gz), 0.14)
 
@@ -607,22 +605,22 @@ def platforms(mesh):
     hatch(mesh)
     # the bow platform: a boarded deck laid along the hull's back, a skirt to the cloth, and a light rail of two bars
     xs = np.linspace(68.2, 72.0, 6)
-    zs = np.array([float(radius(x)) + 0.06 for x in xs])
+    zs = np.array([float(radius(x)) + 0.03 for x in xs])
     upward = np.array((0.0, 0.0, 1.0))
     for (x0, z0), (x1, z1) in zip(zip(xs, zs), zip(xs[1:], zs[1:])):
-        mesh.quad('wood', ((x0, -1.4, z0), (x0, 0.0), upward), ((x1, -1.4, z1), (x1, 0.0), upward),
-                  ((x1, 1.4, z1), (x1, 2.8), upward), ((x0, 1.4, z0), (x0, 2.8), upward))
+        mesh.quad('cabin', *[((x, y, z), cabin_uv(x, rel=0.5 + y / 3.0, band='floor'), upward)
+                             for x, y, z in ((x0, -1.4, z0), (x1, -1.4, z1), (x1, 1.4, z1), (x0, 1.4, z0))])
         for y in (-1.4, 1.4):
             n = np.array((0.0, np.sign(y), 0.0))
-            mesh.quad('wood', ((x0, y, z0 - 0.4), (x0, 0.0), n), ((x1, y, z1 - 0.4), (x1, 0.0), n),
-                      ((x1, y, z1), (x1, 0.4), n), ((x0, y, z0), (x0, 0.4), n))
+            mesh.quad('cabin', *[((x, y, z), cabin_uv(x, rel=r_, band='floor'), n)
+                                 for x, z, r_ in ((x0, z0 - 0.3, 0.2), (x1, z1 - 0.3, 0.2), (x1, z1, 0.3), (x0, z0, 0.3))])
         for y in (-1.3, 1.3):
             for h in (0.5, 0.95):
                 cylinder(mesh, ALUMINIUM, (x0, y, z0 + h), (x1, y, z1 + h), 0.022, 6)
     for x, z, n in ((xs[0], zs[0], -1.0), (xs[-1], zs[-1], 1.0)):
         n = np.array((n, 0.0, 0.0))
-        mesh.quad('wood', ((x, -1.4, z - 0.4), (0.0, 0.0), n), ((x, 1.4, z - 0.4), (2.8, 0.0), n),
-                  ((x, 1.4, z), (2.8, 0.4), n), ((x, -1.4, z), (0.0, 0.4), n))
+        mesh.quad('cabin', *[((x, y, zz), cabin_uv(y, rel=r_, band='floor'), n)
+                             for y, zz, r_ in ((-1.4, z - 0.3, 0.2), (1.4, z - 0.3, 0.2), (1.4, z, 0.3), (-1.4, z, 0.3))])
         for h in (0.5, 0.95):
             cylinder(mesh, ALUMINIUM, (x, -1.3, z + h), (x, 1.3, z + h), 0.022, 6)
     for x, z in zip(xs[::5].tolist() + [xs[2], xs[3]], zs[::5].tolist() + [zs[2], zs[3]]):
@@ -658,7 +656,7 @@ def propeller():
         sections = []
         for r in radii:
             t = (r - 0.18) / 2.57
-            chord = 0.22 + 0.46 * math.sin(math.pi * min(0.96, 0.08 + 0.9 * t)) ** 0.8
+            chord = 0.26 + 0.62 * math.sin(math.pi * min(0.96, 0.08 + 0.9 * t)) ** 0.8
             thick = max(0.015, 0.13 * (1 - t) ** 1.5)
             beta = math.atan2(3.2, 2 * math.pi * r)          # the pitch angle, from the disc
             ca, sa = math.cos(beta), math.sin(beta)
@@ -771,7 +769,7 @@ def fabric(name, base, strip, finish, shine, gloss):
     for idx in range(COLS * ROWS):
         t = (0.965, 0.99, 1.01, 1.035)[idx // 4] * (1 + 0.015 * (RNG.random() - 0.5))     # more, and the hull is a quilt
         t = t * (1 + detail * 0.035 * noise((PH, PW), (90, 220)) + 0.02 * noise((PH, PW), (6, 6)))
-        t *= 1 - detail * 0.09 * np.clip(noise((PH, PW), (120, 5)) - 0.2, 0, 1) * smooth(0.0, 0.5, ex)       # streaks, round the hull
+        t *= 1 - detail * 0.035 * np.clip(noise((PH, PW), (120, 5)) - 0.2, 0, 1) * smooth(0.0, 0.5, ex)       # streaks, round the hull
         for _ in range(int(RNG.integers(0, 3))):                                                     # patches
             cx, cy, hw, hh = RNG.random() * PW, RNG.random() * PH, RNG.integers(12, 40), RNG.integers(10, 30)
             patch = np.zeros((PH, PW), np.float32)
@@ -922,20 +920,28 @@ def cabin_skin():
     the roof's cloth on its arches."""
     W, H = 1024, 2048
     col, row = np.meshgrid((np.arange(W, dtype=np.float32) + 0.5) / W, (np.arange(H, dtype=np.float32) + 0.5) / H)
-    xm, v = col * 2.0, 1.0 - row
-    post = np.abs((xm / 0.5 + 0.5) % 1 - 0.5) * 0.5       # metres from the nearest frame, one every half metre
+    xm, v = col * 1.0, 1.0 - row
+    signed = ((xm / 0.5 + 0.5) % 1 - 0.5) * 0.5           # metres from the nearest frame, one every half metre
+    post = np.abs(signed)
+
+    def lattice(along):
+        """A duralumin girder up the sheet: two rails and the zigzag between them, as the cars' frames are at Brussels."""
+        zig = 2 * np.abs((along / 0.07) % 1 - 0.5) * 2 - 1
+        return np.clip(near(post - 0.02, 0.004) + near(signed / 0.02 - zig, 0.22) * (post < 0.02), 0, 1)
+
     rgb = np.zeros((H, W, 3), np.float32)
     hi = np.zeros((H, W), np.float32)
     shine = np.full((H, W), 8, np.float32)
-    dural = np.array((128, 132, 132), np.float32)
+    dural = np.array((112, 117, 119), np.float32)
     # the wall
     zm = v / 0.42 * 2.5
-    ply = np.array((104, 74, 46), np.float32) * (1 + 0.10 * noise((H, W), (5, 160)) + 0.06 * noise((H, W), (60, 60)))[..., None]
+    ply = np.array((104, 74, 46), np.float32) * (1 + 0.10 * noise((H, W), (5, 300)) + 0.06 * noise((H, W), (60, 60)))[..., None]
     sheet = np.array(PAINT, np.float32) * 1.15 * (1 + 0.05 * noise((H, W), (40, 40)))[..., None]
     wall = np.where((zm < 1.5)[..., None], ply, sheet)
-    frame = np.maximum.reduce([near(post, 0.014), near(zm - 0.04, 0.03), near(zm - 0.78, 0.014), near(zm - 1.47, 0.03),
+    frame = np.maximum.reduce([np.where(zm < 1.5, near(post, 0.014), lattice(zm)), near(zm - 0.04, 0.03), near(zm - 0.78, 0.014), near(zm - 1.47, 0.03),
                                near(zm - 2.1, 0.014)])
     frame = np.clip(frame * 1.5, 0, 1)
+    wall *= (1 - 0.3 * near(post - 0.032, 0.006) * (zm >= 1.5))[..., None]
     wall = wall * (1 - frame[..., None]) + dural * frame[..., None]
     rivet = near(post, 0.004) * near(np.abs((zm / 0.08 + 0.5) % 1 - 0.5) * 0.08, 0.005)
     wall *= (1 - 0.35 * rivet - 0.25 * np.clip(near(post, 0.03) - frame, 0, 1) * (zm < 1.5))[..., None]
@@ -946,13 +952,14 @@ def cabin_skin():
     tone = 1 + 0.07 * np.sin(np.floor(ym / 0.14) * 7.3)
     boards = np.array((92, 80, 64), np.float32) * (tone * (1 + 0.09 * noise((H, W), (4, 200)) + 0.08 * noise((H, W), (50, 80)))
                                                    * (1 - 0.45 * near(board, 0.006)))[..., None]
-    nail = near(np.abs(xm % 1.0 - 0.5), 0.006) * near(board - 0.035, 0.006)
+    nail = near(np.abs(xm % 0.5 - 0.25), 0.006) * near(board - 0.035, 0.006)
     boards *= (1 - 0.5 * nail)[..., None]
     # the roof: cloth on arches every half metre, three stringers along it
     rm = (v - 0.72) / 0.28
     cloth = np.array(COTTON, np.float32) * 0.95 * (1 + 0.04 * noise((H, W), (30, 30)) + 0.02 * noise((H, W), (3, 3)))[..., None]
-    arch = np.clip(1.5 * np.maximum.reduce([near(post, 0.012), near(rm - 0.33, 0.012), near(rm - 0.66, 0.012),
-                                            near(rm - 0.97, 0.02), near(rm - 0.03, 0.02)]), 0, 1)
+    arch = np.clip(1.5 * np.maximum.reduce([lattice(rm * 1.3), near(rm - 0.33, 0.006), near(rm - 0.66, 0.006),
+                                            near(rm - 0.985, 0.008), near(rm - 0.02, 0.012)]), 0, 1)
+    cloth *= (1 - 0.3 * near(post - 0.032, 0.006))[..., None]                     # each girder's shade on the cloth
     cloth = cloth * (1 - arch[..., None]) + dural * arch[..., None]
     rgb[:] = np.where((v < 0.43)[..., None], wall, np.where((v < 0.71)[..., None], boards, cloth))
     hi[:] = np.where(v < 0.43, 0.8 * frame + 0.4 * rivet, np.where(v < 0.71, -0.6 * near(board, 0.008), 0.7 * arch))

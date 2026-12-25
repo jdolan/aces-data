@@ -28,6 +28,15 @@ last). A second run changes nothing. `aircraft.json` was never touched. No `acsu
 - 91 texels/m on the hull: **dropped**, a 200 m ship; the atlas of panels is the cure.
 - The four failures of `check_g_aces` are main's own (the same four with main's data).
 
+After the blind look on adaaa666 and the Orchestrator's list, all **fixed** and seen: the wing cars are slab-sided with a
+flat front; the cabin's sheet repeats every metre, its frames are lattice girders with an edge, the two tall bow bays that
+read as gaps in the roof are closed, the telegraphs are plain cast drums; the platform's deck wears the cabin's boards; the
+cloth's streaks are down to 0.035 (they read as scratches under the hull, and as plywood); struts are one length again (two
+lengths kinked); the outriggers stand on four heavy faired tubes, as L 33's; the tail's wires are 2 cm; blades broader;
+radiators smaller. **Dropped** from that look: cars of two tones (sun and the hull's shade), the hull's steps of brightness
+(flat facets), the default's khaki (Jay's and the Orchestrator's tone), no gun on the platform (the game draws it).
+`check_g_aces` is to be run without `CK_FORK=no`.
+
 **Tried, and no good:**
 - `box(mesh, 'metal', ...)`: only `cylinder()` maps 'metal'; a box gets a material that doesn't exist and draws near white.
 - A `.mat` alone for a material that shares a picture (`hull_lower`): acmaps writes flat maps; copy `_norm`/`_spec` too.
