@@ -26,9 +26,9 @@ PLAIN = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..
 # Where an authored map gives the relief, the paint's own detail would only double it; on the wings,
 # it would raise the ribs' painted lines into crisp seams over their ridges.
 # Aluminium dope fills the cloth: the photographs (photos/nieuport-17/sources.md) show a smooth silver skin with no
-# weave to see, so a third of the linen's.
-CLASSES = dict(CLASSES, ribbed=dict(CLASSES['ribbed'], detail=0.0, weave=0.008, tint_weave=0.006),
-               fabric=dict(CLASSES['fabric'], detail=0.0, weave=0.008, tint_weave=0.006))
+# weave to see, so a fifth of the linen's.
+CLASSES = dict(CLASSES, ribbed=dict(CLASSES['ribbed'], detail=0.0, weave=0.005, tint_weave=0.003),
+               fabric=dict(CLASSES['fabric'], detail=0.0, weave=0.005, tint_weave=0.003))
 
 # The wings' ribs at RIDGE's strength of 8 drew as broad dark bands along every rib in a low sun; the Zhukovsky and the
 # Fantasy of Flight machines show them from above as thin, faint lines.

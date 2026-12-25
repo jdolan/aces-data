@@ -1,35 +1,35 @@
 {
  "ali": {
   "baracca": {
-   "gloss_median": 15.7,
-   "spec_mean": 0.108
+   "gloss_median": 15.9,
+   "spec_mean": 0.109
   },
   "classes": {
    "linen": 0.5861
   },
   "default": {
-   "gloss_median": 15.7,
-   "spec_mean": 0.108
+   "gloss_median": 15.9,
+   "spec_mean": 0.109
   },
   "french": {
-   "gloss_median": 15.7,
-   "spec_mean": 0.108
+   "gloss_median": 15.9,
+   "spec_mean": 0.109
   },
   "italian": {
-   "gloss_median": 15.7,
-   "spec_mean": 0.108
+   "gloss_median": 15.9,
+   "spec_mean": 0.109
   },
   "nungesser": {
-   "gloss_median": 15.7,
-   "spec_mean": 0.108
+   "gloss_median": 15.9,
+   "spec_mean": 0.109
   },
   "rfc": {
-   "gloss_median": 15.7,
-   "spec_mean": 0.108
+   "gloss_median": 15.9,
+   "spec_mean": 0.109
   },
   "rfc2": {
-   "gloss_median": 15.7,
-   "spec_mean": 0.108
+   "gloss_median": 15.9,
+   "spec_mean": 0.109
   },
   "specularity": 1.5
  },
@@ -38,8 +38,8 @@
    "leather": 1.0
   },
   "default": {
-   "gloss_median": 21.7,
-   "spec_mean": 0.147
+   "gloss_median": 22.0,
+   "spec_mean": 0.149
   },
   "specularity": 1.25
  },
@@ -50,15 +50,15 @@
    "wood": 0.6476
   },
   "default": {
-   "gloss_median": 22.1,
-   "spec_mean": 0.14
+   "gloss_median": 22.3,
+   "spec_mean": 0.141
   },
   "specularity": 3.25
  },
  "fuso": {
   "baracca": {
-   "gloss_median": 16.1,
-   "spec_mean": 0.202
+   "gloss_median": 16.2,
+   "spec_mean": 0.204
   },
   "classes": {
    "aluminium": 0.0906,
@@ -66,28 +66,28 @@
    "paint": 0.0082
   },
   "default": {
-   "gloss_median": 16.1,
-   "spec_mean": 0.202
+   "gloss_median": 16.2,
+   "spec_mean": 0.204
   },
   "french": {
-   "gloss_median": 16.1,
-   "spec_mean": 0.202
+   "gloss_median": 16.2,
+   "spec_mean": 0.204
   },
   "italian": {
-   "gloss_median": 16.1,
-   "spec_mean": 0.202
+   "gloss_median": 16.2,
+   "spec_mean": 0.204
   },
   "nungesser": {
-   "gloss_median": 16.1,
-   "spec_mean": 0.202
+   "gloss_median": 16.2,
+   "spec_mean": 0.204
   },
   "rfc": {
-   "gloss_median": 16.1,
-   "spec_mean": 0.202
+   "gloss_median": 16.2,
+   "spec_mean": 0.204
   },
   "rfc2": {
-   "gloss_median": 16.1,
-   "spec_mean": 0.202
+   "gloss_median": 16.2,
+   "spec_mean": 0.204
   },
   "specularity": 2.5
  }

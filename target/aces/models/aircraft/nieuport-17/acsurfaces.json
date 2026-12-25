@@ -122,19 +122,19 @@
     "fabric": {
      "spec_mean": 0.18,
      "texels": 17790,
-     "tilt_mean": 0.23,
-     "tilt_p95": 0.49
+     "tilt_mean": 0.14,
+     "tilt_p95": 0.3
     },
     "ribbed": {
      "spec_mean": 0.179,
      "texels": 2252351,
-     "tilt_mean": 2.53,
-     "tilt_p95": 7.98
+     "tilt_mean": 2.5,
+     "tilt_p95": 8.0
     }
    },
    "diffuse": {
     "source": "/Users/jdolan/Coding/polish-nieuport-17/scripts/aces/surfaces/../../../build/aircraft/nieuport-17/ALI.png",
-    "tint_spread": 0.0059
+    "tint_spread": 0.003
    },
    "source": "objects/ALI.png"
   },
@@ -186,8 +186,8 @@
     "fabric": {
      "spec_mean": 0.18,
      "texels": 1164118,
-     "tilt_mean": 0.65,
-     "tilt_p95": 0.91
+     "tilt_mean": 0.61,
+     "tilt_p95": 0.72
     },
     "metal": {
      "spec_mean": 0.548,
@@ -198,13 +198,13 @@
     "ribbed": {
      "spec_mean": 0.173,
      "texels": 82996,
-     "tilt_mean": 0.76,
-     "tilt_p95": 1.67
+     "tilt_mean": 0.72,
+     "tilt_p95": 1.61
     }
    },
    "diffuse": {
     "source": "/Users/jdolan/Coding/polish-nieuport-17/scripts/aces/surfaces/../../../build/aircraft/nieuport-17/FUSO.png",
-    "tint_spread": 0.0059
+    "tint_spread": 0.0029
    },
    "source": "objects/FUSO.png"
   },
