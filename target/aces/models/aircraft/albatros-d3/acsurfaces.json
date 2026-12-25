@@ -60,6 +60,11 @@
    "roughness": 2,
    "specularity": 1.5
   },
+  "int-wood-richthofen": {
+   "hardness": 2.0,
+   "roughness": 2,
+   "specularity": 1.5
+  },
   "int-wood_glass": {
    "hardness": 3.0,
    "roughness": 0.0,
@@ -178,8 +183,8 @@
     "ribbed": {
      "spec_mean": 0.177,
      "texels": 2291548,
-     "tilt_mean": 5.14,
-     "tilt_p95": 15.76
+     "tilt_mean": 2.87,
+     "tilt_p95": 8.13
     }
    },
    "diffuse": {
