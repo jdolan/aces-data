@@ -73,9 +73,14 @@ def engine(P, N, Q):
     return Q['lo'][:, 0] > 1.25
 
 
+def axle(P):
+    """How far a point of a wheel is from its axle."""
+    return np.hypot(P['x'] - 2.19986, P['y'] + 1.136285)
+
+
 def tyre(P, N):
     """The tyres, tread and walls: what of a wheel is further than the cover's rim from its axle."""
-    return np.hypot(P['x'] - 2.19986, P['y'] + 1.136285) > 0.282
+    return axle(P) > 0.282
 
 
 SKINS = {
@@ -99,7 +104,7 @@ SKINS = {
                ('cockpit and fuselage inside', None, 'interior')]),
     'wheels': dict(
         source='objects/wheels.png', material='aircraft/albatros-d5/wheels',
-        parts=[('tyres', tyre, 'tyre'), ('covers', None, 'fabric')]),
+        parts=[('tyres', tyre, 'tyre'), ('hubs', lambda P, N: axle(P) < 0.06, 'metal'), ('covers', None, 'fabric')]),
     'propeller': dict(source='../../prop/prop.png', material='aircraft/albatros-d5/propeller',
                       parts=[('propeller', None, 'prop')]),
 }
