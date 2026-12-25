@@ -76,11 +76,11 @@
    "paint": 0.0284
   },
   "default": {
-   "gloss_median": 14.7,
+   "gloss_median": 14.6,
    "spec_mean": 0.109
   },
   "mccudden": {
-   "gloss_median": 14.7,
+   "gloss_median": 14.6,
    "spec_mean": 0.109
   },
   "specularity": 2.25

@@ -80,9 +80,10 @@ def write():
     fine, broad = noise(shape, 1.0, 1919), noise(shape, 30, 1920)
     computed('enamel', flat((27.0, 26.0, 24.0), 1 + 0.03 * fine + 0.1 * broad), 0.05 * fine,
              52 * (1 + 0.1 * broad), 205)
-    broad = noise(shape, 8, 1926)
-    computed('brass', flat((104.0, 78.0, 38.0), 1 + 0.12 * broad), 0.05 * fine,
-             flat((110.0, 90.0, 52.0), 1 + 0.12 * broad), 200)
+    # a fine polish, with no relief and only a faint cloud: any more reads as beaten, lumpy metal close up
+    cloud, broad = noise(shape, 30, 1928), noise(shape, 8, 1926)           # broad: the tyres', below
+    computed('brass', flat((96.0, 77.0, 46.0), 1 + 0.025 * cloud), np.zeros(shape),
+             flat((102.0, 88.0, 58.0), 1 + 0.025 * cloud), 200)
     # black, a little clouded, with no relief: any relief read as lumps in the sun, and a warm black as brown
     computed('rubber', flat((27.0, 27.0, 28.0), 1 + 0.03 * broad), np.zeros(shape), 16 + 0 * broad, 60)
     # the radiator's core: a whole number of cells each way, so that it repeats without a seam

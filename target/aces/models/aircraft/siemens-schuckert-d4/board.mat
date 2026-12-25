@@ -1,0 +1,6 @@
+{
+	diffusemap aircraft/siemens-schuckert-d4/board
+	roughness 1
+	hardness 1.5
+	specularity 2
+}

@@ -57,7 +57,7 @@ PAINT = (1.0, 1.0, 1.5)
 LINEN = (1.0, 1.0, 1.5)
 # the paint's colour and the wheel covers': photos/airco-dh2/sources.md says which photographs settled them
 GREY = (104.0, 108.0, 108.0)
-CLOTH = (88.0, 82.0, 52.0)
+CLOTH = (196.0, 184.0, 152.0)               # linen: the Omaka machine's inner covers; a flight's red is a marking
 WIRES = ('cable', 'liaison')
 
 
@@ -182,7 +182,7 @@ LAY = {
     'structure': lay_structure,
     'wheel': lay_wheel,
     'propeller': lay_propeller,
-    'skid': lambda q: aeg.lay_tile(q, SPRUCE, GRAIN),
+    'skid': lambda q: aeg.lay_tile(q, M + 'skid', GRAIN),
     'wires': lambda q: aeg.lay_tile(q, BLUED),
     'gun': lambda q: aeg.lay_tile(q, BLUED),
     'rack': lay_rack,
@@ -222,6 +222,68 @@ def edges(path, at):
 
 # ---- this aircraft's own pictures
 
+def smooth(path, picks):
+    """Rounds what was modelled as a few flat sides: each corner of the chosen faces takes the average of the normals
+    of the chosen faces that meet at it, so that a tyre and a boom shade round. `picks` maps a material to a test on a
+    piece's corners (the faces that share corners); a piece that passes is smoothed. Run again, it writes the same."""
+    lines = open(path).read().split('\n')
+    v, vn, made = [], [], []
+    last = 0
+    for i, s in enumerate(lines):
+        if s.startswith('v '):
+            v.append([float(a) for a in s.split()[1:4]])
+        elif s.startswith('vn '):
+            vn.append(s)
+            last = i
+    v = np.array(v)
+    have = {s: k for k, s in enumerate(vn)}
+    faces, material = [], None
+    for i, s in enumerate(lines):
+        if s.startswith('usemtl '):
+            material = s.split()[1]
+        elif s.startswith('f ') and material in picks:
+            faces.append((i, material, [[int(a) - 1 for a in c.split('/')] for c in s.split()[1:]]))
+    if not faces:
+        return 0
+    normals = np.array([[float(a) for a in s.split()[1:4]] for s in vn])
+    chosen = []
+    for name, test in picks.items():
+        mine = [f for f in faces if f[1] == name]
+        if not mine:
+            continue
+        places = [v[[c[0] for c in f[2]]] for f in mine]
+        for part in aeg.pieces(places):
+            if test(np.concatenate([places[i] for i in part])):
+                chosen += [mine[i] for i in part]
+    key = lambda i: tuple(np.round(v[i], 4))
+    total = collections.defaultdict(lambda: np.zeros(3))
+    area = {}
+    for i, _, face in chosen:
+        p = v[[c[0] for c in face]]
+        n = np.cross(p[1] - p[0], p[2] - p[0])
+        if n @ normals[[c[2] for c in face]].mean(0) < 0:
+            n = -n
+        area[i] = n
+        for c in face:
+            total[key(c[0])] += n
+    out = list(lines)
+    fresh = []
+    for i, _, face in chosen:
+        corners = []
+        for c in face:
+            n = total[key(c[0])]
+            text = 'vn %.5f %.5f %.5f' % tuple(n / max(np.linalg.norm(n), 1e-12))
+            if text not in have:
+                have[text] = len(vn) + len(fresh)
+                fresh.append(text)
+            corners.append('%d/%d/%d' % (c[0] + 1, c[1] + 1, have[text] + 1))
+        out[i] = 'f ' + ' '.join(corners)
+    out[last + 1:last + 1] = fresh
+    if out != lines:
+        open(path, 'w').write('\n'.join(out))
+    return len(chosen)
+
+
 def paint():
     """The grey paint of the booms and the undercarriage: one even colour, broad faint clouding, no relief, so
     that a thin member shows its shape by the light alone."""
@@ -231,8 +293,22 @@ def paint():
     write_material(FOLDER, M, 'paint', colour, np.zeros((size, size)), np.full((size, size, 3), 36.0), 110, PAINT)
 
 
+def skid():
+    """The tail skid's varnish: the shared spruce, darkened and browned, the replicas' skids (NX292EM, 5964) being
+    stained a deep brown and not the pale honey of their struts. The relief and shine are the spruce's own."""
+    from PIL import Image
+    spruce = os.path.join(FOLDER, '..', '..', 'woods', 'spruce.jpg')
+    a = np.asarray(Image.open(spruce).convert('RGB'), float) * (0.50, 0.40, 0.34)
+    Image.fromarray(np.clip(a + 0.5, 0, 255).astype(np.uint8)).save(os.path.join(FOLDER, 'skid.jpg'), quality=92)
+    text = '{\n\tdiffusemap aircraft/airco-dh2/skid\n\troughness 1.25\n\thardness 1\n\tspecularity 3.25\n' \
+           '\tnormalmap woods/spruce_norm\n\tspecularmap woods/spruce_spec\n}\n'
+    path = os.path.join(FOLDER, 'skid.mat')
+    if not os.path.exists(path) or open(path).read() != text:
+        open(path, 'w').write(text)
+
+
 def cover():
-    """The wheel covers' doped fabric, 60 cm across: plain, a faint weave, a little dust toward the rim."""
+    """The wheel covers' linen, 60 cm across: plain, a faint weave, the spokes barely showing, a little dust toward the rim."""
     size = 512
     y, x = (np.mgrid[0:size, 0:size] + 0.5) / size - 0.5
     radius = np.hypot(x, y) / 0.5
@@ -242,7 +318,7 @@ def cover():
     # to the rim, the cloth a little hollow between; a plate at the hub and a seam by the rim
     angle = np.arctan2(y, x)
     spoke = np.cos(angle * 16) ** 8 * np.clip((radius - 0.12) / 0.1, 0, 1) * np.clip((0.95 - radius) / 0.1, 0, 1)
-    tone *= 1 + 0.035 * spoke
+    tone *= 1 + 0.012 * spoke
     tone *= 1 - 0.12 * np.exp(-((radius - 0.9) / 0.012) ** 2) - 0.25 * (radius < 0.1) - 0.2 * np.exp(-((radius - 0.1) / 0.01) ** 2)
     write_material(FOLDER, M, 'cover', np.array(CLOTH) * tone[..., None], 0.05 * weave + 0.5 * spoke,
                    np.full((size, size, 3), 28.0), 60, LINEN)
@@ -301,7 +377,10 @@ def main():
     for path in sorted(glob.glob(os.path.join(FOLDER, '*.obj'))):
         total.update(move(path, at))
         total['edge'] += edges(path, at)
+        smooth(path, {RUBBER: lambda points: True,
+                      M + 'paint': lambda points: np.ptp(points[:, X]) > 1.2})      # the tyres, and the tail booms
     paint()
+    skid()
     cover()
     propeller()
     print(', '.join('%d %s faces' % (n, what) for what, n in sorted(total.items()) if n) or 'the parts have their materials')

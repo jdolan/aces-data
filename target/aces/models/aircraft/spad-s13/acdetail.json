@@ -6,24 +6,24 @@
    "steel": 0.002
   },
   "default": {
-   "gloss_median": 14.4,
-   "spec_mean": 0.116
+   "gloss_median": 15.1,
+   "spec_mean": 0.12
   },
   "fonck": {
-   "gloss_median": 14.4,
-   "spec_mean": 0.116
+   "gloss_median": 15.1,
+   "spec_mean": 0.12
   },
   "guynemer": {
-   "gloss_median": 14.4,
-   "spec_mean": 0.116
+   "gloss_median": 15.1,
+   "spec_mean": 0.12
   },
   "luke": {
-   "gloss_median": 14.4,
-   "spec_mean": 0.116
+   "gloss_median": 15.1,
+   "spec_mean": 0.12
   },
   "rickenbacker": {
-   "gloss_median": 14.4,
-   "spec_mean": 0.116
+   "gloss_median": 15.1,
+   "spec_mean": 0.12
   },
   "specularity": 3.25
  },
@@ -32,8 +32,8 @@
    "leather": 1.0
   },
   "default": {
-   "gloss_median": 20.0,
-   "spec_mean": 0.139
+   "gloss_median": 21.1,
+   "spec_mean": 0.144
   },
   "specularity": 1.25
  },
@@ -43,8 +43,8 @@
    "wood": 0.1842
   },
   "default": {
-   "gloss_median": 21.1,
-   "spec_mean": 0.135
+   "gloss_median": 21.5,
+   "spec_mean": 0.138
   },
   "specularity": 3.0
  },
@@ -58,24 +58,24 @@
    "rubber": 0.0193
   },
   "default": {
-   "gloss_median": 15.4,
-   "spec_mean": 0.167
+   "gloss_median": 15.6,
+   "spec_mean": 0.171
   },
   "fonck": {
-   "gloss_median": 15.4,
-   "spec_mean": 0.167
+   "gloss_median": 15.6,
+   "spec_mean": 0.171
   },
   "guynemer": {
-   "gloss_median": 15.4,
-   "spec_mean": 0.167
+   "gloss_median": 15.6,
+   "spec_mean": 0.171
   },
   "luke": {
-   "gloss_median": 15.4,
-   "spec_mean": 0.167
+   "gloss_median": 15.6,
+   "spec_mean": 0.171
   },
   "rickenbacker": {
-   "gloss_median": 15.4,
-   "spec_mean": 0.167
+   "gloss_median": 15.6,
+   "spec_mean": 0.171
   },
   "specularity": 3.25
  },
@@ -84,8 +84,8 @@
    "lacquer": 1.0
   },
   "default": {
-   "gloss_median": 310.6,
-   "spec_mean": 0.406
+   "gloss_median": 314.8,
+   "spec_mean": 0.411
   },
   "specularity": 3.25
  },
@@ -94,8 +94,8 @@
    "linen": 0.6029
   },
   "default": {
-   "gloss_median": 14.5,
-   "spec_mean": 0.1
+   "gloss_median": 15.1,
+   "spec_mean": 0.103
   },
   "specularity": 1.25
  }
