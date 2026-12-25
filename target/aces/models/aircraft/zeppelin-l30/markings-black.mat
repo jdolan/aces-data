@@ -1,0 +1,6 @@
+{
+	diffusemap aircraft/zeppelin-l30/markings-black
+	roughness 1
+	hardness 1.5
+	specularity 0.6
+}

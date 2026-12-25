@@ -991,10 +991,11 @@ def write_normal(sx, sy, path):
 def write_spec(spec, alpha, path):
     """The specular map: rgb its color, alpha its gloss, in steps of 2/255 that compress better
     than the noise of a finer step would show."""
-    rgb = np.round(np.clip(spec, 0, 1) * 127.5).astype(np.uint8) * 2
-    a = np.round(np.clip(alpha, 0, 1) * 127.5).astype(np.uint8) * 2
-    rgb = np.where(rgb == 254, 255, rgb).astype(np.uint8)
-    a = np.where(a == 254, 255, a).astype(np.uint8)
+    # in 16 bits: at 1 the step rounds to 128, whose double a byte wraps to 0, a hole in the brightest shine
+    rgb = np.round(np.clip(spec, 0, 1) * 127.5).astype(np.uint16) * 2
+    a = np.round(np.clip(alpha, 0, 1) * 127.5).astype(np.uint16) * 2
+    rgb = np.where(rgb >= 254, 255, rgb).astype(np.uint8)
+    a = np.where(a >= 254, 255, a).astype(np.uint8)
     Image.fromarray(np.dstack([rgb, a]), 'RGBA').save(path, optimize=True)
     jpg = os.path.splitext(path)[0] + '.jpg'
     if os.path.exists(jpg):
