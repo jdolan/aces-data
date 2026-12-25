@@ -25,6 +25,12 @@ UP = os.path.join(SOURCES, 'albatros-d1', 'up')
 SHEETS = ('albd2_F', '460-16F', '1782-16F', '1773-16F', '910-16F')
 VARNISH = (0.94, 1.05, 0.72)        # the wood: (152, 91, 55) to about (143, 96, 40), amber toward the honey of the D.II
 METAL = 0.74                        # the grey-green: the spinner's (129, 131, 108) to about (95, 97, 80)
+EVEN = 0.75                         # how far the plywood's broad stains are evened out, 0 to 1
+# the nose on the sheet, in the upscale's 2048 texels from its top left: the cowl's top panels, the ring behind the
+# spinner at the fuselage's forward end, and the spinner
+NOSE = ((1500, 1000, 2048, 1125), (1500, 1295, 2048, 1420), (1930, 640, 2048, 1800), (1760, 0, 2048, 300))
+# the cockpit's opening and its rim, whose dark leather is no stain
+RIM = (1140, 1040, 1420, 1350)
 # the default's crosses with their white fields, in the upscale's 2048 texels from its top left: the fuselage's two,
 # and the two on the fin and rudder
 CROSSES = ((578, 818, 778, 1020), (578, 1374, 778, 1573), (52, 1086, 272, 1301), (280, 1714, 497, 1930))
@@ -44,6 +50,48 @@ def bare(rgb):
     return np.round(out).astype(np.uint8)
 
 
+def low(img, mask, sigma):
+    """An image's broad tone within a mask: its blur, counting the mask's texels alone."""
+    weight = np.maximum(ndimage.gaussian_filter(mask, sigma), 1e-4)
+    if img.ndim == 2:
+        return ndimage.gaussian_filter(img * mask, sigma) / weight
+    return np.dstack([ndimage.gaussian_filter(img[..., c] * mask, sigma) / weight for c in range(img.shape[-1])])
+
+
+def clean(img, wood, metal):
+    """Clean panels under clear varnish, and smooth paint on the nose, as the flying D.II's are (photos/albatros-d1,
+    tval-d2-zk-jnb-cavit-51008317136.jpg). The source paints dark stains about the plywood's fittings and brown grime
+    forward, and a blotched, scratched cowl: the wood's broad tone is evened, its figure and its seams kept; the
+    grey-green of the nose (NOSE) becomes one even coat, which keeps only its fine dark detail, the rivets, the
+    seams and the latches' outlines."""
+    lum = img.mean(-1)
+    r, g, b = img[..., 0], img[..., 1], img[..., 2]
+    # stained wood too: orange by its proportions, however dark
+    brown = ramp((r - b) / np.maximum(r, 1e-3), 0.25, 0.4) * ramp((r - g) / np.maximum(r, 1e-3), 0.08, 0.16) \
+        * ramp(lum, 0.06, 0.12) * (1 - metal)
+    brown = np.maximum(wood, ndimage.gaussian_filter(brown, 1.0))
+    x0, y0, x1, y1 = RIM
+    brown[y0:y1, x0:x1] = 0
+    # each channel on its own, so that a grey stain takes the wood's colour as well as its tone
+    tone = low(img, brown, 30)
+    level = np.median(img[wood > 0.9], axis=0)
+    gain = np.clip(level[None, None] / np.maximum(tone, 1e-3), 0.85, 2.6) ** EVEN
+    out = img * (1 + (gain - 1) * brown[..., None])
+    nose = np.zeros(lum.shape, np.float32)
+    for x0, y0, x1, y1 in NOSE:
+        nose[y0:y1, x0:x1] = 1
+    # on the nose the paint's dark blotches and painted shadows are the coat as well
+    sat = (img.max(-1) - img.min(-1)) / np.maximum(img.max(-1), 1e-6)
+    paint = (1 - ramp(sat, 0.22, 0.32)) * ramp(lum, 0.13, 0.2) * (1 - ramp(lum, 0.62, 0.74)) * (1 - wood)
+    metal = np.maximum(metal, ndimage.gaussian_filter(paint, 1.0))
+    nose = ndimage.gaussian_filter(nose, 2) * metal
+    coat = np.median(out[(metal > 0.9) & (nose > 0.9)], axis=0)
+    fine = out - low(out, np.maximum(metal, 1e-3), 4)
+    fine = np.where(fine > 0, 0.25 * fine, 1.3 * fine)           # pale scratches go, dark lines are crisper
+    flat = coat[None, None] + fine
+    return out * (1 - nose[..., None]) + flat * nose[..., None]
+
+
 def ramp(x, a, b):
     return np.clip((x - a) / (b - a), 0, 1)
 
@@ -61,6 +109,7 @@ for name in SHEETS:
     metal = (1 - ramp(sat, 0.18, 0.26)) * ramp(g - b, -0.01, 0.02) * ramp(lum, 0.25, 0.35) * (1 - ramp(lum, 0.62, 0.74))
     metal = ndimage.gaussian_filter(metal, 1.0)[..., None] * (1 - wood)
     out = out * (1 - metal) + out * METAL * metal
+    out = clean(out, wood[..., 0], metal[..., 0])
     out = np.round(np.clip(out, 0, 1) * 255).astype(np.uint8)
     Image.fromarray(out).save(os.path.join(UP, name + '_varnished.png'))
     if name == SHEETS[0]:
