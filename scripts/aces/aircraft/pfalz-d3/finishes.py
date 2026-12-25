@@ -61,6 +61,8 @@ def kind(name, material, faces, lo, hi):
         return RUBBER if n > 1000 else STEEL if n < 100 else None
     if name == 'propeller-hub.obj':
         return COWL
+    if name in ('rudder-2.obj', 'elevator-2.obj', 'elevator-3.obj'):
+        return SPRUCE                                                   # the sternpost and the elevators' frames, in wood
     if name.startswith(('elevator', 'rudder')):
         return STEEL if long < 0.12 else None
     if name == 'tail.obj':
