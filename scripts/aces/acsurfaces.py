@@ -865,8 +865,8 @@ def build_skin(recipe, name, directory, faces, record):
     if marks:
         rgb = marks(rgb)
     lum = luminance(rgb)
-    pos, _, mpp, used_by = am.places(directory, skin_faces(faces, spec),
-                                     [spec['material']] + spec.get('aliases', []), w, h)
+    pos, nrm, mpp, used_by = am.places(directory, skin_faces(faces, spec),
+                                       [spec['material']] + spec.get('aliases', []), w, h)
     geom = dict(pos=pos, mpp=mpp, count=used_by)
     print('%s: %dx%d, from %s' % (name, w, h, spec['source']))
 
@@ -893,6 +893,14 @@ def build_skin(recipe, name, directory, faces, record):
             m = skin.mask(cls)
             sx += ax * a['strength'] * m
             sy += ay * a['strength'] * m
+
+    if spec.get('relief'):
+        # What the model lacks and its paint does not show, such as panels and lacing: the recipe's own function of
+        # each texel's place and normal, in metres of height.
+        hgt = np.where(used, spec['relief'](pos, nrm, used), 0.0).astype(np.float32)
+        rx, ry = height_slopes(hgt, used, steady_mpp(mpp, used), recipe.ROUGHNESS)
+        sx += rx
+        sy += ry
 
     sets = []
     rough = drawn_roughness(recipe, directory, spec['material'])

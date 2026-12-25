@@ -11,6 +11,9 @@ Do NOT `git checkout main -- *.obj` to get un-split OBJs: main's are split alrea
 commit 08c40344. finishes.py and board.py are safe to run again on split OBJs ("the parts have their materials",
 "has its board"); board.py must come after finishes.py. The livery is built by acdetail.py from liveries/airco-dh2.py.
 
+**The drum racks** beside the cockpit are on gun steel, as their drums: their only walls are the flanged ends, which read white
+in the grey paint (Jay).
+
 **Left to do, worst first:**
 0. The altimeter sits low and central (board.py's DIALS), partly behind the Lewis's mount in the pilot's view; the wall is
    too narrow (0.3 across) for three dials level beside the notch. A wider wall, or a smaller dial, would cure it.

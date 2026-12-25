@@ -75,14 +75,14 @@
     "fabric": {
      "spec_mean": 0.179,
      "texels": 1393187,
-     "tilt_mean": 0.16,
-     "tilt_p95": 0.32
+     "tilt_mean": 1.61,
+     "tilt_p95": 13.68
     },
     "ribbed": {
      "spec_mean": 0.179,
      "texels": 833527,
-     "tilt_mean": 0.16,
-     "tilt_p95": 0.32
+     "tilt_mean": 0.63,
+     "tilt_p95": 0.43
     }
    },
    "source": "fuselage.jpg"

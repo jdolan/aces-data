@@ -221,6 +221,7 @@ propellers, skids and wheel covers; copy from another aircraft's folder what hol
 | An mgg8 aircraft (struts and wires in one `fittings` skin) | `sopwith-snipe/finishes.py`, `sopwith-strutter/metals.py` + `seams.py`, `sopwith-dolphin/finishes.py` + `paint.py`, `sopwith-pup/finishes.py` + `pc10.py`; `mgg8.py`, `aeg-g4/spec.py` |
 | Coarse source paint painted afresh by place; a night finish | `staaken-r6/night.py`, `aeg-g4/night.py` |
 | A surface too large for any sheet; markings on a tiled hull | `zeppelin-l30/convert.py` (`atlas_uv`, `markings_skin`) |
+| Flat sides: panel lines, hatches, lacing and frames, drawn by place | a skin's `relief=` in `surfaces/halberstadt-d3.py` |
 | Parts that share the fabric's material; shared metals | `materials.py --assign`; `albatros-b2/shared.py`, `finishes.py` |
 | Wooden struts from a few texels | `rewood.py` with a table of your own (`caudron-g3/struts.py`, `gotha-g5/struts.py`); own spruce: `sopwith-dolphin/finishes.py` `spruce` |
 | A propeller | `acpainters.py` `propeller(paths, woods)`, or your own as `albatros-c3/finishes.py` has; blades laid flat: `albatros-b2/propeller.py` |

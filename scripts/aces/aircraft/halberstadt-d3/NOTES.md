@@ -11,6 +11,8 @@
   Everything in the aircraft's target folder is made by it; nothing is hand-edited and nothing must be kept back. Do
   not run a single step alone after it but acocclusion last: whatever writes an OBJ again drops the occlusion. Do not
   edit a recipe while it runs (it failed twice so). The rebuild-twice proof was never run by me (skipped that night).
+- **The fuselage's relief** (Jay: flat) is drawn by place: `fuselage_relief` in surfaces/halberstadt-d3.py, after the
+  photographs period-40 and period-01 (plywood, hatches, nails, the laced seam at SEAM_X, longerons and frames aft).
 - **Left to do**, worst first:
   2. Gun breech flat black: the shared `materials/gunsteel`. Stays, by the Orchestrator's word.
   3. Exhaust runs aft along the side where most photographs show a vertical stack: the model's shape. Stays.
