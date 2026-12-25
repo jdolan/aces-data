@@ -12,7 +12,7 @@ PATCHES = 6
 # grime's streaks as fans in its sheen: a varnished machine shows a broad, even satin (photos/albatros-d1).
 WEAR = 0.3
 SCRATCHES = 0.4
-GRIME = 0.5
+GRIME = 0.2
 
 SKINS = {
     # The plywood is classed wood, not lacquer: lacquer's sharp sheen glinted white on every grain of the relief along

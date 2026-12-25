@@ -31,9 +31,7 @@ EVEN = 0.75                         # how far the plywood's broad stains are eve
 NOSE = ((1500, 1000, 2048, 1125), (1500, 1295, 2048, 1420), (1930, 640, 2048, 1800), (1760, 0, 2048, 300))
 # the two wheels on the sheet
 WHEELS = (0, 230, 540, 512)
-# clean plywood on the default's sheet, aft of the cockpit; the plywood ahead of the louvre on either side; and the
-# fuselage's islands, above the skid
-PLAIN = (830, 820, 1100, 1000)
+# the plywood ahead of the louvre on either side; and the fuselage's islands, above the skid
 FORWARD = ((1655, 640, 1960, 1005), (1655, 1395, 1960, 1765))
 FUSELAGE = (0, 735, 1960, 1790)
 # the plywood's panel seams, as the source has them: rings about the fuselage (columns of the sheet), and those along
@@ -112,10 +110,31 @@ def clean(img, wood, metal):
     return out
 
 
+def figure(size):
+    """Birch plywood's figure over the whole sheet, as a share of its tone: long flowing bands, as a rotary-cut
+    veneer shows them, fine streaks along the grain, and pores; each panel between two rings of seams a sheet of
+    its own, with its own bands and a tone of its own. The grain runs along the fuselage, the sheet's columns."""
+    rng = np.random.default_rng(1916)
+    unit = lambda a: (a - a.mean()) / max(a.std(), 1e-9)
+    yy = np.arange(size, dtype=np.float32)[:, None]
+    warp = unit(ndimage.gaussian_filter(rng.standard_normal((size, size)).astype(np.float32), (50, 150)))
+    wide = unit(ndimage.gaussian_filter(rng.standard_normal((size, size)).astype(np.float32), (120, 300)))
+    streak = unit(ndimage.gaussian_filter(rng.standard_normal((size, size)).astype(np.float32), (1.0, 24)))
+    pores = unit(ndimage.gaussian_filter(rng.standard_normal((size, size)).astype(np.float32), (0.6, 5)))
+    out = np.zeros((size, size), np.float32)
+    edges = (0,) + SEAMS_X + (size,)
+    for x0, x1 in zip(edges, edges[1:]):
+        period, phase, tone = rng.uniform(34, 60), rng.uniform(0, 1), rng.uniform(-0.025, 0.025)
+        bands = np.sin(2 * np.pi * (yy / period + phase + 2.4 * warp[:, x0:x1] + 1.5 * wide[:, x0:x1]))
+        out[:, x0:x1] = 0.028 * bands + tone
+    return out + 0.022 * streak + 0.012 * pores
+
+
 def ramp(x, a, b):
     return np.clip((x - a) / (b - a), 0, 1)
 
 
+FIGURE = figure(2048)
 for name in SHEETS:
     img = np.asarray(Image.open(os.path.join(UP, name + '.png')).convert('RGB'), np.float32) / 255
     r, g, b = img[..., 0], img[..., 1], img[..., 2]
@@ -134,24 +153,13 @@ for name in SHEETS:
     metal = ndimage.gaussian_filter(metal, 1.0)[..., None] * (1 - wood)
     out = out * (1 - metal) + out * METAL * metal
     out = clean(out, wood[..., 0], metal[..., 0])
-    if name == SHEETS[0]:
-        x0, y0, x1, y1 = PLAIN
-        block = out[y0:y1, x0:x1]
-        block = np.concatenate([block, block[:, ::-1]], 1)
-        block = np.concatenate([block, block[::-1]], 0)
-        TILE = np.tile(block, (out.shape[0] // block.shape[0] + 1, out.shape[1] // block.shape[1] + 1, 1))
-        TILE = TILE[:out.shape[0], :out.shape[1]]
     if wood.mean() > 0.2:
-        # The plywood drawn afresh, as the Albatros D.Va's is, rather than the source's mended: one amber, the fine
-        # figure of the default's clean wood (what a blur of 6 texels leaves of it, mirrored and tiled), and thin
-        # panel seams where the source has them. What is not wood stays: fittings, crosses, a livery's bands. On
+        # The plywood drawn afresh, as the Albatros D.Va's is, rather than the source's mended: one amber, a figure
+        # that is computed (figure(): no patch of the source, so no knot repeats), and thin panel seams where the
+        # source has them. What is not wood stays: fittings, crosses, a livery's bands. On
         # the default every coloured texel of the fuselage's islands is wood, its stains and smudges too; on a
         # livery, what is wood-coloured, and all that is coloured ahead of the louvre.
         coloured = 1 - ndimage.maximum_filter(((sat < 0.22) | (r - b < 0.07)).astype(np.float32), 5)
-        for x0, y0, x1, y1 in CROSSES:
-            coloured[y0 - 8:y1 + 8, x0 - 8:x1 + 8] = 0
-        for x0, y0, x1, y1 in NOSE[:2]:                         # the guns' trough, well inside the metal
-            coloured[y0 + 12:y1 - 12, x0 + 12:x1] = 0
         over = np.zeros(lum.shape, np.float32)
         if name == SHEETS[0]:
             for x0, y0, x1, y1 in (FUSELAGE, (720, 615, 1960, 735)):       # and its sides' tops, clear of the skid
@@ -161,20 +169,21 @@ for name in SHEETS:
             over = (wood[..., 0] > 0.3).astype(np.float32)
             over = ndimage.minimum_filter(ndimage.maximum_filter(over, 25), 25)
             x0, y0, x1, y1 = FUSELAGE
-            over[:y0] = 0
+            over[:615] = 0
+            over[615:y0, :720] = 0
             over[y1:] = 0
             for x0, y0, x1, y1 in FORWARD:
                 over[y0:y1, x0:x1] = 1
         x0, y0, x1, y1 = RIM                                    # the rim's dark leather stays
         over[y0:y1, x0:x1] *= ndimage.minimum_filter((lum[y0:y1, x0:x1] > 0.22).astype(np.float32), 5)
-        figure = TILE - np.stack([ndimage.gaussian_filter(TILE[..., k], 6) for k in range(3)], -1)
         seams = np.zeros(lum.shape, np.float32)
         for x in SEAMS_X:
             seams[:, x:x + 2] = 1
         for y, x0, x1 in SEAMS_Y:
             seams[y:y + 2, x0:x1] = 1
         seams = ndimage.gaussian_filter(seams, 0.7)[..., None]
-        fresh = (np.array(VARNISH, np.float32) / 255 + figure) * (1 - 0.3 * seams)
+        fresh = np.array(VARNISH, np.float32) / 255 * (1 + FIGURE[..., None] * np.array((0.8, 1.0, 1.5), np.float32))
+        fresh = fresh * (1 - 0.3 * seams)
         over = ndimage.gaussian_filter(over * coloured, 1.5)[..., None]
         out = out * (1 - over) + fresh * over
     out = np.round(np.clip(out, 0, 1) * 255).astype(np.uint8)
