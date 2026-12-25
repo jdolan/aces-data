@@ -10,11 +10,6 @@
    "roughness": 2.0,
    "specularity": 3.25
   },
-  "gun": {
-   "hardness": 2.5,
-   "roughness": 0.0,
-   "specularity": 2.0
-  },
   "tail": {
    "hardness": 1.0,
    "roughness": 2.0,
