@@ -16,8 +16,9 @@ ROUGHNESS = 2.25
 #   rudder, grey tubes, plain fabric wheel covers;
 # - "Fokker E.III 'Eindecker' replica display front close-up.jpg": the cowling's dragged aluminium, the laminated
 #   propeller, the dark gun.
-# So the wing's ridges are drawn at half the fleet's limit, and the rudder takes none.
-RIB_LIMIT = 15.0
+# So the wing's ridges are drawn under the fleet's limit, and the rudder takes none. At 15 they hardly showed in the
+# viewer, where both replicas show every rib as a fine line with the fabric sagging a little between.
+RIB_LIMIT = 24.0
 
 # The source's own relief on the linen is its painted mottle, which the engine drew as stucco on the fuselage's flat
 # sides and as ripples on the rudder: nearly none of it is kept. The weave stays.
@@ -55,9 +56,6 @@ SKINS = {
     'compass': dict(source='Interior/Panel/Instruments/compass/compass.png', material='aircraft/fokker-e3/compass',
                     rules=[(r'/(face|marques)$', 'gauge'), (r'/tour$', 'fittings'), (r'.', 'interior')]),
 }
-
-# The rudder's post samples a strip of metal, which its linen class took: it is steel.
-REGIONS = [dict(skin='texture', rect=(1836, 1092, 1850, 1194), cls='fittings')]
 
 UNIFORM = {k: 0.6 for k in ('alt', 'asi', 'tach', 'turn')}
 
