@@ -191,10 +191,37 @@ def lift_rods():
     open(path, 'w').write('\n'.join(lines))
 
 
+def shrink_lining():
+    """The fuselage has a lining, a shell of the cockpit's atlas just inside the skin, and where the two shells' flat
+    faces differ the lining came through under the belly as a black and white chip. Draw it in by a fortieth, about
+    the fuselage's middle, once: a lining already narrower than 0.44 m a side is left alone."""
+    path = os.path.join(FOLDER, 'pfalz-d3.obj')
+    obj = Obj(path)
+    lining = None
+    for material in (PANEL, SKIN):
+        for group in o400.components(obj, obj.groups.get(material, [])):
+            p = np.array([obj.p[c[0] - 1] for face in group for c in face])
+            if len(group) > 1000 and np.ptp(p[:, 0]) > 5.0 and material == PANEL:
+                lining = (sorted({c[0] for face in group for c in face}), np.abs(p[:, 2]).max())
+    if not lining or lining[1] < 0.44:
+        return
+    wanted, n = set(lining[0]), 0
+    lines = open(path).read().split('\n')
+    for i, line in enumerate(lines):
+        t = line.split()
+        if t and t[0] == 'v':
+            n += 1
+            if n in wanted:
+                t[2], t[3] = '%.5f' % (0.2 + (float(t[2]) - 0.2) * 0.975), '%.5f' % (float(t[3]) * 0.975)
+                lines[i] = ' '.join(t)
+    open(path, 'w').write('\n'.join(lines))
+
+
 def main():
     totals = {}
     centre_hub()
     lift_rods()
+    shrink_lining()
     for path in sorted(glob.glob(os.path.join(FOLDER, '*.obj'))):
         obj = Obj(path)
         name = os.path.basename(path)
