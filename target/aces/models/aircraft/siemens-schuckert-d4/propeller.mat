@@ -1,6 +1,6 @@
 {
 	diffusemap aircraft/siemens-schuckert-d4/propeller
-	roughness 1
+	roughness 2
 	hardness 1
-	specularity 1.5
+	specularity 1.75
 }

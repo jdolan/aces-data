@@ -273,7 +273,8 @@ def smooth_rudder(obj):
         if abs(obj.facing(face)[2]) < 0.5:
             continue
         side = 1.0 if sum(obj.n[c[2] - 1][2] for c in face) > 0 else -1.0
-        flat = obj.normal((0.0, 0.0, side))
+        flat = next((k + 1 for k, n in enumerate(obj.n) if np.allclose(n, (0, 0, side), atol=1e-4)), None) \
+            or obj.normal((0.0, 0.0, side))         # the file's own, if it has one: a second run changes nothing
         if any(c[2] != flat for c in face):
             obj.groups[WINGS][i] = [(v, t, flat) for v, t, _ in face]
             changed += 1
@@ -451,7 +452,7 @@ def paint_wings(objs):
     colour *= (1 + 0.05 * seam)[..., None]
     d = np.abs((np.abs(out) + RIBS / 2) % RIBS - RIBS / 2)
     tape = np.clip((0.011 - d) / 0.0025, 0, 1).astype(np.float32)   # a tape 22 mm wide, its edges crisp
-    colour = colour * (1 - 0.8 * tape)[..., None] + TAPE * (0.8 * tape)[..., None]
+    colour = colour * (1 - 0.5 * tape)[..., None] + TAPE * (0.5 * tape)[..., None]     # half the cloth shows through
     pale = UNDER[None, None] * (1 - 0.05 * ridge(d, 0.010))[..., None]
     soft = ndimage.gaussian_filter(under.astype(np.float32), 1.2)[..., None]
     colour = colour * (1 - soft) + pale * soft
@@ -481,7 +482,7 @@ def paint_wings(objs):
             c = UNDER[None, None] * (1 - 0.05 * ridge(d, 0.010))[..., None]
         else:
             t = np.clip((0.011 - d) / 0.0025, 0, 1)[..., None]
-            c = c * (1 - 0.8 * t) + TAPE * (0.8 * t)
+            c = c * (1 - 0.5 * t) + TAPE * (0.5 * t)
         c = c * (1 + 0.03 * cloud[area] + 0.03 * mottle[area] + 0.03 * weave[area])[..., None]
         ply = plywood(c.shape[:2], x, z, cloud[area], 1931)
         colour[area] = np.where(fabric[..., None], c, ply)
@@ -549,34 +550,61 @@ def paint_hull(objs):
     write_material(FOLDER, M, 'hull', colour, height, np.dstack((shine,) * 3), gloss, (1.0, 1.3, 2.25))
 
 
+PW, PH = 1024, 512                              # the propeller's sheet: a blade's two faces, each a strip from hub to tip
+PROP_LONG, PROP_WIDE = 1.46, 0.40               # a strip, in metres: hub to tip, and across the chord
+
+
+def blades(obj):
+    """The angle of the first of the four blades about the shaft, from the corners at the tips."""
+    q = np.array([obj.p[c[0] - 1] for face in obj.groups.get(PROPELLER, []) for c in face])
+    tips = q[np.hypot(q[:, 1], q[:, 2]) > 1.0]
+    turn = np.arctan2(tips[:, 2], tips[:, 1]) * 4       # the four blades' angles, folded onto one
+    return float(np.arctan2(np.sin(turn).mean(), np.cos(turn).mean()) / 4)
+
+
+def lay_propeller(obj):
+    """Lays each blade out along itself, the four on the same texels: the source's coordinates broke the grain a third
+    of the way out. The face that looks forward takes the upper strip."""
+    first = blades(obj)
+    faces = obj.groups.get(PROPELLER, [])
+    obj.groups[PROPELLER] = []
+    for face in faces:
+        q = np.array([obj.p[c[0] - 1] for c in face])
+        m = q.mean(0)
+        k = np.round((np.arctan2(m[2], m[1]) - first) / (np.pi / 2))
+        angle = first + k * np.pi / 2
+        along = q[:, 1] * np.cos(angle) + q[:, 2] * np.sin(angle)
+        chord = -q[:, 1] * np.sin(angle) + q[:, 2] * np.cos(angle)
+        assert np.abs(chord).max() < PROP_WIDE / 2 and along.max() < PROP_LONG, (np.abs(chord).max(), along.max())
+        strip = 0 if obj.facing(face)[0] >= 0 else 1
+        put(obj, PROPELLER, face, [(max(l, 0) / PROP_LONG * PW, (strip + (c + PROP_WIDE / 2) / PROP_WIDE) * PH / 2)
+                                   for l, c in zip(along, chord)], (PW, PH))
+
+
 def paint_propeller(objs):
-    """The four-bladed propeller in laminated wood: plies through its thickness, the grain along each blade. The
-    blades share texels, so a texel is painted from its distance from the hub and its depth, which they share too."""
-    size = 1024
-    obj = objs['propeller.obj']
-    faces = []
-    for face in obj.groups.get(PROPELLER, []):
-        for k in range(1, len(face) - 1):
-            tri = (face[0], face[k], face[k + 1])
-            faces.append((np.array([obj.t[c[1] - 1] for c in tri]), np.array([obj.p[c[0] - 1] for c in tri]),
-                          np.array([obj.n[c[2] - 1] for c in tri])))
-    pos, _, got = raster(size, size, faces)
-    depth, radius = pos[..., 0], np.hypot(pos[..., 1], pos[..., 2])
-    tile = 1024
-    fibres, rings = noise((tile, tile), (1.5, 40), 1941).astype(np.float32), noise((tile, tile), (3.0, 120), 1942).astype(np.float32)
-    at = (np.round(depth / 0.0004).astype(int) % tile, np.round(radius / 0.002).astype(int) % tile)
-    fibres, rings = fibres[at], rings[at]
-    t = depth / PLY_THICK
+    """The four-bladed propeller in laminated wood: the plies and the grain along each blade, from each texel's place
+    on its strip."""
+    ys, xs = np.mgrid[0:PH, 0:PW]
+    radius = (xs + 0.5) / PW * PROP_LONG
+    fibres = noise((PH, PW), (2.0, 60), 1941).astype(np.float32)
+    rings = noise((PH, PW), (5.0, 160), 1942).astype(np.float32)
+    figure = noise((PH, PW), (22, 120), 1943).astype(np.float32)
+    chord = ((ys % (PH // 2)) + 0.5) / (PH / 2) * PROP_WIDE - PROP_WIDE / 2
+    # the blades are flat slabs here, with no twist to cut the plies in contours: the plies run out along the blade,
+    # wavering, as they do on a carved one seen from ahead
+    t = (chord + 0.012 * figure + 0.02 * radius) / PLY_THICK
     k, f = np.floor(t), t - np.floor(t)
     edge = np.minimum(f, 1 - f)
-    dark, light = np.array((86.0, 53.0, 23.0)), np.array((102.0, 65.0, 30.0))       # honey brown, its plies close in colour
-    colour = np.where((k % 2 == 0)[..., None], dark, light) * (1 + 0.03 * rings + 0.015 * fibres)[..., None]
-    colour *= (1 - 0.15 * np.clip(1 - edge / 0.08, 0, 1))[..., None]
-    root = np.clip((0.16 - radius) / 0.05, 0, 1)[..., None]                           # the boss: plain, where the blades' charts meet
+    dark, light = np.array((80.0, 49.0, 22.0)), np.array((106.0, 68.0, 31.0))         # honey brown (omaka-01.jpg)
+    mix = np.clip((edge - 0.02) / 0.06, 0, 1)
+    ply = np.where((k % 2 == 0)[..., None], dark, light)
+    colour = ply * (1 + 0.06 * rings + 0.03 * fibres + 0.05 * figure)[..., None]
+    colour *= (1 - 0.16 * (1 - mix))[..., None]                                       # the glue line between two plies
+    root = np.clip((0.15 - radius) / 0.05, 0, 1)[..., None]                           # the boss, under the spinner: plain
     colour = colour * (1 - root) + (dark + light) / 2 * root
-    colour = ndimage.gaussian_filter(colour, (1.5, 1.5, 0))
-    shine, gloss = np.full((size, size), 20.0), np.full((size, size), 150.0)
-    write_material(FOLDER, M, 'propeller', colour, np.zeros((size, size), np.float32), np.dstack((shine,) * 3), gloss, (1.0, 1.0, 1.5))
+    height = (0.04 * fibres + 0.05 * rings).astype(np.float32)
+    shine, gloss = 20 * (1 + 0.05 * figure), 165 + 6 * figure
+    write_material(FOLDER, M, 'propeller', colour, height, np.dstack((shine,) * 3), gloss, (2.0, 1.0, 1.75))
 
 
 def plain(name, rgb, shine, gloss, finish, n=256, cloud=0.03, seed=1930):
@@ -596,6 +624,7 @@ def main():
             centred += centre(objs[part['model']], [float(a) for a in part['pivot']], [float(a) for a in part['axis']])
     totals = lay_out(objs)
     smoothed = smooth_rudder(objs['rudder.obj'])
+    lay_propeller(objs['propeller.obj'])
     for obj in objs.values():
         obj.write()
     if smoothed:
