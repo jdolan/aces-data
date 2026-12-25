@@ -1,25 +1,30 @@
 # pfalz-d3: where its polishing stands, 25 December 2026
-**State.** Pictures and model: db8efa33, merged into main. f3f70036 on the branch adds two scripts only (rebuild.sh,
-wires.py), no asset: merge it. It looks like a plain grey-hulled D.III in muted printed lozenge with a white rudder,
-laminated propeller, blue-black Mercedes; liveries `silver` and `berthold`. Last pictures:
-~/Coding/aces-sources/pictures/pfalz-d3-db8efa33/ (11 berthold, 12 silver).
+**State.** The last hand-over is the commit that holds this note (the last pass, 25 Dec): needles on the cockpit's
+dials, the propeller's hub off the cowl's shell sheet. Before it: db8efa33 (model and liveries), merged into main. It
+looks like a plain grey-hulled D.III in muted printed lozenge with a white rudder, laminated propeller, blue-black
+Mercedes; liveries `silver` and `berthold`. Last pictures: ~/Coding/aces-sources/pictures/pfalz-d3-74d79c6b/.
 **Rebuild.** From the repository's root: `scripts/aces/aircraft/pfalz-d3/rebuild.sh`. It checks the source model out of
 `6b726550^` (the OBJ files, propeller.png, propeller.mat, panel.jpg), removes the made sheets and skins, and runs
 finishes.py, skin.py, finishes.py, skin.py; the second passes must say "the parts have their materials" and "the skins
 wear their own". Do NOT start from main's files: finishes.py classifies only the source's two groups, so from polished
-files a changed rule does nothing, silently. rebuild.sh was saved from the scratch copy with its first lines changed and
-was not run again in that form: read it once before trusting it. check_aces was last run at b8e3f000 (228, 0 failures);
+files a changed rule does nothing, silently. rebuild.sh as saved made the last pass's build, and its second passes
+changed nothing. The propeller is painted by skin.py's own woods (it borrows only the AEG's raster and bump), and a
+rebuild leaves its sheets as on main. check_aces was last run at b8e3f000 (228, 0 failures);
 not since, by tonight.md's leave.
 **Left to do, worst first.**
-1. Cockpit: still the source's one atlas (panel.jpg), only recoloured. No dials drawn by script. Cure: find each dial's
-   faces in the `panel` group, then draw them as the Gotha's cockpit.py does.
-2. Front cabane struts' metal feet end clear of the skin (view 05, about 2375,1060 of 3840x2160). Cure: a ray from the
-   foot down to the hull's faces, and move the foot's lowest ring to it. The nearest hull vertex is no measure.
-3. Propeller hub: since db8efa33 it lies on the cowl's shell sheet (red in berthold). Never looked at closely in the
-   default livery: look at 05 and 08 first.
-4. Berthold: red and blue meet in a hard line; no winged sword; the cowl's red a shade brighter than the hull's.
-5. The cowl's joints and fasteners are placed by me, not from a drawing (COWL_JOINTS, COWL_LINES in skin.py).
-6. Fuselage facets show from the nose; a dotted cable shadow by the tail in view 10; no bottom seam on the hull.
+1. Front cabane struts: a wooden strut ends in a black tapered foot whose tip hangs in the air over the cowl's
+   shoulder (seen from yaw 20, pitch 10, zoom 0.3, at about 2800,1150 of 3840x2160). Not cured. Measured with a ray
+   to the hull's and cowl's faces: the strut of 306 faces (lower end 2.051, 0.491, 0.347) is 1 cm INSIDE the skin, so
+   it is not that one. The strut of 936 faces ends at 2.213, 0.568, -0.027, on the centre line over the open engine
+   bay, 0.64 m from any skin along its axis: likely the one, and there is no skin under it to move it to. It needs a
+   fitting or a bearer modelled, or the foot identified by painting it a test colour first.
+2. Cockpit: the atlas (panel.jpg) is still the source's, recoloured; its six dials are the source's faces, which are
+   good German ones with makers' names, so they were NOT redrawn: skin.py only draws a needle at rest on five
+   (NEEDLES). The fuel gauge ("Liter") has none: its pivot lies under the maker's name. The faces are white, as German
+   dials were; the pilot's view was seen only in aircraftfu's small picture.
+3. Berthold: red and blue meet in a hard line; no winged sword; the cowl's red a shade brighter than the hull's.
+4. The cowl's joints and fasteners are placed by me, not from a drawing (COWL_JOINTS, COWL_LINES in skin.py).
+5. Fuselage facets show from the nose; a dotted cable shadow by the tail in view 10; no bottom seam on the hull.
 **Tried, and no good.**
 - Darkening the lozenge's texture alone: it still rendered pastel. The D.VII's finish values did it (below).
 - Lifting the elevator rods and drawing in the lining and bulkhead, for the chip under the belly: not the cause (still
