@@ -180,3 +180,11 @@ The Spandaus are the Albatros D.III's, slotted jacket and breech, set at this ai
 scripts/aces/acborrow.py, after its surface maps, in place of its gun, a flat tube and box. They draw the
 D.III's textures and are under its licence, models-albatros-d3.license.txt. The muzzle is at 3.35, forward of
 the old gun's 3.16, so that the longer gun's breech stays where it was.
+
+Polished (2026-12-24), by scripts/aces/aircraft/fokker-e3/, run in this order after the above: finishes.py, wires.py,
+then acsurfaces.py build, acdetail.py classes and build, and crosses.py. finishes.py moves what is not fabric off the
+skin: the cowling and nose panels to cowl (Fokker's dragged aluminium, a tile computed there), the tubes, wires, tyres
+and engine to the shared metals and rubber, the tail skid to the shared spruce, the wheel covers to linen and the
+propeller to propeller, both computed there; the engine's own sheet is gone. wires.py carries twelve wire ends to the
+skin. The fabric's ribs are limited to 15 degrees and the rudder has none, by the photographs that
+scripts/aces/surfaces/fokker-e3.py names.
