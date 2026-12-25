@@ -39,10 +39,11 @@ def borrowed(name, *path):
 
 
 gotha = borrowed('gotha_repaint', 'gotha-g5', 'repaint.py')      # its cross patee
+aeg = borrowed('aeg_metals', 'aeg-g4', 'metals.py')              # its raster, for the propeller's laminated wood
 ridge = o400.wartime.ridge
 
 WINGS, HULL = M + 'wings', M + 'hull'
-WW, WH, SCALE = 4096, 2560, 400.0               # the wings' sheet, and its texels to the metre
+WW, WH, SCALE = 4096, 2800, 400.0               # the wings' sheet, and its texels to the metre
 HW, HH, HSCALE = 2048, 1024, 340.0              # the hull's
 G = 8                                           # the gap between charts
 
@@ -50,20 +51,21 @@ G = 8                                           # the gap between charts
 UPPER, LOWER, TAIL = int(1.70 * SCALE), int(1.20 * SCALE), int(1.06 * SCALE)
 ROWS = np.concatenate(([G], G + np.cumsum([UPPER + G, UPPER + G, LOWER + G, LOWER + G])))
 LEFT = G
-FLAT = {
+HALF = {'upper': 4.72, 'lower': 4.72, 'tail': 1.34}    # each chart runs the whole span, from the right wingtip to the left,
+FLAT = {                                                  # so that the two halves have texels of their own
     'upper-top': (ROWS[0], UPPER, LEFT, 0.80), 'upper-under': (ROWS[1], UPPER, LEFT, 0.80),
     'lower-top': (ROWS[2], LOWER, LEFT, 0.88), 'lower-under': (ROWS[3], LOWER, LEFT, 0.88),
-    'tail-top': (G, TAIL, 2000, -3.22), 'tail-under': (G, TAIL, 2000 + int(1.34 * SCALE) + G, -3.22),
+    'tail-top': (ROWS[4], TAIL, LEFT, -3.22), 'tail-under': (ROWS[4], TAIL, LEFT + int(2.68 * SCALE) + G, -3.22),
 }
-SIDE = {'rudder': (2000, G + TAIL + G, -3.56, 0.28)}     # its left, its top, and the station and height of its corner
+SIDE = {'rudder': (LEFT + 2 * (int(2.68 * SCALE) + G), ROWS[4], -3.56, 0.28)}     # its left, its top, and the station and height of its corner
 RUDDER = (int(1.10 * SCALE), int(1.02 * SCALE))
 
 RIBS = {'upper': (0.278, 0.0), 'lower': (0.278, 0.139), 'tail': (0.22, 0.0)}
-LOZ_TOP = [(100, 90, 64), (74, 80, 62), (76, 86, 96), (90, 76, 86), (94, 66, 56)]         # ochre, olive, blue-grey, mauve, rust
-LOZ_UNDER = [(150, 138, 106), (120, 128, 104), (126, 138, 152), (140, 122, 134), (144, 112, 100)]
+LOZ_TOP = [(36, 54, 80), (40, 74, 70), (62, 52, 76), (98, 80, 50), (42, 60, 42)]     # deep blue, blue-green, dull violet, ochre, dark green
+LOZ_UNDER = [(60, 80, 108), (68, 100, 94), (88, 76, 100), (126, 106, 72), (68, 90, 66)]
 CELL = 0.19                                      # the printed polygons' size, in metres: irregular, 15 to 25 cm
 BOLT = 1.35                                      # the width of a bolt of the fabric, which is laid with its joins
-TAPE = np.array((176, 170, 152), np.float32)
+TAPE = np.array((50, 66, 92), np.float32)                  # the tapes, in a plain mid blue
 BLACK, WHITE = np.array((26, 24, 24), np.float32), np.array((214, 212, 204), np.float32)
 CROSSES = {'upper-top': (3.30, 1.65, 0.95), 'lower-under': (2.35, 1.48, 0.80)}      # out, along, size
 RUDDER_CROSS = (-3.00, 0.80, 0.62)               # along, up, size
@@ -138,7 +140,7 @@ def place(chart, p):
         x0, top, station, base = SIDE['rudder']
         return x0 + (p[0] - station) * SCALE, top + RUDDER[1] - (p[1] - base) * SCALE
     top, height, x0, station = FLAT[chart]
-    return x0 + abs(p[2]) * SCALE, top + height - (p[0] - station) * SCALE
+    return x0 + (p[2] + HALF[chart.split('-')[0]]) * SCALE, top + height - (p[0] - station) * SCALE
 
 
 def hull_place(section, p):
@@ -282,29 +284,31 @@ def paint_wings():
     colour = np.empty((WH, WW, 3), np.float32)
     colour[:] = np.array((120, 116, 104), np.float32)
     height = np.zeros((WH, WW), np.float32)
-    shine = np.full((WH, WW), 14, np.float32)
+    shine = np.full((WH, WW), 18, np.float32)
     gloss = np.full((WH, WW), 74, np.float32)
     m = 1.0 / SCALE
     for name, (top, tall, x0, station) in FLAT.items():
-        wide = int((1.34 if name.startswith('tail') else 4.72) * SCALE)
+        half = HALF[name.split('-')[0]]
+        wide = int(2 * half * SCALE)
         area = (slice(top - G // 2, top + tall + G // 2), slice(max(0, x0 - G // 2), min(WW, x0 + wide + G // 2)))
         ys, xs = np.mgrid[area[0], area[1]]
-        out = ((xs - x0 + 0.5) * m).astype(np.float32)
+        out = ((xs - x0 + 0.5) * m - half).astype(np.float32)             # across, from the middle, + to the left
         along = (station + (top + tall - ys - 0.5) * m).astype(np.float32)
         palette = LOZ_UNDER if name.endswith('under') else LOZ_TOP
-        c, seam = lozenge(out, along, palette, len(name))
+        c, seam = lozenge(out + BOLT / 2, along, palette, len(name))      # a bolt lies straight across the middle
         c *= (1 + 0.015 * cloud[area] + 0.008 * mottle[area] + 0.006 * weave[area])[..., None]
         spacing, offset = RIBS[name.split('-')[0]]
-        d = np.abs((out - offset + spacing / 2) % spacing - spacing / 2)
+        d = np.abs((np.abs(out) - offset + spacing / 2) % spacing - spacing / 2)
         z = 1.0 * ridge(d, 0.020)
         tape = ridge(d, 0.022).astype(np.float32)
-        c = c * (1 - 0.16 * tape)[..., None] + TAPE * (0.16 * tape)[..., None]      # a pale tape over each rib
+        c = c * (1 - 0.5 * tape)[..., None] + TAPE * (0.5 * tape)[..., None]      # a tape over each rib
         z += 0.4 * seam
         colour[area], height[area] = c, z
         if name in CROSSES:
             o, a, size = CROSSES[name]
-            cx, cy = x0 + o * SCALE, top + tall - (a - station) * SCALE
-            stamp(colour, gloss, (cx, cy), size, SCALE)
+            for sign in (1, -1):
+                cx, cy = x0 + (half + sign * o) * SCALE, top + tall - (a - station) * SCALE
+                stamp(colour, gloss, (cx, cy), size, SCALE)
     # the rudder: white, with its cross; its ribs across
     x0, top, station, base = SIDE['rudder']
     area = (slice(top - G // 2, top + RUDDER[1] + G // 2), slice(x0 - G // 2, x0 + RUDDER[0] + G // 2))
@@ -319,7 +323,7 @@ def paint_wings():
     cx, cy = x0 + (RUDDER_CROSS[0] - station) * SCALE, top + RUDDER[1] - (RUDDER_CROSS[1] - base) * SCALE
     stamp(colour, gloss, (cx, cy), RUDDER_CROSS[2], SCALE, edge=WHITE)
     shine = np.round((shine + 0.8 * cloud) / 2) * 2
-    write_material(FOLDER, M, 'wings', colour, height, np.dstack((shine,) * 3), gloss, (1.5, 1.0, 3.25))
+    write_material(FOLDER, M, 'wings', colour, height, np.dstack((shine,) * 3), gloss, (8.0, 1.0, 1.25))
 
 
 def paint_hull():
@@ -348,7 +352,8 @@ def paint_hull():
     # the wheel covers: doped fabric in the same grey
     top0, side = COVERS[1], int(COVERS[2] * HSCALE)
     plain = (slice(PLAIN[1], PLAIN[1] + int(PLAIN[3] * HSCALE)), slice(PLAIN[0], PLAIN[0] + int(PLAIN[2] * HSCALE)))
-    colour[plain] = SILVER[None, None] * (1 + 0.02 * cloud[plain])[..., None]
+    colour[plain] = SILVER[None, None] * 0.9 * (1 + 0.02 * cloud[plain])[..., None]
+    shine[plain], gloss[plain] = 6, 60                  # matt: a corrugated plate must not flash
     covers = (slice(top0, top0 + side), slice(COVERS[0], COVERS[0] + side))
     colour[covers] = SILVER[None, None] * (1 + 0.04 * cloud[covers] + 0.02 * mottle[covers])[..., None]
     return colour, height, shine, gloss, cloud
@@ -356,9 +361,56 @@ def paint_hull():
 
 def hull_crosses(colour, gloss, section):
     for sign in (1,):
-        s = section.quarter(HULL_CROSS)
+        s = section.quarter(HULL_CROSS) - 0.09
         cx, cy = HULL_X0 + (HULL_CROSS - HULL_START) * HSCALE, HULL_TOP + s * HSCALE
         stamp(colour, gloss, (cx, cy), HULL_CROSS_SIZE, HSCALE)
+
+
+def paint_propeller():
+    """The propeller in laminated wood, walnut and ash plies in a warm brown, with a steel boss: the AEG's method, from
+    where each texel lies on the model, in the colours of a varnished airscrew in the sun."""
+    size = 2048
+    path = os.path.join(FOLDER, 'propeller.obj')
+    aeg.M = M
+    faces = aeg.faces_of(path, 'propeller')
+    if not faces:
+        return
+    pos, nrm = aeg.raster(size, [uv for _, uv in faces], [p for p, _ in faces])
+    X, UP, ACROSS = aeg.X, aeg.UP, aeg.ACROSS
+    flat = np.concatenate([p for p, _ in faces])[:, (UP, ACROSS)]
+    blade = np.linalg.svd(flat - flat.mean(0), full_matrices=False)[2][0]
+    along = pos[..., UP] * blade[0] + pos[..., ACROSS] * blade[1]
+    chord = pos[..., ACROSS] * blade[0] - pos[..., UP] * blade[1]
+    radius = np.hypot(pos[..., UP], pos[..., ACROSS])
+    tile = 1024
+    fibres, rings = noise((tile, tile), (3.0, 40), 1941), noise((tile, tile), (5.0, 120), 1942)
+    figure = noise((tile, tile), (25, 90), 1943)
+    at = (np.round(chord / 0.0006).astype(int) % tile, np.round(along / 0.002).astype(int) % tile)
+    fibres, rings, figure = fibres[at], rings[at], figure[at]
+    tt = pos[..., X] / aeg.PLY + 0.06 * figure
+    kk, f = np.floor(tt), tt - np.floor(tt)
+    edge = np.minimum(f, 1 - f)
+    walnut, ash = np.array((96.0, 60.0, 32.0)), np.array((124.0, 82.0, 44.0))
+    colour = np.where((kk % 2 == 0)[..., None], walnut, ash) * (1 + 0.07 * rings + 0.03 * fibres + 0.06 * figure)[..., None]
+    colour *= (1 - 0.2 * np.clip(1 - edge / 0.06, 0, 1))[..., None]
+    shine = 20 * (1 + 0.05 * figure)
+    gloss = 190 + 6 * figure
+    height = 0.05 * fibres + 0.08 * rings
+    plate = (radius < 0.098) & (np.abs(nrm[..., X]) > 0.7)
+    cloud = noise((size, size), 30, 1944)
+    colour[plate] = (np.array((46.0, 48.0, 52.0)) * (1 + 0.07 * cloud)[..., None])[plate]
+    shine[plate], gloss[plate], height[plate] = 40, 140, 0
+    for i in range(8):
+        a = (i + 0.5) * np.pi / 4
+        d = np.hypot(pos[..., UP] - 0.068 * np.cos(a), pos[..., ACROSS] - 0.068 * np.sin(a)) / 0.011
+        nut = plate & (d < 1)
+        colour[plate & (d >= 1) & (d < 1.4)] *= 0.55
+        colour[nut] = (78.0, 77.0, 74.0)
+        height[nut] = 3 * (0.4 + aeg.bump(d[nut]))
+    colour[plate & (radius < 0.028)] = (28.0, 28.0, 29.0)
+    write_material(FOLDER, M, 'propeller', colour, height, np.dstack((shine,) * 3), gloss, (4.0, 1.0, 1.5))
+    if os.path.exists(os.path.join(FOLDER, 'propeller.png')):
+        os.remove(os.path.join(FOLDER, 'propeller.png'))       # the old cut-out picture, which the new one replaces
 
 
 def paint_cowl():
@@ -377,8 +429,8 @@ def paint_exhaust():
     colour = np.empty((n, n, 3), np.float32)
     colour[:] = np.array((50, 49, 50), np.float32)
     colour *= (1 + 0.08 * cloud)[..., None]
-    write_material(FOLDER, M, 'exhaust', colour, np.zeros((n, n), np.float32), np.dstack((np.full((n, n), 30.0),) * 3),
-                   np.full((n, n), 100.0), (1.0, 1.3, 1.5))
+    write_material(FOLDER, M, 'exhaust', colour, np.zeros((n, n), np.float32), np.dstack((np.full((n, n), 10.0),) * 3),
+                   np.full((n, n), 100.0), (2.0, 1.0, 1.0))
 
 
 def paint_iron():
@@ -405,6 +457,7 @@ def main():
             said.append('%d of %s' % (moved, name))
     paint_wings()
     paint_cowl()
+    paint_propeller()
     paint_iron()
     paint_exhaust()
     colour, height, shine, gloss, cloud = paint_hull()

@@ -58,7 +58,9 @@ def kind(name, material, faces, lo, hi):
     if name.startswith('aileron'):
         return None
     if n == 68 and y > 1.1 and 1.5 < x < 2.4 and 0.2 < abs(z) < 0.7:
-        return EXHAUST if z < 0 else None                           # the wing's radiator; its gravity tank is painted sheet
+        return EXHAUST                                              # the wing's radiator and its tank, in dark matt steel: louvres in grey sheet flash white
+    if n == 26 and y > 1.1 and 1.5 < x < 2.4 and 0.2 < abs(z) < 0.7:
+        return EXHAUST                                              # the radiator's slats: dark, and matt
     if name == 'wheels.obj':
         return RUBBER if n > 1000 else STEEL if n < 100 else None
     if name == 'propeller-hub.obj':
