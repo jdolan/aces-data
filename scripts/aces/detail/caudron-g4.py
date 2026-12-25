@@ -6,7 +6,10 @@ from shared import COAMING, FG, from_surfaces, places, grey, hue, dark
 
 AIRCRAFT = 'caudron-g4'
 
-globals().update(places(AIRCRAFT, rotary=True))
+# Half the dirt: at full strength the upper wing's underside is blotched brown, and runs stripe the leading edges.
+GRIME = 0.5
+
+globals().update(places(AIRCRAFT, rotary=True, oil=0.5))
 PATCHES = 7
 
 SKINS = {

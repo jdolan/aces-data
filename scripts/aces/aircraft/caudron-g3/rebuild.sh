@@ -14,4 +14,5 @@ HEAVY="$HOME/Coding/aces-sources/tools/pictures/heavy.sh"
 [ -x "$HEAVY" ] || HEAVY=
 $HEAVY $PY acsurfaces.py build surfaces/$N.py
 $PY acdetail.py classes detail/$N.py
+$PY "$HERE/cream.py" $N        # the linen cream, in the clean skin that the build has just written
 $HEAVY $PY acdetail.py build detail/$N.py
