@@ -6,7 +6,8 @@ a mottled green, the engine's rocker boxes near white.
 
     finishes.py
 
-    the exhaust manifold                      the shared casting, dark burnt steel
+    the exhaust manifold                      a dark rust brown of its own (exhaust.mat), matt and plain: the shared
+                                              casting's mottle read as concrete on its square pipes
     the bracing and undercarriage wires       the shared gunsteel
     the tyres                                 the shared rubber
     the engine: its pale rocker boxes         the shared casting; the rest, the shared black enamel
@@ -40,24 +41,27 @@ SHEETS = {
         'leftwheel': 'tyres', 'rightwheel': 'tyres'}),
     'albd2_w': ('albd2_W.png', {'ULSpar': 'greygreen', 'URSpar': 'greygreen'}),
 }
-SHARED = {'exhaust': 'casting', 'wires': 'gunsteel', 'tyres': 'rubber', 'boxes': 'casting', 'engine': 'enamel'}
+SHARED = {'wires': 'gunsteel', 'tyres': 'rubber', 'boxes': 'casting', 'engine': 'enamel'}
 # the wheels' covers on the sheet, in texels of 2048 from its top left: a tyre's face reaches outside one
 COVERS, COVER = ((136, 371), (398, 371)), 100
 PALE = 120          # an engine part whose picture is paler than this is a rocker box, bare cast aluminium
 # the skin's own paint on the cowl and the undercarriage, darkened: in the game's sun a mid grey reads white
 GREYGREEN = (84, 92, 76)
+# the exhaust: burnt, rusted steel, matt, as the flying D.II's manifold is (photos/albatros-d1,
+# tval-d2-zk-jnb-cavit-51008317136.jpg), far darker than it looks in the sun
+RUST = (58, 40, 32)
 
 
-def paint():
-    """The grey-green paint's material and its maps: an even coat, faintly clouded, with a satin sheen."""
+def paint(name, rgb, shine, gloss, finish):
+    """A painted material of the aircraft's own and its maps: an even coat, faintly clouded, with no relief."""
     shape = (256, 256)
     broad, fine = noise(shape, 14, 1916), noise(shape, 2.5, 1917)
     tone = 1 + 0.05 * broad + 0.015 * fine
-    write_material(FOLDER, PREFIX, 'greygreen', np.array(GREYGREEN, float)[None, None] * tone[..., None],
-                   np.zeros(shape), np.dstack((80 * (1 + 0.08 * broad),) * 3), 150 + 6 * broad, (1.0, 1.5, 3.0))
-    with open(os.path.join(FOLDER, 'greygreen.mat'), 'w') as f:
-        f.write('{\n\tdiffusemap %sgreygreen\n\troughness 1\n\thardness 1.5\n\tspecularity 3\n'
-                '\tnormalmap %sgreygreen_norm\n\tspecularmap %sgreygreen_spec\n}\n' % ((PREFIX,) * 3))
+    write_material(FOLDER, PREFIX, name, np.array(rgb, float)[None, None] * tone[..., None],
+                   np.zeros(shape), np.dstack((shine * (1 + 0.08 * broad),) * 3), gloss + 6 * broad, finish)
+    with open(os.path.join(FOLDER, name + '.mat'), 'w') as f:
+        f.write('{\n\tdiffusemap %s%s\n\troughness %g\n\thardness %g\n\tspecularity %g\n'
+                '\tnormalmap %s%s_norm\n\tspecularmap %s%s_spec\n}\n' % ((PREFIX, name) + finish + (PREFIX, name) * 2))
 
 
 def texel(u, v):
@@ -150,7 +154,8 @@ def main():
             total[name] += len(moved[name])
         open(path, 'w').write('\n'.join(kept) + '\n')
     print(', '.join('%d faces to %s' % (n, name) for name, n in sorted(total.items())) or 'the parts have their materials')
-    paint()
+    paint('greygreen', GREYGREEN, 80, 150, (1, 1.5, 3))       # a satin sheen
+    paint('exhaust', RUST, 30, 60, (1, 1, 1))                 # matt
     for name, shared in sorted(SHARED.items()):
         materials.assign(AIRCRAFT, PREFIX + name, shared)
 

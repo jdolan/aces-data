@@ -31,13 +31,17 @@ CROSSES = ((578, 818, 778, 1020), (578, 1374, 778, 1573), (52, 1086, 272, 1301),
 
 
 def bare(rgb):
-    """A sheet without the default's crosses: each one's box filled from what lies about it."""
-    import cv2
+    """A sheet without the default's crosses: each column of a cross's box runs from the texel above it to the one
+    below, so that wood stays wood and the rudder's cloth stays cloth either side of its hinge, which stands upright
+    on the sheet."""
+    out = rgb.astype(np.float32)
     scale = rgb.shape[0] / 2048
-    mask = np.zeros(rgb.shape[:2], np.uint8)
     for x0, y0, x1, y1 in CROSSES:
-        mask[int(y0 * scale):int(y1 * scale), int(x0 * scale):int(x1 * scale)] = 255
-    return cv2.inpaint(rgb, mask, 6, cv2.INPAINT_TELEA)
+        x0, y0, x1, y1 = (int(round(c * scale)) for c in (x0, y0, x1, y1))
+        top, foot = out[y0 - 3:y0].mean(0), out[y1:y1 + 3].mean(0)
+        t = ((np.arange(y0, y1) - y0 + 0.5) / (y1 - y0))[:, None, None]
+        out[y0:y1, x0:x1] = top[None, x0:x1] * (1 - t) + foot[None, x0:x1] * t
+    return np.round(out).astype(np.uint8)
 
 
 def ramp(x, a, b):
