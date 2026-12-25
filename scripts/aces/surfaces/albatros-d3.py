@@ -34,16 +34,13 @@ SKINS = {
         source='Liveries/basefuses.png', texture='fuse.png', material='aircraft/albatros-d3/fuse',
         diffuse=CLEAN + '/bare.png',
         rules=[
-            (r'/(elevator|rudder)$', 'ribbed'),
+            (r'/(elevator|rudder)$', 'fabric'),
             (r'/spinner$', 'metal'),
             (r'/tailskid$', 'strut'),
             (r'.', 'plywood'),
         ],
-        ribs=[
-            ridge(ROUGHNESS, name='elevator', objects=r'/elevator$', span='z',
-                  mirror=True, spacing=0.2, offset=0.0),
-            ridge(ROUGHNESS, name='rudder', objects=r'/rudder$', span='y', spacing=0.2, offset=0.0),
-        ],
+        # No ribs are drawn on the elevator and rudder, as on the D.Va: the factory's photograph shows them all but
+        # flat, and ridges at their spacing stood as broad bands across the rudder's cross.
     ),
     'wings1': dict(
         source='wings1.png', material='aircraft/albatros-d3/wings1', diffuse=CLEAN + '/barewings.png',

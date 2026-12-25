@@ -11,43 +11,43 @@
  },
  "fuse": {
   "candy-cane": {
-   "gloss_median": 237.1,
-   "spec_mean": 0.254
+   "gloss_median": 20.2,
+   "spec_mean": 0.108
   },
   "classes": {
-   "lacquer": 0.2943,
+   "lacquer": 0.0051,
    "linen": 0.0749,
    "paint": 0.0062,
-   "wood": 0.1334
+   "wood": 0.4226
   },
   "default": {
-   "gloss_median": 237.1,
-   "spec_mean": 0.254
+   "gloss_median": 20.2,
+   "spec_mean": 0.108
   },
   "factory": {
-   "gloss_median": 237.1,
-   "spec_mean": 0.254
+   "gloss_median": 20.2,
+   "spec_mean": 0.108
   },
   "factory-2": {
-   "gloss_median": 237.1,
-   "spec_mean": 0.254
+   "gloss_median": 20.2,
+   "spec_mean": 0.108
   },
   "jasta5": {
-   "gloss_median": 237.1,
-   "spec_mean": 0.254
+   "gloss_median": 20.2,
+   "spec_mean": 0.108
   },
   "krefft": {
-   "gloss_median": 237.1,
-   "spec_mean": 0.254
+   "gloss_median": 20.2,
+   "spec_mean": 0.108
   },
   "richthofen": {
-   "gloss_median": 237.1,
-   "spec_mean": 0.254
+   "gloss_median": 20.2,
+   "spec_mean": 0.108
   },
   "specularity": 3.25,
   "voss": {
-   "gloss_median": 237.1,
-   "spec_mean": 0.254
+   "gloss_median": 20.2,
+   "spec_mean": 0.108
   }
  },
  "int-wood": {
@@ -84,33 +84,33 @@
    "linen": 0.5792
   },
   "default": {
-   "gloss_median": 12.4,
-   "spec_mean": 0.091
+   "gloss_median": 14.7,
+   "spec_mean": 0.102
   },
   "factory": {
-   "gloss_median": 12.4,
-   "spec_mean": 0.091
+   "gloss_median": 14.7,
+   "spec_mean": 0.102
   },
   "factory-2": {
-   "gloss_median": 12.4,
-   "spec_mean": 0.091
+   "gloss_median": 14.7,
+   "spec_mean": 0.102
   },
   "jasta5": {
-   "gloss_median": 12.4,
-   "spec_mean": 0.091
+   "gloss_median": 14.7,
+   "spec_mean": 0.102
   },
   "krefft": {
-   "gloss_median": 12.4,
-   "spec_mean": 0.091
+   "gloss_median": 14.7,
+   "spec_mean": 0.102
   },
   "richthofen": {
-   "gloss_median": 12.4,
-   "spec_mean": 0.091
+   "gloss_median": 14.7,
+   "spec_mean": 0.102
   },
   "specularity": 1.25,
   "voss": {
-   "gloss_median": 12.4,
-   "spec_mean": 0.091
+   "gloss_median": 14.7,
+   "spec_mean": 0.102
   }
  }
 }

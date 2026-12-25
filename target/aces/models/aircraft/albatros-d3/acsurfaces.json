@@ -109,6 +109,12 @@
  "skins": {
   "fuse": {
    "classes": {
+    "fabric": {
+     "spec_mean": 0.182,
+     "texels": 222570,
+     "tilt_mean": 2.53,
+     "tilt_p95": 7.89
+    },
     "metal": {
      "spec_mean": 0.55,
      "texels": 20656,
@@ -120,12 +126,6 @@
      "texels": 1652617,
      "tilt_mean": 0.4,
      "tilt_p95": 0.95
-    },
-    "ribbed": {
-     "spec_mean": 0.182,
-     "texels": 222570,
-     "tilt_mean": 7.75,
-     "tilt_p95": 16.05
     },
     "strut": {
      "spec_mean": 0.297,

@@ -9,11 +9,16 @@ from shared import COAMING, from_surfaces, places
 AIRCRAFT = 'albatros-d3'
 
 globals().update(places(AIRCRAFT, exhausts='right'))
-PATCHES = 6
+PATCHES = 2
 
 SKINS = {
-    'fuse': dict(classes=from_surfaces()),
-    'wings1': dict(classes=from_surfaces()),
+    # Every livery shares the fuselage's shine, and all but the default are painted: its plywood and its metal are
+    # classed as painted, as the D.Va's, and the default's own material takes its varnish's sheen
+    # (aircraft/albatros-d3/varnish.py). A machine new from the factory, as the photographs show it: little grime
+    # and wear, which on flat doped fields reads as streaks and planks.
+    'fuse': dict(classes=from_surfaces(('wood', dict(surf='plywood')), ('paint', dict(surf='metal'))),
+                 grime=0.5, wear=0.4, scratches=0.3),
+    'wings1': dict(classes=from_surfaces(), grime=0.35, wear=0.3, scratches=0.3),
     'int-wood': dict(classes=from_surfaces(), positional=False),
     'spandau': dict(classes=['blued'], positional=False),
     'coaming': COAMING,
