@@ -25,6 +25,11 @@
    "roughness": 1.0,
    "specularity": 1.5
   },
+  "fuselage-black-maria": {
+   "hardness": 2.0,
+   "roughness": 1.0,
+   "specularity": 1.5
+  },
   "fuselage-black-prince": {
    "hardness": 2.0,
    "roughness": 1.0,
@@ -138,15 +143,15 @@
    "classes": {
     "gunmetal": {
      "spec_mean": 0.447,
-     "texels": 494393,
+     "texels": 493943,
      "tilt_mean": 0.21,
      "tilt_p95": 0.52
     },
     "interior": {
-     "spec_mean": 0.3,
-     "texels": 116395,
-     "tilt_mean": 1.32,
-     "tilt_p95": 3.03
+     "spec_mean": 0.302,
+     "texels": 3950,
+     "tilt_mean": 0.63,
+     "tilt_p95": 2.49
     },
     "prop": {
      "spec_mean": 0.45,

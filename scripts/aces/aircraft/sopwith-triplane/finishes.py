@@ -294,7 +294,7 @@ def main():
     total = collections.Counter()
     for path in paths:
         total.update(move(path))
-    paint('black', (23, 23, 24), 38, 120)           # far darker than it reads in the viewer's sun
+    paint('black', (24, 24, 25), 50, 140)           # far darker than it reads in the viewer's sun
     paint('cowl', COWL, 60, 165)
     paint('olive', KHAKI, 26, 70)
     wearing('fin', 'olive')

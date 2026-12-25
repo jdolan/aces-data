@@ -36,6 +36,13 @@ DEFAULT = {
     'wings': [plain((1270, 1015, 1505, 1260))],
 }
 
+# What of the clean skins is one man's marking: painted out before the wear is laid (acdetail.py), or the wear's
+# shadows and shine draw the name, the letter and the serial's plate under every livery that has none there.
+UNDER = {
+    'fuselage': [plain((140, 540, 750, 660)), plain((850, 595, 1080, 838)), plain((280, 728, 602, 898))],
+    'wings': [plain((1270, 1015, 1505, 1260))],
+}
+
 ABOUT = {
     'black-maria': "10 Naval Squadron's 'Black Maria', Raymond Collishaw's, who led the Black Flight, 1917.",
     'black-prince': "10 Naval Squadron's 'Black Prince', Marcus Alexander's, of Collishaw's Black Flight, 1917.",
