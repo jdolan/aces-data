@@ -17,7 +17,8 @@ clear gloss, their metal a mid grey-green. Run with Python's -I; needs numpy, sc
 """
 import os, sys
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageDraw
+from scipy.spatial import ConvexHull
 from scipy import ndimage
 
 SOURCES = sys.argv[1] if len(sys.argv) > 1 else os.environ.get('ACES_SOURCES', os.path.expanduser('~/Coding/aces-sources'))
@@ -38,6 +39,10 @@ FUSELAGE = (0, 735, 1960, 1790)
 # it (a row, from a column to a column)
 SEAMS_X = (200, 524, 822, 1124, 1398, 1662)
 SEAMS_Y = ((905, 1345, 1745), (1487, 1345, 1745), (1002, 822, 1500), (1397, 822, 1500))
+# the sheet between its islands, and within the cockpit's opening; the rim's leather, and its roll's breadth in texels
+GROUND = (58, 60, 57)
+LEATHER = (92, 50, 38)
+ROLL = 26
 # the cockpit's opening and its rim, whose dark leather is no stain
 RIM = (1140, 1040, 1420, 1350)
 # the default's crosses with their white fields, in the upscale's 2048 texels from its top left: the fuselage's two,
@@ -126,6 +131,35 @@ def figure(size):
     return out + 0.022 * streak + 0.012 * pores
 
 
+def rim(out, img):
+    """The cockpit's rim drawn afresh: the source's is a ragged dark stain about the opening. A padded roll of brown
+    leather of one width all round it, lighter along its crown, with a thin shadow where it meets the wood
+    (tval-d2-cockpit-cavit-15866705884.jpg)."""
+    x0, y0, x1, y1 = RIM
+    part = img[y0:y1, x0:x1]
+    hole = np.abs(part - np.array(GROUND, np.float32) / 255).max(-1) < 0.03
+    labels, n = ndimage.label(ndimage.binary_opening(hole, iterations=2))
+    if not n:
+        return out
+    hole = labels == 1 + np.argmax(ndimage.sum(hole, labels, range(1, n + 1)))
+    # the opening is convex: its hull, for the source's edge is ragged
+    ys, xs = np.nonzero(hole)
+    points = np.stack([xs, ys], 1)
+    hull = Image.new('L', (x1 - x0, y1 - y0), 0)
+    ImageDraw.Draw(hull).polygon([tuple(int(c) for c in points[i]) for i in ConvexHull(points).vertices], fill=255)
+    hole = np.asarray(hull) > 0
+    away = ndimage.distance_transform_edt(~hole)
+    t = np.clip(away / ROLL, 0, 1)                              # 0 at the opening, 1 at the roll's outer edge
+    crown = np.sin(np.pi * t) ** 0.7                            # the roll's light, across it
+    leather = np.array(LEATHER, np.float32) / 255 * (0.55 + 0.6 * crown)[..., None]
+    cover = np.clip((ROLL - away) / 1.5, 0, 1)                  # the roll, its outer edge cut soft
+    cover[ndimage.binary_erosion(hole, iterations=4)] = 0       # (and a little within the opening, past the mesh's edge)
+    shadow = np.clip(1 - (away - ROLL) / 5, 0, 1) * (away > ROLL)                  # on the wood beside it
+    piece = out[y0:y1, x0:x1] * (1 - 0.35 * shadow)[..., None]
+    out[y0:y1, x0:x1] = piece * (1 - cover)[..., None] + leather * cover[..., None]
+    return out
+
+
 def ramp(x, a, b):
     return np.clip((x - a) / (b - a), 0, 1)
 
@@ -170,8 +204,9 @@ for name in SHEETS:
             over[y1:] = 0
             for x0, y0, x1, y1 in FORWARD:
                 over[y0:y1, x0:x1] = 1
-        x0, y0, x1, y1 = RIM                                    # the rim's dark leather stays
-        over[y0:y1, x0:x1] *= ndimage.minimum_filter((lum[y0:y1, x0:x1] > 0.22).astype(np.float32), 5)
+        x0, y0, x1, y1 = RIM                                    # the old rim's dark stain is wood again: rim()
+        over[y0:y1, x0:x1] = 1
+        coloured[y0:y1, x0:x1] = np.abs(img[y0:y1, x0:x1] - np.array(GROUND, np.float32) / 255).max(-1) > 0.03
         seams = np.zeros(lum.shape, np.float32)
         for x in SEAMS_X:
             seams[:, x:x + 2] = 1
@@ -182,6 +217,7 @@ for name in SHEETS:
         fresh = fresh * (1 - 0.3 * seams)
         over = ndimage.gaussian_filter(over * coloured, 1.5)[..., None]
         out = out * (1 - over) + fresh * over
+    out = rim(out, img)
     out = np.round(np.clip(out, 0, 1) * 255).astype(np.uint8)
     Image.fromarray(out).save(os.path.join(UP, name + '_varnished.png'))
     if name == SHEETS[0]:
