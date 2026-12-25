@@ -6,8 +6,9 @@ Three corrections to the Fokker E.III's shape, in its shipped OBJs:
   torus of 64 sides by 16, about the same axle, as wide and as deep as the old one, on the shared rubber;
 - the rudder and the elevator, thin: the source drew them as slabs 5 to 12 cm thick, where the real ones are fabric
   over a frame of steel tube 2.5 cm thick. Each is pressed toward its own middle plane until its rim is that thick;
-- the compass, inside the instrument board's edge: it hung past the board's lower corner as the pilot sees it. It
-  and its glass move 4.5 cm toward the centre line.
+- the compass, inside the instrument board's edge: it stood on the board's angled wing, nearer the pilot, and hung
+  past the board's lower corner as he sees it. It and its glass turn to face aft, flat on the board under the
+  airspeed dial, at 85% of their size.
 
     shape.py
 
@@ -26,7 +27,10 @@ RUBBER = 'materials/rubber'
 SIDES, ROUND = 64, 16           # a tyre's sides about its axle, and about its own section
 TILE = 0.25                     # metres to one repeat of the rubber
 RIM = 0.025                     # how thick a tail surface is, in metres
-COMPASS = -0.138                # where the compass's middle is, across the cockpit
+BOARD = 2.135                   # the instrument board's face, along the fuselage
+COMPASS = (0.478, -0.113)       # where the compass's middle goes: up, and across the cockpit
+DEEP = 0.03                     # how far the compass stands off the board, pressed flat as the other dials are
+SMALLER = 0.85                  # and how much smaller it is made, to fit under the airspeed dial
 X, UP, ACROSS = 0, 1, 2
 
 
@@ -119,12 +123,12 @@ def thin(path):
 
 
 def compass(path):
+    """Turns the compass to face aft, flat on the board under the airspeed dial, and a little smaller."""
     body, rest, rows, v = read(path)
     own = sorted({i for _, f in faces_of(body, M + 'compass') for i in f})
     p = v[own]
     low, high = p.min(0), p.max(0)
-    shift = COMPASS - (low[ACROSS] + high[ACROSS]) / 2
-    if abs(shift) < 0.001:
+    if high[X] > BOARD - 0.01:
         return 0
     glass = faces_of(body, M + 'glass_ffffff')
     index = set(own)
@@ -133,10 +137,22 @@ def compass(path):
         if (v[piece] >= low - 0.02).all() and (v[piece] <= high + 0.02).all():
             index |= set(piece)
     index = sorted(index)
-    v[index, ACROSS] += shift
+    middle = (low + high) / 2
+
+    def turned(angle):
+        c, s = np.cos(angle), np.sin(angle)
+        q = v[index] - middle
+        return np.stack([c * q[:, X] - s * q[:, ACROSS], q[:, UP], s * q[:, X] + c * q[:, ACROSS]], 1) * SMALLER
+
+    angle = min(np.radians(np.arange(-80, 81)), key=lambda a: np.ptp(turned(a)[:, X]))
+    q = turned(angle)
+    q[:, X] *= DEEP / np.ptp(q[:, X])
+    q += np.array((BOARD - 0.002, COMPASS[0], COMPASS[1])) - np.array((q[:, X].max(), (q[:, UP].min() + q[:, UP].max()) / 2,
+                                                                 (q[:, ACROSS].min() + q[:, ACROSS].max()) / 2))
+    v[index] = q
     put(body, rows, v, index)
     open(path, 'w').write('\n'.join(body + rest) + '\n')
-    return shift
+    return np.degrees(angle)
 
 
 def main():
@@ -150,7 +166,7 @@ def main():
             done.append('%s pressed from %.0f mm to %.0f' % (name[:-4], was * 1000, RIM * 1000))
     moved = compass(os.path.join(FOLDER, 'fokker-e3.obj'))
     if moved:
-        done.append('the compass moved %.0f mm' % (moved * 1000))
+        done.append('the compass turned %.0f degrees onto the board' % moved)
     print('; '.join(done) or 'the shapes are as they should be')
 
 
