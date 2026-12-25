@@ -333,8 +333,11 @@ def paint_propeller():
     across = ((np.arange(h) + 0.5) / h * BLADE[1])[:, None] * np.ones((1, w))
     along = ((np.arange(w) + 0.5) / w * BLADE[0])[None, :] * np.ones((h, 1))
     layer = np.floor((across + 0.004 * broad) / 0.02)                               # 2 cm laminations
-    shade = np.where(layer % 2 == 0, 1.0, 0.86)
-    glue = ridge((across + 0.004 * broad) % 0.02, 0.0012)
+    # by the boss, where two blades' charts meet on a diagonal, the wood is plain: no grain or ply to break there
+    root = np.clip((along - 0.12) / 0.2, 0, 1) ** 2 * (3 - 2 * np.clip((along - 0.12) / 0.2, 0, 1))
+    shade = 1 - root * np.where(layer % 2 == 0, 0.0, 0.14)
+    glue = root * ridge((across + 0.004 * broad) % 0.02, 0.0012)
+    grain, broad = grain * root, broad * root
     tone = shade * (1 + 0.09 * grain + 0.05 * fine + 0.07 * broad) * (1 - 0.3 * glue)
     colour = np.array((84.0, 45.0, 24.0)) * tone[..., None]
     boss = np.clip(1 - along / 0.16, 0, 1)

@@ -143,8 +143,8 @@ def paint():
         c = colour[area] * (1 + 0.03 * ridge(d, 0.019) * nose)[..., None]          # the tapes over the ribs
         for spar in ((5.25, 3.75) if wing else (-7.45,)):
             z += 0.5 * ridge(along - spar, 0.03)
-        if name.endswith('under'):
-            c *= 0.93
+        if name.endswith('under'):         # in the shade its clouding reads as blotches: less of it
+            c = 0.93 * (0.6 * linen[None, None] * (1 + 0.03 * ridge(d, 0.019) * nose)[..., None] + 0.4 * c)
         if name in ROUNDELS:
             c = rings(c, out, along, ROUNDELS[name], m, cloud[area], mottle[area])
             x, y, r = ROUNDELS[name]
@@ -158,8 +158,8 @@ def paint():
         along = (station + (xs - x0 + 0.5) * m).astype(np.float32)
         up = ((bottom - ys - 0.5) * m - 0.6).astype(np.float32)
         d = np.abs((up + 0.125) % 0.25 - 0.125)
-        z = 1.3 * ridge(d, 0.021)
-        c = colour[area] * (1 + 0.03 * ridge(d, 0.019))[..., None]
+        z = 0.5 * ridge(d, 0.021)          # upright in the sun, a rib shows far more than a wing's does
+        c = colour[area] * (1 + 0.02 * ridge(d, 0.019))[..., None]
         if name == 'rudder':
             for a, b, rgb in ((-8.20, -7.0, BLUE), (-8.70, -8.20, WHITE), (-9.6, -8.70, RED)):
                 cover = np.clip(np.minimum(along - a, b - along) / (1.5 * m), 0, 1)[..., None]
