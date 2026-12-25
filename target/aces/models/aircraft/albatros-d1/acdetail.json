@@ -2,32 +2,32 @@
  "albd2_f": {
   "classes": {
    "aluminium": 0.0003,
-   "lacquer": 0.4015,
+   "lacquer": 0.015,
    "linen": 0.0434,
    "paint": 0.0204,
    "rubber": 0.0167,
    "steel": 0.019,
-   "wood": 0.0802
+   "wood": 0.4667
   },
   "default": {
-   "gloss_median": 278.6,
-   "spec_mean": 0.313
+   "gloss_median": 20.4,
+   "spec_mean": 0.124
   },
   "jasta10": {
-   "gloss_median": 278.6,
-   "spec_mean": 0.313
+   "gloss_median": 20.4,
+   "spec_mean": 0.124
   },
   "jasta16": {
-   "gloss_median": 278.6,
-   "spec_mean": 0.313
+   "gloss_median": 20.4,
+   "spec_mean": 0.124
   },
   "jasta4": {
-   "gloss_median": 278.6,
-   "spec_mean": 0.313
+   "gloss_median": 20.4,
+   "spec_mean": 0.124
   },
   "jasta7": {
-   "gloss_median": 278.6,
-   "spec_mean": 0.313
+   "gloss_median": 20.4,
+   "spec_mean": 0.124
   },
   "specularity": 3.25
  },
