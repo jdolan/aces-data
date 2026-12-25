@@ -12,10 +12,10 @@
 {
 	"classname" "worldspawn"
 	"message" "Fokkers: 17 January 1916"
-	"brief" "A German single-seater now fires through its own
+	"brief" "A new German single-seater fires through its own
 propeller, and nobody goes over alone.
 A two-seater is to photograph Passchendaele.
-Our third has a bad engine, so it is you and one
+Our third scout has a bad engine, so it is up to you and one
 other to take it there and back.
 Hawker writes that there will be a place for you in
 his squadron.
@@ -35,7 +35,7 @@ Bring the two-seater home, and yourself."
 	"clouds" "0.45"
 	"cloud_base" "1700"
 	"cloud_top" "2400"
-	"cloud_seed" "19160117"
+	"cloud_seed" "117"
 }
 {
 	"intensity" "1.0"
@@ -1643,7 +1643,8 @@ Bring the two-seater home, and yourself."
 	"targetname" "recon_5"
 	"origin" "-4600 -1400 1100"
 }
-// the Fokkers, a pair that meets the reconnaissance as it crosses, and another that comes later
+// the Fokkers, a pair that meets the reconnaissance as it crosses, and another that comes later; they hunt, with no
+// route, since a flight on a route attacks only what comes close
 {
 	"classname" "func_aerodrome_team2"
 	"targetname" "fokkers_east"
@@ -1715,7 +1716,6 @@ Bring the two-seater home, and yourself."
 	"delay" "150"
 	"respawn" "-1"
 	"ai" "airmen-germany airmen-germany"
-	"target" "hunt_0"
 }
 {
 	"classname" "info_flight"
@@ -1726,43 +1726,6 @@ Bring the two-seater home, and yourself."
 	"delay" "240"
 	"respawn" "-1"
 	"ai" "airmen-germany airmen-germany"
-	"target" "lurk_0"
-}
-{
-	"classname" "info_waypoint"
-	"targetname" "hunt_0"
-	"origin" "2600 1800 1600"
-	"target" "hunt_1"
-}
-{
-	"classname" "info_waypoint"
-	"targetname" "hunt_1"
-	"origin" "4600 3400 1500"
-	"target" "hunt_2"
-}
-{
-	"classname" "info_waypoint"
-	"targetname" "hunt_2"
-	"origin" "3600 0 1500"
-	"target" "hunt_0"
-}
-{
-	"classname" "info_waypoint"
-	"targetname" "lurk_0"
-	"origin" "-600 2600 1500"
-	"target" "lurk_1"
-}
-{
-	"classname" "info_waypoint"
-	"targetname" "lurk_1"
-	"origin" "1800 3000 1500"
-	"target" "lurk_2"
-}
-{
-	"classname" "info_waypoint"
-	"targetname" "lurk_2"
-	"origin" "600 800 1400"
-	"target" "lurk_0"
 }
 
 // The machine guns along the front, by scripts/aces/nestline.py

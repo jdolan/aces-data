@@ -7,4 +7,5 @@ PYTHON=${ACES_PYTHON:-python3}
 "$PYTHON" -I -B "$HERE/wartime.py"
 "$PYTHON" -I -B "$HERE/finishes.py"
 "$PYTHON" -I -B "$HERE/wings.py"
+"$PYTHON" -I -B "$HERE/fittings.py"
 "$PYTHON" -I -B "$HERE/../../acocclusion.py" handley-page-o400 > /dev/null

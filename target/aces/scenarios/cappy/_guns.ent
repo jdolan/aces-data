@@ -1,0 +1,659 @@
+// Cappy's guns along the front, a part: the batteries of both teams and where each gun aims, and their
+// anti-aircraft guns, as the campaign's big days have them.
+
+{
+	"classname" "func_artillery_team1"
+	"model" "models/mapobjects/artillery/light-gun/light-gun.obj"
+	"origin" "-3900 -6000 1000"
+	"angle" "0"
+	"target" "team1_battery_0_1"
+	"name" "Entente battery 1"
+}
+{
+	"classname" "func_artillery_team1"
+	"model" "models/mapobjects/artillery/light-gun/light-gun.obj"
+	"origin" "-3900 -5980 1000"
+	"angle" "0"
+	"target" "team1_battery_0_4"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "team1_battery_0_1"
+	"team" "team1_battery_0"
+	"origin" "800 -6750 1000"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "team1_battery_0_2"
+	"team" "team1_battery_0"
+	"origin" "920 -6450 1000"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "team1_battery_0_3"
+	"team" "team1_battery_0"
+	"origin" "1040 -6150 1000"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "team1_battery_0_4"
+	"team" "team1_battery_0"
+	"origin" "800 -5850 1000"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "team1_battery_0_5"
+	"team" "team1_battery_0"
+	"origin" "920 -5550 1000"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "team1_battery_0_6"
+	"team" "team1_battery_0"
+	"origin" "1040 -5250 1000"
+}
+{
+	"classname" "func_artillery_team1"
+	"model" "models/mapobjects/artillery/field-howitzer/field-howitzer.obj"
+	"origin" "-3900 -3600 1000"
+	"angle" "0"
+	"target" "team1_battery_1_1"
+	"name" "Entente battery 2"
+}
+{
+	"classname" "func_artillery_team1"
+	"model" "models/mapobjects/artillery/field-howitzer/field-howitzer.obj"
+	"origin" "-3900 -3580 1000"
+	"angle" "0"
+	"target" "team1_battery_1_4"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "team1_battery_1_1"
+	"team" "team1_battery_1"
+	"origin" "800 -4350 1000"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "team1_battery_1_2"
+	"team" "team1_battery_1"
+	"origin" "920 -4050 1000"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "team1_battery_1_3"
+	"team" "team1_battery_1"
+	"origin" "1040 -3750 1000"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "team1_battery_1_4"
+	"team" "team1_battery_1"
+	"origin" "800 -3450 1000"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "team1_battery_1_5"
+	"team" "team1_battery_1"
+	"origin" "920 -3150 1000"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "team1_battery_1_6"
+	"team" "team1_battery_1"
+	"origin" "1040 -2850 1000"
+}
+{
+	"classname" "func_artillery_team1"
+	"model" "models/mapobjects/artillery/heavy-howitzer/heavy-howitzer.obj"
+	"origin" "-4800 -1200 1000"
+	"angle" "0"
+	"target" "team1_battery_2_1"
+	"name" "Entente battery 3"
+	"points" "5"
+}
+{
+	"classname" "func_artillery_team1"
+	"model" "models/mapobjects/artillery/heavy-howitzer/heavy-howitzer.obj"
+	"origin" "-4800 -1180 1000"
+	"angle" "0"
+	"target" "team1_battery_2_4"
+	"points" "5"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "team1_battery_2_1"
+	"team" "team1_battery_2"
+	"origin" "800 -1950 1000"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "team1_battery_2_2"
+	"team" "team1_battery_2"
+	"origin" "920 -1650 1000"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "team1_battery_2_3"
+	"team" "team1_battery_2"
+	"origin" "1040 -1350 1000"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "team1_battery_2_4"
+	"team" "team1_battery_2"
+	"origin" "800 -1050 1000"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "team1_battery_2_5"
+	"team" "team1_battery_2"
+	"origin" "920 -750 1000"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "team1_battery_2_6"
+	"team" "team1_battery_2"
+	"origin" "1040 -450 1000"
+}
+{
+	"classname" "func_artillery_team1"
+	"model" "models/mapobjects/artillery/light-gun/light-gun.obj"
+	"origin" "-3900 1200 1000"
+	"angle" "0"
+	"target" "team1_battery_3_1"
+	"name" "Entente battery 4"
+}
+{
+	"classname" "func_artillery_team1"
+	"model" "models/mapobjects/artillery/light-gun/light-gun.obj"
+	"origin" "-3900 1220 1000"
+	"angle" "0"
+	"target" "team1_battery_3_4"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "team1_battery_3_1"
+	"team" "team1_battery_3"
+	"origin" "800 450 1000"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "team1_battery_3_2"
+	"team" "team1_battery_3"
+	"origin" "920 750 1000"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "team1_battery_3_3"
+	"team" "team1_battery_3"
+	"origin" "1040 1050 1000"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "team1_battery_3_4"
+	"team" "team1_battery_3"
+	"origin" "800 1350 1000"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "team1_battery_3_5"
+	"team" "team1_battery_3"
+	"origin" "920 1650 1000"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "team1_battery_3_6"
+	"team" "team1_battery_3"
+	"origin" "1040 1950 1000"
+}
+{
+	"classname" "func_artillery_team1"
+	"model" "models/mapobjects/artillery/field-howitzer/field-howitzer.obj"
+	"origin" "-3900 3600 1000"
+	"angle" "0"
+	"target" "team1_battery_4_1"
+	"name" "Entente battery 5"
+}
+{
+	"classname" "func_artillery_team1"
+	"model" "models/mapobjects/artillery/field-howitzer/field-howitzer.obj"
+	"origin" "-3900 3620 1000"
+	"angle" "0"
+	"target" "team1_battery_4_4"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "team1_battery_4_1"
+	"team" "team1_battery_4"
+	"origin" "800 2850 1000"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "team1_battery_4_2"
+	"team" "team1_battery_4"
+	"origin" "920 3150 1000"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "team1_battery_4_3"
+	"team" "team1_battery_4"
+	"origin" "1040 3450 1000"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "team1_battery_4_4"
+	"team" "team1_battery_4"
+	"origin" "800 3750 1000"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "team1_battery_4_5"
+	"team" "team1_battery_4"
+	"origin" "920 4050 1000"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "team1_battery_4_6"
+	"team" "team1_battery_4"
+	"origin" "1040 4350 1000"
+}
+{
+	"classname" "func_artillery_team1"
+	"model" "models/mapobjects/artillery/light-gun/light-gun.obj"
+	"origin" "-3900 6000 1000"
+	"angle" "0"
+	"target" "team1_battery_5_1"
+	"name" "Entente battery 6"
+}
+{
+	"classname" "func_artillery_team1"
+	"model" "models/mapobjects/artillery/light-gun/light-gun.obj"
+	"origin" "-3900 6020 1000"
+	"angle" "0"
+	"target" "team1_battery_5_4"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "team1_battery_5_1"
+	"team" "team1_battery_5"
+	"origin" "800 5250 1000"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "team1_battery_5_2"
+	"team" "team1_battery_5"
+	"origin" "920 5550 1000"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "team1_battery_5_3"
+	"team" "team1_battery_5"
+	"origin" "1040 5850 1000"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "team1_battery_5_4"
+	"team" "team1_battery_5"
+	"origin" "800 6150 1000"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "team1_battery_5_5"
+	"team" "team1_battery_5"
+	"origin" "920 6450 1000"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "team1_battery_5_6"
+	"team" "team1_battery_5"
+	"origin" "1040 6750 1000"
+}
+{
+	"classname" "func_flak_team1"
+	"origin" "-2200 -4500 1000"
+	"angle" "0"
+}
+{
+	"classname" "func_flak_team1"
+	"origin" "-2200 -1500 1000"
+	"angle" "0"
+}
+{
+	"classname" "func_flak_team1"
+	"origin" "-2200 1500 1000"
+	"angle" "0"
+}
+{
+	"classname" "func_flak_team1"
+	"origin" "-2200 4500 1000"
+	"angle" "0"
+}
+{
+	"classname" "func_artillery_team2"
+	"model" "models/mapobjects/artillery/light-gun/light-gun.obj"
+	"origin" "4300 -6000 1000"
+	"angle" "180"
+	"target" "team2_battery_0_1"
+	"name" "German battery 1"
+}
+{
+	"classname" "func_artillery_team2"
+	"model" "models/mapobjects/artillery/light-gun/light-gun.obj"
+	"origin" "4300 -5980 1000"
+	"angle" "180"
+	"target" "team2_battery_0_4"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "team2_battery_0_1"
+	"team" "team2_battery_0"
+	"origin" "-800 -6750 1000"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "team2_battery_0_2"
+	"team" "team2_battery_0"
+	"origin" "-680 -6450 1000"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "team2_battery_0_3"
+	"team" "team2_battery_0"
+	"origin" "-560 -6150 1000"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "team2_battery_0_4"
+	"team" "team2_battery_0"
+	"origin" "-800 -5850 1000"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "team2_battery_0_5"
+	"team" "team2_battery_0"
+	"origin" "-680 -5550 1000"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "team2_battery_0_6"
+	"team" "team2_battery_0"
+	"origin" "-560 -5250 1000"
+}
+{
+	"classname" "func_artillery_team2"
+	"model" "models/mapobjects/artillery/field-howitzer/field-howitzer.obj"
+	"origin" "4300 -3600 1000"
+	"angle" "180"
+	"target" "team2_battery_1_1"
+	"name" "German battery 2"
+}
+{
+	"classname" "func_artillery_team2"
+	"model" "models/mapobjects/artillery/field-howitzer/field-howitzer.obj"
+	"origin" "4300 -3580 1000"
+	"angle" "180"
+	"target" "team2_battery_1_4"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "team2_battery_1_1"
+	"team" "team2_battery_1"
+	"origin" "-800 -4350 1000"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "team2_battery_1_2"
+	"team" "team2_battery_1"
+	"origin" "-680 -4050 1000"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "team2_battery_1_3"
+	"team" "team2_battery_1"
+	"origin" "-560 -3750 1000"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "team2_battery_1_4"
+	"team" "team2_battery_1"
+	"origin" "-800 -3450 1000"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "team2_battery_1_5"
+	"team" "team2_battery_1"
+	"origin" "-680 -3150 1000"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "team2_battery_1_6"
+	"team" "team2_battery_1"
+	"origin" "-560 -2850 1000"
+}
+{
+	"classname" "func_artillery_team2"
+	"model" "models/mapobjects/artillery/heavy-howitzer/heavy-howitzer.obj"
+	"origin" "5200 -1200 1000"
+	"angle" "180"
+	"target" "team2_battery_2_1"
+	"name" "German battery 3"
+	"points" "5"
+}
+{
+	"classname" "func_artillery_team2"
+	"model" "models/mapobjects/artillery/heavy-howitzer/heavy-howitzer.obj"
+	"origin" "5200 -1180 1000"
+	"angle" "180"
+	"target" "team2_battery_2_4"
+	"points" "5"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "team2_battery_2_1"
+	"team" "team2_battery_2"
+	"origin" "-800 -1950 1000"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "team2_battery_2_2"
+	"team" "team2_battery_2"
+	"origin" "-680 -1650 1000"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "team2_battery_2_3"
+	"team" "team2_battery_2"
+	"origin" "-560 -1350 1000"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "team2_battery_2_4"
+	"team" "team2_battery_2"
+	"origin" "-800 -1050 1000"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "team2_battery_2_5"
+	"team" "team2_battery_2"
+	"origin" "-680 -750 1000"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "team2_battery_2_6"
+	"team" "team2_battery_2"
+	"origin" "-560 -450 1000"
+}
+{
+	"classname" "func_artillery_team2"
+	"model" "models/mapobjects/artillery/light-gun/light-gun.obj"
+	"origin" "4300 1200 1000"
+	"angle" "180"
+	"target" "team2_battery_3_1"
+	"name" "German battery 4"
+}
+{
+	"classname" "func_artillery_team2"
+	"model" "models/mapobjects/artillery/light-gun/light-gun.obj"
+	"origin" "4300 1220 1000"
+	"angle" "180"
+	"target" "team2_battery_3_4"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "team2_battery_3_1"
+	"team" "team2_battery_3"
+	"origin" "-800 450 1000"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "team2_battery_3_2"
+	"team" "team2_battery_3"
+	"origin" "-680 750 1000"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "team2_battery_3_3"
+	"team" "team2_battery_3"
+	"origin" "-560 1050 1000"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "team2_battery_3_4"
+	"team" "team2_battery_3"
+	"origin" "-800 1350 1000"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "team2_battery_3_5"
+	"team" "team2_battery_3"
+	"origin" "-680 1650 1000"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "team2_battery_3_6"
+	"team" "team2_battery_3"
+	"origin" "-560 1950 1000"
+}
+{
+	"classname" "func_artillery_team2"
+	"model" "models/mapobjects/artillery/field-howitzer/field-howitzer.obj"
+	"origin" "4300 3600 1000"
+	"angle" "180"
+	"target" "team2_battery_4_1"
+	"name" "German battery 5"
+}
+{
+	"classname" "func_artillery_team2"
+	"model" "models/mapobjects/artillery/field-howitzer/field-howitzer.obj"
+	"origin" "4300 3620 1000"
+	"angle" "180"
+	"target" "team2_battery_4_4"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "team2_battery_4_1"
+	"team" "team2_battery_4"
+	"origin" "-800 2850 1000"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "team2_battery_4_2"
+	"team" "team2_battery_4"
+	"origin" "-680 3150 1000"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "team2_battery_4_3"
+	"team" "team2_battery_4"
+	"origin" "-560 3450 1000"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "team2_battery_4_4"
+	"team" "team2_battery_4"
+	"origin" "-800 3750 1000"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "team2_battery_4_5"
+	"team" "team2_battery_4"
+	"origin" "-680 4050 1000"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "team2_battery_4_6"
+	"team" "team2_battery_4"
+	"origin" "-560 4350 1000"
+}
+{
+	"classname" "func_artillery_team2"
+	"model" "models/mapobjects/artillery/light-gun/light-gun.obj"
+	"origin" "4300 6000 1000"
+	"angle" "180"
+	"target" "team2_battery_5_1"
+	"name" "German battery 6"
+}
+{
+	"classname" "func_artillery_team2"
+	"model" "models/mapobjects/artillery/light-gun/light-gun.obj"
+	"origin" "4300 6020 1000"
+	"angle" "180"
+	"target" "team2_battery_5_4"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "team2_battery_5_1"
+	"team" "team2_battery_5"
+	"origin" "-800 5250 1000"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "team2_battery_5_2"
+	"team" "team2_battery_5"
+	"origin" "-680 5550 1000"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "team2_battery_5_3"
+	"team" "team2_battery_5"
+	"origin" "-560 5850 1000"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "team2_battery_5_4"
+	"team" "team2_battery_5"
+	"origin" "-800 6150 1000"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "team2_battery_5_5"
+	"team" "team2_battery_5"
+	"origin" "-680 6450 1000"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "team2_battery_5_6"
+	"team" "team2_battery_5"
+	"origin" "-560 6750 1000"
+}
+{
+	"classname" "func_flak_team2"
+	"origin" "2200 -4500 1000"
+	"angle" "180"
+}
+{
+	"classname" "func_flak_team2"
+	"origin" "2200 -1500 1000"
+	"angle" "180"
+}
+{
+	"classname" "func_flak_team2"
+	"origin" "2200 1500 1000"
+	"angle" "180"
+}
+{
+	"classname" "func_flak_team2"
+	"origin" "2200 4500 1000"
+	"angle" "180"
+}

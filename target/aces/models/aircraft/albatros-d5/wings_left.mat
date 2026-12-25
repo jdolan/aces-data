@@ -2,7 +2,7 @@
 	diffusemap aircraft/albatros-d5/wings_left
 	roughness 2
 	hardness 1
-	specularity 1.75
+	specularity 1.25
 	normalmap aircraft/albatros-d5/wings_left_norm
 	specularmap aircraft/albatros-d5/wings_left_spec
 }

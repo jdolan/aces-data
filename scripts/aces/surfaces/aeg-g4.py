@@ -69,6 +69,7 @@ MATERIALS = [
     (r'crankcase', dict(roughness=1.25, hardness=1.25, specularity=2.0)),
     (r'radiator', dict(roughness=1.25, hardness=1.25, specularity=2.0)),
     (r'manifold', dict(roughness=1.25, hardness=1.0, specularity=1.5)),
-    (r'gunstock', dict(roughness=1.0, hardness=1.0, specularity=2.5)),
+    (r'gunstock|skid', dict(roughness=1.0, hardness=1.0, specularity=2.5)),
+    (r'disc', dict(roughness=1.0, hardness=1.0, specularity=1.25)),
     (r'propeller', dict(roughness=0.75, hardness=1.25, specularity=3.0)),                       # the windscreen, blended, as an aircraft's glass is
 ]
