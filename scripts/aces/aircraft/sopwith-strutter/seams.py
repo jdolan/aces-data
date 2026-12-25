@@ -32,6 +32,18 @@ def digest(path):
     return hashlib.sha1(open(path, 'rb').read()).hexdigest()
 
 
+LILAC = np.array((58.0, 61.0, 96.0))        # the wings' and tail's roundels' blue, grey and violet in the sun
+BLUE = np.array((42.0, 63.0, 121.0))        # the fuselage's, as the photographs have it
+
+
+def roundels(image):
+    """Pulls the lilac blue of the wings' roundels toward the fuselage's blue, texel by texel, keeping their grain."""
+    pixels = image.astype(np.float32)
+    near = np.exp(-((pixels - LILAC) ** 2).sum(-1) / (2 * 18.0 ** 2))
+    gain = 1 + near[..., None] * (BLUE / LILAC - 1)
+    return np.clip(pixels * gain, 0, 255).round().astype(np.uint8)
+
+
 def main():
     done = json.load(open(DONE)) if os.path.exists(DONE) else {}
     for skin, span in SPAN.items():
@@ -46,6 +58,8 @@ def main():
         r, g, b = image[..., 0], image[..., 1], image[..., 2]
         gain[(r > 1.7 * g) | (b > r)] = 1.0                 # the markings' red and blue, and the serial, as they are
         out = np.clip(image * gain[..., None], 0, 255).round().astype(np.uint8)
+        if skin != 'fuselage':
+            out = roundels(out)
         am.save_jpeg(Image.fromarray(out), path)
         done[skin] = digest(path)
         print('%s: lines softened, %.1f levels on average' % (skin, float((closed - light).mean() * (1 - KEEP))))
