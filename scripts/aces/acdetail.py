@@ -525,13 +525,23 @@ def make_layers(ctx, rgb):
     """Every layer of one skin, from its clean paint and its places."""
     r = ctx.recipe
     geo = ctx.geo
-    # what is placed by position falls only where a texel is one place: a recipe's `regions` with placed=0 are
+    # what is placed by position falls only where a texel is one place: a recipe's `regions` under placed 0.5 are
     # parts of a skin that lie over one another, as a triplane's undersides. Their height, which jumps from one
     # to another in wedges, is held level, so that the blotches and grime sampled by place run unbroken.
     placed = region_field(ctx, 'placed', 1.0)
     shared = placed < 0.5
     if shared.any():
         geo.pos[shared, 1] = np.median(geo.pos[shared, 1])
+    # where they lie wholly over one another, placed=0, their chord and span jump too, and showed as broken shapes
+    # in the grime: each texel there is sampled where it lies in the picture, chord along u and span along v, clear
+    # of the features that are placed. (A copy: the liveries paint by the true places.)
+    over = placed <= 0.0
+    if over.any():
+        geo.pos = geo.pos.copy()
+        rows, cols = np.nonzero(over)
+        size = np.median(geo.mpp[over])
+        geo.pos[over, 0] = 100.0 + cols * size
+        geo.pos[over, 2] = rows * size
     P, N = geo.pos, geo.nrm
     x, y, z = P[..., 0], P[..., 1], P[..., 2]
     L = Layers()
