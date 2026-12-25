@@ -20,6 +20,11 @@
    "roughness": 2,
    "specularity": 1.5
   },
+  "cowl": {
+   "hardness": 1.5,
+   "roughness": 0.0,
+   "specularity": 2.0
+  },
   "divers": {
    "hardness": 2.0,
    "roughness": 2,

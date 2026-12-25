@@ -43,8 +43,8 @@ SKINS = {
                  offset=0.0),
             dict(RIDGE, name='lower wing', objects=r'/ailesB$', span='z', mirror=True, spacing=0.30, offset=0.48),
             dict(RIDGE, name='tailplane and elevator', objects=r'/(ailes2|profondeur)$', span='z', mirror=True,
-                 spacing=0.25, offset=0.0),
-            dict(RIDGE, name='rudder', objects=r'/direction$', span='y', spacing=0.22, offset=0.0),
+                 spacing=0.25, offset=0.0, strength=5.0),       # closer ribs than the wings': gentler (common.py ridge())
+            dict(RIDGE, name='rudder', objects=r'/direction$', span='y', spacing=0.22, offset=0.0, strength=3.0),
         ],
     ),
     'interior': dict(source='Interior/interior.png', material='aircraft/albatros-b2/interior',
@@ -78,6 +78,7 @@ MATERIALS = [
     (r'.*glass.*', dict(hardness=3.0, specularity=6.0)),
     # the fabric and the parts that wear its picture, as Jay set them in the aircraft viewer
     (r'texture(_[a-z]+)?', dict(roughness=2.0, hardness=1.0, specularity=3.25)),
+    (r'cowl', dict(roughness=0.5, hardness=1.5, specularity=2.0)),     # the shared casting's picture, a gentler relief
     (r'interior|panel|seat|compass', dict(hardness=2.0, specularity=1.5)),
     (r'alt|asi|tach|turn|divers|fuelselector|pump', dict(hardness=2.0, specularity=2.0)),
     (r'.*glass.*', dict(hardness=3.0, specularity=6.0)),

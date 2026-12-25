@@ -23,13 +23,13 @@
  "texture": {
   "classes": {
    "lacquer": 0.0143,
-   "linen": 0.3516,
+   "linen": 0.3515,
    "rubber": 0.012,
    "steel": 0.0022,
    "wood": 0.1369
   },
   "default": {
-   "gloss_median": 13.9,
+   "gloss_median": 14.0,
    "spec_mean": 0.101
   },
   "specularity": 3.25

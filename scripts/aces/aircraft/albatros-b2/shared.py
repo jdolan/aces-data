@@ -47,10 +47,12 @@ def wrapped(name):
     return uvs
 
 
-def reassign(suffix, name, mapper):
+def reassign(suffix, name, mapper, skip=()):
     """The faces of the skin's alias `suffix` (or of the material whose name is `suffix`) in every OBJ onto materials/`name`."""
     source, total = ('%s_%s' % (SKIN, suffix) if '/' not in suffix else suffix), 0
     for path in sorted(glob.glob(os.path.join(FOLDER, '*.obj'))):
+        if os.path.basename(path) in skip:
+            continue
         body, rest = rewood.read_obj(path)
         v = np.array([[float(a) for a in l.split()[1:4]] for l in body if l.startswith('v ')])
         vts = sum(l.startswith('vt ') for l in body)
@@ -81,9 +83,22 @@ def reassign(suffix, name, mapper):
             kept.append(line)
         kept = [l for i, l in enumerate(kept)
                 if not l.startswith('usemtl ') or (i + 1 < len(kept) and kept[i + 1].startswith('f '))]
-        rewood.write_obj(path, kept, rest, vts, fresh, {'materials/' + name: moved})
+        rewood.write_obj(path, kept, rest, vts, fresh, {name if '/' in name else 'materials/' + name: moved})
         total += len(moved)
     print('%d faces to materials/%s' % (total, name))
+
+
+def cowl():
+    """The cowl's own material: the shared cast aluminium's picture, with a gentler relief (the casting's pebbles
+    show in the cowl's shade)."""
+    with open(os.path.join(FOLDER, 'cowl.mat'), 'w') as f:
+        f.write('{\n\tdiffusemap materials/casting\n\troughness 0.5\n\thardness 1.5\n\tspecularity 2\n}\n')
+
+
+def short_thin(p, across=0.08):
+    """rewood's test of a strut, but for a piece over 6 cm long that is twice as long as it is across."""
+    extent = rewood.lengths(p)[2]
+    return extent[0] > 0.06 and extent[1] < across and extent[0] > 2 * extent[1]
 
 
 def reddish(skin, uv):
@@ -92,13 +107,21 @@ def reddish(skin, uv):
 
 
 def main():
-    for part, name, mapper in [('engine', 'engine', planar('engine')), ('radiator', 'radiator', planar('radiator')),
-                               ('fittings', 'steel', planar('steel')), ('wires', 'gunsteel', planar('gunsteel')),
-                               ('cowl', 'casting', wrapped('casting')),
-                               ('materials/aluminium', 'casting', wrapped('casting'))]:   # the cowl, once on the aluminium
+    if sys.argv[1:] == ['mat']:         # acsurfaces.py rewrites the .mat at roughness 0: put the cowl's back, last
+        return cowl()
+    COWL = 'aircraft/albatros-b2/cowl'
+    for part, name, mapper in [('engine', 'enamel', planar('enamel')), ('materials/engine', 'enamel', planar('enamel')),
+                               ('radiator', 'radiator', planar('radiator')),
+                               ('fittings', 'gunsteel', planar('gunsteel')), ('wires', 'gunsteel', planar('gunsteel')),
+                               ('cowl', COWL, wrapped('casting')), ('materials/aluminium', COWL, wrapped('casting')),
+                               ('materials/casting', COWL, wrapped('casting'))]:       # the cowl, as it was once on these
         reassign(part, name, mapper)
+    cowl()
+    # the legs and axle fairing are painted steel tube, not polished: the bright steel stays on the hub alone
+    reassign('materials/steel', 'gunsteel', planar('gunsteel'), skip=('propeller-hub.obj',))
     rewood.RECIPES[AIRCRAFT] = [dict(material=SKIN + '_wood', to='woods/spruce', wood='spruce', struts=True)]
     rewood.wood_at = reddish
+    rewood.long_thin = short_thin        # the V struts' red feet and the small stays, which rewood's 25 cm leaves red
     opened = rewood.Image.open
     # the faces' material is an alias of the skin, which has no picture of its own: read the skin's
     rewood.Image.open = lambda path, *a: opened(path.replace('texture_wood', 'texture'), *a)
