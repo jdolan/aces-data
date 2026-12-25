@@ -343,8 +343,9 @@ def paint_propeller():
     boss = np.clip(1 - along / 0.16, 0, 1)
     colour *= (1 - 0.3 * boss)[..., None]
     height = 0.2 * grain - 0.3 * glue
-    shine = 50 * (1 + 0.06 * grain)
-    write_material(FOLDER, M, 'propeller', colour, height, np.dstack((shine,) * 3), 165, (1.0, 1.5, 2.0))
+    # (a brighter varnish turned the blade that faces the sun pale beside its neighbour, a hard edge at the boss)
+    shine = 28 * (1 + 0.06 * grain)
+    write_material(FOLDER, M, 'propeller', colour, height, np.dstack((shine,) * 3), 110, (1.0, 1.5, 2.0))
     with open(os.path.join(FOLDER, 'propeller.mat'), 'w') as f:
         f.write('{\n\tdiffusemap %spropeller\n\troughness 1\n\thardness 1.5\n\tspecularity 2\n\tnormalmap %spropeller_norm\n'
                 '\tspecularmap %spropeller_spec\n}\n' % (M, M, M))

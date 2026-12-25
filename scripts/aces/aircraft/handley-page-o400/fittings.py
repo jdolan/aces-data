@@ -149,13 +149,14 @@ def board(obj):
     if DIALS in obj.head:
         return 0
     added = 0
+    first = {m: list(obj.groups[m]) for m in (M + 'alt', M + 'asi', M + 'glass_ffffff')}     # the model's own
     for name, shift in COPIES:
-        faces = obj.groups[M + name]
+        faces = first[M + name]
         p = np.array([obj.p[c[0] - 1] for face in faces for c in face])
         low, high = p.min(0) - 0.01, p.max(0) + 0.01
         for material in (M + name, M + 'glass_ffffff'):
             new, copy = {}, []
-            for face in list(obj.groups[material]):
+            for face in first[material]:
                 q = np.array([obj.p[c[0] - 1] for c in face])
                 if (q < low).any() or (q > high).any():
                     continue
