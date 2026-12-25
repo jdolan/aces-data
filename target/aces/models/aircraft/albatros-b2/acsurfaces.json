@@ -55,6 +55,11 @@
    "roughness": 2,
    "specularity": 6.0
   },
+  "legs": {
+   "hardness": 1.0,
+   "roughness": 1.0,
+   "specularity": 1.0
+  },
   "panel": {
    "hardness": 2.0,
    "roughness": 2,
@@ -185,8 +190,8 @@
     "ribbed": {
      "spec_mean": 0.18,
      "texels": 5568044,
-     "tilt_mean": 5.95,
-     "tilt_p95": 15.97
+     "tilt_mean": 5.9,
+     "tilt_p95": 15.96
     }
    },
    "diffuse": {

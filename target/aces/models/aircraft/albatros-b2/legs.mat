@@ -1,0 +1,8 @@
+{
+	diffusemap aircraft/albatros-b2/legs
+	roughness 0.7
+	hardness 1.5
+	specularity 2
+	normalmap materials/gunsteel_norm
+	specularmap materials/gunsteel_spec
+}

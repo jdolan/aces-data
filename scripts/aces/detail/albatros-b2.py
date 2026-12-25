@@ -6,7 +6,7 @@ from shared import COAMING, FG, from_surfaces, places, grey, hue, dark
 AIRCRAFT = 'albatros-b2'
 
 globals().update(places(AIRCRAFT, exhausts='right'))
-PATCHES = 6
+PATCHES = 0         # no repair patches: two showed as grey squares on the upper wing
 GRIME = 0.2         # acdetail's blotches of grime, 35 cm across, read as brown clouds on every wing: the Sk 1's linen is clean
 
 SKINS = {
