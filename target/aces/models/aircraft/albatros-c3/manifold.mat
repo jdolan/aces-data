@@ -1,0 +1,6 @@
+{
+	diffusemap aircraft/albatros-c3/manifold
+	roughness 1
+	hardness 1
+	specularity 1.5
+}

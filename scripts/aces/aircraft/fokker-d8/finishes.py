@@ -1,0 +1,161 @@
+#!/usr/bin/env python3
+"""
+The Fokker D.VIII's parts that are not cloth, plywood or the cowl, off the `fuselage` skin: finishes.py
+
+Its conversion packed each class of part into a band of rows of the `fuselage` atlas (src/aces/aircraft/
+fokker-d8/atlas.json), so a face's part is read from the band its texture coordinates lie in:
+
+    strut      the steel tube of the cabane and the undercarriage, to `tube`, an even coat of the olive paint
+    tyre       to the shared rubber
+    fittings   horns, steps, cables and turnbuckles, to the shared cast metal, which reads as grey steel
+
+The rotary engine and the propeller's boss plate wore `iron` and `alloy`, each one flat colour, the plate near
+white: both go to the shared cast metal too, and their own files go.
+
+What is left on the skin is the cowl, the decking, the axle's wing, the wheel covers and the cockpit's lining.
+Each moved face is mapped across itself at its tile's size, as materials.py --assign does. Run again it moves
+nothing.
+
+It also paints the propeller afresh, by each texel's place on the blade, with the AEG G.IV's function: plies
+through the blade's depth, dark walnut and ash, and a steel plate on the boss. The conversion's had its plies
+across each of the many small charts the blades are cut into, which read as a zebra's stripes. Run with Python's -I; needs numpy, scipy and Pillow.
+"""
+import glob, importlib.util, json, os, sys
+import numpy as np
+from PIL import Image
+from scipy import ndimage
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+SCRIPTS = os.path.dirname(os.path.dirname(HERE))
+sys.path.insert(0, SCRIPTS)
+import materials, rewood
+
+AIRCRAFT = 'fokker-d8'
+ROOT = os.path.abspath(os.path.join(SCRIPTS, '..', '..'))
+FOLDER = os.path.join(ROOT, 'target', 'aces', 'models', 'aircraft', AIRCRAFT)
+ATLAS = json.load(open(os.path.join(ROOT, 'src', 'aces', 'aircraft', AIRCRAFT, 'atlas.json')))['fuselage']
+SKIN = 'aircraft/%s/fuselage' % AIRCRAFT
+SIZE = 2048
+
+# band: the material its faces go to, and the metres one repeat of that material's picture covers
+TUBE = 'aircraft/%s/tube' % AIRCRAFT
+MOVES = {
+    'strut': (TUBE, (0.25, 0.25)),
+    'tyre': ('materials/rubber', materials.FINISH['rubber'][1]),
+    'fittings': ('materials/casting', materials.FINISH['casting'][1]),
+}
+# The tubes' paint: a dark grey-green coat on steel tube, satin, as the cabane and undercarriage of the fuselage
+# at Trento are (photos/fokker-d8/trento-nose-propeller-undercarriage.jpg), not the cowl's olive, which the
+# conversion gave them and which the sun turned yellow.
+OLIVE = (56, 63, 54)
+FINISH = dict(roughness=1, hardness=1.5, specularity=3)
+# The propeller's roughness, and the hardness and specularity that Jay saved for it.
+PROPELLER = (1.0, 1.0, 3.25)
+# the conversion's materials of one colour, which the shared cast metal replaces
+FLAT = ('iron', 'alloy')
+
+
+def paint():
+    """The tube's paint and its maps: an even coat, faintly clouded, no relief, a satin sheen. No grain: on a
+    rod a texel's width of noise sparkles, and a streak reads as wood."""
+    rng = np.random.default_rng(8)
+    size = 256
+    cloud = ndimage.gaussian_filter(rng.standard_normal((size, size)), 14, mode='wrap')
+    cloud /= np.abs(cloud).max()
+    rgb = np.clip(np.array(OLIVE)[None, None] * (1 + 0.06 * cloud[..., None]), 0, 255)
+    base = os.path.join(FOLDER, 'tube')
+    Image.fromarray(np.round(rgb).astype(np.uint8), 'RGB').save(base + '.jpg', quality=92)
+    flat = np.zeros((size, size, 3), np.uint8)
+    flat[:] = (128, 128, 255)
+    Image.fromarray(flat, 'RGB').save(base + '_norm.jpg', quality=92)
+    spec = np.zeros((size, size, 4), np.uint8)
+    spec[..., :3] = np.round(92 + 10 * cloud)[..., None]
+    spec[..., 3] = 150
+    Image.fromarray(spec, 'RGBA').save(base + '_spec.png')
+    with open(base + '.mat', 'w') as f:
+        f.write('{\n\tdiffusemap %s\n\troughness %g\n\thardness %g\n\tspecularity %g\n\tnormalmap %s_norm\n'
+                '\tspecularmap %s_spec\n}\n' % (TUBE, FINISH['roughness'], FINISH['hardness'],
+                                                 FINISH['specularity'], TUBE, TUBE))
+
+
+def propeller():
+    """The propeller's picture and maps, by the AEG's function, on this aircraft's own files."""
+    spec = importlib.util.spec_from_file_location('aeg_metals', os.path.join(HERE, '..', 'aeg-g4', 'metals.py'))
+    aeg = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(aeg)
+    aeg.FOLDER, aeg.M = FOLDER, 'aircraft/%s/' % AIRCRAFT
+    aeg.PLY = 0.03                                   # seven plies through a boss 22 cm deep
+    aeg.FINISH = dict(aeg.FINISH, propeller=PROPELLER)
+    aeg.propeller([os.path.join(FOLDER, 'propeller.obj'), os.path.join(FOLDER, 'propeller-hub.obj')])
+    # The wood lighter and more golden than the AEG's walnut: the propeller at Trento and Old Rhinebeck's are
+    # honey-coloured, varnished (photos/fokker-d8/trento-nose-propeller-undercarriage.jpg). The steel plates keep
+    # their colour: they are the texels that are grey.
+    file = os.path.join(FOLDER, 'propeller.jpg')
+    rgb = np.asarray(Image.open(file).convert('RGB')).astype(np.float32)
+    wood = (rgb[..., 0] > rgb[..., 2] * 1.35)[..., None]
+    # and its plies nearer one another in tone, half their contrast: seven stripes of walnut and ash read as a zebra's
+    light = rgb.sum(-1, keepdims=True)
+    even = (light[wood].mean() / np.maximum(light, 1)) ** 0.5
+    rgb = np.where(wood, rgb * even * np.array((2.0, 1.75, 1.4), np.float32), rgb)
+    Image.fromarray(np.clip(rgb, 0, 255).round().astype(np.uint8), 'RGB').save(file, quality=92)
+    # No relief: the blades' charts are slivers, across which the grain's slopes broke the varnish's highlight
+    # into pale flecks along each blade.
+    flat = np.zeros((16, 16, 3), np.uint8)
+    flat[:] = (128, 128, 255)
+    size = Image.open(os.path.join(FOLDER, 'propeller.jpg')).size
+    Image.fromarray(flat, 'RGB').resize(size).save(os.path.join(FOLDER, 'propeller_norm.jpg'), quality=92)
+
+
+def band(uv):
+    """The atlas's band that a face's texture coordinates lie in."""
+    y = (1 - uv[:, 1].mean()) * SIZE
+    for cls, (x0, y0, x1, y1) in ATLAS.items():
+        if y0 <= y < y1:
+            return cls
+    return None
+
+
+def move(path):
+    body, rest = rewood.read_obj(path)
+    v = np.array([[float(a) for a in s.split()[1:4]] for s in body + rest if s.startswith('v ')])
+    vt = np.array([[float(a) for a in s.split()[1:3]] for s in body + rest if s.startswith('vt ')])
+    vts = sum(s.startswith('vt ') for s in body)
+    kept, fresh, new, material = [], [], {}, None
+    for line in body:
+        if line.startswith('usemtl '):
+            material = line.split()[1]
+        if line.startswith('f ') and material == SKIN:
+            corners = [c.split('/') for c in line.split()[1:]]
+            to = MOVES.get(band(vt[[int(c[1]) - 1 for c in corners]]))
+            if to:
+                p = v[[int(c[0]) - 1 for c in corners]]
+                n = np.abs(np.cross(p[1] - p[0], p[2] - p[0]))
+                i, j = [k for k in range(3) if k != int(np.argmax(n))]
+                for c, q in zip(corners, p):
+                    fresh.append('vt %.5f %.5f' % (q[i] / to[1][0], q[j] / to[1][1]))
+                    c[1] = str(vts + len(fresh))
+                new.setdefault(to[0], []).append('f ' + ' '.join('/'.join(c) for c in corners))
+                continue
+        kept.append(line)
+    if not fresh:
+        return 0
+    kept = [s for i, s in enumerate(kept) if not (s.startswith('usemtl ') and materials.emptied(kept, i))]
+    rewood.write_obj(path, kept, rest, vts, fresh, new)
+    return sum(len(f) for f in new.values())
+
+
+def main():
+    paint()
+    propeller()
+    for path in sorted(glob.glob(os.path.join(FOLDER, '*.obj'))):
+        n = move(path)
+        if n:
+            print('%s: %d faces off the skin' % (os.path.basename(path), n))
+    for name in FLAT:
+        materials.assign(AIRCRAFT, 'aircraft/%s/%s' % (AIRCRAFT, name), 'casting')
+        for file in glob.glob(os.path.join(FOLDER, name + '.*')) + glob.glob(os.path.join(FOLDER, name + '_*')):
+            os.remove(file)
+
+
+if __name__ == '__main__':
+    main()
