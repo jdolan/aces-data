@@ -38,6 +38,7 @@ import rewood
 from acmaps import noise, write_material
 from PIL import Image
 from scipy import ndimage
+from scipy.spatial import cKDTree
 
 spec = importlib.util.spec_from_file_location('aeg_metals', os.path.join(SCRIPTS, 'aircraft', 'aeg-g4', 'metals.py'))
 aeg = importlib.util.module_from_spec(spec)
@@ -171,10 +172,9 @@ def skins():
 
 def propeller(path):
     """The airscrew, which wore a photograph of one, blotched orange, with red tips, and whose faces' texture
-    coordinates were scattered over that sheet: each face is laid flat on the airscrew's disc, what faces ahead
-    on one half of a picture of its own and what faces aft on the other, the blades' length up the picture.
-    aeg.propeller() paints it from where each texel is on the blade (its plies and its boss's plate), and the
-    varnish warms that to mahogany. Faces already laid so are left."""
+    coordinates were scattered over that sheet: it takes a picture of its own, laid by depth and by the blades'
+    length. aeg.propeller() paints it from where each texel is in the blade (its plies and its boss's plates),
+    and the varnish warms that to mahogany. Faces already laid so are left."""
     body, rest = rewood.read_obj(path)
     v = np.array([[float(a) for a in l.split()[1:4]] for l in body if l.startswith('v ')])
     vt = np.array([[float(a) for a in l.split()[1:3]] for l in body if l.startswith('vt ')])
@@ -186,21 +186,24 @@ def propeller(path):
             mine.append((k, [c.split('/') for c in line.split()[1:]]))
     points = v[sorted({int(c[0]) - 1 for _, corners in mine for c in corners})]
     reach = np.abs(points).max(0) * 1.04
-    # which face of the blade a face is of: ahead of the blade's middle there, or aft of it. The faces' winding
-    # doesn't say: by it, faces of both sides fell on the same texels, and the plies showed as shards.
-    cell = lambda q: (np.clip(((q[..., 1] / reach[1] + 1) * 60).astype(int), 0, 119),
-                      np.clip(((q[..., 2] / reach[2] + 1) * 8).astype(int), 0, 15))
-    total, count = np.zeros((120, 16)), np.zeros((120, 16))
-    np.add.at(total, cell(points), points[:, 0])
-    np.add.at(count, cell(points), 1)
-    near = ndimage.distance_transform_edt(count == 0, return_distances=False, return_indices=True)
-    middle = (total / np.maximum(count, 1))[near[0], near[1]]
+    low, high = points[:, 0].min() - 0.002, points[:, 0].max() + 0.002
+    # Where a face goes on the picture: across it by its depth along the airscrew's axis, up it by its place along
+    # the blades. The plies are slices of that depth, so whatever lies at one depth wears one ply, on either face
+    # of the blade and however the source's faces overlap: laid flat on the disc instead, a face took the ply of
+    # its neighbour on the blade's other side, and the blade broke into shards. The boss's plates face along the
+    # axis and would be laid on a line: they lie flat, fore and aft, beside the blades.
+    PLATE, SPAN = 0.1, 0.12                                  # the plates' reach, in metres and of the picture
     fresh, laid, same = [], [], True
     for _, corners in mine:
         q = v[[int(c[0]) - 1 for c in corners]]
-        side = 0.05 if q[:, 0].mean() >= middle[cell(q.mean(0))] else 0.55
+        n = np.cross(q[1] - q[0], q[2] - q[0])
+        n /= max(np.linalg.norm(n), 1e-12)
+        plate = abs(n[0]) > 0.7 and np.hypot(q[:, 1], q[:, 2]).max() < PLATE
         for c, one in zip(corners, q):
-            uv = (side + 0.4 * (one[2] / reach[2] + 1) / 2, (one[1] / reach[1] + 1) / 2)
+            if plate:
+                uv = (0.8 + one[2] / PLATE * SPAN, (0.25 if n[0] > 0 else 0.75) + one[1] / PLATE * SPAN)
+            else:
+                uv = (0.03 + 0.5 * (one[0] - low) / (high - low), 0.02 + 0.96 * (one[1] / reach[1] + 1) / 2)
             same = same and material == M + 'airscrew' and np.abs(vt[int(c[1]) - 1] - uv).max() < 2e-5
             fresh.append('vt %.5f %.5f' % uv)
             c[1] = str(len(vt) + len(fresh))
@@ -219,23 +222,21 @@ def propeller(path):
     faces_of, write = aeg.faces_of, aeg.write_material
     aeg.faces_of = lambda file, name, scale=1.0: faces_of(file, 'airscrew', scale)
     aeg.write_material = lambda folder, prefix, name, *more: write(folder, prefix, 'airscrew', *more)
-    # each texel's place is known from the layout, and its depth from the blade's two surfaces, smoothed: read
-    # from the faces that cover it, a stray inner face of the source's blade shows as a shard of another ply
-    ahead, aft = np.full((120, 16), -np.inf), np.full((120, 16), np.inf)
-    np.maximum.at(ahead, cell(points), points[:, 0])
-    np.minimum.at(aft, cell(points), points[:, 0])
-    surfaces = [ndimage.gaussian_filter(s[near[0], near[1]], 1.0) for s in (ahead, aft)]
     raster = aeg.raster
 
     def placed(size, uvs, places):
+        """Each texel's place, from the layout alone: its depth and its place along the blade, and for the grain
+        its depth again as its place across, so that the fibres run along the blade."""
         pos, nrm = raster(size, uvs, places)
         y, x = (np.mgrid[0:size, 0:size] + 0.5) / size
-        back = x >= 0.5
-        up = ((1 - y) * 2 - 1) * reach[1]
-        across = (((x - np.where(back, 0.55, 0.05)) / 0.4) * 2 - 1) * reach[2]
-        at = [(up / reach[1] + 1) * 60 - 0.5, (across / reach[2] + 1) * 8 - 0.5]
-        depth = np.where(back, ndimage.map_coordinates(surfaces[1], at, order=1, mode='nearest'),
-                         ndimage.map_coordinates(surfaces[0], at, order=1, mode='nearest'))
+        depth = low + (x - 0.03) / 0.5 * (high - low)
+        up = ((1 - y - 0.02) / 0.96 * 2 - 1) * reach[1]
+        across = depth * 3
+        for middle, at in ((0.25, high), (0.75, low)):
+            here = (np.abs(x - 0.8) <= SPAN * 1.1) & (np.abs(1 - y - middle) <= SPAN * 1.1)
+            depth = np.where(here, at, depth)
+            up = np.where(here, (1 - y - middle) / SPAN * PLATE, up)
+            across = np.where(here, (x - 0.8) / SPAN * PLATE, across)
         return np.dstack((depth, up, across)), nrm
 
     aeg.raster = placed
@@ -290,11 +291,56 @@ def move(path):
     return {what: len(faces) for what, faces in kinds.items()}
 
 
+def strays(path, name):
+    """The rudder's rib strips and edges, which each sampled one texel of the palette, most of them white, across
+    the red and the blue of its stripes: each such face of `name`'s takes the colour of the skin beside it, the
+    middle of the nearest face that has a picture (one facing its way, if there is one)."""
+    body, rest = rewood.read_obj(path)
+    v = np.array([[float(a) for a in l.split()[1:4]] for l in body if l.startswith('v ')])
+    vt = np.array([[float(a) for a in l.split()[1:3]] for l in body if l.startswith('vt ')])
+    mine, material = [], None
+    for k, line in enumerate(body):
+        if line.startswith('usemtl '):
+            material = line.split()[1]
+        elif line.startswith('f ') and material == M + name:
+            mine.append((k, [c.split('/') for c in line.split()[1:]]))
+    if not mine:
+        return 0
+    places = np.array([v[[int(c[0]) - 1 for c in corners[:3]]] for _, corners in mine])
+    uvs = np.array([vt[[int(c[1]) - 1 for c in corners[:3]]] for _, corners in mine])
+    e, f = uvs[:, 1] - uvs[:, 0], uvs[:, 2] - uvs[:, 0]
+    pictured = np.abs(e[:, 0] * f[:, 1] - e[:, 1] * f[:, 0]) * 2048 * 2048 / 2 >= 0.5
+    normal = np.cross(places[:, 1] - places[:, 0], places[:, 2] - places[:, 0])
+    normal /= np.maximum(np.linalg.norm(normal, axis=1), 1e-12)[:, None]
+    good = np.flatnonzero(pictured)
+    tree = cKDTree(places[good].mean(1))
+    fresh, laid, gone = [], [], set()
+    for i in np.flatnonzero(~pictured):
+        k, corners = mine[i]
+        near = good[tree.query(places[i].mean(0), k=min(24, len(good)))[1]]
+        sided = near[normal[near] @ normal[i] > 0.5]
+        near = sided if len(sided) else near
+        # one point of that face's picture, its middle: a corner laid by where it falls on the face strays off the
+        # face's swatch, and the palette has another colour there
+        uv = uvs[near[0]].mean(0)
+        if np.abs(uvs[i] - uv).max() < 2e-5:
+            continue                                                    # laid already
+        fresh.append('vt %.5f %.5f' % tuple(uv))
+        laid.append('f ' + ' '.join('/'.join((c[0], str(len(vt) + len(fresh))) + tuple(c[2:])) for c in corners))
+        gone.add(k)
+    if laid:
+        rewood.write_obj(path, [l for k, l in enumerate(body) if k not in gone], rest, len(vt), fresh,
+                         {M + name: laid})
+    return len(laid)
+
+
 def main():
     paths = sorted(glob.glob(os.path.join(FOLDER, '*.obj')))
     total = collections.Counter()
     for path in paths:
         total.update(move(path))
+    total['stray'] += strays(os.path.join(FOLDER, 'rudder.obj'), 'fuselage')
+    total += collections.Counter()                              # none is no count
     paint('black', (24, 24, 25), 50, 140)           # far darker than it reads in the viewer's sun
     paint('cowl', COWL, 60, 165, cloud=0.012)
     paint('olive', KHAKI, 26, 70)
