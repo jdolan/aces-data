@@ -146,7 +146,7 @@ def lay_skid(places):
         size = np.ptp(pts, axis=0)
         if pts[:, UP].mean() < -0.1 and size[X] > 0.4 and size[ACROSS] < 0.1:
             for i in part:
-                out[i] = (aeg.SPRUCE, box(places[i], aeg.tile_of(aeg.SPRUCE)))
+                out[i] = ('woods/spruce', box(places[i], (1.6, 1.6)))
     return out
 
 

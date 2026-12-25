@@ -144,10 +144,10 @@
   "fuselage": {
    "classes": {
     "fabric": {
-     "spec_mean": 0.179,
-     "texels": 6088650,
+     "spec_mean": 0.18,
+     "texels": 6058149,
      "tilt_mean": 1.63,
-     "tilt_p95": 4.59
+     "tilt_p95": 4.6
     },
     "metal": {
      "spec_mean": 0.55,
