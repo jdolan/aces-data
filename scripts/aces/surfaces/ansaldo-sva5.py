@@ -14,18 +14,19 @@ ROUGHNESS = 1.5
 SOURCE = '~/Coding/aces-sources/sva5/dl/x/Ansaldo-SVA5/Models'
 FILES = [('sva5.ac', 'sva5'), ('Interior/interior.ac', 'interior'), ('Interior/Panel/panel.ac', 'panel'),
          ('Interior/Seat/seat.ac', 'seat'), ('Interior/Panel/Instruments/yoke/yoke.ac', 'yoke')]
-DROPS = [r'^sva5/(propblur|propdisc)$', r'/HDR[^/]*$']
+# What finishes.py takes off the skin, onto materials of its own, is dropped here with it.
+DROPS = [r'^sva5/(propblur|propdisc)$', r'/HDR[^/]*$',
+         r'^sva5/(structure|axe|cable.*|attaches|tourvitres|oil|oil\.001|bol|echappes|roue[DG]|helice|pate)$']
+# The plain machine's skin, which aircraft/ansaldo-sva5/plywood.py paints: varnished plywood, clean linen.
+PLAIN = '~/Coding/aces-sources/sva5/up/texture_plain.png'
 
 SKINS = {
     'texture': dict(
-        source='texture.png', material='aircraft/ansaldo-sva5/texture', diffuse=SOURCE + '/texture.png',
+        source='texture.png', material='aircraft/ansaldo-sva5/texture', diffuse=PLAIN, rewooded=True,
         rules=[
             (r'/(ailes[HB2]|aileron[DG]|derive|direction|profondeur)$', 'ribbed'),
-            (r'/fuselage$', 'fabric'),
-            (r'/(bol|trous|echappes|oil|oil\.001|tourvitres)$', 'metal'),
-            (r'/attaches$', 'fittings'),
-            (r'/roue[DG]$', 'tyre'),
-            (r'/helice$', 'prop'),
+            (r'/fuselage$', 'plywood'),
+            (r'/trous$', 'metal'),
             (r'.', 'strut'),
         ],
         ribs=[
@@ -70,9 +71,12 @@ REGIONS += [dict(skin='texture', rect=(1840, 1895, 2034, 1911), cls='strut')]
 UNIFORM = {k: 0.6 for k in ('alt', 'oilpress', 'tach')}
 
 MATERIALS = [
-    (r'texture', dict(hardness=2.0, specularity=1.5)),
-    (r'interior|panel|seat', dict(hardness=2.0, specularity=1.5)),
+    (r'cowl|exhaust|disc|propeller', {}),         # finishes.py's own, whole
+    # the skin's and the interior's are as Jay saved them from the viewer
+    (r'texture', dict(hardness=1.0, specularity=3.25)),
+    (r'interior', dict(hardness=1.0, specularity=1.25)),
+    (r'panel|seat', dict(hardness=2.0, specularity=1.5)),
     (r'yoke', dict(hardness=2.5, specularity=2.0)),
-    (r'alt|oilpress|tach', dict(hardness=2.0, specularity=2.0)),
-    (r'.*glass.*', dict(hardness=3.0, specularity=6.0)),
+    (r'alt|oilpress|tach', dict(hardness=2.0, specularity=2.0, roughness=0.0)),
+    (r'.*glass.*', dict(hardness=3.0, specularity=6.0, roughness=0.0)),
 ]

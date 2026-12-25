@@ -1,8 +1,6 @@
 {
-	diffusemap aircraft/siemens-schuckert-d4/engine
+	diffusemap aircraft/siemens-schuckert-d4/propeller
 	roughness 2
 	hardness 1
-	specularity 3.25
-	surface "alpha_test"
-	alpha_test 0.5
+	specularity 1.75
 }

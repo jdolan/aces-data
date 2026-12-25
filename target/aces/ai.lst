@@ -377,7 +377,7 @@
 {
 	name Collishaw
 	skin pilot/default
-	aircraft "sopwith-camel/default sopwith-triplane/default sopwith-pup/default sopwith-strutter/default"
+	aircraft "sopwith-camel/default sopwith-triplane/black-maria sopwith-pup/default sopwith-strutter/default"
 	team "Entente"
 	guid 428f1ef0-394b-4633-9f15-6e754acd56a1
 	helmet 1e1e20

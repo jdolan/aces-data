@@ -41,27 +41,26 @@
  },
  "fittings": {
   "classes": {
-   "aluminium": 0.0078,
    "leather": 0.012,
    "linen": 0.0301,
-   "paint": 0.1695,
+   "paint": 0.1773,
    "rubber": 0.031,
    "wood": 0.0147
   },
   "default": {
-   "gloss_median": 55.8,
-   "spec_mean": 0.211
+   "gloss_median": 55.9,
+   "spec_mean": 0.205
   },
   "specularity": 2.5
  },
  "fuselage": {
   "classes": {
-   "linen": 0.3907,
-   "paint": 0.0921
+   "linen": 0.3459,
+   "paint": 0.0856
   },
   "default": {
-   "gloss_median": 14.1,
-   "spec_mean": 0.121
+   "gloss_median": 14.2,
+   "spec_mean": 0.123
   },
   "specularity": 2.5
  },
@@ -91,8 +90,8 @@
    "linen": 0.1659
   },
   "default": {
-   "gloss_median": 78.8,
-   "spec_mean": 0.319
+   "gloss_median": 77.6,
+   "spec_mean": 0.315
   },
   "specularity": 3.25
  },
@@ -109,22 +108,22 @@
  },
  "tail": {
   "classes": {
-   "linen": 0.718
+   "linen": 0.6145
   },
   "default": {
-   "gloss_median": 12.5,
-   "spec_mean": 0.092
+   "gloss_median": 12.7,
+   "spec_mean": 0.093
   },
   "specularity": 1.0
  },
  "wings": {
   "classes": {
-   "linen": 0.7533
+   "linen": 0.5591
   },
   "default": {
-   "gloss_median": 12.6,
+   "gloss_median": 12.7,
    "spec_mean": 0.092
   },
-  "specularity": 1.0
+  "specularity": 1.25
  }
 }
