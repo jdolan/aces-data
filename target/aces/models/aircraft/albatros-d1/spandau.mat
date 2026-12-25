@@ -2,7 +2,7 @@
 	diffusemap aircraft/albatros-d1/spandau
 	roughness 2
 	hardness 1
-	specularity 3.25
+	specularity 3.5
 	normalmap aircraft/albatros-d1/spandau_norm
 	specularmap aircraft/albatros-d1/spandau_spec
 }
