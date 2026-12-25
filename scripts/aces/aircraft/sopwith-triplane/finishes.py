@@ -38,6 +38,7 @@ import rewood
 from acmaps import noise, write_material
 from PIL import Image
 from scipy import ndimage
+from scipy.spatial import cKDTree
 
 spec = importlib.util.spec_from_file_location('aeg_metals', os.path.join(SCRIPTS, 'aircraft', 'aeg-g4', 'metals.py'))
 aeg = importlib.util.module_from_spec(spec)
@@ -303,11 +304,56 @@ def move(path):
     return {what: len(faces) for what, faces in kinds.items()}
 
 
+def strays(path, name):
+    """The rudder's rib strips and edges, which each sampled one texel of the palette, most of them white, across
+    the red and the blue of its stripes: each such face of `name`'s takes the colour of the skin beside it, the
+    middle of the nearest face that has a picture (one facing its way, if there is one)."""
+    body, rest = rewood.read_obj(path)
+    v = np.array([[float(a) for a in l.split()[1:4]] for l in body if l.startswith('v ')])
+    vt = np.array([[float(a) for a in l.split()[1:3]] for l in body if l.startswith('vt ')])
+    mine, material = [], None
+    for k, line in enumerate(body):
+        if line.startswith('usemtl '):
+            material = line.split()[1]
+        elif line.startswith('f ') and material == M + name:
+            mine.append((k, [c.split('/') for c in line.split()[1:]]))
+    if not mine:
+        return 0
+    places = np.array([v[[int(c[0]) - 1 for c in corners[:3]]] for _, corners in mine])
+    uvs = np.array([vt[[int(c[1]) - 1 for c in corners[:3]]] for _, corners in mine])
+    e, f = uvs[:, 1] - uvs[:, 0], uvs[:, 2] - uvs[:, 0]
+    pictured = np.abs(e[:, 0] * f[:, 1] - e[:, 1] * f[:, 0]) * 2048 * 2048 / 2 >= 0.5
+    normal = np.cross(places[:, 1] - places[:, 0], places[:, 2] - places[:, 0])
+    normal /= np.maximum(np.linalg.norm(normal, axis=1), 1e-12)[:, None]
+    good = np.flatnonzero(pictured)
+    tree = cKDTree(places[good].mean(1))
+    fresh, laid, gone = [], [], set()
+    for i in np.flatnonzero(~pictured):
+        k, corners = mine[i]
+        near = good[tree.query(places[i].mean(0), k=min(24, len(good)))[1]]
+        sided = near[normal[near] @ normal[i] > 0.5]
+        near = sided if len(sided) else near
+        # one point of that face's picture, its middle: a corner laid by where it falls on the face strays off the
+        # face's swatch, and the palette has another colour there
+        uv = uvs[near[0]].mean(0)
+        if np.abs(uvs[i] - uv).max() < 2e-5:
+            continue                                                    # laid already
+        fresh.append('vt %.5f %.5f' % tuple(uv))
+        laid.append('f ' + ' '.join('/'.join((c[0], str(len(vt) + len(fresh))) + tuple(c[2:])) for c in corners))
+        gone.add(k)
+    if laid:
+        rewood.write_obj(path, [l for k, l in enumerate(body) if k not in gone], rest, len(vt), fresh,
+                         {M + name: laid})
+    return len(laid)
+
+
 def main():
     paths = sorted(glob.glob(os.path.join(FOLDER, '*.obj')))
     total = collections.Counter()
     for path in paths:
         total.update(move(path))
+    total['stray'] += strays(os.path.join(FOLDER, 'rudder.obj'), 'fuselage')
+    total += collections.Counter()                              # none is no count
     paint('black', (24, 24, 25), 50, 140)           # far darker than it reads in the viewer's sun
     paint('cowl', COWL, 60, 165, cloud=0.012)
     paint('olive', KHAKI, 26, 70)
