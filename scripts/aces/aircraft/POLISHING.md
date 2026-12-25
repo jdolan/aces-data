@@ -149,7 +149,13 @@ photograph, leave the fleet's defaults.
   `lacquer` (which glints white on every grain).
 - Weathering mirrored about the centre line reads as an ink blot on a deck: `mirror=False` on the skin.
 - A line, a zipper or teeth down a spine or a rim, where faces lie along the edge of their chart: run `acbleed.py`
-  after the detail build (`raf-se5a/rebuild.sh`).
+  after the detail build (`raf-se5a/rebuild.sh`). It takes the texels on a face's very edge for the face's own, so
+  where the build leaves those in the sheet's ground it carries the ground outward: fill that band by hand
+  (`raf-se5a/spine.py`).
+- A line down the middle of a wing: look at the sheet (a painted panel seam: N.28, `heal` in its convert.py), then at
+  the mesh (a gap: Siemens D.IV, `close`), then at what is laid by place (a rib tape or a bolt's join on the centre:
+  D.Va, lozenge.py). To mend a shipped JPEG and leave the rest of it alone, `jpegtran -drop` the blocks over the flaw,
+  encoded with the file's own tables and subsampling.
 - Two faces on one patch of a sheet can't be painted apart. Parts that share texels (a triplane's undersides) get
   `placed=0` in a `regions` entry, drawn round those parts alone. Faint broken shapes in the grime, angular as
   triangles, are such texels with no `placed=0`: their places jump from one part to another.

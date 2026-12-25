@@ -60,7 +60,8 @@ def hash_(*a):
 
 def lozenge(out, along, colours, seed):
     """Printed lozenge at each place (metres out along the span, and along the chord): the Pfalz D.III's."""
-    bolt = np.floor(out / BOLT).astype(np.int64)
+    # no join on the centre line, where it read as a line down the upper wing: the first bolt runs half its width past it
+    bolt = np.where((out < 0) & (out >= -BOLT / 2), 0, np.floor(out / BOLT)).astype(np.int64)
     angle = (hash_(bolt, seed, 1) % 1000 / 1000.0 - 0.5) * 0.3
     u = out - bolt * BOLT + (hash_(bolt, seed, 2) % 1000) / 1000.0 * CELL * 3
     v = along + (hash_(bolt, seed, 3) % 1000) / 1000.0 * CELL * 3
@@ -83,7 +84,7 @@ def lozenge(out, along, colours, seed):
     which = hash_(best[..., 0], best[..., 1], bolt, seed) % 5
     shade = hash_(best[..., 1], best[..., 0], bolt) % 1000 / 1000.0
     rgb = np.array(colours, np.float32)[which] * (0.95 + 0.10 * shade)[..., None].astype(np.float32)
-    join = np.abs((out % BOLT + BOLT / 2) % BOLT - BOLT / 2)
+    join = np.where(np.abs(out) < BOLT / 2, BOLT, np.abs((out % BOLT + BOLT / 2) % BOLT - BOLT / 2))
     seam = np.clip(1 - join / 0.012, 0, 1).astype(np.float32)
     return rgb * (1 + 0.06 * seam)[..., None]
 
@@ -169,6 +170,7 @@ def main():
         # a tape over each rib, RIBS apart from the centre line: a faint lightening, which the relief's comb finds
         z = np.abs(np.nan_to_num(P['z']))
         off = np.abs((z + RIBS / 2) % RIBS - RIBS / 2)
+        off = np.where(z < RIBS / 2, RIBS, off)     # none on the centre line: split between the halves, it read as a line
         tape = (np.clip(1.5 - off / (TAPE_WIDTH / 3), 0, 1) * fabric)[..., None].astype(np.float32) * TAPED
         rgb = rgb * (1 - tape) + np.array(TAPE, np.float32) * tape
         for box in CROSSES[side]:

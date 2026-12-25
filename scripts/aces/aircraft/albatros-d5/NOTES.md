@@ -7,9 +7,16 @@ plywood, grey-green nose metal, lozenge wings at 4096, crosses whole, no line th
 **Rebuild** (10 to 20 min; it takes the heavy-job lock itself; run twice, it changes nothing):
 `cd <worktree> && ACES_PYTHON=~/Coding/quetoo/src/tools/.venv/bin/python3 bash scripts/aces/aircraft/albatros-d5/rebuild.sh`
 Order inside: runup.sh (plywood, upscale, seam, tapes), finishes, level_wheels, tailplane, rudder_seam, lozenge,
-`acsurfaces.py build`, `acdetail.py classes` and `build`, varnish, then `acocclusion.py albatros-d5`, which MUST stay
+`acsurfaces.py build`, `acdetail.py classes` and `build`, varnish, `centreline.py`, then `acocclusion.py albatros-d5`,
+which MUST stay
 last: rudder_seam.py rewrites points in tail.obj, and check_aces refuses an unbaked point. Don't run the steps singly
 out of order, and don't edit a recipe while it runs. Never edit `manifest.mf`.
+
+**The line down the upper wing** (25 Dec) was the centre section, both halves of which wear `wings_right`: the rib tape
+and the relief's rib on the centre line, split between two charts, and the unpainted texels between the charts.
+lozenge.py lays no tape or bolt's join there, and centreline.py flattens the relief about the line and fills the texels.
+A rebuild also moves a few texels of the fuselage's sheets and a point of rudder.obj each time: keep what you meant to
+change and `git checkout` the rest.
 
 **Left to do,** worst first (last pass, 25 Dec, fixed: the fin in the fuselage's own panels, `plywood.py`; the data plate
 painted out of the plain skin, `STENCIL` box widened; item 3 below not touched):
