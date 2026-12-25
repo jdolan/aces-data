@@ -12,7 +12,7 @@ from layout import *
 # Colours, as the texture holds them. The viewer's sun is strong: a mid grey reads near white.
 LINEN = np.array((156.0, 144.0, 106.0), np.float32)           # clear-doped linen, a warm cream
 PLY = np.array((150.0, 139.0, 104.0), np.float32)             # the nacelle, painted as the linen is doped
-GREEN, WHITE, RED = (32, 88, 40), (176, 174, 165), (128, 24, 22)
+GREEN, WHITE, RED = (38, 98, 44), (204, 202, 192), (150, 30, 28)
 FINISH = (1.5, 1.0, 3.25)                                     # roughness, hardness, specularity: the old skin's last two
 
 COVER = 0.66                                                  # a wheel's cover reaches this far out, of its radius

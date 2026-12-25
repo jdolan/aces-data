@@ -26,13 +26,13 @@ M = 'aircraft/caproni-ca3/'
 # left, top, right and bottom as fractions of the sheet, its colour, its specular colour and gloss, and its grain.
 SHEETS = {
     'engine': ((2048, 2048), (2.5, 1.0, 3.0), (
-        ('crankcase, cast aluminium', (0.0, 0.0, 0.5, 0.245), (62, 64, 65), 46, 95, 0),
-        ('cylinders, black enamel', (0.0, 0.245, 0.5, 0.475), (34, 34, 35), 40, 120, 0),
-        ('steel', (0.0, 0.475, 0.5, 0.73), (44, 46, 48), 44, 110, 0),
+        ('crankcase, cast aluminium', (0.0, 0.0, 0.5, 0.245), (84, 86, 87), 46, 95, 0),
+        ('cylinders, black enamel', (0.0, 0.245, 0.5, 0.475), (44, 44, 45), 40, 120, 0),
+        ('steel', (0.0, 0.475, 0.5, 0.73), (60, 62, 64), 44, 110, 0),
         ('hoses and leads, dark red rubber', (0.0, 0.73, 1.0, 1.0), (38, 20, 18), 16, 60, 0),
-        ('black iron', (0.5, 0.0, 1.0, 0.475), (29, 29, 30), 34, 100, 0),
+        ('black iron', (0.5, 0.0, 1.0, 0.475), (36, 36, 37), 34, 100, 0),
         ('copper pipes', (0.5, 0.475, 1.0, 0.605), (104, 58, 34), 60, 120, 0),
-        ('covers, aluminium', (0.5, 0.605, 1.0, 0.87), (78, 80, 81), 50, 100, 0),
+        ('covers, aluminium', (0.5, 0.605, 1.0, 0.87), (96, 98, 99), 50, 100, 0),
     )),
     'interior': ((2048, 1024), (2.5, 1.0, 2.75), (
         ('rails and frames, spruce', (0.0, 0.0, 0.25, 0.5), (128, 92, 52), 22, 90, 1),
