@@ -6,6 +6,8 @@ AIRCRAFT = 'albatros-d3'
 
 # The relief as the engine draws it: the maps' slopes times this, the D.Va's, whose wing it shares.
 ROUGHNESS = 2
+# the upper wing's ribs read as broad dark bands at the default limit; the photographs show them faint
+RIB_LIMIT = 16.0
 
 # FGMEMBERS-NONGPL's Albatros-DIII/Models, converted as target/aces/docs/models-albatros-d3.txt says.
 # Its fuselage, fin and tail are fuse.png, its wings wings1.png, and its propeller, wheel covers and
