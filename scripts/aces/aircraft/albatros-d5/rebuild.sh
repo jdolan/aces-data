@@ -16,6 +16,8 @@ cd "$ROOT"
 # first, so that the skins are made for the faces that still wear them
 $PY -I -B "$HERE/finishes.py"
 $PY -I -B "$HERE/level_wheels.py"
+$PY -I -B "$HERE/tailplane.py"
+$PY -I -B "$HERE/rudder_seam.py"
 $HEAVY $PY -I -B "$HERE/lozenge.py"
 $HEAVY $PY -I -B "$A/acsurfaces.py" build "$A/surfaces/albatros-d5.py"
 $PY -I -B "$A/acdetail.py" classes "$A/detail/albatros-d5.py"

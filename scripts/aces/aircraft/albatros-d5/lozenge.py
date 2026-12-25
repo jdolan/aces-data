@@ -14,7 +14,7 @@ fabric (the radiator, the centre-section plates, the sheet's ground) is kept.
 The lozenge is the Pfalz D.III's (aircraft/pfalz-d3/skin.py, `lozenge`): irregular polygons on bolts of cloth 1.35 m
 wide, laid chordwise. Colours after the Smithsonian's machine, darker above and paler below ("Albatros D.Va -
 Ansicht von unten.jpg", "Albatros D.Va (10437095424).jpg" on Wikimedia Commons), at the depth of the Fokker D.VII's.
-The tapes are the package's own, found by tapes.py's rule, as a faint lightening. Each cross is measured from the
+The tapes are a faint lightening over each rib, 0.34 m apart as the package painted them. Each cross is measured from the
 package's and drawn anew on the model, with a white border.
 Run with Python's -I, after finishes.py; needs numpy, scipy and Pillow. A rerun writes the same bytes.
 """
@@ -33,13 +33,14 @@ UP = os.path.join(S, 'albatros-d5a/up')
 FOLDER = os.path.abspath(os.path.join(SCRIPTS, '..', '..', 'target', 'aces', 'models', 'aircraft', 'albatros-d5'))
 SIZE = 4096
 # ochre, rust, mauve, green, blue: above, and below
-TOP = [(150, 116, 60), (122, 72, 58), (94, 68, 94), (50, 78, 64), (54, 72, 102)]
-UNDER = [(178, 150, 90), (170, 114, 104), (130, 110, 142), (104, 132, 108), (112, 128, 152)]
+TOP = [(124, 96, 52), (108, 64, 52), (84, 60, 84), (44, 68, 56), (48, 64, 92)]
+UNDER = [(160, 136, 84), (154, 104, 96), (118, 100, 130), (94, 120, 98), (102, 116, 138)]
 CELL = 0.14                     # the printed polygons' size, in metres (the Pfalz's are 0.19)
 BOLT = 1.35                     # the width of a bolt of the cloth
 TAPE = (206, 200, 184)          # a rib tape's cloth
-TAPED = 0.16                    # how much of it shows
-TAPE_BLUE = (114, 169, 185)     # the package's tapes, by which they are found
+TAPED = 0.20                    # how much of it shows
+RIBS = 0.34                     # the ribs' spacing, as the package painted them
+TAPE_WIDTH = 0.03
 BLACK, WHITE = (40, 38, 36), (222, 220, 212)
 BORDER = 0.045                  # a cross's white border, in metres
 # each skin's crosses, as boxes in its 4096 texels (tapes.py's), and the plates' own square that is no fabric
@@ -121,7 +122,6 @@ def cross(P, N, old, box, fabric):
 
 
 def main():
-    import tapes                                    # its rule for the package's tapes
     recipe = acsurfaces.load_recipe(os.path.join(SCRIPTS, 'surfaces', 'albatros-d5.py'))
     for side in ('left', 'right'):
         skin = 'wings_' + side
@@ -145,10 +145,10 @@ def main():
                 rgb[m] = c[m]
         rgb = ndimage.gaussian_filter(rgb, (0.7, 0.7, 0))                           # a printed edge, not a cut one
         rgb *= (1 + 0.03 * noise((SIZE, SIZE), 60, 1917) + 0.015 * noise((SIZE, SIZE), 9, 1918))[..., None]
-        # the package's tapes, as a faint lightening
-        tape = np.linalg.norm(old - np.array(TAPE_BLUE, np.float32), axis=-1) < tapes.NEAR
-        tape = tapes.runs(tape)
-        tape = ndimage.gaussian_filter(tape.astype(np.float32), 1.2)[..., None] * TAPED
+        # a tape over each rib, RIBS apart from the centre line: a faint lightening, which the relief's comb finds
+        z = np.abs(np.nan_to_num(P['z']))
+        off = np.abs((z + RIBS / 2) % RIBS - RIBS / 2)
+        tape = (np.clip(1.5 - off / (TAPE_WIDTH / 3), 0, 1) * fabric)[..., None].astype(np.float32) * TAPED
         rgb = rgb * (1 - tape) + np.array(TAPE, np.float32) * tape
         for box in CROSSES[side]:
             inner, outer = cross(P, N, old, box, fabric)
