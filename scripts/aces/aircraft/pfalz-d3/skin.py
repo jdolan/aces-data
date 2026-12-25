@@ -291,7 +291,17 @@ def stamp(colour, gloss, centre_xy, size_m, scale, dark=BLACK, edge=WHITE):
     gloss[area] = np.where(white > 0.5, 80, gloss[area])
 
 
-def paint_wings(silver=False):
+BLUE, PALE_BLUE, RED = (np.array(c, np.float32) for c in ((34, 44, 78), (120, 140, 156), (108, 24, 22)))
+# what the wings wear in each livery: the upper surfaces' dope and the under ones'
+DOPE = {'silver': (SILVER, SILVER * 0.94), 'berthold': (BLUE, PALE_BLUE)}
+ABOUT = {
+    'silver': 'A Pfalz D.III as many left the works in 1917: silver-grey all over, wings and tail too.',
+    'berthold': "Rudolf Berthold's Pfalz D.III of Jasta 18, winter 1917: the unit's red nose, to behind the seat, and "
+                'dark blue fuselage and upper surfaces. His winged sword is not painted.',
+}
+
+
+def paint_wings(silver=None):
     """The flying surfaces in printed lozenge; or, as 'silver', in the silver-grey dope that many were delivered in."""
     cloud = noise((WH, WW), 70, 1917).astype(np.float32)
     mottle = noise((WH, WW), 14, 1918).astype(np.float32)
@@ -313,7 +323,7 @@ def paint_wings(silver=False):
         c, seam = lozenge(out + BOLT / 2, along, palette, len(name))      # a bolt lies straight across the middle
         if silver:
             c = np.empty(c.shape, np.float32)
-            c[:] = SILVER * (0.94 if name.endswith('under') else 1.0)
+            c[:] = DOPE[silver][1 if name.endswith('under') else 0]
         c *= (1 + 0.015 * cloud[area] + 0.008 * mottle[area] + 0.006 * weave[area])[..., None]
         spacing, offset = RIBS[name.split('-')[0]]
         d = np.abs((np.abs(out) - offset + spacing / 2) % spacing - spacing / 2)
@@ -342,15 +352,11 @@ def paint_wings(silver=False):
     stamp(colour, gloss, (cx, cy), RUDDER_CROSS[2], SCALE, edge=np.array((206, 204, 194), np.float32) / 0.88)   # no border on white
     gloss[area] = 50
     shine = np.round((shine + 0.4 * cloud) / 2) * 2
-    write_material(FOLDER, M, 'wings-silver' if silver else 'wings', colour, height, np.dstack((shine,) * 3), gloss,
+    write_material(FOLDER, M, 'wings-' + silver if silver else 'wings', colour, height, np.dstack((shine,) * 3), gloss,
                    (8.0, 1.0, 1.25))
-    if silver:
-        open(os.path.join(FOLDER, 'silver.skin'), 'w').write(
-            '# A Pfalz D.III as many left the works in 1917: silver-grey all over, wings and tail too.\n'
-            'aircraft/pfalz-d3/wings,aircraft/pfalz-d3/wings-silver\n')
 
 
-def paint_hull():
+def paint_hull(livery=None):
     section = None
     cloud = noise((HH, HW), 60, 1920).astype(np.float32)
     mottle = noise((HH, HW), 9, 1921).astype(np.float32)
@@ -386,11 +392,14 @@ def paint_hull():
             dot = ridge(np.hypot(x - at - du * (long / 2 - 0.02), s - down), 0.006)
             base *= (1 - 0.10 * dot)[..., None]
             z += 0.3 * dot
+    if livery == 'berthold':                                # red from the nose to behind the seat, blue aft
+        red = np.clip((x - 0.28) / 0.01, 0, 1)[..., None]
+        base = base / SILVER * (RED * red + BLUE * (1 - red))
     colour[rows, G // 2:HW], height[rows, G // 2:HW] = base, z
     # the wheel covers: doped fabric in the same grey
     top0, side = COVERS[1], int(COVERS[2] * HSCALE)
     plain = (slice(PLAIN[1], PLAIN[1] + int(PLAIN[3] * HSCALE)), slice(PLAIN[0], PLAIN[0] + int(PLAIN[2] * HSCALE)))
-    colour[plain] = SILVER[None, None] * (1 + 0.02 * cloud[plain])[..., None]
+    colour[plain] = (BLUE if livery else SILVER)[None, None] * (1 + 0.02 * cloud[plain])[..., None]
     shine[plain], gloss[plain] = 6, 60                  # matt: a corrugated plate must not flash
     covers = (slice(top0, top0 + side), slice(COVERS[0], COVERS[0] + side))
     colour[covers] = SILVER[None, None] * (1 + 0.04 * cloud[covers] + 0.02 * mottle[covers])[..., None]
@@ -526,7 +535,8 @@ def lay_cowl(obj):
 def paint_cowl(name='cowl', paint=(86, 88, 88)):
     cloud = noise((CH, CW), 90, 1930).astype(np.float32)
     colour = np.empty((CH, CW, 3), np.float32)
-    colour[:] = np.array(paint, np.float32)
+    colour[:] = np.array((86, 88, 88), np.float32)       # the plain strip stays bare sheet: wires and fittings wear it
+    colour[:CROWS] = np.array(paint, np.float32)
     colour *= (1 + 0.025 * cloud)[..., None]
     height = np.zeros((CH, CW), np.float32)
     ys, xs = np.mgrid[0:CROWS, 0:CW]
@@ -598,7 +608,15 @@ def main():
         if moved:
             said.append('%d of %s' % (moved, name))
     paint_wings()
-    paint_wings(silver=True)
+    for livery in DOPE:
+        paint_wings(livery)
+    paint_cowl('cowl-berthold', RED)
+    c, h, s, g, cl = paint_hull('berthold')
+    write_material(FOLDER, M, 'hull-berthold', c, h, np.dstack((np.round((s + 3 * cl) / 2) * 2,) * 3), g, (1.0, 1.3, 2.25))
+    swaps = {'silver': ('wings',), 'berthold': ('wings', 'hull', 'cowl')}
+    for livery, sheets in swaps.items():
+        open(os.path.join(FOLDER, livery + '.skin'), 'w').write('# %s\n' % ABOUT[livery] + ''.join(
+            'aircraft/pfalz-d3/%s,aircraft/pfalz-d3/%s-%s\n' % (sheet, sheet, livery) for sheet in sheets))
     paint_cowl()
     paint_panel()
     paint_propeller()
