@@ -1,18 +1,21 @@
 #!/bin/bash
-# rebuild.sh : the Gotha G.V's struts, deck, metal parts, skin and maps, from its scripts. Run it twice: the second run changes
+# rebuild.sh : the Gotha G.V's struts, deck, metal parts, edges, skin and maps, from its scripts. Run it twice: the second run changes
 # nothing. acsurfaces.py and acdetail.py remake the engine's and the guns' maps too, and reset the roughness of the
 # flat materials (the glass, the instruments), all of which are as Jay left them: those are put back from git.
 cd "$(dirname "$0")/../../../.." || exit 1
+set -o pipefail
 P="${PYTHON:-/Users/jdolan/Coding/quetoo/src/tools/.venv/bin/python3} -I -B"
 A=scripts/aces
+H=${HEAVY-/Users/jdolan/Coding/aces-sources/tools/pictures/heavy.sh}      # takes a turn among the heavy jobs
 D=target/aces/models/aircraft/gotha-g5
 $P $A/aircraft/gotha-g5/struts.py &&
 $P $A/aircraft/gotha-g5/deck.py &&
 $P $A/aircraft/gotha-g5/metals.py &&
+$P $A/aircraft/gotha-g5/edges.py &&
 $P $A/aircraft/gotha-g5/repaint.py | tail -1 &&
-$P $A/acsurfaces.py build $A/surfaces/gotha-g5.py | grep -i "texture\|ribbed" &&
+$H $P $A/acsurfaces.py build $A/surfaces/gotha-g5.py | grep -i "texture\|ribbed" &&
 $P $A/acdetail.py classes $A/detail/gotha-g5.py | tail -2 &&
-$P $A/acdetail.py build $A/detail/gotha-g5.py texture | tail -1 || exit 1
+$H $P $A/acdetail.py build $A/detail/gotha-g5.py texture | tail -1 || exit 1
 git checkout -- $D/engine.jpg $D/engine_norm.jpg $D/engine_spec.png $D/guns.jpg $D/guns_norm.jpg $D/guns_spec.png
 for f in $(git status --short $D | awk '{print $2}' | grep '\.mat$' | grep -v '/texture\.mat$'); do git checkout -- "$f"; done
 git status --short

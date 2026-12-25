@@ -1,8 +1,0 @@
-{
-	diffusemap aircraft/sopwith-snipe/brass
-	roughness 2
-	hardness 1
-	specularity 3
-	normalmap aircraft/sopwith-snipe/brass_norm
-	specularmap aircraft/sopwith-snipe/brass_spec
-}

@@ -1,0 +1,6 @@
+{
+	diffusemap aircraft/fokker-e3/gunsteel
+	roughness 0.7
+	hardness 1.5
+	specularity 2
+}

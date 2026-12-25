@@ -11,8 +11,8 @@ changed here or saved from the viewer reaches every aircraft that wears it.
 FROM is a material's name, as `aircraft/<aircraft>/gun`. Run it last in an aircraft's scripts; run again it moves
 nothing. Run with Python's -I; needs numpy, scipy and Pillow.
 
-The aluminium, steel, engine metal and copper are the Sopwith Camel's, as Jay approved them: their pictures are
-copied from it. The rest are computed here, as is every picture the Camel's are made of: no other work is in them.
+The aluminium, steel, engine metal and copper are the Sopwith Camel's, as Jay approved them: their pictures were
+copied from it, once. The rest are computed here, as is every picture the Camel's are made of: no other work is in them.
 A finish Jay saves from the viewer into one of these .mat files must be put in FINISH below.
 """
 import glob, os, shutil, sys
@@ -46,7 +46,9 @@ def copied(name, source):
     for suffix in ('', '_norm', '_spec'):
         path = next(os.path.join(folder, source + suffix + e) for e in ('.jpg', '.png')
                     if os.path.exists(os.path.join(folder, source + suffix + e)))
-        shutil.copyfile(path, os.path.join(OUT, name + suffix + os.path.splitext(path)[1]))
+        to = os.path.join(OUT, name + suffix + os.path.splitext(path)[1])
+        if not os.path.exists(to):              # the Camel has changed since: the shared picture is the one kept
+            shutil.copyfile(path, to)
     r, h, s = FINISH[name][0]
     with open(os.path.join(OUT, name + '.mat'), 'w') as f:
         f.write('{\n\tdiffusemap materials/%s\n\troughness %g\n\thardness %g\n\tspecularity %g\n}\n' % (name, r, h, s))
@@ -81,8 +83,8 @@ def write():
     broad = noise(shape, 8, 1926)
     computed('brass', flat((104.0, 78.0, 38.0), 1 + 0.12 * broad), 0.05 * fine,
              flat((110.0, 90.0, 52.0), 1 + 0.12 * broad), 200)
-    computed('rubber', flat((24.0, 23.0, 22.0), 1 + 0.06 * fine + 0.08 * broad), 0.25 * fine,
-             16 * (1 + 0.1 * broad), 90)
+    # black, a little clouded, with no relief: any relief read as lumps in the sun, and a warm black as brown
+    computed('rubber', flat((27.0, 27.0, 28.0), 1 + 0.03 * broad), np.zeros(shape), 16 + 0 * broad, 60)
     # the radiator's core: a whole number of cells each way, so that it repeats without a seam
     w, h = shape[1], shape[0]
     across, up = FINISH['radiator'][1]
@@ -94,6 +96,15 @@ def write():
     wall = np.clip((r - 0.55) / 0.35, 0, 1)
     computed('radiator', np.array((7.0, 6.0, 5.0)) + wall[..., None] * np.array((50.0, 36.0, 22.0)), 1.2 * wall,
              8 + 30 * wall, 200)
+
+
+def emptied(lines, i):
+    """Whether the group that the usemtl at `i` opens has no face left. Comments may stand between it and its
+    faces, as acleather.py's do."""
+    for line in lines[i + 1:]:
+        if line.startswith(('f ', 'usemtl ')):
+            return line.startswith('usemtl ')
+    return True
 
 
 def assign(aircraft, source, name):
@@ -123,8 +134,7 @@ def assign(aircraft, source, name):
             kept.append(line)
         if not moved:
             continue
-        kept = [l for i, l in enumerate(kept)                        # no group is left empty
-                if not l.startswith('usemtl ') or (i + 1 < len(kept) and kept[i + 1].startswith('f '))]
+        kept = [l for i, l in enumerate(kept) if not (l.startswith('usemtl ') and emptied(kept, i))]
         while kept and not kept[-1]:
             kept.pop()
         open(path, 'w').write('\n'.join(kept + mapped + ['usemtl materials/' + name] + moved) + '\n')

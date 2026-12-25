@@ -118,6 +118,9 @@ for name in ('wood1', 'brushed_alloy', 'brushed_brass2', 'bolt-m8', 'bolt-m8_888
 os.replace(os.path.join(out, 'palette.png'), os.path.join(src, 'palette.png'))
 SEED
 "$PYTHON" -I "$Q/scripts/aces/acleather.py" "$SURFACES"
+# what is not fabric, off the skins and onto materials of its own; the fin in the wings' khaki
+"$PYTHON" -I "$HERE/$NAME/finishes.py"
+"$PYTHON" -I "$HERE/$NAME/paint.py"
 "$PYTHON" -I "$Q/scripts/aces/acsurfaces.py" build "$SURFACES"
 "$PYTHON" -I "$Q/scripts/aces/acdetail.py" classes "$DETAIL"
 "$PYTHON" -I "$Q/scripts/aces/acdetail.py" build "$DETAIL"

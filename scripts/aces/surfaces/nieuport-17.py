@@ -6,6 +6,7 @@ made normal maps for the wings and the fuselage (ALI_NML.png, FUSO_NML.png): fai
 the seams and panels are, so they are raised and kept, as the D.VII's are. Their ribs were crisp
 lines and stitched tapes: the ribs are smooth ridges instead, the D.VII's style, where the paint
 draws them."""
+import os
 from common import CLASSES, RIDGE, COAMING
 
 AIRCRAFT = 'nieuport-17'
@@ -18,6 +19,9 @@ ROUGHNESS = 2.25
 # Nieuport XVII_12_0_4.zip, extracted, and the upscales its notes describe.
 SOURCE = '~/Coding/aces-sources/nieuport-n17/x/Nieuport XVII_12_0_4'
 UP = '~/Coding/aces-sources/nieuport-n17/up/'
+# The two skins painted plain, in one aluminium dope, without the package's dirt and its Italian pilot's markings:
+# aircraft/nieuport-17/clean.py writes them.
+PLAIN = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..', 'build', 'aircraft', 'nieuport-17')
 
 # Where an authored map gives the relief, the paint's own detail would only double it; on the wings,
 # it would raise the ribs' painted lines into crisp seams over their ridges.
@@ -45,17 +49,21 @@ def SLAB(pc):
 # the wings' strength of 8 (RIDGE) their ridges stand closer, and the small surfaces look corrugated. The
 # strength follows the spacing, as a ridge's flank slope does: the tailplane's is 0.6 of the wings', and
 # the rudder's, whose ribs are a little further apart and which showed a touch too much, 0.75.
-TAIL_STRENGTH = 4.8
-RUDDER_STRENGTH = 6.0
+# Photographs of silver Nieuports (photos/nieuport-17/sources.md) show the tail's ribs as faint lines under taut
+# fabric, and an upright surface in the sun shows the same relief several times as strongly as a wing (the O/400's
+# lesson): a third of that.
+TAIL_STRENGTH = 2.4
+RUDDER_STRENGTH = 1.0
 
 SKINS = {
     'ali': dict(
-        source='objects/ALI.png', material='aircraft/nieuport-17/ali', diffuse=UP + 'ALI_ultrasharp-4x.png',
+        source='objects/ALI.png', material='aircraft/nieuport-17/ali', diffuse=PLAIN + '/ALI.png',
+        rewooded=True,              # finishes.py took the struts, wires and fittings
         parts=[
             ('tailplane', lambda P, N, pc: SLAB(pc) & (abs(N['y']) > 0.25) & (P['x'] < -1.5), 'ribbed'),
             ('upper wing', lambda P, N, pc: SLAB(pc) & (abs(N['y']) > 0.25) & (P['y'] > 0.4), 'ribbed'),
             ('lower wing', lambda P, N, pc: SLAB(pc) & (abs(N['y']) > 0.25), 'ribbed'),
-            ('struts, wires and edges', None, 'strut'),
+            ('edges', None, 'fabric'),
         ],
         # The ribs as smooth ridges, under the lines ALI.png paints for them (N17_UPPER, N17_LOWER), and
         # on the tailplane at the spacing of its lines, in place of ALI_NML.png's ribs, which were
@@ -68,21 +76,19 @@ SKINS = {
         ],
     ),
     'fuso': dict(
-        source='objects/FUSO.png', material='aircraft/nieuport-17/fuso', diffuse=SOURCE + '/objects/FUSO.png',
+        source='objects/FUSO.png', material='aircraft/nieuport-17/fuso', diffuse=PLAIN + '/FUSO.png',
+        rewooded=True,              # finishes.py took the cowling, the undercarriage, the wheels and the skid
         parts=[
             ('rudder', lambda P, N: (P['x'] < -1.97) & (P['y'] > 0.42) & (abs(N['z']) > 0.5), 'ribbed'),
-            ('wheel covers', lambda P, N: (P['y'] < -0.8) & (P['x'] > 1.6) & (abs(N['z']) > 0.7), 'fabric'),
-            ('tyres', lambda P, N: (P['y'] < -0.8) & (P['x'] > 1.6), 'tyre'),
-            ('undercarriage', lambda P, N: P['y'] < -0.45, 'strut'),
-            ('cowl and panels', lambda P, N: P['x'] > 1.55, 'metal'),
+            ('panels', lambda P, N: P['x'] > 1.55, 'metal'),
             ('fuselage', None, 'fabric'),
         ],
         # The rudder's ribs as ridges, at the lines FUSO.png and FUSO_NML.png draw for them; the authored
         # map's seams and panels for the rest.
         ribs=[dict(RIDGE, name='rudder', objects=r'^rudder$', span='y', spacing=0.223, offset=0.43,
                     strength=RUDDER_STRENGTH)],
-        authored=dict(path='objects/FUSO_NML.png', strength=6.0, smooth=1.0,
-                      classes=['fabric', 'tyre', 'strut', 'metal']),
+        authored=dict(path='objects/FUSO_NML.png', strength=3.0, smooth=1.5,
+                      classes=['fabric', 'metal']),
     ),
     'dentro': dict(
         source='objects/DENTRO.png', material='aircraft/nieuport-17/dentro',
@@ -98,10 +104,6 @@ SKINS = {
                   parts=[('instrument faces', None, 'gauge')]),
     'clock': dict(source='objects/instruments/clock.png', material='aircraft/nieuport-17/clock',
                   parts=[('clock', None, 'gauge')]),
-    'rhone': dict(source='objects/motore.png', material='aircraft/nieuport-17/rhone',
-                  parts=[('engine', None, 'fittings')]),
-    'propeller': dict(source='objects/elica.png', material='aircraft/nieuport-17/propeller',
-                      parts=[('propeller', None, 'prop')]),
 }
 
 # The cockpit's padded rim, in leather of its own (acleather.py).
@@ -111,9 +113,11 @@ MATERIALS = [
     (r'(ali|fuso)(-[A-Za-z0-9_-]+)?', dict(hardness=2.0, specularity=1.5)),     # and their liveries'
     (r'dentro', dict(hardness=2.0, specularity=1.5)),
     (r'cockpit', dict(hardness=3.0, specularity=2.0)),
-    (r'rhone', dict(hardness=3.0, specularity=2.0)),
     (r'panel|clock', dict(hardness=2.0, specularity=2.0)),
-    (r'propeller', dict(hardness=2.5, specularity=2.0)),
+    # finishes.py's own: the propeller's picture, the cowling's bare sheet and the aluminium paint
+    (r'propeller', dict(roughness=0.75, hardness=1.25, specularity=3.0)),
+    (r'cowl', dict(roughness=0.5, hardness=1.25, specularity=1.5)),
+    (r'dope', dict(roughness=1.0, hardness=1.0, specularity=1.5)),
     (r'screen_glass', dict(hardness=3.0, specularity=6.0)),
     (r'shade', dict(hardness=0.0, specularity=1.0)),       # mend.py's, which only darkens
     COAMING,

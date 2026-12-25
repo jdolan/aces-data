@@ -16,8 +16,9 @@ SOURCE = os.path.normpath(os.path.join(HERE, '..', '..', '..', 'src', 'aces', 'a
 ROUGHNESS = 2.0
 
 CLASSES = dict(CLASSES,
-               ribbed=dict(CLASSES['ribbed'], detail=4.0),
-               fabric=dict(CLASSES['fabric'], detail=6.0),
+               # the paint's hexagons are colour, not shape: raised as relief, they turn the fabric to stucco
+               ribbed=dict(CLASSES['ribbed'], detail=1.5),
+               fabric=dict(CLASSES['fabric'], detail=1.5),
                leather=dict(colour=(140, 70, 40), about='the coamings and the seat: leather; a grain', detail=8.0,
                             spec=0.3, grime=0.4))
 
@@ -32,11 +33,15 @@ def skin(name, cls, **kw):
 
 
 # The wings' ribs, fore and aft, every 0.45 m, mirrored about the centre line.
-RIBS = dict(span='z', mirror=True, spacing=0.45, offset=0.22)
+# On the surviving AEG G.IV (photos/aeg-g4/AEG_GIV_57418_2011-10-08_Andre_Gerwing_Collection_ID_000008.jpg) the ribs
+# are a line of tape and a gentle rise, no more: softer than the fleet's; and softer again on the tail, whose
+# upright fins and rudders show a relief several times as strongly as a wing does.
+RIBS = dict(span='z', mirror=True, spacing=0.45, offset=0.22, scale=0.6)
+TAIL_RIBS = dict(RIBS, scale=0.35)
 
 SKINS = {
     'wings': skin('wings', 'ribbed', ribs=[ridge(ROUGHNESS, name='wings', objects=r'^wings$', **RIBS)]),
-    'tail': skin('tail', 'ribbed', ribs=[ridge(ROUGHNESS, name='tail', objects=r'^tail$', **RIBS)]),
+    'tail': skin('tail', 'ribbed', ribs=[ridge(ROUGHNESS, name='tail', objects=r'^tail$', **TAIL_RIBS)]),
     'fuselage': skin('fuselage', 'fabric'),
     'fittings': skin('fittings', 'strut'),
     'propeller': skin('propeller', 'prop'),
@@ -53,6 +58,13 @@ SKINS = {
 MATERIALS = [
     (r'wings|fuselage|tail(-[a-z0-9]+)?', dict(hardness=2.0, specularity=1.5)),
     (r'fittings|parabellum|iron|alloy|brass|gun|exhaust', dict(hardness=2.0, specularity=2.0)),
-    (r'propeller|dials', dict(hardness=2.5, specularity=3.0)),
+    (r'dials', dict(hardness=2.5, specularity=3.0)),
+    (r'propeller', dict(roughness=0.75, hardness=1.25, specularity=3.0)),
     (r'glass', dict()),                       # the cabin's windows, blended, as an aircraft's glass is
+    # the exhausts', propellers', wheels' and guns' own, which aircraft/staaken-r6/metals.py writes whole, last: the
+    # same values
+    (r'stack', dict(roughness=1.0, hardness=1.0, specularity=1.5)),
+    (r'gunjacket', dict(roughness=1.0, hardness=1.25, specularity=2.0)),
+    (r'gunstock', dict(roughness=1.0, hardness=1.0, specularity=2.5)),
+    (r'disc', dict(roughness=1.0, hardness=1.0, specularity=1.25)),
 ]

@@ -1,8 +1,0 @@
-{
-	diffusemap aircraft/nieuport-17/rhone
-	roughness 2.25
-	hardness 1
-	specularity 3.25
-	normalmap aircraft/nieuport-17/rhone_norm
-	specularmap aircraft/nieuport-17/rhone_spec
-}
