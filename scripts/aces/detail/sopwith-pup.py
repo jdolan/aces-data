@@ -7,7 +7,11 @@ from shared import from_surfaces, places
 AIRCRAFT = 'sopwith-pup'
 
 globals().update(places(AIRCRAFT, rotary=True))
-PATCHES = 6
+# The fleet's oil and grime drew the linen in heavy brown streaks, and its patches in pale squares: the Pups that fly
+# are clean but for a little oil aft of the cowl.
+PATCHES = 0
+OIL = 0.3
+GRIME = 0.5
 
 
 def plain(cls):
@@ -15,7 +19,7 @@ def plain(cls):
 
 
 SKINS = {
-    'wings': dict(classes=from_surfaces(), wear=0.45, scratches=0.35),
+    'wings': dict(classes=from_surfaces(), wear=0.3, scratches=0.2),
     'fuselage': dict(classes=from_surfaces(metal='paint')),
     'tail': dict(classes=from_surfaces()),
     'fittings': dict(classes=from_surfaces(strut='paint')),
