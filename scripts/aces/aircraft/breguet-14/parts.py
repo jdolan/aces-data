@@ -11,7 +11,7 @@ blur behind white bars, its nose the fuselage's smeared camouflage. Here each pa
   windscreen's and windows' frames, the wires and the control horns: the shared cast metal, which reads as grey steel.
 - the struts, the undercarriage and the fairing between the wheels: strut, a painted material of its own.
 - the exhaust: exhaust, burnt steel. The tyres: the shared rubber. The wheel covers: cover, painted fabric.
-- the tail skid: the shared spruce. The propeller: propeller, laminated walnut, its grain along each blade.
+- the tail skid: the struts' dark paint (bourget-3.jpg: a dull, dark skid). The propeller: propeller, laminated walnut, its grain along each blade.
 
     parts.py
 
@@ -221,7 +221,7 @@ def main():
         hp.lay_flat(obj, take(lambda parts, p, n: parts == {'entreroues'}), STRUT, (0, 2))
         hp.lay_rods(obj, take(lambda parts, p, n: only(parts, 'grille', 'bouchon', 'bol', 'tourparbrise', 'tourvitres')), CASTING)
         hp.lay_rods(obj, take(lambda parts, p, n: parts == {'echappe'}), EXHAUST)
-        hp.lay_rods(obj, take(lambda parts, p, n: parts == {'pate'}), SPRUCE)
+        hp.lay_rods(obj, take(lambda parts, p, n: parts == {'pate'}), STRUT)
         if hp.lay_tyres(obj, at):
             lay_covers(obj, take(lambda parts, p, n: only(parts, 'roue')))
         blades = take(lambda parts, p, n: parts == {'helice'})
