@@ -57,6 +57,11 @@ FINISH = {'jacket': (1.0, 1.5, 2.0), 'cowl': (0.5, 1.75, 2.0), 'disc': (1.0, 1.0
           'deck': (0.75, 1.25, 2.5)}
 aeg.FINISH = dict(aeg.FINISH, **FINISH)
 DOPE = (52.0, 50.0, 46.0)                       # the wheel covers' dark grey-brown dope (shuttleworth-9917-b.jpg, -c.jpg)
+PLY = 0.02                                      # a ply of the propeller's wood, in metres
+MAHOGANY = (34.0, 18.0, 10.0)                   # the propeller's wood: 9917's is nearly black
+INTERIOR = 1 - 560 / 2048                       # the fittings' skin above this v is the cockpit's inside (atlas.json)
+BOARD = (1.16, 1.30)                            # the instrument board's face to the bulkhead behind it, along x
+DIAL = 1.7                                      # how much wider each instrument is than the source's
 DECK = ((0.55, 1.50), 0.45)                     # the plywood decking about the cockpit: along x, and above this
 # the conversion's flat materials that nothing wears after this
 FLAT = ('iron', 'alloy', 'brass', 'gun')
@@ -119,26 +124,59 @@ def deck():
                    190 + 5 * broad, FINISH['deck'])
 
 
-def mahogany():
-    """The propeller's wood, to dark varnished mahogany (shuttleworth-9917-c.jpg), its plies close in colour: aeg.propeller()
-    paints the AEG's dark walnut and ash by turns. The boss's steel, which is not brown, is left. Its relief goes,
-    and most of its shine: the blades' many small charts turn a slope from one to the next, which broke the
-    highlight into white flecks."""
-    path = os.path.join(FOLDER, 'propeller.jpg')
-    a = np.asarray(Image.open(path).convert('RGB'), float)
-    wood = a[..., 0] > 1.25 * a[..., 2]
-    if a[wood].mean() < 30:                             # as aeg.propeller() left it
-        mean = a[wood].mean(0)
-        a[wood] = (mean + 0.45 * (a[wood] - mean)) * (1.3, 0.95, 0.8)
-        Image.fromarray(np.clip(a, 0, 255).round().astype(np.uint8)).save(path, quality=92)
-    Image.new('RGB', a.shape[1::-1], (128, 128, 255)).save(os.path.join(FOLDER, 'propeller_norm.jpg'), quality=92)
-    path = os.path.join(FOLDER, 'propeller_spec.png')
-    shine = np.asarray(Image.open(path).convert('RGBA'), float)
-    shine[..., :3] = np.where(wood[..., None], 34.0, shine[..., :3])
-    Image.fromarray(shine.round().astype(np.uint8)).save(path)
+def propeller(paths):
+    """Paints the propeller's texture: each file's faces lie about its hub, the airscrew's axis along x. It is this
+    aircraft's own painter, so that no other's change of wood reaches it: dark varnished mahogany, nearly black,
+    its plies a shade apart, as 9917's is (shuttleworth-9917-c.jpg and -e.jpg). No relief, and little shine on the
+    wood: the blades' many small charts turn a slope from one to the next, which broke the highlight into flecks."""
+    size = 2048
+    faces = [f for path in paths for f in aeg.faces_of(path, 'propeller')]
+    if not faces:
+        return
+    pos, nrm = aeg.raster(size, [uv for _, uv in faces], [p for p, _ in faces])
+    flat = np.concatenate([p for p, _ in faces])[:, (UP, ACROSS)]
+    blade = np.linalg.svd(flat - flat.mean(0), full_matrices=False)[2][0]      # the blades' line, in the disc
+    along = pos[..., UP] * blade[0] + pos[..., ACROSS] * blade[1]
+    chord = pos[..., ACROSS] * blade[0] - pos[..., UP] * blade[1]
+    radius = np.hypot(pos[..., UP], pos[..., ACROSS])
 
+    # the wood's grain along the blade, from tiles that repeat: 2 mm a texel
+    tile = 1024
+    fibres, rings = noise((tile, tile), (3.0, 40), 1941), noise((tile, tile), (5.0, 120), 1942)
+    figure = noise((tile, tile), (25, 90), 1943)
+    at = (np.round(chord / 0.0006).astype(int) % tile, np.round(along / 0.002).astype(int) % tile)
+    fibres, rings, figure = fibres[at], rings[at], figure[at]
+    # the plies, through the blade: a shade apart, a faint glue line between
+    t = pos[..., X] / PLY + 0.06 * figure
+    k, f = np.floor(t), t - np.floor(t)
+    edge = np.minimum(f, 1 - f)
+    walnut, ash = np.array(MAHOGANY) * 0.94, np.array(MAHOGANY) * 1.06
+    colour = np.where((k % 2 == 0)[..., None], walnut, ash) * (1 + 0.05 * rings + 0.02 * fibres + 0.05 * figure)[..., None]
+    glue = np.clip(1 - edge / 0.06, 0, 1)
+    colour *= (1 - 0.08 * glue)[..., None]
+    shine = 34 * (1 + 0.03 * figure)
+    gloss = 205 + 6 * figure
+    height = np.zeros(fibres.shape)
+    # the boss's plates, fore and aft: steel, eight bolts on a circle
+    plate = (radius < 0.098) & (np.abs(nrm[..., X]) > 0.7)
+    cloud = noise((size, size), 30, 1944)
+    colour[plate] = (np.array((34.0, 36.0, 40.0)) * (1 + 0.07 * cloud)[..., None])[plate]
+    shine[plate] = 80
+    gloss[plate] = 190
+    height[plate] = 0
+    for i in range(8):
+        a = (i + 0.5) * np.pi / 4
+        d = np.hypot(pos[..., UP] - 0.068 * np.cos(a), pos[..., ACROSS] - 0.068 * np.sin(a)) / 0.011
+        nut = plate & (d < 1)
+        colour[plate & (d >= 1) & (d < 1.4)] *= 0.55
+        colour[nut] = (64.0, 63.0, 60.0)
+    bore = plate & (radius < 0.028)
+    colour[bore] = (24.0, 24.0, 25.0)
+    shine[bore] = 40
+    ring = plate & (np.abs(radius - 0.094) < 0.003)
+    colour[ring] *= 0.6
+    write_material(FOLDER, M, 'propeller', colour, height, np.dstack((shine,) * 3), gloss, FINISH['propeller'])
 
-# ---- laying each part
 
 def lay_sheet(places):
     """The cowling and the panels, wrapped about the engine's axis at one radius, so that the aluminium runs on
@@ -183,8 +221,9 @@ def sized(places, part):
 
 def lay_fuselage(places, uvs, clean):
     """The fuselage skin's sheet metal: the faces in its metal band whose texel of the clean skin is the source's
-    pale grey. The linen and the wood beside them stay. And the decking about the cockpit: the painted faces of the
-    fuselage's top there, on plywood, the grain along the fuselage."""
+    pale grey. The linen and the wood beside them stay. The fuselage's top about the cockpit goes by place, each
+    face by its middle, so that no edge is left in teeth: plywood decking back of DECK's far end, the grain along
+    the fuselage, and sheet metal ahead of it."""
     size = clean.shape[0]
     (x0, x1), floor = DECK
     out = [None] * len(places)
@@ -193,13 +232,14 @@ def lay_fuselage(places, uvs, clean):
         u, v = np.mean(uv, axis=0)
         rgb = clean[min(size - 1, int((1 - v) * size)), min(size - 1, int(u * size))]
         p = places[i]
-        if p[:, X].min() > x1 and p[:, X].max() < 1.8 and p[:, UP].min() > 0.5 and abs(aeg.facing(p)[UP]) > 0.25:
-            mine.append(i)                              # the top ahead of the cockpit: sheet, to a straight edge
-        elif v < BAND:
-            if np.ptp(rgb) < 32 and rgb.min() > 110:
-                mine.append(i)
-        elif rgb.max() < 135 and x0 < p[:, X].min() and p[:, X].max() < x1 and p[:, UP].min() > floor:
-            out[i] = ('deck', [(q[X], q[ACROSS] + q[UP]) for q in p])     # its flanks too
+        middle = p.mean(0)
+        top = middle[UP] > 0.47 or (middle[UP] > floor and rgb.max() < 135)
+        if top and x1 <= middle[X] < 1.8:
+            mine.append(i)
+        elif top and x0 < middle[X] < x1:
+            out[i] = ('deck', [(q[X], q[ACROSS] + q[UP]) for q in p])
+        elif v < BAND and np.ptp(rgb) < 32 and rgb.min() > 110:
+            mine.append(i)
     for i, laid in zip(mine, lay_sheet([places[i] for i in mine])):
         out[i] = laid
     return out
@@ -307,17 +347,56 @@ def lay_tail(places, uvs):
 
 def lay_airframe(places, uvs):
     """The airframe's fittings outside the cockpit: the axle's spreader, under the fuselage, on the casting, and
-    the airscrew's boss and the windscreen's frame on gun steel. The cockpit's own stay on their skin."""
+    the airscrew's boss and the windscreen's frame on gun steel; the centre section's bare ribs and spars on
+    spruce; the instrument board and its bulkhead on plywood. The rest of the cockpit stays on its skin."""
     out = [None] * len(places)
-    for part in aeg.pieces(places):
+    for k, part in enumerate(aeg.pieces(places)):
         middle, size = sized(places, part)
-        if middle[UP] < -0.9:
+        if middle[UP] > 1.0 and len(part) <= 120 and size.max() > 0.4:
+            # the centre section's bare ribs and spars, over the pilot's head: spruce, the grain along each
+            for i, laid in zip(part, lay_wood([places[i] for i in part], k)):
+                out[i] = laid
+        elif middle[UP] < -0.9:
             tiled(places, part, CAST, out)
         elif middle[X] > 2.8:
             tiled(places, part, BLUED, out)
         elif middle[UP] > 0.68 and 1.2 < middle[X] < 1.45 and len(part) <= 72:
             tiled(places, part, BLUED, out)             # the windscreen's frame, which drew as black and white noise
+    # the instrument board and the bulkhead behind it, as the pilot sees them: plywood, not the source's brown
+    # smear. The coaming passes through the same place and stays leather: it is drawn in the skin's leather band.
+    for i, (p, uv) in enumerate(zip(places, uvs)):
+        middle = p.mean(0)
+        if out[i] is None and np.mean(uv, axis=0)[1] > INTERIOR and BOARD[0] < middle[X] < BOARD[1] \
+                and abs(middle[ACROSS]) < 0.34 and 0.2 < middle[UP] < 0.7 \
+                and (aeg.facing(p)[X] < -0.7 or middle[X] < BOARD[0] + 0.05):
+            out[i] = ('deck', [(q[UP] + 0.31, q[ACROSS] + q[X] + 0.17) for q in p])
     return out
+
+
+def dials(path):
+    """Brings the airframe's three instruments out of the board, which the source sets them 2 cm behind, where
+    nobody sees them, and makes each 9 cm across, as a Pup's tachometer and airspeed indicator are, from 5."""
+    lines = open(path).read().split('\n')
+    index = [k for k, l in enumerate(lines) if l.startswith('v ')]
+    used, material = set(), None
+    for line in lines:
+        if line.startswith('usemtl '):
+            material = line.split()[1]
+        elif line.startswith('f ') and material == M + 'dials':
+            used.update(int(c.split('/')[0]) - 1 for c in line.split()[1:])
+    used = sorted(used)
+    v = np.array([[float(a) for a in lines[index[i]].split()[1:4]] for i in used])
+    if not len(v) or v[:, X].min() < BOARD[0] + 0.02:
+        return
+    which = np.rint(v[:, ACROSS] / 0.1).astype(int)             # the three stand 10 cm apart
+    for k in np.unique(which):
+        some = which == k
+        middle = (v[some].min(0) + v[some].max(0)) / 2
+        v[some] = middle + (v[some] - middle) * (1.0, DIAL, DIAL)
+    v[:, X] -= v[:, X].min() - (BOARD[0] + 0.005)               # their glasses 1.5 cm proud of the board's face
+    for i, at in zip(used, v):
+        lines[index[i]] = ' '.join(['v'] + ['%.5f' % a for a in at] + lines[index[i]].split()[4:])
+    open(path, 'w').write('\n'.join(lines))
 
 
 def lay_propeller(places, uvs):
@@ -370,8 +449,7 @@ def main():
     disc()
     deck()
     jacket()
-    aeg.propeller([p for p in paths if os.path.basename(p).startswith('propeller')])
-    mahogany()
+    propeller([p for p in paths if os.path.basename(p).startswith('propeller')])
     clean = np.asarray(Image.open(os.path.join(CLEAN, 'fuselage.jpg')).convert('RGB')).astype(int)
     total = {}
     for path in paths:
@@ -388,6 +466,8 @@ def main():
             steps.append(('fittings', lay_airframe))
         for source, lay in steps:
             total[source] = total.get(source, 0) + move(path, source, lay)
+        if name == 'sopwith-pup.obj':
+            dials(path)
     for name in FLAT:
         for file in glob.glob(os.path.join(FOLDER, name + '.*')) + glob.glob(os.path.join(FOLDER, name + '_*')):
             os.remove(file)
