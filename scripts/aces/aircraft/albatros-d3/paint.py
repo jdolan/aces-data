@@ -361,6 +361,8 @@ def spine(out):
     margin = (X > 908) & (Y > top - 12) & (Y < bottom + 12) & ~inside
     iy, ix = ndimage.distance_transform_edt(~inside, return_indices=True)[1]
     strip = out[:176]
+    # and whatever black lies further out than that, short of the fin's picture below the wedge's thin end
+    margin |= (X > 908) & (lum(strip) < 45) & ((Y < 128) | (X < 1500))
     strip[margin] = strip[iy, ix][margin]
     return out
 

@@ -12,6 +12,9 @@ globals().update(places(AIRCRAFT, exhausts='right'))
 # a new machine's nose: the oil that weeps about an engine stood on the grey-green panels as dark blotches
 for engine in ENGINES:
     engine['weep'] = 0.25
+# and its undersides: the mud that the wheels throw stood on the pale blue as dark dashes and specks
+for wheel in WHEELS:
+    wheel['amount'] = 0.2
 PATCHES = 0        # a new machine: a patch's square stood by the rudder's cross
 
 SKINS = {

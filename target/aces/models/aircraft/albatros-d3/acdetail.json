@@ -84,32 +84,32 @@
    "linen": 0.5784
   },
   "default": {
-   "gloss_median": 15.5,
+   "gloss_median": 15.6,
    "spec_mean": 0.107
   },
   "factory": {
-   "gloss_median": 15.5,
+   "gloss_median": 15.6,
    "spec_mean": 0.107
   },
   "factory-2": {
-   "gloss_median": 15.5,
+   "gloss_median": 15.6,
    "spec_mean": 0.107
   },
   "jasta5": {
-   "gloss_median": 15.5,
+   "gloss_median": 15.6,
    "spec_mean": 0.107
   },
   "krefft": {
-   "gloss_median": 15.5,
+   "gloss_median": 15.6,
    "spec_mean": 0.107
   },
   "richthofen": {
-   "gloss_median": 15.5,
+   "gloss_median": 15.6,
    "spec_mean": 0.107
   },
   "specularity": 1.0,
   "voss": {
-   "gloss_median": 15.5,
+   "gloss_median": 15.6,
    "spec_mean": 0.107
   }
  }
