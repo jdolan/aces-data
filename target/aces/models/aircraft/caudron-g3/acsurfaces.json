@@ -80,44 +80,44 @@
    "classes": {
     "fabric": {
      "spec_mean": 0.18,
-     "texels": 442725,
-     "tilt_mean": 0.76,
-     "tilt_p95": 1.56
+     "texels": 1767854,
+     "tilt_mean": 0.54,
+     "tilt_p95": 1.2
     },
     "metal": {
-     "spec_mean": 0.547,
-     "texels": 144351,
-     "tilt_mean": 0.88,
-     "tilt_p95": 2.27
+     "spec_mean": 0.549,
+     "texels": 572182,
+     "tilt_mean": 0.67,
+     "tilt_p95": 1.65
     },
     "prop": {
-     "spec_mean": 0.451,
-     "texels": 8328,
-     "tilt_mean": 1.63,
-     "tilt_p95": 4.81
+     "spec_mean": 0.45,
+     "texels": 32440,
+     "tilt_mean": 1.76,
+     "tilt_p95": 4.45
     },
     "ribbed": {
      "spec_mean": 0.18,
-     "texels": 1553066,
-     "tilt_mean": 4.13,
-     "tilt_p95": 13.87
+     "texels": 6188479,
+     "tilt_mean": 4.05,
+     "tilt_p95": 13.88
     },
     "strut": {
      "spec_mean": 0.3,
-     "texels": 78095,
-     "tilt_mean": 0.38,
-     "tilt_p95": 0.91
+     "texels": 310968,
+     "tilt_mean": 0.44,
+     "tilt_p95": 0.93
     },
     "tyre": {
-     "spec_mean": 0.102,
-     "texels": 42427,
+     "spec_mean": 0.096,
+     "texels": 169846,
      "tilt_mean": 0.0,
      "tilt_p95": 0.0
     }
    },
    "diffuse": {
     "source": "~/Coding/aces-sources/caudron-g3-up/texture.png",
-    "tint_spread": 0.0198
+    "tint_spread": 0.0201
    },
    "source": "texture.png"
   }
