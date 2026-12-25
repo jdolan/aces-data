@@ -48,8 +48,8 @@ def wrapped(name):
 
 
 def reassign(suffix, name, mapper):
-    """The faces of the skin's alias `suffix` in every OBJ onto materials/`name`."""
-    source, total = '%s_%s' % (SKIN, suffix), 0
+    """The faces of the skin's alias `suffix` (or of the material whose name is `suffix`) in every OBJ onto materials/`name`."""
+    source, total = ('%s_%s' % (SKIN, suffix) if '/' not in suffix else suffix), 0
     for path in sorted(glob.glob(os.path.join(FOLDER, '*.obj'))):
         body, rest = rewood.read_obj(path)
         v = np.array([[float(a) for a in l.split()[1:4]] for l in body if l.startswith('v ')])
@@ -94,7 +94,8 @@ def reddish(skin, uv):
 def main():
     for part, name, mapper in [('engine', 'engine', planar('engine')), ('radiator', 'radiator', planar('radiator')),
                                ('fittings', 'steel', planar('steel')), ('wires', 'gunsteel', planar('gunsteel')),
-                               ('cowl', 'aluminium', wrapped('aluminium'))]:
+                               ('cowl', 'casting', wrapped('casting')),
+                               ('materials/aluminium', 'casting', wrapped('casting'))]:   # the cowl, once on the aluminium
         reassign(part, name, mapper)
     rewood.RECIPES[AIRCRAFT] = [dict(material=SKIN + '_wood', to='woods/spruce', wood='spruce', struts=True)]
     rewood.wood_at = reddish
