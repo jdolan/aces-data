@@ -89,6 +89,7 @@ def tint(up):
     h, w = up.shape[:2]
     wood, cloth = np.zeros((h, w), bool), np.zeros((h, w), bool)
     rudder = np.zeros((h, w), bool)
+    other = np.zeros((h, w), bool)
     for path, tris in acsurfaces.source_objects(recipe, 'texture.png').items():
         if re.search(WOOD, path):
             wood |= acsurfaces.draw_mask(tris, w, h)
@@ -96,6 +97,8 @@ def tint(up):
             cloth |= acsurfaces.draw_mask(tris, w, h)
             if re.search(r'direction', path):
                 rudder |= acsurfaces.draw_mask(tris, w, h)
+        else:
+            other |= acsurfaces.draw_mask(tris, w, h)
     fin = fin_triangles()
     if fin:                         # the fin is fabric on the Sk 1: its faces, in the fuselage's part of the sheet, are the cloth's
         f = acsurfaces.draw_mask(fin, w, h)
@@ -112,6 +115,12 @@ def tint(up):
     weight = ndimage.gaussian_filter(cloth.astype(np.float32), 320)
     about = np.stack([ndimage.gaussian_filter(up[..., i] * cloth, 320) for i in range(3)], -1) / np.maximum(weight, 1e-3)[..., None]
     up[cloth] = (0.12 * up + 0.88 * about)[cloth]
+    # the cloth runs on past its parts' edges: the wings' leading edges' faces reach some 50 texels (of 4096) into the
+    # sheet's bare ground between the upper side's part and the under side's, where a pale scalloped strip was drawn,
+    # which showed as a ragged band along the edge
+    spill = (ndimage.distance_transform_edt(~cloth) < 72 * w / 4096) & ~cloth & ~ndimage.binary_dilation(wood | other, iterations=6)
+    up[spill] = about[spill]
+    cloth = cloth | spill
     # the rudder and fin, whose painted rib shadows band them: nearly all the way (the Sk 1's are plain cloth)
     rudder = ndimage.binary_dilation(rudder, iterations=4) & cloth
     up[rudder] = (0.3 * up + 0.7 * about)[rudder]
