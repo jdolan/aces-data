@@ -61,12 +61,12 @@ def horns(P, N):
     return (abs(P['x']) > 0.1) & (P['y'] > -0.1)
 
 
-# The elevator's and rudder's horns sample the propeller's wood, which also gave the propeller linen
+# (Pixels of the 4096 sheet, twice the source's.) The elevator's and rudder's horns sample the propeller's wood, which also gave the propeller linen
 # where they overlap: give them steel of their own. They leave the patch of wood the propeller and the
 # tail skid keep, whole.
 SPLITS = [
-    dict(name='horns', skin='texture', objects=r'/(profondeur|direction)$', wearing=[(800, 1790, 1540, 2048)],
-         test=horns, rect=(1660, 970, 1940, 1250), colour=(110, 112, 115), cls='fittings'),
+    dict(name='horns', skin='texture', objects=r'/(profondeur|direction)$', wearing=[(1600, 3580, 3080, 4096)],
+         test=horns, rect=(3320, 1940, 3880, 2500), colour=(110, 112, 115), cls='fittings'),
 ]
 
 UNIFORM = {k: 0.6 for k in ('alt', 'asi', 'tach', 'turn', 'divers', 'fuelselector', 'pump')}

@@ -22,15 +22,15 @@
  },
  "texture": {
   "classes": {
-   "lacquer": 0.0091,
-   "linen": 0.3589,
+   "lacquer": 0.0143,
+   "linen": 0.3516,
    "rubber": 0.012,
-   "steel": 0.0033,
-   "wood": 0.1336
+   "steel": 0.0022,
+   "wood": 0.1369
   },
   "default": {
-   "gloss_median": 13.8,
-   "spec_mean": 0.099
+   "gloss_median": 13.9,
+   "spec_mean": 0.101
   },
   "specularity": 3.25
  }

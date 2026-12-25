@@ -167,27 +167,27 @@
    "classes": {
     "fittings": {
      "spec_mean": 0.5,
-     "texels": 52635,
-     "tilt_mean": 0.55,
-     "tilt_p95": 1.12
+     "texels": 28945,
+     "tilt_mean": 0.57,
+     "tilt_p95": 1.14
     },
     "plywood": {
      "spec_mean": 0.3,
-     "texels": 2162313,
+     "texels": 2214948,
      "tilt_mean": 0.57,
-     "tilt_p95": 1.24
+     "tilt_p95": 1.23
     },
     "prop": {
-     "spec_mean": 0.45,
-     "texels": 128253,
-     "tilt_mean": 3.06,
-     "tilt_p95": 7.34
+     "spec_mean": 0.451,
+     "texels": 204470,
+     "tilt_mean": 3.22,
+     "tilt_p95": 7.53
     },
     "ribbed": {
      "spec_mean": 0.18,
-     "texels": 5727059,
-     "tilt_mean": 6.2,
-     "tilt_p95": 16.11
+     "texels": 5568044,
+     "tilt_mean": 6.14,
+     "tilt_p95": 16.04
     },
     "tyre": {
      "spec_mean": 0.093,
