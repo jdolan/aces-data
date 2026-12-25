@@ -65,7 +65,13 @@ def louvres(recipe, P, N, Q, dark):
 # and the water pipe near white. The guns take the shared gunsteel, the engine the shared black enamel (its cylinders are black:
 # "Nose of the Albatross DVa at the Australian War Memorial July 2015.jpg"), the pipe the nose's grey-green.
 # The vents on the nose's flanks take the grey-green too: black on neither survivor.
-PIECES = [('parts', guns, 'guns', 'gunsteel'), ('parts', engine, 'engine', 'enamel'),
+def skid(recipe, P, N, Q, dark):
+    """The tail skid's shoe and its band, which the parts skin drew flat black: steel."""
+    lo, hi = Q['lo'], Q['hi']
+    return dark & (hi[:, 0] < -2.4) & (hi[:, 1] < 0.35)
+
+
+PIECES = [('parts', guns, 'guns', 'gunsteel'), ('parts', skid, 'guns', 'gunsteel'), ('parts', engine, 'engine', 'enamel'),
           ('parts', pipe, 'greygreen', None), ('parts', louvres, 'greygreen', None)]
 PARTS_SHEET = '~/Coding/aces-sources/albatros-d5a/x/Albatros_DVa/objects/Parts.png'      # for what it draws black
 GREYGREEN = (78, 88, 74)        # the nose's and the undercarriage's paint, as the fuselage skin has it
