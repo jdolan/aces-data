@@ -166,6 +166,8 @@ def lay_out(obj, name, section):
             kind = 'upper'
         elif name == 'rudder.obj':
             kind = 'rudder'
+        elif name == 'tail.obj' and size[0] > 0.5 and size[1] > 0.3 and size[2] < 0.1:
+            kind = 'plain'                                        # the fin's plate, in the hull's own grey
         elif name == 'elevator.obj' or (name == 'tail.obj' and size[2] > 2.0 and size[0] < 1.0):
             kind = 'tail'
         elif name.startswith('wing') and size[2] > 3.0:
@@ -183,6 +185,8 @@ def lay_out(obj, name, section):
             if kind == 'hull':
                 xy = [hull_place(section, v) for v in q]
                 put(obj, HULL, face, xy, (HW, HH))
+            elif kind == 'plain':
+                put(obj, HULL, face, [(HULL_X0 + (-1.0 - HULL_START) * HSCALE, HULL_TOP + 0.5 * HSCALE)] * len(q), (HW, HH))
             elif kind == 'cover':
                 side = 1 if q[:, 2].mean() > 0 else -1
                 centre = np.array((2.215, -1.13, 0.0))

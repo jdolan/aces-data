@@ -70,6 +70,8 @@ def kind(name, material, faces, lo, hi):
             return STEEL if rod else None
         if size[0] > 0.8 and size[1] < 0.25 and abs(z) < 0.1:
             return SPRUCE if size[1] > 0.1 else RUBBER                  # the skid, and its bungee
+        if size[0] > 0.5 and size[1] > 0.3 and size[2] < 0.1:
+            return None                                                 # the fin's plate: skin, laid out by skin.py
         return STEEL if long < 0.12 or n < 150 else None                # the horns, hinges and cables stay iron
     if name.startswith('wing'):
         if material == PANEL:
