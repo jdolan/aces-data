@@ -1,62 +1,59 @@
 {
  "albd2_f": {
   "classes": {
-   "aluminium": 0.0033,
-   "exhaust": 0.0085,
-   "lacquer": 0.373,
-   "linen": 0.0473,
-   "paint": 0.0443,
-   "rubber": 0.0289,
-   "steel": 0.0179,
-   "wood": 0.1417
+   "aluminium": 0.0004,
+   "lacquer": 0.3773,
+   "linen": 0.0434,
+   "paint": 0.0203,
+   "rubber": 0.0167,
+   "steel": 0.019,
+   "wood": 0.1044
   },
   "default": {
-   "gloss_median": 204.5,
-   "spec_mean": 0.259
+   "gloss_median": 238.1,
+   "spec_mean": 0.281
   },
   "jasta10": {
-   "gloss_median": 204.5,
-   "spec_mean": 0.259
+   "gloss_median": 238.1,
+   "spec_mean": 0.281
   },
   "jasta16": {
-   "gloss_median": 204.5,
-   "spec_mean": 0.259
+   "gloss_median": 238.1,
+   "spec_mean": 0.281
   },
   "jasta4": {
-   "gloss_median": 204.5,
-   "spec_mean": 0.259
+   "gloss_median": 238.1,
+   "spec_mean": 0.281
   },
   "jasta7": {
-   "gloss_median": 204.5,
-   "spec_mean": 0.259
+   "gloss_median": 238.1,
+   "spec_mean": 0.281
   },
   "specularity": 3.25
  },
  "albd2_w": {
   "classes": {
-   "lacquer": 0.0001,
-   "linen": 0.6999,
-   "wood": 0.0099
+   "linen": 0.6998
   },
   "default": {
-   "gloss_median": 12.2,
-   "spec_mean": 0.09
+   "gloss_median": 13.9,
+   "spec_mean": 0.097
   },
   "jasta10": {
-   "gloss_median": 12.2,
-   "spec_mean": 0.09
+   "gloss_median": 13.9,
+   "spec_mean": 0.097
   },
   "jasta16": {
-   "gloss_median": 12.2,
-   "spec_mean": 0.09
+   "gloss_median": 13.9,
+   "spec_mean": 0.097
   },
   "jasta4": {
-   "gloss_median": 12.2,
-   "spec_mean": 0.09
+   "gloss_median": 13.9,
+   "spec_mean": 0.097
   },
   "jasta7": {
-   "gloss_median": 12.2,
-   "spec_mean": 0.09
+   "gloss_median": 13.9,
+   "spec_mean": 0.097
   },
   "specularity": 1.25
  },
