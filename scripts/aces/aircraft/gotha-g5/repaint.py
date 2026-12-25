@@ -73,7 +73,7 @@ FABRIC_TONE = np.array((0.78, 0.83, 0.88), np.float32)
 PROPELLER = (1900, 1560, 2048, 2048)
 WHEEL = (0, 1792, 256, 2048)       # the wheel's swatch, in the source's texels
 BOSS = (1925, 1984, 2020, 2034)
-PROPELLER_PLY = 15.0
+PROPELLER_PLY = 44.0       # a light and a dark lamination, in texels: seven or so across the blade
 PLY_DARK = np.array((72, 43, 24), np.float32) / 255
 PLY_LIGHT = np.array((94, 59, 32), np.float32) / 255
 BOSS_STEEL = np.array((52, 54, 58), np.float32) / 255
@@ -360,17 +360,17 @@ def sides(w, h, margin):
 
 def propeller(rgb):
     """The propeller's picture, drawn afresh over the source's (a glossy red, like plastic): laminated wood,
-    light and dark by turns, the laminations running along the blade and wandering as a carved blade's
-    do, under a fine grain; and at its root the boss's plate (bol), which samples the same texels, in dark
+    light and dark by turns, a few broad laminations running straight along the blade, as the Halberstadt
+    CL.IV's at the Udvar-Hazy Center shows them, under a fine grain; and at its root the boss's plate (bol), which samples the same texels, in dark
     steel."""
     x0, y0, x1, y1 = (a * K for a in PROPELLER)
     ys, xs = np.mgrid[y0:y1, x0:x1].astype(np.float32)
-    across = xs + 14 * np.sin(ys / 150.0) + 6 * np.sin(ys / 47.0 + 1.3)
-    wave = 0.5 + 0.5 * np.tanh(np.sin(across * 2 * np.pi / PROPELLER_PLY) * 3.0)
+    across = xs + 5 * np.sin(ys / 330.0)
+    wave = 0.5 + 0.5 * np.tanh(np.sin(across * 2 * np.pi / PROPELLER_PLY) * 2.0)
     wood = PLY_DARK + (PLY_LIGHT - PLY_DARK) * wave[..., None]
     rng = np.random.default_rng(7)
-    grain = ndimage.gaussian_filter(rng.normal(size=wave.shape).astype(np.float32), (24, 0.8))
-    wood = wood * (1 + 0.05 * grain / grain.std())[..., None]
+    grain = ndimage.gaussian_filter(rng.normal(size=wave.shape).astype(np.float32), (40, 1.2))
+    wood = wood * (1 + 0.03 * grain / grain.std())[..., None]
     bx0, by0, bx1, by1 = (a * K for a in BOSS)
     steel = (ys >= by0) & (ys < by1) & (xs >= bx0) & (xs < bx1)
     cloud = ndimage.gaussian_filter(rng.normal(size=wave.shape).astype(np.float32), 9)

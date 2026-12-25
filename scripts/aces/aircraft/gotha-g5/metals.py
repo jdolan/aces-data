@@ -28,6 +28,8 @@ SWATCHES = [((0.5, 0.0, 0.625, 0.125), 'gunsteel')]
 # The tank's faces left their swatch for the aluminium in an earlier run (edges.py has since laid the wings'
 # leading edges where that swatch was): they are known by that material, which nothing else of the Gotha wears.
 TANK = ('materials/aluminium', 'casting')
+# The gunners' pillars are another aircraft's, and wore a few cream texels of its skin: a flat slab. Steel tube.
+POSTS = ('aircraft/albatros-c3/albatros_ciii_f', 'gunsteel')
 
 # The engines stay as they are: no face in a nacelle moves, its radiator's shutters among them. Forward of this x,
 # above this y and between these distances from the centre line, in metres.
@@ -59,6 +61,7 @@ def main():
                 open(path, 'w').write('\n'.join(kept + ['usemtl ' + own] + moved) + '\n')
         materials.assign(AIRCRAFT, own, name)
     materials.assign(AIRCRAFT, *TANK)
+    materials.assign(AIRCRAFT, *POSTS)
 
 
 if __name__ == '__main__':

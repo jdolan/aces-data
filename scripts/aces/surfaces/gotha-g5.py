@@ -31,6 +31,8 @@ DROPS = [r'^GV/(propdisc|propblur)[GD]$', r'/HDR[^/]*$']
 SKINS = {
     'texture': dict(
         source=REPAINT, texture='texture.png', material='aircraft/gotha-g5/texture', diffuse=REPAINT,
+        # struts.py, metals.py, deck.py and edges.py moved faces off the source's texels: the model uses fewer.
+        rewooded=True,
         rules=[
             (r'/(ailes[HB2]|aileron[DG][BH]|profondeur|direction)$', 'ribbed'),
             (r'/(fuselage|bosse)$', 'fabric'),
