@@ -198,9 +198,8 @@ def lay_fuselage(places, uvs, clean):
         elif v < BAND:
             if np.ptp(rgb) < 32 and rgb.min() > 110:
                 mine.append(i)
-        elif (rgb.max() < 135 and x0 < p[:, X].min() and p[:, X].max() < x1 and p[:, UP].min() > floor
-              and abs(aeg.facing(p)[UP]) > 0.25):
-            out[i] = ('deck', [(q[X], q[ACROSS] + 0.5) for q in p])
+        elif rgb.max() < 135 and x0 < p[:, X].min() and p[:, X].max() < x1 and p[:, UP].min() > floor:
+            out[i] = ('deck', [(q[X], q[ACROSS] + q[UP]) for q in p])     # its flanks too
     for i, laid in zip(mine, lay_sheet([places[i] for i in mine])):
         out[i] = laid
     return out

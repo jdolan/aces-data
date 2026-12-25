@@ -48,7 +48,7 @@ def main():
         if name == 'tail':
             light = np.mean(OLIVE) + WEAVE * (light - soft)
         elif name == 'wings':
-            light = np.mean(OLIVE) + 0.3 * (soft - np.mean(OLIVE)) + TAPES * (light - soft)
+            light = np.mean(OLIVE) + TAPES * (light - soft)
         a[mine] = np.array(BROWN) * (light[mine, None] / np.mean(OLIVE))
         out = Image.fromarray(np.clip(a, 0, 255).round().astype(np.uint8))
         for folder in (CLEAN, SHIPPED):
