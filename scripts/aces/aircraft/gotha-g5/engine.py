@@ -36,13 +36,13 @@ SWATCHES = (
     ('cylinder barrels, black enamel (was ochre)',
      (0.0, 0.2441, 0.5, 0.4746), (40, 40, 41), 42, 120, 0.015, 0.05, 0.0),
     ('camshaft housing, its bearings and caps, cast aluminium (was grey)',
-     (0.0, 0.4746, 0.5, 0.7305), (116, 118, 118), 48, 90, 0.03, 0.06, 0.04),
+     (0.0, 0.4746, 0.5, 0.7305), (92, 94, 95), 52, 100, 0.02, 0.05, 0.03),
     ('blocks and the body beneath, black iron (was black)',
      (0.5, 0.0, 1.0, 0.4746), (38, 38, 39), 34, 95, 0.02, 0.04, 0.03),
     ('pipes, dull copper (was orange)',
-     (0.5, 0.4746, 1.0, 0.605), (92, 56, 36), 54, 110, 0.02, 0.06, 0.0),
+     (0.5, 0.4746, 1.0, 0.605), (74, 54, 42), 54, 110, 0.02, 0.06, 0.0),
     ('rocker gear, stubs and spheres, steel (was white)',
-     (0.5, 0.605, 1.0, 0.855), (94, 95, 98), 60, 120, 0.02, 0.05, 0.0),
+     (0.5, 0.605, 1.0, 0.855), (78, 79, 82), 64, 125, 0.02, 0.05, 0.0),
 )
 
 
@@ -55,7 +55,7 @@ def paint():
     shine, gloss, height = (np.zeros((h, w), np.float32) for _ in range(3))
     for label, (l, t, r, b), rgb, s, g, grain, stain, relief in SWATCHES:
         area = (slice(int(round(t * h)), int(round(b * h))), slice(int(round(l * w)), int(round(r * w))))
-        tone = 1 + 0.035 * cloud[area] + grain * fine[area] - stain * oil[area]
+        tone = 1 + 0.015 * cloud[area] + grain * fine[area] - stain * oil[area]
         colour[area] = np.array(rgb, np.float32)[None, None] * tone[..., None]
         shine[area] = s * (1 + 0.04 * cloud[area] + 0.10 * oil[area])      # oil shines a little
         gloss[area] = g

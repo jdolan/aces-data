@@ -30,6 +30,7 @@ PLY = (98.0, 72.0, 46.0)
 DECK = (108.0, 78.0, 46.0)
 SPRUCE = (118.0, 84.0, 48.0)
 BOARD = (60.0, 37.0, 23.0)
+SEAT = (82.0, 56.0, 34.0)
 LEATHER = (36.0, 29.0, 25.0)
 IRON = (50.0, 52.0, 54.0)
 LINEN = (146.0, 134.0, 104.0)
@@ -102,6 +103,19 @@ def paint_panel():
     """The board: dark varnished wood, its grain across the cockpit."""
     colour, height, shine = wood((1024, 1024), BOARD, 4201, 16.0, 0.07)
     save('panel', colour, height, shine, 170, (1.0, 1.5, 2.0))
+
+
+def paint_seat():
+    """The pilot's seat: plain varnished wood, darker than the walls, where it was a bright orange."""
+    colour, height, shine = wood((1024, 1024), SEAT, 4301, 12.0, 0.06)
+    save('seat', colour, height, shine, 150, (1.0, 1.5, 1.5))
+
+
+def paint_coaming():
+    """The cockpits' padded rims: plain dark leather, where a black and white speckle read as gravel. Its faces tile the
+    picture many times over, so it is plain."""
+    colour, height, shine = plain((512, 512), LEATHER, 4401, 40)
+    save('coaming', colour, height, shine, 110, (1.0, 1.0, 1.25))
 
 
 def draw_dial(q, radius, low, high, step, minor, name, unit, fmt='%d', rest=0.0):
@@ -332,6 +346,8 @@ def airspeed(model):
 def main():
     paint_interior()
     paint_panel()
+    paint_seat()
+    paint_coaming()
     paint_dials()
     model = Model(os.path.join(FOLDER, 'gotha-g5.obj'))
     print('padding: %d faces laid on the leather' % padding(model))
