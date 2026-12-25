@@ -119,7 +119,9 @@ def hull_chart(parts, p, n, cover=False):
     if o400.named(parts, 'fuselage'):
         if axis == 0:
             return 'nacelle-front' if n[0] > 0 else 'nacelle-back'
-        return 'nacelle-side' if axis == 2 else ('nacelle-top' if n[1] > 0 else 'nacelle-under')
+        if axis == 2:
+            return 'nacelle-side' if n[2] > 0 else 'nacelle-starboard'
+        return 'nacelle-top' if n[1] > 0 else 'nacelle-under'
     if axis == 0:
         return 'boom-end'
     if axis == 1:
@@ -135,7 +137,7 @@ def hull_place(chart, p, centre=None):
         return x0 + (p[0] - RUDDER[0]) * HS, y0 + h - (p[1] - RUDDER[1]) * HS
     if chart.startswith('tail'):
         return x0 + abs(p[2]) * HS, y0 + h - (p[0] - TAIL) * HS
-    if chart == 'nacelle-side':
+    if chart in ('nacelle-side', 'nacelle-starboard'):
         return x0 + (p[0] - NACELLE[0]) * HS, y0 + h - (p[1] - NACELLE[1]) * HS
     if chart in ('nacelle-front', 'nacelle-back'):
         return x0 + w / 2 + p[2] * HS, y0 + h - (p[1] - NACELLE[1]) * HS
@@ -313,6 +315,31 @@ def split_interior(obj):
     return len(faces)
 
 
+def smooth(obj):
+    """The booms' noses under the outer engines are a few flat faces each, and were lit as such. Each corner there
+    takes the mean of the normals of the faces that meet at it, less any that turn more than 70 degrees from its own."""
+    faces = [f for f in obj.groups.get(HULL, [])
+             if all(1.7 < abs(obj.p[c[0] - 1][2]) < 2.5 for c in f) and max(obj.p[c[0] - 1][0] for c in f) > 2.15]
+    at = collections.defaultdict(list)
+    normals = []
+    for face in faces:
+        p = np.array([obj.p[c[0] - 1] for c in face])
+        n = np.cross(p[1] - p[0], p[2] - p[0])
+        if np.dot(n, facing(obj, face)) < 0:
+            n = -n
+        normals.append(n)                               # its length is twice the face's area, which weighs it
+        for c in face:
+            at[tuple(np.round(obj.p[c[0] - 1], 4))].append(n)
+    for face, own in zip(faces, normals):
+        unit = own / max(np.linalg.norm(own), 1e-12)
+        for i, c in enumerate(face):
+            near = [n for n in at[tuple(np.round(obj.p[c[0] - 1], 4))]
+                    if np.dot(n, unit) > 0.342 * np.linalg.norm(n)]
+            mean = np.sum(near, axis=0) if near else own
+            mean = mean / max(np.linalg.norm(mean), 1e-12)
+            face[i] = (c[0], c[1], obj.normal(np.round(mean, 4)))
+
+
 def texel(xy):
     assert -2 <= xy[0] <= SIZE + 2 and -2 <= xy[1] <= SIZE + 2, xy
     return (round(float(xy[0]) / SIZE, 6), round(1 - float(xy[1]) / SIZE, 6))
@@ -326,6 +353,8 @@ def main():
             continue
         obj = Obj(path)
         moved = split(obj, at) + split_interior(obj)
+        if moved:                       # once, as its faces leave the old sheet: the booms are the wings' parts
+            smooth(obj)
         obj.groups = collections.OrderedDict((k, v) for k, v in obj.groups.items() if v)
         obj.write()
         if moved:
@@ -341,6 +370,7 @@ def main():
     paint.boss(FOLDER, M)
     paint.ply(FOLDER, M)
     paint.lining(FOLDER, M)
+    paint.liveries(FOLDER, M)
     print(('faces to their own materials: ' + ', '.join(said)) if said else 'every part wears its own')
 
 

@@ -44,7 +44,7 @@
     // the pilot
     { "origin": [2.02622, 0, 0.00816] },
     // the observer, behind him
-    { "origin": [0.58622, 0, 0.00816] }
+    { "origin": [0.70622, 0, 0.00816] }
   ],
   "hitBoxes": [
     { "zone": "pilot", "mins": [1.586, -0.275, -0.242], "maxs": [2.286, 0.275, 0.858] },

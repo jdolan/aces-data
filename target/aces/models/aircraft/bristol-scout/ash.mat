@@ -1,0 +1,6 @@
+{
+	diffusemap aircraft/bristol-scout/ash
+	roughness 1
+	hardness 1.25
+	specularity 2.5
+}

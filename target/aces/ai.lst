@@ -39,7 +39,7 @@
 {
 	name Baracca
 	skin pilot/default
-	aircraft "spad-s13/default spad-s7/baracca nieuport-11/default"
+	aircraft "spad-s13/default spad-s7/baracca nieuport-17/baracca nieuport-11/default"
 	team "Entente"
 	guid 486b79f7-6b7c-4552-9c83-d6723ab81b9d
 	helmet c8b68a
@@ -195,7 +195,7 @@
 {
 	name Hawker
 	skin pilot/default
-	aircraft "airco-dh2/default bristol-scout/default"
+	aircraft "airco-dh2/hawker bristol-scout/default"
 	team "Entente"
 	guid 2249261e-89b7-4dd7-9244-15520fd7d94c
 	helmet 3b2618
@@ -897,7 +897,7 @@
 {
 	name Scaroni
 	skin pilot/default
-	aircraft "nieuport-17/default spad-s7/default"
+	aircraft "nieuport-17/italian spad-s7/default"
 	team "Entente"
 	guid f2ba2c33-117c-409b-8f25-f76b37a53c6e
 	helmet 3d3a33
@@ -910,7 +910,7 @@
 {
 	name Piccio
 	skin pilot/default
-	aircraft "spad-s7/default nieuport-17/default"
+	aircraft "spad-s7/default nieuport-17/italian"
 	team "Entente"
 	guid d6a0d31b-9bdb-4b18-b16f-67cc1629a07f
 	helmet 2e2a26

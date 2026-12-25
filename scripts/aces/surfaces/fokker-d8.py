@@ -26,7 +26,8 @@ def skin(name, cls, **kw):
 
 
 # The fabric is printed in its colours, so nothing of its paint is relief: no edge of a polygon stands up.
-CLASSES = dict(CLASSES, **{c: dict(CLASSES[c], detail=0.0) for c in ('fabric', 'ribbed')})
+# Its weave is a third of the classes': at theirs the white rudder and the fuselage read as sacking.
+CLASSES = dict(CLASSES, **{c: dict(CLASSES[c], detail=0.0, weave=0.008, tint_weave=0.008) for c in ('fabric', 'ribbed')})
 
 SKINS = {
     # The wing is skinned in plywood, smooth; its ailerons are fabric.
@@ -47,9 +48,10 @@ MATERIALS = [
     (r'fuselage', dict(hardness=1.0, specularity=3.25)),
     (r'fabric', dict(hardness=1.0, specularity=2.25)),
     (r'tail(-[a-z0-9]+)?', dict(hardness=1.0, specularity=1.25)),                                 # and its liveries'
+    # the steel tubes' paint, the propeller and the tail skid, which finishes.py writes whole
+    (r'tube|propeller|skid|gunsteel', dict()),
+    # the model's own guns, until acborrow.py sets the Albatros D.III's Spandaus in their place
     (r'gun', dict(hardness=2.5, specularity=2.0)),
-    # the steel tubes' paint and the propeller, which finishes.py writes whole
-    (r'tube|propeller', dict()),
     # the Dr.I's cockpit, as the Dr.I's recipes made it
     (r'(brushed_alloy|dirtmap|wood1)(_[0-9a-f]{6})?|spring|dials', dict()),
 ]

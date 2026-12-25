@@ -8,7 +8,7 @@ which surfaces/airco-dh2.py names as the skin's diffuse.
 - Its roundels were 100 to 200 texels across, their edges a blur from as near as the viewer goes. Each is measured
   from the old one (its middle, its radii along and across the sheet, its rings) and drawn anew, smooth-edged.
 - The rudder's stripes are drawn again between straight edges.
-- The undersides of the wings and the tail, brown in the source, are clear-doped linen, as RECOLOUR says.
+- The tops, a yellow green in the source, are PC10, and the brown undersides clear-doped linen.
 
     skin.py
 
@@ -35,9 +35,11 @@ ROUNDELS = ((324, 196, 450, 328), (1324, 196, 1450, 328), (78, 434, 282, 670), (
 RUDDERS = ((890, 1622, 1078, 1880, 'bwr'), (1078, 1622, 1268, 1880, 'rwb'))
 TAPE = 0.12                                     # how much darker than the dope a tape's line is drawn
 BLUE, WHITE, RED = (38.0, 44.0, 96.0), (176.0, 172.0, 160.0), (150.0, 36.0, 34.0)
-# Surfaces painted again in another colour: a box of the source sheet, and the colour that its median becomes.
-# Filled in from the photographs (photos/airco-dh2/sources.md); empty, the source's colours stay.
-RECOLOUR = ()
+# The dopes, from the photographs (photos/airco-dh2/sources.md). The source's tops were a yellow green and its
+# undersides brown. The Great War Display Team's 5964 wears PC10, a dark brown olive, above; the Omaka machines
+# (7855, and the Redfern replica) show the undersides as clear-doped linen, a pale cream that the light comes through.
+PC10 = (90.0, 83.0, 50.0)
+LINEN = (190.0, 177.0, 145.0)
 
 
 def lines(a):
@@ -136,13 +138,19 @@ def rudder(big, a, box):
 
 
 def recolour(a):
-    """Paints whole surfaces in another colour, keeping each texel's shade about the surface's median."""
-    for (x0, y0, x1, y1), colour in RECOLOUR:
-        part = a[y0:y1, x0:x1]
-        middle = np.median(part.reshape(-1, 3), axis=0)
-        shade = part.mean(2, keepdims=True) / middle.mean()
-        a[y0:y1, x0:x1] = np.array(colour) * (1 + 0.6 * (shade - 1))
-    return a
+    """Paints the green dope as PC10 and the brown undersides as clear-doped linen, each texel keeping some of its
+    shade about its colour's median. The sheet's cream ground, lighter than either, is left."""
+    r, g, b = a[..., 0], a[..., 1], a[..., 2]
+    mean = a.mean(2)
+    brown = (r > 1.12 * g) & (b < 0.75 * g) & (mean < 175) & (mean > 30)
+    green = (g >= 0.97 * r) & (r >= 0.85 * g) & (b < 0.8 * g) & (mean < 150) & (mean > 30)
+    fabric = np.zeros(mean.shape, bool)
+    fabric[:, :1765] = True                         # the swatches of the parts lie to the right of this
+    out = a.copy()
+    for mask, colour, keep in ((brown & fabric, LINEN, 0.35), (green & fabric, PC10, 0.45)):
+        shade = mean / np.median(mean[mask])
+        out[mask] = (np.array(colour) * (1 + keep * (shade[..., None] - 1)))[mask]
+    return out
 
 
 def main():
@@ -164,8 +172,8 @@ def main():
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     Image.fromarray(np.clip(big + 0.5, 0, 255).astype(np.uint8)).save(OUT)
     # the shipped maps take the shipped diffuse's size: enlarge it once
-    for name in ('texture.jpg',):
-        path = os.path.join(FOLDER, name)
+    src = os.path.normpath(os.path.join(FOLDER, '..', '..', '..', '..', '..', 'src', 'aces', 'aircraft', 'airco-dh2'))
+    for path in (os.path.join(FOLDER, 'texture.jpg'), os.path.join(src, 'texture.jpg')):
         shipped = Image.open(path)
         if shipped.size != (SIZE, SIZE):
             shipped.convert('RGB').resize((SIZE, SIZE), Image.LANCZOS).save(path, quality=92)

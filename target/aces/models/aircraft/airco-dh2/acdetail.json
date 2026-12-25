@@ -34,19 +34,23 @@
    "leather": 1.0
   },
   "default": {
-   "gloss_median": 20.3,
+   "gloss_median": 20.2,
    "spec_mean": 0.141
   },
   "specularity": 1.25
  },
  "texture": {
   "classes": {
-   "linen": 0.5884,
-   "steel": 0.0043
+   "linen": 0.5637,
+   "steel": 0.0036
   },
   "default": {
-   "gloss_median": 13.0,
-   "spec_mean": 0.096
+   "gloss_median": 14.4,
+   "spec_mean": 0.103
+  },
+  "hawker": {
+   "gloss_median": 14.4,
+   "spec_mean": 0.103
   },
   "specularity": 3.0
  }

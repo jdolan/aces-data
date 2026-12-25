@@ -29,10 +29,12 @@ UNITS = 64
 GRIP = np.array((0.15, 0.0, 0.58))                 # the grip, from the seat, in the gunner's axes (acweapon.py's TAG_WEAPON)
 
 # Each gunner, in the airframe's axes (x forward, y left, z up): his seat, as aircraft.json has it; whether he faces
-# aft; the box of his gun, and how far it comes down; the box of what it rides on, and the height of its foot.
+# aft; the box of his gun, and how far it comes down; the box of what it rides on, and the height of its foot. The
+# nose's tripod stood on its cockpit's rim, which is no ring: turned with him, its feet hung over the open cockpit. It
+# is drawn in about its head to a narrow stand, 'stand', on the floor at that height and that much as wide, beside him.
 GUNNERS = {
     'nose': dict(seat=(4.63, 0.0, 0.14), aft=False, gun=((4.7, -0.3, 0.7), (6.0, 0.3, 0.95)), down=0.12,
-                 post=((4.55, -0.4, 0.36), (5.02, 0.4, 0.78)), foot=0.373),
+                 post=((4.55, -0.4, 0.36), (5.02, 0.4, 0.78)), foot=0.373, stand=(-0.48, 0.3)),
     'rear': dict(seat=(-0.02, 0.0, 1.134), aft=True, gun=((-1.4, -0.3, 1.75), (-0.1, 0.3, 2.0)), down=0.16,
                  post=((-0.41, -0.03, 1.54), (-0.34, 0.03, 1.84)), foot=1.55),
 }
@@ -99,7 +101,14 @@ def main():
         def lowered(p):
             return gunner(p - np.array((0.0, 0.0, g['down'])))
 
+        heads = np.array([game(obj.p[c[0] - 1]) for _, f in post for c in f])
+        axis = heads[heads[:, 2] > top - 0.01].mean(0)
+
         def shortened(p):
+            if 'stand' in g:
+                floor, narrow = g['stand']
+                z = floor + (p[2] - g['foot']) * (top - g['down'] - floor) / (top - g['foot'])
+                return gunner(np.array((axis[0] + (p[0] - axis[0]) * narrow, axis[1] + (p[1] - axis[1]) * narrow, z)))
             return gunner(np.array((p[0], p[1], g['foot'] + (p[2] - g['foot']) * k)))
 
         write(os.path.join(FOLDER, name + '-gun.obj'), obj, gun, lowered, turn,

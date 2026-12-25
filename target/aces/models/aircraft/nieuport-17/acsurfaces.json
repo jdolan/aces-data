@@ -5,12 +5,27 @@
    "roughness": 2.25,
    "specularity": 1.5
   },
+  "ali-baracca": {
+   "hardness": 2.0,
+   "roughness": 2.25,
+   "specularity": 1.5
+  },
+  "ali-italian": {
+   "hardness": 2.0,
+   "roughness": 2.25,
+   "specularity": 1.5
+  },
   "ali-nungesser": {
    "hardness": 2.0,
    "roughness": 2.25,
    "specularity": 1.5
   },
   "ali-rfc": {
+   "hardness": 2.0,
+   "roughness": 2.25,
+   "specularity": 1.5
+  },
+  "ali-rfc2": {
    "hardness": 2.0,
    "roughness": 2.25,
    "specularity": 1.5
@@ -30,12 +45,32 @@
    "roughness": 2.25,
    "specularity": 2.0
   },
+  "cowl": {
+   "hardness": 1.25,
+   "roughness": 0.5,
+   "specularity": 1.5
+  },
   "dentro": {
    "hardness": 2.0,
    "roughness": 2.25,
    "specularity": 1.5
   },
+  "dope": {
+   "hardness": 1.0,
+   "roughness": 1.0,
+   "specularity": 1.5
+  },
   "fuso": {
+   "hardness": 2.0,
+   "roughness": 2.25,
+   "specularity": 1.5
+  },
+  "fuso-baracca": {
+   "hardness": 2.0,
+   "roughness": 2.25,
+   "specularity": 1.5
+  },
+  "fuso-italian": {
    "hardness": 2.0,
    "roughness": 2.25,
    "specularity": 1.5
@@ -50,46 +85,51 @@
    "roughness": 2.25,
    "specularity": 1.5
   },
+  "fuso-rfc2": {
+   "hardness": 2.0,
+   "roughness": 2.25,
+   "specularity": 1.5
+  },
   "panel": {
    "hardness": 2.0,
    "roughness": 2.25,
    "specularity": 2.0
   },
   "propeller": {
-   "hardness": 2.5,
-   "roughness": 2.25,
-   "specularity": 2.0
-  },
-  "rhone": {
-   "hardness": 3.0,
-   "roughness": 2.25,
-   "specularity": 2.0
+   "hardness": 1.25,
+   "roughness": 0.75,
+   "specularity": 3.0
   },
   "screen_glass": {
    "hardness": 3.0,
    "roughness": 2.25,
    "specularity": 6.0
+  },
+  "shade": {
+   "hardness": 0.0,
+   "roughness": 2.25,
+   "specularity": 1.0
   }
  },
  "skins": {
   "ali": {
    "classes": {
+    "fabric": {
+     "spec_mean": 0.18,
+     "texels": 17790,
+     "tilt_mean": 0.71,
+     "tilt_p95": 1.52
+    },
     "ribbed": {
      "spec_mean": 0.179,
-     "texels": 2280489,
-     "tilt_mean": 9.32,
-     "tilt_p95": 27.68
-    },
-    "strut": {
-     "spec_mean": 0.298,
-     "texels": 132289,
-     "tilt_mean": 0.46,
-     "tilt_p95": 0.93
+     "texels": 2252351,
+     "tilt_mean": 4.59,
+     "tilt_p95": 14.0
     }
    },
    "diffuse": {
-    "source": "~/Coding/aces-sources/nieuport-n17/up/ALI_ultrasharp-4x.png",
-    "tint_spread": 0.0203
+    "source": "/Users/jdolan/Coding/polish-nieuport-17/scripts/aces/surfaces/../../../build/aircraft/nieuport-17/ALI.png",
+    "tint_spread": 0.0198
    },
    "source": "objects/ALI.png"
   },
@@ -136,38 +176,26 @@
    "classes": {
     "fabric": {
      "spec_mean": 0.18,
-     "texels": 1251748,
-     "tilt_mean": 2.96,
-     "tilt_p95": 3.9
+     "texels": 1165086,
+     "tilt_mean": 1.66,
+     "tilt_p95": 2.57
     },
     "metal": {
      "spec_mean": 0.548,
-     "texels": 567974,
-     "tilt_mean": 3.65,
-     "tilt_p95": 6.03
+     "texels": 391058,
+     "tilt_mean": 2.57,
+     "tilt_p95": 9.67
     },
     "ribbed": {
      "spec_mean": 0.172,
-     "texels": 80936,
-     "tilt_mean": 10.04,
-     "tilt_p95": 22.29
-    },
-    "strut": {
-     "spec_mean": 0.297,
-     "texels": 20931,
-     "tilt_mean": 3.28,
-     "tilt_p95": 2.49
-    },
-    "tyre": {
-     "spec_mean": 0.1,
-     "texels": 7241,
-     "tilt_mean": 4.26,
-     "tilt_p95": 11.7
+     "texels": 82028,
+     "tilt_mean": 2.0,
+     "tilt_p95": 4.3
     }
    },
    "diffuse": {
-    "source": "~/Coding/aces-sources/nieuport-n17/x/Nieuport XVII_12_0_4/objects/FUSO.png",
-    "tint_spread": 0.0197
+    "source": "/Users/jdolan/Coding/polish-nieuport-17/scripts/aces/surfaces/../../../build/aircraft/nieuport-17/FUSO.png",
+    "tint_spread": 0.0196
    },
    "source": "objects/FUSO.png"
   },
@@ -181,28 +209,6 @@
     }
    },
    "source": "cockpit/-PANELS-/panel.png"
-  },
-  "propeller": {
-   "classes": {
-    "prop": {
-     "spec_mean": 0.442,
-     "texels": 171862,
-     "tilt_mean": 1.87,
-     "tilt_p95": 4.7
-    }
-   },
-   "source": "objects/elica.png"
-  },
-  "rhone": {
-   "classes": {
-    "fittings": {
-     "spec_mean": 0.497,
-     "texels": 190281,
-     "tilt_mean": 0.29,
-     "tilt_p95": 0.62
-    }
-   },
-   "source": "objects/motore.png"
   }
  }
 }

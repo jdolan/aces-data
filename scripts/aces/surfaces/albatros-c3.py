@@ -25,11 +25,11 @@ DROPS = [r'^albatros_ciii/propfast$',
 
 # The source's painted mottle, raised as relief, read as stucco on the fin and the fuselage and as ripples on the
 # wings: the plywood is smooth under its varnish, and the linen taut.
-CLASSES = dict(CLASSES, ribbed=dict(CLASSES['ribbed'], detail=3.0), plywood=dict(CLASSES['plywood'], detail=1.0))
+CLASSES = dict(CLASSES, ribbed=dict(CLASSES['ribbed'], detail=1.0), plywood=dict(CLASSES['plywood'], detail=1.0))
 
 SKINS = {
     'albatros_ciii_f': dict(
-        source='albatros_ciii_F.png', material='aircraft/albatros-c3/albatros_ciii_f', diffuse=UP + '/albatros_ciii_F.png',
+        source='albatros_ciii_F.png', material='aircraft/albatros-c3/albatros_ciii_f', diffuse=UP + '/albatros_ciii_F-clean.png',
         rewooded=True,
         rules=[
             (r'/rad-tank$', 'metal'),
@@ -39,7 +39,7 @@ SKINS = {
         ],
     ),
     'albatros_ciii_w': dict(
-        source='albatros_ciii_w.png', material='aircraft/albatros-c3/albatros_ciii_w', diffuse=UP + '/albatros_ciii_w.png',
+        source='albatros_ciii_w.png', material='aircraft/albatros-c3/albatros_ciii_w', diffuse=UP + '/albatros_ciii_w-clean.png',
         rules=[(r'.', 'ribbed')],
         # The paint draws the rib tapes as pale lines: an even comb, laid on each large island.
         ribs=[ridge(ROUGHNESS, name='wings', objects=r'/(LLWing|LRWing|ULWing|R-upwing|leftaileron|rightaileron)$', span='z',
