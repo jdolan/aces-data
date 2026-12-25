@@ -173,9 +173,10 @@ def box(mesh, material, lo, hi, tile=TILE):
 # The hull
 
 def sag(x):
-    """How deep the fabric sags between girders, as a share of the radius: shallow at the frames."""
+    """How deep the fabric sags between girders, as a share of the radius: shallow at the frames. The cover was
+    taut, its facets nearly flat: a deeper hollow shadows itself in lens shapes where the sun grazes it."""
     bay = ((np.asarray(x) + 99.0) / FRAME) % 1.0
-    return 0.006 + 0.012 * np.sin(math.pi * bay)
+    return 0.002 + 0.004 * np.sin(math.pi * bay)
 
 
 def hull_point(x, k, s):
@@ -556,7 +557,7 @@ def paint(rgb, mask, colour, worn):
 
 
 COTTON = (112, 106, 92)     # clear-doped cotton, by day
-DOPE = (31, 31, 32)         # the black dope of the night raiders, dull
+DOPE = (21, 21, 22)         # the black dope of the night raiders, dull
 
 
 def fabric(name, base, strip, finish, shine, gloss):
@@ -572,23 +573,24 @@ def fabric(name, base, strip, finish, shine, gloss):
     xm, ym = col * 10.0, row * 3.13
     ex, ey = np.minimum(xm, 10.0 - xm), np.minimum(ym, 3.13 - ym)
     lacing = smooth(0.09, 0.06, ex)
+    detail = 1.0 if strip < 0 else 0.6
     for idx in range(COLS * ROWS):
         t = (0.93, 0.98, 1.02, 1.07)[idx // 4] * (1 + 0.02 * (RNG.random() - 0.5))
-        t = t * (1 + 0.045 * noise((PH, PW), (90, 220)) + 0.02 * noise((PH, PW), (6, 6)))
-        t *= 1 - 0.05 * np.clip(noise((PH, PW), (120, 5)) - 0.2, 0, 1) * smooth(0.0, 0.5, ex)       # streaks, round the hull
+        t = t * (1 + detail * 0.07 * noise((PH, PW), (90, 220)) + 0.02 * noise((PH, PW), (6, 6)))
+        t *= 1 - detail * 0.09 * np.clip(noise((PH, PW), (120, 5)) - 0.2, 0, 1) * smooth(0.0, 0.5, ex)       # streaks, round the hull
         for _ in range(int(RNG.integers(0, 3))):                                                     # patches
             cx, cy, hw, hh = RNG.random() * PW, RNG.random() * PH, RNG.integers(12, 40), RNG.integers(10, 30)
             t[max(0, int(cy - hh)):int(cy + hh), max(0, int(cx - hw)):int(cx + hw)] *= 1.0 + 0.07 * (RNG.random() - 0.4)
         t *= 1 + strip * lacing
         t *= 1 - 0.04 * near(xm - 5.0, 0.03)
-        t *= 1 - 0.09 * near(ey, 0.05)
+        t *= 1 - 0.14 * near(ey, 0.05)
         if strip < 0:
             t *= 1 + 0.03 * near(ey - 0.13, 0.05)
         x0, y0 = (idx % COLS) * PW, (ROWS - 1 - idx // COLS) * PH
         colour[y0:y0 + PH, x0:x0 + PW] = np.array(base, np.float32) * t[..., None]
         # flipped panels must still meet their neighbours: the relief is the same from either edge
         height[y0:y0 + PH, x0:x0 + PW] = 0.5 * lacing + 1.0 * near(ey, 0.06) + 0.2 * near(xm - 5.0, 0.05)
-        shiny[y0:y0 + PH, x0:x0 + PW] = shine * (1 + 0.15 * lacing)
+        shiny[y0:y0 + PH, x0:x0 + PW] = shine
     write_material(OUT, 'aircraft/%s/' % NAME, name, colour, height, shiny, gloss, finish)
     return colour, height, shiny
 
@@ -626,7 +628,7 @@ def markings_skin(black, finish, gloss):
         white, blackened = cross(x - 56.0, dv, 3.6, 30.0 / W)
         white, blackened = white * (side == sd), blackened * (side == sd)
         rgb = paint(rgb, white, (150, 147, 138), worn)
-        rgb = paint(rgb, blackened, (20, 20, 21), worn)
+        rgb = paint(rgb, blackened, (12, 12, 13), worn)
         # read from outside: on the port side the bow is to the reader's left, and up is round toward the back
         up = 1 if sd == 0 else -1
         tu = (78.0 - x) / 10.0 if sd == 0 else (x - 68.0) / 10.0
@@ -651,7 +653,7 @@ def fins_skin(finish, shine, gloss):
     worn = 1 + 0.06 * noise((H, W), (40, 40))
     white, black = cross(x + 77.5, s - 9.0, 2.6, 37.0 / W)
     rgb = paint(rgb, white, (150, 147, 138), worn)
-    rgb = paint(rgb, black, (20, 20, 21), worn)
+    rgb = paint(rgb, black, (12, 12, 13), worn)
     # an upright surface shows its ribs four times as strongly as a wing: keep them faint
     write_material(OUT, 'aircraft/%s/' % NAME, 'fins', rgb, 0.6 * near(rib, 0.09), np.full((H, W), shine, np.float32),
                    gloss, finish)
@@ -731,10 +733,10 @@ def main():
     for src, dst in (('observer-gun.obj', 'gun.obj'), ('observer-post.obj', 'post.obj')):
         shutil.copyfile(os.path.join(AIRCRAFT, 'rumpler-c4', src), os.path.join(OUT, dst))
 
-    fabric('hull', COTTON, -0.10, (1.0, 1.5, 0.8), 46, 70)
-    black = fabric('hull_black', DOPE, 0.12, (1.0, 1.5, 0.6), 34, 60)
-    markings_skin(black, (1.0, 1.5, 0.6), 60)
-    fins_skin((1.0, 1.5, 0.6), 34, 60)
+    fabric('hull', COTTON, -0.16, (1.0, 1.5, 0.8), 36, 90)
+    black = fabric('hull_black', DOPE, 0.05, (1.0, 1.5, 0.6), 14, 110)
+    markings_skin(black, (1.0, 1.5, 0.6), 110)
+    fins_skin((1.0, 1.5, 0.6), 14, 110)
     cars_skin()
     small_skins()
     material('cars', normal=True, specularity=1.0)
