@@ -38,6 +38,7 @@ ALLOY = (54.0, 53.0, 52.0)      # cast aluminium, the shared casting's own colou
 # reaches them. The airscrews' flanges, the small nuts and the guns' steel; the castings, pipes and fittings; the filler caps; the tyres.
 BLUED, CAST, BRASS, RUBBER = 'materials/gunsteel', 'materials/casting', 'materials/brass', 'materials/rubber'
 SHEEN = '2.5'               # the fabric skins' hardness
+PLYWOOD, GRAIN = (92.0, 68.0, 46.0), 0.8     # the bulkhead's stain, and how much of the pine's grain shows
 BULKHEAD = "# aeg-g4/metals.py: the bulkhead behind the pilot's board"
 POSTS = "# aeg-g4/metals.py: the aileron horns' posts"
 STEEL, SHINE = (20.0, 21.0, 23.0), (56.0, 58.0, 62.0)       # the jacket's steel, as dark as the D.III's Spandau
@@ -622,6 +623,23 @@ def lay_discs(places):
     return out
 
 
+def bulkhead_wood():
+    """The bulkhead's own picture: the shared pine's grain, desaturated and darkened to a stained plywood near
+    (92, 68, 46), where the pine itself is a loud orange (163, 93, 35). Its relief and shine are the pine's; its
+    finish is the instrument board's (the fittings'). Written as bulkhead.jpg, _norm.jpg, _spec.png and .mat."""
+    from PIL import Image
+    pine = os.path.join(os.path.dirname(FOLDER), '..', 'woods')
+    luma = np.asarray(Image.open(os.path.join(pine, 'pine.jpg')).convert('RGB'), float) @ (0.30, 0.59, 0.11)
+    grain = 1 + GRAIN * (luma / luma.mean() - 1)
+    colour = np.clip(np.array(PLYWOOD) * grain[..., None], 0, 255).round().astype(np.uint8)
+    Image.fromarray(colour).save(os.path.join(FOLDER, 'bulkhead.jpg'), quality=92)
+    for name in ('pine_norm.jpg', 'pine_spec.png'):
+        Image.open(os.path.join(pine, name)).save(os.path.join(FOLDER, name.replace('pine', 'bulkhead')), quality=92)
+    open(os.path.join(FOLDER, 'bulkhead.mat'), 'w').write(
+        '{\n\tdiffusemap aircraft/aeg-g4/bulkhead\n\troughness 2\n\thardness 1\n\tspecularity 2.5\n'
+        '\tnormalmap aircraft/aeg-g4/bulkhead_norm\n\tspecularmap aircraft/aeg-g4/bulkhead_spec\n}\n')
+
+
 def unglazed(path):
     """Takes the pilot's windscreen away: the source stands a loose pane on his coaming, and the survivor has none
     (Ottawa, AEG_GIV_CASM_2012_8.jpg). The faces moved."""
@@ -643,7 +661,7 @@ def unglazed(path):
 def bulkhead(path):
     """Stands a bulkhead across the cockpits' tub behind the pilot's instrument board, which hung free in it: the
     source's tub is one trough from the nose gunner to the pilot, who saw the gunner's legs under his board. The
-    bulkhead is the fuselage's section there, in the tub's own paint, drawn from both sides. A file that has it is
+    bulkhead is the fuselage's section there, in stained plywood of its own (bulkhead_wood), drawn from both sides. A file that has it is
     left."""
     text = open(path).read()
     if BULKHEAD in text:
@@ -687,16 +705,18 @@ def bulkhead(path):
     from scipy.spatial import ConvexHull
     hull = cut[ConvexHull(cut).vertices]
     hull = middle + 0.985 * (hull - middle)
-    vt = faces[tub[0]][1][0][1]                         # one texel of the tub's paint
+    grain = sum(l.startswith('vt ') for l in lines)       # the pine's own, drawn across the plane at 0.8 m a repeat
     out = [BULKHEAD]
     base = len(v)
     out += ['v %.5f %.5f %.5f 0.70 0.70 0.70' % (x, q[1], q[0]) for q in hull]        # x, up, across
-    out += ['vn -1 0 0', 'vn 1 0 0', 'usemtl ' + M + 'fittings']
+    out += ['vt %.4f %.4f' % (q[0] / 0.8, q[1] / 0.8) for q in hull]
+    out += ['vn -1 0 0', 'vn 1 0 0', 'usemtl ' + M + 'bulkhead']
     aft, fore = normals + 1, normals + 2
     for k in range(1, len(hull) - 1):
         a, b, c = base + 1, base + k + 1, base + k + 2
-        out.append('f %d/%d/%d %d/%d/%d %d/%d/%d' % (a, vt, aft, b, vt, aft, c, vt, aft))
-        out.append('f %d/%d/%d %d/%d/%d %d/%d/%d' % (a, vt, fore, c, vt, fore, b, vt, fore))
+        ta, tb, tc = grain + 1, grain + k + 1, grain + k + 2
+        out.append('f %d/%d/%d %d/%d/%d %d/%d/%d' % (a, ta, aft, b, tb, aft, c, tc, aft))
+        out.append('f %d/%d/%d %d/%d/%d %d/%d/%d' % (a, ta, fore, c, tc, fore, b, tb, fore))
     while lines and not lines[-1]:
         lines.pop()
     open(path, 'w').write('\n'.join(lines + out) + '\n')
@@ -845,7 +865,7 @@ def move(path, source, lay, scale=1.0):
 
 def main():
     paths = sorted(glob.glob(os.path.join(FOLDER, '*.obj')))
-    for paint in (cylinder, crankcase, manifold, radiator, gunjacket, gunstock, skid, disc):
+    for paint in (cylinder, crankcase, manifold, radiator, gunjacket, gunstock, skid, disc, bulkhead_wood):
         paint()
     propeller([p for p in paths if os.path.basename(p).startswith('propeller')])
     total = dict.fromkeys(SOURCES + ('fittings', 'posts', 'glass', 'bulkhead'), 0)
