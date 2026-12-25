@@ -59,7 +59,7 @@
     // the ventral gunner, who fires down and aft through the trapdoor in the floor: its muzzle is at the trapdoor,
     // where he held it lying prone. He is drawn standing over it, for want of that stance, and so with no gun in his
     // hands, which would be drawn a metre above where it fires from
-    { "gun": "lewis", "muzzle": [0.86, 0, -1.42], "bearing": [70, 180], "elevation": [-85, -2.5], "masks": [[70, 92.5, -10, -7.5], [70, 110, -5, -2.5], [112.5, 132.5, -2.5, -2.5], [165, 180, -7.5, -2.5]],
+    { "gun": "lewis", "muzzle": [0.86, 0, -1.42], "bearing": [135, 180], "elevation": [-85, -10],
       "hitBoxes": [ { "mins": [0.55, -0.3, -1.5], "maxs": [1.55, 0.3, 0.0] } ] }
   ],
   "seats": [
