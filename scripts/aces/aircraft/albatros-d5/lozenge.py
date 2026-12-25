@@ -26,19 +26,20 @@ from scipy import ndimage
 HERE = os.path.dirname(os.path.abspath(__file__))
 SCRIPTS = os.path.dirname(os.path.dirname(HERE))
 sys.path[:0] = [HERE, SCRIPTS, os.path.join(SCRIPTS, 'surfaces')]
-import aclivery, acsurfaces
+import aclivery, acmaterials, acsurfaces
 
 S = os.path.expanduser(sys.argv[1] if len(sys.argv) > 1 else os.environ.get('ACES_SOURCES', '~/Coding/aces-sources'))
 UP = os.path.join(S, 'albatros-d5a/up')
 FOLDER = os.path.abspath(os.path.join(SCRIPTS, '..', '..', 'target', 'aces', 'models', 'aircraft', 'albatros-d5'))
 SIZE = 4096
 # ochre, rust, mauve, green, blue: above, and below
-TOP = [(124, 96, 52), (108, 64, 52), (84, 60, 84), (44, 68, 56), (48, 64, 92)]
-UNDER = [(160, 136, 84), (154, 104, 96), (118, 100, 130), (94, 120, 98), (102, 116, 138)]
+TOP = [(112, 88, 50), (98, 60, 50), (76, 56, 78), (42, 62, 52), (46, 60, 84)]
+UNDER = [(148, 126, 80), (142, 98, 90), (110, 94, 120), (88, 112, 92), (96, 108, 128)]
 CELL = 0.14                     # the printed polygons' size, in metres (the Pfalz's are 0.19)
 BOLT = 1.35                     # the width of a bolt of the cloth
 TAPE = (206, 200, 184)          # a rib tape's cloth
-TAPED = 0.13                    # how much of it shows
+FOLDED = (70, 66, 62)           # the cloth where faces share texels
+TAPED = 0.08                    # how much of it shows
 RIBS = 0.34                     # the ribs' spacing, as the package painted them
 TAPE_WIDTH = 0.03
 BLACK, WHITE = (40, 38, 36), (222, 220, 212)
@@ -144,6 +145,12 @@ def main():
                 c = lozenge(np.nan_to_num(P['z']), np.nan_to_num(P['x']), palette, 11 + 2 * wing + face)
                 rgb[m] = c[m]
         rgb = ndimage.gaussian_filter(rgb, (0.7, 0.7, 0))                           # a printed edge, not a cut one
+        # Where the package folds several faces onto the same texels (a strip along the upper wing's leading edge,
+        # the roots), no pattern drawn by place can be right for all of them: one plain colour, as a tape's.
+        count = acmaterials.rasterize(acsurfaces.skin_faces(acsurfaces.load_faces(FOLDER), recipe.SKINS[skin]),
+                                      SIZE, SIZE)[3]
+        folded = ndimage.binary_dilation(ndimage.binary_opening(count > 1, iterations=3), iterations=6) & fabric
+        rgb[folded] = np.array(FOLDED, np.float32)
         rgb *= (1 + 0.03 * noise((SIZE, SIZE), 60, 1917) + 0.015 * noise((SIZE, SIZE), 9, 1918))[..., None]
         # a tape over each rib, RIBS apart from the centre line: a faint lightening, which the relief's comb finds
         z = np.abs(np.nan_to_num(P['z']))

@@ -18,19 +18,19 @@
   },
   "default": {
    "gloss_median": 20.3,
-   "spec_mean": 0.119
+   "spec_mean": 0.118
   },
   "kissenberth": {
    "gloss_median": 20.3,
-   "spec_mean": 0.119
+   "spec_mean": 0.118
   },
   "richthofen": {
    "gloss_median": 20.3,
-   "spec_mean": 0.119
+   "spec_mean": 0.118
   },
   "schleich": {
    "gloss_median": 20.3,
-   "spec_mean": 0.119
+   "spec_mean": 0.118
   },
   "specularity": 3.25
  },
