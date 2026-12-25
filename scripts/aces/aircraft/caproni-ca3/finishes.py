@@ -15,7 +15,7 @@ booms a strip of the wings' linen, its struts a blotched orange, its wires, pipe
 - the tyres: the shared rubber; the tanks behind the pilots: tank, sheet metal with its straps;
 - the propellers: propeller, laminated walnut, its grain along each blade.
 
-    finishes.py
+    finishes.py [--tidy]
 
 Which part a face is of is read from the source model, by the texture coordinates of the face's corners, and by the
 swatch of the old sheet that it wore. The laying functions are the Handley Page O/400's, imported. Run it after
@@ -269,6 +269,8 @@ def main():
         obj.write()
         if moved:
             said.append('%d of %s' % (moved, os.path.basename(path)))
+    if '--tidy' in sys.argv:            # only writes each OBJ again, after a script that appends to one (acgunmetal.py)
+        return
     paint.wings(FOLDER, M)
     paint.hull(FOLDER, M)
     paint.tank(FOLDER, M)
