@@ -56,7 +56,7 @@ SKINS = {
 }
 
 MATERIALS = [
-    (r'wings|fuselage|tail(-[a-z0-9]+)?', dict(hardness=2.0, specularity=1.5)),
+    (r'(wings|fuselage|tail)(-[a-z0-9]+)?', dict(hardness=2.0, specularity=1.5)),
     (r'fittings|alloy|gun|exhaust', dict(hardness=2.0, specularity=2.0)),
     (r'dials', dict(hardness=2.5, specularity=3.0)),
     # the airscrew's own picture, which aircraft/sopwith-dolphin/finishes.py writes whole, last: the same values

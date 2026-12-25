@@ -25,6 +25,11 @@
    "roughness": 2.0,
    "specularity": 1.5
   },
+  "fuselage-no19": {
+   "hardness": 2.0,
+   "roughness": 2.0,
+   "specularity": 1.5
+  },
   "gun": {
    "hardness": 2.0,
    "roughness": 2.0,
