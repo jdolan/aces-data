@@ -72,7 +72,7 @@ def fin_triangles():
             vt.append((float(p[1]), float(p[2])))
         elif line.startswith('usemtl '):
             material = p[1]
-        elif line.startswith('f ') and material == 'aircraft/albatros-b2/texture_fuselage':
+        elif line.startswith('f ') and material in ('aircraft/albatros-b2/texture_fuselage', 'aircraft/albatros-b2/texture_tail'):
             c = [q.split('/') for q in p[1:]]
             if np.mean([v[int(q[0]) - 1][1] for q in c]) > 0.45:
                 for k in range(1, len(c) - 1):
@@ -103,6 +103,11 @@ def tint(up):
     lum = up @ np.array([0.299, 0.587, 0.114], np.float32)
     ply = np.clip(lum / max(float(np.median(lum[wood])), 1.0), 0.35, 1.6)[..., None]
     up[wood] = np.clip(VARNISH[None] * ply[wood] ** 1.1, 0, 255)
+    # the linen's brown streaks at half their strength (the Sk 1's linen is clean): each texel half way to the
+    # cloth about it, a blur within the cloth alone
+    weight = ndimage.gaussian_filter(cloth.astype(np.float32), 60)
+    about = np.stack([ndimage.gaussian_filter(up[..., i] * cloth, 60) for i in range(3)], -1) / np.maximum(weight, 1e-3)[..., None]
+    up[cloth] = (0.5 * up + 0.5 * about)[cloth]
     up[cloth] = np.clip(up[cloth] * FABRIC[None], 0, 255)
     # the plywood's panel joints and the nail lines beside them: faint, a darker line a texel or two wide and rows of
     # dots, across the fuselage every 0.47 of the sheet's width a hundredth
