@@ -1,24 +1,9 @@
 {
  "materials": {
-  "albd2_f": {
-   "hardness": 2.5,
-   "roughness": 0.0,
-   "specularity": 2.0
-  },
-  "arame_1": {
-   "hardness": 2.5,
-   "roughness": 0.0,
-   "specularity": 2.0
-  },
   "coaming": {
    "hardness": 1.5,
    "roughness": 1.0,
    "specularity": 1.5
-  },
-  "colorsint": {
-   "hardness": 2.5,
-   "roughness": 0.0,
-   "specularity": 2.0
   },
   "fuse": {
    "hardness": 2.0,
@@ -57,7 +42,7 @@
   },
   "gunbarrelholes": {
    "hardness": 2.5,
-   "roughness": 0.0,
+   "roughness": 2,
    "specularity": 2.0
   },
   "instruments": {
@@ -80,14 +65,9 @@
    "roughness": 0.0,
    "specularity": 6.0
   },
-  "palette": {
-   "hardness": 2.5,
-   "roughness": 0.0,
-   "specularity": 2.0
-  },
   "ringsight": {
-   "hardness": 2.5,
-   "roughness": 0.0,
+   "hardness": 1.0,
+   "roughness": 2,
    "specularity": 2.0
   },
   "spandau": {
@@ -129,34 +109,34 @@
  "skins": {
   "fuse": {
    "classes": {
+    "fabric": {
+     "spec_mean": 0.182,
+     "texels": 222570,
+     "tilt_mean": 2.53,
+     "tilt_p95": 7.89
+    },
     "metal": {
-     "spec_mean": 0.545,
-     "texels": 239167,
-     "tilt_mean": 0.22,
-     "tilt_p95": 0.77
+     "spec_mean": 0.55,
+     "texels": 20656,
+     "tilt_mean": 0.23,
+     "tilt_p95": 0.63
     },
     "plywood": {
      "spec_mean": 0.3,
-     "texels": 1338332,
-     "tilt_mean": 1.14,
-     "tilt_p95": 2.95
-    },
-    "ribbed": {
-     "spec_mean": 0.181,
-     "texels": 536855,
-     "tilt_mean": 10.65,
-     "tilt_p95": 21.39
+     "texels": 1652617,
+     "tilt_mean": 0.4,
+     "tilt_p95": 0.95
     },
     "strut": {
-     "spec_mean": 0.296,
-     "texels": 24267,
-     "tilt_mean": 0.4,
+     "spec_mean": 0.297,
+     "texels": 34203,
+     "tilt_mean": 0.42,
      "tilt_p95": 1.0
     }
    },
    "diffuse": {
-    "source": "~/Coding/aces-sources/albatros-d3/up/basefuses.png",
-    "tint_spread": 0.0202
+    "source": "~/Coding/aces-sources/albatros-d3/clean/bare.png",
+    "tint_spread": 0.0206
    },
    "source": "Liveries/basefuses.png"
   },
@@ -170,32 +150,26 @@
     },
     "interior": {
      "spec_mean": 0.298,
-     "texels": 3051830,
-     "tilt_mean": 1.39,
-     "tilt_p95": 4.48
+     "texels": 3160381,
+     "tilt_mean": 1.4,
+     "tilt_p95": 4.49
+    },
+    "metal": {
+     "spec_mean": 0.538,
+     "texels": 338724,
+     "tilt_mean": 0.4,
+     "tilt_p95": 1.34
     },
     "prop": {
      "spec_mean": 0.451,
      "texels": 80781,
      "tilt_mean": 3.47,
      "tilt_p95": 7.73
-    },
-    "strut": {
-     "spec_mean": 0.299,
-     "texels": 123400,
-     "tilt_mean": 0.45,
-     "tilt_p95": 0.97
-    },
-    "tyre": {
-     "spec_mean": 0.098,
-     "texels": 338724,
-     "tilt_mean": 0.0,
-     "tilt_p95": 0.0
     }
    },
    "diffuse": {
-    "source": "~/Coding/aces-sources/albatros-d3/up/int-wood.png",
-    "tint_spread": 0.0275
+    "source": "~/Coding/aces-sources/albatros-d3/clean/int-wood.png",
+    "tint_spread": 0.0
    },
    "source": "int-wood.png"
   },
@@ -204,12 +178,12 @@
     "ribbed": {
      "spec_mean": 0.177,
      "texels": 2291548,
-     "tilt_mean": 9.51,
-     "tilt_p95": 27.62
+     "tilt_mean": 5.14,
+     "tilt_p95": 15.76
     }
    },
    "diffuse": {
-    "source": "~/Coding/aces-sources/albatros-d3/up/wings1.png",
+    "source": "~/Coding/aces-sources/albatros-d3/clean/barewings.png",
     "tint_spread": 0.0198
    },
    "source": "wings1.png"

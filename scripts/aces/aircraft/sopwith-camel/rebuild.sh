@@ -8,8 +8,8 @@ HERE=$(cd "$(dirname "$0")" && pwd); A=$(cd "$HERE/../.." && pwd)
 D=$(cd "$A/../../target/aces/models/aircraft/sopwith-camel" && pwd)
 PY="${PYTHON:-/Users/jdolan/Coding/quetoo/src/tools/.venv/bin/python3} -I -B"
 HEAVY="$HOME/Coding/aces-sources/tools/pictures/heavy.sh"; [ -x "$HEAVY" ] || HEAVY=
-KEEP=$(mktemp -d); trap 'rm -rf "$KEEP"' EXIT
-cp "$D"/*.mat "$KEEP"/
+KEEP=$(mktemp -d); cp "$D"/*.mat "$KEEP"/
+trap 'cp "$KEEP"/*.mat "$D"/; rm -rf "$KEEP"' EXIT        # put back even when a step fails
 $PY "$HERE/nose.py"             # the nose's metal faces, a material of their own
 $PY "$HERE/finishes.py"         # struts and skid to spruce, the airscrew, wheel covers and tyres
 cd "$A"
@@ -19,4 +19,3 @@ $PY "$HERE/windscreen.py"       # the windscreen's frame and glass
 $PY "$HERE/engine.py"           # the Clerget's steel
 $PY "$HERE/metals.py"           # steel fittings and copper pipes
 $PY "$HERE/finishes.py"         # the airscrew's and the covers' textures again, should a build have touched them
-cp "$KEEP"/*.mat "$D"/

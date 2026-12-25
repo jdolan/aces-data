@@ -35,7 +35,7 @@ FILES = [('eiii.ac', 'eiii'), ('Interior/interior.ac', 'interior'), ('Interior/P
 # poignees), the wires (cables), the tail skid (patte), the wheels and the propeller to materials of their own, and
 # the engine with them: no face of the OBJs samples their texels.
 DROPS = [r'^eiii/(propblur|propdisc|gun|capot|trous|structure|axe[DG]|poignees|cables|patte|roue[DG]|helice)$',
-         r'^interior/interieur$',       # the cockpit's lining, which finishes.py moved to a picture of its own
+         r'^interior/(interieur|planchet)$',    # the cockpit's lining and floor, which finishes.py moved to their own
          r'/HDR[^/]*$']
 
 SKINS = {
@@ -67,7 +67,7 @@ MATERIALS = [
     (r'texture', dict(hardness=2.0, specularity=1.5)),
     (r'interior|panel|compass', dict(hardness=2.0, specularity=1.5)),
     # written whole by aircraft/fokker-e3/finishes.py, with their finishes: left as they are
-    (r'cowl|linen|lining|propeller|gunsteel', {}),
+    (r'cowl|band|linen|lining|floor|propeller|gunsteel', {}),
     # the dials' faces and the glass are flat: a roughness of 0, which a rebuild must not raise
     (r'alt|asi|tach|turn', dict(hardness=2.0, specularity=2.0, roughness=0.0)),
     (r'.*glass.*', dict(hardness=3.0, specularity=6.0, roughness=0.0)),

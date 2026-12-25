@@ -21,26 +21,36 @@ RIBS = 0.5
 # wings and tail are linen over ribs.
 SOURCE = '~/Coding/aces-sources/bristol-scout/dl/Bristol-Scout/Models'
 UP = os.path.join(os.environ.get('ACES_SOURCES', '~/Coding/aces-sources'), 'bristol-scout', 'up')
+# The fuselage's skin with its aluminium panels painted afresh, by aircraft/bristol-scout/panels.py.
+WORK = os.path.join(os.environ.get('ACES_OUT', os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..',
+                                                              '..', 'build', 'aircraft')), 'bristol-scout.work')
+# Sheet aluminium is smooth: the source's clouding, raised as relief, read as plaster (photos/bristol-scout,
+# a1742-and-1264.jpg: plain satin panels on both machines).
+CLASSES = dict(CLASSES, metal=dict(CLASSES['metal'], detail=0.0),
+               # the source's painted mottle, raised as relief, read as stucco under the wings in shade
+               ribbed=dict(CLASSES['ribbed'], detail=4.0), fabric=dict(CLASSES['fabric'], detail=2.5))    # the X of bracing embossed too deep at 6
 FILES = [('bristol-scout.ac', 'bristol-scout')]
-DROPS = [r'^bristol-scout/propdisk$']
+# What aircraft/bristol-scout/finishes.py takes off the skins, onto materials of its own and the shared ones: the
+# cowling, the struts and skids, the wheels, the propeller, the horns and axles, and the wires.
+DROPS = [r'^bristol-scout/propdisk$',
+         r'/(engcowl-ext|engcowl-int|firewall|intakes|eng-axle|axle|propbol|propeller|prophub)$',
+         r'/(LG-struts|cabanes|R-cabanes|L-wingstruts|R-wingstruts|LG-spreader|tailskid|leftwheel|rightwheel)$',
+         r'/(lewisMG1|lewisMG2|lewisdrum1|lewisdrum2|lewismount)$', r'ailerhorn$', r'/(L|R)-wingskid$', r'ailercable$',
+         r'/(rigging|cabane-rigg|dragwires|LGwires|upelev-cables|lowelev-cables|Rrudd-cable|Lrudd-cable)$']
 
 SKINS = {
     'bristol1': dict(
-        source='Bristol1.png', material='aircraft/bristol-scout/bristol1', diffuse=UP + '/Bristol1.png',
+        source='Bristol1.png', material='aircraft/bristol-scout/bristol1', diffuse=WORK + '/Bristol1.png',
         rules=[
             (r'/rudder$', 'ribbed'),
-            (r'/(leftwheel|rightwheel)$', 'tyre'),
-            (r'/propeller$', 'prop'),
-            (r'/(engcowl-ext|engcowl-int|intakes|firewall|prophub|propbol|eng-axle|axle)$', 'metal'),
-            (r'/(LG-struts|cabanes|R-cabanes|L-wingstruts|R-wingstruts|LG-spreader|tailskid)$', 'strut'),
-            (r'ailerhorn$', 'fittings'),
             (r'.', 'fabric'),
         ],
-        ribs=[ridge(ROUGHNESS, RIBS, name='rudder', objects=r'/rudder$', span='y', spacing=0.2, offset=0.0)],
+        # an upright surface in the sun shows its ribs far more strongly than a wing does: fainter still
+        ribs=[ridge(ROUGHNESS, RIBS * 0.4, name='rudder', objects=r'/rudder$', span='y', spacing=0.2, offset=0.0)],
     ),
     'bristol2': dict(
-        source='Bristol2.png', material='aircraft/bristol-scout/bristol2', diffuse=UP + '/Bristol2.png',
-        rules=[(r'/(L|R)-wingskid$', 'strut'), (r'.', 'ribbed')],
+        source='Bristol2.png', material='aircraft/bristol-scout/bristol2', diffuse=WORK + '/Bristol2.png',
+        rules=[(r'.', 'ribbed')],
         # The paint draws the rib tapes as pale lines, the wings' 0.24 m apart: a comb laid on them, island by
         # island, and on the tailplane's and elevator's at the spacing their paint repeats. The upper wings
         # share their texels, the left's mirrored over the right's, so the span is the distance from the centre
@@ -48,19 +58,17 @@ SKINS = {
         # from one wing's tip to the other's over the same texels, fits no direction, and laid the comb
         # askew across the chord. The right upper aileron, on islands of its own of about 42,000 texels,
         # takes ribs as the left, which shares the wing's, does.
+        # Half the fleet's rib: on 1264 and A1742 no rib stands in full sun (1264-unionflag-2015.jpg, a1742-b.jpg).
         ribs=[
-            ridge(ROUGHNESS, RIBS, name='wings', objects=r'/(L|R|C)-(up|low)wing(#2)?$|/(L|R)-(up|low)aileron$',
+            ridge(ROUGHNESS, RIBS * 0.5, name='wings', objects=r'/(L|R|C)-(up|low)wing(#2)?$|/(L|R)-(up|low)aileron$',
                   span='z', mirror=True, stations='comb', spacing=0.24, min_island=40000),
-            ridge(ROUGHNESS, RIBS, name='tailplane and elevator', objects=r'/(stabilizer|elevators)$', span='z',
+            ridge(ROUGHNESS, RIBS * 0.5, name='tailplane and elevator', objects=r'/(stabilizer|elevators)$', span='z',
                   stations='comb', min_island=50000),
         ],
     ),
     'bscoutcp': dict(
-        source='BScoutCp.png', material='aircraft/bristol-scout/bscoutcp', diffuse=UP + '/BScoutCp.png',
+        source='BScoutCp.png', material='aircraft/bristol-scout/bscoutcp', diffuse=WORK + '/BScoutCp.png',
         rules=[
-            (r'/(rigging|cabane-rigg|dragwires|LGwires|upelev-cables|lowelev-cables|Rrudd-cable|Lrudd-cable)$',
-             'strut'),
-            (r'ailercable$', 'strut'),
             (r'/(joystick|rudderbar|throttle-quad|throttlelever|pumphandle|pumpcyl|windshield-frame|mapbox)$',
              'fittings'),
             (r'.', 'interior'),
@@ -68,7 +76,7 @@ SKINS = {
     ),
     # its Le Rhone, whose cylinders share their texels
     'lerhone-9c': dict(source='Lerhone-9C.png', material='aircraft/bristol-scout/lerhone-9c',
-                       diffuse=UP + '/Lerhone-9C.png', rules=[(r'.', 'fittings')]),
+                       diffuse=WORK + '/Lerhone-9C.png', rules=[(r'.', 'fittings')]),
 }
 
 
@@ -101,7 +109,6 @@ REGIONS = panels()
 
 # Textures that one class covers: relief from their own source, shine from the class.
 TEXTURES = {
-    'lewis3': dict(source='Lewis3.png', cls='gunmetal'),
     'cockpitmisc': dict(source='cockpitMisc.png', cls='metal'),
     'canvas': dict(source='Canvas.png', cls='interior'),
 }
@@ -117,10 +124,14 @@ MATERIALS = [
     (r'.*glass.*', dict(hardness=3.0, specularity=6.0)),
     (r'(bristol1|bristol2)(-[A-Za-z0-9_-]+)?', dict(hardness=2.0, specularity=1.5)),     # and their liveries'
     (r'bscoutcp|canvas', dict(hardness=2.0, specularity=1.5)),
-    (r'lewis3|lerhone-9c|cockpitmisc', dict(hardness=3.0, specularity=2.5)),
+    (r'lerhone-9c|cockpitmisc', dict(hardness=3.0, specularity=2.5)),
     (r'instruments|alt|asi|tach|compass|compassdisc', dict(hardness=2.0, specularity=2.0)),
     # the small fittings' textures: the magneto switches' brass, the sight's ring and the palette's parts
     (r'ringsight', dict(hardness=1.0, specularity=2.0)),            # black (acringsight.py)
     (r'brushed_brass(_[0-9a-f]+)?|palette', dict(hardness=2.5, specularity=2.0)),
+    # finishes.py's own: the cowl's aluminium, the wheel covers' linen and the propeller, which keep its values
+    (r'cowl|linen|propeller|walnut|cane|ash|strut', {}),
+    # the guns' sheet, which the Breguet 14's and the O/400's guns wear by its name: kept as it is
+    (r'lewis3', {}),
     COAMING,
 ]

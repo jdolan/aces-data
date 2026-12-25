@@ -30,8 +30,9 @@ the plate go onto the shared blued steel, as C1720's dark plate is (the bright s
 
 The wheels (the source's roue) wore one picture of a tyre about a cover, whose edge was saw-toothed. Their
 faces are split by where they are about the axle: the tyre's rings go onto the shared rubber, the hub onto the
-blued steel, and the cover between them onto `aircraft/<name>/cover`, plain doped linen in the linen's cream,
-so that cover and tyre meet at the rim's own circle.
+blued steel. The cover between them is taken away, and steel spokes are laced from the hub's flanges to the rim
+in its place, with a barrel between the flanges: the wheels of all four machines in the photographs
+(~/Coding/aces-sources/photos/caudron-g3 and caudron-g4) are bare and spoked.
 
 The G.4's Lewis gun and its ring wore pictures borrowed from two other aircraft, which read as flat black and
 as a band of pale green: both go whole onto the blued steel (BORROWED).
@@ -120,7 +121,7 @@ def sheet(folder, name):
         write_material(folder, 'aircraft/%s/' % name, 'cowl', colour, 0.0 * cloud, shine, 150 + 4 * broad,
                        (0.5, 1.25, 1.5))
         return
-    colour = np.array((91.0, 95.0, 98.0))[None, None] * tone[..., None]
+    colour = np.array((124.0, 129.0, 133.0))[None, None] * tone[..., None]
     shine = np.dstack((140 * (1 + 0.04 * broad + 0.02 * streak),) * 3)
     write_material(folder, 'aircraft/%s/' % name, 'cowl', colour, 0.0 * cloud, shine,
                    206 + 4 * broad, materials.FINISH['aluminium'][0])
@@ -182,7 +183,7 @@ def wheel_face(at, uv):
 def wheels(faces, v):
     """The wheels' faces, by index, as (tyre, cover, hub): by how far each is from its wheel's axle, which lies
     across the aircraft."""
-    tyre, cover, hub = [], [], []
+    tyre, cover, hub, cones = [], [], [], []
     for piece in rewood.pieces([['/'.join(c) for c in f] for f in faces], v):
         points = v[sorted({int(c[0]) - 1 for i in piece for c in faces[i]})]
         centre = (points.min(0) + points.max(0)) / 2
@@ -194,7 +195,50 @@ def wheels(faces, v):
             p = v[[int(c[0]) - 1 for c in faces[i]]]
             r = np.hypot(p[:, 0] - centre[0], p[:, 1] - centre[1])
             (tyre if r.min() > 0.7 * far else hub if r.max() < 0.25 * far else cover).append(i)
-    return tyre, cover, hub
+        # the cover's two cones, each as (centre, the hub's radius and place along the axle, the rim's)
+        r = np.hypot(points[:, 0] - centre[0], points[:, 1] - centre[1])
+        inner, outer = points[r < 0.25 * far], points[(r > 0.5 * far) & (r < 0.8 * far)]
+        if len(inner) and len(outer):
+            middle = inner[:, 2].mean()
+            for side in (inner[:, 2] < middle, inner[:, 2] >= middle):
+                if side.any():
+                    z = inner[side, 2].mean()
+                    rim = outer[np.abs(outer[:, 2] - z) <= np.abs(outer[:, 2] - z).min() + 0.03]
+                    cones.append((centre[:2], r[r < 0.25 * far][side].max(), z,
+                                  np.hypot(rim[:, 0] - centre[0], rim[:, 1] - centre[1]).mean(), rim[:, 2].mean()))
+    return tyre, cover, hub, cones
+
+
+SPOKES, SPOKE, LACE = 16, 0.003, 0.45       # to a flange; a spoke's radius in metres; how far round it leans, radians
+
+
+def rod(a, b, radius, sides=3):
+    """A rod from a to b as triangles, each three points wound so that it faces out."""
+    along = (b - a) / np.linalg.norm(b - a)
+    u = np.cross(along, (0.0, 0.0, 1.0) if abs(along[2]) < 0.9 else (1.0, 0.0, 0.0))
+    u /= np.linalg.norm(u)
+    w = np.cross(along, u)
+    ring = [radius * (np.cos(t) * u + np.sin(t) * w) for t in np.linspace(0, 2 * np.pi, sides, endpoint=False)]
+    out = []
+    for k in range(sides):
+        p, q = ring[k], ring[(k + 1) % sides]
+        out += [(a + p, a + q, b + q), (a + p, b + q, b + p)]
+    return out
+
+
+def spokes(cones):
+    """The triangles of a wheel's spokes, laced from each flange to the rim leaning one way and the other by
+    turns, and of the barrel between its flanges."""
+    out = []
+    for centre, hub, z, rim, at in cones:
+        for k in range(SPOKES):
+            t = 2 * np.pi * k / SPOKES
+            lean = t + (LACE if k % 2 else -LACE)
+            out += rod(np.array((centre[0] + hub * np.cos(t), centre[1] + hub * np.sin(t), z)),
+                       np.array((centre[0] + rim * np.cos(lean), centre[1] + rim * np.sin(lean), at)), SPOKE)
+    for one, other in zip(cones[::2], cones[1::2]):
+        out += rod(np.array((*one[0], one[2])), np.array((*other[0], other[2])), 0.4 * one[1], 10)
+    return out
 
 
 WIRE = 0.008        # metres: a wire's faces are narrower than this
@@ -309,9 +353,26 @@ def main():
                 c[1] = str(first['vt'] + sum(1 for l in mapped if l.startswith('vt ')))
             rolled.setdefault('aircraft/%s/cover' % name, []).append('f ' + ' '.join('/'.join(c) for c in corners))
         if round_:
-            for to, tile, some in zip(('materials/rubber', 'aircraft/%s/cover' % name, STEEL),
-                                      (materials.FINISH['rubber'][1], (TILE, TILE), materials.FINISH['gunsteel'][1]),
-                                      wheels(round_, v)):
+            tyre, _, hub, cones = wheels(round_, v)
+            # the file's winding: does a face's own normal lie along the one it names?
+            sample = next(c for c in round_ if len(c[0]) > 2 and c[0][2])
+            q = v[[int(c[0]) - 1 for c in sample]]
+            turn = 1 if np.cross(q[1] - q[0], q[2] - q[0]) @ vn[int(sample[0][2]) - 1] > 0 else -1
+            for tri in spokes(cones):
+                tri = tri[::turn]
+                n = np.cross(tri[1] - tri[0], tri[2] - tri[0]) * turn
+                mapped.append('vn %.5f %.5f %.5f' % tuple(n / max(np.linalg.norm(n), 1e-12)))
+                corners = []
+                for point, uv in zip(tri, flat(np.array(tri), materials.FINISH['gunsteel'][1])):
+                    # with the shade the model's vertices carry for their ambient occlusion: a spoke's is a wheel's, half lit
+                    mapped += ['v %.5f %.5f %.5f 0.55 0.55 0.55' % tuple(point), 'vt %.5f %.5f' % uv]
+                    corners.append('%d/%d/%d' % (len(v) + sum(1 for l in mapped if l.startswith('v ')),
+                                                 first['vt'] + sum(1 for l in mapped if l.startswith('vt ')),
+                                                 first['vn'] + sum(1 for l in mapped if l.startswith('vn '))))
+                rolled.setdefault(STEEL + ' ', []).append('f ' + ' '.join(corners))
+            for to, tile, some in zip(('materials/rubber', STEEL),
+                                      (materials.FINISH['rubber'][1], materials.FINISH['gunsteel'][1]),
+                                      (tyre, hub)):
                 for i in some:
                     corners = round_[i]
                     for c, uv in zip(corners, flat(v[[int(c[0]) - 1 for c in corners]], tile)):
@@ -349,7 +410,7 @@ def main():
                          + (['usemtl ' + STEEL] + steel if steel else [])
                          + (['usemtl aircraft/%s/propeller' % name] + wood if wood else [])
                          + (['usemtl ' + STEEL] + bright if bright else [])
-                         + [l for to in sorted(rolled) for l in ['usemtl ' + to] + rolled[to]])
+                         + [l for to in sorted(rolled) for l in ['usemtl ' + to.strip()] + rolled[to]])
         added = {kind: sum(1 for l in mapped if l.startswith(kind + ' ')) for kind in ('vt', 'vn')}
         after = next((i for i, l in enumerate(kept) if l.startswith(MARK)), len(kept))
         for i in range(after, len(kept)):

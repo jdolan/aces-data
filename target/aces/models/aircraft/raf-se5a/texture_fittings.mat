@@ -1,8 +1,0 @@
-{
-	diffusemap aircraft/raf-se5a/texture
-	roughness 1
-	hardness 3
-	specularity 2.5
-	normalmap aircraft/raf-se5a/texture_norm
-	specularmap aircraft/raf-se5a/texture_spec
-}
