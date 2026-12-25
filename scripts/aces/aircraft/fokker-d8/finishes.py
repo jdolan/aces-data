@@ -110,7 +110,13 @@ def propeller():
     lum = light[..., 0]
     z = np.clip((lum - lum[wood[..., 0]].mean()) / max(lum[wood[..., 0]].std(), 1e-3), -2, 2)
     tone = np.array(HONEY, np.float32) * (1 + PLIES * z)[..., None]
-    rgb = np.where(wood, tone, rgb)
+    # The AEG's painter draws a steel boss plate on the wood, by place. This propeller has its plate, modelled, and
+    # the painted one showed round it as a ragged black edge: all of the picture is wood, and shines as wood.
+    rgb = np.where(wood, tone, np.array(HONEY, np.float32))
+    shine = os.path.join(FOLDER, 'propeller_spec.png')
+    gloss = np.asarray(Image.open(shine)).copy()
+    gloss[~wood[..., 0]] = np.median(gloss[wood[..., 0]], 0).astype(gloss.dtype)
+    Image.fromarray(gloss).save(shine)
     Image.fromarray(np.clip(rgb, 0, 255).round().astype(np.uint8), 'RGB').save(file, quality=92)
     # No relief: the blades' charts are slivers, across which the grain's slopes broke the varnish's highlight
     # into pale flecks along each blade.
@@ -208,6 +214,34 @@ def bulkhead():
     Image.fromarray(np.clip(rgb, 0, 255).round().astype(np.uint8), 'RGB').save(file, quality=92)
 
 
+def bolts():
+    """The boss plate's ten bolt heads, which wore the propeller's picture, steel by place in it: to the shared
+    casting, as the plate they hold, now that all of that picture is wood."""
+    path = os.path.join(FOLDER, 'propeller-hub.obj')
+    body, rest = rewood.read_obj(path)
+    v = np.array([[float(a) for a in s.split()[1:4]] for s in body + rest if s.startswith('v ')])
+    vts = sum(s.startswith('vt ') for s in body)
+    kept, fresh, new, material = [], [], [], None
+    for line in body:
+        if line.startswith('usemtl '):
+            material = line.split()[1]
+        if line.startswith('f ') and material == 'aircraft/%s/propeller' % AIRCRAFT:
+            corners = [c.split('/') for c in line.split()[1:]]
+            q = v[[int(c[0]) - 1 for c in corners]]
+            across = np.abs(np.cross(q[1] - q[0], q[2] - q[0]))
+            a, b = [i for i in range(3) if i != int(np.argmax(across))]
+            for c, one in zip(corners, q):
+                fresh.append('vt %.5f %.5f' % (one[a] / 0.25, one[b] / 0.25))
+                c[1] = str(vts + len(fresh))
+            new.append('f ' + ' '.join('/'.join(c) for c in corners))
+            continue
+        kept.append(line)
+    if new:
+        kept = [s for i, s in enumerate(kept) if not (s.startswith('usemtl ') and materials.emptied(kept, i))]
+        rewood.write_obj(path, kept, rest, vts, fresh, {'materials/casting': new})
+        print('propeller-hub.obj: %d faces of the bolts' % len(new))
+
+
 def frame():
     """The cockpit's steel tube frame in the cabane's dark grey-green, as the fuselage at Trento has it
     (photos/fokker-d8/trento-cockpit-interior.jpg): the Dr.I's cockpit, which the conversion borrows, has it sky
@@ -262,6 +296,7 @@ def main():
         return guns()
     paint()
     propeller()
+    bolts()
     frame()
     bulkhead()
     skid()
