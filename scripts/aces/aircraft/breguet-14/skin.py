@@ -112,7 +112,7 @@ def repaint(up):
         best = np.maximum(best, weight)
         level += weight * l0
         total += weight
-    which = ndimage.median_filter(which, size=9)
+    which = ndimage.median_filter(which, size=21)
     out = ndimage.gaussian_filter(np.array(paints, np.float32)[which], (1.0, 1.0, 0))
     # a third of the source's shading: its painted rib shadows crossed the wings as streaks (bourget-5.jpg: hardly a rib)
     out *= (1 + 0.3 * (np.clip(light / (level / total), 0.7, 1.2) - 1))[..., None]
@@ -144,8 +144,10 @@ def letter(up):
         part = np.where(old[..., None], np.broadcast_to(stripe, part.shape), part)
         # black can't be read on the dark blue: the letters keep to the red and the white, as most of the survivor's do
         row = stripe[0]
-        pale = np.nonzero(~((row[:, 2] > row[:, 0] + 40) & (row[:, 2] > row[:, 1] + 40)))[0]
-        middle = (pale.min() + pale.max()) / 2
+        blue = np.nonzero((row[:, 2] > row[:, 0] + 40) & (row[:, 2] > row[:, 1] + 40))[0]
+        red = np.nonzero((row[:, 0] > row[:, 1] + 60) & (row[:, 0] > row[:, 2] + 60))[0]
+        # from the red's outer edge to the blue's near one
+        middle = (red.min() + blue.min()) / 2 if red.mean() < blue.mean() else (red.max() + blue.max()) / 2
         ink = Image.new('L', (part.shape[1], part.shape[0]), 0)
         draw = ImageDraw.Draw(ink)
         y = cy - 50
@@ -175,9 +177,13 @@ def wipe(up, cx, cy, radius):
 
 
 def glass():
-    """The fuselage's side window, which wore the source's sky-blue swatch and a bright glint: dark, plain glass
-    (bourget-1.jpg and bourget-3.jpg show a small dark opening there)."""
-    path = os.path.join(FOLDER, 'texture_b2b2b2_glass.png')
+    """The fuselage's side window, which wore the source's sky-blue swatch and a bright glint, outside and in: dark,
+    plain glass (bourget-1.jpg and bourget-3.jpg show a small dark opening there)."""
+    for name in ('texture_b2b2b2_glass.png', 'interior_glass.png'):
+        pane(os.path.join(FOLDER, name))
+
+
+def pane(path):
     a = np.asarray(Image.open(path).convert('RGBA')).copy()
     a[..., :3] = (58, 64, 68)
     Image.fromarray(a).save(path)
@@ -252,7 +258,8 @@ def main():
             wipe(up, cx * K, cy * K, (outer + 4) * K)
             cy = UNDER_LOWER_WING
         d = np.hypot(xs + 0.5 - cx * K, ys + 0.5 - cy * K)
-        for radius, rgb in ((outer, RED), (inner, WHITE), (heart, BLUE)):
+        # (the red a little wide: the source's own soft edge beyond it was left as a dotted line about the ring)
+        for radius, rgb in ((outer + 2.5, RED), (inner, WHITE), (heart, BLUE)):
             a = cover(radius * K - d, 1.2)[..., None]
             up = up * (1 - a) + np.array(rgb, np.float32)[None, None] * a
         print('roundel at %.1f, %.1f: radii %.1f, %.1f, %.1f' % (cx, cy, heart, inner, outer))
