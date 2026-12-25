@@ -14,7 +14,7 @@ of one flat colour each, and its airscrew grey.
   castings: the shared cast aluminium; its induction pipes: the shared copper
 - the Vickers guns and the Aldis sight: `vickers`, a dark grey steel of their own
 - the airscrew: laid out afresh; a laminated boss, painted from each texel's place by propeller(), this aircraft's
-  own painter, and grey-painted blades; the hub's plates fore and aft, and their bolts, bright steel
+  own painter, and grey-painted blades; the hub's plates fore and aft, and their bolts: `hub`, bright steel
 - the Aldis sight: lowered from the centre section onto the decking between the guns, as on E6655
   (photos/sopwith-snipe/hendon-l3.jpg)
 - the instrument board: a picture of its own with dials (board.py)
@@ -49,7 +49,7 @@ BLUED, CAST, RUBBER, COPPER, STEEL = A.BLUED, A.CAST, A.RUBBER, 'materials/coppe
 
 # Each material's roughness, hardness and specularity. surfaces/sopwith-snipe.py holds the same.
 FINISH = {'strut': (1.0, 1.25, 1.5), 'disc': (1.0, 1.0, 1.25), 'skid': (1.0, 1.0, 2.5),
-          'propeller': (0.75, 1.25, 3.0), 'vickers': (0.7, 1.5, 2.0)}
+          'propeller': (0.75, 1.25, 3.0), 'vickers': (0.7, 1.5, 2.0), 'hub': (0.5, 2.0, 2.5)}
 A.FINISH = dict(A.FINISH, **FINISH)
 # the conversion's flat materials that nothing wears after this
 FLAT = ('iron', 'brass', 'gun')
@@ -63,7 +63,8 @@ BOSS = 0.19                         # metres from the shaft to where the paint b
 YELLOW = (200.0, 158.0, 30.0)       # the wheel covers' dope, the maker's flight colour
 # The boss's laminations, walnut and ash by turns, dark: as the AEG's painter gave them when this was first built.
 WALNUT, ASH = (27.0, 17.0, 11.0), (36.0, 24.0, 14.0)
-# The hub's plates, bright steel on E6655 (hendon-2025.jpg), as is the shared steel that their bolts now wear.
+# The hub's plates and their bolts, bright turned steel on E6655 (hendon-2025.jpg): the shared steel's grain stood
+# as a coarse speckle on a plate seen this close, so they have a smooth steel of their own, `hub`.
 PLATE = (150.0, 153.0, 158.0)
 HUB = [float(a) for a in re.search(r'"hub":\s*\[([^\]]*)\]',                          # x, across, up
                                    open(os.path.join(FOLDER, 'aircraft.json')).read()).group(1).split(',')]
@@ -146,15 +147,23 @@ def propeller(paths):
     write_material(FOLDER, M, 'propeller', colour, height, np.dstack((shine,) * 3), gloss, FINISH['propeller'])
 
 
+def hub():
+    """The hub's steel, a tile: bright, turned smooth, a faint clouding, a hard sheen."""
+    broad = noise((256, 256), 40, 1990)
+    colour = np.array(PLATE) * (1 + 0.03 * broad)[..., None]
+    write_material(FOLDER, M, 'hub', colour, np.zeros((256, 256)), np.dstack((140 * (1 + 0.03 * broad),) * 3),
+                   np.full((256, 256), 200.0), FINISH['hub'])
+
+
 def lay_hub(places):
-    """The hub's plates fore and aft of the boss, and their bolts, on bright steel; any other face stays."""
+    """The hub's plates fore and aft of the boss, and their bolts, on `hub`; any other face stays."""
     places = list(places)
     near = [i for i, p in enumerate(places)
             if (0.06 < p[:, X].mean() - HUB[0] < 0.12 or 0.065 < HUB[0] - p[:, X].mean() < 0.079)
             and np.hypot(p[:, UP].mean() - HUB[2], p[:, ACROSS].mean()) < 0.115]
     out = [None] * len(places)
     if near:
-        for i, laid in zip(near, A.lay_tile([places[i] for i in near], STEEL)):
+        for i, laid in zip(near, A.lay_tile([places[i] for i in near], M + 'hub')):     # whole: to_hub() blanks A.M
             out[i] = laid
     return out
 
@@ -196,11 +205,12 @@ def aldis(path):
     return sum(set(f) <= set(corners) for _, f in faces)
 
 
-def to_steel(path):
-    """The hub's faces off the shared blued steel, whichever way they came to it."""
+def to_hub(path):
+    """The hub's faces off the shared blued steel, whichever way they came to it (and off the shared bright steel,
+    which they wore for a day)."""
     A.M = ''
     try:
-        return A.move(path, BLUED, lay_hub)
+        return A.move(path, BLUED, lay_hub) + A.move(path, STEEL, lay_hub)
     finally:
         A.M = M
 
@@ -330,7 +340,7 @@ def lay_alloy(places):
 
 def main():
     paths = sorted(glob.glob(os.path.join(FOLDER, '*.obj')))
-    for paint in (strut, disc, vickers, A.skid):
+    for paint in (strut, disc, vickers, hub, A.skid):
         paint()
     blades = [p for p in paths if os.path.basename(p).startswith('propeller')]
     relaid = sum(relay(p) for p in blades)
@@ -349,7 +359,7 @@ def main():
         total['brass'] += A.move(path, 'brass', lambda places: A.lay_tile(list(places), COPPER))
         total['gun'] += A.move(path, 'gun', lambda places: A.lay_tile(list(places), 'vickers'))
         total['board'] += A.move(path, 'fittings', board.lay)
-        total['hub'] += to_steel(path)
+        total['hub'] += to_hub(path)
         total['aldis'] += aldis(path)
     for name in FLAT:
         for file in glob.glob(os.path.join(FOLDER, name + '.*')) + glob.glob(os.path.join(FOLDER, name + '_*')):

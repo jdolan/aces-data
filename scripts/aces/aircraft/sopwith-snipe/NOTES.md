@@ -16,6 +16,10 @@
   `box`, `raster`, `faces_of`, `skid`), and a change there still changes the Snipe. It paints the airscrew with its own
   `propeller()`, in the dark walnut and ash (WALNUT, ASH) that the AEG's gave before it changed on 24 December.
 - **Left to do**, worst first:
+  0. The undersides mottle, and read olive in the viewer's light from below (picture 04). GRIME 0.05 did not cure it:
+     it is mostly the maker's own clouding in the clean skin (`src/aces/aircraft/sopwith-snipe/wings.jpg`), with faint
+     chordwise streaks from acdetail's wear. Next: the wings' wear and scratches to 0, or calm the clean skin's
+     clouding in cowl.py.
   1. Roundel's blue in stepped bands, the fin's weave coarse close up (pictures 08, 10): the fabric class's `detail`
      1.5 and the 1024 tail skin; an upscale of `tail` would cure the weave.
   2. Top-wing rib bays band under a low sun (03). RIBS scale is 0.35, RIB_LIMIT 14; E6655's ribs do show from above
@@ -30,7 +34,7 @@
 - **Decisions that must survive:** ours is E6655, by its photographs. cowl.py: cowl GREY (134,136,139), which acdetail
   reads as aluminium; cockpit wood (104,72,38); the grid kept at 0.35. finishes.py: struts (116,120,124), blades
   (90,95,100) beyond 0.19 m, wheel covers (200,158,30), boss WALNUT and ASH, hub plate PLATE (150,153,158) and its bolts
-  on the shared bright steel, the Aldis's feet on the decking at DECK 0.797. Detail recipe: OIL 0, GRIME 0.05,
+  on `hub`, a smooth bright steel of its own (the shared steel's grain speckled on a plate seen this close), the Aldis's feet on the decking at DECK 0.797. Detail recipe: OIL 0, GRIME 0.05,
   PATCHES 0, the wings' wear 0.2. Surfaces recipe: RIB_LIMIT 14, RIBS scale 0.35. Grey blades with a wooden boss, not a
   laminated propeller: that is E6655; Jay has not ruled on it.
 - **The board is a guess:** no photograph of a Snipe's instrument board was found on any machine. `board.py` draws a
