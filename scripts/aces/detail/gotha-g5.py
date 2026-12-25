@@ -11,7 +11,10 @@ globals().update(places(AIRCRAFT))
 PATCHES = 9
 
 SKINS = {
-    'texture': dict(classes=from_surfaces(*FG), max_uv_span=3.0),
+    # The nacelles' shells (their side views, and the panels aircraft/gotha-g5/edges.py laid out) take half the
+    # grime: at the fuselage's strength their paint was all brown blotches.
+    'texture': dict(classes=from_surfaces(*FG), max_uv_span=3.0,
+                    regions=[dict(rect=(1980, 2800, 3160, 3580), grime=0.5), dict(rect=(1032, 3600, 1620, 3832), grime=0.5)]),
     'interior': dict(classes=from_surfaces(), positional=False, max_uv_span=3.0),
     'panel': dict(classes=from_surfaces(), positional=False, max_uv_span=3.0),
     'engine': dict(classes=['iron'], positional=False, oil=0.9, max_uv_span=3.0),

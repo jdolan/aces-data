@@ -15,6 +15,11 @@
    "roughness": 2.0,
    "specularity": 3.0
   },
+  "disc": {
+   "hardness": 1.0,
+   "roughness": 1.0,
+   "specularity": 1.25
+  },
   "exhaust": {
    "hardness": 2.0,
    "roughness": 2.0,
@@ -35,6 +40,16 @@
    "roughness": 2.0,
    "specularity": 2.0
   },
+  "gunjacket": {
+   "hardness": 1.25,
+   "roughness": 1.0,
+   "specularity": 2.0
+  },
+  "gunstock": {
+   "hardness": 1.0,
+   "roughness": 1.0,
+   "specularity": 2.5
+  },
   "iron": {
    "hardness": 2.0,
    "roughness": 2.0,
@@ -46,9 +61,14 @@
    "specularity": 2.0
   },
   "propeller": {
-   "hardness": 2.5,
-   "roughness": 2.0,
+   "hardness": 1.25,
+   "roughness": 0.75,
    "specularity": 3.0
+  },
+  "stack": {
+   "hardness": 1.0,
+   "roughness": 1.0,
+   "specularity": 1.5
   },
   "tail": {
    "hardness": 2.0,
@@ -123,11 +143,11 @@
     "metal": {
      "spec_mean": 0.549,
      "texels": 29874,
-     "tilt_mean": 0.31,
-     "tilt_p95": 0.99
+     "tilt_mean": 0.23,
+     "tilt_p95": 0.66
     },
     "strut": {
-     "spec_mean": 0.299,
+     "spec_mean": 0.3,
      "texels": 214414,
      "tilt_mean": 0.12,
      "tilt_p95": 0.68
@@ -144,16 +164,16 @@
   "fuselage": {
    "classes": {
     "fabric": {
-     "spec_mean": 0.177,
-     "texels": 1251026,
-     "tilt_mean": 1.12,
-     "tilt_p95": 2.48
+     "spec_mean": 0.178,
+     "texels": 4955559,
+     "tilt_mean": 0.88,
+     "tilt_p95": 1.83
     },
     "metal": {
      "spec_mean": 0.549,
-     "texels": 329780,
-     "tilt_mean": 0.29,
-     "tilt_p95": 0.78
+     "texels": 1308403,
+     "tilt_mean": 0.16,
+     "tilt_p95": 0.52
     }
    },
    "source": "fuselage.jpg"
@@ -183,10 +203,10 @@
   "parabellum": {
    "classes": {
     "gunmetal": {
-     "spec_mean": 0.447,
+     "spec_mean": 0.448,
      "texels": 136508,
-     "tilt_mean": 0.11,
-     "tilt_p95": 0.53
+     "tilt_mean": 0.53,
+     "tilt_p95": 2.54
     }
    },
    "source": "parabellum.jpg"
@@ -205,10 +225,10 @@
   "tail": {
    "classes": {
     "ribbed": {
-     "spec_mean": 0.173,
-     "texels": 442050,
-     "tilt_mean": 5.14,
-     "tilt_p95": 24.15
+     "spec_mean": 0.177,
+     "texels": 1797743,
+     "tilt_mean": 2.26,
+     "tilt_p95": 9.46
     }
    },
    "source": "tail.jpg"
@@ -216,10 +236,10 @@
   "wings": {
    "classes": {
     "ribbed": {
-     "spec_mean": 0.178,
-     "texels": 1734511,
-     "tilt_mean": 6.37,
-     "tilt_p95": 22.9
+     "spec_mean": 0.179,
+     "texels": 6811179,
+     "tilt_mean": 4.24,
+     "tilt_p95": 16.06
     }
    },
    "source": "wings.jpg"

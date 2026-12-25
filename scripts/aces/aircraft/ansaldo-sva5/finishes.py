@@ -1,0 +1,277 @@
+#!/usr/bin/env python3
+"""
+Gives the parts of the Ansaldo SVA.5 that are neither plywood nor fabric materials of their own, in the shipped OBJs.
+Its conversion drew them all from corners of the airframe's one sheet: the struts read as black slabs that fade to
+brown, the exhausts as logs, the nose as a smear of soot and the wheel covers as stained plaster.
+
+What each is follows the SVA.9 at Volandia and the SVA.5s at Vigna di Valle and Trento (surfaces/ansaldo-sva5.py
+names the photographs):
+
+- the Warren truss of struts, the cabane, the undercarriage and its axle: the shared black enamel, on steel tube;
+- the wires: the shared gun steel;
+- the cups where the struts enter the fuselage, the windscreen's frame and the tank and pipes under the upper wing:
+  the shared casting's grey;
+- the exhaust stubs: exhaust, a burnt steel of this aircraft's own, plain;
+- the engine's panels at the nose: cowl, bare aluminium sheet, dull, with no relief, wrapped about the nose;
+- the radiator's face: the shared radiator core; its filler: the shared brass; the louvres' slots: the black enamel;
+- the tyres: the shared rubber; the wheels' covers: disc, plain cream doped linen;
+- the tail skid: the shared spruce, its grain along it;
+- the propeller: propeller, a picture from where each texel is on the blade (aircraft/aeg-g4/metals.py), in the
+  red-brown of varnished mahogany; its boss: the casting's grey.
+
+    finishes.py
+
+Which part a face of the skin is of is read from the source model, by the texture coordinates of its corners
+(as aircraft/fokker-e3/finishes.py does). Run with Python's -I, after the conversion; needs numpy, scipy and Pillow,
+and the sources (ACES_SOURCES). Run it again and only the textures are written, the same.
+"""
+import collections, glob, importlib.util, os, sys
+import numpy as np
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+SCRIPTS = os.path.dirname(os.path.dirname(HERE))
+sys.path[:0] = [SCRIPTS, os.path.join(SCRIPTS, 'surfaces')]
+import acsurfaces, rewood
+from acmaps import noise, write_material
+from PIL import Image
+
+spec = importlib.util.spec_from_file_location('aeg_metals', os.path.join(SCRIPTS, 'aircraft', 'aeg-g4', 'metals.py'))
+aeg = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(aeg)
+
+FOLDER = os.path.normpath(os.path.join(SCRIPTS, '..', '..', 'target', 'aces', 'models', 'aircraft', 'ansaldo-sva5'))
+M = 'aircraft/ansaldo-sva5/'
+aeg.FOLDER, aeg.M = FOLDER, M                   # its propeller's picture, written here
+SKIN = M + 'texture'
+X, UP, ACROSS = 0, 1, 2                         # an OBJ's axes: toward the nose, up, toward a wing
+CAST, BLUED, ENAMEL = 'materials/casting', 'materials/gunsteel', 'materials/enamel'
+BRASS, RUBBER, CORE, SPRUCE = 'materials/brass', 'materials/rubber', 'materials/radiator', 'woods/spruce'
+SHEET = 0.5                                     # metres to one repeat of the cowl's aluminium
+ROUND = 5 * SHEET / (2 * np.pi)                 # the radius that it is wrapped at: five repeats about the nose
+AXIS = 0.1                                      # the nose's middle, above the OBJ's origin
+COVER = 0.262                                   # a wheel's cover reaches this far from its axle; the tyre lies beyond
+# roughness, hardness, specularity
+COWL = (0.0, 2.0, 2.5)                          # a dark base and a hard broad highlight, as the Camel's nose has
+LINEN = (1.0, 1.0, 1.5)
+BURNT = (0.5, 1.5, 2.0)
+# the engine's panels and the radiator's face, as the source's sheet paints them, in its texels (of 2048, from the top)
+PANELS = ((255, 128, 776, 241), (1230, 437, 1751, 551))
+FACE = (1536, 1533, 1794, 1797)
+CABLES = 'cable'
+
+
+def parts_at():
+    """The source's parts that have a corner at each texture coordinate of the skin, to a texel of 2048."""
+    recipe = acsurfaces.load_recipe(os.path.join(SCRIPTS, 'surfaces', 'ansaldo-sva5.py'))
+    at = collections.defaultdict(set)
+    for path, tris in acsurfaces.source_objects(recipe, 'texture.png').items():
+        for tri in tris:
+            for u, v in tri:
+                at[texel(u, v)].add(path.split('/')[-1])
+    return at
+
+
+def texel(u, v):
+    return int(round((u % 1) * 2048)), int(round((v % 1) * 2048))
+
+
+def parts_of(at, uv):
+    """The parts that every corner of a face may belong to."""
+    found = []
+    for u, v in uv:
+        x, y = texel(u, v)
+        here = set()
+        for dx, dy in ((0, 0), (1, 0), (-1, 0), (0, 1), (0, -1)):
+            here |= at.get((x + dx, y + dy), set())
+        found.append(here)
+    return set.intersection(*found) if found else set()
+
+
+def within(uv, rect):
+    """Whether a face's texture coordinates lie in a rectangle of the sheet's texels."""
+    x, y = (uv[:, 0] % 1) * 2048, (1 - uv[:, 1] % 1) * 2048
+    return (x.min() >= rect[0] - 2 and x.max() <= rect[2] + 2 and y.min() >= rect[1] - 2 and y.max() <= rect[3] + 2)
+
+
+def kind(parts, p, uv):
+    """What a face of the skin is, from its source's parts and where it lies: None for plywood and fabric."""
+    middle = p.mean(0)
+    if any(name.startswith(CABLES) for name in parts):
+        return 'wires'
+    if parts & {'structure', 'axe'}:
+        return 'tubes'
+    if parts & {'attaches', 'tourvitres', 'oil', 'bol'}:
+        return 'fittings'
+    if 'echappes' in parts:
+        return 'exhaust'
+    if 'oil.001' in parts:
+        return 'filler'
+    if parts & {'roueD', 'roueG'}:
+        return 'wheel'
+    if 'helice' in parts:
+        return 'propeller'
+    if 'pate' in parts:
+        return 'skid'
+    if parts == {'trous'} and middle[X] > 2.8:
+        return 'slots'
+    if 'fuselage' in parts:
+        if within(uv, FACE):
+            return 'core'
+        if any(within(uv, r) for r in PANELS):
+            return 'nose'
+    return None
+
+
+# ---- laying each kind
+
+def lay_nose(places):
+    """The engine's panels: wrapped about the nose's length, at one radius, so that the sheet runs aft unbroken from
+    panel to panel; what faces ahead or aft, flat."""
+    out = []
+    for p in places:
+        if abs(aeg.facing(p)[X]) > 0.7:
+            out.append(('cowl', [(q[UP] / SHEET, q[ACROSS] / SHEET) for q in p]))
+            continue
+        phi = np.arctan2(p[:, ACROSS], p[:, UP] - AXIS)
+        if np.ptp(phi) > np.pi:
+            phi[phi < 0] += 2 * np.pi
+        out.append(('cowl', list(zip(p[:, X] / SHEET, phi * ROUND / SHEET))))
+    return out
+
+
+def lay_core(places):
+    """The radiator's face, flat across the nose."""
+    tile = aeg.tile_of(CORE)
+    return [(CORE, [(q[ACROSS] / tile[0], q[UP] / tile[1]) for q in p]) for p in places]
+
+
+def lay_wheel(places):
+    """The wheels: each one's cover, within COVER of its axle, on linen, flat across the wheel; its tyre on rubber."""
+    points = np.concatenate(places)
+    axle = (points.min(0) + points.max(0)) / 2
+    out = [None] * len(places)
+    tyre = []
+    for i, p in enumerate(places):
+        if np.hypot(p[:, X] - axle[X], p[:, UP] - axle[UP]).max() < COVER:
+            out[i] = ('disc', [((q[X] - axle[X]) / 0.6 + 0.5, (q[UP] - axle[UP]) / 0.6 + 0.5) for q in p])
+        else:
+            tyre.append(i)
+    for i, laid in zip(tyre, aeg.lay_tile([places[i] for i in tyre], RUBBER)):
+        out[i] = laid
+    return out
+
+
+def lay_propeller(places, uvs):
+    """The propeller keeps its texture coordinates, spread over a picture of its own."""
+    uv = np.concatenate(uvs)
+    low, span = uv.min(0), np.ptp(uv, axis=0)
+    return [('propeller', list(map(tuple, 0.02 + 0.96 * (one - low) / span))) for one in uvs]
+
+
+# ---- this aircraft's own pictures
+
+def cowl():
+    """Bare aluminium sheet, half a metre square: dull, a shade of clouding and of brushing along the nose, and no
+    relief at all, so that no face turns the light from its neighbour."""
+    size = 512
+    brushed, broad = noise((size, size), (1.2, 30), 1917), noise((size, size), 80, 1918)
+    colour = np.array((88.0, 90.0, 92.0)) * (1 + 0.02 * brushed + 0.03 * broad)[..., None]
+    shine = 84 * (1 + 0.04 * brushed + 0.04 * broad)
+    write_material(FOLDER, M, 'cowl', colour, np.zeros((size, size)), np.dstack((shine, shine, shine * 1.02)),
+                   180 + 6 * broad, COWL)
+
+
+def exhaust():
+    """The exhaust stubs' burnt steel, a small tile: one even dark brown-grey with a faint fine grain, as a tile that
+    repeats about a pipe must be."""
+    size = 256
+    fine = noise((size, size), 1.5, 1919)
+    colour = np.array((46.0, 40.0, 36.0)) * (1 + 0.03 * fine)[..., None]
+    write_material(FOLDER, M, 'exhaust', colour, 0.04 * fine, np.full((size, size, 3), 40.0), 120, BURNT)
+
+
+def disc():
+    """The wheel covers' doped linen, 60 cm across: cream, plain, with a faint weave, a little dust toward the rim
+    and the axle's cap at its middle."""
+    size = 512
+    y, x = (np.mgrid[0:size, 0:size] + 0.5) / size - 0.5
+    radius = np.hypot(x, y) / 0.5
+    broad, weave = noise((size, size), 40, 1915), noise((size, size), 0.8, 1916)
+    tone = 1 + 0.03 * broad + 0.012 * weave - 0.05 * np.clip((radius - 0.6) / 0.3, 0, 1) ** 2
+    colour = np.array((196.0, 182.0, 140.0)) * tone[..., None]
+    write_material(FOLDER, M, 'disc', colour, 0.06 * weave, np.full((size, size, 3), 28.0), 60, LINEN)
+
+
+def varnish():
+    """The propeller's wood, in the red-brown of the Volandia SVA.9's varnished airscrew: aeg.propeller() paints the
+    AEG's dark walnut and ash, ply by ply, and here the plies are nearly one colour. The boss's steel is left."""
+    path = os.path.join(FOLDER, 'propeller.jpg')
+    a = np.asarray(Image.open(path).convert('RGB'), float)
+    wood = a[..., 0] > 1.25 * a[..., 2]
+    grey = a.mean(2) / 21.0                                         # the wood's tone, about 1
+    grey = 1 + 0.45 * (grey - grey[wood].mean())                    # the plies closer together
+    red = np.array((104.0, 52.0, 26.0)) * grey[..., None]
+    Image.fromarray(np.clip(np.where(wood[..., None], red, a), 0, 255).astype(np.uint8)).save(path, quality=92)
+
+
+# ---- moving the faces
+
+def move(path, at):
+    """Moves one file's faces to the materials that their kinds take; counts them by kind."""
+    body, rest = rewood.read_obj(path)
+    v = np.array([[float(a) for a in l.split()[1:4]] for l in body if l.startswith('v ')])
+    vt = np.array([[float(a) for a in l.split()[1:3]] for l in body if l.startswith('vt ')])
+    kinds, material = collections.defaultdict(list), None
+    for k, line in enumerate(body):
+        if line.startswith('usemtl '):
+            material = line.split()[1]
+        elif line.startswith('f ') and material == SKIN:
+            corners = [c.split('/') for c in line.split()[1:]]
+            p = v[[int(c[0]) - 1 for c in corners]]
+            uv = vt[[int(c[1]) - 1 for c in corners]]
+            what = kind(parts_of(at, uv), p, uv)
+            if what == 'wheel':
+                what = 'wheel left' if p[:, ACROSS].mean() > 0 else 'wheel right'
+            if what:
+                kinds[what].append((k, corners, p, uv))
+    if not kinds:
+        return {}
+    tile = lambda to: (lambda q: aeg.lay_tile(q, to))
+    fresh, groups, gone = [], collections.defaultdict(list), set()
+    for what, faces in kinds.items():
+        places, uvs = [f[2] for f in faces], [f[3] for f in faces]
+        laid = {'nose': lay_nose, 'core': lay_core, 'wheel left': lay_wheel, 'wheel right': lay_wheel,
+                'tubes': tile(ENAMEL), 'wires': tile(BLUED), 'fittings': tile(CAST), 'exhaust': tile(M + 'exhaust'),
+                'filler': tile(BRASS), 'slots': tile(ENAMEL), 'skid': tile(SPRUCE),
+                'propeller': lambda q: lay_propeller(q, uvs)}[what](places)
+        for (k, corners, _, _), (target, uv) in zip(faces, laid):
+            for c, one in zip(corners, uv):
+                fresh.append('vt %.5f %.5f' % tuple(one))
+                c[1] = str(len(vt) + len(fresh))
+            groups[target if '/' in target else M + target].append('f ' + ' '.join('/'.join(c) for c in corners))
+            gone.add(k)
+    kept = [l for k, l in enumerate(body) if k not in gone]
+    kept = [l for i, l in enumerate(kept)                        # no group is left empty
+            if not l.startswith('usemtl ') or (i + 1 < len(kept) and kept[i + 1].startswith('f '))]
+    while kept and not kept[-1]:
+        kept.pop()
+    rewood.write_obj(path, kept, rest, len(vt), fresh, {to: groups[to] for to in sorted(groups)})
+    return {what: len(faces) for what, faces in kinds.items()}
+
+
+def main():
+    paths = sorted(glob.glob(os.path.join(FOLDER, '*.obj')))
+    at = parts_at()
+    total = collections.Counter()
+    for path in paths:
+        total.update(move(path, at))
+    cowl()
+    exhaust()
+    disc()
+    aeg.propeller([os.path.join(FOLDER, 'propeller.obj')])
+    varnish()
+    print(', '.join('%d %s faces' % (n, what) for what, n in sorted(total.items())) or 'the parts have their materials')
+
+
+if __name__ == '__main__':
+    main()
