@@ -8,6 +8,11 @@ AIRCRAFT = 'albatros-d1'
 
 globals().update(places(AIRCRAFT, exhausts='right'))
 PATCHES = 6
+# The chips along every panel's edge stood as a comb of white glints along the varnished fuselage's top, and the
+# grime's streaks as fans in its sheen: a varnished machine shows a broad, even satin (photos/albatros-d1).
+WEAR = 0.3
+SCRATCHES = 0.4
+GRIME = 0.5
 
 SKINS = {
     'albd2_f': dict(classes=from_surfaces()),
