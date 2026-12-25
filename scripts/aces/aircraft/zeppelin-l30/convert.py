@@ -316,7 +316,8 @@ def bracing(mesh):
         out = np.array((0.0, math.sin(angle), -math.cos(angle)))
         for tip_x, root_x, turn in ((-78, -64, 0.5), (-87, -84, -0.5), (-78, -64, -0.5), (-87, -84, 0.5)):
             a = angle + turn
-            root = np.array((root_x, float(radius(root_x)) * math.sin(a), -float(radius(root_x)) * math.cos(a)))
+            inside = float(radius(root_x)) - 0.25              # within the fabric, which lies inside the girders' circle
+            root = np.array((root_x, inside * math.sin(a), -inside * math.cos(a)))
             cylinder(mesh, 'metal', np.array((tip_x, 0.0, 0.0)) + 12.2 * out, root, 0.04, 4)
 
 
@@ -577,7 +578,7 @@ def paint(rgb, mask, colour, worn):
 
 
 COTTON = (112, 106, 92)     # clear-doped cotton, by day
-DOPE = (21, 21, 22)         # the black dope of the night raiders, dull
+DOPE = (22, 23, 25)         # the black dope of the night raiders, dull
 
 
 def fabric(name, base, strip, finish, shine, gloss):
@@ -593,9 +594,9 @@ def fabric(name, base, strip, finish, shine, gloss):
     xm, ym = col * 10.0, row * 3.13
     ex, ey = np.minimum(xm, 10.0 - xm), np.minimum(ym, 3.13 - ym)
     lacing = smooth(0.09, 0.06, ex)
-    detail = 1.0 if strip < 0 else 0.6
+    detail = 1.0 if strip < 0 else 1.6
     for idx in range(COLS * ROWS):
-        t = (0.93, 0.98, 1.02, 1.07)[idx // 4] * (1 + 0.02 * (RNG.random() - 0.5))
+        t = (0.965, 0.99, 1.01, 1.035)[idx // 4] * (1 + 0.015 * (RNG.random() - 0.5))     # more, and the hull is a quilt
         t = t * (1 + detail * 0.07 * noise((PH, PW), (90, 220)) + 0.02 * noise((PH, PW), (6, 6)))
         t *= 1 - detail * 0.09 * np.clip(noise((PH, PW), (120, 5)) - 0.2, 0, 1) * smooth(0.0, 0.5, ex)       # streaks, round the hull
         for _ in range(int(RNG.integers(0, 3))):                                                     # patches
@@ -679,7 +680,7 @@ def fins_skin(finish, shine, gloss):
                    gloss, finish)
 
 
-PAINT = (58, 63, 68)        # the cars' blue-grey paint, as L 30's own wing car wears it at Brussels
+PAINT = (60, 63, 66)        # the cars' blue-grey paint, as L 30's own wing car wears it at Brussels
 
 
 def cars_skin(finish):
@@ -785,7 +786,7 @@ def main():
         shutil.copyfile(os.path.join(AIRCRAFT, 'rumpler-c4', src), os.path.join(OUT, dst))
 
     fabric('hull', COTTON, -0.16, (1.0, 1.5, 0.8), 36, 90)
-    black = fabric('hull_black', DOPE, 0.05, (1.0, 1.5, 0.6), 14, 110)
+    black = fabric('hull_black', DOPE, 0.22, (1.0, 1.5, 0.6), 14, 110)
     markings_skin(black, (1.0, 1.5, 0.6), 110)
     fins_skin((1.0, 1.5, 0.6), 14, 110)
     cars_skin((1.0, 1.5, 1.0))
