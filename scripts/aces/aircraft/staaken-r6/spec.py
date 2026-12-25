@@ -48,6 +48,10 @@ PLACES = [
 ]
 GUNS = [('nose', lambda mid: mid[0] > 5), ('dorsal', lambda mid: True)]
 
+# 890 square metres of fabric at 48 texels a metre: the wings and the fuselage on sheets of 4096, the tail on 2048.
+SKINS = dict(wings=dict(size=(4096, 4096), margin=12), fuselage=dict(size=(4096, 4096), margin=10),
+             tail=dict(size=(2048, 2048), margin=8))
+
 # The source stands on its wheels and skid: the line from its rear propellers' hubs to its front ones' is this
 # far nose up.
 PITCH = 8.06
