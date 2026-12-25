@@ -40,8 +40,8 @@
   "yawRate": 22,
   "gLimit": 3.5,
   "crashSpeed": 3,
-  // How many Camels' gunfire the aircraft itself takes, never the man in it; not a published figure (its ground is a page that was opened): a welded steel-tube fuselage; crashed examples show wings crumpled and the crew compartment whole (its Wikipedia article); its mass as a square root; a Camel is 1.
-  "robustness": 2.3,
+  // A scale of how much gunfire the aircraft itself takes, never the man in it, on which the Camel is 1.35; not a published figure (its ground is a page that was opened): a welded steel-tube fuselage; crashed examples show wings crumpled and the crew compartment whole (its Wikipedia article); its mass as a square root.
+  "robustness": 2.15,
   "wheels": [2.75, 0, -1.924],
   "skid": [-4.137, 0, -0.914],
   "track": 4.0,

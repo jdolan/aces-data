@@ -32,8 +32,8 @@
   "yawRate": 35,
   "gLimit": 4.5,
   "crashSpeed": 3.5,
-  // How many Camels' gunfire the aircraft itself takes, never the man in it; not a published figure (its ground is a page that was opened): duralumin longerons and spars, a steel-tube tail, lighter and stronger than wood (its Wikipedia article); a Camel is 1.
-  "robustness": 1.5,
+  // A scale of how much gunfire the aircraft itself takes, never the man in it, on which the Camel is 1.35; not a published figure (its ground is a page that was opened): duralumin longerons and spars, a steel-tube tail, lighter and stronger than wood (its Wikipedia article).
+  "robustness": 2.5,
   "wheels": [2.86, 0, -1.65],
   "skid": [-3.83, 0, -0.28],
   "track": 2.1,
