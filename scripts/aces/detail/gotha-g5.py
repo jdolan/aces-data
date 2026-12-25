@@ -19,7 +19,9 @@ SKINS = {
     # of the grime: at the fuselage's strength their paint was all brown blotches. And the skin's paint is hardly
     # chipped: the nacelles are painted sheet and ply, and chips at every edge of their fronts and chins, each
     # with its relief, pocked them like cast concrete.
-    'texture': dict(classes=from_surfaces(*FG), max_uv_span=3.0, wear=0.4,
+    # Not mirrored: the fuselage's top deck is one piece across the centre line, and weathering the same on
+    # both halves showed there as an ink blot's symmetry.
+    'texture': dict(classes=from_surfaces(*FG), max_uv_span=3.0, wear=0.4, mirror=False,
                     regions=[dict(rect=(1980, 2800, 3160, 3580), grime=0.25), dict(rect=(1032, 3600, 1620, 3832), grime=0.25)]),
     'interior': dict(classes=from_surfaces(), positional=False, max_uv_span=3.0),
     'panel': dict(classes=from_surfaces(), positional=False, max_uv_span=3.0),

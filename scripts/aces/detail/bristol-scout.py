@@ -7,14 +7,19 @@ from shared import COAMING, FG, from_surfaces, places
 
 AIRCRAFT = 'bristol-scout'
 
-# half the fleet's oil: on clear dope it read as brown combing under the wings and along the belly
-globals().update(places(AIRCRAFT, rotary=True, oil=0.5))
+# A fifth of the fleet's oil: on clear dope it read as brown combing and pepper under the wings and along the
+# belly, where the photographs of 1264 and A1742 show clean linen.
+globals().update(places(AIRCRAFT, rotary=True, oil=0.2))
 PATCHES = 5
 
 # Its clear dope shows grime that a camouflage hides, over the weathering its paint already draws, and
 # the fleet's wear and grime left it too worn (Jay, 2026-12-21).
-GRIME = 0.6
-WEAR = 0.7
+# Less again (24 Dec): it clouded the linen grey under the wings and the aluminium panels cream.
+GRIME = 0.2
+WEAR = 0.4
+# Its dope's fading and its dirt, halved: with the grime they clouded the upper wing's top unevenly, one side grey.
+FADE = 0.5
+DIRT = 0.3
 
 SKINS = {
     'bristol1': dict(classes=from_surfaces(*FG)),

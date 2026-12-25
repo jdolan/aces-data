@@ -48,6 +48,7 @@ SHEETS = {M + 'bristol1': 'Bristol1.png', M + 'bristol2': 'Bristol2.png', M + 'b
           M + 'cockpitmisc': 'cockpitMisc.png', M + 'lewis3': 'Lewis3.png'}
 SHEET = 0.5                                     # metres to one repeat of the cowl's aluminium
 ROUND = 6 * SHEET / (2 * np.pi)                 # the radius that it is wrapped at: six repeats about the nose
+JOINT, RIVETS, CLEAR = 2.742, (2.765, 2.612), 2.48    # the cowl's lap, its rivet rows and a plain strip, along the nose
 # the cowl's finish: roughness, hardness, specularity. A dark base and a broad highlight, as the Camel's nose has.
 COWL = (0.5, 1.75, 2.0)
 # the linen's finish, as the skin's fabric is drawn
@@ -55,6 +56,7 @@ LINEN = (1.0, 1.0, 1.5)
 WALNUT = (1.0, 1.25, 2.0)                       # the grips' finish
 # the grips and the butts on the guns' sheet, in texels of 2048 from its top left: x0, y0, x1, y1
 GRIPS = ((1385, 335, 1630, 690), (450, 1205, 725, 1545), (1885, 50, 2048, 395), (0, 920, 172, 1270))
+HUB = 0.03                                      # the radius of a wheel's hub cap, drawn at the cover's middle
 TYRE = 0.315                                    # a wheel's cover reaches this far from its axle; the tyre lies beyond
 
 # what each of the source's parts becomes; a part not named here stays on its skin
@@ -62,8 +64,8 @@ KINDS = {
     'engcowl-ext': 'cowl', 'engcowl-int': 'cowl', 'firewall': 'cowl',
     'intakes': 'steel', 'eng-axle': 'steel', 'axle': 'steel', 'propbol': 'steel', 'lewismount': 'steel',
     'L-upailerhorn': 'steel', 'L-lowailerhorn': 'steel', 'R-upailerhorn': 'steel', 'R-lowailerhorn': 'steel',
-    'LG-struts': 'wood', 'cabanes': 'wood', 'R-cabanes': 'wood', 'L-wingstruts': 'wood', 'R-wingstruts': 'wood',
-    'LG-spreader': 'wood', 'tailskid': 'wood', 'L-wingskid': 'wood', 'R-wingskid': 'wood',
+    'LG-struts': 'legs', 'cabanes': 'strut', 'R-cabanes': 'strut', 'L-wingstruts': 'strut', 'R-wingstruts': 'strut',
+    'LG-spreader': 'legs', 'tailskid': 'wood', 'L-wingskid': 'cane', 'R-wingskid': 'cane',
     'leftwheel': 'wheel', 'rightwheel': 'wheel',
     'propeller': 'propeller', 'prophub': 'propeller',
     'lewisMG1': 'gun', 'lewisMG2': 'gun', 'lewisdrum1': 'gun', 'lewisdrum2': 'gun',
@@ -129,7 +131,8 @@ def lay_cowl(places):
     out = []
     for p in places:
         if abs(aeg.facing(p)[X]) > 0.7:
-            out.append(('cowl', [(q[UP] / SHEET, q[ACROSS] / SHEET) for q in p]))
+            # flat faces take the tile's plain strip, clear of the joint and the rivets
+            out.append(('cowl', [((CLEAR + 0.08 * q[UP]) / SHEET, q[ACROSS] / SHEET) for q in p]))
             continue
         phi = np.arctan2(p[:, ACROSS], p[:, UP])
         if np.ptp(phi) > np.pi:
@@ -169,6 +172,49 @@ def lay_propeller(places, uvs):
     return out
 
 
+def lay_edge(places):
+    """The wings' edge strips: on the wheel covers' linen, within a corner of its picture, clear of the hub."""
+    return [(m, [(0.02 + 0.1 * (a % 1), 0.02 + 0.1 * (b % 1)) for a, b in uv])
+            for m, uv in aeg.lay_tile(places, 'linen', 0.6)]
+
+
+def lay_strut(places):
+    """A strut between the wings or of the cabane, each a piece: wrapped once about its own length, which runs up
+    the picture from end to end, so that the picture's two ends are the strut's two sockets."""
+    out = [None] * len(places)
+    for part in aeg.pieces(places):
+        points = np.concatenate([places[i] for i in part])
+        mid = points.mean(0)
+        axis = np.linalg.svd(points - mid, full_matrices=False)[2][0]
+        side = np.cross(axis, (1.0, 0.0, 0.0))
+        side /= np.linalg.norm(side)
+        fore = np.cross(axis, side)
+        along = (points - mid) @ axis
+        lo, hi = along.min(), along.max()
+        for i in part:
+            q = places[i] - mid
+            phi = np.arctan2(q @ side, q @ fore)
+            if np.ptp(phi) > np.pi:
+                phi[phi < 0] += 2 * np.pi
+            out[i] = ('strut', list(zip(phi / (2 * np.pi), (q @ axis - lo) / (hi - lo))))
+    return out
+
+
+def strut():
+    """The struts' picture: varnished spruce, a light honey, its grain up the strut; at each end a socket of black
+    steel, a twentieth of the length, as A1742's and 1264's struts have (a1742-b.jpg, 1264-unionflag-2015.jpg)."""
+    w, h = 256, 2048
+    fibres, figure, broad = noise((h, w), (70, 1.2), 1961), noise((h, w), (220, 8), 1962), noise((h, w), 90, 1963)
+    tone = 1 + 0.06 * fibres + 0.07 * figure + 0.03 * broad
+    colour = np.array((128.0, 82.0, 38.0)) * tone[..., None]
+    shine, gloss, height = 58 * (1 + 0.05 * figure), 195 + 6 * figure, 0.04 * fibres
+    t = ((np.arange(h) + 0.5) / h)[:, None] * np.ones((1, w))
+    steel = np.minimum(t, 1 - t) < 0.05
+    colour[steel] = (np.array((24.0, 24.0, 25.0)) * (1 + 0.04 * broad)[..., None])[steel]
+    shine[steel], gloss[steel], height[steel] = 52, 150, 0
+    write_material(FOLDER, M, 'strut', colour, height, np.dstack((shine,) * 3), gloss, (0.75, 1.25, 3.0))
+
+
 def lay_gun(places, uvs):
     """A gun: its grip and butt, by where the sheet drew them, on walnut; the rest on gun steel."""
     wood = []
@@ -183,25 +229,47 @@ def lay_gun(places, uvs):
     return out
 
 
-def walnut():
-    """Oiled walnut, a tile 20 cm square: a warm brown, as the grip of 1264's gun (1264-newgun-3.jpg), its grain
-    along u."""
+def timber(name, rgb, seed, finish, shine=40, gloss=150):
+    """A tile of wood 20 cm square, its grain along u."""
     size = 256
-    rings, figure = noise((size, size), (1.5, 40), 1921), noise((size, size), (10, 60), 1922)
-    colour = np.array((98.0, 58.0, 30.0)) * (1 + 0.10 * rings + 0.08 * figure)[..., None]
-    write_material(FOLDER, M, 'walnut', colour, 0.06 * rings, np.dstack((40 * (1 + 0.06 * figure),) * 3),
-                   150 + 6 * figure, WALNUT)
+    rings, figure = noise((size, size), (1.5, 40), seed), noise((size, size), (10, 60), seed + 1)
+    colour = np.array(rgb, float) * (1 + 0.10 * rings + 0.08 * figure)[..., None]
+    write_material(FOLDER, M, name, colour, 0.06 * rings, np.dstack((shine * (1 + 0.06 * figure),) * 3),
+                   gloss + 6 * figure, finish)
+
+
+def walnut():
+    """The guns' grips, oiled walnut, a warm brown as the grip of 1264's gun (1264-newgun-1.jpg); the wing skids'
+    cane, a pale cream hoop, and the undercarriage's legs, a redder and darker wood than the struts' (a1742-b.jpg)."""
+    timber('walnut', (98.0, 58.0, 30.0), 1921, WALNUT)
+    timber('cane', (176.0, 158.0, 112.0), 1941, (1.0, 1.0, 1.75), shine=34, gloss=120)
+    timber('ash', (112.0, 56.0, 26.0), 1951, (1.0, 1.25, 2.5), shine=52, gloss=185)
 
 
 def cowl():
     """Bare aluminium, spun and beaten, gone dull out of doors: an even grey with broad soft clouding and a faint
-    drag along the nose, and no relief, since a slope from face to face flecks a round cowl's highlight."""
-    size = 512
-    broad, drag = noise((size, size), 60, 1915), noise((size, size), (2.0, 40), 1916)
-    tone = 1 + 0.035 * broad + 0.012 * drag
-    colour = np.array((84.0, 86.0, 87.0)) * tone[..., None]
-    shine = 70 * (1 + 0.06 * broad + 0.03 * drag)
-    write_material(FOLDER, M, 'cowl', colour, np.zeros((size, size)), np.dstack((shine, shine, shine * 1.02)),
+    drag along the nose, and no relief but its rivets', since a slope from face to face flecks a round cowl's
+    highlight. Along the nose (u) it is drawn once, the cowl being shorter than the tile: the joint where the front
+    bowl laps the rear ring, a row of rivets ahead of it and another at the rear edge, as A1742 has them
+    (a1742-b.jpg). JOINT, RIVETS and CLEAR are where they lie, in metres along the nose."""
+    size = 1024
+    broad, drag = noise((size, size), 120, 1915), noise((size, size), (4.0, 80), 1916)
+    tone = 1 + 0.03 * broad + 0.005 * drag
+    shine = 70 * (1 + 0.05 * broad + 0.012 * drag)
+    height = np.zeros((size, size))
+    y, x = np.mgrid[0:size, 0:size] + 0.5
+    at = lambda metres: (metres / SHEET % 1) * size
+    seam = np.clip(1 - np.abs(x - at(JOINT)) / 1.6, 0, 1)
+    tone *= 1 - 0.45 * seam
+    tone *= 1 - 0.05 * np.clip((x - at(JOINT)) / 6, 0, 1) * np.clip(1 - (x - at(JOINT)) / 40, 0, 1)     # the lap's shade
+    pitch = size / 14.0
+    for row in RIVETS:
+        d = np.hypot(x - at(row), (y % pitch) - pitch / 2) / 3.2
+        head = np.clip(1.25 - d, 0, 1)
+        tone *= 1 + 0.10 * head - 0.22 * np.clip(1 - np.abs(d - 1.15) / 0.35, 0, 1)
+        height += 0.5 * head
+    colour = np.array((92.0, 94.0, 95.0)) * tone[..., None]
+    write_material(FOLDER, M, 'cowl', colour, height, np.dstack((shine, shine, shine * 1.02)),
                    150 + 8 * broad, COWL)
 
 
@@ -213,8 +281,16 @@ def linen():
     radius = np.hypot(x, y) / 0.5
     broad, weave = noise((size, size), 40, 1915), noise((size, size), 0.8, 1916)
     tone = 1 + 0.03 * broad + 0.012 * weave - 0.05 * np.clip((radius - 0.6) / 0.4, 0, 1) ** 2
+    tone *= 1 + 0.04 * np.clip(1 - radius / 0.9, 0, 1)                      # the cover's cone, lighter to its middle
     colour = np.array((196.0, 184.0, 150.0)) * tone[..., None]
-    write_material(FOLDER, M, 'linen', colour, 0.06 * weave, np.full((size, size, 3), 28.0), 60, LINEN)
+    shine, gloss = np.full((size, size), 28.0), np.full((size, size), 60.0)
+    # the hub's cap at the middle, dark steel 6 cm across, and the stitched ring about it (a1742-b.jpg)
+    hub = radius < HUB / 0.3
+    colour[hub] = (np.array((30.0, 30.0, 31.0)) * (1 + 0.04 * broad)[..., None])[hub]
+    shine[hub], gloss[hub] = 55, 150
+    ring = np.clip(1 - np.abs(radius - 1.7 * HUB / 0.3) / 0.012, 0, 1)
+    colour *= (1 - 0.10 * ring)[..., None]
+    write_material(FOLDER, M, 'linen', colour, 0.06 * weave * ~hub, np.dstack((shine,) * 3), gloss, LINEN)
 
 
 def propeller(paths):
@@ -251,6 +327,16 @@ def propeller(paths):
 
 # ---- moving the faces
 
+def smeared(p, uv):
+    """Whether a face of the wings' skin draws its picture stretched thirty to one or more: the strips along the
+    wings' trailing edges, which showed a band of smeared stripes from behind."""
+    e, u = np.array([p[1] - p[0], p[2] - p[0]]).T, np.array([uv[1] - uv[0], uv[2] - uv[0]]).T
+    if abs(np.linalg.det(u)) < 1e-12:
+        return False
+    s = np.linalg.svd(e @ np.linalg.inv(u), compute_uv=False)
+    return s[0] > 30 * max(s[1], 1e-9)
+
+
 def move(path, sheets):
     """Moves one file's faces to the materials that their kinds take; counts them by kind."""
     body, rest = rewood.read_obj(path)
@@ -267,6 +353,8 @@ def move(path, sheets):
             uv = vt[[int(c[1]) - 1 for c in corners]]
             # acround.py has rounded the wheels, so their corners are no longer the source's: all of their file's
             what = 'wheel' if wheels and material == M + 'bristol1' else kind(parts_of(sheets[material], uv), p)
+            if not what and material == M + 'bristol2' and len(p) == 3 and smeared(p, uv):
+                what = 'edge'
             if what:
                 kinds[what].append((k, corners, p, uv))
     if not kinds:
@@ -275,6 +363,9 @@ def move(path, sheets):
     for what, faces in kinds.items():
         places, uvs = [f[2] for f in faces], [f[3] for f in faces]
         laid = {'cowl': lay_cowl, 'wheel': lay_wheel,
+                'edge': lay_edge,
+                'strut': lay_strut,
+                'cane': lambda q: aeg.lay_tile(q, 'cane', 0.2), 'legs': lambda q: aeg.lay_tile(q, 'ash', 0.2),
                 'wood': lambda q: aeg.lay_tile(q, SPRUCE), 'steel': lambda q: aeg.lay_tile(q, CAST),
                 'wires': lambda q: aeg.lay_tile(q, BLUED), 'gun': lambda q: lay_gun(q, uvs),
                 'propeller': lambda q: lay_propeller(q, uvs)}[what](places)
@@ -302,6 +393,7 @@ def main():
     cowl()
     linen()
     walnut()
+    strut()
     # The guns' sheet, lewis3, stays in the folder though no part of the Scout wears it now: the Breguet 14's and
     # the O/400's guns do, by its name.
     propeller([os.path.join(FOLDER, 'propeller.obj'), os.path.join(FOLDER, 'propeller-hub.obj')])
