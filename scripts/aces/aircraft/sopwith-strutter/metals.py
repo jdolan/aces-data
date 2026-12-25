@@ -5,13 +5,13 @@ their own, in the shipped OBJs. Its conversion gave iron, alloy, brass and the g
 struts, wires, tyres and woodwork into the fittings' skin, a few texels to a part: orange planks, white rods.
 
 - the Clerget's nine cylinders: cylinder, dark turned steel unrolled about each, browned by heat toward its head;
-  its crankcase and back plate on the shared casting, its pushrods, rockers, nuts and the airscrew's flanges on the
-  shared gun steel, its induction pipes on the shared copper;
+  its induction pipes on the shared copper;
 - the cowling, inside and out, and its cheeks: cowl, dull sheet aluminium with no relief, wrapped about the engine's axis;
 - the Scarff ring, its plate, posts and bow: the shared gun steel; the Vickers, the Lewis, the crankcase and the
   pushrods: steel, near black and near neutral; the Lewis's grip: gunstock, walnut;
-- the interplane and centre-section struts, the tail skid and the wing-tip skids: the shared spruce, the grain along
-  each; the undercarriage's legs and axle, the struts' sockets and the fittings: paint, a dark grey;
+- the interplane struts, the tail skid and the wing-tip skids: the shared spruce, the grain along each; the
+  centre-section's steel tubes, the undercarriage's legs and axle, the struts' sockets and the fittings: paint, a
+  dark grey;
 - the wires: the shared casting, grey; the tyres: the shared rubber; the wheels' covers: cover, doped fabric in khaki;
 - the cockpits' walls, floors, bulkhead and board: the shared pine, at its scale, the grain along the fuselage;
 - the propeller: a picture from where each texel is on the blade (aircraft/aeg-g4/metals.py), in mahogany.
@@ -85,7 +85,7 @@ def cowl():
     no relief at all, so that no face turns the light against its neighbour."""
     w = h = 512
     broad, brushed = noise((h, w), 60, 1973), noise((h, w), (60, 2.0), 1974)
-    colour = np.array((86.0, 88.0, 88.0)) * (1 + 0.04 * broad + 0.015 * brushed)[..., None]
+    colour = np.array((76.0, 78.0, 78.0)) * (1 + 0.04 * broad + 0.015 * brushed)[..., None]
     shine = 42 * (1 + 0.06 * broad + 0.04 * brushed)
     write_material(FOLDER, M, 'cowl', colour, np.zeros((h, w)), np.dstack((shine,) * 3), 150 + 6 * broad,
                    FINISH['cowl'])
@@ -132,7 +132,7 @@ def mahogany():
     wood = image[..., 0] > image[..., 2] * 1.25               # not the boss's steel
     soft = np.dstack([ndimage.gaussian_filter(image[..., k], 14) for k in range(3)])
     image[wood] = (0.15 * image + 0.85 * soft)[wood]          # the plies nearer one another, or they read as stripes
-    image[wood] = np.clip(image[wood] * np.array((1.08, 1.0, 0.95)), 0, 255)
+    image[wood] = np.clip(image[wood] * np.array((1.2, 1.05, 0.95)), 0, 255)
     Image.fromarray(image.round().astype(np.uint8)).save(path, quality=92)
 
 
@@ -271,7 +271,9 @@ def lay_fittings(places, colours):
         points = np.concatenate(some)
         low, high = points.min(0), points.max(0)
         what = kind(np.median(colours[part], axis=0))
-        if what in ('strut', 'cabane', 'skid'):
+        if what == 'cabane':
+            laid = tiled(some, 'paint')                 # steel tube, painted dark: the RAF Museum's, Le Bourget's
+        elif what in ('strut', 'skid'):
             laid = along(some, SPRUCE, rng)
         elif what == 'interior':
             laid = boards(some, PINE, rng, ACROSS if (high - low)[X] < 0.05 else X)
