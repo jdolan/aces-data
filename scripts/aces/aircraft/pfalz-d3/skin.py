@@ -494,14 +494,60 @@ def paint_panel():
     Image.fromarray(np.clip(out, 0, 255).astype(np.uint8)).save(path, quality=92)
 
 
-def paint_cowl():
-    n = 512
-    cloud = noise((n, n), 90, 1930).astype(np.float32)
-    colour = np.empty((n, n, 3), np.float32)
-    colour[:] = np.array((86, 88, 88), np.float32)
+COWL = M + 'cowl'
+CW, CH, CROWS = 1024, 512, 384          # the cowl's sheet: its shell rolled out in the top rows, plain sheet below
+COWL_FROM, COWL_LONG, COWL_AXIS = 1.05, 2.4, 0.2
+COWL_JOINTS = (1.95, 2.62)              # the panels' joints, round the nose
+COWL_LINES = (0.0, 0.52, 1.0)           # and along it, as parts of the half turn from the top: the hinge, the side, the keel
+
+
+def lay_cowl(obj):
+    """The nose's shell on a sheet of its own, rolled out about its axis (both sides share it), so that its panels'
+    joints and their fasteners can be drawn where they are: on a repeating tile each would come again as a grid. The
+    small sheet parts take the plain strip below."""
+    faces = obj.groups.get(COWL, [])
+    out = []
+    for group in o400.components(obj, faces):
+        shell = len(group) > 200
+        for face in group:
+            uv = []
+            for v, _, n in face:
+                p = obj.p[v - 1]
+                if shell:
+                    turn = np.arctan2(abs(p[2]), p[1] - COWL_AXIS) / np.pi
+                    xy = ((p[0] - COWL_FROM) / COWL_LONG * CW, turn * CROWS)
+                else:
+                    xy = (CW * (0.1 + 0.8 * (p[0] % 0.2) / 0.2), CROWS + 24 + (CH - CROWS - 48) * (p[1] % 0.2) / 0.2)
+                uv.append((v, obj.texture((round(xy[0] / CW, 6), round(1 - xy[1] / CH, 6))), n))
+            out.append(uv)
+    obj.groups[COWL] = out
+
+
+def paint_cowl(name='cowl', paint=(86, 88, 88)):
+    cloud = noise((CH, CW), 90, 1930).astype(np.float32)
+    colour = np.empty((CH, CW, 3), np.float32)
+    colour[:] = np.array(paint, np.float32)
     colour *= (1 + 0.025 * cloud)[..., None]
-    write_material(FOLDER, M, 'cowl', colour, np.zeros((n, n), np.float32), np.dstack((np.full((n, n), 36.0),) * 3),
-                   np.full((n, n), 110.0), (1.0, 1.3, 1.5))
+    height = np.zeros((CH, CW), np.float32)
+    ys, xs = np.mgrid[0:CROWS, 0:CW]
+    x = COWL_FROM + (xs + 0.5) / CW * COWL_LONG
+    turn = (ys + 0.5) / CROWS
+    round_m = turn * np.pi * 0.4                                  # metres round the shell, near enough
+    groove = np.zeros((CROWS, CW), np.float32)
+    stud = np.zeros((CROWS, CW), np.float32)
+    for at in COWL_JOINTS:
+        groove = np.maximum(groove, ridge(np.abs(x - at), 0.003))
+        for side in (-0.02, 0.02):
+            stud = np.maximum(stud, ridge(np.hypot(x - at - side, (round_m + 0.06) % 0.12 - 0.06), 0.006))
+    for line in COWL_LINES:
+        d = np.abs(turn - line) * np.pi * 0.4
+        groove = np.maximum(groove, ridge(d, 0.003))
+        stud = np.maximum(stud, ridge(np.hypot((x + 0.06) % 0.12 - 0.06, d - 0.02), 0.006))
+    area = (slice(0, CROWS), slice(0, CW))
+    colour[area] *= (1 - 0.18 * groove + 0.10 * stud)[..., None]
+    height[area] = -0.5 * groove + 0.5 * stud
+    write_material(FOLDER, M, name, colour, height, np.dstack((np.full((CH, CW), 36.0),) * 3),
+                   np.full((CH, CW), 110.0), (1.0, 1.3, 1.5))
 
 
 def paint_exhaust():
@@ -545,6 +591,8 @@ def main():
         moved = lay_out(obj, name, section)
         if name == 'propeller.obj':
             lay_propeller(obj)
+        if name == 'pfalz-d3.obj':
+            lay_cowl(obj)
         obj.groups = {k: v for k, v in obj.groups.items() if v}
         obj.write()
         if moved:
