@@ -48,10 +48,10 @@
    "wood": 0.1888
   },
   "default": {
-   "gloss_median": 44.3,
-   "spec_mean": 0.175
+   "gloss_median": 42.7,
+   "spec_mean": 0.17
   },
-  "specularity": 2.75
+  "specularity": 2.5
  },
  "fuselage": {
   "classes": {
@@ -80,8 +80,8 @@
    "linen": 0.1164
   },
   "default": {
-   "gloss_median": 90.8,
-   "spec_mean": 0.325
+   "gloss_median": 54.9,
+   "spec_mean": 0.289
   },
   "specularity": 3.25
  },
