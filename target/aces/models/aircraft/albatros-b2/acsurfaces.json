@@ -35,6 +35,11 @@
    "roughness": 2,
    "specularity": 2.0
   },
+  "exhaust": {
+   "hardness": 0.35,
+   "roughness": 0.5,
+   "specularity": 1.0
+  },
   "fuelselector": {
    "hardness": 2.0,
    "roughness": 2,
@@ -54,6 +59,11 @@
    "hardness": 3.0,
    "roughness": 2,
    "specularity": 6.0
+  },
+  "legs": {
+   "hardness": 1.0,
+   "roughness": 1.0,
+   "specularity": 1.0
   },
   "panel": {
    "hardness": 2.0,
@@ -185,8 +195,8 @@
     "ribbed": {
      "spec_mean": 0.18,
      "texels": 5568044,
-     "tilt_mean": 5.95,
-     "tilt_p95": 15.97
+     "tilt_mean": 3.51,
+     "tilt_p95": 8.49
     }
    },
    "diffuse": {
