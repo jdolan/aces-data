@@ -96,7 +96,7 @@ Mended, where the FBX has the aircraft wrong (convert.py's constants say which n
   each other and showed the inside.
 
 The wheels of halberstadt-d3 are lifted out of halberstadt-d3.obj, by scripts/aces/acwheels.py, into
-OBJs of their own: wheels (1270 triangles, radius 0.37308 m); wheels-2 (1270 triangles, radius
+OBJs of their own: wheels (1318 triangles, radius 0.37308 m); wheels-2 (1318 triangles, radius
 0.37308 m). They are the tyres, which are found as the meshes that are flat round discs with their
 axle along y, down at the airframe's lowest point, and what lies within each tyre's own cylinder:
 the spokes, the covers and the hub. The axle between the wheels, its fairing, the legs and the
@@ -108,8 +108,8 @@ proves it, face for face, before it writes either. Run in the data's checkout, w
 after acparts.py:
     python3 $Q/scripts/aces/acwheels.py WORK halberstadt-d3
 
-The wheels of halberstadt-d3 are rounded by scripts/aces/acround.py: wheels, 2 meshes of 24 sides to
-48 (1270 triangles to 5080); wheels-2, 2 meshes of 24 sides to 48 (1270 triangles to 5080). Each
+The wheels of halberstadt-d3 are rounded by scripts/aces/acround.py: wheels, 3 meshes of 24 sides to
+48 (1318 triangles to 5272); wheels-2, 3 meshes of 24 sides to 48 (1318 triangles to 5272). Each
 round mesh, a tyre, a cover or a hub, that had fewer than 32 sides, the Fokker D.VII's, has each
 triangle cut into smaller ones, with the new corners on the round surface the old ones lie on; the
 old corners are where they were, so each keeps its profile, and only the chords between its sides

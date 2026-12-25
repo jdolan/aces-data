@@ -20,9 +20,9 @@ def plain(cls):
 
 
 SKINS = {
-    'wings': dict(classes=from_surfaces(), wear=0.12, scratches=0.08),     # clean, dull fabric, as the museum's (photographs)
+    'wings': dict(classes=from_surfaces(), wear=0.0, scratches=0.0),      # clean, dull fabric, as the museum's: wear and scratches read as pale streaks on lozenge
     'fuselage': dict(classes=from_surfaces(metal='paint')),
-    'tail': dict(classes=from_surfaces(), wear=0.12, scratches=0.08),
+    'tail': dict(classes=from_surfaces(), wear=0.0, scratches=0.0),
     'fittings': dict(classes=from_surfaces(strut='paint'), wear=0.0, scratches=0.0),    # the museum's struts are clean paint
     'propeller': dict(classes=from_surfaces()),
     'dials': dict(classes=['gauge'], positional=False),

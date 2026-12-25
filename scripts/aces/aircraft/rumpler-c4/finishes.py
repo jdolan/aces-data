@@ -39,6 +39,7 @@ X, UP, ACROSS = aeg.X, aeg.UP, aeg.ACROSS
 pieces, facing, about, box, lay_tile = aeg.pieces, aeg.facing, aeg.about, aeg.box, aeg.lay_tile
 COPPER, ENAMEL, STEEL, GUNSTEEL, RADIATOR = ('materials/copper', 'materials/enamel', 'materials/steel',
                                              aeg.BLUED, 'materials/radiator')
+COWL_PAINT = (76.0, 78.0, 62.0)          # the nose's dull olive-grey, as lozenge.py's and the museum's (photographs)
 COWL_FINISH = (1.0, 1.75, 2.25)         # painted sheet metal: roughness, hardness, specularity
 COWL_SIZE = (4096, 1344)                # the fuselage skin's metal band, at its own density (the band is 4096 x 1320)
 BAND_TOP = 2776                         # where that band starts in the fuselage's 4096 rows
@@ -206,7 +207,7 @@ def cowl(faces):
     pos, nrm, got = raster(COWL_SIZE, uvs, [p for p, _ in faces])
     old = np.array(Image.open(os.path.join(CLEAN, 'fuselage.jpg')).convert('RGB')).astype(float)[BAND_TOP:]
     covered = got[:old.shape[0]]
-    base = old[covered].mean(0) * 0.8 if covered.any() else np.array((100.0, 56.0, 40.0))
+    base = np.array(COWL_PAINT)
     x = pos[..., X]
     phi = np.arctan2(pos[..., ACROSS], pos[..., UP])                # 0 on top, +-pi underneath, +-pi/2 each side
     r = np.maximum(np.hypot(pos[..., UP], pos[..., ACROSS]), 0.05)
@@ -284,13 +285,13 @@ STRUT_PAINT = (74.0, 78.0, 66.0)    # the museum's dull grey-green, far darker t
 
 
 def strut():
-    """A strut's picture: dull olive-grey paint over wood, the grain along it showing faintly through the coat."""
+    """A strut's picture: dull olive-grey paint over wood, one smooth coat, the grain along it only a faint relief."""
     h, w = 512, 1024
     broad = noise((h, w), 30, 2941)
     fibres = noise((h, w), (1.2, 40), 2942)             # long along u, a texel or so across: the grain, faint
     rings = noise((h, w), (7, 60), 2943)
-    colour = np.array(STRUT_PAINT) * (1 + 0.05 * broad + 0.045 * fibres + 0.03 * rings)[..., None]
-    height = 0.5 * fibres + 0.4 * rings
+    colour = np.array(STRUT_PAINT) * (1 + 0.03 * broad)[..., None]      # one smooth coat: no speckle of grain in it
+    height = 0.2 * fibres + 0.15 * rings
     shine = 46 * (1 + 0.1 * broad)
     write_material(FOLDER, M, 'strut', colour, height, np.dstack((shine,) * 3), 165.0 + 10 * broad, STRUT_FINISH)
 
@@ -476,7 +477,8 @@ def main():
             count('hub', aeg.move(path, 'fuselage', lay_hub))
         else:
             count('cowl', move_cowl(path, cowl_uvs))
-    for name in ('iron', 'alloy', 'exhaust', 'parabellum', 'brass'):
+    # parabellum stays: the Zeppelin L 30's gun.obj wears aircraft/rumpler-c4/parabellum
+    for name in ('iron', 'alloy', 'exhaust', 'brass'):
         for file in glob.glob(os.path.join(FOLDER, name + '.*')) + glob.glob(os.path.join(FOLDER, name + '_*')):
             os.remove(file)
     print(', '.join('%d %s faces' % (n, k) for k, n in total.items()) if any(total.values())
