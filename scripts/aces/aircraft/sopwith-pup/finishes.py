@@ -233,7 +233,7 @@ def lay_fuselage(places, uvs, clean):
         rgb = clean[min(size - 1, int((1 - v) * size)), min(size - 1, int(u * size))]
         p = places[i]
         middle = p.mean(0)
-        top = middle[UP] > 0.5 or (middle[UP] > floor and rgb.max() < 135)
+        top = middle[UP] > 0.47 or (middle[UP] > floor and rgb.max() < 135)
         if top and x1 <= middle[X] < 1.8:
             mine.append(i)
         elif top and x0 < middle[X] < x1:
@@ -347,11 +347,16 @@ def lay_tail(places, uvs):
 
 def lay_airframe(places, uvs):
     """The airframe's fittings outside the cockpit: the axle's spreader, under the fuselage, on the casting, and
-    the airscrew's boss and the windscreen's frame on gun steel. The cockpit's own stay on their skin."""
+    the airscrew's boss and the windscreen's frame on gun steel; the centre section's bare ribs and spars on
+    spruce; the instrument board and its bulkhead on plywood. The rest of the cockpit stays on its skin."""
     out = [None] * len(places)
-    for part in aeg.pieces(places):
+    for k, part in enumerate(aeg.pieces(places)):
         middle, size = sized(places, part)
-        if middle[UP] < -0.9:
+        if middle[UP] > 1.0 and len(part) <= 120 and size.max() > 0.4:
+            # the centre section's bare ribs and spars, over the pilot's head: spruce, the grain along each
+            for i, laid in zip(part, lay_wood([places[i] for i in part], k)):
+                out[i] = laid
+        elif middle[UP] < -0.9:
             tiled(places, part, CAST, out)
         elif middle[X] > 2.8:
             tiled(places, part, BLUED, out)
