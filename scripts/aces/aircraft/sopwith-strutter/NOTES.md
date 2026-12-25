@@ -40,4 +40,4 @@ Default serial A.8226 stays. `.mat` values come from the recipes, none saved by 
 
 **Outside the repository:** the source model `~/Coding/aces-sources/sopwith-strutter/sopwith_1_12_strutter.glb`
 (spec.SOURCE, under ACES_SOURCES); photographs and `sources.md` in `~/Coding/aces-sources/photos/sopwith-strutter/`
-(36, read by no script). `metals.py` imports `scripts/aces/aircraft/aeg-g4/metals.py`: a change there changes this.
+(36, read by no script). `metals.py` imports `scripts/aces/acpainters.py`: a change there changes this.

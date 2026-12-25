@@ -12,7 +12,7 @@
   acbreak, acsurfaces build, acdetail, acsurfaces mats, `finishes.py` (splits the materials, paints the airscrew, lowers
   the Aldis, and moves the board onto `board.py`'s picture), acocclusion. Don't run cowl.py or finishes.py out of that
   order; finishes.py alone, run again, changes nothing. The second rebuild that proves sameness has not been run.
-- **The AEG's painter:** finishes.py borrows the AEG G.IV's laying (`aeg-g4/metals.py`: `move`, `lay_tile`, `pieces`,
+- **The shared painters:** finishes.py takes its laying from `acpainters.py` (`move`, `lay_tile`, `pieces`,
   `box`, `raster`, `faces_of`, `skid`), and a change there still changes the Snipe. It paints the airscrew with its own
   `propeller()`, in the dark walnut and ash (WALNUT, ASH) that the AEG's gave before it changed on 24 December.
 - **Left to do**, worst first:

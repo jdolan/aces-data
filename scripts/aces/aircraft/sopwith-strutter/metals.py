@@ -14,7 +14,7 @@ struts, wires, tyres and woodwork into the fittings' skin, a few texels to a par
   dark grey;
 - the wires: the shared casting, grey; the tyres: tyre, a near-black rubber; the wheels' covers: cover, doped fabric in khaki;
 - the cockpits' walls, floors, bulkhead and board: cabin, dark varnished ply, at the pine's scale, the grain along the fuselage;
-- the propeller: a picture from where each texel is on the blade (aircraft/aeg-g4/metals.py), in mahogany.
+- the propeller: a picture from where each texel is on the blade (acpainters.py), in mahogany.
 
     metals.py
 
@@ -33,15 +33,15 @@ sys.path.insert(0, SCRIPTS)
 from acmaps import noise, write_material
 from materials import emptied
 
-spec = importlib.util.spec_from_file_location('aeg_metals', os.path.join(SCRIPTS, 'aircraft', 'aeg-g4', 'metals.py'))
-aeg = importlib.util.module_from_spec(spec)
-spec.loader.exec_module(aeg)
+spec = importlib.util.spec_from_file_location('acpainters', os.path.join(SCRIPTS, 'acpainters.py'))
+painters = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(painters)
 
 ROOT = os.path.normpath(os.path.join(SCRIPTS, '..', '..'))
 FOLDER = os.path.join(ROOT, 'target', 'aces', 'models', 'aircraft', 'sopwith-strutter')
 CLEAN = os.path.join(ROOT, 'src', 'aces', 'aircraft', 'sopwith-strutter')
 M = 'aircraft/sopwith-strutter/'
-aeg.FOLDER, aeg.M = FOLDER, M                   # its propeller's picture, written here
+painters.FOLDER, painters.M = FOLDER, M                   # its propeller's picture, written here
 X, UP, ACROSS = 0, 1, 2                         # an OBJ's axes: toward the nose, up, toward a wing
 GUN = 64.0                                      # a gunner's gun is at 64 to the metre (acweapon.py)
 BLUED, CAST, BRASS, RUBBER = 'materials/gunsteel', 'materials/casting', 'materials/brass', 'materials/rubber'
@@ -51,6 +51,8 @@ AXIS = 0.05                                     # the engine's axis, above the O
 SHEET = 0.5                                     # metres to one repeat of the cowl's aluminium
 
 # Each material's roughness, hardness and specularity. surfaces/sopwith-strutter.py holds the same.
+WOODS = ((72.0, 39.0, 15.0), (78.0, 43.0, 17.0))        # the airscrew's plies as they are first painted, before mahogany()
+STOCK = ((29.0, 17.0, 10.0), (18.0, 10.0, 6.0))         # the guns' walnut
 FINISH = {'cylinder': (1.0, 1.5, 2.0), 'cowl': (0.5, 1.25, 2.0), 'cover': (1.0, 1.0, 1.25),
           'propeller': (0.75, 1.0, 3.0), 'steel': (0.7, 1.0, 1.5), 'paint': (1.0, 1.0, 1.25),
           'tyre': (1.0, 0.6, 1.0), 'cabin': (1.0, 1.0, 1.5),
@@ -71,7 +73,7 @@ def cylinder():
     """A Clerget's cylinder unrolled, once about it across and from its foot to its head up: steel turned all over,
     dark with oil, browned by heat toward the head. Its fins are the model's own, so the picture has no relief."""
     w = h = 256
-    u, v = aeg.grid(w, h)
+    u, v = painters.grid(w, h)
     broad, turned = noise((h, w), 30, 1971), noise((h, w), (1.5, 50), 1972)
     heat = np.clip((v - 0.45) / 0.5, 0, 1)[..., None]
     colour = np.array((40.0, 40.0, 41.0)) * (1 - heat) + np.array((46.0, 40.0, 35.0)) * heat
@@ -146,7 +148,7 @@ def tyre():
 
 
 def mahogany():
-    """The propeller's wood, redder: aeg.propeller() paints the AEG's walnut and ash, and a Sopwith's airscrew is
+    """The propeller's wood, redder: painters.propeller() paints the walnut and ash of WOODS, and a Sopwith's airscrew is
     mahogany, its plies close in colour."""
     path = os.path.join(FOLDER, 'propeller.jpg')
     image = np.asarray(Image.open(path).convert('RGB')).astype(float)
@@ -161,7 +163,7 @@ def mahogany():
 # ---- laying faces
 
 def tiled(some, material, tile=None):
-    return aeg.lay_tile(some, material, tile)
+    return painters.lay_tile(some, material, tile)
 
 
 def along(part, material, rng):
@@ -176,11 +178,11 @@ def along(part, material, rng):
     out = []
     for p in part:
         q = p - middle
-        if abs(aeg.facing(p) @ axes[0]) > 0.8:
+        if abs(painters.facing(p) @ axes[0]) > 0.8:
             out.append((material, [(start[0] + a / WOOD, start[1] + b / WOOD) for a, b in zip(q @ axes[1], q @ axes[2])]))
         else:
             out.append((material, list(zip(start[0] + q @ axes[0] / WOOD,
-                                           start[1] + aeg.about(q, axes[1], axes[2]) * 2 * np.pi * radius / WOOD))))
+                                           start[1] + painters.about(q, axes[1], axes[2]) * 2 * np.pi * radius / WOOD))))
     return out
 
 
@@ -190,7 +192,7 @@ def boards(part, material, rng, grain=X):
     start = rng.uniform(0, 1, 2)
     out = []
     for p in part:
-        a, b = [i for i in range(3) if i != int(np.argmax(np.abs(aeg.facing(p))))]
+        a, b = [i for i in range(3) if i != int(np.argmax(np.abs(painters.facing(p))))]
         if b == grain:
             a, b = b, a
         out.append((material, [(start[0] + q[a] / WOOD, start[1] + q[b] / WOOD) for q in p]))
@@ -200,7 +202,7 @@ def boards(part, material, rng, grain=X):
 def each(places, lay):
     """Lays the faces piece by piece: lay(the piece's faces, their points, its lowest and highest corners)."""
     out = [None] * len(places)
-    for part in aeg.pieces(places):
+    for part in painters.pieces(places):
         some = [places[i] for i in part]
         points = np.concatenate(some)
         laid = lay(some, points, points.min(0), points.max(0))
@@ -223,7 +225,7 @@ def lay_iron(places, colours):
             laid = []
             for p in some:
                 q = p - middle
-                laid.append(('cylinder', list(zip(aeg.about(q, np.eye(3)[X], side) + 0.5,
+                laid.append(('cylinder', list(zip(painters.about(q, np.eye(3)[X], side) + 0.5,
                                                   ((p - (0, AXIS, 0)) @ out_ - reach.min()) / np.ptp(reach)))))
             return laid
         return tiled(some, 'steel')
@@ -236,10 +238,10 @@ def wrapped(some):
     laid = []
     for p in some:
         q = p - (0, AXIS, 0)
-        if abs(aeg.facing(p)[X]) > 0.8:
+        if abs(painters.facing(p)[X]) > 0.8:
             laid.append(('cowl', [(a[UP] / SHEET, a[ACROSS] / SHEET) for a in q]))
         else:
-            laid.append(('cowl', list(zip(aeg.about(q, np.eye(3)[UP], np.eye(3)[ACROSS]) * turns, q[:, X] / SHEET))))
+            laid.append(('cowl', list(zip(painters.about(q, np.eye(3)[UP], np.eye(3)[ACROSS]) * turns, q[:, X] / SHEET))))
     return laid
 
 
@@ -288,7 +290,7 @@ def lay_fittings(places, colours):
     """The fittings, each piece by the clean skin's colour under it. The coamings and cushions stay, in leather."""
     rng = np.random.default_rng(1916)
     out = [None] * len(places)
-    for part in aeg.pieces(places):
+    for part in painters.pieces(places):
         some = [places[i] for i in part]
         points = np.concatenate(some)
         low, high = points.min(0), points.max(0)
@@ -375,10 +377,11 @@ def main():
         total['fittings'] += move(path, 'fuselage', lay_cowl)
         if os.path.basename(path).startswith('wheels'):         # the covers' outer faces, in a squadron's red and white
             total['fittings'] += move(path, 'fuselage', lay_covers)
-    aeg.FINISH = dict(aeg.FINISH, propeller=FINISH['propeller'], gunstock=FINISH['gunstock'])
-    for picture in (cylinder, cowl, cover, steel, paint, tyre, cabin, aeg.gunstock):
+    painters.FINISH = dict(painters.FINISH, propeller=FINISH['propeller'], gunstock=FINISH['gunstock'])
+    for picture in (cylinder, cowl, cover, steel, paint, tyre, cabin):
         picture()
-    aeg.propeller([p for p in paths if os.path.basename(p).startswith('propeller')])
+    painters.gunstock(STOCK)
+    painters.propeller([p for p in paths if os.path.basename(p).startswith('propeller')], WOODS)
     mahogany()
     for name in FLAT:
         for file in glob.glob(os.path.join(FOLDER, name + '.*')) + glob.glob(os.path.join(FOLDER, name + '_*')):

@@ -12,7 +12,7 @@ wheels from one disc with its tyre, and the engine's metal panels from the fusel
 - the wires (cables) and the windscreen's frame: the shared gun steel; the axle: the shared casting;
 - the undercarriage's legs: legs, a plain tile of the nose's paint;
 - the tyres: the shared rubber; the wheels' covers: linen, a tile of this aircraft's own, plain doped fabric;
-- the propeller: propeller, a picture from where each texel is on the blade, laminated (aircraft/aeg-g4/metals.py),
+- the propeller: propeller, a picture from where each texel is on the blade, laminated, painted here,
   and the boss in the radiator's middle: the shared gun steel (the casting's mottle read as stone on it).
 
     finishes.py
@@ -32,13 +32,13 @@ import acgunmetal, acsurfaces, rewood
 from acmaps import noise, write_material
 from PIL import Image
 
-spec = importlib.util.spec_from_file_location('aeg_metals', os.path.join(SCRIPTS, 'aircraft', 'aeg-g4', 'metals.py'))
-aeg = importlib.util.module_from_spec(spec)
-spec.loader.exec_module(aeg)
+spec = importlib.util.spec_from_file_location('acpainters', os.path.join(SCRIPTS, 'acpainters.py'))
+painters = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(painters)
 
 FOLDER = os.path.normpath(os.path.join(SCRIPTS, '..', '..', 'target', 'aces', 'models', 'aircraft', 'spad-s7'))
 M = 'aircraft/spad-s7/'
-aeg.FOLDER, aeg.M = FOLDER, M                   # its propeller's picture, written here
+painters.FOLDER, painters.M = FOLDER, M                   # its propeller's picture, written here
 SKIN = M + 'texture'
 X, UP, ACROSS = 0, 1, 2                         # an OBJ's axes: toward the nose, up, toward a wing
 CAST, BLUED, RUBBER = 'materials/casting', 'materials/gunsteel', 'materials/rubber'
@@ -112,7 +112,7 @@ def lay_wheel(places):
             out[i] = ('linen', [((q[X] - axle[X]) / 0.6 + 0.5, (q[UP] - axle[UP]) / 0.6 + 0.5) for q in p])
         else:
             tyre.append(i)
-    for i, laid in zip(tyre, aeg.lay_tile([places[i] for i in tyre], RUBBER)):
+    for i, laid in zip(tyre, painters.lay_tile([places[i] for i in tyre], RUBBER)):
         out[i] = laid
     return out
 
@@ -166,13 +166,13 @@ PLY = 0.02                                      # the propeller's plies, in metr
 
 
 def propeller(paths):
-    # a copy of aeg-g4/metals.py as it was on 24 Dec before its woods changed: the SPAD keeps these (varnish() lightens them)
+    # a copy of the AEG G.IV's painter as it was on 24 Dec before its woods changed: the SPAD keeps these (varnish() lightens them)
     """Paints the propellers' texture: each file's faces lie about its hub, the airscrew's axis along x."""
     size = 2048
-    faces = [f for path in paths for f in aeg.faces_of(path, 'propeller')]
+    faces = [f for path in paths for f in painters.faces_of(path, 'propeller')]
     if not faces:
         return
-    pos, nrm = aeg.raster(size, [uv for _, uv in faces], [p for p, _ in faces])
+    pos, nrm = painters.raster(size, [uv for _, uv in faces], [p for p, _ in faces])
     flat = np.concatenate([p for p, _ in faces])[:, (UP, ACROSS)]
     blade = np.linalg.svd(flat - flat.mean(0), full_matrices=False)[2][0]      # the blades' line, in the disc
     along = pos[..., UP] * blade[0] + pos[..., ACROSS] * blade[1]
@@ -209,7 +209,7 @@ def propeller(paths):
         nut = plate & (d < 1)
         colour[plate & (d >= 1) & (d < 1.4)] *= 0.55
         colour[nut] = (64.0, 63.0, 60.0)
-        height[nut] = 3 * (0.4 + aeg.bump(d[nut]))
+        height[nut] = 3 * (0.4 + painters.bump(d[nut]))
     bore = plate & (radius < 0.028)
     colour[bore] = (24.0, 24.0, 25.0)
     shine[bore] = 40
@@ -276,11 +276,11 @@ def move(path, at):
                 gone.add(k)
             continue
         laid = {'wheel': lay_wheel,
-                'axle': lambda q: [(M + 'legs', uv) for _, uv in aeg.lay_tile(q, CAST, (PIPE, PIPE))],       # the fairing, painted as the legs
-                'boss': lambda q: aeg.lay_tile(q, BLUED),
-                'legs': lambda q: [(M + 'legs', uv) for _, uv in aeg.lay_tile(q, CAST, (PIPE, PIPE))],
-                'wires': lambda q: [(M + 'wire', uv) for _, uv in aeg.lay_tile(q, CAST, (PIPE, PIPE))], 'gun': lambda q: aeg.lay_tile(q, BLUED),
-                'exhaust': lambda q: [(M + 'exhaust', uv) for _, uv in aeg.lay_tile(q, CAST, (PIPE, PIPE))],
+                'axle': lambda q: [(M + 'legs', uv) for _, uv in painters.lay_tile(q, CAST, (PIPE, PIPE))],       # the fairing, painted as the legs
+                'boss': lambda q: painters.lay_tile(q, BLUED),
+                'legs': lambda q: [(M + 'legs', uv) for _, uv in painters.lay_tile(q, CAST, (PIPE, PIPE))],
+                'wires': lambda q: [(M + 'wire', uv) for _, uv in painters.lay_tile(q, CAST, (PIPE, PIPE))], 'gun': lambda q: painters.lay_tile(q, BLUED),
+                'exhaust': lambda q: [(M + 'exhaust', uv) for _, uv in painters.lay_tile(q, CAST, (PIPE, PIPE))],
                 'propeller': lambda q: lay_propeller(uvs)}[what](places)
         for (k, corners, _, _), (target, uv) in zip(faces, laid):
             for c, one in zip(corners, uv):

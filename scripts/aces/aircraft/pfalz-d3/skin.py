@@ -39,7 +39,7 @@ def borrowed(name, *path):
 
 
 gotha = borrowed('gotha_repaint', 'gotha-g5', 'repaint.py')      # its cross patee
-aeg = borrowed('aeg_metals', 'aeg-g4', 'metals.py')              # its raster, for the propeller's laminated wood
+painters = borrowed('acpainters', '..', 'acpainters.py')              # its raster, for the propeller's laminated wood
 ridge = o400.wartime.ridge
 
 WINGS, HULL = M + 'wings', M + 'hull'
@@ -438,14 +438,14 @@ def lay_propeller(obj):
 def paint_propeller():
     """The propeller in laminated wood, walnut and ash plies in a warm brown, with a steel boss: the AEG's method, from
     where each texel lies on the model. The plies lie across the shaft, so they show as contours on the twisted faces."""
-    aeg.M = M
-    faces = aeg.faces_of(os.path.join(FOLDER, 'propeller.obj'), 'propeller')
+    painters.M = M
+    faces = painters.faces_of(os.path.join(FOLDER, 'propeller.obj'), 'propeller')
     if not faces:
         return
     # the AEG's raster is square: lay the sheet in the bottom quarter of one, and cut it out
-    pos, nrm = aeg.raster(PW, [uv * (1, PH / PW) for _, uv in faces], [p for p, _ in faces])
+    pos, nrm = painters.raster(PW, [uv * (1, PH / PW) for _, uv in faces], [p for p, _ in faces])
     pos, nrm = pos[PW - PH:], nrm[PW - PH:]
-    X, UP, ACROSS = aeg.X, aeg.UP, aeg.ACROSS
+    X, UP, ACROSS = painters.X, painters.UP, painters.ACROSS
     along, chord = pos[..., UP], pos[..., ACROSS]
     radius = np.hypot(along, chord)
     tile = 1024
@@ -472,7 +472,7 @@ def paint_propeller():
         nut = plate & (d < 1)
         colour[plate & (d >= 1) & (d < 1.4)] *= 0.55
         colour[nut] = (78.0, 77.0, 74.0)
-        height[nut] = 3 * (0.4 + aeg.bump(d[nut]))
+        height[nut] = 3 * (0.4 + painters.bump(d[nut]))
     colour[plate & (radius < 0.028)] = (28.0, 28.0, 29.0)
     write_material(FOLDER, M, 'propeller', colour, height, np.dstack((shine,) * 3), gloss, (3.0, 1.0, 1.5))
     if os.path.exists(os.path.join(FOLDER, 'propeller.png')):

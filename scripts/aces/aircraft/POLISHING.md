@@ -113,8 +113,9 @@ photograph, leave the fleet's defaults.
 - `acgunmetal.py` appends `vt` lines and reads `gun.jpg` (keep it). `acweapon.py` fails on a second run without a fresh
   conversion. `acborrow.py` finds its Spandaus by material, so moving them off it makes a second pair.
   `acround.py` with no name does every model: pass one, and `--dry-run`.
-- **Borrow helpers, not painters.** A function that holds colours (a propeller's woods) changes every borrower's next
-  rebuild. Keep painters in your own folder or pass your colours in. Before reporting, `git diff --stat main`.
+- **A function that holds colours changes every caller's next rebuild.** `../acpainters.py`'s wood and dope painters
+  take the colours as arguments: name yours in your own script. Its metals, and any change to how a painter draws,
+  reach every caller. Never borrow a painter from another aircraft's folder. Before reporting, `git diff --stat main`.
 - **Before deleting a material's files**, `grep -rl 'usemtl aircraft/<yours>/<name>' target/aces/models`: other aircraft
   wear it. So does a conversion that reads another aircraft's built files: copy what you borrow into your own `src/`.
 - Run `check_g_aces` without `CK_FORK=no`.
@@ -201,8 +202,9 @@ photograph, leave the fleet's defaults.
 
 ## Scripts to borrow
 
-Paths are under `scripts/aces/aircraft/` unless they start elsewhere. Copy what holds colours; import what only moves
-faces (`aeg-g4/metals.py`'s `move`, `faces_of`, `pieces`, `lay_tile`, `raster`, `box`).
+Paths are under `scripts/aces/aircraft/` unless they start elsewhere. Laying faces (`move`, `faces_of`, `pieces`,
+`lay_tile`, `raster`, `box`) is in `scripts/aces/acpainters.py`, with the engine metals, gun jackets and stocks,
+propellers, skids and wheel covers; copy from another aircraft's folder what holds colours.
 
 | You have | Borrow |
 |---|---|
@@ -218,8 +220,8 @@ faces (`aeg-g4/metals.py`'s `move`, `faces_of`, `pieces`, `lay_tile`, `raster`, 
 | A surface too large for any sheet; markings on a tiled hull | `zeppelin-l30/convert.py` (`atlas_uv`, `markings_skin`) |
 | Parts that share the fabric's material; shared metals | `materials.py --assign`; `albatros-b2/shared.py`, `finishes.py` |
 | Wooden struts from a few texels | `rewood.py` with a table of your own (`caudron-g3/struts.py`, `gotha-g5/struts.py`); own spruce: `sopwith-dolphin/finishes.py` `spruce` |
-| A propeller | your own copy of `albatros-c3/finishes.py` `propeller` (woods named in it); blades laid flat: `albatros-b2/propeller.py` |
-| Engines, valve covers, radiators, cylinders | `raf-se5a/engine_bay.py`, `albatros-d1/engine.py`, `albatros-c3/radiator.py`, `aeg-g4/metals.py` (`cylinder`, `crankcase`) |
+| A propeller | `acpainters.py` `propeller(paths, woods)`, or your own as `albatros-c3/finishes.py` has; blades laid flat: `albatros-b2/propeller.py` |
+| Engines, valve covers, radiators, cylinders | `raf-se5a/engine_bay.py`, `albatros-d1/engine.py`, `albatros-c3/radiator.py`, `acpainters.py` (`cylinder`, `crankcase`) |
 | Guns, flat or borrowed | `acgunmetal.py`, `acborrow.py`, `acweapon.py`; `albatros-c3/stock.py` |
 | Gunners' rings, posts and guns on a mounting | `handley-page-o400/fittings.py` (`rings`, `post`, `tube`), `caproni-ca3/guns.py`, `breguet-14/fittings.py` `stanchions` |
 | Wires that end in the air, or ribbon wires | `fokker-e3/wires.py`, `albatros-d3/finishes.py` (`wire_of`, `rod`) |
