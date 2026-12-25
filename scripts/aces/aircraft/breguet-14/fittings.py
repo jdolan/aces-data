@@ -113,6 +113,68 @@ def wheels(obj):
     return 1
 
 
+# The propeller's hub. The source's is a large pointed plate; the survivor's is a small round brass plate, eight bolts
+# about its nut (bourget-1.jpg, bourget-6.jpg). propeller-hub.obj is rewritten whole, about the origin, x along the
+# shaft: the blades lie between x -0.038 and 0.074.
+HUBPLATE = '# fittings.py: the hub is a round brass plate'
+
+
+def hubplate():
+    path = os.path.join(FOLDER, 'propeller-hub.obj')
+    if HUBPLATE in open(path).read(400):
+        return False
+    v, vt, vn, f = [], [], [], []
+
+    def quad(points, normal, uv):
+        base = len(v)
+        for q, t in zip(points, uv):
+            v.append('v %.5f %.5f %.5f 0.8 0.8 0.8' % tuple(q))
+            vt.append('vt %.4f %.4f' % t)
+        vn.append('vn %.4f %.4f %.4f' % tuple(normal / np.linalg.norm(normal)))
+        a, b, c = (np.array(points[i], float) for i in range(3))
+        order = (1, 2, 3, 4) if np.cross(b - a, c - a) @ normal > 0 else (4, 3, 2, 1)
+        f.append('f ' + ' '.join('%d/%d/%d' % (base + i, base + i, len(vn)) for i in order))
+
+    def disc(x, radius, sides, normal):
+        for k in range(sides):
+            a, b = 2 * np.pi * k / sides, 2 * np.pi * (k + 1) / sides
+            pts = [np.array((x, 0, 0)), np.array((x, radius * np.cos(a), radius * np.sin(a))),
+                   np.array((x, radius * np.cos(b), radius * np.sin(b)))]
+            pts.append(pts[2])
+            quad(pts, np.array(normal, float), [(0.5, 0.5), (0.5 + np.cos(a) / 2, 0.5 + np.sin(a) / 2),
+                                                 (0.5 + np.cos(b) / 2, 0.5 + np.sin(b) / 2), (0.5, 0.5)])
+
+    def drum(x0, x1, radius, sides):
+        for k in range(sides):
+            a, b = 2 * np.pi * k / sides, 2 * np.pi * (k + 1) / sides
+            m = (a + b) / 2
+            ring = lambda x, t: np.array((x, radius * np.cos(t), radius * np.sin(t)))
+            quad([ring(x0, a), ring(x0, b), ring(x1, b), ring(x1, a)], np.array((0, np.cos(m), np.sin(m))),
+                 [(k / sides, 0), ((k + 1) / sides, 0), ((k + 1) / sides, 0.2), (k / sides, 0.2)])
+
+    drum(-0.106, -0.05, 0.021, 10)                                     # the shaft behind
+    drum(-0.052, -0.038, 0.1, 32)
+    disc(-0.052, 0.1, 32, (-1, 0, 0))
+    drum(0.074, 0.088, 0.1, 32)                                        # the front plate, a round one
+    disc(0.088, 0.1, 32, (1, 0, 0))
+    drum(0.088, 0.108, 0.034, 8)                                       # the nut
+    disc(0.108, 0.034, 8, (1, 0, 0))
+    for k in range(8):                                                 # eight bolts, on a ring about it
+        t = 2 * np.pi * (k + 0.5) / 8
+        cy, cz = 0.072 * np.cos(t), 0.072 * np.sin(t)
+        for j in range(6):
+            a, b = 2 * np.pi * j / 6, 2 * np.pi * (j + 1) / 6
+            ring = lambda x, u: np.array((x, cy + 0.011 * np.cos(u), cz + 0.011 * np.sin(u)))
+            m = (a + b) / 2
+            quad([ring(0.088, a), ring(0.088, b), ring(0.097, b), ring(0.097, a)], np.array((0, np.cos(m), np.sin(m))),
+                 [(0, 0), (0.1, 0), (0.1, 0.1), (0, 0.1)])
+        quad([np.array((0.097, cy + 0.011 * np.cos(2 * np.pi * j / 6), cz + 0.011 * np.sin(2 * np.pi * j / 6))) for j in range(4)],
+             np.array((1.0, 0, 0)), [(0, 0), (0.1, 0), (0.1, 0.1), (0, 0.1)])
+    head = ('# propeller-hub.obj, what spins with propeller.obj besides its blades, its hub at the origin\n' + HUBPLATE + '\n')
+    open(path, 'w').write(head + '\n'.join(v + vt + vn) + '\nusemtl materials/brass\n' + '\n'.join(f) + '\n')
+    return True
+
+
 def main():
     said = []
     centre, top, inner, outer = RING
@@ -129,6 +191,8 @@ def main():
     obj = Obj(os.path.join(FOLDER, 'wheels.obj'))
     if wheels(obj) and obj.write():
         said.append('wheels.obj')
+    if hubplate():
+        said.append('propeller-hub.obj')
     fit.paint_ring()
     print(('fitted: ' + ', '.join(said)) if said else 'every fitting is in its place')
 

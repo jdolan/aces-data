@@ -11,7 +11,7 @@ ROUGHNESS = 1.25
 # The ribs go by modern colour photographs of the survivor at Le Bourget, no. 2016 (~/Coding/aces-sources/photos/
 # breguet-14: bourget-5.jpg from above, bourget-3.jpg from below): on the upper surfaces they hardly show, and on
 # the lower they are soft, even lines with the tapes barely raised. So they are drawn well under the fleet's limit.
-RIB_LIMIT = 20.0
+RIB_LIMIT = 16.0
 
 # FGAddon's Breguet-14/Models, converted as target/aces/docs/models-breguet-14.txt says. The
 # instruments' scaled copies are left out: their faces take textures of their own, flat.
