@@ -61,3 +61,7 @@ DIAL_PROUD = -0.01              # the source sinks its dials into the panel: mov
 # see knowledge.md), so the tapes are a faint trace; and the wings' atlas at 4096, for the texel density that they want.
 TAPES = 0.15
 SKINS = dict(wings=dict(size=(4096, 4096), margin=12), fuselage=dict(size=(4096, 4096), margin=8))
+
+# A plain machine of its nation, not one unit's: the white arrow along the fuselage and the 3 beside it (the crosses'
+# white fields lie farther aft, aft of x -0.95; the wings' farther out).
+REMOVE = [lambda c, lo, hi, n: c == '#e9eee6' and -0.95 < _mid(lo, hi)[0] < 0.8]

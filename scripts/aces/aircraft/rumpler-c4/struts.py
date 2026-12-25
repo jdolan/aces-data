@@ -19,7 +19,7 @@ import acmaterials as am
 CLEAN = os.path.join(ROOT, 'src', 'aces', 'aircraft', 'rumpler-c4')
 SHIPPED = os.path.join(ROOT, 'target', 'aces', 'models', 'aircraft', 'rumpler-c4')
 PALE = 120.0                                            # a texel brighter than this, in the strut band, is the pale grey
-PAINT = (60.0, 63.0, 54.0)                              # far darker than the paint looks: the sun is strong
+PAINT = (74.0, 78.0, 66.0)                              # far darker than the paint looks: the sun is strong
 PALE_MEAN = 172.0                                       # the palette's #abb5bf, its mean
 
 

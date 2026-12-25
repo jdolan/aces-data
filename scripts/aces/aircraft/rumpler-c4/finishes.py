@@ -10,7 +10,7 @@ texel is computed, nothing is drawn from another image.
     crankcase       the AEG's, unrolled about its length
     other castings  the shared casting; the rods and rocker covers the shared enamel; the pipes the shared copper and
                     brass; the radiator's cores and shell the shared radiator; the wires the shared steel
-    exhaust         the AEG's `manifold` (burnt steel), a tile laid along each pipe
+    exhaust         the ports and pipes on the shared enamel, the stack on the shared casting
     propeller       the AEG's plies of walnut and ash, repainted at 2048 from each texel's place on the blade
     observer's gun  the AEG's gunjacket, gunstock and the shared gun steel
     cowl            a material of its own, painted sheet metal: its seams, its rows of rivets, in the fuselage's old colour
@@ -47,6 +47,17 @@ BAND_TOP = 2776                         # where that band starts in the fuselage
 def band_of(uv):
     """Whether a face's texture coordinates, in the fuselage's skin, lie in its metal band."""
     return (1 - uv[:, 1].mean()) * 4096 >= BAND_TOP
+
+
+def lay_at(places, material, tile):
+    """aeg.lay_tile at a scale of our own, in metres to a repeat: a long part wrapped, any other flat by each face."""
+    out = [None] * len(places)
+    for part in pieces(places):
+        some = [places[i] for i in part]
+        uvs = aeg.wrap(some, (tile, tile)) if aeg.long(some) else [box(p, (tile, tile)) for p in some]
+        for i, uv in zip(part, uvs):
+            out[i] = (material, uv)
+    return out
 
 
 def lay_cylinders(places):
@@ -95,9 +106,9 @@ def lay_castings(places):
         elif len(part) > 1000 or (max(size) < 0.115 and len(part) > 150):
             for i, laid in zip(part, lay_tile(some, GUNSTEEL)):
                 out[i] = laid
-        elif len(part) <= 24 and max(size) > 0.5:                       # a flying wire's turn: a wire, however it lies
-            for i, laid in zip(part, lay_tile(some, STEEL)):
-                out[i] = laid
+        elif len(part) <= 24 and max(size) > 0.5:                       # a flying wire: a wire, however it lies
+            for i, uv in zip(part, aeg.wrap(some, WIRE_TILE)):
+                out[i] = ('wire', uv)
         else:
             for i, laid in zip(part, lay_tile(some, aeg.CAST)):
                 out[i] = laid
@@ -110,7 +121,7 @@ def lay_pipes(places):
     for part in pieces(places):
         some = [places[i] for i in part]
         tile = COPPER if np.ptp(np.concatenate(some), axis=0).max() > 0.5 else aeg.BRASS
-        for i, laid in zip(part, lay_tile(some, tile, 0.1)):
+        for i, laid in zip(part, lay_at(some, tile, 0.06)):
             out[i] = laid
     return out
 
@@ -200,7 +211,7 @@ def cowl(faces):
     phi = np.arctan2(pos[..., ACROSS], pos[..., UP])                # 0 on top, +-pi underneath, +-pi/2 each side
     r = np.maximum(np.hypot(pos[..., UP], pos[..., ACROSS]), 0.05)
     broad, mottle = noise((h, w), 40, 2917), noise((h, w), 5.0, 2918)
-    colour = base * (1 + 0.07 * broad + 0.03 * mottle)[..., None]
+    colour = base * (1 + 0.04 * broad + 0.03 * mottle)[..., None]
     shine = 50 * (1 + 0.08 * broad)
     gloss = 170.0 + 12 * broad
     height = 0.2 * mottle
@@ -226,6 +237,7 @@ def cowl(faces):
     colour[rivet] = base * 0.9 + 14
     shine[rivet] = 75
     colour = np.clip(colour, 0, 255)
+    spinner(base)
     write_material(FOLDER, M, 'cowl', colour, height, np.dstack((shine,) * 3), gloss, COWL_FINISH)
     return uvs
 
@@ -266,15 +278,178 @@ def move_cowl(path, faces_uv):
     return len(mine)
 
 
+STRUT_FINISH = (1.0, 1.5, 2.0)
+STRUT_TILE = (0.5, 0.25)        # metres along a strut, and round it, to one repeat of its picture (1024 x 512)
+STRUT_PAINT = (74.0, 78.0, 66.0)    # the museum's dull grey-green, far darker than it looks: the sun is strong
+
+
+def strut():
+    """A strut's picture: dull olive-grey paint over wood, the grain along it showing faintly through the coat."""
+    h, w = 512, 1024
+    broad = noise((h, w), 30, 2941)
+    fibres = noise((h, w), (1.2, 40), 2942)             # long along u, a texel or so across: the grain, faint
+    rings = noise((h, w), (7, 60), 2943)
+    colour = np.array(STRUT_PAINT) * (1 + 0.05 * broad + 0.045 * fibres + 0.03 * rings)[..., None]
+    height = 0.5 * fibres + 0.4 * rings
+    shine = 46 * (1 + 0.1 * broad)
+    write_material(FOLDER, M, 'strut', colour, height, np.dstack((shine,) * 3), 165.0 + 10 * broad, STRUT_FINISH)
+
+
+WIRE_TILE = (0.25, 0.012)      # metres along a wire, and round it, to one repeat of its picture (512 x 24)
+
+
+def wire():
+    """A wire's picture: dark drawn steel, a faint lay along it, drawn to the wire's own proportions."""
+    h, w = 24, 512
+    streak = noise((h, w), (0.6, 30), 2951)
+    colour = np.array((64.0, 66.0, 70.0)) * (1 + 0.08 * streak)[..., None]
+    write_material(FOLDER, M, 'wire', colour, 0.4 * streak, np.dstack((np.full((h, w), 70.0),) * 3), 175.0, (0.8, 1.5, 2.0))
+
+
+def thin(part):
+    """Whether a part is a rod or wire thinner than 6 cm across."""
+    c = np.concatenate(part)
+    c = c - c.mean(0)
+    axes = np.linalg.svd(c, full_matrices=False)[2]
+    return np.hypot(c @ axes[1], c @ axes[2]).mean() < 0.03
+
+
+def lay_wires(places, uvs=None):
+    """Thin long parts wrapped on the wire's picture: along the wire, once round."""
+    out = [None] * len(places)
+    for part in pieces(places):
+        some = [places[i] for i in part]
+        if thin(some) and aeg.long(some):
+            for i, uv in zip(part, aeg.wrap(some, WIRE_TILE)):
+                out[i] = ('wire', uv)
+    return out
+
+
+def lay_struts(places, uvs):
+    """The fittings' strut-class parts: rods, wires and rails, on the strut paint, the grain along each; not the wheels'
+    discs, nor the observer's ring, which stay in the skin."""
+    out = [None] * len(places)
+    for part in pieces(places):
+        if not all(960 <= (1 - uvs[i][:, 1].mean()) * 2048 < 1792 for i in part):
+            continue                                       # a part of another class
+        some = [places[i] for i in part]
+        size = np.ptp(np.concatenate(some), axis=0)
+        s = np.sort(size)
+        if s[1] > 0.3 and s[0] < 0.1 and s[2] < 1.5 * s[1]:      # a disc or a ring, broad both ways
+            continue
+        if thin(some) and aeg.long(some):
+            for i, uv in zip(part, aeg.wrap(some, WIRE_TILE)):
+                out[i] = ('wire', uv)
+            continue
+        for i, laid in zip(part, lay_at(some, 'strut', STRUT_TILE[0])):
+            out[i] = laid
+    return out
+
+
+def lay_bay(places, uvs):
+    """The engine bay's and the cockpit's small fittings, which the conversion left in the fuselage's paint: the
+    control column, the rudder bar and the pipes on strut paint or the wire, the engine's lugs and plates on enamel.
+    The markings (aft of x 1.4) and the shell (over 0.8 m) stay."""
+    out = [None] * len(places)
+    for part in pieces(places):
+        some = [places[i] for i in part]
+        pts = np.concatenate(some)
+        size, mid = np.ptp(pts, axis=0), pts.mean(0)
+        if mid[X] < 1.4 or size.max() > 0.8 or not all((1 - uvs[i][:, 1].mean()) * 4096 < BAND_TOP for i in part):
+            continue
+        if thin(some) and aeg.long(some):
+            for i, laid in zip(part, lay_at(some, 'strut', STRUT_TILE[0])):
+                out[i] = laid
+        else:
+            for i, laid in zip(part, lay_at(some, ENAMEL, 0.25)):
+                out[i] = laid
+    return out
+
+
+def lay_nose(places, uvs):
+    """The fuselage's skin within the engine's box (aft of x 2.15), which is the engine bay's metal sides: faces
+    on the plain painted-metal tile, as the spinner's, a half metre to a repeat. They wore the plywood's picture."""
+    out = [None] * len(places)
+    for i, (p, uv) in enumerate(zip(places, uvs)):
+        if p[:, X].mean() > 2.15 and (1 - uv[:, 1].mean()) * 4096 < BAND_TOP:
+            out[i] = ('spinner', box(p, (0.5, 0.5)))
+    return out
+
+
+def move_uv(path, source, lay):
+    """aeg.move, for a lay that wants each face's texture coordinates, in the source's, as well as its corners."""
+    lines = open(path).read().split('\n')
+    v = np.array([[float(a) for a in l.split()[1:4]] for l in lines if l.startswith('v ')])
+    vt = np.array([[float(a) for a in l.split()[1:3]] for l in lines if l.startswith('vt ')])
+    mine, material = {}, None
+    for k, line in enumerate(lines):
+        if line.startswith('usemtl '):
+            material = line.split()[1]
+        elif line.startswith('f ') and material == M + source:
+            mine[k] = [c.split('/') for c in line.split()[1:]]
+    if not mine:
+        return 0
+    laid = dict(zip(mine, lay([v[[int(c[0]) - 1 for c in cs]] for cs in mine.values()],
+                              [vt[[int(c[1]) - 1 for c in cs]] for cs in mine.values()])))
+    mapped, groups = [], {}
+    for k, corners in mine.items():
+        if laid[k] is None:
+            continue
+        target, uv = laid[k]
+        for c, at in zip(corners, uv):
+            mapped.append('vt %.5f %.5f' % tuple(at))
+            c[1] = str(len(vt) + len(mapped))
+        groups.setdefault(target if '/' in target else M + target, []).append('f ' + ' '.join('/'.join(c) for c in corners))
+    if not groups:
+        return 0
+    kept = [l for k, l in enumerate(lines) if laid.get(k) is None]
+    kept = [l for i, l in enumerate(kept)
+            if not l.startswith('usemtl ') or (i + 1 < len(kept) and kept[i + 1].startswith('f '))]
+    while kept and not kept[-1]:
+        kept.pop()
+    kept += mapped
+    for target in sorted(groups):
+        kept += ['usemtl ' + target] + groups[target]
+    open(path, 'w').write('\n'.join(kept) + '\n')
+    return sum(len(f) for f in groups.values())
+
+
 def lay_hub(places):
-    """The propeller's hub, which wore the cowl's paint: blued steel."""
-    return lay_tile(places, GUNSTEEL)
+    """The propeller's hub, a painted dome, which wore the cowl's paint: the plain tile of it."""
+    return lay_tile(places, 'spinner', 0.5)
+
+
+def lay_exhaust(places):
+    """The exhaust: the stack that rises over the wing in cast grey (it is lagged, in the museum's machine), the
+    ports and pipes in black enamel, the small nuts on blued steel."""
+    out = [None] * len(places)
+    for part in pieces(places):
+        some = [places[i] for i in part]
+        points = np.concatenate(some)
+        size = np.ptp(points, axis=0)
+        tile = GUNSTEEL if size.max() < 0.03 else aeg.BRASS if (size.max() < 0.1 and points[:, UP].mean() > 0.9) else \
+            aeg.CAST if size[UP] > 0.6 else ENAMEL
+        for i, laid in zip(part, lay_at(some, tile, 0.08)):
+            out[i] = laid
+    return out
+
+
+def spinner(base):
+    """The propeller hub's dome, which is the cowl's nose in paint: the same paint as a plain tile, 0.5 m to a repeat."""
+    h = w = 512
+    broad, mottle = noise((h, w), 40, 2931), noise((h, w), 5.0, 2932)
+    colour = base * (1 + 0.05 * broad + 0.03 * mottle)[..., None]
+    shine = 50 * (1 + 0.06 * broad)
+    write_material(FOLDER, M, 'spinner', colour, 0.2 * mottle, np.dstack((shine,) * 3), 170.0 + 10 * broad, COWL_FINISH)
 
 
 def main():
     paths = sorted(glob.glob(os.path.join(FOLDER, '*.obj')))
-    for paint in (aeg.cylinder, aeg.crankcase, aeg.manifold, aeg.gunjacket, aeg.gunstock):
+    aeg.FINISH['cylinder'] = (1.0, 1.0, 1.5)         # the museum's are black enamel, dull; the AEG's shone
+    for paint in (aeg.cylinder, aeg.crankcase, aeg.gunjacket, aeg.gunstock):
         paint()
+    strut()
+    wire()
     aeg.propeller([p for p in paths if os.path.basename(p).startswith('propeller')])
     faces = [f for p in paths if os.path.basename(p) != 'propeller-hub.obj' for f in cowl_faces(p)]
     cowl_uvs = cowl(faces) if faces else None
@@ -287,9 +462,12 @@ def main():
         count('iron', aeg.move(path, 'iron', lay_cylinders))
         count('alloy', aeg.move(path, 'alloy', lay_castings))
         count('brass', aeg.move(path, 'brass', lay_pipes))
-        count('exhaust', aeg.move(path, 'exhaust', aeg.lay_exhaust))
+        count('exhaust', aeg.move(path, 'exhaust', lay_exhaust))
         count('parabellum', aeg.move(path, 'parabellum', aeg.lay_gun, scale))
         count('radiator', aeg.move(path, 'fittings', lay_radiator))
+        count('struts', move_uv(path, 'fittings', lay_struts))
+        count('bay', move_uv(path, 'fuselage', lay_bay))
+        count('nose', move_uv(path, 'fuselage', lay_nose))
         if name == 'tail.obj':
             count('skid', aeg.move(path, 'fittings', lay_skid))
         if name.startswith('wheels'):
