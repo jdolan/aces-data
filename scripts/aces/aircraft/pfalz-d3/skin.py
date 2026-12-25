@@ -81,6 +81,7 @@ HULL_X0, HULL_TOP, HULL_START = G, G, -2.82
 SILVER = np.array((76, 79, 78), np.float32)
 HULL_CROSS = -0.13                               # along, on each side; the size
 HULL_CROSS_SIZE = 0.52
+DOORS = ((-2.05, 0.30, 0.16, 0.10), (0.62, 0.62, 0.20, 0.13), (1.18, 0.50, 0.18, 0.14))    # along, round from the top, long, tall
 PLAIN = (400, 700, 1.0, 0.9)                      # a patch of the hull's plain grey for flat sheet: left, top, metres across and down
 COVERS = (G, 700, 0.9)                           # the wheel covers' chart: its left, its top and its metres across
 
@@ -112,7 +113,14 @@ class Section:
             q = pts[m]
             xs.append((a + b) / 2)
             rows.append((q[:, 1].max(), q[:, 1].min(), np.abs(q[:, 2]).max()))
-        self.x, self.rows = np.array(xs), np.array(rows)
+        xs, rows = np.array(xs), np.array(rows)
+        # a station that holds only a few of the belly's vertices gives a section a few centimetres tall, and the faces
+        # there then land anywhere on the sheet (on the cross, as it happened): keep the stations as tall as their neighbours
+        tall = rows[:, 0] - rows[:, 1]
+        beside = np.maximum(np.roll(tall, 1), np.roll(tall, -1))
+        good = tall > 0.75 * beside
+        print('sections dropped at', np.round(xs[~good], 2))
+        self.x, self.rows = xs[good], rows[good]
 
     def at(self, x):
         top, bottom, half = (np.interp(x, self.x, self.rows[:, i]) for i in range(3))
@@ -283,7 +291,8 @@ def stamp(colour, gloss, centre_xy, size_m, scale, dark=BLACK, edge=WHITE):
     gloss[area] = np.where(white > 0.5, 80, gloss[area])
 
 
-def paint_wings():
+def paint_wings(silver=False):
+    """The flying surfaces in printed lozenge; or, as 'silver', in the silver-grey dope that many were delivered in."""
     cloud = noise((WH, WW), 70, 1917).astype(np.float32)
     mottle = noise((WH, WW), 14, 1918).astype(np.float32)
     weave = noise((WH, WW), 1.1, 1919).astype(np.float32)
@@ -302,13 +311,16 @@ def paint_wings():
         along = (station + (top + tall - ys - 0.5) * m).astype(np.float32)
         palette = LOZ_UNDER if name.endswith('under') else LOZ_TOP
         c, seam = lozenge(out + BOLT / 2, along, palette, len(name))      # a bolt lies straight across the middle
+        if silver:
+            c = np.empty(c.shape, np.float32)
+            c[:] = SILVER * (0.94 if name.endswith('under') else 1.0)
         c *= (1 + 0.015 * cloud[area] + 0.008 * mottle[area] + 0.006 * weave[area])[..., None]
         spacing, offset = RIBS[name.split('-')[0]]
         d = np.abs((np.abs(out) - offset + spacing / 2) % spacing - spacing / 2)
         z = 0.3 * ridge(d, 0.020)
         tape = ridge(d, 0.022).astype(np.float32)
-        c = c * (1 - 0.10 * tape)[..., None]                               # a tape of the same cloth over each rib: a shade, no pale band
-        z += 0.25 * seam
+        c = c * (1 - (0.03 if silver else 0.10) * tape)[..., None]                               # a tape of the same cloth over each rib: a shade, no pale band
+        z += 0.0 if silver else 0.25 * seam
         colour[area], height[area] = c, z
         if name in CROSSES:
             o, a, size = CROSSES[name]
@@ -330,7 +342,12 @@ def paint_wings():
     stamp(colour, gloss, (cx, cy), RUDDER_CROSS[2], SCALE, edge=np.array((206, 204, 194), np.float32) / 0.88)   # no border on white
     gloss[area] = 50
     shine = np.round((shine + 0.4 * cloud) / 2) * 2
-    write_material(FOLDER, M, 'wings', colour, height, np.dstack((shine,) * 3), gloss, (8.0, 1.0, 1.25))
+    write_material(FOLDER, M, 'wings-silver' if silver else 'wings', colour, height, np.dstack((shine,) * 3), gloss,
+                   (8.0, 1.0, 1.25))
+    if silver:
+        open(os.path.join(FOLDER, 'silver.skin'), 'w').write(
+            '# A Pfalz D.III as many left the works in 1917: silver-grey all over, wings and tail too.\n'
+            'aircraft/pfalz-d3/wings,aircraft/pfalz-d3/wings-silver\n')
 
 
 def paint_hull():
@@ -355,11 +372,25 @@ def paint_hull():
     top = ridge(s, 0.012)
     base *= (1 + 0.03 * top)[..., None]
     z += 0.3 * top
+    # the shell is two layers of ply strips, wound aslant over a mould and covered with cloth: the strips' edges just show
+    strip = ridge(np.abs((x + s) % 0.09 - 0.045), 0.004)
+    base *= (1 - 0.012 * strip)[..., None]
+    z -= 0.04 * strip
+    # a few small inspection doors, each side: by the tailplane, under the seat and behind the engine
+    for at, down, long, tall in DOORS:
+        u, v = np.abs(x - at) - long / 2, np.abs(s - down) - tall / 2
+        edge = ridge(np.abs(np.maximum(u, v)), 0.004)
+        base *= (1 - 0.06 * edge)[..., None]
+        z -= 0.25 * edge
+        for du in (-1, 1):                                      # two turn-buttons on each
+            dot = ridge(np.hypot(x - at - du * (long / 2 - 0.02), s - down), 0.006)
+            base *= (1 - 0.10 * dot)[..., None]
+            z += 0.3 * dot
     colour[rows, G // 2:HW], height[rows, G // 2:HW] = base, z
     # the wheel covers: doped fabric in the same grey
     top0, side = COVERS[1], int(COVERS[2] * HSCALE)
     plain = (slice(PLAIN[1], PLAIN[1] + int(PLAIN[3] * HSCALE)), slice(PLAIN[0], PLAIN[0] + int(PLAIN[2] * HSCALE)))
-    colour[plain] = SILVER[None, None] * 0.9 * (1 + 0.02 * cloud[plain])[..., None]
+    colour[plain] = SILVER[None, None] * (1 + 0.02 * cloud[plain])[..., None]
     shine[plain], gloss[plain] = 6, 60                  # matt: a corrugated plate must not flash
     covers = (slice(top0, top0 + side), slice(COVERS[0], COVERS[0] + side))
     colour[covers] = SILVER[None, None] * (1 + 0.04 * cloud[covers] + 0.02 * mottle[covers])[..., None]
@@ -519,6 +550,7 @@ def main():
         if moved:
             said.append('%d of %s' % (moved, name))
     paint_wings()
+    paint_wings(silver=True)
     paint_cowl()
     paint_panel()
     paint_propeller()
@@ -527,6 +559,7 @@ def main():
     paint_exhaust()
     colour, height, shine, gloss, cloud = paint_hull()
     hull_crosses(colour, gloss, section)
+    shine[colour.sum(-1) < 120] = 12                    # the cross's black is matt paint: glossed, it fades to brown in the sun
     write_material(FOLDER, M, 'hull', colour, height, np.dstack((np.round((shine + 3 * cloud) / 2) * 2,) * 3), gloss,
                    (1.0, 1.3, 2.25))
     print(('faces laid out: ' + ', '.join(said)) if said else 'the skins wear their own')

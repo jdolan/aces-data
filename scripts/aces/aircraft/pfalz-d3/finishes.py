@@ -192,27 +192,30 @@ def lift_rods():
 
 
 def shrink_lining():
-    """The fuselage has a lining, a shell of the cockpit's atlas just inside the skin, and where the two shells' flat
-    faces differ the lining came through under the belly as a black and white chip. Draw it in by a fortieth, about
-    the fuselage's middle, once: a lining already narrower than 0.44 m a side is left alone."""
+    """The fuselage has a lining, a shell of the cockpit's atlas just inside the skin, and a bulkhead behind the seat
+    as wide as the skin's widest: where the skin's flat faces cut a corner, they came through under the belly as a
+    black and white chip. Draw the lining in by a fortieth and the bulkhead by a twelfth, about the fuselage's middle,
+    once: parts already narrower (0.44 m and 0.33 m a side) are left alone."""
     path = os.path.join(FOLDER, 'pfalz-d3.obj')
     obj = Obj(path)
-    lining = None
-    for material in (PANEL, SKIN):
-        for group in o400.components(obj, obj.groups.get(material, [])):
-            p = np.array([obj.p[c[0] - 1] for face in group for c in face])
-            if len(group) > 1000 and np.ptp(p[:, 0]) > 5.0 and material == PANEL:
-                lining = (sorted({c[0] for face in group for c in face}), np.abs(p[:, 2]).max())
-    if not lining or lining[1] < 0.44:
+    scale = {}
+    for group in o400.components(obj, obj.groups.get(PANEL, [])):
+        p = np.array([obj.p[c[0] - 1] for face in group for c in face])
+        wide = np.abs(p[:, 2]).max()
+        by = (0.975 if len(group) > 1000 and np.ptp(p[:, 0]) > 5.0 and wide >= 0.44 else
+              0.92 if np.ptp(p[:, 0]) < 0.03 and abs(p[:, 0].mean() + 0.017) < 0.02 and wide >= 0.33 else None)
+        if by:
+            scale.update({c[0]: by for face in group for c in face})
+    if not scale:
         return
-    wanted, n = set(lining[0]), 0
+    n = 0
     lines = open(path).read().split('\n')
     for i, line in enumerate(lines):
         t = line.split()
         if t and t[0] == 'v':
             n += 1
-            if n in wanted:
-                t[2], t[3] = '%.5f' % (0.2 + (float(t[2]) - 0.2) * 0.975), '%.5f' % (float(t[3]) * 0.975)
+            if n in scale:
+                t[2], t[3] = '%.5f' % (0.2 + (float(t[2]) - 0.2) * scale[n]), '%.5f' % (float(t[3]) * scale[n])
                 lines[i] = ' '.join(t)
     open(path, 'w').write('\n'.join(lines))
 
