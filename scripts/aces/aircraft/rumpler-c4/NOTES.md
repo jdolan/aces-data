@@ -1,7 +1,7 @@
 # rumpler-c4: where its polishing stands, 25 December 2026
 
-- **State:** 7a546ef1 on `polish-rumpler` (worktree `~/Coding/aces-data-rumpler-polish`), merged to main. Five-colour
-  lozenge (dark above, pale below), olive-grey nose and cowl, black crosses with white borders, as the Deutsches Museum's
+- **State:** the last pass on `polish-rumpler` (after 7a546ef1) (worktree `~/Coding/aces-data-rumpler-polish`), merged to main. Five-colour
+  lozenge (dark above, pale below), olive-grey nose and cowl in an even coat, a dark walnut propeller by its own painter, black crosses with white borders, as the Deutsches Museum's
   machine; 20 of 64 surfaces, no rod, engine or gun part on a skin, ribs faint.
 - **Rebuild**, from the worktree's root, about 9 minutes, through the heavy queue:
   `ACES_SOURCES=~/Coding/aces-sources ACES_PYTHON=~/Coding/quetoo/src/tools/.venv/bin/python3 ~/Coding/aces-sources/tools/pictures/heavy.sh bash scripts/aces/aircraft/rumpler-c4/convert.sh`
@@ -10,19 +10,15 @@
   Always the whole convert.sh: `acweapon.py` cannot run twice on one conversion, and the steps' order matters
   (mgg8, struts.py, lozenge.py, acwheels … acsurfaces, acdetail, finishes.py, acocclusion). Never delete
   `parabellum.*`: the Zeppelin L 30's gun.obj wears `aircraft/rumpler-c4/parabellum`. `finishes.py` imports the AEG's
-  `metals.py` and `struts.py`: when main changes those, the crankcase and propeller come out different (and it has
+  `metals.py` and `struts.py`: when main changes those, the crankcase comes out different (the propeller is painted here) (and it has
   broken once: a name the AEG dropped). A second identical-files rebuild and `check_aces` were never run.
-- **Left to do**, the Orchestrator's order:
-  1. Propeller: a strong orange since the AEG's `propeller()` changed. Paint it by a function of this aircraft's own in
-     `finishes.py`, darker walnut (the C.III's copy in its finishes.py is the pattern).
-  2. Cowl: mottled, with square tile edges close up (view 05). `cowl()` and `lay_nose` in `finishes.py`: lower the
-     mottle's amplitude, and lay the tile continuously by place, not per face box.
-  3. Struts: one olive-black coat; the museum's are wrapped in lozenge. `strut()` in `finishes.py`; take
-     `lozenge()` from `lozenge.py` over the strut's length and girth.
-  4. Undersides: paler than the tops, but still dark from straight below (04). Lighten `UNDER` in `lozenge.py` a step.
-  5. Cockpit: untouched.
-  6. Wheel covers are plain dark discs (the museum's wheels are spoked, uncovered); cylinders read as stacked rings.
-  7. The audit's ribs line says 18 degrees against a limit of 8: the rest is weave and stitching times roughness 2.
+- **Left to do:**
+  1. (done) The struts wear the lozenge: `thin()` is 1.75 cm of mean radius (wires 0.2, small rods to 1.3, struts from 1.9).
+  2. Cockpit: untouched, but for its column, bar and pipes on the wire's steel (`lay_bay`). The audit now says the nose
+     wears the wings' picture over 4.0 m2 (was 1.6); not looked into.
+  3. Wheel covers are plain dark discs (the museum's wheels are spoked, uncovered); cylinders read as stacked rings.
+  4. The audit's ribs line says 18 degrees against a limit of 8: the rest is weave and stitching times roughness 2.
+  5. From straight below the undersides are still dim in the viewer's shade, though `UNDER` is now x1.16.
 - **Tried, and no good:** rib tapes painted into the colour by `lozenge.py` at 10% (white strokes on dark cloth; now
   2.5%, `acsurfaces` draws the real ones); the D.Va's dark set unchanged (as bright as the pale set in the sun; now x0.72);
   negating the painter's normals (pale on top: `N['y'] > 0` is up, as written); wear, scratches, soot and full grime on the

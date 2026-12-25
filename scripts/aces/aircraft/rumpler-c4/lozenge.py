@@ -33,7 +33,7 @@ SHIPPED = os.path.join(ROOT, 'target', 'aces', 'models', 'aircraft', NAME)
 # ochre, rust, mauve, green, blue: above, and below (the D.Va's below)
 TOP = [(90, 70, 38), (78, 46, 38), (60, 43, 60), (32, 49, 40), (35, 46, 66)]        # the D.Va's, darker by a quarter: in the sun
 # those read as bright as the pale set, and the museum's upper surfaces are dark (dm-Deutsches_Museum_Oct_2020...jpeg)
-UNDER = [(160, 136, 84), (154, 104, 96), (118, 100, 130), (94, 120, 98), (102, 116, 138)]
+UNDER = [(186, 158, 98), (179, 121, 112), (137, 116, 151), (109, 139, 114), (119, 135, 160)]    # the D.Va's, a step lighter (x1.16)
 SIDE = [tuple((a + b) // 2 for a, b in zip(t, u)) for t, u in zip(TOP, UNDER)]     # the fuselage's cloth, between them
 OLIVE = (76, 78, 62)            # the nose and the decking: dull olive-grey, darker than it looks, for the sun is strong
 CELL = 0.16                     # the printed polygons' size, in metres
