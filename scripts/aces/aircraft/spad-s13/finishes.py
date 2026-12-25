@@ -37,11 +37,11 @@ FOLDER = os.path.normpath(os.path.join(SCRIPTS, '..', '..', 'target', 'aces', 'm
 M = 'aircraft/spad-s13/'
 ALI, FUSO, STAB, DENTRO, PROPELLER = M + 'ali', M + 'fuso', M + 'stab', M + 'dentro', M + 'propeller'
 
-SPRUCE, CASTING, GUNSTEEL, RUBBER, RADIATOR = ('woods/spruce', 'materials/casting', 'materials/gunsteel',
-                                               'materials/rubber', 'materials/radiator')
+SPRUCE, CASTING, GUNSTEEL, RUBBER, RADIATOR, BRASS = ('woods/spruce', 'materials/casting', 'materials/gunsteel',
+                                                      'materials/rubber', 'materials/radiator', 'materials/brass')
 EXHAUST = M + 'exhaust'             # the manifolds and pipes: burnt steel, dark and matt
 # the metres that one repeat of each picture covers (woods.py's TILE_CM, materials.py's FINISH)
-o400.TILE.update({EXHAUST: (0.25, 0.25)})
+o400.TILE.update({EXHAUST: (0.25, 0.25), BRASS: (0.1, 0.1)})
 
 WHEEL = (2.264, -1.043)             # the axle, along and up
 TYRE = 0.235                        # a wheel's faces wholly outside this radius are its tyre
@@ -67,6 +67,8 @@ def kind(name, material, n, lo, hi, uv):
             return SPRUCE                                           # the interplane and cabane struts
         if n == 240 and size[0] > 0.4:
             return SPRUCE                                           # the bar between a pair of struts
+        if lo[1] > 0.99 and n in (248, 378):
+            return BRASS                                            # the tanks' filler caps, on the upper wing
         return CASTING                                              # wires, turnbuckles, sockets, pipes and cranks
     if material == STAB:
         return None if n > 100 else CASTING                         # the tailplane's stays, wires and fittings
@@ -170,10 +172,10 @@ def exhaust():
     shape = (256, 256)
     broad, fine = noise(shape, 40, 1913), noise(shape, 1.5, 1914)
     tone = 1 + 0.04 * broad + 0.012 * fine
-    colour = np.array((50.0, 41.0, 35.0))[None, None] * tone[..., None]
-    shine = 38 * (1 + 0.06 * broad)
+    colour = np.array((33.0, 27.0, 23.0))[None, None] * tone[..., None]
+    shine = 30 * (1 + 0.06 * broad)
     write_material(FOLDER, M, 'exhaust', colour, 0.03 * fine, np.dstack((shine, shine * 0.97, shine * 0.94)),
-                   120 + 6 * broad, (1.0, 1.5, 1.5))
+                   110 + 6 * broad, (1.0, 1.0, 1.5))
 
 
 def main():

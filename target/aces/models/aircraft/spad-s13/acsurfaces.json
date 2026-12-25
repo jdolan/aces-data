@@ -36,7 +36,7 @@
    "specularity": 1.5
   },
   "exhaust": {
-   "hardness": 1.5,
+   "hardness": 1.0,
    "roughness": 1.0,
    "specularity": 1.5
   },
@@ -67,7 +67,7 @@
   },
   "fuso_glass": {
    "hardness": 3.0,
-   "roughness": 2.5,
+   "roughness": 0.0,
    "specularity": 6.0
   },
   "panel": {
