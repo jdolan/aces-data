@@ -1,15 +1,5 @@
 {
  "materials": {
-  "alt": {
-   "hardness": 2.0,
-   "roughness": 0.0,
-   "specularity": 2.0
-  },
-  "asi": {
-   "hardness": 2.0,
-   "roughness": 0.0,
-   "specularity": 2.0
-  },
   "coaming": {
    "hardness": 1.5,
    "roughness": 1.0,
@@ -19,11 +9,6 @@
    "hardness": 3.0,
    "roughness": 2.25,
    "specularity": 2.0
-  },
-  "glass_ffffff": {
-   "hardness": 3.0,
-   "roughness": 0.0,
-   "specularity": 6.0
   },
   "interior": {
    "hardness": 2.0,
@@ -40,20 +25,10 @@
    "roughness": 2.25,
    "specularity": 1.5
   },
-  "tach": {
-   "hardness": 2.0,
-   "roughness": 0.0,
-   "specularity": 2.0
-  },
   "texture": {
    "hardness": 2.0,
    "roughness": 2.25,
    "specularity": 1.5
-  },
-  "texture_8c9098_glass": {
-   "hardness": 3.0,
-   "roughness": 0.0,
-   "specularity": 6.0
   }
  },
  "skins": {
@@ -106,8 +81,8 @@
     "fabric": {
      "spec_mean": 0.18,
      "texels": 442725,
-     "tilt_mean": 2.96,
-     "tilt_p95": 6.07
+     "tilt_mean": 0.76,
+     "tilt_p95": 1.56
     },
     "metal": {
      "spec_mean": 0.547,
@@ -124,8 +99,8 @@
     "ribbed": {
      "spec_mean": 0.18,
      "texels": 1553066,
-     "tilt_mean": 8.71,
-     "tilt_p95": 26.96
+     "tilt_mean": 4.13,
+     "tilt_p95": 13.87
     },
     "strut": {
      "spec_mean": 0.3,
