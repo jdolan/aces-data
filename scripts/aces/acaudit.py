@@ -172,10 +172,14 @@ def relief(material):
     return float(np.degrees(np.arctan(np.percentile(s, 98)))) if s.size else 0.0
 
 
-def rib_limit():
-    """RIB_LIMIT, as surfaces/common.py has it."""
-    with open(os.path.join(HERE, 'surfaces', 'common.py')) as f:
-        return float(re.search(r'^RIB_LIMIT = (\S+)', f.read(), re.M).group(1))
+def rib_limit(model):
+    """The aircraft's RIB_LIMIT: its recipe's own, else surfaces/common.py's."""
+    for name in (model, 'common'):
+        path = os.path.join(HERE, 'surfaces', name + '.py')
+        if os.path.exists(path):
+            found = re.search(r'^RIB_LIMIT = (\S+)', open(path).read(), re.M)
+            if found:
+                return float(found.group(1))
 
 
 def audit(name):
@@ -322,7 +326,7 @@ def audit(name):
     n_rods = len(rods)
     ribs = max((relief(materials[n]) for n in skins), default=0.0)
     report = {
-        'ribs': ribs, 'nose m2': nose, 'drawn ribs': float(drawn),
+        'ribs': ribs, 'nose m2': nose, 'drawn ribs': float(drawn), 'limit': rib_limit(model),
         'texels/m': median,
         'rods on a skin': on_skin['rods'], 'engine on a skin': on_skin['engine'], 'gun on a skin': on_skin['gun'],
         'maps': len(missing) + len(wrong), 'pale': len(pale), 'glare': len(glare), 'grain across': len(across),
@@ -347,7 +351,7 @@ def audit(name):
         '             stretched past %g to 1: %.0f%% (%s); on one texel: %.0f%% (%s)'
         % (STRETCH, report['stretched %'], worst(stretched) or '-', report['one texel %'], worst(one) or '-'),
         '6 ribs       the steepest relief on the skins is %.0f degrees (the rib limit is %.0f, ribs alone)'
-        % (ribs, rib_limit()),
+        % (ribs, rib_limit(model)),
         '7 shape      %s' % ('; '.join(off)[:300] or 'round parts are on their axes'),
         '9 liveries   %d, %d broken %s' % (len(liveries), len(broken), ', '.join(broken)),
         'size         %.1f MB of textures; %d triangles' % (megabytes, len(p)),
@@ -358,7 +362,7 @@ def audit(name):
 def score(r):
     """A rough order of which aircraft need the work most. Ribs count by their degrees over the limit, with 5
     allowed for the weave that lies over them."""
-    return (5 * r['drawn ribs'] * max(0.0, r['ribs'] - rib_limit() - 5) + 30 * r['nose m2'] + r['rods on a skin'] + 2 * r['engine on a skin'] + 2 * r['gun on a skin'] + 5 * r['maps'] + 3 * r['pale']
+    return (5 * r['drawn ribs'] * max(0.0, r['ribs'] - r['limit'] - 5) + 30 * r['nose m2'] + r['rods on a skin'] + 2 * r['engine on a skin'] + 2 * r['gun on a skin'] + 5 * r['maps'] + 3 * r['pale']
             + 3 * r['glare'] + 2 * r['grain across'] + r['no grain'] + 2 * r['blurred %'] + 2 * r['stretched %']
             + r['one texel %'] + 3 * r['off axis'] + 10 * r['broken liveries'])
 
@@ -380,7 +384,7 @@ def main():
         report = audit(name)[1]
         rows.append((score(report), name, report))
         pictures.clear()
-    keys = [k for k in rows[0][2] if k not in ('blurred %', 'drawn ribs')]
+    keys = [k for k in rows[0][2] if k not in ('blurred %', 'drawn ribs', 'limit')]
     print('%-20s %6s  %s' % ('aircraft', 'score', '  '.join(keys)))
     for total, name, r in sorted(rows, reverse=True):
         print('%-20s %6.0f  %s' % (name, total, '  '.join('%*.0f' % (len(k), r[k]) for k in keys)))
