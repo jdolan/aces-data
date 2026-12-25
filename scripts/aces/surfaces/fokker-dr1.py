@@ -89,7 +89,9 @@ UNIFORM = {'palette': 0.5, 'benzin': 0.6, 'spring': 0.7, 'dr1trans': 0.18}
 # Each .mat, by the first pattern its name matches: hardness and specularity, and the untinted
 # texture whose maps a tinted one shares.
 MATERIALS = [
-    (r'dr1(-[A-Za-z0-9_-]+)?|dr1trans', dict(hardness=2.0, specularity=1.5)),     # and its liveries'
+    # the wings' crosses: black that the sun greyed at the skin's hardness
+    (r'dr1trans', dict(hardness=0.6, specularity=1.5)),
+    (r'dr1(-[A-Za-z0-9_-]+)?', dict(hardness=2.0, specularity=1.5)),     # and its liveries'
     (r'leather', dict(hardness=1.5, specularity=1.5)),
     (r'wood1_808080', dict(hardness=2.0, specularity=1.5, normalmap='wood1', specularmap='wood1')),
     (r'wood1(_[0-9a-f]{6})?', dict(hardness=2.5, specularity=2.0, normalmap='wood1',
@@ -97,7 +99,6 @@ MATERIALS = [
     (r'brushed_alloy(_[0-9a-f]{6})?', dict(hardness=4.0, specularity=3.0, normalmap='brushed_alloy',
                                            specularmap='brushed_alloy')),
     (r'cylinder', dict(hardness=3.0, specularity=2.0)),
-    (r'dirtmap_1a1511', dict(hardness=0.6, specularity=0.5, specularmap='dirtmap')),     # tyres
     (r'dirtmap_(0f131d|262e2b)', dict(hardness=2.0, specularity=1.5, specularmap='dirtmap')),  # guns
     (r'dirtmap(_[0-9a-f]{6})?', dict(hardness=2.5, specularity=2.0, specularmap='dirtmap')),
     (r'palette', dict(hardness=3.0, specularity=2.0)),

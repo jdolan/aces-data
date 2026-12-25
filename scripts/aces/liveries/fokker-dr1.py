@@ -22,7 +22,9 @@ BLUE, STRUTS = (185, 214, 218), (169, 199, 196)
 # The three liveries that wear the finish (factory, lothar, voss) all take these.
 FACTORY, FACTORY_DARK = (146, 116, 68), (100, 76, 42)
 # The factory's cowling, metal panels and wheel covers, a solid olive-brown, as the F.I's were.
-OLIVE_BROWN = (94, 84, 52)
+OLIVE_BROWN = (66, 70, 44)
+# The struts and the undercarriage's legs, in the same olive, unstreaked: pale blue ones glared near white.
+STRUT_OLIVE = (72, 77, 48)
 # A livery's.
 WHITE, YELLOW, CREAM = (232, 230, 222), (222, 182, 40), (236, 232, 214)
 JET = (40, 38, 40)                      # Jacobs's black
@@ -409,7 +411,7 @@ def airframe(livery):
 
 
 _LIVERIES = {
-    'factory': {'dr1': factory_finish() + struts(STRUTS) + [
+    'factory': {'dr1': factory_finish() + struts(STRUT_OLIVE, legs=STRUT_OLIVE) + [
         dict(op='field', to=WHITE, parts=HULL, where=lambda P, N: aft(P, N) & sides(P, N)),
         # the cowling, the engine cover, wing mount and skid plate, and the wheel covers (its front ring's disc)
         dict(op='fill', to=OLIVE_BROWN, contrast=0.3,
@@ -431,7 +433,7 @@ _LIVERIES = {
         dict(op='recolour', **{'from': RED}, to=YELLOW, parts=r'/(hstab|left_elevator|right_elevator|rudder)$'),
         dict(op='field', to=FACTORY, parts=r'/fuselage/(hull|rudder)$', where=lambda P, N: (aft(P, N) & sides(P, N)) | rudder(P, N)),
     ]},
-    'voss': {'dr1': factory_finish() + struts(STRUTS) + [
+    'voss': {'dr1': factory_finish() + struts(STRUT_OLIVE, legs=STRUT_OLIVE) + [
         dict(op='field', to=WHITE, parts=HULL, where=lambda P, N: aft(P, N) & sides(P, N)),
         dict(op='recolour', **{'from': RED}, to=YELLOW, where=cowl),
         # The cowling's front ring is the wheel covers' disc: yellow, so the wheel covers are too.
