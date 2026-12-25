@@ -244,7 +244,7 @@ def split(obj, at):
         elif swatch == 'orange' and (o400.named(parts, 'avant') or o400.named(parts, 'rebord')):
             rims[1 if abs(n[1]) > 0.7 else 0].append(face)      # the cockpits' rims: one grain, along the nacelle
         elif swatch in ('orange', 'prop'):
-            rods[STRUT if o400.named(parts, 'montants') else SPRUCE].append(face)                   # struts, skids
+            rods[STRUT].append(face)                    # struts, legs and skids: bound spruce                   # struts, skids
         elif swatch == 'pale' or o400.named(parts, 'tuyeaux') or o400.named(parts, 'radiators'):
             rods[CASTING].append(face)                  # pipes, pulleys, the radiators' shells
         else:
