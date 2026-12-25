@@ -399,8 +399,12 @@ def dr1_cockpit(models, x, floor):
             X, Z, Y = map(float, a[1:4])
             vn.append((X, Y, Z))
         elif a[0] == 'usemtl':
-            material = a[1].split('/')[-1]
-        elif a[0] == 'f' and material not in DR1_SKIP:
+            # The Dr.I's own materials by their bare names, which copy_materials() copies here. What it wears of
+            # the shared materials (its fittings in materials/casting, since its polishing) keeps its whole name
+            # and needs no copy; what it borrows of another aircraft (its Spandaus) is no fitting, and is left.
+            own = a[1].startswith('aircraft/%s/' % DR1)
+            material = a[1].split('/')[-1] if own else None if a[1].startswith('aircraft/') else a[1]
+        elif a[0] == 'f' and material is not None and material not in DR1_SKIP:
             # the file's faces are reversed, as write_obj writes them
             c = [tuple(int(i) - 1 for i in s.split('/')) for s in a[1:]]
             c = [c[0], c[2], c[1]]
