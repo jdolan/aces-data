@@ -323,18 +323,37 @@ def bracing(mesh):
 # ---------------------------------------------------------------------------------------------------
 # The cars
 
-# name: (centre, length, width, height, its band of the cars' skin (v from, v to))
+# name: (centre, length, width, height, its chart of the cars' skin)
 CARS = {
-    'forward': ((58.0, 0.0, -15.4), 13.5, 3.0, 2.9, (0.70, 1.0)),
-    'after': ((-59.0, 0.0, -14.4), 12.0, 3.0, 2.9, (0.40, 0.70)),
-    'port': ((-9.0, 12.6, -13.2), 7.0, 2.1, 2.3, (0.20, 0.40)),
-    'starboard': ((-9.0, -12.6, -13.2), 7.0, 2.1, 2.3, (0.20, 0.40)),
+    'forward': ((58.0, 0.0, -15.4), 13.5, 3.0, 2.9, 'forward'),
+    'after': ((-59.0, 0.0, -14.4), 12.0, 3.0, 2.9, 'after'),
+    'port': ((-9.0, 12.6, -13.2), 7.0, 2.1, 2.3, 'wing'),
+    'starboard': ((-9.0, -12.6, -13.2), 7.0, 2.1, 2.3, 'wing'),
 }
+# The cars' skin, 2048 square, at some 150 texels a metre: a chart to each car, from its keel (the chart's foot) up one
+# side to the middle of its roof, which both its sides wear. name: (left, top, width, height in texels; the car's
+# length and half its girth in metres; where its windows are along it, from its stern, or None)
+SHEET = 2048
+CHARTS = {
+    'forward': (8, 8, 2025, 700, 13.5, 4.7, (0.42, 0.93)),
+    'after': (8, 716, 1800, 700, 12.0, 4.7, (0.35, 0.65)),
+    'wing': (8, 1424, 1050, 525, 7.0, 3.5, None),
+    'gearbox': (1100, 1424, 330, 210, 2.2, 1.4, None),
+    'tub': (1500, 1424, 300, 200, 2.0, 1.3, None),
+}
+
+
+def chart_uv(chart, along, up):
+    """The cars' skin at `along` a chart from its stern, 0 to 1, and `up` it from the keel to the roof's middle."""
+    x0, y0, w, h = CHARTS[chart][:4]
+    return np.stack([(x0 + along * w) / SHEET, 1 - (y0 + (1 - up) * h) / SHEET], -1)
+
+
 # the outriggers' gearboxes, which their propellers turn on
 GEARBOXES = [(-60.0, 13.6, -9.8), (-60.0, -13.6, -9.8)]
 
 
-def lofted(mesh, material, centre, length, width, height, band, nose=2.6, tail=1.7):
+def lofted(mesh, material, centre, length, width, height, chart, nose=2.6, tail=1.7):
     """A car's streamlined hull: a blunt bow, a tapered stern, its sides flattened."""
     t = np.linspace(-1, 1, 33)
     f = np.where(t > 0, np.power(np.clip(1 - np.abs(t) ** nose, 0, 1), 1 / nose),
@@ -350,13 +369,13 @@ def lofted(mesh, material, centre, length, width, height, band, nose=2.6, tail=1
     P = np.stack([X, Y, Z], -1)
     outward = unit(np.stack([0.6 * t[:, None] ** 5 + 0 * X, (Y - centre[1]) / width, (Z - centre[2]) / height], -1))
     N = grid_normals(P, outward)
-    UV = np.stack([(t[:, None] + 1) / 2 + 0 * X, band[0] + (band[1] - band[0]) * a[None, :] / (2 * math.pi) + 0 * X], -1)
+    UV = chart_uv(chart, (t[:, None] + 1) / 2 + 0 * X, 1 - np.abs(a[None, :] - math.pi) / math.pi + 0 * X)
     grid(mesh, material, P, UV, N)
     for end, sign in ((0, -1.0), (len(t) - 1, 1.0)):
         mid = np.array((X[end, 0], centre[1], centre[2]))
         normal = np.array((sign, 0.0, 0.0))
         for j in range(len(a) - 1):
-            mesh.tri(material, [(mid, (0.99, band[0]), normal), (P[end, j], UV[end, j], normal),
+            mesh.tri(material, [(mid, tuple(chart_uv(chart, (sign + 1) / 2, 0.3)), normal), (P[end, j], UV[end, j], normal),
                                 (P[end, j + 1], UV[end, j + 1], normal)])
 
 
@@ -390,8 +409,8 @@ def hull_at(x, y, z, inset=0.3):
 
 
 def cars(mesh):
-    for name, (c, length, width, height, band) in CARS.items():
-        lofted(mesh, 'cars', c, length, width, height, band)
+    for name, (c, length, width, height, chart) in CARS.items():
+        lofted(mesh, 'cars', c, length, width, height, chart)
         cx, cy, cz = c
         # the struts up to the hull, and a wire crossing each pair
         for dx in (-0.3 * length, 0.3 * length):
@@ -403,8 +422,8 @@ def cars(mesh):
         # exhaust pipes along the engine cars, and a radiator over each engine's end
         if name != 'forward':
             for side in (-1, 1):
-                cylinder(mesh, 'metal', (cx - 0.35 * length, cy + side * (width / 2 + 0.05), cz + 0.55),
-                         (cx + 0.05 * length, cy + side * (width / 2 + 0.05), cz + 0.55), 0.09)
+                cylinder(mesh, 'metal', (cx - 0.35 * length, cy + side * (width / 2 + 0.09), cz + 0.3),
+                         (cx + 0.05 * length, cy + side * (width / 2 + 0.09), cz + 0.3), 0.13)
         rx = cx + (0.28 * length if name != 'forward' else -0.22 * length)
         box(mesh, 'materials/radiator', (rx - 0.12, cy - 0.75, cz + height / 2 - 0.1), (rx + 0.12, cy + 0.75, cz + height / 2 + 0.95), 0.098)
     # the propellers' shafts astern of the cars
@@ -414,7 +433,7 @@ def cars(mesh):
     # the outriggers: a gearbox on struts from the hull's side, and its shaft from the after car
     for gx, gy, gz in GEARBOXES:
         side = 1 if gy > 0 else -1
-        lofted(mesh, 'cars', (gx, gy, gz), 2.2, 0.9, 0.9, (0.0, 0.2))
+        lofted(mesh, 'cars', (gx, gy, gz), 2.2, 0.9, 0.9, 'gearbox')
         for dx, dz in ((-3.0, 1.5), (3.0, 1.5), (0.0, -3.0)):
             cylinder(mesh, 'metal', (gx, gy, gz), hull_at(gx + dx, gy, gz + dz), 0.14)
         cylinder(mesh, 'metal', (gx + 0.5, gy - side * 0.4, gz), (-56.0, side * 1.3, -13.9), 0.09)
@@ -440,8 +459,9 @@ def platforms(mesh):
             def p(a, z, r=r):
                 return np.array((-98.05 + r * math.cos(a), r * math.sin(a), z))
             n0, n1 = (np.array((math.cos(a), math.sin(a), 0.0)) * sign for a in (a0, a1))
-            mesh.quad('cars', (p(a0, -0.7), (0.1, 0.05), n0), (p(a1, -0.7), (0.2, 0.05), n1),
-                      (p(a1, 0.45), (0.2, 0.15), n1), (p(a0, 0.45), (0.1, 0.15), n0))
+            u0, u1 = (tuple(chart_uv('tub', (i + d) % 5 / 5 if (i + d) % 5 or not d else 1.0, 0.0)) for d in (0, 1))
+            mesh.quad('cars', (p(a0, -0.7), u0, n0), (p(a1, -0.7), u1, n1),
+                      (p(a1, 0.45), (u1[0], u1[1] + 190 / SHEET), n1), (p(a0, 0.45), (u0[0], u0[1] + 190 / SHEET), n0))
     # the tub's floor
     for i in range(20):
         a0, a1 = 2 * math.pi * i / 20, 2 * math.pi * (i + 1) / 20
@@ -659,42 +679,73 @@ def fins_skin(finish, shine, gloss):
                    gloss, finish)
 
 
-def cars_skin():
-    """The cars' sheet metal, riveted, with windows in the forward and after cars."""
-    W, H = 2048, 1024
-    col, row = np.meshgrid((np.arange(W) + 0.5) / W, (np.arange(H) + 0.5) / H)
-    v = 1.0 - row
-    rgb = np.broadcast_to(np.array((62, 63, 64), np.float32), (H, W, 3)).copy()
-    rgb *= (1 + 0.12 * noise((H, W), (60, 120)) + 0.05 * noise((H, W), (5, 5)))[..., None]
-    seams = np.abs((col * 14 + 0.5) % 1 - 0.5) * (W / 14)
-    rgb *= (1 - 0.3 * near(seams, 1.5))[..., None]
-    rivets = near(seams - 6, 1.4) * near(np.abs((row * 90 + 0.5) % 1 - 0.5) * (H / 90), 1.4)
-    rgb *= (1 + 0.5 * rivets)[..., None]
-    bumps = 0.004 * near(seams, 3) + 0.003 * rivets + 0.0008 * noise((H, W), (3, 3))
-    glass = np.zeros((H, W), bool)
-    for band, spans, length in (((0.70, 1.0), (0.42, 0.93), 13.5), ((0.40, 0.70), (0.35, 0.65), 12.0)):
-        t = (v - band[0]) / (band[1] - band[0])          # round the car, from its underside
-        inband = (t >= 0) & (t < 1)
-        for side in (t, 1 - t):
-            pane = inband & (side > 0.29) & (side < 0.37) & (col > spans[0]) & (col < spans[1])
-            pane &= np.abs((col * length / 0.9 + 0.5) % 1 - 0.5) > 0.07
-            glass |= pane
-    frames = ndimage.binary_dilation(glass, iterations=4) & ~glass
-    rgb[frames] *= 0.45
-    rgb[glass] = np.array((58, 70, 84), np.float32) + (40 * noise((H, W), (8, 60))[glass])[..., None]
-    bumps[glass] -= 0.004
-    # soot toward the after ends
-    rgb *= (1 - 0.45 * np.clip(1 - col / 0.35, 0, 1) * (0.7 + 0.3 * noise((H, W), (30, 100))))[..., None]
-    save(rgb, 'cars.jpg')
-    normal_map(bumps.astype(np.float32), 0.006, 0.009, os.path.join(OUT, 'cars_norm.jpg'))
+PAINT = (58, 63, 68)        # the cars' blue-grey paint, as L 30's own wing car wears it at Brussels
+
+
+def cars_skin(finish):
+    """The cars' riveted duralumin sheet, painted grey: plain plates below the waist, stiffening beads along the
+    upper side, a doped fabric roof, windows in the forward and after cars, and soot toward their sterns."""
+    W = H = SHEET
+    rgb = np.broadcast_to(np.array(PAINT, np.float32), (H, W, 3)).copy()
+    rgb *= (1 + 0.08 * noise((H, W), (200, 200)) + 0.04 * noise((H, W), (14, 14)))[..., None]
+    high = np.zeros((H, W), np.float32)
+    shine = np.full((H, W), 52, np.float32)
+    for name, (x0, y0, w, h, length, girth, windows) in CHARTS.items():
+        col, row = np.meshgrid((np.arange(w, dtype=np.float32) + 0.5) / w, (np.arange(h, dtype=np.float32) + 0.5) / h)
+        xm, up = col * length, 1.0 - row                  # metres from the stern; from the keel up to the roof
+        zm = up * girth
+        px = length / w                                   # metres a texel
+        t = np.ones((h, w), np.float32)
+        hi = np.zeros((h, w), np.float32)
+        side, top = smooth(0.44, 0.46, up) * smooth(0.80, 0.78, up), smooth(0.80, 0.82, up)
+        # plates below the waist: a seam and its rivets every metre, and a row of rivets along the waist and the keel
+        seam = np.abs((xm + 0.5) % 1.0 - 0.5)
+        t *= 1 - 0.16 * near(seam, 1.2 * px) * (1 - top)
+        dots = near(np.abs((zm / 0.06 + 0.5) % 1 - 0.5) * 0.06, 1.3 * px)
+        rivets = near(seam - 0.03, 1.3 * px) * dots * (1 - top) * (1 - side)
+        along = near(np.abs((xm / 0.06 + 0.5) % 1 - 0.5) * 0.06, 1.3 * px)
+        rivets += (near(up - 0.44, 0.006) + near(up - 0.8, 0.006) + near(up - 0.03, 0.006)) * along
+        # the beads along the upper side, 7 cm apart
+        bead = near(np.abs((zm / 0.07 + 0.5) % 1 - 0.5) * 0.07, 2.0 * px) * side * smooth(0.02, 0.06, col) * smooth(0.98, 0.94, col)
+        t *= 1 + 0.07 * bead - 0.05 * near(np.abs((zm / 0.07 + 0.3) % 1 - 0.5) * 0.07, 2.0 * px) * side
+        hi += 0.8 * bead + 0.5 * rivets + 0.3 * near(seam, 2 * px) * (1 - top)
+        t *= 1 + 0.25 * rivets
+        # the roof: doped fabric over its frames, a little paler
+        frame = np.abs((xm / 0.5 + 0.5) % 1 - 0.5) * 0.5
+        t *= 1 + top * (0.10 - 0.08 * near(frame, 2 * px))
+        hi += 0.4 * top * near(frame, 3 * px)
+        # chipped and rubbed paint, and soot toward the stern
+        t *= 1 + 0.10 * np.clip(noise((h, w), (26, 40)) - 0.45, 0, 1) * (1 - top)
+        t *= 1 - 0.4 * np.clip(1 - col / 0.3, 0, 1) * (0.7 + 0.3 * noise((h, w), (30, 100)))
+        part = rgb[y0:y0 + h, x0:x0 + w] * t[..., None]
+        sh = np.full((h, w), 52, np.float32) * (1 - 0.5 * top)
+        if windows:
+            glass = (up > 0.56) & (up < 0.74) & (col > windows[0]) & (col < windows[1])
+            glass &= np.abs((xm / 0.9 + 0.5) % 1 - 0.5) > 0.07
+            frames = ndimage.binary_dilation(glass, iterations=5) & ~glass
+            part[frames] *= 0.55
+            part[glass] = np.array((30, 35, 40), np.float32) * (1 + 0.25 * noise((h, w), (20, 90))[glass])[..., None]
+            hi[glass | frames] = 0
+            hi[frames] += 0.6
+            sh[glass] = 120
+        rgb[y0:y0 + h, x0:x0 + w] = part
+        high[y0:y0 + h, x0:x0 + w] = hi
+        shine[y0:y0 + h, x0:x0 + w] = sh
+    high = ndimage.gaussian_filter(high, 0.7)
+    write_material(OUT, 'aircraft/%s/' % NAME, 'cars', rgb, high, shine, 120, finish)
 
 
 def small_skins():
+    """The propeller's laminated walnut: seven plies across each face of a blade, close in colour, the grain along it."""
     W = 256
-    col, row = np.meshgrid(np.arange(W) / W, np.arange(W) / W)
-    lamina = np.abs((row * 9 + 0.04 * noise((W, W), (40, 8))) % 1 - 0.5)
-    wood = np.array((104, 66, 34), np.float32) * (0.78 + 0.5 * lamina + 0.1 * noise((W, W), (3, 60)))[..., None]
-    save(wood, 'wood.jpg')
+    col, row = np.meshgrid((np.arange(W) + 0.5) / W, (np.arange(W) + 0.5) / W)
+    ply = np.floor(np.abs(row - 0.5) / 0.4 * 7).astype(int)
+    edge = np.abs((np.abs(row - 0.5) / 0.4 * 7 + 0.5) % 1 - 0.5)
+    tone = np.where(ply % 2 == 0, 1.0, 1.18) * (1 + 0.05 * np.sin(ply * 2.4))
+    grain = 1 + 0.07 * noise((W, W), (4, 90)) + 0.04 * noise((W, W), (2, 40))
+    wood = np.array((70, 43, 25), np.float32) * (tone * grain * (1 - 0.18 * near(edge, 0.06)))[..., None]
+    write_material(OUT, 'aircraft/%s/' % NAME, 'wood', wood, 0.15 * noise((W, W), (4, 90)), np.full((W, W), 70, np.float32),
+                   150, (1.0, 1.5, 2.0))
 
 
 def material(name, normal=False, roughness=2, specularity=1.0):
@@ -737,10 +788,8 @@ def main():
     black = fabric('hull_black', DOPE, 0.05, (1.0, 1.5, 0.6), 14, 110)
     markings_skin(black, (1.0, 1.5, 0.6), 110)
     fins_skin((1.0, 1.5, 0.6), 14, 110)
-    cars_skin()
+    cars_skin((1.0, 1.5, 1.0))
     small_skins()
-    material('cars', normal=True, specularity=1.0)
-    material('wood', specularity=2.0)
     with open(os.path.join(OUT, 'model.cfg'), 'w') as f:
         f.write('{\n"type" "eye"\n"origin" "59 0 -14.7"\n}\n')
 
