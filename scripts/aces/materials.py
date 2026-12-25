@@ -67,12 +67,13 @@ def write():
         copied(name, source)
     shape = (256, 256)
     broad, streak = noise(shape, 14, 1915), noise(shape, (1.5, 12), 1916)
-    computed('gunsteel', flat((36.0, 40.0, 48.0), 1 + 0.035 * broad + 0.02 * streak), 0.04 * streak,
-             flat((60.0, 66.0, 78.0), 1 + 0.05 * broad + 0.04 * streak), 188 + 3 * broad)
+    # the metals in shade take the blue of the sky: their own colour is near neutral, or they read navy
+    computed('gunsteel', flat((41.0, 40.0, 42.0), 1 + 0.035 * broad + 0.02 * streak), 0.04 * streak,
+             flat((68.0, 68.0, 70.0), 1 + 0.05 * broad + 0.04 * streak), 188 + 3 * broad)
     # a sand casting's skin, far darker than it looks in the sun: clouded, a soft mottle, a faint streak along u
     wide = (512, 512)
     broad, mottle, streak = noise(wide, 30, 1925), noise(wide, 4.0, 1926), noise(wide, (3, 30), 1927)
-    computed('casting', flat((50.0, 53.0, 56.0), 1 + 0.05 * broad + 0.012 * mottle + 0.03 * streak), 0.2 * mottle,
+    computed('casting', flat((54.0, 53.0, 52.0), 1 + 0.05 * broad + 0.012 * mottle + 0.03 * streak), 0.2 * mottle,
              66 * (1 + 0.08 * broad + 0.03 * mottle), 168 + 8 * broad)
     fine, broad = noise(shape, 1.0, 1919), noise(shape, 30, 1920)
     computed('enamel', flat((27.0, 26.0, 24.0), 1 + 0.03 * fine + 0.1 * broad), 0.05 * fine,
