@@ -40,7 +40,6 @@ SKINS = {
         positional=False, streak='u', relief=0.5, scratches=0.5,
         regions=[dict(rect=(0, 0, 2048, 458), up=1.0), dict(rect=(0, 458, 2048, 890), up=0.0, grime=1.35),
                  dict(rect=(0, 890, 2048, 1392), up=1.0), dict(rect=(0, 1392, 2048, 1836), up=0.0, grime=1.35)]),
-    'gear': dict(classes=['paint', ('rubber', dict(rect=(32, 48, 2000, 1448)))], positional=False, grime=1.3),
     # The Vickers: its body's greys and black blued, its brass, grips, ammunition leather and
     # turned discs.
     'gun': dict(
@@ -58,7 +57,5 @@ SKINS = {
                  ('iron', dict(rect=(400, 32, 1840, 1480))),
                  ('paint', dict(rect=(820, 60, 1740, 880)))],
         positional=False, oil=0.0, regions=[dict(rect=(400, 32, 1840, 1480), oil=0.9)]),
-    # The wires' faces sample a point each: one shine.
-    'wires': dict(classes=['steel'], positional=False, plain=True),
     'coaming': COAMING,
 }
