@@ -7,10 +7,11 @@ from shared import from_surfaces, places
 AIRCRAFT = 'sopwith-snipe'
 
 globals().update(places(AIRCRAFT, rotary=True))
-# A peacetime squadron's machine in aluminium dope, kept clean: no oil streaks (they stood brown down a silver belly), little grime,
+# A peacetime squadron's machine in aluminium dope, kept clean: no oil streaks (they stood brown down a silver belly), hardly
+# any grime (at 0.15 it mottled the silver underside),
 # and no patches.
 OIL = 0.0
-GRIME = 0.15
+GRIME = 0.05
 PATCHES = 0
 
 
