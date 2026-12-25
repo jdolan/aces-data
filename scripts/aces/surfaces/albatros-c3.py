@@ -17,15 +17,22 @@ ROUGHNESS = 2
 SOURCE = '~/Coding/aces-sources/albatros-c3/dl/Models'
 UP = os.path.join(os.environ.get('ACES_SOURCES', '~/Coding/aces-sources'), 'albatros-c3', 'up')
 FILES = [('albatros_ciii.ac', 'albatros_ciii')]
-DROPS = [r'^albatros_ciii/propfast$']
+# aircraft/albatros-c3/finishes.py takes the wires, the undercarriage, the wheels, the tail skid, the interplane
+# struts, the exhaust, the radiator's pipe and the airscrew off the skins, onto materials of their own.
+DROPS = [r'^albatros_ciii/propfast$',
+         r'/(LG-rigging|wingwires|tailskidstruts|WheelStruts|axle|tailskid|leftwheel|rightwheel)$',
+         r'/(leftinterplanes|rightinterplanes|exhaust|radiatorpipe|propeller|propshaft)$']
+
+# The source's painted mottle, raised as relief, read as stucco on the fin and the fuselage and as ripples on the
+# wings: the plywood is smooth under its varnish, and the linen taut.
+CLASSES = dict(CLASSES, ribbed=dict(CLASSES['ribbed'], detail=3.0), plywood=dict(CLASSES['plywood'], detail=1.0))
 
 SKINS = {
     'albatros_ciii_f': dict(
         source='albatros_ciii_F.png', material='aircraft/albatros-c3/albatros_ciii_f', diffuse=UP + '/albatros_ciii_F.png',
+        rewooded=True,
         rules=[
-            (r'/(leftwheel|rightwheel)$', 'tyre'),
             (r'/rad-tank$', 'metal'),
-            (r'/(LG-rigging|wingwires|tailskidstruts|axle|WheelStruts|tailskid)$', 'strut'),
             (r'/(parabell-ring)$', 'fittings'),
             (r'/padding$', 'interior'),
             (r'.', 'plywood'),
@@ -41,17 +48,16 @@ SKINS = {
                     mirror=True, spacing=0.2, offset=0.0)],
     ),
     'wood2': dict(
-        source='wood2.png', material='aircraft/albatros-c3/wood2', diffuse=UP + '/wood2.png',
+        source='wood2.png', material='aircraft/albatros-c3/wood2', diffuse=UP + '/wood2.png', rewooded=True,
         rules=[
-            (r'/(leftinterplanes|rightinterplanes)$', 'strut'),
             (r'/(throttle|rudderbar|joystick)$', 'fittings'),
             (r'.', 'interior'),
         ],
     ),
     'mercedes160': dict(
-        source='Mercedes160.png', material='aircraft/albatros-c3/mercedes160', diffuse=UP + '/Mercedes160.png',
+        source='Mercedes160.png', material='aircraft/albatros-c3/mercedes160', diffuse=UP + '/Mercedes160-engine.png',    # engine.py's
+        rewooded=True,
         rules=[
-            (r'/propeller$', 'prop'),
             (r'.', 'metal'),
         ],
     ),
@@ -65,16 +71,22 @@ TEXTURES = {
 
 MATERIALS = [
     (r'(albatros_ciii_f|albatros_ciii_w)(-[A-Za-z0-9_-]+)?', dict(hardness=2.0, specularity=1.5)),     # and the livery's
-    (r'wood2|mercedes160', dict(hardness=2.0, specularity=1.5)),
-    (r'spandau|parabellum', dict(hardness=3.0, specularity=2.5)),
+    (r'wood2', dict(hardness=2.0, specularity=1.5)),
+    # the roughness of each as Jay saved it from the aircraft viewer, which a rebuild would set to ROUGHNESS
+    (r'mercedes160', dict(roughness=3.0, hardness=2.0, specularity=1.5)),
+    (r'spandau', dict(hardness=3.0, specularity=2.5)),
+    (r'parabellum', dict(roughness=1.87, hardness=3.0, specularity=2.5)),
     # as Jay set them in the aircraft viewer, ahead of the fittings' rule
     (r'ammochute', dict(roughness=3.17, hardness=2.5, specularity=2.0)),
-    (r'avici_1', dict(roughness=2.18, hardness=2.5, specularity=3.07)),
     (r'gunbarrelholes', dict(roughness=1.0, hardness=2.5, specularity=2.0)),
     (r'ringsight', dict(roughness=0.87, hardness=1.0, specularity=2.0)),                # black (acringsight.py)
     # the small fittings' textures: the radiator's, the elevator horns', the throttle's, the cabanes', the sight, the
     # guns' barrel jackets and the wires
-    (r'albd2_f|avici_1|aviatic-bii|ammochute|gunbarrelholes|arame_1', dict(hardness=2.5, specularity=2.0)),
+    (r'albd2_f|aviatic-bii|ammochute|gunbarrelholes|arame_1', dict(roughness=0.0, hardness=2.5, specularity=2.0)),
+    # finishes.py's own: the grey-green paint, the exhaust's burnt steel, the airscrew
+    (r'greygreen', dict(roughness=1.0, hardness=1.5, specularity=3.0)),
+    (r'manifold', dict(roughness=1.0, hardness=1.0, specularity=1.5)),
+    (r'propeller', dict(roughness=0.75, hardness=1.25, specularity=3.0)),
     (r'radiator', dict(roughness=1.25, hardness=2.5, specularity=2.0)),             # radiator.py's
     (r'radiator_case', dict(roughness=1.5, hardness=2.5, specularity=2.25)),
     (r'.*glass.*', dict(hardness=3.0, specularity=6.0)),

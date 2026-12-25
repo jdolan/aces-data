@@ -7,6 +7,9 @@ paint (photos/sopwith-dolphin/hendon-nose-detail.jpg, hendon-front-fuselage-deta
 the engine's cover has (finishes.py), with no mottle; the source's panel lines, rivets and lacing, which are far
 darker than its mottle, are kept.
 
+It also darkens the khaki of all three fabric skins toward the museum's PC10, and fades the source's painted rib,
+spar and frame lines, which with the ribs' relief made a tartan of the wings (fabric()).
+
     paint.py
 
 Run it after mgg8.py and before acsurfaces.py build. It changes only texels of that pale grey, which are neither
@@ -26,11 +29,39 @@ from acmaps import noise
 
 CLEAN = os.path.join(ROOT, 'src', 'aces', 'aircraft', 'sopwith-dolphin')
 SHIPPED = os.path.join(ROOT, 'target', 'aces', 'models', 'aircraft', 'sopwith-dolphin')
-GREY = (84.0, 88.0, 88.0)       # the nose's paint, as finishes.py's cowl: far darker than it looks, the sun is strong
+GREY = (112.0, 118.0, 120.0)       # the nose's paint, as finishes.py's cowl: far darker than it looks, the sun is strong
+# PC10 as C3988 wears it, a dark olive brown (hendon-pc10-fabric-strut-closeup.jpg, about 70, 69, 47 in even light):
+# a little darker here, as the sun on a wing's top lifts it
+PC10 = (64.0, 62.0, 43.0)
+LINES = 0.4                     # how much of the source's painted rib, spar and frame lines is kept
 LINE = 0.86                     # a texel this much darker than the paint about it is a line, a rivet or a lace
 
 
+def fabric(name):
+    """A skin's doped linen: the khaki of its upper surfaces and sides darker and browner, toward C3988's PC10, and
+    the source's rib, spar and frame lines, on the khaki and on the cream underneath, kept at LINES of their
+    strength. The markings are left."""
+    path = os.path.join(CLEAN, name + '.jpg')
+    image = np.array(Image.open(path).convert('RGB')).astype(float)
+    mean, warm = image.mean(-1), image[..., 0] - image[..., 2]
+    olive = (mean > 40) & (mean < 130) & (warm > 8) & (warm < 45)
+    cream = (mean >= 130) & (warm >= 10) & (warm < 60)
+    if not olive.any() or np.abs(np.median(image[olive], axis=0) - np.array(PC10)).max() < 4:
+        print('%s: its linen is painted already' % name)
+        return
+    for cloth in (olive, cream):
+        weight = ndimage.gaussian_filter(cloth.astype(float), 6)
+        about = np.dstack([ndimage.gaussian_filter(np.where(cloth, image[..., c], 0.0), 6) for c in range(3)])
+        about /= np.maximum(weight, 1e-6)[..., None]
+        image[cloth] = (about + LINES * (image - about))[cloth]
+    image[olive] *= np.array(PC10) / np.median(image[olive], axis=0)
+    am.save_jpeg(Image.fromarray(np.clip(image, 0, 255).round().astype(np.uint8)), path)
+    print('%s: %d texels of khaki, %d of cream' % (name, olive.sum(), cream.sum()))
+
+
 def main():
+    for name in ('wings', 'tail', 'fuselage'):
+        fabric(name)
     image = np.array(Image.open(os.path.join(CLEAN, 'fuselage.jpg')).convert('RGB')).astype(float)
     mean = image.mean(-1)
     pale = (np.abs(image[..., 0] - image[..., 2]) < 9) & (mean > 120) & (mean < 216)

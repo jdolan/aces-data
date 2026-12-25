@@ -1,8 +1,0 @@
-{
-	diffusemap aircraft/staaken-r6/iron
-	roughness 2
-	hardness 1
-	specularity 2
-	normalmap aircraft/staaken-r6/iron_norm
-	specularmap aircraft/staaken-r6/iron_spec
-}

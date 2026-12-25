@@ -10,6 +10,10 @@ globals().update(places(AIRCRAFT))
 # no patches, and a third of the oil: the khaki turned to blotches and brown streaks
 PATCHES = 0
 OIL = 0.3
+# and a third of the grime and dirt: C3988's linen is clean and even, above and below, and the undersides read as
+# stained stone (photos/sopwith-dolphin/hendon-underside-lower-wing-left.jpg)
+GRIME = 0.3
+DIRT = 0.3
 
 
 def plain(cls):
@@ -17,9 +21,9 @@ def plain(cls):
 
 
 SKINS = {
-    'wings': dict(classes=from_surfaces(), wear=0.2, scratches=0.15, grime=0.5),
-    'fuselage': dict(classes=from_surfaces(metal='paint'), wear=0.2, scratches=0.15, grime=0.5),
-    'tail': dict(classes=from_surfaces(), wear=0.2, scratches=0.15, grime=0.5),
+    'wings': dict(classes=from_surfaces(), wear=0.1, scratches=0.1),
+    'fuselage': dict(classes=from_surfaces(metal='paint'), wear=0.1, scratches=0.1),
+    'tail': dict(classes=from_surfaces(), wear=0.1, scratches=0.1),
     'fittings': dict(classes=from_surfaces(strut='paint'), wear=0.0, scratches=0.0),
     'propeller': dict(classes=from_surfaces()),
     'dials': dict(classes=['gauge'], positional=False),

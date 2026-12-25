@@ -1,0 +1,22 @@
+#!/bin/bash
+# rebuild.sh : everything that follows the Sopwith Camel's conversion, in order: its maps and weathering from the
+# recipes, then its own scripts, then its liveries. Each step leaves alone what it has already done, so a second
+# run changes nothing. The builds write every .mat from the recipes' defaults; the values that were saved from the
+# aircraft viewer are kept: each .mat that was there before is put back as it was.
+set -euo pipefail
+HERE=$(cd "$(dirname "$0")" && pwd); A=$(cd "$HERE/../.." && pwd)
+D=$(cd "$A/../../target/aces/models/aircraft/sopwith-camel" && pwd)
+PY="${PYTHON:-/Users/jdolan/Coding/quetoo/src/tools/.venv/bin/python3} -I -B"
+HEAVY="$HOME/Coding/aces-sources/tools/pictures/heavy.sh"; [ -x "$HEAVY" ] || HEAVY=
+KEEP=$(mktemp -d); trap 'rm -rf "$KEEP"' EXIT
+cp "$D"/*.mat "$KEEP"/
+$PY "$HERE/nose.py"             # the nose's metal faces, a material of their own
+$PY "$HERE/finishes.py"         # struts and skid to spruce, the airscrew, wheel covers and tyres
+cd "$A"
+$HEAVY $PY acsurfaces.py build surfaces/sopwith-camel.py
+$HEAVY $PY acdetail.py build detail/sopwith-camel.py
+$PY "$HERE/windscreen.py"       # the windscreen's frame and glass
+$PY "$HERE/engine.py"           # the Clerget's steel
+$PY "$HERE/metals.py"           # steel fittings and copper pipes
+$PY "$HERE/finishes.py"         # the airscrew's and the covers' textures again, should a build have touched them
+cp "$KEEP"/*.mat "$D"/

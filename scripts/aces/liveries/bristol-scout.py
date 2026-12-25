@@ -9,9 +9,14 @@ LIVERIES_DIR = os.path.join(os.environ.get('ACES_SOURCES', '~/Coding/aces-source
                             'Bristol-Scout', 'Models', 'Liveries')
 
 
+# The fuselage's with its aluminium panels painted afresh, as the default's are, by aircraft/bristol-scout/panels.py.
+WORK = os.path.join(os.environ.get('ACES_OUT', os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..',
+                                                              '..', 'build', 'aircraft')), 'bristol-scout.work')
+
+
 def whole(fuse, wings):
     """A livery of FlightGear's fuselage and wing textures, by their names in its Liveries."""
-    return {'bristol1': [dict(op='image', image=os.path.join(LIVERIES_DIR, fuse + '.png'))],
+    return {'bristol1': [dict(op='image', image=os.path.join(WORK, fuse + '.png'))],
             'bristol2': [dict(op='image', image=os.path.join(LIVERIES_DIR, wings + '.png'))]}
 
 
