@@ -34,6 +34,7 @@ TACHOMETER = (0.112, 0.287, 0.04)        # clear of the gun's wooden handle, whi
 AIR_SPEED = (0.2, 0.213, 0.042)
 ALTIMETER = (-0.168, 0.28, 0.035)
 PRESSURE = (-0.1425, 0.2045, 0.0185)        # inside the model's own brass ring
+DEEP_RED, GLASS_BLUE = (105.0, 24.0, 20.0), (44.0, 62.0, 98.0)
 SWITCHES = ((0.025, 0.277, 'LEADING', 'MAGNETO'), (0.025, 0.232, 'TRAILING', 'MAGNETO'))
 
 
@@ -164,7 +165,30 @@ def paint():
     write_material(FOLDER, M, 'board', colour, height, np.dstack((shine,) * 3), gloss, (1.0, 1.5, 2.0))
 
 
+def tubes():
+    """The hand pump at the pilot's right wore the palette's pure red, like a toy, and the sight glass on the board its
+    pure blue: the red is an aged, deep one, the blue a dull glass blue. Their swatches alone are repainted, each texel
+    keeping its light and dark; a picture with no such texel left is not written."""
+    done = 0
+    for file in ('pump.jpg', 'sight.jpg', 'sightglass_glass.png'):
+        path = os.path.join(FOLDER, file)
+        im = Image.open(path)
+        a = np.asarray(im.convert('RGBA'), dtype=np.float32).copy()
+        r, g, b = a[..., 0], a[..., 1], a[..., 2]
+        red = (r > 150) & (g < 90) & (b < 90)
+        blue = (b > 150) & (r < 140) & (g < 140)
+        if red.mean() + blue.mean() < 0.005:                # a repainted swatch's edge keeps a few such texels
+            continue
+        a[red, :3] = np.array(DEEP_RED) * (r[red] / 235.0)[:, None]
+        a[blue, :3] = np.array(GLASS_BLUE) * (b[blue] / 254.0)[:, None]
+        out = Image.fromarray(np.clip(a, 0, 255).round().astype(np.uint8))
+        (out if im.mode == 'RGBA' else out.convert('RGB')).save(path, quality=92)
+        done += 1
+    return done
+
+
 def main():
+    tubes()
     moved = board(os.path.join(FOLDER, 'sopwith-triplane.obj'))
     paint()
     cfg = os.path.join(FOLDER, 'model.cfg')             # the board is of the cockpit, as the sheet it left is
