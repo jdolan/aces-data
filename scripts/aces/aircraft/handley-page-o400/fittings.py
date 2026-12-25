@@ -39,7 +39,7 @@ PINE_TILE = 1.6                                 # the metres that one repeat of 
 # on the cockpit's rim, the dorsal one on the skin about the hatch. And the gunners' seats (along, up), as aircraft.json
 # has them, the grip that the game puts a post at (PM_GUNNER_GRIP), and the gun's pivot in the post's axes.
 RINGS = ((9.05, -0.238, 0.385, 0.44), (2.0, 0.427, 0.3275, 0.385))
-SEATS = ((8.88106, -0.6133), (2.0, -0.08))
+SEATS = ((9.05, -0.5553), (2.0, -0.08))
 GRIP = (0.15, 0.58)
 PIVOT = (0.1786, 0.076)
 THICK = 0.022
