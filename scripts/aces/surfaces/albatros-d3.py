@@ -8,48 +8,57 @@ AIRCRAFT = 'albatros-d3'
 ROUGHNESS = 2
 
 # FGMEMBERS-NONGPL's Albatros-DIII/Models, converted as target/aces/docs/models-albatros-d3.txt says.
-# Its fuselage, fin and tail are fuse.png, its wings wings1.png, and its struts, wheels, propeller and
-# cockpit int-wood.png. Its plywood fuselage carries the fin; the tailplane, elevator and rudder are
-# linen over steel tube. The undercarriage's spreader (albd2_F.png) and the sight's bead (colorsint.png),
-# small textures from the author's other models, are left flat, as are the instruments' faces.
+# Its fuselage, fin and tail are fuse.png, its wings wings1.png, and its propeller, wheel covers and
+# cockpit int-wood.png. Its plywood fuselage carries the fin and the tailplane, which is plywood too (the
+# replica's is varnished: photos/albatros-d3, "MarkusTatscher Albatros DIII craftlab"); the elevator and
+# rudder are linen over steel tube. The engine, the exhaust, the struts, the tyres, the wires and the small
+# fittings have materials of their own or the shared ones (aircraft/albatros-d3/finishes.py), and are
+# dropped here. The instruments' faces are left flat.
 SOURCE = '~/Coding/aces-sources/albatros-d3/dl/Models'
-UP = os.path.join(os.environ.get('ACES_SOURCES', '~/Coding/aces-sources'), 'albatros-d3', 'up')
+# aircraft/albatros-d3/paint.py's sheets, painted again over the upscales
+CLEAN = os.path.join(os.environ.get('ACES_SOURCES', '~/Coding/aces-sources'), 'albatros-d3', 'clean')
 FILES = [('albatros_diii.ac', 'albatros_diii')]
-DROPS = [r'^albatros_diii/(propfast|line)$']
+DROPS = [r'^albatros_diii/(propfast|line)$',
+         r'^albatros_diii/(engine|pipe|VstrutL|VstrutR|NstrutsL|NstrutsR|LG-struts|wheelaxle)$']
+
+# The author's plywood is blotched light and dark, and the upscale's blotches rise as dimples: its relief is the
+# panels' seams and nail rows, and little else. The doped surfaces are painted flat, so their relief is their ribs.
+CLASSES = dict(CLASSES, plywood=dict(CLASSES['plywood'], detail=1.2, grain=0.006),
+               ribbed=dict(CLASSES['ribbed'], detail=3.0))
 
 SKINS = {
-    # Its clean skin and relief are the factory livery's, of the same layout, which every livery is painted
-    # over and worn as: the red line along the model's own paint (the krefft livery) would stand in the relief
-    # and the grime of them all. The default wears factory-2 (the liveries recipe's DEFAULT_LIVERY).
+    # Its clean skin and relief are the bare airframe's (bare.png: the factory's sheet with no cross, serial or
+    # emblem), which every livery is painted over and worn as, so that none shows another's markings through its
+    # paint. The default wears factory-2 (the liveries recipe's DEFAULT_LIVERY).
     'fuse': dict(
         source='Liveries/basefuses.png', texture='fuse.png', material='aircraft/albatros-d3/fuse',
-        diffuse=UP + '/basefuses.png',
+        diffuse=CLEAN + '/bare.png',
         rules=[
-            (r'/(stabilizer|elevator|rudder)$', 'ribbed'),
-            (r'/(engine|pipe|spinner)$', 'metal'),
+            (r'/(elevator|rudder)$', 'ribbed'),
+            (r'/spinner$', 'metal'),
             (r'/tailskid$', 'strut'),
             (r'.', 'plywood'),
         ],
         ribs=[
-            ridge(ROUGHNESS, name='tailplane and elevator', objects=r'/(stabilizer|elevator)$', span='z',
+            ridge(ROUGHNESS, name='elevator', objects=r'/elevator$', span='z',
                   mirror=True, spacing=0.2, offset=0.0),
             ridge(ROUGHNESS, name='rudder', objects=r'/rudder$', span='y', spacing=0.2, offset=0.0),
         ],
     ),
     'wings1': dict(
-        source='wings1.png', material='aircraft/albatros-d3/wings1', diffuse=UP + '/wings1.png',
+        source='wings1.png', material='aircraft/albatros-d3/wings1', diffuse=CLEAN + '/barewings.png',
         rules=[(r'.', 'ribbed')],
-        # The paint draws the rib tapes as pale lines, the D.Va's 0.34 m apart: an even comb of that
-        # spacing, laid on each large island.
+        # The D.Va's ribs, 0.34 m apart: an even comb of that spacing, laid on each large island.
         ribs=[ridge(ROUGHNESS, name='wings', objects=r'/(left|right)(up|low)wing$|/(left|right)aileron$', span='z',
                     stations='comb', spacing=0.34, min_island=100000)],
     ),
+    # the tyres have left it for the shared rubber, so the OBJ's faces are fewer than the source's
     'int-wood': dict(
-        source='int-wood.png', material='aircraft/albatros-d3/int-wood', diffuse=UP + '/int-wood.png',
+        source='int-wood.png', material='aircraft/albatros-d3/int-wood', diffuse=CLEAN + '/int-wood.png',
+        rewooded=True,
         rules=[
-            (r'/(leftwheel|rightwheel)$', 'tyre'),
+            (r'/(leftwheel|rightwheel)$', 'metal'),
             (r'/propeller$', 'prop'),
-            (r'/(VstrutL|VstrutR|NstrutsL|NstrutsR|LG-struts|wheelaxle)$', 'strut'),
             (r'/(throttlelever|rudderbar|YokeElev)$', 'fittings'),
             (r'.', 'interior'),
         ],
@@ -57,8 +66,8 @@ SKINS = {
 }
 
 # The cockpit's interior has five faces mapped over most of int-wood.png, and so shares every texel
-# with the wheels, whose class it would take: the wheels' texels, as 2048 texels square, are theirs.
-REGIONS = [dict(skin='int-wood', rect=(812, 1152, 1394, 1734), cls='tyre')]
+# with the wheels, whose class it would take: the wheel covers' texels, as 2048 texels square, are theirs.
+REGIONS = [dict(skin='int-wood', rect=(812, 1152, 1394, 1734), cls='metal')]
 
 # Textures that one class covers: relief from their own source, shine from the class.
 TEXTURES = {
@@ -76,11 +85,10 @@ MATERIALS = [
     (r'(fuse|wings1)(-[A-Za-z0-9_-]+)?', dict(hardness=2.0, specularity=1.5)),     # and their liveries'
     (r'int-wood(-[A-Za-z0-9_-]+)?', dict(hardness=2.0, specularity=1.5)),          # and its liveries' (the wheels')
     (r'spandau', dict(hardness=3.0, specularity=2.5)),
-    (r'instruments', dict(hardness=2.0, specularity=2.0)),
-    # the small fittings' textures: the spreader, the sight's ring and bead, the guns' jackets, the
-    # wires, and the palette's coloured parts
+    (r'instruments', dict(hardness=2.0, specularity=2.0, roughness=0.0)),
     (r'ringsight', dict(hardness=1.0, specularity=2.0)),            # black (acringsight.py)
-    (r'albd2_f|colorsint|gunbarrelholes|arame_1|palette', dict(hardness=2.5, specularity=2.0)),
-    (r'.*glass.*', dict(hardness=3.0, specularity=6.0)),
+    (r'gunbarrelholes', dict(hardness=2.5, specularity=2.0)),
+    (r'engine|greygreen', {}),                                      # finishes.py's own, with their maps
+    (r'.*glass.*', dict(hardness=3.0, specularity=6.0, roughness=0.0)),
     COAMING,
 ]

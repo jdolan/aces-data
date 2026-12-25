@@ -12,7 +12,7 @@ Reads albatros-d3/up/ (upscale.sh's) and writes albatros-d3/clean/, which the su
 - plain.png: the default, a plain machine: the factory's green and brown, no serial (D.2958 is one machine's), no
   emblem, and the tail's cross whole on the rudder, as the factory photograph of a new D.III has it
   (photos/albatros-d3: "Albatros D.III German fighter c1917.jpg");
-- every wing sheet: each camouflage field one flat colour with a soft edge, the undersides one pale blue, the
+- every wing sheet, and barewings.png, the clean skin with no cross: each camouflage field one flat colour with a soft edge, the undersides one pale blue, the
   radiator kept, and the crosses drawn again;
 - int-wood.png: the wheel cover in the undersides' pale blue.
 
@@ -303,6 +303,8 @@ def fuse_sheet(name, base, bare, hole, M, spec, plain=False, crossless=False):
             hinge, end = np.nonzero(M['fin'][row])[0].max(), np.nonzero(M['rudder'][row])[0].max()
             R = min(R * 0.85, (end - hinge) / 2 - 8)
             out = stamp(out, (hinge + end) / 2 + 2, cy + R * 0.35, R)
+            if plain:
+                print('the rudder\'s cross: centre %.0f, %.0f, arm %.0f' % ((hinge + end) / 2 + 2, cy + R * 0.35, R))
         else:
             out = stamp(out, cx, cy, R * (0.92 if border else 1.0), R * 0.085 if border else 0.0)
     return out
@@ -377,6 +379,7 @@ def main():
     places = find_crosses(load('basewings2'), Y < 393, least=100, dark_below=118) + \
         find_crosses(load('basewings2'), (Y >= 396) & (Y < 1082), least=100)
     print('wing crosses:', [tuple(round(float(a)) for a in p[:3]) + (p[3],) for p in places])
+    save(wing_sheet('basewings2', 3, [], None), 'barewings')        # the clean skin: no cross stands in the relief
     for name, (k, under) in WINGS.items():
         save(wing_sheet(name, k, places, under), name)
     save(wheels(MI), 'int-wood')
