@@ -14,17 +14,15 @@
   colour-free helpers of `aeg-g4/metals.py` (`faces_of`, `raster`, `bump`, `pieces`, `lay_tile`): if those change, the
   airscrew changes. Picture BOTH the default and `/c1359` after every rebuild.
 - **Left to do**, worst first:
-  1. Nose bowl head on is mottled and faceted. Repainting the sheet (`nose.py`, the metal pass of `clean.py`) changed
-     nothing visible, so it is the normal map / grime / class of those faces: look at `detail/albatros-c3.py`.
-  2. Fuselage crosses read dark grey, not black: acdetail's weathering lies over the ink. Exempt the markings or ink
-     after the grime.
-  3. The "15" of the serial "/15" on the tail is still faint (`clean.py`, the two letter passes on rows > TAIL).
-  4. Pale fuzzy patch at the pilot's rim: it is the `padding` part, classed interior, not the fuselage sheet. Give it
+  1. (Last pass: fuselage grime 0.4 -> 0.12 and cross ink (14,14,13); the nose looks smoother, crosses blacker. Not
+     re-judged close up: the nose's relief/normals may still show facets.)
+  2. The "15" of the serial "/15" on the tail is still faint (`clean.py`, the two letter passes on rows > TAIL).
+  3. Pale fuzzy patch at the pilot's rim: it is the `padding` part, classed interior, not the fuselage sheet. Give it
      a leather/grey-green picture of its own.
-  5. c1359's underwing white fields have ragged edges: `clean.py` redraws fields only on the fuselage sheet.
-  6. Wings at 4096 with sharp crosses (the Orchestrator asked; never started). Crosses are already symmetrised by
+  4. c1359's underwing white fields have ragged edges: `clean.py` redraws fields only on the fuselage sheet.
+  5. Wings at 4096 with sharp crosses (the Orchestrator asked; never started). Crosses are already symmetrised by
      `clean.py`, so upscale the `-clean` sheets.
-  7. Plywood has little sheen; struts dark green in shade; skid orange where photographs show pale varnished wood;
+  6. Plywood has little sheen; struts dark green in shade; skid orange where photographs show pale varnished wood;
      observer's ring padding colour unchecked; gunner's Parabellum speckled orange/grey; no instrument board seen
      from the pilot's eye; wheel covers flat discs with slivers; engine plain; issue #1337 (slanted ribs) unverified.
 - **Tried, and no good:** classing the plywood `lacquer` (a white sparkling band along the fuselage: it is `wood` now,
