@@ -9,6 +9,9 @@ from shared import COAMING, from_surfaces, places
 AIRCRAFT = 'albatros-d3'
 
 globals().update(places(AIRCRAFT, exhausts='right'))
+# a new machine's nose: the oil that weeps about an engine stood on the grey-green panels as dark blotches
+for engine in ENGINES:
+    engine['weep'] = 0.25
 PATCHES = 0        # a new machine: a patch's square stood by the rudder's cross
 
 SKINS = {
