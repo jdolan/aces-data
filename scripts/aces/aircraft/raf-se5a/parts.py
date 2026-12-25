@@ -42,7 +42,14 @@ BLUED, CAST, RUBBER, SPRUCE = 'materials/gunsteel', 'materials/casting', 'materi
 LEGS = SPRUCE                                   # the undercarriage's legs
 COVER = 0.26                                    # a wheel's cover reaches this far from its axle; the tyre lies beyond
 WIRE = 0.012                                    # a piece thinner than this is a wire
-KHAKI = (47.0, 36.0, 25.0)                      # the skin's own dope, PC10 as surfaces/raf-se5a.py lays it
+def _pc10():
+    """The dope's colour is set once, as PC10 in surfaces/raf-se5a.py: lighter or darker there, and both follow."""
+    import re
+    text = open(os.path.join(SCRIPTS, 'surfaces', 'raf-se5a.py')).read()
+    return tuple(float(v) for v in re.search(r'^PC10 = \((\d+), (\d+), (\d+)\)', text, re.M).groups())
+
+
+KHAKI = _pc10()                                 # the skin's own dope, for the pieces that lie off the skin
 DOPE = (1.0, 1.56, 2.18)                        # the fabric's finish, as Jay set the skin's, with no relief
 EXHAUST = (1.0, 1.0, 1.5)
 PROPELLER = (0.75, 1.25, 3.0)

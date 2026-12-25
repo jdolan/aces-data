@@ -13,13 +13,15 @@ Its order: finishes.py, engine_bay.py, cockpit.py, parts.py, `acsurfaces.py buil
 - The second proving rebuild (same bytes twice) was never run. Nor the audit after round one, nor check_aces after it.
 
 **Left to do, worst first:**
-1. Undersides: an even cream now (skin `grime=0.45`), with a faint mottle of dark spots left, and no ribs or spars
-   showing through as the photographs have them. Ribs want the relief or a drawn shadow.
-2. Exhaust front is a flat cap; wheel covers are flat discs with a dot hub: geometry.
-3. No fuselage roundel on the default; one livery only (McCudden). Texel density 162 a metre: the skin was not laid out again.
-4. The blind second look, the proving rebuild, the audit and check_aces are still to run.
+1. Exhaust front is a flat cap; wheel covers are flat discs with a dot hub: geometry.
+2. One livery only (McCudden). Texel density 162 a metre: the skin was not laid out again.
+3. The mottle under the wings is faint now; ribs and spars show as soft shadows. Fine.
+4. Never run: the proving rebuild (same bytes twice), the audit since round one, the blind look (Jay dropped it).
+5. Dope colour is ONE value: `PC10` in surfaces/raf-se5a.py (parts.py reads it). Jay may want it lighter: change PC10
+   (and PANEL beside it), run rebuild.sh. (43,33,24) draws as a dark chocolate; the first try (62,52,36) was olive-tan.
 
 **Fixed, 25 Dec, and seen fixed:**
+- Fuselage roundel on the default (dope() in surfaces/raf-se5a.py); ribs and spars as shadows under the cream.
 - Nose sides: the panels' paint had landed, but (56,53,47) beside a dope of (62,52,36) reads as one colour. Dope is now
   (43,33,24), panels (36,35,33): chocolate fabric, dark grey metal. Colours draw far lighter than their texels.
 - The Vickers' pale block: brushed_brass2, a box at x 2.05 to 2.17, its brass near white. feed() scales it to BRASS.
