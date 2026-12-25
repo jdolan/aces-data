@@ -310,6 +310,31 @@ def plain(colour, vary=0.035):
     return draw
 
 
+def side_islands(X, Y):
+    """The fuselage's two sides in the skin, and not its decking and belly, which lie lower in the sheet. The
+    texels along a side's upper edge belong by turns to the side and to the decking's faces, so that a test of
+    which way a texel faces leaves a comb of the old paint there, a zipper along the fuselage."""
+    return Y < 1560 * len(X[0]) / 2048
+
+
+NOT_HULL = r'/(metal/|rudder|elevator|hstab|under_carriage|wings/)|' + GAUGES
+
+
+def hull_region(X, Y):
+    """The fuselage's islands in the skin, with the texels along their edges that the model uses and the surfaces
+    recipe gives to no part: a step that names the hull leaves the old paint in those, a dotted seam on the model."""
+    k = len(X[0]) / 2048
+    x, y = X / k, Y / k
+    sides = (y >= 1040) & (y < 1500) & (x >= 120) & (x < 1185)
+    decks = (y >= 1560) & (y < 1900) & (x >= 150)
+    dials = ((x >= 1510) & (x < 1840) & (y >= 1400) & (y < 1720)) | ((x >= 340) & (x < 630) & (y >= 1440) & (y < 1720))
+    return (sides | decks) & ~dials
+
+
+def hull_sides(X, Y):
+    return hull_region(X, Y) & side_islands(X, Y)
+
+
 def streaks():
     """The steps of the streaked finish: the upper surfaces and the fuselage's sides and decking streaked, every
     underside turquoise. The tailplane's and elevators' undersides share their tops' texels, and are streaked."""
@@ -318,9 +343,9 @@ def streaks():
         dict(op='draw', draw=wing_streaks, texels=lambda X, Y: (X >= WING_ISLANDS[0][0] * len(X[0]) / 2048) &
              (X < WING_ISLANDS[1][1] * len(X[0]) / 2048) & (Y < 1470 * len(X[0]) / 2048), not_parts=GAUGES),
         dict(op='draw', draw=wing_streaks, parts=WINGS + '|' + TAIL),
-        dict(op='draw', draw=hull_streaks, parts=HULL, where=above),
+        dict(op='draw', draw=hull_streaks, where=above, texels=hull_region, not_parts=NOT_HULL),
         dict(op='draw', draw=plain(TURQUOISE), parts=UNDERSIDES),
-        dict(op='draw', draw=plain(TURQUOISE), parts=HULL, where=under),
+        dict(op='draw', draw=plain(TURQUOISE), where=under, texels=hull_region, not_parts=NOT_HULL),
     ]
 
 
@@ -357,13 +382,13 @@ def iron_cross(where, field=None, border=0.0, ground=0.36):
             colour[:] = np.array(field, np.float32) / 255
             cover = np.maximum(cover, box)
         colour = colour * (1 - black[..., None]) + np.array((0.075, 0.075, 0.08), np.float32) * black[..., None]
-        return colour, (cover * (np.abs(N['z']) > 0.3)).astype(np.float32)
+        return colour, cover.astype(np.float32)
     return draw
 
 
 def crosses(field=RUDDER_WHITE, border=0.0, tail=True):
     """The fuselage's cross on its field, and the white rudder's."""
-    out = [dict(op='draw', draw=iron_cross('hull', field, border), parts=HULL, where=aft)]
+    out = [dict(op='draw', draw=iron_cross('hull', field, border), where=aft, texels=hull_sides, not_parts=NOT_HULL)]
     if tail:
         out += [dict(op='draw', draw=plain(RUDDER_WHITE, 0.02), parts=r'/fuselage/rudder$', where=rudder),
                 dict(op='draw', draw=iron_cross('rudder'), parts=r'/fuselage/rudder$')]
@@ -422,7 +447,7 @@ _LIVERIES = {
         *panels(RED, contrast=0.5),
         dict(op='recolour', **{'from': BLUE}, to=RED),
         dict(op='recolour', **{'from': RED}, to=WHITE, parts=r'/fuselage/rudder$', where=rudder),
-    ] + bare_metal(RED) + struts(RED, legs=RED)},
+    ] + bare_metal(RED) + struts(RED, legs=RED) + crosses() + [dict(op='bleed', radius=24)]},
     'lothar': {'dr1': factory_finish() + [
         # Jasta 11's red: the cowling, the wheel covers, the struts and the legs.
         dict(op='recolour', **{'from': RED}, to=RED, where=cowl),
@@ -431,15 +456,16 @@ _LIVERIES = {
         # His yellow: the fuselage aft of the cockpit, all round, and the tail.
         dict(op='recolour', **{'from': RED}, to=YELLOW, parts=HULL, where=aft),
         dict(op='recolour', **{'from': RED}, to=YELLOW, parts=r'/(hstab|left_elevator|right_elevator|rudder)$'),
-        dict(op='field', to=FACTORY, parts=r'/fuselage/(hull|rudder)$', where=lambda P, N: (aft(P, N) & sides(P, N)) | rudder(P, N)),
-    ]},
+        dict(op='draw', draw=iron_cross('hull', STREAK, 0.03), where=aft, texels=hull_sides, not_parts=NOT_HULL),
+        dict(op='draw', draw=iron_cross('rudder', STREAK, 0.03, ground=0.31), parts=r'/fuselage/rudder$'),
+    ] + [dict(op='bleed', radius=24)]},
     'voss': {'dr1': factory_finish() + struts(STRUT_OLIVE, legs=STRUT_OLIVE) + [
         dict(op='field', to=WHITE, parts=HULL, where=lambda P, N: aft(P, N) & sides(P, N)),
         dict(op='recolour', **{'from': RED}, to=YELLOW, where=cowl),
         # The cowling's front ring is the wheel covers' disc: yellow, so the wheel covers are too.
         dict(op='recolour', **{'from': RED}, to=YELLOW, parts=r'/disk_[lr][io]$'),
         dict(op='draw', draw=voss_face, where=cowl),
-    ]},
+    ] + crosses() + [dict(op='bleed', radius=24)]},
     'jacobs': {'dr1': [
         dict(op='recolour', **{'from': RED}, to=JET),
         dict(op='recolour', **{'from': OLIVE}, to=JET),
@@ -448,7 +474,7 @@ _LIVERIES = {
         dict(op='recolour', **{'from': RED}, to=WHITE, parts=r'/fuselage/rudder$', where=rudder),
         # White crosses on black: drawn crisp over a black field that covers each old cross and its border.
         dict(op='draw', draw=jacobs_cross, parts=HULL, where=lambda P, N: aft(P, N) & sides(P, N)),
-    ] + bare_metal(JET) + struts(JET, legs=JET)},
+    ] + bare_metal(JET) + struts(JET, legs=JET) + crosses()[1:] + [dict(op='bleed', radius=24)]},
     'jasta26': {'dr1': [
         dict(op='recolour', **{'from': RED}, to=BLAU),
         dict(op='recolour', **{'from': OLIVE}, to=BLAU),
@@ -465,7 +491,7 @@ _LIVERIES = {
         dict(op='recolour', **{'from': RED}, to=WHITE, parts=r'/fuselage/rudder$', where=rudder),
         dict(op='field', to=WHITE, parts=HULL, where=lambda P, N: band(-1.14, -0.40)(P, N) & sides(P, N)),
         dict(op='draw', draw=jasta26_x, parts=HULL, where=sides),
-    ] + struts(BLAU, legs=BLAU)},
+    ] + struts(BLAU, legs=BLAU) + crosses(field=None) + [dict(op='bleed', radius=24)]},
     'jasta18': {'dr1': [
         dict(op='recolour', **{'from': RED}, to=BLAU),
         dict(op='recolour', **{'from': OLIVE}, to=BLAU),
@@ -475,7 +501,7 @@ _LIVERIES = {
         dict(op='recolour', **{'from': RED}, to=BLUE, parts=r'_bottom$|/fuselage/hull$', where=under),
         dict(op='recolour', **{'from': RED}, to=WHITE, parts=r'/fuselage/rudder$', where=rudder),
         dict(op='draw', draw=dove, parts=HULL, where=sides),
-    ] + struts(BLAU, legs=BLAU)},
+    ] + struts(BLAU, legs=BLAU) + crosses(field=None, border=0.03) + [dict(op='bleed', radius=24)]},
 }
 
 LIVERIES = {name: airframe(skins) for name, skins in _LIVERIES.items()}
