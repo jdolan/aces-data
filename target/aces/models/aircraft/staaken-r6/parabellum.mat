@@ -1,8 +1,0 @@
-{
-	diffusemap aircraft/staaken-r6/parabellum
-	roughness 2
-	hardness 1
-	specularity 3.25
-	normalmap aircraft/staaken-r6/parabellum_norm
-	specularmap aircraft/staaken-r6/parabellum_spec
-}
