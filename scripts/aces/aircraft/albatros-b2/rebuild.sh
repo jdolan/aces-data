@@ -28,3 +28,4 @@ git checkout HEAD -- $F/alt.mat $F/asi.mat $F/divers.mat $F/fuelselector.mat $F/
   $F/pump.mat $F/tach.mat $F/texture_glass.mat $F/turn.mat $F/interior.jpg $F/interior_norm.jpg $F/interior_spec.png \
   src/aces/aircraft/albatros-b2/interior_class.png src/aces/aircraft/albatros-b2/interior_norm.jpg
 $PY -I -B $A/interior.py
+$PY -I -B $A/glass.py

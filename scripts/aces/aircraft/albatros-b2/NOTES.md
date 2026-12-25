@@ -9,26 +9,28 @@
   `smooth.py`, `nose.py` and `propeller.py` only move faces that are still on their old materials. `propeller-hub.obj`
   is written from nothing by `propeller.py`. The instrument and glass `.mat` and the interior's maps are restored from
   git at the end, on purpose: acsurfaces would overwrite them.
-- **Left to do**, worst first:
-  1. Lower wing's leading edge by the root dark and ragged (view 05, lower left): the underside's chart bleeding round.
-     Probably the sheet's underside tint under those faces; measure the sheet there, then repaint in `crosses.py tint()`.
-  2. Wing undersides dark khaki, no ribs, black scratchy ticks near the roots (04, 09). The ticks are NOT acdetail's oil
-     or soot; look for them in the upscaled sheet (`texture.png`) itself.
-  3. Louvres: two pale and two dark ticks each side of the nose (05). They are the scoops' top and bottom end caps
-     (faces about x 2.72..2.86, up -0.16 and 0.08, |z| 0.43), not holes. Cure: remodel the scoops as pressed ovals.
-  4. Wing edges undulate; the crosses' borders wobble with a grey halo (08, 10): redraw in `crosses.py`.
-  5. Cowl hatch is a drawn circle, joints hairlines; radiator reads as a roller blind; camshaft cover too white
-     (`alloy` is casting x2.2: try 1.6); brass carburettors mottled; stubs fuzzy.
-  6. Cockpit: board blurred, dials small, coaming speckled. Tyres polygonal. Windscreen opaque blue. No second livery.
-  7. Struts varnished orange; Malmen's Sk 1 has grey ones. Jay's to decide.
+- **Left to do**, worst first (a last pass on 25 Dec fixed the underside's ticks, the leading edges, the crosses, the
+  camshaft cover's white and the blue windscreen, each seen in a picture):
+  1. Louvres: two pale and two dark ticks each side of the nose. They are the scoops' top and bottom end caps (faces
+     about x 2.72..2.86, up -0.16 and 0.08, |z| 0.43), not holes. Cure: remodel the scoops as pressed ovals. Dropped
+     for now: modelling, and small at a game's distances.
+  2. Small pale dabs along the lower wing's leading edge underneath, from close: the top rows of the under side's part
+     of the sheet still hold short bars. Cure: plain cloth over the part's last dozen rows in `crosses.py tint()`.
+  3. Cowl hatch is a drawn circle, joints hairlines; radiator reads as a roller blind; brass carburettors mottled;
+     exhaust stubs fuzzy (the copper's maps).
+  4. Cockpit: board blurred, dials small (they are the model's own faces at their real size), coaming speckled. Tyres
+     polygonal. No second livery. The windscreen still takes a pale sheen from the sky at its foot.
+  5. A cloth part lies on the sheet's wood swatch (a boomerang shape, lower middle of the sheet): which part, unknown.
+  6. Not mine: struts varnished orange; Malmen's Sk 1 has grey ones. Jay's to decide; kept varnished.
+  The dark wavy lines on the lower wing's upper side are the bracing wires' shadows, not paint.
 - **Tried, and no good:** a rib set's `strength=` past the limit (byte-identical maps: `RIB_LIMIT` is the control);
-  `oil=` and `exhausts=None` against the underside ticks; blending the sheet to cure cloudy linen (the cause was
+  `oil=` and `exhausts=None` against the underside ticks (they were acdetail's MUD, thrown up by the wheels: `WHEELS = []`); painting the sheet's ground to cure the ragged leading edge alone (the roll was on three rows of texels: `leading.py`); blending the sheet to cure cloudy linen (the cause was
   acdetail's grime: `GRIME = 0.2`); painting the belly on the sheet (its faces have no area there: it has its own
   material `belly`); moving the "louvre" faces of `texture` low on the nose to the cowl (they are the wing-root strip);
   closing the scoops' "gaps" (a rounding crack, 0.1 mm); shared aluminium, casting or copper for a new part without a
   `pick` (the "as it was once" lines in `shared.py main()` swallow them on the next run).
 - **Decisions that must survive:** `texture.mat` roughness 2, hardness 1, specularity 3.25 (Jay's). `RIB_LIMIT = 16`,
-  `GRIME = 0.2`, `PATCHES = 0`. Colours after Malmen's Sk 1 "04", Vienna's HGM machine and Krakow's B.IIa
+  `GRIME = 0.2`, `PATCHES = 0`, `WHEELS = []`. Colours after Malmen's Sk 1 "04", Vienna's HGM machine and Krakow's B.IIa
   (`~/Coding/aces-sources/photos/albatros-b2/sources.md`): cream linen, plain plywood, pale grey nose, mid grey legs and
   wheel covers, rust-brown stubs, pale radiator. Observer's seat origin x 0.70622 in `aircraft.json`.
 - **Outside the repository:** `~/Coding/aces-sources/albatros-b2-up/texture.png` (the upscaled sheet, read by
