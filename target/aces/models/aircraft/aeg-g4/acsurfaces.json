@@ -223,10 +223,10 @@
   "wings": {
    "classes": {
     "ribbed": {
-     "spec_mean": 0.178,
+     "spec_mean": 0.175,
      "texels": 8586919,
-     "tilt_mean": 6.02,
-     "tilt_p95": 18.76
+     "tilt_mean": 6.01,
+     "tilt_p95": 18.66
     }
    },
    "source": "wings.jpg"
