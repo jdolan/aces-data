@@ -24,7 +24,8 @@ if [ "$OUT" = "$DATA" ]; then
     "$PYTHON" -I -c 'import sys; sys.path.insert(0, sys.argv[1]); import acjson; acjson.write_parts(sys.argv[2], [])' \
         "$Q/scripts/aces" "$OUT/aircraft.json"
 fi
-"$PYTHON" -I "$HERE/mgg8.py" $NAME "$OUT" --src "$Q/src/aces/aircraft/$NAME"
+# mgg8.py, with the fabric painted afresh as the night bombers' hexagons (night.py)
+"$PYTHON" -I "$HERE/$NAME/night.py" $NAME "$OUT" --src "$Q/src/aces/aircraft/$NAME"
 if [ "$OUT" != "$DATA" ]; then
     echo "converted into $OUT; the steps after it work on the data's own directory, so they are not run"
     exit 0
@@ -39,5 +40,9 @@ fi
 "$PYTHON" -I "$Q/scripts/aces/acsurfaces.py" mats "$SURFACES"
 # the nose and dorsal gunners' Parabellums and their posts leave the airframe, to be drawn in their hands
 "$PYTHON" -I "$Q/scripts/aces/acweapon.py" $NAME
+# the engines, exhausts, propellers, wheels and guns take materials of their own, and the shared metals
+"$PYTHON" -I "$HERE/$NAME/metals.py"
 # the ambient occlusion of what ships, last: whatever writes an OBJ again drops it
 "$PYTHON" -I "$Q/scripts/aces/acocclusion.py" $NAME
+# the wings' .mat is as Jay saved it in the viewer (specularity 1), which the recipe's defaults would raise
+git -C "$Q" checkout -- "target/aces/models/aircraft/$NAME/wings.mat"

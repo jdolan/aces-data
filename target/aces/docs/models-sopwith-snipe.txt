@@ -11,9 +11,8 @@ Nothing is decimated or left out, and every triangle is proved to be in the file
 on its wheels and skid: it is levelled by 14.24 degrees, as its rotary and airscrew lie. Its two Vickers are
 fixed, and its ailerons' horns, past the wingtips, move with them.
 
-
 The wheels of sopwith-snipe are lifted out of sopwith-snipe.obj, by scripts/aces/acwheels.py, into
-OBJs of their own: wheels (6160 triangles, radius 0.35415 m). They are the tyres, which are found as
+OBJs of their own: wheels (6160 triangles, radius 0.35031 m). They are the tyres, which are found as
 the meshes that are flat round discs with their axle along y, down at the airframe's lowest point,
 and what lies within each tyre's own cylinder: the spokes, the covers and the hub. The axle between
 the wheels, its fairing, the legs and the struts stay in the airframe. The parts of its
@@ -25,7 +24,7 @@ the data's checkout, with Q its path, after acparts.py:
     python3 $Q/scripts/aces/acwheels.py WORK sopwith-snipe
 
 The wings and tail of sopwith-snipe are lifted out of sopwith-snipe.obj, by scripts/aces/acbreak.py,
-into OBJs of their own: wing-left (11108 triangles); wing-right (11112 triangles); tail (8989
+into OBJs of their own: wing-left (16729 triangles); wing-right (16739 triangles); tail (8989
 triangles). They are found by where they lie: the tail is every face aft of x = -1.72 m, the wings
 every other face more than 0.57 m to a side of the centre line, so that the fuselage, its centre
 section and cabane, the engine and the undercarriage stay in the airframe. A wing carries its

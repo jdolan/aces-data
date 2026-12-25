@@ -14,6 +14,10 @@ SOURCE = os.path.normpath(os.path.join(HERE, '..', '..', '..', 'src', 'aces', 'a
 
 # The relief as the engine draws it, the D.IV's (see LIVERIES.md).
 ROUGHNESS = 2.0
+# The RAF Museum's C3988 shows low ridges on the lower wing's top at a raking angle, and under the upper wing flat
+# linen with the ribs marked by their tapes' lines alone (photos/sopwith-dolphin/hendon-wing-top-tail-right.jpg,
+# hendon-underside-lower-wing-left.jpg). At 30, and at the 35 that the audit measured, they were dark bands.
+RIB_LIMIT = 22.0
 
 CLASSES = dict(CLASSES,
                # the source's paint is mottled and streaked: raised as relief it is stucco on flat linen
@@ -58,6 +62,6 @@ MATERIALS = [
     # the airscrew's own picture, which aircraft/sopwith-dolphin/finishes.py writes whole, last: the same values
     (r'propeller', dict(roughness=0.5, hardness=1.25, specularity=3.0)),
     # finishes.py's own: painted metal, burnt steel, the wheel covers' fabric. Their .mat files are its own.
-    (r'cowl|tubes|manifold|disc', {}),
+    (r'cowl|tubes|manifold|disc|spruce', {}),
     (r'glass', dict()),                       # the windscreen, blended, as an aircraft's glass is
 ]
