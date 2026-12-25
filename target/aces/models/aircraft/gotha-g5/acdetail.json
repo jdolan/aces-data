@@ -53,17 +53,16 @@
  },
  "texture": {
   "classes": {
-   "aluminium": 0.0112,
+   "aluminium": 0.0,
    "lacquer": 0.0064,
-   "linen": 0.3709,
-   "paint": 0.0534,
+   "linen": 0.3708,
+   "paint": 0.0506,
    "rubber": 0.0089,
-   "steel": 0.0231,
-   "wood": 0.0002
+   "steel": 0.0227
   },
   "default": {
-   "gloss_median": 13.4,
-   "spec_mean": 0.141
+   "gloss_median": 13.3,
+   "spec_mean": 0.131
   },
   "specularity": 3.25
  }

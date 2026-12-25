@@ -1,5 +1,5 @@
 #!/bin/bash
-# rebuild.sh : the Gotha G.V's struts, deck, skin and maps, from its scripts. Run it twice: the second run changes
+# rebuild.sh : the Gotha G.V's struts, deck, metal parts, skin and maps, from its scripts. Run it twice: the second run changes
 # nothing. acsurfaces.py and acdetail.py remake the engine's and the guns' maps too, and reset the roughness of the
 # flat materials (the glass, the instruments), all of which are as Jay left them: those are put back from git.
 cd "$(dirname "$0")/../../../.." || exit 1
@@ -8,6 +8,7 @@ A=scripts/aces
 D=target/aces/models/aircraft/gotha-g5
 $P $A/aircraft/gotha-g5/struts.py &&
 $P $A/aircraft/gotha-g5/deck.py &&
+$P $A/aircraft/gotha-g5/metals.py &&
 $P $A/aircraft/gotha-g5/repaint.py | tail -1 &&
 $P $A/acsurfaces.py build $A/surfaces/gotha-g5.py | grep -i "texture\|ribbed" &&
 $P $A/acdetail.py classes $A/detail/gotha-g5.py | tail -2 &&
