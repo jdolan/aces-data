@@ -23,6 +23,7 @@ WIRE = 'materials/gunsteel'
 SKINS = ('aircraft/fokker-e3/texture', 'aircraft/fokker-e3/cowl')
 REACH = 0.15            # an end farther than this from a surface, in metres, is not one that fell short of it
 UNDER = 0.01            # how far under the skin an end is carried
+BACK = 0.45             # an end is drawn back this far at most: a shallow wire runs 0.4 m through the thin wing
 
 
 def load(path):
@@ -78,7 +79,7 @@ def main():
                 reach = float((tip - middle) @ way)
                 crossed = hits(triangles, middle, way)
                 crossed = crossed[crossed > 0]
-                if not len(crossed) or abs(crossed[0] - reach) > REACH + 0.05:
+                if not len(crossed) or not -BACK < crossed[0] - reach < REACH + 0.05:
                     continue
                 gap = crossed[0] + UNDER - reach
                 if abs(gap) < 0.001:
