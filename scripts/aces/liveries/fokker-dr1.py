@@ -366,7 +366,7 @@ def streaks():
 CROSSES = {'hull': (-0.684, 0.045, 0.262), 'rudder': (-2.421, 0.436, 0.247)}
 
 
-def iron_cross(where, field=None, border=0.0, ground=0.36):
+def iron_cross(where, field=None, border=0.0, ground=0.36, band=False):
     """A cross pattee drawn on either side of the fuselage or the rudder, its edges smooth: black, with a white
     `border` (metres) about it, on a square `field` of a colour (`ground` of a metre from its middle to its edge)
     or on the paint that is there."""
@@ -391,6 +391,10 @@ def iron_cross(where, field=None, border=0.0, ground=0.36):
         if field is not None:
             box = np.minimum(np.clip(0.5 + (ground - np.abs(u)) / soft, 0, 1),
                              np.clip(0.5 + (ground - np.abs(v)) / soft, 0, 1))
+            if band:        # the field alone, right round the fuselage
+                box = np.clip(0.5 + (ground - np.abs(u)) / soft, 0, 1)
+                black = white = np.zeros_like(black)
+                cover = box
             colour[:] = np.array(field, np.float32) / 255
             cover = np.maximum(cover, box)
         colour = colour * (1 - black[..., None]) + np.array((0.075, 0.075, 0.08), np.float32) * black[..., None]
@@ -404,6 +408,11 @@ def crosses(field=RUDDER_WHITE, border=0.0, tail=True):
     out = [dict(op='draw', draw=iron_cross('hull', field, border), parts=HULL,
                 where=lambda P, N: aft(P, N) & (np.abs(N['z']) > 0.7)),
            dict(op='draw', draw=iron_cross('hull', field, border), where=aft, texels=hull_sides, not_parts=NOT_HULL)]
+    if field is not None:
+        # the field goes on over the decking and under the belly, a band as the replicas of 403/17 wear it: cut off
+        # at the longerons, its edge was a comb of the side's texels and the decking's
+        out.append(dict(op='draw', draw=iron_cross('hull', field, border, band=True), where=aft,
+                        texels=lambda X, Y: hull_region(X, Y) & ~side_islands(X, Y), not_parts=NOT_HULL))
     if tail:
         out += [dict(op='draw', draw=plain(RUDDER_WHITE, 0.02), parts=r'/fuselage/rudder$'),
                 dict(op='draw', draw=iron_cross('rudder'), parts=r'/fuselage/rudder$')]
