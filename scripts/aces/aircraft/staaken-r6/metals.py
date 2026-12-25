@@ -32,6 +32,7 @@ m.FOLDER = FOLDER = os.path.normpath(os.path.join(HERE, '..', '..', '..', '..', 
 m.M = M = 'aircraft/%s/' % AIRCRAFT
 X, UP, ACROSS = m.X, m.UP, m.ACROSS
 STACK = (1.0, 1.0, 1.5)         # the exhaust stacks' roughness, hardness and specularity; surfaces/staaken-r6.py holds the same
+PROPELLER = (0.35, 1.0, 2.5)    # the propellers': little relief, or a blade in the sun sparkles
 FLAT = ('iron', 'alloy', 'brass', 'exhaust', 'parabellum', 'gun')       # the conversion's, which nothing wears after this
 
 
@@ -42,6 +43,19 @@ def stack():
     colour = np.array((38.0, 31.0, 27.0)) * (1 + 0.04 * soft + 0.04 * broad)[..., None]
     write_material(FOLDER, M, 'stack', colour, 0.15 * soft, np.dstack((30 * (1 + 0.05 * broad),) * 3),
                    95 + 5 * broad, STACK)
+
+
+def calm():
+    """The propellers' picture with its plies and grain at 0.4 of their contrast: the AEG's plies, laid by the blade's
+    depth, cross a blade this broad as a tartan. Halberstadt's and the AEG's own blades (photos/gotha-g5,
+    photos/aeg-g4) are one warm brown whose plies hardly show."""
+    from PIL import Image
+    from scipy import ndimage
+    path = os.path.join(FOLDER, 'propeller.jpg')
+    image = np.array(Image.open(path).convert('RGB')).astype(float)
+    broad = np.dstack([ndimage.gaussian_filter(image[..., c], 24) for c in range(3)])
+    out = broad + 0.4 * (image - broad)
+    Image.fromarray(np.clip(out, 0, 255).round().astype(np.uint8)).save(path, quality=92)
 
 
 def lay_all(material):
@@ -95,7 +109,9 @@ def main():
     paths = sorted(glob.glob(os.path.join(FOLDER, '*.obj')))
     for paint in (stack, m.gunjacket, m.gunstock, m.disc):
         paint()
+    m.FINISH['propeller'] = PROPELLER
     m.propeller([p for p in paths if os.path.basename(p).startswith('propeller')])
+    calm()
     total = {}
 
     def count(name, n):
@@ -110,9 +126,9 @@ def main():
         count('exhaust', m.move(path, 'exhaust', lay_exhaust))
         count('gun', m.move(path, 'gun', lay_all(m.BLUED)))
         count('parabellum', m.move(path, 'parabellum', m.lay_gun, scale))
-        if base.startswith('wheels'):
-            count('tyres', m.move(path, 'fittings', lay_tyres))
-            count('covers', m.move(path, 'fittings', lay_discs))
+        # the bogies' wheels are in the wheels' files, the nose's pair in the airframe's
+        count('tyres', m.move(path, 'fittings', lay_tyres))
+        count('covers', m.move(path, 'fittings', lay_discs))
     for name in FLAT:
         for file in glob.glob(os.path.join(FOLDER, name + '.*')) + glob.glob(os.path.join(FOLDER, name + '_*')):
             os.remove(file)
