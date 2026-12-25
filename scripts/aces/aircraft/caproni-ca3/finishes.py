@@ -317,7 +317,7 @@ def smooth(obj):
     """The booms' noses under the outer engines are a few flat faces each, and were lit as such. Each corner there
     takes the mean of the normals of the faces that meet at it, less any that turn more than 70 degrees from its own."""
     faces = [f for f in obj.groups.get(HULL, [])
-             if all(2.15 < obj.p[c[0] - 1][0] and 1.7 < abs(obj.p[c[0] - 1][2]) < 2.5 for c in f)]
+             if all(1.7 < abs(obj.p[c[0] - 1][2]) < 2.5 for c in f) and max(obj.p[c[0] - 1][0] for c in f) > 2.15]
     at = collections.defaultdict(list)
     normals = []
     for face in faces:
@@ -351,8 +351,7 @@ def main():
             continue
         obj = Obj(path)
         moved = split(obj, at) + split_interior(obj)
-        if os.path.basename(path) == 'caproni-ca3.obj':
-            smooth(obj)
+        smooth(obj)                     # the booms are the wings' parts
         obj.groups = collections.OrderedDict((k, v) for k, v in obj.groups.items() if v)
         obj.write()
         if moved:
