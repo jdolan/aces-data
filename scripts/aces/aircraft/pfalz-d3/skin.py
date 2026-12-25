@@ -74,7 +74,7 @@ BOLT = 1.35                                      # the width of a bolt of the fa
 TAPE = np.array((50, 66, 92), np.float32)                  # the tapes, in a plain mid blue
 BLACK, WHITE = np.array((26, 24, 24), np.float32), np.array((214, 212, 204), np.float32)
 CROSSES = {'upper-top': (3.30, 1.65, 0.95), 'lower-under': (2.35, 1.48, 0.80)}      # out, along, size
-RUDDER_CROSS = (-3.00, 0.80, 0.62)               # along, up, size
+RUDDER_CROSS = (-3.11, 0.80, 0.54)               # along, up, size
 
 # the hull: the fuselage's chart, its left, top and the station of its nose-less end; the silver-grey
 HULL_X0, HULL_TOP, HULL_START = G, G, -2.82
@@ -323,12 +323,12 @@ def paint_wings():
     up = (base + (top + RUDDER[1] - ys - 0.5) * m).astype(np.float32)
     c = np.array((206, 204, 194), np.float32)[None, None] * (1 + 0.015 * cloud[area] + 0.006 * mottle[area])[..., None]
     d = np.abs((up + 0.11) % 0.22 - 0.11)
-    z = 0.12 * ridge(d, 0.020)                           # a rudder shows its ribs four times as strongly as a wing
-    c = c * (1 - 0.04 * ridge(d, 0.016))[..., None]
+    z = 0.04 * ridge(d, 0.020)                           # a rudder shows its ribs four times as strongly as a wing
     colour[area], height[area] = c, z
     shine[area], gloss[area] = 5, 50                     # flat and matt: white cloth flashes
     cx, cy = x0 + (RUDDER_CROSS[0] - station) * SCALE, top + RUDDER[1] - (RUDDER_CROSS[1] - base) * SCALE
-    stamp(colour, gloss, (cx, cy), RUDDER_CROSS[2], SCALE, edge=WHITE)
+    stamp(colour, gloss, (cx, cy), RUDDER_CROSS[2], SCALE, edge=np.array((206, 204, 194), np.float32) / 0.88)   # no border on white
+    gloss[area] = 50
     shine = np.round((shine + 0.4 * cloud) / 2) * 2
     write_material(FOLDER, M, 'wings', colour, height, np.dstack((shine,) * 3), gloss, (8.0, 1.0, 1.25))
 
@@ -483,6 +483,17 @@ def paint_exhaust():
                    np.full((n, n), 100.0), (2.0, 1.0, 1.0))
 
 
+def paint_jacket():
+    """The Mercedes' cylinders and valve gear: blue-black steel jackets, smooth and dull (the Krakow engine)."""
+    n = 256
+    cloud = noise((n, n), 40, 1936).astype(np.float32)
+    colour = np.empty((n, n, 3), np.float32)
+    colour[:] = np.array((40, 44, 52), np.float32)
+    colour *= (1 + 0.06 * cloud)[..., None]
+    write_material(FOLDER, M, 'jacket', colour, np.zeros((n, n), np.float32), np.dstack((np.full((n, n), 22.0),) * 3),
+                   np.full((n, n), 110.0), (1.5, 1.0, 1.25))
+
+
 def paint_iron():
     """Small fittings, wire ends and hinges: dull dark iron, which the shared steel's glitter is not."""
     n = 256
@@ -512,6 +523,7 @@ def main():
     paint_panel()
     paint_propeller()
     paint_iron()
+    paint_jacket()
     paint_exhaust()
     colour, height, shine, gloss, cloud = paint_hull()
     hull_crosses(colour, gloss, section)

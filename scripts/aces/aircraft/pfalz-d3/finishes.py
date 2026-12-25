@@ -37,10 +37,11 @@ SKIN = M + 'pfalz'
 PANEL = M + 'panel'
 
 SPRUCE, STEEL, ENGINE, CASTING, GUNSTEEL, RUBBER, ALUMINIUM, ENAMEL, BRASS = (
-    'woods/spruce', M + 'iron', 'materials/engine', 'materials/casting', 'materials/gunsteel',
+    'woods/spruce', M + 'iron', M + 'jacket', 'materials/casting', 'materials/gunsteel',
     'materials/rubber', 'materials/aluminium', 'materials/enamel', 'materials/brass')
 RADIATOR, COPPER = 'materials/radiator', 'materials/copper'
 # the shared steel is a tinfoil glitter on a turnbuckle or a hinge: the aircraft's own iron, dull and dark, stands in for it
+# the shared engine is rust and white flecks in the sun: a Mercedes' cylinders are blue-black jackets, its own 'jacket'
 EXHAUST = M + 'exhaust'                             # pipes and manifold: burnt black steel, without the shared engine's rust
 COWL = M + 'cowl'                                   # the nose's sheet: its own dull grey, not the shared bright aluminium
 # the metres that one repeat of each picture covers (woods.py's TILE_CM, materials.py's FINISH)
