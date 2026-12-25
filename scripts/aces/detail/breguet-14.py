@@ -11,7 +11,7 @@ PATCHES = 2
 # their full strength lay on the pale undersides as blotches, like a second camouflage.
 DIRT = 0.2
 FADE_AMOUNT = 0.15
-OIL = 0.5
+OIL = 0.25
 
 SKINS = {
     'texture': dict(classes=from_surfaces(*FG)),

@@ -2,6 +2,7 @@
 # Rebuilds the Breguet 14's materials and maps from its scripts, in order, on the OBJs as convert.sh leaves them (or
 # as they are: every step run again changes nothing). Run it from the aces-data checkout, through heavy.sh.
 set -euo pipefail
+cd "$(dirname "$0")/../../../.."        # the repository's root, wherever this is started from
 PY=${ACES_PYTHON:-/Users/jdolan/Coding/quetoo/src/tools/.venv/bin/python3}
 export ACES_SOURCES=${ACES_SOURCES:-$HOME/Coding/aces-sources}
 A=scripts/aces/aircraft/breguet-14
