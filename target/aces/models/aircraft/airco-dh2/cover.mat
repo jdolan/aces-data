@@ -1,0 +1,6 @@
+{
+	diffusemap aircraft/airco-dh2/cover
+	roughness 1
+	hardness 1
+	specularity 1.5
+}
