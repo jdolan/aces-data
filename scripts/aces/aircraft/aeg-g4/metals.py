@@ -364,14 +364,15 @@ def propeller(paths):
     figure = noise((tile, tile), (25, 90), 1943)
     at = (np.round(chord / 0.0006).astype(int) % tile, np.round(along / 0.002).astype(int) % tile)
     fibres, rings, figure = fibres[at], rings[at], figure[at]
-    # the plies, through the blade: walnut and ash by turns, a glue line between
+    # the plies, through the blade: one warm orange brown, each ply a shade from the next and a faint glue line
+    # between, as the survivor's are (Ottawa, AEG_GIV_CASM_2012_4.jpg); they were bold stripes of walnut and ash
     t = pos[..., X] / PLY + 0.06 * figure
     k, f = np.floor(t), t - np.floor(t)
     edge = np.minimum(f, 1 - f)
-    walnut, ash = np.array((27.0, 17.0, 11.0)), np.array((36.0, 24.0, 14.0))
+    walnut, ash = np.array((35.0, 21.0, 11.0)), np.array((38.0, 23.5, 12.5))
     colour = np.where((k % 2 == 0)[..., None], walnut, ash) * (1 + 0.07 * rings + 0.03 * fibres + 0.06 * figure)[..., None]
     glue = np.clip(1 - edge / 0.06, 0, 1)
-    colour *= (1 - 0.2 * glue)[..., None]
+    colour *= (1 - 0.1 * glue)[..., None]
     shine = 64 * (1 + 0.05 * figure)
     gloss = 205 + 6 * figure
     height = 0.05 * fibres + 0.08 * rings
