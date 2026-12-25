@@ -22,18 +22,18 @@
  "bristol2": {
   "1264": {
    "gloss_median": 15.7,
-   "spec_mean": 0.107
+   "spec_mean": 0.108
   },
   "classes": {
    "linen": 0.6763
   },
   "default": {
    "gloss_median": 15.7,
-   "spec_mean": 0.107
+   "spec_mean": 0.108
   },
   "khaki": {
    "gloss_median": 15.7,
-   "spec_mean": 0.107
+   "spec_mean": 0.108
   },
   "specularity": 1.25
  },

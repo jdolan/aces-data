@@ -15,6 +15,8 @@ globals().update(places(AIRCRAFT, rotary=True, oil=0.0))
 for engine in ENGINES:
     engine['weep'] = 0.25
 PATCHES = 5
+# The wheels' mud thrown up on the lower wings' roots read as pepper from below (the last pass, 25 Dec).
+WHEELS = []
 
 # Its clear dope shows grime that a camouflage hides, over the weathering its paint already draws, and
 # the fleet's wear and grime left it too worn (Jay, 2026-12-21).
