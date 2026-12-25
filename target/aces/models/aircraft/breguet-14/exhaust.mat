@@ -1,0 +1,8 @@
+{
+	diffusemap aircraft/breguet-14/exhaust
+	roughness 1
+	hardness 1
+	specularity 1
+	normalmap aircraft/breguet-14/exhaust_norm
+	specularmap aircraft/breguet-14/exhaust_spec
+}

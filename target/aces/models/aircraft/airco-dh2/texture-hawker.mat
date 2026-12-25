@@ -1,0 +1,8 @@
+{
+	diffusemap aircraft/airco-dh2/texture-hawker
+	roughness 1.3
+	hardness 1
+	specularity 3.25
+	normalmap aircraft/airco-dh2/texture_norm
+	specularmap aircraft/airco-dh2/texture_spec
+}

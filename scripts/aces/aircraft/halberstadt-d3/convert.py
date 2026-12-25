@@ -70,7 +70,8 @@ SCRIPTS = os.path.dirname(os.path.dirname(HERE))                    # scripts/ac
 DATA = os.path.dirname(os.path.dirname(SCRIPTS))                    # this aces-data checkout
 
 sys.path.insert(0, SCRIPTS)
-import acjson
+import acjson, materials, woods
+from acmaps import noise, write_material
 from acatlas import (Tri, atlas, bake, components, face_normals, fail, fmt, lattice_noise, mottle, part_list, points, prove,
                      save_jpeg, write_mat, write_obj)
 
@@ -194,6 +195,12 @@ MIRRORED = {'Color_005.010': 'Color_005.004'}
 # the inside: the decking's edge there is lapped SEAM[2] down over the side.
 SEAM = ('Color_A03.012', 0.5045, 0.006)
 
+# The elevator's control wires, which the FBX lacks: its horns stand as bare posts beside the fuselage. Each
+# runs from a horn's tip forward along the fuselage to where it enters the side, aft of the cockpit (game
+# axes, metres, the port side's; the starboard's mirrored): the horn's tip, the hole, and the wire's width.
+CONTROL_WIRES = [((-2.954, 0.3255, 0.362), (-0.60, 0.288, 0.30)), ((-2.954, 0.3255, 0.178), (-0.60, 0.288, 0.10))]
+CONTROL_WIRE = 0.003
+
 # The parts, each the nodes it is made of.
 PARTS = {
     'aileron-left': ('<Beige>1.001', 'Color_A03.002', 'Color_000.001', 'Color_009.001'),
@@ -211,9 +218,9 @@ COWL_X = 1.70
 
 # Each role's skin and its class in the surfaces recipe (surfaces/halberstadt-d3.py), and how it is
 # painted: a colour (sRGB), or a finish that PAINT works out per texel.
-GREEN = (66, 76, 48)            # the camouflage's dark green
-BROWN = (110, 74, 48)           # and its rust brown
-SKY = (178, 196, 206)           # the undersides' pale sky blue
+GREEN = (54, 64, 42)            # the camouflage's dark green
+BROWN = (88, 54, 40)            # and its rust brown
+SKY = (164, 182, 192)           # the undersides' pale sky blue
 WHITE = (230, 228, 220)         # the crosses' fields
 BLACK = (24, 24, 24)
 WOOD = (150, 98, 54)            # varnished ash and spruce
@@ -236,60 +243,77 @@ ROLE = {
     'cross': ('fuselage', 'ribbed', BLACK),
     'fuselage': ('fuselage', 'fabric', 'sides'),
     'decking': ('fuselage', 'fabric', 'sides'),
-    'cowl': ('fuselage', 'metal', ALUMINIUM),
-    'nose': ('fuselage', 'metal', (160, 160, 156)),
-    'wire': ('wires', 'fittings', (62, 64, 66)),
-    'strut': ('fuselage', 'strut', 'wood'),
-    'strut band': ('fuselage', 'fittings', (196, 196, 190)),
-    'strut end': ('fuselage', 'fittings', BARE),
-    'cabane': ('fuselage', 'fittings', STEEL),
-    'undercarriage': ('fuselage', 'fittings', STEEL),
-    'axle': ('fuselage', 'fittings', (70, 70, 70)),
-    'hub cap': ('fuselage', 'fittings', (70, 70, 70)),
-    'tail strut': ('fuselage', 'fittings', STEEL),
-    'fitting': ('fuselage', 'fittings', BARE),
-    'wheel cover': ('fuselage', 'fabric', (192, 178, 142)),
-    'tyre': ('fuselage', 'tyre', (54, 54, 52)),
-    'skid': ('fuselage', 'strut', 'wood'),
-    'horn': ('fuselage', 'fittings', BARE),
-    'radiator core': ('fuselage', 'metal', 'radiator'),
-    'radiator': ('fuselage', 'metal', (150, 138, 112)),
+    # What is not cloth wears no skin: a shared wood or metal (woods.py, materials.py), or a paint of the
+    # aircraft's own (PAINTS), each a tile laid along the part (lay_tiles).
+    'cowl': ('cowl', None, None),
+    'nose': ('cowl', None, None),
+    'radiator': ('cowl', None, None),
+    'wire': ('materials/gunsteel', None, None),
+    # the interplane struts were steel tube, as the cabane and the undercarriage (Gray and Thetford), not wood
+    'strut': ('tube', None, None),
+    'skid': ('woods/spruce', None, None),
+    'strut band': ('materials/casting', None, None),
+    'strut end': ('materials/casting', None, None),
+    'cabane': ('tube', None, None),
+    'undercarriage': ('tube', None, None),
+    'axle': ('tube', None, None),
+    'hub cap': ('tube', None, None),
+    'tail strut': ('tube', None, None),
+    'fitting': ('materials/casting', None, None),
+    'horn': ('materials/casting', None, None),
+    'wheel cover': ('cover', None, None),
+    'tyre': ('materials/rubber', None, None),
+    'radiator core': ('materials/radiator', None, None),
     'blade': ('propeller', 'prop', 'propeller'),
     'boss': ('propeller', 'prop', 'propeller'),
-    'hub plate': ('propeller', 'fittings', ALUMINIUM),
-    'bolt': ('propeller', 'fittings', BARE),
-    'cylinder': ('engine', 'fins', (50, 50, 52)),
-    'crankcase': ('engine', 'alloy', (150, 148, 142)),
-    'intake': ('engine', 'alloy', (172, 172, 166)),
-    'valve gear': ('engine', 'fittings', (150, 150, 148)),
-    'spring': ('engine', 'fittings', 'spring'),
-    'plug': ('engine', 'fittings', (44, 44, 44)),
-    'magneto': ('engine', 'fittings', (40, 40, 42)),
-    'engine': ('engine', 'fittings', (88, 90, 90)),
-    'coolant pipe': ('engine', 'brass', (150, 118, 76)),
-    'exhaust': ('engine', 'pipe', (92, 80, 70)),
-    'gun': ('engine', 'gunmetal', (46, 48, 52)),
-    'pump': ('engine', 'fittings', (150, 150, 146)),
-    'rim': ('engine', 'interior', (60, 44, 34)),
-    'seat': ('engine', 'interior', 'wood'),
-    'instrument': ('engine', 'fittings', 'instrument'),
-    'dial': ('engine', 'gauge', (232, 228, 214)),
+    'hub plate': ('materials/casting', None, None),
+    'bolt': ('materials/casting', None, None),
+    'cylinder': ('materials/enamel', None, None),
+    'crankcase': ('materials/casting', None, None),
+    'intake': ('materials/casting', None, None),
+    'valve gear': ('materials/casting', None, None),
+    'spring': ('materials/gunsteel', None, None),
+    'plug': ('materials/gunsteel', None, None),
+    'magneto': ('materials/enamel', None, None),
+    'engine': ('materials/casting', None, None),
+    'coolant pipe': ('materials/brass', None, None),
+    'exhaust': ('exhaust', None, None),
+    'gun': ('materials/gunsteel', None, None),
+    'pump': ('materials/casting', None, None),
+    'rim': ('cockpit', 'interior', (60, 44, 34)),
+    'seat': ('cockpit', 'interior', 'wood'),
+    'instrument': ('cockpit', 'fittings', 'instrument'),
+    'dial': ('cockpit', 'gauge', (232, 228, 214)),
     'gun jacket': ('gun_jacket', None, None),
     'glass': ('glass', None, None),
 }
+
+# The aircraft's own paints, each an even coat with no relief: its colour, its specular colour and gloss, and
+# its roughness, hardness and specularity. Each picture covers a metre.
+PAINTS = {
+    # the steel tube of the struts, the cabane, the undercarriage and the tail's bracing, in grey-green paint
+    'tube': ((70, 78, 68), 80, 150, (1.0, 1.5, 2.5)),
+    # the aluminium panels about the engine, the nose plate and the radiator's shell, dull grey
+    'cowl': ((76, 79, 79), 60, 120, (1.0, 1.5, 2.0)),
+    # the wheels' cloth covers, doped
+    'cover': ((132, 124, 100), 40, 90, (1.0, 1.0, 1.5)),
+    # the exhaust's burnt steel
+    'exhaust': ((40, 34, 31), 30, 80, (1.0, 1.0, 1.5)),
+}
+PAINT_TILE = 1.0
+
+# Below this height (game z, metres) a wing's face is the lower wing's, and wears the skin `lower`.
+WING_SPLIT = 0.5
 
 # Each skin's atlas: its size, its margin about each chart, in texels, and its classes, each of whose
 # charts are packed into a band of rows of their own, in this order, at one scale for the skin. The
 # bands are written to the clean skins' atlas.json, by which the surfaces recipe classes them.
 SKINS = {
     'wings': dict(size=(2048, 2048), margin=6, classes=['ribbed']),
-    'fuselage': dict(size=(2048, 2048), margin=4, classes=['fabric', 'ribbed', 'metal', 'strut', 'fittings', 'tyre']),
-    'engine': dict(size=(2048, 2048), margin=3, classes=['fins', 'alloy', 'fittings', 'brass', 'gunmetal', 'pipe',
-                                                          'interior', 'gauge']),
-    'propeller': dict(size=(1024, 1024), margin=6, classes=['prop', 'fittings']),
-    # The wires, a few millimetres across and metres long, all sample the middle of a texture of one
-    # colour, as acdetail.py's plain skins are.
-    'wires': dict(size=(16, 16), margin=0, classes=['fittings'], point=True),
+    'lower': dict(size=(2048, 2048), margin=6, classes=['ribbed']),
+    'fuselage': dict(size=(2048, 2048), margin=4, classes=['fabric', 'ribbed']),
+    'cockpit': dict(size=(512, 512), margin=3, classes=['fittings', 'interior', 'gauge']),
+    'propeller': dict(size=(1024, 1024), margin=6, classes=['prop']),
 }
 
 # The instruments' glass: a pane of one colour, blended, as fbx2obj.py writes it.
@@ -464,7 +488,14 @@ def to_game(nodes):
                     r = 'cowl' if front else role
                     tris.append(Tri(name, r, ROLE[r][0], *face))
             else:
-                tris.append(Tri(name, role, ROLE[role][0], q[k], m[k], uv[k]))
+                # the wings' cloth is two skins, the upper wing's and the lower's, each at half again the texels
+                skin = ROLE[role][0]
+                if skin == 'wings' and q[k][:, 2].mean() < WING_SPLIT:
+                    skin = 'lower'
+                tris.append(Tri(name, role, skin, q[k], m[k], uv[k]))
+    for a, b in CONTROL_WIRES:
+        for side in (1, -1):
+            tris.extend(rod(np.array(a) * (1, side, 1), np.array(b) * (1, side, 1), CONTROL_WIRE))
     for name, twin in MIRRORED.items():
         flip = np.array((1.0, -1.0, 1.0))
         tris = [t for t in tris if t.node != name] + [
@@ -473,6 +504,25 @@ def to_game(nodes):
     print('turned outward %d nodes, and %d faces wound against their neighbours; left out %d loose nodes; '
           'stood %d vees as the front cabane' % (len(INSIDE_OUT), turned_faces, len(LOOSE), len(FRONT_CABANE)))
     return tris
+
+
+def rod(a, b, width):
+    """A wire from a to b, a prism of four sides `width` across, as Tris of the role `wire`."""
+    along = (b - a) / np.linalg.norm(b - a)
+    u = np.cross(along, (0.0, 0.0, 1.0))
+    u /= np.linalg.norm(u)
+    v = np.cross(along, u)
+    ring = [(u * np.cos(t) + v * np.sin(t)) for t in np.arange(4) * np.pi / 2]
+    out = []
+    for k in range(4):
+        n0, n1 = ring[k], ring[(k + 1) % 4]
+        p0, p1, p2, p3 = a + n0 * width / 2, a + n1 * width / 2, b + n1 * width / 2, b + n0 * width / 2
+        for face, normals in (((p0, p1, p2), (n0, n1, n1)), ((p0, p2, p3), (n0, n1, n0))):
+            face, normals = np.array(face), np.array(normals)
+            if np.cross(face[1] - face[0], face[2] - face[0]) @ (n0 + n1) < 0:
+                face, normals = face[[0, 2, 1]], normals[[0, 2, 1]]
+            out.append(Tri('control wire', 'wire', ROLE['wire'][0], face, normals, np.zeros((3, 2))))
+    return out
 
 
 def stand_vee(p, n, side):
@@ -613,7 +663,7 @@ def flatten_slivers(tris, uv):
     colours = collections.defaultdict(list)
     for k, t in enumerate(tris):
         finish = ROLE[t.role][2]
-        if isinstance(finish, tuple) and t.material in SKINS and t.material != 'wires':
+        if isinstance(finish, tuple) and t.material in SKINS:
             colours[t.material, finish].append(k)
     names = sorted({t.node for t in tris})
     piece = components(p, np.array([names.index(t.node) for t in tris]))
@@ -627,6 +677,63 @@ def flatten_slivers(tris, uv):
                 uv[mine[mine != best]] = np.tile(uv[best].mean(0), (3, 1))
                 moved += len(mine)
     print('%d facets of thin pieces of flat colours take one texel' % moved)
+
+
+# ---------------------------------------------------------------------------------------------------
+# Tiles
+
+def tile_of(material):
+    """The metres that one repeat of a tiled material's picture covers, along and across."""
+    if material.startswith('woods/'):
+        return (woods.TILE_CM / 100.0,) * 2
+    if material.startswith('materials/'):
+        return materials.FINISH[material.split('/')[1]][1]
+    return (PAINT_TILE, PAINT_TILE)
+
+
+def lay_tiles(tris, uv):
+    """Texture coordinates on the tiled materials, the shared woods and metals and the aircraft's own paints. A
+    long piece, a strut, a pipe or a wire, is wrapped about its length, the picture's u along it, so that a
+    wood's grain runs along the strut and no seam of slope shows from facet to facet; any other is laid flat
+    across each face, u toward the nose."""
+    for material in sorted({t.material for t in tris if t.material in PAINTS or '/' in t.material}):
+        at = np.array([k for k, t in enumerate(tris) if t.material == material])
+        p = np.array([tris[k].p for k in at])
+        names = sorted({tris[k].node for k in at})
+        piece = components(p, np.array([names.index(tris[k].node) for k in at]))
+        tile = np.array(tile_of(material))
+        wrapped = 0
+        for label in np.unique(piece):
+            mine = piece == label
+            q = p[mine].reshape(-1, 3)
+            middle = q.mean(0)
+            axes = np.linalg.svd(q - middle, full_matrices=False)[2]
+            extent = np.ptp((q - middle) @ axes.T, axis=0)
+            if extent[0] > 3 * extent[1] and extent[1] < 0.2:
+                round_ = max(np.hypot((q - middle) @ axes[1], (q - middle) @ axes[2]).mean(), 1e-4)
+                for k, corners in zip(at[mine], p[mine]):
+                    c = corners - middle
+                    phi = np.arctan2(c @ axes[2], c @ axes[1])
+                    if np.ptp(phi) > np.pi:
+                        phi[phi < 0] += 2 * np.pi
+                    uv[k] = np.stack([c @ axes[0], phi * round_], -1) / tile
+                wrapped += int(mine.sum())
+            else:
+                for k, corners in zip(at[mine], p[mine]):
+                    n = np.abs(np.cross(corners[1] - corners[0], corners[2] - corners[0]))
+                    i, j = [a for a in range(3) if a != int(np.argmax(n))]
+                    uv[k] = corners[:, [i, j]] / tile
+        print('%s: %d faces, %d of them wrapped about their pieces' % (material, len(at), wrapped))
+
+
+def write_paints(out):
+    """The aircraft's own paints: each an even coat, faintly clouded, flat, with a soft sheen."""
+    size = 256
+    for name, (colour, shine, gloss, finish) in sorted(PAINTS.items()):
+        cloud = noise((size, size), 40, 392 + len(name))
+        rgb = np.array(colour, float)[None, None] * (1 + 0.015 * cloud[..., None])
+        write_material(out, 'aircraft/%s/' % NAME, name, rgb, np.zeros((size, size)), shine * (1 + 0.03 * cloud), gloss,
+                       finish)
 
 
 # ---------------------------------------------------------------------------------------------------
@@ -716,10 +823,11 @@ def paint(role, p, n, uv, textures):
         # Laminated walnut and mahogany, in plies along the blade: by each texel's place across the chord, so
         # that the stripes run on unbroken where the blade twists and the charts meet.
         along, across = blade_place(p)
-        # each ply 12 mm, its edges softened over 2 mm so that they do not step by the texel
-        ply = np.clip(np.sin(np.pi * across / 0.012) * 0.012 / np.pi / 0.002 + 0.5, 0, 1)[:, None]
+        # seven or so plies across a blade, each 30 mm, close in colour, their edges softened over 2 mm so that
+        # they do not step by the texel (the Halberstadt CL.IV's propeller at the Udvar-Hazy Center)
+        ply = np.clip(np.sin(np.pi * across / 0.030) * 0.030 / np.pi / 0.002 + 0.5, 0, 1)[:, None]
         streak = lattice_noise(np.stack([along * 0.1, across * 4.0, across * 0], 1), 0.2, 13)[:, None]
-        base = np.array((112, 66, 36), float) * (1 - ply) + np.array((138, 86, 46), float) * ply
+        base = np.array((80, 50, 30), float) * (1 - ply) + np.array((96, 60, 34), float) * ply
         return base * (0.9 + 0.2 * streak)
     if finish in SWATCHES:
         name, tile = SWATCHES[finish]
@@ -781,6 +889,7 @@ def main():
         f.write('\n')
     for k, wrapped in wrap_jacket(tris).items():
         uv[k] = wrapped
+    lay_tiles(tris, uv)
     flatten_slivers(tris, uv)
 
     parts = {name: [tris[k] for k, t in enumerate(tris) if t.node in nodes] for name, nodes in PARTS.items()}
@@ -816,6 +925,7 @@ def main():
     for skin in SKINS:
         write_mat(args.out, skin, ['diffusemap aircraft/%s/%s' % (NAME, skin), 'roughness 1', 'hardness 1',
                                    'specularity 1'])
+    write_paints(args.out)
     jacket, relief = jacket_swatch()
     Image.fromarray(jacket).save(os.path.join(args.out, 'gun_jacket.png'), optimize=True)
     Image.fromarray(relief).save(os.path.join(args.out, 'gun_jacket_norm.png'), optimize=True)
