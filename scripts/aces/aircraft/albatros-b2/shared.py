@@ -1,0 +1,153 @@
+#!/usr/bin/env python3
+"""
+Moves the Albatros B.II's metal and wooden parts, which finishes.py gave materials of their own, onto the shared
+materials (materials.py, woods.py): the engine's castings, the radiators' honeycomb, the steel fittings, the wires
+in blued steel, the cowl and tank in aluminium wrapped about the nose's axis, and the struts and skid in varnished
+spruce, wrapped along their length.
+
+    shared.py
+
+Run it after finishes.py, with Python's -I; needs numpy and Pillow. Run again it moves nothing. What it writes goes
+before acleather.py's mark, as that script takes back what follows it.
+"""
+import glob, os, sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+SCRIPTS = os.path.dirname(os.path.dirname(HERE))
+sys.path.insert(0, SCRIPTS)
+import materials, rewood
+
+np = rewood.np
+AIRCRAFT = 'albatros-b2'
+SKIN = 'aircraft/albatros-b2/texture'
+FOLDER = os.path.join(materials.MODELS, 'aircraft', AIRCRAFT)
+
+
+def planar(name):
+    """Each face laid flat on the axis it most faces, u toward the nose, at the tile's size."""
+    tile = materials.FINISH[name][1]
+
+    def uvs(q, centre):
+        n = np.abs(np.cross(q[1] - q[0], q[2] - q[0]))
+        i, j = [k for k in range(3) if k != int(np.argmax(n))]
+        return [(a[i] / tile[0], a[j] / tile[1]) for a in q]
+    return uvs
+
+
+def wrapped(name):
+    """Each face about the sheet's x axis: u along it, v around it, at the tile's size."""
+    tile = materials.FINISH[name][1]
+
+    def uvs(q, centre):
+        phi = np.arctan2(q[:, 2] - centre[2], q[:, 1] - centre[1])
+        if np.ptp(phi) > np.pi:
+            phi[phi < 0] += 2 * np.pi
+        radius = np.hypot(q[:, 2] - centre[2], q[:, 1] - centre[1]).mean()
+        return [(x / tile[0], a * radius / tile[1]) for x, a in zip(q[:, 0], phi)]
+    return uvs
+
+
+def reassign(suffix, name, mapper, skip=(), only=None, pick=None):
+    """The faces of the skin's alias `suffix` (or of the material whose name is `suffix`) in every OBJ onto materials/`name`."""
+    source, total = ('%s_%s' % (SKIN, suffix) if '/' not in suffix else suffix), 0
+    for path in sorted(glob.glob(os.path.join(FOLDER, '*.obj'))):
+        if os.path.basename(path) in skip or (only and os.path.basename(path) not in only):
+            continue
+        body, rest = rewood.read_obj(path)
+        v = np.array([[float(a) for a in l.split()[1:4]] for l in body if l.startswith('v ')])
+        vts = sum(l.startswith('vt ') for l in body)
+        mine, material = [], None
+        for line in body:
+            if line.startswith('usemtl '):
+                material = line.split()[1]
+            if line.startswith('f ') and material == source:
+                corners = [c.split('/') for c in line.split()[1:]]
+                if pick is None or pick(v[[int(c[0]) - 1 for c in corners]]):
+                    mine.append(corners)
+        if not mine:
+            continue
+        everything = np.array([v[int(c[0]) - 1] for f in mine for c in f])
+        centre = (everything.min(0) + everything.max(0)) / 2
+        kept, fresh, moved, material = [], [], [], None
+        for line in body:
+            if line.startswith('usemtl '):
+                material = line.split()[1]
+            if line.startswith('f ') and material == source and (pick is None or pick(v[[int(c.split('/')[0]) - 1 for c in line.split()[1:]]])):
+                corners = [c.split('/') for c in line.split()[1:]]
+                q = v[[int(c[0]) - 1 for c in corners]]
+                for c, (u, w) in zip(corners, mapper(q, centre)):
+                    fresh.append('vt %.5f %.5f' % (u, w))
+                    while len(c) < 2:
+                        c.append('')
+                    c[1] = str(vts + len(fresh))
+                moved.append('f ' + ' '.join('/'.join(c) for c in corners))
+                continue
+            kept.append(line)
+        kept = [l for i, l in enumerate(kept)
+                if not l.startswith('usemtl ') or (i + 1 < len(kept) and kept[i + 1].startswith('f '))]
+        rewood.write_obj(path, kept, rest, vts, fresh, {name if '/' in name else 'materials/' + name: moved})
+        total += len(moved)
+    print('%d faces to materials/%s' % (total, name))
+
+
+WHEEL = (2.3687, -1.1919)      # a wheel's middle (x, up), both alike; the axle is across (z)
+
+
+def on_cover(q):
+    """Whether a face of the wheels is the cover's, which lies flat across the axle inside the tyre's bore."""
+    n = np.cross(q[1] - q[0], q[2] - q[0])
+    n = n / (np.linalg.norm(n) + 1e-12)
+    c = q.mean(0)
+    return abs(n[2]) > 0.8 and np.hypot(c[0] - WHEEL[0], c[1] - WHEEL[1]) < 0.245
+
+
+def cowl():
+    """The cowl's own material: the shared cast aluminium's picture, a third lighter (the Sk 1's nose is one pale grey
+    all round; the casting's own is dark for a part in shade) and with a gentler relief, its maps the casting's."""
+    src = os.path.join(materials.MODELS, 'materials', 'casting.jpg')
+    grey = np.clip(np.asarray(rewood.Image.open(src).convert('RGB')).astype(np.float32) * 1.6, 0, 255).astype(np.uint8)
+    rewood.Image.fromarray(grey).save(os.path.join(FOLDER, 'cowl.jpg'), quality=95, subsampling=0)
+    with open(os.path.join(FOLDER, 'cowl.mat'), 'w') as f:
+        f.write('{\n\tdiffusemap aircraft/albatros-b2/cowl\n\troughness 0.5\n\thardness 1.5\n\tspecularity 2\n'
+                '\tnormalmap materials/casting_norm\n\tspecularmap materials/casting_spec\n}\n')
+
+
+def short_thin(p, across=0.08):
+    """rewood's test of a strut, but for a piece over 6 cm long that is twice as long as it is across."""
+    extent = rewood.lengths(p)[2]
+    return extent[0] > 0.06 and extent[1] < across and extent[0] > 2 * extent[1]
+
+
+def reddish(skin, uv):
+    """The struts' paint on the source's sheet is a red, not a wood's colour: all of it is the wood to replace."""
+    return np.ones(len(uv), bool)
+
+
+def main():
+    if sys.argv[1:] == ['mat']:         # acsurfaces.py rewrites the .mat at roughness 0: put the cowl's back, last
+        return cowl()
+    COWL = 'aircraft/albatros-b2/cowl'
+    for part, name, mapper in [('engine', 'enamel', planar('enamel')), ('materials/engine', 'enamel', planar('enamel')),
+                               ('radiator', 'radiator', planar('radiator')),
+                               ('fittings', 'gunsteel', planar('gunsteel')), ('wires', 'gunsteel', planar('gunsteel')),
+                               ('cowl', COWL, wrapped('casting')), ('materials/aluminium', COWL, wrapped('casting')),
+                               ('materials/casting', COWL, wrapped('casting'))]:       # the cowl, as it was once on these
+        reassign(part, name, mapper)
+    cowl()
+    # the wheels: the covers plain painted grey steel, the tyres black rubber (Malmen's Sk 1: dark grey covers, black tyres)
+    reassign('wheel', 'gunsteel', planar('gunsteel'), only=('wheels.obj',), pick=on_cover)
+    reassign('wheel', 'rubber', planar('rubber'), only=('wheels.obj',))
+    # the legs, the axle fairing and the hub are dull steel, painted or blued, not polished: it glitters in the sun
+    reassign('materials/steel', 'gunsteel', planar('gunsteel'))
+    rewood.RECIPES[AIRCRAFT] = [dict(material=SKIN + '_wood', to='woods/spruce', wood='spruce', struts=True)]
+    rewood.wood_at = reddish
+    rewood.long_thin = short_thin        # the V struts' red feet and the small stays, which rewood's 25 cm leaves red
+    opened = rewood.Image.open
+    # the faces' material is an alias of the skin, which has no picture of its own: read the skin's
+    rewood.Image.open = lambda path, *a: opened(path.replace('texture_wood', 'texture'), *a)
+    sys.argv[1:] = [AIRCRAFT]
+    rewood.main()
+
+
+if __name__ == '__main__':
+    main()

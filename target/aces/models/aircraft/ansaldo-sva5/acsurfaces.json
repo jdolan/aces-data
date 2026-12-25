@@ -11,9 +11,9 @@
    "specularity": 6.0
   },
   "interior": {
-   "hardness": 2.0,
+   "hardness": 1.0,
    "roughness": 1.5,
-   "specularity": 1.5
+   "specularity": 1.25
   },
   "interior_glass": {
    "hardness": 3.0,
@@ -41,9 +41,9 @@
    "specularity": 2.0
   },
   "texture": {
-   "hardness": 2.0,
+   "hardness": 1.0,
    "roughness": 1.5,
-   "specularity": 1.5
+   "specularity": 3.25
   },
   "texture_glass": {
    "hardness": 3.0,
@@ -92,51 +92,39 @@
   },
   "texture": {
    "classes": {
-    "fabric": {
-     "spec_mean": 0.169,
-     "texels": 514492,
-     "tilt_mean": 2.12,
-     "tilt_p95": 5.72
-    },
     "fittings": {
      "spec_mean": 0.5,
-     "texels": 32485,
-     "tilt_mean": 0.59,
-     "tilt_p95": 1.26
+     "texels": 8382,
+     "tilt_mean": 0.56,
+     "tilt_p95": 1.16
     },
     "metal": {
-     "spec_mean": 0.543,
-     "texels": 241357,
-     "tilt_mean": 0.27,
-     "tilt_p95": 0.84
+     "spec_mean": 0.545,
+     "texels": 179864,
+     "tilt_mean": 0.25,
+     "tilt_p95": 0.78
     },
-    "prop": {
-     "spec_mean": 0.429,
-     "texels": 60312,
-     "tilt_mean": 2.57,
-     "tilt_p95": 6.7
+    "plywood": {
+     "spec_mean": 0.283,
+     "texels": 514492,
+     "tilt_mean": 0.61,
+     "tilt_p95": 1.5
     },
     "ribbed": {
      "spec_mean": 0.179,
      "texels": 988455,
-     "tilt_mean": 13.05,
-     "tilt_p95": 33.91
+     "tilt_mean": 8.6,
+     "tilt_p95": 21.21
     },
     "strut": {
-     "spec_mean": 0.299,
-     "texels": 16441,
-     "tilt_mean": 0.37,
-     "tilt_p95": 0.95
-    },
-    "tyre": {
-     "spec_mean": 0.099,
-     "texels": 47972,
-     "tilt_mean": 0.0,
-     "tilt_p95": 0.0
+     "spec_mean": 0.3,
+     "texels": 3119,
+     "tilt_mean": 0.03,
+     "tilt_p95": 0.21
     }
    },
    "diffuse": {
-    "source": "~/Coding/aces-sources/sva5/dl/x/Ansaldo-SVA5/Models/texture.png",
+    "source": "~/Coding/aces-sources/sva5/up/texture_plain.png",
     "tint_spread": 0.0196
    },
    "source": "texture.png"

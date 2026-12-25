@@ -3,6 +3,9 @@ from common import CLASSES, RIDGE, COAMING
 
 AIRCRAFT = 'albatros-b2'
 
+# the parts that finishes.py gave a material of their own, which wear the skin until they have a picture of theirs
+ALSO = ('fuselage', 'tail', 'wood', 'prop')
+
 # The relief as the engine draws it: the maps' slopes times this. acview's engine-lit renders put
 # the change the maps make to the wings at 0.101 of their brightness at 1; this brings it to about
 # 0.17, the D.IV's (the D.VII's is 0.19). See LIVERIES.md.
@@ -16,10 +19,17 @@ SOURCE = '~/Coding/aces-sources/albatros-dl/x/Albatros-BII/Models'
 FILES = [('albatrosbII.ac', 'albatrosbII'), ('Interior/interior.ac', 'interior'), ('Interior/Panel/panel.ac', 'panel'),
          ('Interior/Seat/seat.ac', 'seat'), ('Interior/Panel/Instruments/compass/compass.ac', 'compass')]
 DROPS = [r'^albatrosbII/(propblur|propdisc)$', r'/HDR[^/]*$']
+# The parts that no longer wear the skin (aircraft/albatros-b2/shared.py put them on the shared metals and woods)
+# are as good as dropped from it: their texture coordinates are no longer the source's.
+DROPS += [r'/(moteur|radiateurs|reservoir|capot|trous|tourvitres|events|structure|bequille|axes|bol|roue[DG]|cables?[A-Za-z]*)$']
+
+# The sheet upscaled to 4096 px (aircraft/upscale4096.py, remacri-4x), its crosses redrawn (aircraft/albatros-b2/crosses.py).
+UP = '~/Coding/aces-sources/albatros-b2-up'
 
 SKINS = {
     'texture': dict(
-        source='texture.png', material='aircraft/albatros-b2/texture', diffuse=SOURCE + '/texture.png',
+        source='texture.png', material='aircraft/albatros-b2/texture', diffuse=UP + '/texture4k.png',
+        aliases=['aircraft/albatros-b2/texture_' + n for n in ALSO],       # finishes.py's parts that are not wings
         rules=[
             (r'/(ailes[HB2]|aileron[DG]|direction|profondeur)$', 'ribbed'),
             (r'/fuselage$', 'plywood'),
@@ -33,8 +43,8 @@ SKINS = {
                  offset=0.0),
             dict(RIDGE, name='lower wing', objects=r'/ailesB$', span='z', mirror=True, spacing=0.30, offset=0.48),
             dict(RIDGE, name='tailplane and elevator', objects=r'/(ailes2|profondeur)$', span='z', mirror=True,
-                 spacing=0.25, offset=0.0),
-            dict(RIDGE, name='rudder', objects=r'/direction$', span='y', spacing=0.22, offset=0.0),
+                 spacing=0.25, offset=0.0, strength=5.0),       # closer ribs than the wings': gentler (common.py ridge())
+            dict(RIDGE, name='rudder', objects=r'/direction$', span='y', spacing=0.22, offset=0.0, strength=1.5),
         ],
     ),
     'interior': dict(source='Interior/interior.png', material='aircraft/albatros-b2/interior',
@@ -51,12 +61,12 @@ def horns(P, N):
     return (abs(P['x']) > 0.1) & (P['y'] > -0.1)
 
 
-# The elevator's and rudder's horns sample the propeller's wood, which also gave the propeller linen
+# (Pixels of the 4096 sheet, twice the source's.) The elevator's and rudder's horns sample the propeller's wood, which also gave the propeller linen
 # where they overlap: give them steel of their own. They leave the patch of wood the propeller and the
 # tail skid keep, whole.
 SPLITS = [
-    dict(name='horns', skin='texture', objects=r'/(profondeur|direction)$', wearing=[(800, 1790, 1540, 2048)],
-         test=horns, rect=(1660, 970, 1940, 1250), colour=(110, 112, 115), cls='fittings'),
+    dict(name='horns', skin='texture', objects=r'/(profondeur|direction)$', wearing=[(1600, 3580, 3080, 4096)],
+         test=horns, rect=(3320, 1940, 3880, 2500), colour=(110, 112, 115), cls='fittings'),
 ]
 
 UNIFORM = {k: 0.6 for k in ('alt', 'asi', 'tach', 'turn', 'divers', 'fuelselector', 'pump')}
@@ -65,7 +75,10 @@ UNIFORM = {k: 0.6 for k in ('alt', 'asi', 'tach', 'turn', 'divers', 'fuelselecto
 RIMS = [dict(name='cockpit', material='interior', skin='interior', objects=r'/inttour$')]
 
 MATERIALS = [
-    (r'texture', dict(hardness=2.0, specularity=1.5)),
+    (r'.*glass.*', dict(hardness=3.0, specularity=6.0)),
+    # the fabric and the parts that wear its picture, as Jay set them in the aircraft viewer
+    (r'texture(_[a-z]+)?', dict(roughness=2.0, hardness=1.0, specularity=3.25)),
+    (r'cowl', dict(roughness=0.5, hardness=1.5, specularity=2.0)),     # the shared casting's picture, a gentler relief
     (r'interior|panel|seat|compass', dict(hardness=2.0, specularity=1.5)),
     (r'alt|asi|tach|turn|divers|fuelselector|pump', dict(hardness=2.0, specularity=2.0)),
     (r'.*glass.*', dict(hardness=3.0, specularity=6.0)),
