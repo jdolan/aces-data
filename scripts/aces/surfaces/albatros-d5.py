@@ -94,7 +94,7 @@ SKINS = {
         # The plain machine's bare plywood, which plywood.py paints with no cross or letter on it, so that no
         # livery shows another's markings through its paint, in its relief or its wear.
         source=os.path.expanduser(UP + 'Albatros_DVa_fuselage_plywood.png'),
-        material='aircraft/albatros-d5/fuselage', diffuse=UP + 'Albatros_DVa_fuselage_plywood_remacri-4x.png',
+        material='aircraft/albatros-d5/fuselage', diffuse=UP + 'Albatros_DVa_fuselage_plywood_seam.png',
         parts=[('spinner', lambda P, N: P['x'] > 3.4, 'metal'),
                ('undercarriage', undercarriage, 'strut'),
                ('elevator and rudder', tail_fabric, 'fabric'),

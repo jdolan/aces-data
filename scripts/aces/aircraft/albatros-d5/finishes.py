@@ -47,7 +47,10 @@ def engine(recipe, P, N, Q, dark):
 def pipe(recipe, P, N, Q, dark):
     """The water pipe from the engine up to the wing's radiator."""
     lo, hi = Q['lo'], Q['hi']
-    return (lo[:, 0] > 2.1) & (lo[:, 1] > 0.6) & (hi[:, 1] > 1.1) & (lo[:, 2] > -0.31) & (hi[:, 2] < 0.05)
+    up = (lo[:, 0] > 2.1) & (lo[:, 1] > 0.6) & (hi[:, 1] > 1.1) & (lo[:, 2] > -0.31) & (hi[:, 2] < 0.05)
+    # and the filler that stands on the radiator, above the wing
+    filler = (lo[:, 0] > 2.1) & (hi[:, 0] < 2.3) & (lo[:, 1] > 1.2) & (hi[:, 1] < 1.45) & (abs(lo[:, 2]) < 0.6)
+    return up | filler
 
 
 def louvres(recipe, P, N, Q, dark):

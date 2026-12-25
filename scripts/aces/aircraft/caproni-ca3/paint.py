@@ -9,25 +9,26 @@ from wartime import ridge
 import finishes as o400
 from layout import *
 
-# Colours, by the Ca.36 at Vigna di Valle (photos/caproni-ca3/vigna-b.jpg): linen and nacelle one pale ivory, nearly
-# white; the lower wing's underside dark red outboard to port and green to starboard; the rudders green at the hinge;
-# the tanks drab; the propellers a pale honey wood, as the struts; the ribs plain to see from below.
-LINEN = np.array((178.0, 171.0, 146.0), np.float32)           # clear-doped linen
-PLY = np.array((176.0, 169.0, 145.0), np.float32)             # the nacelle, painted as the linen is doped
+# Colours, by the Ca.36 at Dayton, serial 11504 (photos/caproni-ca3/dayton-*.jpg), which Jay chose as the default on
+# 24 December 2026, over the one at Vigna di Valle, which is now the livery `vigna` (LIVERIES, below): clear-doped
+# linen gone to honey, every rib plain through it; the nacelle varnished plywood; the lower wing's underside dark red
+# outboard to port and green to starboard; the rudders green at the hinge.
+LINEN = np.array((176.0, 152.0, 100.0), np.float32)           # clear-doped linen
+PLY = np.array((176.0, 152.0, 100.0), np.float32)             # the nacelle, where a livery paints it
 GREEN, WHITE, RED = (38, 98, 44), (204, 202, 192), (150, 30, 28)
 # What a livery changes (livery(), below): the name its materials take, how plain the ribs' tapes are, the nacelle's
 # woods where it is varnished plywood and not paint (its nose section's, and the rest's), the propellers' and the tanks'.
 SUFFIX = ''
-SERIAL = ()
+SERIAL = ('Ca.', ('3',), ' 11504')                            # a part in a tuple is small and raised
 SIDES = ('nacelle-side', 'nacelle-starboard')
 # the serial's letters: this repository's own, so that a rebuild needs no font of the machine's (the photograph's are a
 # bold roman with serifs, which the repository has none of)
 FONT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..', '..', 'target', 'aces',
                                      'ui', 'fonts', 'LibreFranklin-SemiBold.ttf'))
-TAPES = 1.0
-WOODS = None
-PROP = np.array((128.0, 90.0, 50.0), np.float32)
-TANK = np.array((92.0, 86.0, 66.0), np.float32)
+TAPES = 1.8
+WOODS = (np.array((168.0, 138.0, 84.0), np.float32), np.array((128.0, 68.0, 30.0), np.float32))
+PROP = np.array((96.0, 48.0, 26.0), np.float32)
+TANK = np.array((92.0, 96.0, 98.0), np.float32)
 FINISH = (1.5, 1.0, 3.25)                                     # roughness, hardness, specularity: the old skin's last two
 
 COVER = 0.66                                                  # a wheel's cover reaches this far out, of its radius
@@ -270,12 +271,11 @@ def lining(folder, prefix):
 
 # Each livery: what its .skin says of it, and what it sets above.
 LIVERIES = {
-    # the Ca.36 at Dayton, serial 11504 (photos/caproni-ca3/dayton-*.jpg)
-    'dayton': ("A Ca.3 as the restored 11504 at Dayton wears it: clear-doped linen gone to honey, every rib plain through "
-               "it, the nacelle varnished plywood, pale at its nose and mahogany behind, mahogany propellers and grey "
-               "tanks.",
-               dict(LINEN=(176, 152, 100), PLY=(176, 152, 100), TAPES=1.8, WOODS=((168, 138, 84), (128, 68, 30)),
-                    PROP=(96, 48, 26), TANK=(92, 96, 98), SERIAL=('Ca.', ('3',), ' 11504'))),
+    # the Ca.36 at Vigna di Valle, 23174 (photos/caproni-ca3/vigna-*.jpg)
+    'vigna': ("A Ca.3 as the one at Vigna di Valle wears it: linen and nacelle one ivory paint, nearly white, the ribs "
+              "faint, pale ash propellers and drab tanks.",
+              dict(LINEN=(178, 171, 146), PLY=(176, 169, 145), TAPES=1.0, WOODS=None, PROP=(128, 90, 50),
+                   TANK=(92, 86, 66), SERIAL=())),
 }
 SWAPPED = ('wings', 'hull', 'tank', 'propeller')
 
@@ -285,7 +285,7 @@ def liveries(folder, prefix):
     kept = {k: globals()[k] for k in ('SUFFIX', 'LINEN', 'PLY', 'TAPES', 'WOODS', 'PROP', 'TANK', 'SERIAL')}
     for name, (about, sets) in LIVERIES.items():
         for k, v in sets.items():
-            globals()[k] = v if k in ('TAPES', 'SERIAL') else (tuple(np.array(w, np.float32) for w in v) if k == 'WOODS'
+            globals()[k] = v if k in ('TAPES', 'SERIAL') or v is None else (tuple(np.array(w, np.float32) for w in v) if k == 'WOODS'
                                                    else np.array(v, np.float32))
         globals()['SUFFIX'] = '-' + name
         wings(folder, prefix)

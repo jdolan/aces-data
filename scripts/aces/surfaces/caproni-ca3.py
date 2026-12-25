@@ -61,6 +61,8 @@ UNIFORM = {'rpm': 0.6}
 # The wings, the hull, the tanks and the propellers have skins of their own, and the guns their steel, which
 # aircraft/caproni-ca3/polish.sh makes after this recipe's: the old sheet, texture, is then worn by nothing.
 MATERIALS = [
+    # The default finish is the Dayton machine's (11504), Jay's choice of 24 December 2026; Vigna di Valle's ivory is the
+    # livery `vigna`. Both are painted by aircraft/caproni-ca3/paint.py, which says how to swap them.
     (r'wings|hull', dict(roughness=1.5, hardness=1.0, specularity=3.25)),
     (r'tank|gunsteel|trim|boss|strut', dict(roughness=1.0, hardness=1.5, specularity=2.0)),
     (r'tyre|lining', dict(roughness=1.0, hardness=1.0, specularity=1.0)),

@@ -26,6 +26,8 @@ $PY -I -B "$(dirname "$0")/plywood.py" "$S"
 for n in Albatros_DVa_fuselage_plywood Albatros_DVa_fuselage_plain; do
   [ "$U/${n}_remacri-4x.png" -nt "$U/$n.png" ] || $PY -I $UP "$U/$n.png" "$U/${n}_remacri-4x.png" remacri-4x
 done
+# The seam between the metal and the wood, cut clean in the upscales.
+$PY -I -B "$(dirname "$0")/seam.py" "$S"
 # The wings' rib tapes, softened.
 $PY -I -B "$(dirname "$0")/tapes.py" "$S"
 echo done
