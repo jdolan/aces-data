@@ -50,7 +50,7 @@
    "paint": 0.0823
   },
   "default": {
-   "gloss_median": 15.0,
+   "gloss_median": 15.1,
    "spec_mean": 0.118
   },
   "specularity": 2.5
@@ -99,11 +99,11 @@
  },
  "tail": {
   "classes": {
-   "linen": 0.7094
+   "linen": 0.6487
   },
   "default": {
-   "gloss_median": 12.5,
-   "spec_mean": 0.092
+   "gloss_median": 14.4,
+   "spec_mean": 0.102
   },
   "specularity": 1.25
  },

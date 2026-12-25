@@ -45,10 +45,20 @@
    "roughness": 2.0,
    "specularity": 2.0
   },
+  "gunstock": {
+   "hardness": 1.0,
+   "roughness": 1.0,
+   "specularity": 2.5
+  },
   "iron": {
    "hardness": 2.0,
    "roughness": 2.0,
    "specularity": 2.0
+  },
+  "paint": {
+   "hardness": 1.0,
+   "roughness": 1.0,
+   "specularity": 1.25
   },
   "parabellum": {
    "hardness": 2.0,
@@ -59,6 +69,11 @@
    "hardness": 1.25,
    "roughness": 0.75,
    "specularity": 3.0
+  },
+  "steel": {
+   "hardness": 1.0,
+   "roughness": 0.7,
+   "specularity": 1.5
   },
   "tail": {
    "hardness": 2.0,
@@ -139,14 +154,14 @@
     "fabric": {
      "spec_mean": 0.179,
      "texels": 1815748,
-     "tilt_mean": 1.23,
-     "tilt_p95": 3.26
+     "tilt_mean": 0.88,
+     "tilt_p95": 1.78
     },
     "metal": {
      "spec_mean": 0.55,
      "texels": 183402,
-     "tilt_mean": 0.11,
-     "tilt_p95": 0.36
+     "tilt_mean": 0.09,
+     "tilt_p95": 0.33
     }
    },
    "source": "fuselage.jpg"
@@ -198,10 +213,10 @@
   "tail": {
    "classes": {
     "ribbed": {
-     "spec_mean": 0.176,
-     "texels": 588258,
-     "tilt_mean": 3.0,
-     "tilt_p95": 9.71
+     "spec_mean": 0.178,
+     "texels": 2338703,
+     "tilt_mean": 2.96,
+     "tilt_p95": 9.73
     }
    },
    "source": "tail.jpg"
@@ -211,8 +226,8 @@
     "ribbed": {
      "spec_mean": 0.18,
      "texels": 9787368,
-     "tilt_mean": 5.06,
-     "tilt_p95": 14.76
+     "tilt_mean": 4.95,
+     "tilt_p95": 14.7
     }
    },
    "source": "wings.jpg"
