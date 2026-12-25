@@ -4,5 +4,5 @@
 	hardness 1
 	specularity 3.25
 	normalmap aircraft/nieuport-11/texture_norm
-	specularmap aircraft/nieuport-11/texture-navarre_spec
+	specularmap aircraft/nieuport-11/texture_spec
 }

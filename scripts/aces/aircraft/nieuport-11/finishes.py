@@ -13,7 +13,10 @@ tubes as camouflage, the tyres as the covers' paint, the Lewis as a flat cut-out
 - the tail skid: the shared spruce, its grain along it;
 - the propeller: propeller, a picture from where each texel is on the blade (its plies and its boss's plate, by
   aircraft/aeg-g4/metals.py), then lightened to a varnished walnut;
-- the Lewis gun: the shared gun steel, its edges left light and its hollows dark in the vertex colours.
+- the Lewis gun: the shared gun steel, its edges left light and its hollows dark in the vertex colours;
+- the Le Rhone: its cylinders and fins on the shared engine metal, its crankcase, rods and plugs on the casting's
+  grey (they wore a white patch of the engine's sheet, and read as white sticks), its tappets on brass, and its
+  rockers, valve cages and the airscrew's boss on gun steel.
 
     finishes.py
 
@@ -38,15 +41,16 @@ spec.loader.exec_module(aeg)
 FOLDER = os.path.normpath(os.path.join(SCRIPTS, '..', '..', 'target', 'aces', 'models', 'aircraft', 'nieuport-11'))
 M = 'aircraft/nieuport-11/'
 aeg.FOLDER, aeg.M = FOLDER, M                   # its propeller's picture, written here
-SKIN = M + 'texture'
+SKIN, ENGINE = M + 'texture', M + 'rhone9c'
 X, UP, ACROSS = 0, 1, 2                         # an OBJ's axes: toward the nose, up, toward a wing
 CAST, BLUED, RUBBER, SPRUCE = 'materials/casting', 'materials/gunsteel', 'materials/rubber', 'woods/spruce'
+BRASS, IRON = 'materials/brass', 'materials/engine'
 SPUN = 0.5                                      # metres to one repeat of the cowl's aluminium
 ROUND = 6 * SPUN / (2 * np.pi)                  # the radius that it is wrapped at: six repeats about the nose
 # the cowl's finish: roughness, hardness, specularity
-COWL = (0.5, 2.0, 2.0)
+COWL = (0.5, 1.75, 2.0)
 AXLE = (2.145, -0.985)                          # the wheels' axle: toward the nose, up
-TYRE = 0.262                                    # the cover reaches this far from the axle; the tyre lies beyond
+TYRE = 0.215                                    # the cover's rim is within this of the axle; the tyre lies beyond
 HUB = 0.09                                      # the hub's cap, within this of the axle
 TUBES = {'montants', 'pieds', 'axe', 'tourvitres', 'trous'}
 
@@ -83,7 +87,7 @@ def kind(parts, p):
     """What a face of the skin is, from its source's parts and where it lies: None for what stays on the skin."""
     if parts & {'roueD', 'roueG'} and np.abs(p[:, ACROSS]).min() > 0.69:
         reach = np.hypot(p[:, X] - AXLE[0], p[:, UP] - AXLE[1])
-        return 'tyre' if reach.mean() > TYRE else 'tubes' if reach.max() < HUB and 'axe' in parts else None
+        return 'tyre' if reach.min() > TYRE else 'tubes' if reach.max() < HUB and 'axe' in parts else None
     if 'capot' in parts:
         return 'cowl'
     if parts & TUBES:
@@ -125,6 +129,29 @@ def lay_propeller(places, uvs):
     return [('propeller', list(map(tuple, 0.02 + 0.96 * (one - low) / span))) for one in uvs]
 
 
+def lay_engine(places, uvs):
+    """The Le Rhone, by its pieces, as aircraft/fokker-e3/finishes.py lays the Oberursel that the same hand drew: the
+    crankcase with the airscrew's boss, the nine cylinders and their fins, and on each a rod with its tappet and
+    rocker, a valve cage and a plug."""
+    out = [None] * len(places)
+    for part in aeg.pieces(places):
+        for i in part:
+            p, uv = places[i], np.mean(uvs[i], axis=0)
+            reach = np.hypot(p[:, UP], p[:, ACROSS])
+            if len(part) > 1000:                                # the crankcase; the boss is the sheet's black
+                to = BLUED if uv[0] < 0.3 and reach.max() < 0.075 else CAST
+            elif len(part) == 432:                              # a rod: tappet, rod and rocker
+                to = BRASS if uv[0] < 0.3 else CAST if uv[1] < 0.15 else BLUED
+            elif len(part) == 352:                              # a plug
+                to = CAST
+            elif len(part) == 272:                              # a valve cage
+                to = BLUED
+            else:                                               # a cylinder or one of its fins
+                to = IRON
+            out[i] = (to, aeg.box(p, aeg.tile_of(to)))
+    return out
+
+
 def cowl():
     """The cowling's aluminium, a tile half a metre square that repeats: spun sheet gone dull, as the photographs of
     the Musee de l'Air's N 556 and of the replicas show it (photos/nieuport-11/sources.md): a soft grey with the
@@ -133,19 +160,20 @@ def cowl():
     size = 512
     spun = noise((size, size), (1.0, 60), 1916)                     # along u: round the cowl
     broad = noise((size, size), 60, 1917)
-    colour = np.array((92.0, 94.0, 95.0)) * (1 + 0.02 * spun + 0.035 * broad)[..., None]
-    shine = 70 * (1 + 0.05 * spun + 0.05 * broad)
+    colour = np.array((48.0, 50.0, 51.0)) * (1 + 0.02 * spun + 0.035 * broad)[..., None]
+    shine = 48 * (1 + 0.05 * spun + 0.05 * broad)
     write_material(FOLDER, M, 'cowl', colour, np.zeros((size, size)), np.dstack((shine, shine, shine)),
                    150 + 8 * broad, COWL)
 
 
 def varnish():
-    """The propeller's wood, lighter: aeg.propeller() paints the AEG's dark walnut and ash, and a Nieuport's airscrew
-    is a varnished red-brown walnut. The boss's steel is left."""
+    """The propeller's wood, lighter: aeg.propeller() paints the AEG's dark walnut and ash, and the airscrew of the
+    Musee de l'Air's original is a golden varnished wood, five or six plies at the hub (photos/nieuport-11:
+    bourget-2007-moteur.jpg). The boss's steel is left."""
     path = os.path.join(FOLDER, 'propeller.jpg')
     a = np.asarray(Image.open(path).convert('RGB'), float)
     wood = (a[..., 0] > 1.25 * a[..., 2])[..., None]
-    Image.fromarray(np.clip(np.where(wood, a * (3.0, 2.3, 1.7), a), 0, 255).astype(np.uint8)).save(path, quality=92)
+    Image.fromarray(np.clip(np.where(wood, a * (4.2, 3.6, 2.0), a), 0, 255).astype(np.uint8)).save(path, quality=92)
 
 
 def shade_gun(body, faces):
@@ -170,11 +198,11 @@ def move(path, at):
     for k, line in enumerate(body):
         if line.startswith('usemtl '):
             material = line.split()[1]
-        elif line.startswith('f ') and material == SKIN:
+        elif line.startswith('f ') and material in (SKIN, ENGINE):
             corners = [c.split('/') for c in line.split()[1:]]
             p = v[[int(c[0]) - 1 for c in corners]]
             uv = vt[[int(c[1]) - 1 for c in corners]]
-            what = kind(parts_of(at, uv), p)
+            what = 'engine' if material == ENGINE else kind(parts_of(at, uv), p)
             if what:
                 kinds[what].append((k, corners, p, uv))
     if not kinds:
@@ -188,7 +216,7 @@ def move(path, at):
                 'tubes': lambda q: aeg.lay_tile(q, CAST), 'wires': lambda q: aeg.lay_tile(q, BLUED),
                 'tyre': lambda q: aeg.lay_tile(q, RUBBER), 'skid': lambda q: aeg.lay_tile(q, SPRUCE),
                 'gun': lambda q: [(BLUED, aeg.box(p, aeg.tile_of(BLUED))) for p in q],
-                'propeller': lambda q: lay_propeller(q, uvs)}[what](places)
+                'propeller': lambda q: lay_propeller(q, uvs), 'engine': lambda q: lay_engine(q, uvs)}[what](places)
         for (k, corners, _, _), (target, uv) in zip(faces, laid):
             for c, one in zip(corners, uv):
                 fresh.append('vt %.5f %.5f' % tuple(one))
@@ -213,6 +241,9 @@ def main():
     cowl()
     aeg.propeller([os.path.join(FOLDER, 'propeller.obj')])
     varnish()
+    if not any(ENGINE in open(p).read() for p in paths):                    # the engine's sheet, which nothing wears
+        for file in glob.glob(os.path.join(FOLDER, 'rhone9c*')):
+            os.remove(file)
     print(', '.join('%d %s faces' % (n, what) for what, n in sorted(total.items())) or 'the parts have their materials')
 
 
