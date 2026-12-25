@@ -14,7 +14,7 @@ WEAR = 0.5
 OIL = 0.3
 
 SKINS = {
-    'texture': dict(classes=from_surfaces(*FG), grime=0.15),       # the cockpit's grime stays as it was
+    'texture': dict(classes=from_surfaces(*FG), grime=0.15, scratches=0.3),       # the cockpit's grime stays as it was
     'interior': dict(classes=from_surfaces(), positional=False),
     'coaming': COAMING,
 }
