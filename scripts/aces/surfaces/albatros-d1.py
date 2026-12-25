@@ -51,7 +51,7 @@ SKINS = {
                     mirror=True, spacing=0.2, offset=0.0)],
     ),
     'albintwalls': dict(
-        source='albintwalls.png', material='aircraft/albatros-d1/albintwalls', diffuse=UP + '/albintwalls.png',
+        source='albintwalls.png', material='aircraft/albatros-d1/albintwalls', diffuse=UP + '/albintwalls_clean.png',
         rules=[(r'/(joystickfulcrum|MGmounts|panel-ammochute)$', 'fittings'), (r'.', 'interior')],
     ),
     'wood2': dict(

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-The Albatros D.I's wing sheets drawn clean, the default's and each livery's: <sheet>_clean.png beside the upscale in
+The Albatros D.I's wing sheets drawn clean (and its cockpit sheet's bare metal darkened: see main()), the default's and each livery's: <sheet>_clean.png beside the upscale in
 <ACES_SOURCES>/albatros-d1/up, which the surfaces recipe takes as the clean skin and the liveries recipe paints.
 
     cloth.py [ACES_SOURCES]
@@ -32,6 +32,7 @@ CLOTH = (((0, 0, 1860, 372), False), ((0, 372, 1860, 752), True),
 # the printed plates by the lower wing's roots, above and below; the right wing's are these mirrored
 PLATES = ((722, 842, 803, 873), (722, 969, 803, 998), (788, 876, 818, 915), (766, 1202, 808, 1262),
           (722, 1287, 808, 1378))
+ALUMINIUM = 0.6                     # how far the cockpit's palest bare metal is darkened
 BAY = 30                            # texels: broader than a painted stripe, narrower than a field of colour
 SMEAR = 60                          # texels: the breadth of the underside's grey smears
 
@@ -84,6 +85,16 @@ def main():
             rgb[y0:y1, x0:x1] = fields(rgb[y0:y1, x0:x1], under)
         Image.fromarray(rgb).save(os.path.join(UP, name + '_clean.png'))
         print(name)
+
+    # The cockpit's sheet: its ammunition boxes' lids and its other bare metal are a pale silver that reads white in
+    # the sun, where the flying D.II's are brushed aluminium, a middle grey (tval-d2-cockpit-cavit-15866705884.jpg).
+    # What is grey is darkened the more the paler it is, smoothly, so that no edge is made.
+    rgb = np.asarray(Image.open(os.path.join(UP, 'albintwalls.png')).convert('RGB')).astype(np.float32)
+    grey = np.clip((0.2 - (rgb.max(-1) - rgb.min(-1)) / np.maximum(rgb.max(-1), 1)) / 0.08, 0, 1)
+    pale = np.clip((rgb.mean(-1) - 85) / 70, 0, 1)
+    rgb *= (1 - (1 - ALUMINIUM) * grey * pale)[..., None]
+    Image.fromarray(np.round(rgb).astype(np.uint8)).save(os.path.join(UP, 'albintwalls_clean.png'))
+    print('albintwalls')
 
 
 if __name__ == '__main__':
