@@ -1,0 +1,8 @@
+{
+	diffusemap aircraft/sopwith-triplane/olive
+	roughness 0
+	hardness 1.5
+	specularity 2
+	normalmap aircraft/sopwith-triplane/olive_norm
+	specularmap aircraft/sopwith-triplane/olive_spec
+}

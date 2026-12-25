@@ -50,12 +50,5 @@ SKINS = {
                  ('aluminium', dict(rect=(1060, 1020, 2020, 1600))),
                  ('steel', dict(select=grey(0.6, 0.8)))],
         positional=False, blacken=1.0, scratches=1.2, machining=2.0),
-    # The propeller's blade, its red-tipped ends, and the Clerget's swatches beside it.
-    'propeller': dict(
-        classes=['lacquer',
-                 ('paint', dict(select=hue(0, 20, 0.5, 0.25))),
-                 ('iron', dict(rect=(400, 32, 1840, 1480))),
-                 ('paint', dict(rect=(820, 60, 1740, 880)))],
-        positional=False, oil=0.0, regions=[dict(rect=(400, 32, 1840, 1480), oil=0.9)]),
     'coaming': COAMING,
 }
