@@ -27,6 +27,11 @@ that Jay sent. That machine's blades run straight through a small steel plate: t
 about the hub (bol) is not there, so its wooden faces are dropped, and the faces that its picture paints as
 the plate go onto the shared blued steel, as C1720's dark plate is (the bright steel tile speckles on so small a part).
 
+The wheels (the source's roue) wore one picture of a tyre about a cover, whose edge was saw-toothed. Their
+faces are split by where they are about the axle: the tyre's rings go onto the shared rubber, the hub onto the
+blued steel, and the cover between them onto `aircraft/<name>/cover`, plain doped linen in the linen's cream,
+so that cover and tyre meet at the rim's own circle.
+
 Run with Python's -I; needs numpy, scipy and Pillow, and the sources (ACES_SOURCES). Run it again and nothing moves.
 """
 import collections, glob, os, sys
@@ -109,6 +114,44 @@ def sheet(folder, name):
                    206 + 4 * broad, materials.FINISH['aluminium'][0])
 
 
+def linen(folder, name):
+    """The wheel covers' material: plain doped linen, in the cream that cream.py gives the airframe's."""
+    shape = (256, 256)
+    broad, cloud = noise(shape, 30, 1931), noise(shape, 8, 1932)
+    colour = np.array((206.0, 188.0, 140.0))[None, None] * (1 + 0.03 * broad + 0.015 * cloud)[..., None]
+    shine = np.dstack((45 * (1 + 0.04 * broad),) * 3)
+    write_material(folder, 'aircraft/%s/' % name, 'cover', colour, 0.0 * cloud, shine, 120 + 4 * broad, (0.5, 1.0, 1.25))
+
+
+def wheel_face(at, uv):
+    """Whether every corner of a face is at a texel of the source's wheels."""
+    def here(u, w):
+        x, y = texel(u, w)
+        for dx, dy in ((0, 0), (1, 0), (-1, 0), (0, 1), (0, -1)):
+            if (x + dx, y + dy) in at:
+                return at[(x + dx, y + dy)]
+        return set()
+    return all(any(part.startswith('roue') for part in here(u, w)) for u, w in uv)
+
+
+def wheels(faces, v):
+    """The wheels' faces, by index, as (tyre, cover, hub): by how far each is from its wheel's axle, which lies
+    across the aircraft."""
+    tyre, cover, hub = [], [], []
+    for piece in rewood.pieces([['/'.join(c) for c in f] for f in faces], v):
+        points = v[sorted({int(c[0]) - 1 for i in piece for c in faces[i]})]
+        centre = (points.min(0) + points.max(0)) / 2
+        far = np.hypot(points[:, 0] - centre[0], points[:, 1] - centre[1]).max()
+        if far < 0.15:                                  # a brake or an axle's end, not a wheel
+            hub.extend(piece)
+            continue
+        for i in piece:
+            p = v[[int(c[0]) - 1 for c in faces[i]]]
+            r = np.hypot(p[:, 0] - centre[0], p[:, 1] - centre[1])
+            (tyre if r.min() > 0.7 * far else hub if r.max() < 0.25 * far else cover).append(i)
+    return tyre, cover, hub
+
+
 WIRE = 0.008        # metres: a wire's faces are narrower than this
 STEEL = 'materials/gunsteel'
 
@@ -140,6 +183,7 @@ def main():
     skin, metal = 'aircraft/%s/texture' % name, 'aircraft/%s/cowl' % name
     sheet(folder, name)
     laminate(folder, name)
+    linen(folder, name)
     at = parts_at(name)
     clean = np.asarray(Image.open(os.path.join(SCRIPTS, '..', '..', 'src', 'aces', 'aircraft', name, 'texture.jpg'))
                        .convert('RGB')).astype(float)
@@ -154,7 +198,7 @@ def main():
         lines = open(path).read().split('\n')
         v = np.array([[float(a) for a in l.split()[1:4]] for l in lines if l.startswith('v ')])
         vt = [[float(a) for a in l.split()[1:3]] for l in lines if l.startswith('vt ')]
-        kept, found, rest, blade, plate, material = [], [], [], [], [], None
+        kept, found, rest, blade, plate, round_, material = [], [], [], [], [], [], None
         hub = 'hub' in os.path.basename(path)
         for line in lines:
             if line.startswith('usemtl '):
@@ -166,6 +210,8 @@ def main():
                     found.append(corners)
                 elif part and part.startswith('helice'):
                     blade.append(corners)
+                elif wheel_face(at, [vt[int(c[1]) - 1] for c in corners]):
+                    round_.append(corners)
                 elif (part and part.startswith('bol')) or (hub and part is None):
                     if grey([vt[int(c[1]) - 1] for c in corners]):
                         plate.append(corners)
@@ -175,7 +221,7 @@ def main():
                 continue
             kept.append(line)
         wire = wires([corners for _, corners in rest], v) if rest else set()
-        if not found and not wire and not blade and not plate:
+        if not found and not wire and not blade and not plate and not round_:
             continue
         mapped, moved, steel, wood = [], [], [], []
         for corners in blade:
@@ -189,6 +235,17 @@ def main():
                 mapped.append('vt %.5f %.5f' % uv)
                 c[1] = str(len(vt) + len(mapped))
             moved.append('f ' + ' '.join('/'.join(c) for c in corners))
+        rolled = {}
+        if round_:
+            for to, tile, some in zip(('materials/rubber', 'aircraft/%s/cover' % name, STEEL),
+                                      (materials.FINISH['rubber'][1], (TILE, TILE), materials.FINISH['gunsteel'][1]),
+                                      wheels(round_, v)):
+                for i in some:
+                    corners = round_[i]
+                    for c, uv in zip(corners, flat(v[[int(c[0]) - 1 for c in corners]], tile)):
+                        mapped.append('vt %.5f %.5f' % uv)
+                        c[1] = str(len(vt) + len(mapped))
+                    rolled.setdefault(to, []).append('f ' + ' '.join('/'.join(c) for c in corners))
         bright = []
         for corners in plate:
             for c, uv in zip(corners, flat(v[[int(c[0]) - 1 for c in corners]], materials.FINISH['gunsteel'][1])):
@@ -213,7 +270,8 @@ def main():
         kept[end:end] = (mapped + (['usemtl ' + metal] + moved if moved else [])
                          + (['usemtl ' + STEEL] + steel if steel else [])
                          + (['usemtl aircraft/%s/propeller' % name] + wood if wood else [])
-                         + (['usemtl ' + STEEL] + bright if bright else []))
+                         + (['usemtl ' + STEEL] + bright if bright else [])
+                         + [l for to in sorted(rolled) for l in ['usemtl ' + to] + rolled[to]])
         open(path, 'w').write('\n'.join(kept).rstrip('\n') + '\n')
         total += len(moved)
         wired += len(steel)
