@@ -15,6 +15,7 @@ if [ -x "$HEAVY" ] && [ -z "${ACES_HEAVY_HELD:-}" ]; then
 fi
 cd "$ROOT"
 $PY -I -B "$HERE/plywood.py"
+$PY -I -B "$HERE/cloth.py"
 $PY -I -B "$HERE/finishes.py"
 $PY -I -B "$HERE/edges.py"
 $PY -I -B "$A/acsurfaces.py" build "$A/surfaces/albatros-d1.py"

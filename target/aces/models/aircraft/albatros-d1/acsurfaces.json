@@ -153,7 +153,7 @@
     }
    },
    "diffuse": {
-    "source": "~/Coding/aces-sources/albatros-d1/up/albintwalls.png",
+    "source": "~/Coding/aces-sources/albatros-d1/up/albintwalls_clean.png",
     "tint_spread": 0.0
    },
    "source": "albintwalls.png"

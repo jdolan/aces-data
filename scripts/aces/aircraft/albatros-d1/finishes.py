@@ -108,6 +108,22 @@ def pieces(faces):
     return [find(f[0]) for f in faces]
 
 
+def scorch(name, rgb, shine, gloss, finish):
+    """The exhaust's own material: steel tube burnt rust brown, mottled with scale and darker soot, and pitted, where
+    paint() gave an even coat that read as a painted block."""
+    shape = (512, 512)
+    broad, scale, fine = noise(shape, 30, 1916), noise(shape, 7, 1917), noise(shape, 1.6, 1918)
+    soot = np.clip(noise(shape, 18, 1919), 0.3, None) - 0.3
+    tone = 1 + 0.08 * broad + 0.10 * scale + 0.06 * fine - 0.30 * soot
+    tint = 1 + np.clip(scale, 0, None)[..., None] * np.array((0.10, 0.02, -0.04))       # the scale a little redder
+    write_material(FOLDER, PREFIX, name, np.array(rgb, float)[None, None] * tone[..., None] * tint,
+                   0.5 * fine + 0.4 * scale, np.dstack((shine * (1 + 0.15 * scale - 0.3 * soot),) * 3),
+                   gloss + 10 * scale, finish)
+    with open(os.path.join(FOLDER, name + '.mat'), 'w') as f:
+        f.write('{\n\tdiffusemap %s%s\n\troughness %g\n\thardness %g\n\tspecularity %g\n'
+                '\tnormalmap %s%s_norm\n\tspecularmap %s%s_spec\n}\n' % ((PREFIX, name) + finish + (PREFIX, name) * 2))
+
+
 def main():
     recipe = acsurfaces.load_recipe(os.path.join(SCRIPTS, 'surfaces', AIRCRAFT + '.py'))
     recipe.DROPS = []           # the recipe drops the very parts that are looked for here
@@ -159,7 +175,7 @@ def main():
         open(path, 'w').write('\n'.join(kept) + '\n')
     print(', '.join('%d faces to %s' % (n, name) for name, n in sorted(total.items())) or 'the parts have their materials')
     paint('greygreen', GREYGREEN, 80, 150, (1, 1.5, 3))       # a satin sheen
-    paint('exhaust', RUST, 30, 60, (1, 1, 1))                 # matt
+    scorch('exhaust', RUST, 30, 60, (1.5, 1, 1))              # matt, pitted
     for name, shared in sorted(SHARED.items()):
         materials.assign(AIRCRAFT, PREFIX + name, shared)
 
