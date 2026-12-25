@@ -134,14 +134,14 @@
     "fabric": {
      "spec_mean": 0.18,
      "texels": 1216491,
-     "tilt_mean": 0.85,
-     "tilt_p95": 1.72
+     "tilt_mean": 0.86,
+     "tilt_p95": 1.74
     },
     "metal": {
      "spec_mean": 0.551,
      "texels": 682406,
      "tilt_mean": 0.12,
-     "tilt_p95": 0.36
+     "tilt_p95": 0.35
     }
    },
    "source": "fuselage.jpg"

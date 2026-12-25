@@ -69,4 +69,5 @@ MATERIALS = [
     (r'strut', dict(roughness=1.0, hardness=1.25, specularity=1.5)),
     (r'disc', dict(roughness=1.0, hardness=1.0, specularity=1.25)),
     (r'skid', dict(roughness=1.0, hardness=1.0, specularity=2.5)),
+    (r'vickers', dict(roughness=0.7, hardness=1.5, specularity=2.0)),
 ]
