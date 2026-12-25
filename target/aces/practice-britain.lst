@@ -79,3 +79,13 @@
 	name cappy
 	scenario campaign-britain-1918-04-21
 }
+{
+	tier 1918
+	name cappy
+	scenario campaign-britain-1918-10-27
+}
+{
+	tier 1918
+	name cappy
+	scenario campaign-britain-1918-11-11
+}

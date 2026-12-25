@@ -572,6 +572,87 @@ to Asolo.''',
 ], parts=('_world', '_landmarks', '_vegetation'), flak=True)
 
 
+# 27 October 1918: alone in a Snipe over stacked Fokkers
+
+MISSIONS['campaign-britain-1918-10-27'] = dict(map='cappy', header='''// The Somme, 27 October 1918: a mission of the British campaign, on cappy.
+//
+// On the 27th of October 1918 Major William Barker, attached to No. 201 Squadron in a new Sopwith Snipe, took a
+// German two-seater at great height and was then set upon by formation after formation of Fokker D.VIIs, one above
+// another. He shot down four, wounded three times, and crashed by a British balloon. His fight was over the forest of
+// Mormal, far east of this map.
+//
+// The player, alone in a Snipe, meets a day like his: shoots down three of the enemy, the two-seater or the Fokkers,
+// and lands. The mission, its place and its times are ours.
+''', body=lambda: [
+    worldspawn('Alone: 27 October 1918', '''A new Snipe, and you have the sky to
+yourself. Their two-seater is very high over
+our side, taking pictures: get up to it. Their
+Fokkers will not be far below, more of them
+than you would like. Shoot down three, and get
+back to a field of ours. Any field will do.''',
+               dict(time_limit=20, season='autumn', time='08:25', sky='clear', wind_speed=8, wind_angle=0, wind_gust=2,
+                    wind_turbulence=1, clouds=0.35, cloud_base=1900, cloud_top=2400, cloud_seed=1027),
+               mission_downs=3, mission_home=1, mission_livery='default'),
+    air_start('team1', 'snipe', 'Air start, the Snipe', -3200, -600, 3500, 'sopwith-snipe', 0, 2),
+    aerodromes('cappy', {'bertangles': 'sopwith-snipe', 'vert_galant': 'sopwith-camel'}),
+    '// the two-seater, high over our side\n'
+    + air_start('team2', 'rumpler', 'Air start, the Rumpler', 200, 800, 3900, 'rumpler-c4', 180, 1)
+    + flight('the Rumpler', 'Air start, the Rumpler', 'rumpler-c4', 1, 'airmen-germany', path('high'))
+    + route('high', [(-2000, 1600, 3900, SPOT), (-2400, -1800, 3900, SPOT), (200, -600, 3900)]),
+    '// the Fokkers, one formation above another, which hunt\n'
+    + air_start('team2', 'jasta_top', 'Air start, the upper Fokkers', 1600, 600, 3200, 'fokker-d7', 190, 4)
+    + air_start('team2', 'jasta_middle', 'Air start, the middle Fokkers', 2600, -1800, 2400, 'fokker-d7f', 170, 4)
+    + air_start('team2', 'jasta_low', 'Air start, the lower Fokkers', 2200, 2600, 1600, 'fokker-d7', 200, 4)
+    + flight('the upper Fokkers', 'Air start, the upper Fokkers', 'fokker-d7', 4, ' '.join(['airmen-germany'] * 4),
+             delay=20)
+    + flight('the middle Fokkers', 'Air start, the middle Fokkers', 'fokker-d7f', 4, ' '.join(['airmen-germany'] * 4),
+             delay=90)
+    + flight('the lower Fokkers', 'Air start, the lower Fokkers', 'fokker-d7', 4, ' '.join(['airmen-germany'] * 4),
+             delay=170),
+    '// the Camels of No. 201, which were lower down, and come up late\n'
+    + air_start('team1', 'no_201', 'Air start, No. 201', -5200, -3600, 1600, 'sopwith-camel', 30, 3)
+    + flight('No. 201', 'Air start, No. 201', 'sopwith-camel', 3, ' '.join(['airmen-britain'] * 3), delay=240)
+    + ent('misc_balloon_team1', origin='-4200 1600 1000', angle=180, height=800)
+    + ent('misc_balloon_team2', origin='4200 0 1000', angle=180, height=800),
+], parts=('_world', '_landmarks', '_ambience', '_vegetation'), flak=True)
+
+
+# 11 November 1918: the last patrol
+
+MISSIONS['campaign-britain-1918-11-11'] = dict(map='cappy', header='''// The Somme, 11 November 1918: the last mission of the British campaign, on cappy.
+//
+// The war ended at eleven o'clock on the 11th of November 1918, and squadrons flew that morning until it did.
+//
+// The player leads a flight of S.E.5as on the last patrol, and wins by bringing two of its three home, and landing. Their flight flies its route out over the lines and back. The mission is ours.
+''', body=lambda: [
+    worldspawn('Eleven O\'Clock: 11 November 1918', '''It ends at eleven. Everybody knows it, and
+their scouts are still up. One more patrol
+over the lines with your flight, and home.
+I do not care how many of theirs you shoot
+down. Bring yourself back, and at least two
+of the three who fly with you.''',
+               dict(time_limit=20, season='autumn', time='10:30', sky='clear', wind_speed=4, wind_angle=0, wind_gust=1,
+                    wind_turbulence=0.8, clouds=0.45, cloud_base=2600, cloud_top=3200, cloud_seed=1111),
+               mission_escort='your flight', mission_escort_home=2, mission_home=1, mission_livery='default'),
+    air_start('team1', 'a_flight', 'Air start, your flight', -3000, -400, 2000, 'raf-se5a', 0, 4),
+    aerodromes('cappy', {'bertangles': 'raf-se5a'}),
+    '// the player\'s flight, out over the lines and back\n'
+    + flight('your flight', 'Air start, your flight', 'raf-se5a', 3, ' '.join(['airmen-britain'] * 3), path('patrol'))
+    + route('patrol', [(-600, 600, 2000), (1400, 600, 2000), (1400, -2000, 1900), (-800, -2200, 1900),
+                       (-3000, -400, 2000)], loop=False),
+    '// their last scouts, which hunt, and do not come back once shot down\n'
+    + air_start('team2', 'fokkers', 'Air start, the Fokkers', 3400, 1200, 2500, 'fokker-d7', 190, 3)
+    + air_start('team2', 'pfalz', 'Air start, the Pfalz', 3200, -3600, 2000, 'pfalz-d3', 150, 2)
+    + flight('the Fokkers', 'Air start, the Fokkers', 'fokker-d7', 3, ' '.join(['airmen-germany'] * 3), single_life=1)
+    + flight('the Pfalz', 'Air start, the Pfalz', 'pfalz-d3', 2, ' '.join(['airmen-germany'] * 2), delay=90,
+             single_life=1),
+    '// B Flight, which comes out to meet you\n'
+    + air_start('team1', 'b_flight', 'Air start, B Flight', -3600, 2400, 2400, 'raf-se5a', 340, 4)
+    + flight('B Flight', 'Air start, B Flight', 'raf-se5a', 4, ' '.join(['airmen-britain'] * 4))
+    + ent('misc_balloon_team1', origin='-4200 1600 1000', angle=180, height=700),
+], parts=('_world', '_landmarks', '_ambience', '_vegetation'), flak=True)
+
+
 def write(name):
     mission = MISSIONS[name]
     body = mission['body']()
