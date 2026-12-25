@@ -121,6 +121,38 @@ def panels(rgb, shape):
     return out
 
 
+def paint_metal(img):
+    """The grey-green metal, painted smooth: its soft dents and brown blots go, its rivets and panel lines stay, a
+    little oil is laid over it, and its edge against the wood, which the source drew in stairs, is cut clean."""
+    lum = luminance(img)
+    sat = (img.max(-1) - img.min(-1)) / np.maximum(img.max(-1), 1e-6)
+    metal = (sat < 0.16) & (img[..., 1] >= img[..., 2]) & (lum > 0.3) & (lum < 0.8)
+    metal = ndimage.binary_opening(metal, iterations=1)
+    if not metal.any():
+        return img
+    # the paint: one colour, with what of the source is finer than a dent
+    weight = ndimage.gaussian_filter(metal.astype(np.float32), 5)
+    local = ndimage.gaussian_filter(lum * metal, 5) / np.maximum(weight, 1e-3)
+    fine = np.clip(lum / np.maximum(local, 1e-3), 0.90, 1.06)
+    rng = np.random.default_rng(1917)
+    oil = ndimage.gaussian_filter(rng.standard_normal(lum.shape).astype(np.float32), (14, 5))
+    oil = np.clip(oil / np.abs(oil).max(), -1, 0)                              # darker streaks only
+    base = np.median(img[metal], axis=0) * np.array(METAL, np.float32)
+    paint = base[None, None] * (fine * (1 + 0.10 * oil))[..., None]
+    # the edge: the mask drawn four times as fine, smoothed and cut again, so that a stair becomes a line
+    big = ndimage.zoom(metal.astype(np.float32), 4, order=1)
+    big = (ndimage.gaussian_filter(big, 14) > 0.5).astype(np.float32)
+    h, w = lum.shape
+    cover = big.reshape(h, 4, w, 4).mean((1, 3))
+    # under a moved edge, the wood beside it
+    wood = ndimage.binary_erosion(is_wood(img), iterations=2)
+    _, (iy, ix) = ndimage.distance_transform_edt(~wood, return_indices=True)
+    beside = ndimage.binary_dilation(wood, iterations=6) & ndimage.binary_dilation(metal, iterations=6)
+    under = np.where(beside[..., None], img[iy, ix], img)
+    cover = np.where(beside, cover, metal.astype(np.float32))[..., None]
+    return under * (1 - cover) + paint * cover
+
+
 def main():
     rgb = np.asarray(Image.open(SRC).convert('RGB'), np.float32) / 255
     shape = rgb.shape[:2]
@@ -152,10 +184,7 @@ def main():
     for name, img in (('plywood', bare), ('plain', marked)):
         wood = ndimage.gaussian_filter(is_wood(img).astype(np.float32), 0.7)[..., None]
         img = img * (1 - wood) + img * np.array(VARNISH, np.float32) * wood
-        sat = (img.max(-1) - img.min(-1)) / np.maximum(img.max(-1), 1e-6)
-        metal = (sat < 0.16) & (img[..., 1] >= img[..., 2]) & (luminance(img) > 0.3) & (luminance(img) < 0.8)
-        metal = ndimage.gaussian_filter(metal.astype(np.float32), 0.7)[..., None]
-        img = img * (1 - metal) + img * np.array(METAL, np.float32) * metal
+        img = paint_metal(img)
         cloth = np.zeros(shape, bool)
         for r in TAILPLANE + [lens for lens, aft in RUDDERS]:
             cloth |= box(r, shape)

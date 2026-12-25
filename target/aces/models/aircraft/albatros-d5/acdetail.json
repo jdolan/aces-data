@@ -17,19 +17,19 @@
    "wood": 0.3466
   },
   "default": {
-   "gloss_median": 18.1,
+   "gloss_median": 18.2,
    "spec_mean": 0.109
   },
   "kissenberth": {
-   "gloss_median": 18.1,
+   "gloss_median": 18.2,
    "spec_mean": 0.109
   },
   "richthofen": {
-   "gloss_median": 18.1,
+   "gloss_median": 18.2,
    "spec_mean": 0.109
   },
   "schleich": {
-   "gloss_median": 18.1,
+   "gloss_median": 18.2,
    "spec_mean": 0.109
   },
   "specularity": 3.25
@@ -75,8 +75,8 @@
    "linen": 0.5325
   },
   "default": {
-   "gloss_median": 12.2,
-   "spec_mean": 0.09
+   "gloss_median": 12.1,
+   "spec_mean": 0.089
   },
   "specularity": 1.25
  },
@@ -88,8 +88,8 @@
    "steel": 0.0034
   },
   "default": {
-   "gloss_median": 12.3,
-   "spec_mean": 0.103
+   "gloss_median": 12.2,
+   "spec_mean": 0.102
   },
   "specularity": 2.5
  }
