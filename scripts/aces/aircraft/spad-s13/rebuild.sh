@@ -1,0 +1,13 @@
+#!/bin/bash
+# Rebuilds the SPAD S.XIII's materials and maps from the shipped OBJs, in order. Run it twice: the second run changes
+# nothing. ACES_PYTHON needs numpy, scipy and Pillow; the sources are in ACES_SOURCES.
+set -euo pipefail
+HERE=$(cd "$(dirname "$0")" && pwd)
+A=$(cd "$HERE/../.." && pwd)                    # scripts/aces
+PY=${ACES_PYTHON:-/Users/jdolan/Coding/quetoo/src/tools/.venv/bin/python3}
+HEAVY=${ACES_HEAVY:-$HOME/Coding/aces-sources/tools/pictures/heavy.sh}
+cd "$A"
+"$PY" -I -B "$HERE/finishes.py"
+"$HEAVY" "$PY" -I -B acsurfaces.py build surfaces/spad-s13.py
+"$HEAVY" "$PY" -I -B acdetail.py build detail/spad-s13.py
+"$PY" -I -B acmaps.py --list
