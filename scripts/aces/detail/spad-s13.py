@@ -19,9 +19,8 @@ PATCHES = 7
 
 FUSO = [
     'linen',
-    ('lacquer', dict(parts=r'^cabane struts$')),
+    ('paint', dict(parts=r'^undercarriage$')),
     ('paint', dict(parts=r'^cowl and panels$')),
-    ('rubber', dict(parts=r'^tyres$')),
     ('linen', dict(parts=r'^wheel covers$')),
     ('paint', dict(rect=(0, 1180, 222, 1490))),                # the radiator's shutters
     ('aluminium', dict(rect=(0, 1605, 222, 2048))),            # the spinner
@@ -30,13 +29,9 @@ FUSO = [
 
 SKINS = {
     'fuso': dict(classes=FUSO),
-    'ali': dict(classes=[
-        'linen',
-        ('lacquer', dict(parts=r'^struts and wires$')),
-        ('steel', dict(parts=r'^struts and wires$', select=dark(0.28))),
-    ]),
+    'ali': dict(classes=['linen']),
     'stab': dict(classes=['linen']),
     'propeller': dict(classes=['lacquer'], positional=False),
-    'dentro': dict(classes=['wood', ('blued', dict(parts=r'^guns$'))], blacken=0.85, machining=2.0),
+    'dentro': dict(classes=['wood']),
     'coaming': COAMING,
 }
