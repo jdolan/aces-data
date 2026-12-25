@@ -1,6 +1,9 @@
 """The RAF S.E.5a: what each of its parts is made of, and how each looks. See acsurfaces.py."""
 from common import CLASSES, TAPE, COAMING
 
+# The fuselage's linen read as stucco: its relief was the source's painted mottle, raised. Less of it, on the wings too.
+CLASSES = dict(CLASSES, fabric=dict(CLASSES['fabric'], detail=1.5), ribbed=dict(CLASSES['ribbed'], detail=3.0))
+
 AIRCRAFT = 'raf-se5a'
 
 # The relief as the engine draws it: the maps' slopes times this. acview's engine-lit renders put
@@ -18,8 +21,8 @@ DROPS = [r'^se5/(propblur|propdisc)$', r'/HDR[^/]*$']
 SKINS = {
     'texture': dict(
         source='texture.png', material='aircraft/raf-se5a/texture', diffuse=SOURCE + '/texture.png',
-        aliases=['aircraft/raf-se5a/texture_' + n                       # finishes.py's parts that are not fabric
-                 for n in ('cowl', 'exhaust', 'wood', 'fittings')],
+        aliases=['aircraft/raf-se5a/texture_cowl'],                     # finishes.py's nose panels, which keep the skin
+        rewooded=True,                                                  # parts.py took the struts, wires, wheels and pipes
         rules=[
             (r'/(ailes[HB2]|aileron[DG][BH]|derive|direction|profondeur)$', 'ribbed'),
             (r'/fuselage$', 'fabric'),
@@ -72,14 +75,18 @@ UNIFORM = dict({k: 0.6 for k in ('ai', 'alt', 'asi', 'tach', 'vsi')}, palette=0.
 MATERIALS = [
     # the fabric and the panel as Jay set them in the aircraft viewer
     (r'texture(-[A-Za-z0-9_-]+)?', dict(roughness=2.75, hardness=1.56, specularity=2.18)),     # and its liveries'
-    (r'texture_[a-z]+(-[A-Za-z0-9_-]+)?', dict(hardness=2.0, specularity=2.0)),      # the detail recipe's `also`
+    (r'.*glass.*', dict(roughness=0.0, hardness=3.0, specularity=6.0)),
+    (r'texture_cowl(-[A-Za-z0-9_-]+)?', dict(roughness=2.0, hardness=1.5, specularity=2.25)),   # the detail recipe's `also`
     (r'interior', dict(hardness=2.0, specularity=1.5)),
     (r'panel', dict(roughness=1.36, hardness=1.58, specularity=1.04)),
     (r'gunsteel', dict(roughness=0.7, hardness=1.5, specularity=2.0)),                # acgunmetal.py's
     (r'radiator', dict(roughness=1.25, hardness=1.5, specularity=2.0)),               # engine_bay.py's
+    (r'dope', dict(roughness=1.0, hardness=1.56, specularity=2.18)),                  # parts.py's
+    (r'exhaust', dict(roughness=1.0, hardness=1.0, specularity=1.5)),
+    (r'propeller', dict(roughness=0.75, hardness=1.25, specularity=3.0)),
     (r'valvecover', dict(roughness=1.0, hardness=1.5, specularity=2.0)),
     (r'noseshell|fillercap', dict(roughness=1.0, hardness=1.5, specularity=2.0)),
-    (r'ai|alt|asi|tach|vsi', dict(hardness=2.0, specularity=2.0)),
+    (r'ai|alt|asi|tach|vsi', dict(roughness=0.0, hardness=2.0, specularity=2.0)),
     (r'wood1(_[0-9a-f]{6})?', dict(hardness=2.5, specularity=2.0, normalmap='wood1', specularmap='wood1')),
     (r'brushed_alloy(_[0-9a-f]{6})?', dict(hardness=4.0, specularity=3.0, normalmap='brushed_alloy',
                                            specularmap='brushed_alloy')),
@@ -87,7 +94,6 @@ MATERIALS = [
                                             specularmap='brushed_brass2')),
     (r'bolt-m8(_[0-9a-f]{6})?', dict(hardness=3.0, specularity=2.0, normalmap='bolt-m8', specularmap='bolt-m8')),
     (r'rivet_888888', dict(hardness=3.0, specularity=2.0)),
-    (r'palette', dict(hardness=3.0, specularity=2.0)),
-    (r'.*glass.*', dict(hardness=3.0, specularity=6.0)),
+    (r'palette', dict(roughness=0.0, hardness=3.0, specularity=2.0)),
     COAMING,
 ]

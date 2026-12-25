@@ -40,6 +40,21 @@
    "roughness": 1.0,
    "specularity": 1.5
   },
+  "dope": {
+   "hardness": 1.56,
+   "roughness": 1.0,
+   "specularity": 2.18
+  },
+  "exhaust": {
+   "hardness": 1.0,
+   "roughness": 1.0,
+   "specularity": 1.5
+  },
+  "fillercap": {
+   "hardness": 1.5,
+   "roughness": 1.0,
+   "specularity": 2.0
+  },
   "glass_e6e6e6": {
    "hardness": 3.0,
    "roughness": 0.0,
@@ -50,10 +65,10 @@
    "roughness": 0.0,
    "specularity": 6.0
   },
-  "gun": {
-   "hardness": 2.0,
-   "roughness": 1.25,
-   "specularity": 1.5
+  "gunsteel": {
+   "hardness": 1.5,
+   "roughness": 0.7,
+   "specularity": 2.0
   },
   "interior": {
    "hardness": 2.0,
@@ -65,15 +80,30 @@
    "roughness": 0.0,
    "specularity": 6.0
   },
+  "noseshell": {
+   "hardness": 1.5,
+   "roughness": 1.0,
+   "specularity": 2.0
+  },
   "palette": {
    "hardness": 3.0,
    "roughness": 0.0,
    "specularity": 2.0
   },
   "panel": {
-   "hardness": 2.0,
+   "hardness": 1.58,
+   "roughness": 1.36,
+   "specularity": 1.04
+  },
+  "propeller": {
+   "hardness": 1.25,
+   "roughness": 0.75,
+   "specularity": 3.0
+  },
+  "radiator": {
+   "hardness": 1.5,
    "roughness": 1.25,
-   "specularity": 1.5
+   "specularity": 2.0
   },
   "rivet_888888": {
    "hardness": 3.0,
@@ -86,19 +116,34 @@
    "specularity": 2.0
   },
   "texture": {
-   "hardness": 2.0,
-   "roughness": 1.25,
-   "specularity": 1.5
+   "hardness": 1.56,
+   "roughness": 2.75,
+   "specularity": 2.18
   },
   "texture-mccudden": {
-   "hardness": 2.0,
-   "roughness": 1.25,
-   "specularity": 1.5
+   "hardness": 1.56,
+   "roughness": 2.75,
+   "specularity": 2.18
+  },
+  "texture_cowl": {
+   "hardness": 1.5,
+   "roughness": 2.0,
+   "specularity": 2.25
+  },
+  "texture_cowl-mccudden": {
+   "hardness": 1.5,
+   "roughness": 2.0,
+   "specularity": 2.25
   },
   "texture_glass": {
    "hardness": 3.0,
    "roughness": 0.0,
    "specularity": 6.0
+  },
+  "valvecover": {
+   "hardness": 1.5,
+   "roughness": 1.0,
+   "specularity": 2.0
   },
   "vsi": {
    "hardness": 2.0,
@@ -112,17 +157,6 @@
   }
  },
  "skins": {
-  "gun": {
-   "classes": {
-    "gunmetal": {
-     "spec_mean": 0.448,
-     "texels": 176217,
-     "tilt_mean": 0.31,
-     "tilt_p95": 0.69
-    }
-   },
-   "source": "Effects/Weapons/3D/gun.png"
-  },
   "interior": {
    "classes": {
     "interior": {
@@ -150,8 +184,8 @@
     "fabric": {
      "spec_mean": 0.18,
      "texels": 683577,
-     "tilt_mean": 1.59,
-     "tilt_p95": 3.28
+     "tilt_mean": 0.83,
+     "tilt_p95": 1.63
     },
     "metal": {
      "spec_mean": 0.549,
@@ -168,8 +202,8 @@
     "ribbed": {
      "spec_mean": 0.179,
      "texels": 1390378,
-     "tilt_mean": 5.33,
-     "tilt_p95": 19.59
+     "tilt_mean": 2.81,
+     "tilt_p95": 10.34
     },
     "strut": {
      "spec_mean": 0.297,
@@ -224,10 +258,6 @@
    "spec_mean": 0.8,
    "tilt_mean": 1.3,
    "tilt_p95": 3.1
-  },
-  "palette": {
-   "spec_mean": 0.5,
-   "uniform": true
   },
   "rivet_888888": {
    "cls": "cast",
