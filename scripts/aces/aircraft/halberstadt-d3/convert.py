@@ -125,7 +125,9 @@ ROLES = [
     (r'^(\[Color_E19\]|\[Color_003\]\.025)$', 'nose'),
     # The radiator in the upper wing's centre section.
     (r'^\[Blinds_Vertical_Stripe_Gray\]$', 'radiator core'),
-    (r'^\[Color_003\]\.02[67]$', 'radiator'),
+    (r'^\[Color_003\]\.026$', 'radiator'),
+    # The gravity tank beside it, under the wing's own cloth and paint.
+    (r'^\[Color_003\]\.027$', 'tank'),
     # The gun, low to starboard of the engine, its breech before the cockpit, and its sight.
     (r'^Fencing_Diamond_Mesh$', 'gun jacket'),
     (r'^(<Charcoal>(\.001)?|Color_008\.00[1-3]|Color_009\.006|Color_007)$', 'gun'),
@@ -248,6 +250,7 @@ ROLE = {
     'cowl': ('cowl', None, None),
     'nose': ('cowl', None, None),
     'radiator': ('tube', None, None),
+    'tank': ('wings', 'ribbed', 'upper'),
     'wire': ('materials/gunsteel', None, None),
     # the interplane struts were steel tube, as the cabane and the undercarriage (Gray and Thetford), not wood
     'strut': ('tube', None, None),
@@ -973,7 +976,7 @@ def jacket_swatch():
     hole = far < 1.0
     lip = np.clip(1.0 - np.abs(far - 1.2) / 0.2, 0, 1)
     shade = 0.94 + 0.12 * lattice_noise(np.stack([x / w * 3, y / h * 6, x * 0], 1).reshape(-1, 3), 0.5, 415).reshape(h, w)
-    rgb = np.array((112, 113, 116), float)[None, None] * shade[..., None] - lip[..., None] * np.array((30, 30, 30), float)
+    rgb = np.array((88, 89, 92), float)[None, None] * shade[..., None] - lip[..., None] * np.array((30, 30, 30), float)
     # a hole's own colour is the barrel's dark: far off, where the engine's smaller copies of the picture average a
     # slot with the steel about it and cut nothing, the slot still reads as a dark hole
     rgb[hole] = (14, 14, 15)

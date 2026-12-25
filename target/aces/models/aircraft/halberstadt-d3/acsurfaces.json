@@ -92,8 +92,8 @@
     "ribbed": {
      "spec_mean": 0.179,
      "texels": 2243258,
-     "tilt_mean": 5.05,
-     "tilt_p95": 14.8
+     "tilt_mean": 2.56,
+     "tilt_p95": 7.51
     }
    },
    "source": "lower.jpg"
@@ -113,9 +113,9 @@
    "classes": {
     "ribbed": {
      "spec_mean": 0.179,
-     "texels": 1742112,
-     "tilt_mean": 5.06,
-     "tilt_p95": 14.79
+     "texels": 1747304,
+     "tilt_mean": 2.55,
+     "tilt_p95": 7.5
     }
    },
    "source": "wings.jpg"

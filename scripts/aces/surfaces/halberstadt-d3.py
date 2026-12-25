@@ -16,9 +16,9 @@ SOURCE = os.path.normpath(os.path.join(HERE, '..', '..', '..', 'src', 'aces', 'a
 # The relief as the engine draws it, the D.IV's (see LIVERIES.md).
 ROUGHNESS = 2.0
 
-# The ribs, at half the fleet's ridge: the Halberstadt CL.II at Krakow and the CL.IV at Dayton, the maker's
+# The ribs, at a quarter of the fleet's ridge (half still drew dark bands across the upper wing): the Halberstadt CL.II at Krakow and the CL.IV at Dayton, the maker's
 # surviving wings, show their ribs as low, soft swells under taut cloth, not as bands.
-RIBS = 0.5
+RIBS = 0.25
 
 # The cloth is painted in its colours, so nothing of its paint is relief: no edge of a blotch or a cross
 # stands up, and no mottle of the paint is raised into stucco.
