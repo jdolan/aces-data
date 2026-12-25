@@ -17,6 +17,8 @@ ROUGHNESS = 2.0
 
 CLASSES = dict(CLASSES, leather=dict(colour=(140, 70, 40), about='the coamings and the seats: leather; a grain',
                                      detail=8.0, spec=0.3, grime=0.4))
+# Its weave is a third of the classes', as the Fokker D.VIII's: at theirs the fin read as sacking.
+CLASSES = dict(CLASSES, **{c: dict(CLASSES[c], weave=0.008, tint_weave=0.008) for c in ('fabric', 'ribbed')})
 
 # Each band of the conversion's atlases, classed by its rectangle.
 ATLAS = json.load(open(os.path.join(SOURCE, 'atlas.json')))
@@ -32,7 +34,7 @@ def skin(name, cls, **kw):
 # maps mark them. A German aircraft's take smooth ridges, not tapes.
 # The museum's machine (Munich, Deutsches Museum; photographs in aces-sources/photos/rumpler-c4) wears its lozenge on
 # taut fabric whose ribs barely show, so the ribs are drawn gently.
-RIB_LIMIT = 15.0
+RIB_LIMIT = 8.0
 RIBS = dict(span='z', mirror=True, spacing=0.322, offset=0.248)
 
 SKINS = {
