@@ -120,12 +120,15 @@ def even(a, skin):
             # (re8-duxford-f3556-b from below, be2c-g-awyi-flight) is a warm cream, with each rib a thin dark line
             # where the light through the linen is stopped: the cream is lifted to CREAM, and on the wings' sheet
             # the ribs are drawn, a third of a metre apart as the relief's are.
-            evened = evened * (np.array(CREAM) / evened[part].mean(0))
+            # (only where the fabric about a texel is itself light: a seam's few khaki texels that face down stay)
+            cream = part & (about.mean(-1) > 110)
+            lifted = evened * (np.array(CREAM) / evened[cream].mean(0))
             if skin == 'be12_wings':
                 span = np.abs(place[..., 2])
                 offset = np.where(place[..., 0] < -2.0, 0.0, 0.32)          # the tailplane's ribs start at its root
                 off = np.abs((span - offset + RIBS / 2) % RIBS - RIBS / 2)
-                evened = evened * (1 - 0.14 * np.exp(-(off / 0.007) ** 2))[..., None]
+                lifted = lifted * (1 - 0.14 * np.exp(-(off / 0.007) ** 2))[..., None]
+            evened[cream] = lifted[cream]
         out[part] = evened[part]
     # The sheet's ground shows as a grey blur along a wing's leading edge, where a face's texels reach past its
     # island: the ground within a few texels of the paint takes its nearest paint.
