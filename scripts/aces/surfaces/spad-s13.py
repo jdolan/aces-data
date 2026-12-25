@@ -91,7 +91,7 @@ MATERIALS = [
     (r'cockpit', dict(hardness=3.0, specularity=2.0)),
     (r'panel', dict(hardness=2.0, specularity=2.0)),
     (r'propeller', dict(hardness=2.5, specularity=2.0)),
-    (r'fuso_glass', dict(hardness=3.0, specularity=6.0)),
+    (r'fuso_glass', dict(hardness=3.0, specularity=6.0, roughness=0.0)),
     (r'exhaust', dict(hardness=1.5, specularity=1.5, roughness=1.0)),      # finishes.py's own
     COAMING,
 ]

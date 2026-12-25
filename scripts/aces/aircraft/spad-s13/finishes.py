@@ -208,7 +208,7 @@ def main():
         if gone:
             obj.write(gone)
     exhaust()
-    print(', '.join('%d faces to %s' % (n, m) for m, n in sorted(totals.items())) or 'the parts have their materials')
+    print(', '.join('%d faces to %s' % (n, m) for m, n in sorted(totals.items()) if n) or 'the parts have their materials')
 
 
 if __name__ == '__main__':
