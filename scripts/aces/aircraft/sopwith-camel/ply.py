@@ -11,7 +11,7 @@ the detail recipe's region over it softens its oil and grime to the wings'.
     ply.py maps     the varnish's flat relief and shine into the shipped side sheet's maps, after acdetail.py
 
 Each texel is painted from its place on the model alone, never from what it held: a second run writes the same.
-Run with Python's -I; needs numpy, scipy and Pillow. The rasteriser is the AEG G.IV's (aircraft/aeg-g4/metals.py).
+Run with Python's -I; needs numpy, scipy and Pillow. The rasteriser is acpainters.py's.
 """
 import importlib.util, os, sys
 import numpy as np
@@ -22,12 +22,12 @@ ROOT = os.path.normpath(os.path.join(HERE, '..', '..', '..', '..'))
 FOLDER = os.path.join(ROOT, 'target', 'aces', 'models', 'aircraft', 'sopwith-camel')
 CLEAN = os.path.join(ROOT, 'src', 'aces', 'aircraft', 'sopwith-camel')
 
-spec = importlib.util.spec_from_file_location('aeg_metals', os.path.join(HERE, '..', 'aeg-g4', 'metals.py'))
-G = importlib.util.module_from_spec(spec)
-spec.loader.exec_module(G)
+spec = importlib.util.spec_from_file_location('acpainters', os.path.join(HERE, '..', '..', 'acpainters.py'))
+painters = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(painters)
 import acmaterials as am           # the builds' own JPEG saver, which the shared painter's path finds
-G.M = 'aircraft/sopwith-camel/'
-X, UP, ACROSS = G.X, G.UP, G.ACROSS
+painters.M = 'aircraft/sopwith-camel/'
+X, UP, ACROSS = painters.X, painters.UP, painters.ACROSS
 
 FRONT = 2.0                         # forward of this the fuselage's faces are all the nose's metal (nose.py)
 PLY = (90.0, 50.0, 30.0)            # varnished ply, a step lighter than the airscrew's mahogany
@@ -43,9 +43,9 @@ def rear(y):
 
 def texels():
     """The side sheet's texels that the fuselage's linen faces sample, and each one's place and normal."""
-    faces = G.faces_of(os.path.join(FOLDER, 'sopwith-camel.obj'), 'camel_side')
+    faces = painters.faces_of(os.path.join(FOLDER, 'sopwith-camel.obj'), 'camel_side')
     size = 2048
-    pos, nrm = G.raster(size, [uv for _, uv in faces], [p for p, _ in faces])
+    pos, nrm = painters.raster(size, [uv for _, uv in faces], [p for p, _ in faces])
     used = Image.new('L', (size, size))
     draw = ImageDraw.Draw(used)
     for _, uv in faces:
@@ -70,7 +70,7 @@ def belly(a):
     mask = np.zeros(used.shape, bool)
     mask[y0:y1, x0:x1] = True
     mask &= used & (nrm[..., UP] < -0.2)
-    cloud = G.noise(used.shape, 40, 1981)
+    cloud = painters.noise(used.shape, 40, 1981)
     a[mask] = (np.array(F.CREAM) * (1 + 0.025 * cloud)[..., None])[mask]
     return mask.sum()
 
@@ -99,7 +99,7 @@ def clean():
     path = os.path.join(CLEAN, 'camel_side.jpg')
     a = np.asarray(Image.open(path).convert('RGB')).astype(float)
     tile = 1024
-    fibres, figure = G.noise((tile, tile), (3.0, 40), 1971), G.noise((tile, tile), (25, 90), 1972)
+    fibres, figure = painters.noise((tile, tile), (3.0, 40), 1971), painters.noise((tile, tile), (25, 90), 1972)
     rows = np.round(pos[..., UP] / 0.0006).astype(int) % tile
     columns = np.round(pos[..., X] / 0.002).astype(int) % tile
     colour = np.array(PLY) * (1 + 0.04 * fibres[rows, columns] + 0.08 * figure[rows, columns])[..., None]
@@ -117,7 +117,7 @@ def maps():
     norm = os.path.join(FOLDER, 'camel_side_norm.jpg')
     n = np.asarray(Image.open(norm).convert('RGB')).astype(float)
     tile = 1024
-    fibres = G.noise((tile, tile), (3.0, 40), 1971)
+    fibres = painters.noise((tile, tile), (3.0, 40), 1971)
     rows = np.round(pos[..., UP] / 0.0006).astype(int) % tile
     columns = np.round(pos[..., X] / 0.002).astype(int) % tile
     lean = 6 * fibres[rows, columns]

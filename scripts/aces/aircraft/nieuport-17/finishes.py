@@ -37,13 +37,13 @@ import rewood
 from acmaps import noise, write_material
 from PIL import Image
 
-spec = importlib.util.spec_from_file_location('aeg_metals', os.path.join(SCRIPTS, 'aircraft', 'aeg-g4', 'metals.py'))
-aeg = importlib.util.module_from_spec(spec)
-spec.loader.exec_module(aeg)
+spec = importlib.util.spec_from_file_location('acpainters', os.path.join(SCRIPTS, 'acpainters.py'))
+painters = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(painters)
 
 FOLDER = os.path.normpath(os.path.join(SCRIPTS, '..', '..', 'target', 'aces', 'models', 'aircraft', 'nieuport-17'))
 M = 'aircraft/nieuport-17/'
-aeg.FOLDER, aeg.M = FOLDER, M                   # its propeller's picture, written here
+painters.FOLDER, painters.M = FOLDER, M                   # its propeller's picture, written here
 WINGS, HULL, ENGINE = M + 'ali', M + 'fuso', M + 'rhone'
 X, UP, ACROSS = 0, 1, 2                         # an OBJ's axes: toward the nose, up, toward a wing
 CAST, BLUED, RUBBER, SPRUCE = 'materials/casting', 'materials/gunsteel', 'materials/rubber', 'woods/spruce'
@@ -112,7 +112,7 @@ def lay_cowl(places):
     """Wrapped about the engine's axis; what faces ahead, flat."""
     out = []
     for p in places:
-        if abs(aeg.facing(p)[X]) > 0.7:
+        if abs(painters.facing(p)[X]) > 0.7:
             # on the sheet between its rows of rivets, which would cross these faces as lines
             out.append(('cowl', [(PLAIN_SHEET[0] + (PLAIN_SHEET[1] - PLAIN_SHEET[0]) * (q[UP] / SHEET % 1),
                                   q[ACROSS] / SHEET) for q in p]))
@@ -144,7 +144,7 @@ def lay_wheel(places):
             out[i] = ('dope', [((q[X] - axle[X]) / 0.5 + 0.5, (q[UP] - axle[UP]) / 0.5 + 0.5) for q in p])
         else:
             tyre.append(i)
-    for i, laid in zip(tyre, aeg.lay_tile([places[i] for i in tyre], RUBBER)):
+    for i, laid in zip(tyre, painters.lay_tile([places[i] for i in tyre], RUBBER)):
         out[i] = laid
     return out
 
@@ -170,7 +170,7 @@ def lay_engine(places, uvs):
         # and its nose, within CRANK of the axis, wore the cylinders' swatch too
         out_there = np.hypot(p[:, UP].mean() - AXIS, p[:, ACROSS].mean()) > CRANK
         to = COPPER if r > 1.5 * b and r > 90 else IRON if u > 0.86 and v < 0.47 and out_there else CAST
-        out.append((to, aeg.box(p, aeg.tile_of(to))))
+        out.append((to, painters.box(p, painters.tile_of(to))))
     return out
 
 
@@ -185,7 +185,7 @@ def lay_wood(places):
     An interplane strut's legs are laid by height, foot to head, so that its tapes and its shoe fall where the
     picture has them; a smaller piece along its length, on the picture's plain wood between two tapes."""
     out = [None] * len(places)
-    for part in aeg.pieces(places):
+    for part in painters.pieces(places):
         points = np.concatenate([places[i] for i in part])
         lo, size = points.min(0), np.ptp(points, axis=0)
         strut = size[UP] > 1.0
@@ -194,7 +194,7 @@ def lay_wood(places):
             p = places[i]
             t = (p[:, along] - lo[along]) / size[along]
             v = t if strut else PLAIN[0] + (PLAIN[1] - PLAIN[0]) * t
-            n = np.abs(aeg.facing(p))
+            n = np.abs(painters.facing(p))
             n[along] = 0
             across = [k for k in (X, UP, ACROSS) if k != along and k != int(np.argmax(n))][0]
             out[i] = ('strut', list(zip(p[:, across] / GIRTH, v)))
@@ -202,8 +202,8 @@ def lay_wood(places):
 
 
 LAY = {'hull': lay_hull, 'wheel': lay_wheel,
-       'wood': lay_wood, 'paint': lambda q: aeg.lay_tile(q, 'dope', 0.25),
-       'wire': lambda q: aeg.lay_tile(q, BLUED), 'metal': lambda q: aeg.lay_tile(q, CAST)}
+       'wood': lay_wood, 'paint': lambda q: painters.lay_tile(q, 'dope', 0.25),
+       'wire': lambda q: painters.lay_tile(q, BLUED), 'metal': lambda q: painters.lay_tile(q, CAST)}
 
 
 # ---- the pictures
@@ -266,10 +266,10 @@ def propeller(paths):
     lighter one, between the Brussels machine's honey orange and the Zhukovsky replica's red brown
     (photos/nieuport-17/sources.md), and as main had them."""
     size = 2048
-    faces = [f for path in paths for f in aeg.faces_of(path, 'propeller')]
+    faces = [f for path in paths for f in painters.faces_of(path, 'propeller')]
     if not faces:
         return
-    pos, nrm = aeg.raster(size, [uv for _, uv in faces], [p for p, _ in faces])
+    pos, nrm = painters.raster(size, [uv for _, uv in faces], [p for p, _ in faces])
     flat = np.concatenate([p for p, _ in faces])[:, (UP, ACROSS)]
     blade = np.linalg.svd(flat - flat.mean(0), full_matrices=False)[2][0]      # the blades' line, in the disc
     along = pos[..., UP] * blade[0] + pos[..., ACROSS] * blade[1]
@@ -283,7 +283,7 @@ def propeller(paths):
     at = (np.round(chord / 0.0006).astype(int) % tile, np.round(along / 0.002).astype(int) % tile)
     fibres, rings, figure = fibres[at], rings[at], figure[at]
     # the plies, through the blade: walnut and ash by turns, a glue line between
-    t = pos[..., X] / aeg.PLY + 0.06 * figure
+    t = pos[..., X] / painters.PLY + 0.06 * figure
     k, f = np.floor(t), t - np.floor(t)
     edge = np.minimum(f, 1 - f)
     walnut, ash = np.array(WALNUT), np.array(ASH)
@@ -306,7 +306,7 @@ def propeller(paths):
         nut = plate & (d < 1)
         colour[plate & (d >= 1) & (d < 1.4)] *= 0.55
         colour[nut] = (64.0, 63.0, 60.0)
-        height[nut] = 3 * (0.4 + aeg.bump(d[nut]))
+        height[nut] = 3 * (0.4 + painters.bump(d[nut]))
     bore = plate & (radius < 0.028)
     colour[bore] = (24.0, 24.0, 25.0)
     shine[bore] = 40
@@ -340,7 +340,7 @@ def move(path):
     kinds = collections.defaultdict(list)
     for source in (WINGS, HULL):
         its = faces.get(source, [])
-        for part in aeg.pieces([f[2] for f in its]):
+        for part in painters.pieces([f[2] for f in its]):
             points = np.concatenate([its[i][2] for i in part])
             what = kind(name, source, len(part), points.min(0), points.max(0))
             if what:

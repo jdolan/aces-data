@@ -15,8 +15,8 @@ read as chalk, the tubes as white sticks, the struts as orange planks and the ai
   walls, floor and board, which were a few orange texels stretched: the shared pine;
 - the wires: the shared gun steel; the tyres: the shared rubber; the radiators' cores: the shared radiator;
 - the wheels' covers: disc, doped fabric in the airframe's khaki;
-- the airscrew: propeller, a picture from where each texel is on the blade (its plies and its boss's plate, by
-  aircraft/aeg-g4/metals.py), and its blades painted grey
+- the airscrew: propeller, a picture from where each texel is on the blade (its plies and its boss's plate, painted
+  here), and its blades painted grey
   beyond the boss; its boss's plate and its bolts on gun steel.
 
     finishes.py
@@ -36,15 +36,15 @@ sys.path.insert(0, SCRIPTS)
 import materials, woods
 from acmaps import noise, write_material
 
-spec = importlib.util.spec_from_file_location('aeg_metals', os.path.join(SCRIPTS, 'aircraft', 'aeg-g4', 'metals.py'))
-aeg = importlib.util.module_from_spec(spec)
-spec.loader.exec_module(aeg)
+spec = importlib.util.spec_from_file_location('acpainters', os.path.join(SCRIPTS, 'acpainters.py'))
+painters = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(painters)
 
 NAME = 'sopwith-dolphin'
 FOLDER = os.path.join(ROOT, 'target', 'aces', 'models', 'aircraft', NAME)
 CLEAN = os.path.join(ROOT, 'src', 'aces', 'aircraft', NAME)
 M = 'aircraft/%s/' % NAME
-aeg.FOLDER, aeg.M = FOLDER, M                   # its helpers find this aircraft's faces by its materials' names
+painters.FOLDER, painters.M = FOLDER, M                   # its helpers find this aircraft's faces by its materials' names
 PROPELLER = (0.5, 1.25, 3.0)                    # the airscrew's roughness, hardness and specularity
 PLY = 0.028                                     # seven or so plies through the boss, as the photographs show
 X, UP, ACROSS = 0, 1, 2                         # an OBJ's axes: toward the nose, up, toward a wing
@@ -97,10 +97,10 @@ def propeller(paths):
     aircraft's own painter, in walnut and ash by turns, as the Albatros C.III's is: the AEG G.IV's, which it once
     borrowed, now paints the one warm brown of the survivor in Ottawa."""
     size = 2048
-    faces = [f for path in paths for f in aeg.faces_of(path, 'propeller')]
+    faces = [f for path in paths for f in painters.faces_of(path, 'propeller')]
     if not faces:
         return
-    pos, nrm = aeg.raster(size, [uv for _, uv in faces], [p for p, _ in faces])
+    pos, nrm = painters.raster(size, [uv for _, uv in faces], [p for p, _ in faces])
     flat = np.concatenate([p for p, _ in faces])[:, (UP, ACROSS)]
     blade = np.linalg.svd(flat - flat.mean(0), full_matrices=False)[2][0]      # the blades' line, in the disc
     along = pos[..., UP] * blade[0] + pos[..., ACROSS] * blade[1]
@@ -137,7 +137,7 @@ def propeller(paths):
         nut = plate & (d < 1)
         colour[plate & (d >= 1) & (d < 1.4)] *= 0.55
         colour[nut] = (64.0, 63.0, 60.0)
-        height[nut] = 3 * (0.4 + aeg.bump(d[nut]))
+        height[nut] = 3 * (0.4 + painters.bump(d[nut]))
     bore = plate & (radius < 0.028)
     colour[bore] = (24.0, 24.0, 25.0)
     shine[bore] = 40
@@ -149,11 +149,11 @@ def propeller(paths):
 def blades(path):
     """Paints the airscrew's blades grey beyond its boss, over the wood that propeller() drew: the paint ends
     in a soft line across each blade."""
-    faces = aeg.faces_of(path, 'propeller')
+    faces = painters.faces_of(path, 'propeller')
     files = [os.path.join(FOLDER, 'propeller' + end) for end in ('.jpg', '_spec.png', '_norm.jpg')]
     colour, shine, normal = [np.array(Image.open(f)).astype(float) for f in files]
     size = colour.shape[0]
-    pos, _ = aeg.raster(size, [uv for _, uv in faces], [p for p, _ in faces])
+    pos, _ = painters.raster(size, [uv for _, uv in faces], [p for p, _ in faces])
     radius = np.hypot(pos[..., UP], pos[..., ACROSS])
     painted = np.clip((radius - BOSS) / 0.012, 0, 1)
     rgb, level, gloss, _ = PAINTS['blade']
@@ -206,15 +206,15 @@ def move(path, source, lay):
 
 
 def tiled(places, part, material, tile=None):
-    return zip(part, aeg.lay_tile([places[i] for i in part], material, tile))
+    return zip(part, painters.lay_tile([places[i] for i in part], material, tile))
 
 
 def wooden(places, part):
     """A wooden part's faces on the shared spruce at its own scale, the grain along the part: a long part unrolled
     about its length, its seam where the angle turns over; any other flat by each face."""
     some = [places[i] for i in part]
-    if not aeg.long(some):
-        return [(i, (SPRUCE, aeg.box(p, (WOOD_TILE, WOOD_TILE)))) for i, p in zip(part, some)]
+    if not painters.long(some):
+        return [(i, (SPRUCE, painters.box(p, (WOOD_TILE, WOOD_TILE)))) for i, p in zip(part, some)]
     points = np.concatenate(some)
     middle = points.mean(0)
     axes = np.linalg.svd(points - middle, full_matrices=False)[2]
@@ -224,7 +224,7 @@ def wooden(places, part):
     for i, p in zip(part, some):
         q = p - middle
         out.append((i, (SPRUCE, list(zip(q @ axes[0] / WOOD_TILE,
-                                          aeg.about(q, axes[1], axes[2]) * girth / WOOD_TILE)))))
+                                          painters.about(q, axes[1], axes[2]) * girth / WOOD_TILE)))))
     return out
 
 
@@ -250,7 +250,7 @@ def fittings(skin, bands):
 
     def lay(places, uvs):
         out = [None] * len(places)
-        for part in aeg.pieces(places):
+        for part in painters.pieces(places):
             kind = band(uvs[part[0]])
             points = np.concatenate([places[i] for i in part])
             size = np.ptp(points, axis=0)
@@ -271,7 +271,7 @@ def fittings(skin, bands):
             elif kind == 'interior' and points[:, X].mean() < -2:      # the tail skid, a flat orange
                 laid = wooden(places, part)
             elif kind == 'interior':                    # the cockpit's walls, floor and board, which were orange
-                laid = [(i, (PINE, aeg.box(places[i], (WOOD_TILE, WOOD_TILE)))) for i in part]
+                laid = [(i, (PINE, painters.box(places[i], (WOOD_TILE, WOOD_TILE)))) for i in part]
             else:
                 continue                                # the cockpit's leather keeps the skin
             for i, one in laid:
@@ -287,7 +287,7 @@ def lay_alloy(places, uvs):
     grey; the rest, tubes,
     fittings and the radiators' frames, on the dark grey."""
     out = [None] * len(places)
-    for part in aeg.pieces(places):
+    for part in painters.pieces(places):
         points = np.concatenate([places[i] for i in part])
         low, high = points.min(0), points.max(0)
         size = high - low
@@ -303,7 +303,7 @@ def lay_exhaust(places, uvs):
     """The exhaust's faces: the manifolds and pipes on burnt steel; the airscrew's bolts and the other small things
     of its colour on gun steel."""
     out = [None] * len(places)
-    for part in aeg.pieces(places):
+    for part in painters.pieces(places):
         points = np.concatenate([places[i] for i in part])
         small = np.ptp(points, axis=0).max() < 0.16 and len(part) > 500
         for i, one in tiled(places, part, BLUED if small else 'manifold'):

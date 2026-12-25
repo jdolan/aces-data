@@ -40,6 +40,6 @@ not since, by tonight.md's leave.
 - Berthold: the photograph shows dark nose, pale rear, white rudder, no fuselage cross; red and blue are from later
   profiles (film of 1917 shows red dark, blue pale). The sword stays undrawn until a clear photograph is found.
 **Outside the repository.** The rebuild reads nothing outside it. Inside it, it imports other aircraft's scripts:
-aircraft/handley-page-o400/finishes.py, aircraft/gotha-g5/repaint.py, aircraft/aeg-g4/metals.py, acmaps.py: a change
+aircraft/handley-page-o400/finishes.py, aircraft/gotha-g5/repaint.py, acpainters.py, acmaps.py: a change
 there changes the Pfalz. Photographs (never into the repository): ~/Coding/aces-sources/photos/pfalz-d3/ with
 sources.md; Berthold's is commons-berthold-pfalz-d3-jasta18.png.

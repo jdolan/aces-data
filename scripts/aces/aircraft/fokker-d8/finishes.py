@@ -22,7 +22,7 @@ What is left on the skin is the cowl, the decking, the axle's wing, the wheel co
 Each moved face is mapped across itself at its tile's size, as materials.py --assign does. Run again it moves
 nothing.
 
-It also paints the propeller afresh, by each texel's place on the blade, with the AEG G.IV's function: plies
+It also paints the propeller afresh, by each texel's place on the blade, with acpainters.py's painter: plies
 through the blade's depth, dark walnut and ash, and a steel plate on the boss. The conversion's had its plies
 across each of the many small charts the blades are cut into, which read as a zebra's stripes. Run with Python's -I; needs numpy, scipy and Pillow.
 """
@@ -62,6 +62,8 @@ FLAT = ('iron', 'alloy')
 
 
 PLIES = 0.07
+WOODS = ((72.0, 39.0, 15.0), (78.0, 43.0, 17.0))    # the plies as first painted, before the honey below
+SKID = ((17.0, 16.0, 15.0), (13.0, 13.0, 13.0))     # the tail skid's grain as first painted
 HONEY = (122.0, 87.0, 48.0)             # the propeller's wood, its mean: Trento's and Old Rhinebeck's
 
 
@@ -89,15 +91,12 @@ def paint():
 
 
 def propeller():
-    """The propeller's picture and maps, by the AEG's function, on this aircraft's own files."""
-    spec = importlib.util.spec_from_file_location('aeg_metals', os.path.join(HERE, '..', 'aeg-g4', 'metals.py'))
-    aeg = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(aeg)
-    aeg.FOLDER, aeg.M = FOLDER, 'aircraft/%s/' % AIRCRAFT
-    aeg.PLY = 0.017                                  # finer plies: at 0.03 seven broad stripes read as a zebra's
-    aeg.FINISH = dict(aeg.FINISH, propeller=PROPELLER)
-    aeg.propeller([os.path.join(FOLDER, 'propeller.obj'), os.path.join(FOLDER, 'propeller-hub.obj')])
-    # The wood lighter and more golden than the AEG's walnut: the propeller at Trento and Old Rhinebeck's are
+    """The propeller's picture and maps, by the shared painter, on this aircraft's own files."""
+    painters = shared_painters()
+    painters.PLY = 0.017                             # finer plies: at 0.03 seven broad stripes read as a zebra's
+    painters.FINISH = dict(painters.FINISH, propeller=PROPELLER)
+    painters.propeller([os.path.join(FOLDER, 'propeller.obj'), os.path.join(FOLDER, 'propeller-hub.obj')], WOODS)
+    # The wood lighter and more golden than walnut: the propeller at Trento and Old Rhinebeck's are
     # honey-coloured, varnished (photos/fokker-d8/trento-nose-propeller-undercarriage.jpg). The steel plates keep
     # their colour: they are the texels that are grey.
     file = os.path.join(FOLDER, 'propeller.jpg')
@@ -105,12 +104,12 @@ def propeller():
     wood = (rgb[..., 0] > rgb[..., 2] * 1.35)[..., None]
     # and its plies nearer one another in tone, half their contrast: seven stripes of walnut and ash read as a zebra's
     light = rgb.sum(-1, keepdims=True)
-    # To a set colour and a set contrast between its plies, whatever the AEG's painter gives: honey-brown, the
+    # To a set colour and a set contrast between its plies, whatever WOODS give: honey-brown, the
     # plies 7% apart. Lightened by a factor it came out bright orange, as plastic; evened by a power, without plies.
     lum = light[..., 0]
     z = np.clip((lum - lum[wood[..., 0]].mean()) / max(lum[wood[..., 0]].std(), 1e-3), -2, 2)
     tone = np.array(HONEY, np.float32) * (1 + PLIES * z)[..., None]
-    # The AEG's painter draws a steel boss plate on the wood, by place. This propeller has its plate, modelled, and
+    # The shared painter draws a steel boss plate on the wood, by place. This propeller has its plate, modelled, and
     # the painted one showed round it as a ragged black edge: all of the picture is wood, and shines as wood.
     rgb = np.where(wood, tone, np.array(HONEY, np.float32))
     shine = os.path.join(FOLDER, 'propeller_spec.png')
@@ -126,22 +125,21 @@ def propeller():
     Image.fromarray(flat, 'RGB').resize(size).save(os.path.join(FOLDER, 'propeller_norm.jpg'), quality=92)
 
 
-def aeg_metals():
-    """The AEG G.IV's script, set to write this aircraft's files."""
-    spec = importlib.util.spec_from_file_location('aeg_metals', os.path.join(HERE, '..', 'aeg-g4', 'metals.py'))
-    aeg = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(aeg)
-    aeg.FOLDER, aeg.M = FOLDER, 'aircraft/%s/' % AIRCRAFT
-    return aeg
+def shared_painters():
+    """acpainters.py, a copy of its own, set to write this aircraft's files."""
+    spec = importlib.util.spec_from_file_location('acpainters', os.path.join(HERE, '..', '..', 'acpainters.py'))
+    painters = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(painters)
+    painters.FOLDER, painters.M = FOLDER, 'aircraft/%s/' % AIRCRAFT
+    return painters
 
 
 def skid():
     """The tail skid, which wore the shared spruce and read as flat orange: ash of its own, varnished, the
-    propeller's honey, its grain along it. The AEG's skid is painted black; this takes its grain and is
-    coloured as wood."""
-    aeg = aeg_metals()
-    aeg.FINISH = dict(aeg.FINISH, skid=(1.0, 1.0, 2.5))
-    aeg.skid()
+    propeller's honey, its grain along it. It is painted near black, for the grain, then coloured as wood."""
+    painters = shared_painters()
+    painters.FINISH = dict(painters.FINISH, skid=(1.0, 1.0, 2.5))
+    painters.skid(SKID)
     file = os.path.join(FOLDER, 'skid.jpg')
     rgb = np.asarray(Image.open(file).convert('RGB')).astype(np.float32) * np.array((4.3, 3.2, 1.9), np.float32)
     Image.fromarray(np.clip(rgb, 0, 255).round().astype(np.uint8), 'RGB').save(file, quality=92)
@@ -156,7 +154,7 @@ def skid():
                 material = line.split()[1]
             if line.startswith('f ') and material == 'woods/spruce':
                 corners = [c.split('/') for c in line.split()[1:]]
-                for c, at in zip(corners, aeg.box(v[[int(c[0]) - 1 for c in corners]], (0.4, 0.4))):
+                for c, at in zip(corners, painters.box(v[[int(c[0]) - 1 for c in corners]], (0.4, 0.4))):
                     fresh.append('vt %.5f %.5f' % tuple(at))
                     c[1] = str(vts + len(fresh))
                 new.append('f ' + ' '.join('/'.join(c) for c in corners))

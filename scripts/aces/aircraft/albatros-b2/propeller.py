@@ -3,8 +3,8 @@ Gives the Albatros B.II a laminated wooden propeller and a plain round hub, in t
 
 Its blades wore a few stretched texels of the skin's plank picture, and its boss was a dark steel block whose fairing
 stuck out above and below as two spikes. Here the blades are laid again, each side of each blade its own strip of a
-texture of the propeller's own, and that texture is painted from where each texel is on the airscrew (the AEG G.IV's
-way, aeg-g4/metals.py `propeller()` and `raster()`): plies of two woods, 2 cm each, stacked along the shaft and cut
+texture of the propeller's own, and that texture is painted from where each texel is on the airscrew (as
+acpainters.py's `propeller()` and `raster()` do): plies of two woods, 2 cm each, stacked along the shaft and cut
 through by the blade's shape, their growth rings and fibres along the blade, under a satin varnish. The hub is made
 anew about the axis: a round wooden boss that the blades run into, wearing the same wood, and on it in the shared
 blued steel (materials/gunsteel) a round plate with eight nuts, the shaft's collar, and a plate behind.
@@ -169,7 +169,7 @@ def hub(path):
 
 def raster(uvs, places):
     """Each texel's place on the model, from faces' texture coordinates and corners; texels that no face covers take
-    their nearest's (aeg-g4/metals.py, for a texture that is not square)."""
+    their nearest's (acpainters.py's raster, for a texture that is not square)."""
     pos, got = np.zeros((H, W, 3)), np.zeros((H, W), bool)
     for t3, p in zip(uvs, places):
         for k in range(1, len(p) - 1):

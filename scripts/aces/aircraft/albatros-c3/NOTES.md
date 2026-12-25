@@ -11,7 +11,7 @@
   saves and restores them: acdetail would regrime them differently). Don't run `convert.sh`, `upscale.sh`, `stock.py`,
   `paint_out.py`, `slot_uvs.py`, `tail_uvs.py`, `hub.sh` again: they made the OBJs and the upscaled sheets once.
   `finishes.py` has its own `propeller()` and reproduces the shipped `propeller.jpg` bit for bit; it still borrows the
-  colour-free helpers of `aeg-g4/metals.py` (`faces_of`, `raster`, `bump`, `pieces`, `lay_tile`): if those change, the
+  colour-free helpers of `acpainters.py` (`faces_of`, `raster`, `bump`, `pieces`, `lay_tile`): if those change, the
   airscrew changes. Picture BOTH the default and `/c1359` after every rebuild.
 - **Left to do**, worst first:
   1. (Last pass: fuselage grime 0.4 -> 0.12 and cross ink (14,14,13); the nose looks smoother, crosses blacker. Not
@@ -40,5 +40,5 @@
   `*-clean.png`, which the surfaces and liveries recipes read);
   photographs and `sources.md` in `~/Coding/aces-sources/photos/albatros-c3/` (to look at only); pictures of
   each round in `~/Coding/aces-sources/pictures/albatros-c3-round2/`, `-round3/`.
-- **Borrowed:** `finishes.py` still takes `faces_of`, `raster`, `bump`, `pieces` and `lay_tile` from the AEG's `metals.py`: a change
+- **Borrowed:** `finishes.py` still takes `faces_of`, `raster`, `bump`, `pieces` and `lay_tile` from `acpainters.py`: a change
   to how those lay or rasterize alters this aircraft's rebuild.

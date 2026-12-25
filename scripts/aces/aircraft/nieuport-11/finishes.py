@@ -13,7 +13,7 @@ tubes as camouflage, the tyres as the covers' paint, the Lewis as a flat cut-out
 - the tyres: the shared rubber, all the way round; the covers stay on the skin, where each livery paints them;
 - the tail skid: the shared spruce, its grain along it;
 - the propeller: propeller, a picture from where each texel is on the blade (its plies and its boss's plate, by
-  aircraft/aeg-g4/metals.py), then lightened to a varnished walnut;
+  acpainters.py), then lightened to a varnished walnut;
 - the Lewis gun: the shared gun steel, its edges left light and its hollows dark in the vertex colours;
 - the Le Rhone: its cylinders and fins on the shared engine metal, its crankcase, rods and plugs on the casting's
   grey (they wore a white patch of the engine's sheet, and read as white sticks), its tappets on brass, and its
@@ -35,13 +35,14 @@ import acgunmetal, acsurfaces, rewood
 from acmaps import noise, write_material
 from PIL import Image
 
-spec = importlib.util.spec_from_file_location('aeg_metals', os.path.join(SCRIPTS, 'aircraft', 'aeg-g4', 'metals.py'))
-aeg = importlib.util.module_from_spec(spec)
-spec.loader.exec_module(aeg)
+spec = importlib.util.spec_from_file_location('acpainters', os.path.join(SCRIPTS, 'acpainters.py'))
+painters = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(painters)
 
 FOLDER = os.path.normpath(os.path.join(SCRIPTS, '..', '..', 'target', 'aces', 'models', 'aircraft', 'nieuport-11'))
 M = 'aircraft/nieuport-11/'
-aeg.FOLDER, aeg.M = FOLDER, M                   # its propeller's picture, written here
+painters.FOLDER, painters.M = FOLDER, M                   # its propeller's picture, written here
+painters.FINISH = dict(painters.FINISH, propeller=(0.75, 1.25, 3.0))
 SKIN, ENGINE = M + 'texture', M + 'rhone9c'
 X, UP, ACROSS = 0, 1, 2                         # an OBJ's axes: toward the nose, up, toward a wing
 CAST, BLUED, RUBBER, SPRUCE = 'materials/casting', 'materials/gunsteel', 'materials/rubber', 'woods/spruce'
@@ -51,6 +52,7 @@ ROUND = 6 * SPUN / (2 * np.pi)                  # the radius that it is wrapped 
 # the cowl's finish: roughness, hardness, specularity
 COWL = (0.5, 2.0, 2.0)
 TUBE = (0.5, 1.5, 1.5)
+WOODS = ((27.0, 17.0, 11.0), (36.0, 24.0, 14.0))     # the airscrew's plies, before varnish() lightens them
 AXLE = (2.145, -0.985)                          # the wheels' axle: toward the nose, up
 TYRE = 0.215                                    # the cover's rim is within this of the axle; the tyre lies beyond
 HUB = 0.09                                      # the hub's cap, within this of the axle
@@ -114,7 +116,7 @@ def lay_cowl(places):
     axis = (points[:, UP].min() + points[:, UP].max()) / 2
     out = []
     for p in places:
-        if abs(aeg.facing(p)[X]) > 0.7:
+        if abs(painters.facing(p)[X]) > 0.7:
             out.append(('cowl', [(q[ACROSS] / SPUN, (q[UP] - axis) / SPUN) for q in p]))
             continue
         phi = np.arctan2(p[:, ACROSS], p[:, UP] - axis)
@@ -136,7 +138,7 @@ def lay_engine(places, uvs):
     crankcase with the airscrew's boss, the nine cylinders and their fins, and on each a rod with its tappet and
     rocker, a valve cage and a plug."""
     out = [None] * len(places)
-    for part in aeg.pieces(places):
+    for part in painters.pieces(places):
         for i in part:
             p, uv = places[i], np.mean(uvs[i], axis=0)
             reach = np.hypot(p[:, UP], p[:, ACROSS])
@@ -150,7 +152,7 @@ def lay_engine(places, uvs):
                 to = BLUED
             else:                                               # a cylinder or one of its fins
                 to = IRON
-            out[i] = (to, aeg.box(p, aeg.tile_of(to)))
+            out[i] = (to, painters.box(p, painters.tile_of(to)))
     return out
 
 
@@ -192,7 +194,7 @@ def cowl():
 
 
 def varnish():
-    """The propeller's wood, lighter: aeg.propeller() paints the AEG's dark walnut and ash, and the airscrew of the
+    """The propeller's wood, lighter: painters.propeller() paints the dark walnut and ash of WOODS, and the airscrew of the
     Musee de l'Air's original is a golden varnished wood, five or six plies at the hub (photos/nieuport-11:
     bourget-2007-moteur.jpg). The boss's steel is left."""
     path = os.path.join(FOLDER, 'propeller.jpg')
@@ -238,9 +240,9 @@ def move(path, at):
     for what, faces in kinds.items():
         places, uvs = [f[2] for f in faces], [f[3] for f in faces]
         laid = {'cowl': lay_cowl,
-                'tubes': lambda q: [(M + 'tube', uv) for _, uv in aeg.lay_tile(q, CAST)], 'wires': lambda q: aeg.lay_tile(q, BLUED),
-                'tyre': lambda q: aeg.lay_tile(q, RUBBER), 'skid': lambda q: aeg.lay_tile(q, SPRUCE),
-                'gun': lambda q: [(BLUED, aeg.box(p, aeg.tile_of(BLUED))) for p in q],
+                'tubes': lambda q: [(M + 'tube', uv) for _, uv in painters.lay_tile(q, CAST)], 'wires': lambda q: painters.lay_tile(q, BLUED),
+                'tyre': lambda q: painters.lay_tile(q, RUBBER), 'skid': lambda q: painters.lay_tile(q, SPRUCE),
+                'gun': lambda q: [(BLUED, painters.box(p, painters.tile_of(BLUED))) for p in q],
                 'propeller': lambda q: lay_propeller(q, uvs), 'engine': lambda q: lay_engine(q, uvs)}[what](places)
         for (k, corners, _, _), (target, uv) in zip(faces, laid):
             for c, one in zip(corners, uv):
@@ -266,9 +268,8 @@ def main():
     retube(paths)
     tube()
     cowl()
-    if not os.path.exists(os.path.join(FOLDER, 'propeller.jpg')):   # the AEG's painter has changed its woods since:
-        aeg.propeller([os.path.join(FOLDER, 'propeller.obj')])      # the golden airscrew on main is left as it is
-        varnish()
+    painters.propeller([os.path.join(FOLDER, 'propeller.obj')], WOODS, glue=0.2)
+    varnish()
     if not any(ENGINE in open(p).read() for p in paths):                    # the engine's sheet, which nothing wears
         for file in glob.glob(os.path.join(FOLDER, 'rhone9c*')):
             os.remove(file)

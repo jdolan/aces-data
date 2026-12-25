@@ -18,7 +18,7 @@ were, the booms read as plaster, the Lewis and its drums as white noise, and the
     finishes.py
 
 Which part a face of the skin is of is read from the source model, by the texture coordinates of its corners, as the
-Fokker E.III's finishes.py does; the laying is the AEG G.IV's (aircraft/aeg-g4/metals.py), imported. Run with Python's
+Fokker E.III's finishes.py does; the laying is acpainters.py's, imported. Run with Python's
 -I, after the conversion and acleather.py; needs numpy, scipy and Pillow, and the sources (ACES_SOURCES). Run it again
 and only the textures are written, the same.
 """
@@ -40,7 +40,7 @@ def borrowed(name, *path):
     return module
 
 
-aeg = borrowed('aeg_metals', 'aeg-g4', 'metals.py')
+painters = borrowed('acpainters', '..', 'acpainters.py')
 sys.path.append(os.path.join(SCRIPTS, 'aircraft', 'handley-page-o400'))        # its finishes.py imports its wartime.py
 o400 = borrowed('o400_finishes', 'handley-page-o400', 'finishes.py')
 
@@ -117,7 +117,7 @@ def lay_structure(places):
     """The struts between the wings and under the centre section, upright and ahead of the engine, on spruce, the
     grain along each; the booms, their struts, the undercarriage and the rudder's post on the grey paint."""
     out = [None] * len(places)
-    for part in aeg.pieces(places):
+    for part in painters.pieces(places):
         some = [places[i] for i in part]
         points = np.concatenate(some)
         size = np.ptp(points, axis=0)
@@ -125,9 +125,9 @@ def lay_structure(places):
         # the uprights between the booms are varnished wood on 5964 and NX292EM (photos/airco-dh2), the booms grey
         strut |= points[:, X].max() < 1.0 and size[UP] > 0.6 and size[X] < 0.2 and size[ACROSS] < 0.1
         if strut:
-            laid = aeg.lay_tile(some, SPRUCE, GRAIN)
+            laid = painters.lay_tile(some, SPRUCE, GRAIN)
         else:
-            laid = aeg.lay_tile(some, M + 'paint', 0.5)
+            laid = painters.lay_tile(some, M + 'paint', 0.5)
         for i, one in zip(part, laid):
             out[i] = one
     return out
@@ -137,10 +137,10 @@ def lay_rack(places):
     """The drums' racks on the nacelle's sides, trays a hand deep, in the nacelle's grey paint, as the Omaka machine's
     are; the spare drums in them, thin discs, on gun steel."""
     out = [None] * len(places)
-    for part in aeg.pieces(places):
+    for part in painters.pieces(places):
         some = [places[i] for i in part]
         tray = np.ptp(np.concatenate(some)[:, ACROSS]) > 0.05
-        for i, one in zip(part, aeg.lay_tile(some, M + 'paint', 0.5) if tray else aeg.lay_tile(some, BLUED)):
+        for i, one in zip(part, painters.lay_tile(some, M + 'paint', 0.5) if tray else painters.lay_tile(some, BLUED)):
             out[i] = one
     return out
 
@@ -156,7 +156,7 @@ def lay_wheel(places):
             out[i] = (M + 'cover', [((q[X] - axle[X]) / 0.6 + 0.5, (q[UP] - axle[UP]) / 0.6 + 0.5) for q in p])
         else:
             tyre.append(i)
-    for i, laid in zip(tyre, aeg.lay_tile([places[i] for i in tyre], RUBBER)):
+    for i, laid in zip(tyre, painters.lay_tile([places[i] for i in tyre], RUBBER)):
         out[i] = laid
     return out
 
@@ -182,11 +182,11 @@ LAY = {
     'structure': lay_structure,
     'wheel': lay_wheel,
     'propeller': lay_propeller,
-    'skid': lambda q: aeg.lay_tile(q, M + 'skid', GRAIN),
-    'wires': lambda q: aeg.lay_tile(q, BLUED),
-    'gun': lambda q: aeg.lay_tile(q, BLUED),
+    'skid': lambda q: painters.lay_tile(q, M + 'skid', GRAIN),
+    'wires': lambda q: painters.lay_tile(q, BLUED),
+    'gun': lambda q: painters.lay_tile(q, BLUED),
     'rack': lay_rack,
-    'fittings': lambda q: aeg.lay_tile(q, CAST),
+    'fittings': lambda q: painters.lay_tile(q, CAST),
 }
 
 
@@ -205,7 +205,7 @@ def edges(path, at):
             corners = [c.split('/') for c in line.split()[1:]]
             p = v[[int(c[0]) - 1 for c in corners]]
             uv = vt[[int(c[1]) - 1 for c in corners]]
-            if abs(aeg.facing(p)[X]) < 0.8 or p[:, X].max() > 1.0 or np.ptp(uv[:, 1]) < 1e-6:
+            if abs(painters.facing(p)[X]) < 0.8 or p[:, X].max() > 1.0 or np.ptp(uv[:, 1]) < 1e-6:
                 continue
             parts = parts_of(at, uv)
             if not parts or not all(name.startswith('ailes') for name in parts):
@@ -252,7 +252,7 @@ def smooth(path, picks):
         if not mine:
             continue
         places = [v[[c[0] for c in f[2]]] for f in mine]
-        for part in aeg.pieces(places):
+        for part in painters.pieces(places):
             if test(np.concatenate([places[i] for i in part])):
                 chosen += [mine[i] for i in part]
     key = lambda i: tuple(np.round(v[i], 4))

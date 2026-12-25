@@ -19,8 +19,7 @@ of one flat colour each, and its airscrew grey.
   (photos/sopwith-snipe/hendon-l3.jpg)
 - the instrument board: a picture of its own with dials (board.py)
 
-The laying is the AEG G.IV's (aircraft/aeg-g4/metals.py), imported; its propeller painter is not borrowed, for it now
-paints another wood. Run it after
+The laying is acpainters.py's, imported; the airscrew is painted here, in woods of its own. Run it after
 acsurfaces.py and acdetail.py, before acocclusion.py: run again it moves nothing. Run with Python's -I; needs
 numpy, scipy and Pillow.
 """
@@ -38,19 +37,19 @@ FOLDER = os.path.join(ROOT, 'target', 'aces', 'models', 'aircraft', NAME)
 CLEAN = os.path.join(ROOT, 'src', 'aces', 'aircraft', NAME)
 M = 'aircraft/%s/' % NAME
 
-spec = importlib.util.spec_from_file_location('aeg_metals', os.path.join(HERE, '..', 'aeg-g4', 'metals.py'))
-A = importlib.util.module_from_spec(spec)
-spec.loader.exec_module(A)
-A.FOLDER, A.M = FOLDER, M
+spec = importlib.util.spec_from_file_location('acpainters', os.path.join(HERE, '..', '..', 'acpainters.py'))
+painters = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(painters)
+painters.FOLDER, painters.M = FOLDER, M
 sys.path.insert(0, HERE)
 import board
-X, UP, ACROSS = A.X, A.UP, A.ACROSS
-BLUED, CAST, RUBBER, COPPER, STEEL = A.BLUED, A.CAST, A.RUBBER, 'materials/copper', 'materials/steel'
+X, UP, ACROSS = painters.X, painters.UP, painters.ACROSS
+BLUED, CAST, RUBBER, COPPER, STEEL = painters.BLUED, painters.CAST, painters.RUBBER, 'materials/copper', 'materials/steel'
 
 # Each material's roughness, hardness and specularity. surfaces/sopwith-snipe.py holds the same.
 FINISH = {'strut': (1.0, 1.25, 1.5), 'disc': (1.0, 1.0, 1.25), 'skid': (1.0, 1.0, 2.5),
           'propeller': (0.75, 1.25, 3.0), 'vickers': (0.7, 1.5, 2.0), 'hub': (0.5, 2.0, 2.5)}
-A.FINISH = dict(A.FINISH, **FINISH)
+painters.FINISH = dict(painters.FINISH, **FINISH)
 # the conversion's flat materials that nothing wears after this
 FLAT = ('iron', 'brass', 'gun')
 
@@ -61,8 +60,9 @@ GREY = (116.0, 120.0, 124.0)
 BLADE = (90.0, 95.0, 100.0)
 BOSS = 0.19                         # metres from the shaft to where the paint begins
 YELLOW = (200.0, 158.0, 30.0)       # the wheel covers' dope, the maker's flight colour
-# The boss's laminations, walnut and ash by turns, dark: as the AEG's painter gave them when this was first built.
+# The boss's laminations, walnut and ash by turns, dark: as the shared painter gave them when this was first built.
 WALNUT, ASH = (27.0, 17.0, 11.0), (36.0, 24.0, 14.0)
+SKID = ((17.0, 16.0, 15.0), (13.0, 13.0, 13.0))        # the tail skid: ash painted black
 # The hub's plates and their bolts, bright turned steel on E6655 (hendon-2025.jpg): the shared steel's grain stood
 # as a coarse speckle on a plate seen this close, so they have a smooth steel of their own, `hub`.
 PLATE = (62.0, 64.0, 68.0)
@@ -112,13 +112,13 @@ def calm(name, sigma=2.0, keep=0.35):
 
 
 def propeller(paths):
-    """Paints the airscrew's picture from where each texel is on it, the airscrew's axis along x: the AEG G.IV's
-    painter, with this aircraft's own woods and a bright steel plate. The plate's bolts are the model's own."""
+    """Paints the airscrew's picture from where each texel is on it, the airscrew's axis along x: as
+    acpainters.py does, with this aircraft's own woods and a bright steel plate. The plate's bolts are the model's own."""
     size = 2048
-    faces = [f for path in paths for f in A.faces_of(path, 'propeller')]
+    faces = [f for path in paths for f in painters.faces_of(path, 'propeller')]
     if not faces:
         return
-    pos, nrm = A.raster(size, [uv for _, uv in faces], [p for p, _ in faces])
+    pos, nrm = painters.raster(size, [uv for _, uv in faces], [p for p, _ in faces])
     flat = np.concatenate([p for p, _ in faces])[:, (UP, ACROSS)]
     blade = np.linalg.svd(flat - flat.mean(0), full_matrices=False)[2][0]      # the blades' line, in the disc
     along = pos[..., UP] * blade[0] + pos[..., ACROSS] * blade[1]
@@ -129,7 +129,7 @@ def propeller(paths):
     figure = noise((tile, tile), (25, 90), 1943)
     at = (np.round(chord / 0.0006).astype(int) % tile, np.round(along / 0.002).astype(int) % tile)
     fibres, rings, figure = fibres[at], rings[at], figure[at]
-    t = pos[..., X] / A.PLY + 0.06 * figure             # the plies, through the blade, a glue line between
+    t = pos[..., X] / painters.PLY + 0.06 * figure             # the plies, through the blade, a glue line between
     k, f = np.floor(t), t - np.floor(t)
     edge = np.minimum(f, 1 - f)
     colour = np.where((k % 2 == 0)[..., None], np.array(WALNUT), np.array(ASH))
@@ -164,7 +164,7 @@ def lay_hub(places):
             and np.hypot(p[:, UP].mean() - HUB[2], p[:, ACROSS].mean()) < 0.115]
     out = [None] * len(places)
     if near:
-        for i, laid in zip(near, A.lay_tile([places[i] for i in near], M + 'hub')):     # whole: to_hub() blanks A.M
+        for i, laid in zip(near, painters.lay_tile([places[i] for i in near], M + 'hub')):     # whole: to_hub() blanks A.M
             out[i] = laid
     return out
 
@@ -183,13 +183,13 @@ def aldis(path):
         elif line.startswith('f '):
             faces.append((material, [int(c.split('/')[0]) - 1 for c in line.split()[1:]]))
     mine = [f for m, f in faces if m == M + 'vickers']
-    sight = [part for part in A.pieces([at[f] for f in mine])
+    sight = [part for part in painters.pieces([at[f] for f in mine])
              if min(at[mine[i]][:, UP].min() for i in part) > 1.0]
     if not sight:
         return 0
     corners = {c for part in sight for i in part for c in mine[i]}
     fittings = [f for m, f in faces if m == M + 'fittings']
-    for part in A.pieces([at[f] for f in fittings]):        # the eyepiece's cup, which shares corners with the tube
+    for part in painters.pieces([at[f] for f in fittings]):        # the eyepiece's cup, which shares corners with the tube
         some = {c for i in part for c in fittings[i]}
         if some & corners:
             corners |= some
@@ -209,11 +209,11 @@ def aldis(path):
 def to_hub(path):
     """The hub's faces off the shared blued steel, whichever way they came to it (and off the shared bright steel,
     which they wore for a day)."""
-    A.M = ''
+    painters.M = ''
     try:
-        return A.move(path, BLUED, lay_hub) + A.move(path, STEEL, lay_hub)
+        return painters.move(path, BLUED, lay_hub) + painters.move(path, STEEL, lay_hub)
     finally:
-        A.M = M
+        painters.M = M
 
 
 def lay_airscrew(places):
@@ -229,11 +229,11 @@ def lay_airscrew(places):
     x0, x1 = points[:, X].min(), points[:, X].max()
     out = []
     for p in places:
-        n = A.facing(p)
+        n = painters.facing(p)
         along = p[:, UP] * blade[0] + p[:, ACROSS] * blade[1]
         chord = p[:, ACROSS] * blade[0] - p[:, UP] * blade[1]
         if abs(n[X]) < 0.3 and np.hypot(p[:, UP], p[:, ACROSS]).max() < 0.16:
-            turn = A.about(p, np.eye(3)[UP], np.eye(3)[ACROSS]) % 1.0
+            turn = painters.about(p, np.eye(3)[UP], np.eye(3)[ACROSS]) % 1.0
             if np.ptp(turn) > 0.5:
                 turn[turn < 0.5] += 1
             out.append(('propeller', list(zip(0.02 + 0.9 * turn / 2, 0.01 + 0.07 * (p[:, X] - x0) / (x1 - x0)))))
@@ -244,17 +244,17 @@ def lay_airscrew(places):
 
 
 def paint_blades(paths):
-    """Paints the blades grey beyond the boss, in the picture that the AEG's propeller() drew: lay_airscrew() put
+    """Paints the blades grey beyond the boss, in the picture that propeller() drew: lay_airscrew() put
     each texel's place along the blade in its u."""
     from scipy import ndimage
-    points = np.concatenate([p for path in paths for p, _ in A.faces_of(path, 'propeller')])
+    points = np.concatenate([p for path in paths for p, _ in painters.faces_of(path, 'propeller')])
     flat = points[:, (UP, ACROSS)]
     blade = np.linalg.svd(flat - flat.mean(0), full_matrices=False)[2][0]
     reach = np.abs(flat @ blade).max() * 1.02
     file = lambda end: os.path.join(FOLDER, 'propeller' + end)
     colour = np.array(Image.open(file('.jpg')).convert('RGB')).astype(float)
     h, w = colour.shape[:2]
-    u, v = A.grid(w, h)
+    u, v = painters.grid(w, h)
     along = np.abs(((u % 0.5) - 0.01) / 0.48 * 2 - 1) * reach
     paint = np.clip((along - BOSS) / 0.004, 0, 1) * (v > 0.095)
     broad = noise((h, w), 40, 1971)
@@ -270,16 +270,16 @@ def paint_blades(paths):
 
 def relay(path):
     """Lays the airscrew out, unless it is laid out already."""
-    faces = A.faces_of(path, 'propeller')
+    faces = painters.faces_of(path, 'propeller')
     laid = lay_airscrew([p for p, _ in faces])
     if all(np.abs(np.array(uv) - t).max() < 2e-4 for (_, uv), (_, t) in zip(laid, faces)):
         return 0
-    return A.move(path, 'propeller', lay_airscrew)
+    return painters.move(path, 'propeller', lay_airscrew)
 
 
 def colours(path, material):
     """The clean skin's colour under each of a file's faces of a material, in the file's order."""
-    faces = A.faces_of(path, material)
+    faces = painters.faces_of(path, material)
     if not faces:
         return np.zeros((0, 3))
     skin = np.array(Image.open(os.path.join(CLEAN, material + '.jpg')).convert('RGB')).astype(float)
@@ -293,28 +293,28 @@ def lay_fittings(tints, file):
     def lay(places):
         places = list(places)
         out = [None] * len(places)
-        for part in A.pieces(places):
+        for part in painters.pieces(places):
             some = [places[i] for i in part]
             tint = np.median(tints[part], axis=0)
             size = np.ptp(np.concatenate(some), axis=0)
             middle = np.concatenate(some).mean(0)
             if np.ptp(tint) > 20 and middle[UP] > 0.95 and size[ACROSS] > 0.5:
-                for i, laid in zip(part, A.lay_tile(some, 'strut')):
+                for i, laid in zip(part, painters.lay_tile(some, 'strut')):
                     out[i] = laid                           # the centre section's other bar, bright orange: painted
                 continue
             if np.ptp(tint) > 20:
                 continue                                    # wood, leather, cord: the cockpit's and the axle's
             if file == 'wheels.obj' and len(part) > 1000:   # a tyre: rubber, black all the way round
-                for i, laid in zip(part, A.lay_tile(some, RUBBER)):
+                for i, laid in zip(part, painters.lay_tile(some, RUBBER)):
                     out[i] = laid
             elif tint.mean() > 110:                         # the maker's grey: struts, legs, bars
-                for i, laid in zip(part, A.lay_tile(some, 'strut')):
+                for i, laid in zip(part, painters.lay_tile(some, 'strut')):
                     out[i] = laid
             elif file == 'tail.obj' and tint.mean() < 34 and size[X] > 0.4:
                 for i in part:                              # the tail skid, a plank on edge
-                    out[i] = ('skid', A.box(places[i], (0.4, 0.4)))
+                    out[i] = ('skid', painters.box(places[i], (0.4, 0.4)))
             else:                                           # wires and small ironwork
-                for i, laid in zip(part, A.lay_tile(some, BLUED)):
+                for i, laid in zip(part, painters.lay_tile(some, BLUED)):
                     out[i] = laid
         return out
     return lay
@@ -329,20 +329,21 @@ def lay_alloy(places):
     """The alloy's faces on cast aluminium, but the cockpit's board, a wide thin panel, which stays."""
     places = list(places)
     out = [None] * len(places)
-    for part in A.pieces(places):
+    for part in painters.pieces(places):
         some = [places[i] for i in part]
         size = np.ptp(np.concatenate(some), axis=0)
         if size[X] < 0.05 and min(size[UP], size[ACROSS]) > 0.5:
             continue
-        for i, laid in zip(part, A.lay_tile(some, CAST)):
+        for i, laid in zip(part, painters.lay_tile(some, CAST)):
             out[i] = laid
     return out
 
 
 def main():
     paths = sorted(glob.glob(os.path.join(FOLDER, '*.obj')))
-    for paint in (strut, disc, vickers, hub, A.skid):
+    for paint in (strut, disc, vickers, hub):
         paint()
+    painters.skid(SKID)
     blades = [p for p in paths if os.path.basename(p).startswith('propeller')]
     relaid = sum(relay(p) for p in blades)
     propeller(blades)
@@ -352,14 +353,14 @@ def main():
     total = dict.fromkeys(('fittings', 'iron', 'alloy', 'brass', 'gun', 'board', 'hub', 'aldis'), 0)
     for path in paths:
         file = os.path.basename(path)
-        total['fittings'] += A.move(path, 'fittings', lay_fittings(colours(path, 'fittings'), file))
+        total['fittings'] += painters.move(path, 'fittings', lay_fittings(colours(path, 'fittings'), file))
         if file == 'wheels.obj':
-            total['fittings'] += A.move(path, 'fuselage', lay_covers)
-        total['iron'] += A.move(path, 'iron', lambda places: A.lay_tile(list(places), BLUED))
-        total['alloy'] += A.move(path, 'alloy', lay_alloy)
-        total['brass'] += A.move(path, 'brass', lambda places: A.lay_tile(list(places), COPPER))
-        total['gun'] += A.move(path, 'gun', lambda places: A.lay_tile(list(places), 'vickers'))
-        total['board'] += A.move(path, 'fittings', board.lay)
+            total['fittings'] += painters.move(path, 'fuselage', lay_covers)
+        total['iron'] += painters.move(path, 'iron', lambda places: painters.lay_tile(list(places), BLUED))
+        total['alloy'] += painters.move(path, 'alloy', lay_alloy)
+        total['brass'] += painters.move(path, 'brass', lambda places: painters.lay_tile(list(places), COPPER))
+        total['gun'] += painters.move(path, 'gun', lambda places: painters.lay_tile(list(places), 'vickers'))
+        total['board'] += painters.move(path, 'fittings', board.lay)
         total['hub'] += to_hub(path)
         total['aldis'] += aldis(path)
     for name in FLAT:

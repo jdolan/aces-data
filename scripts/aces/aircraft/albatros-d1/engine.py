@@ -8,8 +8,8 @@ own measures, set where the old one stood, and every texel is computed: nothing 
     engine.py
 
     six cylinders           round, of sixteen sides: flange, barrel, welded water jacket and head, unrolled each on
-                            cylinder (the AEG G.IV's painter, the same Mercedes, written into this folder)
-    the crankcase           on crankcase (the AEG's), unrolled about its length
+                            cylinder (acpainters.py's, as the AEG G.IV's Mercedes, written into this folder)
+    the crankcase           on crankcase (the same), unrolled about its length
     camshaft housing, its   the shared black enamel (the shared casting read as wood on them in the sun)
     tower, rocker boxes,
     rockers, valve springs,
@@ -28,14 +28,14 @@ import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__))
 SCRIPTS = os.path.dirname(os.path.dirname(HERE))
 sys.path.insert(0, SCRIPTS)
-_s = importlib.util.spec_from_file_location('aeg_metals', os.path.join(HERE, '..', 'aeg-g4', 'metals.py'))
-aeg = importlib.util.module_from_spec(_s)
-_s.loader.exec_module(aeg)
+_s = importlib.util.spec_from_file_location('acpainters', os.path.join(HERE, '..', '..', 'acpainters.py'))
+painters = importlib.util.module_from_spec(_s)
+_s.loader.exec_module(painters)
 
 AIRCRAFT = 'albatros-d1'
 M = 'aircraft/%s/' % AIRCRAFT
 FOLDER = os.path.abspath(os.path.join(SCRIPTS, '..', '..', 'target', 'aces', 'models', 'aircraft', AIRCRAFT))
-aeg.FOLDER, aeg.M = FOLDER, M
+painters.FOLDER, painters.M = FOLDER, M
 CYLINDER, CRANKCASE, EXHAUST = M + 'cylinder', M + 'crankcase', M + 'exhaust'
 CASTING, ENAMEL, BRASS = 'materials/casting', 'materials/enamel', 'materials/brass'
 # what the engine wears, and nothing else in the file does; the shared steel was tried for the springs, and read white
@@ -327,9 +327,9 @@ def write(path, mesh):
 
 
 def main():
-    aeg.FINISH['cylinder'] = (1.0, 1.0, 1.5)        # black enamel, dull, as the museums' Mercedes are
-    aeg.cylinder()
-    aeg.crankcase()
+    painters.FINISH['cylinder'] = (1.0, 1.0, 1.5)        # black enamel, dull, as the museums' Mercedes are
+    painters.cylinder()
+    painters.crankcase()
     mesh = Mesh()
     for x in BORES:
         cylinder(mesh, x)

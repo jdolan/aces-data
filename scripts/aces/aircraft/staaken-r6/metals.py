@@ -4,7 +4,7 @@ Gives the Zeppelin-Staaken R.VI's engines, exhausts, propellers, tyres, wheel co
 their own, in the shipped OBJs. Its conversion gave iron, alloy, brass and exhaust one flat colour each, which the
 sun turns white or salmon, and the propellers and the Parabellums a blotched cut-out.
 
-The laying and the painting are the AEG G.IV's (../aeg-g4/metals.py), imported and pointed at this aircraft, not
+The laying and the painting are acpainters.py's, imported and pointed at this aircraft, not
 copied: the ironwork and the alloy fittings take the shared casting, the airscrews' flanges and the small nuts the
 shared gun steel, the filler caps the shared brass, the tyres the shared rubber; the propellers a picture of plies;
 the wheels' covers disc, black doped fabric; the tail skid skid, ash painted black; the Parabellums gunjacket,
@@ -23,18 +23,20 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.dirname(os.path.dirname(HERE)))
 from acmaps import noise, write_material
 
-spec = importlib.util.spec_from_file_location('aeg_metals', os.path.join(HERE, '..', 'aeg-g4', 'metals.py'))
-m = importlib.util.module_from_spec(spec)
-spec.loader.exec_module(m)
+spec = importlib.util.spec_from_file_location('acpainters', os.path.join(HERE, '..', '..', 'acpainters.py'))
+painters = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(painters)
 
 AIRCRAFT = 'staaken-r6'
-m.FOLDER = FOLDER = os.path.normpath(os.path.join(HERE, '..', '..', '..', '..', 'target', 'aces', 'models', 'aircraft', AIRCRAFT))
-m.M = M = 'aircraft/%s/' % AIRCRAFT
-X, UP, ACROSS = m.X, m.UP, m.ACROSS
+painters.FOLDER = FOLDER = os.path.normpath(os.path.join(HERE, '..', '..', '..', '..', 'target', 'aces', 'models', 'aircraft', AIRCRAFT))
+painters.M = M = 'aircraft/%s/' % AIRCRAFT
+X, UP, ACROSS = painters.X, painters.UP, painters.ACROSS
 STACK = (1.0, 1.0, 1.5)         # the exhaust stacks' roughness, hardness and specularity; surfaces/staaken-r6.py holds the same
 PROPELLER = (0.35, 1.0, 2.5)    # the propellers': little relief, or a blade in the sun sparkles
 PLY = 0.02                      # a propeller's plies, in metres
 WALNUT, ASH = np.array((27.0, 17.0, 11.0)), np.array((36.0, 24.0, 14.0))     # its woods, dark under varnish
+STOCK = ((29.0, 17.0, 10.0), (18.0, 10.0, 6.0))     # the guns' walnut
+COVER = (19.0, 20.0, 21.0)                           # the wheel covers' dope, black
 FLAT = ('iron', 'alloy', 'brass', 'exhaust', 'parabellum', 'gun')       # the conversion's, which nothing wears after this
 
 
@@ -54,10 +56,10 @@ def propeller(paths):
     broken blade under the Krakow nacelle is. Plies of walnut and ash by turns, a glue line between, grain along the
     blade, and the boss's steel plates with eight bolts."""
     size = 2048
-    faces = [f for path in paths for f in m.faces_of(path, 'propeller')]
+    faces = [f for path in paths for f in painters.faces_of(path, 'propeller')]
     if not faces:
         return
-    pos, nrm = m.raster(size, [uv for _, uv in faces], [p for p, _ in faces])
+    pos, nrm = painters.raster(size, [uv for _, uv in faces], [p for p, _ in faces])
     flat = np.concatenate([p for p, _ in faces])[:, (UP, ACROSS)]
     blade = np.linalg.svd(flat - flat.mean(0), full_matrices=False)[2][0]      # the blades' line, in the disc
     along = pos[..., UP] * blade[0] + pos[..., ACROSS] * blade[1]
@@ -88,7 +90,7 @@ def propeller(paths):
         nut = plate & (d < 1)
         colour[plate & (d >= 1) & (d < 1.4)] *= 0.55
         colour[nut] = (64.0, 63.0, 60.0)
-        height[nut] = 3 * (0.4 + m.bump(d[nut]))
+        height[nut] = 3 * (0.4 + painters.bump(d[nut]))
     bore = plate & (radius < 0.028)
     colour[bore] = (24.0, 24.0, 25.0)
     shine[bore] = 40
@@ -111,35 +113,35 @@ def calm():
 
 def lay_all(material):
     """Every face on one shared material's tile."""
-    return lambda places: m.lay_tile(list(places), material)
+    return lambda places: painters.lay_tile(list(places), material)
 
 
 def lay_alloy(places):
     """The alloy's faces: the airscrews' flanges and whatever is under 3 cm on gun steel; the rest on the casting."""
     places = list(places)
     out = [None] * len(places)
-    for part in m.pieces(places):
+    for part in painters.pieces(places):
         some = [places[i] for i in part]
         size = np.ptp(np.concatenate(some), axis=0)
         flange = size[X] < 0.06 and min(size[UP], size[ACROSS]) > 0.2
-        for i, laid in zip(part, m.lay_tile(some, m.BLUED if flange or size.max() < 0.03 else m.CAST)):
+        for i, laid in zip(part, painters.lay_tile(some, painters.BLUED if flange or size.max() < 0.03 else painters.CAST)):
             out[i] = laid
     return out
 
 
 def lay_exhaust(places):
     places = list(places)
-    return m.lay_tile(places, 'stack', 0.125)
+    return painters.lay_tile(places, 'stack', 0.125)
 
 
 def lay_tyres(places):
     """The tyres, among a wheel file's fittings: each a ring over half a metre across and 8 cm wide, on rubber."""
     places = list(places)
     out = [None] * len(places)
-    for part in m.pieces(places):
+    for part in painters.pieces(places):
         size = np.ptp(np.concatenate([places[i] for i in part]), axis=0)
         if min(size[X], size[UP]) > 0.5 and size[ACROSS] > 0.08 and abs(size[X] - size[UP]) < 0.05:
-            for i, laid in zip(part, m.lay_tile([places[i] for i in part], m.RUBBER)):
+            for i, laid in zip(part, painters.lay_tile([places[i] for i in part], painters.RUBBER)):
                 out[i] = laid
     return out
 
@@ -148,7 +150,7 @@ def lay_discs(places):
     """The wheels' covers: round, 30 cm and more across and thinner than 8 cm, flat across each on doped fabric."""
     places = list(places)
     out = [None] * len(places)
-    for part in m.pieces(places):
+    for part in painters.pieces(places):
         size = np.ptp(np.concatenate([places[i] for i in part]), axis=0)
         if min(size[X], size[UP]) > 0.3 and size[ACROSS] < 0.08 and abs(size[X] - size[UP]) < 0.05:
             for i in part:
@@ -158,8 +160,10 @@ def lay_discs(places):
 
 def main():
     paths = sorted(glob.glob(os.path.join(FOLDER, '*.obj')))
-    for paint in (stack, m.gunjacket, m.gunstock, m.disc):
+    for paint in (stack, painters.gunjacket):
         paint()
+    painters.gunstock(STOCK)
+    painters.disc(COVER)
     propeller([p for p in paths if os.path.basename(p).startswith('propeller')])
     calm()
     total = {}
@@ -169,16 +173,16 @@ def main():
 
     for path in paths:
         base = os.path.basename(path)
-        scale = m.GUN if base.endswith('-gun.obj') else 1.0
-        count('iron', m.move(path, 'iron', lay_all(m.CAST)))
-        count('alloy', m.move(path, 'alloy', lay_alloy))
-        count('brass', m.move(path, 'brass', lay_all(m.BRASS)))
-        count('exhaust', m.move(path, 'exhaust', lay_exhaust))
-        count('gun', m.move(path, 'gun', lay_all(m.BLUED)))
-        count('parabellum', m.move(path, 'parabellum', m.lay_gun, scale))
+        scale = painters.GUN if base.endswith('-gun.obj') else 1.0
+        count('iron', painters.move(path, 'iron', lay_all(painters.CAST)))
+        count('alloy', painters.move(path, 'alloy', lay_alloy))
+        count('brass', painters.move(path, 'brass', lay_all(painters.BRASS)))
+        count('exhaust', painters.move(path, 'exhaust', lay_exhaust))
+        count('gun', painters.move(path, 'gun', lay_all(painters.BLUED)))
+        count('parabellum', painters.move(path, 'parabellum', painters.lay_gun, scale))
         # the bogies' wheels are in the wheels' files, the nose's pair in the airframe's
-        count('tyres', m.move(path, 'fittings', lay_tyres))
-        count('covers', m.move(path, 'fittings', lay_discs))
+        count('tyres', painters.move(path, 'fittings', lay_tyres))
+        count('covers', painters.move(path, 'fittings', lay_discs))
     for name in FLAT:
         for file in glob.glob(os.path.join(FOLDER, name + '.*')) + glob.glob(os.path.join(FOLDER, name + '_*')):
             os.remove(file)

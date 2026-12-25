@@ -53,7 +53,7 @@ nine dials stand on its board, its windows are open (the pilots see out of all n
 - Dark is right for a night bomber: don't lighten it for the viewer.
 
 **Outside the repository:** the rebuild reads the source model named in `scripts/aces/aircraft/staaken-r6/spec.py`
-(under `~/Coding/aces-sources/`), and `scripts/aces/aircraft/aeg-g4/metals.py` in the repository. Photographs, looked
+(under `~/Coding/aces-sources/`), and `scripts/aces/acpainters.py` in the repository. Photographs, looked
 at only: `~/Coding/aces-sources/photos/staaken-r6/` with `sources.md`. Pictures: `~/Coding/aces-sources/pictures/`
 `staaken-r6-53f4dd36/` (main before), `staaken-r6-cdfab0d3/` (first version), `staaken-r6-round2/`,
 `staaken-r6-last/` (the last pass).

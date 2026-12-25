@@ -13,8 +13,8 @@ sheet of their own, `underside`, their edges to the covers' linen.
 
     finishes.py
 
-Run with Python's -I; needs numpy, scipy and Pillow. The laying and the airscrew's painting are the AEG
-G.IV's (aircraft/aeg-g4/metals.py), imported and not copied. Run it again and no face moves: those it moved
+Run with Python's -I; needs numpy, scipy and Pillow. The laying and the airscrew's painting are
+acpainters.py's, imported and not copied. Run it again and no face moves: those it moved
 are no longer of the materials it reads; only the textures are written again, the same.
 """
 import glob, importlib.util, os, zlib
@@ -26,17 +26,18 @@ FOLDER = os.path.normpath(os.path.join(HERE, '..', '..', '..', '..', 'target', '
                                        'sopwith-camel'))
 M = 'aircraft/sopwith-camel/'
 
-spec = importlib.util.spec_from_file_location('aeg_metals', os.path.join(HERE, '..', 'aeg-g4', 'metals.py'))
-G = importlib.util.module_from_spec(spec)
-spec.loader.exec_module(G)
-G.FOLDER, G.M = FOLDER, M
-G.PLY = 0.027                           # eight laminations through a boss of 20 cm
-G.FINISH = dict(G.FINISH, disc=(1.0, 1.0, 1.25))
-X, UP, ACROSS = G.X, G.UP, G.ACROSS
+spec = importlib.util.spec_from_file_location('acpainters', os.path.join(HERE, '..', '..', 'acpainters.py'))
+painters = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(painters)
+painters.FOLDER, painters.M = FOLDER, M
+painters.PLY = 0.027                           # eight laminations through a boss of 20 cm
+painters.FINISH = dict(painters.FINISH, disc=(1.0, 1.0, 1.25), propeller=(0.75, 1.25, 3.0))
+X, UP, ACROSS = painters.X, painters.UP, painters.ACROSS
 
 SPRUCE, WOOD_TILE = 'woods/spruce', 1.6     # woods.py's tile, in metres
 PC10 = (79.5, 80.0, 64.5)                   # the linen's drab olive, as pc10.py paints it
-MAHOGANY = (62.8, 33.1, 17.8)               # the airscrew's wood, whatever tone the AEG's walnut is drawn in
+MAHOGANY = (62.8, 33.1, 17.8)               # the airscrew's wood, whatever tone WOODS are
+WOODS = ((27.0, 17.0, 11.0), (36.0, 24.0, 14.0))     # its plies as they are first painted, before mahogany()
 PLIES = 0.55                                # how much of the plies' contrast is kept: at full they stood as stripes
 
 # The undersides, clear-doped linen with rib tapes and, under the lower wing alone, the roundels (photographs: Hendon's
@@ -80,7 +81,7 @@ def struts(chosen):
     """A layer that wraps the parts that `chosen` takes, given a part's corners, onto the spruce."""
     def lay(places):
         out = [None] * len(places)
-        for part in G.pieces(places):
+        for part in painters.pieces(places):
             some = [places[i] for i in part]
             if chosen(np.concatenate(some)):
                 for i, uv in zip(part, wrap(some)):
@@ -94,9 +95,9 @@ def frame(places):
     long piece wrapped, any other laid flat by each face with the grain along the piece's longest axis. The source
     stretched one tile over each, a longeron of two metres as over a block of five centimetres."""
     out = [None] * len(places)
-    for part in G.pieces(places):
+    for part in painters.pieces(places):
         some = [places[i] for i in part]
-        if G.long(some):
+        if painters.long(some):
             uvs = wrap(some)
         else:
             c = np.concatenate(some)
@@ -105,7 +106,7 @@ def frame(places):
             offset = np.array((seed % 97 / 97.0, seed % 89 / 89.0))
             uvs = []
             for p in some:
-                flat = [a for a in (X, UP, ACROSS) if a != int(np.argmax(np.abs(G.facing(p))))]
+                flat = [a for a in (X, UP, ACROSS) if a != int(np.argmax(np.abs(painters.facing(p))))]
                 a = along if along in flat else flat[0]
                 b = flat[0] if flat[1] == a else flat[1]
                 uvs.append(p[:, (a, b)] / WOOD_TILE + offset)
@@ -129,7 +130,7 @@ def airscrew(places):
     seen along the shaft; the boss's rim between them."""
     out = []
     for p in places:
-        n = G.facing(p)
+        n = painters.facing(p)
         if abs(n[X]) < 0.35 and np.abs(p[:, (UP, ACROSS)]).max() < 0.16:
             s = ACROSS if abs(n[UP]) > abs(n[ACROSS]) else UP
             out.append(('propeller', [(0.5 + q[X] / 3.0, 0.5 + q[s] / 2.8) for q in p]))
@@ -147,10 +148,10 @@ def covers(places):
 def tyres(places):
     """The tyres, among the wheels' flat colours: rings over 60 cm across."""
     out = [None] * len(places)
-    for part in G.pieces(places):
+    for part in painters.pieces(places):
         size = np.ptp(np.concatenate([places[i] for i in part]), axis=0)
         if min(size[X], size[UP]) > 0.6:
-            for i, laid in zip(part, G.lay_tile([places[i] for i in part], G.RUBBER)):
+            for i, laid in zip(part, painters.lay_tile([places[i] for i in part], painters.RUBBER)):
                 out[i] = laid
     return out
 
@@ -160,10 +161,10 @@ def guns(places):
     line. They wore one black texel of the palette, so that neither jacket nor breech showed its shape; the shared
     blued steel takes the light."""
     out = [None] * len(places)
-    for part in G.pieces(places):
+    for part in painters.pieces(places):
         middle = np.concatenate([places[i] for i in part]).mean(0)
         if middle[UP] > 0.58 and 0.05 < abs(middle[ACROSS]) < 0.25:
-            for i, laid in zip(part, G.lay_tile([places[i] for i in part], G.BLUED)):
+            for i, laid in zip(part, painters.lay_tile([places[i] for i in part], painters.BLUED)):
                 out[i] = laid
     return out
 
@@ -171,10 +172,10 @@ def guns(places):
 def disc():
     """A wheel cover's doped fabric, a tile: the fuselage's green, clouded, a soft weave, hardly a shine."""
     w = h = 256
-    broad, soft = G.noise((h, w), 30, 1917), G.noise((h, w), 2.5, 1918)
+    broad, soft = painters.noise((h, w), 30, 1917), painters.noise((h, w), 2.5, 1918)
     colour = np.array(PC10) * (1 + 0.05 * broad + 0.02 * soft)[..., None]
-    G.write_material(FOLDER, M, 'disc', colour, 0.12 * soft, np.dstack((34 * (1 + 0.08 * broad),) * 3),
-                     110 + 6 * broad, G.FINISH['disc'])
+    painters.write_material(FOLDER, M, 'disc', colour, 0.12 * soft, np.dstack((34 * (1 + 0.08 * broad),) * 3),
+                     110 + 6 * broad, painters.FINISH['disc'])
 
 
 def band(m):
@@ -201,12 +202,12 @@ def surfaces(places):
         m = p.mean(0)
         if m[UP] < -0.9:
             continue
-        n = G.facing(p)
+        n = painters.facing(p)
         if n[UP] < -0.5:
             out[i] = ('underside', [under_uv(q, band(m)) for q in p])
         elif n[UP] <= 0.5:
             edges.append(i)
-    for i, laid in zip(edges, G.lay_tile([places[i] for i in edges], 'disc')):
+    for i, laid in zip(edges, painters.lay_tile([places[i] for i in edges], 'disc')):
         out[i] = laid
     return out
 
@@ -216,7 +217,7 @@ def underside():
     standing a little; the castor oil that the rotary throws back under the lower wing's roots and the tailplane;
     and the lower wing's roundels, in the tops' own rings and colours."""
     rows, columns = np.mgrid[:UNDER, :UNDER] + 0.5
-    broad, soft = G.noise((UNDER, UNDER), 40, 1960), G.noise((UNDER, UNDER), 1.5, 1961)
+    broad, soft = painters.noise((UNDER, UNDER), 40, 1960), painters.noise((UNDER, UNDER), 1.5, 1961)
     colour = np.array(CREAM) * (1 + 0.025 * broad + 0.01 * soft)[..., None]
     height = np.zeros((UNDER, UNDER))
     shine = 36 * (1 + 0.04 * broad)
@@ -241,7 +242,7 @@ def underside():
         height += 0.35 * tape
     from scipy import ndimage
     height = ndimage.gaussian_filter(height, 1.5) + 0.02 * soft
-    G.write_material(FOLDER, M, 'underside', colour, height, np.dstack((np.round(shine / 2) * 2,) * 3), 100, LINEN)
+    painters.write_material(FOLDER, M, 'underside', colour, height, np.dstack((np.round(shine / 2) * 2,) * 3), 100, LINEN)
 
 
 def gather(path):
@@ -284,25 +285,25 @@ def main():
     for path in paths:
         name = os.path.basename(path)
         if name.startswith('wing-'):
-            total['struts'] += G.move(path, 'wood1_a97617', struts(lambda p: True))
+            total['struts'] += painters.move(path, 'wood1_a97617', struts(lambda p: True))
         if name == 'sopwith-camel.obj':
-            total['struts'] += G.move(path, 'wood1', struts(undercarriage))
-            total['struts'] += G.move(path, 'wood1_a97617', struts(spar))
-            total['guns'] += G.move(path, 'palette', guns)
+            total['struts'] += painters.move(path, 'wood1', struts(undercarriage))
+            total['struts'] += painters.move(path, 'wood1_a97617', struts(spar))
+            total['guns'] += painters.move(path, 'palette', guns)
             for wood in ('wood1', 'wood1_a97617'):
-                total['frame'] += G.move(path, wood, frame)
+                total['frame'] += painters.move(path, wood, frame)
         if name.startswith('rudder'):
-            total['struts'] += G.move(path, 'wood1_521515', struts(lambda p: True))
+            total['struts'] += painters.move(path, 'wood1_521515', struts(lambda p: True))
         if name.startswith('propeller'):
-            total['airscrew'] += G.move(path, 'wood1_a04040', airscrew)
+            total['airscrew'] += painters.move(path, 'wood1_a04040', airscrew)
         if name.startswith(('wing-', 'aileron-', 'elevator', 'tail')) or name == 'sopwith-camel.obj':
-            total['wings'] += G.move(path, 'camel_plan', surfaces)
+            total['wings'] += painters.move(path, 'camel_plan', surfaces)
         if name == 'wheels.obj':
-            total['covers'] += G.move(path, 'camel_side_brown', covers)
-            total['tyres'] += G.move(path, 'palette', tyres)
+            total['covers'] += painters.move(path, 'camel_side_brown', covers)
+            total['tyres'] += painters.move(path, 'palette', tyres)
     disc()
     underside()
-    G.propeller([p for p in paths if os.path.basename(p).startswith('propeller')])
+    painters.propeller([p for p in paths if os.path.basename(p).startswith('propeller')], WOODS, glue=0.2)
     mahogany()
     print(', '.join('%d faces of the %s' % (n, k) for k, n in total.items()))
     for path in paths:

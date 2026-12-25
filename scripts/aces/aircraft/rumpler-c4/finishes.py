@@ -2,7 +2,7 @@
 """
 Gives the Rumpler C.IV's engine, cowl, propeller, observer's gun and tyres materials of their own, in the shipped OBJs.
 Its conversion gave the cylinders, castings, pipes and exhaust one flat colour each (a 16 texel picture), the gun and
-the propeller a blotched cut-out, and the cowl a stretch of the fuselage's paint. It is the AEG G.IV's metals.py, which
+the propeller a blotched cut-out, and the cowl a stretch of the fuselage's paint. It is the AEG G.IV's engine, by acpainters.py, which
 the Rumpler's Mercedes D.IVa shares, with this aircraft's parts found by their places (a survey of the OBJs); every
 texel is computed, nothing is drawn from another image.
 
@@ -28,17 +28,18 @@ ROOT = os.path.normpath(os.path.join(HERE, '..', '..', '..', '..'))
 sys.path.insert(0, os.path.join(ROOT, 'scripts', 'aces'))
 from acmaps import noise, write_material
 
-_s = importlib.util.spec_from_file_location('aeg_metals', os.path.join(HERE, '..', 'aeg-g4', 'metals.py'))
-aeg = importlib.util.module_from_spec(_s)
-_s.loader.exec_module(aeg)
+_s = importlib.util.spec_from_file_location('acpainters', os.path.join(HERE, '..', '..', 'acpainters.py'))
+painters = importlib.util.module_from_spec(_s)
+_s.loader.exec_module(painters)
 FOLDER = os.path.join(ROOT, 'target', 'aces', 'models', 'aircraft', 'rumpler-c4')
 CLEAN = os.path.join(ROOT, 'src', 'aces', 'aircraft', 'rumpler-c4')
-aeg.FOLDER, aeg.M = FOLDER, 'aircraft/rumpler-c4/'
-M = aeg.M
-X, UP, ACROSS = aeg.X, aeg.UP, aeg.ACROSS
-pieces, facing, about, box, lay_tile = aeg.pieces, aeg.facing, aeg.about, aeg.box, aeg.lay_tile
+painters.FOLDER, painters.M = FOLDER, 'aircraft/rumpler-c4/'
+M = painters.M
+X, UP, ACROSS = painters.X, painters.UP, painters.ACROSS
+pieces, facing, about, box, lay_tile = painters.pieces, painters.facing, painters.about, painters.box, painters.lay_tile
 COPPER, ENAMEL, STEEL, GUNSTEEL, RADIATOR = ('materials/copper', 'materials/enamel', 'materials/steel',
-                                             aeg.BLUED, 'materials/radiator')
+                                             painters.BLUED, 'materials/radiator')
+STOCK = ((29.0, 17.0, 10.0), (18.0, 10.0, 6.0))     # the guns' walnut
 COWL_PAINT = (76.0, 78.0, 62.0)          # the nose's dull olive-grey, as lozenge.py's and the museum's (photographs)
 COWL_FINISH = (1.0, 1.75, 2.25)         # painted sheet metal: roughness, hardness, specularity
 COWL_SIZE = (4096, 1344)                # the fuselage skin's metal band, at its own density (the band is 4096 x 1320)
@@ -51,11 +52,11 @@ def band_of(uv):
 
 
 def lay_at(places, material, tile):
-    """aeg.lay_tile at a scale of our own, in metres to a repeat: a long part wrapped, any other flat by each face."""
+    """painters.lay_tile at a scale of our own, in metres to a repeat: a long part wrapped, any other flat by each face."""
     out = [None] * len(places)
     for part in pieces(places):
         some = [places[i] for i in part]
-        uvs = aeg.wrap(some, (tile, tile)) if aeg.long(some) else [box(p, (tile, tile)) for p in some]
+        uvs = painters.wrap(some, (tile, tile)) if painters.long(some) else [box(p, (tile, tile)) for p in some]
         for i, uv in zip(part, uvs):
             out[i] = (material, uv)
     return out
@@ -100,7 +101,7 @@ def lay_castings(places):
             for i in part:
                 p = places[i]
                 if abs(facing(p)[X]) > 0.8:
-                    out[i] = lay_tile([p], aeg.CAST)[0]
+                    out[i] = lay_tile([p], painters.CAST)[0]
                 else:
                     out[i] = ('crankcase', list(zip((p[:, X] - low[X]) / (high[X] - low[X]),
                                                     about(p - middle, up, across) + 0.5)))
@@ -108,10 +109,10 @@ def lay_castings(places):
             for i, laid in zip(part, lay_tile(some, GUNSTEEL)):
                 out[i] = laid
         elif len(part) <= 24 and max(size) > 0.5:                       # a flying wire: a wire, however it lies
-            for i, uv in zip(part, aeg.wrap(some, WIRE_TILE)):
+            for i, uv in zip(part, painters.wrap(some, WIRE_TILE)):
                 out[i] = ('wire', uv)
         else:
-            for i, laid in zip(part, lay_tile(some, aeg.CAST)):
+            for i, laid in zip(part, lay_tile(some, painters.CAST)):
                 out[i] = laid
     return out
 
@@ -121,7 +122,7 @@ def lay_pipes(places):
     out = [None] * len(places)
     for part in pieces(places):
         some = [places[i] for i in part]
-        tile = COPPER if np.ptp(np.concatenate(some), axis=0).max() > 0.5 else aeg.BRASS
+        tile = COPPER if np.ptp(np.concatenate(some), axis=0).max() > 0.5 else painters.BRASS
         for i, laid in zip(part, lay_at(some, tile, 0.06)):
             out[i] = laid
     return out
@@ -152,7 +153,7 @@ def lay_skid(places):
 
 
 def raster(size, uvs, places):
-    """aeg.raster, for a picture of any width: each texel's place on the model, and its face's normal."""
+    """painters.raster, for a picture of any width: each texel's place on the model, and its face's normal."""
     w, h = size
     pos, nrm = np.zeros((h, w, 3)), np.zeros((h, w, 3))
     got = np.zeros((h, w), bool)
@@ -339,8 +340,8 @@ def lay_wires(places, uvs=None):
     out = [None] * len(places)
     for part in pieces(places):
         some = [places[i] for i in part]
-        if thin(some) and aeg.long(some):
-            for i, uv in zip(part, aeg.wrap(some, WIRE_TILE)):
+        if thin(some) and painters.long(some):
+            for i, uv in zip(part, painters.wrap(some, WIRE_TILE)):
                 out[i] = ('wire', uv)
     return out
 
@@ -357,8 +358,8 @@ def lay_struts(places, uvs):
         s = np.sort(size)
         if s[1] > 0.3 and s[0] < 0.1 and s[2] < 1.5 * s[1]:      # a disc or a ring, broad both ways
             continue
-        if thin(some) and aeg.long(some):
-            for i, uv in zip(part, aeg.wrap(some, WIRE_TILE)):
+        if thin(some) and painters.long(some):
+            for i, uv in zip(part, painters.wrap(some, WIRE_TILE)):
                 out[i] = ('wire', uv)
             continue
         for i, laid in zip(part, lay_at(some, 'strut', STRUT_TILE[0])):
@@ -377,8 +378,8 @@ def lay_bay(places, uvs):
         size, mid = np.ptp(pts, axis=0), pts.mean(0)
         if mid[X] < 1.4 or size.max() > 0.8 or not all((1 - uvs[i][:, 1].mean()) * 4096 < BAND_TOP for i in part):
             continue
-        if thin(some) and aeg.long(some):                   # on the wire's steel: the strut's picture is lozenge cloth
-            for i, uv in zip(part, aeg.wrap(some, WIRE_TILE)):
+        if thin(some) and painters.long(some):                   # on the wire's steel: the strut's picture is lozenge cloth
+            for i, uv in zip(part, painters.wrap(some, WIRE_TILE)):
                 out[i] = ('wire', uv)
         else:
             for i, laid in zip(part, lay_at(some, ENAMEL, 0.25)):
@@ -397,7 +398,7 @@ def lay_nose(places, uvs):
 
 
 def move_uv(path, source, lay):
-    """aeg.move, for a lay that wants each face's texture coordinates, in the source's, as well as its corners."""
+    """painters.move, for a lay that wants each face's texture coordinates, in the source's, as well as its corners."""
     lines = open(path).read().split('\n')
     v = np.array([[float(a) for a in l.split()[1:4]] for l in lines if l.startswith('v ')])
     vt = np.array([[float(a) for a in l.split()[1:3]] for l in lines if l.startswith('vt ')])
@@ -447,8 +448,8 @@ def lay_exhaust(places):
         some = [places[i] for i in part]
         points = np.concatenate(some)
         size = np.ptp(points, axis=0)
-        tile = GUNSTEEL if size.max() < 0.03 else aeg.BRASS if (size.max() < 0.1 and points[:, UP].mean() > 0.9) else \
-            aeg.CAST if size[UP] > 0.6 else ENAMEL
+        tile = GUNSTEEL if size.max() < 0.03 else painters.BRASS if (size.max() < 0.1 and points[:, UP].mean() > 0.9) else \
+            painters.CAST if size[UP] > 0.6 else ENAMEL
         for i, laid in zip(part, lay_at(some, tile, 0.08)):
             out[i] = laid
     return out
@@ -463,10 +464,10 @@ def propeller(paths):
     aircraft's own painter, after the Albatros C.III's, in dark walnut, its plies close in colour: the AEG G.IV's,
     which it once borrowed, painted it a bright orange."""
     size = 2048
-    faces = [f for path in paths for f in aeg.faces_of(path, 'propeller')]
+    faces = [f for path in paths for f in painters.faces_of(path, 'propeller')]
     if not faces:
         return
-    pos, nrm = aeg.raster(size, [uv for _, uv in faces], [p for p, _ in faces])
+    pos, nrm = painters.raster(size, [uv for _, uv in faces], [p for p, _ in faces])
     flat = np.concatenate([p for p, _ in faces])[:, (UP, ACROSS)]
     blade = np.linalg.svd(flat - flat.mean(0), full_matrices=False)[2][0]      # the blades' line, in the disc
     along = pos[..., UP] * blade[0] + pos[..., ACROSS] * blade[1]
@@ -499,7 +500,7 @@ def propeller(paths):
         nut = plate & (d < 1)
         colour[plate & (d >= 1) & (d < 1.4)] *= 0.55
         colour[nut] = (64.0, 63.0, 60.0)
-        height[nut] = 3 * (0.4 + aeg.bump(d[nut]))
+        height[nut] = 3 * (0.4 + painters.bump(d[nut]))
     write_material(FOLDER, M, 'propeller', colour, height, np.dstack((shine,) * 3), gloss, PROPELLER_FINISH)
 
 
@@ -515,9 +516,10 @@ def spinner(base):
 
 def main():
     paths = sorted(glob.glob(os.path.join(FOLDER, '*.obj')))
-    aeg.FINISH['cylinder'] = (1.0, 1.0, 1.5)         # the museum's are black enamel, dull; the AEG's shone
-    for paint in (aeg.cylinder, aeg.crankcase, aeg.gunjacket, aeg.gunstock):
+    painters.FINISH['cylinder'] = (1.0, 1.0, 1.5)         # the museum's are black enamel, dull; the AEG's shone
+    for paint in (painters.cylinder, painters.crankcase, painters.gunjacket):
         paint()
+    painters.gunstock(STOCK)
     strut()
     wire()
     propeller([p for p in paths if os.path.basename(p).startswith('propeller')])
@@ -528,22 +530,22 @@ def main():
         total[name] = total.get(name, 0) + n
     for path in paths:
         name = os.path.basename(path)
-        scale = aeg.GUN if name.endswith('-gun.obj') else 1.0
-        count('iron', aeg.move(path, 'iron', lay_cylinders))
-        count('alloy', aeg.move(path, 'alloy', lay_castings))
-        count('brass', aeg.move(path, 'brass', lay_pipes))
-        count('exhaust', aeg.move(path, 'exhaust', lay_exhaust))
-        count('parabellum', aeg.move(path, 'parabellum', aeg.lay_gun, scale))
-        count('radiator', aeg.move(path, 'fittings', lay_radiator))
+        scale = painters.GUN if name.endswith('-gun.obj') else 1.0
+        count('iron', painters.move(path, 'iron', lay_cylinders))
+        count('alloy', painters.move(path, 'alloy', lay_castings))
+        count('brass', painters.move(path, 'brass', lay_pipes))
+        count('exhaust', painters.move(path, 'exhaust', lay_exhaust))
+        count('parabellum', painters.move(path, 'parabellum', painters.lay_gun, scale))
+        count('radiator', painters.move(path, 'fittings', lay_radiator))
         count('struts', move_uv(path, 'fittings', lay_struts))
         count('bay', move_uv(path, 'fuselage', lay_bay))
         count('nose', move_uv(path, 'fuselage', lay_nose))
         if name == 'tail.obj':
-            count('skid', aeg.move(path, 'fittings', lay_skid))
+            count('skid', painters.move(path, 'fittings', lay_skid))
         if name.startswith('wheels'):
-            count('tyres', aeg.move(path, 'fittings', aeg.lay_tyres))
+            count('tyres', painters.move(path, 'fittings', painters.lay_tyres))
         if name == 'propeller-hub.obj':
-            count('hub', aeg.move(path, 'fuselage', lay_hub))
+            count('hub', painters.move(path, 'fuselage', lay_hub))
         else:
             count('cowl', move_cowl(path, cowl_uvs))
     # parabellum stays: the Zeppelin L 30's gun.obj wears aircraft/rumpler-c4/parabellum
