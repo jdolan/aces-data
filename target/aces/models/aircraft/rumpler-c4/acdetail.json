@@ -48,19 +48,19 @@
    "wood": 0.1888
   },
   "default": {
-   "gloss_median": 42.7,
+   "gloss_median": 42.5,
    "spec_mean": 0.17
   },
   "specularity": 2.5
  },
  "fuselage": {
   "classes": {
-   "linen": 0.4302,
+   "linen": 0.4071,
    "paint": 0.0804
   },
   "default": {
    "gloss_median": 13.5,
-   "spec_mean": 0.119
+   "spec_mean": 0.12
   },
   "specularity": 2.5
  },
@@ -80,8 +80,8 @@
    "linen": 0.1164
   },
   "default": {
-   "gloss_median": 54.9,
-   "spec_mean": 0.289
+   "gloss_median": 90.8,
+   "spec_mean": 0.325
   },
   "specularity": 3.25
  },
@@ -101,7 +101,7 @@
    "linen": 0.6422
   },
   "default": {
-   "gloss_median": 12.9,
+   "gloss_median": 13.3,
    "spec_mean": 0.094
   },
   "specularity": 1.25

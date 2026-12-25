@@ -1,8 +1,0 @@
-{
-	diffusemap aircraft/rumpler-c4/iron
-	roughness 2
-	hardness 1
-	specularity 2
-	normalmap aircraft/rumpler-c4/iron_norm
-	specularmap aircraft/rumpler-c4/iron_spec
-}

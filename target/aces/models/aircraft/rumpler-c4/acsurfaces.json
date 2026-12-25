@@ -30,6 +30,11 @@
    "roughness": 2.0,
    "specularity": 1.5
   },
+  "gun": {
+   "hardness": 2.0,
+   "roughness": 0.0,
+   "specularity": 2.0
+  },
   "iron": {
    "hardness": 2.0,
    "roughness": 2.0,
@@ -122,7 +127,7 @@
      "tilt_p95": 0.33
     },
     "strut": {
-     "spec_mean": 0.3,
+     "spec_mean": 0.299,
      "texels": 889300,
      "tilt_mean": 0.42,
      "tilt_p95": 0.94
@@ -140,13 +145,13 @@
    "classes": {
     "fabric": {
      "spec_mean": 0.179,
-     "texels": 6349488,
-     "tilt_mean": 1.62,
-     "tilt_p95": 4.5
+     "texels": 6088650,
+     "tilt_mean": 1.63,
+     "tilt_p95": 4.59
     },
     "metal": {
      "spec_mean": 0.55,
-     "texels": 1287808,
+     "texels": 1287802,
      "tilt_mean": 0.13,
      "tilt_p95": 0.49
     }
@@ -191,8 +196,8 @@
     "ribbed": {
      "spec_mean": 0.178,
      "texels": 510007,
-     "tilt_mean": 4.76,
-     "tilt_p95": 15.5
+     "tilt_mean": 4.53,
+     "tilt_p95": 14.48
     }
    },
    "source": "tail.jpg"
@@ -202,8 +207,8 @@
     "ribbed": {
      "spec_mean": 0.18,
      "texels": 8843029,
-     "tilt_mean": 5.51,
-     "tilt_p95": 16.41
+     "tilt_mean": 5.19,
+     "tilt_p95": 15.39
     }
    },
    "source": "wings.jpg"
