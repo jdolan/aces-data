@@ -1,8 +1,0 @@
-{
-	diffusemap aircraft/aeg-g4/iron
-	roughness 2
-	hardness 1
-	specularity 2
-	normalmap aircraft/aeg-g4/iron_norm
-	specularmap aircraft/aeg-g4/iron_spec
-}

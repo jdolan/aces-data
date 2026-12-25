@@ -1,0 +1,8 @@
+{
+	diffusemap aircraft/handley-page-o400/wings
+	roughness 1.5
+	hardness 1
+	specularity 3.25
+	normalmap aircraft/handley-page-o400/wings_norm
+	specularmap aircraft/handley-page-o400/wings_spec
+}
