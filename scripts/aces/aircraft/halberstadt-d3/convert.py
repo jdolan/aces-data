@@ -218,9 +218,9 @@ COWL_X = 1.70
 
 # Each role's skin and its class in the surfaces recipe (surfaces/halberstadt-d3.py), and how it is
 # painted: a colour (sRGB), or a finish that PAINT works out per texel.
-GREEN = (66, 76, 48)            # the camouflage's dark green
-BROWN = (110, 74, 48)           # and its rust brown
-SKY = (178, 196, 206)           # the undersides' pale sky blue
+GREEN = (54, 64, 42)            # the camouflage's dark green
+BROWN = (88, 54, 40)            # and its rust brown
+SKY = (164, 182, 192)           # the undersides' pale sky blue
 WHITE = (230, 228, 220)         # the crosses' fields
 BLACK = (24, 24, 24)
 WOOD = (150, 98, 54)            # varnished ash and spruce
@@ -279,7 +279,7 @@ ROLE = {
     'coolant pipe': ('materials/brass', None, None),
     'exhaust': ('exhaust', None, None),
     'gun': ('materials/gunsteel', None, None),
-    'pump': ('materials/brass', None, None),
+    'pump': ('materials/casting', None, None),
     'rim': ('cockpit', 'interior', (60, 44, 34)),
     'seat': ('cockpit', 'interior', 'wood'),
     'instrument': ('cockpit', 'fittings', 'instrument'),
@@ -289,18 +289,18 @@ ROLE = {
 }
 
 # The aircraft's own paints, each an even coat with no relief: its colour, its specular colour and gloss, and
-# its roughness, hardness and specularity. A metre of each is four repeats of its picture.
+# its roughness, hardness and specularity. Each picture covers a metre.
 PAINTS = {
     # the steel tube of the struts, the cabane, the undercarriage and the tail's bracing, in grey-green paint
     'tube': ((70, 78, 68), 80, 150, (1.0, 1.5, 2.5)),
     # the aluminium panels about the engine, the nose plate and the radiator's shell, dull grey
-    'cowl': ((92, 95, 94), 62, 120, (1.0, 1.5, 2.0)),
+    'cowl': ((76, 79, 79), 60, 120, (1.0, 1.5, 2.0)),
     # the wheels' cloth covers, doped
     'cover': ((132, 124, 100), 40, 90, (1.0, 1.0, 1.5)),
     # the exhaust's burnt steel
-    'exhaust': ((56, 44, 38), 30, 80, (1.0, 1.0, 1.5)),
+    'exhaust': ((40, 34, 31), 30, 80, (1.0, 1.0, 1.5)),
 }
-PAINT_TILE = 0.25
+PAINT_TILE = 1.0
 
 # Below this height (game z, metres) a wing's face is the lower wing's, and wears the skin `lower`.
 WING_SPLIT = 0.5
@@ -730,9 +730,9 @@ def write_paints(out):
     """The aircraft's own paints: each an even coat, faintly clouded, flat, with a soft sheen."""
     size = 256
     for name, (colour, shine, gloss, finish) in sorted(PAINTS.items()):
-        cloud = noise((size, size), 24, 392 + len(name))
-        rgb = np.array(colour, float)[None, None] * (1 + 0.035 * cloud[..., None])
-        write_material(out, 'aircraft/%s/' % NAME, name, rgb, np.zeros((size, size)), shine * (1 + 0.05 * cloud), gloss,
+        cloud = noise((size, size), 40, 392 + len(name))
+        rgb = np.array(colour, float)[None, None] * (1 + 0.015 * cloud[..., None])
+        write_material(out, 'aircraft/%s/' % NAME, name, rgb, np.zeros((size, size)), shine * (1 + 0.03 * cloud), gloss,
                        finish)
 
 
@@ -827,7 +827,7 @@ def paint(role, p, n, uv, textures):
         # they do not step by the texel (the Halberstadt CL.IV's propeller at the Udvar-Hazy Center)
         ply = np.clip(np.sin(np.pi * across / 0.030) * 0.030 / np.pi / 0.002 + 0.5, 0, 1)[:, None]
         streak = lattice_noise(np.stack([along * 0.1, across * 4.0, across * 0], 1), 0.2, 13)[:, None]
-        base = np.array((104, 64, 36), float) * (1 - ply) + np.array((122, 76, 42), float) * ply
+        base = np.array((80, 50, 30), float) * (1 - ply) + np.array((96, 60, 34), float) * ply
         return base * (0.9 + 0.2 * streak)
     if finish in SWATCHES:
         name, tile = SWATCHES[finish]

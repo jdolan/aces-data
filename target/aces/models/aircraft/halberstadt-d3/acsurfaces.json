@@ -68,13 +68,13 @@
   "fuselage": {
    "classes": {
     "fabric": {
-     "spec_mean": 0.18,
+     "spec_mean": 0.179,
      "texels": 1393187,
      "tilt_mean": 0.8,
      "tilt_p95": 1.61
     },
     "ribbed": {
-     "spec_mean": 0.179,
+     "spec_mean": 0.178,
      "texels": 833527,
      "tilt_mean": 0.78,
      "tilt_p95": 1.6
@@ -87,8 +87,8 @@
     "ribbed": {
      "spec_mean": 0.179,
      "texels": 2243258,
-     "tilt_mean": 9.83,
-     "tilt_p95": 27.79
+     "tilt_mean": 5.22,
+     "tilt_p95": 14.78
     }
    },
    "source": "lower.jpg"
@@ -98,8 +98,8 @@
     "prop": {
      "spec_mean": 0.45,
      "texels": 128408,
-     "tilt_mean": 2.39,
-     "tilt_p95": 8.83
+     "tilt_mean": 2.31,
+     "tilt_p95": 8.5
     }
    },
    "source": "propeller.jpg"
@@ -109,8 +109,8 @@
     "ribbed": {
      "spec_mean": 0.179,
      "texels": 1742112,
-     "tilt_mean": 9.86,
-     "tilt_p95": 27.77
+     "tilt_mean": 5.23,
+     "tilt_p95": 14.77
     }
    },
    "source": "wings.jpg"

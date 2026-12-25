@@ -15,7 +15,9 @@ EXHAUSTS = [dict(at=_obj((0.977, -0.468, 0.541)), mirror=False, length=1.6, spre
 # fleet's grime and oil, which drew the linen in brown streaks like a wood's grain.
 PATCHES = 2
 OIL = 0.3
-GRIME = 0.4
+GRIME = 0.25
+FADE = 0.4
+SCRATCHES = 0.3
 
 SKINS = {
     'wings': dict(classes=from_surfaces()),

@@ -16,6 +16,10 @@ SOURCE = os.path.normpath(os.path.join(HERE, '..', '..', '..', 'src', 'aces', 'a
 # The relief as the engine draws it, the D.IV's (see LIVERIES.md).
 ROUGHNESS = 2.0
 
+# The ribs, at half the fleet's ridge: the Halberstadt CL.II at Krakow and the CL.IV at Dayton, the maker's
+# surviving wings, show their ribs as low, soft swells under taut cloth, not as bands.
+RIBS = 0.5
+
 # The cloth is painted in its colours, so nothing of its paint is relief: no edge of a blotch or a cross
 # stands up, and no mottle of the paint is raised into stucco.
 CLASSES = dict(CLASSES, **{c: dict(CLASSES[c], detail=0.0) for c in ('fabric', 'ribbed')})
@@ -29,11 +33,11 @@ SKINS = {
     # The wings and ailerons, doped linen over ribs: smooth ridges at a spacing guessed (0.30 m), as the
     # D.IV's are, square to the span, mirrored about the centre line.
     'wings': dict(source='wings.jpg', material='aircraft/%s/wings' % AIRCRAFT, parts=[('wings', None, 'ribbed')],
-                  ribs=[ridge(ROUGHNESS, name='wings', objects=r'^wings$', span='z', mirror=True, spacing=0.30,
+                  ribs=[ridge(ROUGHNESS, RIBS, name='wings', objects=r'^wings$', span='z', mirror=True, spacing=0.30,
                               offset=0.0)]),
     # The lower wing, as the upper.
     'lower': dict(source='lower.jpg', material='aircraft/%s/lower' % AIRCRAFT, parts=[('lower', None, 'ribbed')],
-                  ribs=[ridge(ROUGHNESS, name='lower', objects=r'^lower$', span='z', mirror=True, spacing=0.30,
+                  ribs=[ridge(ROUGHNESS, RIBS, name='lower', objects=r'^lower$', span='z', mirror=True, spacing=0.30,
                               offset=0.0)]),
     # The fuselage and the tail. What is not cloth wears a shared wood or metal, or a paint of its own, which
     # the conversion lays (convert.py's ROLE and PAINTS).
