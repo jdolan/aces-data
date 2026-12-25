@@ -40,7 +40,7 @@ BESIDE = {
     'wing-left.obj': ['aileron-left.obj'], 'wing-right.obj': ['aileron-right.obj'],
     'aileron-left.obj': ['wing-left.obj'], 'aileron-right.obj': ['wing-right.obj'],
 }
-SMOOTH = {'albatros-d3.obj': ['coaming', 'exhaust']}
+SMOOTH = {'albatros-d3.obj': ['coaming', 'exhaust'], 'propeller-hub.obj': ['fuse']}     # the last: the spinner
 FLAT, SHARP = 4.0, 62.0         # degrees an outline turns at a corner: less is a straight run, more a true corner
 LEAST = 0.0015                  # metres: a curve that leaves its edge by less is not worth its triangles
 
@@ -158,6 +158,7 @@ def outline(obj, material, axis, beside=()):
     old = len(obj.faces)                                    # the slivers themselves have no outline to round
     for sign in (1.0, -1.0):
         side = []                                           # the faces that look along the axis, on this side
+        level = {}                                          # each one's facing along the axis
         for k, (m, c) in enumerate(obj.faces[:old]):
             if m != A + material:
                 continue
@@ -166,6 +167,7 @@ def outline(obj, material, axis, beside=()):
             area = np.linalg.norm(n)
             if area > 1e-10 and (n / area) @ d * sign > 0.35:
                 side.append(k)
+                level[k] = (n / area) @ d * sign
         count = collections.Counter()
         owner = {}
         seen = set()                                        # the author drew some faces twice
@@ -203,6 +205,10 @@ def outline(obj, material, axis, beside=()):
                     pts.append(0.5 * ((2 * Q[i]) + (-before + Q[j]) * t + (2 * before - 5 * Q[i] + 4 * Q[j] - beyond) * t * t
                                       + (-before + 3 * Q[i] - 3 * Q[j] + beyond) * t ** 3))
                 k, at = owner[(run[i], run[j])]
+                if level[k] < 0.85:
+                    # a thick wing's leading edge curls away from the axis: its rim is no outline, and a flat
+                    # sliver there stood out from the wing as a fin
+                    continue
                 c = obj.faces[k][1]
                 ca, cb, cc = c[at], c[(at + 1) % 3], c[(at + 2) % 3]
                 pa, pb, pc = P[ca[0]], P[cb[0]], P[cc[0]]
@@ -359,8 +365,6 @@ def centre(path):
 
 
 def main():
-    if centre(os.path.join(FOLDER, 'propeller-hub.obj')):
-        print('propeller-hub.obj: moved onto its axis')
     for path in sorted(glob.glob(os.path.join(FOLDER, '*.obj'))):
         name = os.path.basename(path)
         if name not in OUTLINES and name not in SMOOTH:
@@ -380,6 +384,9 @@ def main():
             said.append('%s to %d faces' % (material, subdivide(obj, material)))
         obj.write()
         print('%s: %s' % (name, ', '.join(said)))
+    # after the spinner is smoothed: Loop's subdivision draws an uneven mesh a little to one side
+    if centre(os.path.join(FOLDER, 'propeller-hub.obj')):
+        print('propeller-hub.obj: moved onto its axis')
     # the exhaust, rounded, takes the shared casting: dark, burnt steel
     subprocess.check_call([sys.executable, '-I', '-B', os.path.join(SCRIPTS, 'materials.py'), '--assign',
                            'albatros-d3', A + 'exhaust', 'casting'])

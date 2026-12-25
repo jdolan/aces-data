@@ -112,8 +112,8 @@
     "fabric": {
      "spec_mean": 0.182,
      "texels": 222570,
-     "tilt_mean": 0.88,
-     "tilt_p95": 1.79
+     "tilt_mean": 0.21,
+     "tilt_p95": 0.53
     },
     "metal": {
      "spec_mean": 0.55,
@@ -136,7 +136,7 @@
    },
    "diffuse": {
     "source": "~/Coding/aces-sources/albatros-d3/clean/bare.png",
-    "tint_spread": 0.0206
+    "tint_spread": 0.0104
    },
    "source": "Liveries/basefuses.png"
   },
