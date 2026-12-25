@@ -34,7 +34,7 @@ G.FINISH = dict(G.FINISH, disc=(1.0, 1.0, 1.25))
 X, UP, ACROSS = G.X, G.UP, G.ACROSS
 
 SPRUCE, WOOD_TILE = 'woods/spruce', 1.6     # woods.py's tile, in metres
-PC10 = (71.0, 84.0, 77.0)                   # the fuselage's green, from the clean sheet
+PC10 = (88.0, 76.0, 52.0)                   # the fuselage's olive brown, as pc10.py paints it
 MAHOGANY = (2.1, 1.7, 1.5)                  # the gain on the walnut's red, green and blue
 PLIES = 0.55                                # how much of the plies' contrast is kept: at full they stood as stripes
 
@@ -218,8 +218,8 @@ def main():
             total['struts'] += G.move(path, 'wood1_521515', struts(lambda p: True))
         if name.startswith('propeller'):
             total['airscrew'] += G.move(path, 'wood1_a04040', airscrew)
-        if name.startswith('aileron-'):
-            total['edges'] += edges(path)
+        if name.startswith('aileron-'):     # the ailerons alone: with the wings' walls moved too, acsurfaces finds
+            total['edges'] += edges(path)   # the OBJ's UVs no longer the source's, and stops
         if name == 'wheels.obj':
             total['covers'] += G.move(path, 'camel_side_brown', covers)
             total['tyres'] += G.move(path, 'palette', tyres)

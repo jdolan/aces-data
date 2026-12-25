@@ -200,7 +200,7 @@ LIVERIES['brown'] = {
 
 # <<aero148>>
 D_PLATE, D_RUDDER = serial_marks('D9516')
-PC10 = (66, 82, 66)
+PC10 = (88, 76, 52)                 # olive brown, as aircraft/sopwith-camel/pc10.py paints the linen
 
 
 def triangle(P, N):

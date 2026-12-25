@@ -9,7 +9,9 @@ from shared import FG, from_surfaces, places, grey
 AIRCRAFT = 'sopwith-camel'
 
 globals().update(places(AIRCRAFT, rotary=True))
-PATCHES = 6
+# No repair patches: each is a thin square outline, and one fell inside the fuselage's roundel, which showed
+# through it: it read as a fault, not a repair.
+PATCHES = 0
 
 
 def tiling(cls, **kw):
