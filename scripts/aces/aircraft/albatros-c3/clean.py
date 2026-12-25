@@ -32,7 +32,7 @@ GROUND = 30                     # a texel within this of the sheet's corner colo
 KEEP = 0.33                     # how much of the linen's fine drawing is left: rib lines as faint tapes
 FINE = 9.0                      # texels: what is finer than this is drawing, what is broader a stain
 MARKING = 2500                  # a dark shape of this many texels is a cross
-INK = (34.0, 34.0, 33.0)        # the crosses' and the serial's black
+INK = (14.0, 14.0, 13.0)        # the crosses' and the serial's black
 LETTER = 150                    # and one of this many, with a stroke three texels wide, a letter of the serial
 TAIL = 1750                     # the fin and rudder, which carry the serial, lie below this row of the wings' sheet
 # what is not linen on the wings' sheet: the radiator's tank strips and the old airscrew's wood
