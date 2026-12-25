@@ -36,7 +36,7 @@ OUT = os.path.join(S, 'sva5/up/texture_plain.png')
 SIZE = 2048
 SS = 4                                          # the markings are drawn this many times over, and reduced
 
-AMBER = np.array((150.0, 97.0, 46.0))           # varnished plywood; the viewer's sun lightens it
+AMBER = np.array((142.0, 84.0, 36.0))            # varnished plywood; the viewer's sun lightens it
 ALUMINIUM = np.array((92.0, 94.0, 96.0))
 LINEN = np.array((204.0, 194.0, 166.0))         # clear-doped linen, above and below
 GREEN, WHITE, RED = (30, 124, 70), (224, 218, 200), (196, 36, 40)
