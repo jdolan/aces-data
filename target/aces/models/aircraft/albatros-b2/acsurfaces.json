@@ -1,5 +1,10 @@
 {
  "materials": {
+  "alloy": {
+   "hardness": 1.0,
+   "roughness": 1.0,
+   "specularity": 2.0
+  },
   "alt": {
    "hardness": 2.0,
    "roughness": 2,
