@@ -11,7 +11,7 @@ texel is computed, nothing is drawn from another image.
     other castings  the shared casting; the rods and rocker covers the shared enamel; the pipes the shared copper and
                     brass; the radiator's cores and shell the shared radiator; the wires the shared steel
     exhaust         the ports and pipes on the shared enamel, the stack on the shared casting
-    propeller       the AEG's plies of walnut and ash, repainted at 2048 from each texel's place on the blade
+    propeller       plies of dark walnut, painted at 2048 from each texel's place on the blade (propeller(), its own)
     observer's gun  the AEG's gunjacket, gunstock and the shared gun steel
     cowl            a material of its own, painted sheet metal: its seams, its rows of rivets, in the fuselage's old colour
     tyres, skid     the shared rubber and spruce
@@ -212,10 +212,10 @@ def cowl(faces):
     phi = np.arctan2(pos[..., ACROSS], pos[..., UP])                # 0 on top, +-pi underneath, +-pi/2 each side
     r = np.maximum(np.hypot(pos[..., UP], pos[..., ACROSS]), 0.05)
     broad, mottle = noise((h, w), 40, 2917), noise((h, w), 5.0, 2918)
-    colour = base * (1 + 0.04 * broad + 0.03 * mottle)[..., None]
-    shine = 50 * (1 + 0.08 * broad)
-    gloss = 170.0 + 12 * broad
-    height = 0.2 * mottle
+    colour = base * (1 + 0.02 * broad + 0.008 * mottle)[..., None]      # an even coat: more mottle read as blotches
+    shine = 50 * (1 + 0.03 * broad)
+    gloss = 170.0 + 4 * broad
+    height = 0.05 * mottle
     # rings every 0.45 m from the cowl's rear edge, and four lines along it: over the top, each side, underneath
     ring = np.abs(((x - 2.89 + 0.225) % 0.45) - 0.225)
     line = np.full((h, w), 9.0)
@@ -284,14 +284,32 @@ STRUT_TILE = (0.5, 0.25)        # metres along a strut, and round it, to one rep
 STRUT_PAINT = (74.0, 78.0, 66.0)    # the museum's dull grey-green, far darker than it looks: the sun is strong
 
 
+STRUT_LOZENGE = [(90, 70, 38), (78, 46, 38), (60, 43, 60), (32, 49, 40), (35, 46, 66)]     # lozenge.py's dark set
+
+
 def strut():
-    """A strut's picture: dull olive-grey paint over wood, one smooth coat, the grain along it only a faint relief."""
+    """A strut's picture: wrapped in the printed lozenge cloth, as the museum's are, its dark set, in polygons that
+    repeat with the picture (0.5 m along, 0.25 m round); the weave a faint relief."""
     h, w = 512, 1024
     broad = noise((h, w), 30, 2941)
-    fibres = noise((h, w), (1.2, 40), 2942)             # long along u, a texel or so across: the grain, faint
+    fibres = noise((h, w), (1.2, 40), 2942)
     rings = noise((h, w), (7, 60), 2943)
-    colour = np.array(STRUT_PAINT) * (1 + 0.03 * broad)[..., None]      # one smooth coat: no speckle of grain in it
-    height = 0.2 * fibres + 0.15 * rings
+    rng = np.random.default_rng(2944)
+    along, round_ = STRUT_TILE
+    n = 14
+    px, py = rng.uniform(0, along, n), rng.uniform(0, round_, n)
+    hue = np.arange(n) % len(STRUT_LOZENGE)
+    rng.shuffle(hue)
+    u, v = np.meshgrid((np.arange(w) + 0.5) / w * along, (np.arange(h) + 0.5) / h * round_)
+    best, pick = np.full((h, w), 9.0), np.zeros((h, w), int)
+    for i in range(n):
+        du = np.abs(u - px[i]); du = np.minimum(du, along - du)
+        dv = np.abs(v - py[i]); dv = np.minimum(dv, round_ - dv)
+        d = np.maximum(np.abs(du), np.abs(du) * 0.5 + np.abs(dv) * 0.87)     # six-sided cells, not round ones
+        near = d < best
+        best[near], pick[near] = d[near], hue[i]
+    colour = np.array(STRUT_LOZENGE, float)[pick] * (1 + 0.03 * broad)[..., None]
+    height = 0.12 * fibres + 0.1 * rings
     shine = 46 * (1 + 0.1 * broad)
     write_material(FOLDER, M, 'strut', colour, height, np.dstack((shine,) * 3), 165.0 + 10 * broad, STRUT_FINISH)
 
@@ -435,13 +453,63 @@ def lay_exhaust(places):
     return out
 
 
+PLY = 0.02                                      # the propeller's plies, in metres
+PROPELLER_FINISH = (0.75, 1.25, 3.0)
+
+
+def propeller(paths):
+    """Paints the propeller's texture: each file's faces lie about its hub, the airscrew's axis along x. It is this
+    aircraft's own painter, after the Albatros C.III's, in dark walnut, its plies close in colour: the AEG G.IV's,
+    which it once borrowed, painted it a bright orange."""
+    size = 2048
+    faces = [f for path in paths for f in aeg.faces_of(path, 'propeller')]
+    if not faces:
+        return
+    pos, nrm = aeg.raster(size, [uv for _, uv in faces], [p for p, _ in faces])
+    flat = np.concatenate([p for p, _ in faces])[:, (UP, ACROSS)]
+    blade = np.linalg.svd(flat - flat.mean(0), full_matrices=False)[2][0]      # the blades' line, in the disc
+    along = pos[..., UP] * blade[0] + pos[..., ACROSS] * blade[1]
+    chord = pos[..., ACROSS] * blade[0] - pos[..., UP] * blade[1]
+    radius = np.hypot(pos[..., UP], pos[..., ACROSS])
+    tile = 1024
+    fibres, rings = noise((tile, tile), (3.0, 40), 1941), noise((tile, tile), (5.0, 120), 1942)
+    figure = noise((tile, tile), (25, 90), 1943)
+    at = (np.round(chord / 0.0006).astype(int) % tile, np.round(along / 0.002).astype(int) % tile)
+    fibres, rings, figure = fibres[at], rings[at], figure[at]
+    t = pos[..., X] / PLY + 0.06 * figure
+    k, f = np.floor(t), t - np.floor(t)
+    edge = np.minimum(f, 1 - f)
+    dark, light = np.array((21.0, 13.0, 9.0)), np.array((27.0, 17.0, 11.0))     # walnut, and walnut a shade lighter
+    colour = np.where((k % 2 == 0)[..., None], dark, light) * (1 + 0.07 * rings + 0.03 * fibres + 0.06 * figure)[..., None]
+    colour *= (1 - 0.2 * np.clip(1 - edge / 0.06, 0, 1))[..., None]             # a glue line between the plies
+    shine = 64 * (1 + 0.05 * figure)
+    gloss = 205 + 6 * figure
+    height = 0.05 * fibres + 0.08 * rings
+    # the boss's plates, fore and aft: steel, eight bolts on a circle
+    plate = (radius < 0.098) & (np.abs(nrm[..., X]) > 0.7)
+    cloud = noise((size, size), 30, 1944)
+    colour[plate] = (np.array((34.0, 36.0, 40.0)) * (1 + 0.07 * cloud)[..., None])[plate]
+    shine[plate] = 80
+    gloss[plate] = 190
+    height[plate] = 0
+    for i in range(8):
+        a = (i + 0.5) * np.pi / 4
+        d = np.hypot(pos[..., UP] - 0.068 * np.cos(a), pos[..., ACROSS] - 0.068 * np.sin(a)) / 0.011
+        nut = plate & (d < 1)
+        colour[plate & (d >= 1) & (d < 1.4)] *= 0.55
+        colour[nut] = (64.0, 63.0, 60.0)
+        height[nut] = 3 * (0.4 + aeg.bump(d[nut]))
+    write_material(FOLDER, M, 'propeller', colour, height, np.dstack((shine,) * 3), gloss, PROPELLER_FINISH)
+
+
 def spinner(base):
     """The propeller hub's dome, which is the cowl's nose in paint: the same paint as a plain tile, 0.5 m to a repeat."""
     h = w = 512
     broad, mottle = noise((h, w), 40, 2931), noise((h, w), 5.0, 2932)
-    colour = base * (1 + 0.05 * broad + 0.03 * mottle)[..., None]
-    shine = 50 * (1 + 0.06 * broad)
-    write_material(FOLDER, M, 'spinner', colour, 0.2 * mottle, np.dstack((shine,) * 3), 170.0 + 10 * broad, COWL_FINISH)
+    # a plain coat: its faces are laid flat one by one, so any figure in the tile shows each face's edge
+    colour = base * (1 + 0.006 * mottle)[..., None]
+    shine = np.full((h, w), 50.0)
+    write_material(FOLDER, M, 'spinner', colour, 0.03 * mottle, np.dstack((shine,) * 3), np.full((h, w), 170.0), COWL_FINISH)
 
 
 def main():
@@ -451,7 +519,7 @@ def main():
         paint()
     strut()
     wire()
-    aeg.propeller([p for p in paths if os.path.basename(p).startswith('propeller')])
+    propeller([p for p in paths if os.path.basename(p).startswith('propeller')])
     faces = [f for p in paths if os.path.basename(p) != 'propeller-hub.obj' for f in cowl_faces(p)]
     cowl_uvs = cowl(faces) if faces else None
     total = {}
