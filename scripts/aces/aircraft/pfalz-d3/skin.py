@@ -299,10 +299,10 @@ def paint_wings():
         c *= (1 + 0.015 * cloud[area] + 0.008 * mottle[area] + 0.006 * weave[area])[..., None]
         spacing, offset = RIBS[name.split('-')[0]]
         d = np.abs((np.abs(out) - offset + spacing / 2) % spacing - spacing / 2)
-        z = 1.0 * ridge(d, 0.020)
+        z = 0.65 * ridge(d, 0.020)
         tape = ridge(d, 0.022).astype(np.float32)
         c = c * (1 - 0.5 * tape)[..., None] + TAPE * (0.5 * tape)[..., None]      # a tape over each rib
-        z += 0.4 * seam
+        z += 0.25 * seam
         colour[area], height[area] = c, z
         if name in CROSSES:
             o, a, size = CROSSES[name]
