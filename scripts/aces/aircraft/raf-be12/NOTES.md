@@ -7,7 +7,7 @@ Lewis guns, even khaki and cream fabric with faint ribs, a plain khaki fin, a ho
    unsplit OBJs with `git checkout 08c40344 -- 'target/aces/models/aircraft/raf-be12/*.obj'`.
 2. `python3 -I scripts/aces/aircraft/raf-be12/finishes.py` (moves parts to their materials; a second run says "the
    parts have their materials"). It needs the UNSPLIT OBJs: on split ones it finds nothing to move, and the panels keep
-   the UVs of the fuselage sheet, which a re-laid cowl face has lost.
+   the UVs of the fuselage sheet, which a re-laid cowl face has lost. After it, `acocclusion.py raf-be12` once more.
 3. `python3 -I scripts/aces/aircraft/raf-be12/paint.py` (writes build/aircraft/raf-be12.paint/*.png, git-ignored; it
    reads the shipped OBJs to know which way each texel faces, so it runs after step 2).
 4. `heavy.sh python3 -I scripts/aces/acsurfaces.py build scripts/aces/surfaces/raf-be12.py`
@@ -17,23 +17,28 @@ Lewis guns, even khaki and cream fabric with faint ribs, a plain khaki fin, a ho
 Do NOT let the recipe's DROPS reach finishes.py (it resets them itself), and do not hand-edit cowl/panels/exhaust/
 cover/propeller .mat or textures: finishes.py writes them, the recipe's empty rule leaves them alone.
 
-**Left to do:**
-1. Striped faces about the nose's front grille: not looked at again since the first round.
-2. A blind second look at the whole, then the proving rebuild from convert.sh.
+**Left to do** (none that a player sees at once; from the blind look of 25 Dec):
+1. The dials read as white noise in aircraftfu's cockpit picture: not checked in the game itself.
+2. Weathering still a little cloudy on the fuselage's decking (DIRT is 0.3 in detail/raf-be12.py; lower it further).
+3. The proving rebuild from convert.sh has never been run end to end.
 
 **Fixed, and seen fixed:** the wings' dark bands (they were the rib ridges at the fleet's RIB_LIMIT of 30 degrees:
 `RIB_LIMIT = 16.0` in surfaces/raf-be12.py; a rib set's `scale=` cannot do it); the fin's planks and stain (paint.py
 flattens all of the fin); the upper wing's grey leading edge (paint.py pads the sheet's ground with the nearest paint);
 the cowl's white specks (panels() clips at 1.08); LIFT HERE (EDGE 25 on the fuselage keeps the stencil whole); the
-instrument board (paint.py BOARD, HONEY).
+instrument board (paint.py BOARD, HONEY); the undersides, which read khaki (paint.py CREAM, with a thin dark line a
+rib, and DIRT 0.3); the fuselage roundels' missing white (paint.py roundels()); mustard wheel covers (pale grey);
+barcode stripes on the walls about the wings' edges (finishes.py edge(), lay_edge() lay them on plain fabric); the
+airscrew (finishes.py has its own propeller(), the Albatros C.III's word for word, in DARK_PLY and LIGHT_PLY).
 
 **Dropped:**
 - The decking's UVs are not re-laid: with the fabric evened it no longer smears; what streaks remain are the weathering's.
 - The windscreen's pale blue: the glass is the fleet's own (the S.E.5a's .mat is the same); not this aircraft's to change.
-- Faceted rudder and tailplane tips, and the two-bladed propeller where the B.E.12 wore four blades: the source's shape,
-  and modelling that the polish does not do.
+- Faceted rudder and tailplane tips, the two-bladed propeller where the B.E.12 wore four blades, side exhausts where
+  it had upright stacks, twin Lewis guns: the source's shape, and modelling that the polish does not do.
 - 4096 sheets: at 197 texels a metre nothing reads soft from the distances a player sees it at since the fabric is plain.
-- A second livery: none asked for; Jay's to ask.
+- A white-outlined serial on the fin, a second livery: none asked for; Jay's to ask.
+- Undercarriage legs in light paint (the period photograph) against the replicas' varnish: the varnish stays.
 
 **Tried, and no good:** shared `engine` on the cylinder block (rust camouflage) and `casting` (concrete): `enamel` is
 right. Cowl grey (72,76,78) reads white, (46,49,50) too dark: (60,64,66) stays. New levels in the guns' clean skin

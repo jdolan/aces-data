@@ -12,6 +12,8 @@ PATCHES = 5
 # sky's light does not turn it navy, and three parts in four of it over the guns' own picture, whose drums' ribs,
 # jackets' fins and breeches then show.
 BLUED = (0.15, 0.15, 0.155)
+# Half the fleet's grime: at 0.6 the cream below came out a khaki, and the fabric above in clouds.
+DIRT = 0.3
 
 SKINS = {
     'be12_fuse': dict(classes=from_surfaces(*FG)),
