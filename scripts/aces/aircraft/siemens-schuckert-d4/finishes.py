@@ -357,6 +357,20 @@ def centre(obj, pivot, axis):
     return moved
 
 
+def close(obj):
+    """The upper wing's halves stopped 1 to 1.5 mm short of the centre line on either side, and the slit showed as a
+    black line down the wing: their inner edges' points go onto the line. Their occlusion stays with them; run again,
+    none moves. Returns how many did."""
+    moved = 0
+    for i in {c[0] - 1 for face in obj.groups.get(WINGS, []) for c in face}:
+        x, up, left = obj.p[i]
+        if up > 0.8 and 0 < abs(left) < 0.002:
+            obj.p[i] = np.array((x, up, 0.0))
+            obj.v[i] = ' '.join(['v'] + ['%.5f' % a for a in obj.p[i]] + obj.v[i].split()[4:])
+            moved += 1
+    return moved
+
+
 # --- painting ------------------------------------------------------------------------------------------------------
 def hash_(*a):
     h = np.zeros(np.broadcast(*a).shape, np.int64)
@@ -856,6 +870,7 @@ def main():
         smoothed += one_sheet(objs[name], 1, TAIL_Y, lambda m: m[1] < 0.25)
     lay_propeller(objs['propeller.obj'])
     strays = own_texels(objs)
+    closed = close(objs['siemens-schuckert-d4.obj'])
     boarded = board(objs['siemens-schuckert-d4.obj'])
     capped = cap(objs['siemens-schuckert-d4.obj'])
     smoothed_cowl = sum(smooth(obj, COWL) for obj in objs.values())
@@ -873,6 +888,8 @@ def main():
         print("%d faces of the wings' tops given texels of their own" % strays)
     if centred:
         print('%d round meshes moved onto their axes' % centred)
+    if closed:
+        print("%d points of the wings' inner edges onto the centre line" % closed)
     paint_wings(objs)
     paint_hull(objs)
     paint_propeller(objs)

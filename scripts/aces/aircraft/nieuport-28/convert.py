@@ -331,6 +331,23 @@ def write_mat(out, name, lines):
     open('%s/%s.mat' % (out, name), 'w').write('{\n' + ''.join('\t%s\n' % s for s in lines) + '}\n')
 
 
+# The package painted a seam down the upper wing's centre, where the two halves' charts meet on one column of the
+# sheet: a dark line with a pale one beside it, and a groove. Each of these columns of the 2048 sheet takes the texels
+# of its mirror beyond the seam, in the rows that the upper wing's centre takes.
+SEAM_ROWS = (326, 581)
+SEAM_COLUMNS = {1021: 1020, 1022: 1019, 1023: 1018, 1024: 1029, 1025: 1028, 1026: 1027}
+
+
+def heal(image):
+    """The wings' picture without the seam down its middle."""
+    was = np.array(image)
+    a, k = was.copy(), was.shape[1] // 2048
+    rows = slice(SEAM_ROWS[0] * k, SEAM_ROWS[1] * k)
+    for column, beyond in SEAM_COLUMNS.items():
+        a[rows, column * k:(column + 1) * k] = was[rows, beyond * k:(beyond + 1) * k]
+    return Image.fromarray(a, image.mode)
+
+
 def textures(source, out, tris, size):
     used = collections.defaultdict(list)
     for t in tris:
@@ -345,7 +362,10 @@ def textures(source, out, tris, size):
             diffuse = load('%s/%s' % (source, colour), size, 'RGB')
         else:
             diffuse = Image.fromarray(np.clip(np.asarray(spec, np.float32) * VICKERS_DARKEN + 0.5, 0, 255).astype(np.uint8))
-        normals, tilt = bump_normals(load('%s/%s' % (source, bump), diffuse.size[0], 'RGB'), coverage(used[name], diffuse.size[0]))
+        height = load('%s/%s' % (source, bump), diffuse.size[0], 'RGB')
+        if name == 'wings':
+            diffuse, spec, height = heal(diffuse), heal(spec), heal(height)
+        normals, tilt = bump_normals(height, coverage(used[name], diffuse.size[0]))
         diffuse.save(path + '.png', optimize=True)
         spec.save(path + '_spec.png', optimize=True)
         normals.save(path + '_norm.png', optimize=True)

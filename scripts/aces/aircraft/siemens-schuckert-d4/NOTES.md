@@ -22,6 +22,9 @@ now at 0.74, 0.12 m behind it as on the D.VII and N.28 (`model.cfg`), and the se
 plywood (`cap`). The spinner and cowl are smooth (`smooth`, a 53 degree crease). The eye and seat are hand edits,
 not the script's.
 
+**The slit down the upper wing** (25 Dec) was 3 mm between the halves: `close` in finishes.py puts their inner edges'
+points on the centre line, with their occlusion.
+
 **Left to do, worst first:**
 1. The guns fill the pilot's view, 13 cm from the eye; the board shows at the foot of the view, its middle alone
    between the guns. Looking down shows it; a lower or further-aft eye would put the head back in the headrest.

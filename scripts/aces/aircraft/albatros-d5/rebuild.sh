@@ -4,7 +4,7 @@
 # The plain plywood is painted and upscaled (runup.sh, which skips what exists), its relief and clean skin made
 # (acsurfaces.py), its texels classed and its liveries painted and worn (acdetail.py), and the default's varnish set
 # (varnish.py), and its struts, wheel covers, tyres and exhaust given their materials (finishes.py), its wheels levelled
-# (level_wheels.py) and its wings' lozenge drawn (lozenge.py).
+# (level_wheels.py) and its wings' lozenge drawn (lozenge.py), and the upper wing's centre line cleared (centreline.py).
 set -e
 HERE=$(cd "$(dirname "$0")" && pwd); A=$(cd "$HERE/.." && cd .. && pwd); ROOT=$(cd "$A/../.." && pwd)
 PY=${ACES_PYTHON:-python3}
@@ -23,6 +23,7 @@ $HEAVY $PY -I -B "$A/acsurfaces.py" build "$A/surfaces/albatros-d5.py"
 $PY -I -B "$A/acdetail.py" classes "$A/detail/albatros-d5.py"
 $HEAVY $PY -I -B "$A/acdetail.py" build "$A/detail/albatros-d5.py"
 $PY -I -B "$HERE/varnish.py" "$ROOT/target/aces"
+$PY -I -B "$HERE/centreline.py"
 # last, for tailplane.py and rudder_seam.py change the tail's and the rudder's points
 $PY -I -B "$A/acocclusion.py" albatros-d5
 echo done

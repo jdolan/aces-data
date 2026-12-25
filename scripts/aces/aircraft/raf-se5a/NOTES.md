@@ -18,6 +18,9 @@ safe to run again.
 **Teeth down the decking's spine** were the sheet's mustard beyond the chart, whose edge the spine lies along:
 acbleed.py, in rebuild.sh after the detail build. Photograph f904 has that decking plain PC10.
 
+**Stripes down the headrest fairing** were the same mustard, taken from the edge texels of its spine, which acbleed.py
+counts as the face's own, and carried outward: spine.py, in rebuild.sh after acbleed.py, fills the band past both edges.
+
 **Left to do, worst first:**
 1. Exhaust front is a flat cap; wheel covers are flat discs with a dot hub: geometry.
 2. One livery only (McCudden). Texel density 162 a metre: the skin was not laid out again.

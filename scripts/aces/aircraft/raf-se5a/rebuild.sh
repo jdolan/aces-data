@@ -16,6 +16,7 @@ $PY scripts/aces/acdetail.py build scripts/aces/detail/raf-se5a.py
 # the paint carried past the faces' edges: the decking's spine lies along the edge of its chart, and the sheet's
 # mustard beyond it drew on it as teeth
 $PY scripts/aces/acbleed.py raf-se5a texture
+$PY $A/spine.py
 # the builds overwrite what these painted
 $PY $A/engine_bay.py
 $PY $A/cockpit.py
