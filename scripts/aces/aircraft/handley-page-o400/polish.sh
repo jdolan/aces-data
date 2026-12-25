@@ -1,0 +1,10 @@
+#!/bin/bash
+# Makes the Handley Page O/400 the bomber of 1918 and gives its parts their materials, from the converted model:
+# polish.sh. Run it on the OBJs as convert.sh and acsurfaces.py leave them; run again, it changes nothing.
+set -euo pipefail
+HERE=$(cd "$(dirname "$0")" && pwd)
+PYTHON=${ACES_PYTHON:-python3}
+"$PYTHON" -I -B "$HERE/wartime.py"
+"$PYTHON" -I -B "$HERE/finishes.py"
+"$PYTHON" -I -B "$HERE/wings.py"
+"$PYTHON" -I -B "$HERE/../../acocclusion.py" handley-page-o400 > /dev/null

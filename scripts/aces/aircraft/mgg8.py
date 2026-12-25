@@ -29,6 +29,7 @@ Needs numpy, scipy and Pillow.
 import argparse, collections, importlib.util, io, json, os, struct, sys
 import numpy as np
 from PIL import Image
+from scipy import ndimage
 from scipy.sparse import coo_matrix
 from scipy.sparse.csgraph import connected_components
 
@@ -91,6 +92,12 @@ SKINS = {
 TRAVEL = {'elevator': 25, 'rudder': 25, 'aileron': 18}
 # The source's seams, ribs and lacing, where its normal map tilts, are drawn into the paint this much darker.
 SEAMS = 0.16
+# The source paints a pale tape down each rib, a line a texel or two wide: how much of it is kept, 1 all of it
+# and 0 none. On dark fabric in the sun the whole of it reads as white stripes. A spec's TAPES sets its own; and a
+# spec's SKINS, a skin's atlas where it wants another than SKINS', as dict(wings=dict(size=(4096, 4096), margin=12)).
+TAPES = 1.0
+TAPE_WIDTH = 5              # texels of the source's paint: a pale line narrower than this is a tape
+TAPE_OVER = (10.0, 22.0)    # how much paler than the fabric about it a line is, from none of a tape to all of one
 
 # ---------------------------------------------------------------------------------------------------
 # The source
@@ -208,6 +215,16 @@ def sample(image, uv):
     at = lambda i, j: image[j % h, i % w].astype(float)
     return ((at(x0, y0) * (1 - fx) + at(x0 + 1, y0) * fx) * (1 - fy)
             + (at(x0, y0 + 1) * (1 - fx) + at(x0 + 1, y0 + 1) * fx) * fy)
+
+
+def untaped(image, keep):
+    """A paint with `keep` of its pale tapes: the lines narrower than TAPE_WIDTH that stand TAPE_OVER paler than the
+    fabric about them. The fabric's own edges, fainter, stay as they are."""
+    paint = image.astype(float)
+    fabric = np.dstack([ndimage.grey_opening(paint[..., c], size=TAPE_WIDTH, mode='wrap') for c in range(3)])
+    over = (paint - fabric).mean(-1)
+    tape = np.clip((over - TAPE_OVER[0]) / (TAPE_OVER[1] - TAPE_OVER[0]), 0, 1)[..., None]
+    return paint - (1 - keep) * tape * (paint - fabric)
 
 
 def split(P, N, U, d):
@@ -741,10 +758,13 @@ def main():
     tris = [Tri(keys[i], role[i], ROLE[role[i]][0], P[i], N[i], U[i]) for i in range(len(P))]
 
     # the paint, sampled, its seams drawn in; and the colour of each piece of one colour
+    tapes = getattr(spec, 'TAPES', TAPES)
     paint_of, seams_of = {}, {}
     for m in glb.js['materials']:
         if not m['name'].startswith('Palette'):
             paint_of[m['name']] = glb.image(m['pbrMetallicRoughness']['baseColorTexture']['index'])
+            if tapes != 1.0:
+                paint_of[m['name']] = untaped(paint_of[m['name']], tapes)
             if 'normalTexture' in m:
                 seams_of[m['name']] = glb.image(m['normalTexture']['index'])
     dials = {}
@@ -786,6 +806,7 @@ def main():
     uv = np.zeros((len(tris), 3, 2))
     layout = {}
     for skin, how in SKINS.items():
+        how = dict(how, **getattr(spec, 'SKINS', {}).get(skin, {}))
         idx = [k for k, t in enumerate(tris) if t.material == skin]
         if not idx:
             continue

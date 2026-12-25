@@ -1,8 +1,0 @@
-{
-	diffusemap aircraft/aeg-g4/parabellum
-	roughness 2
-	hardness 1
-	specularity 3.25
-	normalmap aircraft/aeg-g4/parabellum_norm
-	specularmap aircraft/aeg-g4/parabellum_spec
-}

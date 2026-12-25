@@ -29,9 +29,13 @@ if [ "$OUT" != "$DATA" ]; then
     echo "converted into $OUT; the steps after it work on the data's own directory, so they are not run"
     exit 0
 fi
+# the struts, bearers, legs and bomb racks in dark grey paint, in the clean skin
+"$PYTHON" -I "$HERE/$NAME/struts.py"
 "$PYTHON" -I "$Q/scripts/aces/acwheels.py" "$WORK/acwheels" $NAME
 "$PYTHON" -I "$Q/scripts/aces/acround.py" $NAME
 "$PYTHON" -I "$Q/scripts/aces/acbreak.py" "$WORK/acbreak" $NAME
+# the cockpits' rims take leather of their own
+"$PYTHON" -I "$Q/scripts/aces/acleather.py" "$SURFACES"
 "$PYTHON" -I "$Q/scripts/aces/acsurfaces.py" build "$SURFACES"
 "$PYTHON" -I "$Q/scripts/aces/acdetail.py" classes "$DETAIL"
 "$PYTHON" -I "$Q/scripts/aces/acdetail.py" build "$DETAIL"
@@ -39,5 +43,7 @@ fi
 "$PYTHON" -I "$Q/scripts/aces/acsurfaces.py" mats "$SURFACES"
 # the gunners' Parabellums and their posts leave the airframe, to be drawn in their hands
 "$PYTHON" -I "$Q/scripts/aces/acweapon.py" $NAME
+# the engines, propellers and guns take materials of their own, and the shared metals
+"$PYTHON" -I "$HERE/$NAME/metals.py"
 # the ambient occlusion of what ships, last: whatever writes an OBJ again drops it
 "$PYTHON" -I "$Q/scripts/aces/acocclusion.py" $NAME

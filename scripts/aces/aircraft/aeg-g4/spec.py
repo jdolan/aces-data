@@ -31,6 +31,10 @@ PLACES = [
     ('observer gun', lambda c, lo, hi, n: c in ('#2a2e2c', '#5f3a22') and _mid(lo, hi)[2] > 1.7
      and abs(_mid(lo, hi)[1]) < 0.25),
     ('tub', lambda c, lo, hi, n: c == '#121012' and (hi - lo)[0] > 3),          # the cockpits' inside
+    # the bombs on their racks under the lower wing, the markings' black: small boxes, where a marking is flat
+    # and larger (a cross on a wing that slopes is some centimetres deep, so the test is of its shape)
+    ('strut', lambda c, lo, hi, n: c == '#121012' and (hi - lo).max() < 0.7
+     and (hi - lo).min() > 0.3 * (hi - lo).max()),
 ]
 GUNS = [('nose', lambda mid: mid[0] > 2.5), ('rear', lambda mid: mid[0] <= 2.5)]
 
@@ -52,7 +56,13 @@ EYE = (2.55, -0.12, 2.05)
 SEATS = [('the pilot', (2.70, -0.12, 1.28)), ('the nose gunner, standing at his ring', (4.45, 0.0, 1.42)),
          ('the rear gunner, standing at his ring', (1.15, 0.0, 1.37))]
 
-GLASS = (200, 215, 225, 50)     # the windscreen's
+# The windscreen's, as the fleet's screen_glass, and fainter: it is a slab, seen through both its faces.
+GLASS = (211, 209, 228, 18)
+
+# The source's pale rib tapes, kept faint: whole, they read as white stripes on the night's dark fabric.
+TAPES = 0.15
+# The wings, 155 square metres of them, on a larger atlas.
+SKINS = dict(wings=dict(size=(4096, 4096), margin=12))
 
 # The source paints the cockpits' inside the night's black; bare wood and canvas, as they were.
 PAINT = {'tub': '#5c4830'}
