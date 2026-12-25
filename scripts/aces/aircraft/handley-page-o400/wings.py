@@ -158,7 +158,7 @@ def paint():
         along = (station + (xs - x0 + 0.5) * m).astype(np.float32)
         up = ((bottom - ys - 0.5) * m - 0.6).astype(np.float32)
         d = np.abs((up + 0.125) % 0.25 - 0.125)
-        z = 1.9 * ridge(d, 0.021)
+        z = 1.3 * ridge(d, 0.021)
         c = colour[area] * (1 + 0.03 * ridge(d, 0.019))[..., None]
         if name == 'rudder':
             for a, b, rgb in ((-8.20, -7.0, BLUE), (-8.70, -8.20, WHITE), (-9.6, -8.70, RED)):
