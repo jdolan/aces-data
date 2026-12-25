@@ -32,7 +32,7 @@ def textures():
     fine, broad = noise(2.5), noise(28)
     oil = np.clip((noise(20) + 0.3 * noise(8) - 0.6) * 0.6, 0, 1)[..., None]
     colour = STEEL[None, None] * (1 + 0.07 * fine + 0.09 * broad)[..., None]
-    colour = colour * (1 - 0.75 * oil) + OIL[None, None] * 0.75 * oil
+    colour = colour * (1 - 0.35 * oil) + OIL[None, None] * 0.35 * oil      # a stain, not spots
     save = lambda a, name: Image.fromarray(np.clip(a, 0, 255).round().astype(np.uint8)).save(
         os.path.join(FOLDER, name), quality=92)
     save(colour, 'clerget.jpg')

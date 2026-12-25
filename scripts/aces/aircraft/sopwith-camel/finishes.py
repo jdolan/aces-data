@@ -72,6 +72,11 @@ def undercarriage(p):
     return p[:, UP].mean() < -0.5
 
 
+def spar(p):
+    """The centre section's spar across its cutout, among the fuselage's frame: what stands above the cabane."""
+    return p[:, UP].mean() > 1.0
+
+
 def airscrew(places):
     """The airscrew's faces on a sheet of their own: its front on the left half and its back on the right, each as
     seen along the shaft; the boss's rim between them."""
@@ -121,6 +126,7 @@ def main():
             total['struts'] += G.move(path, 'wood1_a97617', struts(lambda p: True))
         if name == 'sopwith-camel.obj':
             total['struts'] += G.move(path, 'wood1', struts(undercarriage))
+            total['struts'] += G.move(path, 'wood1_a97617', struts(spar))
         if name.startswith('rudder'):
             total['struts'] += G.move(path, 'wood1_521515', struts(lambda p: True))
         if name.startswith('propeller'):
