@@ -61,8 +61,14 @@ SIDE = {'rudder': (LEFT + 2 * (int(2.68 * SCALE) + G), ROWS[4], -3.56, 0.28)}   
 RUDDER = (int(1.10 * SCALE), int(1.02 * SCALE))
 
 RIBS = {'upper': (0.278, 0.0), 'lower': (0.278, 0.139), 'tail': (0.22, 0.0)}
-LOZ_TOP = [(36, 54, 80), (40, 74, 70), (62, 52, 76), (98, 80, 50), (42, 60, 42)]     # deep blue, blue-green, dull violet, ochre, dark green
-LOZ_UNDER = [(60, 80, 108), (68, 100, 94), (88, 76, 100), (126, 106, 72), (68, 90, 66)]
+def muted(colours, by=(0.8, 0.8, 0.8, 0.55, 0.8)):
+    """The colours with a part of their saturation taken away, the ochre most: printed dyes under a strong sun."""
+    return [tuple(round(sum(c) / 3 + k * (v - sum(c) / 3)) for v in c) for c, k in zip(colours, by)]
+
+
+# deep blue, blue-green, dull violet, ochre, dark green
+LOZ_TOP = muted([(36, 54, 80), (40, 74, 70), (62, 52, 76), (88, 74, 50), (42, 60, 42)])
+LOZ_UNDER = muted([(60, 80, 108), (68, 100, 94), (88, 76, 100), (114, 98, 70), (68, 90, 66)])
 CELL = 0.19                                      # the printed polygons' size, in metres: irregular, 15 to 25 cm
 BOLT = 1.35                                      # the width of a bolt of the fabric, which is laid with its joins
 TAPE = np.array((50, 66, 92), np.float32)                  # the tapes, in a plain mid blue
@@ -299,9 +305,9 @@ def paint_wings():
         c *= (1 + 0.015 * cloud[area] + 0.008 * mottle[area] + 0.006 * weave[area])[..., None]
         spacing, offset = RIBS[name.split('-')[0]]
         d = np.abs((np.abs(out) - offset + spacing / 2) % spacing - spacing / 2)
-        z = 0.65 * ridge(d, 0.020)
+        z = 0.3 * ridge(d, 0.020)
         tape = ridge(d, 0.022).astype(np.float32)
-        c = c * (1 - 0.5 * tape)[..., None] + TAPE * (0.5 * tape)[..., None]      # a tape over each rib
+        c = c * (1 - 0.10 * tape)[..., None]                               # a tape of the same cloth over each rib: a shade, no pale band
         z += 0.25 * seam
         colour[area], height[area] = c, z
         if name in CROSSES:
@@ -317,12 +323,13 @@ def paint_wings():
     up = (base + (top + RUDDER[1] - ys - 0.5) * m).astype(np.float32)
     c = np.array((206, 204, 194), np.float32)[None, None] * (1 + 0.015 * cloud[area] + 0.006 * mottle[area])[..., None]
     d = np.abs((up + 0.11) % 0.22 - 0.11)
-    z = 0.9 * ridge(d, 0.020)
+    z = 0.12 * ridge(d, 0.020)                           # a rudder shows its ribs four times as strongly as a wing
     c = c * (1 - 0.04 * ridge(d, 0.016))[..., None]
     colour[area], height[area] = c, z
+    shine[area], gloss[area] = 5, 50                     # flat and matt: white cloth flashes
     cx, cy = x0 + (RUDDER_CROSS[0] - station) * SCALE, top + RUDDER[1] - (RUDDER_CROSS[1] - base) * SCALE
     stamp(colour, gloss, (cx, cy), RUDDER_CROSS[2], SCALE, edge=WHITE)
-    shine = np.round((shine + 0.8 * cloud) / 2) * 2
+    shine = np.round((shine + 0.4 * cloud) / 2) * 2
     write_material(FOLDER, M, 'wings', colour, height, np.dstack((shine,) * 3), gloss, (8.0, 1.0, 1.25))
 
 
@@ -366,49 +373,68 @@ def hull_crosses(colour, gloss, section):
         stamp(colour, gloss, (cx, cy), HULL_CROSS_SIZE, HSCALE)
 
 
+PLY = 0.02                              # a ply, in metres
+PROP = M + 'propeller'
+PW, PH = 2048, 512                      # the propeller's sheet: its two faces, each a strip along the blades
+PROP_LONG, PROP_WIDE = 2.72, 0.28       # a strip, in metres: tip to tip, and across the chord
+
+
+def prop_place(p, front):
+    """A point of the propeller on its sheet, in texels: along the blades, and across the chord, the face that looks
+    forward in the upper strip and the other in the lower."""
+    return (p[1] + PROP_LONG / 2) / PROP_LONG * PW, ((0 if front else 1) + (p[2] + PROP_WIDE / 2) / PROP_WIDE) * PH / 2
+
+
+def lay_propeller(obj):
+    """Lays the blades out again, along the blade: the source's coordinates smear the wood across them."""
+    faces = obj.groups.get(PROP, [])
+    obj.groups[PROP] = []
+    for face in faces:
+        q = np.array([obj.p[c[0] - 1] for c in face])
+        front = obj.facing(face)[0] >= 0
+        put(obj, PROP, face, [prop_place(v, front) for v in q], (PW, PH))
+
+
 def paint_propeller():
     """The propeller in laminated wood, walnut and ash plies in a warm brown, with a steel boss: the AEG's method, from
-    where each texel lies on the model, in the colours of a varnished airscrew in the sun."""
-    size = 2048
-    path = os.path.join(FOLDER, 'propeller.obj')
+    where each texel lies on the model. The plies lie across the shaft, so they show as contours on the twisted faces."""
     aeg.M = M
-    faces = aeg.faces_of(path, 'propeller')
+    faces = aeg.faces_of(os.path.join(FOLDER, 'propeller.obj'), 'propeller')
     if not faces:
         return
-    pos, nrm = aeg.raster(size, [uv for _, uv in faces], [p for p, _ in faces])
+    # the AEG's raster is square: lay the sheet in the bottom quarter of one, and cut it out
+    pos, nrm = aeg.raster(PW, [uv * (1, PH / PW) for _, uv in faces], [p for p, _ in faces])
+    pos, nrm = pos[PW - PH:], nrm[PW - PH:]
     X, UP, ACROSS = aeg.X, aeg.UP, aeg.ACROSS
-    flat = np.concatenate([p for p, _ in faces])[:, (UP, ACROSS)]
-    blade = np.linalg.svd(flat - flat.mean(0), full_matrices=False)[2][0]
-    along = pos[..., UP] * blade[0] + pos[..., ACROSS] * blade[1]
-    chord = pos[..., ACROSS] * blade[0] - pos[..., UP] * blade[1]
-    radius = np.hypot(pos[..., UP], pos[..., ACROSS])
+    along, chord = pos[..., UP], pos[..., ACROSS]
+    radius = np.hypot(along, chord)
     tile = 1024
     fibres, rings = noise((tile, tile), (3.0, 40), 1941), noise((tile, tile), (5.0, 120), 1942)
     figure = noise((tile, tile), (25, 90), 1943)
     at = (np.round(chord / 0.0006).astype(int) % tile, np.round(along / 0.002).astype(int) % tile)
     fibres, rings, figure = fibres[at], rings[at], figure[at]
-    tt = pos[..., X] / aeg.PLY + 0.06 * figure
+    tt = pos[..., X] / PLY + 0.06 * figure
     kk, f = np.floor(tt), tt - np.floor(tt)
     edge = np.minimum(f, 1 - f)
-    walnut, ash = np.array((96.0, 60.0, 32.0)), np.array((124.0, 82.0, 44.0))
+    walnut, ash = np.array((70.0, 42.0, 24.0)), np.array((104.0, 68.0, 36.0))
     colour = np.where((kk % 2 == 0)[..., None], walnut, ash) * (1 + 0.07 * rings + 0.03 * fibres + 0.06 * figure)[..., None]
     colour *= (1 - 0.2 * np.clip(1 - edge / 0.06, 0, 1))[..., None]
-    shine = 20 * (1 + 0.05 * figure)
-    gloss = 190 + 6 * figure
-    height = 0.05 * fibres + 0.08 * rings
+    shine = 16 * (1 + 0.05 * figure)
+    gloss = 150 + 6 * figure
+    height = 0.04 * fibres + 0.06 * rings
     plate = (radius < 0.098) & (np.abs(nrm[..., X]) > 0.7)
-    cloud = noise((size, size), 30, 1944)
+    cloud = noise((PH, PW), 30, 1944)
     colour[plate] = (np.array((46.0, 48.0, 52.0)) * (1 + 0.07 * cloud)[..., None])[plate]
-    shine[plate], gloss[plate], height[plate] = 40, 140, 0
+    shine[plate], gloss[plate], height[plate] = 24, 120, 0
     for i in range(8):
         a = (i + 0.5) * np.pi / 4
-        d = np.hypot(pos[..., UP] - 0.068 * np.cos(a), pos[..., ACROSS] - 0.068 * np.sin(a)) / 0.011
+        d = np.hypot(along - 0.068 * np.cos(a), chord - 0.068 * np.sin(a)) / 0.011
         nut = plate & (d < 1)
         colour[plate & (d >= 1) & (d < 1.4)] *= 0.55
         colour[nut] = (78.0, 77.0, 74.0)
         height[nut] = 3 * (0.4 + aeg.bump(d[nut]))
     colour[plate & (radius < 0.028)] = (28.0, 28.0, 29.0)
-    write_material(FOLDER, M, 'propeller', colour, height, np.dstack((shine,) * 3), gloss, (4.0, 1.0, 1.5))
+    write_material(FOLDER, M, 'propeller', colour, height, np.dstack((shine,) * 3), gloss, (3.0, 1.0, 1.5))
     if os.path.exists(os.path.join(FOLDER, 'propeller.png')):
         os.remove(os.path.join(FOLDER, 'propeller.png'))       # the old cut-out picture, which the new one replaces
 
@@ -451,6 +477,8 @@ def main():
     said = []
     for name, obj in objs.items():
         moved = lay_out(obj, name, section)
+        if name == 'propeller.obj':
+            lay_propeller(obj)
         obj.groups = {k: v for k, v in obj.groups.items() if v}
         obj.write()
         if moved:
