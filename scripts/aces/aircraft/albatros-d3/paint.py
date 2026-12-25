@@ -40,7 +40,7 @@ N = 2048
 # finishes.py), which its session matched to the Smithsonian's and the Vintage Aviator's machines.
 PLYWOOD = (142, 93, 43)         # the median of the varnished plywood
 GREYGREEN = (78, 88, 74)        # the paint of the nose's metal, the spinner and the fairings
-LINEN = (206, 197, 172)         # clear-doped linen, the plain machine's rudder
+LINEN = (226, 217, 194)         # clear-doped linen, the plain machine's rudder: a warm white, as the replica's
 BLUE = (150, 186, 200)          # the undersides' pale blue, a little deeper than the author's, which glares
 BLACK, WHITE = (30, 29, 28), (232, 230, 222)
 # The factory's upper colours of 1917, which the author painted an orange brown on the wings and a darker one on the
@@ -292,6 +292,14 @@ def fuse_sheet(name, base, bare, hole, M, spec, plain=False, crossless=False):
     tint = np.array(PLYWOOD, np.float32) / np.median(base[wood_of(base, M['fuselage'])], axis=0)
     w = soft(wood & same, 1.2)[..., None]
     out = out * (1 - w) + np.clip(out * tint, 0, 255) * w
+    # the fin, of the fuselage's own wood: the author's is darker and streaked, and the two are one plywood. Each
+    # side takes a whole clean panel of the fuselage's side, tinted as the fuselage is
+    fins, n = ndimage.label(M['fin'])
+    for k, sl in enumerate(ndimage.find_objects(fins)):
+        h, wide = sl[0].stop - sl[0].start, sl[1].stop - sl[1].start
+        panel = np.clip(base[PANEL[1]:PANEL[1] + h, PANEL[0]:PANEL[0] + wide] * tint, 0, 255)
+        f = soft((fins[sl] == k + 1) & same[sl] & (wood[sl] | hole[sl]), 1.5)[..., None]
+        out[sl] = out[sl] * (1 - f) + panel * f
     # the metal, in grey-green
     m = soft(metal & same, 1.0)[..., None]
     out = out * (1 - m) + greygreen(base, metal) * m
@@ -304,9 +312,8 @@ def fuse_sheet(name, base, bare, hole, M, spec, plain=False, crossless=False):
     out[tail & (X >= 1524)] = BLUE
     rudder = grow(M['rudder'], 30) & ~M['fin'] & ~M['fuselage'] & (X > 1500) & (Y > 240) & (Y < 1012)
     if spec.get('fin'):
-        # a fin painted over, the serial showing through the paint: one even coat
-        fin = grow(M['fin'], 4) & ~grow(M['rudder'], 2)
-        out = flatten(out, fin, ~marks_of(sheet, fittings=False) & (lum(sheet) > 150) & M['fin'], 1)
+        # a fin painted over with the rudder's paint, the serial showing through it: one even coat for both
+        rudder = rudder | grow(M['fin'], 4)
     if spec['rudder']:
         out = flatten(out, rudder, ~marks_of(sheet) & (lum(sheet) > 120) & M['rudder'], 1)
         if spec['rudder'] == 'linen':

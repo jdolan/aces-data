@@ -158,6 +158,7 @@ def outline(obj, material, axis, beside=()):
     old = len(obj.faces)                                    # the slivers themselves have no outline to round
     for sign in (1.0, -1.0):
         side = []                                           # the faces that look along the axis, on this side
+        level = {}                                          # each one's facing along the axis
         for k, (m, c) in enumerate(obj.faces[:old]):
             if m != A + material:
                 continue
@@ -166,6 +167,7 @@ def outline(obj, material, axis, beside=()):
             area = np.linalg.norm(n)
             if area > 1e-10 and (n / area) @ d * sign > 0.35:
                 side.append(k)
+                level[k] = (n / area) @ d * sign
         count = collections.Counter()
         owner = {}
         seen = set()                                        # the author drew some faces twice
@@ -203,6 +205,10 @@ def outline(obj, material, axis, beside=()):
                     pts.append(0.5 * ((2 * Q[i]) + (-before + Q[j]) * t + (2 * before - 5 * Q[i] + 4 * Q[j] - beyond) * t * t
                                       + (-before + 3 * Q[i] - 3 * Q[j] + beyond) * t ** 3))
                 k, at = owner[(run[i], run[j])]
+                if level[k] < 0.85:
+                    # a thick wing's leading edge curls away from the axis: its rim is no outline, and a flat
+                    # sliver there stood out from the wing as a fin
+                    continue
                 c = obj.faces[k][1]
                 ca, cb, cc = c[at], c[(at + 1) % 3], c[(at + 2) % 3]
                 pa, pb, pc = P[ca[0]], P[cb[0]], P[cc[0]]
