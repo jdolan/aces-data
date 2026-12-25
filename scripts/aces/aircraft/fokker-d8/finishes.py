@@ -9,11 +9,18 @@ fokker-d8/atlas.json), so a face's part is read from the band its texture coordi
     tyre       to the shared rubber
     fittings   horns, steps, cables and turnbuckles, to the shared cast metal, which reads as grey steel
 
+The rotary engine and the propeller's boss plate wore `iron` and `alloy`, each one flat colour, the plate near
+white: both go to the shared cast metal too, and their own files go.
+
 What is left on the skin is the cowl, the decking, the axle's wing, the wheel covers and the cockpit's lining.
 Each moved face is mapped across itself at its tile's size, as materials.py --assign does. Run again it moves
-nothing. Run with Python's -I; needs numpy, scipy and Pillow.
+nothing.
+
+It also paints the propeller afresh, by each texel's place on the blade, with the AEG G.IV's function: plies
+through the blade's depth, dark walnut and ash, and a steel plate on the boss. The conversion's had its plies
+across each of the many small charts the blades are cut into, which read as a zebra's stripes. Run with Python's -I; needs numpy, scipy and Pillow.
 """
-import glob, json, os, sys
+import glob, importlib.util, json, os, sys
 import numpy as np
 from PIL import Image
 from scipy import ndimage
@@ -40,6 +47,10 @@ MOVES = {
 # The tubes' paint: the olive that the conversion gave them, the cowl's. A coat on steel tube, satin.
 OLIVE = (74, 84, 52)
 FINISH = dict(roughness=1, hardness=1.5, specularity=3)
+# The propeller's roughness, and the hardness and specularity that Jay saved for it.
+PROPELLER = (1.0, 1.0, 3.25)
+# the conversion's materials of one colour, which the shared cast metal replaces
+FLAT = ('iron', 'alloy')
 
 
 def paint():
@@ -63,6 +74,23 @@ def paint():
         f.write('{\n\tdiffusemap %s\n\troughness %g\n\thardness %g\n\tspecularity %g\n\tnormalmap %s_norm\n'
                 '\tspecularmap %s_spec\n}\n' % (TUBE, FINISH['roughness'], FINISH['hardness'],
                                                  FINISH['specularity'], TUBE, TUBE))
+
+
+def propeller():
+    """The propeller's picture and maps, by the AEG's function, on this aircraft's own files."""
+    spec = importlib.util.spec_from_file_location('aeg_metals', os.path.join(HERE, '..', 'aeg-g4', 'metals.py'))
+    aeg = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(aeg)
+    aeg.FOLDER, aeg.M = FOLDER, 'aircraft/%s/' % AIRCRAFT
+    aeg.PLY = 0.03                                   # seven plies through a boss 22 cm deep
+    aeg.FINISH = dict(aeg.FINISH, propeller=PROPELLER)
+    aeg.propeller([os.path.join(FOLDER, 'propeller.obj'), os.path.join(FOLDER, 'propeller-hub.obj')])
+    # No relief: the blades' charts are slivers, across which the grain's slopes broke the varnish's highlight
+    # into pale flecks along each blade.
+    flat = np.zeros((16, 16, 3), np.uint8)
+    flat[:] = (128, 128, 255)
+    size = Image.open(os.path.join(FOLDER, 'propeller.jpg')).size
+    Image.fromarray(flat, 'RGB').resize(size).save(os.path.join(FOLDER, 'propeller_norm.jpg'), quality=92)
 
 
 def band(uv):
@@ -105,10 +133,15 @@ def move(path):
 
 def main():
     paint()
+    propeller()
     for path in sorted(glob.glob(os.path.join(FOLDER, '*.obj'))):
         n = move(path)
         if n:
             print('%s: %d faces off the skin' % (os.path.basename(path), n))
+    for name in FLAT:
+        materials.assign(AIRCRAFT, 'aircraft/%s/%s' % (AIRCRAFT, name), 'casting')
+        for file in glob.glob(os.path.join(FOLDER, name + '.*')) + glob.glob(os.path.join(FOLDER, name + '_*')):
+            os.remove(file)
 
 
 if __name__ == '__main__':

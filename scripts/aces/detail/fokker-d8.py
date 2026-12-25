@@ -14,10 +14,6 @@ OIL = 0.4
 GRIME = 0.5
 
 
-def plain(cls):
-    return dict(classes=[cls], positional=False, plain=True)
-
-
 SKINS = {
     # painted plywood, which chips and scratches little, and the pilot sees it close
     'wings': dict(classes=from_surfaces(plywood='paint'), wear=0.1, scratches=0.3),
@@ -27,7 +23,4 @@ SKINS = {
     'fuselage': dict(classes=from_surfaces(strut='paint'), wear=0.0, scratches=0.2, grime=0.5, relief=0.3),
     'fabric': dict(classes=from_surfaces()),
     'tail': dict(classes=from_surfaces()),
-    'propeller': dict(classes=from_surfaces()),
-    'iron': plain('iron'),
-    'alloy': plain('aluminium'),
 }
