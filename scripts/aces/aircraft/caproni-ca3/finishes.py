@@ -351,7 +351,8 @@ def main():
             continue
         obj = Obj(path)
         moved = split(obj, at) + split_interior(obj)
-        smooth(obj)                     # the booms are the wings' parts
+        if moved:                       # once, as its faces leave the old sheet: the booms are the wings' parts
+            smooth(obj)
         obj.groups = collections.OrderedDict((k, v) for k, v in obj.groups.items() if v)
         obj.write()
         if moved:
