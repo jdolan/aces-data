@@ -266,8 +266,9 @@ def main():
     retube(paths)
     tube()
     cowl()
-    aeg.propeller([os.path.join(FOLDER, 'propeller.obj')])
-    varnish()
+    if not os.path.exists(os.path.join(FOLDER, 'propeller.jpg')):   # the AEG's painter has changed its woods since:
+        aeg.propeller([os.path.join(FOLDER, 'propeller.obj')])      # the golden airscrew on main is left as it is
+        varnish()
     if not any(ENGINE in open(p).read() for p in paths):                    # the engine's sheet, which nothing wears
         for file in glob.glob(os.path.join(FOLDER, 'rhone9c*')):
             os.remove(file)

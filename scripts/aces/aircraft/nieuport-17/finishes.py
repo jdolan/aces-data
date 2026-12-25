@@ -13,13 +13,13 @@ cloth, the struts as orange planks, the tyres as mustard, the fittings as white 
 - the wires: the shared gun steel;
 - the fittings, horns, pulleys, axle and the tailplane's braces: the shared casting, a dark grey that takes the
   light as steel does;
-- the tail skid and its fin: the shared spruce;
+- the tail skid and its fin: strut's plain wood, between two of its tapes;
 - the Le Rhone: its sheet was swatches of flat colour, a few texels to a part, which the weathering blotched: its
   crankcase, pushrods and plates, the pale swatch, on the casting's grey; its cylinders, the dark ones, on the shared
   engine metal; its induction pipes, the orange ones, on the shared copper;
 - the rudder's port side: texels of its own, so that a serial reads rightly from each side;
-- the propeller: propeller, a picture from where each texel is on the blade (aircraft/aeg-g4/metals.py), in a
-  lighter varnish.
+- the propeller: propeller, a picture from where each texel is on the blade, painted here: two red-brown woods
+  by turns, and a steel plate with its bolts on the boss.
 
     finishes.py
 
@@ -51,6 +51,9 @@ IRON, COPPER = 'materials/engine', 'materials/copper'
 AXIS = 0.119                                    # the engine's axis, above the OBJ's origin
 BULKHEAD = 2.40                                 # the cowling is the fuselage ahead of this
 SHEET = 0.5                                     # metres to one repeat of the cowl's sheet
+RIVETS, RIVET_ROW = (2.445, 2.775), 16          # the cowl's rows of rivets, in metres along it, and rivets to a repeat
+AROUND = 6                                      # the sheet's repeats about the cowl: whole, so that the rivets meet
+PLAIN_SHEET = (0.25, 0.45)                      # the sheet between the rows, for the faces that look ahead
 COVER = 0.21                                    # a cover's faces have a corner within this of the axle; the tyre's none
 # The aluminium paint, as the skins' fabric is painted (clean.py's DOPE), and the bare sheet of the cowling.
 DOPE = (150.0, 152.0, 150.0)
@@ -58,7 +61,13 @@ DOPE = (150.0, 152.0, 150.0)
 # sheen and no mirror: a satin aluminium, a little darker than the dope, and a broad, weak highlight.
 BARE = (116.0, 118.0, 120.0)
 # roughness, hardness, specularity
-FINISH = {'cowl': (0.5, 1.25, 1.5), 'dope': (1.0, 1.0, 1.5)}
+FINISH = {'propeller': (0.75, 1.25, 3.0), 'cowl': (0.5, 1.25, 1.5), 'dope': (1.0, 1.0, 1.5), 'strut': (0.75, 1.25, 2.0)}
+# The interplane struts: spruce under a honey varnish, bound with four bands of pale tape a leg.
+HONEY, TAPED = (188.0, 132.0, 58.0), (150.0, 154.0, 158.0)
+TAPES, TAPE = (0.20, 0.40, 0.62, 0.82), 0.035   # where the bands lie up a leg, foot to head, and how wide they are
+SHOE, HEAD = 0.05, 0.965                        # the aluminium shoe ends here, and the head's fitting begins here
+PLAIN = (0.66, 0.80)                            # the picture's plain wood between two tapes, for the skid and sticks
+GIRTH = 0.25                                    # metres across the grain to one repeat of the picture
 
 
 def kind(name, source, n, lo, hi):
@@ -104,12 +113,14 @@ def lay_cowl(places):
     out = []
     for p in places:
         if abs(aeg.facing(p)[X]) > 0.7:
-            out.append(('cowl', [(q[UP] / SHEET, q[ACROSS] / SHEET) for q in p]))
+            # on the sheet between its rows of rivets, which would cross these faces as lines
+            out.append(('cowl', [(PLAIN_SHEET[0] + (PLAIN_SHEET[1] - PLAIN_SHEET[0]) * (q[UP] / SHEET % 1),
+                                  q[ACROSS] / SHEET) for q in p]))
             continue
         phi = np.arctan2(p[:, ACROSS], p[:, UP] - AXIS)
         if np.ptp(phi) > np.pi:
             phi[phi < 0] += 2 * np.pi
-        out.append(('cowl', list(zip(p[:, X] / SHEET, phi * 0.5 / SHEET))))
+        out.append(('cowl', list(zip(p[:, X] / SHEET, phi * AROUND / (2 * np.pi)))))
     return out
 
 
@@ -169,21 +180,52 @@ def lay_propeller(places, uvs):
     return [('propeller', list(map(tuple, 0.02 + 0.96 * (one - low) / span))) for one in uvs]
 
 
+def lay_wood(places):
+    """The struts, the centre section's sticks and the skid, on the varnished wood's picture, whose grain runs up it.
+    An interplane strut's legs are laid by height, foot to head, so that its tapes and its shoe fall where the
+    picture has them; a smaller piece along its length, on the picture's plain wood between two tapes."""
+    out = [None] * len(places)
+    for part in aeg.pieces(places):
+        points = np.concatenate([places[i] for i in part])
+        lo, size = points.min(0), np.ptp(points, axis=0)
+        strut = size[UP] > 1.0
+        along = UP if strut else int(np.argmax(size))
+        for i in part:
+            p = places[i]
+            t = (p[:, along] - lo[along]) / size[along]
+            v = t if strut else PLAIN[0] + (PLAIN[1] - PLAIN[0]) * t
+            n = np.abs(aeg.facing(p))
+            n[along] = 0
+            across = [k for k in (X, UP, ACROSS) if k != along and k != int(np.argmax(n))][0]
+            out[i] = ('strut', list(zip(p[:, across] / GIRTH, v)))
+    return out
+
+
 LAY = {'hull': lay_hull, 'wheel': lay_wheel,
-       'wood': lambda q: aeg.lay_tile(q, SPRUCE), 'paint': lambda q: aeg.lay_tile(q, 'dope', 0.25),
+       'wood': lay_wood, 'paint': lambda q: aeg.lay_tile(q, 'dope', 0.25),
        'wire': lambda q: aeg.lay_tile(q, BLUED), 'metal': lambda q: aeg.lay_tile(q, CAST)}
 
 
 # ---- the pictures
 
 def cowl():
-    """Bare aluminium sheet, half a metre square: no relief, so that a face's own mapping turns no slope (the
-    Caudron's lesson), a faint clouding and a fainter streak about the nose."""
+    """Bare aluminium sheet, half a metre square, which the cowling's length crosses once: a faint clouding and a
+    fainter streak about the nose, and a row of rivets about its rear edge and another behind its lip, as the
+    Brussels machine's has (photos/nieuport-17/brussels-rmm.jpg). No other relief, so that a face's own mapping
+    turns no slope (the Caudron's lesson)."""
     size = 512
     broad, streak = noise((size, size), 90, 1916), noise((size, size), (2.5, 160), 1917)
     tone = 1 + 0.035 * broad + 0.012 * streak
+    yy, xx = np.mgrid[0:size, 0:size]
+    head = np.zeros((size, size))
+    for at in RIVETS:
+        column = (at / SHEET % 1) * size
+        for k in range(RIVET_ROW):
+            d = np.hypot(xx - column, (yy - (k + 0.5) * size / RIVET_ROW + size / 2) % size - size / 2)
+            head = np.maximum(head, np.clip(1.5 - d / 2.2, 0, 1))
+    tone = tone * (1 - 0.16 * head)
     shine = np.clip(78 * (1 + 0.05 * broad + 0.03 * streak), 20, 235)
-    write_material(FOLDER, M, 'cowl', np.array(BARE) * tone[..., None], np.zeros((size, size)),
+    write_material(FOLDER, M, 'cowl', np.array(BARE) * tone[..., None], 1.2 * head,
                    np.dstack((shine, shine, shine * 1.02)), 150 + 8 * streak, FINISH['cowl'])
 
 
@@ -196,17 +238,86 @@ def dope():
                    np.full((size, size, 3), 46.0), 110 + 6 * broad, FINISH['dope'])
 
 
-def varnish():
-    """The propeller's wood, lighter: aeg.propeller() paints the AEG's dark walnut and ash. The boss's steel is
-    left."""
-    path = os.path.join(FOLDER, 'propeller.jpg')
-    a = np.asarray(Image.open(path).convert('RGB'), float)
-    wood = (a[..., 0] > 1.25 * a[..., 2])[..., None]
-    Image.fromarray(np.clip(np.where(wood, a * VARNISH, a), 0, 255).astype(np.uint8)).save(path, quality=92)
+def strut():
+    """The interplane struts' wood, foot to head up the picture: a honey varnish, four bands of pale grey tape about
+    each leg, an aluminium shoe at the foot and a steel fitting at the head, as the Brussels and the Zhukovsky
+    machines have them (photos/nieuport-17/brussels-rmm.jpg). The grain runs up it; across, it repeats."""
+    h, w = 1024, 128
+    grain, fine, broad = noise((h, w), (60, 1.2), 1920), noise((h, w), (25, 0.6), 1921), noise((h, w), 40, 1922)
+    wood = np.array(HONEY) * (1 + 0.07 * grain + 0.04 * fine + 0.03 * broad)[..., None]
+    t = 1 - (np.arange(h) + 0.5) / h                                    # the foot is the picture's last row
+    tape = np.zeros(h)
+    for at in TAPES:
+        tape = np.maximum(tape, np.clip((TAPE / 2 - np.abs(t - at)) / 0.003 + 0.5, 0, 1))
+    metal = np.clip((SHOE - t) / 0.003 + 0.5, 0, 1) + np.clip((t - HEAD) / 0.003 + 0.5, 0, 1)
+    colour = wood * (1 - tape[:, None, None]) + np.array(TAPED) * (1 + 0.03 * fine)[..., None] * tape[:, None, None]
+    colour = colour * (1 - metal[:, None, None]) + np.array(BARE) * metal[:, None, None]
+    cloth = (tape * (1 - metal))[:, None]
+    height = 0.25 * grain * (1 - cloth) * (1 - metal[:, None]) + 0.6 * cloth
+    shine = (70 * (1 - cloth) + 30 * cloth) * np.ones((h, w))
+    write_material(FOLDER, M, 'strut', colour, height, np.dstack((shine, shine, shine)),
+                   260 * (1 - cloth) + 40 * cloth + 0 * grain, FINISH['strut'])
 
 
-# a bright orange-brown under a clear varnish, as the Brussels machine's airscrew
-VARNISH = (3.6, 2.7, 1.8)
+def propeller(paths):
+    """Paints the propeller's texture: each file's faces lie about its hub, the airscrew's axis along x. It is this
+    aircraft's own painter (the Albatros C.III's, with other woods): the AEG G.IV's, which it once borrowed, changed
+    its woods, and this airscrew changed with them. Two plies by turns under a clear varnish, a red brown and a
+    lighter one, between the Brussels machine's honey orange and the Zhukovsky replica's red brown
+    (photos/nieuport-17/sources.md), and as main had them."""
+    size = 2048
+    faces = [f for path in paths for f in aeg.faces_of(path, 'propeller')]
+    if not faces:
+        return
+    pos, nrm = aeg.raster(size, [uv for _, uv in faces], [p for p, _ in faces])
+    flat = np.concatenate([p for p, _ in faces])[:, (UP, ACROSS)]
+    blade = np.linalg.svd(flat - flat.mean(0), full_matrices=False)[2][0]      # the blades' line, in the disc
+    along = pos[..., UP] * blade[0] + pos[..., ACROSS] * blade[1]
+    chord = pos[..., ACROSS] * blade[0] - pos[..., UP] * blade[1]
+    radius = np.hypot(pos[..., UP], pos[..., ACROSS])
+
+    # the wood's grain along the blade, from tiles that repeat: 2 mm a texel
+    tile = 1024
+    fibres, rings = noise((tile, tile), (3.0, 40), 1941), noise((tile, tile), (5.0, 120), 1942)
+    figure = noise((tile, tile), (25, 90), 1943)
+    at = (np.round(chord / 0.0006).astype(int) % tile, np.round(along / 0.002).astype(int) % tile)
+    fibres, rings, figure = fibres[at], rings[at], figure[at]
+    # the plies, through the blade: walnut and ash by turns, a glue line between
+    t = pos[..., X] / aeg.PLY + 0.06 * figure
+    k, f = np.floor(t), t - np.floor(t)
+    edge = np.minimum(f, 1 - f)
+    walnut, ash = np.array(WALNUT), np.array(ASH)
+    colour = np.where((k % 2 == 0)[..., None], walnut, ash) * (1 + 0.07 * rings + 0.03 * fibres + 0.06 * figure)[..., None]
+    glue = np.clip(1 - edge / 0.06, 0, 1)
+    colour *= (1 - 0.2 * glue)[..., None]
+    shine = 64 * (1 + 0.05 * figure)
+    gloss = 205 + 6 * figure
+    height = 0.05 * fibres + 0.08 * rings
+    # the boss's plates, fore and aft: steel, eight bolts on a circle
+    plate = (radius < 0.098) & (np.abs(nrm[..., X]) > 0.7)
+    cloud = noise((size, size), 30, 1944)
+    colour[plate] = (np.array((34.0, 36.0, 40.0)) * (1 + 0.07 * cloud)[..., None])[plate]
+    shine[plate] = 80
+    gloss[plate] = 190
+    height[plate] = 0
+    for i in range(8):
+        a = (i + 0.5) * np.pi / 4
+        d = np.hypot(pos[..., UP] - 0.068 * np.cos(a), pos[..., ACROSS] - 0.068 * np.sin(a)) / 0.011
+        nut = plate & (d < 1)
+        colour[plate & (d >= 1) & (d < 1.4)] *= 0.55
+        colour[nut] = (64.0, 63.0, 60.0)
+        height[nut] = 3 * (0.4 + aeg.bump(d[nut]))
+    bore = plate & (radius < 0.028)
+    colour[bore] = (24.0, 24.0, 25.0)
+    shine[bore] = 40
+    ring = plate & (np.abs(radius - 0.094) < 0.003)
+    colour[ring] *= 0.6
+    write_material(FOLDER, M, 'propeller', colour, height, np.dstack((shine,) * 3), gloss, FINISH['propeller'])
+
+
+
+# the propeller's two woods, as they are drawn
+WALNUT, ASH = (97.0, 46.0, 20.0), (130.0, 65.0, 25.0)
 
 
 # ---- moving the faces
@@ -342,8 +453,8 @@ def main():
         total.update(move(path))
     cowl()
     dope()
-    aeg.propeller(PROPELLERS)
-    varnish()
+    strut()
+    propeller(PROPELLERS)
     if not any(ENGINE in open(path).read() for path in glob.glob(os.path.join(FOLDER, '*.obj'))):
         for file in glob.glob(os.path.join(FOLDER, 'rhone*')):              # the engine's sheet, which nothing wears
             os.remove(file)

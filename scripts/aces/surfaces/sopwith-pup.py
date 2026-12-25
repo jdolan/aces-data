@@ -16,8 +16,9 @@ SOURCE = os.path.normpath(os.path.join(HERE, '..', '..', '..', 'src', 'aces', 'a
 ROUGHNESS = 2.0
 
 # The ribs, far fainter than the fleet's 30 degrees: the Shuttleworth Collection's 9917, in the sun
-# (photos/sopwith-pup/shuttleworth-9917-a.jpg and -c.jpg), shows tape lines on its wings and tail and no standing ribs.
-RIB_LIMIT = 10.0
+# (photos/sopwith-pup/shuttleworth-9917-a.jpg and -c.jpg), shows fine lines on its wings and tail and no standing ribs.
+# At 10 degrees each rib's broad ridge still shaded as a dark band across the wing; at 3 the ribs show and no band does.
+RIB_LIMIT = 3.0
 
 CLASSES = dict(CLASSES,
                # the source's painted mottle, raised as relief, read as stucco on the linen: a quarter of it

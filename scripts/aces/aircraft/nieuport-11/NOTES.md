@@ -1,6 +1,6 @@
 # nieuport-11: where its polishing stands, 25 December 2026
 
-**State:** `polish-nieuport-11` at `52a0f64b` (worktree `~/Coding/polish-nieuport-11`), handed over and reported live.
+**State:** `polish-nieuport-11` at `52a0f64b` and the last pass (worktree `~/Coding/polish-nieuport-11`), handed over and reported live.
 Calm three-colour camouflage with soft ribs, engine, gun, propeller, cowl, tubes and tyres on materials of their own,
 a top deck with its own paint, three liveries without the default's ghost number. Pictures:
 `~/Coding/aces-sources/pictures/nieuport-11-52a0f64b/`, before: `nieuport-11-08c40344/`.
@@ -16,15 +16,19 @@ a top deck with its own paint, three liveries without the default's ghost number
 - `panel.jpg` in `target/` and `interior.jpg` in `src/` are dulled in place by `mend_skin.timber`, once.
 
 **Left to do, worst first:**
-1. The Lewis (`nieuport-11.obj`, gunsteel) is a plain dark shape with a blank drum: needs modelled drum ribs and a jacket, or relief in a tile of its own.
-2. Wing and tailplane paint is soft, 227 texels/m against the N.28's 300, camouflage edges blurred along the chord: repaint the patches as crisp shapes on the clean skin (`mend_skin.calm` knows their colours), or a 4096 skin.
-3. The cowl shows facets (`finishes.lay_cowl`): the source's ring is coarse; smooth normals across its faces, or subdivide.
-4. Cockpit: the altimeter stands off the board's right edge (the source places it so), the board's middle fitting is flat black and white; cockpit not re-shot after the deck.
-5. Navarre's band steps where the deck meets the sides: `band()` in `liveries/nieuport-11.py` leans with height; make it constant above the shoulder.
-6. Wheel covers carry bright chipped flecks (acdetail wear on the cover): lower `wear` for that part.
-7. Ribs 31 degrees at the steepest, limit 30: lower the ribbed class's depth a little in `surfaces/nieuport-11.py`.
-8. Small rectangle outlines from the source's art on the wings; 3 rods (the fuselage's edge strips, `baguette`) still on the skin, kept on purpose; copper induction pipes never identified among the engine's pieces.
-9. `grime=0.4` on the skin in `detail/nieuport-11.py` was never proved to be read; `OIL = 0.3` certainly is.
+1. The Lewis (`nieuport-11.obj`, gunsteel) is a plain dark shape with a blank drum: needs modelled drum ribs and a jacket, or a material of its own with a ribbed normal tile (not attempted: the gun shares the gunsteel tile).
+2. Cowl: `smooth_cowl.py` smooths its normals (faces within 50 degrees share them); not confirmed in a close picture, only that nothing got worse. If facets remain, the source's ring is coarse: subdivide it in `finishes.lay_cowl`.
+3. Cockpit: the altimeter stands off the board's right edge (the source places it so), the board's middle fitting is flat black and white; cockpit not re-shot since the deck.
+4. Navarre's band (`band()` in `liveries/nieuport-11.py`) is continuous over the deck in the pictures but leans with height; judged fine, a constant lean above the shoulder would make it exact.
+5. Small rectangle outlines from the source's art on the wings; 3 rods (the fuselage's edge strips, `baguette`) still on the skin, kept on purpose; copper induction pipes never identified among the engine's pieces.
+6. `grime=0.4` on the skin in `detail/nieuport-11.py` was never proved to be read; `OIL = 0.3` and `wear=0.6` certainly are.
+
+**Last pass, 25 Dec (fixed):** camouflage edges crisp (`mend_skin.calm` now classes brown against green by a steep sigmoid);
+RIB_LIMIT 16 (ribs 17 degrees, soft bands in the viewer); wheel-cover flecks fewer (`wear=0.6`); the propeller left as it is
+on main (`finishes.main` paints it only if `propeller.jpg` is missing).
+**A rebuild now:** `acsurfaces.py build` fails its UV check (IoU 0.946 < 0.95) once `deck_uvs.py` has run. Put the OBJs
+from before the deck (`git show 8198b6f9:target/aces/models/aircraft/nieuport-11/nieuport-11.obj`, and `tail.obj`) in place for that one
+step, restore the current ones, then `mend_skin.py`, `acdetail.py classes`, `acdetail.py build ... texture`, `acbleed.py`.
 
 **Tried, and no good:** cowl base at 92 read white, at 48 too dull (now 64, shine 68); shared `materials/casting` on the
 cabane and legs read black; splitting tyre from cover by mean radius saw-toothed (split at a vertex ring, `TYRE = 0.215`);

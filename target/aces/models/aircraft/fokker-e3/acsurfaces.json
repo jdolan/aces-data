@@ -112,19 +112,19 @@
     "fabric": {
      "spec_mean": 0.182,
      "texels": 855275,
-     "tilt_mean": 0.82,
-     "tilt_p95": 1.63
+     "tilt_mean": 0.21,
+     "tilt_p95": 0.43
     },
     "ribbed": {
      "spec_mean": 0.18,
      "texels": 1236962,
-     "tilt_mean": 4.31,
-     "tilt_p95": 11.1
+     "tilt_mean": 4.12,
+     "tilt_p95": 11.02
     }
    },
    "diffuse": {
     "source": "~/Coding/aces-sources/fokker-e3/dl/x/Fokker-Eindecker-EIII/Models/texture.png",
-    "tint_spread": 0.0197
+    "tint_spread": 0.0039
    },
    "source": "texture.png"
   }

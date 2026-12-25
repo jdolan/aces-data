@@ -126,10 +126,10 @@ def carburettor(q):
 
 
 def alloy():
-    """The crankcase's and the radiator's own material: the shared casting's picture far lighter, a dusty aluminium
+    """The crankcase's and the radiator's own material: the shared casting's picture lighter (not so far that the camshaft's cover reads white), a dusty aluminium
     (Vienna's B.II: the side radiators' slats and tanks are pale metal), its maps the shared one's."""
     src = os.path.join(materials.MODELS, 'materials', 'casting.jpg')
-    pale = np.clip(np.asarray(rewood.Image.open(src).convert('RGB')).astype(np.float32) * 2.2, 0, 255).astype(np.uint8)
+    pale = np.clip(np.asarray(rewood.Image.open(src).convert('RGB')).astype(np.float32) * 1.6, 0, 255).astype(np.uint8)
     rewood.Image.fromarray(pale).save(os.path.join(FOLDER, 'alloy.jpg'), quality=95, subsampling=0)
     (r, h, sp), _ = materials.FINISH['casting']
     with open(os.path.join(FOLDER, 'alloy.mat'), 'w') as f:

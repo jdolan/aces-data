@@ -1,0 +1,8 @@
+{
+	diffusemap aircraft/airco-dh2/skid
+	roughness 1.25
+	hardness 1
+	specularity 3.25
+	normalmap woods/spruce_norm
+	specularmap woods/spruce_spec
+}

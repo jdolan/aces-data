@@ -1,9 +1,7 @@
 # nieuport-17: where its polishing stands, 25 December 2026
 
-- **State:** branch `polish-nieuport-17`, worktree `~/Coding/polish-nieuport-17`. Handed over: `f126919a` (merged to main by
-  the Orchestrator), then `52f2cc9c` (second version; I don't know whether it was merged), then `d81c22fe`, which only adds
-  `pieces.py`. Merge `d81c22fe`. It looks like a plain French machine in pale aluminium dope with its parts in their own
-  materials; clearly better than main was, but its fabric reads as woven linen and its struts are too dark.
+- **State:** branch `polish-nieuport-17`; everything to its last commit was handed to the Orchestrator on 25 Dec. A plain
+  French machine in smooth aluminium dope with faint ribs, honey struts bound with tape, and a riveted satin cowl.
 - **Rebuild:** from a clean checkout, `bash scripts/aces/aircraft/nieuport-17/rebuild.sh` (mend.py, finishes.py, clean.py,
   `acsurfaces.py build`, `acdetail.py classes`, `acdetail.py build`, then it restores `screen_glass.mat` and `shade.mat`),
   and after it `python3 -I -B scripts/aces/aircraft/nieuport-17/finishes.py` once more (it writes cowl, dope and propeller
@@ -12,23 +10,27 @@
   longer on a skin, so the new rule finds nothing. First `git checkout 08c40344 -- target/aces/models/aircraft/nieuport-17/*.obj`
   (main before this work), then rebuild. Nobody has yet run the whole rebuild twice and compared the files.
   `pieces.py` lists every connected piece of the skins (box, count, UV, colour); its folder path is written into it.
-- **Left to do**, worst first:
-  1. Fabric reads as grubby woven linen (01, 05); photographs show smooth silver dope (about 190,195,198). Cure: less weave
-     and GRIME in `detail/nieuport-17.py`; the panels ahead of the cockpit (x > 1.55) are class metal but wear the weave.
-  2. Broad dark bands along the wings' ribs (03, 07). Not in the clean diffuse (see below): look in the wings' relief
-     (RIDGE strength 8 in `surfaces/nieuport-17.py`) and in acdetail's shading of it.
-  3. Interplane struts and skid on shared `woods/spruce`, too dark, no tapes. Photographs: honey varnish (215,150,50), four
-     pale grey bands a leg, aluminium foot. Cure: a `strut` material of its own in finishes.py, laid along each leg.
-  4. Rudder: dark horizontal streaks over its colours and stair-stepped band edges (10): the weathering, and `rudder()` in
-     `liveries/nieuport-17.py` cutting the thirds hard at a texel; give it a soft edge.
-  5. Cowl: no rivets at its rim, facets show (05). It has no relief at all; a rivet line in its normal map would do.
-  6. Cockpit: `dentro` wood orange and untouched (14 rods without grain, 2 across, are there); from the seat you see into two
-     open wood-lined boxes in the upper wing (the aileron pulleys' wells): close or darken them.
-  7. Pits along the fuselage's lower edge are fainter, not gone: they are in `FUSO_NML.png` (authored strength now 1.2).
-  8. Rust on the ring behind the crankcase (faces beyond CRANK 0.2 on `materials/engine`); the airscrew's boss shows plies
-     as orange stripes (aeg.propeller's picture, varnished by VARNISH).
+- **Left to do:** one fault. Close to, and from the rear quarter (view 10), the rudder shows faint dark bands across
+  its colours, at the ribs' spacing; from the side (01) it is clean. GRIME 0.06 for 0.15 did not remove them, so they
+  are not the grime's streaks: try the rudder's rib set off (RUDDER_STRENGTH 0, a flat `fuso_norm` over the rudder) and
+  then acdetail's layers one at a time. No blind second look was taken after the last batches (Jay wound the
+  sessions down on 25 Dec); the whole rebuild has not been run twice and compared.
+- **Fixed, 25 Dec**, each seen in a picture: the broad dark bands along the ribs (RIB_LIMIT, now 18: acsurfaces softens
+  every rib set to the limit, so the limit is the only number that thins them; from above they are regular soft lines,
+  as the Fantasy of Flight machine's); the fabric as smooth silver dope (weave a fifth, GRIME 0.06, FADE 0.3,
+  SCRATCHES 0.4); the struts, sticks and skid on `strut`, honey varnish with four tapes and a shoe; the airscrew by a
+  painter of its own in finishes.py, with main's two woods (the AEG's painter, once borrowed, changed its woods); two
+  rows of rivets on the cowl; the liveries' colours about the rudder's rim (its rim is in the `rudder` part, and every
+  livery ends with a `bleed`); the cockpit's wood calmer (clean.py's `cockpit()` writes build/.../DENTRO.png).
+- **Dropped:**
+  - The two open wells in the upper wing, seen from the seat: the type has them, beside the centre section's cutout
+    (photos/nieuport-17/fof-above-rear.jpg shows the same slots), and the model's hold the aileron pulleys.
+  - The cowl's corners in outline: they are the model's shape, and rounding it is modelling. Its shading is smooth.
+  - The panels ahead of the cockpit as darker brushed aluminium: they are class metal, without weave, with their
+    rivets and the access panel's line; a darker sheet would need the skin's texels told apart by place in clean.py.
+  - Rust on the ring behind the crankcase: inside the cowl, in shadow, behind the airscrew.
 - **Tried, and no good:** halving what clean.py keeps of the source's rib lines on the wings (RIBS 0.3 for 0.6) did not
-  change the dark bands. Bare cowl at 104 read stark white, at 60 dark grey with a mirror's highlight; 116 is right.
+  change the dark bands, nor did a rib set's strength: only RIB_LIMIT does. Bare cowl at 104 read stark white, at 60 dark grey with a mirror's highlight; 116 is right.
   Testing a wheel cover by its farthest corner sent the whole wheel to rubber (`.min() < COVER` is right). `marks.side`
   could not tell the rudder's sides apart: they shared texels until `rudder_sides()`.
 - **Decisions that must survive:** the default is plain French (`DEFAULT_LIVERY = 'french'`, N 1831), at the Orchestrator's

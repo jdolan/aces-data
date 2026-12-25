@@ -16,6 +16,10 @@ CLASSES = dict(CLASSES, fabric=dict(CLASSES['fabric'], detail=2.4))
 # turned copies (the pusher engine and the tail gun's rail) in ca3/src, whose UVs are the originals'.
 # Its booms are supports, its nacelle fuselage and avant, its struts montants, and its propellers'
 # hubs bol, painted as their wood. The rev counters' faces take a texture of their own, flat.
+# What a rebuild from convert.sh needs (never run in full: unproved): this recipe describes the source's one sheet, `texture`,
+# which scripts/aces/aircraft/caproni-ca3/polish.sh then splits into the aircraft's own materials and deletes. So: run
+# convert.sh and acsurfaces.py/acdetail.py as the other aircraft do, then polish.sh, and never acsurfaces.py after it. The
+# source model must be at SOURCE, below. Read aircraft/caproni-ca3/NOTES.md first.
 SOURCE = '~/Coding/aces-sources/dl-Caproni-Ca3/x/Caproni-Ca3/Models'
 FILES = [('ca3.ac', 'ca3'), ('Interior/interior.ac', 'interior'), ('../../../../ca3/src/tailrail-aft.ac', 'tailrail'),
          ('Interior/Panel/panel.ac', 'panel'), ('Interior/Seats/seat.ac', 'seat'),
