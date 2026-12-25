@@ -51,6 +51,8 @@ def kind(name, material, faces, lo, hi):
     n = len(faces)
     long = size.max()
     rod = long >= 0.35 and np.sort(size)[1] <= long / 8
+    if name.startswith('aileron'):
+        return None
     if name == 'wheels.obj':
         return RUBBER if n > 1000 else STEEL if n < 100 else None
     if name == 'propeller-hub.obj':
@@ -95,6 +97,21 @@ def kind(name, material, faces, lo, hi):
 
 BOXED = (ALUMINIUM, CASTING)
 
+# The cowling's rear edge: forward of this, the fuselage's shell is the engine's metal panels. Its sides' edge slants
+# back at the bottom, as the source's black panels did.
+COWL_X = 1.5
+COWL_SLANT = (-0.1, -0.3, 1.15)                 # from this height, its edge runs back to the x at the second's
+
+
+def cowling(obj, group):
+    """The faces of the fuselage forward of the cowl's edge, and those behind it."""
+    behind, ahead = [], []
+    for face in group:
+        x, y, _ = np.mean([obj.p[c[0] - 1] for c in face], axis=0)
+        edge = np.interp(y, (COWL_SLANT[1], COWL_SLANT[0]), (COWL_SLANT[2], COWL_X))
+        (ahead if x > edge else behind).append(face)
+    return behind, ahead
+
 
 def lay_boxed(obj, faces, material):
     """Maps faces across the two axes that face the most, at the scale of the material's picture, u toward the nose
@@ -121,6 +138,11 @@ def main():
             kept = []
             for group in o400.components(obj, faces):
                 p = np.array([obj.p[c[0] - 1] for face in group for c in face])
+                if name == 'pfalz-d3.obj' and material == SKIN and len(group) > 1200 and np.ptp(p[:, 1]) > 1.0:
+                    group, cowl = cowling(obj, group)           # the fuselage's, which the cowl is part of
+                    moved.setdefault(ALUMINIUM, []).extend(cowl)
+                    kept.extend(group)
+                    continue
                 target = kind(name, material, group, p.min(0), p.max(0))
                 if target:
                     moved.setdefault(target, []).extend(group)
