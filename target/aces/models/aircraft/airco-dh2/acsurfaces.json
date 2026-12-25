@@ -104,46 +104,22 @@
      "tilt_mean": 1.64,
      "tilt_p95": 3.43
     },
-    "gunmetal": {
-     "spec_mean": 0.451,
-     "texels": 24245,
-     "tilt_mean": 0.33,
-     "tilt_p95": 0.76
-    },
-    "metal": {
-     "spec_mean": 0.55,
-     "texels": 45231,
-     "tilt_mean": 0.79,
-     "tilt_p95": 2.46
-    },
-    "prop": {
-     "spec_mean": 0.447,
-     "texels": 7122,
-     "tilt_mean": 1.58,
-     "tilt_p95": 5.0
+    "fittings": {
+     "spec_mean": 0.5,
+     "texels": 12437,
+     "tilt_mean": 2.39,
+     "tilt_p95": 5.26
     },
     "ribbed": {
      "spec_mean": 0.183,
-     "texels": 1891553,
-     "tilt_mean": 14.86,
-     "tilt_p95": 36.27
-    },
-    "strut": {
-     "spec_mean": 0.3,
-     "texels": 149820,
-     "tilt_mean": 0.33,
-     "tilt_p95": 0.89
-    },
-    "tyre": {
-     "spec_mean": 0.099,
-     "texels": 30843,
-     "tilt_mean": 0.0,
-     "tilt_p95": 0.0
+     "texels": 1895869,
+     "tilt_mean": 9.5,
+     "tilt_p95": 23.68
     }
    },
    "diffuse": {
-    "source": "~/Coding/aces-sources/dh2/dl/x/Airco-DH2/Models/texture.png",
-    "tint_spread": 0.0199
+    "source": "~/Coding/aces-sources/dh2/up/skin.png",
+    "tint_spread": 0.0197
    },
    "source": "texture.png"
   }
