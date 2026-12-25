@@ -14,7 +14,7 @@ observer's Lewis is levelled and lifted into his hands; the Vickers is fixed. It
 wing's root, stay fixed.
 
 The wheels of sopwith-strutter are lifted out of sopwith-strutter.obj, by scripts/aces/acwheels.py,
-into OBJs of their own: wheels (6080 triangles, radius 0.35893 m). They are the tyres, which are
+into OBJs of their own: wheels (6080 triangles, radius 0.35527 m). They are the tyres, which are
 found as the meshes that are flat round discs with their axle along y, down at the airframe's lowest
 point, and what lies within each tyre's own cylinder: the spokes, the covers and the hub. The axle
 between the wheels, its fairing, the legs and the struts stay in the airframe. The parts of its
@@ -26,7 +26,7 @@ the data's checkout, with Q its path, after acparts.py:
     python3 $Q/scripts/aces/acwheels.py WORK sopwith-strutter
 
 The wings and tail of sopwith-strutter are lifted out of sopwith-strutter.obj, by
-scripts/aces/acbreak.py, into OBJs of their own: wing-left (18581 triangles); wing-right (18423
+scripts/aces/acbreak.py, into OBJs of their own: wing-left (19158 triangles); wing-right (18998
 triangles); tail (13559 triangles). They are found by where they lie: the tail is every face aft of
 x = -2.42 m, the wings every other face more than 0.52 m to a side of the centre line, so that the
 fuselage, its centre section and cabane, the engine and the undercarriage stay in the airframe. A
@@ -37,5 +37,3 @@ are the airframe's own, unchanged, in its coordinates and materials, and the air
 less them: the script proves it, face for face, before it writes either. Run in the data's checkout,
 with Q its path, after acparts.py and acwheels.py:
     python3 $Q/scripts/aces/acbreak.py WORK sopwith-strutter
-
-The observer's pillar (observer-post.obj) is built by scripts/aces/pillar.py: see models-mounts.txt.

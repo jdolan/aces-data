@@ -1,0 +1,8 @@
+{
+	diffusemap aircraft/halberstadt-d3/lower
+	roughness 2
+	hardness 1
+	specularity 1.25
+	normalmap aircraft/halberstadt-d3/lower_norm
+	specularmap aircraft/halberstadt-d3/lower_spec
+}

@@ -1,49 +1,42 @@
 {
  "bristol1": {
   "classes": {
-   "aluminium": 0.09,
-   "lacquer": 0.0488,
-   "linen": 0.2847,
-   "paint": 0.0638,
-   "rubber": 0.0303,
-   "steel": 0.0,
-   "wood": 0.0031
+   "aluminium": 0.0866,
+   "linen": 0.2776,
+   "paint": 0.01
   },
   "default": {
-   "gloss_median": 19.5,
-   "spec_mean": 0.212
+   "gloss_median": 15.7,
+   "spec_mean": 0.198
   },
   "khaki": {
-   "gloss_median": 19.5,
-   "spec_mean": 0.212
+   "gloss_median": 15.7,
+   "spec_mean": 0.198
   },
-  "specularity": 3.25
+  "specularity": 3.0
  },
  "bristol2": {
   "classes": {
-   "lacquer": 0.0023,
-   "linen": 0.6921,
-   "wood": 0.0
+   "linen": 0.6918
   },
   "default": {
    "gloss_median": 13.9,
-   "spec_mean": 0.098
+   "spec_mean": 0.097
   },
   "khaki": {
    "gloss_median": 13.9,
-   "spec_mean": 0.098
+   "spec_mean": 0.097
   },
-  "specularity": 3.25
+  "specularity": 1.75
  },
  "bscoutcp": {
   "classes": {
-   "lacquer": 0.0003,
-   "linen": 0.456,
+   "linen": 0.4561,
    "steel": 0.1339,
-   "wood": 0.4098
+   "wood": 0.41
   },
   "default": {
-   "gloss_median": 18.9,
+   "gloss_median": 19.0,
    "spec_mean": 0.154
   },
   "specularity": 2.75
@@ -63,19 +56,9 @@
    "iron": 1.0
   },
   "default": {
-   "gloss_median": 80.7,
-   "spec_mean": 0.307
+   "gloss_median": 75.7,
+   "spec_mean": 0.308
   },
-  "specularity": 3.25
- },
- "lewis3": {
-  "classes": {
-   "blued": 1.0
-  },
-  "default": {
-   "gloss_median": 61.3,
-   "spec_mean": 0.338
-  },
-  "specularity": 2.5
+  "specularity": 2.25
  }
 }

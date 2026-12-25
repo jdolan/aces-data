@@ -17,7 +17,8 @@ hatching from every distance. This one has broad clouding, a faint streak in its
 
 The bracing wires go onto the shared blued steel (materials.py's gunsteel): they wore the skin's swatch of
 orange wood, as the struts did, and glinted brown along their length. A wire is a piece of the skin whose
-faces are all under 8 mm across.
+faces are all under 8 mm across. The control horns and the axles' ends go with them: the horns are the small
+pieces that no one part of the source owns (they share the frames' texels), which read as slabs of stone.
 
 The propellers' blades (the source's helice) go onto `aircraft/<name>/propeller`, laminated wood drawn here: they
 wore a few texels of the skin, a pink blur. A blade is mapped by where it is: along its length, and through the
@@ -26,6 +27,18 @@ from tip to tip. Its colour is the honey of the propellers of the Musée de l'Ai
 that Jay sent. That machine's blades run straight through a small steel plate: the source's eye-shaped block
 about the hub (bol) is not there, so its wooden faces are dropped, and the faces that its picture paints as
 the plate go onto the shared blued steel, as C1720's dark plate is (the bright steel tile speckles on so small a part).
+
+The wheels (the source's roue) wore one picture of a tyre about a cover, whose edge was saw-toothed. Their
+faces are split by where they are about the axle: the tyre's rings go onto the shared rubber, the hub onto the
+blued steel, and the cover between them onto `aircraft/<name>/cover`, plain doped linen in the linen's cream,
+so that cover and tyre meet at the rim's own circle.
+
+The G.4's Lewis gun and its ring wore pictures borrowed from two other aircraft, which read as flat black and
+as a band of pale green: both go whole onto the blued steel (BORROWED).
+
+The cowls' faces take normals of their own, smoothed across every edge that turns less than 50 degrees: they
+were shaded in flat facets. The nacelle's linen where the skin is stretched more than three to one (the G.3's
+nose under its cowl, which wore bars of brown) goes onto the covers' plain linen, with texels of its own.
 
 Run with Python's -I; needs numpy, scipy and Pillow, and the sources (ACES_SOURCES). Run it again and nothing moves.
 """
@@ -42,6 +55,10 @@ from acleather import MARK
 
 # the source parts that are the cowls
 PAINTED = {'caudron-g4': (176.0, 160.0, 124.0)}
+# materials of other aircraft that a Caudron's parts wore, and go whole onto the blued steel
+BORROWED = {'caudron-g4': ('aircraft/bristol-scout/lewis3', 'aircraft/albatros-c3/albatros_ciii_f')}
+# ahead of this station the nacelle's linen goes whole onto the plain linen: stretched faces alone left a patchwork
+NOSE = {'caudron-g3': 2.2}
 PARTS = {'caudron-g3': ('capot', 'trous'), 'caudron-g4': ('caches', 'caches2', 'trous')}
 
 
@@ -109,6 +126,77 @@ def sheet(folder, name):
                    206 + 4 * broad, materials.FINISH['aluminium'][0])
 
 
+def linen(folder, name):
+    """The wheel covers' material: plain doped linen, in the cream that cream.py gives the airframe's."""
+    shape = (256, 256)
+    broad, cloud = noise(shape, 30, 1931), noise(shape, 8, 1932)
+    colour = np.array((206.0, 188.0, 140.0))[None, None] * (1 + 0.03 * broad + 0.015 * cloud)[..., None]
+    shine = np.dstack((45 * (1 + 0.04 * broad),) * 3)
+    write_material(folder, 'aircraft/%s/' % name, 'cover', colour, 0.0 * cloud, shine, 120 + 4 * broad, (0.5, 1.0, 1.25))
+
+
+def stretch(p, uv):
+    """How many times longer a face's texels are one way than the other, on the model."""
+    e = np.array([p[1] - p[0], p[2] - p[0]])
+    t = np.array([np.subtract(uv[1], uv[0]), np.subtract(uv[2], uv[0])])
+    if abs(np.linalg.det(t)) < 1e-12:
+        return np.inf
+    lengths = np.linalg.svd(np.linalg.solve(t, e), compute_uv=False)
+    return lengths[0] / max(lengths[1], 1e-12)
+
+
+def smooth(faces, v, vn, limit=50.0):
+    """Normals for the faces' corners, as lines to add and each corner's index among them: a corner's is the mean of
+    the faces about it that turn less than `limit` degrees from its own. A face's own points the way its first had."""
+    own, about = [], collections.defaultdict(list)
+    for corners in faces:
+        p = v[[int(c[0]) - 1 for c in corners]]
+        n = np.cross(p[1] - p[0], p[2] - p[0])
+        n = n / max(np.linalg.norm(n), 1e-12)
+        if len(corners[0]) > 2 and corners[0][2] and n @ vn[int(corners[0][2]) - 1] < 0:
+            n = -n
+        own.append(n)
+        for c in corners:
+            about[tuple(np.round(v[int(c[0]) - 1], 4))].append(n)
+    lines, index = [], []
+    for corners, n in zip(faces, own):
+        for c in corners:
+            near = [m for m in about[tuple(np.round(v[int(c[0]) - 1], 4))] if m @ n > np.cos(np.radians(limit))]
+            mean = np.sum(near, axis=0)
+            lines.append('vn %.5f %.5f %.5f' % tuple(mean / max(np.linalg.norm(mean), 1e-12)))
+            index.append(len(lines))
+    return lines, index
+
+
+def wheel_face(at, uv):
+    """Whether every corner of a face is at a texel of the source's wheels."""
+    def here(u, w):
+        x, y = texel(u, w)
+        for dx, dy in ((0, 0), (1, 0), (-1, 0), (0, 1), (0, -1)):
+            if (x + dx, y + dy) in at:
+                return at[(x + dx, y + dy)]
+        return set()
+    return all(any(part.startswith('roue') for part in here(u, w)) for u, w in uv)
+
+
+def wheels(faces, v):
+    """The wheels' faces, by index, as (tyre, cover, hub): by how far each is from its wheel's axle, which lies
+    across the aircraft."""
+    tyre, cover, hub = [], [], []
+    for piece in rewood.pieces([['/'.join(c) for c in f] for f in faces], v):
+        points = v[sorted({int(c[0]) - 1 for i in piece for c in faces[i]})]
+        centre = (points.min(0) + points.max(0)) / 2
+        far = np.hypot(points[:, 0] - centre[0], points[:, 1] - centre[1]).max()
+        if far < 0.15:                                  # a brake or an axle's end, not a wheel
+            hub.extend(piece)
+            continue
+        for i in piece:
+            p = v[[int(c[0]) - 1 for c in faces[i]]]
+            r = np.hypot(p[:, 0] - centre[0], p[:, 1] - centre[1])
+            (tyre if r.min() > 0.7 * far else hub if r.max() < 0.25 * far else cover).append(i)
+    return tyre, cover, hub
+
+
 WIRE = 0.008        # metres: a wire's faces are narrower than this
 STEEL = 'materials/gunsteel'
 
@@ -140,6 +228,7 @@ def main():
     skin, metal = 'aircraft/%s/texture' % name, 'aircraft/%s/cowl' % name
     sheet(folder, name)
     laminate(folder, name)
+    linen(folder, name)
     at = parts_at(name)
     clean = np.asarray(Image.open(os.path.join(SCRIPTS, '..', '..', 'src', 'aces', 'aircraft', name, 'texture.jpg'))
                        .convert('RGB')).astype(float)
@@ -154,66 +243,123 @@ def main():
         lines = open(path).read().split('\n')
         v = np.array([[float(a) for a in l.split()[1:4]] for l in lines if l.startswith('v ')])
         vt = [[float(a) for a in l.split()[1:3]] for l in lines if l.startswith('vt ')]
-        kept, found, rest, blade, plate, material = [], [], [], [], [], None
+        vn = np.array([[float(a) for a in l.split()[1:4]] for l in lines if l.startswith('vn ')])
+        # the new coordinates go in before acleather.py's block, which has its own: they are numbered from the
+        # ones before it, and the block's faces are numbered on past them
+        body = next((i for i, l in enumerate(lines) if l.startswith(MARK)), len(lines))
+        first = {kind: sum(1 for l in lines[:body] if l.startswith(kind + ' ')) for kind in ('vt', 'vn')}
+        kept, found, rest, blade, plate, round_, lent, nose, material = [], [], [], [], [], [], [], [], None
         hub = 'hub' in os.path.basename(path)
         for line in lines:
             if line.startswith('usemtl '):
                 material = line.split()[1]
+            if line.startswith('f ') and material in BORROWED.get(name, ()):
+                lent.append([c.split('/') for c in line.split()[1:]])
+                continue
             if line.startswith('f ') and material == skin:
                 corners = [c.split('/') for c in line.split()[1:]]
                 part = part_of(at, [vt[int(c[1]) - 1] for c in corners])
                 if part in PARTS[name]:
                     found.append(corners)
+                elif part == 'fuselage' and (v[[int(c[0]) - 1 for c in corners]][:, 0].mean() > NOSE.get(name, 99) or (
+                        len(corners) == 3 and stretch(
+                            v[[int(c[0]) - 1 for c in corners]], [vt[int(c[1]) - 1] for c in corners]) > 3)):
+                    nose.append(corners)
                 elif part and part.startswith('helice'):
                     blade.append(corners)
+                elif wheel_face(at, [vt[int(c[1]) - 1] for c in corners]):
+                    round_.append(corners)
                 elif (part and part.startswith('bol')) or (hub and part is None):
                     if grey([vt[int(c[1]) - 1] for c in corners]):
                         plate.append(corners)
                 else:
-                    rest.append((len(kept), corners))
+                    rest.append((len(kept), corners, part))
                     kept.append(line)
                 continue
             kept.append(line)
-        wire = wires([corners for _, corners in rest], v) if rest else set()
-        if not found and not wire and not blade and not plate:
+        wire = wires([corners for _, corners, _ in rest], v) if rest else set()
+        # the control horns, small pieces of no one part, and the axles' ends
+        loose = [i for i, (_, _, part) in enumerate(rest) if part is None or part.startswith('axe')]
+        for piece in rewood.pieces([['/'.join(c) for c in rest[i][1]] for i in loose], v) if loose else []:
+            points = v[sorted({int(c[0]) - 1 for k in piece for c in rest[loose[k]][1]})]
+            if len(piece) >= 20 and np.ptp(points, axis=0).max() < 0.5:
+                wire.update(loose[k] for k in piece)
+        if not found and not wire and not blade and not plate and not round_ and not lent and not nose:
             continue
         mapped, moved, steel, wood = [], [], [], []
         for corners in blade:
             for c in corners:
                 x, up = v[int(c[0]) - 1][:2]
                 mapped.append('vt %.5f %.5f' % (up / BLADE[0], x / BLADE[1]))
-                c[1] = str(len(vt) + len(mapped))
+                c[1] = str(first['vt'] + sum(1 for l in mapped if l.startswith('vt ')))
             wood.append('f ' + ' '.join('/'.join(c) for c in corners))
+        rounded, index = smooth(found, v, vn) if found else ([], [])
+        mapped += rounded
+        index = iter(index)
         for corners in found:
             for c, uv in zip(corners, flat(v[[int(c[0]) - 1 for c in corners]])):
                 mapped.append('vt %.5f %.5f' % uv)
-                c[1] = str(len(vt) + len(mapped))
+                c[1] = str(first['vt'] + sum(1 for l in mapped if l.startswith('vt ')))
+                c[2:] = [str(first['vn'] + next(index))]
             moved.append('f ' + ' '.join('/'.join(c) for c in corners))
+        rolled = {}
+        for corners in nose:
+            for c, uv in zip(corners, flat(v[[int(c[0]) - 1 for c in corners]])):
+                mapped.append('vt %.5f %.5f' % uv)
+                c[1] = str(first['vt'] + sum(1 for l in mapped if l.startswith('vt ')))
+            rolled.setdefault('aircraft/%s/cover' % name, []).append('f ' + ' '.join('/'.join(c) for c in corners))
+        if round_:
+            for to, tile, some in zip(('materials/rubber', 'aircraft/%s/cover' % name, STEEL),
+                                      (materials.FINISH['rubber'][1], (TILE, TILE), materials.FINISH['gunsteel'][1]),
+                                      wheels(round_, v)):
+                for i in some:
+                    corners = round_[i]
+                    for c, uv in zip(corners, flat(v[[int(c[0]) - 1 for c in corners]], tile)):
+                        mapped.append('vt %.5f %.5f' % uv)
+                        c[1] = str(first['vt'] + sum(1 for l in mapped if l.startswith('vt ')))
+                    rolled.setdefault(to, []).append('f ' + ' '.join('/'.join(c) for c in corners))
         bright = []
+        for corners in lent:
+            for c, uv in zip(corners, flat(v[[int(c[0]) - 1 for c in corners]], materials.FINISH['gunsteel'][1])):
+                mapped.append('vt %.5f %.5f' % uv)
+                c[1] = str(first['vt'] + sum(1 for l in mapped if l.startswith('vt ')))
+            steel.append('f ' + ' '.join('/'.join(c) for c in corners))
         for corners in plate:
             for c, uv in zip(corners, flat(v[[int(c[0]) - 1 for c in corners]], materials.FINISH['gunsteel'][1])):
                 mapped.append('vt %.5f %.5f' % uv)
-                c[1] = str(len(vt) + len(mapped))
+                c[1] = str(first['vt'] + sum(1 for l in mapped if l.startswith('vt ')))
             bright.append('f ' + ' '.join('/'.join(c) for c in corners))
         gone = set()
         for i in sorted(wire):
-            at_line, corners = rest[i]
+            at_line, corners, _ = rest[i]
             for c, uv in zip(corners, flat(v[[int(c[0]) - 1 for c in corners]], materials.FINISH['gunsteel'][1])):
                 mapped.append('vt %.5f %.5f' % uv)
-                c[1] = str(len(vt) + len(mapped))
+                c[1] = str(first['vt'] + sum(1 for l in mapped if l.startswith('vt ')))
             steel.append('f ' + ' '.join('/'.join(c) for c in corners))
             gone.add(at_line)
         kept = [l for i, l in enumerate(kept) if i not in gone]
         # no group of the skin's is left empty; the new faces go before acleather.py's mark, which ends the model
+        emptied = ['usemtl ' + m for m in (skin,) + BORROWED.get(name, ())]
         kept = [l for i, l in enumerate(kept)
-                if l != 'usemtl ' + skin or (i + 1 < len(kept) and kept[i + 1].startswith('f '))]
+                if l not in emptied or (i + 1 < len(kept) and kept[i + 1].startswith('f '))]
         end = next((i for i, l in enumerate(kept) if l.startswith(MARK)), len(kept))
         while end and not kept[end - 1]:
             end -= 1
         kept[end:end] = (mapped + (['usemtl ' + metal] + moved if moved else [])
                          + (['usemtl ' + STEEL] + steel if steel else [])
                          + (['usemtl aircraft/%s/propeller' % name] + wood if wood else [])
-                         + (['usemtl ' + STEEL] + bright if bright else []))
+                         + (['usemtl ' + STEEL] + bright if bright else [])
+                         + [l for to in sorted(rolled) for l in ['usemtl ' + to] + rolled[to]])
+        added = {kind: sum(1 for l in mapped if l.startswith(kind + ' ')) for kind in ('vt', 'vn')}
+        after = next((i for i, l in enumerate(kept) if l.startswith(MARK)), len(kept))
+        for i in range(after, len(kept)):
+            if kept[i].startswith('f '):
+                corners = [c.split('/') for c in kept[i].split()[1:]]
+                for c in corners:
+                    for k, kind in ((1, 'vt'), (2, 'vn')):
+                        if len(c) > k and c[k] and int(c[k]) > first[kind]:
+                            c[k] = str(int(c[k]) + added[kind])
+                kept[i] = 'f ' + ' '.join('/'.join(c) for c in corners)
         open(path, 'w').write('\n'.join(kept).rstrip('\n') + '\n')
         total += len(moved)
         wired += len(steel)

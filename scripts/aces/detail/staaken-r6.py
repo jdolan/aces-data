@@ -7,7 +7,7 @@ from shared import from_surfaces, places
 AIRCRAFT = 'staaken-r6'
 
 globals().update(places(AIRCRAFT))
-PATCHES = 6
+PATCHES = 3
 
 
 def plain(cls):
@@ -15,7 +15,8 @@ def plain(cls):
 
 
 SKINS = {
-    'wings': dict(classes=from_surfaces(), wear=0.45, scratches=0.35),
+    # little wear and few scratches: over 330 square metres they read as rain on the dark underside
+    'wings': dict(classes=from_surfaces(), wear=0.2, scratches=0.1),
     'fuselage': dict(classes=from_surfaces(metal='paint')),
     'tail': dict(classes=from_surfaces()),
     'fittings': dict(classes=from_surfaces(strut='paint')),
