@@ -39,6 +39,8 @@ GROUND = np.array((58.0, 60.0, 57.0))     # the sheets' ground, where no face is
 # How many levels a texel of khaki must differ by to be kept whole: the wings' painted stripes are as deep as 50, the
 # fuselage's LIFT HERE stencil is only 30 above its fabric.
 EDGE = {'be12_wings': 55.0, 'be12_fuse': 25.0}
+BOARD = (0.0, 0.30, 0.36, 0.50)          # the instrument board on cockpit_2's sheet, as fractions of it
+HONEY = (150.0, 112.0, 68.0)
 KEPT = 0.12                             # how much of the fabric's own light and dark is kept
 
 
@@ -114,6 +116,17 @@ def main():
         grey = a.mean(-1, keepdims=True)
         brown = (grey + (a - grey) * 0.6) * (0.86, 0.92, 0.96)          # less saturated, its red taken down most
         a = a + (brown - a) * orange[..., None]
+        if name == 'cockpit_2':
+            # The instrument board: the source's is dark red planks with black gaps and a shadow painted across
+            # them; the replicas' (be2e-replica-a2767-cockpit) is one sheet of honey plywood. Its wood takes that
+            # colour, with the fine grain of the source's and a third of its plank lines.
+            h, w = a.shape[:2]
+            l, t, r_, b_ = [int(round(k * s)) for k, s in zip(BOARD, (w, h, w, h))]
+            board = a[t:b_, l:r_]
+            wood = orange[t:b_, l:r_] > 0.3
+            lum = board.mean(-1)
+            fine = np.clip(lum / np.maximum(ndimage.gaussian_filter(lum, 12.0 * w / 2048), 8.0), 0.7, 1.2)
+            board[wood] = (np.array(HONEY)[None] * (1 + 0.35 * (fine[wood] - 1))[:, None])
         Image.fromarray(np.clip(a, 0, 255).round().astype(np.uint8)).save(os.path.join(OUT, name + '.png'))
         print('%s: %.0f%% of it wood, browner' % (name, 100 * (orange > 0.5).mean()))
 

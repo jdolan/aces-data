@@ -9,7 +9,7 @@ ROUGHNESS = 2
 # The ribs' flanks, in degrees as drawn. At the fleet's 30 these smooth ridges, a third of a metre wide, shaded as broad
 # dark bands across the wings; the B.E.2e replicas and the R.E.8 in the photographs show a faint line a rib and smooth
 # fabric between. (A rib set's strength does not set this: acsurfaces softens every set down to this limit.)
-RIB_LIMIT = 12.0
+RIB_LIMIT = 16.0
 
 # FGMEMBERS-NONGPL's RAF-BE12/Models, converted as target/aces/docs/models-raf-be12.txt says. Its
 # fuselage, tail skid, wheels, undercarriage, engine and propeller are be12_fuse.png, its wings, tail
@@ -48,7 +48,7 @@ SKINS = {
         # The ribs: smooth ridges, one a rib, a third of a metre apart as the source paints them, from the panels'
         # roots at 0.32 m. The photographs (~/Coding/aces-sources/photos/raf-be12: the B.E.2e replicas A2943 and
         # A2767 in flight, the Norwegian B.E.2e, the R.E.8 F3556 from below) show single faint rib lines and smooth
-        # fabric between, above and below: RIB_LIMIT, above, is why they are drawn at 12 degrees. The fin and rudder take none: an
+        # fabric between, above and below: RIB_LIMIT, above, is why they are drawn faintly. The fin and rudder take none: an
         # upright surface shows a ridge four times as strongly, and the photographs' fins are smooth.
         ribs=[
             ridge(ROUGHNESS, name='wings', objects=r'/([LR]-(up|low)(wing|aileron)|Upcenterwing)$', span='z',
