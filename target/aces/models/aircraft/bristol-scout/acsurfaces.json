@@ -15,12 +15,22 @@
    "roughness": 2,
    "specularity": 1.5
   },
+  "bristol1-1264": {
+   "hardness": 2.0,
+   "roughness": 2,
+   "specularity": 1.5
+  },
   "bristol1-khaki": {
    "hardness": 2.0,
    "roughness": 2,
    "specularity": 1.5
   },
   "bristol2": {
+   "hardness": 2.0,
+   "roughness": 2,
+   "specularity": 1.5
+  },
+  "bristol2-1264": {
    "hardness": 2.0,
    "roughness": 2,
    "specularity": 1.5

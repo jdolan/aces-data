@@ -1,8 +1,0 @@
-{
-	diffusemap aircraft/nieuport-11/rhone9c
-	roughness 1.25
-	hardness 1
-	specularity 3.25
-	normalmap aircraft/nieuport-11/rhone9c_norm
-	specularmap aircraft/nieuport-11/rhone9c_spec
-}

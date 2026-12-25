@@ -46,13 +46,13 @@
  },
  "fuselage": {
   "classes": {
-   "aluminium": 0.1883,
+   "aluminium": 0.1939,
    "linen": 0.3544,
-   "paint": 0.0156
+   "paint": 0.0099
   },
   "default": {
    "gloss_median": 17.4,
-   "spec_mean": 0.255
+   "spec_mean": 0.258
   },
   "specularity": 2.75
  },

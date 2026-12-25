@@ -18,9 +18,12 @@ GREEN, WHITE, RED = (38, 98, 44), (204, 202, 192), (150, 30, 28)
 # What a livery changes (livery(), below): the name its materials take, how plain the ribs' tapes are, the nacelle's
 # woods where it is varnished plywood and not paint (its nose section's, and the rest's), the propellers' and the tanks'.
 SUFFIX = ''
-SERIAL = ''
+SERIAL = ()
 SIDES = ('nacelle-side', 'nacelle-starboard')
-FONT = '/System/Library/Fonts/Supplemental/Times New Roman Bold.ttf'      # the serial's letters
+# the serial's letters: this repository's own, so that a rebuild needs no font of the machine's (the photograph's are a
+# bold roman with serifs, which the repository has none of)
+FONT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..', '..', 'target', 'aces',
+                                     'ui', 'fonts', 'LibreFranklin-SemiBold.ttf'))
 TAPES = 1.0
 WOODS = None
 PROP = np.array((128.0, 90.0, 50.0), np.float32)
@@ -136,11 +139,16 @@ def hull(folder, prefix):
                 shine[area] = 30
             if SERIAL and name in SIDES:                        # in black on the nose section, behind its join
                 from PIL import Image, ImageDraw, ImageFont
-                high = int(0.21 * HS)
+                high = int(0.18 * HS)
                 font = ImageFont.truetype(FONT, high)
                 mask = Image.new('L', (px.shape[1], px.shape[0]), 0)
-                at = ((3.86 - NACELLE[0]) * HS + (x0 - area[1].start), (y0 - area[0].start) + h - (-0.02 - NACELLE[1]) * HS)
-                ImageDraw.Draw(mask).text(at, SERIAL, fill=255, font=font)
+                at = ((3.81 - NACELLE[0]) * HS + (x0 - area[1].start), (y0 - area[0].start) + h - (-0.02 - NACELLE[1]) * HS)
+                pen, x = ImageDraw.Draw(mask), at[0]
+                for part in SERIAL:                             # a part in a tuple is small and raised, as "Ca.3"'s 3
+                    raised = isinstance(part, tuple)
+                    f = ImageFont.truetype(FONT, int(high * 0.55)) if raised else font
+                    pen.text((x, at[1]), part[0] if raised else part, fill=255, font=f)
+                    x += pen.textlength(part[0] if raised else part, font=f)
                 ink = np.asarray(mask, np.float32) / 255
                 if name == 'nacelle-side':                      # the port side is seen from its other face
                     cols = np.nonzero(ink.max(0) > 0)[0]
@@ -267,7 +275,7 @@ LIVERIES = {
                "it, the nacelle varnished plywood, pale at its nose and mahogany behind, mahogany propellers and grey "
                "tanks.",
                dict(LINEN=(176, 152, 100), PLY=(176, 152, 100), TAPES=1.8, WOODS=((168, 138, 84), (128, 68, 30)),
-                    PROP=(96, 48, 26), TANK=(92, 96, 98), SERIAL='Ca. 11504')),
+                    PROP=(96, 48, 26), TANK=(92, 96, 98), SERIAL=('Ca.', ('3',), ' 11504'))),
 }
 SWAPPED = ('wings', 'hull', 'tank', 'propeller')
 
@@ -287,3 +295,16 @@ def liveries(folder, prefix):
         globals().update(kept)
         with open(os.path.join(folder, name + '.skin'), 'w') as f:
             f.write('# %s\n' % about + ''.join('%s%s,%s%s-%s\n' % (prefix, m, prefix, m, name) for m in SWAPPED))
+
+
+def strut(folder, prefix):
+    """The wings' struts: spruce under an orange varnish, bound with dark cord each 55 cm, as both museums' machines
+    have them. A tile of 1.1 m, its grain and the strut's length along u."""
+    n = 512
+    grain = noise((n, n), (1.0, 90), 1941).astype(np.float32)
+    broad = noise((n, n), (20, 120), 1942).astype(np.float32)
+    along = (np.arange(n) + 0.5) / n * 1.1
+    band = ridge(np.abs((along + 0.275) % 0.55 - 0.275), 0.016)[None, :] * np.ones((n, 1), np.float32)
+    colour = np.array((142.0, 86.0, 38.0), np.float32)[None, None] * (1 + 0.06 * grain + 0.04 * broad)[..., None]
+    colour = colour * (1 - band[..., None]) + np.array((30.0, 24.0, 20.0), np.float32) * band[..., None]
+    material(folder, prefix, 'strut', colour, 0.1 * grain + 0.6 * band, 28 * (1 - 0.6 * band), 100 - 40 * band, (1.0, 1.5, 2.0))
