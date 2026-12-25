@@ -17,7 +17,8 @@ hatching from every distance. This one has broad clouding, a faint streak in its
 
 The bracing wires go onto the shared blued steel (materials.py's gunsteel): they wore the skin's swatch of
 orange wood, as the struts did, and glinted brown along their length. A wire is a piece of the skin whose
-faces are all under 8 mm across.
+faces are all under 8 mm across. The control horns and the axles' ends go with them: the horns are the small
+pieces that no one part of the source owns (they share the frames' texels), which read as slabs of stone.
 
 The propellers' blades (the source's helice) go onto `aircraft/<name>/propeller`, laminated wood drawn here: they
 wore a few texels of the skin, a pink blur. A blade is mapped by where it is: along its length, and through the
@@ -31,6 +32,9 @@ The wheels (the source's roue) wore one picture of a tyre about a cover, whose e
 faces are split by where they are about the axle: the tyre's rings go onto the shared rubber, the hub onto the
 blued steel, and the cover between them onto `aircraft/<name>/cover`, plain doped linen in the linen's cream,
 so that cover and tyre meet at the rim's own circle.
+
+The G.4's Lewis gun and its ring wore pictures borrowed from two other aircraft, which read as flat black and
+as a band of pale green: both go whole onto the blued steel (BORROWED).
 
 Run with Python's -I; needs numpy, scipy and Pillow, and the sources (ACES_SOURCES). Run it again and nothing moves.
 """
@@ -47,6 +51,8 @@ from acleather import MARK
 
 # the source parts that are the cowls
 PAINTED = {'caudron-g4': (176.0, 160.0, 124.0)}
+# materials of other aircraft that a Caudron's parts wore, and go whole onto the blued steel
+BORROWED = {'caudron-g4': ('aircraft/bristol-scout/lewis3', 'aircraft/albatros-c3/albatros_ciii_f')}
 PARTS = {'caudron-g3': ('capot', 'trous'), 'caudron-g4': ('caches', 'caches2', 'trous')}
 
 
@@ -198,11 +204,14 @@ def main():
         lines = open(path).read().split('\n')
         v = np.array([[float(a) for a in l.split()[1:4]] for l in lines if l.startswith('v ')])
         vt = [[float(a) for a in l.split()[1:3]] for l in lines if l.startswith('vt ')]
-        kept, found, rest, blade, plate, round_, material = [], [], [], [], [], [], None
+        kept, found, rest, blade, plate, round_, lent, material = [], [], [], [], [], [], [], None
         hub = 'hub' in os.path.basename(path)
         for line in lines:
             if line.startswith('usemtl '):
                 material = line.split()[1]
+            if line.startswith('f ') and material in BORROWED.get(name, ()):
+                lent.append([c.split('/') for c in line.split()[1:]])
+                continue
             if line.startswith('f ') and material == skin:
                 corners = [c.split('/') for c in line.split()[1:]]
                 part = part_of(at, [vt[int(c[1]) - 1] for c in corners])
@@ -216,12 +225,18 @@ def main():
                     if grey([vt[int(c[1]) - 1] for c in corners]):
                         plate.append(corners)
                 else:
-                    rest.append((len(kept), corners))
+                    rest.append((len(kept), corners, part))
                     kept.append(line)
                 continue
             kept.append(line)
-        wire = wires([corners for _, corners in rest], v) if rest else set()
-        if not found and not wire and not blade and not plate and not round_:
+        wire = wires([corners for _, corners, _ in rest], v) if rest else set()
+        # the control horns, small pieces of no one part, and the axles' ends
+        loose = [i for i, (_, _, part) in enumerate(rest) if part is None or part.startswith('axe')]
+        for piece in rewood.pieces([['/'.join(c) for c in rest[i][1]] for i in loose], v) if loose else []:
+            points = v[sorted({int(c[0]) - 1 for k in piece for c in rest[loose[k]][1]})]
+            if len(piece) >= 20 and np.ptp(points, axis=0).max() < 0.5:
+                wire.update(loose[k] for k in piece)
+        if not found and not wire and not blade and not plate and not round_ and not lent:
             continue
         mapped, moved, steel, wood = [], [], [], []
         for corners in blade:
@@ -247,6 +262,11 @@ def main():
                         c[1] = str(len(vt) + len(mapped))
                     rolled.setdefault(to, []).append('f ' + ' '.join('/'.join(c) for c in corners))
         bright = []
+        for corners in lent:
+            for c, uv in zip(corners, flat(v[[int(c[0]) - 1 for c in corners]], materials.FINISH['gunsteel'][1])):
+                mapped.append('vt %.5f %.5f' % uv)
+                c[1] = str(len(vt) + len(mapped))
+            steel.append('f ' + ' '.join('/'.join(c) for c in corners))
         for corners in plate:
             for c, uv in zip(corners, flat(v[[int(c[0]) - 1 for c in corners]], materials.FINISH['gunsteel'][1])):
                 mapped.append('vt %.5f %.5f' % uv)
@@ -254,7 +274,7 @@ def main():
             bright.append('f ' + ' '.join('/'.join(c) for c in corners))
         gone = set()
         for i in sorted(wire):
-            at_line, corners = rest[i]
+            at_line, corners, _ = rest[i]
             for c, uv in zip(corners, flat(v[[int(c[0]) - 1 for c in corners]], materials.FINISH['gunsteel'][1])):
                 mapped.append('vt %.5f %.5f' % uv)
                 c[1] = str(len(vt) + len(mapped))
@@ -262,8 +282,9 @@ def main():
             gone.add(at_line)
         kept = [l for i, l in enumerate(kept) if i not in gone]
         # no group of the skin's is left empty; the new faces go before acleather.py's mark, which ends the model
+        emptied = ['usemtl ' + m for m in (skin,) + BORROWED.get(name, ())]
         kept = [l for i, l in enumerate(kept)
-                if l != 'usemtl ' + skin or (i + 1 < len(kept) and kept[i + 1].startswith('f '))]
+                if l not in emptied or (i + 1 < len(kept) and kept[i + 1].startswith('f '))]
         end = next((i for i, l in enumerate(kept) if l.startswith(MARK)), len(kept))
         while end and not kept[end - 1]:
             end -= 1
