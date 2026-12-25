@@ -17,10 +17,14 @@ and scaled to the board. They wear materials of their own names (`board_alt` and
 textures), since the observer's are internal faces, drawn from the cockpit alone, and the bulkhead is seen
 from outside. The G.4, which has no instruments at all, takes the G.3's.
 
+The G.3's eye stood 26 cm ahead of its pilot's seat, over the arch and at the observer's back; every other
+aircraft's is behind its seat's origin, at the pilot's head. It is moved there (Jay's word, 2026-12-24), where
+the board is seen through the windscreen.
+
 Run with Python's -I; needs numpy and scipy. Run it again and nothing moves: an OBJ that has a bulkhead is left
 alone.
 """
-import os, sys
+import os, re, sys
 import numpy as np
 from scipy.spatial import ConvexHull
 
@@ -36,10 +40,11 @@ PROUD = 0.006                       # how far a dial's face stands aft of it
 # Each aircraft: the bulkhead's station and its lower edge; the stations at which the arch's outline is read;
 # a panel that stands above the deck, as its half width, top and corner radius; the height of the dials' row,
 # their size as a part of the G.3's own (13 cm across) and their places across it (toward the left wing), left
-# to right as the pilot sees them.
+# to right as the pilot sees them; and the eye, if it moves.
 AIRCRAFT = {
-    'caudron-g3': dict(x=1.47, foot=0.412, stations=(1.40, 1.44, 1.455), panel=(0.165, 0.835, 0.04),
-                       row=0.785, size=0.55, dials=(('alt', 0.105), ('tach', 0.0), ('asi', -0.105))),
+    'caudron-g3': dict(x=1.47, foot=0.412, stations=(1.40, 1.44, 1.455), panel=(0.19, 0.855, 0.04),
+                       row=0.795, size=0.7, dials=(('alt', 0.125), ('tach', 0.0), ('asi', -0.125)),
+                       eye='0.86 0 0.86'),
     'caudron-g4': dict(x=1.72, foot=0.43, stations=(1.72,), row=0.56, size=0.8,
                        dials=(('alt', 0.15), ('tach', 0.0), ('asi', -0.15))),
 }
@@ -156,6 +161,14 @@ def main():
     path = os.path.join(directory, name + '.obj')
     wood = 'aircraft/%s/bulkhead' % name
     body, rest, v, vt, vn, faces = read(path)
+    if 'eye' in spec:
+        cfg = os.path.join(directory, 'model.cfg')
+        text = open(cfg).read()
+        moved, n = re.subn(r'("type" "eye"\s*"origin" ")[^"]*(")', r'\g<1>%s\2' % spec['eye'], text)
+        if n != 1:
+            sys.exit('bulkhead: no eye in %s' % cfg)
+        if moved != text:
+            open(cfg, 'w').write(moved)
     if wood in faces:
         print('%s: has its bulkhead' % name)
         return
