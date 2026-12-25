@@ -1,0 +1,17 @@
+#!/bin/bash
+# rebuild.sh [caudron-g3 | caudron-g4] : everything that the polish adds to a converted Caudron, in order. Each
+# step leaves alone what it has already done, so that a second run changes nothing; after a change to the ribs'
+# limit (surfaces/common.py's RIB_LIMIT) or to a recipe, this one run is all it takes.
+HERE=$(cd "$(dirname "$0")" && pwd); A=$(cd "$HERE/../.." && pwd); N=${1:-caudron-g3}
+PY="${PYTHON:-/Users/jdolan/Coding/quetoo/src/tools/.venv/bin/python3} -I -B"
+set -e
+$PY "$HERE/struts.py" $N        # struts, booms and skids onto the shared spruce
+$PY "$HERE/finishes.py" $N      # cowls onto an aluminium sheet of their own, wires onto the blued steel
+$PY "$HERE/bulkhead.py" $N      # the bulkhead and its instruments
+cd "$A"
+# the heavy steps wait for a turn where the polishing sessions' queue is at hand
+HEAVY="$HOME/Coding/aces-sources/tools/pictures/heavy.sh"
+[ -x "$HEAVY" ] || HEAVY=
+$HEAVY $PY acsurfaces.py build surfaces/$N.py
+$PY acdetail.py classes detail/$N.py
+$HEAVY $PY acdetail.py build detail/$N.py
