@@ -16,13 +16,14 @@
 {
 	"classname" "worldspawn"
 	"message" "Balloons: 26 September 1916"
-	"brief" "Major Hawker has lent you to No. 60 and its Nieuports.
+	"brief" "Major Hawker has lent you to No. 60 with its Nieuports.
 Our infantry attack Thiepval today, and German kite balloons
 direct the guns against them.
 Burn two of the balloons. Guns lie under them,
-and scouts will come up to guard them."
+and bet that scouts will be there to defend them."
 	"single_life" "1"
 	"mission_team" "Entente"
+	"mission_livery" "rfc"
 	"mission_objective" "Balloons"
 	"time_limit" "20"
 	"season" "autumn"
