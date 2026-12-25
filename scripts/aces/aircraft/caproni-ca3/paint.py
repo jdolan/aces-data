@@ -21,10 +21,10 @@ GREEN, WHITE, RED = (38, 98, 44), (204, 202, 192), (150, 30, 28)
 SUFFIX = ''
 SERIAL = ('Ca.', ('3',), ' 11504')                            # a part in a tuple is small and raised
 SIDES = ('nacelle-side', 'nacelle-starboard')
-# the serial's letters: this repository's own, so that a rebuild needs no font of the machine's (the photograph's are a
-# bold roman with serifs, which the repository has none of)
+# the serial's letters: this repository's own, so that a rebuild needs no font of the machine's. The photograph's are a bold
+# roman with serifs: Stardos, a slab roman, drawn as a stencil, whose bridges the drawing closes (see hull(), `k`).
 FONT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..', '..', 'target', 'aces',
-                                     'ui', 'fonts', 'LibreFranklin-SemiBold.ttf'))
+                                     'ui', 'fonts', 'StardosStencil-Bold.ttf'))
 TAPES = 1.8
 WOODS = (np.array((168.0, 138.0, 84.0), np.float32), np.array((128.0, 68.0, 30.0), np.float32))
 PROP = np.array((96.0, 48.0, 26.0), np.float32)
@@ -139,7 +139,7 @@ def hull(folder, prefix):
                 z = 0.08 * grain[area]
                 shine[area] = 30
             if SERIAL and name in SIDES:                        # in black on the nose section, behind its join
-                from PIL import Image, ImageDraw, ImageFont
+                from PIL import Image, ImageDraw, ImageFilter, ImageFont
                 high = int(0.18 * HS)
                 font = ImageFont.truetype(FONT, high)
                 mask = Image.new('L', (px.shape[1], px.shape[0]), 0)
@@ -150,6 +150,8 @@ def hull(folder, prefix):
                     f = ImageFont.truetype(FONT, int(high * 0.55)) if raised else font
                     pen.text((x, at[1]), part[0] if raised else part, fill=255, font=f)
                     x += pen.textlength(part[0] if raised else part, font=f)
+                k = int(high * 0.06) // 2 * 2 + 1               # the stencil's bridges closed: a bold roman, with serifs
+                mask = mask.filter(ImageFilter.MaxFilter(k)).filter(ImageFilter.MinFilter(k))
                 ink = np.asarray(mask, np.float32) / 255
                 if name == 'nacelle-side':                      # the port side is seen from its other face
                     cols = np.nonzero(ink.max(0) > 0)[0]
