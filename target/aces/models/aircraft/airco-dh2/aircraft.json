@@ -27,8 +27,8 @@
   "yawRate": 50,
   "gLimit": 5,
   "crashSpeed": 4,
-  // How many Camels' gunfire the aircraft itself takes, never the man in it; not a published figure (its ground is a page that was opened): a light wooden pusher, its tank in the wing centre section by the pilot, nicknamed the Spinning Incinerator; its Wikipedia article says so; a Camel is 1.
-  "robustness": 0.8,
+  // A scale of how much gunfire the aircraft itself takes, never the man in it, on which the Camel is 1.35; not a published figure (its ground is a page that was opened): a light wooden pusher, its tank in the wing centre section by the pilot, nicknamed the Spinning Incinerator; its Wikipedia article says so.
+  "robustness": 0.75,
   "wheels": [1.87, 0, -1.48],
   "skid": [-3.28, 0, -0.48],
   "track": 1.81,
