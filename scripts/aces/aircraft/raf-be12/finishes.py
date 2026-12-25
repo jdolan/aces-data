@@ -172,7 +172,7 @@ def cowl():
     beside another shows no seam; no relief at all, which a face-by-face mapping would turn to flecks."""
     size = 256
     broad = noise((size, size), 60, 1916)
-    colour = np.array((46.0, 49.0, 50.0)) * (1 + 0.02 * broad)[..., None]
+    colour = np.array((60.0, 64.0, 66.0)) * (1 + 0.02 * broad)[..., None]
     write_material(FOLDER, M, 'cowl', colour, np.zeros((size, size)), np.full((size, size, 3), 46.0),
                    np.full((size, size), 140.0), FINISH['cowl'])
 
