@@ -60,7 +60,8 @@ def fin_edge(point):
         if line.startswith('v '):
             x, y, z = [float(a) for a in line.split()[1:4]]
             if x0 <= x <= x1 and y0 <= y <= y1 and FIN_HALF + 1e-4 < abs(z) <= z1:
-                lines[i] = 'v %.6f %.6f %.6f' % (x, y, FIN_HALF if z > 0 else -FIN_HALF)
+                rest = line.split()[4:]                             # its baked occlusion
+                lines[i] = ' '.join(['v %.5f %.5f %.5f' % (x, y, FIN_HALF if z > 0 else -FIN_HALF)] + rest)
                 thinned += 1
     if thinned:
         print('%d points of the fin\'s rear edge drawn in' % thinned)

@@ -23,4 +23,6 @@ $HEAVY $PY -I -B "$A/acsurfaces.py" build "$A/surfaces/albatros-d5.py"
 $PY -I -B "$A/acdetail.py" classes "$A/detail/albatros-d5.py"
 $HEAVY $PY -I -B "$A/acdetail.py" build "$A/detail/albatros-d5.py"
 $PY -I -B "$HERE/varnish.py" "$ROOT/target/aces"
+# last, for tailplane.py and rudder_seam.py change the tail's and the rudder's points
+$PY -I -B "$A/acocclusion.py" albatros-d5
 echo done
