@@ -384,7 +384,8 @@ def lofted(mesh, material, centre, length, width, height, chart, nose=2.6, tail=
         band = (up > 0.5625) & (up < 0.75)
         for i in range(len(t) - 1):
             for j in range(len(a) - 1):
-                if band[j] and 14 <= i < 31:
+                # round the bow too, and higher there, where the roof comes down: the commander looks ahead
+                if i >= 14 and (band[j] or (i >= 26 and 0.5625 < up[j] < 0.875)):
                     continue
                 for n in (N, -N):
                     mesh.quad(material, *[(P[k], UV[k], n[k]) for k in ((i, j), (i + 1, j), (i + 1, j + 1), (i, j + 1))])
@@ -439,9 +440,9 @@ def cars(mesh):
         for dx in (-0.3 * length, 0.3 * length):
             top = roof(name, cx + dx)
             for dy in (-0.22 * width, 0.22 * width):
-                foot = (cx + dx, cy + dy, top - 0.08)
+                foot = (cx + dx, cy + dy, top - 0.03)
                 cylinder(mesh, 'metal', foot, hull_at(cx + dx * 1.15, cy + 3.2 * dy, top), 0.11)
-            cylinder(mesh, 'metal', (cx + dx, cy - 0.25 * width, top - 0.08),
+            cylinder(mesh, 'metal', (cx + dx, cy - 0.25 * width, top - 0.03),
                      hull_at(cx - dx, cy + 0.6 * width, cz), 0.035, 4)
         # exhaust pipes along the engine cars, and a radiator over each engine's end
         if name != 'forward':
