@@ -16,7 +16,8 @@ SOURCE = '~/Coding/aces-sources/fokker-e3/dl/x/Fokker-Eindecker-EIII/Models'
 FILES = [('eiii.ac', 'eiii'), ('Interior/interior.ac', 'interior'), ('Interior/Panel/panel.ac', 'panel'),
          ('Interior/Panel/Instruments/compass/compass.ac', 'compass'), ('Engine/Oberursel-UI.ac', 'Oberursel-UI'),
          ('Engine/blocpiston.ac', 'bloc')]
-DROPS = [r'^eiii/(propblur|propdisc)$', r'/HDR[^/]*$', r'^Oberursel-UI/moteurlow$']
+# eiii/gun too: acborrow.py set the Albatros D.III's Spandau in its place, so no face of the OBJ samples its texels.
+DROPS = [r'^eiii/(propblur|propdisc|gun)$', r'/HDR[^/]*$', r'^Oberursel-UI/moteurlow$']
 
 SKINS = {
     'texture': dict(
@@ -25,7 +26,6 @@ SKINS = {
             (r'/(ailes|ailes[DG][123]|profondeur|direction)$', 'ribbed'),
             (r'/fuselage$', 'fabric'),
             (r'/(capot|protection|trous)$', 'metal'),
-            (r'/gun$', 'gunmetal'),
             (r'/poignees$', 'fittings'),
             (r'/roue[DG]$', 'tyre'),
             (r'/helice$', 'prop'),
