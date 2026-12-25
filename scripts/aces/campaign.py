@@ -653,10 +653,96 @@ of the three who fly with you.''',
 ], parts=('_world', '_landmarks', '_ambience', '_vegetation'), flak=True)
 
 
+# 26 March 1918: the German spring offensive, low, against the guns that have come up with it
+
+def overrun(text):
+    """Cappy's machine guns but for the British ones south of the Somme, which the advance has passed."""
+    text, count = re.subn(r'\{\n\t"classname" "func_machine_gun_nest_team1"\n\t"origin" "-(546 -4369|335 -1717) 850"\n'
+                          r'\t"angle" "\d+"\n\}\n', '', text)
+    assert count == 2
+    return text
+
+
+def battery(number, x, y, targets):
+    """A German field battery of two guns that has come forward, each shelling the British ground behind it."""
+    text = ''
+    for i, (tx, ty) in enumerate(targets):
+        keys = dict(model='models/mapobjects/artillery/light-gun/light-gun.obj',
+                    origin='%d %d 1000' % (x, y + 20 * i), angle=180, objective='guns', points=5,
+                    target='forward_%d_%d' % (number, i))
+        if not i:
+            keys['name'] = 'Forward battery %d' % number
+        text += ent('func_artillery_team2', **keys)
+        text += ent('info_notnull', targetname='forward_%d_%d' % (number, i), origin='%d %d 1000' % (tx, ty))
+    return text
+
+
+MISSIONS['campaign-britain-1918-03-26'] = dict(map='cappy', header='''// The Somme, 26 March 1918: a mission of the British campaign, on cappy, and a big one.
+//
+// On the 21st of March 1918 the German army broke through on the Fifth Army front, and for days the Royal Flying Corps
+// went down low with bombs and machine guns against the troops, guns and transport that came on. Dolphin squadrons were
+// among the scouts that carried small bombs.
+//
+// The player leads a flight of Dolphins against the German field guns that have come up west of the old lines, south of
+// the Somme, puts three of them out of action, shoots down one of the enemy and comes home. The mission and the guns'
+// places are ours. The British machine guns that the advance has passed are gone, and German ones stand by the guns,
+// which scripts/aces/nestline.py would put back and this script takes out again.
+''', nests=overrun, body=lambda: [
+    worldspawn('Stem the Advance: 26 March 1918', '''The Germans broke through five days ago, and
+they are still coming. Everything that will carry
+a bomb goes out this morning. Their field guns
+have come up over the old lines, south of the
+river: find them and knock out three. Shoot down
+one of theirs, and come home. Do not hang about
+low: they have brought machine guns too.''',
+               dict(time_limit=25, season='spring', time='09:00', sky='clear', wind_speed=4, wind_angle=40, wind_gust=1,
+                    wind_turbulence=0.8, clouds=0.4, cloud_base=1800, cloud_top=2400, cloud_seed=326),
+               mission_objective='guns', mission_downs=1, mission_home=1, mission_livery='default'),
+    ent('func_objective', name='guns', count=3)
+    + '// the German batteries that have come forward, and the machine guns with them\n'
+    + battery(1, -900, -1900, [(-2600, -1500), (-2900, -2300)])
+    + battery(2, -1500, -3300, [(-3200, -3000), (-2800, -3900)])
+    + battery(3, -1100, -5000, [(-2900, -4600), (-2500, -5500)])
+    + ent('func_machine_gun_nest_team2', origin='-700 -2500 850', angle=180)
+    + ent('func_machine_gun_nest_team2', origin='-1300 -4100 850', angle=170)
+    + ent('func_machine_gun_nest_team2', origin='-500 -700 850', angle=190)
+    + '// the player starts in the air at the head of the flight, and lands at Bertangles or any field of ours\n'
+    + air_start('team1', 'dolphins', 'Air start, your flight', -3800, -2600, 900, 'sopwith-dolphin', 0, 4),
+    aerodromes('cappy', {'bertangles': 'sopwith-dolphin'}),
+    '// your flight, and everything else that the Corps has up: they hunt, and strike what guns are not yours\n'
+    + flight('your flight', 'Air start, your flight', 'sopwith-dolphin', 3, ' '.join(['airmen-britain'] * 3))
+    + air_start('team1', 'no_24', 'Air start, No. 24', -4200, -600, 1400, 'raf-se5a', 0, 3)
+    + air_start('team1', 'no_24b', 'Air start, the second flight', -4000, -5400, 1400, 'raf-se5a', 0, 3)
+    + air_start('team1', 'camels', 'Air start, the Camels', -4800, 2600, 1700, 'sopwith-camel', 340, 4)
+    + air_start('team1', 'camels_b', 'Air start, more Camels', -4400, 4600, 1500, 'sopwith-camel', 320, 4)
+    + air_start('team1', 'contact', 'Air start, the contact patrol', -3000, 800, 800, 'raf-be12', 300, 2)
+    + flight('No. 24', 'Air start, No. 24', 'raf-se5a', 3, ' '.join(['airmen-britain'] * 3))
+    + flight('the second flight', 'Air start, the second flight', 'raf-se5a', 3, ' '.join(['airmen-britain'] * 3))
+    + flight('the Camels', 'Air start, the Camels', 'sopwith-camel', 4, ' '.join(['airmen-britain'] * 4), delay=60)
+    + flight('more Camels', 'Air start, more Camels', 'sopwith-camel', 4, ' '.join(['airmen-britain'] * 4), delay=240)
+    + flight('the contact patrol', 'Air start, the contact patrol', 'raf-be12', 2, ' '.join(['airmen-britain'] * 2),
+             path('contact'))
+    + route('contact', [(-1600, -600, 800, SPOT), (-600, -2400, 800, SPOT), (-1800, -4200, 800, SPOT)]),
+    '// the German scouts over the advance, and the two-seaters that work ahead of their infantry\n'
+    + air_start('team2', 'triplanes', 'Air start, the triplanes', 2800, -800, 1600, 'fokker-dr1', 180, 5)
+    + air_start('team2', 'albatros', 'Air start, the Albatros', 3800, -3800, 1900, 'albatros-d5', 180, 6)
+    + air_start('team2', 'pfalz', 'Air start, the Pfalz', 3400, 2800, 1500, 'pfalz-d3', 200)
+    + air_start('team2', 'rumplers', 'Air start, the two-seaters', 2400, -2600, 900, 'rumpler-c4', 180, 3)
+    + flight('the triplanes', 'Air start, the triplanes', 'fokker-dr1', 5, ' '.join(['airmen-germany'] * 5), delay=30)
+    + flight('the Albatros', 'Air start, the Albatros', 'albatros-d5', 6, ' '.join(['airmen-germany'] * 6), delay=90)
+    + flight('the Pfalz', 'Air start, the Pfalz', 'pfalz-d3', 4, ' '.join(['airmen-germany'] * 4), delay=210)
+    + flight('the two-seaters', 'Air start, the two-seaters', 'rumpler-c4', 3, ' '.join(['airmen-germany'] * 3),
+             path('infantry'))
+    + route('infantry', [(-800, -2600, 800, SPOT), (1400, -4200, 900), (600, -800, 900)])
+    + ent('misc_balloon_team1', origin='-4400 3300 1500', angle=190, height=800)
+    + ent('misc_balloon_team2', origin='3600 -5200 1500', angle=170, height=800),
+], parts=('_world', '_landmarks', '_ambience', '_vegetation'), flak=True)
+
+
 def write(name):
     mission = MISSIONS[name]
     body = mission['body']()
-    nests = part(mission['map'], '_nests')
+    nests = mission.get('nests', str)(part(mission['map'], '_nests'))
     flak = mission.get('flak')
     text = mission['header'] + NOTE + '\n' + body[0] + ''.join(part(mission['map'], p) for p in mission['parts']) + \
         ('' if flak is None else guns(mission['map'], flak)) + ''.join(body[1:]) + '\n' + NESTS_BEGIN + nests + NESTS_END

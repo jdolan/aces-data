@@ -1,5 +1,5 @@
 # Britain's campaign: the missions of a British pilot, in date order, in the map list format. The Campaign
-# tab shows one row of tiles for each year of the war, and each mission opens as the one before it is won.
+# tab shows them in one grid of tiles, and each mission opens as the one before it is won.
 # The keys are the default game's practice ladders', in ../default/practice-team.lst.
 #
 # games        aces keeps the ladder out of the other game modules.
@@ -15,77 +15,82 @@
 	max_clients 48
 }
 {
-	tier 1915
+	tier 1
 	name flanders
 	scenario campaign-britain-1915-07-25
 }
 {
-	tier 1915
+	tier 1
 	name flanders
 	scenario campaign-britain-1915-09-25
 }
 {
-	tier 1916
+	tier 1
 	name flanders
 	scenario campaign-britain-1916-01-17
 }
 {
-	tier 1916
+	tier 1
 	name cappy
 	scenario campaign-britain-1916-04-02
 }
 {
-	tier 1916
+	tier 1
 	name cappy
 	scenario campaign-britain-1916-04-25
 }
 {
-	tier 1916
+	tier 1
 	name cappy
 	scenario campaign-britain-1916-07-01
 }
 {
-	tier 1916
+	tier 1
 	name cappy
 	scenario campaign-britain-1916-09-26
 }
 {
-	tier 1916
+	tier 1
 	name cappy
 	scenario campaign-britain-1916-11-23
 }
 {
-	tier 1917
+	tier 1
 	name cappy
 	scenario campaign-britain-1917-04-07
 }
 {
-	tier 1917
+	tier 1
 	name flanders
 	scenario campaign-britain-1917-06-07
 }
 {
-	tier 1917
+	tier 1
 	name flanders
 	scenario campaign-britain-1917-09-23
 }
 {
-	tier 1917
+	tier 1
 	name grappa
 	scenario campaign-britain-1917-12-03
 }
 {
-	tier 1918
+	tier 1
+	name cappy
+	scenario campaign-britain-1918-03-26
+}
+{
+	tier 1
 	name cappy
 	scenario campaign-britain-1918-04-21
 }
 {
-	tier 1918
+	tier 1
 	name cappy
 	scenario campaign-britain-1918-10-27
 }
 {
-	tier 1918
+	tier 1
 	name cappy
 	scenario campaign-britain-1918-11-11
 }
