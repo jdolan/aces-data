@@ -5,7 +5,7 @@
   wheel covers, a cowl in camouflage brown, metal parts on shared materials, linen cockpit walls. One later commit,
   `pieces.py` (a lister, changes no asset), is on the branch only.
 - **Rebuild:** `scripts/aces/aircraft/spad-s13/rebuild.sh` from the worktree, nothing else: it runs `plain.py`,
-  `cockpit.py`, `finishes.py`, then through `heavy.sh` `acsurfaces.py build surfaces/spad-s13.py` and
+  `cockpit.py`, `finishes.py`, `exhaust_normals.py` (turns the long pipes' inward faces; idempotent), then through `heavy.sh` `acsurfaces.py build surfaces/spad-s13.py` and
   `acdetail.py build detail/spad-s13.py`, then `acmaps.py --list` (must print nothing). Never edit it while it runs.
   - `finishes.py` classifies only from the ORIGINAL OBJs: on shipped OBJs it says "the parts have their materials"
     and moves nothing. To re-classify after changing `kind()`:
@@ -14,16 +14,13 @@
   - The second proving rebuild and `check_aces` were NOT run for round two, nor the audit (round one: 228 checks, 0
     failures; rods on a skin 64 to 7, engine 49 to 5, guns 76 to 4, ribs 38 to 21 degrees, stretched 12% to 7%).
 - **Left to do, worst first:**
-  1. Long exhaust pipes (`aircraft/spad-s13/exhaust`, in `spad-s13.obj`) near-black with no form: only about 35% of
-     their faces point outward. Cure: flip the inward faces' winding and write new `vn`; `rewood.write_obj` renumbers
-     `vt` only, and the edit must go before acleather's MARK at the OBJ's end.
   2. Manifold bends faceted: the mesh is coarse (normals are already shared); needs subdivision, not smoothing.
-  3. Underside greyer than the photographs' clear-doped cream: lift `PALE`/`LINEN` in `plain.py`, or cut `GRIME` (0.55).
+  3. Underside still a little grey of the photographs' cream (GRIME is now 0.3; lift `PALE`/`LINEN` in `plain.py`).
   4. Dark flecks on the belly behind the legs, and a dark smudge by the exhaust on the fuselage side: package paint;
      paint out in `plain.py`'s `fuso()`.
   5. Strut bindings every 32 cm (`BANDS` in `finishes.py`); real struts have 3 to 5. Tape still reads rather white.
   6. Tailplane trailing edge irregular; upper-wing roundels soft (package resolution).
-  7. Cockpit walls carry wear blotches: `'dentro': classes=['wood']` in `detail/spad-s13.py`; tan/green islands unchecked.
+  7. Cockpit walls still faintly blotched in the tan floor and wall islands (dentro now lays `linen` wear, not `wood`).
   8. Propeller not yet compared with the photographs (dark brown, satin). No close photograph of the instrument board.
 - **Tried, and no good:** inpainting the wing stripe and number by box (smears the camouflage: mask the markings' own
   colours only); recolouring all white to blue in the cockades (blue rim on the white underside: centres only);

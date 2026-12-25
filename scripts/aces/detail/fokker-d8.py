@@ -24,7 +24,7 @@ SKINS = {
     # The cowl, the decking, the axle's wing and the wheel covers, painted sheet and cloth (finishes.py takes the
     # struts, tyres and fittings off this skin): no chips, which stood white all over the cowl, little grime and
     # a third of the relief, so that the paint reads as paint on metal and not as stone.
-    'fuselage': dict(classes=from_surfaces(metal='lacquer', strut='paint'), wear=0.0, scratches=0.1, grime=0.08, relief=0.2),
+    'fuselage': dict(classes=from_surfaces(metal='lacquer', strut='paint'), wear=0.0, scratches=0.0, grime=0.08, relief=0.1),
     # cloth drawn tight and doped: less of the wear's relief and few scratches, which read as creases
     'fabric': dict(classes=from_surfaces(), relief=0.4, scratches=0.3),
     'tail': dict(classes=from_surfaces(), relief=0.4, scratches=0.3),

@@ -49,7 +49,7 @@ PALE = 120          # an engine part whose picture is paler than this is a rocke
 GREYGREEN = (84, 92, 76)
 # the exhaust: steel tube scorched dark, blue-grey with a little brown scale, matt, as the flying D.II's manifold is
 # (photos/albatros-d1, tval-d2-zk-jnb-cavit-51008317136.jpg). A rust brown read as a block of wood beside the plywood.
-RUST = (44, 42, 42)
+RUST = (34, 30, 29)
 
 
 def paint(name, rgb, shine, gloss, finish):
@@ -114,10 +114,11 @@ def scorch(name, rgb, shine, gloss, finish):
     shape = (512, 512)
     broad, scale, fine = noise(shape, 30, 1916), noise(shape, 7, 1917), noise(shape, 1.6, 1918)
     soot = np.clip(noise(shape, 18, 1919), 0.3, None) - 0.3
-    tone = 1 + 0.06 * broad + 0.05 * scale + 0.02 * fine - 0.25 * soot
-    tint = 1 + np.clip(scale, 0, None)[..., None] * np.array((0.22, 0.06, -0.08))       # the scale browner
+    tone = 1 + 0.05 * broad + 0.03 * scale + 0.02 * fine - 0.12 * soot
+    # the scale a little browner: at (0.22, 0.06, -0.08) a round pipe read as cork bark
+    tint = 1 + np.clip(scale, 0, None)[..., None] * np.array((0.07, 0.02, -0.03))
     write_material(FOLDER, PREFIX, name, np.array(rgb, float)[None, None] * tone[..., None] * tint,
-                   0.5 * fine + 0.4 * scale, np.dstack((shine * (1 + 0.15 * scale - 0.3 * soot),) * 3),
+                   0.12 * fine + 0.1 * scale, np.dstack((shine * (1 + 0.08 * scale - 0.15 * soot),) * 3),
                    gloss + 10 * scale, finish)
     with open(os.path.join(FOLDER, name + '.mat'), 'w') as f:
         f.write('{\n\tdiffusemap %s%s\n\troughness %g\n\thardness %g\n\tspecularity %g\n'
@@ -175,7 +176,7 @@ def main():
         open(path, 'w').write('\n'.join(kept) + '\n')
     print(', '.join('%d faces to %s' % (n, name) for name, n in sorted(total.items())) or 'the parts have their materials')
     paint('greygreen', GREYGREEN, 80, 150, (1, 1.5, 3))       # a satin sheen
-    scorch('exhaust', RUST, 45, 80, (1.2, 1, 1.5))            # matt, pitted, a dull steel's sheen
+    scorch('exhaust', RUST, 30, 80, (1, 1, 1.5))            # matt, pitted, a dull steel's sheen
     for name, shared in sorted(SHARED.items()):
         materials.assign(AIRCRAFT, PREFIX + name, shared)
 

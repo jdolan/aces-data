@@ -35,23 +35,23 @@
    "linen": 0.6998
   },
   "default": {
-   "gloss_median": 15.5,
+   "gloss_median": 15.6,
    "spec_mean": 0.107
   },
   "jasta10": {
-   "gloss_median": 15.5,
+   "gloss_median": 15.6,
    "spec_mean": 0.107
   },
   "jasta16": {
-   "gloss_median": 15.5,
+   "gloss_median": 15.6,
    "spec_mean": 0.107
   },
   "jasta4": {
-   "gloss_median": 15.5,
+   "gloss_median": 15.6,
    "spec_mean": 0.107
   },
   "jasta7": {
-   "gloss_median": 15.5,
+   "gloss_median": 15.6,
    "spec_mean": 0.107
   },
   "specularity": 1.25

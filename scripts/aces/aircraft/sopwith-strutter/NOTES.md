@@ -1,6 +1,6 @@
 # sopwith-strutter: where its polishing stands, 25 December 2026
 
-**State:** branch `polish-sopwith-strutter`, commit `b1c0cb67` (worktree `~/Coding/polish-sopwith-strutter`), handed to
+**State:** branch `polish-sopwith-strutter`, last pass after `b1c0cb67` (roundels' blue true, cockpit wood dark ply, cream wheel covers, a redder propeller) (worktree `~/Coding/polish-sopwith-strutter`), handed to
 Aircraft. Engine, guns, struts, wires, wheels and cockpit wood have materials of their own, the cowling is dull bare
 aluminium, the frame lines are soft: clearly better than the old main, not yet the N.28. Pictures:
 `~/Coding/aces-sources/pictures/sopwith-strutter-b1c0cb67/`; before: `sopwith-strutter-08c40344/`.
@@ -17,16 +17,15 @@ metals.py, acocclusion):
   check_g_aces on 41bc448b).
 
 **Left to do,** worst first:
-1. Cockpit: the woodwork ahead of the pilot is a loud orange and no instrument shows from the eye. The pine laid by
-   `boards()` in metals.py: darken it or use a paler wood; the board was never examined. No photograph of it exists.
-2. Lower and upper wings' roundels wash to lilac in the sun (views 01, 10). Look at the markings' fade in
-   `detail/sopwith-strutter.py` (`wings`, dirt=0.3, wear=0.45) and the clean skin's blue.
-3. Geometry: the Clerget's pushrods are square sticks; one tail control wire ends short of the fuselage skin (view 05,
+1. Cockpit: no instrument shows from the eye: the source's three dials lie at up 0.33 on a board at x 2.5, 0.43 m below
+   and 0.42 m ahead of the eye (about 45 degrees down), under the coaming. A board raised to up ~0.52 needs `PANEL` in
+   spec.py (mgg8.py `panel()` builds one) and a look from the seat; not tried. The woodwork is now the dark ply `cabin`.
+2. Geometry: the Clerget's pushrods are square sticks; one tail control wire ends short of the fuselage skin (view 05,
    near 1568,1174 of 3840x2160). Try `aircraft/fokker-e3/wires.py`.
-4. Flying wires read as thick black cord in shade (shared casting); the propeller lacks its tips' brass sheathing.
-5. The wings' khaki (80,68,40) is browner than the fuselage's (72,72,56); the upper wing's paint is soft toward the
-   leading edge (the source's 110 texels/m); wheel covers are plain khaki (the photographed machines have white, or red and white); no second livery.
-6. Audit leftovers: 3 engine parts on the fuselage skin (the cowl cheeks' rims), 0.01 m2 of the tail reads white.
+3. Flying wires read as thick black cord in shade (shared casting); the propeller lacks its tips' brass sheathing.
+4. The wings' khaki (80,68,40) is browner than the fuselage's (72,72,56); the upper wing's paint is soft toward the
+   leading edge (the source's 110 texels/m); wheel covers are all cream (the RAF Museum's are half red, half white); no second livery.
+5. Audit leftovers: 3 engine parts on the fuselage skin (the cowl cheeks' rims), 0.01 m2 of the tail reads white.
 
 **Tried, and no good:** shared `gunsteel` on the Vickers (flat light grey) and on wires (thick black cord); shared
 `casting` on the crankcase and undercarriage legs (white in the sun); spruce on the centre-section struts (they are

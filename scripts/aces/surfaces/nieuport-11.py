@@ -23,6 +23,9 @@ DROPS = [r'^nieuport11/(propblur|propdisc|freins|capot|trous|montants|pieds|axe|
 
 # The source's own relief on the linen is its painted streaks, which the engine drew as stucco on the fuselage's flat
 # sides and as bark on the wings: nearly none of it is kept. The weave stays.
+# The relief of the ribs drew broad dark bands under the viewer's light at the common 30 degrees: 16, as the AEG's and
+# the Albatroses'.
+RIB_LIMIT = 16.0
 CLASSES = dict(CLASSES, fabric=dict(CLASSES['fabric'], detail=1.5), ribbed=dict(CLASSES['ribbed'], detail=1.5))
 
 # The ribs and the finish go by colour photographs of the Musee de l'Air's original (c/n 976, shown as N 556), looked

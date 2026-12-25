@@ -9,6 +9,8 @@ F=target/aces/models/aircraft/albatros-b2
 $PY -I -B $A/finishes.py
 $PY -I -B $A/shared.py
 $PY -I -B $A/trailing.py
+$PY -I -B $A/leading.py
+$PY -I -B $A/taut.py
 $PY -I -B $A/smooth.py
 $PY -I -B $A/smooth.py mat
 $PY -I -B $A/nose.py
@@ -26,3 +28,4 @@ git checkout HEAD -- $F/alt.mat $F/asi.mat $F/divers.mat $F/fuelselector.mat $F/
   $F/pump.mat $F/tach.mat $F/texture_glass.mat $F/turn.mat $F/interior.jpg $F/interior_norm.jpg $F/interior_spec.png \
   src/aces/aircraft/albatros-b2/interior_class.png src/aces/aircraft/albatros-b2/interior_norm.jpg
 $PY -I -B $A/interior.py
+$PY -I -B $A/glass.py

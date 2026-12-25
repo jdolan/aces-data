@@ -136,6 +136,16 @@ def linen(folder, name):
     write_material(folder, 'aircraft/%s/' % name, 'cover', colour, 0.0 * cloud, shine, 120 + 4 * broad, (0.5, 1.0, 1.25))
 
 
+def spoke(folder, name):
+    """The spokes' and the rim's material: dull dark steel, with little shine, so that from far off they read as a
+    fine grey web and no spoke catches the sun white."""
+    shape = (256, 256)
+    broad, cloud = noise(shape, 30, 1941), noise(shape, 8, 1942)
+    colour = np.array((70.0, 72.0, 76.0))[None, None] * (1 + 0.04 * broad + 0.02 * cloud)[..., None]
+    shine = np.dstack((22 * (1 + 0.05 * broad),) * 3)
+    write_material(folder, 'aircraft/%s/' % name, 'spoke', colour, 0.0 * cloud, shine, 60 + 4 * broad, (0.8, 1.0, 1.0))
+
+
 def stretch(p, uv):
     """How many times longer a face's texels are one way than the other, on the model."""
     e = np.array([p[1] - p[0], p[2] - p[0]])
@@ -209,6 +219,7 @@ def wheels(faces, v):
     return tyre, cover, hub, cones
 
 
+RIM_SIDES = 48
 SPOKES, SPOKE, LACE = 16, 0.003, 0.45       # to a flange; a spoke's radius in metres; how far round it leans, radians
 
 
@@ -238,6 +249,17 @@ def spokes(cones):
                        np.array((centre[0] + rim * np.cos(lean), centre[1] + rim * np.sin(lean), at)), SPOKE)
     for one, other in zip(cones[::2], cones[1::2]):
         out += rod(np.array((*one[0], one[2])), np.array((*other[0], other[2])), 0.4 * one[1], 10)
+        # the rim: a band at the spokes' ends, between the two flanges' ends, facing out
+        centre, radius, z0, z1 = one[0], one[3], one[4], other[4]
+        for k in range(RIM_SIDES):
+            a, b = (2 * np.pi * (k + j) / RIM_SIDES for j in (0, 1))
+            q = [np.array((centre[0] + radius * np.cos(t), centre[1] + radius * np.sin(t), z)) for t, z in
+                 ((a, z0), (b, z0), (b, z1), (a, z1))]
+            for tri in ((q[0], q[1], q[2]), (q[0], q[2], q[3])):
+                out_ = np.array([(tri[0] + tri[1] + tri[2]) / 3 - np.array((*centre, tri[0][2]))])[0]
+                if np.cross(tri[1] - tri[0], tri[2] - tri[0]) @ np.array((out_[0], out_[1], 0.0)) < 0:
+                    tri = tri[::-1]
+                out.append(tri)
     return out
 
 
@@ -273,6 +295,7 @@ def main():
     sheet(folder, name)
     laminate(folder, name)
     linen(folder, name)
+    spoke(folder, name)
     at = parts_at(name)
     clean = np.asarray(Image.open(os.path.join(SCRIPTS, '..', '..', 'src', 'aces', 'aircraft', name, 'texture.jpg'))
                        .convert('RGB')).astype(float)
@@ -337,7 +360,7 @@ def main():
                 mapped.append('vt %.5f %.5f' % (up / BLADE[0], x / BLADE[1]))
                 c[1] = str(first['vt'] + sum(1 for l in mapped if l.startswith('vt ')))
             wood.append('f ' + ' '.join('/'.join(c) for c in corners))
-        rounded, index = smooth(found, v, vn) if found else ([], [])
+        rounded, index = smooth(found + nose, v, vn) if found or nose else ([], [])
         mapped += rounded
         index = iter(index)
         for corners in found:
@@ -351,6 +374,7 @@ def main():
             for c, uv in zip(corners, flat(v[[int(c[0]) - 1 for c in corners]])):
                 mapped.append('vt %.5f %.5f' % uv)
                 c[1] = str(first['vt'] + sum(1 for l in mapped if l.startswith('vt ')))
+                c[2:] = [str(first['vn'] + next(index))]
             rolled.setdefault('aircraft/%s/cover' % name, []).append('f ' + ' '.join('/'.join(c) for c in corners))
         if round_:
             tyre, _, hub, cones = wheels(round_, v)
@@ -369,7 +393,7 @@ def main():
                     corners.append('%d/%d/%d' % (len(v) + sum(1 for l in mapped if l.startswith('v ')),
                                                  first['vt'] + sum(1 for l in mapped if l.startswith('vt ')),
                                                  first['vn'] + sum(1 for l in mapped if l.startswith('vn '))))
-                rolled.setdefault(STEEL + ' ', []).append('f ' + ' '.join(corners))
+                rolled.setdefault('aircraft/%s/spoke' % name, []).append('f ' + ' '.join(corners))
             for to, tile, some in zip(('materials/rubber', STEEL),
                                       (materials.FINISH['rubber'][1], materials.FINISH['gunsteel'][1]),
                                       (tyre, hub)):

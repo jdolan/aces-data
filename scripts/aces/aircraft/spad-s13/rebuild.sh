@@ -10,6 +10,7 @@ cd "$A"
 "$PY" -I -B "$HERE/plain.py"
 "$PY" -I -B "$HERE/cockpit.py"
 "$PY" -I -B "$HERE/finishes.py"
+"$PY" -I -B "$HERE/exhaust_normals.py"
 "$HEAVY" "$PY" -I -B acsurfaces.py build surfaces/spad-s13.py
 "$HEAVY" "$PY" -I -B acdetail.py build detail/spad-s13.py
 "$PY" -I -B acmaps.py --list

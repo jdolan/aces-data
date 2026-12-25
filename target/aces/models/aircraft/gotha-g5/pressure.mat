@@ -1,0 +1,8 @@
+{
+	diffusemap aircraft/gotha-g5/pressure
+	roughness 0
+	hardness 2
+	specularity 2
+	normalmap aircraft/gotha-g5/pressure_norm
+	specularmap aircraft/gotha-g5/pressure_spec
+}

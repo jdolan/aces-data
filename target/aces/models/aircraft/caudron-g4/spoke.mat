@@ -1,0 +1,6 @@
+{
+	diffusemap aircraft/caudron-g4/spoke
+	roughness 0.8
+	hardness 1
+	specularity 1
+}

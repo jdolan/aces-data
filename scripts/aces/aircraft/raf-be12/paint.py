@@ -41,6 +41,8 @@ GROUND = np.array((58.0, 60.0, 57.0))     # the sheets' ground, where no face is
 EDGE = {'be12_wings': 55.0, 'be12_fuse': 25.0}
 BOARD = (0.0, 0.30, 0.36, 0.50)          # the instrument board on cockpit_2's sheet, as fractions of it
 HONEY = (150.0, 112.0, 68.0)
+CREAM = (192.0, 178.0, 140.0)            # clear-doped linen from below
+RIBS = 0.33                             # the ribs' spacing, in metres, as surfaces/raf-be12.py's
 KEPT = 0.12                             # how much of the fabric's own light and dark is kept
 
 
@@ -48,8 +50,43 @@ def facing(skin, size):
     """Which way each texel of a skin faces on the model: 1 up, 2 down, 0 to a side, from the shipped OBJs' faces
     (their winding gives one sign or the other: only that the two differ matters here)."""
     faces = [f for path in sorted(glob.glob(os.path.join(MODEL, '*.obj'))) for f in aeg.faces_of(path, skin)]
-    _, normal = aeg.raster(size, [uv % 1 for _, uv in faces], [p for p, _ in faces])
-    return np.where(normal[..., 1] > 0.3, 1, np.where(normal[..., 1] < -0.3, 2, 0))
+    # the walls about the wings' edges, which finishes.py lays over a plain stretch of fabric, go first: where one
+    # shares texels with the surface, the surface's way is the texel's
+    faces.sort(key=lambda f: abs(aeg.facing(f[0])[1]) > 0.5)
+    place, normal = aeg.raster(size, [uv % 1 for _, uv in faces], [p for p, _ in faces])
+    return np.where(normal[..., 1] > 0.3, 1, np.where(normal[..., 1] < -0.3, 2, 0)), place
+
+
+def roundels(a):
+    """The fuselage's roundels, which the source paints as a blue ring about a red centre: on PC10 the roundel was
+    blue, white and red in the proportions 5 to 3 to 1 (be12-period-q63795 shows the white). Each is repainted so,
+    in the source's own blue and red, keeping each texel's own light and dark. Returns how many."""
+    r, g, b = a[..., 0], a[..., 1], a[..., 2]
+    red = (r > 140) & (g < 80) & (b < 80)
+    blue = (b > r + 20) & (b > g + 15) & (b > 60)
+    labels, n = ndimage.label(red)
+    done = 0
+    for k in range(1, n + 1):
+        ys, xs = np.nonzero(labels == k)
+        if len(ys) < 400 * (a.shape[0] / 2048.0) ** 2:
+            continue
+        cy, cx, inner = ys.mean(), xs.mean(), np.sqrt(len(ys) / np.pi)
+        y0, y1, x0, x1 = [int(v) for v in (cy - 3 * inner, cy + 3 * inner + 1, cx - 3 * inner, cx + 3 * inner + 1)]
+        yy, xx = np.mgrid[y0:y1, x0:x1]
+        d = np.hypot(yy - cy, xx - cx)
+        ring = blue[y0:y1, x0:x1] & (d < 3 * inner)
+        if ring.sum() < len(ys):
+            continue
+        outer = np.percentile(d[ring], 98)
+        box = a[y0:y1, x0:x1]
+        lum = box.mean(-1)
+        tone = np.clip(lum / np.maximum(ndimage.gaussian_filter(lum, 6), 8.0), 0.85, 1.15)
+        colours = np.array([box[(d < inner * 0.8)].mean(0), (196.0, 190.0, 172.0), box[ring].mean(0)])
+        which = np.where(d < outer / 5, 0, np.where(d < outer * 3 / 5, 1, 2))
+        inside = d < outer
+        box[inside] = colours[which[inside]] * tone[inside][:, None]
+        done += 1
+    return done
 
 
 def even(a, skin):
@@ -63,7 +100,7 @@ def even(a, skin):
     fabric = (r >= g - 4) & (g > b + 6) & (b < 0.86 * r) & (g > 0.62 * r) & (top > 45)
     light = a.mean(-1)
     sigma = 40.0 * a.shape[0] / 2048
-    way = facing(skin, a.shape[0])
+    way, place = facing(skin, a.shape[0])
     out = a.copy()
     for k in (0, 1, 2):
         part = fabric & (way == k)
@@ -78,6 +115,20 @@ def even(a, skin):
         keep = KEPT + (1 - KEPT) * np.clip((differs - edge) / 25, 0, 1)
         keep = ndimage.gaussian_filter(keep, 1.0)
         evened = about + (a - about) * keep[..., None]
+        if k == 2 and light[part].mean() > 110:
+            # The clear-doped linen below: the source's is a dull ochre that the game drew as khaki. The photographs'
+            # (re8-duxford-f3556-b from below, be2c-g-awyi-flight) is a warm cream, with each rib a thin dark line
+            # where the light through the linen is stopped: the cream is lifted to CREAM, and on the wings' sheet
+            # the ribs are drawn, a third of a metre apart as the relief's are.
+            # (only where the fabric about a texel is itself light: a seam's few khaki texels that face down stay)
+            cream = part & (about.mean(-1) > 110)
+            lifted = evened * (np.array(CREAM) / evened[cream].mean(0))
+            if skin == 'be12_wings':
+                span = np.abs(place[..., 2])
+                offset = np.where(place[..., 0] < -2.0, 0.0, 0.32)          # the tailplane's ribs start at its root
+                off = np.abs((span - offset + RIBS / 2) % RIBS - RIBS / 2)
+                lifted = lifted * (1 - 0.14 * np.exp(-(off / 0.007) ** 2))[..., None]
+            evened[cream] = lifted[cream]
         out[part] = evened[part]
     # The sheet's ground shows as a grey blur along a wing's leading edge, where a face's texels reach past its
     # island: the ground within a few texels of the paint takes its nearest paint.
@@ -107,6 +158,7 @@ def main():
     Image.fromarray(np.clip(even(a, 'be12_wings'), 0, 255).round().astype(np.uint8)).save(os.path.join(OUT, 'be12_wings.png'))
     print('the fin: %d texels to %s' % (olive.sum(), khaki.round()))
     a = np.asarray(Image.open(os.path.join(UP, 'be12_fuse.png')).convert('RGB'), float)
+    print('the fuselage: %d roundels given their white ring' % roundels(a))
     Image.fromarray(np.clip(even(a, 'be12_fuse'), 0, 255).round().astype(np.uint8)).save(os.path.join(OUT, 'be12_fuse.png'))
     for name in ('cockpit_1', 'cockpit_2'):
         a = np.asarray(Image.open(os.path.join(UP, name + '.png')).convert('RGB'), float)

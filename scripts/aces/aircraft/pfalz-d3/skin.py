@@ -500,7 +500,36 @@ def paint_panel():
     out[wood] = a[wood] * np.array((0.66, 0.70, 0.80))                                                   # the plank, less orange
     white = (lum > 215) & (np.ptp(a, -1) < 22)
     out[white] = a[white] * 0.86                                                                         # dial faces: ivory, not stark
-    Image.fromarray(np.clip(out, 0, 255).astype(np.uint8)).save(path, quality=92)
+    picture = Image.fromarray(np.clip(out, 0, 255).astype(np.uint8))
+    needles(picture)
+    picture.save(path, quality=92)
+
+
+# The atlas's dials are the source's, and good: German faces with their makers' names (pressure, temperature, height,
+# the Morell revolution counter, airspeed). They had no needles. Each: its square on the atlas (u from, u to, v from,
+# v to), the pivot and the needle's tip as parts of the square, from its top left: at rest, on the scale's first mark.
+NEEDLES = (
+    ((0.545, 0.735, 0.78, 0.97), (0.50, 0.50), (0.31, 0.74)),       # pressure: at 0
+    ((0.301, 0.467, 0.013, 0.179), (0.50, 0.71), (0.24, 0.50)),     # temperature: cold, from its own pivot
+    ((0.297, 0.539, 0.723, 0.96), (0.50, 0.50), (0.44, 0.76)),      # height: at 0
+    ((0.025, 0.277, 0.444, 0.699), (0.50, 0.50), (0.63, 0.25)),     # revolutions: at the scale's start
+    ((0.741, 0.993, 0.752, 1.0), (0.50, 0.50), (0.59, 0.24)),       # airspeed: at the scale's start
+)
+
+
+def needles(picture):
+    from PIL import ImageDraw
+    wide, tall = picture.size
+    draw = ImageDraw.Draw(picture)
+    ink = (22, 22, 22)
+    for (u0, u1, v0, v1), pivot, tip in NEEDLES:
+        x0, y0, w, h = u0 * wide, (1 - v1) * tall, (u1 - u0) * wide, (v1 - v0) * tall
+        a = (x0 + pivot[0] * w, y0 + pivot[1] * h)
+        b = (x0 + tip[0] * w, y0 + tip[1] * h)
+        tail = (a[0] - 0.22 * (b[0] - a[0]), a[1] - 0.22 * (b[1] - a[1]))     # a short counterweight
+        draw.line((tail, b), fill=ink, width=max(3, int(w / 90)))
+        r = w / 36
+        draw.ellipse((a[0] - r, a[1] - r, a[0] + r, a[1] + r), fill=ink)
 
 
 COWL = M + 'cowl'
@@ -510,15 +539,16 @@ COWL_JOINTS = (1.95, 2.62)              # the panels' joints, round the nose
 COWL_LINES = (0.0, 0.52, 1.0)           # and along it, as parts of the half turn from the top: the hinge, the side, the keel
 
 
-def lay_cowl(obj):
+def lay_cowl(obj, fuselage):
     """The nose's shell on a sheet of its own, rolled out about its axis (both sides share it), so that its panels'
     joints and their fasteners can be drawn where they are: on a repeating tile each would come again as a grid. The
-    small sheet parts take the plain strip below."""
+    small sheet parts take the plain strip below, and so does every part of another file: the propeller's hub is bare
+    metal, and must not take a livery's nose colour."""
     faces = obj.groups.get(COWL, [])
     out = []
     for group in o400.components(obj, faces):
         p = np.array([obj.p[c[0] - 1] for face in group for c in face])
-        shell = len(group) > 140 and np.ptp(p, axis=0).min() > 0.15     # sheet with a body: a diagonal wire fills a box too, but has few faces
+        shell = fuselage and len(group) > 140 and np.ptp(p, axis=0).min() > 0.15     # sheet with a body: a diagonal wire fills a box too, but has few faces
         for face in group:
             uv = []
             for v, _, n in face:
@@ -602,7 +632,7 @@ def main():
         moved = lay_out(obj, name, section)
         if name == 'propeller.obj':
             lay_propeller(obj)
-        lay_cowl(obj)                                   # every file: the wings' wires wear the cowl's sheet too
+        lay_cowl(obj, name == 'pfalz-d3.obj')                                   # every file: the wings' wires wear the cowl's sheet too
         obj.groups = {k: v for k, v in obj.groups.items() if v}
         obj.write()
         if moved:
