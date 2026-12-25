@@ -109,11 +109,6 @@ def exhaust(q):
 LEGS = 'aircraft/albatros-b2/legs'
 
 
-def louvre(q):
-    """Whether a face of the wings' skin is a louvre's, low on the nose's side: they wore the linen and stood pale."""
-    return q[:, 0].min() > 1.2 and q[:, 1].max() < -0.2 and 0.4 < np.abs(q[:, 2]).min() and np.abs(q[:, 2]).max() < 0.56
-
-
 def low(q):
     """Whether a face of the dull steel is the undercarriage's: its legs, axle and wheel covers, all under the fuselage."""
     return q[:, 1].max() < -0.15 and q[:, 0].min() > 1.5
@@ -173,8 +168,7 @@ def main():
     reassign('wheel', 'rubber', planar('rubber'), only=('wheels.obj',))
     # the legs, the axle fairing and the hub are dull steel, painted or blued, not polished: it glitters in the sun
     reassign('materials/steel', 'gunsteel', planar('gunsteel'))
-    # the louvres on the nose's sides in the cowl's grey, and the undercarriage a step lighter than the shared steel
-    reassign('aircraft/albatros-b2/texture', COWL, wrapped('casting'), only=('albatros-b2.obj',), pick=louvre)
+    # the undercarriage a step lighter than the shared steel
     reassign('materials/gunsteel', LEGS, planar('gunsteel'), pick=low)
     legs()
     rewood.RECIPES[AIRCRAFT] = [dict(material=SKIN + '_wood', to='woods/spruce', wood='spruce', struts=True)]
