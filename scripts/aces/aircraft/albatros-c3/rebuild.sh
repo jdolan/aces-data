@@ -18,6 +18,9 @@ cp "$D"/parabellum* "$D"/spandau* "$KEEP"/
 # first, so that the skins are made for the faces that still wear them
 $PY -I -B "$HERE/finishes.py"
 $PY -I -B "$HERE/engine.py"
+# the nose's smeared paint made plain, then the linen, the plywood and the markings cleaned: the skins' pictures
+$PY -I -B "$HERE/nose.py"
+$PY -I -B "$HERE/clean.py"
 $HEAVY $PY -I -B "$A/acsurfaces.py" build "$A/surfaces/albatros-c3.py"
 $PY -I -B "$A/acdetail.py" classes "$A/detail/albatros-c3.py"
 $HEAVY $PY -I -B "$A/acdetail.py" build "$A/detail/albatros-c3.py"

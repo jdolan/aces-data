@@ -22,7 +22,7 @@ and its wheels' covers.
 Run it after finishes.py, and acocclusion.py after it. Run with Python's -I; needs numpy and Pillow. Run it again and
 nothing moves.
 """
-import glob, os, sys
+import glob, math, os, sys
 import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -48,7 +48,12 @@ RINGED = '# fittings.py: the gun rings'
 
 DIALS = '# fittings.py: the board\'s dials'
 # what stands on the board: the model's instrument, and how far toward the left wing its copy stands from it
-COPIES = (('asi', 0.265), ('alt', -0.275), ('asi', 0.56), ('asi', -0.16))
+# each copy: the dial it is taken from, how far left it goes, its quarter of the gauges' picture (across, up), and how
+# far its needle turns from upright, anticlockwise as the pilot sees it: the aircraft stands on the ground, its engines
+# stopped, so the tachometer and the oil are at their lowest marks and the radiator at about 10
+COPIES = (('asi', 0.265, (0, 1), 0), ('asi', 0.135, (1, 0), 108), ('asi', 0.56, (1, 1), 135), ('asi', -0.16, (0, 0), 135))
+GAUGES = 1024                                   # the gauges' picture: compass and tachometer above, oil and radiator below
+LETTERS = os.path.join(FOLDER, '..', '..', '..', 'ui', 'fonts', 'LibreFranklin-SemiBold.ttf')    # aces-data's own
 BOARD = (1024, 512)                             # the board's picture
 BOARD_AT = ((-0.53, 1.06), (-0.49, 0.345))      # its left edge and width, its foot and height, in metres
 COVER = 0.30                                    # a wheel cover's radius, to the picture's edge
@@ -231,8 +236,18 @@ def board(obj):
         return 0
     added = 0
     first = {m: list(obj.groups[m]) for m in (M + 'alt', M + 'asi', M + 'glass_ffffff')}     # the model's own
-    for name, shift in COPIES:
+    gauges = obj.groups.setdefault(M + 'gauges', [])
+    for name, shift, (qx, qy), turn in COPIES:
         faces = first[M + name]
+        needle, hub = set(), None           # the needle is the dial's narrow part; its hub is the face's middle
+        for part in finishes.components(obj, faces):
+            q = np.array([obj.p[c[0] - 1] for face in part for c in face])
+            uv = np.array([obj.t[c[1] - 1] for face in part for c in face], dtype=float)
+            if np.ptp(q[:, 2]) < 0.01:
+                needle = {c[0] for face in part for c in face}
+            elif uv[:, 0].mean() > 0.5 and uv[:, 1].mean() > 0.5 and np.ptp(q[:, 0]) < 0.001:
+                hub = (q.min(0) + q.max(0)) / 2
+        cos, sin = math.cos(math.radians(turn)), math.sin(math.radians(turn))
         p = np.array([obj.p[c[0] - 1] for face in faces for c in face])
         low, high = p.min(0) - 0.01, p.max(0) + 0.01
         for material in (M + name, M + 'glass_ffffff'):
@@ -245,16 +260,92 @@ def board(obj):
                 for v, t, n in face:
                     if v not in new:
                         words = obj.v[v - 1].split()
-                        words[3] = '%.6f' % (float(words[3]) + shift)
+                        at = np.array(obj.p[v - 1], dtype=float)
+                        if v in needle and turn and hub is not None:
+                            up, left = at[1] - hub[1], at[2] - hub[2]
+                            at[1], at[2] = hub[1] + up * cos - left * sin, hub[2] + up * sin + left * cos
+                            words[2] = '%.6f' % at[1]
+                        at[2] += shift
+                        words[3] = '%.6f' % at[2]
                         obj.v.append(' '.join(words))
-                        obj.p.append(obj.p[v - 1] + (0, 0, shift))
+                        obj.p.append(at)
                         new[v] = len(obj.v)
                     corners.append((new[v], t, n))
-                copy.append(corners)
+                uv = np.array([obj.t[t - 1] for _, t, _ in corners], dtype=float)
+                if material == M + name and uv[:, 0].mean() > 0.5 and uv[:, 1].mean() > 0.5:     # the dial's own face
+                    gauges.append([(v, obj.texture((round(float(obj.t[t - 1][0]) - 0.5 + 0.5 * qx, 5),
+                                                    round(float(obj.t[t - 1][1]) - 0.5 + 0.5 * qy, 5))), n)
+                                   for v, t, n in corners])
+                else:
+                    copy.append(corners)
             obj.groups[material] += copy
             added += len(copy)
     obj.head.append(DIALS)
     return added
+
+
+def paint_gauges():
+    """The faces of the four dials that were copies: a compass, a tachometer, and the oil's and the radiator's gauges, white
+    on black, each on its quarter of one picture, about that quarter's middle as the model's own dials are."""
+    from PIL import Image, ImageDraw, ImageFont
+    q = 1024                                    # drawn at twice the size, then halved
+    sheet = Image.new('L', (2 * q, 2 * q), 0)
+
+    def dial(qx, qy, low, high, step, minor, name, unit, scale=1):
+        im = Image.new('L', (q, q), 0)
+        d = ImageDraw.Draw(im)
+        c, r = q / 2, 0.44 * q
+        big, small = ImageFont.truetype(LETTERS, int(0.075 * q)), ImageFont.truetype(LETTERS, int(0.05 * q))
+        d.arc((c - r, c - r, c + r, c + r), 135, 45, fill=255, width=int(0.008 * q))
+        count = round((high - low) / minor)
+        for i in range(count + 1):
+            value = low + i * minor
+            a = math.radians(225 - 270 * i / count)
+            major = abs(value / step - round(value / step)) < 1e-6
+            inner = r - (0.075 if major else 0.04) * q
+            d.line((c + inner * math.cos(a), c - inner * math.sin(a), c + r * math.cos(a), c - r * math.sin(a)),
+                   fill=255, width=int((0.012 if major else 0.006) * q))
+            if major:
+                at = r - 0.145 * q
+                d.text((c + at * math.cos(a), c - at * math.sin(a)), '%d' % round(value / scale), font=big, fill=255, anchor='mm')
+        d.text((c, c - 0.14 * q), name, font=small, fill=255, anchor='mm')
+        d.text((c, c + 0.3 * q), unit, font=small, fill=255, anchor='mm')
+        sheet.paste(im, (qx * q, (1 - qy) * q))
+
+    def compass(qx, qy):
+        im = Image.new('L', (q, q), 0)
+        d = ImageDraw.Draw(im)
+        c, r = q / 2, 0.44 * q
+        big, small = ImageFont.truetype(LETTERS, int(0.1 * q)), ImageFont.truetype(LETTERS, int(0.052 * q))
+        d.ellipse((c - r, c - r, c + r, c + r), outline=255, width=int(0.008 * q))
+        for degrees in range(0, 360, 5):
+            a = math.radians(90 - degrees)
+            major = degrees % 30 == 0
+            inner = r - (0.07 if major else 0.045 if degrees % 10 == 0 else 0.025) * q
+            d.line((c + inner * math.cos(a), c - inner * math.sin(a), c + r * math.cos(a), c - r * math.sin(a)),
+                   fill=255, width=int((0.012 if major else 0.006) * q))
+            if major:
+                at = r - 0.14 * q
+                point = {0: 'N', 90: 'E', 180: 'S', 270: 'W'}.get(degrees)
+                d.text((c + at * math.cos(a), c - at * math.sin(a)), point or '%d' % (degrees // 10),
+                       font=big if point else small, fill=255, anchor='mm')
+        sheet.paste(im, (qx * q, (1 - qy) * q))
+
+    compass(0, 1)
+    dial(1, 1, 400, 2000, 200, 50, 'REVS PER MIN', 'x 100', 100)
+    dial(0, 0, 0, 60, 10, 2, 'OIL', 'LBS PER SQ IN')
+    dial(1, 0, 0, 100, 10, 2, 'RADIATOR', 'CENT.')
+    white = np.asarray(sheet.resize((GAUGES, GAUGES), Image.LANCZOS), dtype=np.float32) / 255
+    colour = (np.array((12.0, 12.0, 12.0)) * (1 - white[..., None]) + np.array((226.0, 222.0, 208.0)) * white[..., None])
+    shine = 50 + 20 * white
+    write_material(FOLDER, M, 'gauges', colour, 0.15 * white, np.dstack((shine,) * 3), 150, (0.0, 2.0, 2.0))
+    with open(os.path.join(FOLDER, 'gauges.mat'), 'w') as f:
+        f.write('{\n\tdiffusemap %sgauges\n\troughness 0\n\thardness 2\n\tspecularity 2\n\tnormalmap %sgauges_norm\n'
+                '\tspecularmap %sgauges_spec\n}\n' % (M, M, M))
+    cfg = os.path.join(FOLDER, 'model.cfg')             # the gauges are of the cockpit, as the other dials are
+    text = open(cfg).read()
+    if '"face" "gauges"' not in text:
+        open(cfg, 'w').write(text.replace('"face" "asi"\n', '"face" "asi"\n"face" "gauges"\n'))
 
 
 def paint_board():
@@ -353,6 +444,7 @@ def main():
     paint_covers()
     paint_ring()
     paint_exhaust()
+    paint_gauges()
     print(('fitted: ' + ', '.join(said)) if said else 'every fitting is in its place')
 
 

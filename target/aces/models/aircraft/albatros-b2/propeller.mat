@@ -1,0 +1,8 @@
+{
+	diffusemap aircraft/albatros-b2/propeller
+	normalmap aircraft/albatros-b2/propeller_norm
+	specularmap aircraft/albatros-b2/propeller_spec
+	roughness 0.75
+	hardness 1.25
+	specularity 2.5
+}

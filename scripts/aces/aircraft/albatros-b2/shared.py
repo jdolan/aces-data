@@ -101,14 +101,20 @@ def on_cover(q):
     return abs(n[2]) > 0.8 and np.hypot(c[0] - WHEEL[0], c[1] - WHEEL[1]) < 0.245
 
 
+def exhaust(q):
+    """Whether a face of the engine is an exhaust stub's: the six pipes on the cylinders' right, at their heads."""
+    return q[:, 2].max() < -0.055 and 0.6 < q[:, 1].min() and q[:, 1].max() < 0.72 and 2.5 < q[:, 0].min()
+
+
 def cowl():
-    """The cowl's own material: the shared cast aluminium's picture, a third lighter (the Sk 1's nose is one pale grey
+    """The cowl's own material: the shared cast aluminium's picture, lighter and plainer (the Sk 1's nose is one pale grey
     all round; the casting's own is dark for a part in shade) and with a gentler relief, its maps the casting's."""
     src = os.path.join(materials.MODELS, 'materials', 'casting.jpg')
-    grey = np.clip(np.asarray(rewood.Image.open(src).convert('RGB')).astype(np.float32) * 1.6, 0, 255).astype(np.uint8)
+    grey = np.asarray(rewood.Image.open(src).convert('RGB')).astype(np.float32) * 1.6
+    grey = np.clip(0.25 * grey + 0.75 * grey.mean((0, 1)), 0, 255).astype(np.uint8)       # paint: a quarter of the casting's mottle
     rewood.Image.fromarray(grey).save(os.path.join(FOLDER, 'cowl.jpg'), quality=95, subsampling=0)
     with open(os.path.join(FOLDER, 'cowl.mat'), 'w') as f:
-        f.write('{\n\tdiffusemap aircraft/albatros-b2/cowl\n\troughness 0.5\n\thardness 1.5\n\tspecularity 2\n'
+        f.write('{\n\tdiffusemap aircraft/albatros-b2/cowl\n\troughness 0.1\n\thardness 1.5\n\tspecularity 2\n'
                 '\tnormalmap materials/casting_norm\n\tspecularmap materials/casting_spec\n}\n')
 
 
@@ -133,6 +139,8 @@ def main():
                                ('cowl', COWL, wrapped('casting')), ('materials/aluminium', COWL, wrapped('casting')),
                                ('materials/casting', COWL, wrapped('casting'))]:       # the cowl, as it was once on these
         reassign(part, name, mapper)
+    # the exhaust stubs in heated copper-brown, as Krakow's B.IIa has them, not the engine's black
+    reassign('materials/enamel', 'copper', planar('copper'), only=('albatros-b2.obj',), pick=exhaust)
     cowl()
     # the wheels: the covers plain painted grey steel, the tyres black rubber (Malmen's Sk 1: dark grey covers, black tyres)
     reassign('wheel', 'gunsteel', planar('gunsteel'), only=('wheels.obj',), pick=on_cover)

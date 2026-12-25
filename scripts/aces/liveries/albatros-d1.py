@@ -10,11 +10,16 @@ UP = os.path.join(os.environ.get('ACES_SOURCES', '~/Coding/aces-sources'), 'alba
 
 def whole(fuse, wings):
     """A livery of FlightGear's fuselage and wing textures, by their upscales' names."""
-    return {'albd2_f': [dict(op='image', image=os.path.join(UP, fuse + '.png'))],
-            'albd2_w': [dict(op='image', image=os.path.join(UP, wings + '.png'))]}
+    return {'albd2_f': [dict(op='image', image=os.path.join(UP, fuse + '_varnished.png'))],     # plywood.py's
+            'albd2_w': [dict(op='image', image=os.path.join(UP, wings + '_clean.png'))]}     # plywood.py's too
 
 
 ABOUT, LIVERIES = {}, {}
+
+# The default: the model's own albd2_F, a plain varnished machine with the national crosses, laid over the clean skin,
+# which is the bare airframe without them (aircraft/albatros-d1/plywood.py).
+DEFAULT = {'albd2_f': [dict(op='image', image=os.path.join(UP, 'albd2_F_varnished.png'))],
+           'albd2_w': [dict(op='image', image=os.path.join(UP, 'albd2_W_clean.png'))]}
 
 ABOUT['jasta4'] = ("An Albatros D.I of Jasta 4, autumn 1916, as FlightGear paints its serial D.460/16, one of the "
                    "D.I's first fifty (D.421/16 to D.470/16): a varnished plywood fuselage, the tail green, the wings "

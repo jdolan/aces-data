@@ -29,6 +29,8 @@ if [ "$OUT" != "$DATA" ]; then
     echo "converted into $OUT; the steps after it work on the data's own directory, so they are not run"
     exit 0
 fi
+# the struts, wires and the observer's ring in dull olive-grey paint, in the clean skin
+"$PYTHON" -I "$HERE/$NAME/struts.py"
 "$PYTHON" -I "$Q/scripts/aces/acwheels.py" "$WORK/acwheels" $NAME
 "$PYTHON" -I "$Q/scripts/aces/acround.py" $NAME
 "$PYTHON" -I "$Q/scripts/aces/acbreak.py" "$WORK/acbreak" $NAME
@@ -41,5 +43,7 @@ fi
 # the pilot's Spandau, the Albatros D.III's
 "$PYTHON" -I "$Q/scripts/aces/acborrow.py" $NAME
 "$PYTHON" -I "$Q/scripts/aces/acweapon.py" $NAME
+# the engine, cowl, propeller, observer's gun and tyres take materials of their own, and the shared metals
+"$PYTHON" -I "$HERE/$NAME/finishes.py"
 # the ambient occlusion of what ships, last: whatever writes an OBJ again drops it
 "$PYTHON" -I "$Q/scripts/aces/acocclusion.py" $NAME

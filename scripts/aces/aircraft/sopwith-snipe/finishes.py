@@ -12,7 +12,7 @@ of one flat colour each, and its airscrew grey.
 - the tail skid: `skid`
 - the Bentley's cylinders, pushrods and plates: the shared blued steel; its crankcase and the airframe's small
   castings: the shared cast aluminium; its induction pipes: the shared copper
-- the Vickers guns and the Aldis sight: the shared blued steel
+- the Vickers guns and the Aldis sight: `vickers`, a dark grey steel of their own
 - the airscrew: laid out afresh; a laminated boss, painted from each texel's place, and grey-painted blades
 
 The laying and the propeller's painting are the AEG G.IV's (aircraft/aeg-g4/metals.py), imported. Run it after
@@ -42,7 +42,7 @@ BLUED, CAST, RUBBER, COPPER = A.BLUED, A.CAST, A.RUBBER, 'materials/copper'
 
 # Each material's roughness, hardness and specularity. surfaces/sopwith-snipe.py holds the same.
 FINISH = {'strut': (1.0, 1.25, 1.5), 'disc': (1.0, 1.0, 1.25), 'skid': (1.0, 1.0, 2.5),
-          'propeller': (0.75, 1.25, 3.0)}
+          'propeller': (0.75, 1.25, 3.0), 'vickers': (0.7, 1.5, 2.0)}
 A.FINISH = dict(A.FINISH, **FINISH)
 # the conversion's flat materials that nothing wears after this
 FLAT = ('iron', 'brass', 'gun')
@@ -51,9 +51,9 @@ FLAT = ('iron', 'brass', 'gun')
 # (photos/sopwith-snipe/nasm-10192.jpg, f2367-wb-1.jpg): darker here than it looks, the sun is strong.
 GREY = (116.0, 120.0, 124.0)
 # The airscrew's blades, painted grey out from a varnished boss, on the same two machines.
-BLADE = (104.0, 109.0, 114.0)
+BLADE = (90.0, 95.0, 100.0)
 BOSS = 0.19                         # metres from the shaft to where the paint begins
-YELLOW = (196.0, 134.0, 34.0)       # the wheel covers' dope, the maker's flight colour
+YELLOW = (200.0, 158.0, 30.0)       # the wheel covers' dope, the maker's flight colour
 
 
 def strut():
@@ -62,6 +62,15 @@ def strut():
     colour = np.array(GREY) * (1 + 0.05 * broad + 0.015 * soft)[..., None]
     write_material(FOLDER, M, 'strut', colour, np.zeros((256, 256)), np.dstack((44 * (1 + 0.06 * broad),) * 3),
                    150 + 5 * broad, FINISH['strut'])
+
+
+def vickers():
+    """The guns' steel, a tile: dark grey phosphate, lighter than the shared blued steel, in which two Vickers side
+    by side read as one black block; broad clouding, a faint brushing along u, a soft sheen that shows their shape."""
+    broad, streak = noise((256, 256), 18, 1981), noise((256, 256), (2.0, 16), 1982)
+    colour = np.array((47.0, 48.0, 50.0)) * (1 + 0.05 * broad + 0.02 * streak)[..., None]
+    write_material(FOLDER, M, 'vickers', colour, 0.03 * streak, np.dstack((70 * (1 + 0.05 * broad),) * 3),
+                   165 + 4 * broad, FINISH['vickers'])
 
 
 def disc():
@@ -168,6 +177,11 @@ def lay_fittings(tints, file):
             some = [places[i] for i in part]
             tint = np.median(tints[part], axis=0)
             size = np.ptp(np.concatenate(some), axis=0)
+            middle = np.concatenate(some).mean(0)
+            if np.ptp(tint) > 20 and middle[UP] > 0.95 and size[ACROSS] > 0.5:
+                for i, laid in zip(part, A.lay_tile(some, 'strut')):
+                    out[i] = laid                           # the centre section's other bar, bright orange: painted
+                continue
             if np.ptp(tint) > 20:
                 continue                                    # wood, leather, cord: the cockpit's and the axle's
             if file == 'wheels.obj' and len(part) > 1000:   # a tyre: rubber, black all the way round
@@ -207,7 +221,7 @@ def lay_alloy(places):
 
 def main():
     paths = sorted(glob.glob(os.path.join(FOLDER, '*.obj')))
-    for paint in (strut, disc, A.skid):
+    for paint in (strut, disc, vickers, A.skid):
         paint()
     blades = [p for p in paths if os.path.basename(p).startswith('propeller')]
     relaid = sum(relay(p) for p in blades)
@@ -223,7 +237,7 @@ def main():
         total['iron'] += A.move(path, 'iron', lambda places: A.lay_tile(list(places), BLUED))
         total['alloy'] += A.move(path, 'alloy', lay_alloy)
         total['brass'] += A.move(path, 'brass', lambda places: A.lay_tile(list(places), COPPER))
-        total['gun'] += A.move(path, 'gun', lambda places: A.lay_tile(list(places), BLUED))
+        total['gun'] += A.move(path, 'gun', lambda places: A.lay_tile(list(places), 'vickers'))
     for name in FLAT:
         for file in glob.glob(os.path.join(FOLDER, name + '.*')) + glob.glob(os.path.join(FOLDER, name + '_*')):
             os.remove(file)

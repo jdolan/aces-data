@@ -1,0 +1,8 @@
+{
+	diffusemap aircraft/handley-page-o400/gauges
+	roughness 0
+	hardness 2
+	specularity 2
+	normalmap aircraft/handley-page-o400/gauges_norm
+	specularmap aircraft/handley-page-o400/gauges_spec
+}

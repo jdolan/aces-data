@@ -64,6 +64,19 @@ def main():
 
     a = np.array(image)
     a[y0:y1, x0:x1, :3] = np.clip(rgb, 0, 255).round().astype(np.uint8)
+    a[y0:y1, x0:x1, 3] = 255
+    # the cross under the lower wing, half the sheet to the right (finishes.py moves its faces there): the plain
+    # black cross on a white panel, as the replicas of 403/17 wear it (photos/fokker-dr1/sources.md)
+    edge = Image.new('L', (w * SS, h * SS), 0)
+    black = Image.new('L', (w * SS, h * SS), 0)
+    ImageDraw.Draw(edge).polygon(place(cross(*LINE_OUT)), fill=255)
+    ImageDraw.Draw(black).polygon(place(cross(*BLACK)), fill=255)
+    cover = np.asarray(edge.resize((w, h), Image.BOX))
+    ink = np.asarray(black.resize((w, h), Image.BOX), float)[..., None] / 255.0
+    under = LINEN[None, None] * grain[..., None] * (1.0 - ink) + np.array(INK, float) * ink
+    half = a.shape[1] // 2
+    a[y0:y1, x0 + half:x1 + half, :3] = np.clip(under, 0, 255).round().astype(np.uint8)
+    a[y0:y1, x0 + half:x1 + half, 3] = 255
     Image.fromarray(a, 'RGBA').save(PATH, optimize=True)
     print('drew the underwing crosses anew in dr1trans.png')
 

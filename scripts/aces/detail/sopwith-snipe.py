@@ -7,9 +7,9 @@ from shared import from_surfaces, places
 AIRCRAFT = 'sopwith-snipe'
 
 globals().update(places(AIRCRAFT, rotary=True))
-# A peacetime squadron's machine in aluminium dope, kept clean: a little of the Bentley's castor oil, little grime,
+# A peacetime squadron's machine in aluminium dope, kept clean: no oil streaks (they stood brown down a silver belly), little grime,
 # and no patches.
-OIL = 0.25
+OIL = 0.0
 GRIME = 0.15
 PATCHES = 0
 
@@ -19,7 +19,7 @@ def plain(cls):
 
 
 SKINS = {
-    'wings': dict(classes=from_surfaces(), wear=0.45, scratches=0.35),
+    'wings': dict(classes=from_surfaces(), wear=0.2, scratches=0.15),
     'fuselage': dict(classes=from_surfaces(metal='paint')),
     'tail': dict(classes=from_surfaces()),
     # painted struts a hand's width across: chips a texel wide speckle them

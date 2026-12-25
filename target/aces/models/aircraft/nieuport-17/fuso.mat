@@ -1,8 +1,8 @@
 {
-	diffusemap aircraft/nieuport-17/fuso
+	diffusemap aircraft/nieuport-17/fuso-french
 	roughness 2.25
 	hardness 1
-	specularity 3.25
+	specularity 2.5
 	normalmap aircraft/nieuport-17/fuso_norm
 	specularmap aircraft/nieuport-17/fuso_spec
 }

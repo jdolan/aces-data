@@ -9,6 +9,10 @@ AIRCRAFT = 'rumpler-c4'
 
 globals().update(places(AIRCRAFT, exhausts='right'))
 PATCHES = 5
+# Its stack throws its smoke up over the upper wing, so no soot runs along a side; and its fabric is the cleaner for
+# its paint being soft-edged, which grime's streaks would only blur further.
+EXHAUSTS = []
+GRIME = 0.5
 
 
 def plain(cls):
@@ -16,10 +20,10 @@ def plain(cls):
 
 
 SKINS = {
-    'wings': dict(classes=from_surfaces(), wear=0.45, scratches=0.35),
+    'wings': dict(classes=from_surfaces(), wear=0.12, scratches=0.08),     # clean, dull fabric, as the museum's (photographs)
     'fuselage': dict(classes=from_surfaces(metal='paint')),
-    'tail': dict(classes=from_surfaces()),
-    'fittings': dict(classes=from_surfaces(strut='paint')),
+    'tail': dict(classes=from_surfaces(), wear=0.12, scratches=0.08),
+    'fittings': dict(classes=from_surfaces(strut='paint'), wear=0.0, scratches=0.0),    # the museum's struts are clean paint
     'propeller': dict(classes=from_surfaces()),
     'dials': dict(classes=['gauge'], positional=False),
     'parabellum': dict(classes=from_surfaces()),

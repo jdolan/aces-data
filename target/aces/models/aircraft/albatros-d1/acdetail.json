@@ -1,62 +1,58 @@
 {
  "albd2_f": {
   "classes": {
-   "aluminium": 0.0033,
-   "exhaust": 0.0085,
-   "lacquer": 0.373,
-   "linen": 0.0473,
-   "paint": 0.0443,
-   "rubber": 0.0289,
-   "steel": 0.0179,
-   "wood": 0.1417
+   "aluminium": 0.0003,
+   "linen": 0.0434,
+   "paint": 0.0204,
+   "rubber": 0.0167,
+   "steel": 0.019,
+   "wood": 0.4817
   },
   "default": {
-   "gloss_median": 204.5,
-   "spec_mean": 0.259
+   "gloss_median": 20.4,
+   "spec_mean": 0.117
   },
   "jasta10": {
-   "gloss_median": 204.5,
-   "spec_mean": 0.259
+   "gloss_median": 20.4,
+   "spec_mean": 0.117
   },
   "jasta16": {
-   "gloss_median": 204.5,
-   "spec_mean": 0.259
+   "gloss_median": 20.4,
+   "spec_mean": 0.117
   },
   "jasta4": {
-   "gloss_median": 204.5,
-   "spec_mean": 0.259
+   "gloss_median": 20.4,
+   "spec_mean": 0.117
   },
   "jasta7": {
-   "gloss_median": 204.5,
-   "spec_mean": 0.259
+   "gloss_median": 20.4,
+   "spec_mean": 0.117
   },
-  "specularity": 3.25
+  "specularity": 2.75
  },
  "albd2_w": {
   "classes": {
-   "lacquer": 0.0001,
-   "linen": 0.6999,
-   "wood": 0.0099
+   "linen": 0.6998
   },
   "default": {
-   "gloss_median": 12.2,
-   "spec_mean": 0.09
+   "gloss_median": 14.9,
+   "spec_mean": 0.103
   },
   "jasta10": {
-   "gloss_median": 12.2,
-   "spec_mean": 0.09
+   "gloss_median": 14.9,
+   "spec_mean": 0.103
   },
   "jasta16": {
-   "gloss_median": 12.2,
-   "spec_mean": 0.09
+   "gloss_median": 14.9,
+   "spec_mean": 0.103
   },
   "jasta4": {
-   "gloss_median": 12.2,
-   "spec_mean": 0.09
+   "gloss_median": 14.9,
+   "spec_mean": 0.103
   },
   "jasta7": {
-   "gloss_median": 12.2,
-   "spec_mean": 0.09
+   "gloss_median": 14.9,
+   "spec_mean": 0.103
   },
   "specularity": 1.25
  },
@@ -67,8 +63,8 @@
    "wood": 0.3063
   },
   "default": {
-   "gloss_median": 15.4,
-   "spec_mean": 0.123
+   "gloss_median": 15.8,
+   "spec_mean": 0.127
   },
   "specularity": 2.75
  },
@@ -77,10 +73,10 @@
    "blued": 1.0
   },
   "default": {
-   "gloss_median": 60.3,
-   "spec_mean": 0.333
+   "gloss_median": 59.2,
+   "spec_mean": 0.336
   },
-  "specularity": 3.25
+  "specularity": 3.5
  },
  "wood2": {
   "classes": {
@@ -88,8 +84,8 @@
    "wood": 0.0386
   },
   "default": {
-   "gloss_median": 15.0,
-   "spec_mean": 0.104
+   "gloss_median": 15.6,
+   "spec_mean": 0.107
   },
   "specularity": 1.25
  }

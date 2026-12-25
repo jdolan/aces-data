@@ -20,5 +20,7 @@ DETAIL=$Q/scripts/aces/detail/$NAME.py
 "$PYTHON" -I "$Q/scripts/aces/acsurfaces.py" mats "$SURFACES"
 # the dials on the instrument board and the Spandaus, others'
 "$PYTHON" -I "$Q/scripts/aces/acborrow.py" $NAME
+# the Spandaus' bodies in gun steel that takes the light
+"$PYTHON" -I "$HERE/$NAME/finishes.py" --guns
 # the ambient occlusion of what ships, last: whatever writes an OBJ again drops it
 "$PYTHON" -I "$Q/scripts/aces/acocclusion.py" $NAME

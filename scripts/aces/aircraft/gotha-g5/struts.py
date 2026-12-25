@@ -20,14 +20,17 @@ import rewood
 AIRCRAFT = 'gotha-g5'
 SKIN = 'aircraft/gotha-g5/texture'
 SWATCH = (0.125, 0.0, 0.25, 0.125)      # the skin's wood, in texture coordinates: u0, v0, u1, v1
+# The little propellers of the wind-driven pumps on the fuselage's sides have a pale picture of their own there,
+# flat and ghostly: wood too.
+PUMPS = (0.795, 0.0, 0.925, 0.32)
 ACROSS = 0.20                           # a strut's chord, at most, in metres
 
 
 def in_swatch(skin, uv):
-    """Whether a face's texture coordinates are all in the wood swatch."""
+    """Whether a face's texture coordinates are all in the wood swatch, or in the pumps' propellers' picture."""
     uv = np.asarray(uv)
-    u0, v0, u1, v1 = SWATCH
-    return bool(((uv[:, 0] >= u0) & (uv[:, 0] <= u1) & (uv[:, 1] >= v0) & (uv[:, 1] <= v1)).all())
+    return any(bool(((uv[:, 0] >= u0) & (uv[:, 0] <= u1) & (uv[:, 1] >= v0) & (uv[:, 1] <= v1)).all())
+               for u0, v0, u1, v1 in (SWATCH, PUMPS))
 
 
 def lay(faces, v, grain, rng):

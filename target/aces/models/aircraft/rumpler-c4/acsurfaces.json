@@ -32,7 +32,7 @@
   },
   "gun": {
    "hardness": 2.0,
-   "roughness": 2.0,
+   "roughness": 0.0,
    "specularity": 2.0
   },
   "iron": {
@@ -111,23 +111,23 @@
     "interior": {
      "spec_mean": 0.3,
      "texels": 696629,
-     "tilt_mean": 0.63,
-     "tilt_p95": 1.49
+     "tilt_mean": 0.71,
+     "tilt_p95": 1.65
     },
     "leather": {
      "spec_mean": 0.3,
      "texels": 81178,
-     "tilt_mean": 0.31,
-     "tilt_p95": 1.18
+     "tilt_mean": 0.36,
+     "tilt_p95": 1.33
     },
     "metal": {
      "spec_mean": 0.553,
      "texels": 73200,
-     "tilt_mean": 0.07,
-     "tilt_p95": 0.29
+     "tilt_mean": 0.08,
+     "tilt_p95": 0.33
     },
     "strut": {
-     "spec_mean": 0.298,
+     "spec_mean": 0.299,
      "texels": 889300,
      "tilt_mean": 0.42,
      "tilt_p95": 0.94
@@ -144,30 +144,19 @@
   "fuselage": {
    "classes": {
     "fabric": {
-     "spec_mean": 0.179,
-     "texels": 1595179,
-     "tilt_mean": 2.03,
-     "tilt_p95": 6.1
+     "spec_mean": 0.18,
+     "texels": 6058149,
+     "tilt_mean": 1.63,
+     "tilt_p95": 4.6
     },
     "metal": {
-     "spec_mean": 0.549,
-     "texels": 323680,
-     "tilt_mean": 0.19,
-     "tilt_p95": 0.67
+     "spec_mean": 0.55,
+     "texels": 1287802,
+     "tilt_mean": 0.13,
+     "tilt_p95": 0.49
     }
    },
    "source": "fuselage.jpg"
-  },
-  "gun": {
-   "classes": {
-    "gunmetal": {
-     "spec_mean": 0.45,
-     "texels": 1,
-     "tilt_mean": 0.0,
-     "tilt_p95": 0.0
-    }
-   },
-   "source": "gun.jpg"
   },
   "iron": {
    "classes": {
@@ -207,8 +196,8 @@
     "ribbed": {
      "spec_mean": 0.178,
      "texels": 510007,
-     "tilt_mean": 7.38,
-     "tilt_p95": 26.86
+     "tilt_mean": 4.53,
+     "tilt_p95": 14.48
     }
    },
    "source": "tail.jpg"
@@ -216,10 +205,10 @@
   "wings": {
    "classes": {
     "ribbed": {
-     "spec_mean": 0.179,
-     "texels": 2222772,
-     "tilt_mean": 9.3,
-     "tilt_p95": 27.76
+     "spec_mean": 0.18,
+     "texels": 8843029,
+     "tilt_mean": 5.19,
+     "tilt_p95": 15.39
     }
    },
    "source": "wings.jpg"
