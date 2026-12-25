@@ -140,7 +140,7 @@
     }
    },
    "diffuse": {
-    "source": "~/Coding/aces-sources/albatros-d3/clean/bare.png",
+    "source": "/Users/jdolan/Coding/aces-sources/albatros-d3/clean/bare.png",
     "tint_spread": 0.0104
    },
    "source": "Liveries/basefuses.png"
@@ -173,7 +173,7 @@
     }
    },
    "diffuse": {
-    "source": "~/Coding/aces-sources/albatros-d3/clean/int-wood.png",
+    "source": "/Users/jdolan/Coding/aces-sources/albatros-d3/clean/int-wood.png",
     "tint_spread": 0.0
    },
    "source": "int-wood.png"
@@ -188,7 +188,7 @@
     }
    },
    "diffuse": {
-    "source": "~/Coding/aces-sources/albatros-d3/clean/barewings.png",
+    "source": "/Users/jdolan/Coding/aces-sources/albatros-d3/clean/barewings.png",
     "tint_spread": 0.0198
    },
    "source": "wings1.png"

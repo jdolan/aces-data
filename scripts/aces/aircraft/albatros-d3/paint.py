@@ -22,7 +22,7 @@ Every step is a function of the upscales alone: a rerun writes the same bytes.
 import os, sys
 import numpy as np
 import cv2
-from PIL import Image
+from PIL import Image, ImageDraw
 from scipy import ndimage
 from scipy.cluster.vq import kmeans2
 
@@ -50,14 +50,16 @@ BROWN, OLIVE = (112, 60, 40), (84, 88, 52)
 PANEL = (890, 372)               # a clean panel of the fuselage's side, its upper left texel, as large as the fin
 
 # sheet: (what the liveries recipe calls it, its camouflage fields above, its tail's fields, its rudder's treatment)
-FUSES = {      # tail: the fields of its tailplane above; rudder: 'linen', 'flat' (its own colour, evened) or as it is
+# tail: the fields of its tailplane above; rudder: 'linen', 'flat' (its own colour, evened) or as it is; border: the white
+# about its author's crosses, of an arm's length
+FUSES = {
 
     'basefuses': dict(tail=2, rudder='linen'),
     'basefuses2': dict(tail=2, rudder='linen'),
-    'fuse': dict(tail=2, rudder='flat'),            # Krefft's: a yellow rudder
-    'vossfuses': dict(tail=None, rudder='flat', fin='flat',      # Voss's: the tail whitewashed, D.2958 under it
+    'fuse': dict(tail=2, rudder='flat', border=0.13),           # Krefft's: a yellow rudder
+    'vossfuses': dict(tail=None, rudder='flat', fin='flat', border=0.13,  # Voss's: the tail whitewashed, D.2958 under it
                       wreaths=((1217, 445), (1213, 835))),      # and the middle of the wreath on either side
-    'Jasta5F': dict(tail=None, rudder=None),        # its tail is its own: green edged in red, Bavarian lozenges
+    'Jasta5F': dict(tail=None, rudder=None, border=0.2),     # its tail is its own: green edged in red, Bavarian lozenges
     'mvrfuses': dict(tail=1, rudder=None, serial=False),          # red all over, the crosses dark in the red
 }
 # sheet: its camouflage fields above, and the sheet that its stripes were painted over, if it has any
@@ -227,26 +229,66 @@ def unpainted(sheet, base):
     return ndimage.gaussian_filter(d, 1.5) < 22
 
 
+def matching_wood(base, hole, wood, reach=20):
+    """The part of the sheet to lay into the box `hole`: the one whose surroundings are most like the hole's, so that
+    the seams and nail rows that run into the hole run on across it, and with no seam of its own down it. Returns its
+    slices. `wood` is the texels that may be copied or compared."""
+    y0, y1, x0, x1 = hole[0].start - reach, hole[0].stop + reach, hole[1].start - reach, hole[1].stop + reach
+    ring = np.ones((y1 - y0, x1 - x0), bool)
+    ring[reach:-reach, reach:-reach] = False
+    ring &= wood[y0:y1, x0:x1]
+    ys, xs = np.nonzero(ring)
+    here = base[ys + y0, xs + x0]
+    dark = np.clip(ndimage.gaussian_filter(lum(base), 4) - lum(base), 0, None)     # seams and nail heads
+    foreign = (base[..., 0] - base[..., 2] < 24) & (lum(base) > 60)                # fittings, and their grey
+    wide, best = x1 - x0 - reach, (np.inf, 0, 0)
+    for dx in list(range(-wide - 300, -wide + 20, 2)) + list(range(wide - 20, wide + 240, 2)):
+        for dy in range(-16, 17):
+            sy, sx = slice(hole[0].start + dy, hole[0].stop + dy), slice(hole[1].start + dx, hole[1].stop + dx)
+            if sx.start < reach or sx.stop >= N - reach or not wood[sy, sx].all() or foreign[sy, sx].mean() > 0.002:
+                continue
+            there = base[ys + y0 + dy, xs + x0 + dx]
+            shade = np.median(here, axis=0) / np.median(there, axis=0)
+            cost = np.abs(here - there * shade).mean() + dark[sy, sx].mean(0).max()
+            if cost < best[0]:
+                best = (cost, dy, dx)
+    _, dy, dx = best
+    return slice(hole[0].start + dy, hole[0].stop + dy), slice(hole[1].start + dx, hole[1].stop + dx)
+
+
+def cloned(sheet, into, hole, source, margin=6):
+    """The sheet with the texels `into`, within the box `hole`, taken from the box `source`, its tones run into their
+    surroundings (Poisson blending)."""
+    def about(box):
+        return tuple(slice(a.start - margin, a.stop + margin) for a in box)
+    mask = grow(into[about(hole)], 2).astype(np.uint8) * 255
+    mask[0, :] = mask[-1, :] = mask[:, 0] = mask[:, -1] = 0
+    patch = np.clip(np.round(sheet[about(source)]), 0, 255).astype(np.uint8)
+    x, y, w, h = cv2.boundingRect(mask)
+    centre = (hole[1].start - margin + x + w // 2, hole[0].start - margin + y + h // 2)
+    whole = np.clip(np.round(sheet), 0, 255).astype(np.uint8)
+    return cv2.seamlessClone(patch, whole, mask, centre, cv2.NORMAL_CLONE).astype(np.float32)
+
+
 def bare_of(base, M):
     """The base sheet with its crosses, serial and emblem painted out of the wood."""
     out = base.copy()
     body = M['fuselage'] | M['fin']
     hole = np.zeros((N, N), bool)
+    L, C = lum(base), sat(base)
+    # a cross's black, white and shaded grey, a little wider, and not the wood between its arms, whose seams and nails stay
+    ink = grow((L < 62) | (C < 45), 5)
     for cx, cy, R, _ in find_crosses(base, body):
         r = int(R * 1.22) + 8
-        hole[int(cy) - r:int(cy) + r, int(cx) - r:int(cx) + r] = True
-    L, C = lum(base), sat(base)
+        box = slice(int(cy) - r, int(cy) + r), slice(int(cx) - r, int(cx) + r)
+        hole[box] = ink[box]
     fin = grow(M['fin'], 3)
     hole |= fin & grow((L < 95) & (C < 60), 6)                # the serial's black, and the cross's half on the fin
     hole |= fin & grow((L > 205) & (C < 40), 4)               # its white border
-    # the wood of each hole: the sheet's own wood from a hole's width toward the nose, where the panels' seams and
-    # nail rows run on, and what that leaves, on the fin, grown in from its edges
+    # the wood of each hole on the fuselage: the sheet's own, from where its panels' seams and nail rows run on
     labels, n = ndimage.label(hole & M['fuselage'] & ~fin)
     for k, sl in enumerate(ndimage.find_objects(labels)):
-        w = sl[1].stop - sl[1].start
-        src = (sl[0], slice(sl[1].start - w - 30, sl[1].stop - w - 30))
-        m = soft(labels[sl] == k + 1, 5)[..., None]
-        out[sl] = out[sl] * (1 - m) + out[src] * m
+        out = cloned(out, labels == k + 1, sl, matching_wood(base, sl, M['fuselage'] & ~hole))
     # the fin's holes take a whole panel of the fuselage's side, toned to the fin's own wood: grown in from their
     # edges instead, the serial's and the cross's wood smears
     fins, n = ndimage.label(M['fin'])
@@ -268,23 +310,125 @@ def tail_strip(base, M):
     return tail & grow(((r - b > 45) & (r > g + 12)) | (sat(base) < 16), 6)
 
 
-def unemblemed(sheet, wood, wreaths):
-    """The sheet with the good-luck sign that the author painted in each wreath left out, for a release may not show
-    it: he painted it on the base sheet's plywood, so about each wreath's middle all but its green leaves takes
-    `wood`, the same sheet's without it, grain and all."""
+# ---- Voss's wreaths
+
+def crisp(mask, sigma, fine=4):
+    """A mark's coverage, drawn again at the sheet's own texels: the author's blocks, some four texels across, smoothed
+    to the shape that they stand for, then cut at its edge and covered a texel at a time."""
+    big = ndimage.zoom(mask.astype(np.float32), fine, order=1)
+    big = ndimage.gaussian_filter(big, sigma * fine) > 0.5
+    return big.reshape(N, fine, N, fine).mean((1, 3))
+
+
+# the bow, traced from the author's, in texels of 2048 from its wreath's middle: the loops' blue lines, the two tails,
+# and the knot's outline
+BOW_LOOPS = [
+    [(-8, 69), (-8, 64), (-10, 60), (-13, 56), (-16, 54), (-21, 53), (-25, 55), (-28, 57), (-30, 61), (-29, 66),
+     (-26, 68), (-22, 70), (-17, 71), (-12, 72)],
+    [(4, 69), (4, 64), (7, 60), (11, 56), (15, 55), (19, 54), (22, 55), (24, 58), (26, 61), (26, 65), (24, 68),
+     (19, 71), (14, 72), (9, 74)],
+    [(-10, 74), (-15, 75), (-21, 75), (-27, 76), (-31, 78), (-34, 81), (-34, 84), (-33, 87), (-30, 89), (-25, 90),
+     (-19, 89), (-15, 87), (-11, 84), (-8, 82)],
+    [(9, 74), (15, 75), (20, 75), (25, 77), (29, 80), (30, 83), (30, 86), (27, 89), (23, 90), (17, 90), (12, 88),
+     (8, 86), (4, 84), (2, 81)],
+]
+BOW_TAILS = [[(-4, 82), (-7, 86), (-9, 90)], [(0, 82), (4, 87), (7, 91)]]
+BOW_KNOT = [(-11, 72), (-6, 69), (-1, 69), (4, 69), (8, 72), (7, 77), (5, 80), (0, 82), (-4, 85), (-6, 83), (-8, 80),
+            (-11, 78)]
+
+
+def curve(points, closed, steps=8):
+    """A smooth curve (Catmull-Rom) through `points`, as many short straight pieces."""
+    p = np.array(points, float)
+    n = len(p)
+    out = []
+    for i in range(n if closed else n - 1):
+        a, b, c, d = (p[(i + k) % n] if closed else p[min(max(i + k, 0), n - 1)] for k in (-1, 0, 1, 2))
+        for t in np.arange(steps) / steps:
+            out.append(0.5 * (2 * b + (c - a) * t + (2 * a - 5 * b + 4 * c - d) * t ** 2
+                              + (3 * b - a - 3 * c + d) * t ** 3))
+    out.append(p[0] if closed else p[-1])
+    return np.array(out)
+
+
+def stroke(lines, at, width):
+    """The coverage of strokes `width` texels wide along `lines` of points from `at`, over the whole sheet."""
+    Y, X = np.mgrid[at[1] + 40:at[1] + 100, at[0] - 45:at[0] + 42]
+    near = np.full(X.shape, np.inf)
+    for line in lines:
+        q = line + at
+        for a, b in zip(q[:-1], q[1:]):
+            v = b - a
+            t = np.clip(((X - a[0]) * v[0] + (Y - a[1]) * v[1]) / max(v @ v, 1e-9), 0, 1)
+            near = np.minimum(near, np.hypot(X - a[0] - t * v[0], Y - a[1] - t * v[1]))
+    cover = np.zeros((N, N))
+    cover[Y, X] = np.clip(width / 2 + 0.5 - near, 0, 1)
+    return cover
+
+
+def wreath_of(sheet, cx, cy):
+    """The laurel and its bow about (cx, cy), drawn again from the author's shapes and colours, as (coverage, colour) to
+    lay over the cross's white border, as his lie over it. Inside them he painted a good-luck sign, which a release may
+    not show: nothing is drawn there."""
     Y, X = np.mgrid[0:N, 0:N]
-    leaves = grow((sheet[..., 1] > sheet[..., 0] + 40) & (sheet[..., 1] > sheet[..., 2]), 1)     # not its blue-grey edge
-    out = sheet.copy()
-    for cx, cy in wreaths:
-        within = (np.abs(X - cx) < 50) & (np.abs(Y - cy) < 46) & ~leaves
-        out[within] = wood[within]
-    return out
+    about = (np.abs(X - cx) < 105) & (np.abs(Y - cy) < 98)
+    r, g, b = sheet[..., 0], sheet[..., 1], sheet[..., 2]
+    leaves = ndimage.binary_closing(about & (g > r + 25) & (g > b), structure=np.ones((3, 3)))    # faint stems too
+    bow = about & (Y > cy + 42) & (np.abs(X - cx) < 46)
+    blue = bow & (b > r + 55) & (b >= g)
+    white = bow & (lum(sheet) > 190) & (b >= r) & ~blue
+    # the stems, too thin to smooth as the leaves are, a texel wider: the parts that no 5 texel disc fits in and that
+    # join two leaves or run long, not a leaf's own corners
+    Yd, Xd = np.mgrid[-2:3, -2:3]
+    blades = ndimage.binary_opening(leaves, Xd * Xd + Yd * Yd <= 4)
+    leaf = ndimage.label(blades)[0]
+    parts, n = ndimage.label(leaves & ~blades, structure=np.ones((3, 3)))
+    stem = np.zeros(n + 1, bool)
+    for k, sl in enumerate(ndimage.find_objects(parts)):
+        by = tuple(slice(a.start - 2, a.stop + 2) for a in sl)
+        joins = np.unique(leaf[by][ndimage.binary_dilation(parts[by] == k + 1, iterations=2)])
+        stem[k + 1] = np.count_nonzero(joins) > 1 or max(sl[0].stop - sl[0].start, sl[1].stop - sl[1].start) >= 12
+    stems = ndimage.binary_dilation(stem[parts])
+    at = np.array((cx, cy))
+    loops = [curve(p, True) for p in BOW_LOOPS]
+    tails = [curve(p, False) for p in BOW_TAILS]
+    knot = curve(BOW_KNOT, True)
+    inside = np.zeros((N, N))
+    inside[within(knot + at)] = 1
+    green, pale, line = (np.median(sheet[m], axis=0) for m in (leaves, white, blue))
+    return [(np.maximum(crisp(leaves, sigma=1.2), crisp(stems, sigma=0.7)), green),
+            (np.maximum(stroke(loops + tails, at, 5.2), stroke([knot], at, 3.0)), pale),
+            (np.maximum(np.maximum(stroke(loops + tails, at, 2.0), stroke([knot], at, 1.0)), inside), line)]
+
+
+def within(polygon):
+    """The texels within a polygon."""
+    m = Image.new('L', (N, N), 0)
+    ImageDraw.Draw(m).polygon([(float(x), float(y)) for x, y in polygon], fill=1)
+    return np.asarray(m) > 0
+
+
+def blank_of(base, M):
+    """The sheet's white ground: its near white that no face covers, or that is part of one of its wide blanks, whose
+    edges faces reach into. A fairing's highlight or a cross's border is as white, but small and covered, and is paint:
+    taken for ground, it was left out of the fairing's colour and then filled in jagged streaks from its neighbours."""
+    white = (lum(base) > 236) & (sat(base) < 12)
+    labels, _ = ndimage.label(white)
+    wide = np.bincount(labels.ravel()) > 50000
+    wide[0] = False
+    return white & (wide[labels] | ~np.logical_or.reduce(list(M.values())))
 
 
 def fuse_sheet(name, base, bare, hole, M, spec, plain=False, crossless=False):
     sheet = load(name)
-    if spec.get('wreaths'):
-        sheet = unemblemed(sheet, bare, spec['wreaths'])
+    crosses = [] if crossless else find_crosses(sheet, M['fuselage'] | M['fin'] | M['rudder'])
+    # about each wreath the wood is laid bare, so that the cross stands clean, and the wreath is drawn again over it
+    wreaths, bared = [], np.zeros((N, N), bool)
+    for cx, cy in spec.get('wreaths', ()):
+        wreaths += wreath_of(sheet, cx, cy)
+        bared[cy - 92:cy + 102, cx - 105:cx + 266] = True
+    bared &= M['fuselage']
+    sheet[bared] = bare[bared]
     Y, X = np.mgrid[0:N, 0:N]
     # the fuselage's part of the sheet, its unused margins too, which a face's edge may sample: all but the tail's
     # doped surfaces
@@ -292,9 +436,9 @@ def fuse_sheet(name, base, bare, hole, M, spec, plain=False, crossless=False):
     spinner = grow(M['spinner'], 8)
     same = unpainted(sheet, base)
     factory = plain or crossless or name.startswith('basefuses')
-    crosses = [] if crossless else find_crosses(sheet, M['fuselage'] | M['fin'] | M['rudder'])
-    wood = wood_of(base, body)
-    ground = (lum(base) > 236) & (sat(base) < 12)                       # the sheet's white ground
+    wood = wood_of(base, body) | (bared & body)
+    same = same | bared
+    ground = blank_of(base, M)
     nose = (X < 165) & (Y < 1235) & (sat(base) < 34)                    # the nose ring, near white and blotched
     metal = ((metal_of(base, body) & ~ground) | (spinner & (sat(base) < 34)) | nose) & ~hole
     out = sheet.copy()
@@ -326,7 +470,12 @@ def fuse_sheet(name, base, bare, hole, M, spec, plain=False, crossless=False):
         out = flatten(out, tail & (X < 1524), ~marks_of(sheet) & ~tail_strip(base, M), spec['tail'], lightness=0.15,
                       factory=True)
     out[tail & (X >= 1524)] = BLUE
-    rudder = grow(M['rudder'], 30) & ~M['fin'] & ~M['fuselage'] & (X > 1500) & (Y > 240) & (Y < 1012)
+    # the whole rudder, to its head, so that no part of the author's cross is left behind the one drawn again; but for the
+    # maker's badge there, on the left side's
+    badge = (np.abs(X - 1933) < 30) & (Y > 142) & (Y < 181) & ~((Y > 172) & (X < 1925))     # nor the author's seam
+    badge &= np.abs(sheet - np.median(sheet[badge], axis=0)).sum(-1) > 120         # it, not the paint about it
+    badge = ndimage.binary_fill_holes(grow(badge, 1))
+    rudder = grow(M['rudder'], 30) & ~M['fin'] & ~M['fuselage'] & (X > 1500) & (Y > 126) & (Y < 1012) & ~badge
     if spec.get('fin'):
         # a fin painted over with the rudder's paint, the serial showing through it: one even coat for both
         rudder = rudder | grow(M['fin'], 4)
@@ -360,8 +509,13 @@ def fuse_sheet(name, base, bare, hole, M, spec, plain=False, crossless=False):
                 y1 += 1
             whole = min(R * 0.92 * 1.085, (y1 - y0) / 2 - 5)
             out = stamp(out, cx, (y0 + y1) / 2, whole / 1.085, whole - whole / 1.085)
+        elif spec.get('border') and R > 50:
+            # at the author's own size and border: a smaller cross leaves his edges showing about it
+            out = stamp(out, cx, cy, R, R * spec['border'])
         else:
             out = stamp(out, cx, cy, R * (0.92 if border else 1.0), R * 0.085 if border else 0.0)
+    for cover, colour in wreaths:
+        out = out * (1 - cover[..., None]) + colour * cover[..., None]
     if spec.get('serial') is False:
         out = unnumbered(out, M)
     return spine(out)
