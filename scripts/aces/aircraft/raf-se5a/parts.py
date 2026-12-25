@@ -42,7 +42,7 @@ BLUED, CAST, RUBBER, SPRUCE = 'materials/gunsteel', 'materials/casting', 'materi
 LEGS = SPRUCE                                   # the undercarriage's legs
 COVER = 0.26                                    # a wheel's cover reaches this far from its axle; the tyre lies beyond
 WIRE = 0.012                                    # a piece thinner than this is a wire
-KHAKI = (68.0, 57.0, 37.0)                      # the skin's own dope, PC10 as surfaces/raf-se5a.py lays it
+KHAKI = (47.0, 36.0, 25.0)                      # the skin's own dope, PC10 as surfaces/raf-se5a.py lays it
 DOPE = (1.0, 1.56, 2.18)                        # the fabric's finish, as Jay set the skin's, with no relief
 EXHAUST = (1.0, 1.0, 1.5)
 PROPELLER = (0.75, 1.25, 3.0)
@@ -181,21 +181,86 @@ def exhaust():
                    110, EXHAUST)
 
 
+MAHOGANY = (75.0, 47.0, 26.0)
+
+
+def propeller(paths):
+    """Paints the propeller's texture: each file's faces lie about its hub, the airscrew's axis along x. It is this
+    aircraft's own painter, as the Albatros C.III's is, so that another aircraft's woods can't reach it: two dark
+    woods by turns, which varnish() brings to the photographs' mahogany."""
+    size = 2048
+    faces = [f for path in paths for f in aeg.faces_of(path, 'propeller')]
+    if not faces:
+        return
+    pos, nrm = aeg.raster(size, [uv for _, uv in faces], [p for p, _ in faces])
+    flat = np.concatenate([p for p, _ in faces])[:, (UP, ACROSS)]
+    blade = np.linalg.svd(flat - flat.mean(0), full_matrices=False)[2][0]      # the blades' line, in the disc
+    along = pos[..., UP] * blade[0] + pos[..., ACROSS] * blade[1]
+    chord = pos[..., ACROSS] * blade[0] - pos[..., UP] * blade[1]
+    radius = np.hypot(pos[..., UP], pos[..., ACROSS])
+
+    # the wood's grain along the blade, from tiles that repeat: 2 mm a texel
+    tile = 1024
+    fibres, rings = noise((tile, tile), (3.0, 40), 1941), noise((tile, tile), (5.0, 120), 1942)
+    figure = noise((tile, tile), (25, 90), 1943)
+    at = (np.round(chord / 0.0006).astype(int) % tile, np.round(along / 0.002).astype(int) % tile)
+    fibres, rings, figure = fibres[at], rings[at], figure[at]
+    # the plies, through the blade: walnut and ash by turns, a glue line between
+    t = pos[..., X] / 0.02 + 0.06 * figure
+    k, f = np.floor(t), t - np.floor(t)
+    edge = np.minimum(f, 1 - f)
+    walnut, ash = np.array((27.0, 17.0, 11.0)), np.array((36.0, 24.0, 14.0))
+    colour = np.where((k % 2 == 0)[..., None], walnut, ash) * (1 + 0.07 * rings + 0.03 * fibres + 0.06 * figure)[..., None]
+    glue = np.clip(1 - edge / 0.06, 0, 1)
+    colour *= (1 - 0.2 * glue)[..., None]
+    shine = 64 * (1 + 0.05 * figure)
+    gloss = 205 + 6 * figure
+    height = 0.05 * fibres + 0.08 * rings
+    # the boss's plates, fore and aft: steel, eight bolts on a circle
+    plate = (radius < 0.098) & (np.abs(nrm[..., X]) > 0.7)
+    cloud = noise((size, size), 30, 1944)
+    colour[plate] = (np.array((34.0, 36.0, 40.0)) * (1 + 0.07 * cloud)[..., None])[plate]
+    shine[plate] = 80
+    gloss[plate] = 190
+    height[plate] = 0
+    for i in range(8):
+        a = (i + 0.5) * np.pi / 4
+        d = np.hypot(pos[..., UP] - 0.068 * np.cos(a), pos[..., ACROSS] - 0.068 * np.sin(a)) / 0.011
+        nut = plate & (d < 1)
+        colour[plate & (d >= 1) & (d < 1.4)] *= 0.55
+        colour[nut] = (64.0, 63.0, 60.0)
+        height[nut] = 3 * (0.4 + aeg.bump(d[nut]))
+    bore = plate & (radius < 0.028)
+    colour[bore] = (24.0, 24.0, 25.0)
+    shine[bore] = 40
+    ring = plate & (np.abs(radius - 0.094) < 0.003)
+    colour[ring] *= 0.6
+    write_material(FOLDER, M, 'propeller', colour, height, np.dstack((shine,) * 3), gloss, PROPELLER)
+
+
 def varnish():
-    """The propeller's wood, lighter: aeg.propeller() paints the AEG's dark walnut and ash; the S.E.5a's airscrew is
-    varnished mahogany, a red brown. The boss's steel is left."""
+    """The propeller's wood, to the varnished mahogany of the photographs, a red brown: propeller() paints two
+    dark woods. The wood is scaled to MAHOGANY's mean, and the boss's steel is left."""
     path = os.path.join(FOLDER, 'propeller.jpg')
     a = np.asarray(Image.open(path).convert('RGB'), float)
-    wood = (a[..., 0] > 1.25 * a[..., 2])[..., None]
-    Image.fromarray(np.clip(np.where(wood, a * (2.45, 2.35, 2.2), a), 0, 255).astype(np.uint8)).save(path, quality=92)
+    wood = a[..., 0] > 1.25 * a[..., 2]
+    a[wood] *= np.array(MAHOGANY) / a[wood].mean(0)
+    Image.fromarray(np.clip(a, 0, 255).astype(np.uint8)).save(path, quality=92)
+
+
+BRASS = (113.0, 83.0, 44.0)
 
 
 def feed():
-    """The Vickers' feed block, a white swatch of its palette that reads as a white brick: dark steel, as the gun's
-    fittings are."""
+    """The Vickers' feed block (brushed_brass2, a box beside the breech at x 2.05 to 2.17) drew as a cream brick: its
+    brass was near white. The picture is scaled to BRASS's mean, so that run again it stays."""
+    path = os.path.join(FOLDER, 'brushed_brass2.jpg')
+    a = np.asarray(Image.open(path).convert('RGB'), np.float32)
+    a *= np.array(BRASS, np.float32) / a.reshape(-1, 3).mean(0)
+    Image.fromarray(a.clip(0, 255).astype(np.uint8)).save(path, quality=92)
     path = os.path.join(FOLDER, 'palette.png')
     a = np.array(Image.open(path).convert('RGB'))
-    a[a.min(2) > 200] = (58, 60, 62)
+    a[a.min(2) > 200] = (58, 60, 62)                # a white swatch, on thin pieces along the barrel
     Image.fromarray(a).save(path, optimize=True)
 
 
@@ -205,8 +270,7 @@ def main():
         total.update(move(path))
     dope()
     exhaust()
-    aeg.FINISH['propeller'] = PROPELLER
-    aeg.propeller([os.path.join(FOLDER, 'propeller.obj')])
+    propeller([os.path.join(FOLDER, 'propeller.obj')])
     varnish()
     feed()
     print(', '.join('%d %s faces' % (n, what) for what, n in sorted(total.items())) or 'the parts have their materials')
