@@ -132,7 +132,7 @@
     }
    },
    "diffuse": {
-    "source": "~/Coding/aces-sources/albatros-d1/up/albd2_W.png",
+    "source": "~/Coding/aces-sources/albatros-d1/up/albd2_W_clean.png",
     "tint_spread": 0.0198
    },
    "source": "albd2_W.png"
