@@ -19,8 +19,7 @@ frame's orange and tan strips are in the strut green (parts.py); RIB_LIMIT 16; O
 - Cowl louvres are stepped slabs, radiator a grid over honeycomb (views 05, 04): the survivor has pressed slots and
   vertical shutter slats (bourget-1, -2, -6). Cure: new geometry in fittings.py, as wheels() replaced the covers.
 - Upper wing ribs read as broad soft bands (07); the trailing edges undulate unevenly (source geometry).
-- Speckle under the lower wing's roots (09) remains even at OIL 0 and DIRT 0.12: not the detail pass's; look at
-  the clean skin's underside paint in skin.py (UNDER) and the sheet's own noise.
+- (Speckle under the lower wing's roots: gone, it was the wheels' mud; WHEELS = [] in detail/breguet-14.py.)
 - Brown/green border on the upper wing still faintly saw-toothed close up (07, left): the source's own steps.
 - Cockpit walls' grain coarse and earthy; the survivor's is plain plywood (bourget-5): see cockpit() in skin.py.
 - Rudder and roundel blue (BLUE in skin.py) is darker than the survivor's; the rudder's weights are left off.

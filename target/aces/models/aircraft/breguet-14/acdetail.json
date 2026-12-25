@@ -15,8 +15,8 @@
    "wood": 0.702
   },
   "default": {
-   "gloss_median": 21.1,
-   "spec_mean": 0.103
+   "gloss_median": 21.2,
+   "spec_mean": 0.104
   },
   "specularity": 1.25
  },
@@ -28,7 +28,7 @@
   },
   "default": {
    "gloss_median": 15.3,
-   "spec_mean": 0.108
+   "spec_mean": 0.109
   },
   "specularity": 2.75
  }

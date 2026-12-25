@@ -12,6 +12,7 @@ PATCHES = 2
 DIRT = 0.12
 FADE_AMOUNT = 0.15
 OIL = 0.0
+WHEELS = []                     # the wheels' mud laid speckle on the lower wing's roots (09), where the survivor is clean
 
 SKINS = {
     'texture': dict(classes=from_surfaces(*FG)),
