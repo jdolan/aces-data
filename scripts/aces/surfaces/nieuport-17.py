@@ -35,7 +35,7 @@ CLASSES = dict(CLASSES, ribbed=dict(CLASSES['ribbed'], detail=0.0, weave=0.008, 
 WING = dict(RIDGE, strength=3.5)
 # acsurfaces.py softens any rib set to RIB_LIMIT, so that a wide ridge always ends at the limit and shades as a band
 # (the B.E.12's finding): the limit itself is what makes these ribs faint.
-RIB_LIMIT = 12
+RIB_LIMIT = 18
 
 # The ribs' lines that ALI.png paints on the wings' tops, in metres along z (toward the left wing);
 # its undersides paint few. Each wing's paint misses one, where the author's normal map has it or the
@@ -88,7 +88,8 @@ SKINS = {
         source='objects/FUSO.png', material='aircraft/nieuport-17/fuso', diffuse=PLAIN + '/FUSO.png',
         rewooded=True,              # finishes.py took the cowling, the undercarriage, the wheels and the skid
         parts=[
-            ('rudder', lambda P, N: (P['x'] < -1.97) & (P['y'] > 0.42) & (abs(N['z']) > 0.5), 'ribbed'),
+            # the rudder's rim with its sides, so that a livery's colours go about its edge
+            ('rudder', lambda P, N: (P['x'] < -1.97) & (P['y'] > 0.42), 'ribbed'),
             ('panels', lambda P, N: P['x'] > 1.55, 'metal'),
             ('fuselage', None, 'fabric'),
         ],
@@ -100,7 +101,7 @@ SKINS = {
                       classes=['fabric', 'metal']),
     ),
     'dentro': dict(
-        source='objects/DENTRO.png', material='aircraft/nieuport-17/dentro',
+        source='objects/DENTRO.png', material='aircraft/nieuport-17/dentro', diffuse=PLAIN + '/DENTRO.png',
         parts=[
             ('gun', lambda P, N: (P['y'] > 0.45) & (P['x'] > 1.45), 'gunmetal'),
             ('cockpit', None, 'interior'),

@@ -128,8 +128,8 @@
     "ribbed": {
      "spec_mean": 0.179,
      "texels": 2252351,
-     "tilt_mean": 1.69,
-     "tilt_p95": 5.24
+     "tilt_mean": 2.53,
+     "tilt_p95": 7.98
     }
    },
    "diffuse": {
@@ -175,13 +175,17 @@
      "tilt_p95": 6.11
     }
    },
+   "diffuse": {
+    "source": "/Users/jdolan/Coding/polish-nieuport-17/scripts/aces/surfaces/../../../build/aircraft/nieuport-17/DENTRO.png",
+    "tint_spread": 0.0
+   },
    "source": "objects/DENTRO.png"
   },
   "fuso": {
    "classes": {
     "fabric": {
      "spec_mean": 0.18,
-     "texels": 1165086,
+     "texels": 1164118,
      "tilt_mean": 0.65,
      "tilt_p95": 0.91
     },
@@ -192,9 +196,9 @@
      "tilt_p95": 4.03
     },
     "ribbed": {
-     "spec_mean": 0.172,
-     "texels": 82028,
-     "tilt_mean": 0.77,
+     "spec_mean": 0.173,
+     "texels": 82996,
+     "tilt_mean": 0.76,
      "tilt_p95": 1.67
     }
    },
