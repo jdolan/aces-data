@@ -2,7 +2,7 @@
 	diffusemap aircraft/fokker-e3/texture
 	roughness 2.25
 	hardness 1
-	specularity 1.5
+	specularity 1.25
 	normalmap aircraft/fokker-e3/texture_norm
 	specularmap aircraft/fokker-e3/texture_spec
 }

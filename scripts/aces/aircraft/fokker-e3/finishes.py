@@ -59,6 +59,7 @@ TURNED = 0.5                                    # metres to one repeat of the co
 ROUND = 6 * TURNED / (2 * np.pi)                # the radius that it is wrapped at: six repeats about the nose
 # the cowl's finish: roughness, hardness, specularity. A dark base, a hard broad highlight, as the Camel's nose has.
 PLY = 0.02                                      # the propeller's plies, in metres
+RAMP = 9                                        # the lines that shade a stroke of the cowl's turning across its width
 COWL = (0.5, 2.0, 2.5)
 TUBE = (124.0, 134.0, 120.0)                    # the tubes' grey-green, as the original 210/16's frame is painted
 COVER = 0.236                                   # a wheel's cover reaches this far from its axle; the tyre lies beyond
@@ -189,16 +190,15 @@ def lay_engine(places, uvs):
 def cowl():
     """Fokker's dragged aluminium, a tile half a metre square that repeats, as the San Diego museum's reproduction
     246/16 shows it (surfaces/fokker-e3.py names the photographs): mid grey sheet, on which each drag of the tool left
-    a looping stroke a hand and a half long, 16 to 26 cm, some six to the cowl's width. Each shows as a bright band
-    one to two centimetres wide with a dark one beside it, where the brushing turns the light toward the eye and
-    away. They are in the colour (a sixth) and more in the shine; the sheet has no relief."""
+    a looping stroke a hand and a half long, 16 to 26 cm, some six to the cowl's width. Each shows as a band
+    two to four centimetres wide that runs from bright at one edge to dark at the other, where the brushing turns the
+    light toward the eye and away. They are in the colour (a sixth) and more in the shine; the sheet has no relief."""
     size, ss = 1024, 2
     rng = np.random.default_rng(1915)
     big = size * ss
     scale = big / TURNED                                            # texels to a metre, as drawn
-    glints, darks = Image.new('L', (big, big), 0), Image.new('L', (big, big), 0)
-    bodies = Image.new('L', (big, big), 128)
-    glint, dark, body = ImageDraw.Draw(glints), ImageDraw.Draw(darks), ImageDraw.Draw(bodies)
+    ramps, bodies = Image.new('L', (big, big), 128), Image.new('L', (big, big), 128)
+    ramp, body = ImageDraw.Draw(ramps), ImageDraw.Draw(bodies)
     for _ in range(44):
         length, width = rng.uniform(0.16, 0.26) * scale, rng.uniform(0.010, 0.018) * scale
         steps = 40
@@ -216,16 +216,17 @@ def cowl():
                     off = ((lane + 0.5) / len(lanes) - 0.5) * 0.045 * scale
                     line = [(q[0] + n[0] * off + dx, q[1] + n[1] * off + dy) for q, n in zip(points, normal)]
                     body.line(line, fill=int(128 + tone), width=int(0.045 * scale / len(lanes)) + 2, joint='curve')
-                for pen, off in ((glint, 0.0), (dark, 1.0 * width)):
+                for j in range(RAMP):                               # across the stroke, from bright to dark
+                    off = (j / (RAMP - 1) - 0.5) * 2 * width
                     line = [(q[0] + n[0] * off + dx, q[1] + n[1] * off + dy) for q, n in zip(points, normal)]
-                    pen.line(line, fill=level, width=max(int(round(width)), 2), joint='curve')
+                    ramp.line(line, fill=int(128 + (0.5 - j / (RAMP - 1)) * level), joint='curve',
+                              width=max(int(round(2 * width / (RAMP - 1))) + 1, 2))
     soft = lambda image, unit: ndimage.gaussian_filter(np.asarray(image.resize((size, size), Image.BOX), float) / unit,
                                                        1.2, mode='wrap')
-    t, d, lane = soft(glints, 255), soft(darks, 255), soft(bodies, 128) - 1     # the lanes: -0.11 to 0.11
-    d = d * (1 - t)
+    t, lane = soft(ramps, 128) - 1, soft(bodies, 128) - 1          # the stroke: -1 to 1; its lanes: -0.11 to 0.11
     broad = noise((size, size), 80, 1917)
-    colour = np.array((128.0, 130.0, 132.0)) * (1 + 0.13 * t - 0.10 * d + 0.05 * lane + 0.02 * broad)[..., None]
-    shine = ndimage.gaussian_filter(np.clip(150 * (1 + 0.6 * t - 0.4 * d + 0.4 * lane + 0.04 * broad), 40, 250), 1.5,
+    colour = np.array((138.0, 140.0, 142.0)) * (1 + 0.055 * t + 0.04 * lane + 0.02 * broad)[..., None]
+    shine = ndimage.gaussian_filter(np.clip(150 * (1 + 0.28 * t + 0.25 * lane + 0.04 * broad), 40, 250), 1.5,
                                     mode='wrap')
     write_material(FOLDER, M, 'cowl', colour, np.zeros((size, size)),       # no relief: a JPEG's blocks show in the gloss
                    np.dstack((shine, shine, shine * 1.02)), 200, COWL)
@@ -322,6 +323,62 @@ def floor():
     colour = np.array((58.0, 44.0, 32.0)) * tone[..., None]
     write_material(FOLDER, M, 'floor', colour, 0.10 * grain - 0.8 * gap, np.full((size, size, 3), 26.0), 70,
                    (1.0, 1.0, 1.25))
+
+
+def nose(path):
+    """Two corrections to the nose's metal, where move() laid it. The panels and the deck behind the cowl's band are
+    flat, and wrapped about the axis at the cowl's radius their turning was stretched into blotches: each takes its
+    coordinates from the two axes that it lies along. And the cowl ahead of the band was shaded face by face, so that
+    its spun curve showed creases: its normals are averaged at each vertex over the faces that meet there within 60
+    degrees. Counts the faces changed."""
+    body, rest = rewood.read_obj(path)
+    read = lambda key, n: np.array([[float(a) for a in l.split()[1:n + 1]] for l in body if l.startswith(key + ' ')])
+    v, vt, vn = read('v', 3), read('vt', 2), read('vn', 3)
+    faces, material = [], None
+    for k, line in enumerate(body):
+        if line.startswith('usemtl '):
+            material = line.split()[1]
+        elif line.startswith('f ') and material == M + 'cowl':
+            faces.append((k, [[int(a) for a in c.split('/')] for c in line.split()[1:]]))
+    if not faces:
+        return 0
+    flat = [np.cross(v[c[1][0] - 1] - v[c[0][0] - 1], v[c[2][0] - 1] - v[c[0][0] - 1]) for _, c in faces]
+    flat = [n / max(np.linalg.norm(n), 1e-12) for n in flat]
+    meet = collections.defaultdict(list)                        # the faces at each place
+    for i, (_, corners) in enumerate(faces):
+        for c in corners:
+            meet[tuple(np.round(v[c[0] - 1], 4))].append(i)
+    fresh_vt, fresh_vn, changed, lines = [], [], 0, {}
+    for i, (k, corners) in enumerate(faces):
+        p = v[[c[0] - 1 for c in corners]]
+        was = False
+        if p[:, X].max() < BAND[0] + 0.002 and abs(flat[i][X]) <= 0.7:          # a panel, or the deck
+            a = UP if abs(flat[i][ACROSS]) > abs(flat[i][UP]) else ACROSS
+            uv = np.stack([p[:, X], p[:, a]], 1) / TURNED
+            if np.abs(uv - vt[[c[1] - 1 for c in corners]]).max() > 1e-3:
+                for c, one in zip(corners, uv):
+                    fresh_vt.append('vt %.5f %.5f' % tuple(one))
+                    c[1] = len(vt) + len(fresh_vt)
+                was = True
+        elif p[:, X].min() > BAND[0] - 0.002:                                    # the cowl
+            for c in corners:
+                near = [flat[j] for j in meet[tuple(np.round(v[c[0] - 1], 4))] if flat[j] @ flat[i] > 0.5]
+                n = np.sum(near, 0)
+                n /= max(np.linalg.norm(n), 1e-12)
+                if np.abs(n - vn[c[2] - 1]).max() > 2e-3:
+                    fresh_vn.append('vn %.4f %.4f %.4f' % tuple(n))
+                    c[2] = len(vn) + len(fresh_vn)
+                    was = True
+        if was:
+            changed += 1
+            lines[k] = 'f ' + ' '.join('%d/%d/%d' % tuple(c) for c in corners)
+    if not changed:
+        return 0
+    body = [lines.get(k, l) for k, l in enumerate(body)]
+    last = max(i for i, l in enumerate(body) if l.startswith('vn ')) + 1
+    body[last:last] = fresh_vn
+    rewood.write_obj(path, body, rest, len(vt), fresh_vt, {})
+    return changed
 
 
 def tubes(path):
@@ -571,6 +628,7 @@ def main():
         total.update(move(path, at))
     total['gun'] = gun(os.path.join(FOLDER, 'fokker-e3.obj'))
     total['band'] = band(os.path.join(FOLDER, 'fokker-e3.obj'))
+    total['nose, laid flat or smoothed'] = nose(os.path.join(FOLDER, 'fokker-e3.obj'))
     total['tube'] = sum(tubes(path) for path in paths if 'propeller' not in os.path.basename(path))
     total = +total
     band_picture()

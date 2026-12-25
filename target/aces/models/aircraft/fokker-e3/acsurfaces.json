@@ -112,8 +112,8 @@
     "fabric": {
      "spec_mean": 0.182,
      "texels": 855275,
-     "tilt_mean": 0.21,
-     "tilt_p95": 0.43
+     "tilt_mean": 0.17,
+     "tilt_p95": 0.34
     },
     "ribbed": {
      "spec_mean": 0.18,

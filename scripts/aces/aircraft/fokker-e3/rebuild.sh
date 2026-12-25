@@ -1,0 +1,19 @@
+#!/bin/bash
+# Rebuilds the Fokker E.III's finishes, shape, skin and crosses from what is checked in, in the one order that works.
+# Run it from anywhere; a second run changes nothing. Commit only after it has ended: between acdetail.py and
+# crosses.py the skin is half built.
+#
+#     rebuild.sh
+set -euo pipefail
+cd "$(dirname "$0")/../.."
+P="${PYTHON:-$HOME/Coding/quetoo/src/tools/.venv/bin/python3}"
+H="${HEAVY:-$HOME/Coding/aces-sources/tools/pictures/heavy.sh}"
+[ -x "$H" ] || H=env
+"$P" -I -B aircraft/fokker-e3/finishes.py
+"$P" -I -B aircraft/fokker-e3/wires.py
+"$P" -I -B aircraft/fokker-e3/shape.py
+"$P" -I -B aircraft/fokker-e3/skin.py
+"$H" "$P" -I -B acsurfaces.py build surfaces/fokker-e3.py
+"$H" "$P" -I -B acdetail.py classes detail/fokker-e3.py
+"$H" "$P" -I -B acdetail.py build detail/fokker-e3.py
+"$P" -I -B aircraft/fokker-e3/crosses.py
