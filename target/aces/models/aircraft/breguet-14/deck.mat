@@ -1,0 +1,8 @@
+{
+	diffusemap aircraft/breguet-14/deck
+	roughness 1
+	hardness 1
+	specularity 1.25
+	normalmap aircraft/breguet-14/deck_norm
+	specularmap aircraft/breguet-14/deck_spec
+}
