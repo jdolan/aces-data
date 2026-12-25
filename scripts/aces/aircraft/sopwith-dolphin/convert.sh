@@ -37,5 +37,8 @@ fi
 "$PYTHON" -I "$Q/scripts/aces/acdetail.py" build "$DETAIL"
 # acsurfaces.py sets each layered material's roughness only once acdetail.py has named its normal map
 "$PYTHON" -I "$Q/scripts/aces/acsurfaces.py" mats "$SURFACES"
+# the guns' black paint was flat black from the cockpit: they take the shared gun steel, and its own picture goes
+"$PYTHON" -I "$Q/scripts/aces/materials.py" --assign $NAME aircraft/$NAME/gun gunsteel
+rm -f "$OUT"/gun.jpg "$OUT"/gun.mat "$OUT"/gun_norm.jpg "$OUT"/gun_spec.png
 # the ambient occlusion of what ships, last: whatever writes an OBJ again drops it
 "$PYTHON" -I "$Q/scripts/aces/acocclusion.py" $NAME
