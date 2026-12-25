@@ -10,7 +10,7 @@ globals().update(places(AIRCRAFT, rotary=True))
 # A peacetime squadron's machine in aluminium dope, kept clean: a little of the Bentley's castor oil, little grime,
 # and no patches.
 OIL = 0.25
-GRIME = 0.4
+GRIME = 0.15
 PATCHES = 0
 
 

@@ -67,6 +67,57 @@ def disc():
                    120 + 5 * broad, FINISH['disc'])
 
 
+def calm(name, sigma=2.0, keep=0.35):
+    """Smooths a material's relief and gloss: the airscrew's grain, sampled finer than its texels, glittered on a
+    blade seen along the light."""
+    from scipy import ndimage
+    path = os.path.join(FOLDER, name + '_norm.jpg')
+    n = np.array(Image.open(path).convert('RGB')).astype(float)
+    n = ndimage.gaussian_filter(n, (sigma, sigma, 0))
+    n[..., :2] = 127.5 + keep * (n[..., :2] - 127.5)
+    Image.fromarray(np.clip(n, 0, 255).round().astype(np.uint8)).save(path, quality=92)
+    path = os.path.join(FOLDER, name + '_spec.png')
+    g = np.array(Image.open(path)).astype(float)
+    g = ndimage.gaussian_filter(g, (sigma, sigma, 0))
+    Image.fromarray(np.clip(g, 0, 255).round().astype(np.uint8)).save(path)
+
+
+def lay_airscrew(places):
+    """The airscrew's faces laid out afresh: the conversion gave one blade's back hundreds of charts a few texels
+    across, which drew as blocks. Its front on the left half of the picture and its back on the right, each seen
+    along the shaft; the boss's rim, which lies along the shaft, unrolled in a strip below."""
+    places = list(places)
+    points = np.concatenate(places)
+    flat = points[:, (UP, ACROSS)]
+    blade = np.linalg.svd(flat - flat.mean(0), full_matrices=False)[2][0]
+    reach = np.abs(flat @ blade).max() * 1.02
+    width = np.abs(flat @ np.array((-blade[1], blade[0]))).max() * 1.02
+    x0, x1 = points[:, X].min(), points[:, X].max()
+    out = []
+    for p in places:
+        n = A.facing(p)
+        along = p[:, UP] * blade[0] + p[:, ACROSS] * blade[1]
+        chord = p[:, ACROSS] * blade[0] - p[:, UP] * blade[1]
+        if abs(n[X]) < 0.3 and np.hypot(p[:, UP], p[:, ACROSS]).max() < 0.16:
+            turn = A.about(p, np.eye(3)[UP], np.eye(3)[ACROSS]) % 1.0
+            if np.ptp(turn) > 0.5:
+                turn[turn < 0.5] += 1
+            out.append(('propeller', list(zip(0.02 + 0.9 * turn / 2, 0.01 + 0.07 * (p[:, X] - x0) / (x1 - x0)))))
+        else:
+            u = 0.01 + 0.48 * (along / reach * 0.5 + 0.5) + (0.5 if n[X] < 0 else 0.0)
+            out.append(('propeller', list(zip(u, 0.11 + 0.88 * (chord / width * 0.5 + 0.5)))))
+    return out
+
+
+def relay(path):
+    """Lays the airscrew out, unless it is laid out already."""
+    faces = A.faces_of(path, 'propeller')
+    laid = lay_airscrew([p for p, _ in faces])
+    if all(np.abs(np.array(uv) - t).max() < 2e-4 for (_, uv), (_, t) in zip(laid, faces)):
+        return 0
+    return A.move(path, 'propeller', lay_airscrew)
+
+
 def colours(path, material):
     """The clean skin's colour under each of a file's faces of a material, in the file's order."""
     faces = A.faces_of(path, material)
@@ -128,7 +179,10 @@ def main():
     paths = sorted(glob.glob(os.path.join(FOLDER, '*.obj')))
     for paint in (strut, disc, A.skid):
         paint()
-    A.propeller([p for p in paths if os.path.basename(p).startswith('propeller')])
+    blades = [p for p in paths if os.path.basename(p).startswith('propeller')]
+    relaid = sum(relay(p) for p in blades)
+    A.propeller(blades)
+    calm('propeller')
     total = dict.fromkeys(('fittings', 'iron', 'alloy', 'brass', 'gun'), 0)
     for path in paths:
         file = os.path.basename(path)
@@ -142,6 +196,7 @@ def main():
     for name in FLAT:
         for file in glob.glob(os.path.join(FOLDER, name + '.*')) + glob.glob(os.path.join(FOLDER, name + '_*')):
             os.remove(file)
+    total['airscrew'] = relaid
     print(', '.join('%d %s faces' % (n, name) for name, n in total.items()) if any(total.values())
           else 'the finishes are laid')
 
