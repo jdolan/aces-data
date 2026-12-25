@@ -156,7 +156,7 @@
    "classes": {
     "fabric": {
      "spec_mean": 0.18,
-     "texels": 2020637,
+     "texels": 1967453,
      "tilt_mean": 0.8,
      "tilt_p95": 1.61
     },
@@ -168,9 +168,9 @@
     },
     "metal": {
      "spec_mean": 0.55,
-     "texels": 1063060,
+     "texels": 1116244,
      "tilt_mean": 0.2,
-     "tilt_p95": 1.22
+     "tilt_p95": 1.19
     },
     "prop": {
      "spec_mean": 0.451,

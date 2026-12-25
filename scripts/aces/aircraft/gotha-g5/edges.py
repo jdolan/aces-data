@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Gives the Gotha G.V's wings leading edges of their own in its skin, and its nacelles their fronts, backs, tops and
-bellies. The source model paints each wing as seen from above and each nacelle as seen from the side, so the faces
+bellies; and lays its wheels' covers as seen along the axle (covers()). The source model paints each wing as seen from above and each nacelle as seen from the side, so the faces
 that curl round a leading edge, and those of a nacelle that face fore, aft, up or down, are slivers a few texels
 across: the lozenge ran into bands along the edges, and the panel under each radiator into streaks with a seam.
 
@@ -156,5 +156,40 @@ def main():
     return edges
 
 
+# The wheels: their swatch's centre and the tyre's outer radius in the skin's texels, the axle's place in metres
+# (x, y) and the tyre's outer radius there; a cover's faces lie within this many metres of the axle.
+WHEEL = dict(at=(260.0, 3845.0), texels=207.0, axle=(3.12, -1.765), radius=0.46, cover=0.30)
+
+
+def covers():
+    """The wheels' covers as seen along the axle, in the disc inside the tyre's picture: the source lays each
+    outer cover's fan of faces so that the paint is drawn out from the hub to the rim, a radial smear."""
+    scale = WHEEL['texels'] / WHEEL['radius']
+    for path in sorted(glob.glob(os.path.join(MODEL, 'wheels-*.obj'))):
+        lines, v, vt, vn = read(path)
+        last = max(i for i, l in enumerate(lines) if l.startswith('vt '))
+        added, moved = [], 0
+        for i, corners in skin_faces(lines):
+            p = v[[c[0] - 1 for c in corners]]
+            t = vt[[c[1] - 1 for c in corners]] * (SIZE, -SIZE) + (0, SIZE)
+            if (np.hypot(p[:, 0] - WHEEL['axle'][0], p[:, 1] - WHEEL['axle'][1]) > WHEEL['cover']).any():
+                continue
+            want = np.stack([WHEEL['at'][0] + (p[:, 0] - WHEEL['axle'][0]) * scale,
+                             WHEEL['at'][1] - (p[:, 1] - WHEEL['axle'][1]) * scale], 1)
+            if np.abs(want - t).max() < 0.5:
+                continue
+            new = []
+            for c, (x, y) in zip(corners, want):
+                added.append('vt %.5f %.5f' % (x / SIZE, 1 - y / SIZE))
+                new.append('%d/%d/%d' % (c[0], len(vt) + len(added), c[2]))
+            lines[i] = 'f ' + ' '.join(new)
+            moved += 1
+        if added:
+            lines[last + 1:last + 1] = added
+            open(path, 'w').write('\n'.join(lines))
+        print('%s: %d faces of the wheels\' covers laid as seen along the axle' % (os.path.basename(path), moved))
+
+
 if __name__ == '__main__':
     main()
+    covers()

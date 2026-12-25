@@ -67,8 +67,10 @@ SKINS = {
 # The rudder's and elevator's horns sample a square of the metal palette, which the struts, tank,
 # holes, bomb racks and rods share: it is steel, not the surfaces' linen.
 REGIONS = [dict(skin='texture', rect=(2184, 3622, 2408, 4026), cls='fittings')]
-# The wheels' covers are doped fabric inside the tyre: a disc of 134 texels about (260, 3845), in slabs.
-REGIONS += [dict(skin='texture', cls='fabric', rect=(260 - int((134 ** 2 - (abs(y + 6) + 6) ** 2) ** 0.5), 3845 + y,
+# The wheels' covers are doped fabric inside the tyre: a disc of 134 texels about (260, 3845), in slabs. Plain
+# and smooth, as the Halberstadt CL.IV's and the Fokker D.VII's are in the museums' photographs: classed with the
+# painted metal, since a weave's relief on a cone's fan of faces turns about the hub and reads as a radial smear.
+REGIONS += [dict(skin='texture', cls='metal', rect=(260 - int((134 ** 2 - (abs(y + 6) + 6) ** 2) ** 0.5), 3845 + y,
                                                      260 + int((134 ** 2 - (abs(y + 6) + 6) ** 2) ** 0.5), 3845 + y + 12))
             for y in range(-132, 132, 12)]
 
