@@ -43,7 +43,7 @@ SKINS = {
         ribs=[ridge(ROUGHNESS, name='rudder', objects=r'/Rudder$', span='z', spacing=0.2, offset=0.0)],
     ),
     'albd2_w': dict(
-        source='albd2_W.png', material='aircraft/albatros-d1/albd2_w', diffuse=UP + '/albd2_W.png',
+        source='albd2_W.png', material='aircraft/albatros-d1/albd2_w', diffuse=UP + '/albd2_W_clean.png',
         rules=[(r'.', 'ribbed')],
         ribs=[ridge(ROUGHNESS, name='wings', objects=r'/(LLWing|LRWing|ULWing|URWing|LAileron|RAileron)$', span='z',
                     stations='comb', spacing=0.34, min_island=100000),

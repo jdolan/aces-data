@@ -46,6 +46,5 @@ SKINS = {
     'bolt-m8': dict(classes=['steel'], positional=False, surfaces=False),
     'bolt-m8_888888': dict(classes=['steel'], positional=False, surfaces=False),
     'rivet_888888': dict(classes=['steel'], positional=False, surfaces=False),
-    'interior': dict(classes=['wood'], grime=1.2),
     'coaming': COAMING,
 }

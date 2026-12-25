@@ -119,7 +119,7 @@ acwheels.py:
 
 The wings and tail of halberstadt-d3 are lifted out of halberstadt-d3.obj, by
 scripts/aces/acbreak.py, into OBJs of their own: wing-left (7550 triangles); wing-right (8292
-triangles); tail (214 triangles). They are found by where they lie: the tail is every face aft of x
+triangles); tail (230 triangles). They are found by where they lie: the tail is every face aft of x
 = -2.4 m, the wings every other face more than 0.42 m to a side of the centre line, so that the
 fuselage, its centre section and cabane, the engine and the undercarriage stay in the airframe. A
 wing carries its interplane struts, wires, guns and engine nacelles. The parts of its aircraft.json

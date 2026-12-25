@@ -50,6 +50,11 @@
    "roughness": 1.5,
    "specularity": 3.0
   },
+  "coaming": {
+   "hardness": 1.5,
+   "roughness": 1.0,
+   "specularity": 1.5
+  },
   "cylinder": {
    "hardness": 3.0,
    "roughness": 1.5,
@@ -194,10 +199,16 @@
      "tilt_p95": 4.84
     },
     "ribbed": {
-     "spec_mean": 0.178,
-     "texels": 1188578,
-     "tilt_mean": 7.72,
-     "tilt_p95": 20.59
+     "spec_mean": 0.179,
+     "texels": 1151277,
+     "tilt_mean": 7.95,
+     "tilt_p95": 20.62
+    },
+    "rudder": {
+     "spec_mean": 0.156,
+     "texels": 37301,
+     "tilt_mean": 0.08,
+     "tilt_p95": 0.29
     },
     "strut": {
      "spec_mean": 0.579,

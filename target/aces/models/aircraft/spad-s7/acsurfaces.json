@@ -60,21 +60,6 @@
    "roughness": 1.5,
    "specularity": 3.25
   },
-  "texture_cowl": {
-   "hardness": 1.5,
-   "roughness": 1.5,
-   "specularity": 2.25
-  },
-  "texture_cowl-baracca": {
-   "hardness": 1.5,
-   "roughness": 1.5,
-   "specularity": 2.25
-  },
-  "texture_cowl-guynemer": {
-   "hardness": 1.5,
-   "roughness": 1.5,
-   "specularity": 2.25
-  },
   "texture_glass": {
    "hardness": 3.0,
    "roughness": 0.0,
@@ -126,19 +111,19 @@
     "ribbed": {
      "spec_mean": 0.177,
      "texels": 1243992,
-     "tilt_mean": 7.69,
-     "tilt_p95": 20.71
+     "tilt_mean": 7.36,
+     "tilt_p95": 20.62
     },
     "strut": {
-     "spec_mean": 0.285,
-     "texels": 96950,
-     "tilt_mean": 0.38,
-     "tilt_p95": 0.99
+     "spec_mean": 0.276,
+     "texels": 62384,
+     "tilt_mean": 0.34,
+     "tilt_p95": 0.95
     }
    },
    "diffuse": {
     "source": "/Users/jdolan/Coding/polish-spad-s7/scripts/aces/surfaces/../../../build/aircraft/spad-s7/texture_plain.png",
-    "tint_spread": 0.0199
+    "tint_spread": 0.0198
    },
    "source": "texture.png"
   }

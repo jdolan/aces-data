@@ -19,7 +19,7 @@ barrel, the shared gun steel, and gunstock, the walnut of its butt and grip.
 Run with Python's -I; needs numpy, scipy and Pillow. Run it after acweapon.py. Run it again and only the textures are
 written, the same.
 """
-import glob, os, sys
+import glob, os, sys, re
 import numpy as np
 from scipy import ndimage
 
@@ -33,10 +33,11 @@ M = 'aircraft/aeg-g4/'
 X, UP, ACROSS = 0, 1, 2         # an OBJ's axes: toward the nose, up, toward a wing
 TILE = 0.25                     # metres to one repeat of a metal of its own
 GUN = 64.0                      # a gunner's gun is at 64 to the metre (acweapon.py)
-ALLOY = (50.0, 53.0, 56.0)      # cast aluminium, far darker than it looks: the sun is strong
+ALLOY = (54.0, 53.0, 52.0)      # cast aluminium, the shared casting's own colour: the engine in one finish
 # The metals that the aircraft share (materials.py), which a part here wears by name: a finish that Jay tunes
 # reaches them. The airscrews' flanges, the small nuts and the guns' steel; the castings, pipes and fittings; the filler caps; the tyres.
 BLUED, CAST, BRASS, RUBBER = 'materials/gunsteel', 'materials/casting', 'materials/brass', 'materials/rubber'
+SHEEN = '2.5'               # the fabric skins' hardness
 POSTS = "# aeg-g4/metals.py: the aileron horns' posts"
 STEEL, SHINE = (20.0, 21.0, 23.0), (56.0, 58.0, 62.0)       # the jacket's steel, as dark as the D.III's Spandau
 # A radiator, in metres: its depth along x, its height, and its width off the centre line; its cores and the slot
@@ -49,7 +50,7 @@ PLY = 0.02                      # a propeller's plies, in metres
 # Each material's roughness, hardness and specularity. surfaces/aeg-g4.py holds the same.
 FINISH = {
     'cylinder': (1.0, 1.5, 2.0), 'crankcase': (1.25, 1.25, 2.0), 'manifold': (1.25, 1.0, 1.5),
-    'propeller': (0.75, 1.25, 3.0), 'gunjacket': (1.0, 1.25, 2.0), 'gunstock': (1.0, 1.0, 2.5),
+    'propeller': (0.3, 1.25, 3.0), 'gunjacket': (1.0, 1.25, 2.0), 'gunstock': (1.0, 1.0, 2.5),
     'radiator': (1.25, 1.25, 2.0), 'skid': (1.0, 1.0, 2.5), 'disc': (1.0, 1.0, 1.25),
 }
 # the conversion's materials that nothing wears after this, and those of this script's that the shared ones replaced
@@ -204,7 +205,8 @@ def radiator():
     across, up = u * (a1 - a0), v * (u1 - u0)           # metres
     broad, streak = noise((h, w), 40, 1951), noise((h, w), (40, 3), 1952)
     soft = noise((h, w), 5, 1953)
-    colour = np.array((46.0, 50.0, 49.0)) * (1 + 0.09 * broad + 0.05 * streak + 0.015 * soft)[..., None]
+    # the shell in cream paint, as the survivor's is (Ottawa, AEG_GIV_CASM_2012_4.jpg); it was a pale grey green
+    colour = np.array((128.0, 122.0, 104.0)) * (1 + 0.09 * broad + 0.05 * streak + 0.015 * soft)[..., None]
     shine = 58 * (1 + 0.1 * broad + 0.06 * streak)
     height = np.full((h, w), 4.0)
     rain = np.clip(0.5 * streak + 0.4 * broad, 0, 1) * np.clip((v - 0.1) * 1.5, 0, 1)
@@ -364,14 +366,15 @@ def propeller(paths):
     figure = noise((tile, tile), (25, 90), 1943)
     at = (np.round(chord / 0.0006).astype(int) % tile, np.round(along / 0.002).astype(int) % tile)
     fibres, rings, figure = fibres[at], rings[at], figure[at]
-    # the plies, through the blade: walnut and ash by turns, a glue line between
+    # the plies, through the blade: one warm orange brown, each ply a shade from the next and a faint glue line
+    # between, as the survivor's are (Ottawa, AEG_GIV_CASM_2012_4.jpg); they were bold stripes of walnut and ash
     t = pos[..., X] / PLY + 0.06 * figure
     k, f = np.floor(t), t - np.floor(t)
     edge = np.minimum(f, 1 - f)
-    walnut, ash = np.array((27.0, 17.0, 11.0)), np.array((36.0, 24.0, 14.0))
+    walnut, ash = np.array((72.0, 39.0, 15.0)), np.array((78.0, 43.0, 17.0))
     colour = np.where((k % 2 == 0)[..., None], walnut, ash) * (1 + 0.07 * rings + 0.03 * fibres + 0.06 * figure)[..., None]
     glue = np.clip(1 - edge / 0.06, 0, 1)
-    colour *= (1 - 0.2 * glue)[..., None]
+    colour *= (1 - 0.1 * glue)[..., None]
     shine = 64 * (1 + 0.05 * figure)
     gloss = 205 + 6 * figure
     height = 0.05 * fibres + 0.08 * rings
@@ -778,6 +781,14 @@ def main():
             total['fittings'] += move(path, 'fittings', lay_discs)
         if os.path.basename(path).startswith('wing-'):
             total['posts'] += posts(path)
+    # the night finish's sheen: the tops of the fuselage and tailplane turn pale where they catch the light (Ottawa,
+    # AEG_GIV_CASM_2012_3.jpg). acdetail.py writes these skins' materials with hardness 1; a broad, stronger shine
+    for name in ('fuselage', 'wings', 'tail'):
+        file = os.path.join(FOLDER, name + '.mat')
+        text = open(file).read()
+        shiny = re.sub(r'(?m)^(\s*hardness)\s+\S+', r'\1 %s' % SHEEN, text)
+        if shiny != text:
+            open(file, 'w').write(shiny)
     for name in FLAT:
         for file in glob.glob(os.path.join(FOLDER, name + '.*')) + glob.glob(os.path.join(FOLDER, name + '_*')):
             os.remove(file)

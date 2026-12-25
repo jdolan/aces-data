@@ -1,0 +1,6 @@
+{
+	diffusemap aircraft/nieuport-11/tube
+	roughness 0.5
+	hardness 1.5
+	specularity 1.5
+}

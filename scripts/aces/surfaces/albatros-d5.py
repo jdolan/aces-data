@@ -10,6 +10,10 @@ from common import CLASSES, ridge, COAMING
 
 AIRCRAFT = 'albatros-d5'
 
+# The plywood and the painted metal take less of the source's own relief: its shading drew dents and scratches by
+# the cockpit and on the cowl, where the surviving machines are smooth under their varnish and paint.
+CLASSES = dict(CLASSES, plywood=dict(CLASSES['plywood'], detail=1.5), metal=dict(CLASSES['metal'], detail=1.0))
+
 # The relief as the engine draws it: the maps' slopes times this. acview's engine-lit renders put
 # the change the maps make to the wings at 0.104 of their brightness at 1; this brings it to about
 # 0.17, the D.IV's (the D.VII's is 0.19). See LIVERIES.md.
@@ -38,8 +42,8 @@ def wings(texture):
     return dict(
         source='objects/Albatros_DVa_%s.png' % texture, material='aircraft/albatros-d5/' + texture.replace(
             'left_wings', 'wings_left').replace('right_wings', 'wings_right'),
-        # the upscale with its painted rib tapes softened to a faint lightening (aircraft/albatros-d5/tapes.py)
-        diffuse=UP + 'Albatros_DVa_%s_tapes_remacri-4x.png' % texture,
+        # the fabric drawn afresh at 4096: lozenge, faint tapes and crosses (aircraft/albatros-d5/lozenge.py)
+        diffuse=UP + 'Albatros_DVa_%s_lozenge.png' % texture,
         parts=[('radiator', radiator, 'metal'), ('struts', struts, 'strut'), ('wings', None, 'ribbed')],
         # The liveries paint the rib tapes as pale lines, 0.34 m apart: an even comb of that spacing,
         # laid on each large island.
@@ -90,7 +94,7 @@ SKINS = {
         # The plain machine's bare plywood, which plywood.py paints with no cross or letter on it, so that no
         # livery shows another's markings through its paint, in its relief or its wear.
         source=os.path.expanduser(UP + 'Albatros_DVa_fuselage_plywood.png'),
-        material='aircraft/albatros-d5/fuselage', diffuse=UP + 'Albatros_DVa_fuselage_plywood_remacri-4x.png',
+        material='aircraft/albatros-d5/fuselage', diffuse=UP + 'Albatros_DVa_fuselage_plywood_seam.png',
         parts=[('spinner', lambda P, N: P['x'] > 3.4, 'metal'),
                ('undercarriage', undercarriage, 'strut'),
                ('elevator and rudder', tail_fabric, 'fabric'),

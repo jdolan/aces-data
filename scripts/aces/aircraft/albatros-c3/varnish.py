@@ -10,7 +10,7 @@ Run with Python's -I. A rerun changes nothing.
 """
 import glob, os, re, sys
 
-HARDNESS = '2'          # the D.Va's 3.25 sparkles white along this fuselage's upper edge
+HARDNESS = '3.25'
 HERE = os.path.dirname(os.path.abspath(__file__))
 FOLDER = os.path.join(HERE, '..', '..', '..', '..', 'target', 'aces', 'models', 'aircraft', 'albatros-c3')
 for path in sorted(glob.glob(os.path.join(FOLDER, 'albatros_ciii_f*.mat'))):

@@ -16,7 +16,7 @@ FILES = [('sva5.ac', 'sva5'), ('Interior/interior.ac', 'interior'), ('Interior/P
          ('Interior/Seat/seat.ac', 'seat'), ('Interior/Panel/Instruments/yoke/yoke.ac', 'yoke')]
 # What finishes.py takes off the skin, onto materials of its own, is dropped here with it.
 DROPS = [r'^sva5/(propblur|propdisc)$', r'/HDR[^/]*$',
-         r'^sva5/(structure|axe|cable.*|attaches|tourvitres|oil|oil\.001|bol|echappes|roue[DG]|helice|pate)$']
+         r'^sva5/(structure|axe|cable.*|attaches|tourvitres|oil|oil\.001|bol|bord|echappes|roue[DG]|helice|pate)$']
 # The plain machine's skin, which aircraft/ansaldo-sva5/plywood.py paints: varnished plywood, clean linen.
 PLAIN = '~/Coding/aces-sources/sva5/up/texture_plain.png'
 
@@ -33,14 +33,18 @@ SKINS = {
             ridge(ROUGHNESS, name='upper wing', objects=r'/(ailesH|aileron[DG])$', span='z', mirror=True, spacing=0.30,
                  offset=0.0),
             ridge(ROUGHNESS, name='lower wing', objects=r'/ailesB$', span='z', mirror=True, spacing=0.30, offset=0.414),
-            ridge(ROUGHNESS, name='tailplane and elevator', objects=r'/(ailes2|profondeur)$', span='z', mirror=True,
+            # An upright surface in the sun shows a rib four times as strongly as a wing does, and the tail's ribs
+            # stand close: 0.4 on the tailplane, and nearly none on the fin and rudder, which banded at a third: the
+            # survivors' rudders show their ribs as lines, not ridges (vigna-di-valle-targeta-2023).
+            ridge(ROUGHNESS, 0.4, name='tailplane and elevator', objects=r'/(ailes2|profondeur)$', span='z', mirror=True,
                  spacing=0.22, offset=0.0),
-            ridge(ROUGHNESS, name='fin and rudder', objects=r'/(derive|direction)$', span='y', spacing=0.2, offset=0.1),
+            ridge(ROUGHNESS, 0.12, name='fin and rudder', objects=r'/(derive|direction)$', span='y', spacing=0.2, offset=0.1),
         ],
     ),
     'interior': dict(source='Interior/interior.png', material='aircraft/ansaldo-sva5/interior',
                      rules=[(r'.', 'interior')]),
     'panel': dict(source='Interior/Panel/panel.png', material='aircraft/ansaldo-sva5/panel',
+                  diffuse='~/Coding/aces-sources/sva5/up/panel_plain.png',     # cockpit.py's walnut board
                   rules=[(r'.', 'interior')]),
     'seat': dict(source='Interior/Seat/seat.png', material='aircraft/ansaldo-sva5/seat', rules=[(r'.', 'interior')]),
     'yoke': dict(source='Interior/Panel/Instruments/yoke/yoke.png', material='aircraft/ansaldo-sva5/yoke',
@@ -53,27 +57,28 @@ def horns(P, N):
     return P['y'] > -0.15
 
 
+# The sheet is 4096 a side (plywood.py), and these rectangles are in its texels.
 # The control horns sample the tail skid's wood, and their linen class took the skid's texels there:
 # give them steel of their own. They leave the patch of wood the skid keeps, whole.
 SPLITS = [
     dict(name='horns', skin='texture', objects=r'/(aileron[DG]|profondeur|direction)$',
-         wearing=[(800, 1780, 1280, 2048)], test=horns, rect=(1430, 870, 1710, 1150), colour=(110, 112, 115),
+         wearing=[(1600, 3560, 2560, 4096)], test=horns, rect=(2860, 1740, 3420, 2300), colour=(110, 112, 115),
          cls='fittings'),
 ]
 
 # The fuselage's object holds the engine's louvred side panels and the radiator's grille at the nose,
 # painted as metal.
 REGIONS = [dict(skin='texture', rect=r, cls='metal')
-           for r in ((255, 128, 776, 241), (1230, 437, 1751, 551), (1536, 1533, 1794, 1797))]
+           for r in ((510, 256, 1552, 482), (2460, 874, 3502, 1102), (3072, 3066, 3588, 3594))]
 # The ailerons' hinge edges sample the cables' strip of the metal palette: that strip is the cables'.
-REGIONS += [dict(skin='texture', rect=(1840, 1895, 2034, 1911), cls='strut')]
+REGIONS += [dict(skin='texture', rect=(3680, 3790, 4068, 3822), cls='strut')]
 
 UNIFORM = {k: 0.6 for k in ('alt', 'oilpress', 'tach')}
 
 MATERIALS = [
-    (r'cowl|exhaust|disc|propeller', {}),         # finishes.py's own, whole
+    (r'cowl|louvre|leather|exhaust|disc|propeller', {}),         # finishes.py's own, whole
     # the skin's and the interior's are as Jay saved them from the viewer
-    (r'texture', dict(hardness=1.0, specularity=3.25)),
+    (r'texture(-[a-z]+)?', dict(hardness=1.0, specularity=3.25)),   # and its liveries'
     (r'interior', dict(hardness=1.0, specularity=1.25)),
     (r'panel|seat', dict(hardness=2.0, specularity=1.5)),
     (r'yoke', dict(hardness=2.5, specularity=2.0)),

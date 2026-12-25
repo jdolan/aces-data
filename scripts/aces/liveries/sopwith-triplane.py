@@ -43,12 +43,27 @@ UNDER = {
     'wings': [plain((1270, 1015, 1505, 1260))],
 }
 
+BLOCK = '/System/Library/Fonts/Supplemental/Arial Black.ttf'
+
+# N6290 'Dixie II' of 8 Naval Squadron, as the Shuttleworth Collection's flying reproduction wears it: the name in
+# white block capitals with its numeral beneath, no flight letter, and its own serial. The name's panel is the
+# whole of the swatch that the two sides sample behind the cowl (texels 155 to 745 by 502 to 692, 55 cm by 17 on
+# the model), so the name is as large as that holds, about a third of the real one's. Its white band edged in red
+# round the rear fuselage and its white fin with a triangle are not here: the sides are one swatch that every
+# panel samples, and the fin is a plain paint. Its cowl and wheel covers are black, its fin is not.
+DIXIE = {'fuselage': [dict(op='text', rect=(150, 498, 752, 634), ground=KHAKI, font=BLOCK, cap=116, text='DIXIE'),
+                      dict(op='text', rect=(150, 634, 752, 696), ground=KHAKI, font=BLOCK, cap=42, text='II'),
+                      plain((850, 595, 1080, 838)),
+                      dict(op='text', rect=(296, 744, 586, 882), ground=(255, 255, 255), colour=(0, 0, 0),
+                           font=SERIAL, text='N6290', fill=0.9, cap=84)]}
+
 ABOUT = {
     'black-maria': "10 Naval Squadron's 'Black Maria', Raymond Collishaw's, who led the Black Flight, 1917.",
     'black-prince': "10 Naval Squadron's 'Black Prince', Marcus Alexander's, of Collishaw's Black Flight, 1917.",
     'black-roger': "10 Naval Squadron's 'Black Roger', Ellis Reid's (some say 'Black George'), of the Black Flight, 1917.",
     'black-death': "10 Naval Squadron's 'Black Death', John Sharman's, of the Black Flight, 1917.",
     'black-sheep': "10 Naval Squadron's 'Black Sheep', Gerald Nash's, of the Black Flight, 1917.",
+    'dixie': "8 Naval Squadron's N6290 'Dixie II', as the Shuttleworth Collection's flying reproduction wears it.",
 }
 
 LIVERIES = {
@@ -57,4 +72,5 @@ LIVERIES = {
     'black-roger': named('Black Roger'),
     'black-death': named('Black Death'),
     'black-sheep': named('Black Sheep'),
+    'dixie': DIXIE,
 }

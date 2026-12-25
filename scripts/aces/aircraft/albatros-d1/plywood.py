@@ -23,8 +23,29 @@ from scipy import ndimage
 SOURCES = sys.argv[1] if len(sys.argv) > 1 else os.environ.get('ACES_SOURCES', os.path.expanduser('~/Coding/aces-sources'))
 UP = os.path.join(SOURCES, 'albatros-d1', 'up')
 SHEETS = ('albd2_F', '460-16F', '1782-16F', '1773-16F', '910-16F')
-VARNISH = (0.94, 1.05, 0.72)        # the wood: (152, 91, 55) to about (143, 96, 40), amber toward the honey of the D.II
+VARNISH = (143, 96, 40)             # the wood's middle tone on every sheet: amber, toward the honey of the D.II
 METAL = 0.74                        # the grey-green: the spinner's (129, 131, 108) to about (95, 97, 80)
+EVEN = 0.75                         # how far the plywood's broad stains are evened out, 0 to 1
+# the nose on the sheet, in the upscale's 2048 texels from its top left: the cowl's top panels, the ring behind the
+# spinner at the fuselage's forward end, and the spinner
+NOSE = ((1500, 1000, 2048, 1125), (1500, 1295, 2048, 1420), (1930, 640, 2048, 1800), (1760, 0, 2048, 300))
+# the two wheels on the sheet
+WHEELS = (0, 230, 540, 512)
+# clean plywood on the default's sheet, aft of the cockpit; the plywood ahead of the louvre on either side; and the
+# fuselage's islands, above the skid
+PLAIN = (830, 820, 1100, 1000)
+FORWARD = ((1655, 640, 1960, 1005), (1655, 1395, 1960, 1765))
+FUSELAGE = (0, 735, 1960, 1790)
+# the plywood's panel seams, as the source has them: rings about the fuselage (columns of the sheet), and those along
+# it (a row, from a column to a column)
+SEAMS_X = (200, 524, 822, 1124, 1398, 1662)
+SEAMS_Y = ((905, 1345, 1745), (1487, 1345, 1745), (1002, 822, 1500), (1397, 822, 1500))
+# the wing sheets, and the printed plates by the lower wing's roots, above and below
+WINGS = ('albd2_W', '460-16W', '1782-16W', '1773-16W', '910-16W')
+PLATES = ((722, 842, 803, 873), (722, 969, 803, 998), (788, 876, 818, 915), (766, 1202, 808, 1262),
+          (722, 1287, 808, 1378))
+# the cockpit's opening and its rim, whose dark leather is no stain
+RIM = (1140, 1040, 1420, 1350)
 # the default's crosses with their white fields, in the upscale's 2048 texels from its top left: the fuselage's two,
 # and the two on the fin and rudder
 CROSSES = ((578, 818, 778, 1020), (578, 1374, 778, 1573), (52, 1086, 272, 1301), (280, 1714, 497, 1930))
@@ -44,6 +65,53 @@ def bare(rgb):
     return np.round(out).astype(np.uint8)
 
 
+def low(img, mask, sigma):
+    """An image's broad tone within a mask: its blur, counting the mask's texels alone."""
+    weight = np.maximum(ndimage.gaussian_filter(mask, sigma), 1e-4)
+    if img.ndim == 2:
+        return ndimage.gaussian_filter(img * mask, sigma) / weight
+    return np.dstack([ndimage.gaussian_filter(img[..., c] * mask, sigma) / weight for c in range(img.shape[-1])])
+
+
+def clean(img, wood, metal):
+    """Clean panels under clear varnish, and smooth paint on the nose, as the flying D.II's are (photos/albatros-d1,
+    tval-d2-zk-jnb-cavit-51008317136.jpg). The source paints dark stains about the plywood's fittings and brown grime
+    forward, and a blotched, scratched cowl: the wood's broad tone is evened, its figure and its seams kept; the
+    grey-green of the nose (NOSE) becomes one even coat, which keeps only its fine dark detail, the rivets, the
+    seams and the latches' outlines."""
+    lum = img.mean(-1)
+    r, g, b = img[..., 0], img[..., 1], img[..., 2]
+    brown = wood.copy()
+    x0, y0, x1, y1 = RIM
+    brown[y0:y1, x0:x1] = 0
+    tone = low(lum, brown, 30)
+    level = np.median(lum[wood > 0.9])
+    gain = np.clip(level / np.maximum(tone, 1e-3), 0.85, 1.8) ** EVEN
+    out = img * (1 + (gain - 1) * brown)[..., None]
+    nose = np.zeros(lum.shape, np.float32)
+    for x0, y0, x1, y1 in NOSE:
+        nose[y0:y1, x0:x1] = 1
+    # on the nose the paint's dark blotches and painted shadows are the coat as well
+    sat = (img.max(-1) - img.min(-1)) / np.maximum(img.max(-1), 1e-6)
+    paint = (1 - ramp(sat, 0.22, 0.32)) * ramp(lum, 0.13, 0.2) * (1 - ramp(lum, 0.62, 0.74)) * (1 - wood)
+    metal = np.maximum(metal, ndimage.gaussian_filter(paint, 1.0))
+    nose = ndimage.gaussian_filter(nose, 2) * metal
+    coat = np.median(out[(metal > 0.9) & (nose > 0.9)], axis=0)
+    fine = out - low(out, np.maximum(metal, 1e-3), 4)
+    fine = np.where(fine > 0, 0.25 * fine, 1.3 * fine)           # pale scratches go, dark lines are crisper
+    flat = coat[None, None] + fine
+    out = out * (1 - nose[..., None]) + flat * nose[..., None]
+    # the wheel covers: the source's pale blue cloth to the same grey-green (the flying D.II's are the cowl's colour,
+    # tval-d2-zk-jnb-cavit-46529308644.jpg), keeping its light and shade; a livery's red cover is no blue, and stays
+    x0, y0, x1, y1 = WHEELS
+    part = out[y0:y1, x0:x1]
+    blue = ndimage.gaussian_filter(ramp(part[..., 2] - part[..., 0], 0.015, 0.05), 1.0)[..., None]
+    shade = part.mean(-1, keepdims=True)
+    shade = 1 + 0.5 * (shade / np.maximum(np.median(shade[blue[..., 0] > 0.5]), 1e-3) - 1)
+    out[y0:y1, x0:x1] = part * (1 - blue) + coat[None, None] * shade * blue
+    return out
+
+
 def ramp(x, a, b):
     return np.clip((x - a) / (b - a), 0, 1)
 
@@ -54,13 +122,61 @@ for name in SHEETS:
     lum = 0.299 * r + 0.587 * g + 0.114 * b
     sat = (img.max(-1) - img.min(-1)) / np.maximum(img.max(-1), 1e-6)
     # wood: orange, red over green over blue, well saturated
-    wood = ramp(r - b, 0.12, 0.24) * ramp(r - g, 0.04, 0.10) * ramp(g - b, 0.02, 0.06)
+    # (green well over blue: a livery's red band or brown paint is no wood)
+    wood = ramp(r - b, 0.12, 0.24) * ramp(r - g, 0.04, 0.10) * ramp((g - b) / np.maximum(r, 1e-3), 0.16, 0.26)
+    wood[WHEELS[1]:WHEELS[3], WHEELS[0]:WHEELS[2]] = 0          # a livery's red wheel cover is no wood
     wood = ndimage.gaussian_filter(wood, 1.0)[..., None]
-    out = img * (1 - wood) + img * np.array(VARNISH, np.float32) * wood
+    # each sheet's own wood to the one amber: the liveries' authors painted theirs paler or redder
+    varnish = np.array(VARNISH, np.float32) / 255 / np.median(img[wood[..., 0] > 0.9], axis=0)
+    out = img * (1 - wood) + img * varnish * wood
     # grey-green paint: hardly saturated, no bluer than green, between dark and pale: not the crosses' white
     metal = (1 - ramp(sat, 0.18, 0.26)) * ramp(g - b, -0.01, 0.02) * ramp(lum, 0.25, 0.35) * (1 - ramp(lum, 0.62, 0.74))
     metal = ndimage.gaussian_filter(metal, 1.0)[..., None] * (1 - wood)
     out = out * (1 - metal) + out * METAL * metal
+    out = clean(out, wood[..., 0], metal[..., 0])
+    if name == SHEETS[0]:
+        x0, y0, x1, y1 = PLAIN
+        block = out[y0:y1, x0:x1]
+        block = np.concatenate([block, block[:, ::-1]], 1)
+        block = np.concatenate([block, block[::-1]], 0)
+        TILE = np.tile(block, (out.shape[0] // block.shape[0] + 1, out.shape[1] // block.shape[1] + 1, 1))
+        TILE = TILE[:out.shape[0], :out.shape[1]]
+    if wood.mean() > 0.2:
+        # The plywood drawn afresh, as the Albatros D.Va's is, rather than the source's mended: one amber, the fine
+        # figure of the default's clean wood (what a blur of 6 texels leaves of it, mirrored and tiled), and thin
+        # panel seams where the source has them. What is not wood stays: fittings, crosses, a livery's bands. On
+        # the default every coloured texel of the fuselage's islands is wood, its stains and smudges too; on a
+        # livery, what is wood-coloured, and all that is coloured ahead of the louvre.
+        coloured = 1 - ndimage.maximum_filter(((sat < 0.22) | (r - b < 0.07)).astype(np.float32), 5)
+        for x0, y0, x1, y1 in CROSSES:
+            coloured[y0 - 8:y1 + 8, x0 - 8:x1 + 8] = 0
+        for x0, y0, x1, y1 in NOSE[:2]:                         # the guns' trough, well inside the metal
+            coloured[y0 + 12:y1 - 12, x0 + 12:x1] = 0
+        over = np.zeros(lum.shape, np.float32)
+        if name == SHEETS[0]:
+            for x0, y0, x1, y1 in (FUSELAGE, (720, 615, 1960, 735)):       # and its sides' tops, clear of the skid
+                over[y0:y1, x0:x1] = 1
+        else:
+            # (closed over 25 texels: a stain is a streak within the wood, a band of paint is broader)
+            over = (wood[..., 0] > 0.3).astype(np.float32)
+            over = ndimage.minimum_filter(ndimage.maximum_filter(over, 25), 25)
+            x0, y0, x1, y1 = FUSELAGE
+            over[:y0] = 0
+            over[y1:] = 0
+            for x0, y0, x1, y1 in FORWARD:
+                over[y0:y1, x0:x1] = 1
+        x0, y0, x1, y1 = RIM                                    # the rim's dark leather stays
+        over[y0:y1, x0:x1] *= ndimage.minimum_filter((lum[y0:y1, x0:x1] > 0.22).astype(np.float32), 5)
+        figure = TILE - np.stack([ndimage.gaussian_filter(TILE[..., k], 6) for k in range(3)], -1)
+        seams = np.zeros(lum.shape, np.float32)
+        for x in SEAMS_X:
+            seams[:, x:x + 2] = 1
+        for y, x0, x1 in SEAMS_Y:
+            seams[y:y + 2, x0:x1] = 1
+        seams = ndimage.gaussian_filter(seams, 0.7)[..., None]
+        fresh = (np.array(VARNISH, np.float32) / 255 + figure) * (1 - 0.3 * seams)
+        over = ndimage.gaussian_filter(over * coloured, 1.5)[..., None]
+        out = out * (1 - over) + fresh * over
     out = np.round(np.clip(out, 0, 1) * 255).astype(np.uint8)
     Image.fromarray(out).save(os.path.join(UP, name + '_varnished.png'))
     if name == SHEETS[0]:
@@ -68,3 +184,14 @@ for name in SHEETS:
         small = Image.open(os.path.join(UP, name + '.png')).convert('RGB').resize((1024, 1024), Image.LANCZOS)
         Image.fromarray(bare(np.asarray(small))).save(os.path.join(UP, name + '_bare_source.png'))
     print(name, 'wood %.2f metal %.2f' % (wood.mean(), metal.mean()))
+
+# The wing sheets, without the printed plates by the lower wing's roots: each filled column by column, along the
+# ribs, from the cloth above and below it; the right wing's are the left's mirrored about the sheet's middle.
+for name in WINGS:
+    rgb = np.asarray(Image.open(os.path.join(UP, name + '.png')).convert('RGB')).copy()
+    size = rgb.shape[1]
+    for x0, y0, x1, y1 in PLATES + tuple((size - 207 - x1, y0, size - 207 - x0, y1) for x0, y0, x1, y1 in PLATES):
+        above, below = rgb[y0 - 6:y0 - 2, x0:x1].mean(0), rgb[y1 + 2:y1 + 6, x0:x1].mean(0)
+        t = np.linspace(0, 1, y1 - y0)[:, None, None]
+        rgb[y0:y1, x0:x1] = np.round(above[None] * (1 - t) + below[None] * t).astype(np.uint8)
+    Image.fromarray(rgb).save(os.path.join(UP, name + '_clean.png'))

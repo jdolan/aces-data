@@ -21,6 +21,8 @@ ROOT = os.path.normpath(os.path.join(HERE, '..', '..', '..', '..'))
 SOURCE = os.path.join(os.environ.get('ACES_SOURCES', os.path.expanduser('~/Coding/aces-sources')), 'up', 'spad7_texture.png')
 OUT = os.path.join(ROOT, 'build', 'aircraft', 'spad-s7', 'texture_plain.png')
 # the marking's boxes, in texels of a 2048 sheet (liveries/spad-s7.py's OLD_V), with a margin
+RED = (150.0, 34.0, 30.0)           # the cockades' red and blue, by the Le Bourget machine's tail
+BLUE = (40.0, 70.0, 124.0)
 BOXES = [(1200, 240, 1402, 404), (638, 564, 842, 734)]
 
 
@@ -39,6 +41,14 @@ def main():
     smooth = np.stack([ndimage.gaussian_filter(small[..., c], 1.5 * k) for c in range(3)], -1)
     soft = ndimage.gaussian_filter(mask.astype(float), 2 * k)[..., None]
     out = f * (1 - soft) + smooth * soft
+    # the cockades' and the rudder's red and blue: the source's are a washed pink and a pale teal with soft edges;
+    # bourget-s254-tail.jpg shows a full red and a clear mid blue, hard-edged. Each takes its colour whole, by a
+    # mask of its hue, keeping half of its own light and dark.
+    r, g, b = out[..., 0], out[..., 1], out[..., 2]
+    light = out.mean(-1)
+    for hue, colour in (((r > 150) & (r - g > 60) & (np.abs(g - b) < 30), RED), ((b > r + 15) & (b > g), BLUE)):
+        hue = ndimage.binary_opening(hue, iterations=k)
+        out[hue] = np.array(colour) * (light[hue] / np.median(light[hue]))[:, None] ** 0.5
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     Image.fromarray(np.clip(out, 0, 255).round().astype(np.uint8)).save(OUT)
     print('%d texels of the marking painted out' % mask.sum())

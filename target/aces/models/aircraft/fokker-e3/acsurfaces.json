@@ -89,9 +89,9 @@
    "classes": {
     "interior": {
      "spec_mean": 0.299,
-     "texels": 948213,
-     "tilt_mean": 0.89,
-     "tilt_p95": 2.38
+     "texels": 360527,
+     "tilt_mean": 0.85,
+     "tilt_p95": 2.27
     }
    },
    "source": "Interior/interior.png"

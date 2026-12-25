@@ -8,9 +8,17 @@ AIRCRAFT = 'albatros-d1'
 
 globals().update(places(AIRCRAFT, exhausts='right'))
 PATCHES = 6
+# The chips along every panel's edge stood as a comb of white glints along the varnished fuselage's top, and the
+# grime's streaks as fans in its sheen: a varnished machine shows a broad, even satin (photos/albatros-d1).
+WEAR = 0.3
+SCRATCHES = 0.4
+GRIME = 0.5
 
 SKINS = {
-    'albd2_f': dict(classes=from_surfaces()),
+    # The plywood is classed wood, not lacquer: lacquer's sharp sheen glinted white on every grain of the relief along
+    # the fuselage's sunlit top. Its varnish is the material's hardness (aircraft/albatros-d1/varnish.py), as the
+    # Albatros D.Va's is. The propeller the same: as lacquer its blade speckled white.
+    'albd2_f': dict(classes=from_surfaces(('wood', dict(surf='plywood')), ('wood', dict(surf='prop')))),
     'albd2_w': dict(classes=from_surfaces()),
     'albintwalls': dict(classes=from_surfaces(), positional=False),
     'wood2': dict(classes=from_surfaces(), positional=False),

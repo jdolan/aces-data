@@ -6,9 +6,9 @@
    "specularity": 2.0
   },
   "coaming": {
-   "hardness": 1.5,
+   "hardness": 1.0,
    "roughness": 1.0,
-   "specularity": 1.5
+   "specularity": 1.25
   },
   "compass": {
    "hardness": 2.0,
@@ -41,9 +41,9 @@
    "specularity": 6.0
   },
   "interior": {
-   "hardness": 2.0,
+   "hardness": 1.0,
    "roughness": 1.25,
-   "specularity": 1.5
+   "specularity": 1.25
   },
   "interior_glass": {
    "hardness": 3.0,
@@ -91,9 +91,9 @@
    "specularity": 2.0
   },
   "texture": {
-   "hardness": 2.0,
+   "hardness": 1.0,
    "roughness": 1.25,
-   "specularity": 1.5
+   "specularity": 3.25
   },
   "texture_b2b2b2_glass": {
    "hardness": 3.0,
@@ -111,6 +111,10 @@
      "tilt_p95": 2.21
     }
    },
+   "diffuse": {
+    "source": "~/Coding/aces-sources/breguet-14-up/interior.png",
+    "tint_spread": 0.0
+   },
    "source": "Interior/interior.png"
   },
   "panel": {
@@ -121,6 +125,10 @@
      "tilt_mean": 0.69,
      "tilt_p95": 1.73
     }
+   },
+   "diffuse": {
+    "source": "~/Coding/aces-sources/breguet-14-up/panel.png",
+    "tint_spread": 0.0
    },
    "source": "Interior/Panel/panel.png"
   },
@@ -150,50 +158,32 @@
    "classes": {
     "fabric": {
      "spec_mean": 0.179,
-     "texels": 717873,
-     "tilt_mean": 1.52,
-     "tilt_p95": 3.57
+     "texels": 2878100,
+     "tilt_mean": 1.29,
+     "tilt_p95": 3.05
     },
     "fittings": {
      "spec_mean": 0.5,
-     "texels": 17956,
-     "tilt_mean": 0.76,
-     "tilt_p95": 1.96
+     "texels": 67598,
+     "tilt_mean": 0.38,
+     "tilt_p95": 0.86
     },
     "metal": {
-     "spec_mean": 0.545,
-     "texels": 134584,
-     "tilt_mean": 0.23,
-     "tilt_p95": 0.68
-    },
-    "prop": {
-     "spec_mean": 0.449,
-     "texels": 54460,
-     "tilt_mean": 3.43,
-     "tilt_p95": 8.55
+     "spec_mean": 0.547,
+     "texels": 181750,
+     "tilt_mean": 0.11,
+     "tilt_p95": 0.24
     },
     "ribbed": {
-     "spec_mean": 0.175,
-     "texels": 1219186,
-     "tilt_mean": 12.72,
-     "tilt_p95": 38.82
-    },
-    "strut": {
-     "spec_mean": 0.294,
-     "texels": 76549,
-     "tilt_mean": 0.48,
-     "tilt_p95": 1.05
-    },
-    "tyre": {
-     "spec_mean": 0.093,
-     "texels": 47655,
-     "tilt_mean": 0.0,
-     "tilt_p95": 0.0
+     "spec_mean": 0.178,
+     "texels": 4860408,
+     "tilt_mean": 5.05,
+     "tilt_p95": 15.85
     }
    },
    "diffuse": {
-    "source": "~/Coding/aces-sources/dl-Breguet-14/x/Breguet-14/Models/Liveries/2048x2048/army.png",
-    "tint_spread": 0.02
+    "source": "~/Coding/aces-sources/breguet-14-up/army4k.png",
+    "tint_spread": 0.0198
    },
    "source": "Liveries/2048x2048/army.png"
   }
