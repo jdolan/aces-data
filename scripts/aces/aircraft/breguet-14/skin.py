@@ -43,9 +43,13 @@ CAMOUFLAGE = (
     (52.0, 0.42, (62.0, 80.0, 56.0)),
     (98.0, 0.10, (104.0, 118.0, 84.0)),         # grey green: light green
     (70.0, 0.10, (74.0, 58.0, 50.0)),           # grey brown: chestnut
-    (30.0, 0.45, (74.0, 58.0, 50.0)),           # black brown: dark brown, for the survivor has little black
+    (28.0, 0.51, (74.0, 58.0, 50.0)),           # black brown: dark brown, for the survivor has little black
     (118.0, 0.05, (180.0, 180.0, 172.0)),       # the undersides' grey: pale grey-cream
     (152.0, 0.04, (180.0, 180.0, 172.0)),
+    # the lower wing's top, which the source shades far darker: its olive is as dark as the black brown, and is told
+    # from it by its warmth alone (0.36 against 0.51)
+    (42.0, 0.36, (62.0, 80.0, 56.0)),
+    (32.0, 0.36, (62.0, 80.0, 56.0)),
 )
 PALETTE = tuple(CAMOUFLAGE[i][2] for i in (0, 2, 4, 5, 6))
 # the undersides' charts on the source (columns, rows): one paint there, whatever the source's shading makes of it
@@ -84,31 +88,71 @@ def roundels(src):
 
 
 def repaint(up):
-    """The camouflage in the photographs' colours: each texel a mix of the paints whose source colours it is nearest,
-    with the source's own shading kept."""
+    """The camouflage in the photographs' colours: each texel takes the paint whose source colour it is nearest, with
+    a third of the source's own shading kept. The source's lobes have stepped edges at twice its size, so the paints
+    are chosen first, their borders smoothed, and the colours laid after, a texel soft."""
     light = up.mean(2)
     warmth = (up[..., 0] - up[..., 2]) / np.maximum(light, 1.0)
     spread = up.max(2) - up.min(2)
     paint = (spread < 45) & (light < 170) & ~((np.abs(up - np.array((204.0, 197.0, 197.0), np.float32)).max(2) < 6))
-    total = np.zeros(light.shape, np.float32)
-    out = np.zeros(up.shape, np.float32)
     k = up.shape[0] // 2048
     under = np.zeros(light.shape, np.float32)
     for (x0, x1), (y0, y1) in UNDERSIDES:
         under[y0 * k:y1 * k, x0 * k:x1 * k] = 1
+    paints = sorted(set(rgb for _, _, rgb in CAMOUFLAGE))
+    best = np.zeros(light.shape, np.float32)
+    which = np.zeros(light.shape, np.uint8)
+    total = np.zeros(light.shape, np.float32)
+    level = np.zeros(light.shape, np.float32)
     for l0, w0, rgb in CAMOUFLAGE:
         # the undersides' paint lies on the undersides' charts alone: a greyed strip of an upper surface is camouflage
         mask = under if rgb == UNDER else 1.0
         weight = mask * np.exp(-((light - l0) / 14.0) ** 2 - ((warmth - w0) / 0.07) ** 2).astype(np.float32) + 1e-6
-        # a third of the source's shading: its painted rib shadows crossed the wings as streaks (bourget-5.jpg: hardly a rib)
-        shade = 1 + 0.3 * (np.clip(light / l0, 0.7, 1.2) - 1)
-        out += (weight * shade)[..., None] * np.array(rgb, np.float32)
+        which[weight > best] = paints.index(rgb)
+        best = np.maximum(best, weight)
+        level += weight * l0
         total += weight
-    out /= total[..., None]
+    which = ndimage.median_filter(which, size=9)
+    out = ndimage.gaussian_filter(np.array(paints, np.float32)[which], (1.0, 1.0, 0))
+    # a third of the source's shading: its painted rib shadows crossed the wings as streaks (bourget-5.jpg: hardly a rib)
+    out *= (1 + 0.3 * (np.clip(light / (level / total), 0.7, 1.2) - 1))[..., None]
     for (x0, x1), (y0, y1) in UNDERSIDES:
         box = (slice(y0 * k, y1 * k), slice(x0 * k, x1 * k))
-        out[box] = np.clip(light[box] / 118.0, 0.6, 1.15)[..., None] * np.array(UNDER, np.float32)
+        out[box] = (1 + 0.3 * (np.clip(light[box] / 118.0, 0.6, 1.15) - 1))[..., None] * np.array(UNDER, np.float32)
     return np.where(paint[..., None], out, up)
+
+
+# The rudder's stripes on the sheet (columns, rows of the source), and what the survivor's rudder says (bourget-3.jpg):
+# small black letters, the type above and the number below. Its weights, smaller still, can't be read in the
+# photographs and are left off.
+RUDDERS = (((1773, 1967), (53, 387)), ((0, 191), (453, 780)))
+LETTERS = (('Bre 14 A2', 46), ('N\u00b0 2016', 38))
+FONT = '/System/Library/Fonts/Supplemental/Times New Roman Bold.ttf'
+
+
+def letter(up):
+    """Takes the source's large olive lettering off the rudder's stripes, each column of a stripe being one colour,
+    and writes the survivor's in its place."""
+    from PIL import ImageDraw, ImageFont
+    for (x0, x1), (y0, y1) in RUDDERS:
+        box = (slice(y0 * K, y1 * K), slice(x0 * K, x1 * K))
+        part = up[box]
+        stripe = np.median(part, axis=0)[None]
+        old = np.abs(part - stripe).max(2) > 8
+        ys, xs = np.nonzero(old & (part.max(2) < 150) & (part[..., 0] > part[..., 2]) & (stripe[..., 2] > 60).repeat(part.shape[0], 0))
+        cx, cy = (np.median(xs), np.median(ys)) if len(xs) > 200 else (part.shape[1] / 2, part.shape[0] * 0.23)
+        part = np.where(old[..., None], np.broadcast_to(stripe, part.shape), part)
+        ink = Image.new('L', (part.shape[1], part.shape[0]), 0)
+        draw = ImageDraw.Draw(ink)
+        y = cy - 50
+        for text, size in LETTERS:
+            font = ImageFont.truetype(FONT, size)
+            w = draw.textlength(text, font=font)
+            draw.text((part.shape[1] / 2 - w / 2, y), text, fill=255, font=font)
+            y += size + 10
+        a = (np.asarray(ink).astype(np.float32) / 255)[..., None]
+        up[box] = part * (1 - a) + np.array((30.0, 28.0, 26.0), np.float32) * a
+        print('rudder lettered at %d, %d' % (x0 * K + cx, y0 * K + cy))
 
 
 def wipe(up, cx, cy, radius):
@@ -136,6 +180,11 @@ def glass():
     spec = np.asarray(Image.open(path.replace('.png', '_spec.png')).convert('RGBA')).copy()
     spec[..., :3] = 24
     Image.fromarray(spec).save(path.replace('.png', '_spec.png'))
+    # and no sky in it: the fleet's glass mirrors the sky, which turned this pane sky blue from ahead
+    mat = path.replace('.png', '.mat')
+    body = open(mat).read()
+    if 'envmap' in body:
+        open(mat, 'w').write(body[:body.index('\t{')].rstrip() + '\n}\n')
 
 
 def cockpit():
@@ -204,6 +253,7 @@ def main():
             up = up * (1 - a) + np.array(rgb, np.float32)[None, None] * a
         print('roundel at %.1f, %.1f: radii %.1f, %.1f, %.1f' % (cx, cy, heart, inner, outer))
 
+    letter(up)
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     cockpit()
     glass()

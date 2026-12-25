@@ -82,6 +82,12 @@ def only(parts, *names):
     return bool(parts) and all(any(p.startswith(n) for n in names) for p in parts)
 
 
+def fuselage(parts, p):
+    """Whether a face is the fuselage's: by its part, or, for the faces that cut() made at the cowl's edge, whose new
+    corners are on no part's texel, by lying within the fuselage's width."""
+    return parts == {'fuselage'} or (not parts and np.abs(p[:, 2]).max() < 0.7 and p[:, 0].min() > 1.2)
+
+
 def cut(obj, at, x0):
     """Cuts the fuselage's faces that cross the plane at x0 in two, so that the cowl ends on one straight line."""
     kept, n_cut = [], 0
@@ -217,9 +223,9 @@ def main():
         cut(obj, at, BAY)
         lay_cowl(obj, take(lambda parts, p, n: parts == {'fuselage'} and p[:, 0].mean() > BAY))
         # the fuselage is drawn from abeam, so its underside wore the sides' lowest row of texels, in blocks
-        hp.lay_flat(obj, take(lambda parts, p, n: parts == {'fuselage'} and n[1] < -0.35), BELLY, (0, 2))
+        hp.lay_flat(obj, take(lambda parts, p, n: fuselage(parts, p) and n[1] < -0.35), BELLY, (0, 2))
         # and its deck between the cowl and the windscreen wore their top row, smeared along
-        hp.lay_flat(obj, take(lambda parts, p, n: parts == {'fuselage'} and n[1] > 0.3 and p[:, 0].min() > 1.6), DECK, (0, 2))
+        hp.lay_flat(obj, take(lambda parts, p, n: fuselage(parts, p) and n[1] > 0.3 and p[:, 0].min() > 1.6), DECK, (0, 2))
         hp.lay_flat(obj, take(lambda parts, p, n: parts == {'trous'} and p[:, 0].min() > 4.1 and n[0] > 0.9), RADIATOR, (2, 1))
         # wires and control horns share a swatch; the struts' feet share one with the fuselage
         hp.lay_rods(obj, take(lambda parts, p, n: 'cables' in parts or only(parts, 'aileron', 'direction', 'profondeur')
