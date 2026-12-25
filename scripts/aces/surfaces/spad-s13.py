@@ -6,6 +6,10 @@ from common import CLASSES, ridge, COAMING
 
 AIRCRAFT = 'spad-s13'
 
+# The source's paint has a mottle in its camouflage that, raised as relief, turned the fuselage's linen to stucco and
+# rippled the tail: the fabric is smooth, as a doped SPAD's is, and its ribs are the ridges below alone.
+CLASSES = dict(CLASSES, fabric=dict(CLASSES['fabric'], detail=1.5), ribbed=dict(CLASSES['ribbed'], detail=2.0))
+
 # The relief as the engine draws it: the maps' slopes times this. acview's engine-lit renders put
 # the change the maps make to the wings at 0.087 of their brightness at 1; this brings it to about
 # 0.17, the D.IV's (the D.VII's is 0.19). See LIVERIES.md.
@@ -35,14 +39,16 @@ SKINS = {
         parts=[
             ('upper wing', lambda P, N: upper_wing(P, N) & (abs(N['y']) > 0.3), 'ribbed'),
             ('lower wing', lambda P, N: lower_wing(P, N) & (abs(N['y']) > 0.3), 'ribbed'),
-            ('struts and wires', None, 'strut'),
+            ('wing edges and the cutout', None, 'fabric'),
         ],
+        rewooded=True,          # finishes.py has taken the struts, wires and fittings to materials of their own
         # The paint's ribs are a row of faint lines 0.156 m apart, the clearest under the upper wing.
         ribs=[ridge(ROUGHNESS, name='wings', objects=r'wing$', span='z', stations='comb', spacing=0.156, min_island=100000)],
     ),
     'stab': dict(
         source='objects/STAB.png', material='aircraft/spad-s13/stab', diffuse=UP + 'STAB_ultrasharp-4x.png',
         parts=[('tailplane and elevator', None, 'ribbed')],
+        rewooded=True,
         # Faint lines 0.258 m apart, found under the tailplane, where they are clearest.
         ribs=[ridge(ROUGHNESS, name='tailplane', objects=r'^tailplane', span='z', stations='comb', spacing=0.258,
                    min_island=100000)],
@@ -52,27 +58,27 @@ SKINS = {
         parts=[
             ('fin and rudder', lambda P, N: (P['x'] < -2.0) & (P['y'] > 0.4) & (abs(N['z']) > 0.5), 'ribbed'),
             ('wheel covers', lambda P, N: (P['y'] < -0.8) & (P['x'] > 1.6) & (abs(N['z']) > 0.7), 'fabric'),
-            ('tyres', lambda P, N: (P['y'] < -0.8) & (P['x'] > 1.6), 'tyre'),
-            ('cabane struts', lambda P, N: (P['y'] > 0.62) & (P['x'] > 0.8), 'strut'),
+            ('undercarriage', lambda P, N: (P['y'] < -0.42) & (P['x'] > 1.4), 'strut'),
             ('cowl and panels', lambda P, N: P['x'] > 1.2, 'metal'),
             ('fuselage', None, 'fabric'),
         ],
-        ribs=[ridge(ROUGHNESS, name='fin and rudder', objects=r'^fin and rudder$', span='y', spacing=0.2,
+        rewooded=True,
+        # An upright surface in the sun shows its ribs far more than a wing does (the O/400's and the Caudron's
+        # lesson): 0.4 of the wings' strength, so that the rudder's ribs read as faint lines and not as corrugation.
+        ribs=[ridge(ROUGHNESS, 0.4, name='fin and rudder', objects=r'^fin and rudder$', span='y', spacing=0.2,
                    offset=0.0)],
     ),
     'dentro': dict(
         source='objects/DENTRO.png', material='aircraft/spad-s13/dentro',
-        parts=[
-            ('guns', lambda P, N: (P['y'] > 0.45) & (P['x'] > 1.45), 'gunmetal'),
-            ('cockpit', None, 'interior'),
-        ],
+        parts=[('cockpit', None, 'interior')],
+        rewooded=True,
     ),
     'cockpit': dict(source='cockpit_inn.png', material='aircraft/spad-s13/cockpit',
                     parts=[('instruments and controls', None, 'fittings')]),
     'panel': dict(source='cockpit/-PANELS-/panel.png', material='aircraft/spad-s13/panel',
                   parts=[('instrument faces', None, 'gauge')]),
     'propeller': dict(source='objects/elica.png', material='aircraft/spad-s13/propeller',
-                      parts=[('propeller', None, 'prop')]),
+                      parts=[('propeller', None, 'prop')], rewooded=True),
 }
 
 # The cockpit's padded rim, in leather of its own (acleather.py).
@@ -86,5 +92,6 @@ MATERIALS = [
     (r'panel', dict(hardness=2.0, specularity=2.0)),
     (r'propeller', dict(hardness=2.5, specularity=2.0)),
     (r'fuso_glass', dict(hardness=3.0, specularity=6.0)),
+    (r'exhaust', dict(hardness=1.5, specularity=1.5, roughness=1.0)),      # finishes.py's own
     COAMING,
 ]
