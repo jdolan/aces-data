@@ -33,8 +33,12 @@ LIVERIES['khaki'] = whole('Bristol1_late', 'Bristol2_late')
 # foremost, which 1264 has too. A place below is a texel of the clean skin (column, row).
 ARIAL = '/System/Library/Fonts/Supplemental/Arial.ttf'
 RED, WHITE, BLUE, BLACK = (200, 44, 36), (240, 237, 228), (38, 52, 120), (26, 24, 24)
-SKIN_BLUE, SKIN_RED = (62, 76, 140), (196, 62, 52)                  # the clean skin's roundels' paints
-LINEN = 0.82                                                        # the linen's brightness, for a marking's shading
+SKIN_BLUE = (62, 76, 140)                                           # the clean skin's roundels' ring
+SKIN_LINEN, PALE_LINEN = (215, 204, 164), (236, 228, 205)           # the clean skin's linen, and 1264's (scout-b)
+LINEN = 0.88                                                        # 1264's linen's brightness, for a marking's shading
+# 1264's linen is near white with a faint cream, above and below alike: the clean skin's yellower linen made so,
+# with its weave, tapes and stains kept as light and dark. The hue is held close, so that the wood is not taken.
+PALE = dict(op='recolour', to=PALE_LINEN, tol=12, **{'from': SKIN_LINEN})
 
 # Each side of the fuselage: the roundel's centre and radius, the serial's box, where clean linen lies beside each
 # (texels away), and how many rows the lower longeron climbs over that way, so that the roundel's lower half is
@@ -44,7 +48,7 @@ SIDES = [dict(roundel=(953, 466, 98), clean=190, climb=-17, serial=(1412, 388, 1
          dict(roundel=(1089, 725, 98), clean=-190, climb=-27, serial=(486, 650, 638, 712), linen=170, hoist=1)]
 FLAG = (232, 140)                                                   # the Union flag's size, 5 to 3
 WING_ROUNDELS = [(443, 199), (1595, 199), (443, 1418), (1595, 1418)]
-WING_RADIUS = 186
+WING_RADIUS, WING_CENTRE = 186, 50                                  # the whole roundel's, and its red centre's
 
 
 def stamp(paint):
@@ -113,7 +117,7 @@ def box(x0, y0, x1, y1):
 
 
 def fuselage_1264():
-    steps = []
+    steps = [PALE]
     for side in SIDES:
         cx, cy, r = side['roundel']
         # A1789's roundel and serial painted out with the clean linen beside them, then 1264's flag and serial.
@@ -127,11 +131,12 @@ def fuselage_1264():
 
 def wings_1264():
     """The wings' roundels in the RNAS's first form, a red ring about a white centre: the clean skin's blue ring
-    made red and its red centre white, which keeps the linen's weave and the rib tapes under them."""
-    steps = []
+    made red, which keeps the linen's weave and the rib tapes under it, and its red centre painted out with the
+    white about it."""
+    steps = [PALE]
     for cx, cy in WING_ROUNDELS:
-        steps += [dict(op='recolour', texels=disc(cx, cy, WING_RADIUS), **{'from': SKIN_RED}, to=WHITE, tol=40),
-                  dict(op='recolour', texels=disc(cx, cy, WING_RADIUS), **{'from': SKIN_BLUE}, to=RED, tol=40)]
+        steps += [dict(op='recolour', texels=disc(cx, cy, WING_RADIUS), **{'from': SKIN_BLUE}, to=RED, tol=40),
+                  dict(op='erase', texels=disc(cx, cy, WING_CENTRE), grain=True)]
     return steps
 
 
