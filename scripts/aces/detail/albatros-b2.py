@@ -7,6 +7,7 @@ AIRCRAFT = 'albatros-b2'
 
 globals().update(places(AIRCRAFT, exhausts='right'))
 PATCHES = 6
+GRIME = 0.2         # acdetail's blotches of grime, 35 cm across, read as brown clouds on every wing: the Sk 1's linen is clean
 
 SKINS = {
     # the parts that are not wings (aircraft/albatros-b2/finishes.py), at the values of the skin until they are tuned
