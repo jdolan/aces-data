@@ -173,7 +173,7 @@ def guns():
     black without shape: to gun steel of this aircraft's own, as acgunmetal.py draws it, mapped across each
     face, so that the breech takes the light. The steel is near neutral: blued steel drawn blue reads navy in
     shade. The jackets, with their holes, keep the D.III's material. finishes.py --guns, after acborrow.py."""
-    acgunmetal.STEEL, acgunmetal.SHINE = (26.0, 27.0, 29.0), (58.0, 60.0, 64.0)
+    acgunmetal.STEEL, acgunmetal.SHINE = (36.0, 38.0, 42.0), (74.0, 77.0, 83.0)
     to = 'aircraft/%s/gunsteel' % AIRCRAFT
     acgunmetal.textures(FOLDER, to)
     for path in sorted(glob.glob(os.path.join(FOLDER, '*.obj'))):
