@@ -9,8 +9,9 @@ AIRCRAFT = 'caudron-g4'
 # 0.17, the D.IV's (the D.VII's is 0.19). See LIVERIES.md.
 # Doped linen is nearly smooth: a third of the weave and of the paint's own relief, which read as stucco on the
 # nacelle's sides and the rudders.
-CLASSES = dict(CLASSES, **{c: dict(CLASSES[c], detail=CLASSES[c]['detail'] / 4, weave=CLASSES[c]['weave'] / 3)
-                           for c in ('ribbed', 'fabric')})
+CLASSES = dict(CLASSES, **{c: dict(CLASSES[c], detail=CLASSES[c]['detail'] / (10 if c == 'ribbed' else 4),
+                                      weave=CLASSES[c]['weave'] / 3)
+                           for c in ('ribbed', 'fabric')})   # the rudders' red read as stucco side-lit: ribbed at a tenth
 ROUGHNESS = 2
 
 # The ribs are common.ridge's, which draws them as the D.IV's and eases them where they stand closer than 0.30 m,
@@ -76,5 +77,5 @@ MATERIALS = [
     COAMING,
     # the bulkhead's pine and its dials (bulkhead.py) and the cowls' aluminium (finishes.py), whose .mat
     # files are their own scripts'
-    (r'bulkhead|board_.*|cowl|propeller|cover', {}),
+    (r'bulkhead|board_.*|cowl|propeller|cover|spoke', {}),
 ]

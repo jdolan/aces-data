@@ -1,6 +1,6 @@
 # caudron-g3 and caudron-g4: where its polishing stands, 25 December 2026
 
-**State:** polish-caudron at d4c9c591 (bbd6f0c6 plus checkuv.py; bbd6f0c6 was handed over). Both are cream linen biplanes
+**State:** polish-caudron, last pass on top of d4c9c591. Both are cream linen biplanes
 with spruce struts, steel wires, spoked wheels, sharp cockades, 4096 skins; the G.3 has a pale aluminium cowl, the G.4 cream ones.
 
 **Rebuild,** from the worktree's root (the OBJs on main already hold the polish; a from-scratch build starts from the
@@ -15,18 +15,17 @@ only on faces still on the skin, so a changed constant (SPOKES, NOSE, the board)
 cream.py and markings.py must run once, between the two builds; twice tints twice. The skins' size follows
 src/aces/aircraft/<name>/texture.jpg (4096): shrink that and everything comes out 2048.
 
-**Left to do,** worst first:
-1. Spokes read as a dark tangle from far off and some catch the sun white (wheels-*.obj): fewer, thicker spokes
-   (SPOKES, SPOKE in finishes.py) or a duller finish than gunsteel; add a steel rim band at the tyre's inner radius.
-2. The rudders' red stripe has a stucco relief side-lit (G.3 view 10): lower 'detail' for the ribbed class in
-   surfaces/caudron-g*.py CLASSES.
-3. A few triangles at the top of the G.3's nose by the windscreen facet: run finishes.py's smooth() over the NOSE faces.
-4. The blind second look, a second rebuild to prove the first, and a look in the game were never done.
-5. G.4: only one machine photographed (C1720); the pilot's legs lie in the gunner's cockpit (the pose; hidden in game).
+**Left to do** (last pass, 25 Dec, fixed: the spokes are dull dark steel with a rim band, the rudders' stucco is gone, the nose's
+normals are smoothed with the cowl's):
+1. A little faceting remains at the top of the G.3's nose by the windscreen (view 05): the `fuselage` triangles there stay
+   on the skin; widen NOSE (finishes.py) or run smooth() over them too.
+2. From far off the spokes now read as a grey web; judge them in the game before touching SPOKES/SPOKE.
+3. The blind second look, a second rebuild to prove the first, and a look in the game were never done.
+4. G.4: only one machine photographed (C1720); the pilot's legs lie in the gunner's cockpit (the pose; hidden in game).
 
 **Tried, and no good:** repaint.py for the nacelle's brown bands (they are acdetail's rotary oil: oil=0.5 cured it);
 relief on the cowl sheet (flecks: it must be flat); materials/steel on small parts (speckles like granite: gunsteel);
-moving only the stretched nose faces to plain linen (patchwork: move the ring, NOSE); filling the painted-out script
+ribbed relief at a quarter (the rudders' red still read as stucco: now a tenth); moving only the stretched nose faces to plain linen (patchwork: move the ring, NOSE); filling the painted-out script
 from the nearest texel any way (smears across the stripes: fill along the stripe); acgunmetal.py on the G.4's Lewis
 (it wore another aircraft's material: BORROWED in finishes.py); seeding only the shipped texture.jpg for 4096.
 
