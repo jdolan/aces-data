@@ -14,16 +14,24 @@ old skins back over this. The script reads the .obj files as they are, not the s
 wears an old material, so from the source's files it does more than from main's, to the same end. `fuselage.png` (the
 old palette sheet) must stay: `paint_interior` reads it.
 
+**The last pass (25 Dec):** the cockpit's front wall (36 faces at x 1.10) is the instrument board, on a picture
+of its own (`board`, `paint_board`, `DIALS`): tachometer between the guns, two small gauges below, altimeter and fuel
+pressure outboard behind the breeches. The eye was at x 0.40, 0.41 m behind the seat, as if on the headrest; it is
+now at 0.74, 0.12 m behind it as on the D.VII and N.28 (`model.cfg`), and the seat 5 cm forward (0.8604 in
+`aircraft.json`), which clears the head from the headrest. The headrest's cap left the palette sheet for the hull's
+plywood (`cap`). The spinner and cowl are smooth (`smooth`, a 53 degree crease). The eye and seat are hand edits,
+not the script's.
+
 **Left to do, worst first:**
-1. Cockpit: no instrument board is to be seen from the seat; the model seems to have none. Needs geometry, not paint.
-2. Headrest fairing runs into the pilot's head (picture 10). Move the seat or shorten the fairing's front; not tried.
+1. The guns fill the pilot's view, 13 cm from the eye; the board shows at the foot of the view, its middle alone
+   between the guns. Looking down shows it; a lower or further-aft eye would put the head back in the headrest.
+2. The board's plywood is a mottle rather than a figure; its small gauges' names are small.
 3. Engine and guns' surround still on the source's `engine.png` (max slope 53 degrees in `engine_norm`).
-4. Spinner and cowl show facets under the gloss: smooth their normals (as `one_sheet` does for flat parts).
-5. Hairlines at the rudder's panel joins: real gaps between panels, seen through from abeam.
-6. A ledge at the elevator hinge beside the fuselage: a step between two bays in the geometry.
-7. Slight kink in the hull cross's border at the hull station x=-0.471; saw-toothed lozenge fringe at trailing
+4. Hairlines at the rudder's panel joins: real gaps between panels, seen through from abeam.
+5. A ledge at the elevator hinge beside the fuselage: a step between two bays in the geometry.
+6. Slight kink in the hull cross's border at the hull station x=-0.471; saw-toothed lozenge fringe at trailing
    edges and tips from below; 6 small wing parts read white (1.35 m2), not traced; 23 rods without wood grain.
-8. `check_aces` last run at `18bb84bd` (228 passed); not rerun after the cockpit sheet and `own_texels`.
+7. `check_aces` last run at `18bb84bd` (228 passed); `check_g_aces` 162 passed after the seat moved.
 
 **Tried, and no good:**
 - Dropping the rudder's thin strips as "proud strips": they cover real slots. Shade them instead (`one_sheet`).
