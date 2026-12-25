@@ -56,6 +56,10 @@ LINEN = (1.0, 1.0, 1.5)
 WALNUT = (1.0, 1.25, 2.0)                       # the grips' finish
 # the grips and the butts on the guns' sheet, in texels of 2048 from its top left: x0, y0, x1, y1
 GRIPS = ((1385, 335, 1630, 690), (450, 1205, 725, 1545), (1885, 50, 2048, 395), (0, 920, 172, 1270))
+# Parts of the wings' sheet that the source painted another colour, by their place on it (u0, v0, u1, v1): the
+# wings' end ribs, a red wood, to linen; the elevator's horns, green, to steel.
+PATCHES = (('edge', (0.500, 0.215, 0.545, 0.625)), ('steel', (0.880, 0.065, 0.930, 0.090)),
+           ('wood', (0.815, 0.140, 1.000, 0.215)))        # the lower wings' root boxes, drawn red: to spruce
 HUB = 0.03                                      # the radius of a wheel's hub cap, drawn at the cover's middle
 TYRE = 0.315                                    # a wheel's cover reaches this far from its axle; the tyre lies beyond
 
@@ -353,6 +357,9 @@ def move(path, sheets):
             uv = vt[[int(c[1]) - 1 for c in corners]]
             # acround.py has rounded the wheels, so their corners are no longer the source's: all of their file's
             what = 'wheel' if wheels and material == M + 'bristol1' else kind(parts_of(sheets[material], uv), p)
+            if not what and material == M + 'bristol2':
+                u0, v0 = uv.mean(0) % 1
+                what = next((to for to, (x0, y0, x1, y1) in PATCHES if x0 <= u0 <= x1 and y0 <= v0 <= y1), None)
             if not what and material == M + 'bristol2' and len(p) == 3 and smeared(p, uv):
                 what = 'edge'
             if what:
