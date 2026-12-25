@@ -12,6 +12,12 @@ fokker-d8/atlas.json), so a face's part is read from the band its texture coordi
 The rotary engine and the propeller's boss plate wore `iron` and `alloy`, each one flat colour, the plate near
 white: both go to the shared cast metal too, and their own files go.
 
+The tail skid, flat orange on the shared spruce, takes ash of its own in the propeller's honey.
+
+finishes.py --guns, run after acborrow.py has set the Spandaus, gives their bodies gun steel of this aircraft's own.
+
+The cockpit's tube frame, sky blue in the borrowed Dr.I's cockpit, is painted the tubes' dark grey-green.
+
 What is left on the skin is the cowl, the decking, the axle's wing, the wheel covers and the cockpit's lining.
 Each moved face is mapped across itself at its tile's size, as materials.py --assign does. Run again it moves
 nothing.
@@ -28,7 +34,7 @@ from scipy import ndimage
 HERE = os.path.dirname(os.path.abspath(__file__))
 SCRIPTS = os.path.dirname(os.path.dirname(HERE))
 sys.path.insert(0, SCRIPTS)
-import materials, rewood
+import acgunmetal, materials, rewood
 
 AIRCRAFT = 'fokker-d8'
 ROOT = os.path.abspath(os.path.join(SCRIPTS, '..', '..'))
@@ -96,7 +102,7 @@ def propeller():
     # and its plies nearer one another in tone, half their contrast: seven stripes of walnut and ash read as a zebra's
     light = rgb.sum(-1, keepdims=True)
     even = (light[wood].mean() / np.maximum(light, 1)) ** 0.5
-    rgb = np.where(wood, rgb * even * np.array((2.0, 1.75, 1.4), np.float32), rgb)
+    rgb = np.where(wood, rgb * even * np.array((2.13, 2.2, 1.85), np.float32), rgb)
     Image.fromarray(np.clip(rgb, 0, 255).round().astype(np.uint8), 'RGB').save(file, quality=92)
     # No relief: the blades' charts are slivers, across which the grain's slopes broke the varnish's highlight
     # into pale flecks along each blade.
@@ -104,6 +110,92 @@ def propeller():
     flat[:] = (128, 128, 255)
     size = Image.open(os.path.join(FOLDER, 'propeller.jpg')).size
     Image.fromarray(flat, 'RGB').resize(size).save(os.path.join(FOLDER, 'propeller_norm.jpg'), quality=92)
+
+
+def aeg_metals():
+    """The AEG G.IV's script, set to write this aircraft's files."""
+    spec = importlib.util.spec_from_file_location('aeg_metals', os.path.join(HERE, '..', 'aeg-g4', 'metals.py'))
+    aeg = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(aeg)
+    aeg.FOLDER, aeg.M = FOLDER, 'aircraft/%s/' % AIRCRAFT
+    return aeg
+
+
+def skid():
+    """The tail skid, which wore the shared spruce and read as flat orange: ash of its own, varnished, the
+    propeller's honey, its grain along it. The AEG's skid is painted black; this takes its grain and is
+    coloured as wood."""
+    aeg = aeg_metals()
+    aeg.FINISH = dict(aeg.FINISH, skid=(1.0, 1.0, 2.5))
+    aeg.skid()
+    file = os.path.join(FOLDER, 'skid.jpg')
+    rgb = np.asarray(Image.open(file).convert('RGB')).astype(np.float32) * np.array((4.3, 3.2, 1.9), np.float32)
+    Image.fromarray(np.clip(rgb, 0, 255).round().astype(np.uint8), 'RGB').save(file, quality=92)
+    to = 'aircraft/%s/skid' % AIRCRAFT
+    for path in sorted(glob.glob(os.path.join(FOLDER, '*.obj'))):
+        body, rest = rewood.read_obj(path)
+        v = np.array([[float(a) for a in s.split()[1:4]] for s in body + rest if s.startswith('v ')])
+        vts = sum(s.startswith('vt ') for s in body)
+        kept, fresh, new, material = [], [], [], None
+        for line in body:
+            if line.startswith('usemtl '):
+                material = line.split()[1]
+            if line.startswith('f ') and material == 'woods/spruce':
+                corners = [c.split('/') for c in line.split()[1:]]
+                for c, at in zip(corners, aeg.box(v[[int(c[0]) - 1 for c in corners]], (0.4, 0.4))):
+                    fresh.append('vt %.5f %.5f' % tuple(at))
+                    c[1] = str(vts + len(fresh))
+                new.append('f ' + ' '.join('/'.join(c) for c in corners))
+                continue
+            kept.append(line)
+        if new:
+            kept = [s for i, s in enumerate(kept) if not (s.startswith('usemtl ') and materials.emptied(kept, i))]
+            rewood.write_obj(path, kept, rest, vts, fresh, {to: new})
+            print('%s: %d faces of the skid' % (os.path.basename(path), len(new)))
+
+
+def guns():
+    """The Spandaus' bodies, which acborrow.py sets here wearing the Albatros D.III's flat picture of them, a
+    black without shape: to gun steel of this aircraft's own, as acgunmetal.py draws it, mapped across each
+    face, so that the breech takes the light. The steel is near neutral: blued steel drawn blue reads navy in
+    shade. The jackets, with their holes, keep the D.III's material. finishes.py --guns, after acborrow.py."""
+    acgunmetal.STEEL, acgunmetal.SHINE = (26.0, 27.0, 29.0), (58.0, 60.0, 64.0)
+    to = 'aircraft/%s/gunsteel' % AIRCRAFT
+    acgunmetal.textures(FOLDER, to)
+    for path in sorted(glob.glob(os.path.join(FOLDER, '*.obj'))):
+        body, rest = rewood.read_obj(path)
+        v = np.array([[float(a) for a in s.split()[1:4]] for s in body + rest if s.startswith('v ')])
+        vts = sum(s.startswith('vt ') for s in body)
+        kept, fresh, new, material = [], [], [], None
+        for line in body:
+            if line.startswith('usemtl '):
+                material = line.split()[1]
+            if line.startswith('f ') and material == 'aircraft/albatros-d3/spandau':
+                corners = [c.split('/') for c in line.split()[1:]]
+                q = v[[int(c[0]) - 1 for c in corners]]
+                across = np.abs(np.cross(q[1] - q[0], q[2] - q[0]))
+                a, b = [i for i in range(3) if i != int(np.argmax(across))]
+                for c, one in zip(corners, q):
+                    fresh.append('vt %.5f %.5f' % (one[a] / acgunmetal.TILE, one[b] / acgunmetal.TILE))
+                    c[1] = str(vts + len(fresh))
+                new.append('f ' + ' '.join('/'.join(c) for c in corners))
+                continue
+            kept.append(line)
+        if new:
+            kept = [s for i, s in enumerate(kept) if not (s.startswith('usemtl ') and materials.emptied(kept, i))]
+            rewood.write_obj(path, kept, rest, vts, fresh, {to: new})
+            print('%s: %d faces of the guns' % (os.path.basename(path), len(new)))
+
+
+def frame():
+    """The cockpit's steel tube frame in the cabane's dark grey-green, as the fuselage at Trento has it
+    (photos/fokker-d8/trento-cockpit-interior.jpg): the Dr.I's cockpit, which the conversion borrows, has it sky
+    blue. The picture keeps its own light and dark."""
+    file = os.path.join(FOLDER, 'dirtmap_99cce6.jpg')
+    rgb = np.asarray(Image.open(os.path.join(FOLDER, 'dirtmap.jpg')).convert('RGB')).astype(np.float32)
+    light = rgb.mean(-1, keepdims=True)
+    rgb = np.array(OLIVE, np.float32) * (0.6 + 0.4 * light / max(float(light.mean()), 1.0))
+    Image.fromarray(np.clip(rgb, 0, 255).round().astype(np.uint8), 'RGB').save(file, quality=92)
 
 
 def band(uv):
@@ -145,8 +237,12 @@ def move(path):
 
 
 def main():
+    if sys.argv[1:] == ['--guns']:
+        return guns()
     paint()
     propeller()
+    frame()
+    skid()
     for path in sorted(glob.glob(os.path.join(FOLDER, '*.obj'))):
         n = move(path)
         if n:
