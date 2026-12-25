@@ -4,7 +4,7 @@ the nose (riveted cowl, radiator core, dark exhausts, red-brown propeller, beige
 
 **Rebuild:** from the aces-data root, `bash scripts/aces/aircraft/spad-s7/rebuild.sh`. It runs, in order: `plain.py`
 (paints the source painting), `finishes.py`, `cowl.py`, `acsurfaces.py build surfaces/spad-s7.py`, `acdetail.py classes`,
-`acdetail.py build detail/spad-s7.py`, `timber.py` (tans the cockpit's orange wood), then restores every `.mat` but `texture*.mat` from git.
+`acdetail.py build detail/spad-s7.py` (with `WHEELS = []`: the wheels' mud was the speckle under the wings), `timber.py` (tans the cockpit's orange wood), then restores every `.mat` but `texture*.mat` from git.
 - A second full run left every OBJ and `.mat` unchanged. Whether the pictures come out byte-identical was never compared.
 - The propeller is painted by finishes.py's own `propeller()` (the AEG's 24 Dec woods are not borrowed: they come out orange).
 - Do NOT let the builders rewrite the other `.mat` files: they hold values saved in the viewer (the script restores them).
@@ -16,8 +16,6 @@ the nose (riveted cowl, radiator core, dark exhausts, red-brown propeller, beige
 1. Skin soft: 167 texels a metre at 2048 (the N.28 has 300). Cure: a 4096 skin, or a second sheet for the fuselage.
 2. Fuselage belly and turtle deck stretched 2 to 1 (belly 617 faces, 2.3 m2, 228 by 121 texels a metre). Cure: lay them
    out again, as `aircraft/nieuport-11/belly_uvs.py` does. Not started.
-3. Undersides still speckled brown (06 views from below). NOT the source painting (it is flat) and not acdetail's grime (0.15)
-   or wear/scratches (0.05/0.1): tried those. Next: try grime=0, or look in acdetail for the stain pass.
 6. A pale hump on the cowl's top left sits on the upper wing's texels (ailesH), so it stays skin-coloured.
 7. Tail skid dark; elevator hinge a hard line; rudder faintly banded.
 8. Wing ribs broad and uneven, lower trailing edge saw-toothed: the model's shape. Wheel covers flat. Propeller grain coarse.

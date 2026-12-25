@@ -15,15 +15,15 @@
    "wood": 0.4712
   },
   "default": {
-   "gloss_median": 20.6,
-   "spec_mean": 0.103
+   "gloss_median": 20.9,
+   "spec_mean": 0.104
   },
   "specularity": 2.0
  },
  "texture": {
   "baracca": {
    "gloss_median": 15.4,
-   "spec_mean": 0.107
+   "spec_mean": 0.108
   },
   "classes": {
    "lacquer": 0.0037,
@@ -33,11 +33,11 @@
   },
   "default": {
    "gloss_median": 15.4,
-   "spec_mean": 0.107
+   "spec_mean": 0.108
   },
   "guynemer": {
    "gloss_median": 15.4,
-   "spec_mean": 0.107
+   "spec_mean": 0.108
   },
   "specularity": 3.25
  }

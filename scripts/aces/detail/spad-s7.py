@@ -6,6 +6,7 @@ from shared import COAMING, FG, from_surfaces, places, grey, hue, dark
 AIRCRAFT = 'spad-s7'
 
 globals().update(places(AIRCRAFT))
+WHEELS = []                                     # the wheels' mud was the speckle under the wings
 PATCHES = 6
 
 
