@@ -8,10 +8,11 @@ struts, wires, tyres and woodwork into the fittings' skin, a few texels to a par
   its crankcase and back plate on the shared casting, its pushrods, rockers, nuts and the airscrew's flanges on the
   shared gun steel, its induction pipes on the shared copper;
 - the cowling's inside and its cheeks: cowl, dull sheet aluminium with no relief, wrapped about the engine's axis;
-- the Scarff ring, its plate, posts and bow, and the Vickers: the shared gun steel;
+- the Scarff ring, its plate, posts and bow: the shared gun steel; the Vickers, the Lewis, the crankcase and the
+  pushrods: steel, near black and near neutral; the Lewis's grip: gunstock, walnut;
 - the interplane and centre-section struts, the tail skid and the wing-tip skids: the shared spruce, the grain along
-  each; the undercarriage's legs and axle: the shared casting, a dark grey that takes the light as painted tube does;
-- the wires: the shared gun steel; the tyres: the shared rubber; the wheels' covers: cover, doped fabric in khaki;
+  each; the undercarriage's legs and axle, the struts' sockets and the fittings: paint, a dark grey;
+- the wires: the shared casting, grey; the tyres: the shared rubber; the wheels' covers: cover, doped fabric in khaki;
 - the cockpits' walls, floors, bulkhead and board: the shared pine, at its scale, the grain along the fuselage;
 - the propeller: a picture from where each texel is on the blade (aircraft/aeg-g4/metals.py), in mahogany.
 
@@ -24,6 +25,7 @@ numpy, scipy and Pillow. Run it again and only the textures are written, the sam
 import glob, importlib.util, os, sys
 import numpy as np
 from PIL import Image
+from scipy import ndimage
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SCRIPTS = os.path.dirname(os.path.dirname(HERE))
@@ -50,9 +52,10 @@ SHEET = 0.5                                     # metres to one repeat of the co
 
 # Each material's roughness, hardness and specularity. surfaces/sopwith-strutter.py holds the same.
 FINISH = {'cylinder': (1.0, 1.5, 2.0), 'cowl': (0.5, 1.5, 2.0), 'cover': (1.0, 1.0, 1.25),
-          'propeller': (0.75, 1.25, 3.0)}
+          'propeller': (0.75, 1.25, 3.0), 'steel': (0.7, 1.0, 1.5), 'paint': (1.0, 1.0, 1.25),
+          'gunstock': (1.0, 1.0, 2.5)}
 # the conversion's materials that nothing wears after this
-FLAT = ('iron', 'alloy', 'brass', 'gun')
+FLAT = ('iron', 'alloy', 'brass', 'gun', 'parabellum')
 
 # The fittings' colours in the clean skin, and what each is: (colour, kind).
 PALETTE = [((0xc8, 0x57, 0x1d), 'strut'), ((0x4c, 0x41, 0x3b), 'cabane'), ((0x9a, 0x9d, 0x9c), 'wire'),
@@ -100,13 +103,36 @@ def cover():
 KHAKI = (70.0, 64.0, 46.0)
 
 
+def steel():
+    """The guns' and the engine's dark steel, a tile: near black and near neutral, so that it reads as neither white
+    in the sun nor navy in the shade; clouded, a faint streak along u, no relief."""
+    w = h = 256
+    broad, streak = noise((h, w), 20, 1977), noise((h, w), (1.5, 20), 1978)
+    colour = np.array((25.0, 25.0, 26.0)) * (1 + 0.05 * broad + 0.02 * streak)[..., None]
+    shine = 46 * (1 + 0.06 * broad + 0.04 * streak)
+    write_material(FOLDER, M, 'steel', colour, np.zeros((h, w)), np.dstack((shine,) * 3), 165 + 5 * broad,
+                   FINISH['steel'])
+
+
+def paint():
+    """The undercarriage's and the fittings' dark grey paint, a tile: plain, clouded, hardly a shine, so that a tube
+    in the sun stays grey."""
+    w = h = 256
+    broad, soft = noise((h, w), 30, 1979), noise((h, w), 3.0, 1980)
+    colour = np.array((40.0, 42.0, 40.0)) * (1 + 0.05 * broad + 0.015 * soft)[..., None]
+    write_material(FOLDER, M, 'paint', colour, np.zeros((h, w)), np.dstack((30 * (1 + 0.08 * broad),) * 3),
+                   115 + 6 * broad, FINISH['paint'])
+
+
 def mahogany():
     """The propeller's wood, redder: aeg.propeller() paints the AEG's walnut and ash, and a Sopwith's airscrew is
     mahogany, its plies close in colour."""
     path = os.path.join(FOLDER, 'propeller.jpg')
     image = np.asarray(Image.open(path).convert('RGB')).astype(float)
     wood = image[..., 0] > image[..., 2] * 1.25               # not the boss's steel
-    image[wood] = np.clip(image[wood] * np.array((1.9, 1.35, 1.15)), 0, 255)
+    soft = np.dstack([ndimage.gaussian_filter(image[..., k], 14) for k in range(3)])
+    image[wood] = (0.25 * image + 0.75 * soft)[wood]          # the plies nearer one another, or they read as stripes
+    image[wood] = np.clip(image[wood] * np.array((1.25, 1.05, 0.95)), 0, 255)
     Image.fromarray(image.round().astype(np.uint8)).save(path, quality=92)
 
 
@@ -178,9 +204,7 @@ def lay_iron(places, colours):
                 laid.append(('cylinder', list(zip(aeg.about(q, np.eye(3)[X], side) + 0.5,
                                                   ((p - (0, AXIS, 0)) @ out_ - reach.min()) / np.ptp(reach)))))
             return laid
-        if len(some) > 150 and (high - low)[UP] > 0.3:
-            return tiled(some, CAST)
-        return tiled(some, BLUED)
+        return tiled(some, 'steel')
     return each(places, lay)
 
 
@@ -201,7 +225,7 @@ def lay_alloy(places, colours):
             return laid
         if 0.2 < low[X] and high[X] < 1.2 and low[UP] > 0.45 and abs(points[:, ACROSS].mean()) < 0.5:
             return tiled(some, BLUED)
-        return tiled(some, CAST)
+        return tiled(some, 'paint')
     return each(places, lay)
 
 
@@ -211,7 +235,14 @@ def lay_brass(places, colours):
 
 
 def lay_gun(places, colours):
-    return each(places, lambda some, points, low, high: tiled(some, BLUED))
+    """The Scarff ring on gun steel; the Vickers on the dark steel."""
+    return each(places, lambda some, points, low, high: tiled(some, BLUED if high[X] < 1.2 else 'steel'))
+
+
+def lay_lewis(places, colours):
+    """The observer's Lewis: its grip, which hangs, on walnut; the rest on the dark steel."""
+    return each(places, lambda some, points, low, high: tiled(
+        some, 'gunstock' if np.ptp(points[:, UP]) > 2 * np.ptp(points[:, X]) else 'steel', 0.12))
 
 
 def lay_covers(places, colours):
@@ -240,11 +271,11 @@ def lay_fittings(places, colours):
         elif what == 'disc':
             laid = [('cover', [(q[X] / 0.5, q[UP] / 0.5) for q in p]) for p in some]
         elif what == 'wire':
-            laid = tiled(some, BLUED)
+            laid = tiled(some, CAST)                    # grey, as steel wire is: gun steel reads as black cord
         elif what == 'fitting' or (what == 'black' and high[UP] < -0.4):
-            laid = tiled(some, CAST)                    # the undercarriage's legs and axle, the hubs
+            laid = tiled(some, 'paint')                 # the undercarriage's legs and axle, the hubs
         elif what == 'black':
-            laid = tiled(some, BLUED)
+            laid = tiled(some, 'steel')
         else:
             continue
         for i, one in zip(part, laid):
@@ -306,12 +337,13 @@ def main():
         total['alloy'] += move(path, 'alloy', lay_alloy, None, scale)
         total['brass'] += move(path, 'brass', lay_brass, None, scale)
         total['gun'] += move(path, 'gun', lay_gun, None, scale)
+        total['parabellum'] += move(path, 'parabellum', lay_lewis, None, scale)
         total['fittings'] += move(path, 'fittings', lay_fittings, skin, scale)
         if os.path.basename(path).startswith('wheels'):         # the covers' outer faces, in a squadron's red and white
             total['fittings'] += move(path, 'fuselage', lay_covers)
-    for paint in (cylinder, cowl, cover):
-        paint()
-    aeg.FINISH = dict(aeg.FINISH, propeller=FINISH['propeller'])
+    aeg.FINISH = dict(aeg.FINISH, propeller=FINISH['propeller'], gunstock=FINISH['gunstock'])
+    for picture in (cylinder, cowl, cover, steel, paint, aeg.gunstock):
+        picture()
     aeg.propeller([p for p in paths if os.path.basename(p).startswith('propeller')])
     mahogany()
     for name in FLAT:

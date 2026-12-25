@@ -10,6 +10,21 @@
    "roughness": 2.0,
    "specularity": 2.0
   },
+  "cover": {
+   "hardness": 1.0,
+   "roughness": 1.0,
+   "specularity": 1.25
+  },
+  "cowl": {
+   "hardness": 1.5,
+   "roughness": 0.5,
+   "specularity": 2.0
+  },
+  "cylinder": {
+   "hardness": 1.5,
+   "roughness": 1.0,
+   "specularity": 2.0
+  },
   "dials": {
    "hardness": 2.5,
    "roughness": 2.0,
@@ -41,8 +56,8 @@
    "specularity": 2.0
   },
   "propeller": {
-   "hardness": 2.5,
-   "roughness": 2.0,
+   "hardness": 1.25,
+   "roughness": 0.75,
    "specularity": 3.0
   },
   "tail": {
@@ -185,8 +200,8 @@
     "ribbed": {
      "spec_mean": 0.176,
      "texels": 588258,
-     "tilt_mean": 7.61,
-     "tilt_p95": 27.18
+     "tilt_mean": 3.0,
+     "tilt_p95": 9.71
     }
    },
    "source": "tail.jpg"
@@ -194,10 +209,10 @@
   "wings": {
    "classes": {
     "ribbed": {
-     "spec_mean": 0.179,
-     "texels": 2430426,
-     "tilt_mean": 9.2,
-     "tilt_p95": 27.42
+     "spec_mean": 0.18,
+     "texels": 9787368,
+     "tilt_mean": 5.06,
+     "tilt_p95": 14.76
     }
    },
    "source": "wings.jpg"

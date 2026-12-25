@@ -31,12 +31,14 @@ def skin(name, cls, **kw):
     return dict(source=name + '.jpg', material='aircraft/%s/%s' % (AIRCRAFT, name), parts=[(name, None, cls)], **kw)
 
 
-# The wings' ribs, fore and aft, every 0.32 m, mirrored about the centre line.
+# The wings' ribs, fore and aft, every 0.32 m, mirrored about the centre line. At the fleet's strength each rib
+# threw a dark band a hand wide across the khaki: half of it on the wings, and a third on the tail, whose upright
+# rudder shows the same relief far more strongly.
 RIBS = dict(span='z', mirror=True, spacing=0.32, offset=0.16)
 
 SKINS = {
-    'wings': skin('wings', 'ribbed', ribs=[ridge(ROUGHNESS, name='wings', objects=r'^wings$', **RIBS)]),
-    'tail': skin('tail', 'ribbed', ribs=[ridge(ROUGHNESS, name='tail', objects=r'^tail$', **RIBS)]),
+    'wings': skin('wings', 'ribbed', ribs=[ridge(ROUGHNESS, 0.5, name='wings', objects=r'^wings$', **RIBS)]),
+    'tail': skin('tail', 'ribbed', ribs=[ridge(ROUGHNESS, 0.33, name='tail', objects=r'^tail$', **RIBS)]),
     'fuselage': skin('fuselage', 'fabric'),
     'fittings': skin('fittings', 'strut'),
     'propeller': skin('propeller', 'prop'),
@@ -58,6 +60,8 @@ MATERIALS = [
     # last: the same values
     (r'cylinder', dict(roughness=1.0, hardness=1.5, specularity=2.0)),
     (r'cowl', dict(roughness=0.5, hardness=1.5, specularity=2.0)),
-    (r'cover', dict(roughness=1.0, hardness=1.0, specularity=1.25)),
+    (r'cover|paint', dict(roughness=1.0, hardness=1.0, specularity=1.25)),
+    (r'steel', dict(roughness=0.7, hardness=1.0, specularity=1.5)),
+    (r'gunstock', dict(roughness=1.0, hardness=1.0, specularity=2.5)),
     (r'propeller', dict(roughness=0.75, hardness=1.25, specularity=3.0)),
 ]
