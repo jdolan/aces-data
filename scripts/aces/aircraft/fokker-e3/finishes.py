@@ -13,6 +13,7 @@ the cowling read as lichen, the tubes as camouflage, the pushrods as white stick
 - the tail skid: the shared spruce, its grain along it;
 - the propeller: propeller, a picture from where each texel is on the blade, as the AEG G.IV's is (its plies and
   its boss's plate, by aircraft/aeg-g4/metals.py);
+- a steel band round the cowling's aft edge, with rivets: band, new faces;
 - the gun's body: gunsteel, this aircraft's own, as acgunmetal.py lays it; the windscreen's glass, clear;
 - the cockpit's lining, which was oak planks: lining, the fuselage's linen from inside behind its tube frame;
 - the Oberursel: its cylinders and fins on the shared engine metal, its crankcase, pushrods and plugs on the casting's
@@ -46,6 +47,8 @@ aeg.FOLDER, aeg.M = FOLDER, M                   # its propeller's picture, writt
 SKIN, ENGINE = M + 'texture', M + 'oberursel-ui'
 SPANDAU = 'aircraft/albatros-d3/spandau'
 INTERIOR = M + 'interior'
+BAND = (2.945, 2.975)                           # the cowling's band, from here to here along the fuselage
+RIVETS = 0.06                                   # metres from one of its rivets to the next
 BAY = 0.5                                       # metres between the fuselage frame's uprights, as the lining draws them
 X, UP, ACROSS = 0, 1, 2                         # an OBJ's axes: toward the nose, up, toward a wing
 ALUMINIUM, CAST, BLUED, STEEL = 'materials/aluminium', 'materials/casting', 'materials/gunsteel', 'materials/steel'
@@ -286,6 +289,84 @@ def lining():
                    LINEN)
 
 
+def band(path):
+    """The steel band round the cowling's aft edge, with its rivets, which the photographs show and the model lacks:
+    a strip of faces of its own, 3 cm wide and 4 mm proud of the cowling, round the horseshoe from one lower edge to
+    the other. The cowling's radius is found at each 3 degrees by a ray from the engine's axis."""
+    body, rest = rewood.read_obj(path)
+    if any(l == 'usemtl ' + M + 'band' for l in body + rest):
+        return 0
+    v = np.array([[float(a) for a in l.split()[1:4]] for l in body if l.startswith('v ')])
+    counts = {k: sum(l.startswith(k + ' ') for l in body) for k in ('v', 'vt', 'vn')}
+    tris, material, turn = [], None, 0.0
+    for line in body:
+        if line.startswith('usemtl '):
+            material = line.split()[1]
+        elif line.startswith('f ') and material == M + 'cowl':
+            f = [int(c.split('/')[0]) - 1 for c in line.split()[1:]]
+            tris += [v[[f[0], f[k], f[k + 1]]] for k in range(1, len(f) - 1)]
+    tris = np.array(tris)
+    middle = tris.mean(1)
+    out = middle - (middle[:, :1] * (1, 0, 0) + (0, AXIS, 0))
+    turn = np.sign((np.cross(tris[:, 1] - tris[:, 0], tris[:, 2] - tris[:, 0]) * out).sum())   # the file's winding
+    e1, e2 = tris[:, 1] - tris[:, 0], tris[:, 2] - tris[:, 0]
+
+    def radius(x, phi):
+        """How far from the axis the cowling's outside is, or None where it is open."""
+        way, origin = np.array((0, np.cos(phi), np.sin(phi))), np.array((x, AXIS, 0))
+        h = np.cross(way, e2)
+        a = (e1 * h).sum(1)
+        ok = np.abs(a) > 1e-12
+        f = 1 / np.where(ok, a, 1)
+        s0 = origin - tris[:, 0]
+        u = f * (s0 * h).sum(1)
+        q = np.cross(s0, e1)
+        w = f * (q @ way)
+        t = (f * (e2 * q).sum(1))[ok & (u >= 0) & (w >= 0) & (u + w <= 1)]
+        t = t[t > 0.3]
+        return float(t.max()) if len(t) else None
+
+    rows = []
+    for phi in np.radians(np.arange(-117, 117.1, 3)):
+        r = [radius(x, phi) for x in BAND]
+        if None not in r:
+            rows.append((phi, r))
+    vs, vts, vns, faces, arc = [], [], [], [], 0.0
+    for k, (phi, r) in enumerate(rows):
+        if k:
+            arc += (phi - rows[k - 1][0]) * (r[0] + r[1]) / 2
+        for j, x in enumerate(BAND):
+            vs.append('v %.5f %.5f %.5f 1 1 1' % (x, AXIS + (r[j] + 0.004) * np.cos(phi), (r[j] + 0.004) * np.sin(phi)))
+            vts.append('vt %.5f %.5f' % (arc / RIVETS, j))
+        vns.append('vn 0 %.4f %.4f' % (np.cos(phi), np.sin(phi)))
+    for k in range(len(rows) - 1):
+        a, b, c, d = 2 * k, 2 * k + 1, 2 * k + 3, 2 * k + 2             # aft, fore, next fore, next aft
+        for tri in ((a, b, c), (a, c, d)):
+            tri = tri if turn < 0 else tri[::-1]
+            faces.append('f ' + ' '.join('%d/%d/%d' % (counts['v'] + i + 1, counts['vt'] + i + 1,
+                                                       counts['vn'] + i // 2 + 1) for i in tri))
+    for key, fresh in (('vn', vns), ('v', vs)):
+        last = max(i for i, l in enumerate(body) if l.startswith(key + ' ')) + 1
+        body[last:last] = fresh
+    rewood.write_obj(path, body, rest, counts['vt'], vts, {M + 'band': faces})
+    return len(faces)
+
+
+def band_picture():
+    """The band's steel, one rivet's length of it: a dull strip, a little darker than the cowling, a domed rivet."""
+    w, h = 128, 64
+    y, x = (np.mgrid[0:h, 0:w] + 0.5)
+    d = np.hypot((x - w / 2) * RIVETS / w, (y - h / 2) * (BAND[1] - BAND[0]) / h) / 0.0045
+    dome = np.sqrt(np.clip(1 - d ** 2, 0, 1))
+    streak = noise((h, w), (1.0, 20), 1923)
+    tone = 1 + 0.03 * streak - 0.25 * np.clip(1 - np.abs(d - 1.15) / 0.3, 0, 1) + 0.2 * dome
+    edge = np.clip(np.minimum(y, h - y) / 4, 0, 1)                     # the strip's edges, turned down
+    colour = np.array((78.0, 80.0, 82.0)) * (tone * (0.8 + 0.2 * edge))[..., None]
+    shine = 80 * tone
+    write_material(FOLDER, M, 'band', colour, 2.5 * dome + 0.5 * edge + 0.03 * streak,
+                   np.dstack((shine, shine, shine)), np.full((h, w), 185.0), COWL)
+
+
 def glass():
     """The windscreen, clear: the source tints its glass with the sheet's blue swatch, which the engine drew as a lilac
     film over the pilot. Its pictures keep their size and how far they are seen through, in a white that is barely
@@ -388,7 +469,9 @@ def main():
     for path in paths:
         total.update(move(path, at))
     total['gun'] = gun(os.path.join(FOLDER, 'fokker-e3.obj'))
+    total['band'] = band(os.path.join(FOLDER, 'fokker-e3.obj'))
     total = +total
+    band_picture()
     cowl()
     linen()
     lining()
