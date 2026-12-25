@@ -10,8 +10,6 @@ AIRCRAFT = 'sopwith-camel'
 SANS = '/System/Library/Fonts/Supplemental/Arial Bold.ttf'
 HERE = os.path.dirname(os.path.abspath(__file__))
 SHIPPED = os.path.join(HERE, '..', '..', '..', 'target', 'aces', 'models', 'aircraft', AIRCRAFT)
-# the clean skin, which a rebuild leaves as it is: the shipped one is weathered, and what is found in it moves
-CLEAN = os.path.join(HERE, '..', '..', '..', 'src', 'aces', 'aircraft', AIRCRAFT)
 
 BLACK, WHITE, RED = (22, 22, 24), (236, 234, 228), (196, 34, 36)
 INK = (24, 24, 26, 255)
@@ -98,9 +96,9 @@ def boxes(*rects):
 
 def painted(rects, bright=True, margin=5, keep_circles=()):
     """The texels of the default's white lettering (or the plate's dark text) in `rects`, with a margin, from the
-    clean texture, leaving what is inside `keep_circles` (cx, cy, r)."""
+    shipped texture, leaving what is inside `keep_circles` (cx, cy, r)."""
     def f(X, Y):
-        rgb = np.asarray(Image.open(os.path.join(CLEAN, 'camel_side.jpg')).convert('RGB'), np.float32) / 255
+        rgb = np.asarray(Image.open(os.path.join(SHIPPED, 'camel_side.jpg')).convert('RGB'), np.float32) / 255
         lum = rgb @ np.array([0.2126, 0.7152, 0.0722], np.float32)
         sat = rgb.max(-1) - rgb.min(-1)
         box = boxes(*rects)(X, Y)
@@ -127,7 +125,7 @@ LIVERIES = {
     'barker': {
         'camel_side': [
             # the default's letters, bars and serial painted out
-            dict(op='erase', texels=painted(LETTERS, margin=9, keep_circles=ROUNDELS), soften=11, grain=True),
+            dict(op='erase', texels=painted(LETTERS, keep_circles=ROUNDELS), soften=11, grain=True),
             dict(op='erase', texels=painted(PLATES, bright=False, margin=3), soften=5),
             dict(op='erase', texels=painted(RUDDER_TEXT, bright=False, margin=3), soften=5),
             # the cowl and nose, aluminium in the texture at its left edge
@@ -173,14 +171,10 @@ COWL_PARTS = r'/(cowl|tank-fuel|fuselage-duct|engine-air-intake|cartridge-chute|
 
 def painted_out():
     """The default's letters, bars, serial plates and rudder serial painted out (as barker does)."""
-    return [dict(op='erase', texels=painted(LETTERS, margin=9, keep_circles=ROUNDELS), soften=11, grain=True),
+    return [dict(op='erase', texels=painted(LETTERS, keep_circles=ROUNDELS), soften=11, grain=True),
             dict(op='erase', texels=painted(PLATES, bright=False, margin=3), soften=5),
             dict(op='erase', texels=painted(RUDDER_TEXT, bright=False, margin=3), soften=5)]
 
-
-# The default's letters, bars and serials are one machine's paint, not the airframe: the wear, the dirt and the shine
-# that every livery shares are laid on the skin with them painted out, so that no livery shows their ghost.
-UNDER = {'camel_side': painted_out()}
 
 # <<brown>>
 BROWN_PLATE, BROWN_RUDDER = serial_marks('B7270')

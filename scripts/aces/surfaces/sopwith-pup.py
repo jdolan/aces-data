@@ -15,13 +15,9 @@ SOURCE = os.path.normpath(os.path.join(HERE, '..', '..', '..', 'src', 'aces', 'a
 # The relief as the engine draws it, the D.IV's (see LIVERIES.md).
 ROUGHNESS = 2.0
 
-# The ribs, fainter than the fleet's 30 degrees: PHOTOGRAPHS
-RIB_LIMIT = 18.0
-
 CLASSES = dict(CLASSES,
-               # the source's painted mottle, raised as relief, read as stucco on the linen: a quarter of it
-               ribbed=dict(CLASSES['ribbed'], detail=1.0),
-               fabric=dict(CLASSES['fabric'], detail=1.5),
+               ribbed=dict(CLASSES['ribbed'], detail=4.0),
+               fabric=dict(CLASSES['fabric'], detail=6.0),
                leather=dict(colour=(140, 70, 40), about='the coamings and the seat: leather; a grain', detail=8.0,
                             spec=0.3, grime=0.4))
 
@@ -56,8 +52,5 @@ MATERIALS = [
     (r'wings|fuselage|tail(-[a-z0-9]+)?', dict(hardness=2.0, specularity=1.5)),
     (r'fittings|iron|alloy|brass|gun', dict(hardness=2.0, specularity=2.0)),
     (r'propeller|dials', dict(hardness=2.5, specularity=3.0)),
-    # aircraft/sopwith-pup/finishes.py's own, which writes them whole: its FINISH holds the same
-    (r'cowl', dict(roughness=0.5, hardness=1.75, specularity=2.0)),
-    (r'disc', dict(roughness=1.0, hardness=1.0, specularity=1.25)),
     (r'glass', dict()),                       # the windscreen, blended, as an aircraft's glass is
 ]
