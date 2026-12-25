@@ -33,10 +33,11 @@ SKIN = M + 'texture'
 SPRUCE, GUNSTEEL, CASTING, RUBBER, RADIATOR = 'woods/spruce', 'materials/gunsteel', 'materials/casting', \
     'materials/rubber', 'materials/radiator'
 # the metres that one repeat of each shared picture covers (woods.py's TILE_CM, materials.py's FINISH)
-TILE = {SPRUCE: (1.6, 1.6), GUNSTEEL: (0.25, 0.25), CASTING: (0.25, 0.25), RUBBER: (0.2, 0.2), RADIATOR: (0.098, 0.097)}
+EXHAUST = M + 'exhaust'                 # the pipes' own: burnt, rusted steel (fittings.py paints it)
+TILE = {SPRUCE: (1.6, 1.6), GUNSTEEL: (0.25, 0.25), CASTING: (0.25, 0.25), EXHAUST: (0.25, 0.25), RUBBER: (0.2, 0.2), RADIATOR: (0.098, 0.097)}
 
 # the source's parts that are rods, and what each is made of
-RODS = (('montants', SPRUCE), ('pate', SPRUCE), ('essieus', GUNSTEEL), ('echappe', CASTING), ('bol', CASTING))
+RODS = (('montants', SPRUCE), ('pate', SPRUCE), ('essieus', GUNSTEEL), ('echappe', EXHAUST), ('bol', CASTING))
 
 # A nacelle: its axis, in metres out from the centre line and up; where its chart begins, along; the texels to a metre.
 AXIS = (2.38, -0.065)

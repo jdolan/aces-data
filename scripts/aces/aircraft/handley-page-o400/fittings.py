@@ -14,6 +14,7 @@ and its wheels' covers.
 - The instrument board. It wore a small picture of wood, stretched, with two dials and a slot. It is painted afresh,
   dark varnished mahogany with its screws, and four more dials stand on it: copies of the model's own two, as the
   bomber had its gauges in pairs, an engine each.
+- The exhaust pipes, which wore the shared cast metal and read blue in the shade: exhaust, burnt and rusted steel.
 - The wheels' covers, which wore a stained patch of the old sheet: covers, plain doped fabric, drawn over the spokes.
 
     fittings.py
@@ -160,6 +161,31 @@ def rings(obj):
                 out += [[c[0], c[1], c[2]], [c[0], c[2], c[3]]]
     obj.head.append(RINGED)
     return 2 * 4 * SIDES * len(RINGS)
+
+
+def pipes(obj):
+    """The exhaust pipes, which wore the shared cast metal and read blue in the shade, to their own material: all of
+    that metal but the propellers' bosses."""
+    if obj.path.endswith('-hub.obj') or not obj.groups.get(finishes.CASTING):
+        return 0
+    faces = obj.groups.pop(finishes.CASTING)
+    obj.groups.setdefault(finishes.EXHAUST, []).extend(faces)
+    return len(faces)
+
+
+def paint_exhaust():
+    """Steel pipe that has run hot: rust brown, scaled, darker in patches, dull. A tile of 25 cm."""
+    n = 256
+    tile = lambda scale, seed: noise((n, n), scale, seed)
+    broad, scale, fine = tile(40, 3401), tile(9, 3402), tile(2.5, 3403)
+    tone = 1 + 0.16 * broad + 0.12 * scale + 0.05 * fine
+    burnt = np.clip(0.5 + 0.9 * broad, 0, 1)[..., None]
+    colour = (np.array((74.0, 46.0, 30.0)) * (1 - burnt) + np.array((52.0, 38.0, 31.0)) * burnt) * tone[..., None]
+    shine = 16 * (1 + 0.15 * scale)
+    write_material(FOLDER, M, 'exhaust', colour, 0.5 * scale + 0.2 * fine, np.dstack((shine,) * 3), 60, (1.5, 1.0, 1.0))
+    with open(os.path.join(FOLDER, 'exhaust.mat'), 'w') as f:
+        f.write('{\n\tdiffusemap %sexhaust\n\troughness 1.5\n\thardness 1\n\tspecularity 1\n\tnormalmap %sexhaust_norm\n'
+                '\tspecularmap %sexhaust_spec\n}\n' % (M, M, M))
 
 
 def paint_ring():
@@ -321,12 +347,14 @@ def main():
             did.append(rings(obj))
         if obj.groups.get(finishes.SKIN):
             did.append(covers(obj, at))
+        did.append(pipes(obj))
         obj.groups = {k: v for k, v in obj.groups.items() if v}
         if obj.write() and any(did):
             said.append(os.path.basename(path))
     paint_board()
     paint_covers()
     paint_ring()
+    paint_exhaust()
     print(('fitted: ' + ', '.join(said)) if said else 'every fitting is in its place')
 
 
