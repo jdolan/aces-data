@@ -13,7 +13,7 @@ SKINS = {
     'texture': dict(classes=from_surfaces(*FG), wear=0.25,       # fewer chips: they read as rust on fabric and on the crosses
                     
                     also={'texture_' + n: dict(roughness=2, hardness=1, specularity=3.25)
-                          for n in ('fuselage', 'tail', 'wood', 'prop', 'wheel')}),
+                          for n in ('fuselage', 'tail', 'wood', 'prop')}),
     'interior': dict(classes=from_surfaces()),
     'coaming': COAMING,
 }

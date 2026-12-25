@@ -95,11 +95,6 @@
    "roughness": 2.0,
    "specularity": 3.25
   },
-  "texture_wheel": {
-   "hardness": 1.0,
-   "roughness": 2.0,
-   "specularity": 3.25
-  },
   "texture_wood": {
    "hardness": 1.0,
    "roughness": 2.0,
@@ -193,12 +188,6 @@
      "texels": 5568044,
      "tilt_mean": 6.06,
      "tilt_p95": 15.97
-    },
-    "tyre": {
-     "spec_mean": 0.093,
-     "texels": 190685,
-     "tilt_mean": 0.0,
-     "tilt_p95": 0.0
     }
    },
    "diffuse": {

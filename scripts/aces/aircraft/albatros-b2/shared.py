@@ -47,11 +47,11 @@ def wrapped(name):
     return uvs
 
 
-def reassign(suffix, name, mapper, skip=()):
+def reassign(suffix, name, mapper, skip=(), only=None, pick=None):
     """The faces of the skin's alias `suffix` (or of the material whose name is `suffix`) in every OBJ onto materials/`name`."""
     source, total = ('%s_%s' % (SKIN, suffix) if '/' not in suffix else suffix), 0
     for path in sorted(glob.glob(os.path.join(FOLDER, '*.obj'))):
-        if os.path.basename(path) in skip:
+        if os.path.basename(path) in skip or (only and os.path.basename(path) not in only):
             continue
         body, rest = rewood.read_obj(path)
         v = np.array([[float(a) for a in l.split()[1:4]] for l in body if l.startswith('v ')])
@@ -61,7 +61,9 @@ def reassign(suffix, name, mapper, skip=()):
             if line.startswith('usemtl '):
                 material = line.split()[1]
             if line.startswith('f ') and material == source:
-                mine.append([c.split('/') for c in line.split()[1:]])
+                corners = [c.split('/') for c in line.split()[1:]]
+                if pick is None or pick(v[[int(c[0]) - 1 for c in corners]]):
+                    mine.append(corners)
         if not mine:
             continue
         everything = np.array([v[int(c[0]) - 1] for f in mine for c in f])
@@ -70,7 +72,7 @@ def reassign(suffix, name, mapper, skip=()):
         for line in body:
             if line.startswith('usemtl '):
                 material = line.split()[1]
-            if line.startswith('f ') and material == source:
+            if line.startswith('f ') and material == source and (pick is None or pick(v[[int(c.split('/')[0]) - 1 for c in line.split()[1:]]])):
                 corners = [c.split('/') for c in line.split()[1:]]
                 q = v[[int(c[0]) - 1 for c in corners]]
                 for c, (u, w) in zip(corners, mapper(q, centre)):
@@ -86,6 +88,17 @@ def reassign(suffix, name, mapper, skip=()):
         rewood.write_obj(path, kept, rest, vts, fresh, {name if '/' in name else 'materials/' + name: moved})
         total += len(moved)
     print('%d faces to materials/%s' % (total, name))
+
+
+WHEEL = (2.3687, -1.1919)      # a wheel's middle (x, up), both alike; the axle is across (z)
+
+
+def on_cover(q):
+    """Whether a face of the wheels is the cover's, which lies flat across the axle inside the tyre's bore."""
+    n = np.cross(q[1] - q[0], q[2] - q[0])
+    n = n / (np.linalg.norm(n) + 1e-12)
+    c = q.mean(0)
+    return abs(n[2]) > 0.8 and np.hypot(c[0] - WHEEL[0], c[1] - WHEEL[1]) < 0.245
 
 
 def cowl():
@@ -117,6 +130,9 @@ def main():
                                ('materials/casting', COWL, wrapped('casting'))]:       # the cowl, as it was once on these
         reassign(part, name, mapper)
     cowl()
+    # the wheels: the covers plain painted grey steel, the tyres black rubber (Malmen's Sk 1: dark grey covers, black tyres)
+    reassign('wheel', 'gunsteel', planar('gunsteel'), only=('wheels.obj',), pick=on_cover)
+    reassign('wheel', 'rubber', planar('rubber'), only=('wheels.obj',))
     # the legs and axle fairing are painted steel tube, not polished: the bright steel stays on the hub alone
     reassign('materials/steel', 'gunsteel', planar('gunsteel'), skip=('propeller-hub.obj',))
     rewood.RECIPES[AIRCRAFT] = [dict(material=SKIN + '_wood', to='woods/spruce', wood='spruce', struts=True)]

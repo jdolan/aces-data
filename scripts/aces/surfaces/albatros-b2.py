@@ -4,7 +4,7 @@ from common import CLASSES, RIDGE, COAMING
 AIRCRAFT = 'albatros-b2'
 
 # the parts that finishes.py gave a material of their own, which wear the skin until they have a picture of theirs
-ALSO = ('fuselage', 'tail', 'wood', 'prop', 'wheel')
+ALSO = ('fuselage', 'tail', 'wood', 'prop')
 
 # The relief as the engine draws it: the maps' slopes times this. acview's engine-lit renders put
 # the change the maps make to the wings at 0.101 of their brightness at 1; this brings it to about
@@ -21,7 +21,7 @@ FILES = [('albatrosbII.ac', 'albatrosbII'), ('Interior/interior.ac', 'interior')
 DROPS = [r'^albatrosbII/(propblur|propdisc)$', r'/HDR[^/]*$']
 # The parts that no longer wear the skin (aircraft/albatros-b2/shared.py put them on the shared metals and woods)
 # are as good as dropped from it: their texture coordinates are no longer the source's.
-DROPS += [r'/(moteur|radiateurs|reservoir|capot|trous|tourvitres|events|structure|bequille|axes|bol|cables?[A-Za-z]*)$']
+DROPS += [r'/(moteur|radiateurs|reservoir|capot|trous|tourvitres|events|structure|bequille|axes|bol|roue[DG]|cables?[A-Za-z]*)$']
 
 # The sheet upscaled to 4096 px (aircraft/upscale4096.py, remacri-4x), its crosses redrawn (aircraft/albatros-b2/crosses.py).
 UP = '~/Coding/aces-sources/albatros-b2-up'
