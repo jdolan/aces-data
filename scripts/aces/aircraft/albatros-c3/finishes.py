@@ -230,7 +230,13 @@ def main():
         total.update(move(path, ats))
     greygreen()
     manifold()
+    # varnish() lightens the picture that propeller() has just painted: were it not painted anew, a second run would
+    # lighten the last run's picture again
+    picture = os.path.join(FOLDER, 'propeller.jpg')
+    before = os.stat(picture).st_mtime_ns if os.path.exists(picture) else None
     aeg.propeller([os.path.join(FOLDER, 'propeller.obj')])
+    if not os.path.exists(picture) or os.stat(picture).st_mtime_ns == before:
+        raise SystemExit("finishes.py: the propeller's picture was not painted, so it is not varnished")
     varnish()
     for file in glob.glob(os.path.join(FOLDER, 'avici_1*')):            # the boss's plate's sheet, which nothing wears
         os.remove(file)
