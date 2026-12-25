@@ -365,8 +365,6 @@ def centre(path):
 
 
 def main():
-    if centre(os.path.join(FOLDER, 'propeller-hub.obj')):
-        print('propeller-hub.obj: moved onto its axis')
     for path in sorted(glob.glob(os.path.join(FOLDER, '*.obj'))):
         name = os.path.basename(path)
         if name not in OUTLINES and name not in SMOOTH:
@@ -386,6 +384,9 @@ def main():
             said.append('%s to %d faces' % (material, subdivide(obj, material)))
         obj.write()
         print('%s: %s' % (name, ', '.join(said)))
+    # after the spinner is smoothed: Loop's subdivision draws an uneven mesh a little to one side
+    if centre(os.path.join(FOLDER, 'propeller-hub.obj')):
+        print('propeller-hub.obj: moved onto its axis')
     # the exhaust, rounded, takes the shared casting: dark, burnt steel
     subprocess.check_call([sys.executable, '-I', '-B', os.path.join(SCRIPTS, 'materials.py'), '--assign',
                            'albatros-d3', A + 'exhaust', 'casting'])
