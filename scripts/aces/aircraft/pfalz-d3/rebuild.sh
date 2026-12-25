@@ -1,0 +1,20 @@
+#!/bin/bash
+# Rebuilds the Pfalz D.III from the source model, as every hand-over of polish-pfalz was built.
+# Run from the repository's root:  scripts/aces/aircraft/pfalz-d3/rebuild.sh
+# It starts from the files of the commit before the first polish (6b726550^), because main holds the polished files,
+# and finishes.py does not classify again a part that it has already moved: a changed rule shows only from the source.
+# The second pass of each script must say "the parts have their materials" and "the skins wear their own".
+# Saved at the close from the session's scratch copy with only the first lines changed; not run again in this form.
+set -euo pipefail
+cd "$(git rev-parse --show-toplevel)"
+PY="${PY:-$HOME/Coding/quetoo/src/tools/.venv/bin/python3 -I -B}"
+export ACES_DATA=$PWD/target/aces
+D=scripts/aces/aircraft/pfalz-d3; F=target/aces/models/aircraft/pfalz-d3; BASE=6b726550^
+git checkout $BASE -- $F/*.obj $F/propeller.png $F/propeller.mat $F/panel.jpg
+rm -f $F/*.skin $F/*-berthold* $F/{hull,wings,wings-silver,cowl,iron,exhaust,jacket}{.jpg,.mat,_norm.jpg,_spec.png}
+$PY $D/finishes.py | tail -1 | cut -c1-40
+$PY $D/skin.py | tail -1 | cut -c1-40
+$PY $D/finishes.py | tail -1
+$PY $D/skin.py | tail -1
+git add -A scripts target
+git status --short
