@@ -14,6 +14,8 @@ ROUGHNESS = 1.25
 # turned cylinder blocks take its texture as blocpiston.ac does. The instruments' faces take textures
 # of their own, flat.
 SOURCE = '~/Coding/aces-sources/dh2/dl/x/Airco-DH2/Models'
+# the skin drawn afresh at 4096 by aircraft/airco-dh2/skin.py: tapes for the inked rib lines, the roundels sharp
+UP = '~/Coding/aces-sources/dh2/up'
 FILES = [('dh2.ac', 'dh2'), ('Interior/interior.ac', 'interior'), ('Interior/Panel/panel.ac', 'panel'),
          ('Interior/Seat/seat.ac', 'seat'), ('Engine/gnome.ac', 'gnome'), ('Engine/blocpiston.ac', 'blocpiston')]
 # Of the airframe, only the fabric and the stitches along the nacelle (coutures) still wear the skin.
@@ -25,7 +27,7 @@ DROPS = [r'^dh2/(propdisc|propblur|freins|structure|cables|cable\w+|\w+cables\d|
 
 SKINS = {
     'texture': dict(
-        source='texture.png', material='aircraft/airco-dh2/texture', diffuse=SOURCE + '/texture.png',
+        source='texture.png', material='aircraft/airco-dh2/texture', diffuse=UP + '/skin.png',
         rewooded=True,
         rules=[
             (r'/(ailes[HB]|aileron[DG][BH]|derive|direction|profondeur)$', 'ribbed'),
@@ -33,11 +35,13 @@ SKINS = {
             (r'.', 'fittings'),             # the stitches
         ],
         ribs=[
-            ridge(ROUGHNESS, name='wings', objects=r'/(ailes[HB]|aileron[DG][BH])$', span='z', stations='comb',
-                 spacing=0.2575, min_island=20000),
+            # the source's inked rib lines lay 0.2575 m apart from 0.155 m off the centre line (skin.py draws them as tapes)
+            ridge(ROUGHNESS, name='wings', objects=r'/(ailes[HB]|aileron[DG][BH])$', span='z', mirror=True,
+                 spacing=0.2575, offset=0.155, min_island=20000),
             ridge(ROUGHNESS, name='tailplane and elevator', objects=r'/(derive|profondeur)$', span='z', mirror=True,
                  spacing=0.22, offset=0.0),
-            ridge(ROUGHNESS, name='rudder', objects=r'/direction$', span='y', spacing=0.2, offset=-0.15),
+            # an upright surface in the sun shows the same relief several times as strongly as a wing: a third of it
+            ridge(ROUGHNESS, 0.33, name='rudder', objects=r'/direction$', span='y', spacing=0.2, offset=-0.15),
         ],
     ),
     'interior': dict(source='Interior/interior.png', material='aircraft/airco-dh2/interior',
