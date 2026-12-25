@@ -99,7 +99,9 @@ ABOUT['kissenberth'] = ("Otto Kissenberth's black Albatros D.Va D.2263/17 of Jas
                         "with the edelweiss on both sides, and D.2263 on the rudder.")
 # Its crosses and its serial are drawn anew over the package's, which were lumpy, with a ghost of another serial.
 LIVERIES['kissenberth'] = {
-    'fuselage': [dict(op='image', image=KISSENBERTH)] + crosses(0.03) + [
+    'fuselage': [dict(op='image', image=KISSENBERTH),
+                 dict(op='fill', to=(22, 20, 18), contrast=0, texels=boxes(
+                     [(x0 - 22, y0 - 22, x1 + 22, y1 + 22) for x0, y0, x1, y1 in PLAIN_CROSSES]))] + crosses(0.03) + [
         dict(op='text', rect=SERIALS[0], text='D.2263', font=NARROW, colour=WHITE, ground=(22, 20, 18), fill=0.8),
         dict(op='text', rect=SERIALS[1], text='D.2263', font=NARROW, colour=WHITE, ground=(22, 20, 18), fill=0.8),
     ],
