@@ -39,10 +39,10 @@ PANEL = M + 'panel'
 SPRUCE, STEEL, ENGINE, CASTING, GUNSTEEL, RUBBER, ALUMINIUM, ENAMEL, BRASS = (
     'woods/spruce', 'materials/steel', 'materials/engine', 'materials/casting', 'materials/gunsteel',
     'materials/rubber', 'materials/aluminium', 'materials/enamel', 'materials/brass')
-RADIATOR = 'materials/radiator'
+RADIATOR, COPPER = 'materials/radiator', 'materials/copper'
 # the metres that one repeat of each picture covers (woods.py's TILE_CM, materials.py's FINISH)
 o400.TILE.update({STEEL: (0.15, 0.15), ENGINE: (0.5, 0.5), CASTING: (0.25, 0.25), ENAMEL: (0.25, 0.25),
-                  BRASS: (0.1, 0.1), ALUMINIUM: (1.0, 0.25), RADIATOR: (0.098, 0.097)})
+                  BRASS: (0.1, 0.1), ALUMINIUM: (1.0, 0.25), RADIATOR: (0.098, 0.097), COPPER: (0.15, 0.15)})
 
 
 def kind(name, material, faces, lo, hi):
@@ -55,7 +55,7 @@ def kind(name, material, faces, lo, hi):
     if name.startswith('aileron'):
         return None
     if n == 68 and y > 1.1 and 1.5 < x < 2.4 and 0.2 < abs(z) < 0.7:
-        return RADIATOR if z < 0 else ALUMINIUM                         # the wing's radiator, and its gravity tank
+        return RADIATOR if z < 0 else COPPER                         # the wing's radiator, and its gravity tank
     if name == 'wheels.obj':
         return RUBBER if n > 1000 else STEEL if n < 100 else None
     if name == 'propeller-hub.obj':
@@ -98,7 +98,7 @@ def kind(name, material, faces, lo, hi):
     return STEEL
 
 
-BOXED = (ALUMINIUM, CASTING, RADIATOR)
+BOXED = (ALUMINIUM, CASTING, RADIATOR, COPPER)
 
 # The cowling's rear edge: forward of this, the fuselage's shell is the engine's metal panels. Its sides' edge slants
 # back at the bottom, as the source's black panels did.

@@ -70,7 +70,7 @@ RUDDER_CROSS = (-3.00, 0.80, 0.62)               # along, up, size
 HULL_X0, HULL_TOP, HULL_START = G, G, -2.82
 SILVER = np.array((76, 79, 78), np.float32)
 HULL_CROSS = -0.13                               # along, on each side; the size
-HULL_CROSS_SIZE = 0.64
+HULL_CROSS_SIZE = 0.58
 COVERS = (G, 700, 0.9)                           # the wheel covers' chart: its left, its top and its metres across
 
 
@@ -258,7 +258,7 @@ def paint_wings():
         d = np.abs((out - offset + spacing / 2) % spacing - spacing / 2)
         z = 1.5 * ridge(d, 0.020)
         c *= (1 - 0.04 * ridge(d, 0.016))[..., None]                       # a tape over each rib, a little paler in grain
-        z += 0.5 * weave[area]
+        z += 0.12 * weave[area]
         colour[area], height[area] = c, z
         if name in CROSSES:
             o, a, size = CROSSES[name]
@@ -272,7 +272,7 @@ def paint_wings():
     up = (base + (top + RUDDER[1] - ys - 0.5) * m).astype(np.float32)
     c = np.array((206, 204, 194), np.float32)[None, None] * (1 + 0.04 * cloud[area] + 0.02 * mottle[area])[..., None]
     d = np.abs((up + 0.11) % 0.22 - 0.11)
-    z = 1.3 * ridge(d, 0.020) + 0.5 * weave[area]
+    z = 1.3 * ridge(d, 0.020) + 0.12 * weave[area]
     c = c * (1 - 0.04 * ridge(d, 0.016))[..., None]
     colour[area], height[area] = c, z
     cx, cy = x0 + (RUDDER_CROSS[0] - station) * SCALE, top + RUDDER[1] - (RUDDER_CROSS[1] - base) * SCALE
@@ -301,8 +301,8 @@ def paint_hull():
     # the veneer's strips, laid on at a slant, show faintly through the paint; the halves' joints, along the top and
     # the bottom, are taped
     strip = np.abs((x * 0.8 + s * 1.2) % 0.09 - 0.045) / 0.045
-    base *= (1 - 0.025 * ridge(1 - strip, 0.12))[..., None]
-    z = 0.35 * ridge(1 - strip, 0.12)
+    base *= (1 - 0.012 * ridge(1 - strip, 0.12))[..., None]
+    z = 0.2 * ridge(1 - strip, 0.12)
     top = ridge(s, 0.012)
     base *= (1 + 0.05 * top)[..., None]
     z += 0.6 * top
