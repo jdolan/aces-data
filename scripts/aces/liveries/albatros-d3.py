@@ -40,8 +40,8 @@ ABOUT['factory-2'] = ("The Albatros D.III as it left the factory, with its wings
 LIVERIES['factory-2'] = whole('plain', 'basewings2')
 DEFAULT_LIVERY = 'factory-2'
 
-ABOUT['voss'] = ("Werner Voss's Albatros D.III of Jasta Boelcke, spring 1917: a varnished fuselage with a red heart, "
-                 "and a white swastika, the old good-luck sign, in a green wreath.")
+ABOUT['voss'] = ("Werner Voss's Albatros D.III of Jasta Boelcke, spring 1917: a varnished fuselage with a red heart "
+                 "and a green wreath. The good-luck sign that he painted in the wreath is left out.")
 LIVERIES['voss'] = whole('vossfuses', 'vosswings')
 
 # Richthofen's: solid red paint over the plain machine's sheet, as the Dr.I and the D.Va wear it, the crosses drawn
