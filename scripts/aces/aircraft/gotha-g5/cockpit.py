@@ -415,7 +415,7 @@ def dials(model):
         for n, (needle_faces, q) in enumerate(mine):
             size = boxes[n]
             if n != face and size.max() > 2 * size.min() and size.max() > 0.4 * radius:
-                lay_needle(model, needle_faces, q, centre, radius, kind)
+                lay_needle(model, needle_faces, q, centre, radius, kind, p[:, 0].min())
         for fs, _ in mine:
             for f in fs:
                 if f[1] != M + target:
@@ -430,10 +430,12 @@ def dials(model):
     return sum(len(fs) for fs in moved.values())
 
 
-def lay_needle(model, faces, p, centre, radius, kind):
-    """A broad bar through a dial's middle, made a needle at rest: as long as the face draws it, a third as broad as it
-    was, turned about the hub; its normals turn with it, and its corners all take the black swatch of the picture."""
-    tip, tail, half = 0.78 * radius, 0.14 * radius, 0.05 * radius
+def lay_needle(model, faces, p, centre, radius, kind, front):
+    """A broad bar through a dial's middle, made a needle at rest: as long as the face draws it, narrow, and a
+    millimetre thick just proud of the face (`front`, its x), turned about the hub; its normals turn with it, and its
+    corners all take the black swatch of the picture. Left 9 mm deep, it showed its side to the pilot as a club."""
+    tip, tail, half = 0.78 * radius, 0.14 * radius, 0.035 * radius
+    deep = max(p[:, 0].max() - p[:, 0].min(), 1e-6)
     theta = math.radians(REST - 90)
     cos, sin = math.cos(theta), math.sin(theta)
     length = p[:, 1].max() - p[:, 1].min()
@@ -446,6 +448,7 @@ def lay_needle(model, faces, p, centre, radius, kind):
             if c[0] not in new_v:
                 x, y, z = model.p[c[0] - 1]
                 along = (y - low) / length * (tip + tail) - tail
+                x = front - 0.002 + (x - p[:, 0].min()) / deep * 0.001
                 across = -(z - centre[2]) / width * 2 * half
                 sx, sy = across * cos - along * sin, across * sin + along * cos
                 words = model.v[c[0] - 1].split()[1:]
