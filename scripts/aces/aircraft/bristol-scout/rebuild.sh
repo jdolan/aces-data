@@ -11,6 +11,7 @@ HEAVY=$HOME/Coding/aces-sources/tools/pictures/heavy.sh; [ -x "$HEAVY" ] || HEAV
 cd "$ROOT"
 # first, so that the skins are made for the faces that still wear them
 $PY -I -B "$HERE/finishes.py"
+$PY -I -B "$HERE/panels.py"
 $HEAVY $PY -I -B "$A/acsurfaces.py" build "$A/surfaces/bristol-scout.py"
 $PY -I -B "$A/acdetail.py" classes "$A/detail/bristol-scout.py"
 $HEAVY $PY -I -B "$A/acdetail.py" build "$A/detail/bristol-scout.py"

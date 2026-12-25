@@ -14,7 +14,9 @@ orange planks with grain a hand wide, the mount over the wing as white tube.
   boss's plate, by aircraft/aeg-g4/metals.py), varnished lighter;
 - the intakes, the axles, the airscrew's bolts, the aileron horns and both guns' mounts: the shared casting, a dark
   grey that takes the light as painted steel tube does;
-- the rigging and the control cables: the shared gun steel.
+- the rigging and the control cables: the shared gun steel;
+- the two Lewis guns, which wore a sheet of flat black: the shared gun steel, so that the light shows their shape,
+  and their pistol grips and butts walnut, a tile of this aircraft's own, as 1264's gun has them.
 
     finishes.py
 
@@ -43,13 +45,16 @@ X, UP, ACROSS = 0, 1, 2                         # an OBJ's axes: toward the nose
 CAST, BLUED, RUBBER, SPRUCE = 'materials/casting', 'materials/gunsteel', 'materials/rubber', 'woods/spruce'
 # the sheets whose faces are looked at: the material that wears each, and the source's texture
 SHEETS = {M + 'bristol1': 'Bristol1.png', M + 'bristol2': 'Bristol2.png', M + 'bscoutcp': 'BScoutCp.png',
-          M + 'cockpitmisc': 'cockpitMisc.png'}
+          M + 'cockpitmisc': 'cockpitMisc.png', M + 'lewis3': 'Lewis3.png'}
 SHEET = 0.5                                     # metres to one repeat of the cowl's aluminium
 ROUND = 6 * SHEET / (2 * np.pi)                 # the radius that it is wrapped at: six repeats about the nose
 # the cowl's finish: roughness, hardness, specularity. A dark base and a broad highlight, as the Camel's nose has.
 COWL = (0.5, 1.75, 2.0)
 # the linen's finish, as the skin's fabric is drawn
 LINEN = (1.0, 1.0, 1.5)
+WALNUT = (1.0, 1.25, 2.0)                       # the grips' finish
+# the grips and the butts on the guns' sheet, in texels of 2048 from its top left: x0, y0, x1, y1
+GRIPS = ((1385, 335, 1630, 690), (450, 1205, 725, 1545), (1885, 50, 2048, 395), (0, 920, 172, 1270))
 TYRE = 0.315                                    # a wheel's cover reaches this far from its axle; the tyre lies beyond
 
 # what each of the source's parts becomes; a part not named here stays on its skin
@@ -61,6 +66,7 @@ KINDS = {
     'LG-spreader': 'wood', 'tailskid': 'wood', 'L-wingskid': 'wood', 'R-wingskid': 'wood',
     'leftwheel': 'wheel', 'rightwheel': 'wheel',
     'propeller': 'propeller', 'prophub': 'propeller',
+    'lewisMG1': 'gun', 'lewisMG2': 'gun', 'lewisdrum1': 'gun', 'lewisdrum2': 'gun',
     'rigging': 'wires', 'cabane-rigg': 'wires', 'dragwires': 'wires', 'LGwires': 'wires', 'upelev-cables': 'wires',
     'lowelev-cables': 'wires', 'Rrudd-cable': 'wires', 'Lrudd-cable': 'wires', 'L-upailercable': 'wires',
     'L-lowailercable': 'wires', 'R-upailercable': 'wires', 'R-lowailercable': 'wires', 'L-trailercable': 'wires',
@@ -152,17 +158,38 @@ def lay_wheel(places):
 
 
 def lay_propeller(places, uvs):
-    """The propeller: each face flat as seen along the airscrew's axis, the front's on the picture's left half and
-    the back's on its right, so that no two share a texel."""
-    points = np.concatenate(places)
-    reach = np.abs(points[:, (UP, ACROSS)]).max() * 1.04
+    """The propeller: each face flat as seen along the airscrew's axis, the front's on the picture's upper half and
+    the back's on its lower, so that no two share a texel: 2.6 m across the picture, and 0.6 m up each half."""
     out = []
     for p in places:
         back = aeg.facing(p)[X] < 0
-        u = (p[:, ACROSS] / reach * 0.5 + 0.5) * 0.5 + (0.5 if back else 0.0)
-        v = p[:, UP] / reach * 0.5 + 0.5
+        u = p[:, ACROSS] / 2.6 + 0.5
+        v = (np.clip(p[:, UP] / 0.6, -0.49, 0.49) + 0.5) * 0.5 + (0.0 if back else 0.5)
         out.append(('propeller', list(zip(u, v))))
     return out
+
+
+def lay_gun(places, uvs):
+    """A gun: its grip and butt, by where the sheet drew them, on walnut; the rest on gun steel."""
+    wood = []
+    for uv in uvs:
+        x, y = np.mean(uv, axis=0)[0] % 1 * 2048, (1 - np.mean(uv, axis=0)[1] % 1) * 2048
+        wood.append(any(x0 <= x <= x1 and y0 <= y <= y1 for x0, y0, x1, y1 in GRIPS))
+    out = [None] * len(places)
+    for flag, target in ((True, 'walnut'), (False, BLUED)):
+        some = [i for i, w in enumerate(wood) if w == flag]
+        for i, laid in zip(some, aeg.lay_tile([places[i] for i in some], target, 0.2)):
+            out[i] = laid
+    return out
+
+
+def walnut():
+    """Oiled walnut, a tile 20 cm square: dark red brown, its grain along u."""
+    size = 256
+    rings, figure = noise((size, size), (1.5, 40), 1921), noise((size, size), (10, 60), 1922)
+    colour = np.array((58.0, 36.0, 22.0)) * (1 + 0.10 * rings + 0.08 * figure)[..., None]
+    write_material(FOLDER, M, 'walnut', colour, 0.06 * rings, np.dstack((40 * (1 + 0.06 * figure),) * 3),
+                   150 + 6 * figure, WALNUT)
 
 
 def cowl():
@@ -195,7 +222,7 @@ def varnish():
     path = os.path.join(FOLDER, 'propeller.jpg')
     a = np.asarray(Image.open(path).convert('RGB'), float)
     wood = (a[..., 0] > 1.25 * a[..., 2])[..., None]
-    Image.fromarray(np.clip(np.where(wood, a * (2.9, 2.2, 1.7), a), 0, 255).astype(np.uint8)).save(path, quality=92)
+    Image.fromarray(np.clip(np.where(wood, a * (2.2, 1.5, 1.1), a), 0, 255).astype(np.uint8)).save(path, quality=92)
 
 
 # ---- moving the faces
@@ -225,7 +252,7 @@ def move(path, sheets):
         places, uvs = [f[2] for f in faces], [f[3] for f in faces]
         laid = {'cowl': lay_cowl, 'wheel': lay_wheel,
                 'wood': lambda q: aeg.lay_tile(q, SPRUCE), 'steel': lambda q: aeg.lay_tile(q, CAST),
-                'wires': lambda q: aeg.lay_tile(q, BLUED),
+                'wires': lambda q: aeg.lay_tile(q, BLUED), 'gun': lambda q: lay_gun(q, uvs),
                 'propeller': lambda q: lay_propeller(q, uvs)}[what](places)
         for (k, corners, _, _), (target, uv) in zip(faces, laid):
             for c, one in zip(corners, uv):
@@ -250,6 +277,10 @@ def main():
         total.update(move(path, sheets))
     cowl()
     linen()
+    walnut()
+    for file in glob.glob(os.path.join(FOLDER, 'lewis3*')):                 # the guns' sheet, which nothing wears
+        if not any(M + 'lewis3' in open(p).read() for p in paths):
+            os.remove(file)
     aeg.propeller([os.path.join(FOLDER, 'propeller.obj'), os.path.join(FOLDER, 'propeller-hub.obj')])
     varnish()
     print(', '.join('%d %s faces' % (n, what) for what, n in sorted(total.items())) or 'the parts have their materials')

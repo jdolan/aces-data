@@ -7,7 +7,8 @@ from shared import COAMING, FG, from_surfaces, places
 
 AIRCRAFT = 'bristol-scout'
 
-globals().update(places(AIRCRAFT, rotary=True))
+# half the fleet's oil: on clear dope it read as brown combing under the wings and along the belly
+globals().update(places(AIRCRAFT, rotary=True, oil=0.5))
 PATCHES = 5
 
 # Its clear dope shows grime that a camouflage hides, over the weathering its paint already draws, and
@@ -20,6 +21,5 @@ SKINS = {
     'bristol2': dict(classes=from_surfaces()),
     'bscoutcp': dict(classes=from_surfaces(), positional=False),
     'lerhone-9c': dict(classes=['iron'], positional=False, oil=1.0),
-    'lewis3': dict(classes=['blued'], positional=False),
     'coaming': COAMING,
 }

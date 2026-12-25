@@ -1,0 +1,93 @@
+#!/usr/bin/env python3
+"""
+Paints the Bristol Scout's aluminium panels afresh in its fuselage's clean skin: the decking, the sides from the cowl
+back past the cockpit and the belly's forward panel. The source drew them a pale grey, clouded and stained all over,
+which the game's sun turned to plaster; the replica 1264 and the RAF Museum's A1742 (photos/bristol-scout) show plain
+satin aluminium, with its seams, rivets and hatches. Each grey texel takes the cowl's colour (finishes.py) and keeps
+only the fine lines of what the source drew there: the seams, the rivets, the hatch and the holes.
+
+It darkens the Le Rhone's pale metal too: the source drew its crankcase and pushrods a light grey, which the sun
+turned white; an engine's steel is far darker than that, so each pale grey texel of its sheet is brought down, and
+its dark fins, its copper pipes and its stains are left.
+
+    panels.py [OUT]
+
+OUT defaults to build/aircraft/bristol-scout.work/Bristol1.png, which surfaces/bristol-scout.py names as the skin's
+diffuse; Lerhone-9C.png is written beside it. Run with Python's -I, before acsurfaces.py; needs numpy, scipy and Pillow, and the sources (ACES_SOURCES).
+"""
+import os, sys
+import numpy as np
+from PIL import Image
+from scipy import ndimage
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.normpath(os.path.join(HERE, '..', '..', '..', '..'))
+UP = os.path.join(os.path.expanduser(os.environ.get('ACES_SOURCES', '~/Coding/aces-sources')), 'bristol-scout', 'up')
+OUT = os.path.join(os.environ.get('ACES_OUT', os.path.join(ROOT, 'build', 'aircraft')), 'bristol-scout.work',
+                   'Bristol1.png')
+METAL = (78.0, 80.0, 81.0)                      # the panels' aluminium, as the skin's finish shows the cowl's
+# the windows that hold panels, in texels of the 2048 skin, and the least texels of a piece in each: the decking, the
+# two sides with the strips at their noses, the rear decking's front and the strip beside the belly; and the belly's
+# panel, which is whole
+WINDOWS = ((13, 13, 640, 220, 20000), (5, 290, 1880, 592, 4000), (150, 548, 2045, 850, 4000),
+           (790, 10, 900, 262, 4000), (1970, 970, 2045, 1170, 2000))
+BELLY = (1405, 935, 1930, 1190)
+
+
+def mask(im):
+    """The panels' texels: the large grey pieces in each window, and the belly's panel whole."""
+    hi, lo = im.max(-1), im.min(-1)
+    lum = im @ np.array([0.2126, 0.7152, 0.0722], np.float32)
+    grey = ((hi - lo) / np.maximum(hi, 1e-3) < 0.10) & (lum > 0.25) & (lum < 0.9)
+    grey = ndimage.binary_closing(ndimage.binary_opening(grey, iterations=2), iterations=6)
+    out = np.zeros(grey.shape, bool)
+    for x0, y0, x1, y1, least in WINDOWS:
+        lab, n = ndimage.label(grey[y0:y1, x0:x1])
+        big = [k for k in range(1, n + 1) if (lab == k).sum() > least]
+        out[y0:y1, x0:x1] |= ndimage.binary_fill_holes(np.isin(lab, big))
+    x0, y0, x1, y1 = BELLY
+    out[y0:y1, x0:x1] = True
+    return out
+
+
+def main():
+    out = sys.argv[1] if len(sys.argv) > 1 else OUT
+    im = np.asarray(Image.open(os.path.join(UP, 'Bristol1.png')).convert('RGB'), np.float32) / 255
+    scale = im.shape[0] / 2048
+    panel = mask(im) if scale == 1 else None
+    assert panel is not None, 'the skin is 2048 texels square'
+    lum = im @ np.array([0.2126, 0.7152, 0.0722], np.float32)
+    # the fine lines: what is darker or paler than its surroundings, 5 texels about, by more than the clouding is
+    fine = lum - ndimage.gaussian_filter(lum, 5)
+    fine = np.sign(fine) * np.clip(np.abs(fine) - 0.05, 0, None)
+    # the holes, which the source draws black
+    hole = ndimage.gaussian_filter((lum < 0.16).astype(np.float32), 1.0)
+    rng = np.random.default_rng(1915)
+    broad = ndimage.gaussian_filter(rng.standard_normal(lum.shape), 70)
+    broad /= np.abs(broad).max()
+    x0, y0, x1, y1 = BELLY
+    fine[y0:y1, x0:x1] = 0                      # the belly's oil runs are acdetail.py's to lay, not hard black drips
+    tone = np.clip(1 + 0.03 * broad + 2.2 * fine, 0.35, 1.5) * (1 - 0.8 * hole)
+    metal = np.array(METAL, np.float32) / 255 * tone[..., None]
+    edge = ndimage.gaussian_filter(panel.astype(np.float32), 0.8)[..., None]
+    new = im * (1 - edge) + metal * edge
+    os.makedirs(os.path.dirname(out), exist_ok=True)
+    Image.fromarray((np.clip(new, 0, 1) * 255 + 0.5).astype(np.uint8)).save(out)
+    print('%d texels of aluminium' % panel.sum())
+    engine(os.path.join(os.path.dirname(out), 'Lerhone-9C.png'))
+
+
+def engine(out):
+    im = np.asarray(Image.open(os.path.join(UP, 'Lerhone-9C.png')).convert('RGB'), np.float32) / 255
+    hi, lo = im.max(-1), im.min(-1)
+    lum = im @ np.array([0.2126, 0.7152, 0.0722], np.float32)
+    grey = np.clip(1 - (hi - lo) / np.maximum(hi, 1e-3) / 0.25, 0, 1)       # 1 where a texel has no colour
+    pale = np.clip((lum - 0.25) / 0.35, 0, 1)
+    pale = pale * pale * (3 - 2 * pale)
+    gain = 1 - 0.58 * pale * grey
+    Image.fromarray((np.clip(im * gain[..., None], 0, 1) * 255 + 0.5).astype(np.uint8)).save(out)
+    print('the engine: %.0f%% of its texels darkened' % (100 * (gain < 0.9).mean()))
+
+
+if __name__ == '__main__':
+    main()
