@@ -108,6 +108,8 @@ def tint(up):
     wood = ndimage.binary_dilation(wood, iterations=4)
     cloth = ndimage.binary_dilation(cloth & ~wood, iterations=4)
     lum = up @ np.array([0.299, 0.587, 0.114], np.float32)
+    bare = ~ndimage.binary_dilation(wood | cloth | other, iterations=2)
+    ground = np.abs(up - np.median(up[bare], axis=0)).max(2) < 40        # the sheet's bare ground, by its colour
     ply = np.clip(lum / max(float(np.median(lum[wood])), 1.0), 0.35, 1.6)[..., None]
     up[wood] = np.clip(VARNISH[None] * ply[wood] ** 1.1, 0, 255)
     # the linen's brown streaks nearly gone (the Sk 1's linen is clean): each texel half way to the
@@ -118,7 +120,7 @@ def tint(up):
     # the cloth runs on past its parts' edges: the wings' leading edges' faces reach some 50 texels (of 4096) into the
     # sheet's bare ground between the upper side's part and the under side's, where a pale scalloped strip was drawn,
     # which showed as a ragged band along the edge
-    spill = (ndimage.distance_transform_edt(~cloth) < 72 * w / 4096) & ~cloth & ~ndimage.binary_dilation(wood | other, iterations=6)
+    spill = (ndimage.distance_transform_edt(~cloth) < 72 * w / 4096) & ~cloth & ground & ~ndimage.binary_dilation(wood | other, iterations=6)
     up[spill] = about[spill]
     cloth = cloth | spill
     # the rudder and fin, whose painted rib shadows band them: nearly all the way (the Sk 1's are plain cloth)
@@ -151,15 +153,25 @@ def main():
         cy, cx = (y0 + y1) // 2, (x0 + x1) // 2
         cy, cx = min(max(cy, half), SHEET - half), min(max(cx, half), SHEET - half)
         y0, y1, x0, x1 = cy - half, cy + half, cx - half, cx + half
-        # the cross, made symmetric (the source's is hand-cut) and smoothed at the source's size so that its
-        # stairs go, then at the upscale's
+        # the cross, drawn afresh: the source's is hand-cut, and its outline, however smoothed, wobbles. Its measures
+        # are the source's (the arms' length, and their half-width at 0.5, 0.7 and 0.9 of it, of the eight ways it
+        # can be turned and flipped together); its outline is a curve through them, half-width = a + b * t^p
         dark = (lum_src[y0:y1, x0:x1] < 110).astype(np.float32)
-        dark = sum(np.rot90(m, r) for m in (dark, dark.T) for r in range(4)) / 8
-        smooth = ndimage.gaussian_filter(dark, 1.6)
-        big = ndimage.zoom(smooth, k, order=3)
+        dark = sum(np.rot90(m, r) for m in (dark, dark.T) for r in range(4)) / 8 > 0.5
+        reach = np.nonzero(dark[half])[0]
+        length = (reach.max() - reach.min() + 1) / 2
+        w5, w7, w9 = [dark[:, half + int(round(f * length))].sum() / 2 for f in (0.5, 0.7, 0.9)]
+        ratio = (w9 - w5) / max(w7 - w5, 0.25)
+        power = min(np.arange(1.0, 4.01, 0.05), key=lambda q: abs((0.9 ** q - 0.5 ** q) / (0.7 ** q - 0.5 ** q) - ratio))
+        grow = (w9 - w5) / (0.9 ** power - 0.5 ** power)
+        waist = max(w5 - grow * 0.5 ** power, 1.0)
         gy0, gy1, gx0, gx1 = [int(round(v * k)) for v in (y0, y1, x0, x1)]
-        big = big[:gy1 - gy0, :gx1 - gx0]
-        cross = np.clip((big - 0.40) / 0.2, 0, 1)
+        yy, xx = np.mgrid[0:gy1 - gy0, 0:gx1 - gx0].astype(np.float32)
+        yy, xx = np.abs(yy + 0.5 - (gy1 - gy0) / 2) / k, np.abs(xx + 0.5 - (gx1 - gx0) / 2) / k      # in source pixels
+        far, near = np.maximum(xx, yy), np.minimum(xx, yy)
+        inside = (far <= length) & (near <= waist + grow * (far / length) ** power)
+        big = ndimage.gaussian_filter(inside.astype(np.float32), 0.9)
+        cross = np.clip((big - 0.25) / 0.5, 0, 1)
         dist = ndimage.distance_transform_edt(big < 0.5) / k            # source pixels from the cross
         edge = np.clip(EDGE + 0.5 - dist, 0, 1)
         win = up[gy0:gy1, gx0:gx1]
