@@ -40,7 +40,9 @@ ACROSS = 0.125              # a dial's width, metres
 SLABS = X + THICK          # the old slabs, and the shelf where it crosses the wall: the panel's faces that begin aft of this
 COLUMNS = 48
 # each dial's place: toward the left wing, and up
-DIALS = {'asi': (0.225, 0.25), 'alt': (0.105, 0.19), 'rpm': (-0.2, 0.235)}
+# set about the gun's notch (0.085 either way) and the wall (0.3 across at this height, a dial 0.125 wide): the
+# rev counter and the airspeed indicator level either side, the altimeter between them, lower
+DIALS = {'rpm': (-0.2, 0.25), 'asi': (0.2, 0.25), 'alt': (0.0, 0.16)}
 
 # the wood: a square of the shared pine, 80 cm of it, stained and varnished dark
 TILE = 0.8
