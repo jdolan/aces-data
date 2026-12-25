@@ -155,7 +155,7 @@
     }
    },
    "diffuse": {
-    "source": "~/Coding/aces-sources/albatros-c3/up/Mercedes160.png",
+    "source": "~/Coding/aces-sources/albatros-c3/up/Mercedes160-engine.png",
     "tint_spread": 0.0
    },
    "source": "Mercedes160.png"

@@ -8,10 +8,13 @@ AIRCRAFT = 'albatros-c3'
 
 globals().update(places(AIRCRAFT, exhausts='right'))
 PATCHES = 6
+# the weathering's oil and grime lay grey and brown blotches over the wings and the plywood, which the source paints
+# clean but for its rib lines
+OIL = 0.3
 
 SKINS = {
-    'albatros_ciii_f': dict(classes=from_surfaces(*FG, ('exhaust', dict(any_parts=r'/exhaust$')))),
-    'albatros_ciii_w': dict(classes=from_surfaces()),
+    'albatros_ciii_f': dict(classes=from_surfaces(*FG, ('exhaust', dict(any_parts=r'/exhaust$'))), grime=0.4),
+    'albatros_ciii_w': dict(classes=from_surfaces(), grime=0.35),
     'wood2': dict(classes=from_surfaces(), positional=False),
     # their finishes as Jay set them in the aircraft viewer
     'mercedes160': dict(classes=from_surfaces(),

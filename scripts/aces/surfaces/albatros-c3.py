@@ -55,7 +55,8 @@ SKINS = {
         ],
     ),
     'mercedes160': dict(
-        source='Mercedes160.png', material='aircraft/albatros-c3/mercedes160', diffuse=UP + '/Mercedes160.png', rewooded=True,
+        source='Mercedes160.png', material='aircraft/albatros-c3/mercedes160', diffuse=UP + '/Mercedes160-engine.png',    # engine.py's
+        rewooded=True,
         rules=[
             (r'.', 'metal'),
         ],
