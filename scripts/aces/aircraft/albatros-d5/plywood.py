@@ -42,6 +42,8 @@ TAILPLANE = [(0, 240, 316, 524), (0, 526, 316, 812)]
 CLEAN = (366, 47, 516, 83)
 # Varnish: the source's pale birch, warmed and darkened to honey (the viewer's sun is strong).
 VARNISH = (0.80, 0.63, 0.42)
+# The grey-green of the cowl, the spinner and the undercarriage, darkened: in the game's sun a mid grey reads white.
+METAL = (0.72, 0.74, 0.70)
 # Clear-doped linen, the rudder's and the elevator's: the source's white, toward unbleached cloth.
 LINEN = (0.86, 0.83, 0.74)
 
@@ -147,6 +149,10 @@ def main():
     for name, img in (('plywood', bare), ('plain', marked)):
         wood = ndimage.gaussian_filter(is_wood(img).astype(np.float32), 0.7)[..., None]
         img = img * (1 - wood) + img * np.array(VARNISH, np.float32) * wood
+        sat = (img.max(-1) - img.min(-1)) / np.maximum(img.max(-1), 1e-6)
+        metal = (sat < 0.16) & (img[..., 1] >= img[..., 2]) & (luminance(img) > 0.3) & (luminance(img) < 0.8)
+        metal = ndimage.gaussian_filter(metal.astype(np.float32), 0.7)[..., None]
+        img = img * (1 - metal) + img * np.array(METAL, np.float32) * metal
         cloth = np.zeros(shape, bool)
         for r in TAILPLANE + [lens for lens, aft in RUDDERS]:
             cloth |= box(r, shape)

@@ -38,7 +38,8 @@ def wings(texture):
     return dict(
         source='objects/Albatros_DVa_%s.png' % texture, material='aircraft/albatros-d5/' + texture.replace(
             'left_wings', 'wings_left').replace('right_wings', 'wings_right'),
-        diffuse=UP + 'Albatros_DVa_%s_remacri-4x.png' % texture,
+        # the upscale with its painted rib tapes softened to a faint lightening (aircraft/albatros-d5/tapes.py)
+        diffuse=UP + 'Albatros_DVa_%s_tapes_remacri-4x.png' % texture,
         parts=[('radiator', radiator, 'metal'), ('struts', struts, 'strut'), ('wings', None, 'ribbed')],
         # The liveries paint the rib tapes as pale lines, 0.34 m apart: an even comb of that spacing,
         # laid on each large island.

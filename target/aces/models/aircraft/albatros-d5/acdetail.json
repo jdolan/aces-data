@@ -17,19 +17,19 @@
    "wood": 0.3466
   },
   "default": {
-   "gloss_median": 18.2,
+   "gloss_median": 18.1,
    "spec_mean": 0.109
   },
   "kissenberth": {
-   "gloss_median": 18.2,
+   "gloss_median": 18.1,
    "spec_mean": 0.109
   },
   "richthofen": {
-   "gloss_median": 18.2,
+   "gloss_median": 18.1,
    "spec_mean": 0.109
   },
   "schleich": {
-   "gloss_median": 18.2,
+   "gloss_median": 18.1,
    "spec_mean": 0.109
   },
   "specularity": 3.25
@@ -60,38 +60,34 @@
  },
  "wheels": {
   "classes": {
-   "linen": 0.9731,
-   "rubber": 0.0269
+   "linen": 1.0
   },
   "default": {
-   "gloss_median": 14.7,
-   "spec_mean": 0.102
+   "gloss_median": 14.8,
+   "spec_mean": 0.104
   },
   "specularity": 1.0
  },
  "wings_left": {
   "classes": {
-   "lacquer": 0.0003,
-   "linen": 0.5337,
-   "wood": 0.0543
+   "linen": 0.5325
   },
   "default": {
-   "gloss_median": 12.4,
+   "gloss_median": 12.2,
    "spec_mean": 0.09
   },
-  "specularity": 1.75
+  "specularity": 1.25
  },
  "wings_right": {
   "classes": {
    "aluminium": 0.0174,
-   "linen": 0.6604,
+   "linen": 0.6601,
    "paint": 0.0058,
-   "steel": 0.0034,
-   "wood": 0.0197
+   "steel": 0.0034
   },
   "default": {
-   "gloss_median": 12.3,
-   "spec_mean": 0.102
+   "gloss_median": 12.4,
+   "spec_mean": 0.103
   },
   "specularity": 2.5
  }
