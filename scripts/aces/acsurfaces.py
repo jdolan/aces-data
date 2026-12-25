@@ -666,8 +666,8 @@ def rib_slopes(skin, geom, lum, rs, label):
     return sx, sy, mask
 
 
-def soften(sx, sy, mask, roughness):
-    """A rib set's slopes, softened so that its flanks are drawn no steeper than RIB_LIMIT (surfaces/common.py):
+def soften(recipe, sx, sy, mask, roughness):
+    """A rib set's slopes, softened so that its flanks are drawn no steeper than RIB_LIMIT (the recipe's own, else surfaces/common.py's):
     the slope that the engine shades is the map's times the material's roughness. Its flanks are taken as the
     98th in a hundred of its slopes that are not flat."""
     slopes = np.hypot(sx, sy)[mask]
@@ -675,7 +675,8 @@ def soften(sx, sy, mask, roughness):
     if not slopes.size or roughness <= 0:
         return sx, sy
     import common                  # the recipes' own, beside them, which load_recipe has put on the path
-    scale = min(1.0, np.tan(np.radians(common.RIB_LIMIT)) / (np.percentile(slopes, 98) * roughness))
+    limit = getattr(recipe, 'RIB_LIMIT', common.RIB_LIMIT)
+    scale = min(1.0, np.tan(np.radians(limit)) / (np.percentile(slopes, 98) * roughness))
     return sx * scale, sy * scale
 
 
@@ -898,7 +899,7 @@ def build_skin(recipe, name, directory, faces, record):
     for rs in spec.get('ribs', []):
         rx, ry, m = rib_slopes(skin, geom, lum, rs, rs['name'])
         m &= skin.mask(rs.get('class', 'ribbed'))
-        rx, ry = soften(rx * m, ry * m, m, rough)
+        rx, ry = soften(recipe, rx * m, ry * m, m, rough)
         sets.append((rs, rx, ry, m))
     ribbed = np.zeros((h, w), bool)
     for rs, rx, ry, m in sets:
