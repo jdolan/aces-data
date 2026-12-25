@@ -127,8 +127,8 @@
     "ribbed": {
      "spec_mean": 0.177,
      "texels": 2767290,
-     "tilt_mean": 5.71,
-     "tilt_p95": 15.91
+     "tilt_mean": 3.23,
+     "tilt_p95": 8.36
     }
    },
    "diffuse": {
