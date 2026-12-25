@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Lines the Zeppelin-Staaken R.VI's cabin in plywood of its own, and clears its windows.
+Lines the Zeppelin-Staaken R.VI's cabin in plywood of its own.
 
 The conversion lines the cabin with the fuselage's own faces turned in (mgg8.py's line(), spec.LINING), on a strip
 of the fittings' sheet some 120 texels high, which the pilots saw as a tan smear over walls and roof. Here those
@@ -8,16 +8,12 @@ faces, found as the fittings' faces that lie 8 mm inside a face of the fuselage,
 plywood between wooden formers every half metre and stringers every quarter, laid by where each face is, along the
 fuselage and up its wall or across its roof.
 
-The windows: the conversion's glass has a stage that draws the sky over it, which on panes this large reads as pale
-blue opaque slabs from outside, whatever the glass's colour or specularity (tried: no colour and specularity 0 left
-them as pale). Here the stage goes, and the specularity is GLASS_SPECULARITY: the cabin is seen through them.
-
     cabin.py [airframe.obj]
 
 Run it after board.py and before acocclusion.py. A file whose lining is cabin already is left as it is; the
 textures are written the same each time. Run with Python's -I; needs numpy, scipy and Pillow.
 """
-import os, re, sys
+import os, sys
 import numpy as np
 from scipy.spatial import cKDTree
 
@@ -37,7 +33,6 @@ FORMER, STRINGER = 0.5, 0.25    # the frames' spacing round the cabin, and the s
 PLY = (92.0, 66.0, 42.0)        # varnished birch ply, honey brown
 FRAME = (62.0, 44.0, 29.0)      # the formers and stringers, ash, darker under their varnish
 FINISH = (1.0, 1.0, 1.5)        # roughness, hardness, specularity: a satin varnish
-GLASS_SPECULARITY = 1.5
 
 
 def skin():
@@ -69,11 +64,6 @@ def skin():
 def main():
     path = sys.argv[1] if len(sys.argv) > 1 else os.path.join(FOLDER, AIRCRAFT + '.obj')
     skin()
-    glass = os.path.join(os.path.dirname(path), 'glass.mat')
-    if os.path.exists(glass):
-        text = open(glass).read()
-        text = re.sub(r'\n\s*\{\s*envmap sky\s*\}', '', text)
-        open(glass, 'w').write(re.sub(r'(?m)^(\s*specularity)\s+\S+', r'\g<1> %g' % GLASS_SPECULARITY, text))
     lines = open(path).read().split('\n')
     if any(l == 'usemtl ' + M + 'cabin' for l in lines):
         print('the cabin is lined')
