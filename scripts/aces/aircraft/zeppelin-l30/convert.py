@@ -718,7 +718,7 @@ def fins_skin(name, base, finish, shine, gloss, field=(150, 147, 138)):
                    gloss, finish)
 
 
-PAINT = (92, 100, 106)       # the cars' blue-grey paint, as L 30's own wing car wears it at Brussels
+PAINT = (86, 93, 98)         # the cars' blue-grey paint, as L 30's own wing car wears it at Brussels
 
 
 def cars_skin(finish):
@@ -728,7 +728,7 @@ def cars_skin(finish):
     rgb = np.broadcast_to(np.array(PAINT, np.float32), (H, W, 3)).copy()
     rgb *= (1 + 0.08 * noise((H, W), (200, 200)) + 0.04 * noise((H, W), (14, 14)))[..., None]
     high = np.zeros((H, W), np.float32)
-    shine = np.full((H, W), 30, np.float32)
+    shine = np.full((H, W), 12, np.float32)             # more, and a searchlight turns the cars brighter than the hull
     for name, (x0, y0, w, h, length, girth, windows) in CHARTS.items():
         col, row = np.meshgrid((np.arange(w, dtype=np.float32) + 0.5) / w, (np.arange(h, dtype=np.float32) + 0.5) / h)
         xm, up = col * length, 1.0 - row                  # metres from the stern; from the keel up to the roof
@@ -757,7 +757,7 @@ def cars_skin(finish):
         t *= 1 + 0.10 * np.clip(noise((h, w), (26, 40)) - 0.45, 0, 1) * (1 - top)
         t *= 1 - 0.4 * np.clip(1 - col / 0.3, 0, 1) * (0.7 + 0.3 * noise((h, w), (30, 100)))
         part = rgb[y0:y0 + h, x0:x0 + w] * t[..., None]
-        sh = np.full((h, w), 30, np.float32) * (1 - 0.5 * top)
+        sh = np.full((h, w), 12, np.float32) * (1 - 0.5 * top)
         if windows:
             glass = (up > 0.56) & (up < 0.74) & (col > windows[0]) & (col < windows[1])
             glass &= np.abs((xm / 0.9 + 0.5) % 1 - 0.5) > 0.07
@@ -766,7 +766,7 @@ def cars_skin(finish):
             part[glass] = np.array((30, 35, 40), np.float32) * (1 + 0.25 * noise((h, w), (20, 90))[glass])[..., None]
             hi[glass | frames] = 0
             hi[frames] += 0.6
-            sh[glass] = 24                                # a bright glass flares white in the sun
+            sh[glass] = 10                                # a bright glass flares white in the sun
         rgb[y0:y0 + h, x0:x0 + w] = part
         high[y0:y0 + h, x0:x0 + w] = hi
         shine[y0:y0 + h, x0:x0 + w] = sh
@@ -819,9 +819,18 @@ def main():
         part.write(name, 'the L 30\'s %s, %s' % (name, by))
     propeller()
 
-    # the gunners' Parabellum, the Rumpler's, on its pillar
-    for src, dst in (('observer-gun.obj', 'gun.obj'), ('observer-post.obj', 'post.obj')):
-        shutil.copyfile(os.path.join(AIRCRAFT, 'rumpler-c4', src), os.path.join(OUT, dst))
+    # the gunners' Parabellum, the Rumpler's shape, on its pillar: in the shared gunsteel, its stock (all that lies
+    # behind the receiver) in spruce, so that it wears no other aircraft's picture
+    with open(os.path.join(AIRCRAFT, 'rumpler-c4', 'observer-gun.obj')) as f:
+        lines = f.read().splitlines()
+    xs = [float(line.split()[1]) for line in lines if line.startswith('v ')]
+    head = [line for line in lines if not line.startswith(('f ', 'usemtl '))]
+    faces = [line for line in lines if line.startswith('f ')]
+    stock = [line for line in faces if all(xs[int(c.split('/')[0]) - 1] < 12.0 for c in line.split()[1:])]
+    steel = [line for line in faces if line not in stock]
+    with open(os.path.join(OUT, 'gun.obj'), 'w') as f:
+        f.write('\n'.join(head + ['usemtl materials/gunsteel'] + steel + ['usemtl woods/spruce'] + stock) + '\n')
+    shutil.copyfile(os.path.join(AIRCRAFT, 'rumpler-c4', 'observer-post.obj'), os.path.join(OUT, 'post.obj'))
 
     # the default is L 30 as she was delivered in 1916: clear-doped cotton all over, the cross and a dark number on
     # the bare cloth. The hull below the widest line is a material of its own, wearing the same picture, so that a
@@ -840,7 +849,7 @@ def main():
                 'and over the fins, the cotton left clear on top, with the cross on a pale field and a pale number.\n')
         for old, new in (('hull_lower', 'hull_black'), ('markings', 'markings-black'), ('fins', 'fins-black')):
             f.write('aircraft/%s/%s,aircraft/%s/%s\n' % (NAME, old, NAME, new))
-    cars_skin((1.0, 1.5, 1.0))
+    cars_skin((1.0, 1.0, 1.0))
     small_skins()
     with open(os.path.join(OUT, 'model.cfg'), 'w') as f:
         f.write('{\n"type" "eye"\n"origin" "59 0 -14.7"\n}\n')
