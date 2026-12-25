@@ -148,12 +148,14 @@ for name in SHEETS:
         # the default every coloured texel of the fuselage's islands is wood, its stains and smudges too; on a
         # livery, what is wood-coloured, and all that is coloured ahead of the louvre.
         coloured = 1 - ndimage.maximum_filter(((sat < 0.22) | (r - b < 0.07)).astype(np.float32), 5)
-        for x0, y0, x1, y1 in CROSSES + NOSE[:2]:
+        for x0, y0, x1, y1 in CROSSES:
             coloured[y0 - 8:y1 + 8, x0 - 8:x1 + 8] = 0
+        for x0, y0, x1, y1 in NOSE[:2]:                         # the guns' trough, well inside the metal
+            coloured[y0 + 12:y1 - 12, x0 + 12:x1] = 0
         over = np.zeros(lum.shape, np.float32)
         if name == SHEETS[0]:
-            x0, y0, x1, y1 = FUSELAGE
-            over[y0:y1, x0:x1] = 1
+            for x0, y0, x1, y1 in (FUSELAGE, (720, 615, 1960, 735)):       # and its sides' tops, clear of the skid
+                over[y0:y1, x0:x1] = 1
         else:
             # (closed over 25 texels: a stain is a streak within the wood, a band of paint is broader)
             over = (wood[..., 0] > 0.3).astype(np.float32)
