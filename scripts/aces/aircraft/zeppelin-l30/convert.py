@@ -678,8 +678,8 @@ def markings_skin(name, black, finish, gloss, field=(150, 147, 138), ink=(150, 1
         dv = (a - (k0 + 1.5) * 2 * math.pi / GIRDERS) * r
         white, blackened = cross(x - 56.0, dv, 3.6, 30.0 / W)
         white, blackened = white * (side == sd), blackened * (side == sd)
-        if field:
-            rgb = paint(rgb, white, field, worn)
+        if field:                                         # a pale outline about the cross, as L 48 wore on the black
+            rgb = paint(rgb, np.maximum(ndimage.maximum_filter(blackened, 33), blackened), field, worn)
         rgb = paint(rgb, blackened, (12, 12, 13), worn)
         shine = shine * (1 - 0.7 * blackened)             # black paint on bright cloth must not take its shine
         # read from outside: on the port side the bow is to the reader's left, and up is round toward the back
@@ -708,7 +708,7 @@ def fins_skin(name, base, finish, shine, gloss, field=(150, 147, 138)):
     worn = 1 + 0.06 * noise((H, W), (40, 40))
     white, black = cross(x + 77.5, s - 9.0, 2.6, 37.0 / W)
     if field:
-        rgb = paint(rgb, white, field, worn)
+        rgb = paint(rgb, np.maximum(ndimage.maximum_filter(black, 27), black), field, worn)
     rgb = paint(rgb, black, (12, 12, 13), worn)
     shine = np.full((H, W), shine, np.float32) * (1 - 0.7 * black)
     # an upright surface shows its ribs four times as strongly as a wing: keep them faint
