@@ -4,8 +4,8 @@
    "leather": 1.0
   },
   "default": {
-   "gloss_median": 20.5,
-   "spec_mean": 0.142
+   "gloss_median": 21.4,
+   "spec_mean": 0.146
   },
   "specularity": 1.25
  },
@@ -17,20 +17,20 @@
    "wood": 0.3487
   },
   "default": {
-   "gloss_median": 20.3,
-   "spec_mean": 0.118
+   "gloss_median": 21.0,
+   "spec_mean": 0.121
   },
   "kissenberth": {
-   "gloss_median": 20.3,
-   "spec_mean": 0.118
+   "gloss_median": 21.0,
+   "spec_mean": 0.121
   },
   "richthofen": {
-   "gloss_median": 20.3,
-   "spec_mean": 0.118
+   "gloss_median": 21.0,
+   "spec_mean": 0.121
   },
   "schleich": {
-   "gloss_median": 20.3,
-   "spec_mean": 0.118
+   "gloss_median": 21.0,
+   "spec_mean": 0.121
   },
   "specularity": 3.25
  },
@@ -42,8 +42,8 @@
    "wood": 0.056
   },
   "default": {
-   "gloss_median": 15.9,
-   "spec_mean": 0.14
+   "gloss_median": 16.0,
+   "spec_mean": 0.142
   },
   "specularity": 2.75
  },
@@ -52,8 +52,8 @@
    "lacquer": 1.0
   },
   "default": {
-   "gloss_median": 309.4,
-   "spec_mean": 0.405
+   "gloss_median": 314.6,
+   "spec_mean": 0.411
   },
   "specularity": 3.25
  },
@@ -64,8 +64,8 @@
    "paint": 0.0005
   },
   "default": {
-   "gloss_median": 15.2,
-   "spec_mean": 0.108
+   "gloss_median": 15.4,
+   "spec_mean": 0.109
   },
   "specularity": 1.0
  },
@@ -74,8 +74,8 @@
    "linen": 0.5325
   },
   "default": {
-   "gloss_median": 14.4,
-   "spec_mean": 0.101
+   "gloss_median": 15.2,
+   "spec_mean": 0.105
   },
   "specularity": 1.25
  },
@@ -85,9 +85,9 @@
    "steel": 0.0034
   },
   "default": {
-   "gloss_median": 14.4,
-   "spec_mean": 0.103
+   "gloss_median": 15.2,
+   "spec_mean": 0.107
   },
-  "specularity": 2.5
+  "specularity": 2.75
  }
 }

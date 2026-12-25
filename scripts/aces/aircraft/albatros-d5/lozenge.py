@@ -26,7 +26,7 @@ from scipy import ndimage
 HERE = os.path.dirname(os.path.abspath(__file__))
 SCRIPTS = os.path.dirname(os.path.dirname(HERE))
 sys.path[:0] = [HERE, SCRIPTS, os.path.join(SCRIPTS, 'surfaces')]
-import aclivery, acmaterials, acsurfaces
+import aclivery, acsurfaces
 
 S = os.path.expanduser(sys.argv[1] if len(sys.argv) > 1 else os.environ.get('ACES_SOURCES', '~/Coding/aces-sources'))
 UP = os.path.join(S, 'albatros-d5a/up')
@@ -38,7 +38,6 @@ UNDER = [(148, 126, 80), (142, 98, 90), (110, 94, 120), (88, 112, 92), (96, 108,
 CELL = 0.14                     # the printed polygons' size, in metres (the Pfalz's are 0.19)
 BOLT = 1.35                     # the width of a bolt of the cloth
 TAPE = (206, 200, 184)          # a rib tape's cloth
-FOLDED = (70, 66, 62)           # the cloth where faces share texels
 TAPED = 0.08                    # how much of it shows
 RIBS = 0.34                     # the ribs' spacing, as the package painted them
 TAPE_WIDTH = 0.03
@@ -138,19 +137,28 @@ def main():
             fabric[y0:y1, x0:x1] = False
         above = N['y'] > -0.5                       # the upper cloth wraps the edges
         upper = P['y'] > 0.6                        # the upper wing, and the lower
+        # The package folds a few faces of one surface onto another's panel (the underside's leading edge onto a
+        # strip of the upper surface's): there the place of a texel is some other face's, and its pattern a ragged
+        # patch of the wrong cloth. Each panel is of one surface, the one most of its texels are of; the few texels
+        # of the other take the panel's cloth, continued from the nearest texel that is the panel's own.
+        panels, count = ndimage.label(fabric)
+        own = np.zeros((SIZE, SIZE), bool)
+        for i in range(1, count + 1):
+            m = panels == i
+            top = above[m].mean() > 0.5
+            high = upper[m].mean() > 0.5
+            own |= m & (above == top) & (upper == high)
+        own = ndimage.binary_opening(own, iterations=2)
+        _, (ny, nx) = ndimage.distance_transform_edt(~own, return_indices=True)
+        z, x = np.nan_to_num(P['z'])[ny, nx], np.nan_to_num(P['x'])[ny, nx]
+        above, upper = above[ny, nx], upper[ny, nx]
+        print('%s: %d texels take their panel\'s cloth' % (skin, int((fabric & ~own).sum())))
         rgb = np.zeros((SIZE, SIZE, 3), np.float32)
         for wing in (True, False):
             for face, palette in ((True, TOP), (False, UNDER)):
                 m = fabric & (upper == wing) & (above == face)
-                c = lozenge(np.nan_to_num(P['z']), np.nan_to_num(P['x']), palette, 11 + 2 * wing + face)
-                rgb[m] = c[m]
+                rgb[m] = lozenge(z, x, palette, 11 + 2 * wing + face)[m]
         rgb = ndimage.gaussian_filter(rgb, (0.7, 0.7, 0))                           # a printed edge, not a cut one
-        # Where the package folds several faces onto the same texels (a strip along the upper wing's leading edge,
-        # the roots), no pattern drawn by place can be right for all of them: one plain colour, as a tape's.
-        count = acmaterials.rasterize(acsurfaces.skin_faces(acsurfaces.load_faces(FOLDER), recipe.SKINS[skin]),
-                                      SIZE, SIZE)[3]
-        folded = ndimage.binary_dilation(ndimage.binary_opening(count > 1, iterations=3), iterations=6) & fabric
-        rgb[folded] = np.array(FOLDED, np.float32)
         rgb *= (1 + 0.03 * noise((SIZE, SIZE), 60, 1917) + 0.015 * noise((SIZE, SIZE), 9, 1918))[..., None]
         # a tape over each rib, RIBS apart from the centre line: a faint lightening, which the relief's comb finds
         z = np.abs(np.nan_to_num(P['z']))
