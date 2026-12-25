@@ -36,7 +36,6 @@ PAD = 3                     # texels about a face that take its edge's place: th
 CELL = 0.05                 # metres: a marking's texels nearer than this are of one marking
 SMALL = 0.3                 # metres: no cross is smaller across than this
 DEEP = 2.0                  # texels: white this far within an arm's edge is surely within the arm
-FABRIC = 28.0               # a texel brighter than this, within an arm, is white or fabric still to be painted
 FEW = 12                    # white texels within an arm that are a JPEG's strays, not paint to be done
 
 
@@ -184,7 +183,6 @@ def open_ends(image, pos, side, far, owner, faces, name):
         black = np.median(image[rr, cc][is_black & heart], axis=0)
         alpha = np.zeros(len(rr))
         deep = np.zeros(len(rr), bool)
-        inside = np.zeros(len(rr), bool)                # within an arm's length, to where its white ends
         arms = []
         for s, t in ((u, v), (-u, v), (v, u), (-v, u)):         # its four arms: each along +s, across t
             arm = measure(s, t, is_white, is_black, texel)
@@ -195,17 +193,13 @@ def open_ends(image, pos, side, far, owner, faces, name):
             within = np.minimum(t - arm[2], arm[3] - t)         # how far within the black's edges
             alpha = np.maximum(alpha, np.clip(within / texel + 0.5, 0, 1) * (s > 0))
             deep |= (within > DEEP * texel) & (s > 0)
-            inside |= (s > 0) & (s < arm[1] - 0.5 * texel)
         if len(arms) < 4:
             continue
         found += 1
-        # The black is left. The fabric between the arms' edges is painted too: where the black layer and the white
-        # have a hole (a wing's cross lies over the aileron's hinge), the fabric under shows as a dark slit.
-        alpha[tone <= BLACK] = 0
-        alpha[(tone <= WHITE) & ~inside] = 0            # not past the arms' ends, where it is the wing's own
+        alpha[tone < 0.5 * (WHITE + BLACK)] = 0         # the fabric and the black, and what is dark already, are left
         # white well within an arm is paint to be done. Its edge is not: it is soft once painted, and the width
         # measured moves by a part of a texel from one run to the next, which would paint the edge again each time.
-        strays = int((measured & deep & (tone > FABRIC)).sum())      # a JPEG's ringing is darker than any fabric
+        strays = int((is_white & deep).sum())
         if strays <= FEW:
             alpha[:] = 0                                # painted already: a JPEG's stray texels at the most
         n = int((alpha > 0).sum())
