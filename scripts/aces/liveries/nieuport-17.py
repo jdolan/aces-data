@@ -1,6 +1,8 @@
-"""The Nieuport 17's liveries: see aclivery.py. The default is an Italian one: a silver-grey fuselage with
-Francesco Baracca's black prancing horse on each side, a green, white and red rudder numbered N 2614, and
-no roundels on its wings."""
+"""The Nieuport 17's liveries: see aclivery.py. Its two skins are plain aluminium dope, with no marking
+(aircraft/nieuport-17/clean.py): every marking is a livery's, the default's too. The default wears `french`, a
+plain machine of an escadrille: roundels on its wings, the blue, white and red rudder and a serial. The package's
+own Italian machine, Francesco Baracca's with his black prancing horse, is `baracca`, and `italian` is its plain
+sister."""
 import os
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
@@ -118,31 +120,57 @@ def emblem(P, N):
     return marks.side(EMBLEM, 0.16 - w / 2, 0.16 + w / 2, 0.19 - h / 2, 0.19 + h / 2, P, N)
 
 
-def horses(X, Y):
-    """The texels of the default's black horses, and a margin about each, from the shipped texture."""
-    rgb = np.asarray(Image.open(os.path.join(SHIPPED, 'fuso.jpg')).convert('RGB'), np.float32) / 255
-    lum = rgb @ np.array([0.2126, 0.7152, 0.0722], np.float32)
-    box = np.zeros(lum.shape, bool)
-    box[100:440, 960:1230] = True
-    box[700:1040, 960:1230] = True
-    return ndimage.binary_dilation(box & (lum < 0.55), iterations=18)
+def horse(P, N):
+    """Baracca's black horse on each side, as the package's own skin paints it: its texels, soft at their edges."""
+    source = os.path.expanduser(os.path.join(os.environ.get('ACES_SOURCES', '~/Coding/aces-sources'), 'nieuport-n17',
+                                             'x', 'Nieuport XVII_12_0_4', 'objects', 'FUSO.png'))
+    h, w = P['x'].shape
+    lum = np.asarray(Image.open(source).convert('L'), np.float32) / 255
+    k = lum.shape[0] / 2048
+    dark = np.zeros(lum.shape, np.float32)
+    for x0, y0, x1, y1 in ((940, 80, 1250, 460), (940, 680, 1250, 1060)):
+        box = (slice(int(y0 * k), int(y1 * k)), slice(int(x0 * k), int(x1 * k)))
+        dark[box] = np.clip((0.5 - lum[box]) / 0.25, 0, 1)
+    cover = np.asarray(Image.fromarray((dark * 255).astype(np.uint8)).resize((w, h), Image.LANCZOS), np.float32) / 255
+    return marks.colours((14, 14, 15), cover.shape), cover
 
 
-def digits_picture():
-    return marks.lettering('1895', 400, SERIF, colour=(78, 78, 84, 255))
+BLACK = (40, 40, 44, 255)
+POST, WIDTH = -1.98, 1.07                           # the rudder's post, and its chord
 
 
-DIGITS = digits_picture()
+def rudder(post, aft):
+    """The rudder in three stripes of equal width: `post` at its post, the dope's white between, `aft` behind."""
+    def draw(P, N):
+        back = (POST - P['x']) / WIDTH
+        return marks.layers((marks.colours(post, back.shape), marks.cover((1 / 3 - back) * WIDTH)),
+                            (marks.colours(aft, back.shape), marks.cover((back - 2 / 3) * WIDTH)))
+    return draw
 
 
-def rudder_digits(P, N):
-    """The serial's digits on each side of the rudder, 0.31 m wide, where the Italian 2614 was."""
-    w = 0.31
-    h = w * DIGITS.height / DIGITS.width
-    return marks.side(DIGITS, -2.55 - w / 2, -2.55 + w / 2, 0.875 - h / 2, 0.875 + h / 2, P, N)
+def serial(text, font=SERIF, width=0.29, up=0.875):
+    """A serial on each side of the rudder's white stripe."""
+    # the rudder's faces are wound the other way from the fuselage's, so marks.side takes its port side for its
+    # starboard: the picture is turned about, and reads rightly from each side
+    picture = marks.lettering(text, 400, font, colour=BLACK).transpose(Image.FLIP_LEFT_RIGHT)
+    middle = POST - WIDTH / 2
+    h = width * picture.height / picture.width
+
+    def draw(P, N):
+        return marks.side(picture, middle - width / 2, middle + width / 2, up - h / 2, up + h / 2, P, N)
+    return draw
 
 
-FRENCH, BRITISH = (RED, WHITE, BLUE), (BLUE, WHITE, RED)        # a roundel's rings, from the outer one
+def tips(P, N):
+    """The Italian green and red under the upper wing's tips, outboard of 1.92 m: green to port."""
+    out = np.abs(P['z']) - 1.92
+    cover = np.where(N['y'] < -0.3, marks.cover(out), 0).astype(np.float32)
+    colour = np.where((P['z'] > 0)[..., None], marks.colours(GREEN, out.shape), marks.colours((168, 42, 32), out.shape))
+    return colour, cover
+
+
+# a roundel's rings, from the outer one
+FRENCH, BRITISH, ITALIAN = (RED, WHITE, BLUE), (BLUE, WHITE, RED), (RED, WHITE, (20, 110, 52))
 
 
 def roundel(P, N, centres, radius, top, rings=FRENCH):
@@ -189,70 +217,77 @@ def fuselage_roundels(P, N):
     return marks.side(ROUNDEL, 0.0 - 0.25, 0.0 + 0.25, 0.19 - 0.25, 0.19 + 0.25, P, N)
 
 
-SERIAL = marks.lettering('A213', 400, BOLD, colour=(28, 28, 30, 255))
-
-
-def rfc_serial(P, N):
-    """The serial on each side of the rudder's white, where the Italian N 2614 was."""
-    w = 0.30
-    h = w * SERIAL.height / SERIAL.width
-    return marks.side(SERIAL, -2.55 - w / 2, -2.55 + w / 2, 0.93 - h / 2, 0.93 + h / 2, P, N)
-
-
-def box(*rects):
-    return lambda X, Y: np.any([(X >= x0) & (X < x1) & (Y >= y0) & (Y < y1) for x0, y0, x1, y1 in rects], axis=0)
+def italian_upper_roundels(P, N):
+    return roundel(P, N, [(1.69, 2.35), (1.69, -2.35)], 0.45, True, ITALIAN)
 
 
 ABOUT = {
+    'french': "A Nieuport 17 of a French escadrille de chasse, 1916: aluminium dope, roundels on the wings, the blue, "
+              "white and red rudder and its serial.",
+    'baracca': "Francesco Baracca's Nieuport 17 N2614 of the Italian 91a Squadriglia, 1917: the silver machine with "
+               "his black prancing horse on each side, and the green, white and red rudder.",
+    'italian': "A Nieuport 17 of an Italian squadriglia, 1917: aluminium dope, cockades on the upper wing, green and "
+               "red under its tips, and the green, white and red rudder.",
     'nungesser': "Charles Nungesser's Nieuport 17 N1895 of the French escadrille N65, 1916: the silver machine with "
                  "the black heart, skull, coffin and candles on each side, and the French roundels and rudder.",
     'rfc': "A Nieuport 17 of No. 60 Squadron, Royal Flying Corps, A213, September 1916: the French silver dope, "
            "British roundels on the wings and fuselage, and the striped rudder with its serial.",
+    'rfc2': "A Nieuport 17 of No. 60 Squadron, Royal Flying Corps, A6718, early 1917: the French silver dope, "
+            "British roundels on the wings and fuselage, and the striped rudder with its serial.",
 }
 
-# the Italian wings' green and red undersides' tips, as the grey of the rest
-GREY_TIPS = [dict(op='recolour', **{'from': colour}, to=GREY, texels=box((0, 0, 560, 800), (1490, 0, 2048, 800)),
-                  contrast=0.5) for colour in (GREEN, (168, 42, 32))]
+DEFAULT_LIVERY = 'french'
 
-# Baracca's horses and his serial are no part of the airframe: it is weathered as though they were not there
-UNDER = {'fuso': [
-    dict(op='patch', texels=horses, offset=(260, 13), soften=15, dark=0.5),
-    dict(op='erase', texels=box((1577, 1528, 1658, 1630), (1851, 1528, 1935, 1630)), soften=9),
-]}
+FRENCH_WINGS = [dict(op='draw', draw=upper_roundels, parts=r'^upper wing$'),
+                dict(op='draw', draw=lower_roundels, parts=r'^lower wing$')]
+BRITISH_WINGS = [dict(op='draw', draw=rfc_upper_roundels, parts=r'^upper wing$'),
+                 dict(op='draw', draw=rfc_lower_roundels, parts=r'^lower wing$')]
+ITALIAN_GREEN = (20, 110, 52)
 
-LIVERIES = {
-    'rfc': {
+
+def british(number):
+    return {
         'fuso': [
-            dict(op='patch', texels=horses, offset=(260, 13), soften=15, dark=0.5),
-            # the rudder: blue at its post, white, red, and the Italian serial gone
-            dict(op='fill', to=BLUE, texels=box((1470, 1490, 1570, 1790), (1750, 1490, 1850, 1790)),
-                 contrast=0.9),
-            dict(op='fill', to=RED, texels=box((1659, 1490, 1760, 1790), (1938, 1490, 2048, 1790)),
-                 contrast=0.9),
-            dict(op='erase', texels=box((1577, 1528, 1658, 1630), (1851, 1528, 1935, 1630)), soften=9),
-            dict(op='draw', draw=rfc_serial, parts=r'^rudder$'),
+            dict(op='draw', draw=rudder(BLUE, RED), parts=r'^rudder$'),
+            dict(op='draw', draw=serial(number, BOLD, up=0.93), parts=r'^rudder$'),
             dict(op='draw', draw=fuselage_roundels, parts=r'^fuselage$'),
         ],
-        'ali': GREY_TIPS + [
-            dict(op='draw', draw=rfc_upper_roundels, parts=r'^upper wing$'),
-            dict(op='draw', draw=rfc_lower_roundels, parts=r'^lower wing$'),
+        'ali': BRITISH_WINGS,
+    }
+
+
+LIVERIES = {
+    'french': {
+        'fuso': [
+            dict(op='draw', draw=rudder(BLUE, RED), parts=r'^rudder$'),
+            dict(op='draw', draw=serial('N 1831'), parts=r'^rudder$'),
         ],
+        'ali': FRENCH_WINGS,
+    },
+    'baracca': {
+        'fuso': [
+            dict(op='draw', draw=horse, parts=r'^fuselage$'),
+            dict(op='draw', draw=rudder(ITALIAN_GREEN, RED), parts=r'^rudder$'),
+            dict(op='draw', draw=serial('N 2614'), parts=r'^rudder$'),
+        ],
+        'ali': [dict(op='draw', draw=tips, parts=r'^upper wing$')],
+    },
+    'italian': {
+        'fuso': [
+            dict(op='draw', draw=rudder(ITALIAN_GREEN, RED), parts=r'^rudder$'),
+            dict(op='draw', draw=serial('N 3127'), parts=r'^rudder$'),
+        ],
+        'ali': [dict(op='draw', draw=tips, parts=r'^upper wing$'),
+                dict(op='draw', draw=italian_upper_roundels, parts=r'^upper wing$')],
     },
     'nungesser': {
         'fuso': [
-            dict(op='patch', texels=horses, offset=(260, 13), soften=15, dark=0.5),
             dict(op='draw', draw=emblem, parts=r'^fuselage$'),
-            # the rudder: the Italian green becomes the French blue, and its serial N 1895
-            dict(op='fill', to=BLUE, texels=box((1470, 1490, 1570, 1790), (1750, 1490, 1850, 1790)),
-                 contrast=0.9),
-            dict(op='fill', to=RED, texels=box((1659, 1490, 1760, 1790), (1938, 1490, 2048, 1790)),
-                 contrast=0.9),
-            dict(op='erase', texels=box((1577, 1590, 1658, 1626), (1851, 1590, 1934, 1627)), soften=9),
-            dict(op='draw', draw=rudder_digits, parts=r'^rudder$'),
+            dict(op='draw', draw=rudder(BLUE, RED), parts=r'^rudder$'),
+            dict(op='draw', draw=serial('N 1895'), parts=r'^rudder$'),
         ],
-        'ali': GREY_TIPS + [
-            dict(op='draw', draw=upper_roundels, parts=r'^upper wing$'),
-            dict(op='draw', draw=lower_roundels, parts=r'^lower wing$'),
-        ],
+        'ali': FRENCH_WINGS,
     },
+    'rfc': british('A213'),
+    'rfc2': british('A6718'),
 }

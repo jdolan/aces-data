@@ -14,6 +14,9 @@ cloth, the struts as orange planks, the tyres as mustard, the fittings as white 
 - the fittings, horns, pulleys, axle and the tailplane's braces: the shared casting, a dark grey that takes the
   light as steel does;
 - the tail skid and its fin: the shared spruce;
+- the Le Rhone: its sheet was swatches of flat colour, a few texels to a part, which the weathering blotched: its
+  crankcase, pushrods and plates, the pale swatch, on the casting's grey; its cylinders, the dark ones, on the shared
+  engine metal; its induction pipes, the orange ones, on the shared copper;
 - the propeller: propeller, a picture from where each texel is on the blade (aircraft/aeg-g4/metals.py), in a
   lighter varnish.
 
@@ -40,18 +43,21 @@ spec.loader.exec_module(aeg)
 FOLDER = os.path.normpath(os.path.join(SCRIPTS, '..', '..', 'target', 'aces', 'models', 'aircraft', 'nieuport-17'))
 M = 'aircraft/nieuport-17/'
 aeg.FOLDER, aeg.M = FOLDER, M                   # its propeller's picture, written here
-WINGS, HULL = M + 'ali', M + 'fuso'
+WINGS, HULL, ENGINE = M + 'ali', M + 'fuso', M + 'rhone'
 X, UP, ACROSS = 0, 1, 2                         # an OBJ's axes: toward the nose, up, toward a wing
 CAST, BLUED, RUBBER, SPRUCE = 'materials/casting', 'materials/gunsteel', 'materials/rubber', 'woods/spruce'
+IRON, COPPER = 'materials/engine', 'materials/copper'
 AXIS = 0.119                                    # the engine's axis, above the OBJ's origin
 BULKHEAD = 2.40                                 # the cowling is the fuselage ahead of this
 SHEET = 0.5                                     # metres to one repeat of the cowl's sheet
-COVER = 0.215                                   # a wheel's cover reaches this far from its axle; the tyre lies beyond
+COVER = 0.21                                    # a cover's faces have a corner within this of the axle; the tyre's none
 # The aluminium paint, as the skins' fabric is painted (clean.py's DOPE), and the bare sheet of the cowling.
 DOPE = (150.0, 152.0, 150.0)
-BARE = (104.0, 106.0, 108.0)
+# The Brussels machine's cowl (photos/nieuport-17/brussels-n5024-a.jpg) is as pale as its doped fabric, with a soft
+# sheen and no mirror: a satin aluminium, a little darker than the dope, and a broad, weak highlight.
+BARE = (116.0, 118.0, 120.0)
 # roughness, hardness, specularity
-FINISH = {'cowl': (0.5, 1.75, 2.0), 'dope': (1.0, 1.0, 1.5)}
+FINISH = {'cowl': (0.5, 1.25, 1.5), 'dope': (1.0, 1.0, 1.5)}
 
 
 def kind(name, source, n, lo, hi):
@@ -122,12 +128,34 @@ def lay_wheel(places):
     out = [None] * len(places)
     tyre = []
     for i, p in enumerate(places):
-        if np.hypot(p[:, X] - axle[X], p[:, UP] - axle[UP]).max() < COVER:
+        if np.hypot(p[:, X] - axle[X], p[:, UP] - axle[UP]).min() < COVER:
             out[i] = ('dope', [((q[X] - axle[X]) / 0.5 + 0.5, (q[UP] - axle[UP]) / 0.5 + 0.5) for q in p])
         else:
             tyre.append(i)
     for i, laid in zip(tyre, aeg.lay_tile([places[i] for i in tyre], RUBBER)):
         out[i] = laid
+    return out
+
+
+SHEET_OF = []                                   # the engine's sheet, as its author painted it, read once
+
+
+def lay_engine(places, uvs):
+    """The Le Rhone, by the swatch of its sheet that each face wore: pale, dark or orange."""
+    if not SHEET_OF:
+        source = os.path.expanduser(os.path.join(os.environ.get('ACES_SOURCES', '~/Coding/aces-sources'),
+                                                 'nieuport-n17', 'x', 'Nieuport XVII_12_0_4', 'objects', 'motore.png'))
+        SHEET_OF.append(np.asarray(Image.open(source).convert('RGB'), float))
+    sheet = SHEET_OF[0]
+    h, w = sheet.shape[:2]
+    out = []
+    for p, uv in zip(places, uvs):
+        u, v = np.mean(uv, axis=0) % 1
+        r, g, b = sheet[min(int((1 - v) * h), h - 1), min(int(u * w), w - 1)]
+        # the cylinders wore the dark swatch at the sheet's lower right; the shared engine metal's rust reads as
+        # camouflage on a crankcase (the E.III's lesson), so all else that is not copper is the casting's grey
+        to = COPPER if r > 1.5 * b and r > 90 else IRON if u > 0.86 and v < 0.47 else CAST
+        out.append((to, aeg.box(p, aeg.tile_of(to))))
     return out
 
 
@@ -149,10 +177,10 @@ def cowl():
     Caudron's lesson), a faint clouding and a fainter streak about the nose."""
     size = 512
     broad, streak = noise((size, size), 90, 1916), noise((size, size), (2.5, 160), 1917)
-    tone = 1 + 0.035 * broad + 0.02 * streak
-    shine = np.clip(112 * (1 + 0.05 * broad + 0.04 * streak), 20, 235)
+    tone = 1 + 0.035 * broad + 0.012 * streak
+    shine = np.clip(78 * (1 + 0.05 * broad + 0.03 * streak), 20, 235)
     write_material(FOLDER, M, 'cowl', np.array(BARE) * tone[..., None], np.zeros((size, size)),
-                   np.dstack((shine, shine, shine * 1.02)), 186 + 8 * streak, FINISH['cowl'])
+                   np.dstack((shine, shine, shine * 1.02)), 150 + 8 * streak, FINISH['cowl'])
 
 
 def dope():
@@ -173,7 +201,8 @@ def varnish():
     Image.fromarray(np.clip(np.where(wood, a * VARNISH, a), 0, 255).astype(np.uint8)).save(path, quality=92)
 
 
-VARNISH = (2.6, 2.3, 1.9)
+# a bright orange-brown under a clear varnish, as the Brussels machine's airscrew
+VARNISH = (3.6, 2.7, 1.8)
 
 
 # ---- moving the faces
@@ -189,7 +218,7 @@ def move(path):
     for k, line in enumerate(body):
         if line.startswith('usemtl '):
             material = line.split()[1]
-        elif line.startswith('f ') and material in (WINGS, HULL, M + 'propeller'):
+        elif line.startswith('f ') and material in (WINGS, HULL, ENGINE, M + 'propeller'):
             corners = [c.split('/') for c in line.split()[1:]]
             faces[material].append((k, corners, v[[int(c[0]) - 1 for c in corners]],
                                     vt[[int(c[1]) - 1 for c in corners]]))
@@ -201,6 +230,8 @@ def move(path):
             what = kind(name, source, len(part), points.min(0), points.max(0))
             if what:
                 kinds[what] += [its[i] for i in part]
+    if faces.get(ENGINE):
+        kinds['engine'] = faces[ENGINE]
     if SPREAD is not None and faces.get(M + 'propeller'):
         kinds['propeller'] = faces[M + 'propeller']
     if not kinds:
@@ -208,7 +239,8 @@ def move(path):
     fresh, groups, gone, count = [], collections.defaultdict(list), set(), {}
     for what, its in kinds.items():
         places, uvs = [f[2] for f in its], [f[3] for f in its]
-        laid = lay_propeller(places, uvs) if what == 'propeller' else LAY[what](places)
+        laid = (lay_propeller(places, uvs) if what == 'propeller' else lay_engine(places, uvs) if what == 'engine'
+                else LAY[what](places))
         count[what] = 0
         for (k, corners, _, _), one in zip(its, laid):
             if one is None:
@@ -266,6 +298,9 @@ def main():
     dope()
     aeg.propeller(PROPELLERS)
     varnish()
+    if not any(ENGINE in open(path).read() for path in glob.glob(os.path.join(FOLDER, '*.obj'))):
+        for file in glob.glob(os.path.join(FOLDER, 'rhone*')):              # the engine's sheet, which nothing wears
+            os.remove(file)
     print(', '.join('%d %s faces' % (n, what) for what, n in sorted(total.items())) or 'the parts have their materials')
 
 
