@@ -19,6 +19,7 @@ from scipy import ndimage
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.dirname(os.path.dirname(HERE)))
 from acmaps import noise, write_material
+from materials import emptied
 
 FOLDER = os.path.join(HERE, '..', '..', '..', '..', 'target', 'aces', 'models', 'aircraft', 'raf-se5a')
 M = 'aircraft/raf-se5a/'
@@ -218,8 +219,7 @@ def move(path, source, target, coords, where=None):
             mapped.append('vt %.5f %.5f' % tuple(at))
             c[1] = str(vts + len(mapped))
         moved.append('f ' + ' '.join('/'.join(c) for c in corners))
-    kept = [l for i, l in enumerate(kept)                        # no group is left empty
-            if not l.startswith('usemtl ') or (i + 1 < len(kept) and kept[i + 1].startswith('f '))]
+    kept = [l for i, l in enumerate(kept) if not (l.startswith('usemtl ') and emptied(kept, i))]
     while kept and not kept[-1]:
         kept.pop()
     open(path, 'w').write('\n'.join(kept + mapped + ['usemtl ' + M + target] + moved) + '\n')
