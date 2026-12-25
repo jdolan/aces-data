@@ -1,14 +1,4 @@
 {
- "alloy": {
-  "classes": {
-   "aluminium": 1.0
-  },
-  "default": {
-   "gloss_median": 110.0,
-   "spec_mean": 0.55
-  },
-  "specularity": 2.25
- },
  "fabric": {
   "classes": {
    "linen": 0.5353
@@ -21,49 +11,15 @@
  },
  "fuselage": {
   "classes": {
-   "linen": 0.1111,
-   "paint": 0.2392,
-   "rubber": 0.033,
-   "steel": 0.044,
-   "wood": 0.1434
+   "linen": 0.0923,
+   "paint": 0.0988,
+   "wood": 0.1435
   },
   "default": {
-   "gloss_median": 48.5,
-   "spec_mean": 0.198
+   "gloss_median": 23.0,
+   "spec_mean": 0.158
   },
-  "specularity": 3.25
- },
- "gun": {
-  "classes": {
-   "blued": 1.0
-  },
-  "default": {
-   "gloss_median": 60.0,
-   "spec_mean": 0.34
-  },
-  "specularity": 2.0
- },
- "iron": {
-  "classes": {
-   "iron": 1.0
-  },
-  "default": {
-   "gloss_median": 70.0,
-   "spec_mean": 0.32
-  },
-  "specularity": 2.0
- },
- "propeller": {
-  "classes": {
-   "lacquer": 0.1914,
-   "linen": 0.0303,
-   "steel": 0.0029
-  },
-  "default": {
-   "gloss_median": 270.8,
-   "spec_mean": 0.329
-  },
-  "specularity": 3.25
+  "specularity": 2.75
  },
  "tail": {
   "classes": {

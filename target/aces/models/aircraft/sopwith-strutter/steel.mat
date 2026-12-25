@@ -1,0 +1,6 @@
+{
+	diffusemap aircraft/sopwith-strutter/steel
+	roughness 0.7
+	hardness 1
+	specularity 1.5
+}

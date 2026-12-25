@@ -37,10 +37,11 @@ SKIN = M + 'pfalz'
 PANEL = M + 'panel'
 
 SPRUCE, STEEL, ENGINE, CASTING, GUNSTEEL, RUBBER, ALUMINIUM, ENAMEL, BRASS = (
-    'woods/spruce', M + 'iron', 'materials/engine', 'materials/casting', 'materials/gunsteel',
+    'woods/spruce', M + 'iron', M + 'jacket', 'materials/casting', 'materials/gunsteel',
     'materials/rubber', 'materials/aluminium', 'materials/enamel', 'materials/brass')
 RADIATOR, COPPER = 'materials/radiator', 'materials/copper'
 # the shared steel is a tinfoil glitter on a turnbuckle or a hinge: the aircraft's own iron, dull and dark, stands in for it
+# the shared engine is rust and white flecks in the sun: a Mercedes' cylinders are blue-black jackets, its own 'jacket'
 EXHAUST = M + 'exhaust'                             # pipes and manifold: burnt black steel, without the shared engine's rust
 COWL = M + 'cowl'                                   # the nose's sheet: its own dull grey, not the shared bright aluminium
 # the metres that one repeat of each picture covers (woods.py's TILE_CM, materials.py's FINISH)
@@ -57,6 +58,8 @@ def kind(name, material, faces, lo, hi):
     rod = long >= 0.35 and np.sort(size)[1] <= long / 8
     if name.startswith('aileron'):
         return None
+    if name.startswith('wing') and 0.4 < y < 0.8 and abs(z) < 0.8 and n > 400 and long > 0.4 and size[1] < 0.15:
+        return EXHAUST                                              # the exhaust's horn, which the wing's file holds
     if n == 68 and y > 1.1 and 1.5 < x < 2.4 and 0.2 < abs(z) < 0.7:
         return EXHAUST                                              # the wing's radiator and its tank, in dark matt steel: louvres in grey sheet flash white
     if n == 26 and y > 1.1 and 1.5 < x < 2.4 and 0.2 < abs(z) < 0.7:
@@ -103,6 +106,8 @@ def kind(name, material, faces, lo, hi):
     if abs(y) > 1.0 and size[2] > 1.2:
         return SPRUCE if size[0] > 0.3 else STEEL                       # the axle's fairing, its axle
     if x > 2.05 and y > 0.3:
+        if abs(z) > 0.35 and y > 0.55:
+            return EXHAUST                                              # the collector's joint: no rust, no glitter
         if long > 1.0:
             return COWL                                                 # the cowl's top
         if size[1] > 0.25 and size[0] < 0.2:
@@ -168,9 +173,58 @@ def centre_hub():
     open(path, 'w').write('\n'.join(out))
 
 
+def lift_rods():
+    """The elevator's rods run along the floor a centimetre above the belly, whose flat faces cut through them: an end
+    showed under the fuselage. Lift the four lengths 3 cm, once: the rods are 12 mm wide, on the centre line."""
+    path = os.path.join(FOLDER, 'pfalz-d3.obj')
+    lines = open(path).read().split('\n')
+    rod = lambda t: (t and t[0] == 'v' and 0.004 < abs(float(t[3])) < 0.008 and -0.40 < float(t[2]) < -0.09
+                     and -1.54 < float(t[1]) < 1.35)
+    found = [line.split() for line in lines if rod(line.split())]
+    if not any(abs(float(t[1]) - 0.498) < 0.002 and float(t[2]) < -0.345 for t in found):
+        return                                                      # lifted already
+    for i, line in enumerate(lines):
+        t = line.split()
+        if rod(t):
+            t[2] = '%.5f' % (float(t[2]) + 0.03)
+            lines[i] = ' '.join(t)
+    open(path, 'w').write('\n'.join(lines))
+
+
+def shrink_lining():
+    """The fuselage has a lining, a shell of the cockpit's atlas just inside the skin, and a bulkhead behind the seat
+    as wide as the skin's widest: where the skin's flat faces cut a corner, they came through under the belly as a
+    black and white chip. Draw the lining in by a fortieth and the bulkhead by a twelfth, about the fuselage's middle,
+    once: parts already narrower (0.44 m and 0.33 m a side) are left alone."""
+    path = os.path.join(FOLDER, 'pfalz-d3.obj')
+    obj = Obj(path)
+    scale = {}
+    for group in o400.components(obj, obj.groups.get(PANEL, [])):
+        p = np.array([obj.p[c[0] - 1] for face in group for c in face])
+        wide = np.abs(p[:, 2]).max()
+        by = (0.975 if len(group) > 1000 and np.ptp(p[:, 0]) > 5.0 and wide >= 0.44 else
+              0.92 if np.ptp(p[:, 0]) < 0.03 and abs(p[:, 0].mean() + 0.017) < 0.02 and wide >= 0.33 else None)
+        if by:
+            scale.update({c[0]: by for face in group for c in face})
+    if not scale:
+        return
+    n = 0
+    lines = open(path).read().split('\n')
+    for i, line in enumerate(lines):
+        t = line.split()
+        if t and t[0] == 'v':
+            n += 1
+            if n in scale:
+                t[2], t[3] = '%.5f' % (0.2 + (float(t[2]) - 0.2) * scale[n]), '%.5f' % (float(t[3]) * scale[n])
+                lines[i] = ' '.join(t)
+    open(path, 'w').write('\n'.join(lines))
+
+
 def main():
     totals = {}
     centre_hub()
+    lift_rods()
+    shrink_lining()
     for path in sorted(glob.glob(os.path.join(FOLDER, '*.obj'))):
         obj = Obj(path)
         name = os.path.basename(path)
