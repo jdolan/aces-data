@@ -10,6 +10,7 @@ globals().update(places(AIRCRAFT, rotary=True))
 PATCHES = 3
 # A new aircraft, in service weeks: less oil and grime than the recipes' measure, which left the pale
 # underside of its wing near as dark as its top.
+# (That underside is pale blue by Jay's choice, 24 Dec 2026, though the reproductions' are olive: it stays.)
 OIL = 0.2
 # Little bleaching: the printed fabric's colours came out pastel on every upper surface, where the photographs of
 # Old Rhinebeck's (photos/fokker-d8/replica-rhinebeck-ev157-nose-side.jpg) show them dark and muted.

@@ -648,6 +648,9 @@ WHITE = np.array((228, 224, 214), float)
 BLACK = np.array((26, 24, 24), float)
 WING = np.array((72, 80, 56), float)
 WING_BROWN = np.array((92, 74, 52), float)
+# Pale blue under the wing: Jay's choice (24 Dec 2026), though the reproductions and the photograph of E.V 138/18
+# show the stain below as above. It stays, whatever a photograph says.
+WING_UNDER = np.array((142, 160, 170), float)
 CELL = 0.125                    # the printed fabric's polygons, in metres across; they are 1.7 times as long
 BOLT = 1.35                     # the width of a bolt of the fabric
 
@@ -741,12 +744,13 @@ def paint(role, p, n, uv):
         return np.array(finish, float)[None].repeat(len(p), 0) * mottle(p, 0.08)[:, None]
     under = np.clip((-n[:, 2] - 0.35) / 0.2, 0, 1)[:, None]
     if finish == 'wing':
-        # Streaked by brush along the chord: dark green with browner drags, above and below alike, as the
-        # photograph of E.V 138/18 and every reproduction have it: the plywood was stained, not doped pale.
+        # Streaked by brush along the chord: dark green with browner drags above; pale blue below, smooth and
+        # clean, which is Jay's choice (see WING_UNDER).
         streak = lattice_noise(p * (0.6, 11.0, 4.0), 1.0, 1918)
         drag = 0.45 * np.clip((lattice_noise(p * (1.1, 5.0, 2.0), 1.0, 157) - 0.55) / 0.3, 0, 1)[:, None]
         above = (WING * (1 - drag) + WING_BROWN * drag) * (0.74 + 0.52 * streak)[:, None]
-        rgb = above * (1 - 0.12 * under)
+        below = WING_UNDER * mottle(p, 0.08, 0.05)[:, None]
+        rgb = above * (1 - under) + below * under
         x, y, size = MARKS['wing']
         for side in (-1, 1):
             rgb = cross(rgb, p[:, 1] - side * y, p[:, 0] - x, size)
