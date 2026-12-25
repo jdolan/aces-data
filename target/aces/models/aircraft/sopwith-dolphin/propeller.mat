@@ -1,8 +1,6 @@
 {
 	diffusemap aircraft/sopwith-dolphin/propeller
-	roughness 2
-	hardness 1
-	specularity 3.25
-	normalmap aircraft/sopwith-dolphin/propeller_norm
-	specularmap aircraft/sopwith-dolphin/propeller_spec
+	roughness 0.5
+	hardness 1.25
+	specularity 3
 }
