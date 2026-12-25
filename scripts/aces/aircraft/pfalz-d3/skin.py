@@ -59,8 +59,8 @@ SIDE = {'rudder': (2000, G + TAIL + G, -3.56, 0.28)}     # its left, its top, an
 RUDDER = (int(1.10 * SCALE), int(1.02 * SCALE))
 
 RIBS = {'upper': (0.278, 0.0), 'lower': (0.278, 0.139), 'tail': (0.22, 0.0)}
-LOZ_TOP = [(150, 134, 96), (84, 102, 120), (98, 80, 100), (112, 62, 52), (62, 68, 62)]
-LOZ_UNDER = [(176, 164, 130), (124, 144, 160), (130, 116, 126), (140, 98, 90), (96, 104, 96)]
+LOZ_TOP = [(112, 98, 66), (50, 64, 78), (62, 50, 66), (74, 38, 32), (38, 44, 38)]
+LOZ_UNDER = [(132, 122, 94), (82, 98, 112), (88, 76, 90), (100, 66, 58), (64, 72, 64)]
 HEX = 0.27                                       # a hexagon across its flats, in metres
 BLACK, WHITE = np.array((26, 24, 24), np.float32), np.array((214, 212, 204), np.float32)
 CROSSES = {'upper-top': (3.30, 1.65, 0.95), 'lower-under': (2.35, 1.48, 0.80)}      # out, along, size
@@ -68,7 +68,7 @@ RUDDER_CROSS = (-3.00, 0.80, 0.62)               # along, up, size
 
 # the hull: the fuselage's chart, its left, top and the station of its nose-less end; the silver-grey
 HULL_X0, HULL_TOP, HULL_START = G, G, -2.82
-SILVER = np.array((98, 101, 99), np.float32)
+SILVER = np.array((76, 79, 78), np.float32)
 HULL_CROSS = -0.13                               # along, on each side; the size
 HULL_CROSS_SIZE = 0.64
 COVERS = (G, 700, 0.9)                           # the wheel covers' chart: its left, its top and its metres across
