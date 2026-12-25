@@ -1,0 +1,8 @@
+{
+	diffusemap aircraft/breguet-14/ring
+	roughness 1
+	hardness 1.5
+	specularity 1
+	normalmap aircraft/breguet-14/ring_norm
+	specularmap aircraft/breguet-14/ring_spec
+}

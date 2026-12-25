@@ -1,6 +1,6 @@
 {
 	diffusemap aircraft/albatros-b2/texture
-	roughness 2
+	roughness 1
 	hardness 1
 	specularity 3.25
 	normalmap aircraft/albatros-b2/texture_norm

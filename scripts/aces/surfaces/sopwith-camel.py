@@ -35,7 +35,10 @@ SKINS = {
         rules=[
             (r'/(wing-upper-top|wing-upper-(centre|bottom)|aileron-(upper|lower)-[a-z]+(-[PS])?|wing-lower-centre'
              r'|wing-(top|bottom)|elevator-surface|horizontal_stabiliser_fixed)$', 'ribbed'),
-            (r'/axle-assmbly/', 'strut'),
+            # The axle's parts that the split left where they were lie on the upper centre section's texels: as
+            # `strut` they were darkened there as wood, in the hard-edged shape of an axle. The split's
+            # rectangle is `strut` by its own word.
+            (r'/axle-assmbly/', 'ribbed'),
         ],
         # The paint shows the wings' and tailplane's ribs as lines, 0.26 m apart on the wings and 0.24 m
         # on the tailplane, measured in the paint: the tapes are laid on them, as an even comb. The
@@ -56,7 +59,7 @@ SKINS = {
             (r'.', 'fabric'),
         ],
         ribs=[dict(TAPE, name='fin and rudder', objects=r'/(rudder-surface|tail)$', span='y', spacing=0.18,
-                   offset=0.0, strength=TAPE['strength'] / 2)],
+                   offset=0.0, strength=TAPE['strength'] / 4)],      # upright in the sun, a rib reads four times a wing's
     ),
 }
 

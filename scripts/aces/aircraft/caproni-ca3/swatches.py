@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Paints the Caproni Ca.3's engines, its cockpits and its instrument board again. Each of their sheets is a few swatches, each one
+Paints the Caproni Ca.3's engines and its instrument board again (its cockpits' faces finishes.py takes to woods and steel). Each of their sheets is a few swatches, each one
 material: the metals of the Isotta Fraschini V.4B, blotched with rust that read as camouflage on a crankcase and as
 white noise on the pale ones; and the cockpits' woods, cloth and steel, the walls planks with black gashes, the
 gunners' rails near white and the gun rings one flat black. Every swatch keeps its place, so no face moves, and takes
@@ -26,21 +26,13 @@ M = 'aircraft/caproni-ca3/'
 # left, top, right and bottom as fractions of the sheet, its colour, its specular colour and gloss, and its grain.
 SHEETS = {
     'engine': ((2048, 2048), (2.5, 1.0, 3.0), (
-        ('crankcase, cast aluminium', (0.0, 0.0, 0.5, 0.245), (84, 86, 87), 46, 95, 0),
-        ('cylinders, black enamel', (0.0, 0.245, 0.5, 0.475), (44, 44, 45), 40, 120, 0),
-        ('steel', (0.0, 0.475, 0.5, 0.73), (60, 62, 64), 44, 110, 0),
+        ('crankcase, cast aluminium', (0.0, 0.0, 0.5, 0.245), (104, 107, 109), 46, 95, 0),
+        ('cylinders, black enamel', (0.0, 0.245, 0.5, 0.475), (56, 56, 58), 40, 120, 0),
+        ('steel', (0.0, 0.475, 0.5, 0.73), (74, 76, 79), 44, 110, 0),
         ('hoses and leads, dark red rubber', (0.0, 0.73, 1.0, 1.0), (38, 20, 18), 16, 60, 0),
-        ('black iron', (0.5, 0.0, 1.0, 0.475), (36, 36, 37), 34, 100, 0),
+        ('black iron', (0.5, 0.0, 1.0, 0.475), (48, 48, 50), 34, 100, 0),
         ('copper pipes', (0.5, 0.475, 1.0, 0.605), (104, 58, 34), 60, 120, 0),
         ('covers, aluminium', (0.5, 0.605, 1.0, 0.87), (96, 98, 99), 50, 100, 0),
-    )),
-    'interior': ((2048, 1024), (2.5, 1.0, 2.75), (
-        ('rails and frames, spruce', (0.0, 0.0, 0.25, 0.5), (128, 92, 52), 22, 90, 1),
-        ('gun rings, black steel', (0.25, 0.0, 0.5, 0.5), (24, 24, 25), 40, 110, 0),
-        ('walls and floor, varnished plywood', (0.5, 0.0, 1.0, 0.5), (104, 72, 44), 20, 85, 1),
-        ('steel', (0.0, 0.5, 0.25, 1.0), (44, 46, 48), 40, 105, 0),
-        ("the gunners' rails, painted steel", (0.25, 0.5, 0.5, 1.0), (56, 58, 58), 36, 95, 0),
-        ('the cloth, from inside', (0.5, 0.5, 1.0, 1.0), (146, 135, 100), 14, 60, 0),
     )),
     'panel': ((1024, 1024), (2.5, 2.0, 1.5), (
         ('frames, spruce', (0.0, 0.0, 0.5, 0.5), (128, 92, 52), 12, 90, 1),
