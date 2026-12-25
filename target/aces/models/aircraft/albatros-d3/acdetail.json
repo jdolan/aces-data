@@ -4,69 +4,68 @@
    "leather": 1.0
   },
   "default": {
-   "gloss_median": 18.5,
-   "spec_mean": 0.129
+   "gloss_median": 18.8,
+   "spec_mean": 0.13
   },
   "specularity": 1.25
  },
  "fuse": {
   "candy-cane": {
-   "gloss_median": 130.7,
-   "spec_mean": 0.251
+   "gloss_median": 237.1,
+   "spec_mean": 0.254
   },
   "classes": {
-   "aluminium": 0.0062,
-   "exhaust": 0.0223,
-   "iron": 0.0491,
-   "lacquer": 0.2792,
-   "linen": 0.1498,
-   "wood": 0.0695
+   "lacquer": 0.2943,
+   "linen": 0.0749,
+   "paint": 0.0062,
+   "wood": 0.1334
   },
   "default": {
-   "gloss_median": 130.7,
-   "spec_mean": 0.251
+   "gloss_median": 237.1,
+   "spec_mean": 0.254
   },
   "factory": {
-   "gloss_median": 130.7,
-   "spec_mean": 0.251
+   "gloss_median": 237.1,
+   "spec_mean": 0.254
   },
   "factory-2": {
-   "gloss_median": 130.7,
-   "spec_mean": 0.251
+   "gloss_median": 237.1,
+   "spec_mean": 0.254
   },
   "jasta5": {
-   "gloss_median": 130.7,
-   "spec_mean": 0.251
+   "gloss_median": 237.1,
+   "spec_mean": 0.254
   },
   "krefft": {
-   "gloss_median": 130.7,
-   "spec_mean": 0.251
+   "gloss_median": 237.1,
+   "spec_mean": 0.254
   },
   "richthofen": {
-   "gloss_median": 130.7,
-   "spec_mean": 0.251
+   "gloss_median": 237.1,
+   "spec_mean": 0.254
   },
   "specularity": 3.25,
   "voss": {
-   "gloss_median": 130.7,
-   "spec_mean": 0.251
+   "gloss_median": 237.1,
+   "spec_mean": 0.254
   }
  },
  "int-wood": {
   "candy-cane": {
-   "gloss_median": 19.9,
-   "spec_mean": 0.117
+   "gloss_median": 20.2,
+   "spec_mean": 0.14
   },
   "classes": {
+   "aluminium": 0.0202,
    "lacquer": 0.0193,
-   "linen": 0.1006,
-   "rubber": 0.0809,
+   "linen": 0.1041,
+   "paint": 0.0607,
    "steel": 0.0407,
-   "wood": 0.7585
+   "wood": 0.755
   },
   "default": {
-   "gloss_median": 19.9,
-   "spec_mean": 0.117
+   "gloss_median": 20.2,
+   "spec_mean": 0.14
   },
   "specularity": 3.25
  },
@@ -82,36 +81,36 @@
  },
  "wings1": {
   "classes": {
-   "linen": 0.5782
+   "linen": 0.5792
   },
   "default": {
-   "gloss_median": 12.3,
-   "spec_mean": 0.09
+   "gloss_median": 12.4,
+   "spec_mean": 0.091
   },
   "factory": {
-   "gloss_median": 12.3,
-   "spec_mean": 0.09
+   "gloss_median": 12.4,
+   "spec_mean": 0.091
   },
   "factory-2": {
-   "gloss_median": 12.3,
-   "spec_mean": 0.09
+   "gloss_median": 12.4,
+   "spec_mean": 0.091
   },
   "jasta5": {
-   "gloss_median": 12.3,
-   "spec_mean": 0.09
+   "gloss_median": 12.4,
+   "spec_mean": 0.091
   },
   "krefft": {
-   "gloss_median": 12.3,
-   "spec_mean": 0.09
+   "gloss_median": 12.4,
+   "spec_mean": 0.091
   },
   "richthofen": {
-   "gloss_median": 12.3,
-   "spec_mean": 0.09
+   "gloss_median": 12.4,
+   "spec_mean": 0.091
   },
   "specularity": 1.25,
   "voss": {
-   "gloss_median": 12.3,
-   "spec_mean": 0.09
+   "gloss_median": 12.4,
+   "spec_mean": 0.091
   }
  }
 }
