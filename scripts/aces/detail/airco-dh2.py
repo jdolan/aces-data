@@ -15,18 +15,10 @@ PATCHES = 7
 
 
 SKINS = {
+    # only the fabric and the nacelle's stitches are left on the skin (aircraft/airco-dh2/finishes.py)
     'texture': dict(classes=[
         'linen',
-        ('wood', dict(surf='strut')),                           # struts, skid, horns: painted spruce
-        ('paint', dict(parts=r'/structure$', rect=(880, 1900, 1610, 2016))),    # the booms
-        ('steel', dict(parts=r'/(cables|cable\w+|\w+cables\d|liaison[DG])$')),
-        ('steel', dict(parts=r'/trous$')),
-        ('paint', dict(parts=r'/portemunitions$')),             # the drums' racks
-        ('blued', dict(parts=r'/gun$')),
-        ('lacquer', dict(parts=r'/helice$')),
-        ('linen', dict(parts=r'/roue[DG]$')),                   # the wheel covers' doped linen
-        ('rubber', dict(parts=r'/roue[DG]$', select=grey(0.0, 0.62))),
-        ('steel', dict(parts=r'/roue[DG]$', select=grey(0.62, 1.0))),
+        ('steel', dict(parts=r'/coutures$')),
     ], finish=dict(roughness=1.3, hardness=1, specularity=3.25)),     # as Jay set it in the aircraft viewer
     # The Monosoupape's nine cylinders share one block's texels, so its oil is laid in the texture.
     'gnome': dict(classes=['iron'], positional=False, oil=1.0),
