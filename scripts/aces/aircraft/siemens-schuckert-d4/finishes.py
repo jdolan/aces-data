@@ -12,7 +12,7 @@ what it is made of is read from the swatch that it sampled, its size and where i
   the tail skid: the shared spruce;
 - the wings keep the layout that acunwrap.py gave them, and the tailplane, elevators, fin and rudder are laid beside
   them: `wings`, at 4096 by 2048, 400 texels to the metre, painted from where each texel lies on the model: printed
-  lozenge in irregular polygons, rib tapes, straight-armed crosses; the undersides stay the off-white that Jay chose;
+  lozenge in irregular polygons, rib tapes, straight-armed crosses; the undersides in the same lozenge, printed paler (Jay's choice);
 - the plywood fuselage is unrolled about its length, and the ventral fin, the fairings and the wheel covers laid beside
   it: `hull`, at 2048 by 1024.
 
@@ -83,7 +83,9 @@ WHEEL = np.array((1.94, -1.225, 0.0))           # the wheels' axle
 LOZ_TOP = [(30, 39, 52), (33, 49, 46), (45, 38, 49), (62, 53, 37), (33, 42, 33)]     # deep blue, blue-green, violet, ochre, green: greyed, as the photographs'
 CELL, BOLT, LONG = 0.105, 1.35, 1.6                        # the printed polygons' size and the bolt's width, in metres
 TAPE = np.array((66, 90, 100), np.float32)    # the rib tapes: pale blue
-UNDER = np.array((228, 225, 212), np.float32)   # the undersides' off-white: Jay's choice
+# The undersides wear lozenge too, as the replica at Omaka does: Jay's choice (2026-12-24), in place of the off-white
+# that he chose before. The underside's cloth was printed paler: the same five colours, lighter.
+LOZ_UNDER = [(46, 58, 76), (50, 72, 68), (66, 56, 72), (90, 78, 56), (50, 62, 48)]
 BLACK, WHITE = np.array((26, 24, 24), np.float32), np.array((180, 178, 169), np.float32)    # the sun lifts a mid grey to white
 PLY = np.array((42, 25, 19), np.float32)        # plywood stained dark red-brown, varnished
 COWL_GREY = np.array((17, 17, 18), np.float32)  # black enamel, which the sun still lifts
@@ -453,7 +455,9 @@ def paint_wings(objs):
     d = np.abs((np.abs(out) + RIBS / 2) % RIBS - RIBS / 2)
     tape = np.clip((0.011 - d) / 0.0025, 0, 1).astype(np.float32)   # a tape 22 mm wide, its edges crisp
     colour = colour * (1 - 0.5 * tape)[..., None] + TAPE * (0.5 * tape)[..., None]     # half the cloth shows through
-    pale = UNDER[None, None] * (1 - 0.05 * ridge(d, 0.010))[..., None]
+    pale, _ = lozenge(out + BOLT / 2, along + 0.61, LOZ_UNDER, 17)
+    pale = ndimage.gaussian_filter(pale, (0.8, 0.8, 0))
+    pale = pale * (1 - 0.5 * tape)[..., None] + TAPE * 1.25 * (0.5 * tape)[..., None]
     soft = ndimage.gaussian_filter(under.astype(np.float32), 1.2)[..., None]
     colour = colour * (1 - soft) + pale * soft
     colour *= (1 + 0.03 * cloud + 0.03 * mottle + 0.03 * weave)[..., None]
@@ -464,7 +468,7 @@ def paint_wings(objs):
     for is_upper, is_top, o, a, size in WING_CROSSES:
         where = ((upper == is_upper) & (under != is_top)).astype(np.float32)
         for sign in (1, -1):
-            stamp(colour, gloss, everywhere, out - sign * o, along - a, size, where, border=is_top)
+            stamp(colour, gloss, everywhere, out - sign * o, along - a, size, where)
 
     # the tailplane and elevators, seen from above and from below
     m = 1.0 / TS
@@ -479,10 +483,10 @@ def paint_wings(objs):
         c = ndimage.gaussian_filter(c, (0.8, 0.8, 0))
         d = np.abs((np.abs(z) + 0.11) % 0.22 - 0.11)
         if side == 'under':
-            c = UNDER[None, None] * (1 - 0.05 * ridge(d, 0.010))[..., None]
-        else:
-            t = np.clip((0.011 - d) / 0.0025, 0, 1)[..., None]
-            c = c * (1 - 0.5 * t) + TAPE * (0.5 * t)
+            c, _ = lozenge(z + BOLT / 2, x + 0.2, LOZ_UNDER, 19)
+            c = ndimage.gaussian_filter(c, (0.8, 0.8, 0))
+        t = np.clip((0.011 - d) / 0.0025, 0, 1)[..., None]
+        c = c * (1 - 0.5 * t) + TAPE * (1.25 if side == 'under' else 1.0) * (0.5 * t)
         c = c * (1 + 0.03 * cloud[area] + 0.03 * mottle[area] + 0.03 * weave[area])[..., None]
         ply = plywood(c.shape[:2], x, z, cloud[area], 1931)
         colour[area] = np.where(fabric[..., None], c, ply)
