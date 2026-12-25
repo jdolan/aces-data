@@ -38,6 +38,7 @@ ALLOY = (54.0, 53.0, 52.0)      # cast aluminium, the shared casting's own colou
 # reaches them. The airscrews' flanges, the small nuts and the guns' steel; the castings, pipes and fittings; the filler caps; the tyres.
 BLUED, CAST, BRASS, RUBBER = 'materials/gunsteel', 'materials/casting', 'materials/brass', 'materials/rubber'
 SHEEN = '2.5'               # the fabric skins' hardness
+BULKHEAD = "# aeg-g4/metals.py: the bulkhead behind the pilot's board"
 POSTS = "# aeg-g4/metals.py: the aileron horns' posts"
 STEEL, SHINE = (20.0, 21.0, 23.0), (56.0, 58.0, 62.0)       # the jacket's steel, as dark as the D.III's Spandau
 # A radiator, in metres: its depth along x, its height, and its width off the centre line; its cores and the slot
@@ -54,7 +55,7 @@ FINISH = {
     'radiator': (1.25, 1.25, 2.0), 'skid': (1.0, 1.0, 2.5), 'disc': (1.0, 1.0, 1.25),
 }
 # the conversion's materials that nothing wears after this, and those of this script's that the shared ones replaced
-FLAT = ('iron', 'alloy', 'exhaust', 'parabellum', 'aluminium', 'gunsteel', 'brass', 'casting')
+FLAT = ('iron', 'alloy', 'exhaust', 'parabellum', 'aluminium', 'gunsteel', 'brass', 'casting', 'glass')
 SOURCES = ('iron', 'alloy', 'exhaust', 'parabellum')
 
 
@@ -621,6 +622,87 @@ def lay_discs(places):
     return out
 
 
+def unglazed(path):
+    """Takes the pilot's windscreen away: the source stands a loose pane on his coaming, and the survivor has none
+    (Ottawa, AEG_GIV_CASM_2012_8.jpg). The faces moved."""
+    lines, kept, glass, n = open(path).read().split('\n'), [], False, 0
+    for line in lines:
+        if line.startswith('usemtl '):
+            glass = line.split()[1] == M + 'glass'
+            if glass:
+                continue
+        if glass and line.startswith('f '):
+            n += 1
+            continue
+        kept.append(line)
+    if n:
+        open(path, 'w').write('\n'.join(kept))
+    return n
+
+
+def bulkhead(path):
+    """Stands a bulkhead across the cockpits' tub behind the pilot's instrument board, which hung free in it: the
+    source's tub is one trough from the nose gunner to the pilot, who saw the gunner's legs under his board. The
+    bulkhead is the fuselage's section there, in the tub's own paint, drawn from both sides. A file that has it is
+    left."""
+    text = open(path).read()
+    if BULKHEAD in text:
+        return 0
+    lines = text.split('\n')
+    v = np.array([[float(a) for a in l.split()[1:4]] for l in lines if l.startswith('v ')])
+    normals = sum(l.startswith('vn ') for l in lines)
+    faces, material = [], None
+    for l in lines:
+        if l.startswith('usemtl '):
+            material = l.split()[1]
+        elif l.startswith('f ') and material in (M + 'fittings', M + 'dials', M + 'fuselage'):
+            corners = [[int(a) for a in c.split('/')] for c in l.split()[1:]]
+            faces.append((material, corners))
+    places = [v[[c[0] - 1 for c in corners]] for _, corners in faces]
+    skin = [i for i, (material, _) in enumerate(faces) if material == M + 'fuselage']
+    inner = [i for i in range(len(faces)) if faces[i][0] != M + 'fuselage']
+    tub = board = None
+    for part in pieces([places[i] for i in inner]):
+        part = [inner[i] for i in part]
+        some = np.concatenate([places[i] for i in part])
+        size = np.ptp(some, axis=0)
+        if faces[part[0]][0] == M + 'dials':
+            board = some if board is None else np.concatenate([board, some])
+        elif size[X] > 3 and (tub is None or len(part) > len(tub)):
+            tub = part
+    if tub is None or board is None:
+        sys.exit('metals.py: found no tub or no dials for the bulkhead in ' + path)
+    x = board[:, X].max() + 0.035                       # a board's thickness ahead of the dials
+    # the fuselage's section there (the tub is only a floor between the cockpits): where its skin's edges cross
+    # the plane, their hull, a little inside it
+    cut = []
+    for i in skin:
+        p = places[i]
+        for a, b in ((0, 1), (1, 2), (2, 0)):
+            if (p[a][X] - x) * (p[b][X] - x) < 0:
+                t = (x - p[a][X]) / (p[b][X] - p[a][X])
+                cut.append((p[a] + t * (p[b] - p[a]))[[ACROSS, UP]])
+    cut = np.array(cut)
+    middle = cut.mean(0)
+    from scipy.spatial import ConvexHull
+    hull = cut[ConvexHull(cut).vertices]
+    hull = middle + 0.985 * (hull - middle)
+    vt = faces[tub[0]][1][0][1]                         # one texel of the tub's paint
+    out = [BULKHEAD]
+    base = len(v)
+    out += ['v %.5f %.5f %.5f 0.70 0.70 0.70' % (x, q[1], q[0]) for q in hull]        # x, up, across
+    out += ['vn -1 0 0', 'vn 1 0 0', 'usemtl ' + M + 'fittings']
+    aft, fore = normals + 1, normals + 2
+    for k in range(1, len(hull) - 1):
+        a, b, c = base + 1, base + k + 1, base + k + 2
+        out.append('f %d/%d/%d %d/%d/%d %d/%d/%d' % (a, vt, aft, b, vt, aft, c, vt, aft))
+        out.append('f %d/%d/%d %d/%d/%d %d/%d/%d' % (a, vt, fore, c, vt, fore, b, vt, fore))
+    while lines and not lines[-1]:
+        lines.pop()
+    open(path, 'w').write('\n'.join(lines + out) + '\n')
+    return len(hull) - 2
+
+
 def posts(path):
     """Joins each aileron horn's two plates, which float a hand above and below the upper wing, with a post through
     it: a square rod of cast metal. A file that has its posts is left."""
@@ -766,7 +848,7 @@ def main():
     for paint in (cylinder, crankcase, manifold, radiator, gunjacket, gunstock, skid, disc):
         paint()
     propeller([p for p in paths if os.path.basename(p).startswith('propeller')])
-    total = dict.fromkeys(SOURCES + ('fittings', 'posts'), 0)
+    total = dict.fromkeys(SOURCES + ('fittings', 'posts', 'glass', 'bulkhead'), 0)
     for path in paths:
         scale = GUN if os.path.basename(path).endswith('-gun.obj') else 1.0
         total['iron'] += move(path, 'iron', lay_iron)
@@ -781,6 +863,9 @@ def main():
             total['fittings'] += move(path, 'fittings', lay_discs)
         if os.path.basename(path).startswith('wing-'):
             total['posts'] += posts(path)
+        if os.path.basename(path) == 'aeg-g4.obj':
+            total['glass'] += unglazed(path)
+            total['bulkhead'] += bulkhead(path)
     # the night finish's sheen: the tops of the fuselage and tailplane turn pale where they catch the light (Ottawa,
     # AEG_GIV_CASM_2012_3.jpg). acdetail.py writes these skins' materials with hardness 1; a broad, stronger shine
     for name in ('fuselage', 'wings', 'tail'):

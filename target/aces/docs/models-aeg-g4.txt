@@ -38,5 +38,4 @@ face, before it writes either. Run in the data's checkout, with Q its path, afte
 acwheels.py:
     python3 $Q/scripts/aces/acbreak.py WORK aeg-g4
 
-
 The nose and rear gunners' pillars (nose-post.obj, rear-post.obj) are built by scripts/aces/pillar.py: see models-mounts.txt.
