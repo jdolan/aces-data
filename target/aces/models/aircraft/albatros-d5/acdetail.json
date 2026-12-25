@@ -60,10 +60,12 @@
  },
  "wheels": {
   "classes": {
-   "linen": 1.0
+   "aluminium": 0.0004,
+   "linen": 0.9991,
+   "paint": 0.0005
   },
   "default": {
-   "gloss_median": 14.8,
+   "gloss_median": 14.9,
    "spec_mean": 0.104
   },
   "specularity": 1.0

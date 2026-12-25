@@ -30,6 +30,11 @@
    "roughness": 2,
    "specularity": 1.5
   },
+  "greygreen": {
+   "hardness": 1.5,
+   "roughness": 1,
+   "specularity": 3.0
+  },
   "ias": {
    "hardness": 2.0,
    "roughness": 0,
@@ -147,11 +152,11 @@
   },
   "wheels": {
    "classes": {
-    "fabric": {
-     "spec_mean": 0.175,
-     "texels": 873983,
-     "tilt_mean": 0.89,
-     "tilt_p95": 1.78
+    "metal": {
+     "spec_mean": 0.531,
+     "texels": 3883,
+     "tilt_mean": 0.09,
+     "tilt_p95": 0.41
     }
    },
    "source": "objects/wheels.png"

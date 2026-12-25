@@ -75,7 +75,7 @@ def engine(P, N, Q):
 
 def axle(P):
     """How far a point of a wheel is from its axle."""
-    return np.hypot(P['x'] - 2.19986, P['y'] + 1.136285)
+    return np.hypot(P['x'] - 2.19993, P['y'] + 1.13727)
 
 
 def tyre(P, N):
@@ -125,5 +125,7 @@ MATERIALS = [
     # flat, as they ship: their normal maps are not drawn
     (r'ias|instruments', dict(hardness=2.0, specularity=2.0, roughness=0)),
     (r'screen_glass', dict(hardness=3.0, specularity=6.0, roughness=0)),
+    # the struts' and wheel covers' paint, which aircraft/albatros-d5/finishes.py makes
+    (r'greygreen', dict(roughness=1, hardness=1.5, specularity=3.0)),
     COAMING,
 ]
