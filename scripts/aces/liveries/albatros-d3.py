@@ -160,12 +160,21 @@ def rich_paint(X, Y):
 
 
 CLOTH = r'/(elevator|rudder)$'
+
+
+def skid_fin(P, N):
+    return (np.abs(N['z']) > 0.9) & (P['x'] < -1.7) & (P['y'] > -0.40)
+
+
 LIVERIES['richthofen'] = {
     'fuse': [
         dict(op='image', image=os.path.join(UP, 'plain.png')),
         # all of the sheet but the cloth and the skid, so that no wood is left at the fuselage's join with the tail
         dict(op='fill', to=RED, contrast=0.3, not_parts=CLOTH + '|/tailskid$', texels=rich_paint),
         dict(op='fill', to=RED, contrast=0, parts=CLOTH, texels=rich_paint),
+        # the small fin under the tail and the skid's post, which are the skid's object: the sides of its plate, in red;
+        # the skid itself, below, stays wood and iron
+        dict(op='fill', to=RED, contrast=0.3, parts=r'/tailskid$', where=skid_fin),
         dict(op='fill', to=WHITE, contrast=0, texels=rich_border),
         dict(op='fill', to=(30, 28, 26), contrast=0, texels=rich_black),
     ],
