@@ -57,6 +57,8 @@ def kind(name, material, faces, lo, hi):
     rod = long >= 0.35 and np.sort(size)[1] <= long / 8
     if name.startswith('aileron'):
         return None
+    if name.startswith('wing') and 0.4 < y < 0.8 and abs(z) < 0.8 and n > 400 and long > 0.4 and size[1] < 0.15:
+        return EXHAUST                                              # the exhaust's horn, which the wing's file holds
     if n == 68 and y > 1.1 and 1.5 < x < 2.4 and 0.2 < abs(z) < 0.7:
         return EXHAUST                                              # the wing's radiator and its tank, in dark matt steel: louvres in grey sheet flash white
     if n == 26 and y > 1.1 and 1.5 < x < 2.4 and 0.2 < abs(z) < 0.7:
