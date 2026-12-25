@@ -1,6 +1,6 @@
 """The Albatros C.III's liveries: see aclivery.py. Its one livery besides the model's own is FlightGear's, painted
 whole by its author on the model's layout, a fuselage (albatros_ciii_f) and a wing (albatros_ciii_w) texture: each is
-its upscale (scripts/aces/aircraft/albatros-c3/upscale.sh), laid over the clean skin, and acdetail.py wears it as it
+its upscale (scripts/aces/aircraft/albatros-c3/upscale.sh), cleaned as the default's is (clean.py), laid over the clean skin, and acdetail.py wears it as it
 wears the default, the model's own albatros_ciii_F and albatros_ciii_w."""
 import os
 
@@ -10,8 +10,8 @@ UP = os.path.join(os.environ.get('ACES_SOURCES', '~/Coding/aces-sources'), 'alba
 
 def whole(fuse, wings):
     """A livery of FlightGear's fuselage and wing textures, by their upscales' names."""
-    return {'albatros_ciii_f': [dict(op='image', image=os.path.join(UP, fuse + '.png'))],
-            'albatros_ciii_w': [dict(op='image', image=os.path.join(UP, wings + '.png'))]}
+    return {'albatros_ciii_f': [dict(op='image', image=os.path.join(UP, fuse + '-clean.png'))],
+            'albatros_ciii_w': [dict(op='image', image=os.path.join(UP, wings + '-clean.png'))]}
 
 
 ABOUT, LIVERIES = {}, {}

@@ -9,7 +9,7 @@ tube and the rear's aft on a post on its cage's ring, and each mounting is the a
 The gunners stand: the nose's at the back of his gun, the rear's at the middle of his ring, on the platform over the
 pusher's engine. A standing gunner's grip is 1.08 m above his soles, and each gun was modelled higher than that: the
 gun comes down to his hands, and its tripod or post is made that much shorter from its foot, which stays where it was.
-No face is made or dropped.
+No face is dropped, and ten are made: the step that the nose gunner stands on, 12 cm above his floor.
 
     guns.py
 
@@ -25,6 +25,8 @@ from wartime import Obj
 
 FOLDER = os.path.normpath(os.path.join(HERE, '..', '..', '..', '..', 'target', 'aces', 'models', 'aircraft', 'caproni-ca3'))
 GUN, STEEL = 'aircraft/caproni-ca3/gunsteel', 'materials/gunsteel'
+PLY = 'aircraft/caproni-ca3/ply'
+FLOOR = -0.48                                      # the nose's floor
 UNITS = 64
 GRIP = np.array((0.15, 0.0, 0.58))                 # the grip, from the seat, in the gunner's axes (acweapon.py's TAG_WEAPON)
 
@@ -73,6 +75,25 @@ def write(path, obj, faces, place, turn, comment):
             out.append('f ' + ' '.join('%d/%d/%d' % (v[a], vt[b], vn[c]) for a, b, c in face))
     with open(path, 'w') as f:
         f.write('\n'.join(out) + '\n')
+
+
+def step(obj):
+    """The nose gunner's step: a plywood box on the nose's floor, 12 cm high, which his soles stand on."""
+    seat = GUNNERS['nose']['seat']
+    x0, x1, y0, y1, z0, z1 = seat[0] - 0.23, seat[0] + 0.23, -0.25, 0.25, FLOOR, seat[2] - 0.5
+    out = obj.groups.setdefault(PLY, [])
+
+    def quad(corners, normal):                      # corners as x, y, z; the OBJ's are x, up, left
+        n = (normal[0], normal[2], normal[1])
+        made = [obj.corner((c[0], c[2], c[1]), t, n) for c, t in zip(corners, ((0, 0), (0.46, 0), (0.46, 0.5), (0, 0.5)))]
+        out.append([made[0], made[1], made[2]])
+        out.append([made[0], made[2], made[3]])
+
+    quad(((x0, y0, z1), (x1, y0, z1), (x1, y1, z1), (x0, y1, z1)), (0, 0, 1))
+    quad(((x0, y0, z0), (x1, y0, z0), (x1, y0, z1), (x0, y0, z1)), (0, -1, 0))
+    quad(((x0, y1, z0), (x1, y1, z0), (x1, y1, z1), (x0, y1, z1)), (0, 1, 0))
+    quad(((x0, y0, z0), (x0, y1, z0), (x0, y1, z1), (x0, y0, z1)), (-1, 0, 0))
+    quad(((x1, y0, z0), (x1, y1, z0), (x1, y1, z1), (x1, y0, z1)), (1, 0, 0))
 
 
 def main():
@@ -127,6 +148,7 @@ def main():
         print('%s: %d faces of gun, %d of its mounting: "weapon": "%s-gun.obj", "post": "%s-post.obj", '
               '"tip": [%.3f, %.3f, %.3f], "pivot": [%.3f, %.3f, %.3f]; the gun\'s back is %.3f %.3f from the grip, '
               'forward and up' % ((name, len(gun), len(post), name, name) + tip + pivot + (ps[:, 0].min(), back[:, 2].mean())))
+    step(obj)
     obj.groups = type(obj.groups)((m, f) for m, f in obj.groups.items() if f)
     obj.write()
 

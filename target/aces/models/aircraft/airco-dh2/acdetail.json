@@ -48,6 +48,10 @@
    "gloss_median": 14.4,
    "spec_mean": 0.103
   },
+  "hawker": {
+   "gloss_median": 14.4,
+   "spec_mean": 0.103
+  },
   "specularity": 3.0
  }
 }

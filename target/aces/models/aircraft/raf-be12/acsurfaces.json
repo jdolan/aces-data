@@ -142,7 +142,7 @@
     }
    },
    "diffuse": {
-    "source": "~/Coding/aces-sources/raf-be12/up/be12_fuse.png",
+    "source": "/Users/jdolan/Coding/polish-raf-be12/scripts/aces/surfaces/../../../build/aircraft/raf-be12.paint/be12_fuse.png",
     "tint_spread": 0.0199
    },
    "source": "be12_fuse.png"
@@ -152,8 +152,8 @@
     "ribbed": {
      "spec_mean": 0.177,
      "texels": 2851870,
-     "tilt_mean": 2.09,
-     "tilt_p95": 4.69
+     "tilt_mean": 4.93,
+     "tilt_p95": 15.69
     }
    },
    "diffuse": {

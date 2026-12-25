@@ -195,7 +195,7 @@
 {
 	name Hawker
 	skin pilot/default
-	aircraft "airco-dh2/default bristol-scout/default"
+	aircraft "airco-dh2/hawker bristol-scout/default"
 	team "Entente"
 	guid 2249261e-89b7-4dd7-9244-15520fd7d94c
 	helmet 3b2618

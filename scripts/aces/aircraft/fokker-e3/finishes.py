@@ -220,10 +220,11 @@ def cowl():
     lane = ndimage.gaussian_filter(np.asarray(bodies.resize((size, size), Image.BOX), float) / 128 - 1, 0.7,
                                    mode='wrap')                     # -0.11 to 0.11
     broad = noise((size, size), 80, 1917)
-    colour = np.array((106.0, 106.0, 103.0)) * (1 + 0.05 * t + 0.12 * lane + 0.02 * broad)[..., None]
-    shine = np.clip(96 * (1 + 1.5 * t + 1.6 * lane + 0.04 * broad), 20, 250)
-    write_material(FOLDER, M, 'cowl', colour, 0.08 * ndimage.gaussian_filter(t, 1.5, mode='wrap') + 0.15 * lane,
-                   np.dstack((shine, shine, shine * 1.02)), 190 + 40 * t, COWL)
+    colour = np.array((168.0, 166.0, 159.0)) * (1 + 0.05 * t + 0.04 * lane + 0.02 * broad)[..., None]
+    shine = ndimage.gaussian_filter(np.clip(120 * (1 + 0.9 * t + 0.7 * lane + 0.04 * broad), 40, 250), 1.5, mode='wrap')
+    write_material(FOLDER, M, 'cowl', colour, np.zeros((size, size)),      # no relief: a JPEG's 8 by 8 blocks show in a highlight this glossy
+                  
+                   np.dstack((shine, shine, shine * 1.02)), 200, COWL)
 
 
 def varnish():

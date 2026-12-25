@@ -1,6 +1,6 @@
 {
 	diffusemap aircraft/sopwith-strutter/cowl
 	roughness 0.5
-	hardness 1.5
+	hardness 1.25
 	specularity 2
 }

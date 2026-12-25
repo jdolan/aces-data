@@ -21,7 +21,8 @@ def plain(cls):
 SKINS = {
     # the wings' and the tail's grime lay in dark bands beside every rib: a quarter of the fleet's
     'wings': dict(classes=from_surfaces(), wear=0.2, scratches=0.2, grime=0.25),
-    'fuselage': dict(classes=from_surfaces(metal='paint')),
+    # clean doped linen: the fleet's scratches read as scuffed metal on it
+    'fuselage': dict(classes=from_surfaces(metal='paint'), scratches=0.2, wear=0.5),
     'tail': dict(classes=from_surfaces(), wear=0.4, grime=0.25),
     'fittings': dict(classes=from_surfaces(strut='paint')),
     'propeller': dict(classes=from_surfaces()),

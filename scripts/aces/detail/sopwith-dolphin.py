@@ -9,7 +9,7 @@ AIRCRAFT = 'sopwith-dolphin'
 globals().update(places(AIRCRAFT))
 # no patches, and a third of the oil: the khaki turned to blotches and brown streaks
 PATCHES = 0
-OIL = 0.3
+OIL = 0.15
 # and a third of the grime and dirt: C3988's linen is clean and even, above and below, and the undersides read as
 # stained stone (photos/sopwith-dolphin/hendon-underside-lower-wing-left.jpg)
 GRIME = 0.3
