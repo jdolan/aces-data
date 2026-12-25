@@ -35,6 +35,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 SCRIPTS = os.path.dirname(os.path.dirname(HERE))
 sys.path[:0] = [SCRIPTS, os.path.join(SCRIPTS, 'surfaces')]
 import rewood
+sys.path.insert(0, HERE)
+import fittings
 from acmaps import noise, write_material
 from PIL import Image
 from scipy import ndimage
@@ -62,7 +64,7 @@ PAD = (32, 1020, 1040, 1600)                # the gun's sheet: the orange that t
 PAINT = (0.0, 1.5, 2.0)
 COWL = (60, 62, 63)                         # bare aluminium gone dull: a dark base, which the viewer's sun lifts
 KHAKI = (65, 58, 33)                       # the fuselage's khaki, as its shipped sheet has it
-VARNISH = (1.9, 1.45, 1.1)                   # aeg.propeller()'s dark walnut and ash, to a varnished mahogany
+VARNISH = (0.82, 0.76, 0.9)                  # aeg.propeller()'s walnut and ash, to a dark varnished mahogany
 NOSE = 0.5                                  # a black piece of the airframe this large, in m2, is the nose's metal
 BELLY = -0.52                               # below this the nose's piece is the undercarriage's legs
 FIN = 0.05                                  # a black piece of the tail this large, in m2, is the fin
@@ -341,9 +343,10 @@ def main():
     total = collections.Counter()
     for path in paths:
         total.update(move(path))
+    total['board'] += fittings.main()
     total['stray'] += strays(os.path.join(FOLDER, 'rudder.obj'), 'fuselage')
     total += collections.Counter()                              # none is no count
-    paint('black', (54, 55, 58), 62, 150)           # a dark grey with a sheen: at near black its shape was lost in shade
+    paint('black', (46, 47, 50), 62, 150)           # a dark grey with a sheen: at near black its shape was lost in shade
     paint('cowl', COWL, 60, 165, cloud=0.012)
     paint('white', (150, 149, 142), 28, 75)         # doped white: a mid grey reads white in the sun
     paint('olive', KHAKI, 26, 70)

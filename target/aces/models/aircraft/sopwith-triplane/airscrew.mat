@@ -1,6 +1,6 @@
 {
 	diffusemap aircraft/sopwith-triplane/airscrew
-	roughness 0.75
+	roughness 0.3
 	hardness 1.25
 	specularity 3
 }
