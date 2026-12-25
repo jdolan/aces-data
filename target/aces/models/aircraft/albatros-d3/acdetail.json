@@ -16,9 +16,9 @@
   },
   "classes": {
    "lacquer": 0.0051,
-   "linen": 0.0749,
+   "linen": 0.0748,
    "paint": 0.0062,
-   "wood": 0.4226
+   "wood": 0.4227
   },
   "default": {
    "gloss_median": 20.2,
@@ -81,7 +81,7 @@
  },
  "wings1": {
   "classes": {
-   "linen": 0.5792
+   "linen": 0.579
   },
   "default": {
    "gloss_median": 14.7,

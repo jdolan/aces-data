@@ -14,7 +14,7 @@ Reads albatros-d3/up/ (upscale.sh's) and writes albatros-d3/clean/, which the su
   (photos/albatros-d3: "Albatros D.III German fighter c1917.jpg");
 - every wing sheet, and barewings.png, the clean skin with no cross: each camouflage field one flat colour with a soft edge, the undersides one pale blue, the
   radiator kept, and the crosses drawn again;
-- int-wood.png: the wheel cover in the undersides' pale blue.
+- int-wood.png: the wheel cover in the metal's grey-green.
 
 Nothing is taken from a photograph but what to aim at. Run with Python's -I; needs numpy, scipy, Pillow and OpenCV.
 Every step is a function of the upscales alone: a rerun writes the same bytes.
@@ -43,6 +43,10 @@ GREYGREEN = (78, 88, 74)        # the paint of the nose's metal, the spinner and
 LINEN = (206, 197, 172)         # clear-doped linen, the plain machine's rudder
 BLUE = (150, 186, 200)          # the undersides' pale blue, a little deeper than the author's, which glares
 BLACK, WHITE = (30, 29, 28), (232, 230, 222)
+# The factory's upper colours of 1917, which the author painted an orange brown on the wings and a darker one on the
+# tail: one red-brown (Venetian red, as the type's colour photographs and the D.Va's lozenge browns have it, not
+# orange) and one olive green for both. His pale green and his mauve stay as he mixed them.
+BROWN, OLIVE = (112, 60, 40), (84, 88, 52)
 PANEL = (890, 372)               # a clean panel of the fuselage's side, its upper left texel, as large as the fin
 
 # sheet: (what the liveries recipe calls it, its camouflage fields above, its tail's fields, its rudder's treatment)
@@ -51,7 +55,7 @@ FUSES = {      # tail: the fields of its tailplane above; rudder: 'linen', 'flat
     'basefuses': dict(tail=2, rudder='linen'),
     'basefuses2': dict(tail=2, rudder='linen'),
     'fuse': dict(tail=2, rudder='flat'),            # Krefft's: a yellow rudder
-    'vossfuses': dict(tail=None, rudder='flat'),         # Voss's: the tail whitewashed
+    'vossfuses': dict(tail=None, rudder='flat', fin='flat'),     # Voss's: the tail whitewashed, D.2958 under it
     'Jasta5F': dict(tail=None, rudder=None),        # its tail is its own: green edged in red, Bavarian lozenges
     'mvrfuses': dict(tail=1, rudder=None),          # red all over, the crosses dark in the red
 }
@@ -163,10 +167,22 @@ def fields(rgb, region, valid, k, seed=3, lightness=0.6):
     return label, colours
 
 
-def flatten(rgb, region, valid, k, sigma=9.0, **kw):
+def factory_paint(colour):
+    """A field's colour as the factory's: the author's orange browns as the one red-brown, his olives as the one."""
+    r, g, b = (float(a) for a in colour)
+    if 1.6 * g < r < 2.7 * g and b < 0.62 * g and r < 185:
+        return np.array(BROWN, np.float32)
+    if abs(r - g) < 14 and b < 0.66 * g and g < 120:
+        return np.array(OLIVE, np.float32)
+    return np.asarray(colour, np.float32)
+
+
+def flatten(rgb, region, valid, k, sigma=9.0, factory=False, **kw):
     """`region` of the picture as `k` flat fields with soft edges, each its field's median colour. The texels that
     are not valid (a cross, a fitting, a shaded strip) take the field about them."""
     label, colours = fields(rgb, region, valid, k, **kw)
+    if factory:
+        colours = np.stack([factory_paint(c) for c in colours])
     weight = np.stack([ndimage.gaussian_filter((label == c).astype(np.float32), sigma) for c in range(len(colours))], -1)
     weight = weight ** 3
     weight /= weight.sum(-1, keepdims=True)
@@ -199,8 +215,8 @@ def greygreen(base, metal):
     """The metal in one even coat: the paint's colour, with the author's rivets and seams kept as faint, small
     shading, and none of his blotches."""
     L = lum(base)
-    fine = L - ndimage.gaussian_filter(L, 2.5)
-    shade = 1 + np.clip(fine / 255 * 1.6, -0.22, 0.10)
+    fine = L - ndimage.gaussian_filter(L, 1.5)
+    shade = 1 + np.clip(fine / 255 * 1.2, -0.14, 0.05)
     return np.array(GREYGREEN, np.float32)[None, None] * shade[..., None]
 
 
@@ -280,13 +296,19 @@ def fuse_sheet(name, base, bare, hole, M, spec, plain=False, crossless=False):
     m = soft(metal & same, 1.0)[..., None]
     out = out * (1 - m) + greygreen(base, metal) * m
     # the tail's doped surfaces as flat fields: above, the camouflage; below, the pale blue
-    tail = grow(M['stabilizer'] | M['elevator'], 6)
+    # (the margins are wide: shape.py's rounded outlines reach past the author's faces, and take their texels there)
+    tail = grow(M['stabilizer'] | M['elevator'], 30) & (Y > 1240) & (X > 1000)
     if spec['tail']:
-        out = flatten(out, tail & (X < 1524), ~marks_of(sheet) & ~tail_strip(base, M), spec['tail'], lightness=0.15)
+        out = flatten(out, tail & (X < 1524), ~marks_of(sheet) & ~tail_strip(base, M), spec['tail'], lightness=0.15,
+                      factory=True)
     out[tail & (X >= 1524)] = BLUE
-    rudder = grow(M['rudder'], 5) & ~M['fin']
+    rudder = grow(M['rudder'], 30) & ~M['fin'] & ~M['fuselage'] & (X > 1500) & (Y > 240) & (Y < 1012)
+    if spec.get('fin'):
+        # a fin painted over, the serial showing through the paint: one even coat
+        fin = grow(M['fin'], 4) & ~grow(M['rudder'], 2)
+        out = flatten(out, fin, ~marks_of(sheet, fittings=False) & (lum(sheet) > 150) & M['fin'], 1)
     if spec['rudder']:
-        out = flatten(out, rudder, ~marks_of(sheet) & (lum(sheet) > 120), 1)
+        out = flatten(out, rudder, ~marks_of(sheet) & (lum(sheet) > 120) & M['rudder'], 1)
         if spec['rudder'] == 'linen':
             out[rudder] = LINEN
     # the white ground beside the fuselage takes the colour next to it, so that no seam shows white
@@ -305,6 +327,16 @@ def fuse_sheet(name, base, bare, hole, M, spec, plain=False, crossless=False):
             out = stamp(out, (hinge + end) / 2 + 2, cy + R * 0.35, R)
             if plain:
                 print('the rudder\'s cross: centre %.0f, %.0f, arm %.0f' % ((hinge + end) / 2 + 2, cy + R * 0.35, R))
+        elif factory and M['fuselage'][int(cy), int(cx)]:
+            # on the fuselage's side, within its panel of the sheet: the author's reached past it, and lost an arm's
+            # end and its border at the seam
+            y0 = y1 = int(cy)
+            while M['fuselage'][y0 - 1, int(cx)]:
+                y0 -= 1
+            while M['fuselage'][y1 + 1, int(cx)]:
+                y1 += 1
+            whole = min(R * 0.92 * 1.085, (y1 - y0) / 2 - 5)
+            out = stamp(out, cx, (y0 + y1) / 2, whole / 1.085, whole - whole / 1.085)
         else:
             out = stamp(out, cx, cy, R * (0.92 if border else 1.0), R * 0.085 if border else 0.0)
     return out
@@ -330,7 +362,7 @@ def wing_sheet(name, k, places, under=None):
     ok = ~marks_of(ground, fittings=False) & ~off & ~radiator
     if name == 'mvrwings':
         ok = ~off & ~radiator
-    out = flatten(sheet, above, ok, k)
+    out = flatten(sheet, above, ok, k, factory=name != 'mvrwings')
     if under:
         stripe = above & (ndimage.gaussian_filter(np.abs(sheet - ground).max(-1), 2) > 34) & ~radiator
         stripe = ndimage.binary_opening(stripe, iterations=3)
