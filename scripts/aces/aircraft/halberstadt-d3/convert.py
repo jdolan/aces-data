@@ -307,6 +307,9 @@ PAINTS = {
     # the camouflage's green, and the livery althaus's brown
     'cowl': ((56, 66, 44), 45, 110, (1.0, 1.5, 1.5)),
     'cowl-althaus': ((70, 62, 58), 45, 110, (1.0, 1.5, 1.5)),       # the liveries recipe's BROWN
+    # the nose's underside in the fuselage's sky blue, as the fuselage turns where it faces down: in the dark
+    # green it went near black in shade (COWL_UNDER)
+    'cowl-under': (SKY, 45, 110, (1.0, 1.5, 1.5)),
     # the wheels' cloth covers, doped
     'cover': ((132, 124, 100), 40, 90, (1.0, 1.0, 1.5)),
     # the exhaust's burnt steel
@@ -540,10 +543,25 @@ def to_game(nodes):
 # to each facet, so a strut shows its sides and the boss its triangles.
 SMOOTH = ('strut', 'strut band', 'strut end', 'cabane', 'undercarriage', 'axle', 'tail strut', 'blade', 'boss',
           'exhaust', 'coolant pipe', 'tyre', 'skid', 'cowl', 'nose', 'decking',
+          # the wheel covers' cones of thin triangles, which drew as a fan
+          'wheel cover',
           # the wings' leading edges are long thin facets, which drew as bands along the span
           'upper wing', 'upper wing under', 'aileron', 'aileron under', 'lower wing', 'lower wing under',
           'elevator', 'rudder')
 SMOOTH_ANGLE = 50.0
+
+
+# The nose's faces that face down by more than this (the mean of their corners' normals, after smooth()) take
+# the paint cowl-under, as the fuselage's sides turn sky blue at -0.55 in paint().
+COWL_UNDER = -0.55
+
+
+def under_cowl(tris):
+    """The Tris with the cowl's and the nose plate's downward faces in the paint cowl-under."""
+    out = [t._replace(material='cowl-under') if t.role in ('cowl', 'nose') and t.n[:, 2].mean() < COWL_UNDER else t
+           for t in tris]
+    print('painted %d of the nose\'s faces sky blue beneath' % sum(t.material == 'cowl-under' for t in out))
+    return out
 
 
 def smooth(tris):
@@ -871,7 +889,7 @@ def tile_of(material):
         return (woods.TILE_CM / 100.0,) * 2
     if material.startswith('materials/'):
         return materials.FINISH[material.split('/')[1]][1]
-    return (COWL_TILE, COWL_TILE) if material == 'cowl' else (PAINT_TILE, PAINT_TILE)
+    return (COWL_TILE, COWL_TILE) if material.startswith('cowl') else (PAINT_TILE, PAINT_TILE)
 
 
 def lay_tiles(tris, uv):
@@ -1095,7 +1113,7 @@ def main():
     if not os.path.exists(acjson.aircraft_json(args.out)):
         fail('%s has no aircraft.json to write the parts into' % args.out)
 
-    tris = smooth(centre_wheels(to_game(read_scene(dump(args.fbx, args.work)))))
+    tris = under_cowl(smooth(centre_wheels(to_game(read_scene(dump(args.fbx, args.work))))))
     print('read %d triangles in %d nodes' % (len(tris), len({t.node for t in tris})))
 
     # The propeller, about its hub, which its laminations are measured from.
