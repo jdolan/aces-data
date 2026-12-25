@@ -33,14 +33,17 @@ SKINS = {
             ridge(ROUGHNESS, name='upper wing', objects=r'/(ailesH|aileron[DG])$', span='z', mirror=True, spacing=0.30,
                  offset=0.0),
             ridge(ROUGHNESS, name='lower wing', objects=r'/ailesB$', span='z', mirror=True, spacing=0.30, offset=0.414),
-            ridge(ROUGHNESS, name='tailplane and elevator', objects=r'/(ailes2|profondeur)$', span='z', mirror=True,
+            # An upright surface in the sun shows a rib four times as strongly as a wing does, and the tail's ribs
+            # stand close: a half on the tailplane, a third on the fin and rudder, which banded at the limit.
+            ridge(ROUGHNESS, 0.5, name='tailplane and elevator', objects=r'/(ailes2|profondeur)$', span='z', mirror=True,
                  spacing=0.22, offset=0.0),
-            ridge(ROUGHNESS, name='fin and rudder', objects=r'/(derive|direction)$', span='y', spacing=0.2, offset=0.1),
+            ridge(ROUGHNESS, 0.33, name='fin and rudder', objects=r'/(derive|direction)$', span='y', spacing=0.2, offset=0.1),
         ],
     ),
     'interior': dict(source='Interior/interior.png', material='aircraft/ansaldo-sva5/interior',
                      rules=[(r'.', 'interior')]),
     'panel': dict(source='Interior/Panel/panel.png', material='aircraft/ansaldo-sva5/panel',
+                  diffuse='~/Coding/aces-sources/sva5/up/panel_plain.png',     # cockpit.py's walnut board
                   rules=[(r'.', 'interior')]),
     'seat': dict(source='Interior/Seat/seat.png', material='aircraft/ansaldo-sva5/seat', rules=[(r'.', 'interior')]),
     'yoke': dict(source='Interior/Panel/Instruments/yoke/yoke.png', material='aircraft/ansaldo-sva5/yoke',

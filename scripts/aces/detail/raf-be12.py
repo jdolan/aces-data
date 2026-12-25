@@ -8,13 +8,17 @@ AIRCRAFT = 'raf-be12'
 
 globals().update(places(AIRCRAFT, exhausts='both'))
 PATCHES = 5
+# The guns' steel: the fleet's charcoal drew the Lewis guns as flat black shapes. A dark steel, neutral so that the
+# sky's light does not turn it navy, and three parts in four of it over the guns' own picture, whose drums' ribs,
+# jackets' fins and breeches then show.
+BLUED = (0.15, 0.15, 0.155)
 
 SKINS = {
     'be12_fuse': dict(classes=from_surfaces(*FG)),
     'be12_wings': dict(classes=from_surfaces()),
     'cockpit_1': dict(classes=from_surfaces(), positional=False),
     'cockpit_2': dict(classes=from_surfaces(), positional=False),
-    'lewis3': dict(classes=['blued'], positional=False),
+    'lewis3': dict(classes=['blued'], positional=False, blacken=0.75),
     # The Vickers, FlightGear's Sopwith Camel's, as the S.E.5a's: its flat colours (FlightGear's palette,
     # the Vickers' alone) blued, its fittings steel.
     'palette': dict(classes=['blued', ('steel', dict(select=grey(0.45, 0.7))), ('steel', dict(select=grey(0.9, 1.0)))],
