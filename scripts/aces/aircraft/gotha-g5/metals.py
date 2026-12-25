@@ -3,7 +3,8 @@
 Moves the Gotha G.V's steel parts and its gravity tank off its skin, onto the materials that the aircraft share
 (materials.py): the undercarriage's legs, the bomb racks, the tail's braces and the control rods, which the
 source model paints from one mottled grey swatch of its skin, to the dark steel (gunsteel); and the tank on the
-upper wing, from a swatch of scratched metal a few texels to the hand, to the aluminium.
+upper wing, from a swatch of scratched metal a few texels to the hand, to the cast metal's dull grey (the
+aluminium, which it took first, was white noise over so broad and flat a panel).
 
     metals.py
 
@@ -23,7 +24,10 @@ AIRCRAFT = 'gotha-g5'
 SKIN = 'aircraft/gotha-g5/texture'
 MODEL = os.path.join(materials.MODELS, 'aircraft', AIRCRAFT)
 # each swatch in texture coordinates (u0, v0, u1, v1), and the shared material its faces take
-SWATCHES = [((0.5, 0.0, 0.625, 0.125), 'gunsteel'), ((0.375, 0.0, 0.5, 0.125), 'aluminium')]
+SWATCHES = [((0.5, 0.0, 0.625, 0.125), 'gunsteel')]
+# The tank's faces left their swatch for the aluminium in an earlier run (edges.py has since laid the wings'
+# leading edges where that swatch was): they are known by that material, which nothing else of the Gotha wears.
+TANK = ('materials/aluminium', 'casting')
 
 # The engines stay as they are: no face in a nacelle moves, its radiator's shutters among them. Forward of this x,
 # above this y and between these distances from the centre line, in metres.
@@ -54,6 +58,7 @@ def main():
                     kept.pop()
                 open(path, 'w').write('\n'.join(kept + ['usemtl ' + own] + moved) + '\n')
         materials.assign(AIRCRAFT, own, name)
+    materials.assign(AIRCRAFT, *TANK)
 
 
 if __name__ == '__main__':
