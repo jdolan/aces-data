@@ -14,7 +14,7 @@ orange under black speckle.
 - the interplane and cabane struts, the wingtip skids and the tail skid on the shared spruce, the grain along
   each; the undercarriage's legs on the shared black enamel;
 - the tyres on the shared rubber, and the wheels' covers on disc, doped fabric in the wings' khaki;
-- the propeller: a picture from where each texel is on the blade, as the AEG G.IV's is (aircraft/aeg-g4/metals.py),
+- the propeller: a picture from where each texel is on the blade, as acpainters.py paints one,
   in dark varnished mahogany, near black, as 9917's is;
 - the plywood decking about the cockpit, which the source paints as fabric: deck, varnished ply.
 
@@ -34,15 +34,15 @@ sys.path.insert(0, SCRIPTS)
 from acmaps import noise, write_material
 from materials import emptied
 
-_spec = importlib.util.spec_from_file_location('aeg_metals', os.path.join(SCRIPTS, 'aircraft', 'aeg-g4', 'metals.py'))
-aeg = importlib.util.module_from_spec(_spec)
-_spec.loader.exec_module(aeg)
+_spec = importlib.util.spec_from_file_location('acpainters', os.path.join(SCRIPTS, 'acpainters.py'))
+painters = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(painters)
 
 ROOT = os.path.normpath(os.path.join(SCRIPTS, '..', '..'))
 FOLDER = os.path.join(ROOT, 'target', 'aces', 'models', 'aircraft', 'sopwith-pup')
 CLEAN = os.path.join(ROOT, 'src', 'aces', 'aircraft', 'sopwith-pup')
 M = 'aircraft/sopwith-pup/'
-aeg.FOLDER, aeg.M = FOLDER, M                   # its propeller's picture, written here
+painters.FOLDER, painters.M = FOLDER, M                   # its propeller's picture, written here
 X, UP, ACROSS = 0, 1, 2                         # an OBJ's axes: toward the nose, up, toward a wing
 CAST, BLUED, COPPER, RUBBER = 'materials/casting', 'materials/gunsteel', 'materials/copper', 'materials/rubber'
 ENAMEL = 'materials/enamel'
@@ -55,7 +55,7 @@ BAND = 1 - 1072 / 2048.0                        # the fuselage skin's sheet meta
 # Each material's roughness, hardness and specularity. surfaces/sopwith-pup.py holds the same.
 FINISH = {'jacket': (1.0, 1.5, 2.0), 'cowl': (0.5, 1.75, 2.0), 'disc': (1.0, 1.0, 1.25), 'propeller': (0.75, 1.25, 3.0),
           'deck': (0.75, 1.25, 2.5)}
-aeg.FINISH = dict(aeg.FINISH, **FINISH)
+painters.FINISH = dict(painters.FINISH, **FINISH)
 DOPE = (52.0, 50.0, 46.0)                       # the wheel covers' dark grey-brown dope (shuttleworth-9917-b.jpg, -c.jpg)
 PLY = 0.02                                      # a ply of the propeller's wood, in metres
 MAHOGANY = (34.0, 18.0, 10.0)                   # the propeller's wood: 9917's is nearly black
@@ -96,7 +96,7 @@ def jacket():
     """The Vickers' water jacket unrolled: once about it across v, and along it in u. Dark steel, fluted along its
     length, a plain band at each end and the muzzle's cup beyond; a filler plug's ring near the breech."""
     w, h = 1024, 256
-    u, v = aeg.grid(w, h)
+    u, v = painters.grid(w, h)
     broad, streak = noise((h, w), 30, 1951), noise((h, w), (2, 40), 1952)
     flute = 0.5 + 0.5 * np.cos(2 * np.pi * 14 * v)                  # fourteen flutes about it
     fluted = (u > 0.10) & (u < 0.84)
@@ -108,7 +108,7 @@ def jacket():
     for at in (0.10, 0.84, 0.93):                                   # the bands' edges, and the cup's
         d = np.abs(u - at) / 0.006
         edge = d < 1
-        height[edge] += 1.2 * aeg.bump(d[edge])
+        height[edge] += 1.2 * painters.bump(d[edge])
         colour[edge] *= 1.2
     write_material(FOLDER, M, 'jacket', colour, height, np.dstack((shine,) * 3), 186 + 4 * broad, FINISH['jacket'])
 
@@ -130,10 +130,10 @@ def propeller(paths):
     its plies a shade apart, as 9917's is (shuttleworth-9917-c.jpg and -e.jpg). No relief, and little shine on the
     wood: the blades' many small charts turn a slope from one to the next, which broke the highlight into flecks."""
     size = 2048
-    faces = [f for path in paths for f in aeg.faces_of(path, 'propeller')]
+    faces = [f for path in paths for f in painters.faces_of(path, 'propeller')]
     if not faces:
         return
-    pos, nrm = aeg.raster(size, [uv for _, uv in faces], [p for p, _ in faces])
+    pos, nrm = painters.raster(size, [uv for _, uv in faces], [p for p, _ in faces])
     flat = np.concatenate([p for p, _ in faces])[:, (UP, ACROSS)]
     blade = np.linalg.svd(flat - flat.mean(0), full_matrices=False)[2][0]      # the blades' line, in the disc
     along = pos[..., UP] * blade[0] + pos[..., ACROSS] * blade[1]
@@ -183,7 +183,7 @@ def lay_sheet(places):
     from panel to panel; what faces ahead or aft, flat."""
     out = []
     for p in places:
-        if abs(aeg.facing(p)[X]) > 0.7:
+        if abs(painters.facing(p)[X]) > 0.7:
             out.append(('cowl', [(q[UP] / SHEET, q[ACROSS] / SHEET) for q in p]))
             continue
         phi = np.arctan2(p[:, ACROSS], p[:, UP] - AXIS)
@@ -204,13 +204,13 @@ def lay_wood(some, k):
     out = []
     for p in some:
         q = p - middle
-        phi = aeg.about(q, axes[1], axes[2]) * 2 * np.pi
+        phi = painters.about(q, axes[1], axes[2]) * 2 * np.pi
         out.append((SPRUCE, list(zip(q @ axes[0] / GRAIN + 0.37 * k, phi * around / GRAIN + 0.23 * k))))
     return out
 
 
 def tiled(places, part, material, out):
-    for i, laid in zip(part, aeg.lay_tile([places[i] for i in part], material)):
+    for i, laid in zip(part, painters.lay_tile([places[i] for i in part], material)):
         out[i] = laid
 
 
@@ -249,7 +249,7 @@ def lay_alloy(places, uvs):
     """The alloy's faces: the cowling's large pieces on its aluminium; the wires, thin and long, on gun steel; the
     sockets, horns, bolts and caps on the casting."""
     out = [None] * len(places)
-    for part in aeg.pieces(places):
+    for part in painters.pieces(places):
         middle, size = sized(places, part)
         if len(part) > 1000:
             for i, laid in zip(part, lay_sheet([places[i] for i in part])):
@@ -265,7 +265,7 @@ def lay_iron(places, uvs):
     airscrew's plates on gun steel, which is smooth (the casting's mottle read as fur on the round crankcase); the
     pushrods and the plugs, thin, on the casting's grey."""
     out = [None] * len(places)
-    for part in aeg.pieces(places):
+    for part in painters.pieces(places):
         tiled(places, part, CAST if len(part) < 160 else BLUED, out)
     return out
 
@@ -282,7 +282,7 @@ def lay_gun(places, uvs):
     """The Vickers: its water jacket, the longest piece, unrolled on jacket, its ends flat on gun steel; the breech
     and the rest on gun steel."""
     out = [None] * len(places)
-    parts = aeg.pieces(places)
+    parts = painters.pieces(places)
     longest = max(parts, key=lambda part: sized(places, part)[1][X])
     for part in parts:
         tiled(places, part, BLUED, out)
@@ -293,9 +293,9 @@ def lay_gun(places, uvs):
         x0, x1 = points[:, X].min(), points[:, X].max()
         for i in part:
             p = places[i]
-            if abs(aeg.facing(p)[X]) < 0.8:
+            if abs(painters.facing(p)[X]) < 0.8:
                 out[i] = ('jacket', list(zip((p[:, X] - x0) / (x1 - x0),
-                                             aeg.about(p - middle, np.eye(3)[UP], np.eye(3)[ACROSS]) + 0.5)))
+                                             painters.about(p - middle, np.eye(3)[UP], np.eye(3)[ACROSS]) + 0.5)))
     return out
 
 
@@ -303,7 +303,7 @@ def lay_wheels(places, uvs):
     """A wheel file's fittings: the tyres, rings 70 cm across, on rubber; the covers, cones 57 cm across, on doped
     fabric, flat along the axle."""
     out = [None] * len(places)
-    for part in aeg.pieces(places):
+    for part in painters.pieces(places):
         middle, size = sized(places, part)
         if min(size[X], size[UP]) > 0.65:
             tiled(places, part, RUBBER, out)
@@ -318,7 +318,7 @@ def lay_struts(places, uvs):
     """A wing file's fittings: the interplane and cabane struts and the wingtip skids, long and of few faces, on
     spruce; the undercarriage's legs on black enamel; the axle and what else is there on the casting."""
     out = [None] * len(places)
-    for k, part in enumerate(aeg.pieces(places)):
+    for k, part in enumerate(painters.pieces(places)):
         middle, size = sized(places, part)
         some = [places[i] for i in part]
         if len(part) <= 56 and size.max() > 0.4 and middle[UP] < -0.3 and abs(middle[ACROSS]) < 1.0:
@@ -335,7 +335,7 @@ def lay_tail(places, uvs):
     """The tail's fittings: the skid, the piece that lies along the fuselage, on spruce; its post and plate on the
     casting."""
     out = [None] * len(places)
-    for k, part in enumerate(aeg.pieces(places)):
+    for k, part in enumerate(painters.pieces(places)):
         middle, size = sized(places, part)
         if size[X] > 0.3:
             for i, laid in zip(part, lay_wood([places[i] for i in part], k)):
@@ -350,7 +350,7 @@ def lay_airframe(places, uvs):
     the airscrew's boss and the windscreen's frame on gun steel; the centre section's bare ribs and spars on
     spruce; the instrument board and its bulkhead on plywood. The rest of the cockpit stays on its skin."""
     out = [None] * len(places)
-    for k, part in enumerate(aeg.pieces(places)):
+    for k, part in enumerate(painters.pieces(places)):
         middle, size = sized(places, part)
         if middle[UP] > 1.0 and len(part) <= 120 and size.max() > 0.4:
             # the centre section's bare ribs and spars, over the pilot's head: spruce, the grain along each
@@ -368,7 +368,7 @@ def lay_airframe(places, uvs):
         middle = p.mean(0)
         if out[i] is None and np.mean(uv, axis=0)[1] > INTERIOR and BOARD[0] < middle[X] < BOARD[1] \
                 and abs(middle[ACROSS]) < 0.34 and 0.2 < middle[UP] < 0.7 \
-                and (aeg.facing(p)[X] < -0.7 or middle[X] < BOARD[0] + 0.05):
+                and (painters.facing(p)[X] < -0.7 or middle[X] < BOARD[0] + 0.05):
             out[i] = ('deck', [(q[UP] + 0.31, q[ACROSS] + q[X] + 0.17) for q in p])
     return out
 

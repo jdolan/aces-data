@@ -19,7 +19,7 @@ names the photographs):
 - the cockpit's rim, which wore a checkered corner of the sheet: leather, a plain dark brown;
 - the tyres: the shared rubber; the wheels' covers: disc, plain cream doped linen;
 - the tail skid: the shared spruce, its grain along it;
-- the propeller: propeller, a picture from where each texel is on the blade (aircraft/aeg-g4/metals.py), in the
+- the propeller: propeller, a picture from where each texel is on the blade, painted here, in the
   red-brown of varnished mahogany; its boss: the casting's grey.
 
     finishes.py
@@ -38,13 +38,13 @@ import acsurfaces, rewood
 from acmaps import noise, write_material
 from PIL import Image
 
-spec = importlib.util.spec_from_file_location('aeg_metals', os.path.join(SCRIPTS, 'aircraft', 'aeg-g4', 'metals.py'))
-aeg = importlib.util.module_from_spec(spec)
-spec.loader.exec_module(aeg)
+spec = importlib.util.spec_from_file_location('acpainters', os.path.join(SCRIPTS, 'acpainters.py'))
+painters = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(painters)
 
 FOLDER = os.path.normpath(os.path.join(SCRIPTS, '..', '..', 'target', 'aces', 'models', 'aircraft', 'ansaldo-sva5'))
 M = 'aircraft/ansaldo-sva5/'
-aeg.FOLDER, aeg.M = FOLDER, M                   # its propeller's picture, written here
+painters.FOLDER, painters.M = FOLDER, M                   # its propeller's picture, written here
 SKIN = M + 'texture'
 X, UP, ACROSS = 0, 1, 2                         # an OBJ's axes: toward the nose, up, toward a wing
 CAST, BLUED, ENAMEL = 'materials/casting', 'materials/gunsteel', 'materials/enamel'
@@ -135,7 +135,7 @@ def lay_nose(places):
     panel to panel; what faces ahead or aft, flat."""
     out = []
     for p in places:
-        if abs(aeg.facing(p)[X]) > 0.7:
+        if abs(painters.facing(p)[X]) > 0.7:
             out.append(('cowl', [(q[UP] / SHEET, q[ACROSS] / SHEET) for q in p]))
             continue
         phi = np.arctan2(p[:, ACROSS], p[:, UP] - AXIS)
@@ -147,7 +147,7 @@ def lay_nose(places):
 
 def lay_core(places):
     """The radiator's face, flat across the nose."""
-    tile = aeg.tile_of(CORE)
+    tile = painters.tile_of(CORE)
     return [(CORE, [(q[ACROSS] / tile[0], q[UP] / tile[1]) for q in p]) for p in places]
 
 
@@ -156,7 +156,7 @@ def lay_louvres(places):
     off aft, so the gap under it opens aft. The slat's forward side is the panel's aluminium, from the hinge (the
     top of the picture) to its lip; its aft side and its ends are the dark of the opening."""
     out = [None] * len(places)
-    for part in aeg.pieces(places):
+    for part in painters.pieces(places):
         points = np.concatenate([places[i] for i in part])
         middle, fore, aft = points.mean(axis=0), points[:, X].max(), points[:, X].min()
         long_ = int(np.argmax(np.ptp(points[:, (UP, ACROSS)], axis=0))) + 1
@@ -182,7 +182,7 @@ def lay_wheel(places):
             out[i] = ('disc', [((q[X] - axle[X]) / 0.6 + 0.5, (q[UP] - axle[UP]) / 0.6 + 0.5) for q in p])
         else:
             tyre.append(i)
-    for i, laid in zip(tyre, aeg.lay_tile([places[i] for i in tyre], RUBBER)):
+    for i, laid in zip(tyre, painters.lay_tile([places[i] for i in tyre], RUBBER)):
         out[i] = laid
     return out
 
@@ -254,10 +254,10 @@ def propeller(paths):
     aircraft's own painter, as the AEG's was when the SVA.5 took it: plies of walnut and ash, which varnish() then
     brings to one red-brown. The AEG's own has since gone to other woods."""
     size = 2048
-    faces = [f for path in paths for f in aeg.faces_of(path, 'propeller')]
+    faces = [f for path in paths for f in painters.faces_of(path, 'propeller')]
     if not faces:
         return
-    pos, nrm = aeg.raster(size, [uv for _, uv in faces], [p for p, _ in faces])
+    pos, nrm = painters.raster(size, [uv for _, uv in faces], [p for p, _ in faces])
     flat = np.concatenate([p for p, _ in faces])[:, (UP, ACROSS)]
     blade = np.linalg.svd(flat - flat.mean(0), full_matrices=False)[2][0]      # the blades' line, in the disc
     along = pos[..., UP] * blade[0] + pos[..., ACROSS] * blade[1]
@@ -271,7 +271,7 @@ def propeller(paths):
     at = (np.round(chord / 0.0006).astype(int) % tile, np.round(along / 0.002).astype(int) % tile)
     fibres, rings, figure = fibres[at], rings[at], figure[at]
     # the plies, through the blade: walnut and ash by turns, a glue line between
-    t = pos[..., X] / aeg.PLY + 0.06 * figure
+    t = pos[..., X] / painters.PLY + 0.06 * figure
     k, f = np.floor(t), t - np.floor(t)
     edge = np.minimum(f, 1 - f)
     walnut, ash = np.array((27.0, 17.0, 11.0)), np.array((36.0, 24.0, 14.0))
@@ -294,7 +294,7 @@ def propeller(paths):
         nut = plate & (d < 1)
         colour[plate & (d >= 1) & (d < 1.4)] *= 0.55
         colour[nut] = (64.0, 63.0, 60.0)
-        height[nut] = 3 * (0.4 + aeg.bump(d[nut]))
+        height[nut] = 3 * (0.4 + painters.bump(d[nut]))
     bore = plate & (radius < 0.028)
     colour[bore] = (24.0, 24.0, 25.0)
     shine[bore] = 40
@@ -304,8 +304,8 @@ def propeller(paths):
 
 
 def varnish():
-    """The propeller's wood, in the red-brown of the Volandia SVA.9's varnished airscrew: aeg.propeller() paints the
-    AEG's dark walnut and ash, ply by ply, and here the plies are nearly one colour. The boss's steel is left."""
+    """The propeller's wood, in the red-brown of the Volandia SVA.9's varnished airscrew: propeller() paints
+    dark walnut and ash, ply by ply, and here the plies are nearly one colour. The boss's steel is left."""
     path = os.path.join(FOLDER, 'propeller.jpg')
     a = np.asarray(Image.open(path).convert('RGB'), float)
     wood = a[..., 0] > 1.25 * a[..., 2]
@@ -337,7 +337,7 @@ def move(path, at):
                 kinds[what].append((k, corners, p, uv))
     if not kinds:
         return {}
-    tile = lambda to: (lambda q: aeg.lay_tile(q, to))
+    tile = lambda to: (lambda q: painters.lay_tile(q, to))
     fresh, groups, gone = [], collections.defaultdict(list), set()
     for what, faces in kinds.items():
         places, uvs = [f[2] for f in faces], [f[3] for f in faces]

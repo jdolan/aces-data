@@ -25,7 +25,7 @@ a top deck with its own paint, three liveries without the default's ghost number
 
 **Last pass, 25 Dec (fixed):** camouflage edges crisp (`mend_skin.calm` now classes brown against green by a steep sigmoid);
 RIB_LIMIT 16 (ribs 17 degrees, soft bands in the viewer); wheel-cover flecks fewer (`wear=0.6`); the propeller left as it is
-on main (`finishes.main` paints it only if `propeller.jpg` is missing).
+on main. (Since: `finishes.py` paints it at every run, in the woods that make the one on main, WOODS.)
 **A rebuild now:** `acsurfaces.py build` fails its UV check (IoU 0.946 < 0.95) once `deck_uvs.py` has run. Put the OBJs
 from before the deck (`git show 8198b6f9:target/aces/models/aircraft/nieuport-11/nieuport-11.obj`, and `tail.obj`) in place for that one
 step, restore the current ones, then `mend_skin.py`, `acdetail.py classes`, `acdetail.py build ... texture`, `acbleed.py`.
@@ -42,5 +42,5 @@ Jay gave no word of his own on this aircraft.
 
 **Outside the repository:** the rebuild reads nothing from elsewhere but
 the venv `~/Coding/quetoo/src/tools/.venv/bin/python3`;
-`finishes.py` imports `scripts/aces/aircraft/aeg-g4/metals.py` (in the repository, another aircraft's).
+`finishes.py` imports `scripts/aces/acpainters.py` (in the repository, shared).
 Photographs, looked at only: `~/Coding/aces-sources/photos/nieuport-11/` with `sources.md`.

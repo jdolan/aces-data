@@ -35,7 +35,7 @@
   wheel covers, rust-brown stubs, pale radiator. Observer's seat origin x 0.70622 in `aircraft.json`.
 - **Outside the repository:** `~/Coding/aces-sources/albatros-b2-up/texture.png` (the upscaled sheet, read by
   `crosses.py`), `interior-orig.jpg` and `panel-orig.jpg` there (read by `interior.py`); Python at
-  `~/Coding/quetoo/src/tools/.venv/bin/python3`. `nose.py` imports `scripts/aces/aircraft/aeg-g4/metals.py`.
+  `~/Coding/quetoo/src/tools/.venv/bin/python3`. `nose.py` imports `scripts/aces/acpainters.py`.
 
 # Handover: albatros-b2 (paused 24 Dec by the Orchestrator)
 

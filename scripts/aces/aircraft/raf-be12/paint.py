@@ -25,10 +25,10 @@ from PIL import Image
 from scipy import ndimage
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-spec = importlib.util.spec_from_file_location('aeg_metals', os.path.join(HERE, '..', 'aeg-g4', 'metals.py'))
-aeg = importlib.util.module_from_spec(spec)
-spec.loader.exec_module(aeg)
-aeg.M = 'aircraft/raf-be12/'
+spec = importlib.util.spec_from_file_location('acpainters', os.path.join(HERE, '..', '..', 'acpainters.py'))
+painters = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(painters)
+painters.M = 'aircraft/raf-be12/'
 ROOT = os.path.normpath(os.path.join(HERE, '..', '..', '..', '..'))
 UP = os.path.join(os.path.expanduser(os.environ.get('ACES_SOURCES', '~/Coding/aces-sources')), 'raf-be12', 'up')
 OUT = os.path.join(os.environ.get('ACES_OUT', os.path.join(ROOT, 'build', 'aircraft')), 'raf-be12.paint')
@@ -49,11 +49,11 @@ KEPT = 0.12                             # how much of the fabric's own light and
 def facing(skin, size):
     """Which way each texel of a skin faces on the model: 1 up, 2 down, 0 to a side, from the shipped OBJs' faces
     (their winding gives one sign or the other: only that the two differ matters here)."""
-    faces = [f for path in sorted(glob.glob(os.path.join(MODEL, '*.obj'))) for f in aeg.faces_of(path, skin)]
+    faces = [f for path in sorted(glob.glob(os.path.join(MODEL, '*.obj'))) for f in painters.faces_of(path, skin)]
     # the walls about the wings' edges, which finishes.py lays over a plain stretch of fabric, go first: where one
     # shares texels with the surface, the surface's way is the texel's
-    faces.sort(key=lambda f: abs(aeg.facing(f[0])[1]) > 0.5)
-    place, normal = aeg.raster(size, [uv % 1 for _, uv in faces], [p for p, _ in faces])
+    faces.sort(key=lambda f: abs(painters.facing(f[0])[1]) > 0.5)
+    place, normal = painters.raster(size, [uv % 1 for _, uv in faces], [p for p, _ in faces])
     return np.where(normal[..., 1] > 0.3, 1, np.where(normal[..., 1] < -0.3, 2, 0)), place
 
 

@@ -54,4 +54,4 @@ acdetail's own. aircraft.json was never touched.
 **Outside the repository:** ~/Coding/aces-sources/raf-be12/ (the source model, and `up/be12_fuse.png`, `up/be12_wings.png`,
 `up/cockpit_1.png`, `up/cockpit_2.png`, `up/Lewis3.png`: the upscaled sheets that finishes.py, paint.py and the recipe
 read); ~/Coding/aces-sources/photos/raf-be12/ (22 photographs and sources.md: look only); the audit,
-~/Coding/aces-data-polish/scripts/aces/acaudit.py; scripts/aces/aircraft/aeg-g4/metals.py, imported by both scripts.
+~/Coding/aces-data-polish/scripts/aces/acaudit.py; scripts/aces/acpainters.py, imported by both scripts.

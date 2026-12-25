@@ -29,15 +29,15 @@ sys.path[:0] = [SCRIPTS]
 import rewood
 from acmaps import noise, write_material
 
-spec = importlib.util.spec_from_file_location('aeg_metals', os.path.join(SCRIPTS, 'aircraft', 'aeg-g4', 'metals.py'))
-aeg = importlib.util.module_from_spec(spec)
-spec.loader.exec_module(aeg)
+spec = importlib.util.spec_from_file_location('acpainters', os.path.join(SCRIPTS, 'acpainters.py'))
+painters = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(painters)
 
 ROOT = os.path.normpath(os.path.join(SCRIPTS, '..', '..'))
 FOLDER = os.path.join(ROOT, 'target', 'aces', 'models', 'aircraft', 'albatros-b2')
 PATH = os.path.join(FOLDER, 'albatros-b2.obj')
 M = 'aircraft/albatros-b2/'
-aeg.FOLDER, aeg.M = FOLDER, M
+painters.FOLDER, painters.M = FOLDER, M
 X, UP, ACROSS = 0, 1, 2
 SIZE = 2048
 AFT, LENGTH = 1.15, 2.65            # the panels' aft end and the length that half the sheet's width holds
@@ -60,7 +60,7 @@ def panel(p):
 def lay(p):
     """A face's place in the sheet: unrolled about the axis in its left half, or flat, seen from ahead in the lower
     right quarter and from astern in the upper right."""
-    n = aeg.facing(p)
+    n = painters.facing(p)
     if abs(n[X]) > 0.7:
         u = 0.5 + (p[:, ACROSS] + REACH) / (2 * REACH) * 0.5
         v = (p[:, UP] - AXIS + REACH) / (2 * REACH) * 0.5 + (0.5 if n[X] > 0 else 0.0)
@@ -116,14 +116,14 @@ def paint():
     """The nose's picture, from where each texel is on the model."""
     uvs, places = [], []
     # the inner faces first (the engine's bed, under the sheet, unrolls onto the same texels), so that the outer win
-    faces = sorted(aeg.faces_of(PATH, 'nose'), key=lambda f: np.hypot(f[0][:, UP] - AXIS, f[0][:, ACROSS]).mean())
+    faces = sorted(painters.faces_of(PATH, 'nose'), key=lambda f: np.hypot(f[0][:, UP] - AXIS, f[0][:, ACROSS]).mean())
     for p, uv in faces:
         uvs.append(uv)
         places.append(p)
         if uv[:, 0].max() < 0.5 and uv[:, 1].max() > 1:         # across the sheet's seam: at its foot too
             uvs.append(uv - (0, 1))
             places.append(p)
-    pos, nrm = aeg.raster(SIZE, uvs, places)
+    pos, nrm = painters.raster(SIZE, uvs, places)
     x, y, z = pos[..., X], pos[..., UP], pos[..., ACROSS]
     side = np.abs(z) > 0.2                                      # a texel of the nose's sides: by place, the nose is round
     flat = np.abs(nrm[..., X]) > 0.7

@@ -17,7 +17,7 @@ wheels' covers from one mottled picture.
 - the engine's cylinders: the shared black enamel; its exhaust pipes: exhaust, burnt steel, plain and dull;
 - the fuel line: the shared copper; the Lewis guns' stand: gun steel;
 - the tyres: the shared rubber; the wheels' covers: cover, doped linen in the fuselage's khaki;
-- the propeller: propeller, a picture from where each texel is on the blade (aircraft/aeg-g4/metals.py).
+- the propeller: propeller, a picture from where each texel is on the blade, painted here.
 
     finishes.py [--survey]
 
@@ -37,9 +37,9 @@ from acmaps import noise, write_material
 from PIL import Image
 from scipy import ndimage
 
-spec = importlib.util.spec_from_file_location('aeg_metals', os.path.join(SCRIPTS, 'aircraft', 'aeg-g4', 'metals.py'))
-aeg = importlib.util.module_from_spec(spec)
-spec.loader.exec_module(aeg)
+spec = importlib.util.spec_from_file_location('acpainters', os.path.join(SCRIPTS, 'acpainters.py'))
+painters = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(painters)
 
 FOLDER = os.path.normpath(os.path.join(SCRIPTS, '..', '..', 'target', 'aces', 'models', 'aircraft', 'raf-be12'))
 SHEETS = os.path.join(os.path.expanduser(os.environ.get('ACES_SOURCES', '~/Coding/aces-sources')), 'raf-be12', 'up')
@@ -54,7 +54,7 @@ GREY = (60.0, 64.0, 66.0)                       # the cowl's paint
 # picture is that part alone.
 CROP = (0.5, 0.625)
 M = 'aircraft/raf-be12/'
-aeg.FOLDER, aeg.M = FOLDER, M                   # its propeller's picture, written here
+painters.FOLDER, painters.M = FOLDER, M                   # its propeller's picture, written here
 FUSE, WINGS = M + 'be12_fuse', M + 'be12_wings'
 X, UP, ACROSS = 0, 1, 2                         # an OBJ's axes: toward the nose, up, toward a wing
 CAST, BLUED, COPPER = 'materials/casting', 'materials/gunsteel', 'materials/copper'
@@ -122,7 +122,7 @@ def edge(p, uv):
     """Whether a face of the wings' fabric is one of the walls about a panel's edge (a leading or trailing edge's
     thickness, a tip's rim) that the source lays on a sliver of its sheet, stretched past 3 to 1 or on no texels at
     all: in the game they are barcodes of whatever the sliver crosses."""
-    if abs(aeg.facing(p)[UP]) > 0.5:
+    if abs(painters.facing(p)[UP]) > 0.5:
         return False
     t = np.array([uv[1] - uv[0], uv[2] - uv[0]]).T
     if abs(np.linalg.det(t)) < 1e-10:
@@ -139,7 +139,7 @@ def lay_edge(places):
         i = int(np.argmax([np.linalg.norm(p[i] - p[(i + 1) % 3]) for i in range(3)]))
         a = p[(i + 1) % 3] - p[i]
         a = a / max(np.linalg.norm(a), 1e-12)
-        n = aeg.facing(p)
+        n = painters.facing(p)
         b = np.cross(n, a)
         q = np.array([[np.dot(c - p.mean(0), a), np.dot(c - p.mean(0), b)] for c in p]) * PLAIN_SCALE
         # where along the plain stretch: by the face's own place along the span, so that neighbours differ
@@ -155,7 +155,7 @@ def lay_panels(uvs):
 
 
 def lay_cowl(places):
-    return [('cowl', aeg.box(p, (SHEET, SHEET))) for p in places]
+    return [('cowl', painters.box(p, (SHEET, SHEET))) for p in places]
 
 
 def lay_engine(places):
@@ -163,13 +163,13 @@ def lay_engine(places):
     shared black enamel, as the R.A.F. 4a's iron cylinders were (the shared engine metal's rust reads as camouflage on
     so plain a block, and the casting as concrete); the exhaust pipe along each side of the fuselage, and its stubs, on burnt steel."""
     out = [None] * len(places)
-    for part in aeg.pieces(places):
+    for part in painters.pieces(places):
         some = [places[i] for i in part]
         size = np.ptp(np.concatenate(some), axis=0)
         if size[X] > 1.0 or len(part) < 50:
-            laid = aeg.lay_tile(some, M + 'exhaust', SHEET)
+            laid = painters.lay_tile(some, M + 'exhaust', SHEET)
         else:
-            laid = aeg.lay_tile(some, ENAMEL)
+            laid = painters.lay_tile(some, ENAMEL)
         for i, one in zip(part, laid):
             out[i] = (one[0].replace(M, ''), one[1])
     return out
@@ -179,13 +179,13 @@ def lay_wheels(places):
     """The wheels' file: each wheel's cover, within COVER of its axle, flat across the wheel on doped linen; its tyre
     on rubber; whatever is small, the axle's ends and the hubs, on the casting."""
     out = [None] * len(places)
-    for part in aeg.pieces(places):
+    for part in painters.pieces(places):
         some = [places[i] for i in part]
         points = np.concatenate(some)
         middle = (points.min(0) + points.max(0)) / 2
         size = np.ptp(points, axis=0)
         if min(size[X], size[UP]) < 0.5:
-            for i, laid in zip(part, aeg.lay_tile(some, CAST)):
+            for i, laid in zip(part, painters.lay_tile(some, CAST)):
                 out[i] = laid
             continue
         tyre = []
@@ -195,7 +195,7 @@ def lay_wheels(places):
                 out[i] = ('cover', [((q[X] - middle[X]) / 0.6 + 0.5, (q[UP] - middle[UP]) / 0.6 + 0.5) for q in p])
             else:
                 tyre.append(i)
-        for i, laid in zip(tyre, aeg.lay_tile([places[i] for i in tyre], RUBBER)):
+        for i, laid in zip(tyre, painters.lay_tile([places[i] for i in tyre], RUBBER)):
             out[i] = laid
     return out
 
@@ -210,9 +210,9 @@ def lay_propeller(uvs):
 LAY = {
     'edge': lay_edge,
     'cowl': lay_cowl, 'engine': lay_engine, 'wheels': lay_wheels,
-    'wood': lambda q: aeg.lay_tile(q, SPRUCE), 'wires': lambda q: aeg.lay_tile(q, BLUED),
-    'cast': lambda q: aeg.lay_tile(q, CAST), 'blued': lambda q: aeg.lay_tile(q, BLUED),
-    'copper': lambda q: aeg.lay_tile(q, COPPER),
+    'wood': lambda q: painters.lay_tile(q, SPRUCE), 'wires': lambda q: painters.lay_tile(q, BLUED),
+    'cast': lambda q: painters.lay_tile(q, CAST), 'blued': lambda q: painters.lay_tile(q, BLUED),
+    'copper': lambda q: painters.lay_tile(q, COPPER),
 }
 
 
@@ -240,10 +240,10 @@ def propeller(paths):
     change of plies or grain reaches it: a dark red-brown varnished mahogany, its plies close in tone, as the B.E.2e
     replicas' (be2e-replica-a2943-a)."""
     size = 2048
-    faces = [f for path in paths for f in aeg.faces_of(path, 'propeller')]
+    faces = [f for path in paths for f in painters.faces_of(path, 'propeller')]
     if not faces:
         return
-    pos, nrm = aeg.raster(size, [uv for _, uv in faces], [p for p, _ in faces])
+    pos, nrm = painters.raster(size, [uv for _, uv in faces], [p for p, _ in faces])
     flat = np.concatenate([p for p, _ in faces])[:, (UP, ACROSS)]
     blade = np.linalg.svd(flat - flat.mean(0), full_matrices=False)[2][0]      # the blades' line, in the disc
     along = pos[..., UP] * blade[0] + pos[..., ACROSS] * blade[1]
@@ -280,7 +280,7 @@ def propeller(paths):
         nut = plate & (d < 1)
         colour[plate & (d >= 1) & (d < 1.4)] *= 0.55
         colour[nut] = (64.0, 63.0, 60.0)
-        height[nut] = 3 * (0.4 + aeg.bump(d[nut]))
+        height[nut] = 3 * (0.4 + painters.bump(d[nut]))
     bore = plate & (radius < 0.028)
     colour[bore] = (24.0, 24.0, 25.0)
     shine[bore] = 40
@@ -345,7 +345,7 @@ def move(path, found, skin, survey):
                 what = 'wheels'
             elif parts == {'fuselage'} and p[:, X].mean() > 1.3 and metal(skin, uv):
                 what = 'panels' if (uv[:, 0] % 1).max() < CROP[0] and (uv[:, 1] % 1).min() > 1 - CROP[1] else 'cowl'
-            elif parts == {'fuselage'} and p[:, X].mean() > NOSE and abs(aeg.facing(p)[X]) < 0.7:
+            elif parts == {'fuselage'} and p[:, X].mean() > NOSE and abs(painters.facing(p)[X]) < 0.7:
                 what = 'cowl'
             if not what and material == WINGS and len(corners) == 3 and edge(p, uv):
                 what = 'edge'
@@ -356,7 +356,7 @@ def move(path, found, skin, survey):
     if survey:
         for what, faces in sorted(kinds.items()):
             places = [f[2] for f in faces]
-            for part in aeg.pieces(places):
+            for part in painters.pieces(places):
                 points = np.concatenate([places[i] for i in part])
                 print('%-18s %-10s %5d faces  %s  %s' % (os.path.basename(path), what, len(part),
                                                          np.round(points.min(0), 2), np.round(points.max(0), 2)))

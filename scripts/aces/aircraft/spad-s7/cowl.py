@@ -28,14 +28,14 @@ sys.path[:0] = [SCRIPTS]
 import rewood
 from acmaps import noise, write_material
 
-spec = importlib.util.spec_from_file_location('aeg_metals', os.path.join(SCRIPTS, 'aircraft', 'aeg-g4', 'metals.py'))
-aeg = importlib.util.module_from_spec(spec)
-spec.loader.exec_module(aeg)
+spec = importlib.util.spec_from_file_location('acpainters', os.path.join(SCRIPTS, 'acpainters.py'))
+painters = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(painters)
 
 ROOT = os.path.normpath(os.path.join(SCRIPTS, '..', '..'))
 FOLDER = os.path.join(ROOT, 'target', 'aces', 'models', 'aircraft', 'spad-s7')
 M = 'aircraft/spad-s7/'
-aeg.FOLDER, aeg.M = FOLDER, M
+painters.FOLDER, painters.M = FOLDER, M
 PLAIN = os.path.join(ROOT, 'build', 'aircraft', 'spad-s7', 'texture_plain.png')     # plain.py's
 X, UP, ACROSS = 0, 1, 2
 SIZE = 2048
@@ -55,7 +55,7 @@ PITCH, EDGE, RIVET, SEAM = 0.035, 0.012, 0.0035, 0.0012     # rivets: apart, fro
 def lay(p):
     """A face's place in the sheet: unrolled about the axis in its left half, or flat, seen from ahead in the lower
     right quarter and from astern in the upper right."""
-    n = aeg.facing(p)
+    n = painters.facing(p)
     if abs(n[X]) > 0.7:
         u = 0.5 + (p[:, ACROSS] + REACH) / (2 * REACH) * 0.5
         v = (p[:, UP] - AXIS + REACH) / (2 * REACH) * 0.5 + (0.5 if n[X] > 0 else 0.0)
@@ -83,7 +83,7 @@ def move(path, plain):
             at = vt[[int(c[1]) - 1 for c in corners]].mean(0) % 1
             colour = plain[int((1 - at[1]) * size) % size, int(at[0] * size) % size]
             hole = colour.max() < 45 and np.ptp(colour) < 6
-            face = hole and abs(aeg.facing(p)[X]) > 0.7 and p[:, X].min() > FRONT
+            face = hole and abs(painters.facing(p)[X]) > 0.7 and p[:, X].min() > FRONT
             new = [(q[ACROSS] / CORE[0], q[UP] / CORE[1]) for q in p] if face else [HOLE] * len(p) if hole else lay(p)
             for c, one in zip(corners, new):
                 fresh.append('vt %.5f %.5f' % tuple(one))
@@ -111,7 +111,7 @@ def near(d, width):
 
 def paint(paths):
     """The cowl's picture, from where each texel is on the model."""
-    faces = [f for path in paths for f in aeg.faces_of(path, 'cowl')]
+    faces = [f for path in paths for f in painters.faces_of(path, 'cowl')]
     faces = [(p, uv) for p, uv in faces if not np.allclose(uv, HOLE, atol=1e-3)]
     uvs, places = [], []
     for p, uv in faces:
@@ -120,7 +120,7 @@ def paint(paths):
         if uv[:, 0].max() < 0.5 and uv[:, 1].max() > 1:         # across the sheet's seam: at its foot too
             uvs.append(uv - (0, 1))
             places.append(p)
-    pos, nrm = aeg.raster(SIZE, uvs, places)
+    pos, nrm = painters.raster(SIZE, uvs, places)
     x, y, z = pos[..., X], pos[..., UP], pos[..., ACROSS]
     side = np.abs(nrm[..., ACROSS]) > np.abs(nrm[..., UP])     # a texel of the nose's sides, not its top or belly
     flat = np.abs(nrm[..., X]) > 0.7

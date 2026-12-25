@@ -26,7 +26,7 @@ from one flat black, the tyres from a sheet of tread that read as brickwork.
 
 A face's part is read from the swatch that its texture coordinates sample. Run with Python's -I, before acleather.py's
 block is touched (it stays last); needs numpy, scipy and Pillow. Run it again and only the textures are written.
-The laying functions are the AEG G.IV's (aircraft/aeg-g4/metals.py), imported as the Fokker E.III's script does.
+The laying functions are acpainters.py's, imported as the Fokker E.III's script does.
 """
 import collections, glob, importlib.util, os, sys
 import numpy as np
@@ -42,14 +42,14 @@ from PIL import Image
 from scipy import ndimage
 from scipy.spatial import cKDTree
 
-spec = importlib.util.spec_from_file_location('aeg_metals', os.path.join(SCRIPTS, 'aircraft', 'aeg-g4', 'metals.py'))
-aeg = importlib.util.module_from_spec(spec)
-spec.loader.exec_module(aeg)
+spec = importlib.util.spec_from_file_location('acpainters', os.path.join(SCRIPTS, 'acpainters.py'))
+painters = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(painters)
 
 FOLDER = os.path.normpath(os.path.join(SCRIPTS, '..', '..', 'target', 'aces', 'models', 'aircraft',
                                        'sopwith-triplane'))
 M = 'aircraft/sopwith-triplane/'
-aeg.FOLDER, aeg.M = FOLDER, M
+painters.FOLDER, painters.M = FOLDER, M
 CAST, BLUED, ENAMEL = 'materials/casting', 'materials/gunsteel', 'materials/enamel'
 RUBBER, IRON, SPRUCE = 'materials/rubber', 'materials/engine', 'woods/spruce'
 
@@ -103,7 +103,7 @@ def area(p):
 def lay_black(places, file):
     """What sampled the black swatch, by its pieces: the nose's metal, the fin, or black paint."""
     out = [None] * len(places)
-    for part in aeg.pieces(places):
+    for part in painters.pieces(places):
         size = sum(area(places[i]) for i in part)
         for i in part:
             p = places[i]
@@ -113,19 +113,19 @@ def lay_black(places, file):
                 to = 'fin'
             else:
                 to = 'black'
-            out[i] = (to, aeg.box(p, (0.5, 0.5)))
+            out[i] = (to, painters.box(p, (0.5, 0.5)))
     return out
 
 
 LAY = {
-    'wires': lambda q: aeg.lay_tile(q, BLUED),
-    'struts': lambda q: aeg.lay_tile(q, SPRUCE),
-    'tyres': lambda q: aeg.lay_tile(q, RUBBER),
-    'covers': lambda q: [('covers', aeg.box(p, (0.5, 0.5))) for p in q],
-    'pad': lambda q: [('coaming', aeg.box(p, (0.25, 0.25))) for p in q],
-    'grey': lambda q: aeg.lay_tile(q, CAST),
-    'olive': lambda q: aeg.lay_tile(q, IRON),
-    'enamel': lambda q: aeg.lay_tile(q, ENAMEL),
+    'wires': lambda q: painters.lay_tile(q, BLUED),
+    'struts': lambda q: painters.lay_tile(q, SPRUCE),
+    'tyres': lambda q: painters.lay_tile(q, RUBBER),
+    'covers': lambda q: [('covers', painters.box(p, (0.5, 0.5))) for p in q],
+    'pad': lambda q: [('coaming', painters.box(p, (0.25, 0.25))) for p in q],
+    'grey': lambda q: painters.lay_tile(q, CAST),
+    'olive': lambda q: painters.lay_tile(q, IRON),
+    'enamel': lambda q: painters.lay_tile(q, ENAMEL),
 }
 
 
@@ -135,7 +135,7 @@ def rods(places):
     piece over 25 cm long, no more than 3 cm across and at least half as deep as it is wide: the ailerons' link rods are
     streamlined, 17 mm by 9, and a rib's strip is flat, 37 mm by 6."""
     found = []
-    for part in aeg.pieces(places):
+    for part in painters.pieces(places):
         c = np.concatenate([places[i] for i in part])
         q = c - c.mean(0)
         size = np.ptp(q @ np.linalg.svd(q, full_matrices=False)[2].T, axis=0)
@@ -224,13 +224,13 @@ def propeller(path):
     for file in glob.glob(os.path.join(FOLDER, 'propeller.*')) + glob.glob(os.path.join(FOLDER, 'propeller_*')):
         if not file.endswith('.obj'):
             os.remove(file)                                             # the old sheet
-    # The picture is painted here, with woods of this aircraft's own: the AEG's painter, which this once borrowed,
-    # changes with the AEG. Only its raster and its faces' reader are used, and airscrew is the material's name, as
+    # The picture is painted here, with woods of this aircraft's own: the shared painter, which this once borrowed,
+    # changes with its other callers. Only its raster and its faces' reader are used, and airscrew is the material's name, as
     # an installed copy's propeller.png would be found before a propeller.jpg.
     size = 2048
-    faces = aeg.faces_of(path, 'airscrew')
+    faces = painters.faces_of(path, 'airscrew')
     y, x = (np.mgrid[0:size, 0:size] + 0.5) / size
-    nrm = aeg.raster(size, [uv for _, uv in faces], [q for q, _ in faces])[1]
+    nrm = painters.raster(size, [uv for _, uv in faces], [q for q, _ in faces])[1]
     # each texel's place, from the layout alone: its depth and its place along the blade, and for the grain its
     # depth again as its place across, so that the fibres run along the blade
     depth = low + (x - 0.03) / 0.5 * (high - low)
@@ -268,7 +268,7 @@ def propeller(path):
         nut = plate & (d < 1)
         colour[plate & (d >= 1) & (d < 1.4)] *= 0.55
         colour[nut] = (64.0, 63.0, 60.0)
-        height[nut] = 3 * (0.4 + aeg.bump(d[nut]))
+        height[nut] = 3 * (0.4 + painters.bump(d[nut]))
     bore = plate & (radius < 0.028)
     colour[bore] = (24.0, 24.0, 25.0)
     shine[bore] = 40

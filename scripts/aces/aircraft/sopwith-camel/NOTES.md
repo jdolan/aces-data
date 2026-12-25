@@ -53,5 +53,5 @@ F6314, NASM's B6291).
 
 **Outside the repository.** `~/Coding/aces-sources/` holds the source model the surfaces recipe reads (its FILES; textures
 `Liveries/camel_plan.png`, `Liveries/camel_side.png`, `Textures/*.rgb`). Photographs: `~/Coding/aces-sources/photos/sopwith-camel/` with sources.md (19 pictures, six machines).
-finishes.py and ply.py import `scripts/aces/aircraft/aeg-g4/metals.py` (in the repository); finishes.py wears
+finishes.py and ply.py import `scripts/aces/acpainters.py` (in the repository); finishes.py wears
 `woods/spruce`, `materials/rubber`, `materials/gunsteel`. Python: `~/Coding/quetoo/src/tools/.venv/bin/python3 -I -B`.

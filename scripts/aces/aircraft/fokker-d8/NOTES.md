@@ -32,4 +32,4 @@
 - **Outside the repository:** `$ACES_SOURCES/fokker-d8/fokker-d8.zip` (`~/Coding/aces-sources/fokker-d8/fokker-d8.zip`), which
   convert.py reads; photographs and their `sources.md` in `~/Coding/aces-sources/photos/fokker-d8/`; pictures in
   `~/Coding/aces-sources/pictures/fokker-d8-<commit>/ (08c40344 is before the polish)`. Inside the repository but not its own:
-  the Dr.I's built folder (cockpit), `aircraft/aeg-g4/metals.py` (propeller, skid), `acgunmetal.py`, `acborrow.py`.
+  the Dr.I's built folder (cockpit), `acpainters.py` (propeller, skid), `acgunmetal.py`, `acborrow.py`.
