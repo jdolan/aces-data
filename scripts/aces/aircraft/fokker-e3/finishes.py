@@ -59,6 +59,7 @@ TURNED = 0.5                                    # metres to one repeat of the co
 ROUND = 6 * TURNED / (2 * np.pi)                # the radius that it is wrapped at: six repeats about the nose
 # the cowl's finish: roughness, hardness, specularity. A dark base, a hard broad highlight, as the Camel's nose has.
 COWL = (0.5, 2.0, 2.5)
+TUBE = (124.0, 134.0, 120.0)                    # the tubes' grey-green, as the original 210/16's frame is painted
 COVER = 0.236                                   # a wheel's cover reaches this far from its axle; the tyre lies beyond
 # the linen's finish, as the skin's fabric is drawn: roughness, hardness, specularity
 LINEN = (1.0, 1.0, 1.5)
@@ -220,8 +221,8 @@ def cowl():
     lane = ndimage.gaussian_filter(np.asarray(bodies.resize((size, size), Image.BOX), float) / 128 - 1, 0.7,
                                    mode='wrap')                     # -0.11 to 0.11
     broad = noise((size, size), 80, 1917)
-    colour = np.array((168.0, 166.0, 159.0)) * (1 + 0.05 * t + 0.04 * lane + 0.02 * broad)[..., None]
-    shine = ndimage.gaussian_filter(np.clip(120 * (1 + 0.9 * t + 0.7 * lane + 0.04 * broad), 40, 250), 1.5, mode='wrap')
+    colour = np.array((150.0, 152.0, 154.0)) * (1 + 0.05 * t + 0.04 * lane + 0.02 * broad)[..., None]
+    shine = ndimage.gaussian_filter(np.clip(165 * (1 + 0.5 * t + 0.4 * lane + 0.04 * broad), 40, 250), 1.5, mode='wrap')
     write_material(FOLDER, M, 'cowl', colour, np.zeros((size, size)),      # no relief: a JPEG's 8 by 8 blocks show in a highlight this glossy
                   
                    np.dstack((shine, shine, shine * 1.02)), 200, COWL)
@@ -274,6 +275,39 @@ def floor():
     colour = np.array((58.0, 44.0, 32.0)) * tone[..., None]
     write_material(FOLDER, M, 'floor', colour, 0.10 * grain - 0.8 * gap, np.full((size, size, 3), 26.0), 70,
                    (1.0, 1.0, 1.25))
+
+
+def tubes(path):
+    """Moves the airframe's steel tubes, which lay on the shared casting and read near-black, to this aircraft's own
+    grey-green paint: every face of the casting behind the cowl's band. The engine's keep the casting."""
+    body, rest = rewood.read_obj(path)
+    v = np.array([[float(a) for a in l.split()[1:4]] for l in body if l.startswith('v ')])
+    moved, material = [], None
+    for k, line in enumerate(body):
+        if line.startswith('usemtl '):
+            material = line.split()[1]
+        elif line.startswith('f ') and material == CAST:
+            if v[[int(c.split('/')[0]) - 1 for c in line.split()[1:]], X].max() < BAND[0]:
+                moved.append(k)
+    if not moved:
+        return 0
+    gone = set(moved)
+    kept = [l for k, l in enumerate(body) if k not in gone]
+    kept = [l for i, l in enumerate(kept)
+            if not l.startswith('usemtl ') or (i + 1 < len(kept) and kept[i + 1].startswith('f '))]
+    while kept and not kept[-1]:
+        kept.pop()
+    open(path, 'w').write('\n'.join(kept + ['usemtl ' + M + 'tube'] + [body[k] for k in moved] + rest) + '\n')
+    return len(moved)
+
+
+def tube_paint():
+    """Fokker's grey-green on steel tube, satin, a little uneven and chipped dark at random."""
+    size = 256
+    broad, fine = noise((size, size), 30, 1921), noise((size, size), 1.0, 1922)
+    chips = np.clip(noise((size, size), 2.5, 1923) - 2.2, 0, 1)[..., None]
+    colour = np.array(TUBE) * (1 + 0.05 * broad + 0.02 * fine)[..., None] * (1 - chips) + 45.0 * chips
+    write_material(FOLDER, M, 'tube', colour, 0.05 * fine, np.full((size, size, 3), 70.0), 110, (0.6, 1.5, 1.5))
 
 
 def lining():
@@ -490,8 +524,10 @@ def main():
         total.update(move(path, at))
     total['gun'] = gun(os.path.join(FOLDER, 'fokker-e3.obj'))
     total['band'] = band(os.path.join(FOLDER, 'fokker-e3.obj'))
+    total['tube'] = sum(tubes(path) for path in paths if 'propeller' not in os.path.basename(path))
     total = +total
     band_picture()
+    tube_paint()
     cowl()
     linen()
     lining()

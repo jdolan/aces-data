@@ -70,7 +70,7 @@ MATERIALS = [
     (r'texture', dict(hardness=2.0, specularity=1.5)),
     (r'interior|panel|compass', dict(hardness=2.0, specularity=1.5)),
     # written whole by aircraft/fokker-e3/finishes.py, with their finishes: left as they are
-    (r'cowl|band|linen|lining|floor|propeller|gunsteel', {}),
+    (r'cowl|band|linen|lining|floor|propeller|gunsteel|tube', {}),
     # the dials' faces and the glass are flat: a roughness of 0, which a rebuild must not raise
     (r'alt|asi|tach|turn', dict(hardness=2.0, specularity=2.0, roughness=0.0)),
     (r'.*glass.*', dict(hardness=3.0, specularity=6.0, roughness=0.0)),
