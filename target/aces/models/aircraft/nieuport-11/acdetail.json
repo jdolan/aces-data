@@ -19,21 +19,21 @@
    "wood": 0.0065
   },
   "default": {
-   "gloss_median": 14.5,
-   "spec_mean": 0.11
+   "gloss_median": 15.2,
+   "spec_mean": 0.116
   },
   "navarre": {
-   "gloss_median": 14.5,
-   "spec_mean": 0.11
+   "gloss_median": 15.2,
+   "spec_mean": 0.116
   },
   "redair": {
-   "gloss_median": 14.5,
-   "spec_mean": 0.11
+   "gloss_median": 15.2,
+   "spec_mean": 0.116
   },
   "rose": {
-   "gloss_median": 14.5,
-   "spec_mean": 0.11
+   "gloss_median": 15.2,
+   "spec_mean": 0.116
   },
-  "specularity": 3.25
+  "specularity": 2.75
  }
 }

@@ -13,7 +13,10 @@ even: each colour of it is calmed to its own local tone, a quarter of the streak
 fuselage (baguette) are a varnished orange, which showed as a bright line down each side: a dull brown.
 And the roundels are soft at their rings' edges and a pure red and blue: each is drawn again where it was, its rings
 measured from the source, with clean edges and the colours of French paint. And the cockpit's timber, an orange with
-a figure a hand wide, which read as swirls on its walls: a pale dull spruce, a third of the figure left.
+a figure a hand wide, which read as swirls on its walls: a pale dull spruce, a third of the figure left, and the
+instrument board a dark walnut.
+And the rudder's lettering, N 131 and its weights, showed through every livery's own number as a ghost, in the paint
+and in the maps: it is painted out of the clean skin, and liveries/nieuport-11.py writes it on the default alone.
 
     mend_skin.py
 
@@ -50,8 +53,11 @@ STRIP, TRIM = (1898, 1138, 2024, 1224), (88, 72, 52)                            
 ROUNDELS = [(190, 928, 33, 70.5, 111), (1546, 928, 33, 70.5, 111), (132, 1779, 14, 34, 52), (1364, 1779, 14, 34, 52)]
 TALL = 1.088
 FRENCH = ((38, 62, 138), (226, 223, 212), (188, 38, 34))                               # blue, white, red
+LETTERS = [(1855, 1306, 1939, 1541), (1841, 1576, 1925, 1811)]                         # the rudder's white bands
 INTERIOR = os.path.join(os.path.dirname(SKIN), 'interior.jpg')
-SPRUCE, FIGURE = (132, 108, 74), 0.33
+PANEL = os.path.join(os.path.dirname(SKIN), '..', '..', '..', '..', 'target', 'aces', 'models', 'aircraft',
+                     'nieuport-11', 'panel.jpg')        # the instrument board's sheet, which no build remakes
+SPRUCE, WALNUT, FIGURE = (132, 108, 74), (84, 60, 40), 0.33
 
 WHEEL = (1923, 386)
 COVER, HUB = 99.0, 15.0             # the cover's radius and the hub's
@@ -145,9 +151,26 @@ def roundels(a):
         part[:] = part * (1 - k) + small[..., :3] / np.maximum(k, 1e-6) * k
 
 
-def timber():
-    """The cockpit's sheet: its two pieces of orange timber, the upper half, to a pale dull spruce."""
-    a = np.array(Image.open(INTERIOR).convert('RGB'), float)
+def unlettered(a):
+    """The rudder's white bands with their lettering painted out: each dark texel, and those about it, takes the
+    band's own white, clouded as the band is. Says whether there was any."""
+    found = False
+    for x0, y0, x1, y1 in LETTERS:
+        part = a[y0:y1, x0:x1]
+        ink = ndimage.binary_dilation(part.min(-1) < 170, iterations=3)
+        if ink.sum() < 150:
+            continue
+        white = np.median(part[~ink], axis=0)
+        cloud = ndimage.gaussian_filter(np.where(ink, white.mean(), part.mean(-1)), 8) / white.mean()
+        k = ndimage.gaussian_filter(ink.astype(float), 1.0)[..., None]
+        part[:] = part * (1 - k) + white[None, None] * cloud[..., None] * k
+        found = True
+    return found
+
+
+def timber(path, tone):
+    """A cockpit sheet's two pieces of orange timber, the upper half, to a dull wood of `tone`."""
+    a = np.array(Image.open(path).convert('RGB'), float)
     top = a[:512]
     wood = (top[..., 0] - top[..., 2] > 70) & (top[..., 2] < 140)
     wood[:130, :258] = False                                    # the sheet's two swatches of plain colour
@@ -155,10 +178,10 @@ def timber():
         return False
     light = top.mean(-1)
     figure = light / np.maximum(ndimage.gaussian_filter(light, 40), 1) - 1
-    new = np.array(SPRUCE, float)[None, None] * (1 + FIGURE * ndimage.gaussian_filter(figure, 1.0))[..., None]
+    new = np.array(tone, float)[None, None] * (1 + FIGURE * ndimage.gaussian_filter(figure, 1.0))[..., None]
     k = ndimage.gaussian_filter(wood.astype(float), 1.0)[..., None]
     a[:512] = top * (1 - k) + new * k
-    Image.fromarray(np.clip(a, 0, 255).round().astype(np.uint8)).save(INTERIOR, quality=95, subsampling=0)
+    Image.fromarray(np.clip(a, 0, 255).round().astype(np.uint8)).save(path, quality=95, subsampling=0)
     return True
 
 
@@ -168,7 +191,7 @@ def plate(a, box):
     w, h = x1 - x0, y1 - y0
     rng = np.random.default_rng(1916 + x0)
     grain = ndimage.gaussian_filter1d(rng.random((h, w)), 9, axis=1)
-    out = np.array((150, 151, 147), float)[None, None] * (0.9 + 0.35 * (grain - 0.5) + rng.random((h, w)) * 0.06)[..., None]
+    out = np.array((112, 114, 112), float)[None, None] * (0.97 + 0.2 * (grain - 0.5))[..., None]     # no speckle
     Y, X = np.mgrid[0:h, 0:w].astype(float)
 
     def shade(mask, k):
@@ -230,8 +253,12 @@ def main():
     if a[928, 190 + 90, 0] > 205:                               # the source's pure red
         roundels(a)
         changed.append('the roundels drawn again')
-    if timber():
+    if unlettered(a):
+        changed.append("the rudder's lettering painted out")
+    if timber(INTERIOR, SPRUCE):
         print('mended interior.jpg: the timber a dull spruce')
+    if timber(PANEL, WALNUT):
+        print('mended panel.jpg: the board a dark walnut')
     print('streaks %.2f' % streaked(a))
     if not changed:
         print('the skin is mended')

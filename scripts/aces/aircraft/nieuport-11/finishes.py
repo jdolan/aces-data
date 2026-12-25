@@ -6,8 +6,9 @@ tubes as camouflage, the tyres as the covers' paint, the Lewis as a flat cut-out
 
 - the cowling: cowl, a dull spun aluminium of this aircraft's own, wrapped about the engine's axis, with no relief
   (a turned slope from face to face flecks a metal's highlight); its inside and its fittings, the shared casting;
-- the cabane's and the undercarriage's tubes, the axle and the windscreen's frame: the shared casting, a dark grey
-  that takes the light as painted steel tube does;
+- the cabane's and the undercarriage's tubes, the axle, the fittings and the windscreen's frame: tube, a plain grey of
+  this aircraft's own, as the bare steel and aluminium tube of the Musee de l'Air's original is
+  (photos/nieuport-11: bourget-aerofossile-4.jpg); the shared casting read black on them in the game's light;
 - the wires: the shared gun steel;
 - the tyres: the shared rubber, all the way round; the covers stay on the skin, where each livery paints them;
 - the tail skid: the shared spruce, its grain along it;
@@ -48,7 +49,8 @@ BRASS, IRON = 'materials/brass', 'materials/engine'
 SPUN = 0.5                                      # metres to one repeat of the cowl's aluminium
 ROUND = 6 * SPUN / (2 * np.pi)                  # the radius that it is wrapped at: six repeats about the nose
 # the cowl's finish: roughness, hardness, specularity
-COWL = (0.5, 1.75, 2.0)
+COWL = (0.5, 2.0, 2.0)
+TUBE = (0.5, 1.5, 1.5)
 AXLE = (2.145, -0.985)                          # the wheels' axle: toward the nose, up
 TYRE = 0.215                                    # the cover's rim is within this of the axle; the tyre lies beyond
 HUB = 0.09                                      # the hub's cap, within this of the axle
@@ -152,6 +154,29 @@ def lay_engine(places, uvs):
     return out
 
 
+def retube(paths):
+    """The airframe's parts that an earlier run laid on the shared casting: to tube, laid as they are. The engine's
+    file keeps the casting."""
+    moved = 0
+    for path in paths:
+        if os.path.basename(path) == 'propeller-hub.obj':
+            continue
+        text = open(path).read()
+        if 'usemtl ' + CAST + '\n' in text:
+            open(path, 'w').write(text.replace('usemtl ' + CAST + '\n', 'usemtl ' + M + 'tube\n'))
+            moved += 1
+    return moved
+
+
+def tube():
+    """The tubes' grey, a small plain tile: no grain, which would run across some of them, and no relief."""
+    size = 128
+    broad = noise((size, size), 30, 1918)
+    colour = np.array((96.0, 99.0, 100.0)) * (1 + 0.03 * broad)[..., None]
+    shine = 44 * (1 + 0.04 * broad)
+    write_material(FOLDER, M, 'tube', colour, np.zeros((size, size)), np.dstack((shine, shine, shine)), 130, TUBE)
+
+
 def cowl():
     """The cowling's aluminium, a tile half a metre square that repeats: spun sheet gone dull, as the photographs of
     the Musee de l'Air's N 556 and of the replicas show it (photos/nieuport-11/sources.md): a soft grey with the
@@ -160,8 +185,8 @@ def cowl():
     size = 512
     spun = noise((size, size), (1.0, 60), 1916)                     # along u: round the cowl
     broad = noise((size, size), 60, 1917)
-    colour = np.array((48.0, 50.0, 51.0)) * (1 + 0.02 * spun + 0.035 * broad)[..., None]
-    shine = 48 * (1 + 0.05 * spun + 0.05 * broad)
+    colour = np.array((64.0, 66.0, 67.0)) * (1 + 0.02 * spun + 0.035 * broad)[..., None]
+    shine = 68 * (1 + 0.05 * spun + 0.05 * broad)
     write_material(FOLDER, M, 'cowl', colour, np.zeros((size, size)), np.dstack((shine, shine, shine)),
                    150 + 8 * broad, COWL)
 
@@ -213,7 +238,7 @@ def move(path, at):
     for what, faces in kinds.items():
         places, uvs = [f[2] for f in faces], [f[3] for f in faces]
         laid = {'cowl': lay_cowl,
-                'tubes': lambda q: aeg.lay_tile(q, CAST), 'wires': lambda q: aeg.lay_tile(q, BLUED),
+                'tubes': lambda q: [(M + 'tube', uv) for _, uv in aeg.lay_tile(q, CAST)], 'wires': lambda q: aeg.lay_tile(q, BLUED),
                 'tyre': lambda q: aeg.lay_tile(q, RUBBER), 'skid': lambda q: aeg.lay_tile(q, SPRUCE),
                 'gun': lambda q: [(BLUED, aeg.box(p, aeg.tile_of(BLUED))) for p in q],
                 'propeller': lambda q: lay_propeller(q, uvs), 'engine': lambda q: lay_engine(q, uvs)}[what](places)
@@ -238,6 +263,8 @@ def main():
     total = collections.Counter()
     for path in paths:
         total.update(move(path, at))
+    retube(paths)
+    tube()
     cowl()
     aeg.propeller([os.path.join(FOLDER, 'propeller.obj')])
     varnish()
