@@ -60,9 +60,10 @@ MATERIALS = [
     # the engine's, cowling's, wheels' and propeller's own, which aircraft/sopwith-strutter/metals.py writes whole,
     # last: the same values
     (r'cylinder', dict(roughness=1.0, hardness=1.5, specularity=2.0)),
-    (r'cowl', dict(roughness=0.5, hardness=1.5, specularity=2.0)),
+    (r'cowl', dict(roughness=0.5, hardness=1.25, specularity=2.0)),
+    (r'tyre', dict(roughness=1.0, hardness=0.6, specularity=1.0)),
     (r'cover|paint', dict(roughness=1.0, hardness=1.0, specularity=1.25)),
     (r'steel', dict(roughness=0.7, hardness=1.0, specularity=1.5)),
     (r'gunstock', dict(roughness=1.0, hardness=1.0, specularity=2.5)),
-    (r'propeller', dict(roughness=0.75, hardness=1.25, specularity=3.0)),
+    (r'propeller', dict(roughness=0.75, hardness=1.0, specularity=3.0)),
 ]

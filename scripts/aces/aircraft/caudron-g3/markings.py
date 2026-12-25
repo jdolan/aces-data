@@ -70,7 +70,7 @@ def rudders(name, size):
         if any(k in path.split('/')[-1] for k in RUDDERS):
             for tri in tris:
                 draw.polygon([((u % 1) * size, (1 - v % 1) * size) for u, v in tri], fill=255)
-    return ndimage.binary_dilation(np.asarray(image) > 0, iterations=4)     # and the script's edge beyond them
+    return ndimage.binary_dilation(np.asarray(image) > 0, iterations=4 * (size // 2048 or 1))     # and the script's edge beyond them
 
 
 def main():
@@ -88,11 +88,12 @@ def main():
     # the script: what is dark on the rudders takes the colour of the nearest texel above or below it that is not,
     # which is of its own stripe, since the stripes run up the chart
     on = rudders(name, skin.shape[0])
-    dark = ndimage.binary_dilation(on & (skin.max(2) < 110), iterations=4) & on
+    scale = skin.shape[0] // 2048 or 1              # the measures below are in texels of a 2048 skin
+    dark = ndimage.binary_dilation(on & (skin.max(2) < 110), iterations=4 * scale) & on
     if dark.any():
         _, (iy, ix) = ndimage.distance_transform_edt(dark | ~on, sampling=(1, 1000), return_indices=True)
         filled = skin[iy, ix]
-        soft = np.dstack([ndimage.gaussian_filter(filled[..., c], (3, 0.5)) for c in range(3)])
+        soft = np.dstack([ndimage.gaussian_filter(filled[..., c], (3 * scale, 0.5)) for c in range(3)])
         skin[dark] = soft[dark]
     Image.fromarray(np.clip(skin, 0, 255).round().astype(np.uint8)).save(path, quality=95)
     print('%s: %d cockades redrawn, %d texels of script painted out' % (name, len(rings), int(dark.sum())))

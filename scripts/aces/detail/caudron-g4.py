@@ -10,7 +10,8 @@ AIRCRAFT = 'caudron-g4'
 GRIME = 0.5
 
 globals().update(places(AIRCRAFT, rotary=True, oil=0.5))
-PATCHES = 7
+# No repair patches: one fell on a rudder's white stripe, where its pale edge read as a hatch.
+PATCHES = 0
 
 SKINS = {
     'texture': dict(classes=from_surfaces(*FG)),

@@ -1,5 +1,5 @@
 """The Fokker Dr.I: what each of its parts is made of, and how each looks. See acsurfaces.py."""
-from common import ridge
+from common import ridge, COAMING
 
 AIRCRAFT = 'fokker-dr1'
 
@@ -25,6 +25,8 @@ CLASSES = {
     'ribbed': dict(colour=(230, 60, 60), about='doped linen over ribs: wings, ailerons, axle wing, '
                    'tailplane, elevator, rudder; the source paint\'s own mottle raised as relief read as stucco, so little of it', detail=1.5, weave=0.025, tint_weave=0.02,
                    spec=0.18, grime=0.5),
+    # the rudder's island is small, and the weave lay on it a centimetre coarse
+    'rudder': dict(colour=(230, 120, 120), about='doped linen over the rudder; no weave', detail=1.5, spec=0.18, grime=0.5),
     'metal': dict(colour=(60, 140, 255), about='sheet metal: cowling, engine cover, skid plate, wing '
                   'mount, wheel covers; nearly flat, bright', detail=2.0, spec=0.55, grime=0.3),
     'strut': dict(colour=(60, 220, 220), about='painted struts, wooden and steel, which share texels; '
@@ -51,7 +53,8 @@ SKINS = {
         rules=[
             (r'/(twing|mwing|lwing|gwing)_(top|bottom)$', 'ribbed'),
             (r'/[lr]aileron_(top|bottom)$', 'ribbed'),
-            (r'/(hstab|rudder|left_elevator|right_elevator)$', 'ribbed'),
+            (r'/rudder$', 'rudder'),
+            (r'/(hstab|left_elevator|right_elevator)$', 'ribbed'),
             (r'/fuselage/hull$', 'fabric'),
             (r'/metal/(cowling(#\d+)?|engine_cover|engine_skitplate|wing_mount)$', 'metal'),
             (r'/disk_[lr][io]$', 'metal'),
@@ -88,7 +91,12 @@ UNIFORM = {'palette': 0.5, 'benzin': 0.6, 'spring': 0.7, 'dr1trans': 0.18}
 
 # Each .mat, by the first pattern its name matches: hardness and specularity, and the untinted
 # texture whose maps a tinted one shares.
+# The cockpit's padded rim, which wore the seat's red-brown leather and read pink in the sun: acleather.py gives it
+# the dark brown grain that the other aircraft's rims have.
+RIMS = [dict(name='cockpit', material='leather', box=((0.50, 0.40, -0.37), (1.20, 0.66, 0.37)))]
+
 MATERIALS = [
+    COAMING,
     # the wings' crosses: black that the sun greyed at the skin's hardness
     (r'dr1trans', dict(roughness=0.0, hardness=0.5, specularity=1.0)),
     (r'dr1(-[A-Za-z0-9_-]+)?', dict(hardness=2.0, specularity=1.5)),     # and its liveries'
