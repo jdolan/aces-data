@@ -45,6 +45,9 @@ o400.SKIN = SKIN                                 # the O/400's take() and lay_ty
 SPRUCE, GUNSTEEL, CASTING, RUBBER, RADIATOR = o400.SPRUCE, o400.GUNSTEEL, o400.CASTING, o400.RUBBER, o400.RADIATOR
 WINGS, HULL, TANK, PROPELLER = M + 'wings', M + 'hull', M + 'tank', M + 'propeller'
 TYRE, TRIM, BOSS = M + 'tyre', M + 'trim', M + 'boss'
+INTERIOR, PLY, LINING = M + 'interior', M + 'ply', M + 'lining'
+o400.TILE[PLY] = (1.0, 1.0)
+o400.TILE[LINING] = (0.5, 0.5)
 o400.TILE[TANK] = (1.0, 1.0)
 o400.TILE[TYRE] = (0.2, 0.2)
 o400.TILE[TRIM] = (1.0, 1.0)
@@ -282,6 +285,34 @@ def split(obj, at):
     return len(faces)
 
 
+def split_interior(obj):
+    """The cockpits' sheet was six plain swatches, at 40 texels a metre over the walls and floor. Each face goes to
+    what its swatch stood for: the frames to spruce, the walls and floor to plywood, its grain along the nacelle, the
+    rings, rails and fittings to gunsteel, and the cloth seen from inside to a plain lining."""
+    faces = obj.groups.get(INTERIOR, [])
+    if not faces:
+        return 0
+    obj.groups[INTERIOR] = []
+    rods = collections.defaultdict(list)
+    flat = collections.defaultdict(list)
+    for face in faces:
+        uv = np.mean([obj.t[c[1] - 1] for c in face], axis=0)
+        u, v = uv[0] % 1.0, (1 - uv[1]) % 1.0
+        if v < 0.5 and u < 0.25:
+            rods[SPRUCE].append(face)
+        elif (v < 0.5 and u >= 0.5) or (v >= 0.5 and u >= 0.5):
+            n = np.abs(facing(obj, face))
+            axes = ((2, 1), (0, 2), (0, 1))[int(np.argmax(n))]
+            flat[(PLY if v < 0.5 else LINING, axes)].append(face)
+        else:
+            rods[GUNSTEEL].append(face)
+    for material, taken in rods.items():
+        o400.lay_rods(obj, taken, material)
+    for (material, axes), taken in flat.items():
+        o400.lay_flat(obj, taken, material, axes)
+    return len(faces)
+
+
 def texel(xy):
     assert -2 <= xy[0] <= SIZE + 2 and -2 <= xy[1] <= SIZE + 2, xy
     return (round(float(xy[0]) / SIZE, 6), round(1 - float(xy[1]) / SIZE, 6))
@@ -294,7 +325,7 @@ def main():
         if path.endswith(('-gun.obj', '-post.obj')):
             continue
         obj = Obj(path)
-        moved = split(obj, at)
+        moved = split(obj, at) + split_interior(obj)
         obj.groups = collections.OrderedDict((k, v) for k, v in obj.groups.items() if v)
         obj.write()
         if moved:
@@ -308,6 +339,8 @@ def main():
     paint.tyre(FOLDER, M)
     paint.trim(FOLDER, M)
     paint.boss(FOLDER, M)
+    paint.ply(FOLDER, M)
+    paint.lining(FOLDER, M)
     print(('faces to their own materials: ' + ', '.join(said)) if said else 'every part wears its own')
 
 

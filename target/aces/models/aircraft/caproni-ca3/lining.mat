@@ -1,0 +1,8 @@
+{
+	diffusemap aircraft/caproni-ca3/lining
+	roughness 1
+	hardness 1
+	specularity 1
+	normalmap aircraft/caproni-ca3/lining_norm
+	specularmap aircraft/caproni-ca3/lining_spec
+}

@@ -208,3 +208,20 @@ def boss(folder, prefix):
     height += 2.5 * raised
     colour = colour * (1 + 0.25 * raised)[..., None]
     material(folder, prefix, 'boss', colour, height, shine, gloss, (1.0, 1.5, 2.0))
+
+
+def ply(folder, prefix):
+    """The cockpits' walls and floor: varnished plywood, a fine grain along u, a metre to the tile."""
+    n = 512
+    grain = noise((n, n), (1.0, 90), 1924).astype(np.float32)
+    broad = noise((n, n), (20, 120), 1925).astype(np.float32)
+    colour = np.array((112.0, 80.0, 48.0), np.float32)[None, None] * (1 + 0.05 * grain + 0.04 * broad)[..., None]
+    material(folder, prefix, 'ply', colour, 0.08 * grain, 22 * (1 + 0.04 * grain), 90, (1.0, 1.0, 2.0))
+
+
+def lining(folder, prefix):
+    """The cloth seen from inside a cockpit: the linen, unpainted on this face, dull, half a metre to the tile."""
+    n = 256
+    weave = noise((n, n), 1, 1926).astype(np.float32)
+    colour = 0.86 * LINEN[None, None] * (1 + 0.012 * weave)[..., None]
+    material(folder, prefix, 'lining', colour, 0.05 * weave, 12 + 0 * weave, 50, (1.0, 1.0, 1.0))
