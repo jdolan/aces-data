@@ -3,4 +3,6 @@
 	roughness 2.5
 	hardness 2
 	specularity 1.5
+	normalmap aircraft/caproni-ca3/panel_norm
+	specularmap aircraft/caproni-ca3/panel_spec
 }
