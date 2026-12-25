@@ -2,8 +2,8 @@
 """
 The Albatros D.I's tailplane, elevator, rudder and aileron edges: the faces that close a surface's edge have no
 width on the sheet, and lie along the very border of the surface's island, where the picture runs out into the
-sheet's ground: the edge showed as a bar code of light and dark streaks. Each such face's texture coordinates are
-drawn a few texels in from the border, toward the middle of its island, onto the surface's own paint.
+sheet's ground: the edge showed as a bar code of light and dark streaks. Each such face takes one point of the
+surface beside it, the middle of the nearest face of the surface's own, and so is one plain colour.
 
     edges.py
 
@@ -19,24 +19,8 @@ FOLDER = os.path.abspath(os.path.join(HERE, '..', '..', '..', '..', 'target', 'a
                                       'albatros-d1'))
 SKINS = ('aircraft/albatros-d1/albd2_w', 'aircraft/albatros-d1/albd2_f')
 FILES = ('tail.obj', 'elevator.obj', 'rudder.obj', 'aileron-left.obj', 'aileron-right.obj')
-MARK = '# edges.py: the edge faces\' texture coordinates are drawn in from their island\'s border'
-SIZE, INSET = 2048, 7           # the sheet's texels, and how many of them an edge is drawn in
-
-
-def islands(tris):
-    """Each triangle's island: triangles that share a texture coordinate, to a tenth of a texel."""
-    parent = {}
-
-    def find(a):
-        while parent.setdefault(a, a) != a:
-            parent[a] = parent[parent[a]]
-            a = parent[a]
-        return a
-    keys = [[tuple(np.round(uv * SIZE * 10).astype(int)) for uv in t] for t in tris]
-    for k in keys:
-        for a in k[1:]:
-            parent[find(a)] = find(k[0])
-    return [find(k[0]) for k in keys]
+MARK = '# edges.py: each edge face is one point of the surface beside it'
+SIZE = 2048                     # the sheet's texels
 
 
 def main():
@@ -65,21 +49,15 @@ def main():
             thin = (texels < 0.5 * area * 100 * 100) & (area > 1e-5)     # under half a texel a square centimetre
             if not thin.any() or thin.all():
                 continue
-            # the middle of each island of the surface's own faces
+            # each edge face takes one point of the surface beside it, the middle of the nearest face of the
+            # surface's own, and so is one plain colour: the surface's paint there
             wide = np.flatnonzero(~thin)
-            label = islands(uv[wide])
-            middle = {l: uv[wide][[x == l for x in label]].reshape(-1, 2).mean(0) for l in set(label)}
-            tree = cKDTree(uv[wide].reshape(-1, 2))
+            centre = uv[wide].mean(1)
+            tree = cKDTree(centre)
             for k in np.flatnonzero(thin):
                 i, cs = faces[k]
-                for c, at in zip(cs, uv[k]):
-                    near = tree.query(at)[1] // 3
-                    to = middle[label[near]] - at
-                    d = np.linalg.norm(to) * SIZE
-                    if d < 1e-6:
-                        continue
-                    new = at + to / d * min(INSET, d / 2)
-                    fresh.append('vt %.5f %.5f' % tuple(new))
+                fresh.append('vt %.5f %.5f' % tuple(centre[tree.query(uv[k].mean(0))[1]]))
+                for c in cs:
                     c[1] = str(len(vt) + len(fresh))
                 lines[i] = 'f ' + ' '.join('/'.join(c) for c in cs)
                 moved += 1
