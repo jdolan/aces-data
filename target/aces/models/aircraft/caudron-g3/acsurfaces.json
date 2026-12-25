@@ -116,7 +116,7 @@
     }
    },
    "diffuse": {
-    "source": "~/Coding/aces-sources/caudron-g3/dl/x/Caudron-G3/Models/texture.png",
+    "source": "~/Coding/aces-sources/caudron-g3-up/texture.png",
     "tint_spread": 0.0198
    },
    "source": "texture.png"
