@@ -1,0 +1,240 @@
+#!/usr/bin/env python3
+"""
+Gives the parts of the Albatros C.III that are neither plywood nor fabric materials of their own, in the shipped
+OBJs. Its conversion drew the wires, the undercarriage, the tail skid and the tyres from corners of the fuselage's
+skin, the interplane struts from the cockpit's sheet, and the exhaust, the airscrew and its boss from the engine's:
+the exhaust read salmon in the sun, the airscrew as a zebra, its boss's plate white.
+
+- the wires: the shared gun steel;
+- the interplane struts, the undercarriage's legs, the axle and the tail skid's frame: greygreen, the grey-green
+  paint of Albatros's steel tube, a small tile of this aircraft's own, as the D.Va's is;
+- the wheels' covers: the same paint, flat across each; the tyres: the shared rubber;
+- the tail skid: the shared spruce, its grain along it;
+- the exhaust: manifold, burnt steel, one even colour (a short tile with patches rings a thin pipe);
+- the radiator's pipe: the shared casting; the airscrew's boss and its plate: the shared gun steel;
+- the airscrew: propeller, a picture from where each texel is on the blade, its plies straight and close in colour
+  (aircraft/aeg-g4/metals.py paints it), in a lighter varnish.
+
+    finishes.py
+
+Which part a face is of is read from the source model, by the texture coordinates of its corners, and for the wheels,
+which acround.py made round, by its file. Run with Python's -I, after the conversion and before acsurfaces.py; needs
+numpy, scipy and Pillow, and the sources (ACES_SOURCES). Run it again and only the textures are written, the same.
+"""
+import collections, glob, importlib.util, os, sys
+import numpy as np
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+SCRIPTS = os.path.dirname(os.path.dirname(HERE))
+sys.path[:0] = [SCRIPTS, os.path.join(SCRIPTS, 'surfaces')]
+import acsurfaces, materials, rewood
+from acmaps import noise, write_material
+from PIL import Image
+
+spec = importlib.util.spec_from_file_location('aeg_metals', os.path.join(SCRIPTS, 'aircraft', 'aeg-g4', 'metals.py'))
+aeg = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(aeg)
+
+FOLDER = os.path.normpath(os.path.join(SCRIPTS, '..', '..', 'target', 'aces', 'models', 'aircraft', 'albatros-c3'))
+M = 'aircraft/albatros-c3/'
+aeg.FOLDER, aeg.M = FOLDER, M                   # its propeller's picture, written here
+X, UP, ACROSS = 0, 1, 2                         # an OBJ's axes: toward the nose, up, toward a wing
+SKIN, WOOD, ENGINE, BOSS = M + 'albatros_ciii_f', M + 'wood2', M + 'mercedes160', M + 'avici_1'
+SOURCES = {SKIN: 'albatros_ciii_F.png', WOOD: 'wood2.png', ENGINE: 'Mercedes160.png'}
+CAST, BLUED, RUBBER, SPRUCE = 'materials/casting', 'materials/gunsteel', 'materials/rubber', 'woods/spruce'
+PAINT, MANIFOLD = M + 'greygreen', M + 'manifold'
+RODS = {'LG-rigging', 'wingwires', 'tailskidstruts', 'WheelStruts', 'axle'}
+AXLE = (2.38, -1.23)                            # the wheels' axle: toward the nose, and up
+COVER = 0.32                                    # a wheel's cover reaches this far from the axle; the tyre lies beyond
+WIRE = 0.008                                    # a wire is thinner than this, in metres
+# The grey-green of Albatros's painted steel and its wheel covers, as the D.Va's (aircraft/albatros-d5/finishes.py)
+# and both surviving D.Vas have it; far darker than it looks, for the viewer's sun.
+GREYGREEN = (78.0, 88.0, 74.0)
+# each material of this aircraft's own: roughness, hardness, specularity. surfaces/albatros-c3.py holds the same.
+FINISH = {'greygreen': (1.0, 1.5, 3.0), 'manifold': (1.0, 1.0, 1.5), 'propeller': (0.75, 1.25, 3.0)}
+aeg.FINISH = dict(aeg.FINISH, **FINISH)
+
+
+def texel(u, v):
+    return int(round((u % 1) * 2048)), int(round((v % 1) * 2048))
+
+
+def parts_at():
+    """For each skin, the source's parts that have a corner at each of its texture coordinates, to a texel of 2048."""
+    recipe = acsurfaces.load_recipe(os.path.join(SCRIPTS, 'surfaces', 'albatros-c3.py'))
+    recipe.DROPS = [r'/propfast$']              # every part, those that this script has already taken too
+    out = {}
+    for material, source in SOURCES.items():
+        at = out[material] = collections.defaultdict(set)
+        for path, tris in acsurfaces.source_objects(recipe, source).items():
+            for tri in tris:
+                for u, v in tri:
+                    at[texel(u, v)].add(path.split('/')[-1])
+    return out
+
+
+def parts_of(at, uv):
+    """The parts that every corner of a face may belong to."""
+    found = []
+    for u, v in uv:
+        x, y = texel(u, v)
+        here = set()
+        for dx, dy in ((0, 0), (1, 0), (-1, 0), (0, 1), (0, -1)):
+            here |= at.get((x + dx, y + dy), set())
+        found.append(here)
+    return set.intersection(*found) if found else set()
+
+
+def kind(material, parts, p, file):
+    """What a face is, from its material, its source's parts and its file: None for what stays."""
+    if material == BOSS:
+        return 'boss'
+    if material == SKIN:
+        if file == 'wheels.obj' or parts & {'leftwheel', 'rightwheel'}:
+            return 'wheel'
+        if parts == {'tailskid'}:
+            return 'skid'
+        if parts and parts <= RODS:
+            return 'rods'
+    elif material == WOOD:
+        if parts & {'leftinterplanes', 'rightinterplanes'} and abs(p[:, ACROSS].mean()) > 1.5:
+            return 'struts'
+    elif material == ENGINE:
+        if file == 'propeller.obj':
+            return 'propeller'
+        if file == 'propeller-hub.obj':
+            return 'boss'
+        if 'exhaust' in parts:
+            return 'exhaust'
+        if 'radiatorpipe' in parts:
+            return 'pipe'
+    return None
+
+
+# ---- laying each kind
+
+def lay_rods(places):
+    """The wires on gun steel; the legs, the axle and the skid's frame on the paint."""
+    out = [None] * len(places)
+    for part in aeg.pieces(places):
+        some = [places[i] for i in part]
+        c = np.concatenate(some)
+        extent = np.ptp((c - c.mean(0)) @ np.linalg.svd(c - c.mean(0), full_matrices=False)[2].T, axis=0)
+        for i, laid in zip(part, aeg.lay_tile(some, BLUED if extent[1] < WIRE else PAINT)):
+            out[i] = laid
+    return out
+
+
+def lay_wheel(places):
+    """A wheel: its cover, within COVER of the axle, on the paint, flat across the wheel; its tyre on rubber."""
+    out, tyre = [None] * len(places), []
+    for i, p in enumerate(places):
+        if np.hypot(p[:, X] - AXLE[0], p[:, UP] - AXLE[1]).max() < COVER:
+            out[i] = (PAINT, [((q[X] - AXLE[0]) / 0.25, (q[UP] - AXLE[1]) / 0.25) for q in p])
+        else:
+            tyre.append(i)
+    for i, laid in zip(tyre, aeg.lay_tile([places[i] for i in tyre], RUBBER)):
+        out[i] = laid
+    return out
+
+
+def lay_propeller(places, uvs):
+    """The propeller keeps its texture coordinates, spread over a picture of its own."""
+    uv = np.concatenate(uvs)
+    low, span = uv.min(0), np.ptp(uv, axis=0)
+    return [(M + 'propeller', list(map(tuple, 0.02 + 0.96 * (one - low) / span))) for one in uvs]
+
+
+# ---- this aircraft's own materials
+
+def greygreen():
+    """The grey-green paint, a tile a quarter of a metre square: an even coat, faintly clouded, with a satin sheen and
+    no relief."""
+    size = 256
+    broad, soft = noise((size, size), 30, 1916), noise((size, size), 3.0, 1917)
+    tone = 1 + 0.05 * broad + 0.012 * soft
+    write_material(FOLDER, M, 'greygreen', np.array(GREYGREEN) * tone[..., None], np.zeros((size, size)),
+                   np.dstack((96 * (1 + 0.06 * broad),) * 3), 150, FINISH['greygreen'])
+
+
+def manifold():
+    """The exhaust's burnt steel, a tile: one even brown-black with a faint fine noise, dull."""
+    size = 256
+    fine, broad = noise((size, size), 1.5, 1918), noise((size, size), 40, 1919)
+    colour = np.array((46.0, 37.0, 31.0)) * (1 + 0.03 * fine + 0.04 * broad)[..., None]
+    write_material(FOLDER, M, 'manifold', colour, 0.10 * fine, np.dstack((40 * (1 + 0.05 * broad),) * 3), 70,
+                   FINISH['manifold'])
+
+
+def varnish():
+    """The propeller's wood, lighter: aeg.propeller() paints the AEG's dark walnut and ash. The boss's steel is
+    left."""
+    path = os.path.join(FOLDER, 'propeller.jpg')
+    a = np.asarray(Image.open(path).convert('RGB'), float)
+    wood = (a[..., 0] > 1.25 * a[..., 2])[..., None]
+    Image.fromarray(np.clip(np.where(wood, a * (2.6, 2.3, 1.9), a), 0, 255).astype(np.uint8)).save(path, quality=92)
+
+
+# ---- moving the faces
+
+def move(path, ats):
+    """Moves one file's faces to the materials that their kinds take; counts them by kind."""
+    body, rest = rewood.read_obj(path)
+    v = np.array([[float(a) for a in l.split()[1:4]] for l in body if l.startswith('v ')])
+    vt = np.array([[float(a) for a in l.split()[1:3]] for l in body if l.startswith('vt ')])
+    kinds, material, file = collections.defaultdict(list), None, os.path.basename(path)
+    for k, line in enumerate(body):
+        if line.startswith('usemtl '):
+            material = line.split()[1]
+        elif line.startswith('f ') and material in (SKIN, WOOD, ENGINE, BOSS):
+            corners = [c.split('/') for c in line.split()[1:]]
+            p = v[[int(c[0]) - 1 for c in corners]]
+            uv = vt[[int(c[1]) - 1 for c in corners]]
+            what = kind(material, parts_of(ats[material], uv) if material in ats else set(), p, file)
+            if what:
+                kinds[what].append((k, corners, p, uv))
+    if not kinds:
+        return {}
+    fresh, groups, gone = [], collections.defaultdict(list), set()
+    for what, faces in kinds.items():
+        places, uvs = [f[2] for f in faces], [f[3] for f in faces]
+        laid = {'rods': lay_rods, 'wheel': lay_wheel,
+                'struts': lambda q: aeg.lay_tile(q, PAINT),
+                'skid': lambda q: aeg.lay_tile(q, SPRUCE, 1.6),
+                'exhaust': lambda q: aeg.lay_tile(q, MANIFOLD),
+                'pipe': lambda q: aeg.lay_tile(q, CAST),
+                'boss': lambda q: aeg.lay_tile(q, BLUED),
+                'propeller': lambda q: lay_propeller(q, uvs)}[what](places)
+        for (k, corners, _, _), (target, uv) in zip(faces, laid):
+            for c, one in zip(corners, uv):
+                fresh.append('vt %.5f %.5f' % tuple(one))
+                c[1] = str(len(vt) + len(fresh))
+            groups[target].append('f ' + ' '.join('/'.join(c) for c in corners))
+            gone.add(k)
+    kept = [l for k, l in enumerate(body) if k not in gone]
+    kept = [l for i, l in enumerate(kept)                       # no group is left empty
+            if not (l.startswith('usemtl ') and materials.emptied(kept, i))]
+    while kept and not kept[-1]:
+        kept.pop()
+    rewood.write_obj(path, kept, rest, len(vt), fresh, {to: groups[to] for to in sorted(groups)})
+    return {what: len(faces) for what, faces in kinds.items()}
+
+
+def main():
+    paths = sorted(p for p in glob.glob(os.path.join(FOLDER, '*.obj'))
+                   if os.path.basename(p) not in ('observer-gun.obj', 'observer-post.obj'))
+    ats = parts_at()
+    total = collections.Counter()
+    for path in paths:
+        total.update(move(path, ats))
+    greygreen()
+    manifold()
+    aeg.propeller([os.path.join(FOLDER, 'propeller.obj')])
+    varnish()
+    for file in glob.glob(os.path.join(FOLDER, 'avici_1*')):            # the boss's plate's sheet, which nothing wears
+        os.remove(file)
+    print(', '.join('%d %s faces' % (n, what) for what, n in sorted(total.items())) or 'the parts have their materials')
+
+
+if __name__ == '__main__':
+    main()
