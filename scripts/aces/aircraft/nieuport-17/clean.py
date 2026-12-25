@@ -30,6 +30,8 @@ S = os.path.expanduser(os.environ.get('ACES_SOURCES', '~/Coding/aces-sources'))
 OUT = os.path.normpath(os.path.join(SCRIPTS, '..', '..', 'build', 'aircraft', 'nieuport-17'))
 DOPE = np.array((150.0, 152.0, 150.0))          # the aluminium dope; finishes.py's struts and legs wear the same
 KEEP = 0.6                                      # how much of the author's lines stays
+RIBS = 0.3                                      # and of the dark bands along the wings' ribs: the Fantasy of Flight's
+                                                # machine shows its ribs from above as faint lines, no more
 # Boxes are in texels of a skin 2048 square (left, top, right, bottom), as the liveries' are.
 # The fuselage's sides and its underside, the unused swatches beside it, and the rudder.
 HULL = [(0, 0, 2048, 540), (850, 540, 2048, 600), (0, 592, 2048, 1145), (0, 1145, 1132, 1615)]
@@ -48,7 +50,7 @@ def boxes(shape, rects):
     return m
 
 
-def plain(rgb, fabric, holes, seed):
+def plain(rgb, fabric, holes, seed, keep=KEEP):
     """The fabric's texels in the dope: the author's neutral lines kept, brown dirt and `holes` lost."""
     k = rgb.shape[0] / 2048
     lum = rgb @ np.array((0.2126, 0.7152, 0.0722))
@@ -60,7 +62,7 @@ def plain(rgb, fabric, holes, seed):
     brown = (rgb[..., 0] - rgb[..., 2]) / np.maximum(lum, 30)
     line = np.clip(1 - (ndimage.gaussian_filter(brown, 0.8 * k) - 0.035) / 0.05, 0.12, 1)
     cloud = noise(lum.shape, 110 * k, seed)
-    out = DOPE * (1 + 0.02 * cloud)[..., None] + (KEEP * line * detail)[..., None]
+    out = DOPE * (1 + 0.02 * cloud)[..., None] + (keep * line * detail)[..., None]
     return np.where(fabric[..., None], np.clip(out, 0, 255), rgb)
 
 
@@ -87,7 +89,7 @@ def main():
     fabric = boxes(shape, WINGS) & ~boxes(shape, [WOOD])
     sat = (rgb.max(-1) - rgb.min(-1)) / np.maximum(rgb.max(-1), 1)
     # the Italian green and red: their own mottle is no line of the airframe
-    out = plain(rgb, fabric, ndimage.binary_dilation(fabric & (sat > 0.45), iterations=3), 1917)
+    out = plain(rgb, fabric, ndimage.binary_dilation(fabric & (sat > 0.45), iterations=3), 1917, keep=RIBS)
     Image.fromarray(np.dstack((out, a[..., 3])).astype(np.uint8), 'RGBA').save(os.path.join(OUT, 'ALI.png'))
     print('plain skins in', OUT)
 

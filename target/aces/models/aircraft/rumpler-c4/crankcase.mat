@@ -1,0 +1,6 @@
+{
+	diffusemap aircraft/rumpler-c4/crankcase
+	roughness 1.25
+	hardness 1.25
+	specularity 2
+}

@@ -481,6 +481,14 @@ def assign(P, N, U, label, piece, spec):
     """Each face's role, and the parts: the control surfaces with the markings that lie on them, and their
     painted faces alone, from which their hinges are found. The markings are turned outward, and cut at
     the hinges, so the faces, their normals, UVs, labels and pieces are returned anew."""
+    # pieces that an aircraft leaves out, as a unit's markings (spec.REMOVE: tests of (colour, lo, hi, triangles))
+    remove = getattr(spec, 'REMOVE', ())
+    if remove:
+        gone = np.zeros(len(P), bool)
+        for at, lo, hi in pieces(P, piece):
+            if label[at[0]].startswith('#') and any(test(label[at[0]], lo, hi, len(at)) for test in remove):
+                gone[at] = True
+        P, N, U, label, piece = (a[~gone] for a in (P, N, U, label, piece))
     role, skins = surfaces(P, label, piece, spec)
 
     for at, lo, hi in pieces(P, piece):

@@ -39,9 +39,12 @@ SKINS = {
     # grime read as brown blotches a metre across, on every underside alike.
     'wings': dict(
         classes=['linen', ('aluminium', dict(rect=(0, 1836, 2048, 2048)))],
-        positional=False, streak='u', relief=0.5, scratches=0.5,
-        regions=[dict(rect=(0, 0, 2048, 458), up=1.0), dict(rect=(0, 458, 2048, 890), up=0.0, grime=0.4),
-                 dict(rect=(0, 890, 2048, 1392), up=1.0), dict(rect=(0, 1392, 2048, 1836), up=0.0, grime=0.4)]),
+        # the tops' grime and fade are light too: a face takes whatever part of its swatch, so a blot of either lies
+        # across a wing as a dark band a metre wide
+        positional=False, streak='u', relief=0.5, scratches=0.5, fade_amount=0.2,
+        regions=[dict(rect=(0, 0, 2048, 458), up=1.0, grime=0.3), dict(rect=(0, 458, 2048, 890), up=0.0, grime=0.4),
+                 dict(rect=(0, 890, 2048, 1392), up=1.0, grime=0.3),
+                 dict(rect=(0, 1392, 2048, 1836), up=0.0, grime=0.4)]),
     # The Vickers: its body's greys and black blued, its brass, grips, ammunition leather and
     # turned discs.
     'gun': dict(
@@ -51,6 +54,7 @@ SKINS = {
                  ('leather', dict(rect=(32, 1020, 1040, 1600))),
                  ('aluminium', dict(rect=(1060, 1020, 2020, 1600))),
                  ('steel', dict(select=grey(0.6, 0.8)))],
-        positional=False, blacken=1.0, scratches=1.2, machining=2.0),
+        positional=False, blacken=1.0, scratches=1.2, machining=2.0,
+        blued=(0.13, 0.135, 0.15)),         # lighter than the builder's: at its blue-black the gun showed no form
     'coaming': COAMING,
 }

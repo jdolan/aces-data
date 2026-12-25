@@ -17,7 +17,8 @@ def plain(cls):
 
 SKINS = {
     'wings': dict(classes=from_surfaces(), wear=0.45, scratches=0.35),
-    'fuselage': dict(classes=from_surfaces(metal='paint')),
+    # less wear: it follows each chart's border, which on the round nose cap lies across smooth plywood
+    'fuselage': dict(classes=from_surfaces(metal='paint'), wear=0.45),
     'tail': dict(classes=from_surfaces()),
     # steel tube in black paint, a hand's width across: chips and scratches a texel wide speckle it white
     'fittings': dict(classes=from_surfaces(strut='paint'), wear=0.0, scratches=0.0),

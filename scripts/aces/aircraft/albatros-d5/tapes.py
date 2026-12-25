@@ -53,6 +53,17 @@ def recut(rgb, box):
         part[:] = part * (1 - a) + np.clip(np.array(colour, np.float32) * shade[..., None], 0, 255) * a
 
 
+def runs(m):
+    """Of the texels in the tape's colour, those in a run along their row short enough to be a rib's tape, with
+    the nearest texel that is no tape to the left and to the right of each."""
+    h, w = m.shape
+    m = ndimage.binary_dilation(m, structure=np.ones((1, 7), bool))          # its blended edges too
+    cols = np.broadcast_to(np.arange(w), (h, w))
+    left = np.maximum.accumulate(np.where(~m, cols, -1), axis=1)             # the nearest texel that is no tape
+    right = np.minimum.accumulate(np.where(~m, cols, w)[:, ::-1], axis=1)[:, ::-1]
+    return m & (left >= 0) & (right < w) & (right - left - 1 <= WIDEST)
+
+
 def soften(rgb):
     h, w = rgb.shape[:2]
     m = np.linalg.norm(rgb - np.array(TAPE, np.float32), axis=-1) < NEAR
@@ -71,12 +82,17 @@ def soften(rgb):
     return out, int(run.sum())
 
 
-for side in ('left', 'right'):
-    src = os.path.join(UP, 'Albatros_DVa_%s_wings_remacri-4x.png' % side)
-    rgb = np.asarray(Image.open(src).convert('RGB'), np.float32)
-    out, n = soften(rgb)
-    for box in CROSSES[side]:
-        recut(out, box)
-    path = os.path.join(UP, 'Albatros_DVa_%s_wings_tapes_remacri-4x.png' % side)
-    Image.fromarray(np.round(out).astype(np.uint8), 'RGB').save(path)
-    print('%s: %d texels of tape softened' % (path, n))
+def main():
+    for side in ('left', 'right'):
+        src = os.path.join(UP, 'Albatros_DVa_%s_wings_remacri-4x.png' % side)
+        rgb = np.asarray(Image.open(src).convert('RGB'), np.float32)
+        out, n = soften(rgb)
+        for box in CROSSES[side]:
+            recut(out, box)
+        path = os.path.join(UP, 'Albatros_DVa_%s_wings_tapes_remacri-4x.png' % side)
+        Image.fromarray(np.round(out).astype(np.uint8), 'RGB').save(path)
+        print('%s: %d texels of tape softened' % (path, n))
+
+
+if __name__ == '__main__':
+    main()

@@ -34,11 +34,11 @@
   "classes": {
    "aluminium": 0.0012,
    "lacquer": 0.0084,
-   "linen": 0.5236,
+   "linen": 0.4973,
    "paint": 0.0017
   },
   "default": {
-   "gloss_median": 14.7,
+   "gloss_median": 14.6,
    "spec_mean": 0.109
   },
   "specularity": 3.25

@@ -2,7 +2,7 @@
  "albatros_ciii_f": {
   "c1359": {
    "gloss_median": 20.8,
-   "spec_mean": 0.113
+   "spec_mean": 0.112
   },
   "classes": {
    "linen": 0.0223,
@@ -12,7 +12,7 @@
   },
   "default": {
    "gloss_median": 20.8,
-   "spec_mean": 0.113
+   "spec_mean": 0.112
   },
   "specularity": 3.25
  },

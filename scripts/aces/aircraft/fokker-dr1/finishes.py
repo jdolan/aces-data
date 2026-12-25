@@ -12,7 +12,7 @@ moves nothing.
 
 Run with Python's -I; needs numpy, scipy and Pillow.
 """
-import os, sys
+import os, sys, sys
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
 import materials
@@ -32,6 +32,31 @@ def skids():
         if old + '\n' in text:
             open(path, 'w').write(text.replace(old + '\n', new + '\n'))
         print('%s: %d wing skids to plain wood' % (name, text.count(old + '\n')))
+
+
+def centre():
+    """The propeller and its hub are round about a point 2 mm off the axis that they turn about, and wobble: each
+    moves onto it, by the middle of the biggest circle that it is round in (pfalz-d3/finishes.py's centre_hub)."""
+    import numpy as np
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
+    import acaxes
+    for name in ('propeller.obj', 'propeller-hub.obj'):
+        path = os.path.join(FOLDER, name)
+        verts, faces = acaxes.read_obj(path)
+        rounds = [r for r in (acaxes.round_mesh(m[:, 1:3]) for m in acaxes.meshes(verts, faces)) if r]
+        c = max(rounds, key=lambda r: r[1])[0] if rounds else np.zeros(2)
+        if np.linalg.norm(c) < 0.0002:
+            print('%s: on its axis' % name)
+            continue
+        out = []
+        for line in open(path).read().split('\n'):
+            t = line.split()
+            if t and t[0] == 'v':
+                t[2], t[3] = '%.5f' % (float(t[2]) - c[1]), '%.5f' % (float(t[3]) - c[0])
+                line = ' '.join(t)
+            out.append(line)
+        open(path, 'w').write('\n'.join(out))
+        print('%s: moved %.1f mm onto its axis' % (name, 1000 * np.linalg.norm(c)))
 
 
 def under_crosses():
@@ -112,5 +137,6 @@ if __name__ == '__main__':
     for source, name in MOVES:
         materials.assign(AIRCRAFT, 'aircraft/%s/%s' % (AIRCRAFT, source), name)
     skids()
+    centre()
     under_crosses()
     tail_under()

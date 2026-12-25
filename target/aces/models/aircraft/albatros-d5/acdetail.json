@@ -12,39 +12,38 @@
  "fuselage": {
   "classes": {
    "lacquer": 0.015,
-   "linen": 0.1026,
+   "linen": 0.1027,
    "paint": 0.0209,
-   "wood": 0.3466
+   "wood": 0.3487
   },
   "default": {
-   "gloss_median": 18.1,
+   "gloss_median": 18.2,
    "spec_mean": 0.109
   },
   "kissenberth": {
-   "gloss_median": 18.1,
+   "gloss_median": 18.2,
    "spec_mean": 0.109
   },
   "richthofen": {
-   "gloss_median": 18.1,
+   "gloss_median": 18.2,
    "spec_mean": 0.109
   },
   "schleich": {
-   "gloss_median": 18.1,
+   "gloss_median": 18.2,
    "spec_mean": 0.109
   },
   "specularity": 3.25
  },
  "parts": {
   "classes": {
-   "blued": 0.0458,
-   "iron": 0.1839,
-   "linen": 0.7138,
-   "steel": 0.0008,
-   "wood": 0.0557
+   "iron": 0.1552,
+   "linen": 0.7872,
+   "steel": 0.0015,
+   "wood": 0.056
   },
   "default": {
-   "gloss_median": 16.0,
-   "spec_mean": 0.151
+   "gloss_median": 15.7,
+   "spec_mean": 0.136
   },
   "specularity": 2.75
  },
@@ -75,21 +74,19 @@
    "linen": 0.5325
   },
   "default": {
-   "gloss_median": 12.2,
-   "spec_mean": 0.09
+   "gloss_median": 12.1,
+   "spec_mean": 0.089
   },
   "specularity": 1.25
  },
  "wings_right": {
   "classes": {
-   "aluminium": 0.0174,
-   "linen": 0.6601,
-   "paint": 0.0058,
+   "linen": 0.6597,
    "steel": 0.0034
   },
   "default": {
-   "gloss_median": 12.3,
-   "spec_mean": 0.103
+   "gloss_median": 12.2,
+   "spec_mean": 0.091
   },
   "specularity": 2.5
  }

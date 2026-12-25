@@ -92,19 +92,19 @@
    "linen": 0.779
   },
   "default": {
-   "gloss_median": 15.6,
-   "spec_mean": 0.108
+   "gloss_median": 15.8,
+   "spec_mean": 0.109
   },
-  "specularity": 1.25
+  "specularity": 1.0
  },
  "wings": {
   "classes": {
    "linen": 0.6657
   },
   "default": {
-   "gloss_median": 15.6,
+   "gloss_median": 15.8,
    "spec_mean": 0.108
   },
-  "specularity": 2.0
+  "specularity": 1.0
  }
 }

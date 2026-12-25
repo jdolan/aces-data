@@ -28,12 +28,12 @@ PAINT = os.path.join(os.environ.get('ACES_OUT', os.path.join(os.path.dirname(os.
                                                              '..', 'build', 'aircraft')), 'raf-be12.paint')
 
 # The source's own relief on the linen is its painted mottle and its painted rib lines, which the engine drew as
-# stucco on the fuselage's sides and as corduroy on the wings: little of it is kept. The weave stays.
-CLASSES = dict(CLASSES, fabric=dict(CLASSES['fabric'], detail=1.5), ribbed=dict(CLASSES['ribbed'], detail=4.0))
+# stucco on the fuselage's sides and as corduroy on the wings: nearly none of it is kept. The weave stays.
+CLASSES = dict(CLASSES, fabric=dict(CLASSES['fabric'], detail=1.5), ribbed=dict(CLASSES['ribbed'], detail=1.5))
 
 SKINS = {
     'be12_fuse': dict(
-        source='be12_fuse.png', material='aircraft/raf-be12/be12_fuse', diffuse=UP + '/be12_fuse.png',
+        source='be12_fuse.png', material='aircraft/raf-be12/be12_fuse', diffuse=PAINT + '/be12_fuse.png',
         rewooded=True,
         rules=[(r'.', 'fabric')],
     ),
@@ -41,6 +41,17 @@ SKINS = {
         source='be12_wings.png', material='aircraft/raf-be12/be12_wings', diffuse=PAINT + '/be12_wings.png',
         rewooded=True,
         rules=[(r'.', 'ribbed')],
+        # The ribs: smooth ridges, one a rib, a third of a metre apart as the source paints them, from the panels'
+        # roots at 0.32 m. The photographs (~/Coding/aces-sources/photos/raf-be12: the B.E.2e replicas A2943 and
+        # A2767 in flight, the Norwegian B.E.2e, the R.E.8 F3556 from below) show single faint rib lines and smooth
+        # fabric between, above and below: the ridges are half the fleet's, which drew broad dark bands here. The fin and rudder take none: an
+        # upright surface shows a ridge four times as strongly, and the photographs' fins are smooth.
+        ribs=[
+            ridge(ROUGHNESS, scale=0.5, name='wings', objects=r'/([LR]-(up|low)(wing|aileron)|Upcenterwing)$', span='z',
+                  mirror=True, spacing=0.33, offset=0.32),
+            ridge(ROUGHNESS, scale=0.5, name='tailplane and elevators', objects=r'/(left|right)(stab|elevator)$', span='z',
+                  mirror=True, spacing=0.33, offset=0.0),
+        ],
     ),
     'cockpit_1': dict(
         source='cockpit_1.png', material='aircraft/raf-be12/cockpit_1', diffuse=PAINT + '/cockpit_1.png',
@@ -105,5 +116,5 @@ MATERIALS = [
     (r'palette', dict(hardness=3.0, specularity=2.0, roughness=0.0)),
     COAMING,
     # aircraft/raf-be12/finishes.py's own, which it writes whole: left as they are
-    (r'cowl|exhaust|cover|propeller', {}),
+    (r'cowl|panels|exhaust|cover|propeller', {}),
 ]
