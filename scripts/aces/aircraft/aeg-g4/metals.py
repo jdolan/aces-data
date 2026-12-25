@@ -10,7 +10,8 @@ webs under its bearings. The other castings and fittings take the shared casting
 steel, each a tile laid at its scale along the part. The propellers keep their texture coordinates and take a new
 picture, from where each texel is on the blade: plies of two woods, cut through by the blade's shape, the grain
 along it, and a steel plate with its bolts on the boss. The radiators, which wore the fittings' skin, take radiator: a painted shell about two
-cores of honeycomb; their caps take the shared brass, and the tyres the shared rubber. The tail skid takes the shared spruce. The Parabellums take gunjacket, the slotted jacket of the
+cores of honeycomb; their caps take the shared brass, and the tyres the shared rubber. The tail skid takes skid, dark ash, and its shoe the gun steel; the wheels' covers take disc,
+doped fabric; and the aileron horns' plates, which floated, are joined by posts through the wing. The Parabellums take gunjacket, the slotted jacket of the
 barrel, the shared gun steel, and gunstock, the walnut of its butt and grip.
 
     metals.py
@@ -36,7 +37,7 @@ ALLOY = (50.0, 53.0, 56.0)      # cast aluminium, far darker than it looks: the 
 # The metals that the aircraft share (materials.py), which a part here wears by name: a finish that Jay tunes
 # reaches them. The airscrews' flanges, the small nuts and the guns' steel; the castings, pipes and fittings; the filler caps; the tyres.
 BLUED, CAST, BRASS, RUBBER = 'materials/gunsteel', 'materials/casting', 'materials/brass', 'materials/rubber'
-SPRUCE, WOOD_TILE = 'woods/spruce', 1.6          # the tail skid's wood, shared (woods.py), and its tile in metres
+POSTS = "# aeg-g4/metals.py: the aileron horns' posts"
 STEEL, SHINE = (20.0, 21.0, 23.0), (56.0, 58.0, 62.0)       # the jacket's steel, as dark as the D.III's Spandau
 # A radiator, in metres: its depth along x, its height, and its width off the centre line; its cores and the slot
 # between them, each ((across, up) from its lower inner corner, half its width, half its height).
@@ -49,7 +50,7 @@ PLY = 0.02                      # a propeller's plies, in metres
 FINISH = {
     'cylinder': (1.0, 1.5, 2.0), 'crankcase': (1.25, 1.25, 2.0), 'manifold': (1.25, 1.0, 1.5),
     'propeller': (0.75, 1.25, 3.0), 'gunjacket': (1.0, 1.25, 2.0), 'gunstock': (1.0, 1.0, 2.5),
-    'radiator': (1.25, 1.25, 2.0),
+    'radiator': (1.25, 1.25, 2.0), 'skid': (1.0, 1.0, 2.5), 'disc': (1.0, 1.0, 1.25),
 }
 # the conversion's materials that nothing wears after this, and those of this script's that the shared ones replaced
 FLAT = ('iron', 'alloy', 'exhaust', 'parabellum', 'aluminium', 'gunsteel', 'brass', 'casting')
@@ -431,8 +432,6 @@ def tile_of(material, tile=None):
     """The metres that one repeat of a material covers, along u and v: a shared material's are its own."""
     if material.startswith('materials/'):
         return SHARED[material.split('/')[1]][1]
-    if material.startswith('woods/'):
-        return (WOOD_TILE,) * 2
     return (tile or TILE,) * 2
 
 
@@ -571,16 +570,106 @@ def lay_tyres(places):
     return out
 
 
+def skid():
+    """The tail skid's ash, oiled and dirtied, a tile: its grain along u."""
+    w = h = 256
+    rings, figure = noise((h, w), (2.0, 50), 1961), noise((h, w), (12, 60), 1962)
+    fibres = noise((h, w), (2.5, 30), 1963)
+    late = np.clip(0.5 + 0.55 * np.sin(14 * np.pi * grid(w, h)[1] + 1.5 * rings + 2.0 * figure), 0, 1)[..., None]
+    colour = np.array((50.0, 37.0, 23.0)) * (1 - late) + np.array((36.0, 26.0, 16.0)) * late
+    colour *= (1 + 0.08 * figure + 0.03 * fibres)[..., None]
+    write_material(FOLDER, M, 'skid', colour, 0.1 * fibres + 0.25 * late[..., 0],
+                   np.dstack((36 * (1 + 0.06 * figure),) * 3), 150 + 6 * figure, FINISH['skid'])
+
+
+def disc():
+    """A wheel cover's doped fabric, the grey green of the nose, a tile: clouded, a soft weave, no shine."""
+    w = h = 256
+    broad, soft = noise((h, w), 30, 1965), noise((h, w), 2.5, 1966)
+    colour = np.array((45.0, 51.0, 47.0)) * (1 + 0.08 * broad + 0.02 * soft)[..., None]
+    write_material(FOLDER, M, 'disc', colour, 0.15 * soft, np.dstack((30 * (1 + 0.08 * broad),) * 3),
+                   110 + 6 * broad, FINISH['disc'])
+
+
 def lay_skid(places):
-    """The tail skid, among the tail's fittings: what hangs lowest. It wore one flat orange; spruce, its grain
-    along it."""
+    """The tail skid, among the tail's fittings: what hangs lowest. It wore one flat orange. Its beam takes ash, the
+    grain along it; the thin blade under it, its shoe, blued steel."""
     out = [None] * len(places)
     for part in pieces(places):
         some = np.concatenate([places[i] for i in part])
         if (some.min(0)[UP] + some.max(0)[UP]) / 2 < -0.6:
+            shoe = np.ptp(some[:, ACROSS]) < 0.1
             for i in part:
-                out[i] = (SPRUCE, box(places[i], tile_of(SPRUCE)))
+                out[i] = (BLUED, box(places[i], tile_of(BLUED))) if shoe else ('skid', box(places[i], (0.4, 0.4)))
     return out
+
+
+def lay_discs(places):
+    """The wheels' covers, among a wheel file's fittings: discs of half a metre and more, a few centimetres through.
+    They wore the struts' paint; doped fabric, flat across each."""
+    out = [None] * len(places)
+    for part in pieces(places):
+        size = np.ptp(np.concatenate([places[i] for i in part]), axis=0)
+        if min(size[X], size[UP]) > 0.4 and size[ACROSS] < 0.08:
+            for i in part:
+                out[i] = ('disc', [(q[X] / 0.5, q[UP] / 0.5) for q in places[i]])
+    return out
+
+
+def posts(path):
+    """Joins each aileron horn's two plates, which float a hand above and below the upper wing, with a post through
+    it: a square rod of cast metal. A file that has its posts is left."""
+    text = open(path).read()
+    if POSTS in text:
+        return 0
+    lines = text.split('\n')
+    v = np.array([[float(a) for a in l.split()[1:4]] for l in lines if l.startswith('v ')])
+    vn = np.array([[float(a) for a in l.split()[1:4]] for l in lines if l.startswith('vn ')])
+    vts = sum(l.startswith('vt ') for l in lines)
+    faces, material, sign = [], None, 0.0
+    for l in lines:
+        if l.startswith('usemtl '):
+            material = l.split()[1]
+        elif l.startswith('f '):
+            corners = [[int(a) for a in c.split('/')] for c in l.split()[1:]]
+            if not sign and len(corners[0]) == 3:       # which way a face winds, against its normal
+                p = v[[c[0] - 1 for c in corners]]
+                sign = np.sign(np.cross(p[1] - p[0], p[2] - p[0]) @ vn[corners[0][2] - 1])
+            if material == CAST:
+                faces.append(v[[c[0] - 1 for c in corners]])
+    plates = []
+    for part in pieces(faces):
+        some = np.concatenate([faces[i] for i in part])
+        low, high = some.min(0), some.max(0)
+        if abs(high[ACROSS] + low[ACROSS]) / 2 > 6 and (high - low)[ACROSS] < 0.02 and (high - low).max() < 0.1:
+            plates.append((low, high))
+    plates.sort(key=lambda p: (round(p[0][ACROSS], 1), p[0][UP]))
+    out, sides, n = [POSTS], [], 0
+    for lower, upper in zip(plates[::2], plates[1::2]):
+        x, a = (lower[0][X] + lower[1][X]) / 2, (lower[0][ACROSS] + lower[1][ACROSS]) / 2
+        y0, y1, r = lower[1][UP], upper[0][UP], 0.006
+        base = len(v) + 8 * n
+        corners = [(x + sx * r, y, a + sa * r) for y in (y0, y1) for sx, sa in ((-1, -1), (1, -1), (1, 1), (-1, 1))]
+        out += ['v %.5f %.5f %.5f 0.70 0.70 0.70' % c for c in corners]
+        for k, normal in enumerate(((0, 0, -1), (1, 0, 0), (0, 0, 1), (-1, 0, 0))):
+            out.append('vn %d %d %d' % normal)
+            quad = [k, (k + 1) % 4, 4 + (k + 1) % 4, 4 + k]
+            p = np.array([corners[i] for i in quad])
+            if np.sign(np.cross(p[1] - p[0], p[2] - p[0]) @ np.array(normal)) != sign:
+                quad = quad[::-1]
+            vt = []
+            for i in quad:
+                out.append('vt %.5f %.5f' % (corners[i][UP] / 0.25, (corners[i][X] + corners[i][ACROSS]) / 0.25))
+                vts += 1
+                vt.append(vts)
+            index = len(vn) + 4 * n + k + 1
+            corner = ['%d/%d/%d' % (base + i + 1, t, index) for i, t in zip(quad, vt)]
+            sides += ['f ' + ' '.join(corner[:3]), 'f ' + ' '.join((corner[0], corner[2], corner[3]))]
+        n += 1
+    while lines and not lines[-1]:
+        lines.pop()
+    open(path, 'w').write('\n'.join(lines + out + ['usemtl ' + CAST] + sides) + '\n')
+    return n
 
 
 def lay_exhaust(places):
@@ -669,10 +758,10 @@ def move(path, source, lay, scale=1.0):
 
 def main():
     paths = sorted(glob.glob(os.path.join(FOLDER, '*.obj')))
-    for paint in (cylinder, crankcase, manifold, radiator, gunjacket, gunstock):
+    for paint in (cylinder, crankcase, manifold, radiator, gunjacket, gunstock, skid, disc):
         paint()
     propeller([p for p in paths if os.path.basename(p).startswith('propeller')])
-    total = dict.fromkeys(SOURCES + ('fittings',), 0)
+    total = dict.fromkeys(SOURCES + ('fittings', 'posts'), 0)
     for path in paths:
         scale = GUN if os.path.basename(path).endswith('-gun.obj') else 1.0
         total['iron'] += move(path, 'iron', lay_iron)
@@ -684,6 +773,9 @@ def main():
             total['fittings'] += move(path, 'fittings', lay_skid)
         if os.path.basename(path).startswith('wheels'):
             total['fittings'] += move(path, 'fittings', lay_tyres)
+            total['fittings'] += move(path, 'fittings', lay_discs)
+        if os.path.basename(path).startswith('wing-'):
+            total['posts'] += posts(path)
     for name in FLAT:
         for file in glob.glob(os.path.join(FOLDER, name + '.*')) + glob.glob(os.path.join(FOLDER, name + '_*')):
             os.remove(file)
