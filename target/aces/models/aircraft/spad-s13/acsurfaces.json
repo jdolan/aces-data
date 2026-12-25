@@ -20,6 +20,11 @@
    "roughness": 1.0,
    "specularity": 1.5
   },
+  "ali-rickenbacker": {
+   "hardness": 2.0,
+   "roughness": 1.0,
+   "specularity": 1.5
+  },
   "coaming": {
    "hardness": 1.5,
    "roughness": 1.0,

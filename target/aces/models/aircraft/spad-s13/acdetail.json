@@ -7,19 +7,23 @@
   },
   "default": {
    "gloss_median": 13.2,
-   "spec_mean": 0.108
+   "spec_mean": 0.109
   },
   "fonck": {
    "gloss_median": 13.2,
-   "spec_mean": 0.108
+   "spec_mean": 0.109
   },
   "guynemer": {
    "gloss_median": 13.2,
-   "spec_mean": 0.108
+   "spec_mean": 0.109
+  },
+  "luke": {
+   "gloss_median": 13.2,
+   "spec_mean": 0.109
   },
   "rickenbacker": {
    "gloss_median": 13.2,
-   "spec_mean": 0.108
+   "spec_mean": 0.109
   },
   "specularity": 3.25
  },
@@ -39,8 +43,8 @@
    "wood": 0.1842
   },
   "default": {
-   "gloss_median": 20.0,
-   "spec_mean": 0.127
+   "gloss_median": 20.2,
+   "spec_mean": 0.128
   },
   "specularity": 3.0
  },
@@ -55,23 +59,23 @@
   },
   "default": {
    "gloss_median": 15.1,
-   "spec_mean": 0.159
+   "spec_mean": 0.16
   },
   "fonck": {
    "gloss_median": 15.1,
-   "spec_mean": 0.159
+   "spec_mean": 0.16
   },
   "guynemer": {
    "gloss_median": 15.1,
-   "spec_mean": 0.159
+   "spec_mean": 0.16
   },
   "luke": {
    "gloss_median": 15.1,
-   "spec_mean": 0.159
+   "spec_mean": 0.16
   },
   "rickenbacker": {
    "gloss_median": 15.1,
-   "spec_mean": 0.159
+   "spec_mean": 0.16
   },
   "specularity": 3.25
  },
