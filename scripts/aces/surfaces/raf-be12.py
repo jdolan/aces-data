@@ -15,33 +15,39 @@ ROUGHNESS = 2
 SOURCE = '~/Coding/aces-sources/raf-be12/dl/Models'
 UP = os.path.join(os.environ.get('ACES_SOURCES', '~/Coding/aces-sources'), 'raf-be12', 'up')
 FILES = [('rafbe12.ac', 'rafbe12')]
-DROPS = [r'^rafbe12/propdisk$']
+# Of the airframe, only the fabric still wears the skins: aircraft/raf-be12/finishes.py moved the struts, the wires,
+# the engine and its fairings, the undercarriage, the wheels, the skids and the propeller to materials of their own,
+# and the nose's metal panels, which are faces of the fuselage, with them (so `rewooded`: the skins' texels that
+# nothing samples any more are no fault).
+DROPS = [r'^rafbe12/(propdisk|propeller|prophub|propbol|upelev-cables|lowelev-cables|Rrudd-cable|Lrudd-cable|ruddhorn'
+         r'|elevhorns|tailskid|tailstrut|LG-struts|LGspreader|hisso|axle|auxtank-fuelline|aux-tank|rightwheel'
+         r'|leftwheel|carbfairing|coverfairings|LewisStand|windshieldframe|rightwingskid|LG-rigg|L-landingrigg'
+         r'|R-landingrigg|flightcables|cabanes|WingStrut\d)$']
+# The wings' skin with the fin in the wings' khaki, and the cockpit's with browner wood (aircraft/raf-be12/paint.py).
+PAINT = os.path.join(os.environ.get('ACES_OUT', os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..',
+                                                             '..', 'build', 'aircraft')), 'raf-be12.paint')
+
+# The source's own relief on the linen is its painted mottle and its painted rib lines, which the engine drew as
+# stucco on the fuselage's sides and as corduroy on the wings: little of it is kept. The weave stays.
+CLASSES = dict(CLASSES, fabric=dict(CLASSES['fabric'], detail=1.5), ribbed=dict(CLASSES['ribbed'], detail=4.0))
 
 SKINS = {
     'be12_fuse': dict(
         source='be12_fuse.png', material='aircraft/raf-be12/be12_fuse', diffuse=UP + '/be12_fuse.png',
-        rules=[
-            (r'/(leftwheel|rightwheel)$', 'tyre'),
-            (r'/propeller$', 'prop'),
-            (r'/(hisso|prophub|propbol|axle|carbfairing|coverfairings|aux-tank)$', 'metal'),
-            (r'/(LG-struts|LGspreader|tailskid|tailstrut|LewisStand|auxtank-fuelline|windshieldframe)$', 'strut'),
-            (r'/(upelev-cables|lowelev-cables|Rrudd-cable|Lrudd-cable|ruddhorn|elevhorns)$', 'strut'),
-            (r'.', 'fabric'),
-        ],
+        rewooded=True,
+        rules=[(r'.', 'fabric')],
     ),
     'be12_wings': dict(
-        source='be12_wings.png', material='aircraft/raf-be12/be12_wings', diffuse=UP + '/be12_wings.png',
-        rules=[
-            (r'/(WingStrut\d|cabanes|LG-rigg|L-landingrigg|R-landingrigg|flightcables|rightwingskid)$', 'strut'),
-            (r'.', 'ribbed'),
-        ],
+        source='be12_wings.png', material='aircraft/raf-be12/be12_wings', diffuse=PAINT + '/be12_wings.png',
+        rewooded=True,
+        rules=[(r'.', 'ribbed')],
     ),
     'cockpit_1': dict(
-        source='cockpit_1.png', material='aircraft/raf-be12/cockpit_1', diffuse=UP + '/cockpit_1.png',
+        source='cockpit_1.png', material='aircraft/raf-be12/cockpit_1', diffuse=PAINT + '/cockpit_1.png',
         rules=[(r'.', 'interior')],
     ),
     'cockpit_2': dict(
-        source='cockpit_2.png', material='aircraft/raf-be12/cockpit_2', diffuse=UP + '/cockpit_2.png',
+        source='cockpit_2.png', material='aircraft/raf-be12/cockpit_2', diffuse=PAINT + '/cockpit_2.png',
         rules=[
             (r'/(rudderbar|joystick|joysticktube|handpump)$', 'fittings'),
             (r'.', 'interior'),
@@ -96,4 +102,6 @@ MATERIALS = [
     (r'rivet_888888', dict(hardness=3.0, specularity=2.0)),
     (r'palette', dict(hardness=3.0, specularity=2.0)),
     COAMING,
+    # aircraft/raf-be12/finishes.py's own, which it writes whole: left as they are
+    (r'cowl|exhaust|cover|propeller', {}),
 ]
