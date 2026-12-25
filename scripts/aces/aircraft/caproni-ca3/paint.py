@@ -15,6 +15,13 @@ from layout import *
 LINEN = np.array((178.0, 171.0, 146.0), np.float32)           # clear-doped linen
 PLY = np.array((176.0, 169.0, 145.0), np.float32)             # the nacelle, painted as the linen is doped
 GREEN, WHITE, RED = (38, 98, 44), (204, 202, 192), (150, 30, 28)
+# What a livery changes (livery(), below): the name its materials take, how plain the ribs' tapes are, the nacelle's
+# woods where it is varnished plywood and not paint (its nose section's, and the rest's), the propellers' and the tanks'.
+SUFFIX = ''
+TAPES = 1.0
+WOODS = None
+PROP = np.array((128.0, 90.0, 50.0), np.float32)
+TANK = np.array((92.0, 86.0, 66.0), np.float32)
 FINISH = (1.5, 1.0, 3.25)                                     # roughness, hardness, specularity: the old skin's last two
 
 COVER = 0.66                                                  # a wheel's cover reaches this far out, of its radius
@@ -25,6 +32,7 @@ RIB = 2.2                                                     # a rib's height i
 
 
 def material(folder, prefix, name, colour, height, shine, gloss, finish=FINISH):
+    name += SUFFIX
     write_material(folder, prefix, name, colour, height, np.dstack((np.round(shine / 2) * 2,) * 3), gloss, finish)
     with open(os.path.join(folder, name + '.mat'), 'w') as f:
         f.write('{\n\tdiffusemap %s%s\n\troughness %g\n\thardness %g\n\tspecularity %g\n\tnormalmap %s%s_norm\n'
@@ -63,7 +71,7 @@ def wings(folder, prefix):
         tape = ridge(d, 0.017) * nose
         under = 'under' in name
         # through clear dope a rib shows darker, and from below, against the light, darker still
-        lines = 1 - (0.09 if under else 0.045) * tape
+        lines = 1 - TAPES * (0.09 if under else 0.045) * tape
         c = colour[area] * lines[..., None]
         if under:                                              # in the shade any clouding reads as blotches
             c = 0.94 * (0.85 * LINEN[None, None] * lines[..., None] + 0.15 * c)
@@ -81,6 +89,9 @@ def hull(folder, prefix):
     height = np.zeros((SIZE, SIZE), np.float32)
     shine = 25 + 2.5 * cloud
     gloss = np.full((SIZE, SIZE), 72, np.float32)
+    if WOODS is not None:
+        grain = noise((SIZE, SIZE), (1.2, 90), 1931).astype(np.float32)
+        broad = noise((SIZE, SIZE), (30, 200), 1932).astype(np.float32)
     for name, (x0, y0, w, h) in CHARTS.items():
         area = (slice(max(0, y0 - G // 2), y0 + h + G // 2), slice(max(0, x0 - G // 2), min(SIZE, x0 + w + G // 2)))
         ys, xs = np.mgrid[area[0], area[1]]
@@ -92,7 +103,7 @@ def hull(folder, prefix):
             nose = np.clip((-3.62 - along) / 0.2, 0.3, 1)
             z = RIB * HS / SCALE * ridge(d, 0.019) * nose + 0.5 * ridge(along + 4.62, 0.03)
             under = name.endswith('under')
-            lines = 1 - (0.09 if under else 0.045) * ridge(d, 0.016) * nose
+            lines = 1 - TAPES * (0.09 if under else 0.045) * ridge(d, 0.016) * nose
             c = c * lines[..., None]
             if under:
                 c = 0.94 * (0.85 * LINEN[None, None] * lines[..., None] + 0.15 * c)
@@ -112,8 +123,15 @@ def hull(folder, prefix):
             c = c * (1 - 0.05 * ridge(r - 0.045, 0.01))[..., None]
         elif name.startswith('nacelle'):
             c = PLY[None, None] * (c / LINEN[None, None])
+            along = NACELLE[0] + px
+            if WOODS is not None:                               # varnished plywood, its grain along the nacelle
+                fore = np.clip((along - 3.75) * HS / 2 + 0.5, 0, 1) if name in ('nacelle-side', 'nacelle-top', 'nacelle-under') \
+                    else np.full(px.shape, 1.0 if name == 'nacelle-front' else 0.0)
+                wood = WOODS[1][None, None] * (1 - fore[..., None]) + WOODS[0][None, None] * fore[..., None]
+                c = wood * (1 + 0.07 * grain[area] + 0.05 * broad[area] + 0.02 * cloud[area])[..., None]
+                z = 0.08 * grain[area]
+                shine[area] = 30
             if name == 'nacelle-side':
-                along = NACELLE[0] + px
                 for station in (0.75, 1.75, 2.75, 3.75):        # the panels' joints
                     z = z - 0.5 * ridge(along - station, 0.004)
                     c = c * (1 - 0.10 * ridge(along - station, 0.004))[..., None]
@@ -135,7 +153,7 @@ def tank(folder, prefix):
     n = 256
     cloud = noise((n, n), 40, 1918).astype(np.float32)
     fine = noise((n, n), 3, 1919).astype(np.float32)
-    colour = np.array((92.0, 86.0, 66.0), np.float32)[None, None] * (1 + 0.04 * cloud + 0.015 * fine)[..., None]
+    colour = TANK[None, None] * (1 + 0.04 * cloud + 0.015 * fine)[..., None]
     material(folder, prefix, 'tank', colour, np.zeros((n, n), np.float32), 40 + 3 * cloud, 90, (1.0, 1.5, 2.0))
 
 
@@ -152,7 +170,7 @@ def propeller(folder, prefix):
     shade = 1 - root * np.where(np.floor(across / ply) % 2 == 0, 0.0, 0.10)
     glue = root * ridge(across % ply, 0.001)
     tone = shade * (1 + 0.05 * grain * root + 0.03 * broad) * (1 - 0.25 * glue)
-    colour = np.array((128.0, 90.0, 50.0), np.float32)[None, None] * tone[..., None]
+    colour = PROP[None, None] * tone[..., None]
     material(folder, prefix, 'propeller', colour, 0.1 * grain * root - 0.2 * glue, 28 * (1 + 0.04 * grain), 110,
              (1.0, 1.5, 2.0))
 
@@ -225,3 +243,33 @@ def lining(folder, prefix):
     weave = noise((n, n), 1, 1926).astype(np.float32)
     colour = 0.86 * LINEN[None, None] * (1 + 0.012 * weave)[..., None]
     material(folder, prefix, 'lining', colour, 0.05 * weave, 12 + 0 * weave, 50, (1.0, 1.0, 1.0))
+
+
+# Each livery: what its .skin says of it, and what it sets above.
+LIVERIES = {
+    # the Ca.36 at Dayton, serial 11504 (photos/caproni-ca3/dayton-*.jpg): its serial is not drawn, as the nacelle's
+    # two sides share a chart, and one would read backwards
+    'dayton': ("A Ca.3 as the restored 11504 at Dayton wears it: clear-doped linen gone to honey, every rib plain through "
+               "it, the nacelle varnished plywood, pale at its nose and mahogany behind, mahogany propellers and grey "
+               "tanks.",
+               dict(LINEN=(176, 152, 100), PLY=(176, 152, 100), TAPES=1.8, WOODS=((168, 138, 84), (128, 68, 30)),
+                    PROP=(96, 48, 26), TANK=(92, 96, 98))),
+}
+SWAPPED = ('wings', 'hull', 'tank', 'propeller')
+
+
+def liveries(folder, prefix):
+    """Paints each livery's wings, hull, tanks and propellers beside the default's, and writes its .skin."""
+    kept = {k: globals()[k] for k in ('SUFFIX', 'LINEN', 'PLY', 'TAPES', 'WOODS', 'PROP', 'TANK')}
+    for name, (about, sets) in LIVERIES.items():
+        for k, v in sets.items():
+            globals()[k] = v if k == 'TAPES' else (tuple(np.array(w, np.float32) for w in v) if k == 'WOODS'
+                                                   else np.array(v, np.float32))
+        globals()['SUFFIX'] = '-' + name
+        wings(folder, prefix)
+        hull(folder, prefix)
+        tank(folder, prefix)
+        propeller(folder, prefix)
+        globals().update(kept)
+        with open(os.path.join(folder, name + '.skin'), 'w') as f:
+            f.write('# %s\n' % about + ''.join('%s%s,%s%s-%s\n' % (prefix, m, prefix, m, name) for m in SWAPPED))

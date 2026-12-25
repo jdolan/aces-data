@@ -28,6 +28,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 SCRIPTS = os.path.dirname(os.path.dirname(HERE))
 sys.path[:0] = [SCRIPTS, os.path.join(SCRIPTS, 'surfaces')]
 from acmaps import noise, write_material
+from scipy.spatial import cKDTree
 import acjson
 
 
@@ -65,6 +66,7 @@ TS = 380.0                                      # the tail's texels to the metre
 TAIL_X, TAIL_Z = -2.86, 1.07                    # the tail charts' corner: the station at their left, the half span
 TAIL_TOP = {'top': 8, 'under': 832}             # each chart's top row
 RUDDER_TOP, RUDDER_Y = 1650, 1.29               # the fin and rudder, from abeam: its top row, and the height there
+TAIL_Y = 0.107                                  # the middle of the tailplane's thickness
 FIN = (-2.19, 0.855)                            # the plywood fin: aft of it and above it is the rudder
 ELEVATOR = (-2.28, 0.66)                        # the fabric elevators: aft of the hinge, and the horns outboard
 
@@ -87,7 +89,7 @@ TAPE = np.array((66, 90, 100), np.float32)    # the rib tapes: pale blue
 # that he chose before. The underside's cloth was printed paler: the same five colours, lighter.
 LOZ_UNDER = [(46, 58, 76), (50, 72, 68), (66, 56, 72), (90, 78, 56), (50, 62, 48)]
 BLACK, WHITE = np.array((26, 24, 24), np.float32), np.array((180, 178, 169), np.float32)    # the sun lifts a mid grey to white
-PLY = np.array((42, 25, 19), np.float32)        # plywood stained dark red-brown, varnished
+PLY = np.array((54, 32, 23), np.float32)        # plywood stained dark red-brown, varnished
 COWL_GREY = np.array((17, 17, 18), np.float32)  # black enamel, which the sun still lifts
 STRUT_PAINT = np.array((54, 60, 66), np.float32)
 PLY_THICK = 0.022                               # a ply of the propeller, in metres
@@ -267,18 +269,30 @@ def lay_out(objs):
     return totals
 
 
-def smooth_rudder(obj):
-    """The rudder is panels with strips over their joins, a millimetre proud, and each caught the light by itself: pale
-    bands on what is one sheet of fabric. Every face of its sides takes the side's own normal. Returns how many changed."""
-    changed = 0
-    for i, face in enumerate(obj.groups.get(WINGS, [])):
-        if abs(obj.facing(face)[2]) < 0.5:
+def one_sheet(obj, axis, middle, pick=lambda m: True):
+    """A rudder or a tailplane here is panels, with strips and rib plates over their joins that stand a millimetre
+    proud, and each caught the light by itself: pale bands, dark lines and a bright rim on what is one sheet of
+    fabric. Every face takes the normal of the side that it lies on: along `axis`, to the side of `middle` that its
+    own normals point to, or, for a face that looks along the sheet, the side that it lies on. Returns how many
+    changed."""
+    faces = obj.groups.get(WINGS, [])
+    middles = [np.mean([obj.p[c[0] - 1] for c in face], axis=0) for face in faces]
+    own = [sum(obj.n[c[2] - 1][axis] for c in face) / len(face) for face in faces]
+    # which way the file's normals point on the side past the middle
+    out = np.sign(sum(o * np.sign(m[axis] - middle) for o, m in zip(own, middles) if abs(o) > 0.5)) or 1.0
+    changed, made = 0, {}
+    for i, (face, m, o) in enumerate(zip(faces, middles, own)):
+        if not pick(m):
             continue
-        side = 1.0 if sum(obj.n[c[2] - 1][2] for c in face) > 0 else -1.0
-        flat = next((k + 1 for k, n in enumerate(obj.n) if np.allclose(n, (0, 0, side), atol=1e-4)), None) \
-            or obj.normal((0.0, 0.0, side))         # the file's own, if it has one: a second run changes nothing
-        if any(c[2] != flat for c in face):
-            obj.groups[WINGS][i] = [(v, t, flat) for v, t, _ in face]
+        side = float(np.sign(o)) if abs(o) > 0.5 else float(out * (1.0 if m[axis] >= middle else -1.0))
+        if side not in made:
+            want = np.zeros(3)
+            want[axis] = side
+            # the file's own, if it has one: a second run changes nothing
+            made[side] = next((k + 1 for k, n in enumerate(obj.n) if np.allclose(n, want, atol=1e-4)), None) \
+                or obj.normal(tuple(want))
+        if any(c[2] != made[side] for c in face):
+            faces[i] = [(v, t, made[side]) for v, t, _ in face]
             changed += 1
     return changed
 
@@ -428,14 +442,27 @@ def plywood(shape, along, across, cloud, seed):
 
 def paint_wings(objs):
     faces = []
-    for name, obj in objs.items():
-        if name.startswith(('tail', 'rudder', 'elevator')):
-            continue
+    # A face is of the underside if it lies below the middle of its wing's thickness there: between the lowest and
+    # the highest corner of that wing within 15 cm. Its winding does not say, for every face here has a twin that
+    # winds the other way on the same texels.
+    wings = [(name, obj) for name, obj in objs.items() if not name.startswith(('tail', 'rudder', 'elevator'))]
+    corners = np.array([obj.p[c[0] - 1] for name, obj in wings for face in obj.groups.get(WINGS, []) for c in face])
+    levels = {upper: corners[(corners[:, 1] > 0.5) == upper] for upper in (True, False)}
+    trees = {upper: cKDTree(q[:, (0, 2)]) for upper, q in levels.items()}
+    for name, obj in wings:
         for face in obj.groups.get(WINGS, []):
-            facing = obj.facing(face)               # the face's own: a trailing edge's corners share their normals
+            m = np.mean([obj.p[c[0] - 1] for c in face], axis=0)
+            upper = m[1] > 0.5
+            near = levels[upper][trees[upper].query_ball_point(m[[0, 2]], 0.15), 1]
+            # an edge's faces, which look ahead or aft, wear the top's cloth
+            below = abs(obj.facing(face)[1]) > 0.5 and m[1] < (near.min() + near.max()) / 2
+            facing = np.array((0.0, 1.0 if below else -1.0, 0.0))
             for k in range(1, len(face) - 1):
                 tri = (face[0], face[k], face[k + 1])
                 faces.append((np.array([obj.t[c[1] - 1] for c in tri]), np.array([obj.p[c[0] - 1] for c in tri]), facing))
+    # a dozen faces of each lower wing's top, under the strut's foot, lie on the underside's texels: the underside's
+    # faces are drawn last and win them, and the strut hides the others
+    faces.sort(key=lambda face: face[2][1])
     pos, nrm, got = raster(WW, WH, faces)
     assert not got[:, COLUMN:].any(), 'a wing chart reaches into the tail column'
     cloud = noise((WH, WW), 70, 1917).astype(np.float32)
@@ -627,12 +654,14 @@ def main():
         if part.get('driver') == 'wheels' and part.get('model'):
             centred += centre(objs[part['model']], [float(a) for a in part['pivot']], [float(a) for a in part['axis']])
     totals = lay_out(objs)
-    smoothed = smooth_rudder(objs['rudder.obj'])
+    smoothed = one_sheet(objs['rudder.obj'], 2, 0.0)
+    for name in ('tail.obj', 'elevator.obj'):               # the tailplane and elevators, not the fin
+        smoothed += one_sheet(objs[name], 1, TAIL_Y, lambda m: m[1] < 0.25)
     lay_propeller(objs['propeller.obj'])
     for obj in objs.values():
         obj.write()
     if smoothed:
-        print('%d faces of the rudder shaded as one sheet' % smoothed)
+        print('%d faces of the tail shaded as sheets' % smoothed)
     if centred:
         print('%d round meshes moved onto their axes' % centred)
     paint_wings(objs)
