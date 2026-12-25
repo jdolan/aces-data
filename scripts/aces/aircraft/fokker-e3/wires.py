@@ -8,7 +8,8 @@ until it is a centimetre under the skin, as a wire passes through the fabric to 
     wires.py
 
 Run it after finishes.py, which gives the wires their material, with Python's -I; needs numpy. Run it again and
-nothing moves: an end that is under the skin is left.
+nothing moves: an end that is a centimetre under the first skin that its wire meets is left, and one that lies
+farther in, through a thin wing's other side, is drawn back.
 """
 import glob, os, sys
 import numpy as np
@@ -22,6 +23,7 @@ WIRE = 'materials/gunsteel'
 SKINS = ('aircraft/fokker-e3/texture', 'aircraft/fokker-e3/cowl')
 REACH = 0.15            # an end farther than this from a surface, in metres, is not one that fell short of it
 UNDER = 0.01            # how far under the skin an end is carried
+BACK = 0.45             # an end is drawn back this far at most: a shallow wire runs 0.4 m through the thin wing
 
 
 def load(path):
@@ -38,8 +40,8 @@ def load(path):
     return lines, rows, v, faces
 
 
-def nearest_hit(triangles, origin, way):
-    """The distance along a ray to the surface nearest its origin, ahead or behind, or None."""
+def hits(triangles, origin, way):
+    """The distances along a ray to the surfaces that it crosses, ahead and behind, in order."""
     e1, e2 = triangles[:, 1] - triangles[:, 0], triangles[:, 2] - triangles[:, 0]
     h = np.cross(way, e2)
     a = (e1 * h).sum(1)
@@ -50,7 +52,7 @@ def nearest_hit(triangles, origin, way):
     q = np.cross(s, e1)
     w = f * (q @ way)
     t = (f * (e2 * q).sum(1))[ok & (u >= 0) & (w >= 0) & (u + w <= 1)]
-    return float(t[np.argmin(np.abs(t))]) if len(t) else None
+    return np.sort(t)
 
 
 def main():
@@ -72,11 +74,18 @@ def main():
             for end in (along < 0, along > 0):
                 tip, other = p[end].mean(0), p[~end].mean(0)
                 way = (tip - other) / np.linalg.norm(tip - other)
-                gap = nearest_hit(triangles, tip, way)
-                if gap is None or not 0 < gap < REACH:
+                # the first skin outward from the wire's middle is the one that it ends in: an end inside a thin
+                # wing must not be carried on through its other side
+                reach = float((tip - middle) @ way)
+                crossed = hits(triangles, middle, way)
+                crossed = crossed[crossed > 0]
+                if not len(crossed) or not -BACK < crossed[0] - reach < REACH + 0.05:
+                    continue
+                gap = crossed[0] + UNDER - reach
+                if abs(gap) < 0.001:
                     continue
                 for i in np.array(index)[end]:
-                    v[i] += way * (gap + UNDER)
+                    v[i] += way * gap
                     rest = lines[rows[i]].split()[4:]
                     lines[rows[i]] = ' '.join(['v'] + ['%.6f' % a for a in v[i]] + rest)
                 moved += 1

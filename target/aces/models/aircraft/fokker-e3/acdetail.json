@@ -11,12 +11,12 @@
  },
  "interior": {
   "classes": {
-   "linen": 0.5942,
-   "wood": 0.4058
+   "linen": 0.7739,
+   "wood": 0.2261
   },
   "default": {
-   "gloss_median": 15.7,
-   "spec_mean": 0.103
+   "gloss_median": 15.2,
+   "spec_mean": 0.104
   },
   "specularity": 1.25
  },
