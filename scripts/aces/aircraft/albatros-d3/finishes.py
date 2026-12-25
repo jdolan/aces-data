@@ -4,7 +4,8 @@ Gives the parts of the Albatros D.III that are neither plywood nor linen materia
 
 - the Mercedes: `engine`, its own picture, the engine's quarter of the fuselage sheet toned down to black enamel and
   dark steel (the fuselage skin's liveries no longer reach it);
-- the exhaust manifold: the shared casting, dark burnt steel, as the D.Va's;
+- the exhaust manifold: `exhaust`, which shape.py rounds and gives the shared casting, dark burnt steel, as the
+  D.Va's;
 - the interplane, centre-section and undercarriage struts, the axle and its fairing: `greygreen`, the grey-green paint
   of the nose's metal, the D.Va's (aircraft/albatros-d5/finishes.py), which this makes with its maps;
 - the tyres: the shared rubber. The wheel covers stay on int-wood, which a livery may paint;
@@ -31,7 +32,7 @@ FOLDER = os.path.abspath(os.path.join(SCRIPTS, '..', '..', 'target', 'aces', 'mo
 A = 'aircraft/albatros-d3/'
 # the source's parts that leave each skin, and the material that each takes here
 PARTS = {
-    'fuse': {'engine': 'engine', 'pipe': '_casting'},
+    'fuse': {'engine': 'engine', 'pipe': 'exhaust'},      # shape.py rounds the exhaust, then gives it the casting
     'int-wood': {p: 'greygreen' for p in ('VstrutL', 'VstrutR', 'NstrutsL', 'NstrutsR', 'LG-struts', 'wheelaxle')},
 }
 WHEELS = ('leftwheel', 'rightwheel')
