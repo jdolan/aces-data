@@ -10,8 +10,8 @@ orange planks with grain a hand wide, the mount over the wing as white tube.
 - the struts between the wings, the cabane's, the undercarriage's legs and spreader, the tail skid and the wing
   skids: the shared spruce, its grain along each;
 - the tyres: the shared rubber; the wheels' covers: linen, a small tile of this aircraft's own, plain doped fabric;
-- the propeller's blades and boss: propeller, a picture from where each texel is on the blade (its plies and its
-  boss's plate, by aircraft/aeg-g4/metals.py), varnished lighter;
+- the propeller's blades and boss: propeller, a picture from where each texel is on the blade (its grain, its
+  laminations and its boss's plate), as the AEG G.IV's is drawn;
 - the intakes, the axles, the airscrew's bolts, the aileron horns and both guns' mounts: the shared casting, a dark
   grey that takes the light as painted steel tube does;
 - the rigging and the control cables: the shared gun steel;
@@ -184,10 +184,11 @@ def lay_gun(places, uvs):
 
 
 def walnut():
-    """Oiled walnut, a tile 20 cm square: dark red brown, its grain along u."""
+    """Oiled walnut, a tile 20 cm square: a warm brown, as the grip of 1264's gun (1264-newgun-3.jpg), its grain
+    along u."""
     size = 256
     rings, figure = noise((size, size), (1.5, 40), 1921), noise((size, size), (10, 60), 1922)
-    colour = np.array((58.0, 36.0, 22.0)) * (1 + 0.10 * rings + 0.08 * figure)[..., None]
+    colour = np.array((98.0, 58.0, 30.0)) * (1 + 0.10 * rings + 0.08 * figure)[..., None]
     write_material(FOLDER, M, 'walnut', colour, 0.06 * rings, np.dstack((40 * (1 + 0.06 * figure),) * 3),
                    150 + 6 * figure, WALNUT)
 
@@ -216,13 +217,36 @@ def linen():
     write_material(FOLDER, M, 'linen', colour, 0.06 * weave, np.full((size, size, 3), 28.0), 60, LINEN)
 
 
-def varnish():
-    """The propeller's wood, lighter: aeg.propeller() paints the AEG's dark walnut and ash, and a British airscrew is
-    varnished mahogany, a red brown. The boss's steel is left."""
-    path = os.path.join(FOLDER, 'propeller.jpg')
-    a = np.asarray(Image.open(path).convert('RGB'), float)
-    wood = (a[..., 0] > 1.25 * a[..., 2])[..., None]
-    Image.fromarray(np.clip(np.where(wood, a * (2.2, 1.5, 1.1), a), 0, 255).astype(np.uint8)).save(path, quality=92)
+def propeller(paths):
+    """The propeller's picture, from where each texel is on the blade: varnished wood, one honey brown, as the RAF
+    Museum's A1742 has it (photos/bristol-scout, a1742-h.jpg), its grain along the blade, its laminations faint
+    lines where the blade's face cuts them; the boss's plates black steel, with eight bright bolts."""
+    size = 2048
+    faces = [f for path in paths for f in aeg.faces_of(path, 'propeller')]
+    if not faces:
+        return
+    pos, nrm = aeg.raster(size, [uv for _, uv in faces], [p for p, _ in faces])
+    radius = np.hypot(pos[..., UP], pos[..., ACROSS])
+    # u runs along the blade, so a grain drawn long in u lies along it
+    fibres, figure = noise((size, size), (1.2, 60), 1931), noise((size, size), (6, 160), 1932)
+    broad = noise((size, size), 90, 1933)
+    t = pos[..., X] / 0.012 + 0.25 * figure                         # the laminations, 12 mm each
+    f = t - np.floor(t)
+    glue = np.clip(1 - np.minimum(f, 1 - f) / 0.08, 0, 1)
+    ply = np.where(np.floor(t) % 2 == 0, 1.0, 0.94)
+    tone = ply * (1 + 0.05 * fibres + 0.06 * figure + 0.03 * broad) * (1 - 0.10 * glue)
+    colour = np.array((92.0, 54.0, 27.0)) * tone[..., None]
+    shine = 62 * (1 + 0.05 * figure)
+    gloss = 205 + 6 * figure
+    height = 0.04 * fibres
+    plate = (radius < 0.088) & (np.abs(nrm[..., X]) > 0.7)
+    colour[plate] = (np.array((27.0, 27.0, 28.0)) * (1 + 0.05 * broad)[..., None])[plate]
+    shine[plate], gloss[plate], height[plate] = 60, 180, 0
+    for i in range(8):
+        a = (i + 0.5) * np.pi / 4
+        d = np.hypot(pos[..., UP] - 0.06 * np.cos(a), pos[..., ACROSS] - 0.06 * np.sin(a)) / 0.009
+        colour[plate & (d < 1)] = (96.0, 96.0, 94.0)
+    write_material(FOLDER, M, 'propeller', colour, height, np.dstack((shine,) * 3), gloss, (0.75, 1.25, 3.0))
 
 
 # ---- moving the faces
@@ -281,8 +305,7 @@ def main():
     for file in glob.glob(os.path.join(FOLDER, 'lewis3*')):                 # the guns' sheet, which nothing wears
         if not any(M + 'lewis3' in open(p).read() for p in paths):
             os.remove(file)
-    aeg.propeller([os.path.join(FOLDER, 'propeller.obj'), os.path.join(FOLDER, 'propeller-hub.obj')])
-    varnish()
+    propeller([os.path.join(FOLDER, 'propeller.obj'), os.path.join(FOLDER, 'propeller-hub.obj')])
     print(', '.join('%d %s faces' % (n, what) for what, n in sorted(total.items())) or 'the parts have their materials')
 
 

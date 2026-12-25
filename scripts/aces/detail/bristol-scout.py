@@ -20,6 +20,6 @@ SKINS = {
     'bristol1': dict(classes=from_surfaces(*FG)),
     'bristol2': dict(classes=from_surfaces()),
     'bscoutcp': dict(classes=from_surfaces(), positional=False),
-    'lerhone-9c': dict(classes=['iron'], positional=False, oil=1.0),
+    'lerhone-9c': dict(classes=['iron'], positional=False, oil=0.4),
     'coaming': COAMING,
 }

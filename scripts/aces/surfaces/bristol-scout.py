@@ -26,7 +26,9 @@ WORK = os.path.join(os.environ.get('ACES_OUT', os.path.join(os.path.dirname(os.p
                                                               '..', 'build', 'aircraft')), 'bristol-scout.work')
 # Sheet aluminium is smooth: the source's clouding, raised as relief, read as plaster (photos/bristol-scout,
 # a1742-and-1264.jpg: plain satin panels on both machines).
-CLASSES = dict(CLASSES, metal=dict(CLASSES['metal'], detail=0.0))
+CLASSES = dict(CLASSES, metal=dict(CLASSES['metal'], detail=0.0),
+               # the source's painted mottle, raised as relief, read as stucco under the wings in shade
+               ribbed=dict(CLASSES['ribbed'], detail=4.0), fabric=dict(CLASSES['fabric'], detail=6.0))
 FILES = [('bristol-scout.ac', 'bristol-scout')]
 # What aircraft/bristol-scout/finishes.py takes off the skins, onto materials of its own and the shared ones: the
 # cowling, the struts and skids, the wheels, the propeller, the horns and axles, and the wires.
@@ -43,7 +45,8 @@ SKINS = {
             (r'/rudder$', 'ribbed'),
             (r'.', 'fabric'),
         ],
-        ribs=[ridge(ROUGHNESS, RIBS, name='rudder', objects=r'/rudder$', span='y', spacing=0.2, offset=0.0)],
+        # an upright surface in the sun shows its ribs far more strongly than a wing does: fainter still
+        ribs=[ridge(ROUGHNESS, RIBS * 0.4, name='rudder', objects=r'/rudder$', span='y', spacing=0.2, offset=0.0)],
     ),
     'bristol2': dict(
         source='Bristol2.png', material='aircraft/bristol-scout/bristol2', diffuse=UP + '/Bristol2.png',
@@ -63,7 +66,7 @@ SKINS = {
         ],
     ),
     'bscoutcp': dict(
-        source='BScoutCp.png', material='aircraft/bristol-scout/bscoutcp', diffuse=UP + '/BScoutCp.png',
+        source='BScoutCp.png', material='aircraft/bristol-scout/bscoutcp', diffuse=WORK + '/BScoutCp.png',
         rules=[
             (r'/(joystick|rudderbar|throttle-quad|throttlelever|pumphandle|pumpcyl|windshield-frame|mapbox)$',
              'fittings'),

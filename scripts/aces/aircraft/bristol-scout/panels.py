@@ -13,7 +13,7 @@ its dark fins, its copper pipes and its stains are left.
     panels.py [OUT]
 
 OUT defaults to build/aircraft/bristol-scout.work/Bristol1.png, which surfaces/bristol-scout.py names as the skin's
-diffuse; Lerhone-9C.png is written beside it. Run with Python's -I, before acsurfaces.py; needs numpy, scipy and Pillow, and the sources (ACES_SOURCES).
+diffuse; Lerhone-9C.png and BScoutCp.png, the cockpit's, whose red wood it makes pale, are written beside it. Run with Python's -I, before acsurfaces.py; needs numpy, scipy and Pillow, and the sources (ACES_SOURCES).
 """
 import os, sys
 import numpy as np
@@ -25,7 +25,9 @@ ROOT = os.path.normpath(os.path.join(HERE, '..', '..', '..', '..'))
 UP = os.path.join(os.path.expanduser(os.environ.get('ACES_SOURCES', '~/Coding/aces-sources')), 'bristol-scout', 'up')
 OUT = os.path.join(os.environ.get('ACES_OUT', os.path.join(ROOT, 'build', 'aircraft')), 'bristol-scout.work',
                    'Bristol1.png')
-METAL = (78.0, 80.0, 81.0)                      # the panels' aluminium, as the skin's finish shows the cowl's
+# The panels' aluminium: pale enough that acdetail.py classes it bare aluminium and not paint (which it chips to
+# a paler metal), and as light in the sun, under the skin's finish, as the cowl is under its own.
+METAL = (124.0, 126.0, 127.0)
 # the windows that hold panels, in texels of the 2048 skin, and the least texels of a piece in each: the decking, the
 # two sides with the strips at their noses, the rear decking's front and the strip beside the belly; and the belly's
 # panel, which is whole
@@ -50,12 +52,38 @@ def mask(im):
     return out
 
 
+LATE = os.path.join(os.path.dirname(UP), 'dl', 'Bristol-Scout', 'Models', 'Liveries', 'Bristol1_late.png')
+
+
 def main():
     out = sys.argv[1] if len(sys.argv) > 1 else OUT
     im = np.asarray(Image.open(os.path.join(UP, 'Bristol1.png')).convert('RGB'), np.float32) / 255
-    scale = im.shape[0] / 2048
-    panel = mask(im) if scale == 1 else None
-    assert panel is not None, 'the skin is 2048 texels square'
+    assert im.shape[0] == 2048, 'the skin is 2048 texels square'
+    panel = mask(im)
+    paint(im, panel, out)
+    # the khaki livery's fuselage, whose panels are where the default's are (liveries/bristol-scout.py)
+    late = np.asarray(Image.open(LATE).convert('RGB').resize((2048, 2048), Image.LANCZOS), np.float32) / 255
+    paint(late, panel, os.path.join(os.path.dirname(out), 'Bristol1_late.png'))
+    engine(os.path.join(os.path.dirname(out), 'Lerhone-9C.png'))
+    cockpit(os.path.join(os.path.dirname(out), 'BScoutCp.png'))
+
+
+def cockpit(out):
+    """The cockpit's wood, which the source drew a red mahogany that the sun turned orange: pale varnished wood, as
+    1264's board and decking are (1264-panel-2014.jpg). Its grain and shading are kept; the wicker seat, the leather
+    and the metal are left."""
+    im = np.asarray(Image.open(os.path.join(UP, 'BScoutCp.png')).convert('RGB'), np.float32) / 255
+    lum = im @ np.array([0.2126, 0.7152, 0.0722], np.float32)
+    ratio = im[..., 1] / np.maximum(im[..., 0], 1e-3)               # green to red: 0.4 on the mahogany, 0.7 on wicker
+    red = np.clip((0.62 - ratio) / 0.12, 0, 1) * np.clip((im[..., 0] - 0.12) / 0.1, 0, 1)
+    red = red * red * (3 - 2 * red)
+    pale = np.array((150.0, 118.0, 78.0), np.float32) / 255 * (np.clip(lum / 0.28, 0.15, 1.6) ** 0.8)[..., None]
+    new = im * (1 - red[..., None]) + pale * red[..., None]
+    Image.fromarray((np.clip(new, 0, 1) * 255 + 0.5).astype(np.uint8)).save(out)
+    print('the cockpit: %.0f%% of its texels to pale wood' % (100 * (red > 0.5).mean()))
+
+
+def paint(im, panel, out):
     lum = im @ np.array([0.2126, 0.7152, 0.0722], np.float32)
     # the fine lines: what is darker or paler than its surroundings, 5 texels about, by more than the clouding is
     fine = lum - ndimage.gaussian_filter(lum, 5)
@@ -73,8 +101,7 @@ def main():
     new = im * (1 - edge) + metal * edge
     os.makedirs(os.path.dirname(out), exist_ok=True)
     Image.fromarray((np.clip(new, 0, 1) * 255 + 0.5).astype(np.uint8)).save(out)
-    print('%d texels of aluminium' % panel.sum())
-    engine(os.path.join(os.path.dirname(out), 'Lerhone-9C.png'))
+    print('%s: %d texels of aluminium' % (os.path.basename(out), panel.sum()))
 
 
 def engine(out):
@@ -84,7 +111,7 @@ def engine(out):
     grey = np.clip(1 - (hi - lo) / np.maximum(hi, 1e-3) / 0.25, 0, 1)       # 1 where a texel has no colour
     pale = np.clip((lum - 0.25) / 0.35, 0, 1)
     pale = pale * pale * (3 - 2 * pale)
-    gain = 1 - 0.58 * pale * grey
+    gain = 1 - 0.7 * pale * grey
     Image.fromarray((np.clip(im * gain[..., None], 0, 1) * 255 + 0.5).astype(np.uint8)).save(out)
     print('the engine: %.0f%% of its texels darkened' % (100 * (gain < 0.9).mean()))
 

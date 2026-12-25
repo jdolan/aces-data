@@ -16,7 +16,8 @@ $HEAVY $PY -I -B "$A/acsurfaces.py" build "$A/surfaces/bristol-scout.py"
 $PY -I -B "$A/acdetail.py" classes "$A/detail/bristol-scout.py"
 $HEAVY $PY -I -B "$A/acdetail.py" build "$A/detail/bristol-scout.py"
 $PY -I -B "$A/acsurfaces.py" mats "$A/surfaces/bristol-scout.py"
-# a rebuild raises the roughness of the dials' and the glasses' materials from what Jay saved: as they were
-git checkout -- $(git diff --name-only -- 'target/aces/models/aircraft/bristol-scout/*glass*.mat' \
-    target/aces/models/aircraft/bristol-scout/{alt,asi,tach,compass,compassdisc,instruments}.mat) 2>/dev/null || true
+# A rebuild resets what Jay saved from the viewer: the skins' specularity (3.25) and the roughness of the dials',
+# the glasses', the brass's and the sight's materials (0). Every .mat that was there before is put back as it was.
+D=target/aces/models/aircraft/bristol-scout
+for f in $(git diff --name-only -- "$D/*.mat"); do [ -e "$f" ] && git checkout -- "$f"; done
 echo done
