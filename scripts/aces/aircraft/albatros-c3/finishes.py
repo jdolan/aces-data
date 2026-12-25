@@ -48,9 +48,9 @@ AXLE = (2.38, -1.23)                            # the wheels' axle: toward the n
 COVER = 0.32                                    # a wheel's cover reaches this far from the axle; the tyre lies beyond
 WIRE = 0.008                                    # a wire is thinner than this, in metres
 # The grey-green of Albatros's painted steel and its wheel covers, as the D.Va's (aircraft/albatros-d5/finishes.py)
-# and both surviving D.Vas have it, a little greyer: the D.Va's own reads a strong green on a strut in shade. Far
-# darker than it looks, for the viewer's sun.
-GREYGREEN = (84.0, 89.0, 82.0)
+# has it, but paler: the Albatros C.I at Kraków (photos/albatros-c3/c1-krakow-mlp-bok.jpg, c1-krakow-museum-2025.jpg)
+# has its undercarriage, cabane and tail fittings in a light sage, and a darker coat reads black on a strut in shade.
+GREYGREEN = (106.0, 116.0, 98.0)
 # each material of this aircraft's own: roughness, hardness, specularity. surfaces/albatros-c3.py holds the same.
 FINISH = {'greygreen': (1.0, 1.5, 3.0), 'manifold': (1.0, 1.0, 1.5), 'propeller': (0.75, 1.25, 3.0)}
 aeg.FINISH = dict(aeg.FINISH, **FINISH)
