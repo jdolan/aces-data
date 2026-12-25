@@ -188,7 +188,7 @@ def panels():
     h, w = sheet.shape
     part = sheet[:int(h * CROP[1]), :int(w * CROP[0])]
     fine = part / np.maximum(ndimage.gaussian_filter(part, 10.0 * w / 2048), 8.0)
-    fine = np.clip(ndimage.gaussian_filter(fine, 0.7), 0.55, 1.3)
+    fine = np.clip(ndimage.gaussian_filter(fine, 0.7), 0.55, 1.08)      # its white scratches read as chipped paint
     broad = noise(part.shape, 80, 1920)
     colour = np.array(GREY) * (fine * (1 + 0.02 * broad))[..., None]
     shine = 46.0 * np.clip(fine, 0.7, 1.2)

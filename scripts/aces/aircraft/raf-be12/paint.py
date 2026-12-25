@@ -35,6 +35,10 @@ OUT = os.path.join(os.environ.get('ACES_OUT', os.path.join(ROOT, 'build', 'aircr
 FIN = (1000, 560, 2000, 780)            # the fin's two sides on the sheet: left, top, right, bottom, of 2048
 WING = (100, 1150, 900, 1350)           # a stretch of the lower wing's upper surface, plain khaki
 MODEL = os.path.join(ROOT, 'target', 'aces', 'models', 'aircraft', 'raf-be12')
+GROUND = np.array((58.0, 60.0, 57.0))     # the sheets' ground, where no face is drawn
+# How many levels a texel of khaki must differ by to be kept whole: the wings' painted stripes are as deep as 50, the
+# fuselage's LIFT HERE stencil is only 30 above its fabric.
+EDGE = {'be12_wings': 55.0, 'be12_fuse': 25.0}
 KEPT = 0.12                             # how much of the fabric's own light and dark is kept
 
 
@@ -64,7 +68,7 @@ def even(a, skin):
         if not part.any():
             continue
         # the cream's stains are as deep as 60 levels, so only what differs by more still is kept whole there
-        edge = 70.0 if light[part].mean() > 110 else 55.0
+        edge = 70.0 if light[part].mean() > 110 else EDGE[skin]
         weight = ndimage.gaussian_filter(part.astype(float), sigma)
         about = np.dstack([ndimage.gaussian_filter(a[..., k] * part, sigma) for k in range(3)]) / np.maximum(
             weight, 1e-3)[..., None]
@@ -73,6 +77,12 @@ def even(a, skin):
         keep = ndimage.gaussian_filter(keep, 1.0)
         evened = about + (a - about) * keep[..., None]
         out[part] = evened[part]
+    # The sheet's ground shows as a grey blur along a wing's leading edge, where a face's texels reach past its
+    # island: the ground within a few texels of the paint takes its nearest paint.
+    ground = np.abs(out - GROUND).max(-1) < 10
+    far, near = ndimage.distance_transform_edt(ground, return_indices=True)
+    pad = ground & (far < 24 * a.shape[0] / 2048)
+    out[pad] = out[near[0][pad], near[1][pad]]
     return out
 
 
@@ -87,6 +97,10 @@ def main():
     light = fin.mean(-1)
     tone = light / np.median(light[olive])
     fin[olive] = np.clip(khaki[None] * tone[olive][:, None], 0, 255)
+    # the fin's planks and the stain at its post: the fin holds no marking, so all of it that is not the sheet's
+    # ground takes the khaki, with a tenth of its own light and dark
+    cloth = np.abs(fin - GROUND).max(-1) > 12
+    fin[cloth] = np.clip(khaki[None] * (1 + 0.1 * (np.clip(tone[cloth], 0.5, 1.5) - 1))[:, None], 0, 255)
     os.makedirs(OUT, exist_ok=True)
     Image.fromarray(np.clip(even(a, 'be12_wings'), 0, 255).round().astype(np.uint8)).save(os.path.join(OUT, 'be12_wings.png'))
     print('the fin: %d texels to %s' % (olive.sum(), khaki.round()))
