@@ -39,7 +39,8 @@ FEW = 12                    # white texels across an arm's end that are a JPEG's
 
 def places(size, faces):
     """Each texel's place on the model and the axis that its face most faces, signed (1 to 3, 0 where there is no
-    face), from the faces' corners and texture coordinates. A texel within PAD of a chart takes its nearest's."""
+    face), from the faces' corners and texture coordinates. A texel within PAD of a chart takes its nearest's; and
+    for each texel, the texel of a face that it has these from: itself, if it is on a face."""
     pos = np.zeros((size, size, 3))
     side = np.zeros((size, size), np.int8)
     for p, uv in faces:
@@ -64,7 +65,7 @@ def places(size, faces):
     far, near = ndimage.distance_transform_edt(side == 0, return_indices=True)
     pos, side = pos[near[0], near[1]], side[near[0], near[1]]
     side[far > PAD] = 0
-    return pos, side
+    return pos, side, near
 
 
 def markings(pos, white):
@@ -78,37 +79,38 @@ def markings(pos, white):
 
 def measure(u, v, white, black, texel):
     """One arm of a cross, which runs along +u from the cross's middle: where its black ends, where its white ends,
-    and the black's half width. The middle fifth to four fifths of the arm is clear of the crossing and the end."""
+    the black's half width and the white's width beside it. The arm from three tenths to eight tenths of its
+    length is clear of the other arms' white and of its own end."""
     reach = np.percentile(u[white], 99.5)
-    along = (u > 0.2 * reach) & (u < 0.8 * reach)
-    if not (black & along).any():
+    along = (u > 0.3 * reach) & (u < 0.8 * reach)
+    if (black & along).sum() <= FEW or (white & along).sum() <= FEW:
         return None
-    half = np.percentile(np.abs(v[black & along]), 98) + 0.5 * texel
-    core = black & (np.abs(v) < 0.5 * half) & (u > 0)
-    if not core.any():
+    half = np.percentile(np.abs(v[black & along]), 99) + 0.5 * texel
+    border = np.percentile(np.abs(v[white & along]), 99) + 0.5 * texel - half
+    # the black's end, by the texels down the arm's middle at each step along it. Under the black arm lies the
+    # white, a layer of its own, so a step there holds as many black texels as white; past the black's end it holds
+    # only white, or, once this has run, only black: then the black ends where the white does.
+    core = (np.abs(v) < 0.5 * half) & (u > 0.3 * reach) & (white | black)
+    step = np.floor(u[core] / texel).astype(int)
+    first = step.min()
+    dark = np.bincount(step[black[core]] - first, minlength=step.max() - first + 1)
+    pale = np.bincount(step[white[core]] - first, minlength=step.max() - first + 1)
+    black_to = np.nonzero(dark > 0.3 * (dark + pale))[0]
+    if not len(black_to):
         return None
-    # the black's end, by the count of black texels across the arm's core at each step along it: the last step that
-    # is mostly black. A percentile of the black texels would slide with the stray dark ones in the cap.
-    step = np.floor(u / texel).astype(int)
-    span = (np.abs(v) < 0.5 * half) & (u > 0.2 * reach) & (u < reach + SOFT * texel)
-    steps = np.arange(step[span].min(), step[span].max() + 1)
-    full = np.bincount(step[span] - steps[0], minlength=len(steps)).astype(float)
-    dark = np.bincount(step[span & black] - steps[0], minlength=len(steps))
-    mostly = np.nonzero(dark > 0.5 * np.maximum(full, 1))[0]
-    if not len(mostly):
-        return None
-    # the white's end, likewise, along the strips at the arm's sides
-    strip = white & (np.abs(v) > half) & (u > 0.2 * reach)
-    end = np.percentile(u[strip], 99) + 0.5 * texel if strip.sum() > FEW else reach
-    border = np.percentile(np.abs(v[white & along]), 98) + 0.5 * texel - half if (white & along).any() else 0.0
-    return (steps[mostly[-1]] + 1) * texel, end, half, border
+    white_to = np.percentile(u[white & (u > 0.8 * reach)], 99.5) + 0.5 * texel
+    return (first + black_to[-1] + 1) * texel, white_to, half, border
 
 
-def open_ends(image, pos, side, name):
+def open_ends(image, pos, side, source, name):
     """Paints the white across the end of each cross's arms black. The crosses found and the texels painted."""
     value = image.mean(-1)
-    covered = side != 0
-    white = covered & (value > WHITE)
+    # a cross is found and measured by the texels on faces. The atlas's bleed about a chart is painted with the
+    # chart, where it is white about white: the empty atlas is smeared white beside charts of fabric too.
+    rows, cols = np.indices(side.shape)
+    on = (side != 0) & (source[0] == rows) & (source[1] == cols)
+    bleed = (side != 0) & ~on & (value > WHITE) & (value[source[0], source[1]] > WHITE)
+    white = on & (value > WHITE)
     if not white.any():
         return 0, 0
     label, count = markings(pos, white)
@@ -126,53 +128,53 @@ def open_ends(image, pos, side, name):
         if min(high[a] - low[a], high[b] - low[b]) < SMALL:
             continue                                    # a stencil
         middle = (low + high) / 2
-        # every texel about it that faces as it does: its black and its white, and the fabric beside them
-        reach = (high - low) / 2 * 1.15
+        # every texel about it that faces as it does. A cross is three layers a few millimetres apart, each with
+        # texels of its own: the fabric, the white, all of it white, and the black over it. In its plane they are one.
+        reach = (high - low) / 2
         depth = max(high[facing] - low[facing], 0.1)
-        near = (covered & (side == sign * (facing + 1))
-                & (np.abs(pos[..., a] - middle[a]) < reach[a]) & (np.abs(pos[..., b] - middle[b]) < reach[b])
+        near = ((on | bleed) & (side == sign * (facing + 1))
+                & (np.abs(pos[..., a] - middle[a]) < 1.1 * reach[a])
+                & (np.abs(pos[..., b] - middle[b]) < 1.1 * reach[b])
                 & (np.abs(pos[..., facing] - middle[facing]) < depth))
         rr, cc = np.nonzero(near)
-        if len(rr) < 100:
-            continue
         u, v = pos[rr, cc, a] - middle[a], pos[rr, cc, b] - middle[b]
         tone = value[rr, cc]
-        is_white, is_black = tone > WHITE, tone < BLACK
-        # the texels' size on the model, from how many of them cover the cross's square
-        box = (np.abs(u) < reach[a] / 1.15) & (np.abs(v) < reach[b] / 1.15)
-        texel = np.sqrt((high[a] - low[a]) * (high[b] - low[b]) / max(box.sum(), 1))
-        # a cross has black at its middle, and more black than white; the IV and the stencils have none
-        heart = (np.abs(u) < 0.1 * reach[a]) & (np.abs(v) < 0.1 * reach[b])
-        if not heart.any() or is_black[heart].mean() < 0.8 or is_black[box].sum() < is_white[box].sum():
+        measured = on[rr, cc]
+        is_white, is_black = measured & (tone > WHITE), measured & (tone < BLACK)
+        # a cross has black over the white at its middle; the IV and the stencils have none
+        heart = (np.abs(u) < 0.08 * reach[a]) & (np.abs(v) < 0.08 * reach[b])
+        if (is_white & heart).sum() <= FEW or (is_black & heart).sum() < 0.5 * (is_white & heart).sum():
             continue
-        black = np.median(image[rr, cc][is_black & box], axis=0)
+        # a texel's size on the model, from the white ones that cover the middle
+        texel = np.sqrt(0.16 * reach[a] * 0.16 * reach[b] / (is_white & heart).sum())
+        black = np.median(image[rr, cc][is_black & heart], axis=0)
         alpha = np.zeros(len(rr))
         arms, strays = [], 0
         for s, t in ((u, v), (-u, v), (v, u), (-v, u)):         # its four arms: each along +s, across t
             arm = measure(s, t, is_white, is_black, texel)
             if arm is None:
                 continue
-            ends, end, half, border = arm
+            black_to, white_to, half, border = arm
             arms.append(arm)
-            cap = (s > ends + texel) & (s < end - texel) & (np.abs(t) < half - texel)
-            if (is_white & cap).sum() <= FEW:
-                strays += (is_white & cap).sum()
+            cap = is_white & (s > black_to + texel) & (np.abs(t) < half - texel)
+            if cap.sum() <= FEW:
+                strays += int(cap.sum())
                 continue                                # open already
-            # the cap, and the soft edge between it and the old black; its own edges soft by a texel, as painted
-            cover = (np.clip((half - np.abs(t)) / texel + 0.5, 0, 1) * np.clip((end - s) / texel + 0.5, 0, 1)
-                     * (s > ends - SOFT * texel))
+            # the cap, from a little under the old black's end; its sides soft by a texel, as a painted edge is
+            cover = np.clip((half - np.abs(t)) / texel + 0.5, 0, 1) * (s > black_to - SOFT * texel)
             alpha = np.maximum(alpha, cover)
-        if not arms:
+        if len(arms) < 4:
             continue
         found += 1
-        n = int((alpha > 0.02).sum())
+        alpha[tone < 0.5 * (WHITE + BLACK)] = 0         # the fabric under it, and what is dark already, are left
+        n = int((alpha > 0).sum())
         painted += n
         image[rr, cc] = image[rr, cc] * (1 - alpha[:, None]) + black * alpha[:, None]
-        ends, end, half, border = np.median(arms, axis=0)
-        print('  %s: a cross at x %.2f, up %.2f, across %.2f, facing %s%s: arms %.3f long, %.3f half wide, white %.3f; '
-              '%d arms, %d texels painted%s' % (name, middle[X], middle[UP], middle[ACROSS], '+' if sign > 0 else '-',
-                                              'x up across'.split()[facing], ends, half, border, len(arms), n,
-                                              ', %d stray white left' % strays if strays else ''))
+        black_to, white_to, half, border = np.median(arms, axis=0)
+        print('  %s: a cross at x %.2f, up %.2f, across %.2f, facing %s%s: its black %.3f m long from the middle, '
+              'its white %.3f, the arm %.3f half wide, the white %.3f wide; %d texels painted%s'
+              % (name, middle[X], middle[UP], middle[ACROSS], '+' if sign > 0 else '-', ('x', 'up', 'across')[facing],
+                 black_to, white_to, half, border, n, ', %d stray white texels left' % strays if strays else ''))
     return found, painted
 
 
@@ -186,8 +188,8 @@ def main():
         faces = [f for path in paths for f in faces_of(path, skin)]
         if not faces:
             sys.exit('crosses.py: no face of the model wears %s' % skin)
-        pos, side = places(image.shape[0], faces)
-        found, painted = open_ends(image, pos, side, skin)
+        pos, side, source = places(image.shape[0], faces)
+        found, painted = open_ends(image, pos, side, source, skin)
         if needed and not found:
             sys.exit('crosses.py: found no cross in %s, which should have them' % file)
         if painted:

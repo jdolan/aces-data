@@ -33,6 +33,8 @@ fi
 "$PYTHON" -I "$HERE/$NAME/struts.py"
 "$PYTHON" -I "$HERE/$NAME/nose.py"
 "$PYTHON" -I "$HERE/$NAME/night.py"
+# the crosses' white open at their arms' ends, as the survivor's are
+"$PYTHON" -I "$HERE/$NAME/crosses.py"
 "$PYTHON" -I "$Q/scripts/aces/acwheels.py" "$WORK/acwheels" $NAME
 "$PYTHON" -I "$Q/scripts/aces/acround.py" $NAME
 "$PYTHON" -I "$Q/scripts/aces/acbreak.py" "$WORK/acbreak" $NAME
