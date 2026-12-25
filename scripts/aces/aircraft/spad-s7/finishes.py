@@ -145,6 +145,14 @@ def exhaust():
     write_material(FOLDER, M, 'exhaust', colour, 0.05 * fine, np.dstack((shine,) * 3), 120, EXHAUST)
 
 
+def wire():
+    """The bracing wires, a mid grey: the shared gun steel read jet black and heavy on them (the survivors' are grey or rust)."""
+    size = 256
+    fine = noise((size, size), 1.5, 1922)
+    colour = np.array(WIRE_COLOUR) * (1 + 0.03 * fine)[..., None]
+    write_material(FOLDER, M, 'wire', colour, 0.02 * fine, np.dstack((60 * (1 + 0 * fine),) * 3), 150, (1.0, 1.5, 2.0))
+
+
 def legs():
     """The undercarriage's legs, painted as the nose is: one plain colour, as a tile on a long thin part must be."""
     size = 256
@@ -154,8 +162,68 @@ def legs():
     write_material(FOLDER, M, 'legs', colour, 0.03 * fine, np.dstack((shine,) * 3), 140, (1.0, 1.5, 2.0))
 
 
+PLY = 0.02                                      # the propeller's plies, in metres
+
+
+def propeller(paths):
+    # a copy of aeg-g4/metals.py as it was on 24 Dec before its woods changed: the SPAD keeps these (varnish() lightens them)
+    """Paints the propellers' texture: each file's faces lie about its hub, the airscrew's axis along x."""
+    size = 2048
+    faces = [f for path in paths for f in aeg.faces_of(path, 'propeller')]
+    if not faces:
+        return
+    pos, nrm = aeg.raster(size, [uv for _, uv in faces], [p for p, _ in faces])
+    flat = np.concatenate([p for p, _ in faces])[:, (UP, ACROSS)]
+    blade = np.linalg.svd(flat - flat.mean(0), full_matrices=False)[2][0]      # the blades' line, in the disc
+    along = pos[..., UP] * blade[0] + pos[..., ACROSS] * blade[1]
+    chord = pos[..., ACROSS] * blade[0] - pos[..., UP] * blade[1]
+    radius = np.hypot(pos[..., UP], pos[..., ACROSS])
+
+    # the wood's grain along the blade, from tiles that repeat: 2 mm a texel
+    tile = 1024
+    fibres, rings = noise((tile, tile), (3.0, 40), 1941), noise((tile, tile), (5.0, 120), 1942)
+    figure = noise((tile, tile), (25, 90), 1943)
+    at = (np.round(chord / 0.0006).astype(int) % tile, np.round(along / 0.002).astype(int) % tile)
+    fibres, rings, figure = fibres[at], rings[at], figure[at]
+    # the plies, through the blade: walnut and ash by turns, a glue line between
+    t = pos[..., X] / PLY + 0.06 * figure
+    k, f = np.floor(t), t - np.floor(t)
+    edge = np.minimum(f, 1 - f)
+    walnut, ash = np.array((27.0, 17.0, 11.0)), np.array((36.0, 24.0, 14.0))
+    colour = np.where((k % 2 == 0)[..., None], walnut, ash) * (1 + 0.07 * rings + 0.03 * fibres + 0.06 * figure)[..., None]
+    glue = np.clip(1 - edge / 0.06, 0, 1)
+    colour *= (1 - 0.2 * glue)[..., None]
+    shine = 64 * (1 + 0.05 * figure)
+    gloss = 205 + 6 * figure
+    height = 0.05 * fibres + 0.08 * rings
+    # the boss's plates, fore and aft: steel, eight bolts on a circle
+    plate = (radius < 0.098) & (np.abs(nrm[..., X]) > 0.7)
+    cloud = noise((size, size), 30, 1944)
+    colour[plate] = (np.array((34.0, 36.0, 40.0)) * (1 + 0.07 * cloud)[..., None])[plate]
+    shine[plate] = 80
+    gloss[plate] = 190
+    height[plate] = 0
+    for i in range(8):
+        a = (i + 0.5) * np.pi / 4
+        d = np.hypot(pos[..., UP] - 0.068 * np.cos(a), pos[..., ACROSS] - 0.068 * np.sin(a)) / 0.011
+        nut = plate & (d < 1)
+        colour[plate & (d >= 1) & (d < 1.4)] *= 0.55
+        colour[nut] = (64.0, 63.0, 60.0)
+        height[nut] = 3 * (0.4 + aeg.bump(d[nut]))
+    bore = plate & (radius < 0.028)
+    colour[bore] = (24.0, 24.0, 25.0)
+    shine[bore] = 40
+    ring = plate & (np.abs(radius - 0.094) < 0.003)
+    colour[ring] *= 0.6
+    write_material(FOLDER, M, 'propeller', colour, height, np.dstack((shine,) * 3), gloss, (0.75, 1.25, 3.0))
+
+
+# ---- laying faces on the new materials
+
+
+
 def varnish():
-    """The propeller's wood, lighter: aeg.propeller() paints the AEG's near-black walnut and ash, and the SPADs'
+    """The propeller's wood, lighter: propeller() paints near-black walnut and ash, and the SPADs'
     airscrews in the photographs run from a red-brown (Le Bourget) through mid-brown with clear plies (San Diego) to
     blond: a mid-brown. The boss's steel is left."""
     path = os.path.join(FOLDER, 'propeller.jpg')
@@ -167,6 +235,7 @@ def varnish():
 # colours that the photographs settle (surfaces/spad-s7.py names them)
 COVER_COLOUR = (196.0, 182.0, 148.0)
 LEG_COLOUR = (112.0, 103.0, 84.0)      # the pale beige of the Le Bourget and Kbely machines' legs
+WIRE_COLOUR = (96.0, 97.0, 99.0)
 PIPE_COLOUR = (33.0, 29.0, 27.0)       # a brown as dark as (58, 47, 40) read salmon in the sun
 
 
@@ -210,7 +279,7 @@ def move(path, at):
                 'axle': lambda q: [(M + 'legs', uv) for _, uv in aeg.lay_tile(q, CAST, (PIPE, PIPE))],       # the fairing, painted as the legs
                 'boss': lambda q: aeg.lay_tile(q, BLUED),
                 'legs': lambda q: [(M + 'legs', uv) for _, uv in aeg.lay_tile(q, CAST, (PIPE, PIPE))],
-                'wires': lambda q: aeg.lay_tile(q, BLUED), 'gun': lambda q: aeg.lay_tile(q, BLUED),
+                'wires': lambda q: [(M + 'wire', uv) for _, uv in aeg.lay_tile(q, CAST, (PIPE, PIPE))], 'gun': lambda q: aeg.lay_tile(q, BLUED),
                 'exhaust': lambda q: [(M + 'exhaust', uv) for _, uv in aeg.lay_tile(q, CAST, (PIPE, PIPE))],
                 'propeller': lambda q: lay_propeller(uvs)}[what](places)
         for (k, corners, _, _), (target, uv) in zip(faces, laid):
@@ -237,7 +306,8 @@ def main():
     linen()
     exhaust()
     legs()
-    aeg.propeller([os.path.join(FOLDER, 'propeller.obj')])
+    wire()
+    propeller([os.path.join(FOLDER, 'propeller.obj')])
     varnish()
     print(', '.join('%d %s faces' % (n, what) for what, n in sorted(total.items())) or 'the parts have their materials')
 

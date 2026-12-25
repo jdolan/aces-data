@@ -22,22 +22,22 @@
  },
  "texture": {
   "baracca": {
-   "gloss_median": 15.3,
-   "spec_mean": 0.109
+   "gloss_median": 15.4,
+   "spec_mean": 0.107
   },
   "classes": {
-   "lacquer": 0.0057,
+   "lacquer": 0.0037,
    "linen": 0.4303,
    "paint": 0.0022,
-   "wood": 0.0047
+   "wood": 0.0067
   },
   "default": {
-   "gloss_median": 15.3,
-   "spec_mean": 0.109
+   "gloss_median": 15.4,
+   "spec_mean": 0.107
   },
   "guynemer": {
-   "gloss_median": 15.3,
-   "spec_mean": 0.109
+   "gloss_median": 15.4,
+   "spec_mean": 0.107
   },
   "specularity": 3.25
  }

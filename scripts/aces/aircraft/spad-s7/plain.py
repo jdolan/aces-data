@@ -46,8 +46,8 @@ def main():
     # mask of its hue, keeping half of its own light and dark.
     r, g, b = out[..., 0], out[..., 1], out[..., 2]
     light = out.mean(-1)
-    for hue, colour in (((r > 150) & (r - g > 60) & (np.abs(g - b) < 30), RED), ((b > r + 15) & (b > g), BLUE)):
-        hue = ndimage.binary_opening(hue, iterations=k)
+    for hue, colour in (((r > 120) & (r - g > 40) & (r - b > 30), RED), ((b > r + 15) & (b > g), BLUE)):
+        hue = ndimage.binary_closing(ndimage.binary_opening(hue, iterations=k), iterations=2 * k)
         out[hue] = np.array(colour) * (light[hue] / np.median(light[hue]))[:, None] ** 0.5
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     Image.fromarray(np.clip(out, 0, 255).round().astype(np.uint8)).save(OUT)
