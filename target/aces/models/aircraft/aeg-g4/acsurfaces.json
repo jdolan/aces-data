@@ -25,6 +25,11 @@
    "roughness": 2.0,
    "specularity": 3.0
   },
+  "disc": {
+   "hardness": 1.0,
+   "roughness": 1.0,
+   "specularity": 1.25
+  },
   "exhaust": {
    "hardness": 2.0,
    "roughness": 2.0,
@@ -75,6 +80,11 @@
    "roughness": 1.25,
    "specularity": 2.0
   },
+  "skid": {
+   "hardness": 1.0,
+   "roughness": 1.0,
+   "specularity": 2.5
+  },
   "tail": {
    "hardness": 2.0,
    "roughness": 2.0,
@@ -124,31 +134,31 @@
    "classes": {
     "interior": {
      "spec_mean": 0.3,
-     "texels": 161768,
-     "tilt_mean": 1.28,
-     "tilt_p95": 2.82
+     "texels": 156997,
+     "tilt_mean": 1.3,
+     "tilt_p95": 2.89
     },
     "leather": {
      "spec_mean": 0.3,
-     "texels": 8742,
-     "tilt_mean": 0.47,
-     "tilt_p95": 1.63
+     "texels": 8323,
+     "tilt_mean": 0.48,
+     "tilt_p95": 1.65
     },
     "metal": {
      "spec_mean": 0.551,
-     "texels": 30506,
-     "tilt_mean": 0.31,
-     "tilt_p95": 0.83
+     "texels": 30018,
+     "tilt_mean": 0.32,
+     "tilt_p95": 0.86
     },
     "strut": {
-     "spec_mean": 0.299,
-     "texels": 251507,
+     "spec_mean": 0.301,
+     "texels": 267978,
      "tilt_mean": 0.16,
      "tilt_p95": 0.75
     },
     "tyre": {
      "spec_mean": 0.1,
-     "texels": 41850,
+     "texels": 40723,
      "tilt_mean": 0.0,
      "tilt_p95": 0.0
     }
@@ -158,10 +168,10 @@
   "fuselage": {
    "classes": {
     "fabric": {
-     "spec_mean": 0.178,
-     "texels": 1648608,
-     "tilt_mean": 1.33,
-     "tilt_p95": 3.91
+     "spec_mean": 0.179,
+     "texels": 1631237,
+     "tilt_mean": 1.34,
+     "tilt_p95": 3.93
     }
    },
    "source": "fuselage.jpg"
@@ -213,10 +223,10 @@
   "wings": {
    "classes": {
     "ribbed": {
-     "spec_mean": 0.178,
-     "texels": 8678446,
-     "tilt_mean": 5.92,
-     "tilt_p95": 18.99
+     "spec_mean": 0.179,
+     "texels": 8586919,
+     "tilt_mean": 5.96,
+     "tilt_p95": 19.0
     }
    },
    "source": "wings.jpg"
