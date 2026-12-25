@@ -14,8 +14,9 @@
 - **Left to do**, worst first:
   1. (done 937cb4ac) the cowl ('greygreen') is Loop-smoothed by `SMOOTH` in shape.py; its fillets still show some facets at
      a low angle (05), and RIB_LIMIT is 16: the upper wing's bands are softer waves now (07).
-  2. Voss's, Krefft's and Jasta 5's crosses and lozenges have ragged edges: they are the original author's pixels,
-     upscaled; draw them afresh in paint.py / `liveries/albatros-d3.py` (`draw` ops, as candy-cane's are).
+  2. Jasta 5's lozenges have ragged edges: the original author's pixels, upscaled. (The crosses and Voss's wreath and
+     bow are drawn afresh in paint.py; a painted livery's `border` in FUSES is its author's width, so that none of his
+     shows. The bow is strokes traced from his, in BOW_LOOPS.)
   4. Tail cross straddles the elevator's hinge on four liveries: the author's layout; left alone.
   5. Wheel cover keeps a few scratch lines; steepest relief is 31° against the audit's 30, cause not found.
   6. Not run by me: check_aces and the rebuild-twice byte comparison (the Orchestrator's).
@@ -26,6 +27,9 @@
   - A livery step's `select` to find a painted cross: it tests the clean skin, not earlier steps' paint, so the
     candy-cane lost its crosses for two rounds. Use a `texels` mask (`white_fields`). Look at every livery full size.
   - Outline slivers on a thick wing's curved leading edge: a spike at the tip; skipped where `level < 0.85`.
+- **Look at both sides of the tail.** The left side's chart sits higher on the sheet: paint the rudder to its head (row
+  126), keeping the maker's badge, or the top of the author's cross shows behind the one drawn again. The viewer's panel
+  hides it at `-90 4 0.62`; look at `-90 4 1.2`.
 - **Decisions that must survive:** default livery `factory-2`, a plain machine keeping serial D.2958; Richthofen's
   carries no serial. LINEN (226,217,194), BROWN (112,60,40), OLIVE (84,88,52) in paint.py, matched to the photographs
   (the brown has no period colour photo: a judgement). The rudder in shade is grey and is right (Orchestrator).
