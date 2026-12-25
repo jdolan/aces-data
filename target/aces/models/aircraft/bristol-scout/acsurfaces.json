@@ -132,8 +132,8 @@
     "fabric": {
      "spec_mean": 0.18,
      "texels": 899057,
-     "tilt_mean": 1.23,
-     "tilt_p95": 2.98
+     "tilt_mean": 0.91,
+     "tilt_p95": 1.86
     },
     "metal": {
      "spec_mean": 0.557,
@@ -159,12 +159,12 @@
     "ribbed": {
      "spec_mean": 0.178,
      "texels": 2688195,
-     "tilt_mean": 5.12,
-     "tilt_p95": 12.89
+     "tilt_mean": 2.94,
+     "tilt_p95": 6.99
     }
    },
    "diffuse": {
-    "source": "~/Coding/aces-sources/bristol-scout/up/Bristol2.png",
+    "source": "/Users/jdolan/Coding/polish-bristol-scout/scripts/aces/surfaces/../../../build/aircraft/bristol-scout.work/Bristol2.png",
     "tint_spread": 0.0198
    },
    "source": "Bristol2.png"
