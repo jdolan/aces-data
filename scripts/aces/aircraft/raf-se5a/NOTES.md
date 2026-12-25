@@ -15,6 +15,9 @@ Its order: finishes.py, engine_bay.py, cockpit.py, parts.py, `acsurfaces.py buil
 **The cut-out's edge** (Jay: striped from the pilot's seat) is laid flat on the underside's cloth by finishes.py's edges(); it is
 safe to run again.
 
+**Teeth down the decking's spine** were the sheet's mustard beyond the chart, whose edge the spine lies along:
+acbleed.py, in rebuild.sh after the detail build. Photograph f904 has that decking plain PC10.
+
 **Left to do, worst first:**
 1. Exhaust front is a flat cap; wheel covers are flat discs with a dot hub: geometry.
 2. One livery only (McCudden). Texel density 162 a metre: the skin was not laid out again.
