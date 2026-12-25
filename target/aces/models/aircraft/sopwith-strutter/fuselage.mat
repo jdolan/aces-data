@@ -2,7 +2,7 @@
 	diffusemap aircraft/sopwith-strutter/fuselage
 	roughness 2
 	hardness 1
-	specularity 3.25
+	specularity 2.5
 	normalmap aircraft/sopwith-strutter/fuselage_norm
 	specularmap aircraft/sopwith-strutter/fuselage_spec
 }

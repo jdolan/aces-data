@@ -15,4 +15,5 @@ HEAVY="$HOME/Coding/aces-sources/tools/pictures/heavy.sh"
 $HEAVY $PY acsurfaces.py build surfaces/$N.py
 $PY acdetail.py classes detail/$N.py
 $PY "$HERE/cream.py" $N        # the linen cream, in the clean skin that the build has just written
+$PY "$HERE/markings.py" $N     # the cockades sharp, and the script off the rudders, in the same skin
 $HEAVY $PY acdetail.py build detail/$N.py

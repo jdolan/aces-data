@@ -36,6 +36,44 @@ POSTS = ('aircraft/albatros-c3/albatros_ciii_f', 'gunsteel')
 ENGINES = (0.8, -0.7, 1.3, 3.1)
 
 
+# Each radiator, in a nacelle: its block's faces sample this part of the grey swatch, and the shutters and
+# their frame before it the rest. Each with the shared material it takes.
+CORE = [((0.5, 0.0, 0.5625, 0.125), 'radiator'), ((0.5625, 0.0, 0.75, 0.125), 'gunsteel')]
+
+
+def radiators():
+    """The radiators' cores onto the shared honeycomb core, and the shutters before them onto the dark steel:
+    both wore a mottled grey that turned to dust in the light."""
+    for swatch, name in CORE:
+        radiator_part(swatch, name)
+
+
+def radiator_part(swatch, name):
+    own = 'aircraft/%s/to-%s' % (AIRCRAFT, name)
+    u0, v0, u1, v1 = swatch
+    for path in sorted(glob.glob(os.path.join(MODEL, 'wing-*.obj'))):
+        lines = open(path).read().split('\n')
+        vt = np.array([[float(a) for a in l.split()[1:3]] for l in lines if l.startswith('vt ')])
+        v = np.array([[float(a) for a in l.split()[1:4]] for l in lines if l.startswith('v ')])
+        kept, moved, material = [], [], None
+        for line in lines:
+            if line.startswith('usemtl '):
+                material = line.split()[1]
+            if line.startswith('f ') and material == SKIN:
+                t = vt[[int(c.split('/')[1]) - 1 for c in line.split()[1:]]]
+                x, y, z = v[[int(c.split('/')[0]) - 1 for c in line.split()[1:]]].mean(0)
+                if ((t[:, 0] >= u0).all() and (t[:, 0] <= u1).all() and (t[:, 1] >= v0).all() and (t[:, 1] <= v1).all()
+                        and x > ENGINES[0] and y > ENGINES[1] and ENGINES[2] < abs(z) < ENGINES[3]):
+                    moved.append(line)
+                    continue
+            kept.append(line)
+        if moved:
+            while kept and not kept[-1]:
+                kept.pop()
+            open(path, 'w').write('\n'.join(kept + ['usemtl ' + own] + moved) + '\n')
+    materials.assign(AIRCRAFT, own, name)
+
+
 def main():
     for (u0, v0, u1, v1), name in SWATCHES:
         own = 'aircraft/%s/to-%s' % (AIRCRAFT, name)
@@ -62,6 +100,7 @@ def main():
         materials.assign(AIRCRAFT, own, name)
     materials.assign(AIRCRAFT, *TANK)
     materials.assign(AIRCRAFT, *POSTS)
+    radiators()
 
 
 if __name__ == '__main__':

@@ -81,8 +81,8 @@ def write():
     broad = noise(shape, 8, 1926)
     computed('brass', flat((104.0, 78.0, 38.0), 1 + 0.12 * broad), 0.05 * fine,
              flat((110.0, 90.0, 52.0), 1 + 0.12 * broad), 200)
-    computed('rubber', flat((24.0, 23.0, 22.0), 1 + 0.06 * fine + 0.08 * broad), 0.25 * fine,
-             16 * (1 + 0.1 * broad), 90)
+    # black, a little clouded, with no relief: any relief read as lumps in the sun, and a warm black as brown
+    computed('rubber', flat((27.0, 27.0, 28.0), 1 + 0.03 * broad), np.zeros(shape), 16 + 0 * broad, 60)
     # the radiator's core: a whole number of cells each way, so that it repeats without a seam
     w, h = shape[1], shape[0]
     across, up = FINISH['radiator'][1]
