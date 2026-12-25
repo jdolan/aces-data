@@ -38,10 +38,6 @@ FUSELAGE = (0, 735, 1960, 1790)
 # it (a row, from a column to a column)
 SEAMS_X = (200, 524, 822, 1124, 1398, 1662)
 SEAMS_Y = ((905, 1345, 1745), (1487, 1345, 1745), (1002, 822, 1500), (1397, 822, 1500))
-# the wing sheets, and the printed plates by the lower wing's roots, above and below
-WINGS = ('albd2_W', '460-16W', '1782-16W', '1773-16W', '910-16W')
-PLATES = ((722, 842, 803, 873), (722, 969, 803, 998), (788, 876, 818, 915), (766, 1202, 808, 1262),
-          (722, 1287, 808, 1378))
 # the cockpit's opening and its rim, whose dark leather is no stain
 RIM = (1140, 1040, 1420, 1350)
 # the default's crosses with their white fields, in the upscale's 2048 texels from its top left: the fuselage's two,
@@ -193,14 +189,3 @@ for name in SHEETS:
         small = Image.open(os.path.join(UP, name + '.png')).convert('RGB').resize((1024, 1024), Image.LANCZOS)
         Image.fromarray(bare(np.asarray(small))).save(os.path.join(UP, name + '_bare_source.png'))
     print(name, 'wood %.2f metal %.2f' % (wood.mean(), metal.mean()))
-
-# The wing sheets, without the printed plates by the lower wing's roots: each filled column by column, along the
-# ribs, from the cloth above and below it; the right wing's are the left's mirrored about the sheet's middle.
-for name in WINGS:
-    rgb = np.asarray(Image.open(os.path.join(UP, name + '.png')).convert('RGB')).copy()
-    size = rgb.shape[1]
-    for x0, y0, x1, y1 in PLATES + tuple((size - 207 - x1, y0, size - 207 - x0, y1) for x0, y0, x1, y1 in PLATES):
-        above, below = rgb[y0 - 6:y0 - 2, x0:x1].mean(0), rgb[y1 + 2:y1 + 6, x0:x1].mean(0)
-        t = np.linspace(0, 1, y1 - y0)[:, None, None]
-        rgb[y0:y1, x0:x1] = np.round(above[None] * (1 - t) + below[None] * t).astype(np.uint8)
-    Image.fromarray(rgb).save(os.path.join(UP, name + '_clean.png'))
