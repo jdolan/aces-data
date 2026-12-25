@@ -1,0 +1,273 @@
+#!/usr/bin/env python3
+"""
+Gives the parts of the Nieuport 17 that are not fabric materials of their own, in the shipped OBJs. X-Plane's model
+names no parts, and drew them all from corners of the wings' and the fuselage's skins: the cowling read as soiled
+cloth, the struts as orange planks, the tyres as mustard, the fittings as white sticks.
+
+- the cowling, the fuselage ahead of the engine's bulkhead: cowl, bare aluminium sheet with no relief, wrapped
+  about the engine's axis;
+- the interplane struts and the small sticks of the centre section: the shared spruce, its grain along each;
+- the cabane's struts, the undercarriage's legs and the wheels' covers: dope, the aluminium paint of the fabric,
+  plain;
+- the tyres: the shared rubber;
+- the wires: the shared gun steel;
+- the fittings, horns, pulleys, axle and the tailplane's braces: the shared casting, a dark grey that takes the
+  light as steel does;
+- the tail skid and its fin: the shared spruce;
+- the propeller: propeller, a picture from where each texel is on the blade (aircraft/aeg-g4/metals.py), in a
+  lighter varnish.
+
+    finishes.py
+
+What a face is, is read from its piece, the faces that share corners with it: its size, its place and its file. Run
+with Python's -I, after mend.py; needs numpy, scipy and Pillow. Run it again and only the textures are written, the
+same.
+"""
+import collections, glob, importlib.util, os, sys
+import numpy as np
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+SCRIPTS = os.path.dirname(os.path.dirname(HERE))
+sys.path[:0] = [SCRIPTS, os.path.join(SCRIPTS, 'surfaces')]
+import rewood
+from acmaps import noise, write_material
+from PIL import Image
+
+spec = importlib.util.spec_from_file_location('aeg_metals', os.path.join(SCRIPTS, 'aircraft', 'aeg-g4', 'metals.py'))
+aeg = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(aeg)
+
+FOLDER = os.path.normpath(os.path.join(SCRIPTS, '..', '..', 'target', 'aces', 'models', 'aircraft', 'nieuport-17'))
+M = 'aircraft/nieuport-17/'
+aeg.FOLDER, aeg.M = FOLDER, M                   # its propeller's picture, written here
+WINGS, HULL = M + 'ali', M + 'fuso'
+X, UP, ACROSS = 0, 1, 2                         # an OBJ's axes: toward the nose, up, toward a wing
+CAST, BLUED, RUBBER, SPRUCE = 'materials/casting', 'materials/gunsteel', 'materials/rubber', 'woods/spruce'
+AXIS = 0.119                                    # the engine's axis, above the OBJ's origin
+BULKHEAD = 2.40                                 # the cowling is the fuselage ahead of this
+SHEET = 0.5                                     # metres to one repeat of the cowl's sheet
+COVER = 0.215                                   # a wheel's cover reaches this far from its axle; the tyre lies beyond
+# The aluminium paint, as the skins' fabric is painted (clean.py's DOPE), and the bare sheet of the cowling.
+DOPE = (150.0, 152.0, 150.0)
+BARE = (104.0, 106.0, 108.0)
+# roughness, hardness, specularity
+FINISH = {'cowl': (0.5, 1.75, 2.0), 'dope': (1.0, 1.0, 1.5)}
+
+
+def kind(name, source, n, lo, hi):
+    """What a piece is, from its file, the skin that it wore, its count of faces and its box: None to leave it."""
+    size = hi - lo
+    if source == WINGS:
+        if size[UP] < 0.25 and size[ACROSS] > 0.9 and size[X] > 0.3:
+            return None                                             # a wing, an aileron, the tailplane, an elevator
+        if size[UP] > 1.0 and n >= 200 and name.startswith('wing-'):
+            return 'wood'                                           # an interplane strut
+        if n == 12 and size[ACROSS] > 0.12 and size[X] < 0.03 and lo[UP] > 0.9:
+            return 'wood'                                           # the centre section's sticks
+        if (name == 'nieuport-17.obj' and n >= 40 and size[UP] > 0.35 and lo[X] > 1.5 and size[X] > 0.03
+                and max(size[X], size[ACROSS]) < 0.6):
+            return 'paint'                                          # a cabane strut
+        return 'wire' if thin(n, size) else 'metal'
+    if name == 'wheels.obj' and n > 1000:
+        return 'wheel'
+    if name == 'nieuport-17.obj' and n > 1500:
+        return 'hull'
+    if lo[UP] < -0.85 and size[UP] > 0.15 and n >= 80 and size[ACROSS] < 0.4:
+        return 'paint'                                              # an undercarriage leg, and its foot
+    if hi[X] < -1.5 and hi[UP] < 0.2 and abs(lo[ACROSS]) < 0.04 and size[ACROSS] < 0.07:
+        return 'wood'                                               # the tail skid and its fin
+    if n >= 136 and size[UP] > 0.1 and (lo[UP] > 0.05 or name == 'rudder.obj'):
+        return None                                                 # the head fairing, its pad, the stern, the rudder
+    if size[X] < 0.02 and size[UP] > 1.0:
+        return None                                                 # a bulkhead in the cockpit
+    if lo[UP] > 0.5 and size[ACROSS] > 0.5:
+        return None                                                 # the deck's rim ahead of the cockpit
+    return 'wire' if thin(n, size) else 'metal'
+
+
+def thin(n, size):
+    """Whether a piece of few faces is a wire: long, or several that share an end."""
+    return n <= 64 and size.max() > 0.5 and np.linalg.norm(size) > 0.6      # the tailplane's braces are shorter
+
+
+# ---- laying each kind
+
+def lay_cowl(places):
+    """Wrapped about the engine's axis; what faces ahead, flat."""
+    out = []
+    for p in places:
+        if abs(aeg.facing(p)[X]) > 0.7:
+            out.append(('cowl', [(q[UP] / SHEET, q[ACROSS] / SHEET) for q in p]))
+            continue
+        phi = np.arctan2(p[:, ACROSS], p[:, UP] - AXIS)
+        if np.ptp(phi) > np.pi:
+            phi[phi < 0] += 2 * np.pi
+        out.append(('cowl', list(zip(p[:, X] / SHEET, phi * 0.5 / SHEET))))
+    return out
+
+
+def lay_hull(places):
+    """The fuselage's one piece: its cowling leaves the skin, the rest stays."""
+    cowl = [i for i, p in enumerate(places) if p[:, X].mean() > BULKHEAD]
+    out = [None] * len(places)
+    for i, laid in zip(cowl, lay_cowl([places[i] for i in cowl])):
+        out[i] = laid
+    return out
+
+
+def lay_wheel(places):
+    """A wheel: its cover, within COVER of the axle, on the paint, flat across the wheel; its tyre on rubber."""
+    points = np.concatenate(places)
+    axle = (points.min(0) + points.max(0)) / 2
+    out = [None] * len(places)
+    tyre = []
+    for i, p in enumerate(places):
+        if np.hypot(p[:, X] - axle[X], p[:, UP] - axle[UP]).max() < COVER:
+            out[i] = ('dope', [((q[X] - axle[X]) / 0.5 + 0.5, (q[UP] - axle[UP]) / 0.5 + 0.5) for q in p])
+        else:
+            tyre.append(i)
+    for i, laid in zip(tyre, aeg.lay_tile([places[i] for i in tyre], RUBBER)):
+        out[i] = laid
+    return out
+
+
+def lay_propeller(places, uvs):
+    """The propeller keeps its texture coordinates, spread over a picture of its own."""
+    low, span = SPREAD
+    return [('propeller', list(map(tuple, 0.02 + 0.96 * (one - low) / span))) for one in uvs]
+
+
+LAY = {'hull': lay_hull, 'wheel': lay_wheel,
+       'wood': lambda q: aeg.lay_tile(q, SPRUCE), 'paint': lambda q: aeg.lay_tile(q, 'dope', 0.25),
+       'wire': lambda q: aeg.lay_tile(q, BLUED), 'metal': lambda q: aeg.lay_tile(q, CAST)}
+
+
+# ---- the pictures
+
+def cowl():
+    """Bare aluminium sheet, half a metre square: no relief, so that a face's own mapping turns no slope (the
+    Caudron's lesson), a faint clouding and a fainter streak about the nose."""
+    size = 512
+    broad, streak = noise((size, size), 90, 1916), noise((size, size), (2.5, 160), 1917)
+    tone = 1 + 0.035 * broad + 0.02 * streak
+    shine = np.clip(112 * (1 + 0.05 * broad + 0.04 * streak), 20, 235)
+    write_material(FOLDER, M, 'cowl', np.array(BARE) * tone[..., None], np.zeros((size, size)),
+                   np.dstack((shine, shine, shine * 1.02)), 186 + 8 * streak, FINISH['cowl'])
+
+
+def dope():
+    """The aluminium paint on struts, legs and wheel covers, a quarter of a metre: plain, a faint clouding."""
+    size = 256
+    broad, fine = noise((size, size), 50, 1918), noise((size, size), 1.5, 1919)
+    tone = 1 + 0.03 * broad + 0.008 * fine
+    write_material(FOLDER, M, 'dope', np.array(DOPE) * tone[..., None], 0.03 * fine,
+                   np.full((size, size, 3), 46.0), 110 + 6 * broad, FINISH['dope'])
+
+
+def varnish():
+    """The propeller's wood, lighter: aeg.propeller() paints the AEG's dark walnut and ash. The boss's steel is
+    left."""
+    path = os.path.join(FOLDER, 'propeller.jpg')
+    a = np.asarray(Image.open(path).convert('RGB'), float)
+    wood = (a[..., 0] > 1.25 * a[..., 2])[..., None]
+    Image.fromarray(np.clip(np.where(wood, a * VARNISH, a), 0, 255).astype(np.uint8)).save(path, quality=92)
+
+
+VARNISH = (2.6, 2.3, 1.9)
+
+
+# ---- moving the faces
+
+def move(path):
+    """Moves one file's faces to the materials that their kinds take; counts them by kind."""
+    name = os.path.basename(path)
+    body, rest = rewood.read_obj(path)
+    v = np.array([[float(a) for a in l.split()[1:4]] for l in body if l.startswith('v ')])
+    # mend.py's texture coordinates follow acleather.py's mark, so every one in the file counts, and new ones go last
+    vt = np.array([[float(a) for a in l.split()[1:3]] for l in body + rest if l.startswith('vt ')])
+    faces, material = collections.defaultdict(list), None
+    for k, line in enumerate(body):
+        if line.startswith('usemtl '):
+            material = line.split()[1]
+        elif line.startswith('f ') and material in (WINGS, HULL, M + 'propeller'):
+            corners = [c.split('/') for c in line.split()[1:]]
+            faces[material].append((k, corners, v[[int(c[0]) - 1 for c in corners]],
+                                    vt[[int(c[1]) - 1 for c in corners]]))
+    kinds = collections.defaultdict(list)
+    for source in (WINGS, HULL):
+        its = faces.get(source, [])
+        for part in aeg.pieces([f[2] for f in its]):
+            points = np.concatenate([its[i][2] for i in part])
+            what = kind(name, source, len(part), points.min(0), points.max(0))
+            if what:
+                kinds[what] += [its[i] for i in part]
+    if SPREAD is not None and faces.get(M + 'propeller'):
+        kinds['propeller'] = faces[M + 'propeller']
+    if not kinds:
+        return {}
+    fresh, groups, gone, count = [], collections.defaultdict(list), set(), {}
+    for what, its in kinds.items():
+        places, uvs = [f[2] for f in its], [f[3] for f in its]
+        laid = lay_propeller(places, uvs) if what == 'propeller' else LAY[what](places)
+        count[what] = 0
+        for (k, corners, _, _), one in zip(its, laid):
+            if one is None:
+                continue
+            target, uv = one
+            for c, at in zip(corners, uv):
+                fresh.append('vt %.5f %.5f' % tuple(at))
+                c[1] = str(len(vt) + len(fresh))
+            groups[target if '/' in target else M + target].append('f ' + ' '.join('/'.join(c) for c in corners))
+            gone.add(k)
+            count[what] += 1
+    if not gone:
+        return {}
+    kept = [l for k, l in enumerate(body) if k not in gone]
+    kept = [l for i, l in enumerate(kept)                        # no group is left empty
+            if not l.startswith('usemtl ') or (i + 1 < len(kept) and kept[i + 1].startswith('f '))]
+    while kept and not kept[-1]:
+        kept.pop()
+    for to in sorted(groups):
+        kept += ['usemtl ' + to] + groups[to]
+    with open(path, 'w') as f:
+        f.write('\n'.join(kept + rest + fresh) + '\n')
+    return {what: n for what, n in count.items() if n}
+
+
+SPREAD = None                                   # the propeller's texture coordinates' corner and span, if not yet spread
+
+
+def spread(paths):
+    uv = np.array([[float(a) for a in l.split()[1:3]] for path in paths for l in open(path) if l.startswith('vt ')])
+    used = []
+    for path in paths:
+        lines = open(path).read().split('\n')
+        vt = [l for l in lines if l.startswith('vt ')]
+        material = None
+        for l in lines:
+            if l.startswith('usemtl '):
+                material = l.split()[1]
+            elif l.startswith('f ') and material == M + 'propeller':
+                used += [[float(a) for a in vt[int(c.split('/')[1]) - 1].split()[1:3]] for c in l.split()[1:]]
+    used = np.array(used)
+    if len(used) and (used.min() > 0.03 or used.max() < 0.97):
+        return used.min(0), np.ptp(used, axis=0)
+    return None
+
+
+def main():
+    global SPREAD
+    PROPELLERS = [os.path.join(FOLDER, n) for n in ('propeller.obj', 'propeller-hub.obj')]
+    SPREAD = spread(PROPELLERS)
+    total = collections.Counter()
+    for path in sorted(glob.glob(os.path.join(FOLDER, '*.obj'))):
+        total.update(move(path))
+    cowl()
+    dope()
+    aeg.propeller(PROPELLERS)
+    varnish()
+    print(', '.join('%d %s faces' % (n, what) for what, n in sorted(total.items())) or 'the parts have their materials')
+
+
+if __name__ == '__main__':
+    main()
