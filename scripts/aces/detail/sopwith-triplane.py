@@ -54,6 +54,7 @@ SKINS = {
                  ('leather', dict(rect=(32, 1020, 1040, 1600))),
                  ('aluminium', dict(rect=(1060, 1020, 2020, 1600))),
                  ('steel', dict(select=grey(0.6, 0.8)))],
-        positional=False, blacken=1.0, scratches=1.2, machining=2.0),
+        positional=False, blacken=1.0, scratches=1.2, machining=2.0,
+        blued=(0.13, 0.135, 0.15)),         # lighter than the builder's: at its blue-black the gun showed no form
     'coaming': COAMING,
 }
