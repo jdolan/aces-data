@@ -183,6 +183,8 @@ photograph, leave the fleet's defaults.
 
 ### Markings and liveries
 
+- **No swastika in any livery or picture**, though some pilots wore one for luck: a public release could be restricted
+  for it. Leave it out in the script, as `albatros-d3/paint.py` `unemblemed` does for Voss.
 - Markings in a source skin ghost through every livery in paint, relief and wear. Paint them out of the clean skin
   (`plain.py`s, or `UNDER = {skin: steps}` in the liveries recipe), and paint the default's back as a livery step.
 - A livery with no step for a skin wears the DEFAULT's: give it a step that changes nothing.
