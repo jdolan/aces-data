@@ -102,13 +102,14 @@ def on_cover(q):
 
 
 def cowl():
-    """The cowl's own material: the shared cast aluminium's picture, a third lighter (the Sk 1's nose is one pale grey
+    """The cowl's own material: the shared cast aluminium's picture, lighter and plainer (the Sk 1's nose is one pale grey
     all round; the casting's own is dark for a part in shade) and with a gentler relief, its maps the casting's."""
     src = os.path.join(materials.MODELS, 'materials', 'casting.jpg')
-    grey = np.clip(np.asarray(rewood.Image.open(src).convert('RGB')).astype(np.float32) * 1.6, 0, 255).astype(np.uint8)
+    grey = np.asarray(rewood.Image.open(src).convert('RGB')).astype(np.float32) * 1.6
+    grey = np.clip(0.25 * grey + 0.75 * grey.mean((0, 1)), 0, 255).astype(np.uint8)       # paint: a quarter of the casting's mottle
     rewood.Image.fromarray(grey).save(os.path.join(FOLDER, 'cowl.jpg'), quality=95, subsampling=0)
     with open(os.path.join(FOLDER, 'cowl.mat'), 'w') as f:
-        f.write('{\n\tdiffusemap aircraft/albatros-b2/cowl\n\troughness 0.5\n\thardness 1.5\n\tspecularity 2\n'
+        f.write('{\n\tdiffusemap aircraft/albatros-b2/cowl\n\troughness 0.1\n\thardness 1.5\n\tspecularity 2\n'
                 '\tnormalmap materials/casting_norm\n\tspecularmap materials/casting_spec\n}\n')
 
 
