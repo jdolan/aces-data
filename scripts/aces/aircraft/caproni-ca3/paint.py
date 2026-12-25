@@ -41,7 +41,7 @@ def base(seed):
     cloud = noise((SIZE, SIZE), 80, seed).astype(np.float32)
     mottle = noise((SIZE, SIZE), 18, seed + 1).astype(np.float32)
     weave = noise((SIZE, SIZE), 0.7, seed + 2).astype(np.float32)
-    tone = 1 + 0.035 * cloud + 0.02 * mottle + 0.012 * weave
+    tone = 1 + 0.02 * cloud + 0.012 * mottle + 0.01 * weave
     return cloud, mottle, LINEN[None, None] * tone[..., None]
 
 
@@ -170,7 +170,7 @@ def trim(folder, prefix):
     n = 512
     grain = noise((n, n), (1.0, 90), 1921).astype(np.float32)
     broad = noise((n, n), (20, 120), 1922).astype(np.float32)
-    colour = np.array((92.0, 58.0, 34.0), np.float32)[None, None] * (1 + 0.06 * grain + 0.04 * broad)[..., None]
+    colour = np.array((76.0, 47.0, 28.0), np.float32)[None, None] * (1 + 0.06 * grain + 0.04 * broad)[..., None]
     material(folder, prefix, 'trim', colour, 0.1 * grain, 30 * (1 + 0.04 * grain), 105, (1.0, 1.5, 2.0))
 
 
