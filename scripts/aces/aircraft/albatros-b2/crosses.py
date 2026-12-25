@@ -88,16 +88,20 @@ def tint(up):
     recipe = acsurfaces.load_recipe(os.path.join(SCRIPTS, 'surfaces', 'albatros-b2.py'))
     h, w = up.shape[:2]
     wood, cloth = np.zeros((h, w), bool), np.zeros((h, w), bool)
+    rudder = np.zeros((h, w), bool)
     for path, tris in acsurfaces.source_objects(recipe, 'texture.png').items():
         if re.search(WOOD, path):
             wood |= acsurfaces.draw_mask(tris, w, h)
         elif re.search(CLOTH, path):
             cloth |= acsurfaces.draw_mask(tris, w, h)
+            if re.search(r'direction', path):
+                rudder |= acsurfaces.draw_mask(tris, w, h)
     fin = fin_triangles()
     if fin:                         # the fin is fabric on the Sk 1: its faces, in the fuselage's part of the sheet, are the cloth's
         f = acsurfaces.draw_mask(fin, w, h)
         wood &= ~ndimage.binary_dilation(f, iterations=2)
         cloth |= f
+        rudder |= f
     wood = ndimage.binary_dilation(wood, iterations=4)
     cloth = ndimage.binary_dilation(cloth & ~wood, iterations=4)
     lum = up @ np.array([0.299, 0.587, 0.114], np.float32)
@@ -108,6 +112,9 @@ def tint(up):
     weight = ndimage.gaussian_filter(cloth.astype(np.float32), 60)
     about = np.stack([ndimage.gaussian_filter(up[..., i] * cloth, 60) for i in range(3)], -1) / np.maximum(weight, 1e-3)[..., None]
     up[cloth] = (0.5 * up + 0.5 * about)[cloth]
+    # the rudder and fin, whose painted rib shadows band them: nearly all the way (the Sk 1's are plain cloth)
+    rudder = ndimage.binary_dilation(rudder, iterations=4) & cloth
+    up[rudder] = (0.3 * up + 0.7 * about)[rudder]
     up[cloth] = np.clip(up[cloth] * FABRIC[None], 0, 255)
     # the plywood's panel joints and the nail lines beside them: faint, a darker line a texel or two wide and rows of
     # dots, across the fuselage every 0.47 of the sheet's width a hundredth

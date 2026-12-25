@@ -205,7 +205,7 @@ def wood(faces):
     # the plies, through the blade: two woods a shade apart, a faint glue line between
     t = (pos[..., X] + 0.007) / PLY + 0.05 * cloud
     k, f = np.floor(t), t - np.floor(t)
-    dark, light = np.array((77.0, 37.0, 14.0)), np.array((91.0, 46.0, 17.0))
+    dark, light = np.array((72.0, 43.0, 20.0)), np.array((98.0, 61.0, 28.0))     # walnut and ash, browner than the struts' spruce is orange
     colour = np.where((k % 2 == 0)[..., None], dark, light) * (1 + 0.05 * cloud + 0.03 * fibres)[..., None]
     colour *= (1 - 0.12 * np.clip(1 - np.minimum(f, 1 - f) / 0.05, 0, 1))[..., None]
     # each ply's growth rings, which the blade's shape cuts as it cuts the plies: fine dark lines, long along the blade
