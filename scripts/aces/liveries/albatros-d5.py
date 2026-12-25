@@ -52,6 +52,13 @@ def cross(rect, border):
         (xa, xb), (ya, yb) = np.percentile(P['x'][dark], [1, 99]), np.percentile(P['y'][dark], [1, 99])
         cx, cy, R = (xa + xb) / 2, (ya + yb) / 2, 0.95 * (xb - xa + yb - ya) / 4      # its border within the panel
         side = np.sign(np.nanmean(N['z'][dark]))
+        # whole, on the side: no taller than what of the airframe faces sideways at its station, so that no arm
+        # runs under the belly or over the back
+        flank = np.isfinite(P['x']) & (np.abs(P['x'] - cx) < 0.1) & (np.sign(N['z']) == side) & \
+            (np.abs(N['z']) > 0.5) & (np.abs(P['y'] - cy) < 2 * R)
+        lo, hi = np.percentile(P['y'][flank], [1, 99])
+        R = min(R, (hi - lo) / 2 - border - 0.01)
+        cy = float(np.clip(cy, lo + R + border + 0.01, hi - R - border - 0.01))
         u, v = np.abs(P['x'] - cx), np.abs(P['y'] - cy)
 
         def arm(a, b):
@@ -61,7 +68,9 @@ def cross(rect, border):
         inner = np.clip(0.5 + d / 0.004, 0, 1)
         outer = np.clip(0.5 + (d + border) / 0.004, 0, 1) if border else inner
         colour = (np.array(WHITE, np.float32) * (1 - inner[..., None]) + np.array(BLACK, np.float32) * inner[..., None]) / 255
-        return colour, (outer * (near & (np.sign(N['z']) == side))).astype(np.float32)
+        reach = R + border + 0.02
+        on = (np.sign(N['z']) == side) & (np.nan_to_num(u, nan=9) < reach) & (np.nan_to_num(v, nan=9) < reach)
+        return colour, (outer * on).astype(np.float32)
     return draw
 
 
