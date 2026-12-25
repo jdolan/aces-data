@@ -74,7 +74,7 @@ def kind(name, material, faces, lo, hi):
         return STEEL if rod else None
     if n >= 1200 and size[0] > 1.0:
         return None                                                     # the fuselage's skin, the centre section
-    if rod and abs(z) < 0.3 and x < 2.0 and y > 0.9:
+    if 1.0 < x < 2.6 and lo[1] < 0.85 and hi[1] > 1.0 and size[1] > 0.35 and hi[2] - lo[2] < 1.0 and n < 1200:
         return SPRUCE                                                   # the centre-section struts
     if 0.45 < x < 2.2 and 0.45 < y < 0.9 and abs(z) < 0.3:
         return GUNSTEEL
@@ -91,6 +91,21 @@ def kind(name, material, faces, lo, hi):
     if x > 3.3:
         return ALUMINIUM
     return STEEL
+
+
+BOXED = (ALUMINIUM, CASTING)
+
+
+def lay_boxed(obj, faces, material):
+    """Maps faces across the two axes that face the most, at the scale of the material's picture, u toward the nose
+    where it can be: a large part reads as one piece of sheet, and not as a mosaic of its faces."""
+    tile = o400.TILE[material]
+    out = obj.groups.setdefault(material, [])
+    for face in faces:
+        p = np.array([obj.p[c[0] - 1] for c in face])
+        i, j = [k for k in range(3) if k != int(np.argmax(np.abs(obj.facing(face))))]
+        out.append([(v, obj.texture((round(obj.p[v - 1][i] / tile[0], 5), round(obj.p[v - 1][j] / tile[1], 5))), n)
+                    for v, _, n in face])
 
 
 def main():
@@ -114,7 +129,7 @@ def main():
             if name != 'propeller.obj':
                 obj.groups[material] = kept
         for target, faces in moved.items():
-            o400.lay_rods(obj, faces, target)
+            (lay_boxed if target in BOXED else o400.lay_rods)(obj, faces, target)
             totals[target] = totals.get(target, 0) + len(faces)
         obj.groups = {k: v for k, v in obj.groups.items() if v}
         obj.write()
