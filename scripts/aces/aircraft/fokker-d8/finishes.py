@@ -96,7 +96,7 @@ def propeller():
     # and its plies nearer one another in tone, half their contrast: seven stripes of walnut and ash read as a zebra's
     light = rgb.sum(-1, keepdims=True)
     even = (light[wood].mean() / np.maximum(light, 1)) ** 0.5
-    rgb = np.where(wood, rgb * even * np.array((2.0, 1.75, 1.4), np.float32), rgb)
+    rgb = np.where(wood, rgb * even * np.array((2.13, 2.2, 1.85), np.float32), rgb)
     Image.fromarray(np.clip(rgb, 0, 255).round().astype(np.uint8), 'RGB').save(file, quality=92)
     # No relief: the blades' charts are slivers, across which the grain's slopes broke the varnish's highlight
     # into pale flecks along each blade.
