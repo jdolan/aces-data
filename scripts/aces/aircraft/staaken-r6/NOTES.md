@@ -1,7 +1,7 @@
 # staaken-r6: where its polishing stands, 25 December 2026
 
 **State:** the last pass, 25 Dec, on `polish-staaken-r6` (round two, 486426ed, is on main). A dark night bomber in
-large hand-painted polygons that run round the fuselage, satin-black strapped nacelles, laminated propellers,
+large hand-painted polygons, satin-black strapped nacelles, laminated propellers,
 steel-tube struts; sheets of 4096 for wings and fuselage (96 texels a metre, from 48). Its cabin is lined in ply,
 nine dials stand on its board, its windows are clear, and its ribs are faint.
 
@@ -24,7 +24,10 @@ nine dials stand on its board, its windows are clear, and its ribs are faint.
 4. Nose gunner's coat through the skin below the ring (view from below the nose): lower seat or a ring floor.
 5. Tailplane and lower wing tips are stepped. Not checked against `three-view-1919-typ-r6.jpg`: do that first.
 6. Audit: "the nose wears the wings' picture over 10.3 m2", never looked into. 6 "white" parts are the crosses' fields.
-7. One seam of the unrolled hexagons runs along the fuselage's lower left edge; fins and fuselage ends are flat fields.
+7. The fuselage's polygons break at each of its corners: each face takes the flat field of the axis it faces most.
+   night.py's `hull()` and `unrolled()` lay them round the fuselage instead, but are off (`UNROLL = False`): on the
+   cabin's sides they came out as tall slivers, so the sections hull() measures there are wrong (too deep or too
+   wide: wing roots or the cabin's floor counted in). Round two's build began before that code, so main never had it.
 8. No second livery. R.30 flew in fine printed fabric, an even dark tone: a livery with a photograph behind it.
 9. No blind second look since the first version; no full views.sh set since then either.
 
