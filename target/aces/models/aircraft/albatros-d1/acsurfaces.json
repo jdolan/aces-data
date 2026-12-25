@@ -80,22 +80,22 @@
   "albd2_f": {
    "classes": {
     "fittings": {
-     "spec_mean": 0.486,
-     "texels": 55155,
+     "spec_mean": 0.487,
+     "texels": 56619,
      "tilt_mean": 0.89,
-     "tilt_p95": 2.89
+     "tilt_p95": 2.87
     },
     "metal": {
-     "spec_mean": 0.544,
-     "texels": 186999,
-     "tilt_mean": 0.52,
-     "tilt_p95": 1.52
+     "spec_mean": 0.555,
+     "texels": 74170,
+     "tilt_mean": 0.24,
+     "tilt_p95": 0.7
     },
     "plywood": {
      "spec_mean": 0.298,
-     "texels": 1867337,
-     "tilt_mean": 1.68,
-     "tilt_p95": 3.92
+     "texels": 1883687,
+     "tilt_mean": 0.36,
+     "tilt_p95": 0.82
     },
     "prop": {
      "spec_mean": 0.448,
@@ -106,14 +106,8 @@
     "ribbed": {
      "spec_mean": 0.175,
      "texels": 121531,
-     "tilt_mean": 2.89,
-     "tilt_p95": 7.46
-    },
-    "strut": {
-     "spec_mean": 0.299,
-     "texels": 122415,
-     "tilt_mean": 0.48,
-     "tilt_p95": 1.03
+     "tilt_mean": 1.1,
+     "tilt_p95": 2.35
     },
     "tyre": {
      "spec_mean": 0.101,
@@ -123,8 +117,8 @@
     }
    },
    "diffuse": {
-    "source": "~/Coding/aces-sources/albatros-d1/up/albd2_F.png",
-    "tint_spread": 0.0242
+    "source": "~/Coding/aces-sources/albatros-d1/up/albd2_F_varnished.png",
+    "tint_spread": 0.0196
    },
    "source": "albd2_F.png"
   },
@@ -133,14 +127,8 @@
     "ribbed": {
      "spec_mean": 0.177,
      "texels": 2767290,
-     "tilt_mean": 10.39,
-     "tilt_p95": 27.54
-    },
-    "strut": {
-     "spec_mean": 0.3,
-     "texels": 25933,
-     "tilt_mean": 0.47,
-     "tilt_p95": 1.08
+     "tilt_mean": 5.71,
+     "tilt_p95": 15.91
     }
    },
    "diffuse": {

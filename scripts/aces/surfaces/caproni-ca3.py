@@ -63,7 +63,8 @@ UNIFORM = {'rpm': 0.6}
 MATERIALS = [
     (r'wings|hull', dict(roughness=1.5, hardness=1.0, specularity=3.25)),
     (r'tank|gunsteel|trim|boss', dict(roughness=1.0, hardness=1.5, specularity=2.0)),
-    (r'tyre', dict(roughness=1.0, hardness=1.0, specularity=1.0)),
+    (r'tyre|lining', dict(roughness=1.0, hardness=1.0, specularity=1.0)),
+    (r'ply', dict(roughness=1.0, hardness=1.0, specularity=2.0)),
     (r'propeller', dict(roughness=1.0, hardness=1.5, specularity=2.0)),
     (r'texture', dict(hardness=2.0, specularity=1.5)),
     (r'interior|panel|seat', dict(hardness=2.0, specularity=1.5)),
