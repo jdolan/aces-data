@@ -112,7 +112,14 @@ class Section:
             q = pts[m]
             xs.append((a + b) / 2)
             rows.append((q[:, 1].max(), q[:, 1].min(), np.abs(q[:, 2]).max()))
-        self.x, self.rows = np.array(xs), np.array(rows)
+        xs, rows = np.array(xs), np.array(rows)
+        # a station that holds only a few of the belly's vertices gives a section a few centimetres tall, and the faces
+        # there then land anywhere on the sheet (on the cross, as it happened): keep the stations as tall as their neighbours
+        tall = rows[:, 0] - rows[:, 1]
+        beside = np.maximum(np.roll(tall, 1), np.roll(tall, -1))
+        good = tall > 0.75 * beside
+        print('sections dropped at', np.round(xs[~good], 2))
+        self.x, self.rows = xs[good], rows[good]
 
     def at(self, x):
         top, bottom, half = (np.interp(x, self.x, self.rows[:, i]) for i in range(3))
