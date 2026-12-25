@@ -11,7 +11,7 @@
  },
  "fuse": {
   "candy-cane": {
-   "gloss_median": 20.6,
+   "gloss_median": 20.7,
    "spec_mean": 0.109
   },
   "classes": {
@@ -21,32 +21,32 @@
    "wood": 0.4227
   },
   "default": {
-   "gloss_median": 20.6,
+   "gloss_median": 20.7,
    "spec_mean": 0.109
   },
   "factory": {
-   "gloss_median": 20.6,
+   "gloss_median": 20.7,
    "spec_mean": 0.109
   },
   "factory-2": {
-   "gloss_median": 20.6,
+   "gloss_median": 20.7,
    "spec_mean": 0.109
   },
   "jasta5": {
-   "gloss_median": 20.6,
+   "gloss_median": 20.7,
    "spec_mean": 0.109
   },
   "krefft": {
-   "gloss_median": 20.6,
+   "gloss_median": 20.7,
    "spec_mean": 0.109
   },
   "richthofen": {
-   "gloss_median": 20.6,
+   "gloss_median": 20.7,
    "spec_mean": 0.109
   },
   "specularity": 3.25,
   "voss": {
-   "gloss_median": 20.6,
+   "gloss_median": 20.7,
    "spec_mean": 0.109
   }
  },

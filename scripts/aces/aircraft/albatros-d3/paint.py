@@ -353,16 +353,17 @@ def fuse_sheet(name, base, bare, hole, M, spec, plain=False, crossless=False):
 
 def spine(out):
     """The fuselage's top, a wedge along the sheet's upper edge, with its own wood carried 12 texels past its two
-    long edges: the author's sheet is black there, and the black showed as a jagged dark seam where the top meets
-    the left side."""
+    long edges, and over the black within 16 texels of them: the author's sheet is black beside the wedge and a
+    little way into it, and the black showed as a jagged dark seam where the top meets the left side."""
     Y, X = np.mgrid[0:176, 0:N]
     top, bottom = 21 + (X - 908) * 0.0386, 140 - (X - 908) * 0.0386       # the wedge's edges, from the model's UVs
-    inside = (X > 908) & (Y > top + 2) & (Y < bottom - 2)
-    margin = (X > 908) & (Y > top - 12) & (Y < bottom + 12) & ~inside
-    iy, ix = ndimage.distance_transform_edt(~inside, return_indices=True)[1]
     strip = out[:176]
-    # and whatever black lies further out than that, short of the fin's picture below the wedge's thin end
-    margin |= (X > 908) & (lum(strip) < 45) & ((Y < 128) | (X < 1500))
+    dark = lum(strip) < 60
+    inside = (X > 908) & (Y > top + 2) & (Y < bottom - 2)
+    rim = inside & ((Y < top + 16) | (Y > bottom - 16)) & ndimage.binary_dilation(dark, iterations=2)
+    wood = inside & ~rim
+    margin = (X > 908) & (Y > top - 12) & (Y < bottom + 12) & ~wood
+    iy, ix = ndimage.distance_transform_edt(~wood, return_indices=True)[1]
     strip[margin] = strip[iy, ix][margin]
     return out
 
