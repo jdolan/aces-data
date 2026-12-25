@@ -98,11 +98,11 @@
  },
  "tail": {
   "classes": {
-   "linen": 0.7048
+   "linen": 0.6461
   },
   "default": {
-   "gloss_median": 12.6,
-   "spec_mean": 0.092
+   "gloss_median": 12.7,
+   "spec_mean": 0.093
   },
   "specularity": 1.0
  },

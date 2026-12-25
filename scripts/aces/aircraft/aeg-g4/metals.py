@@ -206,7 +206,7 @@ def radiator():
     broad, streak = noise((h, w), 40, 1951), noise((h, w), (40, 3), 1952)
     soft = noise((h, w), 5, 1953)
     # the shell in cream paint, as the survivor's is (Ottawa, AEG_GIV_CASM_2012_4.jpg); it was a pale grey green
-    colour = np.array((104.0, 97.0, 78.0)) * (1 + 0.09 * broad + 0.05 * streak + 0.015 * soft)[..., None]
+    colour = np.array((128.0, 122.0, 104.0)) * (1 + 0.09 * broad + 0.05 * streak + 0.015 * soft)[..., None]
     shine = 58 * (1 + 0.1 * broad + 0.06 * streak)
     height = np.full((h, w), 4.0)
     rain = np.clip(0.5 * streak + 0.4 * broad, 0, 1) * np.clip((v - 0.1) * 1.5, 0, 1)
@@ -371,7 +371,7 @@ def propeller(paths):
     t = pos[..., X] / PLY + 0.06 * figure
     k, f = np.floor(t), t - np.floor(t)
     edge = np.minimum(f, 1 - f)
-    walnut, ash = np.array((47.0, 25.0, 10.5)), np.array((51.0, 27.5, 12.0))
+    walnut, ash = np.array((72.0, 39.0, 15.0)), np.array((78.0, 43.0, 17.0))
     colour = np.where((k % 2 == 0)[..., None], walnut, ash) * (1 + 0.07 * rings + 0.03 * fibres + 0.06 * figure)[..., None]
     glue = np.clip(1 - edge / 0.06, 0, 1)
     colour *= (1 - 0.1 * glue)[..., None]

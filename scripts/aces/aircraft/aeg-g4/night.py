@@ -6,8 +6,8 @@ Collection_ID_000008.jpg from above, ..._000005.jpg from ahead). The markings' w
 
     night.py
 
-Run it after mgg8.py and nose.py, and before acsurfaces.py build. It works on a skin only while that skin's middle
-brightness is the source's: run again it changes nothing. Run with Python's -I; needs numpy and Pillow.
+Run it after mgg8.py and nose.py, and before acsurfaces.py build. It works on a skin only while that skin's paint has
+the source's hue: run again it changes nothing. Run with Python's -I; needs numpy and Pillow.
 """
 import os, sys
 import numpy as np
@@ -25,7 +25,7 @@ DARK = 0.85                 # the paint's brightness, of the source's: the lozen
 # and its hue: the survivor is blue black, navy on its fin and sides, where the source's greys lean brown
 HUE = (0.90, 0.98, 1.12)
 PAINT, WHITE = 90.0, 150.0  # a texel darker than the first is paint; one brighter than the second, a marking's white
-SOURCE = 42.0               # a skin whose paint is brighter than this, at its middle, is still the source's
+BLUE = 1.3                  # a skin whose paint is bluer than this, blue over red at its middle, is done already
 
 
 def main():
@@ -34,7 +34,8 @@ def main():
         value = image.mean(-1)
         paint = (value > 24) & (value < PAINT)          # not the markings' black, nor the atlas's empty black
         middle = np.median(value[paint])
-        if middle < SOURCE:
+        red, _, blue = np.median(image[paint], axis=0)
+        if blue / red > BLUE:
             print('%s: dark already, %.0f at its middle' % (skin, middle))
             continue
         factor = DARK + (1 - DARK) * np.clip((value - PAINT) / (WHITE - PAINT), 0, 1)
