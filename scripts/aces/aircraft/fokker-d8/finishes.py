@@ -14,6 +14,8 @@ white: both go to the shared cast metal too, and their own files go.
 
 The tail skid, flat orange on the shared spruce, takes ash of its own in the propeller's honey.
 
+finishes.py --guns, run after acborrow.py has set the Spandaus, gives their bodies gun steel of this aircraft's own.
+
 The cockpit's tube frame, sky blue in the borrowed Dr.I's cockpit, is painted the tubes' dark grey-green.
 
 What is left on the skin is the cowl, the decking, the axle's wing, the wheel covers and the cockpit's lining.
@@ -32,7 +34,7 @@ from scipy import ndimage
 HERE = os.path.dirname(os.path.abspath(__file__))
 SCRIPTS = os.path.dirname(os.path.dirname(HERE))
 sys.path.insert(0, SCRIPTS)
-import materials, rewood
+import acgunmetal, materials, rewood
 
 AIRCRAFT = 'fokker-d8'
 ROOT = os.path.abspath(os.path.join(SCRIPTS, '..', '..'))
@@ -152,6 +154,39 @@ def skid():
             print('%s: %d faces of the skid' % (os.path.basename(path), len(new)))
 
 
+def guns():
+    """The Spandaus' bodies, which acborrow.py sets here wearing the Albatros D.III's flat picture of them, a
+    black without shape: to gun steel of this aircraft's own, as acgunmetal.py draws it, mapped across each
+    face, so that the breech takes the light. The steel is near neutral: blued steel drawn blue reads navy in
+    shade. The jackets, with their holes, keep the D.III's material. finishes.py --guns, after acborrow.py."""
+    acgunmetal.STEEL, acgunmetal.SHINE = (26.0, 27.0, 29.0), (58.0, 60.0, 64.0)
+    to = 'aircraft/%s/gunsteel' % AIRCRAFT
+    acgunmetal.textures(FOLDER, to)
+    for path in sorted(glob.glob(os.path.join(FOLDER, '*.obj'))):
+        body, rest = rewood.read_obj(path)
+        v = np.array([[float(a) for a in s.split()[1:4]] for s in body + rest if s.startswith('v ')])
+        vts = sum(s.startswith('vt ') for s in body)
+        kept, fresh, new, material = [], [], [], None
+        for line in body:
+            if line.startswith('usemtl '):
+                material = line.split()[1]
+            if line.startswith('f ') and material == 'aircraft/albatros-d3/spandau':
+                corners = [c.split('/') for c in line.split()[1:]]
+                q = v[[int(c[0]) - 1 for c in corners]]
+                across = np.abs(np.cross(q[1] - q[0], q[2] - q[0]))
+                a, b = [i for i in range(3) if i != int(np.argmax(across))]
+                for c, one in zip(corners, q):
+                    fresh.append('vt %.5f %.5f' % (one[a] / acgunmetal.TILE, one[b] / acgunmetal.TILE))
+                    c[1] = str(vts + len(fresh))
+                new.append('f ' + ' '.join('/'.join(c) for c in corners))
+                continue
+            kept.append(line)
+        if new:
+            kept = [s for i, s in enumerate(kept) if not (s.startswith('usemtl ') and materials.emptied(kept, i))]
+            rewood.write_obj(path, kept, rest, vts, fresh, {to: new})
+            print('%s: %d faces of the guns' % (os.path.basename(path), len(new)))
+
+
 def frame():
     """The cockpit's steel tube frame in the cabane's dark grey-green, as the fuselage at Trento has it
     (photos/fokker-d8/trento-cockpit-interior.jpg): the Dr.I's cockpit, which the conversion borrows, has it sky
@@ -202,6 +237,8 @@ def move(path):
 
 
 def main():
+    if sys.argv[1:] == ['--guns']:
+        return guns()
     paint()
     propeller()
     frame()
