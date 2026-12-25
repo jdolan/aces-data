@@ -18,9 +18,11 @@ $PY -I -B "$HERE/plywood.py"
 $PY -I -B "$HERE/cloth.py"
 $PY -I -B "$HERE/finishes.py"
 $PY -I -B "$HERE/edges.py"
+$PY -I -B "$HERE/shells.py"
 $PY -I -B "$A/acsurfaces.py" build "$A/surfaces/albatros-d1.py"
 $PY -I -B "$A/acdetail.py" classes "$A/detail/albatros-d1.py"
 $PY -I -B "$A/acdetail.py" build "$A/detail/albatros-d1.py"
 $PY -I -B "$A/acsurfaces.py" mats "$A/surfaces/albatros-d1.py"
 $PY -I -B "$HERE/varnish.py"
+$PY -I -B "$A/acocclusion.py" albatros-d1
 echo done
