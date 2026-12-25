@@ -11,7 +11,7 @@ from PIL import Image
 
 AIRCRAFT = 'albatros-d5'
 UP = os.path.expanduser(os.path.join(os.environ.get('ACES_SOURCES', '~/Coding/aces-sources'), 'albatros-d5a/up'))
-PLAIN = os.path.join(UP, 'Albatros_DVa_fuselage_plain_remacri-4x.png')
+PLAIN = os.path.join(UP, 'Albatros_DVa_fuselage_plain_seam.png')
 KISSENBERTH = os.path.join(UP, 'Albatros_DVa_fuselage_remacri-4x.png')
 NARROW = '/System/Library/Fonts/Supplemental/Arial Narrow Bold.ttf'
 
@@ -89,14 +89,23 @@ def painted(colour):
 
 
 # The plain machine: the weight table stencilled on its right side, a white-bordered cross on the plywood, and a plain one on the rudder's clear dope.
-DEFAULT = {'fuselage': [dict(op='image', image=PLAIN, texels=boxes([STENCIL]))] + crosses(0.035, 0)}
+# No weight stencil: the package's is a few texels a letter, a smear at any size, and none is better than that.
+DEFAULT = {'fuselage': crosses(0.035, 0)}
 
 ABOUT, LIVERIES = {}, {}
 
 # <<kissenberth>>
 ABOUT['kissenberth'] = ("Otto Kissenberth's black Albatros D.Va D.2263/17 of Jasta 23b, 1918: a black fuselage and tail "
                         "with the edelweiss on both sides, and D.2263 on the rudder.")
-LIVERIES['kissenberth'] = {'fuselage': [dict(op='image', image=KISSENBERTH)]}
+# Its crosses and its serial are drawn anew over the package's, which were lumpy, with a ghost of another serial.
+LIVERIES['kissenberth'] = {
+    'fuselage': [dict(op='image', image=KISSENBERTH),
+                 dict(op='fill', to=(22, 20, 18), contrast=0, texels=boxes(
+                     [(x0 - 22, y0 - 22, x1 + 22, y1 + 22) for x0, y0, x1, y1 in PLAIN_CROSSES]))] + crosses(0.03) + [
+        dict(op='text', rect=SERIALS[0], text='D.2263', font=NARROW, colour=WHITE, ground=(22, 20, 18), fill=0.8),
+        dict(op='text', rect=SERIALS[1], text='D.2263', font=NARROW, colour=WHITE, ground=(22, 20, 18), fill=0.8),
+    ],
+}
 # <</kissenberth>>
 
 # <<richthofen>>

@@ -133,12 +133,12 @@ def paint_metal(img):
     # the paint: one colour, with what of the source is finer than a dent
     weight = ndimage.gaussian_filter(metal.astype(np.float32), 5)
     local = ndimage.gaussian_filter(lum * metal, 5) / np.maximum(weight, 1e-3)
-    fine = np.clip(lum / np.maximum(local, 1e-3), 0.90, 1.06)
+    fine = np.clip(lum / np.maximum(local, 1e-3), 0.94, 1.04)
     rng = np.random.default_rng(1917)
-    oil = ndimage.gaussian_filter(rng.standard_normal(lum.shape).astype(np.float32), (14, 5))
+    oil = ndimage.gaussian_filter(rng.standard_normal(lum.shape).astype(np.float32), (9, 1.5))    # thin streaks
     oil = np.clip(oil / np.abs(oil).max(), -1, 0)                              # darker streaks only
     base = np.median(img[metal], axis=0) * np.array(METAL, np.float32)
-    paint = base[None, None] * (fine * (1 + 0.10 * oil))[..., None]
+    paint = base[None, None] * (fine * (1 + 0.04 * oil))[..., None]
     # the edge: the mask drawn four times as fine, smoothed and cut again, so that a stair becomes a line
     big = ndimage.zoom(metal.astype(np.float32), 4, order=1)
     big = (ndimage.gaussian_filter(big, 14) > 0.5).astype(np.float32)
