@@ -22,8 +22,7 @@ SKINS = {
     # The plywood is classed wood, not lacquer: lacquer's sharp sheen glinted white on every grain of the relief along
     # the fuselage's sunlit top. Its varnish is the material's hardness (aircraft/albatros-d1/varnish.py), as the
     # Albatros D.Va's is. The propeller the same: as lacquer its blade speckled white.
-    # No repair patches on it: a patch is doped linen, and on the plywood each one broke the varnish's sheen, so that
-    # from low behind one stood as a hard dark rectangle on the top deck behind the cockpit.
+    # No repair patches on it: a patch is doped linen, and on the plywood each one stood as a faint pale rectangle.
     'albd2_f': dict(classes=from_surfaces(('wood', dict(surf='plywood')), ('wood', dict(surf='prop'))), patches=0),
     'albd2_w': dict(classes=from_surfaces()),
     'albintwalls': dict(classes=from_surfaces(), positional=False),
