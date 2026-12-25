@@ -23,8 +23,11 @@ DROPS = [r'^albatros_diii/(propfast|line)$',
 
 # The author's plywood is blotched light and dark, and the upscale's blotches rise as dimples: its relief is the
 # panels' seams and nail rows, and little else. The doped surfaces are painted flat, so their relief is their ribs.
-CLASSES = dict(CLASSES, plywood=dict(CLASSES['plywood'], detail=1.2, grain=0.006),
-               ribbed=dict(CLASSES['ribbed'], detail=3.0))
+# The tail's linen and the nose's metal take little of it too: the upscale's scuffs stood embossed on the rudder,
+# and its dents on the nose.
+CLASSES = dict(CLASSES, plywood=dict(CLASSES['plywood'], detail=0.6, grain=0.006),
+               ribbed=dict(CLASSES['ribbed'], detail=3.0), fabric=dict(CLASSES['fabric'], detail=2.0),
+               metal=dict(CLASSES['metal'], detail=0.6))
 
 SKINS = {
     # Its clean skin and relief are the bare airframe's (bare.png: the factory's sheet with no cross, serial or
