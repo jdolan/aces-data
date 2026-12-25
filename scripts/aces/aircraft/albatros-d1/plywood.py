@@ -42,6 +42,7 @@ SEAMS_X = (200, 524, 822, 1124, 1398, 1662)
 SEAMS_Y = ((905, 1345, 1745), (1487, 1345, 1745), (1002, 822, 1500), (1397, 822, 1500))
 # the sheet between its islands, and within the cockpit's opening; the rim's leather, and its roll's breadth in texels
 TAIL = ((0, 1030, 560, 1420), (0, 1640, 620, 2048))     # the fin and rudder's two sides
+SEAM = 0.15                         # how dark a panel seam is drawn: at 0.3 the stations ringed the fuselage like hoops
 PAINTED = '910-16F'                 # Jasta 16's: its fuselage is painted all over
 SHIFT = 46                          # how far apart two colours are that the repaint still makes one, of 255
 GROUND = (58, 60, 57)
@@ -210,9 +211,28 @@ def repaint(out, name):
         flat[stray] = flat[iy[stray], ix[stray]]
     else:
         stray[:] = False
+    if name == SHEETS[0]:
+        # the default's fin and rudder one grey-green, the rudder's: the fin's leading triangle was another
+        tail = np.zeros(lum.shape, bool)
+        for x0, y0, x1, y1 in TAIL:
+            tail[y0:y1, x0:x1] = True
+        ground = np.abs(out - np.array(GROUND, np.float32) / 255).max(-1) < 0.03
+        tail &= ~woody & ~ground & (lum > 0.27) & ~((lum > 0.66) & (sat < 0.22))
+        coat = np.median(flat[RUDDER & tail], axis=0)
+        tone = flat[tail].mean(-1, keepdims=True) / coat.mean()
+        flat[tail] = coat * np.clip(tone, 0.96, 1.04)
     keep = ndimage.binary_dilation(((lum > 0.66) & (sat < 0.22)) | (lum < 0.27), iterations=2) & ~stray
     w = ndimage.gaussian_filter((region & ~keep).astype(np.float32), 1.0)[..., None]
-    return out * (1 - w) + flat * w
+    out = out * (1 - w) + flat * w
+    if name == SHEETS[0]:
+        # the crosses' white fields one white: the source's had paler strips and grey stains down them
+        white = (lum > 0.45) & (sat < 0.25)
+        for x0, y0, x1, y1 in CROSSES:
+            box, part = white[y0:y1, x0:x1], out[y0:y1, x0:x1]
+            if box.sum() > 100:
+                middle = np.median(part[box], axis=0)
+                part[box] = middle * (1 + 0.2 * (part[box].mean(-1, keepdims=True) / middle.mean() - 1))
+    return out
 
 
 def ramp(x, a, b):
@@ -271,8 +291,14 @@ for name in SHEETS:
             seams[y:y + 2, x0:x1] = 1
         seams = ndimage.gaussian_filter(seams, 0.7)[..., None]
         fresh = np.array(VARNISH, np.float32) / 255 * (1 + FIGURE[..., None] * np.array((0.8, 1.0, 1.5), np.float32))
-        fresh = fresh * (1 - 0.3 * seams)
-        over = ndimage.gaussian_filter(over * coloured, 1.5)[..., None]
+        fresh = fresh * (1 - SEAM * seams)
+        # the wood goes on a few texels into the ground about its islands: a face's edge that lies on an island's
+        # very border drew the ground's dark as spikes where the belly's faces pinch together at the tail
+        ground = np.abs(img - np.array(GROUND, np.float32) / 255).max(-1) < 0.03
+        grown = ndimage.binary_dilation(over * coloured > 0.5, iterations=6) & ground
+        x0, y0, x1, y1 = RIM
+        grown[y0:y1, x0:x1] = False
+        over = ndimage.gaussian_filter(np.maximum(over * coloured, grown), 1.5)[..., None]
         out = out * (1 - over) + fresh * over
     out = rim(out, img)
     out = repaint(out, name)

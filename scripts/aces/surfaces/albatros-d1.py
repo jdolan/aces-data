@@ -6,6 +6,8 @@ AIRCRAFT = 'albatros-d1'
 
 # The relief as the engine draws it: the maps' slopes times this, as the Albatros D.III's.
 ROUGHNESS = 2
+# the ribs' flanks drawn gentler than the common limit: at 30 the upper wing's ribs stood as heavy dark bars
+RIB_LIMIT = 16
 
 # FGMEMBERS-NONGPL's Albatros-DI/Models, converted as target/aces/docs/models-albatros-d1.txt says. Its
 # fuselage, fin, wheels, propeller, spinner, engine and fittings are albd2_F.png, one sheet, and its wings,
