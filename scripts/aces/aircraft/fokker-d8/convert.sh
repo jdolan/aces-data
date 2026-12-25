@@ -27,12 +27,5 @@ fi
 "$PYTHON" -I "$Q/scripts/aces/acwheels.py" "$WORK/acwheels" $NAME
 "$PYTHON" -I "$Q/scripts/aces/acround.py" $NAME
 "$PYTHON" -I "$Q/scripts/aces/acbreak.py" "$WORK/acbreak" $NAME
-"$PYTHON" -I "$Q/scripts/aces/acsurfaces.py" build "$SURFACES"
-"$PYTHON" -I "$Q/scripts/aces/acdetail.py" classes "$DETAIL"
-"$PYTHON" -I "$Q/scripts/aces/acdetail.py" build "$DETAIL"
-# acsurfaces.py sets each layered material's roughness only once acdetail.py has named its normal map
-"$PYTHON" -I "$Q/scripts/aces/acsurfaces.py" mats "$SURFACES"
-# the dials on the instrument board and the Spandaus, others'
-"$PYTHON" -I "$Q/scripts/aces/acborrow.py" $NAME
-# the ambient occlusion of what ships, last: whatever writes an OBJ again drops it
-"$PYTHON" -I "$Q/scripts/aces/acocclusion.py" $NAME
+# its finish: the parts off the skin, the maps, the wear and the liveries
+ACES_PYTHON="$PYTHON" "$HERE/$NAME/rebuild.sh"
