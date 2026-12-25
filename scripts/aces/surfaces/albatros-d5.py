@@ -72,6 +72,11 @@ def engine(P, N, Q):
     return Q['lo'][:, 0] > 1.25
 
 
+def tyre(P, N):
+    """The tyres, tread and walls: what of a wheel is further than the cover's rim from its axle."""
+    return np.hypot(P['x'] - 2.19986, P['y'] + 1.136285) > 0.282
+
+
 SKINS = {
     'wings_left': wings('left_wings'),
     'wings_right': wings('right_wings'),
@@ -93,7 +98,7 @@ SKINS = {
                ('cockpit and fuselage inside', None, 'interior')]),
     'wheels': dict(
         source='objects/wheels.png', material='aircraft/albatros-d5/wheels',
-        parts=[('covers', lambda P, N: abs(N['z']) > 0.7, 'fabric'), ('tyres', None, 'tyre')]),
+        parts=[('tyres', tyre, 'tyre'), ('covers', None, 'fabric')]),
     'propeller': dict(source='../../prop/prop.png', material='aircraft/albatros-d5/propeller',
                       parts=[('propeller', None, 'prop')]),
 }
@@ -111,7 +116,8 @@ MATERIALS = [
     (r'parts|cockpit', dict(hardness=2.0, specularity=1.5)),
     (r'wheels', dict(hardness=2.0, specularity=1.5)),
     (r'propeller', dict(hardness=2.5, specularity=2.0)),
-    (r'ias|instruments', dict(hardness=2.0, specularity=2.0)),
-    (r'screen_glass', dict(hardness=3.0, specularity=6.0)),
+    # flat, as they ship: their normal maps are not drawn
+    (r'ias|instruments', dict(hardness=2.0, specularity=2.0, roughness=0)),
+    (r'screen_glass', dict(hardness=3.0, specularity=6.0, roughness=0)),
     COAMING,
 ]
