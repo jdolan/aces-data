@@ -15,7 +15,10 @@ SCRATCHES = 0.4
 GRIME = 0.5
 
 SKINS = {
-    'albd2_f': dict(classes=from_surfaces()),
+    # The plywood is classed wood, not lacquer: lacquer's sharp sheen glinted white on every grain of the relief along
+    # the fuselage's sunlit top. Its varnish is the material's hardness (aircraft/albatros-d1/varnish.py), as the
+    # Albatros D.Va's is.
+    'albd2_f': dict(classes=from_surfaces(('wood', dict(surf='plywood')))),
     'albd2_w': dict(classes=from_surfaces()),
     'albintwalls': dict(classes=from_surfaces(), positional=False),
     'wood2': dict(classes=from_surfaces(), positional=False),
