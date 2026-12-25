@@ -3,10 +3,12 @@
 The Handley Page O/400's small fittings, in the shipped OBJs: its gun rings, its cockpit's wood, its instrument board
 and its wheels' covers.
 
-- The gun rings. The gunners' ring was the Albatros C.III's, pale, of nine sides, and thin: over the nose cockpit, whose
-  rim is 13 cm below where the gunner's hands put it, it hung in the air as a pale arc. Here the ring is drawn anew, round,
-  of the shared blued steel, as the gun is: nose-post.obj stands on a steel collar that reaches down to the cockpit's
-  rim, and dorsal-post.obj, which lies on the fuselage's skin, has none. The pillar that the gun turns on is as it was.
+- The gun rings. The gunners' ring was the Albatros C.III's, pale, of nine sides, and held where the gunner's hands
+  are: over the nose cockpit, whose rim is 13 cm lower, it hung in the air as a pale arc. A Scarff ring lies flat on the
+  cockpit's rim and carries its gun over it on a bow of steel tube. So the rings are the airframe's here, round, thin and
+  near black (ring), the nose's on its cockpit's rim and the dorsal one on the skin about the hatch; and each post
+  (nose-post.obj, dorsal-post.obj), which the game turns with the gunner, is the bow, from its two feet on the ring to the
+  gun's pivot, with the toothed quadrant at its side. The gun and the gunner's hands are where they were.
 - The cockpit's wood. It was one picture of a plank stretched over every wall, in swirls: the walls take the shared pine,
   flat across each wall, its grain fore and aft.
 - The instrument board. It wore a small picture of wood, stretched, with two dials and a slot. It is painted afresh,
@@ -29,17 +31,19 @@ from wartime import Obj, FOLDER, M, ridge
 from acmaps import noise, write_material
 
 UNITS = 64.0                                    # a gun's and a post's, to the metre
-STEEL, PINE = 'materials/gunsteel', 'woods/pine'
-STEEL_TILE, PINE_TILE = 0.25, 1.6               # the metres that one repeat of each covers
+PINE = 'woods/pine'
+PINE_TILE = 1.6                                 # the metres that one repeat of it covers
 
-# The ring, in the gunner's axes and in metres: its centre forward and to the left of his grip, its radii, its top and
-# its underside; the collar's radii and depth; and the pillar's box, which is the Albatros's.
-CENTRE = (-0.1803, 0.0006)
-INNER, OUTER = 0.3275, 0.3853
-TOP, UNDER = -0.0727, -0.0954
-COLLAR = (0.340, 0.362, 0.175)
-PILLAR = ((0.16151, -0.08593, -0.01223), (0.19570, 0.07646, 0.00985))
+# The gun rings, which lie on the airframe: each one's middle along the fuselage, its top, and its radii. The nose's is
+# on the cockpit's rim, the dorsal one on the skin about the hatch. And the gunners' seats (along, up), as aircraft.json
+# has them, the grip that the game puts a post at (PM_GUNNER_GRIP), and the gun's pivot in the post's axes.
+RINGS = ((9.05, -0.238, 0.385, 0.44), (2.0, 0.427, 0.3275, 0.385))
+SEATS = ((8.88106, -0.6133), (2.0, -0.08))
+GRIP = (0.15, 0.58)
+PIVOT = (0.1786, 0.076)
+THICK = 0.022
 SIDES = 40
+RINGED = '# fittings.py: the gun rings'
 
 DIALS = '# fittings.py: the board\'s dials'
 # what stands on the board: the model's instrument, and how far toward the left wing its copy stands from it
@@ -51,70 +55,123 @@ COVER = 0.30                                    # a wheel cover's radius, to the
 
 # --- the gun rings ------------------------------------------------------------------------------------------------------
 
-def post(collar):
-    """A post's lines: the pillar, the ring, and the collar beneath it if it has one."""
+def tube(quad, path, radius, sides=6, grey=0.85):
+    """A tube along a path of points."""
+    path = [np.array(q, float) for q in path]
+    frames = []
+    for i, q in enumerate(path):
+        along = path[min(i + 1, len(path) - 1)] - path[max(i - 1, 0)]
+        along /= np.linalg.norm(along)
+        a = np.cross(along, (1.0, 0.0, 0.0) if abs(along[0]) < 0.9 else (0.0, 1.0, 0.0))
+        a /= np.linalg.norm(a)
+        frames.append((q, a, np.cross(along, a)))
+    for (q0, a0, b0), (q1, a1, b1) in zip(frames, frames[1:]):
+        for k in range(sides):
+            t0, t1 = 2 * np.pi * k / sides, 2 * np.pi * (k + 1) / sides
+            mid = (t0 + t1) / 2
+            rim = lambda q, a, b, t: q + radius * (np.cos(t) * a + np.sin(t) * b)
+            quad([rim(q0, a0, b0, t0), rim(q1, a1, b1, t0), rim(q1, a1, b1, t1), rim(q0, a0, b0, t1)],
+                 np.cos(mid) * a0 + np.sin(mid) * b0, grey)
+
+
+def post(foot, half):
+    """A post's lines: the bow of steel tube that carries the gun over its ring, from its two feet on the ring, `half`
+    to either side at `foot` (ahead of the grip, above it), to the gun's pivot; the pivot's block; and the toothed
+    quadrant that holds the bow up, at its left foot."""
     v, vt, vn, f = [], [], [], []
 
-    def quad(points, normal, grey, uv):
+    def quad(points, normal, grey):
         base = len(v)
-        for p in points:
-            v.append('v %.5f %.5f %.5f %.2f %.2f %.2f' % (p[0] * UNITS, p[1] * UNITS, p[2] * UNITS, grey, grey, grey))
-            vt.append('vt %.5f %.5f' % uv(p))
-        vn.append('vn %.4f %.4f %.4f' % tuple(normal))
-        n = len(vn)
-        a, b, c = (np.array(points[i]) for i in range(3))
-        order = (1, 2, 3, 4) if np.cross(b - a, c - a) @ np.array(normal) > 0 else (4, 3, 2, 1)
-        f.append('f ' + ' '.join('%d/%d/%d' % (base + i, base + i, n) for i in order))
+        normal = np.array(normal, float)
+        axes = (2, 1) if abs(normal[0]) >= max(abs(normal[1]), abs(normal[2])) else (0, 2) if abs(normal[1]) >= abs(normal[2]) \
+            else (0, 1)
+        for q in points:
+            v.append('v %.5f %.5f %.5f %.2f %.2f %.2f' % (q[0] * UNITS, q[1] * UNITS, q[2] * UNITS, grey, grey, grey))
+            vt.append('vt %.5f %.5f' % (0.5 + q[axes[0]], 0.5 + q[axes[1]]))
+        vn.append('vn %.4f %.4f %.4f' % tuple(normal / (np.linalg.norm(normal) + 1e-12)))
+        a, b, c = (np.array(points[i], float) for i in range(3))
+        order = (1, 2, 3, 4) if np.cross(b - a, c - a) @ normal > 0 else (4, 3, 2, 1)
+        f.append('f ' + ' '.join('%d/%d/%d' % (base + i, base + i, len(vn)) for i in order))
 
-    flat = lambda p: (p[0] / STEEL_TILE, p[2] / STEEL_TILE)
-    (x0, y0, z0), (x1, y1, z1) = PILLAR
+    x, y = foot
+    middle, top = np.array((x, y, 0.0)), np.array((PIVOT[0], PIVOT[1] - 0.03, 0.0))
+    bow = [middle + (top - middle) * np.cos(t) + np.array((0.0, 0.0, half)) * np.sin(t)
+           for t in np.linspace(-np.pi / 2, np.pi / 2, 21)]
+    tube(quad, bow, 0.013)
+    (x0, y0, z0), (x1, y1, z1) = (PIVOT[0] - 0.02, PIVOT[1] - 0.05, -0.016), (PIVOT[0] + 0.02, PIVOT[1], 0.016)
     for normal, pts in (((-1, 0, 0), [(x0, y0, z0), (x0, y1, z0), (x0, y1, z1), (x0, y0, z1)]),
                         ((1, 0, 0), [(x1, y0, z0), (x1, y1, z0), (x1, y1, z1), (x1, y0, z1)]),
                         ((0, 0, -1), [(x0, y0, z0), (x1, y0, z0), (x1, y1, z0), (x0, y1, z0)]),
                         ((0, 0, 1), [(x0, y0, z1), (x1, y0, z1), (x1, y1, z1), (x0, y1, z1)]),
-                        ((0, 1, 0), [(x0, y1, z0), (x1, y1, z0), (x1, y1, z1), (x0, y1, z1)])):
-        quad(pts, normal, 0.9, lambda p: (p[1] / STEEL_TILE, (p[0] + p[2]) / STEEL_TILE))
-
-    def at(radius, angle, up):
-        return (CENTRE[0] + radius * np.cos(angle), up, CENTRE[1] + radius * np.sin(angle))
-
-    def wall(radius, top, foot, outward, grey):
-        girth = lambda p, a: (a * radius / STEEL_TILE, p[1] / STEEL_TILE)
-        for i in range(SIDES):
-            a, b = 2 * np.pi * i / SIDES, 2 * np.pi * (i + 1) / SIDES
-            mid = (a + b) / 2
-            pts = [at(radius, a, foot), at(radius, b, foot), at(radius, b, top), at(radius, a, top)]
-            angles = iter((a, b, b, a))
-            quad(pts, (outward * np.cos(mid), 0, outward * np.sin(mid)), grey, lambda p: girth(p, next(angles)))
-
-    def face(inner, outer, up, normal, grey):
-        for i in range(SIDES):
-            a, b = 2 * np.pi * i / SIDES, 2 * np.pi * (i + 1) / SIDES
-            quad([at(inner, a, up), at(outer, a, up), at(outer, b, up), at(inner, b, up)], normal, grey, flat)
-
-    face(INNER, OUTER, TOP, (0, 1, 0), 1.0)
-    face(INNER, OUTER, UNDER, (0, -1, 0), 0.5)
-    wall(OUTER, TOP, UNDER, 1, 0.85)
-    wall(INNER, TOP, UNDER, -1, 0.7)
-    if collar:
-        inner, outer, deep = COLLAR
-        wall(outer, UNDER, UNDER - deep, 1, 0.8)
-        wall(inner, UNDER, UNDER - deep, -1, 0.55)
-        face(inner, outer, UNDER - deep, (0, -1, 0), 0.5)
-    head = '# The gunner\'s ring and pillar, of blued steel, by fittings.py: the gunner\'s axes, %d units to the metre' % UNITS
-    return '\n'.join([head] + v + vt + vn + ['usemtl ' + STEEL] + f) + '\n'
+                        ((0, 1, 0), [(x0, y1, z0), (x1, y1, z0), (x1, y1, z1), (x0, y1, z1)]),
+                        ((0, -1, 0), [(x0, y0, z0), (x1, y0, z0), (x1, y0, z1), (x0, y0, z1)])):
+        quad(pts, normal, 0.9)
+    # the quadrant: a quarter of a toothed arc about the left foot, in the plane fore and aft, both its sides
+    reach = 0.6 * float(np.hypot(top[0] - x, top[1] - y))
+    lean = np.arctan2(top[1] - y, top[0] - x)
+    arc = np.linspace(lean - 0.2, np.pi / 2 + 0.5, 9)
+    z = half - 0.02
+    for a0, a1 in zip(arc, arc[1:]):
+        rim = lambda r, a: (x + r * np.cos(a), y + r * np.sin(a), z)
+        pts = [rim(reach - 0.022, a0), rim(reach, a0), rim(reach, a1), rim(reach - 0.022, a1)]
+        quad(pts, (0, 0, 1), 0.8)
+        quad(pts, (0, 0, -1), 0.6)
+    head = '# The bow that carries the gunner\'s gun over its ring, by fittings.py: the gunner\'s axes, %d units to the metre' \
+        % UNITS
+    return '\n'.join([head] + v + vt + vn + ['usemtl ' + M + 'ring'] + f) + '\n'
 
 
-def rings():
+def posts():
     said = []
-    for name, collar in (('nose-post.obj', True), ('dorsal-post.obj', False)):
-        path, text = os.path.join(FOLDER, name), post(collar)
+    for name, (centre, top, inner, outer), seat in zip(('nose-post.obj', 'dorsal-post.obj'), RINGS, SEATS):
+        # the bow's feet on the ring, to either side of its middle, in the gunner's axes
+        foot = (centre - seat[0] - GRIP[0], top - seat[1] - GRIP[1])
+        path, text = os.path.join(FOLDER, name), post(foot, (inner + outer) / 2)
         # (acocclusion.py bakes its shade into the corners' greys afterwards: those apart, is it the same?)
         plain = lambda t: [' '.join(l.split()[:4]) if l.startswith('v ') else l for l in t.split('\n')]
         if not os.path.exists(path) or plain(open(path).read()) != plain(text):
             open(path, 'w').write(text)
             said.append(name)
     return said
+
+
+def rings(obj):
+    """The rings themselves, which are the airframe's: flat on the nose cockpit's rim and on the skin about the dorsal
+    hatch, closed all the way round."""
+    if RINGED in obj.head:
+        return 0
+    out = obj.groups.setdefault(M + 'ring', [])
+    for centre, top, inner, outer in RINGS:
+        foot = top - THICK
+        at = lambda r, a, up: (centre + r * np.cos(a), up, r * np.sin(a))
+        for i in range(SIDES):
+            a, b = 2 * np.pi * i / SIDES, 2 * np.pi * (i + 1) / SIDES
+            mid = (a + b) / 2
+            for pts, normal in (([at(inner, a, top), at(outer, a, top), at(outer, b, top), at(inner, b, top)], (0, 1, 0)),
+                                ([at(outer, a, foot), at(outer, b, foot), at(outer, b, top), at(outer, a, top)],
+                                 (np.cos(mid), 0, np.sin(mid))),
+                                ([at(inner, a, foot), at(inner, b, foot), at(inner, b, top), at(inner, a, top)],
+                                 (-np.cos(mid), 0, -np.sin(mid))),
+                                ([at(inner, a, foot), at(outer, a, foot), at(outer, b, foot), at(inner, b, foot)], (0, -1, 0))):
+                pts = pts if np.cross(np.subtract(pts[1], pts[0]), np.subtract(pts[2], pts[0])) @ np.array(normal) > 0 \
+                    else pts[::-1]
+                uv = (lambda q: (0.5 + q[0] - centre, 0.5 + q[2])) if normal[1] else (lambda q: (0.5 + q[1], 0.5 + q[2] + q[0]))
+                c = [obj.corner(q, uv(q), normal) for q in pts]
+                out += [[c[0], c[1], c[2]], [c[0], c[2], c[3]]]
+    obj.head.append(RINGED)
+    return 2 * 4 * SIDES * len(RINGS)
+
+
+def paint_ring():
+    """Steel, blacked, as the gun is: dark enough not to read blue under the sky."""
+    n = 128
+    mottle = noise((n, n), 10, 3301)
+    colour = np.array((19.0, 19.0, 20.0)) * (1 + 0.08 * mottle)[..., None]
+    shine = 24 * (1 + 0.1 * mottle)
+    write_material(FOLDER, M, 'ring', colour, 0.15 * mottle, np.dstack((shine,) * 3), 90, (1.0, 1.5, 1.0))
+    with open(os.path.join(FOLDER, 'ring.mat'), 'w') as f:
+        f.write('{\n\tdiffusemap %sring\n\troughness 1\n\thardness 1.5\n\tspecularity 1\n\tnormalmap %sring_norm\n'
+                '\tspecularmap %sring_spec\n}\n' % (M, M, M))
 
 
 # --- the cockpit's wood -------------------------------------------------------------------------------------------------
@@ -251,7 +308,7 @@ def paint_covers():
 
 def main():
     at = wartime.parts_at()
-    said = rings()
+    said = posts()
     for path in sorted(glob.glob(os.path.join(FOLDER, '*.obj'))):
         if path.endswith(('-gun.obj', '-post.obj')):
             continue
@@ -261,6 +318,7 @@ def main():
             did.append(walls(obj))
         if obj.groups.get(M + 'panel'):
             did.append(board(obj))
+            did.append(rings(obj))
         if obj.groups.get(finishes.SKIN):
             did.append(covers(obj, at))
         obj.groups = {k: v for k, v in obj.groups.items() if v}
@@ -268,6 +326,7 @@ def main():
             said.append(os.path.basename(path))
     paint_board()
     paint_covers()
+    paint_ring()
     print(('fitted: ' + ', '.join(said)) if said else 'every fitting is in its place')
 
 
