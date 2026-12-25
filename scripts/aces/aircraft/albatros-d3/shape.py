@@ -33,6 +33,13 @@ OUTLINES = {
     'wing-left.obj': [('wings1', 1)], 'wing-right.obj': [('wings1', 1)],
     'aileron-left.obj': [('wings1', 1)], 'aileron-right.obj': [('wings1', 1)],
 }
+# file: the files whose surfaces it meets at a hinge. An edge that another surface lies beyond is no outline: a
+# curve drawn there would lie over the rudder's balance, or the elevator, and flicker through it.
+BESIDE = {
+    'rudder.obj': ['tail.obj'], 'elevator.obj': ['tail.obj'], 'tail.obj': ['rudder.obj', 'elevator.obj'],
+    'wing-left.obj': ['aileron-left.obj'], 'wing-right.obj': ['aileron-right.obj'],
+    'aileron-left.obj': ['wing-left.obj'], 'aileron-right.obj': ['wing-right.obj'],
+}
 SMOOTH = {'albatros-d3.obj': ['coaming', 'exhaust']}
 FLAT, SHARP = 4.0, 62.0         # degrees an outline turns at a corner: less is a straight run, more a true corner
 LEAST = 0.0015                  # metres: a curve that leaves its edge by less is not worth its triangles
@@ -115,6 +122,19 @@ def loops(edges):
     return out
 
 
+def flat_faces(path, axis):
+    """Another file's faces that face along the axis, flat."""
+    other = Obj(path)
+    out = []
+    for m, c in other.faces:
+        q = other.p[[x[0] for x in c]]
+        n = np.cross(q[1] - q[0], q[2] - q[0])
+        area = np.linalg.norm(n)
+        if area > 1e-10 and abs(n[axis]) / area > 0.35:
+            out.append(np.delete(q, axis, axis=1))
+    return out
+
+
 def inside(q, tri):
     """Whether the point lies well within the triangle, both flat."""
     a, b, c = tri
@@ -125,7 +145,7 @@ def inside(q, tri):
     return s > 0.02 and t > 0.02 and s + t < 0.98
 
 
-def outline(obj, material, axis):
+def outline(obj, material, axis, beside=()):
     """Adds the slivers that round the outline of the material's faces as seen along `axis`: the number added."""
     d = np.zeros(3)
     d[axis] = 1.0
@@ -160,7 +180,7 @@ def outline(obj, material, axis):
                 count[frozenset((a, b))] += 1
                 owner[(a, b)] = (k, i)
         rim = [e for e in owner if count[frozenset(e)] == 1]
-        flats = [np.delete(P[[x[0] for x in obj.faces[k][1]]], axis, axis=1) for k in side]
+        flats = [np.delete(P[[x[0] for x in obj.faces[k][1]]], axis, axis=1) for k in side] + list(beside)
         for run in loops(rim):
             n = len(run)
             Q = np.array([P[place[w]] for w in run])
@@ -350,7 +370,9 @@ def main():
             continue
         said = []
         for material, axis in OUTLINES.get(name, []):
-            said.append('%d faces about %s seen along %s' % (outline(obj, material, axis), material, 'xyz'[axis]))
+            beside = [tri for other in BESIDE.get(name, []) for tri in flat_faces(os.path.join(FOLDER, other), axis)]
+            said.append('%d faces about %s seen along %s' % (outline(obj, material, axis, beside), material,
+                                                             'xyz'[axis]))
             obj.p = np.array([[float(a) for a in row[:3]] for row in obj.v])
             keys = {}
             obj.weld = np.array([keys.setdefault(tuple(np.round(q, 4)), len(keys)) for q in obj.p])
