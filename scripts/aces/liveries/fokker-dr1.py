@@ -307,7 +307,11 @@ def hull_streaks(P, N):
     # down the fuselage's sides, a little aslant, and across its decking
     # the strokes are measured round the fuselage, down a side and on across the decking, so that they meet at the
     # longerons
-    return streaked(P['x'] + 0.22 * P['y'] + 40.0, P['y'] - np.abs(P['z']))
+    # (the decking between the tailplane's halves takes the tailplane's strokes: its own, athwart, made a herringbone
+    # against them)
+    tail = (P['x'] < -1.05) & (N['y'] > 0.7)
+    return streaked(np.where(tail, np.abs(P['z']) + SLANT * P['x'], P['x'] + 0.22 * P['y'] + 40.0),
+                    np.where(tail, P['x'], P['y'] - np.abs(P['z'])))
 
 
 def plain(colour, vary=0.035):
@@ -335,7 +339,9 @@ def hull_region(X, Y):
     k = len(X[0]) / 2048
     x, y = X / k, Y / k
     sides = (y >= 1040) & (y < 1500) & (x >= 120) & (x < 1185)
-    decks = (y >= 1560) & (y < 1900) & (x >= 150)
+    # (from 400: the tailplane's island lies left of the decking's, and took the fuselage's strokes at its root,
+    # a herringbone against its own)
+    decks = (y >= 1560) & (y < 1900) & (x >= 400)
     dials = ((x >= 1510) & (x < 1840) & (y >= 1400) & (y < 1720)) | ((x >= 340) & (x < 630) & (y >= 1440) & (y < 1720))
     return (sides | decks) & ~dials
 
@@ -366,7 +372,7 @@ def streaks():
 CROSSES = {'hull': (-0.684, 0.045, 0.262), 'rudder': (-2.421, 0.436, 0.247)}
 
 
-def iron_cross(where, field=None, border=0.0, ground=0.36):
+def iron_cross(where, field=None, border=0.0, ground=0.36, band=False):
     """A cross pattee drawn on either side of the fuselage or the rudder, its edges smooth: black, with a white
     `border` (metres) about it, on a square `field` of a colour (`ground` of a metre from its middle to its edge)
     or on the paint that is there."""
@@ -391,6 +397,10 @@ def iron_cross(where, field=None, border=0.0, ground=0.36):
         if field is not None:
             box = np.minimum(np.clip(0.5 + (ground - np.abs(u)) / soft, 0, 1),
                              np.clip(0.5 + (ground - np.abs(v)) / soft, 0, 1))
+            if band:        # the field alone, right round the fuselage
+                box = np.clip(0.5 + (ground - np.abs(u)) / soft, 0, 1)
+                black = white = np.zeros_like(black)
+                cover = box
             colour[:] = np.array(field, np.float32) / 255
             cover = np.maximum(cover, box)
         colour = colour * (1 - black[..., None]) + np.array((0.075, 0.075, 0.08), np.float32) * black[..., None]
@@ -404,6 +414,11 @@ def crosses(field=RUDDER_WHITE, border=0.0, tail=True):
     out = [dict(op='draw', draw=iron_cross('hull', field, border), parts=HULL,
                 where=lambda P, N: aft(P, N) & (np.abs(N['z']) > 0.7)),
            dict(op='draw', draw=iron_cross('hull', field, border), where=aft, texels=hull_sides, not_parts=NOT_HULL)]
+    if field is not None:
+        # the field goes on over the decking and under the belly, a band as the replicas of 403/17 wear it: cut off
+        # at the longerons, its edge was a comb of the side's texels and the decking's
+        out.append(dict(op='draw', draw=iron_cross('hull', field, border, band=True), where=aft,
+                        texels=lambda X, Y: hull_region(X, Y) & ~side_islands(X, Y), not_parts=NOT_HULL))
     if tail:
         out += [dict(op='draw', draw=plain(RUDDER_WHITE, 0.02), parts=r'/fuselage/rudder$'),
                 dict(op='draw', draw=iron_cross('rudder'), parts=r'/fuselage/rudder$')]

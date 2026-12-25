@@ -32,17 +32,17 @@ SWATCHES = (
     ('cylinder heads and the bar along them, black enamel (was red brown)',
      (0.0, 0.7305, 1.0, 1.0), (40, 40, 41), 42, 120, 0.015, 0.05, 0.0),
     ('crankcase and sump, cast aluminium (was cream)',
-     (0.0, 0.0, 0.5, 0.2441), (88, 90, 90), 44, 85, 0.035, 0.06, 0.06),
+     (0.0, 0.0, 0.5, 0.2441), (128, 124, 110), 44, 85, 0.035, 0.06, 0.06),
     ('cylinder barrels, black enamel (was ochre)',
      (0.0, 0.2441, 0.5, 0.4746), (40, 40, 41), 42, 120, 0.015, 0.05, 0.0),
-    ('camshaft housing, its bearings and caps, cast aluminium (was grey)',
-     (0.0, 0.4746, 0.5, 0.7305), (92, 94, 95), 52, 100, 0.02, 0.05, 0.03),
+    ('camshaft housing, its bearings and caps, black enamel as the photographs show (was grey)',
+     (0.0, 0.4746, 0.5, 0.7305), (30, 30, 32), 52, 100, 0.02, 0.05, 0.03),
     ('blocks and the body beneath, black iron (was black)',
      (0.5, 0.0, 1.0, 0.4746), (38, 38, 39), 34, 95, 0.02, 0.04, 0.03),
-    ('pipes, dull copper (was orange)',
-     (0.5, 0.4746, 1.0, 0.605), (74, 54, 42), 54, 110, 0.02, 0.06, 0.0),
+    ('pipes and rods, black enamelled tube as the photographs show (was orange)',
+     (0.5, 0.4746, 1.0, 0.605), (40, 39, 38), 54, 110, 0.02, 0.06, 0.0),
     ('rocker gear, stubs and spheres, steel (was white)',
-     (0.5, 0.605, 1.0, 0.855), (78, 79, 82), 64, 125, 0.02, 0.05, 0.0),
+     (0.5, 0.605, 1.0, 0.855), (86, 78, 68), 64, 125, 0.02, 0.05, 0.0),
 )
 
 

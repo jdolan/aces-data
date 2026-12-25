@@ -10,6 +10,7 @@ PYTHON=${ACES_PYTHON:-/Users/jdolan/Coding/quetoo/src/tools/.venv/bin/python3}
 HEAVY=${ACES_HEAVY:-$HOME/Coding/aces-sources/tools/pictures/heavy.sh}
 cd "$A"
 "$PYTHON" -I -B "$HERE/finishes.py"
+"$PYTHON" -I -B "$HERE/deck_uvs.py"
 "$HEAVY" "$PYTHON" -I -B acsurfaces.py build surfaces/nieuport-11.py
 "$PYTHON" -I -B "$HERE/mend_skin.py"
 "$PYTHON" -I -B acdetail.py classes detail/nieuport-11.py

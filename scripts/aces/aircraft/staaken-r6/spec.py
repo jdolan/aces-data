@@ -100,7 +100,7 @@ SEATS = [('the pilot', (8.87, -0.36, 1.65)), ('the second pilot', (8.87, 0.36, 1
          ('the nose gunner, standing at his ring', (10.65, 0.0, 1.66)),
          ('the rear gunner, standing at his ring', (0.85, 0.0, 2.07))]
 
-GLASS = (200, 215, 225, 50)     # the windows'
+GLASS = (236, 240, 244, 26)     # the windows': clear panes, near white and thin, not slabs of pale blue
 
 # The source paints the insides black; bare wood and canvas, as they were.
 PAINT = {}

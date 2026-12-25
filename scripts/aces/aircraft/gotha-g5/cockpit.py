@@ -24,10 +24,11 @@ CELL = 512                                      # a swatch of the interior's pic
 PADDING = (1, 0)                                # the swatch that the padding goes to: column, row from the top
 ASI_AT = (4.34, 0.465, 0.15)                     # the airspeed dial's new middle, on the board: x, up, left
 ASI_SIZE = 0.6
+SHELF = ((4.15, 0.5, 0.0), (4.92, 0.62, 0.6))   # the shelf ahead of the board: x, up, and its half width
 PAD = ((2.85, 0.44, -0.2), (3.40, 0.60, 0.42))  # the padding between the cockpits: x, up, left
 
 PLY = (98.0, 72.0, 46.0)
-DECK = (108.0, 78.0, 46.0)
+DECK = (84.0, 60.0, 38.0)
 SPRUCE = (118.0, 84.0, 48.0)
 BOARD = (60.0, 37.0, 23.0)
 SEAT = (82.0, 56.0, 34.0)
@@ -36,6 +37,8 @@ IRON = (50.0, 52.0, 54.0)
 LINEN = (146.0, 134.0, 104.0)
 FACE = (10.0, 10.0, 10.0)
 WHITE = (224.0, 220.0, 204.0)
+PAPER = (198.0, 192.0, 174.0)                   # a dial's face, aged
+INK = (16.0, 16.0, 16.0)
 
 
 # --- pictures -----------------------------------------------------------------------------------------------------------
@@ -124,7 +127,7 @@ def draw_dial(q, radius, low, high, step, minor, name, unit, fmt='%d', rest=0.0)
     im = Image.new('L', (q, q), 0)
     d = ImageDraw.Draw(im)
     c, r = q / 2, radius * q
-    big, small = ImageFont.truetype(LETTERS, int(0.19 * r)), ImageFont.truetype(LETTERS, int(0.15 * r))
+    big, small = ImageFont.truetype(LETTERS, int(0.27 * r)), ImageFont.truetype(LETTERS, int(0.2 * r))
     d.arc((c - r, c - r, c + r, c + r), 135, 45, fill=255, width=max(2, int(0.02 * r)))
     count = int(round((high - low) / minor))
     for i in range(count + 1):
@@ -135,10 +138,9 @@ def draw_dial(q, radius, low, high, step, minor, name, unit, fmt='%d', rest=0.0)
         d.line((c + inner * math.cos(a), c - inner * math.sin(a), c + r * math.cos(a), c - r * math.sin(a)),
                fill=255, width=max(2, int((0.03 if major else 0.015) * r)))
         if major:
-            at = 0.66 * r
+            at = 0.6 * r
             d.text((c + at * math.cos(a), c - at * math.sin(a)), fmt % value, font=big, fill=255, anchor='mm')
-    d.text((c, c - 0.3 * r), name, font=small, fill=255, anchor='mm')
-    d.text((c, c + 0.62 * r), unit, font=small, fill=255, anchor='mm')
+    d.text((c, c + 0.66 * r), name, font=small, fill=255, anchor='mm')      # the name alone, at the foot: letters
     needle(d, c, c, 0.78 * r, 225 - 270.0 * rest, r)
     return im.resize((q // 2, q // 2), Image.LANCZOS)
 
@@ -175,32 +177,8 @@ def draw_compass(q):
 
 
 def draw_tachometer(q):
-    """Two engines on one tall face: an arc a side, 4 to 16 hundred turns a minute, both needles at the foot."""
-    q *= 2
-    im = Image.new('L', (q, q), 0)
-    d = ImageDraw.Draw(im)
-    c = q / 2
-    big, small = ImageFont.truetype(LETTERS, int(0.055 * q)), ImageFont.truetype(LETTERS, int(0.036 * q))
-    r = 0.42 * q
-    for side in (-1, 1):                                            # one pivot, a scale a side
-        px = c
-        for i in range(25):
-            value = 4 + 0.5 * i
-            a = math.radians(-56 + 112.0 * i / 24)                  # from the foot to the head
-            major = i % 4 == 0
-            inner = r * (0.9 if major else 0.95)
-            d.line((px - side * inner * math.cos(a), c - inner * math.sin(a), px - side * r * math.cos(a),
-                    c - r * math.sin(a)), fill=255, width=int((0.012 if major else 0.006) * q))
-            if major:
-                at = r * 0.78
-                d.text((px - side * at * math.cos(a), c - at * math.sin(a)), '%d' % value, font=big, fill=255,
-                       anchor='mm')
-        a = math.radians(-56)
-        d.line((px, c, px - side * 0.86 * r * math.cos(a), c - 0.86 * r * math.sin(a)), fill=255, width=int(0.012 * q))
-        d.ellipse((px - 0.02 * q, c - 0.02 * q, px + 0.02 * q, c + 0.02 * q), fill=255)
-    d.text((c, 0.2 * q), 'Umdr./Min.', font=small, fill=255, anchor='mm')
-    d.text((c, 0.8 * q), 'x 100', font=small, fill=255, anchor='mm')
-    return im.resize((q // 2, q // 2), Image.LANCZOS)
+    """One clear face for the engines' turns: 4 to 16 hundred a minute, the needle at the foot."""
+    return draw_dial(q, 0.44, 4, 16, 4, 1, 'Umdr.', 'x 100')
 
 
 def paint_dial(name, quarter, face, others, bezel=None, finish=(0.0, 2.0, 2.0)):
@@ -220,8 +198,9 @@ def paint_dial(name, quarter, face, others, bezel=None, finish=(0.0, 2.0, 2.0)):
         cx, cy = quarter
         box = (slice(cy * q, (cy + 1) * q), slice(cx * q, (cx + 1) * q))
         white = np.asarray(face(q), dtype=np.float32) / 255
-        c = np.array(FACE) * (1 - white[..., None]) + np.array(WHITE) * white[..., None]
-        s = 50 + 20 * white
+        # black figures on a white face, as the wartime photograph of a Gotha G.IV's cockpit shows most of them
+        c = np.array(PAPER) * (1 - white[..., None]) + np.array(INK) * white[..., None]
+        s = 50 - 10 * white
         if bezel:
             ys, xs = np.mgrid[0:q, 0:q]
             rim = np.hypot(xs - q / 2, ys - q / 2) > bezel * q
@@ -233,13 +212,13 @@ def paint_dial(name, quarter, face, others, bezel=None, finish=(0.0, 2.0, 2.0)):
 def paint_dials():
     case = {(0, 0): BOARD, (0, 1): IRON, (1, 1): (84.0, 86.0, 88.0)}
     D = draw_dial
-    paint_dial('asi', (1, 0), lambda q: D(q, 0.44, 40, 200, 40, 10, 'Geschwindigkeit', 'km/h'), case)
-    paint_dial('airtemp', (1, 0), lambda q: D(q, 0.44, 0, 8, 1, 0.2, 'Höhe', 'km'), case)
-    paint_dial('man', (1, 0), lambda q: D(q, 0.44, 0, 5, 1, 0.25, 'Öl', 'kg/cm²'), case)
+    paint_dial('asi', (1, 0), lambda q: D(q, 0.44, 40, 200, 40, 20, 'km/h', ''), case)
+    paint_dial('airtemp', (1, 0), lambda q: D(q, 0.44, 0, 8, 2, 1, 'Höhe km', ''), case)
+    paint_dial('man', (1, 0), lambda q: D(q, 0.44, 0, 4, 1, 0.5, 'Öl', ''), case)
     paint_dial('bank', (1, 0), None,
                {(1, 0): FACE, (0, 0): (112.0, 34.0, 32.0), (0, 1): IRON, (1, 1): (84.0, 86.0, 88.0)})
     paint_dial('rpm', (1, 0), draw_tachometer, case)
-    paint_dial('selector', (1, 1), lambda q: D(q, 0.33, 0, 0.5, 0.1, 0.025, 'Benzin', 'kg/cm²', '%.1f'),
+    paint_dial('selector', (1, 1), lambda q: D(q, 0.33, 0, 4, 1, 0.5, 'Benzin', ''),
                {(0, 0): BOARD, (1, 0): FACE, (0, 1): IRON}, bezel=0.37)
     paint_dial('compass', (1, 1), draw_compass, {(0, 0): BOARD, (1, 0): (104.0, 80.0, 42.0), (0, 1): (44.0, 30.0, 20.0)})
     paint_dial('mag-switch', None, None, {(0, 0): BOARD, (1, 0): FACE, (0, 1): IRON, (1, 1): (84.0, 86.0, 88.0)},
@@ -313,6 +292,34 @@ def padding(model):
     return moved
 
 
+def shelf(model):
+    """The shelf ahead of the board, between the pilot and the nose gunner, wore the fuselage's pale paint: it goes to
+    the interior's dark plywood, laid flat, a metre to 0.2 of the picture. Its faces move to the file's end, under one
+    material line, so the model gains no surface."""
+    moved = []
+    for i, material, corners in model.faces:
+        if material != M + 'texture':
+            continue
+        p = np.array([model.p[c[0] - 1] for c in corners])
+        at, n = p.mean(0), np.cross(p[1] - p[0], p[2] - p[0])
+        if not (SHELF[0][0] < at[0] < SHELF[1][0] and SHELF[0][1] < at[1] < SHELF[1][1] and abs(at[2]) < SHELF[1][2]):
+            continue
+        if abs(n[1]) < 0.5 * np.linalg.norm(n):
+            continue
+        for c in corners:
+            x, _, z = model.p[c[0] - 1]
+            c[1] = model.add('vt', model.t, ('%.5f' % (0.125 + np.clip(0.2 * z, -0.115, 0.115)),
+                                             '%.5f' % (0.75 + np.clip(0.2 * (x - 4.5), -0.24, 0.24))))
+        model.lines[i] = '# cockpit.py: a face of the shelf, moved to the end'
+        moved.append(corners)
+    if moved:
+        model.lines.append('usemtl ' + M + 'interior')
+        for corners in moved:
+            model.lines.append('')
+            model.set(len(model.lines) - 1, corners)
+    return len(moved)
+
+
 def airspeed(model):
     """The airspeed dial stood on the side wall and cut across the board's corner from the pilot's eye: it turns a
     quarter about the vertical to face aft, shrinks, and sits on the board's upper right. Its glass goes with it."""
@@ -352,6 +359,7 @@ def main():
     model = Model(os.path.join(FOLDER, 'gotha-g5.obj'))
     print('padding: %d faces laid on the leather' % padding(model))
     print('airspeed dial: %d faces turned onto the board' % airspeed(model))
+    print('shelf: %d faces to the dark plywood' % shelf(model))
     model.write()
 
 

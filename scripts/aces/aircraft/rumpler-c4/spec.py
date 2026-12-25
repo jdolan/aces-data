@@ -56,3 +56,18 @@ SEATS = [('the pilot', (1.67, 0.0, 1.01)), ('the observer, standing at his ring'
 
 GLASS = (200, 215, 225, 50)     # the windscreen's
 DIAL_PROUD = -0.01              # the source sinks its dials into the panel: moved aft, to stand proud of it
+
+# Its paint's rib tapes, as the AEG's: the museum's C.IV shows hardly a rib on its wings (Deutsches Museum photographs,
+# see knowledge.md), so the tapes are a faint trace; and the wings' atlas at 4096, for the texel density that they want.
+TAPES = 0.15
+SKINS = dict(wings=dict(size=(4096, 4096), margin=12), fuselage=dict(size=(4096, 4096), margin=8))
+
+# A plain machine of its nation, not one unit's: the white arrow along each side of the fuselage and the one on its
+# back, and the 3 beside them. Here the axes are the source's: x, then sideways, then up. The fuselage crosses' white
+# fields lie aft of x -0.95 on its sides; the wings' are 4 m and more from the centre line.
+def _unit(c, lo, hi, n):
+    x, side, up = _mid(lo, hi)
+    return c == '#e9eee6' and abs(side) < 0.7 and (-0.95 < x < 1.6 or (abs(side) < 0.1 and -1.3 < x < 0 and up > 1.1))
+
+
+REMOVE = [_unit]

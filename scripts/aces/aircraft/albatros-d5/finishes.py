@@ -4,7 +4,8 @@ Gives the Albatros D.Va's interplane and centre-section struts, its wheel covers
 in the shipped OBJs. The struts and the covers take the grey-green paint of the nose and the undercarriage, which this
 script also makes (greygreen.mat and its maps): both surviving machines wear it there, in the photographs "Albatross
 DVa at the Australian War Memorial July 2015.jpg" and "Albatros D.Va (10437095424).jpg" (the Smithsonian's) on
-Wikimedia Commons. The tyres take the shared rubber. They wore the wings' and the wheels' skins, the struts black and
+Wikimedia Commons. The tyres take the shared rubber; the guns, the engine and its water pipe leave the parts skin
+(see PIECES). They wore the wings' and the wheels' skins, the struts black and
 flat, the covers black with pale blotches. The exhaust manifold takes the shared casting (see SWATCHES).
 
     finishes.py
@@ -14,6 +15,7 @@ Which faces are a strut's, a cover's or a tyre's is the surfaces recipe's own sp
 Pillow. Run it again and nothing moves, and the maps are written the same.
 """
 import collections, glob, os, subprocess, sys
+import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SCRIPTS = os.path.dirname(os.path.dirname(HERE))
@@ -23,12 +25,46 @@ import acsurfaces
 FOLDER = os.path.abspath(os.path.join(SCRIPTS, '..', '..', 'target', 'aces', 'models', 'aircraft', 'albatros-d5'))
 # skin, the part of it in the surfaces recipe, the material its faces take here, and the shared one after, if any
 MOVES = [('wings_left', 'struts', 'greygreen', None), ('wings_right', 'struts', 'greygreen', None),
+         ('wings_right', 'radiator', 'radiator', 'radiator'),
          ('wheels', 'covers', 'greygreen', None), ('wheels', 'tyres', 'tyres', 'rubber')]
 # faces that sample one swatch of a skin: the skin's material, the swatch in the source's 1024 texels, where on the
 # model, the material here and the shared one after. The exhaust manifold wore two brown swatches of the parts skin,
 # which the sun turned salmon: the photographs show dark, burnt steel ("Albatros D.Va replica 'ZK-TGY'
 # (20640168676).jpg", "Nose of the Albatross DVa at the Australian War Memorial July 2015.jpg").
 SWATCHES = [('aircraft/albatros-d5/parts', (322, 604, 420, 660), lambda p: p[:, 0].min() > 1.9, 'exhaust', 'casting')]
+
+
+def guns(recipe, P, N, Q, dark):
+    return recipe.guns(P, N, Q)
+
+
+def engine(recipe, P, N, Q, dark):
+    """The Mercedes: its cylinders, its valve gear and what stands on them, about the centre line."""
+    lo, hi = Q['lo'], Q['hi']
+    return (lo[:, 0] > 2.1) & (lo[:, 1] > 0.3) & (np.maximum(abs(lo[:, 2]), abs(hi[:, 2])) < 0.2)
+
+
+def pipe(recipe, P, N, Q, dark):
+    """The water pipe from the engine up to the wing's radiator."""
+    lo, hi = Q['lo'], Q['hi']
+    return (lo[:, 0] > 2.1) & (lo[:, 1] > 0.6) & (hi[:, 1] > 1.1) & (lo[:, 2] > -0.31) & (hi[:, 2] < 0.05)
+
+
+def louvres(recipe, P, N, Q, dark):
+    """The vents and the round covers on the nose's flanks, which the parts skin drew flat black."""
+    lo, hi = Q['lo'], Q['hi']
+    return dark & (lo[:, 0] > 2.25) & (hi[:, 0] < 2.9) & (lo[:, 1] > -0.2) & (hi[:, 1] < 0.6) & \
+        (np.minimum(abs(lo[:, 2]), abs(hi[:, 2])) > 0.3)
+
+
+# whole pieces of a skin, by their bounds: the skin, the test, the material here and the shared one after, if any.
+# The engine and the guns wore the parts skin, a 1024-texel sheet of small swatches, which drew the valve boxes
+# and the water pipe near white. The guns take the shared gunsteel, the engine the shared engine (dark, oily iron:
+# "Nose of the Albatross DVa at the Australian War Memorial July 2015.jpg"), the pipe the nose's grey-green.
+# The vents on the nose's flanks take the grey-green too: black on neither survivor.
+PIECES = [('parts', guns, 'guns', 'gunsteel'), ('parts', engine, 'engine', 'engine'),
+          ('parts', pipe, 'greygreen', None), ('parts', louvres, 'greygreen', None)]
+PARTS_SHEET = '~/Coding/aces-sources/albatros-d5a/x/Albatros_DVa/objects/Parts.png'      # for what it draws black
 GREYGREEN = (78, 88, 74)        # the nose's and the undercarriage's paint, as the fuselage skin has it
 
 
@@ -86,6 +122,19 @@ def main():
             continue
         tris = acsurfaces.model_parts(acsurfaces.skin_faces(faces, spec), spec['parts']).get(part, [])
         wanted.setdefault(spec['material'], {}).update({key(t): 'aircraft/albatros-d5/' + name for t in tris})
+    for skin, test, name, _ in PIECES:
+        spec = recipe.SKINS[skin]
+        f = acsurfaces.skin_faces(faces, spec)
+        P, N = acsurfaces.face_tests(f.P, f.N)
+        from PIL import Image
+        sheet = np.asarray(Image.open(os.path.expanduser(PARTS_SHEET)).convert('RGB')).astype(int)
+        uv = f.T.mean(1)
+        n = sheet.shape[0]
+        dark = sheet[((1 - uv[:, 1]) * n).astype(int) % n, (uv[:, 0] * n).astype(int) % n].sum(1) < 60
+        k = np.asarray(test(recipe, P, N, acsurfaces.pieces(f.P), dark), bool)
+        for m in [spec['material']] + spec.get('aliases', []):
+            for t in f.T[k]:
+                wanted.setdefault(m, {}).setdefault(key(t), 'aircraft/albatros-d5/' + name)
     total = collections.Counter()
     for path in sorted(glob.glob(os.path.join(FOLDER, '*.obj'))):
         text = open(path).read()
@@ -123,7 +172,7 @@ def main():
         open(path, 'w').write('\n'.join(kept) + '\n')
     print(', '.join('%d faces to %s' % (n, to) for to, n in sorted(total.items())) or 'the parts have their materials')
     paint()
-    for name, shared in sorted({(m[2], m[3]) for m in MOVES if m[3]} | {(m[3], m[4]) for m in SWATCHES}):
+    for name, shared in sorted({(m[2], m[3]) for m in MOVES + PIECES if m[3]} | {(m[3], m[4]) for m in SWATCHES}):
         subprocess.check_call([sys.executable, '-I', '-B', os.path.join(SCRIPTS, 'materials.py'), '--assign',
                                'albatros-d5', 'aircraft/albatros-d5/' + name, shared])
 

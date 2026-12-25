@@ -111,6 +111,10 @@
      "tilt_p95": 2.21
     }
    },
+   "diffuse": {
+    "source": "~/Coding/aces-sources/breguet-14-up/interior.png",
+    "tint_spread": 0.0
+   },
    "source": "Interior/interior.png"
   },
   "panel": {
@@ -121,6 +125,10 @@
      "tilt_mean": 0.69,
      "tilt_p95": 1.73
     }
+   },
+   "diffuse": {
+    "source": "~/Coding/aces-sources/breguet-14-up/panel.png",
+    "tint_spread": 0.0
    },
    "source": "Interior/Panel/panel.png"
   },

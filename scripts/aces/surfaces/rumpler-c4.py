@@ -30,6 +30,9 @@ def skin(name, cls, **kw):
 
 # The wings' ribs, fore and aft, every 0.322 m, mirrored about the centre line: where the maker's normal
 # maps mark them. A German aircraft's take smooth ridges, not tapes.
+# The museum's machine (Munich, Deutsches Museum; photographs in aces-sources/photos/rumpler-c4) wears its lozenge on
+# taut fabric whose ribs barely show, so the ribs are drawn gently.
+RIB_LIMIT = 15.0
 RIBS = dict(span='z', mirror=True, spacing=0.322, offset=0.248)
 
 SKINS = {
@@ -51,5 +54,6 @@ MATERIALS = [
     (r'wings|fuselage|tail(-[a-z0-9]+)?', dict(hardness=2.0, specularity=1.5)),
     (r'fittings|parabellum|iron|alloy|gun|exhaust', dict(hardness=2.0, specularity=2.0)),
     (r'brass|propeller|dials', dict(hardness=2.5, specularity=3.0)),
+    (r'cylinder|crankcase|gunjacket|gunstock|cowl|manifold|spinner|strut|wire', dict()),     # finishes.py's own, whole
     (r'glass', dict()),                       # the windscreen, blended, as an aircraft's glass is
 ]
