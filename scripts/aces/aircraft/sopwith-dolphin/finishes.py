@@ -16,7 +16,7 @@ read as chalk, the tubes as white sticks, the struts as orange planks and the ai
 - the wheels' covers: disc, doped fabric in the airframe's khaki;
 - the airscrew: propeller, a picture from where each texel is on the blade (its plies and its boss's plate, by
   aircraft/aeg-g4/metals.py), and its blades painted grey
-  beyond the boss; its boss's plate on the shared copper and its bolts on gun steel.
+  beyond the boss; its boss's plate and its bolts on gun steel.
 
     finishes.py
 
@@ -48,7 +48,7 @@ aeg.FINISH = dict(aeg.FINISH, propeller=(0.5, 1.25, 3.0))
 aeg.PLY = 0.028                                 # seven or so plies through the boss, as the photographs show
 X, UP, ACROSS = 0, 1, 2                         # an OBJ's axes: toward the nose, up, toward a wing
 BLUED, RUBBER, CORE, SPRUCE = 'materials/gunsteel', 'materials/rubber', 'materials/radiator', 'woods/spruce'
-COPPER, PINE = 'materials/copper', 'woods/pine'
+PINE = 'woods/pine'
 BOSS = 0.20                                     # the airscrew's boss is varnished out to here, in metres from its axis
 WOOD_TILE = 1.6                                 # metres to one repeat of a shared wood (woods.py)
 WIRE = 0.012                                    # a wire is no thicker than this, in metres
@@ -245,8 +245,9 @@ def lay_exhaust(places, uvs):
 
 
 def lay_boss(places, uvs):
-    """The airscrew's boss plate, which wore the fuselage's skin: copper, as C3988's is."""
-    return [one for _, one in tiled(places, range(len(places)), COPPER)]
+    """The airscrew's boss plate, which wore the fuselage's skin: gun steel. C3988's is copper, but the shared copper
+    is hammered and orange, and read as a lump of ore on a flat plate."""
+    return [one for _, one in tiled(places, range(len(places)), BLUED)]
 
 
 def main():
