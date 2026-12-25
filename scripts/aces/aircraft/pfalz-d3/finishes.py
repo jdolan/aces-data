@@ -56,13 +56,13 @@ def kind(name, material, faces, lo, hi):
     if name == 'propeller-hub.obj':
         return ALUMINIUM
     if name.startswith(('elevator', 'rudder')):
-        return STEEL if n < 300 else None
+        return STEEL if long < 0.12 else None
     if name == 'tail.obj':
         if material == PANEL:
             return STEEL if rod else None
         if size[0] > 0.8 and size[1] < 0.25 and abs(z) < 0.1:
             return SPRUCE if size[1] > 0.1 else RUBBER                  # the skid, and its bungee
-        return STEEL if n < 200 else None
+        return STEEL if long < 0.12 else None
     if name.startswith('wing'):
         if material == PANEL:
             return STEEL
@@ -87,7 +87,7 @@ def kind(name, material, faces, lo, hi):
             return ENGINE                                               # a cylinder
         if long > 0.3 and not rod:
             return CASTING
-        return STEEL
+        return STEEL if rod or n > 5000 else ENGINE
     if x > 3.3:
         return ALUMINIUM
     return STEEL
