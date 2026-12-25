@@ -42,11 +42,11 @@ M = 'aircraft/breguet-14/'
 SKIN = M + 'texture'
 SPRUCE, CASTING, RUBBER, RADIATOR = 'woods/spruce', 'materials/casting', 'materials/rubber', 'materials/radiator'
 COWL, STRUT, EXHAUST, COVER, PROPELLER = M + 'cowl', M + 'strut', M + 'exhaust', M + 'cover', M + 'propeller'
-BELLY = M + 'belly'
+BELLY, DECK = M + 'belly', M + 'deck'
 
 hp.SKIN, hp.M, hp.FOLDER = SKIN, M, FOLDER
 hp.BLADE = (1.4, 0.26)                          # a blade's length and its width, in metres
-hp.TILE.update({STRUT: (0.25, 0.25), EXHAUST: (0.25, 0.25), BELLY: (0.5, 0.5)})
+hp.TILE.update({STRUT: (0.25, 0.25), EXHAUST: (0.25, 0.25), BELLY: (0.5, 0.5), DECK: (0.5, 0.5)})
 
 BAY = 2.35                  # the fuselage forward of this, in metres, is the engine's metal panels
 COWL_SIZE = (2048, 1024)    # the cowl's sheet: along the nose, and round it
@@ -60,6 +60,7 @@ PAINT = dict(
     strut=(50.0, 64.0, 54.0),         # its struts and undercarriage legs, the same green
     cover=(96.0, 92.0, 78.0),
     belly=(176.0, 170.0, 152.0),      # the undersides' pale grey-cream (bourget-2.jpg, bourget-3.jpg)
+    deck=(62.0, 80.0, 56.0),          # the deck behind the cowl: the camouflage's dark green (bourget-3.jpg)
     exhaust=(26.0, 25.0, 25.0),       # its stack: black, dull
     walnut=(0.56, 0.60, 0.70),        # its propeller, dark walnut: the O/400's mahogany, times this
 )
@@ -216,7 +217,9 @@ def main():
         cut(obj, at, BAY)
         lay_cowl(obj, take(lambda parts, p, n: parts == {'fuselage'} and p[:, 0].mean() > BAY))
         # the fuselage is drawn from abeam, so its underside wore the sides' lowest row of texels, in blocks
-        hp.lay_flat(obj, take(lambda parts, p, n: parts == {'fuselage'} and n[1] < -0.6), BELLY, (0, 2))
+        hp.lay_flat(obj, take(lambda parts, p, n: parts == {'fuselage'} and n[1] < -0.35), BELLY, (0, 2))
+        # and its deck between the cowl and the windscreen wore their top row, smeared along
+        hp.lay_flat(obj, take(lambda parts, p, n: parts == {'fuselage'} and n[1] > 0.6 and p[:, 0].min() > 1.6), DECK, (0, 2))
         hp.lay_flat(obj, take(lambda parts, p, n: parts == {'trous'} and p[:, 0].min() > 4.1 and n[0] > 0.9), RADIATOR, (2, 1))
         # wires and control horns share a swatch; the struts' feet share one with the fuselage
         hp.lay_rods(obj, take(lambda parts, p, n: 'cables' in parts or only(parts, 'aileron', 'direction', 'profondeur')
@@ -240,6 +243,7 @@ def main():
     paint_cowl()
     paint_plain('strut', PAINT['strut'], 30, 110, (1.0, 1.5, 2.0), 5301)
     paint_plain('belly', PAINT['belly'], 14, 60, (1.0, 1.0, 1.25), 5303)
+    paint_plain('deck', PAINT['deck'], 14, 60, (1.0, 1.0, 1.25), 5304)
     paint_plain('exhaust', PAINT['exhaust'], 16, 70, (1.0, 1.0, 1.0), 5302)
     paint_cover()
     hp.paint_propeller()

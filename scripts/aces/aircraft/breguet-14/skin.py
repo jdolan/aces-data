@@ -51,6 +51,7 @@ PALETTE = tuple(CAMOUFLAGE[i][2] for i in (0, 2, 4, 5, 6))
 # the undersides' charts on the source (columns, rows): one paint there, whatever the source's shading makes of it
 UNDERSIDES = (((0, 1460), (1096, 1313)), ((30, 1440), (1550, 1765)), ((480, 975), (1775, 1970)), ((1493, 1760), (1040, 1173)))
 UNDER = (176.0, 170.0, 152.0)
+LOWER_WING, UNDER_LOWER_WING = 1300.0, 1653.0     # the lower wing's top chart is below this row; its underside's middle row
 # each rectangle on the source: its columns, its rows, and which of its ends is aft (the other is under the cowl)
 PANELS = (((485, 878), (171, 464), 1), ((1083, 1476), (565, 857), -1))
 
@@ -99,7 +100,8 @@ def repaint(up):
         # the undersides' paint lies on the undersides' charts alone: a greyed strip of an upper surface is camouflage
         mask = under if rgb == UNDER else 1.0
         weight = mask * np.exp(-((light - l0) / 14.0) ** 2 - ((warmth - w0) / 0.07) ** 2).astype(np.float32) + 1e-6
-        shade = np.clip(light / l0, 0.7, 1.2)
+        # half the source's shading: its painted rib shadows crossed the wings as streaks (bourget-5.jpg: hardly a rib)
+        shade = 1 + 0.5 * (np.clip(light / l0, 0.7, 1.2) - 1)
         out += (weight * shade)[..., None] * np.array(rgb, np.float32)
         total += weight
     out /= total[..., None]
@@ -107,6 +109,33 @@ def repaint(up):
         box = (slice(y0 * k, y1 * k), slice(x0 * k, x1 * k))
         out[box] = np.clip(light[box] / 118.0, 0.6, 1.15)[..., None] * np.array(UNDER, np.float32)
     return np.where(paint[..., None], out, up)
+
+
+def wipe(up, cx, cy, radius):
+    """Paints a disc out: each of its rows takes the paint beside the disc, mirrored in from its left and its right."""
+    lo, hi = 60 * K, 1420 * K                           # the wing's chart, across
+    for y in range(int(cy - radius), int(cy + radius) + 1):
+        half = np.sqrt(max(radius ** 2 - (y + 0.5 - cy) ** 2, 0.0))
+        if half < 1:
+            continue
+        x = np.arange(int(cx - half), int(cx + half) + 1)
+        left = np.clip(np.round(2 * (cx - half) - x).astype(int), lo, hi)
+        right = np.clip(np.round(2 * (cx + half) - x).astype(int), lo, hi)
+        w = np.clip((x - (cx - half)) / (2 * half), 0, 1)[:, None]
+        w = w * w * (3 - 2 * w)
+        up[y, x] = (1 - w) * up[y, left] + w * up[y, right]
+
+
+def glass():
+    """The fuselage's side window, which wore the source's sky-blue swatch and a bright glint: dark, plain glass
+    (bourget-1.jpg and bourget-3.jpg show a small dark opening there)."""
+    path = os.path.join(FOLDER, 'texture_b2b2b2_glass.png')
+    a = np.asarray(Image.open(path).convert('RGBA')).copy()
+    a[..., :3] = (58, 64, 68)
+    Image.fromarray(a).save(path)
+    spec = np.asarray(Image.open(path.replace('.png', '_spec.png')).convert('RGBA')).copy()
+    spec[..., :3] = 24
+    Image.fromarray(spec).save(path.replace('.png', '_spec.png'))
 
 
 def cockpit():
@@ -161,8 +190,14 @@ def main():
         patch = np.where((t < reach)[..., None], np.broadcast_to(beyond[:, None, :], blotch.shape), blotch)
         up[box] = ndimage.gaussian_filter(patch, (2.0, 2.0, 0))
 
-    # the roundels
+    # The roundels. French machines wore them on the upper wing's top and the lower wing's underside, where the source
+    # paints them on both wings' tops. The survivor at Le Bourget shows none on its lower wing's top from the root to
+    # mid-span (bourget-5.jpg); the tips are out of that photograph's frame, so the practice settles it. On the lower
+    # wing's top each row's camouflage is carried across the disc from either side of it.
     for cx, cy, heart, inner, outer in roundels(src):
+        if cy > LOWER_WING:
+            wipe(up, cx * K, cy * K, (outer + 4) * K)
+            cy = UNDER_LOWER_WING
         d = np.hypot(xs + 0.5 - cx * K, ys + 0.5 - cy * K)
         for radius, rgb in ((outer, RED), (inner, WHITE), (heart, BLUE)):
             a = cover(radius * K - d, 1.2)[..., None]
@@ -171,6 +206,7 @@ def main():
 
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     cockpit()
+    glass()
     Image.fromarray(np.clip(up, 0, 255).round().astype(np.uint8)).save(OUT)
     print(OUT)
     # acsurfaces.py makes its maps at the size of the clean skin (src/aces/aircraft/breguet-14/texture.jpg)
