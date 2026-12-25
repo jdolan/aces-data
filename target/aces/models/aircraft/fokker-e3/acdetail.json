@@ -26,8 +26,8 @@
   },
   "default": {
    "gloss_median": 15.8,
-   "spec_mean": 0.108
+   "spec_mean": 0.109
   },
-  "specularity": 1.5
+  "specularity": 1.25
  }
 }
