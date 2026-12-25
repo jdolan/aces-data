@@ -44,12 +44,12 @@ SKINS = {
         # The ribs: smooth ridges, one a rib, a third of a metre apart as the source paints them, from the panels'
         # roots at 0.32 m. The photographs (~/Coding/aces-sources/photos/raf-be12: the B.E.2e replicas A2943 and
         # A2767 in flight, the Norwegian B.E.2e, the R.E.8 F3556 from below) show single faint rib lines and smooth
-        # fabric between, above and below: the fleet's limit of 30 degrees stays. The fin and rudder take none: an
+        # fabric between, above and below: the ridges are half the fleet's, which drew broad dark bands here. The fin and rudder take none: an
         # upright surface shows a ridge four times as strongly, and the photographs' fins are smooth.
         ribs=[
-            ridge(ROUGHNESS, name='wings', objects=r'/([LR]-(up|low)(wing|aileron)|Upcenterwing)$', span='z',
+            ridge(ROUGHNESS, scale=0.5, name='wings', objects=r'/([LR]-(up|low)(wing|aileron)|Upcenterwing)$', span='z',
                   mirror=True, spacing=0.33, offset=0.32),
-            ridge(ROUGHNESS, name='tailplane and elevators', objects=r'/(left|right)(stab|elevator)$', span='z',
+            ridge(ROUGHNESS, scale=0.5, name='tailplane and elevators', objects=r'/(left|right)(stab|elevator)$', span='z',
                   mirror=True, spacing=0.33, offset=0.0),
         ],
     ),
