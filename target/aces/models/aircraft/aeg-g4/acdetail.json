@@ -59,7 +59,7 @@
    "linen": 0.4734
   },
   "default": {
-   "gloss_median": 13.2,
+   "gloss_median": 13.1,
    "spec_mean": 0.094
   },
   "specularity": 1.0
@@ -101,8 +101,8 @@
    "linen": 0.7048
   },
   "default": {
-   "gloss_median": 12.7,
-   "spec_mean": 0.093
+   "gloss_median": 12.6,
+   "spec_mean": 0.092
   },
   "specularity": 1.0
  },
@@ -111,8 +111,8 @@
    "linen": 0.5828
   },
   "default": {
-   "gloss_median": 12.4,
-   "spec_mean": 0.091
+   "gloss_median": 12.3,
+   "spec_mean": 0.09
   },
   "specularity": 1.25
  }
