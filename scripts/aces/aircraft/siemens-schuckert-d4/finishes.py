@@ -80,18 +80,18 @@ WHEEL = np.array((1.94, -1.225, 0.0))           # the wheels' axle
 # varnish; cowl and spinner in black enamel; lozenge with pale blue tapes at every rib, the ribs hardly standing; the
 # wheel covers in lozenge; the rudder white, the fin plywood; struts in dark blue-grey paint; a honey-brown propeller.
 # swanson-n1094g.jpg and gatow-d3-302.jpg (two D.III replicas): the same red-brown fuselage, in paint.
-LOZ_TOP = [(31, 46, 70), (34, 64, 60), (56, 44, 64), (86, 70, 42), (36, 52, 36)]     # deep blue, blue-green, violet, ochre, green
-CELL, BOLT, LONG = 0.15, 1.35, 1.5                        # the printed polygons' size and the bolt's width, in metres
-TAPE = np.array((78, 104, 116), np.float32)    # the rib tapes: pale blue
+LOZ_TOP = [(30, 39, 52), (33, 49, 46), (45, 38, 49), (62, 53, 37), (33, 42, 33)]     # deep blue, blue-green, violet, ochre, green: greyed, as the photographs'
+CELL, BOLT, LONG = 0.105, 1.35, 1.6                        # the printed polygons' size and the bolt's width, in metres
+TAPE = np.array((66, 90, 100), np.float32)    # the rib tapes: pale blue
 UNDER = np.array((228, 225, 212), np.float32)   # the undersides' off-white: Jay's choice
 BLACK, WHITE = np.array((26, 24, 24), np.float32), np.array((180, 178, 169), np.float32)    # the sun lifts a mid grey to white
-PLY = np.array((58, 35, 26), np.float32)        # plywood stained dark red-brown, varnished
-COWL_GREY = np.array((27, 28, 30), np.float32)  # black enamel, which the sun still lifts
+PLY = np.array((42, 25, 19), np.float32)        # plywood stained dark red-brown, varnished
+COWL_GREY = np.array((17, 17, 18), np.float32)  # black enamel, which the sun still lifts
 STRUT_PAINT = np.array((54, 60, 66), np.float32)
 PLY_THICK = 0.022                               # a ply of the propeller, in metres
 RIBS = 0.16                                     # the ribs' spacing: the model's bays, and the photographs' tapes
 WING_CROSSES = [(True, True, 3.05, 1.42, 0.86), (False, False, 3.05, 1.14, 0.80)]    # upper?, top?, out, along, size
-RUDDER_CROSS = (-2.50, 0.86, 0.50)              # along, up, size
+RUDDER_CROSS = (-2.50, 0.92, 0.50)               # its bar clear of the panels' joins at 0.85 and 0.99              # along, up, size
 HULL_CROSS = (-0.55, 0.16, 0.50)                # along, up, size
 
 
@@ -265,6 +265,21 @@ def lay_out(objs):
     return totals
 
 
+def smooth_rudder(obj):
+    """The rudder is panels with strips over their joins, a millimetre proud, and each caught the light by itself: pale
+    bands on what is one sheet of fabric. Every face of its sides takes the side's own normal. Returns how many changed."""
+    changed = 0
+    for i, face in enumerate(obj.groups.get(WINGS, [])):
+        if abs(obj.facing(face)[2]) < 0.5:
+            continue
+        side = 1.0 if sum(obj.n[c[2] - 1][2] for c in face) > 0 else -1.0
+        flat = obj.normal((0.0, 0.0, side))
+        if any(c[2] != flat for c in face):
+            obj.groups[WINGS][i] = [(v, t, flat) for v, t, _ in face]
+            changed += 1
+    return changed
+
+
 def centre(obj, pivot, axis):
     """Moves each round mesh of a file onto the axis that it turns about (acaxes.py's measure): the spinner was 4.8 mm
     off it, the wheels up to 2.9 mm. `pivot` and `axis` are in the aircraft's axes: x to the nose, y to the left, z up."""
@@ -375,9 +390,9 @@ def raster(w, h, faces):
     return pos[near[0], near[1]], nrm[near[0], near[1]], got
 
 
-def balken(u, v, size):
+def balken(u, v, size, soft=0.0025):
     """A straight-armed cross of 1918 about (0, 0): its black and its white border, as soft masks."""
-    arm, half, edge, soft = 0.115 * size, 0.5 * size, 0.035 * size, 0.0025
+    arm, half, edge = 0.115 * size, 0.5 * size, 0.035 * size
 
     def bar(a, b, grow):
         d = np.maximum(np.abs(a) - half - grow, np.abs(b) - arm - grow)
@@ -388,8 +403,8 @@ def balken(u, v, size):
     return black.astype(np.float32), white.astype(np.float32)
 
 
-def stamp(colour, gloss, area, u, v, size, where=None, border=True, shine=None):
-    black, white = balken(u, v, size)
+def stamp(colour, gloss, area, u, v, size, where=None, border=True, shine=None, soft=0.0025):
+    black, white = balken(u, v, size, soft)
     if where is not None:
         black, white = black * where, white * where
     c = colour[area]
@@ -435,12 +450,12 @@ def paint_wings(objs):
     colour = ndimage.gaussian_filter(colour, (0.8, 0.8, 0))
     colour *= (1 + 0.05 * seam)[..., None]
     d = np.abs((np.abs(out) + RIBS / 2) % RIBS - RIBS / 2)
-    tape = np.clip(1.5 * ridge(d, 0.0065), 0, 1).astype(np.float32)
-    colour = colour * (1 - 0.55 * tape)[..., None] + TAPE * (0.55 * tape)[..., None]
+    tape = np.clip((0.011 - d) / 0.0025, 0, 1).astype(np.float32)   # a tape 22 mm wide, its edges crisp
+    colour = colour * (1 - 0.8 * tape)[..., None] + TAPE * (0.8 * tape)[..., None]
     pale = UNDER[None, None] * (1 - 0.05 * ridge(d, 0.010))[..., None]
     soft = ndimage.gaussian_filter(under.astype(np.float32), 1.2)[..., None]
     colour = colour * (1 - soft) + pale * soft
-    colour *= (1 + 0.015 * cloud + 0.008 * mottle + 0.006 * weave)[..., None]
+    colour *= (1 + 0.03 * cloud + 0.03 * mottle + 0.03 * weave)[..., None]
     height = (0.22 * ridge(d, 0.020) + 0.2 * seam * (1 - soft[..., 0])).astype(np.float32)
     gloss = np.full((WH, WW), 74, np.float32)
     shine = np.full((WH, WW), 18, np.float32)
@@ -465,9 +480,9 @@ def paint_wings(objs):
         if side == 'under':
             c = UNDER[None, None] * (1 - 0.05 * ridge(d, 0.010))[..., None]
         else:
-            t = np.clip(1.5 * ridge(d, 0.0065), 0, 1)[..., None]
-            c = c * (1 - 0.55 * t) + TAPE * (0.55 * t)
-        c = c * (1 + 0.015 * cloud[area] + 0.008 * mottle[area])[..., None]
+            t = np.clip((0.011 - d) / 0.0025, 0, 1)[..., None]
+            c = c * (1 - 0.8 * t) + TAPE * (0.8 * t)
+        c = c * (1 + 0.03 * cloud[area] + 0.03 * mottle[area] + 0.03 * weave[area])[..., None]
         ply = plywood(c.shape[:2], x, z, cloud[area], 1931)
         colour[area] = np.where(fabric[..., None], c, ply)
         height[area] = np.where(fabric, 0.2 * ridge(d, 0.020), 0)
@@ -480,9 +495,9 @@ def paint_wings(objs):
     y = (RUDDER_Y - (ys - RUDDER_TOP + 0.5) * m).astype(np.float32)
     fin = (x > FIN[0]) & (y < FIN[1])
     d = np.abs((y + 0.11) % 0.22 - 0.11)
-    c = WHITE[None, None] * (1 + 0.015 * cloud[area] + 0.006 * mottle[area])[..., None] * (1 - 0.04 * ridge(d, 0.012))[..., None]
+    c = WHITE[None, None] * (1 + 0.015 * cloud[area] + 0.006 * mottle[area])[..., None] 
     colour[area] = np.where(fin[..., None], plywood(c.shape[:2], x, y, cloud[area], 1933), c)
-    height[area] = np.where(fin, 0, 0.15 * ridge(d, 0.020))
+    height[area] = 0                                # one smooth sheet of fabric (omaka-01.jpg)
     gloss[area] = np.where(fin, 190, 74)
     shine[area] = np.where(fin, 46, 18)
     stamp(colour, gloss, area, x - RUDDER_CROSS[0], y - RUDDER_CROSS[1], RUDDER_CROSS[2], (~fin).astype(np.float32), border=False)
@@ -498,7 +513,7 @@ def paint_hull(objs):
     s = ((ys - HULL_TOP + 0.5) * m).astype(np.float32)
     colour = plywood((HH, HW), x, s, cloud, 1921)
     height = np.zeros((HH, HW), np.float32)
-    gloss = np.full((HH, HW), 190, np.float32)
+    gloss = np.full((HH, HW), 225, np.float32)
     shine = np.full((HH, HW), 46, np.float32)
     # the wheel covers: lozenge fabric (d4-8922254438.jpg)
     side = int(COVERS[2] * HSCALE)
@@ -528,7 +543,8 @@ def paint_hull(objs):
     fit = np.linalg.lstsq(design, pos[rows][near][:, :2], rcond=None)[0]
     gy, gx = np.mgrid[rows, 0:HW]
     along, high = (gx * fit[0, 0] + gy * fit[1, 0] + fit[2, 0]), (gx * fit[0, 1] + gy * fit[1, 1] + fit[2, 1])
-    stamp(colour, gloss, (rows, slice(0, HW)), along - at, high - up, size, shine=shine)
+    # its edges lie aslant the texels' rows here: softened over two texels, or they come out in steps
+    stamp(colour, gloss, (rows, slice(0, HW)), along - at, high - up, size, shine=shine, soft=2.2 / HSCALE)
     shine = np.round((shine + 3 * cloud) / 2) * 2
     write_material(FOLDER, M, 'hull', colour, height, np.dstack((shine,) * 3), gloss, (1.0, 1.3, 2.25))
 
@@ -553,7 +569,7 @@ def paint_propeller(objs):
     t = depth / PLY_THICK
     k, f = np.floor(t), t - np.floor(t)
     edge = np.minimum(f, 1 - f)
-    dark, light = np.array((104.0, 66.0, 30.0)), np.array((122.0, 80.0, 38.0))       # honey brown, its plies close in colour
+    dark, light = np.array((86.0, 53.0, 23.0)), np.array((102.0, 65.0, 30.0))       # honey brown, its plies close in colour
     colour = np.where((k % 2 == 0)[..., None], dark, light) * (1 + 0.03 * rings + 0.015 * fibres)[..., None]
     colour *= (1 - 0.15 * np.clip(1 - edge / 0.08, 0, 1))[..., None]
     root = np.clip((0.16 - radius) / 0.05, 0, 1)[..., None]                           # the boss: plain, where the blades' charts meet
@@ -579,14 +595,17 @@ def main():
         if part.get('driver') == 'wheels' and part.get('model'):
             centred += centre(objs[part['model']], [float(a) for a in part['pivot']], [float(a) for a in part['axis']])
     totals = lay_out(objs)
+    smoothed = smooth_rudder(objs['rudder.obj'])
     for obj in objs.values():
         obj.write()
+    if smoothed:
+        print('%d faces of the rudder shaded as one sheet' % smoothed)
     if centred:
         print('%d round meshes moved onto their axes' % centred)
     paint_wings(objs)
     paint_hull(objs)
     paint_propeller(objs)
-    plain('cowl', COWL_GREY, 46, 205, (1.0, 1.5, 2.0), 512, 0.025)
+    plain('cowl', COWL_GREY, 60, 240, (1.0, 2.0, 3.5), 512, 0.025)
     plain('paint', STRUT_PAINT, 22, 96, (1.0, 1.2, 1.5), seed=1931)
     plain('tyre', (30, 30, 31), 8, 60, (1.0, 1.0, 1.0), cloud=0.04, seed=1934)
     plain('iron', (58, 59, 60), 30, 100, (1.0, 1.3, 1.5), cloud=0.05, seed=1932)
