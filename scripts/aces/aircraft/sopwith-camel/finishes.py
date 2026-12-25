@@ -7,7 +7,8 @@ in the same tile tinted red, and draws the wheel covers from a second, salmon co
 Here the interplane, cabane and undercarriage struts and the tail skid move to the shared spruce
 (woods.py), wrapped at its scale with the grain along each; the airscrew to a material of its own,
 `propeller`, laminated mahogany drawn on the blades as they are carved; the wheel covers to `disc`, doped
-fabric in the fuselage's green; and the tyres to the shared rubber.
+fabric in the fuselage's green; the tyres to the shared rubber; and the two Vickers, which wore one black texel,
+to the shared blued steel.
 
     finishes.py
 
@@ -108,6 +109,19 @@ def tyres(places):
     return out
 
 
+def guns(places):
+    """The two Vickers, among the fuselage's flat colours: what lies above the decking, either side of the centre
+    line. They wore one black texel of the palette, so that neither jacket nor breech showed its shape; the shared
+    blued steel takes the light."""
+    out = [None] * len(places)
+    for part in G.pieces(places):
+        middle = np.concatenate([places[i] for i in part]).mean(0)
+        if middle[UP] > 0.58 and 0.05 < abs(middle[ACROSS]) < 0.25:
+            for i, laid in zip(part, G.lay_tile([places[i] for i in part], G.BLUED)):
+                out[i] = laid
+    return out
+
+
 def disc():
     """A wheel cover's doped fabric, a tile: the fuselage's green, clouded, a soft weave, hardly a shine."""
     w = h = 256
@@ -119,7 +133,7 @@ def disc():
 
 def main():
     paths = sorted(glob.glob(os.path.join(FOLDER, '*.obj')))
-    total = dict.fromkeys(('struts', 'airscrew', 'covers', 'tyres'), 0)
+    total = dict.fromkeys(('struts', 'airscrew', 'covers', 'tyres', 'guns'), 0)
     for path in paths:
         name = os.path.basename(path)
         if name.startswith('wing-'):
@@ -127,6 +141,7 @@ def main():
         if name == 'sopwith-camel.obj':
             total['struts'] += G.move(path, 'wood1', struts(undercarriage))
             total['struts'] += G.move(path, 'wood1_a97617', struts(spar))
+            total['guns'] += G.move(path, 'palette', guns)
         if name.startswith('rudder'):
             total['struts'] += G.move(path, 'wood1_521515', struts(lambda p: True))
         if name.startswith('propeller'):
