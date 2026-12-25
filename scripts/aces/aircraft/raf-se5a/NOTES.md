@@ -13,21 +13,24 @@ Its order: finishes.py, engine_bay.py, cockpit.py, parts.py, `acsurfaces.py buil
 - The second proving rebuild (same bytes twice) was never run. Nor the audit after round one, nor check_aces after it.
 
 **Left to do, worst first:**
-1. Nose sides (fuselage forward of x 1.75) are fabric tan; photographs show dark grey-brown riveted metal. The
-   `dope` MARK in surfaces/raf-se5a.py paints PANEL there on parts matching `/fuselage$`, and nothing visible changed:
-   the faces are on `texture_cowl` or an object of another name. List the objects with x > 1.75 and widen `parts`.
-2. The Vickers' cream-white feed block. `feed()` in parts.py darkened palette.png's white swatch; the block still
-   draws pale, so it wears another material (try glass_ffffff, glass_e6e6e6, brushed_alloy). Find it by its place.
-3. Fin: horizontal bands and rivet dots, in the relief as well as the paint. Flatten the fin in the clean normal map
-   (a rib set of its own with low strength, or a MARK that flattens relief on `/derive$`).
-4. Dope lighter and more olive than F904's dark chocolate. PC10 in surfaces/raf-se5a.py, KHAKI in parts.py: both.
-5. Undersides blotchy under the cream, with no ribs or spars showing. Raise the cream's cover; ribs want the relief.
-6. Exhaust front is a flat cap; wheel covers are flat discs with a dot hub: geometry.
-7. No fuselage roundel on the default; one livery only (McCudden). Texel density 162 a metre: the skin was not laid out again.
+1. Undersides: an even cream now (skin `grime=0.45`), with a faint mottle of dark spots left, and no ribs or spars
+   showing through as the photographs have them. Ribs want the relief or a drawn shadow.
+2. Exhaust front is a flat cap; wheel covers are flat discs with a dot hub: geometry.
+3. No fuselage roundel on the default; one livery only (McCudden). Texel density 162 a metre: the skin was not laid out again.
+4. The blind second look, the proving rebuild, the audit and check_aces are still to run.
+
+**Fixed, 25 Dec, and seen fixed:**
+- Nose sides: the panels' paint had landed, but (56,53,47) beside a dope of (62,52,36) reads as one colour. Dope is now
+  (43,33,24), panels (36,35,33): chocolate fabric, dark grey metal. Colours draw far lighter than their texels.
+- The Vickers' pale block: brushed_brass2, a box at x 2.05 to 2.17, its brass near white. feed() scales it to BRASS.
+- Fin: rib strength 0.8, paint cover 0.97. Its ribs are faint horizontal lines, as a fin's are.
+- Airscrew: parts.py has its own painter, propeller(), and varnish() scales the wood to MAHOGANY. It does not call the
+  AEG's painter, whose woods changed under it and turned the airscrew orange.
 
 **Tried, and no good:**
 - Lowering `wear` or the engine's `weep` to cure pale flakes on the cowl: they were a gloss overflow in the shared
   acdetail.py, fixed on main (fa21a4f3). weep is back at 1.2.
+- Lowering texture_cowl's hardness to make the panels read darker: no visible change.
 - `rewood.read_obj/write_obj` for parts.py: they stop at acleather's mark and miss groups after it.
 - Covering the fin's bands with paint at 0.92: they are relief.
 
