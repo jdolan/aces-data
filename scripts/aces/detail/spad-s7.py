@@ -8,8 +8,17 @@ AIRCRAFT = 'spad-s7'
 globals().update(places(AIRCRAFT))
 PATCHES = 6
 
+
+
+def engine_bay(P, N):
+    return P['x'] > 1.62
+
+
 SKINS = {
-    'texture': dict(classes=from_surfaces(*FG)),
+    'texture': dict(classes=from_surfaces(('paint', dict(parts=r'/fuselage$', where=engine_bay))),
+                    finish=dict(roughness=1.5, hardness=1.0, specularity=3.25),      # the fabric, as Jay saved it
+                    # the engine's panels, painted sheet (aircraft/spad-s7/finishes.py)
+                    also=dict(texture_cowl=dict(roughness=1.0, hardness=1.5, specularity=2.25))),
     'interior': dict(classes=from_surfaces()),
     'coaming': COAMING,
 }

@@ -1,5 +1,5 @@
-"""The SPAD VII's liveries: see aclivery.py. The default is a French one: the factory camouflage, French roundels
-and rudder, and a V with a bird on each side of the fuselage."""
+"""The SPAD VII's liveries: see aclivery.py. The default is a plain French one: the factory camouflage, French roundels
+and rudder. The source's V with a bird on each side of the fuselage, one pilot's own, is painted out of it."""
 import numpy as np
 import marks, emblems
 
@@ -25,6 +25,9 @@ def in_roundels(X, Y):
 
 
 ABOUT, LIVERIES = {}, {}
+
+# The default: no man's marking.
+DEFAULT = {'texture': [dict(op='inpaint', texels=boxes(*OLD_V))]}
 
 # <<guynemer>>
 STORK = emblems.stork(wings='up')

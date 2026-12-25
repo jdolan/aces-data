@@ -12,24 +12,26 @@ ROUGHNESS = 1.5
 # instruments' faces take textures of their own, flat.
 SOURCE = '~/Coding/aces-sources/fg-src/spad7/Models'
 
-# The livery's mottle is paint, not relief: a third of the paint's detail the others take.
-CLASSES = dict(CLASSES, ribbed=dict(CLASSES['ribbed'], detail=4.0), fabric=dict(CLASSES['fabric'], detail=5.0))
+# The livery's mottle is paint, not relief, and the engine drew it as stucco on the nose's panels and the fuselage's
+# flat sides: nearly none of it is kept. The weave stays.
+CLASSES = dict(CLASSES, ribbed=dict(CLASSES['ribbed'], detail=1.5), fabric=dict(CLASSES['fabric'], detail=1.5))
 FILES = [('spadvii.ac', 'spadvii'), ('Interior/interior.ac', 'interior'), ('Interior/Panel/panel.ac', 'panel'),
          ('Interior/Seat/seat.ac', 'seat')]
-DROPS = [r'^spadvii/(propblur|propdisc)$', r'/HDR[^/]*$']
+# aircraft/spad-s7/finishes.py moved the Vickers (guns), the exhausts (echappes), the wires (cables), the windscreen's
+# frame (tourvitres), the wheels and their axle, the propeller (helice) and its boss (bol) to materials of their own:
+# no face of the OBJs samples their texels.
+DROPS = [r'^spadvii/(propblur|propdisc|guns|echappes|cables|tourvitres|roue[DG]|axes|helice|bol)$', r'/HDR[^/]*$']
 
 SKINS = {
     'texture': dict(
         source='texture.png', material='aircraft/spad-s7/texture',
         diffuse='~/Coding/aces-sources/up/spad7_texture.png',
         rewooded=True,
+        aliases=['aircraft/spad-s7/texture_cowl'],      # finishes.py's engine panels: the skin's picture, a finish of their own
         rules=[
             (r'/(ailes[HB]|aileron[DG]|derive|direction|profondeur)$', 'ribbed'),
             (r'/fuselage$', 'fabric'),
-            (r'/guns$', 'gunmetal'),
-            (r'/(echappes|trous|bol|tourvitres|divers)$', 'metal'),
-            (r'/roue[DG]$', 'tyre'),
-            (r'/helice$', 'prop'),
+            (r'/(trous|divers)$', 'metal'),
             (r'.', 'strut'),
         ],
         # The livery paints no ribs: they are drawn from the model, at acmaterials.py's spacings.
@@ -53,9 +55,15 @@ UNIFORM = {k: 0.6 for k in ('alt', 'divers', 'fuelselector', 'pump', 'turn')}
 RIMS = [dict(name='cockpit', material='interior', box=((0.94, 0.55, -0.34), (1.59, 0.67, 0.34)))]
 
 MATERIALS = [
-    (r'texture(-[A-Za-z0-9_-]+)?', dict(hardness=2.0, specularity=1.5)),
-    (r'interior|panel|seat', dict(hardness=2.0, specularity=1.5)),
-    (r'alt|divers|fuelselector|pump|turn', dict(hardness=2.0, specularity=2.0)),
-    (r'.*glass.*', dict(hardness=3.0, specularity=6.0)),
+    # the fabric and the cockpit as Jay saved them from the aircraft viewer
+    (r'texture(-[A-Za-z0-9_-]+)?', dict(roughness=1.5, hardness=1.0, specularity=3.25)),
+    (r'texture_cowl(-[A-Za-z0-9_-]+)?', dict(hardness=1.5, specularity=2.25)),       # the detail recipe's `also`
+    (r'interior', dict(roughness=1.5, hardness=1.0, specularity=2.0)),
+    (r'panel|seat', dict(hardness=2.0, specularity=1.5)),
+    # written whole by aircraft/spad-s7/finishes.py, with their finishes: left as they are
+    (r'exhaust|linen|propeller|boards', {}),
+    # the dials' faces and the glass are flat: a roughness of 0, which a rebuild must not raise
+    (r'alt|divers|fuelselector|pump|turn', dict(hardness=2.0, specularity=2.0, roughness=0.0)),
+    (r'.*glass.*', dict(hardness=3.0, specularity=6.0, roughness=0.0)),
     COAMING,
 ]
