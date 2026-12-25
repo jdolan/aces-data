@@ -368,6 +368,7 @@ def main():
     paint.boss(FOLDER, M)
     paint.ply(FOLDER, M)
     paint.lining(FOLDER, M)
+    paint.liveries(FOLDER, M)
     print(('faces to their own materials: ' + ', '.join(said)) if said else 'every part wears its own')
 
 
