@@ -1,0 +1,6 @@
+{
+	diffusemap aircraft/sopwith-camel/underside
+	roughness 1
+	hardness 1
+	specularity 1.5
+}
