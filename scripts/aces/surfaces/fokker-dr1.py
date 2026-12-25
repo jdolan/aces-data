@@ -90,7 +90,7 @@ UNIFORM = {'palette': 0.5, 'benzin': 0.6, 'spring': 0.7, 'dr1trans': 0.18}
 # texture whose maps a tinted one shares.
 MATERIALS = [
     # the wings' crosses: black that the sun greyed at the skin's hardness
-    (r'dr1trans', dict(hardness=0.6, specularity=1.5)),
+    (r'dr1trans', dict(roughness=0.0, hardness=0.5, specularity=1.0)),
     (r'dr1(-[A-Za-z0-9_-]+)?', dict(hardness=2.0, specularity=1.5)),     # and its liveries'
     (r'leather', dict(hardness=1.5, specularity=1.5)),
     (r'wood1_808080', dict(hardness=2.0, specularity=1.5, normalmap='wood1', specularmap='wood1')),
@@ -99,9 +99,10 @@ MATERIALS = [
     (r'brushed_alloy(_[0-9a-f]{6})?', dict(hardness=4.0, specularity=3.0, normalmap='brushed_alloy',
                                            specularmap='brushed_alloy')),
     (r'cylinder', dict(hardness=3.0, specularity=2.0)),
-    (r'dirtmap_(0f131d|262e2b)', dict(hardness=2.0, specularity=1.5, specularmap='dirtmap')),  # guns
-    (r'dirtmap(_[0-9a-f]{6})?', dict(hardness=2.5, specularity=2.0, specularmap='dirtmap')),
-    (r'palette', dict(hardness=3.0, specularity=2.0)),
-    (r'benzin', dict(hardness=2.0, specularity=2.0)),
-    (r'spring', dict(hardness=4.0, specularity=3.0)),
+    # as saved from the viewer: a rebuild must not move them
+    (r'dirtmap_[0-9a-f]{6}', dict(roughness=0.0, hardness=1.0, specularity=2.25, specularmap='dirtmap')),
+    (r'dirtmap', dict(roughness=1.0, hardness=1.0, specularity=2.25, specularmap='dirtmap')),
+    (r'palette', dict(roughness=0.0, hardness=3.0, specularity=2.0)),
+    (r'benzin', dict(roughness=1.0, hardness=2.0, specularity=2.0)),
+    (r'spring', dict(roughness=0.0, hardness=4.0, specularity=3.0)),
 ]

@@ -23,6 +23,17 @@ MOVES = [('dirtmap', 'casting'), ('dirtmap_1a1511', 'rubber')]
 FOLDER = os.path.join(materials.MODELS, 'aircraft', AIRCRAFT)
 
 
+def skids():
+    """The wing skids wore the cockpit's wood tinted magenta, and read red: they take the wood untinted."""
+    old, new = ('usemtl aircraft/%s/%s' % (AIRCRAFT, m) for m in ('wood1_ee80ee', 'wood1'))
+    for name in ('wing-left.obj', 'wing-right.obj'):
+        path = os.path.join(FOLDER, name)
+        text = open(path).read()
+        if old + '\n' in text:
+            open(path, 'w').write(text.replace(old + '\n', new + '\n'))
+        print('%s: %d wing skids to plain wood' % (name, text.count(old + '\n')))
+
+
 def under_crosses():
     """Moves the faces of dr1trans that lie under the lower wing half the sheet to the right."""
     for name in ('wing-left.obj', 'wing-right.obj'):
@@ -100,5 +111,6 @@ def tail_under():
 if __name__ == '__main__':
     for source, name in MOVES:
         materials.assign(AIRCRAFT, 'aircraft/%s/%s' % (AIRCRAFT, source), name)
+    skids()
     under_crosses()
     tail_under()

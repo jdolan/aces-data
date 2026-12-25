@@ -216,7 +216,7 @@ def jacobs_cross(P, N):
 # by hand over clear-doped linen, in long strokes a brush wide that leave the linen showing between them, pale
 # turquoise below. The photographs that settled its colours and the strokes' run are in aces-sources
 # photos/fokker-dr1/sources.md.
-STREAK, LINEN, TURQUOISE = (70, 76, 46), (164, 147, 98), (138, 190, 196)
+STREAK, LINEN, TURQUOISE = (60, 66, 38), (146, 130, 86), (142, 196, 214)
 RUDDER_WHITE = (226, 224, 214)
 WINGS = r'/((t|m|l|g)wing|[lr]aileron)_top$'
 UNDERSIDES = r'/((t|m|l|g)wing|[lr]aileron)_bottom$'
@@ -249,7 +249,7 @@ def _strokes(across, along):
     return 0.46 * a + 0.26 * b + 0.10 * bristles + 0.18 * heavy, bristles
 
 
-def brushed(across, along, cover=0.74):
+def brushed(across, along, cover=0.8):
     """How much olive lies at each place, 0 to 1, and the bristles' fine lines: strokes five centimetres wide and
     most of a metre long, thinner ones among them, and a slow change in how heavily the painter laid them on.
     `across` and `along` are metres across the strokes and along them; `cover` is the share of the linen hidden."""
@@ -343,6 +343,9 @@ def streaks():
         dict(op='draw', draw=wing_streaks, texels=lambda X, Y: (X >= WING_ISLANDS[0][0] * len(X[0]) / 2048) &
              (X < WING_ISLANDS[1][1] * len(X[0]) / 2048) & (Y < 1470 * len(X[0]) / 2048), not_parts=GAUGES),
         dict(op='draw', draw=wing_streaks, parts=WINGS + '|' + TAIL),
+        # the hull's faces that lie apart from its islands, then the islands with their rims
+        dict(op='draw', draw=hull_streaks, parts=HULL, where=above),
+        dict(op='draw', draw=plain(TURQUOISE), parts=HULL, where=under),
         dict(op='draw', draw=hull_streaks, where=above, texels=hull_region, not_parts=NOT_HULL),
         dict(op='draw', draw=plain(TURQUOISE), parts=UNDERSIDES),
         dict(op='draw', draw=plain(TURQUOISE), where=under, texels=hull_region, not_parts=NOT_HULL),
@@ -390,7 +393,7 @@ def crosses(field=RUDDER_WHITE, border=0.0, tail=True):
     """The fuselage's cross on its field, and the white rudder's."""
     out = [dict(op='draw', draw=iron_cross('hull', field, border), where=aft, texels=hull_sides, not_parts=NOT_HULL)]
     if tail:
-        out += [dict(op='draw', draw=plain(RUDDER_WHITE, 0.02), parts=r'/fuselage/rudder$', where=rudder),
+        out += [dict(op='draw', draw=plain(RUDDER_WHITE, 0.02), parts=r'/fuselage/rudder$'),
                 dict(op='draw', draw=iron_cross('rudder'), parts=r'/fuselage/rudder$')]
     return out
 

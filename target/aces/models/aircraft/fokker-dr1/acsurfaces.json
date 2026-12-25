@@ -2,7 +2,7 @@
  "materials": {
   "benzin": {
    "hardness": 2.0,
-   "roughness": 0.0,
+   "roughness": 1.0,
    "specularity": 2.0
   },
   "brushed_alloy": {
@@ -56,59 +56,44 @@
    "specularity": 2.0
   },
   "dirtmap": {
-   "hardness": 2.5,
-   "roughness": 0.0,
-   "specularity": 2.0
-  },
-  "dirtmap_0f131d": {
-   "hardness": 2.0,
-   "roughness": 0.0,
-   "specularity": 1.5
-  },
-  "dirtmap_1a1511": {
-   "hardness": 0.6,
-   "roughness": 0.0,
-   "specularity": 0.5
+   "hardness": 1.0,
+   "roughness": 1.0,
+   "specularity": 2.25
   },
   "dirtmap_1a1a1a": {
-   "hardness": 2.5,
+   "hardness": 1.0,
    "roughness": 0.0,
-   "specularity": 2.0
-  },
-  "dirtmap_262e2b": {
-   "hardness": 2.0,
-   "roughness": 0.0,
-   "specularity": 1.5
+   "specularity": 2.25
   },
   "dirtmap_333333": {
-   "hardness": 2.5,
+   "hardness": 1.0,
    "roughness": 0.0,
-   "specularity": 2.0
+   "specularity": 2.25
   },
   "dirtmap_808080": {
-   "hardness": 2.5,
+   "hardness": 1.0,
    "roughness": 0.0,
-   "specularity": 2.0
+   "specularity": 2.25
   },
   "dirtmap_888888": {
-   "hardness": 2.5,
+   "hardness": 1.0,
    "roughness": 0.0,
-   "specularity": 2.0
+   "specularity": 2.25
   },
   "dirtmap_99cce6": {
-   "hardness": 2.5,
+   "hardness": 1.0,
    "roughness": 0.0,
-   "specularity": 2.0
+   "specularity": 2.25
   },
   "dirtmap_a9adae": {
-   "hardness": 2.5,
+   "hardness": 1.0,
    "roughness": 0.0,
-   "specularity": 2.0
+   "specularity": 2.25
   },
   "dirtmap_ccb24c": {
-   "hardness": 2.5,
+   "hardness": 1.0,
    "roughness": 0.0,
-   "specularity": 2.0
+   "specularity": 2.25
   },
   "dr1": {
    "hardness": 2.0,
@@ -146,9 +131,9 @@
    "specularity": 1.5
   },
   "dr1trans": {
-   "hardness": 2.0,
+   "hardness": 0.5,
    "roughness": 0.0,
-   "specularity": 1.5
+   "specularity": 1.0
   },
   "leather": {
    "hardness": 1.5,
@@ -176,11 +161,6 @@
    "specularity": 1.5
   },
   "wood1_e60000": {
-   "hardness": 2.5,
-   "roughness": 1.5,
-   "specularity": 2.0
-  },
-  "wood1_ee80ee": {
    "hardness": 2.5,
    "roughness": 1.5,
    "specularity": 2.0
@@ -216,8 +196,8 @@
     "ribbed": {
      "spec_mean": 0.178,
      "texels": 1188578,
-     "tilt_mean": 14.35,
-     "tilt_p95": 36.16
+     "tilt_mean": 7.72,
+     "tilt_p95": 20.59
     },
     "strut": {
      "spec_mean": 0.579,
@@ -234,10 +214,6 @@
   }
  },
  "textures": {
-  "benzin": {
-   "spec_mean": 0.6,
-   "uniform": true
-  },
   "brushed_alloy": {
    "cls": "alloy",
    "source": "Cockpit/brushed_alloy.rgb",
@@ -267,10 +243,6 @@
    "spec_mean": 0.35,
    "tilt_mean": 5.4,
    "tilt_p95": 9.43
-  },
-  "palette": {
-   "spec_mean": 0.5,
-   "uniform": true
   },
   "spring": {
    "spec_mean": 0.7,
