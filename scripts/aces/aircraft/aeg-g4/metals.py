@@ -10,7 +10,7 @@ webs under its bearings. The other castings and fittings take the shared casting
 steel, each a tile laid at its scale along the part. The propellers keep their texture coordinates and take a new
 picture, from where each texel is on the blade: plies of two woods, cut through by the blade's shape, the grain
 along it, and a steel plate with its bolts on the boss. The radiators, which wore the fittings' skin, take radiator: a painted shell about two
-cores of honeycomb; their caps take the shared brass, and the tyres the shared rubber. The tail skid takes skid, dark ash, and its shoe the gun steel; the wheels' covers take disc,
+cores of honeycomb; their caps take the shared brass, and the tyres the shared rubber. The tail skid takes skid, dark ash, and its fork the gun steel; the wheels' covers take disc,
 doped fabric; and the aileron horns' plates, which floated, are joined by posts through the wing. The Parabellums take gunjacket, the slotted jacket of the
 barrel, the shared gun steel, and gunstock, the walnut of its butt and grip.
 
@@ -592,15 +592,15 @@ def disc():
 
 
 def lay_skid(places):
-    """The tail skid, among the tail's fittings: what hangs lowest. It wore one flat orange. Its beam takes ash, the
-    grain along it; the thin blade under it, its shoe, blued steel."""
+    """The tail skid, among the tail's fittings: what hangs lowest. It wore one flat orange. The skid itself, a plank
+    on edge, takes ash, the grain along it; the wider fork that it hangs in, blued steel."""
     out = [None] * len(places)
     for part in pieces(places):
         some = np.concatenate([places[i] for i in part])
         if (some.min(0)[UP] + some.max(0)[UP]) / 2 < -0.6:
-            shoe = np.ptp(some[:, ACROSS]) < 0.1
+            fork = np.ptp(some[:, ACROSS]) >= 0.1
             for i in part:
-                out[i] = (BLUED, box(places[i], tile_of(BLUED))) if shoe else ('skid', box(places[i], (0.4, 0.4)))
+                out[i] = (BLUED, box(places[i], tile_of(BLUED))) if fork else ('skid', box(places[i], (0.4, 0.4)))
     return out
 
 
