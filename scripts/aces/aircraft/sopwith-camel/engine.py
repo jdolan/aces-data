@@ -20,8 +20,7 @@ PALETTE, ENGINE = 'aircraft/sopwith-camel/palette', 'aircraft/sopwith-camel/cler
 SWATCH = (140, 140, 140)            # the palette's grey that the whole engine wears
 TILE = 0.16                         # metres of the engine to one repeat of the grain
 SIZE = 512
-# burnt castor oil is a dark brown varnish: at (62, 44, 24) its patches read as rust in the sun
-STEEL, OIL = np.array((58.0, 59.0, 61.0)), np.array((36.0, 30.0, 23.0))
+STEEL, OIL = np.array((58.0, 59.0, 61.0)), np.array((62.0, 44.0, 24.0))
 SHINE = 92.0                        # the specular colour, which the material's hardness 2 doubles
 
 
@@ -29,10 +28,10 @@ def textures():
     rng = np.random.default_rng(1917)
     noise = lambda sigma: (lambda a: (a - a.mean()) / a.std())(
         ndimage.gaussian_filter(rng.random((SIZE, SIZE)), sigma, mode='wrap'))
-    fine, broad = noise(2.5), noise(28)
-    oil = np.clip((noise(20) + 0.3 * noise(8) - 0.6) * 0.6, 0, 1)[..., None]
+    fine, broad = noise(1.2), noise(28)
+    oil = np.clip((noise(14) + 0.6 * noise(4) - 0.6) * 0.6, 0, 1)[..., None]
     colour = STEEL[None, None] * (1 + 0.07 * fine + 0.09 * broad)[..., None]
-    colour = colour * (1 - 0.35 * oil) + OIL[None, None] * 0.35 * oil      # a stain, not spots
+    colour = colour * (1 - 0.75 * oil) + OIL[None, None] * 0.75 * oil
     save = lambda a, name: Image.fromarray(np.clip(a, 0, 255).round().astype(np.uint8)).save(
         os.path.join(FOLDER, name), quality=92)
     save(colour, 'clerget.jpg')

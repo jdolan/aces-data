@@ -32,10 +32,8 @@ def textures():
     rng = np.random.default_rng(1917)
     noise = lambda sigma: (lambda a: (a - a.mean()) / a.std())(
         ndimage.gaussian_filter(rng.random((128, 128)), sigma, mode='wrap'))
-    # No grain a texel or two across, in colour, shine or relief: on a horn or a hub plate in the sun it sparkles
-    # as white noise. A soft streak a few millimetres wide, and broad clouding.
-    fine, broad = noise((2.5, 12)), noise(9)
-    height = 0.12 * fine + 0.05 * noise(4)
+    fine, broad = noise((0.7, 3)), noise(9)
+    height = 0.3 * fine + 0.2 * noise(1.5)
     slope = lambda axis: (np.roll(height, -1, axis) - np.roll(height, 1, axis)) * 0.5
     n = np.dstack((-slope(1), slope(0), np.ones(height.shape)))
     n = (n / np.linalg.norm(n, axis=2)[..., None] * 0.5 + 0.5) * 255

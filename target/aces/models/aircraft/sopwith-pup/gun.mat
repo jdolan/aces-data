@@ -1,0 +1,8 @@
+{
+	diffusemap aircraft/sopwith-pup/gun
+	roughness 2
+	hardness 1
+	specularity 1.75
+	normalmap aircraft/sopwith-pup/gun_norm
+	specularmap aircraft/sopwith-pup/gun_spec
+}
