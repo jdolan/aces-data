@@ -23,7 +23,7 @@ from scipy import ndimage
 SOURCES = sys.argv[1] if len(sys.argv) > 1 else os.environ.get('ACES_SOURCES', os.path.expanduser('~/Coding/aces-sources'))
 UP = os.path.join(SOURCES, 'albatros-d1', 'up')
 SHEETS = ('albd2_F', '460-16F', '1782-16F', '1773-16F', '910-16F')
-VARNISH = (0.94, 1.05, 0.72)        # the wood: (152, 91, 55) to about (143, 96, 40), amber toward the honey of the D.II
+VARNISH = (143, 96, 40)             # the wood's middle tone on every sheet: amber, toward the honey of the D.II
 METAL = 0.74                        # the grey-green: the spinner's (129, 131, 108) to about (95, 97, 80)
 EVEN = 0.75                         # how far the plywood's broad stains are evened out, 0 to 1
 # the nose on the sheet, in the upscale's 2048 texels from its top left: the cowl's top panels, the ring behind the
@@ -68,17 +68,13 @@ def clean(img, wood, metal):
     seams and the latches' outlines."""
     lum = img.mean(-1)
     r, g, b = img[..., 0], img[..., 1], img[..., 2]
-    # stained wood too: orange by its proportions, however dark
-    brown = ramp((r - b) / np.maximum(r, 1e-3), 0.25, 0.4) * ramp((r - g) / np.maximum(r, 1e-3), 0.08, 0.16) \
-        * ramp(lum, 0.06, 0.12) * (1 - metal)
-    brown = np.maximum(wood, ndimage.gaussian_filter(brown, 1.0))
+    brown = wood.copy()
     x0, y0, x1, y1 = RIM
     brown[y0:y1, x0:x1] = 0
-    # each channel on its own, so that a grey stain takes the wood's colour as well as its tone
-    tone = low(img, brown, 30)
-    level = np.median(img[wood > 0.9], axis=0)
-    gain = np.clip(level[None, None] / np.maximum(tone, 1e-3), 0.85, 2.6) ** EVEN
-    out = img * (1 + (gain - 1) * brown[..., None])
+    tone = low(lum, brown, 30)
+    level = np.median(lum[wood > 0.9])
+    gain = np.clip(level / np.maximum(tone, 1e-3), 0.85, 1.8) ** EVEN
+    out = img * (1 + (gain - 1) * brown)[..., None]
     nose = np.zeros(lum.shape, np.float32)
     for x0, y0, x1, y1 in NOSE:
         nose[y0:y1, x0:x1] = 1
@@ -113,10 +109,13 @@ for name in SHEETS:
     lum = 0.299 * r + 0.587 * g + 0.114 * b
     sat = (img.max(-1) - img.min(-1)) / np.maximum(img.max(-1), 1e-6)
     # wood: orange, red over green over blue, well saturated
-    wood = ramp(r - b, 0.12, 0.24) * ramp(r - g, 0.04, 0.10) * ramp(g - b, 0.02, 0.06)
+    # (green well over blue: a livery's red band or brown paint is no wood)
+    wood = ramp(r - b, 0.12, 0.24) * ramp(r - g, 0.04, 0.10) * ramp((g - b) / np.maximum(r, 1e-3), 0.16, 0.26)
     wood[WHEELS[1]:WHEELS[3], WHEELS[0]:WHEELS[2]] = 0          # a livery's red wheel cover is no wood
     wood = ndimage.gaussian_filter(wood, 1.0)[..., None]
-    out = img * (1 - wood) + img * np.array(VARNISH, np.float32) * wood
+    # each sheet's own wood to the one amber: the liveries' authors painted theirs paler or redder
+    varnish = np.array(VARNISH, np.float32) / 255 / np.median(img[wood[..., 0] > 0.9], axis=0)
+    out = img * (1 - wood) + img * varnish * wood
     # grey-green paint: hardly saturated, no bluer than green, between dark and pale: not the crosses' white
     metal = (1 - ramp(sat, 0.18, 0.26)) * ramp(g - b, -0.01, 0.02) * ramp(lum, 0.25, 0.35) * (1 - ramp(lum, 0.62, 0.74))
     metal = ndimage.gaussian_filter(metal, 1.0)[..., None] * (1 - wood)
