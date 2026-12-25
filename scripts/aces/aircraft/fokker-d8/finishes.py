@@ -12,6 +12,8 @@ fokker-d8/atlas.json), so a face's part is read from the band its texture coordi
 The rotary engine and the propeller's boss plate wore `iron` and `alloy`, each one flat colour, the plate near
 white: both go to the shared cast metal too, and their own files go.
 
+The cockpit's tube frame, sky blue in the borrowed Dr.I's cockpit, is painted the tubes' dark grey-green.
+
 What is left on the skin is the cowl, the decking, the axle's wing, the wheel covers and the cockpit's lining.
 Each moved face is mapped across itself at its tile's size, as materials.py --assign does. Run again it moves
 nothing.
@@ -106,6 +108,17 @@ def propeller():
     Image.fromarray(flat, 'RGB').resize(size).save(os.path.join(FOLDER, 'propeller_norm.jpg'), quality=92)
 
 
+def frame():
+    """The cockpit's steel tube frame in the cabane's dark grey-green, as the fuselage at Trento has it
+    (photos/fokker-d8/trento-cockpit-interior.jpg): the Dr.I's cockpit, which the conversion borrows, has it sky
+    blue. The picture keeps its own light and dark."""
+    file = os.path.join(FOLDER, 'dirtmap_99cce6.jpg')
+    rgb = np.asarray(Image.open(os.path.join(FOLDER, 'dirtmap.jpg')).convert('RGB')).astype(np.float32)
+    light = rgb.mean(-1, keepdims=True)
+    rgb = np.array(OLIVE, np.float32) * (0.6 + 0.4 * light / max(float(light.mean()), 1.0))
+    Image.fromarray(np.clip(rgb, 0, 255).round().astype(np.uint8), 'RGB').save(file, quality=92)
+
+
 def band(uv):
     """The atlas's band that a face's texture coordinates lie in."""
     y = (1 - uv[:, 1].mean()) * SIZE
@@ -147,6 +160,7 @@ def move(path):
 def main():
     paint()
     propeller()
+    frame()
     for path in sorted(glob.glob(os.path.join(FOLDER, '*.obj'))):
         n = move(path)
         if n:

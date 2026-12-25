@@ -649,6 +649,7 @@ BLACK = np.array((26, 24, 24), float)
 WING = np.array((72, 80, 56), float)
 WING_BROWN = np.array((92, 74, 52), float)
 CELL = 0.125                    # the printed fabric's polygons, in metres across; they are 1.7 times as long
+BOLT = 1.35                     # the width of a bolt of the fabric
 
 # Where the crosses are, in the centred axes, set by `marks` from the model.
 MARKS = {}
@@ -663,8 +664,14 @@ def scramble(i, j, k):
 
 def lozenge(u, v):
     """The colour of the printed fabric at (u, v), metres: irregular six-sided patches of five colours, longer
-    along v than they are wide, and leaning."""
-    u = u + 0.3 * v
+    along v than they are wide, and leaning. It is laid in bolts BOLT wide along u, each printed from its own
+    start, so that the pattern breaks at a join, which shows as a narrow darker line where the cloth overlaps
+    (the Pfalz D.III's fabric, aircraft/pfalz-d3/skin.py, is drawn so)."""
+    bolt = np.floor(u / BOLT).astype(np.int64)
+    join = np.abs(u - np.round(u / BOLT) * BOLT)
+    start = np.array([scramble(b, 7, 5) for b in range(int(bolt.min()), int(bolt.max()) + 1)])[bolt - int(bolt.min())]
+    v = v + start * CELL * 5
+    u = u + 0.3 * v + start * CELL * 3
     row = CELL * 1.7
     j0 = np.floor(v / row).astype(np.int64)
     best, colour = np.full(len(u), np.inf), np.zeros(len(u), np.int64)
@@ -679,8 +686,9 @@ def lozenge(u, v):
             d = (u - su) ** 2 + (v - sv) ** 2
             near = d < best
             best = np.where(near, d, best)
-            colour = np.where(near, (i * 2 + j * 3 + np.floor_divide(j, 2) + (scramble(i, j, 3) < 0.2)) % 5, colour)
-    return LOZENGE[colour]
+            colour = np.where(near, (i * 2 + j * 3 + np.floor_divide(j, 2) + (scramble(i, j, 3) < 0.2) + bolt) % 5,
+                              colour)
+    return LOZENGE[colour] * (1 - 0.1 * np.clip(1 - join / 0.012, 0, 1))[:, None]
 
 
 def box(u, v, a, b):
