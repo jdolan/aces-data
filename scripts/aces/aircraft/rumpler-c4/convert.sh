@@ -31,6 +31,8 @@ if [ "$OUT" != "$DATA" ]; then
 fi
 # the struts, wires and the observer's ring in dull olive-grey paint, in the clean skin
 "$PYTHON" -I "$HERE/$NAME/struts.py"
+# printed lozenge on the wings, the tail and the fuselage aft, and an olive-grey nose, in the clean skins
+"$PYTHON" -I "$HERE/$NAME/lozenge.py"
 "$PYTHON" -I "$Q/scripts/aces/acwheels.py" "$WORK/acwheels" $NAME
 "$PYTHON" -I "$Q/scripts/aces/acround.py" $NAME
 "$PYTHON" -I "$Q/scripts/aces/acbreak.py" "$WORK/acbreak" $NAME

@@ -59,8 +59,10 @@ DIAL_PROUD = -0.01              # the source sinks its dials into the panel: mov
 
 # Its paint's rib tapes, as the AEG's: the museum's C.IV shows hardly a rib on its wings (Deutsches Museum photographs,
 # see knowledge.md), so the tapes are a faint trace; and the wings' atlas at 4096, for the texel density that they want.
-TAPES = 0.15
-SKINS = dict(wings=dict(size=(4096, 4096), margin=12), fuselage=dict(size=(4096, 4096), margin=8))
+TAPES = 0.075
+# The tail at 2048: at 1024 its weave broke up into coarse bumps on the fin.
+SKINS = dict(wings=dict(size=(4096, 4096), margin=12), fuselage=dict(size=(4096, 4096), margin=8),
+             tail=dict(size=(2048, 2048), margin=8))
 
 # A plain machine of its nation, not one unit's: the white arrow along each side of the fuselage and the one on its
 # back, and the 3 beside them. Here the axes are the source's: x, then sideways, then up. The fuselage crosses' white
