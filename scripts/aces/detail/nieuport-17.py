@@ -2,19 +2,21 @@
 
 Its Le Rhone 9J throws its castor oil aft under the cowl and along the fuselage. Its cowl is
 aluminium where its paint is grey. X-Plane's model names no parts: the surfaces recipe's are split by
-place. The engine's and the propeller's texels are shared, and laid in the texture."""
+place. The engine and the propeller are finishes.py's."""
 from shared import COAMING, from_surfaces, places
 
 AIRCRAFT = 'nieuport-17'
 
 globals().update(places(AIRCRAFT, rotary=True))
-PATCHES = 5
+# A plain machine: no repair patches, and far less of the castor oil and the grime, which read as brown blotches
+# on aluminium dope.
+PATCHES = 0
+OIL = 0.3
+GRIME = 0.4
 
 SKINS = {
     'ali': dict(classes=from_surfaces()),
     'fuso': dict(classes=from_surfaces()),
     'dentro': dict(classes=from_surfaces(), machining=2.0),
-    'propeller': dict(classes=['lacquer'], positional=False),
-    'rhone': dict(classes=['iron'], positional=False, oil=1.0),
     'coaming': COAMING,
 }

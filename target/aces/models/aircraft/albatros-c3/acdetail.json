@@ -1,33 +1,32 @@
 {
  "albatros_ciii_f": {
   "c1359": {
-   "gloss_median": 292.8,
-   "spec_mean": 0.314
+   "gloss_median": 20.8,
+   "spec_mean": 0.113
   },
   "classes": {
-   "lacquer": 0.2753,
    "linen": 0.0223,
    "paint": 0.0125,
    "steel": 0.0043,
-   "wood": 0.0847
+   "wood": 0.36
   },
   "default": {
-   "gloss_median": 292.8,
-   "spec_mean": 0.314
+   "gloss_median": 20.8,
+   "spec_mean": 0.113
   },
   "specularity": 3.25
  },
  "albatros_ciii_w": {
   "c1359": {
-   "gloss_median": 15.1,
-   "spec_mean": 0.104
+   "gloss_median": 15.2,
+   "spec_mean": 0.105
   },
   "classes": {
    "linen": 0.5359
   },
   "default": {
-   "gloss_median": 15.1,
-   "spec_mean": 0.104
+   "gloss_median": 15.2,
+   "spec_mean": 0.105
   },
   "specularity": 1.25
  },

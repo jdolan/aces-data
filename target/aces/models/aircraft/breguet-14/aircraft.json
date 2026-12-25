@@ -42,18 +42,18 @@
   ],
   // Each mount's "bearing", "elevation" and "masks" are written by scripts/aces/acarcs.py from the model; rerun it after a conversion.
   "mounts": [
-    // the observer, behind the pilot, with the Bristol Scout's Lewis on the Albatros C.III's ring
-    // (scripts/aces/acweapon.py), which its own model has neither of
-    { "gun": "lewis", "muzzle": [0.22, 0, 0.8], "bearing": [70, 180], "elevation": [-50, 85], "masks": [[70, 150, -50, 45], [85, 90, -20, 12.5], [140, 152.5, -50, -25], [152.5, 180, -50, 17.5]],
+    // the observer, behind the pilot, with the Bristol Scout's Lewis (scripts/aces/acweapon.py) on a ring and
+    // bow of its own (scripts/aces/aircraft/breguet-14/fittings.py)
+    { "gun": "lewis", "muzzle": [0.162, 0, 0.8], "bearing": [70, 180], "elevation": [-50, 85], "masks": [[70, 150, -50, 40], [85, 87.5, -15, 10], [140, 152.5, -50, -27.5], [152.5, 180, -50, 20]],
       "weapon": "observer-gun.obj", "post": "observer-post.obj",
       "tip": [0.914, 0.002, 0.074], "pivot": [0.179, -0.001, 0.076], "hang": [-25, -60],
-      "hitBoxes": [ { "mins": [-0.08, -0.3, -0.05], "maxs": [0.52, 0.3, 1.1] } ] }
+      "hitBoxes": [ { "mins": [-0.138, -0.3, -0.05], "maxs": [0.462, 0.3, 1.1] } ] }
   ],
   "seats": [
     // the pilot
     { "origin": [1.37803, -0.01, 0.14731] },
-    // the observer, behind him
-    { "origin": [0.20803, 0, 0.14731], "stance": "standing" }
+    // the observer, behind him, at the middle of his gun ring (scripts/aces/aircraft/breguet-14/fittings.py)
+    { "origin": [0.15, 0, 0.14731], "stance": "standing" }
   ],
   // its bomb sight, beneath the observer, who aims through the floor; the undercarriage hides
   // the ground well ahead, as it did his
