@@ -267,6 +267,7 @@ ROLE = {
     'horn': ('materials/casting', None, None),
     'wheel cover': ('cover', None, None),
     'tyre': ('materials/rubber', None, None),
+    'wheel inside': ('materials/rubber', None, None),
     'radiator core': ('materials/radiator', None, None),
     'blade': ('propeller', 'prop', 'propeller'),
     'boss': ('propeller', 'prop', 'propeller'),
@@ -538,7 +539,10 @@ def to_game(nodes):
 # The roles whose facets are shaded as one round surface: SketchUp's tubes and the propeller come with a normal
 # to each facet, so a strut shows its sides and the boss its triangles.
 SMOOTH = ('strut', 'strut band', 'strut end', 'cabane', 'undercarriage', 'axle', 'tail strut', 'blade', 'boss',
-          'exhaust', 'coolant pipe', 'tyre', 'skid', 'cowl', 'nose', 'decking')
+          'exhaust', 'coolant pipe', 'tyre', 'skid', 'cowl', 'nose', 'decking',
+          # the wings' leading edges are long thin facets, which drew as bands along the span
+          'upper wing', 'upper wing under', 'aileron', 'aileron under', 'lower wing', 'lower wing under',
+          'elevator', 'rudder')
 SMOOTH_ANGLE = 50.0
 
 
@@ -600,6 +604,24 @@ def centre_wheels(tris):
         for k in ks:
             out[k] = tris[k]._replace(p=tris[k].p + shift)
         print('moved %s %s %.1f mm onto its tyre' % (role, node, 1000 * np.linalg.norm(shift)))
+    # A cover has a hole for the tyre's valve, and the FBX has nothing inside the wheel: one saw the sky
+    # through it. A dark disc at each wheel's middle, a little smaller than its covers, both ways round.
+    for left in (False, True):
+        tyre = [k for (r, _, side), v in nodes.items() if r == 'tyre' and side == left for k in v]
+        cover = [k for (r, _, side), v in nodes.items() if r == 'wheel cover' and side == left for k in v]
+        if not tyre or not cover:
+            fail('a wheel without a tyre or a cover')
+        c = middle(tyre)
+        q = np.array([tris[k].p for k in cover]).reshape(-1, 3)
+        radius = 0.96 * np.ptp(q[:, 0]) / 2
+        ring = [c + radius * np.array((np.cos(a), 0.0, np.sin(a))) for a in np.arange(24) * 2 * np.pi / 24]
+        for k in range(24):
+            a, b = ring[k], ring[(k + 1) % 24]
+            for face, normal in ((np.array([c, a, b]), (0.0, -1.0, 0.0)), (np.array([c, b, a]), (0.0, 1.0, 0.0))):
+                if np.cross(face[1] - face[0], face[2] - face[0]) @ np.array(normal) < 0:
+                    face = face[[0, 2, 1]]
+                out.append(Tri('wheel inside %s' % ('left' if left else 'right'), 'wheel inside',
+                               ROLE['wheel inside'][0], face, np.array([normal] * 3), np.zeros((3, 2))))
     return out
 
 
