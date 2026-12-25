@@ -31,6 +31,7 @@ if [ "$OUT" != "$DATA" ]; then
 fi
 # the struts, bearers, legs and bomb racks in dark grey paint, in the clean skin
 "$PYTHON" -I "$HERE/$NAME/struts.py"
+"$PYTHON" -I "$HERE/$NAME/nose.py"
 "$PYTHON" -I "$Q/scripts/aces/acwheels.py" "$WORK/acwheels" $NAME
 "$PYTHON" -I "$Q/scripts/aces/acround.py" $NAME
 "$PYTHON" -I "$Q/scripts/aces/acbreak.py" "$WORK/acbreak" $NAME
