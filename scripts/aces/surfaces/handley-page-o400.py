@@ -100,12 +100,6 @@ def wing_under(P, N):
     return rings(d, (N['y'] < -0.7) & (P['y'] < 0.0), 0.85)
 
 
-def fuselage_sides(P, N):
-    """The fuselage's sides, a roundel 1.0 m across aft of the windows and the door."""
-    d = np.hypot(P['x'] + 4.2, P['y'] + 0.25)
-    return rings(d, np.abs(N['z']) > 0.7, 0.5)
-
-
 def rudder_stripes(P, N):
     """Both rudders, every face, in thirds of their 1.5 m chord: blue at the hinge, white, red at the trailing edge."""
     x = P['x']
@@ -117,7 +111,6 @@ def rudder_stripes(P, N):
 MARKS = {'texture': [
     dict(op='draw', draw=wing_top, parts=r'/(aileH[DG]?|aileron[DG])$'),
     dict(op='draw', draw=wing_under, parts=r'/aile(B[DG]?|ron[DG])$'),
-    dict(op='draw', draw=fuselage_sides, parts=r'/fuselage$'),
     dict(op='draw', draw=rudder_stripes, parts=r'/direction[DG]$'),
 ]}
 
@@ -126,7 +119,13 @@ UNIFORM = {'asi': 0.6, 'turn': 0.6}
 # The padded rims about the cockpits (hpO400/tourtrous), in leather of its own (acleather.py).
 RIMS = [dict(name='cockpit', material='texture', skin='texture', objects=r'/tourtrous$')]
 
+# The fuselage, the nacelles, the wings and tail, the propellers and the gun positions' woodwork have skins of their
+# own, which aircraft/handley-page-o400/polish.sh makes after this recipe's, with these finishes: the sheet, texture,
+# is left to the wires, the wheels' covers and the small fittings.
 MATERIALS = [
+    (r'hull|wings', dict(roughness=1.5, hardness=1.0, specularity=3.25)),
+    (r'nacelle', dict(roughness=1.0, hardness=1.5, specularity=2.5)),
+    (r'propeller|woodwork', dict(roughness=1.0, hardness=1.5, specularity=2.0)),
     (r'texture', dict(hardness=2.0, specularity=1.5)),
     (r'interior|panel', dict(hardness=2.0, specularity=1.5)),
     (r'alt|pedals|yoke', dict(hardness=2.5, specularity=2.0)),
