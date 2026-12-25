@@ -84,7 +84,7 @@ LOZ_TOP = [(31, 46, 70), (34, 64, 60), (56, 44, 64), (86, 70, 42), (36, 52, 36)]
 CELL, BOLT, LONG = 0.15, 1.35, 1.5                        # the printed polygons' size and the bolt's width, in metres
 TAPE = np.array((78, 104, 116), np.float32)    # the rib tapes: pale blue
 UNDER = np.array((228, 225, 212), np.float32)   # the undersides' off-white: Jay's choice
-BLACK, WHITE = np.array((26, 24, 24), np.float32), np.array((206, 204, 194), np.float32)
+BLACK, WHITE = np.array((26, 24, 24), np.float32), np.array((180, 178, 169), np.float32)    # the sun lifts a mid grey to white
 PLY = np.array((58, 35, 26), np.float32)        # plywood stained dark red-brown, varnished
 COWL_GREY = np.array((27, 28, 30), np.float32)  # black enamel, which the sun still lifts
 STRUT_PAINT = np.array((54, 60, 66), np.float32)
@@ -518,8 +518,17 @@ def paint_hull(objs):
                               np.array([obj.n[c[2] - 1] for c in tri])))
     pos, _, got = raster(HW, HH, faces)
     at, up, size = HULL_CROSS
-    rows = slice(0, COVERS[1] - 4)                  # the cross as it is seen from abeam, from where each texel lies
-    stamp(colour, gloss, (rows, slice(0, HW)), pos[rows, :, 0] - at, pos[rows, :, 1] - up, size, shine=shine)
+    # The cross as it is seen from abeam. Each texel's own place would draw it true, but the two sides share texels and
+    # not triangles, and a face's place is a few millimetres off its mirror's: the edges came out in zigzags. So the
+    # sheet's texels are fitted to the side view by one straight map about the cross, whose edges then stay straight.
+    rows = slice(0, COVERS[1] - 4)
+    near = got[rows] & (np.abs(pos[rows, :, 0] - at) < 0.7 * size) & (np.abs(pos[rows, :, 1] - up) < 0.7 * size)
+    py, px = np.nonzero(near)
+    design = np.stack((px, py, np.ones(len(px))), 1)
+    fit = np.linalg.lstsq(design, pos[rows][near][:, :2], rcond=None)[0]
+    gy, gx = np.mgrid[rows, 0:HW]
+    along, high = (gx * fit[0, 0] + gy * fit[1, 0] + fit[2, 0]), (gx * fit[0, 1] + gy * fit[1, 1] + fit[2, 1])
+    stamp(colour, gloss, (rows, slice(0, HW)), along - at, high - up, size, shine=shine)
     shine = np.round((shine + 3 * cloud) / 2) * 2
     write_material(FOLDER, M, 'hull', colour, height, np.dstack((shine,) * 3), gloss, (1.0, 1.3, 2.25))
 
