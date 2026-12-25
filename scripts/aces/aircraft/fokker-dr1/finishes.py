@@ -4,7 +4,8 @@ The Fokker Dr.I's parts that wore FlightGear's pale untinted tile, onto the mate
 the stub tubes on the fuselage's sides, the firewall, the plate under the guns, the wing skids' brackets, the axle's
 caps and the tail skid to cast metal, which reads as grey steel on thin parts, and its tyres to rubber. And the crosses
 under the lower wing, which shared the upper wing's white field, take the right half of dr1trans.png, where crosses.py
-draws a cross with a white border and nothing about it. Run after a conversion, before acsurfaces.py; run again it
+draws a cross with a white border and nothing about it; and the tail's undersides take texels of the undersides'
+paint. Run after a conversion, before acsurfaces.py; run again it
 moves nothing.
 
     finishes.py
@@ -52,7 +53,52 @@ def under_crosses():
         print('%s: %d faces of the crosses under the lower wing moved' % (name, moved))
 
 
+# Where the tailplane's and elevators' undersides go in the skin, in texels of a sheet 2048 square (x0, y0, x1, y1):
+# inside the axle wing's underside, which the factory finish and every livery paint as the wings' undersides.
+UNDER = (1075, 120, 1225, 480)
+
+
+def tail_under():
+    """The tailplane's and the elevators' undersides shared their tops' texels, and so their paint: olive below,
+    where every other underside is pale blue. Their faces are laid flat, small, in a patch of underside."""
+    import numpy as np
+    x0, y0, x1, y1 = UNDER
+    for name in ('tail.obj', 'elevator.obj'):
+        path = os.path.join(FOLDER, name)
+        lines = open(path).read().split('\n')
+        v = np.array([[float(a) for a in l.split()[1:4]] for l in lines if l.startswith('v ')])
+        vt = np.array([[float(a) for a in l.split()[1:3]] for l in lines if l.startswith('vt ')])
+        added, moved, material = [], 0, None
+        for n, line in enumerate(lines):
+            if line.startswith('usemtl '):
+                material = line.split()[1]
+            if not line.startswith('f ') or material != 'aircraft/%s/dr1' % AIRCRAFT:
+                continue
+            corners = [c.split('/') for c in line.split()[1:]]
+            p = v[[int(c[0]) - 1 for c in corners]]
+            normal = np.cross(p[1] - p[0], p[2] - p[0])
+            normal /= max(np.linalg.norm(normal), 1e-9)
+            if normal[1] > -0.9 or p[:, 1].mean() < 0.2 or p[:, 0].mean() > -0.6:
+                continue                # not an underside of the tail
+            u, w = vt[[int(c[1]) - 1 for c in corners]].mean(0) * 2048
+            if x0 <= u <= x1 and y0 <= 2048 - w <= y1:
+                continue                # moved already
+            for c, q in zip(corners, p):
+                col = x0 + (q[0] + 2.45) / 1.85 * (x1 - x0)
+                row = y0 + (q[2] + 1.5) / 3.0 * (y1 - y0)
+                added.append('vt %.5f %.5f' % (col / 2048, 1 - row / 2048))
+                c[1] = str(len(vt) + len(added))
+            lines[n] = 'f ' + ' '.join('/'.join(c) for c in corners)
+            moved += 1
+        if moved:
+            while lines and not lines[-1]:
+                lines.pop()
+            open(path, 'w').write('\n'.join(lines + added) + '\n')
+        print('%s: %d faces under the tail moved to the undersides\' paint' % (name, moved))
+
+
 if __name__ == '__main__':
     for source, name in MOVES:
         materials.assign(AIRCRAFT, 'aircraft/%s/%s' % (AIRCRAFT, source), name)
     under_crosses()
+    tail_under()
