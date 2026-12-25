@@ -4,6 +4,7 @@ Prepares the Breguet 14's paint at 4096, from the source's army livery at 2048, 
 surfaces/breguet-14.py names: $ACES_SOURCES/breguet-14-up/army4k.png.
 
 - The sheet, twice the size (Lanczos): 99 texels to the metre showed as blur on wings of 14 m.
+- The camouflage's drab browns, repainted in the colours of the surviving machine at Le Bourget.
 - The four roundels, measured on the source and drawn again with clean edges, in paint's colours: the source's pure
   red read pink in the sun.
 - The near-black rectangle that the source lays over each side about the pilot's cockpit: painted over with the
@@ -31,8 +32,25 @@ FOLDER = os.path.normpath(os.path.join(SCRIPTS, '..', '..', 'target', 'aces', 'm
 K = 2                                                   # the scale
 
 BLUE, WHITE, RED = (26.0, 44.0, 100.0), (214.0, 210.0, 200.0), (150.0, 26.0, 24.0)
-# the camouflage's colours, from the sheet: tan, olive brown, grey green, grey brown and a little black brown
-PALETTE = ((112.0, 100.0, 84.0), (74.0, 66.0, 48.0), (104.0, 103.0, 90.0), (80.0, 74.0, 70.0), (58.0, 52.0, 40.0))
+# The camouflage, as Le Bourget's no. 2016 wears it (bourget-3.jpg, bourget-5.jpg): sand, a dark and a light green,
+# chestnut and a little black, in soft lobes, over pale grey-cream undersides. The source's paint is the same lobes
+# in drab browns. Each of its colours, known by its lightness and its warmth ((red - blue) / lightness), takes the
+# photographs' colour, far darker than it looks, for the viewer's sun: source lightness, warmth, then the paint.
+CAMOUFLAGE = (
+    (90.0, 0.27, (150.0, 126.0, 84.0)),         # tan, on the fuselage: sand
+    (70.0, 0.26, (150.0, 126.0, 84.0)),         # and on the wings, which the source shades darker
+    (62.0, 0.39, (56.0, 72.0, 50.0)),           # olive brown: dark green
+    (52.0, 0.42, (56.0, 72.0, 50.0)),
+    (98.0, 0.10, (104.0, 118.0, 84.0)),         # grey green: light green
+    (70.0, 0.10, (88.0, 62.0, 46.0)),           # grey brown: chestnut
+    (30.0, 0.45, (40.0, 36.0, 32.0)),           # black brown
+    (118.0, 0.05, (150.0, 146.0, 130.0)),       # the undersides' grey: pale grey-cream
+    (152.0, 0.04, (150.0, 146.0, 130.0)),
+)
+PALETTE = tuple(CAMOUFLAGE[i][2] for i in (0, 2, 4, 5, 6))
+# the undersides' charts on the source (columns, rows): one paint there, whatever the source's shading makes of it
+UNDERSIDES = (((0, 1400), (1040, 1245)), ((30, 1380), (1455, 1680)), ((455, 930), (1680, 1850)), ((1400, 1680), (975, 1110)))
+UNDER = (150.0, 146.0, 130.0)
 # each rectangle on the source: its columns, its rows, and which of its ends is aft (the other is under the cowl)
 PANELS = (((485, 878), (171, 464), 1), ((1083, 1476), (565, 857), -1))
 
@@ -64,6 +82,50 @@ def roundels(src):
     return out
 
 
+def repaint(up):
+    """The camouflage in the photographs' colours: each texel a mix of the paints whose source colours it is nearest,
+    with the source's own shading kept."""
+    light = up.mean(2)
+    warmth = (up[..., 0] - up[..., 2]) / np.maximum(light, 1.0)
+    spread = up.max(2) - up.min(2)
+    paint = (spread < 45) & (light < 170) & ~((np.abs(up - np.array((204.0, 197.0, 197.0), np.float32)).max(2) < 6))
+    total = np.zeros(light.shape, np.float32)
+    out = np.zeros(up.shape, np.float32)
+    for l0, w0, rgb in CAMOUFLAGE:
+        weight = np.exp(-((light - l0) / 14.0) ** 2 - ((warmth - w0) / 0.07) ** 2).astype(np.float32) + 1e-6
+        shade = np.clip(light / l0, 0.7, 1.2)
+        out += (weight * shade)[..., None] * np.array(rgb, np.float32)
+        total += weight
+    out /= total[..., None]
+    k = up.shape[0] // 2048
+    for (x0, x1), (y0, y1) in UNDERSIDES:
+        box = (slice(y0 * k, y1 * k), slice(x0 * k, x1 * k))
+        out[box] = np.clip(light[box] / 118.0, 0.6, 1.15)[..., None] * np.array(UNDER, np.float32)
+    return np.where(paint[..., None], out, up)
+
+
+def cockpit():
+    """The cockpit's wood, which the source paints as bright orange planks: its walls in a muted plywood brown, the
+    source's own grain kept, and its board in dark walnut with a fine grain along it (bourget-5.jpg: a dark board,
+    plain pale-brown plywood about it)."""
+    interior = SOURCES + '/dl-Breguet-14/x/Breguet-14/Models/Interior/interior.png'
+    a = np.asarray(Image.open(interior).convert('RGB')).astype(np.float32)
+    light = a.mean(2)
+    wood = (a[..., 0] - a[..., 2] > 50) & (a[..., 0] > a[..., 1])
+    plywood = np.array((98.0, 76.0, 52.0), np.float32) * (light / np.median(light[wood]))[..., None]
+    a = np.where(wood[..., None], plywood, a)
+    Image.fromarray(np.clip(a, 0, 255).round().astype(np.uint8)).save(SOURCES + '/breguet-14-up/interior.png')
+    n = 1024
+    grain = noise((n, n), (1.5, 70), 6201)
+    broad = noise((n, n), (40, 200), 6202)
+    board = np.array((58.0, 38.0, 25.0))[None, None] * (1 + 0.10 * grain + 0.08 * broad)[..., None]
+    Image.fromarray(np.clip(board, 0, 255).round().astype(np.uint8)).save(SOURCES + '/breguet-14-up/panel.png')
+    shipped = os.path.join(FOLDER, 'panel.jpg')
+    if Image.open(shipped).size[0] != n:        # acsurfaces.py makes the board's maps at its shipped size
+        Image.open(SOURCES + '/breguet-14-up/panel.png').save(shipped, quality=92)
+        print('seeded', shipped)
+
+
 def cover(d, width=0.7):
     return np.clip(0.5 + d / width, 0, 1)
 
@@ -72,6 +134,8 @@ def main():
     src = np.asarray(Image.open(ARMY).convert('RGB')).astype(np.float32)
     n = src.shape[0] * K
     up = np.asarray(Image.open(ARMY).convert('RGB').resize((n, n), Image.LANCZOS)).astype(np.float32)
+
+    up = repaint(up)
 
     # the dark rectangles: each row's paint at the after edge runs on into the rectangle, as far as a wavy line, and
     # beyond that the camouflage's colours lie in blotches of their own
@@ -101,6 +165,7 @@ def main():
         print('roundel at %.1f, %.1f: radii %.1f, %.1f, %.1f' % (cx, cy, heart, inner, outer))
 
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
+    cockpit()
     Image.fromarray(np.clip(up, 0, 255).round().astype(np.uint8)).save(OUT)
     print(OUT)
     # acsurfaces.py makes its maps at the size of the clean skin (src/aces/aircraft/breguet-14/texture.jpg)

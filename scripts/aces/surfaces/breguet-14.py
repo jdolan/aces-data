@@ -8,6 +8,11 @@ AIRCRAFT = 'breguet-14'
 # 0.17, the D.IV's (the D.VII's is 0.19). See LIVERIES.md.
 ROUGHNESS = 1.25
 
+# The ribs go by modern colour photographs of the survivor at Le Bourget, no. 2016 (~/Coding/aces-sources/photos/
+# breguet-14: bourget-5.jpg from above, bourget-3.jpg from below): on the upper surfaces they hardly show, and on
+# the lower they are soft, even lines with the tapes barely raised. So they are drawn well under the fleet's limit.
+RIB_LIMIT = 20.0
+
 # FGAddon's Breguet-14/Models, converted as target/aces/docs/models-breguet-14.txt says. The
 # instruments' scaled copies are left out: their faces take textures of their own, flat.
 SOURCE = '~/Coding/aces-sources/dl-Breguet-14/x/Breguet-14/Models'
@@ -40,10 +45,12 @@ SKINS = {
         ribs=[ridge(ROUGHNESS, name='wings and tail', objects=r'/(ailesH|ailesB|ailes2|aileron[DG]|direction|profondeur)$',
                    span='z', stations='comb', spacing=0.345, min_island=20000)],
     ),
+    # the cockpit's wood, which the source paints as bright orange planks, in plywood brown and dark walnut
+    # (aircraft/breguet-14/skin.py)
     'interior': dict(source='Interior/interior.png', material='aircraft/breguet-14/interior',
-                     rules=[(r'.', 'interior')]),
+                     diffuse='~/Coding/aces-sources/breguet-14-up/interior.png', rules=[(r'.', 'interior')]),
     'panel': dict(source='Interior/Panel/panel.png', material='aircraft/breguet-14/panel',
-                  rules=[(r'.', 'interior')]),
+                  diffuse='~/Coding/aces-sources/breguet-14-up/panel.png', rules=[(r'.', 'interior')]),
     'seat': dict(source='Interior/Seat/seat.png', material='aircraft/breguet-14/seat', rules=[(r'.', 'interior')]),
     'pedals-yoke': dict(source='Interior/Panel/Instruments/pedals-yoke/pedals-yoke.png',
                         material='aircraft/breguet-14/pedals-yoke', rules=[(r'.', 'fittings')]),
