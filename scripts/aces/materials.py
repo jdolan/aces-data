@@ -11,8 +11,8 @@ changed here or saved from the viewer reaches every aircraft that wears it.
 FROM is a material's name, as `aircraft/<aircraft>/gun`. Run it last in an aircraft's scripts; run again it moves
 nothing. Run with Python's -I; needs numpy, scipy and Pillow.
 
-The aluminium, steel, engine metal and copper are the Sopwith Camel's, as Jay approved them: their pictures are
-copied from it. The rest are computed here, as is every picture the Camel's are made of: no other work is in them.
+The aluminium, steel, engine metal and copper are the Sopwith Camel's, as Jay approved them: their pictures were
+copied from it, once. The rest are computed here, as is every picture the Camel's are made of: no other work is in them.
 A finish Jay saves from the viewer into one of these .mat files must be put in FINISH below.
 """
 import glob, os, shutil, sys
@@ -46,7 +46,9 @@ def copied(name, source):
     for suffix in ('', '_norm', '_spec'):
         path = next(os.path.join(folder, source + suffix + e) for e in ('.jpg', '.png')
                     if os.path.exists(os.path.join(folder, source + suffix + e)))
-        shutil.copyfile(path, os.path.join(OUT, name + suffix + os.path.splitext(path)[1]))
+        to = os.path.join(OUT, name + suffix + os.path.splitext(path)[1])
+        if not os.path.exists(to):              # the Camel has changed since: the shared picture is the one kept
+            shutil.copyfile(path, to)
     r, h, s = FINISH[name][0]
     with open(os.path.join(OUT, name + '.mat'), 'w') as f:
         f.write('{\n\tdiffusemap materials/%s\n\troughness %g\n\thardness %g\n\tspecularity %g\n}\n' % (name, r, h, s))
