@@ -151,7 +151,7 @@
      "tilt_p95": 0.86
     },
     "strut": {
-     "spec_mean": 0.3,
+     "spec_mean": 0.301,
      "texels": 267978,
      "tilt_mean": 0.16,
      "tilt_p95": 0.75
@@ -168,7 +168,7 @@
   "fuselage": {
    "classes": {
     "fabric": {
-     "spec_mean": 0.179,
+     "spec_mean": 0.178,
      "texels": 1631237,
      "tilt_mean": 1.51,
      "tilt_p95": 4.84
@@ -214,8 +214,8 @@
     "ribbed": {
      "spec_mean": 0.179,
      "texels": 2375660,
-     "tilt_mean": 4.42,
-     "tilt_p95": 18.2
+     "tilt_mean": 3.58,
+     "tilt_p95": 14.26
     }
    },
    "source": "tail.jpg"
@@ -223,10 +223,10 @@
   "wings": {
    "classes": {
     "ribbed": {
-     "spec_mean": 0.175,
+     "spec_mean": 0.174,
      "texels": 8586919,
-     "tilt_mean": 6.01,
-     "tilt_p95": 18.66
+     "tilt_mean": 4.82,
+     "tilt_p95": 14.79
     }
    },
    "source": "wings.jpg"
