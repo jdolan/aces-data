@@ -1,0 +1,8 @@
+{
+	diffusemap aircraft/halberstadt-d3/fuselage-althaus
+	roughness 2
+	hardness 1
+	specularity 1
+	normalmap aircraft/halberstadt-d3/fuselage_norm
+	specularmap aircraft/halberstadt-d3/fuselage_spec
+}

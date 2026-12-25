@@ -9,6 +9,8 @@ AIRCRAFT = 'albatros-d5'
 
 globals().update(places(AIRCRAFT, exhausts='right'))
 PATCHES = 6
+# Less dirt: it lay in brown blots on the varnish and the nose's paint, which the survivors keep clean.
+GRIME = 0.4
 
 SKINS = {
     # Every livery shares the fuselage's shine, and all but the default are painted: its plywood and its metal are

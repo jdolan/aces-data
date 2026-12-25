@@ -359,7 +359,7 @@ def wheels(M):
     d = np.hypot(X - cx, Y - cy)
     cover = np.clip(r - d + 0.5, 0, 1)[..., None]
     shade = 1 - 0.10 * np.clip((d - 0.88 * r) / (0.12 * r), 0, 1) - 0.25 * np.clip(1 - d / (0.06 * r), 0, 1)
-    out = sheet * (1 - cover) + np.array(BLUE, np.float32) * 0.92 * shade[..., None] * cover
+    out = sheet * (1 - cover) + np.array(GREYGREEN, np.float32) * shade[..., None] * cover
     print('wheel cover: centre %.1f, %.1f, radius %.1f of %d' % (cx, cy, r, N))
     return out
 

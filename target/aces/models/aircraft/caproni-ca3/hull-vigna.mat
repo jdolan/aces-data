@@ -1,0 +1,8 @@
+{
+	diffusemap aircraft/caproni-ca3/hull-vigna
+	roughness 1.5
+	hardness 1
+	specularity 3.25
+	normalmap aircraft/caproni-ca3/hull-vigna_norm
+	specularmap aircraft/caproni-ca3/hull-vigna_spec
+}

@@ -11,7 +11,7 @@ tail.obj's fuselage material that stand above the fuselage, go to the tail's.
 
 Run it after shared.py, with Python's -I; needs numpy. Run again it changes nothing.
 """
-import glob, os
+import glob, os, sys
 import numpy as np
 
 FOLDER = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..', '..',
@@ -87,8 +87,62 @@ def fin(path):
     return moved
 
 
+BELLY = 'aircraft/albatros-b2/belly'
+
+
+def belly(path):
+    """The fuselage's underside has no area on the sheet: its faces lie on the row of texels along each side's lower
+    edge, which smears across it as bands. They go to a plain varnished plywood of their own, laid flat: a metre of
+    the underside to the picture's width."""
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
+    import rewood
+    body, rest = rewood.read_obj(path)
+    v = [[float(a) for a in l.split()[1:4]] for l in body if l.startswith('v ')]
+    vts = sum(l.startswith('vt ') for l in body)
+    out, fresh, faces, material = [], [], [], None
+    for l in body:
+        if l.startswith('usemtl '):
+            material = l.split()[1]
+        elif l.startswith('f ') and material == FUSELAGE:
+            c = [a.split('/') for a in l.split()[1:]]
+            q = np.array([v[int(a[0]) - 1] for a in c])
+            n = np.cross(q[1] - q[0], q[2] - q[0])
+            if abs(n[1]) > 0.8 * np.linalg.norm(n) and q[:, 1].mean() < 0:
+                for a, x in zip(c, q):
+                    fresh.append('vt %.6f %.6f' % (x[0], x[2]))
+                    a[1] = str(vts + len(fresh))
+                faces.append('f ' + ' '.join('/'.join(a) for a in c))
+                continue
+        out.append(l)
+    if faces:
+        rewood.write_obj(path, out, rest, vts, fresh, {BELLY: faces})
+    return len(faces)
+
+
+def belly_material():
+    """The underside's picture and maps: the fuselage's varnish (crosses.py), a little darker, with a faint grain
+    along the fuselage and no relief; its shine is the fuselage's own, read from the skin's map."""
+    from PIL import Image
+    rng = np.random.default_rng(1914)
+    grain = np.repeat(rng.normal(0, 1, (256, 1)), 256, 1)           # lines along u, which is along the fuselage
+    grain = (grain + np.roll(grain, 1, 0) + np.roll(grain, -1, 0)) / 3
+    rgb = np.array((150.0, 97.0, 50.0)) * 0.92 * (1 + 0.025 * grain)[..., None]
+    Image.fromarray(np.clip(rgb, 0, 255).astype(np.uint8)).save(os.path.join(FOLDER, 'belly.jpg'), quality=92)
+    Image.new('RGB', (256, 256), (128, 128, 255)).save(os.path.join(FOLDER, 'belly_norm.jpg'), quality=92)
+    spec = Image.open(os.path.join(FOLDER, 'texture_spec.png')).convert('RGBA')
+    w, h = spec.size
+    at = np.asarray(spec.crop((int(0.45 * w), int(0.28 * h), int(0.55 * w), int(0.32 * h))))      # the fuselage's side
+    Image.new('RGBA', (256, 256), tuple(int(a) for a in np.median(at.reshape(-1, 4), 0))).save(os.path.join(FOLDER, 'belly_spec.png'))
+    open(os.path.join(FOLDER, 'belly.mat'), 'w').write(
+        '{\n\tdiffusemap %s\n\troughness 1\n\thardness 1\n\tspecularity 3.25\n\tnormalmap %s_norm\n\tspecularmap %s_spec\n}\n'
+        % ((BELLY,) * 3))
+
+
 def main():
+    if sys.argv[1:] == ['mat']:       # after acsurfaces.py, which rewrites the .mat and makes the skin's maps
+        return belly_material()
     n = sum(smooth(p) for p in sorted(glob.glob(os.path.join(FOLDER, '*.obj'))))
+    print('%d faces of the underside to a plywood of their own' % sum(belly(os.path.join(FOLDER, f)) for f in ('albatros-b2.obj', 'tail.obj')))
     print("%d corners of the cowl smoothed, %d faces of the fin to the tail's material"
           % (n, fin(os.path.join(FOLDER, 'tail.obj'))))
 

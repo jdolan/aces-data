@@ -38,7 +38,7 @@ UNDER = [(160, 136, 84), (154, 104, 96), (118, 100, 130), (94, 120, 98), (102, 1
 CELL = 0.14                     # the printed polygons' size, in metres (the Pfalz's are 0.19)
 BOLT = 1.35                     # the width of a bolt of the cloth
 TAPE = (206, 200, 184)          # a rib tape's cloth
-TAPED = 0.20                    # how much of it shows
+TAPED = 0.13                    # how much of it shows
 RIBS = 0.34                     # the ribs' spacing, as the package painted them
 TAPE_WIDTH = 0.03
 BLACK, WHITE = (40, 38, 36), (222, 220, 212)
@@ -135,7 +135,7 @@ def main():
         if PLATES[side]:
             x0, y0, x1, y1 = PLATES[side]
             fabric[y0:y1, x0:x1] = False
-        above = N['y'] > 0
+        above = N['y'] > -0.5                       # the upper cloth wraps the edges
         upper = P['y'] > 0.6                        # the upper wing, and the lower
         rgb = np.zeros((SIZE, SIZE, 3), np.float32)
         for wing in (True, False):
