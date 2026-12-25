@@ -14,7 +14,7 @@ EXHAUSTS = [dict(at=(0.55, 0.285, 0.58), length=1.4, spread=0.05, widen=0.09, dr
 PORTS = [dict(at=(2.35, 0.36, 0.53), reach=0.45)]
 COCKPITS = [dict(at=(1.2, 0.62, 0.0), radius=0.5)]
 WALKWAYS = [((0.6, -0.7, 0.35), (1.8, 0.0, 1.0))]
-WHEELS = [dict(at=(2.26, -1.04, 0.75), reach=1.4)]
+WHEELS = [dict(at=(2.26, -1.04, 0.75), reach=1.0, amount=0.45)]
 PATCHES = 7
 
 FUSO = [

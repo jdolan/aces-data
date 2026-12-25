@@ -40,8 +40,10 @@ ALI, FUSO, STAB, DENTRO, PROPELLER = M + 'ali', M + 'fuso', M + 'stab', M + 'den
 SPRUCE, CASTING, GUNSTEEL, RUBBER, RADIATOR, BRASS = ('woods/spruce', 'materials/casting', 'materials/gunsteel',
                                                       'materials/rubber', 'materials/radiator', 'materials/brass')
 EXHAUST = M + 'exhaust'             # the manifolds and pipes: burnt steel, dark and matt
+STRUT = M + 'strut'                 # the struts: the shared spruce, bound with linen tape
+BANDS, BAND = 0.32, 0.026           # a binding every so many metres along a strut, and its width
 # the metres that one repeat of each picture covers (woods.py's TILE_CM, materials.py's FINISH)
-o400.TILE.update({EXHAUST: (0.25, 0.25), BRASS: (0.1, 0.1)})
+o400.TILE.update({EXHAUST: (0.25, 0.25), BRASS: (0.1, 0.1), STRUT: (1.6, 1.6)})
 
 WHEEL = (2.264, -1.043)             # the axle, along and up
 TYRE = 0.235                        # a wheel's faces wholly outside this radius are its tyre
@@ -64,9 +66,9 @@ def kind(name, material, n, lo, hi, uv):
         if n > 1000 or (size[0] > 1.3 and size[2] > 0.4):
             return None                                             # the wings, their roots and the cutout's rim
         if size[1] > 0.3 and n >= 40 and uv[0] > 0.2:
-            return SPRUCE                                           # the interplane and cabane struts
+            return STRUT                                            # the interplane and cabane struts
         if n == 240 and size[0] > 0.4:
-            return SPRUCE                                           # the bar between a pair of struts
+            return STRUT                                            # the bar between a pair of struts
         if lo[1] > 0.99 and n in (248, 378):
             return BRASS                                            # the tanks' filler caps, on the upper wing
         return CASTING                                              # wires, turnbuckles, sockets, pipes and cranks
@@ -178,6 +180,41 @@ def exhaust():
                    110 + 6 * broad, (1.0, 1.0, 1.5))
 
 
+def strut():
+    """The struts' own picture: the shared spruce, with a binding of doped linen tape every 32 cm along the grain, as
+    the Smithsonian's "Smith IV" and every surviving SPAD has them (photos/spad-s13/sources.md). It is the spruce's
+    own picture at half its size, so the wood between the bindings is the fleet's."""
+    from PIL import Image
+    woods = os.path.join(FOLDER, '..', '..', 'woods')
+    size = 1024
+    u = (np.arange(size) + 0.5) / size * 1.6                    # metres along the grain, which runs along u
+    d = np.abs((u + BANDS / 2) % BANDS - BANDS / 2)             # to the nearest binding's middle
+    band = np.clip((BAND / 2 - d) / 0.003 + 0.5, 0, 1)[None, :]
+    edge = np.exp(-((d - BAND / 2) / 0.004) ** 2)[None, :]      # the tape's edges, where it stands off the wood
+    weave = noise((size, size), 0.7, 1917)
+    load = lambda name: np.asarray(Image.open(os.path.join(woods, name)).resize((size, size), Image.LANCZOS), float)
+    colour = load('spruce.jpg')[..., :3]
+    tape = np.array((124.0, 116.0, 94.0))[None, None] * (1 + 0.03 * weave)[..., None]
+    colour = colour * (1 - band[..., None]) + tape * band[..., None]
+    colour *= (1 - 0.18 * edge * (1 - band))[..., None]         # a thin shadow beside each binding
+    spec = load('spruce_spec.png')
+    shine = spec[..., :3] * (1 - band[..., None]) + 40.0 * band[..., None]
+    gloss = spec[..., 3] * (1 - band) + 90.0 * band
+    normal = load('spruce_norm.jpg')
+    flat = np.array((127.5, 127.5, 255.0))[None, None]
+    slope = np.gradient(band[0] * 1.2)                          # the tape's rise, in texels of height
+    step = np.dstack((127.5 - 127.5 * np.clip(slope, -1, 1)[None, :].repeat(size, 0), np.full((size, size), 127.5),
+                      np.full((size, size), 255.0)))
+    normal = normal * (1 - band[..., None]) + flat * band[..., None] + (step - flat)
+    save = lambda a, name: Image.fromarray(np.clip(a, 0, 255).round().astype(np.uint8)).save(
+        os.path.join(FOLDER, name), quality=92)
+    save(colour, 'strut.jpg')
+    save(normal, 'strut_norm.jpg')
+    save(np.dstack((shine, gloss)), 'strut_spec.png')
+    open(os.path.join(FOLDER, 'strut.mat'), 'w').write(
+        '{\n\tdiffusemap %sstrut\n\troughness 1.25\n\thardness 1\n\tspecularity 3.25\n}\n' % M)
+
+
 def main():
     totals = {}
     for path in sorted(glob.glob(os.path.join(FOLDER, '*.obj'))):
@@ -210,6 +247,7 @@ def main():
         if gone:
             obj.write(gone)
     exhaust()
+    strut()
     print(', '.join('%d faces to %s' % (n, m) for m, n in sorted(totals.items()) if n) or 'the parts have their materials')
 
 

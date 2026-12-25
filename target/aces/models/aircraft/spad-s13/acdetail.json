@@ -6,19 +6,19 @@
    "steel": 0.002
   },
   "default": {
-   "gloss_median": 13.1,
+   "gloss_median": 13.2,
    "spec_mean": 0.108
   },
   "fonck": {
-   "gloss_median": 13.1,
+   "gloss_median": 13.2,
    "spec_mean": 0.108
   },
   "guynemer": {
-   "gloss_median": 13.1,
+   "gloss_median": 13.2,
    "spec_mean": 0.108
   },
-  "luke": {
-   "gloss_median": 13.1,
+  "rickenbacker": {
+   "gloss_median": 13.2,
    "spec_mean": 0.108
   },
   "specularity": 3.25
@@ -54,24 +54,24 @@
    "rubber": 0.0193
   },
   "default": {
-   "gloss_median": 14.9,
-   "spec_mean": 0.158
+   "gloss_median": 15.1,
+   "spec_mean": 0.159
   },
   "fonck": {
-   "gloss_median": 14.9,
-   "spec_mean": 0.158
+   "gloss_median": 15.1,
+   "spec_mean": 0.159
   },
   "guynemer": {
-   "gloss_median": 14.9,
-   "spec_mean": 0.158
+   "gloss_median": 15.1,
+   "spec_mean": 0.159
   },
   "luke": {
-   "gloss_median": 14.9,
-   "spec_mean": 0.158
+   "gloss_median": 15.1,
+   "spec_mean": 0.159
   },
   "rickenbacker": {
-   "gloss_median": 14.9,
-   "spec_mean": 0.158
+   "gloss_median": 15.1,
+   "spec_mean": 0.159
   },
   "specularity": 3.25
  },
