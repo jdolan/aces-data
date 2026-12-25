@@ -142,13 +142,17 @@ def letter(up):
         ys, xs = np.nonzero(old & (part.max(2) < 150) & (part[..., 0] > part[..., 2]) & (stripe[..., 2] > 60).repeat(part.shape[0], 0))
         cx, cy = (np.median(xs), np.median(ys)) if len(xs) > 200 else (part.shape[1] / 2, part.shape[0] * 0.23)
         part = np.where(old[..., None], np.broadcast_to(stripe, part.shape), part)
+        # black can't be read on the dark blue: the letters keep to the red and the white, as most of the survivor's do
+        row = stripe[0]
+        pale = np.nonzero(~((row[:, 2] > row[:, 0] + 40) & (row[:, 2] > row[:, 1] + 40)))[0]
+        middle = (pale.min() + pale.max()) / 2
         ink = Image.new('L', (part.shape[1], part.shape[0]), 0)
         draw = ImageDraw.Draw(ink)
         y = cy - 50
         for text, size in LETTERS:
             font = ImageFont.truetype(FONT, size)
             w = draw.textlength(text, font=font)
-            draw.text((part.shape[1] / 2 - w / 2, y), text, fill=255, font=font)
+            draw.text((middle - w / 2, y), text, fill=255, font=font)
             y += size + 10
         a = (np.asarray(ink).astype(np.float32) / 255)[..., None]
         up[box] = part * (1 - a) + np.array((30.0, 28.0, 26.0), np.float32) * a
