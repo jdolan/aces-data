@@ -438,7 +438,7 @@ def cars(mesh):
         box(mesh, 'materials/radiator', (rx - 0.07, cy - 0.68, z0 + 0.06), (rx + 0.07, cy + 0.68, z0 + 0.94), 0.098)
         for lo, hi in (((-0.74, 0.0), (0.74, 0.06)), ((-0.74, 0.94), (0.74, 1.0)), ((-0.74, 0.0), (-0.68, 1.0)),
                        ((0.68, 0.0), (0.74, 1.0))):
-            box(mesh, 'metal', (rx - 0.1, cy + lo[0], z0 + lo[1]), (rx + 0.1, cy + hi[0], z0 + hi[1]))
+            box(mesh, WIRE, (rx - 0.1, cy + lo[0], z0 + lo[1]), (rx + 0.1, cy + hi[0], z0 + hi[1]))
         for dy in (-0.45, 0.45):
             cylinder(mesh, 'metal', (rx, cy + dy, z0 + 0.03), (rx, cy + dy, z0 - 0.45), 0.05, 6)
     # the propellers' shafts astern of the cars
@@ -631,9 +631,10 @@ def fabric(name, base, strip, finish, shine, gloss):
     return colour, height, shiny
 
 
-def markings_skin(black, finish, gloss):
+def markings_skin(name, black, finish, gloss, field=(150, 147, 138), ink=(150, 147, 138)):
     """The three bays by three on either side that carry the cross and the number: the black fabric's own panels,
-    as the hull lays them, and the paint over them. Port is the upper half."""
+    as the hull lays them, and the paint over them. Port is the upper half. With no `field` the cross lies on the
+    bare cloth, and `ink` is the number's colour."""
     colour, height, shiny = black
     W = H = 2048
     AH, AW = height.shape
@@ -663,8 +664,10 @@ def markings_skin(black, finish, gloss):
         dv = (a - (k0 + 1.5) * 2 * math.pi / GIRDERS) * r
         white, blackened = cross(x - 56.0, dv, 3.6, 30.0 / W)
         white, blackened = white * (side == sd), blackened * (side == sd)
-        rgb = paint(rgb, white, (150, 147, 138), worn)
+        if field:
+            rgb = paint(rgb, white, field, worn)
         rgb = paint(rgb, blackened, (12, 12, 13), worn)
+        shine = shine * (1 - 0.7 * blackened)             # black paint on bright cloth must not take its shine
         # read from outside: on the port side the bow is to the reader's left, and up is round toward the back
         up = 1 if sd == 0 else -1
         tu = (78.0 - x) / 10.0 if sd == 0 else (x - 68.0) / 10.0
@@ -672,26 +675,30 @@ def markings_skin(black, finish, gloss):
         inside = (side == sd) & (tu >= 0) & (tu < 1) & (tv >= 0) & (tv < 1)
         m = np.zeros((H, W), np.float32)
         m[inside] = mask[(tv[inside] * 299).astype(int), (tu[inside] * 899).astype(int)]
-        rgb = paint(rgb, m, (150, 147, 138), worn)
-    write_material(OUT, 'aircraft/%s/' % NAME, 'markings', rgb, high, shine, gloss, finish)
+        rgb = paint(rgb, m, ink, worn)
+        if field is None:
+            shine = shine * (1 - 0.7 * m)
+    write_material(OUT, 'aircraft/%s/' % NAME, name, rgb, high, shine, gloss, finish)
 
 
-def fins_skin(finish, shine, gloss):
+def fins_skin(name, base, finish, shine, gloss, field=(150, 147, 138)):
     """The fins and control surfaces, both faces alike: black dope, ribs, and a cross on each."""
     W, H = 2048, 1024
     col, row = np.meshgrid((np.arange(W, dtype=np.float32) + 0.5) / W, (np.arange(H, dtype=np.float32) + 0.5) / H)
     x = -97.0 + col * 37.0
     s = (1.0 - row) * 13.0
-    rgb = np.broadcast_to(np.array(DOPE, np.float32), (H, W, 3)).copy()
+    rgb = np.broadcast_to(np.array(base, np.float32), (H, W, 3)).copy()
     rib = np.abs(((x + 97.0) / 1.5 + 0.5) % 1 - 0.5) * 1.5
     rgb *= (1 + 0.06 * noise((H, W), (160, 160)) + 0.03 * noise((H, W), (8, 8)))[..., None]
     rgb *= (1 - 0.12 * near(rib, 0.05) + 0.08 * near(rib - 0.12, 0.05) - 0.6 * near(x - HINGE, 0.12))[..., None]
     worn = 1 + 0.06 * noise((H, W), (40, 40))
     white, black = cross(x + 77.5, s - 9.0, 2.6, 37.0 / W)
-    rgb = paint(rgb, white, (150, 147, 138), worn)
+    if field:
+        rgb = paint(rgb, white, field, worn)
     rgb = paint(rgb, black, (12, 12, 13), worn)
+    shine = np.full((H, W), shine, np.float32) * (1 - 0.7 * black)
     # an upright surface shows its ribs four times as strongly as a wing: keep them faint
-    write_material(OUT, 'aircraft/%s/' % NAME, 'fins', rgb, 0.6 * near(rib, 0.09), np.full((H, W), shine, np.float32),
+    write_material(OUT, 'aircraft/%s/' % NAME, name, rgb, 0.6 * near(rib, 0.09), shine,
                    gloss, finish)
 
 
@@ -800,10 +807,18 @@ def main():
     for src, dst in (('observer-gun.obj', 'gun.obj'), ('observer-post.obj', 'post.obj')):
         shutil.copyfile(os.path.join(AIRCRAFT, 'rumpler-c4', src), os.path.join(OUT, dst))
 
-    fabric('hull', COTTON, -0.16, (1.0, 1.5, 0.8), 36, 90)
+    cotton = fabric('hull', COTTON, -0.16, (1.0, 1.5, 0.8), 36, 90)
     black = fabric('hull_black', DOPE, 0.22, (1.0, 1.5, 0.6), 14, 110)
-    markings_skin(black, (1.0, 1.5, 0.6), 110)
-    fins_skin((1.0, 1.5, 0.6), 14, 110)
+    markings_skin('markings', black, (1.0, 1.5, 0.6), 110)
+    fins_skin('fins', DOPE, (1.0, 1.5, 0.6), 14, 110)
+    # the livery of 1916: clear-doped cotton all over, the cross and a dark number on the bare cloth
+    markings_skin('markings-1916', cotton, (1.0, 1.5, 0.8), 90, None, (30, 30, 32))
+    fins_skin('fins-1916', COTTON, (1.0, 1.5, 0.8), 36, 90, None)
+    with open(os.path.join(OUT, '1916.skin'), 'w') as f:
+        f.write('# The L 30 as she was delivered in 1916, before the night raiders\' black dope: clear-doped cotton '
+                'all over, with the cross and a dark number on the bare cloth.\n')
+        for old, new in (('hull_black', 'hull'), ('markings', 'markings-1916'), ('fins', 'fins-1916')):
+            f.write('aircraft/%s/%s,aircraft/%s/%s\n' % (NAME, old, NAME, new))
     cars_skin((1.0, 1.5, 1.0))
     small_skins()
     with open(os.path.join(OUT, 'model.cfg'), 'w') as f:
