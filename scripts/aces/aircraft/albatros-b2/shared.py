@@ -126,6 +126,21 @@ def legs():
                 '\tnormalmap materials/gunsteel_norm\n\tspecularmap materials/gunsteel_spec\n}\n' % (LEGS, r, h, sp))
 
 
+PIPES = 'aircraft/albatros-b2/exhaust'
+
+
+def pipes():
+    """The exhaust stubs' own material: the shared copper's picture gone dark and brown with heat, and plainer (Krakow's
+    B.IIa has plain brown-rust pipes; the shared copper is a bright salmon, and speckled at this size), its maps the copper's."""
+    src = os.path.join(materials.MODELS, 'materials', 'copper.jpg')
+    rgb = np.asarray(rewood.Image.open(src).convert('RGB')).astype(np.float32)
+    rgb = (0.3 * rgb + 0.7 * rgb.mean((0, 1))) * np.array((0.5, 0.42, 0.38), np.float32)
+    rewood.Image.fromarray(np.clip(rgb, 0, 255).astype(np.uint8)).save(os.path.join(FOLDER, 'exhaust.jpg'), quality=95, subsampling=0)
+    with open(os.path.join(FOLDER, 'exhaust.mat'), 'w') as f:
+        f.write('{\n\tdiffusemap %s\n\troughness 0.5\n\thardness 1\n\tspecularity 1.5\n'
+                '\tnormalmap materials/copper_norm\n\tspecularmap materials/copper_spec\n}\n' % PIPES)
+
+
 def cowl():
     """The cowl's own material: the shared cast aluminium's picture, lighter and plainer (the Sk 1's nose is one pale grey
     all round; the casting's own is dark for a part in shade) and with a gentler relief, its maps the casting's."""
@@ -152,6 +167,7 @@ def reddish(skin, uv):
 def main():
     if sys.argv[1:] == ['mat']:         # acsurfaces.py rewrites the .mat at roughness 0: put the cowl's back, last
         legs()
+        pipes()
         return cowl()
     COWL = 'aircraft/albatros-b2/cowl'
     for part, name, mapper in [('engine', 'enamel', planar('enamel')), ('materials/engine', 'enamel', planar('enamel')),
@@ -161,7 +177,9 @@ def main():
                                ('materials/casting', COWL, wrapped('casting'))]:       # the cowl, as it was once on these
         reassign(part, name, mapper)
     # the exhaust stubs in heated copper-brown, as Krakow's B.IIa has them, not the engine's black
-    reassign('materials/enamel', 'copper', planar('copper'), only=('albatros-b2.obj',), pick=exhaust)
+    reassign('materials/enamel', PIPES, planar('copper'), only=('albatros-b2.obj',), pick=exhaust)
+    reassign('materials/copper', PIPES, planar('copper'), only=('albatros-b2.obj',))       # as they were once
+    pipes()
     cowl()
     # the wheels: the covers plain painted grey steel, the tyres black rubber (Malmen's Sk 1: dark grey covers, black tyres)
     reassign('wheel', 'gunsteel', planar('gunsteel'), only=('wheels.obj',), pick=on_cover)

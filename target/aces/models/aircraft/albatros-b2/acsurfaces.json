@@ -35,6 +35,11 @@
    "roughness": 2,
    "specularity": 2.0
   },
+  "exhaust": {
+   "hardness": 1.0,
+   "roughness": 0.5,
+   "specularity": 1.5
+  },
   "fuelselector": {
    "hardness": 2.0,
    "roughness": 2,
@@ -190,7 +195,7 @@
     "ribbed": {
      "spec_mean": 0.18,
      "texels": 5568044,
-     "tilt_mean": 5.95,
+     "tilt_mean": 5.94,
      "tilt_p95": 15.97
     }
    },
