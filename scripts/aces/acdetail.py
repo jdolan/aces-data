@@ -38,6 +38,8 @@ acleather.py, then acsurfaces.py build, then `classes` (once, and whenever the r
 What a class is made of, CLASSES: its specular color, and its gloss as a Blinn exponent. Each
 texel's are its class's, varied by the layers that lie over it:
 
+- shade: panels doped or painted a little unevenly, in clouds; SHADE, a recipe's or a skin's, scales it, for
+  a clean light finish on which they stand out.
 - grime: dirt, more in the crevices the paint draws and on lower surfaces; duller, darker.
 - fade: dope that the sun has bleached, on upper surfaces.
 - wear: paint chipped and worn through, at a part's edges (a UV island's edge is mostly the edge of
@@ -768,7 +770,7 @@ def compose(ctx, rgb, L, cls):
     rel = lum / np.maximum(ndimage.gaussian_filter(lum, 4), 0.02)       # the paint's own light and dark
 
     # Shade: panels doped or painted a little unevenly.
-    out = out * (1 + 0.05 * L.shade * painted)[..., None]
+    out = out * (1 + 0.05 * ctx.recipe_value('SHADE', 1.0) * L.shade * painted)[..., None]
 
     # Blued and blackened steel: charcoal, its own detail kept, bright steel where the paint draws a
     # highlight (a crest, a rim) and where it is worn.

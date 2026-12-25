@@ -182,7 +182,7 @@ D.III's textures and are under its licence, models-albatros-d3.license.txt. The 
 the old gun's 3.16, so that the longer gun's breech stays where it was.
 
 Polished (2026-12-24), by scripts/aces/aircraft/fokker-e3/, run in this order after the above: finishes.py, wires.py,
-shape.py,
+shape.py, skin.py,
 then acsurfaces.py build, acdetail.py classes and build, and crosses.py. shape.py makes the tyres round, the rudder
 and elevator thin and moves the compass inside the board's edge; crosses.py also draws the crosses under the wings and
 a line on each rib. finishes.py moves what is not fabric off the
