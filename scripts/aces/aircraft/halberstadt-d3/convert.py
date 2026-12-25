@@ -566,6 +566,36 @@ def smooth(tris):
     return out
 
 
+# A wheel's parts that turn with its tyre: SketchUp drew each cover and hub cap a couple of millimetres off its
+# tyre's middle, which shows as a wobble when the wheel rolls.
+WHEEL_PARTS = ('wheel cover', 'hub cap')
+
+
+def centre_wheels(tris):
+    """The Tris with each wheel's cover and hub cap moved, across the axle, onto the middle of its tyre."""
+    def middle(ks):
+        q = np.array([tris[k].p for k in ks]).reshape(-1, 3)
+        return (q.min(0) + q.max(0)) / 2
+
+    nodes = collections.defaultdict(list)
+    for k, t in enumerate(tris):
+        if t.role == 'tyre' or t.role in WHEEL_PARTS:
+            nodes[(t.role, t.node, bool(t.p[:, 1].mean() > 0))].append(k)
+    out = list(tris)
+    for (role, node, left), ks in sorted(nodes.items()):
+        if role == 'tyre':
+            continue
+        tyre = [k for (r, _, side), v in nodes.items() if r == 'tyre' and side == left for k in v]
+        shift = middle(tyre) - middle(ks)
+        shift[1] = 0.0
+        if np.linalg.norm(shift) > 0.01:
+            fail('%s %s is %.1f mm from its tyre: not a wheel\'s part' % (role, node, 1000 * np.linalg.norm(shift)))
+        for k in ks:
+            out[k] = tris[k]._replace(p=tris[k].p + shift)
+        print('moved %s %s %.1f mm onto its tyre' % (role, node, 1000 * np.linalg.norm(shift)))
+    return out
+
+
 def rod(a, b, width, sides=4, node='control wire', role='wire'):
     """A rod from a to b, a prism of `sides` sides `width` across, as Tris of a role: a wire by default."""
     along = (b - a) / np.linalg.norm(b - a)
@@ -930,8 +960,8 @@ def wrap_jacket(tris):
 def jacket_swatch():
     """The jacket's swatch (h, w, 4), its normal map and its specular map: gunmetal, in lines of slots along the
     barrel, each slot three times as long as it is wide, a line staggered by half a pitch from the next, as an
-    lMG 08's. The steel is a neutral dark grey, lighter than the barrel behind it, so that the slots read as
-    holes; a blue in it reads navy in shade."""
+    lMG 08's. The steel is a neutral mid grey, far lighter than the barrel behind it and darker about each slot's
+    lip, so that the slots read as holes even in the upper wing's shade; a blue in it reads navy there."""
     w, h = SWATCH
     y, x = np.mgrid[0:h, 0:w] + 0.5
     # the slots' centres, the second line's split across the swatch's edges so that it tiles
@@ -943,7 +973,10 @@ def jacket_swatch():
     hole = far < 1.0
     lip = np.clip(1.0 - np.abs(far - 1.2) / 0.2, 0, 1)
     shade = 0.94 + 0.12 * lattice_noise(np.stack([x / w * 3, y / h * 6, x * 0], 1).reshape(-1, 3), 0.5, 415).reshape(h, w)
-    rgb = np.array((52, 52, 53), float)[None, None] * shade[..., None] + lip[..., None] * np.array((14, 14, 14), float)
+    rgb = np.array((112, 113, 116), float)[None, None] * shade[..., None] - lip[..., None] * np.array((30, 30, 30), float)
+    # a hole's own colour is the barrel's dark: far off, where the engine's smaller copies of the picture average a
+    # slot with the steel about it and cut nothing, the slot still reads as a dark hole
+    rgb[hole] = (14, 14, 15)
     rgba = np.dstack([np.clip(rgb, 0, 255), np.where(hole, 0, 255)]).astype(np.uint8)
     height = lip * 1.5
     dx = np.roll(height, -1, 1) - np.roll(height, 1, 1)
@@ -1023,7 +1056,7 @@ def main():
     if not os.path.exists(acjson.aircraft_json(args.out)):
         fail('%s has no aircraft.json to write the parts into' % args.out)
 
-    tris = smooth(to_game(read_scene(dump(args.fbx, args.work))))
+    tris = smooth(centre_wheels(to_game(read_scene(dump(args.fbx, args.work)))))
     print('read %d triangles in %d nodes' % (len(tris), len({t.node for t in tris})))
 
     # The propeller, about its hub, which its laminations are measured from.
