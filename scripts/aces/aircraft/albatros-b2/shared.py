@@ -107,6 +107,34 @@ def exhaust(q):
 
 
 LEGS = 'aircraft/albatros-b2/legs'
+ALLOY = 'aircraft/albatros-b2/alloy'
+
+
+def crankcase(q):
+    """Whether a face of the engine is its crankcase's (under the cylinders) or the camshaft housing's (over them)."""
+    return q[:, 1].mean() < 0.395 or q[:, 1].mean() > 0.775
+
+
+def manifold(q):
+    """Whether a face of the engine is the inlet manifold's: the two pipes along the cylinders' left."""
+    return q[:, 2].min() > 0.065 and 0.62 < q[:, 1].min() and q[:, 1].max() < 0.68
+
+
+def carburettor(q):
+    """Whether a face of the engine is a carburettor's, under the manifold."""
+    return q[:, 2].min() > 0.075 and q[:, 1].max() < 0.66
+
+
+def alloy():
+    """The crankcase's and the radiator's own material: the shared casting's picture far lighter, a dusty aluminium
+    (Vienna's B.II: the side radiators' slats and tanks are pale metal), its maps the shared one's."""
+    src = os.path.join(materials.MODELS, 'materials', 'casting.jpg')
+    pale = np.clip(np.asarray(rewood.Image.open(src).convert('RGB')).astype(np.float32) * 2.2, 0, 255).astype(np.uint8)
+    rewood.Image.fromarray(pale).save(os.path.join(FOLDER, 'alloy.jpg'), quality=95, subsampling=0)
+    (r, h, sp), _ = materials.FINISH['casting']
+    with open(os.path.join(FOLDER, 'alloy.mat'), 'w') as f:
+        f.write('{\n\tdiffusemap %s\n\tnormalmap materials/casting_norm\n\tspecularmap materials/casting_spec\n'
+                '\troughness %g\n\thardness %g\n\tspecularity %g\n}\n' % (ALLOY, r, 1.0, sp))
 
 
 def low(q):
@@ -168,17 +196,24 @@ def main():
     if sys.argv[1:] == ['mat']:         # acsurfaces.py rewrites the .mat at roughness 0: put the cowl's back, last
         legs()
         pipes()
+        alloy()
         return cowl()
     COWL = 'aircraft/albatros-b2/cowl'
     for part, name, mapper in [('engine', 'enamel', planar('enamel')), ('materials/engine', 'enamel', planar('enamel')),
-                               ('radiator', 'radiator', planar('radiator')),
+                               ('radiator', ALLOY, planar('casting')), ('materials/radiator', ALLOY, planar('casting')),
                                ('fittings', 'gunsteel', planar('gunsteel')), ('wires', 'gunsteel', planar('gunsteel')),
                                ('cowl', COWL, wrapped('casting')), ('materials/aluminium', COWL, wrapped('casting')),
                                ('materials/casting', COWL, wrapped('casting'))]:       # the cowl, as it was once on these
         reassign(part, name, mapper)
     # the exhaust stubs in heated copper-brown, as Krakow's B.IIa has them, not the engine's black
     reassign('materials/enamel', PIPES, planar('copper'), only=('albatros-b2.obj',), pick=exhaust)
-    reassign('materials/copper', PIPES, planar('copper'), only=('albatros-b2.obj',))       # as they were once
+    reassign('materials/copper', PIPES, planar('copper'), only=('albatros-b2.obj',), pick=exhaust)     # as they were once
+    # the engine by part: black enamel cylinders, a dusty aluminium crankcase and camshaft housing, a copper inlet
+    # manifold, brass carburettors
+    reassign('materials/enamel', ALLOY, planar('casting'), only=('albatros-b2.obj',), pick=crankcase)
+    reassign('materials/enamel', 'copper', planar('copper'), only=('albatros-b2.obj',), pick=manifold)
+    reassign('materials/enamel', 'brass', planar('brass'), only=('albatros-b2.obj',), pick=carburettor)
+    alloy()
     pipes()
     cowl()
     # the wheels: the covers plain painted grey steel, the tyres black rubber (Malmen's Sk 1: dark grey covers, black tyres)

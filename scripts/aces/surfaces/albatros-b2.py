@@ -87,6 +87,8 @@ MATERIALS = [
     (r'propeller', dict(roughness=0.75, hardness=1.25, specularity=2.5)),     # aircraft/albatros-b2/propeller.py
     (r'belly', dict(roughness=1.0, hardness=1.0, specularity=3.25)),       # aircraft/albatros-b2/smooth.py
     (r'exhaust', dict(roughness=0.5, hardness=0.35, specularity=1.0)),      # aircraft/albatros-b2/shared.py pipes() rewrites it
+    (r'nose', {}),      # written whole by aircraft/albatros-b2/nose.py: left as it is
+    (r'alloy', dict(roughness=1.0, hardness=1.0, specularity=2.0)),        # aircraft/albatros-b2/shared.py alloy() rewrites it
     (r'legs', dict(roughness=1.0, hardness=1.0, specularity=1.0)),         # aircraft/albatros-b2/shared.py legs() rewrites it
     (r'cowl', dict(roughness=0.1, hardness=1.5, specularity=2.0)),     # the shared casting's picture, a gentler relief
     (r'interior|panel|seat|compass', dict(hardness=2.0, specularity=1.5)),
