@@ -7,6 +7,10 @@ AIRCRAFT = 'caudron-g3'
 # The relief as the engine draws it: the maps' slopes times this. acview's engine-lit renders put
 # the change the maps make to the wings at 0.098 of their brightness at 1; this brings it to about
 # 0.17, the D.IV's (the D.VII's is 0.19). See LIVERIES.md.
+# Doped linen is nearly smooth: a third of the weave and of the paint's own relief, which read as stucco on the
+# nacelle's sides and the rudders.
+CLASSES = dict(CLASSES, **{c: dict(CLASSES[c], detail=CLASSES[c]['detail'] / 4, weave=CLASSES[c]['weave'] / 3)
+                           for c in ('ribbed', 'fabric')})
 ROUGHNESS = 2.25
 
 # The ribs are common.ridge's, which draws them as the D.IV's and eases them where they stand closer than 0.30 m,
@@ -70,5 +74,5 @@ MATERIALS = [
     COAMING,
     # the bulkhead's pine and its dials (bulkhead.py) and the cowls' aluminium (finishes.py), whose .mat
     # files are their own scripts'
-    (r'bulkhead|board_.*|cowl', {}),
+    (r'bulkhead|board_.*|cowl|propeller', {}),
 ]
