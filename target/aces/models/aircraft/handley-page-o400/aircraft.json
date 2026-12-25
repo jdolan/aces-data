@@ -46,10 +46,10 @@
   "mounts": [
     // the nose gunner, with the Bristol Scout's Lewis on the Albatros C.III's ring (scripts/aces/acweapon.py),
     // which its own model has neither of
-    { "gun": "lewis", "muzzle": [8.88, 0, -0.05], "bearing": [0, 110], "elevation": [-30, 85], "masks": [[0, 32.5, -20, -17.5], [0, 70, -30, -20], [97.5, 110, -30, -22.5], [100, 110, -12.5, 20]],
+    { "gun": "lewis", "muzzle": [9.05, 0, 0.008], "bearing": [0, 110], "elevation": [-35, 85], "masks": [[0, 52.5, -35, -30], [37.5, 80, -35, -32.5], [87.5, 110, -35, -25], [100, 110, -12.5, 20]],
       "weapon": "nose-gun.obj", "post": "nose-post.obj",
       "tip": [0.914, 0.002, 0.074], "pivot": [0.179, -0.001, 0.076], "hang": [-25, -60],
-      "hitBoxes": [ { "mins": [8.58, -0.3, -0.9], "maxs": [9.18, 0.3, 0.25] } ] },
+      "hitBoxes": [ { "mins": [8.75, -0.3, -0.84], "maxs": [9.35, 0.3, 0.31] } ] },
     // the dorsal gunner, at the hatch in the spine aft of the wings, with the same gun, and the ring without the nose's collar; the bomber carried
     // a pair of Lewis there, and a mount fires one
     { "gun": "lewis", "muzzle": [2.0, 0, 0.48], "bearing": [70, 180], "elevation": [0, 85], "masks": [[70, 77.5, 50, 72.5], [70, 87.5, 0, 60], [87.5, 90, 0, 20], [137.5, 180, 0, 10]],
@@ -65,8 +65,9 @@
   "seats": [
     // the pilot, on the right
     { "origin": [8.01106, -0.26999, -0.7733] },
-    // the nose gunner
-    { "origin": [8.88106, 0, -0.6133], "stance": "standing" },
+    // the nose gunner, at the middle of his cockpit, so that the bow his gun rides on keeps its feet on the ring as he turns,
+    // and 6 cm higher than he was, so that his feet stay inside the nose, whose underside rises there
+    { "origin": [9.05, 0, -0.5553], "stance": "standing" },
     // the dorsal gunner, on his platform
     { "origin": [2.0, 0, -0.08], "stance": "standing" },
     // the ventral gunner, on the floor ahead of his trapdoor

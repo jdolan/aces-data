@@ -1,0 +1,132 @@
+#!/usr/bin/env python3
+"""
+Gives the Albatros D.Va's interplane and centre-section struts, its wheel covers and its tyres materials of their own,
+in the shipped OBJs. The struts and the covers take the grey-green paint of the nose and the undercarriage, which this
+script also makes (greygreen.mat and its maps): both surviving machines wear it there, in the photographs "Albatross
+DVa at the Australian War Memorial July 2015.jpg" and "Albatros D.Va (10437095424).jpg" (the Smithsonian's) on
+Wikimedia Commons. The tyres take the shared rubber. They wore the wings' and the wheels' skins, the struts black and
+flat, the covers black with pale blotches. The exhaust manifold takes the shared casting (see SWATCHES).
+
+    finishes.py
+
+Which faces are a strut's, a cover's or a tyre's is the surfaces recipe's own split of each skin by place (its
+`parts`): a face is found again in the OBJs by its texture coordinates. Run with Python's -I; needs numpy, scipy and
+Pillow. Run it again and nothing moves, and the maps are written the same.
+"""
+import collections, glob, os, subprocess, sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+SCRIPTS = os.path.dirname(os.path.dirname(HERE))
+sys.path[:0] = [SCRIPTS, os.path.join(SCRIPTS, 'surfaces')]
+import acsurfaces
+
+FOLDER = os.path.abspath(os.path.join(SCRIPTS, '..', '..', 'target', 'aces', 'models', 'aircraft', 'albatros-d5'))
+# skin, the part of it in the surfaces recipe, the material its faces take here, and the shared one after, if any
+MOVES = [('wings_left', 'struts', 'greygreen', None), ('wings_right', 'struts', 'greygreen', None),
+         ('wheels', 'covers', 'greygreen', None), ('wheels', 'tyres', 'tyres', 'rubber')]
+# faces that sample one swatch of a skin: the skin's material, the swatch in the source's 1024 texels, where on the
+# model, the material here and the shared one after. The exhaust manifold wore two brown swatches of the parts skin,
+# which the sun turned salmon: the photographs show dark, burnt steel ("Albatros D.Va replica 'ZK-TGY'
+# (20640168676).jpg", "Nose of the Albatross DVa at the Australian War Memorial July 2015.jpg").
+SWATCHES = [('aircraft/albatros-d5/parts', (322, 604, 420, 660), lambda p: p[:, 0].min() > 1.9, 'exhaust', 'casting')]
+GREYGREEN = (78, 88, 74)        # the nose's and the undercarriage's paint, as the fuselage skin has it
+
+
+def paint():
+    """The grey-green paint's material and its maps: an even coat, faintly mottled, with a satin sheen."""
+    import numpy as np
+    from PIL import Image
+    from scipy import ndimage
+    rng = np.random.default_rng(5)
+    size = 256
+    mottle = ndimage.gaussian_filter(rng.standard_normal((size, size)), 12, mode='wrap')
+    mottle += 0.35 * ndimage.gaussian_filter(rng.standard_normal((size, size)), 2, mode='wrap') * 4
+    mottle /= np.abs(mottle).max()
+    rgb = np.clip(np.array(GREYGREEN)[None, None] * (1 + 0.07 * mottle[..., None]), 0, 255)
+    base = os.path.join(FOLDER, 'greygreen')
+    Image.fromarray(np.round(rgb).astype(np.uint8), 'RGB').save(base + '.jpg', quality=92)
+    flat = np.zeros((size, size, 3), np.uint8)
+    flat[:] = (128, 128, 255)
+    Image.fromarray(flat, 'RGB').save(base + '_norm.jpg', quality=92)
+    spec = np.zeros((size, size, 4), np.uint8)
+    spec[..., :3] = np.round(96 + 14 * mottle)[..., None]
+    spec[..., 3] = 150
+    Image.fromarray(spec, 'RGBA').save(base + '_spec.png')
+    open(base + '.mat', 'w').write('{\n\tdiffusemap aircraft/albatros-d5/greygreen\n\troughness 1\n\thardness 1.5\n'
+                                   '\tspecularity 3\n\tnormalmap aircraft/albatros-d5/greygreen_norm\n'
+                                   '\tspecularmap aircraft/albatros-d5/greygreen_spec\n}\n')
+
+
+def key(uvs):
+    return tuple(sorted((round(float(u), 5), round(float(v), 5)) for u, v in uvs))
+
+
+def swatch(material, line, v, vt):
+    """The material that a face takes for the swatch it samples, if any."""
+    import numpy as np
+    for skin, (x0, y0, x1, y1), where, name, _ in SWATCHES:
+        if material != skin:
+            continue
+        corners = [c.split('/') for c in line.split()[1:]]
+        uv = np.array([[float(a) for a in vt[int(c[1]) - 1]] for c in corners])
+        x, y = uv[:, 0] * 1024, (1 - uv[:, 1]) * 1024
+        if x.min() >= x0 and x.max() <= x1 and y.min() >= y0 and y.max() <= y1 and \
+                where(np.array([[float(a) for a in v[int(c[0]) - 1]] for c in corners])):
+            return 'aircraft/albatros-d5/' + name
+    return None
+
+
+def main():
+    recipe = acsurfaces.load_recipe(os.path.join(SCRIPTS, 'surfaces', 'albatros-d5.py'))
+    faces = acsurfaces.load_faces(FOLDER)
+    wanted = {}                                     # a skin's material: {a face's texture coordinates: its new material}
+    for skin, part, name, _ in MOVES:
+        spec = recipe.SKINS[skin]
+        if spec['material'] not in faces:
+            continue
+        tris = acsurfaces.model_parts(acsurfaces.skin_faces(faces, spec), spec['parts']).get(part, [])
+        wanted.setdefault(spec['material'], {}).update({key(t): 'aircraft/albatros-d5/' + name for t in tris})
+    total = collections.Counter()
+    for path in sorted(glob.glob(os.path.join(FOLDER, '*.obj'))):
+        text = open(path).read()
+        # a comment between a usemtl and its faces (acleather.py's '#was f') makes the group look empty, to this
+        # script and to materials.py --assign, which would then drop its usemtl: the comments go first
+        lines = [l for l in text.split('\n') if not l.startswith('#was ')]
+        if len(lines) != text.count('\n') + 1:
+            open(path, 'w').write('\n'.join(lines))
+        vt = [l.split()[1:3] for l in lines if l.startswith('vt ')]
+        v = [l.split()[1:4] for l in lines if l.startswith('v ')]
+        kept, moved, material = [], collections.defaultdict(list), None
+        for line in lines:
+            if line.startswith('usemtl '):
+                material = line.split()[1]
+            if line.startswith('f ') and material in wanted:
+                to = wanted[material].get(key(vt[int(c.split('/')[1]) - 1] for c in line.split()[1:]))
+                if to:
+                    moved[to].append(line)
+                    continue
+            if line.startswith('f '):
+                to = swatch(material, line, v, vt)
+                if to:
+                    moved[to].append(line)
+                    continue
+            kept.append(line)
+        if not moved:
+            continue
+        kept = [l for i, l in enumerate(kept)                        # no group is left empty
+                if not l.startswith('usemtl ') or (i + 1 < len(kept) and kept[i + 1].startswith('f '))]
+        while kept and not kept[-1]:
+            kept.pop()
+        for to in sorted(moved):
+            kept += ['usemtl ' + to] + moved[to]
+            total[to] += len(moved[to])
+        open(path, 'w').write('\n'.join(kept) + '\n')
+    print(', '.join('%d faces to %s' % (n, to) for to, n in sorted(total.items())) or 'the parts have their materials')
+    paint()
+    for name, shared in sorted({(m[2], m[3]) for m in MOVES if m[3]} | {(m[3], m[4]) for m in SWATCHES}):
+        subprocess.check_call([sys.executable, '-I', '-B', os.path.join(SCRIPTS, 'materials.py'), '--assign',
+                               'albatros-d5', 'aircraft/albatros-d5/' + name, shared])
+
+
+if __name__ == '__main__':
+    main()
