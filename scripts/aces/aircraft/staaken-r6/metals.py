@@ -33,6 +33,8 @@ m.M = M = 'aircraft/%s/' % AIRCRAFT
 X, UP, ACROSS = m.X, m.UP, m.ACROSS
 STACK = (1.0, 1.0, 1.5)         # the exhaust stacks' roughness, hardness and specularity; surfaces/staaken-r6.py holds the same
 PROPELLER = (0.35, 1.0, 2.5)    # the propellers': little relief, or a blade in the sun sparkles
+PLY = 0.02                      # a propeller's plies, in metres
+WALNUT, ASH = np.array((27.0, 17.0, 11.0)), np.array((36.0, 24.0, 14.0))     # its woods, dark under varnish
 FLAT = ('iron', 'alloy', 'brass', 'exhaust', 'parabellum', 'gun')       # the conversion's, which nothing wears after this
 
 
@@ -43,6 +45,55 @@ def stack():
     colour = np.array((38.0, 31.0, 27.0)) * (1 + 0.04 * soft + 0.04 * broad)[..., None]
     write_material(FOLDER, M, 'stack', colour, 0.15 * soft, np.dstack((30 * (1 + 0.05 * broad),) * 3),
                    95 + 5 * broad, STACK)
+
+
+def propeller(paths):
+    """The propellers' picture, this aircraft's own painter: each file's faces lie about its hub, the airscrew's axis
+    along x. It is the AEG's as it was on 24 December, kept here when the AEG's turned to its survivor's orange brown:
+    the Staaken's were dark varnished wood (photos/staaken-r6/r27-16-nacelle-wheels-wing-underside.jpg), as the
+    broken blade under the Krakow nacelle is. Plies of walnut and ash by turns, a glue line between, grain along the
+    blade, and the boss's steel plates with eight bolts."""
+    size = 2048
+    faces = [f for path in paths for f in m.faces_of(path, 'propeller')]
+    if not faces:
+        return
+    pos, nrm = m.raster(size, [uv for _, uv in faces], [p for p, _ in faces])
+    flat = np.concatenate([p for p, _ in faces])[:, (UP, ACROSS)]
+    blade = np.linalg.svd(flat - flat.mean(0), full_matrices=False)[2][0]      # the blades' line, in the disc
+    along = pos[..., UP] * blade[0] + pos[..., ACROSS] * blade[1]
+    chord = pos[..., ACROSS] * blade[0] - pos[..., UP] * blade[1]
+    radius = np.hypot(pos[..., UP], pos[..., ACROSS])
+    tile = 1024                                         # the grain, from tiles that repeat: 2 mm a texel
+    fibres, rings = noise((tile, tile), (3.0, 40), 1941), noise((tile, tile), (5.0, 120), 1942)
+    figure = noise((tile, tile), (25, 90), 1943)
+    at = (np.round(chord / 0.0006).astype(int) % tile, np.round(along / 0.002).astype(int) % tile)
+    fibres, rings, figure = fibres[at], rings[at], figure[at]
+    t = pos[..., X] / PLY + 0.06 * figure
+    k, f = np.floor(t), t - np.floor(t)
+    edge = np.minimum(f, 1 - f)
+    colour = np.where((k % 2 == 0)[..., None], WALNUT, ASH) * (1 + 0.07 * rings + 0.03 * fibres + 0.06 * figure)[..., None]
+    colour *= (1 - 0.2 * np.clip(1 - edge / 0.06, 0, 1))[..., None]
+    shine = 64 * (1 + 0.05 * figure)
+    gloss = 205 + 6 * figure
+    height = 0.05 * fibres + 0.08 * rings
+    plate = (radius < 0.098) & (np.abs(nrm[..., X]) > 0.7)
+    cloud = noise((size, size), 30, 1944)
+    colour[plate] = (np.array((34.0, 36.0, 40.0)) * (1 + 0.07 * cloud)[..., None])[plate]
+    shine[plate] = 80
+    gloss[plate] = 190
+    height[plate] = 0
+    for i in range(8):
+        a = (i + 0.5) * np.pi / 4
+        d = np.hypot(pos[..., UP] - 0.068 * np.cos(a), pos[..., ACROSS] - 0.068 * np.sin(a)) / 0.011
+        nut = plate & (d < 1)
+        colour[plate & (d >= 1) & (d < 1.4)] *= 0.55
+        colour[nut] = (64.0, 63.0, 60.0)
+        height[nut] = 3 * (0.4 + m.bump(d[nut]))
+    bore = plate & (radius < 0.028)
+    colour[bore] = (24.0, 24.0, 25.0)
+    shine[bore] = 40
+    colour[plate & (np.abs(radius - 0.094) < 0.003)] *= 0.6
+    write_material(FOLDER, M, 'propeller', colour, height, np.dstack((shine,) * 3), gloss, PROPELLER)
 
 
 def calm():
@@ -109,8 +160,7 @@ def main():
     paths = sorted(glob.glob(os.path.join(FOLDER, '*.obj')))
     for paint in (stack, m.gunjacket, m.gunstock, m.disc):
         paint()
-    m.FINISH['propeller'] = PROPELLER
-    m.propeller([p for p in paths if os.path.basename(p).startswith('propeller')])
+    propeller([p for p in paths if os.path.basename(p).startswith('propeller')])
     calm()
     total = {}
 
