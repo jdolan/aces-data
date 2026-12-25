@@ -92,10 +92,12 @@ def parts_of(at, uv):
 FABRIC = ('ailes', 'aileron', 'derive', 'direction', 'profondeur', 'fuselage', 'coutures')
 
 
-def kind(parts, p):
+def kind(parts, p, uv):
     """What a face of the skin is, from its source's parts: None for fabric and its stitches."""
     if not parts:
-        return 'fittings'               # the horns and fittings that the recipe's SPLITS once gave texels of their own
+        # the horns and fittings that the recipe's SPLITS once gave texels of their own, among the swatches at the
+        # sheet's right; a face of the fabric that no part claims (edges() lays some so) stays fabric
+        return 'fittings' if uv[:, 0].min() > 0.86 else None
     if any(name.startswith(WIRES) for name in parts):
         return 'wires'
     if 'structure' in parts:
@@ -188,20 +190,13 @@ LAY = {
 }
 
 
-def edges(path, at, sheet):
-    """The wings' edge faces at the cut-out for the propeller lie along the border of an island of the sheet, half on
-    the sheet's ground, and showed as a band of another colour. Each is moved wholly inside its island: toward the
-    side where the source's sheet is dope, not ground. Returns how many moved."""
+def edges(path, at):
+    """The upright faces of the wings' edges at the cut-out for the propeller are laid across a whole chord of the
+    sheet, squeezed into a few centimetres, and showed every rib line of it as a band of stripes, like bare wood.
+    Each takes one chordwise place instead, its middle: the dope there, plain. Returns how many moved."""
     body, rest = rewood.read_obj(path)
     v = np.array([[float(a) for a in l.split()[1:4]] for l in body if l.startswith('v ')])
     vt = np.array([[float(a) for a in l.split()[1:3]] for l in body if l.startswith('vt ')])
-    size = sheet.shape[0]
-    ground = sheet[5, size // 2]
-
-    def dope(u, w):
-        x, y = int(u % 1 * size), int((1 - w % 1) * size)
-        return np.abs(sheet[min(max(y, 0), size - 1), min(x, size - 1)] - ground).sum() > 90
-
     fresh, material, moved = [], None, 0
     for k, line in enumerate(body):
         if line.startswith('usemtl '):
@@ -210,20 +205,13 @@ def edges(path, at, sheet):
             corners = [c.split('/') for c in line.split()[1:]]
             p = v[[int(c[0]) - 1 for c in corners]]
             uv = vt[[int(c[1]) - 1 for c in corners]]
+            if abs(aeg.facing(p)[X]) < 0.8 or p[:, X].max() > 1.0 or np.ptp(uv[:, 1]) < 1e-6:
+                continue
             parts = parts_of(at, uv)
             if not parts or not all(name.startswith('ailes') for name in parts):
                 continue
-            if abs(aeg.facing(p)[X]) < 0.8 or p[:, X].max() > 1.0:
-                continue
-            middle = uv.mean(0)
-            if np.ptp(uv[:, 1]) < 1e-6 or (all(dope(u, w) for u, w in uv) and dope(*middle)):
-                continue                                            # already inside
-            step = next((d for d in (6, -6, 12, -12, 20, -20) if dope(middle[0], middle[1] + d / 2048)
-                         and dope(middle[0], middle[1] + 1.5 * d / 2048)), None)
-            if step is None:
-                continue
             for c, (u, w) in zip(corners, uv):
-                fresh.append('vt %.5f %.5f' % (u, middle[1] + 1.5 * step / 2048))
+                fresh.append('vt %.5f %.5f' % (u, uv[:, 1].mean()))
                 c[1] = str(len(vt) + len(fresh))
             body[k] = 'f ' + ' '.join('/'.join(c) for c in corners)
             moved += 1
@@ -284,7 +272,8 @@ def move(path, at):
         elif line.startswith('f ') and material == SKIN:
             corners = [c.split('/') for c in line.split()[1:]]
             p = v[[int(c[0]) - 1 for c in corners]]
-            what = kind(parts_of(at, vt[[int(c[1]) - 1 for c in corners]]), p)
+            uv = vt[[int(c[1]) - 1 for c in corners]]
+            what = kind(parts_of(at, uv), p, uv)
             if what:
                 kinds[what].append((k, corners, p))
     if not kinds:
@@ -309,11 +298,9 @@ def move(path, at):
 def main():
     at = parts_at()
     total = collections.Counter()
-    sheet = np.asarray(Image.open(os.path.join(os.path.expanduser(acsurfaces.load_recipe(os.path.join(
-        SCRIPTS, 'surfaces', 'airco-dh2.py')).SOURCE), 'texture.png')).convert('RGB'), float)
     for path in sorted(glob.glob(os.path.join(FOLDER, '*.obj'))):
         total.update(move(path, at))
-        total['edge'] += edges(path, at, sheet)
+        total['edge'] += edges(path, at)
     paint()
     cover()
     propeller()
