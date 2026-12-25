@@ -84,13 +84,22 @@ def disc():
 
 
 def mahogany():
-    """The propeller's wood, to the red brown of varnished mahogany: aeg.propeller() paints the AEG's dark walnut
-    and ash. The boss's steel, which is not brown, is left."""
+    """The propeller's wood, to the red brown of varnished mahogany, its plies close in colour: aeg.propeller()
+    paints the AEG's dark walnut and ash by turns. The boss's steel, which is not brown, is left. Its relief goes,
+    and most of its shine: the blades' many small charts turn a slope from one to the next, which broke the
+    highlight into white flecks."""
     path = os.path.join(FOLDER, 'propeller.jpg')
     a = np.asarray(Image.open(path).convert('RGB'), float)
-    wood = (a[..., 0] > 1.25 * a[..., 2])[..., None]
-    Image.fromarray(np.clip(np.where(wood, a * (2.3, 1.75, 1.35), a), 0, 255).round().astype(np.uint8)).save(
-        path, quality=92)
+    wood = a[..., 0] > 1.25 * a[..., 2]
+    if a[wood].mean() < 30:                             # as aeg.propeller() left it
+        mean = a[wood].mean(0)
+        a[wood] = (mean + 0.45 * (a[wood] - mean)) * (1.9, 1.35, 1.05)
+        Image.fromarray(np.clip(a, 0, 255).round().astype(np.uint8)).save(path, quality=92)
+    Image.new('RGB', a.shape[1::-1], (128, 128, 255)).save(os.path.join(FOLDER, 'propeller_norm.jpg'), quality=92)
+    path = os.path.join(FOLDER, 'propeller_spec.png')
+    shine = np.asarray(Image.open(path).convert('RGBA'), float)
+    shine[..., :3] = np.where(wood[..., None], 34.0, shine[..., :3])
+    Image.fromarray(shine.round().astype(np.uint8)).save(path)
 
 
 # ---- laying each part
@@ -145,7 +154,7 @@ def lay_fuselage(places, uvs, clean):
         u, v = np.mean(uv, axis=0)
         if v < BAND:
             rgb = clean[min(size - 1, int((1 - v) * size)), min(size - 1, int(u * size))]
-            if np.ptp(rgb) < 14 and rgb.min() > 120:
+            if np.ptp(rgb) < 32 and rgb.min() > 110:
                 mine.append(i)
     out = [None] * len(places)
     for i, laid in zip(mine, lay_sheet([places[i] for i in mine])):
@@ -169,13 +178,12 @@ def lay_alloy(places, uvs):
 
 
 def lay_iron(places, uvs):
-    """The Le Rhône: its cylinders with their fins, the rockers and the airscrew's plates on gun steel; the
-    crankcase, the back plate and the small parts on the casting."""
+    """The Le Rhône, in dark steel: its cylinders with their fins, its crankcase, back plate and rockers and the
+    airscrew's plates on gun steel, which is smooth (the casting's mottle read as fur on the round crankcase); the
+    pushrods and the plugs, thin, on the casting's grey."""
     out = [None] * len(places)
     for part in aeg.pieces(places):
-        middle, size = sized(places, part)
-        plate = len(part) == 160 and size[UP] < 0.3
-        tiled(places, part, BLUED if len(part) > 2000 or len(part) == 108 or plate else CAST, out)
+        tiled(places, part, CAST if len(part) < 160 else BLUED, out)
     return out
 
 

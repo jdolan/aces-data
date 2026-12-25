@@ -10,10 +10,20 @@
    "roughness": 2.0,
    "specularity": 2.0
   },
+  "cowl": {
+   "hardness": 1.75,
+   "roughness": 0.5,
+   "specularity": 2.0
+  },
   "dials": {
    "hardness": 2.5,
    "roughness": 2.0,
    "specularity": 3.0
+  },
+  "disc": {
+   "hardness": 1.0,
+   "roughness": 1.0,
+   "specularity": 1.25
   },
   "fittings": {
    "hardness": 2.0,
