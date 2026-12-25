@@ -21,16 +21,17 @@ CLASSES = dict(CLASSES, fabric=dict(CLASSES['fabric'], detail=0.0, weave=0.0, ti
                strut=dict(CLASSES['strut'], detail=5.0))
 
 
-def skin(texture, material, cls):
+def skin(texture, material, cls, **more):
     return dict(source='objects/%s.png' % texture, material='aircraft/sopwith-triplane/' + material,
-                parts=[(material, None, cls)])
+                parts=[(material, None, cls)], **more)
 
 
 SKINS = {
-    'fuselage': skin('fuse_and_dark_colors_texture', 'fuselage', 'fabric'),
-    'gear': skin('undercarriage_02', 'gear', 'strut'),
-    'gun': skin('vickers_texture_01', 'gun', 'gunmetal'),
-    'propeller': skin('prop_motor_texture', 'propeller', 'prop'),
+    # aircraft/sopwith-triplane/finishes.py has taken the struts and what was black off the fuselage's sheet, and
+    # the whole of the undercarriage's and the wires' sheets, onto the shared spruce, rubber and gun steel and
+    # plain paints of this aircraft's own.
+    'fuselage': skin('fuse_and_dark_colors_texture', 'fuselage', 'fabric', rewooded=True),
+    'gun': skin('vickers_texture_01', 'gun', 'gunmetal', rewooded=True),      # less the windscreen's padding
     'tank': skin('fuel_tank_pressure_prop_texture', 'tank', 'metal'),
     'cockpit': skin('cockpit_shell_texture', 'cockpit', 'interior'),
 }
@@ -45,13 +46,9 @@ REGIONS = [
     dict(skin='fuselage', rect=(580, 1360, 926, 1630), cls='interior'),
     dict(skin='fuselage', rect=(66, 1646, 594, 1904), cls='interior'),
     dict(skin='fuselage', rect=(674, 1784, 2024, 2016), cls='metal'),
-    # The undercarriage's tyre tread.
-    dict(skin='gear', rect=(32, 48, 2000, 1448), cls='tyre'),
     # The gun's wood and its orange swatch (the ammunition box's leather).
     dict(skin='gun', rect=(1060, 532, 1948, 988), cls='prop'),
     dict(skin='gun', rect=(32, 1020, 1040, 1600), cls='interior'),
-    # The engine's swatches beside the blade.
-    dict(skin='propeller', rect=(400, 32, 1840, 1480), cls='metal'),
     # The fuel pump's little propeller.
     dict(skin='tank', rect=(40, 20, 1952, 320), cls='prop'),
     # The cockpit's metal and brass fittings, along its top.
@@ -59,15 +56,15 @@ REGIONS = [
 ]
 
 # The wings and wires, all flat linen and paint, have no normal map, as before: one shine each.
-UNIFORM = {'dash': 0.5, 'gauges': 0.6, 'pump': 0.5, 'sight': 0.6, 'wings': 0.18, 'wires': 0.3}
+UNIFORM = {'dash': 0.5, 'gauges': 0.6, 'pump': 0.5, 'sight': 0.6, 'wings': 0.18}
 
 # The cockpit's padded roll, in leather of its own (acleather.py): it sampled the palette's copper.
 RIMS = [dict(name='cockpit', material='fuselage', box=((0.78, 0.28, -0.35), (1.40, 0.43, 0.23)))]
 
 MATERIALS = [
-    (r'wings|fuselage(-[A-Za-z0-9_-]+)?|gear|wires', dict(hardness=2.0, specularity=1.5)),     # and its liveries'
+    (r'wings|fuselage(-[A-Za-z0-9_-]+)?', dict(hardness=2.0, specularity=1.5)),     # and its liveries'
+    (r'black|white|cowl|olive|fin|covers|airscrew', {}),                       # finishes.py's own
     (r'gun|tank', dict(hardness=2.5, specularity=2.0)),
-    (r'propeller', dict(hardness=2.5, specularity=2.0)),
     (r'cockpit', dict(hardness=2.0, specularity=1.5)),
     (r'dash|gauges|pump|sight', dict(hardness=2.0, specularity=2.0)),
     (r'.*glass.*', dict(hardness=3.0, specularity=6.0)),

@@ -61,20 +61,27 @@ SIDE = {'rudder': (LEFT + 2 * (int(2.68 * SCALE) + G), ROWS[4], -3.56, 0.28)}   
 RUDDER = (int(1.10 * SCALE), int(1.02 * SCALE))
 
 RIBS = {'upper': (0.278, 0.0), 'lower': (0.278, 0.139), 'tail': (0.22, 0.0)}
-LOZ_TOP = [(36, 54, 80), (40, 74, 70), (62, 52, 76), (98, 80, 50), (42, 60, 42)]     # deep blue, blue-green, dull violet, ochre, dark green
-LOZ_UNDER = [(60, 80, 108), (68, 100, 94), (88, 76, 100), (126, 106, 72), (68, 90, 66)]
+def muted(colours, by=(0.8, 0.8, 0.8, 0.55, 0.8)):
+    """The colours with a part of their saturation taken away, the ochre most: printed dyes under a strong sun."""
+    return [tuple(round(sum(c) / 3 + k * (v - sum(c) / 3)) for v in c) for c, k in zip(colours, by)]
+
+
+# deep blue, blue-green, dull violet, ochre, dark green
+LOZ_TOP = muted([(36, 54, 80), (40, 74, 70), (62, 52, 76), (88, 74, 50), (42, 60, 42)])
+LOZ_UNDER = muted([(60, 80, 108), (68, 100, 94), (88, 76, 100), (114, 98, 70), (68, 90, 66)])
 CELL = 0.19                                      # the printed polygons' size, in metres: irregular, 15 to 25 cm
 BOLT = 1.35                                      # the width of a bolt of the fabric, which is laid with its joins
 TAPE = np.array((50, 66, 92), np.float32)                  # the tapes, in a plain mid blue
 BLACK, WHITE = np.array((26, 24, 24), np.float32), np.array((214, 212, 204), np.float32)
 CROSSES = {'upper-top': (3.30, 1.65, 0.95), 'lower-under': (2.35, 1.48, 0.80)}      # out, along, size
-RUDDER_CROSS = (-3.00, 0.80, 0.62)               # along, up, size
+RUDDER_CROSS = (-3.11, 0.80, 0.54)               # along, up, size
 
 # the hull: the fuselage's chart, its left, top and the station of its nose-less end; the silver-grey
 HULL_X0, HULL_TOP, HULL_START = G, G, -2.82
 SILVER = np.array((76, 79, 78), np.float32)
 HULL_CROSS = -0.13                               # along, on each side; the size
 HULL_CROSS_SIZE = 0.52
+DOORS = ((-2.05, 0.30, 0.16, 0.10), (0.62, 0.62, 0.20, 0.13), (1.18, 0.50, 0.18, 0.14))    # along, round from the top, long, tall
 PLAIN = (400, 700, 1.0, 0.9)                      # a patch of the hull's plain grey for flat sheet: left, top, metres across and down
 COVERS = (G, 700, 0.9)                           # the wheel covers' chart: its left, its top and its metres across
 
@@ -106,7 +113,14 @@ class Section:
             q = pts[m]
             xs.append((a + b) / 2)
             rows.append((q[:, 1].max(), q[:, 1].min(), np.abs(q[:, 2]).max()))
-        self.x, self.rows = np.array(xs), np.array(rows)
+        xs, rows = np.array(xs), np.array(rows)
+        # a station that holds only a few of the belly's vertices gives a section a few centimetres tall, and the faces
+        # there then land anywhere on the sheet (on the cross, as it happened): keep the stations as tall as their neighbours
+        tall = rows[:, 0] - rows[:, 1]
+        beside = np.maximum(np.roll(tall, 1), np.roll(tall, -1))
+        good = tall > 0.75 * beside
+        print('sections dropped at', np.round(xs[~good], 2))
+        self.x, self.rows = xs[good], rows[good]
 
     def at(self, x):
         top, bottom, half = (np.interp(x, self.x, self.rows[:, i]) for i in range(3))
@@ -277,7 +291,18 @@ def stamp(colour, gloss, centre_xy, size_m, scale, dark=BLACK, edge=WHITE):
     gloss[area] = np.where(white > 0.5, 80, gloss[area])
 
 
-def paint_wings():
+BLUE, PALE_BLUE, RED = (np.array(c, np.float32) for c in ((34, 44, 78), (120, 140, 156), (108, 24, 22)))
+# what the wings wear in each livery: the upper surfaces' dope and the under ones'
+DOPE = {'silver': (SILVER, SILVER * 0.94), 'berthold': (BLUE, PALE_BLUE)}
+ABOUT = {
+    'silver': 'A Pfalz D.III as many left the works in 1917: silver-grey all over, wings and tail too.',
+    'berthold': "Rudolf Berthold's Pfalz D.III of Jasta 18, winter 1917: the unit's red nose, to behind the seat, and "
+                'dark blue fuselage and upper surfaces. His winged sword is not painted.',
+}
+
+
+def paint_wings(silver=None):
+    """The flying surfaces in printed lozenge; or, as 'silver', in the silver-grey dope that many were delivered in."""
     cloud = noise((WH, WW), 70, 1917).astype(np.float32)
     mottle = noise((WH, WW), 14, 1918).astype(np.float32)
     weave = noise((WH, WW), 1.1, 1919).astype(np.float32)
@@ -296,13 +321,16 @@ def paint_wings():
         along = (station + (top + tall - ys - 0.5) * m).astype(np.float32)
         palette = LOZ_UNDER if name.endswith('under') else LOZ_TOP
         c, seam = lozenge(out + BOLT / 2, along, palette, len(name))      # a bolt lies straight across the middle
+        if silver:
+            c = np.empty(c.shape, np.float32)
+            c[:] = DOPE[silver][1 if name.endswith('under') else 0]
         c *= (1 + 0.015 * cloud[area] + 0.008 * mottle[area] + 0.006 * weave[area])[..., None]
         spacing, offset = RIBS[name.split('-')[0]]
         d = np.abs((np.abs(out) - offset + spacing / 2) % spacing - spacing / 2)
-        z = 0.65 * ridge(d, 0.020)
+        z = 0.3 * ridge(d, 0.020)
         tape = ridge(d, 0.022).astype(np.float32)
-        c = c * (1 - 0.5 * tape)[..., None] + TAPE * (0.5 * tape)[..., None]      # a tape over each rib
-        z += 0.25 * seam
+        c = c * (1 - (0.03 if silver else 0.10) * tape)[..., None]                               # a tape of the same cloth over each rib: a shade, no pale band
+        z += 0.0 if silver else 0.25 * seam
         colour[area], height[area] = c, z
         if name in CROSSES:
             o, a, size = CROSSES[name]
@@ -317,16 +345,18 @@ def paint_wings():
     up = (base + (top + RUDDER[1] - ys - 0.5) * m).astype(np.float32)
     c = np.array((206, 204, 194), np.float32)[None, None] * (1 + 0.015 * cloud[area] + 0.006 * mottle[area])[..., None]
     d = np.abs((up + 0.11) % 0.22 - 0.11)
-    z = 0.9 * ridge(d, 0.020)
-    c = c * (1 - 0.04 * ridge(d, 0.016))[..., None]
+    z = 0.04 * ridge(d, 0.020)                           # a rudder shows its ribs four times as strongly as a wing
     colour[area], height[area] = c, z
+    shine[area], gloss[area] = 5, 50                     # flat and matt: white cloth flashes
     cx, cy = x0 + (RUDDER_CROSS[0] - station) * SCALE, top + RUDDER[1] - (RUDDER_CROSS[1] - base) * SCALE
-    stamp(colour, gloss, (cx, cy), RUDDER_CROSS[2], SCALE, edge=WHITE)
-    shine = np.round((shine + 0.8 * cloud) / 2) * 2
-    write_material(FOLDER, M, 'wings', colour, height, np.dstack((shine,) * 3), gloss, (8.0, 1.0, 1.25))
+    stamp(colour, gloss, (cx, cy), RUDDER_CROSS[2], SCALE, edge=np.array((206, 204, 194), np.float32) / 0.88)   # no border on white
+    gloss[area] = 50
+    shine = np.round((shine + 0.4 * cloud) / 2) * 2
+    write_material(FOLDER, M, 'wings-' + silver if silver else 'wings', colour, height, np.dstack((shine,) * 3), gloss,
+                   (8.0, 1.0, 1.25))
 
 
-def paint_hull():
+def paint_hull(livery=None):
     section = None
     cloud = noise((HH, HW), 60, 1920).astype(np.float32)
     mottle = noise((HH, HW), 9, 1921).astype(np.float32)
@@ -348,11 +378,28 @@ def paint_hull():
     top = ridge(s, 0.012)
     base *= (1 + 0.03 * top)[..., None]
     z += 0.3 * top
+    # the shell is two layers of ply strips, wound aslant over a mould and covered with cloth: the strips' edges just show
+    strip = ridge(np.abs((x + s) % 0.09 - 0.045), 0.004)
+    base *= (1 - 0.012 * strip)[..., None]
+    z -= 0.04 * strip
+    # a few small inspection doors, each side: by the tailplane, under the seat and behind the engine
+    for at, down, long, tall in DOORS:
+        u, v = np.abs(x - at) - long / 2, np.abs(s - down) - tall / 2
+        edge = ridge(np.abs(np.maximum(u, v)), 0.004)
+        base *= (1 - 0.06 * edge)[..., None]
+        z -= 0.25 * edge
+        for du in (-1, 1):                                      # two turn-buttons on each
+            dot = ridge(np.hypot(x - at - du * (long / 2 - 0.02), s - down), 0.006)
+            base *= (1 - 0.10 * dot)[..., None]
+            z += 0.3 * dot
+    if livery == 'berthold':                                # red from the nose to behind the seat, blue aft
+        red = np.clip((x - 0.28) / 0.01, 0, 1)[..., None]
+        base = base / SILVER * (RED * red + BLUE * (1 - red))
     colour[rows, G // 2:HW], height[rows, G // 2:HW] = base, z
     # the wheel covers: doped fabric in the same grey
     top0, side = COVERS[1], int(COVERS[2] * HSCALE)
     plain = (slice(PLAIN[1], PLAIN[1] + int(PLAIN[3] * HSCALE)), slice(PLAIN[0], PLAIN[0] + int(PLAIN[2] * HSCALE)))
-    colour[plain] = SILVER[None, None] * 0.9 * (1 + 0.02 * cloud[plain])[..., None]
+    colour[plain] = (BLUE if livery else SILVER)[None, None] * (1 + 0.02 * cloud[plain])[..., None]
     shine[plain], gloss[plain] = 6, 60                  # matt: a corrugated plate must not flash
     covers = (slice(top0, top0 + side), slice(COVERS[0], COVERS[0] + side))
     colour[covers] = SILVER[None, None] * (1 + 0.04 * cloud[covers] + 0.02 * mottle[covers])[..., None]
@@ -366,61 +413,151 @@ def hull_crosses(colour, gloss, section):
         stamp(colour, gloss, (cx, cy), HULL_CROSS_SIZE, HSCALE)
 
 
+PLY = 0.02                              # a ply, in metres
+PROP = M + 'propeller'
+PW, PH = 2048, 512                      # the propeller's sheet: its two faces, each a strip along the blades
+PROP_LONG, PROP_WIDE = 2.72, 0.28       # a strip, in metres: tip to tip, and across the chord
+
+
+def prop_place(p, front):
+    """A point of the propeller on its sheet, in texels: along the blades, and across the chord, the face that looks
+    forward in the upper strip and the other in the lower."""
+    return (p[1] + PROP_LONG / 2) / PROP_LONG * PW, ((0 if front else 1) + (p[2] + PROP_WIDE / 2) / PROP_WIDE) * PH / 2
+
+
+def lay_propeller(obj):
+    """Lays the blades out again, along the blade: the source's coordinates smear the wood across them."""
+    faces = obj.groups.get(PROP, [])
+    obj.groups[PROP] = []
+    for face in faces:
+        q = np.array([obj.p[c[0] - 1] for c in face])
+        front = obj.facing(face)[0] >= 0
+        put(obj, PROP, face, [prop_place(v, front) for v in q], (PW, PH))
+
+
 def paint_propeller():
     """The propeller in laminated wood, walnut and ash plies in a warm brown, with a steel boss: the AEG's method, from
-    where each texel lies on the model, in the colours of a varnished airscrew in the sun."""
-    size = 2048
-    path = os.path.join(FOLDER, 'propeller.obj')
+    where each texel lies on the model. The plies lie across the shaft, so they show as contours on the twisted faces."""
     aeg.M = M
-    faces = aeg.faces_of(path, 'propeller')
+    faces = aeg.faces_of(os.path.join(FOLDER, 'propeller.obj'), 'propeller')
     if not faces:
         return
-    pos, nrm = aeg.raster(size, [uv for _, uv in faces], [p for p, _ in faces])
+    # the AEG's raster is square: lay the sheet in the bottom quarter of one, and cut it out
+    pos, nrm = aeg.raster(PW, [uv * (1, PH / PW) for _, uv in faces], [p for p, _ in faces])
+    pos, nrm = pos[PW - PH:], nrm[PW - PH:]
     X, UP, ACROSS = aeg.X, aeg.UP, aeg.ACROSS
-    flat = np.concatenate([p for p, _ in faces])[:, (UP, ACROSS)]
-    blade = np.linalg.svd(flat - flat.mean(0), full_matrices=False)[2][0]
-    along = pos[..., UP] * blade[0] + pos[..., ACROSS] * blade[1]
-    chord = pos[..., ACROSS] * blade[0] - pos[..., UP] * blade[1]
-    radius = np.hypot(pos[..., UP], pos[..., ACROSS])
+    along, chord = pos[..., UP], pos[..., ACROSS]
+    radius = np.hypot(along, chord)
     tile = 1024
     fibres, rings = noise((tile, tile), (3.0, 40), 1941), noise((tile, tile), (5.0, 120), 1942)
     figure = noise((tile, tile), (25, 90), 1943)
     at = (np.round(chord / 0.0006).astype(int) % tile, np.round(along / 0.002).astype(int) % tile)
     fibres, rings, figure = fibres[at], rings[at], figure[at]
-    tt = pos[..., X] / aeg.PLY + 0.06 * figure
+    tt = pos[..., X] / PLY + 0.06 * figure
     kk, f = np.floor(tt), tt - np.floor(tt)
     edge = np.minimum(f, 1 - f)
-    walnut, ash = np.array((96.0, 60.0, 32.0)), np.array((124.0, 82.0, 44.0))
+    walnut, ash = np.array((70.0, 42.0, 24.0)), np.array((104.0, 68.0, 36.0))
     colour = np.where((kk % 2 == 0)[..., None], walnut, ash) * (1 + 0.07 * rings + 0.03 * fibres + 0.06 * figure)[..., None]
     colour *= (1 - 0.2 * np.clip(1 - edge / 0.06, 0, 1))[..., None]
-    shine = 20 * (1 + 0.05 * figure)
-    gloss = 190 + 6 * figure
-    height = 0.05 * fibres + 0.08 * rings
+    shine = 16 * (1 + 0.05 * figure)
+    gloss = 150 + 6 * figure
+    height = 0.04 * fibres + 0.06 * rings
     plate = (radius < 0.098) & (np.abs(nrm[..., X]) > 0.7)
-    cloud = noise((size, size), 30, 1944)
+    cloud = noise((PH, PW), 30, 1944)
     colour[plate] = (np.array((46.0, 48.0, 52.0)) * (1 + 0.07 * cloud)[..., None])[plate]
-    shine[plate], gloss[plate], height[plate] = 40, 140, 0
+    shine[plate], gloss[plate], height[plate] = 24, 120, 0
     for i in range(8):
         a = (i + 0.5) * np.pi / 4
-        d = np.hypot(pos[..., UP] - 0.068 * np.cos(a), pos[..., ACROSS] - 0.068 * np.sin(a)) / 0.011
+        d = np.hypot(along - 0.068 * np.cos(a), chord - 0.068 * np.sin(a)) / 0.011
         nut = plate & (d < 1)
         colour[plate & (d >= 1) & (d < 1.4)] *= 0.55
         colour[nut] = (78.0, 77.0, 74.0)
         height[nut] = 3 * (0.4 + aeg.bump(d[nut]))
     colour[plate & (radius < 0.028)] = (28.0, 28.0, 29.0)
-    write_material(FOLDER, M, 'propeller', colour, height, np.dstack((shine,) * 3), gloss, (4.0, 1.0, 1.5))
+    write_material(FOLDER, M, 'propeller', colour, height, np.dstack((shine,) * 3), gloss, (3.0, 1.0, 1.5))
     if os.path.exists(os.path.join(FOLDER, 'propeller.png')):
         os.remove(os.path.join(FOLDER, 'propeller.png'))       # the old cut-out picture, which the new one replaces
 
 
-def paint_cowl():
-    n = 512
-    cloud = noise((n, n), 90, 1930).astype(np.float32)
-    colour = np.empty((n, n, 3), np.float32)
-    colour[:] = np.array((86, 88, 88), np.float32)
+def paint_panel():
+    """The cockpit's atlas keeps its instruments. Its flat patches are the source's: a light blue that the walls and
+    frames wear, a slate around the dials, and an orange plank. Inside, a Pfalz is varnished plywood and grey metal:
+    the blues go to a dull ply and a dark grey, the plank loses its orange, and the dials' white comes down a little.
+    Done once: an atlas with no blue left is left alone."""
+    from PIL import Image
+    path = os.path.join(FOLDER, 'panel.jpg')
+    a = np.asarray(Image.open(path).convert('RGB')).astype(np.float32)
+    r, g, b = a[..., 0], a[..., 1], a[..., 2]
+    blue = (b > r + 14) & (b >= g)
+    if blue.mean() < 0.02:
+        return
+    lum = a.mean(-1)
+    light = blue & (lum > 118)
+    out = a.copy()
+    out[blue & ~light] = (np.array((58.0, 60.0, 60.0)) / 96.0)[None] * lum[blue & ~light][:, None]      # slate: dark grey metal
+    out[light] = (np.array((122.0, 104.0, 78.0)) / 134.0)[None] * lum[light][:, None]                    # light blue: dull ply
+    wood = (r > g + 30) & (g > b + 25) & ~blue
+    out[wood] = a[wood] * np.array((0.66, 0.70, 0.80))                                                   # the plank, less orange
+    white = (lum > 215) & (np.ptp(a, -1) < 22)
+    out[white] = a[white] * 0.86                                                                         # dial faces: ivory, not stark
+    Image.fromarray(np.clip(out, 0, 255).astype(np.uint8)).save(path, quality=92)
+
+
+COWL = M + 'cowl'
+CW, CH, CROWS = 1024, 512, 384          # the cowl's sheet: its shell rolled out in the top rows, plain sheet below
+COWL_FROM, COWL_LONG, COWL_AXIS = 1.05, 2.4, 0.2
+COWL_JOINTS = (1.95, 2.62)              # the panels' joints, round the nose
+COWL_LINES = (0.0, 0.52, 1.0)           # and along it, as parts of the half turn from the top: the hinge, the side, the keel
+
+
+def lay_cowl(obj):
+    """The nose's shell on a sheet of its own, rolled out about its axis (both sides share it), so that its panels'
+    joints and their fasteners can be drawn where they are: on a repeating tile each would come again as a grid. The
+    small sheet parts take the plain strip below."""
+    faces = obj.groups.get(COWL, [])
+    out = []
+    for group in o400.components(obj, faces):
+        shell = len(group) > 200
+        for face in group:
+            uv = []
+            for v, _, n in face:
+                p = obj.p[v - 1]
+                if shell:
+                    turn = np.arctan2(abs(p[2]), p[1] - COWL_AXIS) / np.pi
+                    xy = ((p[0] - COWL_FROM) / COWL_LONG * CW, turn * CROWS)
+                else:
+                    xy = (CW * (0.1 + 0.8 * (p[0] % 0.2) / 0.2), CROWS + 24 + (CH - CROWS - 48) * (p[1] % 0.2) / 0.2)
+                uv.append((v, obj.texture((round(xy[0] / CW, 6), round(1 - xy[1] / CH, 6))), n))
+            out.append(uv)
+    obj.groups[COWL] = out
+
+
+def paint_cowl(name='cowl', paint=(86, 88, 88)):
+    cloud = noise((CH, CW), 90, 1930).astype(np.float32)
+    colour = np.empty((CH, CW, 3), np.float32)
+    colour[:] = np.array((86, 88, 88), np.float32)       # the plain strip stays bare sheet: wires and fittings wear it
+    colour[:CROWS] = np.array(paint, np.float32)
     colour *= (1 + 0.025 * cloud)[..., None]
-    write_material(FOLDER, M, 'cowl', colour, np.zeros((n, n), np.float32), np.dstack((np.full((n, n), 36.0),) * 3),
-                   np.full((n, n), 110.0), (1.0, 1.3, 1.5))
+    height = np.zeros((CH, CW), np.float32)
+    ys, xs = np.mgrid[0:CROWS, 0:CW]
+    x = COWL_FROM + (xs + 0.5) / CW * COWL_LONG
+    turn = (ys + 0.5) / CROWS
+    round_m = turn * np.pi * 0.4                                  # metres round the shell, near enough
+    groove = np.zeros((CROWS, CW), np.float32)
+    stud = np.zeros((CROWS, CW), np.float32)
+    for at in COWL_JOINTS:
+        groove = np.maximum(groove, ridge(np.abs(x - at), 0.003))
+        for side in (-0.02, 0.02):
+            stud = np.maximum(stud, ridge(np.hypot(x - at - side, (round_m + 0.06) % 0.12 - 0.06), 0.006))
+    for line in COWL_LINES:
+        d = np.abs(turn - line) * np.pi * 0.4
+        groove = np.maximum(groove, ridge(d, 0.003))
+        stud = np.maximum(stud, ridge(np.hypot((x + 0.06) % 0.12 - 0.06, d - 0.02), 0.006))
+    area = (slice(0, CROWS), slice(0, CW))
+    colour[area] *= (1 - 0.18 * groove + 0.10 * stud)[..., None]
+    height[area] = -0.5 * groove + 0.5 * stud
+    write_material(FOLDER, M, name, colour, height, np.dstack((np.full((CH, CW), 36.0),) * 3),
+                   np.full((CH, CW), 110.0), (1.0, 1.3, 1.5))
 
 
 def paint_exhaust():
@@ -431,6 +568,17 @@ def paint_exhaust():
     colour *= (1 + 0.08 * cloud)[..., None]
     write_material(FOLDER, M, 'exhaust', colour, np.zeros((n, n), np.float32), np.dstack((np.full((n, n), 10.0),) * 3),
                    np.full((n, n), 100.0), (2.0, 1.0, 1.0))
+
+
+def paint_jacket():
+    """The Mercedes' cylinders and valve gear: blue-black steel jackets, smooth and dull (the Krakow engine)."""
+    n = 256
+    cloud = noise((n, n), 40, 1936).astype(np.float32)
+    colour = np.empty((n, n, 3), np.float32)
+    colour[:] = np.array((40, 44, 52), np.float32)
+    colour *= (1 + 0.06 * cloud)[..., None]
+    write_material(FOLDER, M, 'jacket', colour, np.zeros((n, n), np.float32), np.dstack((np.full((n, n), 22.0),) * 3),
+                   np.full((n, n), 110.0), (1.5, 1.0, 1.25))
 
 
 def paint_iron():
@@ -451,17 +599,33 @@ def main():
     said = []
     for name, obj in objs.items():
         moved = lay_out(obj, name, section)
+        if name == 'propeller.obj':
+            lay_propeller(obj)
+        if name == 'pfalz-d3.obj':
+            lay_cowl(obj)
         obj.groups = {k: v for k, v in obj.groups.items() if v}
         obj.write()
         if moved:
             said.append('%d of %s' % (moved, name))
     paint_wings()
+    for livery in DOPE:
+        paint_wings(livery)
+    paint_cowl('cowl-berthold', RED)
+    c, h, s, g, cl = paint_hull('berthold')
+    write_material(FOLDER, M, 'hull-berthold', c, h, np.dstack((np.round((s + 3 * cl) / 2) * 2,) * 3), g, (1.0, 1.3, 2.25))
+    swaps = {'silver': ('wings',), 'berthold': ('wings', 'hull', 'cowl')}
+    for livery, sheets in swaps.items():
+        open(os.path.join(FOLDER, livery + '.skin'), 'w').write('# %s\n' % ABOUT[livery] + ''.join(
+            'aircraft/pfalz-d3/%s,aircraft/pfalz-d3/%s-%s\n' % (sheet, sheet, livery) for sheet in sheets))
     paint_cowl()
+    paint_panel()
     paint_propeller()
     paint_iron()
+    paint_jacket()
     paint_exhaust()
     colour, height, shine, gloss, cloud = paint_hull()
     hull_crosses(colour, gloss, section)
+    shine[colour.sum(-1) < 120] = 12                    # the cross's black is matt paint: glossed, it fades to brown in the sun
     write_material(FOLDER, M, 'hull', colour, height, np.dstack((np.round((shine + 3 * cloud) / 2) * 2,) * 3), gloss,
                    (1.0, 1.3, 2.25))
     print(('faces laid out: ' + ', '.join(said)) if said else 'the skins wear their own')

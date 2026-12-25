@@ -2,7 +2,7 @@
 	diffusemap aircraft/sopwith-pup/wings
 	roughness 2
 	hardness 1
-	specularity 2.75
+	specularity 1
 	normalmap aircraft/sopwith-pup/wings_norm
 	specularmap aircraft/sopwith-pup/wings_spec
 }

@@ -29,6 +29,8 @@ if [ "$OUT" != "$DATA" ]; then
     echo "converted into $OUT; the steps after it work on the data's own directory, so they are not run"
     exit 0
 fi
+# the nose's panels in grey paint and the forward fuselage in khaki, in the clean skin
+"$PYTHON" -I "$HERE/$NAME/paint.py"
 "$PYTHON" -I "$Q/scripts/aces/acwheels.py" "$WORK/acwheels" $NAME
 "$PYTHON" -I "$Q/scripts/aces/acround.py" $NAME
 "$PYTHON" -I "$Q/scripts/aces/acbreak.py" "$WORK/acbreak" $NAME
@@ -40,5 +42,9 @@ fi
 # the guns' black paint was flat black from the cockpit: they take the shared gun steel, and its own picture goes
 "$PYTHON" -I "$Q/scripts/aces/materials.py" --assign $NAME aircraft/$NAME/gun gunsteel
 rm -f "$OUT"/gun.jpg "$OUT"/gun.mat "$OUT"/gun_norm.jpg "$OUT"/gun_spec.png
+# the nose's cover, the tubes, the exhausts, the struts, the wires, the wheels and the airscrew take materials of
+# their own, and the shared metals and wood
+"$PYTHON" -I "$HERE/$NAME/finishes.py"
+"$PYTHON" -I "$HERE/$NAME/board.py"
 # the ambient occlusion of what ships, last: whatever writes an OBJ again drops it
 "$PYTHON" -I "$Q/scripts/aces/acocclusion.py" $NAME

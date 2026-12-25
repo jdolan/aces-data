@@ -3,4 +3,6 @@
 	roughness 0
 	hardness 2
 	specularity 2
+	normalmap aircraft/gotha-g5/rpm_norm
+	specularmap aircraft/gotha-g5/rpm_spec
 }

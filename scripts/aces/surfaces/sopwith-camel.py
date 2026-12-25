@@ -25,6 +25,8 @@ CLASSES = dict(
     alloy=dict(detail=6.0, spec=0.8, grime=0.25),
     cast=dict(detail=6.0, spec=0.5, grime=0.4),
     cord=dict(detail=6.0, spec=0.25, grime=0.3),
+    # The fuselage's linen: the source's painted mottle, raised at the shared 16, stood on the sides as stucco.
+    fabric=dict(CLASSES['fabric'], detail=5.0),
 )
 
 SKINS = {
@@ -33,7 +35,10 @@ SKINS = {
         rules=[
             (r'/(wing-upper-top|wing-upper-(centre|bottom)|aileron-(upper|lower)-[a-z]+(-[PS])?|wing-lower-centre'
              r'|wing-(top|bottom)|elevator-surface|horizontal_stabiliser_fixed)$', 'ribbed'),
-            (r'/axle-assmbly/', 'strut'),
+            # The axle's parts that the split left where they were lie on the upper centre section's texels: as
+            # `strut` they were darkened there as wood, in the hard-edged shape of an axle. The split's
+            # rectangle is `strut` by its own word.
+            (r'/axle-assmbly/', 'ribbed'),
         ],
         # The paint shows the wings' and tailplane's ribs as lines, 0.26 m apart on the wings and 0.24 m
         # on the tailplane, measured in the paint: the tapes are laid on them, as an even comb. The
@@ -54,10 +59,8 @@ SKINS = {
             (r'.', 'fabric'),
         ],
         ribs=[dict(TAPE, name='fin and rudder', objects=r'/(rudder-surface|tail)$', span='y', spacing=0.18,
-                   offset=0.0, strength=TAPE['strength'] / 2)],
+                   offset=0.0, strength=TAPE['strength'] / 4)],      # upright in the sun, a rib reads four times a wing's
     ),
-    'camel_side_brown': dict(source='Liveries/camel_side_brown.png', material='aircraft/sopwith-camel/camel_side_brown',
-                             rules=[(r'.', 'fabric')]),
 }
 
 
@@ -96,7 +99,8 @@ UNIFORM = {'asi': 0.6, 'asi_adada9': 0.6, 'asi_ffffc7': 0.6, 'camel-psi': 0.6, '
            'thread': 0.3, 'thread_a6a5a3': 0.3, 'palette': 0.5}
 
 MATERIALS = [
-    (r'(camel_plan|camel_side|camel_side_brown)(-[A-Za-z0-9_-]+)?', dict(hardness=2.0, specularity=1.5)),     # and their liveries'
+    (r'(camel_plan|camel_side)(-[A-Za-z0-9_-]+)?', dict(hardness=2.0, specularity=1.5)),     # and their liveries'
+    (r'propeller|disc', {}),                                                        # finishes.py's, with their own maps
     (r'wood1(_[0-9a-f]{6})?', dict(hardness=2.5, specularity=2.0, normalmap='wood1', specularmap='wood1')),
     (r'leather|horsehair_5f4026', dict(hardness=1.5, specularity=1.5)),
     (r'wicker-small_a97617|woundstring', dict(hardness=1.5, specularity=1.5)),

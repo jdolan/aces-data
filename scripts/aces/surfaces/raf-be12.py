@@ -15,33 +15,50 @@ ROUGHNESS = 2
 SOURCE = '~/Coding/aces-sources/raf-be12/dl/Models'
 UP = os.path.join(os.environ.get('ACES_SOURCES', '~/Coding/aces-sources'), 'raf-be12', 'up')
 FILES = [('rafbe12.ac', 'rafbe12')]
-DROPS = [r'^rafbe12/propdisk$']
+# Of the airframe, only the fabric still wears the skins: aircraft/raf-be12/finishes.py moved the struts, the wires,
+# the engine and its fairings, the undercarriage, the wheels, the skids and the propeller to materials of their own,
+# and the nose's metal panels, which are faces of the fuselage, with them (so `rewooded`: the skins' texels that
+# nothing samples any more are no fault).
+DROPS = [r'^rafbe12/(propdisk|propeller|prophub|propbol|upelev-cables|lowelev-cables|Rrudd-cable|Lrudd-cable|ruddhorn'
+         r'|elevhorns|tailskid|tailstrut|LG-struts|LGspreader|hisso|axle|auxtank-fuelline|aux-tank|rightwheel'
+         r'|leftwheel|carbfairing|coverfairings|LewisStand|windshieldframe|rightwingskid|LG-rigg|L-landingrigg'
+         r'|R-landingrigg|flightcables|cabanes|WingStrut\d)$']
+# The wings' skin with the fin in the wings' khaki, and the cockpit's with browner wood (aircraft/raf-be12/paint.py).
+PAINT = os.path.join(os.environ.get('ACES_OUT', os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..',
+                                                             '..', 'build', 'aircraft')), 'raf-be12.paint')
+
+# The source's own relief on the linen is its painted mottle and its painted rib lines, which the engine drew as
+# stucco on the fuselage's sides and as corduroy on the wings: nearly none of it is kept. The weave stays.
+CLASSES = dict(CLASSES, fabric=dict(CLASSES['fabric'], detail=1.5), ribbed=dict(CLASSES['ribbed'], detail=1.5))
 
 SKINS = {
     'be12_fuse': dict(
-        source='be12_fuse.png', material='aircraft/raf-be12/be12_fuse', diffuse=UP + '/be12_fuse.png',
-        rules=[
-            (r'/(leftwheel|rightwheel)$', 'tyre'),
-            (r'/propeller$', 'prop'),
-            (r'/(hisso|prophub|propbol|axle|carbfairing|coverfairings|aux-tank)$', 'metal'),
-            (r'/(LG-struts|LGspreader|tailskid|tailstrut|LewisStand|auxtank-fuelline|windshieldframe)$', 'strut'),
-            (r'/(upelev-cables|lowelev-cables|Rrudd-cable|Lrudd-cable|ruddhorn|elevhorns)$', 'strut'),
-            (r'.', 'fabric'),
-        ],
+        source='be12_fuse.png', material='aircraft/raf-be12/be12_fuse', diffuse=PAINT + '/be12_fuse.png',
+        rewooded=True,
+        rules=[(r'.', 'fabric')],
     ),
     'be12_wings': dict(
-        source='be12_wings.png', material='aircraft/raf-be12/be12_wings', diffuse=UP + '/be12_wings.png',
-        rules=[
-            (r'/(WingStrut\d|cabanes|LG-rigg|L-landingrigg|R-landingrigg|flightcables|rightwingskid)$', 'strut'),
-            (r'.', 'ribbed'),
+        source='be12_wings.png', material='aircraft/raf-be12/be12_wings', diffuse=PAINT + '/be12_wings.png',
+        rewooded=True,
+        rules=[(r'.', 'ribbed')],
+        # The ribs: smooth ridges, one a rib, a third of a metre apart as the source paints them, from the panels'
+        # roots at 0.32 m. The photographs (~/Coding/aces-sources/photos/raf-be12: the B.E.2e replicas A2943 and
+        # A2767 in flight, the Norwegian B.E.2e, the R.E.8 F3556 from below) show single faint rib lines and smooth
+        # fabric between, above and below: the fleet's limit of 30 degrees stays. The fin and rudder take none: an
+        # upright surface shows a ridge four times as strongly, and the photographs' fins are smooth.
+        ribs=[
+            ridge(ROUGHNESS, name='wings', objects=r'/([LR]-(up|low)(wing|aileron)|Upcenterwing)$', span='z',
+                  mirror=True, spacing=0.33, offset=0.32),
+            ridge(ROUGHNESS, name='tailplane and elevators', objects=r'/(left|right)(stab|elevator)$', span='z',
+                  mirror=True, spacing=0.33, offset=0.0),
         ],
     ),
     'cockpit_1': dict(
-        source='cockpit_1.png', material='aircraft/raf-be12/cockpit_1', diffuse=UP + '/cockpit_1.png',
+        source='cockpit_1.png', material='aircraft/raf-be12/cockpit_1', diffuse=PAINT + '/cockpit_1.png',
         rules=[(r'.', 'interior')],
     ),
     'cockpit_2': dict(
-        source='cockpit_2.png', material='aircraft/raf-be12/cockpit_2', diffuse=UP + '/cockpit_2.png',
+        source='cockpit_2.png', material='aircraft/raf-be12/cockpit_2', diffuse=PAINT + '/cockpit_2.png',
         rules=[
             (r'/(rudderbar|joystick|joysticktube|handpump)$', 'fittings'),
             (r'.', 'interior'),
@@ -77,15 +94,17 @@ UNIFORM = dict({k: 0.6 for k in ('instruments', 'alt', 'asi', 'tach', 'compass',
 # 0.093 to 0.424 m up and 0.32 m to each side.
 RIMS = [dict(name='cockpit', material='be12_fuse', box=((0.65, 0.07, -0.34), (1.51, 0.44, 0.34)))]
 
+# The glasses, the dials, the sight and the Vickers' palette are flat, as they ship: roughness 0, which a rebuild
+# would else raise to the skins'.
 MATERIALS = [
-    (r'.*glass.*', dict(hardness=3.0, specularity=6.0)),
+    (r'.*glass.*', dict(hardness=3.0, specularity=6.0, roughness=0.0)),
     (r'(be12_fuse|be12_wings)(-[A-Za-z0-9_-]+)?', dict(hardness=2.0, specularity=1.5)),
     (r'cockpit_1|cockpit_2', dict(hardness=2.0, specularity=1.5)),
     (r'lewis3', dict(hardness=3.0, specularity=2.5)),
-    (r'instruments|alt|asi|tach|compass|compassdisc', dict(hardness=2.0, specularity=2.0)),
+    (r'instruments|alt|asi|tach|compass|compassdisc', dict(hardness=2.0, specularity=2.0, roughness=0.0)),
     # the small fittings' textures: the magneto's and the sight's ring
-    (r'ringsight', dict(hardness=1.0, specularity=2.0)),            # black (acringsight.py)
-    (r'earlyblimp', dict(hardness=2.5, specularity=2.0)),
+    (r'ringsight', dict(hardness=1.0, specularity=2.0, roughness=0.0)),            # black (acringsight.py)
+    (r'earlyblimp', dict(hardness=2.5, specularity=2.0, roughness=0.0)),
     # the Vickers', as the S.E.5a's are
     (r'wood1(_[0-9a-f]{6})?', dict(hardness=2.5, specularity=2.0, normalmap='wood1', specularmap='wood1')),
     (r'brushed_alloy(_[0-9a-f]{6})?', dict(hardness=4.0, specularity=3.0, normalmap='brushed_alloy',
@@ -94,6 +113,8 @@ MATERIALS = [
                                             specularmap='brushed_brass2')),
     (r'bolt-m8(_[0-9a-f]{6})?', dict(hardness=3.0, specularity=2.0, normalmap='bolt-m8', specularmap='bolt-m8')),
     (r'rivet_888888', dict(hardness=3.0, specularity=2.0)),
-    (r'palette', dict(hardness=3.0, specularity=2.0)),
+    (r'palette', dict(hardness=3.0, specularity=2.0, roughness=0.0)),
     COAMING,
+    # aircraft/raf-be12/finishes.py's own, which it writes whole: left as they are
+    (r'cowl|panels|exhaust|cover|propeller', {}),
 ]

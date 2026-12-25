@@ -18,7 +18,7 @@ BELLY = (4, 629, 500, 749)                                                 # the
 WHEEL = (1923, 386, 99)                                                    # a wheel cover's disc: centre and radius
 # The rudder's two panels: the white band's texels, and where its lettering was (N, 131, 110, 63).
 PANELS = [dict(white=(1856, 1937), blue=(1755, 1851, 1300, 1565), y=0), dict(white=(1842, 1923), blue=(1940, 2035, 1570, 1840), y=270)]
-FRENCH_BLUE_PANELS = [(1755, 1300, 1851, 1565), (1940, 1570, 2035, 1840)]
+FRENCH_BLUE_PANELS = [(1755, 1300, 1855, 1565), (1925, 1570, 2035, 1840)]              # up to the white band's edge
 
 
 def boxes(*rects):
@@ -64,6 +64,11 @@ def linen():
 
 
 ABOUT, LIVERIES = {}, {}
+
+# The default's own lettering, which aircraft/nieuport-11/mend_skin.py paints out of the clean skin so that no other
+# livery shows its ghost: N 131, and the weights beneath.
+DEFAULT = {'texture': rudder_text([('N', 1318, 1362), ('131', 1366, 1416), ('110', 1478, 1502), ('63', 1531, 1555)],
+                                  bold=True)}
 
 # <<navarre>>
 BAND = [(-0.95, -0.65, RED), (-0.65, -0.35, WHITE), (-0.35, -0.05, BLUE)]

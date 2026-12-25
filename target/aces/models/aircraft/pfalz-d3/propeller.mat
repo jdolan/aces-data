@@ -1,6 +1,6 @@
 {
 	diffusemap aircraft/pfalz-d3/propeller
-	roughness 4
+	roughness 3
 	hardness 1
 	specularity 1.5
 }

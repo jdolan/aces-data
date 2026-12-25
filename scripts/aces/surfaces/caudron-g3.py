@@ -30,7 +30,9 @@ DROPS = [r'^g3/(propblur|propdisc|freins|aileH|aileB)$', r'^rhone/moteurlow$', r
 
 SKINS = {
     'texture': dict(
-        source='texture.png', material='aircraft/caudron-g3/texture', diffuse=SOURCE + '/texture.png',
+        source='texture.png', material='aircraft/caudron-g3/texture', 
+        # the source's skin taken to 4096 (aircraft/upscale4096.py, remacri-4x), for the ribs and the stripes' edges
+        diffuse='~/Coding/aces-sources/caudron-g3-up/texture.png',
         # struts.py and finishes.py have moved its struts and cowls onto the shared spruce and an aluminium of their own
         rewooded=True,
         rules=[
@@ -74,5 +76,5 @@ MATERIALS = [
     COAMING,
     # the bulkhead's pine and its dials (bulkhead.py) and the cowls' aluminium (finishes.py), whose .mat
     # files are their own scripts'
-    (r'bulkhead|board_.*|cowl|propeller', {}),
+    (r'bulkhead|board_.*|cowl|propeller|cover', {}),
 ]

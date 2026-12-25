@@ -34,25 +34,24 @@
    "leather": 1.0
   },
   "default": {
-   "gloss_median": 20.3,
+   "gloss_median": 20.2,
    "spec_mean": 0.141
   },
   "specularity": 1.25
  },
  "texture": {
   "classes": {
-   "blued": 0.0087,
-   "lacquer": 0.0039,
-   "linen": 0.5974,
-   "paint": 0.0203,
-   "rubber": 0.0034,
-   "steel": 0.0071,
-   "wood": 0.053
+   "linen": 0.5637,
+   "steel": 0.0036
   },
   "default": {
-   "gloss_median": 13.5,
-   "spec_mean": 0.107
+   "gloss_median": 14.4,
+   "spec_mean": 0.103
   },
-  "specularity": 3.25
+  "hawker": {
+   "gloss_median": 14.4,
+   "spec_mean": 0.103
+  },
+  "specularity": 3.0
  }
 }

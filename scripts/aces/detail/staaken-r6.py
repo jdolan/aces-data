@@ -6,8 +6,10 @@ from shared import from_surfaces, places
 
 AIRCRAFT = 'staaken-r6'
 
-globals().update(places(AIRCRAFT))
-PATCHES = 6
+# little oil about the engines, and less grime: on the nacelles' black paint they read as rust
+globals().update(places(AIRCRAFT, oil=0.3))
+GRIME = 0.6
+PATCHES = 3
 
 
 def plain(cls):
@@ -15,10 +17,13 @@ def plain(cls):
 
 
 SKINS = {
-    'wings': dict(classes=from_surfaces(), wear=0.45, scratches=0.35),
-    'fuselage': dict(classes=from_surfaces(metal='paint')),
+    # little wear and few scratches: over 330 square metres they read as rain on the dark underside
+    'wings': dict(classes=from_surfaces(), wear=0.2, scratches=0.1),
+    # no chips: bare metal through the nacelles' black paint, and through the struts', reads as white flecks
+    'fuselage': dict(classes=from_surfaces(metal='paint'), wear=0.0, scratches=0.0),
     'tail': dict(classes=from_surfaces()),
-    'fittings': dict(classes=from_surfaces(strut='paint')),
+    # the cabin's lining is the back of the fabric, on a few texels a metre: plain cloth, as wood's grain there is swirls
+    'fittings': dict(classes=from_surfaces(('linen', dict(surf='interior')), strut='paint'), wear=0.0, scratches=0.0),
     'propeller': dict(classes=from_surfaces()),
     'dials': dict(classes=['gauge'], positional=False),
     'parabellum': dict(classes=from_surfaces()),

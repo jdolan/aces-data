@@ -10,10 +10,25 @@
    "roughness": 2.0,
    "specularity": 2.0
   },
+  "cowl": {
+   "hardness": 1.75,
+   "roughness": 0.5,
+   "specularity": 2.0
+  },
+  "deck": {
+   "hardness": 1.25,
+   "roughness": 0.75,
+   "specularity": 2.5
+  },
   "dials": {
    "hardness": 2.5,
    "roughness": 2.0,
    "specularity": 3.0
+  },
+  "disc": {
+   "hardness": 1.0,
+   "roughness": 1.0,
+   "specularity": 1.25
   },
   "fittings": {
    "hardness": 2.0,
@@ -33,6 +48,11 @@
   "iron": {
    "hardness": 2.0,
    "roughness": 2.0,
+   "specularity": 2.0
+  },
+  "jacket": {
+   "hardness": 1.5,
+   "roughness": 1.0,
    "specularity": 2.0
   },
   "propeller": {
@@ -117,16 +137,16 @@
   "fuselage": {
    "classes": {
     "fabric": {
-     "spec_mean": 0.179,
+     "spec_mean": 0.18,
      "texels": 1219334,
-     "tilt_mean": 1.19,
-     "tilt_p95": 2.77
+     "tilt_mean": 0.84,
+     "tilt_p95": 1.69
     },
     "metal": {
      "spec_mean": 0.551,
      "texels": 618752,
-     "tilt_mean": 0.2,
-     "tilt_p95": 0.53
+     "tilt_mean": 0.22,
+     "tilt_p95": 0.6
     }
    },
    "source": "fuselage.jpg"
@@ -167,10 +187,10 @@
   "tail": {
    "classes": {
     "ribbed": {
-     "spec_mean": 0.176,
+     "spec_mean": 0.174,
      "texels": 664776,
-     "tilt_mean": 7.94,
-     "tilt_p95": 27.47
+     "tilt_mean": 2.96,
+     "tilt_p95": 9.73
     }
    },
    "source": "tail.jpg"
@@ -180,8 +200,8 @@
     "ribbed": {
      "spec_mean": 0.179,
      "texels": 2070969,
-     "tilt_mean": 9.18,
-     "tilt_p95": 27.43
+     "tilt_mean": 3.33,
+     "tilt_p95": 9.8
     }
    },
    "source": "wings.jpg"

@@ -1,0 +1,8 @@
+{
+	diffusemap aircraft/breguet-14/strut
+	roughness 1
+	hardness 1.5
+	specularity 2
+	normalmap aircraft/breguet-14/strut_norm
+	specularmap aircraft/breguet-14/strut_spec
+}

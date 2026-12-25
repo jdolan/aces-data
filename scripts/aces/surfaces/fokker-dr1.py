@@ -1,5 +1,5 @@
 """The Fokker Dr.I: what each of its parts is made of, and how each looks. See acsurfaces.py."""
-from common import ridge
+from common import ridge, COAMING
 
 AIRCRAFT = 'fokker-dr1'
 
@@ -23,8 +23,10 @@ DROPS = [r'^propulsion/(propeller_disk|engine_disk)$']
 # per unit height), spec: the specular map's base, varied by grime by up to `grime`.
 CLASSES = {
     'ribbed': dict(colour=(230, 60, 60), about='doped linen over ribs: wings, ailerons, axle wing, '
-                   'tailplane, elevator, rudder; strong ribs', detail=12.0, weave=0.025, tint_weave=0.02,
+                   'tailplane, elevator, rudder; the source paint\'s own mottle raised as relief read as stucco, so little of it', detail=1.5, weave=0.025, tint_weave=0.02,
                    spec=0.18, grime=0.5),
+    # the rudder's island is small, and the weave lay on it a centimetre coarse
+    'rudder': dict(colour=(230, 120, 120), about='doped linen over the rudder; no weave', detail=1.5, spec=0.18, grime=0.5),
     'metal': dict(colour=(60, 140, 255), about='sheet metal: cowling, engine cover, skid plate, wing '
                   'mount, wheel covers; nearly flat, bright', detail=2.0, spec=0.55, grime=0.3),
     'strut': dict(colour=(60, 220, 220), about='painted struts, wooden and steel, which share texels; '
@@ -51,7 +53,8 @@ SKINS = {
         rules=[
             (r'/(twing|mwing|lwing|gwing)_(top|bottom)$', 'ribbed'),
             (r'/[lr]aileron_(top|bottom)$', 'ribbed'),
-            (r'/(hstab|rudder|left_elevator|right_elevator)$', 'ribbed'),
+            (r'/rudder$', 'rudder'),
+            (r'/(hstab|left_elevator|right_elevator)$', 'ribbed'),
             (r'/fuselage/hull$', 'fabric'),
             (r'/metal/(cowling(#\d+)?|engine_cover|engine_skitplate|wing_mount)$', 'metal'),
             (r'/disk_[lr][io]$', 'metal'),
@@ -88,8 +91,15 @@ UNIFORM = {'palette': 0.5, 'benzin': 0.6, 'spring': 0.7, 'dr1trans': 0.18}
 
 # Each .mat, by the first pattern its name matches: hardness and specularity, and the untinted
 # texture whose maps a tinted one shares.
+# The cockpit's padded rim, which wore the seat's red-brown leather and read pink in the sun: acleather.py gives it
+# the dark brown grain that the other aircraft's rims have.
+RIMS = [dict(name='cockpit', material='leather', box=((0.50, 0.40, -0.37), (1.20, 0.66, 0.37)))]
+
 MATERIALS = [
-    (r'dr1(-[A-Za-z0-9_-]+)?|dr1trans', dict(hardness=2.0, specularity=1.5)),     # and its liveries'
+    COAMING,
+    # the wings' crosses: black that the sun greyed at the skin's hardness
+    (r'dr1trans', dict(roughness=0.0, hardness=0.5, specularity=1.0)),
+    (r'dr1(-[A-Za-z0-9_-]+)?', dict(hardness=2.0, specularity=1.5)),     # and its liveries'
     (r'leather', dict(hardness=1.5, specularity=1.5)),
     (r'wood1_808080', dict(hardness=2.0, specularity=1.5, normalmap='wood1', specularmap='wood1')),
     (r'wood1(_[0-9a-f]{6})?', dict(hardness=2.5, specularity=2.0, normalmap='wood1',
@@ -97,10 +107,10 @@ MATERIALS = [
     (r'brushed_alloy(_[0-9a-f]{6})?', dict(hardness=4.0, specularity=3.0, normalmap='brushed_alloy',
                                            specularmap='brushed_alloy')),
     (r'cylinder', dict(hardness=3.0, specularity=2.0)),
-    (r'dirtmap_1a1511', dict(hardness=0.6, specularity=0.5, specularmap='dirtmap')),     # tyres
-    (r'dirtmap_(0f131d|262e2b)', dict(hardness=2.0, specularity=1.5, specularmap='dirtmap')),  # guns
-    (r'dirtmap(_[0-9a-f]{6})?', dict(hardness=2.5, specularity=2.0, specularmap='dirtmap')),
-    (r'palette', dict(hardness=3.0, specularity=2.0)),
-    (r'benzin', dict(hardness=2.0, specularity=2.0)),
-    (r'spring', dict(hardness=4.0, specularity=3.0)),
+    # as saved from the viewer: a rebuild must not move them
+    (r'dirtmap_[0-9a-f]{6}', dict(roughness=0.0, hardness=1.0, specularity=2.25, specularmap='dirtmap')),
+    (r'dirtmap', dict(roughness=1.0, hardness=1.0, specularity=2.25, specularmap='dirtmap')),
+    (r'palette', dict(roughness=0.0, hardness=3.0, specularity=2.0)),
+    (r'benzin', dict(roughness=1.0, hardness=2.0, specularity=2.0)),
+    (r'spring', dict(roughness=0.0, hardness=4.0, specularity=3.0)),
 ]

@@ -1,6 +1,11 @@
-"""The SPAD XIII's liveries: see aclivery.py. The default is an American one of the 94th Aero
-Squadron: the French factory's camouflage, American roundels and rudder stripes, the hat in the ring
-and the number 1."""
+"""The SPAD XIII's liveries: see aclivery.py. The default is a plain French machine as the factory sent it: the
+five-colour camouflage, French cockades and rudder stripes, no squadron's emblem and no number.
+
+Its clean skin is the bare airframe (aircraft/spad-s13/plain.py): the package's skin, one machine of the 94th Aero
+Squadron, with that machine's markings painted out, so that no livery shows them through its paint. The 94th's
+machine is the livery `rickenbacker`, which takes its rudder, its nose ring, its wheel covers' star, its wing's 1 and
+stripe back from the package's own skin."""
+import os
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 import marks, emblems
@@ -17,6 +22,11 @@ ROUNDELS = [(254, 216, 200), (1782, 218, 200), (253, 1138, 210), (1785, 1138, 21
 
 def in_roundels(X, Y):
     return np.any([(X - x) ** 2 + (Y - y) ** 2 < r * r for x, y, r in ROUNDELS], axis=0)
+
+
+def in_centres(X, Y):
+    # A roundel's middle disc alone, a third of its radius: the white of an American one, the blue of a French.
+    return np.any([(X - x) ** 2 + (Y - y) ** 2 < (0.35 * r) ** 2 for x, y, r in ROUNDELS], axis=0)
 
 
 def boxes(*rects):
@@ -96,6 +106,31 @@ def french_rudder(P, N):
     return colour, cover
 
 
+UP = os.path.expanduser(os.path.join(os.environ.get('ACES_SOURCES', '~/Coding/aces-sources'), 'spad13/up'))
+PACKAGE = {'fuso': os.path.join(UP, 'FUSO_ultrasharp-4x.png'), 'ali': os.path.join(UP, 'ALI_ultrasharp-4x.png')}
+
+# Texels of fuso.jpg and ali.jpg, at 2048 px, as plain.py has them: the rudder's two sides, the wheel covers' star and
+# the nose ring; the upper wing's 1 and the 94th's stripe.
+RUDDERS = [(0, 0, 327, 556), (0, 584, 327, 1150)]
+STAR = (1150, 1170, 1440, 1470)
+RING = (231, 1150, 312, 1910)
+ONE = (1232, 22, 1388, 400)
+# The bare skin's roundels are American: red, blue, white at the middle. A French cockade's blue ring is white, and
+# its middle blue. The middle alone is made blue, or the pale underside about a roundel would take a blue rim.
+FRENCH_ROUNDELS = [dict(op='recolour', **{'from': BLUE}, to=WHITE, texels=in_roundels),
+                   dict(op='recolour', **{'from': WHITE}, to=BLUE, texels=in_centres)]
+# An American machine's wings are the bare skin's own: a step that changes nothing gives it a wing skin of its own,
+# where it would else wear the default's French one.
+AMERICAN_WINGS = [dict(op='image', image=os.path.join(UP, 'ALI_bare_ultrasharp-4x.png'), texels=in_roundels)]
+# What an American machine keeps of the package's skin: the rudder, red at the hinge, with its serial, and the star
+# on the wheel covers.
+AMERICAN = [dict(op='image', image=PACKAGE['fuso'], texels=boxes(*RUDDERS, STAR))]
+
+DEFAULT = {
+    'ali': FRENCH_ROUNDELS,
+    'fuso': [dict(op='draw', draw=french_rudder)],
+}
+
 ABOUT = {
     'guynemer': "Georges Guynemer's SPAD XIII n.2, S.504, of SPA 3, the Storks, 1917: French roundels and "
                 "rudder, the stork, the number 2; the camouflage the default's.",
@@ -103,32 +138,10 @@ ABOUT = {
 
 LIVERIES = {
     'guynemer': {
-        'ali': [
-            # French roundels: the American ones' blue and white swapped.
-            dict(op='recolour', **{'from': BLUE}, to=WHITE, texels=in_roundels),
-            dict(op='recolour', **{'from': WHITE}, to=BLUE, texels=in_roundels),
-            dict(op='erase', texels=boxes((1240, 30, 1380, 392))),
-            dict(op='erase', texels=stripe, soften=15),
-        ],
-        'fuso': [
-            # The hat in the ring, the 1s, and the American star on the wheel covers.
-            dict(op='erase', texels=boxes((1230, 170, 1345, 350), (1445, 165, 1522, 333),
-                                          (1000, 675, 1120, 860), (856, 675, 930, 843), (1150, 1170, 1440, 1470)),
-                 soften=15),
-            dict(op='draw', draw=guynemer_marks),
-            dict(op='draw', draw=french_rudder),
-        ],
+        'ali': FRENCH_ROUNDELS,
+        'fuso': [dict(op='draw', draw=guynemer_marks), dict(op='draw', draw=french_rudder)],
     },
 }
-
-
-# The default's hat in the ring and its 1, on both sides of the fuselage (texels of fuso.jpg: the left side's, then
-# the right's), the star on the wheel covers, and the 94th's 1 and stripe on the upper wing.
-OLD_MARKS = [(1226, 164, 1378, 352), (1442, 162, 1525, 336), (996, 672, 1150, 862), (852, 672, 934, 846)]
-STAR = (1150, 1170, 1440, 1470)
-WING_STRIPE = [dict(op='erase', texels=boxes((1240, 30, 1380, 392))), dict(op='erase', texels=stripe, soften=15)]
-FRENCH_ROUNDELS = [dict(op='recolour', **{'from': BLUE}, to=WHITE, texels=in_roundels),
-                   dict(op='recolour', **{'from': WHITE}, to=BLUE, texels=in_roundels)]
 
 # <<rickenbacker>>
 HAT = emblems.hat_in_ring()
@@ -141,9 +154,10 @@ def rickenbacker_marks(P, N):
 
 
 ABOUT['rickenbacker'] = ("Eddie Rickenbacker's SPAD XIII S4523 of the 94th Aero Squadron, 1918: the hat in the ring, "
-                         "the 1, American roundels and rudder.")
+                         "the 1, the squadron's stripe, a red nose ring, American roundels and rudder.")
 LIVERIES['rickenbacker'] = {
-    'fuso': [dict(op='inpaint', texels=boxes(*OLD_MARKS)),
+    'ali': [dict(op='image', image=PACKAGE['ali'], texels=lambda X, Y: boxes(ONE)(X, Y) | (stripe(X, Y) & (Y < 418)))],
+    'fuso': [dict(op='image', image=PACKAGE['fuso'], texels=boxes(*RUDDERS, STAR, RING)),
              dict(op='draw', draw=rickenbacker_marks)],
 }
 # <</rickenbacker>>
@@ -161,9 +175,8 @@ def luke_marks(P, N):
 ABOUT['luke'] = ("Frank Luke's SPAD XIII of the 27th Aero Squadron, 1918: the squadron's eagle and the number 26, "
                  "American roundels and rudder.")
 LIVERIES['luke'] = {
-    'ali': WING_STRIPE,
-    'fuso': [dict(op='inpaint', texels=boxes(*OLD_MARKS)),
-             dict(op='draw', draw=luke_marks)],
+    'ali': AMERICAN_WINGS,
+    'fuso': AMERICAN + [dict(op='draw', draw=luke_marks)],
 }
 # <</luke>>
 
@@ -178,9 +191,7 @@ def fonck_marks(P, N):
 
 ABOUT['fonck'] = "Rene Fonck's SPAD XIII of SPA 103, the Storks, 1918: French roundels and rudder, SPA 103's stork."
 LIVERIES['fonck'] = {
-    'ali': FRENCH_ROUNDELS + WING_STRIPE,
-    'fuso': [dict(op='inpaint', texels=boxes(*OLD_MARKS, STAR)),
-             dict(op='draw', draw=fonck_marks),
-             dict(op='draw', draw=french_rudder)],
+    'ali': FRENCH_ROUNDELS,
+    'fuso': [dict(op='draw', draw=fonck_marks), dict(op='draw', draw=french_rudder)],
 }
 # <</fonck>>

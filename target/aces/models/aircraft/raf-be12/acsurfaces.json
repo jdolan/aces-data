@@ -111,7 +111,7 @@
    "specularity": 2.0
   },
   "ringsight": {
-   "hardness": 2.5,
+   "hardness": 1.0,
    "roughness": 0.0,
    "specularity": 2.0
   },
@@ -135,38 +135,14 @@
   "be12_fuse": {
    "classes": {
     "fabric": {
-     "spec_mean": 0.177,
-     "texels": 3427748,
-     "tilt_mean": 4.81,
-     "tilt_p95": 13.85
-    },
-    "metal": {
-     "spec_mean": 0.548,
-     "texels": 108036,
-     "tilt_mean": 0.43,
-     "tilt_p95": 1.28
-    },
-    "prop": {
-     "spec_mean": 0.44,
-     "texels": 75769,
-     "tilt_mean": 2.38,
-     "tilt_p95": 6.4
-    },
-    "strut": {
-     "spec_mean": 0.301,
-     "texels": 59169,
-     "tilt_mean": 0.41,
-     "tilt_p95": 0.99
-    },
-    "tyre": {
-     "spec_mean": 0.094,
-     "texels": 77870,
-     "tilt_mean": 0.0,
-     "tilt_p95": 0.0
+     "spec_mean": 0.176,
+     "texels": 3748592,
+     "tilt_mean": 0.97,
+     "tilt_p95": 1.98
     }
    },
    "diffuse": {
-    "source": "~/Coding/aces-sources/raf-be12/up/be12_fuse.png",
+    "source": "/Users/jdolan/Coding/polish-raf-be12/scripts/aces/surfaces/../../../build/aircraft/raf-be12.paint/be12_fuse.png",
     "tint_spread": 0.0199
    },
    "source": "be12_fuse.png"
@@ -176,19 +152,13 @@
     "ribbed": {
      "spec_mean": 0.177,
      "texels": 2851870,
-     "tilt_mean": 5.64,
-     "tilt_p95": 13.25
-    },
-    "strut": {
-     "spec_mean": 0.298,
-     "texels": 182966,
-     "tilt_mean": 0.44,
-     "tilt_p95": 1.02
+     "tilt_mean": 4.93,
+     "tilt_p95": 15.69
     }
    },
    "diffuse": {
-    "source": "~/Coding/aces-sources/raf-be12/up/be12_wings.png",
-    "tint_spread": 0.0203
+    "source": "/Users/jdolan/Coding/polish-raf-be12/scripts/aces/surfaces/../../../build/aircraft/raf-be12.paint/be12_wings.png",
+    "tint_spread": 0.0198
    },
    "source": "be12_wings.png"
   },
@@ -202,7 +172,7 @@
     }
    },
    "diffuse": {
-    "source": "~/Coding/aces-sources/raf-be12/up/cockpit_1.png",
+    "source": "/Users/jdolan/Coding/polish-raf-be12/scripts/aces/surfaces/../../../build/aircraft/raf-be12.paint/cockpit_1.png",
     "tint_spread": 0.0
    },
    "source": "cockpit_1.png"
@@ -223,7 +193,7 @@
     }
    },
    "diffuse": {
-    "source": "~/Coding/aces-sources/raf-be12/up/cockpit_2.png",
+    "source": "/Users/jdolan/Coding/polish-raf-be12/scripts/aces/surfaces/../../../build/aircraft/raf-be12.paint/cockpit_2.png",
     "tint_spread": 0.0
    },
    "source": "cockpit_2.png"
