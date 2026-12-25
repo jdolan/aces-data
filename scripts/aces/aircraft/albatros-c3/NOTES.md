@@ -37,8 +37,8 @@
   moved (2 -> 3.25, written by `varnish.py`); all else as Jay saved it. `aircraft.json` untouched.
 - **Outside the repository:** `~/Coding/aces-sources/albatros-c3/up/` (upscaled sheets `albatros_ciii_F.png`,
   `albatros_ciii_w.png`, `ciii1359-16F.png`, `ciii1359-16W.png`; derived there by nose.py `*-nose.png` and by clean.py
-  `*-clean.png`, which the surfaces and liveries recipes read); `~/Coding/aces-sources/tools/pictures/heavy.sh`,
-  `shot.sh`; photographs and `sources.md` in `~/Coding/aces-sources/photos/albatros-c3/` (to look at only); pictures of
+  `*-clean.png`, which the surfaces and liveries recipes read);
+  photographs and `sources.md` in `~/Coding/aces-sources/photos/albatros-c3/` (to look at only); pictures of
   each round in `~/Coding/aces-sources/pictures/albatros-c3-round2/`, `-round3/`.
 - **Borrowed:** `finishes.py` still takes `faces_of`, `raster`, `bump`, `pieces` and `lay_tile` from the AEG's `metals.py`: a change
   to how those lay or rasterize alters this aircraft's rebuild.

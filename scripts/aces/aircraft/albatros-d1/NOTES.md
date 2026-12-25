@@ -39,4 +39,4 @@ underside `BLUE = (166, 190, 200)`, struts `greygreen (84, 92, 76)`, exhaust `RU
 (FlightGear's originals); `~/Coding/aces-sources/albatros-d1/up/` (the upscaled originals `albd2_F/W.png`,
 `albintwalls.png`, `spandau.png`, `wood2.png`, `460/1782/1773/910-16F/W.png`, which cannot be remade the same, and the
 derived `*_varnished.png`, `*_clean.png`, `albd2_F_bare*.png` the scripts write beside them);
-`~/Coding/aces-sources/tools/pictures/heavy.sh`. Photographs: `~/Coding/aces-sources/photos/albatros-d1/`.
+Photographs: `~/Coding/aces-sources/photos/albatros-d1/`.

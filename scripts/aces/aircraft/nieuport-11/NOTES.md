@@ -40,7 +40,7 @@ black cylinders, plain cream wheel covers. The default alone wears N 131 / 110 /
 recipe). Dials and glass keep `roughness 0` (set in the surfaces recipe's MATERIALS). Nothing copied from the N.28.
 Jay gave no word of his own on this aircraft.
 
-**Outside the repository:** the rebuild reads nothing from elsewhere but the tools
-`~/Coding/aces-sources/tools/pictures/heavy.sh` and the venv `~/Coding/quetoo/src/tools/.venv/bin/python3`;
+**Outside the repository:** the rebuild reads nothing from elsewhere but
+the venv `~/Coding/quetoo/src/tools/.venv/bin/python3`;
 `finishes.py` imports `scripts/aces/aircraft/aeg-g4/metals.py` (in the repository, another aircraft's).
 Photographs, looked at only: `~/Coding/aces-sources/photos/nieuport-11/` with `sources.md`.

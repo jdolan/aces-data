@@ -3,7 +3,7 @@
 - **State:** `polish-b2` @ `180201de` (worktree `~/Coding/aces-data-b2`), merged to main by the Orchestrator. Clean cream
   linen with faint ribs, plain varnished plywood, a grey riveted nose, pale radiator slats, an engine by part; a blind
   reviewer still calls it "far" from the N.28. Pictures: `~/Coding/aces-sources/pictures/albatros-b2-3037bb2b+/`.
-- **Rebuild:** `~/Coding/aces-sources/tools/pictures/heavy.sh scripts/aces/aircraft/albatros-b2/rebuild.sh` from the
+- **Rebuild:** `scripts/aces/tools/heavy.sh scripts/aces/aircraft/albatros-b2/rebuild.sh` from the
   worktree's root (about ten minutes: run it in the background). It is idempotent: a second run changes nothing. It
   works on the SHIPPED OBJs in place, so never start again from the source model: `finishes.py`, `shared.py`,
   `smooth.py`, `nose.py` and `propeller.py` only move faces that are still on their old materials. `propeller-hub.obj`

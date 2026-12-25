@@ -39,5 +39,4 @@ Save in the viewer). Brightness is not to be tuned to the viewer: its light is J
 **Outside the repository** (`ACES_SOURCES`, default `~/Coding/aces-sources`):
 - `~/Coding/aces-sources/albatros-d5a/x/Albatros_DVa/` : the package's original sheets, `objects/Parts.png` among them;
 - `~/Coding/aces-sources/albatros-d5a/up/` : the upscaled sheets, written by runup.sh and read by the later steps;
-- `~/Coding/aces-sources/tools/pictures/heavy.sh` (the lock), `views.sh` and `shot.sh` (pictures).
 Pictures of each build: `~/Coding/aces-sources/pictures/albatros-d5-{d58eaf7e,c8491b2f,b54de515}`.

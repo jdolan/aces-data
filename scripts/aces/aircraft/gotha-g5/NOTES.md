@@ -43,7 +43,7 @@
   `aircraft.json` and `model.cfg` untouched by me.
 - **Outside the repository:** `~/Coding/aces-sources/gotha-g5/dl/x/Gotha-G-V/Models` (surfaces recipe's
   SOURCE) and `$ACES_SOURCES` = `~/Coding/aces-sources` (repaint.py, jobs.py);
-  `~/Coding/aces-sources/tools/pictures/heavy.sh`; `~/Coding/quetoo/src/tools/.venv/bin/python3`.
+  `~/Coding/quetoo/src/tools/.venv/bin/python3`.
   The font is in the repository (`target/aces/ui/fonts/LibreFranklin-SemiBold.ttf`). Photographs, looked at only:
   `~/Coding/aces-sources/photos/gotha-g5/` with `sources.md`. Pictures: `pictures/gotha-g5-8b822404/` (before the last pass), `gotha-g5-d868bb77/`,
   `gotha-g5-16c47680/` (after).

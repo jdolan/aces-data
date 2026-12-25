@@ -5,6 +5,9 @@ bulky and are not in this repository: FlightGear's AC3D models and XML, the upsc
 Meshy zips and the building sources live in a folder beside it, which these scripts find through
 `ACES_SOURCES` (default `~/Coding/aces-sources`).
 
+To take a converted aircraft the rest of the way, read [`POLISHING.md`](POLISHING.md): the standard, the traps and
+the scripts to borrow. The tools that it uses are in `../tools/`.
+
 | Variable | Meaning | Default |
 |---|---|---|
 | `ACES_SOURCES` | the folder of originals | `~/Coding/aces-sources` |

@@ -7,7 +7,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/../.."
 P="${PYTHON:-$HOME/Coding/quetoo/src/tools/.venv/bin/python3}"
-H="${HEAVY:-$HOME/Coding/aces-sources/tools/pictures/heavy.sh}"
+H="${HEAVY:-$PWD/tools/heavy.sh}"
 [ -x "$H" ] || H=env
 "$P" -I -B aircraft/fokker-e3/finishes.py
 "$P" -I -B aircraft/fokker-e3/wires.py

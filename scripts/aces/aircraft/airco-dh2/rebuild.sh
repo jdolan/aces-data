@@ -5,7 +5,7 @@
 set -euo pipefail
 A=$(cd "$(dirname "$0")/../.." && pwd)                  # scripts/aces
 PY="${ACES_PYTHON:-/Users/jdolan/Coding/quetoo/src/tools/.venv/bin/python3} -I -B"
-HEAVY=${ACES_HEAVY-$HOME/Coding/aces-sources/tools/pictures/heavy.sh}
+HEAVY=${ACES_HEAVY-$A/tools/heavy.sh}
 $PY "$A/aircraft/airco-dh2/finishes.py"
 $PY "$A/aircraft/airco-dh2/skin.py"
 $PY "$A/aircraft/airco-dh2/cockpit.py"

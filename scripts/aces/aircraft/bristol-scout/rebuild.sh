@@ -7,7 +7,7 @@ set -euo pipefail
 HERE=$(cd "$(dirname "$0")" && pwd); A=$(cd "$HERE/.." && cd .. && pwd); ROOT=$(cd "$A/../.." && pwd)
 PY=${ACES_PYTHON:-/Users/jdolan/Coding/quetoo/src/tools/.venv/bin/python3}
 # the heavy steps wait for a turn, where many aircraft are built at once
-HEAVY=$HOME/Coding/aces-sources/tools/pictures/heavy.sh; [ -x "$HEAVY" ] || HEAVY=
+HEAVY=$A/tools/heavy.sh; [ -x "$HEAVY" ] || HEAVY=
 cd "$ROOT"
 # first, so that the skins are made for the faces that still wear them
 $PY -I -B "$HERE/finishes.py"

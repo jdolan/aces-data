@@ -9,7 +9,7 @@ PY=${ACES_PYTHON:-/Users/jdolan/Coding/quetoo/src/tools/.venv/bin/python3}
 # finishes.py moves faces in the conversion's OBJs (aces-data 08c40344's): run on OBJs that it has already moved, a
 # rule added since finds nothing. To add one, check those out first: git checkout 08c40344 -- '<folder>/*.obj'
 # the heavy steps wait for a turn, where many aircraft are built at once
-HEAVY=$HOME/Coding/aces-sources/tools/pictures/heavy.sh; [ -x "$HEAVY" ] || HEAVY=
+HEAVY=$A/tools/heavy.sh; [ -x "$HEAVY" ] || HEAVY=
 cd "$ROOT"
 # first, so that the skins are made for the faces that still wear them
 $PY -I -B "$HERE/finishes.py"

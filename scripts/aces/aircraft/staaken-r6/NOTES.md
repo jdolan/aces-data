@@ -6,7 +6,7 @@ steel-tube struts; sheets of 4096 for wings and fuselage (96 texels a metre, fro
 nine dials stand on its board, its windows are open (the pilots see out of all nine panes), and its ribs are faint.
 
 **Rebuild** (about 25 minutes; from the checkout's root):
-1. `ACES_PYTHON=~/Coding/quetoo/src/tools/.venv/bin/python3 ~/Coding/aces-sources/tools/pictures/heavy.sh scripts/aces/aircraft/staaken-r6/convert.sh`
+1. `ACES_PYTHON=~/Coding/quetoo/src/tools/.venv/bin/python3 scripts/aces/tools/heavy.sh scripts/aces/aircraft/staaken-r6/convert.sh`
 2. `git checkout -- target/aces/docs/models-staaken-r6.txt` (the conversion drops the pillars' line; not ours to change).
 - convert.sh runs night.py (mgg8 with a painter of its own), then the shared steps, metals.py (its own propeller
   painter, the AEG's woods of 24 Dec), board.py, cabin.py, windows.py, acocclusion, and last restores `wings.mat`
@@ -20,7 +20,7 @@ nine dials stand on its board, its windows are open (the pilots see out of all n
 1. The reveals round the side windows read bright orange from outside in the sun (view 01): the cabin's ply. A
    darker frame, or the hull's paint on their outer half, would sit better.
 2. Ribs: at `RIB_LIMIT = 14` the bands across the upper wing's top are softer but still show in a low light (view
-   01). Next: 8, or a narrower ridge in `RIBS`; try it on a scratch copy first (knowledge.md, RIB_LIMIT).
+   01). Next: 8, or a narrower ridge in `RIBS`; try it on a scratch copy first (../POLISHING.md, Ribs and relief).
 3. The cabin's ply: its formers run as rings round the whole cabin, roof included, and its grain is bold; a floor of
    boards and plain roof cloth, as the Zeppelin's `cabin_skin()`, would read better.
 4. Nose gunner's coat through the skin below the ring (view from below the nose): lower seat or a ring floor.

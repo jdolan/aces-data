@@ -9,7 +9,7 @@
 set -euo pipefail
 HERE=$(cd "$(dirname "$0")" && pwd); A=$(cd "$HERE/../.." && pwd); ROOT=$(cd "$A/../.." && pwd)
 PY=${ACES_PYTHON:-python3}
-HEAVY=$HOME/Coding/aces-sources/tools/pictures/heavy.sh
+HEAVY=$A/tools/heavy.sh
 if [ -x "$HEAVY" ] && [ -z "${ACES_HEAVY_HELD:-}" ]; then
     ACES_HEAVY_HELD=1 exec "$HEAVY" bash "$0" "$@"
 fi

@@ -5,7 +5,7 @@
 streaks over linen, turquoise below, crosses on white panels and a white band, white rudder; six liveries whole.
 
 **Rebuild** (from the aces-data checkout, through heavy.sh; no fresh conversion needed):
-`~/Coding/aces-sources/tools/pictures/heavy.sh scripts/aces/aircraft/fokker-dr1/rebuild.sh`
+`scripts/aces/tools/heavy.sh scripts/aces/aircraft/fokker-dr1/rebuild.sh`
 which runs, in order: `finishes.py` (materials, wing skids, propeller on its axis, under-wing cross UVs, tail
 undersides), `board.py` (ammunition box), `crosses.py` (dr1trans.png), `acleather.py surfaces/fokker-dr1.py`,
 `acsurfaces.py build`, `acdetail.py classes`, `acdetail.py build`. One skin alone: `acdetail.py build

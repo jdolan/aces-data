@@ -34,4 +34,4 @@
   `~/Coding/aces-sources/albatros-d3/up/` (upscaled sheets, read by paint.py),
   `~/Coding/aces-sources/albatros-d3/clean/` (paint.py's output; read by surfaces and liveries, incl. `clean/plain.png`),
   `~/Coding/aces-sources/albatros-d3/dl/Models` (surfaces recipe's SOURCE), `~/Coding/aces-sources/albatros-d3/extra/`,
-  `~/Coding/aces-sources/tools/pictures/heavy.sh`, photographs in `~/Coding/aces-sources/photos/albatros-d3`.
+  photographs in `~/Coding/aces-sources/photos/albatros-d3`.

@@ -5,7 +5,7 @@ set -euo pipefail
 HERE=$(cd "$(dirname "$0")" && pwd)
 A=$(cd "$HERE/../.." && pwd)                    # scripts/aces
 PY=${ACES_PYTHON:-/Users/jdolan/Coding/quetoo/src/tools/.venv/bin/python3}
-HEAVY=${ACES_HEAVY:-$HOME/Coding/aces-sources/tools/pictures/heavy.sh}
+HEAVY=${ACES_HEAVY:-$A/tools/heavy.sh}
 cd "$A"
 "$PY" -I -B "$HERE/plain.py"
 "$PY" -I -B "$HERE/cockpit.py"

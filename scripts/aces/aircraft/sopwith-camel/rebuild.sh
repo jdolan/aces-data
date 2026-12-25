@@ -7,7 +7,7 @@ set -euo pipefail
 HERE=$(cd "$(dirname "$0")" && pwd); A=$(cd "$HERE/../.." && pwd)
 D=$(cd "$A/../../target/aces/models/aircraft/sopwith-camel" && pwd)
 PY="${PYTHON:-/Users/jdolan/Coding/quetoo/src/tools/.venv/bin/python3} -I -B"
-HEAVY="$HOME/Coding/aces-sources/tools/pictures/heavy.sh"; [ -x "$HEAVY" ] || HEAVY=
+HEAVY="$A/tools/heavy.sh"; [ -x "$HEAVY" ] || HEAVY=
 KEEP=$(mktemp -d); cp "$D"/*.mat "$KEEP"/
 trap 'cp "$KEEP"/*.mat "$D"/; rm -rf "$KEEP"' EXIT        # put back even when a step fails
 $PY "$HERE/nose.py"             # the nose's metal faces, a material of their own

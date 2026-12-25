@@ -52,7 +52,6 @@ spruce and the airscrew red-brown: photographs agree. Roundels under the lower w
 F6314, NASM's B6291).
 
 **Outside the repository.** `~/Coding/aces-sources/` holds the source model the surfaces recipe reads (its FILES; textures
-`Liveries/camel_plan.png`, `Liveries/camel_side.png`, `Textures/*.rgb`). `~/Coding/aces-sources/tools/pictures/heavy.sh`
-(optional). Photographs: `~/Coding/aces-sources/photos/sopwith-camel/` with sources.md (19 pictures, six machines).
+`Liveries/camel_plan.png`, `Liveries/camel_side.png`, `Textures/*.rgb`). Photographs: `~/Coding/aces-sources/photos/sopwith-camel/` with sources.md (19 pictures, six machines).
 finishes.py and ply.py import `scripts/aces/aircraft/aeg-g4/metals.py` (in the repository); finishes.py wears
 `woods/spruce`, `materials/rubber`, `materials/gunsteel`. Python: `~/Coding/quetoo/src/tools/.venv/bin/python3 -I -B`.

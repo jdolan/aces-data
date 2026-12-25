@@ -5,7 +5,7 @@
   grey-silver struts, grey blades with a varnished boss on a bright steel hub, yellow fin and wheel covers, black tyres,
   the Aldis between the guns, a board with dials in the pilot's view.
 - **Rebuild**, from the worktree's root, one command:
-  `ACES_SOURCES=~/Coding/aces-sources ACES_PYTHON=~/Coding/quetoo/src/tools/.venv/bin/python3 ~/Coding/aces-sources/tools/pictures/heavy.sh scripts/aces/aircraft/sopwith-snipe/convert.sh`
+  `ACES_SOURCES=~/Coding/aces-sources ACES_PYTHON=~/Coding/quetoo/src/tools/.venv/bin/python3 scripts/aces/tools/heavy.sh scripts/aces/aircraft/sopwith-snipe/convert.sh`
   then `git checkout target/aces/models/aircraft/sopwith-snipe/aircraft.json`: the conversion resets the wheel radius
   (0.35415 to 0.35031), and the shipped value must stay. convert.sh runs, in order: mgg8.py, `cowl.py` (repaints the
   clean skins: the cowl to aluminium, the cockpit's wood darker, the fuselage's drawn grid softer), acwheels, acround,

@@ -10,7 +10,7 @@ $PY "$HERE/finishes.py" $N      # cowls onto an aluminium sheet of their own, wi
 $PY "$HERE/bulkhead.py" $N      # the bulkhead and its instruments
 cd "$A"
 # the heavy steps wait for a turn where the polishing sessions' queue is at hand
-HEAVY="$HOME/Coding/aces-sources/tools/pictures/heavy.sh"
+HEAVY="$A/tools/heavy.sh"
 [ -x "$HEAVY" ] || HEAVY=
 $HEAVY $PY acsurfaces.py build surfaces/$N.py
 $PY acdetail.py classes detail/$N.py
