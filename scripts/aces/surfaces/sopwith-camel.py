@@ -74,7 +74,7 @@ def axle(P, N):
 # its khaki green (PC10) of their own.
 SPLITS = [
     dict(name='axle', skin='camel_plan', objects=r'/axle-assmbly/', wearing=[r'/axle-assmbly/'], test=axle,
-         rect=(1440, 1416, 2040, 1796), colour=(68, 83, 74), cls='strut'),
+         rect=(1440, 1416, 2040, 1796), colour=(78, 80, 63), cls='strut'),
 ]
 
 TEXTURES = {

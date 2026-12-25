@@ -34,8 +34,8 @@ G.FINISH = dict(G.FINISH, disc=(1.0, 1.0, 1.25))
 X, UP, ACROSS = G.X, G.UP, G.ACROSS
 
 SPRUCE, WOOD_TILE = 'woods/spruce', 1.6     # woods.py's tile, in metres
-PC10 = (71.0, 84.0, 77.0)                   # the fuselage's green, from the clean sheet
-MAHOGANY = (2.1, 1.7, 1.5)                  # the gain on the walnut's red, green and blue
+PC10 = (79.5, 80.0, 64.5)                   # the fuselage's drab olive, as pc10.py paints it
+MAHOGANY = (62.8, 33.1, 17.8)               # the airscrew's wood, whatever tone the AEG's walnut is drawn in
 PLIES = 0.55                                # how much of the plies' contrast is kept: at full they stood as stripes
 
 
@@ -197,7 +197,8 @@ def mahogany():
     path = os.path.join(FOLDER, 'propeller.jpg')
     a = np.asarray(Image.open(path).convert('RGB')).astype(float)
     wood = a[..., 0] > 1.4 * a[..., 2]
-    a[wood] = (a[wood].mean(0) + PLIES * (a[wood] - a[wood].mean(0))) * MAHOGANY
+    mean = a[wood].mean(0)
+    a[wood] = np.array(MAHOGANY) * (1 + PLIES * (a[wood] - mean) / mean)
     Image.fromarray(np.clip(a, 0, 255).round().astype(np.uint8)).save(path, quality=92)
 
 
@@ -218,8 +219,8 @@ def main():
             total['struts'] += G.move(path, 'wood1_521515', struts(lambda p: True))
         if name.startswith('propeller'):
             total['airscrew'] += G.move(path, 'wood1_a04040', airscrew)
-        if name.startswith('aileron-'):
-            total['edges'] += edges(path)
+        if name.startswith('aileron-'):     # the ailerons alone: with the wings' walls moved too, acsurfaces finds
+            total['edges'] += edges(path)   # the OBJ's UVs no longer the source's, and stops
         if name == 'wheels.obj':
             total['covers'] += G.move(path, 'camel_side_brown', covers)
             total['tyres'] += G.move(path, 'palette', tyres)

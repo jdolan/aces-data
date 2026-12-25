@@ -14,6 +14,7 @@ $PY "$HERE/nose.py"             # the nose's metal faces, a material of their ow
 $PY "$HERE/finishes.py"         # struts and skid to spruce, the airscrew, wheel covers and tyres
 cd "$A"
 $HEAVY $PY acsurfaces.py build surfaces/sopwith-camel.py
+$PY "$HERE/pc10.py"             # the linen in PC10's drab olive, on the clean sheets the weathering reads
 $HEAVY $PY acdetail.py build detail/sopwith-camel.py
 $PY "$HERE/windscreen.py"       # the windscreen's frame and glass
 $PY "$HERE/engine.py"           # the Clerget's steel

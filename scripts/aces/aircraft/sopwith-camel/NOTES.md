@@ -2,12 +2,13 @@
 
 **State.** Branch `polish-sopwith-camel`, worktree `~/Coding/polish-sopwith-camel`. On main: `2cbb5a46` (spruce struts,
 frame and cockpit wood; mahogany airscrew; green covers, rubber tyres; Vickers on gunsteel; ribs at 30 degrees; no ghost
-letters under liveries). Held for Jay: `b13dfe2d`, one commit on top: linen repainted from grey-green to PC10 olive brown,
-no repair patches. It reads too pale (khaki tan) on the sunlit wing tops. Aircraft finishes the colour on `camel-halfway`.
+letters under liveries). Then, from `camel-halfway`, the linen repainted to PC10 at
+(79.5, 80, 64.5), halfway between the source's grey-green and the photographs' olive brown, and no repair patches.
+**Jay chose it over both, 25 Dec: keep it.** The full brown, `b13dfe2d`, is dropped.
 Pictures: `~/Coding/aces-sources/pictures/sopwith-camel-{08c40344 (before),ea574907,2cbb5a46,b13dfe2d}/`.
 
 **Rebuild.** One command: `scripts/aces/aircraft/sopwith-camel/rebuild.sh` (about 6 to 15 minutes; uses heavy.sh). In order
-it runs nose.py, finishes.py, `acsurfaces.py build surfaces/sopwith-camel.py`, pc10.py (b13dfe2d only),
+it runs nose.py, finishes.py, `acsurfaces.py build surfaces/sopwith-camel.py`, pc10.py,
 `acdetail.py build detail/sopwith-camel.py`, windscreen.py, engine.py, metals.py, finishes.py, and puts every `.mat` back
 as it was (a build rewrites all 61 to recipe defaults). Never run the two builds bare, or restore the `.mat` from git after.
 Not `aclivery.py`: the Camel is layered, acdetail paints its liveries. Rebuilt skins differ from the committed ones by
@@ -15,10 +16,9 @@ under a quarter of a level (JPEG), not exactly equal.
 **pc10.py cannot darken a sheet that is already brown**: it repaints green texels only. To change BROWN, first take the
 green clean sheets back: `git checkout 2cbb5a46 -- src/aces/aircraft/sopwith-camel/camel_{plan,side}.jpg`, then set BROWN
 in pc10.py and the same colour as PC10 in finishes.py, liveries/sopwith-camel.py and the axle's SPLIT colour in
-surfaces/sopwith-camel.py, then rebuild.sh. I would try (72, 62, 42), a fifth darker; it was never built to the end.
+surfaces/sopwith-camel.py, then rebuild.sh.
 
 **Left to do, worst first.**
-1. PC10's tone (above). Photographs: dark olive brown, #48402c to #5a4a3a in sun.
 2. Undersides wear the upper colour; photographs show cream. Top and bottom share texels: needs the lower faces' UVs
    moved to texels of their own (a SPLIT in the surfaces recipe), then paint.
 3. Side panel behind the cowl is painted; photographs show varnished red-brown ply with brass pins, back past the cockpit.
