@@ -16,7 +16,7 @@
    "specularity": 1.25
   },
   "cowl": {
-   "hardness": 1.5,
+   "hardness": 1.25,
    "roughness": 0.5,
    "specularity": 2.0
   },
@@ -66,7 +66,7 @@
    "specularity": 2.0
   },
   "propeller": {
-   "hardness": 1.25,
+   "hardness": 1.0,
    "roughness": 0.75,
    "specularity": 3.0
   },
