@@ -10,7 +10,10 @@
   longer on a skin, so the new rule finds nothing. First `git checkout 08c40344 -- target/aces/models/aircraft/nieuport-17/*.obj`
   (main before this work), then rebuild. Nobody has yet run the whole rebuild twice and compared the files.
   `pieces.py` lists every connected piece of the skins (box, count, UV, colour); its folder path is written into it.
-- **Left to do:** nothing that is known. No blind second look was taken after the last batches (Jay wound the
+- **Left to do:** one fault. Close to, and from the rear quarter (view 10), the rudder shows faint dark bands across
+  its colours, at the ribs' spacing; from the side (01) it is clean. GRIME 0.06 for 0.15 did not remove them, so they
+  are not the grime's streaks: try the rudder's rib set off (RUDDER_STRENGTH 0, a flat `fuso_norm` over the rudder) and
+  then acdetail's layers one at a time. No blind second look was taken after the last batches (Jay wound the
   sessions down on 25 Dec); the whole rebuild has not been run twice and compared.
 - **Fixed, 25 Dec**, each seen in a picture: the broad dark bands along the ribs (RIB_LIMIT, now 18: acsurfaces softens
   every rib set to the limit, so the limit is the only number that thins them; from above they are regular soft lines,
