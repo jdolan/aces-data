@@ -5,7 +5,9 @@ set -euo pipefail
 PY=${ACES_PYTHON:-/Users/jdolan/Coding/quetoo/src/tools/.venv/bin/python3}
 export ACES_SOURCES=${ACES_SOURCES:-$HOME/Coding/aces-sources}
 A=scripts/aces/aircraft/breguet-14
+"$PY" -I -B $A/skin.py
 "$PY" -I -B $A/parts.py
+"$PY" -I -B $A/fittings.py
 "$PY" -I -B scripts/aces/acsurfaces.py build scripts/aces/surfaces/breguet-14.py
 "$PY" -I -B scripts/aces/acdetail.py classes scripts/aces/detail/breguet-14.py
 "$PY" -I -B scripts/aces/acdetail.py build scripts/aces/detail/breguet-14.py

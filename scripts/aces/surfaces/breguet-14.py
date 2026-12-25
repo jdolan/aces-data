@@ -26,7 +26,9 @@ SKINS = {
     'texture': dict(
         # The shipped texture.png is the French army's livery, not the default (the Latecoere airline's).
         source='Liveries/2048x2048/army.png', texture='texture.png', material='aircraft/breguet-14/texture',
-        diffuse=SOURCE + '/Liveries/2048x2048/army.png',
+        # the same paint at 4096, its roundels drawn again and the black rectangle about the pilot's cockpit painted
+        # over (aircraft/breguet-14/skin.py)
+        diffuse='~/Coding/aces-sources/breguet-14-up/army4k.png',
         rules=[
             (r'/(ailesH|ailesB|ailes2|aileron[DG]|direction|profondeur)$', 'ribbed'),
             (r'/fuselage$', 'fabric'),
@@ -49,7 +51,8 @@ SKINS = {
 
 # The control horns of the ailerons, elevator and rudder sample a square of the metal palette, which
 # the cables, axles, spinner and exhausts share: it is steel, not the surfaces' linen.
-REGIONS = [dict(skin='texture', rect=(1846, 1852, 1980, 1986), cls='fittings')]
+# (in the texels of the 4096 diffuse: a recipe's rectangles are not scaled with it)
+REGIONS = [dict(skin='texture', rect=(3692, 3704, 3960, 3972), cls='fittings')]
 
 # The instruments' faces: flat, with a glint for their glass.
 UNIFORM = {k: 0.6 for k in ('alt', 'compass', 'controleur', 'fuel', 'oilpress', 'oiltemp', 'press', 'tach',
@@ -64,7 +67,7 @@ MATERIALS = [
     (r'interior', dict(hardness=1.0, specularity=1.25)),
     (r'coaming', dict(hardness=1.0, specularity=1.25, roughness=1.0)),
     # written whole by aircraft/breguet-14/parts.py, with their finishes: left as they are
-    (r'cowl|strut|exhaust|cover|propeller', {}),
+    (r'cowl|strut|exhaust|cover|propeller|ring', {}),
     (r'panel|seat', dict(hardness=2.0, specularity=1.5)),
     (r'pedals-yoke', dict(hardness=3.0, specularity=2.0)),
     (r'alt|compass|controleur|fuel|oilpress|oiltemp|press|tach|temp', dict(hardness=2.0, specularity=2.0, roughness=0.0)),

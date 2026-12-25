@@ -154,27 +154,21 @@
      "tilt_mean": 1.52,
      "tilt_p95": 3.57
     },
-    "fittings": {
-     "spec_mean": 0.5,
-     "texels": 17010,
-     "tilt_mean": 0.76,
-     "tilt_p95": 1.96
-    },
     "metal": {
      "spec_mean": 0.545,
-     "texels": 45693,
+     "texels": 45803,
      "tilt_mean": 0.14,
      "tilt_p95": 0.3
     },
     "ribbed": {
      "spec_mean": 0.175,
-     "texels": 1219186,
-     "tilt_mean": 7.77,
-     "tilt_p95": 24.28
+     "texels": 1236086,
+     "tilt_mean": 7.7,
+     "tilt_p95": 24.26
     }
    },
    "diffuse": {
-    "source": "~/Coding/aces-sources/dl-Breguet-14/x/Breguet-14/Models/Liveries/2048x2048/army.png",
+    "source": "~/Coding/aces-sources/breguet-14-up/army4k.png",
     "tint_spread": 0.0196
    },
    "source": "Liveries/2048x2048/army.png"
