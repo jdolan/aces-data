@@ -44,8 +44,10 @@ MOVES = {
     'tyre': ('materials/rubber', materials.FINISH['rubber'][1]),
     'fittings': ('materials/casting', materials.FINISH['casting'][1]),
 }
-# The tubes' paint: the olive that the conversion gave them, the cowl's. A coat on steel tube, satin.
-OLIVE = (74, 84, 52)
+# The tubes' paint: a dark grey-green coat on steel tube, satin, as the cabane and undercarriage of the fuselage
+# at Trento are (photos/fokker-d8/trento-nose-propeller-undercarriage.jpg), not the cowl's olive, which the
+# conversion gave them and which the sun turned yellow.
+OLIVE = (56, 63, 54)
 FINISH = dict(roughness=1, hardness=1.5, specularity=3)
 # The propeller's roughness, and the hardness and specularity that Jay saved for it.
 PROPELLER = (1.0, 1.0, 3.25)
@@ -85,6 +87,17 @@ def propeller():
     aeg.PLY = 0.03                                   # seven plies through a boss 22 cm deep
     aeg.FINISH = dict(aeg.FINISH, propeller=PROPELLER)
     aeg.propeller([os.path.join(FOLDER, 'propeller.obj'), os.path.join(FOLDER, 'propeller-hub.obj')])
+    # The wood lighter and more golden than the AEG's walnut: the propeller at Trento and Old Rhinebeck's are
+    # honey-coloured, varnished (photos/fokker-d8/trento-nose-propeller-undercarriage.jpg). The steel plates keep
+    # their colour: they are the texels that are grey.
+    file = os.path.join(FOLDER, 'propeller.jpg')
+    rgb = np.asarray(Image.open(file).convert('RGB')).astype(np.float32)
+    wood = (rgb[..., 0] > rgb[..., 2] * 1.35)[..., None]
+    # and its plies nearer one another in tone, half their contrast: seven stripes of walnut and ash read as a zebra's
+    light = rgb.sum(-1, keepdims=True)
+    even = (light[wood].mean() / np.maximum(light, 1)) ** 0.5
+    rgb = np.where(wood, rgb * even * np.array((2.0, 1.75, 1.4), np.float32), rgb)
+    Image.fromarray(np.clip(rgb, 0, 255).round().astype(np.uint8), 'RGB').save(file, quality=92)
     # No relief: the blades' charts are slivers, across which the grain's slopes broke the varnish's highlight
     # into pale flecks along each blade.
     flat = np.zeros((16, 16, 3), np.uint8)
