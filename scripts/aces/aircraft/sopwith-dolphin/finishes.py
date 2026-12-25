@@ -61,13 +61,13 @@ WIRE = 0.012                                    # a wire is no thicker than this
 # strong), its specular level and gloss, and its roughness, hardness and specularity. surfaces/sopwith-dolphin.py
 # names them in MATERIALS, so that a rebuild leaves them alone.
 PAINTS = {
-    # the nose's sheet metal in light grey paint, as the RAF Museum's C3988 has it (hendon-nose-detail.jpg)
+    # the nose's sheet metal in light grey paint, as the RAF Museum's C3988 has it (hendon-nose-cowl-propeller-hub.jpg)
     'cowl': ((112.0, 118.0, 120.0), 46, 150, (1.0, 1.25, 2.0)),
     # steel tube and fittings in dark grey paint; the radiators' frames, black on C3988
     'tubes': ((40.0, 42.0, 42.0), 44, 150, (1.0, 1.25, 2.0)),
-    # an exhaust's steel in black enamel, burnt dull, a little brown (hendon-front-fuselage-detail.jpg)
+    # an exhaust's steel in black enamel, burnt dull, a little brown (hendon-nose-exhaust-radiator-left.jpg)
     'manifold': ((27.0, 24.0, 22.0), 34, 110, (1.0, 1.0, 1.5)),
-    # the airscrew's blades, painted grey beyond its varnished boss (hendon-nose-detail.jpg)
+    # the airscrew's blades, painted grey beyond its varnished boss (hendon-nose-cowl-propeller-hub.jpg)
     'blade': ((66.0, 65.0, 58.0), 34, 120, None),
     # a wheel cover's doped fabric, in the airframe's khaki
     'disc': ((72.0, 70.0, 52.0), 30, 110, (1.0, 1.0, 1.25)),

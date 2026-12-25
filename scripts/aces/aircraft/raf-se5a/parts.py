@@ -42,7 +42,7 @@ BLUED, CAST, RUBBER, SPRUCE = 'materials/gunsteel', 'materials/casting', 'materi
 LEGS = SPRUCE                                   # the undercarriage's legs
 COVER = 0.26                                    # a wheel's cover reaches this far from its axle; the tyre lies beyond
 WIRE = 0.012                                    # a piece thinner than this is a wire
-KHAKI = (80.0, 67.0, 40.0)                      # the skin's own dope, PC10 as surfaces/raf-se5a.py lays it
+KHAKI = (68.0, 57.0, 37.0)                      # the skin's own dope, PC10 as surfaces/raf-se5a.py lays it
 DOPE = (1.0, 1.56, 2.18)                        # the fabric's finish, as Jay set the skin's, with no relief
 EXHAUST = (1.0, 1.0, 1.5)
 PROPELLER = (0.75, 1.25, 3.0)
@@ -67,6 +67,8 @@ def kind(file, material, points, n):
             return 'steel'
         if hi[UP] < -0.3 and hi[X] - lo[X] > 0.15 and n in (24, 58):
             return 'leg'
+        if hi[UP] < -1.0 and n in (32, 64):
+            return 'leg'                                    # the axle, in its wooden fairing
         return 'steel'
     if material == 'texture_cowl':
         return None if lo[X] > 1.7 else 'dope'              # the nose's panels stay; the gaps' walls are doped
@@ -188,6 +190,15 @@ def varnish():
     Image.fromarray(np.clip(np.where(wood, a * (2.45, 2.35, 2.2), a), 0, 255).astype(np.uint8)).save(path, quality=92)
 
 
+def feed():
+    """The Vickers' feed block, a white swatch of its palette that reads as a white brick: dark steel, as the gun's
+    fittings are."""
+    path = os.path.join(FOLDER, 'palette.png')
+    a = np.array(Image.open(path).convert('RGB'))
+    a[a.min(2) > 200] = (58, 60, 62)
+    Image.fromarray(a).save(path, optimize=True)
+
+
 def main():
     total = collections.Counter()
     for path in sorted(glob.glob(os.path.join(FOLDER, '*.obj'))):
@@ -197,6 +208,7 @@ def main():
     aeg.FINISH['propeller'] = PROPELLER
     aeg.propeller([os.path.join(FOLDER, 'propeller.obj')])
     varnish()
+    feed()
     print(', '.join('%d %s faces' % (n, what) for what, n in sorted(total.items())) or 'the parts have their materials')
 
 

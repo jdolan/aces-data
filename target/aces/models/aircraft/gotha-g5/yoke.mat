@@ -1,6 +1,8 @@
 {
 	diffusemap aircraft/gotha-g5/yoke
-	roughness 0
-	hardness 2
+	roughness 1
+	hardness 1.5
 	specularity 2
+	normalmap aircraft/gotha-g5/yoke_norm
+	specularmap aircraft/gotha-g5/yoke_spec
 }

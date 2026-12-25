@@ -1,7 +1,7 @@
 {
 	diffusemap aircraft/albatros-d1/albd2_f-jasta7
-	roughness 2
-	hardness 1.75
+	roughness 0.8
+	hardness 3.0
 	specularity 3.25
 	normalmap aircraft/albatros-d1/albd2_f_norm
 	specularmap aircraft/albatros-d1/albd2_f_spec

@@ -365,8 +365,10 @@ def lofted(mesh, material, centre, length, width, height, chart, nose=2.6, tail=
         fw = fh = np.maximum(f, 0.14)
         ex = np.full(len(a), 3.0)
     else:
-        fw = np.maximum(np.where(t > 0, np.power(np.clip(1 - np.abs(t) ** 3.5, 0, 1), 1 / 3.5), f), 0.10)
-        fh = np.maximum(f, 0.5)
+        # the stern ends in a flat oval plate about the shaft, as at Brussels; the control cabin's bow keeps its
+        # height, so that its windows stay level with the commander's eye
+        fw = np.maximum(np.where(t > 0, np.power(np.clip(1 - np.abs(t) ** 3.5, 0, 1), 1 / 3.5), f), np.where(t > 0, 0.10, 0.45))
+        fh = np.maximum(f, np.where((t > 0) & (chart == 'forward'), 0.85, 0.5))
         ex = np.where(np.cos(a) > 0, 6.0, 3.0)            # the floor and bilge; the roof
     cy = np.sign(np.sin(a)) * np.abs(np.sin(a)) ** (2 / ex)
     cz = -np.sign(np.cos(a)) * np.abs(np.cos(a)) ** (2 / ex)
@@ -384,7 +386,8 @@ def lofted(mesh, material, centre, length, width, height, chart, nose=2.6, tail=
         band = (up > 0.5625) & (up < 0.75)
         for i in range(len(t) - 1):
             for j in range(len(a) - 1):
-                if band[j] and 14 <= i < 31:
+                # round the bow too, and higher there, where the roof comes down: the commander looks ahead
+                if i >= 14 and (band[j] or (i >= 26 and 0.5625 < up[j] < 0.875)):
                     continue
                 for n in (N, -N):
                     mesh.quad(material, *[(P[k], UV[k], n[k]) for k in ((i, j), (i + 1, j), (i + 1, j + 1), (i, j + 1))])
@@ -439,9 +442,9 @@ def cars(mesh):
         for dx in (-0.3 * length, 0.3 * length):
             top = roof(name, cx + dx)
             for dy in (-0.22 * width, 0.22 * width):
-                foot = (cx + dx, cy + dy, top - 0.08)
+                foot = (cx + dx, cy + dy, top - 0.03)
                 cylinder(mesh, 'metal', foot, hull_at(cx + dx * 1.15, cy + 3.2 * dy, top), 0.11)
-            cylinder(mesh, 'metal', (cx + dx, cy - 0.25 * width, top - 0.08),
+            cylinder(mesh, 'metal', (cx + dx, cy - 0.25 * width, top - 0.03),
                      hull_at(cx - dx, cy + 0.6 * width, cz), 0.035, 4)
         # exhaust pipes along the engine cars, and a radiator over each engine's end
         if name != 'forward':
@@ -677,8 +680,8 @@ def markings_skin(name, black, finish, gloss, field=(150, 147, 138), ink=(150, 1
         dv = (a - (k0 + 1.5) * 2 * math.pi / GIRDERS) * r
         white, blackened = cross(x - 56.0, dv, 3.6, 30.0 / W)
         white, blackened = white * (side == sd), blackened * (side == sd)
-        if field:
-            rgb = paint(rgb, white, field, worn)
+        if field:                                         # a pale outline about the cross, as L 48 wore on the black
+            rgb = paint(rgb, np.maximum(ndimage.maximum_filter(blackened, 33), blackened), field, worn)
         rgb = paint(rgb, blackened, (12, 12, 13), worn)
         shine = shine * (1 - 0.7 * blackened)             # black paint on bright cloth must not take its shine
         # read from outside: on the port side the bow is to the reader's left, and up is round toward the back
@@ -707,7 +710,7 @@ def fins_skin(name, base, finish, shine, gloss, field=(150, 147, 138)):
     worn = 1 + 0.06 * noise((H, W), (40, 40))
     white, black = cross(x + 77.5, s - 9.0, 2.6, 37.0 / W)
     if field:
-        rgb = paint(rgb, white, field, worn)
+        rgb = paint(rgb, np.maximum(ndimage.maximum_filter(black, 27), black), field, worn)
     rgb = paint(rgb, black, (12, 12, 13), worn)
     shine = np.full((H, W), shine, np.float32) * (1 - 0.7 * black)
     # an upright surface shows its ribs four times as strongly as a wing: keep them faint

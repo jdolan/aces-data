@@ -24,6 +24,7 @@ FACTORY, FACTORY_DARK = (146, 116, 68), (100, 76, 42)
 # The factory's cowling, metal panels and wheel covers, a solid olive-brown, as the F.I's were.
 OLIVE_BROWN = (66, 70, 44)
 # The struts and the undercarriage's legs, in the same olive, unstreaked: pale blue ones glared near white.
+STRUT_TURQUOISE = (132, 184, 186)
 STRUT_OLIVE = (72, 77, 48)
 # A livery's.
 WHITE, YELLOW, CREAM = (232, 230, 222), (222, 182, 40), (236, 232, 214)
@@ -216,7 +217,9 @@ def jacobs_cross(P, N):
 # by hand over clear-doped linen, in long strokes a brush wide that leave the linen showing between them, pale
 # turquoise below. The photographs that settled its colours and the strokes' run are in aces-sources
 # photos/fokker-dr1/sources.md.
-STREAK, LINEN, TURQUOISE = (60, 66, 38), (146, 130, 86), (142, 196, 214)
+# By the photographs of the replica 403/17 (carlson-403-streaks-side-struts-wheels.jpg) and Omaka's (c-omaka-foc.jpg):
+# close, fine strokes of a dark green olive that hide most of the linen, and a light, even turquoise below.
+STREAK, LINEN, TURQUOISE = (56, 68, 40), (140, 128, 84), (166, 214, 208)
 RUDDER_WHITE = (226, 224, 214)
 WINGS = r'/((t|m|l|g)wing|[lr]aileron)_top$'
 UNDERSIDES = r'/((t|m|l|g)wing|[lr]aileron)_bottom$'
@@ -242,20 +245,20 @@ def _level(cover):
 
 
 def _strokes(across, along):
-    a = noise(across / 0.05, along / 0.8)
-    b = noise(across / 0.021 + 311.0, along / 0.45 + 97.0)
+    a = noise(across / 0.032, along / 0.55)
+    b = noise(across / 0.014 + 311.0, along / 0.35 + 97.0)
     bristles = noise(across / 0.006 + 37.0, along / 0.22 + 511.0)
     heavy = noise(across / 0.32 + 701.0, along / 1.7 + 203.0)
-    return 0.46 * a + 0.26 * b + 0.10 * bristles + 0.18 * heavy, bristles
+    return 0.44 * a + 0.30 * b + 0.14 * bristles + 0.12 * heavy, bristles
 
 
-def brushed(across, along, cover=0.8):
+def brushed(across, along, cover=0.88):
     """How much olive lies at each place, 0 to 1, and the bristles' fine lines: strokes five centimetres wide and
     most of a metre long, thinner ones among them, and a slow change in how heavily the painter laid them on.
     `across` and `along` are metres across the strokes and along them; `cover` is the share of the linen hidden."""
     d, bristles = _strokes(across, along)
     level = _level(cover)
-    t = np.clip((d - level + 0.06) / 0.15, 0.0, 1.0)
+    t = np.clip((d - level + 0.10) / 0.24, 0.0, 1.0)
     return t * t * (3.0 - 2.0 * t), bristles
 
 
@@ -263,7 +266,8 @@ def streaked(across, along):
     paint, bristles = brushed(across, along)
     olive = np.array(STREAK, np.float32) / 255
     linen = np.array(LINEN, np.float32) / 255
-    k = (paint * (0.86 + 0.14 * bristles))[..., None]
+    # where the brush ran dry a thin wash of the olive still lies on the linen
+    k = (0.34 + 0.66 * paint * (0.86 + 0.14 * bristles))[..., None]
     colour = (linen * (1 - k) + olive * k) * (0.96 + 0.08 * bristles[..., None])
     return colour.astype(np.float32), np.ones(across.shape, np.float32)
 
@@ -273,6 +277,9 @@ def streaked(across, along):
 # SPAN metres a texel.
 WING_ISLANDS = ((1255, 1535), (1536, 1745))
 SPAN = 7.19 / 1356
+# The wings' strokes lie 20 to 30 degrees off the chord, the same way on both sides (the photographs of Carlson's
+# 403/17 and Omaka's replicas, photos/fokker-dr1/sources.md).
+SLANT = 0.45
 
 
 def wing_streaks(P, N):
@@ -282,14 +289,16 @@ def wing_streaks(P, N):
     h, w = P['x'].shape
     k = 2048.0 / w
     Y, X = np.mgrid[0:h, 0:w].astype(np.float32) * k
-    across, along = P['z'] + 0.27 * P['x'], P['x'].copy()
+    # (the tailplane's halves share their texels, each texel the place of one half or the other by turns: measured
+    # from the middle outward, both halves give a texel the same paint, and the strokes run unbroken)
+    across, along = np.abs(P['z']) + SLANT * P['x'], P['x'].copy()
     for n, (x0, x1) in enumerate(WING_ISLANDS):
         box = (X >= x0) & (X < x1) & (Y < 1470)
         m = box & (P['x'] > 0.5) & (N['y'] > 0.5)
         # which way the leading edge lies in the island
         ahead = np.sign(np.sum((X[m] - X[m].mean()) * (P['x'][m] - P['x'][m].mean()))) if m.any() else 1.0
         chord = (X - x0) * SPAN * ahead
-        across = np.where(box, Y * SPAN + 0.27 * chord + 50.0 * (n + 1), across)
+        across = np.where(box, Y * SPAN + SLANT * chord + 50.0 * (n + 1), across)
         along = np.where(box, chord, along)
     return streaked(across, along)
 
@@ -391,7 +400,10 @@ def iron_cross(where, field=None, border=0.0, ground=0.36):
 
 def crosses(field=RUDDER_WHITE, border=0.0, tail=True):
     """The fuselage's cross on its field, and the white rudder's."""
-    out = [dict(op='draw', draw=iron_cross('hull', field, border), where=aft, texels=hull_sides, not_parts=NOT_HULL)]
+    # (the hull's faces that lie apart from its islands too: one showed as a bar of streaks in the field)
+    out = [dict(op='draw', draw=iron_cross('hull', field, border), parts=HULL,
+                where=lambda P, N: aft(P, N) & (np.abs(N['z']) > 0.7)),
+           dict(op='draw', draw=iron_cross('hull', field, border), where=aft, texels=hull_sides, not_parts=NOT_HULL)]
     if tail:
         out += [dict(op='draw', draw=plain(RUDDER_WHITE, 0.02), parts=r'/fuselage/rudder$'),
                 dict(op='draw', draw=iron_cross('rudder'), parts=r'/fuselage/rudder$')]
@@ -440,6 +452,8 @@ def airframe(livery):
 
 _LIVERIES = {
     'factory': {'dr1': factory_finish() + struts(STRUT_OLIVE, legs=STRUT_OLIVE) + [
+        # the interplane struts in the undersides' turquoise, the cabanes and legs olive (Carlson's 403/17)
+        dict(op='draw', draw=plain(STRUT_TURQUOISE), parts=r'/wing_strut_(left|right)$'),
         dict(op='field', to=WHITE, parts=HULL, where=lambda P, N: aft(P, N) & sides(P, N)),
         # the cowling, the engine cover, wing mount and skid plate, and the wheel covers (its front ring's disc)
         dict(op='fill', to=OLIVE_BROWN, contrast=0.3,

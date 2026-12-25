@@ -110,6 +110,7 @@ def pieces(faces):
 
 def main():
     recipe = acsurfaces.load_recipe(os.path.join(SCRIPTS, 'surfaces', AIRCRAFT + '.py'))
+    recipe.DROPS = []           # the recipe drops the very parts that are looked for here
     at = {PREFIX + skin: (parts_at(recipe, sheet), names) for skin, (sheet, names) in SHEETS.items()}
     grey = np.asarray(Image.open(os.path.join(SRC, 'albd2_f.jpg')).convert('L').resize((2048, 2048)), float)
     total = collections.Counter()
@@ -129,6 +130,9 @@ def main():
                     x, y = (uv[:, 0] % 1) * 2048, (1 - uv[:, 1] % 1) * 2048
                     r = np.min([np.hypot(x - cx, y - cy) for cx, cy in COVERS], axis=0)
                     name = 'tyres' if r.max() > COVER else None
+                if name == 'engine' and os.path.basename(path) != AIRCRAFT + '.obj':
+                    name = None     # the engine's picture repeats across the sheet, onto the fin's texels: the
+                                    # engine itself is all in the airframe's file
                 if name == 'engine':
                     x, y = (uv.mean(0)[0] % 1) * 2048, (1 - uv.mean(0)[1] % 1) * 2048
                     engine.append((line, tuple(int(c[0]) for c in corners), grey[int(y) % 2048, int(x) % 2048]))

@@ -10,6 +10,7 @@ H=${HEAVY-/Users/jdolan/Coding/aces-sources/tools/pictures/heavy.sh}      # take
 D=target/aces/models/aircraft/spad-s7
 $P $A/aircraft/spad-s7/plain.py
 $P $A/aircraft/spad-s7/finishes.py
+$P $A/aircraft/spad-s7/cowl.py
 $H $P $A/acsurfaces.py build $A/surfaces/spad-s7.py
 $P $A/acdetail.py classes $A/detail/spad-s7.py
 $H $P $A/acdetail.py build $A/detail/spad-s7.py

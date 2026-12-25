@@ -77,6 +77,10 @@
      "tilt_p95": 3.97
     }
    },
+   "diffuse": {
+    "source": "~/Coding/aces-sources/sva5/up/panel_plain.png",
+    "tint_spread": 0.0
+   },
    "source": "Interior/Panel/panel.png"
   },
   "seat": {
@@ -113,8 +117,8 @@
     "ribbed": {
      "spec_mean": 0.179,
      "texels": 988455,
-     "tilt_mean": 8.6,
-     "tilt_p95": 21.21
+     "tilt_mean": 7.5,
+     "tilt_p95": 20.41
     },
     "strut": {
      "spec_mean": 0.3,

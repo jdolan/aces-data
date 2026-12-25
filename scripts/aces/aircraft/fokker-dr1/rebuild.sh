@@ -5,6 +5,9 @@ set -euo pipefail
 PY=${ACES_PYTHON:-/Users/jdolan/Coding/quetoo/src/tools/.venv/bin/python3}
 A=scripts/aces/aircraft/fokker-dr1
 $PY -I -B $A/finishes.py
+$PY -I -B $A/board.py
 $PY -I -B $A/crosses.py
+$PY -I -B scripts/aces/acleather.py scripts/aces/surfaces/fokker-dr1.py
 $PY -I -B scripts/aces/acsurfaces.py build scripts/aces/surfaces/fokker-dr1.py
+$PY -I -B scripts/aces/acdetail.py classes scripts/aces/detail/fokker-dr1.py
 $PY -I -B scripts/aces/acdetail.py build scripts/aces/detail/fokker-dr1.py
