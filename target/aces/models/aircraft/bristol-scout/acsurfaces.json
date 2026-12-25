@@ -2,12 +2,12 @@
  "materials": {
   "alt": {
    "hardness": 2.0,
-   "roughness": 0.0,
+   "roughness": 2,
    "specularity": 2.0
   },
   "asi": {
    "hardness": 2.0,
-   "roughness": 0.0,
+   "roughness": 2,
    "specularity": 2.0
   },
   "bristol1": {
@@ -32,12 +32,12 @@
   },
   "brushed_brass": {
    "hardness": 2.5,
-   "roughness": 0.0,
+   "roughness": 2,
    "specularity": 2.0
   },
   "brushed_brass_cea310": {
    "hardness": 2.5,
-   "roughness": 0.0,
+   "roughness": 2,
    "specularity": 2.0
   },
   "bscoutcp": {
@@ -62,37 +62,37 @@
   },
   "compass": {
    "hardness": 2.0,
-   "roughness": 0.0,
+   "roughness": 2,
    "specularity": 2.0
   },
   "compass-glass_8c9098_glass": {
    "hardness": 3.0,
-   "roughness": 0.0,
+   "roughness": 2,
    "specularity": 6.0
   },
   "compassdisc": {
    "hardness": 2.0,
-   "roughness": 0.0,
+   "roughness": 2,
    "specularity": 2.0
   },
   "glass_8c9098": {
    "hardness": 3.0,
-   "roughness": 0.0,
+   "roughness": 2,
    "specularity": 6.0
   },
   "glass_8c9098_glass": {
    "hardness": 3.0,
-   "roughness": 0.0,
+   "roughness": 2,
    "specularity": 6.0
   },
   "glasswindshield_glass": {
    "hardness": 3.0,
-   "roughness": 0.0,
+   "roughness": 2,
    "specularity": 6.0
   },
   "instruments": {
    "hardness": 2.0,
-   "roughness": 0.0,
+   "roughness": 2,
    "specularity": 2.0
   },
   "lerhone-9c": {
@@ -100,24 +100,19 @@
    "roughness": 2,
    "specularity": 2.5
   },
-  "lewis3": {
-   "hardness": 3.0,
-   "roughness": 2,
-   "specularity": 2.5
-  },
   "palette": {
    "hardness": 2.5,
-   "roughness": 0.0,
+   "roughness": 2,
    "specularity": 2.0
   },
   "ringsight": {
-   "hardness": 2.5,
-   "roughness": 0.0,
+   "hardness": 1.0,
+   "roughness": 2,
    "specularity": 2.0
   },
   "tach": {
    "hardness": 2.0,
-   "roughness": 0.0,
+   "roughness": 2,
    "specularity": 2.0
   }
  },
@@ -127,49 +122,25 @@
     "fabric": {
      "spec_mean": 0.18,
      "texels": 899057,
-     "tilt_mean": 2.38,
-     "tilt_p95": 7.22
-    },
-    "fittings": {
-     "spec_mean": 0.5,
-     "texels": 7,
-     "tilt_mean": 0.0,
-     "tilt_p95": 0.0
+     "tilt_mean": 1.23,
+     "tilt_p95": 2.98
     },
     "metal": {
-     "spec_mean": 0.555,
-     "texels": 589460,
-     "tilt_mean": 0.7,
-     "tilt_p95": 1.72
-    },
-    "prop": {
-     "spec_mean": 0.447,
-     "texels": 83649,
-     "tilt_mean": 2.29,
-     "tilt_p95": 5.33
+     "spec_mean": 0.557,
+     "texels": 374940,
+     "tilt_mean": 0.0,
+     "tilt_p95": 0.0
     },
     "ribbed": {
      "spec_mean": 0.172,
      "texels": 152164,
-     "tilt_mean": 5.85,
-     "tilt_p95": 11.83
-    },
-    "strut": {
-     "spec_mean": 0.299,
-     "texels": 90811,
-     "tilt_mean": 0.43,
-     "tilt_p95": 0.97
-    },
-    "tyre": {
-     "spec_mean": 0.1,
-     "texels": 112732,
-     "tilt_mean": 0.0,
-     "tilt_p95": 0.0
+     "tilt_mean": 2.47,
+     "tilt_p95": 5.03
     }
    },
    "diffuse": {
-    "source": "/Users/jdolan/Coding/aces-sources/bristol-scout/up/Bristol1.png",
-    "tint_spread": 0.0203
+    "source": "/Users/jdolan/Coding/polish-bristol-scout/scripts/aces/surfaces/../../../build/aircraft/bristol-scout.work/Bristol1.png",
+    "tint_spread": 0.0196
    },
    "source": "Bristol1.png"
   },
@@ -178,18 +149,12 @@
     "ribbed": {
      "spec_mean": 0.178,
      "texels": 2688195,
-     "tilt_mean": 6.18,
-     "tilt_p95": 14.31
-    },
-    "strut": {
-     "spec_mean": 0.305,
-     "texels": 4248,
-     "tilt_mean": 0.24,
-     "tilt_p95": 0.75
+     "tilt_mean": 5.12,
+     "tilt_p95": 12.89
     }
    },
    "diffuse": {
-    "source": "/Users/jdolan/Coding/aces-sources/bristol-scout/up/Bristol2.png",
+    "source": "~/Coding/aces-sources/bristol-scout/up/Bristol2.png",
     "tint_spread": 0.0198
    },
    "source": "Bristol2.png"
@@ -204,20 +169,14 @@
     },
     "interior": {
      "spec_mean": 0.294,
-     "texels": 1706207,
+     "texels": 1719865,
      "tilt_mean": 1.47,
-     "tilt_p95": 4.65
-    },
-    "strut": {
-     "spec_mean": 0.301,
-     "texels": 13886,
-     "tilt_mean": 0.39,
-     "tilt_p95": 0.96
+     "tilt_p95": 4.64
     }
    },
    "diffuse": {
-    "source": "/Users/jdolan/Coding/aces-sources/bristol-scout/up/BScoutCp.png",
-    "tint_spread": 0.0248
+    "source": "/Users/jdolan/Coding/polish-bristol-scout/scripts/aces/surfaces/../../../build/aircraft/bristol-scout.work/BScoutCp.png",
+    "tint_spread": 0.0
    },
    "source": "BScoutCp.png"
   },
@@ -231,7 +190,7 @@
     }
    },
    "diffuse": {
-    "source": "/Users/jdolan/Coding/aces-sources/bristol-scout/up/Lerhone-9C.png",
+    "source": "/Users/jdolan/Coding/polish-bristol-scout/scripts/aces/surfaces/../../../build/aircraft/bristol-scout.work/Lerhone-9C.png",
     "tint_spread": 0.0
    },
    "source": "Lerhone-9C.png"
@@ -256,9 +215,7 @@
   "cockpitmisc": {
    "cls": "metal",
    "source": "cockpitMisc.png",
-   "spec_mean": 0.513,
-   "tilt_mean": 0.44,
-   "tilt_p95": 1.17
+   "spec_mean": 0.513
   },
   "compass": {
    "spec_mean": 0.6,
@@ -271,13 +228,6 @@
   "instruments": {
    "spec_mean": 0.6,
    "uniform": true
-  },
-  "lewis3": {
-   "cls": "gunmetal",
-   "source": "Lewis3.png",
-   "spec_mean": 0.443,
-   "tilt_mean": 0.63,
-   "tilt_p95": 2.41
   },
   "tach": {
    "spec_mean": 0.6,
