@@ -83,15 +83,17 @@ UNIFORM = dict({k: 0.6 for k in ('instruments', 'alt', 'asi', 'tach', 'compass',
 # 0.093 to 0.424 m up and 0.32 m to each side.
 RIMS = [dict(name='cockpit', material='be12_fuse', box=((0.65, 0.07, -0.34), (1.51, 0.44, 0.34)))]
 
+# The glasses, the dials, the sight and the Vickers' palette are flat, as they ship: roughness 0, which a rebuild
+# would else raise to the skins'.
 MATERIALS = [
-    (r'.*glass.*', dict(hardness=3.0, specularity=6.0)),
+    (r'.*glass.*', dict(hardness=3.0, specularity=6.0, roughness=0.0)),
     (r'(be12_fuse|be12_wings)(-[A-Za-z0-9_-]+)?', dict(hardness=2.0, specularity=1.5)),
     (r'cockpit_1|cockpit_2', dict(hardness=2.0, specularity=1.5)),
     (r'lewis3', dict(hardness=3.0, specularity=2.5)),
-    (r'instruments|alt|asi|tach|compass|compassdisc', dict(hardness=2.0, specularity=2.0)),
+    (r'instruments|alt|asi|tach|compass|compassdisc', dict(hardness=2.0, specularity=2.0, roughness=0.0)),
     # the small fittings' textures: the magneto's and the sight's ring
-    (r'ringsight', dict(hardness=1.0, specularity=2.0)),            # black (acringsight.py)
-    (r'earlyblimp', dict(hardness=2.5, specularity=2.0)),
+    (r'ringsight', dict(hardness=1.0, specularity=2.0, roughness=0.0)),            # black (acringsight.py)
+    (r'earlyblimp', dict(hardness=2.5, specularity=2.0, roughness=0.0)),
     # the Vickers', as the S.E.5a's are
     (r'wood1(_[0-9a-f]{6})?', dict(hardness=2.5, specularity=2.0, normalmap='wood1', specularmap='wood1')),
     (r'brushed_alloy(_[0-9a-f]{6})?', dict(hardness=4.0, specularity=3.0, normalmap='brushed_alloy',
@@ -100,7 +102,7 @@ MATERIALS = [
                                             specularmap='brushed_brass2')),
     (r'bolt-m8(_[0-9a-f]{6})?', dict(hardness=3.0, specularity=2.0, normalmap='bolt-m8', specularmap='bolt-m8')),
     (r'rivet_888888', dict(hardness=3.0, specularity=2.0)),
-    (r'palette', dict(hardness=3.0, specularity=2.0)),
+    (r'palette', dict(hardness=3.0, specularity=2.0, roughness=0.0)),
     COAMING,
     # aircraft/raf-be12/finishes.py's own, which it writes whole: left as they are
     (r'cowl|exhaust|cover|propeller', {}),

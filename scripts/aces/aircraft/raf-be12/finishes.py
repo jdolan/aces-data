@@ -11,7 +11,7 @@ wheels' covers from one mottled picture.
   along each;
 - every wire: the shared gun steel; the control horns, the axle, the tail skid's pylon, the windscreen's frame and
   the airscrew's boss: the shared casting, a dark grey that takes the light as painted steel does;
-- the engine's cylinders: the shared casting; its exhaust pipes: exhaust, burnt steel, plain and dull;
+- the engine's cylinders: the shared black enamel; its exhaust pipes: exhaust, burnt steel, plain and dull;
 - the fuel line: the shared copper; the Lewis guns' stand: gun steel;
 - the tyres: the shared rubber; the wheels' covers: cover, doped linen in the fuselage's khaki;
 - the propeller: propeller, a picture from where each texel is on the blade (aircraft/aeg-g4/metals.py).
@@ -44,7 +44,7 @@ aeg.FOLDER, aeg.M = FOLDER, M                   # its propeller's picture, writt
 FUSE, WINGS = M + 'be12_fuse', M + 'be12_wings'
 X, UP, ACROSS = 0, 1, 2                         # an OBJ's axes: toward the nose, up, toward a wing
 CAST, BLUED, COPPER = 'materials/casting', 'materials/gunsteel', 'materials/copper'
-RUBBER, SPRUCE = 'materials/rubber', 'woods/spruce'
+RUBBER, SPRUCE, ENAMEL = 'materials/rubber', 'woods/spruce', 'materials/enamel'
 SHEET = 0.5                                     # metres to one repeat of the cowl's paint, and of the exhaust's steel
 NOSE = 2.8                                      # the fuselage ahead of this is the engine's panels, all metal
 COVER = 0.275                                   # a wheel's cover reaches this far from its axle; the tyre lies beyond
@@ -109,8 +109,9 @@ def lay_cowl(places):
 
 
 def lay_engine(places):
-    """The engine, by its pieces: each bank of cylinders, a piece of over a hundred faces and under a metre, on the
-    casting's grey (the shared engine metal's rust reads as camouflage on so plain a block); the exhaust pipe along each side of the fuselage, and its stubs, on burnt steel."""
+    """The engine, by its pieces: each bank of cylinders, a piece of over a hundred faces and under a metre, in the
+    shared black enamel, as the R.A.F. 4a's iron cylinders were (the shared engine metal's rust reads as camouflage on
+    so plain a block, and the casting as concrete); the exhaust pipe along each side of the fuselage, and its stubs, on burnt steel."""
     out = [None] * len(places)
     for part in aeg.pieces(places):
         some = [places[i] for i in part]
@@ -118,7 +119,7 @@ def lay_engine(places):
         if size[X] > 1.0 or len(part) < 50:
             laid = aeg.lay_tile(some, M + 'exhaust', SHEET)
         else:
-            laid = aeg.lay_tile(some, CAST)
+            laid = aeg.lay_tile(some, ENAMEL)
         for i, one in zip(part, laid):
             out[i] = (one[0].replace(M, ''), one[1])
     return out
@@ -171,7 +172,7 @@ def cowl():
     beside another shows no seam; no relief at all, which a face-by-face mapping would turn to flecks."""
     size = 256
     broad = noise((size, size), 60, 1916)
-    colour = np.array((56.0, 59.0, 60.0)) * (1 + 0.02 * broad)[..., None]
+    colour = np.array((46.0, 49.0, 50.0)) * (1 + 0.02 * broad)[..., None]
     write_material(FOLDER, M, 'cowl', colour, np.zeros((size, size)), np.full((size, size, 3), 46.0),
                    np.full((size, size), 140.0), FINISH['cowl'])
 
