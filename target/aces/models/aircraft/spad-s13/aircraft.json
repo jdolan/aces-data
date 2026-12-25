@@ -32,7 +32,7 @@
   "gLimit": 6,
   "crashSpeed": 4,
   // A scale of how much gunfire the aircraft itself takes, never the man in it, on which the Camel is 1.35; not a published figure (its ground is a page that was opened): renowned for strength and speed in a dive, box spars, wire cable bracing; no structural failures reported (its Wikipedia article).
-  "robustness": 2.3,
+  "robustness": 2.1,
   "wheels": [2.264, 0, -1.37],
   "skid": [-2.115, 0, -0.173],
   "track": 1.46,

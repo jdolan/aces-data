@@ -9,9 +9,10 @@ globals().update(places(AIRCRAFT))
 PATCHES = 2
 # Le Bourget's machine is clean and even, above and below (bourget-2.jpg, bourget-3.jpg): the dirt and the fading at
 # their full strength lay on the pale undersides as blotches, like a second camouflage.
-DIRT = 0.2
+DIRT = 0.12
 FADE_AMOUNT = 0.15
-OIL = 0.25
+OIL = 0.0
+WHEELS = []                     # the wheels' mud laid speckle on the lower wing's roots (09), where the survivor is clean
 
 SKINS = {
     'texture': dict(classes=from_surfaces(*FG)),

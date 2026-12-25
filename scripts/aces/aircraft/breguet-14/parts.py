@@ -233,6 +233,10 @@ def main():
         hp.lay_rods(obj, take(lambda parts, p, n: 'structure' in parts or parts == {'axes'}), STRUT)
         hp.lay_flat(obj, take(lambda parts, p, n: parts == {'entreroues'}), STRUT, (0, 2))
         hp.lay_rods(obj, take(lambda parts, p, n: only(parts, 'grille', 'bouchon', 'bol', 'tourparbrise', 'tourvitres')), CASTING)
+        # the radiator frame's thin sides and bottom, between the grille and the cowl, wore the sheet's orange and tan
+        hp.lay_rods(obj, take(lambda parts, p, n: 4.15 < p[:, 0].min() and p[:, 0].max() < 4.215 and p[:, 1].min() > -0.19
+                              and p[:, 1].max() < 0.57 and np.abs(p[:, 2]).max() < 0.33
+                              and np.ptp(p[:, 0]) > 0.02), STRUT)
         hp.lay_rods(obj, take(lambda parts, p, n: parts == {'echappe'}), EXHAUST)
         hp.lay_rods(obj, take(lambda parts, p, n: parts == {'pate'}), STRUT)
         if hp.lay_tyres(obj, at):

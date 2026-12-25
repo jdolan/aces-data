@@ -12,14 +12,14 @@ parts.py and fittings.py work on the OBJs in place and mark what they have done 
 wheels or the ring, first check out the OBJ from before (wheels.obj from a12c848d). `interior.jpg` and
 `interior_spec.png` come out a little different each rebuild; harmless.
 
+**Last pass, 25 Dec:** the hub is a round brass plate with eight bolts (hubplate() in fittings.py, materials/brass); the radiator
+frame's orange and tan strips are in the strut green (parts.py); RIB_LIMIT 16; OIL 0, DIRT 0.12.
+
 **Left to do**, worst first:
 - Cowl louvres are stepped slabs, radiator a grid over honeycomb (views 05, 04): the survivor has pressed slots and
   vertical shutter slats (bourget-1, -2, -6). Cure: new geometry in fittings.py, as wheels() replaced the covers.
-  A thin orange strip along the radiator's bottom edge and a red-brown one down its side were never traced: likely
-  faces still on the source's skin; find them with `parts_at()` in parts.py.
-- Propeller hub plate is the source's large leaf shape in casting grey: wants a small round brass plate, eight bolts.
 - Upper wing ribs read as broad soft bands (07); the trailing edges undulate unevenly (source geometry).
-- Speckle under the lower wing's roots (09) even at OIL 0.25: try OIL 0, or lower DIRT, in detail/breguet-14.py.
+- (Speckle under the lower wing's roots: gone, it was the wheels' mud; WHEELS = [] in detail/breguet-14.py.)
 - Brown/green border on the upper wing still faintly saw-toothed close up (07, left): the source's own steps.
 - Cockpit walls' grain coarse and earthy; the survivor's is plain plywood (bourget-5): see cockpit() in skin.py.
 - Rudder and roundel blue (BLUE in skin.py) is darker than the survivor's; the rudder's weights are left off.
@@ -35,8 +35,8 @@ wheels or the ring, first check out the OBJ from before (wheels.obj from a12c848
 - Changing texture.mat's specularity by hand: what acdetail computes (2.75) stands, by the Orchestrator's ruling.
 
 **Decisions that must survive:** Jay's saved `coaming.mat`, `coaming.jpg`, `coaming_spec.png`. The colours in
-skin.py's CAMOUFLAGE and parts.py's PAINT, taken from the Le Bourget survivor (bourget-1..6). RIB_LIMIT 20 in
-surfaces/breguet-14.py. Detail: PATCHES 2, DIRT 0.2, FADE_AMOUNT 0.15, OIL 0.25. Textures at 4096. Wire wheels,
+skin.py's CAMOUFLAGE and parts.py's PAINT, taken from the Le Bourget survivor (bourget-1..6). RIB_LIMIT 16 in
+surfaces/breguet-14.py. Detail: PATCHES 2, DIRT 0.2, FADE_AMOUNT 0.15, OIL 0, DIRT 0.12 (the last pass). Textures at 4096. Wire wheels,
 not discs. No `envmap sky` on the side window's two panes. aircraft.json: only the observer's seat, muzzle, hit box
 and arcs were moved (first round), to stand him in the ring.
 
