@@ -44,8 +44,12 @@ SKINS = {
             ridge(ROUGHNESS, name='lower wing', objects=r'/ailetissusB$', span='z', mirror=True, stations=G4_LOWER),
             ridge(ROUGHNESS, name='tailplane and elevator', objects=r'/proftissus$', span='z', mirror=True,
                  spacing=0.29, offset=0.268),
-            ridge(ROUGHNESS, name='fins and rudders', objects=r'/(derivetissus|derivecouvre|dir[DG]couvre[EI])$', span='y',
-                 spacing=0.2, offset=0.0),
+            # The fins and rudders are drawn at a third of the wings' strength: the rudders of the RAF Museum's
+            # G.3, no. 3066 (Wikimedia Commons, "London RAF Museum Hendon Caudron G.3 01.jpg"), are taut and all but
+            # flat, where its wings' ribs show plainly. At the wings' strength they read as dark bands, which Jay
+            # found too strong.
+            ridge(ROUGHNESS, 0.33, name='fins and rudders', objects=r'/(derivetissus|derivecouvre|dir[DG]couvre[EI])$',
+                  span='y', spacing=0.2, offset=0.0),
         ],
     ),
     'interior': dict(source='Interior/interior.png', material='aircraft/caudron-g4/interior',

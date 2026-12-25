@@ -9,6 +9,9 @@ $PY "$HERE/struts.py" $N        # struts, booms and skids onto the shared spruce
 $PY "$HERE/finishes.py" $N      # cowls onto an aluminium sheet of their own, wires onto the blued steel
 $PY "$HERE/bulkhead.py" $N      # the bulkhead and its instruments
 cd "$A"
-$PY acsurfaces.py build surfaces/$N.py
+# the heavy steps wait for a turn where the polishing sessions' queue is at hand
+HEAVY="$HOME/Coding/aces-sources/tools/pictures/heavy.sh"
+[ -x "$HEAVY" ] || HEAVY=
+$HEAVY $PY acsurfaces.py build surfaces/$N.py
 $PY acdetail.py classes detail/$N.py
-$PY acdetail.py build detail/$N.py
+$HEAVY $PY acdetail.py build detail/$N.py

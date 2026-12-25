@@ -66,13 +66,14 @@ TILE = 0.5          # metres that the cowl's picture covers, each way
 
 
 def sheet(folder, name):
-    """The cowl's material: aluminium sheet, at the shared aluminium's colour, shine and finish."""
+    """The cowl's material: aluminium sheet, at the shared aluminium's colour, shine and finish. It has no relief:
+    each face is mapped across the way it looks, so any slope turns from face to face and flecks the highlight."""
     shape = (256, 256)
     broad, cloud, streak = noise(shape, 24, 1915), noise(shape, 9, 1916), noise(shape, (3, 40), 1917)
     tone = 1 + 0.03 * broad + 0.015 * cloud + 0.012 * streak
     colour = np.array((91.0, 95.0, 98.0))[None, None] * tone[..., None]
     shine = np.dstack((140 * (1 + 0.04 * broad + 0.02 * streak),) * 3)
-    write_material(folder, 'aircraft/%s/' % name, 'cowl', colour, 0.2 * cloud, shine,
+    write_material(folder, 'aircraft/%s/' % name, 'cowl', colour, 0.0 * cloud, shine,
                    206 + 4 * broad, materials.FINISH['aluminium'][0])
 
 
