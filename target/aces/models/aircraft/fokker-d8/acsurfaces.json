@@ -10,6 +10,11 @@
    "roughness": 2.0,
    "specularity": 3.25
   },
+  "gun": {
+   "hardness": 2.5,
+   "roughness": 0.0,
+   "specularity": 2.0
+  },
   "tail": {
    "hardness": 1.0,
    "roughness": 2.0,
@@ -49,13 +54,13 @@
     "interior": {
      "spec_mean": 0.299,
      "texels": 541043,
-     "tilt_mean": 0.85,
-     "tilt_p95": 1.79
+     "tilt_mean": 0.83,
+     "tilt_p95": 1.76
     },
     "metal": {
      "spec_mean": 0.55,
      "texels": 302063,
-     "tilt_mean": 0.14,
+     "tilt_mean": 0.1,
      "tilt_p95": 0.39
     }
    },
@@ -64,7 +69,7 @@
   "tail": {
    "classes": {
     "ribbed": {
-     "spec_mean": 0.179,
+     "spec_mean": 0.177,
      "texels": 1716948,
      "tilt_mean": 4.27,
      "tilt_p95": 12.67
@@ -78,7 +83,7 @@
      "spec_mean": 0.294,
      "texels": 1269265,
      "tilt_mean": 0.47,
-     "tilt_p95": 0.96
+     "tilt_p95": 0.95
     },
     "ribbed": {
      "spec_mean": 0.175,

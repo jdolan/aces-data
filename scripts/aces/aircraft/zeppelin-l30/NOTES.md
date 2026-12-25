@@ -1,6 +1,6 @@
 # zeppelin-l30: where its polishing stands, 25 December 2026
 
-**State:** 1c09a13f on `polish-zeppelin-l30` (worktree `~/Coding/polish-zeppelin-l30`), merged into aces-data main. A plain
+**State:** see `git log` for the last commit on `polish-zeppelin-l30` (worktree `~/Coding/polish-zeppelin-l30`), merged into aces-data main. A plain
 cotton hull with a grid of longitudinals and frames, slab-sided blue-grey cars with open windows, a walk-in control cabin
 about the eye, broad dark propellers; right at a fighter's distance and by night in a searchlight, rough close up.
 
@@ -9,22 +9,24 @@ about the eye, broad dark propellers; right at a fighter's distance and by night
 `black.skin`, `model.cfg`), then `scripts/aces/acmaps.py`, then `scripts/aces/acocclusion.py zeppelin-l30` (1 min, always
 last). A second run changes nothing. `aircraft.json` was never touched. No `acsurfaces`/`acdetail` recipe: don't add one.
 
-**Left to do,** worst first (blind look on 1c09a13f; pictures in `pictures/zeppelin-l30-1c09a13f/`, `-r17` to `-r19`):
-1. Cabin from the eye (`lofted()`, `chart == 'forward'`, and the cabin block in `cars()`): toothed spikes on the sill at
-   each post (the posts' caps poke through: shorten the posts or drop the caps); the floor's box doesn't reach the walls
-   (follow the hull's width at each station); walls wear the outside sheet, stretched (a `cabin` material of wood lining);
-   wheels' rims thick and orange (shared `woods/spruce`: use the ship's own `wood`); no telegraph, no instruments.
-2. Wing and after cars: a bottle neck at the propeller where Brussels has a smooth tail fairing (`fw`/`fh` floor at
-   t < 0 in `lofted()`); exhaust lies along the sill, should hang low on straps; the wing car's window is 4 columns only
-   (`WINDOWS`).
-3. Struts turn pale to black part-way up (baked occlusion on the shared casting) and end square on the cloth: sink the
-   heads into the hull and add a foot plate. The propeller shaft crosses the after car at a slant.
-4. Hull: faint pale rectangles (the patches in `fabric()`: lower their strength); a hard light edge along the longitudinal
-   where `hull` meets `hull_lower` with bright ticks at the frames (the two materials' normals at the seam); the crosses
-   kink over the facets (their UVs are per panel; would need one projection over the 3x3 panels).
-5. Bow platform a plain dark box with thick rails, its gun never judged close; fins paper-thin, no rudder break showing;
-   a grey ball on the stern's tip. The gun's gunsteel/spruce were never seen close.
-6. Audit: 91 texels/m median on the hull (a 200 m ship; the atlas of 16 panels is the cure already, don't upscale).
+**Left to do:** nothing open before the blind look. What became of the list of 1c09a13f:
+- Cabin from the eye: **fixed** (cockpit picture). Its inside is a material of its own, `cabin` (ply lining in duralumin
+  frames, boards, the roof's cloth on arches); a floor from wall to wall; a bulkhead behind the eye; wheels in the ship's
+  walnut and brass; compass, two telegraphs, a board of dials, a chart table. The "spikes" were the painted window frames
+  of the outside sheet seen from within: that paint is gone, the bays have aluminium posts and rails.
+- Cars' tails: **fixed**: `taper()` draws the stern in evenly to the plate, no neck. Exhausts: **fixed**: a fat open
+  sleeve slung low on straps, as at Brussels. The wing car's small window: **dropped**, the photograph shows one small one.
+- Wing cars and outriggers hung 6 m off the hull: **fixed**, they hang 2 m off, as in L 30's picture; `aircraft.json`'s
+  four propeller hubs and four engine boxes moved with them, nothing else in it.
+- Struts' two tones: **dropped**: it is the hull's shadow falling on them, not a baked fault. They are thinner now.
+- Pale rectangles: **fixed** (patches at 0.03, soft-edged). The hard light edge along a longitudinal: **dropped**, it is
+  one flat facet lit and the next not, as L 49's photograph shows; the specks at the frames are the lacing's relief
+  catching light at that edge, a few pixels at 20 m. Crosses kinking over facets: **dropped**, paint on a faceted hull does.
+- Bow platform: **fixed**: a boarded deck along the hull's back, a light two-bar rail. Its gun is drawn by the game, not
+  the viewer. Fins thin: **dropped**, the R class's were thin braced planes; the hinge line is painted. The ball at the
+  stern's tip: **dropped**, it is the stern gunner's cockpit.
+- 91 texels/m on the hull: **dropped**, a 200 m ship; the atlas of panels is the cure.
+- The four failures of `check_g_aces` are main's own (the same four with main's data).
 
 **Tried, and no good:**
 - `box(mesh, 'metal', ...)`: only `cylinder()` maps 'metal'; a box gets a material that doesn't exist and draws near white.
