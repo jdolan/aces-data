@@ -47,10 +47,71 @@ def harmonic(window, mask, known, steps=400):
     return out
 
 
+HERE = os.path.dirname(os.path.abspath(__file__))
+SCRIPTS = os.path.dirname(os.path.dirname(HERE))
+# Varnished plywood, honey to orange-brown, as the Sk 1 at Malmen and the Vienna B.II show it
+# ("Albatros B.II (Sk-1) 04 (7713136876).jpg", "Albatros B.II im HGM Wien 2011.jpg" on Wikimedia Commons); the fabric,
+# of the wings, fin, rudder and tailplane, cream-yellow as theirs, and not the sheet's grey-white.
+VARNISH = np.array((150.0, 97.0, 50.0), np.float32)
+FABRIC = np.array((1.05, 1.01, 0.86), np.float32)
+WOOD, CLOTH = r'/fuselage$', r'/(ailes[HB2]|aileron[DG]|direction|profondeur)$'
+
+
+def fin_triangles():
+    """The texture triangles of the fin: the faces of tail.obj on the fuselage's part of the sheet that stand over the
+    fuselage's top (more than 0.45 up). Read from the shipped OBJ, which finishes.py has already given its parts."""
+    path = os.path.join(SCRIPTS, '..', '..', 'target', 'aces', 'models', 'aircraft', 'albatros-b2', 'tail.obj')
+    if not os.path.exists(path):
+        return []
+    v, vt, tris, material = [], [], [], None
+    for line in open(path):
+        p = line.split()
+        if line.startswith('v '):
+            v.append([float(a) for a in p[1:4]])
+        elif line.startswith('vt '):
+            vt.append((float(p[1]), float(p[2])))
+        elif line.startswith('usemtl '):
+            material = p[1]
+        elif line.startswith('f ') and material == 'aircraft/albatros-b2/texture_fuselage':
+            c = [q.split('/') for q in p[1:]]
+            if np.mean([v[int(q[0]) - 1][1] for q in c]) > 0.45:
+                for k in range(1, len(c) - 1):
+                    tris.append(tuple(vt[int(c[i][1]) - 1] for i in (0, k, k + 1)))
+    return tris
+
+
+def tint(up):
+    """The upscaled sheet's fuselage in varnished plywood and its fabric in cream, by where each part lies on it."""
+    import re
+    sys.path[:0] = [SCRIPTS, os.path.join(SCRIPTS, 'surfaces')]
+    import acsurfaces
+    recipe = acsurfaces.load_recipe(os.path.join(SCRIPTS, 'surfaces', 'albatros-b2.py'))
+    h, w = up.shape[:2]
+    wood, cloth = np.zeros((h, w), bool), np.zeros((h, w), bool)
+    for path, tris in acsurfaces.source_objects(recipe, 'texture.png').items():
+        if re.search(WOOD, path):
+            wood |= acsurfaces.draw_mask(tris, w, h)
+        elif re.search(CLOTH, path):
+            cloth |= acsurfaces.draw_mask(tris, w, h)
+    fin = fin_triangles()
+    if fin:                         # the fin is fabric on the Sk 1: its faces, in the fuselage's part of the sheet, are the cloth's
+        f = acsurfaces.draw_mask(fin, w, h)
+        wood &= ~ndimage.binary_dilation(f, iterations=2)
+        cloth |= f
+    wood = ndimage.binary_dilation(wood, iterations=4)
+    cloth = ndimage.binary_dilation(cloth & ~wood, iterations=4)
+    lum = up @ np.array([0.299, 0.587, 0.114], np.float32)
+    ply = np.clip(lum / max(float(np.median(lum[wood])), 1.0), 0.35, 1.6)[..., None]
+    up[wood] = np.clip(VARNISH[None] * ply[wood] ** 1.1, 0, 255)
+    up[cloth] = np.clip(up[cloth] * FABRIC[None], 0, 255)
+    return up
+
+
 def main():
     up_path, out_path = sys.argv[1:3]
     src = np.asarray(Image.open(SOURCE).convert('RGB'))
     up = np.asarray(Image.open(up_path).convert('RGB')).astype(np.float32)
+    up = tint(up)
     k = up.shape[0] / SHEET
     out = up.copy()
     lum_src = src.astype(np.float32) @ np.array([0.299, 0.587, 0.114], np.float32)
