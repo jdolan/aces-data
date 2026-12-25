@@ -1,0 +1,6 @@
+{
+	diffusemap aircraft/fokker-e3/tube
+	roughness 0.6
+	hardness 1.5
+	specularity 1.5
+}

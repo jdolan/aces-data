@@ -25,9 +25,9 @@
    "linen": 0.549
   },
   "default": {
-   "gloss_median": 14.5,
-   "spec_mean": 0.101
+   "gloss_median": 15.8,
+   "spec_mean": 0.108
   },
-  "specularity": 1.75
+  "specularity": 1.5
  }
 }

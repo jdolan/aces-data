@@ -59,6 +59,71 @@ def centre():
         print('%s: moved %.1f mm onto its axis' % (name, 1000 * np.linalg.norm(c)))
 
 
+def wheels():
+    """Each wheel is round about a point 1.5 to 2.5 mm off the axle it turns about, and wobbles: each connected piece
+    of wheels.obj moves onto the middle of the circle it is round in (acaxes.round_mesh, across the axle, which is
+    the aircraft's left; the file's axes are x, up, left, and aircraft.json's x, left, up)."""
+    import numpy as np
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
+    import acaxes
+    path = os.path.join(FOLDER, 'wheels.obj')
+    lines = open(path).read().split('\n')
+    at = [n for n, l in enumerate(lines) if l.startswith('v ')]
+    p = np.array([[float(a) for a in lines[n].split()[1:4]] for n in at])
+    key, parent = {}, []
+    ids = []
+    for q in p:
+        k = tuple(np.round(q, 5))
+        if k not in key:
+            key[k] = len(parent)
+            parent.append(len(parent))
+        ids.append(key[k])
+
+    def find(i):
+        while parent[i] != i:
+            parent[i] = parent[parent[i]]
+            i = parent[i]
+        return i
+    for line in lines:
+        if line.startswith('f '):
+            c = [ids[int(t.split('/')[0]) - 1] for t in line.split()[1:]]
+            for a, b in zip(c, c[1:]):
+                ra, rb = find(a), find(b)
+                if ra != rb:
+                    parent[ra] = rb
+    members = {}
+    for i in range(len(p)):
+        members.setdefault(find(ids[i]), []).append(i)
+    u, v = acaxes.across((0, 1, 0))
+    pivot = np.array((2.1707, 0.0, -1.16396))
+    moved = 0
+    for group in members.values():
+        mine = np.array([(p[i][0], p[i][2], p[i][1]) for i in group])
+        rel = np.unique(np.round(mine, 5), axis=0) - pivot
+        found = acaxes.round_mesh(np.stack([rel @ u, rel @ v], axis=1))
+        if not found or np.linalg.norm(found[0]) < 0.0002:
+            continue
+        shift = -(found[0][0] * u + found[0][1] * v)
+        for i in group:
+            p[i] = p[i] + np.array((shift[0], shift[2], shift[1]))
+            rest = lines[at[i]].split()[4:]
+            lines[at[i]] = ' '.join(['v'] + ['%.6f' % a for a in p[i]] + rest)
+        moved += 1
+    if moved:
+        open(path, 'w').write('\n'.join(lines))
+    print('wheels.obj: %d round pieces moved onto their axle' % moved)
+
+
+def tail_skid():
+    """The tail skid wore cast grey; the replicas' is bare ash like the wing skids (carlson's 403/17 photographs)."""
+    path = os.path.join(FOLDER, 'tail.obj')
+    text = open(path).read()
+    old, new = 'usemtl materials/casting\n', 'usemtl aircraft/%s/wood1\n' % AIRCRAFT
+    if old in text:
+        open(path, 'w').write(text.replace(old, new))
+    print('tail.obj: %d tail skid group to ash' % text.count(old))
+
+
 def under_crosses():
     """Moves the faces of dr1trans that lie under the lower wing half the sheet to the right."""
     for name in ('wing-left.obj', 'wing-right.obj'):
@@ -138,5 +203,7 @@ if __name__ == '__main__':
         materials.assign(AIRCRAFT, 'aircraft/%s/%s' % (AIRCRAFT, source), name)
     skids()
     centre()
+    wheels()
+    tail_skid()
     under_crosses()
     tail_under()

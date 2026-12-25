@@ -45,7 +45,7 @@ SKINS = {
             # nearly flat on the Shuttleworth machine, F904 (photos/raf-se5a/f904-ground-rear-wing-top.jpg), where the
             # wings' ribs stand as ridges: a third of the wings' strength
             dict(TAPE, name='fin and rudder', objects=r'/(derive|direction)$', span='y', spacing=0.2, offset=0.0,
-                 strength=1.6),
+                 strength=0.8),
         ],
     ),
     # the cockpit's walls wear the shared pine (aircraft/raf-se5a/cockpit.py): the interior's skin is gone
@@ -58,8 +58,8 @@ SKINS = {
 # f904-fuselage-serial-lacing.jpg), an olive khaki on the RAF Museum's F938 (f938-side-underside.jpg). PC10 here lies
 # between them, laid over the model's paint so that some of its mottle stays. The roundels were 89 texels in radius
 # with stepped edges: drawn again where they were, with the thin white ring that an upper surface's has.
-PC10 = (62, 52, 36)
-PANEL = (56, 53, 47)            # the engine bay's metal panels: a dark grey brown (f904-cowling-panel.jpg)
+PC10 = (43, 33, 24)             # a dark chocolate, as F904 wears it (f904-ground-side.jpg); it draws far lighter
+PANEL = (36, 35, 33)            # the engine bay's metal panels: a dark grey brown (f904-cowling-panel.jpg)
 CREAM = (196, 184, 152)         # clear-doped linen, underneath (f904-flying-underside.jpg)
 BLUE, WHITE, RED = (40, 54, 108), (228, 226, 218), (188, 44, 38)
 BAY = 1.75                      # the fuselage forward of this is metal, as aircraft/raf-se5a/finishes.py has it
@@ -77,14 +77,14 @@ def dope(P, N):
 
 
 def fin(P, N):
-    return flat(PC10, np.full(P['x'].shape, 0.92))
+    return flat(PC10, np.full(P['x'].shape, 0.97))
 
 
 def surfaces(P, N):
     """PC10 over what faces up of the wings and the tail; clear-doped cream over what faces down, where the model's
     paint is a mottled grey with a dark line about every edge."""
     up = N['y'] > 0
-    return marks.layers(flat(PC10, np.where(up, 0.82, 0.0)), flat(CREAM, np.where(up, 0.0, 0.8)))
+    return marks.layers(flat(PC10, np.where(up, 0.82, 0.0)), flat(CREAM, np.where(up, 0.0, 0.9)))
 
 
 def rudder(P, N):

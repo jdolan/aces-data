@@ -22,7 +22,10 @@ RIB_LIMIT = 24.0
 
 # The source's own relief on the linen is its painted mottle, which the engine drew as stucco on the fuselage's flat
 # sides and as ripples on the rudder: nearly none of it is kept. The weave stays.
-CLASSES = dict(CLASSES, fabric=dict(CLASSES['fabric'], detail=1.5), ribbed=dict(CLASSES['ribbed'], detail=1.5))
+# The generated weave, four texels to a thread, is two centimetres on this skin and read as sacking, cloudy in the
+# colour and cross-hatched in the shade: a fifth of its relief and of its tint is kept, as fine as the skin can draw.
+FINE = dict(detail=1.5, weave=0.005, tint_weave=0.004, weave_period=2.0)
+CLASSES = dict(CLASSES, fabric=dict(CLASSES['fabric'], **FINE), ribbed=dict(CLASSES['ribbed'], **FINE))
 
 # FGAddon's Fokker-Eindecker-EIII/Models, converted as target/aces/docs/models-fokker-e3.txt says.
 # The turned copy of the compass keeps the original's UVs. The wing is ailes and the warping panels ailesD1 to 3
@@ -67,7 +70,7 @@ MATERIALS = [
     (r'texture', dict(hardness=2.0, specularity=1.5)),
     (r'interior|panel|compass', dict(hardness=2.0, specularity=1.5)),
     # written whole by aircraft/fokker-e3/finishes.py, with their finishes: left as they are
-    (r'cowl|band|linen|lining|floor|propeller|gunsteel', {}),
+    (r'cowl|band|linen|lining|floor|propeller|gunsteel|tube', {}),
     # the dials' faces and the glass are flat: a roughness of 0, which a rebuild must not raise
     (r'alt|asi|tach|turn', dict(hardness=2.0, specularity=2.0, roughness=0.0)),
     (r'.*glass.*', dict(hardness=3.0, specularity=6.0, roughness=0.0)),

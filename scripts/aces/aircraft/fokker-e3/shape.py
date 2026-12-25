@@ -8,7 +8,7 @@ Three corrections to the Fokker E.III's shape, in its shipped OBJs:
   over a frame of steel tube 2.5 cm thick. Each is pressed toward its own middle plane until its rim is that thick;
 - the compass, inside the instrument board's edge: it stood on the board's angled wing, nearer the pilot, and hung
   past the board's lower corner as he sees it. It and its glass turn to face aft, flat on the board under the
-  airspeed dial, at 85% of their size.
+  airspeed dial, at 85% of their size, and are then made round as he sees them.
 
     shape.py
 
@@ -30,6 +30,7 @@ RIM = 0.025                     # how thick a tail surface is, in metres
 BOARD = 2.135                   # the instrument board's face, along the fuselage
 COMPASS = (0.478, -0.113)       # where the compass's middle goes: up, and across the cockpit
 DEEP = 0.03                     # how far the compass stands off the board, pressed flat as the other dials are
+ROUND_DIAL, FOOT = 0.062, 0.428   # the compass glass's diameter once round, and its case's foot, in metres
 SMALLER = 0.85                  # and how much smaller it is made, to fit under the airspeed dial
 X, UP, ACROSS = 0, 1, 2
 
@@ -155,6 +156,32 @@ def compass(path):
     return np.degrees(angle)
 
 
+def round_compass(path):
+    """Makes the compass's dial round as the pilot sees it. Pressed flat, the bowl's tilted glass was an oval twice
+    as wide as high: it and its case are narrowed and heightened about their middle until the glass is a circle, and
+    stood on the board's lower edge."""
+    body, rest, rows, v = read(path)
+    own = sorted({i for _, f in faces_of(body, M + 'compass') for i in f})
+    low, high = v[own].min(0), v[own].max(0)
+    glass = faces_of(body, M + 'glass_ffffff')
+    dial = []
+    for part in rewood.pieces([[str(i + 1) for i in f] for _, f in glass], v):
+        piece = sorted({i for k in part for i in glass[k][1]})
+        if (v[piece] >= low - 0.02).all() and (v[piece] <= high + 0.02).all():
+            dial = piece
+    wide, tall = np.ptp(v[dial, ACROSS]), np.ptp(v[dial, UP])
+    if not dial or wide < tall * 1.1:
+        return 0
+    index = sorted(set(own) | set(dial))
+    middle = (low + high) / 2
+    size = ROUND_DIAL / np.array((wide, tall))                  # across, and up
+    v[index, ACROSS] = middle[ACROSS] + (v[index, ACROSS] - middle[ACROSS]) * size[0]
+    v[index, UP] = (v[index, UP] - low[UP]) * size[1] + FOOT
+    put(body, rows, v, index)
+    open(path, 'w').write('\n'.join(body + rest) + '\n')
+    return wide / tall
+
+
 def main():
     done = []
     tyres = sum(tyre(os.path.join(FOLDER, name)) for name in ('wheels.obj', 'wheels-2.obj'))
@@ -167,6 +194,8 @@ def main():
     moved = compass(os.path.join(FOLDER, 'fokker-e3.obj'))
     if moved:
         done.append('the compass turned %.0f degrees onto the board' % moved)
+    if round_compass(os.path.join(FOLDER, 'fokker-e3.obj')):
+        done.append('the compass made round')
     print('; '.join(done) or 'the shapes are as they should be')
 
 

@@ -289,3 +289,8 @@ LIVERIES = {
     'rfc': british('A213'),
     'rfc2': british('A6718'),
 }
+
+# Each skin's padding takes its neighbours' paint, so that the rudder's rim and a part's edge show no ring of dope.
+for _livery in LIVERIES.values():
+    for _skin in _livery:
+        _livery[_skin] = _livery[_skin] + [dict(op='bleed', radius=16)]
