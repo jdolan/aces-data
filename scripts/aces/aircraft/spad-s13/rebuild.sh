@@ -8,6 +8,7 @@ PY=${ACES_PYTHON:-/Users/jdolan/Coding/quetoo/src/tools/.venv/bin/python3}
 HEAVY=${ACES_HEAVY:-$HOME/Coding/aces-sources/tools/pictures/heavy.sh}
 cd "$A"
 "$PY" -I -B "$HERE/plain.py"
+"$PY" -I -B "$HERE/cockpit.py"
 "$PY" -I -B "$HERE/finishes.py"
 "$HEAVY" "$PY" -I -B acsurfaces.py build surfaces/spad-s13.py
 "$HEAVY" "$PY" -I -B acdetail.py build detail/spad-s13.py

@@ -74,7 +74,9 @@ SKINS = {
                    offset=0.0)],
     ),
     'dentro': dict(
-        source='objects/DENTRO.png', material='aircraft/spad-s13/dentro',
+        # cockpit.py's: the walls doped linen and the tank painted, where the package had them red and blue
+        source=os.path.expanduser(UP + 'DENTRO_plain.png'), material='aircraft/spad-s13/dentro',
+        diffuse=UP + 'DENTRO_plain_ultrasharp-4x.png',
         parts=[('cockpit', None, 'interior')],
         rewooded=True,
     ),
@@ -97,7 +99,7 @@ MATERIALS = [
     (r'panel', dict(hardness=2.0, specularity=2.0)),
     (r'propeller', dict(hardness=2.5, specularity=2.0)),
     (r'fuso_glass', dict(hardness=3.0, specularity=6.0, roughness=0.0)),
-    (r'exhaust', dict(hardness=1.0, specularity=1.5, roughness=1.0)),      # finishes.py's own
+    (r'exhaust', dict(hardness=1.0, specularity=2.2, roughness=1.0)),      # finishes.py's own
     (r'strut', dict(hardness=1.0, specularity=3.25, roughness=1.25)),      # the shared spruce's values
     COAMING,
 ]

@@ -16,6 +16,8 @@ COCKPITS = [dict(at=(1.2, 0.62, 0.0), radius=0.5)]
 WALKWAYS = [((0.6, -0.7, 0.35), (1.8, 0.0, 1.0))]
 WHEELS = [dict(at=(2.26, -1.04, 0.75), reach=1.0, amount=0.45)]
 PATCHES = 7
+# The surviving machines' undersides are clean pale dope: less grime than the fleet's, which gathers on what faces down.
+GRIME = 0.55
 
 FUSO = [
     'linen',

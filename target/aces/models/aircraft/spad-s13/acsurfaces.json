@@ -43,7 +43,7 @@
   "exhaust": {
    "hardness": 1.0,
    "roughness": 1.0,
-   "specularity": 1.5
+   "specularity": 2.2
   },
   "fuso": {
    "hardness": 2.0,
@@ -132,27 +132,31 @@
   "dentro": {
    "classes": {
     "interior": {
-     "spec_mean": 0.296,
+     "spec_mean": 0.297,
      "texels": 760803,
-     "tilt_mean": 0.55,
-     "tilt_p95": 2.03
+     "tilt_mean": 0.46,
+     "tilt_p95": 1.68
     }
    },
-   "source": "objects/DENTRO.png"
+   "diffuse": {
+    "source": "~/Coding/aces-sources/spad13/up/DENTRO_plain_ultrasharp-4x.png",
+    "tint_spread": 0.0
+   },
+   "source": "/Users/jdolan/Coding/aces-sources/spad13/up/DENTRO_plain.png"
   },
   "fuso": {
    "classes": {
     "fabric": {
      "spec_mean": 0.179,
      "texels": 1034824,
-     "tilt_mean": 0.94,
-     "tilt_p95": 1.96
+     "tilt_mean": 0.89,
+     "tilt_p95": 1.85
     },
     "metal": {
      "spec_mean": 0.551,
      "texels": 610853,
-     "tilt_mean": 0.37,
-     "tilt_p95": 1.43
+     "tilt_mean": 0.36,
+     "tilt_p95": 1.4
     },
     "ribbed": {
      "spec_mean": 0.179,

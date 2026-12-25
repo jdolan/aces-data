@@ -174,10 +174,10 @@ def exhaust():
     shape = (256, 256)
     broad, fine = noise(shape, 40, 1913), noise(shape, 1.5, 1914)
     tone = 1 + 0.04 * broad + 0.012 * fine
-    colour = np.array((33.0, 27.0, 23.0))[None, None] * tone[..., None]
-    shine = 30 * (1 + 0.06 * broad)
+    colour = np.array((50.0, 42.0, 36.0))[None, None] * tone[..., None]
+    shine = 46 * (1 + 0.06 * broad)
     write_material(FOLDER, M, 'exhaust', colour, 0.03 * fine, np.dstack((shine, shine * 0.97, shine * 0.94)),
-                   110 + 6 * broad, (1.0, 1.0, 1.5))
+                   110 + 6 * broad, (1.0, 1.0, 2.2))
 
 
 def strut():
@@ -193,8 +193,10 @@ def strut():
     edge = np.exp(-((d - BAND / 2) / 0.004) ** 2)[None, :]      # the tape's edges, where it stands off the wood
     weave = noise((size, size), 0.7, 1917)
     load = lambda name: np.asarray(Image.open(os.path.join(woods, name)).resize((size, size), Image.LANCZOS), float)
-    colour = load('spruce.jpg')[..., :3]
-    tape = np.array((124.0, 116.0, 94.0))[None, None] * (1 + 0.03 * weave)[..., None]
+    # warmed and lightened to the orange amber of the varnished struts of the Memorial Flight's S3836 and Dayton's
+    # machine (photos/spad-s13/sources.md)
+    colour = load('spruce.jpg')[..., :3] * np.array((1.25, 1.22, 1.08))
+    tape = np.array((112.0, 104.0, 84.0))[None, None] * (1 + 0.03 * weave)[..., None]
     colour = colour * (1 - band[..., None]) + tape * band[..., None]
     colour *= (1 - 0.18 * edge * (1 - band))[..., None]         # a thin shadow beside each binding
     spec = load('spruce_spec.png')

@@ -34,13 +34,15 @@ RUDDERS = [(0, 0, 327, 556), (0, 584, 327, 1150)]       # the rudder's two sides
 COVERS = (1140, 1152, 1520, 1512)                       # the outer wheel covers' star
 LEGS = (1522, 1152, 2048, 1512)                         # the undercarriage's legs and the axle's fairing
 RING = (231, 1150, 312, 1910)                           # the nose ring, red
+COWLS = [(310, 1150, 890, 1910), (325, 20, 570, 510), (1800, 520, 2048, 985)]   # the cowl's panels, and each side's
+COWL_PAINT = (112, 84, 46)                              # a dull chestnut brown
 COWL = (340, 1300, 700, 1480)                           # clean cowl paint, which the ring takes
 # ali: the 1 on the upper wing, and the squadron's stripe from one point to the other, this wide.
 ONE = (1232, 22, 1388, 400)
 STRIPE = ((500.0, 425.0), (885.0, 0.0), 80.0)
 
 LINEN = (226, 221, 205)             # the rudder, before a livery paints its stripes
-PALE = (172, 167, 150)              # legs and wheel covers: a pale grey cream, darker than it looks in the sun
+PALE = (176, 168, 140)              # legs and wheel covers: a cream, darker than it looks in the sun
 
 
 def box(rect, shape, k):
@@ -91,6 +93,20 @@ def fuso(rgb, k):
         rgb = flat(rgb, box(rect, shape, k), LINEN, k, 11 + i)
     rgb = flat(rgb, box(COVERS, shape, k), PALE, k, 21)
     rgb = flat(rgb, box(LEGS, shape, k), PALE, k, 22)
+    # the fuselage's greens: the upscale drew their grain as blades of grass, which is smoothed to the paint under it
+    r, g, b = rgb[..., 0], rgb[..., 1], rgb[..., 2]
+    green = (g > 1.12 * r) & (g > 1.3 * b) & box((327, 0, 2048, 1150), shape, k)
+    a = ndimage.gaussian_filter(green.astype(np.float32), 2 * k)[..., None]
+    soft = np.stack([ndimage.gaussian_filter(rgb[..., c], 3.5 * k) for c in range(3)], -1)
+    rgb = rgb * (1 - a) + soft * a
+    # the cowl's panels: the package's bright orange, dulled toward the brown of the camouflage that the surviving
+    # machines' cowls are painted in (Smith IV, S3836: photos/spad-s13/sources.md); its light and dark are kept
+    lum = rgb @ np.array([0.2126, 0.7152, 0.0722], np.float32)
+    orange = (rgb[..., 0] > 1.25 * rgb[..., 1]) & (rgb[..., 1] > 1.6 * rgb[..., 2])
+    panels = orange & (box(COWLS[0], shape, k) | box(COWLS[1], shape, k) | box(COWLS[2], shape, k))
+    a = 0.75 * ndimage.gaussian_filter(panels.astype(np.float32), k)[..., None]
+    dull = np.array(COWL_PAINT, np.float32) / 255
+    rgb = np.clip(rgb * (1 - a) + (lum / 0.36)[..., None] * dull * a, 0, 1)
     # the ring: the cowl's paint, with the ring's own light and dark (its rivets and seams)
     ring = box(RING, shape, k)
     lum = rgb @ np.array([0.2126, 0.7152, 0.0722], np.float32)
