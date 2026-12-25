@@ -59,6 +59,8 @@ RIDGE_DRAWN = 16.0
 # as the engine shades them (its normal map times its material's roughness, the one saved in its .mat).
 # acsurfaces.py softens any set that is steeper, and makes none stronger. Lower it, and rebuild, to soften the
 # ribs everywhere. The Albatroses that Jay found too strong drew 46 to 48; at 30 the B.II's ribs still read.
+# An aircraft whose ribs show more or less than this sets its own RIB_LIMIT in its recipe, with what says so: modern
+# colour photographs of surviving or replica machines, where there are good ones.
 RIB_LIMIT = 30.0
 
 

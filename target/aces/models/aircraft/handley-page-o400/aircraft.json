@@ -1,6 +1,6 @@
 {
-  // Handley Page O/400, two Rolls-Royce Eagle VIII, 268 kW (360 hp) each; a bomber, though its
-  // model is the airliner, and unarmed
+  // Handley Page O/400, two Rolls-Royce Eagle VIII, 268 kW (360 hp) each; a bomber, whose model is
+  // the airliner's, with its windows closed and its gun positions cut (scripts/aces/aircraft/handley-page-o400/wartime.py)
   "title": "Handley Page O/400",
   "nations": [ "britain", "usa" ],
   // Empty 3795 kg: its loaded mass less its crew, fuel, bullets and bombs (published: 3856 kg published empty).
@@ -50,17 +50,27 @@
       "weapon": "nose-gun.obj", "post": "nose-post.obj",
       "tip": [0.914, 0.002, 0.074], "pivot": [0.179, -0.001, 0.076], "hang": [-25, -60],
       "hitBoxes": [ { "mins": [8.58, -0.3, -0.9], "maxs": [9.18, 0.3, 0.25] } ] },
-    // the rear gunner, whose cabin is closed: his arc is its roof and what the wings leave
-    { "gun": "lewis", "muzzle": [0.5, 0, -0.1], "bearing": [122, 155], "elevation": [-45, 78],
-      "hitBoxes": [ { "mins": [0.2, -0.3, -0.95], "maxs": [0.8, 0.3, 0.2] } ] }
+    // the dorsal gunner, at the hatch in the spine aft of the wings, with the same gun and ring; the bomber carried
+    // a pair of Lewis there, and a mount fires one
+    { "gun": "lewis", "muzzle": [2.0, 0, 0.48], "bearing": [70, 180], "elevation": [0, 85], "masks": [[70, 77.5, 50, 72.5], [70, 87.5, 0, 60], [87.5, 90, 0, 20], [137.5, 180, 0, 10]],
+      "weapon": "nose-gun.obj", "post": "nose-post.obj",
+      "tip": [0.914, 0.002, 0.074], "pivot": [0.179, -0.001, 0.076], "hang": [-25, -60],
+      "hitBoxes": [ { "mins": [1.7, -0.3, -0.38], "maxs": [2.3, 0.3, 0.77] } ] },
+    // the ventral gunner, who fires down and aft through the trapdoor in the floor: its muzzle is at the trapdoor,
+    // where he held it lying prone. He is drawn standing over it, for want of that stance, and so with no gun in his
+    // hands, which would be drawn a metre above where it fires from
+    { "gun": "lewis", "muzzle": [0.86, 0, -1.42], "bearing": [135, 180], "elevation": [-85, -10],
+      "hitBoxes": [ { "mins": [0.55, -0.3, -1.5], "maxs": [1.55, 0.3, 0.0] } ] }
   ],
   "seats": [
     // the pilot, on the right
     { "origin": [8.01106, -0.26999, -0.7733] },
     // the nose gunner
     { "origin": [8.88106, 0, -0.6133], "stance": "standing" },
-    // the rear gunner
-    { "origin": [0.50106, 0, -0.7233], "stance": "standing" }
+    // the dorsal gunner, on his platform
+    { "origin": [2.0, 0, -0.08], "stance": "standing" },
+    // the ventral gunner, on the floor ahead of his trapdoor
+    { "origin": [1.25, 0, -0.86], "stance": "standing" }
   ],
   // its bomb sight, which hangs beneath the nose on the left, where the observer aims from
   "bombSight": [8.82, 0.26, -1.92],

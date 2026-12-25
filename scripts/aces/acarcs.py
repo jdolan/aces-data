@@ -44,7 +44,12 @@ MASKS = 4
 
 # What a mounting could swing to where a source says that it could not reach all that the model leaves
 # clear: (aircraft, mount) -> (least bearing, greatest bearing, lowest elevation, highest elevation), and why.
-SWING = {}
+SWING = {
+    # The Handley Page O/400's ventral gunner lies facing aft over a trapdoor 0.48 m long and 0.6 m wide: the muzzle
+    # is in it, so the rays clear the cabin's walls as his own coaming, and find the whole sky below. An estimate: he
+    # could lay the gun within 45 degrees of dead astern, and no nearer level than 10 degrees below it.
+    ('handley-page-o400', 2): (135.0, 180.0, -85.0, -10.0),
+}
 
 MARKER = '// Each mount\'s "bearing", "elevation" and "masks" are written by scripts/aces/acarcs.py from the model; rerun it after a conversion.'
 

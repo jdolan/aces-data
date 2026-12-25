@@ -1,0 +1,6 @@
+{
+	diffusemap aircraft/aeg-g4/cylinder
+	roughness 1
+	hardness 1.5
+	specularity 2
+}
