@@ -321,6 +321,18 @@ def hull_crosses(colour, gloss, section):
         stamp(colour, gloss, (cx, cy), HULL_CROSS_SIZE, HSCALE)
 
 
+def paint_cowl():
+    n = 512
+    cloud = noise((n, n), 40, 1930).astype(np.float32)
+    streak = noise((n, n), (1.0, 30), 1931).astype(np.float32)
+    colour = np.empty((n, n, 3), np.float32)
+    colour[:] = np.array((86, 88, 88), np.float32)
+    colour *= (1 + 0.05 * cloud + 0.03 * streak)[..., None]
+    height = 0.25 * streak
+    write_material(FOLDER, M, 'cowl', colour, height, np.dstack((np.full((n, n), 42.0),) * 3), np.full((n, n), 120.0),
+                   (1.0, 1.3, 2.0))
+
+
 def main():
     objs = {os.path.basename(p): Obj(p) for p in sorted(glob.glob(os.path.join(FOLDER, '*.obj')))}
     section = Section(fuselage_model([objs['pfalz-d3.obj'], objs['tail.obj']]))
@@ -332,6 +344,7 @@ def main():
         if moved:
             said.append('%d of %s' % (moved, name))
     paint_wings()
+    paint_cowl()
     colour, height, shine, gloss, cloud = paint_hull()
     hull_crosses(colour, gloss, section)
     write_material(FOLDER, M, 'hull', colour, height, np.dstack((np.round((shine + 3 * cloud) / 2) * 2,) * 3), gloss,

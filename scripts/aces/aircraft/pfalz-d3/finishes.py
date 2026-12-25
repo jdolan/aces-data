@@ -40,9 +40,10 @@ SPRUCE, STEEL, ENGINE, CASTING, GUNSTEEL, RUBBER, ALUMINIUM, ENAMEL, BRASS = (
     'woods/spruce', 'materials/steel', 'materials/engine', 'materials/casting', 'materials/gunsteel',
     'materials/rubber', 'materials/aluminium', 'materials/enamel', 'materials/brass')
 RADIATOR, COPPER = 'materials/radiator', 'materials/copper'
+COWL = M + 'cowl'                                   # the nose's sheet: its own dull grey, not the shared bright aluminium
 # the metres that one repeat of each picture covers (woods.py's TILE_CM, materials.py's FINISH)
 o400.TILE.update({STEEL: (0.15, 0.15), ENGINE: (0.5, 0.5), CASTING: (0.25, 0.25), ENAMEL: (0.25, 0.25),
-                  BRASS: (0.1, 0.1), ALUMINIUM: (1.0, 0.25), RADIATOR: (0.098, 0.097), COPPER: (0.15, 0.15)})
+                  BRASS: (0.1, 0.1), ALUMINIUM: (1.0, 0.25), RADIATOR: (0.098, 0.097), COPPER: (0.15, 0.15), COWL: (1.0, 1.0)})
 
 
 def kind(name, material, faces, lo, hi):
@@ -59,7 +60,7 @@ def kind(name, material, faces, lo, hi):
     if name == 'wheels.obj':
         return RUBBER if n > 1000 else STEEL if n < 100 else None
     if name == 'propeller-hub.obj':
-        return ALUMINIUM
+        return COWL
     if name.startswith(('elevator', 'rudder')):
         return STEEL if long < 0.12 else None
     if name == 'tail.obj':
@@ -73,32 +74,38 @@ def kind(name, material, faces, lo, hi):
             return STEEL
         if n == 768 or (size[1] > 0.8 and n > 100) or (size[1] > 0.45 and n >= 200):
             return SPRUCE                                               # the interplane struts
+        if size[1] > 0.1 and n < 700:
+            return COWL                                                 # a filler's post, in dull sheet metal
         return STEEL if n < 700 else None
     # pfalz-d3.obj
     if material == PANEL:
+        if x > 1.85 and y > 0.3:
+            return ENGINE                                               # the engine's pipes, which wore the cockpit's atlas
         return STEEL if rod else None
     if n >= 1200 and size[0] > 1.0:
         return None                                                     # the fuselage's skin, the centre section
     if 1.0 < x < 2.6 and lo[1] < 0.85 and hi[1] > 1.0 and size[1] > 0.35 and hi[2] - lo[2] < 1.0 and n < 1200:
         return SPRUCE                                                   # the centre-section struts
+    if lo[1] > 0.95 and n > 100:
+        return ENGINE                                                   # the radiator's hoses
     if 0.45 < x < 2.2 and 0.45 < y < 0.9 and abs(z) < 0.3:
         return GUNSTEEL
     if abs(y) > 1.0 and size[2] > 1.2:
         return SPRUCE if size[0] > 0.3 else STEEL                       # the axle's fairing, its axle
     if x > 2.05 and y > 0.3:
         if long > 1.0:
-            return ALUMINIUM                                            # the cowl's top
+            return COWL                                                 # the cowl's top
         if size[1] > 0.25 and size[0] < 0.2:
             return ENGINE                                               # a cylinder
         if long > 0.3 and not rod:
-            return CASTING
-        return STEEL if rod or n > 5000 else ENGINE
+            return ENGINE if lo[1] > 0.5 else CASTING                   # the exhaust is dark; the crankcase below it is cast
+        return STEEL if long < 0.04 else ENGINE                        # pipes and jackets are black enamel
     if x > 3.3:
-        return ALUMINIUM
+        return COWL
     return STEEL
 
 
-BOXED = (ALUMINIUM, CASTING, RADIATOR, COPPER)
+BOXED = (ALUMINIUM, CASTING, RADIATOR, COPPER, COWL)
 
 # The cowling's rear edge: forward of this, the fuselage's shell is the engine's metal panels. Its sides' edge slants
 # back at the bottom, as the source's black panels did.
@@ -143,7 +150,7 @@ def main():
                 p = np.array([obj.p[c[0] - 1] for face in group for c in face])
                 if name == 'pfalz-d3.obj' and material == SKIN and len(group) > 1200 and np.ptp(p[:, 1]) > 1.0:
                     group, cowl = cowling(obj, group)           # the fuselage's, which the cowl is part of
-                    moved.setdefault(ALUMINIUM, []).extend(cowl)
+                    moved.setdefault(COWL, []).extend(cowl)
                     kept.extend(group)
                     continue
                 target = kind(name, material, group, p.min(0), p.max(0))
