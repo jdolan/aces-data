@@ -15,7 +15,8 @@ the cowling read as lichen, the tubes as camouflage, the pushrods as white stick
   its boss's plate, by aircraft/aeg-g4/metals.py);
 - a steel band round the cowling's aft edge, with rivets: band, new faces;
 - the gun's body: gunsteel, this aircraft's own, as acgunmetal.py lays it; the windscreen's glass, clear;
-- the cockpit's lining, which was oak planks: lining, the fuselage's linen from inside behind its tube frame;
+- the cockpit's lining, which was oak planks: lining, the fuselage's linen from inside behind its tube frame; its floor
+  boards, which were orange pine: floor, dark worn wood;
 - the Oberursel: its cylinders and fins on the shared engine metal, its crankcase, pushrods and plugs on the casting's
   grey (the shared bright steel reads white on a rod), its tappets on brass, and its rockers, valve cages and the
   airscrew's boss on gun steel.
@@ -259,6 +260,21 @@ def lay_lining(places):
     return out
 
 
+def floor():
+    """The cockpit's floor boards, which were orange pine: dark, worn wood, five boards to the half metre, their
+    grain along the fuselage, scuffed pale where boots rub."""
+    size = 512
+    y, x = (np.mgrid[0:size, 0:size] + 0.5) / size
+    grain, broad = noise((size, size), (1.5, 60), 1931), noise((size, size), 50, 1932)
+    board = y * 5
+    gap = np.clip(1 - np.minimum(board % 1, 1 - board % 1) / 0.04, 0, 1)
+    each = np.random.default_rng(1933).uniform(-0.08, 0.08, 5)[np.floor(board).astype(int) % 5]
+    tone = 1 + each + 0.10 * grain + 0.12 * np.clip(broad, 0, None) - 0.55 * gap
+    colour = np.array((58.0, 44.0, 32.0)) * tone[..., None]
+    write_material(FOLDER, M, 'floor', colour, 0.10 * grain - 0.8 * gap, np.full((size, size, 3), 26.0), 70,
+                   (1.0, 1.0, 1.25))
+
+
 def lining():
     """The cockpit's sides as the cockpit of the reproduction 246/16 shows them (surfaces/fokker-e3.py): no timber,
     but the fuselage's doped linen seen from inside, darker and warmer than outside, behind its frame of steel tube:
@@ -434,7 +450,9 @@ def move(path, at):
             p = v[[int(c[0]) - 1 for c in corners]]
             uv = vt[[int(c[1]) - 1 for c in corners]]
             if material == INTERIOR:                    # interior/interieur, the sheet's oak: the lining
-                what = 'lining' if (uv[:, 0] % 1 < 0.5).all() and (uv[:, 1] % 1 > 0.5).all() else None
+                top = (uv[:, 1] % 1 > 0.5).all()        # interior/planchet, its pine: the floor
+                what = None if not top else 'lining' if (uv[:, 0] % 1 < 0.5).all() else \
+                    'floor' if (uv[:, 0] % 1 > 0.5).all() else None
             else:
                 what = 'engine' if material == ENGINE else kind(parts_of(at, uv), p, uv)
             if what:
@@ -444,7 +462,8 @@ def move(path, at):
     fresh, groups, gone = [], collections.defaultdict(list), set()
     for what, faces in kinds.items():
         places, uvs = [f[2] for f in faces], [f[3] for f in faces]
-        laid = {'nose': lay_nose, 'lining': lay_lining, 'tail': lay_tail, 'wheel': lay_wheel,
+        laid = {'nose': lay_nose, 'lining': lay_lining,
+                'floor': lambda q: [('floor', [(c[X] / BAY, c[ACROSS] / BAY) for c in one]) for one in q], 'tail': lay_tail, 'wheel': lay_wheel,
                 'tubes': lambda q: aeg.lay_tile(q, CAST), 'wires': lambda q: aeg.lay_tile(q, BLUED),
                 'propeller': lambda q: lay_propeller(q, uvs), 'engine': lambda q: lay_engine(q, uvs)}[what](places)
         for (k, corners, _, _), (target, uv) in zip(faces, laid):
@@ -475,6 +494,7 @@ def main():
     cowl()
     linen()
     lining()
+    floor()
     glass()
     aeg.propeller([os.path.join(FOLDER, 'propeller.obj')])
     varnish()
