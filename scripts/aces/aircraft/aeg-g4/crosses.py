@@ -36,6 +36,7 @@ PAD = 3                     # texels about a face that take its edge's place: th
 CELL = 0.05                 # metres: a marking's texels nearer than this are of one marking
 SMALL = 0.3                 # metres: no cross is smaller across than this
 DEEP = 2.0                  # texels: white this far within an arm's edge is surely within the arm
+FABRIC = 28.0               # a texel brighter than this, within an arm, is white or fabric still to be painted
 FEW = 12                    # white texels within an arm that are a JPEG's strays, not paint to be done
 
 
@@ -201,7 +202,7 @@ def open_ends(image, pos, side, far, owner, faces, name):
         alpha[tone <= BLACK] = 0
         # white well within an arm is paint to be done. Its edge is not: it is soft once painted, and the width
         # measured moves by a part of a texel from one run to the next, which would paint the edge again each time.
-        strays = int((measured & deep & (tone > BLACK)).sum())
+        strays = int((measured & deep & (tone > FABRIC)).sum())      # a JPEG's ringing is darker than any fabric
         if strays <= FEW:
             alpha[:] = 0                                # painted already: a JPEG's stray texels at the most
         n = int((alpha > 0).sum())
