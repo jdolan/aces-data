@@ -3,7 +3,7 @@
 Repaints the Sopwith Dolphin's nose and forward fuselage, in its clean skin. The source paints the engine's panels,
 the decking about the cockpit and the fuselage's sides under it one pale grey, mottled brown: in the game they are
 chalk white, stained, from the airscrew to behind the pilot. The RAF Museum's C3988 has them in a smooth light grey
-paint (photos/sopwith-dolphin/hendon-nose-detail.jpg, hendon-front-fuselage-detail.jpg): they take that grey, as
+paint (photos/sopwith-dolphin/hendon-nose-cowl-propeller-hub.jpg, hendon-nose-exhaust-radiator-left.jpg): they take that grey, as
 the engine's cover has (finishes.py), with no mottle; the source's panel lines, rivets and lacing, which are far
 darker than its mottle, are kept.
 
