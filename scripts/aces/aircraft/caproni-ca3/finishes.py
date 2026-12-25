@@ -313,6 +313,31 @@ def split_interior(obj):
     return len(faces)
 
 
+def smooth(obj):
+    """The booms' noses under the outer engines are a few flat faces each, and were lit as such. Each corner there
+    takes the mean of the normals of the faces that meet at it, less any that turn more than 70 degrees from its own."""
+    faces = [f for f in obj.groups.get(HULL, [])
+             if all(2.15 < obj.p[c[0] - 1][0] and 1.7 < abs(obj.p[c[0] - 1][2]) < 2.5 for c in f)]
+    at = collections.defaultdict(list)
+    normals = []
+    for face in faces:
+        p = np.array([obj.p[c[0] - 1] for c in face])
+        n = np.cross(p[1] - p[0], p[2] - p[0])
+        if np.dot(n, facing(obj, face)) < 0:
+            n = -n
+        normals.append(n)                               # its length is twice the face's area, which weighs it
+        for c in face:
+            at[tuple(np.round(obj.p[c[0] - 1], 4))].append(n)
+    for face, own in zip(faces, normals):
+        unit = own / max(np.linalg.norm(own), 1e-12)
+        for i, c in enumerate(face):
+            near = [n for n in at[tuple(np.round(obj.p[c[0] - 1], 4))]
+                    if np.dot(n, unit) > 0.342 * np.linalg.norm(n)]
+            mean = np.sum(near, axis=0) if near else own
+            mean = mean / max(np.linalg.norm(mean), 1e-12)
+            face[i] = (c[0], c[1], obj.normal(np.round(mean, 4)))
+
+
 def texel(xy):
     assert -2 <= xy[0] <= SIZE + 2 and -2 <= xy[1] <= SIZE + 2, xy
     return (round(float(xy[0]) / SIZE, 6), round(1 - float(xy[1]) / SIZE, 6))
@@ -326,6 +351,8 @@ def main():
             continue
         obj = Obj(path)
         moved = split(obj, at) + split_interior(obj)
+        if os.path.basename(path) == 'caproni-ca3.obj':
+            smooth(obj)
         obj.groups = collections.OrderedDict((k, v) for k, v in obj.groups.items() if v)
         obj.write()
         if moved:
