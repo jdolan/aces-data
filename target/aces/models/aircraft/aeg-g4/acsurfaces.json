@@ -151,7 +151,7 @@
      "tilt_p95": 0.86
     },
     "strut": {
-     "spec_mean": 0.301,
+     "spec_mean": 0.3,
      "texels": 267978,
      "tilt_mean": 0.16,
      "tilt_p95": 0.75

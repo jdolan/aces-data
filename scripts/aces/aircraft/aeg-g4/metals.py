@@ -33,7 +33,7 @@ M = 'aircraft/aeg-g4/'
 X, UP, ACROSS = 0, 1, 2         # an OBJ's axes: toward the nose, up, toward a wing
 TILE = 0.25                     # metres to one repeat of a metal of its own
 GUN = 64.0                      # a gunner's gun is at 64 to the metre (acweapon.py)
-ALLOY = (50.0, 53.0, 56.0)      # cast aluminium, far darker than it looks: the sun is strong
+ALLOY = (54.0, 53.0, 52.0)      # cast aluminium, the shared casting's own colour: the engine in one finish
 # The metals that the aircraft share (materials.py), which a part here wears by name: a finish that Jay tunes
 # reaches them. The airscrews' flanges, the small nuts and the guns' steel; the castings, pipes and fittings; the filler caps; the tyres.
 BLUED, CAST, BRASS, RUBBER = 'materials/gunsteel', 'materials/casting', 'materials/brass', 'materials/rubber'
