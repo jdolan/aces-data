@@ -7,12 +7,16 @@ from shared import from_surfaces, places
 AIRCRAFT = 'albatros-d1'
 
 globals().update(places(AIRCRAFT, exhausts='right'))
+# The oil that weeps about the engine stood as brown blots on the plywood ahead of the louvre, where the flying D.II
+# is clean wood (photos/albatros-d1): a little of it stays.
+for engine in ENGINES:
+    engine['weep'] = 0.2
 PATCHES = 6
 # The chips along every panel's edge stood as a comb of white glints along the varnished fuselage's top, and the
 # grime's streaks as fans in its sheen: a varnished machine shows a broad, even satin (photos/albatros-d1).
 WEAR = 0.3
 SCRATCHES = 0.4
-GRIME = 0.5
+GRIME = 0.2
 
 SKINS = {
     # The plywood is classed wood, not lacquer: lacquer's sharp sheen glinted white on every grain of the relief along
