@@ -5,8 +5,11 @@ them all from the two skins: the struts from four swatches of blotched wood, the
 engine, the exhausts and the nose's panels from clouded greys that the relief turned to stone, the tyres and the
 wheels' covers from one mottled picture.
 
-- the nose's panels, the decking before the cockpit, the engine's fairings and scoop, and the tank under the upper
-  wing: cowl, a grey paint of this aircraft's own on smooth sheet, with no relief;
+- the nose's panels and the decking before the cockpit, where the skin draws them in metal: panels, the skin's own
+  drawing of them (their rivets, joints, hinges and blister, where each face already samples it) in an even grey
+  paint, without the clouds that the relief turned to stone;
+- the rest of the nose, the engine's fairings and scoop, and the tank under the upper wing, which the skin draws
+  stretched or not at all: cowl, the same grey paint, plain, with no relief;
 - the interplane, cabane and undercarriage struts, the wing skids and the tail skid: the shared spruce, its grain
   along each;
 - every wire: the shared gun steel; the control horns, the axle, the tail skid's pylon, the windscreen's frame and
@@ -32,13 +35,18 @@ sys.path[:0] = [SCRIPTS, os.path.join(SCRIPTS, 'surfaces')]
 import acaxes, acsurfaces, rewood
 from acmaps import noise, write_material
 from PIL import Image
+from scipy import ndimage
 
 spec = importlib.util.spec_from_file_location('aeg_metals', os.path.join(SCRIPTS, 'aircraft', 'aeg-g4', 'metals.py'))
 aeg = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(aeg)
 
 FOLDER = os.path.normpath(os.path.join(SCRIPTS, '..', '..', 'target', 'aces', 'models', 'aircraft', 'raf-be12'))
-CLEAN = os.path.normpath(os.path.join(SCRIPTS, '..', '..', 'src', 'aces', 'aircraft', 'raf-be12'))
+SHEETS = os.path.join(os.path.expanduser(os.environ.get('ACES_SOURCES', '~/Coding/aces-sources')), 'raf-be12', 'up')
+GREY = (60.0, 64.0, 66.0)                       # the cowl's paint
+# The part of the fuselage's sheet that holds every metal panel: its left half, its upper five eighths. The panels'
+# picture is that part alone.
+CROP = (0.5, 0.625)
 M = 'aircraft/raf-be12/'
 aeg.FOLDER, aeg.M = FOLDER, M                   # its propeller's picture, written here
 FUSE, WINGS = M + 'be12_fuse', M + 'be12_wings'
@@ -49,7 +57,7 @@ SHEET = 0.5                                     # metres to one repeat of the co
 NOSE = 2.8                                      # the fuselage ahead of this is the engine's panels, all metal
 COVER = 0.275                                   # a wheel's cover reaches this far from its axle; the tyre lies beyond
 # Each material of this aircraft's own: roughness, hardness, specularity. surfaces/raf-be12.py holds the same.
-FINISH = {'cowl': (0.5, 1.25, 2.0), 'exhaust': (0.75, 1.0, 1.5), 'cover': (1.0, 1.0, 1.5),
+FINISH = {'cowl': (0.5, 1.25, 2.0), 'panels': (0.75, 1.25, 2.0), 'exhaust': (0.75, 1.0, 1.5), 'cover': (1.0, 1.0, 1.5),
           'propeller': (0.75, 1.25, 3.0)}
 
 # what each source part is laid as
@@ -103,6 +111,11 @@ def metal(skin, uv):
 
 
 # ---- laying each kind
+
+def lay_panels(uvs):
+    """The panels keep their places on the fuselage's sheet, in the part of it that is their picture."""
+    return [('panels', [((u % 1) / CROP[0], ((v % 1) - (1 - CROP[1])) / CROP[1]) for u, v in uv]) for uv in uvs]
+
 
 def lay_cowl(places):
     return [('cowl', aeg.box(p, (SHEET, SHEET))) for p in places]
@@ -167,12 +180,28 @@ LAY = {
 
 # ---- the textures
 
+def panels():
+    """The metal panels' picture, from the fuselage's sheet: what the source draws finer than a few centimetres (the
+    rivets, the joints between panels, the hinges, the blister's edge) is kept, as light and dark on the cowl's grey
+    and as relief; its clouds of white and dark, broader than that, are not."""
+    sheet = np.asarray(Image.open(os.path.join(SHEETS, 'be12_fuse.png')).convert('L'), float)
+    h, w = sheet.shape
+    part = sheet[:int(h * CROP[1]), :int(w * CROP[0])]
+    fine = part / np.maximum(ndimage.gaussian_filter(part, 10.0 * w / 2048), 8.0)
+    fine = np.clip(ndimage.gaussian_filter(fine, 0.7), 0.55, 1.3)
+    broad = noise(part.shape, 80, 1920)
+    colour = np.array(GREY) * (fine * (1 + 0.02 * broad))[..., None]
+    shine = 46.0 * np.clip(fine, 0.7, 1.2)
+    write_material(FOLDER, M, 'panels', colour, 0.6 * (fine - 1), np.dstack((shine,) * 3),
+                   np.full(part.shape, 140.0), FINISH['panels'])
+
+
 def cowl():
     """The engine's panels: grey paint on sheet metal, smooth. Clouded faintly and broadly, so that a face laid flat
     beside another shows no seam; no relief at all, which a face-by-face mapping would turn to flecks."""
     size = 256
     broad = noise((size, size), 60, 1916)
-    colour = np.array((60.0, 64.0, 66.0)) * (1 + 0.02 * broad)[..., None]
+    colour = np.array(GREY) * (1 + 0.02 * broad)[..., None]
     write_material(FOLDER, M, 'cowl', colour, np.zeros((size, size)), np.full((size, size, 3), 46.0),
                    np.full((size, size), 140.0), FINISH['cowl'])
 
@@ -220,8 +249,9 @@ def move(path, found, skin, survey):
             what = what.pop() if len(what) == 1 else None
             if wheels and material == FUSE:
                 what = 'wheels'
-            elif parts == {'fuselage'} and p[:, X].mean() > 1.3 and (
-                    metal(skin, uv) or (p[:, X].mean() > NOSE and abs(aeg.facing(p)[X]) < 0.7)):
+            elif parts == {'fuselage'} and p[:, X].mean() > 1.3 and metal(skin, uv):
+                what = 'panels' if (uv[:, 0] % 1).max() < CROP[0] and (uv[:, 1] % 1).min() > 1 - CROP[1] else 'cowl'
+            elif parts == {'fuselage'} and p[:, X].mean() > NOSE and abs(aeg.facing(p)[X]) < 0.7:
                 what = 'cowl'
             if what:
                 kinds[what].append((k, corners, p, uv))
@@ -238,7 +268,7 @@ def move(path, found, skin, survey):
     fresh, groups, gone = [], collections.defaultdict(list), set()
     for what, faces in kinds.items():
         places, uvs = [f[2] for f in faces], [f[3] for f in faces]
-        laid = lay_propeller(uvs) if what == 'propeller' else LAY[what](places)
+        laid = lay_propeller(uvs) if what == 'propeller' else lay_panels(uvs) if what == 'panels' else LAY[what](places)
         for (k, corners, _, _), (target, uv) in zip(faces, laid):
             for c, one in zip(corners, uv):
                 fresh.append('vt %.5f %.5f' % tuple(one))
@@ -302,13 +332,14 @@ def main():
     recipe = acsurfaces.load_recipe(os.path.join(SCRIPTS, 'surfaces', 'raf-be12.py'))
     recipe.DROPS = [r'^rafbe12/propdisk$']          # the recipe drops the parts that this moves: here they are wanted
     found = {FUSE: parts_at(recipe, 'be12_fuse.png'), WINGS: parts_at(recipe, 'be12_wings.png')}
-    skin = np.asarray(Image.open(os.path.join(CLEAN, 'be12_fuse.jpg')).convert('RGB'))
+    skin = np.asarray(Image.open(os.path.join(SHEETS, 'be12_fuse.png')).convert('RGB'))
     total = collections.Counter()
     for path in sorted(glob.glob(os.path.join(FOLDER, '*.obj'))):
         total.update(move(path, found, skin, survey))
     if survey:
         return
     cowl()
+    panels()
     exhaust()
     cover()
     aeg.propeller([os.path.join(FOLDER, 'propeller.obj')])
