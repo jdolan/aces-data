@@ -23,7 +23,7 @@ DROPS = [r'^propulsion/(propeller_disk|engine_disk)$']
 # per unit height), spec: the specular map's base, varied by grime by up to `grime`.
 CLASSES = {
     'ribbed': dict(colour=(230, 60, 60), about='doped linen over ribs: wings, ailerons, axle wing, '
-                   'tailplane, elevator, rudder; strong ribs', detail=12.0, weave=0.025, tint_weave=0.02,
+                   'tailplane, elevator, rudder; the source paint\'s own mottle raised as relief read as stucco, so little of it', detail=1.5, weave=0.025, tint_weave=0.02,
                    spec=0.18, grime=0.5),
     'metal': dict(colour=(60, 140, 255), about='sheet metal: cowling, engine cover, skid plate, wing '
                   'mount, wheel covers; nearly flat, bright', detail=2.0, spec=0.55, grime=0.3),
