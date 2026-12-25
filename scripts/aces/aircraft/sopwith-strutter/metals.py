@@ -7,7 +7,7 @@ struts, wires, tyres and woodwork into the fittings' skin, a few texels to a par
 - the Clerget's nine cylinders: cylinder, dark turned steel unrolled about each, browned by heat toward its head;
   its crankcase and back plate on the shared casting, its pushrods, rockers, nuts and the airscrew's flanges on the
   shared gun steel, its induction pipes on the shared copper;
-- the cowling's inside and its cheeks: cowl, dull sheet aluminium with no relief, wrapped about the engine's axis;
+- the cowling, inside and out, and its cheeks: cowl, dull sheet aluminium with no relief, wrapped about the engine's axis;
 - the Scarff ring, its plate, posts and bow: the shared gun steel; the Vickers, the Lewis, the crankcase and the
   pushrods: steel, near black and near neutral; the Lewis's grip: gunstock, walnut;
 - the interplane and centre-section struts, the tail skid and the wing-tip skids: the shared spruce, the grain along
@@ -131,8 +131,8 @@ def mahogany():
     image = np.asarray(Image.open(path).convert('RGB')).astype(float)
     wood = image[..., 0] > image[..., 2] * 1.25               # not the boss's steel
     soft = np.dstack([ndimage.gaussian_filter(image[..., k], 14) for k in range(3)])
-    image[wood] = (0.25 * image + 0.75 * soft)[wood]          # the plies nearer one another, or they read as stripes
-    image[wood] = np.clip(image[wood] * np.array((1.25, 1.05, 0.95)), 0, 255)
+    image[wood] = (0.15 * image + 0.85 * soft)[wood]          # the plies nearer one another, or they read as stripes
+    image[wood] = np.clip(image[wood] * np.array((1.08, 1.0, 0.95)), 0, 255)
     Image.fromarray(image.round().astype(np.uint8)).save(path, quality=92)
 
 
@@ -208,21 +208,25 @@ def lay_iron(places, colours):
     return each(places, lay)
 
 
+def wrapped(some):
+    """Faces of the cowling on its sheet, wrapped about the engine's axis; those that face ahead or aft, flat."""
+    turns = round(2 * np.pi * 0.55 / SHEET)
+    laid = []
+    for p in some:
+        q = p - (0, AXIS, 0)
+        if abs(aeg.facing(p)[X]) > 0.8:
+            laid.append(('cowl', [(a[UP] / SHEET, a[ACROSS] / SHEET) for a in q]))
+        else:
+            laid.append(('cowl', list(zip(aeg.about(q, np.eye(3)[UP], np.eye(3)[ACROSS]) * turns, q[:, X] / SHEET))))
+    return laid
+
+
 def lay_alloy(places, colours):
     """The cowling's alloy wrapped about the engine's axis; the Scarff ring's plate, posts and bow on gun steel; the
     struts' sockets and the wings' plates on the casting."""
     def lay(some, points, low, high):
         if low[X] > 3.2 and len(some) > 500:
-            turns = round(2 * np.pi * 0.55 / SHEET)
-            laid = []
-            for p in some:
-                q = p - (0, AXIS, 0)
-                if abs(aeg.facing(p)[X]) > 0.8:
-                    laid.append(('cowl', [(a[UP] / SHEET, a[ACROSS] / SHEET) for a in q]))
-                else:
-                    laid.append(('cowl', list(zip(aeg.about(q, np.eye(3)[UP], np.eye(3)[ACROSS]) * turns,
-                                                  q[:, X] / SHEET))))
-            return laid
+            return wrapped(some)
         if 0.2 < low[X] and high[X] < 1.2 and low[UP] > 0.45 and abs(points[:, ACROSS].mean()) < 0.5:
             return tiled(some, BLUED)
         return tiled(some, 'paint')
@@ -243,6 +247,11 @@ def lay_lewis(places, colours):
     """The observer's Lewis: its grip, which hangs, on walnut; the rest on the dark steel."""
     return each(places, lambda some, points, low, high: tiled(
         some, 'gunstock' if np.ptp(points[:, UP]) > 2 * np.ptp(points[:, X]) else 'steel', 0.12))
+
+
+def lay_cowl(places, colours):
+    """The cowling's outside and its cheeks, which the conversion paints khaki as the fabric is: sheet aluminium."""
+    return each(places, lambda some, points, low, high: wrapped(some) if low[X] > 3.25 else None)
 
 
 def lay_covers(places, colours):
@@ -339,6 +348,7 @@ def main():
         total['gun'] += move(path, 'gun', lay_gun, None, scale)
         total['parabellum'] += move(path, 'parabellum', lay_lewis, None, scale)
         total['fittings'] += move(path, 'fittings', lay_fittings, skin, scale)
+        total['fittings'] += move(path, 'fuselage', lay_cowl)
         if os.path.basename(path).startswith('wheels'):         # the covers' outer faces, in a squadron's red and white
             total['fittings'] += move(path, 'fuselage', lay_covers)
     aeg.FINISH = dict(aeg.FINISH, propeller=FINISH['propeller'], gunstock=FINISH['gunstock'])

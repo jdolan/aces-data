@@ -21,7 +21,7 @@ SKINS = {
     'wings': dict(classes=from_surfaces(), wear=0.45, scratches=0.35, dirt=0.3),
     # the cowling's paint hardly chipped: at full wear it is flecked white all over
     'fuselage': dict(classes=from_surfaces(metal='paint'), wear=0.3, scratches=0.3),
-    'tail': dict(classes=from_surfaces()),
+    'tail': dict(classes=from_surfaces(), dirt=0.3),
     'fittings': dict(classes=from_surfaces(strut='paint')),
     'propeller': dict(classes=from_surfaces()),
     'dials': dict(classes=['gauge'], positional=False),

@@ -17,7 +17,8 @@ ROUGHNESS = 2.0
 
 CLASSES = dict(CLASSES,
                ribbed=dict(CLASSES['ribbed'], detail=4.0),
-               fabric=dict(CLASSES['fabric'], detail=6.0),
+               # the maker's paint is soft: raised as relief at the fleet's strength it is a smeared weave
+               fabric=dict(CLASSES['fabric'], detail=3.0),
                leather=dict(colour=(140, 70, 40), about='the coamings and the seat: leather; a grain', detail=8.0,
                             spec=0.3, grime=0.4))
 
