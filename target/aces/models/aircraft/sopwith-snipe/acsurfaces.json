@@ -5,6 +5,11 @@
    "roughness": 2.0,
    "specularity": 2.0
   },
+  "board": {
+   "hardness": 1.5,
+   "roughness": 1.0,
+   "specularity": 2.0
+  },
   "brass": {
    "hardness": 2.0,
    "roughness": 2.0,
