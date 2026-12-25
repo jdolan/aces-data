@@ -184,6 +184,7 @@ def open_ends(image, pos, side, far, owner, faces, name):
         black = np.median(image[rr, cc][is_black & heart], axis=0)
         alpha = np.zeros(len(rr))
         deep = np.zeros(len(rr), bool)
+        inside = np.zeros(len(rr), bool)                # within an arm's length, to where its white ends
         arms = []
         for s, t in ((u, v), (-u, v), (v, u), (-v, u)):         # its four arms: each along +s, across t
             arm = measure(s, t, is_white, is_black, texel)
@@ -194,12 +195,14 @@ def open_ends(image, pos, side, far, owner, faces, name):
             within = np.minimum(t - arm[2], arm[3] - t)         # how far within the black's edges
             alpha = np.maximum(alpha, np.clip(within / texel + 0.5, 0, 1) * (s > 0))
             deep |= (within > DEEP * texel) & (s > 0)
+            inside |= (s > 0) & (s < arm[1] - 0.5 * texel)
         if len(arms) < 4:
             continue
         found += 1
         # The black is left. The fabric between the arms' edges is painted too: where the black layer and the white
         # have a hole (a wing's cross lies over the aileron's hinge), the fabric under shows as a dark slit.
         alpha[tone <= BLACK] = 0
+        alpha[(tone <= WHITE) & ~inside] = 0            # not past the arms' ends, where it is the wing's own
         # white well within an arm is paint to be done. Its edge is not: it is soft once painted, and the width
         # measured moves by a part of a texel from one run to the next, which would paint the edge again each time.
         strays = int((measured & deep & (tone > FABRIC)).sum())      # a JPEG's ringing is darker than any fabric
