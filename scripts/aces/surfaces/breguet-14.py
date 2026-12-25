@@ -14,7 +14,12 @@ SOURCE = '~/Coding/aces-sources/dl-Breguet-14/x/Breguet-14/Models'
 FILES = [('breguet14.ac', 'breguet14'), ('Interior/interior.ac', 'interior'),
          ('Interior/Panel/panel.ac', 'panel'), ('Interior/Seat/seat.ac', 'seat'),
          ('Interior/Panel/Instruments/pedals-yoke/pedals-yoke.ac', 'pedals-yoke')]
+# Of the airframe, only the fabric still wears the skin: aircraft/breguet-14/parts.py moved the struts (structure),
+# the undercarriage (axes, entreroues), the wires (cables*), the exhaust (echappe), the radiator's bars (grille), the
+# filler cap (bouchon), the propeller and its boss (helice, bol), the wheels (roue*), the tail skid (pate) and the
+# windows' frames to materials of their own, and the fuselage's nose with them (so `rewooded`, below).
 DROPS = [r'^breguet14/(propblur|propdisc|cachesfenetres)$', r'^interior/(intparbrise\.001|intcachefentres)$',
+         r'^breguet14/(structure|axes|entreroues|cable.*|echappe|grille|bouchon|helice|bol|roue[DG]|pate|tourparbrise|tourvitres)$',
          r'/HDR[^/]*$']
 
 SKINS = {
@@ -25,11 +30,10 @@ SKINS = {
         rules=[
             (r'/(ailesH|ailesB|ailes2|aileron[DG]|direction|profondeur)$', 'ribbed'),
             (r'/fuselage$', 'fabric'),
-            (r'/(echappe|grille|bouchon|trous|bol|tourparbrise|tourvitres)$', 'metal'),
-            (r'/roue[DG]$', 'tyre'),
-            (r'/helice$', 'prop'),
+            (r'/trous$', 'metal'),
             (r'.', 'strut'),
         ],
+        rewooded=True,
         # The paint's ribs are faint lines about 0.345 m apart: an even comb, laid on each island.
         ribs=[ridge(ROUGHNESS, name='wings and tail', objects=r'/(ailesH|ailesB|ailes2|aileron[DG]|direction|profondeur)$',
                    span='z', stations='comb', spacing=0.345, min_island=20000)],
@@ -55,10 +59,15 @@ UNIFORM = {k: 0.6 for k in ('alt', 'compass', 'controleur', 'fuel', 'oilpress', 
 RIMS = [dict(name='cockpit', material='texture', skin='texture', objects=r'/boudin$')]
 
 MATERIALS = [
-    (r'texture', dict(hardness=2.0, specularity=1.5)),
-    (r'interior|panel|seat', dict(hardness=2.0, specularity=1.5)),
+    # the values that Jay saved from the viewer, for the skin, the cockpit's lining and its leather rim
+    (r'texture', dict(hardness=1.0, specularity=3.25)),
+    (r'interior', dict(hardness=1.0, specularity=1.25)),
+    (r'coaming', dict(hardness=1.0, specularity=1.25, roughness=1.0)),
+    # written whole by aircraft/breguet-14/parts.py, with their finishes: left as they are
+    (r'cowl|strut|exhaust|cover|propeller', {}),
+    (r'panel|seat', dict(hardness=2.0, specularity=1.5)),
     (r'pedals-yoke', dict(hardness=3.0, specularity=2.0)),
-    (r'alt|compass|controleur|fuel|oilpress|oiltemp|press|tach|temp', dict(hardness=2.0, specularity=2.0)),
-    (r'.*glass.*', dict(hardness=3.0, specularity=6.0)),
+    (r'alt|compass|controleur|fuel|oilpress|oiltemp|press|tach|temp', dict(hardness=2.0, specularity=2.0, roughness=0.0)),
+    (r'.*glass.*', dict(hardness=3.0, specularity=6.0, roughness=0.0)),
     COAMING,
 ]
