@@ -5,10 +5,10 @@ drew them all from corners of the airframe's skin, a few texels each, and the en
 the cowling read as lichen, the tubes as camouflage, the pushrods as white sticks.
 
 - the cowling, the nose's panels and the deck under the gun: cowl, Fokker's dragged finish on bare aluminium, a
-  tile of this aircraft's own wrapped about the engine's axis: short curved strokes of a wire brush laid over one
+  tile of this aircraft's own wrapped about the engine's axis: curved strokes of a brush, a hand long, laid over one
   another, each of which shines by the way that it runs. Nothing is drawn from a photograph;
-- the undercarriage's and the cabane's tubes, the lifting handles and the tail skid's frame: the shared casting, a
-  dark grey that takes the light as painted steel tube does;
+- the undercarriage's and the cabane's tubes, the lifting handles, the rudder's post and the tail skid's frame: the
+  shared casting, a dark grey that takes the light as painted steel tube does;
 - the wires: the shared gun steel;
 - the tyres: the shared rubber; the wheels' covers: linen, a small tile of this aircraft's own, plain doped fabric;
 - the tail skid: the shared spruce, its grain along it;
@@ -50,7 +50,7 @@ AXIS = 0.141                                    # the engine's axis, above the O
 TURNED = 0.5                                    # metres to one repeat of the cowl's dragged aluminium
 ROUND = 6 * TURNED / (2 * np.pi)                # the radius that it is wrapped at: six repeats about the nose
 # the cowl's finish: roughness, hardness, specularity. A dark base, a hard broad highlight, as the Camel's nose has.
-COWL = (0.5, 1.75, 2.0)
+COWL = (0.5, 2.0, 2.5)
 COVER = 0.236                                   # a wheel's cover reaches this far from its axle; the tyre lies beyond
 # the linen's finish, as the skin's fabric is drawn: roughness, hardness, specularity
 LINEN = (1.0, 1.0, 1.5)
@@ -177,35 +177,61 @@ def lay_engine(places, uvs):
 
 
 def cowl():
-    """Fokker's dragged aluminium, a tile half a metre square that repeats: some 1,500 strokes of a wire brush, each a
-    short arc under a centimetre wide, laid over one another. A stroke's fine scratches run along it, so it is bright
-    where it runs across the light and dull where it runs along it: its tone follows its direction."""
+    """Fokker's dragged aluminium, a tile half a metre square that repeats: some 420 strokes of a brush, each 8 to
+    12 cm long and 2 to 3 cm wide and curved as an S, laid over one another at every angle, as the reproduction 246/16
+    and the display replica show them (surfaces/fokker-e3.py names the photographs). The metal's colour is nearly
+    even: a stroke lives in the shine. Its scratches run along it, so it flashes where it runs across the light, by
+    its direction, in lanes as the brush's wires left them, with a narrow bright line along its edge."""
     size, ss = 1024, 2
     rng = np.random.default_rng(1915)
     big = size * ss
+    scale = big / TURNED                                            # texels to a metre, as drawn
     tone = Image.new('L', (big, big), 128)
     draw = ImageDraw.Draw(tone)
-    for _ in range(1500):
-        cx, cy = rng.uniform(0, big, 2)
-        radius = rng.uniform(0.022, 0.06) / TURNED * big            # the arc's radius, 2 to 6 cm
-        start, sweep = rng.uniform(0, 2 * np.pi), rng.uniform(1.4, 3.2) * rng.choice((-1, 1))
-        width = rng.uniform(0.006, 0.010) / TURNED * big
-        angles = start + sweep * np.linspace(0, 1, 18)
-        points = np.stack([cx + radius * np.cos(angles), cy + radius * np.sin(angles)], 1)
-        for a, b, angle in zip(points[:-1], points[1:], (angles[:-1] + angles[1:]) / 2):
-            level = int(round(128 + 100 * np.cos(2 * (angle + np.pi / 2 - 0.6))))    # by the way the stroke runs
-            for dx in (-big, 0, big):                               # so that the tile repeats
-                for dy in (-big, 0, big):
-                    draw.line([(a[0] + dx, a[1] + dy), (b[0] + dx, b[1] + dy)], fill=level, width=int(round(width)))
-                    r = width / 2
-                    draw.ellipse([b[0] + dx - r, b[1] + dy - r, b[0] + dx + r, b[1] + dy + r], fill=level)
-    t = np.asarray(tone.resize((size, size), Image.BOX), float) / 128 - 1       # -0.8 to 0.8
-    t = ndimage.gaussian_filter(t, 2.0, mode='wrap')
-    broad = noise((size, size), 60, 1917)
-    colour = np.array((70.0, 73.0, 76.0)) * (1 + 0.15 * t + 0.04 * broad)[..., None]
-    shine = 92 * (1 + 0.26 * t + 0.04 * broad)
-    write_material(FOLDER, M, 'cowl', colour, 0.5 * ndimage.gaussian_filter(t, 3.0, mode='wrap'),
-                   np.dstack((shine, shine, shine * 1.03)), 190 + 6 * t, COWL)
+    for _ in range(420):
+        length, width = rng.uniform(0.08, 0.12) * scale, rng.uniform(0.02, 0.03) * scale
+        steps = 24
+        along = np.linspace(0, 1, steps + 1)
+        bend = rng.uniform(1.6, 3.0) * rng.choice((-1, 1))          # how far each half of the S turns, in radians
+        heading = rng.uniform(0, 2 * np.pi) + bend * (1 - np.cos(2 * np.pi * along)) / (2 * np.pi) * np.pi \
+            * np.where(along < 0.5, 1, -1) * 0.5
+        step = length / steps
+        points = np.cumsum(np.stack([np.cos(heading), np.sin(heading)], 1) * step, 0)
+        points += rng.uniform(0, big, 2) - points.mean(0)
+        normal = np.stack([-np.sin(heading), np.cos(heading)], 1)
+        lanes = 7
+        jitter = rng.uniform(-22, 22, lanes)
+        shifts = [(dx, dy) for dx in (-big, 0, big) for dy in (-big, 0, big)
+                  if points[:, 0].min() + dx < big + width and points[:, 0].max() + dx > -width
+                  and points[:, 1].min() + dy < big + width and points[:, 1].max() + dy > -width]
+        for dx, dy in shifts:                                       # so that the tile repeats
+            line = [(q[0] + dx, q[1] + dy) for q in points]
+            draw.line(line, fill=250, width=int(round(width)), joint='curve')        # the bright edge
+            inner = width - 0.003 * scale
+            for lane in range(lanes):
+                off = (lane + 0.5) / lanes - 0.5
+                for i in range(steps):
+                    level = 128 + 78 * np.cos(2 * (heading[i] - 0.6)) + jitter[lane]
+                    a, c = points[i] + normal[i] * off * inner, points[i + 1] + normal[i + 1] * off * inner
+                    draw.line([(a[0] + dx, a[1] + dy), (c[0] + dx, c[1] + dy)], fill=int(np.clip(level, 20, 228)),
+                              width=int(np.ceil(inner / lanes)) + 1)
+    t = np.asarray(tone.resize((size, size), Image.BOX), float) / 128 - 1       # -0.85 to 0.95
+    t = ndimage.gaussian_filter(t, 0.6, mode='wrap')
+    broad = noise((size, size), 80, 1917)
+    colour = np.array((80.0, 83.0, 86.0)) * (1 + 0.035 * t + 0.03 * broad)[..., None]
+    shine = np.clip(104 * (1 + 0.6 * t + 0.04 * broad), 20, 235)
+    write_material(FOLDER, M, 'cowl', colour, 0.22 * ndimage.gaussian_filter(t, 1.5, mode='wrap'),
+                   np.dstack((shine, shine, shine * 1.03)), 196 + 14 * t, COWL)
+
+
+def varnish():
+    """The propeller's wood, lighter: aeg.propeller() paints the AEG's dark walnut and ash, and the Eindeckers'
+    airscrews in the photographs are a varnished orange-brown, two woods by turns. The boss's steel is left."""
+    path = os.path.join(FOLDER, 'propeller.jpg')
+    a = np.asarray(Image.open(path).convert('RGB'), float)
+    wood = (a[..., 0] > 1.25 * a[..., 2])[..., None]
+    Image.fromarray(np.clip(np.where(wood, a * (3.5, 2.9, 2.1), a), 0, 255).astype(np.uint8)).save(
+        path, quality=92)
 
 
 def linen():
@@ -215,8 +241,8 @@ def linen():
     y, x = (np.mgrid[0:size, 0:size] + 0.5) / size - 0.5
     radius = np.hypot(x, y) / 0.5
     broad, weave = noise((size, size), 40, 1915), noise((size, size), 0.8, 1916)
-    tone = 1 + 0.03 * broad + 0.012 * weave - 0.10 * np.clip((radius - 0.6) / 0.4, 0, 1) ** 2
-    colour = np.array((176.0, 160.0, 124.0)) * tone[..., None]
+    tone = 1 + 0.03 * broad + 0.012 * weave - 0.04 * np.clip((radius - 0.6) / 0.4, 0, 1) ** 2
+    colour = np.array((204.0, 190.0, 160.0)) * tone[..., None]
     write_material(FOLDER, M, 'linen', colour, 0.06 * weave, np.full((size, size, 3), 28.0), 60, LINEN)
 
 
@@ -270,6 +296,7 @@ def main():
     cowl()
     linen()
     aeg.propeller([os.path.join(FOLDER, 'propeller.obj')])
+    varnish()
     for file in glob.glob(os.path.join(FOLDER, 'oberursel-ui*')):          # the engine's sheet, which nothing wears
         if not any(ENGINE in open(p).read() for p in paths):
             os.remove(file)
