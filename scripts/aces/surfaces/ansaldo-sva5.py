@@ -3,6 +3,14 @@ from common import CLASSES, ridge
 
 AIRCRAFT = 'ansaldo-sva5'
 
+# The skin's paint is plywood.py's, not the package's, whose picture (`source`) still carries 11721's lion, its
+# stains and its shading: none of that may stand in the relief or dull the shine, so the classes of the skin take
+# no detail and no grime from it. The varnished plywood shines more than the fleet's (volandia-sva9-riva-02).
+CLASSES = dict(CLASSES)
+for _c in ('ribbed', 'plywood', 'metal'):
+    CLASSES[_c] = dict(CLASSES[_c], detail=0.0, grime=0.0)
+CLASSES['plywood']['spec'] = 0.5
+
 # The relief as the engine draws it: the maps' slopes times this. acview's engine-lit renders put
 # the change the maps make to the wings at 0.128 of their brightness at 1; this brings it to about
 # 0.17, the D.IV's (the D.VII's is 0.19). See LIVERIES.md.

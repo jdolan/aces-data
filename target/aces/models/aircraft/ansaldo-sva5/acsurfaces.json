@@ -108,22 +108,22 @@
      "tilt_p95": 1.15
     },
     "metal": {
-     "spec_mean": 0.546,
+     "spec_mean": 0.55,
      "texels": 712465,
-     "tilt_mean": 0.23,
-     "tilt_p95": 0.59
+     "tilt_mean": 0.0,
+     "tilt_p95": 0.0
     },
     "plywood": {
-     "spec_mean": 0.289,
+     "spec_mean": 0.5,
      "texels": 2052945,
-     "tilt_mean": 0.52,
-     "tilt_p95": 1.21
+     "tilt_mean": 0.33,
+     "tilt_p95": 0.63
     },
     "ribbed": {
-     "spec_mean": 0.179,
+     "spec_mean": 0.18,
      "texels": 3939652,
-     "tilt_mean": 6.64,
-     "tilt_p95": 20.31
+     "tilt_mean": 6.3,
+     "tilt_p95": 20.29
     },
     "strut": {
      "spec_mean": 0.301,

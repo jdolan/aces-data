@@ -12,10 +12,13 @@ AIRCRAFT = 'ansaldo-sva5'
 globals().update(places(AIRCRAFT))
 for exhaust in EXHAUSTS:                         # the stubs stand clear of the nose: half the soot on its plywood
     exhaust['amount'] = 0.5 * exhaust.get('amount', 1.0)
+for wheel in WHEELS:                             # a little of the wheels' mud under the lower wing, not a crust
+    wheel['amount'] = 0.2 * wheel.get('amount', 1.0)
+FADE = 0.25                                      # the sun's bleaching stood on the clean linen as clouds
 PATCHES = 0
-OIL = 0.3
+OIL = 0.15
 
 SKINS = {
-    'texture': dict(classes=from_surfaces(*FG), grime=0.35, relief=0.3, scratches=0.15, wear=0.4),
+    'texture': dict(classes=from_surfaces(*FG), grime=0.12, relief=0.3, scratches=0.15, wear=0.1),
     'interior': dict(classes=from_surfaces(), positional=False),
 }
