@@ -12,7 +12,7 @@ booms a strip of the wings' linen, its struts a blotched orange, its wires, pipe
 - the struts, the skids and the wooden rims: the shared spruce, its grain along each one;
 - the wires, the undercarriage's legs, the bomb racks and the fittings: the shared blued steel; the pipes, the
   radiators' shells and the propellers' bosses: the shared cast metal; the radiators' cores: the shared honeycomb;
-- the tyres: the shared rubber; the tanks behind the pilots: tank, sheet metal with its straps;
+- the tyres: tyre, plain black rubber; the cockpits' rims: trim, dark walnut; the propellers' bosses: boss; the tanks behind the pilots: tank, sheet metal with its straps;
 - the propellers: propeller, laminated walnut, its grain along each blade.
 
     finishes.py [--tidy]
@@ -44,7 +44,13 @@ o400.SKIN = SKIN                                 # the O/400's take() and lay_ty
 
 SPRUCE, GUNSTEEL, CASTING, RUBBER, RADIATOR = o400.SPRUCE, o400.GUNSTEEL, o400.CASTING, o400.RUBBER, o400.RADIATOR
 WINGS, HULL, TANK, PROPELLER = M + 'wings', M + 'hull', M + 'tank', M + 'propeller'
+TYRE, TRIM, BOSS = M + 'tyre', M + 'trim', M + 'boss'
+INTERIOR, PLY, LINING = M + 'interior', M + 'ply', M + 'lining'
+o400.TILE[PLY] = (1.0, 1.0)
+o400.TILE[LINING] = (0.5, 0.5)
 o400.TILE[TANK] = (1.0, 1.0)
+o400.TILE[TYRE] = (0.2, 0.2)
+o400.TILE[TRIM] = (1.0, 1.0)
 FLYING = ('ailes', 'aileron', 'profondeur', 'direction')
 
 
@@ -178,6 +184,25 @@ def lay_propeller(obj, faces):
         out.append([(c[0], obj.texture((round(u[i], 6), round(v[i], 6))), c[2]) for i, c in enumerate(face)])
 
 
+def lay_boss(obj, faces):
+    """A boss turns about x at its own middle: its two faces on the left half of its picture, its side round the right."""
+    out = obj.groups.setdefault(BOSS, [])
+    pts = np.array([obj.p[c[0] - 1] for face in faces for c in face])
+    radius = np.hypot(pts[:, 1], pts[:, 2]).max()
+    lo, hi = pts[:, 0].min(), pts[:, 0].max()
+    for face in faces:
+        p = np.array([obj.p[c[0] - 1] for c in face])
+        if abs(facing(obj, face)[0]) > 0.7:
+            u = 0.25 + 0.23 * p[:, 2] / radius
+            v = 0.5 + 0.46 * p[:, 1] / radius
+        else:
+            angle = np.arctan2(p[:, 1], p[:, 2])
+            angle = angle[0] + (angle - angle[0] + np.pi) % (2 * np.pi) - np.pi
+            u = 0.52 + 0.46 * (angle % (2 * np.pi) if np.ptp(angle % (2 * np.pi)) < np.pi else angle + np.pi) / (2 * np.pi)
+            v = 0.02 + 0.96 * (p[:, 0] - lo) / (hi - lo)
+        out.append([(c[0], obj.texture((round(float(u[i]), 6), round(float(v[i]), 6))), c[2]) for i, c in enumerate(face)])
+
+
 # --- every part ---------------------------------------------------------------------------------------------------------
 
 def split(obj, at):
@@ -189,6 +214,7 @@ def split(obj, at):
     rods = collections.defaultdict(list)
     wheels, wings, hull, blades, cores = [], [], [], [], []
     rims = ([], [])
+    bosses = []
     for face in faces:
         uv = [obj.t[c[1] - 1] for c in face]
         parts = o400.part_of(at, uv)
@@ -205,8 +231,8 @@ def split(obj, at):
             wheels.append(face)
         elif swatch == 'prop' and o400.named(parts, 'helice'):
             blades.append(face)
-        elif swatch == 'prop' and o400.named(parts, 'bol') and not o400.named(parts, 'montants'):
-            rods[CASTING].append(face)
+        elif swatch == 'prop' and os.path.basename(obj.path).endswith('-hub.obj'):
+            bosses.append(face)
         elif swatch == 'radiator':
             cores.append(face)
         elif swatch == 'pale' and o400.named(parts, 'reservoirs'):
@@ -222,11 +248,11 @@ def split(obj, at):
     for material, taken in rods.items():
         o400.lay_rods(obj, taken, material)
     o400.lay_flat(obj, cores, RADIATOR, (2, 1))
-    o400.lay_flat(obj, rims[0], SPRUCE, (0, 1))
-    o400.lay_flat(obj, rims[1], SPRUCE, (0, 2))
+    o400.lay_flat(obj, rims[0], TRIM, (0, 1))
+    o400.lay_flat(obj, rims[1], TRIM, (0, 2))
     # the wheels: a tyre is a wheel's faces beyond its cover, in rubber, round the wheel and across it
-    tile = o400.TILE[RUBBER]
-    rubber = obj.groups.setdefault(RUBBER, [])
+    tile = o400.TILE[TYRE]
+    rubber = obj.groups.setdefault(TYRE, [])
     skin = obj.groups.setdefault(HULL, [])
     for group in o400.components(obj, wheels):
         pts = np.array([obj.p[c[0] - 1] for face in group for c in face])
@@ -254,7 +280,62 @@ def split(obj, at):
         skin.append([(v, obj.texture(texel(hull_place(chart, obj.p[v - 1]))), nn) for v, t, nn in face])
     if blades:
         lay_propeller(obj, blades)
+    if bosses:
+        lay_boss(obj, bosses)
     return len(faces)
+
+
+def split_interior(obj):
+    """The cockpits' sheet was six plain swatches, at 40 texels a metre over the walls and floor. Each face goes to
+    what its swatch stood for: the frames to spruce, the walls and floor to plywood, its grain along the nacelle, the
+    rings, rails and fittings to gunsteel, and the cloth seen from inside to a plain lining."""
+    faces = obj.groups.get(INTERIOR, [])
+    if not faces:
+        return 0
+    obj.groups[INTERIOR] = []
+    rods = collections.defaultdict(list)
+    flat = collections.defaultdict(list)
+    for face in faces:
+        uv = np.mean([obj.t[c[1] - 1] for c in face], axis=0)
+        u, v = uv[0] % 1.0, (1 - uv[1]) % 1.0
+        if v < 0.5 and u < 0.25:
+            rods[SPRUCE].append(face)
+        elif (v < 0.5 and u >= 0.5) or (v >= 0.5 and u >= 0.5):
+            n = np.abs(facing(obj, face))
+            axes = ((2, 1), (0, 2), (0, 1))[int(np.argmax(n))]
+            flat[(PLY if v < 0.5 else LINING, axes)].append(face)
+        else:
+            rods[GUNSTEEL].append(face)
+    for material, taken in rods.items():
+        o400.lay_rods(obj, taken, material)
+    for (material, axes), taken in flat.items():
+        o400.lay_flat(obj, taken, material, axes)
+    return len(faces)
+
+
+def smooth(obj):
+    """The booms' noses under the outer engines are a few flat faces each, and were lit as such. Each corner there
+    takes the mean of the normals of the faces that meet at it, less any that turn more than 70 degrees from its own."""
+    faces = [f for f in obj.groups.get(HULL, [])
+             if all(1.7 < abs(obj.p[c[0] - 1][2]) < 2.5 for c in f) and max(obj.p[c[0] - 1][0] for c in f) > 2.15]
+    at = collections.defaultdict(list)
+    normals = []
+    for face in faces:
+        p = np.array([obj.p[c[0] - 1] for c in face])
+        n = np.cross(p[1] - p[0], p[2] - p[0])
+        if np.dot(n, facing(obj, face)) < 0:
+            n = -n
+        normals.append(n)                               # its length is twice the face's area, which weighs it
+        for c in face:
+            at[tuple(np.round(obj.p[c[0] - 1], 4))].append(n)
+    for face, own in zip(faces, normals):
+        unit = own / max(np.linalg.norm(own), 1e-12)
+        for i, c in enumerate(face):
+            near = [n for n in at[tuple(np.round(obj.p[c[0] - 1], 4))]
+                    if np.dot(n, unit) > 0.342 * np.linalg.norm(n)]
+            mean = np.sum(near, axis=0) if near else own
+            mean = mean / max(np.linalg.norm(mean), 1e-12)
+            face[i] = (c[0], c[1], obj.normal(np.round(mean, 4)))
 
 
 def texel(xy):
@@ -269,7 +350,9 @@ def main():
         if path.endswith(('-gun.obj', '-post.obj')):
             continue
         obj = Obj(path)
-        moved = split(obj, at)
+        moved = split(obj, at) + split_interior(obj)
+        if moved:                       # once, as its faces leave the old sheet: the booms are the wings' parts
+            smooth(obj)
         obj.groups = collections.OrderedDict((k, v) for k, v in obj.groups.items() if v)
         obj.write()
         if moved:
@@ -280,6 +363,12 @@ def main():
     paint.hull(FOLDER, M)
     paint.tank(FOLDER, M)
     paint.propeller(FOLDER, M)
+    paint.tyre(FOLDER, M)
+    paint.trim(FOLDER, M)
+    paint.boss(FOLDER, M)
+    paint.ply(FOLDER, M)
+    paint.lining(FOLDER, M)
+    paint.liveries(FOLDER, M)
     print(('faces to their own materials: ' + ', '.join(said)) if said else 'every part wears its own')
 
 

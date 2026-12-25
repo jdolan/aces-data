@@ -103,6 +103,6 @@
           "axis": [-0.0002, 0, 1], "travel": [[-1, -25], [1, 25]] }
       ] },
     { "name": "wheels", "model": "wheels.obj", "driver": "wheels", "pivot": [2.43427, 0, -1.21909],
-      "axis": [0, 1, 0], "radius": 0.35893 }
+      "axis": [0, 1, 0], "radius": 0.35527 }
   ]
 }

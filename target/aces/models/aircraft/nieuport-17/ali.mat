@@ -1,8 +1,8 @@
 {
-	diffusemap aircraft/nieuport-17/ali
+	diffusemap aircraft/nieuport-17/ali-french
 	roughness 2.25
 	hardness 1
-	specularity 3.25
+	specularity 1.5
 	normalmap aircraft/nieuport-17/ali_norm
 	specularmap aircraft/nieuport-17/ali_spec
 }
