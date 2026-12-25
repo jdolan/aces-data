@@ -45,6 +45,10 @@
   "specularity": 3.25
  },
  "fuselage": {
+  "no19": {
+   "gloss_median": 15.3,
+   "spec_mean": 0.173
+  },
   "classes": {
    "aluminium": 0.0925,
    "linen": 0.4561,

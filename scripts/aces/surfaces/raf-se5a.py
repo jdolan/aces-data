@@ -48,8 +48,7 @@ SKINS = {
                  strength=1.6),
         ],
     ),
-    'interior': dict(source='Interior/interior.png', material='aircraft/raf-se5a/interior',
-                     rules=[(r'.', 'interior')]),
+    # the cockpit's walls wear the shared pine (aircraft/raf-se5a/cockpit.py): the interior's skin is gone
     'panel': dict(source='Interior/Panel/panel.png', material='aircraft/raf-se5a/panel', rules=[(r'.', 'interior')]),
 }
 
@@ -59,17 +58,41 @@ SKINS = {
 # f904-fuselage-serial-lacing.jpg), an olive khaki on the RAF Museum's F938 (f938-side-underside.jpg). PC10 here lies
 # between them, laid over the model's paint so that some of its mottle stays. The roundels were 89 texels in radius
 # with stepped edges: drawn again where they were, with the thin white ring that an upper surface's has.
-PC10 = (72, 61, 40)
+PC10 = (62, 52, 36)
+PANEL = (56, 53, 47)            # the engine bay's metal panels: a dark grey brown (f904-cowling-panel.jpg)
+CREAM = (196, 184, 152)         # clear-doped linen, underneath (f904-flying-underside.jpg)
 BLUE, WHITE, RED = (40, 54, 108), (228, 226, 218), (188, 44, 38)
+BAY = 1.75                      # the fuselage forward of this is metal, as aircraft/raf-se5a/finishes.py has it
+
+
+def flat(rgb, cover):
+    return marks.colours(rgb, cover.shape), cover.astype(np.float32)
 
 
 def dope(P, N):
-    """PC10 over the fuselage and the fin, and over what faces up of the wings and the tail."""
-    return marks.colours(PC10, P['x'].shape), np.full(P['x'].shape, 0.62, np.float32)
+    """PC10 over the fuselage and the fin, and the panels' paint over the engine bay. The fin's painted bands and
+    rivet dots go under it: the photographs show smooth fabric."""
+    x = P['x']
+    return marks.layers(flat(PC10, np.full(x.shape, 0.82)), flat(PANEL, np.where(x > BAY, 0.9, 0.0)))
 
 
-def dope_above(P, N):
-    return marks.colours(PC10, P['x'].shape), np.where(N['y'] > 0, 0.62, 0).astype(np.float32)
+def fin(P, N):
+    return flat(PC10, np.full(P['x'].shape, 0.92))
+
+
+def surfaces(P, N):
+    """PC10 over what faces up of the wings and the tail; clear-doped cream over what faces down, where the model's
+    paint is a mottled grey with a dark line about every edge."""
+    up = N['y'] > 0
+    return marks.layers(flat(PC10, np.where(up, 0.82, 0.0)), flat(CREAM, np.where(up, 0.0, 0.8)))
+
+
+def rudder(P, N):
+    """The rudder's stripes again, in thirds of its chord: blue at the post, white, red at the trailing edge. The
+    model's had the fin's bands and rivets through them."""
+    x = P['x']
+    return marks.layers(*[flat(rgb, 0.9 * marks.cover(np.minimum(x - a, b - x), 0.006))
+                          for a, b, rgb in ((-2.88, -2.70, BLUE), (-3.03, -2.88, WHITE), (-3.20, -3.03, RED))])
 
 
 def rings(P, facing, x, z, radii):
@@ -81,17 +104,20 @@ def rings(P, facing, x, z, radii):
 def roundels_above(P, N):
     """The upper wing's, 1.09 m across with its white ring."""
     return rings(P, (N['y'] > 0.5) & (P['y'] > 0.9), 1.372, 2.823,
-                 ((0.545, WHITE), (0.515, BLUE), (0.335, WHITE), (0.165, RED)))
+                 ((0.60, PC10), (0.545, WHITE), (0.515, BLUE), (0.335, WHITE), (0.165, RED)))      # PC10 over the old one's edge
 
 
 def roundels_below(P, N):
     """The lower wing's, under it, with no ring on the clear-doped linen."""
-    return rings(P, (N['y'] < -0.5) & (P['y'] < 0.1), 0.884, 2.825, ((0.545, BLUE), (0.355, WHITE), (0.175, RED)))
+    return rings(P, (N['y'] < -0.5) & (P['y'] < 0.1), 0.884, 2.825,
+                 ((0.60, CREAM), (0.545, BLUE), (0.355, WHITE), (0.175, RED)))
 
 
 MARKS = {'texture': [
-    dict(op='draw', draw=dope, parts=r'/(fuselage|derive)$'),
-    dict(op='draw', draw=dope_above, parts=r'/(ailes[HB2]|aileron[DG][BH]|profondeur)$'),
+    dict(op='draw', draw=dope, parts=r'/fuselage$'),
+    dict(op='draw', draw=fin, parts=r'/derive$'),
+    dict(op='draw', draw=rudder, parts=r'/direction$'),
+    dict(op='draw', draw=surfaces, parts=r'/(ailes[HB2]|aileron[DG][BH]|profondeur)$'),
     dict(op='draw', draw=roundels_above, parts=r'/(ailesH|aileron[DG]H)$'),
     dict(op='draw', draw=roundels_below, parts=r'/(ailesB|aileron[DG]B)$'),
 ]}

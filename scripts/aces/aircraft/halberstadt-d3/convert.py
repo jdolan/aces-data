@@ -31,7 +31,7 @@ into its faces. The charts of each material class are packed into a band of thei
 that the surfaces recipe can class them by rectangle (REGIONS there), and baked: each texel painted
 as PAINT says for its place, its facing and its role. The gun's perforated jacket is wrapped in texture
 coordinates of the converter's own, about its tube, and in a swatch it draws: gunmetal with staggered oval
-slots, as an LMG 08/15's, alpha-tested. The instruments' glass is a blended pane.
+slots, as an LMG 08/15's, alpha-tested. The instruments' faces are drawn on the discs of their glasses (DIALS).
 
 Some pieces are not where the aircraft could have had them, as the FBX itself has them. The two vee struts
 (Color_005.005 and .011) are the centre section's front pair, hung in the air by the nose: each is moved,
@@ -125,7 +125,9 @@ ROLES = [
     (r'^(\[Color_E19\]|\[Color_003\]\.025)$', 'nose'),
     # The radiator in the upper wing's centre section.
     (r'^\[Blinds_Vertical_Stripe_Gray\]$', 'radiator core'),
-    (r'^\[Color_003\]\.02[67]$', 'radiator'),
+    (r'^\[Color_003\]\.026$', 'radiator'),
+    # The gravity tank beside it.
+    (r'^\[Color_003\]\.027$', 'tank'),
     # The gun, low to starboard of the engine, its breech before the cockpit, and its sight.
     (r'^Fencing_Diamond_Mesh$', 'gun jacket'),
     (r'^(<Charcoal>(\.001)?|Color_008\.00[1-3]|Color_009\.006|Color_007)$', 'gun'),
@@ -196,9 +198,9 @@ MIRRORED = {'Color_005.010': 'Color_005.004'}
 SEAM = ('Color_A03.012', 0.5045, 0.006)
 
 # The elevator's control wires, which the FBX lacks: its horns stand as bare posts beside the fuselage. Each
-# runs from a horn's tip forward along the fuselage to where it enters the side, aft of the cockpit (game
+# runs from a horn's tip forward to where it enters the fuselage's side, a metre ahead of the tail (game
 # axes, metres, the port side's; the starboard's mirrored): the horn's tip, the hole, and the wire's width.
-CONTROL_WIRES = [((-2.954, 0.3255, 0.362), (-0.60, 0.288, 0.30)), ((-2.954, 0.3255, 0.178), (-0.60, 0.288, 0.10))]
+CONTROL_WIRES = [((-2.954, 0.3255, 0.362), (-2.00, 0.248, 0.30)), ((-2.954, 0.3255, 0.178), (-2.00, 0.248, 0.16))]
 CONTROL_WIRE = 0.003
 
 # The parts, each the nodes it is made of.
@@ -223,7 +225,7 @@ BROWN = (88, 54, 40)            # and its rust brown
 SKY = (164, 182, 192)           # the undersides' pale sky blue
 WHITE = (230, 228, 220)         # the crosses' fields
 BLACK = (24, 24, 24)
-WOOD = (150, 98, 54)            # varnished ash and spruce
+WOOD = (92, 60, 36)             # varnished ash and spruce
 STEEL = (96, 100, 96)           # painted steel tube
 BARE = (128, 128, 126)          # bare steel fittings
 ALUMINIUM = (156, 157, 154)
@@ -247,13 +249,15 @@ ROLE = {
     # aircraft's own (PAINTS), each a tile laid along the part (lay_tiles).
     'cowl': ('cowl', None, None),
     'nose': ('cowl', None, None),
-    'radiator': ('cowl', None, None),
+    'radiator': ('tube', None, None),
+    # painted metal, in the camouflage's green as the nose: on the wings' skin it cost them a fifth of their texels
+    'tank': ('cowl', None, None),
     'wire': ('materials/gunsteel', None, None),
     # the interplane struts were steel tube, as the cabane and the undercarriage (Gray and Thetford), not wood
     'strut': ('tube', None, None),
     'skid': ('woods/spruce', None, None),
-    'strut band': ('materials/casting', None, None),
-    'strut end': ('materials/casting', None, None),
+    'strut band': ('tube', None, None),
+    'strut end': ('tube', None, None),
     'cabane': ('tube', None, None),
     'undercarriage': ('tube', None, None),
     'axle': ('tube', None, None),
@@ -263,6 +267,7 @@ ROLE = {
     'horn': ('materials/casting', None, None),
     'wheel cover': ('cover', None, None),
     'tyre': ('materials/rubber', None, None),
+    'wheel inside': ('materials/rubber', None, None),
     'radiator core': ('materials/radiator', None, None),
     'blade': ('propeller', 'prop', 'propeller'),
     'boss': ('propeller', 'prop', 'propeller'),
@@ -276,29 +281,36 @@ ROLE = {
     'plug': ('materials/gunsteel', None, None),
     'magneto': ('materials/enamel', None, None),
     'engine': ('materials/casting', None, None),
-    'coolant pipe': ('materials/brass', None, None),
+    'coolant pipe': ('materials/casting', None, None),
     'exhaust': ('exhaust', None, None),
     'gun': ('materials/gunsteel', None, None),
+    'barrel': ('materials/enamel', None, None),
     'pump': ('materials/casting', None, None),
     'rim': ('cockpit', 'interior', (60, 44, 34)),
     'seat': ('cockpit', 'interior', 'wood'),
     'instrument': ('cockpit', 'fittings', 'instrument'),
     'dial': ('cockpit', 'gauge', (232, 228, 214)),
     'gun jacket': ('gun_jacket', None, None),
-    'glass': ('glass', None, None),
+    'glass': ('dials', None, None),
 }
 
 # The aircraft's own paints, each an even coat with no relief: its colour, its specular colour and gloss, and
 # its roughness, hardness and specularity. Each picture covers a metre.
 PAINTS = {
-    # the steel tube of the struts, the cabane, the undercarriage and the tail's bracing, in grey-green paint
-    'tube': ((70, 78, 68), 80, 150, (1.0, 1.5, 2.5)),
-    # the aluminium panels about the engine, the nose plate and the radiator's shell, dull grey
-    'cowl': ((76, 79, 79), 60, 120, (1.0, 1.5, 2.0)),
+    # the steel tube of the struts, the cabane, the undercarriage and the tail's bracing, in a pale grey-green
+    # paint: pale against the fuselage in the period photographs of D.III 129/16 and of the Jasta 5 machine, and
+    # the pale green of the Halberstadt CL.IV's struts at the Udvar-Hazy Center
+    'tube': ((98, 108, 94), 70, 150, (1.0, 1.5, 2.5)),
+    # the metal panels about the engine, the nose plate and the radiator's shell, painted: as dark as the
+    # fuselage in the period photographs, and the CL.IV's nose is a dark blue-grey
+    # the nose's panels were painted as the fuselage, not left bare (the period photographs of Jasta 4's D.IIIs):
+    # the camouflage's green, and the livery althaus's brown
+    'cowl': ((56, 66, 44), 45, 110, (1.0, 1.5, 1.5)),
+    'cowl-althaus': ((70, 62, 58), 45, 110, (1.0, 1.5, 1.5)),       # the liveries recipe's BROWN
     # the wheels' cloth covers, doped
     'cover': ((132, 124, 100), 40, 90, (1.0, 1.0, 1.5)),
     # the exhaust's burnt steel
-    'exhaust': ((40, 34, 31), 30, 80, (1.0, 1.0, 1.5)),
+    'exhaust': ((66, 50, 42), 30, 80, (1.0, 1.0, 1.5)),
 }
 PAINT_TILE = 1.0
 
@@ -316,8 +328,19 @@ SKINS = {
     'propeller': dict(size=(1024, 1024), margin=6, classes=['prop']),
 }
 
-# The instruments' glass: a pane of one colour, blended, as fbx2obj.py writes it.
-GLASS_COLOUR, GLASS_ALPHA = (220, 235, 240), 0.3
+# The instruments. The FBX has a glass disc over each, a black face behind it and a white needle, and nothing
+# printed: no dial could be read. Each glass disc wears its instrument's face instead, drawn here, each in a
+# quarter of one picture: the disc's node, what it measures, its scale's ends and step, its numbers' divisor,
+# and where its needle stands. They are a German fighter's of 1916: a tachometer, an altimeter, and the
+# pressures of the fuel tank's air and of the oil.
+DIALS = [
+    ('<Gray Glass>.003', 'U/min', 400, 1600, 200, 100, 1350),
+    ('<Gray Glass>', 'km', 0, 5, 1, 1, 2.2),
+    ('<Gray Glass>.001', 'Benzin', 0, 0.5, 0.1, 0.1, 0.27),
+    ('<Gray Glass>.002', 'Oel', 0, 4, 1, 1, 2.6),
+]
+DIAL_SIZE = 256
+
 # SketchUp's swatches that are laid by place, at a tile of the given metres.
 SWATCHES = {'radiator': ('Diffuse Texture.010.jpg', 0.08), 'spring': ('Diffuse Texture.008.jpg', 0.025)}
 
@@ -496,6 +519,13 @@ def to_game(nodes):
     for a, b in CONTROL_WIRES:
         for side in (1, -1):
             tris.extend(rod(np.array(a) * (1, side, 1), np.array(b) * (1, side, 1), CONTROL_WIRE))
+    # The gun's barrel, which the FBX lacks: its jacket is an empty tube, and what showed through its slots was
+    # the cowl behind it. A dark rod along the jacket's middle, two thirds of its width.
+    jacket = np.array([t.p for t in tris if t.role == 'gun jacket']).reshape(-1, 3)
+    lo, hi = jacket.min(0), jacket.max(0)
+    mid = (lo + hi) / 2
+    tris.extend(rod(np.array((lo[0] + 0.004, mid[1], mid[2])), np.array((hi[0] - 0.004, mid[1], mid[2])),
+                    0.66 * (hi[2] - lo[2]), sides=10, node='barrel', role='barrel'))
     for name, twin in MIRRORED.items():
         flip = np.array((1.0, -1.0, 1.0))
         tris = [t for t in tris if t.node != name] + [
@@ -506,22 +536,111 @@ def to_game(nodes):
     return tris
 
 
-def rod(a, b, width):
-    """A wire from a to b, a prism of four sides `width` across, as Tris of the role `wire`."""
+# The roles whose facets are shaded as one round surface: SketchUp's tubes and the propeller come with a normal
+# to each facet, so a strut shows its sides and the boss its triangles.
+SMOOTH = ('strut', 'strut band', 'strut end', 'cabane', 'undercarriage', 'axle', 'tail strut', 'blade', 'boss',
+          'exhaust', 'coolant pipe', 'tyre', 'skid', 'cowl', 'nose', 'decking',
+          # the wings' leading edges are long thin facets, which drew as bands along the span
+          'upper wing', 'upper wing under', 'aileron', 'aileron under', 'lower wing', 'lower wing under',
+          'elevator', 'rudder')
+SMOOTH_ANGLE = 50.0
+
+
+def smooth(tris):
+    """The Tris with the normals of the SMOOTH roles made afresh: at each corner, the mean, by area, of the
+    faces of its node that meet there and face within SMOOTH_ANGLE of its own face."""
+    by_node = collections.defaultdict(list)
+    for k, t in enumerate(tris):
+        if t.role in SMOOTH:
+            by_node[t.node].append(k)
+    out = list(tris)
+    limit = np.cos(np.radians(SMOOTH_ANGLE))
+    for ks in by_node.values():
+        p = np.array([tris[k].p for k in ks])
+        g = np.cross(p[:, 1] - p[:, 0], p[:, 2] - p[:, 0])                  # area-weighted face normals
+        unit = g / np.maximum(np.linalg.norm(g, axis=1, keepdims=True), 1e-12)
+        _, vid = np.unique(np.round(p.reshape(-1, 3), 4), axis=0, return_inverse=True)
+        vid = vid.reshape(-1, 3)
+        at = collections.defaultdict(list)
+        for f in range(len(ks)):
+            for c in range(3):
+                at[vid[f, c]].append(f)
+        for f, k in enumerate(ks):
+            n = np.zeros((3, 3))
+            for c in range(3):
+                near = np.array(at[vid[f, c]])
+                near = near[unit[near] @ unit[f] > limit]
+                m = g[near].sum(0)
+                n[c] = m / max(np.linalg.norm(m), 1e-12) if len(near) else unit[f]
+            out[k] = tris[k]._replace(n=n)
+    print('smoothed the normals of %d faces in %d nodes' % (sum(len(v) for v in by_node.values()), len(by_node)))
+    return out
+
+
+# A wheel's parts that turn with its tyre: SketchUp drew each cover and hub cap a couple of millimetres off its
+# tyre's middle, which shows as a wobble when the wheel rolls.
+WHEEL_PARTS = ('wheel cover', 'hub cap')
+
+
+def centre_wheels(tris):
+    """The Tris with each wheel's cover and hub cap moved, across the axle, onto the middle of its tyre."""
+    def middle(ks):
+        q = np.array([tris[k].p for k in ks]).reshape(-1, 3)
+        return (q.min(0) + q.max(0)) / 2
+
+    nodes = collections.defaultdict(list)
+    for k, t in enumerate(tris):
+        if t.role == 'tyre' or t.role in WHEEL_PARTS:
+            nodes[(t.role, t.node, bool(t.p[:, 1].mean() > 0))].append(k)
+    out = list(tris)
+    for (role, node, left), ks in sorted(nodes.items()):
+        if role == 'tyre':
+            continue
+        tyre = [k for (r, _, side), v in nodes.items() if r == 'tyre' and side == left for k in v]
+        shift = middle(tyre) - middle(ks)
+        shift[1] = 0.0
+        if np.linalg.norm(shift) > 0.01:
+            fail('%s %s is %.1f mm from its tyre: not a wheel\'s part' % (role, node, 1000 * np.linalg.norm(shift)))
+        for k in ks:
+            out[k] = tris[k]._replace(p=tris[k].p + shift)
+        print('moved %s %s %.1f mm onto its tyre' % (role, node, 1000 * np.linalg.norm(shift)))
+    # A cover has a hole for the tyre's valve, and the FBX has nothing inside the wheel: one saw the sky
+    # through it. A dark disc at each wheel's middle, a little smaller than its covers, both ways round.
+    for left in (False, True):
+        tyre = [k for (r, _, side), v in nodes.items() if r == 'tyre' and side == left for k in v]
+        cover = [k for (r, _, side), v in nodes.items() if r == 'wheel cover' and side == left for k in v]
+        if not tyre or not cover:
+            fail('a wheel without a tyre or a cover')
+        c = middle(tyre)
+        q = np.array([tris[k].p for k in cover]).reshape(-1, 3)
+        radius = 0.96 * np.ptp(q[:, 0]) / 2
+        ring = [c + radius * np.array((np.cos(a), 0.0, np.sin(a))) for a in np.arange(24) * 2 * np.pi / 24]
+        for k in range(24):
+            a, b = ring[k], ring[(k + 1) % 24]
+            for face, normal in ((np.array([c, a, b]), (0.0, -1.0, 0.0)), (np.array([c, b, a]), (0.0, 1.0, 0.0))):
+                if np.cross(face[1] - face[0], face[2] - face[0]) @ np.array(normal) < 0:
+                    face = face[[0, 2, 1]]
+                out.append(Tri('wheel inside %s' % ('left' if left else 'right'), 'wheel inside',
+                               ROLE['wheel inside'][0], face, np.array([normal] * 3), np.zeros((3, 2))))
+    return out
+
+
+def rod(a, b, width, sides=4, node='control wire', role='wire'):
+    """A rod from a to b, a prism of `sides` sides `width` across, as Tris of a role: a wire by default."""
     along = (b - a) / np.linalg.norm(b - a)
     u = np.cross(along, (0.0, 0.0, 1.0))
     u /= np.linalg.norm(u)
     v = np.cross(along, u)
-    ring = [(u * np.cos(t) + v * np.sin(t)) for t in np.arange(4) * np.pi / 2]
+    ring = [(u * np.cos(t) + v * np.sin(t)) for t in np.arange(sides) * 2 * np.pi / sides]
     out = []
-    for k in range(4):
-        n0, n1 = ring[k], ring[(k + 1) % 4]
+    for k in range(sides):
+        n0, n1 = ring[k], ring[(k + 1) % sides]
         p0, p1, p2, p3 = a + n0 * width / 2, a + n1 * width / 2, b + n1 * width / 2, b + n0 * width / 2
         for face, normals in (((p0, p1, p2), (n0, n1, n1)), ((p0, p2, p3), (n0, n1, n0))):
             face, normals = np.array(face), np.array(normals)
             if np.cross(face[1] - face[0], face[2] - face[0]) @ (n0 + n1) < 0:
                 face, normals = face[[0, 2, 1]], normals[[0, 2, 1]]
-            out.append(Tri('control wire', 'wire', ROLE['wire'][0], face, normals, np.zeros((3, 2))))
+            out.append(Tri(node, role, ROLE[role][0], face, normals, np.zeros((3, 2))))
     return out
 
 
@@ -680,6 +799,70 @@ def flatten_slivers(tris, uv):
 
 
 # ---------------------------------------------------------------------------------------------------
+# Dials
+
+def lay_dials(tris, uv):
+    """Texture coordinates for the instruments' discs: each fills its quarter of the dials' picture, upright as
+    the pilot sees it, his right to its right."""
+    for i, (node, *_) in enumerate(DIALS):
+        at = [k for k, t in enumerate(tris) if t.node == node]
+        if not at:
+            fail('no instrument %s' % node)
+        q = np.array([tris[k].p for k in at])
+        n = np.cross(q[:, 1] - q[:, 0], q[:, 2] - q[:, 0]).sum(0)
+        n /= np.linalg.norm(n)
+        right = np.array((0.0, -1.0, 0.0))
+        right -= n * (n @ right)
+        right /= np.linalg.norm(right)
+        up = np.cross(n, right)
+        pts = q.reshape(-1, 3)
+        middle = (pts.min(0) + pts.max(0)) / 2
+        a, b = (pts - middle) @ right, (pts - middle) @ up
+        radius = max(np.abs(a).max(), np.abs(b).max())
+        col, row = i % 2, i // 2
+        for k in at:
+            c = tris[k].p - middle
+            uv[k] = np.stack([(col + 0.5 + (c @ right) / (2 * radius)) / 2, (row + 0.5 + (c @ up) / (2 * radius)) / 2], -1)
+
+
+def write_dials(out):
+    """The dials' picture and its maps: each a cream face with its scale, its numbers, its name and its needle,
+    under glass."""
+    from PIL import ImageDraw, ImageFont
+    scale = 4                                                               # drawn large, and reduced
+    size = DIAL_SIZE * scale
+    img = Image.new('RGB', (2 * size, 2 * size), (16, 16, 16))
+    draw = ImageDraw.Draw(img)
+    for i, (node, name, low, high, step, divisor, value) in enumerate(DIALS):
+        cx, cy = (i % 2 + 0.5) * size, (1 - i // 2 + 0.5) * size
+        r = 0.47 * size
+        draw.ellipse((cx - r, cy - r, cx + r, cy + r), fill=(206, 200, 178), outline=(24, 24, 24), width=6 * scale)
+        angle = lambda v: np.radians(-225 + 270 * (v - low) / (high - low))  # from lower left round to lower right
+        font = ImageFont.load_default(size=int(0.17 * size))
+        small = ImageFont.load_default(size=int(0.10 * size))
+        ticks = int(round((high - low) / step))
+        for j in range(ticks * 5 + 1):
+            t = angle(low + j * step / 5)
+            major = j % 5 == 0
+            inner = r * (0.76 if major else 0.84)
+            draw.line((cx + np.cos(t) * inner, cy + np.sin(t) * inner, cx + np.cos(t) * r * 0.92, cy + np.sin(t) * r * 0.92),
+                      fill=(20, 20, 20), width=(4 if major else 2) * scale)
+            if major:
+                text = '%g' % round((low + j // 5 * step) / divisor, 3)
+                draw.text((cx + np.cos(t) * r * 0.58, cy + np.sin(t) * r * 0.58), text, fill=(20, 20, 20), font=font,
+                          anchor='mm')
+        draw.text((cx, cy + r * 0.55), name, fill=(20, 20, 20), font=small, anchor='mm')
+        t = angle(value)
+        draw.line((cx - np.cos(t) * r * 0.18, cy - np.sin(t) * r * 0.18, cx + np.cos(t) * r * 0.8, cy + np.sin(t) * r * 0.8),
+                  fill=(12, 12, 12), width=5 * scale)
+        draw.ellipse((cx - r * 0.07, cy - r * 0.07, cx + r * 0.07, cy + r * 0.07), fill=(12, 12, 12))
+    img = img.resize((2 * DIAL_SIZE, 2 * DIAL_SIZE), Image.LANCZOS)
+    rgb = np.asarray(img, float)
+    shape = rgb.shape[:2]
+    write_material(out, 'aircraft/%s/' % NAME, 'dials', rgb, np.zeros(shape), np.full(shape, 90.0), 235, (0.0, 2.0, 4.0))
+
+
+# ---------------------------------------------------------------------------------------------------
 # Tiles
 
 def tile_of(material):
@@ -688,7 +871,7 @@ def tile_of(material):
         return (woods.TILE_CM / 100.0,) * 2
     if material.startswith('materials/'):
         return materials.FINISH[material.split('/')[1]][1]
-    return (PAINT_TILE, PAINT_TILE)
+    return (COWL_TILE, COWL_TILE) if material == 'cowl' else (PAINT_TILE, PAINT_TILE)
 
 
 def lay_tiles(tris, uv):
@@ -696,7 +879,7 @@ def lay_tiles(tris, uv):
     long piece, a strut, a pipe or a wire, is wrapped about its length, the picture's u along it, so that a
     wood's grain runs along the strut and no seam of slope shows from facet to facet; any other is laid flat
     across each face, u toward the nose."""
-    for material in sorted({t.material for t in tris if t.material in PAINTS or '/' in t.material}):
+    for material in sorted({t.material for t in tris if t.material in PAINTS or '/' in t.material}):       # not the dials
         at = np.array([k for k, t in enumerate(tris) if t.material == material])
         p = np.array([tris[k].p for k in at])
         names = sorted({tris[k].node for k in at})
@@ -730,10 +913,49 @@ def write_paints(out):
     """The aircraft's own paints: each an even coat, faintly clouded, flat, with a soft sheen."""
     size = 256
     for name, (colour, shine, gloss, finish) in sorted(PAINTS.items()):
+        if name.startswith('cowl'):
+            write_cowl(out, name, colour, shine, gloss, finish)
+            continue
         cloud = noise((size, size), 40, 392 + len(name))
         rgb = np.array(colour, float)[None, None] * (1 + 0.015 * cloud[..., None])
         write_material(out, 'aircraft/%s/' % NAME, name, rgb, np.zeros((size, size)), shine * (1 + 0.03 * cloud), gloss,
                        finish)
+
+
+# The cowl's panels. Its picture covers COWL_TILE metres each way and is laid flat across each face by the
+# face's place (lay_tiles), so a line drawn at a place in it lies at that place on the cowl: the panels' seams
+# at these stations along the nose and at this height on its sides (game x and z, metres), with a fastener
+# every FASTENER metres along them, as the period photographs show the D.II's and D.III's nose.
+COWL_TILE = 2.0
+COWL_SEAMS_X, COWL_SEAM_Z, FASTENER = (2.10, 2.62, 3.12), 0.40, 0.11
+
+
+def write_cowl(out, name, colour, shine, gloss, finish):
+    size = 1024
+    cloud = noise((size, size), 60, 399)
+    row, col = np.mgrid[0:size, 0:size] + 0.5
+    x, z = col / size * COWL_TILE, (1 - row / size) * COWL_TILE         # the places, each modulo the tile
+    texel = COWL_TILE / size
+
+    def off(place, at):
+        d = np.abs(place - at % COWL_TILE)
+        return np.minimum(d, COWL_TILE - d)
+
+    seam = np.zeros((size, size))
+    dots = np.zeros((size, size))
+    for at in COWL_SEAMS_X:
+        d = off(x, at)
+        seam = np.maximum(seam, np.clip(1.5 - d / texel, 0, 1))
+        along = np.abs((z + FASTENER / 2) % FASTENER - FASTENER / 2)
+        dots = np.maximum(dots, np.clip(2.5 - np.hypot(off(x, at + 0.018), along) / texel, 0, 1))
+    d = off(z, COWL_SEAM_Z)
+    seam = np.maximum(seam, np.clip(1.5 - d / texel, 0, 1))
+    along = np.abs((x + FASTENER / 2) % FASTENER - FASTENER / 2)
+    dots = np.maximum(dots, np.clip(2.5 - np.hypot(off(z, COWL_SEAM_Z - 0.018), along) / texel, 0, 1))
+    rgb = np.array(colour, float)[None, None] * ((1 + 0.015 * cloud) * (1 - 0.45 * seam) * (1 + 0.25 * dots))[..., None]
+    height = -1.2 * seam + 0.8 * dots
+    write_material(out, 'aircraft/%s/' % NAME, name, rgb, height, shine * (1 + 0.03 * cloud) * (1 - 0.5 * seam), gloss,
+                   finish)
 
 
 # ---------------------------------------------------------------------------------------------------
@@ -741,7 +963,7 @@ def write_paints(out):
 
 # Its slots: so many about the tube, each pitch long, in rows staggered, and the swatch's texels of one
 # column and two rows.
-SLOTS, SLOT_PITCH, SWATCH = 8, 0.035, (96, 192)
+SLOTS, SLOT_PITCH, SWATCH = 8, 0.032, (96, 256)
 
 
 def wrap_jacket(tris):
@@ -765,25 +987,33 @@ def wrap_jacket(tris):
 
 
 def jacket_swatch():
-    """The jacket's swatch (h, w, 4) and its normal map: blued gunmetal, two rows of oval slots staggered by half
-    a column, each with a raised lip."""
+    """The jacket's swatch (h, w, 4), its normal map and its specular map: gunmetal, in lines of slots along the
+    barrel, each slot three times as long as it is wide, a line staggered by half a pitch from the next, as an
+    lMG 08's. The steel is a neutral mid grey, far lighter than the barrel behind it and darker about each slot's
+    lip, so that the slots read as holes even in the upper wing's shade; a blue in it reads navy there."""
     w, h = SWATCH
     y, x = np.mgrid[0:h, 0:w] + 0.5
-    # the slots' centres, the second row's split across the swatch's edges so that it tiles
+    # the slots' centres, the second line's split across the swatch's edges so that it tiles
     far = np.full((h, w), np.inf)
     for cx, cy in ((w / 2, h / 4), (0, 3 * h / 4), (w, 3 * h / 4)):
-        far = np.minimum(far, np.hypot((x - cx) / (0.27 * w), (y - cy) / (0.17 * h)))
+        dx, dy = np.abs(x - cx) / (0.21 * w), np.abs(y - cy) / (0.19 * h)
+        # a slot with round ends: a stadium, not an oval
+        far = np.minimum(far, np.hypot(dx, np.maximum(dy - 0.55, 0) / 0.45))
     hole = far < 1.0
-    lip = np.clip(1.0 - np.abs(far - 1.18) / 0.18, 0, 1)
-    shade = 0.85 + 0.3 * lattice_noise(np.stack([x / w * 3, y / h * 6, x * 0], 1).reshape(-1, 3), 0.25, 415).reshape(h, w)
-    rgb = np.array((36, 39, 44), float)[None, None] * shade[..., None] + lip[..., None] * np.array((34, 34, 36), float)
+    lip = np.clip(1.0 - np.abs(far - 1.2) / 0.2, 0, 1)
+    shade = 0.94 + 0.12 * lattice_noise(np.stack([x / w * 3, y / h * 6, x * 0], 1).reshape(-1, 3), 0.5, 415).reshape(h, w)
+    rgb = np.array((88, 89, 92), float)[None, None] * shade[..., None] - lip[..., None] * np.array((30, 30, 30), float)
+    # a hole's own colour is the barrel's dark: far off, where the engine's smaller copies of the picture average a
+    # slot with the steel about it and cut nothing, the slot still reads as a dark hole
+    rgb[hole] = (14, 14, 15)
     rgba = np.dstack([np.clip(rgb, 0, 255), np.where(hole, 0, 255)]).astype(np.uint8)
-    height = lip * 3.0
+    height = lip * 1.5
     dx = np.roll(height, -1, 1) - np.roll(height, 1, 1)
     dy = np.roll(height, -1, 0) - np.roll(height, 1, 0)
     nrm = np.dstack([-dx / 2, -dy / 2, np.ones_like(height)])
     nrm /= np.linalg.norm(nrm, axis=2, keepdims=True)
-    return rgba, ((nrm * 0.5 + 0.5) * 255).round().astype(np.uint8)
+    spec = np.dstack([np.full((h, w, 3), 70.0) * shade[..., None], np.full((h, w), 180.0)]).astype(np.uint8)
+    return rgba, ((nrm * 0.5 + 0.5) * 255).round().astype(np.uint8), spec
 
 def camouflage(p):
     """The sprayed camouflage of the places p: dark green and rust brown in blotches of about a
@@ -802,11 +1032,21 @@ def swatch(textures, name, tile, uv):
     return img[y, x]
 
 
+# The ribs' spacing along the span, the surfaces recipe's, and the half-width of a rib's shade.
+RIB_SPACING, UNDER_RIB = 0.30, 0.012
+
+
 def paint(role, p, n, uv, textures):
     """The colour (n, 3) of the texels of a role at places p, facing n, at chart places uv (metres)."""
     finish = ROLE[role][2]
     if isinstance(finish, tuple):
-        return np.array(finish, float)[None].repeat(len(p), 0) * mottle(p, 0.06)[:, None]
+        colour = np.array(finish, float)[None].repeat(len(p), 0) * mottle(p, 0.06)[:, None]
+        if role.endswith(' under'):
+            # the ribs show through a wing's pale underside as lines of shade (the period photographs): one
+            # at each rib of the surfaces recipe, UNDER_RIB metres wide
+            off = np.abs((np.abs(p[:, 1]) + RIB_SPACING / 2) % RIB_SPACING - RIB_SPACING / 2)
+            colour *= (1 - 0.10 * np.exp(-(off / UNDER_RIB) ** 2))[:, None]
+        return colour
     if finish == 'camouflage':
         return camouflage(p) * mottle(p, 0.05)[:, None]
     if finish in ('upper', 'sides'):
@@ -827,7 +1067,7 @@ def paint(role, p, n, uv, textures):
         # they do not step by the texel (the Halberstadt CL.IV's propeller at the Udvar-Hazy Center)
         ply = np.clip(np.sin(np.pi * across / 0.030) * 0.030 / np.pi / 0.002 + 0.5, 0, 1)[:, None]
         streak = lattice_noise(np.stack([along * 0.1, across * 4.0, across * 0], 1), 0.2, 13)[:, None]
-        base = np.array((80, 50, 30), float) * (1 - ply) + np.array((96, 60, 34), float) * ply
+        base = np.array((98, 64, 34), float) * (1 - ply) + np.array((110, 73, 39), float) * ply
         return base * (0.9 + 0.2 * streak)
     if finish in SWATCHES:
         name, tile = SWATCHES[finish]
@@ -855,7 +1095,7 @@ def main():
     if not os.path.exists(acjson.aircraft_json(args.out)):
         fail('%s has no aircraft.json to write the parts into' % args.out)
 
-    tris = to_game(read_scene(dump(args.fbx, args.work)))
+    tris = smooth(centre_wheels(to_game(read_scene(dump(args.fbx, args.work)))))
     print('read %d triangles in %d nodes' % (len(tris), len({t.node for t in tris})))
 
     # The propeller, about its hub, which its laminations are measured from.
@@ -865,11 +1105,13 @@ def main():
         fail('the FBX has no propeller')
     bp = points([tris[k] for k in blades])
     hub = np.round((bp.min(0) + bp.max(0)) / 2, 5)
-    hub[1] = 0.0
+    # the shaft is the middle of the round boss and plate, which acaxes.py holds them to
+    sp = points([tris[k] for k in spun])
+    hub[1:] = np.round((sp.min(0) + sp.max(0)) / 2, 5)[1:]
     radius = float(np.max(np.linalg.norm(bp[:, 1:] - hub[1:], axis=1)))
     laminations([tris[k] for k in blades], hub)
 
-    # The UVs: each skin's own, the jacket's wrapped about it, and the glass's none to speak of.
+    # The UVs: each skin's own, the jacket's wrapped about it, and the dials' each a quarter of their picture.
     uv = np.zeros((len(tris), 3, 2))
     layout = {}
     for skin in SKINS:
@@ -890,6 +1132,7 @@ def main():
     for k, wrapped in wrap_jacket(tris).items():
         uv[k] = wrapped
     lay_tiles(tris, uv)
+    lay_dials(tris, uv)
     flatten_slivers(tris, uv)
 
     parts = {name: [tris[k] for k, t in enumerate(tris) if t.node in nodes] for name, nodes in PARTS.items()}
@@ -921,23 +1164,22 @@ def main():
         print('part %s: pivot %s axis %s' % (name, ' '.join(fmt(x) for x in pivot), ' '.join(fmt(x) for x in axis)))
 
     # The materials: each skin's (acsurfaces.py and acdetail.py write their maps and values), the
-    # jacket's and the glass's.
+    # jacket's and the dials'.
     for skin in SKINS:
         write_mat(args.out, skin, ['diffusemap aircraft/%s/%s' % (NAME, skin), 'roughness 1', 'hardness 1',
                                    'specularity 1'])
     write_paints(args.out)
-    jacket, relief = jacket_swatch()
+    jacket, relief, shine = jacket_swatch()
     Image.fromarray(jacket).save(os.path.join(args.out, 'gun_jacket.png'), optimize=True)
     Image.fromarray(relief).save(os.path.join(args.out, 'gun_jacket_norm.png'), optimize=True)
+    Image.fromarray(shine).save(os.path.join(args.out, 'gun_jacket_spec.png'), optimize=True)
     write_mat(args.out, 'gun_jacket', ['diffusemap aircraft/%s/gun_jacket' % NAME,
                                        'normalmap aircraft/%s/gun_jacket_norm' % NAME, 'roughness 1', 'hardness 1.5',
                                        'specularity 2', 'surface "alpha_test"'])
-    Image.new('RGBA', (16, 16), GLASS_COLOUR + (round(GLASS_ALPHA * 255),)).save(os.path.join(args.out, 'glass.png'))
-    write_mat(args.out, 'glass', ['diffusemap aircraft/%s/glass' % NAME, 'roughness 0', 'hardness 3.0',
-                                  'specularity 6.0', 'surface "blend_100"', '{', '\tenvmap sky', '}'])
+    write_dials(args.out)
 
     open(os.path.join(args.out, 'model.cfg'), 'w').write(
-        '{\n"type" "eye"\n"origin" "%s"\n}\n{\n"type" "internal"\n"face" "glass"\n}\n' % ' '.join(fmt(x) for x in EYE))
+        '{\n"type" "eye"\n"origin" "%s"\n}\n{\n"type" "internal"\n"face" "dials"\n}\n' % ' '.join(fmt(x) for x in EYE))
 
     print('propeller hub (game x y z): %s, radius %.3f' % (' '.join(fmt(x) for x in hub), radius))
     print('pilot seat (game x y z), aircraft.json\'s first: { "origin": [%s] }' % ', '.join(fmt(x) for x in SEAT))

@@ -10,6 +10,11 @@
    "roughness": 2,
    "specularity": 2.0
   },
+  "belly": {
+   "hardness": 1.0,
+   "roughness": 1.0,
+   "specularity": 3.25
+  },
   "coaming": {
    "hardness": 1.5,
    "roughness": 1.0,
@@ -22,13 +27,18 @@
   },
   "cowl": {
    "hardness": 1.5,
-   "roughness": 0.5,
+   "roughness": 0.1,
    "specularity": 2.0
   },
   "divers": {
    "hardness": 2.0,
    "roughness": 2,
    "specularity": 2.0
+  },
+  "exhaust": {
+   "hardness": 0.35,
+   "roughness": 0.5,
+   "specularity": 1.0
   },
   "fuelselector": {
    "hardness": 2.0,
@@ -50,10 +60,20 @@
    "roughness": 2,
    "specularity": 6.0
   },
+  "legs": {
+   "hardness": 1.0,
+   "roughness": 1.0,
+   "specularity": 1.0
+  },
   "panel": {
    "hardness": 2.0,
    "roughness": 2,
    "specularity": 1.5
+  },
+  "propeller": {
+   "hardness": 1.25,
+   "roughness": 0.75,
+   "specularity": 2.5
   },
   "pump": {
    "hardness": 2.0,
@@ -85,14 +105,9 @@
    "roughness": 2,
    "specularity": 6.0
   },
-  "texture_prop": {
-   "hardness": 1.0,
-   "roughness": 2.0,
-   "specularity": 3.25
-  },
   "texture_tail": {
    "hardness": 1.0,
-   "roughness": 2.0,
+   "roughness": 1.0,
    "specularity": 3.25
   },
   "texture_wood": {
@@ -177,17 +192,11 @@
      "tilt_mean": 0.57,
      "tilt_p95": 1.23
     },
-    "prop": {
-     "spec_mean": 0.451,
-     "texels": 204470,
-     "tilt_mean": 3.22,
-     "tilt_p95": 7.53
-    },
     "ribbed": {
      "spec_mean": 0.18,
      "texels": 5568044,
-     "tilt_mean": 5.95,
-     "tilt_p95": 15.97
+     "tilt_mean": 3.51,
+     "tilt_p95": 8.49
     }
    },
    "diffuse": {

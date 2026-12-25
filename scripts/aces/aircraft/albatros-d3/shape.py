@@ -8,7 +8,8 @@ Rounds what the Albatros D.III's author left with corners, in the shipped OBJs:
   surface, above and below, with the surface's own texture carried out to it. Straight edges and true corners (a
   hinge's end, a cut-out's) are left;
 - the cockpit's rim, an octagon, and the exhaust manifold, of eight flat sides: each is subdivided once (Loop's
-  scheme), which doubles their sides, and shaded smooth.
+  scheme), which doubles their sides, and shaded smooth;
+- the spinner, round about a point 4 mm off the line that it turns about, is moved onto it.
 
     shape.py
 
@@ -21,6 +22,7 @@ import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__))
 SCRIPTS = os.path.dirname(os.path.dirname(HERE))
 FOLDER = os.path.abspath(os.path.join(SCRIPTS, '..', '..', 'target', 'aces', 'models', 'aircraft', 'albatros-d3'))
+sys.path[:0] = [SCRIPTS]
 A = 'aircraft/albatros-d3/'
 MARK = '# shape.py: rounded'
 # file: (material, the axis that its outline is seen along: 1 up, 2 across)
@@ -30,6 +32,13 @@ OUTLINES = {
     'tail.obj': [('fuse', 1), ('fuse', 2)],
     'wing-left.obj': [('wings1', 1)], 'wing-right.obj': [('wings1', 1)],
     'aileron-left.obj': [('wings1', 1)], 'aileron-right.obj': [('wings1', 1)],
+}
+# file: the files whose surfaces it meets at a hinge. An edge that another surface lies beyond is no outline: a
+# curve drawn there would lie over the rudder's balance, or the elevator, and flicker through it.
+BESIDE = {
+    'rudder.obj': ['tail.obj'], 'elevator.obj': ['tail.obj'], 'tail.obj': ['rudder.obj', 'elevator.obj'],
+    'wing-left.obj': ['aileron-left.obj'], 'wing-right.obj': ['aileron-right.obj'],
+    'aileron-left.obj': ['wing-left.obj'], 'aileron-right.obj': ['wing-right.obj'],
 }
 SMOOTH = {'albatros-d3.obj': ['coaming', 'exhaust']}
 FLAT, SHARP = 4.0, 62.0         # degrees an outline turns at a corner: less is a straight run, more a true corner
@@ -113,6 +122,19 @@ def loops(edges):
     return out
 
 
+def flat_faces(path, axis):
+    """Another file's faces that face along the axis, flat."""
+    other = Obj(path)
+    out = []
+    for m, c in other.faces:
+        q = other.p[[x[0] for x in c]]
+        n = np.cross(q[1] - q[0], q[2] - q[0])
+        area = np.linalg.norm(n)
+        if area > 1e-10 and abs(n[axis]) / area > 0.35:
+            out.append(np.delete(q, axis, axis=1))
+    return out
+
+
 def inside(q, tri):
     """Whether the point lies well within the triangle, both flat."""
     a, b, c = tri
@@ -123,7 +145,7 @@ def inside(q, tri):
     return s > 0.02 and t > 0.02 and s + t < 0.98
 
 
-def outline(obj, material, axis):
+def outline(obj, material, axis, beside=()):
     """Adds the slivers that round the outline of the material's faces as seen along `axis`: the number added."""
     d = np.zeros(3)
     d[axis] = 1.0
@@ -158,7 +180,7 @@ def outline(obj, material, axis):
                 count[frozenset((a, b))] += 1
                 owner[(a, b)] = (k, i)
         rim = [e for e in owner if count[frozenset(e)] == 1]
-        flats = [np.delete(P[[x[0] for x in obj.faces[k][1]]], axis, axis=1) for k in side]
+        flats = [np.delete(P[[x[0] for x in obj.faces[k][1]]], axis, axis=1) for k in side] + list(beside)
         for run in loops(rim):
             n = len(run)
             Q = np.array([P[place[w]] for w in run])
@@ -293,7 +315,52 @@ def subdivide(obj, material):
     return len(faces)
 
 
+def centre(path):
+    """The spinner, round about a point 4 mm off the line that it turns about, moved onto it: each mesh of the file
+    that is round (acaxes.py's test) is moved whole. Whether it moved one."""
+    import acaxes
+    lines = open(path).read().split('\n')
+    rows = [k for k, l in enumerate(lines) if l.startswith('v ')]
+    verts, faces = acaxes.read_obj(path)                    # x, the file's z, the file's y
+    u, w = acaxes.across([1, 0, 0])
+    key, groups = {}, collections.defaultdict(set)
+    parent = []
+
+    def find(i):
+        while parent[i] != i:
+            parent[i] = parent[parent[i]]
+            i = parent[i]
+        return i
+    ids = []
+    for q in verts:
+        k = tuple(np.round(q, 5))
+        if k not in key:
+            key[k] = len(parent)
+            parent.append(len(parent))
+        ids.append(key[k])
+    for f in faces:
+        for a, b in zip(f, f[1:]):
+            parent[find(ids[a])] = find(ids[b])
+    for f in faces:
+        groups[find(ids[f[0]])].update(f)
+    moved = False
+    for group in groups.values():
+        index = sorted(group)
+        found = acaxes.round_mesh(np.stack([verts[index] @ u, verts[index] @ w], axis=1))
+        if found and np.linalg.norm(found[0]) > 0.0002:
+            verts[index] -= found[0][0] * u + found[0][1] * w
+            moved = True
+    if moved:
+        for k, q in zip(rows, verts):
+            rest = lines[k].split()[4:]
+            lines[k] = 'v %.5f %.5f %.5f %s' % (q[0], q[2], q[1], ' '.join(rest))
+        open(path, 'w').write('\n'.join(lines))
+    return moved
+
+
 def main():
+    if centre(os.path.join(FOLDER, 'propeller-hub.obj')):
+        print('propeller-hub.obj: moved onto its axis')
     for path in sorted(glob.glob(os.path.join(FOLDER, '*.obj'))):
         name = os.path.basename(path)
         if name not in OUTLINES and name not in SMOOTH:
@@ -303,7 +370,9 @@ def main():
             continue
         said = []
         for material, axis in OUTLINES.get(name, []):
-            said.append('%d faces about %s seen along %s' % (outline(obj, material, axis), material, 'xyz'[axis]))
+            beside = [tri for other in BESIDE.get(name, []) for tri in flat_faces(os.path.join(FOLDER, other), axis)]
+            said.append('%d faces about %s seen along %s' % (outline(obj, material, axis, beside), material,
+                                                             'xyz'[axis]))
             obj.p = np.array([[float(a) for a in row[:3]] for row in obj.v])
             keys = {}
             obj.weld = np.array([keys.setdefault(tuple(np.round(q, 4)), len(keys)) for q in obj.p])

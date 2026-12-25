@@ -26,6 +26,7 @@ DATA = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(HERE))))
 AIRCRAFT = os.path.join(DATA, 'target', 'aces', 'models', 'aircraft')
 NAME = 'zeppelin-l30'
 OUT = os.path.join(AIRCRAFT, NAME)
+SRC = os.path.join(DATA, 'src', 'aces', 'aircraft', NAME)    # the gun's and its pillar's shapes, the Rumpler's once
 sys.path.insert(0, os.path.dirname(os.path.dirname(HERE)))
 from acmaps import write_material  # noqa: E402
 
@@ -127,8 +128,9 @@ def grid_normals(P, outward):
 ROD, WIRE, TILE = 'materials/casting', 'materials/gunsteel', 0.25     # the shared metals, and their tile in metres
 
 
-def cylinder(mesh, material, a, b, r, sides=8):
-    """A rod from a to b, capped, the shared metal's tile wrapped about it and run along it."""
+def cylinder(mesh, material, a, b, r, sides=8, fair=1.0):
+    """A rod from a to b, capped, the shared metal's tile wrapped about it and run along it. A faired strut is
+    `fair` times as deep fore and aft as it is thick."""
     if material == 'metal':
         material = WIRE if r <= 0.05 else ROD
     a, b = np.array(a, float), np.array(b, float)
@@ -137,16 +139,22 @@ def cylinder(mesh, material, a, b, r, sides=8):
     w = np.cross(d, u)
     angles = np.linspace(0, 2 * math.pi, sides + 1)
     ring = [math.cos(t) * u + math.sin(t) * w for t in angles]
+    rim = ring
+    if fair != 1.0:
+        u = unit(np.array((1.0, 0, 0)) - d[0] * d)
+        w = np.cross(d, u)
+        rim = [fair * math.cos(t) * u + math.sin(t) * w for t in angles]
+        ring = [unit(math.cos(t) * u / fair + math.sin(t) * w) for t in angles]
     round_ = max(1, round(2 * math.pi * r / TILE))
     along = float(np.linalg.norm(b - a)) / TILE
     cap = [(0.5 + r / TILE * math.cos(t), 0.5 + r / TILE * math.sin(t)) for t in angles]
     for i in range(sides):
-        n0, n1 = ring[i], ring[i + 1]
+        n0, n1, p0, p1 = ring[i], ring[i + 1], r * rim[i], r * rim[i + 1]
         u0, u1 = round_ * i / sides, round_ * (i + 1) / sides
-        mesh.quad(material, (a + r * n0, (u0, 0.0), n0), (b + r * n0, (u0, along), n0), (b + r * n1, (u1, along), n1),
-                  (a + r * n1, (u1, 0.0), n1))
-        mesh.tri(material, [(a, (0.5, 0.5), -d), (a + r * n1, cap[i + 1], -d), (a + r * n0, cap[i], -d)])
-        mesh.tri(material, [(b, (0.5, 0.5), d), (b + r * n0, cap[i], d), (b + r * n1, cap[i + 1], d)])
+        mesh.quad(material, (a + p0, (u0, 0.0), n0), (b + p0, (u0, along), n0), (b + p1, (u1, along), n1),
+                  (a + p1, (u1, 0.0), n1))
+        mesh.tri(material, [(a, (0.5, 0.5), -d), (a + p1, cap[i + 1], -d), (a + p0, cap[i], -d)])
+        mesh.tri(material, [(b, (0.5, 0.5), d), (b + p0, cap[i], d), (b + p1, cap[i + 1], d)])
 
 
 def box(mesh, material, lo, hi, tile=TILE):
@@ -354,6 +362,10 @@ def chart_uv(chart, along, up):
 GEARBOXES = [(-60.0, 13.6, -9.8), (-60.0, -13.6, -9.8)]
 
 
+# the columns of a car's hull, of 32 from its stern, between which its windows are open
+WINDOWS = {'forward': (14, 32), 'after': (11, 21), 'wing': (16, 20)}
+
+
 def lofted(mesh, material, centre, length, width, height, chart, nose=2.6, tail=1.7):
     """A car's hull, as L 30's own at Brussels: slab sides and a flat floor with a round bilge, an arched roof, a
     blunt bow, and a stern drawn in to an upright stem about the propeller's shaft. A gearbox is a plain egg."""
@@ -365,8 +377,10 @@ def lofted(mesh, material, centre, length, width, height, chart, nose=2.6, tail=
         fw = fh = np.maximum(f, 0.14)
         ex = np.full(len(a), 3.0)
     else:
-        fw = np.maximum(np.where(t > 0, np.power(np.clip(1 - np.abs(t) ** 3.5, 0, 1), 1 / 3.5), f), 0.10)
-        fh = np.maximum(f, 0.5)
+        # the stern ends in a flat oval plate about the shaft, as at Brussels; the control cabin's bow keeps its
+        # height, so that its windows stay level with the commander's eye
+        fw = np.maximum(np.where(t > 0, np.power(np.clip(1 - np.abs(t) ** 3.5, 0, 1), 1 / 3.5), f), np.where(t > 0, 0.10, 0.45))
+        fh = np.maximum(f, np.where((t > 0) & (chart == 'forward'), 0.85, 0.5))
         ex = np.where(np.cos(a) > 0, 6.0, 3.0)            # the floor and bilge; the roof
     cy = np.sign(np.sin(a)) * np.abs(np.sin(a)) ** (2 / ex)
     cz = -np.sign(np.cos(a)) * np.abs(np.cos(a)) ** (2 / ex)
@@ -377,19 +391,20 @@ def lofted(mesh, material, centre, length, width, height, chart, nose=2.6, tail=
     outward = unit(np.stack([0.6 * t[:, None] ** 5 + 0 * X, (Y - centre[1]) / width, (Z - centre[2]) / height], -1))
     N = grid_normals(P, outward)
     UV = chart_uv(chart, (t[:, None] + 1) / 2 + 0 * X, 1 - np.abs(a[None, :] - math.pi) / math.pi + 0 * X)
-    if chart == 'forward':
-        # the control cabin: its windows are open bays between duralumin posts, and the hull has an inside, since
-        # the commander's eye is within it
+    if chart in WINDOWS:
+        # the windows are open bays between duralumin posts, and the hull has an inside to be seen through them; the
+        # control cabin's run round its bow, and higher there, where the roof comes down: the commander looks ahead
+        i0, i1 = WINDOWS[chart]
         up = 1 - np.abs((a[:-1] + a[1:]) / 2 - math.pi) / math.pi
         band = (up > 0.5625) & (up < 0.75)
         for i in range(len(t) - 1):
             for j in range(len(a) - 1):
-                if band[j] and 14 <= i < 31:
+                if i0 <= i < i1 and (band[j] or (chart == 'forward' and i >= 26 and 0.5625 < up[j] < 0.875)):
                     continue
                 for n in (N, -N):
                     mesh.quad(material, *[(P[k], UV[k], n[k]) for k in ((i, j), (i + 1, j), (i + 1, j + 1), (i, j + 1))])
         for j0 in (np.flatnonzero(band & (a[:-1] < math.pi)), np.flatnonzero(band & (a[:-1] > math.pi))):
-            for i in range(14, 32, 2):
+            for i in range(i0, min(i1, len(t) - 1) + 1, 2):
                 cylinder(mesh, 'metal', P[i, j0[0]], P[i, j0[-1] + 1], 0.03, 6)
     else:
         grid(mesh, material, P, UV, N)
@@ -397,7 +412,7 @@ def lofted(mesh, material, centre, length, width, height, chart, nose=2.6, tail=
         mid = np.array((X[end, 0], centre[1], centre[2]))
         normal = np.array((sign, 0.0, 0.0))
         for j in range(len(a) - 1):
-            for n in (normal, -normal) if chart == 'forward' else (normal,):
+            for n in (normal, -normal) if chart in WINDOWS else (normal,):
                 mesh.tri(material, [(mid, tuple(chart_uv(chart, (sign + 1) / 2, 0.3)), n), (P[end, j], UV[end, j], n),
                                     (P[end, j + 1], UV[end, j + 1], n)])
 
@@ -439,15 +454,15 @@ def cars(mesh):
         for dx in (-0.3 * length, 0.3 * length):
             top = roof(name, cx + dx)
             for dy in (-0.22 * width, 0.22 * width):
-                foot = (cx + dx, cy + dy, top - 0.08)
-                cylinder(mesh, 'metal', foot, hull_at(cx + dx * 1.15, cy + 3.2 * dy, top), 0.11)
-            cylinder(mesh, 'metal', (cx + dx, cy - 0.25 * width, top - 0.08),
+                foot = (cx + dx, cy + dy, top - 0.03)
+                cylinder(mesh, 'metal', foot, hull_at(cx + dx * 1.15, cy + 3.2 * dy, top), 0.06, 10, 3.5)
+            cylinder(mesh, 'metal', (cx + dx, cy - 0.25 * width, top - 0.03),
                      hull_at(cx - dx, cy + 0.6 * width, cz), 0.035, 4)
         # exhaust pipes along the engine cars, and a radiator over each engine's end
         if name != 'forward':
             for side in (-1, 1):
                 cylinder(mesh, 'metal', (cx - 0.35 * length, cy + side * (width / 2 + 0.09), cz + 0.3),
-                         (cx + 0.05 * length, cy + side * (width / 2 + 0.09), cz + 0.3), 0.13)
+                         (cx + 0.05 * length, cy + side * (width / 2 + 0.09), cz + 0.3), 0.15, 10)
         # a radiator over each engine: a honeycomb core in a frame, on two legs
         rx = cx + (0.28 * length if name != 'forward' else -0.22 * length)
         z0 = roof(name, rx) + 0.12
@@ -457,6 +472,25 @@ def cars(mesh):
             box(mesh, WIRE, (rx - 0.1, cy + lo[0], z0 + lo[1]), (rx + 0.1, cy + hi[0], z0 + hi[1]))
         for dy in (-0.45, 0.45):
             cylinder(mesh, 'metal', (rx, cy + dy, z0 + 0.03), (rx, cy + dy, z0 - 0.45), 0.05, 6)
+    # the control cabin's inside: a planked floor, the rudder wheel at the bow and the elevator wheel to port, each
+    # on its pedestal, and the chart table
+    (cx, cy, cz), length = CARS['forward'][0], CARS['forward'][1]
+    floor = cz - 1.0
+    box(mesh, 'woods/spruce', (cx - 0.30 * length, -1.1, floor - 0.05), (cx + 0.40 * length, 1.1, floor), 1.0)
+    for hub, axis in (((cx + 0.36 * length, 0.0, floor + 1.05), np.array((1.0, 0, 0))),
+                      ((cx + 0.22 * length, 0.95, floor + 1.05), np.array((0.0, 1.0, 0)))):
+        hub = np.array(hub)
+        cylinder(mesh, 'metal', (hub[0], hub[1], floor), hub, 0.05, 6)
+        for k in range(12):
+            a0, a1 = 2 * math.pi * k / 12, 2 * math.pi * (k + 1) / 12
+            e, g = (np.array((0.0, 1.0, 0)), np.array((0.0, 0, 1.0))) if axis[0] else (np.array((1.0, 0, 0)), np.array((0.0, 0, 1.0)))
+            cylinder(mesh, 'woods/spruce', hub + 0.32 * (math.cos(a0) * e + math.sin(a0) * g),
+                     hub + 0.32 * (math.cos(a1) * e + math.sin(a1) * g), 0.02, 5)
+        for k in range(4):
+            a0 = math.pi * k / 4
+            cylinder(mesh, 'metal', hub - 0.32 * (math.cos(a0) * e + math.sin(a0) * g),
+                     hub + 0.32 * (math.cos(a0) * e + math.sin(a0) * g), 0.012, 4)
+    box(mesh, 'woods/spruce', (cx - 0.02 * length, -1.2, floor + 0.85), (cx + 0.07 * length, -0.5, floor + 0.9), 1.0)
     # the propellers' shafts astern of the cars
     for x0, x1, y, z in ((51.6, 50.4, 0.0, -15.4), (-12.3, -13.0, 12.6, -13.2), (-12.3, -13.0, -12.6, -13.2),
                          (-64.8, -66.2, 0.0, -14.4)):
@@ -466,7 +500,7 @@ def cars(mesh):
         side = 1 if gy > 0 else -1
         lofted(mesh, 'cars', (gx, gy, gz), 2.2, 0.9, 0.9, 'gearbox')
         for dx, dz in ((-3.0, 1.5), (3.0, 1.5), (0.0, -3.0)):
-            cylinder(mesh, 'metal', (gx, gy, gz), hull_at(gx + dx, gy, gz + dz), 0.14)
+            cylinder(mesh, 'metal', (gx, gy, gz), hull_at(gx + dx, gy, gz + dz), 0.07, 10, 3.0)
         cylinder(mesh, 'metal', (gx + 0.5, gy - side * 0.4, gz), (-56.0, side * 1.3, -13.9), 0.09)
         cylinder(mesh, 'metal', (gx, gy, gz), (gx - 1.45, gy, gz), 0.14)
 
@@ -677,8 +711,8 @@ def markings_skin(name, black, finish, gloss, field=(150, 147, 138), ink=(150, 1
         dv = (a - (k0 + 1.5) * 2 * math.pi / GIRDERS) * r
         white, blackened = cross(x - 56.0, dv, 3.6, 30.0 / W)
         white, blackened = white * (side == sd), blackened * (side == sd)
-        if field:
-            rgb = paint(rgb, white, field, worn)
+        if field:                                         # a pale outline about the cross, as L 48 wore on the black
+            rgb = paint(rgb, np.maximum(ndimage.maximum_filter(blackened, 33), blackened), field, worn)
         rgb = paint(rgb, blackened, (12, 12, 13), worn)
         shine = shine * (1 - 0.7 * blackened)             # black paint on bright cloth must not take its shine
         # read from outside: on the port side the bow is to the reader's left, and up is round toward the back
@@ -707,7 +741,7 @@ def fins_skin(name, base, finish, shine, gloss, field=(150, 147, 138)):
     worn = 1 + 0.06 * noise((H, W), (40, 40))
     white, black = cross(x + 77.5, s - 9.0, 2.6, 37.0 / W)
     if field:
-        rgb = paint(rgb, white, field, worn)
+        rgb = paint(rgb, np.maximum(ndimage.maximum_filter(black, 27), black), field, worn)
     rgb = paint(rgb, black, (12, 12, 13), worn)
     shine = np.full((H, W), shine, np.float32) * (1 - 0.7 * black)
     # an upright surface shows its ribs four times as strongly as a wing: keep them faint
@@ -715,7 +749,7 @@ def fins_skin(name, base, finish, shine, gloss, field=(150, 147, 138)):
                    gloss, finish)
 
 
-PAINT = (92, 100, 106)       # the cars' blue-grey paint, as L 30's own wing car wears it at Brussels
+PAINT = (86, 93, 98)         # the cars' blue-grey paint, as L 30's own wing car wears it at Brussels
 
 
 def cars_skin(finish):
@@ -725,7 +759,7 @@ def cars_skin(finish):
     rgb = np.broadcast_to(np.array(PAINT, np.float32), (H, W, 3)).copy()
     rgb *= (1 + 0.08 * noise((H, W), (200, 200)) + 0.04 * noise((H, W), (14, 14)))[..., None]
     high = np.zeros((H, W), np.float32)
-    shine = np.full((H, W), 30, np.float32)
+    shine = np.full((H, W), 12, np.float32)             # more, and a searchlight turns the cars brighter than the hull
     for name, (x0, y0, w, h, length, girth, windows) in CHARTS.items():
         col, row = np.meshgrid((np.arange(w, dtype=np.float32) + 0.5) / w, (np.arange(h, dtype=np.float32) + 0.5) / h)
         xm, up = col * length, 1.0 - row                  # metres from the stern; from the keel up to the roof
@@ -754,7 +788,7 @@ def cars_skin(finish):
         t *= 1 + 0.10 * np.clip(noise((h, w), (26, 40)) - 0.45, 0, 1) * (1 - top)
         t *= 1 - 0.4 * np.clip(1 - col / 0.3, 0, 1) * (0.7 + 0.3 * noise((h, w), (30, 100)))
         part = rgb[y0:y0 + h, x0:x0 + w] * t[..., None]
-        sh = np.full((h, w), 30, np.float32) * (1 - 0.5 * top)
+        sh = np.full((h, w), 12, np.float32) * (1 - 0.5 * top)
         if windows:
             glass = (up > 0.56) & (up < 0.74) & (col > windows[0]) & (col < windows[1])
             glass &= np.abs((xm / 0.9 + 0.5) % 1 - 0.5) > 0.07
@@ -763,7 +797,7 @@ def cars_skin(finish):
             part[glass] = np.array((30, 35, 40), np.float32) * (1 + 0.25 * noise((h, w), (20, 90))[glass])[..., None]
             hi[glass | frames] = 0
             hi[frames] += 0.6
-            sh[glass] = 24                                # a bright glass flares white in the sun
+            sh[glass] = 10                                # a bright glass flares white in the sun
         rgb[y0:y0 + h, x0:x0 + w] = part
         high[y0:y0 + h, x0:x0 + w] = hi
         shine[y0:y0 + h, x0:x0 + w] = sh
@@ -816,9 +850,18 @@ def main():
         part.write(name, 'the L 30\'s %s, %s' % (name, by))
     propeller()
 
-    # the gunners' Parabellum, the Rumpler's, on its pillar
-    for src, dst in (('observer-gun.obj', 'gun.obj'), ('observer-post.obj', 'post.obj')):
-        shutil.copyfile(os.path.join(AIRCRAFT, 'rumpler-c4', src), os.path.join(OUT, dst))
+    # the gunners' Parabellum, a shape of its own in src/, on its pillar: in the shared gunsteel, its stock (all that lies
+    # behind the receiver) in spruce, so that it wears no other aircraft's picture
+    with open(os.path.join(SRC, 'parabellum.obj')) as f:
+        lines = f.read().splitlines()
+    xs = [float(line.split()[1]) for line in lines if line.startswith('v ')]
+    head = [line for line in lines if not line.startswith(('f ', 'usemtl '))]
+    faces = [line for line in lines if line.startswith('f ')]
+    stock = [line for line in faces if all(xs[int(c.split('/')[0]) - 1] < 12.0 for c in line.split()[1:])]
+    steel = [line for line in faces if line not in stock]
+    with open(os.path.join(OUT, 'gun.obj'), 'w') as f:
+        f.write('\n'.join(head + ['usemtl materials/gunsteel'] + steel + ['usemtl woods/spruce'] + stock) + '\n')
+    shutil.copyfile(os.path.join(SRC, 'post.obj'), os.path.join(OUT, 'post.obj'))
 
     # the default is L 30 as she was delivered in 1916: clear-doped cotton all over, the cross and a dark number on
     # the bare cloth. The hull below the widest line is a material of its own, wearing the same picture, so that a
@@ -837,7 +880,7 @@ def main():
                 'and over the fins, the cotton left clear on top, with the cross on a pale field and a pale number.\n')
         for old, new in (('hull_lower', 'hull_black'), ('markings', 'markings-black'), ('fins', 'fins-black')):
             f.write('aircraft/%s/%s,aircraft/%s/%s\n' % (NAME, old, NAME, new))
-    cars_skin((1.0, 1.5, 1.0))
+    cars_skin((1.0, 1.0, 1.0))
     small_skins()
     with open(os.path.join(OUT, 'model.cfg'), 'w') as f:
         f.write('{\n"type" "eye"\n"origin" "59 0 -14.7"\n}\n')

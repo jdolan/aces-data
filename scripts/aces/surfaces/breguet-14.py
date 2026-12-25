@@ -74,7 +74,7 @@ MATERIALS = [
     (r'interior', dict(hardness=1.0, specularity=1.25)),
     (r'coaming', dict(hardness=1.0, specularity=1.25, roughness=1.0)),
     # written whole by aircraft/breguet-14/parts.py, with their finishes: left as they are
-    (r'cowl|strut|exhaust|cover|propeller|ring', {}),
+    (r'cowl|strut|exhaust|cover|propeller|ring|belly|deck', {}),
     (r'panel|seat', dict(hardness=2.0, specularity=1.5)),
     (r'pedals-yoke', dict(hardness=3.0, specularity=2.0)),
     (r'alt|compass|controleur|fuel|oilpress|oiltemp|press|tach|temp', dict(hardness=2.0, specularity=2.0, roughness=0.0)),

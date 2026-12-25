@@ -4,7 +4,7 @@ from common import CLASSES, RIDGE, COAMING
 AIRCRAFT = 'albatros-b2'
 
 # the parts that finishes.py gave a material of their own, which wear the skin until they have a picture of theirs
-ALSO = ('fuselage', 'tail', 'wood', 'prop')
+ALSO = ('fuselage', 'tail', 'wood')
 
 # The relief as the engine draws it: the maps' slopes times this. acview's engine-lit renders put
 # the change the maps make to the wings at 0.101 of their brightness at 1; this brings it to about
@@ -21,10 +21,14 @@ FILES = [('albatrosbII.ac', 'albatrosbII'), ('Interior/interior.ac', 'interior')
 DROPS = [r'^albatrosbII/(propblur|propdisc)$', r'/HDR[^/]*$']
 # The parts that no longer wear the skin (aircraft/albatros-b2/shared.py put them on the shared metals and woods)
 # are as good as dropped from it: their texture coordinates are no longer the source's.
-DROPS += [r'/(moteur|radiateurs|reservoir|capot|trous|tourvitres|events|structure|bequille|axes|bol|roue[DG]|cables?[A-Za-z]*)$']
+DROPS += [r'/(moteur|radiateurs|reservoir|capot|trous|tourvitres|events|structure|bequille|axes|bol|roue[DG]|helice|cables?[A-Za-z]*)$']
 
 # The sheet upscaled to 4096 px (aircraft/upscale4096.py, remacri-4x), its crosses redrawn (aircraft/albatros-b2/crosses.py).
 UP = '~/Coding/aces-sources/albatros-b2-up'
+
+# Gentler ribs than the common 30 degrees: Malmen's Sk 1 (photos/albatros-b2, "Albatros B.II (Sk-1) 04 (7713136876).jpg")
+# has taut wings on which the ribs barely show. A rib's strength past the limit changes nothing: the limit is the control.
+RIB_LIMIT = 16
 
 SKINS = {
     'texture': dict(
@@ -77,8 +81,14 @@ RIMS = [dict(name='cockpit', material='interior', skin='interior', objects=r'/in
 MATERIALS = [
     (r'.*glass.*', dict(hardness=3.0, specularity=6.0)),
     # the fabric and the parts that wear its picture, as Jay set them in the aircraft viewer
+    # the fin, rudder and tailplane: the same maps at half the relief, which reads woolly on their small, flat faces
+    (r'texture_tail', dict(roughness=1.0, hardness=1.0, specularity=3.25)),
     (r'texture(_[a-z]+)?', dict(roughness=2.0, hardness=1.0, specularity=3.25)),
-    (r'cowl', dict(roughness=0.5, hardness=1.5, specularity=2.0)),     # the shared casting's picture, a gentler relief
+    (r'propeller', dict(roughness=0.75, hardness=1.25, specularity=2.5)),     # aircraft/albatros-b2/propeller.py
+    (r'belly', dict(roughness=1.0, hardness=1.0, specularity=3.25)),       # aircraft/albatros-b2/smooth.py
+    (r'exhaust', dict(roughness=0.5, hardness=0.35, specularity=1.0)),      # aircraft/albatros-b2/shared.py pipes() rewrites it
+    (r'legs', dict(roughness=1.0, hardness=1.0, specularity=1.0)),         # aircraft/albatros-b2/shared.py legs() rewrites it
+    (r'cowl', dict(roughness=0.1, hardness=1.5, specularity=2.0)),     # the shared casting's picture, a gentler relief
     (r'interior|panel|seat|compass', dict(hardness=2.0, specularity=1.5)),
     (r'alt|asi|tach|turn|divers|fuelselector|pump', dict(hardness=2.0, specularity=2.0)),
     (r'.*glass.*', dict(hardness=3.0, specularity=6.0)),

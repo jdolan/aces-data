@@ -10,18 +10,23 @@
    "roughness": 2.0,
    "specularity": 2.0
   },
+  "dials": {
+   "hardness": 2.0,
+   "roughness": 0.0,
+   "specularity": 4.0
+  },
   "fuselage": {
    "hardness": 2.0,
    "roughness": 2.0,
    "specularity": 1.5
   },
-  "glass": {
-   "hardness": 3.0,
-   "roughness": 0.0,
-   "specularity": 6.0
+  "fuselage-althaus": {
+   "hardness": 2.0,
+   "roughness": 2.0,
+   "specularity": 1.5
   },
   "gun_jacket": {
-   "hardness": 2.5,
+   "hardness": 1.5,
    "roughness": 2.0,
    "specularity": 2.0
   },
@@ -59,8 +64,8 @@
     "interior": {
      "spec_mean": 0.3,
      "texels": 35796,
-     "tilt_mean": 0.84,
-     "tilt_p95": 2.09
+     "tilt_mean": 0.69,
+     "tilt_p95": 1.84
     }
    },
    "source": "cockpit.jpg"
@@ -70,14 +75,14 @@
     "fabric": {
      "spec_mean": 0.179,
      "texels": 1393187,
-     "tilt_mean": 0.8,
-     "tilt_p95": 1.61
+     "tilt_mean": 0.16,
+     "tilt_p95": 0.32
     },
     "ribbed": {
-     "spec_mean": 0.178,
+     "spec_mean": 0.179,
      "texels": 833527,
-     "tilt_mean": 0.78,
-     "tilt_p95": 1.6
+     "tilt_mean": 0.16,
+     "tilt_p95": 0.32
     }
    },
    "source": "fuselage.jpg"
@@ -87,8 +92,8 @@
     "ribbed": {
      "spec_mean": 0.179,
      "texels": 2243258,
-     "tilt_mean": 5.22,
-     "tilt_p95": 14.78
+     "tilt_mean": 2.56,
+     "tilt_p95": 7.51
     }
    },
    "source": "lower.jpg"
@@ -98,8 +103,8 @@
     "prop": {
      "spec_mean": 0.45,
      "texels": 128408,
-     "tilt_mean": 2.31,
-     "tilt_p95": 8.5
+     "tilt_mean": 2.25,
+     "tilt_p95": 8.05
     }
    },
    "source": "propeller.jpg"
@@ -109,8 +114,8 @@
     "ribbed": {
      "spec_mean": 0.179,
      "texels": 1742112,
-     "tilt_mean": 5.23,
-     "tilt_p95": 14.77
+     "tilt_mean": 2.57,
+     "tilt_p95": 7.51
     }
    },
    "source": "wings.jpg"

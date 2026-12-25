@@ -15,8 +15,9 @@ SOURCE = os.path.normpath(os.path.join(HERE, '..', '..', '..', 'src', 'aces', 'a
 # The relief as the engine draws it, the D.IV's (see LIVERIES.md).
 ROUGHNESS = 2.0
 
-# The ribs, fainter than the fleet's 30 degrees: PHOTOGRAPHS
-RIB_LIMIT = 18.0
+# The ribs, far fainter than the fleet's 30 degrees: the Shuttleworth Collection's 9917, in the sun
+# (photos/sopwith-pup/shuttleworth-9917-a.jpg and -c.jpg), shows tape lines on its wings and tail and no standing ribs.
+RIB_LIMIT = 10.0
 
 CLASSES = dict(CLASSES,
                # the source's painted mottle, raised as relief, read as stucco on the linen: a quarter of it
@@ -59,5 +60,7 @@ MATERIALS = [
     # aircraft/sopwith-pup/finishes.py's own, which writes them whole: its FINISH holds the same
     (r'cowl', dict(roughness=0.5, hardness=1.75, specularity=2.0)),
     (r'disc', dict(roughness=1.0, hardness=1.0, specularity=1.25)),
+    (r'deck', dict(roughness=0.75, hardness=1.25, specularity=2.5)),
+    (r'jacket', dict(roughness=1.0, hardness=1.5, specularity=2.0)),
     (r'glass', dict()),                       # the windscreen, blended, as an aircraft's glass is
 ]

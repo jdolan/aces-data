@@ -22,6 +22,7 @@ Run with Python's -I; needs numpy, scipy and Pillow. Run it again and nothing mo
 """
 import glob, importlib.util, os, sys
 import numpy as np
+from PIL import Image
 from scipy import ndimage
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -440,29 +441,57 @@ def plywood(shape, along, across, cloud, seed):
     return PLY[None, None] * (1 + 0.014 * grain + 0.02 * figure + 0.025 * cloud)[..., None]
 
 
-def paint_wings(objs):
-    faces = []
-    # A face is of the underside if it lies below the middle of its wing's thickness there: between the lowest and
-    # the highest corner of that wing within 15 cm. Its winding does not say, for every face here has a twin that
-    # winds the other way on the same texels.
+def wing_faces(objs):
+    """Each face of the wings' fabric: its file, its place in the file's list, its middle and whether it is of the
+    underside. A face is of the underside if it is flat and lies below the middle of its wing's thickness there:
+    between the lowest and the highest corner of that wing within 15 cm. Its winding does not say, for every face
+    here has a twin that winds the other way on the same texels. An edge's faces, which look ahead or aft, wear the
+    top's cloth."""
     wings = [(name, obj) for name, obj in objs.items() if not name.startswith(('tail', 'rudder', 'elevator'))]
     corners = np.array([obj.p[c[0] - 1] for name, obj in wings for face in obj.groups.get(WINGS, []) for c in face])
     levels = {upper: corners[(corners[:, 1] > 0.5) == upper] for upper in (True, False)}
     trees = {upper: cKDTree(q[:, (0, 2)]) for upper, q in levels.items()}
     for name, obj in wings:
-        for face in obj.groups.get(WINGS, []):
+        for i, face in enumerate(obj.groups.get(WINGS, [])):
             m = np.mean([obj.p[c[0] - 1] for c in face], axis=0)
             upper = m[1] > 0.5
             near = levels[upper][trees[upper].query_ball_point(m[[0, 2]], 0.15), 1]
-            # an edge's faces, which look ahead or aft, wear the top's cloth
-            below = abs(obj.facing(face)[1]) > 0.5 and m[1] < (near.min() + near.max()) / 2
-            facing = np.array((0.0, 1.0 if below else -1.0, 0.0))
-            for k in range(1, len(face) - 1):
-                tri = (face[0], face[k], face[k + 1])
-                faces.append((np.array([obj.t[c[1] - 1] for c in tri]), np.array([obj.p[c[0] - 1] for c in tri]), facing))
-    # a dozen faces of each lower wing's top, under the strut's foot, lie on the underside's texels: the underside's
-    # faces are drawn last and win them, and the strut hides the others
-    faces.sort(key=lambda face: face[2][1])
+            flat = abs(obj.facing(face)[1]) > 0.5
+            yield obj, i, m, flat, flat and m[1] < (near.min() + near.max()) / 2
+
+
+def triangles(obj, face, facing):
+    for k in range(1, len(face) - 1):
+        tri = (face[0], face[k], face[k + 1])
+        yield np.array([obj.t[c[1] - 1] for c in tri]), np.array([obj.p[c[0] - 1] for c in tri]), facing
+
+
+def own_texels(objs):
+    """A dozen faces of each lower wing's top, under the strut's foot, lie on the underside's texels, and showed a
+    bit of the underside's cross on top of the wing. Each takes the texel at the middle of the nearest face of the
+    top that has texels of its own: one colour of the top's cloth. Returns how many moved."""
+    found = list(wing_faces(objs))
+    down = np.array((0.0, 1.0, 0.0))
+    _, _, under = raster(WW, WH, [t for obj, i, m, flat, below in found if below
+                                  for t in triangles(obj, obj.groups[WINGS][i], down)])
+    under = ndimage.binary_erosion(under, iterations=2)
+    middle = lambda obj, i: np.mean([obj.t[c[1] - 1] for c in obj.groups[WINGS][i]], axis=0)
+    inside = lambda uv: under[min(int((1 - uv[1]) * WH), WH - 1), min(int(uv[0] * WW), WW - 1)]
+    tops = [(obj, i, m, inside(middle(obj, i))) for obj, i, m, flat, below in found if flat and not below]
+    good = [(m, middle(obj, i)) for obj, i, m, stray in tops if not stray]
+    tree = cKDTree(np.array([m for m, uv in good]))
+    moved = 0
+    for obj, i, m, stray in tops:
+        if stray:
+            t = obj.texture(tuple(good[tree.query(m)[1]][1]))
+            obj.groups[WINGS][i] = [(v, t, n) for v, _, n in obj.groups[WINGS][i]]
+            moved += 1
+    return moved
+
+
+def paint_wings(objs):
+    faces = [t for obj, i, m, flat, below in wing_faces(objs)
+             for t in triangles(obj, obj.groups[WINGS][i], np.array((0.0, 1.0 if below else -1.0, 0.0)))]
     pos, nrm, got = raster(WW, WH, faces)
     assert not got[:, COLUMN:].any(), 'a wing chart reaches into the tail column'
     cloud = noise((WH, WW), 70, 1917).astype(np.float32)
@@ -646,6 +675,34 @@ def plain(name, rgb, shine, gloss, finish, n=256, cloud=0.03, seed=1930):
                    np.full((n, n), float(gloss)), finish)
 
 
+def paint_interior(n=1024):
+    """The cockpit's faces lie on the swatches of the source's palette sheet, and wore its white cloth and its orange
+    varnish beside the new hull. Each swatch takes a colour of this machine by what it was: the pale ones the bare
+    birch of a plywood shell's inside, the wood the hull's own brown a step lighter, the blues and the printed cloth
+    a grey-green paint. The sheet's own cloud stays as the wear. No relief: the old map's ran to 113 degrees."""
+    old = np.asarray(Image.open(os.path.join(FOLDER, 'fuselage.png')).convert('RGB').resize((n, n), Image.LANCZOS),
+                     np.float32)
+    r, g, b = old[..., 0], old[..., 1], old[..., 2]
+    grey = old.mean(axis=2)
+    spread = old.max(axis=2) - old.min(axis=2)
+    wear = np.clip(grey / np.maximum(ndimage.uniform_filter(grey, 96), 1.0), 0.8, 1.15)[..., None]
+    grain = 1 + 0.07 * noise((n, n), 1.2, 1931).astype(np.float32)
+    grain = ndimage.uniform_filter1d(grain, 48, axis=0)[..., None]          # fibres run down the sheet
+    out = np.empty_like(old)
+    out[:] = (58, 64, 60)                                                   # paint: the blues and the printed cloth
+    pale = (grey > 140) & (spread < 40)
+    wood = (r > g + 25) & (g > b + 10)
+    dark = (grey < 70) & (spread < 30)
+    out[pale] = (128, 100, 66)
+    out[wood] = PLY * 1.5
+    out[(spread < 30) & ~pale & ~dark] = (72, 74, 76)                       # the grey swatch: metal fittings
+    out[dark] = (24, 24, 25)
+    out = out * wear * np.where((pale | wood)[..., None], grain / grain.mean(), 1.0)
+    shine = np.where(wood, 30.0, 14.0)
+    write_material(FOLDER, M, 'interior', out, np.zeros((n, n), np.float32), np.dstack((shine,) * 3),
+                   np.where(wood, 170.0, 90.0), (1.5, 1.0, 1.25))
+
+
 def main():
     objs = {os.path.basename(p): Obj(p) for p in sorted(glob.glob(os.path.join(FOLDER, '*.obj')))}
     data, _ = acjson.load(os.path.join(FOLDER, 'aircraft.json'))
@@ -658,15 +715,19 @@ def main():
     for name in ('tail.obj', 'elevator.obj'):               # the tailplane and elevators, not the fin
         smoothed += one_sheet(objs[name], 1, TAIL_Y, lambda m: m[1] < 0.25)
     lay_propeller(objs['propeller.obj'])
+    strays = own_texels(objs)
     for obj in objs.values():
         obj.write()
     if smoothed:
         print('%d faces of the tail shaded as sheets' % smoothed)
+    if strays:
+        print("%d faces of the wings' tops given texels of their own" % strays)
     if centred:
         print('%d round meshes moved onto their axes' % centred)
     paint_wings(objs)
     paint_hull(objs)
     paint_propeller(objs)
+    paint_interior()
     plain('cowl', COWL_GREY, 60, 240, (1.0, 2.0, 3.5), 512, 0.025)
     plain('paint', STRUT_PAINT, 22, 96, (1.0, 1.2, 1.5), seed=1931)
     plain('tyre', (30, 30, 31), 8, 60, (1.0, 1.0, 1.0), cloud=0.04, seed=1934)

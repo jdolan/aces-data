@@ -6,6 +6,8 @@ AIRCRAFT = 'albatros-d1'
 
 # The relief as the engine draws it: the maps' slopes times this, as the Albatros D.III's.
 ROUGHNESS = 2
+# the ribs' flanks drawn gentler than the common limit: at 30 the upper wing's ribs stood as heavy dark bars
+RIB_LIMIT = 16
 
 # FGMEMBERS-NONGPL's Albatros-DI/Models, converted as target/aces/docs/models-albatros-d1.txt says. Its
 # fuselage, fin, wheels, propeller, spinner, engine and fittings are albd2_F.png, one sheet, and its wings,
@@ -43,7 +45,7 @@ SKINS = {
         ribs=[ridge(ROUGHNESS, name='rudder', objects=r'/Rudder$', span='z', spacing=0.2, offset=0.0)],
     ),
     'albd2_w': dict(
-        source='albd2_W.png', material='aircraft/albatros-d1/albd2_w', diffuse=UP + '/albd2_W.png',
+        source='albd2_W.png', material='aircraft/albatros-d1/albd2_w', diffuse=UP + '/albd2_W_clean.png',
         rules=[(r'.', 'ribbed')],
         ribs=[ridge(ROUGHNESS, name='wings', objects=r'/(LLWing|LRWing|ULWing|URWing|LAileron|RAileron)$', span='z',
                     stations='comb', spacing=0.34, min_island=100000),
@@ -51,7 +53,7 @@ SKINS = {
                     mirror=True, spacing=0.2, offset=0.0)],
     ),
     'albintwalls': dict(
-        source='albintwalls.png', material='aircraft/albatros-d1/albintwalls', diffuse=UP + '/albintwalls.png',
+        source='albintwalls.png', material='aircraft/albatros-d1/albintwalls', diffuse=UP + '/albintwalls_clean.png',
         rules=[(r'/(joystickfulcrum|MGmounts|panel-ammochute)$', 'fittings'), (r'.', 'interior')],
     ),
     'wood2': dict(

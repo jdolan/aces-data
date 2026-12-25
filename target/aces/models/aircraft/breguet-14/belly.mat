@@ -1,0 +1,8 @@
+{
+	diffusemap aircraft/breguet-14/belly
+	roughness 1
+	hardness 1
+	specularity 1.25
+	normalmap aircraft/breguet-14/belly_norm
+	specularmap aircraft/breguet-14/belly_spec
+}

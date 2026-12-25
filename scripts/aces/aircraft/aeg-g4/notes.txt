@@ -1,0 +1,1 @@
+The nose and rear gunners' pillars (nose-post.obj, rear-post.obj) are built by scripts/aces/pillar.py: see models-mounts.txt.

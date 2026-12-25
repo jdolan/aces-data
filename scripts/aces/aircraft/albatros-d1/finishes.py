@@ -47,9 +47,9 @@ COVERS, COVER = ((136, 371), (398, 371)), 100
 PALE = 120          # an engine part whose picture is paler than this is a rocker box, bare cast aluminium
 # the skin's own paint on the cowl and the undercarriage, darkened: in the game's sun a mid grey reads white
 GREYGREEN = (84, 92, 76)
-# the exhaust: burnt, rusted steel, matt, as the flying D.II's manifold is (photos/albatros-d1,
-# tval-d2-zk-jnb-cavit-51008317136.jpg), far darker than it looks in the sun
-RUST = (58, 40, 32)
+# the exhaust: steel tube scorched dark, blue-grey with a little brown scale, matt, as the flying D.II's manifold is
+# (photos/albatros-d1, tval-d2-zk-jnb-cavit-51008317136.jpg). A rust brown read as a block of wood beside the plywood.
+RUST = (44, 42, 42)
 
 
 def paint(name, rgb, shine, gloss, finish):
@@ -108,8 +108,25 @@ def pieces(faces):
     return [find(f[0]) for f in faces]
 
 
+def scorch(name, rgb, shine, gloss, finish):
+    """The exhaust's own material: steel tube burnt rust brown, mottled with scale and darker soot, and pitted, where
+    paint() gave an even coat that read as a painted block."""
+    shape = (512, 512)
+    broad, scale, fine = noise(shape, 30, 1916), noise(shape, 7, 1917), noise(shape, 1.6, 1918)
+    soot = np.clip(noise(shape, 18, 1919), 0.3, None) - 0.3
+    tone = 1 + 0.06 * broad + 0.05 * scale + 0.02 * fine - 0.25 * soot
+    tint = 1 + np.clip(scale, 0, None)[..., None] * np.array((0.22, 0.06, -0.08))       # the scale browner
+    write_material(FOLDER, PREFIX, name, np.array(rgb, float)[None, None] * tone[..., None] * tint,
+                   0.5 * fine + 0.4 * scale, np.dstack((shine * (1 + 0.15 * scale - 0.3 * soot),) * 3),
+                   gloss + 10 * scale, finish)
+    with open(os.path.join(FOLDER, name + '.mat'), 'w') as f:
+        f.write('{\n\tdiffusemap %s%s\n\troughness %g\n\thardness %g\n\tspecularity %g\n'
+                '\tnormalmap %s%s_norm\n\tspecularmap %s%s_spec\n}\n' % ((PREFIX, name) + finish + (PREFIX, name) * 2))
+
+
 def main():
     recipe = acsurfaces.load_recipe(os.path.join(SCRIPTS, 'surfaces', AIRCRAFT + '.py'))
+    recipe.DROPS = []           # the recipe drops the very parts that are looked for here
     at = {PREFIX + skin: (parts_at(recipe, sheet), names) for skin, (sheet, names) in SHEETS.items()}
     grey = np.asarray(Image.open(os.path.join(SRC, 'albd2_f.jpg')).convert('L').resize((2048, 2048)), float)
     total = collections.Counter()
@@ -129,6 +146,9 @@ def main():
                     x, y = (uv[:, 0] % 1) * 2048, (1 - uv[:, 1] % 1) * 2048
                     r = np.min([np.hypot(x - cx, y - cy) for cx, cy in COVERS], axis=0)
                     name = 'tyres' if r.max() > COVER else None
+                if name == 'engine' and os.path.basename(path) != AIRCRAFT + '.obj':
+                    name = None     # the engine's picture repeats across the sheet, onto the fin's texels: the
+                                    # engine itself is all in the airframe's file
                 if name == 'engine':
                     x, y = (uv.mean(0)[0] % 1) * 2048, (1 - uv.mean(0)[1] % 1) * 2048
                     engine.append((line, tuple(int(c[0]) for c in corners), grey[int(y) % 2048, int(x) % 2048]))
@@ -155,7 +175,7 @@ def main():
         open(path, 'w').write('\n'.join(kept) + '\n')
     print(', '.join('%d faces to %s' % (n, name) for name, n in sorted(total.items())) or 'the parts have their materials')
     paint('greygreen', GREYGREEN, 80, 150, (1, 1.5, 3))       # a satin sheen
-    paint('exhaust', RUST, 30, 60, (1, 1, 1))                 # matt
+    scorch('exhaust', RUST, 45, 80, (1.2, 1, 1.5))            # matt, pitted, a dull steel's sheen
     for name, shared in sorted(SHARED.items()):
         materials.assign(AIRCRAFT, PREFIX + name, shared)
 

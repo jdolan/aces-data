@@ -43,6 +43,10 @@
    "gloss_median": 15.5,
    "spec_mean": 0.18
   },
+  "dixie": {
+   "gloss_median": 15.5,
+   "spec_mean": 0.18
+  },
   "specularity": 3.25
  },
  "gun": {

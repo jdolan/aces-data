@@ -23,8 +23,11 @@ DROPS = [r'^albatros_diii/(propfast|line)$',
 
 # The author's plywood is blotched light and dark, and the upscale's blotches rise as dimples: its relief is the
 # panels' seams and nail rows, and little else. The doped surfaces are painted flat, so their relief is their ribs.
-CLASSES = dict(CLASSES, plywood=dict(CLASSES['plywood'], detail=1.2, grain=0.006),
-               ribbed=dict(CLASSES['ribbed'], detail=3.0))
+# The tail's linen and the nose's metal take little of it too: the upscale's scuffs stood embossed on the rudder,
+# and its dents on the nose.
+CLASSES = dict(CLASSES, plywood=dict(CLASSES['plywood'], detail=0.6, grain=0.006),
+               ribbed=dict(CLASSES['ribbed'], detail=3.0), fabric=dict(CLASSES['fabric'], detail=2.0),
+               metal=dict(CLASSES['metal'], detail=0.15))
 
 SKINS = {
     # Its clean skin and relief are the bare airframe's (bare.png: the factory's sheet with no cross, serial or
@@ -47,7 +50,7 @@ SKINS = {
         rules=[(r'.', 'ribbed')],
         # The D.Va's ribs, 0.34 m apart: an even comb of that spacing, laid on each large island.
         ribs=[ridge(ROUGHNESS, name='wings', objects=r'/(left|right)(up|low)wing$|/(left|right)aileron$', span='z',
-                    stations='comb', spacing=0.34, min_island=100000)],
+                    stations='comb', spacing=0.34, min_island=100000, scale=0.8)],
     ),
     # the tyres have left it for the shared rubber, so the OBJ's faces are fewer than the source's
     'int-wood': dict(

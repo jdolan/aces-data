@@ -2,7 +2,7 @@
 # Rebuilds the Albatros D.I's skins, maps and liveries in this checkout, from the shipped OBJs and the upscales:
 #   rebuild.sh
 # The fuselage sheets varnished (plywood.py); then finishes.py, so that the skins are made for the faces that still
-# wear them; then the relief and the clean skins (acsurfaces.py), the classes, the wear and the liveries (acdetail.py),
+# wear them, and edges.py for the tail's edges; then the relief and the clean skins (acsurfaces.py), the classes, the wear and the liveries (acdetail.py),
 # the materials' roughness, and the varnish's sheen (varnish.py).
 # convert.sh makes the OBJs afresh from FlightGear's model; run this after it.
 # It is one heavy job: where many aircraft are built at once, it waits for a single turn, and holds it throughout.
@@ -15,10 +15,14 @@ if [ -x "$HEAVY" ] && [ -z "${ACES_HEAVY_HELD:-}" ]; then
 fi
 cd "$ROOT"
 $PY -I -B "$HERE/plywood.py"
+$PY -I -B "$HERE/cloth.py"
 $PY -I -B "$HERE/finishes.py"
+$PY -I -B "$HERE/edges.py"
+$PY -I -B "$HERE/shells.py"
 $PY -I -B "$A/acsurfaces.py" build "$A/surfaces/albatros-d1.py"
 $PY -I -B "$A/acdetail.py" classes "$A/detail/albatros-d1.py"
 $PY -I -B "$A/acdetail.py" build "$A/detail/albatros-d1.py"
 $PY -I -B "$A/acsurfaces.py" mats "$A/surfaces/albatros-d1.py"
 $PY -I -B "$HERE/varnish.py"
+$PY -I -B "$A/acocclusion.py" albatros-d1
 echo done

@@ -72,7 +72,7 @@ def fin_triangles():
             vt.append((float(p[1]), float(p[2])))
         elif line.startswith('usemtl '):
             material = p[1]
-        elif line.startswith('f ') and material == 'aircraft/albatros-b2/texture_fuselage':
+        elif line.startswith('f ') and material in ('aircraft/albatros-b2/texture_fuselage', 'aircraft/albatros-b2/texture_tail'):
             c = [q.split('/') for q in p[1:]]
             if np.mean([v[int(q[0]) - 1][1] for q in c]) > 0.45:
                 for k in range(1, len(c) - 1):
@@ -88,21 +88,33 @@ def tint(up):
     recipe = acsurfaces.load_recipe(os.path.join(SCRIPTS, 'surfaces', 'albatros-b2.py'))
     h, w = up.shape[:2]
     wood, cloth = np.zeros((h, w), bool), np.zeros((h, w), bool)
+    rudder = np.zeros((h, w), bool)
     for path, tris in acsurfaces.source_objects(recipe, 'texture.png').items():
         if re.search(WOOD, path):
             wood |= acsurfaces.draw_mask(tris, w, h)
         elif re.search(CLOTH, path):
             cloth |= acsurfaces.draw_mask(tris, w, h)
+            if re.search(r'direction', path):
+                rudder |= acsurfaces.draw_mask(tris, w, h)
     fin = fin_triangles()
     if fin:                         # the fin is fabric on the Sk 1: its faces, in the fuselage's part of the sheet, are the cloth's
         f = acsurfaces.draw_mask(fin, w, h)
         wood &= ~ndimage.binary_dilation(f, iterations=2)
         cloth |= f
+        rudder |= f
     wood = ndimage.binary_dilation(wood, iterations=4)
     cloth = ndimage.binary_dilation(cloth & ~wood, iterations=4)
     lum = up @ np.array([0.299, 0.587, 0.114], np.float32)
     ply = np.clip(lum / max(float(np.median(lum[wood])), 1.0), 0.35, 1.6)[..., None]
     up[wood] = np.clip(VARNISH[None] * ply[wood] ** 1.1, 0, 255)
+    # the linen's brown streaks nearly gone (the Sk 1's linen is clean): each texel half way to the
+    # cloth about it, a blur within the cloth alone, wider than the patches (some 400 texels)
+    weight = ndimage.gaussian_filter(cloth.astype(np.float32), 320)
+    about = np.stack([ndimage.gaussian_filter(up[..., i] * cloth, 320) for i in range(3)], -1) / np.maximum(weight, 1e-3)[..., None]
+    up[cloth] = (0.12 * up + 0.88 * about)[cloth]
+    # the rudder and fin, whose painted rib shadows band them: nearly all the way (the Sk 1's are plain cloth)
+    rudder = ndimage.binary_dilation(rudder, iterations=4) & cloth
+    up[rudder] = (0.3 * up + 0.7 * about)[rudder]
     up[cloth] = np.clip(up[cloth] * FABRIC[None], 0, 255)
     # the plywood's panel joints and the nail lines beside them: faint, a darker line a texel or two wide and rows of
     # dots, across the fuselage every 0.47 of the sheet's width a hundredth
