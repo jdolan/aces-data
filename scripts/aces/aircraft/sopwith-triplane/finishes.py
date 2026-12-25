@@ -342,7 +342,7 @@ def main():
         total.update(move(path))
     total['stray'] += strays(os.path.join(FOLDER, 'rudder.obj'), 'fuselage')
     total += collections.Counter()                              # none is no count
-    paint('black', (24, 24, 25), 50, 140)           # far darker than it reads in the viewer's sun
+    paint('black', (54, 55, 58), 62, 150)           # a dark grey with a sheen: at near black its shape was lost in shade
     paint('cowl', COWL, 60, 165, cloud=0.012)
     paint('olive', KHAKI, 26, 70)
     wearing('fin', 'olive')
