@@ -58,7 +58,12 @@ REGIONS = [dict(skin='texture', rect=(1145, 1905, 1162, 2000), cls='fittings')]
 
 UNIFORM = {'rpm': 0.6}
 
+# The wings, the hull, the tanks and the propellers have skins of their own, and the guns their steel, which
+# aircraft/caproni-ca3/polish.sh makes after this recipe's: the old sheet, texture, is then worn by nothing.
 MATERIALS = [
+    (r'wings|hull', dict(roughness=1.5, hardness=1.0, specularity=3.25)),
+    (r'tank|gunsteel', dict(roughness=1.0, hardness=1.5, specularity=2.0)),
+    (r'propeller', dict(roughness=1.0, hardness=1.5, specularity=2.0)),
     (r'texture', dict(hardness=2.0, specularity=1.5)),
     (r'interior|panel|seat', dict(hardness=2.0, specularity=1.5)),
     (r'engine|gun', dict(hardness=2.5, specularity=2.0)),

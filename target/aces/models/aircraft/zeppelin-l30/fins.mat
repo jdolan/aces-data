@@ -1,7 +1,6 @@
 {
 	diffusemap aircraft/zeppelin-l30/fins
-	roughness 2
+	roughness 1
 	hardness 1.5
 	specularity 0.6
-	normalmap aircraft/zeppelin-l30/fins_norm
 }

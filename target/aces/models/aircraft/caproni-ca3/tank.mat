@@ -1,0 +1,8 @@
+{
+	diffusemap aircraft/caproni-ca3/tank
+	roughness 1
+	hardness 1.5
+	specularity 2
+	normalmap aircraft/caproni-ca3/tank_norm
+	specularmap aircraft/caproni-ca3/tank_spec
+}
