@@ -7,7 +7,7 @@ roundness doesn't show. Steel tube in dark grey paint takes the light.
     struts.py
 
 Run it after mgg8.py and before acsurfaces.py build. It changes only texels of the two blacks, in the band of the
-skin that holds the struts, so run again it changes nothing. Run with Python's -I; needs numpy and Pillow.
+skin that holds the struts, and only while they are a twentieth of the band or more: run again it changes nothing. Run with Python's -I; needs numpy and Pillow.
 """
 import json, os, sys
 import numpy as np
@@ -32,13 +32,14 @@ def main():
     black = np.zeros(band.shape[:2], bool)
     for rgb in BLACKS:
         black |= np.abs(band - np.array(rgb, float)).max(-1) < NEAR
-    tone = band[black].mean(-1, keepdims=True) / np.mean(BLACKS)        # the conversion's mottle, kept
-    band[black] = np.array(GREY) * tone
-    if black.any():
+    if black.mean() > 0.05:
+        tone = band[black].mean(-1, keepdims=True) / np.mean(BLACKS)    # the conversion's mottle, kept
+        band[black] = np.array(GREY) * tone
+    if black.mean() > 0.05:                             # else it is painted already, but for a JPEG's stray texels
         out = Image.fromarray(np.clip(image, 0, 255).round().astype(np.uint8))
         for folder in (CLEAN, SHIPPED):
             am.save_jpeg(out, os.path.join(folder, 'fittings.jpg'))
-    print('%d texels of the struts painted grey' % black.sum())
+    print('%d texels of the struts painted grey' % (black.sum() if black.mean() > 0.05 else 0))
 
 
 if __name__ == '__main__':

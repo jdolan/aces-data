@@ -1,6 +1,8 @@
 {
 	diffusemap aircraft/aeg-g4/dials
-	roughness 1
+	roughness 2
 	hardness 1
-	specularity 1
+	specularity 3.6
+	normalmap aircraft/aeg-g4/dials_norm
+	specularmap aircraft/aeg-g4/dials_spec
 }

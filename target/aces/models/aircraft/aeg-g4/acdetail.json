@@ -9,6 +9,16 @@
   },
   "specularity": 2.25
  },
+ "coaming": {
+  "classes": {
+   "leather": 1.0
+  },
+  "default": {
+   "gloss_median": 18.5,
+   "spec_mean": 0.129
+  },
+  "specularity": 1.25
+ },
  "dials": {
   "classes": {
    "gauge": 1.0
@@ -52,7 +62,7 @@
    "gloss_median": 13.0,
    "spec_mean": 0.094
   },
-  "specularity": 1.25
+  "specularity": 1.0
  },
  "iron": {
   "classes": {
@@ -91,10 +101,10 @@
    "linen": 0.7048
   },
   "default": {
-   "gloss_median": 12.7,
+   "gloss_median": 12.6,
    "spec_mean": 0.093
   },
-  "specularity": 1.25
+  "specularity": 1.0
  },
  "wings": {
   "classes": {

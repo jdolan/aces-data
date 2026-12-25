@@ -5,11 +5,6 @@
    "roughness": 2.0,
    "specularity": 2.0
   },
-  "casting": {
-   "hardness": 1.5,
-   "roughness": 1.0,
-   "specularity": 2.0
-  },
   "coaming": {
    "hardness": 1.5,
    "roughness": 1.0,
@@ -130,23 +125,23 @@
     "interior": {
      "spec_mean": 0.3,
      "texels": 161768,
-     "tilt_mean": 1.12,
-     "tilt_p95": 2.41
+     "tilt_mean": 1.28,
+     "tilt_p95": 2.82
     },
     "leather": {
      "spec_mean": 0.3,
      "texels": 8742,
-     "tilt_mean": 0.41,
-     "tilt_p95": 1.57
+     "tilt_mean": 0.47,
+     "tilt_p95": 1.63
     },
     "metal": {
      "spec_mean": 0.551,
      "texels": 30506,
-     "tilt_mean": 0.28,
-     "tilt_p95": 0.76
+     "tilt_mean": 0.31,
+     "tilt_p95": 0.83
     },
     "strut": {
-     "spec_mean": 0.297,
+     "spec_mean": 0.299,
      "texels": 251499,
      "tilt_mean": 0.16,
      "tilt_p95": 0.75
