@@ -157,13 +157,14 @@ def wearing(name, picture):
 
 
 def skins():
-    """Each Black Flight livery's .skin puts the cowl, the fin and the wheels' covers in black."""
-    for livery in BLACK_FLIGHT:
+    """Each Black Flight livery's .skin puts the cowl, the fin and the wheels' covers in black; Dixie II's the cowl
+    and the covers, its fin being fabric."""
+    for livery in BLACK_FLIGHT + ('dixie',):
         path = os.path.join(FOLDER, livery + '.skin')
         if not os.path.exists(path):
             continue
         lines = open(path).read().rstrip('\n').split('\n')
-        for name in SWAPS:
+        for name in SWAPS if livery in BLACK_FLIGHT else ('cowl', 'covers'):
             line = '%s%s,%sblack' % (M, name, M)
             if line not in lines:
                 lines.append(line)

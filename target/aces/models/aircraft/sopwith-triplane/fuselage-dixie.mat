@@ -1,0 +1,8 @@
+{
+	diffusemap aircraft/sopwith-triplane/fuselage-dixie
+	roughness 1
+	hardness 1
+	specularity 3.25
+	normalmap aircraft/sopwith-triplane/fuselage_norm
+	specularmap aircraft/sopwith-triplane/fuselage_spec
+}
