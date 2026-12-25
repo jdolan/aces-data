@@ -73,16 +73,6 @@
   },
   "specularity": 2.75
  },
- "camel_side_brown": {
-  "classes": {
-   "linen": 1.0
-  },
-  "default": {
-   "gloss_median": 14.9,
-   "spec_mean": 0.104
-  },
-  "specularity": 1.0
- },
  "cast": {
   "classes": {
    "steel": 1.0
