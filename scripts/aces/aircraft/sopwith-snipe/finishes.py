@@ -65,7 +65,7 @@ YELLOW = (200.0, 158.0, 30.0)       # the wheel covers' dope, the maker's flight
 WALNUT, ASH = (27.0, 17.0, 11.0), (36.0, 24.0, 14.0)
 # The hub's plates and their bolts, bright turned steel on E6655 (hendon-2025.jpg): the shared steel's grain stood
 # as a coarse speckle on a plate seen this close, so they have a smooth steel of their own, `hub`.
-PLATE = (150.0, 153.0, 158.0)
+PLATE = (62.0, 64.0, 68.0)
 HUB = [float(a) for a in re.search(r'"hub":\s*\[([^\]]*)\]',                          # x, across, up
                                    open(os.path.join(FOLDER, 'aircraft.json')).read()).group(1).split(',')]
 DECK = 0.797                        # the decking's height between the guns, where the Aldis's feet stand
@@ -148,10 +148,11 @@ def propeller(paths):
 
 
 def hub():
-    """The hub's steel, a tile: bright, turned smooth, a faint clouding, a hard sheen."""
+    """The hub's steel, a tile: bright, turned smooth, a faint clouding, a hard sheen. Kept a mid
+    steel: lighter reads as white paint in the sun."""
     broad = noise((256, 256), 40, 1990)
     colour = np.array(PLATE) * (1 + 0.03 * broad)[..., None]
-    write_material(FOLDER, M, 'hub', colour, np.zeros((256, 256)), np.dstack((140 * (1 + 0.03 * broad),) * 3),
+    write_material(FOLDER, M, 'hub', colour, np.zeros((256, 256)), np.dstack((90 * (1 + 0.03 * broad),) * 3),
                    np.full((256, 256), 200.0), FINISH['hub'])
 
 
