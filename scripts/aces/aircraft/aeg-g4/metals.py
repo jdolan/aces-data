@@ -10,7 +10,7 @@ webs under its bearings. The other castings and fittings take the shared casting
 steel, each a tile laid at its scale along the part. The propellers keep their texture coordinates and take a new
 picture, from where each texel is on the blade: plies of two woods, cut through by the blade's shape, the grain
 along it, and a steel plate with its bolts on the boss. The radiators, which wore the fittings' skin, take radiator: a painted shell about two
-cores of honeycomb; their caps take the shared brass, and the tyres the shared rubber. The tail skid takes skid, dark ash, and its fork the gun steel; the wheels' covers take disc,
+cores of honeycomb; their caps take the shared brass, and the tyres the shared rubber. The tail skid takes skid, ash painted black, and its fork the gun steel; the wheels' covers take disc,
 doped fabric; and the aileron horns' plates, which floated, are joined by posts through the wing. The Parabellums take gunjacket, the slotted jacket of the
 barrel, the shared gun steel, and gunstock, the walnut of its butt and grip.
 
@@ -571,29 +571,31 @@ def lay_tyres(places):
 
 
 def skid():
-    """The tail skid's ash, oiled and dirtied, a tile: its grain along u."""
+    """The tail skid, a tile: ash painted black, as the survivor's is (Ottawa, AEG_GIV_CASM_2012_10.jpg), its grain
+    along u showing through the paint as relief and a little brown where it has worn."""
     w = h = 256
     rings, figure = noise((h, w), (2.0, 50), 1961), noise((h, w), (12, 60), 1962)
     fibres = noise((h, w), (2.5, 30), 1963)
     late = np.clip(0.5 + 0.55 * np.sin(14 * np.pi * grid(w, h)[1] + 1.5 * rings + 2.0 * figure), 0, 1)[..., None]
-    colour = np.array((50.0, 37.0, 23.0)) * (1 - late) + np.array((36.0, 26.0, 16.0)) * late
+    colour = np.array((17.0, 16.0, 15.0)) * (1 - late) + np.array((13.0, 13.0, 13.0)) * late
     colour *= (1 + 0.08 * figure + 0.03 * fibres)[..., None]
     write_material(FOLDER, M, 'skid', colour, 0.1 * fibres + 0.25 * late[..., 0],
                    np.dstack((36 * (1 + 0.06 * figure),) * 3), 150 + 6 * figure, FINISH['skid'])
 
 
 def disc():
-    """A wheel cover's doped fabric, the grey green of the nose, a tile: clouded, a soft weave, no shine."""
+    """A wheel cover's doped fabric, a tile: black, as dark as the tyre, as the survivor's are (Ottawa,
+    AEG_GIV_CASM_2012_4.jpg): clouded, a soft weave, hardly a shine."""
     w = h = 256
     broad, soft = noise((h, w), 30, 1965), noise((h, w), 2.5, 1966)
-    colour = np.array((45.0, 51.0, 47.0)) * (1 + 0.08 * broad + 0.02 * soft)[..., None]
+    colour = np.array((19.0, 20.0, 21.0)) * (1 + 0.10 * broad + 0.03 * soft)[..., None]
     write_material(FOLDER, M, 'disc', colour, 0.15 * soft, np.dstack((30 * (1 + 0.08 * broad),) * 3),
                    110 + 6 * broad, FINISH['disc'])
 
 
 def lay_skid(places):
     """The tail skid, among the tail's fittings: what hangs lowest. It wore one flat orange. The skid itself, a plank
-    on edge, takes ash, the grain along it; the wider fork that it hangs in, blued steel."""
+    on edge, takes black-painted ash, the grain along it; the wider fork that it hangs in, blued steel."""
     out = [None] * len(places)
     for part in pieces(places):
         some = np.concatenate([places[i] for i in part])
