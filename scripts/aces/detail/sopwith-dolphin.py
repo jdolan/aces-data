@@ -14,6 +14,9 @@ OIL = 0.15
 # stained stone (photos/sopwith-dolphin/hendon-underside-lower-wing-left.jpg)
 GRIME = 0.3
 DIRT = 0.3
+# and a sixth of the wheels' mud, which was a speckled square under each lower wing's root
+for wheel in WHEELS:
+    wheel['amount'] = 0.15 * wheel.get('amount', 1.0)
 
 
 def plain(cls):

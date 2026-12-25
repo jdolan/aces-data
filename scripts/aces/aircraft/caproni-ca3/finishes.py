@@ -209,6 +209,38 @@ def lay_boss(obj, faces):
 
 # --- every part ---------------------------------------------------------------------------------------------------------
 
+def lay_bound(obj, faces, material, inset=0.10):
+    """o400.lay_rods, but a straight rod's picture starts at one end of it, so that its first cord binding (a dark band
+    in the picture each 0.55 m, at 0 along it) lies `inset` metres in from that end, and not wherever the rod's
+    distance from the model's origin puts it. A rod that is not straight is laid as lay_rods lays it."""
+    tile = o400.TILE[material]
+    out = obj.groups.setdefault(material, [])
+    for group in o400.components(obj, faces):
+        pts = np.unique(np.round(np.array([obj.p[c[0] - 1] for face in group for c in face]), 5), axis=0)
+        centre = pts.mean(0)
+        w, vecs = np.linalg.eigh(np.cov((pts - centre).T)) if len(pts) > 3 else (np.ones(3), np.eye(3))
+        if not w[1] < 0.04 * w[2]:
+            o400.lay_rods(obj, group, material)
+            continue
+        axis = vecs[:, 2]
+        if axis[np.argmax(np.abs(axis))] < 0:
+            axis = -axis
+        e1 = np.cross(axis, (0.0, 1.0, 0.0) if abs(axis[1]) < 0.9 else (1.0, 0.0, 0.0))
+        e1 /= np.linalg.norm(e1)
+        e2 = np.cross(axis, e1)
+        d = pts - centre
+        radius = float(np.mean(np.hypot(d @ e1, d @ e2)))
+        end = (pts @ axis).min() + inset
+        for face in group:
+            p = np.array([obj.p[c[0] - 1] for c in face])
+            d = p - centre
+            angle = np.arctan2(d @ e2, d @ e1)
+            angle = angle[0] + (angle - angle[0] + np.pi) % (2 * np.pi) - np.pi
+            uv = np.stack(((p @ axis - end) / tile[0] + 1.0, angle * radius / tile[1]), axis=1)
+            uv[:, 1] -= np.floor(uv[:, 1].min())
+            out.append([(v, obj.texture(np.round(t, 5)), n) for (v, _, n), t in zip(face, uv)])
+
+
 def split(obj, at):
     """Takes every face off the old sheet, to the material that its part is made of."""
     faces = obj.groups.get(SKIN, [])
@@ -250,7 +282,7 @@ def split(obj, at):
         else:
             rods[GUNSTEEL].append(face)                 # wires, legs, racks, straps, horns
     for material, taken in rods.items():
-        o400.lay_rods(obj, taken, material)
+        (lay_bound if material == STRUT else o400.lay_rods)(obj, taken, material)
     o400.lay_flat(obj, cores, RADIATOR, (2, 1))
     o400.lay_flat(obj, rims[0], TRIM, (0, 1))
     o400.lay_flat(obj, rims[1], TRIM, (0, 2))

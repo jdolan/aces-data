@@ -1,0 +1,8 @@
+{
+	diffusemap aircraft/gotha-g5/water-right
+	roughness 0
+	hardness 2
+	specularity 2
+	normalmap aircraft/gotha-g5/water-right_norm
+	specularmap aircraft/gotha-g5/water-right_spec
+}

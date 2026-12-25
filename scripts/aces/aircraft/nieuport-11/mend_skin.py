@@ -125,15 +125,21 @@ def calm(a):
         part = a[y0:y1, x0:x1]
         soft = ndimage.gaussian_filter(part, (5, 5, 0))
         paint = (soft.sum(-1) < 356) & ~keep[y0:y1, x0:x1]
-        brown = soft[..., 0] - soft[..., 1] > 5
+        difference = ndimage.gaussian_filter(part[..., 0] - part[..., 1], 1.5)
+        crisp = 1.0 / (1.0 + np.exp(-(difference - 5) / 1.2))       # brown against green, the edge about a texel wide
+        brown = difference > 5
         out = part.copy()
+        tones = []
         for kind in (paint & brown, paint & ~brown):
-            if kind.sum() < 100:
-                continue
             weight = ndimage.gaussian_filter(kind.astype(float), TONE)
             tone = ndimage.gaussian_filter(part * kind[..., None], (TONE, TONE, 0)) / np.maximum(weight, 1e-3)[..., None]
-            k = ndimage.gaussian_filter(kind.astype(float), 1.5)[..., None]
-            out = out * (1 - k) + (tone + STREAKS * (part - tone)) * k
+            tones.append(tone if kind.sum() >= 100 else None)
+        if tones[0] is None or tones[1] is None:
+            continue
+        mixed = [t + STREAKS * (part - t) for t in tones]
+        paint_k = ndimage.gaussian_filter(paint.astype(float), 1.0)[..., None]
+        made = mixed[0] * crisp[..., None] + mixed[1] * (1 - crisp[..., None])
+        out = out * (1 - paint_k) + made * paint_k
         a[y0:y1, x0:x1] = out
 
 
