@@ -63,7 +63,7 @@ RIMS = [dict(name='cockpit', material='fuselage', box=((0.78, 0.28, -0.35), (1.4
 
 MATERIALS = [
     (r'wings|fuselage(-[A-Za-z0-9_-]+)?', dict(hardness=2.0, specularity=1.5)),     # and its liveries'
-    (r'black|white|cowl|olive|fin|covers|airscrew', {}),                       # finishes.py's own
+    (r'black|white|cowl|olive|fin|covers|airscrew|board', {}),                       # finishes.py's own
     (r'gun|tank', dict(hardness=2.5, specularity=2.0)),
     (r'cockpit', dict(hardness=2.0, specularity=1.5)),
     (r'dash|gauges|pump|sight', dict(hardness=2.0, specularity=2.0)),

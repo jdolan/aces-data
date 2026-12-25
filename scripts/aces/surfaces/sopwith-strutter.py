@@ -61,6 +61,7 @@ MATERIALS = [
     # last: the same values
     (r'cylinder', dict(roughness=1.0, hardness=1.5, specularity=2.0)),
     (r'cowl', dict(roughness=0.5, hardness=1.25, specularity=2.0)),
+    (r'cabin', dict(roughness=1.0, hardness=1.0, specularity=1.5)),
     (r'tyre', dict(roughness=1.0, hardness=0.6, specularity=1.0)),
     (r'cover|paint', dict(roughness=1.0, hardness=1.0, specularity=1.25)),
     (r'steel', dict(roughness=0.7, hardness=1.0, specularity=1.5)),

@@ -11,7 +11,7 @@ ROUGHNESS = 1.25
 # The ribs go by modern colour photographs of the survivor at Le Bourget, no. 2016 (~/Coding/aces-sources/photos/
 # breguet-14: bourget-5.jpg from above, bourget-3.jpg from below): on the upper surfaces they hardly show, and on
 # the lower they are soft, even lines with the tapes barely raised. So they are drawn well under the fleet's limit.
-RIB_LIMIT = 20.0
+RIB_LIMIT = 16.0
 
 # FGAddon's Breguet-14/Models, converted as target/aces/docs/models-breguet-14.txt says. The
 # instruments' scaled copies are left out: their faces take textures of their own, flat.
@@ -74,7 +74,7 @@ MATERIALS = [
     (r'interior', dict(hardness=1.0, specularity=1.25)),
     (r'coaming', dict(hardness=1.0, specularity=1.25, roughness=1.0)),
     # written whole by aircraft/breguet-14/parts.py, with their finishes: left as they are
-    (r'cowl|strut|exhaust|cover|propeller|ring|belly', {}),
+    (r'cowl|strut|exhaust|cover|propeller|ring|belly|deck', {}),
     (r'panel|seat', dict(hardness=2.0, specularity=1.5)),
     (r'pedals-yoke', dict(hardness=3.0, specularity=2.0)),
     (r'alt|compass|controleur|fuel|oilpress|oiltemp|press|tach|temp', dict(hardness=2.0, specularity=2.0, roughness=0.0)),

@@ -78,6 +78,9 @@ class Field:
 FIELDS = [Field(61), Field(62), Field(63)]      # for faces that look along x, along y, up or down
 ROUND = Field(64)                               # for the fuselage, unrolled about its length
 HULL = None                                     # the fuselage's sections, while its skin is painted: see hull()
+# Off: unrolled, the fuselage's polygons ran over its corners, but the cabin's sides came out in tall slivers (the
+# sections that hull() measures there are too deep or too wide), worse than the flat fields' break at each corner.
+UNROLL = False
 
 
 def hull(tris):
@@ -133,7 +136,7 @@ def hexagons(p, n, how=''):
     out = np.zeros((len(p), 3))
     axis = np.argmax(np.abs(n), axis=1)
     done = np.zeros(len(p), bool)
-    if HULL is not None and how.startswith('rvi_fus_'):
+    if UNROLL and HULL is not None and how.startswith('rvi_fus_'):
         fin = (np.abs(p[:, 1]) > 1.0) | ((np.abs(p[:, 1]) < 0.06) & (np.abs(n[:, 1]) > 0.7))
         done = ~fin & (np.abs(n[:, 0]) < 0.7)
         if done.any():
@@ -193,7 +196,7 @@ def main():
     def baked(tris, px, uvm, size, paint):
         global HULL
         tris = [flat(t) for t in tris]
-        HULL = hull(tris)
+        HULL = hull(tris) if UNROLL else None
         return bake(tris, px, uvm, size, painter(paint))
 
     mgg8.bake = baked

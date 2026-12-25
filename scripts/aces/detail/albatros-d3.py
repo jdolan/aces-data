@@ -12,6 +12,9 @@ globals().update(places(AIRCRAFT, exhausts='right'))
 # a new machine's nose: the oil that weeps about an engine stood on the grey-green panels as dark blotches
 for engine in ENGINES:
     engine['weep'] = 0.25
+# and its undersides: the mud that the wheels throw stood on the pale blue as dark dashes and specks
+for wheel in WHEELS:
+    wheel['amount'] = 0.2
 PATCHES = 0        # a new machine: a patch's square stood by the rudder's cross
 
 SKINS = {
@@ -20,9 +23,10 @@ SKINS = {
     # (aircraft/albatros-d3/varnish.py). A machine new from the factory, as the photographs show it: little grime
     # and wear, which on flat doped fields reads as streaks and planks.
     'fuse': dict(classes=from_surfaces(('wood', dict(surf='plywood')), ('paint', dict(surf='metal'))),
-                 grime=0.5, wear=0.4, scratches=0.3),
-    'wings1': dict(classes=from_surfaces(), grime=0.35, wear=0.3, scratches=0.3),
-    'int-wood': dict(classes=from_surfaces(), positional=False),
+                 grime=0.35, wear=0.4, scratches=0.1),
+    # the wings' undersides gather grime as every lower surface does, and it stood on the pale blue as dark dashes
+    'wings1': dict(classes=from_surfaces(), grime=0.12, wear=0.3, scratches=0.1),
+    'int-wood': dict(classes=from_surfaces(), positional=False, scratches=0.15),     # the wheel cover was scribbled
     'spandau': dict(classes=['blued'], positional=False),
     'coaming': COAMING,
 }

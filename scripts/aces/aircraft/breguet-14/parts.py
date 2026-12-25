@@ -42,11 +42,11 @@ M = 'aircraft/breguet-14/'
 SKIN = M + 'texture'
 SPRUCE, CASTING, RUBBER, RADIATOR = 'woods/spruce', 'materials/casting', 'materials/rubber', 'materials/radiator'
 COWL, STRUT, EXHAUST, COVER, PROPELLER = M + 'cowl', M + 'strut', M + 'exhaust', M + 'cover', M + 'propeller'
-BELLY = M + 'belly'
+BELLY, DECK = M + 'belly', M + 'deck'
 
 hp.SKIN, hp.M, hp.FOLDER = SKIN, M, FOLDER
 hp.BLADE = (1.4, 0.26)                          # a blade's length and its width, in metres
-hp.TILE.update({STRUT: (0.25, 0.25), EXHAUST: (0.25, 0.25), BELLY: (0.5, 0.5)})
+hp.TILE.update({STRUT: (0.25, 0.25), EXHAUST: (0.25, 0.25), BELLY: (0.5, 0.5), DECK: (0.5, 0.5)})
 
 BAY = 2.35                  # the fuselage forward of this, in metres, is the engine's metal panels
 COWL_SIZE = (2048, 1024)    # the cowl's sheet: along the nose, and round it
@@ -59,9 +59,10 @@ PAINT = dict(
     cowl=(52.0, 64.0, 50.0),          # the dark green over the louvred panels (Le Bourget's no. 2016, bourget-3.jpg)
     strut=(50.0, 64.0, 54.0),         # its struts and undercarriage legs, the same green
     cover=(96.0, 92.0, 78.0),
-    belly=(176.0, 170.0, 152.0),      # the undersides' pale grey-cream (bourget-2.jpg, bourget-3.jpg)
+    belly=(180.0, 180.0, 172.0),      # the undersides' pale grey-cream (bourget-2.jpg, bourget-3.jpg)
+    deck=(62.0, 80.0, 56.0),          # the deck behind the cowl: the camouflage's dark green (bourget-3.jpg)
     exhaust=(26.0, 25.0, 25.0),       # its stack: black, dull
-    walnut=(0.56, 0.60, 0.70),        # its propeller, dark walnut: the O/400's mahogany, times this
+    walnut=(0.36, 0.38, 0.46),        # its propeller, dark walnut: the O/400's mahogany, times this
 )
 
 
@@ -79,6 +80,12 @@ def parts_at():
 
 def only(parts, *names):
     return bool(parts) and all(any(p.startswith(n) for n in names) for p in parts)
+
+
+def fuselage(parts, p):
+    """Whether a face is the fuselage's: by its part, or, for the faces that cut() made at the cowl's edge, whose new
+    corners are on no part's texel, by lying within the fuselage's width."""
+    return parts == {'fuselage'} or (not parts and np.abs(p[:, 2]).max() < 0.7 and p[:, 0].min() > 1.2)
 
 
 def cut(obj, at, x0):
@@ -159,19 +166,19 @@ def paint_cowl():
     round_ = (ys + 0.5) / h                                               # 0 and 1 underneath, 0.5 on top
     lines = np.zeros((h, w), np.float32)
     rivets = np.zeros((h, w), np.float32)
-    for station in (2.42, 2.98, 3.84):                                    # joints round the nose
+    for station in (2.42, 2.70, 2.98, 3.40, 3.84):                                    # joints round the nose
         lines = np.maximum(lines, ridge(along - station, 0.003))
         rivets = np.maximum(rivets, ridge(np.abs(along - station) - 0.02, 0.004) * ridge((round_ * 3.2) % 0.06 - 0.03, 0.004))
     for at in (0.5,):                                                     # and along it: the top's hinge
         d = (round_ - at) * 3.2
         lines = np.maximum(lines, ridge(d, 0.003))
         rivets = np.maximum(rivets, ridge(np.abs(d) - 0.02, 0.004) * ridge(along % 0.06 - 0.03, 0.004))
-    tone = (1 + 0.06 * cloud + 0.03 * mottle + 0.025 * streak) * (1 - 0.28 * lines) * (1 + 0.10 * rivets)
+    tone = (1 + 0.06 * cloud + 0.03 * mottle + 0.025 * streak) * (1 - 0.45 * lines) * (1 + 0.22 * rivets)
     under = np.clip(1 - np.abs(round_ - 0.5) * 2, 0, 1)
     under = np.clip((0.22 - under) / 0.22, 0, 1)                          # oil, underneath
     tone *= 1 - 0.22 * under * (0.6 + 0.4 * np.clip(streak, -1, 1))
     colour = np.array(PAINT['cowl'], np.float32)[None, None] * tone[..., None]
-    shine = 34 + 4 * cloud + 8 * under
+    shine = 48 + 5 * cloud + 8 * under + 30 * rivets          # painted metal: a sheen that fabric has not
     write_material(FOLDER, M, 'cowl', colour, np.zeros((h, w), np.float32), np.dstack((shine,) * 3),
                    120 + 30 * under, (1.0, 1.5, 2.0))
     mat('cowl', 1, 1.5, 2)
@@ -216,7 +223,9 @@ def main():
         cut(obj, at, BAY)
         lay_cowl(obj, take(lambda parts, p, n: parts == {'fuselage'} and p[:, 0].mean() > BAY))
         # the fuselage is drawn from abeam, so its underside wore the sides' lowest row of texels, in blocks
-        hp.lay_flat(obj, take(lambda parts, p, n: parts == {'fuselage'} and n[1] < -0.6), BELLY, (0, 2))
+        hp.lay_flat(obj, take(lambda parts, p, n: fuselage(parts, p) and n[1] < -0.35), BELLY, (0, 2))
+        # and its deck between the cowl and the windscreen wore their top row, smeared along
+        hp.lay_flat(obj, take(lambda parts, p, n: fuselage(parts, p) and n[1] > 0.3 and p[:, 0].min() > 1.6), DECK, (0, 2))
         hp.lay_flat(obj, take(lambda parts, p, n: parts == {'trous'} and p[:, 0].min() > 4.1 and n[0] > 0.9), RADIATOR, (2, 1))
         # wires and control horns share a swatch; the struts' feet share one with the fuselage
         hp.lay_rods(obj, take(lambda parts, p, n: 'cables' in parts or only(parts, 'aileron', 'direction', 'profondeur')
@@ -224,6 +233,10 @@ def main():
         hp.lay_rods(obj, take(lambda parts, p, n: 'structure' in parts or parts == {'axes'}), STRUT)
         hp.lay_flat(obj, take(lambda parts, p, n: parts == {'entreroues'}), STRUT, (0, 2))
         hp.lay_rods(obj, take(lambda parts, p, n: only(parts, 'grille', 'bouchon', 'bol', 'tourparbrise', 'tourvitres')), CASTING)
+        # the radiator frame's thin sides and bottom, between the grille and the cowl, wore the sheet's orange and tan
+        hp.lay_rods(obj, take(lambda parts, p, n: 4.15 < p[:, 0].min() and p[:, 0].max() < 4.215 and p[:, 1].min() > -0.19
+                              and p[:, 1].max() < 0.57 and np.abs(p[:, 2]).max() < 0.33
+                              and np.ptp(p[:, 0]) > 0.02), STRUT)
         hp.lay_rods(obj, take(lambda parts, p, n: parts == {'echappe'}), EXHAUST)
         hp.lay_rods(obj, take(lambda parts, p, n: parts == {'pate'}), STRUT)
         if hp.lay_tyres(obj, at):
@@ -240,6 +253,7 @@ def main():
     paint_cowl()
     paint_plain('strut', PAINT['strut'], 30, 110, (1.0, 1.5, 2.0), 5301)
     paint_plain('belly', PAINT['belly'], 14, 60, (1.0, 1.0, 1.25), 5303)
+    paint_plain('deck', PAINT['deck'], 14, 60, (1.0, 1.0, 1.25), 5304)
     paint_plain('exhaust', PAINT['exhaust'], 16, 70, (1.0, 1.0, 1.0), 5302)
     paint_cover()
     hp.paint_propeller()

@@ -26,6 +26,10 @@ DROPS += [r'/(moteur|radiateurs|reservoir|capot|trous|tourvitres|events|structur
 # The sheet upscaled to 4096 px (aircraft/upscale4096.py, remacri-4x), its crosses redrawn (aircraft/albatros-b2/crosses.py).
 UP = '~/Coding/aces-sources/albatros-b2-up'
 
+# Gentler ribs than the common 30 degrees: Malmen's Sk 1 (photos/albatros-b2, "Albatros B.II (Sk-1) 04 (7713136876).jpg")
+# has taut wings on which the ribs barely show. A rib's strength past the limit changes nothing: the limit is the control.
+RIB_LIMIT = 16
+
 SKINS = {
     'texture': dict(
         source='texture.png', material='aircraft/albatros-b2/texture', diffuse=UP + '/texture4k.png',
@@ -82,6 +86,10 @@ MATERIALS = [
     (r'texture(_[a-z]+)?', dict(roughness=2.0, hardness=1.0, specularity=3.25)),
     (r'propeller', dict(roughness=0.75, hardness=1.25, specularity=2.5)),     # aircraft/albatros-b2/propeller.py
     (r'belly', dict(roughness=1.0, hardness=1.0, specularity=3.25)),       # aircraft/albatros-b2/smooth.py
+    (r'exhaust', dict(roughness=0.5, hardness=0.35, specularity=1.0)),      # aircraft/albatros-b2/shared.py pipes() rewrites it
+    (r'nose', {}),      # written whole by aircraft/albatros-b2/nose.py: left as it is
+    (r'alloy', dict(roughness=1.0, hardness=1.0, specularity=2.0)),        # aircraft/albatros-b2/shared.py alloy() rewrites it
+    (r'legs', dict(roughness=1.0, hardness=1.0, specularity=1.0)),         # aircraft/albatros-b2/shared.py legs() rewrites it
     (r'cowl', dict(roughness=0.1, hardness=1.5, specularity=2.0)),     # the shared casting's picture, a gentler relief
     (r'interior|panel|seat|compass', dict(hardness=2.0, specularity=1.5)),
     (r'alt|asi|tach|turn|divers|fuelselector|pump', dict(hardness=2.0, specularity=2.0)),

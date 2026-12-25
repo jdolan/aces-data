@@ -20,7 +20,7 @@ from scipy import ndimage
 S = os.path.expanduser(sys.argv[1] if len(sys.argv) > 1 else os.environ.get('ACES_SOURCES', '~/Coding/aces-sources'))
 UP = os.path.join(S, 'albatros-d5a/up')
 TAPE = (114, 169, 185)          # the tapes' blue
-NEAR = 34                       # how far from it a texel may be, in 0..255
+NEAR = 42                       # how far from it a texel may be, in 0..255
 WIDEST = 48                     # texels at 4096: a longer run is an edge's tape, or the skin's ground
 LEFT = 0.16                     # how much of the tape stays
 # each skin's crosses, as boxes in its 4096 texels

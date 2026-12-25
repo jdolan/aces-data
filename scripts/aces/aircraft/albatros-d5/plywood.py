@@ -29,8 +29,8 @@ OUT = os.path.join(S, 'albatros-d5a/up')
 # Texels of the 1024 px skin: (x0, y0, x1, y1).
 # The pilot's name and the cross on each side of the fuselage, and the serial on each side of the fin.
 LETTERS = [(586, 40, 708, 128), (533, 200, 660, 286), (527, 618, 632, 674), (676, 618, 772, 674)]
-# The weight table stencilled on the right side, which the plain machine alone has.
-STENCIL = [(517, 76, 575, 110)]
+# The weight table stencilled on the right side: painted out of both skins (the plain one drew it torn-edged).
+STENCIL = [(517, 76, 590, 135)]
 # The crosses: the fuselage's two, then the rudder's two.
 FUSELAGE_CROSSES = [(708, 40, 786, 122), (452, 200, 532, 286)]
 RUDDER_CROSSES = [(384, 566, 510, 694), (788, 566, 916, 694)]
@@ -46,6 +46,8 @@ CLEAN = (366, 47, 516, 83)
 # the Australian War Memorial's is browner and more orange.
 VARNISH = (0.80, 0.58, 0.33)
 # The grey-green of the cowl, the spinner and the undercarriage, darkened: in the game's sun a mid grey reads white.
+PANEL = 1500                    # texels of the source in the least of the metal's panels
+SPILL = 8                       # texels of the source that the metal's paint is carried past its edge
 METAL = (0.72, 0.74, 0.70)
 # Clear-doped linen, the rudder's and the elevator's: the source's white, toward unbleached cloth.
 LINEN = (0.86, 0.83, 0.74)
@@ -150,7 +152,16 @@ def paint_metal(img):
     beside = ndimage.binary_dilation(wood, iterations=6) & ndimage.binary_dilation(metal, iterations=6)
     under = np.where(beside[..., None], img[iy, ix], img)
     cover = np.where(beside, cover, metal.astype(np.float32))[..., None]
-    return under * (1 - cover) + paint * cover
+    out = under * (1 - cover) + paint * cover
+    # The metal's faces reach a little past its paint, onto the sheet's pale ground: a ragged white edge at the
+    # engine's opening. The paint is carried SPILL texels out over the ground (bluish, as neither wood nor linen is).
+    ground = (img[..., 2] > img[..., 1]) & (img[..., 2] > img[..., 0]) & ~ndimage.binary_dilation(is_wood(img), iterations=2)
+    parts, n = ndimage.label(metal)                 # the panels alone: the ground has specks that pass for metal
+    sizes = ndimage.sum(metal, parts, range(1, n + 1))
+    panel = np.isin(parts, np.flatnonzero(sizes > PANEL) + 1)
+    spill = ndimage.binary_dilation(panel, iterations=SPILL) & ground & ~metal
+    out[spill] = paint[spill]
+    return out
 
 
 def main():
@@ -176,9 +187,14 @@ def main():
         rudder = ndimage.binary_dilation(lens, iterations=2) & box((x0, y0, x1, y1), shape) & box(aft, shape)
         rgb[rudder] = np.median(rgb[white], axis=0)
     cross = marks(source, RUDDER_CROSSES, 2, on_wood=False)
+    # The fin's wood is the fuselage's own panels, as the tailplane's is: the source's fin is darker and brushed.
+    for lens, aft in RUDDERS:
+        fin = box(lens, shape) & ~box(aft, shape)
+        soft = ndimage.gaussian_filter((fin & is_wood(rgb)).astype(np.float32), 0.7)[..., None] * fin[..., None]
+        rgb[:] = rgb * (1 - soft) + ply * soft
 
     bare = paint_out(paint_out(rgb, marks(rgb, LETTERS, 3)), marks(rgb, FUSELAGE_CROSSES, 3) | marks(rgb, STENCIL, 2))
-    marked = paint_out(rgb, marks(rgb, LETTERS, 3))
+    marked = paint_out(rgb, marks(rgb, LETTERS, 3) | marks(rgb, STENCIL, 2))
     marked[cross] = source[cross]
 
     for name, img in (('plywood', bare), ('plain', marked)):

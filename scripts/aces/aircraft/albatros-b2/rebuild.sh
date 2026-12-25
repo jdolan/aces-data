@@ -9,8 +9,11 @@ F=target/aces/models/aircraft/albatros-b2
 $PY -I -B $A/finishes.py
 $PY -I -B $A/shared.py
 $PY -I -B $A/trailing.py
+$PY -I -B $A/leading.py
+$PY -I -B $A/taut.py
 $PY -I -B $A/smooth.py
 $PY -I -B $A/smooth.py mat
+$PY -I -B $A/nose.py
 $PY -I -B $A/propeller.py
 $PY -I -B $A/crosses.py $ACES_SOURCES/albatros-b2-up/texture.png $ACES_SOURCES/albatros-b2-up/texture4k.png
 $PY -I -B scripts/aces/acsurfaces.py build scripts/aces/surfaces/albatros-b2.py
@@ -18,9 +21,11 @@ $PY -I -B scripts/aces/acdetail.py classes scripts/aces/detail/albatros-b2.py
 $PY -I -B scripts/aces/acdetail.py build scripts/aces/detail/albatros-b2.py
 $PY -I -B $A/shared.py mat
 $PY -I -B $A/smooth.py mat
+$PY -I -B $A/nose.py
 $PY -I -B $A/propeller.py
 # the build resets the instruments' and the glass's .mat and the interior's maps: take them back
 git checkout HEAD -- $F/alt.mat $F/asi.mat $F/divers.mat $F/fuelselector.mat $F/glass_ffffff.mat $F/interior_glass.mat \
   $F/pump.mat $F/tach.mat $F/texture_glass.mat $F/turn.mat $F/interior.jpg $F/interior_norm.jpg $F/interior_spec.png \
   src/aces/aircraft/albatros-b2/interior_class.png src/aces/aircraft/albatros-b2/interior_norm.jpg
 $PY -I -B $A/interior.py
+$PY -I -B $A/glass.py

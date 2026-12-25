@@ -2,7 +2,7 @@
 	diffusemap aircraft/albatros-d1/exhaust
 	roughness 1
 	hardness 1
-	specularity 1
+	specularity 1.5
 	normalmap aircraft/albatros-d1/exhaust_norm
 	specularmap aircraft/albatros-d1/exhaust_spec
 }

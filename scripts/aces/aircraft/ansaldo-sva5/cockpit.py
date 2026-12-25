@@ -24,9 +24,12 @@ def board(sources):
     src = os.path.join(sources, 'sva5/dl/x/Ansaldo-SVA5/Models/Interior/Panel/panel.png')
     a = np.asarray(Image.open(src).convert('RGB'), float)
     red = a[..., 0] > 2.0 * np.maximum(a[..., 1], 1)
+    # the board's swatch is the picture's upper right quarter: all of it, the burl's few orange texels too
+    h, w = red.shape
+    red[:h // 2, w // 2:] = True
     tone = a.mean(2)
     tone = 1 + 0.33 * (tone / max(tone[red].mean(), 1) - 1)
-    out = np.where(red[..., None], WALNUT[None, None] * np.clip(tone, 0.7, 1.3)[..., None], a)
+    out = np.where(red[..., None], WALNUT[None, None] * np.clip(tone, 0.8, 1.15)[..., None], a)
     path = os.path.join(sources, 'sva5/up/panel_plain.png')
     Image.fromarray(np.clip(out, 0, 255).round().astype(np.uint8)).save(path)
     print('%s: %d texels to walnut' % (path, red.sum()))

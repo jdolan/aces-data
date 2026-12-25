@@ -33,6 +33,8 @@ fi
 "$PYTHON" -I "$HERE/$NAME/struts.py"
 "$PYTHON" -I "$HERE/$NAME/nose.py"
 "$PYTHON" -I "$HERE/$NAME/night.py"
+# the crosses' white open at their arms' ends, as the survivor's are
+"$PYTHON" -I "$HERE/$NAME/crosses.py"
 "$PYTHON" -I "$Q/scripts/aces/acwheels.py" "$WORK/acwheels" $NAME
 "$PYTHON" -I "$Q/scripts/aces/acround.py" $NAME
 "$PYTHON" -I "$Q/scripts/aces/acbreak.py" "$WORK/acbreak" $NAME
@@ -47,5 +49,10 @@ fi
 "$PYTHON" -I "$Q/scripts/aces/acweapon.py" $NAME
 # the engines, propellers and guns take materials of their own, and the shared metals
 "$PYTHON" -I "$HERE/$NAME/metals.py"
+# the nose cap's two small charts, which acdetail.py paints as flat diamonds
+"$PYTHON" -I "$HERE/$NAME/darn.py"
 # the ambient occlusion of what ships, last: whatever writes an OBJ again drops it
 "$PYTHON" -I "$Q/scripts/aces/acocclusion.py" $NAME
+# the note on the gunners' pillars, which no step above writes, at the listing's end
+DOC="$Q/target/aces/docs/models-$NAME.txt"
+grep -qF "$(head -1 "$HERE/$NAME/notes.txt")" "$DOC" || { echo >> "$DOC"; cat "$HERE/$NAME/notes.txt" >> "$DOC"; }

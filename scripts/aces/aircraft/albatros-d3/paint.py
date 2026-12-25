@@ -40,7 +40,7 @@ N = 2048
 # finishes.py), which its session matched to the Smithsonian's and the Vintage Aviator's machines.
 PLYWOOD = (142, 93, 43)         # the median of the varnished plywood
 GREYGREEN = (78, 88, 74)        # the paint of the nose's metal, the spinner and the fairings
-LINEN = (206, 197, 172)         # clear-doped linen, the plain machine's rudder
+LINEN = (226, 217, 194)         # clear-doped linen, the plain machine's rudder: a warm white, as the replica's
 BLUE = (150, 186, 200)          # the undersides' pale blue, a little deeper than the author's, which glares
 BLACK, WHITE = (30, 29, 28), (232, 230, 222)
 # The factory's upper colours of 1917, which the author painted an orange brown on the wings and a darker one on the
@@ -57,7 +57,7 @@ FUSES = {      # tail: the fields of its tailplane above; rudder: 'linen', 'flat
     'fuse': dict(tail=2, rudder='flat'),            # Krefft's: a yellow rudder
     'vossfuses': dict(tail=None, rudder='flat', fin='flat'),     # Voss's: the tail whitewashed, D.2958 under it
     'Jasta5F': dict(tail=None, rudder=None),        # its tail is its own: green edged in red, Bavarian lozenges
-    'mvrfuses': dict(tail=1, rudder=None),          # red all over, the crosses dark in the red
+    'mvrfuses': dict(tail=1, rudder=None, serial=False),          # red all over, the crosses dark in the red
 }
 # sheet: its camouflage fields above, and the sheet that its stripes were painted over, if it has any
 WINGS = {'basewings': (2, None), 'basewings2': (3, None), 'wings1': (2, None), 'Jasta5W': (2, 'basewings'),
@@ -292,6 +292,14 @@ def fuse_sheet(name, base, bare, hole, M, spec, plain=False, crossless=False):
     tint = np.array(PLYWOOD, np.float32) / np.median(base[wood_of(base, M['fuselage'])], axis=0)
     w = soft(wood & same, 1.2)[..., None]
     out = out * (1 - w) + np.clip(out * tint, 0, 255) * w
+    # the fin, of the fuselage's own wood: the author's is darker and streaked, and the two are one plywood. Each
+    # side takes a whole clean panel of the fuselage's side, tinted as the fuselage is
+    fins, n = ndimage.label(M['fin'])
+    for k, sl in enumerate(ndimage.find_objects(fins)):
+        h, wide = sl[0].stop - sl[0].start, sl[1].stop - sl[1].start
+        panel = np.clip(base[PANEL[1]:PANEL[1] + h, PANEL[0]:PANEL[0] + wide] * tint, 0, 255)
+        f = soft((fins[sl] == k + 1) & same[sl] & (wood[sl] | hole[sl]), 1.5)[..., None]
+        out[sl] = out[sl] * (1 - f) + panel * f
     # the metal, in grey-green
     m = soft(metal & same, 1.0)[..., None]
     out = out * (1 - m) + greygreen(base, metal) * m
@@ -304,9 +312,8 @@ def fuse_sheet(name, base, bare, hole, M, spec, plain=False, crossless=False):
     out[tail & (X >= 1524)] = BLUE
     rudder = grow(M['rudder'], 30) & ~M['fin'] & ~M['fuselage'] & (X > 1500) & (Y > 240) & (Y < 1012)
     if spec.get('fin'):
-        # a fin painted over, the serial showing through the paint: one even coat
-        fin = grow(M['fin'], 4) & ~grow(M['rudder'], 2)
-        out = flatten(out, fin, ~marks_of(sheet, fittings=False) & (lum(sheet) > 150) & M['fin'], 1)
+        # a fin painted over with the rudder's paint, the serial showing through it: one even coat for both
+        rudder = rudder | grow(M['fin'], 4)
     if spec['rudder']:
         out = flatten(out, rudder, ~marks_of(sheet) & (lum(sheet) > 120) & M['rudder'], 1)
         if spec['rudder'] == 'linen':
@@ -339,6 +346,40 @@ def fuse_sheet(name, base, bare, hole, M, spec, plain=False, crossless=False):
             out = stamp(out, cx, (y0 + y1) / 2, whole / 1.085, whole - whole / 1.085)
         else:
             out = stamp(out, cx, cy, R * (0.92 if border else 1.0), R * 0.085 if border else 0.0)
+    if spec.get('serial') is False:
+        out = unnumbered(out, M)
+    return spine(out)
+
+
+def spine(out):
+    """The fuselage's top, a wedge along the sheet's upper edge, with its own wood carried 12 texels past its two
+    long edges, and over the black within 16 texels of them: the author's sheet is black beside the wedge and a
+    little way into it, and the black showed as a jagged dark seam where the top meets the left side."""
+    Y, X = np.mgrid[0:176, 0:N]
+    top, bottom = 21 + (X - 908) * 0.0386, 140 - (X - 908) * 0.0386       # the wedge's edges, from the model's UVs
+    strip = out[:176]
+    dark = lum(strip) < 60
+    inside = (X > 908) & (Y > top + 2) & (Y < bottom - 2)
+    rim = inside & ((Y < top + 16) | (Y > bottom - 16)) & ndimage.binary_dilation(dark, iterations=2)
+    wood = inside & ~rim
+    margin = (X > 908) & (Y > top - 12) & (Y < bottom + 12) & ~wood
+    iy, ix = ndimage.distance_transform_edt(~wood, return_indices=True)[1]
+    strip[margin] = strip[iy, ix][margin]
+    return out
+
+
+def unnumbered(out, M):
+    """The sheet with no serial on its fin: the author's D.2958 is another machine's. The fin's darker texels ahead
+    of its cross take the paint about them."""
+    X = np.mgrid[0:N, 0:N][1]
+    fin = M['fin'] & (X < 1748)
+    L = lum(out)
+    ink = grow(fin & (L < np.median(L[fin]) - 14), 3) & grow(fin, 2)
+    keep = (grow(fin, 6) & ~ink).astype(np.float32)
+    near = ndimage.gaussian_filter(keep, 10)
+    for c in range(3):
+        fill = ndimage.gaussian_filter(out[..., c] * keep, 10) / np.maximum(near, 1e-3)
+        out[..., c][ink] = fill[ink]
     return out
 
 

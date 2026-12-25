@@ -6,6 +6,7 @@ from shared import COAMING, FG, from_surfaces, places, grey, hue, dark
 AIRCRAFT = 'spad-s7'
 
 globals().update(places(AIRCRAFT))
+WHEELS = []                                     # the wheels' mud was the speckle under the wings
 PATCHES = 6
 
 
@@ -13,7 +14,7 @@ PATCHES = 6
 SKINS = {
     'texture': dict(classes=from_surfaces(),
                     # chips and scratches read as white flecks in the sun: few
-                    wear=0.25, scratches=0.25,
+                    wear=0.05, scratches=0.1,
                     # the grime that suits the sunlit top read as brown blotches under the wings and the belly
                     grime=0.15,
                     finish=dict(roughness=1.5, hardness=1.0, specularity=3.25)),     # the fabric, as Jay saved it

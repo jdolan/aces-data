@@ -43,6 +43,12 @@ spec.loader.exec_module(aeg)
 
 FOLDER = os.path.normpath(os.path.join(SCRIPTS, '..', '..', 'target', 'aces', 'models', 'aircraft', 'raf-be12'))
 SHEETS = os.path.join(os.path.expanduser(os.environ.get('ACES_SOURCES', '~/Coding/aces-sources')), 'raf-be12', 'up')
+DARK_PLY, LIGHT_PLY = (38.0, 21.0, 12.0), (51.0, 29.0, 15.0)    # the airscrew's mahogany, ply by ply
+PLY = 0.02                                      # the propeller's plies, in metres
+# A plain stretch of the lower wing's upper surface on the wings' sheet (u0, v0, u1, v1), and its texture
+# coordinates a metre: the sheet draws 5.31 m of span on 996 of its 2048 texels.
+PLAIN = (100 / 2048, 1 - 1350 / 2048, 900 / 2048, 1 - 1150 / 2048)
+PLAIN_SCALE = 996 / 2048 / 5.31
 GREY = (60.0, 64.0, 66.0)                       # the cowl's paint
 # The part of the fuselage's sheet that holds every metal panel: its left half, its upper five eighths. The panels'
 # picture is that part alone.
@@ -112,6 +118,37 @@ def metal(skin, uv):
 
 # ---- laying each kind
 
+def edge(p, uv):
+    """Whether a face of the wings' fabric is one of the walls about a panel's edge (a leading or trailing edge's
+    thickness, a tip's rim) that the source lays on a sliver of its sheet, stretched past 3 to 1 or on no texels at
+    all: in the game they are barcodes of whatever the sliver crosses."""
+    if abs(aeg.facing(p)[UP]) > 0.5:
+        return False
+    t = np.array([uv[1] - uv[0], uv[2] - uv[0]]).T
+    if abs(np.linalg.det(t)) < 1e-10:
+        return True
+    s = np.linalg.svd(np.array([p[1] - p[0], p[2] - p[0]]).T @ np.linalg.inv(t), compute_uv=False)
+    return s[0] > 3 * max(s[1], 1e-9)
+
+
+def lay_edge(places):
+    """The walls about the wings' edges, each laid flat at the sheet's own texels a metre on a plain stretch of the
+    lower wing's upper surface, its longer way along the span as the fabric's ribs run across it."""
+    laid = []
+    for p in places:
+        i = int(np.argmax([np.linalg.norm(p[i] - p[(i + 1) % 3]) for i in range(3)]))
+        a = p[(i + 1) % 3] - p[i]
+        a = a / max(np.linalg.norm(a), 1e-12)
+        n = aeg.facing(p)
+        b = np.cross(n, a)
+        q = np.array([[np.dot(c - p.mean(0), a), np.dot(c - p.mean(0), b)] for c in p]) * PLAIN_SCALE
+        # where along the plain stretch: by the face's own place along the span, so that neighbours differ
+        u = PLAIN[0] + (0.15 + 0.7 * ((abs(p.mean(0)[ACROSS]) * 0.37) % 1)) * (PLAIN[2] - PLAIN[0])
+        v = (PLAIN[1] + PLAIN[3]) / 2
+        laid.append((WINGS, [(u + c[0], v + c[1]) for c in q]))
+    return laid
+
+
 def lay_panels(uvs):
     """The panels keep their places on the fuselage's sheet, in the part of it that is their picture."""
     return [('panels', [((u % 1) / CROP[0], ((v % 1) - (1 - CROP[1])) / CROP[1]) for u, v in uv]) for uv in uvs]
@@ -171,6 +208,7 @@ def lay_propeller(uvs):
 
 
 LAY = {
+    'edge': lay_edge,
     'cowl': lay_cowl, 'engine': lay_engine, 'wheels': lay_wheels,
     'wood': lambda q: aeg.lay_tile(q, SPRUCE), 'wires': lambda q: aeg.lay_tile(q, BLUED),
     'cast': lambda q: aeg.lay_tile(q, CAST), 'blued': lambda q: aeg.lay_tile(q, BLUED),
@@ -188,12 +226,67 @@ def panels():
     h, w = sheet.shape
     part = sheet[:int(h * CROP[1]), :int(w * CROP[0])]
     fine = part / np.maximum(ndimage.gaussian_filter(part, 10.0 * w / 2048), 8.0)
-    fine = np.clip(ndimage.gaussian_filter(fine, 0.7), 0.55, 1.3)
+    fine = np.clip(ndimage.gaussian_filter(fine, 0.7), 0.55, 1.08)      # its white scratches read as chipped paint
     broad = noise(part.shape, 80, 1920)
     colour = np.array(GREY) * (fine * (1 + 0.02 * broad))[..., None]
     shine = 46.0 * np.clip(fine, 0.7, 1.2)
     write_material(FOLDER, M, 'panels', colour, 0.6 * (fine - 1), np.dstack((shine,) * 3),
                    np.full(part.shape, 140.0), FINISH['panels'])
+
+
+def propeller(paths):
+    """Paints the propeller's texture: each file's faces lie about its hub, the airscrew's axis along x. It is this
+    aircraft's own painter (the Albatros C.III's, word for word, with woods of its own), so that no other aircraft's
+    change of plies or grain reaches it: a dark red-brown varnished mahogany, its plies close in tone, as the B.E.2e
+    replicas' (be2e-replica-a2943-a)."""
+    size = 2048
+    faces = [f for path in paths for f in aeg.faces_of(path, 'propeller')]
+    if not faces:
+        return
+    pos, nrm = aeg.raster(size, [uv for _, uv in faces], [p for p, _ in faces])
+    flat = np.concatenate([p for p, _ in faces])[:, (UP, ACROSS)]
+    blade = np.linalg.svd(flat - flat.mean(0), full_matrices=False)[2][0]      # the blades' line, in the disc
+    along = pos[..., UP] * blade[0] + pos[..., ACROSS] * blade[1]
+    chord = pos[..., ACROSS] * blade[0] - pos[..., UP] * blade[1]
+    radius = np.hypot(pos[..., UP], pos[..., ACROSS])
+
+    # the wood's grain along the blade, from tiles that repeat: 2 mm a texel
+    tile = 1024
+    fibres, rings = noise((tile, tile), (3.0, 40), 1941), noise((tile, tile), (5.0, 120), 1942)
+    figure = noise((tile, tile), (25, 90), 1943)
+    at = (np.round(chord / 0.0006).astype(int) % tile, np.round(along / 0.002).astype(int) % tile)
+    fibres, rings, figure = fibres[at], rings[at], figure[at]
+    # the plies, through the blade: walnut and ash by turns, a glue line between
+    t = pos[..., X] / PLY + 0.06 * figure
+    k, f = np.floor(t), t - np.floor(t)
+    edge = np.minimum(f, 1 - f)
+    walnut, ash = np.array(DARK_PLY), np.array(LIGHT_PLY)
+    colour = np.where((k % 2 == 0)[..., None], walnut, ash) * (1 + 0.07 * rings + 0.03 * fibres + 0.06 * figure)[..., None]
+    glue = np.clip(1 - edge / 0.06, 0, 1)
+    colour *= (1 - 0.2 * glue)[..., None]
+    shine = 64 * (1 + 0.05 * figure)
+    gloss = 205 + 6 * figure
+    height = 0.05 * fibres + 0.08 * rings
+    # the boss's plates, fore and aft: steel, eight bolts on a circle
+    plate = (radius < 0.098) & (np.abs(nrm[..., X]) > 0.7)
+    cloud = noise((size, size), 30, 1944)
+    colour[plate] = (np.array((34.0, 36.0, 40.0)) * (1 + 0.07 * cloud)[..., None])[plate]
+    shine[plate] = 80
+    gloss[plate] = 190
+    height[plate] = 0
+    for i in range(8):
+        a = (i + 0.5) * np.pi / 4
+        d = np.hypot(pos[..., UP] - 0.068 * np.cos(a), pos[..., ACROSS] - 0.068 * np.sin(a)) / 0.011
+        nut = plate & (d < 1)
+        colour[plate & (d >= 1) & (d < 1.4)] *= 0.55
+        colour[nut] = (64.0, 63.0, 60.0)
+        height[nut] = 3 * (0.4 + aeg.bump(d[nut]))
+    bore = plate & (radius < 0.028)
+    colour[bore] = (24.0, 24.0, 25.0)
+    shine[bore] = 40
+    ring = plate & (np.abs(radius - 0.094) < 0.003)
+    colour[ring] *= 0.6
+    write_material(FOLDER, M, 'propeller', colour, height, np.dstack((shine,) * 3), gloss, FINISH['propeller'])
 
 
 def cowl():
@@ -217,13 +310,14 @@ def exhaust():
 
 
 def cover():
-    """A wheel's cover: doped linen in the fuselage's khaki, plain, with a faint weave and a little dust to the rim."""
+    """A wheel's cover: plain linen in a pale grey dope, as the period B.E.12's (be12-period-q63795) and the replicas'
+    are light, with a faint weave and a little dust to the rim."""
     size = 512
     y, x = (np.mgrid[0:size, 0:size] + 0.5) / size - 0.5
     radius = np.hypot(x, y) / 0.5
     broad, weave = noise((size, size), 40, 1918), noise((size, size), 0.8, 1919)
     tone = 1 + 0.03 * broad + 0.012 * weave - 0.05 * np.clip((radius - 0.6) / 0.4, 0, 1) ** 2
-    colour = np.array((84.0, 76.0, 50.0)) * tone[..., None]
+    colour = np.array((138.0, 134.0, 120.0)) * tone[..., None]
     write_material(FOLDER, M, 'cover', colour, 0.06 * weave, np.full((size, size, 3), 28.0),
                    np.full((size, size), 60.0), FINISH['cover'])
 
@@ -253,6 +347,8 @@ def move(path, found, skin, survey):
                 what = 'panels' if (uv[:, 0] % 1).max() < CROP[0] and (uv[:, 1] % 1).min() > 1 - CROP[1] else 'cowl'
             elif parts == {'fuselage'} and p[:, X].mean() > NOSE and abs(aeg.facing(p)[X]) < 0.7:
                 what = 'cowl'
+            if not what and material == WINGS and len(corners) == 3 and edge(p, uv):
+                what = 'edge'
             if what:
                 kinds[what].append((k, corners, p, uv))
     if not kinds:
@@ -342,7 +438,7 @@ def main():
     panels()
     exhaust()
     cover()
-    aeg.propeller([os.path.join(FOLDER, 'propeller.obj')])
+    propeller([os.path.join(FOLDER, 'propeller.obj')])
     total['pieces of the boss centred'] = centre(os.path.join(FOLDER, 'propeller-hub.obj'))
     total = +total
     print(', '.join('%d %s' % (n, what if ' ' in what else what + ' faces') for what, n in sorted(total.items())) or 'the parts have their materials')

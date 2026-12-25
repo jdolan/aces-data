@@ -4,10 +4,10 @@
    "linen": 0.5353
   },
   "default": {
-   "gloss_median": 15.0,
-   "spec_mean": 0.102
+   "gloss_median": 14.7,
+   "spec_mean": 0.101
   },
-  "specularity": 1.75
+  "specularity": 1.5
  },
  "fuselage": {
   "classes": {
@@ -26,12 +26,12 @@
    "linen": 0.4777
   },
   "default": {
-   "gloss_median": 14.8,
-   "spec_mean": 0.103
+   "gloss_median": 14.5,
+   "spec_mean": 0.102
   },
   "jasta6": {
-   "gloss_median": 14.8,
-   "spec_mean": 0.103
+   "gloss_median": 14.5,
+   "spec_mean": 0.102
   },
   "specularity": 1.25
  },
@@ -41,9 +41,9 @@
    "paint": 0.3384
   },
   "default": {
-   "gloss_median": 61.8,
+   "gloss_median": 61.7,
    "spec_mean": 0.232
   },
-  "specularity": 2.25
+  "specularity": 2.0
  }
 }

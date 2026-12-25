@@ -58,7 +58,10 @@ AXIS = 0.141                                    # the engine's axis, above the O
 TURNED = 0.5                                    # metres to one repeat of the cowl's dragged aluminium
 ROUND = 6 * TURNED / (2 * np.pi)                # the radius that it is wrapped at: six repeats about the nose
 # the cowl's finish: roughness, hardness, specularity. A dark base, a hard broad highlight, as the Camel's nose has.
+PLY = 0.02                                      # the propeller's plies, in metres
+RAMP = 9                                        # the lines that shade a stroke of the cowl's turning across its width
 COWL = (0.5, 2.0, 2.5)
+TUBE = (124.0, 134.0, 120.0)                    # the tubes' grey-green, as the original 210/16's frame is painted
 COVER = 0.236                                   # a wheel's cover reaches this far from its axle; the tyre lies beyond
 # the linen's finish, as the skin's fabric is drawn: roughness, hardness, specularity
 LINEN = (1.0, 1.0, 1.5)
@@ -186,55 +189,101 @@ def lay_engine(places, uvs):
 
 def cowl():
     """Fokker's dragged aluminium, a tile half a metre square that repeats, as the San Diego museum's reproduction
-    246/16 shows it (surfaces/fokker-e3.py names the photographs): bright sheet, on which each drag of the tool left
-    a stroke 8 to 12 cm long, curved as an S, whose brushing runs along it, and along the stroke a thin glint, 5 to
-    8 mm wide, some doubled. The colour hardly changes (5%): the strokes and their glints are in the shine."""
+    246/16 shows it (surfaces/fokker-e3.py names the photographs): mid grey sheet, on which each drag of the tool left
+    a looping stroke a hand and a half long, 16 to 26 cm, some six to the cowl's width. Each shows as a band
+    two to four centimetres wide that runs from bright at one edge to dark at the other, where the brushing turns the
+    light toward the eye and away. They are in the colour (a sixth) and more in the shine; the sheet has no relief."""
     size, ss = 1024, 2
     rng = np.random.default_rng(1915)
     big = size * ss
     scale = big / TURNED                                            # texels to a metre, as drawn
-    glints, bodies = Image.new('L', (big, big), 0), Image.new('L', (big, big), 128)
-    glint, body = ImageDraw.Draw(glints), ImageDraw.Draw(bodies)
-    for _ in range(230):
-        length, width = rng.uniform(0.08, 0.12) * scale, rng.uniform(0.005, 0.008) * scale
-        steps = 24
+    ramps, bodies = Image.new('L', (big, big), 128), Image.new('L', (big, big), 128)
+    ramp, body = ImageDraw.Draw(ramps), ImageDraw.Draw(bodies)
+    for _ in range(44):
+        length, width = rng.uniform(0.16, 0.26) * scale, rng.uniform(0.010, 0.018) * scale
+        steps = 40
         along = np.linspace(0, 1, steps + 1)
-        bend = rng.uniform(1.4, 2.8) * rng.choice((-1, 1))          # how far each half of the S turns, in radians
+        bend = rng.uniform(2.0, 3.6) * rng.choice((-1, 1))          # how far each half of the S turns, in radians
         heading = rng.uniform(0, 2 * np.pi) + bend * np.sin(2 * np.pi * along) / 2
         points = np.cumsum(np.stack([np.cos(heading), np.sin(heading)], 1) * length / steps, 0)
         points += rng.uniform(0, big, 2) - points.mean(0)
         normal = np.stack([-np.sin(heading), np.cos(heading)], 1)
-        level = int(rng.uniform(190, 255))
+        level = int(rng.uniform(170, 255))
         lanes = rng.uniform(-14, 14, 5)                             # the stroke's own brushing, in lanes along it
-        double = rng.random() < 0.3
         for dx in (-big, 0, big):                                   # so that the tile repeats
             for dy in (-big, 0, big):
                 for lane, tone in enumerate(lanes):
-                    off = ((lane + 0.5) / len(lanes) - 0.5) * 0.026 * scale
+                    off = ((lane + 0.5) / len(lanes) - 0.5) * 0.045 * scale
                     line = [(q[0] + n[0] * off + dx, q[1] + n[1] * off + dy) for q, n in zip(points, normal)]
-                    body.line(line, fill=int(128 + tone), width=int(0.026 * scale / len(lanes)) + 2, joint='curve')
-                for off in ((0.0, 2.2 * width) if double else (0.0,)):
+                    body.line(line, fill=int(128 + tone), width=int(0.045 * scale / len(lanes)) + 2, joint='curve')
+                for j in range(RAMP):                               # across the stroke, from bright to dark
+                    off = (j / (RAMP - 1) - 0.5) * 2 * width
                     line = [(q[0] + n[0] * off + dx, q[1] + n[1] * off + dy) for q, n in zip(points, normal)]
-                    glint.line(line, fill=level, width=max(int(round(width)), 2), joint='curve')
-    t = ndimage.gaussian_filter(np.asarray(glints.resize((size, size), Image.BOX), float) / 255, 0.7, mode='wrap')
-    lane = ndimage.gaussian_filter(np.asarray(bodies.resize((size, size), Image.BOX), float) / 128 - 1, 0.7,
-                                   mode='wrap')                     # -0.11 to 0.11
+                    ramp.line(line, fill=int(128 + (0.5 - j / (RAMP - 1)) * level), joint='curve',
+                              width=max(int(round(2 * width / (RAMP - 1))) + 1, 2))
+    soft = lambda image, unit: ndimage.gaussian_filter(np.asarray(image.resize((size, size), Image.BOX), float) / unit,
+                                                       1.2, mode='wrap')
+    t, lane = soft(ramps, 128) - 1, soft(bodies, 128) - 1          # the stroke: -1 to 1; its lanes: -0.11 to 0.11
     broad = noise((size, size), 80, 1917)
-    colour = np.array((168.0, 166.0, 159.0)) * (1 + 0.05 * t + 0.04 * lane + 0.02 * broad)[..., None]
-    shine = ndimage.gaussian_filter(np.clip(120 * (1 + 0.9 * t + 0.7 * lane + 0.04 * broad), 40, 250), 1.5, mode='wrap')
-    write_material(FOLDER, M, 'cowl', colour, np.zeros((size, size)),      # no relief: a JPEG's 8 by 8 blocks show in a highlight this glossy
-                  
+    colour = np.array((138.0, 140.0, 142.0)) * (1 + 0.055 * t + 0.04 * lane + 0.02 * broad)[..., None]
+    shine = ndimage.gaussian_filter(np.clip(150 * (1 + 0.28 * t + 0.25 * lane + 0.04 * broad), 40, 250), 1.5,
+                                    mode='wrap')
+    write_material(FOLDER, M, 'cowl', colour, np.zeros((size, size)),       # no relief: a JPEG's blocks show in the gloss
                    np.dstack((shine, shine, shine * 1.02)), 200, COWL)
 
 
-def varnish():
-    """The propeller's wood, lighter: aeg.propeller() paints the AEG's dark walnut and ash, and the Eindeckers'
-    airscrews in the photographs are a varnished orange-brown, two woods by turns. The boss's steel is left."""
-    path = os.path.join(FOLDER, 'propeller.jpg')
-    a = np.asarray(Image.open(path).convert('RGB'), float)
-    wood = (a[..., 0] > 1.25 * a[..., 2])[..., None]
-    Image.fromarray(np.clip(np.where(wood, a * (3.5, 2.9, 2.1), a), 0, 255).astype(np.uint8)).save(
-        path, quality=92)
+def propeller(paths):
+    """Paints the propeller's texture: each file's faces lie about its hub, the airscrew's axis along x. It is this
+    aircraft's own painter, so that no change to another's reaches it: two woods by turns in a varnished orange-brown,
+    as the Eindeckers' airscrews are in the photographs."""
+    size = 2048
+    faces = [f for path in paths for f in aeg.faces_of(path, 'propeller')]
+    if not faces:
+        return
+    pos, nrm = aeg.raster(size, [uv for _, uv in faces], [p for p, _ in faces])
+    flat = np.concatenate([p for p, _ in faces])[:, (UP, ACROSS)]
+    blade = np.linalg.svd(flat - flat.mean(0), full_matrices=False)[2][0]      # the blades' line, in the disc
+    along = pos[..., UP] * blade[0] + pos[..., ACROSS] * blade[1]
+    chord = pos[..., ACROSS] * blade[0] - pos[..., UP] * blade[1]
+    radius = np.hypot(pos[..., UP], pos[..., ACROSS])
+
+    # the wood's grain along the blade, from tiles that repeat: 2 mm a texel
+    tile = 1024
+    fibres, rings = noise((tile, tile), (3.0, 40), 1941), noise((tile, tile), (5.0, 120), 1942)
+    figure = noise((tile, tile), (25, 90), 1943)
+    at = (np.round(chord / 0.0006).astype(int) % tile, np.round(along / 0.002).astype(int) % tile)
+    fibres, rings, figure = fibres[at], rings[at], figure[at]
+    # the plies, through the blade: walnut and ash by turns, a glue line between
+    t = pos[..., X] / PLY + 0.06 * figure
+    k, f = np.floor(t), t - np.floor(t)
+    edge = np.minimum(f, 1 - f)
+    walnut, ash = np.array((94.5, 49.3, 23.1)), np.array((126.0, 69.6, 29.4))
+    colour = np.where((k % 2 == 0)[..., None], walnut, ash) * (1 + 0.07 * rings + 0.03 * fibres + 0.06 * figure)[..., None]
+    glue = np.clip(1 - edge / 0.06, 0, 1)
+    colour *= (1 - 0.2 * glue)[..., None]
+    shine = 64 * (1 + 0.05 * figure)
+    gloss = 205 + 6 * figure
+    height = 0.05 * fibres + 0.08 * rings
+    # the boss's plates, fore and aft: steel, eight bolts on a circle
+    plate = (radius < 0.098) & (np.abs(nrm[..., X]) > 0.7)
+    cloud = noise((size, size), 30, 1944)
+    colour[plate] = (np.array((34.0, 36.0, 40.0)) * (1 + 0.07 * cloud)[..., None])[plate]
+    shine[plate] = 80
+    gloss[plate] = 190
+    height[plate] = 0
+    for i in range(8):
+        a = (i + 0.5) * np.pi / 4
+        d = np.hypot(pos[..., UP] - 0.068 * np.cos(a), pos[..., ACROSS] - 0.068 * np.sin(a)) / 0.011
+        nut = plate & (d < 1)
+        colour[plate & (d >= 1) & (d < 1.4)] *= 0.55
+        colour[nut] = (64.0, 63.0, 60.0)
+        height[nut] = 3 * (0.4 + aeg.bump(d[nut]))
+    bore = plate & (radius < 0.028)
+    colour[bore] = (24.0, 24.0, 25.0)
+    shine[bore] = 40
+    ring = plate & (np.abs(radius - 0.094) < 0.003)
+    colour[ring] *= 0.6
+    write_material(FOLDER, M, 'propeller', colour, height, np.dstack((shine,) * 3), gloss, (0.75, 1.25, 3.0))
 
 
 def linen():
@@ -274,6 +323,95 @@ def floor():
     colour = np.array((58.0, 44.0, 32.0)) * tone[..., None]
     write_material(FOLDER, M, 'floor', colour, 0.10 * grain - 0.8 * gap, np.full((size, size, 3), 26.0), 70,
                    (1.0, 1.0, 1.25))
+
+
+def nose(path):
+    """Two corrections to the nose's metal, where move() laid it. The panels and the deck behind the cowl's band are
+    flat, and wrapped about the axis at the cowl's radius their turning was stretched into blotches: each takes its
+    coordinates from the two axes that it lies along. And the cowl ahead of the band was shaded face by face, so that
+    its spun curve showed creases: its normals are averaged at each vertex over the faces that meet there within 60
+    degrees. Counts the faces changed."""
+    body, rest = rewood.read_obj(path)
+    read = lambda key, n: np.array([[float(a) for a in l.split()[1:n + 1]] for l in body if l.startswith(key + ' ')])
+    v, vt, vn = read('v', 3), read('vt', 2), read('vn', 3)
+    faces, material = [], None
+    for k, line in enumerate(body):
+        if line.startswith('usemtl '):
+            material = line.split()[1]
+        elif line.startswith('f ') and material == M + 'cowl':
+            faces.append((k, [[int(a) for a in c.split('/')] for c in line.split()[1:]]))
+    if not faces:
+        return 0
+    flat = [np.cross(v[c[1][0] - 1] - v[c[0][0] - 1], v[c[2][0] - 1] - v[c[0][0] - 1]) for _, c in faces]
+    flat = [n / max(np.linalg.norm(n), 1e-12) for n in flat]
+    meet = collections.defaultdict(list)                        # the faces at each place
+    for i, (_, corners) in enumerate(faces):
+        for c in corners:
+            meet[tuple(np.round(v[c[0] - 1], 4))].append(i)
+    fresh_vt, fresh_vn, changed, lines = [], [], 0, {}
+    for i, (k, corners) in enumerate(faces):
+        p = v[[c[0] - 1 for c in corners]]
+        was = False
+        if p[:, X].max() < BAND[0] + 0.002 and abs(flat[i][X]) <= 0.7:          # a panel, or the deck
+            a = UP if abs(flat[i][ACROSS]) > abs(flat[i][UP]) else ACROSS
+            uv = np.stack([p[:, X], p[:, a]], 1) / TURNED
+            if np.abs(uv - vt[[c[1] - 1 for c in corners]]).max() > 1e-3:
+                for c, one in zip(corners, uv):
+                    fresh_vt.append('vt %.5f %.5f' % tuple(one))
+                    c[1] = len(vt) + len(fresh_vt)
+                was = True
+        elif p[:, X].min() > BAND[0] - 0.002:                                    # the cowl
+            for c in corners:
+                near = [flat[j] for j in meet[tuple(np.round(v[c[0] - 1], 4))] if flat[j] @ flat[i] > 0.5]
+                n = np.sum(near, 0)
+                n /= max(np.linalg.norm(n), 1e-12)
+                if np.abs(n - vn[c[2] - 1]).max() > 2e-3:
+                    fresh_vn.append('vn %.4f %.4f %.4f' % tuple(n))
+                    c[2] = len(vn) + len(fresh_vn)
+                    was = True
+        if was:
+            changed += 1
+            lines[k] = 'f ' + ' '.join('%d/%d/%d' % tuple(c) for c in corners)
+    if not changed:
+        return 0
+    body = [lines.get(k, l) for k, l in enumerate(body)]
+    last = max(i for i, l in enumerate(body) if l.startswith('vn ')) + 1
+    body[last:last] = fresh_vn
+    rewood.write_obj(path, body, rest, len(vt), fresh_vt, {})
+    return changed
+
+
+def tubes(path):
+    """Moves the airframe's steel tubes, which lay on the shared casting and read near-black, to this aircraft's own
+    grey-green paint: every face of the casting behind the cowl's band. The engine's keep the casting."""
+    body, rest = rewood.read_obj(path)
+    v = np.array([[float(a) for a in l.split()[1:4]] for l in body if l.startswith('v ')])
+    moved, material = [], None
+    for k, line in enumerate(body):
+        if line.startswith('usemtl '):
+            material = line.split()[1]
+        elif line.startswith('f ') and material == CAST:
+            if v[[int(c.split('/')[0]) - 1 for c in line.split()[1:]], X].max() < BAND[0]:
+                moved.append(k)
+    if not moved:
+        return 0
+    gone = set(moved)
+    kept = [l for k, l in enumerate(body) if k not in gone]
+    kept = [l for i, l in enumerate(kept)
+            if not l.startswith('usemtl ') or (i + 1 < len(kept) and kept[i + 1].startswith('f '))]
+    while kept and not kept[-1]:
+        kept.pop()
+    open(path, 'w').write('\n'.join(kept + ['usemtl ' + M + 'tube'] + [body[k] for k in moved] + rest) + '\n')
+    return len(moved)
+
+
+def tube_paint():
+    """Fokker's grey-green on steel tube, satin, a little uneven and chipped dark at random."""
+    size = 256
+    broad, fine = noise((size, size), 30, 1921), noise((size, size), 1.0, 1922)
+    chips = np.clip(noise((size, size), 2.5, 1923) - 2.2, 0, 1)[..., None]
+    colour = np.array(TUBE) * (1 + 0.05 * broad + 0.02 * fine)[..., None] * (1 - chips) + 45.0 * chips
+    write_material(FOLDER, M, 'tube', colour, 0.05 * fine, np.full((size, size, 3), 70.0), 110, (0.6, 1.5, 1.5))
 
 
 def lining():
@@ -490,15 +628,17 @@ def main():
         total.update(move(path, at))
     total['gun'] = gun(os.path.join(FOLDER, 'fokker-e3.obj'))
     total['band'] = band(os.path.join(FOLDER, 'fokker-e3.obj'))
+    total['nose, laid flat or smoothed'] = nose(os.path.join(FOLDER, 'fokker-e3.obj'))
+    total['tube'] = sum(tubes(path) for path in paths if 'propeller' not in os.path.basename(path))
     total = +total
     band_picture()
+    tube_paint()
     cowl()
     linen()
     lining()
     floor()
     glass()
-    aeg.propeller([os.path.join(FOLDER, 'propeller.obj')])
-    varnish()
+    propeller([os.path.join(FOLDER, 'propeller.obj')])
     for file in glob.glob(os.path.join(FOLDER, 'oberursel-ui*')):          # the engine's sheet, which nothing wears
         if not any(ENGINE in open(p).read() for p in paths):
             os.remove(file)

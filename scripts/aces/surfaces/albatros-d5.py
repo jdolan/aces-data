@@ -12,6 +12,9 @@ AIRCRAFT = 'albatros-d5'
 
 # The plywood and the painted metal take less of the source's own relief: its shading drew dents and scratches by
 # the cockpit and on the cowl, where the surviving machines are smooth under their varnish and paint.
+# The wings' ribs drew dark bars across the upper wing in the viewer's light; photographs show them as faint lines
+# under the printed cloth.
+RIB_LIMIT = 16.0
 CLASSES = dict(CLASSES, plywood=dict(CLASSES['plywood'], detail=1.5), metal=dict(CLASSES['metal'], detail=1.0))
 
 # The relief as the engine draws it: the maps' slopes times this. acview's engine-lit renders put

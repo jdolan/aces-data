@@ -76,6 +76,15 @@ def candy_stripes(P, N):
     return red * c[..., None] + white * (1 - c[..., None]), np.ones(P['x'].shape, np.float32)
 
 
+def white_fields(X, Y):
+    """The crosses' fields but the crosses themselves, as the plain machine's sheet paints them: a step's `select`
+    sees the clean skin, which has no cross."""
+    from PIL import Image
+    plain = Image.open(os.path.expanduser(os.path.join(UP, 'plain.png'))).convert('L')
+    plain = np.asarray(plain.resize((X.shape[1], X.shape[0]), Image.LANCZOS), np.float32) / 255
+    return fields(X, Y) & (plain > 0.25)
+
+
 def candy_white(P, N):
     """The stripes' white, for the crosses' fields."""
     return marks.colours(WHITE, P['x'].shape), np.ones(P['x'].shape, np.float32)
@@ -105,7 +114,7 @@ LIVERIES['candy-cane'] = {
         dict(op='image', image=os.path.join(UP, 'plain.png')),
         dict(op='draw', draw=candy_stripes, parts=STRIPED, texels=lambda X, Y: ~fields(X, Y), shade=SHADE,
              contrast=0.6),
-        dict(op='draw', draw=candy_white, parts=STRIPED, texels=fields, select=lambda rgb: rgb.max(-1) > 0.25),
+        dict(op='draw', draw=candy_white, parts=STRIPED, texels=white_fields),
         dict(op='fill', to=SCARLET, parts=r'/spinner$', contrast=0.6),
     ],
     'int-wood': [

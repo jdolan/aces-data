@@ -1,0 +1,36 @@
+# handley-page-o400: where its polishing stands, 25 December 2026
+
+- **State:** branch `polish-o400` (hatch and engines looked at again 25 Dec: the hatch no longer reads pale from astern, the nacelles and pipes show nothing broken); built at e7ddaa58, worktree `~/Coding/aces-data-o400` (b04c1091 is on main; e7ddaa58 adds the
+  font and the needles). A wartime O/400 in PC10: painted hull and wings, flat near-black Scarff rings with tube bows on
+  nose and dorsal guns, ventral gun, dull steel exhausts, six different dials on a mahogany board.
+- **Rebuild**, from the worktree's root (`P=~/Coding/quetoo/src/tools/.venv/bin/python3`, `D=target/aces/models/aircraft/handley-page-o400`):
+  1. `for f in $(git ls-tree --name-only c791adf3 $D/ | grep '\.obj$'); do git checkout c791adf3 -- $f; done`
+     The scripts mark an OBJ's head when a step is done and skip it afterwards (dials, rings), so a change to those steps
+     shows only from the first pass's OBJs (c791adf3), not from main's. `dorsal-post.obj` isn't in c791adf3: leave it.
+  2. `ACES_PYTHON=$P ~/Coding/aces-sources/tools/pictures/heavy.sh scripts/aces/aircraft/handley-page-o400/polish.sh`
+     (wartime.py, finishes.py, wings.py, fittings.py, then acocclusion.py). A second run must change nothing.
+  3. Only if a gunner's seat or muzzle moved: `$P -I -B scripts/aces/acarcs.py --write handley-page-o400`, then check_g_aces.
+  Do NOT rebuild `alt`, `asi`, `turn`, `pedals`, `yoke`, `glass_ffffff`: they are the model's own, no script makes them.
+  Never rerun acarcs for nothing: the ventral arc (bearing 135..180) is the Orchestrator's, from its SWING entry.
+- **Left to do**, worst first:
+  1. Gunners never seen in a match or turned: seats, soles and bows are measured on the model only. Fly it with a player.
+  2. No second livery. Candidates, unverified: C9861 (Ross Smith, No. 1 Sqn AFC, Palestine, Oct 1918; AWM photographs);
+     B8811 "A-2" of 207 Sqn (May 1919). `paint_hull()` in wartime.py would need a livery argument and a `.skin`.
+  3. The ventral gunner stands; the game has no prone stance.
+  4. Dial needles are static; the two end dials' bodies stand proud of the board (accepted).
+  5. The nose ring's aft arc is buried in the pilot's cowl (x 8.6 to 8.7): closed, but not all seen.
+  6. Propeller root shows a hard diagonal edge: the mesh's own crease; needs the blade's faces re-cut, not paint.
+  7. `acsurfaces.json` and `scripts/aces/surfaces/handley-page-o400.py` know nothing of covers, ring, exhaust, gauges, panel.
+  8. The quadrant on each bow is a flat arc without teeth.
+- **Tried, and no good:** a 17 cm steel collar under a floating ring (read as a bucket); shared gunsteel on the rings (blue
+  under the sky); a patchy rust tile on the pipes (bands, read as wicker); copying the altimeter for a new face (its
+  numerals are geometry); the nose seat aft of the ring's centre (the bow's feet walk off the ring); a system font.
+- **Decisions that must survive:** Jay: wartime variant, no passenger windows, dorsal and ventral gunners, 4k repaint.
+  Orchestrator, passed: the exhausts plain as they are (no blueing toward the mouth); the nose seat at [9.05, 0, -0.5553];
+  ring colour (19,19,20); rudder ribs at 0.25; hull.mat specularity 3.25. Photographs: ring thin, dark, flat on the rim;
+  wheel covers plain fabric; nacelles dark.
+- **Outside the repository:** the rebuild reads nothing outside it but the Python venv above and heavy.sh. Photographs
+  (looked at only): `~/Coding/aces-sources/photos/handley-page-o400/` with `sources.md`. Pictures:
+  `~/Coding/aces-sources/pictures/o400-work/` (h to l) and `pictures/handley-page-o400-4cfc3222`.
+
+# Handover: o400

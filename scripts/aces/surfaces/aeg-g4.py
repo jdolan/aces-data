@@ -35,6 +35,9 @@ def skin(name, cls, **kw):
 # The wings' ribs, fore and aft, every 0.34 m, mirrored about the centre line, where the maker paints them.
 # The paint marks each with a pale tape already, so their relief is softer than the fleet's: both together read
 # as stripes.
+# Half the shared limit: under the night finish's sheen a steeper rib throws a dark band beside each tape, where the
+# survivor's wings show their tapes and hardly a rib (Ottawa, AEG_GIV_57418_2011-10-08_Andre_Gerwing_Collection_ID_000008.jpg)
+RIB_LIMIT = 15
 RIBS = dict(span='z', mirror=True, spacing=0.34, offset=0.17, scale=0.65)
 
 SKINS = {

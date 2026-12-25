@@ -13,14 +13,18 @@ DETAIL=$Q/scripts/aces/detail/$NAME.py
 
 # the struts, tyres and fittings off the skin, before the maps are made of what is left on it
 "$PYTHON" -I "$HERE/$NAME/finishes.py"
+# The dials on the instrument board and the Spandaus, others', and the Spandaus' bodies in gun steel that takes the
+# light. Once only, and before the materials are written: acborrow.py knows its Spandaus by the material that
+# finishes.py --guns moves them off, and would set a second pair over the first; and it removes the model's own
+# gun's material, which acsurfaces.py would otherwise write values for on the first run alone.
+if ! grep -q "^usemtl aircraft/$NAME/gunsteel$" "$Q/target/aces/models/aircraft/$NAME/$NAME.obj"; then
+	"$PYTHON" -I "$Q/scripts/aces/acborrow.py" $NAME
+	"$PYTHON" -I "$HERE/$NAME/finishes.py" --guns
+fi
 "$PYTHON" -I "$Q/scripts/aces/acsurfaces.py" build "$SURFACES"
 "$PYTHON" -I "$Q/scripts/aces/acdetail.py" classes "$DETAIL"
 "$PYTHON" -I "$Q/scripts/aces/acdetail.py" build "$DETAIL"
 # acsurfaces.py sets each layered material's roughness only once acdetail.py has named its normal map
 "$PYTHON" -I "$Q/scripts/aces/acsurfaces.py" mats "$SURFACES"
-# the dials on the instrument board and the Spandaus, others'
-"$PYTHON" -I "$Q/scripts/aces/acborrow.py" $NAME
-# the Spandaus' bodies in gun steel that takes the light
-"$PYTHON" -I "$HERE/$NAME/finishes.py" --guns
 # the ambient occlusion of what ships, last: whatever writes an OBJ again drops it
 "$PYTHON" -I "$Q/scripts/aces/acocclusion.py" $NAME
