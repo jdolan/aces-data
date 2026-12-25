@@ -1,50 +1,47 @@
 {
  "albatros_ciii_f": {
   "c1359": {
-   "gloss_median": 216.4,
-   "spec_mean": 0.263
+   "gloss_median": 256.0,
+   "spec_mean": 0.292
   },
   "classes": {
-   "lacquer": 0.2797,
-   "linen": 0.0235,
+   "lacquer": 0.2753,
+   "linen": 0.0223,
    "paint": 0.0125,
-   "rubber": 0.0114,
    "steel": 0.0043,
-   "wood": 0.102
+   "wood": 0.0847
   },
   "default": {
-   "gloss_median": 216.4,
-   "spec_mean": 0.263
+   "gloss_median": 256.0,
+   "spec_mean": 0.292
   },
   "specularity": 3.25
  },
  "albatros_ciii_w": {
   "c1359": {
-   "gloss_median": 13.6,
-   "spec_mean": 0.095
+   "gloss_median": 13.7,
+   "spec_mean": 0.096
   },
   "classes": {
-   "linen": 0.5356
+   "linen": 0.5359
   },
   "default": {
-   "gloss_median": 13.6,
-   "spec_mean": 0.095
+   "gloss_median": 13.7,
+   "spec_mean": 0.096
   },
   "specularity": 1.25
  },
  "mercedes160": {
   "classes": {
-   "aluminium": 0.0733,
-   "exhaust": 0.0048,
-   "lacquer": 0.0336,
-   "linen": 0.0102,
-   "paint": 0.1074
+   "aluminium": 0.0243,
+   "linen": 0.0044,
+   "paint": 0.1044
   },
   "default": {
-   "gloss_median": 89.8,
-   "spec_mean": 0.341
+   "gloss_median": 68.3,
+   "spec_mean": 0.298
   },
-  "specularity": 3.25
+  "specularity": 2.75
  },
  "parabellum": {
   "classes": {
@@ -69,12 +66,12 @@
  },
  "wood2": {
   "classes": {
-   "linen": 0.7112,
+   "linen": 0.7232,
    "steel": 0.0407,
-   "wood": 0.2482
+   "wood": 0.2362
   },
   "default": {
-   "gloss_median": 15.3,
+   "gloss_median": 15.2,
    "spec_mean": 0.118
   },
   "specularity": 2.75

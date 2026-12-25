@@ -152,9 +152,9 @@ def greygreen():
     no relief."""
     size = 256
     broad, soft = noise((size, size), 30, 1916), noise((size, size), 3.0, 1917)
-    tone = 1 + 0.05 * broad + 0.012 * soft
+    tone = 1 + 0.02 * broad + 0.008 * soft
     write_material(FOLDER, M, 'greygreen', np.array(GREYGREEN) * tone[..., None], np.zeros((size, size)),
-                   np.dstack((96 * (1 + 0.06 * broad),) * 3), 150, FINISH['greygreen'])
+                   np.dstack((96 * (1 + 0.02 * broad),) * 3), 150, FINISH['greygreen'])
 
 
 def manifold():
@@ -172,7 +172,7 @@ def varnish():
     path = os.path.join(FOLDER, 'propeller.jpg')
     a = np.asarray(Image.open(path).convert('RGB'), float)
     wood = (a[..., 0] > 1.25 * a[..., 2])[..., None]
-    Image.fromarray(np.clip(np.where(wood, a * (2.6, 2.3, 1.9), a), 0, 255).astype(np.uint8)).save(path, quality=92)
+    Image.fromarray(np.clip(np.where(wood, a * (2.1, 2.0, 1.8), a), 0, 255).astype(np.uint8)).save(path, quality=92)
 
 
 # ---- moving the faces
