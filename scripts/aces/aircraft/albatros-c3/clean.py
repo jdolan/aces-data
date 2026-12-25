@@ -37,10 +37,12 @@ LETTER = 150                    # and one of this many, with a stroke three texe
 TAIL = 1750                     # the fin and rudder, which carry the serial, lie below this row of the wings' sheet
 # what is not linen on the wings' sheet: the radiator's tank strips and the old airscrew's wood
 OTHER = (0, 1340, 830, 1860)
-AMBER = (172.0, 120.0, 60.0)    # varnished birch plywood, as the D.Va's fuselage skin is (162, 105, 46), a little lighter
-GRAIN = 0.7                     # how much of the plywood's fine figure is left
+AMBER = (178.0, 134.0, 80.0)    # varnished birch plywood, between the D.Va's skin (162, 105, 46) and the B.II's paler one
+GRAIN = 1.4                     # the plywood's fine figure, drawn a little stronger than the source's
 LINES = 0.5                     # and of its panel lines' darkness
-STAIN = 0.2                     # and of its broad tone, panel to panel
+STAIN = 0.3                     # and of its broad tone, panel to panel
+FIELD = (226.0, 224.0, 214.0)   # a cross's white field
+PALE = (470, 585)               # the columns beside the pilot's rim where the source smears a pale patch
 RIM = (560, 860, 1080, 1100)     # the cockpits' rims on the fuselage's sheet, which are no smear
 BROAD = 45.0                    # texels: a stain or a scorch mark is broader than the grain
 
@@ -142,6 +144,16 @@ def linen(name):
                 shape = shapes[where] == i
                 if shape.sum() >= 10 and beside[where].all() and where[0].stop - where[0].start < 90:
                     ink[where] = np.maximum(ink[where], edge(shape) * shape)
+            # and the paler small ones, the year after the stroke
+            solid = ndimage.binary_opening(inside & ~ndimage.binary_dilation(crosses, iterations=4) & beside &
+                                           (ink < 0.5) & (l < 0.86 * tone), iterations=1)
+            solid[:max(TAIL - box[0].start, 0)] = False
+            shapes, n = ndimage.label(solid)
+            boxes = ndimage.find_objects(shapes)
+            for i, where in enumerate(boxes, 1):
+                shape = shapes[where] == i
+                if shape.sum() >= 10 and beside[where].all() and where[0].stop - where[0].start < 90:
+                    ink[where] = np.maximum(ink[where], edge(shape) * shape)
         letters = ink > 0.5
         white = m & (l > 1.18 * tone) & (np.ptp(c, axis=2) < 30)
         white = ndimage.binary_opening(white, iterations=3)
@@ -205,27 +217,54 @@ def plywood(name):
     k = ndimage.gaussian_filter(field.astype(float), 0.8)[..., None] * field[..., None]
     out = a * (1 - k) + painted * k
     # the nose's painted metal: grey-green and mid-toned, ahead of the wood on each chart; even
-    metal = part & ~field & (sat < 0.22) & (lum > 85) & (lum < 175) & (g >= b)
+    metal = part & ~field & (sat < 0.22) & (lum > 85) & (lum < 175) & (g >= b) & (r >= b)
     metal = ndimage.binary_opening(metal, iterations=3)
     labels, count = ndimage.label(metal)
     sizes = ndimage.sum(metal, labels, range(1, count + 1))
     metal = np.isin(labels, 1 + np.flatnonzero(sizes >= 6000))
+    # with the dark mottle and the shading painted within it
+    metal = ndimage.binary_closing(metal, iterations=8) & part & ~field & (sat < 0.3) & (lum > 60) & (lum < 190) & (g >= b) & (r >= b)
     if metal.any():
         colour = np.median(a[metal], axis=0)
         near = blurred(lum, metal, 5.0)
         figure = np.clip(np.where(metal, lum / np.maximum(near, 1), 1.0), 0.8, 1.15)
         painted = colour[None, None] * (1 + 0.5 * (figure - 1))[..., None]
+        painted = np.where((lum < 0.85 * np.median(lum[metal]))[..., None] & ~ndimage.binary_opening(lum < 0.85 * np.median(lum[metal]), iterations=3)[..., None], painted, colour[None, None] * np.ones_like(a))
         k = ndimage.gaussian_filter(metal.astype(float), 0.8)[..., None] * metal[..., None]
         out = out * (1 - k) + painted * k
+    # the pale smear beside the pilot's rim
+    y0, y1, x0, x1 = RIM[1], RIM[3], PALE[0], PALE[1]
+    pale = (sat[y0:y1, x0:x1] < 0.2) & (lum[y0:y1, x0:x1] > 135) & part[y0:y1, x0:x1]
+    k = ndimage.gaussian_filter(pale.astype(float), 1.5)[..., None]
+    out[y0:y1, x0:x1] = out[y0:y1, x0:x1] * (1 - k) + np.array(AMBER) * k
+    # each cross on its white field: the field a clean rectangle, the cross the mean of its own reflections
+    white = ndimage.binary_opening(part & (lum > 160) & (sat < 0.24), iterations=3)
+    labels, count = ndimage.label(ndimage.binary_closing(white, iterations=4))
+    fields = 0
+    for i, where in enumerate(ndimage.find_objects(labels), 1):
+        high, wide = where[0].stop - where[0].start, where[1].stop - where[1].start
+        if (labels[where] == i).sum() < 5000 or not 0.8 < wide / high < 1.25:
+            continue
+        half = min(high, wide) // 2
+        y, x = (where[0].start + where[0].stop) // 2, (where[1].start + where[1].stop) // 2
+        square = np.clip((150 - lum[y - half:y + half, x - half:x + half]) / 60, 0, 1)
+        mean = sum(f(g) for g in (square, square.T) for f in (lambda q: q, np.flipud, np.fliplr,
+                                                             lambda q: q[::-1, ::-1])) / 8
+        cross = ndimage.binary_fill_holes(mean > 0.5)
+        if not 0.2 < cross.mean() < 0.6:
+            continue
+        k = edge(cross)[..., None]
+        out[y - half:y + half, x - half:x + half] = np.array(FIELD) * (1 - k) + np.array(INK) * k
+        fields += 1
     Image.fromarray(np.clip(out, 0, 255).round().astype(np.uint8)).save(os.path.join(UP, name + '-clean.png'))
-    return int(wood.sum()), int(metal.sum())
+    return int(wood.sum()), int(metal.sum()), fields
 
 
 def main():
     for name in ('albatros_ciii_w', 'ciii1359-16W'):
         print('%s: linen %s' % (name, linen(name).round().astype(int).tolist()))
     for name in ('albatros_ciii_F', 'ciii1359-16F'):
-        print('%s: %d texels of plywood, %d of painted metal' % ((name,) + plywood(name)))
+        print('%s: %d texels of plywood, %d of painted metal, %d crosses on white fields' % ((name,) + plywood(name)))
 
 
 if __name__ == '__main__':
