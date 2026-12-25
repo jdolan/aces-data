@@ -205,7 +205,7 @@ def radiator():
     broad, streak = noise((h, w), 40, 1951), noise((h, w), (40, 3), 1952)
     soft = noise((h, w), 5, 1953)
     # the shell in cream paint, as the survivor's is (Ottawa, AEG_GIV_CASM_2012_4.jpg); it was a pale grey green
-    colour = np.array((62.0, 57.0, 44.0)) * (1 + 0.09 * broad + 0.05 * streak + 0.015 * soft)[..., None]
+    colour = np.array((104.0, 97.0, 78.0)) * (1 + 0.09 * broad + 0.05 * streak + 0.015 * soft)[..., None]
     shine = 58 * (1 + 0.1 * broad + 0.06 * streak)
     height = np.full((h, w), 4.0)
     rain = np.clip(0.5 * streak + 0.4 * broad, 0, 1) * np.clip((v - 0.1) * 1.5, 0, 1)
