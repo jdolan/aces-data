@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Tones the Airco D.H.2's cockpit wood down. The source's nacelle walls, floor and seat are one bright orange board,
+Tones the Airco D.H.2's cockpit wood down. The source's nacelle walls, floor, seat and shelf are one bright orange board,
 which the viewer showed as orange planks. Varnished spruce and ash in the replicas' cockpits are a duller honey brown:
 the same pictures with just over half their colour and three quarters of their light, written beside the skin in
 `$ACES_SOURCES/dh2/up/`, which surfaces/airco-dh2.py names as these skins' diffuse.
@@ -16,7 +16,8 @@ from PIL import Image
 S = os.environ.get('ACES_SOURCES', os.path.expanduser('~/Coding/aces-sources'))
 MODELS = os.path.join(S, 'dh2/dl/x/Airco-DH2/Models')
 UP = os.path.join(S, 'dh2/up')
-BOARDS = (('Interior/interior.png', 'interior.png'), ('Interior/Seat/seat.png', 'seat.png'))
+BOARDS = (('Interior/interior.png', 'interior.png'), ('Interior/Seat/seat.png', 'seat.png'),
+          ('Interior/Panel/panel.png', 'panel.png'))      # the shelf under the gun, seen through the bulkhead's notch
 COLOUR, LIGHT = 0.55, 0.72
 
 
