@@ -42,10 +42,11 @@ PROUD = 0.006                       # how far a dial's face stands aft of it
 # their size as a part of the G.3's own (13 cm across) and their places across it (toward the left wing), left
 # to right as the pilot sees them; and the eye, if it moves.
 AIRCRAFT = {
-    'caudron-g3': dict(x=1.47, foot=0.412, stations=(1.40, 1.44, 1.455), panel=(0.19, 0.855, 0.04),
-                       row=0.795, size=0.7, dials=(('alt', 0.125), ('tach', 0.0), ('asi', -0.125)),
-                       eye='0.86 0 0.86'),
-    'caudron-g4': dict(x=1.72, foot=0.43, stations=(1.72,), row=0.56, size=0.8,
+    # The G.3's board hangs from the deck midway under the arch, above the pilot's knees, where his eye sees it
+    # under the arch's aft lip; the G.4's wall stops above his knees too, its dials in its upper half.
+    'caudron-g3': dict(x=1.25, foot=0.50, stations=(1.25,), row=0.60, size=0.55,
+                       dials=(('alt', 0.10), ('tach', 0.0), ('asi', -0.10)), eye='0.86 0 0.86'),
+    'caudron-g4': dict(x=1.72, foot=0.50, stations=(1.72,), row=0.61, size=0.7,
                        dials=(('alt', 0.15), ('tach', 0.0), ('asi', -0.15))),
 }
 

@@ -19,6 +19,14 @@ The bracing wires go onto the shared blued steel (materials.py's gunsteel): they
 orange wood, as the struts did, and glinted brown along their length. A wire is a piece of the skin whose
 faces are all under 8 mm across.
 
+The propellers' blades (the source's helice) go onto `aircraft/<name>/propeller`, laminated wood drawn here: they
+wore a few texels of the skin, a pink blur. A blade is mapped by where it is: along its length, and through the
+airscrew's depth, so that the 2 cm plies it is carved from show as contours across its faces, and its grain runs
+from tip to tip. Its colour is the honey of the propellers of the Musée de l'Air's G.4, C1720, in the photograph
+that Jay sent. That machine's blades run straight through a small steel plate: the source's eye-shaped block
+about the hub (bol) is not there, so its wooden faces are dropped, and the faces that its picture paints as
+the plate go onto the shared blued steel, as C1720's dark plate is (the bright steel tile speckles on so small a part).
+
 Run with Python's -I; needs numpy, scipy and Pillow, and the sources (ACES_SOURCES). Run it again and nothing moves.
 """
 import collections, glob, os, sys
@@ -28,11 +36,12 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 SCRIPTS = os.path.dirname(os.path.dirname(HERE))
 sys.path[:0] = [SCRIPTS, os.path.join(SCRIPTS, 'surfaces')]
 import acsurfaces, materials, rewood
+from PIL import Image
 from acmaps import noise, write_material
 from acleather import MARK
 
-# the source parts that are the cowls. The propellers' bosses (bol) are metal by the recipe's rules, but are
-# painted as laminated wood under a steel plate, and keep the skin.
+# the source parts that are the cowls
+PAINTED = {'caudron-g4': (176.0, 160.0, 124.0)}
 PARTS = {'caudron-g3': ('capot', 'trous'), 'caudron-g4': ('caches', 'caches2', 'trous')}
 
 
@@ -63,6 +72,22 @@ def part_of(at, uv):
 
 
 TILE = 0.5          # metres that the cowl's picture covers, each way
+BLADE = (1.0, 0.16) # metres that the propeller's picture covers: along the blade, and through eight plies
+PLY = 0.02
+
+
+def laminate(folder, name):
+    """The propeller's material: varnished plies of walnut, darker and lighter by turns, a glue line between."""
+    shape = (256, 1024)
+    grain, fine, broad = noise(shape, (1.5, 90), 1921), noise(shape, (0.8, 30), 1922), noise(shape, (20, 200), 1923)
+    depth = (np.arange(shape[0]) + 0.5)[:, None] / shape[0] * BLADE[1] / PLY     # in plies
+    ply, within = np.floor(depth).astype(int), depth % 1
+    glue = np.clip(1 - np.minimum(within, 1 - within) / 0.06, 0, 1)             # a line at each joint
+    tone = (1 + 0.05 * np.where(ply % 2, 1, -1)) * (1 + 0.10 * grain + 0.05 * fine + 0.04 * broad) * (1 - 0.25 * glue)
+    colour = np.array((178.0, 108.0, 46.0))[None, None] * np.broadcast_to(tone, shape)[..., None]
+    height = np.broadcast_to(0.25 * grain + 0.1 * fine - 0.3 * glue, shape)
+    shine = np.dstack((np.broadcast_to(150 * (1 + 0.05 * grain), shape),) * 3)
+    write_material(folder, 'aircraft/%s/' % name, 'propeller', colour, height, shine, 170, (1.0, 1.5, 2.0))
 
 
 def sheet(folder, name):
@@ -71,6 +96,13 @@ def sheet(folder, name):
     shape = (256, 256)
     broad, cloud, streak = noise(shape, 24, 1915), noise(shape, 9, 1916), noise(shape, (3, 40), 1917)
     tone = 1 + 0.03 * broad + 0.015 * cloud + 0.012 * streak
+    if name in PAINTED:
+        # the G.4's nacelles are painted cream, as C1720's are in the Musée de l'Air (the photograph that Jay sent)
+        colour = np.array(PAINTED[name])[None, None] * tone[..., None]
+        shine = np.dstack((70 * (1 + 0.04 * broad),) * 3)
+        write_material(folder, 'aircraft/%s/' % name, 'cowl', colour, 0.0 * cloud, shine, 150 + 4 * broad,
+                       (0.5, 1.25, 1.5))
+        return
     colour = np.array((91.0, 95.0, 98.0))[None, None] * tone[..., None]
     shine = np.dstack((140 * (1 + 0.04 * broad + 0.02 * streak),) * 3)
     write_material(folder, 'aircraft/%s/' % name, 'cowl', colour, 0.0 * cloud, shine,
@@ -107,34 +139,62 @@ def main():
     folder = os.path.join(SCRIPTS, '..', '..', 'target', 'aces', 'models', 'aircraft', name)
     skin, metal = 'aircraft/%s/texture' % name, 'aircraft/%s/cowl' % name
     sheet(folder, name)
+    laminate(folder, name)
     at = parts_at(name)
-    total = wired = 0
+    clean = np.asarray(Image.open(os.path.join(SCRIPTS, '..', '..', 'src', 'aces', 'aircraft', name, 'texture.jpg'))
+                       .convert('RGB')).astype(float)
+
+    def grey(uv):
+        """Whether the clean skin paints a face as the hub's plate: grey, where the block's wood is orange."""
+        u, w = np.mean(uv, axis=0)
+        r, g, b = clean[int((1 - w % 1) * clean.shape[0]) % clean.shape[0], int((u % 1) * clean.shape[1]) % clean.shape[1]]
+        return max(r, g, b) - min(r, g, b) < 40
+    total = wired = bladed = 0
     for path in sorted(glob.glob(os.path.join(folder, '*.obj'))):
         lines = open(path).read().split('\n')
         v = np.array([[float(a) for a in l.split()[1:4]] for l in lines if l.startswith('v ')])
         vt = [[float(a) for a in l.split()[1:3]] for l in lines if l.startswith('vt ')]
-        kept, found, rest, material = [], [], [], None
+        kept, found, rest, blade, plate, material = [], [], [], [], [], None
+        hub = 'hub' in os.path.basename(path)
         for line in lines:
             if line.startswith('usemtl '):
                 material = line.split()[1]
             if line.startswith('f ') and material == skin:
                 corners = [c.split('/') for c in line.split()[1:]]
-                if part_of(at, [vt[int(c[1]) - 1] for c in corners]) in PARTS[name]:
+                part = part_of(at, [vt[int(c[1]) - 1] for c in corners])
+                if part in PARTS[name]:
                     found.append(corners)
+                elif part and part.startswith('helice'):
+                    blade.append(corners)
+                elif (part and part.startswith('bol')) or (hub and part is None):
+                    if grey([vt[int(c[1]) - 1] for c in corners]):
+                        plate.append(corners)
                 else:
                     rest.append((len(kept), corners))
                     kept.append(line)
                 continue
             kept.append(line)
         wire = wires([corners for _, corners in rest], v) if rest else set()
-        if not found and not wire:
+        if not found and not wire and not blade and not plate:
             continue
-        mapped, moved, steel = [], [], []
+        mapped, moved, steel, wood = [], [], [], []
+        for corners in blade:
+            for c in corners:
+                x, up = v[int(c[0]) - 1][:2]
+                mapped.append('vt %.5f %.5f' % (up / BLADE[0], x / BLADE[1]))
+                c[1] = str(len(vt) + len(mapped))
+            wood.append('f ' + ' '.join('/'.join(c) for c in corners))
         for corners in found:
             for c, uv in zip(corners, flat(v[[int(c[0]) - 1 for c in corners]])):
                 mapped.append('vt %.5f %.5f' % uv)
                 c[1] = str(len(vt) + len(mapped))
             moved.append('f ' + ' '.join('/'.join(c) for c in corners))
+        bright = []
+        for corners in plate:
+            for c, uv in zip(corners, flat(v[[int(c[0]) - 1 for c in corners]], materials.FINISH['gunsteel'][1])):
+                mapped.append('vt %.5f %.5f' % uv)
+                c[1] = str(len(vt) + len(mapped))
+            bright.append('f ' + ' '.join('/'.join(c) for c in corners))
         gone = set()
         for i in sorted(wire):
             at_line, corners = rest[i]
@@ -151,11 +211,14 @@ def main():
         while end and not kept[end - 1]:
             end -= 1
         kept[end:end] = (mapped + (['usemtl ' + metal] + moved if moved else [])
-                         + (['usemtl ' + STEEL] + steel if steel else []))
+                         + (['usemtl ' + STEEL] + steel if steel else [])
+                         + (['usemtl aircraft/%s/propeller' % name] + wood if wood else [])
+                         + (['usemtl ' + STEEL] + bright if bright else []))
         open(path, 'w').write('\n'.join(kept).rstrip('\n') + '\n')
         total += len(moved)
         wired += len(steel)
-    print('%s: %d faces to %s, %d to %s' % (name, total, metal, wired, STEEL))
+        bladed += len(wood)
+    print('%s: %d faces to %s, %d to %s, %d to the propeller' % (name, total, metal, wired, STEEL, bladed))
 
 
 if __name__ == '__main__':

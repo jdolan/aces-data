@@ -81,8 +81,8 @@
     "fabric": {
      "spec_mean": 0.18,
      "texels": 442725,
-     "tilt_mean": 2.96,
-     "tilt_p95": 6.07
+     "tilt_mean": 0.76,
+     "tilt_p95": 1.56
     },
     "metal": {
      "spec_mean": 0.547,
@@ -99,8 +99,8 @@
     "ribbed": {
      "spec_mean": 0.18,
      "texels": 1553066,
-     "tilt_mean": 5.11,
-     "tilt_p95": 14.27
+     "tilt_mean": 4.13,
+     "tilt_p95": 13.87
     },
     "strut": {
      "spec_mean": 0.3,

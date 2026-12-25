@@ -1,52 +1,101 @@
-"""The Albatros D.Va's liveries: see aclivery.py. The default is Kissenberth's: a black fuselage and tail with the
-edelweiss on both sides, the Eisernes Kreuz forward of the tail and on the rudder, and D.2263 on the rudder."""
+"""The Albatros D.Va's liveries: see aclivery.py. The default is a plain machine as the factory sent it: a varnished
+plywood fuselage, fin and tailplane, a clear-doped rudder and elevator, grey-green metal, and the Eisernes Kreuz on
+the fuselage and the rudder. Its clean skin is the bare airframe (aircraft/albatros-d5/plywood.py), with no marking
+on it, and every livery is painted whole over that, so that none shows another's through its paint.
+
+The package's own skin is Kissenberth's: black, with the edelweiss. It is a livery here, painted whole from the
+package's own skin. The others are painted from the bare airframe, and their crosses drawn on the model."""
 import os
 import numpy as np
 from PIL import Image
 
 AIRCRAFT = 'albatros-d5'
-HERE = os.path.dirname(os.path.abspath(__file__))
-SHIPPED = os.path.join(HERE, '..', '..', '..', 'target', 'aces', 'models', 'aircraft', AIRCRAFT)
+UP = os.path.expanduser(os.path.join(os.environ.get('ACES_SOURCES', '~/Coding/aces-sources'), 'albatros-d5a/up'))
+PLAIN = os.path.join(UP, 'Albatros_DVa_fuselage_plain_remacri-4x.png')
+KISSENBERTH = os.path.join(UP, 'Albatros_DVa_fuselage_remacri-4x.png')
 NARROW = '/System/Library/Fonts/Supplemental/Arial Narrow Bold.ttf'
 
-# The default's edelweiss (texels of fuselage.jpg: the upper panel's, then the lower's), its crosses, with their white
-# borders (fuselage, then the rudder's two), and the serial's two places on the rudder.
-EDELWEISS = [(1070, 10, 1450, 270), (1050, 320, 1425, 585)]
-# Each cross is kept as its two arms, so that the petal tips beside the fuselage's corners are not.
-CROSSES = [(1414, 121, 1596, 201), (1458, 76, 1538, 256), (890, 433, 1090, 513), (950, 380, 1030, 566),
-           (750, 1190, 1050, 1315), (840, 1110, 960, 1395), (1550, 1195, 1840, 1315), (1635, 1110, 1755, 1400)]
+# Texels of fuselage.jpg, at 2048 px: where the plain skin's crosses are (the fuselage's two, then the rudder's two),
+# and the serial's two places on the rudder.
+PLAIN_CROSSES = [(1404, 68, 1584, 256), (892, 388, 1076, 584), (756, 1120, 1032, 1400), (1564, 1120, 1844, 1400)]
+STENCIL = (1030, 150, 1152, 222)
 SERIALS = [(1040, 1240, 1260, 1350), (1335, 1240, 1555, 1350)]
-FIELD = (22, 19, 14)
+WHITE = (236, 234, 226)
+BLACK = (34, 32, 30)
+PLYWOOD = r'^fuselage, tailplane and fins$'
+FABRIC = r'^elevator and rudder$'
 
 
 def boxes(rects):
-    return lambda X, Y: np.any([(X >= x0) & (X < x1) & (Y >= y0) & (Y < y1) for x0, y0, x1, y1 in rects], axis=0)
-
-
-def repaint(rects=(), keep=CROSSES, apart=()):
-    """The texels of `rects` (the whole skin if none) other than those of the crosses' bright parts (their white
-    borders and grey) within `keep`, and other than the boxes `apart`: what a livery repaints."""
+    """The texels of the rectangles, which are given at 2048 px, on a skin of any size."""
     def f(X, Y):
-        rgb = np.asarray(Image.open(os.path.join(SHIPPED, 'fuselage.jpg')).convert('RGB'), np.float32) / 255
-        lum = rgb @ np.array([0.2126, 0.7152, 0.0722], np.float32)
-        m = boxes(rects)(X, Y) if rects else np.ones(X.shape, bool)
-        m &= ~(boxes(keep)(X, Y) & (lum > 0.1))
-        if apart:
-            m &= ~boxes(apart)(X, Y)
-        return m
+        k = 2048 / X.shape[1]
+        return np.any([(X * k >= x0) & (X * k < x1) & (Y * k >= y0) & (Y * k < y1) for x0, y0, x1, y1 in rects],
+                      axis=0)
     return f
 
 
+def cross(rect, border):
+    """An Eisernes Kreuz drawn on the model where the plain skin has one, within `rect` (texels at 2048 px), as seen
+    from the side: as large as the skin's, its arms flared, with a white border `border` metres wide. It is drawn
+    from each texel's place, so its edges are as sharp as the skin's texels, whatever the source's were."""
+    def draw(P, N):
+        h, w = P['x'].shape
+        k = 2048 / w
+        Y, X = np.mgrid[0:h, 0:w]
+        x0, y0, x1, y1 = rect
+        near = (X * k >= x0 - 40) & (X * k < x1 + 40) & (Y * k >= y0 - 40) & (Y * k < y1 + 40)
+        img = Image.open(PLAIN).convert('L').resize((w, h), Image.LANCZOS)
+        dark = (X * k >= x0) & (X * k < x1) & (Y * k >= y0) & (Y * k < y1) & (np.asarray(img) < 90) & \
+            np.isfinite(P['x']) & ((P['x'] != 0) | (P['y'] != 0))
+        # by percentiles: a few of the dark texels are a seam's or a shadow's, far from the cross
+        (xa, xb), (ya, yb) = np.percentile(P['x'][dark], [1, 99]), np.percentile(P['y'][dark], [1, 99])
+        cx, cy, R = (xa + xb) / 2, (ya + yb) / 2, 0.95 * (xb - xa + yb - ya) / 4      # its border within the panel
+        side = np.sign(np.nanmean(N['z'][dark]))
+        u, v = np.abs(P['x'] - cx), np.abs(P['y'] - cy)
+
+        def arm(a, b):
+            half = R * (0.15 + 0.33 * np.clip(a / R, 0, 1) ** 1.7)
+            return np.minimum(R - a, half - b)
+        d = np.nan_to_num(np.maximum(arm(u, v), arm(v, u)), nan=-1.0)
+        inner = np.clip(0.5 + d / 0.004, 0, 1)
+        outer = np.clip(0.5 + (d + border) / 0.004, 0, 1) if border else inner
+        colour = (np.array(WHITE, np.float32) * (1 - inner[..., None]) + np.array(BLACK, np.float32) * inner[..., None]) / 255
+        return colour, (outer * (near & (np.sign(N['z']) == side))).astype(np.float32)
+    return draw
+
+
+def crosses(border, rudder_border=None):
+    """The four crosses as steps: the fuselage's with `border`, the rudder's with `rudder_border` (the same if None)."""
+    rb = border if rudder_border is None else rudder_border
+    return [dict(op='draw', draw=cross(r, b)) for r, b in zip(PLAIN_CROSSES, (border, border, rb, rb))]
+
+
+def painted(colour):
+    """The whole airframe in one paint: the plywood and the metal keep a little of their light and dark, the seams
+    of their panels; the linen of the rudder and elevator is plain."""
+    return [dict(op='fill', to=colour, contrast=0.3, parts=PLYWOOD),
+            dict(op='fill', to=colour, contrast=0, parts=FABRIC),
+            dict(op='fill', to=colour, contrast=0.3, not_parts=PLYWOOD + '|' + FABRIC)]
+
+
+# The plain machine: the weight table stencilled on its right side, a white-bordered cross on the plywood, and a plain one on the rudder's clear dope.
+DEFAULT = {'fuselage': [dict(op='image', image=PLAIN, texels=boxes([STENCIL]))] + crosses(0.035, 0)}
+
 ABOUT, LIVERIES = {}, {}
+
+# <<kissenberth>>
+ABOUT['kissenberth'] = ("Otto Kissenberth's black Albatros D.Va D.2263/17 of Jasta 23b, 1918: a black fuselage and tail "
+                        "with the edelweiss on both sides, and D.2263 on the rudder.")
+LIVERIES['kissenberth'] = {'fuselage': [dict(op='image', image=KISSENBERTH)]}
+# <</kissenberth>>
 
 # <<richthofen>>
 RED = (168, 30, 28)
 ABOUT['richthofen'] = ("Manfred von Richthofen's Albatros D.V 1177/17 of Jasta 11, 1917: red fuselage, tail, spinner and "
-                       "undercarriage, the crosses kept, and D.1177/17 on the rudder; the wings are the default's.")
+                       "undercarriage, white-bordered crosses, and D.1177/17 on the rudder; the wings are the default's.")
 LIVERIES['richthofen'] = {
-    'fuselage': [
-        dict(op='fill', to=RED, contrast=0.4, texels=repaint(apart=EDELWEISS)),
-        dict(op='fill', to=RED, contrast=0, texels=repaint(EDELWEISS)),
+    'fuselage': painted(RED) + crosses(0.045) + [
         dict(op='text', rect=SERIALS[0], text='D.1177/17', font=NARROW, colour=(24, 18, 18), fill=0.9),
         dict(op='text', rect=SERIALS[1], text='D.1177/17', font=NARROW, colour=(24, 18, 18), fill=0.9),
     ],
@@ -54,7 +103,7 @@ LIVERIES['richthofen'] = {
 # <</richthofen>>
 
 # <<schleich>>
-WHITE = (236, 234, 226)
+FIELD = (22, 19, 14)
 
 
 def band(P, N):
@@ -64,14 +113,9 @@ def band(P, N):
     return np.broadcast_to(np.array(WHITE, np.float32) / 255, P['x'].shape + (3,)), c
 
 
-ABOUT['schleich'] = ("Eduard Ritter von Schleich's black Albatros D.Va, 'the Black Knight', Jasta 21 and 32b: the black "
-                     "fuselage with a white band behind the cockpit, the edelweiss and the serial painted out.")
+ABOUT['schleich'] = ("Eduard Ritter von Schleich's black Albatros D.Va, 'the Black Knight', Jasta 21 and 32b: a black "
+                     "fuselage and tail with a white band behind the cockpit and white-bordered crosses.")
 LIVERIES['schleich'] = {
-    'fuselage': [
-        dict(op='fill', to=FIELD, contrast=0, texels=repaint(EDELWEISS)),
-        dict(op='text', rect=SERIALS[0], text=' ', font=NARROW),
-        dict(op='text', rect=SERIALS[1], text=' ', font=NARROW),
-        dict(op='draw', draw=band, parts=r'^fuselage and fins$'),
-    ],
+    'fuselage': painted(FIELD) + crosses(0.045) + [dict(op='draw', draw=band, parts=PLYWOOD)],
 }
 # <</schleich>>

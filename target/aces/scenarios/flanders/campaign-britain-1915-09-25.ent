@@ -35,7 +35,7 @@ Shoot one down, and land."
 	"clouds" "0.5"
 	"cloud_base" "1100"
 	"cloud_top" "1700"
-	"cloud_seed" "19150925"
+	"cloud_seed" "925"
 }
 {
 	"intensity" "1.0"

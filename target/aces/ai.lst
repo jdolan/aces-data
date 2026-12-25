@@ -440,6 +440,19 @@
 	awareness 0.55
 }
 {
+	name Rhys-Davids
+	skin pilot/default
+	aircraft raf-se5a/default
+	team "Entente"
+	guid 481a9c81-8102-41c5-a8e9-96e90bdc4b39
+	helmet 3a2a1a
+	shirt 7a6a4a
+	pants 8a7a4a
+	skill 0.80
+	aggression 0.80
+	awareness 0.70
+}
+{
 	name Immelmann
 	skin pilot/default
 	aircraft fokker-e3/default

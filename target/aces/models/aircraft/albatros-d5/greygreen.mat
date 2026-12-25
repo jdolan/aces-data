@@ -1,0 +1,8 @@
+{
+	diffusemap aircraft/albatros-d5/greygreen
+	roughness 1
+	hardness 1.5
+	specularity 3
+	normalmap aircraft/albatros-d5/greygreen_norm
+	specularmap aircraft/albatros-d5/greygreen_spec
+}

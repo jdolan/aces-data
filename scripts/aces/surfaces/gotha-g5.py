@@ -31,6 +31,8 @@ DROPS = [r'^GV/(propdisc|propblur)[GD]$', r'/HDR[^/]*$']
 SKINS = {
     'texture': dict(
         source=REPAINT, texture='texture.png', material='aircraft/gotha-g5/texture', diffuse=REPAINT,
+        # struts.py, metals.py, deck.py and edges.py moved faces off the source's texels: the model uses fewer.
+        rewooded=True,
         rules=[
             (r'/(ailes[HB2]|aileron[DG][BH]|profondeur|direction)$', 'ribbed'),
             (r'/(fuselage|bosse)$', 'fabric'),
@@ -50,9 +52,8 @@ SKINS = {
                   spacing=0.35, offset=0.0),
             ridge(ROUGHNESS, SOFT, name='tailplane and elevator', objects=r'/(ailes2|profondeur)$', span='z',
                   mirror=True, spacing=0.25, offset=0.0),
-            # The rudder stands upright in the sun, which rakes across its ridges: at the wings' strength it
-            # read as corrugated iron beside the plain fin. A fifth of theirs.
-            ridge(ROUGHNESS, SOFT * 0.2, name='rudder', objects=r'/direction$', span='y', spacing=0.25, offset=0.0),
+            # The rudder has none: it stands upright in the sun, which rakes across any ridge, and even at a
+            # fifth of the wings' strength it showed bars beside the plain fin.
         ],
     ),
     'interior': dict(source='Interior/interior.png', material='aircraft/gotha-g5/interior',
@@ -66,6 +67,12 @@ SKINS = {
 # The rudder's and elevator's horns sample a square of the metal palette, which the struts, tank,
 # holes, bomb racks and rods share: it is steel, not the surfaces' linen.
 REGIONS = [dict(skin='texture', rect=(2184, 3622, 2408, 4026), cls='fittings')]
+# The wheels' covers are doped fabric inside the tyre: a disc of 134 texels about (260, 3845), in slabs. Plain
+# and smooth, as the Halberstadt CL.IV's and the Fokker D.VII's are in the museums' photographs: classed with the
+# painted metal, since a weave's relief on a cone's fan of faces turns about the hub and reads as a radial smear.
+REGIONS += [dict(skin='texture', cls='metal', rect=(260 - int((134 ** 2 - (abs(y + 6) + 6) ** 2) ** 0.5), 3845 + y,
+                                                     260 + int((134 ** 2 - (abs(y + 6) + 6) ** 2) ** 0.5), 3845 + y + 12))
+            for y in range(-132, 132, 12)]
 
 def moved_already(P, N):
     """No face: aircraft/gotha-g5/deck.py moved them."""
@@ -80,6 +87,12 @@ SPLITS = [
          rect=(0, 0, 2110, 240), copy=(0, 0, 2110, 240), cls='fabric'),
     dict(name='bottom', skin='texture', objects=r'/fuselage$', wearing=[], test=moved_already,
          rect=(0, 240, 1560, 420), copy=(0, 240, 1560, 420), cls='fabric'),
+    # aircraft/gotha-g5/edges.py's: the wings' leading edges, and the nacelles' fronts, backs, tops and bellies,
+    # in the top band beside the deck, and where two of the source's swatches were.
+    dict(name='leading edges', skin='texture', objects=r'/fuselage$', wearing=[], test=moved_already,
+         rect=(2116, 0, 3640, 232), copy=(2116, 0, 3640, 232), cls='fabric'),
+    dict(name='nacelle panels', skin='texture', objects=r'/fuselage$', wearing=[], test=moved_already,
+         rect=(1032, 3600, 1620, 3832), copy=(1032, 3600, 1620, 3832), cls='metal'),
 ]
 
 UNIFORM = {k: 0.6 for k in ('airtemp', 'asi', 'bank', 'compass', 'mag-switch', 'man', 'rpm', 'selector', 'yoke')}

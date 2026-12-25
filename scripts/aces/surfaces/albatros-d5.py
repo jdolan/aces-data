@@ -4,6 +4,7 @@ X-Plane's OBJ8 names no parts, so each texture's faces are split by where they l
 albatros-d5.obj's axes: x toward the nose, y up, z toward the left wing. The author's normal maps
 are not used: the wings' are a fine weave that aliases, with OpenGL's green, and the fuselage's next
 to flat (target/aces/docs/models-albatros-d5.txt)."""
+import os
 import numpy as np
 from common import CLASSES, ridge, COAMING
 
@@ -37,7 +38,8 @@ def wings(texture):
     return dict(
         source='objects/Albatros_DVa_%s.png' % texture, material='aircraft/albatros-d5/' + texture.replace(
             'left_wings', 'wings_left').replace('right_wings', 'wings_right'),
-        diffuse=UP + 'Albatros_DVa_%s_remacri-4x.png' % texture,
+        # the upscale with its painted rib tapes softened to a faint lightening (aircraft/albatros-d5/tapes.py)
+        diffuse=UP + 'Albatros_DVa_%s_tapes_remacri-4x.png' % texture,
         parts=[('radiator', radiator, 'metal'), ('struts', struts, 'strut'), ('wings', None, 'ribbed')],
         # The liveries paint the rib tapes as pale lines, 0.34 m apart: an even comb of that spacing,
         # laid on each large island.
@@ -46,13 +48,13 @@ def wings(texture):
 
 
 def tail_fabric(P, N, Q):
-    """The tailplane and elevator, flat and wide, and the rudder, aft of the fin's post: linen over
-    steel tube. The fins, above and below, are the fuselage's plywood."""
+    """The elevator, flat and wide and reaching aft of the tailplane, and the rudder, aft of the fin's post: linen
+    over steel tube. The tailplane and the fins, above and below, are the fuselage's plywood."""
     lo, hi = Q['lo'], Q['hi']
     zmax = np.maximum(abs(lo[:, 2]), abs(hi[:, 2]))
-    flat = (lo[:, 0] < -1.5) & (hi[:, 1] - lo[:, 1] < 0.1) & (zmax > 0.5)
+    elevator = (lo[:, 0] < -3.5) & (hi[:, 1] - lo[:, 1] < 0.1) & (zmax > 0.5)
     rudder = (lo[:, 0] < -3.0) & (zmax < 0.05) & (lo[:, 1] > 0.25)
-    return flat | rudder
+    return elevator | rudder
 
 
 def undercarriage(P, N, Q):
@@ -71,16 +73,28 @@ def engine(P, N, Q):
     return Q['lo'][:, 0] > 1.25
 
 
+def axle(P):
+    """How far a point of a wheel is from its axle."""
+    return np.hypot(P['x'] - 2.19993, P['y'] + 1.13727)
+
+
+def tyre(P, N):
+    """The tyres, tread and walls: what of a wheel is further than the cover's rim from its axle."""
+    return axle(P) > 0.282
+
+
 SKINS = {
     'wings_left': wings('left_wings'),
     'wings_right': wings('right_wings'),
     'fuselage': dict(
-        source='objects/Albatros_DVa_fuselage.png', material='aircraft/albatros-d5/fuselage',
-        diffuse=UP + 'Albatros_DVa_fuselage_remacri-4x.png',
+        # The plain machine's bare plywood, which plywood.py paints with no cross or letter on it, so that no
+        # livery shows another's markings through its paint, in its relief or its wear.
+        source=os.path.expanduser(UP + 'Albatros_DVa_fuselage_plywood.png'),
+        material='aircraft/albatros-d5/fuselage', diffuse=UP + 'Albatros_DVa_fuselage_plywood_remacri-4x.png',
         parts=[('spinner', lambda P, N: P['x'] > 3.4, 'metal'),
                ('undercarriage', undercarriage, 'strut'),
-               ('tailplane, elevator and rudder', tail_fabric, 'fabric'),
-               ('fuselage and fins', None, 'plywood')]),
+               ('elevator and rudder', tail_fabric, 'fabric'),
+               ('fuselage, tailplane and fins', None, 'plywood')]),
     # The cockpit's material is the parts texture's, at another roughness: its faces sample it too.
     'parts': dict(
         source='objects/Parts.png', material='aircraft/albatros-d5/parts', aliases=['aircraft/albatros-d5/cockpit'],
@@ -90,7 +104,7 @@ SKINS = {
                ('cockpit and fuselage inside', None, 'interior')]),
     'wheels': dict(
         source='objects/wheels.png', material='aircraft/albatros-d5/wheels',
-        parts=[('covers', lambda P, N: abs(N['z']) > 0.7, 'fabric'), ('tyres', None, 'tyre')]),
+        parts=[('tyres', tyre, 'tyre'), ('hubs', lambda P, N: axle(P) < 0.06, 'metal'), ('covers', None, 'fabric')]),
     'propeller': dict(source='../../prop/prop.png', material='aircraft/albatros-d5/propeller',
                       parts=[('propeller', None, 'prop')]),
 }
@@ -108,7 +122,10 @@ MATERIALS = [
     (r'parts|cockpit', dict(hardness=2.0, specularity=1.5)),
     (r'wheels', dict(hardness=2.0, specularity=1.5)),
     (r'propeller', dict(hardness=2.5, specularity=2.0)),
-    (r'ias|instruments', dict(hardness=2.0, specularity=2.0)),
-    (r'screen_glass', dict(hardness=3.0, specularity=6.0)),
+    # flat, as they ship: their normal maps are not drawn
+    (r'ias|instruments', dict(hardness=2.0, specularity=2.0, roughness=0)),
+    (r'screen_glass', dict(hardness=3.0, specularity=6.0, roughness=0)),
+    # the struts' and wheel covers' paint, which aircraft/albatros-d5/finishes.py makes
+    (r'greygreen', dict(roughness=1, hardness=1.5, specularity=3.0)),
     COAMING,
 ]
