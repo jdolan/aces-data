@@ -126,24 +126,25 @@ LAY = {
 def rods(places):
     """The faces, by index, of the fabric's sheets' round rods: the control cables, the tail's and the cabane's
     tubes and the rudder's post, which sampled whatever texel of the palette, most of them near white. A rod is a
-    piece over 25 cm long, no more than 3 cm across and as deep as it is wide (a rib's strip is flat)."""
+    piece over 25 cm long, no more than 3 cm across and at least half as deep as it is wide: the ailerons' link rods are
+    streamlined, 17 mm by 9, and a rib's strip is flat, 37 mm by 6."""
     found = []
     for part in aeg.pieces(places):
         c = np.concatenate([places[i] for i in part])
         q = c - c.mean(0)
         size = np.ptp(q @ np.linalg.svd(q, full_matrices=False)[2].T, axis=0)
-        if size[0] > 0.25 and size[1] <= 0.03 and size[2] >= 0.75 * size[1]:
+        if size[0] > 0.25 and size[1] <= 0.03 and size[2] >= 0.45 * size[1]:
             found += part
     return found
 
 
-def paint(name, rgb, shine, gloss):
+def paint(name, rgb, shine, gloss, cloud=0.05):
     """A plain paint or metal, half a metre a repeat: broad clouding and no relief at all, so that faces laid flat
     one by one show no seams."""
     size = 256
     broad = noise((size, size), 60, 1917)
-    write_material(FOLDER, M, name, np.array(rgb, float) * (1 + 0.05 * broad)[..., None], np.zeros((size, size)),
-                   np.dstack((np.clip(shine * (1 + 0.05 * broad), 0, 255),) * 3), np.full((size, size), float(gloss)),
+    write_material(FOLDER, M, name, np.array(rgb, float) * (1 + cloud * broad)[..., None], np.zeros((size, size)),
+                   np.dstack((np.clip(shine * (1 + cloud * broad), 0, 255),) * 3), np.full((size, size), float(gloss)),
                    PAINT)
 
 
@@ -295,7 +296,7 @@ def main():
     for path in paths:
         total.update(move(path))
     paint('black', (24, 24, 25), 50, 140)           # far darker than it reads in the viewer's sun
-    paint('cowl', COWL, 60, 165)
+    paint('cowl', COWL, 60, 165, cloud=0.012)
     paint('olive', KHAKI, 26, 70)
     wearing('fin', 'olive')
     wearing('covers', 'olive')
