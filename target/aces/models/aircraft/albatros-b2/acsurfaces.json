@@ -191,8 +191,8 @@
     "ribbed": {
      "spec_mean": 0.18,
      "texels": 5568044,
-     "tilt_mean": 6.14,
-     "tilt_p95": 16.04
+     "tilt_mean": 6.06,
+     "tilt_p95": 15.97
     },
     "tyre": {
      "spec_mean": 0.093,
