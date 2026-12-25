@@ -168,9 +168,28 @@ def centre_hub():
     open(path, 'w').write('\n'.join(out))
 
 
+def lift_rods():
+    """The elevator's rods run along the floor a centimetre above the belly, whose flat faces cut through them: an end
+    showed under the fuselage. Lift the four lengths 3 cm, once: the rods are 12 mm wide, on the centre line."""
+    path = os.path.join(FOLDER, 'pfalz-d3.obj')
+    lines = open(path).read().split('\n')
+    rod = lambda t: (t and t[0] == 'v' and 0.004 < abs(float(t[3])) < 0.008 and -0.40 < float(t[2]) < -0.09
+                     and -1.54 < float(t[1]) < 1.35)
+    found = [line.split() for line in lines if rod(line.split())]
+    if not any(abs(float(t[1]) - 0.498) < 0.002 and float(t[2]) < -0.345 for t in found):
+        return                                                      # lifted already
+    for i, line in enumerate(lines):
+        t = line.split()
+        if rod(t):
+            t[2] = '%.5f' % (float(t[2]) + 0.03)
+            lines[i] = ' '.join(t)
+    open(path, 'w').write('\n'.join(lines))
+
+
 def main():
     totals = {}
     centre_hub()
+    lift_rods()
     for path in sorted(glob.glob(os.path.join(FOLDER, '*.obj'))):
         obj = Obj(path)
         name = os.path.basename(path)
