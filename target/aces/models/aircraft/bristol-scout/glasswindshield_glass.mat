@@ -1,6 +1,6 @@
 {
 	diffusemap aircraft/bristol-scout/glasswindshield_glass
-	roughness 0
+	roughness 2
 	hardness 3
 	specularity 6
 	surface "blend_100"

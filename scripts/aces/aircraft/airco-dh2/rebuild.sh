@@ -1,0 +1,16 @@
+#!/bin/bash
+# Rebuilds the Airco D.H.2's materials from the shipped OBJs: the clean skin at 4096 (skin.py), its relief and shine
+# (acsurfaces.py), its wear (acdetail.py), the parts that are not fabric (finishes.py) and the wall that carries
+# the instruments (board.py). Run again, it changes nothing.
+set -euo pipefail
+A=$(cd "$(dirname "$0")/../.." && pwd)                  # scripts/aces
+PY="${ACES_PYTHON:-/Users/jdolan/Coding/quetoo/src/tools/.venv/bin/python3} -I -B"
+HEAVY=${ACES_HEAVY-$HOME/Coding/aces-sources/tools/pictures/heavy.sh}
+$PY "$A/aircraft/airco-dh2/finishes.py"
+$PY "$A/aircraft/airco-dh2/skin.py"
+$PY "$A/aircraft/airco-dh2/cockpit.py"
+$HEAVY $PY "$A/acsurfaces.py" build "$A/surfaces/airco-dh2.py"
+$PY "$A/acdetail.py" classes "$A/detail/airco-dh2.py"
+$HEAVY $PY "$A/acdetail.py" build "$A/detail/airco-dh2.py"
+$PY "$A/aircraft/airco-dh2/finishes.py"
+$PY "$A/aircraft/airco-dh2/board.py"

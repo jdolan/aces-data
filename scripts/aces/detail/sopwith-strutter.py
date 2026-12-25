@@ -8,6 +8,8 @@ AIRCRAFT = 'sopwith-strutter'
 
 globals().update(places(AIRCRAFT, rotary=True))
 PATCHES = 6
+# the castor oil lightly: at full strength it lies along the fuselage in brown stripes, as wood grain on cloth
+OIL = 0.3
 
 
 def plain(cls):
@@ -15,9 +17,11 @@ def plain(cls):
 
 
 SKINS = {
-    'wings': dict(classes=from_surfaces(), wear=0.45, scratches=0.35),
-    'fuselage': dict(classes=from_surfaces(metal='paint')),
-    'tail': dict(classes=from_surfaces()),
+    # little dirt on the wings: it gathers in rings inside the roundels and in bands along the ribs
+    'wings': dict(classes=from_surfaces(), wear=0.45, scratches=0.35, dirt=0.3),
+    # the cowling's paint hardly chipped: at full wear it is flecked white all over
+    'fuselage': dict(classes=from_surfaces(metal='paint'), wear=0.3, scratches=0.3),
+    'tail': dict(classes=from_surfaces(), dirt=0.3),
     'fittings': dict(classes=from_surfaces(strut='paint')),
     'propeller': dict(classes=from_surfaces()),
     'dials': dict(classes=['gauge'], positional=False),

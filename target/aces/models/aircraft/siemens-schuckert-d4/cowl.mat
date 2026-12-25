@@ -1,0 +1,6 @@
+{
+	diffusemap aircraft/siemens-schuckert-d4/cowl
+	roughness 1
+	hardness 2
+	specularity 3.5
+}

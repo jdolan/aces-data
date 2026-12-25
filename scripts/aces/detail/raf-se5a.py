@@ -9,7 +9,7 @@ AIRCRAFT = 'raf-se5a'
 
 ENGINE = dict(hub=(2.45, 0.1, 0.0), radius=0.55, rotary=False, weep=1.2)
 # The pipes' open ends, under the cockpit, and their manifolds' hot ends, each side.
-EXHAUSTS = [dict(at=(-0.22, 0.28, 0.36), length=1.6, spread=0.05, widen=0.09, drop=0.06, side=0.25, amount=1.6)]
+EXHAUSTS = [dict(at=(-0.22, 0.28, 0.36), length=1.6, spread=0.05, widen=0.09, drop=0.06, side=0.25, amount=0.8)]
 PORTS = [dict(at=(2.5, 0.33, 0.36), reach=0.7)]
 COCKPITS = [dict(at=(0.3, 0.45, 0.0), radius=0.55)]
 WALKWAYS = [((0.3, -0.45, 0.35), (1.5, 0.05, 1.0))]
@@ -33,12 +33,10 @@ SKINS = {
         ('lacquer', dict(parts=r'/helice$')),
         ('linen', dict(parts=r'/roue[DG]$')),                    # the wheel covers
         ('rubber', dict(parts=r'/roue[DG]$', select=dark(0.3))),
-    ], finish=dict(roughness=2.75, hardness=1.56, specularity=2.18),     # the fabric, as Jay set it
+    ], wear=0.05,                                                        # chips read as pale flakes on the cowl
+       finish=dict(roughness=2.75, hardness=1.56, specularity=2.18),     # the fabric, as Jay set it
        # the parts that are not fabric, each with a finish of its own (aircraft/raf-se5a/finishes.py)
-       also=dict(texture_cowl=dict(roughness=2.0, hardness=1.5, specularity=2.25),
-                 texture_exhaust=dict(roughness=1.5, hardness=0.7, specularity=1.2),
-                 texture_wood=dict(roughness=1.5, hardness=2.5, specularity=3.0),
-                 texture_fittings=dict(roughness=1.0, hardness=3.0, specularity=2.5))),
+       also=dict(texture_cowl=dict(roughness=2.0, hardness=1.5, specularity=2.25))),
     # The Vickers' flat colors (FlightGear's palette): its body blued, its fittings steel.
     'palette': dict(classes=['blued', ('steel', dict(select=grey(0.45, 0.7))), ('steel', dict(select=grey(0.9, 1.0)))],
                     positional=False, surfaces=False, relief=0.0, scratches=0.0),

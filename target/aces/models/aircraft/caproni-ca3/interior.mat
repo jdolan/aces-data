@@ -1,8 +1,0 @@
-{
-	diffusemap aircraft/caproni-ca3/interior
-	roughness 2.5
-	hardness 1
-	specularity 2.75
-	normalmap aircraft/caproni-ca3/interior_norm
-	specularmap aircraft/caproni-ca3/interior_spec
-}

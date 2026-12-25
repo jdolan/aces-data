@@ -14,55 +14,45 @@ ROUGHNESS = 1.25
 # turned cylinder blocks take its texture as blocpiston.ac does. The instruments' faces take textures
 # of their own, flat.
 SOURCE = '~/Coding/aces-sources/dh2/dl/x/Airco-DH2/Models'
+# the skin drawn afresh at 4096 by aircraft/airco-dh2/skin.py: tapes for the inked rib lines, the roundels sharp;
+# the cockpit's boards toned down by cockpit.py
+UP = '~/Coding/aces-sources/dh2/up'
 FILES = [('dh2.ac', 'dh2'), ('Interior/interior.ac', 'interior'), ('Interior/Panel/panel.ac', 'panel'),
          ('Interior/Seat/seat.ac', 'seat'), ('Engine/gnome.ac', 'gnome'), ('Engine/blocpiston.ac', 'blocpiston')]
-DROPS = [r'^dh2/(propdisc|propblur|freins)$', r'^gnome/lowpoly$']
+# Of the airframe, only the fabric and the stitches along the nacelle (coutures) still wear the skin.
+# aircraft/airco-dh2/finishes.py moved the struts, booms and undercarriage (structure), the wires, the Lewis and its
+# drums (gun, portemunitions), the fittings (trous, anneaux, elevators) and the control horns, the tail skid (patte),
+# the wheels and the propeller to materials of their own: no face of the OBJs samples their texels.
+DROPS = [r'^dh2/(propdisc|propblur|freins|structure|cables|cable\w+|\w+cables\d|liaison[DG]|gun|portemunitions|trous'
+         r'|anneaux|elevators|patte|roue[DG]|helice)$', r'^gnome/lowpoly$']
 
 SKINS = {
     'texture': dict(
-        source='texture.png', material='aircraft/airco-dh2/texture', diffuse=SOURCE + '/texture.png',
+        source='texture.png', material='aircraft/airco-dh2/texture', diffuse=UP + '/skin.png',
+        rewooded=True,
         rules=[
             (r'/(ailes[HB]|aileron[DG][BH]|derive|direction|profondeur)$', 'ribbed'),
             (r'/fuselage$', 'fabric'),
-            (r'/gun$', 'gunmetal'),
-            (r'/(trous|portemunitions)$', 'metal'),
-            (r'/roue[DG]$', 'tyre'),
-            (r'/helice$', 'prop'),
-            (r'.', 'strut'),
+            (r'.', 'fittings'),             # the stitches
         ],
         ribs=[
-            ridge(ROUGHNESS, name='wings', objects=r'/(ailes[HB]|aileron[DG][BH])$', span='z', stations='comb',
-                 spacing=0.2575, min_island=20000),
+            # the source's inked rib lines lay 0.2575 m apart from 0.155 m off the centre line (skin.py draws them as tapes)
+            ridge(ROUGHNESS, name='wings', objects=r'/(ailes[HB]|aileron[DG][BH])$', span='z', mirror=True,
+                 spacing=0.2575, offset=0.155, min_island=20000),
             ridge(ROUGHNESS, name='tailplane and elevator', objects=r'/(derive|profondeur)$', span='z', mirror=True,
                  spacing=0.22, offset=0.0),
-            ridge(ROUGHNESS, name='rudder', objects=r'/direction$', span='y', spacing=0.2, offset=-0.15),
+            # an upright surface in the sun shows the same relief several times as strongly as a wing: a third of it
+            ridge(ROUGHNESS, 0.33, name='rudder', objects=r'/direction$', span='y', spacing=0.2, offset=-0.15),
         ],
     ),
-    'interior': dict(source='Interior/interior.png', material='aircraft/airco-dh2/interior',
+    'interior': dict(source='Interior/interior.png', material='aircraft/airco-dh2/interior', diffuse=UP + '/interior.png',
                      rules=[(r'.', 'interior')]),
     'panel': dict(source='Interior/Panel/panel.png', material='aircraft/airco-dh2/panel', rules=[(r'.', 'interior')]),
-    'seat': dict(source='Interior/Seat/seat.png', material='aircraft/airco-dh2/seat', rules=[(r'.', 'interior')]),
+    'seat': dict(source='Interior/Seat/seat.png', material='aircraft/airco-dh2/seat', diffuse=UP + '/seat.png', rules=[(r'.', 'interior')]),
     'gnome': dict(source='Engine/gnome.png', material='aircraft/airco-dh2/gnome', rules=[(r'.', 'fittings')]),
 }
 
 
-
-def horns_and_fittings(P, N):
-    """The control horns, the arches behind the seat and the fittings at the nose: all but the
-    propeller (at propeller.obj's origin) and the tail skid, which are wood."""
-    return (abs(P['x']) > 0.1) & ~((P['x'] < -2.5) & (P['y'] < 0.0))
-
-
-# The control horns of the ailerons, elevator and rudder sample the propeller's wood, and the tank
-# straps and nose fittings sit beside it, painted as wood; the propeller's linen came of the horns'
-# class. Give them texels of their own, painted with the same wood: the D.H.2 was built of wood
-# throughout but for its steel-tube booms. They leave the patch of wood the propeller and tail skid
-# keep, whole: some of the horns' faces lie between its blades.
-SPLITS = [
-    dict(name='horns and fittings', skin='texture', objects=r'/(aileron[DG]H|direction|profondeur|anneaux|elevators)$',
-         wearing=[(1795, 505, 2048, 775)], test=horns_and_fittings, rect=(1810, 1040, 2040, 1270),
-         copy=(1800, 515, 2040, 765), cls='strut'),
-]
 
 UNIFORM = {k: 0.6 for k in ('alt', 'asi', 'rpm')}
 
@@ -73,7 +63,12 @@ MATERIALS = [
     (r'texture', dict(hardness=2.0, specularity=1.5)),
     (r'interior|panel|seat', dict(hardness=2.0, specularity=1.5)),
     (r'gnome', dict(hardness=3.0, specularity=2.0)),
-    (r'alt|asi|rpm', dict(hardness=2.0, specularity=2.0)),
-    (r'.*glass.*', dict(hardness=3.0, specularity=6.0)),
+    # written whole by aircraft/airco-dh2/finishes.py, with their finishes: left as they are
+    (r'paint|cover|propeller', {}),
+    # the wall behind the board and its dials, written whole by aircraft/caudron-g3/bulkhead.py
+    (r'bulkhead|board_.*', {}),
+    # the dials' faces and the glass are flat: a roughness of 0, which a rebuild must not raise
+    (r'alt|asi|rpm', dict(hardness=2.0, specularity=2.0, roughness=0.0)),
+    (r'.*glass.*', dict(hardness=3.0, specularity=6.0, roughness=0.0)),
     COAMING,
 ]
