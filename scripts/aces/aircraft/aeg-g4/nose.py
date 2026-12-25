@@ -6,8 +6,8 @@ the survivor's nose is one even surface (Ottawa, AEG_GIV_57418_2011-10-08_Andre_
 
     nose.py
 
-Run it after mgg8.py and before acsurfaces.py build. It shifts each chart of the cap whose middle colour is two
-levels or more from the cap's own to that colour, keeping its detail: run again it finds none, and changes nothing.
+Run it after mgg8.py, before night.py and acsurfaces.py build. It shifts each chart of the cap whose middle colour is two
+levels or more from the cap's own to that colour, keeping its detail; and only while the cap is as bright as the source's: run again it changes nothing.
 Run with Python's -I; needs numpy, scipy and Pillow.
 """
 import os, sys
@@ -24,6 +24,7 @@ CLEAN = os.path.join(ROOT, 'src', 'aces', 'aircraft', 'aeg-g4')
 SHIPPED = os.path.join(ROOT, 'target', 'aces', 'models', 'aircraft', 'aeg-g4')
 CAP = 4.6                   # a chart of the fuselage whose middle is ahead of this, in metres, is of the nose cap
 OFF = 2.0                   # a chart this many levels from the cap's colour, in any channel, is shifted to it
+SOURCE = 36.0               # a cap darker than this is no longer the source's: night.py has darkened it
 MARGIN, NEAR = 3, 6.0       # with the texels this far around it that are this near its colour: its bled edge
 
 
@@ -75,6 +76,9 @@ def main():
     if not masks:
         sys.exit('nose.py: found no chart of the nose cap')
     cap = np.median(image[np.any(masks, axis=0)], axis=0)
+    if cap.mean() < SOURCE:                             # night.py has been: the cap was evened before it
+        print('the nose cap is evened already')
+        return
     shifted = 0
     for mask in masks:
         middle = np.median(image[mask], axis=0)
