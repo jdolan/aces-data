@@ -16,6 +16,7 @@ flying D.II replicas (photos/albatros-d1) and the surviving D.Vas (photos/albatr
 clear gloss, their metal a mid grey-green. Run with Python's -I; needs numpy, scipy and Pillow. A rerun writes the same.
 """
 import os, sys
+import cv2
 import numpy as np
 from PIL import Image, ImageDraw
 from scipy.spatial import ConvexHull
@@ -40,6 +41,9 @@ FUSELAGE = (0, 735, 1960, 1790)
 SEAMS_X = (200, 524, 822, 1124, 1398, 1662)
 SEAMS_Y = ((905, 1345, 1745), (1487, 1345, 1745), (1002, 822, 1500), (1397, 822, 1500))
 # the sheet between its islands, and within the cockpit's opening; the rim's leather, and its roll's breadth in texels
+TAIL = ((0, 1030, 560, 1420), (0, 1640, 620, 2048))     # the fin and rudder's two sides
+PAINTED = '910-16F'                 # Jasta 16's: its fuselage is painted all over
+SHIFT = 46                          # how far apart two colours are that the repaint still makes one, of 255
 GROUND = (58, 60, 57)
 LEATHER = (92, 50, 38)
 ROLL = 26
@@ -160,11 +164,64 @@ def rim(out, img):
     return out
 
 
+def island(obj):
+    """Where an OBJ's faces lie on the fuselage's sheet."""
+    lines = open(obj).read().split('\n')
+    vt = [[float(a) for a in l.split()[1:3]] for l in lines if l.startswith('vt ')]
+    mask, material = Image.new('L', (2048, 2048)), None
+    draw = ImageDraw.Draw(mask)
+    for l in lines:
+        if l.startswith('usemtl '):
+            material = l.split()[1].split('/')[-1]
+        elif l.startswith('f ') and material == 'albd2_f':
+            uv = [vt[int(c.split('/')[1]) - 1] for c in l.split()[1:]]
+            draw.polygon([(u * 2048, (1 - v) * 2048) for u, v in uv], fill=255)
+    return np.asarray(mask) > 0
+
+
+def repaint(out, name):
+    """Paint laid even. The source's paint is a mosaic of blocks with rust stains and speckle; each field of one
+    colour is flattened to that colour (a mean shift: what is near in place and in colour becomes one), and its
+    edges, the crosses, the numbers and the dark fittings stay. The rudder on every sheet (and the wood that the
+    sheet's neighbour bleeds into its hinge edge is painted over); the wheels' covers; and all of Jasta 16's painted
+    fuselage."""
+    img = np.round(np.clip(out, 0, 1) * 255).astype(np.uint8)
+    lum = out @ np.array((0.299, 0.587, 0.114), np.float32)
+    sat = (out.max(-1) - out.min(-1)) / np.maximum(out.max(-1), 1e-6)
+    woody = (out[..., 0] - out[..., 2] > 0.2) & (out[..., 1] - out[..., 2] > 0.1)
+    region = ndimage.binary_dilation(RUDDER, iterations=6)
+    x0, y0, x1, y1 = WHEELS
+    region[y0:y1, x0:x1] = True
+    for x0, y0, x1, y1 in TAIL:                                 # the fin's paint too, not its plywood
+        region[y0:y1, x0:x1] |= ~woody[y0:y1, x0:x1]
+    if name == PAINTED:
+        x0, y0, x1, y1 = FUSELAGE
+        region[615:y1, x0:x1] = True
+    flat = img
+    for _ in range(2):
+        flat = cv2.pyrMeanShiftFiltering(np.ascontiguousarray(flat), 24, SHIFT)
+    flat = flat.astype(np.float32) / 255
+    # the hinge edge: wood within the rudder's island takes the nearest paint
+    stray = ndimage.binary_dilation(RUDDER, iterations=6) & woody
+    if 0 < stray.sum() < 0.05 * RUDDER.sum():
+        stray = ndimage.binary_dilation(stray, iterations=2)
+        paint = RUDDER & ~stray & (lum > 0.27) & ~((lum > 0.66) & (sat < 0.22))
+        _, (iy, ix) = ndimage.distance_transform_edt(~paint, return_indices=True)
+        flat[stray] = flat[iy[stray], ix[stray]]
+    else:
+        stray[:] = False
+    keep = ndimage.binary_dilation(((lum > 0.66) & (sat < 0.22)) | (lum < 0.27), iterations=2) & ~stray
+    w = ndimage.gaussian_filter((region & ~keep).astype(np.float32), 1.0)[..., None]
+    return out * (1 - w) + flat * w
+
+
 def ramp(x, a, b):
     return np.clip((x - a) / (b - a), 0, 1)
 
 
 FIGURE = figure(2048)
+RUDDER = island(os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(
+    os.path.abspath(__file__)))))), 'target/aces/models/aircraft/albatros-d1/rudder.obj'))
 for name in SHEETS:
     img = np.asarray(Image.open(os.path.join(UP, name + '.png')).convert('RGB'), np.float32) / 255
     r, g, b = img[..., 0], img[..., 1], img[..., 2]
@@ -218,6 +275,7 @@ for name in SHEETS:
         over = ndimage.gaussian_filter(over * coloured, 1.5)[..., None]
         out = out * (1 - over) + fresh * over
     out = rim(out, img)
+    out = repaint(out, name)
     out = np.round(np.clip(out, 0, 1) * 255).astype(np.uint8)
     Image.fromarray(out).save(os.path.join(UP, name + '_varnished.png'))
     if name == SHEETS[0]:

@@ -15,6 +15,7 @@ No texel is copied from anywhere but the sheet itself. A rerun writes the same b
 numpy, scipy and Pillow.
 """
 import os, sys
+import cv2
 import numpy as np
 from PIL import Image
 from scipy import ndimage
@@ -33,6 +34,9 @@ CLOTH = (((0, 0, 1860, 372), False), ((0, 372, 1860, 752), True),
 PLATES = ((722, 842, 803, 873), (722, 969, 803, 998), (788, 876, 818, 915), (766, 1202, 808, 1262),
           (722, 1287, 808, 1378))
 ALUMINIUM = 0.6                     # how far the cockpit's palest bare metal is darkened
+BLUE = (166, 190, 200)              # the undersides' pale blue
+COAT = 0.85                         # how much of the underside is the even coat, the rest the source's own surface
+SHIFT = 50                          # how far apart two colours are that the coat still makes one, of 255
 BAY = 30                            # texels: broader than a painted stripe, narrower than a field of colour
 SMEAR = 60                          # texels: the breadth of the underside's grey smears
 
@@ -74,6 +78,17 @@ def fields(part, under):
         local = ndimage.gaussian_filter(lum * blue, SMEAR) / np.maximum(ndimage.gaussian_filter(blue.astype(np.float32), SMEAR), 1e-3)
         gain = np.clip(np.median(lum[blue]) / np.maximum(local, 1.0), 0.85, 1.7)
         out = out * (1 + (gain - 1) * soft)[..., None]
+        # and its stains: the blue laid as one coat (a mean shift, as plywood.py's repaint()), of one pale blue on
+        # every sheet, where the source's read a murky grey-green from below. The cross and the fittings stay.
+        flat = np.round(np.clip(out, 0, 255)).astype(np.uint8)
+        for _ in range(2):
+            flat = cv2.pyrMeanShiftFiltering(np.ascontiguousarray(flat), 30, SHIFT)
+        flat = flat.astype(np.float32)
+        blue = ndimage.binary_erosion(blue, iterations=2)
+        if blue.sum() > 1000:
+            flat *= np.array(BLUE, np.float32) / np.median(flat[blue], axis=0)
+            w = ndimage.gaussian_filter(blue.astype(np.float32), 1.5)[..., None] * COAT
+            out = out * (1 - w) + flat * w
     return np.where(cloth[..., None], np.round(np.clip(out, 0, 255)), part).astype(np.uint8)
 
 
