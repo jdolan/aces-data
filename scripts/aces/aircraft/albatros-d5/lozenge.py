@@ -142,15 +142,21 @@ def main():
         # patch of the wrong cloth. Each panel is of one surface, the one most of its texels are of; the few texels
         # of the other take the panel's cloth, continued from the nearest texel that is the panel's own.
         panels, count = ndimage.label(fabric)
+        sizes = ndimage.sum(fabric, panels, range(1, count + 1))
         own = np.zeros((SIZE, SIZE), bool)
-        for i in range(1, count + 1):
+        for i in np.flatnonzero(sizes > 0.05 * fabric.sum()) + 1:      # the wings' great panels
             m = panels == i
             top = above[m].mean() > 0.5
             high = upper[m].mean() > 0.5
             own |= m & (above == top) & (upper == high)
         own = ndimage.binary_opening(own, iterations=2)
         _, (ny, nx) = ndimage.distance_transform_edt(~own, return_indices=True)
-        z, x = np.nan_to_num(P['z'])[ny, nx], np.nan_to_num(P['x'])[ny, nx]
+        # a great panel's stray texels take its pattern from the nearest of its own; a small panel (an edge's strip,
+        # which may be folded whole, and whose faces the rasteriser picks in no fixed order) keeps its own places
+        # and takes the surface of the great panel beside it
+        small = fabric & ~np.isin(panels, np.flatnonzero(sizes > 0.05 * fabric.sum()) + 1)
+        z = np.where(small, np.nan_to_num(P['z']), np.nan_to_num(P['z'])[ny, nx])
+        x = np.where(small, np.nan_to_num(P['x']), np.nan_to_num(P['x'])[ny, nx])
         above, upper = above[ny, nx], upper[ny, nx]
         print('%s: %d texels take their panel\'s cloth' % (skin, int((fabric & ~own).sum())))
         rgb = np.zeros((SIZE, SIZE, 3), np.float32)

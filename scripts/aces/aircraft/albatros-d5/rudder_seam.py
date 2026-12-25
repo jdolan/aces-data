@@ -27,7 +27,46 @@ MARKS = [(736, 1100, 1052, 1420), (1544, 1100, 1864, 1420), (1030, 1230, 1270, 1
 STEP_MID = [(-2.634, 0.843, 0.003), (-2.62, 0.343, 0.003)]
 STEP_PANEL = [(-2.633, 0.843), (-2.624, 0.364)]
 STEP_SIDES = (-0.016, 0.022)
+FIN_EDGE = ((-2.66, 0.31, -0.022), (-2.2, 1.15, 0.022))      # the fin's rear edge, within the rudder
+FIN_HALF = 0.006                # half its thickness, once drawn in
 SLIVER = 0.001     # a face narrower than this, in metres, is a sliver
+
+
+def fin_edge(point):
+    """What still drew the line: the fin's own rear edge, a wall of wood 15 mm deep, which stands inside the rudder
+    where the rudder's panels lap it, and shows at their step. Its faces take the rudder's linen texel, and with
+    it each livery's paint of the rudder."""
+    path = os.path.join(os.path.dirname(PATH), 'tail.obj')
+    lines = open(path).read().split('\n')
+    v = np.array([[float(a) for a in l.split()[1:4]] for l in lines if l.startswith('v ')])
+    if point not in lines:
+        last = max(i for i, l in enumerate(lines) if l.startswith('vt '))
+        lines.insert(last + 1, point)
+    at = 1 + sum(1 for l in lines[:lines.index(point)] if l.startswith('vt '))
+    edges = 0
+    for i, line in enumerate(lines):
+        if line.startswith('f '):
+            c = [a.split('/') for a in line.split()[1:]]
+            p = v[[int(a[0]) - 1 for a in c]]
+            (x0, y0, z0), (x1, y1, z1) = FIN_EDGE
+            if (p >= (x0, y0, z0)).all() and (p <= (x1, y1, z1)).all() and any(int(a[1]) != at for a in c):
+                lines[i] = 'f ' + ' '.join('/'.join([a[0], str(at)] + a[2:]) for a in c)
+                edges += 1
+    # The edge is as thick as the rudder that laps it (15 mm a side against 16), and the two fight for the same
+    # plane: drawn in to FIN_HALF a side, it lies within the rudder.
+    (x0, y0, z0), (x1, y1, z1) = FIN_EDGE
+    thinned = 0
+    for i, line in enumerate(lines):
+        if line.startswith('v '):
+            x, y, z = [float(a) for a in line.split()[1:4]]
+            if x0 <= x <= x1 and y0 <= y <= y1 and FIN_HALF + 1e-4 < abs(z) <= z1:
+                lines[i] = 'v %.6f %.6f %.6f' % (x, y, FIN_HALF if z > 0 else -FIN_HALF)
+                thinned += 1
+    if thinned:
+        print('%d points of the fin\'s rear edge drawn in' % thinned)
+    if edges or thinned:
+        open(path, 'w').write('\n'.join(lines))
+        print('%d faces of the fin\'s rear edge given the rudder\'s linen' % edges)
 
 
 def main():
@@ -117,6 +156,7 @@ def main():
         closed += len(new)
     if closed:
         print('%d faces close the rudder\'s step' % closed)
+    fin_edge(point)
     if moved or slivers or walls or closed:
         open(PATH, 'w').write('\n'.join(kept))
     if walls:

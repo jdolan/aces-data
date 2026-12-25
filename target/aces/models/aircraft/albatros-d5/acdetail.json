@@ -12,9 +12,9 @@
  "fuselage": {
   "classes": {
    "lacquer": 0.015,
-   "linen": 0.1027,
+   "linen": 0.1026,
    "paint": 0.0209,
-   "wood": 0.3487
+   "wood": 0.3471
   },
   "default": {
    "gloss_median": 21.0,
