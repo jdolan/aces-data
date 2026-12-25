@@ -22,6 +22,7 @@ Run with Python's -I; needs numpy, scipy and Pillow. Run it again and nothing mo
 """
 import glob, importlib.util, os, sys
 import numpy as np
+from PIL import Image
 from scipy import ndimage
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -646,6 +647,34 @@ def plain(name, rgb, shine, gloss, finish, n=256, cloud=0.03, seed=1930):
                    np.full((n, n), float(gloss)), finish)
 
 
+def paint_interior(n=1024):
+    """The cockpit's faces lie on the swatches of the source's palette sheet, and wore its white cloth and its orange
+    varnish beside the new hull. Each swatch takes a colour of this machine by what it was: the pale ones the bare
+    birch of a plywood shell's inside, the wood the hull's own brown a step lighter, the blues and the printed cloth
+    a grey-green paint. The sheet's own cloud stays as the wear. No relief: the old map's ran to 113 degrees."""
+    old = np.asarray(Image.open(os.path.join(FOLDER, 'fuselage.png')).convert('RGB').resize((n, n), Image.LANCZOS),
+                     np.float32)
+    r, g, b = old[..., 0], old[..., 1], old[..., 2]
+    grey = old.mean(axis=2)
+    spread = old.max(axis=2) - old.min(axis=2)
+    wear = np.clip(grey / np.maximum(ndimage.uniform_filter(grey, 96), 1.0), 0.8, 1.15)[..., None]
+    grain = 1 + 0.07 * noise((n, n), 1.2, 1931).astype(np.float32)
+    grain = ndimage.uniform_filter1d(grain, 48, axis=0)[..., None]          # fibres run down the sheet
+    out = np.empty_like(old)
+    out[:] = (58, 64, 60)                                                   # paint: the blues and the printed cloth
+    pale = (grey > 140) & (spread < 40)
+    wood = (r > g + 25) & (g > b + 10)
+    dark = (grey < 70) & (spread < 30)
+    out[pale] = (128, 100, 66)
+    out[wood] = PLY * 1.5
+    out[(spread < 30) & ~pale & ~dark] = (72, 74, 76)                       # the grey swatch: metal fittings
+    out[dark] = (24, 24, 25)
+    out = out * wear * np.where((pale | wood)[..., None], grain / grain.mean(), 1.0)
+    shine = np.where(wood, 30.0, 14.0)
+    write_material(FOLDER, M, 'interior', out, np.zeros((n, n), np.float32), np.dstack((shine,) * 3),
+                   np.where(wood, 170.0, 90.0), (1.5, 1.0, 1.25))
+
+
 def main():
     objs = {os.path.basename(p): Obj(p) for p in sorted(glob.glob(os.path.join(FOLDER, '*.obj')))}
     data, _ = acjson.load(os.path.join(FOLDER, 'aircraft.json'))
@@ -667,6 +696,7 @@ def main():
     paint_wings(objs)
     paint_hull(objs)
     paint_propeller(objs)
+    paint_interior()
     plain('cowl', COWL_GREY, 60, 240, (1.0, 2.0, 3.5), 512, 0.025)
     plain('paint', STRUT_PAINT, 22, 96, (1.0, 1.2, 1.5), seed=1931)
     plain('tyre', (30, 30, 31), 8, 60, (1.0, 1.0, 1.0), cloud=0.04, seed=1934)
