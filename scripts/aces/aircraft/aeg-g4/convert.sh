@@ -49,3 +49,6 @@ fi
 "$PYTHON" -I "$HERE/$NAME/metals.py"
 # the ambient occlusion of what ships, last: whatever writes an OBJ again drops it
 "$PYTHON" -I "$Q/scripts/aces/acocclusion.py" $NAME
+# the note on the gunners' pillars, which no step above writes, at the listing's end
+DOC="$Q/target/aces/docs/models-$NAME.txt"
+grep -qF "$(head -1 "$HERE/$NAME/notes.txt")" "$DOC" || { echo >> "$DOC"; cat "$HERE/$NAME/notes.txt" >> "$DOC"; }
