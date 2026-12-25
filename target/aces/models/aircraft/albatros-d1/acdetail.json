@@ -10,23 +10,23 @@
   },
   "default": {
    "gloss_median": 21.2,
-   "spec_mean": 0.122
+   "spec_mean": 0.121
   },
   "jasta10": {
    "gloss_median": 21.2,
-   "spec_mean": 0.122
+   "spec_mean": 0.121
   },
   "jasta16": {
    "gloss_median": 21.2,
-   "spec_mean": 0.122
+   "spec_mean": 0.121
   },
   "jasta4": {
    "gloss_median": 21.2,
-   "spec_mean": 0.122
+   "spec_mean": 0.121
   },
   "jasta7": {
    "gloss_median": 21.2,
-   "spec_mean": 0.122
+   "spec_mean": 0.121
   },
   "specularity": 2.75
  },
