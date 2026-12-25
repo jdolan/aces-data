@@ -37,15 +37,15 @@
  "parts": {
   "classes": {
    "iron": 0.1552,
-   "linen": 0.7873,
-   "steel": 0.0015,
-   "wood": 0.056
+   "linen": 0.7875,
+   "steel": 0.001,
+   "wood": 0.0563
   },
   "default": {
    "gloss_median": 16.0,
    "spec_mean": 0.142
   },
-  "specularity": 2.75
+  "specularity": 2.5
  },
  "propeller": {
   "classes": {

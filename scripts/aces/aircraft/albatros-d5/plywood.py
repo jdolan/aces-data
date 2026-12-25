@@ -29,8 +29,8 @@ OUT = os.path.join(S, 'albatros-d5a/up')
 # Texels of the 1024 px skin: (x0, y0, x1, y1).
 # The pilot's name and the cross on each side of the fuselage, and the serial on each side of the fin.
 LETTERS = [(586, 40, 708, 128), (533, 200, 660, 286), (527, 618, 632, 674), (676, 618, 772, 674)]
-# The weight table stencilled on the right side, which the plain machine alone has.
-STENCIL = [(517, 76, 575, 110)]
+# The weight table stencilled on the right side: painted out of both skins (the plain one drew it torn-edged).
+STENCIL = [(517, 76, 590, 135)]
 # The crosses: the fuselage's two, then the rudder's two.
 FUSELAGE_CROSSES = [(708, 40, 786, 122), (452, 200, 532, 286)]
 RUDDER_CROSSES = [(384, 566, 510, 694), (788, 566, 916, 694)]
@@ -187,9 +187,14 @@ def main():
         rudder = ndimage.binary_dilation(lens, iterations=2) & box((x0, y0, x1, y1), shape) & box(aft, shape)
         rgb[rudder] = np.median(rgb[white], axis=0)
     cross = marks(source, RUDDER_CROSSES, 2, on_wood=False)
+    # The fin's wood is the fuselage's own panels, as the tailplane's is: the source's fin is darker and brushed.
+    for lens, aft in RUDDERS:
+        fin = box(lens, shape) & ~box(aft, shape)
+        soft = ndimage.gaussian_filter((fin & is_wood(rgb)).astype(np.float32), 0.7)[..., None] * fin[..., None]
+        rgb[:] = rgb * (1 - soft) + ply * soft
 
     bare = paint_out(paint_out(rgb, marks(rgb, LETTERS, 3)), marks(rgb, FUSELAGE_CROSSES, 3) | marks(rgb, STENCIL, 2))
-    marked = paint_out(rgb, marks(rgb, LETTERS, 3))
+    marked = paint_out(rgb, marks(rgb, LETTERS, 3) | marks(rgb, STENCIL, 2))
     marked[cross] = source[cross]
 
     for name, img in (('plywood', bare), ('plain', marked)):

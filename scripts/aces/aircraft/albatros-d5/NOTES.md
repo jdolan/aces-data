@@ -11,16 +11,17 @@ Order inside: runup.sh (plywood, upscale, seam, tapes), finishes, level_wheels, 
 last: rudder_seam.py rewrites points in tail.obj, and check_aces refuses an unbaked point. Don't run the steps singly
 out of order, and don't edit a recipe while it runs. Never edit `manifest.mf`.
 
-**Left to do,** worst first:
-1. Rib tapes read as short bright streaks, not full-chord tapes (07, 10): `tapes.py` draws them; lengthen them there.
-2. The fin's wood is darker and more brushed than the fuselage's: give it the fuselage's own plywood, as the D.III
-   session did (see its handover note).
-3. A small pink triangle under the upper wing's leading edge by the cut-out (10), and a pale chip at the cut-out's
+**Left to do,** worst first (last pass, 25 Dec, fixed: the fin in the fuselage's own panels, `plywood.py`; the data plate
+painted out of the plain skin, `STENCIL` box widened; item 3 below not touched):
+1. Rib tapes still read as short bright streaks (07, 10), even with `NEAR` 42 in `tapes.py` (was 34): they need to be
+   found across the whole chord, not only where a run is under `WIDEST`; try drawing them from the rib positions.
+2. A small pink triangle under the upper wing's leading edge by the cut-out (10), and a pale chip at the cut-out's
    right corner (03): a few folded faces in a small panel; place them by hand in `lozenge.py`'s small-panel rule.
-4. The torn-edged pale data plate low on the right flank (02): paint it out in `plywood.py`, or redraw it square.
-5. The tail skid's black shoe and band: `finishes.py` takes them for black from the parts sheet; give them steel.
-6. Wingtips smear edge-on; the audit counts 92 rods, 1 engine part and 23 gun parts on the parts skin, 5 parts white.
-7. The rudder panel's 19 mm step shows as a thin shadow line from the right. It is the model's: left by decision.
+3. The tail skid's black shoe and band are still black: `skid()` in `finishes.py` (dark parts-skin faces aft of
+   x = -2.4) did not catch them, so they are not on the parts skin; find which skin and material they take.
+4. A faint pale mark remains low on the right flank where the data plate was.
+5. Wingtips smear edge-on; the audit counts 92 rods, 1 engine part and 23 gun parts on the parts skin, 5 parts white.
+6. The rudder panel's 19 mm step shows as a thin shadow line from the right. It is the model's: left by decision.
 
 **Tried, and no good:**
 - Finding folded lozenge texels by rasterising in reverse order: finds none. The rasteriser's pick among folded faces
