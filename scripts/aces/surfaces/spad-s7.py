@@ -24,6 +24,7 @@ SOURCE = '~/Coding/aces-sources/fg-src/spad7/Models'
 
 # The livery's mottle is paint, not relief, and the engine drew it as stucco on the nose's panels and the fuselage's
 # flat sides: nearly none of it is kept. The weave stays.
+RIB_LIMIT = 16                      # the photographs' ribs are fine ridges; at 30 they were broad dark bands
 CLASSES = dict(CLASSES, ribbed=dict(CLASSES['ribbed'], detail=1.5), fabric=dict(CLASSES['fabric'], detail=1.5))
 FILES = [('spadvii.ac', 'spadvii'), ('Interior/interior.ac', 'interior'), ('Interior/Panel/panel.ac', 'panel'),
          ('Interior/Seat/seat.ac', 'seat')]
@@ -78,7 +79,7 @@ MATERIALS = [
     (r'interior', dict(roughness=1.5, hardness=1.0, specularity=2.0)),
     (r'panel|seat', dict(hardness=2.0, specularity=1.5)),
     # written whole by aircraft/spad-s7/finishes.py and cowl.py, with their finishes: left as they are
-    (r'cowl|legs|exhaust|linen|propeller|boards', {}),
+    (r'cowl|legs|wire|exhaust|linen|propeller|boards', {}),
     # the dials' faces and the glass are flat: a roughness of 0, which a rebuild must not raise
     (r'alt|divers|fuelselector|pump|turn', dict(hardness=2.0, specularity=2.0, roughness=0.0)),
     (r'.*glass.*', dict(hardness=3.0, specularity=6.0, roughness=0.0)),
