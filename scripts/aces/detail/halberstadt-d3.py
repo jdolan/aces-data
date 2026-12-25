@@ -19,7 +19,7 @@ GRIME = 0.12
 FADE = 0.3
 # no mud thrown up by the wheels: under the pale wings it read as lichen on stone
 WHEELS = []
-SCRATCHES = 0.3
+SCRATCHES = 0.15
 
 SKINS = {
     'wings': dict(classes=from_surfaces()),
