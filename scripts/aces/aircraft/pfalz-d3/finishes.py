@@ -68,7 +68,7 @@ def kind(name, material, faces, lo, hi):
             return STEEL if rod else None
         if size[0] > 0.8 and size[1] < 0.25 and abs(z) < 0.1:
             return SPRUCE if size[1] > 0.1 else RUBBER                  # the skid, and its bungee
-        return STEEL if long < 0.12 else None
+        return STEEL if long < 0.12 or n < 150 else None                # the horns, hinges and cables stay iron
     if name.startswith('wing'):
         if material == PANEL:
             return STEEL
@@ -135,8 +135,32 @@ def lay_boxed(obj, faces, material):
                     for v, _, n in face])
 
 
+def centre_hub():
+    """The propeller's hub is 3 mm off the axis that it turns about: move it onto it, by the middle of the biggest circle
+    that it is round in."""
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
+    import acaxes
+    path = os.path.join(FOLDER, 'propeller-hub.obj')
+    verts, faces = acaxes.read_obj(path)
+    rounds = [r for r in (acaxes.round_mesh(m[:, 1:3]) for m in acaxes.meshes(verts, faces)) if r]
+    if not rounds:
+        return
+    c = max(rounds, key=lambda r: r[1])[0]
+    if np.linalg.norm(c) < 0.0002:
+        return
+    out = []
+    for line in open(path).read().split('\n'):
+        t = line.split()
+        if t and t[0] == 'v':
+            t[2], t[3] = '%.5f' % (float(t[2]) - c[1]), '%.5f' % (float(t[3]) - c[0])
+            line = ' '.join(t)
+        out.append(line)
+    open(path, 'w').write('\n'.join(out))
+
+
 def main():
     totals = {}
+    centre_hub()
     for path in sorted(glob.glob(os.path.join(FOLDER, '*.obj'))):
         obj = Obj(path)
         name = os.path.basename(path)

@@ -324,7 +324,7 @@ def hull_crosses(colour, gloss, section):
 def paint_cowl():
     n = 512
     cloud = noise((n, n), 40, 1930).astype(np.float32)
-    streak = noise((n, n), (1.0, 30), 1931).astype(np.float32)
+    streak = noise((n, n), 3, 1931).astype(np.float32)
     colour = np.empty((n, n, 3), np.float32)
     colour[:] = np.array((86, 88, 88), np.float32)
     colour *= (1 + 0.05 * cloud + 0.03 * streak)[..., None]
