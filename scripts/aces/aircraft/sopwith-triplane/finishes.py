@@ -219,12 +219,24 @@ def propeller(path):
     faces_of, write = aeg.faces_of, aeg.write_material
     aeg.faces_of = lambda file, name, scale=1.0: faces_of(file, 'airscrew', scale)
     aeg.write_material = lambda folder, prefix, name, *more: write(folder, prefix, 'airscrew', *more)
-    # each texel's place is known from the layout, and its depth from the blade's two surfaces, smoothed: read
-    # from the faces that cover it, a stray inner face of the source's blade shows as a shard of another ply
-    ahead, aft = np.full((120, 16), -np.inf), np.full((120, 16), np.inf)
-    np.maximum.at(ahead, cell(points), points[:, 0])
-    np.minimum.at(aft, cell(points), points[:, 0])
-    surfaces = [ndimage.gaussian_filter(s[near[0], near[1]], 1.0) for s in (ahead, aft)]
+    # each texel's place is known from the layout, and its depth from the blade as a section at each station along
+    # it: the chord's line (a fit through that station's points), and a parabola of the blade's thickness either
+    # side of it. Read from the faces that cover a texel, a stray inner face shows as a shard of another ply; read
+    # from the points' own heights, smoothed, the plies' edges swirl like marble. So the edges of the plies run
+    # in fair curves along the blade, as a laminated airscrew's do.
+    rows = 120
+    row = np.clip(((points[:, 1] / reach[1] + 1) * rows / 2).astype(int), 0, rows - 1)
+    section = np.full((rows, 6), np.nan)                    # level, slope, top, bottom, the chord's middle, its half
+    for k in range(rows):
+        q = points[row == k]
+        if len(q) >= 8 and np.ptp(q[:, 2]) > 0.01:
+            slope, level = np.polyfit(q[:, 2], q[:, 0], 1)
+            left = q[:, 0] - (level + slope * q[:, 2])
+            section[k] = (level, slope, left.max(), left.min(), (q[:, 2].max() + q[:, 2].min()) / 2,
+                          np.ptp(q[:, 2]) / 2)
+    known = ~np.isnan(section[:, 0])
+    section = np.stack([ndimage.gaussian_filter1d(np.interp(np.arange(rows), np.flatnonzero(known), s[known]), 2.5)
+                        for s in section.T], 1)
     raster = aeg.raster
 
     def placed(size, uvs, places):
@@ -233,9 +245,10 @@ def propeller(path):
         back = x >= 0.5
         up = ((1 - y) * 2 - 1) * reach[1]
         across = (((x - np.where(back, 0.55, 0.05)) / 0.4) * 2 - 1) * reach[2]
-        at = [(up / reach[1] + 1) * 60 - 0.5, (across / reach[2] + 1) * 8 - 0.5]
-        depth = np.where(back, ndimage.map_coordinates(surfaces[1], at, order=1, mode='nearest'),
-                         ndimage.map_coordinates(surfaces[0], at, order=1, mode='nearest'))
+        at = np.clip((up / reach[1] + 1) * rows / 2 - 0.5, 0, rows - 1)
+        level, slope, top, bottom, mid, half = (np.interp(at, np.arange(rows), s) for s in section.T)
+        swell = np.clip(1 - ((across - mid) / np.maximum(half, 1e-4)) ** 2, 0, 1)
+        depth = level + slope * across + np.where(back, bottom, top) * swell
         return np.dstack((depth, up, across)), nrm
 
     aeg.raster = placed
