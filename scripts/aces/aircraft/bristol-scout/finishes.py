@@ -302,9 +302,8 @@ def main():
     cowl()
     linen()
     walnut()
-    for file in glob.glob(os.path.join(FOLDER, 'lewis3*')):                 # the guns' sheet, which nothing wears
-        if not any(M + 'lewis3' in open(p).read() for p in paths):
-            os.remove(file)
+    # The guns' sheet, lewis3, stays in the folder though no part of the Scout wears it now: the Breguet 14's and
+    # the O/400's guns do, by its name.
     propeller([os.path.join(FOLDER, 'propeller.obj'), os.path.join(FOLDER, 'propeller-hub.obj')])
     print(', '.join('%d %s faces' % (n, what) for what, n in sorted(total.items())) or 'the parts have their materials')
 
