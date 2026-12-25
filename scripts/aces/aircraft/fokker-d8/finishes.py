@@ -110,7 +110,13 @@ def propeller():
     lum = light[..., 0]
     z = np.clip((lum - lum[wood[..., 0]].mean()) / max(lum[wood[..., 0]].std(), 1e-3), -2, 2)
     tone = np.array(HONEY, np.float32) * (1 + PLIES * z)[..., None]
-    rgb = np.where(wood, tone, rgb)
+    # The AEG's painter draws a steel boss plate on the wood, by place. This propeller has its plate, modelled, and
+    # the painted one showed round it as a ragged black edge: all of the picture is wood, and shines as wood.
+    rgb = np.where(wood, tone, np.array(HONEY, np.float32))
+    shine = os.path.join(FOLDER, 'propeller_spec.png')
+    gloss = np.asarray(Image.open(shine)).copy()
+    gloss[~wood[..., 0]] = np.median(gloss[wood[..., 0]], 0).astype(gloss.dtype)
+    Image.fromarray(gloss).save(shine)
     Image.fromarray(np.clip(rgb, 0, 255).round().astype(np.uint8), 'RGB').save(file, quality=92)
     # No relief: the blades' charts are slivers, across which the grain's slopes broke the varnish's highlight
     # into pale flecks along each blade.
@@ -167,7 +173,7 @@ def guns():
     black without shape: to gun steel of this aircraft's own, as acgunmetal.py draws it, mapped across each
     face, so that the breech takes the light. The steel is near neutral: blued steel drawn blue reads navy in
     shade. The jackets, with their holes, keep the D.III's material. finishes.py --guns, after acborrow.py."""
-    acgunmetal.STEEL, acgunmetal.SHINE = (26.0, 27.0, 29.0), (58.0, 60.0, 64.0)
+    acgunmetal.STEEL, acgunmetal.SHINE = (36.0, 38.0, 42.0), (74.0, 77.0, 83.0)
     to = 'aircraft/%s/gunsteel' % AIRCRAFT
     acgunmetal.textures(FOLDER, to)
     for path in sorted(glob.glob(os.path.join(FOLDER, '*.obj'))):
@@ -206,6 +212,34 @@ def bulkhead():
         return
     rgb = grey / grey.mean() * np.array((82.0, 88.0, 80.0), np.float32)
     Image.fromarray(np.clip(rgb, 0, 255).round().astype(np.uint8), 'RGB').save(file, quality=92)
+
+
+def bolts():
+    """The boss plate's ten bolt heads, which wore the propeller's picture, steel by place in it: to the shared
+    casting, as the plate they hold, now that all of that picture is wood."""
+    path = os.path.join(FOLDER, 'propeller-hub.obj')
+    body, rest = rewood.read_obj(path)
+    v = np.array([[float(a) for a in s.split()[1:4]] for s in body + rest if s.startswith('v ')])
+    vts = sum(s.startswith('vt ') for s in body)
+    kept, fresh, new, material = [], [], [], None
+    for line in body:
+        if line.startswith('usemtl '):
+            material = line.split()[1]
+        if line.startswith('f ') and material == 'aircraft/%s/propeller' % AIRCRAFT:
+            corners = [c.split('/') for c in line.split()[1:]]
+            q = v[[int(c[0]) - 1 for c in corners]]
+            across = np.abs(np.cross(q[1] - q[0], q[2] - q[0]))
+            a, b = [i for i in range(3) if i != int(np.argmax(across))]
+            for c, one in zip(corners, q):
+                fresh.append('vt %.5f %.5f' % (one[a] / 0.25, one[b] / 0.25))
+                c[1] = str(vts + len(fresh))
+            new.append('f ' + ' '.join('/'.join(c) for c in corners))
+            continue
+        kept.append(line)
+    if new:
+        kept = [s for i, s in enumerate(kept) if not (s.startswith('usemtl ') and materials.emptied(kept, i))]
+        rewood.write_obj(path, kept, rest, vts, fresh, {'materials/casting': new})
+        print('propeller-hub.obj: %d faces of the bolts' % len(new))
 
 
 def frame():
@@ -262,6 +296,7 @@ def main():
         return guns()
     paint()
     propeller()
+    bolts()
     frame()
     bulkhead()
     skid()
