@@ -48,10 +48,6 @@ SKINS = {
 }
 
 MATERIALS = [
-    # what Jay saved from the viewer, kept
-    (r'wings', dict(hardness=1.0, specularity=1.75)),
-    (r'tail(-[a-z0-9]+)?', dict(hardness=1.0, specularity=1.25)),
-    (r'fuselage', dict(hardness=1.0, specularity=2.5)),
     (r'wings|fuselage|tail(-[a-z0-9]+)?', dict(hardness=2.0, specularity=1.5)),
     (r'fittings|parabellum|iron|alloy|gun|exhaust', dict(hardness=2.0, specularity=2.0)),
     (r'brass|propeller|dials', dict(hardness=2.5, specularity=3.0)),
