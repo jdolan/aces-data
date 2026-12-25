@@ -43,6 +43,8 @@ def main():
         light = image.mean(-1)
         closed = ndimage.grey_closing(light, size=(span, span))
         gain = (light + (1 - KEEP) * (closed - light)) / np.maximum(light, 1.0)
+        r, g, b = image[..., 0], image[..., 1], image[..., 2]
+        gain[(r > 1.7 * g) | (b > r)] = 1.0                 # the markings' red and blue, and the serial, as they are
         out = np.clip(image * gain[..., None], 0, 255).round().astype(np.uint8)
         am.save_jpeg(Image.fromarray(out), path)
         done[skin] = digest(path)
