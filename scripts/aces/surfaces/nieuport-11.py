@@ -14,7 +14,16 @@ ROUGHNESS = 1.25
 SOURCE = '~/Coding/aces-sources/nieuport11/dl/x/Nieuport-11/Models'
 FILES = [('nieuport11.ac', 'nieuport11'), ('Interior/interior.ac', 'interior'),
          ('Interior/Panel/panel.ac', 'panel'), ('Engine/rhone9C.ac', 'rhone9C'), ('Engine/blocpiston.ac', 'bloc')]
-DROPS = [r'^nieuport11/(propblur|propdisc|freins)$', r'/HDR[^/]*$', r'^rhone9C/moteurlow$']
+# Of the airframe, the fabric, the cover plates behind the cowling (caches), the wheels' covers and the fuselage's
+# edge strips (baguette) still wear the skin. rewood.py moved the interplane struts to spruce, and
+# aircraft/nieuport-11/finishes.py the cowling (capot, trous), the tubes (montants, pieds, axe, tourvitres), the wires
+# (cables), the tail skid (structure), the tyres, the Lewis (gun) and the propeller (helice) to materials of their own.
+DROPS = [r'^nieuport11/(propblur|propdisc|freins|capot|trous|montants|pieds|axe|tourvitres|cables|structure|gun|helice)$',
+         r'/HDR[^/]*$', r'^rhone9C/moteurlow$']
+
+# The source's own relief on the linen is its painted streaks, which the engine drew as stucco on the fuselage's flat
+# sides and as bark on the wings: nearly none of it is kept. The weave stays.
+CLASSES = dict(CLASSES, fabric=dict(CLASSES['fabric'], detail=1.5), ribbed=dict(CLASSES['ribbed'], detail=1.5))
 
 SKINS = {
     'texture': dict(
@@ -23,10 +32,7 @@ SKINS = {
         rules=[
             (r'/(ailes[HB2]|aileron[DG]|direction|profondeur)$', 'ribbed'),
             (r'/fuselage$', 'fabric'),
-            (r'/gun$', 'gunmetal'),
-            (r'/(capot|trous|caches|tourvitres)$', 'metal'),
-            (r'/roue[DG]$', 'tyre'),
-            (r'/helice$', 'prop'),
+            (r'/caches$', 'metal'),
             (r'.', 'strut'),
         ],
         ribs=[
@@ -48,6 +54,7 @@ SKINS = {
 UNIFORM = {k: 0.6 for k in ('alt', 'asi', 'fuel', 'turn')}
 
 MATERIALS = [
+    (r'cowl|propeller', {}),                    # aircraft/nieuport-11/finishes.py's own, with their finishes
     (r'texture(-[A-Za-z0-9_-]+)?', dict(hardness=2.0, specularity=1.5)),
     (r'interior|panel', dict(hardness=2.0, specularity=1.5)),
     (r'rhone9c', dict(hardness=3.0, specularity=2.0)),
