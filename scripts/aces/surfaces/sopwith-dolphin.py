@@ -14,10 +14,17 @@ SOURCE = os.path.normpath(os.path.join(HERE, '..', '..', '..', 'src', 'aces', 'a
 
 # The relief as the engine draws it, the D.IV's (see LIVERIES.md).
 ROUGHNESS = 2.0
+# The RAF Museum's C3988 shows low ridges on the lower wing's top at a raking angle, and under the upper wing flat
+# linen with the ribs marked by their tapes' lines alone (photos/sopwith-dolphin/hendon-wing-top-tail-right.jpg,
+# hendon-underside-lower-wing-left.jpg). At 30, and at the 35 that the audit measured, they were dark bands.
+RIB_LIMIT = 22.0
 
 CLASSES = dict(CLASSES,
-               ribbed=dict(CLASSES['ribbed'], detail=4.0),
-               fabric=dict(CLASSES['fabric'], detail=6.0),
+               # the source's paint is mottled and streaked: raised as relief it is stucco on flat linen
+               ribbed=dict(CLASSES['ribbed'], detail=1.5),
+               fabric=dict(CLASSES['fabric'], detail=1.5),
+               # the nose's panels are painted sheet: no relief from the paint but its lines (aircraft/.../paint.py)
+               metal=dict(CLASSES['metal'], detail=1.0),
                leather=dict(colour=(140, 70, 40), about='the coamings and the seat: leather; a grain', detail=8.0,
                             spec=0.3, grime=0.4))
 
@@ -31,8 +38,9 @@ def skin(name, cls, **kw):
     return dict(source=name + '.jpg', material='aircraft/%s/%s' % (AIRCRAFT, name), parts=[(name, None, cls)], **kw)
 
 
-# The wings' ribs, fore and aft, every 0.32 m, mirrored about the centre line.
-RIBS = dict(span='z', mirror=True, spacing=0.32, offset=0.16)
+# The wings' ribs, fore and aft, every 0.32 m, mirrored about the centre line. The paint marks each with a line
+# already, so their relief is softer than the fleet's: both together read as stripes.
+RIBS = dict(span='z', mirror=True, spacing=0.32, offset=0.16, scale=0.65)
 
 SKINS = {
     'wings': skin('wings', 'ribbed', ribs=[ridge(ROUGHNESS, name='wings', objects=r'^wings$', **RIBS)]),
@@ -50,6 +58,10 @@ SKINS = {
 MATERIALS = [
     (r'wings|fuselage|tail(-[a-z0-9]+)?', dict(hardness=2.0, specularity=1.5)),
     (r'fittings|alloy|gun|exhaust', dict(hardness=2.0, specularity=2.0)),
-    (r'propeller|dials', dict(hardness=2.5, specularity=3.0)),
+    (r'dials', dict(hardness=2.5, specularity=3.0)),
+    # the airscrew's own picture, which aircraft/sopwith-dolphin/finishes.py writes whole, last: the same values
+    (r'propeller', dict(roughness=0.5, hardness=1.25, specularity=3.0)),
+    # finishes.py's own: painted metal, burnt steel, the wheel covers' fabric. Their .mat files are its own.
+    (r'cowl|tubes|manifold|disc|spruce', {}),
     (r'glass', dict()),                       # the windscreen, blended, as an aircraft's glass is
 ]

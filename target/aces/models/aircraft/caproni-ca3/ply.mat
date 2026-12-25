@@ -1,0 +1,8 @@
+{
+	diffusemap aircraft/caproni-ca3/ply
+	roughness 1
+	hardness 1
+	specularity 2
+	normalmap aircraft/caproni-ca3/ply_norm
+	specularmap aircraft/caproni-ca3/ply_spec
+}

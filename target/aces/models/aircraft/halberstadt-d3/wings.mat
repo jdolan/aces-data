@@ -2,7 +2,7 @@
 	diffusemap aircraft/halberstadt-d3/wings
 	roughness 2
 	hardness 1
-	specularity 1.5
+	specularity 1.25
 	normalmap aircraft/halberstadt-d3/wings_norm
 	specularmap aircraft/halberstadt-d3/wings_spec
 }

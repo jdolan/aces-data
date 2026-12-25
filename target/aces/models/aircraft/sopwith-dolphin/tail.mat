@@ -2,7 +2,7 @@
 	diffusemap aircraft/sopwith-dolphin/tail
 	roughness 2
 	hardness 1
-	specularity 1.25
+	specularity 1
 	normalmap aircraft/sopwith-dolphin/tail_norm
 	specularmap aircraft/sopwith-dolphin/tail_spec
 }
