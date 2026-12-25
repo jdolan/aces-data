@@ -13,6 +13,8 @@ the cowling read as lichen, the tubes as camouflage, the pushrods as white stick
 - the tail skid: the shared spruce, its grain along it;
 - the propeller: propeller, a picture from where each texel is on the blade, as the AEG G.IV's is (its plies and
   its boss's plate, by aircraft/aeg-g4/metals.py);
+- the gun's body: gunsteel, this aircraft's own, as acgunmetal.py lays it; the windscreen's glass, clear;
+- the cockpit's lining, which was oak planks: lining, the fuselage's linen from inside behind its tube frame;
 - the Oberursel: its cylinders and fins on the shared engine metal, its crankcase, pushrods and plugs on the casting's
   grey (the shared bright steel reads white on a rod), its tappets on brass, and its rockers, valve cages and the
   airscrew's boss on gun steel.
@@ -29,7 +31,7 @@ import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__))
 SCRIPTS = os.path.dirname(os.path.dirname(HERE))
 sys.path[:0] = [SCRIPTS, os.path.join(SCRIPTS, 'surfaces')]
-import acsurfaces, rewood
+import acgunmetal, acsurfaces, rewood
 from acmaps import noise, write_material
 from PIL import Image, ImageDraw
 from scipy import ndimage
@@ -42,6 +44,9 @@ FOLDER = os.path.normpath(os.path.join(SCRIPTS, '..', '..', 'target', 'aces', 'm
 M = 'aircraft/fokker-e3/'
 aeg.FOLDER, aeg.M = FOLDER, M                   # its propeller's picture, written here
 SKIN, ENGINE = M + 'texture', M + 'oberursel-ui'
+SPANDAU = 'aircraft/albatros-d3/spandau'
+INTERIOR = M + 'interior'
+BAY = 0.5                                       # metres between the fuselage frame's uprights, as the lining draws them
 X, UP, ACROSS = 0, 1, 2                         # an OBJ's axes: toward the nose, up, toward a wing
 ALUMINIUM, CAST, BLUED, STEEL = 'materials/aluminium', 'materials/casting', 'materials/gunsteel', 'materials/steel'
 BRASS, RUBBER, IRON, SPRUCE = 'materials/brass', 'materials/rubber', 'materials/engine', 'woods/spruce'
@@ -234,6 +239,99 @@ def linen():
     write_material(FOLDER, M, 'linen', colour, 0.06 * weave, np.full((size, size, 3), 28.0), 60, LINEN)
 
 
+def lay_lining(places):
+    """The cockpit's lining: the fuselage's fabric from inside, by where it is along the fuselage (or across it, on
+    what faces fore and aft) and how high."""
+    out = []
+    for p in places:
+        n = np.abs(aeg.facing(p))
+        run = p[:, ACROSS] if n[X] > max(n[UP], n[ACROSS]) else p[:, X]
+        rise = p[:, ACROSS] if n[UP] > max(n[X], n[ACROSS]) else p[:, UP] - AXIS
+        out.append(('lining', list(zip(run / BAY, rise + 0.5))))
+    return out
+
+
+def lining():
+    """The cockpit's sides as the cockpit of the reproduction 246/16 shows them (surfaces/fokker-e3.py): no timber,
+    but the fuselage's doped linen seen from inside, darker and warmer than outside, behind its frame of steel tube:
+    an upright each bay, in the grey-green that the original's frame is painted, and the bay's two crossed wires.
+    One bay wide, a metre high."""
+    w, h = 512, 1024
+    y, x = np.mgrid[0:h, 0:w] + 0.5
+    broad, weave = noise((h, w), 50, 1921), noise((h, w), 0.8, 1922)
+    colour = np.array((112.0, 93.0, 62.0)) * (1 + 0.05 * broad + 0.02 * weave)[..., None]
+    height = 0.05 * weave
+    shine = np.full((h, w), 24.0)
+    wires = Image.new('L', (w, h), 0)
+    draw = ImageDraw.Draw(wires)
+    for dx in (-w, 0, w):
+        draw.line([(w / 4 + dx, 0.18 * h), (w / 4 + w + dx, 0.82 * h)], fill=255, width=3)
+        draw.line([(w / 4 + dx, 0.82 * h), (w / 4 + w + dx, 0.18 * h)], fill=255, width=3)
+    wire = ndimage.gaussian_filter(np.asarray(wires, float) / 255, 0.8)[..., None]
+    colour = colour * (1 - wire) + np.array((38.0, 39.0, 40.0)) * wire
+    across = (x - w / 4) / (0.012 / BAY * w)                        # the upright, 24 mm of tube
+    tube = np.abs(across) < 1
+    round_ = np.sqrt(np.clip(1 - across ** 2, 0, 1))
+    colour[tube] = (np.array((88.0, 96.0, 84.0)) * (0.55 + 0.45 * round_)[..., None])[tube]
+    shadow = np.clip(1 - np.abs(across - 1.6) / 1.2, 0, 1) * ~tube  # the tube's shadow on the fabric behind it
+    colour *= (1 - 0.3 * shadow)[..., None]
+    height = np.where(tube, 2.0 * round_, height)
+    shine[tube] = 60
+    write_material(FOLDER, M, 'lining', colour, height, np.dstack((shine, shine, shine)), np.where(tube, 150, 60),
+                   LINEN)
+
+
+def glass():
+    """The windscreen, clear: the source tints its glass with the sheet's blue swatch, which the engine drew as a lilac
+    film over the pilot. Its pictures keep their size and how far they are seen through, in a white that is barely
+    cool: the sky's reflection is all that shows."""
+    for name in ('texture_glass', 'interior_glass'):
+        path = os.path.join(FOLDER, name + '.png')
+        a = np.array(Image.open(path).convert('RGBA'))
+        a[..., :3] = (238, 242, 244)
+        Image.fromarray(a).save(path, optimize=True)
+
+
+def gun(path):
+    """The Spandau's body, which acborrow.py set here wearing the Albatros D.III's flat picture of it: to gun steel of
+    this aircraft's own, as acgunmetal.py lays and wears it, so that the breech shows its shape. Its edges are left
+    light and its hollows dark in the vertex colours. The jacket, with its holes, keeps the D.III's material."""
+    acgunmetal.textures(FOLDER, M + 'gunsteel')
+    body, rest = rewood.read_obj(path)
+    rows = [k for k, l in enumerate(body) if l.startswith('v ')]
+    v = np.array([[float(a) for a in body[k].split()[1:4]] for k in rows])
+    count = sum(l.startswith('vt ') for l in body)
+    mine, material = [], None
+    for k, line in enumerate(body):
+        if line.startswith('usemtl '):
+            material = line.split()[1]
+        elif line.startswith('f ') and material == SPANDAU:
+            mine.append((k, [c.split('/') for c in line.split()[1:]]))
+    if not mine:
+        return 0
+    faces = [[int(c[0]) - 1 for c in corners] for _, corners in mine]
+    shade = acgunmetal.wear(v, faces)
+    for i in sorted({i for f in faces for i in f}):
+        parts = body[rows[i]].split()
+        if len(parts) > 4:
+            body[rows[i]] = ' '.join(parts[:4] + ['%.4g' % min(float(a) * shade[i], 1.0) for a in parts[4:7]])
+    fresh, laid = [], []
+    for (_, corners), f in zip(mine, faces):
+        q = v[f]
+        across = np.abs(np.cross(q[1] - q[0], q[2] - q[0]))
+        a, b = [i for i in range(3) if i != int(np.argmax(across))]
+        for c, one in zip(corners, q):
+            fresh.append('vt %.5f %.5f' % (one[a] / acgunmetal.TILE, one[b] / acgunmetal.TILE))
+            c[1] = str(count + len(fresh))
+        laid.append('f ' + ' '.join('/'.join(c) for c in corners))
+    gone = {k for k, _ in mine}
+    kept = [l for k, l in enumerate(body) if k not in gone]
+    kept = [l for i, l in enumerate(kept)
+            if not l.startswith('usemtl ') or (i + 1 < len(kept) and kept[i + 1].startswith('f '))]
+    rewood.write_obj(path, kept, rest, count, fresh, {M + 'gunsteel': laid})
+    return len(laid)
+
+
 # ---- moving the faces
 
 def move(path, at):
@@ -245,11 +343,14 @@ def move(path, at):
     for k, line in enumerate(body):
         if line.startswith('usemtl '):
             material = line.split()[1]
-        elif line.startswith('f ') and material in (SKIN, ENGINE):
+        elif line.startswith('f ') and material in (SKIN, ENGINE, INTERIOR):
             corners = [c.split('/') for c in line.split()[1:]]
             p = v[[int(c[0]) - 1 for c in corners]]
             uv = vt[[int(c[1]) - 1 for c in corners]]
-            what = 'engine' if material == ENGINE else kind(parts_of(at, uv), p, uv)
+            if material == INTERIOR:                    # interior/interieur, the sheet's oak: the lining
+                what = 'lining' if (uv[:, 0] % 1 < 0.5).all() and (uv[:, 1] % 1 > 0.5).all() else None
+            else:
+                what = 'engine' if material == ENGINE else kind(parts_of(at, uv), p, uv)
             if what:
                 kinds[what].append((k, corners, p, uv))
     if not kinds:
@@ -257,7 +358,7 @@ def move(path, at):
     fresh, groups, gone = [], collections.defaultdict(list), set()
     for what, faces in kinds.items():
         places, uvs = [f[2] for f in faces], [f[3] for f in faces]
-        laid = {'nose': lay_nose, 'tail': lay_tail, 'wheel': lay_wheel,
+        laid = {'nose': lay_nose, 'lining': lay_lining, 'tail': lay_tail, 'wheel': lay_wheel,
                 'tubes': lambda q: aeg.lay_tile(q, CAST), 'wires': lambda q: aeg.lay_tile(q, BLUED),
                 'propeller': lambda q: lay_propeller(q, uvs), 'engine': lambda q: lay_engine(q, uvs)}[what](places)
         for (k, corners, _, _), (target, uv) in zip(faces, laid):
@@ -281,8 +382,12 @@ def main():
     total = collections.Counter()
     for path in paths:
         total.update(move(path, at))
+    total['gun'] = gun(os.path.join(FOLDER, 'fokker-e3.obj'))
+    total = +total
     cowl()
     linen()
+    lining()
+    glass()
     aeg.propeller([os.path.join(FOLDER, 'propeller.obj')])
     varnish()
     for file in glob.glob(os.path.join(FOLDER, 'oberursel-ui*')):          # the engine's sheet, which nothing wears
