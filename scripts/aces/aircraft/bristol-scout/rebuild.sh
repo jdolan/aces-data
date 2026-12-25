@@ -1,0 +1,23 @@
+#!/bin/bash
+# Rebuilds the Bristol Scout's finishes and skins in this checkout, from the shipped OBJs and the sources.
+#   rebuild.sh
+# The parts that are not fabric take materials of their own (finishes.py), then the skins' relief and clean skins
+# are made (acsurfaces.py), their texels classed and the liveries worn (acdetail.py). convert.sh makes the OBJs.
+set -euo pipefail
+HERE=$(cd "$(dirname "$0")" && pwd); A=$(cd "$HERE/.." && cd .. && pwd); ROOT=$(cd "$A/../.." && pwd)
+PY=${ACES_PYTHON:-/Users/jdolan/Coding/quetoo/src/tools/.venv/bin/python3}
+# the heavy steps wait for a turn, where many aircraft are built at once
+HEAVY=$HOME/Coding/aces-sources/tools/pictures/heavy.sh; [ -x "$HEAVY" ] || HEAVY=
+cd "$ROOT"
+# first, so that the skins are made for the faces that still wear them
+$PY -I -B "$HERE/finishes.py"
+$PY -I -B "$HERE/panels.py"
+$HEAVY $PY -I -B "$A/acsurfaces.py" build "$A/surfaces/bristol-scout.py"
+$PY -I -B "$A/acdetail.py" classes "$A/detail/bristol-scout.py"
+$HEAVY $PY -I -B "$A/acdetail.py" build "$A/detail/bristol-scout.py"
+$PY -I -B "$A/acsurfaces.py" mats "$A/surfaces/bristol-scout.py"
+# A rebuild resets what Jay saved from the viewer: the skins' specularity (3.25) and the roughness of the dials',
+# the glasses', the brass's and the sight's materials (0). Every .mat that was there before is put back as it was.
+D=target/aces/models/aircraft/bristol-scout
+for f in $(git diff --name-only -- "$D/*.mat"); do [ -e "$f" ] && git checkout -- "$f"; done
+echo done

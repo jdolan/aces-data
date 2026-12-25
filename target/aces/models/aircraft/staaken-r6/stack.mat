@@ -1,0 +1,6 @@
+{
+	diffusemap aircraft/staaken-r6/stack
+	roughness 1
+	hardness 1
+	specularity 1.5
+}

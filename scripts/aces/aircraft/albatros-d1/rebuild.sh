@@ -1,0 +1,25 @@
+#!/bin/bash
+# Rebuilds the Albatros D.I's skins, maps and liveries in this checkout, from the shipped OBJs and the upscales:
+#   rebuild.sh
+# The fuselage sheets varnished (plywood.py); then finishes.py, so that the skins are made for the faces that still
+# wear them, and edges.py for the tail's edges; then the relief and the clean skins (acsurfaces.py), the classes, the wear and the liveries (acdetail.py),
+# the materials' roughness, and the varnish's sheen (varnish.py).
+# convert.sh makes the OBJs afresh from FlightGear's model; run this after it.
+# It is one heavy job: where many aircraft are built at once, it waits for a single turn, and holds it throughout.
+set -euo pipefail
+HERE=$(cd "$(dirname "$0")" && pwd); A=$(cd "$HERE/../.." && pwd); ROOT=$(cd "$A/../.." && pwd)
+PY=${ACES_PYTHON:-python3}
+HEAVY=$HOME/Coding/aces-sources/tools/pictures/heavy.sh
+if [ -x "$HEAVY" ] && [ -z "${ACES_HEAVY_HELD:-}" ]; then
+    ACES_HEAVY_HELD=1 exec "$HEAVY" bash "$0" "$@"
+fi
+cd "$ROOT"
+$PY -I -B "$HERE/plywood.py"
+$PY -I -B "$HERE/finishes.py"
+$PY -I -B "$HERE/edges.py"
+$PY -I -B "$A/acsurfaces.py" build "$A/surfaces/albatros-d1.py"
+$PY -I -B "$A/acdetail.py" classes "$A/detail/albatros-d1.py"
+$PY -I -B "$A/acdetail.py" build "$A/detail/albatros-d1.py"
+$PY -I -B "$A/acsurfaces.py" mats "$A/surfaces/albatros-d1.py"
+$PY -I -B "$HERE/varnish.py"
+echo done

@@ -1,5 +1,6 @@
-"""The SPAD VII's liveries: see aclivery.py. The default is a French one: the factory camouflage, French roundels
-and rudder, and a V with a bird on each side of the fuselage."""
+"""The SPAD VII's liveries: see aclivery.py. The default is a plain French one: the factory camouflage, French roundels
+and rudder. The source's V with a bird on each side of the fuselage, one pilot's own, is painted out of
+the skin before anything is made of it (aircraft/spad-s7/plain.py)."""
 import numpy as np
 import marks, emblems
 
@@ -40,8 +41,7 @@ def guynemer_marks(P, N):
 ABOUT['guynemer'] = ("Georges Guynemer's SPAD VII S254 'Vieux Charles' of N3 / SPA 3, the Storks, 1917: French roundels "
                      "and rudder, the stork, the name.")
 LIVERIES['guynemer'] = {
-    'texture': [dict(op='inpaint', texels=boxes(*OLD_V)),
-                dict(op='draw', draw=guynemer_marks)],
+    'texture': [dict(op='draw', draw=guynemer_marks)],
 }
 # <</guynemer>>
 
@@ -62,7 +62,6 @@ LIVERIES['baracca'] = {
         dict(op='recolour', **{'from': RED}, to=GREEN_I, texels=in_roundels),
         dict(op='recolour', **{'from': BLUE}, to=RED, texels=in_roundels),
         dict(op='recolour', **{'from': BLUE}, to=GREEN_I, texels=boxes(*RUDDERS)),
-        dict(op='inpaint', texels=boxes(*OLD_V)),
         dict(op='draw', draw=baracca_marks),
     ],
 }

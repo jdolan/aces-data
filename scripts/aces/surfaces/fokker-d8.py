@@ -18,7 +18,7 @@ ROUGHNESS = 2.0
 # Each band of the conversion's atlases, classed by its rectangle.
 ATLAS = json.load(open(os.path.join(SOURCE, 'atlas.json')))
 REGIONS = [dict(skin=skin, rect=tuple(rect), cls=cls) for skin, bands in sorted(ATLAS.items())
-           for cls, rect in sorted(bands.items())]
+           for cls, rect in sorted(bands.items()) if skin in ('wings', 'fuselage', 'fabric', 'tail')]
 
 
 def skin(name, cls, **kw):
@@ -26,27 +26,32 @@ def skin(name, cls, **kw):
 
 
 # The fabric is printed in its colours, so nothing of its paint is relief: no edge of a polygon stands up.
-CLASSES = dict(CLASSES, **{c: dict(CLASSES[c], detail=0.0) for c in ('fabric', 'ribbed')})
+# Its weave is a third of the classes': at theirs the white rudder and the fuselage read as sacking.
+CLASSES = dict(CLASSES, **{c: dict(CLASSES[c], detail=0.0, weave=0.008, tint_weave=0.008) for c in ('fabric', 'ribbed')})
 
 SKINS = {
     # The wing is skinned in plywood, smooth; its ailerons are fabric.
     'wings': skin('wings', 'plywood'),
-    'fuselage': skin('fuselage', 'fabric'),
+    # finishes.py takes the struts, tyres and fittings off it, onto materials of their own
+    'fuselage': skin('fuselage', 'fabric', rewooded=True),
     'fabric': skin('fabric', 'fabric'),
     # The tailplane and elevator, doped linen over ribs that run fore and aft, at a spacing guessed
     # (0.25 m), mirrored about the centre line.
-    'tail': skin('tail', 'ribbed', ribs=[ridge(ROUGHNESS, name='tail', objects=r'^tail$', span='z', mirror=True,
+    # Half the drawn height: the tailplane lies level in the sun, where 0.25 m ribs at full height banded it.
+    'tail': skin('tail', 'ribbed', ribs=[ridge(ROUGHNESS, 0.5, name='tail', objects=r'^tail$', span='z', mirror=True,
                                                spacing=0.25, offset=0.0)]),
-    'propeller': skin('propeller', 'prop'),
-    # The rotary's cylinders and crankcase and the guns, whose faces all sample the middle of a texture
-    # of one colour.
-    'iron': skin('iron', 'fittings'),
-    'alloy': skin('alloy', 'fittings'),
 }
 
+# Hardness and specularity are what Jay saved from the viewer, material by material.
 MATERIALS = [
-    (r'wings|fuselage|fabric|tail(-[a-z0-9]+)?', dict(hardness=2.0, specularity=1.5)),             # and its liveries'
-    (r'propeller|iron|alloy|gun', dict(hardness=2.5, specularity=2.0)),
+    (r'wings', dict(hardness=1.0, specularity=2.5)),
+    (r'fuselage', dict(hardness=1.0, specularity=3.25)),
+    (r'fabric', dict(hardness=1.0, specularity=2.25)),
+    (r'tail(-[a-z0-9]+)?', dict(hardness=1.0, specularity=1.25)),                                 # and its liveries'
+    # the steel tubes' paint, the propeller and the tail skid, which finishes.py writes whole
+    (r'tube|propeller|skid|gunsteel', dict()),
+    # the model's own guns, until acborrow.py sets the Albatros D.III's Spandaus in their place
+    (r'gun', dict(hardness=2.5, specularity=2.0)),
     # the Dr.I's cockpit, as the Dr.I's recipes made it
     (r'(brushed_alloy|dirtmap|wood1)(_[0-9a-f]{6})?|spring|dials', dict()),
 ]

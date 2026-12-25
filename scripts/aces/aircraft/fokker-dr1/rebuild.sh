@@ -1,0 +1,13 @@
+#!/bin/bash
+# Rebuilds the Fokker Dr.I as it ships from what convert.sh made, in order. Run it from the aces-data checkout,
+# through heavy.sh. pad_islands.py, which mends the upscaled skin in aces-sources, runs once and is not part of it.
+set -euo pipefail
+PY=${ACES_PYTHON:-/Users/jdolan/Coding/quetoo/src/tools/.venv/bin/python3}
+A=scripts/aces/aircraft/fokker-dr1
+$PY -I -B $A/finishes.py
+$PY -I -B $A/board.py
+$PY -I -B $A/crosses.py
+$PY -I -B scripts/aces/acleather.py scripts/aces/surfaces/fokker-dr1.py
+$PY -I -B scripts/aces/acsurfaces.py build scripts/aces/surfaces/fokker-dr1.py
+$PY -I -B scripts/aces/acdetail.py classes scripts/aces/detail/fokker-dr1.py
+$PY -I -B scripts/aces/acdetail.py build scripts/aces/detail/fokker-dr1.py
