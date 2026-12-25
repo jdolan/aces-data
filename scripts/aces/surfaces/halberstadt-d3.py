@@ -23,8 +23,10 @@ RIBS = 0.5
 # The cloth is painted in its colours, so nothing of its paint is relief: no edge of a blotch or a cross
 # stands up, and no mottle of the paint is raised into stucco.
 CLASSES = dict(CLASSES, **{c: dict(CLASSES[c], detail=0.0) for c in ('fabric', 'ribbed')})
-# The fuselage's weave at half the fleet's: it read as sacking close up, on the white panel most of all.
-CLASSES['fabric'] = dict(CLASSES['fabric'], weave=0.0125, tint_weave=0.01)
+# The weave at a fifth of the fleet's: its threads are a centimetre apart at these skins' texels, and even at half
+# they read as sacking close up, on the fuselage's white panel (class ribbed, as the tail's cloth) most of all.
+for c in ('fabric', 'ribbed'):
+    CLASSES[c] = dict(CLASSES[c], weave=0.005, tint_weave=0.004)
 
 # Each band of the conversion's atlases, classed by its rectangle.
 ATLAS = json.load(open(os.path.join(SOURCE, 'atlas.json')))
