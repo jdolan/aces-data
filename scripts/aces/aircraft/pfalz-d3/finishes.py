@@ -103,6 +103,8 @@ def kind(name, material, faces, lo, hi):
     if abs(y) > 1.0 and size[2] > 1.2:
         return SPRUCE if size[0] > 0.3 else STEEL                       # the axle's fairing, its axle
     if x > 2.05 and y > 0.3:
+        if abs(z) > 0.35 and y > 0.55:
+            return EXHAUST                                              # the collector's joint: no rust, no glitter
         if long > 1.0:
             return COWL                                                 # the cowl's top
         if size[1] > 0.25 and size[0] < 0.2:

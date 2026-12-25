@@ -439,6 +439,30 @@ def paint_propeller():
         os.remove(os.path.join(FOLDER, 'propeller.png'))       # the old cut-out picture, which the new one replaces
 
 
+def paint_panel():
+    """The cockpit's atlas keeps its instruments. Its flat patches are the source's: a light blue that the walls and
+    frames wear, a slate around the dials, and an orange plank. Inside, a Pfalz is varnished plywood and grey metal:
+    the blues go to a dull ply and a dark grey, the plank loses its orange, and the dials' white comes down a little.
+    Done once: an atlas with no blue left is left alone."""
+    from PIL import Image
+    path = os.path.join(FOLDER, 'panel.jpg')
+    a = np.asarray(Image.open(path).convert('RGB')).astype(np.float32)
+    r, g, b = a[..., 0], a[..., 1], a[..., 2]
+    blue = (b > r + 14) & (b >= g)
+    if blue.mean() < 0.02:
+        return
+    lum = a.mean(-1)
+    light = blue & (lum > 118)
+    out = a.copy()
+    out[blue & ~light] = (np.array((58.0, 60.0, 60.0)) / 96.0)[None] * lum[blue & ~light][:, None]      # slate: dark grey metal
+    out[light] = (np.array((122.0, 104.0, 78.0)) / 134.0)[None] * lum[light][:, None]                    # light blue: dull ply
+    wood = (r > g + 30) & (g > b + 25) & ~blue
+    out[wood] = a[wood] * np.array((0.66, 0.70, 0.80))                                                   # the plank, less orange
+    white = (lum > 215) & (np.ptp(a, -1) < 22)
+    out[white] = a[white] * 0.86                                                                         # dial faces: ivory, not stark
+    Image.fromarray(np.clip(out, 0, 255).astype(np.uint8)).save(path, quality=92)
+
+
 def paint_cowl():
     n = 512
     cloud = noise((n, n), 90, 1930).astype(np.float32)
@@ -485,6 +509,7 @@ def main():
             said.append('%d of %s' % (moved, name))
     paint_wings()
     paint_cowl()
+    paint_panel()
     paint_propeller()
     paint_iron()
     paint_exhaust()
