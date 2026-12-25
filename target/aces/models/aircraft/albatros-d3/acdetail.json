@@ -67,6 +67,10 @@
    "gloss_median": 20.2,
    "spec_mean": 0.14
   },
+  "richthofen": {
+   "gloss_median": 20.2,
+   "spec_mean": 0.14
+  },
   "specularity": 3.25
  },
  "spandau": {

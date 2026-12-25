@@ -60,6 +60,11 @@
    "roughness": 2,
    "specularity": 1.5
   },
+  "int-wood-richthofen": {
+   "hardness": 2.0,
+   "roughness": 2,
+   "specularity": 1.5
+  },
   "int-wood_glass": {
    "hardness": 3.0,
    "roughness": 0.0,
