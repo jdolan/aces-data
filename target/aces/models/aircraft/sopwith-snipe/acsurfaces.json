@@ -134,14 +134,14 @@
     "fabric": {
      "spec_mean": 0.18,
      "texels": 1216491,
-     "tilt_mean": 0.84,
-     "tilt_p95": 1.71
+     "tilt_mean": 0.85,
+     "tilt_p95": 1.72
     },
     "metal": {
-     "spec_mean": 0.552,
+     "spec_mean": 0.551,
      "texels": 682406,
-     "tilt_mean": 0.11,
-     "tilt_p95": 0.28
+     "tilt_mean": 0.12,
+     "tilt_p95": 0.36
     }
    },
    "source": "fuselage.jpg"
@@ -184,8 +184,8 @@
     "ribbed": {
      "spec_mean": 0.177,
      "texels": 574720,
-     "tilt_mean": 4.9,
-     "tilt_p95": 19.18
+     "tilt_mean": 3.53,
+     "tilt_p95": 13.38
     }
    },
    "source": "tail.jpg"
@@ -195,8 +195,8 @@
     "ribbed": {
      "spec_mean": 0.18,
      "texels": 2281833,
-     "tilt_mean": 6.42,
-     "tilt_p95": 19.55
+     "tilt_mean": 4.56,
+     "tilt_p95": 13.69
     }
    },
    "source": "wings.jpg"

@@ -12,8 +12,10 @@ AIRCRAFT = 'sopwith-snipe'
 HERE = os.path.dirname(os.path.abspath(__file__))
 SOURCE = os.path.normpath(os.path.join(HERE, '..', '..', '..', 'src', 'aces', 'aircraft', AIRCRAFT))
 
-# The ribs' flanks, in degrees: softer than the fleet's 30, which stood as dark bands across the aluminium dope.
-RIB_LIMIT = 20.0
+# The ribs' flanks, in degrees: far softer than the fleet's 30, which stood as dark bands across the aluminium dope.
+# The Smithsonian's E8082 and the airworthy F2367 show their ribs as faint lines, with hardly a shadow, above and
+# below (photos/sopwith-snipe/nasm-10192.jpg, nasm-palt-2014.jpg, f2367-wb-1.jpg).
+RIB_LIMIT = 14.0
 
 # The relief as the engine draws it, the D.IV's (see LIVERIES.md).
 ROUGHNESS = 2.0

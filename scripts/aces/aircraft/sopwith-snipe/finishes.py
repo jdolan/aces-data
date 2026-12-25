@@ -13,7 +13,7 @@ of one flat colour each, and its airscrew grey.
 - the Bentley's cylinders, pushrods and plates: the shared blued steel; its crankcase and the airframe's small
   castings: the shared cast aluminium; its induction pipes: the shared copper
 - the Vickers guns and the Aldis sight: the shared blued steel
-- the airscrew: laminated wood, painted from each texel's place on the blade
+- the airscrew: laid out afresh; a laminated boss, painted from each texel's place, and grey-painted blades
 
 The laying and the propeller's painting are the AEG G.IV's (aircraft/aeg-g4/metals.py), imported. Run it after
 acsurfaces.py and acdetail.py, before acocclusion.py: run again it moves nothing. Run with Python's -I; needs
@@ -47,7 +47,12 @@ A.FINISH = dict(A.FINISH, **FINISH)
 # the conversion's flat materials that nothing wears after this
 FLAT = ('iron', 'brass', 'gun')
 
-GREY = (92.0, 94.0, 97.0)           # the struts' grey paint: far darker than it looks, the sun is strong
+# The struts' and legs' light grey paint, as the Smithsonian's E8082 and the airworthy F2367 have them
+# (photos/sopwith-snipe/nasm-10192.jpg, f2367-wb-1.jpg): darker here than it looks, the sun is strong.
+GREY = (116.0, 120.0, 124.0)
+# The airscrew's blades, painted grey out from a varnished boss, on the same two machines.
+BLADE = (104.0, 109.0, 114.0)
+BOSS = 0.19                         # metres from the shaft to where the paint begins
 YELLOW = (196.0, 134.0, 34.0)       # the wheel covers' dope, the maker's flight colour
 
 
@@ -107,6 +112,31 @@ def lay_airscrew(places):
             u = 0.01 + 0.48 * (along / reach * 0.5 + 0.5) + (0.5 if n[X] < 0 else 0.0)
             out.append(('propeller', list(zip(u, 0.11 + 0.88 * (chord / width * 0.5 + 0.5)))))
     return out
+
+
+def paint_blades(paths):
+    """Paints the blades grey beyond the boss, in the picture that the AEG's propeller() drew: lay_airscrew() put
+    each texel's place along the blade in its u."""
+    from scipy import ndimage
+    points = np.concatenate([p for path in paths for p, _ in A.faces_of(path, 'propeller')])
+    flat = points[:, (UP, ACROSS)]
+    blade = np.linalg.svd(flat - flat.mean(0), full_matrices=False)[2][0]
+    reach = np.abs(flat @ blade).max() * 1.02
+    file = lambda end: os.path.join(FOLDER, 'propeller' + end)
+    colour = np.array(Image.open(file('.jpg')).convert('RGB')).astype(float)
+    h, w = colour.shape[:2]
+    u, v = A.grid(w, h)
+    along = np.abs(((u % 0.5) - 0.01) / 0.48 * 2 - 1) * reach
+    paint = np.clip((along - BOSS) / 0.004, 0, 1) * (v > 0.095)
+    broad = noise((h, w), 40, 1971)
+    colour = colour * (1 - paint[..., None]) + np.array(BLADE) * (1 + 0.04 * broad)[..., None] * paint[..., None]
+    Image.fromarray(np.clip(colour, 0, 255).round().astype(np.uint8)).save(file('.jpg'), quality=92)
+    n = np.array(Image.open(file('_norm.jpg')).convert('RGB')).astype(float)
+    n = n * (1 - paint[..., None]) + np.array((127.5, 127.5, 255.0)) * paint[..., None]
+    Image.fromarray(np.clip(n, 0, 255).round().astype(np.uint8)).save(file('_norm.jpg'), quality=92)
+    g = np.array(Image.open(file('_spec.png'))).astype(float)
+    g = g * (1 - paint[..., None]) + np.array((46.0, 46.0, 46.0, 150.0)) * paint[..., None]
+    Image.fromarray(np.clip(g, 0, 255).round().astype(np.uint8)).save(file('_spec.png'))
 
 
 def relay(path):
@@ -183,6 +213,7 @@ def main():
     relaid = sum(relay(p) for p in blades)
     A.propeller(blades)
     calm('propeller')
+    paint_blades(blades)
     total = dict.fromkeys(('fittings', 'iron', 'alloy', 'brass', 'gun'), 0)
     for path in paths:
         file = os.path.basename(path)
