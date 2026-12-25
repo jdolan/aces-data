@@ -39,5 +39,7 @@ fi
 "$PYTHON" -I "$Q/scripts/aces/acsurfaces.py" mats "$SURFACES"
 # the observer's Lewis and its post leave the airframe, to be drawn in their hands
 "$PYTHON" -I "$Q/scripts/aces/acweapon.py" $NAME
+# the engine, guns, struts, wires, wheels, propeller and woodwork take materials of their own, and the shared ones
+"$PYTHON" -I "$HERE/$NAME/metals.py"
 # the ambient occlusion of what ships, last: whatever writes an OBJ again drops it
 "$PYTHON" -I "$Q/scripts/aces/acocclusion.py" $NAME

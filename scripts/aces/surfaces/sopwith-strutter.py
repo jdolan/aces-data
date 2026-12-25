@@ -52,6 +52,12 @@ SKINS = {
 MATERIALS = [
     (r'wings|fuselage|tail(-[a-z0-9]+)?', dict(hardness=2.0, specularity=1.5)),
     (r'fittings|parabellum|iron|alloy|brass|gun', dict(hardness=2.0, specularity=2.0)),
-    (r'propeller|dials', dict(hardness=2.5, specularity=3.0)),
+    (r'dials', dict(hardness=2.5, specularity=3.0)),
     (r'glass', dict()),                       # the windscreen, blended, as an aircraft's glass is
+    # the engine's, cowling's, wheels' and propeller's own, which aircraft/sopwith-strutter/metals.py writes whole,
+    # last: the same values
+    (r'cylinder', dict(roughness=1.0, hardness=1.5, specularity=2.0)),
+    (r'cowl', dict(roughness=0.5, hardness=1.5, specularity=2.0)),
+    (r'cover', dict(roughness=1.0, hardness=1.0, specularity=1.25)),
+    (r'propeller', dict(roughness=0.75, hardness=1.25, specularity=3.0)),
 ]

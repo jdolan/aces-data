@@ -8,6 +8,8 @@ AIRCRAFT = 'sopwith-strutter'
 
 globals().update(places(AIRCRAFT, rotary=True))
 PATCHES = 6
+# the castor oil lightly: at full strength it lies along the fuselage in brown stripes, as wood grain on cloth
+OIL = 0.3
 
 
 def plain(cls):

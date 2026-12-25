@@ -61,3 +61,6 @@ EYE = (2.30, 0.0, 1.76)
 SEATS = [('the pilot', (2.45, 0.0, 0.99)), ('the observer, standing at his ring', (0.92, 0.0, 1.17))]
 
 GLASS = (200, 215, 225, 50)     # the windscreen's
+
+# The wings' atlas at 4096: at 2048 the roundels' edges and the weathering are soft from as near as the viewer goes.
+SKINS = dict(wings=dict(size=(4096, 4096), margin=12))
