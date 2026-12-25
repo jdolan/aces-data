@@ -37,5 +37,7 @@ fi
 "$PYTHON" -I "$Q/scripts/aces/acdetail.py" build "$DETAIL"
 # acsurfaces.py sets each layered material's roughness only once acdetail.py has named its normal map
 "$PYTHON" -I "$Q/scripts/aces/acsurfaces.py" mats "$SURFACES"
+# the struts, wires, wheels, engine, guns and airscrew on materials of their own
+"$PYTHON" -I "$HERE/$NAME/finishes.py"
 # the ambient occlusion of what ships, last: whatever writes an OBJ again drops it
 "$PYTHON" -I "$Q/scripts/aces/acocclusion.py" $NAME
