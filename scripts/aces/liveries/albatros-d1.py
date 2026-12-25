@@ -16,6 +16,10 @@ def whole(fuse, wings):
 
 ABOUT, LIVERIES = {}, {}
 
+# The default: the model's own albd2_F, a plain varnished machine with the national crosses, laid over the clean skin,
+# which is the bare airframe without them (aircraft/albatros-d1/plywood.py).
+DEFAULT = {'albd2_f': [dict(op='image', image=os.path.join(UP, 'albd2_F_varnished.png'))]}
+
 ABOUT['jasta4'] = ("An Albatros D.I of Jasta 4, autumn 1916, as FlightGear paints its serial D.460/16, one of the "
                    "D.I's first fifty (D.421/16 to D.470/16): a varnished plywood fuselage, the tail green, the wings "
                    "green, red-brown and pale khaki above and pale blue below.")

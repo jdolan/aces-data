@@ -7,7 +7,11 @@ spinner near white.
 
     plywood.py [ACES_SOURCES]
 
-Writes <sheet>_varnished.png beside each upscale in albatros-d1/up; the surfaces and livery recipes name those. The
+Writes <sheet>_varnished.png beside each upscale in albatros-d1/up; the livery recipe names those. It also writes
+the bare airframe, the default's sheet with its four crosses painted out (albd2_F_bare.png, and albd2_F_bare_source.png
+at the source's 1024 texels): the surfaces recipe makes the clean skin and the relief from those, so that no livery
+shows the default's crosses through its paint, in the normal and specular maps either. The default's crosses are then
+a livery step (liveries/albatros-d1.py, DEFAULT), as the Albatros D.Va's are. The
 flying D.II replicas (photos/albatros-d1) and the surviving D.Vas (photos/albatros-d5) are amber to honey under a
 clear gloss, their metal a mid grey-green. Run with Python's -I; needs numpy, scipy and Pillow. A rerun writes the same.
 """
@@ -21,6 +25,19 @@ UP = os.path.join(SOURCES, 'albatros-d1', 'up')
 SHEETS = ('albd2_F', '460-16F', '1782-16F', '1773-16F', '910-16F')
 VARNISH = (0.94, 1.05, 0.72)        # the wood: (152, 91, 55) to about (143, 96, 40), amber toward the honey of the D.II
 METAL = 0.74                        # the grey-green: the spinner's (129, 131, 108) to about (95, 97, 80)
+# the default's crosses with their white fields, in the upscale's 2048 texels from its top left: the fuselage's two,
+# and the two on the fin and rudder
+CROSSES = ((578, 818, 778, 1020), (578, 1374, 778, 1573), (52, 1086, 272, 1301), (280, 1714, 497, 1930))
+
+
+def bare(rgb):
+    """A sheet without the default's crosses: each one's box filled from what lies about it."""
+    import cv2
+    scale = rgb.shape[0] / 2048
+    mask = np.zeros(rgb.shape[:2], np.uint8)
+    for x0, y0, x1, y1 in CROSSES:
+        mask[int(y0 * scale):int(y1 * scale), int(x0 * scale):int(x1 * scale)] = 255
+    return cv2.inpaint(rgb, mask, 6, cv2.INPAINT_TELEA)
 
 
 def ramp(x, a, b):
@@ -40,5 +57,10 @@ for name in SHEETS:
     metal = (1 - ramp(sat, 0.18, 0.26)) * ramp(g - b, -0.01, 0.02) * ramp(lum, 0.25, 0.35) * (1 - ramp(lum, 0.62, 0.74))
     metal = ndimage.gaussian_filter(metal, 1.0)[..., None] * (1 - wood)
     out = out * (1 - metal) + out * METAL * metal
-    Image.fromarray(np.round(np.clip(out, 0, 1) * 255).astype(np.uint8)).save(os.path.join(UP, name + '_varnished.png'))
+    out = np.round(np.clip(out, 0, 1) * 255).astype(np.uint8)
+    Image.fromarray(out).save(os.path.join(UP, name + '_varnished.png'))
+    if name == SHEETS[0]:
+        Image.fromarray(bare(out)).save(os.path.join(UP, name + '_bare.png'))
+        small = Image.open(os.path.join(UP, name + '.png')).convert('RGB').resize((1024, 1024), Image.LANCZOS)
+        Image.fromarray(bare(np.asarray(small))).save(os.path.join(UP, name + '_bare_source.png'))
     print(name, 'wood %.2f metal %.2f' % (wood.mean(), metal.mean()))

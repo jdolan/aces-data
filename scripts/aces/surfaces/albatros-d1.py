@@ -28,7 +28,9 @@ CLASSES = dict(CLASSES, plywood=dict(CLASSES['plywood'], detail=0.8, grain=0.004
 
 SKINS = {
     'albd2_f': dict(
-        source='albd2_F.png', material='aircraft/albatros-d1/albd2_f', diffuse=UP + '/albd2_F_varnished.png',     # aircraft/albatros-d1/plywood.py's
+        # the bare airframe, without the default's crosses (aircraft/albatros-d1/plywood.py): no livery shows them through
+        source=os.path.expanduser(UP + '/albd2_F_bare_source.png'), material='aircraft/albatros-d1/albd2_f',
+        texture='albd2_F.png', diffuse=UP + '/albd2_F_bare.png',
         rewooded=True,
         rules=[
             (r'/Rudder$', 'ribbed'),
