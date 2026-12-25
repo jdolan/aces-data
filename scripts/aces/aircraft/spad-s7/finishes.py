@@ -166,7 +166,7 @@ def varnish():
 
 # colours that the photographs settle (surfaces/spad-s7.py names them)
 COVER_COLOUR = (196.0, 182.0, 148.0)
-LEG_COLOUR = (61.0, 51.0, 37.0)        # the nose's brown (cowl.py)
+LEG_COLOUR = (112.0, 103.0, 84.0)      # the pale beige of the Le Bourget and Kbely machines' legs
 PIPE_COLOUR = (33.0, 29.0, 27.0)       # a brown as dark as (58, 47, 40) read salmon in the sun
 
 
