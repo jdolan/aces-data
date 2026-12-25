@@ -54,6 +54,8 @@ DIAL_MAT = """{
 	roughness 0
 	hardness 2
 	specularity 2
+	normalmap aircraft/%(aircraft)s/%(name)s_norm
+	specularmap aircraft/%(aircraft)s/%(name)s_spec
 }
 """
 

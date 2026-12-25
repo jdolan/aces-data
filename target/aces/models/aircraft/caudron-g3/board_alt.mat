@@ -3,4 +3,6 @@
 	roughness 0
 	hardness 2
 	specularity 2
+	normalmap aircraft/caudron-g3/alt_norm
+	specularmap aircraft/caudron-g3/alt_spec
 }
