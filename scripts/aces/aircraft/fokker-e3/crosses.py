@@ -106,6 +106,9 @@ def redraw(sheet, box):
 # the lower surfaces' islands lie this far below the upper ones' on the old sheet, laid out alike
 UNDER = 346
 RIBS = (('wing', 0.30, 0.37), ('elevator', 0.22, 0.0))     # spacing and offset, in metres: the recipe's rib sets
+# the fuselage frame's uprights, which show faintly through the cloth: their spacing, the first one's place along the
+# fuselage, a shadow's half-width, where the metal panels begin (all in metres), and how dark the shadow is
+FRAME = (0.48, -2.88, 0.02, 1.3, 0.93)
 TAPE, SHADE = 0.007, 0.87                                   # a line's half-width in metres, and how dark it is
 
 
@@ -135,8 +138,9 @@ def tapes(sheet):
                 p = np.array([v[int(c[0]) - 1] for c in corners])
                 uv = np.array([vt[int(c[1]) - 1] for c in corners])
                 n = np.cross(p[1] - p[0], p[2] - p[0])
-                if abs(p[:, 2]).min() < 0.05 or abs(n[1]) < 0.7 * np.linalg.norm(n):
-                    continue                                    # the fuselage and the rudder; edges
+                frame = os.path.basename(path) == 'fokker-e3.obj'      # the fuselage: its frame's uprights
+                if not frame and (abs(p[:, 2]).min() < 0.05 or abs(n[1]) < 0.7 * np.linalg.norm(n)):
+                    continue                                    # the rudder; edges
                 spacing, offset = RIBS[1][1:] if p[:, 0].mean() < -2.0 else RIBS[0][1:]
                 xy = np.stack([uv[:, 0] % 1 * SIZE, (1 - uv[:, 1] % 1) * SIZE], 1)
                 x0, y0 = np.floor(xy.min(0)).astype(int)
@@ -147,10 +151,16 @@ def tapes(sheet):
                 ys, xs = np.mgrid[y0:y1, x0:x1]
                 w = np.linalg.solve(e, np.stack([xs.ravel() + 0.5 - xy[0, 0], ys.ravel() + 0.5 - xy[0, 1]]))
                 inside = (w[0] >= -0.01) & (w[1] >= -0.01) & (w[0] + w[1] <= 1.01)
+                at = (ys.ravel() % SIZE, xs.ravel() % SIZE)
+                if frame:
+                    x = p[0, 0] + w[0] * (p[1, 0] - p[0, 0]) + w[1] * (p[2, 0] - p[0, 0])
+                    away = np.abs((x - FRAME[1] + FRAME[0] / 2) % FRAME[0] - FRAME[0] / 2)
+                    line = np.clip(1 - away / FRAME[2], 0, 1) ** 2 * (x > FRAME[1] - 0.01) * (x < FRAME[3]) * inside
+                    shade[at] = np.minimum(shade[at], 1 - (1 - FRAME[4]) * line)
+                    continue
                 z = np.abs(p[0, 2] + w[0] * (p[1, 2] - p[0, 2]) + w[1] * (p[2, 2] - p[0, 2]))
                 away = np.abs((z - offset + spacing / 2) % spacing - spacing / 2)
                 line = np.clip(1.5 - away / TAPE, 0, 1) * (z > offset - TAPE) * inside
-                at = (ys.ravel() % SIZE, xs.ravel() % SIZE)
                 shade[at] = np.minimum(shade[at], 1 - (1 - SHADE) * line)
     sheet[:] = np.clip(sheet * shade[..., None], 0, 255).round()
     return int((shade < 1).sum())
