@@ -472,8 +472,8 @@ def paint_hull():
 
         # the frames under the linen, and the plywood's seams
         d = np.abs((along + 8.84 + 0.31) % 0.62 - 0.31) + 9.0 * ((along > PLY - 0.3) | (along < -8.9))
-        z += 0.9 * ridge(d, 0.016) * fabric
-        c *= (1 + 0.035 * ridge(d, 0.012) * fabric)[..., None]
+        z += 0.5 * ridge(d, 0.016) * fabric
+        c *= (1 + 0.02 * ridge(d, 0.012) * fabric)[..., None]
         for seam in (PLY, 7.64, 8.36):
             line = ridge(along - seam, 0.004)
             z -= 0.5 * line
@@ -482,11 +482,11 @@ def paint_hull():
             up, low = np.interp(along, top[:, 0], top[:, 1]), np.interp(along, bottom[:, 0], bottom[:, 1])
             for edge, sign in ((up, -1), (low, 1)):              # the longerons, and their tapes
                 d = across - (edge + sign * 0.045)
-                z += 0.8 * ridge(d, 0.018) * fabric
+                z += 0.45 * ridge(d, 0.018) * fabric
                 c *= (1 + 0.03 * ridge(d, 0.02) * fabric)[..., None]
             for part in (0.36, 0.68):                            # the stringers between them
                 d = across - (low + (up - low) * part)
-                z += 0.45 * ridge(d, 0.014) * fabric * (along < 2.0)
+                z += 0.28 * ridge(d, 0.014) * fabric * (along < 2.0)
             grime = np.clip(1 - (across - low) / 0.45, 0, 1) ** 2
             c *= (1 - 0.22 * grime * (0.7 + 0.3 * np.clip(mottle[here], -1, 1)))[..., None]
             x, y, r = ROUNDEL
@@ -500,7 +500,7 @@ def paint_hull():
             half = np.interp(along, [-9.6, -8.84, 2.01, 4.59, 5.87, 7.64, 8.6, 9.6], [0.5, 0.54, 0.65, 0.71, 0.70, 0.58, 0.52, 0.3])
             for sign in (-1, 1):                                 # the longerons
                 d = across - sign * (half - 0.045)
-                z += 0.8 * ridge(d, 0.018) * fabric
+                z += 0.45 * ridge(d, 0.018) * fabric
             lace = ridge(across, 0.006) * fabric * (along < 1.5 if name.endswith('top') else along < PLY)
             z -= 0.45 * lace                                     # the seam along the middle, laced
             c *= (1 - 0.18 * lace)[..., None]
