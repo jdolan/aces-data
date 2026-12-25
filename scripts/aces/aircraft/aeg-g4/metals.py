@@ -19,7 +19,7 @@ barrel, the shared gun steel, and gunstock, the walnut of its butt and grip.
 Run with Python's -I; needs numpy, scipy and Pillow. Run it after acweapon.py. Run it again and only the textures are
 written, the same.
 """
-import glob, os, sys
+import glob, os, sys, re
 import numpy as np
 from scipy import ndimage
 
@@ -37,6 +37,7 @@ ALLOY = (50.0, 53.0, 56.0)      # cast aluminium, far darker than it looks: the 
 # The metals that the aircraft share (materials.py), which a part here wears by name: a finish that Jay tunes
 # reaches them. The airscrews' flanges, the small nuts and the guns' steel; the castings, pipes and fittings; the filler caps; the tyres.
 BLUED, CAST, BRASS, RUBBER = 'materials/gunsteel', 'materials/casting', 'materials/brass', 'materials/rubber'
+SHEEN = '2.5'               # the fabric skins' hardness
 POSTS = "# aeg-g4/metals.py: the aileron horns' posts"
 STEEL, SHINE = (20.0, 21.0, 23.0), (56.0, 58.0, 62.0)       # the jacket's steel, as dark as the D.III's Spandau
 # A radiator, in metres: its depth along x, its height, and its width off the centre line; its cores and the slot
@@ -49,7 +50,7 @@ PLY = 0.02                      # a propeller's plies, in metres
 # Each material's roughness, hardness and specularity. surfaces/aeg-g4.py holds the same.
 FINISH = {
     'cylinder': (1.0, 1.5, 2.0), 'crankcase': (1.25, 1.25, 2.0), 'manifold': (1.25, 1.0, 1.5),
-    'propeller': (0.75, 1.25, 3.0), 'gunjacket': (1.0, 1.25, 2.0), 'gunstock': (1.0, 1.0, 2.5),
+    'propeller': (0.3, 1.25, 3.0), 'gunjacket': (1.0, 1.25, 2.0), 'gunstock': (1.0, 1.0, 2.5),
     'radiator': (1.25, 1.25, 2.0), 'skid': (1.0, 1.0, 2.5), 'disc': (1.0, 1.0, 1.25),
 }
 # the conversion's materials that nothing wears after this, and those of this script's that the shared ones replaced
@@ -780,6 +781,14 @@ def main():
             total['fittings'] += move(path, 'fittings', lay_discs)
         if os.path.basename(path).startswith('wing-'):
             total['posts'] += posts(path)
+    # the night finish's sheen: the tops of the fuselage and tailplane turn pale where they catch the light (Ottawa,
+    # AEG_GIV_CASM_2012_3.jpg). acdetail.py writes these skins' materials with hardness 1; a broad, stronger shine
+    for name in ('fuselage', 'wings', 'tail'):
+        file = os.path.join(FOLDER, name + '.mat')
+        text = open(file).read()
+        shiny = re.sub(r'(?m)^(\s*hardness)\s+\S+', r'\1 %s' % SHEEN, text)
+        if shiny != text:
+            open(file, 'w').write(shiny)
     for name in FLAT:
         for file in glob.glob(os.path.join(FOLDER, name + '.*')) + glob.glob(os.path.join(FOLDER, name + '_*')):
             os.remove(file)

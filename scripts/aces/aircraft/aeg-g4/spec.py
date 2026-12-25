@@ -58,11 +58,13 @@ SEATS = [('the pilot', (2.70, -0.12, 1.28)), ('the nose gunner, standing at his 
 # The windscreen's, as the fleet's screen_glass, and fainter: it is a slab, seen through both its faces.
 GLASS = (211, 209, 228, 18)
 
-# The source's pale rib tapes, at half their strength: plain, slightly paler lines, as the survivor's are (Ottawa,
+# The source's pale rib tapes, at four fifths of their strength: plain, paler lines, as the survivor's are (Ottawa,
 # AEG_GIV_CASM_2012_10.jpg); whole, they read as white stripes on the night's dark fabric.
-TAPES = 0.5
+TAPES = 0.8
 # The wings, 155 square metres of them, on a larger atlas.
-SKINS = dict(wings=dict(size=(4096, 4096), margin=12))
+SKINS = dict(wings=dict(size=(4096, 4096), margin=12),
+             # the tail larger too: its tapes are two texels of the source's paint, and smear at 1024
+             tail=dict(size=(2048, 2048), margin=8))
 
 # The source paints the cockpits' inside the night's black; bare wood and canvas, as they were.
 PAINT = {'tub': '#5c4830'}
