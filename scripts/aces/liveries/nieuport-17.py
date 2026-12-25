@@ -150,9 +150,7 @@ def rudder(post, aft):
 
 def serial(text, font=SERIF, width=0.29, up=0.875):
     """A serial on each side of the rudder's white stripe."""
-    # the rudder's faces are wound the other way from the fuselage's, so marks.side takes its port side for its
-    # starboard: the picture is turned about, and reads rightly from each side
-    picture = marks.lettering(text, 400, font, colour=BLACK).transpose(Image.FLIP_LEFT_RIGHT)
+    picture = marks.lettering(text, 400, font, colour=BLACK)
     middle = POST - WIDTH / 2
     h = width * picture.height / picture.width
 

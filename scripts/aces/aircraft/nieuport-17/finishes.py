@@ -17,6 +17,7 @@ cloth, the struts as orange planks, the tyres as mustard, the fittings as white 
 - the Le Rhone: its sheet was swatches of flat colour, a few texels to a part, which the weathering blotched: its
   crankcase, pushrods and plates, the pale swatch, on the casting's grey; its cylinders, the dark ones, on the shared
   engine metal; its induction pipes, the orange ones, on the shared copper;
+- the rudder's port side: texels of its own, so that a serial reads rightly from each side;
 - the propeller: propeller, a picture from where each texel is on the blade (aircraft/aeg-g4/metals.py), in a
   lighter varnish.
 
@@ -266,6 +267,47 @@ def move(path):
     return {what: n for what, n in count.items() if n}
 
 
+SIDE = 281 / 2048                               # the rudder's second outline on the skin lies this far to the left
+
+
+def rudder_sides(path):
+    """The rudder is two shells, one within the other, and each wore the same texels on both of its sides, so that
+    a serial read backwards from one of them. Every face of a side is laid by where it is, as the outer shell's
+    starboard side is laid: the starboard side's there, and the port side's on the skin's second outline of the
+    rudder, SIDE to the left, which nothing else wears."""
+    lines = open(path).read().rstrip('\n').split('\n')
+    v = np.array([[float(a) for a in l.split()[1:4]] for l in lines if l.startswith('v ')])
+    vt = np.array([[float(a) for a in l.split()[1:3]] for l in lines if l.startswith('vt ')])
+    vn = np.array([[float(a) for a in l.split()[1:4]] for l in lines if l.startswith('vn ')])
+    sides, material = [], None
+    for k, line in enumerate(lines):
+        if line.startswith('usemtl '):
+            material = line.split()[1]
+        elif line.startswith('f ') and material == HULL:
+            corners = [c.split('/') for c in line.split()[1:]]
+            across = vn[[int(c[2]) - 1 for c in corners], ACROSS].mean()
+            if abs(across) > 0.5:
+                sides.append((k, corners, across > 0))
+    # where a place on the rudder lies on the skin: fitted to the starboard faces that lie in the right-hand outline
+    fit = [(v[int(c[0]) - 1, :2], vt[int(c[1]) - 1]) for _, corners, port in sides if not port
+           for c in corners if vt[int(c[1]) - 1, 0] > 1752 / 2048]
+    places = np.array([np.append(p, 1) for p, _ in fit])
+    to = np.linalg.lstsq(places, np.array([uv for _, uv in fit]), rcond=None)[0]
+    fresh, moved = [], 0
+    for k, corners, port in sides:
+        uv = np.array([np.append(v[int(c[0]) - 1, :2], 1) @ to - ((SIDE, 0) if port else (0, 0)) for c in corners])
+        if np.abs(uv - vt[[int(c[1]) - 1 for c in corners]]).max() < 2e-4:
+            continue
+        for c, at in zip(corners, uv):
+            fresh.append('vt %.5f %.5f' % tuple(at))
+            c[1] = str(len(vt) + len(fresh))
+        lines[k] = 'f ' + ' '.join('/'.join(c) for c in corners)
+        moved += 1
+    if moved:
+        open(path, 'w').write('\n'.join(lines + fresh) + '\n')
+    return moved
+
+
 SPREAD = None                                   # the propeller's texture coordinates' corner and span, if not yet spread
 
 
@@ -292,6 +334,7 @@ def main():
     PROPELLERS = [os.path.join(FOLDER, n) for n in ('propeller.obj', 'propeller-hub.obj')]
     SPREAD = spread(PROPELLERS)
     total = collections.Counter()
+    total['rudder side'] = rudder_sides(os.path.join(FOLDER, 'rudder.obj'))
     for path in sorted(glob.glob(os.path.join(FOLDER, '*.obj'))):
         total.update(move(path))
     cowl()
@@ -301,7 +344,7 @@ def main():
     if not any(ENGINE in open(path).read() for path in glob.glob(os.path.join(FOLDER, '*.obj'))):
         for file in glob.glob(os.path.join(FOLDER, 'rhone*')):              # the engine's sheet, which nothing wears
             os.remove(file)
-    print(', '.join('%d %s faces' % (n, what) for what, n in sorted(total.items())) or 'the parts have their materials')
+    print(', '.join('%d %s faces' % (n, what) for what, n in sorted(total.items()) if n) or 'the parts have their materials')
 
 
 if __name__ == '__main__':
