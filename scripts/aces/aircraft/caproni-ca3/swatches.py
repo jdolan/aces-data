@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Paints the Caproni Ca.3's engines and its cockpits again. Each of their two sheets is a few swatches, each one
+Paints the Caproni Ca.3's engines, its cockpits and its instrument board again. Each of their sheets is a few swatches, each one
 material: the metals of the Isotta Fraschini V.4B, blotched with rust that read as camouflage on a crankcase and as
 white noise on the pale ones; and the cockpits' woods, cloth and steel, the walls planks with black gashes, the
 gunners' rails near white and the gun rings one flat black. Every swatch keeps its place, so no face moves, and takes
@@ -42,6 +42,12 @@ SHEETS = {
         ("the gunners' rails, painted steel", (0.25, 0.5, 0.5, 1.0), (56, 58, 58), 36, 95, 0),
         ('the cloth, from inside', (0.5, 0.5, 1.0, 1.0), (146, 135, 100), 14, 60, 0),
     )),
+    'panel': ((1024, 1024), (2.5, 2.0, 1.5), (
+        ('frames, spruce', (0.0, 0.0, 0.5, 0.5), (128, 92, 52), 12, 90, 1),
+        ('the board, walnut', (0.5, 0.0, 1.0, 0.5), (88, 58, 36), 12, 90, 1),
+        ('steel', (0.0, 0.5, 0.5, 1.0), (44, 46, 48), 22, 105, 0),
+        ('levers, painted steel', (0.5, 0.5, 1.0, 1.0), (56, 58, 58), 20, 95, 0),
+    )),
 }
 
 
@@ -59,6 +65,9 @@ def sheet(name):
         shine[area] = s * (1 + 0.04 * cloud[area])
         gloss[area] = g
         height[area] = wood * 0.12 * grain[area]
+    stale = os.path.join(FOLDER, name + '_spec.jpg')              # the conversion's, which the .png replaces
+    if os.path.exists(stale):
+        os.remove(stale)
     write_material(FOLDER, M, name, colour, height, np.dstack((np.round(shine / 2) * 2,) * 3), gloss, finish)
     with open(os.path.join(FOLDER, name + '.mat'), 'w') as f:
         f.write('{\n\tdiffusemap %s%s\n\troughness %g\n\thardness %g\n\tspecularity %g\n\tnormalmap %s%s_norm\n'
