@@ -15,17 +15,25 @@ ROUGHNESS = 2
 SOURCE = '~/Coding/aces-sources/albatros-d1/dl/Models'
 UP = os.path.join(os.environ.get('ACES_SOURCES', '~/Coding/aces-sources'), 'albatros-d1', 'up')
 FILES = [('albatros_d.i.ac', 'albatros_d.i')]
-DROPS = [r'^albatros_d.i/propdisc$']
+# aircraft/albatros-d1/finishes.py takes the exhaust, the engine, the wires, the struts and the axle off the skins,
+# and the tyres off the wheels (hence `rewooded` on the fuselage's skin: the shipped OBJ's faces are the measure).
+DROPS = [r'^albatros_d.i/(propdisc|Pipe|engineVis|wingcables|LG-rigging|cabanes|WheelStruts|axle|wheelaxle|ULSpar|'
+         r'URSpar)$']
+
+# The source's painted wood figure and cloth mottle, raised as relief, stood as stucco on the plywood and as ripples
+# on the fin and rudder: a varnished plywood skin is smooth (the flying D.II replicas' photographs, photos/albatros-d1).
+CLASSES = dict(CLASSES, plywood=dict(CLASSES['plywood'], detail=0.8, grain=0.004),
+               ribbed=dict(CLASSES['ribbed'], detail=3.0), metal=dict(CLASSES['metal'], detail=0.8))
 
 SKINS = {
     'albd2_f': dict(
         source='albd2_F.png', material='aircraft/albatros-d1/albd2_f', diffuse=UP + '/albd2_F.png',
+        rewooded=True,
         rules=[
             (r'/Rudder$', 'ribbed'),
-            (r'/(engineVis|Pipe|spinner|radiator|tach-case)$', 'metal'),
+            (r'/(spinner|radiator|tach-case)$', 'metal'),
             (r'/(leftwheel|rightwheel)$', 'tyre'),
             (r'/propeller$', 'prop'),
-            (r'/(WheelStruts|wheelaxle|axle|LG-rigging|cabanes|wingcables)$', 'strut'),
             (r'/(throttle|joystick|rudderbar|Windshield)$', 'fittings'),
             (r'.', 'plywood'),
         ],
@@ -33,7 +41,7 @@ SKINS = {
     ),
     'albd2_w': dict(
         source='albd2_W.png', material='aircraft/albatros-d1/albd2_w', diffuse=UP + '/albd2_W.png',
-        rules=[(r'/(ULSpar|URSpar)$', 'strut'), (r'.', 'ribbed')],
+        rules=[(r'.', 'ribbed')],
         ribs=[ridge(ROUGHNESS, name='wings', objects=r'/(LLWing|LRWing|ULWing|URWing|LAileron|RAileron)$', span='z',
                     stations='comb', spacing=0.34, min_island=100000),
               ridge(ROUGHNESS, name='tailplane and elevator', objects=r'/(HStab|Elevator)$', span='z',
@@ -57,6 +65,7 @@ TEXTURES = {
 MATERIALS = [
     (r'(albd2_f|albd2_w)(-[A-Za-z0-9_-]+)?', dict(hardness=2.0, specularity=1.5)),     # and their liveries'
     (r'albintwalls|wood2', dict(hardness=2.0, specularity=1.5)),
+    (r'greygreen', {}),                               # finishes.py's own paint: its .mat is left alone
     (r'spandau', dict(hardness=3.0, specularity=2.5)),
     (r'gunbarrelholes', dict(hardness=2.5, specularity=2.0)),
     (r'.*glass.*', dict(hardness=3.0, specularity=6.0)),
