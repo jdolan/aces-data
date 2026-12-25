@@ -3,9 +3,11 @@
 The Sopwith Camel's forward fuselage in varnished plywood: from the nose's metal, which nose.py split off, back past
 the cockpit, down the sides and over the decking, a red-brown ply with its grain along the fuselage and a row of brass
 pins along each edge (photographs: Shuttleworth's D1851 and NASM's B6291 in sources.md; Hendon's F6314 has it
-painted over, as some machines had). The source painted it in the fuselage's linen.
+painted over, as some machines had). The source painted it in the fuselage's linen. And the belly in the cream of the
+wings' undersides (finishes.py's CREAM), where the source had it a stark white that the weathering made blotchy;
+the detail recipe's region over it softens its oil and grime to the wings'.
 
-    ply.py clean    the ply into the clean side sheet, after acsurfaces.py and pc10.py, before acdetail.py
+    ply.py clean    the ply and the belly into the clean side sheet, after acsurfaces.py and pc10.py, before acdetail.py
     ply.py maps     the varnish's flat relief and shine into the shipped side sheet's maps, after acdetail.py
 
 Each texel is painted from its place on the model alone, never from what it held: a second run writes the same.
@@ -31,6 +33,7 @@ FRONT = 2.0                         # forward of this the fuselage's faces are a
 PLY = (90.0, 50.0, 30.0)            # varnished ply, a step lighter than the airscrew's mahogany
 BRASS = (150.0, 122.0, 66.0)
 PITCH = 0.04                        # metres between pins
+BELLY = (440, 60, 1700, 400)        # the belly's island on the side sheet, in texels: the detail recipe's region too
 
 
 def rear(y):
@@ -38,8 +41,8 @@ def rear(y):
     return 0.93 + 0.15 * (0.6 - y)
 
 
-def ply_mask():
-    """The side sheet's texels that the fuselage's linen faces sample within the ply, and each one's place."""
+def texels():
+    """The side sheet's texels that the fuselage's linen faces sample, and each one's place and normal."""
     faces = G.faces_of(os.path.join(FOLDER, 'sopwith-camel.obj'), 'camel_side')
     size = 2048
     pos, nrm = G.raster(size, [uv for _, uv in faces], [p for p, _ in faces])
@@ -47,9 +50,29 @@ def ply_mask():
     draw = ImageDraw.Draw(used)
     for _, uv in faces:
         draw.polygon([(u * size - 0.5, (1 - v) * size - 0.5) for u, v in uv], fill=255, outline=255)
-    used = np.asarray(used) > 0
+    return np.asarray(used) > 0, pos, nrm
+
+
+def ply_mask():
+    """The side sheet's texels within the ply, and each one's place."""
+    used, pos, nrm = texels()
     x, y = pos[..., X], pos[..., UP]
     return used & (x <= FRONT) & (x >= rear(y)) & (nrm[..., UP] > -0.5), pos
+
+
+def belly(a):
+    """The belly's texels painted in the undersides' cream, faintly clouded. Returns how many."""
+    spec = importlib.util.spec_from_file_location('camel_finishes', os.path.join(HERE, 'finishes.py'))
+    F = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(F)
+    used, pos, nrm = texels()
+    x0, y0, x1, y1 = BELLY
+    mask = np.zeros(used.shape, bool)
+    mask[y0:y1, x0:x1] = True
+    mask &= used & (nrm[..., UP] < -0.2)
+    cloud = G.noise(used.shape, 40, 1981)
+    a[mask] = (np.array(F.CREAM) * (1 + 0.025 * cloud)[..., None])[mask]
+    return mask.sum()
 
 
 def pins(pos, mask):
@@ -83,8 +106,9 @@ def clean():
     pinned = pins(pos, mask)
     colour[pinned] = BRASS
     a[mask] = colour[mask]
+    under = belly(a)
     am.save_jpeg(Image.fromarray(np.clip(a, 0, 255).round().astype(np.uint8)), path)
-    print('ply: %d texels, %d of them pins' % (mask.sum(), pinned.sum()))
+    print('ply: %d texels, %d of them pins; the belly: %d texels' % (mask.sum(), pinned.sum(), under))
 
 
 def maps():

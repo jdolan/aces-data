@@ -7,7 +7,9 @@ letters under liveries). Then, from `camel-halfway`, the linen repainted to PC10
 **Jay chose it over both, 25 Dec: keep it.** The full brown, `b13dfe2d`, is dropped.
 The last pass (25 Dec): cream undersides with rib tapes and the roundels under the lower wing alone, on a sheet of their
 own (`underside`); the wings' edge faces on the covers' olive linen, which took the dark cross off the centre section; the
-forward fuselage in varnished ply with brass pins (ply.py); no mud from the wheels (`WHEELS = []`).
+forward fuselage in varnished ply with brass pins (ply.py); no mud from the wheels (`WHEELS = []`). Then the
+belly, a stark white that the weathering made blotchy, in the undersides' cream (ply.py's `belly`), its oil and
+grime softened by a detail region over its island (`placed=0.3, grime=0.25`).
 Pictures: `~/Coding/aces-sources/pictures/sopwith-camel-{08c40344 (before),ea574907,2cbb5a46,b13dfe2d,<last pass>}/`.
 
 **Rebuild.** One command: `scripts/aces/aircraft/sopwith-camel/rebuild.sh` (about 6 to 15 minutes; uses heavy.sh). In order
@@ -34,6 +36,7 @@ than the source does, and acsurfaces's check would otherwise stop.
    plain olive (`disc`), which acdetail does not weather.
 10. The hump's top behind the cowl, around the guns, is ply on D1851; here it is the nose metal's faces (camel_nose),
     painted olive, and ply.py leaves them.
+11. A thin pale rim along the belly's edges, where its island meets the sides'.
 
 **Tried, and no good.** Giving the edge faces the tops' UVs, on wings and elevators: acsurfaces stops, "the source
 model's UVs are not the OBJ's" (IoU 0.63); moving them to another material instead, with `rewooded`, works. PATCHES = 0
