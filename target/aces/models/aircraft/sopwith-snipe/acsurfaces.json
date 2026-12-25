@@ -105,14 +105,14 @@
     "interior": {
      "spec_mean": 0.3,
      "texels": 455783,
-     "tilt_mean": 0.65,
-     "tilt_p95": 1.58
+     "tilt_mean": 0.56,
+     "tilt_p95": 1.55
     },
     "leather": {
      "spec_mean": 0.3,
      "texels": 62636,
-     "tilt_mean": 0.24,
-     "tilt_p95": 1.11
+     "tilt_mean": 0.28,
+     "tilt_p95": 1.25
     },
     "strut": {
      "spec_mean": 0.302,
@@ -184,8 +184,8 @@
     "ribbed": {
      "spec_mean": 0.177,
      "texels": 574720,
-     "tilt_mean": 3.53,
-     "tilt_p95": 13.38
+     "tilt_mean": 2.78,
+     "tilt_p95": 10.14
     }
    },
    "source": "tail.jpg"
@@ -195,8 +195,8 @@
     "ribbed": {
      "spec_mean": 0.18,
      "texels": 2281833,
-     "tilt_mean": 4.56,
-     "tilt_p95": 13.69
+     "tilt_mean": 3.51,
+     "tilt_p95": 10.33
     }
    },
    "source": "wings.jpg"

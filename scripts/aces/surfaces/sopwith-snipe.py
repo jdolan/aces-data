@@ -40,7 +40,9 @@ def skin(name, cls, **kw):
 
 
 # The wings' ribs, fore and aft, every 0.32 m, mirrored about the centre line.
-RIBS = dict(span='z', mirror=True, spacing=0.32, offset=0.16)
+# At a third of the fleet's strength: the limit above caps their flanks, but the sag between them still shaded each
+# bay as a band under a low sun, which neither photographed machine shows.
+RIBS = dict(span='z', mirror=True, spacing=0.32, offset=0.16, scale=0.35)
 
 SKINS = {
     'wings': skin('wings', 'ribbed', ribs=[ridge(ROUGHNESS, name='wings', objects=r'^wings$', **RIBS)]),

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Paints the Sopwith Snipe's cowl and forward panels light grey, in its clean skin. The maker's palette gives the sheet
+Paints the Sopwith Snipe's cowl and forward panels light grey, and darkens its cockpit's wood, in its clean skins. The maker's palette gives the sheet
 metal almost the aluminium dope's own tone, and in the game the nose reads as one white with the fabric. On the
 Smithsonian's E8082 and the airworthy F2367 the cowl, the panels behind it and the struts are one light grey paint
 (photos/sopwith-snipe/nasm-10192.jpg, f2367-wb-1.jpg).
@@ -24,6 +24,8 @@ CLEAN = os.path.join(ROOT, 'src', 'aces', 'aircraft', 'sopwith-snipe')
 SHIPPED = os.path.join(ROOT, 'target', 'aces', 'models', 'aircraft', 'sopwith-snipe')
 GREY = (126.0, 131.0, 137.0)        # darker than the paint looks: the sun is strong
 PALE = 150.0                        # the maker's sheet metal is paler than this
+WOOD = (104.0, 72.0, 38.0)          # the cockpit's wood, varnished
+ORANGE = 130.0                      # the maker's is redder than this
 
 
 def main():
@@ -40,6 +42,19 @@ def main():
             am.save_jpeg(out, os.path.join(folder, 'fuselage.jpg'))
         done = int(metal.sum())
     print('%d texels of the cowl and panels painted grey' % done)
+    # the cockpit's wood, which the palette gives a bright orange: varnished spruce and ply, far darker in the sun
+    x0, y0, x1, y1 = json.load(open(os.path.join(CLEAN, 'atlas.json')))['fittings']['interior']
+    image = np.array(Image.open(os.path.join(CLEAN, 'fittings.jpg')).convert('RGB')).astype(float)
+    band = image[y0:y1, x0:x1]
+    wood = (band[..., 0] > band[..., 2] + 40) & (band[..., 0] > 100)
+    done = 0
+    if wood.any() and np.median(band[wood][:, 0]) > ORANGE:
+        band[wood] *= np.array(WOOD) / np.median(band[wood], axis=0)
+        out = Image.fromarray(np.clip(image, 0, 255).round().astype(np.uint8))
+        for folder in (CLEAN, SHIPPED):
+            am.save_jpeg(out, os.path.join(folder, 'fittings.jpg'))
+        done = int(wood.sum())
+    print('%d texels of the cockpit\'s wood darkened' % done)
 
 
 if __name__ == '__main__':

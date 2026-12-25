@@ -51,7 +51,7 @@ FLAT = ('iron', 'brass', 'gun')
 # (photos/sopwith-snipe/nasm-10192.jpg, f2367-wb-1.jpg): darker here than it looks, the sun is strong.
 GREY = (116.0, 120.0, 124.0)
 # The airscrew's blades, painted grey out from a varnished boss, on the same two machines.
-BLADE = (104.0, 109.0, 114.0)
+BLADE = (90.0, 95.0, 100.0)
 BOSS = 0.19                         # metres from the shaft to where the paint begins
 YELLOW = (196.0, 134.0, 34.0)       # the wheel covers' dope, the maker's flight colour
 
