@@ -66,7 +66,7 @@ def kind(name, material, faces, lo, hi):
     if name.startswith('wing'):
         if material == PANEL:
             return STEEL
-        if n == 768 or (size[1] > 0.8 and n > 100):
+        if n == 768 or (size[1] > 0.8 and n > 100) or (size[1] > 0.45 and n >= 200):
             return SPRUCE                                               # the interplane struts
         return STEEL if n < 700 else None
     # pfalz-d3.obj
