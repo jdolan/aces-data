@@ -60,8 +60,6 @@ ROUND = 6 * TURNED / (2 * np.pi)                # the radius that it is wrapped 
 # the cowl's finish: roughness, hardness, specularity. A dark base, a hard broad highlight, as the Camel's nose has.
 PLY = 0.02                                      # the propeller's plies, in metres
 RAMP = 9                                        # the lines that shade a stroke of the cowl's turning across its width
-BOARD_TILE = 0.25                               # metres to one repeat of the instrument board's sheet
-CORNER = np.array((2.135, 0.5, -0.17))          # where the board turns aft, at the pilot's right
 COWL = (0.5, 2.0, 2.5)
 TUBE = (124.0, 134.0, 120.0)                    # the tubes' grey-green, as the original 210/16's frame is painted
 COVER = 0.236                                   # a wheel's cover reaches this far from its axle; the tyre lies beyond
@@ -227,8 +225,8 @@ def cowl():
                                                        1.2, mode='wrap')
     t, lane = soft(ramps, 128) - 1, soft(bodies, 128) - 1          # the stroke: -1 to 1; its lanes: -0.11 to 0.11
     broad = noise((size, size), 80, 1917)
-    colour = np.array((138.0, 140.0, 142.0)) * (1 + 0.11 * t + 0.06 * lane + 0.02 * broad)[..., None]
-    shine = ndimage.gaussian_filter(np.clip(150 * (1 + 0.55 * t + 0.4 * lane + 0.04 * broad), 40, 250), 1.5,
+    colour = np.array((138.0, 140.0, 142.0)) * (1 + 0.055 * t + 0.04 * lane + 0.02 * broad)[..., None]
+    shine = ndimage.gaussian_filter(np.clip(150 * (1 + 0.28 * t + 0.25 * lane + 0.04 * broad), 40, 250), 1.5,
                                     mode='wrap')
     write_material(FOLDER, M, 'cowl', colour, np.zeros((size, size)),       # no relief: a JPEG's blocks show in the gloss
                    np.dstack((shine, shine, shine * 1.02)), 200, COWL)
@@ -381,38 +379,6 @@ def nose(path):
     body[last:last] = fresh_vn
     rewood.write_obj(path, body, rest, len(vt), fresh_vt, {})
     return changed
-
-
-def board(path):
-    """Lays the instrument board's sheet evenly. The source stretched it four to one, and on the wing that the board
-    turns aft at the pilot's right its brushing fanned out: each face takes its place along the board, measured
-    round that corner, and its height. Counts the faces changed."""
-    body, rest = rewood.read_obj(path)
-    read = lambda key, n: np.array([[float(a) for a in l.split()[1:n + 1]] for l in body if l.startswith(key + ' ')])
-    v, vt = read('v', 3), read('vt', 2)
-    fresh, lines, material = [], {}, None
-    for k, line in enumerate(body):
-        if line.startswith('usemtl '):
-            material = line.split()[1]
-        elif line.startswith('f ') and material == M + 'panel':
-            corners = [[int(a) for a in c.split('/')] for c in line.split()[1:]]
-            p = v[[c[0] - 1 for c in corners]]
-            n = np.cross(p[1] - p[0], p[2] - p[0])
-            n /= max(np.linalg.norm(n), 1e-12)
-            if abs(n[UP]) > 0.7:                                    # the board's lower edge
-                uv = np.stack([p[:, ACROSS], p[:, X]], 1) / BOARD_TILE
-            else:
-                run = np.array((abs(n[ACROSS]), 0.0, abs(n[X])))    # along the board, level
-                run /= np.linalg.norm(run)
-                uv = np.stack([(p - CORNER) @ run + CORNER[ACROSS], p[:, UP]], 1) / BOARD_TILE
-            if np.abs(uv - vt[[c[1] - 1 for c in corners]]).max() > 1e-3:
-                for c, one in zip(corners, uv):
-                    fresh.append('vt %.5f %.5f' % tuple(one))
-                    c[1] = len(vt) + len(fresh)
-                lines[k] = 'f ' + ' '.join('%d/%d/%d' % tuple(c) for c in corners)
-    if lines:
-        rewood.write_obj(path, [lines.get(k, l) for k, l in enumerate(body)], rest, len(vt), fresh, {})
-    return len(lines)
 
 
 def tubes(path):
@@ -663,7 +629,6 @@ def main():
     total['gun'] = gun(os.path.join(FOLDER, 'fokker-e3.obj'))
     total['band'] = band(os.path.join(FOLDER, 'fokker-e3.obj'))
     total['nose, laid flat or smoothed'] = nose(os.path.join(FOLDER, 'fokker-e3.obj'))
-    total['board'] = board(os.path.join(FOLDER, 'fokker-e3.obj'))
     total['tube'] = sum(tubes(path) for path in paths if 'propeller' not in os.path.basename(path))
     total = +total
     band_picture()
