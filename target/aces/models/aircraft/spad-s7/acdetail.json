@@ -11,37 +11,33 @@
  },
  "interior": {
   "classes": {
-   "linen": 0.0084,
-   "wood": 0.6952
+   "linen": 0.0048,
+   "wood": 0.4712
   },
   "default": {
-   "gloss_median": 20.0,
-   "spec_mean": 0.099
+   "gloss_median": 20.6,
+   "spec_mean": 0.103
   },
   "specularity": 2.0
  },
  "texture": {
   "baracca": {
-   "gloss_median": 13.0,
-   "spec_mean": 0.122
+   "gloss_median": 12.9,
+   "spec_mean": 0.112
   },
   "classes": {
-   "aluminium": 0.0013,
-   "blued": 0.007,
-   "exhaust": 0.0047,
-   "lacquer": 0.0582,
-   "linen": 0.4712,
-   "paint": 0.0075,
-   "rubber": 0.0126,
-   "wood": 0.0066
+   "lacquer": 0.0194,
+   "linen": 0.4321,
+   "paint": 0.0449,
+   "wood": 0.0049
   },
   "default": {
-   "gloss_median": 13.0,
-   "spec_mean": 0.122
+   "gloss_median": 12.9,
+   "spec_mean": 0.112
   },
   "guynemer": {
-   "gloss_median": 13.0,
-   "spec_mean": 0.122
+   "gloss_median": 12.9,
+   "spec_mean": 0.112
   },
   "specularity": 3.25
  }
