@@ -23,6 +23,8 @@ RIBS = 0.5
 # The cloth is painted in its colours, so nothing of its paint is relief: no edge of a blotch or a cross
 # stands up, and no mottle of the paint is raised into stucco.
 CLASSES = dict(CLASSES, **{c: dict(CLASSES[c], detail=0.0) for c in ('fabric', 'ribbed')})
+# The fuselage's weave at half the fleet's: it read as sacking close up, on the white panel most of all.
+CLASSES['fabric'] = dict(CLASSES['fabric'], weave=0.0125, tint_weave=0.01)
 
 # Each band of the conversion's atlases, classed by its rectangle.
 ATLAS = json.load(open(os.path.join(SOURCE, 'atlas.json')))
@@ -55,10 +57,10 @@ SKINS = {
 RIMS = [dict(name='cockpit', material='cockpit', box=((0.98, 0.62, -0.31), (1.65, 0.85, 0.31)))]
 
 MATERIALS = [
-    (r'wings|lower|fuselage', dict(hardness=2.0, specularity=1.5)),
+    (r'(wings|lower|fuselage)(-.*)?', dict(hardness=2.0, specularity=1.5)),
     (r'cockpit|propeller', dict(hardness=2.5, specularity=2.0)),
-    (r'gun_jacket', dict(hardness=2.5, specularity=2.0)),
-    (r'glass', dict(hardness=3.0, specularity=6.0, roughness=0.0)),
+    (r'gun_jacket', dict(hardness=1.5, specularity=2.0)),
+    (r'dials', dict(hardness=2.0, specularity=4.0, roughness=0.0)),
     # the conversion's own paints, whose finish it writes
     (r'tube|cowl|cover|exhaust', dict()),
     COAMING,
