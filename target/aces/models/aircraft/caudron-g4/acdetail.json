@@ -4,8 +4,8 @@
    "leather": 1.0
   },
   "default": {
-   "gloss_median": 21.5,
-   "spec_mean": 0.146
+   "gloss_median": 20.3,
+   "spec_mean": 0.139
   },
   "specularity": 1.25
  },
@@ -34,14 +34,12 @@
   "classes": {
    "aluminium": 0.0006,
    "lacquer": 0.0029,
-   "linen": 0.5121,
-   "paint": 0.0026,
-   "rubber": 0.011,
-   "wood": 0.0012
+   "linen": 0.51,
+   "paint": 0.0006
   },
   "default": {
-   "gloss_median": 14.5,
-   "spec_mean": 0.103
+   "gloss_median": 14.6,
+   "spec_mean": 0.104
   },
   "specularity": 3.25
  }
