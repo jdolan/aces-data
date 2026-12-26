@@ -5,7 +5,8 @@ rewrites the shipped OBJ in place:
 
 - instruments, each with the glass over it, turned to face the pilot, on the other's panel;
 - the Albatros D.III's Spandau, its slotted jacket and breech, in place of an aircraft's own flat or bare one,
-  at each of that aircraft's muzzles.
+  at each of that aircraft's muzzles;
+- the Nieuport 28's Vickers and the S.E.5a's Lewis, likewise, turned as each muzzle points.
 
     acborrow.py AIRCRAFT
 
@@ -52,6 +53,136 @@ REARMED = {
     'rumpler-c4': ('gun',),
     'siemens-schuckert-d4': ('spandau',),
 }
+
+
+# The Vickers and Lewis that replace an aircraft's own (Jay, 25 December): each donor's gun, its materials, its
+# muzzle in the OBJ's axes, and the box about that muzzle which holds it: metres aft, to either side, above and below.
+# The Vickers' box stops short of the model's grips, which no aircraft's Vickers had; the Nieuport 28's gun mounts and
+# ammunition chutes are of other materials, and stay behind.
+GUNS = {
+    'vickers': dict(donor='nieuport-28', materials=('vickers',), muzzle=(2.71, 0.739, 0.2), box=(1.16, 0.14, 0.14)),
+    'lewis': dict(donor='raf-se5a', materials=('gunsteel', 'wood1'), muzzle=(1.68, 1.341, 0.0), box=(1.3, 0.15, 0.2)),
+}
+
+# Each aircraft that takes them, and for each kind the materials its own guns are drawn with and the box about each of
+# its muzzles (aircraft.json's) in which a whole piece of them is its gun. `through`: only a piece that the barrel's
+# line passes through, which leaves a mounting's arms beside it.
+REGUNNED = {
+    'sopwith-snipe': dict(vickers=dict(materials=('vickers',), box=(1.4, 0.1, 0.15))),
+    'sopwith-dolphin': dict(vickers=dict(materials=('gunsteel',), box=(1.4, 0.07, 0.14)),
+                            lewis=dict(materials=('gunsteel', 'pine'), box=(1.4, 0.16, 0.25), through=True)),
+    'sopwith-pup': dict(vickers=dict(materials=('gunsteel', 'jacket'), box=(1.45, 0.09, 0.14))),
+}
+# an upright post among a gun's pieces is its sight, which stays, raised by what the new gun stands above the old
+SIGHT_UP = {'sopwith-pup': 0.05}
+
+
+def aimed(name, kind):
+    """The muzzles of an aircraft's guns of a kind, and the turn that points a level gun as each one does: in the
+    OBJ's axes."""
+    table = acjson.load(os.path.join(MODELS, 'aircraft', name, 'aircraft.json'))[0]
+    out = []
+    for g in table['guns']:
+        if g['gun'] == kind:
+            x, left, up = (float(a) for a in g['muzzle'])
+            d = g.get('direction', (1, 0, 0))
+            e = np.arctan2(float(d[2]), float(d[0]))
+            c, s = np.cos(e), np.sin(e)
+            out.append((np.array((x, up, left)), np.array(((c, -s, 0), (s, c, 0), (0, 0, 1)))))
+    return out
+
+
+def regun(name, kind):
+    """Takes an aircraft's own guns of a kind out of its airframe, and sets the donor's at each muzzle."""
+    path = os.path.join(MODELS, 'aircraft', name, name + '.obj')
+    gun, own = GUNS[kind], REGUNNED[name][kind]
+    donor = gun['donor']
+    wanted = ['aircraft/%s/%s' % (donor, m) for m in gun['materials']]
+    body, rest = read_obj(path)
+    if 'usemtl ' + wanted[0] in body + rest:
+        print('%s: the %s are there' % (name, kind))
+        return
+
+    v, vt, vn, faces = parse(os.path.join(MODELS, 'aircraft', donor, donor + '.obj'))
+    at = np.array([p[:3] for p in v])
+    from_ = np.array(gun['muzzle'])
+    picked = [f for m in wanted for f in faces[m]]
+    theirs = {m: [] for m in wanted}
+    corners = lambda f: at[[c[0] for c in f]]
+    keys = [['%d' % (c[0] + 1) for c in f] for f in picked]
+    for part in pieces(keys, at):
+        if within(np.concatenate([corners(picked[k]) for k in part]), from_, gun['box']):
+            for k in part:
+                theirs[next(m for m in wanted if picked[k] in faces[m])].append(picked[k])
+
+    mine_at = np.array([[float(a) for a in s.split()[1:4]] for s in body if s.startswith('v ')])
+    mine, material = [], None
+    for i, s in enumerate(body):
+        if s.startswith('usemtl '):
+            material = s.split()[1]
+        elif s.startswith('f ') and material.split('/')[-1] in own['materials']:
+            mine.append((i, s.split()[1:]))
+    gone, raised = set(), set()
+    side, height = own['box'][1], own['box'][2]
+    for part in pieces([f for _, f in mine], mine_at):
+        ids = sorted({int(c.split('/')[0]) - 1 for k in part for c in mine[k][1]})
+        spread = np.ptp(mine_at[ids], axis=0)
+        for muzzle, turn in aimed(name, kind):
+            local = (mine_at[ids] - muzzle) @ turn
+            if (local[:, 0].min() > -own['box'][0] and local[:, 0].max() < 0.1 and np.abs(local[:, 2]).max() < side
+                    and np.abs(local[:, 1]).max() < height
+                    and (not own.get('through') or (local[:, 2].min() < 0.005 and local[:, 2].max() > -0.005))):
+                if name in SIGHT_UP and spread[0] < 0.02 and spread[1] > 0.1:
+                    raised.update(ids)
+                else:
+                    gone.update(mine[k][0] for k in part)
+                break
+
+    counts = {k: sum(1 for l in body if l.startswith(k + ' ')) for k in ('v', 'vt', 'vn')}
+    lines, new = {'v': [], 'vt': [], 'vn': []}, {}
+    for muzzle, turn in aimed(name, kind):
+        index = {'v': {}, 'vt': {}, 'vn': {}}
+
+        def point(kind_, i):
+            """The new index of the donor's v, vt or vn i, set at this muzzle and turned as it points, from 1."""
+            if i not in index[kind_]:
+                if kind_ == 'v':
+                    lines[kind_].append('v %.5f %.5f %.5f' % tuple(turn @ (at[i] - from_) + muzzle)
+                                        + ''.join(' %g' % g for g in v[i][3:]))
+                elif kind_ == 'vt':
+                    lines[kind_].append('vt %.6f %.6f' % tuple(vt[i]))
+                else:
+                    lines[kind_].append('vn %.5f %.5f %.5f' % tuple(turn @ np.array(vn[i])))
+                index[kind_][i] = counts[kind_] + len(lines[kind_])
+            return index[kind_][i]
+
+        for m, its in theirs.items():
+            for face in its:
+                new.setdefault(m, []).append('f ' + ' '.join(
+                    '%d/%d/%d' % (point('v', k[0]), point('vt', k[1]), point('vn', k[2])) for k in face))
+
+    index, out = 0, []
+    for i, s in enumerate(body):
+        if s.startswith('v '):
+            if index in raised:
+                w = s.split()
+                w[2] = '%.5f' % (float(w[2]) + SIGHT_UP[name])
+                s = ' '.join(w)
+            index += 1
+        if i not in gone:
+            out.append(s)
+    # a material with no faces left to it is switched to no more
+    switches = [i for i, s in enumerate(out) if s.startswith('usemtl ')] + [len(out)]
+    empty = {i for i, after in zip(switches, switches[1:]) if not any(s.startswith('f ') for s in out[i:after])}
+    out = [s for i, s in enumerate(out) if i not in empty]
+    for k in ('v', 'vn'):
+        last = max(i for i, l in enumerate(out) if l.startswith(k + ' ')) + 1
+        out[last:last] = lines[k]
+    write_obj(path, out, rest, counts['vt'], lines['vt'], new)
+    discard(name, own['materials'])
+    print('%s: %d faces of its own %s for %d of %d faces each%s' % (
+        name, len(gone), kind, len(aimed(name, kind)), sum(len(f) for f in theirs.values()),
+        ', its sight raised' if raised else ''))
 
 
 def muzzles(name):
@@ -134,10 +265,10 @@ def rearm(name):
         name, len(gone), len(muzzles(name)), sum(len(f) for f in gun.values())))
 
 
-def discard(name):
+def discard(name, materials=None):
     """Removes the textures of the aircraft's own guns that no face or material wears now."""
     folder = os.path.join(MODELS, 'aircraft', name)
-    for m in REARMED[name]:
+    for m in materials or REARMED[name]:
         material = 'aircraft/%s/%s' % (name, m)
         worn = any(line.rstrip('\n') == 'usemtl ' + material
                    for f in os.listdir(folder) if f.endswith('.obj') for line in open(os.path.join(folder, f)))
@@ -244,3 +375,5 @@ if __name__ == '__main__':
         borrow(sys.argv[1])
     if sys.argv[1] in REARMED:
         rearm(sys.argv[1])
+    for kind in REGUNNED.get(sys.argv[1], ()):
+        regun(sys.argv[1], kind)

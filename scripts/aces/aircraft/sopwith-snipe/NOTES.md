@@ -46,3 +46,5 @@
 - **Outside the repository:** `~/Coding/aces-sources/sopwith-snipe/` (the maker's download, read by mgg8.py);
   `~/Coding/aces-sources/photos/sopwith-snipe/` (24 photographs and `sources.md`, looked at only);
   `~/Coding/aces-data-polish/scripts/aces/acaudit.py` (the audit).
+- **Guns (Jay, 25 December: the old ones were bad):** its two Vickers are the Nieuport 28's, set forward to 2.78 so that their breeches stop ahead of the windscreen. `acborrow.py` does it, in convert.sh; the donor's
+  materials are worn as they are, so a change to their textures shows here too.

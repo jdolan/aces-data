@@ -41,7 +41,7 @@
     { "model": "propeller", "hub": [2.844, 0, 0.144], "spin": 1, "radius": 1.182 }
   ],
   "guns": [
-    { "gun": "vickers", "muzzle": [2.42, 0, 0.74] }
+    { "gun": "vickers", "muzzle": [2.46, 0, 0.67] }
   ],
   "seats": [ { "origin": [1.1396, 0, 0.0905] } ],
   "hitBoxes": [

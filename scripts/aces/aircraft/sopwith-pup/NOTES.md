@@ -36,3 +36,5 @@ Wheel radius 0.35525 in aircraft.json is what acwheels.py measures now, and is r
 **Outside the repository:** the source model `~/Coding/aces-sources/sopwith-pup/sopwith_pup.glb`; photographs (looked
 at only) `~/Coding/aces-sources/photos/sopwith-pup/` with sources.md; pictures `~/Coding/aces-sources/pictures/sopwith-pup-53f4dd36/`
 (before), `-f0bba47a/` (round two) and `plans/aircraft-polish/pictures/sopwith-pup/wip/`.
+- **Guns (Jay, 25 December: the old ones were bad):** its Vickers is the Nieuport 28's (muzzle 2.46, 0.67), which also took the rod that stood through the windscreen; the sight post is 5 cm higher for the thicker jacket. `acborrow.py` does it, in convert.sh; the donor's
+  materials are worn as they are, so a change to their textures shows here too.
