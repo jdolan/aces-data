@@ -24,8 +24,8 @@
    "gauge": 1.0
   },
   "default": {
-   "gloss_median": 595.4,
-   "spec_mean": 0.546
+   "gloss_median": 581.8,
+   "spec_mean": 0.534
   },
   "specularity": 3.6
  },
@@ -39,7 +39,7 @@
    "wood": 0.1191
   },
   "default": {
-   "gloss_median": 68.2,
+   "gloss_median": 66.1,
    "spec_mean": 0.205
   },
   "specularity": 3.25
@@ -48,23 +48,23 @@
   "classes": {
    "aluminium": 0.1939,
    "linen": 0.3544,
-   "paint": 0.0099
+   "paint": 0.01
   },
   "default": {
-   "gloss_median": 15.9,
-   "spec_mean": 0.262
+   "gloss_median": 17.4,
+   "spec_mean": 0.259
   },
-  "specularity": 2.25
+  "specularity": 2.75
  },
  "gun": {
   "classes": {
    "linen": 0.1914
   },
   "default": {
-   "gloss_median": 15.4,
-   "spec_mean": 0.105
+   "gloss_median": 22.8,
+   "spec_mean": 0.115
   },
-  "specularity": 1.0
+  "specularity": 1.25
  },
  "iron": {
   "classes": {
@@ -82,8 +82,8 @@
    "linen": 0.0858
   },
   "default": {
-   "gloss_median": 315.2,
-   "spec_mean": 0.37
+   "gloss_median": 308.9,
+   "spec_mean": 0.371
   },
   "specularity": 3.25
  },
@@ -92,19 +92,19 @@
    "linen": 0.7019
   },
   "default": {
-   "gloss_median": 15.8,
-   "spec_mean": 0.109
+   "gloss_median": 15.5,
+   "spec_mean": 0.107
   },
-  "specularity": 1.0
+  "specularity": 1.25
  },
  "wings": {
   "classes": {
    "linen": 0.6936
   },
   "default": {
-   "gloss_median": 15.8,
-   "spec_mean": 0.108
+   "gloss_median": 15.3,
+   "spec_mean": 0.107
   },
-  "specularity": 1.0
+  "specularity": 2.0
  }
 }

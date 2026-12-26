@@ -6,17 +6,16 @@ of one flat colour each, and its airscrew grey.
 
     finishes.py
 
-- struts, undercarriage legs and the centre section's bars: `strut`, grey paint, as the source has them
+- interplane and cabane struts and the centre section's bars: the shared varnished spruce
+- undercarriage legs and axle: `strut`, black paint on their steel tube
 - wires, horns, the control column and other small ironwork: the shared blued steel
-- tyres: the shared rubber, black all the way round; wheel covers: `disc`, doped fabric in the flight's yellow
+- tyres: the shared rubber, black all the way round; wheel covers: `disc`, doped fabric in PC10's olive
 - the tail skid: `skid`
 - the Bentley's cylinders, pushrods and plates: the shared blued steel; its crankcase and the airframe's small
   castings: the shared cast aluminium; its induction pipes: the shared copper
-- the Vickers guns and the Aldis sight: `vickers`, a dark grey steel of their own
-- the airscrew: laid out afresh; a laminated boss, painted from each texel's place by propeller(), this aircraft's
-  own painter, and grey-painted blades; the hub's plates fore and aft, and their bolts: `hub`, bright steel
-- the Aldis sight: lowered from the centre section onto the decking between the guns, as on E6655
-  (photos/sopwith-snipe/hendon-l3.jpg)
+- the Vickers guns and the ring sight: `vickers`, a dark grey steel of their own
+- the airscrew: laid out afresh; laminated mahogany, painted from each texel's place by propeller(), this
+  aircraft's own painter; the hub's plates fore and aft, and their bolts: `hub`, bright steel
 - the instrument board: a picture of its own with dials (board.py)
 
 The laying is acpainters.py's, imported; the airscrew is painted here, in woods of its own. Run it after
@@ -49,32 +48,28 @@ BLUED, CAST, RUBBER, COPPER, STEEL = painters.BLUED, painters.CAST, painters.RUB
 # Each material's roughness, hardness and specularity. surfaces/sopwith-snipe.py holds the same.
 FINISH = {'strut': (1.0, 1.25, 1.5), 'disc': (1.0, 1.0, 1.25), 'skid': (1.0, 1.0, 2.5),
           'propeller': (0.75, 1.25, 3.0), 'vickers': (0.7, 1.5, 2.0), 'hub': (0.5, 2.0, 2.5)}
+SPRUCE, WOOD_TILE = 'woods/spruce', 1.6     # woods.py's tile, in metres
 painters.FINISH = dict(painters.FINISH, **FINISH)
 # the conversion's flat materials that nothing wears after this
 FLAT = ('iron', 'brass', 'gun')
 
-# The struts' and legs' light grey paint, as the Smithsonian's E8082 and the airworthy F2367 have them
-# (photos/sopwith-snipe/nasm-10192.jpg, f2367-wb-1.jpg): darker here than it looks, the sun is strong.
-GREY = (116.0, 120.0, 124.0)
-# The airscrew's blades, painted grey out from a varnished boss, on the same two machines.
-BLADE = (90.0, 95.0, 100.0)
-BOSS = 0.19                         # metres from the shaft to where the paint begins
-YELLOW = (200.0, 158.0, 30.0)       # the wheel covers' dope, the maker's flight colour
-# The boss's laminations, walnut and ash by turns, dark: as the shared painter gave them when this was first built.
-WALNUT, ASH = (27.0, 17.0, 11.0), (36.0, 24.0, 14.0)
+# The undercarriage's steel tube, painted black (E6938 at Ottawa, photos/sopwith-snipe/ottawa-2025.jpg).
+BLACK = (24.0, 24.0, 25.0)
+PC10 = (79.5, 80.0, 64.5)           # the wheel covers' dope, the linen's olive, as livery.py paints it
+# The airscrew's laminations, two tones of varnished mahogany, as the Camel's.
+WALNUT, ASH = (57.8, 30.5, 16.4), (67.8, 35.7, 19.2)
 SKID = ((17.0, 16.0, 15.0), (13.0, 13.0, 13.0))        # the tail skid: ash painted black
 # The hub's plates and their bolts, bright turned steel on E6655 (hendon-2025.jpg): the shared steel's grain stood
 # as a coarse speckle on a plate seen this close, so they have a smooth steel of their own, `hub`.
 PLATE = (62.0, 64.0, 68.0)
 HUB = [float(a) for a in re.search(r'"hub":\s*\[([^\]]*)\]',                          # x, across, up
                                    open(os.path.join(FOLDER, 'aircraft.json')).read()).group(1).split(',')]
-DECK = 0.797                        # the decking's height between the guns, where the Aldis's feet stand
 
 
 def strut():
-    """Grey paint on spruce, a tile: an even coat, broad clouding, a satin sheen, no relief."""
+    """Black paint on steel tube, a tile: an even coat, broad clouding, a satin sheen, no relief."""
     broad, soft = noise((256, 256), 30, 1918), noise((256, 256), 3, 1919)
-    colour = np.array(GREY) * (1 + 0.05 * broad + 0.015 * soft)[..., None]
+    colour = np.array(BLACK) * (1 + 0.05 * broad + 0.015 * soft)[..., None]
     write_material(FOLDER, M, 'strut', colour, np.zeros((256, 256)), np.dstack((44 * (1 + 0.06 * broad),) * 3),
                    150 + 5 * broad, FINISH['strut'])
 
@@ -89,9 +84,9 @@ def vickers():
 
 
 def disc():
-    """A wheel cover's doped fabric, a tile: plain yellow, clouded, a soft weave, hardly a shine."""
+    """A wheel cover's doped fabric, a tile: plain olive, clouded, a soft weave, hardly a shine."""
     broad, soft = noise((256, 256), 30, 1965), noise((256, 256), 2.5, 1966)
-    colour = np.array(YELLOW) * (1 + 0.05 * broad + 0.02 * soft)[..., None]
+    colour = np.array(PC10) * (1 + 0.05 * broad + 0.02 * soft)[..., None]
     write_material(FOLDER, M, 'disc', colour, 0.12 * soft, np.dstack((34 * (1 + 0.06 * broad),) * 3),
                    120 + 5 * broad, FINISH['disc'])
 
@@ -169,43 +164,6 @@ def lay_hub(places):
     return out
 
 
-def aldis(path):
-    """Lowers the Aldis sight, its tube, its two feet and its eyepiece's cup (a fittings piece), from the centre
-    section, where the maker set it, onto the decking between the guns, as on E6655; how many faces moved. Lowered
-    already, it moves nothing."""
-    lines = open(path).read().split('\n')
-    v = [k for k, l in enumerate(lines) if l.startswith('v ')]
-    at = np.array([[float(a) for a in lines[k].split()[1:4]] for k in v])
-    faces, material = [], None
-    for line in lines:
-        if line.startswith('usemtl '):
-            material = line.split()[1]
-        elif line.startswith('f '):
-            faces.append((material, [int(c.split('/')[0]) - 1 for c in line.split()[1:]]))
-    mine = [f for m, f in faces if m == M + 'vickers']
-    sight = [part for part in painters.pieces([at[f] for f in mine])
-             if min(at[mine[i]][:, UP].min() for i in part) > 1.0]
-    if not sight:
-        return 0
-    corners = {c for part in sight for i in part for c in mine[i]}
-    fittings = [f for m, f in faces if m == M + 'fittings']
-    for part in painters.pieces([at[f] for f in fittings]):        # the eyepiece's cup, which shares corners with the tube
-        some = {c for i in part for c in fittings[i]}
-        if some & corners:
-            corners |= some
-    others = {c for m, f in faces for c in f if not set(f) <= corners}
-    corners = sorted(corners)
-    if others & set(corners):
-        return 0                                        # shared with something else: left where it is
-    drop = DECK - at[corners][:, UP].min()
-    for c in corners:
-        words = lines[v[c]].split()
-        words[1 + UP] = '%.5f' % (at[c][UP] + drop)
-        lines[v[c]] = ' '.join(words)
-    open(path, 'w').write('\n'.join(lines))
-    return sum(set(f) <= set(corners) for _, f in faces)
-
-
 def to_hub(path):
     """The hub's faces off the shared blued steel, whichever way they came to it (and off the shared bright steel,
     which they wore for a day)."""
@@ -243,31 +201,6 @@ def lay_airscrew(places):
     return out
 
 
-def paint_blades(paths):
-    """Paints the blades grey beyond the boss, in the picture that propeller() drew: lay_airscrew() put
-    each texel's place along the blade in its u."""
-    from scipy import ndimage
-    points = np.concatenate([p for path in paths for p, _ in painters.faces_of(path, 'propeller')])
-    flat = points[:, (UP, ACROSS)]
-    blade = np.linalg.svd(flat - flat.mean(0), full_matrices=False)[2][0]
-    reach = np.abs(flat @ blade).max() * 1.02
-    file = lambda end: os.path.join(FOLDER, 'propeller' + end)
-    colour = np.array(Image.open(file('.jpg')).convert('RGB')).astype(float)
-    h, w = colour.shape[:2]
-    u, v = painters.grid(w, h)
-    along = np.abs(((u % 0.5) - 0.01) / 0.48 * 2 - 1) * reach
-    paint = np.clip((along - BOSS) / 0.004, 0, 1) * (v > 0.095)
-    broad = noise((h, w), 40, 1971)
-    colour = colour * (1 - paint[..., None]) + np.array(BLADE) * (1 + 0.04 * broad)[..., None] * paint[..., None]
-    Image.fromarray(np.clip(colour, 0, 255).round().astype(np.uint8)).save(file('.jpg'), quality=92)
-    n = np.array(Image.open(file('_norm.jpg')).convert('RGB')).astype(float)
-    n = n * (1 - paint[..., None]) + np.array((127.5, 127.5, 255.0)) * paint[..., None]
-    Image.fromarray(np.clip(n, 0, 255).round().astype(np.uint8)).save(file('_norm.jpg'), quality=92)
-    g = np.array(Image.open(file('_spec.png'))).astype(float)
-    g = g * (1 - paint[..., None]) + np.array((46.0, 46.0, 46.0, 150.0)) * paint[..., None]
-    Image.fromarray(np.clip(g, 0, 255).round().astype(np.uint8)).save(file('_spec.png'))
-
-
 def relay(path):
     """Lays the airscrew out, unless it is laid out already."""
     faces = painters.faces_of(path, 'propeller')
@@ -298,18 +231,25 @@ def lay_fittings(tints, file):
             tint = np.median(tints[part], axis=0)
             size = np.ptp(np.concatenate(some), axis=0)
             middle = np.concatenate(some).mean(0)
+
+            def timber():
+                for i, uv in zip(part, painters.grain(some, WOOD_TILE)):
+                    out[i] = (SPRUCE, uv)
+
             if np.ptp(tint) > 20 and middle[UP] > 0.95 and size[ACROSS] > 0.5:
-                for i, laid in zip(part, painters.lay_tile(some, 'strut')):
-                    out[i] = laid                           # the centre section's other bar, bright orange: painted
+                timber()                                    # the centre section's other bar, bright orange
                 continue
             if np.ptp(tint) > 20:
                 continue                                    # wood, leather, cord: the cockpit's and the axle's
             if file == 'wheels.obj' and len(part) > 1000:   # a tyre: rubber, black all the way round
                 for i, laid in zip(part, painters.lay_tile(some, RUBBER)):
                     out[i] = laid
-            elif tint.mean() > 110:                         # the maker's grey: struts, legs, bars
-                for i, laid in zip(part, painters.lay_tile(some, 'strut')):
-                    out[i] = laid
+            elif tint.mean() > 110:                         # the maker's grey: struts and bars, and below, legs
+                if middle[UP] > -0.2:
+                    timber()
+                else:
+                    for i, laid in zip(part, painters.lay_tile(some, 'strut')):
+                        out[i] = laid
             elif file == 'tail.obj' and tint.mean() < 34 and size[X] > 0.4:
                 for i in part:                              # the tail skid, a plank on edge
                     out[i] = ('skid', painters.box(places[i], (0.4, 0.4)))
@@ -348,9 +288,8 @@ def main():
     relaid = sum(relay(p) for p in blades)
     propeller(blades)
     calm('propeller')
-    paint_blades(blades)
     board.paint(noise, write_material, M)
-    total = dict.fromkeys(('fittings', 'iron', 'alloy', 'brass', 'gun', 'board', 'hub', 'aldis'), 0)
+    total = dict.fromkeys(('fittings', 'iron', 'alloy', 'brass', 'gun', 'board', 'hub'), 0)
     for path in paths:
         file = os.path.basename(path)
         total['fittings'] += painters.move(path, 'fittings', lay_fittings(colours(path, 'fittings'), file))
@@ -362,7 +301,6 @@ def main():
         total['gun'] += painters.move(path, 'gun', lambda places: painters.lay_tile(list(places), 'vickers'))
         total['board'] += painters.move(path, 'fittings', board.lay)
         total['hub'] += to_hub(path)
-        total['aldis'] += aldis(path)
     for name in FLAT:
         for file in glob.glob(os.path.join(FOLDER, name + '.*')) + glob.glob(os.path.join(FOLDER, name + '_*')):
             os.remove(file)
