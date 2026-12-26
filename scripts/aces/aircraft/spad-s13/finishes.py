@@ -113,6 +113,8 @@ class Body:
         for i, s in enumerate(self.body):
             if s.startswith('usemtl '):
                 material = s.split()[1]
+                if material == M + 'nose':                           # acnose.py's split of the fuselage: one with it
+                    material = FUSO
             elif s.startswith('f '):
                 self.faces.setdefault(material, []).append(
                     (i, [tuple(int(a) for a in c.split('/')) for c in s.split()[1:]]))
