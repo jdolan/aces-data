@@ -13,4 +13,5 @@ cd "$A"
 "$PY" -I -B "$HERE/exhaust_normals.py"
 "$HEAVY" "$PY" -I -B acsurfaces.py build surfaces/spad-s13.py
 "$HEAVY" "$PY" -I -B acdetail.py build detail/spad-s13.py
+"$PY" -I -B acnose.py spad-s13          # the cowling and panels on a material of their own
 "$PY" -I -B acmaps.py --list

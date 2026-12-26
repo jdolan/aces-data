@@ -6,7 +6,7 @@ liveries: acdetail.py writes its .mat and theirs, and the liveries' .skin lines,
 
     acnose.py AIRCRAFT
 
-The metal is every face of the fuselage's skin that lies in the atlas's band of sheet metal, and every face that joins
+For an aircraft in RULES, the metal is what its rule takes of its fuselage's skin. For the rest, mgg8's, the metal is every face of the fuselage's skin that lies in the atlas's band of sheet metal, and every face that joins
 on to those and is painted the metal's grey, or is a dark slot among them. Run it after the finishes and before acocclusion.py:
 run again it moves nothing. Run with Python's -I; needs numpy and Pillow.
 """
@@ -16,8 +16,13 @@ from PIL import Image
 
 ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
 
+# An aircraft whose metal is where the source paints it: its fuselage's skin, how far ahead of its middle the metal
+# begins, and how low the fuselage goes. The metal is every face of that skin ahead of there, but the pieces that
+# reach lower: the SPAD S.XIII's undercarriage legs and its wheels' covers, which are fabric.
+RULES = {'spad-s13': ('fuso', 1.5, -0.45)}
 
-def read(path):
+
+def read(path, skin):
     """A file's lines, and each fuselage face's line, corners' places and texture coordinates."""
     lines = open(path).read().split('\n')
     v = np.array([[float(a) for a in l.split()[1:4]] for l in lines if l.startswith('v ')])
@@ -26,24 +31,40 @@ def read(path):
     for k, line in enumerate(lines):
         if line.startswith('usemtl '):
             material = line.split()[1]
-        elif line.startswith('f ') and material and material.endswith('/fuselage'):
+        elif line.startswith('f ') and material and material.endswith('/' + skin):
             corners = [c.split('/') for c in line.split()[1:]]
             faces.append((k, v[[int(c[0]) - 1 for c in corners]], vt[[int(c[1]) - 1 for c in corners]]))
     return lines, faces
 
 
-def main(aircraft):
-    folder = os.path.join(ROOT, 'target', 'aces', 'models', 'aircraft', aircraft)
+def ahead(files, start, low):
+    """The faces ahead of `start`, by their file and line, but those of pieces that reach below `low`."""
+    faces = [(path, k, places) for path, (_, its) in files.items() for k, places, _ in its if places[:, 0].mean() > start]
+    corners = [[tuple(np.round(q, 4)) for q in places] for _, _, places in faces]
+    parent = {}
+
+    def find(a):
+        while parent.setdefault(a, a) != a:
+            parent[a] = parent[parent[a]]
+            a = parent[a]
+        return a
+
+    for face in corners:
+        for c in face[1:]:
+            parent[find(c)] = find(face[0])
+    bottom = {}
+    for face, (_, _, places) in zip(corners, faces):
+        piece = find(face[0])
+        bottom[piece] = min(bottom.get(piece, np.inf), places[:, 1].min())
+    return {(path, k) for face, (path, k, _) in zip(corners, faces) if bottom[find(face[0])] > low}
+
+
+def split(aircraft, files):
+    """The metal faces of an aircraft that mgg8.py converted, by their file and line."""
     clean = os.path.join(ROOT, 'src', 'aces', 'aircraft', aircraft)
-    nose = 'aircraft/%s/nose' % aircraft
     band = json.load(open(os.path.join(clean, 'atlas.json')))['fuselage']['metal']
     skin = np.array(Image.open(os.path.join(clean, 'fuselage.jpg')).convert('RGB')).astype(float)
     h, w = skin.shape[:2]
-    files = {path: read(path) for path in sorted(glob.glob(os.path.join(folder, '*.obj')))}
-    if any('usemtl ' + nose in lines for lines, _ in files.values()):
-        print('the nose has its own material')
-        return
-
     def texel(uv):
         u, v = uv.mean(0) % 1.0
         return min(int((1 - v) * h), h - 1), min(int(u * w), w - 1)
@@ -70,6 +91,18 @@ def main(aircraft):
         for path, k, cs in joined:
             metal.add((path, k))
             reached.update(cs)
+    return metal
+
+
+def main(aircraft):
+    folder = os.path.join(ROOT, 'target', 'aces', 'models', 'aircraft', aircraft)
+    nose = 'aircraft/%s/nose' % aircraft
+    name, *rule = RULES.get(aircraft, ('fuselage',))
+    files = {path: read(path, name) for path in sorted(glob.glob(os.path.join(folder, '*.obj')))}
+    if any('usemtl ' + nose in lines for lines, _ in files.values()):
+        print('the nose has its own material')
+        return
+    metal = ahead(files, *rule) if rule else split(aircraft, files)
 
     total = 0
     for path, (lines, faces) in files.items():

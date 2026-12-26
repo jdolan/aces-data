@@ -59,6 +59,7 @@ SKINS = {
     ),
     'fuso': dict(
         source=os.path.expanduser(UP + 'FUSO_bare.png'), material='aircraft/spad-s13/fuso',
+        aliases=['aircraft/spad-s13/nose'],         # the cowling and panels, which acnose.py moves
         diffuse=UP + 'FUSO_bare_ultrasharp-4x.png',
         parts=[
             ('fin and rudder', lambda P, N: (P['x'] < -2.0) & (P['y'] > 0.4) & (abs(N['z']) > 0.5), 'ribbed'),
