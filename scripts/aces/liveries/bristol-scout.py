@@ -146,3 +146,20 @@ ABOUT['1264'] = ("Scout C 1264 of No. 2 Wing RNAS, Flight Sub-Lieutenant F. D. H
 # After the photographs 1264-unionflag-2015 (the flag, its place and size, the rudder), 1264-a and 1264-e (the serial,
 # its place and hand, the wings' roundels' places) and scout-b, in aces-sources/photos/bristol-scout.
 LIVERIES['1264'] = {'bristol1': fuselage_1264(), 'bristol2': wings_1264()}
+
+
+def fuselage_hawker():
+    """A1789's own finish, its serial painted out with the linen beside it and 1611 written in its place."""
+    steps = []
+    for side in SIDES:
+        steps += [dict(op='patch', texels=box(*side['serial']), offset=(side['linen'], 0)),
+                  dict(op='draw', draw=serial(side['serial'], '1611'))]
+    return steps
+
+
+ABOUT['hawker'] = ("Scout C 1611 of No. 6 Squadron RFC, Major Lanoe Hawker's, in which he won the Victoria Cross on 25 "
+                   "July 1915: the standard finish, clear doped linen, as A1789 wears it, with 1611 for its serial.")
+# 1611 is the serial of the aircraft that Hawker flew that day, in place of his own 1609, then under repair, which a
+# photograph of it with its Lewis gun on the side (Wikimedia Commons, 'Bristol Scout C (1611) flown by Lanoe Hawker')
+# shows. The scheme is the standard finish, not read off that photograph: the markings of July 1915 are the default's.
+LIVERIES['hawker'] = {'bristol1': fuselage_hawker()}
