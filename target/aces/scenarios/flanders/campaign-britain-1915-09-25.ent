@@ -1704,6 +1704,36 @@ Shoot one down, and land."
 	"origin" "-400 1800 850"
 	"target" "salient_0"
 }
+// One of the army's airships comes home late from a night's raid behind the lines, under the cloud as the day
+// breaks: the Zeppelin L 30, of 1916, stands in for it.
+{
+	"classname" "info_flight"
+	"name" "a Zeppelin"
+	"aerodrome" "Air start east of Bellewaarde"
+	"aircraft" "zeppelin-l30"
+	"count" "1"
+	"delay" "5"
+	"respawn" "-1"
+	"target" "zeppelin_0"
+	"passing" "1"
+}
+{
+	"classname" "info_waypoint"
+	"targetname" "zeppelin_0"
+	"origin" "-7600 -4800 1000"
+	"target" "zeppelin_1"
+}
+{
+	"classname" "info_waypoint"
+	"targetname" "zeppelin_1"
+	"origin" "0 -5000 1000"
+	"target" "zeppelin_2"
+}
+{
+	"classname" "info_waypoint"
+	"targetname" "zeppelin_2"
+	"origin" "7600 -5200 1000"
+}
 
 // The machine guns along the front, by scripts/aces/nestline.py
 {

@@ -394,6 +394,16 @@ def raid(prefix, own, enemy, ac, count, delay, f=.5, spot=1700, bomb=1100, via=(
     return out_ + flight('the %s sortie from %s' % (AC_TITLE.get(ac, ac), name), name, route[0][0], ac, count, delay, 300)
 
 
+def airship(note, points):
+    """A Zeppelin passing by, a sight and no one's task: in at the first point, and gone at the last."""
+    names = ['zeppelin_%d' % i for i in range(len(points))]
+    out_ = note + ('{\n\t"classname" "info_flight"\n\t"name" "a Zeppelin"\n\t"aerodrome" "Air start over the %s"\n\t"target" "%s"\n'
+                   '\t"aircraft" "zeppelin-l30"\n\t"count" "1"\n\t"delay" "10"\n\t"respawn" "900"\n\t"passing" "1"\n}\n') % (AIR[1], names[0])
+    for i, (x, y, z) in enumerate(points):
+        out_ += wp(names[i], names[i + 1] if i + 1 < len(points) else None, x, y, z, 0)
+    return out_
+
+
 AC_TITLE = {'rumpler-c4': 'Rumpler C.IV', 'albatros-c3': 'Albatros C.III', 'caudron-g4': 'Caudron G.4', 'breguet-14': 'Breguet 14', 'gotha-g5': 'Gotha G.V',
             'handley-page-o400': 'Handley Page',
             'albatros-b2': 'Albatros B.II', 'caudron-g3': 'Caudron G.3', 'caproni-ca3': 'Caproni', 'rumpler-c4': 'Rumpler C.IV',
@@ -531,10 +541,15 @@ if MAP == 'vosges':
                ('season', 'summer'), ('time', '06:00')] + wind(2, 0, 1, 0.7) + sky(0.2, 2000, 2600, 1916) + [('ai', 'Guynemer Nungesser Boelcke Wintgens Immelmann')],
         objectives=[('Balloon Bust', 4)],
         balloons=[(1, .3, 1200, 'Balloon Bust'), (1, .7, 1200, 'Balloon Bust'), (2, .3, 1200, 'Balloon Bust'), (2, .7, 1200, 'Balloon Bust')],
+        flights=airship('// One of the army\'s airships comes home late from a night\'s raid into France, as the day breaks: the Zeppelin L 30\n'
+                        '// stands in for it.\n', [(-8600, 2400, 2600), (0, 3000, 2600), (8600, 3400, 2600)]),
         air=('nieuport-17 nieuport-11', 'fokker-e3 halberstadt-d3'),
         keep={'f1': 'nieuport-17 nieuport-11', 'f2': 'nieuport-17', 'f3': 'caudron-g4 nieuport-11 sopwith-strutter', 'f4': 'caudron-g4 spad-s7 sopwith-strutter',
               'g1': 'fokker-e3', 'g2': 'fokker-e3 halberstadt-d3', 'g3': 'albatros-c3 fokker-e3', 'g4': 'albatros-b2 albatros-c3 halberstadt-d3'}))
     fl = raid('c3', 'g3', 'f1', 'albatros-c3', 1, 150) + raid('br', 'f3', 'g1', 'breguet-14', 2, 210)
+    fl += airship('// On the night of the 19th of October 1917 a gale carried the navy\'s airships, raiding England, out over France, and\n'
+                  '// those that came home did so by daylight. One crosses high, making for Germany: the Zeppelin L 30 stands in for it.\n',
+                  [(-8600, 1000, 2900), (0, 1800, 2900), (8600, 2400, 2900)])
     SPECS.append(dict(name='autumn-1917', guns=False,
         header='''// Vosges, autumn 1917: a scenario on vosges.
 //
@@ -727,6 +742,9 @@ elif MAP == 'flanders':
                ('season', 'spring'), ('time', '19:15')] + wind(2, 225, 1, 0.6) + sky(0.2, 1800, 2400, 22) + [('ai', 'Hawker Nungesser Boelcke Immelmann')],
         objectives=[('Balloon Bust', 4)],
         balloons=[(1, .35, 1200, 'Balloon Bust'), (1, .65, 1200, 'Balloon Bust'), (2, .35, 1200, 'Balloon Bust'), (2, .65, 1200, 'Balloon Bust')],
+        flights=airship('// The army\'s airships lay in Belgian sheds that spring, and raided the railway towns behind Ypres by night: on the\n'
+                        '// 13th of April LZ 35 crossed the lines at 2,200 m and was brought down on its way home. One sets out this evening,\n'
+                        '// under the cloud: the Zeppelin L 30, of 1916, stands in for it.\n', [(7600, 2800, 1750), (0, 2200, 1750), (-7600, 600, 1750)]),
         air=('bristol-scout caudron-g3', 'fokker-e3'),
         keep={'f1': 'bristol-scout caudron-g3', 'f2': 'bristol-scout', 'f3': 'caudron-g4 caudron-g3', 'f4': 'caudron-g4 bristol-scout',
               'g1': 'fokker-e3', 'g2': 'fokker-e3', 'g3': 'albatros-b2 fokker-e3', 'g4': 'albatros-b2'}))

@@ -85,6 +85,12 @@ def path(prefix):
     return ('%s_0' % prefix,)
 
 
+def airship(aerodrome, *points):
+    """A Zeppelin passing by, a sight and no one's task: in at the first point, and gone at the last."""
+    return flight('a Zeppelin', aerodrome, 'zeppelin-l30', 1, route=path('zeppelin'), delay=5, passing=1) + \
+        route('zeppelin', points, loop=False)
+
+
 def worldspawn(message, brief, weather, **mission):
     keys = dict(message=message, brief=brief, single_life=1, mission_team='Entente')
     keys.update(mission)
@@ -134,6 +140,9 @@ Shoot down two, and land.''',
     + flight('the Gheluvelt two-seater', 'Air start over Gheluvelt', 'albatros-b2', 1, 'airmen-germany', path('south'), 20)
     + route('north', [(3600, 2600, 1300), (2000, 1200, 1250), (3800, 1400, 1200)])
     + route('south', [(2800, -2600, 1100), (1200, -2200, 1100), (2400, -3600, 1150)]),
+    '// The army\'s airships lay in Belgian sheds that year, and went out at dusk to raid behind the lines by night. One\n'
+    '// crosses as the light goes: the Zeppelin L 30, of 1916, stands in for it.\n'
+    + airship('Air start over Passchendaele', (7600, -4800, 1800), (0, -5000, 1800), (-7600, -4600, 1800)),
 ], parts=('_world', '_landmarks', '_vegetation'), flak=False)
 
 # 25 September 1915: the day Loos opened, and V Corps attacked at Bellewaarde in the rain
@@ -170,6 +179,9 @@ Shoot one down, and land.''',
              path('salient'), 30)
     + route('bellewaarde', [(1400, -1500, 800), (-900, -1300, 750, SPOT), (-1100, -2700, 750), (900, -2500, 800)])
     + route('salient', [(-600, 3000, 850), (-2600, 1900, 800, SPOT), (-2400, 300, 800), (-400, 1800, 850)]),
+    '// One of the army\'s airships comes home late from a night\'s raid behind the lines, under the cloud as the day\n'
+    '// breaks: the Zeppelin L 30, of 1916, stands in for it.\n'
+    + airship('Air start east of Bellewaarde', (-7600, -4800, 1000), (0, -5000, 1000), (7600, -5200, 1000)),
 ], parts=('_world', '_landmarks', '_vegetation'), flak=False)
 
 # January 1916: the Fokker scourge, and a reconnaissance with an escort
@@ -286,6 +298,9 @@ Your observer guards your tail.''',
     + ent('misc_balloon_team1', origin='-3500 3300 1500', angle=190, height=800)
     + ent('misc_balloon_team2', origin='3600 -5200 1500', angle=170, height=800)
     + ent('misc_balloon_team2', origin='3600 3200 1500', angle=170, height=800),
+    '// One of the army\'s airships comes home late from a night\'s raid behind the lines, high over the opening of the\n'
+    '// battle: the Zeppelin L 30 stands in for it.\n'
+    + airship('Air start from Bapaume', (-7600, -600, 2900), (0, -400, 2900), (7600, -200, 2900)),
 ], parts=('_world', '_landmarks', '_ambience', '_vegetation'), flak=True)
 
 # 23 November 1916: Hawker's last patrol. The player flies with another flight, and Hawker is not in the mission, so

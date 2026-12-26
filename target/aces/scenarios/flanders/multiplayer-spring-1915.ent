@@ -1020,6 +1020,42 @@ Four completes the objective; 20 objective points ends the match."
 }
 
 
+// The army's airships lay in Belgian sheds that spring, and raided the railway towns behind Ypres by night: on the
+// 13th of April LZ 35 crossed the lines at 2,200 m and was brought down on its way home. One sets out this evening,
+// under the cloud: the Zeppelin L 30, of 1916, stands in for it.
+{
+	"classname" "info_flight"
+	"name" "a Zeppelin"
+	"aerodrome" "Air start over the Passchendaele ridge"
+	"target" "zeppelin_0"
+	"aircraft" "zeppelin-l30"
+	"count" "1"
+	"delay" "10"
+	"respawn" "900"
+	"passing" "1"
+}
+{
+	"classname" "info_waypoint"
+	"targetname" "zeppelin_0"
+	"target" "zeppelin_1"
+	"origin" "7600 2800 1750"
+	"spawnflags" "0"
+}
+{
+	"classname" "info_waypoint"
+	"targetname" "zeppelin_1"
+	"target" "zeppelin_2"
+	"origin" "0 2200 1750"
+	"spawnflags" "0"
+}
+{
+	"classname" "info_waypoint"
+	"targetname" "zeppelin_2"
+	"origin" "-7600 600 1750"
+	"spawnflags" "0"
+}
+
+
 // Imported from the parts that the scenario editor offers: the sun, the trees and the grass. They are this scenario's own.
 
 {
