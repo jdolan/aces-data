@@ -51,7 +51,7 @@ rm -rf "$W"/aces/screenshots "$W"/screenshots "$W"/default/screenshots
 jay && { echo "a game of the user's is running: not launching"; exit 1; }
 HOME=$W/home CFFIXED_USER_HOME=$W/home SDL_MAC_BACKGROUND_APP=1 SDL_WINDOW_ACTIVATE_WHEN_SHOWN=0 ALSOFT_DRIVERS=null SDL_AUDIO_DRIVER=dummy \
   DRIVE_SCRIPT="$W/drive.txt" DYLD_INSERT_LIBRARIES=$DRIVE \
-  "$ACES" "${LIB[@]}" -w "$W" +set net_port $PORT +set sv_public 0 +set r_textureCompression 0 > "$W/run.log" 2>&1 &
+  "$ACES" "${LIB[@]}" -w "$W" +set net_port $PORT +set sv_public 0 +set cl_analyticsUrl 0 +set r_textureCompression 0 > "$W/run.log" 2>&1 &
 p=$!
 for i in $(seq 1 $((80 + 10 * $#))); do kill -0 $p 2>/dev/null || break; sleep 0.5; done
 kill -0 $p 2>/dev/null && { echo "stopping my game $p"; kill $p; }
