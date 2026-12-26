@@ -22,7 +22,7 @@ Usage: python3 scripts/aces/acweapon.py <aircraft> [...]
   Prints each gun's "tip", its drawn muzzle from the grip, and "pivot", the head of its post, which the
   mount's entry in aircraft.json carries beside "weapon" and "post".
 """
-import collections, importlib.util, math, os, shutil, sys
+import collections, importlib.util, math, os, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 DATA = os.path.dirname(os.path.dirname(HERE))
@@ -124,11 +124,6 @@ GUNS = {
         'anchor': (1.00, 0.0, 0.69),
         'mount': 'albatros-c3',
         'floor': 0.05,
-    }, {
-        # the third gun, in the tunnel of the belly, which the rear gunner takes down to when targets are below and aft:
-        # his own gun and post again, on the Parabellum he swaps in
-        'name': 'belly',
-        'copy': 'rear',
     }],
     # the Lewis, as the Breguet has it
     'caudron-g4': [{
@@ -377,18 +372,9 @@ def borrowed(name, gun):
           % ((name, posted, gun['name']) + gun['tip'] + head))
 
 
-def copied(name, gun):
-    """Writes a gunner's gun and post as copies of another's of the same aircraft."""
-    folder = os.path.join(AIRCRAFT, name)
-    for part in ('gun', 'post'):
-        shutil.copyfile(os.path.join(folder, '%s-%s.obj' % (gun['copy'], part)),
-                        os.path.join(folder, '%s-%s.obj' % (gun['name'], part)))
-    print('%s: %s-gun.obj and %s-post.obj, as the %s\'s' % (name, gun['name'], gun['name'], gun['copy']))
-
-
 if __name__ == '__main__':
     for name in sys.argv[1:] or sorted(GUNS):
         for gun in GUNS[name]:
-            (copied if 'copy' in gun else place if 'from' in gun else borrowed if 'tip' in gun else lift)(name, gun)
+            (place if 'from' in gun else borrowed if 'tip' in gun else lift)(name, gun)
         # a Lewis lifted from an airframe, or borrowed, gives way to this repository's own
         aclewis.mounted(name)
