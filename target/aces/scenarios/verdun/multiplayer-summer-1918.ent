@@ -41,7 +41,7 @@ The first team to 40 objective points wins. Kills count toward your score, not t
 	"cloud_base" "1800"
 	"cloud_top" "2500"
 	"cloud_seed" "1918"
-	"aces" "Fonck Rickenbacker Madon Lothar Udet Loewenhardt"
+	"aces" "Rickenbacker Fonck Madon Becker Hantelmann"
 	"airmen" "airmen-france airmen-usa airmen-germany"
 	"min_clients" "8"
 }

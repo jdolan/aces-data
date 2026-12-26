@@ -748,7 +748,7 @@
 {
 	name Udet
 	skin pilot/default
-	aircraft "fokker-d7/udet fokker-dr1/default albatros-d5/default albatros-d3/default"
+	aircraft "fokker-d7/udet fokker-dr1/default albatros-d5/default albatros-d3/default fokker-e3/default"
 	team "Central Powers"
 	guid 61dd4a25-9737-46a5-8caf-c15036c45a59
 	helmet c8b68a
@@ -787,7 +787,7 @@
 {
 	name Berthold
 	skin pilot/default
-	aircraft "fokker-d7/default albatros-d5/default albatros-d3/default"
+	aircraft "fokker-d7/default albatros-d5/default albatros-d3/default halberstadt-d3/default"
 	team "Central Powers"
 	guid 0649d217-e7e7-49f3-b979-d1ec788a30c8
 	helmet b02a22

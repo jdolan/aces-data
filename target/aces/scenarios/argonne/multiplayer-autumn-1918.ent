@@ -39,7 +39,7 @@ The first team to 40 objective points wins. Kills count toward your score, not t
 	"cloud_base" "1700"
 	"cloud_top" "2400"
 	"cloud_seed" "1918"
-	"aces" "Rickenbacker Fonck Luke Campbell Lothar Udet"
+	"aces" "Rickenbacker Fonck Luke Udet Becker Hantelmann"
 	"airmen" "airmen-france airmen-usa airmen-germany"
 	"min_clients" "8"
 }
