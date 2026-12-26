@@ -167,7 +167,9 @@ vosges_HALF = 9000
 vosges_Z = 200 1450
 vosges_XCF = --heightmap-pixels 4096
 vosges_FRONT = --pixels 4096
-vosges_GROUND = --cell 120
+vosges_GROUND = --cell 120 --preset vosges
+vosges_PIXELS = 8192
+vosges_SETTLED = 1
 vosges_TERRAIN = --cell 188 --tolerance 6 --finest 23 --shore 23 --shore-width 6 --base 136 --sky-box 7000 \
 	--water-margin 2 --water-river-depth 5
 vosges_BUILDINGS = --city-density 0.1 --village-radius 180 \
