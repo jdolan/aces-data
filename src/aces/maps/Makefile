@@ -260,7 +260,7 @@ st-mihiel_TERRACES = --cobbles --walls --models $(GAME)/models/mapobjects/street
 st-mihiel_TOWN = --at -6379 -2138
 
 # grappa: Monte Grappa and the Piave as the front stood through 1918, 20 km across, from the surveys that
-# target/aces/docs/maps-grappa.txt credits. Its ground is the alpine preset's, with snow above 1,150 m in spring, and
+# target/aces/docs/maps-grappa.txt credits. Its ground is its own preset's, with snow above 1,150 m in spring, and
 # its land is laid 12 m true rather than 6, for its mountains' brushes are many. The villages within 3 km of the front
 # are ruins, and the whole ones are kept off a strip along it
 grappa_NAME = Grappa
@@ -269,7 +269,9 @@ grappa_HALF = 10000
 grappa_Z = 0 2000
 grappa_XCF = --heightmap-pixels 4096
 grappa_FRONT = --pixels 4096
-grappa_GROUND = --cell 188 --preset alpine --snowline 1150
+grappa_GROUND = --cell 188 --preset grappa --snowline 1150
+grappa_PIXELS = 8192
+grappa_SETTLED = 1
 grappa_TERRAIN = --cell 188 --tolerance 12 --finest 31 --shore 31 --shore-width 6 --base -64 --sky-box 7000 \
 	--water-margin 2 --water-river-depth 5
 # the land is lost in the haze farther off, so that the mountains show, and the clouds ride above Grappa
