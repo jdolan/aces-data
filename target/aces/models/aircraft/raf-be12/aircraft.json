@@ -63,9 +63,9 @@
   "guns": [
     // the Vickers on the cowl's port side, its muzzle at the front of the model's muzzle booster
     { "gun": "vickers", "muzzle": [4.15, 0.435, -0.01] },
-    // the two Lewis guns on the stand before the pilot, on the second trigger, 31 degrees up, as the model's are
-    { "gun": "lewis", "muzzle": [2.777, 0.136, 1.019], "trigger": 2, "direction": [0.857, 0, 0.515] },
-    { "gun": "lewis", "muzzle": [2.777, -0.128, 1.019], "trigger": 2, "direction": [0.857, 0, 0.515] }
+    // the two Lewis guns on the stand before the pilot, on the second trigger, 30 degrees up
+    { "gun": "lewis", "muzzle": [2.785, 0.136, 1.008], "trigger": 2, "direction": [0.866, 0, 0.5] },
+    { "gun": "lewis", "muzzle": [2.785, -0.128, 1.008], "trigger": 2, "direction": [0.866, 0, 0.5] }
   ],
   "seats": [ { "origin": [0.89609, 0, -0.26648] } ],
   "hitBoxes": [
