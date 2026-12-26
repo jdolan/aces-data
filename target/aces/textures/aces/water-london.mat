@@ -4,7 +4,7 @@
 	surface "liquid"
 	hardness 1
 	roughness 0.4
-	specularity 24
+	specularity 3
 	parallax 0
 	{
 		texture aces/water_sky
