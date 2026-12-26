@@ -41,7 +41,7 @@ Four completes the objective; 20 objective points ends the match."
 	"cloud_seed" "1918"
 	"aces" "Luke Rickenbacker Fonck Udet Lothar Loewenhardt"
 	"airmen" "airmen-france airmen-usa airmen-germany"
-	"min_clients" "7"
+	"min_clients" "8"
 }
 
 {

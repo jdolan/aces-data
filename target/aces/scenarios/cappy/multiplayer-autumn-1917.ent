@@ -50,6 +50,7 @@ Each minute held scores 5 objective points. Ten minutes completes the objective.
 	"cloud_base" "1200"
 	"cloud_top" "2000"
 	"cloud_seed" "1917"
+	"aces" "McCudden Richthofen"
 	"airmen" "airmen-britain airmen-france airmen-germany"
 }
 

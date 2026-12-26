@@ -42,7 +42,7 @@ The first team to 40 objective points wins. Kills count toward your score, not t
 	"cloud_seed" "1918"
 	"aces" "Fonck Madon Lothar Udet Loewenhardt Goering"
 	"airmen" "airmen-france airmen-usa airmen-germany"
-	"min_clients" "7"
+	"min_clients" "8"
 }
 
 {

@@ -40,9 +40,9 @@ Four completes the objective; 20 objective points ends the match."
 	"cloud_base" "2000"
 	"cloud_top" "2600"
 	"cloud_seed" "717"
-	"aces" "Guynemer Fonck Nungesser Gontermann Udet"
+	"aces" "Guynemer Fonck Nungesser Udet Schleich"
 	"airmen" "airmen-france airmen-germany"
-	"min_clients" "6"
+	"min_clients" "8"
 }
 
 {

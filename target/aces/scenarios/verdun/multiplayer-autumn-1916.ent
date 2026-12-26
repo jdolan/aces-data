@@ -42,7 +42,7 @@ The first team to 40 objective points wins. Kills count toward your score, not t
 	"cloud_seed" "1916"
 	"aces" "Guynemer Nungesser Boelcke Wintgens"
 	"airmen" "airmen-france airmen-germany"
-	"min_clients" "5"
+	"min_clients" "8"
 }
 
 {

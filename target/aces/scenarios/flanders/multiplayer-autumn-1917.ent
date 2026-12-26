@@ -44,7 +44,7 @@ Two complete the objective; 10 objective points ends the match."
 	"cloud_seed" "32"
 	"aces" "Barker Mannock Jacobs Loerzer"
 	"airmen" "airmen-britain airmen-france airmen-germany"
-	"min_clients" "5"
+	"min_clients" "8"
 }
 
 {

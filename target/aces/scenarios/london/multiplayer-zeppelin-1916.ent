@@ -39,6 +39,7 @@ Burn one for 10 points; each mark they bomb is 3 for them. 20 win."
 	"cloud_base" "2600"
 	"cloud_top" "3100"
 	"cloud_seed" "1916"
+	"aces" "none"
 	"airmen" "airmen-britain airmen-germany"
 }
 

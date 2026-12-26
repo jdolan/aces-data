@@ -44,9 +44,9 @@ Two complete the objective; 10 objective points ends the match."
 	"cloud_base" "1200"
 	"cloud_top" "1800"
 	"cloud_seed" "1917"
-	"aces" "Guynemer Fonck Richthofen Boelcke"
+	"aces" "Guynemer Fonck Richthofen"
 	"airmen" "airmen-france airmen-germany"
-	"min_clients" "5"
+	"min_clients" "8"
 }
 
 {
