@@ -2,14 +2,16 @@
 """
 Closes the hairline cracks in an aircraft's skin where its source left neighbouring vertices apart (Jay, 26 December,
 of the Sopwith Triplane): each vertex on an open edge of the skin is drawn to the others close by, and one that lies
-along another's open edge onto that edge. The source also left many faces with no place on their sheet, so that they
-showed its white corner wherever a seam still parts: each takes the paint of the surface it backs, above or below. No
-face or normal changes.
+along another edge of the skin onto that edge, but never so that a face turns over. A face drawn from both sides counts
+once, or the edges of the source's two-sided wings would not show as open. The source also left many faces with no place
+on their sheet, so that they showed its white corner wherever a seam still parts: each takes the paint of the surface it
+backs, above or below. And the narrow faces of the millimetre folds along the chord, and the slivers that stand in a
+seam, take the normals of the surface about them, or they'd be lit as black ticks and hairlines.
 
     acweld.py AIRCRAFT
 
-Run it after an aircraft's other steps and before acocclusion.py, with Python's -I; needs numpy and scipy. Run it
-again and it finds next to nothing to move.
+Run it after an aircraft's other steps and before acocclusion.py, with Python's -I; needs numpy and scipy. An OBJ
+welded once is marked, and isn't welded again.
 """
 import glob, os, sys
 import numpy as np
@@ -25,7 +27,7 @@ import acmaterials as am
 # each aircraft's skin materials, by the last part of their names; how far apart two vertices of open edges are welded,
 # and how near another's open edge a vertex is drawn onto it, in metres
 WELDS = {
-    'sopwith-triplane': dict(materials=('wings',), weld=0.008, onto=0.005,
+    'sopwith-triplane': dict(materials=('wings',), weld=0.0035, onto=0.0035,
                              # the faces left at (0, 0): the texel of the dope above, and of the linen below
                              blank={'wings': ((0.4883, 0.8828), (0.4883, 0.6719))},
                              # the sheets whose white margin, which tiled and edge coordinates sample, takes paint
@@ -34,18 +36,25 @@ WELDS = {
                              # roundels' discs on the sheet at 1024 and the bare metal below a line, and the dope's texel
                              under={'wings': (((909, 573, 98), (756, 804, 98)), 918, (0.4883, 0.8828))},
                              # the materials whose seam walls and turned faces take their surface's normal
-                             smooth=('wings',)),
+                             smooth=('wings',),
+                             # how narrow a face is that is shaded as the surface about it where it folds, in metres
+                             fold=0.008),
 }
+
+
+WELDED = '# acweld.py: welded'
 
 
 def weld(path, cfg):
     lines = open(path).read().split('\n')
+    if WELDED in lines:                # a second pass would draw on from where the first stopped
+        return 0, 0
     at = [i for i, s in enumerate(lines) if s.startswith('v ')]
     v = np.array([[float(a) for a in lines[i].split()[1:4]] for i in at])
     key, node = np.unique(np.round(v, 5), axis=0, return_inverse=True)
 
-    material, count, skin = None, {}, set()
-    edges = set()
+    material, count, skin, seen = None, {}, set(), set()
+    edges, lips = set(), set()
     for s in lines:
         if s.startswith('usemtl '):
             material = s.split()[1].split('/')[-1]
@@ -53,15 +62,21 @@ def weld(path, cfg):
             ids = [int(node[int(c.split('/')[0]) - 1]) for c in s.split()[1:]]
             if material in cfg['materials']:
                 skin.update(ids)
+            if frozenset(ids) in seen:        # a face drawn from both sides is one, or its open edges would not be
+                continue
+            seen.add(frozenset(ids))
             for a, b in zip(ids, ids[1:] + ids[:1]):
                 if a != b:
                     e = (a, b) if a < b else (b, a)
                     count[e] = count.get(e, 0) + 1
                     edges.add(e)
+                    if material in cfg['materials']:
+                        lips.add(e)
     open_edges = np.array([e for e, n in count.items() if n == 1 and e[0] in skin and e[1] in skin])
     if not len(open_edges):
         return 0, 0
     nodes = np.unique(open_edges)
+    lips = np.array(sorted(lips))
     pos = key.copy()
 
     # weld, nearest first: never two that share an edge, which would fold a face away, nor a chain wider than the weld
@@ -88,9 +103,10 @@ def weld(path, cfg):
             pos[members] = key[members].mean(0)
             welded += len(members)
 
-    # draw those still alone onto an open edge that passes close by them
+    # draw those still alone onto an edge of the skin that passes close by them: the other lip of a groove, which may
+    # be closed on its own side
     alone = [m[0] for m in group.values() if len(m) == 1]
-    a, b = pos[open_edges[:, 0]], pos[open_edges[:, 1]]
+    a, b = pos[lips[:, 0]], pos[lips[:, 1]]
     steps = np.maximum((np.linalg.norm(b - a, axis=1) / (cfg['onto'] * 0.5)).astype(int), 1)
     samples, owner = [], []
     for k, n in enumerate(steps):
@@ -104,7 +120,7 @@ def weld(path, cfg):
         best, to = cfg['onto'], None
         for j in near.query_ball_point(pos[n], cfg['onto'] * 1.3):
             k = owner[j]
-            x, y = int(open_edges[k, 0]), int(open_edges[k, 1])
+            x, y = int(lips[k, 0]), int(lips[k, 1])
             if n in (x, y) or ((n, x) if n < x else (x, n)) in edges or ((n, y) if n < y else (y, n)) in edges:
                 continue
             d = b[k] - a[k]
@@ -117,6 +133,18 @@ def weld(path, cfg):
             pos[n] = to
             drawn += 1
 
+    # no face may be turned over, which the game would cull and so show the inside: its corners stay where they were
+    tris = np.array([(ids[0], ids[k], ids[k + 1]) for ids in
+                     ([int(node[int(c.split('/')[0]) - 1]) for c in s.split()[1:]] for s in lines if s.startswith('f '))
+                     for k in range(1, len(ids) - 1)])
+    turn = lambda p: np.cross(p[tris[:, 1]] - p[tris[:, 0]], p[tris[:, 2]] - p[tris[:, 0]])
+    before = turn(key)
+    for _ in range(20):
+        over = ((turn(pos) * before).sum(1) < 0) & (np.linalg.norm(before, axis=1) > 2e-6)
+        if not over.any():
+            break
+        pos[tris[over].ravel()] = key[tris[over].ravel()]
+
     moved = np.linalg.norm(pos - key, axis=1) > 1e-5
     for k, i in enumerate(at):
         n = node[k]
@@ -124,6 +152,7 @@ def weld(path, cfg):
             word = lines[i].split()
             word[1:4] = ['%.5f' % c for c in pos[n]]
             lines[i] = ' '.join(word)
+    lines.insert(1 if lines and lines[0].startswith('#') else 0, WELDED)
     with open(path, 'w') as f:
         f.write('\n'.join(lines))
     return welded, drawn
@@ -229,13 +258,19 @@ def shade_seams(path, cfg):
     turned = (given * face[:, None, :]).sum(2).min(1) < 0.2
     wall = (double / np.maximum(lengths.max(1), 1e-9) < 0.004) & (np.abs(face[:, 1]) < 0.7) \
         & (np.abs(longest[:, 0]) > np.abs(longest[:, 2]))
+    # the narrow faces of the millimetre folds where rib meets rib and trailing edge, which shade as black ticks
+    # a fold runs along the chord; a narrow face along the span is an edge of the wing, and is shaded as it is
+    narrow = (double / np.maximum(lengths.max(1), 1e-9) < cfg['fold']) & (np.abs(longest[:, 0]) > np.abs(longest[:, 2]))
     bad = turned | wall
     # the surface about each place: its broad faces, above and below apart
-    broad = ~bad & (np.abs(face[:, 1]) > 0.7)
+    broad = ~bad & ~narrow & (np.abs(face[:, 1]) > 0.7)
     sums = np.zeros((2, node.max() + 1, 3))
     for side, mask in enumerate((broad & (face[:, 1] > 0), broad & (face[:, 1] < 0))):
         for k in range(3):
             np.add.at(sums[side], node[c[mask, k, 0]], cross[mask])
+    for j in np.where(narrow & ~bad)[0]:
+        total = sums[0 if face[j, 1] >= -0.1 else 1, node[c[j, :, 0]]].sum(0)
+        bad[j] = total @ face[j] < 0.87 * np.linalg.norm(total)         # tilted more than 30 degrees from about it
     added, fresh, changed = {}, [], 0
     for j in np.where(bad)[0]:
         side = 0 if face[j, 1] >= -0.1 else 1
