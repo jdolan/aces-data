@@ -197,3 +197,5 @@ scripts/aces/aircraft/raf-se5a/finishes.py, wearing the main skin: texture_cowl,
 texture_engine, texture_exhaust, texture_wood and texture_fittings. The Lewis, whose skin was a flat black
 cut-out, is blued steel with grain by scripts/aces/acgunmetal.py, its spade grip in wood1, its convex edges
 light in the vertex colors; its gun skin is gone.
+
+The Lewis gun is this repository's own, built by scripts/aces/aclewis.py and painted by it: no other work is in it.

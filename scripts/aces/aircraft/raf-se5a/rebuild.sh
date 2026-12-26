@@ -22,3 +22,6 @@ $PY $A/engine_bay.py
 $PY $A/cockpit.py
 $PY $A/parts.py
 $PY scripts/aces/acsurfaces.py mats scripts/aces/surfaces/raf-se5a.py
+# this repository's own Lewis in place of the model's, and the occlusion of what ships, last
+$PY scripts/aces/aclewis.py raf-se5a
+$PY scripts/aces/acocclusion.py raf-se5a

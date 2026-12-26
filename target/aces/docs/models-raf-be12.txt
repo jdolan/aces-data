@@ -99,3 +99,5 @@ coordinates and materials, and the airframe is the same less them: the script pr
 face, before it writes either. Run in the data's checkout, with Q its path, after acparts.py and
 acwheels.py:
     python3 $Q/scripts/aces/acbreak.py WORK raf-be12
+
+The Lewis guns are this repository's own, built by scripts/aces/aclewis.py and painted by it: no other work is in it.

@@ -10,6 +10,9 @@
   Do NOT run `acdetail.py build scripts/aces/detail/sopwith-dolphin.py` alone, without a skin's name, on shipped data:
   its SKINS names `alloy` and `exhaust`, which exist only mid-conversion (finishes.py removes them). paint.py works on
   the clean skins fresh from mgg8.py: run on painted ones it skips the linen, so a change to it needs the whole script.
+- **26 December (Jay):** the dummy Aldis sight and the clock dials are gone; its own dash board carries the Triplane's
+  panel, with its stick, rudder bar, throttle and trim wheel (`acfittings.py`, which replaced board.py and sight.py),
+  and the two Lewis are `aclewis.py`'s. What below speaks of the dial board is history.
 - **Fixed in the last pass, each seen in a picture:** the rebuild (the MATERIALS rule gave only the tail a livery's
   suffix); the wings' broad dark bands (the rib ridges of the normal map at RIB_LIMIT 22: now 8); the speckled square
   under each lower wing's root (the wheels' mud, now a sixth); the dials (all four on the board; the lowest shows only
@@ -41,5 +44,6 @@
   (`~/Coding/aces-sources/sopwith-dolphin/`), read by mgg8.py. Photographs, looked at only:
   `~/Coding/aces-sources/photos/sopwith-dolphin/` (13 JPEGs, sources.md). Pictures:
   `~/Coding/aces-sources/pictures/sopwith-dolphin-{08c40344,d29de125,d408aca5,0dd53dab}/`.
-- **Guns (Jay, 25 December: the old ones were bad):** its two Vickers are the Sopwith Camel's (muzzles to 2.76) and the two Lewis the S.E.5a's, at the same muzzles and tilt. `acborrow.py` does it, in convert.sh; the donor's
+- **Guns:** its two Vickers are the Sopwith Camel's (muzzles to 2.76), by `acborrow.py`, and the two Lewis this
+  repository's own, by `aclewis.py`, at the same muzzles and tilt; both in convert.sh. The Camel's
   materials are worn as they are, so a change to their textures shows here too.

@@ -14,3 +14,6 @@ $PY "$A/acdetail.py" classes "$A/detail/airco-dh2.py"
 $HEAVY $PY "$A/acdetail.py" build "$A/detail/airco-dh2.py"
 $PY "$A/aircraft/airco-dh2/finishes.py"
 $PY "$A/aircraft/airco-dh2/board.py"
+# this repository's own Lewis in place of the model's, and the occlusion of what ships, last
+$PY "$A/aclewis.py" airco-dh2
+$PY "$A/acocclusion.py" airco-dh2

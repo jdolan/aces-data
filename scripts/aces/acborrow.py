@@ -6,7 +6,7 @@ rewrites the shipped OBJ in place:
 - instruments, each with the glass over it, turned to face the pilot, on the other's panel;
 - the Albatros D.III's Spandau, its slotted jacket and breech, in place of an aircraft's own flat or bare one,
   at each of that aircraft's muzzles;
-- the Sopwith Camel's Vickers and the S.E.5a's Lewis, likewise, turned as each muzzle points.
+- the Sopwith Camel's Vickers, likewise, turned as each muzzle points. (Every Lewis is aclewis.py's.)
 
     acborrow.py AIRCRAFT
 
@@ -55,7 +55,7 @@ REARMED = {
 }
 
 
-# The Vickers and Lewis that replace an aircraft's own (Jay, 25 December): each donor's gun, its materials, its
+# The Vickers that replaces an aircraft's own (Jay, 25 December): the donor's gun, its materials, its
 # muzzle in the OBJ's axes, and the box about that muzzle which holds it: metres aft, to either side, above and below.
 # A material that is the donor's own is named by its file; a shared one in full, and never first. The Camel's cockpit
 # instruments sit under its gun: `floor` leaves every piece that lies wholly below it. Its feed block's brass is near
@@ -66,7 +66,6 @@ GUNS = {
                                                       'woods/spruce'),
                     muzzle=(2.629, 0.618, 0.141), box=(1.2, 0.09, 0.19), floor=-0.08,
                     wear={'aircraft/sopwith-camel/brushed_brass2': 'aircraft/raf-se5a/brushed_brass2'}),
-    'lewis': dict(donor='raf-se5a', materials=('gunsteel', 'wood1'), muzzle=(1.68, 1.341, 0.0), box=(1.3, 0.15, 0.2)),
 }
 
 # Each aircraft that takes them, and for each kind the materials its own guns are drawn with and the box about each of
@@ -74,8 +73,7 @@ GUNS = {
 # line passes through, which leaves a mounting's arms beside it.
 REGUNNED = {
     'sopwith-snipe': dict(vickers=dict(materials=('vickers',), box=(1.4, 0.1, 0.15))),
-    'sopwith-dolphin': dict(vickers=dict(materials=('gunsteel',), box=(1.4, 0.07, 0.14)),
-                            lewis=dict(materials=('gunsteel', 'pine'), box=(1.4, 0.16, 0.25), through=True)),
+    'sopwith-dolphin': dict(vickers=dict(materials=('gunsteel',), box=(1.4, 0.07, 0.14))),
     'sopwith-pup': dict(vickers=dict(materials=('gunsteel', 'jacket'), box=(1.45, 0.09, 0.14))),
 }
 # an upright post among a gun's pieces is its sight, which stays, raised by what the new gun stands above the old
@@ -101,8 +99,6 @@ def aimed(name, kind):
 CREDITS = {
     'vickers': ('Models/vickersMG-ver6.ac', "the Sopwith Camel's", "of its Sopwith Camel (models-sopwith-camel.txt)",
                 "the Camel's textures, and the S.E.5a's copy of its brass,"),
-    'lewis': ('Models/Effects/Weapons/3D/gun.ac', "the S.E.5a's", 'of its RAF-S-E-5 (models-raf-se5a.txt)',
-              "the S.E.5a's textures"),
 }
 
 
@@ -116,7 +112,7 @@ def credit(name, kind):
     if model in text:
         return
     one = len(aimed(name, kind)) == 1
-    what = {'vickers': ('The Vickers', 'The two Vickers'), 'lewis': ('The Lewis gun', 'The two Lewis guns')}[kind]
+    what = {'vickers': ('The Vickers', 'The two Vickers')}[kind]
     said = ('%s %s not this model\'s own: %s %s, FlightGear\'s %s\n'
             '%s, set at this aircraft\'s %s by scripts/aces/acborrow.py. %s\n'
             '%s and %s under its licence, models-%s.license.txt.\n') % (

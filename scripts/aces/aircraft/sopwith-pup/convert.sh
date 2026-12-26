@@ -46,5 +46,7 @@ trap '"$PYTHON" -I -B "$Q/scripts/aces/acsaved.py" sopwith-pup' EXIT    # the fi
 "$PYTHON" -I "$Q/scripts/aces/acborrow.py" $NAME
 # a ring sight on that gun, and the windscreen's corners rounded
 "$PYTHON" -I "$HERE/$NAME/sights.py"
+# the Triplane's instruments and controls in place of the model's clock faces
+"$PYTHON" -I "$Q/scripts/aces/acfittings.py" $NAME
 # the ambient occlusion of what ships, last: whatever writes an OBJ again drops it
 "$PYTHON" -I "$Q/scripts/aces/acocclusion.py" $NAME

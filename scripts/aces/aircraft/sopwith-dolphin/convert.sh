@@ -45,9 +45,11 @@ rm -f "$OUT"/gun.jpg "$OUT"/gun.mat "$OUT"/gun_norm.jpg "$OUT"/gun_spec.png
 # the nose's cover, the tubes, the exhausts, the struts, the wires, the wheels and the airscrew take materials of
 # their own, and the shared metals and wood
 "$PYTHON" -I "$HERE/$NAME/finishes.py"
-"$PYTHON" -I "$HERE/$NAME/board.py"
-# the Sopwith Camel's Vickers and S.E.5a's Lewis, in place of the model's own guns
+# the Sopwith Camel's Vickers, in place of the model's own
 "$PYTHON" -I "$Q/scripts/aces/acborrow.py" $NAME
+# this repository's own Lewis in place of the model's, and the Triplane's instruments and controls on a firewall
+"$PYTHON" -I "$Q/scripts/aces/aclewis.py" $NAME
+"$PYTHON" -I "$Q/scripts/aces/acfittings.py" $NAME
 # the nose's sheet metal on a material of its own, to be tuned apart from the canvas
 "$PYTHON" -I "$Q/scripts/aces/acnose.py" $NAME
 # the ambient occlusion of what ships, last: whatever writes an OBJ again drops it
