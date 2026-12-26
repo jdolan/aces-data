@@ -235,7 +235,7 @@ propellers, skids and wheel covers; copy from another aircraft's folder what hol
 | Wooden struts from a few texels | `rewood.py` with a table of your own (`caudron-g3/struts.py`, `gotha-g5/struts.py`); own spruce: `sopwith-dolphin/finishes.py` `spruce` |
 | A propeller | `acpainters.py` `propeller(paths, woods)`, or your own as `albatros-c3/finishes.py` has; blades laid flat: `albatros-b2/propeller.py` |
 | Engines, valve covers, radiators, cylinders | `raf-se5a/engine_bay.py`, `albatros-d1/engine.py`, `albatros-c3/radiator.py`, `acpainters.py` (`cylinder`, `crankcase`) |
-| Guns, flat or borrowed | `acgunmetal.py`, `acborrow.py` (a Spandau, the N.28's Vickers, the S.E.5a's Lewis), `acweapon.py`; `albatros-c3/stock.py` |
+| Guns, flat or borrowed | `acgunmetal.py`, `acborrow.py` (a Spandau, the Camel's Vickers, the S.E.5a's Lewis), `acweapon.py`; `albatros-c3/stock.py` |
 | Gunners' rings, posts and guns on a mounting | `handley-page-o400/fittings.py` (`rings`, `post`, `tube`), `caproni-ca3/guns.py`, `breguet-14/fittings.py` `stanchions` |
 | Wires that end in the air, or ribbon wires | `fokker-e3/wires.py`, `albatros-d3/finishes.py` (`wire_of`, `rod`) |
 | Spoked wheels from covered ones | `caudron-g3/finishes.py` `wheels`, `breguet-14/fittings.py` `wheels` |

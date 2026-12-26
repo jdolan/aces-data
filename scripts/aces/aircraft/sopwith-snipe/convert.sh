@@ -44,7 +44,7 @@ fi
 "$PYTHON" -I "$HERE/$NAME/finishes.py"
 # the Aldis sight out of the pilot's view, and the ring sight and windscreen rounded
 "$PYTHON" -I "$HERE/$NAME/sights.py"
-# the Nieuport 28's Vickers in place of the model's own guns
+# the Sopwith Camel's Vickers in place of the model's own guns
 "$PYTHON" -I "$Q/scripts/aces/acborrow.py" $NAME
 # the nose's sheet metal on a material of its own, to be tuned apart from the canvas
 "$PYTHON" -I "$Q/scripts/aces/acnose.py" $NAME

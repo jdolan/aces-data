@@ -6,7 +6,7 @@ rewrites the shipped OBJ in place:
 - instruments, each with the glass over it, turned to face the pilot, on the other's panel;
 - the Albatros D.III's Spandau, its slotted jacket and breech, in place of an aircraft's own flat or bare one,
   at each of that aircraft's muzzles;
-- the Nieuport 28's Vickers and the S.E.5a's Lewis, likewise, turned as each muzzle points.
+- the Sopwith Camel's Vickers and the S.E.5a's Lewis, likewise, turned as each muzzle points.
 
     acborrow.py AIRCRAFT
 
@@ -57,10 +57,15 @@ REARMED = {
 
 # The Vickers and Lewis that replace an aircraft's own (Jay, 25 December): each donor's gun, its materials, its
 # muzzle in the OBJ's axes, and the box about that muzzle which holds it: metres aft, to either side, above and below.
-# The Vickers' box stops short of the model's grips, which no aircraft's Vickers had; the Nieuport 28's gun mounts and
-# ammunition chutes are of other materials, and stay behind.
+# A material that is the donor's own is named by its file; a shared one in full, and never first. The Camel's cockpit
+# instruments sit under its gun: `floor` leaves every piece that lies wholly below it. Its feed block's brass is near
+# white, so it wears the S.E.5a's copy of that sheet, which that aircraft's parts.py tones to brass (`wear`).
 GUNS = {
-    'vickers': dict(donor='nieuport-28', materials=('vickers',), muzzle=(2.71, 0.739, 0.2), box=(1.16, 0.14, 0.14)),
+    'vickers': dict(donor='sopwith-camel', materials=('rivet_888888', 'brushed_brass2', 'brushed_alloy', 'bolt-m8',
+                                                      'bolt-m8_888888', 'steelwork', 'palette', 'materials/gunsteel',
+                                                      'woods/spruce'),
+                    muzzle=(2.629, 0.618, 0.141), box=(1.2, 0.09, 0.19), floor=-0.08,
+                    wear={'aircraft/sopwith-camel/brushed_brass2': 'aircraft/raf-se5a/brushed_brass2'}),
     'lewis': dict(donor='raf-se5a', materials=('gunsteel', 'wood1'), muzzle=(1.68, 1.341, 0.0), box=(1.3, 0.15, 0.2)),
 }
 
@@ -97,7 +102,7 @@ def regun(name, kind):
     path = os.path.join(MODELS, 'aircraft', name, name + '.obj')
     gun, own = GUNS[kind], REGUNNED[name][kind]
     donor = gun['donor']
-    wanted = ['aircraft/%s/%s' % (donor, m) for m in gun['materials']]
+    wanted = [m if '/' in m else 'aircraft/%s/%s' % (donor, m) for m in gun['materials']]
     body, rest = read_obj(path)
     if 'usemtl ' + wanted[0] in body + rest:
         print('%s: the %s are there' % (name, kind))
@@ -111,7 +116,8 @@ def regun(name, kind):
     corners = lambda f: at[[c[0] for c in f]]
     keys = [['%d' % (c[0] + 1) for c in f] for f in picked]
     for part in pieces(keys, at):
-        if within(np.concatenate([corners(picked[k]) for k in part]), from_, gun['box']):
+        q = np.concatenate([corners(picked[k]) for k in part])
+        if within(q, from_, gun['box']) and q[:, 1].max() - from_[1] > gun.get('floor', -np.inf):
             for k in part:
                 theirs[next(m for m in wanted if picked[k] in faces[m])].append(picked[k])
 
@@ -158,7 +164,7 @@ def regun(name, kind):
 
         for m, its in theirs.items():
             for face in its:
-                new.setdefault(m, []).append('f ' + ' '.join(
+                new.setdefault(gun.get('wear', {}).get(m, m), []).append('f ' + ' '.join(
                     '%d/%d/%d' % (point('v', k[0]), point('vt', k[1]), point('vn', k[2])) for k in face))
 
     index, out = 0, []
