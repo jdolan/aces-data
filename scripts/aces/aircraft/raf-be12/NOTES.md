@@ -55,3 +55,8 @@ acdetail's own. aircraft.json was never touched.
 `up/cockpit_1.png`, `up/cockpit_2.png`, `up/Lewis3.png`: the upscaled sheets that finishes.py, paint.py and the recipe
 read); ~/Coding/aces-sources/photos/raf-be12/ (22 photographs and sources.md: look only); the audit,
 ~/Coding/aces-data-polish/scripts/aces/acaudit.py; scripts/aces/acpainters.py, imported by both scripts.
+
+**Jay, 25 December (the nose zippered into the fuselage; the radiators were on the fabric's material):** finishes.py
+cuts the decking's triangles at the paint's joint (JOINT), mirrors the right side's panel from the left, and lays the
+two radiator cores on the shared radiator with `cowl` about them. Proven: the unsplit OBJs of 08c40344, run through
+finishes.py before this change, gave the shipped OBJs face for face. Step 2 of the rebuild above is all it takes.
