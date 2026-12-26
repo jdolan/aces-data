@@ -1,8 +1,8 @@
 # The AI pilots of aces' roster, one entity of keys each, in the map list format, as the default game's
 # ai.lst. Those of no group are named pilots, historical aces in their own machines, and in their own
 # liveries where the game has them; those of a group are airmen that nobody would know. A match's pilots
-# are airmen of the nations at its front, but for one named pilot a team, its ace; a mission names its
-# own.
+# are airmen of the nations at its front, but for its aces, named pilots, roughly one in eight; a mission
+# names its own.
 #
 # name        The AI player's name (required). A name with spaces MUST be quoted: "Name With Spaces".
 # skin        The pilot, as <model>/<skin>: pilot/default (required).
@@ -13,8 +13,8 @@
 #             one quoted value separated by spaces, the latest first: "fokker-dr1/richthofen
 #             albatros-d5/richthofen". They fly the first that the aerodrome they spawn at keeps, and
 #             are drawn, and spawn, where it is offered; where it keeps none of them, they fly another
-#             it keeps, as modelled. A match's ace is chosen first from those of its level's `aces` who have a
-#             livery of their own on an aircraft that the team's fields keep, and flies it.
+#             it keeps, as modelled. A match's aces are chosen first from those of its level's `aces` who have a
+#             livery of their own on an aircraft that the team's fields keep, and fly it.
 # team        The team the pilot flew for, which they always join: Entente or "Central Powers".
 # group       A group of airmen of one nation (optional). A match draws them as its level's "airmen" key
 #             names the groups, or from all of its team's where it names none; a flight's "ai" key may name a
