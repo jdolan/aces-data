@@ -1,4 +1,6 @@
 # fokker-d8: where its polishing stands, 25 December 2026
+- **Relief (25 Dec):** `acrelief.py fokker-d8` (in rebuild.sh, before acocclusion.py) adds the wing's ply joints, with
+  no pins, and the tubes' paint.
 - **State:** branch `polish-fokker-d8` (worktree `~/Coding/polish-fokker-d8`). Dark printed fabric in bolts with soft edges,
   narrow crosses the whole depth of the side and of the rudder, even olive cowl, grey-green steel tubes, honey propeller and
   skid, Spandaus in gun steel, pilot inside the coaming. Tree and scripts agree.

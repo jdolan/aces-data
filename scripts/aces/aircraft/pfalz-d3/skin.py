@@ -27,6 +27,7 @@ sys.path.insert(0, HERE)
 import finishes
 from finishes import o400, Obj, FOLDER, M, SKIN
 from acmaps import noise, write_material
+import acrelief
 
 SCRIPTS = finishes.SCRIPTS
 
@@ -379,19 +380,24 @@ def paint_hull(livery=None):
     base *= (1 + 0.03 * top)[..., None]
     z += 0.3 * top
     # the shell is two layers of ply strips, wound aslant over a mould and covered with cloth: the strips' edges just show
-    strip = ridge(np.abs((x + s) % 0.09 - 0.045), 0.004)
+    strip = ridge(np.abs((x + s) % 0.09 - 0.045), 0.008)
     base *= (1 - 0.012 * strip)[..., None]
-    z -= 0.04 * strip
+    z -= 0.14 * strip
+    # the cloth over them, its weave and the dope's brush, and the unevenness beneath; faded out at the chart's edges,
+    # where a step would show. Made for the roughness of 2.5 that the hull is given
+    fade = np.clip(np.minimum(np.minimum(ys - rows.start, rows.stop - 1 - ys), np.minimum(xs - G // 2, HW - 1 - xs))
+                   / 16.0, 0, 1)
+    z += fade * (acrelief.paint(z.shape, HSCALE, 1924) * 0.3 + acrelief.ripple(z.shape, 0.08 * HSCALE, 0.015, 1925))
     # a few small inspection doors, each side: by the tailplane, under the seat and behind the engine
     for at, down, long, tall in DOORS:
         u, v = np.abs(x - at) - long / 2, np.abs(s - down) - tall / 2
         edge = ridge(np.abs(np.maximum(u, v)), 0.004)
         base *= (1 - 0.06 * edge)[..., None]
-        z -= 0.25 * edge
+        z -= 0.7 * edge
         for du in (-1, 1):                                      # two turn-buttons on each
             dot = ridge(np.hypot(x - at - du * (long / 2 - 0.02), s - down), 0.006)
             base *= (1 - 0.10 * dot)[..., None]
-            z += 0.3 * dot
+            z += 0.8 * dot
     if livery == 'berthold':                                # red from the nose to behind the seat, blue aft
         red = np.clip((x - 0.28) / 0.01, 0, 1)[..., None]
         base = base / SILVER * (RED * red + BLUE * (1 - red))

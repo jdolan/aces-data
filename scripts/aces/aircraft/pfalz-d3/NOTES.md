@@ -1,4 +1,7 @@
 # pfalz-d3: where its polishing stands, 25 December 2026
+**Relief (25 Dec):** skin.py gives the hull the wound strips' edges, the cloth's weave and its unevenness, made for
+Jay's roughness of 2.5; `acrelief.py pfalz-d3` (in rebuild.sh, after the last skin.py) pits the exhaust. The cowl's
+own seams and rivets are enough: sheet-metal relief over them looked like crumpled foil.
 **State.** The last hand-over is the commit that holds this note (the last pass, 25 Dec): needles on the cockpit's
 dials, the propeller's hub off the cowl's shell sheet. Before it: db8efa33 (model and liveries), merged into main. It
 looks like a plain grey-hulled D.III in muted printed lozenge with a white rudder, laminated propeller, blue-black

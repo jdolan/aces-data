@@ -4,15 +4,29 @@ Relief for surfaces whose normal maps were left flat: plywood, painted sheet met
 texels, as acmaps.write_material takes them, and each is made for a sheet's texels a metre, so that joints, pins and
 grain are of their true size. A skin that is partly flat takes them only where it is: compose().
 
-Used by the aircraft's own scripts (siemens-schuckert-d4/finishes.py, ansaldo-sva5/relief.py).
+Used by the aircraft's own scripts (siemens-schuckert-d4/finishes.py, ansaldo-sva5/relief.py), and run for those in
+TABLE, after their builds:
+
+    acrelief.py AIRCRAFT
+
+which gives the flat texels of each of its materials there the relief of what it is. Run again it changes nothing.
 """
-import os, sys
+import glob, os, sys
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageDraw
 from scipy import ndimage
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from acmaps import noise
+
+MODELS = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'target', 'aces',
+                                       'models', 'aircraft'))
+# each material's relief: 'ply', joints and pins along the sheet's columns; 'skin', the same with no pins to be seen;
+# 'sheet', sheet metal; 'paint'; 'iron', pitted
+TABLE = {
+    'fokker-d8': dict(wings='skin', tube='paint'),
+    'pfalz-d3': dict(exhaust='iron'),
+}
 
 
 def ripple(shape, size, slope, seed):
@@ -54,7 +68,7 @@ def plywood(shape, tpm, seed=1917, pitch=0.55, along=None, pins=None):
     height += ripple(shape, (max(0.003 * tpm, 0.8), max(0.06 * tpm, 8)), 0.05, seed + 1)
     radius = max(0.006 * tpm, 1.6)
     off, rows = pins if pins else (0.018 * tpm, np.arange(0, h, max(int(0.04 * tpm), 6)))
-    places = [(row, c) for col in joints for c in (col - off, col + off) for row in rows]
+    places = [] if pins is False else [(row, c) for col in joints for c in (col - off, col + off) for row in rows]
     domes(height, places, radius, radius * 0.6)
     return height
 
@@ -117,3 +131,55 @@ def compose(path, height, where):
     n /= np.maximum(np.linalg.norm(n, axis=2)[..., None], 1e-6)
     Image.fromarray(np.clip((n * 0.5 + 0.5) * 255, 0, 255).round().astype(np.uint8)).save(path, quality=92)
     return True
+
+
+def laid(folder, aircraft, material, size):
+    """The texels of a material's picture that the faces wear, and how many of them make a metre."""
+    used = Image.new('L', size[::-1], 0)
+    draw = ImageDraw.Draw(used)
+    h, w = size
+    scales = []
+    for path in glob.glob(os.path.join(folder, '*.obj')):
+        lines = open(path).read().split('\n')
+        v = [[float(a) for a in l.split()[1:4]] for l in lines if l.startswith('v ')]
+        vt = [[float(a) for a in l.split()[1:3]] for l in lines if l.startswith('vt ')]
+        name = None
+        for line in lines:
+            if line.startswith('usemtl '):
+                name = line.split()[1]
+            elif line.startswith('f ') and name == 'aircraft/%s/%s' % (aircraft, material):
+                corners = [c.split('/') for c in line.split()[1:4]]
+                p = np.array([v[int(c[0]) - 1] for c in corners])
+                uv = np.array([vt[int(c[1]) - 1] for c in corners])
+                uv = uv - np.floor(uv.min(0))
+                at = [(a * w, (1 - b % 1 if b != 1 else 0) * h) for a, b in uv]
+                if np.ptp(uv, axis=0).max() >= 1:
+                    used.paste(255, (0, 0, w, h))           # it repeats: all of it is worn
+                else:
+                    draw.polygon(at, fill=255, outline=255)
+                area = np.linalg.norm(np.cross(p[1] - p[0], p[2] - p[0]))
+                drawn = abs((uv[1] - uv[0])[0] * (uv[2] - uv[0])[1] - (uv[1] - uv[0])[1] * (uv[2] - uv[0])[0]) * w * h
+                if area > 1e-5 and drawn > 1:
+                    scales.append(np.sqrt(drawn / area))
+    return ndimage.binary_dilation(np.asarray(used) > 0, iterations=4), float(np.median(scales))
+
+
+def main(aircraft):
+    folder = os.path.join(MODELS, aircraft)
+    for material, kind in TABLE[aircraft].items():
+        norm = os.path.join(folder, material + '_norm.jpg')
+        colour = np.asarray(Image.open(os.path.join(folder, material + '.jpg')).convert('RGB'), float)
+        if not os.path.exists(norm):
+            Image.new('RGB', colour.shape[1::-1], (128, 128, 255)).save(norm, quality=92)
+        shape = np.asarray(Image.open(norm)).shape[:2]
+        if shape != colour.shape[:2]:
+            colour = np.asarray(Image.fromarray(colour.astype(np.uint8)).resize(shape[::-1]), float)
+        where, tpm = laid(folder, aircraft, material, shape)
+        make = dict(ply=plywood, skin=lambda shape, tpm: plywood(shape, tpm, pins=False), sheet=sheet_metal,
+                    paint=paint, iron=lambda shape, tpm: ripple(shape, max(0.012 * tpm, 4), 0.035, 7))[kind]
+        done = compose(norm, make(shape, tpm), where)
+        print('%s %s: %s, %d texels a metre' % (aircraft, material, kind if done else 'it has its relief', tpm))
+
+
+if __name__ == '__main__':
+    main(sys.argv[1])

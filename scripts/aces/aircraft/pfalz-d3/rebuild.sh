@@ -16,5 +16,6 @@ $PY $D/finishes.py | tail -1 | cut -c1-40
 $PY $D/skin.py | tail -1 | cut -c1-40
 $PY $D/finishes.py | tail -1
 $PY $D/skin.py | tail -1
+$PY scripts/aces/acrelief.py pfalz-d3
 git add -A scripts target
 git status --short
