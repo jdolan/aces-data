@@ -46,7 +46,7 @@ Two complete the objective; 10 objective points ends the match."
 	"cloud_seed" "1917"
 	"aces" "Guynemer Nungesser Berthold"
 	"airmen" "airmen-france airmen-germany"
-	"min_clients" "8"
+	"min_clients" "16"
 }
 
 {

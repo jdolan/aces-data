@@ -45,7 +45,7 @@ The first team to 40 objective points wins. Kills count toward your score, not t
 	"cloud_seed" "912"
 	"aces" "Rickenbacker Luke Hantelmann Becker"
 	"airmen" "airmen-france airmen-usa airmen-germany"
-	"min_clients" "8"
+	"min_clients" "16"
 }
 
 {

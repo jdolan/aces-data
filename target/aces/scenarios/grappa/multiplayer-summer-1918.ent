@@ -41,7 +41,7 @@ Two complete the objective; 10 objective points ends the match."
 	"cloud_seed" "618"
 	"aces" "Scaroni Piccio Barker Brumowski Linke-Crawford"
 	"airmen" "airmen-italy airmen-britain airmen-austria"
-	"min_clients" "8"
+	"min_clients" "16"
 }
 
 {

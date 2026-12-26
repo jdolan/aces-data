@@ -19,6 +19,7 @@
 
 {
 	"classname" "worldspawn"
+	"min_clients" "16"
 	"message" "Zeppelin Raid: Autumn 1916"
 	"objective_limit" "20"
 	"brief" "Zeppelins come by night from the east to bomb the Entente fields.

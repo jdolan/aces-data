@@ -35,6 +35,7 @@
 
 {
 	"classname" "worldspawn"
+	"min_clients" "16"
 	"message" "Aerodrome Raid by Night: Autumn 1918"
 	"objective_limit" "20"
 	"brief" "Bomb the enemy's airfields until they close.

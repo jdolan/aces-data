@@ -42,7 +42,7 @@ Four completes the objective; 20 objective points ends the match."
 	"cloud_seed" "717"
 	"aces" "Guynemer Nungesser Schleich"
 	"airmen" "airmen-france airmen-germany"
-	"min_clients" "8"
+	"min_clients" "16"
 }
 
 {

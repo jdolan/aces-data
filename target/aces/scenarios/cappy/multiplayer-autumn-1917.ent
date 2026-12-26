@@ -32,6 +32,7 @@
 
 {
 	"classname" "worldspawn"
+	"min_clients" "16"
 	"message" "Combat Patrol: Autumn 1917"
 	"objective_limit" "75"
 	"brief" "Hold the front's combat air patrol: the team with more aircraft in it holds it.

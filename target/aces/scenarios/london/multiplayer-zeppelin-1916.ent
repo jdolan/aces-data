@@ -23,6 +23,7 @@
 
 {
 	"classname" "worldspawn"
+	"min_clients" "16"
 	"message" "Zeppelins over London: Autumn 1916"
 	"objective_limit" "20"
 	"brief" "Zeppelins come by night from the north-east to bomb London.
