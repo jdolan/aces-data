@@ -27,4 +27,5 @@ fi
 # acsurfaces.py sets each layered material's roughness only once acdetail.py has named its normal map
 "$PYTHON" -I "$Q/scripts/aces/acsurfaces.py" mats "$SURFACES"
 # the ambient occlusion of what ships, last: whatever writes an OBJ again drops it
+"$PYTHON" -I "$Q/scripts/aces/acrelief.py" $NAME
 "$PYTHON" -I "$Q/scripts/aces/acocclusion.py" $NAME

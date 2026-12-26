@@ -1,4 +1,6 @@
 # albatros-d1: where its polishing stands, 25 December 2026
+**Relief (25 Dec):** `varnish.py` now flattens the speckle in the fuselage's map, keeps its long lines, lays the
+plywood's joints and pins at the painted joints (`acrelief.py`), and gives the varnished skins roughness 0.8, not 0.
 **State:** worktree `~/Coding/polish-albatros-d1`, branch `polish-albatros-d1`. Since the seven rounds: the engine
 and exhaust built afresh (`engine.py`), the engine bay painted as an opening, the undersides evened.
 Pictures: `~/Coding/aces-sources/pictures/albatros-d1-092cb06f/`.
