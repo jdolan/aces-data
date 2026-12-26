@@ -35,3 +35,7 @@ are the airframe's own, unchanged, in its coordinates and materials, and the air
 less them: the script proves it, face for face, before it writes either. Run in the data's checkout,
 with Q its path, after acparts.py and acwheels.py:
     python3 $Q/scripts/aces/acbreak.py WORK sopwith-dolphin
+
+The two Lewis guns are not this model's own: they are the S.E.5a's, FlightGear's Models/Effects/Weapons/3D/gun.ac
+of its RAF-S-E-5 (models-raf-se5a.txt), set at this aircraft's muzzles and tilt by scripts/aces/acborrow.py in place
+of its two. They draw the S.E.5a's textures and are under its licence, models-raf-se5a.license.txt.
