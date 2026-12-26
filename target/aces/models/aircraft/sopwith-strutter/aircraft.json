@@ -13,11 +13,12 @@
   // endurance of its engine, and its observer's arc.
   "title": "Sopwith 1 1/2 Strutter",
   "nations": [ "britain", "france", "usa" ],
-  // Empty 575 kg: its loaded mass less its crew, fuel, bullets and bombs (published: 592 kg empty).
+  // Empty 578 kg: its loaded mass less its crew, fuel, bullets and bombs (published: 592 kg empty).
+  // 500 rounds a gun, the usual load (Jay).
   "mass": 975,
-  "emptyMass": 575,
+  "emptyMass": 578,
   "crew": 2,
-  "bullets": 600,
+  "bullets": 500,
   "bombLoads": [
     { "bomb": "20lb", "count": 4 }
   ],

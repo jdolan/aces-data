@@ -15,7 +15,7 @@
   // count (fuel is carried in decilitres, in 16 bits): its raiding mass is what it was.
   "emptyMass": 36654,
   "crew": 17,
-  "bullets": 5000,
+  "bullets": 500,
   "bombLoads": [
     { "bomb": "112lb", "count": 48 }
   ],
