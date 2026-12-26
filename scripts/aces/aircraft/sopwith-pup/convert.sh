@@ -29,6 +29,7 @@ if [ "$OUT" != "$DATA" ]; then
     echo "converted into $OUT; the steps after it work on the data's own directory, so they are not run"
     exit 0
 fi
+trap '"$PYTHON" -I -B "$Q/scripts/aces/acsaved.py" sopwith-pup' EXIT    # the finishes Jay saved
 # the khaki, in the clean skins, as the brown that PC10 is on the Pups that fly
 "$PYTHON" -I "$HERE/$NAME/pc10.py"
 "$PYTHON" -I "$Q/scripts/aces/acwheels.py" "$WORK/acwheels" $NAME

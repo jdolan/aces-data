@@ -47,8 +47,8 @@ points on the centre line, with their occlusion.
 **Decisions that must survive:**
 - Jay, 24 Dec: the undersides wear lozenge (paler set of the same five colours, `LOZ_UNDER`), not off-white.
 - Orchestrator, on omaka-01.jpg: keep the pale blue rib tapes; rudder white with a plain black cross; cowl gloss black.
-- Plywood `PLY = (54, 32, 23)`: lightened for the game's light, don't darken it again. Never press Save in the viewer;
-  the `.mat` values come from the script.
+- Plywood `PLY = (54, 32, 23)`: lightened for the game's light, don't darken it again. The `.mat` values come from the script, but for
+  cowl, engine, hull and wings, as Jay saved them: finishes.py puts those back at its end (acsaved.py).
 - No liveries: no named pilot or photograph supported one. The source's blue and white scheme was let go.
 
 **Outside the repository:** the rebuild reads nothing outside the worktree (it imports

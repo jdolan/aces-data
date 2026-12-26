@@ -15,8 +15,8 @@
   mats, `finishes.py` (splits the materials, paints the airscrew, and moves the board onto `board.py`'s picture),
   `sights.py` (the Aldis out, the foresight and windscreen), `acnose.py` (the nose and cowl's faces to `nose`, a material
   of their own on the fuselage's sheet, Jay 25 December: tune `nose.mat`, the canvas is `fuselage.mat`), acocclusion. Don't run these out of order; cowl.py,
-  livery.py, finishes.py and sights.py, run again, change nothing. A build resets the `.mat` files to the recipes'
-  values: if Jay saves any from the viewer, keep them as the Camel's rebuild.sh does.
+  livery.py, finishes.py and sights.py, run again, change nothing. fuselage.mat and wings.mat are as Jay saved them: convert.sh
+  puts them back (acsaved.py); after a step run alone, run that yourself.
 - **The shared painters:** finishes.py takes its laying from `acpainters.py` (`move`, `lay_tile`, `pieces`,
   `box`, `raster`, `faces_of`, `skid`, `grain`), and a change there still changes the Snipe. It paints the airscrew with
   its own `propeller()`, in two tones of mahogany (WALNUT, ASH).

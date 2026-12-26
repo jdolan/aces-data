@@ -16,6 +16,9 @@ import os, sys
 import numpy as np
 from PIL import Image
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import acsaved
+
 ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
 OUT = os.path.join(ROOT, 'target', 'aces', 'models', 'woods')
 
@@ -104,6 +107,7 @@ def paint(name, spec):
     Image.fromarray(np.rint(spec_map).astype(np.uint8), 'RGBA').save(path + '_spec.png', optimize=True)
     with open(path + '.mat', 'w') as f:
         f.write(MAT % dict(name=name))
+    acsaved.keep('woods')           # the finish Jay saved
     print('wrote woods/%s: %dx%d, %.1f texels a cm' % (name, SIZE, SIZE, SIZE / TILE_CM))
 
 

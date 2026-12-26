@@ -38,6 +38,8 @@ not since, by tonight.md's leave.
 **Decisions that must survive.**
 - Jay, by the Orchestrator: lozenge a fifth less saturated, the ochre most; no pale tape streaks; rudder flat and matt,
   no ribs, no white border; never darken a finish only for the viewer's light.
+- Jay saved cowl, exhaust, hull, iron, propeller and wings.mat since: rebuild.sh puts his values back (acsaved.py).
+  After skin.py alone, run `acsaved.py pfalz-d3`. What skin.py writes, for the rest:
 - .mat values, written by skin.py: wings (8.0, 1.0, 1.25), the D.VII's; hull (1.0, 1.3, 2.25); cowl and iron
   (1.0, 1.3, 1.5); propeller (3.0, 1.0, 1.5); jacket (1.5, 1.0, 1.25); exhaust (2.0, 1.0, 1.0).
 - Berthold: the photograph shows dark nose, pale rear, white rudder, no fuselage cross; red and blue are from later

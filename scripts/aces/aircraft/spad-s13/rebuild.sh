@@ -7,6 +7,7 @@ A=$(cd "$HERE/../.." && pwd)                    # scripts/aces
 PY=${ACES_PYTHON:-/Users/jdolan/Coding/quetoo/src/tools/.venv/bin/python3}
 HEAVY=${ACES_HEAVY:-$A/tools/heavy.sh}
 cd "$A"
+trap '"$PY" -I -B "$A/acsaved.py" spad-s13' EXIT    # the finishes Jay saved
 "$PY" -I -B "$HERE/plain.py"
 "$PY" -I -B "$HERE/cockpit.py"
 "$PY" -I -B "$HERE/finishes.py"

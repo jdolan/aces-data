@@ -13,7 +13,8 @@ Lewis guns, even khaki and cream fabric with faint ribs, a plain khaki fin, a ho
 4. `heavy.sh python3 -I scripts/aces/acsurfaces.py build scripts/aces/surfaces/raf-be12.py`
 5. `python3 -I scripts/aces/acdetail.py classes scripts/aces/detail/raf-be12.py`, then `heavy.sh ... acdetail.py build`
    the same recipe (one skin alone: add its name, e.g. `be12_wings`).
-6. `python3 -I scripts/aces/acsurfaces.py mats scripts/aces/surfaces/raf-be12.py`, then `acocclusion.py raf-be12`.
+6. `python3 -I scripts/aces/acsurfaces.py mats scripts/aces/surfaces/raf-be12.py`, then `acocclusion.py raf-be12`, then
+   `acsaved.py raf-be12`, which puts back the finishes Jay saved. Run it after finishes.py alone too.
 Do NOT let the recipe's DROPS reach finishes.py (it resets them itself), and do not hand-edit cowl/panels/exhaust/
 cover/propeller .mat or textures: finishes.py writes them, the recipe's empty rule leaves them alone.
 
@@ -48,8 +49,8 @@ every rib set to RIB_LIMIT whatever its strength). RIB_LIMIT 12: the ribs all bu
 
 **Decisions that must survive:** PC10 khaki above (the wings' own (70,60,44), the fin brought to it), cream below;
 cowl in blue-grey paint as the B.E.2e replicas (not bare aluminium as the R.E.8); black cylinders, dull burnt exhaust,
-khaki wheel covers, varnished spruce struts. Jay saved no .mat value here: the skins' specularity (1.5, 1.25) is
-acdetail's own. aircraft.json was never touched.
+khaki wheel covers, varnished spruce struts. The skins' specularity (1.5, 1.25) is acdetail's own; cowl.mat and
+exhaust.mat are as Jay saved them (acsaved.py). aircraft.json was never touched.
 
 **Outside the repository:** ~/Coding/aces-sources/raf-be12/ (the source model, and `up/be12_fuse.png`, `up/be12_wings.png`,
 `up/cockpit_1.png`, `up/cockpit_2.png`, `up/Lewis3.png`: the upscaled sheets that finishes.py, paint.py and the recipe

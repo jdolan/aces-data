@@ -1,0 +1,62 @@
+#!/usr/bin/env python3
+"""
+Puts back the finish that Jay gave a material in viewAircraft, after a build has written its own over it.
+
+    acsaved.py [NAME ...]
+
+NAME is an aircraft's, or materials or woods; with none, all of them. For each .mat file in SAVED, roughness, hardness
+and specularity are set to what the last commit has, and nothing else in the file is touched. So the committed .mat is
+the one record of what he chose: when he saves again, commit it, and add the file here if it is not. To change one of
+these by a script, take it out first. Run again it changes nothing. Needs git and the standard library.
+"""
+import os, re, subprocess, sys
+
+SAVED = {
+    'ansaldo-sva5': 'cowl texture',
+    'pfalz-d3': 'cowl exhaust hull iron propeller wings',
+    'raf-be12': 'cowl exhaust',
+    'siemens-schuckert-d4': 'cowl engine hull wings',
+    'sopwith-pup': 'cowl wings',
+    'sopwith-snipe': 'fuselage wings',
+    'sopwith-strutter': 'cowl',
+    'sopwith-triplane': 'airscrew cowl gun wings',
+    'spad-s13': 'exhaust nose nose-fonck strut',
+    'spad-s7': 'cowl exhaust propeller texture wire',
+    'materials': 'brass casting enamel gunsteel radiator rubber',
+    'woods': 'spruce',
+}
+KEYS = ('roughness', 'hardness', 'specularity')
+ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
+
+
+def keep(*names):
+    """Sets the values of the named aircraft's saved files, or of every one's, to the committed ones."""
+    for name in names or SAVED:
+        if name not in SAVED:
+            sys.exit('acsaved: nothing is saved for %s' % name)
+        folder = name if name in ('materials', 'woods') else 'aircraft/' + name
+        for material in SAVED[name].split():
+            path = 'target/aces/models/%s/%s.mat' % (folder, material)
+            was = subprocess.run(['git', '-C', ROOT, 'show', 'HEAD:' + path], check=True, capture_output=True,
+                                 text=True).stdout
+            with open(os.path.join(ROOT, path)) as f:
+                text = out = f.read()
+            for key in KEYS:
+                at = r'(?m)^(\s*%s\s+)(\S+)' % key
+                old, new = re.search(at, was), re.search(at, out)
+                if not old:
+                    continue
+                if not new:
+                    out = re.sub(r'\}\s*$', '\t%s %s\n}\n' % (key, old.group(2)), out)
+                elif new.group(2) != old.group(2):
+                    out = out[:new.start(2)] + old.group(2) + out[new.end(2):]
+                else:
+                    continue
+                print('acsaved: %s/%s %s stays %s' % (name, material, key, old.group(2)))
+            if out != text:
+                with open(os.path.join(ROOT, path), 'w') as f:
+                    f.write(out)
+
+
+if __name__ == '__main__':
+    keep(*sys.argv[1:])

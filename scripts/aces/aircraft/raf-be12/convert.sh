@@ -85,6 +85,7 @@ cd "$S"
 if [ "$OUT" != "$DATA" ]; then
     exit 0
 fi
+trap '"$PYTHON" -I -B "$Q/scripts/aces/acsaved.py" raf-be12' EXIT    # the finishes Jay saved
 WORK=${ACES_OUT:-$Q/build/aircraft}/$NAME.work
 U=$S/raf-be12/up                                 # upscale.sh's
 SRC=$Q/src/aces/aircraft/$NAME

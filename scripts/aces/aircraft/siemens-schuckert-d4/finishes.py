@@ -30,6 +30,7 @@ SCRIPTS = os.path.dirname(os.path.dirname(HERE))
 sys.path[:0] = [SCRIPTS, os.path.join(SCRIPTS, 'surfaces')]
 from acmaps import noise, write_material
 import acrelief
+import acsaved
 from scipy.spatial import cKDTree
 import acjson
 
@@ -922,6 +923,7 @@ def main():
     plain('iron', (58, 59, 60), 30, 100, (1.0, 1.3, 1.5), cloud=0.05, seed=1932,
           height=acrelief.paint((256, 256), 1700, 1935))
     print(', '.join('%d faces to %s' % (n, k.split('/')[-1]) for k, n in sorted(totals.items())) or 'the parts have their materials')
+    acsaved.keep('siemens-schuckert-d4')                 # the finishes Jay saved
 
 
 if __name__ == '__main__':

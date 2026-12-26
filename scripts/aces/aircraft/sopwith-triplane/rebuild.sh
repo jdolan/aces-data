@@ -5,6 +5,7 @@ set -euo pipefail
 P="${PYTHON:-/Users/jdolan/Coding/quetoo/src/tools/.venv/bin/python3} -I -B"
 S=scripts/aces
 A=target/aces/models/aircraft/sopwith-triplane
+trap '$P $S/acsaved.py sopwith-triplane' EXIT    # the finishes Jay saved
 $P $S/aircraft/sopwith-triplane/finishes.py                 # the parts off the palette, onto their materials
 $P $S/acsurfaces.py build $S/surfaces/sopwith-triplane.py
 $P $S/acdetail.py classes $S/detail/sopwith-triplane.py

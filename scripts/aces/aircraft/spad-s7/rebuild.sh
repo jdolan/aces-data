@@ -16,4 +16,5 @@ $P $A/acdetail.py classes $A/detail/spad-s7.py
 $H $P $A/acdetail.py build $A/detail/spad-s7.py
 $P $A/aircraft/spad-s7/timber.py
 for f in $(git status --short $D | awk '$1 == "M" {print $2}' | grep '\.mat$' | grep -v '/texture[^/]*\.mat$'); do git checkout -- "$f"; done
+$P $A/acsaved.py spad-s7          # the finishes Jay saved
 git status --short

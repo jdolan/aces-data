@@ -85,8 +85,11 @@ photograph, leave the fleet's defaults.
 ### Rebuilds
 
 - A build writes every `.mat` from the recipes' defaults, Jay's saved values too, and raises the roughness of glass and
-  dials from 0. Put saved values in the recipe's `MATERIALS` rules, or copy the `.mat` files aside and put them back in
-  an `EXIT` trap (`sopwith-camel/rebuild.sh`). After every build: `git diff -- '*.mat'`.
+  dials from 0. The files Jay has tuned are listed in `scripts/aces/acsaved.py`, which puts back the committed roughness,
+  hardness and specularity; each of those aircraft's builds runs it last. After a single step, run it yourself:
+  `acsaved.py <aircraft>`. When he saves another file, commit it and list it there. Older saved values are in the
+  recipes' `MATERIALS` rules or kept by the build itself (`sopwith-camel/rebuild.sh`). After every build:
+  `git diff -- '*.mat'`.
 - A part split off the skin takes the recipe's default `.mat` values, not the skin's saved ones: copy the source's.
 - `set -euo pipefail`. A step piped into `tail` or `grep` hides its failure; read the log's last line, not the pictures.
 - Don't edit a script or recipe that a build has yet to read: bash reads a script as it runs, and a queued build reads
