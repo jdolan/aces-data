@@ -8,15 +8,16 @@
   // 16 min 30 s does not square with). It reached the front in February 1918, with Nos. 19 and 79 Squadrons.
   // Bombs: four 20 lb Coopers.
   // Estimated, for Flight to tune: its sea-level speed and climb, above its figures at height; its stall, by its
-  // wing loading; its climbing and never-exceed speeds, its rolls and rates, its g limit, its fuel, its bullets,
+  // wing loading; its climbing and never-exceed speeds, its rolls and rates, its g limit, its fuel,
   // and the Lewis guns' angle, as the model holds them: 35 degrees up.
   "title": "Sopwith Dolphin",
   "nations": [ "britain" ],
-  // Empty 623 kg: its loaded mass less its crew, fuel, bullets and bombs (published: 635 kg empty).
+  // Empty 667 kg: its loaded mass less its crew, fuel, bullets and bombs (published: 635 kg empty).
+  // 500 rounds a gun, the usual load (Jay).
   "mass": 903,
-  "emptyMass": 623,
+  "emptyMass": 667,
   "crew": 1,
-  "bullets": 900,
+  "bullets": 500,
   "bombLoads": [
     { "bomb": "20lb", "count": 4 }
   ],

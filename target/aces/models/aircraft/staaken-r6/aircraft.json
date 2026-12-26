@@ -19,7 +19,7 @@
   "mass": 11848,
   "emptyMass": 8264,
   "crew": 7,
-  "bullets": 750,
+  "bullets": 500,
   "bombLoads": [
     { "bomb": "100kg", "count": 8 },
     { "bomb": "50kg", "count": 20 },

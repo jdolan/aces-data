@@ -7,14 +7,15 @@
   // took it on at Fienvillers on 30 August 1918.
   // Bombs: four 20 lb Coopers.
   // Estimated, for Flight to tune: its sea-level speed and climb, above its figures at height; its stall, by its
-  // wing loading; its climbing and never-exceed speeds, its rolls and rates, its g limit and its bullets.
+  // wing loading; its climbing and never-exceed speeds, its rolls and rates and its g limit.
   "title": "Sopwith Snipe",
   "nations": [ "britain" ],
-  // Empty 597 kg: its loaded mass less its crew, fuel, bullets and bombs (published: 595 kg empty).
+  // Empty 613.5 kg: its loaded mass less its crew, fuel, bullets and bombs (published: 595 kg empty).
+  // 500 rounds a gun, the usual load (Jay).
   "mass": 916,
-  "emptyMass": 597,
+  "emptyMass": 613.5,
   "crew": 1,
-  "bullets": 800,
+  "bullets": 500,
   "bombLoads": [
     { "bomb": "20lb", "count": 4 }
   ],
