@@ -314,12 +314,14 @@ def placed(gun, origin, turn, scale=1.0):
 
 # Each aircraft that takes it at a fixed muzzle: the materials its own gun is drawn with, by the last part of their
 # names, the box about each muzzle in which a whole piece of them is its gun (metres aft, to either side, and above or
-# below), its pan, and with `butt`, the metres aft of the muzzle behind which every face on the gun's line goes too.
+# below), its pan, and with `butt`, the metres aft of the muzzle behind which every face on the gun's line goes too. With
+# `source`, the muzzles and the line of the model's own guns, where the new ones are aimed otherwise.
 FIXED = {
     'airco-dh2':       dict(materials=('gunsteel',), box=(1.3, 0.16, 0.22), rounds=47),
     'bristol-scout':   dict(materials=('gunsteel', 'walnut', 'casting'), box=(1.35, 0.16, 0.22), rounds=47),
     'nieuport-11':     dict(materials=('gunsteel',), box=(1.3, 0.16, 0.22), rounds=47, butt=0.74),
-    'raf-be12':        dict(materials=('lewis3',), box=(1.4, 0.16, 0.25), rounds=97),
+    'raf-be12':        dict(materials=('lewis3',), box=(1.4, 0.16, 0.25), rounds=97,
+                            source=(((2.777, 0.136, 1.019), (2.777, -0.128, 1.019)), (0.857, 0, 0.515))),
     'raf-se5a':        dict(materials=('gunsteel', 'wood1'), box=(1.3, 0.15, 0.2), rounds=97),
     'sopwith-dolphin': dict(materials=('gunsteel', 'pine'), box=(1.4, 0.16, 0.25), rounds=97, through=True),
 }
@@ -327,9 +329,10 @@ CREDIT = ('The Lewis %s this repository\'s own, built by scripts/aces/aclewis.py
           'is in it.\n')
 
 
-def muzzles(name):
-    """An aircraft's Lewis muzzles, in the OBJ's axes, and the turn that points a level gun as each one does."""
-    table = acjson.load(os.path.join(MODELS, 'aircraft', name, 'aircraft.json'))[0]
+def muzzles(name, guns=None):
+    """An aircraft's Lewis muzzles, in the OBJ's axes, and the turn that points a level gun as each one does: its
+    aircraft.json's, or of the `guns` given."""
+    table = {'guns': guns} if guns else acjson.load(os.path.join(MODELS, 'aircraft', name, 'aircraft.json'))[0]
     out = []
     for g in table['guns']:
         if g['gun'] == 'lewis':
@@ -366,10 +369,13 @@ def install(name):
         elif s.startswith('f ') and material.split('/')[-1] in cfg['materials']:
             mine.append((i, s.split()[1:]))
     aft, side, height = cfg['box']
+    found = muzzles(name)
+    if 'source' in cfg:
+        found = muzzles(name, [{'gun': 'lewis', 'muzzle': m, 'direction': cfg['source'][1]} for m in cfg['source'][0]])
     gone = set()
     for part in pieces([f for _, f in mine], at_):
         ids = sorted({int(c.split('/')[0]) - 1 for k in part for c in mine[k][1]})
-        for muzzle, turn in muzzles(name):
+        for muzzle, turn in found:
             q = (at_[ids] - muzzle) @ turn
             if (q[:, 0].min() > -aft and q[:, 0].max() < 0.1 and np.abs(q[:, 2]).max() < side
                     and np.abs(q[:, 1]).max() < height
@@ -377,7 +383,7 @@ def install(name):
                 gone.update(mine[k][0] for k in part)
                 break
     # a butt that is welded to a leg of its mount goes face by face
-    for muzzle, turn in muzzles(name) if 'butt' in cfg else []:
+    for muzzle, turn in found if 'butt' in cfg else []:
         for i, corners in mine:
             q = (at_[[int(c.split('/')[0]) - 1 for c in corners]] - muzzle) @ turn
             if q[:, 0].max() < -cfg['butt'] and np.abs(q[:, 2]).max() < 0.04 and np.abs(q[:, 1]).max() < 0.3:
