@@ -61,3 +61,7 @@ read); ~/Coding/aces-sources/photos/raf-be12/ (22 photographs and sources.md: lo
 cuts the decking's triangles at the paint's joint (JOINT), mirrors the right side's panel from the left, and lays the
 two radiator cores on the shared radiator with `cowl` about them. Proven: the unsplit OBJs of 08c40344, run through
 finishes.py before this change, gave the shipped OBJs face for face. Step 2 of the rebuild above is all it takes.
+
+**Jay, 26 December:** windscreen.py (after aclewis.py in convert.sh) rounds the windscreen and takes off the ring
+sight's card, which hung under the top wing fixed to nothing. The Lewis guns are 30 degrees up, turned about the
+stand's cross bar (aircraft.json); aclewis.py finds the model's own by its `source` pose.

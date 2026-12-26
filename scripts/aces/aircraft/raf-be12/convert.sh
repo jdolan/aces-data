@@ -12,7 +12,7 @@
 # write to one texture: the compass's copy names a copy of it. The propeller is the blades, with their hub
 # and bolt, about the centre of their bounds, HUB in FlightGear's frame (the spin animation's centre is
 # 0.2 m aft of it), and hub.sh splits the blades from the rest. The model's two Lewis guns, on a stand
-# before the pilot, are kept as it has them: its home-defence fit, firing upward, on the second trigger.
+# before the pilot, are where it has them, 30 degrees up: its home-defence fit, on the second trigger.
 # The Vickers that it flew with at the front, which the model lacks, is FlightGear's Sopwith Camel's
 # (vickersMG-ver6.ac, as the Camel's and the S.E.5a's are), merged into the airframe on the port side
 # of the cowl, its muzzle at aircraft.json's gun.
@@ -129,5 +129,7 @@ SEED
 "$PYTHON" -I "$Q/scripts/aces/acsurfaces.py" mats "$SURFACES"
 # this repository's own Lewis in place of the model's
 "$PYTHON" -I "$Q/scripts/aces/aclewis.py" raf-be12
+# the windscreen rounded, and the ring sight's card, which was fixed to nothing, taken off
+"$PYTHON" -I "$HERE/$NAME/windscreen.py"
 # the ambient occlusion of what ships, last: whatever writes an OBJ again drops it
 "$PYTHON" -I "$Q/scripts/aces/acocclusion.py" raf-be12
