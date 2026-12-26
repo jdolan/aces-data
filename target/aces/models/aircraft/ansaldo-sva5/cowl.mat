@@ -1,6 +1,6 @@
 {
 	diffusemap aircraft/ansaldo-sva5/cowl
-	roughness 0
+	roughness 1
 	hardness 2
 	specularity 2.5
 }

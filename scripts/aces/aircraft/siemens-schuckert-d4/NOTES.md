@@ -55,3 +55,6 @@ points on the centre line, with their occlusion.
 `scripts/aces/aircraft/handley-page-o400/finishes.py` and `wartime.py`, `scripts/aces/acmaps.py`, `acjson.py`).
 Photographs to look at only: `~/Coding/aces-sources/photos/siemens-schuckert-d4/` (omaka-01.jpg settles the finish);
 its `sources.md` was never written by the subagent that fetched them.
+
+**Relief (Jay, 25 December: the normal maps had next to none):** finishes.py paints the hull's joints and pins, the
+cowl's seams and rivets, and a grain on the paint, iron and cockpit, with `../../acrelief.py`. The plain tiles had none.

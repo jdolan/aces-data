@@ -20,5 +20,6 @@ $PY -I -B "$HERE/cockpit.py" board
 $HEAVY $PY -I -B "$A/acsurfaces.py" build "$A/surfaces/ansaldo-sva5.py"
 $PY -I -B "$A/acdetail.py" classes "$A/detail/ansaldo-sva5.py"
 $HEAVY $PY -I -B "$A/acdetail.py" build "$A/detail/ansaldo-sva5.py"
+$PY -I -B "$HERE/relief.py"
 $PY -I -B "$HERE/cockpit.py" glass
 echo done
