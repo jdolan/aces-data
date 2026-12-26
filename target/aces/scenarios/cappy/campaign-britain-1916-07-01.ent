@@ -2589,6 +2589,36 @@ Your observer guards your tail."
 	"angle" "170"
 	"height" "800"
 }
+// One of the army's airships comes home late from a night's raid behind the lines, high over the opening of the
+// battle: the Zeppelin L 30 stands in for it.
+{
+	"classname" "info_flight"
+	"name" "a Zeppelin"
+	"aerodrome" "Air start from Bapaume"
+	"aircraft" "zeppelin-l30"
+	"count" "1"
+	"delay" "5"
+	"respawn" "-1"
+	"target" "zeppelin_0"
+	"passing" "1"
+}
+{
+	"classname" "info_waypoint"
+	"targetname" "zeppelin_0"
+	"origin" "-7600 -600 2900"
+	"target" "zeppelin_1"
+}
+{
+	"classname" "info_waypoint"
+	"targetname" "zeppelin_1"
+	"origin" "0 -400 2900"
+	"target" "zeppelin_2"
+}
+{
+	"classname" "info_waypoint"
+	"targetname" "zeppelin_2"
+	"origin" "7600 -200 2900"
+}
 
 // The machine guns along the front, by scripts/aces/nestline.py
 {

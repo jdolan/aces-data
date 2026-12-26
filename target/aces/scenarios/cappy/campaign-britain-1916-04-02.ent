@@ -732,6 +732,36 @@ Shoot it down, and come home to Bertangles."
 	"delay" "20"
 	"respawn" "-1"
 }
+// One of the army's airships comes home late from a night's raid behind the lines, as the day breaks: the Zeppelin
+// L 30, which flew from that May, stands in for it.
+{
+	"classname" "info_flight"
+	"name" "a Zeppelin"
+	"aerodrome" "Bernes"
+	"aircraft" "zeppelin-l30"
+	"count" "1"
+	"delay" "5"
+	"respawn" "-1"
+	"target" "zeppelin_0"
+	"passing" "1"
+}
+{
+	"classname" "info_waypoint"
+	"targetname" "zeppelin_0"
+	"origin" "-7600 600 1300"
+	"target" "zeppelin_1"
+}
+{
+	"classname" "info_waypoint"
+	"targetname" "zeppelin_1"
+	"origin" "0 800 1300"
+	"target" "zeppelin_2"
+}
+{
+	"classname" "info_waypoint"
+	"targetname" "zeppelin_2"
+	"origin" "7600 1000 1300"
+}
 
 // The machine guns along the front, by scripts/aces/nestline.py
 {
