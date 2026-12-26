@@ -461,6 +461,14 @@
  range : How far it shows an aircraft in its beam, in metres (default 4500).
 */
 
+/*QUAKED misc_terraces (.6 .4 .3) (-16 -16 -16) (16 16 16)
+ A town of too many houses to be the map's brushes, as London is: terraces that the client game draws instanced where a list, which londonfu writes, says each stands. Their walls and roofs are drawn to this entity's distance, their chimneys and yards to cg_buildingDistance. Nothing strikes them, so the map holds a solid where they stand, which is not drawn.
+
+ -------- Keys --------
+ list : The list of the terraces, e.g. charts/london/terraces.dat. Required.
+ distance : How far, in metres, the walls and roofs are drawn (default 6000).
+*/
+
 /*QUAKED misc_vegetation (.2 .6 .3) (-16 -16 -16) (16 16 16)
  Client-side scattering of a species of tree, or another plant, over the ground, as the level loads. A map holds one entity in place of thousands of misc_models, and each player may thin or thicken it with cg_vegetationDensity. Every player sees the same models: they are placed by a seeded sequence of tries, so a lower density places the first of the same ones.
 

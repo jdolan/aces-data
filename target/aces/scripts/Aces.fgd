@@ -386,6 +386,12 @@
 	range(float) : "How far it shows an aircraft in its beam, in metres" : "4500"
 ]
 
+@PointClass color(150 100 75) size(-16 -16 -16, 16 16 16) = misc_terraces : "A town of too many houses to be the map's brushes, as London is: terraces that the client game draws instanced where a list, which londonfu writes, says each stands. Nothing strikes them, so the map holds a solid where they stand, which is not drawn."
+[
+	list(string) : "The list of the terraces, e.g. charts/london/terraces.dat"
+	distance(float) : "How far, in metres, the walls and roofs are drawn" : "6000"
+]
+
 @PointClass color(50 150 80) size(-16 -16 -16, 16 16 16) = misc_vegetation : "Client-side scattering of a species of tree, or another plant, over the ground, as the level loads, in place of thousands of misc_models. Each player may thin or thicken it with cg_vegetationDensity, and every player sees the same models. Each stands on the ground beneath its try, traced down from this entity's height, so place it above the highest ground it covers. Models keep clear of misc_models, such as buildings, and do not collide."
 [
 	model(string) : "The static model name, e.g. models/mapobjects/pine/pine.obj"
