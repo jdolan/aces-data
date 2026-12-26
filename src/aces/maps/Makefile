@@ -41,6 +41,7 @@ SCENERYFU = $(PYTHON) $(TOOLS)/sceneryfu.py
 STANDINFU = $(PYTHON) $(TOOLS)/standinfu.py
 TERRACEFU = $(PYTHON) $(TOOLS)/terracefu.py
 BLOCKFU = $(PYTHON) $(TOOLS)/blockfu.py
+LONDONFU = $(PYTHON) $(TOOLS)/londonfu.py
 MAP_DEPENDS = Makefile $(TOOLS)/mapfile.py $(TOOLS)/terrainfu/brushes.py $(TOOLS)/terrainfu/water.py \
 	$(TOOLS)/sceneryfu.py $(TOOLS)/standinfu.py
 GROUND_DEPENDS = Makefile $(TOOLS)/terrainfu/ground.py $(TOOLS)/terrainfu/front.py $(TOOLS)/terrainfu/country.py
@@ -86,7 +87,10 @@ bsp: all
 #   _BLOCKS     where a map's city is too large for houses, and each of its street blocks is one solid block: what
 #               blockfu needs besides. Such a map has no villages, grows no grass in its city, and has no front line,
 #               and so no teams.dat
-#   _TERRACES   where a map's painted city is built up in terraces, which take the place of its buildings: what
+#   _HOUSES     where a town of blocks is built house by house, as a list that the client game draws: what londonfu
+#               needs besides. Its blocks are --hidden, solid but not drawn, and londonfu writes the list to
+#               charts/<map>/terraces.dat, and its designs' models and textures under --models
+#   _TERRACES  where a map's painted city is built up in terraces, which take the place of its buildings: what
 #               terracefu needs besides. Its streets have pavements, its open ground is painted as gardens, and it grows
 #               no grass; with --cobbles its streets are cobbled and with --walls its back yards are walled, both as models
 #               that it writes under --models with their textures; and its clumps of trees are planted by
@@ -318,7 +322,9 @@ london_TERRAIN = --cell 281 --tolerance 12 --finest 70 --shore 46 --shore-width 
 	--water-margin 1 --water-river-depth 3
 # its river is paler than the other maps', to catch the moon, which the raiders steered by
 london_WATER = aces/water-london
-london_BLOCKS = --heights 8 13 --bridges --landmarks london-landmarks.json
+# its blocks are solid but not drawn: the client game draws London's terraces where londonfu's list says
+london_BLOCKS = --heights 8 13 --bridges --landmarks london-landmarks.json --hide -9000 -9000 9000 9000
+london_HOUSES = --models $(GAME)/models/mapobjects/london
 
 $(ROOFS_TEXTURE): $(TOOLS)/blockfu.py
 	@mkdir -p $(@D)
@@ -365,6 +371,7 @@ $(IMAGES_DIR)/$(1)-town.png: $(IMAGES_DIR)/$(1)-city.png $(TOOLS)/terrainfu/town
 $(MAPS_DIR)/$(1).map: $(IMAGES_DIR)/$(1)-heightmap.png $(IMAGES_DIR)/$(1)-terrain.png $(IMAGES_DIR)/$(1)-city.png \
 		$(BUILDINGS) $(if $($(1)_RUINS),$(RUINS)) $(GAME)/scenarios/$(1)/sortie-template.ent $(MAP_DEPENDS) \
 		$(if $($(1)_TERRACES),$(TOOLS)/terracefu.py) $(if $($(1)_BLOCKS),$(TOOLS)/blockfu.py $(wildcard $(1)-landmarks.json)) \
+		$(if $($(1)_HOUSES),$(TOOLS)/londonfu.py $(TOOLS)/terracefu.py) \
 		$(if $($(1)_TOWN),$(IMAGES_DIR)/$(1)-town.png)
 	@mkdir -p $$(@D) $(GAME)/charts/$(1)
 	set -o pipefail; \
@@ -380,6 +387,7 @@ $(MAPS_DIR)/$(1).map: $(IMAGES_DIR)/$(1)-heightmap.png $(IMAGES_DIR)/$(1)-terrai
 	| $$(SCENERYFU) --buildings $(BUILDINGS) --terrain $(IMAGES_DIR)/$(1)-terrain.png --city $(IMAGES_DIR)/$(1)-city.png \
 	--fields $(GAME)/scenarios/$(1)/sortie-template.ent \
 	--max-slope 15 --margin 50 --yard-density 0.25 --weight shed 0.5 1 --seed 6 $$($(1)_BUILDINGS)) \
+	$(if $($(1)_HOUSES),| $$(LONDONFU) --terrain $(IMAGES_DIR)/$(1)-terrain.png --city $(IMAGES_DIR)/$(1)-city.png --list $(GAME)/charts/$(1)/terraces.dat $$($(1)_HOUSES)) \
 	$(if $($(1)_TERRACES),| $$(TERRACEFU) --buildings $(BUILDINGS) --terrain $(IMAGES_DIR)/$(1)-terrain.png --city $(IMAGES_DIR)/$(1)-$(if $($(1)_TOWN),town,city).png --fields $(GAME)/scenarios/$(1)/sortie-template.ent --trees $(GAME)/charts/$(1)/trees.png $$($(1)_TERRACES)) \
 	| $$(STANDINFU) --buildings $(BUILDINGS) --atlas $(IMAGES_DIR)/$(1)-standin.png -o $$@
 	@cmp -s $(IMAGES_DIR)/$(1)-standin.png $(STANDIN_ATLAS) || cp $(IMAGES_DIR)/$(1)-standin.png $(STANDIN_ATLAS)
