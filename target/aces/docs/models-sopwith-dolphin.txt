@@ -40,6 +40,7 @@ The two Vickers are not this model's own: they are the Sopwith Camel's, FlightGe
 of its Sopwith Camel (models-sopwith-camel.txt), set at this aircraft's muzzles by scripts/aces/acborrow.py. They draw
 the Camel's textures, and the S.E.5a's copy of its brass, and are under its licence, models-sopwith-camel.license.txt.
 
-The two Lewis guns are not this model's own: they are the S.E.5a's, FlightGear's Models/Effects/Weapons/3D/gun.ac
-of its RAF-S-E-5 (models-raf-se5a.txt), set at this aircraft's muzzles by scripts/aces/acborrow.py. They draw
-the S.E.5a's textures and are under its licence, models-raf-se5a.license.txt.
+The Lewis guns are this repository's own, built by scripts/aces/aclewis.py and painted by it: no other work is in it.
+
+The instruments and controls are not this model's own: they are the Sopwith Triplane's (models-sopwith-triplane.txt), set in this
+cockpit by scripts/aces/acfittings.py. They draw the Triplane's textures and are under its terms.
