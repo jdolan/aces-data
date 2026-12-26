@@ -62,7 +62,7 @@
     // modelled in the airframe, on its pivot in the tunnel (scripts/aces/aircraft/gotha-g5/belly.py), for the client draws
     // only the gun of a gunner's first mount; its muzzle is within his reach, and it has no hit box, for the man is in
     // the rear one
-    { "gun": "parabellum", "muzzle": [1.05, 0, -0.45], "bearing": [110, 180], "elevation": [-85, -15], "masks": [[120, 122.5, -17.5, -15], [122.5, 150, -22.5, -15], [127.5, 132.5, -25, -25], [152.5, 160, -20, -15]] }
+    { "gun": "parabellum", "muzzle": [0.95, 0, -1.05], "seat": 2, "bearing": [110, 180], "elevation": [-85, -15] }
   ],
   "seats": [
     // the pilot

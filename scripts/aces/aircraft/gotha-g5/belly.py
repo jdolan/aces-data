@@ -20,8 +20,8 @@ from rewood import read_obj
 
 FOLDER = os.path.join(HERE, '..', '..', '..', '..', 'target', 'aces', 'models', 'aircraft', 'gotha-g5')
 MARK = '# gotha-g5/belly.py: the belly gun'
-MUZZLE = np.array((1.05, -0.45, 0.0))       # the OBJ's axes (x forward, up, left): aircraft.json's belly mount's
-DOWN = 40.0                                 # degrees below level, pointing aft
+MUZZLE = np.array((0.95, -1.05, 0.0))       # the OBJ's axes (x forward, up, left): aircraft.json's belly mount's, below the tunnel's floor
+DOWN = 50.0                                 # degrees below level, pointing aft
 TIP = 0.706                                 # metres from the grip to the muzzle
 
 
