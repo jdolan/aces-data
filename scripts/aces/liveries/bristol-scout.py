@@ -148,18 +148,27 @@ ABOUT['1264'] = ("Scout C 1264 of No. 2 Wing RNAS, Flight Sub-Lieutenant F. D. H
 LIVERIES['1264'] = {'bristol1': fuselage_1264(), 'bristol2': wings_1264()}
 
 
+# The rudder's two halves on the skin (left, right): the box that the serial is written in, across the white and into
+# the red aft of it, as the photograph of 1611 has it: the white forward of the dark, the serial large and black
+RUDDERS = [(45, 1250, 225, 1400), (440, 1250, 620, 1400)]
+
+
 def fuselage_hawker():
-    """A1789's own finish, its serial painted out with the linen beside it and 1611 written in its place."""
+    """A1789's own finish, its serial painted out with the linen beside it and none written in its place: 1611's is on
+    its rudder, not its fuselage, in the photograph; and the serial large and black across the rudder."""
     steps = []
     for side in SIDES:
-        steps += [dict(op='patch', texels=box(*side['serial']), offset=(side['linen'], 0)),
-                  dict(op='draw', draw=serial(side['serial'], '1611'))]
+        steps.append(dict(op='patch', texels=box(*side['serial']), offset=(side['linen'], 0)))
+    for r in RUDDERS:
+        steps.append(dict(op='draw', draw=serial(r, '1611', cap=60, gap=2)))
     return steps
 
 
 ABOUT['hawker'] = ("Scout C 1611 of No. 6 Squadron RFC, Major Lanoe Hawker's, in which he won the Victoria Cross on 25 "
-                   "July 1915: the standard finish, clear doped linen, as A1789 wears it, with 1611 for its serial.")
-# 1611 is the serial of the aircraft that Hawker flew that day, in place of his own 1609, then under repair, which a
-# photograph of it with its Lewis gun on the side (Wikimedia Commons, 'Bristol Scout C (1611) flown by Lanoe Hawker')
-# shows. The scheme is the standard finish, not read off that photograph: the markings of July 1915 are the default's.
+                   "July 1915: the standard finish, clear doped linen, a roundel on each side, and 1611 large and black "
+                   "across the rudder, where the photograph has it, and not on the fuselage.")
+# After the photograph of 1611 in Hawker's squadron's aerodrome (aces-sources/bristol-scout-1611/1611.jpg, public
+# domain): the roundel behind the cockpit, no serial on the fuselage, the serial large and black across the rudder, over
+# its white and into the dark behind. The cowl and the panels behind it are dark in the photograph; the default's are
+# bare aluminium, which is kept.
 LIVERIES['hawker'] = {'bristol1': fuselage_hawker()}
