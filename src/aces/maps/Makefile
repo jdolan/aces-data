@@ -226,7 +226,9 @@ st-mihiel_HALF = 9000
 st-mihiel_Z = 150 450
 st-mihiel_XCF = --heightmap-pixels 4096
 st-mihiel_FRONT = --pixels 4096
-st-mihiel_GROUND = --cell 120
+st-mihiel_GROUND = --cell 120 --preset st-mihiel
+st-mihiel_PIXELS = 8192
+st-mihiel_SETTLED = 1
 st-mihiel_TERRAIN = --cell 188 --tolerance 6 --finest 23 --shore 23 --shore-width 6 --base 86 --sky-box 6000 \
 	--water-margin 2 --water-river-depth 5
 st-mihiel_RUINS = --village-radius 180 --village-density 0.9 --farm-density 0 --village -5733 3739 \
