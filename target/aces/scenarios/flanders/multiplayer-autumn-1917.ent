@@ -42,7 +42,9 @@ Two complete the objective; 10 objective points ends the match."
 	"cloud_base" "1600"
 	"cloud_top" "2200"
 	"cloud_seed" "32"
-	"ai" "Barker Mannock Jacobs Loerzer"
+	"aces" "Barker Mannock Jacobs Loerzer"
+	"airmen" "airmen-britain airmen-france airmen-germany"
+	"min_clients" "5"
 }
 
 {

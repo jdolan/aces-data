@@ -36,6 +36,7 @@ Shoot one down, and land."
 	"cloud_base" "1100"
 	"cloud_top" "1700"
 	"cloud_seed" "925"
+	"airmen" "airmen-britain airmen-france airmen-germany"
 }
 {
 	"intensity" "1.0"

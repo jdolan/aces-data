@@ -37,6 +37,7 @@ and bet that scouts will be there to defend them."
 	"cloud_base" "1400"
 	"cloud_top" "2100"
 	"cloud_seed" "1926"
+	"airmen" "airmen-britain airmen-france airmen-germany"
 }
 // two of the three balloons win it
 {

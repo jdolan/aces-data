@@ -1,24 +1,29 @@
 # The AI pilots of aces' roster, one entity of keys each, in the map list format, as the default game's
-# ai.lst. Each flies the aircraft its aircraft names, historical aces in their own machines, and in
-# their own liveries where the game has them.
+# ai.lst. Those of no group are named pilots, historical aces in their own machines, and in their own
+# liveries where the game has them; those of a group are airmen that nobody would know. A match's pilots
+# are airmen of the nations at its front, but for one named pilot, its ace, on either team; a mission
+# names its own.
 #
 # name        The AI player's name (required). A name with spaces MUST be quoted: "Name With Spaces".
 # skin        The pilot, as <model>/<skin>: pilot/default (required).
 # aircraft    The aircraft, by its name, and the livery it flies it in, as <aircraft>/<livery>, such as
 #             fokker-d7f/goring: the <livery>.skin of the aircraft's model, or default, the aircraft as
-#             modelled (required). With no livery, the pilot flies one drawn by their slot from the
-#             aircraft's, famous pilots' own among them. A pilot of several machines names each, in
+#             modelled (required of a pilot of no group). With no livery, the pilot flies the aircraft as
+#             modelled, so that the pilots with their own stand out. A pilot of several machines names each, in
 #             one quoted value separated by spaces, the latest first: "fokker-dr1/richthofen
 #             albatros-d5/richthofen". They fly the first that the aerodrome they spawn at keeps, and
 #             are drawn, and spawn, where it is offered; where it keeps none of them, they fly another
-#             it keeps, in a livery drawn by their slot.
+#             it keeps, as modelled. A match's ace is drawn from those who have a livery of their own on
+#             an aircraft that its fields keep, and flies it.
 # team        The team the pilot flew for, which they always join: Entente or "Central Powers".
-# group       A group of airmen that nobody would know. One of a group joins only when a flight's "ai" key
-#             names the group, or the pilot (optional).
+# group       A group of airmen of one nation (optional). A match draws them as its level's "airmen" key
+#             names the groups, or from all of its team's where it names none; a flight's "ai" key may name a
+#             group, or a pilot.
 # guid        The stable UUID by which stats track the AI player.
 # skill       0 to 1: aim, reaction time and how the pilot fights (required). The roster runs from new
-#             pilots, below .35, to the great aces, from .85. Below .45 the pilot also flies less well,
-#             wide of the stall, and may panic.
+#             pilots, below .35, to the great aces, from .85. About half the airmen are new, a third .35 to
+#             .55, and none above .7. Below .45 the pilot also flies less well, wide of the stall, and may
+#             panic.
 # aggression  0 to 1: how far afield the pilot favours a target, and how far off they fire (required).
 # awareness   0 to 1: how often the pilot looks behind and below, and how far (required).
 # helmet, shirt, pants
@@ -923,48 +928,52 @@
 	awareness 0.80
 }
 
-# The crews that nobody would know, in a group of each nation. An AI player of a group is never drawn at random: a
-# flight asks for one by the group's name in its "ai" key, so a big mission has a few aces among plain airmen.
+# The crews that nobody would know, in a group of each nation: the pilots of a match, and of a mission's
+# flights that name their group, so that the few aces stand out among plain airmen.
 {
 	name "2/Lt Ashby"
 	skin pilot/default
 	team "Entente"
+	group airmen-britain
 	guid 1748bcff-3fbd-5e12-bfda-3c456f8bdbbe
 	helmet 5a3a24
 	shirt 5e5236
 	pants 6e6040
-	skill 0.15
+	skill 0.10
 	aggression 0.70
-	awareness 0.20
+	awareness 0.15
 }
 {
 	name "2/Lt Cole"
 	skin pilot/default
 	team "Entente"
+	group airmen-britain
 	guid 2459bc6e-adfe-5aec-a9e7-a16c631e58f1
 	helmet 3b2618
 	shirt 7a6a46
 	pants 6e6040
-	skill 0.30
+	skill 0.20
 	aggression 0.45
-	awareness 0.35
+	awareness 0.25
 }
 {
 	name "Sgt Baxter"
 	skin pilot/default
 	team "Entente"
+	group airmen-britain
 	guid 0be7c133-3f90-5d7f-9e97-3be1095e0e1d
 	helmet 3b2618
 	shirt 5e5236
 	pants 8a7a4a
-	skill 0.20
+	skill 0.15
 	aggression 0.55
-	awareness 0.25
+	awareness 0.20
 }
 {
 	name "2/Lt Price"
 	skin pilot/default
 	team "Entente"
+	group airmen-britain
 	guid baee2ac4-0990-501c-874b-2999a2d9483a
 	helmet 5a3a24
 	shirt 7a6a46
@@ -977,35 +986,38 @@
 	name "Cpl Mercier"
 	skin pilot/default
 	team "Entente"
+	group airmen-france
 	guid 32eeb7f4-8d21-59b9-8597-aa8ac3f0990a
 	helmet 5a3a24
 	shirt 7e9cb8
 	pants 8a7a4a
-	skill 0.25
+	skill 0.15
 	aggression 0.65
-	awareness 0.30
+	awareness 0.20
 }
 {
 	name "Cpl Garnier"
 	skin pilot/default
 	team "Entente"
+	group airmen-france
 	guid 10eefbbd-d7b0-5ded-ac49-3dd6cbeb77cd
 	helmet 3b2618
 	shirt 7e9cb8
 	pants 8a7a4a
-	skill 0.35
+	skill 0.20
 	aggression 0.40
-	awareness 0.40
+	awareness 0.25
 }
 {
 	name "2/Lt Hayes"
 	skin pilot/default
 	team "Entente"
+	group airmen-britain
 	guid 963fe3c8-9271-5218-a0d0-c15a7d3f8462
 	helmet 5a3a24
 	shirt 6e6040
 	pants 6e6040
-	skill 0.20
+	skill 0.15
 	aggression 0.80
 	awareness 0.20
 }
@@ -1013,54 +1025,59 @@
 	name "Serg Conti"
 	skin pilot/default
 	team "Entente"
+	group airmen-italy
 	guid 6c385b44-093f-5feb-86a4-38387a21330e
 	helmet 3b2618
 	shirt 5e6238
 	pants 8a8a86
-	skill 0.30
+	skill 0.15
 	aggression 0.50
-	awareness 0.35
+	awareness 0.20
 }
 {
 	name "Gefr Brandt"
 	skin pilot/default
 	team "Central Powers"
+	group airmen-germany
 	guid bdec34f2-708c-5464-9190-99345a373f9d
 	helmet 1e1e20
 	shirt 585c54
 	pants 5a5e54
-	skill 0.15
+	skill 0.10
 	aggression 0.55
-	awareness 0.20
+	awareness 0.15
 }
 {
 	name "Uffz Vogel"
 	skin pilot/default
 	team "Central Powers"
+	group airmen-germany
 	guid 18090e4a-5b87-5337-b813-e51f1bd92430
 	helmet 3b2618
 	shirt 585c54
 	pants 5a5e54
-	skill 0.30
+	skill 0.20
 	aggression 0.65
-	awareness 0.35
+	awareness 0.25
 }
 {
 	name "Ltn Engel"
 	skin pilot/default
 	team "Central Powers"
+	group airmen-germany
 	guid 84f70cb8-5ea3-586c-9f0c-4805ed476b8a
 	helmet 1e1e20
 	shirt 8a8a86
 	pants 5a5e54
-	skill 0.25
+	skill 0.15
 	aggression 0.45
-	awareness 0.30
+	awareness 0.20
 }
 {
 	name "Gefr Seidel"
 	skin pilot/default
 	team "Central Powers"
+	group airmen-germany
 	guid 51ae8b21-35c0-510d-a5a3-46cba8bed848
 	helmet 3b2618
 	shirt 8a8a86
@@ -1073,49 +1090,53 @@
 	name "Uffz Pohl"
 	skin pilot/default
 	team "Central Powers"
+	group airmen-germany
 	guid 062cfd10-d772-585f-aae6-58969e80d3ca
 	helmet 1e1e20
 	shirt 585c54
 	pants 3b2618
-	skill 0.35
+	skill 0.25
 	aggression 0.60
-	awareness 0.40
+	awareness 0.30
 }
 {
 	name "Ltn Arnold"
 	skin pilot/default
 	team "Central Powers"
+	group airmen-germany
 	guid f0379283-dda7-556c-98f3-8d8cd64bde4d
 	helmet 5a3a24
 	shirt 585c54
 	pants 5a5e54
-	skill 0.20
+	skill 0.15
 	aggression 0.75
-	awareness 0.25
+	awareness 0.20
 }
 {
 	name "Zgsf Haas"
 	skin pilot/default
 	team "Central Powers"
+	group airmen-austria
 	guid 58611c00-f534-55fe-a486-0c3a64f8a7bc
 	helmet 3b2618
 	shirt 585c54
 	pants 5a5e54
-	skill 0.20
+	skill 0.10
 	aggression 0.50
-	awareness 0.25
+	awareness 0.15
 }
 {
 	name "Kpl Wimmer"
 	skin pilot/default
 	team "Central Powers"
+	group airmen-austria
 	guid 6c52c6c0-673c-53b6-8de7-5967fe19be07
 	helmet 1e1e20
 	shirt 8a8a86
 	pants 5a5e54
-	skill 0.30
+	skill 0.20
 	aggression 0.40
-	awareness 0.35
+	awareness 0.25
 }
 {
 	name "2/Lt Smith"
@@ -1126,9 +1147,9 @@
 	helmet 5a3a24
 	shirt 5e5236
 	pants 6e6040
-	skill 0.60
+	skill 0.55
 	aggression 0.60
-	awareness 0.50
+	awareness 0.60
 }
 {
 	name "Lt Jones"
@@ -1139,9 +1160,9 @@
 	helmet 3b2618
 	shirt 7a6a46
 	pants 6e6040
-	skill 0.15
+	skill 0.10
 	aggression 0.60
-	awareness 0.20
+	awareness 0.15
 }
 {
 	name "Sgt Williams"
@@ -1152,9 +1173,9 @@
 	helmet 3b2618
 	shirt 5e5236
 	pants 6e6040
-	skill 0.55
+	skill 0.40
 	aggression 0.65
-	awareness 0.60
+	awareness 0.45
 }
 {
 	name "2/Lt Taylor"
@@ -1165,7 +1186,7 @@
 	helmet 5a3a24
 	shirt 5e5236
 	pants 6e6040
-	skill 0.55
+	skill 0.45
 	aggression 0.45
 	awareness 0.50
 }
@@ -1178,9 +1199,9 @@
 	helmet 3b2618
 	shirt 5e5236
 	pants 6e6040
-	skill 0.50
+	skill 0.30
 	aggression 0.65
-	awareness 0.45
+	awareness 0.35
 }
 {
 	name "Sgt Evans"
@@ -1191,9 +1212,9 @@
 	helmet 3b2618
 	shirt 5e5236
 	pants 6e6040
-	skill 0.30
+	skill 0.25
 	aggression 0.50
-	awareness 0.35
+	awareness 0.30
 }
 {
 	name "2/Lt Wilson"
@@ -1204,9 +1225,9 @@
 	helmet 3b2618
 	shirt 5e5236
 	pants 8a7a4a
-	skill 0.50
+	skill 0.35
 	aggression 0.70
-	awareness 0.65
+	awareness 0.40
 }
 {
 	name "Lt Thomas"
@@ -1217,9 +1238,9 @@
 	helmet 5a3a24
 	shirt 5e5236
 	pants 6e6040
-	skill 0.50
+	skill 0.35
 	aggression 0.55
-	awareness 0.60
+	awareness 0.40
 }
 {
 	name "2/Lt Roberts"
@@ -1269,9 +1290,9 @@
 	helmet 3b2618
 	shirt 7a6a46
 	pants 8a7a4a
-	skill 0.45
+	skill 0.25
 	aggression 0.45
-	awareness 0.60
+	awareness 0.30
 }
 {
 	name "Sgt Robinson"
@@ -1282,9 +1303,9 @@
 	helmet 5a3a24
 	shirt 5e5236
 	pants 8a7a4a
-	skill 0.55
+	skill 0.45
 	aggression 0.50
-	awareness 0.40
+	awareness 0.50
 }
 {
 	name "2/Lt Thompson"
@@ -1295,9 +1316,9 @@
 	helmet 3b2618
 	shirt 7a6a46
 	pants 6e6040
-	skill 0.25
+	skill 0.20
 	aggression 0.70
-	awareness 0.30
+	awareness 0.25
 }
 {
 	name "Lt White"
@@ -1308,9 +1329,9 @@
 	helmet 3b2618
 	shirt 5e5236
 	pants 8a7a4a
-	skill 0.55
+	skill 0.50
 	aggression 0.45
-	awareness 0.65
+	awareness 0.55
 }
 {
 	name "Sgt Hughes"
@@ -1334,9 +1355,9 @@
 	helmet 5a3a24
 	shirt 7a6a46
 	pants 6e6040
-	skill 0.55
+	skill 0.50
 	aggression 0.55
-	awareness 0.40
+	awareness 0.55
 }
 {
 	name "Lt Green"
@@ -1347,9 +1368,9 @@
 	helmet 3b2618
 	shirt 7a6a46
 	pants 8a7a4a
-	skill 0.35
+	skill 0.25
 	aggression 0.70
-	awareness 0.40
+	awareness 0.30
 }
 {
 	name "Sgt Hall"
@@ -1386,9 +1407,9 @@
 	helmet 5a3a24
 	shirt 7a6a46
 	pants 8a7a4a
-	skill 0.45
+	skill 0.30
 	aggression 0.60
-	awareness 0.55
+	awareness 0.35
 }
 {
 	name "Sgt Clarke"
@@ -1412,9 +1433,9 @@
 	helmet 3b2618
 	shirt 5e5236
 	pants 8a7a4a
-	skill 0.45
+	skill 0.30
 	aggression 0.55
-	awareness 0.45
+	awareness 0.35
 }
 {
 	name "Lt Cooper"
@@ -1425,9 +1446,9 @@
 	helmet 3b2618
 	shirt 5e5236
 	pants 8a7a4a
-	skill 0.50
+	skill 0.40
 	aggression 0.45
-	awareness 0.65
+	awareness 0.45
 }
 {
 	name "Sgt Hill"
@@ -1438,9 +1459,9 @@
 	helmet 3b2618
 	shirt 7a6a46
 	pants 6e6040
-	skill 0.65
+	skill 0.70
 	aggression 0.70
-	awareness 0.55
+	awareness 0.75
 }
 {
 	name "2/Lt Ward"
@@ -1464,9 +1485,9 @@
 	helmet 1e1e20
 	shirt 6a6e5a
 	pants 5e6238
-	skill 0.50
+	skill 0.35
 	aggression 0.55
-	awareness 0.50
+	awareness 0.40
 }
 {
 	name "Vzfw Schneider"
@@ -1477,9 +1498,9 @@
 	helmet 3b2618
 	shirt 54584a
 	pants 46492c
-	skill 0.30
+	skill 0.20
 	aggression 0.55
-	awareness 0.35
+	awareness 0.25
 }
 {
 	name "Ltn Fischer"
@@ -1490,9 +1511,9 @@
 	helmet 1e1e20
 	shirt 6a6e5a
 	pants 5e6238
-	skill 0.60
+	skill 0.55
 	aggression 0.60
-	awareness 0.55
+	awareness 0.60
 }
 {
 	name "Uffz Weber"
@@ -1503,9 +1524,9 @@
 	helmet 1e1e20
 	shirt 54584a
 	pants 5e6238
-	skill 0.55
+	skill 0.45
 	aggression 0.50
-	awareness 0.45
+	awareness 0.50
 }
 {
 	name "Ltn Meyer"
@@ -1516,9 +1537,9 @@
 	helmet 1e1e20
 	shirt 6a6e5a
 	pants 46492c
-	skill 0.55
+	skill 0.45
 	aggression 0.45
-	awareness 0.55
+	awareness 0.50
 }
 {
 	name "Vzfw Wagner"
@@ -1542,9 +1563,9 @@
 	helmet 1e1e20
 	shirt 6a6e5a
 	pants 46492c
-	skill 0.45
+	skill 0.30
 	aggression 0.50
-	awareness 0.60
+	awareness 0.35
 }
 {
 	name "Uffz Hoffmann"
@@ -1555,9 +1576,9 @@
 	helmet 3b2618
 	shirt 6a6e5a
 	pants 5e6238
-	skill 0.50
+	skill 0.35
 	aggression 0.65
-	awareness 0.65
+	awareness 0.40
 }
 {
 	name "Ltn Koch"
@@ -1568,7 +1589,7 @@
 	helmet 1e1e20
 	shirt 54584a
 	pants 5e6238
-	skill 0.55
+	skill 0.50
 	aggression 0.50
 	awareness 0.55
 }
@@ -1581,9 +1602,9 @@
 	helmet 1e1e20
 	shirt 6a6e5a
 	pants 5e6238
-	skill 0.25
+	skill 0.20
 	aggression 0.50
-	awareness 0.30
+	awareness 0.25
 }
 {
 	name "Ltn Richter"
@@ -1594,9 +1615,9 @@
 	helmet 1e1e20
 	shirt 54584a
 	pants 46492c
-	skill 0.65
+	skill 0.60
 	aggression 0.45
-	awareness 0.45
+	awareness 0.65
 }
 {
 	name "Uffz Klein"
@@ -1607,9 +1628,9 @@
 	helmet 3b2618
 	shirt 54584a
 	pants 5e6238
-	skill 0.55
+	skill 0.50
 	aggression 0.65
-	awareness 0.65
+	awareness 0.55
 }
 {
 	name "Ltn Neumann"
@@ -1633,9 +1654,9 @@
 	helmet 3b2618
 	shirt 54584a
 	pants 5e6238
-	skill 0.35
+	skill 0.25
 	aggression 0.60
-	awareness 0.40
+	awareness 0.30
 }
 {
 	name "Uffz Zimmermann"
@@ -1646,9 +1667,9 @@
 	helmet 1e1e20
 	shirt 54584a
 	pants 5e6238
-	skill 0.45
+	skill 0.30
 	aggression 0.70
-	awareness 0.65
+	awareness 0.35
 }
 {
 	name "Ltn Braun"
@@ -1659,9 +1680,9 @@
 	helmet 3b2618
 	shirt 6a6e5a
 	pants 5e6238
-	skill 0.60
+	skill 0.55
 	aggression 0.65
-	awareness 0.45
+	awareness 0.60
 }
 {
 	name "Vzfw Krueger"
@@ -1672,9 +1693,9 @@
 	helmet 3b2618
 	shirt 54584a
 	pants 5e6238
-	skill 0.50
+	skill 0.40
 	aggression 0.50
-	awareness 0.55
+	awareness 0.45
 }
 {
 	name "Ltn Lange"
@@ -1685,9 +1706,9 @@
 	helmet 3b2618
 	shirt 6a6e5a
 	pants 5e6238
-	skill 0.20
+	skill 0.15
 	aggression 0.65
-	awareness 0.25
+	awareness 0.20
 }
 {
 	name "Uffz Werner"
@@ -1698,9 +1719,9 @@
 	helmet 1e1e20
 	shirt 6a6e5a
 	pants 46492c
-	skill 0.45
+	skill 0.30
 	aggression 0.50
-	awareness 0.60
+	awareness 0.35
 }
 {
 	name "Ltn Krause"
@@ -1711,9 +1732,9 @@
 	helmet 1e1e20
 	shirt 6a6e5a
 	pants 5e6238
-	skill 0.45
+	skill 0.35
 	aggression 0.50
-	awareness 0.45
+	awareness 0.40
 }
 {
 	name "Vzfw Lehmann"
@@ -1737,9 +1758,9 @@
 	helmet 3b2618
 	shirt 6a6e5a
 	pants 5e6238
-	skill 0.15
+	skill 0.10
 	aggression 0.65
-	awareness 0.20
+	awareness 0.15
 }
 {
 	name "Uffz Kaiser"
@@ -1750,9 +1771,9 @@
 	helmet 1e1e20
 	shirt 54584a
 	pants 46492c
-	skill 0.65
+	skill 0.70
 	aggression 0.65
-	awareness 0.45
+	awareness 0.75
 }
 {
 	name "Ltn Fuchs"
@@ -1776,9 +1797,9 @@
 	helmet 1e1e20
 	shirt 6a6e5a
 	pants 46492c
-	skill 0.50
+	skill 0.40
 	aggression 0.50
-	awareness 0.40
+	awareness 0.45
 }
 {
 	name "Ltn Scholz"
@@ -1789,9 +1810,9 @@
 	helmet 3b2618
 	shirt 6a6e5a
 	pants 46492c
-	skill 0.30
+	skill 0.25
 	aggression 0.60
-	awareness 0.35
+	awareness 0.30
 }
 {
 	name "Sgt Martin"
@@ -1802,9 +1823,9 @@
 	helmet 5a3a24
 	shirt 7e9cb8
 	pants 6e6040
-	skill 0.60
+	skill 0.55
 	aggression 0.70
-	awareness 0.45
+	awareness 0.60
 }
 {
 	name "Cpl Bernard"
@@ -1854,9 +1875,9 @@
 	helmet 5a3a24
 	shirt 66819c
 	pants 6e6040
-	skill 0.45
+	skill 0.25
 	aggression 0.45
-	awareness 0.55
+	awareness 0.30
 }
 {
 	name "Cpl Petit"
@@ -1867,9 +1888,9 @@
 	helmet 5a3a24
 	shirt 66819c
 	pants 6e6040
-	skill 0.25
+	skill 0.15
 	aggression 0.55
-	awareness 0.30
+	awareness 0.20
 }
 {
 	name "Sgt Durand"
@@ -1880,9 +1901,9 @@
 	helmet 3b2618
 	shirt 66819c
 	pants 8a7a4a
-	skill 0.55
+	skill 0.35
 	aggression 0.50
-	awareness 0.50
+	awareness 0.40
 }
 {
 	name "Adj Leroy"
@@ -1893,9 +1914,9 @@
 	helmet 5a3a24
 	shirt 7e9cb8
 	pants 8a7a4a
-	skill 0.45
+	skill 0.25
 	aggression 0.70
-	awareness 0.60
+	awareness 0.30
 }
 {
 	name "Cpl Moreau"
@@ -1919,9 +1940,9 @@
 	helmet 5a3a24
 	shirt 7e9cb8
 	pants 8a7a4a
-	skill 0.35
+	skill 0.20
 	aggression 0.50
-	awareness 0.40
+	awareness 0.25
 }
 {
 	name "Sgt Laurent"
@@ -1932,9 +1953,9 @@
 	helmet 3b2618
 	shirt 7e9cb8
 	pants 6e6040
-	skill 0.45
+	skill 0.30
 	aggression 0.65
-	awareness 0.60
+	awareness 0.35
 }
 {
 	name "Cpl Lefebvre"
@@ -1945,9 +1966,9 @@
 	helmet 3b2618
 	shirt 7e9cb8
 	pants 6e6040
-	skill 0.65
+	skill 0.70
 	aggression 0.55
-	awareness 0.45
+	awareness 0.75
 }
 {
 	name "Sgt Michel"
@@ -1958,9 +1979,9 @@
 	helmet 5a3a24
 	shirt 7e9cb8
 	pants 8a7a4a
-	skill 0.55
+	skill 0.40
 	aggression 0.60
-	awareness 0.55
+	awareness 0.45
 }
 {
 	name "Adj David"
@@ -1971,9 +1992,9 @@
 	helmet 5a3a24
 	shirt 7e9cb8
 	pants 6e6040
-	skill 0.20
+	skill 0.10
 	aggression 0.65
-	awareness 0.25
+	awareness 0.15
 }
 {
 	name "Cpl Bertrand"
@@ -1984,9 +2005,9 @@
 	helmet 3b2618
 	shirt 7e9cb8
 	pants 8a7a4a
-	skill 0.50
+	skill 0.30
 	aggression 0.65
-	awareness 0.55
+	awareness 0.35
 }
 {
 	name "Sgt Roux"
@@ -1997,9 +2018,9 @@
 	helmet 3b2618
 	shirt 7e9cb8
 	pants 6e6040
-	skill 0.55
+	skill 0.45
 	aggression 0.65
-	awareness 0.40
+	awareness 0.50
 }
 {
 	name "S/Lt Vincent"
@@ -2010,9 +2031,9 @@
 	helmet 3b2618
 	shirt 66819c
 	pants 8a7a4a
-	skill 0.50
+	skill 0.35
 	aggression 0.50
-	awareness 0.60
+	awareness 0.40
 }
 {
 	name "Cpl Fournier"
@@ -2023,9 +2044,9 @@
 	helmet 3b2618
 	shirt 7e9cb8
 	pants 6e6040
-	skill 0.15
+	skill 0.10
 	aggression 0.50
-	awareness 0.20
+	awareness 0.15
 }
 {
 	name "Sgt Morel"
@@ -2036,9 +2057,9 @@
 	helmet 3b2618
 	shirt 7e9cb8
 	pants 6e6040
-	skill 0.55
+	skill 0.45
 	aggression 0.55
-	awareness 0.55
+	awareness 0.50
 }
 {
 	name "Adj Girard"
@@ -2049,9 +2070,9 @@
 	helmet 3b2618
 	shirt 7e9cb8
 	pants 6e6040
-	skill 0.55
+	skill 0.50
 	aggression 0.45
-	awareness 0.65
+	awareness 0.55
 }
 {
 	name "Lt Miller"
@@ -2062,9 +2083,9 @@
 	helmet 5a3a24
 	shirt 7a7048
 	pants 8a7a4a
-	skill 0.45
+	skill 0.20
 	aggression 0.55
-	awareness 0.45
+	awareness 0.25
 }
 {
 	name "Lt Davis"
@@ -2075,9 +2096,9 @@
 	helmet 3b2618
 	shirt 7a7048
 	pants 6e6040
-	skill 0.30
+	skill 0.15
 	aggression 0.55
-	awareness 0.35
+	awareness 0.20
 }
 {
 	name "Lt Anderson"
@@ -2088,9 +2109,9 @@
 	helmet 5a3a24
 	shirt 7a7048
 	pants 8a7a4a
-	skill 0.50
+	skill 0.35
 	aggression 0.55
-	awareness 0.45
+	awareness 0.40
 }
 {
 	name "Lt Moore"
@@ -2101,9 +2122,9 @@
 	helmet 5a3a24
 	shirt 5e5636
 	pants 6e6040
-	skill 0.45
+	skill 0.25
 	aggression 0.50
-	awareness 0.40
+	awareness 0.30
 }
 {
 	name "Lt Young"
@@ -2114,9 +2135,9 @@
 	helmet 5a3a24
 	shirt 5e5636
 	pants 6e6040
-	skill 0.65
+	skill 0.50
 	aggression 0.70
-	awareness 0.65
+	awareness 0.55
 }
 {
 	name "Lt Allen"
@@ -2140,9 +2161,9 @@
 	helmet 3b2618
 	shirt 7a7048
 	pants 6e6040
-	skill 0.65
+	skill 0.60
 	aggression 0.50
-	awareness 0.40
+	awareness 0.65
 }
 {
 	name "Lt Scott"
@@ -2166,9 +2187,9 @@
 	helmet 5a3a24
 	shirt 5e5636
 	pants 8a7a4a
-	skill 0.45
+	skill 0.30
 	aggression 0.50
-	awareness 0.40
+	awareness 0.35
 }
 {
 	name "Lt Nelson"
@@ -2179,9 +2200,9 @@
 	helmet 5a3a24
 	shirt 5e5636
 	pants 8a7a4a
-	skill 0.25
+	skill 0.10
 	aggression 0.60
-	awareness 0.30
+	awareness 0.15
 }
 {
 	name "Lt Mitchell"
@@ -2192,9 +2213,9 @@
 	helmet 3b2618
 	shirt 7a7048
 	pants 6e6040
-	skill 0.60
+	skill 0.45
 	aggression 0.60
-	awareness 0.60
+	awareness 0.50
 }
 {
 	name "Lt Parker"
@@ -2205,9 +2226,9 @@
 	helmet 3b2618
 	shirt 7a7048
 	pants 6e6040
-	skill 0.55
+	skill 0.40
 	aggression 0.70
-	awareness 0.65
+	awareness 0.45
 }
 {
 	name "Serg Rossi"
@@ -2218,9 +2239,9 @@
 	helmet 1e1e20
 	shirt 585c4e
 	pants 5e6238
-	skill 0.45
+	skill 0.25
 	aggression 0.45
-	awareness 0.60
+	awareness 0.30
 }
 {
 	name "Ten Russo"
@@ -2231,9 +2252,9 @@
 	helmet 1e1e20
 	shirt 6e7262
 	pants 5e6238
-	skill 0.35
+	skill 0.20
 	aggression 0.45
-	awareness 0.40
+	awareness 0.25
 }
 {
 	name "Serg Ferrari"
@@ -2244,9 +2265,9 @@
 	helmet 1e1e20
 	shirt 585c4e
 	pants 5e6238
-	skill 0.55
+	skill 0.45
 	aggression 0.45
-	awareness 0.65
+	awareness 0.50
 }
 {
 	name "Cpl Esposito"
@@ -2257,7 +2278,7 @@
 	helmet 1e1e20
 	shirt 6e7262
 	pants 5e6238
-	skill 0.55
+	skill 0.50
 	aggression 0.55
 	awareness 0.55
 }
@@ -2270,9 +2291,9 @@
 	helmet 1e1e20
 	shirt 585c4e
 	pants 5e6238
-	skill 0.50
+	skill 0.40
 	aggression 0.60
-	awareness 0.50
+	awareness 0.45
 }
 {
 	name "Serg Romano"
@@ -2283,9 +2304,9 @@
 	helmet 3b2618
 	shirt 6e7262
 	pants 5e6238
-	skill 0.20
+	skill 0.10
 	aggression 0.70
-	awareness 0.25
+	awareness 0.15
 }
 {
 	name "Cpl Colombo"
@@ -2296,9 +2317,9 @@
 	helmet 1e1e20
 	shirt 6e7262
 	pants 46492c
-	skill 0.45
+	skill 0.30
 	aggression 0.65
-	awareness 0.55
+	awareness 0.35
 }
 {
 	name "Serg Ricci"
@@ -2309,9 +2330,9 @@
 	helmet 1e1e20
 	shirt 585c4e
 	pants 5e6238
-	skill 0.55
+	skill 0.60
 	aggression 0.70
-	awareness 0.60
+	awareness 0.65
 }
 {
 	name "Ten Marino"
@@ -2335,9 +2356,9 @@
 	helmet 3b2618
 	shirt 6e7262
 	pants 5e6238
-	skill 0.15
+	skill 0.10
 	aggression 0.65
-	awareness 0.20
+	awareness 0.15
 }
 {
 	name "Cpl Bruno"
@@ -2348,9 +2369,9 @@
 	helmet 1e1e20
 	shirt 6e7262
 	pants 5e6238
-	skill 0.65
+	skill 0.70
 	aggression 0.60
-	awareness 0.50
+	awareness 0.75
 }
 {
 	name "Ten Gallo"
@@ -2361,9 +2382,9 @@
 	helmet 1e1e20
 	shirt 6e7262
 	pants 46492c
-	skill 0.45
+	skill 0.35
 	aggression 0.55
-	awareness 0.45
+	awareness 0.40
 }
 {
 	name "Zgsf Gruber"
@@ -2387,9 +2408,9 @@
 	helmet 3b2618
 	shirt 6e7268
 	pants 5a5e54
-	skill 0.30
+	skill 0.20
 	aggression 0.55
-	awareness 0.35
+	awareness 0.25
 }
 {
 	name "Ltn Steiner"
@@ -2400,9 +2421,9 @@
 	helmet 3b2618
 	shirt 585c54
 	pants 44483e
-	skill 0.45
+	skill 0.25
 	aggression 0.65
-	awareness 0.65
+	awareness 0.30
 }
 {
 	name "Zgsf Moser"
@@ -2413,7 +2434,7 @@
 	helmet 3b2618
 	shirt 6e7268
 	pants 5a5e54
-	skill 0.55
+	skill 0.40
 	aggression 0.55
 	awareness 0.45
 }
@@ -2426,9 +2447,9 @@
 	helmet 1e1e20
 	shirt 6e7268
 	pants 44483e
-	skill 0.55
+	skill 0.45
 	aggression 0.70
-	awareness 0.60
+	awareness 0.50
 }
 {
 	name "Ltn Hofer"
@@ -2452,9 +2473,9 @@
 	helmet 1e1e20
 	shirt 585c54
 	pants 44483e
-	skill 0.60
+	skill 0.55
 	aggression 0.55
-	awareness 0.50
+	awareness 0.60
 }
 {
 	name "Fw Berger"
@@ -2465,9 +2486,9 @@
 	helmet 1e1e20
 	shirt 6e7268
 	pants 5a5e54
-	skill 0.45
+	skill 0.30
 	aggression 0.60
-	awareness 0.65
+	awareness 0.35
 }
 {
 	name "Zgsf Eder"
@@ -2491,9 +2512,9 @@
 	helmet 1e1e20
 	shirt 6e7268
 	pants 5a5e54
-	skill 0.25
+	skill 0.15
 	aggression 0.45
-	awareness 0.30
+	awareness 0.20
 }
 {
 	name "Zgsf Nagy"
@@ -2504,9 +2525,9 @@
 	helmet 3b2618
 	shirt 6e7268
 	pants 44483e
-	skill 0.55
+	skill 0.50
 	aggression 0.70
-	awareness 0.40
+	awareness 0.55
 }
 {
 	name "Ltn Kovacs"
@@ -2517,7 +2538,59 @@
 	helmet 1e1e20
 	shirt 585c54
 	pants 5a5e54
-	skill 0.50
+	skill 0.35
 	aggression 0.55
-	awareness 0.55
+	awareness 0.40
+}
+{
+	name "Fw Horvath"
+	skin pilot/default
+	team "Central Powers"
+	group airmen-austria
+	guid a3ea5724-e4e0-5182-ab59-5124bf477e74
+	helmet 3b2618
+	shirt 585c54
+	pants 5a5e54
+	skill 0.15
+	aggression 0.50
+	awareness 0.20
+}
+{
+	name "Zgsf Novak"
+	skin pilot/default
+	team "Central Powers"
+	group airmen-austria
+	guid 1c952ebf-f24d-50eb-a414-b5dcd28d1ff7
+	helmet 1e1e20
+	shirt 6e7268
+	pants 44483e
+	skill 0.25
+	aggression 0.60
+	awareness 0.30
+}
+{
+	name "Kpl Toth"
+	skin pilot/default
+	team "Central Powers"
+	group airmen-austria
+	guid e970e78e-bc3e-55f5-a4f0-481effcdf717
+	helmet 1e1e20
+	shirt 8a8a86
+	pants 5a5e54
+	skill 0.45
+	aggression 0.45
+	awareness 0.50
+}
+{
+	name "Ltn Brunner"
+	skin pilot/default
+	team "Central Powers"
+	group airmen-austria
+	guid 1f14e95b-6a04-50e8-99ac-2e31ceaef98b
+	helmet 3b2618
+	shirt 585c54
+	pants 5a5e54
+	skill 0.70
+	aggression 0.55
+	awareness 0.75
 }

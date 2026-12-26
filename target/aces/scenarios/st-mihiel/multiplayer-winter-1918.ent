@@ -43,7 +43,9 @@ Two complete the objective; 10 objective points ends the match."
 	"cloud_base" "1700"
 	"cloud_top" "2300"
 	"cloud_seed" "118"
-	"ai" "Barker Nungesser Fonck Jacobs Loerzer Udet"
+	"aces" "Barker Nungesser Fonck Jacobs Loerzer Udet"
+	"airmen" "airmen-france airmen-germany"
+	"min_clients" "7"
 }
 
 {

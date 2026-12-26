@@ -39,7 +39,9 @@ The first team to 40 objective points wins. Kills count toward your score, not t
 	"cloud_base" "2300"
 	"cloud_top" "3000"
 	"cloud_seed" "1024"
-	"ai" "Piccio Locatelli Palli Brumowski Arigi Fiala"
+	"aces" "Piccio Locatelli Palli Brumowski Arigi Fiala"
+	"airmen" "airmen-italy airmen-britain airmen-austria"
+	"min_clients" "7"
 }
 
 {

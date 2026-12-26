@@ -37,6 +37,7 @@ Drive down a Fokker, and bring the two-seater home."
 	"cloud_base" "1600"
 	"cloud_top" "2300"
 	"cloud_seed" "425"
+	"airmen" "airmen-britain airmen-france airmen-germany"
 }
 // the world, its landmarks, sounds and vegetation, as the map has them
 {

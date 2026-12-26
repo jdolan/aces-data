@@ -39,6 +39,7 @@ far east and it is a long way back."
 	"cloud_base" "2800"
 	"cloud_top" "3500"
 	"cloud_seed" "407"
+	"airmen" "airmen-britain airmen-france airmen-germany"
 }
 {
 	"classname" "info_player_start"

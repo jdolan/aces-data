@@ -41,7 +41,9 @@ Four completes the objective; 20 objective points ends the match."
 	"cloud_base" "2000"
 	"cloud_top" "2600"
 	"cloud_seed" "1916"
-	"ai" "Guynemer Nungesser Boelcke Wintgens Immelmann"
+	"aces" "Guynemer Nungesser Boelcke Wintgens Immelmann"
+	"airmen" "airmen-france airmen-germany"
+	"min_clients" "6"
 }
 
 {

@@ -38,7 +38,9 @@ Four completes the objective; 20 objective points ends the match."
 	"cloud_base" "1800"
 	"cloud_top" "2400"
 	"cloud_seed" "1915"
-	"ai" "Pegoud Garros Immelmann Boelcke"
+	"aces" "Pegoud Garros Immelmann Boelcke"
+	"airmen" "airmen-france airmen-germany"
+	"min_clients" "5"
 }
 
 {
