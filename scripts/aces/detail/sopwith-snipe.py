@@ -18,13 +18,17 @@ PATCHES = 0
 WHEELS = []
 
 
+# The nose's sheet metal (acnose.py) takes a finish of its own, `nose`: the Camel's, as Jay set it.
+NOSE = dict(roughness=3.15, hardness=4.47, specularity=2.36)
+
+
 def plain(cls):
     return dict(classes=[cls], positional=False, plain=True)
 
 
 SKINS = {
     'wings': dict(classes=from_surfaces()),
-    'fuselage': dict(classes=from_surfaces(metal='paint')),
+    'fuselage': dict(classes=from_surfaces(metal='paint'), also=dict(nose=NOSE)),
     'tail': dict(classes=from_surfaces()),
     # painted struts a hand's width across: chips a texel wide speckle them
     'fittings': dict(classes=from_surfaces(strut='paint'), wear=0.0, scratches=0.0),

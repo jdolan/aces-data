@@ -1,0 +1,8 @@
+{
+	diffusemap aircraft/sopwith-dolphin/fuselage
+	roughness 3.15
+	hardness 4.47
+	specularity 2.36
+	normalmap aircraft/sopwith-dolphin/fuselage_norm
+	specularmap aircraft/sopwith-dolphin/fuselage_spec
+}

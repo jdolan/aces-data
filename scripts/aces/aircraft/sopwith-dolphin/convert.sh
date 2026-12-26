@@ -46,5 +46,7 @@ rm -f "$OUT"/gun.jpg "$OUT"/gun.mat "$OUT"/gun_norm.jpg "$OUT"/gun_spec.png
 # their own, and the shared metals and wood
 "$PYTHON" -I "$HERE/$NAME/finishes.py"
 "$PYTHON" -I "$HERE/$NAME/board.py"
+# the nose's sheet metal on a material of its own, to be tuned apart from the canvas
+"$PYTHON" -I "$Q/scripts/aces/acnose.py" $NAME
 # the ambient occlusion of what ships, last: whatever writes an OBJ again drops it
 "$PYTHON" -I "$Q/scripts/aces/acocclusion.py" $NAME

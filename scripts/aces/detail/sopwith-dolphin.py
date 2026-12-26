@@ -19,13 +19,17 @@ for wheel in WHEELS:
     wheel['amount'] = 0.15 * wheel.get('amount', 1.0)
 
 
+# The nose's sheet metal (acnose.py) takes a finish of its own, `nose`: the Camel's, as Jay set it.
+NOSE = dict(roughness=3.15, hardness=4.47, specularity=2.36)
+
+
 def plain(cls):
     return dict(classes=[cls], positional=False, plain=True)
 
 
 SKINS = {
     'wings': dict(classes=from_surfaces(), wear=0.1, scratches=0.1),
-    'fuselage': dict(classes=from_surfaces(metal='paint'), wear=0.1, scratches=0.1),
+    'fuselage': dict(classes=from_surfaces(metal='paint'), wear=0.1, scratches=0.1, also=dict(nose=NOSE)),
     'tail': dict(classes=from_surfaces(), wear=0.1, scratches=0.1),
     'fittings': dict(classes=from_surfaces(strut='paint'), wear=0.0, scratches=0.0),
     'propeller': dict(classes=from_surfaces()),

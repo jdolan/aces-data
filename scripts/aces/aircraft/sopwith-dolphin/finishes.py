@@ -62,7 +62,7 @@ WIRE = 0.012                                    # a wire is no thicker than this
 # names them in MATERIALS, so that a rebuild leaves them alone.
 PAINTS = {
     # the nose's sheet metal in light grey paint, as the RAF Museum's C3988 has it (hendon-nose-cowl-propeller-hub.jpg)
-    'cowl': ((112.0, 118.0, 120.0), 46, 150, (1.0, 1.25, 2.0)),
+    'cowl': ((112.0, 118.0, 120.0), 138, 228, (3.15, 4.47, 2.36)),      # as shiny as the nose's sides (`nose`)
     # steel tube and fittings in dark grey paint; the radiators' frames, black on C3988
     'tubes': ((40.0, 42.0, 42.0), 44, 150, (1.0, 1.25, 2.0)),
     # an exhaust's steel in black enamel, burnt dull, a little brown (hendon-nose-exhaust-radiator-left.jpg)
