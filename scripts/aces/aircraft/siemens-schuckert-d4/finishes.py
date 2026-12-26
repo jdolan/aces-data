@@ -7,7 +7,7 @@ hexagons, grey, black), so nothing could be drawn where it lies, and cowl, spinn
 fuselage's and the wings' pictures. Here a piece is a run of faces that share corners (the O/400's `components`), and
 what it is made of is read from the swatch that it sampled, its size and where it lies (the Pfalz D.III's method):
 
-- cowl, spinner and louvres: `cowl`, the aircraft's own dull sheet metal, with no relief;
+- cowl, spinner and louvres: `cowl`, the aircraft's own dull sheet metal, seamed and riveted;
 - struts, undercarriage and seat: `paint`, a grey-green paint; fittings and wires: `iron`; tyres: `tyre`, plain black rubber;
   the tail skid: the shared spruce;
 - the wings keep the layout that acunwrap.py gave them, and the tailplane, elevators, fin and rudder are laid beside
@@ -29,6 +29,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 SCRIPTS = os.path.dirname(os.path.dirname(HERE))
 sys.path[:0] = [SCRIPTS, os.path.join(SCRIPTS, 'surfaces')]
 from acmaps import noise, write_material
+import acrelief
 from scipy.spatial import cKDTree
 import acjson
 
@@ -601,7 +602,18 @@ def paint_hull(objs):
     x = (HULL_START + (xs - HULL_X0 + 0.5) * m).astype(np.float32)
     s = ((ys - HULL_TOP + 0.5) * m).astype(np.float32)
     colour = plywood((HH, HW), x, s, cloud, 1921)
-    height = np.zeros((HH, HW), np.float32)
+    # the skin's joints: a ring at each former, two seams along each side, pins beside them all
+    rings = HULL_X0 + (np.arange(HULL_START + 0.35, 3.5, 0.55) - HULL_START) * HSCALE
+    height = acrelief.plywood((HH, HW), HSCALE, along=rings).astype(np.float32)
+    groove = np.zeros((HH, HW), bool)
+    groove[:, np.round(rings[rings < HW - 2]).astype(int)] = True
+    for at in (0.42, 1.02):
+        row = int(HULL_TOP + at * HSCALE)
+        height[row - 2:row + 3] += acrelief.joint(np.arange(-2, 3), 2.2, 1.0)[:, None]
+        groove[row] = True
+        acrelief.domes(height, [(row + q, c) for q in (-6, 6) for c in range(0, HW, 14)], 2.0, 1.2)
+    height[COVERS[1] - 4:] = acrelief.ripple((HH - COVERS[1] + 4, HW), 17, 0.03, 1933)    # the plain patch
+    colour[ndimage.binary_dilation(groove) & (ys < COVERS[1] - 4)] *= 0.86
     gloss = np.full((HH, HW), 225, np.float32)
     shine = np.full((HH, HW), 46, np.float32)
     # the wheel covers: lozenge fabric (d4-8922254438.jpg)
@@ -611,6 +623,7 @@ def paint_hull(objs):
     c, _ = lozenge(cx * m, cy * m, LOZ_TOP, 21)               # lozenge fabric, as the wings'
     colour[covers] = ndimage.gaussian_filter(c, (0.8, 0.8, 0)) * (1 + 0.03 * cloud[covers])[..., None]
     gloss[covers], shine[covers] = 80, 16
+    height[covers] = 0
     faces = []
     for obj in objs.values():
         for face in obj.groups.get(HULL, []):
@@ -821,11 +834,12 @@ def paint_board(w=1024, h=512):
     write_material(FOLDER, M, 'board', colour, height, np.dstack((shine,) * 3), gloss, (1.0, 1.5, 2.0))
 
 
-def plain(name, rgb, shine, gloss, finish, n=256, cloud=0.03, seed=1930):
+def plain(name, rgb, shine, gloss, finish, n=256, cloud=0.03, seed=1930, height=None):
     c = np.empty((n, n, 3), np.float32)
     c[:] = np.array(rgb, np.float32)
     c *= (1 + cloud * noise((n, n), n / 6, seed).astype(np.float32))[..., None]
-    write_material(FOLDER, M, name, c, np.zeros((n, n), np.float32), np.dstack((np.full((n, n), float(shine)),) * 3),
+    height = np.zeros((n, n), np.float32) if height is None else height
+    write_material(FOLDER, M, name, c, height, np.dstack((np.full((n, n), float(shine)),) * 3),
                    np.full((n, n), float(gloss)), finish)
 
 
@@ -833,7 +847,8 @@ def paint_interior(n=1024):
     """The cockpit's faces lie on the swatches of the source's palette sheet, and wore its white cloth and its orange
     varnish beside the new hull. Each swatch takes a colour of this machine by what it was: the pale ones the bare
     birch of a plywood shell's inside, the wood the hull's own brown a step lighter, the blues and the printed cloth
-    a grey-green paint. The sheet's own cloud stays as the wear. No relief: the old map's ran to 113 degrees."""
+    a grey-green paint. The sheet's own cloud stays as the wear, and the relief is its grain's and a brush's: the old
+    map's ran to 113 degrees."""
     old = np.asarray(Image.open(os.path.join(FOLDER, 'fuselage.png')).convert('RGB').resize((n, n), Image.LANCZOS),
                      np.float32)
     r, g, b = old[..., 0], old[..., 1], old[..., 2]
@@ -853,7 +868,8 @@ def paint_interior(n=1024):
     out[dark] = (24, 24, 25)
     out = out * wear * np.where((pale | wood)[..., None], grain / grain.mean(), 1.0)
     shine = np.where(wood, 30.0, 14.0)
-    write_material(FOLDER, M, 'interior', out, np.zeros((n, n), np.float32), np.dstack((shine,) * 3),
+    height = acrelief.figure(out) + acrelief.paint((n, n), 600, 1936)
+    write_material(FOLDER, M, 'interior', out, height, np.dstack((shine,) * 3),
                    np.where(wood, 170.0, 90.0), (1.5, 1.0, 1.25))
 
 
@@ -899,10 +915,12 @@ def main():
     text = open(cfg).read()
     if '"face" "board"' not in text:
         open(cfg, 'w').write(text.replace('"face" "interior"\n', '"face" "board"\n"face" "interior"\n'))
-    plain('cowl', COWL_GREY, 60, 240, (1.0, 2.0, 3.5), 512, 0.025)
-    plain('paint', STRUT_PAINT, 22, 96, (1.0, 1.2, 1.5), seed=1931)
+    # each tile's texels a metre: the cowl's is a metre, the paint's half, the iron's 0.15
+    plain('cowl', COWL_GREY, 60, 240, (1.0, 2.0, 3.5), 512, 0.025, height=acrelief.sheet_metal((512, 512), 512))
+    plain('paint', STRUT_PAINT, 22, 96, (1.0, 1.2, 1.5), 512, seed=1931, height=acrelief.paint((512, 512), 1024))
     plain('tyre', (30, 30, 31), 8, 60, (1.0, 1.0, 1.0), cloud=0.04, seed=1934)
-    plain('iron', (58, 59, 60), 30, 100, (1.0, 1.3, 1.5), cloud=0.05, seed=1932)
+    plain('iron', (58, 59, 60), 30, 100, (1.0, 1.3, 1.5), cloud=0.05, seed=1932,
+          height=acrelief.paint((256, 256), 1700, 1935))
     print(', '.join('%d faces to %s' % (n, k.split('/')[-1]) for k, n in sorted(totals.items())) or 'the parts have their materials')
 
 

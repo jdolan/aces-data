@@ -54,7 +54,7 @@ ROUND = 5 * SHEET / (2 * np.pi)                 # the radius that it is wrapped 
 AXIS = 0.1                                      # the nose's middle, above the OBJ's origin
 COVER = 0.262                                   # a wheel's cover reaches this far from its axle; the tyre lies beyond
 # roughness, hardness, specularity
-COWL = (0.0, 2.0, 2.5)                          # a dark base and a hard broad highlight, as the Camel's nose has
+COWL = (1.0, 2.0, 2.5)                          # a dark base and a hard broad highlight, as the Camel's nose has
 LINEN = (1.0, 1.0, 1.5)
 BURNT = (0.5, 1.5, 2.0)
 # the engine's panels and the radiator's face, as the source's sheet paints them, in its texels (of 2048, from the top)

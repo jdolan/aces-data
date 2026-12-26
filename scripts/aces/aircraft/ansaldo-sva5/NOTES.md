@@ -39,3 +39,6 @@ The lion livery stays, as its own livery, default plain. Its ABOUT names no pilo
 - `~/Coding/aces-sources/sva5/up/texture_plain.png`, `texture_serenissima.png`, `panel_plain.png` (written by plywood.py and cockpit.py)
 - `/System/Library/Fonts/Supplemental/Arial Bold.ttf` (the S.V.A. lettering)
 - `~/Coding/aces-sources/photos/ansaldo-sva5/` with `sources.md` (27 photographs; to look at only)
+
+**Relief (Jay, 25 December):** `relief.py`, after acdetail in rebuild.sh, gives the plywood, the nose's aluminium, the
+cowl, the cockpit and the airscrew theirs where the maps were flat; the cowl's roughness is 1 (at 0 nothing showed).
