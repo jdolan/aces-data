@@ -524,7 +524,7 @@ def paint():
                 d.line([(x, FLUTES[1] + 10), (x, FLUTES[3] - 8)], fill=150, width=2)
         cx, cy = px(TOP, 0.5, 0.5)
         for r, w in ((124, 5), (104, 2)):
-            d.ellipse([cx - r, cy - r, cx + r, cy + r], outline=220, width=w)
+            d.ellipse([cx - r, cy - r, cx + r, cy + r], outline=140, width=w)
 
     wear = mask(outlines) * np.clip(0.75 + 0.35 * noise(shape, 3.0, 1917), 0, 1)
     scuff = np.clip(noise(shape, (0.7, 5), 1918) * noise(shape, 9, 1919) - 1.9, 0, 1) * 0.3
@@ -582,9 +582,15 @@ def paint():
         d.text((cx - 36, cy + 42), '.303 INCH', font=font, fill=255)
 
     head, slot, seam, stamp = mask(screws), mask(slots), mask(seams), mask(stamps)
-    height = height + 2.2 * head - 2.0 * slot - 1.6 * seam - 1.0 * stamp
+    height = height + 1.6 * head - 1.4 * slot - 0.6 * seam - 0.5 * stamp
     colour = colour * (1 + 0.22 * head)[..., None] * (1 - 0.45 * np.clip(slot + seam, 0, 1))[..., None]
-    colour = colour + (np.array((118.0, 114.0, 108.0)) - colour) * (0.55 * stamp)[..., None]
+    colour = colour + (np.array((100.0, 97.0, 92.0)) - colour) * (0.45 * stamp)[..., None]
+
+    # the lid faces the pilot and the sun at once: duller than the rest, or it reads as pale alloy
+    x0, y0, x1, y1 = TOP
+    shine[y0:y1, x0:x1] *= 0.5
+    gloss[y0:y1, x0:x1] = 150
+    colour[y0:y1, x0:x1] *= 0.85
 
     # oiled walnut, its grain along the grip
     x0, y0, x1, y1 = WOOD
