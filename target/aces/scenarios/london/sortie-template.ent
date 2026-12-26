@@ -32,7 +32,7 @@
 	"origin" "-6900 6300 88.1"
 	"mins" "-180 -180 -5"
 	"maxs" "180 180 30"
-	"aircraft" "raf-be12 airco-dh2 bristol-scout sopwith-pup sopwith-strutter sopwith-camel raf-se5a"
+	"aircraft" "all"
 }
 
 {
@@ -102,7 +102,7 @@
 	"origin" "6500 6400 14.2"
 	"mins" "-180 -180 -5"
 	"maxs" "180 180 30"
-	"aircraft" "raf-be12 airco-dh2 bristol-scout sopwith-pup sopwith-strutter sopwith-camel raf-se5a"
+	"aircraft" "all"
 }
 
 {
@@ -175,7 +175,7 @@
 	"origin" "4600 -3400 45.3"
 	"mins" "-180 -180 -5"
 	"maxs" "180 180 30"
-	"aircraft" "raf-be12 airco-dh2 bristol-scout sopwith-pup sopwith-strutter sopwith-camel raf-se5a"
+	"aircraft" "all"
 }
 
 {
@@ -248,7 +248,7 @@
 	"origin" "-5500 -5100 25.6"
 	"mins" "-180 -180 -5"
 	"maxs" "180 180 30"
-	"aircraft" "raf-be12 airco-dh2 bristol-scout sopwith-pup sopwith-strutter sopwith-camel raf-se5a"
+	"aircraft" "all"
 }
 
 {
@@ -316,7 +316,7 @@
 	"targetname" "g1"
 	"name" "Over Essex, north"
 	"origin" "8500 4500 3500"
-	"aircraft" "gotha-g5 staaken-r6"
+	"aircraft" "all"
 }
 
 {
@@ -331,7 +331,7 @@
 	"targetname" "g2"
 	"name" "Over Essex"
 	"origin" "8500 2000 3500"
-	"aircraft" "gotha-g5 staaken-r6"
+	"aircraft" "all"
 }
 
 {
@@ -346,7 +346,7 @@
 	"targetname" "g3"
 	"name" "Over the estuary"
 	"origin" "8500 -500 3500"
-	"aircraft" "gotha-g5 staaken-r6"
+	"aircraft" "all"
 }
 
 {
@@ -361,7 +361,7 @@
 	"targetname" "g4"
 	"name" "Over Epping"
 	"origin" "7500 6000 3500"
-	"aircraft" "gotha-g5 staaken-r6"
+	"aircraft" "all"
 }
 
 {
