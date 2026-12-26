@@ -5,7 +5,7 @@ Gives the Sopwith Dolphin a ring sight on its nose between its two Vickers guns 
     sights.py
 
 The Aldis sight that stood above the windscreen is gone (acfittings.py), and the Dolphin flew with the ring sight too.
-Its ring stands on the cowl on the centre line, on the pilot's line to where the guns converge (PM_GUN_CONVERGENCE, 100
+Its ring stands on the cowl on the centre line, 18 cm below the pilot's line to where the guns converge (PM_GUN_CONVERGENCE, 100
 m, from his eye in model.cfg), so that what is in the ring is hit. It is the Snipe's (acsights.py), on gun steel.
 
 Run it after acfittings.py and before acocclusion.py: run again it changes nothing. Run with Python's -I; needs numpy.
@@ -21,7 +21,7 @@ PATH = os.path.join(HERE, '..', '..', '..', '..', 'target', 'aces', 'models', 'a
 MARK = '# sopwith-dolphin/sights.py: the ring sight'
 EYE_X, EYE_UP, CONVERGENCE = 1.255, 1.272, 100.0
 X = 2.30                                      # between the guns' breeches and their muzzles
-RING_UP = EYE_UP * (1.0 - (X - EYE_X) / (CONVERGENCE - EYE_X))
+RING_UP = EYE_UP * (1.0 - (X - EYE_X) / (CONVERGENCE - EYE_X)) - 0.18   # Jay: lower, just above the guns
 POST_FOOT = 0.83                              # just within the cowl's top
 
 
