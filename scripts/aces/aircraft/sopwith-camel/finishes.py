@@ -58,25 +58,6 @@ RINGS = [(1.0, (92.0, 103.0, 136.0)), (0.68, (236.0, 234.0, 226.0)), (0.28, (205
 LINEN = (1.0, 1.0, 1.5)                     # roughness, hardness, specularity: the fleet's linen
 
 
-def wrap(some):
-    """A strut's faces wrapped about its length on the wood at its true scale: u along it, v about it."""
-    points = np.concatenate(some)
-    middle = points.mean(0)
-    c = points - middle
-    axes = np.linalg.svd(c, full_matrices=False)[2]
-    round_ = np.hypot(c @ axes[1], c @ axes[2]).mean()
-    seed = zlib.crc32(np.round(middle, 2).tobytes())            # each strut of another stretch of the wood
-    offset = np.array((seed % 97 / 97.0, seed % 89 / 89.0))
-    out = []
-    for p in some:
-        q = p - middle
-        phi = np.arctan2(q @ axes[2], q @ axes[1])
-        if np.ptp(phi) > np.pi:
-            phi[phi < 0] += 2 * np.pi
-        out.append(np.stack([q @ axes[0], phi * round_], -1) / WOOD_TILE + offset)
-    return out
-
-
 def struts(chosen):
     """A layer that wraps the parts that `chosen` takes, given a part's corners, onto the spruce."""
     def lay(places):
@@ -84,7 +65,7 @@ def struts(chosen):
         for part in painters.pieces(places):
             some = [places[i] for i in part]
             if chosen(np.concatenate(some)):
-                for i, uv in zip(part, wrap(some)):
+                for i, uv in zip(part, painters.grain(some, WOOD_TILE)):
                     out[i] = (SPRUCE, uv)
         return out
     return lay
@@ -98,7 +79,7 @@ def frame(places):
     for part in painters.pieces(places):
         some = [places[i] for i in part]
         if painters.long(some):
-            uvs = wrap(some)
+            uvs = painters.grain(some, WOOD_TILE)
         else:
             c = np.concatenate(some)
             along = int(np.argmax(np.ptp(c, axis=0)))

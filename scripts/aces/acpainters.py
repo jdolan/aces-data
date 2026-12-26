@@ -8,7 +8,7 @@ that holds one takes it as an argument. A change here reaches every caller at it
 
 Started as the AEG G.IV's metals.py, which holds what is that aircraft's alone.
 """
-import os, sys
+import os, sys, zlib
 import numpy as np
 from scipy import ndimage
 
@@ -399,6 +399,26 @@ def wrap(part, tile):
             out.append([(a / tile[0], b / tile[1]) for a, b in zip(q @ axes[1], q @ axes[2])])
         else:
             out.append(list(zip(q @ axes[0] / tile[0], about(q, axes[1], axes[2]) * turns)))
+    return out
+
+
+def grain(part, tile):
+    """A wooden part's faces wrapped about its length at the wood's true scale, `tile` metres to a repeat: u along
+    it, v about it, each part another stretch of the wood."""
+    points = np.concatenate(part)
+    middle = points.mean(0)
+    c = points - middle
+    axes = np.linalg.svd(c, full_matrices=False)[2]
+    round_ = np.hypot(c @ axes[1], c @ axes[2]).mean()
+    seed = zlib.crc32(np.round(middle, 2).tobytes())
+    offset = np.array((seed % 97 / 97.0, seed % 89 / 89.0))
+    out = []
+    for p in part:
+        q = p - middle
+        phi = np.arctan2(q @ axes[2], q @ axes[1])
+        if np.ptp(phi) > np.pi:
+            phi[phi < 0] += 2 * np.pi
+        out.append(np.stack([q @ axes[0], phi * round_], -1) / tile + offset)
     return out
 
 

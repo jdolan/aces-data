@@ -2,9 +2,9 @@
 """
 Tones the Sopwith Snipe's cowl and forward panels down to bare aluminium, and darkens its cockpit's wood, in its
 clean skins. The maker's palette gives the sheet metal almost the aluminium dope's own tone, and in the game the nose
-reads as one white with the fabric. The RAF Museum's E6655, which ours is, has a cowl and panels of bare brushed
-aluminium, satin and a shade darker than the doped fabric behind them (photos/sopwith-snipe/hendon-detail-a.jpg,
-hendon-2025.jpg); acdetail.py takes a grey this pale on sheet metal for aluminium, and gives it the metal's shine.
+reads as one white with the fabric. A Snipe's cowl and forward panels are grey metal (photos/sopwith-snipe/
+ottawa-2025.jpg, f2367-wb-5.jpg): acdetail.py takes a grey this pale on sheet metal for aluminium, and gives it the
+metal's shine.
 
     cowl.py
 

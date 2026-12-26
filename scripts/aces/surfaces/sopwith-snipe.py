@@ -3,7 +3,8 @@
 Its conversion (scripts/aces/aircraft/mgg8.py) gave every face texture coordinates of its own, one place
 on the model to each texel, and packed the charts of each class into a band of rows of its own: the clean
 skins' atlas.json records the bands, which REGIONS classes by rectangle. Its source is the clean skins
-themselves: the maker's silver dope and markings, laid by place."""
+themselves: the paint of 1918 that aircraft/sopwith-snipe/livery.py lays on them, PC10 and clear-doped linen,
+and the maker's markings, laid by place."""
 import json, os
 from common import CLASSES, ridge
 
@@ -12,7 +13,7 @@ AIRCRAFT = 'sopwith-snipe'
 HERE = os.path.dirname(os.path.abspath(__file__))
 SOURCE = os.path.normpath(os.path.join(HERE, '..', '..', '..', 'src', 'aces', 'aircraft', AIRCRAFT))
 
-# The ribs' flanks, in degrees: far softer than the fleet's 30, which stood as dark bands across the aluminium dope.
+# The ribs' flanks, in degrees: far softer than the fleet's 30, which stood as dark bands across the fabric.
 # The Smithsonian's E8082 and the airworthy F2367 show their ribs as faint lines, with hardly a shadow, above and
 # below (photos/sopwith-snipe/nasm-10192.jpg, nasm-palt-2014.jpg, f2367-wb-1.jpg).
 RIB_LIMIT = 14.0
@@ -20,7 +21,7 @@ RIB_LIMIT = 14.0
 # The relief as the engine draws it, the D.IV's (see LIVERIES.md).
 ROUGHNESS = 2.0
 
-# The maker's paint is a flat aluminium dope with thin drawn rib and panel lines: raised as relief, its mottle
+# The maker's paint is flat, with thin drawn rib and panel lines: raised as relief, its mottle
 # reads as stucco and its lines as trenches, so little of it is.
 CLASSES = dict(CLASSES,
                ribbed=dict(CLASSES['ribbed'], detail=1.0),

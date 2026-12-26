@@ -30,6 +30,8 @@ if [ "$OUT" != "$DATA" ]; then
     exit 0
 fi
 "$PYTHON" -I "$HERE/$NAME/cowl.py"
+# the maker's silver dope to PC10 and clear-doped linen, on the clean sheets the weathering reads
+"$PYTHON" -I "$HERE/$NAME/livery.py"
 "$PYTHON" -I "$Q/scripts/aces/acwheels.py" "$WORK/acwheels" $NAME
 "$PYTHON" -I "$Q/scripts/aces/acround.py" $NAME
 "$PYTHON" -I "$Q/scripts/aces/acbreak.py" "$WORK/acbreak" $NAME
@@ -40,5 +42,7 @@ fi
 "$PYTHON" -I "$Q/scripts/aces/acsurfaces.py" mats "$SURFACES"
 # the struts, wires, wheels, engine, guns and airscrew on materials of their own
 "$PYTHON" -I "$HERE/$NAME/finishes.py"
+# the Aldis sight out of the pilot's view, and the ring sight and windscreen rounded
+"$PYTHON" -I "$HERE/$NAME/sights.py"
 # the ambient occlusion of what ships, last: whatever writes an OBJ again drops it
 "$PYTHON" -I "$Q/scripts/aces/acocclusion.py" $NAME
