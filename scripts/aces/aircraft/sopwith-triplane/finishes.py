@@ -38,6 +38,7 @@ import rewood
 sys.path.insert(0, HERE)
 import fittings
 from acmaps import noise, write_material
+import acrelief
 from PIL import Image
 from scipy import ndimage
 from scipy.spatial import cKDTree
@@ -152,6 +153,18 @@ def paint(name, rgb, shine, gloss, cloud=0.05):
     write_material(FOLDER, M, name, np.array(rgb, float) * (1 + cloud * broad)[..., None], np.zeros((size, size)),
                    np.dstack((np.clip(shine * (1 + cloud * broad), 0, 255),) * 3), np.full((size, size), float(gloss)),
                    PAINT)
+
+
+def cowl():
+    """The cowl and the nose's panels: bare aluminium gone dull, half a metre a repeat, pitted, scratched and scuffed
+    (Jay, 25 December: it was perfectly flat)."""
+    size = 512
+    broad = noise((size, size), 120, 1917)
+    height, grime, mark = acrelief.worn((size, size), size / 0.5, 1917)
+    worn = 1 - 0.2 * grime + 0.07 * mark
+    shine = 60 * (1 + 0.012 * broad) * worn
+    write_material(FOLDER, M, 'cowl', np.array(COWL, float) * ((1 + 0.012 * broad) * worn)[..., None], height,
+                   np.dstack((np.clip(shine, 0, 255),) * 3), 165 - 45 * grime, PAINT)
 
 
 def wearing(name, picture):
@@ -413,7 +426,7 @@ def main():
     total['stray'] += strays(os.path.join(FOLDER, 'rudder.obj'), 'fuselage')
     total += collections.Counter()                              # none is no count
     paint('black', (46, 47, 50), 62, 150)           # a dark grey with a sheen: at near black its shape was lost in shade
-    paint('cowl', COWL, 60, 165, cloud=0.012)
+    cowl()
     paint('white', (150, 149, 142), 28, 75)         # doped white: a mid grey reads white in the sun
     paint('olive', KHAKI, 26, 70)
     wearing('fin', 'olive')

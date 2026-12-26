@@ -119,6 +119,23 @@ def normals(height):
     return n / np.linalg.norm(n, axis=2)[..., None]
 
 
+def worn(shape, tpm, seed):
+    """Bare aluminium in service, as the Camel's and the Snipe's noses are weathered: small pits, short scratches, a few
+    scuffed patches and the sheet's shallow unevenness. In the game's sun a scratch of any depth or brightness reads as
+    a white fleck, so they are slight. Gives its relief in texels, and two maps of 0 to 1 to paint it
+    by: the pits and scuffs, which darken and dull it, and the scratches, which brighten it. It tiles."""
+    from acdetail import impulses, scratches
+    area = shape[0] * shape[1] / tpm ** 2
+    # the pits gather in places, as corrosion does
+    gather = np.clip(0.6 + 0.6 * noise(shape, 0.05 * tpm, seed + 5), 0, 1.6)
+    pits = -impulses(shape, 700 / tpm ** 2, seed, (max(0.001 * tpm, 0.6), max(0.0034 * tpm, 1.5))) * np.clip(gather, 0, 1)
+    lines = scratches(shape, 140 * area, seed + 1, (0.006 * tpm, 0.03 * tpm))
+    patches = np.clip((noise(shape, 0.035 * tpm, seed + 2) - 0.4) / 0.8, 0, 1)
+    scuffs = patches * scratches(shape, 1500 * area, seed + 3, (0.004 * tpm, 0.018 * tpm), angle=0.5, spread=0.25)
+    height = ripple(shape, 0.05 * tpm, 0.022, seed + 4) - 1.5 * pits - 0.15 * np.maximum(lines, scuffs)
+    return height, np.clip(pits + 0.3 * patches, 0, 1), np.clip(lines + 0.8 * scuffs, 0, 1)
+
+
 def compose(path, height, where):
     """Lays a height's relief into a normal map where `where` says and the map is flat; False where it has been."""
     n = np.asarray(Image.open(path).convert('RGB'), np.float64) / 127.5 - 1

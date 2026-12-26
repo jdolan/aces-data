@@ -1,4 +1,7 @@
 # sopwith-pup: where its polishing stands, 25 December 2026
+**The seat (25 Dec, Jay):** a ring sight in place of the bare post, which floated 17 mm above the jacket, and the
+windscreen's top corners rounded (`sights.py`, after acborrow.py, on `acsights.py`); the cowl pitted, scratched and
+scuffed (`finishes.py`, `acrelief.worn`), made for his saved roughness of 1.4.
 **State:** polish-sopwith-pup, last pass of 25 Dec (see git log for this folder). It wears the Shuttleworth Collection's 9917:
 chocolate PC10 above, clear linen sides, bare aluminium cowl and nose panels, spruce struts, black undercarriage, plywood
 behind the cockpit. Clearly better than it was; not yet the N.28's standard (see Left to do).
