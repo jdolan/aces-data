@@ -16,6 +16,7 @@ wheels' covers from one mottled picture.
   the airscrew's boss: the shared casting, a dark grey that takes the light as painted steel does;
 - the engine's cylinders: the shared black enamel; its exhaust pipes: exhaust, burnt steel, plain and dull;
 - the fuel line: the shared copper; the Lewis guns' stand: gun steel;
+- the radiator's two cores: the shared radiator; the plate about them: cowl;
 - the tyres: the shared rubber; the wheels' covers: cover, doped linen in the fuselage's khaki;
 - the propeller: propeller, a picture from where each texel is on the blade, painted here.
 
@@ -61,6 +62,10 @@ CAST, BLUED, COPPER = 'materials/casting', 'materials/gunsteel', 'materials/copp
 RUBBER, SPRUCE, ENAMEL = 'materials/rubber', 'woods/spruce', 'materials/enamel'
 SHEET = 0.5                                     # metres to one repeat of the cowl's paint, and of the exhaust's steel
 NOSE = 2.8                                      # the fuselage ahead of this is the engine's panels, all metal
+# Where the sheet's paint turns from metal to fabric on the decking before the cockpit: its u, and the rows that hold
+# the decking. The model's triangles cross it, so they are cut there: whole ones zipped the two together.
+JOINT, DECKING = 548 / 2048, (560, 840)
+RADIATOR = 4.15                                 # ahead of this is the radiator
 COVER = 0.275                                   # a wheel's cover reaches this far from its axle; the tyre lies beyond
 # Each material of this aircraft's own: roughness, hardness, specularity. surfaces/raf-be12.py holds the same.
 FINISH = {'cowl': (0.5, 1.25, 2.0), 'panels': (0.75, 1.25, 2.0), 'exhaust': (0.75, 1.0, 1.5), 'cover': (1.0, 1.0, 1.5),
@@ -154,6 +159,98 @@ def lay_panels(uvs):
     return [('panels', [((u % 1) / CROP[0], ((v % 1) - (1 - CROP[1])) / CROP[1]) for u, v in uv]) for uv in uvs]
 
 
+def decking(p, uv):
+    """Whether a face of the fuselage's sheet is of the decking before the cockpit."""
+    row = (1 - uv[:, 1] % 1) * 2048
+    return (abs(painters.facing(p)[UP]) > 0.6 and 1.2 < p[:, X].mean() < 2.6
+            and DECKING[0] < row.min() and row.max() < DECKING[1])
+
+
+def core(p):
+    """Whether a face of the radiator is one of its two cores, which stand proud of the plate about them."""
+    across, up = np.abs(p[:, ACROSS]), p[:, UP]
+    return (abs(painters.facing(p)[X]) > 0.9 and p[:, X].mean() > 4.219 and across.min() > 0.085
+            and across.max() < 0.31 and up.max() < 0.14)
+
+
+def seam(path):
+    """Cuts the decking's triangles that cross the painted joint into ones that lie to one side of it or the other.
+    How many were cut: none, once they have been."""
+    body, rest = rewood.read_obj(path)
+    of = lambda word: [l for l in body if l.startswith(word + ' ')]
+    v, vt, vn = ([[float(a) for a in l.split()[1:]] for l in of(w)] for w in ('v', 'vt', 'vn'))
+    new = dict(v=[], vt=[], vn=[])
+    out, material, cut = [], None, 0
+    for line in body:
+        if line.startswith('usemtl '):
+            material = line.split()[1]
+        if not (line.startswith('f ') and material == FUSE):
+            out.append(line)
+            continue
+        corners = [[int(a) - 1 for a in c.split('/')] for c in line.split()[1:]]
+        p = np.array([v[c[0]][:3] for c in corners])
+        uv = np.array([vt[c[1]] for c in corners])
+        if not (decking(p, uv) and uv[:, 0].min() < JOINT - 1e-4 and uv[:, 0].max() > JOINT + 1e-4):
+            out.append(line)
+            continue
+        cut += 1
+        sides = ([], [])                              # forward of the joint, and aft of it
+        for i, a in enumerate(corners):
+            b = corners[(i + 1) % len(corners)]
+            ua, ub = vt[a[1]][0] - JOINT, vt[b[1]][0] - JOINT
+            word = '%d/%d/%d' % (a[0] + 1, a[1] + 1, a[2] + 1)
+            if ua <= 0:
+                sides[0].append(word)
+            if ua >= 0:
+                sides[1].append(word)
+            if ua * ub < 0:
+                t = ua / (ua - ub)
+                mix = lambda rows, k: (1 - t) * np.array(rows[a[k]]) + t * np.array(rows[b[k]])
+                normal = mix(vn, 2)
+                new['v'].append('v ' + ' '.join('%.5f' % x for x in mix(v, 0)))
+                new['vt'].append('vt %.6f %.6f' % tuple(mix(vt, 1)[:2]))
+                new['vn'].append('vn %.5f %.5f %.5f' % tuple(normal / np.linalg.norm(normal)))
+                word = '%d/%d/%d' % (len(v) + len(new['v']), len(vt) + len(new['vt']), len(vn) + len(new['vn']))
+                sides[0].append(word)
+                sides[1].append(word)
+        for side in sides:
+            out += ['f %s %s %s' % (side[0], side[k], side[k + 1]) for k in range(1, len(side) - 1)]
+    if not cut:
+        return 0
+    for word in ('v', 'vn'):
+        last = max(i for i, l in enumerate(out) if l.startswith(word + ' ')) + 1
+        out[last:last] = new[word]
+    rewood.write_obj(path, out, rest, len(vt), new['vt'], {})
+    return cut
+
+
+def mirror(path):
+    """The source lays the right side's panel aft of the engine on a single row of the sheet: each of its corners takes
+    its mirror's place, on the left side. How many faces did."""
+    body, rest = rewood.read_obj(path)
+    v = [[float(a) for a in l.split()[1:4]] for l in body if l.startswith('v ')]
+    vt = [[float(a) for a in l.split()[1:3]] for l in body if l.startswith('vt ')]
+    faces, material = {}, None
+    for k, line in enumerate(body):
+        if line.startswith('usemtl '):
+            material = line.split()[1]
+        elif line.startswith('f ') and material == FUSE:
+            corners = [c.split('/') for c in line.split()[1:]]
+            p = np.array([v[int(c[0]) - 1] for c in corners])
+            if abs(painters.facing(p)[ACROSS]) > 0.8 and p[:, X].min() > 2.9 and p[:, X].max() < 3.3:
+                faces[k] = (corners, p, np.array([vt[int(c[1]) - 1] for c in corners]))
+    at = lambda q: (round(q[X], 2), round(q[UP], 2))
+    left = {at(q): c[1] for corners, p, uv in faces.values() if p[:, ACROSS].min() > 0 for c, q in zip(corners, p)}
+    done = 0
+    for k, (corners, p, uv) in faces.items():
+        if p[:, ACROSS].max() < 0 and np.ptp(uv[:, 1]) * 2048 < 2 and all(at(q) in left for q in p):
+            body[k] = 'f ' + ' '.join('/'.join((c[0], left[at(q)], c[2])) for c, q in zip(corners, p))
+            done += 1
+    if done:
+        rewood.write_obj(path, body, rest, len(vt), [], {})
+    return done
+
+
 def lay_cowl(places):
     return [('cowl', painters.box(p, (SHEET, SHEET))) for p in places]
 
@@ -213,6 +310,7 @@ LAY = {
     'wood': lambda q: painters.lay_tile(q, SPRUCE), 'wires': lambda q: painters.lay_tile(q, BLUED),
     'cast': lambda q: painters.lay_tile(q, CAST), 'blued': lambda q: painters.lay_tile(q, BLUED),
     'copper': lambda q: painters.lay_tile(q, COPPER),
+    'radiator': lambda q: painters.lay_tile(q, 'materials/radiator'),
 }
 
 
@@ -343,9 +441,13 @@ def move(path, found, skin, survey):
             what = what.pop() if len(what) == 1 else None
             if wheels and material == FUSE:
                 what = 'wheels'
+            elif material == FUSE and p[:, X].min() > RADIATOR and p[:, UP].max() < 0.14:     # below its header
+                what = 'radiator' if core(p) else 'cowl'
+            elif material == FUSE and decking(p, uv) and uv[:, 0].max() <= JOINT + 1e-4:
+                what = 'panels'
             elif parts == {'fuselage'} and p[:, X].mean() > 1.3 and metal(skin, uv):
                 what = 'panels' if (uv[:, 0] % 1).max() < CROP[0] and (uv[:, 1] % 1).min() > 1 - CROP[1] else 'cowl'
-            elif parts == {'fuselage'} and p[:, X].mean() > NOSE and abs(painters.facing(p)[X]) < 0.7:
+            elif parts == {'fuselage'} and p[:, X].min() > NOSE and abs(painters.facing(p)[X]) < 0.7:
                 what = 'cowl'
             if not what and material == WINGS and len(corners) == 3 and edge(p, uv):
                 what = 'edge'
@@ -431,6 +533,8 @@ def main():
     skin = np.asarray(Image.open(os.path.join(SHEETS, 'be12_fuse.png')).convert('RGB'))
     total = collections.Counter()
     for path in sorted(glob.glob(os.path.join(FOLDER, '*.obj'))):
+        total['cut at the joint'] += 0 if survey else seam(path)
+        total['mirrored'] += 0 if survey else mirror(path)
         total.update(move(path, found, skin, survey))
     if survey:
         return
