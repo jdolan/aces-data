@@ -13,7 +13,8 @@
   clean skins: the cowl to aluminium, the cockpit's wood darker, the fuselage's drawn grid softer), `livery.py` (the
   maker's silver dope to PC10 and linen, by place), acwheels, acround, acbreak, acsurfaces build, acdetail, acsurfaces
   mats, `finishes.py` (splits the materials, paints the airscrew, and moves the board onto `board.py`'s picture),
-  `sights.py` (the Aldis out, the foresight and windscreen), acocclusion. Don't run these out of order; cowl.py,
+  `sights.py` (the Aldis out, the foresight and windscreen), `acnose.py` (the nose and cowl's faces to `nose`, a material
+  of their own on the fuselage's sheet, Jay 25 December: tune `nose.mat`, the canvas is `fuselage.mat`), acocclusion. Don't run these out of order; cowl.py,
   livery.py, finishes.py and sights.py, run again, change nothing. A build resets the `.mat` files to the recipes'
   values: if Jay saves any from the viewer, keep them as the Camel's rebuild.sh does.
 - **The shared painters:** finishes.py takes its laying from `acpainters.py` (`move`, `lay_tile`, `pieces`,

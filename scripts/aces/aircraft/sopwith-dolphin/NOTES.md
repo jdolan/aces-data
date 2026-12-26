@@ -29,6 +29,10 @@
   (hammered orange: now gunsteel); the dial board lower than (1.84, 0.87) (hidden by the gun breeches: see board.py's
   window); a painted serial on the fuselage; aeg.propeller() for the airscrew (the AEG's colours moved under it);
   squashing with `git reset --soft main` after main moved (reverted two other aircraft).
+- **Metal and canvas (Jay, 25 December):** `acnose.py` puts every grey-painted face of the fuselage's sheet on `nose`
+  (nose, sides, and the decking behind the pilot, as C3988's grey runs); the olive and cream stay `fuselage`. The cover
+  between the guns was `cowl` already, and now has the same finish and as bright a specular map. `nose` and `cowl`
+  start at the Camel's nose values.
 - **Decisions that must survive:** RAF Museum Hendon's C3988 is the one to go by. `PC10 = (64, 62, 43)`; nose and
   cabane grey (112, 118, 120), flat paint and not bare metal; spruce `early=(190,140,70) late=(150,105,48)`; boss in
   gunsteel; the EYE and Lewis guns of #1333 in spec.py/model.cfg untouched; aircraft.json equals main's. Jay saved no

@@ -226,6 +226,7 @@ propellers, skids and wheel covers; copy from another aircraft's folder what hol
 | A palette model (parts sample colour swatches) | `sopwith-triplane/finishes.py`, `siemens-schuckert-d4/finishes.py` |
 | A converter that bakes its own atlases | `halberstadt-d3/convert.py` (`lay_tiles`, `write_paints`, `rod`) |
 | Parts in bands of an atlas | `fokker-d8/finishes.py` (`band`, `move`, `paint`) |
+| An mgg8 aircraft's sheet metal on a material of its own, `nose`, to be tuned apart from the canvas | `scripts/aces/acnose.py`, with `also=dict(nose=NOSE)` in the detail recipe: `sopwith-snipe`, `sopwith-dolphin`; a FlightGear skin: `sopwith-camel/nose.py` |
 | An mgg8 aircraft (struts and wires in one `fittings` skin) | `sopwith-snipe/finishes.py`, `sopwith-strutter/metals.py` + `seams.py`, `sopwith-dolphin/finishes.py` + `paint.py`, `sopwith-pup/finishes.py` + `pc10.py`; `mgg8.py`, `aeg-g4/spec.py` |
 | Coarse source paint painted afresh by place; a night finish | `staaken-r6/night.py`, `aeg-g4/night.py` |
 | A surface too large for any sheet; markings on a tiled hull | `zeppelin-l30/convert.py` (`atlas_uv`, `markings_skin`) |

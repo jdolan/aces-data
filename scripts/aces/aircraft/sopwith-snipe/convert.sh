@@ -44,5 +44,7 @@ fi
 "$PYTHON" -I "$HERE/$NAME/finishes.py"
 # the Aldis sight out of the pilot's view, and the ring sight and windscreen rounded
 "$PYTHON" -I "$HERE/$NAME/sights.py"
+# the nose's sheet metal on a material of its own, to be tuned apart from the canvas
+"$PYTHON" -I "$Q/scripts/aces/acnose.py" $NAME
 # the ambient occlusion of what ships, last: whatever writes an OBJ again drops it
 "$PYTHON" -I "$Q/scripts/aces/acocclusion.py" $NAME
