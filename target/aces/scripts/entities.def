@@ -461,6 +461,14 @@
  range : How far it shows an aircraft in its beam, in metres (default 4500).
 */
 
+/*QUAKED misc_terraces (.6 .4 .3) (-16 -16 -16) (16 16 16)
+ A town of too many houses to be the map's brushes, as London is: terraces that the client game draws instanced where a list, which londonfu writes, says each stands. Their walls and roofs are drawn to this entity's distance, their chimneys and yards to cg_buildingDistance. Nothing strikes them, so the map holds a solid where they stand, which is not drawn.
+
+ -------- Keys --------
+ list : The list of the terraces, e.g. charts/london/terraces.dat. Required.
+ distance : How far, in metres, the walls and roofs are drawn (default 6000).
+*/
+
 /*QUAKED misc_vegetation (.2 .6 .3) (-16 -16 -16) (16 16 16)
  Client-side scattering of a species of tree, or another plant, over the ground, as the level loads. A map holds one entity in place of thousands of misc_models, and each player may thin or thicken it with cg_vegetationDensity. Every player sees the same models: they are placed by a seeded sequence of tries, so a lower density places the first of the same ones.
 
@@ -619,7 +627,7 @@
  allow_auto_mixture : Whether pilots may hold a mixture lever at its ideal, as g_allowAutoMixture; unset, 1.
  allow_auto_radiator : Whether pilots may hold a radiator at its automatic setting, as g_allowAutoRadiator; unset, 1.
  allow_auto_level : Whether pilots may engage the auto-level, as g_allowAutoLevel; unset, 1.
- allow_chart : Whether pilots may view the chart of the level, as g_allowChart; unset, 1.
+ allow_chart : Whether pilots may view the chart of the level in flight, as g_allowChart; unset, 1.
  wind_speed : The speed of the wind at 10 m above the ground, in metres per second, which grows with height, as g_windSpeed; unset, calm.
  wind_angle : The angle the wind blows toward, in degrees of yaw as an entity's angle (0 is east, 90 is north), as g_windAngle; unset, 0.
  wind_gust : The peak of the gusts about the wind's speed, in metres per second, as g_windGust; unset, none.
