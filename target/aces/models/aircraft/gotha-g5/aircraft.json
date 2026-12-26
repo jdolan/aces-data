@@ -57,7 +57,12 @@
     { "gun": "parabellum", "muzzle": [1.65, 0, 0.85], "bearing": [70, 180], "elevation": [-27.5, 85], "masks": [[70, 140, -27.5, 32.5], [142.5, 165, -27.5, -12.5], [157.5, 165, -17.5, -2.5], [165, 180, -27.5, 12.5]],
       "weapon": "rear-gun.obj", "post": "rear-post.obj",
       "tip": [0.706, 0.001, 0.033], "pivot": [0.179, -0.001, 0.076], "hang": [-30, -30],
-      "hitBoxes": [ { "mins": [1.35, -0.3, 0], "maxs": [1.95, 0.3, 1.15] } ] }
+      "hitBoxes": [ { "mins": [1.35, -0.3, 0], "maxs": [1.95, 0.3, 1.15] } ] },
+    // the belly gun, which the rear gunner swaps down to and fires aft and down through the tunnel in the floor: it is
+    // modelled in the airframe, on its pivot in the tunnel (scripts/aces/aircraft/gotha-g5/belly.py), for the client draws
+    // only the gun of a gunner's first mount; its muzzle is within his reach, and it has no hit box, for the man is in
+    // the rear one
+    { "gun": "parabellum", "muzzle": [1.05, 0, -0.45], "bearing": [110, 180], "elevation": [-85, -15], "masks": [[120, 122.5, -17.5, -15], [122.5, 150, -22.5, -15], [127.5, 132.5, -25, -25], [152.5, 160, -20, -15]] }
   ],
   "seats": [
     // the pilot

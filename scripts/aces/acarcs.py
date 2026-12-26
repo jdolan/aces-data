@@ -49,6 +49,10 @@ SWING = {
     # is in it, so the rays clear the cabin's walls as his own coaming, and find the whole sky below. An estimate: he
     # could lay the gun within 45 degrees of dead astern, and no nearer level than 10 degrees below it.
     ('handley-page-o400', 2): (135.0, 180.0, -85.0, -10.0),
+    # The Gotha G.V's belly gun fires down and aft through the tunnel in the floor (the Gotha-Tunnel, which let the
+    # gunner cover the blind spot beneath the tail). An estimate: within 70 degrees of dead astern, and below the
+    # level by at least 15 degrees, where the tunnel's roof stopped it.
+    ('gotha-g5', 2): (110.0, 180.0, -85.0, -15.0),
 }
 
 MARKER = '// Each mount\'s "bearing", "elevation" and "masks" are written by scripts/aces/acarcs.py from the model; rerun it after a conversion.'
