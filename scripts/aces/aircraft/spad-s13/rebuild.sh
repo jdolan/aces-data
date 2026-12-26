@@ -12,7 +12,7 @@ trap '"$PY" -I -B "$A/acsaved.py" spad-s13' EXIT    # the finishes Jay saved
 "$PY" -I -B "$HERE/cockpit.py"
 "$PY" -I -B "$HERE/finishes.py"
 "$PY" -I -B "$HERE/exhaust_normals.py"
+"$PY" -I -B acnose.py spad-s13    # before the surfaces, whose recipe names it
 "$HEAVY" "$PY" -I -B acsurfaces.py build surfaces/spad-s13.py
 "$HEAVY" "$PY" -I -B acdetail.py build detail/spad-s13.py
-"$PY" -I -B acnose.py spad-s13          # the cowling and panels on a material of their own
 "$PY" -I -B acmaps.py --list
