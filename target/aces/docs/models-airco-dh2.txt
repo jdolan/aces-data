@@ -181,3 +181,5 @@ its own. Each material's specularity is the sharpest its skin holds. The layers 
 rotary's castor oil is thrown aft, onto the booms, the tailplane and the propeller, in a spray and
 streaks, glossy where wet; the wheels' mud spatters the lower wing's underside and the nacelle's belly.
 The engine's nine cylinders share one block's texels, so its oil is laid in the texture.
+
+The Lewis gun is this repository's own, built by scripts/aces/aclewis.py and painted by it: no other work is in it.

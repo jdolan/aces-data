@@ -28,6 +28,9 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 DATA = os.path.dirname(os.path.dirname(HERE))
 AIRCRAFT = DATA + '/target/aces/models/aircraft'
 
+sys.path.insert(0, HERE)
+import aclewis                              # it needs numpy, which the rest doesn't
+
 spec = importlib.util.spec_from_file_location('acparts', HERE + '/acparts.py')
 acparts = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(acparts)
@@ -100,11 +103,10 @@ GUNS = {
         'yaw': 36.0,
         'post': ('aircraft/albatros-c3/albatros_ciii_f', ((0.32, -0.06, 0.55), (0.45, 0.06, 0.78)), 0.63),
     }],
-    # the Bristol Scout's Lewis on its upper wing, level and pointing ahead
+    # this repository's own Lewis (aclewis.py), its muzzle at `tip` from the grip
     'breguet-14': [{
         'name': 'observer',
-        'from': ('bristol-scout', 'aircraft/bristol-scout/lewis3', ((0.5, -0.3, 1.15), (2.5, 0.3, 1.6))),
-        'anchor': (1.455, 0.0, 1.26),
+        'tip': (0.914, 0.002, 0.074),
         'mount': 'albatros-c3',
     }],
     # its own two Parabellums, whose cockpits' rims are low, and wider than the C.III's ring
@@ -123,18 +125,16 @@ GUNS = {
         'mount': 'albatros-c3',
         'floor': 0.05,
     }],
-    # the Scout's Lewis, as the Breguet has it
+    # the Lewis, as the Breguet has it
     'caudron-g4': [{
         'name': 'observer',
-        'from': ('bristol-scout', 'aircraft/bristol-scout/lewis3', ((0.5, -0.3, 1.15), (2.5, 0.3, 1.6))),
-        'anchor': (1.455, 0.0, 1.26),
+        'tip': (0.914, 0.002, 0.074),
         'mount': 'albatros-c3',
     }],
     # its rear gunner is shut in his cabin, where a gun would only be seen poking through its walls, so he has none
     'handley-page-o400': [{
         'name': 'nose',
-        'from': ('bristol-scout', 'aircraft/bristol-scout/lewis3', ((0.5, -0.3, 1.15), (2.5, 0.3, 1.6))),
-        'anchor': (1.455, 0.0, 1.26),
+        'tip': (0.914, 0.002, 0.074),
         'mount': 'albatros-c3',
     }],
 }
@@ -365,7 +365,16 @@ def lift(name, gun):
                                                models['post']) + tip + head))
 
 
+def borrowed(name, gun):
+    """Writes the post of a gunner whose gun is aclewis.py's own, which writes the gun itself."""
+    posted, head = mounting(name, gun)
+    print('%s: %d faces of post: "post": "%s-post.obj", "tip": [%.3f, %.3f, %.3f], "pivot": [%.3f, %.3f, %.3f]'
+          % ((name, posted, gun['name']) + gun['tip'] + head))
+
+
 if __name__ == '__main__':
     for name in sys.argv[1:] or sorted(GUNS):
         for gun in GUNS[name]:
-            (place if 'from' in gun else lift)(name, gun)
+            (place if 'from' in gun else borrowed if 'tip' in gun else lift)(name, gun)
+        # a Lewis lifted from an airframe, or borrowed, gives way to this repository's own
+        aclewis.mounted(name)

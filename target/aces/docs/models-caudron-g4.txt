@@ -187,3 +187,5 @@ observer-post.obj the Albatros C.III's pivot post and a copy of its observer's r
 (models-albatros-c3.txt), which scripts/aces/acweapon.py borrows for the observer, as this model has no
 gun or ring for him. Both are under their sources' licence, CC BY-NC-SA 3.0, rather than the GPL of the
 rest of this model, and are separate files.
+
+The Lewis gun is this repository's own, built by scripts/aces/aclewis.py and painted by it: no other work is in it.
