@@ -64,7 +64,7 @@ def board(path):
         return 0
     kept = [l for k, l in enumerate(body) if k not in gone]
     kept = [l for i, l in enumerate(kept)
-            if not l.startswith('usemtl ') or (i + 1 < len(kept) and kept[i + 1].startswith('f '))]
+            if not l.startswith('usemtl ') or next((x for x in kept[i + 1:] if x[:2] == 'f ' or x[:7] == 'usemtl '), '')[:2] == 'f ']
     while kept and not kept[-1]:
         kept.pop()
     rewood.write_obj(path, kept, rest, len(vt), fresh, {M + 'board': faces})

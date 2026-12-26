@@ -93,6 +93,7 @@ SKINS = {
 RIMS = [dict(name='cockpit', material='fuso', box=((0.85, 0.57, -0.29), (1.52, 0.70, 0.29)))]
 
 MATERIALS = [
+    (r'nose(-[A-Za-z0-9_-]+)?', {}),            # the metal's own, which the detail recipe writes (acnose.py)
     (r'ali(-[A-Za-z0-9_-]+)?', dict(hardness=2.0, specularity=1.5, roughness=WING_ROUGHNESS)),  # and its liveries'
     (r'(stab|fuso)(-[A-Za-z0-9_-]+)?', dict(hardness=2.0, specularity=1.5)),     # and their liveries'
     (r'dentro', dict(hardness=2.0, specularity=1.5)),

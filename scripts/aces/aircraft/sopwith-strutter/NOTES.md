@@ -36,7 +36,7 @@ khaki in the skin; the sun lightens them).
 **Decisions that must survive:** photographs settle these. Cowling and nose panels bare dull aluminium (both originals,
 `lebourget-4.jpg`, `brussels-nose.jpg`; only the RAF Museum reproduction paints them: Jay has not said he prefers
 paint). Centre-section struts dark painted metal tube; interplane struts varnished wood; propeller red-brown mahogany.
-Default serial A.8226 stays. `.mat` values come from the recipes, none saved by Jay in the viewer.
+Default serial A.8226 stays. `.mat` values come from the recipes, but for cowl.mat, as Jay saved it (acsaved.py).
 
 **Outside the repository:** the source model `~/Coding/aces-sources/sopwith-strutter/sopwith_1_12_strutter.glb`
 (spec.SOURCE, under ACES_SOURCES); photographs and `sources.md` in `~/Coding/aces-sources/photos/sopwith-strutter/`

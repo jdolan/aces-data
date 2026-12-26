@@ -85,8 +85,11 @@ photograph, leave the fleet's defaults.
 ### Rebuilds
 
 - A build writes every `.mat` from the recipes' defaults, Jay's saved values too, and raises the roughness of glass and
-  dials from 0. Put saved values in the recipe's `MATERIALS` rules, or copy the `.mat` files aside and put them back in
-  an `EXIT` trap (`sopwith-camel/rebuild.sh`). After every build: `git diff -- '*.mat'`.
+  dials from 0. The files Jay has tuned are listed in `scripts/aces/acsaved.py`, which puts back the committed roughness,
+  hardness and specularity; each of those aircraft's builds runs it last. After a single step, run it yourself:
+  `acsaved.py <aircraft>`. When he saves another file, commit it and list it there. Older saved values are in the
+  recipes' `MATERIALS` rules or kept by the build itself (`sopwith-camel/rebuild.sh`). After every build:
+  `git diff -- '*.mat'`.
 - A part split off the skin takes the recipe's default `.mat` values, not the skin's saved ones: copy the source's.
 - `set -euo pipefail`. A step piped into `tail` or `grep` hides its failure; read the log's last line, not the pictures.
 - Don't edit a script or recipe that a build has yet to read: bash reads a script as it runs, and a queued build reads
@@ -235,6 +238,8 @@ propellers, skids and wheel covers; copy from another aircraft's folder what hol
 | Wooden struts from a few texels | `rewood.py` with a table of your own (`caudron-g3/struts.py`, `gotha-g5/struts.py`); own spruce: `sopwith-dolphin/finishes.py` `spruce` |
 | A propeller | `acpainters.py` `propeller(paths, woods)`, or your own as `albatros-c3/finishes.py` has; blades laid flat: `albatros-b2/propeller.py` |
 | Engines, valve covers, radiators, cylinders | `raf-se5a/engine_bay.py`, `albatros-d1/engine.py`, `albatros-c3/radiator.py`, `acpainters.py` (`cylinder`, `crankcase`) |
+| Bare sheet metal with nothing on it: pits, scratches, scuffs | `acrelief.worn`: the Pup's and the Triplane's `cowl()` |
+| A ring sight, or a windscreen with square corners | `scripts/aces/acsights.py`: the Snipe's and the Pup's `sights.py` |
 | A flat normal map: plywood joints and pins, sheet-metal seams and rivets, paint's grain | `scripts/aces/acrelief.py`: its TABLE, `ansaldo-sva5/relief.py`, `siemens-schuckert-d4/finishes.py`. A material of roughness 0 shows none. Preview at the roughness the material has: sheet relief over painted seams reads as crumpled foil at 3 |
 | Guns, flat or borrowed | `acgunmetal.py`, `acborrow.py` (a Spandau, the Camel's Vickers, the S.E.5a's Lewis), `acweapon.py`; `albatros-c3/stock.py` |
 | Gunners' rings, posts and guns on a mounting | `handley-page-o400/fittings.py` (`rings`, `post`, `tube`), `caproni-ca3/guns.py`, `breguet-14/fittings.py` `stanchions` |

@@ -29,6 +29,7 @@ if [ "$OUT" != "$DATA" ]; then
     echo "converted into $OUT; the steps after it work on the data's own directory, so they are not run"
     exit 0
 fi
+trap '"$PYTHON" -I -B "$Q/scripts/aces/acsaved.py" sopwith-pup' EXIT    # the finishes Jay saved
 # the khaki, in the clean skins, as the brown that PC10 is on the Pups that fly
 "$PYTHON" -I "$HERE/$NAME/pc10.py"
 "$PYTHON" -I "$Q/scripts/aces/acwheels.py" "$WORK/acwheels" $NAME
@@ -43,5 +44,7 @@ fi
 "$PYTHON" -I "$HERE/$NAME/finishes.py"
 # the Sopwith Camel's Vickers in place of the model's own guns
 "$PYTHON" -I "$Q/scripts/aces/acborrow.py" $NAME
+# a ring sight on that gun, and the windscreen's corners rounded
+"$PYTHON" -I "$HERE/$NAME/sights.py"
 # the ambient occlusion of what ships, last: whatever writes an OBJ again drops it
 "$PYTHON" -I "$Q/scripts/aces/acocclusion.py" $NAME

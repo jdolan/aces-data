@@ -272,7 +272,7 @@ def move_cowl(path, faces_uv):
             c[1] = str(count + len(mapped))
     kept = [l for k, l in enumerate(lines) if k not in mine]
     kept = [l for i, l in enumerate(kept)
-            if not l.startswith('usemtl ') or (i + 1 < len(kept) and kept[i + 1].startswith('f '))]
+            if not l.startswith('usemtl ') or next((x for x in kept[i + 1:] if x[:2] == 'f ' or x[:7] == 'usemtl '), '')[:2] == 'f ']
     while kept and not kept[-1]:
         kept.pop()
     kept += mapped + ['usemtl ' + M + 'cowl'] + ['f ' + ' '.join('/'.join(c) for c in corners) for corners in mine.values()]
@@ -425,7 +425,7 @@ def move_uv(path, source, lay):
         return 0
     kept = [l for k, l in enumerate(lines) if laid.get(k) is None]
     kept = [l for i, l in enumerate(kept)
-            if not l.startswith('usemtl ') or (i + 1 < len(kept) and kept[i + 1].startswith('f '))]
+            if not l.startswith('usemtl ') or next((x for x in kept[i + 1:] if x[:2] == 'f ' or x[:7] == 'usemtl '), '')[:2] == 'f ']
     while kept and not kept[-1]:
         kept.pop()
     kept += mapped

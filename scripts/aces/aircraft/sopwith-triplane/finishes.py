@@ -38,6 +38,7 @@ import rewood
 sys.path.insert(0, HERE)
 import fittings
 from acmaps import noise, write_material
+import acrelief
 from PIL import Image
 from scipy import ndimage
 from scipy.spatial import cKDTree
@@ -154,6 +155,18 @@ def paint(name, rgb, shine, gloss, cloud=0.05):
                    PAINT)
 
 
+def cowl():
+    """The cowl and the nose's panels: bare aluminium gone dull, half a metre a repeat, pitted, scratched and scuffed
+    (Jay, 25 December: it was perfectly flat)."""
+    size = 512
+    broad = noise((size, size), 120, 1917)
+    height, grime, mark = acrelief.worn((size, size), size / 0.5, 1917)
+    worn = 1 - 0.2 * grime + 0.07 * mark
+    shine = 60 * (1 + 0.012 * broad) * worn
+    write_material(FOLDER, M, 'cowl', np.array(COWL, float) * ((1 + 0.012 * broad) * worn)[..., None], height,
+                   np.dstack((np.clip(shine, 0, 255),) * 3), 165 - 45 * grime, PAINT)
+
+
 def wearing(name, picture):
     """A material that wears another's picture, so that a livery can change it alone."""
     with open(os.path.join(FOLDER, name + '.mat'), 'w') as f:
@@ -219,7 +232,7 @@ def propeller(path):
         gone = {k for k, _ in mine}
         kept = [l for k, l in enumerate(body) if k not in gone]
         kept = [l for i, l in enumerate(kept)
-                if not l.startswith('usemtl ') or (i + 1 < len(kept) and kept[i + 1].startswith('f '))]
+                if not l.startswith('usemtl ') or next((x for x in kept[i + 1:] if x[:2] == 'f ' or x[:7] == 'usemtl '), '')[:2] == 'f ']
         rewood.write_obj(path, kept, rest, len(vt), fresh, {M + 'airscrew': laid})
     for file in glob.glob(os.path.join(FOLDER, 'propeller.*')) + glob.glob(os.path.join(FOLDER, 'propeller_*')):
         if not file.endswith('.obj'):
@@ -315,7 +328,7 @@ def move(path):
             gone.add(k)
     kept = [l for k, l in enumerate(body) if k not in gone]
     kept = [l for i, l in enumerate(kept)                        # no group is left empty
-            if not l.startswith('usemtl ') or (i + 1 < len(kept) and kept[i + 1].startswith('f '))]
+            if not l.startswith('usemtl ') or next((x for x in kept[i + 1:] if x[:2] == 'f ' or x[:7] == 'usemtl '), '')[:2] == 'f ']
     while kept and not kept[-1]:
         kept.pop()
     rewood.write_obj(path, kept, rest, len(vt), fresh, {to: groups[to] for to in sorted(groups)})
@@ -413,7 +426,7 @@ def main():
     total['stray'] += strays(os.path.join(FOLDER, 'rudder.obj'), 'fuselage')
     total += collections.Counter()                              # none is no count
     paint('black', (46, 47, 50), 62, 150)           # a dark grey with a sheen: at near black its shape was lost in shade
-    paint('cowl', COWL, 60, 165, cloud=0.012)
+    cowl()
     paint('white', (150, 149, 142), 28, 75)         # doped white: a mid grey reads white in the sun
     paint('olive', KHAKI, 26, 70)
     wearing('fin', 'olive')

@@ -1,4 +1,6 @@
 # sopwith-triplane: where its polishing stands, 25 December 2026
+- **Cowl (25 Dec, Jay: perfectly flat):** pitted, scratched and scuffed by `finishes.py` `cowl()` (`acrelief.worn`),
+  made for his saved roughness of 1.
 
 - **State:** the branch `polish-sopwith-triplane` (worktree `~/Coding/polish-sopwith-triplane`), handed over for aces-data
   main. Khaki-grey default with a plain serial, dull aluminium cowl, varnished struts, laminated airscrew, dark steel

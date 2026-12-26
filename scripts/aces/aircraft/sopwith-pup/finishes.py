@@ -5,8 +5,8 @@ gave the Le Rhône, the cowling's inside, the wires and the gun one flat colour 
 panels on the fuselage's fabric skin, pale and streaked, and the struts, tyres and wheel covers on the fittings',
 orange under black speckle.
 
-- the cowling and the nose's sheet panels: cowl, spun aluminium of this aircraft's own, plain and dark, with no
-  relief, wrapped about the engine's axis;
+- the cowling and the nose's sheet panels: cowl, spun aluminium of this aircraft's own, dark, pitted and scuffed,
+  wrapped about the engine's axis;
 - the Le Rhône: its cylinders and their fins, the rockers and the airscrew's plates on the shared gun steel, its
   crankcase, back plate and plugs on the shared casting, its induction pipes on the shared copper;
 - the wires on the shared gun steel, the strut sockets, horns, hub caps and axle on the shared casting;
@@ -32,6 +32,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 SCRIPTS = os.path.dirname(os.path.dirname(HERE))
 sys.path.insert(0, SCRIPTS)
 from acmaps import noise, write_material
+import acrelief
 from materials import emptied
 
 _spec = importlib.util.spec_from_file_location('acpainters', os.path.join(SCRIPTS, 'acpainters.py'))
@@ -70,14 +71,16 @@ FLAT = ('iron', 'alloy', 'brass', 'gun')
 # ---- the pictures
 
 def cowl():
-    """Spun aluminium, a tile half a metre square: plain, far darker than it looks in the sun, its brushing about
-    the nose (along v), broad clouding, and no relief at all: a slope from face to face shows as flecks."""
+    """Spun aluminium, a tile half a metre square: far darker than it looks in the sun, its brushing about the nose
+    (along v) and broad clouding, pitted, scratched and scuffed (Jay, 25 December: as the Camel's and the Snipe's)."""
     size = 512
     brushed, broad = noise((size, size), (30, 1.2), 1916), noise((size, size), 80, 1917)
-    colour = np.array((80.0, 82.0, 84.0)) * (1 + 0.012 * brushed + 0.05 * broad)[..., None]
-    shine = 118 * (1 + 0.03 * brushed + 0.06 * broad)
-    write_material(FOLDER, M, 'cowl', colour, np.zeros((size, size)), np.dstack((shine, shine, shine * 1.02)),
-                   188 + 4 * broad, FINISH['cowl'])
+    height, grime, mark = acrelief.worn((size, size), size / SHEET, 1918)
+    worn = 1 - 0.2 * grime + 0.07 * mark
+    colour = np.array((80.0, 82.0, 84.0)) * ((1 + 0.012 * brushed + 0.05 * broad) * worn)[..., None]
+    shine = 118 * (1 + 0.03 * brushed + 0.06 * broad) * worn
+    write_material(FOLDER, M, 'cowl', colour, height, np.dstack((shine, shine, shine * 1.02)),
+                   188 + 4 * broad - 50 * grime, FINISH['cowl'])
 
 
 def disc():

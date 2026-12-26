@@ -21,6 +21,7 @@ import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 from acmaps import noise, write_material
+import acsaved
 
 MODELS = os.path.join(HERE, '..', '..', 'target', 'aces', 'models')
 OUT = os.path.join(MODELS, 'materials')
@@ -97,6 +98,7 @@ def write():
     wall = np.clip((r - 0.55) / 0.35, 0, 1)
     computed('radiator', np.array((7.0, 6.0, 5.0)) + wall[..., None] * np.array((50.0, 36.0, 22.0)), 1.2 * wall,
              8 + 30 * wall, 200)
+    acsaved.keep('materials')       # the finishes Jay saved
 
 
 def emptied(lines, i):

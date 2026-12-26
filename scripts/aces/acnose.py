@@ -14,6 +14,9 @@ import glob, json, os, sys
 import numpy as np
 from PIL import Image
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from acleather import MARK
+
 ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
 
 # An aircraft whose metal is where the source paints it: its fuselage's skin, how far ahead of its middle the metal
@@ -110,11 +113,14 @@ def main(aircraft):
         if not moved:
             continue
         kept = [l for k, l in enumerate(lines) if k not in moved]
-        kept = [l for i, l in enumerate(kept)                        # no group is left empty
-                if not l.startswith('usemtl ') or (i + 1 < len(kept) and kept[i + 1].startswith('f '))]
+        # no group is left empty: one with a line between its name and its faces is not
+        at = [i for i, l in enumerate(kept) if l.startswith('usemtl ')] + [len(kept)]
+        empty = {i for i, after in zip(at, at[1:]) if not any(l.startswith('f ') for l in kept[i:after])}
+        kept = [l for i, l in enumerate(kept) if i not in empty]
         while kept and not kept[-1]:
             kept.pop()
-        kept += ['usemtl ' + nose] + [lines[k] for k in sorted(moved)]
+        end = kept.index(MARK) if MARK in kept else len(kept)    # what follows acleather.py's mark is its own
+        kept[end:end] = ['usemtl ' + nose] + [lines[k] for k in sorted(moved)]
         open(path, 'w').write('\n'.join(kept) + '\n')
         x = np.array([p[:, 0].mean() for k, p, _ in faces if k in moved])
         print('%s: %d faces of %d to %s, x %.2f to %.2f' % (os.path.basename(path), len(moved), len(faces), nose,
