@@ -90,6 +90,8 @@ bsp: all
 #   _HOUSES     where a town of blocks is built house by house, as a list that the client game draws: what londonfu
 #               needs besides. Its blocks are --hidden, solid but not drawn, and londonfu writes the list to
 #               charts/<map>/terraces.dat, and its designs' models and textures under --models
+#   _SURVEY     the survey's classes that the london preset paints its greens, railways and main roads by, as well as
+#               the yards and pavements of the _HOUSES' list
 #   _TERRACES  where a map's painted city is built up in terraces, which take the place of its buildings: what
 #               terracefu needs besides. Its streets have pavements, its open ground is painted as gardens, and it grows
 #               no grass; with --cobbles its streets are cobbled and with --walls its back yards are walled, both as models
@@ -317,7 +319,11 @@ london_HALF = 9000
 london_Z = -20 180
 london_XCF = --heightmap-pixels 4096
 london_FRONT = --pixels 4096
-london_GROUND = --cell 120
+london_GROUND = --cell 120 --preset london
+london_PIXELS = 8192
+# the survey's main roads, railways and open greens, which scripts/aces/london_survey.py draws from the data that
+# target/aces/docs/maps-london.txt credits
+london_SURVEY = london-survey.png
 london_TERRAIN = --cell 281 --tolerance 12 --finest 70 --shore 46 --shore-width 6 --base -64 --sky-box 6000 \
 	--water-margin 1 --water-river-depth 3
 # its river is paler than the other maps', to catch the moon, which the raiders steered by
@@ -416,12 +422,14 @@ $(GAME)/charts/$(1)/teams.dat: $(IMAGES_DIR)/$(1)-front.png $(GAME)/scenarios/$(
 
 $(SEASONS:%=$(GAME)/textures/$(1)/ground-%.jpg): $(GAME)/textures/$(1)/ground-%.jpg: $(IMAGES_DIR)/$(1)-heightmap.png \
 		$(IMAGES_DIR)/$(1)-terrain.png $(IMAGES_DIR)/$(1)-city.png $(IMAGES_DIR)/$(1)-front.png $(GROUND_DEPENDS) \
-		$(if $($(1)_TOWN),$(IMAGES_DIR)/$(1)-town.png) $(if $($(1)_SETTLED),$(MAPS_DIR)/$(1).map)
+		$(if $($(1)_TOWN),$(IMAGES_DIR)/$(1)-town.png) $(if $($(1)_SETTLED),$(MAPS_DIR)/$(1).map) \
+		$(if $($(1)_SURVEY),$($(1)_SURVEY) $(MAPS_DIR)/$(1).map $(TOOLS)/terrainfu/london.py)
 	@mkdir -p $$(@D)
 	$$(TERRAINFU) ground $$< $$@ --size $$($(1)_SIZE) $$($(1)_SIZE) --z-range $$($(1)_Z) $$($(1)_GROUND) --season $$* \
 	--terrain $(IMAGES_DIR)/$(1)-terrain.png --front $(IMAGES_DIR)/$(1)-front.png --city $(IMAGES_DIR)/$(1)-city.png \
 	--pixels $$(or $$($(1)_PIXELS),$$(GROUND_PIXELS)) --relief-pixels $$(GROUND_PIXELS) \
 	--normalmap $$(@:.jpg=_norm.jpg) --specularmap $$(@:.jpg=_spec.jpg) $(if $($(1)_TERRACES),--gardens $(if $($(1)_TOWN),$(IMAGES_DIR)/$(1)-town.png)) \
+	$(if $($(1)_SURVEY),--survey $($(1)_SURVEY) --houses $(GAME)/charts/$(1)/terraces.dat) \
 	$(if $($(1)_SETTLED),--map $(MAPS_DIR)/$(1).map --buildings $(BUILDINGS) \
 	--keep-off $(GAME)/scenarios/$(1)/_aerodromes.ent $(GAME)/scenarios/$(1)/_guns.ent)
 
