@@ -47,8 +47,8 @@
     { "model": "propeller", "hub": [3.2196, 0, 0.2106], "spin": -1, "radius": 1.433 }
   ],
   "guns": [
-    { "gun": "vickers", "muzzle": [2.557, 0.08, 0.779] },
-    { "gun": "vickers", "muzzle": [2.557, -0.08, 0.779] },
+    { "gun": "vickers", "muzzle": [2.76, 0.08, 0.775] },
+    { "gun": "vickers", "muzzle": [2.76, -0.08, 0.775] },
     { "gun": "lewis", "muzzle": [2.608, 0.19, 1.383], "trigger": 2, "direction": [0.819, 0, 0.574] },
     { "gun": "lewis", "muzzle": [2.608, -0.19, 1.383], "trigger": 2, "direction": [0.819, 0, 0.574] }
   ],

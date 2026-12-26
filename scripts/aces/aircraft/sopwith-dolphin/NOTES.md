@@ -41,3 +41,5 @@
   (`~/Coding/aces-sources/sopwith-dolphin/`), read by mgg8.py. Photographs, looked at only:
   `~/Coding/aces-sources/photos/sopwith-dolphin/` (13 JPEGs, sources.md). Pictures:
   `~/Coding/aces-sources/pictures/sopwith-dolphin-{08c40344,d29de125,d408aca5,0dd53dab}/`.
+- **Guns (Jay, 25 December: the old ones were bad):** its two Vickers are the Nieuport 28's (muzzles to 2.76) and the two Lewis the S.E.5a's, at the same muzzles and tilt. `acborrow.py` does it, in convert.sh; the donor's
+  materials are worn as they are, so a change to their textures shows here too.
