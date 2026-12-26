@@ -97,8 +97,39 @@ def aimed(name, kind):
     return out
 
 
+# whose gun each is, and what it draws, for the credits of the aircraft that takes it
+CREDITS = {
+    'vickers': ('Models/vickersMG-ver6.ac', "the Sopwith Camel's", "of its Sopwith Camel (models-sopwith-camel.txt)",
+                "the Camel's textures, and the S.E.5a's copy of its brass,"),
+    'lewis': ('Models/Effects/Weapons/3D/gun.ac', "the S.E.5a's", 'of its RAF-S-E-5 (models-raf-se5a.txt)',
+              "the S.E.5a's textures"),
+}
+
+
+def credit(name, kind):
+    """Says in an aircraft's credits whose guns of a kind it wears, if they do not say: a conversion writes them anew."""
+    path = os.path.join(MODELS, '..', 'docs', 'models-%s.txt' % name)
+    model, whose, of, draws = CREDITS[kind]
+    donor = GUNS[kind]['donor']
+    with open(path) as f:
+        text = f.read()
+    if model in text:
+        return
+    one = len(aimed(name, kind)) == 1
+    what = {'vickers': ('The Vickers', 'The two Vickers'), 'lewis': ('The Lewis gun', 'The two Lewis guns')}[kind]
+    said = ('%s %s not this model\'s own: %s %s, FlightGear\'s %s\n'
+            '%s, set at this aircraft\'s %s by scripts/aces/acborrow.py. %s\n'
+            '%s and %s under its licence, models-%s.license.txt.\n') % (
+        what[not one], 'is' if one else 'are', 'it is' if one else 'they are', whose, model, of,
+        'muzzle' if one else 'muzzles', 'It draws' if one else 'They draw', draws, 'is' if one else 'are', donor)
+    with open(path, 'w') as f:
+        f.write(text.rstrip('\n') + '\n\n' + said)
+    print('%s: the %s credited' % (name, kind))
+
+
 def regun(name, kind):
     """Takes an aircraft's own guns of a kind out of its airframe, and sets the donor's at each muzzle."""
+    credit(name, kind)
     path = os.path.join(MODELS, 'aircraft', name, name + '.obj')
     gun, own = GUNS[kind], REGUNNED[name][kind]
     donor = gun['donor']

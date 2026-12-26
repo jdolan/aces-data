@@ -41,5 +41,5 @@ path, after acparts.py and acwheels.py:
     python3 $Q/scripts/aces/acbreak.py WORK sopwith-pup
 
 The Vickers is not this model's own: it is the Sopwith Camel's, FlightGear's Models/vickersMG-ver6.ac
-of its Sopwith Camel (models-sopwith-camel.txt), set at this aircraft's muzzle by scripts/aces/acborrow.py. It draws the
-Camel's textures, and the S.E.5a's copy of its brass, and is under its licence, models-sopwith-camel.license.txt.
+of its Sopwith Camel (models-sopwith-camel.txt), set at this aircraft's muzzle by scripts/aces/acborrow.py. It draws
+the Camel's textures, and the S.E.5a's copy of its brass, and is under its licence, models-sopwith-camel.license.txt.
