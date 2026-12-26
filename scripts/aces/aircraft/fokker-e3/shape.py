@@ -96,7 +96,7 @@ def tyre(path):
     gone = {k for k, _ in old}
     body = [l for k, l in enumerate(body) if k not in gone]
     body = [l for i, l in enumerate(body)
-            if not l.startswith('usemtl ') or (i + 1 < len(body) and body[i + 1].startswith('f '))]
+            if not l.startswith('usemtl ') or next((x for x in body[i + 1:] if x[:2] == 'f ' or x[:7] == 'usemtl '), '')[:2] == 'f ']
     for key, fresh in (('vn', vns), ('v', vs)):
         last = max(i for i, l in enumerate(body) if l.startswith(key + ' ')) + 1
         body[last:last] = fresh

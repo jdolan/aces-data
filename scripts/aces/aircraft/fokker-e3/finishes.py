@@ -398,7 +398,7 @@ def tubes(path):
     gone = set(moved)
     kept = [l for k, l in enumerate(body) if k not in gone]
     kept = [l for i, l in enumerate(kept)
-            if not l.startswith('usemtl ') or (i + 1 < len(kept) and kept[i + 1].startswith('f '))]
+            if not l.startswith('usemtl ') or next((x for x in kept[i + 1:] if x[:2] == 'f ' or x[:7] == 'usemtl '), '')[:2] == 'f ']
     while kept and not kept[-1]:
         kept.pop()
     open(path, 'w').write('\n'.join(kept + ['usemtl ' + M + 'tube'] + [body[k] for k in moved] + rest) + '\n')
@@ -568,7 +568,7 @@ def gun(path):
     gone = {k for k, _ in mine}
     kept = [l for k, l in enumerate(body) if k not in gone]
     kept = [l for i, l in enumerate(kept)
-            if not l.startswith('usemtl ') or (i + 1 < len(kept) and kept[i + 1].startswith('f '))]
+            if not l.startswith('usemtl ') or next((x for x in kept[i + 1:] if x[:2] == 'f ' or x[:7] == 'usemtl '), '')[:2] == 'f ']
     rewood.write_obj(path, kept, rest, count, fresh, {M + 'gunsteel': laid})
     return len(laid)
 
@@ -613,7 +613,7 @@ def move(path, at):
             gone.add(k)
     kept = [l for k, l in enumerate(body) if k not in gone]
     kept = [l for i, l in enumerate(kept)                        # no group is left empty
-            if not l.startswith('usemtl ') or (i + 1 < len(kept) and kept[i + 1].startswith('f '))]
+            if not l.startswith('usemtl ') or next((x for x in kept[i + 1:] if x[:2] == 'f ' or x[:7] == 'usemtl '), '')[:2] == 'f ']
     while kept and not kept[-1]:
         kept.pop()
     rewood.write_obj(path, kept, rest, len(vt), fresh, {to: groups[to] for to in sorted(groups)})

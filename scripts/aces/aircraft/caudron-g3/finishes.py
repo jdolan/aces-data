@@ -426,7 +426,7 @@ def main():
         # no group of the skin's is left empty; the new faces go before acleather.py's mark, which ends the model
         emptied = ['usemtl ' + m for m in (skin,) + BORROWED.get(name, ())]
         kept = [l for i, l in enumerate(kept)
-                if l not in emptied or (i + 1 < len(kept) and kept[i + 1].startswith('f '))]
+                if l not in emptied or next((x for x in kept[i + 1:] if x[:2] == 'f ' or x[:7] == 'usemtl '), '')[:2] == 'f ']
         end = next((i for i, l in enumerate(kept) if l.startswith(MARK)), len(kept))
         while end and not kept[end - 1]:
             end -= 1

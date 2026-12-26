@@ -110,8 +110,10 @@ def main(aircraft):
         if not moved:
             continue
         kept = [l for k, l in enumerate(lines) if k not in moved]
-        kept = [l for i, l in enumerate(kept)                        # no group is left empty
-                if not l.startswith('usemtl ') or (i + 1 < len(kept) and kept[i + 1].startswith('f '))]
+        # no group is left empty: one with a line between its name and its faces is not
+        at = [i for i, l in enumerate(kept) if l.startswith('usemtl ')] + [len(kept)]
+        empty = {i for i, after in zip(at, at[1:]) if not any(l.startswith('f ') for l in kept[i:after])}
+        kept = [l for i, l in enumerate(kept) if i not in empty]
         while kept and not kept[-1]:
             kept.pop()
         kept += ['usemtl ' + nose] + [lines[k] for k in sorted(moved)]
