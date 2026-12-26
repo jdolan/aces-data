@@ -130,7 +130,9 @@ verdun_NAME = Verdun
 verdun_SIZE = 12000
 verdun_HALF = 6000
 verdun_Z = 0 400
-verdun_GROUND = --cell 120
+verdun_GROUND = --cell 120 --preset verdun
+verdun_PIXELS = 8192
+verdun_SETTLED = 1
 verdun_TERRAIN = --cell 188 --tolerance 6 --finest 23 --shore 23 --shore-width 6 --base -64 --sky-box 6000 \
 	--water-margin 2 --water-river-depth 5
 verdun_BUILDINGS = --city-density 0.1
