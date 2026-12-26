@@ -52,3 +52,11 @@
   lettering. Photographs (to look at only): `~/Coding/aces-sources/photos/sopwith-triplane/` with `sources.md`.
   Pictures: `~/Coding/aces-sources/pictures/sopwith-triplane-<commit>/` (`08c40344` is before).
   Nothing of worth is left in a scratch folder: every script that made what is on main is in the repository.
+
+## 26 December
+
+- Jay: hairline cracks all over. The source leaves neighbouring vertices apart, and 280,000 wing faces with no
+  texture place, which showed the sheet's white corner through every seam. `scripts/aces/acweld.py` (last in
+  rebuild.sh) welds the wings, repaints those faces and the sheet's white margin, and gives the seam walls their
+  surface's normal. Left: one dark slit in the middle left wing and two tiny white slivers on the upper. Its cowl
+  rivets are blank fuselage faces and MUST stay white. Look in the game's viewer; the Python one hides all of it.
