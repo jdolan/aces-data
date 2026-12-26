@@ -964,6 +964,36 @@ Four completes the objective; 20 objective points ends the match."
 	"origin" "5332.8 3607.9 442"
 	"angle" "180"
 }
+// The army's airships went out at dusk that year to raid the railways behind the lines by night. One crosses as the
+// light goes: the Zeppelin L 30, of 1916, stands in for it.
+{
+	"classname" "info_flight"
+	"name" "a Zeppelin"
+	"aerodrome" "Air start near Dompierre"
+	"aircraft" "zeppelin-l30"
+	"count" "1"
+	"delay" "10"
+	"respawn" "900"
+	"target" "zeppelin_0"
+	"passing" "1"
+}
+{
+	"classname" "info_waypoint"
+	"targetname" "zeppelin_0"
+	"origin" "7600 2400 1750"
+	"target" "zeppelin_1"
+}
+{
+	"classname" "info_waypoint"
+	"targetname" "zeppelin_1"
+	"origin" "0 1800 1750"
+	"target" "zeppelin_2"
+}
+{
+	"classname" "info_waypoint"
+	"targetname" "zeppelin_2"
+	"origin" "-7600 1200 1750"
+}
 
 // The machine guns along the front, by scripts/aces/nestline.py
 {

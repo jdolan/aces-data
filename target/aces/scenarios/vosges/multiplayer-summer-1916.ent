@@ -1022,6 +1022,41 @@ Four completes the objective; 20 objective points ends the match."
 }
 
 
+// One of the army's airships comes home late from a night's raid into France, as the day breaks: the Zeppelin L 30
+// stands in for it.
+{
+	"classname" "info_flight"
+	"name" "a Zeppelin"
+	"aerodrome" "Air start over the Rhine plain"
+	"target" "zeppelin_0"
+	"aircraft" "zeppelin-l30"
+	"count" "1"
+	"delay" "10"
+	"respawn" "900"
+	"passing" "1"
+}
+{
+	"classname" "info_waypoint"
+	"targetname" "zeppelin_0"
+	"target" "zeppelin_1"
+	"origin" "-8600 2400 2600"
+	"spawnflags" "0"
+}
+{
+	"classname" "info_waypoint"
+	"targetname" "zeppelin_1"
+	"target" "zeppelin_2"
+	"origin" "0 3000 2600"
+	"spawnflags" "0"
+}
+{
+	"classname" "info_waypoint"
+	"targetname" "zeppelin_2"
+	"origin" "8600 3400 2600"
+	"spawnflags" "0"
+}
+
+
 // Imported from the parts that the scenario editor offers: the sun, the trees and the grass. They are this scenario's own.
 
 {
