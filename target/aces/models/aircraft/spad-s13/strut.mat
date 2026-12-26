@@ -1,6 +1,6 @@
 {
 	diffusemap aircraft/spad-s13/strut
 	roughness 1.25
-	hardness 1
+	hardness 1.26
 	specularity 3.25
 }

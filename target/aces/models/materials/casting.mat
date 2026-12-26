@@ -1,6 +1,6 @@
 {
 	diffusemap materials/casting
 	roughness 1
-	hardness 1.5
+	hardness 3.01
 	specularity 2
 }

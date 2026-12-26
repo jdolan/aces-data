@@ -1,6 +1,6 @@
 {
 	diffusemap aircraft/pfalz-d3/cowl
-	roughness 1
-	hardness 1.3
-	specularity 1.5
+	roughness 3.06
+	hardness 6.57
+	specularity 3.31
 }

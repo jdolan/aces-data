@@ -1,6 +1,6 @@
 {
 	diffusemap aircraft/sopwith-triplane/cowl
-	roughness 0
-	hardness 1.5
-	specularity 2
+	roughness 1
+	hardness 4.09
+	specularity 2.34
 }

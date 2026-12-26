@@ -1,6 +1,6 @@
 {
 	diffusemap aircraft/sopwith-triplane/wings
-	roughness 1
+	roughness 1.48
 	hardness 1
 	specularity 2.25
 	normalmap aircraft/sopwith-triplane/wings_norm

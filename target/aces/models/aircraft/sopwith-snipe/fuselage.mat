@@ -1,6 +1,6 @@
 {
 	diffusemap aircraft/sopwith-snipe/fuselage
-	roughness 2
+	roughness 4.51
 	hardness 1
 	specularity 2.75
 	normalmap aircraft/sopwith-snipe/fuselage_norm

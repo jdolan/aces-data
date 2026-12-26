@@ -1,6 +1,6 @@
 {
 	diffusemap aircraft/pfalz-d3/wings
-	roughness 8
-	hardness 1
+	roughness 4.03
+	hardness 1.95
 	specularity 1.25
 }

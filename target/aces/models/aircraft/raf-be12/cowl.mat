@@ -1,6 +1,6 @@
 {
 	diffusemap aircraft/raf-be12/cowl
-	roughness 0.5
-	hardness 1.25
+	roughness 0.99
+	hardness 2.31
 	specularity 2
 }

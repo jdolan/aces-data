@@ -1,6 +1,6 @@
 {
 	diffusemap materials/radiator
 	roughness 1.25
-	hardness 1.5
-	specularity 2
+	hardness 6.73
+	specularity 0.62
 }
