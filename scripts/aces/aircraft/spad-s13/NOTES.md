@@ -36,3 +36,5 @@
   `DENTRO_plain.png`, `DENTRO_plain_ultrasharp-4x.png`. Shared `materials/` and `woods/spruce*` in the repository.
   Photographs (to look at only): `~/Coding/aces-sources/photos/spad-s13/` with `sources.md`. Pictures:
   `~/Coding/aces-sources/pictures/spad-s13-08c40344/` (before), `spad-s13-fe27a129/` (round two).
+- **Metal and canvas (Jay, 25 December):** `acnose.py` puts the fuselage sheet's cowling, panels and radiator ring on
+  `nose`, a material of their own (rebuild.sh runs it last); `fuso` is the canvas. Tune `nose.mat` and its liveries'.

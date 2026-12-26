@@ -29,8 +29,11 @@ FUSO = [
     ('exhaust', dict(rect=(890, 1505, 1462, 1765))),           # the exhaust pipes' swatch
 ]
 
+# The cowling and panels (acnose.py) take a finish of their own, `nose`: the Camel's, as Jay set it.
+NOSE = dict(roughness=3.15, hardness=4.47, specularity=2.36)
+
 SKINS = {
-    'fuso': dict(classes=FUSO),
+    'fuso': dict(classes=FUSO, also=dict(nose=NOSE)),
     'ali': dict(classes=['linen']),
     'stab': dict(classes=['linen']),
     'propeller': dict(classes=['lacquer'], positional=False),
