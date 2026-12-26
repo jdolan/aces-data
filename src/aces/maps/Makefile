@@ -130,7 +130,9 @@ verdun_NAME = Verdun
 verdun_SIZE = 12000
 verdun_HALF = 6000
 verdun_Z = 0 400
-verdun_GROUND = --cell 120
+verdun_GROUND = --cell 120 --preset verdun
+verdun_PIXELS = 8192
+verdun_SETTLED = 1
 verdun_TERRAIN = --cell 188 --tolerance 6 --finest 23 --shore 23 --shore-width 6 --base -64 --sky-box 6000 \
 	--water-margin 2 --water-river-depth 5
 verdun_BUILDINGS = --city-density 0.1
@@ -165,7 +167,9 @@ vosges_HALF = 9000
 vosges_Z = 200 1450
 vosges_XCF = --heightmap-pixels 4096
 vosges_FRONT = --pixels 4096
-vosges_GROUND = --cell 120
+vosges_GROUND = --cell 120 --preset vosges
+vosges_PIXELS = 8192
+vosges_SETTLED = 1
 vosges_TERRAIN = --cell 188 --tolerance 6 --finest 23 --shore 23 --shore-width 6 --base 136 --sky-box 7000 \
 	--water-margin 2 --water-river-depth 5
 vosges_BUILDINGS = --city-density 0.1 --village-radius 180 \
@@ -226,7 +230,9 @@ st-mihiel_HALF = 9000
 st-mihiel_Z = 150 450
 st-mihiel_XCF = --heightmap-pixels 4096
 st-mihiel_FRONT = --pixels 4096
-st-mihiel_GROUND = --cell 120
+st-mihiel_GROUND = --cell 120 --preset st-mihiel
+st-mihiel_PIXELS = 8192
+st-mihiel_SETTLED = 1
 st-mihiel_TERRAIN = --cell 188 --tolerance 6 --finest 23 --shore 23 --shore-width 6 --base 86 --sky-box 6000 \
 	--water-margin 2 --water-river-depth 5
 st-mihiel_RUINS = --village-radius 180 --village-density 0.9 --farm-density 0 --village -5733 3739 \
