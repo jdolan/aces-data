@@ -60,6 +60,7 @@ SKINS = {
 }
 
 MATERIALS = [
+    (r'nose(-[A-Za-z0-9_-]+)?', {}),            # the metal's own, which the detail recipe writes (acnose.py)
     (r'wings|fuselage|tail(-[a-z0-9]+)?', dict(hardness=2.0, specularity=1.5)),
     (r'fittings|iron|alloy|brass|gun', dict(hardness=2.0, specularity=2.0)),
     (r'dials', dict(hardness=2.5, specularity=3.0)),
