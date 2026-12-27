@@ -27,6 +27,7 @@ from tip to tip. Its colour is the honey of the propellers of the Musée de l'Ai
 that Jay sent. That machine's blades run straight through a small steel plate: the source's eye-shaped block
 about the hub (bol) is not there, so its wooden faces are dropped, and the faces that its picture paints as
 the plate go onto the shared blued steel, as C1720's dark plate is (the bright steel tile speckles on so small a part).
+That leaves nothing between the two plates: boss.py puts a round boss there, once the model is baked.
 
 The wheels (the source's roue) wore one picture of a tyre about a cover, whose edge was saw-toothed. Their
 faces are split by where they are about the axle: the tyre's rings go onto the shared rubber, the hub onto the
