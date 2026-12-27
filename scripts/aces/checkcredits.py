@@ -43,7 +43,7 @@ COVERS = {
     'models-albatros-d5': ['W. E. Stephens', 'Kurt Schwabauer'],
     'models-fokker-d7': ['crazyyaun'],
     'models-fokker-d8': ['Jonpupu', HOFMAN], 'models-fokker-dr1': [HOFMAN],
-    'models-halberstadt-d3': [], 'models-nieuport-28': ['wadimwall'],
+    'models-halberstadt-d3': ['wayokama72'], 'models-nieuport-28': ['wadimwall'],
     'models-nieuport-17': ['Paolo Matricardi', 'Dan Hopgood', 'Vivian Meazza'],
     'models-pfalz-d3': ['Timothy Rogers', 'Dan Hopgood'],
     'models-siemens-schuckert-d4': ['Gasthood'],
