@@ -1,7 +1,8 @@
 """Markings the liveries share, drawn as functions of a texel's place on the model for aclivery.py's `draw`
 step: P and N are the texels' positions and normals in the OBJ's axes (x toward the nose, y up, z toward
-the left wing). Each returns a colour and a coverage; their edges are a few millimetres soft, so that they
-stay crisp at the texture's resolution."""
+the left wing), and P['mpp'] each texel's size in metres. Each returns a colour and a coverage; their edges are
+a texel soft, so that they are neither stepped nor blurred at the texture's resolution: a shape's edge by `soft`,
+a picture's by `sample`, which averages the picture over each texel."""
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
@@ -11,6 +12,12 @@ SOFT = 0.004                                     # metres: the width of an edge'
 def cover(distance, soft=SOFT):
     """A coverage from a signed distance inside a shape (metres, positive inside)."""
     return np.clip(0.5 + distance / soft, 0, 1).astype(np.float32)
+
+
+def soft(P, least=0.0):
+    """The width of an edge's blend at each texel: the texel's own size, so that an edge is one texel soft wherever
+    it falls (SOFT where a painter gives no sizes)."""
+    return np.maximum(P['mpp'], least) if 'mpp' in P else np.float32(max(SOFT, least))
 
 
 def colours(rgb, shape):
@@ -26,10 +33,32 @@ def lettering(text, size, font, colour=(238, 236, 229, 255), pad=6):
     return im
 
 
+def spread(image, u, v):
+    """How many of the picture's pixels a texel spans, across and down it, where the picture lands: the median step
+    between neighbouring texels. A seam between two islands is a few texels among thousands, and the padding about
+    an island, which holds its nearest texel's place, steps by nothing and is left out."""
+    inside = (u > 0) & (u < 1) & (v > 0) & (v < 1)
+    if inside.sum() < 16:
+        return 1.0, 1.0
+
+    def step(a, n):
+        d = np.maximum(np.abs(np.diff(a, axis=0, prepend=a[:1])), np.abs(np.diff(a, axis=1, prepend=a[:, :1])))
+        d = d[inside & (d > 0)]
+        return float(np.median(d)) * n if d.size else 1.0
+    return step(u, image.width), step(v, image.height)
+
+
 def sample(image, u, v):
-    """The picture's RGBA at (u, v) in 0..1, bilinear, transparent outside it."""
-    a = np.asarray(image, np.float32) / 255
-    a = np.concatenate([a[..., :3] * a[..., 3:], a[..., 3:]], -1)          # premultiplied
+    """The picture's RGBA at (u, v) in 0..1, transparent outside it, averaged over each texel: the picture is first
+    reduced to two of its pixels a texel, by area, and then read bilinearly, so that a letter's edge is a texel's
+    blend of it and what it is painted on. A picture read at one point a texel, as this did, steps along every edge."""
+    fx, fy = spread(image, u, v)
+    pm = image.convert('RGBa')                                           # premultiplied
+    size = (max(1, min(image.width, int(round(2 * image.width / max(fx, 1e-6))))),
+            max(1, min(image.height, int(round(2 * image.height / max(fy, 1e-6))))))
+    if size != image.size:
+        pm = pm.resize(size, Image.BOX)
+    a = np.asarray(pm, np.float32) / 255
     h, w = a.shape[:2]
     x, y = u * w - 0.5, v * h - 0.5
     x0, y0 = np.floor(x).astype(int), np.floor(y).astype(int)

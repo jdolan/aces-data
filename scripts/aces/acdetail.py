@@ -283,7 +283,8 @@ class Geometry:
         med = float(np.median(mpp[self.used])) if self.used.any() else 0.004
         self.mpp = np.where(m > 0, m, med).astype(np.float32)
         self.median_mpp = med
-        self.P = {'x': self.pos[..., 0], 'y': self.pos[..., 1], 'z': self.pos[..., 2]}
+        self.P = {'x': self.pos[..., 0], 'y': self.pos[..., 1], 'z': self.pos[..., 2], 'mpp': self.mpp,
+                  'used': self.used}
         self.N = {'x': self.nrm[..., 0], 'y': self.nrm[..., 1], 'z': self.nrm[..., 2]}
 
     def texels(self, rule, rgb):
