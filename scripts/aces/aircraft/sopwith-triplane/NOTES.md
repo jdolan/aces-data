@@ -60,3 +60,34 @@
   rebuild.sh) welds the wings, repaints those faces and the sheet's white margin, and gives the seam walls their
   surface's normal. Left: one dark slit in the middle left wing and two tiny white slivers on the upper. Its cowl
   rivets are blank fuselage faces and MUST stay white. Look in the game's viewer; the Python one hides all of it.
+
+## 27 December: the triangles
+
+- Jay: three in view took 140 fps to 85. 1,359,546 triangles, the fleet's median 112,000. `scripts/aces/acthin.py`,
+  last in rebuild.sh, takes out what nobody sees or needs: **587,732** now. By part, before and after:
+  aileron-left-lower 45,234 to 18,007; -left-middle 28,858 to 12,818; -left-upper 30,664 to 14,396; -right-lower
+  34,769 to 15,533; -right-middle 46,303 to 20,903; -right-upper 46,286 to 19,597; elevator-2 6,422 to 4,143;
+  elevator 1,228 to 1,088; propeller-hub 35,634 to 28,253; propeller 1,689 to 1,558; rudder 6,844 to 5,535;
+  sopwith-triplane 308,880 to 156,658; tail 46,974 to 29,884; wheels 25,466 to 15,310; wing-left 377,903 to 130,209;
+  wing-right 316,392 to 113,840.
+- **What it was:** every face had a twin behind it, wound the other way, that no view shows; a third were exact
+  repeats. The look does not change: eight views in the game's viewer, before and after, differ in a few hundred
+  pixels of 8 million, by the pilot's breathing.
+- **The bake comes before the thinning.** A face and its twin share their `v` lines, whose normals cancel, so the bake
+  leaves them in full light. Baked after thinning, the cockpit came out at half its light (the dash 1.00 to 0.48).
+  acthin.py carries each vertex's grey, and acocclusion.py leaves a thinned OBJ alone.
+- **The hairlines** were sky along the aileron hinges, through the under-wing roundels: the wing's skin stops where
+  the aileron's begins, 3 to 5 mm short on the left upper and right lower, and neither is closed behind the edge.
+  Each open skin edge along a hinge now runs on 20 mm beneath the aileron's skin (`lips()`), which covers the slot
+  with the aileron turned too. As the model was made, and left: the slot at each aileron's inboard end, the 12 to
+  20 mm at the elevator hinge, a slit behind the rudder post, the hand hole in the rear fuselage.
+- **A thinned model is the end of the line.** rebuild.sh stops at one: run over it, acweld.py reshaded 60,000 faces
+  and the painters changed 31 textures. To build again: `git checkout 9dc0b678 --
+  target/aces/models/aircraft/sopwith-triplane/*.obj` (aces-data main before the thinning), then rebuild.sh, which
+  takes about 25 minutes, 12 of them the thinning (it draws on the GPU, behind a hidden window).
+- **Tried, and no good:** covering the 975 gaps in the wing skin (inner faces in the same paint back them; nothing
+  showed); a lip only where the edges lie within 1.5 mm (the gaps that show are wider); baking after the thinning.
+- **Still to come (Jay, 27 December):** a ceiling of 250,000 triangles an aircraft. 356,000 of these are wing fabric,
+  half of them under 10 mm2. Next is Blender's decimate, run headless, by material, the wings first.
+- **Not measured yet:** the frame time. A window on this display is shown no faster than 120 Hz, so every play read
+  8.33 ms; it wants `r_framebufferScale 2`, and a slot in which Jay allows game windows.

@@ -16,7 +16,8 @@ Any other OBJ is baked alone. --all leaves out the card trees and the grass (map
 has vertices at its corners alone, out in the open, so there is nothing to shade.
 
 Bake what ships, and last: whatever writes an OBJ again (a conversion, acparts.py, acwheels.py, acweapon.py...)
-drops its greys. A model baked again is baked afresh.
+drops its greys. A model baked again is baked afresh, but one that acthin.py has thinned, which is left as it is:
+it was baked with the faces that nobody sees in place, and acthin.py carried its greys (see there).
 
 Needs numpy and Pillow, and quetoo beside this checkout, or at $QUETOO, for src/tools/aofu.py. --all bakes five
 at a time, niced.
@@ -37,13 +38,21 @@ os.environ.setdefault('VECLIB_MAXIMUM_THREADS', '1')
 
 import acjson  # noqa: E402
 import aofu  # noqa: E402
+from acthin import THINNED  # noqa: E402
 
 AT_ONCE = 5
 
 
 def bake(models, others=()):
-    """Bakes the models, which cast on each other, as the others do on them, and writes them."""
-    for model, light in zip(models, aofu.bake(models, others)):
+    """Bakes the models, which cast on each other, as the others do on them, and writes them. One that is thinned
+    casts, and is left as it is."""
+    fresh = [m for m in models if THINNED not in m.lines]
+    for model in models:
+        if model not in fresh:
+            print('%s: thinned, and left as it was baked' % os.path.relpath(model.path, DATA), flush=True)
+    if not fresh:
+        return
+    for model, light in zip(fresh, aofu.bake(fresh, [*(m for m in models if m not in fresh), *others])):
         model.write(model.path, light)
         print('%s: %d vertexes, %.0f%% lit' % (os.path.relpath(model.path, DATA), len(light), 100 * light.mean()),
               flush=True)
