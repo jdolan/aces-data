@@ -1,6 +1,8 @@
 {
 	diffusemap aircraft/caudron-g3/cover
-	roughness 0.5
+	roughness 2.25
 	hardness 1
-	specularity 1.25
+	specularity 3.25
+	normalmap aircraft/caudron-g3/cover_norm
+	specularmap aircraft/caudron-g3/cover_spec
 }
