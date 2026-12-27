@@ -2,7 +2,7 @@
 	diffusemap st-mihiel/ground
 	variant summer
 	hardness 1
-	roughness 8
+	roughness 5.33
 	parallax 0
 	footsteps grass
 	{
