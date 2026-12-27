@@ -18,6 +18,7 @@
   "mass": 975,
   "emptyMass": 578,
   "crew": 2,
+  "heavyFighter": true,
   "bullets": 500,
   "bombLoads": [
     { "bomb": "20lb", "count": 4 }
