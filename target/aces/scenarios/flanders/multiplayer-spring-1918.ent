@@ -40,7 +40,7 @@ The first team to 40 objective points wins. Kills count toward your score, not t
 	"cloud_base" "1700"
 	"cloud_top" "2400"
 	"cloud_seed" "18"
-	"aces" "Mannock Kindley Bishop Udet Lothar Jacobs"
+	"aces" "Mannock Kindley Bishop Carter Udet Lothar Jacobs"
 	"airmen" "airmen-britain airmen-france airmen-germany"
 	"min_clients" "16"
 }

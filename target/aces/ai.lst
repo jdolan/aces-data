@@ -163,7 +163,7 @@
 {
 	name Bishop
 	skin pilot/default
-	aircraft "raf-se5a/default nieuport-17/rfc"
+	aircraft "raf-se5a/a8898 nieuport-17/rfc"
 	team "Entente"
 	guid b95713e7-7411-450c-921c-4a581324255a
 	helmet b08d57
@@ -202,7 +202,7 @@
 {
 	name Locatelli
 	skin pilot/default
-	aircraft ansaldo-sva5/default
+	aircraft ansaldo-sva5/serenissima
 	team "Entente"
 	guid f58f4818-1287-43ba-a9b2-1f98ec58fd99
 	helmet 5a3a24
@@ -332,7 +332,7 @@
 {
 	name Mannock
 	skin pilot/default
-	aircraft "raf-se5a/default nieuport-17/rfc"
+	aircraft "raf-se5a/default nieuport-17/rfc2"
 	team "Entente"
 	guid b00d84b2-bb77-46b6-bae5-ee971adb4677
 	helmet 2f5a34
@@ -371,7 +371,7 @@
 {
 	name Carter
 	skin pilot/default
-	aircraft "sopwith-dolphin/default spad-s13/default spad-s7/default"
+	aircraft "sopwith-dolphin/no19 spad-s13/default spad-s7/default"
 	team "Entente"
 	guid d7bc87f3-f05d-4572-aa01-26c17281c767
 	helmet 4a3a28
@@ -488,7 +488,7 @@
 {
 	name Boelcke
 	skin pilot/default
-	aircraft "albatros-d3/default albatros-d1/default halberstadt-d3/default fokker-e3/default"
+	aircraft "albatros-d3/default albatros-d1/jasta7 halberstadt-d3/default fokker-e3/default"
 	team "Central Powers"
 	guid b244e0c9-7289-4bad-8ddf-83b30bcbe3ef
 	helmet 5a3a24
@@ -540,7 +540,7 @@
 {
 	name Althaus
 	skin pilot/default
-	aircraft "albatros-d5/default albatros-d3/default halberstadt-d3/default fokker-e3/default"
+	aircraft "albatros-d5/default albatros-d3/default halberstadt-d3/althaus fokker-e3/default"
 	team "Central Powers"
 	guid 4623e567-3c58-4ca1-a074-fd32bda7ae4c
 	helmet 3b2618
@@ -735,7 +735,7 @@
 {
 	name Wolff
 	skin pilot/default
-	aircraft "fokker-dr1/default albatros-d5/default albatros-d3/default halberstadt-d3/default"
+	aircraft "fokker-dr1/default albatros-d5/default albatros-d3/krefft halberstadt-d3/default"
 	team "Central Powers"
 	guid 7651342a-cd44-4027-b8d5-2715a2b89b3a
 	helmet 2f6b68
@@ -787,7 +787,7 @@
 {
 	name Berthold
 	skin pilot/default
-	aircraft "fokker-d7/default albatros-d5/default albatros-d3/default halberstadt-d3/default"
+	aircraft "fokker-d7/default pfalz-d3/berthold albatros-d5/default albatros-d3/default albatros-d1/jasta4 halberstadt-d3/default"
 	team "Central Powers"
 	guid 0649d217-e7e7-49f3-b979-d1ec788a30c8
 	helmet b02a22
