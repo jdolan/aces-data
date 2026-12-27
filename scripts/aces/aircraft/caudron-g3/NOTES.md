@@ -37,6 +37,13 @@ of 0.5, 1 and 2 mm: 81,500 each, the G.3 145,944. At 2 mm the cooling fins waver
 screen. rebuild.sh ends with both. To pick another strength, bring the hubs back from 0c9ad1e8, change `WITHIN` in
 acdecimate.py and run the two again. Seen in offline renders only.
 
+**The boss** (27 Dec). Jay saw through both Caudrons' hubs: finishes.py had dropped the wood of the source's block
+about the hub, so each plate was a sheet seen from outside alone, the blades ended in open shanks 95 mm from the
+shaft, and nothing lay between. `boss.py` puts a closed wooden drum there, in the hub's OBJ: 214 mm across, which
+takes the shanks' ends and stands 5 mm proud of the 204 mm plates, each end 1 mm inside its plate's plane, in the
+blades' laminate. rebuild.sh runs it after the bake and before the two engine steps; the three hubs were made again
+so (bring them back from 0c9ad1e8 first, as above): 81,731 the G.3's, 81,866 and 81,864 the G.4's.
+
 **Left to do** (last pass, 25 Dec, fixed: the spokes are dull dark steel with a rim band, the rudders' stucco is gone, the nose's
 normals are smoothed with the cowl's):
 1. A little faceting remains at the top of the G.3's nose by the windscreen (view 05): the `fuselage` triangles there stay
@@ -52,7 +59,7 @@ from the nearest texel any way (smears across the stripes: fill along the stripe
 (it wore another aircraft's material: BORROWED in finishes.py); seeding only the shipped texture.jpg for 4096.
 
 **Decisions that must survive:** Jay: honey laminated propellers straight through a small dark steel plate, no eye-shaped
-block (his photograph of C1720). Photographs: bare spoked wheels (all four machines); no "Avions Caudron" script;
+block (his photograph of C1720). The hub is not seen through: a round boss fills it (Jay, 27 Dec). Photographs: bare spoked wheels (all four machines); no "Avions Caudron" script;
 G.3 cowl metal (Hendon 3066), G.4 cowls cream (C1720), kept by the Orchestrator; linen cream by cream.py's
 (1.04, 1.0, 0.84); fins and rudders ribs at 0.33 (Hendon); RIB_LIMIT 30; PATCHES 0; GRIME 0.5, oil 0.5; G.3 eye 0.86 0 0.86.
 
