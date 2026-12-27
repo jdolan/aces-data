@@ -150,6 +150,11 @@
    "roughness": 1.25,
    "specularity": 2.36
   },
+  "camel_nose-mcewen": {
+   "hardness": 4.47,
+   "roughness": 1.25,
+   "specularity": 2.36
+  },
   "camel_plan": {
    "hardness": 2.0,
    "roughness": 1.25,
@@ -171,6 +176,11 @@
    "specularity": 1.5
   },
   "camel_side-brown": {
+   "hardness": 2.0,
+   "roughness": 1.25,
+   "specularity": 1.5
+  },
+  "camel_side-mcewen": {
    "hardness": 2.0,
    "roughness": 1.25,
    "specularity": 1.5

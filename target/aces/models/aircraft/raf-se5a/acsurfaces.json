@@ -115,12 +115,22 @@
    "roughness": 2.75,
    "specularity": 2.18
   },
+  "texture-a8898": {
+   "hardness": 1.56,
+   "roughness": 2.75,
+   "specularity": 2.18
+  },
   "texture-mccudden": {
    "hardness": 1.56,
    "roughness": 2.75,
    "specularity": 2.18
   },
   "texture_cowl": {
+   "hardness": 1.5,
+   "roughness": 2.0,
+   "specularity": 2.25
+  },
+  "texture_cowl-a8898": {
    "hardness": 1.5,
    "roughness": 2.0,
    "specularity": 2.25

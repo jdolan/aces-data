@@ -23,7 +23,7 @@ counts as the face's own, and carried outward: spine.py, in rebuild.sh after acb
 
 **Left to do, worst first:**
 1. Exhaust front is a flat cap; wheel covers are flat discs with a dot hub: geometry.
-2. One livery only (McCudden). Texel density 162 a metre: the skin was not laid out again.
+2. Two liveries (McCudden, A8898). Texel density 162 a metre: the skin was not laid out again.
 3. The mottle under the wings is faint now; ribs and spars show as soft shadows. Fine.
 4. Never run: the proving rebuild (same bytes twice), the audit since round one, the blind look (Jay dropped it).
 5. Dope colour is ONE value: `PC10` in surfaces/raf-se5a.py (parts.py reads it). Jay may want it lighter: change PC10
@@ -58,3 +58,15 @@ counts as the face's own, and carried outward: spine.py, in rebuild.sh after acb
 - `~/Coding/aces-sources/se5a/dl/x/RAF-S-E-5/Models/` (the source model and skins; SOURCE in surfaces/raf-se5a.py,
   ACES_SOURCES in aircraft/raf-se5a/jobs.py).
 - `~/Coding/aces-sources/photos/raf-se5a/` and its sources.md: to look at only. Pictures: `~/Coding/aces-sources/pictures/raf-se5a-*`.
+
+**Liveries from profile plates (Jay, 26 December 2026).** `a8898` is S.E.5 A8898 of No. 60 Squadron, 1917, painted
+after P. Endsleigh Castle's profile, looked at and not copied; one profile is its only source, so it is the scheme as
+drawn: the nose red back to x 1.06 above the exhaust and the whole engine bay red; the roundel moved aft to x -0.80
+with a white ring; a red band with white edges slanting ahead of the tailplane; the fin white above its base with a
+green fern; A8898 in white, 0.155 m, on the fin's base.
+- The default's roundel is painted out first (`ROUNDEL_OUT`), and `UNDER` lays the wear from a fuselage without it: a
+  faint ring showed through otherwise. The default and mccudden keep their roundels, which are paint, unchanged.
+- Not drawn: the red wheel covers (they wear `dope`, which the wings' edges wear too) and the thin white outline of
+  the engine bay's panels.
+- A rebuild writes wood1.jpg, its maps and brushed_brass2.jpg again, different each time and no better: take them back
+  with `git checkout` before a commit.

@@ -212,22 +212,36 @@ class Painter:
             self.skin = None
             f = faces[material]
         pos, nrm, mpp, count, index, _ = am.rasterize(f, w, h)
-        self.P = {'x': pos[..., 0], 'y': pos[..., 1], 'z': pos[..., 2]}
+        med = float(np.median(mpp[count > 0])) if (count > 0).any() else 0.004
+        self.P = {'x': pos[..., 0], 'y': pos[..., 1], 'z': pos[..., 2],
+                  'mpp': np.where(mpp > 0, mpp, med).astype(np.float32),      # each texel's size, in metres
+                  'used': count > 0}                                          # and whether a face covers it
         self.N = {'x': nrm[..., 0], 'y': nrm[..., 1], 'z': nrm[..., 2]}
         self.used = count > 0
+
+    def parts(self, pattern):
+        """The texels of the parts whose path matches, and with them the used texels about them that no part has,
+        each with its nearest part: the slivers at an island's edge that the source's faces do not reach. Left in
+        the paint of before, they show as a dotted line where two islands meet, along a spine. (The padding
+        beyond the used texels is `bleed`'s.)"""
+        if self.skin is None:
+            fail('a step names parts of a skin that no surfaces recipe has')
+        m = self.skin.objects(pattern)
+        if getattr(self, 'loose', None) is None:
+            every = self.skin.objects('')
+            d, (iy, ix) = ndimage.distance_transform_edt(~every, return_indices=True)
+            self.loose = (self.used & ~every & (d <= 12), iy, ix)
+        loose, iy, ix = self.loose
+        return m | (loose & m[iy, ix])
 
     def texels(self, step, rgb=None):
         m = np.ones((self.h, self.w), bool)
         if step.get('select'):
             m &= np.asarray(step['select'](rgb), bool)
         if step.get('parts'):
-            if self.skin is None:
-                fail('a step names parts of a skin that no surfaces recipe has')
-            m &= self.skin.objects(step['parts'])
+            m &= self.parts(step['parts'])
         if step.get('not_parts'):
-            if self.skin is None:
-                fail('a step names parts of a skin that no surfaces recipe has')
-            m &= ~self.skin.objects(step['not_parts'])
+            m &= ~self.parts(step['not_parts'])
         if step.get('where'):
             m &= self.used & np.asarray(step['where'](self.P, self.N), bool)
         if step.get('texels'):
@@ -293,18 +307,43 @@ class Painter:
                         out[box][inside] = cols[k]
             elif kind == 'erase':
                 # What lies about the texels, carried in from the nearest of them and softened, as a
-                # marking painted out with the paint around it.
-                _, (iy, ix) = ndimage.distance_transform_edt(m, return_indices=True)
-                fill = out[iy, ix]
-                soft = np.stack([ndimage.uniform_filter(fill[..., c], step.get('soften', 9)) for c in range(3)], -1)
-                out[m] = soft[m]
+                # marking painted out with the paint around it. `avoid` (texels) is what is not carried in:
+                # another marking that lies beside this one, as a roundel whose white would run into the patch.
+                beside = m
+                if step.get('avoid'):
+                    Y, X = np.mgrid[0:self.h, 0:self.w]
+                    beside = m | np.asarray(step['avoid'](X, Y), bool)
+                _, (iy, ix) = ndimage.distance_transform_edt(beside, return_indices=True)
+                about = out
                 if step.get('grain'):
-                    # the grain of the paint about it, laid back on what was smoothed
-                    ring = ndimage.binary_dilation(m, iterations=24) & ~ndimage.binary_dilation(m, iterations=4)
-                    fine = np.stack([out[..., c] - ndimage.uniform_filter(out[..., c], 5) for c in range(3)], -1)
-                    sigma = fine[ring].std(0)
+                    # the paint about it without its grain, which is laid back on below: carried in with its
+                    # grain, each texel of the edge draws a streak of its own light or dark across the marking
+                    about = np.stack([ndimage.uniform_filter(out[..., c], 5) for c in range(3)], -1)
+                fill = about[iy, ix]
+                soft = np.stack([ndimage.uniform_filter(fill[..., c], step.get('soften', 9)) for c in range(3)], -1)
+                if step.get('grain'):
+                    # The grain of the paint about it, laid back on what was smoothed: each texel takes the
+                    # fine light and dark of the texel as far beyond the marking's edge as it lies within it,
+                    # so that the weave runs on through, mirrored in the edge. Where that texel is no paint
+                    # to copy (another marking, or at the edge of the skin's faces), noise of the grain's strength, the
+                    # same in each channel: noise of each channel's own shows as coloured specks.
+                    fine = luminance(out) - luminance(about)
+                    wide = ndimage.binary_dilation(m, iterations=3)
+                    ring = ndimage.binary_dilation(m, iterations=24) & ~wide & self.used
+                    Y, X = np.mgrid[0:self.h, 0:self.w]
+                    my, mx = np.clip(2 * iy - Y, 0, self.h - 1), np.clip(2 * ix - X, 0, self.w - 1)
+                    # one texel further than the mirror's, so that the edge's own texel is not laid twice
+                    my = np.clip(my + np.sign(iy - Y), 0, self.h - 1)
+                    mx = np.clip(mx + np.sign(ix - X), 0, self.w - 1)
+                    # not from an island's edge, whose light and dark is the sheet's ground beside it, nor from
+                    # the edge of another marking (a roundel beside a letter): what is far stronger than the grain
+                    grain = 1.4826 * float(np.median(np.abs(fine[ring] - np.median(fine[ring])))) if ring.any() else 0.0
+                    mirrored = ndimage.binary_erosion(self.used, iterations=4)[my, mx] & ~wide[my, mx] & ~beside[my, mx]
+                    mirrored &= ~ndimage.binary_dilation(np.abs(fine) > 4 * grain, iterations=2)[my, mx]
                     rng = np.random.default_rng(1)
-                    out[m] = np.clip(out[m] + rng.normal(0, 1, (int(m.sum()), 3)) * sigma, 0, 1)
+                    noise = rng.normal(0, 1, m.shape).astype(np.float32) * grain
+                    soft = np.clip(soft + np.where(mirrored, fine[my, mx], noise)[..., None], 0, 1)
+                out[m] = soft[m]
             elif kind == 'disc':
                 # Concentric discs of `colours` (outer to inner, in rings of equal width) about `at` (x, y, radius) in texels,
                 # drawn crisp, for a disc in a skin's own layout (a wheel cover's).
