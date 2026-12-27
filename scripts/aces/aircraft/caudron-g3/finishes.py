@@ -63,8 +63,10 @@ PAINTED = {'caudron-g4': (176.0, 160.0, 124.0)}
 # materials of other aircraft that a Caudron's parts wore, and go whole onto the blued steel
 BORROWED = {'caudron-g4': ('aircraft/bristol-scout/lewis3', 'aircraft/albatros-c3/albatros_ciii_f')}
 # ahead of this station the nacelle's linen goes whole onto the plain linen: stretched faces alone left a patchwork.
-# It lies behind the ring of edges at 2.121, and the few corners at 2.06 that the windscreen's foot adds to it
-NOSE = {'caudron-g3': 2.05}
+# The G.3's lies behind the ring of edges at 2.121, and the few corners at 2.06 that the windscreen's foot adds to
+# it; the G.4's behind the ring at 3.11, where its crew nacelle's nose cap begins, whose skin was pale and crumpled
+# at the foot of the front hoop. Its engine nacelles are other parts of the source, and are not taken
+NOSE = {'caudron-g3': 2.05, 'caudron-g4': 3.05}
 PARTS = {'caudron-g3': ('capot', 'trous'), 'caudron-g4': ('caches', 'caches2', 'trous')}
 
 

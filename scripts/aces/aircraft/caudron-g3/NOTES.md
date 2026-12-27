@@ -22,12 +22,12 @@ NOSE by their middles, which took one triangle of each quad of the ring at x 2.1
 cream.py's cream beside a skin that acdetail had weathered darker. Now a face is ahead of NOSE (2.05) whose rearmost
 corner is, so the join runs along the ring's rear edge, and cover.py cuts the plain linen from the built skin beside
 it: a tile of half a metre with the skin's weave, normal map, specular map and finish, levelled to the skin's middle
-colour there. A plain colour alone still read as another cloth. On the G.4 the plain linen is the stretched faces
-alone, scattered along the nacelle, in one tile for them all: its nose's skin is paler than the middle one, so a face
-there may still read a shade off. The pale, crumpled facets at the foot of the G.4's front hoop are not plain linen:
-they are skin faces (about x 3.27 to 3.36, y 0.38 to 0.55) whose own texels are pale, and one of them is bent from
-its neighbours. To cure them, give the G.4 a NOSE of its own in finishes.py (about 3.15), and see first that the
-engine nacelles' linen, which reaches as far forward, is not taken with it; then rebuild. Seen in offline renders
+colour there. A plain colour alone still read as another cloth. The G.4's crew nacelle has a station of its own, 3.05,
+behind the ring at 3.11 where its nose cap begins: the cap's skin was pale and crumpled at the foot of the front
+hoop, in faces that were not stretched enough to be taken one by one. Its engine nacelles reach as far forward, but
+they are other parts of the source (`trous`, `caches2`), in the wings' OBJs, and are not taken: those OBJs come out
+of the rebuild as they were. Behind the station the G.4's plain linen is still the stretched faces alone, scattered
+along the nacelle, in one tile for them all. Seen in offline renders
 only, not in the game.
 
 **Left to do** (last pass, 25 Dec, fixed: the spokes are dull dark steel with a rim band, the rudders' stucco is gone, the nose's
