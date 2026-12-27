@@ -43,6 +43,10 @@ import acthin
 
 # How near its old surface each aircraft's materials are kept, in millimetres. '*' is every material not named
 WITHIN = {
+    # the Caudrons' rotary engine, one model in three places and three quarters of each aircraft: at 2 mm its
+    # cooling fins waver only with one cylinder filling the screen (Jay, 27 December, from 0.5, 1 and 2 mm)
+    'caudron-g3': {'engine': 2.0},
+    'caudron-g4': {'engine': 2.0},
 }
 
 COLLAPSED = '# acdecimate.py: collapsed'
