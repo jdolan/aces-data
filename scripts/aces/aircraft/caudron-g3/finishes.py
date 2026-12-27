@@ -42,8 +42,8 @@ were shaded in flat facets. The nacelle's linen where the skin is stretched more
 nose under its cowl, which wore bars of brown) goes onto the covers' plain linen, with texels of its own. The G.3's
 goes whole, every face that lies ahead of a station (NOSE): a face is ahead of it whose rearmost corner is, so that
 the plain linen ends along one ring of the nacelle's edges. By the middle of a face it ended in a saw's teeth, a
-triangle of each quad of the ring to either side. cover.py then gives the plain linen the colour of the skin
-beside it, when that is built.
+triangle of each quad of the ring to either side. cover.py then cuts the plain linen from the skin beside it, when
+that is built.
 
 Run with Python's -I; needs numpy, scipy and Pillow, and the sources (ACES_SOURCES). Run it again and nothing moves.
 """
@@ -134,7 +134,7 @@ def sheet(folder, name):
 
 def linen(folder, name, cream=(206.0, 188.0, 140.0)):
     """The plain linen's material, `cover`, which the nacelle's stretched faces go onto: doped linen in the cream
-    that cream.py gives the airframe's, until cover.py gives it the colour of the weathered skin beside it."""
+    that cream.py gives the airframe's, until cover.py cuts it from the weathered skin beside it."""
     shape = (256, 256)
     broad, cloud = noise(shape, 30, 1931), noise(shape, 8, 1932)
     colour = np.array(cream, float)[None, None] * (1 + 0.03 * broad + 0.015 * cloud)[..., None]

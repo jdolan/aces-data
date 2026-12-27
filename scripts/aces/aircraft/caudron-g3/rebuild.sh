@@ -22,7 +22,7 @@ if [ "$N" = caudron-g4 ]; then
     $PY acweapon.py $N
     $PY "$HERE/finishes.py" $N
 fi
-$PY "$HERE/cover.py" $N        # the nacelle's plain linen, in the colour of the skin that is now built beside it
+$PY "$HERE/cover.py" $N        # the nacelle's plain linen, cut from the skin that is now built beside it
 if [ "$N" = caudron-g4 ]; then
     $PY acocclusion.py $N      # the occlusion of what ships, last: the G.4 alone was baked again, with its Lewis
 fi
