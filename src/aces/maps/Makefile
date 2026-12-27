@@ -33,15 +33,18 @@ GROUND_PIXELS ?= 8192
 # ground_height.jpg: the seasons' differ from summer's in a few of their texels, by a few levels of 255, and winter's snow
 # only softens the banks of the rivers, so summer's rule writes them. The specular maps are a season's own, for wet earth
 # and snow shine differently. Parallax reads the height, an image of the same size: the relief's fine part, the relief less
-# its blur of 60 m, for the trenches and craters, not the land's swells, which would slide the ground against all that
-# stands on it. It is black at the band's low, in metres, and white at its high, and clipped beyond. The shader shifts the
-# texture down from white, so the band lies mostly below the ground, and its high is no more than 2 or 3 m above the
-# level that most of the ground has: HEIGHT_BAND is -5 2, and a map whose relief is deeper, as Verdun's, has a <map>_BAND
-# of its own, about the 1st to the 99th percentile of its relief, which terrainfu prints with the share it clips.
+# its blur of HEIGHT_DETAIL metres (sigma), for the trenches and craters, not the land's swells, which would slide the ground
+# against all that stands on it. It is black at the band's low, in metres, and white at its high, and clipped beyond. The
+# shader shifts the texture down from white, so the band lies mostly below the ground, and its high is no more than 2 or 3 m
+# above the level that most of the ground has: HEIGHT_BAND is -5 2, and a map whose relief is deeper has a <map>_BAND of its
+# own, about the 1st to the 99th percentile of its relief, which terrainfu prints with the share it clips. A map whose land
+# is mountains has the land's shape in its terrain mesh already, and a <map>_DETAIL shorter than the 60 m: the longest blur
+# at which a band of -8 3 clips 5 to 8% of the height, so that its relief is the ledges, tracks, banks and trenches.
 # terrainfu prints the parallax that shifts the ground as deep as that; the ground's material says it.
 HEIGHT_BAND ?= -5 2
+HEIGHT_DETAIL ?= 60
 SUMMER = --normalmap $(GAME)/textures/$(1)/ground_norm.jpg --height-image $(GAME)/textures/$(1)/ground_height.jpg \
-	--height-range $(or $($(1)_BAND),$(HEIGHT_BAND))
+	--height-detail $(or $($(1)_DETAIL),$(HEIGHT_DETAIL)) --height-range $(or $($(1)_BAND),$(HEIGHT_BAND))
 
 # the chart is an image of the whole terrain
 CHART_PIXELS ?= 4096
@@ -186,7 +189,8 @@ vosges_Z = 200 1450
 vosges_XCF = --heightmap-pixels 4096
 vosges_FRONT = --pixels 4096
 vosges_GROUND = --cell 120 --preset vosges
-vosges_BAND = -14 3
+vosges_BAND = -8 3
+vosges_DETAIL = 30
 vosges_SETTLED = 1
 vosges_TERRAIN = --cell 188 --tolerance 6 --finest 23 --shore 23 --shore-width 6 --base 136 --sky-box 7000 \
 	--water-margin 2 --water-river-depth 5
@@ -287,7 +291,8 @@ grappa_Z = 0 2000
 grappa_XCF = --heightmap-pixels 4096
 grappa_FRONT = --pixels 4096
 grappa_GROUND = --cell 188 --preset grappa --snowline 1150
-grappa_BAND = -30 3
+grappa_BAND = -8 3
+grappa_DETAIL = 15
 grappa_SETTLED = 1
 grappa_TERRAIN = --cell 188 --tolerance 12 --finest 31 --shore 31 --shore-width 6 --base -64 --sky-box 7000 \
 	--water-margin 2 --water-river-depth 5
