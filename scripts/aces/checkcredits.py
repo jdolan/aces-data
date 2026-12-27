@@ -41,7 +41,7 @@ COVERS = {
     'models-albatros-c3': [BOFFO, FSWWI], 'models-albatros-d1': [BOFFO], 'models-albatros-d3': [BOFFO, ARGONV, FSWWI],
     'models-bristol-scout': [BOFFO, ARGONV, '3DP'], 'models-raf-be12': [BOFFO, ARGONV, '3DP'],
     'models-albatros-d5': ['W. E. Stephens', 'Kurt Schwabauer'],
-    'models-fokker-d7': [],
+    'models-fokker-d7': ['crazyyaun'],
     'models-fokker-d8': ['Jonpupu', HOFMAN], 'models-fokker-dr1': [HOFMAN],
     'models-halberstadt-d3': [], 'models-nieuport-28': ['wadimwall'],
     'models-nieuport-17': ['Paolo Matricardi', 'Dan Hopgood', 'Vivian Meazza'],

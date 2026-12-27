@@ -1,5 +1,5 @@
-Fokker D.VII, the 3D model "Fokker D.VII biplane (game ready asset)" from CGTrader:
-https://www.cgtrader.com/3d-models/aircraft/historic/fokker-d-vii-biplane-game-ready-asset
+Fokker D.VII, the 3D model "Fokker D.VII biplane (game ready asset)" by crazyyaun, a free model on CGTrader:
+https://www.cgtrader.com/free-3d-models/aircraft/historic-aircraft/fokker-d-vii-biplane-game-ready-asset
 Its licence is not confirmed: see models-fokker-d7.license.txt.
 
 fokker-d7.obj, 134,993 triangles, is FokkerDVII_multiobject.fbx (169 nodes, 141,909 triangles, 6
