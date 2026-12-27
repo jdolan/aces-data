@@ -24,10 +24,17 @@ GAME ?= ../../../target/aces
 IMAGES_DIR ?= ../../../build/aces/images
 MAPS_DIR ?= ../../../build/aces/maps
 
-# a ground texture is a material: three layers of its size, which the engine compresses, 64 MB at 4096 and 256 at 8192
-# in graphics memory. A map may paint its ground finer, with <map>_PIXELS; its normal and specular maps stay at
-# GROUND_PIXELS, which the engine stretches
-GROUND_PIXELS ?= 4096
+# a ground texture is a material: three layers of one size, which the engine compresses, 256 MB at 8192 in graphics
+# memory. Its diffuse, normal and specular maps, and its height, are all authored at GROUND_PIXELS: the engine stretches a
+# smaller one to the diffuse's, and parallax and its self-shadow would read a blur
+GROUND_PIXELS ?= 8192
+
+# parallax reads the ground's height, an image of the same size, named for the ground's diffuse and the same for every
+# season: the seasons' heights differ from summer's by a few levels of 255, so summer's rule writes it. It is black at the
+# 0.1th percentile of the relief and white at the 99.9th, where the few texels beyond them, a river's deepest bed, would
+# otherwise take the range that the ground needs. terrainfu prints the parallax that shifts the ground as deep as its
+# normal map shows; the ground's material says it.
+HEIGHT = --height-image $(GAME)/textures/$(1)/ground_height.jpg --height-range 0.1 99.9
 
 # the chart is an image of the whole terrain
 CHART_PIXELS ?= 4096
@@ -75,7 +82,6 @@ bsp: all
 #   _XCF        what the export needs besides: --heightmap-pixels, where the heightmap is not of the default size
 #   _FRONT      what the front's mask needs besides: its --pixels, where it is not of the default size
 #   _GROUND     how the ground is painted: --cell, the span of the relief that its normal map leaves to the brushes
-#   _PIXELS     the ground texture's width and height, where it is finer than GROUND_PIXELS
 #   _SETTLED    its preset paints about the villages' buildings and behind the front, which the .map and the
 #               scenarios' airfields and guns give
 #   _TERRAIN    how the land is cut into brushes. Each cell is a quadtree, whose leaves halve until the ground is within
@@ -124,7 +130,6 @@ cappy_HALF = 8112
 cappy_Z = 0 800
 cappy_XCF = --heightmap-pixels 1024
 cappy_GROUND = --cell 184 --preset picardy
-cappy_PIXELS = 8192
 cappy_SETTLED = 1
 cappy_TERRAIN = --cell 184 --tolerance 4 --finest 23 --shore 6 --shore-width 6 --base -64 --sky-box 6000
 cappy_BUILDINGS = --village-spur 300
@@ -137,7 +142,6 @@ verdun_SIZE = 12000
 verdun_HALF = 6000
 verdun_Z = 0 400
 verdun_GROUND = --cell 120 --preset verdun
-verdun_PIXELS = 8192
 verdun_SETTLED = 1
 verdun_TERRAIN = --cell 188 --tolerance 6 --finest 23 --shore 23 --shore-width 6 --base -64 --sky-box 6000 \
 	--water-margin 2 --water-river-depth 5
@@ -154,7 +158,6 @@ argonne_Z = 100 400
 argonne_XCF = --heightmap-pixels 4096
 argonne_FRONT = --pixels 4096
 argonne_GROUND = --cell 120 --preset argonne
-argonne_PIXELS = 8192
 argonne_SETTLED = 1
 argonne_TERRAIN = --cell 188 --tolerance 6 --finest 23 --shore 23 --shore-width 6 --base 36 --sky-box 6000 \
 	--water-margin 2 --water-river-depth 5
@@ -174,7 +177,6 @@ vosges_Z = 200 1450
 vosges_XCF = --heightmap-pixels 4096
 vosges_FRONT = --pixels 4096
 vosges_GROUND = --cell 120 --preset vosges
-vosges_PIXELS = 8192
 vosges_SETTLED = 1
 vosges_TERRAIN = --cell 188 --tolerance 6 --finest 23 --shore 23 --shore-width 6 --base 136 --sky-box 7000 \
 	--water-margin 2 --water-river-depth 5
@@ -201,7 +203,6 @@ flanders_SIZE = 16224
 flanders_HALF = 8112
 flanders_Z = 0 100
 flanders_GROUND = --cell 184 --preset flanders
-flanders_PIXELS = 8192
 flanders_SETTLED = 1
 flanders_TERRAIN = --cell 184 --tolerance 4 --finest 23 --shore 12 --shore-width 6 --base -64 --sky-box 6000 \
 	--water-margin 2
@@ -237,7 +238,6 @@ st-mihiel_Z = 150 450
 st-mihiel_XCF = --heightmap-pixels 4096
 st-mihiel_FRONT = --pixels 4096
 st-mihiel_GROUND = --cell 120 --preset st-mihiel
-st-mihiel_PIXELS = 8192
 st-mihiel_SETTLED = 1
 st-mihiel_TERRAIN = --cell 188 --tolerance 6 --finest 23 --shore 23 --shore-width 6 --base 86 --sky-box 6000 \
 	--water-margin 2 --water-river-depth 5
@@ -276,7 +276,6 @@ grappa_Z = 0 2000
 grappa_XCF = --heightmap-pixels 4096
 grappa_FRONT = --pixels 4096
 grappa_GROUND = --cell 188 --preset grappa --snowline 1150
-grappa_PIXELS = 8192
 grappa_SETTLED = 1
 grappa_TERRAIN = --cell 188 --tolerance 12 --finest 31 --shore 31 --shore-width 6 --base -64 --sky-box 7000 \
 	--water-margin 2 --water-river-depth 5
@@ -320,7 +319,6 @@ london_Z = -20 180
 london_XCF = --heightmap-pixels 4096
 london_FRONT = --pixels 4096
 london_GROUND = --cell 120 --preset london
-london_PIXELS = 8192
 # the survey's main roads, railways and open greens, which scripts/aces/london_survey.py draws from the data that
 # target/aces/docs/maps-london.txt credits
 london_SURVEY = london-survey.png
@@ -382,7 +380,7 @@ $(MAPS_DIR)/$(1).map: $(IMAGES_DIR)/$(1)-heightmap.png $(IMAGES_DIR)/$(1)-terrai
 	@mkdir -p $$(@D) $(GAME)/charts/$(1)
 	set -o pipefail; \
 	$$(TERRAINFU) brushes $$< --size $$($(1)_SIZE) $$($(1)_SIZE) --z-range $$($(1)_Z) $$($(1)_TERRAIN) \
-	--texture $(1)/ground --texture-span $$(or $$($(1)_PIXELS),$$(GROUND_PIXELS)) $$(or $$($(1)_PIXELS),$$(GROUND_PIXELS)) \
+	--texture $(1)/ground --texture-span $$(GROUND_PIXELS) $$(GROUND_PIXELS) \
 	--water $(IMAGES_DIR)/$(1)-terrain.png --water-texture $$(or $$($(1)_WATER),aces/water) \
 	--key _tb_textures "textures/$(1);textures/aces;textures/common;textures/quake2" \
 	--key _tb_def "external:../scripts/Aces.fgd" --key message "$$($(1)_NAME)" --key games aces --key sky miramar \
@@ -427,8 +425,9 @@ $(SEASONS:%=$(GAME)/textures/$(1)/ground-%.jpg): $(GAME)/textures/$(1)/ground-%.
 	@mkdir -p $$(@D)
 	$$(TERRAINFU) ground $$< $$@ --size $$($(1)_SIZE) $$($(1)_SIZE) --z-range $$($(1)_Z) $$($(1)_GROUND) --season $$* \
 	--terrain $(IMAGES_DIR)/$(1)-terrain.png --front $(IMAGES_DIR)/$(1)-front.png --city $(IMAGES_DIR)/$(1)-city.png \
-	--pixels $$(or $$($(1)_PIXELS),$$(GROUND_PIXELS)) --relief-pixels $$(GROUND_PIXELS) \
-	--normalmap $$(@:.jpg=_norm.jpg) --specularmap $$(@:.jpg=_spec.jpg) $(if $($(1)_TERRACES),--gardens $(if $($(1)_TOWN),$(IMAGES_DIR)/$(1)-town.png)) \
+	--pixels $$(GROUND_PIXELS) \
+	--normalmap $$(@:.jpg=_norm.jpg) --specularmap $$(@:.jpg=_spec.jpg) $$(if $$(filter summer,$$*),$$(call HEIGHT,$(1))) \
+	$(if $($(1)_TERRACES),--gardens $(if $($(1)_TOWN),$(IMAGES_DIR)/$(1)-town.png)) \
 	$(if $($(1)_SURVEY),--survey $($(1)_SURVEY) --houses $(GAME)/charts/$(1)/terraces.dat) \
 	$(if $($(1)_SETTLED),--map $(MAPS_DIR)/$(1).map --buildings $(BUILDINGS) \
 	--keep-off $(GAME)/scenarios/$(1)/_aerodromes.ent $(GAME)/scenarios/$(1)/_guns.ent)
