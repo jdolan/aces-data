@@ -17,3 +17,12 @@ $PY acdetail.py classes detail/$N.py
 $PY "$HERE/cream.py" $N        # the linen cream, in the clean skin that the build has just written
 $PY "$HERE/markings.py" $N     # the cockades sharp, and the script off the rudders, in the same skin
 $HEAVY $PY acdetail.py build detail/$N.py
+if [ "$N" = caudron-g4 ]; then
+    # the observer's Lewis and its post, which are written afresh: so the post goes onto the blued steel again
+    $PY acweapon.py $N
+    $PY "$HERE/finishes.py" $N
+fi
+$PY "$HERE/cover.py" $N        # the nacelle's plain linen, in the colour of the skin that is now built beside it
+if [ "$N" = caudron-g4 ]; then
+    $PY acocclusion.py $N      # the occlusion of what ships, last: the G.4 alone was baked again, with its Lewis
+fi

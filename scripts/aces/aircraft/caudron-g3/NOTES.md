@@ -9,11 +9,21 @@ converted ones):
     scripts/aces/aircraft/caudron-g3/rebuild.sh caudron-g3
     scripts/aces/aircraft/caudron-g3/rebuild.sh caudron-g4
     python -I -B scripts/aces/aircraft/caudron-g3/checkuv.py caudron-g3   (and caudron-g4: "wrong 0, past the end 0")
-rebuild.sh runs struts, finishes, bulkhead, acsurfaces build, acdetail classes, cream, markings, acdetail build.
+rebuild.sh runs struts, finishes, bulkhead, acsurfaces build, acdetail classes, cream, markings, acdetail build, and
+cover last; for the G.4 also acweapon and finishes again before cover (the observer's Lewis and its post, which
+acweapon writes afresh) and acocclusion after it. Run so, both come out as they are committed, file for file.
 Do NOT run bulkhead.py or the wheel part of finishes.py on OBJs that already have them expecting a change: each acts
 only on faces still on the skin, so a changed constant (SPOKES, NOSE, the board) needs the checkout above first.
 cream.py and markings.py must run once, between the two builds; twice tints twice. The skins' size follows
 src/aces/aircraft/<name>/texture.jpg (4096): shrink that and everything comes out 2048.
+
+**The nacelle's join** (27 Dec). The G.3's nose wore a saw's teeth of pale linen: finishes.py chose the faces ahead of
+NOSE by their middles, which took one triangle of each quad of the ring at x 2.12 to 2.35, and the plain linen was
+cream.py's cream beside a skin that acdetail had weathered darker. Now a face is ahead of NOSE (2.05) whose rearmost
+corner is, so the join runs along the ring's rear edge, and cover.py gives the plain linen the built skin's colour
+beside it. On the G.4 the plain linen is the stretched faces alone, scattered along the nacelle, in one colour for
+them all: its nose's skin is paler than the middle one, so a face there may still read a shade off. Seen in offline
+renders only, not in the game.
 
 **Left to do** (last pass, 25 Dec, fixed: the spokes are dull dark steel with a rim band, the rudders' stucco is gone, the nose's
 normals are smoothed with the cowl's):
