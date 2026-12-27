@@ -29,7 +29,10 @@ fi
 $PY "$HERE/boss.py" $N         # the wooden boss between each hub's plates, where finishes.py dropped the block
 # the engine, after the bake: one rotary in three places, three quarters of each aircraft's triangles. acthin.py takes
 # what nobody sees of it, on the GPU, and acdecimate.py collapses the rest within the 2 mm that its WITHIN names
+# The G.4 is thinned whole, its airframe too (72,972 triangles to 65,123): about 50 minutes of the GPU
 HUBS="propeller-hub.obj"
 [ "$N" = caudron-g4 ] && HUBS="propeller-left-hub.obj propeller-right-hub.obj"
-$PY acthin.py $N $HUBS
+THIN="$HUBS"
+[ "$N" = caudron-g4 ] && THIN=
+$PY acthin.py $N $THIN
 $PY acdecimate.py $N $HUBS
