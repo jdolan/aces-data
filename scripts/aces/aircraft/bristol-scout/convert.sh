@@ -40,13 +40,13 @@ mkdir -p "$P/fuelvalve"
 # The compass's glass and the rev counter's are one file, glass.png, under materials of two
 # transparencies, which ac2obj.py would write to one texture: the compass's copy names a copy of it.
 mkdir -p "$P/compass"
-cp "$I/compass/glass.png" "$P/compass/compass-glass.png"
+cp "$I/compass/glass.png" "$P/compass/lens.png"
 "$PYTHON" -I - "$I/compass/compass.ac" "$P/compass/compass.ac" "$I/compass" <<'PY'
 import os, re, sys
 src, dst, folder = sys.argv[1:4]
 def absolute(m):
     if m.group(1) == 'glass.png':
-        return 'texture "%s"' % os.path.join(os.path.dirname(dst), 'compass-glass.png')
+        return 'texture "%s"' % os.path.join(os.path.dirname(dst), 'lens.png')
     return 'texture "%s"' % os.path.join(folder, m.group(1))
 text = open(src, encoding='latin-1').read()
 open(dst, 'w', encoding='latin-1').write(re.sub(r'texture "([^"]*)"', absolute, text))
