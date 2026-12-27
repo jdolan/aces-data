@@ -32,10 +32,16 @@ GROUND_PIXELS ?= 8192
 # one normal map and one height serve all four seasons of a ground, named for its diffuse, as ground_norm.jpg and
 # ground_height.jpg: the seasons' differ from summer's in a few of their texels, by a few levels of 255, and winter's snow
 # only softens the banks of the rivers, so summer's rule writes them. The specular maps are a season's own, for wet earth
-# and snow shine differently. Parallax reads the height, an image of the same size: the relief's fine part, from -2.5 to
-# +2.5 m, for the trenches and craters, not the land's swells, which would slide the ground against all that stands on it.
+# and snow shine differently. Parallax reads the height, an image of the same size: the relief's fine part, the relief less
+# its blur of 60 m, for the trenches and craters, not the land's swells, which would slide the ground against all that
+# stands on it. It is black at the band's low, in metres, and white at its high, and clipped beyond. The shader shifts the
+# texture down from white, so the band lies mostly below the ground, and its high is no more than 2 or 3 m above the
+# level that most of the ground has: HEIGHT_BAND is -5 2, and a map whose relief is deeper, as Verdun's, has a <map>_BAND
+# of its own, about the 1st to the 99th percentile of its relief, which terrainfu prints with the share it clips.
 # terrainfu prints the parallax that shifts the ground as deep as that; the ground's material says it.
-SUMMER = --normalmap $(GAME)/textures/$(1)/ground_norm.jpg --height-image $(GAME)/textures/$(1)/ground_height.jpg
+HEIGHT_BAND ?= -5 2
+SUMMER = --normalmap $(GAME)/textures/$(1)/ground_norm.jpg --height-image $(GAME)/textures/$(1)/ground_height.jpg \
+	--height-range $(or $($(1)_BAND),$(HEIGHT_BAND))
 
 # the chart is an image of the whole terrain
 CHART_PIXELS ?= 4096
@@ -143,6 +149,7 @@ verdun_SIZE = 12000
 verdun_HALF = 6000
 verdun_Z = 0 400
 verdun_GROUND = --cell 120 --preset verdun
+verdun_BAND = -8 3
 verdun_SETTLED = 1
 verdun_TERRAIN = --cell 188 --tolerance 6 --finest 23 --shore 23 --shore-width 6 --base -64 --sky-box 6000 \
 	--water-margin 2 --water-river-depth 5
@@ -159,6 +166,7 @@ argonne_Z = 100 400
 argonne_XCF = --heightmap-pixels 4096
 argonne_FRONT = --pixels 4096
 argonne_GROUND = --cell 120 --preset argonne
+argonne_BAND = -8 3
 argonne_SETTLED = 1
 argonne_TERRAIN = --cell 188 --tolerance 6 --finest 23 --shore 23 --shore-width 6 --base 36 --sky-box 6000 \
 	--water-margin 2 --water-river-depth 5
@@ -178,6 +186,7 @@ vosges_Z = 200 1450
 vosges_XCF = --heightmap-pixels 4096
 vosges_FRONT = --pixels 4096
 vosges_GROUND = --cell 120 --preset vosges
+vosges_BAND = -14 3
 vosges_SETTLED = 1
 vosges_TERRAIN = --cell 188 --tolerance 6 --finest 23 --shore 23 --shore-width 6 --base 136 --sky-box 7000 \
 	--water-margin 2 --water-river-depth 5
@@ -239,6 +248,7 @@ st-mihiel_Z = 150 450
 st-mihiel_XCF = --heightmap-pixels 4096
 st-mihiel_FRONT = --pixels 4096
 st-mihiel_GROUND = --cell 120 --preset st-mihiel
+st-mihiel_BAND = -6 3
 st-mihiel_SETTLED = 1
 st-mihiel_TERRAIN = --cell 188 --tolerance 6 --finest 23 --shore 23 --shore-width 6 --base 86 --sky-box 6000 \
 	--water-margin 2 --water-river-depth 5
@@ -277,6 +287,7 @@ grappa_Z = 0 2000
 grappa_XCF = --heightmap-pixels 4096
 grappa_FRONT = --pixels 4096
 grappa_GROUND = --cell 188 --preset grappa --snowline 1150
+grappa_BAND = -30 3
 grappa_SETTLED = 1
 grappa_TERRAIN = --cell 188 --tolerance 12 --finest 31 --shore 31 --shore-width 6 --base -64 --sky-box 7000 \
 	--water-margin 2 --water-river-depth 5
