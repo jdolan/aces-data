@@ -19,6 +19,7 @@
 	"wind_angle" "0"
 	"clouds" "0.3"
 	"sky" "clear"
+	"airmen" "airmen-france airmen-usa airmen-germany"
 }
 
 {

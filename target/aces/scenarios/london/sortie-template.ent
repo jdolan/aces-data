@@ -9,6 +9,7 @@
 	"clouds" "0"
 	"moon" "full"
 	"sky" "clear"
+	"airmen" "airmen-britain airmen-germany"
 }
 
 {

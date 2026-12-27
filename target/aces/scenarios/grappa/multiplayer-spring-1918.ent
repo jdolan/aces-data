@@ -38,7 +38,9 @@ The first team to 30 objective points wins. Kills count toward your score, not t
 	"cloud_base" "2400"
 	"cloud_top" "3100"
 	"cloud_seed" "418"
-	"ai" "Baracca Scaroni Brumowski Linke-Crawford"
+	"aces" "Baracca Scaroni Brumowski Linke-Crawford"
+	"airmen" "airmen-italy airmen-britain airmen-austria"
+	"min_clients" "16"
 }
 
 {

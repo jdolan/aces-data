@@ -34,6 +34,7 @@ Shoot it down, and come home to Bertangles."
 	"cloud_base" "1500"
 	"cloud_top" "2200"
 	"cloud_seed" "1916"
+	"airmen" "airmen-britain airmen-france airmen-germany"
 }
 // the world, its landmarks, sounds and vegetation, as the map has them
 {

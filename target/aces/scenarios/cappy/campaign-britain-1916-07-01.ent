@@ -36,6 +36,7 @@ Your observer guards your tail."
 	"cloud_base" "2600"
 	"cloud_top" "3200"
 	"cloud_seed" "701"
+	"airmen" "airmen-britain airmen-france airmen-germany"
 }
 {
 	"classname" "info_player_start"

@@ -35,6 +35,7 @@ Shoot down two, and land."
 	"cloud_base" "1900"
 	"cloud_top" "2500"
 	"cloud_seed" "725"
+	"airmen" "airmen-britain airmen-france airmen-germany"
 }
 {
 	"intensity" "1.0"

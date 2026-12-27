@@ -41,7 +41,9 @@ Four completes the objective; 20 objective points ends the match."
 	"cloud_base" "2300"
 	"cloud_top" "2900"
 	"cloud_seed" "1217"
-	"ai" "Baracca Barker Brumowski Arigi"
+	"aces" "Baracca Barker Brumowski Arigi"
+	"airmen" "airmen-italy airmen-britain airmen-austria airmen-germany"
+	"min_clients" "16"
 }
 
 {

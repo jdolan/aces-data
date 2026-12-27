@@ -37,6 +37,7 @@ triplane fall, and land."
 	"cloud_base" "2600"
 	"cloud_top" "3200"
 	"cloud_seed" "923"
+	"airmen" "airmen-britain airmen-france airmen-germany"
 }
 {
 	"intensity" "1.0"

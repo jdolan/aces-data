@@ -39,6 +39,7 @@ and land."
 	"cloud_base" "2100"
 	"cloud_top" "2700"
 	"cloud_seed" "607"
+	"airmen" "airmen-britain airmen-france airmen-germany"
 }
 {
 	"intensity" "1.0"

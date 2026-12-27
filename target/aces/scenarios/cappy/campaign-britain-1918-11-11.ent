@@ -32,6 +32,7 @@ of the three who fly with you."
 	"cloud_base" "2600"
 	"cloud_top" "3200"
 	"cloud_seed" "1111"
+	"airmen" "airmen-britain airmen-france airmen-germany"
 }
 {
 	"classname" "info_player_start"

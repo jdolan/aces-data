@@ -35,6 +35,7 @@
 
 {
 	"classname" "worldspawn"
+	"min_clients" "16"
 	"message" "Aerodrome Raid by Night: Autumn 1918"
 	"objective_limit" "20"
 	"brief" "Bomb the enemy's airfields until they close.
@@ -52,6 +53,8 @@ Closing two completes the objective; 20 objective points ends the match."
 	"cloud_base" "1600"
 	"cloud_top" "2200"
 	"cloud_seed" "1918"
+	"aces" "none"
+	"airmen" "airmen-britain airmen-france airmen-germany"
 }
 
 // Mission, Aerodrome Raid: the four airfields are its members. Closing an enemy field by bombing it is

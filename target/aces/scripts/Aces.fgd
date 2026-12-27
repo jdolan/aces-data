@@ -513,6 +513,8 @@
 	chart_bounds(string) : "The rectangle of the world that the level's chart, charts/<map>/chart.jpg, covers, min x, min y, max x, max y, in metres. The map's build writes it, with the chart: do not set it by hand. Unset, the level has no chart"
 	min_clients(integer) : "The number of clients, humans and AI, the game fills to; unset, 0"
 	ai(string) : "The AI players, by name and separated by spaces, that join the level first. They always join, even beyond min_clients; any others that min_clients asks for are picked at random"
+	aces(string) : "The named pilots of ai.lst, by name and separated by spaces, whom a match's aces are chosen from; a team that it names none of has no ace; unset, any named pilot of the team"
+	airmen(string) : "The groups of ai.lst, separated by spaces, that a match's other AI players come from, as airmen-france airmen-germany; unset, any of their team"
 	time_limit(float) : "The time limit in minutes; unset, 20"
 	objective_limit(integer) : "The objective points that end a match, when a team, or a pilot without teams, has scored them, as g_objectiveLimit; unset, none. A scenario that plays objectives sets it"
 	single_life(integer) : "Set to 1 for a practice match in which the player flies once, as a Sortie does: shot down, or landed, they see how they did, and may play it again; unset, 0. It has no effect on a server"

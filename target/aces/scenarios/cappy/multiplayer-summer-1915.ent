@@ -62,7 +62,9 @@ Four completes the objective; 20 objective points ends the match."
 	"cloud_base" "1800"
 	"cloud_top" "2500"
 	"cloud_seed" "1915"
-	"ai" "Hawker Immelmann Boelcke"
+	"aces" "Hawker Immelmann Boelcke"
+	"airmen" "airmen-britain airmen-france airmen-germany"
+	"min_clients" "16"
 }
 
 // Mission, Balloon Bust: the kite balloons of both teams are its members. Each one an enemy pilot brings
