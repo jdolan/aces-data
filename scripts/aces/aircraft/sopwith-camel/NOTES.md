@@ -74,8 +74,14 @@ the rudder's stripes with no serial. How it is painted, in liveries/sopwith-came
   a texel), so the cowl's places are its own projection's, fitted to the texels it keeps.
 - On the decking behind the cockpit the rows are counted from the spine in whole squares, so the crown's row is two
   squares wide, a white band down the spine. The sheet sees the fuselage from the side: its top three texel rows are 2
-  to 5 cm wide each, and a row edge there drew as stretched, stepped squares (Jay). Over the first square behind the
-  sides' squares the count comes round to the sides' rows.
+  to 5 cm wide each, and a row edge there drew as stretched, stepped squares (Jay). Over the first two squares behind
+  the sides' squares the count comes round to the sides' rows.
+- Beside the cockpit two islands meet at the sheet's column 672 (x 0.93). Ahead of it the side is flat up to the
+  cockpit's rim, behind it the decking's shoulder is round, and the way from the spine is 2 cm longer: counted from
+  the spine the rows broke by that. `seam_step()` measures it and the side ahead takes it up by the seam. The two
+  islands are not at one scale or height on the sheet, so a seam is judged by the numbers or on the model, never by
+  the sheet. The fairing about the cockpit's rear is a piece of its own (lower island, X 672 to 684) that ends above
+  the waist; its rows come from the spine too (`topped`), where they came from the table and were a strip out of line.
 - The D sits at x 0.655, clear of x 0.93, ahead of which both sides wear the same texels: at 0.70 its edge showed on
   the other side as a white sliver (Jay).
 - `plain_rudder` redraws the stripes over the whole of the serial's box, with the weave from the stripe below it.
@@ -89,8 +95,8 @@ Not drawn, and why: the squares on the cabane struts (they wear the spruce every
 quartered red and white (the covers wear `disc`, one tile of linen that the wings' edges wear too, and the fuselage's
 OBJ is one block short of the engine's limit). Left as it is: the hump between the guns has 1.45 cm a texel across
 it, so its squares are soft from the pilot's seat; islands of its own, seen from above, would sharpen them, and the
-crown's row could then be two rows. A jog of a centimetre or two in the rows where the two side islands meet beside
-the cockpit.
+crown's row could then be two rows. A small dark slot at the cockpit's rear rim, on both sides, is the model's and
+shows on the default too: the fairing, the leather coaming and a spruce former meet there.
 
 **The livery tools, changed with it** (every livery that uses them changes a little on its aircraft's next rebuild):
 marks.py samples lettering by area and no longer at a point, which stepped small serials; aclivery's `parts` reach the

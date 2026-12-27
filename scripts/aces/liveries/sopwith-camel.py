@@ -363,6 +363,9 @@ SQUARES_SIDE, SQUARES_DECK = NOSE - 12 * CHECK, NOSE - 16 * CHECK       # where 
 COWL_ISLAND = (10, 470, 140, 800)                # the cowl's island on the sheet, in texels of 2048
 TRAY_ISLAND = (20, 815, 305, 1075)               # the nose's undertray, drawn in plan
 SIDES = [(300, 440, 1700, 790), (640, 1290, 1700, 1640)]       # the fuselage's two sides
+SEAM = 672                                       # the sheet's column where the sides ahead of 0.93 m meet those behind
+RIM = 0.55                                       # every run of a side's texels that begins above it begins at the
+                                                 # crown or at the cockpit's rim
 BELLY = (440, 60, 1700, 400)                     # and its belly, in plan, which stays cream (belly.py's)
 WAIST = 0.06                                     # the thrust line's height, which the cowl is round about
 COWL_RADIUS = ([2.29, 2.56, 2.60, 2.62, 2.64, 2.655, 2.67], [0.529, 0.527, 0.515, 0.50, 0.467, 0.44, 0.40])
@@ -376,10 +379,11 @@ D8239 = marks.lettering('D8239', 400, SERIF, colour=CHECK_WHITE + (255,))
 
 def down_columns(P, N):
     """The fuselage's surface measured down each column of the sides' texels: whether a texel is of a run of them
-    that crosses the waist, its distance over the surface from the spine, and the waist's distance from the spine
-    at its station. The sheet sees the fuselage from the side, so a column of texels is one station, and the way
-    from each texel to the next below it is the surface's own. A run begins as far from the spine as its first
-    texel lies from the middle: at the crown, or at the cockpit's rim."""
+    that crosses the waist, its distance over the surface from the spine, the waist's distance from the spine
+    at its station, and whether its run begins at the crown or the cockpit's rim, so that its distance from the
+    spine is known though it may end above the waist, as the fairing about the cockpit's rear does. The sheet sees
+    the fuselage from the side, so a column of texels is one station, and the way from each texel to the next
+    below it is the surface's own. A run begins as far from the spine as its first texel lies from the middle."""
     X, Y = sheet(P)
     # the plywood and linen alone: the nose's metal shares its texels with what lies within it, and goes by the
     # table. A texel here and there holds another face's place: the median of five down a column passes it by.
@@ -393,8 +397,9 @@ def down_columns(P, N):
     step[1:] = np.hypot(y[1:] - y[:-1], z[1:] - z[:-1])
     total = np.cumsum(np.where(used & above, step, 0.0), axis=0)
     run, column = np.cumsum(start, axis=0), np.broadcast_to(np.arange(used.shape[1]), used.shape)
-    base = np.zeros((int(run.max()) + 1, used.shape[1]))
+    base, top = np.zeros((int(run.max()) + 1, used.shape[1])), np.zeros((int(run.max()) + 1, used.shape[1]))
     base[run[start], column[start]] = z[start] - total[start]
+    top[run[start], column[start]] = y[start]
     spine = total + base[run, column]
     below = np.zeros_like(used)
     below[:-1] = used[1:]
@@ -403,7 +408,7 @@ def down_columns(P, N):
     waist = np.zeros_like(base)
     waist[run[cross], column[cross]] = spine[cross]
     waist = waist[run, column]
-    return used & (waist > 0), spine, waist
+    return used & (waist > 0), spine, waist, used & (top[run, column] > RIM)
 
 
 def girth(P, N):
@@ -460,10 +465,32 @@ def girth(P, N):
     radius = np.interp(cx, *COWL_RADIUS)
     u = np.where(cowl, cx, u)
     v = np.where(cowl, WAIST + COWL_RADIUS[1][0] * np.arcsin(np.clip((cy - WAIST) / radius, -1, 1)), v)
-    measured, along, waist = down_columns(P, N)
-    v, spine = np.where(measured, WAIST + waist - along, v), np.where(measured, along, spine)
+    measured, along, waist, topped = down_columns(P, N)
+    v, spine = np.where(measured, WAIST + waist - along, v), np.where(measured | topped, along, spine)
     end = measured & (np.abs(x - SQUARES_SIDE) < 0.01)
     return u.astype(np.float32), v.astype(np.float32), spine.astype(np.float32), float(np.median(waist[end]))
+
+
+def seam_step(P, spine):
+    """How much further from the spine the side behind the seam is than the side ahead of it, at one height, and
+    the station they meet at. Ahead of the seam the side is flat up to the cockpit's rim, and a texel's distance
+    from the spine begins as the rim's from the middle; behind it the decking's shoulder is round, and the way
+    over it is 2 cm longer. Counted from the spine, the rows of squares would break by that where the two meet."""
+    X, Y = sheet(P)
+    used = P['used'] & within(X, Y, SIDES[:1])
+    heights = np.linspace(0.15, 0.50, 36)
+
+    def at(columns):
+        out = []
+        for c in np.nonzero(columns)[0]:
+            rows = np.nonzero(used[:, c])[0]
+            if len(rows) > 50:
+                order = np.argsort(P['y'][rows, c])
+                out.append(np.interp(heights, P['y'][rows, c][order], spine[rows, c][order]))
+        return np.median(out, axis=0)
+    ahead, behind = (X[0] >= SEAM - 8) & (X[0] < SEAM), (X[0] > SEAM) & (X[0] <= SEAM + 8)
+    station = float(np.median(P['x'][used & ahead[None, :]]))
+    return float(np.median(at(behind) - at(ahead))), station
 
 
 def chequer(columns, rows):
@@ -487,12 +514,18 @@ def squares(P, N):
     On the decking behind the sides' squares the rows are counted from the spine, in whole squares, so that the
     two rows that meet at the spine are one colour and no line between rows lies nearer it than a square. The
     sheet, which sees the fuselage from the side, holds the crown's first 0.1 m each side in three rows of texels,
-    2 to 5 cm to a texel, and a line there is ragged. Over the decking's first square the rows come round from
-    where the sides' rows are to where the spine's are, so that no line breaks where the two meet."""
+    2 to 5 cm to a texel, and a line there is ragged. Over the decking's first two squares the rows come round
+    from where the sides' rows are to where the spine's are, so that no line breaks where the two meet and none
+    leans much; and up to the seam the side ahead of it comes to be as far from the spine as the side behind it
+    (seam_step)."""
     u, v, spine, waist = girth(P, N)
+    X, Y = sheet(P)
+    step, station = seam_step(P, spine)
+    spine = spine + np.where(within(X, Y, SIDES[:1]) & (X < SEAM),
+                             step * np.clip((SQUARES_SIDE - u) / (SQUARES_SIDE - station), 0, 1), 0)
     columns = (NOSE - u) / CHECK
     sides = waist / CHECK + 0.5                     # the sides' rows, counted as the decking's are, from the spine
-    come = np.clip((u - (SQUARES_SIDE - CHECK)) / CHECK, 0, 1)
+    come = np.clip((u - (SQUARES_SIDE - 2 * CHECK)) / (2 * CHECK), 0, 1)
     decking = np.round(sides) + (sides - np.round(sides)) * come - spine / CHECK
     return np.where((u < SQUARES_SIDE)[..., None], chequer(columns, decking),
                     chequer(columns, (v - WAIST) / CHECK + 0.5))
