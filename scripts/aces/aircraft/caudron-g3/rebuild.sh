@@ -26,3 +26,9 @@ $PY "$HERE/cover.py" $N        # the nacelle's plain linen, cut from the skin th
 if [ "$N" = caudron-g4 ]; then
     $PY acocclusion.py $N      # the occlusion of what ships, last: the G.4 alone was baked again, with its Lewis
 fi
+# the engine, after the bake: one rotary in three places, three quarters of each aircraft's triangles. acthin.py takes
+# what nobody sees of it, on the GPU, and acdecimate.py collapses the rest within the 2 mm that its WITHIN names
+HUBS="propeller-hub.obj"
+[ "$N" = caudron-g4 ] && HUBS="propeller-left-hub.obj propeller-right-hub.obj"
+$PY acthin.py $N $HUBS
+$PY acdecimate.py $N $HUBS

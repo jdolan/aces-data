@@ -30,6 +30,13 @@ of the rebuild as they were. Behind the station the G.4's plain linen is still t
 along the nacelle, in one tile for them all. Seen in offline renders
 only, not in the game.
 
+**The engine** (27 Dec). Jay's ceiling is 250,000 triangles an aircraft, and the rotary, one model in the G.3's hub
+and both of the G.4's, was 181,800 of the G.3's 246,220 and twice that of the G.4's 436,578. `acthin.py` takes what
+nobody sees of it (158,800 left) and `acdecimate.py` collapses the rest within 2 mm, which Jay picked from pictures
+of 0.5, 1 and 2 mm: 81,500 each, the G.3 145,944. At 2 mm the cooling fins waver only with one cylinder filling the
+screen. rebuild.sh ends with both. To pick another strength, bring the hubs back from 0c9ad1e8, change `WITHIN` in
+acdecimate.py and run the two again. Seen in offline renders only.
+
 **Left to do** (last pass, 25 Dec, fixed: the spokes are dull dark steel with a rim band, the rudders' stucco is gone, the nose's
 normals are smoothed with the cowl's):
 1. A little faceting remains at the top of the G.3's nose by the windscreen (view 05): the `fuselage` triangles there stay
