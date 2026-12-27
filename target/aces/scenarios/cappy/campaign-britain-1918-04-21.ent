@@ -45,6 +45,7 @@ and land at a field of ours. The wind is in the east."
 	"cloud_base" "2900"
 	"cloud_top" "3500"
 	"cloud_seed" "1918"
+	"airmen" "airmen-britain airmen-france airmen-germany"
 }
 // the air over Hamel, three minutes of it
 {

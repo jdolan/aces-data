@@ -36,6 +36,7 @@ to Asolo."
 	"cloud_base" "2900"
 	"cloud_top" "3400"
 	"cloud_seed" "1203"
+	"airmen" "airmen-italy airmen-britain airmen-austria airmen-germany"
 }
 {
 	"intensity" "1.4"

@@ -23,6 +23,7 @@
 
 {
 	"classname" "worldspawn"
+	"min_clients" "16"
 	"message" "Zeppelins over London: Autumn 1916"
 	"objective_limit" "20"
 	"brief" "Zeppelins come by night from the north-east to bomb London.
@@ -39,6 +40,8 @@ Burn one for 10 points; each mark they bomb is 3 for them. 20 win."
 	"cloud_base" "2600"
 	"cloud_top" "3100"
 	"cloud_seed" "1916"
+	"aces" "none"
+	"airmen" "airmen-britain airmen-germany"
 }
 
 // The fields, and the Central Powers' air starts in the east, where the Zeppelins come from

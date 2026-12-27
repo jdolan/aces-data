@@ -19,6 +19,7 @@
 
 {
 	"classname" "worldspawn"
+	"min_clients" "16"
 	"message" "Zeppelin Raid: Autumn 1916"
 	"objective_limit" "20"
 	"brief" "Zeppelins come by night from the east to bomb the Entente fields.
@@ -35,6 +36,8 @@ Burn one for 10 points; each field they bomb is 3 for them. 20 win."
 	"cloud_base" "1600"
 	"cloud_top" "2200"
 	"cloud_seed" "1916"
+	"aces" "none"
+	"airmen" "airmen-britain airmen-france airmen-germany"
 }
 
 // The fields

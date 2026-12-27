@@ -35,6 +35,7 @@ back to a field of ours. Any field will do."
 	"cloud_base" "1900"
 	"cloud_top" "2400"
 	"cloud_seed" "1027"
+	"airmen" "airmen-britain airmen-france airmen-germany"
 }
 {
 	"classname" "info_player_start"

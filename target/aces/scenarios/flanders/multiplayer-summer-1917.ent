@@ -39,7 +39,9 @@ The first team to 30 objective points wins. Kills count toward your score, not t
 	"cloud_base" "1900"
 	"cloud_top" "2500"
 	"cloud_seed" "31"
-	"ai" "Guynemer McCudden Collishaw Voss Richthofen Wolff"
+	"aces" "Guynemer McCudden Collishaw Voss Richthofen Wolff"
+	"airmen" "airmen-britain airmen-france airmen-germany"
+	"min_clients" "16"
 }
 
 {

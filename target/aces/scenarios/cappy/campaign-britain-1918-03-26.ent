@@ -38,6 +38,7 @@ low: they have brought machine guns too."
 	"cloud_base" "1800"
 	"cloud_top" "2400"
 	"cloud_seed" "326"
+	"airmen" "airmen-britain airmen-france airmen-germany"
 }
 {
 	"classname" "info_player_start"

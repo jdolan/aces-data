@@ -91,10 +91,15 @@ def airship(aerodrome, *points):
         route('zeppelin', points, loop=False)
 
 
-def worldspawn(message, brief, weather, **mission):
+# the roster's groups of airmen at the Somme and in Flanders, for the seats that no flight names
+AIRMEN = 'airmen-britain airmen-france airmen-germany'
+
+
+def worldspawn(message, brief, weather, airmen=AIRMEN, **mission):
     keys = dict(message=message, brief=brief, single_life=1, mission_team='Entente')
     keys.update(mission)
     keys.update(weather)
+    keys['airmen'] = airmen
     return ent('worldspawn', **keys)
 
 
@@ -557,6 +562,7 @@ from the north: shoot one down, and come home
 to Asolo.''',
                dict(time_limit=25, season='winter', time='12:10', sky='clear', wind_speed=4, wind_angle=0, wind_gust=1,
                     wind_turbulence=1, clouds=0.2, cloud_base=2900, cloud_top=3400, cloud_seed=1203),
+               airmen='airmen-italy airmen-britain airmen-austria airmen-germany',
                mission_objective='balloon', mission_downs=1, mission_home=1, mission_livery='default'),
     ent('func_objective', name='balloon', count=1)
     + '// the player starts in the air with Barker, and lands at Asolo or any field of ours\n'

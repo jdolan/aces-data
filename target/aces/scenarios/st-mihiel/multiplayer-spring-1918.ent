@@ -39,7 +39,9 @@ The first team to 30 objective points wins. Kills count toward your score, not t
 	"cloud_base" "1700"
 	"cloud_top" "2400"
 	"cloud_seed" "418"
-	"ai" "Campbell Winslow Rickenbacker Lufbery Buchner Boenigk"
+	"aces" "Campbell Rickenbacker Becker Hantelmann"
+	"airmen" "airmen-france airmen-usa airmen-germany"
+	"min_clients" "16"
 }
 
 {
