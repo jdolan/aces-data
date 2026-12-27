@@ -59,3 +59,43 @@ F6314, NASM's B6291).
 `Liveries/camel_plan.png`, `Liveries/camel_side.png`, `Textures/*.rgb`). Photographs: `~/Coding/aces-sources/photos/sopwith-camel/` with sources.md (19 pictures, six machines).
 finishes.py and belly.py import `scripts/aces/acpainters.py` (in the repository); finishes.py wears
 `woods/spruce`, `materials/rubber`, `materials/gunsteel`. Python: `~/Coding/quetoo/src/tools/.venv/bin/python3 -I -B`.
+
+**Liveries from profile plates (Jay, 26 December 2026).** `mcewen` is Camel D8239 of No. 28 Squadron, Captain C. M.
+McEwen's, Italy, late 1918, painted after P-A. Tilley's profile, looked at and not copied; one profile is its only
+source, so it is the scheme as drawn. The nose is in red and white squares of 0.135 m, twelve from the cowl's front on
+the sides and sixteen along the decking; the fin in squares of 0.115 m; the fuselage a dark brown (58, 50, 39) with the
+wings left in their drab; a white D of 0.58 m ahead of the roundel; D8239 in white, 0.12 m tall, ahead of the tailplane;
+the rudder's stripes with no serial. How it is painted, in liveries/sopwith-camel.py:
+- The squares are laid by `girth()`: along the fuselage by x, round it by the distance over the surface from the thrust
+  line, so that they wrap the cowl and the decking and both sides are a mirror. Behind the firewall (x 1.70) the
+  distance is each texel column's own, summed down it (`down_columns()`); a table by station stepped the rows' edges.
+  The metal nose keeps the table: its texels are shared by both sides.
+- The cowl's island holds the fuel tank's and the cartridge chute's places in most of its texels (the larger face keeps
+  a texel), so the cowl's places are its own projection's, fitted to the texels it keeps.
+- On the decking behind the cockpit the rows are counted from the spine in whole squares, so the crown's row is two
+  squares wide, a white band down the spine. The sheet sees the fuselage from the side: its top three texel rows are 2
+  to 5 cm wide each, and a row edge there drew as stretched, stepped squares (Jay). Over the first square behind the
+  sides' squares the count comes round to the sides' rows.
+- The D sits at x 0.655, clear of x 0.93, ahead of which both sides wear the same texels: at 0.70 its edge showed on
+  the other side as a white sliver (Jay).
+- `plain_rudder` redraws the stripes over the whole of the serial's box, with the weave from the stripe below it.
+  Painting the ink out with what lay about it took white into the blue, where the 4 crossed the stripe's edge, and
+  left the letters' light edge; brown and aero148 had that too, and take the same step now.
+- The step marking beside the port roundel is painted out with `avoid=roundels`, or it takes the ring's white.
+- The livery ends in a `bleed`, so that the squares and not the olive lie beyond the islands' edges.
+- fittings.py (in rebuild.sh after nose.py) gives the cartridge chutes and the air intakes the UVs of the skin beneath
+  them. They were mapped over the cowl's and the undertray's whole islands and wore the squares in small.
+Not drawn, and why: the squares on the cabane struts (they wear the spruce every aircraft shares); the wheel covers,
+quartered red and white (the covers wear `disc`, one tile of linen that the wings' edges wear too, and the fuselage's
+OBJ is one block short of the engine's limit). Left as it is: the hump between the guns has 1.45 cm a texel across
+it, so its squares are soft from the pilot's seat; islands of its own, seen from above, would sharpen them, and the
+crown's row could then be two rows. A jog of a centimetre or two in the rows where the two side islands meet beside
+the cockpit.
+
+**The livery tools, changed with it** (every livery that uses them changes a little on its aircraft's next rebuild):
+marks.py samples lettering by area and no longer at a point, which stepped small serials; aclivery's `parts` reach the
+used texels at an island's edge that no part holds (they stayed unpainted, a dotted line along a spine); `erase` with
+`grain` fills from the blurred paint and mirrors the real weave back, and takes `avoid`; step functions get
+`P['used']` and `P['mpp']`. In acdetail a texel that no face holds has its nearest face's place, so a step that
+measures along the surface must test `P['used']`.
+
