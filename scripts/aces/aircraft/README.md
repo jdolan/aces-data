@@ -35,6 +35,14 @@ its aileron's, and carries each vertex's grey. A thinned OBJ is marked, is not t
 triangles, and paint a thinned one differently, so an aircraft's `rebuild.sh` stops at a thinned model. To change
 anything earlier, bring back the OBJs from the commit before it was thinned (its `NOTES.md` names it) and rebuild.
 
+`../acdecimate.py <aircraft>` comes last of all, for an aircraft that thinning leaves over 250,000 triangles, its
+cockpit's with them, which is the most that one may have (Jay, 27 December). Blender collapses each material's
+triangles as far as keeps its surface within the limit that the script's `WITHIN` names for the aircraft, in
+millimetres: Jay picks that from pictures at two or three strengths, as it changes what is seen. The rims, the
+paint's seams, the cockpit that only its own pilot sees and what is seen through stay as they are, and no part is
+dropped. It needs Blender, leaves the GPU alone, and marks an OBJ so that it isn't collapsed twice: to change a
+strength, bring back the thinned OBJs.
+
 ## Aircraft
 
 `<aircraft>/convert.sh [OUT ...]` converts one aircraft with `../ac2obj.py`, at full detail and with
