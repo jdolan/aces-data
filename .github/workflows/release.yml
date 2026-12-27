@@ -1,11 +1,14 @@
 name: Release
 
-# A tag v* releases the data. Its archive, aces-data.zip, is published as this repository's latest
-# release, which a fresh Aces installation downloads and unpacks into its data directory. The
+# A tag v* releases the data, as this repository's latest release. A fresh Aces installation downloads
+# its archives, aces-data.zip and aces-data-maps.zip, and unpacks them into its data directory. The
 # installer then syncs the bucket's aces/ file by file, which publish.yml updates on every push to
 # main, so an installation is always as current as main, whichever release it started from.
 #
-# A dry run builds the archive as an artifact of the run, and releases and publishes nothing.
+# The release also carries the .deb and .rpm packages of the data, which aces-update installs beside
+# aces-client and aces-server: a package-managed installation has no installer.
+#
+# A dry run builds them all as artifacts of the run, and releases and publishes nothing.
 
 on:
   push:
@@ -16,7 +19,7 @@ on:
         description: 'Version tag to release (e.g. v1.0.0)'
         required: true
       dry_run:
-        description: 'Build the archive, but release and publish nothing'
+        description: 'Build the archives and the packages, but release and publish nothing'
         type: boolean
         default: false
 
@@ -31,10 +34,13 @@ jobs:
       VERSION: ${{ github.event.inputs.version || github.ref_name }}
 
     steps:
+    # The history without its files, 11 GB of them, which would fill the runner: packages.py compares
+    # the releases by their trees alone
     - name: Checkout
       uses: actions/checkout@v6
       with:
         fetch-depth: 0
+        filter: blob:none
 
     - name: Write manifest
       run: make manifest
@@ -51,20 +57,29 @@ jobs:
       if: ${{ vars.ACES_DATA_S3_BUCKET != '' && !inputs.dry_run }}
       run: aws s3 sync --delete target/ ${{ vars.ACES_DATA_S3_BUCKET }}
 
-    # The installer unpacks the archive into its data directory, so its root is the game directory,
-    # aces/, which holds its manifest.mf. The engine looks for it by this name: PRODUCT_DATA_ARCHIVE
-    # in quetoo's configure.ac.
-    - name: Build data archive
+    # The installer unpacks the archives into its data directory, so their root is the game directory,
+    # aces/, whose manifest.mf the first holds. The engine looks for them by these names:
+    # PRODUCT_DATA_ARCHIVES in quetoo's configure.ac.
+    - name: Build data archives
       run: |
         make zip
         unzip -l aces-data.zip aces/manifest.mf
 
-    - name: Upload data archive artifact
+    - name: Build packages
+      run: |
+        sudo gem install fpm --no-document
+        make packages VERSION="${VERSION#v}"
+
+    - name: Upload artifacts
       if: ${{ inputs.dry_run }}
       uses: actions/upload-artifact@v7
       with:
         name: aces-data
-        path: aces-data.zip
+        path: |
+          aces-data.zip
+          aces-data-maps.zip
+          linux/target/*.deb
+          linux/target/*.rpm
         retention-days: 7
 
     # A pushed tag is released as it is; a dispatched version is tagged on the commit that was built
@@ -76,5 +91,5 @@ jobs:
         gh release create "$VERSION" \
           --target ${{ github.sha }} \
           --title "Aces Data $VERSION" \
-          --notes "Game data for Aces $VERSION." \
-          aces-data.zip
+          --notes "Game data for Aces: Wind in the Wires. Aces downloads it by itself; the .deb and .rpm packages are for its Linux packages." \
+          aces-data.zip aces-data-maps.zip linux/target/*.deb linux/target/*.rpm

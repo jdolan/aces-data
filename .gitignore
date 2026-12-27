@@ -11,3 +11,4 @@ target/*/maps/autosave/*
 *.tar.gz
 *.pyc
 __pycache__/
+linux/target/

@@ -84,25 +84,31 @@ manifest:
 s3: manifest
 	aws s3 sync --delete $(TARGET) $(ACES_DATA_S3_BUCKET)
 
-# Cold-install archive, published as a GitHub Releases asset. Engine installs
-# with no local manifest fetch this in one shot rather than pulling thousands of
-# files from S3, which keeps first-run downloads on GitHub's free egress.
-# Inter-release deltas still come from S3, so the `s3` target stays.
+# Cold-install archives, published as GitHub Releases assets. Engine installs
+# with no local manifest fetch these rather than pulling thousands of files from
+# S3, which keeps first-run downloads on GitHub's free egress. Inter-release
+# deltas still come from S3, so the `s3` target stays. GitHub holds each file of a
+# release to 2 GiB, so what is the maps' own is an archive by itself. The engine
+# looks for both by name: PRODUCT_DATA_ARCHIVES, in quetoo's configure.ac.
 #
 # Built at the repo root, not under $(TARGET), so `s3` above does not sync a
 # large archive into the bucket.
 #
 # Do not add -9. It silently overrides -n, deflating the JPG/PNG/OGG that are
 # most of the payload for under 1% gain and a far slower build.
-ZIP = aces-data.zip
+ZIP = zip -q -n .jpg:.png:.ogg:.pk3 -@
 
 .PHONY: zip
 zip: manifest
-	@echo "Writing $(ZIP)..."
-	@rm -f $(ZIP)
-	@cd $(TARGET) && zip -r -q -n .jpg:.png:.ogg:.pk3 ../$(ZIP) $(GAME_DIRS) -x '*/.DS_Store'
-	@echo "Wrote $$(du -h $(ZIP) | cut -f1 | tr -d ' \t') to $(ZIP)."
+	rm -f aces-data.zip aces-data-maps.zip
+	(echo manifest.mf; python3 packages.py list common aircraft) | sed 's|^|aces/|' | (cd $(TARGET) && $(ZIP) ../aces-data.zip)
+	python3 packages.py list maps | sed 's|^|aces/|' | (cd $(TARGET) && $(ZIP) ../aces-data-maps.zip)
+	@ls -l aces-data.zip aces-data-maps.zip
 
+# The .deb and .rpm packages, for a release of VERSION: see packages.py.
+.PHONY: packages
+packages:
+	python3 packages.py linux $(VERSION)
 
 # Compact git history to reclaim disk space. Purges history of all files that
 # no longer exist in the working tree (deleted binaries, old assets, etc.).

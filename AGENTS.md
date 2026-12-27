@@ -45,10 +45,17 @@ the push up at its next start-up.
 
 - You MUST NOT push to `main` unless Jay asks you to.
 - You MUST NOT edit `manifest.mf` by hand. CI owns it.
-- A tag `v*` runs `release.yml`, which publishes `target/` to the bucket too, and releases
-  `aces-data.zip` as this repository's latest release. A fresh Aces installation starts from that
-  archive, by that name, and it MUST hold `aces/manifest.mf` at its root. It holds only what is
-  committed: a map whose pk3 is not committed is not in it.
+- A tag `v*` runs `release.yml`, which publishes `target/` to the bucket too, and makes this
+  repository's latest release. It holds only what is committed: a map whose pk3 is not committed is
+  not in it.
+- A fresh Aces installation starts from that release's archives, `aces-data.zip` and
+  `aces-data-maps.zip`, by those names (`PRODUCT_DATA_ARCHIVES` in `../quetoo/configure.ac`), and
+  the first MUST hold `aces/manifest.mf` at its root.
+- A package-managed Linux installation, a dedicated server's among them, has no installer: it takes
+  the release's `.deb` or `.rpm` packages, by `aces-update`. `packages.py` makes them, one for each map
+  and others for the rest, and says which file goes in which.
+- GitHub holds each file of a release to 2 GiB, on every plan. The largest today are
+  `aces-data-maps.zip`, of 1.4 GB, and `aces-data-aircraft`.
 - An Aces build syncs `aces` file by file from `https://wickedoldgames-aces-data.s3.amazonaws.com`,
   the bucket `wickedoldgames-aces-data`, which `ACES_DATA_S3_BUCKET` names. An Aces release and a
   data release are independent: the installer takes whatever this repository's latest release is,
