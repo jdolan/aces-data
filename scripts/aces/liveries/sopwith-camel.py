@@ -114,8 +114,19 @@ def painted(rects, bright=True, margin=5, keep_circles=()):
 
 LETTERS = [(675, 1385, 868, 1655), (1140, 1385, 1212, 1655), (878, 1550, 950, 1612),
            (675, 545, 868, 808), (1140, 545, 1212, 808)]
-ROUNDELS = [(1003, 1488, 108), (1003, 651, 108)]
+# the roundels, which stay: their centres, measured in the clean skin, and how far out the erasing leaves them; RING is
+# where their white rings end. A wider circle kept the ends of the white bars beside them.
+RING = 97.8
+ROUNDELS = [(1002.2, 1495.7, RING + 0.7), (1004.0, 651.8, RING + 0.7)]
 PLATES = [(1342, 1452, 1466, 1484), (1342, 599, 1466, 631)]
+
+
+def roundels(X, Y):
+    """The roundels and a little about them: what a letter painted out beside one is not filled from. The port
+    side's step, outlined in white, lies against its roundel's ring."""
+    return np.any([np.hypot(X - cx, Y - cy) < RING + 4 for cx, cy, _ in ROUNDELS], axis=0)
+
+
 RUDDER_TEXT = [(1725, 430, 1805, 492), (1685, 484, 1835, 548), (1715, 1280, 1800, 1340), (1685, 1334, 1830, 1398)]
 
 ABOUT = {
@@ -127,7 +138,8 @@ LIVERIES = {
     'barker': {
         'camel_side': [
             # the default's letters, bars and serial painted out
-            dict(op='erase', texels=painted(LETTERS, margin=9, keep_circles=ROUNDELS), soften=11, grain=True),
+            dict(op='erase', texels=painted(LETTERS, margin=9, keep_circles=ROUNDELS), avoid=roundels, soften=11,
+                 grain=True),
             dict(op='erase', texels=painted(PLATES, bright=False, margin=3), soften=5),
             dict(op='erase', texels=painted(RUDDER_TEXT, bright=False, margin=3), soften=5),
             # the cowl and nose, aluminium in the texture at its left edge
@@ -171,16 +183,117 @@ def serial_marks(serial):
 COWL_PARTS = r'/(cowl|tank-fuel|fuselage-duct|engine-air-intake|cartridge-chute|fuselage-cover-plate-[PS])$'
 
 
+RUDDERS = [(1688, 395, 1862, 690), (1688, 1235, 1862, 1525)]        # the rudder's two sides on the sheet
+LUMA = np.array([0.2126, 0.7152, 0.0722], np.float32)
+
+
+def sheet(P):
+    """Each texel's column and row, in texels of a 2048 sheet."""
+    h, w = P['x'].shape
+    Y, X = np.mgrid[0:h, 0:w]
+    return X * (2048.0 / w), Y * (2048.0 / h)
+
+
+def within(X, Y, rects):
+    return np.any([(X >= x0) & (X < x1) & (Y >= y0) & (Y < y1) for x0, y0, x1, y1 in rects], axis=0)
+
+
+def step_at(x, value, low, high):
+    """Where `value`, which steps once along x between `low` and `high`, passes halfway."""
+    edges = np.arange(low, high + 1e-6, 0.002)
+    which = np.digitize(x, edges)
+    mids = (edges[:-1] + edges[1:]) / 2
+    have = np.array([(which == i).any() for i in range(1, len(edges))])
+    profile = np.array([value[which == i].mean() for i in np.nonzero(have)[0] + 1])
+    mids = mids[have]
+    half = (profile[:6].mean() + profile[-6:].mean()) / 2
+    side = profile > half
+    i = int(np.nonzero(side != side[0])[0][0])
+    t = (half - profile[i - 1]) / (profile[i] - profile[i - 1])
+    return float(mids[i - 1] + t * (mids[i] - mids[i - 1]))
+
+
+def plain_rudder(P, N):
+    """The rudder's stripes where its serial was, with no serial: each texel's stripe from its place, between the
+    edges the clean skin has them at, and the linen's light and dark from the clean skin, taken where the serial
+    was from the same stripe below it. All of the serial's box is laid so, not its ink alone: the letters are
+    drawn with a light edge, which is no darker than the paint and would stay. Painting the serial out with what
+    lay about it took white into the blue stripe, where the 4 crossed its edge."""
+    clean = Image.open(os.path.join(CLEAN, 'camel_side.jpg')).convert('RGB')
+    h, w = P['x'].shape
+    if clean.size != (w, h):
+        clean = clean.resize((w, h), Image.LANCZOS)
+    clean = np.asarray(clean, np.float32) / 255
+    lum = clean @ LUMA
+    X, Y = sheet(P)
+    x, y = P['x'], P['y']
+    edge = marks.soft(P)
+    lettered = within(X, Y, RUDDER_TEXT)
+    colour, cover = np.zeros(clean.shape, np.float32), np.zeros(lum.shape, np.float32)
+    for rect in RUDDERS:
+        on = P['used'] & within(X, Y, [rect]) & (x < -2.335) & (x > -2.89)
+        plain = on & ~lettered
+        below = plain & (y > 0.05) & (y < 0.29)         # below the serial, where the rudder is its full chord
+        a = step_at(x[below], clean[..., 1][below], -2.74, -2.62)           # red aft of it, white forward
+        b = step_at(x[below], clean[..., 0][below], -2.56, -2.40)           # white aft of it, blue forward
+        which = (x > a).astype(int) + (x > b).astype(int)                   # 0 red, 1 white, 2 blue
+        clear = (np.abs(x - a) > 2.5 * edge) & (np.abs(x - b) > 2.5 * edge)
+        paint, shade = [], np.ones(lum.shape, np.float32)
+        for k in range(3):
+            paint.append(np.median(clean[plain & clear & (which == k)], axis=0))
+            stripe = on & (which == k)
+            shade[stripe] = lum[stripe] / (paint[k] @ LUMA)
+        valid = on & clear & ~ndimage.binary_dilation(lettered, iterations=4)
+        # the linen's broad light and dark, from as near as there is any
+        broad = np.ones(lum.shape, np.float32)
+        for sigma in (40, 15, 5):
+            weight = ndimage.gaussian_filter(valid.astype(np.float32), sigma)
+            total = ndimage.gaussian_filter(np.where(valid, shade, 0), sigma)
+            broad = np.where(weight > 0.05, total / np.maximum(weight, 1e-3), broad)
+        # the weave where the serial was: that of the same stripe below it, where the rudder is its full chord
+        # (or above it, where there is none below), about its own broad light
+        weave = np.ones(lum.shape, np.float32)
+        within_it = valid & ndimage.binary_erosion(P['used'], iterations=4)        # not the rudder's edge, lit
+        for rows in (125, -125):
+            by = int(round(rows * h / 2048))
+            weave = np.where(np.roll(within_it, by, axis=0), np.roll(shade / np.maximum(broad, 1e-3), by, axis=0),
+                             weave)
+        shade = np.where(valid, shade, broad * weave)
+        ca, cb = marks.cover(x - a, edge)[..., None], marks.cover(x - b, edge)[..., None]
+        rgb = (paint[0] * (1 - ca) + paint[1] * ca) * (1 - cb) + paint[2] * cb
+        near = ndimage.binary_dilation(lettered & on, iterations=int(round(8 * h / 2048)))
+        colour = np.where(on[..., None], np.clip(rgb * shade[..., None], 0, 1), colour)
+        cover = np.where(on, ndimage.gaussian_filter(near.astype(np.float32), 2.0 * h / 2048), cover)
+    return colour.astype(np.float32), cover.astype(np.float32)
+
+
 def painted_out():
     """The default's letters, bars, serial plates and rudder serial painted out (as barker does)."""
-    return [dict(op='erase', texels=painted(LETTERS, margin=9, keep_circles=ROUNDELS), soften=11, grain=True),
+    return [dict(op='erase', texels=painted(LETTERS, margin=9, keep_circles=ROUNDELS), avoid=roundels, soften=11,
+                 grain=True),
             dict(op='erase', texels=painted(PLATES, bright=False, margin=3), soften=5),
-            dict(op='erase', texels=painted(RUDDER_TEXT, bright=False, margin=3), soften=5)]
+            dict(op='draw', draw=plain_rudder, parts=r'/rudder-surface$')]
 
 
 # The default's letters, bars and serials are one machine's paint, not the airframe: the wear, the dirt and the shine
 # that every livery shares are laid on the skin with them painted out, so that no livery shows their ghost.
-UNDER = {'camel_side': painted_out()}
+# the default's serial panels, white and all, and the stencils below them
+PANELS = [(1326, 1441, 1483, 1495), (1326, 587, 1483, 642)]
+STENCILS = [(1330, 1517, 1388, 1562), (1331, 666, 1387, 713)]
+
+
+def markings_out():
+    """Every marking of the default's but its roundels painted out: its letters and bars, its stencils, its serial
+    panels whole and its rudder's serial. The wear is laid from this, so that a livery without a panel shows no
+    outline of one in its grime and shine."""
+    return [dict(op='erase', texels=painted(LETTERS, margin=9, keep_circles=ROUNDELS), avoid=roundels, soften=11,
+                 grain=True),
+            dict(op='erase', texels=painted(STENCILS, margin=4), soften=7, grain=True),
+            dict(op='erase', texels=boxes(*PANELS), soften=11, grain=True),
+            dict(op='draw', draw=plain_rudder, parts=r'/rudder-surface$')]
+
+
+UNDER = {'camel_side': markings_out()}
 
 # <<brown>>
 BROWN_PLATE, BROWN_RUDDER = serial_marks('B7270')
