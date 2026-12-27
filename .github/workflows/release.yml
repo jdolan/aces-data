@@ -58,7 +58,7 @@ jobs:
       run: aws s3 sync --delete target/ ${{ vars.ACES_DATA_S3_BUCKET }}
 
     # The installer unpacks the archives into its data directory, so their root is the game directory,
-    # aces/, whose manifest.mf the first holds. The engine looks for them by these names:
+    # aces/, whose manifest.mf aces-data.zip holds, and is unpacked last. The engine looks for them by these names:
     # PRODUCT_DATA_ARCHIVES in quetoo's configure.ac.
     - name: Build data archives
       run: |
