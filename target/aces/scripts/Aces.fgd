@@ -202,7 +202,7 @@
 	target(string) : "The targetname of its first waypoint"
 	aircraft(string) : "The aircraft that its crews fly, each <aircraft>[/<livery>], separated by spaces: the leader the first, and each wingman the next in turn"
 	ai(string) : "The AI players who crew it first, by name, separated by spaces; the rest are chosen at random from the roster"
-	count(integer) : "How many aircraft it flies, from 1 to 4" : 1
+	count(integer) : "How many aircraft it flies, from 1 to 8" : 1
 	delay(float) : "How long, in seconds, after the level begins that it first takes off" : 120
 	respawn(float) : "How long, in seconds, after a sortie ends that it takes off again, or -1 to fly only once" : 180
 	single_life(integer) : "Set to 1 for a flight whose crews, once shot down, do not fly again, as a named ace does not" : 0
