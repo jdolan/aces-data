@@ -29,12 +29,13 @@ MAPS_DIR ?= ../../../build/aces/maps
 # smaller one to the diffuse's, and parallax and its self-shadow would read a blur
 GROUND_PIXELS ?= 8192
 
-# parallax reads the ground's height, an image of the same size, named for the ground's diffuse and the same for every
-# season: the seasons' heights differ from summer's by a few levels of 255, so summer's rule writes it. It is black at the
-# 0.1th percentile of the relief and white at the 99.9th, where the few texels beyond them, a river's deepest bed, would
-# otherwise take the range that the ground needs. terrainfu prints the parallax that shifts the ground as deep as its
-# normal map shows; the ground's material says it.
-HEIGHT = --height-image $(GAME)/textures/$(1)/ground_height.jpg --height-range 0.1 99.9
+# one normal map and one height serve all four seasons of a ground, named for its diffuse, as ground_norm.jpg and
+# ground_height.jpg: the seasons' differ from summer's in a few of their texels, by a few levels of 255, and winter's snow
+# only softens the banks of the rivers, so summer's rule writes them. The specular maps are a season's own, for wet earth
+# and snow shine differently. Parallax reads the height, an image of the same size: the relief's fine part, from -2.5 to
+# +2.5 m, for the trenches and craters, not the land's swells, which would slide the ground against all that stands on it.
+# terrainfu prints the parallax that shifts the ground as deep as that; the ground's material says it.
+SUMMER = --normalmap $(GAME)/textures/$(1)/ground_norm.jpg --height-image $(GAME)/textures/$(1)/ground_height.jpg
 
 # the chart is an image of the whole terrain
 CHART_PIXELS ?= 4096
@@ -426,7 +427,7 @@ $(SEASONS:%=$(GAME)/textures/$(1)/ground-%.jpg): $(GAME)/textures/$(1)/ground-%.
 	$$(TERRAINFU) ground $$< $$@ --size $$($(1)_SIZE) $$($(1)_SIZE) --z-range $$($(1)_Z) $$($(1)_GROUND) --season $$* \
 	--terrain $(IMAGES_DIR)/$(1)-terrain.png --front $(IMAGES_DIR)/$(1)-front.png --city $(IMAGES_DIR)/$(1)-city.png \
 	--pixels $$(GROUND_PIXELS) \
-	--normalmap $$(@:.jpg=_norm.jpg) --specularmap $$(@:.jpg=_spec.jpg) $$(if $$(filter summer,$$*),$$(call HEIGHT,$(1))) \
+	--specularmap $$(@:.jpg=_spec.jpg) $$(if $$(filter summer,$$*),$$(call SUMMER,$(1))) \
 	$(if $($(1)_TERRACES),--gardens $(if $($(1)_TOWN),$(IMAGES_DIR)/$(1)-town.png)) \
 	$(if $($(1)_SURVEY),--survey $($(1)_SURVEY) --houses $(GAME)/charts/$(1)/terraces.dat) \
 	$(if $($(1)_SETTLED),--map $(MAPS_DIR)/$(1).map --buildings $(BUILDINGS) \
