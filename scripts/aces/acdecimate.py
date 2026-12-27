@@ -24,7 +24,7 @@ Each material of each OBJ is collapsed alone, in these steps:
     made one vertex, as the game shares a vertex among corners whose values are equal.
 
 Left as they are: the materials that `model.cfg` shows the aircraft's own pilot alone, which are his cockpit, and
-those that are seen through.
+the glass.
 
 Run it last, after acthin.py, with Python's -I; needs numpy, scipy and Blender (BLENDER names it, if it is not in
 /Applications or on the path). It leaves the GPU alone. An OBJ collapsed once is marked, and isn't collapsed again:
@@ -289,9 +289,12 @@ def decimate(directory, only=(), within=None, report=False, verbose=False):
             continue
         if acthin.THINNED not in mesh.head:
             sys.exit('%s: thin it first, with acthin.py' % model)
-        casts, both = acthin.materials(mesh)
-        clear = {mesh.material(g).split('/')[-1] for g in np.unique(mesh.group[both & ~casts])}
+        # glass: a material none of whose triangles hides what is behind it. One that is alpha tested hides where
+        # its picture is solid, as a gun's slotted jacket does, and is collapsed with the rest
+        casts = acthin.materials(mesh)[0]
         names = sorted({mesh.material(g).split('/')[-1] for g in range(len(mesh.groups))})
+        clear = {n for n in names
+                 if not casts[np.isin(mesh.group, [g for g in range(len(mesh.groups)) if mesh.material(g).split('/')[-1] == n])].any()}
         was, first, lines = len(mesh.f), len(mesh.grey), []
         for material in names:
             near = limits.get(material, limits.get('*'))

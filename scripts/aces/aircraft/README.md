@@ -39,7 +39,7 @@ anything earlier, bring back the OBJs from the commit before it was thinned (its
 cockpit's with them, which is the most that one may have (Jay, 27 December). Blender collapses each material's
 triangles as far as keeps its surface within the limit that the script's `WITHIN` names for the aircraft, in
 millimetres: Jay picks that from pictures at two or three strengths, as it changes what is seen. The rims, the
-paint's seams, the cockpit that only its own pilot sees and what is seen through stay as they are, and no part is
+paint's seams, the cockpit that only its own pilot sees and the glass stay as they are, and no part is
 dropped. It needs Blender, leaves the GPU alone, and marks an OBJ so that it isn't collapsed twice: to change a
 strength, bring back the thinned OBJs.
 
