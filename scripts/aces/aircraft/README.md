@@ -27,6 +27,14 @@ quetoo's `aofu.py`. **Bake last, what ships.** Whatever writes an OBJ again drop
 its models are copied over and split into their parts. `--all` bakes every still model but the card trees and the grass, whose
 corners are all in the open, so that there is nothing to shade.
 
+`../acthin.py <aircraft>` comes after it, for a model with far more triangles than show (the Sopwith Triplane): it
+takes out the repeats, the triangles that nobody can see and the corners that a flat area does not need, closes the
+hairlines in the skin that `../acweld.py` welds, lays a lip under each hinge line where a wing's skin stops short of
+its aileron's, and carries each vertex's grey. A thinned OBJ is marked, is not thinned again, and
+`../acocclusion.py` leaves it as it is. Thinning is the end of the line: the recipes that paint a model read its
+triangles, and paint a thinned one differently, so an aircraft's `rebuild.sh` stops at a thinned model. To change
+anything earlier, bring back the OBJs from the commit before it was thinned (its `NOTES.md` names it) and rebuild.
+
 ## Aircraft
 
 `<aircraft>/convert.sh [OUT ...]` converts one aircraft with `../ac2obj.py`, at full detail and with
