@@ -1,11 +1,14 @@
-Nieuport 28, a 3ds Max 2017 model exported by the FBX SDK 2017.0.1 on 24 May 2018, as
+Nieuport 28, the 3D model "Nieuport 28 C1 French WW1 biplane fighter" by wadimwall, from CGTrader:
+https://www.cgtrader.com/3d-models/aircraft/military-aircraft/nieuport-28-c1-french-ww1-biplane-fighter
+Its licence is not confirmed: neither the download nor this record holds one.
+
+It is a 3ds Max 2017 model exported by the FBX SDK 2017.0.1 on 24 May 2018, as
 Nieuport_28_FBX2017.FBX, with its textures in tex/: the airframe's colour and specular maps at 4096
 pixels (the folder N28_C1 that the FBX names, in the 94th Aero Squadron's livery), the Vickers gun's
 specular map, the ammunition chutes' colour, specular and bump maps, and a varnished wood. tex/'s
 4k_environment.png, a reflection map, is not used. The FBX is in centimetres, y up, nose toward -z,
 its +x the right wing: 32 nodes of meshes, which assimp 6.0 triangulates (`assimp dump -tri`) into
-260,547 triangles, every one of which is converted. Its file says nothing of where it was downloaded
-from.
+260,547 triangles, every one of which is converted.
 
 Left out, as not the aircraft's: the scene's backdrop (Background, 700 triangles, a studio sweep 200 m
 across), its camera, its four lights and the bones that swing the rudder's cables; and its five meshes
