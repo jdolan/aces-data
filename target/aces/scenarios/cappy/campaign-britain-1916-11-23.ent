@@ -479,7 +479,7 @@ Shoot down two, and land."
 }
 
 {
-	"classname" "misc_windsock"
+	"classname" "func_windsock"
 	"origin" "-6950.2 3514.9 524"
 	"angle" "0"
 }
@@ -550,7 +550,7 @@ Shoot down two, and land."
 }
 
 {
-	"classname" "misc_windsock"
+	"classname" "func_windsock"
 	"origin" "-5106.5 7017.9 688"
 	"angle" "0"
 }
@@ -621,7 +621,7 @@ Shoot down two, and land."
 }
 
 {
-	"classname" "misc_windsock"
+	"classname" "func_windsock"
 	"origin" "-6765.8 -1278.5 379"
 	"angle" "0"
 }
@@ -692,7 +692,7 @@ Shoot down two, and land."
 }
 
 {
-	"classname" "misc_windsock"
+	"classname" "func_windsock"
 	"origin" "-6765.8 -3490.9 421"
 	"angle" "0"
 }
@@ -763,7 +763,7 @@ Shoot down two, and land."
 }
 
 {
-	"classname" "misc_windsock"
+	"classname" "func_windsock"
 	"origin" "6765.8 1094.1 422"
 	"angle" "180"
 }
@@ -834,7 +834,7 @@ Shoot down two, and land."
 }
 
 {
-	"classname" "misc_windsock"
+	"classname" "func_windsock"
 	"origin" "5106.5 3306.5 442"
 	"angle" "180"
 }
@@ -905,7 +905,7 @@ Shoot down two, and land."
 }
 
 {
-	"classname" "misc_windsock"
+	"classname" "func_windsock"
 	"origin" "4737.8 -3514.9 363"
 	"angle" "180"
 }
@@ -976,7 +976,7 @@ Shoot down two, and land."
 }
 
 {
-	"classname" "misc_windsock"
+	"classname" "func_windsock"
 	"origin" "5475.2 -7202.2 562"
 	"angle" "180"
 }
@@ -984,7 +984,7 @@ Shoot down two, and land."
 // Bertangles hangars
 
 {
-	"classname" "misc_hangar"
+	"classname" "func_hangar"
 	"origin" "-7176.5 3213.5 524"
 	"angle" "0"
 	"model" "models/mapobjects/buildings/hangar/hangar-medium.obj"
@@ -993,19 +993,19 @@ Shoot down two, and land."
 }
 
 {
-	"classname" "misc_hangar"
+	"classname" "func_hangar"
 	"origin" "-7176.5 3283.5 524"
 	"angle" "0"
 }
 
 {
-	"classname" "misc_hangar"
+	"classname" "func_hangar"
 	"origin" "-7176.5 3353.5 524"
 	"angle" "0"
 }
 
 {
-	"classname" "misc_hangar"
+	"classname" "func_hangar"
 	"origin" "-7176.5 3423.5 524"
 	"angle" "0"
 	"model" "models/mapobjects/buildings/hangar/hangar-medium.obj"
@@ -1016,19 +1016,19 @@ Shoot down two, and land."
 // Allonville hangars
 
 {
-	"classname" "misc_hangar"
+	"classname" "func_hangar"
 	"origin" "-5332.8 6716.5 688"
 	"angle" "0"
 }
 
 {
-	"classname" "misc_hangar"
+	"classname" "func_hangar"
 	"origin" "-5332.8 6786.5 688"
 	"angle" "0"
 }
 
 {
-	"classname" "misc_hangar"
+	"classname" "func_hangar"
 	"origin" "-5332.8 6856.5 688"
 	"angle" "0"
 	"model" "models/mapobjects/buildings/hangar/hangar-medium.obj"
@@ -1037,7 +1037,7 @@ Shoot down two, and land."
 }
 
 {
-	"classname" "misc_hangar"
+	"classname" "func_hangar"
 	"origin" "-5332.8 6926.5 688"
 	"angle" "0"
 }
@@ -1045,7 +1045,7 @@ Shoot down two, and land."
 // Vert Galant hangars
 
 {
-	"classname" "misc_hangar"
+	"classname" "func_hangar"
 	"origin" "-6998.6 -1579.9 379"
 	"angle" "0"
 	"model" "models/mapobjects/buildings/hangar/hangar-large.obj"
@@ -1054,13 +1054,13 @@ Shoot down two, and land."
 }
 
 {
-	"classname" "misc_hangar"
+	"classname" "func_hangar"
 	"origin" "-6992.1 -1509.9 379"
 	"angle" "0"
 }
 
 {
-	"classname" "misc_hangar"
+	"classname" "func_hangar"
 	"origin" "-6992.1 -1439.9 379"
 	"angle" "0"
 	"model" "models/mapobjects/buildings/hangar/hangar-medium.obj"
@@ -1069,7 +1069,7 @@ Shoot down two, and land."
 }
 
 {
-	"classname" "misc_hangar"
+	"classname" "func_hangar"
 	"origin" "-6992.1 -1369.9 379"
 	"angle" "0"
 }
@@ -1077,13 +1077,13 @@ Shoot down two, and land."
 // Villers-Bretonneux hangars
 
 {
-	"classname" "misc_hangar"
+	"classname" "func_hangar"
 	"origin" "-6992.1 -3792.3 421"
 	"angle" "0"
 }
 
 {
-	"classname" "misc_hangar"
+	"classname" "func_hangar"
 	"origin" "-6992.1 -3722.3 421"
 	"angle" "0"
 	"model" "models/mapobjects/buildings/hangar/hangar-medium.obj"
@@ -1092,7 +1092,7 @@ Shoot down two, and land."
 }
 
 {
-	"classname" "misc_hangar"
+	"classname" "func_hangar"
 	"origin" "-6992.1 -3652.3 421"
 	"angle" "0"
 	"model" "models/mapobjects/buildings/hangar/hangar-medium.obj"
@@ -1101,7 +1101,7 @@ Shoot down two, and land."
 }
 
 {
-	"classname" "misc_hangar"
+	"classname" "func_hangar"
 	"origin" "-6992.1 -3582.3 421"
 	"angle" "0"
 }
@@ -1109,19 +1109,19 @@ Shoot down two, and land."
 // Cappy hangars
 
 {
-	"classname" "misc_hangar"
+	"classname" "func_hangar"
 	"origin" "6992.1 1185.5 422"
 	"angle" "180"
 }
 
 {
-	"classname" "misc_hangar"
+	"classname" "func_hangar"
 	"origin" "6992.1 1255.5 422"
 	"angle" "180"
 }
 
 {
-	"classname" "misc_hangar"
+	"classname" "func_hangar"
 	"origin" "6992.1 1325.5 422"
 	"angle" "180"
 	"model" "models/mapobjects/buildings/hangar/hangar-medium.obj"
@@ -1130,7 +1130,7 @@ Shoot down two, and land."
 }
 
 {
-	"classname" "misc_hangar"
+	"classname" "func_hangar"
 	"origin" "6998.6 1395.5 422"
 	"angle" "180"
 	"model" "models/mapobjects/buildings/hangar/hangar-large.obj"
@@ -1141,19 +1141,19 @@ Shoot down two, and land."
 // Bernes hangars
 
 {
-	"classname" "misc_hangar"
+	"classname" "func_hangar"
 	"origin" "5332.8 3397.9 442"
 	"angle" "180"
 }
 
 {
-	"classname" "misc_hangar"
+	"classname" "func_hangar"
 	"origin" "5332.8 3467.9 442"
 	"angle" "180"
 }
 
 {
-	"classname" "misc_hangar"
+	"classname" "func_hangar"
 	"origin" "5332.8 3537.9 442"
 	"angle" "180"
 	"model" "models/mapobjects/buildings/hangar/hangar-medium.obj"
@@ -1162,7 +1162,7 @@ Shoot down two, and land."
 }
 
 {
-	"classname" "misc_hangar"
+	"classname" "func_hangar"
 	"origin" "5332.8 3607.9 442"
 	"angle" "180"
 }
@@ -1170,13 +1170,13 @@ Shoot down two, and land."
 // Peronne hangars
 
 {
-	"classname" "misc_hangar"
+	"classname" "func_hangar"
 	"origin" "4964.1 -3423.5 363"
 	"angle" "180"
 }
 
 {
-	"classname" "misc_hangar"
+	"classname" "func_hangar"
 	"origin" "4964.1 -3353.5 363"
 	"angle" "180"
 	"model" "models/mapobjects/buildings/hangar/hangar-medium.obj"
@@ -1185,13 +1185,13 @@ Shoot down two, and land."
 }
 
 {
-	"classname" "misc_hangar"
+	"classname" "func_hangar"
 	"origin" "4964.1 -3283.5 363"
 	"angle" "180"
 }
 
 {
-	"classname" "misc_hangar"
+	"classname" "func_hangar"
 	"origin" "4964.1 -3213.5 363"
 	"angle" "180"
 	"model" "models/mapobjects/buildings/hangar/hangar-medium.obj"
@@ -1202,7 +1202,7 @@ Shoot down two, and land."
 // Cartigny hangars
 
 {
-	"classname" "misc_hangar"
+	"classname" "func_hangar"
 	"origin" "5701.5 -7110.8 562"
 	"angle" "180"
 	"model" "models/mapobjects/buildings/hangar/hangar-medium.obj"
@@ -1211,19 +1211,19 @@ Shoot down two, and land."
 }
 
 {
-	"classname" "misc_hangar"
+	"classname" "func_hangar"
 	"origin" "5701.5 -7040.8 562"
 	"angle" "180"
 }
 
 {
-	"classname" "misc_hangar"
+	"classname" "func_hangar"
 	"origin" "5701.5 -6970.8 562"
 	"angle" "180"
 }
 
 {
-	"classname" "misc_hangar"
+	"classname" "func_hangar"
 	"origin" "5708 -6900.8 562"
 	"angle" "180"
 	"model" "models/mapobjects/buildings/hangar/hangar-large.obj"
@@ -1462,28 +1462,28 @@ Shoot down two, and land."
 
 // Bertangles
 {
-	"classname" "misc_aircraft_team1"
+	"classname" "func_aircraft_team1"
 	"origin" "-7137.27 3213.5 524"
 	"angle" "11.76"
 	"aircraft" "airco-dh2"
 }
 
 {
-	"classname" "misc_aircraft_team1"
+	"classname" "func_aircraft_team1"
 	"origin" "-7137.27 3283.5 524"
 	"angle" "1.39"
 	"aircraft" "airco-dh2"
 }
 
 {
-	"classname" "misc_aircraft_team1"
+	"classname" "func_aircraft_team1"
 	"origin" "-7137.27 3353.5 524"
 	"angle" "359.54"
 	"aircraft" "airco-dh2"
 }
 
 {
-	"classname" "misc_aircraft_team1"
+	"classname" "func_aircraft_team1"
 	"origin" "-7137.27 3423.5 524"
 	"angle" "358.77"
 	"aircraft" "airco-dh2"

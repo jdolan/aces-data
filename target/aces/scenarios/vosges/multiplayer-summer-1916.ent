@@ -54,7 +54,7 @@ Four completes the objective; 20 objective points ends the match."
 }
 
 {
-	"classname" "misc_balloon_team1"
+	"classname" "func_balloon_team1"
 	"origin" "1737 3443 2135"
 	"angle" "180"
 	"height" "700"
@@ -62,7 +62,7 @@ Four completes the objective; 20 objective points ends the match."
 }
 
 {
-	"classname" "misc_balloon_team1"
+	"classname" "func_balloon_team1"
 	"origin" "2156 -3192 1706"
 	"angle" "180"
 	"height" "700"
@@ -70,7 +70,7 @@ Four completes the objective; 20 objective points ends the match."
 }
 
 {
-	"classname" "misc_balloon_team2"
+	"classname" "func_balloon_team2"
 	"origin" "4130 3626 1817"
 	"angle" "180"
 	"height" "700"
@@ -78,7 +78,7 @@ Four completes the objective; 20 objective points ends the match."
 }
 
 {
-	"classname" "misc_balloon_team2"
+	"classname" "func_balloon_team2"
 	"origin" "4389 -2313 1693"
 	"angle" "180"
 	"height" "700"
@@ -283,13 +283,13 @@ Four completes the objective; 20 objective points ends the match."
 }
 
 {
-	"classname" "misc_hangar"
+	"classname" "func_hangar"
 	"origin" "2327.32 -4345.08 300"
 	"angle" "0"
 }
 
 {
-	"classname" "misc_hangar"
+	"classname" "func_hangar"
 	"origin" "2303.38 -4279.31 300"
 	"angle" "0"
 	"model" "models/mapobjects/buildings/hangar/hangar-medium.obj"
@@ -298,7 +298,7 @@ Four completes the objective; 20 objective points ends the match."
 }
 
 {
-	"classname" "misc_hangar"
+	"classname" "func_hangar"
 	"origin" "2279.44 -4213.53 300"
 	"angle" "0"
 	"model" "models/mapobjects/buildings/hangar/hangar-medium.obj"
@@ -307,13 +307,13 @@ Four completes the objective; 20 objective points ends the match."
 }
 
 {
-	"classname" "misc_hangar"
+	"classname" "func_hangar"
 	"origin" "2255.5 -4147.75 300"
 	"angle" "0"
 }
 
 {
-	"classname" "misc_windsock"
+	"classname" "func_windsock"
 	"origin" "2425.04 -3984.94 300"
 	"angle" "20"
 }
@@ -385,13 +385,13 @@ Four completes the objective; 20 objective points ends the match."
 }
 
 {
-	"classname" "misc_hangar"
+	"classname" "func_hangar"
 	"origin" "-297.68 -3407.58 319"
 	"angle" "0"
 }
 
 {
-	"classname" "misc_hangar"
+	"classname" "func_hangar"
 	"origin" "-321.62 -3341.81 319"
 	"angle" "0"
 	"model" "models/mapobjects/buildings/hangar/hangar-medium.obj"
@@ -400,19 +400,19 @@ Four completes the objective; 20 objective points ends the match."
 }
 
 {
-	"classname" "misc_hangar"
+	"classname" "func_hangar"
 	"origin" "-345.56 -3276.03 319"
 	"angle" "0"
 }
 
 {
-	"classname" "misc_hangar"
+	"classname" "func_hangar"
 	"origin" "-369.5 -3210.25 319"
 	"angle" "0"
 }
 
 {
-	"classname" "misc_windsock"
+	"classname" "func_windsock"
 	"origin" "-199.96 -3047.44 319"
 	"angle" "20"
 }
@@ -484,7 +484,7 @@ Four completes the objective; 20 objective points ends the match."
 }
 
 {
-	"classname" "misc_hangar"
+	"classname" "func_hangar"
 	"origin" "-1643.87 -7477.55 322"
 	"angle" "0"
 	"model" "models/mapobjects/buildings/hangar/hangar-medium.obj"
@@ -493,19 +493,19 @@ Four completes the objective; 20 objective points ends the match."
 }
 
 {
-	"classname" "misc_hangar"
+	"classname" "func_hangar"
 	"origin" "-1656.03 -7408.61 322"
 	"angle" "0"
 }
 
 {
-	"classname" "misc_hangar"
+	"classname" "func_hangar"
 	"origin" "-1668.18 -7339.68 322"
 	"angle" "0"
 }
 
 {
-	"classname" "misc_hangar"
+	"classname" "func_hangar"
 	"origin" "-1680.34 -7270.74 322"
 	"angle" "0"
 	"model" "models/mapobjects/buildings/hangar/hangar-medium.obj"
@@ -514,7 +514,7 @@ Four completes the objective; 20 objective points ends the match."
 }
 
 {
-	"classname" "misc_windsock"
+	"classname" "func_windsock"
 	"origin" "-1485.1 -7139.85 322"
 	"angle" "10"
 }
@@ -586,7 +586,7 @@ Four completes the objective; 20 objective points ends the match."
 }
 
 {
-	"classname" "misc_hangar"
+	"classname" "func_hangar"
 	"origin" "-5412.93 -7278.38 362"
 	"angle" "0"
 	"model" "models/mapobjects/buildings/hangar/hangar-large.obj"
@@ -595,7 +595,7 @@ Four completes the objective; 20 objective points ends the match."
 }
 
 {
-	"classname" "misc_hangar"
+	"classname" "func_hangar"
 	"origin" "-5409.17 -7209.07 362"
 	"angle" "0"
 	"model" "models/mapobjects/buildings/hangar/hangar-medium.obj"
@@ -604,19 +604,19 @@ Four completes the objective; 20 objective points ends the match."
 }
 
 {
-	"classname" "misc_hangar"
+	"classname" "func_hangar"
 	"origin" "-5418.92 -7139.75 362"
 	"angle" "0"
 }
 
 {
-	"classname" "misc_hangar"
+	"classname" "func_hangar"
 	"origin" "-5428.66 -7070.43 362"
 	"angle" "0"
 }
 
 {
-	"classname" "misc_windsock"
+	"classname" "func_windsock"
 	"origin" "-5228.97 -6946.43 362"
 	"angle" "8"
 }
@@ -688,19 +688,19 @@ Four completes the objective; 20 objective points ends the match."
 }
 
 {
-	"classname" "misc_hangar"
+	"classname" "func_hangar"
 	"origin" "5994.5 -6772.75 282"
 	"angle" "180"
 }
 
 {
-	"classname" "misc_hangar"
+	"classname" "func_hangar"
 	"origin" "5970.56 -6838.53 282"
 	"angle" "180"
 }
 
 {
-	"classname" "misc_hangar"
+	"classname" "func_hangar"
 	"origin" "5946.62 -6904.31 282"
 	"angle" "180"
 	"model" "models/mapobjects/buildings/hangar/hangar-medium.obj"
@@ -709,13 +709,13 @@ Four completes the objective; 20 objective points ends the match."
 }
 
 {
-	"classname" "misc_hangar"
+	"classname" "func_hangar"
 	"origin" "5922.68 -6970.08 282"
 	"angle" "180"
 }
 
 {
-	"classname" "misc_windsock"
+	"classname" "func_windsock"
 	"origin" "5688.15 -6985.82 282"
 	"angle" "160"
 }
@@ -787,7 +787,7 @@ Four completes the objective; 20 objective points ends the match."
 }
 
 {
-	"classname" "misc_hangar"
+	"classname" "func_hangar"
 	"origin" "7253.23 -1119.2 272"
 	"angle" "180"
 	"model" "models/mapobjects/buildings/hangar/hangar-medium.obj"
@@ -796,13 +796,13 @@ Four completes the objective; 20 objective points ends the match."
 }
 
 {
-	"classname" "misc_hangar"
+	"classname" "func_hangar"
 	"origin" "7271.35 -1186.81 272"
 	"angle" "180"
 }
 
 {
-	"classname" "misc_hangar"
+	"classname" "func_hangar"
 	"origin" "7289.46 -1254.43 272"
 	"angle" "180"
 	"model" "models/mapobjects/buildings/hangar/hangar-medium.obj"
@@ -811,13 +811,13 @@ Four completes the objective; 20 objective points ends the match."
 }
 
 {
-	"classname" "misc_hangar"
+	"classname" "func_hangar"
 	"origin" "7307.58 -1322.04 272"
 	"angle" "180"
 }
 
 {
-	"classname" "misc_windsock"
+	"classname" "func_windsock"
 	"origin" "7124.49 -1469.45 272"
 	"angle" "195"
 }
@@ -889,25 +889,25 @@ Four completes the objective; 20 objective points ends the match."
 }
 
 {
-	"classname" "misc_hangar"
+	"classname" "func_hangar"
 	"origin" "7092.08 2204.03 266"
 	"angle" "180"
 }
 
 {
-	"classname" "misc_hangar"
+	"classname" "func_hangar"
 	"origin" "7099.4 2134.42 266"
 	"angle" "180"
 }
 
 {
-	"classname" "misc_hangar"
+	"classname" "func_hangar"
 	"origin" "7106.71 2064.8 266"
 	"angle" "180"
 }
 
 {
-	"classname" "misc_hangar"
+	"classname" "func_hangar"
 	"origin" "7114.03 1995.18 266"
 	"angle" "180"
 	"model" "models/mapobjects/buildings/hangar/hangar-medium.obj"
@@ -916,7 +916,7 @@ Four completes the objective; 20 objective points ends the match."
 }
 
 {
-	"classname" "misc_windsock"
+	"classname" "func_windsock"
 	"origin" "6910.14 1878.23 266"
 	"angle" "186"
 }
@@ -988,13 +988,13 @@ Four completes the objective; 20 objective points ends the match."
 }
 
 {
-	"classname" "misc_hangar"
+	"classname" "func_hangar"
 	"origin" "7805.18 5834.56 249"
 	"angle" "180"
 }
 
 {
-	"classname" "misc_hangar"
+	"classname" "func_hangar"
 	"origin" "7826.81 5767.99 249"
 	"angle" "180"
 	"model" "models/mapobjects/buildings/hangar/hangar-medium.obj"
@@ -1003,13 +1003,13 @@ Four completes the objective; 20 objective points ends the match."
 }
 
 {
-	"classname" "misc_hangar"
+	"classname" "func_hangar"
 	"origin" "7848.44 5701.41 249"
 	"angle" "180"
 }
 
 {
-	"classname" "misc_hangar"
+	"classname" "func_hangar"
 	"origin" "7888.57 5634.84 249"
 	"angle" "180"
 	"model" "models/mapobjects/buildings/hangar/hangar-large.obj"
@@ -1018,7 +1018,7 @@ Four completes the objective; 20 objective points ends the match."
 }
 
 {
-	"classname" "misc_windsock"
+	"classname" "func_windsock"
 	"origin" "7694.95 5478.05 249"
 	"angle" "198"
 }
@@ -1397,28 +1397,28 @@ Four completes the objective; 20 objective points ends the match."
 
 // Thann
 {
-	"classname" "misc_aircraft_team1"
+	"classname" "func_aircraft_team1"
 	"origin" "2364.86 -4331.42 299.92"
 	"angle" "6.35"
 	"aircraft" "nieuport-17"
 }
 
 {
-	"classname" "misc_aircraft_team1"
+	"classname" "func_aircraft_team1"
 	"origin" "2341.07 -4265.59 299.92"
 	"angle" "14.61"
 	"aircraft" "nieuport-11"
 }
 
 {
-	"classname" "misc_aircraft_team1"
+	"classname" "func_aircraft_team1"
 	"origin" "2316.98 -4199.87 299.92"
 	"angle" "11.07"
 	"aircraft" "nieuport-17"
 }
 
 {
-	"classname" "misc_aircraft_team1"
+	"classname" "func_aircraft_team1"
 	"origin" "2293.19 -4134.03 299.92"
 	"angle" "8.77"
 	"aircraft" "nieuport-11"
@@ -1426,28 +1426,28 @@ Four completes the objective; 20 objective points ends the match."
 
 // Masevaux
 {
-	"classname" "misc_aircraft_team1"
+	"classname" "func_aircraft_team1"
 	"origin" "-260.14 -3393.92 319.46"
 	"angle" "30.99"
 	"aircraft" "nieuport-17"
 }
 
 {
-	"classname" "misc_aircraft_team1"
+	"classname" "func_aircraft_team1"
 	"origin" "-284.08 -3328.15 319.46"
 	"angle" "12.44"
 	"aircraft" "nieuport-17"
 }
 
 {
-	"classname" "misc_aircraft_team1"
+	"classname" "func_aircraft_team1"
 	"origin" "-308.02 -3262.37 319.46"
 	"angle" "8.24"
 	"aircraft" "nieuport-17"
 }
 
 {
-	"classname" "misc_aircraft_team1"
+	"classname" "func_aircraft_team1"
 	"origin" "-331.96 -3196.59 319.46"
 	"angle" "27.31"
 	"aircraft" "nieuport-17"
@@ -1455,28 +1455,28 @@ Four completes the objective; 20 objective points ends the match."
 
 // Dannemarie
 {
-	"classname" "misc_aircraft_team1"
+	"classname" "func_aircraft_team1"
 	"origin" "-1604.98 -7470.69 322.44"
 	"angle" "8.74"
 	"aircraft" "caudron-g4"
 }
 
 {
-	"classname" "misc_aircraft_team1"
+	"classname" "func_aircraft_team1"
 	"origin" "-1616.53 -7401.64 322.44"
 	"angle" "10.83"
 	"aircraft" "nieuport-11"
 }
 
 {
-	"classname" "misc_aircraft_team1"
+	"classname" "func_aircraft_team1"
 	"origin" "-1629.44 -7332.85 322.44"
 	"angle" "7.94"
 	"aircraft" "sopwith-strutter"
 }
 
 {
-	"classname" "misc_aircraft_team1"
+	"classname" "func_aircraft_team1"
 	"origin" "-1641.45 -7263.88 322.44"
 	"angle" "357.23"
 	"aircraft" "caudron-g4"
@@ -1484,28 +1484,28 @@ Four completes the objective; 20 objective points ends the match."
 
 // Belfort
 {
-	"classname" "misc_aircraft_team1"
+	"classname" "func_aircraft_team1"
 	"origin" "-5360.59 -7271.02 362.06"
 	"angle" "20.49"
 	"aircraft" "caudron-g4"
 }
 
 {
-	"classname" "misc_aircraft_team1"
+	"classname" "func_aircraft_team1"
 	"origin" "-5370.07 -7203.57 362.06"
 	"angle" "21.89"
 	"aircraft" "caudron-g4"
 }
 
 {
-	"classname" "misc_aircraft_team1"
+	"classname" "func_aircraft_team1"
 	"origin" "-5379.26 -7134.18 362.06"
 	"angle" "6.38"
 	"aircraft" "spad-s7"
 }
 
 {
-	"classname" "misc_aircraft_team1"
+	"classname" "func_aircraft_team1"
 	"origin" "-5389.7 -7064.95 362.06"
 	"angle" "13.78"
 	"aircraft" "sopwith-strutter"
@@ -1513,28 +1513,28 @@ Four completes the objective; 20 objective points ends the match."
 
 // Cernay
 {
-	"classname" "misc_aircraft_team2"
+	"classname" "func_aircraft_team2"
 	"origin" "5957.47 -6759.27 282.32"
 	"angle" "162.07"
 	"aircraft" "fokker-e3"
 }
 
 {
-	"classname" "misc_aircraft_team2"
+	"classname" "func_aircraft_team2"
 	"origin" "5933.53 -6825.05 282.32"
 	"angle" "160"
 	"aircraft" "fokker-e3"
 }
 
 {
-	"classname" "misc_aircraft_team2"
+	"classname" "func_aircraft_team2"
 	"origin" "5909.59 -6890.83 282.32"
 	"angle" "146.31"
 	"aircraft" "fokker-e3"
 }
 
 {
-	"classname" "misc_aircraft_team2"
+	"classname" "func_aircraft_team2"
 	"origin" "5885.65 -6956.6 282.32"
 	"angle" "172.85"
 	"aircraft" "fokker-e3"
@@ -1542,28 +1542,28 @@ Four completes the objective; 20 objective points ends the match."
 
 // Bollwiller
 {
-	"classname" "misc_aircraft_team2"
+	"classname" "func_aircraft_team2"
 	"origin" "7215.16 -1129.4 272.22"
 	"angle" "208.41"
 	"aircraft" "fokker-e3"
 }
 
 {
-	"classname" "misc_aircraft_team2"
+	"classname" "func_aircraft_team2"
 	"origin" "7233 -1197.09 272.22"
 	"angle" "181.87"
 	"aircraft" "halberstadt-d3"
 }
 
 {
-	"classname" "misc_aircraft_team2"
+	"classname" "func_aircraft_team2"
 	"origin" "7251.4 -1264.63 272.22"
 	"angle" "208.8"
 	"aircraft" "fokker-e3"
 }
 
 {
-	"classname" "misc_aircraft_team2"
+	"classname" "func_aircraft_team2"
 	"origin" "7269.23 -1332.32 272.22"
 	"angle" "185.4"
 	"aircraft" "halberstadt-d3"
@@ -1571,28 +1571,28 @@ Four completes the objective; 20 objective points ends the match."
 
 // Ensisheim
 {
-	"classname" "misc_aircraft_team2"
+	"classname" "func_aircraft_team2"
 	"origin" "7053.24 2199.95 265.77"
 	"angle" "189.26"
 	"aircraft" "albatros-c3"
 }
 
 {
-	"classname" "misc_aircraft_team2"
+	"classname" "func_aircraft_team2"
 	"origin" "7060.2 2130.3 265.77"
 	"angle" "198.03"
 	"aircraft" "fokker-e3"
 }
 
 {
-	"classname" "misc_aircraft_team2"
+	"classname" "func_aircraft_team2"
 	"origin" "7067.88 2060.72 265.77"
 	"angle" "197.17"
 	"aircraft" "albatros-c3"
 }
 
 {
-	"classname" "misc_aircraft_team2"
+	"classname" "func_aircraft_team2"
 	"origin" "7074.84 1991.06 265.77"
 	"angle" "188.03"
 	"aircraft" "fokker-e3"
@@ -1600,28 +1600,28 @@ Four completes the objective; 20 objective points ends the match."
 
 // Colmar
 {
-	"classname" "misc_aircraft_team2"
+	"classname" "func_aircraft_team2"
 	"origin" "7767.82 5822.42 249.2"
 	"angle" "187.3"
 	"aircraft" "albatros-b2"
 }
 
 {
-	"classname" "misc_aircraft_team2"
+	"classname" "func_aircraft_team2"
 	"origin" "7789.67 5755.92 249.2"
 	"angle" "204.27"
 	"aircraft" "albatros-c3"
 }
 
 {
-	"classname" "misc_aircraft_team2"
+	"classname" "func_aircraft_team2"
 	"origin" "7810.69 5689.14 249.2"
 	"angle" "211.12"
 	"aircraft" "halberstadt-d3"
 }
 
 {
-	"classname" "misc_aircraft_team2"
+	"classname" "func_aircraft_team2"
 	"origin" "7834.48 5617.26 249.2"
 	"angle" "193.63"
 	"aircraft" "albatros-b2"

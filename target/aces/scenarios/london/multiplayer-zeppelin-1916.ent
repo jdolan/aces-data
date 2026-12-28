@@ -79,12 +79,12 @@ Burn one for 10 points; each mark they bomb is 3 for them. 20 win."
 	"angles" "0 0 0"
 }
 {
-	"classname" "misc_hangar"
+	"classname" "func_hangar"
 	"origin" "-7050 6196 88.1"
 	"angle" "0"
 }
 {
-	"classname" "misc_hangar"
+	"classname" "func_hangar"
 	"origin" "-7050 6265 88.1"
 	"angle" "0"
 	"model" "models/mapobjects/buildings/hangar/hangar-medium.obj"
@@ -92,17 +92,17 @@ Burn one for 10 points; each mark they bomb is 3 for them. 20 win."
 	"maxs" "14.97 11.36 10.8"
 }
 {
-	"classname" "misc_hangar"
+	"classname" "func_hangar"
 	"origin" "-7050 6335 88.1"
 	"angle" "0"
 }
 {
-	"classname" "misc_hangar"
+	"classname" "func_hangar"
 	"origin" "-7050 6404 88.1"
 	"angle" "0"
 }
 {
-	"classname" "misc_windsock"
+	"classname" "func_windsock"
 	"origin" "-6750 6450 88.1"
 }
 {
@@ -139,7 +139,7 @@ Burn one for 10 points; each mark they bomb is 3 for them. 20 win."
 	"angles" "0 0 0"
 }
 {
-	"classname" "misc_hangar"
+	"classname" "func_hangar"
 	"origin" "6350 6296 14.2"
 	"angle" "0"
 	"model" "models/mapobjects/buildings/hangar/hangar-medium.obj"
@@ -147,17 +147,17 @@ Burn one for 10 points; each mark they bomb is 3 for them. 20 win."
 	"maxs" "14.97 11.36 10.8"
 }
 {
-	"classname" "misc_hangar"
+	"classname" "func_hangar"
 	"origin" "6350 6365 14.2"
 	"angle" "0"
 }
 {
-	"classname" "misc_hangar"
+	"classname" "func_hangar"
 	"origin" "6350 6435 14.2"
 	"angle" "0"
 }
 {
-	"classname" "misc_hangar"
+	"classname" "func_hangar"
 	"origin" "6350 6504 14.2"
 	"angle" "0"
 	"model" "models/mapobjects/buildings/hangar/hangar-medium.obj"
@@ -165,7 +165,7 @@ Burn one for 10 points; each mark they bomb is 3 for them. 20 win."
 	"maxs" "14.97 11.36 10.8"
 }
 {
-	"classname" "misc_windsock"
+	"classname" "func_windsock"
 	"origin" "6650 6550 14.2"
 }
 {
@@ -202,7 +202,7 @@ Burn one for 10 points; each mark they bomb is 3 for them. 20 win."
 	"angles" "0 0 0"
 }
 {
-	"classname" "misc_hangar"
+	"classname" "func_hangar"
 	"origin" "4438 -3504 45.3"
 	"angle" "0"
 	"model" "models/mapobjects/buildings/hangar/hangar-large.obj"
@@ -210,12 +210,12 @@ Burn one for 10 points; each mark they bomb is 3 for them. 20 win."
 	"maxs" "22.5 26 12.8"
 }
 {
-	"classname" "misc_hangar"
+	"classname" "func_hangar"
 	"origin" "4450 -3435 45.3"
 	"angle" "0"
 }
 {
-	"classname" "misc_hangar"
+	"classname" "func_hangar"
 	"origin" "4450 -3365 45.3"
 	"angle" "0"
 	"model" "models/mapobjects/buildings/hangar/hangar-medium.obj"
@@ -223,12 +223,12 @@ Burn one for 10 points; each mark they bomb is 3 for them. 20 win."
 	"maxs" "14.97 11.36 10.8"
 }
 {
-	"classname" "misc_hangar"
+	"classname" "func_hangar"
 	"origin" "4450 -3296 45.3"
 	"angle" "0"
 }
 {
-	"classname" "misc_windsock"
+	"classname" "func_windsock"
 	"origin" "4750 -3250 45.3"
 }
 {
@@ -265,17 +265,17 @@ Burn one for 10 points; each mark they bomb is 3 for them. 20 win."
 	"angles" "0 0 0"
 }
 {
-	"classname" "misc_hangar"
+	"classname" "func_hangar"
 	"origin" "-5650 -5204 25.6"
 	"angle" "0"
 }
 {
-	"classname" "misc_hangar"
+	"classname" "func_hangar"
 	"origin" "-5650 -5135 25.6"
 	"angle" "0"
 }
 {
-	"classname" "misc_hangar"
+	"classname" "func_hangar"
 	"origin" "-5650 -5065 25.6"
 	"angle" "0"
 	"model" "models/mapobjects/buildings/hangar/hangar-medium.obj"
@@ -283,12 +283,12 @@ Burn one for 10 points; each mark they bomb is 3 for them. 20 win."
 	"maxs" "14.97 11.36 10.8"
 }
 {
-	"classname" "misc_hangar"
+	"classname" "func_hangar"
 	"origin" "-5650 -4996 25.6"
 	"angle" "0"
 }
 {
-	"classname" "misc_windsock"
+	"classname" "func_windsock"
 	"origin" "-5350 -4950 25.6"
 }
 {
@@ -464,102 +464,102 @@ Burn one for 10 points; each mark they bomb is 3 for them. 20 win."
 
 // The searchlights that look for them
 {
-	"classname" "misc_searchlight_team1"
+	"classname" "func_searchlight_team1"
 	"origin" "-7000 500 500"
 	"angle" "0"
 }
 {
-	"classname" "misc_searchlight_team1"
+	"classname" "func_searchlight_team1"
 	"origin" "-6500 3000 500"
 	"angle" "0"
 }
 {
-	"classname" "misc_searchlight_team1"
+	"classname" "func_searchlight_team1"
 	"origin" "1500 4000 500"
 	"angle" "0"
 }
 {
-	"classname" "misc_searchlight_team1"
+	"classname" "func_searchlight_team1"
 	"origin" "-6500 -3000 500"
 	"angle" "0"
 }
 {
-	"classname" "misc_searchlight_team1"
+	"classname" "func_searchlight_team1"
 	"origin" "4400 -2800 500"
 	"angle" "0"
 }
 {
-	"classname" "misc_searchlight_team1"
+	"classname" "func_searchlight_team1"
 	"origin" "-4000 1600 500"
 	"angle" "0"
 }
 {
-	"classname" "misc_searchlight_team1"
+	"classname" "func_searchlight_team1"
 	"origin" "-1500 1400 500"
 	"angle" "0"
 }
 {
-	"classname" "misc_searchlight_team1"
+	"classname" "func_searchlight_team1"
 	"origin" "700 -900 500"
 	"angle" "0"
 }
 {
-	"classname" "misc_searchlight_team1"
+	"classname" "func_searchlight_team1"
 	"origin" "2400 1500 500"
 	"angle" "0"
 }
 {
-	"classname" "misc_searchlight_team1"
+	"classname" "func_searchlight_team1"
 	"origin" "3400 -1100 500"
 	"angle" "0"
 }
 {
-	"classname" "misc_searchlight_team1"
+	"classname" "func_searchlight_team1"
 	"origin" "5000 1500 500"
 	"angle" "0"
 }
 {
-	"classname" "misc_searchlight_team1"
+	"classname" "func_searchlight_team1"
 	"origin" "6800 -1200 500"
 	"angle" "0"
 }
 {
-	"classname" "misc_searchlight_team1"
+	"classname" "func_searchlight_team1"
 	"origin" "6500 3500 500"
 	"angle" "0"
 }
 {
-	"classname" "misc_searchlight_team1"
+	"classname" "func_searchlight_team1"
 	"origin" "4000 3800 500"
 	"angle" "0"
 }
 {
-	"classname" "misc_searchlight_team1"
+	"classname" "func_searchlight_team1"
 	"origin" "2000 5500 500"
 	"angle" "0"
 }
 {
-	"classname" "misc_searchlight_team1"
+	"classname" "func_searchlight_team1"
 	"origin" "-500 3500 500"
 	"angle" "0"
 }
 {
-	"classname" "misc_searchlight_team1"
+	"classname" "func_searchlight_team1"
 	"origin" "-6500 6000 500"
 	"angle" "0"
 }
 {
-	"classname" "misc_searchlight_team1"
+	"classname" "func_searchlight_team1"
 	"origin" "6100 6000 500"
 	"angle" "0"
 }
 {
-	"classname" "misc_searchlight_team1"
+	"classname" "func_searchlight_team1"
 	"origin" "4200 -3800 500"
 	"angle" "0"
 }
 {
-	"classname" "misc_searchlight_team1"
+	"classname" "func_searchlight_team1"
 	"origin" "-5100 -4700 500"
 	"angle" "0"
 }
@@ -620,28 +620,28 @@ Burn one for 10 points; each mark they bomb is 3 for them. 20 win."
 
 // Hampstead Heath
 {
-	"classname" "misc_aircraft_team1"
+	"classname" "func_aircraft_team1"
 	"origin" "-7016.25 6196 88.1"
 	"angle" "353.27"
 	"aircraft" "raf-be12"
 }
 
 {
-	"classname" "misc_aircraft_team1"
+	"classname" "func_aircraft_team1"
 	"origin" "-7015.05 6265 88.1"
 	"angle" "350.07"
 	"aircraft" "nieuport-17"
 }
 
 {
-	"classname" "misc_aircraft_team1"
+	"classname" "func_aircraft_team1"
 	"origin" "-7015.04 6335 88.1"
 	"angle" "347.95"
 	"aircraft" "bristol-scout-d"
 }
 
 {
-	"classname" "misc_aircraft_team1"
+	"classname" "func_aircraft_team1"
 	"origin" "-7016.25 6404 88.1"
 	"angle" "354.68"
 	"aircraft" "raf-be12"
@@ -649,28 +649,28 @@ Burn one for 10 points; each mark they bomb is 3 for them. 20 win."
 
 // Wanstead Flats
 {
-	"classname" "misc_aircraft_team1"
+	"classname" "func_aircraft_team1"
 	"origin" "6383.75 6296 14.2"
 	"angle" "7.27"
 	"aircraft" "raf-be12"
 }
 
 {
-	"classname" "misc_aircraft_team1"
+	"classname" "func_aircraft_team1"
 	"origin" "6385.15 6365 14.2"
 	"angle" "9.74"
 	"aircraft" "sopwith-pup"
 }
 
 {
-	"classname" "misc_aircraft_team1"
+	"classname" "func_aircraft_team1"
 	"origin" "6384.96 6435 14.2"
 	"angle" "2.51"
 	"aircraft" "bristol-scout-d"
 }
 
 {
-	"classname" "misc_aircraft_team1"
+	"classname" "func_aircraft_team1"
 	"origin" "6383.75 6504 14.2"
 	"angle" "1.12"
 	"aircraft" "raf-be12"
@@ -678,28 +678,28 @@ Burn one for 10 points; each mark they bomb is 3 for them. 20 win."
 
 // Blackheath
 {
-	"classname" "misc_aircraft_team1"
+	"classname" "func_aircraft_team1"
 	"origin" "4483.75 -3504 45.3"
 	"angle" "351.46"
 	"aircraft" "raf-be12"
 }
 
 {
-	"classname" "misc_aircraft_team1"
+	"classname" "func_aircraft_team1"
 	"origin" "4484.96 -3435 45.3"
 	"angle" "347.83"
 	"aircraft" "bristol-scout-d"
 }
 
 {
-	"classname" "misc_aircraft_team1"
+	"classname" "func_aircraft_team1"
 	"origin" "4484.34 -3365 45.3"
 	"angle" "347.22"
 	"aircraft" "sopwith-strutter"
 }
 
 {
-	"classname" "misc_aircraft_team1"
+	"classname" "func_aircraft_team1"
 	"origin" "4483.75 -3296 45.3"
 	"angle" "12.21"
 	"aircraft" "raf-be12"
@@ -707,28 +707,28 @@ Burn one for 10 points; each mark they bomb is 3 for them. 20 win."
 
 // Clapham Common
 {
-	"classname" "misc_aircraft_team1"
+	"classname" "func_aircraft_team1"
 	"origin" "-5616.25 -5204 25.6"
 	"angle" "6.44"
 	"aircraft" "raf-be12"
 }
 
 {
-	"classname" "misc_aircraft_team1"
+	"classname" "func_aircraft_team1"
 	"origin" "-5614.85 -5135 25.6"
 	"angle" "356.05"
 	"aircraft" "sopwith-pup"
 }
 
 {
-	"classname" "misc_aircraft_team1"
+	"classname" "func_aircraft_team1"
 	"origin" "-5615.77 -5065 25.6"
 	"angle" "8.09"
 	"aircraft" "airco-dh2"
 }
 
 {
-	"classname" "misc_aircraft_team1"
+	"classname" "func_aircraft_team1"
 	"origin" "-5616.25 -4996 25.6"
 	"angle" "346.81"
 	"aircraft" "raf-be12"

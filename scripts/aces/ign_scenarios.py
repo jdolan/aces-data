@@ -193,9 +193,9 @@ for fid, team, x, y, z, yaw, name in FIELDS:
     ang = (round(yaw / 90) * 90) % 360
     for dy in (-105, -35, 35, 105):
         d = -355
-        aero.append('\n{\n\t"classname" "misc_hangar"\n\t"origin" "%s %s %d"\n\t"angle" "%d"\n}\n'
+        aero.append('\n{\n\t"classname" "func_hangar"\n\t"origin" "%s %s %d"\n\t"angle" "%d"\n}\n'
                     % (g(x + fx * d + lx * dy), g(y + fy * d + ly * dy), zi, ang))
-    aero.append('\n{\n\t"classname" "misc_windsock"\n\t"origin" "%s %s %d"\n\t"angle" "%d"\n}\n'
+    aero.append('\n{\n\t"classname" "func_windsock"\n\t"origin" "%s %s %d"\n\t"angle" "%d"\n}\n'
                 % (g(x + fx * -140 + lx * 200), g(y + fy * -140 + ly * 200), zi, yaw))
 write('_aerodromes.ent', ''.join(aero))
 
@@ -354,7 +354,7 @@ def airstart(tn, name, team, f, back, ac, height=1300):
 def balloon(team, f, back, obj, h=700, along=0):
     x, y = side(team, f, back, along)[:2]
     ang = 270 if MAP == 'argonne' else 180
-    return '\n{\n\t"classname" "misc_balloon_team%d"\n\t"origin" "%d %d %d"\n\t"angle" "%d"\n\t"height" "%d"\n\t"objective" "%s"\n}\n' % (team, x, y, int(ground(x, y)) + 1400, ang, h, obj)
+    return '\n{\n\t"classname" "func_balloon_team%d"\n\t"origin" "%d %d %d"\n\t"angle" "%d"\n\t"height" "%d"\n\t"objective" "%s"\n}\n' % (team, x, y, int(ground(x, y)) + 1400, ang, h, obj)
 
 
 def cap(name, f, obj, height=1500):

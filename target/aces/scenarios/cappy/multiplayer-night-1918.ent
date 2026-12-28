@@ -1086,7 +1086,7 @@ Closing two completes the objective; 20 objective points ends the match."
 }
 
 {
-	"classname" "misc_windsock"
+	"classname" "func_windsock"
 	"origin" "-6765.8 -1278.5 379"
 	"angle" "0"
 }
@@ -1158,7 +1158,7 @@ Closing two completes the objective; 20 objective points ends the match."
 }
 
 {
-	"classname" "misc_windsock"
+	"classname" "func_windsock"
 	"origin" "5475.2 -7202.2 562"
 	"angle" "180"
 }
@@ -1166,7 +1166,7 @@ Closing two completes the objective; 20 objective points ends the match."
 // Vert Galant hangars
 
 {
-	"classname" "misc_hangar"
+	"classname" "func_hangar"
 	"origin" "-6998.6 -1579.9 379"
 	"angle" "0"
 	"model" "models/mapobjects/buildings/hangar/hangar-large.obj"
@@ -1175,13 +1175,13 @@ Closing two completes the objective; 20 objective points ends the match."
 }
 
 {
-	"classname" "misc_hangar"
+	"classname" "func_hangar"
 	"origin" "-6992.1 -1509.9 379"
 	"angle" "0"
 }
 
 {
-	"classname" "misc_hangar"
+	"classname" "func_hangar"
 	"origin" "-6992.1 -1439.9 379"
 	"angle" "0"
 	"model" "models/mapobjects/buildings/hangar/hangar-medium.obj"
@@ -1190,7 +1190,7 @@ Closing two completes the objective; 20 objective points ends the match."
 }
 
 {
-	"classname" "misc_hangar"
+	"classname" "func_hangar"
 	"origin" "-6992.1 -1369.9 379"
 	"angle" "0"
 }
@@ -1198,7 +1198,7 @@ Closing two completes the objective; 20 objective points ends the match."
 // Cartigny hangars
 
 {
-	"classname" "misc_hangar"
+	"classname" "func_hangar"
 	"origin" "5701.5 -7110.8 562"
 	"angle" "180"
 	"model" "models/mapobjects/buildings/hangar/hangar-medium.obj"
@@ -1207,19 +1207,19 @@ Closing two completes the objective; 20 objective points ends the match."
 }
 
 {
-	"classname" "misc_hangar"
+	"classname" "func_hangar"
 	"origin" "5701.5 -7040.8 562"
 	"angle" "180"
 }
 
 {
-	"classname" "misc_hangar"
+	"classname" "func_hangar"
 	"origin" "5701.5 -6970.8 562"
 	"angle" "180"
 }
 
 {
-	"classname" "misc_hangar"
+	"classname" "func_hangar"
 	"origin" "5708 -6900.8 562"
 	"angle" "180"
 	"model" "models/mapobjects/buildings/hangar/hangar-large.obj"
@@ -1294,28 +1294,28 @@ Closing two completes the objective; 20 objective points ends the match."
 
 // Vert Galant
 {
-	"classname" "misc_aircraft_team1"
+	"classname" "func_aircraft_team1"
 	"origin" "-6958.66 -1579.9 379"
 	"angle" "351.08"
 	"aircraft" "handley-page-o400"
 }
 
 {
-	"classname" "misc_aircraft_team1"
+	"classname" "func_aircraft_team1"
 	"origin" "-6958.66 -1509.9 379"
 	"angle" "348.86"
 	"aircraft" "handley-page-o400"
 }
 
 {
-	"classname" "misc_aircraft_team1"
+	"classname" "func_aircraft_team1"
 	"origin" "-6958.66 -1439.9 379"
 	"angle" "8.02"
 	"aircraft" "handley-page-o400"
 }
 
 {
-	"classname" "misc_aircraft_team1"
+	"classname" "func_aircraft_team1"
 	"origin" "-6958.66 -1369.9 379"
 	"angle" "353.95"
 	"aircraft" "handley-page-o400"
@@ -1323,28 +1323,28 @@ Closing two completes the objective; 20 objective points ends the match."
 
 // Cartigny
 {
-	"classname" "misc_aircraft_team2"
+	"classname" "func_aircraft_team2"
 	"origin" "5669.45 -6900.8 562"
 	"angle" "193.08"
 	"aircraft" "staaken-r6"
 }
 
 {
-	"classname" "misc_aircraft_team2"
+	"classname" "func_aircraft_team2"
 	"origin" "5663.25 -6970.8 562"
 	"angle" "167.57"
 	"aircraft" "aeg-g4"
 }
 
 {
-	"classname" "misc_aircraft_team2"
+	"classname" "func_aircraft_team2"
 	"origin" "5669.45 -7040.8 562"
 	"angle" "187.11"
 	"aircraft" "staaken-r6"
 }
 
 {
-	"classname" "misc_aircraft_team2"
+	"classname" "func_aircraft_team2"
 	"origin" "5664.59 -7110.8 562"
 	"angle" "189.79"
 	"aircraft" "gotha-g5"

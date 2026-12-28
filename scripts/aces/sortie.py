@@ -51,11 +51,11 @@ files.sort(key=lambda f:(os.path.basename(f)[:-4]!=BASE,f))
 for f in files:
     for b in blocks(re.sub(NESTS,'',open(f).read(),flags=re.S)):
         d=kv(b); c=d['classname']
-        if re.match(r'func_(artillery|flak|machine_gun_nest)_team|misc_balloon_team',c):
+        if re.match(r'func_(artillery|flak|machine_gun_nest)_team|func_balloon_team',c):
             k=(c,d['origin'])
             if k in seen: continue
             seen.add(k)
-            (balloons if c.startswith('misc_balloon') else gunsA if c.startswith('func_artillery') else gunsB).append(b)
+            (balloons if c.startswith('func_balloon') else gunsA if c.startswith('func_artillery') else gunsB).append(b)
             if 'target' in d: need.add(re.sub(r'_\d+$','',d['target']))
         elif c=='info_notnull' and 'team' in d: notnull.setdefault(d['targetname'],b)
 chains=[b for tn,b in notnull.items() if kv(b)['team'] in need]

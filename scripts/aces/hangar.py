@@ -9,7 +9,7 @@ no outside image, and fitted to each size's footprint:
     hangar-medium.obj   the same footprint, 10.8 m
     hangar-large.obj    45 x 52 m, 12.8 m: two Gothas abreast, or a Handley Page O/400
 
-Its doors face +x and -x, as misc_hangar's footprint lies: its length along x, its width across. The door
+Its doors face +x and -x, as func_hangar's footprint lies: its length along x, its width across. The door
 rails stand 2.8 m past the walls whatever the size, above the box that the game makes solid. The canvas
 and the roof's vents have their winter textures too, under snow, as seasons.py makes every roof's. Each
 model's ambient occlusion is baked last (acocclusion.py).
