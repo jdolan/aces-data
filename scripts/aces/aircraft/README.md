@@ -30,7 +30,8 @@ corners are all in the open, so that there is nothing to shade.
 `../acthin.py <aircraft>` comes after it, for a model with far more triangles than show (the Sopwith Triplane): it
 takes out the repeats, the triangles that nobody can see and the corners that a flat area does not need, closes the
 hairlines in the skin that `../acweld.py` welds, lays a lip under each hinge line where a wing's skin stops short of
-its aileron's, and carries each vertex's grey. A thinned OBJ is marked, is not thinned again, and
+its aileron's, and carries each vertex's grey. Each part is looked at with its company, the parts it is fixed to
+and the control surfaces that hang from it, so thin an aircraft whole. A thinned OBJ is marked, is not thinned again, and
 `../acocclusion.py` leaves it as it is. Thinning is the end of the line: the recipes that paint a model read its
 triangles, and paint a thinned one differently, so an aircraft's `rebuild.sh` stops at a thinned model. To change
 anything earlier, bring back the OBJs from the commit before it was thinned (its `NOTES.md` names it) and rebuild.
