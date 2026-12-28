@@ -18,10 +18,10 @@ $PY $D/finishes.py | tail -1
 $PY $D/skin.py | tail -1
 $PY scripts/aces/acrelief.py pfalz-d3
 $PY scripts/aces/acsaved.py pfalz-d3    # the finishes Jay saved
-# then the ailerons' rounds and the bake (see NOTES.md, 28 December), and last the thinning of the airframe alone,
-# which takes what nobody sees of the engine and the guns: 319,683 triangles to 185,812, about two minutes of the GPU
+# then the ailerons' rounds and the bake (see NOTES.md, 28 December), and last the thinning of every part, which
+# takes what nobody sees: 353,265 triangles to 211,414, about 26 minutes of the GPU
 $PY scripts/aces/achinge.py pfalz-d3 aileron-left aileron-right
 $PY scripts/aces/acocclusion.py pfalz-d3
-$PY scripts/aces/acthin.py pfalz-d3 pfalz-d3.obj
+$PY scripts/aces/acthin.py pfalz-d3
 git add -A scripts target
 git status --short

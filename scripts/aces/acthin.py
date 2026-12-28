@@ -7,41 +7,56 @@ steps:
 
   - the triangles with two corners at one point go, and of those that repeat another, corner for corner and wound
     the same way, the last stays: it is the one the game shows, as it draws over what lies at its own depth;
-  - in the skin, which is the materials that acweld.py welds, a corner that lies along another triangle's open edge
-    parts that edge in two, and two corners of open edges that all but touch are one, so that both surfaces meet in
-    the same corners and no hairline shows between them. Nothing else is joined: the end of a wire is a ring of
-    corners as close as a hairline is wide;
+  - in the skin, which is the materials that acweld.py welds and those that SKIN names for the aircraft, a corner
+    that lies along another triangle's open edge parts that edge in two, and two corners of open edges that all but
+    touch are one, so that both surfaces meet in the same corners and no hairline shows between them. Nothing else
+    is joined: the end of a wire is a ring of corners as close as a hairline is wide. It is done before the unseen
+    go, within NEAR, and again after, within SEAM: a sheet with an inner face upon it has no open edge until then;
   - where a sheet of the skin laps another and its edge ends in the air above it, within SEAT, its corners are
     moved down onto the sheet beneath;
   - what can't be seen goes: the model is drawn from some hundreds of directions about it, and from the pilot's
     eye, as the game draws it, without the faces that are turned away. A triangle that is in front in none of them,
     such as the inner face of a closed wing's skin, is seen by nobody. A part is drawn with its company, the parts
     it is fixed to and the control surfaces that hang from it, at rest and at each end of their travel: a wing
-    with the fuselage that closes its root, an aileron with its wing. The airframe is drawn alone, as a wing can
-    be torn from it. And nothing is seen from far off through a hairline in the skin of two millimetres or less:
-    what lay behind one was half of what a wing kept. A sheet that is drawn from both sides, as an `alpha_test`
+    with the fuselage that closes its root, an aileron with its wing, and each once more without the other, as
+    what shows through a hinge's gap is seen from too few ways to be found. The airframe is drawn alone, as a wing
+    can be torn from it. What shows through a hairline stays for as long as the hairline does: where the skin's
+    sheets were joined once the unseen had gone, the model is looked at again, and what showed through those
+    hairlines alone goes. (Until 28 December nothing was seen through a hairline in the skin of two millimetres or
+    less, joined or not. The Siemens-Schuckert's tail is closed bodies that stand half a millimetre apart, which
+    nothing joins: it lost what lay behind those gaps, and showed the sky through them. seen() can still shut the
+    hairlines of a skin that it is given, and thin() gives it none.) A sheet that is drawn from both sides, as an `alpha_test`
     material's is, the game lights by its own normal from either side: its back is dark. Where such a sheet has a
     twin upon it, each is seen from its own side alone, and the one whose side nobody looks at goes: a pipe keeps
     the wall that faces out;
-  - where a part's skin stops at the hinge of a control surface, a wing's at its aileron, its open edges are
-    given a lip that runs on beneath the control surface's skin, so that no sky shows between the two, at rest
-    or with the surface turned;
+  - with --lips alone, where a part's skin stops at the hinge of a control surface, a wing's at its aileron, its
+    open edges are given a lip that runs on beneath the control surface's skin, so that no sky shows between the
+    two, at rest or with the surface turned. Without it a hinge is left as it is modelled: a control surface
+    stands a little off what it hangs from, and the gap is to be seen (Jay, 28 December). What shows through the
+    gap, at rest or with the surface held full over, is seen, and stays;
   - where the triangles about a corner lie in one plane, or in two that meet along a straight line through it, and
     the paint and the shading run evenly across them, the corner goes, and its triangles are drawn from its
-    neighbour. The surface stays within FLAT, a fifth of a millimetre, of where it lay when the corner went, not
-    of where it was read: over the rounds a sheet that curves gently is drawn flatter. The Triplane's fuselage
-    behind the cockpit lies up to 9 mm inside where it was, under a triangle more than a metre long. No picture
-    shows it; it is to be put right, by measuring each corner against the surface as it was read.
+    neighbour. The surface stays within FLAT, a fifth of a millimetre, of where it was read, both ways and all over
+    each new triangle, and each new triangle faces within TURN of the surface that was read beneath it: see
+    flatten(). (Until 28 December a corner was measured against the surface as it lay when the corner went, and
+    over the rounds a sheet that curves gently was drawn flatter: the Sopwith Triplane's fuselage behind the
+    cockpit lay up to 9 mm inside where it was, under a triangle more than a metre long.)
 
 A wing that is torn away is seen from its root as it never was while it flew, and nothing is kept inside it for
 that: there the eye looks through it.
 
-    acthin.py AIRCRAFT [PART.obj ...] [--report]
+    acthin.py AIRCRAFT [PART.obj ...] [--report] [--lips] [--drift=REVISION]
 
 Run it last, after acocclusion.py, with Python's -I; needs numpy, scipy, Pillow, pygame and PyOpenGL. An OBJ thinned
 once is marked, and isn't thinned again. --report counts and writes nothing. The airframe is thinned first, then
 what the control surfaces hang from, and the surfaces last, as each is seen with what is left of the part it is
 fixed to: thin an aircraft whole.
+
+Each run says how far its flattening brought the surface from where it was read, and fails beyond FLAT.
+--drift=REVISION thins nothing: it says how far each thinned OBJ's surface lies from the one that git holds at that
+revision, which is the model before it was thinned. The corners that were joined or seated there have moved by up to
+SEAM, so a model thinned before 28 December reads a millimetre or two at its seams, and more only where its
+flattening drifted.
 
 The occlusion is baked before, with the unseen faces in place, and acocclusion.py leaves a thinned OBJ as it is. A
 face and its twin, wound the other way, share their vertexes, whose normals then cancel, so the bake leaves them in
@@ -57,6 +72,16 @@ from rewood import MODELS
 from acweld import WELDS
 
 THINNED = '# acthin.py: thinned'
+
+
+def thinned(path):
+    """Whether the OBJ is marked as thinned: the mark is among the comments at its head, which may be long."""
+    for line in open(path):
+        if line.startswith(THINNED):
+            return True
+        if line.startswith(('v ', 'f ')):
+            return False
+    return False
 
 
 class Mesh:
@@ -575,6 +600,11 @@ def company(directory, model, hang):
     elevators in nine poses. The airframe is seen alone, as a wing or the tail can be torn from it, and what they
     covered then shows; a part that spins is seen alone, as what stands before it now does not a moment later.
 
+    Each side of a hinge is seen once more without the other: the wing with no aileron, and the aileron with no
+    wing. What shows through a hinge's gap is seen from few ways, too few to be found among those the model is
+    looked at from, and all of it shows with the other side gone. An inner face that was missed there showed the
+    sky through the wing, a line of it, with the aileron hard over.
+
     A wing that is torn away is therefore seen as it never was while it flew, from its root, and nothing is kept
     inside it for that: there the eye looks through it. Its inner faces were half its triangles.
 
@@ -594,7 +624,7 @@ def company(directory, model, hang):
         fixed = np.concatenate(fixed)
         pivot, axis, travel = own
         return [turned_about(fixed, pivot, axis, -degrees) if degrees else fixed
-                for degrees in (0.0, travel[0][1], travel[-1][1])]
+                for degrees in (0.0, travel[0][1], travel[-1][1])] + [fixed[:0]]
     surfaces = [(hiding(Mesh(os.path.join(directory, m))), pivot, axis, driver, travel)
                 for m, pivot, axis, driver, travel in hang.get(model, ()) if os.path.exists(os.path.join(directory, m))]
     if not surfaces:
@@ -608,6 +638,7 @@ def company(directory, model, hang):
             degrees = 0.0 if not which else (travel[0][1] if which < 0 else travel[-1][1])
             pose.append(turned_about(corners, pivot, axis, degrees) if degrees else corners)
         poses.append(np.concatenate(pose))
+    poses.append(np.concatenate(fixed) if fixed else np.zeros((0, 3, 3)))
     return poses
 
 
@@ -615,7 +646,7 @@ DIRECTIONS = 600         # how many ways each model is looked at from outside
 CELL = 0.00025           # the size of a cell of the picture it is drawn into, in metres, where the model allows it
 CELLS = 4096             # the cells across a picture, and
 TILES = 4                # the most pictures across the model: it is drawn in tiles, each a picture
-EYE_CELLS = 2048         # the cells across each of the six ways the pilot looks
+EYE_CELLS = 4096         # the cells across each of the six ways the pilot looks: 46 to a degree, as a wide screen has
 LEAN = 0.2               # how far the pilot's head leans from where the eye rests, in metres
 SHUT = 0.001             # a hairline in the skin is shut that is no wider than twice this, in metres
 SLACK = 0.0001           # how far behind a shut hairline's level a triangle may lie and still be seen, in metres
@@ -631,6 +662,8 @@ def directions(count):
 
 
 MARKS = 2048             # the width of the picture in which the triangles that were drawn are marked
+RUN = 1024               # how many triangles are drawn or left out together
+BLOCK = 128              # and how many cells across are marked or left out together
 BEHIND = 2e-6            # how far behind itself a triangle's back is drawn, of the picture's depth: some micrometres
 
 
@@ -734,11 +767,20 @@ class Pictures:
         GL.glEnableClientState(GL.GL_COLOR_ARRAY)
         self.at, self.ids = GL.glGenBuffers(1), GL.glGenBuffers(1)
         self.count = self.skin = self.most = 0
+        self.uniforms = {}
         # one program draws the depths and then the numbers, so that a triangle is as deep both times
         self.painter = self.program(*self.PAINTER)
         self.closers = {}
-        # a point for each cell, for the program that puts it where its cell's number says
-        grid = np.stack(np.meshgrid(np.arange(cells, dtype=np.int16), np.arange(cells, dtype=np.int16)), axis=2)
+        # a point for each cell, for the program that puts it where its cell's number says: block by block of the
+        # picture, so that the cells of a box are a few runs of them
+        blocks = -(-cells // BLOCK)
+        grid = np.stack(np.meshgrid(np.arange(blocks * BLOCK, dtype=np.int16),
+                                    np.arange(blocks * BLOCK, dtype=np.int16)), axis=2)
+        grid = grid.reshape(blocks, BLOCK, blocks, BLOCK, 2).transpose(0, 2, 1, 3, 4).reshape(-1, 2)
+        grid = grid[(grid[:, 0] < cells) & (grid[:, 1] < cells)]
+        wide = np.minimum(BLOCK, cells - np.arange(blocks) * BLOCK)
+        self.blocks = wide[:, None] * wide[None, :]                       # how many cells each block holds
+        self.block = np.concatenate([[0], np.cumsum(self.blocks.reshape(-1))[:-1]]).reshape(blocks, blocks)
         self.cell, self.sheet = GL.glGenBuffers(1), GL.glGenBuffers(1)
         GL.glBindBuffer(GL.GL_ARRAY_BUFFER, self.cell)
         GL.glBufferData(GL.GL_ARRAY_BUFFER, grid.nbytes, np.ascontiguousarray(grid), GL.GL_STATIC_DRAW)
@@ -747,6 +789,11 @@ class Pictures:
         GL.glBufferData(GL.GL_ARRAY_BUFFER, whole.nbytes, whole, GL.GL_STATIC_DRAW)
         self.marker = self.program(*self.MARKER)
         self.marks = self.marked = None
+
+    def uniform(self, program, name):
+        if (program, name) not in self.uniforms:
+            self.uniforms[program, name] = self.GL.glGetUniformLocation(program, name)
+        return self.uniforms[program, name]
 
     def program(self, vertex, fragment):
         from OpenGL.GL import shaders
@@ -773,6 +820,16 @@ class Pictures:
         GL.glBufferData(GL.GL_ARRAY_BUFFER, ids.nbytes, ids, GL.GL_STATIC_DRAW)
         GL.glColorPointer(4, GL.GL_UNSIGNED_BYTE, 0, None)
         self.count, self.skin, self.most = at.size // 3, skin * 3, most
+        # the triangles in runs, in the order they are drawn in, and the ball that holds each run: a picture of a
+        # box draws the runs that reach it, and no others. The skin's runs end where the skin does
+        starts = np.unique(np.concatenate([np.arange(0, skin, RUN), np.arange(skin, len(numbers), RUN)]))
+        ends = np.append(starts[1:], len(numbers))[:len(starts)]
+        self.first, self.size = (starts * 3).astype(np.int32), ((ends - starts) * 3).astype(np.int32)
+        points = at.reshape(-1, 3)
+        self.middle = np.array([points[a * 3:b * 3].mean(axis=0) for a, b in zip(starts, ends)]).reshape(-1, 3)
+        self.radius = np.array([np.linalg.norm(points[a * 3:b * 3] - m, axis=1).max()
+                                for a, b, m in zip(starts, ends, self.middle)])
+        self.skins = int(np.searchsorted(starts, skin))
         # the picture of the marks, cleared: a cell for each number
         if self.marks is not None:
             GL.glDeleteFramebuffers(1, [self.marks])
@@ -801,8 +858,11 @@ class Pictures:
         GL.glBindFramebuffer(GL.GL_FRAMEBUFFER, self.buffer)
         return np.frombuffer(got, np.uint8)[::4][:self.most + 1] > 0
 
-    def draw(self, matrix, reach=1, slack=1e-6):
+    def draw(self, matrix, reach=1, slack=1e-6, box=None):
         """Draws the triangles under a matrix that takes a point to the cube from -1 to 1, and marks those in front.
+        `box` is the part of the picture, in cells (x0, y0, x1, y1), that holds every triangle that is looked for:
+        nothing is drawn or marked outside it, and what it gives within is the same. A wing fills a strip of its
+        picture, and the cells beside it took most of the time.
         The depths are drawn first. Then the hairlines in them are shut: each cell takes the nearest depth within
         a cell of it, and then the farthest of those within a cell, which leaves a flat or a rounded surface as deep
         as it was, however it is turned, and fills a crack of two cells to the level of its edges. The skin is
@@ -815,22 +875,57 @@ class Pictures:
         GL.glMatrixMode(GL.GL_PROJECTION)
         GL.glLoadMatrixf(np.ascontiguousarray(matrix.T, np.float32))
         GL.glUseProgram(self.painter)
-        GL.glUniform1i(GL.glGetUniformLocation(self.painter, 'shut'), 0)
-        GL.glUniform1i(GL.glGetUniformLocation(self.painter, 'skin'), 1)
-        GL.glUniform1f(GL.glGetUniformLocation(self.painter, 'cells'), float(self.cells))
-        GL.glUniform1f(GL.glGetUniformLocation(self.painter, 'slack'), 2.0)
-        GL.glUniform1f(GL.glGetUniformLocation(self.painter, 'behind'), BEHIND)
+        GL.glUniform1i(self.uniform(self.painter, 'shut'), 0)
+        GL.glUniform1i(self.uniform(self.painter, 'skin'), 1)
+        GL.glUniform1f(self.uniform(self.painter, 'cells'), float(self.cells))
+        GL.glUniform1f(self.uniform(self.painter, 'slack'), 2.0)
+        GL.glUniform1f(self.uniform(self.painter, 'behind'), BEHIND)
         GL.glDepthMask(True)
         GL.glDepthFunc(GL.GL_LESS)
         wide = reach > 1 and self.skin
+        # each shutting reads `reach` cells beyond what the one before it wrote, four times: so much more is drawn
+        if box is not None:
+            more = 4 * (reach if wide else 1) + 2
+            x0, y0 = max(0, int(box[0]) - more), max(0, int(box[1]) - more)
+            x1, y1 = min(self.cells, int(box[2]) + more), min(self.cells, int(box[3]) + more)
+            # the runs whose balls reach that much of the picture: the matrix is of a view from far off
+            at = (self.middle @ matrix[:2, :3].T + matrix[:2, 3] + 1) / 2 * self.cells
+            ball = self.radius * np.linalg.norm(matrix[0, :3]) / 2 * self.cells + 1
+            near = (at[:, 0] + ball >= x0) & (at[:, 0] - ball <= x1) & \
+                   (at[:, 1] + ball >= y0) & (at[:, 1] - ball <= y1)
+
+            def joined(which, first, size):
+                """The runs chosen, those that follow one another as one."""
+                step = np.diff(np.concatenate([[0], which.astype(np.int8), [0]]))
+                begin, end = np.nonzero(step == 1)[0], np.nonzero(step == -1)[0] - 1
+                return np.ascontiguousarray(first[begin]), np.ascontiguousarray(first[end] + size[end] - first[begin])
+
+            runs = joined(near, self.first, self.size)
+            skins = joined(near[:self.skins], self.first[:self.skins], self.size[:self.skins])
+
+        def triangles(skin=False):
+            if box is None:
+                GL.glDrawArrays(GL.GL_TRIANGLES, 0, self.skin if skin else self.count)
+            else:
+                first, size = skins if skin else runs
+                if len(first):
+                    GL.glMultiDrawArrays(GL.GL_TRIANGLES, first, size, len(first))
+
         if wide:
             GL.glBindFramebuffer(GL.GL_FRAMEBUFFER, self.only[0][0])
             GL.glClear(GL.GL_DEPTH_BUFFER_BIT)
-            GL.glDrawArrays(GL.GL_TRIANGLES, 0, self.skin)
+            if box is not None:
+                GL.glEnable(GL.GL_SCISSOR_TEST)
+                GL.glScissor(x0, y0, x1 - x0, y1 - y0)
+            triangles(skin=True)
+            GL.glDisable(GL.GL_SCISSOR_TEST)
             GL.glBindFramebuffer(GL.GL_FRAMEBUFFER, self.buffer)
         GL.glClear(GL.GL_COLOR_BUFFER_BIT | GL.GL_DEPTH_BUFFER_BIT)
+        if box is not None:
+            GL.glEnable(GL.GL_SCISSOR_TEST)
+            GL.glScissor(x0, y0, x1 - x0, y1 - y0)
         GL.glColorMask(False, False, False, False)
-        GL.glDrawArrays(GL.GL_TRIANGLES, 0, self.count)
+        triangles()
         # shut the hairlines
         GL.glDepthFunc(GL.GL_ALWAYS)
         GL.glDisable(GL.GL_CULL_FACE)
@@ -847,7 +942,7 @@ class Pictures:
         # the numbers, of what is in front and no farther than the shut depths
         GL.glBindFramebuffer(GL.GL_FRAMEBUFFER, self.buffer)
         GL.glUseProgram(self.painter)
-        GL.glUniform1f(GL.glGetUniformLocation(self.painter, 'slack'), slack)
+        GL.glUniform1f(self.uniform(self.painter, 'slack'), slack)
         GL.glActiveTexture(GL.GL_TEXTURE1)
         GL.glBindTexture(GL.GL_TEXTURE_2D, tight)
         GL.glActiveTexture(GL.GL_TEXTURE0)
@@ -855,20 +950,27 @@ class Pictures:
         GL.glColorMask(True, True, True, True)
         GL.glDepthMask(False)
         GL.glDepthFunc(GL.GL_LEQUAL)
-        GL.glDrawArrays(GL.GL_TRIANGLES, 0, self.count)
+        triangles()
         # mark the numbers in the picture: a point for each of its cells, into the picture of the marks
         GL.glBindFramebuffer(GL.GL_FRAMEBUFFER, self.marks)
         GL.glViewport(0, 0, MARKS, self.high)
         GL.glDisable(GL.GL_DEPTH_TEST)
         GL.glDisableClientState(GL.GL_COLOR_ARRAY)
         GL.glUseProgram(self.marker)
-        GL.glUniform1i(GL.glGetUniformLocation(self.marker, 'numbers'), 0)
-        GL.glUniform1f(GL.glGetUniformLocation(self.marker, 'cells'), float(self.cells))
-        GL.glUniform2f(GL.glGetUniformLocation(self.marker, 'marks'), float(MARKS), float(self.high))
+        GL.glUniform1i(self.uniform(self.marker, 'numbers'), 0)
+        GL.glUniform1f(self.uniform(self.marker, 'cells'), float(self.cells))
+        GL.glUniform2f(self.uniform(self.marker, 'marks'), float(MARKS), float(self.high))
         GL.glBindTexture(GL.GL_TEXTURE_2D, self.colour)
+        GL.glDisable(GL.GL_SCISSOR_TEST)
         GL.glBindBuffer(GL.GL_ARRAY_BUFFER, self.cell)
         GL.glVertexPointer(2, GL.GL_SHORT, 0, None)
-        GL.glDrawArrays(GL.GL_POINTS, 0, self.cells * self.cells)
+        if box is None:
+            GL.glDrawArrays(GL.GL_POINTS, 0, self.cells * self.cells)
+        else:                                       # the blocks that hold the box's cells, a row of them at a time
+            across, down = slice(x0 // BLOCK, (x1 - 1) // BLOCK + 1), slice(y0 // BLOCK, (y1 - 1) // BLOCK + 1)
+            first = np.ascontiguousarray(self.block[down, across.start], np.int32)
+            GL.glMultiDrawArrays(GL.GL_POINTS, first, np.ascontiguousarray(self.blocks[down, across].sum(axis=1),
+                                                                           np.int32), len(first))
         GL.glUseProgram(0)
         GL.glBindBuffer(GL.GL_ARRAY_BUFFER, self.at)
         GL.glVertexPointer(3, GL.GL_FLOAT, 0, None)
@@ -886,15 +988,15 @@ class Pictures:
             self.closers[reach] = self.program(self.CLOSER[0], '#define REACH %d\n' % reach + self.CLOSER[1])
         closer = self.closers[reach]
         GL.glUseProgram(closer)
-        GL.glUniform1i(GL.glGetUniformLocation(closer, 'depths'), 0)
+        GL.glUniform1i(self.uniform(closer, 'depths'), 0)
         step = 1.0 / self.cells
         for k, (across, nearest) in enumerate((((step, 0.0), 1.0), ((0.0, step), 1.0),
                                                ((step, 0.0), -1.0), ((0.0, step), -1.0))):
             buffer, texture = pair[k % 2]
             GL.glBindFramebuffer(GL.GL_FRAMEBUFFER, buffer)
             GL.glBindTexture(GL.GL_TEXTURE_2D, source)
-            GL.glUniform2f(GL.glGetUniformLocation(closer, 'step'), *across)
-            GL.glUniform1f(GL.glGetUniformLocation(closer, 'nearest'), nearest)
+            GL.glUniform2f(self.uniform(closer, 'step'), *across)
+            GL.glUniform1f(self.uniform(closer, 'nearest'), nearest)
             GL.glDrawArrays(GL.GL_TRIANGLES, 0, 3)
             source = texture
         return source
@@ -914,12 +1016,18 @@ class Pictures:
             GL.glDeleteTextures([self.marked])
 
 
-def outside(direction, centre, radius, deep):
+def outside(direction, centre, radius, deep, along=None):
     """The matrix of a view from far off, looking against the direction, that holds what is within the radius of
-    the centre across it, and within `deep` of it along it."""
+    the centre across it, and within `deep` of it along it. Its rows run along `along`, if given, as far as the
+    direction lets them: a long model then lies along the picture and not across its corners."""
     d = direction / np.linalg.norm(direction)
-    right = np.cross((0, 1, 0) if abs(d[1]) < 0.9 else (1, 0, 0), d)
-    right /= np.linalg.norm(right)
+    right = None
+    if along is not None:
+        right = along - (along @ d) * d
+        right = right / np.linalg.norm(right) if np.linalg.norm(right) > 0.2 else None
+    if right is None:
+        right = np.cross((0, 1, 0) if abs(d[1]) < 0.9 else (1, 0, 0), d)
+        right /= np.linalg.norm(right)
     up = np.cross(d, right)
     m = np.eye(4)
     m[0, :3], m[1, :3], m[2, :3] = right / radius, up / radius, -d / deep
@@ -1029,16 +1137,30 @@ def seen(mesh, own=(), eye=None, poses=(), skin=()):
     cells = int(np.clip(2 * radius / CELL / tiles, 512, CELLS))
     pictures = Pictures(cells)
     reach = max(1, int(np.ceil(SHUT / (2 * radius / cells / tiles))))
+    # the way the model is longest, for the pictures to lie along
+    spread = mesh.v[np.unique(mesh.f[:, :, 0])] - centre
+    along = np.linalg.eigh(spread.T @ spread)[1][:, -1]
     for which in [everything] + ([~hidden] if hidden.any() else []):
+        looked = corners[which & casts]
         for others in near or [None]:
             load(pictures, which, others)
             for d in directions(DIRECTIONS):
-                whole = outside(d, centre, radius, deep)
+                whole = outside(d, centre, radius, deep, along)
+                # where each triangle that is looked for lies in the picture, in cells of all its tiles
+                flat = ((looked @ whole[:2, :3].T + whole[:2, 3]) + 1) / 2 * (cells * tiles)
+                low, high = flat.min(axis=1), flat.max(axis=1)
                 for i in range(tiles):
                     for j in range(tiles):
+                        x0, y0 = i * cells, j * cells
+                        mine = (high[:, 0] >= x0) & (low[:, 0] <= x0 + cells) & \
+                               (high[:, 1] >= y0) & (low[:, 1] <= y0 + cells)
+                        if not mine.any():
+                            continue
+                        box = (max(low[mine, 0].min() - x0, 0), max(low[mine, 1].min() - y0, 0),
+                               min(high[mine, 0].max() - x0 + 1, cells), min(high[mine, 1].max() - y0 + 1, cells))
                         tile = np.diag([tiles, tiles, 1.0, 1.0])
                         tile[0, 3], tile[1, 3] = tiles - 1 - 2 * i, tiles - 1 - 2 * j
-                        pictures.draw(tile @ whole, reach, SLACK / (2 * deep))
+                        pictures.draw(tile @ whole, reach, SLACK / (2 * deep), box)
             visible |= pictures.drawn[:-1]
     pictures.close()
     cells *= tiles
@@ -1087,17 +1209,95 @@ FLAT = 0.0002            # how far the surface may come from where it was, in me
 PAINT = 0.00012          # how far a texture coordinate may come from where it was: a quarter of a texel of 2048
 SHADE = 0.009            # and a normal: half a degree
 GREY = 0.02              # and the occlusion baked for a vertex, of 1
+TURN = 0.2               # how far a new triangle may face from the surface that was read beneath it, in radians
+SOUND = 0.0001           # a triangle lower than this, in metres, faces no way that can be held to
+STEP = 0.006             # how closely a triangle is sampled, to measure it against the surface as it was read
+STEPS = 12               # and the most samples along a new triangle's side; along one that was read, CLOUD
+CLOUD = 64
+NEIGHBOURS = 12          # how many of the nearest places of the surface as it was read are looked at, for each sample
+GRID = 0.00002           # two triangles this near a place are both at it: a vertex is read to a hundredth of a millimetre
 
 
-def flatten(mesh, flat=FLAT, paint=PAINT, shade=SHADE, grey=GREY, rounds=8):
+def sampled(triangles, step=STEP, steps=STEPS):
+    """Places over each triangle, a grid of them no wider than `step` or of `steps` to a side, without its corners,
+    and which triangle each is on."""
+    out, whose = [], []
+    sides = np.linalg.norm(triangles - np.roll(triangles, 1, axis=1), axis=2).max(axis=1)
+    count = np.clip(np.ceil(sides / step), 2, steps).astype(int)
+    for n in np.unique(count):
+        if n not in GRIDS:
+            GRIDS[n] = np.array([[i, j, n - i - j] for i in range(n + 1) for j in range(n + 1 - i)
+                                 if max(i, j, n - i - j) < n], float) / n
+        mine = np.nonzero(count == n)[0]
+        out.append(np.einsum('gk,tkx->tgx', GRIDS[n], triangles[mine]).reshape(-1, 3))
+        whose.append(np.repeat(mine, len(GRIDS[n])))
+    if not out:
+        return np.zeros((0, 3)), np.zeros(0, np.int64)
+    return np.concatenate(out), np.concatenate(whose)
+
+
+GRIDS = {}
+
+
+class Surface:
+    """A surface as it was read: its triangles, the way each faces, and a cloud of places over them, by which the
+    triangles near any place are found."""
+
+    def __init__(self, corners):
+        from scipy.spatial import cKDTree
+        self.corners = corners
+        cloud, of = sampled(corners, STEP, CLOUD)
+        self.of = np.concatenate([of, np.repeat(np.arange(len(corners)), 3)])
+        self.tree = cKDTree(np.concatenate([cloud, corners.reshape(-1, 3)]))
+        n = np.cross(corners[:, 1] - corners[:, 0], corners[:, 2] - corners[:, 0])
+        twice = np.linalg.norm(n, axis=1)
+        self.faced = n / np.maximum(twice, 1e-30)[:, None]
+        sides = np.linalg.norm(corners - np.roll(corners, 1, axis=1), axis=2).max(axis=1)
+        self.sound = twice > SOUND * np.maximum(sides, 1e-30)
+        # no place on a triangle is farther than this from one of the cloud that is on it
+        self.spread = float((sides / np.clip(np.ceil(sides / STEP), 2, CLOUD)).max()) if len(sides) else 0.0
+
+    def off(self, places, ways=None, turn=TURN):
+        """How far each place is from the surface: from the nearest of the triangles found near it, so never less
+        than it truly is. Given the way that a new surface faces at each place, also whether the surface faced
+        within `turn` of that there: the triangle nearest the place, or one of them where several meet."""
+        if not len(places):
+            return (np.zeros(0), np.zeros(0, bool)) if ways is not None else np.zeros(0)
+        owners = self.of[self.tree.query(places, min(NEIGHBOURS, len(self.of)))[1]].reshape(len(places), -1)
+        t = self.corners[owners]
+        far = apart(places[:, None], t[:, :, 0], t[:, :, 1], t[:, :, 2])
+        least = far.min(axis=1)
+        if ways is None:
+            return least
+        alike = ((ways[:, None] * self.faced[owners]).sum(axis=2) >= math.cos(turn)) | ~self.sound[owners]
+        return least, ((far <= least[:, None] + GRID) & alike).any(axis=1)
+
+    def exactly(self, places, beyond):
+        """How far each place is from the surface, truly so for each that off() puts farther than `beyond`."""
+        far = self.off(places)
+        for i in np.nonzero(far > beyond)[0]:
+            owners = np.unique(self.of[self.tree.query_ball_point(places[i], far[i] + self.spread)])
+            far[i] = distances(places[i:i + 1], self.corners[owners]).min()
+        return far
+
+
+def flatten(mesh, flat=FLAT, paint=PAINT, shade=SHADE, grey=GREY, rounds=8, turn=TURN):
     """Takes out each corner that its surface does not need: one whose triangles can be drawn from a neighbour and
     leave every point that the surface went through within `flat` of it, with the paint, the shading and the baked
     occlusion where they were. A corner on an edge of the surface, or on a line where its paint, its shading or its material parts, goes
     only along that line, and only if the line stays within `flat` too; one where three such lines meet stays.
+
+    The surface is held to where it was read, both ways: each point that it went through stays within `flat` of the
+    triangles that are drawn now, and those triangles lie within `flat` of the ones that were read, all over, and
+    not at their corners alone. A triangle a metre long, drawn across a hull that is round, has every corner on the
+    hull and its middle well inside it. Nor does a triangle face more than `turn` away from the surface that was
+    read at any place on it: within `flat` alone a wire of 3 mm, round in eighteen sides, keeps six, and is an eighth
+    narrower from where the pilot sits. With `turn` it keeps nine, and its width to a thirtieth.
     Returns how many corners went."""
     V = mesh.v
     F = mesh.f
     count = len(F)
+    read = Surface(V[F[:, :, 0]])                 # the surface as it was read, which every new triangle is held to
     # the corners of one point that share their paint, their shading and their grey are one corner
     order = np.lexsort((F[:, :, 2].reshape(-1), F[:, :, 1].reshape(-1), F[:, :, 0].reshape(-1)))
     flat_p, flat_t, flat_n, flat_v = (F[:, :, k].reshape(-1) for k in range(4))
@@ -1254,6 +1454,13 @@ def flatten(mesh, flat=FLAT, paint=PAINT, shade=SHADE, grey=GREY, rounds=8):
                 s_ = np.clip(r @ e / max(e @ e, 1e-30), 0, 1)
                 if np.linalg.norm(r - s_[:, None] * e, axis=1).max() > flat:
                     continue
+            # and the triangles that are drawn now lie within reach of the surface as it was read, all over, and face
+            # as it did there
+            drawn = size_now > 1e-13
+            samples, on = sampled(new[drawn])
+            least, alike = read.off(samples, (now[drawn] / size_now[drawn][:, None])[on], turn)
+            if len(least) and (least.max() > flat or not alike.all()):
+                continue
             # it goes
             for f in leave:
                 alive[f] = False
@@ -1300,6 +1507,16 @@ def flatten(mesh, flat=FLAT, paint=PAINT, shade=SHADE, grey=GREY, rounds=8):
     return gone
 
 
+# The skin of an aircraft that acweld.py does not weld, or more of it than acweld.py welds: the materials of sheets
+# whose edges meet without sharing their corners. Where each sheet has an inner face too, as the Siemens-Schuckert's
+# bays of fabric have, the inner faces hide the hairlines between the sheets, and go: then the sheets must be joined,
+# or the sky shows along every rib. A gap between two closed bodies is not the skin's: its cowl stands 1 to 2.5 mm
+# from its hull, no edge of either is open, and named as skin they lost what shows through that gap.
+SKIN = {
+    'pfalz-d3': ('wings',),
+    'siemens-schuckert-d4': ('wings',),
+}
+
 NEAR = 0.0005            # how near an open edge a corner parts it, before the unseen go, in metres
 SEAM = 0.002             # and after, when only what shows is left to be joined
 
@@ -1322,11 +1539,11 @@ def config(directory):
     return own, eye
 
 
-def thin(directory, only=(), report=False):
-    """Thins the OBJs of an aircraft's directory, or those named."""
-    import fnmatch, time
+def thin(directory, only=(), report=False, lay=False):
+    """Thins the OBJs of an aircraft's directory, or those named. `lay` lays a lip under each hinge line."""
+    import fnmatch, time, types
     name = os.path.basename(directory)
-    skin = WELDS.get(name, {}).get('materials', ())
+    skin = tuple(WELDS.get(name, {}).get('materials', ())) + SKIN.get(name, ())
     patterns, eye = config(directory)
     hang = hinges(directory)
     total = [0, 0]
@@ -1344,12 +1561,18 @@ def thin(directory, only=(), report=False):
         gone, again = repeats(mesh, clear)
         parted, joined = zip_edges(mesh, NEAR, skin, clear)
         seated = seat(mesh, SEAT, skin, clear)
-        shows = seen(mesh, own, eye if model == name + '.obj' else None,
-                     () if alone else company(directory, model, hang), skin)
+        where, poses = eye if model == name + '.obj' else None, () if alone else company(directory, model, hang)
+        shows = seen(mesh, own, where, poses)
         mesh.keep(shows)
+        unseen = int((~shows).sum())
         more = zip_edges(mesh, SEAM, skin, clear)
+        if more[0] or more[1]:
+            # the sheets are joined now: what showed through the hairlines between them alone is seen no more
+            shows = seen(mesh, own, where, poses)
+            mesh.keep(shows)
+            unseen += int((~shows).sum())
         repeats(mesh, clear)
-        return mesh, clear, (was, gone, again, parted + more[0], joined + more[1], int((~shows).sum()), seated)
+        return mesh, clear, (was, gone, again, parted + more[0], joined + more[1], unseen, seated)
 
     # the airframe first, then what control surfaces hang from, and the surfaces last: each is seen with what it
     # is fixed to, which is less by then, and has its lips, and hides as it will
@@ -1358,8 +1581,8 @@ def thin(directory, only=(), report=False):
     # but a lip is laid along what shows of a control surface, and not along what is inside it: so each surface is
     # looked at once alone, before the part it hangs from
     rest = {}
-    for model in order:
-        if model in hang and THINNED not in open(os.path.join(directory, model)).read(4096):
+    for model in order if lay else ():
+        if model in hang and not thinned(os.path.join(directory, model)):
             for m, _, _, _, _ in hang[model]:
                 if os.path.exists(os.path.join(directory, m)):
                     got = shown(m, alone=True)
@@ -1372,25 +1595,85 @@ def thin(directory, only=(), report=False):
         mesh, clear, (was, gone, again, parted, joined, unseen, seated) = got
         left = len(mesh.f)
         lipped = lips(mesh, [(rest[m], pivot, axis) for m, pivot, axis, _, _ in hang.get(model, ()) if m in rest],
-                      skin, clear)
+                      skin, clear) if lay else 0
+        before = types.SimpleNamespace(v=mesh.v, f=mesh.f.copy())
         corners = flatten(mesh)
+        far = drift(before, mesh)[0][0] if corners else 0.0
         total[0] += was
         total[1] += len(mesh.f)
         print('%s: %d triangles; %d with two corners at one point and %d repeats gone; %d edges parted and %d corners '
-              'joined; %d corners seated; %d unseen gone, %d left; %d edges given a lip; %d corners merged: %d '
-              'triangles (%.0f s)' % (model, was, gone, again, parted, joined, seated, unseen, left, lipped, corners,
-                                      len(mesh.f), time.time() - began), flush=True)
+              'joined; %d corners seated; %d unseen gone, %d left; %d edges given a lip; %d corners merged, the '
+              'surface within %.2f mm: %d triangles (%.0f s)' % (model, was, gone, again, parted, joined, seated,
+                                                                 unseen, left, lipped, corners, far * 1e3,
+                                                                 len(mesh.f), time.time() - began), flush=True)
+        assert far <= FLAT + GRID, 'the surface came %.2f mm from where it was read' % (far * 1e3)
         if not report:
             mesh.write()
     if total[0]:
         print('%s: %d triangles of %d' % (name, total[1], total[0]), flush=True)
 
 
+def drift(old, new, flat=FLAT):
+    """How far the surface of `new` lies from that of `old`, the model before it was thinned, over the triangles that
+    are drawn anew between corners that were there: which is what flatten() does, and what it is held to. A corner
+    that was seated or joined has moved, by up to SEAT or SEAM, and a lip is new: their triangles are measured
+    apart. Returns, for each of the two kinds, the farthest of the places sampled over them, where that is, how many
+    are beyond `flat`, and how many places there are."""
+    was, now = np.round(old.v[old.f[:, :, 0]], 5), np.round(new.v[new.f[:, :, 0]], 5)
+    points = {tuple(p) for p in was.reshape(-1, 3).tolist()}
+    held = {tuple(sorted(map(tuple, t))) for t in was.tolist()}
+    fresh = np.array([tuple(sorted(map(tuple, t))) not in held for t in now.tolist()], bool)
+    there = np.array([all(tuple(p) in points for p in t) for t in now.tolist()], bool)
+    surface = Surface(was) if fresh.any() else None
+    out = []
+    for which in (fresh & there, fresh & ~there):
+        if not which.any():
+            out.append((0.0, np.zeros(3), 0, 0))
+            continue
+        places = np.concatenate([sampled(now[which])[0], now[which].reshape(-1, 3)])
+        off = surface.exactly(places, flat / 2)
+        worst = int(off.argmax())
+        out.append((float(off[worst]), places[worst], int((off > flat).sum()), len(off)))
+    return out
+
+
+def drifts(directory, only, revision):
+    """Says how far each thinned OBJ of the directory, or of those named, lies from itself at a git revision."""
+    import subprocess, tempfile
+    top = subprocess.run(['git', '-C', directory, 'rev-parse', '--show-toplevel'], capture_output=True, text=True,
+                         check=True).stdout.strip()
+    for model in sorted(f for f in os.listdir(directory) if f.endswith('.obj') and (not only or f in only)):
+        path = os.path.join(directory, model)
+        if not thinned(path):
+            continue
+        before = subprocess.run(['git', '-C', top, 'show', '%s:%s' % (revision, os.path.relpath(path, top))],
+                                capture_output=True, text=True)
+        if before.returncode:
+            print('%s: not at %s' % (model, revision), flush=True)
+            continue
+        with tempfile.NamedTemporaryFile('w', suffix='.obj') as held:
+            held.write(before.stdout)
+            held.flush()
+            old = Mesh(held.name)
+        if THINNED in old.head:
+            print('%s: thinned at %s already' % (model, revision), flush=True)
+            continue
+        (far, where, beyond, places), (moved, _, _, others) = drift(old, Mesh(path))
+        print('%s: the triangles drawn anew between its corners lie up to %.2f mm from where its surface was at %s, '
+              'at %.3f %.3f %.3f: %d of %d places are beyond %.1f mm; those with a corner that was moved or is new, '
+              'up to %.2f mm (%d places)' % (model, far * 1e3, revision, *where, beyond, places, FLAT * 1e3,
+                                             moved * 1e3, others), flush=True)
+
+
 def main():
     args = [a for a in sys.argv[1:] if not a.startswith('--')]
     if not args:
         sys.exit(__doc__)
-    thin(os.path.join(MODELS, 'aircraft', args[0]), args[1:], '--report' in sys.argv)
+    revision = next((a.split('=', 1)[1] for a in sys.argv[1:] if a.startswith('--drift=')), None)
+    if revision:
+        drifts(os.path.join(MODELS, 'aircraft', args[0]), args[1:], revision)
+    else:
+        thin(os.path.join(MODELS, 'aircraft', args[0]), args[1:], '--report' in sys.argv, '--lips' in sys.argv)
 
 
 if __name__ == '__main__':

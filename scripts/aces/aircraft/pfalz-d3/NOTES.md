@@ -55,14 +55,20 @@ sources.md; Berthold's is commons-berthold-pfalz-d3-jasta18.png.
   mm forward, onto the walls: they lay behind them, in the ailerons. The occlusion is baked again. After a conversion:
   then `achinge.py`, then `acocclusion.py`. Checked in renders with the ailerons held over each way, from above and
   below, and by `check_aces`; not in the game. The hit boxes are as they were.
-- **28 December: the airframe is thinned, and the aircraft is under the ceiling.** It had 353,265 triangles all-in,
-  319,683 of them in `pfalz-d3.obj` and 219,023 of those on `jacket`, the engine and the guns. `../../acthin.py
-  pfalz-d3 pfalz-d3.obj` took out the 131,187 that nobody can see and 1,136 that repeated another, and merged 801
-  corners of flat areas: the airframe has 185,812 (`jacket` 110,539), the aircraft 219,394. The airframe alone was
-  thinned, so no lip was laid at any hinge, and no other part is changed. It keeps its greys: `acocclusion.py` leaves
-  a thinned model as it was baked.
-  - Checked: eight views of the nose, engine and guns (one from the pilot's eye) differ from before in at most 7
-    pixels of 921,600; six views of the whole aircraft in 8 pixels in all; `check_aces` 235 of 235. Not in the game.
-  - After a conversion: `achinge.py`, `acocclusion.py`, then `acthin.py pfalz-d3 pfalz-d3.obj`, last.
+- **28 December: the aircraft is thinned whole, and is under the ceiling.** It had 353,265 triangles all-in, 319,683
+  of them in `pfalz-d3.obj` and 219,023 of those on `jacket`, the engine and the guns. `../../acthin.py pfalz-d3`
+  takes out what nobody can see and the corners that a flat area does not need, of every part: the aircraft has
+  211,414, the airframe 186,689, the wings 6,818 and 7,593 (of 9,854 and 11,675), the tail 2,629 (of 3,049). No lip
+  is laid at a hinge, and no part is dropped. It keeps its greys: `acocclusion.py` leaves a thinned model as it was
+  baked. Its fabric, `wings`, is named in acthin's `SKIN`: 41% of it is inner faces, upon sheets with 3.7 m of
+  hairline between them.
+  - The airframe alone was thinned first, that morning (185,812, the aircraft 219,394), by the acthin of that hour,
+    which let a flattened sheet drift. This is from the models before that, `2ba88a36^`.
+  - Checked by `aces-sources/tools/thin/check.py` against the models before any thinning: of 427 million pixels in
+    618 pictures (the whole aircraft, every part from 1.6 m, the pilot's eye, the seat; control surfaces at rest
+    and hard over each way) 739 differ, 8 of them in patches, and 8 show sky where none was. `check_aces` 235 of
+    235. Not in the game.
+  - After a conversion: `achinge.py`, `acocclusion.py`, then `acthin.py pfalz-d3`, last: about 26 minutes of the
+    GPU. To change anything earlier, bring back the OBJs of `2ba88a36^`.
   - Not done: `acdecimate.py` on `jacket`, which would bring it nearer 200,000. It changes what is seen, a little,
     so its limit is Jay's to pick from pictures.
