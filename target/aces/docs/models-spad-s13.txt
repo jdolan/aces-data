@@ -165,6 +165,16 @@ face, before it writes either. Run in the data's checkout, with Q its path, afte
 acwheels.py:
     python3 $Q/scripts/aces/acbreak.py WORK spad-s13
 
+The elevator's leading edge is rounded about its hinge (2026-12-28), by
+scripts/aces/aircraft/spad-s13/hinge.py. The package's elevator ends square at the hinge line, in a
+flat wall of 60 triangles that lies on the tailplane's own, so that the tailplane's wall stood in
+the gap that opened when it turned. That wall is taken out of elevator.obj, and a half-round of 256
+triangles is laid in its place, from the upper skin's edge forward and round to the lower skin's,
+about the line midway between them, capped at each end; it wears the paint of the skin it leaves,
+carried on forward. The elevator's pivot in aircraft.json is on that line, 5.6 mm above X-Plane's
+hinge, so that the round turns in place: the elevator has 760 triangles. The ambient occlusion is
+baked again after it, by scripts/aces/acocclusion.py.
+
 Since 2026-12-19 the ribs are smooth ridges, the D.VII's style (ridge() in surfaces/common.py),
 where they were stitched tapes: Jay keeps the tapes for the Camel and the S.E.5a alone. Their
 strength draws them as the D.IV's, whatever the recipe's roughness, and gentler where ribs stand
