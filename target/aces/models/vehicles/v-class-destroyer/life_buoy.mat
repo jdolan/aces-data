@@ -1,0 +1,8 @@
+{
+	diffusemap vehicles/v-class-destroyer/life_buoy
+	normalmap vehicles/v-class-destroyer/flat_norm
+	specularmap vehicles/v-class-destroyer/flat_spec
+	roughness 1
+	hardness 1
+	specularity 1
+}

@@ -1,0 +1,34 @@
+{
+  "title": "Closed van",
+  "kind": "rail",
+  "served": [1914, 1918],
+  "teams": "civilian entente central",
+  "health": 150,
+  "points": 1,
+  "mins": [-3.1, -1.14, 0.0],
+  "maxs": [3.1, 1.13, 3.36],
+  "wheelbase": 2.96,
+  "track": 1.26,
+  "length": 6.2,
+  "speed": 8.0,
+  "variants": 5,
+  "hull": "hull.obj",
+  "parts": [
+    {
+      "name": "front wheels",
+      "model": "wheels_front.obj",
+      "driver": "wheels",
+      "pivot": [1.475, 0.0, 0.47],
+      "axis": [0, 1, 0],
+      "radius": 0.47
+    },
+    {
+      "name": "rear wheels",
+      "model": "wheels_rear.obj",
+      "driver": "wheels",
+      "pivot": [-1.475, 0.0, 0.47],
+      "axis": [0, 1, 0],
+      "radius": 0.47
+    }
+  ]
+}
