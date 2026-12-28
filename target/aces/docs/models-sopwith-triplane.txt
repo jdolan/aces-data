@@ -39,14 +39,16 @@ to ship until he has been asked.
 
 What is kept of it is the instrument panel (its board, the dials and placards painted on it, and what stands on
 it: the ammunition crank, the fuel pressure gauge, the pulsator and the fuel sight gauge among it), the throttle
-and mixture levers on their quadrant, the stabiliser's trim wheel, the stick and the rudder bar's plates: 54,718
-triangles in
-src/aces/aircraft/sopwith-triplane/cockpit.obj, in that model's coordinates. sopwith-triplane/cockpit.py took
-them from the model as it shipped before any triangle was taken from it (git show 839cb610^), less the faces
-that lay on another and added nothing: that model's converter wrote each face of a sheet twice, once turned each
-way, and half of its 86,102 triangles here were such twins. scripts/aces/acfittings.py sets them in this
-cockpit, in the Sopwith Pup's and in the Sopwith Dolphin's, in place of each model's own dials, stick and rudder
-bar. They are internal faces, drawn only for the pilot (model.cfg).
+and mixture levers on their quadrant, the stabiliser's trim wheel, the stick and the rudder bar's plates: 40,263
+triangles in src/aces/aircraft/sopwith-triplane/cockpit.obj, in that model's coordinates.
+sopwith-triplane/cockpit.py took them from the model as it shipped before any triangle was taken from it (git
+show 839cb610^), less the faces that lay on another and added nothing: that model's converter wrote each face of
+a sheet twice, once turned each way, and half of its 86,102 triangles here were such twins. Blender then
+collapsed what was left, each surface within a quarter of a millimetre of where it was, as
+scripts/aces/acdecimate.py does an aircraft's; the throttle is as it was, for the figures engraved on its
+quadrant. scripts/aces/acfittings.py sets them in this cockpit, in the Sopwith Pup's and in the Sopwith
+Dolphin's, in place of each model's own dials, stick and rudder bar. They are internal faces, drawn only for the
+pilot (model.cfg).
 
 Their textures and materials stay in this directory as they were: cockpit (the archive's
 cockpit_shell_texture.png), gauges (panelparts.png), sight and sightglass_glass (fuel_sight_gauge_texture.png) and

@@ -29,12 +29,21 @@ No place loses its last face, no point moves, and any other material that culls 
 its sheets. Make one of the two-sided materials opaque, or set the instruments in another aircraft, and this must
 be run again, and each aircraft converted again: acfittings.py leaves a cockpit that has them as it is. The script
 proves that the groups read from the file written are those read from the old model less these faces, face for
-face. Run with Python's -I; needs numpy.
+face.
+
+Then Blender collapses what is left, as acdecimate.py does an aircraft's, each surface within WITHIN of where it
+was: a quarter of a millimetre, half a pixel of a pilot's view of his panel. A screw's head 4 mm across was 800
+triangles. The throttle is left as it is (SPARED): the figures on its quadrant are engraved a few tenths of a
+millimetre deep, and are gone, or grey smears, at any strength that takes anything (looked at, at 0.25 and 0.5
+mm, and with each thing kept within a fortieth of its own length besides, which changed nothing: the figures are
+one thing with the quadrant). At 0.5 mm the board loses the strip of its top edge.
+The script then checks that every face is still in one of acfittings.py's groups, and the throttle's are as they
+were.
+
+Run with Python's -I; needs numpy, scipy and Blender (acdecimate.py finds it).
 
 Tried, and no good: making one of the points that all but touch (0.3 mm), in everything or only in the small
-things that are all tiny faces. A screw's head 4 mm across is 800 triangles and would lose two thirds of them, but
-the figures on the throttle's quadrant are solids as small and as fine, and they went to dots. Blender's collapse
-within a limit (acdecimate.py) is the tool for those.
+things that are all tiny faces: the throttle's figures went to dots.
 """
 import collections, os, re, sys
 import numpy as np
@@ -50,6 +59,8 @@ OUT = os.path.normpath(os.path.join(HERE, '..', '..', '..', '..', 'src', 'aces',
 HEAD = 0.05                 # how far from its model.cfg's a pilot's eye is taken to be, each way, in metres
 AWAY = 0.03                 # a face is turned from an eye when its normal is this far against the way to it
 BACKED = ('board', 'dash')  # the panel's own sheets, which cull back faces: it stands against a firewall
+WITHIN = 0.25               # how near Blender's collapse keeps each surface to where it was, in millimetres
+SPARED = ('throttle',)      # the groups that it leaves as they are
 
 
 def groups(path):
@@ -236,8 +247,51 @@ def main(old):
     for group in found:
         if told(kept[group], parsed) != told(again[group], reparsed):
             raise SystemExit('%s: the file written does not give the old model\'s %s, less its spare faces' % (OUT, group))
-    print('wrote %s: %d faces of %d, proved to give each group as the old model does, less those' % (
-        OUT, sum(len(faces) for faces in by_material.values()), sum(len(taken) for taken in found.values())))
+    print('%d faces of %d, proved to give each group as the old model does, less those' % (
+        sum(len(faces) for faces in by_material.values()), sum(len(taken) for taken in found.values())))
+    collapse(lines[:2], again, reparsed)
+
+
+def collapse(head, before, parsed):
+    """Collapses the file written within WITHIN, with Blender, but for the groups that are SPARED, and checks what
+    comes back: every face in a group, and the spared groups' as they were. `before` is the groups as written."""
+    import acdecimate, acthin
+    mesh = acthin.Mesh(OUT)
+    boxes = [acfittings.GROUPS[group][1:] for group in SPARED]
+
+    def free():
+        p = mesh.v[mesh.f[:, :, 0]]
+        return ~np.any([((p >= lo) & (p <= hi)).all(axis=(1, 2)) for lo, hi in boxes], axis=0)
+
+    was, first = len(mesh.f), len(mesh.grey)
+    for material in sorted({mesh.material(g).split('/')[-1] for g in range(len(mesh.groups))}):
+        if not material.endswith('_glass'):
+            for line in acdecimate.collapse(mesh, material, WITHIN / 1000, free()):
+                if 'LEFT AS IT IS' in line:
+                    print(line)
+    mesh.v, point = np.unique(mesh.v, axis=0, return_inverse=True)
+    mesh.f[:, :, 0] = point.reshape(-1)[mesh.f[:, :, 0]]
+    acdecimate.share(mesh, first)
+    mesh.head = head
+    mesh.write()
+    with open(OUT) as f:
+        text = [line for line in f.read().split('\n') if line != acthin.THINNED]
+    with open(OUT, 'w') as f:
+        f.write('\n'.join(text))
+    after, reparsed = groups(OUT)
+    total = sum(len(faces) for faces in parse(OUT)[3].values())
+    if sum(len(taken) for taken in after.values()) != total:
+        raise SystemExit('%s: a face is in no group, or in two, since the collapse' % OUT)
+
+    def places(taken, values):
+        return sorted((m, tuple(tuple(np.round(values[0][c[0]][:3], 5)) + tuple(np.round(values[1][c[1]], 6))
+                                for c in f)) for m, f in taken)
+
+    for group in SPARED:
+        if places(before[group], parsed) != places(after[group], reparsed):
+            raise SystemExit('%s: the collapse moved its %s' % (OUT, group))
+    print('wrote %s: %d faces of %d, each surface within %.2f mm: %s' % (OUT, total, was, WITHIN, ', '.join(
+        '%s %d' % (group, len(taken)) for group, taken in after.items())))
 
 
 if __name__ == '__main__':

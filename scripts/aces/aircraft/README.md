@@ -44,6 +44,10 @@ paint's seams, the cockpit that only its own pilot sees and the glass stay as th
 dropped. It needs Blender, leaves the GPU alone, and marks an OBJ so that it isn't collapsed twice: to change a
 strength, bring back the thinned OBJs.
 
+The instruments and controls that `../acfittings.py` sets in the Sopwith Triplane, Pup and Dolphin are one file,
+`src/aces/aircraft/sopwith-triplane/cockpit.obj`, which `sopwith-triplane/cockpit.py` writes and collapses within
+0.25 mm, all but the throttle: once, for the three. Each takes it when it is next converted.
+
 ## Aircraft
 
 `<aircraft>/convert.sh [OUT ...]` converts one aircraft with `../ac2obj.py`, at full detail and with

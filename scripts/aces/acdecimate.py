@@ -30,7 +30,8 @@ Each material of each OBJ is collapsed alone, in these steps:
     made one vertex, as the game shares a vertex among corners whose values are equal.
 
 Left as they are: the materials that `model.cfg` shows the aircraft's own pilot alone, which are his cockpit, and
-the glass.
+the glass. The instruments that acfittings.py sets in a cockpit are collapsed where they are kept, once for every
+aircraft that takes them, by aircraft/sopwith-triplane/cockpit.py, which calls collapse() for itself.
 
 Run it last, after acthin.py, with Python's -I; needs numpy, scipy and Blender (BLENDER names it, if it is not in
 /Applications or on the path). It leaves the GPU alone. An OBJ collapsed once is marked, and isn't collapsed again:
@@ -155,10 +156,13 @@ def weights(p, a, b, c):
     return np.stack([1 - v - w, v, w], axis=1)
 
 
-def collapse(mesh, material, limit):
-    """Collapses the material's triangles as far as the limit, in metres, allows. Returns what was done, as lines."""
+def collapse(mesh, material, limit, where=None):
+    """Collapses the material's triangles as far as the limit, in metres, allows: all of them, or those that `where`
+    marks, the rest staying as they are with the points that the two share. Returns what was done, as lines."""
     groups = [g for g in range(len(mesh.groups)) if mesh.material(g).split('/')[-1] == material]
     mine = np.isin(mesh.group, groups)
+    if where is not None:
+        mine &= where
     if not mine.any():
         return []
     # the material's points that all but touch are one: a strip of slivers between two sheets closes, and they join

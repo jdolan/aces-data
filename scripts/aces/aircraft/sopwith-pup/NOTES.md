@@ -46,3 +46,14 @@ at only) `~/Coding/aces-sources/photos/sopwith-pup/` with sources.md; pictures `
 
 - Jay: the Pup had clock faces and no controls. It now has the Triplane's panel, stick, rudder bar, throttle
   quadrant and trim wheel (`scripts/aces/acfittings.py`, the last step of convert.sh before the occlusion).
+
+## 28 December: converted again, 230,927 triangles (was 276,766)
+
+- The whole conversion, for the instruments' file as `sopwith-triplane/cockpit.py` now writes it: 40,263 triangles
+  where the Pup carried 86,102, the twins of its two-sided sheets gone and the rest collapsed within 0.25 mm, but the
+  throttle (see sopwith-triplane/NOTES.md). Every other face of every OBJ is where it was, value for value (checked
+  against the commit before). `acsurfaces.json` lost its entry for `jacket`, a material that went with the old gun.
+- **The panel is shaded now.** Its baked occlusion was 1.0, by accident: a vertex that a face and its twin shared
+  had no way to face, and the bake left it lit. With the twins gone the instruments bake as the cockpit about them
+  does, 0.44 to 0.50 of the ambient light, as the fleet's do (the Camel's 0.35, the S.E.5a's 0.56). Not seen in the
+  game. If Jay finds it too dark, keep the instruments out of the bake; do not put the twins back.
