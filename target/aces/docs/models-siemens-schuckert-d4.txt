@@ -123,9 +123,9 @@ their own, from the meshes' rotate animations, with the control datarefs of the 
 over the four objects together: the elevator (2,676 triangles, hstab1_elv1def, hinged along y at x
 -2.298, z 0.109), the rudder (3,258, vstab1_rud1def, hinged on the vertical at x -2.216), and an
 aileron on each wing, left and right, of the lower wing (aileron-left, 2,158 triangles, hinged at x
-0.997, z -0.288; aileron-right 2,190, at 0.940) and of the upper (aileron-left-wing2 and aileron-
-left-wing2-2, 2,158 each, two pieces of the one hinge at x 1.257, z 1.062; aileron-right-wing2 and
-aileron-right-wing2-2, 2,142 each): the dataref, wing1l_ail1def or wing1r_ail1def, turns the lower
+0.997, z -0.288; aileron-right 2,190, at 0.940) and of the upper (aileron-left-wing2, 2,158, hinged
+at x 1.257, z 1.062; aileron-right-wing2, 2,142; each came twice, the same aileron over again, and
+the second of each was dropped on 2026-12-28): the dataref, wing1l_ail1def or wing1r_ail1def, turns the lower
 and upper ailerons of a side together, as the author's rod between them does. Each turns about the
 hinge that X-Plane gives and an axis, and the sign of its turn is taken from the geometry, as the
 SPAD's, the Pfalz's and the Albatros's are, so that the elevator's trailing edge goes up, the right
@@ -276,3 +276,12 @@ texture.
 The Spandaus are the Albatros D.III's, slotted jacket and breech, set at this aircraft's muzzles by
 scripts/aces/acborrow.py, after its surface maps, in place of its two guns, a flat black. They draw the
 D.III's textures and are under its licence, models-albatros-d3.license.txt.
+
+The aircraft is thinned (2026-12-28), by scripts/aces/acthin.py, of the triangles that nobody can see
+and of the corners that a flat area does not need: it had 284,297 triangles in all its parts, 279,997
+without the two ailerons that were drawn twice, and has 182,780. What is in front from no direction
+about the aircraft, nor from the pilot's eye, with the control surfaces at rest or hard over, is out:
+the inner face of every sheet of its fabric was that, and the bays of fabric, which met without sharing
+their corners, are joined. The two slits in its tailplane and elevator, 3 mm wide and clean through,
+0.44 m to each side, are closed by scripts/aces/aircraft/siemens-schuckert-d4/slits.py. No part that
+shows is dropped; each vertex keeps the occlusion that was baked for it.

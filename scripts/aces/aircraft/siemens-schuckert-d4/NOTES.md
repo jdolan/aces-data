@@ -58,3 +58,28 @@ its `sources.md` was never written by the subagent that fetched them.
 
 **Relief (Jay, 25 December: the normal maps had next to none):** finishes.py paints the hull's joints and pins, the
 cowl's seams and rivets, and a grain on the paint, iron and cockpit, with `../../acrelief.py`. The plain tiles had none.
+
+**28 December: thinned whole, its slits closed, and each upper aileron drawn once.** `rebuild.sh` runs the two steps.
+- It had 284,297 triangles all-in. `aileron-left-wing2-2.obj` and `aileron-right-wing2-2.obj` were the upper ailerons
+  over again, corner for corner, on the same hinge: the converter took two of the X-Plane model's objects for two
+  pieces of one aileron. They are dropped, from `aircraft.json` and from the folder (Jay, 28 December: "We should
+  definitely drop duplicate parts"): 279,997.
+- `../../acthin.py siemens-schuckert-d4` takes out what nobody can see and the corners that a flat area does not
+  need, of every part: 182,780. The airframe 113,341 of 165,109, the wings 18,877 and 18,975 of 37,514 and 37,454,
+  the tail 5,016 of 6,082. No lip is laid at a hinge.
+- Its fabric, `wings`, is named in acthin's `SKIN`. It is bays, rib to rib, whose edges lie a tenth of a millimetre
+  apart and share no corner, and every sheet has an inner face upon it: 58% of the material. The inner faces hid the
+  hairlines. Without the skin named they went and the sky showed along every rib; with it the bays are joined once
+  the inner faces are gone. Its `hull` and `cowl` are not skin: they are closed bodies 1 to 2.5 mm apart, which
+  nothing joins, and what shows between them stays.
+- `slits.py` closes the two slits in the horizontal tail. The X-Plane model cuts the tailplane and the elevator in
+  three across the span, and the pieces stood 3.0 mm apart at 0.44 m to each side: a line of sky clean through,
+  before any thinning. 44 corners of `tail.obj` and 40 of `elevator.obj` are brought to the middle of each pair.
+- Checked by `aces-sources/tools/thin/check.py` against the models before: of 450 million pixels in 651 pictures
+  (the whole aircraft, every part from 1.6 m, the pilot's eye, the seat; control surfaces at rest and hard over each
+  way) 179,591 differ, most of them edges that the joining moved by up to 2 mm, 50,349 in patches, nearly all where
+  the tail's slits closed, and 49 show sky where none was. The survey of cracks (`aces-sources/tools/seams`): 27.2 m
+  to 16.8 m, and about 2.5 m of it shows sky before and after, now all at the nose, between the cowl and the hull.
+  `check_aces` 235 of 235. Not in the game.
+- To change anything earlier, bring back the OBJs from the commit before this one.
+
