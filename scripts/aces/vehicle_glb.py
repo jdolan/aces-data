@@ -70,7 +70,9 @@ VEHICLES = {
         'gain': 1.65, 'civilian': ('hue', 0.38),                          # olive to a commercial blue
         'roof': (0.80, 0.60),
         'canvas': {'': (150, 140, 112), 'team1': (118, 108, 76)},
-        'wheels': {'names': ('front', 'rear'), 'at': (1.82, -1.80), 'radius': 0.47, 'inner': 0.60, 'outer': 1.3},
+        # each axle's centre and radius are a circle fitted to its tyres' outer corners: the front's are not the rear's
+        'wheels': {'names': ('front', 'rear'), 'at': (1.814, -1.806), 'heights': (0.495, 0.464), 'radii': (0.484, 0.461),
+                   'inner': 0.60, 'outer': 1.3},
     },
     'german-lorry': {
         'title': 'German lorry',                            # the army's, with its eagle, from 1914
@@ -80,7 +82,8 @@ VEHICLES = {
         'gain': None, 'civilian': ('hue', -0.28),                         # field green to a commercial brown
         'roof': (0.80, 0.60),
         'canvas': {'': (150, 140, 112), 'team2': (96, 84, 58)},
-        'wheels': {'names': ('front', 'rear'), 'at': (1.94, -1.93), 'radius': 0.44, 'inner': 0.50, 'outer': 1.3},
+        'wheels': {'names': ('front', 'rear'), 'at': (1.955, -1.917), 'heights': (0.4475, 0.4525), 'radii': (0.4415, 0.4485),
+                   'inner': 0.50, 'outer': 1.3},
     },
     'jinty': {
         'title': 'Jinty 0-6-0T',                           # the Midland's and the LMS's tank engine, by pasquill on Sketchfab
@@ -280,16 +283,29 @@ def islands(p, tris):
     return np.array([find(weld[tri[0]]) for tri in tris])
 
 
+def axle_geometry(wheels):
+    """The x, the height of the centre and the radius of each axle's wheels, as the model has them: the front tyres of a truck are
+    not the rear's, and no tyre's centre is exactly its radius from the ground. 'radii' and 'heights' list them by axle; 'radius'
+    and 'height' give one for all, and a height that is not given is the radius."""
+    count = len(wheels['at'])
+    radii = list(wheels.get('radii', [wheels.get('radius')] * count))
+    heights = list(wheels.get('heights', [wheels.get('height')] * count))
+    heights = [h if h is not None else r for h, r in zip(heights, radii)]
+    return list(wheels['at']), heights, radii
+
+
 def wheel_faces(p, tris, wheels):
     """The axle that each face is a wheel of, or -1: a face whose corners are all within the tyre's radius of the axle's, seen
     from the side, and whose middle is in the wheel's band of |y|, which keeps the axle and the springs inboard, and the rods outboard,
-    in the hull."""
+    in the hull. The radius and the centre must be the tyre's own: a circle drawn to a tyre that is taller than it is thought to be,
+    or whose centre is higher, leaves its upper part in the hull, which does not turn with the wheel."""
     corners = p[tris]
     outside = np.abs(corners[:, :, 1].mean(1))
     owner = np.full(len(tris), -1)
-    for k, x in enumerate(wheels['at']):
-        d = np.hypot(corners[:, :, 0] - x, corners[:, :, 2] - wheels.get('height', wheels['radius'])).max(1)
-        inside = (d <= wheels.get('reach', wheels['radius'] * 1.05)) & (outside >= wheels['inner']) & (outside <= wheels['outer'])
+    xs, heights, radii = axle_geometry(wheels)
+    for k, x in enumerate(xs):
+        d = np.hypot(corners[:, :, 0] - x, corners[:, :, 2] - heights[k]).max(1)
+        inside = (d <= wheels.get('reach', radii[k] * 1.05)) & (outside >= wheels['inner']) & (outside <= wheels['outer'])
         owner[inside & (owner < 0)] = k
     if wheels.get('islands'):
         piece = islands(p, tris)
@@ -453,13 +469,14 @@ def main():
         owner = wheel_faces(corners_p, tris, wheels)
         numWheelFaces = int((owner >= 0).sum())
         write_obj(os.path.join(out, 'hull.obj'), NAME, corners_p, corners_n, corners_uv, tris[owner < 0], roof[owner < 0])
+        xs, heights, radii = axle_geometry(wheels)
         for k, name in enumerate(wheels['names']):
             mine = owner == k
             if not mine.any():
-                sys.exit('%s: no face of the %s wheels was found, from x %g at radius %g' % (NAME, name, wheels['at'][k], wheels['radius']))
+                sys.exit('%s: no face of the %s wheels was found, from x %g at radius %g' % (NAME, name, xs[k], radii[k]))
             write_obj(os.path.join(out, 'wheels_%s.obj' % name), NAME, corners_p, corners_n, corners_uv, tris[mine], roof[mine])
             parts.append({'name': '%s wheels' % name, 'model': 'wheels_%s.obj' % name, 'driver': 'wheels',
-                          'pivot': [wheels['at'][k], 0.0, wheels.get('height', wheels['radius'])], 'axis': [0, 1, 0], 'radius': wheels['radius']})
+                          'pivot': [xs[k], 0.0, heights[k]], 'axis': [0, 1, 0], 'radius': radii[k]})
 
     # materials
     diffuse, normal, specular = colour_maps(js, binary, args.size, spec['gain'])

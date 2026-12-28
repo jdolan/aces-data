@@ -17,17 +17,17 @@
       "name": "front wheels",
       "model": "wheels_front.obj",
       "driver": "wheels",
-      "pivot": [1.94, 0.0, 0.44],
+      "pivot": [1.955, 0.0, 0.4475],
       "axis": [0, 1, 0],
-      "radius": 0.44
+      "radius": 0.4415
     },
     {
       "name": "rear wheels",
       "model": "wheels_rear.obj",
       "driver": "wheels",
-      "pivot": [-1.93, 0.0, 0.44],
+      "pivot": [-1.917, 0.0, 0.4525],
       "axis": [0, 1, 0],
-      "radius": 0.44
+      "radius": 0.4485
     }
   ]
 }
