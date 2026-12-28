@@ -329,6 +329,9 @@
 	health(integer) : "How much damage it takes before it is destroyed" : "its type's"
 	points(integer) : "The points that destroying it scores an enemy pilot, a whole number, 0 or more; a civilian's scores none" : "its type's"
 	objective(string) : "The name of the func_objective that it counts toward, by its name: each destruction by an enemy pilot or team is progress toward the objective, which scores the objective's points. Unset, it counts toward none."
+	target(string) : "The targetname of the path_corner that it drives to first; unset, it is parked"
+	group(string) : "The name of its convoy: the vehicles of one group drive one road, the first in the file at the head, each keeping its gap to the one before it"
+	speed(float) : "How fast it drives on its way, in metres a second" : "its type's"
 ]
 
 @PointClass color(200 50 50) size(-3 -1.2 0, 3 1.2 2.6) = func_vehicle_team1 : "Aces: a vehicle on a road: a lorry, a staff car or a horse wagon, as scenery that makes the roads and the villages seem lived in, and a prize. Place it on the ground, and name its `vehicle`, the type of `models/vehicles/<name>/vehicle.json`: the game stands it on the ground under each of its wheels, and turns it to its angle. This one is the Entente's, in its army's colour with the British roundel on its roof, and scores for the Central Powers' pilots who destroy it; func_vehicle_team2 is the Central Powers', and func_vehicle is a civilian's, which scores for no one. It is in no one's way: an aircraft taxis and flies through it. A bullet that strikes it damages it, as does a bomb that bursts within its blast, and when its health is gone it goes up, burns for half a minute, smoulders, and is cleared away after a minute. Under half its health it smokes. Destroying one of a team's scores for the enemy pilot who did it the most damage, its type's points or its own `points`, and an assist's for any other enemy pilot who damaged it, and costs a pilot who destroys their own team's what a team kill does, so far as g_friendlyFire lets their fire damage it. It may count toward an objective by its `objective` key."
@@ -338,6 +341,9 @@
 	health(integer) : "How much damage it takes before it is destroyed" : "its type's"
 	points(integer) : "The points that destroying it scores an enemy pilot, a whole number, 0 or more; a civilian's scores none" : "its type's"
 	objective(string) : "The name of the func_objective that it counts toward, by its name: each destruction by an enemy pilot or team is progress toward the objective, which scores the objective's points. Unset, it counts toward none."
+	target(string) : "The targetname of the path_corner that it drives to first; unset, it is parked"
+	group(string) : "The name of its convoy: the vehicles of one group drive one road, the first in the file at the head, each keeping its gap to the one before it"
+	speed(float) : "How fast it drives on its way, in metres a second" : "its type's"
 ]
 
 @PointClass color(50 80 230) size(-3 -1.2 0, 3 1.2 2.6) = func_vehicle_team2 : "Aces: a vehicle on a road: a lorry, a staff car or a horse wagon, as scenery that makes the roads and the villages seem lived in, and a prize. Place it on the ground, and name its `vehicle`, the type of `models/vehicles/<name>/vehicle.json`: the game stands it on the ground under each of its wheels, and turns it to its angle. This one is the Central Powers', in its army's colour with the black-and-white cross on its roof, and scores for the Entente's pilots who destroy it; func_vehicle_team1 is the Entente's, and func_vehicle is a civilian's, which scores for no one. It is in no one's way: an aircraft taxis and flies through it. A bullet that strikes it damages it, as does a bomb that bursts within its blast, and when its health is gone it goes up, burns for half a minute, smoulders, and is cleared away after a minute. Under half its health it smokes. Destroying one of a team's scores for the enemy pilot who did it the most damage, its type's points or its own `points`, and an assist's for any other enemy pilot who damaged it, and costs a pilot who destroys their own team's what a team kill does, so far as g_friendlyFire lets their fire damage it. It may count toward an objective by its `objective` key."
@@ -347,6 +353,9 @@
 	health(integer) : "How much damage it takes before it is destroyed" : "its type's"
 	points(integer) : "The points that destroying it scores an enemy pilot, a whole number, 0 or more; a civilian's scores none" : "its type's"
 	objective(string) : "The name of the func_objective that it counts toward, by its name: each destruction by an enemy pilot or team is progress toward the objective, which scores the objective's points. Unset, it counts toward none."
+	target(string) : "The targetname of the path_corner that it drives to first; unset, it is parked"
+	group(string) : "The name of its convoy: the vehicles of one group drive one road, the first in the file at the head, each keeping its gap to the one before it"
+	speed(float) : "How fast it drives on its way, in metres a second" : "its type's"
 ]
 
 @PointClass color(0 128 128) size(-4 -1.35 0, 4 1.35 3.4) = func_train : "Aces: a car or a locomotive of a train, which stands on a rail: a box wagon, in the type that its `vehicle` names. Place it on the rail, its origin on the rail's head midway between its axles: the game stands it on the ground under each of its wheels and turns it to its angle. This one is a civilian's, and its destruction scores for no one, but it is told; func_train_team1 is the Entente's and func_train_team2 the Central Powers', each in its army's colour, with its team's marking on its roof, so that a pilot knows them from a civilian's at a glance. It is as func_vehicle is in everything else: shot and bombed, destroyed, burning, scored and counted toward its `objective`. Quetoo's func_train, a platform that follows path_corners, is not Aces's, which has no use for one, and takes its name."
@@ -401,6 +410,17 @@
 	health(integer) : "How much damage it takes before it is destroyed" : "its type's"
 	points(integer) : "The points that destroying it scores an enemy pilot, a whole number, 0 or more; a civilian's scores none" : "its type's"
 	objective(string) : "The name of the func_objective that it counts toward, by its name: each destruction by an enemy pilot or team is progress toward the objective, which scores the objective's points. Unset, it counts toward none."
+]
+
+@PointClass color(76 178 76) size(-8 -8 -8, 8 8 8) = path_corner : "Aces: a corner of a route that a vehicle drives: a point, which nothing draws, and which the level reads into a table and frees as it spawns. A map's own corners are in scenarios/<map>/_roads.ent, which the maps tool writes; a scenario adds its own, for a convoy's route. The corners are chained by `target`: a vehicle drives to the corner that its own `target` names, and from each to the one that that corner's names. Where several corners share a targetname, as the lanes that leave a junction do, it takes one of them, and never the one whose `reverse` is the corner it comes from, which is the lane back. A road is two chains, one a lane each way, a metre and a half from the road's middle on the right, and a vehicle turns round, at the front and where a road ends, by a corner's `reverse`."
+[
+	targetname(string) : "Its name, which the corner before it, and a vehicle's `target`, chain to it. Up to 31 characters. A name that several corners share is a fork's."
+	target(string) : "The targetname of the corner that it leads to; unset, the road ends here."
+	reverse(string) : "The targetname of the corner beside it in the other lane, by which a vehicle turns round: at a dead end, the other lane's first corner; at the last corner before a junction, the corner after the junction's in the lane back."
+	speed(float) : "How fast the leg that leaves it is driven, in metres a second, where that is slower than the vehicle's own (default the vehicle's)."
+	wait(float) : "How long a vehicle stops here, in seconds (default none)."
+	net(string) : "Which kind of vehicle drives it: road, river or rail (default road)."
+	hub(string) : "The maps tool's: the nearest hub of the road net. The game does not read it."
 ]
 
 @SolidClass color(180 180 150) = misc_dust : "Dust volumes emit configurable sprites, like localized weather. These are useful for creating dust, bubbles, foam, mist, etc. These are typically contents atmospheric."
