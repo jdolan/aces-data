@@ -1,0 +1,10 @@
+{
+	diffusemap aircraft/sopwith-triplane/glass
+	roughness 0
+	hardness 3
+	specularity 6
+	surface "blend_100"
+	{
+		envmap sky
+	}
+}

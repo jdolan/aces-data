@@ -8,7 +8,7 @@ converted ones):
     git checkout 8da7e535^ -- target/aces/models/aircraft/caudron-g3/*.obj target/aces/models/aircraft/caudron-g4/*.obj
     scripts/aces/aircraft/caudron-g3/rebuild.sh caudron-g3
     scripts/aces/aircraft/caudron-g3/rebuild.sh caudron-g4
-    python -I -B scripts/aces/aircraft/caudron-g3/checkuv.py caudron-g3   (and caudron-g4: "wrong 0, past the end 0")
+    python -I -B scripts/aces/aircraft/caudron-g3/checkuv.py caudron-g3   ("wrong 0, past the end 0"; caudron-g4: "wrong 32", see below)
 rebuild.sh runs struts, finishes, bulkhead, acsurfaces build, acdetail classes, cream, markings, acdetail build, and
 cover last; for the G.4 also acweapon and finishes again before cover (the observer's Lewis and its post, which
 acweapon writes afresh) and acocclusion after it. Run so, both come out as they are committed, file for file.
@@ -37,6 +37,18 @@ of 0.5, 1 and 2 mm: 81,500 each, the G.3 145,944. At 2 mm the cooling fins waver
 screen. rebuild.sh ends with both. To pick another strength, bring the hubs back from 0c9ad1e8, change `WITHIN` in
 acdecimate.py and run the two again. Seen in offline renders only.
 
+**The boss** (27 Dec). Jay saw through both Caudrons' hubs: finishes.py had dropped the wood of the source's block
+about the hub, so each plate was a sheet seen from outside alone, the blades ended in open shanks 95 mm from the
+shaft, and nothing lay between. `boss.py` puts a closed wooden drum there, in the hub's OBJ: 214 mm across, which
+takes the shanks' ends and stands 5 mm proud of the 204 mm plates, each end 1 mm inside its plate's plane, in the
+blades' laminate. rebuild.sh runs it after the bake and before the two engine steps; the three hubs were made again
+so (bring them back from 0c9ad1e8 first, as above): 81,731 the G.3's, 81,866 and 81,864 the G.4's.
+
+**The G.4's airframe** (27 Dec) is thinned too, every OBJ by `acthin.py` alone: 72,972 triangles to 65,123, the G.4
+228,853. Against a bright sky from six sides it covers what it covered, but for a pixel here and there on a wire.
+rebuild.sh thins the G.4 whole. The G.3, at 146,151, keeps its airframe as it was converted. checkuv.py then counts
+32 faces wrong on the G.4, the tail's steel fittings whose corners acthin joined: plain steel, 19 mm off at most.
+
 **Left to do** (last pass, 25 Dec, fixed: the spokes are dull dark steel with a rim band, the rudders' stucco is gone, the nose's
 normals are smoothed with the cowl's):
 1. A little faceting remains at the top of the G.3's nose by the windscreen (view 05): the `fuselage` triangles there stay
@@ -52,7 +64,7 @@ from the nearest texel any way (smears across the stripes: fill along the stripe
 (it wore another aircraft's material: BORROWED in finishes.py); seeding only the shipped texture.jpg for 4096.
 
 **Decisions that must survive:** Jay: honey laminated propellers straight through a small dark steel plate, no eye-shaped
-block (his photograph of C1720). Photographs: bare spoked wheels (all four machines); no "Avions Caudron" script;
+block (his photograph of C1720). The hub is not seen through: a round boss fills it (Jay, 27 Dec). Photographs: bare spoked wheels (all four machines); no "Avions Caudron" script;
 G.3 cowl metal (Hendon 3066), G.4 cowls cream (C1720), kept by the Orchestrator; linen cream by cream.py's
 (1.04, 1.0, 0.84); fins and rudders ribs at 0.33 (Hendon); RIB_LIMIT 30; PATCHES 0; GRIME 0.5, oil 0.5; G.3 eye 0.86 0 0.86.
 

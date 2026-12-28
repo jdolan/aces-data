@@ -12,8 +12,7 @@ cap. What is not within it, the axle between the wheels, its fairing, the legs a
 fittings, stays in the airframe, as does a tail skid, which does not roll. Tyres that share a centre and
 a radius are one axle's, though there be more than a pair, as the bombers' wheels are, in pairs on
 either side; wheels that do not are another axle, which has a part of its own. A tail wheel would be
-found the same way, but none of the aircraft has one. Where a model joins the wheels' spokes to the
-axle in one mesh, FACES names the material whose faces within a wheel's cylinder are the wheel's.
+found the same way, but none of the aircraft has one.
 
 The faces found are lifted whole: v, vt and vn text verbatim, and their usemtl, so that the textures,
 the .mat files and the shading are the airframe's own. No face is created, dropped or moved. Each
@@ -87,13 +86,8 @@ TILT = 0.5
 REACH = 0.03
 DEFAULT_INSIDE = 0.05
 DEFAULT_OUTSIDE = 0.05
-INSIDE = {'fokker-dr1': 0.07, 'sopwith-triplane': 0.08}
-OUTSIDE = {'fokker-dr1': 0.07, 'sopwith-triplane': 0.08}
-
-# The materials, by aircraft, whose faces are the wheels' own wherever they lie within a wheel's cylinder,
-# even in a mesh that is more than the wheel, as the triplane's, in which one mesh holds both wheels'
-# spokes and the axle between them.
-FACES = {'sopwith-triplane': {'gear'}}
+INSIDE = {'fokker-dr1': 0.07}
+OUTSIDE = {'fokker-dr1': 0.07}
 
 
 # ---------------------------------------------------------------------------------------------------
@@ -243,19 +237,12 @@ def within(axle, points, reach):
 
 
 def wheel_faces(name, obj, axle, meshes):
-    """Returns the faces of the axle's wheels: every mesh within a tyre's cylinder and, from the meshes
-    that reach beyond it, the faces of the materials FACES gives that are within one."""
-    p = positions(obj)
+    """Returns the faces of the axle's wheels: every mesh within a tyre's cylinder."""
     windows = [window(name, axle, t) for t in axle.tyres]
     faces = set()
     for m in meshes:
         if any(within(axle, m.points, w) for w in windows):
             faces.update(m.faces)
-        elif name in FACES:
-            for k in m.faces:
-                mat, corners = obj.faces[k]
-                if mat.split('/')[-1] in FACES[name] and any(within(axle, p[[c[0] for c in corners]], w) for w in windows):
-                    faces.add(k)
     return sorted(faces)
 
 

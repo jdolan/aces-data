@@ -1113,7 +1113,7 @@ c8c390eaa47d1f3614851671bf7f571a 337120 models/aircraft/breguet-14/wheels.obj
 220abb81f3f06501216811a32a5f5d4c 3380 models/aircraft/bristol-scout-d/aircraft.json
 9da39c50e0480b58ab9e0bd5701dfb5a 404 models/aircraft/bristol-scout/1264.skin
 3fe646de4bc6e3d6616e1938079a85b0 1072 models/aircraft/bristol-scout/acdetail.json
-ede2f3da13ed7ace063c89e23933c9a1 4612 models/aircraft/bristol-scout/acsurfaces.json
+08452e78ced08ecad81eda623b6a23ab 4603 models/aircraft/bristol-scout/acsurfaces.json
 f0d7379f457bb51b8ea6eb5dbc237212 5227 models/aircraft/bristol-scout/aileron-left-2.obj
 d62a628155a1eb11268a87172b93a9ab 6474 models/aircraft/bristol-scout/aileron-left.obj
 d6d243986974e649c2f1afe3e0cb82bb 5439 models/aircraft/bristol-scout/aileron-right-2.obj
@@ -1131,7 +1131,7 @@ b6111694fa06f2be291d90fad29cccdc 6055 models/aircraft/bristol-scout/ash_norm.jpg
 9d38c409f6575caa88a0327a894531cf 83 models/aircraft/bristol-scout/asi.mat
 1a53029698fd762ed6731bb3ee44fbf7 215430 models/aircraft/bristol-scout/asi_norm.jpg
 828ba35488da5b4254f0e0baa326946a 24859 models/aircraft/bristol-scout/asi_spec.jpg
-e58f0348952eea9840c607890cb2db8e 3181648 models/aircraft/bristol-scout/bristol-scout.obj
+7424bb1b532a5dd8f57767e8eb64d69a 3181639 models/aircraft/bristol-scout/bristol-scout.obj
 43118f980fe4f53f764113af635d2583 639816 models/aircraft/bristol-scout/bristol1-1264.jpg
 6eb0a52d810d82d3141de91a2507b84d 194 models/aircraft/bristol-scout/bristol1-1264.mat
 637ca8161eebb2d2ec190172629ee88d 568988 models/aircraft/bristol-scout/bristol1-hawker.jpg
@@ -1178,10 +1178,6 @@ e11e563a649f148d71a3b430016f0928 177295 models/aircraft/bristol-scout/cockpitmis
 0cbf7d1957af0cab1ab77a6c9556eaf8 93 models/aircraft/bristol-scout/cockpitmisc.mat
 1ad57a91c9c99bbd92ac8d090d0948c3 187099 models/aircraft/bristol-scout/cockpitmisc_norm.jpg
 b3b32a4fec222e6c7a6b57e92a280afa 150520 models/aircraft/bristol-scout/cockpitmisc_spec.jpg
-828f2bc330b245546adc6d0b0e6fde03 146 models/aircraft/bristol-scout/compass-glass_8c9098_glass.mat
-5f6bd3573a0cef0fc80cee59ec12fc20 51661 models/aircraft/bristol-scout/compass-glass_8c9098_glass.png
-31f049a9759713facd93262896f04d12 671 models/aircraft/bristol-scout/compass-glass_8c9098_glass_norm.jpg
-486cb94277d9918f83230a1312d78bc7 662 models/aircraft/bristol-scout/compass-glass_8c9098_glass_spec.png
 3d591a31ebaa7af30b135ae4918462db 99012 models/aircraft/bristol-scout/compass.jpg
 de59d4a24e0cb21861ea2cebc9876237 87 models/aircraft/bristol-scout/compass.mat
 98582e46ee8474e0452d1d979b413fae 28924 models/aircraft/bristol-scout/compass_norm.jpg
@@ -1213,6 +1209,10 @@ e5bfe9891327ff9249c69fe9c6c77269 91 models/aircraft/bristol-scout/instruments.ma
 a81d0918a1cbdfe270a618c25f962990 86900 models/aircraft/bristol-scout/instruments_norm.jpg
 cbe1484b3a37b7adc59e1ebc386a2875 12571 models/aircraft/bristol-scout/instruments_spec.jpg
 a8779d4ced3b31d3a0da7ebda4636305 342 models/aircraft/bristol-scout/khaki.skin
+a2ef6f059342aff997a6b0bd8f8e61d6 137 models/aircraft/bristol-scout/lens_8c9098_glass.mat
+5f6bd3573a0cef0fc80cee59ec12fc20 51661 models/aircraft/bristol-scout/lens_8c9098_glass.png
+31f049a9759713facd93262896f04d12 671 models/aircraft/bristol-scout/lens_8c9098_glass_norm.jpg
+486cb94277d9918f83230a1312d78bc7 662 models/aircraft/bristol-scout/lens_8c9098_glass_spec.png
 619abeaa2ad2f5a6d2dab0eacc8e399d 456481 models/aircraft/bristol-scout/lerhone-9c.jpg
 c92b25273243c169bee178808a47c3ed 195 models/aircraft/bristol-scout/lerhone-9c.mat
 b3f29b20c73fc9ab42905ad34e7438c5 2473440 models/aircraft/bristol-scout/lerhone-9c_norm.jpg
@@ -1225,7 +1225,7 @@ d94580c33954e4fff963841438168525 253754 models/aircraft/bristol-scout/lewis3.jpg
 abf6f0811d361b6dffb398c38194d349 87 models/aircraft/bristol-scout/linen.mat
 fc9267bb5911e3a0e9defaf0cd882e81 49430 models/aircraft/bristol-scout/linen_norm.jpg
 d3c4bd6e45d884b1a95082835ca2b593 2457 models/aircraft/bristol-scout/linen_spec.png
-e082bf559dbea9309a332c0b2640fb5d 227 models/aircraft/bristol-scout/model.cfg
+adcc4e577bb5a1ee5edad6b0cf4a2875 218 models/aircraft/bristol-scout/model.cfg
 110d26ad39002c482aae00295cc0b324 89 models/aircraft/bristol-scout/palette.mat
 65c9250560c0cf4c0fb69de39255c7ef 121 models/aircraft/bristol-scout/palette.png
 3eaa0c6c2f14205e4826b4d8c2e62225 299 models/aircraft/bristol-scout/palette_norm.jpg

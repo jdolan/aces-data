@@ -48,7 +48,7 @@ COVERS = {
     'models-pfalz-d3': ['Timothy Rogers', 'Dan Hopgood'],
     'models-siemens-schuckert-d4': ['Gasthood'],
     'models-sopwith-camel': ['AJ MacLeod', 'Vivian Meazza'],
-    'models-sopwith-triplane': ['BSquared18 (aka Bill)'],
+    'models-sopwith-triplane': [MGG8, 'BSquared18 (aka Bill)'],
     'models-spad-s13': ['Paolo Matricardi', 'Vivian Meazza'],
     'models-zeppelin-l30': ['Rasmus.Eist'],
     'models-mounts': [], 'models-balloon': [],

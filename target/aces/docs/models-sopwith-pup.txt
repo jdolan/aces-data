@@ -44,5 +44,5 @@ The Vickers is not this model's own: it is the Sopwith Camel's, FlightGear's Mod
 of its Sopwith Camel (models-sopwith-camel.txt), set at this aircraft's muzzle by scripts/aces/acborrow.py. It draws
 the Camel's textures, and the S.E.5a's copy of its brass, and is under its licence, models-sopwith-camel.license.txt.
 
-The instruments and controls are not this model's own: they are the Sopwith Triplane's (models-sopwith-triplane.txt), set in this
-cockpit by scripts/aces/acfittings.py. They draw the Triplane's textures and are under its terms.
+The instruments and controls are not this model's own: they are the X-Plane Sopwith Triplane's (models-sopwith-triplane.txt), set in this
+cockpit by scripts/aces/acfittings.py. They draw their textures in the Triplane's directory and are under their terms.

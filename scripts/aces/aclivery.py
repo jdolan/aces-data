@@ -18,7 +18,7 @@ Each step repaints some of the skin's texels:
 - `draw`: a function of each texel's place on the model gives a colour and a coverage, for markings
   that follow the surface (a face on a cowling).
 - `text`: a rectangle of the skin painted over and written across, for a name a palette paints in a
-  swatch of its own (the Triplane's).
+  swatch of its own (as the X-Plane Triplane's did).
 - `roundel`: each black cross the step's texels hold painted out and a disc of `colours` (outer to inner,
   in rings of equal width) painted in its place, as large as the cross (`scale` of its width, 0.6), for a
   nation's marking other than the cross.
@@ -164,7 +164,7 @@ def paint_text(rgb, step):
     """A rectangle of the skin (texels at the shipped size) painted over with its ground (`ground`,
     or the rectangle's own median), and `text` written across it in `font`, no larger than fits (or than `cap` texels a capital): in
     small capitals with `smallcaps`, each word's first letter a full capital and the rest four fifths
-    of one, as the Triplane's names are painted."""
+    of one, as the X-Plane Triplane's names were painted."""
     from PIL import ImageDraw, ImageFont
     x0, y0, x1, y1 = step['rect']
     out = rgb.copy()

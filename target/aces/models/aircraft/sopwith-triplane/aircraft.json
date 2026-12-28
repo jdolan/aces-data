@@ -15,7 +15,7 @@
   "crew": 1,
   "bullets": 500,
   "wingArea": 21.46,
-  "bounds": { "mins": [-3, -3, -1.68], "maxs": [3, 3, 1.68] },
+  "bounds": { "mins": [-2.9, -2.9, -1.65], "maxs": [2.9, 2.9, 1.65] },
   "engine": "clerget-9b",
   "power": 97,
   "fuel": 100,
@@ -32,62 +32,60 @@
   "crashSpeed": 4,
   // A scale of how much gunfire the aircraft itself takes, never the man in it, on which the Camel is 1.35; not a published figure (a judgement): three narrow braced wings on a Pup fuselage; its dive collapses are held by its vne.
   "robustness": 0.95,
-  "wheels": [2, 0, -1.667],
-  "skid": [-2.559, 0, -0.289],
-  "track": 1.71,
+  "wheels": [1.78, 0, -1.644],
+  "skid": [-2.55, 0, -0.362],
+  "track": 1.7,
   "propellers": [
-    { "model": "propeller", "hub": [2.862, -0.043, -0.133], "spin": 1, "radius": 1.22 }
+    { "model": "propeller", "hub": [2.775, 0, -0.0903], "spin": 1, "radius": 1.282 }
   ],
   "guns": [
-    { "gun": "vickers", "muzzle": [2.275, -0.029, 0.454] }
+    { "gun": "vickers", "muzzle": [2.436, 0, 0.466] }
   ],
-  "seats": [ { "origin": [1.12, -0.05135, -0.18] } ],
+  "seats": [ { "origin": [0.9919, 0, -0.1459] } ],
   "hitBoxes": [
-    { "zone": "pilot", "mins": [0.695, -0.326, -0.43], "maxs": [1.783, 0.224, 0.67] },
-    { "zone": "engine", "mins": [2.25, -0.5, -0.67], "maxs": [2.95, 0.5, 0.4] },
-    { "zone": "elevator", "mins": [-2.86, -1.2, 0.2], "maxs": [-1.6, 1.2, 0.5] },
-    { "zone": "rudder", "mins": [-2.95, -0.1, -0.2], "maxs": [-2.1, 0.1, 1.05] },
-    { "zone": "ailerons", "mins": [1.487, 2.587, 1.534], "maxs": [1.855, 4.011, 1.672] },
-    { "zone": "ailerons", "mins": [1.487, -3.907, 1.528], "maxs": [1.86, -2.51, 1.666] },
-    { "zone": "ailerons", "mins": [1.067, -4.011, 0.594], "maxs": [1.436, -2.588, 0.732] },
-    { "zone": "ailerons", "mins": [1.063, 2.512, 0.594], "maxs": [1.435, 3.95, 0.732] },
-    { "zone": "ailerons", "mins": [0.664, 2.527, -0.295], "maxs": [1.031, 3.95, -0.157] },
-    { "zone": "ailerons", "mins": [0.654, -4.005, -0.295], "maxs": [1.022, -2.582, -0.157] },
-    { "zone": "airframe", "mins": [-2.66, -0.5, -0.67], "maxs": [2.25, 0.5, 0.45] },
-    { "zone": "airframe", "mins": [0.6, -4.06, -0.4], "maxs": [2.45, 4.06, 1.68] }
+    { "zone": "pilot", "mins": [0.5, -0.275, -0.4], "maxs": [1.3, 0.275, 0.7] },
+    { "zone": "engine", "mins": [1.85, -0.5, -0.6], "maxs": [2.78, 0.5, 0.42] },
+    { "zone": "elevator", "mins": [-2.7, -1.16, 0.2], "maxs": [-2.28, 1.16, 0.4] },
+    { "zone": "rudder", "mins": [-2.89, -0.1, -0.07], "maxs": [-2.34, 0.1, 0.97] },
+    { "zone": "ailerons", "mins": [1.41, 2.63, 1.48], "maxs": [1.82, 3.99, 1.61] },
+    { "zone": "ailerons", "mins": [1.41, -3.99, 1.48], "maxs": [1.82, -2.63, 1.61] },
+    { "zone": "ailerons", "mins": [0.98, 2.63, 0.58], "maxs": [1.37, 3.99, 0.71] },
+    { "zone": "ailerons", "mins": [0.98, -3.99, 0.58], "maxs": [1.37, -2.63, 0.71] },
+    { "zone": "ailerons", "mins": [0.55, 2.63, -0.31], "maxs": [0.95, 3.99, -0.18] },
+    { "zone": "ailerons", "mins": [0.55, -3.99, -0.31], "maxs": [0.95, -2.63, -0.18] },
+    { "zone": "airframe", "mins": [-2.6, -0.4, -0.52], "maxs": [1.85, 0.4, 0.52] },
+    { "zone": "airframe", "mins": [0.55, -4.05, -0.4], "maxs": [2.35, 4.05, 1.65] }
   ],
   "parts": [
-    { "name": "wing-left", "model": "wing-left.obj", "break": "left", "pivot": [1.61219, 2.17138, 0.62019],
-      "rest": 1.11154, "radius": 3.5492,
+    { "name": "wing-left", "model": "wing-left.obj", "break": "left", "pivot": [1.52259, 2.34384, 0.62063],
+      "rest": 1.00383, "radius": 2.30146,
       "parts": [
         { "name": "aileron-left-lower", "model": "aileron-left-lower.obj", "driver": "aileron",
-          "pivot": [1.0249, 3.9491, -0.2132], "axis": [0, 1, 0], "travel": [[-1, 15], [1, -15]] },
+          "pivot": [0.9413, 3.3105, -0.2414], "axis": [0, 1, 0], "travel": [[-1, 18], [1, -18]] },
         { "name": "aileron-left-middle", "model": "aileron-left-middle.obj", "driver": "aileron",
-          "pivot": [1.428, 3.9491, 0.6753], "axis": [0, 1, 0], "travel": [[-1, 15], [1, -15]] },
+          "pivot": [1.3661, 3.3105, 0.6485], "axis": [0, 1, 0], "travel": [[-1, 18], [1, -18]] },
         { "name": "aileron-left-upper", "model": "aileron-left-upper.obj", "driver": "aileron",
-          "pivot": [1.8953, 4.0101, 1.5587], "axis": [0, 1, 0], "travel": [[-1, 15], [1, -15]] }
+          "pivot": [1.7939, 3.3101, 1.5438], "axis": [0, 1, 0], "travel": [[-1, 18], [1, -18]] }
       ] },
     { "name": "wing-right", "model": "wing-right.obj", "break": "right",
-      "pivot": [1.59939, -2.18233, 0.60385], "rest": 1.9174, "radius": 3.54145,
+      "pivot": [1.52261, -2.34384, 0.62068], "rest": 1.00388, "radius": 2.30149,
       "parts": [
         { "name": "aileron-right-lower", "model": "aileron-right-lower.obj", "driver": "aileron",
-          "pivot": [1.0159, -4.0042, -0.2134], "axis": [0, 1, 0], "travel": [[-1, -15], [1, 15]] },
+          "pivot": [0.9413, -3.3105, -0.2414], "axis": [0, 1, 0], "travel": [[-1, -18], [1, 18]] },
         { "name": "aileron-right-middle", "model": "aileron-right-middle.obj", "driver": "aileron",
-          "pivot": [1.4346, -4.0105, 0.6756], "axis": [0, 1, 0], "travel": [[-1, -15], [1, 15]] },
+          "pivot": [1.3661, -3.3105, 0.6485], "axis": [0, 1, 0], "travel": [[-1, -18], [1, 18]] },
         { "name": "aileron-right-upper", "model": "aileron-right-upper.obj", "driver": "aileron",
-          "pivot": [1.8529, -3.9065, 1.609], "axis": [0, 1, 0], "travel": [[-1, -15], [1, 15]] }
+          "pivot": [1.7939, -3.3101, 1.5438], "axis": [0, 1, 0], "travel": [[-1, -18], [1, 18]] }
       ] },
-    { "name": "tail", "model": "tail.obj", "break": "tail", "pivot": [-2.04469, -0.05899, 0.34549],
-      "rest": 0.63474, "radius": 1.16758,
+    { "name": "tail", "model": "tail.obj", "break": "tail", "pivot": [-1.98418, 0, 0.26256], "rest": 0.62456,
+      "radius": 1.1464,
       "parts": [
-        { "name": "rudder", "model": "rudder.obj", "driver": "rudder", "pivot": [-2.4336, -0.0611, 1.0867],
-          "axis": [0, 0, 1], "travel": [[-1, -25], [1, 25]] },
-        { "name": "elevator-2", "model": "elevator-2.obj", "driver": "elevator",
-          "pivot": [-2.4697, 0.4275, 0.3501], "axis": [0, 1, 0], "travel": [[-1, -15], [1, 15]] },
-        { "name": "elevator", "model": "elevator.obj", "driver": "elevator",
-          "pivot": [-2.4085, 1.5607, 0.3591], "axis": [0, 1, 0], "travel": [[-1, -15], [1, 15]] }
+        { "name": "elevator", "model": "elevator.obj", "driver": "elevator", "pivot": [-2.2822, 0, 0.3],
+          "axis": [0, 1, 0], "travel": [[-1, -25], [1, 25]] },
+        { "name": "rudder", "model": "rudder.obj", "driver": "rudder", "pivot": [-2.339, 0, 0.448],
+          "axis": [-0.0002, 0, 1], "travel": [[-1, -25], [1, 25]] }
       ] },
-    { "name": "wheels", "model": "wheels.obj", "driver": "wheels", "pivot": [1.99973, 0, -1.28403],
-      "axis": [0, 1, 0], "radius": 0.39391 }
+    { "name": "wheels", "model": "wheels.obj", "driver": "wheels", "pivot": [1.77992, 0, -1.30213],
+      "axis": [0, 1, 0], "radius": 0.35023 }
   ]
 }
