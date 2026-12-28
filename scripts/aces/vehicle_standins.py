@@ -65,12 +65,25 @@ TYPES = {
         wheel=(0.45, 0.14),
         boxes=[('body', (-4.0, -1.35, 0.9), (4.0, 1.35, 3.2)), ('roof', (-3.9, -1.3, 3.2), (3.9, 1.3, 3.45)),
                ('details', (-4.2, -1.2, 0.8), (4.2, 1.2, 1.0))]),
+    'locomotive': dict(
+        kind='rail', title='steam locomotive', served=(1914, 1918), teams='civilian entente central',
+        health=400, points=5, speed=12.0, wheelbase=5.6, track=1.435, length=9.7, civilian=(28, 26, 26),
+        wheel=(0.7, 0.14),
+        boxes=[('body', (-2.0, -1.1, 1.4), (4.8, 1.1, 3.0)), ('body', (-4.8, -1.35, 0.9), (-2.0, 1.35, 3.9)),
+               ('roof', (-4.9, -1.4, 3.9), (-1.9, 1.4, 4.2)), ('details', (3.6, -0.4, 3.0), (4.4, 0.4, 4.3)),
+               ('details', (-4.8, -1.2, 0.8), (4.8, 1.2, 1.0))]),
     'barge': dict(
         kind='water', title='péniche barge', served=(1914, 1918), teams='civilian entente central',
         health=220, points=2, speed=1.2, wheelbase=0.0, track=0.0, length=38.5, civilian=(30, 30, 32),
         wheel=None,
         boxes=[('body', (-19.2, -2.5, -1.6), (19.2, 2.5, 0.9)), ('roof', (-11.0, -2.1, 0.9), (16.0, 2.1, 1.5)),
                ('details', (-17.5, -1.8, 0.9), (-12.5, 1.8, 3.0))]),
+    'tug': dict(
+        kind='water', title='river tug', served=(1914, 1918), teams='civilian entente central',
+        health=140, points=2, speed=3.0, wheelbase=0.0, track=0.0, length=16.4, civilian=(34, 40, 44),
+        wheel=None,
+        boxes=[('body', (-8.2, -2.3, -1.4), (8.2, 2.3, 0.8)), ('body', (-3.0, -1.7, 0.8), (2.6, 1.7, 2.3)),
+               ('roof', (-3.1, -1.8, 2.3), (2.7, 1.8, 2.6)), ('details', (-1.2, -0.5, 2.6), (-0.2, 0.5, 4.2))]),
 }
 
 
