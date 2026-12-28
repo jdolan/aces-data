@@ -94,13 +94,16 @@ GRIP = (0.12, -0.10)
 LINING = ((7.3, -0.95, 2.2), (10.0, 0.95, 4.1))
 LINING_PAINT = '#a08c68'
 
-# The pilot's eye, on the right, behind the windscreen; and the seats, as aircraft.json takes them.
-EYE = (8.72, -0.36, 2.42)
-SEATS = [('the pilot', (8.87, -0.36, 1.65)), ('the second pilot', (8.87, 0.36, 1.65)),
+# The pilot's eye, on the right, behind the windscreen; and the seats, as aircraft.json takes them. The pilots sit
+# 17 cm under the source's seats, in the cabin that cabin.py builds: the source's eye was level with the windows' heads.
+EYE = (8.72, -0.36, 2.25)
+SEATS = [('the pilot', (8.87, -0.36, 1.48)), ('the second pilot', (8.87, 0.36, 1.48)),
          ('the nose gunner, standing at his ring', (10.65, 0.0, 1.66)),
          ('the rear gunner, standing at his ring', (0.85, 0.0, 2.07))]
 
-GLASS = (236, 240, 244, 26)     # the windows': clear panes, near white and thin, not slabs of pale blue
+# The windows': clear panes, near white and all but clear, as everything the pilots see is seen through them
+# (at 26 of 255, and two faces a pane, a gunner's brown coat seen through one was grey)
+GLASS = (236, 240, 244, 10)
 
 # The source paints the insides black; bare wood and canvas, as they were.
 PAINT = {}

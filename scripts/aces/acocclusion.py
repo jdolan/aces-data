@@ -15,6 +15,9 @@ An aircraft, by its name or its model's directory, is baked whole, as its aircra
 Any other OBJ is baked alone. --all leaves out the card trees and the grass (mapobjects/trees and grass): a card
 has vertices at its corners alone, out in the open, so there is nothing to shade.
 
+An aircraft with a `daylight.py` among its scripts (aircraft/<name>/) has it run on its airframe after the bake: the
+Staaken's cabin, which is a closed box to the bake and a room glazed all round to its pilots.
+
 Bake what ships, and last: whatever writes an OBJ again (a conversion, acparts.py, acwheels.py, acweapon.py...)
 drops its greys. A model baked again is baked afresh, but one that acthin.py has thinned, which is left as it is:
 it was baked with the faces that nobody sees in place, and acthin.py carried its greys (see there).
@@ -24,6 +27,7 @@ at a time, niced.
 """
 import glob
 import os
+import subprocess
 import sys
 from multiprocessing import Pool
 
@@ -68,6 +72,10 @@ def aircraft(directory):
     airframe = [model(os.path.basename(directory) + '.obj')]
     airframe += [model(m) for m in acjson.models(acjson.flatten(data.get('parts') or []))]
     bake(airframe)
+    # an aircraft's own light for what is within it: the Staaken's cabin, a room glazed all round
+    own = os.path.join(HERE, 'aircraft', os.path.basename(directory), 'daylight.py')
+    if os.path.exists(own) and THINNED not in airframe[0].lines:
+        subprocess.run([sys.executable, '-I', own, str(airframe[0].path)], check=True)
 
     for propeller in data['propellers']:
         name = propeller['model'] + '-hub.obj'

@@ -70,4 +70,6 @@ MATERIALS = [
     (r'gunjacket', dict(roughness=1.0, hardness=1.25, specularity=2.0)),
     (r'gunstock', dict(roughness=1.0, hardness=1.0, specularity=2.5)),
     (r'disc', dict(roughness=1.0, hardness=1.0, specularity=1.25)),
+    # the cabin's own, which aircraft/staaken-r6/cabin.py writes whole, maps and all: left as they are
+    (r'cabin|boards|cloth|panel|leather', dict()),
 ]

@@ -44,7 +44,7 @@ fi
 "$PYTHON" -I "$HERE/$NAME/metals.py"
 # the cabin, built as a room within the hull in place of the source's, the skin opened behind its panes (windows.py)
 "$PYTHON" -I "$HERE/$NAME/cabin.py"
-# the ambient occlusion of what ships: whatever writes an OBJ again drops it
+# the ambient occlusion of what ships: whatever writes an OBJ again drops it. It runs daylight.py, for the cabin
 "$PYTHON" -I "$Q/scripts/aces/acocclusion.py" $NAME
 # the sixteen wheels thinned of what nobody sees, which keeps the aircraft within 250,000 triangles with its cabin
 "$PYTHON" -I "$Q/scripts/aces/acthin.py" $NAME wheels-left.obj wheels-right.obj

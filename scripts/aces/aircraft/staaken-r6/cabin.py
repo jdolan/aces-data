@@ -18,14 +18,14 @@ an R.VI's cabin (San Diego Air and Space Museum, 16_004631):
   - two padded seats, 17 cm lower than the source's (aircraft.json and model.cfg follow: the pilots' eyes were level
     with the windows' heads), a control wheel on a column before each, and the engines' levers between them;
   - instruments from our Gotha G.V (FlightGear's, by Emmanuel Baranger): a compass on the sill, and before each pilot
-    a tachometer, an airspeed indicator and an altimeter, under the sill, where they are seen over
-    the wheel. They, the wheels and the levers are the model.cfg's `internal` faces: drawn for the pilot alone.
+    a tachometer, an airspeed indicator and an altimeter, under the sill, where they are seen over the wheel. They
+    and the wheels are model.cfg's `internal` faces: drawn for the aircraft's own pilot alone.
 
     cabin.py [airframe.obj]
 
 Run it after metals.py and before acocclusion.py. A fresh conversion's skin runs on behind every pane, and
 windows.py opens it first. A file that holds the room already is left as it is; the textures are written the same
-each time. Run with Python's -I; needs numpy, scipy and Pillow.
+each time, and model.cfg is given its `internal` block if it has none. Run with Python's -I; needs numpy, scipy and Pillow.
 """
 import os, sys
 import numpy as np
@@ -37,6 +37,7 @@ sys.path[:0] = [os.path.dirname(os.path.dirname(HERE)), HERE]
 from acmaps import noise, write_material
 import acleather
 from windows import MARK as OPENED, opened
+import spec
 
 AIRCRAFT = 'staaken-r6'
 FOLDER = os.path.normpath(os.path.join(HERE, '..', '..', '..', '..', 'target', 'aces', 'models', 'aircraft', AIRCRAFT))
@@ -55,6 +56,7 @@ WITHIN = {M + 'fittings': ((7.40, -1.26, -0.90), (9.70, 0.02, 0.90)),
           'materials/casting': ((7.40, -1.70, -0.70), (9.70, -0.10, 0.70)),
           M + 'fuselage': ((7.40, -1.30, -0.70), (9.70, -0.10, 0.70))}
 STALE = ('dials.jpg', 'dials_norm.jpg', 'dials_spec.png', 'dials.mat')      # the dials' pictures, which nothing wears
+INTERNAL = ('airtemp', 'asi', 'compass', 'rpm', 'yoke')     # the Gotha's faces: for the aircraft's own pilot alone
 
 # the room, in metres
 REAR, FRONT = 7.45, 9.40        # its bulkheads
@@ -71,24 +73,27 @@ PROUD, DEEP, OVER = 0.024, 0.05, 0.012
 RAIL, POST, MULLION = 0.032, 0.045, 0.022    # a frame's width beyond its opening: above and below it, at the cabin's
 CORNER, CORNER_DEEP = 0.085, 0.08          # rear, between the windscreen's panes, and at the windscreen's corners,
 #                                             where the skin turns away from the panes and the frame reaches deeper
-GLAZING, PANE = 0.012, 0.006    # the glass's depth inside its opening's plane, and its thickness
+GLAZING = 0.012                 # the glass's depth inside its opening's plane
 PAINT = (0.80, 0.19)            # the frames' paint: where the source's frames lay on the fittings' sheet
 TUBE = 0.011                    # the steel tubes' radius
 DOOR = (0.27, -0.85, 0.28)      # the doorway to the nose: its half width, where its arch springs, and its depth
-WHEEL = (8.87, -0.57, 0.21)     # each control wheel: its station, its height and its radius
+WHEEL = (8.87, -0.62, 0.21)     # each control wheel: its station, its height and its radius: its rim's top lies 8 cm
+#                                 under the pilot's line of sight to the foot of his instruments
 COMPASS = 0.17                  # the compass's width on the sill
-DIALS = -0.455                  # the height of the instruments' row under the sill
+DIALS = -0.44                   # the height of the instruments' row under the sill
 
 # the textures
 TILE = 1.0                      # metres of wall that the cabin's tile covers, each way
 SIZE = 1024
-PLY = (96.0, 70.0, 45.0)        # varnished birch ply
-FRAME = (66.0, 47.0, 31.0)      # its frames, ash, darker under their varnish
-BOARD = (104.0, 88.0, 68.0)     # the floor's boards, scrubbed pine
+# the textures' colours. All of the room is in the shade, which the game draws deep: the first ones, a third
+# darker, were all but black there (the Orchestrator's frames of 28 December)
+PLY = (132.0, 100.0, 66.0)      # varnished birch ply
+FRAME = (92.0, 66.0, 44.0)      # its frames, ash, darker under their varnish
+BOARD = (156.0, 136.0, 106.0)   # the floor's boards, scrubbed pine
 CLOTH = (150.0, 141.0, 120.0)   # the roof's doped linen, seen from inside
 BOW = (86.0, 62.0, 40.0)        # and its bows
-DARK = (38.0, 33.0, 29.0)       # the front bulkhead's dark stain
-HIDE = (44, 33, 27)             # the seats' leather
+DARK = (72.0, 54.0, 40.0)       # the front bulkhead's dark stain
+HIDE = (62, 45, 34)             # the seats' leather
 
 
 # ----------------------------------------------------------------------------------------------- the hull
@@ -217,7 +222,8 @@ class Build:
         self.box(material, near, [q + w for q in near], paint)
 
     def tube(self, material, a, b, radius, tile, sides=8):
-        """A round tube from a to b, closed at its ends, its paint laid along it and round it."""
+        """A round tube from a to b, closed at its ends, its paint laid along it and round it: `tile` is the metres
+        that a tiling material's tile covers, or one place on a sheet, (u, v), for plain paint."""
         a, b = np.asarray(a, float), np.asarray(b, float)
         axis = (b - a) / np.linalg.norm(b - a)
         u = np.cross(axis, ABOVE if abs(axis @ ABOVE) < 0.9 else AHEAD)
@@ -230,12 +236,15 @@ class Build:
         triangles = [t for i in range(sides) for t in ((i, i + 1, k + i + 1), (i, k + i + 1, k + i))]
         if np.cross(places[1] - places[0], places[k + 1] - places[0]) @ ring[0] < 0:
             triangles = [t[::-1] for t in triangles]
-        round_it = turn * radius / tile
-        long = np.linalg.norm(b - a) / tile
-        self.add(material, places, [(0.0, r) for r in round_it] + [(long, r) for r in round_it], np.vstack((ring, ring)),
-                 triangles)
+        if np.ndim(tile):
+            coordinates, cap = [tile] * len(places), lambda end: (lambda q: tile)
+        else:
+            round_it, long = turn * radius / tile, np.linalg.norm(b - a) / tile
+            coordinates = [(0.0, r) for r in round_it] + [(long, r) for r in round_it]
+            cap = lambda end: (lambda q: tuple((q - end) @ np.array((u, w)).T / tile))
+        self.add(material, places, coordinates, np.vstack((ring, ring)), triangles)
         for end, other in ((a, b), (b, a)):
-            self.face(material, end + radius * ring[:-1], lambda q: tuple((q - end) @ np.array((u, w)).T / tile), away=other)
+            self.face(material, end + radius * ring[:-1], cap(end), away=other)
 
 
 def tiled(u, v, tile=TILE):
@@ -326,10 +335,9 @@ def window(build, loop, normal, beyond, deep):
     and runs on past its ends as far as its neighbours are wide. The loop turns anticlockwise seen from outside."""
     loop = np.asarray(loop, float)
     n = len(loop)
-    glass = lambda q: (0.5, 0.5)
-    outer = loop - GLAZING * normal
-    build.face(M + 'glass', outer, glass, toward=outer.mean(0) + normal)
-    build.face(M + 'glass', outer - PANE * normal, glass, toward=outer.mean(0) - normal)
+    # one face a pane: the game draws glass from both sides, and a second face behind it doubled its veil
+    pane = loop - GLAZING * normal
+    build.face(M + 'glass', pane, lambda q: (0.5, 0.5), toward=pane.mean(0) + normal)
     for i in range(n):
         a, b = loop[i], loop[(i + 1) % n]
         along = (b - a) / np.linalg.norm(b - a)
@@ -373,7 +381,7 @@ def windows(build, hull, screen, sources):
                 low = loop[np.argmin(rise * loop[:, X] + loop[:, UP])]
                 high = loop[np.argmax(rise * loop[:, X] + loop[:, UP])]
                 inside = -(DEEP + TUBE) * normal
-                build.tube('materials/steel', low + inside, high + inside, TUBE, 0.25)
+                build.tube(M + 'fittings', low + inside, high + inside, TUBE, PAINT)
     # the windscreen: each pane's corners carried along its own normal to the skin's face, as its opening was cut
     for p in sorted(fronts, key=lambda p: p[:, ACROSS].mean()):
         middle = p.mean(0)
@@ -607,7 +615,7 @@ def near(a, every):
 
 def skins():
     """The room's own materials: the plywood walls, the floor's boards, the roof's cloth, the dark panel and the
-    seats' leather. The dials' pictures go."""
+    seats' leather; and the glass's picture, as the conversion writes it. The dials' pictures go."""
     u, v = np.meshgrid((np.arange(SIZE) + 0.5) / SIZE * TILE, (np.arange(SIZE) + 0.5) / SIZE * TILE)
     shape = (SIZE, SIZE)
     # plywood: sheets between ash frames every half metre along and up, their grain faint
@@ -644,7 +652,7 @@ def skins():
     # the dark panel: stained wood, its grain upright, half a metre a tile
     small = (SIZE // 2, SIZE // 2)
     grain = noise(small, (60, 2.0), 3131)
-    colour = np.array(DARK) * (1 + 0.10 * grain + 0.05 * noise(small, 40, 3132))[..., None]
+    colour = np.array(DARK) * (1 + 0.16 * grain + 0.05 * noise(small, 40, 3132))[..., None]
     write_material(FOLDER, M, 'panel', colour, 0.08 * grain, np.dstack((30 * (1 + 0.1 * grain),) * 3), 110, (1.0, 1.2, 1.5))
     # leather, as the cockpits' rims wear
     rgb, sx, sy, shine = acleather.leather(HIDE)
@@ -656,9 +664,18 @@ def skins():
     save(np.dstack((shine * 110,) * 3 + (np.full(shine.shape, 120.0),)), 'leather_spec.png')
     open(os.path.join(FOLDER, 'leather.mat'), 'w').write(
         '{\n\tdiffusemap %sleather\n\troughness 1\n\thardness 1.5\n\tspecularity 1.5\n}\n' % M)
+    Image.new('RGBA', (16, 16), spec.GLASS).save(os.path.join(FOLDER, 'glass.png'))
     for name in STALE:
         if os.path.exists(os.path.join(FOLDER, name)):
             os.remove(os.path.join(FOLDER, name))
+
+
+def config():
+    """model.cfg's `internal` block, which the conversion, writing the eye alone, leaves out."""
+    path = os.path.join(FOLDER, 'model.cfg')
+    text = open(path).read()
+    if '"type" "internal"' not in text:
+        open(path, 'w').write(text + '{\n"type" "internal"\n' + ''.join('"face" "%s"\n' % f for f in INTERNAL) + '}\n')
 
 
 # ----------------------------------------------------------------------------------------------- the file
@@ -714,6 +731,7 @@ def read(lines):
 def main():
     path = sys.argv[1] if len(sys.argv) > 1 else os.path.join(FOLDER, AIRCRAFT + '.obj')
     skins()
+    config()
     lines = open(path).read().split('\n')
     if MARK in lines:
         print('the cabin is built')

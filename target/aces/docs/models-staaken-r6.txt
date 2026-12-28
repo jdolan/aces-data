@@ -22,8 +22,11 @@ two padded seats, the engines' levers between them; and before each pilot a cont
 instruments, with a compass on the sill. The wheels, the compass and the instruments (a tachometer, an
 airspeed indicator and an altimeter) are those of our Gotha G.V, FlightGear's, by Emmanuel Baranger
 (models-gotha-g5.txt): its `yoke`, `compass`, `rpm`, `asi` and `airtemp`, with the Gotha's own materials.
-They are drawn for the aircraft's own pilot alone (model.cfg). The pilots sit 17 cm lower than the source's
-seats, whose eyes were level with the windows' heads, and the floor 14 cm lower.
+They are drawn for the aircraft's own pilot alone (model.cfg). The cabin's vertices are lit as a room glazed
+all round, by staaken-r6/daylight.py, where the bake of the whole aircraft finds a closed box. The pilots sit
+17 cm lower than the source's seats, whose eyes were level with the windows' heads, and the floor 14 cm
+lower. With its cabin the aircraft is kept within 250,000 triangles by thinning its wheels' two parts, with
+scripts/aces/acthin.py, of the faces that nobody can see: 32,768 triangles to 28,620.
 
 The wheels of staaken-r6 are lifted out of staaken-r6.obj, by scripts/aces/acwheels.py, into OBJs of
 their own: wheels (32768 triangles, radius 0.47486 m). They are the tyres, which are found as the
@@ -36,8 +39,6 @@ part's faces are the airframe's own, unchanged, in its coordinates and materials
 is the same less them: the script proves it, face for face, before it writes either. Run in the
 data's checkout, with Q its path, after acparts.py:
     python3 $Q/scripts/aces/acwheels.py WORK staaken-r6
-The wheels are then thinned by scripts/aces/acthin.py of the faces that nobody can see, to 28,620
-triangles, which keeps the aircraft within 250,000 with its cabin.
 
 The wings and tail of staaken-r6 are lifted out of staaken-r6.obj, by scripts/aces/acbreak.py, into
 OBJs of their own: wing-left (44771 triangles); wing-right (44772 triangles); tail (16316
