@@ -1,0 +1,14 @@
+{
+  "title": "box wagon",
+  "kind": "rail",
+  "served": [1914, 1918],
+  "teams": "civilian entente central",
+  "health": 150,
+  "points": 1,
+  "mins": [-4.2, -1.35, 0.0],
+  "maxs": [4.2, 1.35, 3.45],
+  "wheelbase": 4.5,
+  "track": 1.435,
+  "length": 8.4,
+  "speed": 8.0
+}
