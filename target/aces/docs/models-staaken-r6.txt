@@ -28,6 +28,13 @@ all round, by staaken-r6/daylight.py, where the bake of the whole aircraft finds
 lower. With its cabin the aircraft is kept within 250,000 triangles by thinning its wheels' two parts, with
 scripts/aces/acthin.py, of the faces that nobody can see: 32,768 triangles to 28,620.
 
+Its gunners' stations are the source's, mended by staaken-r6/stations.py. The source cuts each ring's opening
+in the deck as a rectangle with stepped corners, which lie outside the ring, and leaves a slit all round
+between the deck and the lining of the well beneath: the deck is filled in to under the ring's pad, and a
+throat hangs from the pad's inner edge, 16 cm under the deck. The hatch beneath is a box of six sheets that
+did not meet, in an opening of the belly that it did not fill: their edges are brought together, and a skirt
+joins the opening's edge to the box's rim. 492 triangles.
+
 The wheels of staaken-r6 are lifted out of staaken-r6.obj, by scripts/aces/acwheels.py, into OBJs of
 their own: wheels (32768 triangles, radius 0.47486 m). They are the tyres, which are found as the
 meshes that are flat round discs with their axle along y, down at the airframe's lowest point, and
