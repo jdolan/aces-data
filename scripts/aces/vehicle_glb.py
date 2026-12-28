@@ -7,11 +7,12 @@ VEHICLE is a key of `VEHICLES` below, which says what the vehicle is, and what i
 years it served and for whom, and how its tarpaulin and its skins are painted. A vehicle that comes after is one more entry.
 It writes `VEHICLE.obj`, its materials, `vehicle.json` and the three skins, `team1.skin`, `team2.skin` and `wreck.skin`.
 The model is one mesh and one material, so its wheels do not turn, and the body and the tarpaulin are two materials of the
-game's: the tarpaulin's top is cut out as `roof`, which a skin marks, with the roundel or the cross, as the stand-ins' roofs
-are, for a pilot who sees it from 300 m. The rest, the `body`, keeps the model's own texture.
+game's: the tarpaulin's top, if the vehicle has one, is cut out as `roof`, which a skin marks, with the roundel or the cross, as
+the stand-ins' roofs are, for a pilot who sees it from 300 m. The rest, the `body`, keeps the model's own texture.
 
-The glTF is y up, its front toward -x and its left toward +z, a metre or so long: this is a rotation of the axes, not a mirror,
-and the vehicle is scaled so that its wheelbase is the real one. Its origin is on the ground, midway between its axles, on its
+The glTF is y up, and the file's nodes may turn and scale the mesh, as Sketchfab's do: they are applied. Its front is toward -x
+and its left toward +z unless the vehicle's `front` says another way: this is a rotation of the axes, not a mirror, and the
+vehicle is scaled so that its wheelbase, or its length, is the real one. Its origin is on the ground, midway between its axles, on its
 centreline. Where the tyres touch the ground gives the wheelbase and the track, which `vehicle.json` records for the game to
 stand it by.
 
@@ -40,7 +41,11 @@ DATA = os.path.normpath(os.path.join(HERE, '..', '..'))
 
 # what the models do not say. `own` is the team whose skin is the model's own colours, and `other` is the tint of the colours
 # that the other team would have painted it, as luminance times the tint; `hue` turns the civilian's; `canvas` is each
-# skin's tarpaulin; `roof` is the share of the height above which, and of the length behind which, an upward face is the tarpaulin's
+# skin's tarpaulin; `roof` is the share of the height above which, and of the length behind which, an upward face is the tarpaulin's,
+# or None for a vehicle with no tarpaulin. `front` is where the model's front is in the glTF, as its x and z; `axles` is how
+# many it has, which the first and the last of give the wheelbase; `length`, if there is one, is the real length that
+# the model is scaled to, in place of its wheelbase; `civilian` is a `hue` turn or a `tint` for the civilian's skin; `kind` is
+# `road` unless it is `rail`.
 FIELD_GREY = (0.92, 1.0, 1.0)
 KHAKI_TINT = (1.15, 1.0, 0.72)
 CHAR = (34, 30, 28)
@@ -51,7 +56,7 @@ VEHICLES = {
         'served': [1917, 1918], 'teams': 'entente', 'own': 'team1', 'other': FIELD_GREY,
         'wheelbase': 3.66,                                  # 144 inches
         'health': 120, 'points': 1, 'speed': 6.0,
-        'gain': 1.65, 'hue': 0.38,                          # olive to a commercial blue
+        'gain': 1.65, 'civilian': ('hue', 0.38),                          # olive to a commercial blue
         'roof': (0.80, 0.60),
         'canvas': {'': (150, 140, 112), 'team1': (118, 108, 76), 'team2': (96, 102, 98)},
     },
@@ -60,9 +65,17 @@ VEHICLES = {
         'served': [1914, 1918], 'teams': 'central', 'own': 'team2', 'other': KHAKI_TINT,
         'wheelbase': 3.9,
         'health': 120, 'points': 1, 'speed': 6.0,
-        'gain': None, 'hue': -0.28,                         # field green to a commercial brown
+        'gain': None, 'civilian': ('hue', -0.28),                         # field green to a commercial brown
         'roof': (0.80, 0.60),
         'canvas': {'': (150, 140, 112), 'team1': (118, 108, 76), 'team2': (96, 84, 58)},
+    },
+    'jinty': {
+        'title': 'Jinty 0-6-0T',                           # the Midland's and the LMS's tank engine, by pasquill on Sketchfab
+        'kind': 'rail', 'served': [1914, 1918], 'teams': 'entente', 'own': 'team1', 'other': FIELD_GREY,
+        'front': (0, 1), 'axles': 3, 'length': 9.57,
+        'health': 400, 'points': 5, 'speed': 12.0,
+        'gain': 2.4, 'civilian': ('tint', (0.45, 1.0, 0.55)),
+        'roof': None,
     },
 }
 GAIN_LUMA = 0.356       # a model's texture is dark: the mean luminance that its gain brings it to, if it has none given
@@ -109,28 +122,80 @@ def image(js, binary, texture):
     return Image.open(io.BytesIO(binary[start:start + view['byteLength']]))
 
 
-def geometry(js, binary):
-    """The mesh in the game's axes (x forward, y left, z up), unscaled, as triangles of corners."""
+def world_matrix(js):
+    """The matrix that the scene's nodes give the first mesh that they hold, as a column vector's 4 by 4."""
+    nodes = js['nodes']
+
+    def local(node):
+        if 'matrix' in node:
+            return np.array(node['matrix'], float).reshape(4, 4).T
+        m = np.eye(4)
+        x, y, z, w = node.get('rotation', [0, 0, 0, 1])
+        r = np.array([[1 - 2 * (y * y + z * z), 2 * (x * y - z * w), 2 * (x * z + y * w)],
+                      [2 * (x * y + z * w), 1 - 2 * (x * x + z * z), 2 * (y * z - x * w)],
+                      [2 * (x * z - y * w), 2 * (y * z + x * w), 1 - 2 * (x * x + y * y)]])
+        m[:3, :3] = r * np.array(node.get('scale', [1, 1, 1]))
+        m[:3, 3] = node.get('translation', [0, 0, 0])
+        return m
+
+    def walk(i, parent):
+        m = parent @ local(nodes[i])
+        if 'mesh' in nodes[i]:
+            return m
+        for c in nodes[i].get('children', []):
+            found = walk(c, m)
+            if found is not None:
+                return found
+        return None
+
+    for root in js['scenes'][js.get('scene', 0)]['nodes']:
+        found = walk(root, np.eye(4))
+        if found is not None:
+            return found
+    return np.eye(4)
+
+
+def geometry(js, binary, front):
+    """The mesh in the game's axes (x forward, y left, z up), unscaled, as triangles of corners. `front` is the glTF's
+    direction of the front, in its x and z."""
     prim = js['meshes'][0]['primitives'][0]
     pos = accessor(js, binary, prim['attributes']['POSITION']).astype(float)
     nor = accessor(js, binary, prim['attributes']['NORMAL']).astype(float)
     uv = accessor(js, binary, prim['attributes']['TEXCOORD_0']).astype(float)
     idx = accessor(js, binary, prim['indices']).astype(int).reshape(-1, 3)
 
-    # y up, front toward -x, left toward +z: a rotation
-    turn = lambda a: np.column_stack([-a[:, 0], a[:, 2], a[:, 1]])
+    m = world_matrix(js)
+    pos = pos @ m[:3, :3].T + m[:3, 3]
+    nor = nor @ np.linalg.inv(m[:3, :3])
+    nor /= np.linalg.norm(nor, axis=1)[:, None] + 1e-12
+    if np.linalg.det(m[:3, :3]) < 0:
+        idx = idx[:, ::-1]
+
+    # y up: x ahead is along the front, y left is up cross front, a rotation
+    fx, fz = front
+    turn = lambda a: np.column_stack([a[:, 0] * fx + a[:, 2] * fz, a[:, 0] * fz - a[:, 2] * fx, a[:, 1]])
     return turn(pos), turn(nor), uv, idx
 
 
-def axles(p):
-    """The wheelbase, the track and the origin of the truck, from where its tyres touch the ground: the x of
-    the middle of the axles, the y of the middle of the tyres, and the ground."""
+def axles(p, count=2):
+    """The wheelbase, the track and the origin of the vehicle, from where its tyres touch the ground: the x of
+    the middle of the axles, the y of the middle of the tyres, and the ground. The wheelbase is from the first axle's
+    to the last's."""
     ground = p[:, 2].min()
     low = p[p[:, 2] < ground + 0.02 * (p[:, 2].max() - ground)]
-    front, rear = low[low[:, 0] > 0], low[low[:, 0] < 0]
     left, right = low[low[:, 1] > 0], low[low[:, 1] < 0]
-    return (front[:, 0].mean() - rear[:, 0].mean(), left[:, 1].mean() - right[:, 1].mean(),
-            (front[:, 0].mean() + rear[:, 0].mean()) / 2, (left[:, 1].mean() + right[:, 1].mean()) / 2, ground)
+    if count == 2:
+        front, rear = low[low[:, 0] > 0], low[low[:, 0] < 0]
+        first, last = front[:, 0].mean(), rear[:, 0].mean()
+    else:
+        # one dimension's k-means, started evenly along the length
+        x = low[:, 0]
+        centres = np.linspace(x.min(), x.max(), count)
+        for _ in range(50):
+            near = np.argmin(np.abs(x[:, None] - centres[None, :]), axis=1)
+            centres = np.array([x[near == k].mean() if (near == k).any() else centres[k] for k in range(count)])
+        first, last = centres.max(), centres.min()
+    return (first - last, left[:, 1].mean() - right[:, 1].mean(), (first + last) / 2, (left[:, 1].mean() + right[:, 1].mean()) / 2, ground)
 
 
 def fmt(x):
@@ -143,6 +208,8 @@ def write_obj(path, vehicle, p, n, uv, idx, roof):
     """As the stand-ins are written: `v X Z Y`, faces reversed, and the roof's faces under a material of their own."""
     v, vt, vn, body = {}, {}, {}, []
     for material, faces in (('body', idx[~roof]), ('roof', idx[roof])):
+        if not len(faces):
+            continue
         body.append('usemtl vehicles/%s/%s' % (vehicle, material))
         for tri in faces:
             corner = []
@@ -264,11 +331,12 @@ def main():
     out = args.out or os.path.join(DATA, 'target', 'aces', 'models', 'vehicles', NAME)
 
     js, binary = read_glb(args.glb)
-    p, n, uv, idx = geometry(js, binary)
+    p, n, uv, idx = geometry(js, binary, spec.get('front', (-1, 0)))
 
     # to metres, about the middle of the axles on the ground
-    wheelbase, track, mid_x, mid_y, ground = axles(p)
-    scale = spec['wheelbase'] / wheelbase
+    wheelbase, track, mid_x, mid_y, ground = axles(p, spec.get('axles', 2))
+    scale = spec['length'] / (p[:, 0].max() - p[:, 0].min()) if 'length' in spec else spec['wheelbase'] / wheelbase
+    wheelbase *= scale
     origin = np.array([mid_x, mid_y, ground])
     p = (p - origin) * scale
     track *= scale
@@ -276,14 +344,15 @@ def main():
     tri = p[idx]
     face_n = np.cross(tri[:, 1] - tri[:, 0], tri[:, 2] - tri[:, 0])
     face_n /= np.linalg.norm(face_n, axis=1)[:, None] + 1e-12
-    roof = roof_faces(p, face_n, tri.mean(1), *spec['roof'])
+    roof = roof_faces(p, face_n, tri.mean(1), *spec['roof']) if spec['roof'] else np.zeros(len(idx), bool)
 
     # the tarpaulin's faces get a plan view of their own, so each corner of one is its own: the faces are rebuilt, the roof's last
     corners_p, corners_n, corners_uv = [], [], []
     tris = []
     rpts = tri[roof].reshape(-1, 3)
-    x0, y0, y1 = rpts[:, 0].min(), rpts[:, 1].min(), rpts[:, 1].max()
-    span = max(rpts[:, 0].max() - x0, 2 * (y1 - y0))
+    if len(rpts):
+        x0, y0, y1 = rpts[:, 0].min(), rpts[:, 1].min(), rpts[:, 1].max()
+        span = max(rpts[:, 0].max() - x0, 2 * (y1 - y0))
     for k, face in enumerate(idx):
         first = len(corners_p)
         for i in face:
@@ -305,8 +374,9 @@ def main():
     write_jpeg(Image.fromarray((normal * 255 + .5).astype(np.uint8)), os.path.join(out, 'body_norm.jpg'))
     write_jpeg(Image.fromarray((specular[..., 0] * 255 + .5).astype(np.uint8)), os.path.join(out, 'body_spec.jpg'))
     own, other = spec['own'], 'team1' if spec['own'] == 'team2' else 'team2'
+    how, value = spec['civilian']
     skins = {
-        'body': turn_hue(diffuse, spec['hue']),
+        'body': turn_hue(diffuse, value) if how == 'hue' else recolour(diffuse, value),
         'body_' + own: diffuse,
         'body_' + other: recolour(diffuse, spec['other']),
         'body_wreck': wreck(diffuse, 1),
@@ -315,38 +385,42 @@ def main():
         write_jpeg(Image.fromarray((np.clip(array, 0, 1) * 255 + .5).astype(np.uint8)), os.path.join(out, name + '.jpg'))
         write_material(out, NAME, name, name, 'body_norm', 'body_spec')
 
-    weave_normal().save(os.path.join(out, 'roof_norm.png'))
-    Image.fromarray(np.full((ROOF[1], ROOF[0]), 22, np.uint8)).save(os.path.join(out, 'roof_spec.png'))
-    canvas = spec['canvas']
-    roofs = {
-        'roof': paint_roof(canvas[''], 'stripe', 11),
-        'roof_team1': paint_roof(canvas['team1'], 'roundel', 12),
-        'roof_team2': paint_roof(canvas['team2'], 'cross', 13),
-        'roof_wreck': paint_roof(CHAR, None, 14, soot=True),
-    }
-    for name, im in roofs.items():
-        im.save(os.path.join(out, name + '.png'))
-        write_material(out, NAME, name, name, 'roof_norm', 'roof_spec', roughness=1.0, specularity=0.3)
+    if spec['roof']:
+        weave_normal().save(os.path.join(out, 'roof_norm.png'))
+        Image.fromarray(np.full((ROOF[1], ROOF[0]), 22, np.uint8)).save(os.path.join(out, 'roof_spec.png'))
+        canvas = spec['canvas']
+        roofs = {
+            'roof': paint_roof(canvas[''], 'stripe', 11),
+            'roof_team1': paint_roof(canvas['team1'], 'roundel', 12),
+            'roof_team2': paint_roof(canvas['team2'], 'cross', 13),
+            'roof_wreck': paint_roof(CHAR, None, 14, soot=True),
+        }
+        for name, im in roofs.items():
+            im.save(os.path.join(out, name + '.png'))
+            write_material(out, NAME, name, name, 'roof_norm', 'roof_spec', roughness=1.0, specularity=0.3)
 
     teams = {'team1': ("The Entente's", 'the roundel'), 'team2': ("The Central Powers'", 'the cross')}
-    notes = {team: '%s: %s, and %s on its tarpaulin.' % (
-        teams[team][0], 'its own colours' if team == own else 'a recolour, a vehicle that it captured', teams[team][1]) for team in teams}
+    notes = {team: '%s: %s%s.' % (
+        teams[team][0], 'its own colours' if team == own else 'a recolour, a vehicle that it captured',
+        ', and %s on its tarpaulin' % teams[team][1] if spec['roof'] else '') for team in teams}
     notes['wreck'] = "Burnt out."
     for skin, note in notes.items():
         with open(os.path.join(out, skin + '.skin'), 'w') as f:
-            f.write('# %s\nvehicles/%s/body,vehicles/%s/body_%s\nvehicles/%s/roof,vehicles/%s/roof_%s\n' % (note, NAME, NAME, skin, NAME, NAME, skin))
+            f.write('# %s\nvehicles/%s/body,vehicles/%s/body_%s\n' % (note, NAME, NAME, skin))
+            if spec['roof']:
+                f.write('vehicles/%s/roof,vehicles/%s/roof_%s\n' % (NAME, NAME, skin))
 
     lo, hi = corners_p.min(0), corners_p.max(0)
     data = {
         'title': spec['title'],
-        'kind': 'road',
+        'kind': spec.get('kind', 'road'),
         'served': spec['served'],
         'teams': spec['teams'],
         'health': spec['health'],
         'points': spec['points'],
         'mins': [round(float(x), 2) for x in lo],
         'maxs': [round(float(x), 2) for x in hi],
-        'wheelbase': round(spec['wheelbase'], 2),
+        'wheelbase': round(wheelbase, 2),
         'track': round(float(track), 2),
         'length': round(float(hi[0] - lo[0]), 1),
         'speed': spec['speed'],
@@ -356,7 +430,7 @@ def main():
     text = re.sub(r'\[\s+([^\[\]]*?)\s+\]', lambda m: '[' + ' '.join(m.group(1).split()) + ']', text)
     open(os.path.join(out, 'vehicle.json'), 'w').write(text + '\n')
     print('%s: %d triangles (%d of them the tarpaulin\'s), %.2f m by %.2f m by %.2f m; wheelbase %.2f, track %.2f' % (
-        NAME, len(idx), int(roof.sum()), hi[0] - lo[0], hi[1] - lo[1], hi[2] - lo[2], spec['wheelbase'], track))
+        NAME, len(idx), int(roof.sum()), hi[0] - lo[0], hi[1] - lo[1], hi[2] - lo[2], wheelbase, track))
 
 
 if __name__ == '__main__':

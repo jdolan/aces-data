@@ -1,0 +1,8 @@
+{
+	diffusemap vehicles/jinty/body_team1
+	normalmap vehicles/jinty/body_norm
+	specularmap vehicles/jinty/body_spec
+	roughness 1
+	hardness 1
+	specularity 1
+}
