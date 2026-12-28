@@ -1,0 +1,26 @@
+// Cappy's hubs: its eight aerodromes, four to a team, and the eight villages that its chart names. `terrainfu roadnet` writes the roads between them, as the corners that vehicles drive, to scenarios/cappy/_roads.ent.
+//
+// A hub joins the road nearest it, within its `reach` (300 units, or as given here). The roads between hubs are the shortest:
+// a spanning tree of the hubs and each hub's two nearest, and any pair in "links". "drive" is the side the country drives on.
+{
+  "drive": "right",
+  "hubs": [
+    {"name": "bertangles", "kind": "aerodrome", "optional": true, "at": [-6822, 3318]},
+    {"name": "allonville", "kind": "aerodrome", "optional": true, "at": [-4978, 6822]},
+    {"name": "vert_galant", "kind": "aerodrome", "optional": true, "at": [-6637, -1475]},
+    {"name": "villers_bretonneux", "kind": "aerodrome", "optional": true, "at": [-6637, -3687]},
+    {"name": "cappy", "kind": "aerodrome", "optional": true, "at": [6637, 1290]},
+    {"name": "bernes", "kind": "aerodrome", "optional": true, "at": [4978, 3503]},
+    {"name": "peronne", "kind": "aerodrome", "optional": true, "at": [4609, -3318]},
+    {"name": "cartigny", "kind": "aerodrome", "optional": true, "at": [5346, -7006]},
+    {"name": "eclusier", "kind": "village", "at": [1720, 6810]},
+    {"name": "chuignes", "kind": "village", "at": [-4460, 5610]},
+    {"name": "dompierre", "kind": "village", "at": [3625, 2554]},
+    {"name": "frise", "kind": "village", "at": [1149, -3912]},
+    {"name": "herbecourt", "kind": "village", "at": [5718, -4960]},
+    {"name": "suzanne", "kind": "village", "at": [-4621, -6998]},
+    {"name": "proyart", "kind": "village", "at": [-4250, 1420]},
+    {"name": "morcourt", "kind": "village", "at": [-2550, 2600]}
+  ],
+  "links": []
+}

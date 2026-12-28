@@ -5,6 +5,8 @@
 #   make <map>      does so for one map: cappy, verdun, argonne, vosges, flanders, st-mihiel, london or grappa
 #   make bsp        makes them all, then compiles each and packs it into $(GAME)/map-<map>.pk3, as make does in the
 #                   repository's root
+#   make roads      writes the roads that vehicles drive, $(GAME)/scenarios/<map>/_roads.ent, of each map that has a
+#                   hubs file in $(VEHICLES); make check-roads reads them back against the painting
 #
 # <map>.xcf is a map's one source, and what is painted there is what the map is: no rule changes the land or the masks
 # after. Its layers are the woods, the roads, the city, the rivers, the front and the heightmap. The images the tools
@@ -54,6 +56,14 @@ CHART_PIXELS ?= 4096
 
 MAPS = cappy verdun argonne vosges flanders st-mihiel london grappa
 SEASONS = spring summer autumn winter
+
+# the roads that vehicles drive: `terrainfu roadnet` reads a map's painted roads, as ground paints them, and writes the
+# roads between the hubs that scripts/aces/vehicles/<map>.json lists (its aerodromes, villages and depots) as chains of
+# path_corner, a lane each way, to scenarios/<map>/_roads.ent, which the game reads whole. `make roads` makes each map's that
+# has a hubs file; `make check-roads` reads them back against the painting, with check_roads.py. A road is cut at the water,
+# as no map's has a bridge, and its crossings are listed in the file's head. A hub that no road comes within reach of, as the
+# aerodromes' are, is optional and left out, with how far it is, until a road is painted to it.
+VEHICLES ?= ../../../scripts/aces/vehicles
 
 # terrainfu is a package in the tools directory, which PYTHONPATH puts first so that it finds mapfile there too
 TERRAINFU = PYTHONPATH=$(TOOLS) $(PYTHON) -m terrainfu
@@ -452,6 +462,19 @@ $(SEASONS:%=$(GAME)/textures/$(1)/ground-%.jpg): $(GAME)/textures/$(1)/ground-%.
 	$(if $($(1)_SETTLED),--map $(MAPS_DIR)/$(1).map --buildings $(BUILDINGS) \
 	--keep-off $(GAME)/scenarios/$(1)/_aerodromes.ent $(GAME)/scenarios/$(1)/_guns.ent)
 
+$(GAME)/scenarios/$(1)/_roads.ent: $(IMAGES_DIR)/$(1)-heightmap.png $(IMAGES_DIR)/$(1)-terrain.png $(VEHICLES)/$(1).json \
+		$(TOOLS)/terrainfu/roadnet.py $(TOOLS)/terrainfu/ground.py
+	$$(TERRAINFU) roadnet $(IMAGES_DIR)/$(1)-terrain.png $$@ --hubs $(VEHICLES)/$(1).json --size $$($(1)_SIZE) \
+	--heights $$< --z-range $$($(1)_Z)
+
+check-roads-$(1): $(GAME)/scenarios/$(1)/_roads.ent
+	$$(PYTHON) $(TOOLS)/check_roads.py $$< $(IMAGES_DIR)/$(1)-terrain.png --size $$($(1)_SIZE) --hubs $(VEHICLES)/$(1).json
+
 endef
 
 $(foreach map,$(MAPS),$(eval $(call MAP_RULES,$(map))))
+
+ROAD_MAPS = $(patsubst $(VEHICLES)/%.json,%,$(wildcard $(VEHICLES)/*.json))
+roads: $(ROAD_MAPS:%=$(GAME)/scenarios/%/_roads.ent)
+check-roads: $(ROAD_MAPS:%=check-roads-%)
+.PHONY: roads check-roads $(MAPS:%=check-roads-%)
