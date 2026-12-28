@@ -22,7 +22,9 @@ and Aces: Wind in the Wires for what was changed. The file's own metadata says t
 - The glTF's base colour is the `diffusemap`, brightened, as the model's black is very dark; its OpenGL
   normal map has its green inverted, to the DirectX-style that the engine reads; and its roughness, inverted, is the
   `specularmap`.
-- The skins are the model's own colours (`team1`) and a burnt-out wreck's. Aces has the Jinty serve the Entente alone.
+- The material `body` is the model's own colours, which the Entente's skin names as they are. The Central Powers' skin
+  (`team2`) is a recolour of them, luminance times a grey tint, for an engine that a railway of theirs ran, and the third skin
+  is a burnt-out wreck's. Aces has the Jinty pull the trains of both teams, and no civilian's.
 - Its wheels are cut out of the mesh, as the faces within the flange's reach of each of the three axles that are in the
   band of the track that the wheels are in: `wheels_front.obj`, `wheels_middle.obj` and `wheels_rear.obj` are the driving
   wheels, which the client turns as the engine rolls, and `hull.obj` is what is left, with the coupling rods, which do not

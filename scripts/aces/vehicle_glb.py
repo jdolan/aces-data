@@ -26,7 +26,9 @@ diffusemap; the glTF's OpenGL normal map has its green inverted, to the DirectX-
 specularmap is the roughness, inverted, as the intensity of the sheen. The model's colours are dark, and are brightened by its
 `gain`. The skin of the team that used the vehicle is the model's own colours; the other team's is a recolour, a vehicle that
 it captured, and only if its `teams` lists it, as the client reads the skins of the teams that a type lists and a wreck's, and no
-more; the civilian's, which is the model as it stands in a scenario with no team, is its hue turned, a commercial vehicle's.
+more. The civilian's, which is the model as it stands in a scenario with no team, is its hue turned, a commercial vehicle's, and
+only if its `teams` lists `civilian`: where it does not, `body` is the model's own colours, and the skin of its own team names it,
+as a ship's does.
 
 Needs numpy and Pillow.
 """
@@ -85,7 +87,7 @@ VEHICLES = {
     },
     'jinty': {
         'title': 'Jinty 0-6-0T',                           # the Midland's and the LMS's tank engine, by pasquill on Sketchfab
-        'kind': 'rail', 'served': [1914, 1918], 'teams': 'entente', 'own': 'team1',
+        'kind': 'rail', 'served': [1914, 1918], 'teams': 'entente central', 'own': 'team1', 'other': GREY_TINT,
         'front': (0, 1), 'axles': 3, 'length': 9.57,
         'health': 400, 'points': 5, 'speed': 12.0,
         'gain': 2.4, 'civilian': ('tint', (0.45, 1.0, 0.55)),
@@ -484,13 +486,19 @@ def main():
     other = 'team1' if own == 'team2' else 'team2'
     used = {'team1': 'entente' in spec['teams'].split(), 'team2': 'central' in spec['teams'].split()}
     how, value = spec['civilian']
+    civilian = 'civilian' in spec['teams'].split()
     skins = {
-        'body': turn_hue(diffuse, value) if how == 'hue' else recolour(diffuse, value),
+        'body': (turn_hue(diffuse, value) if how == 'hue' else recolour(diffuse, value)) if civilian else diffuse,
         'body_wreck': wreck(diffuse, 1),
     }
+    # the material that each team's skin gives `body`: where no civilian has it, the model's own colours are `body` itself
+    paint = {'wreck': 'body_wreck'}
     if used[own]:
-        skins['body_' + own] = diffuse
+        paint[own] = 'body_' + own if civilian else 'body'
+        if civilian:
+            skins['body_' + own] = diffuse
     if used[other]:
+        paint[other] = 'body_' + other
         skins['body_' + other] = recolour(diffuse, spec['other'])
     variants = spec.get('variants', [])
     for k, (turn, saturation, brightness, label) in enumerate(variants, 1):
@@ -522,7 +530,7 @@ def main():
     notes['wreck'] = "Burnt out."
     for skin, note in notes.items():
         with open(os.path.join(out, skin + '.skin'), 'w') as f:
-            f.write('# %s\nvehicles/%s/body,vehicles/%s/body_%s\n' % (note, NAME, NAME, skin))
+            f.write('# %s\nvehicles/%s/body,vehicles/%s/%s\n' % (note, NAME, NAME, paint[skin]))
             if spec['roof']:
                 f.write('vehicles/%s/roof,vehicles/%s/roof_%s\n' % (NAME, NAME, skin))
     for k, (turn, saturation, brightness, label) in enumerate(variants, 1):

@@ -2,7 +2,7 @@
   "title": "Jinty 0-6-0T",
   "kind": "rail",
   "served": [1914, 1918],
-  "teams": "entente",
+  "teams": "entente central",
   "health": 400,
   "points": 5,
   "mins": [-4.76, -1.49, 0.0],
