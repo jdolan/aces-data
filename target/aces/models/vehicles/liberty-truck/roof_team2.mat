@@ -1,0 +1,8 @@
+{
+	diffusemap vehicles/liberty-truck/roof_team2
+	normalmap vehicles/liberty-truck/roof_norm
+	specularmap vehicles/liberty-truck/roof_spec
+	roughness 1
+	hardness 1
+	specularity 0.3
+}

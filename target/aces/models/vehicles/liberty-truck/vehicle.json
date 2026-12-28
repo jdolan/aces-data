@@ -1,0 +1,14 @@
+{
+  "title": "Liberty Class B truck",
+  "kind": "road",
+  "served": [1917, 1918],
+  "teams": "entente",
+  "health": 120,
+  "points": 1,
+  "mins": [-3.23, -1.08, 0.0],
+  "maxs": [2.99, 1.06, 2.69],
+  "wheelbase": 3.66,
+  "track": 1.58,
+  "length": 6.2,
+  "speed": 6.0
+}
