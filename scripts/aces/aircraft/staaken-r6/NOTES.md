@@ -3,7 +3,7 @@
 **State:** the cabin was built anew on 28 Dec (`staaken-cabin`, #1364); the rest is the last polishing pass, 25 Dec,
 on `polish-staaken-r6`. A dark night bomber in large hand-painted polygons, satin-black strapped nacelles,
 laminated propellers, steel-tube struts; sheets of 4096 for wings and fuselage (96 texels a metre, from 48). Its
-ribs are faint. 248,191 triangles all-in (the ceiling is 250,000): the airframe 60,710, of which the cabin 12,254.
+ribs are faint. 248,173 triangles all-in (the ceiling is 250,000): the airframe 60,692, of which the cabin 12,236.
 
 **The cabin** (cabin.py; Jay, 28 Dec: "many deformed faces/floating triangles/gaps", "flat painted clocks"): a
 closed room within the hull, after `sdasm-16-004631-cockpit.jpg`. Everything of the source's cabin goes; see
@@ -23,16 +23,40 @@ cabin.py's first lines for what is built. What to know before changing it:
   (ahead, left, up).
 - The wheels' two parts are thinned by acthin.py (32,768 to 28,620), which is what keeps it under the ceiling.
   Blender's decimate takes almost nothing more from them. The whole aircraft has not been through acthin.py.
+- **Light** (the Orchestrator's flight of 28 Dec: 95% of the view down under 16 of 255). The game draws the shade
+  deep: a shaded face gets the ambient light alone, times its baked grey, and that light is weak from the sky
+  (a floor) and stronger from the ground (a roof). The Gotha's shaded panel is as dark, patch for patch; its cockpit
+  is open, so little of it is in the shade. All of the cabin is. What is done for it: (1) daylight.py, which
+  acocclusion.py runs after its bake, bakes the room's vertexes again with only the furniture casting, so they
+  stand at 76% lit, from 36%, the bake's floor; (2) the room's paints are a third lighter than a photograph
+  would have them (cabin.py's colours); (3) nothing else can be done in the model. More light than that is the
+  renderer's to give: grey can't pass 1, and an unlit or emissive stage would glow at night.
+- **Glass.** One face a pane: the game draws a blending face from both sides, so a pane of two faces had twice the
+  veil and twice the sky's reflection. Its picture's alpha is 10 of 255 (spec.py's GLASS). If it still greys the
+  view, the next lever is the sky stage's strength (`color 1 1 1 0.5` in the stage; untried).
+- The tubes across the side windows wear the frames' paint: in `materials/steel` they shone white in the sun.
+- The wheel's rim lies 8 cm under the line from the eye to the foot of the instruments (WHEEL, DIALS).
 
 **Rebuild** (about 25 minutes; from the checkout's root):
 1. `ACES_PYTHON=~/Coding/quetoo/src/tools/.venv/bin/python3 scripts/aces/tools/heavy.sh scripts/aces/aircraft/staaken-r6/convert.sh`
 2. `git checkout -- target/aces/docs/models-staaken-r6.txt` (the conversion drops the pillars' line; not ours to change).
 - convert.sh runs night.py (mgg8 with a painter of its own), then the shared steps, metals.py (its own propeller
-  painter, the AEG's woods of 24 Dec), cabin.py (which calls windows.py to open the skin), acocclusion, acthin
-  on the wheels, and last restores `wings.mat` and `fittings.mat` from git: Jay saved them in the viewer.
+  painter, the AEG's woods of 24 Dec), cabin.py (which calls windows.py to open the skin), acocclusion (which
+  runs daylight.py), acthin on the wheels, and last restores `wings.mat` and `fittings.mat` from git: Jay saved
+  them in the viewer.
 - cabin.py leaves a file that has its mark as it is (proved: a second run writes nothing), and the conversion
   writes the OBJ afresh in any case. What ships was made on the shipped files, not by a whole rebuild: cabin.py,
   acthin on the two wheels' parts, then acocclusion.
+- A whole rebuild was run on 28 Dec, in a scratch worktree. It stopped at `acsurfaces.py mats`, which had no rule
+  for the cabin's materials (nor had main's, for `cabin.mat`, since 25 Dec: the rebuild was broken there). With
+  the rule added, the rest was run by hand on that conversion: cabin.py opened the skin (710 faces cut round nine
+  panes), removed 5,868 faces and built the same room, with no sky from inside. The conversion writes model.cfg's
+  eye from spec.py, which is why EYE and SEATS there are the lowered ones, and why cabin.py adds the `internal`
+  block. aircraft.json's seats and hit boxes are written by hand: the conversion only prints the seats. The bake,
+  daylight.py and the wheels' thinning then ran to the end: 248,312 triangles, 139 more than what ships, in the
+  airframe. That rebuild's `fuselage.mat` (specularity 1, no map lines) and `tail.mat` (no map lines) differ
+  from what ships (fuselage specularity 2.5): convert.sh restores only `wings.mat` and `fittings.mat`. Not looked
+  into: after a whole rebuild, restore those two from git as well.
 - The surfaces' and the detail's recipes still name `dials`: the source's dials are there when those steps run,
   and cabin.py removes them and their pictures after.
 - aircraft.json: the wheels' radius became 0.47129 (acwheels' result of 24 Dec); nothing else of it moved.
