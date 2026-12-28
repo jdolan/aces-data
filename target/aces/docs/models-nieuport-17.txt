@@ -311,3 +311,9 @@ both having come out black without the skins' alpha; and the control wires' fore
 painted for them; and the top of the lower centre section aft of its crest, which shared the outer wing's
 cleaner texels, takes the paint of the panel under it. The weathering was run again with it: a surface doubled back to back, and the ailerons,
 take the upper side, and the tailplane's ribs are fitted whole, without the grooves of overlapping faces.
+
+The ailerons' leading edges are rounded about their hinges (2026-12-28), by scripts/aces/achinge.py: each
+ended square, in a flat wall on the wing's own, which showed as a strip that stood still when the aileron
+turned. The walls are out (24 and 28 faces) and a half-round is in about each hinge (112 and 120 faces), in
+the skins' own paint; the pivots and axes in aircraft.json are on the lines midway between the skins; the
+occlusion is baked again.

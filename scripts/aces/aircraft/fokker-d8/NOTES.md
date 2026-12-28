@@ -35,3 +35,10 @@
   convert.py reads; photographs and their `sources.md` in `~/Coding/aces-sources/photos/fokker-d8/`; pictures in
   `~/Coding/aces-sources/pictures/fokker-d8-<commit>/ (08c40344 is before the polish)`. Inside the repository but not its own:
   the Dr.I's built folder (cockpit), `acpainters.py` (propeller, skid), `acgunmetal.py`, `acborrow.py`.
+- **28 December: the ailerons' leading edges are round.** Each ended square at its hinge, in a flat wall that lay on the
+  wing's own, and held over it showed that wall as a strip along the hinge that stood still. `../../achinge.py fokker-d8
+  aileron-left aileron-right` took the walls out (32 faces each) and laid a half-round about each hinge (80 faces each),
+  with the pivots and axes in `aircraft.json` on the lines midway between the skins. The hinges moved 8 mm and turned
+  0.8 degrees, onto the middle of the walls. The occlusion is baked again. After a conversion: then `achinge.py`, then
+  `acocclusion.py`. Checked in renders with the ailerons held over each way, from above and below, and by `check_aces`;
+  not in the game. The hit boxes are as they were.

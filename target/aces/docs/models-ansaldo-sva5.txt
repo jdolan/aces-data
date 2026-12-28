@@ -158,3 +158,10 @@ map that every livery shares, and a specular map: a PNG whose rgb is the specula
 whose alpha is the gloss, which the engine reads as a scale of the material's specularity, so that each
 class shines with a highlight of its own. Its SPA 6A's exhausts are its own parts; its interior's texels
 are shared, and laid in the texture.
+
+The ailerons' leading edges are rounded about their hinges (2026-12-28), by scripts/aces/achinge.py:
+each ended square, in a flat wall on the wing's own, which showed as a strip that stood still when
+the aileron turned. The walls are out (39 and 40 faces) and a half-round is in about each hinge (304
+faces each), in the skins' own paint; the pivots and axes in aircraft.json are on the lines midway
+between the skins; the occlusion is baked again. Nine triangles of the ailerons' skin that the model
+keeps in the wing's object are the ailerons' now (scripts/aces/aircraft/ansaldo-sva5/ailerons.py).

@@ -43,3 +43,10 @@ underside `BLUE = (166, 190, 200)`, struts `greygreen (84, 92, 76)`, exhaust `RU
 derived `*_varnished.png`, `*_clean.png`, `albd2_F_bare*.png` the scripts write beside them);
 Photographs: `~/Coding/aces-sources/photos/albatros-d1/`.
 - The pilot's seat and hit box are 18 cm ahead of the conversion's (Jay, 25 Dec): his back was through the wall behind the seat.
+- **28 December: the ailerons' leading edges are round.** Each ended square at its hinge, in a flat wall that lay on the
+  wing's own, and held over it showed that wall as a strip along the hinge that stood still. `../../achinge.py
+  albatros-d1 aileron-left aileron-right` took the walls out (18 faces each) and laid a half-round about each hinge (40
+  faces each), with the pivots and axes in `aircraft.json` on the lines midway between the skins. The hinges moved half
+  a millimetre. The occlusion is baked again. After a conversion: then `achinge.py`, then `acocclusion.py`. Checked in
+  renders with the ailerons held over each way, from above and below, and by `check_aces`; not in the game. The hit
+  boxes are as they were.
