@@ -11,13 +11,13 @@ gaps show the inside of the wing instead.
 
 A control surface's leading edge is a tube about its hinge, so that no gap opens however far it turns. This takes the
 flat wall out of the part's OBJ and lays a half-round in its place: from the edge of one skin forward and round to the
-edge of the other, about the line midway between the two, with a cap wherever the wall ends. Each quarter takes its
-paint from the skin it leaves. Where the part it hangs on is painted as one with it across the hinge, a cross or a
-roundel that runs over both, the round wears what lies ahead of the edge, which is that part's own paint and carries
-the marking straight on. Where it is not, the round wears the skin's own, just behind the edge, laid on it as in a
-mirror, so that it is the surface's own fabric in every livery. The part's pivot and axis in aircraft.json move onto
-that line, so that the round turns in place and its skins stay at the wing's at any deflection. The part that it hangs
-on keeps its wall, behind the round, where nothing sees it.
+edge of the other, about the line midway between the two, with a cap wherever the wall ends. Each quarter wears the
+paint that its skin has at its edge, drawn out along the round: what shows in the gap when the surface turns is then
+the colour on both hands of it, and a cross or a roundel that runs over the hinge runs straight on, in every livery.
+(Laid on at its own scale, as in a mirror or carried on from the wing's, the paint doubled whatever crossed the hinge
+at a slant: a sliver of a cross's field beside its border.) The part's pivot and axis in aircraft.json move onto that
+line, so that the round turns in place and its skins stay at the wing's at any deflection. The part that it hangs on
+keeps its wall, behind the round, where nothing sees it.
 
 The wall is the largest flat of the part that faces along its chord: the faces across the hinge that lie in one plane,
 to a few millimetres. The skins' edges are the edges in that plane that a face leaves going back from, so a skin whose
@@ -52,7 +52,7 @@ STEPS = 4           # the segments of each quarter of the round
 SAME = 1e-4         # two vertexes this near are one point
 THIN = 0.001        # a round thinner than this gets no cap
 OUTER = 0.3         # a skin's face looks this much out of its side of the hinge
-SEAM = 0.002        # two texture coordinates this near are one place in the paint
+DRAWN = 0.1         # the round's paint is the skin's at its edge, drawn out to this much of its length
 
 Face = collections.namedtuple('Face', 'line corners material')
 
@@ -111,10 +111,9 @@ def nearest(p, tri):
 class Hinge:
     """One part's hinge: its wall, the skins' edges along it, and the line that the round is laid about."""
 
-    def __init__(self, directory, part, host=None):
+    def __init__(self, directory, part):
         self.name = part['name']
         self.path = os.path.join(directory, part['model'])
-        self.host = host
         self.lines, self.points, self.colours, self.coords, self.normals, self.faces = read(self.path)
         self.done = MARK in self.lines[:3]
         if self.done:
@@ -283,7 +282,6 @@ class Hinge:
     def build(self):
         """The round: its vertexes' lines, and its faces' by their material."""
         out_v, out_vt, out_vn, out_f = [], [], [], collections.defaultdict(list)
-        self.onward = 0
         nv, nt, nn = len(self.points), len(self.coords), len(self.normals)
         place = {}
         first = {i: k for k, i in reversed(list(enumerate(self.weld)))}     # a vertex at each point, for its colour
@@ -334,34 +332,9 @@ class Hinge:
                 arcs.append((p, centre, radius, arc))
 
             paints = []
-            if self.host and os.path.exists(self.host):
-                _, there, _, theirs, _, hosts = read(self.host)
-                held = there[[[c[0] for c in f.corners] for f in hosts]]
-                looks = np.cross(held[:, 1] - held[:, 0], held[:, 2] - held[:, 0])
-                hosts = [(f, tri) for f, tri, n in zip(hosts, held, looks)
-                         if np.linalg.norm(n) > 2e-10 and (n @ self.up) * side > OUTER * np.linalg.norm(n)]
-                held = np.array([tri for _, tri in hosts]).reshape(-1, 3, 3)
-            else:
-                hosts, held = [], np.zeros((0, 3, 3))
-
-            def carries(p, t, material):
-                """Whether the skin of the part that this one hangs on has, at a point of the edge, the same paint
-                as it: the two are painted as one across the hinge."""
-                if not len(held):
-                    return False
-                far = nearest(p, held)
-                k = int(np.argmin(far))
-                face, tri = hosts[k]
-                if far[k] > THIN or face.material != material:
-                    return False
-                e = np.array([tri[1] - tri[0], tri[2] - tri[0]]).T
-                c = theirs[[corner[1] for corner in face.corners]]
-                there = c[0] + np.array([c[1] - c[0], c[2] - c[0]]).T @ np.linalg.pinv(e) @ (p - tri[0])
-                return np.abs(there - t).max() < SEAM
-
             for (pa, _, _, a), (pb, _, _, b) in zip(arcs, arcs[1:]):
-                # The paint: the skin's face at this stretch of its edge, read as far behind the edge as the
-                # round has gone before it.
+                # The paint: the skin's face at this stretch of its edge, read a little behind the edge, DRAWN of as
+                # far as the round has gone before it.
                 k = skin[np.argmin(nearest((pa + pb) / 2, self.tri[skin]))]
                 face = self.faces[k]
                 p0, e = self.tri[k][0], np.array([self.tri[k][1] - self.tri[k][0], self.tri[k][2] - self.tri[k][0]]).T
@@ -370,12 +343,8 @@ class Hinge:
                 back = -self.ahead - (-self.ahead @ self.facing[k]) * self.facing[k]
                 along = unit(pb - pa)
                 back = unit(back - (back @ along) * along)
-                if all(carries(q, t[0] + paint @ (q - p0), face.material) for q in (pa, pb)):
-                    back = -back        # painted as one with what it hangs on: the paint ahead of the edge
-                    self.onward += 1
-                at = lambda p, far: coord(t[0] + paint @ (p + far * back - p0))
-                ta = [at(pa, far) for _, _, _, far in a]
-                tb = [at(pb, far) for _, _, _, far in b]
+                ta = [coord(t[0] + paint @ (pa + DRAWN * far * back - p0)) for _, _, _, far in a]
+                tb = [coord(t[0] + paint @ (pb + DRAWN * far * back - p0)) for _, _, _, far in b]
                 paints.append((face.material, ta, tb))
                 for step in range(STEPS):
                     outward = unit(a[step][2] + a[step + 1][2])
@@ -439,16 +408,12 @@ def main():
         part = parts.get(name)
         if not part or not part.get('model') or 'axis' not in part:
             sys.exit('%s has no part %s that turns' % (aircraft, name))
-        parent = parts.get(part.get('parent') or '', {}).get('model') or aircraft + '.obj'
-        hinge = Hinge(directory, part, os.path.join(directory, parent))
+        hinge = Hinge(directory, part)
         if hinge.done:
             print('%s %s: its leading edge is round already' % (aircraft, name))
             continue
         text, count = hinge.text()
         pivot, axis = hinge.vectors()
-        stretches = sum(len(chain) - 1 for _, chain in hinge.chains)
-        print('%s %s: %d of its %d stretches are painted as one with %s' % (aircraft, name, hinge.onward, stretches,
-                                                                            parent))
         print('%s %s: a flat wall of %d faces out, a round of %d in, of %d runs, up to %.0f mm thick; the hinge is at '
               '%s along %s, %.1f mm and %.2f degrees from where it was; the middle of the wall is within %.1f mm of '
               'that line, and its edges within %.1f mm of one plane' % (
