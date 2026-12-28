@@ -63,8 +63,6 @@
         { "name": "aileron-left", "model": "aileron-left.obj", "driver": "aileron",
           "pivot": [0.9972, 3.3598, -0.2881], "axis": [0, 1, 0], "travel": [[-1, 20], [1, -20]] },
         { "name": "aileron-left-wing2", "model": "aileron-left-wing2.obj", "driver": "aileron",
-          "pivot": [1.2572, 3.3598, 1.0619], "axis": [0, 1, 0], "travel": [[-1, 20], [1, -20]] },
-        { "name": "aileron-left-wing2-2", "model": "aileron-left-wing2-2.obj", "driver": "aileron",
           "pivot": [1.2572, 3.3598, 1.0619], "axis": [0, 1, 0], "travel": [[-1, 20], [1, -20]] }
       ] },
     { "name": "wing-right", "model": "wing-right.obj", "break": "right", "pivot": [1.3715, -2.13495, 0.47803],
@@ -73,8 +71,6 @@
         { "name": "aileron-right", "model": "aileron-right.obj", "driver": "aileron",
           "pivot": [0.9403, -3.2021, -0.2881], "axis": [0, 1, 0], "travel": [[-1, -20], [1, 20]] },
         { "name": "aileron-right-wing2", "model": "aileron-right-wing2.obj", "driver": "aileron",
-          "pivot": [1.2003, -3.2021, 1.0619], "axis": [0, 1, 0], "travel": [[-1, -20], [1, 20]] },
-        { "name": "aileron-right-wing2-2", "model": "aileron-right-wing2-2.obj", "driver": "aileron",
           "pivot": [1.2003, -3.2021, 1.0619], "axis": [0, 1, 0], "travel": [[-1, -20], [1, 20]] }
       ] },
     { "name": "tail", "model": "tail.obj", "break": "tail", "pivot": [-1.78442, -0.00223, 0.15349],
