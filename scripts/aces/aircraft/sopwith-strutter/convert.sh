@@ -44,5 +44,7 @@ trap '"$PYTHON" -I -B "$Q/scripts/aces/acsaved.py" sopwith-strutter' EXIT    # t
 "$PYTHON" -I "$Q/scripts/aces/acweapon.py" $NAME
 # the engine, guns, struts, wires, wheels, propeller and woodwork take materials of their own, and the shared ones
 "$PYTHON" -I "$HERE/$NAME/metals.py"
+# the fuselage's sheets welded along its corners, where the sky showed between them
+"$PYTHON" -I "$Q/scripts/aces/acweld.py" $NAME
 # the ambient occlusion of what ships, last: whatever writes an OBJ again drops it
 "$PYTHON" -I "$Q/scripts/aces/acocclusion.py" $NAME

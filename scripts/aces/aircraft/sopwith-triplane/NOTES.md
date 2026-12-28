@@ -68,3 +68,11 @@ proof that it flies to its figures with the new wheels, skid, track and airscrew
 
 **Outside the repository:** the source model `~/Coding/aces-sources/sopwith-triplane/sopwith_triplane.glb`; the X-Plane
 archive, which only `cockpit.py`'s `OLD.obj` still comes from, by way of the history.
+
+- **28 December: the fuselage's seams are welded.** Its skin is in sheets whose edges lay 0.1 to 0.8 mm apart along
+  the fuselage's corners, in the airframe and on into `tail.obj`: a dotted line of sky from close by, as the
+  Staaken's hull had. `../../acweld.py sopwith-triplane` welds them, by its row in `WELDS`: 1,604 vertexes in the airframe, with 60 drawn onto an edge, and 492 in the tail; none moved more than 0.97 mm, and those are at the cowl's front lip;
+  no triangle is added. It is in convert.sh, before the bake: after a conversion, `acweld.py`, then
+  `acocclusion.py`. The bake changed a few dozen greys by 0.01. Checked offline: each crack looked at from 6 cm
+  against a yellow sky (21 of 160 places showed it before, about 5 m of seam, and none of 160 after); six whole views against
+  the unwelded model, which differ by some twenty pixels in 700,000; `check_aces`. Not seen in the game.

@@ -53,3 +53,11 @@
 - **Guns:** its two Vickers are the Sopwith Camel's (muzzles to 2.76), by `acborrow.py`, and the two Lewis this
   repository's own, by `aclewis.py`, at the same muzzles and tilt; both in convert.sh. The Camel's
   materials are worn as they are, so a change to their textures shows here too.
+
+- **28 December: the fuselage's seams are welded.** Its skin is in sheets whose edges lay 0.1 to 0.8 mm apart along
+  the fuselage's corners, in the airframe and on into `tail.obj`: a dotted line of sky from close by, as the
+  Staaken's hull had. `../../acweld.py sopwith-dolphin` welds them, by its row in `WELDS`: 1,532 vertexes in the airframe and 388 in the tail, none moved more than 0.30 mm;
+  no triangle is added. It is in convert.sh, before the bake: after a conversion, `acweld.py`, then
+  `acocclusion.py`. The bake changed a few dozen greys by 0.01. Checked offline: each crack looked at from 6 cm
+  against a yellow sky (77 of 160 places showed it before, about 8.5 m of seam, and after it 4 of 29, all at the wings' tubes); six whole views against
+  the unwelded model, which differ by some twenty pixels in 700,000; `check_aces`. Not seen in the game.

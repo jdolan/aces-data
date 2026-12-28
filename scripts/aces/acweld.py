@@ -31,6 +31,7 @@ import acmaterials as am
 #              drawn onto it, in metres
 #   least      the least length of a piece of the skin that is welded, in metres, if given: a shorter piece, as a
 #              marking that stands proud of the skin, is left as it is
+#   parts      the OBJs that hold the skin, if given: the others are left as they are
 #   blank      {material: (uv above, uv below)}: the texel that a face left at (0, 0) takes, of the dope above and
 #              of the linen below
 #   margin     {material: discs}: the sheets whose white margin, which tiled and edge coordinates sample, takes paint
@@ -38,13 +39,35 @@ import acmaterials as am
 #              pale, the roundels' discs and the bare metal below a row of the sheet, and the dope's texel
 #   smooth     the materials whose seam walls and turned faces take their surface's normal
 #   fold       how narrow a face is that is shaded as the surface about it where it folds, in metres
+PLAIN = dict(blank={}, margin={}, under={}, smooth=())    # a skin that is welded, and nothing repainted or reshaded
+
 WELDS = {
     # mgg8's hull is three sheets, a middle and two flanks, whose edges lie 0.1 to 2 mm apart along its four corners
     # and up its nose: lines of sky from below, in the game (the Orchestrator, 28 December). The airframe holds 18 m
     # of them and the tail the last 3.7 m. Its crosses, proud of their white, and its gunners' wells are shorter
     # pieces, and are left.
-    'staaken-r6': dict(materials=('fuselage',), weld=0.002, onto=0.002, least=3.0,
-                       blank={}, margin={}, under={}, smooth=()),
+    'staaken-r6': dict(PLAIN, materials=('fuselage',), weld=0.002, onto=0.002, least=3.0),
+
+    # mgg8's other fuselages are built as the Staaken's is, and finer: sheets 0.1 to 0.8 mm apart along the corners,
+    # 5 to 13 m of it an aircraft that shows the sky from close by (the survey of 28 December). The fuselage is in
+    # the airframe and the tail; the wings and their ailerons showed none, and are left. `least` keeps each to its
+    # sheets: the tail's are the shortest of them, and the crosses on the AEG's and the Rumpler's flanks, and the
+    # fairings at the Strutter's wing roots, are shorter still.
+    'aeg-g4': dict(PLAIN, materials=('fuselage',), parts=('aeg-g4.obj', 'tail.obj'),
+                   weld=0.001, onto=0.001, least=1.5),
+    'rumpler-c4': dict(PLAIN, materials=('fuselage', 'spinner', 'cowl'), parts=('rumpler-c4.obj', 'tail.obj'),
+                       weld=0.001, onto=0.001, least=1.0),
+    'sopwith-dolphin': dict(PLAIN, materials=('fuselage', 'nose'), parts=('sopwith-dolphin.obj', 'tail.obj'),
+                            weld=0.001, onto=0.001, least=0.5),
+    # the Pup's 'wings' in its airframe are the centre section's three sheets, over the fuselage
+    'sopwith-pup': dict(PLAIN, materials=('fuselage', 'wings', 'cowl', 'deck'), parts=('sopwith-pup.obj', 'tail.obj'),
+                        weld=0.001, onto=0.001, least=0.5),
+    'sopwith-snipe': dict(PLAIN, materials=('fuselage', 'nose'), parts=('sopwith-snipe.obj', 'tail.obj'),
+                          weld=0.001, onto=0.001, least=0.5),
+    'sopwith-strutter': dict(PLAIN, materials=('fuselage',), parts=('sopwith-strutter.obj', 'tail.obj'),
+                             weld=0.001, onto=0.001, least=0.7),
+    'sopwith-triplane': dict(PLAIN, materials=('fuselage', 'cowl'), parts=('sopwith-triplane.obj', 'tail.obj'),
+                             weld=0.001, onto=0.001, least=0.5),
 }
 
 
@@ -363,12 +386,12 @@ if __name__ == '__main__':
         if painted:
             print('%s.jpg: %d texels of its margin painted' % (sheet, painted))
     for path in sorted(glob.glob(os.path.join(MODELS, 'aircraft', name, '*.obj'))):
-        if 'propeller' in os.path.basename(path):
+        part = os.path.basename(path)
+        if 'propeller' in part or ('parts' in WELDS[name] and part not in WELDS[name]['parts']):
             continue
         welded, drawn = weld(path, WELDS[name])
         painted = paint_blank(path, WELDS[name])
         painted += paint_under(path, WELDS[name])
         painted += shade_seams(path, WELDS[name])
         if welded or drawn or painted:
-            print('%s: %d welded, %d drawn onto an edge, %d faces repainted or reshaded' % (
-                os.path.basename(path), welded, drawn, painted))
+            print('%s: %d welded, %d drawn onto an edge, %d faces repainted or reshaded' % (part, welded, drawn, painted))

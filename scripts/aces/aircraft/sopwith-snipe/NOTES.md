@@ -48,3 +48,11 @@
   `~/Coding/aces-data-polish/scripts/aces/acaudit.py` (the audit).
 - **Guns (Jay, 25 December: the old ones were bad):** its two Vickers are the Sopwith Camel's, set forward to 2.78 so that their breeches stop ahead of the windscreen. `acborrow.py` does it, in convert.sh; the donor's
   materials are worn as they are, so a change to their textures shows here too.
+
+- **28 December: the fuselage's seams are welded.** Its skin is in sheets whose edges lay 0.1 to 0.8 mm apart along
+  the fuselage's corners, in the airframe and on into `tail.obj`: a dotted line of sky from close by, as the
+  Staaken's hull had. `../../acweld.py sopwith-snipe` welds them, by its row in `WELDS`: 1,528 vertexes in the airframe, with 5 drawn onto an edge, and 420 in the tail, none moved more than 0.44 mm;
+  no triangle is added. It is in convert.sh, before the bake: after a conversion, `acweld.py`, then
+  `acocclusion.py`. The bake changed a few dozen greys by 0.01. Checked offline: each crack looked at from 6 cm
+  against a yellow sky (58 of 160 places showed it before, about 5.5 m of seam, and 4 of 51 after, 0.1 m at the nose's ring and the wings); six whole views against
+  the unwelded model, which differ by some twenty pixels in 700,000; `check_aces`. Not seen in the game.
