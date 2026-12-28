@@ -55,8 +55,8 @@ texel's are its class's, varied by the layers that lie over it:
 - heat: an exhaust pipe's temper colors near its port, rust and soot aft.
 
 On a skin whose texels have one place each on the model (`positional`), the layers are laid by
-place: noise in metres, continuous across UV seams, streaks running aft. A palette (the Sopwith
-Triplane's) shares each texel among many places, so its layers are laid in the texture, at its
+place: noise in metres, continuous across UV seams, streaks running aft. A palette (as the X-Plane
+Sopwith Triplane's was) shares each texel among many places, so its layers are laid in the texture, at its
 scale, small enough not to repeat visibly, and its streaks along the axis that `streak` names.
 
 Every noise is seeded by the aircraft, skin and layer: a rerun writes the same bytes.

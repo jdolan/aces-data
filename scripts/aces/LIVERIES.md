@@ -105,7 +105,7 @@ A recipe, `scripts/aces/surfaces/<aircraft>.py`, says where the source is.
   changes the class (relief and shine) only, never the UVs or the paint. It is for:
   - part of one object painted as another material: the S.E.5a's fin is linen above the
     fuselage and wood below it;
-  - a palette, classed by what each swatch is painted as: the Triplane and the D.IV (section 2);
+  - a palette, classed by what each swatch is painted as: the D.IV (section 2);
   - a strip or square of a metal palette that control horns share with struts, tanks or cables,
     which is steel, not the surfaces' linen: the Breguet 14, Caproni Ca.3, Fokker E.III, Gotha G.V
     and Handley Page O/400.
@@ -259,20 +259,16 @@ To change UVs otherwise, edit them in the source model:
 
 - **Fokker D.VII.** Hand-authored maps, the best looking aircraft. Do not touch its normal and specular maps. Its
   diffuse maps are painted: see its liveries in section 6.
-- **Sopwith Triplane, Siemens-Schuckert D.IV.** Their UVs are a palette: 80–100% of the texels
-  their textures use are shared by faces from different places on the model. Per-part painting is
-  hopeless there without re-unwrapping.
-  - Their recipes give each texture one class and use `REGIONS` to class each swatch by what it
+- **Siemens-Schuckert D.IV.** Its UVs are a palette: 80–100% of the texels its textures use are
+  shared by faces from different places on the model. Per-part painting is hopeless there without
+  re-unwrapping. (The X-Plane Sopwith Triplane was one too, until mgg8's model took its place.)
+  - Its recipe gives each texture one class and uses `REGIONS` to class each swatch by what it
     is painted as (the struts' wood, the cowl's grey, the tyres' tread), not by where its faces lie.
   - No rib can be drawn on a palette: a rib placed from one face's position is wrong for every
-    other face that shares the texel. The Triplane's wings have no normal map.
+    other face that shares the texel.
   - The D.IV's wings were re-unwrapped (`acunwrap.py`, above) and have ribs; a wings livery for it
     paints the new layout, which is each wing's planform, top and underside, nose up. Its recipe's
     `PAINTS` repaint the undersides off-white and the two broad interplane struts aluminium.
-  - The Triplane's could be done the same way: three wings, six planforms, in its wings texture of
-    2048 px (the video memory it has now), at about 250 texels a metre. Its palette also leaves
-    most of its wing vertices without a tangent, which the unwrap would end. Check first which
-    material its roundels are in.
 - **SPAD XIII, Nieuport 17 (X-Plane).** One texture per part group: wings, fuselage with cowl, fin,
   wheels and cabane struts, tailplane, cockpit with guns, instruments, propeller. Each wing
   surface (upper and lower, top and bottom) has its own band of `ali`. Draw the overlay for the
@@ -321,8 +317,7 @@ To change UVs otherwise, edit them in the source model:
     wing as the engine shades it (its normal map times its roughness of 8): each ridge about
     14 cm wide, its flanks at most 27 to 28 degrees, the bays within 3 degrees of flat. A
     Gaussian of 2.7 cm deviation, 2.9 mm high, at strength 8; 0.5 mm of sag.
-  - Only the Camel and the S.E.5a keep `TAPE`, as Jay chose (2026-12-19); the Sopwith Triplane
-    would too, but its wings are a palette and have no ribs yet. Every other aircraft takes
+  - Only the Camel and the S.E.5a keep `TAPE`, as Jay chose (2026-12-19). Every other aircraft takes
     `RIDGE`. Those that took `TAPE` until then (the D.H.2, D.Va, SVA.5, Breguet 14, Dr.I, O/400,
     Pfalz D.III, SPAD VII and XIII) take `ridge(ROUGHNESS, ...)`, whose strength draws as the
     D.IV's (`RIDGE` at 8, at its roughness of 2) whatever the recipe's `ROUGHNESS`, gentler where
@@ -583,8 +578,8 @@ walkways; `acdetail.py classes RECIPE DIR` writes the masks from it, and preview
   struts six times.
 - **Grain follows parts, not `REGIONS`.** Generated grain lands only on the texels of parts whose
   own class has grain. A texel that `REGIONS` moves into such a class from another part gets none.
-  Give that class some `detail` in the recipe instead: the Triplane's wood swatch is a photograph,
-  so its strut class takes `detail=5.0` and the photograph's grain is the relief.
+  Give that class some `detail` in the recipe instead: the X-Plane Triplane's wood swatch was a
+  photograph, so its strut class took `detail=5.0` and the photograph's grain was the relief.
 - **Colour steps fade.** Detail fades out at every strong step of colour, so that crosses and
   numbers do not emboss. On a skin whose steps are relief (the D.IV's engine, whose cooling fins
   are painted as light and dark steps), set the skin's `edge_fade=(1.0, 2.0)` to keep them.
@@ -640,8 +635,6 @@ over one of these parts should not take its material from the recipe.
 - **Swatches that parts share** (palettes and metal strips):
   - D.IV: the cowl's grey is shared with the cockpit walls (metal); the fin's white with a fuselage
     band (plywood); the wheels' dark swatch with other dark parts (rubber).
-  - Triplane: the black swatch is paint; the gun's orange swatch leather (the ammunition box); the
-    cockpit's top band metal fittings.
   - Ca.3: the struts (`montants`) share the metal palette and take metal where they share it.
 - **Pfalz D.III.** The tyres and wheel covers still share the lozenge bands' texels.
 - **The Dr.I's liveries** follow modellers' and historians' accounts, which disagree. They all repaint the model's
@@ -767,11 +760,13 @@ over one of these parts should not take its material from the recipe.
     Over the Front; no image of the arrow, or of the sheet's diagonal colour breaks, was found) and Lutz Beckmann's
     of Jasta 56 (a light blue fuselage, a red band with a white snake, from Cross & Cockade; no image of the snake
     was found).
-- **The Triplane's Black Flight.** The default is Collishaw's 'Black Maria'. The flight's other four
-  differ only by the name, which the fuselage's palette paints in a swatch of its own, so each
-  livery repaints that swatch: `black-prince` (Marcus Alexander), `black-roger` (Ellis Reid; some
-  say 'Black George'), `black-death` (John Sharman), `black-sheep` (Gerald Nash). Accounts disagree
-  on their serials, so each keeps the default's, N533, which may not be right even for the default.
+- **The Triplane's Black Flight.** The default is a plain naval machine with the serial that mgg8's
+  model wears, N5912's. The flight's five are liveries: `black-maria` (Raymond Collishaw, N5492),
+  `black-prince` (Marcus Alexander, N5487), `black-roger` (Ellis Reid, N5483; some say 'Black
+  George'), `black-death` (John Sharman, N6307) and `black-sheep` (Gerald Nash, N5376). Each has its
+  name in white under the cockpit, its serial on the plate, and a black cowl, fin and wheel covers:
+  the cowl and the covers are materials that its `.skin` swaps for black. `dixie` is 8 Naval's
+  N6290. The serials' sources, and what is not settled, are in `liveries/sopwith-triplane.py`.
 - **The SPAD XIII's `guynemer`**, n.2, S.504, of SPA 3: the default's camouflage (its colours are not
   recorded), the American roundels' blue and white swapped for French ones, the rudder's stripes
   in the French order, the 94th's hat in the ring, number, upper-wing stripe and the wheel covers'

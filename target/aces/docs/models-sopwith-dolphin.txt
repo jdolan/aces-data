@@ -42,5 +42,5 @@ the Camel's textures, and the S.E.5a's copy of its brass, and are under its lice
 
 The Lewis guns are this repository's own, built by scripts/aces/aclewis.py and painted by it: no other work is in it.
 
-The instruments and controls are not this model's own: they are the Sopwith Triplane's (models-sopwith-triplane.txt), set in this
-cockpit by scripts/aces/acfittings.py. They draw the Triplane's textures and are under its terms.
+The instruments and controls are not this model's own: they are the X-Plane Sopwith Triplane's (models-sopwith-triplane.txt), set in this
+cockpit by scripts/aces/acfittings.py. They draw their textures in the Triplane's directory and are under their terms.

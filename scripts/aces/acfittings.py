@@ -1,8 +1,12 @@
 #!/usr/bin/env python3
 """
-Fits out a cockpit that its model left with little but clock faces, from the Sopwith Triplane's: its dials and
-magneto switches on the firewall, its fuel sight glass, and its stick, rudder bar, throttle quadrant and trimming
-wheel (Jay, 26 December). The aircraft's own dials go, with what else it names.
+Fits out a cockpit that its model left with little but clock faces, from the X-Plane Sopwith Triplane's: its dials
+and magneto switches on the firewall, its fuel sight glass, and its stick, rudder bar, throttle quadrant and
+trimming wheel (Jay, 26 December). The aircraft's own dials go, with what else it names.
+
+That cockpit is src/aces/aircraft/sopwith-triplane/cockpit.obj, in that model's own place and size, and its
+materials are the Triplane's still (models/aircraft/sopwith-triplane/board.mat and the rest): the Triplane that
+ships is another model, fitted out from it as the others are (aircraft/sopwith-triplane/cockpit.py).
 
     acfittings.py AIRCRAFT
 
@@ -14,12 +18,13 @@ import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-from rewood import MODELS, pieces, read_obj
+from rewood import MODELS, ROOT, pieces, read_obj
 from acborrow import parse
 import aclewis
 
 DONOR = 'sopwith-triplane'
-# what is taken, in the Triplane's OBJ axes (nose, up, left): its materials, and the box that holds each whole piece
+COCKPIT = os.path.join(ROOT, 'src', 'aces', 'aircraft', DONOR, 'cockpit.obj')
+# what is taken, in that cockpit's OBJ axes (nose, up, left): its materials, and the box that holds each whole piece
 GROUPS = {
     # the panel as one: its board, on whose picture the dials and placards are painted, and all that stands on it
     'panel':   (('board', 'gauges', 'dash', 'cockpit', 'sight', 'sightglass_glass', 'pump'), (1.33, 0.10, -0.37),
@@ -51,8 +56,36 @@ FITTINGS = {
         at={'panel': (None, 0.445, 0.0), 'throttle': (1.02, 0.38, 0.262),
             'trim': (1.00, 0.36, -0.268), 'stick': (1.03, 0.24, 0.0), 'rudder': (1.38, 0.07, 0.0)},
         floor=-0.05),
+    # the Pup's fuselage, and its cockpit, a little lower in the model; its own stick and rudder bar go, the bar from
+    # ahead of the cockpit's front wall, where it could not be seen, and the Triplane's stand on its floor
+    'sopwith-triplane': dict(
+        remove=(('dials', None),
+                ('fittings', ((1.17, 0.14, -0.18), (1.22, 0.32, 0.18))),          # the board that they stood on
+                ('enamel', ((1.10, -0.42, -0.04), (1.19, 0.11, 0.04))),           # its own stick and grip
+                ('enamel', ((1.54, -0.42, -0.23), (1.61, -0.36, 0.23)))),         # its own rudder bar
+        firewall=1.174, scale=0.65,
+        at={'panel': (None, 0.23, 0.0), 'throttle': (1.026, 0.165, 0.262),
+            'trim': (1.006, 0.145, -0.268), 'stick': (1.036, -0.10, 0.0), 'rudder': (1.235, -0.268, 0.0)},
+        floor=-0.300),
 }
 INTERNAL = ('board', 'cockpit', 'dash', 'gauges', 'pump', 'sight', 'sightglass_glass')
+
+
+def placed(cfg, group, taken, at):
+    """Where a group of the Triplane's goes in an aircraft: its vertexes, the lowest corner of its bounds, the middle
+    that it is placed by, its size beside the Triplane's, and where that middle goes."""
+    ids = sorted({c[0] for _, f in taken for c in f})
+    low, high = at[ids].min(0), at[ids].max(0)
+    middle = (low + high) / 2
+    # the panel is placed by its board's middle, not by what overhangs it
+    board = sorted({c[0] for m, f in taken if m.endswith('/board') for c in f})
+    if board:
+        middle = (at[board].min(0) + at[board].max(0)) / 2
+    x, up, left = cfg['at'][group]
+    scale = cfg['scale'] if x is None else 0.95
+    if x is None:
+        x = cfg['firewall'] + (middle[0] - PANEL) * scale
+    return ids, low, middle, scale, np.array((x, up, left))
 
 
 def fit(name):
@@ -88,7 +121,7 @@ def fit(name):
     out, tail = without(body, 0), without(rest, len(body))
 
     # the Triplane's
-    v, vt, vn, faces = parse(os.path.join(MODELS, 'aircraft', DONOR, DONOR + '.obj'))
+    v, vt, vn, faces = parse(COCKPIT)
     at = np.array([p[:3] for p in v])
     lines = {'v': [], 'vt': [], 'vn': []}
     new = {}
@@ -101,18 +134,7 @@ def fit(name):
                 taken += [picked[k] for k in part]
         if not taken:
             raise SystemExit('the Triplane has no %s' % group)
-        ids = sorted({c[0] for _, f in taken for c in f})
-        low, high = at[ids].min(0), at[ids].max(0)
-        middle = (low + high) / 2
-        # the panel is placed by its board's middle, not by what overhangs it
-        board = sorted({c[0] for m, f in taken if m.endswith('/board') for c in f})
-        if board:
-            middle = (at[board].min(0) + at[board].max(0)) / 2
-        x, up, left = cfg['at'][group]
-        scale = cfg['scale'] if x is None else 0.95
-        if x is None:
-            x = cfg['firewall'] + (middle[0] - PANEL) * scale
-        to = np.array((x, up, left))
+        ids, low, middle, scale, to = placed(cfg, group, taken, at)
         stretched = {}
         if group == 'stick':
             for i in ids:
@@ -155,8 +177,8 @@ def fit(name):
     if 'acfittings.py' not in text:
         with open(docs, 'w') as f:
             f.write(text.rstrip('\n') + "\n\nThe instruments and controls are not this model's own: they are the "
-                    "Sopwith Triplane's (models-%s.txt), set in this\ncockpit by scripts/aces/acfittings.py. They draw "
-                    "the Triplane's textures and are under its terms.\n" % DONOR)
+                    "X-Plane Sopwith Triplane's (models-%s.txt), set in this\ncockpit by scripts/aces/acfittings.py. "
+                    "They draw their textures in the Triplane's directory and are under their terms.\n" % DONOR)
     print('%s: %d faces of its own out' % (name, len(gone)))
 
 

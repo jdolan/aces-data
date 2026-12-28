@@ -19,7 +19,6 @@ SAVED = {
     'sopwith-pup': 'cowl wings',
     'sopwith-snipe': 'fuselage wings',
     'sopwith-strutter': 'cowl',
-    'sopwith-triplane': 'airscrew cowl gun wings',
     'spad-s13': 'exhaust nose nose-fonck strut',
     'spad-s7': 'cowl exhaust propeller texture wire',
     'materials': 'brass casting enamel gunsteel radiator rubber',

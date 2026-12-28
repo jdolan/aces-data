@@ -7,8 +7,8 @@ cockpit's sheet onto a picture of their own, flat, and draws that picture: varni
 speed indicator in knots, a revolution counter, the air pressure gauge, and the magneto switches' plates.
 
 No photograph of a Snipe's board was found (photos/sopwith-snipe/sources.md): this is a fair guess at a Sopwith board
-of 1918, after the Triplane's (aircraft/sopwith-triplane/fittings.py on its branch), whose dials it draws the same
-way.
+of 1918, after the X-Plane Triplane's (aircraft/sopwith-triplane/fittings.py, until mgg8's model took its place),
+whose dials it draws the same way.
 
     finishes.py runs it: move(path) after the fittings are laid, then paint().
 

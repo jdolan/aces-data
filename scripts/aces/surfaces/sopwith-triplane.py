@@ -1,72 +1,69 @@
 """The Sopwith Triplane: what each of its parts is made of, and how each looks. See acsurfaces.py.
 
-X-Plane's OBJ8 names no parts, and this aircraft's SketchUp UVs are a palette: 80 to 100 per cent of
-the texels its textures use are shared by faces from different places on the model. So each texture
-is classed by its swatches, what each is painted as (REGIONS), not by where its faces lie, and no rib
-can be drawn: a rib drawn in metres from a texel's place would be wrong for all but one of the faces
-that share it. The upscales the diffuse maps were made from are not kept, so they are not remade."""
-from common import CLASSES, TAPE, COAMING
+Its conversion (scripts/aces/aircraft/mgg8.py) gave every face texture coordinates of its own, one place
+on the model to each texel, and packed the charts of each class into a band of rows of its own: the clean
+skins' atlas.json records the bands, which REGIONS classes by rectangle. Its source is the clean skins
+themselves: the maker's khaki paint and markings, laid by place."""
+import json, os
+from common import CLASSES, ridge
 
 AIRCRAFT = 'sopwith-triplane'
 
-SOURCE = '~/Coding/aces-sources/triplane/x/sopwith_triplane_v.1.0_XP_10.51'
+HERE = os.path.dirname(os.path.abspath(__file__))
+SOURCE = os.path.normpath(os.path.join(HERE, '..', '..', '..', 'src', 'aces', 'aircraft', AIRCRAFT))
 
-# The swatches are flat paint, sampled by tiny triangles whose UVs jump from one to the next, and at
-# about 260 texels a metre, half most aircraft's. Generated linen there is a coarse, random relief from
-# triangle to triangle, which the engine showed as white noise on the wings' roundels and tailplane and
-# around the cockpit: the linen takes no relief at all. The struts' swatch is a photograph of wood,
-# whose own grain is their relief: the generated grain is laid only on a strut part's own texels, and
-# these are the fuselage's.
-CLASSES = dict(CLASSES, fabric=dict(CLASSES['fabric'], detail=0.0, weave=0.0, tint_weave=0.0),
-               strut=dict(CLASSES['strut'], detail=5.0))
+# The relief as the engine draws it, the D.IV's (see LIVERIES.md).
+ROUGHNESS = 2.0
+
+# The ribs, far fainter than the fleet's 30 degrees, as the Pup's are, which is the same maker's wing: at 10 degrees
+# each rib's broad ridge shaded as a dark band across the wing; at 3 the ribs show and no band does.
+RIB_LIMIT = 3.0
+
+CLASSES = dict(CLASSES,
+               # the source's painted mottle, raised as relief, read as stucco on the linen: a quarter of it
+               ribbed=dict(CLASSES['ribbed'], detail=1.0),
+               fabric=dict(CLASSES['fabric'], detail=1.5),
+               leather=dict(colour=(140, 70, 40), about='the coamings and the seat: leather; a grain', detail=8.0,
+                            spec=0.3, grime=0.4))
+
+# Each band of the conversion's atlases, classed by its rectangle.
+ATLAS = json.load(open(os.path.join(SOURCE, 'atlas.json')))
+REGIONS = [dict(skin=skin, rect=tuple(rect), cls=cls) for skin, bands in sorted(ATLAS.items())
+           for cls, rect in sorted(bands.items())]
 
 
-def skin(texture, material, cls, **more):
-    return dict(source='objects/%s.png' % texture, material='aircraft/sopwith-triplane/' + material,
-                parts=[(material, None, cls)], **more)
+def skin(name, cls, **kw):
+    return dict(source=name + '.jpg', material='aircraft/%s/%s' % (AIRCRAFT, name), parts=[(name, None, cls)], **kw)
 
+
+# The ribs, fore and aft, mirrored about the centre line, where the source's own normal map draws them: the wings'
+# every 0.29 m from 0.15, the tailplane's every 0.20 m from 0.12.
+RIBS = dict(span='z', mirror=True, spacing=0.29, offset=0.15)
+TAIL = dict(span='z', mirror=True, spacing=0.20, offset=0.12)
 
 SKINS = {
-    # aircraft/sopwith-triplane/finishes.py has taken the struts and what was black off the fuselage's sheet, and
-    # the whole of the undercarriage's and the wires' sheets, onto the shared spruce, rubber and gun steel and
-    # plain paints of this aircraft's own.
-    'fuselage': skin('fuse_and_dark_colors_texture', 'fuselage', 'fabric', rewooded=True),
-    'gun': skin('vickers_texture_01', 'gun', 'gunmetal', rewooded=True),      # less the windscreen's padding
-    'tank': skin('fuel_tank_pressure_prop_texture', 'tank', 'metal'),
-    'cockpit': skin('cockpit_shell_texture', 'cockpit', 'interior'),
+    'wings': skin('wings', 'ribbed', ribs=[ridge(ROUGHNESS, name='wings', objects=r'^wings$', **RIBS)]),
+    'tail': skin('tail', 'ribbed', ribs=[ridge(ROUGHNESS, name='tail', objects=r'^tail$', **TAIL)]),
+    'fuselage': skin('fuselage', 'fabric'),
+    'fittings': skin('fittings', 'strut'),
+    'propeller': skin('propeller', 'prop'),
+    'dials': skin('dials', 'gauge'),
+    # the engine's and the small fittings' faces all sample the middle of a texture of one colour
+    'iron': skin('iron', 'fittings'),
+    'alloy': skin('alloy', 'fittings'),
+    'brass': skin('brass', 'fittings'),
+    'gun': skin('gun', 'gunmetal'),
 }
 
-REGIONS = [
-    # The fuselage's swatches: the struts' wood, the black, the tyres' grey, the cockpit's green, the
-    # leather cuff and the cowl's aluminium; the rest, the sides, underside, markings and the rudder's
-    # stripes, is linen.
-    dict(skin='fuselage', rect=(1214, 470, 1756, 1676), cls='strut'),
-    dict(skin='fuselage', rect=(580, 966, 936, 1336), cls='strut'),
-    dict(skin='fuselage', rect=(942, 970, 1210, 1340), cls='tyre'),
-    dict(skin='fuselage', rect=(580, 1360, 926, 1630), cls='interior'),
-    dict(skin='fuselage', rect=(66, 1646, 594, 1904), cls='interior'),
-    dict(skin='fuselage', rect=(674, 1784, 2024, 2016), cls='metal'),
-    # The gun's wood and its orange swatch (the ammunition box's leather).
-    dict(skin='gun', rect=(1060, 532, 1948, 988), cls='prop'),
-    dict(skin='gun', rect=(32, 1020, 1040, 1600), cls='interior'),
-    # The fuel pump's little propeller.
-    dict(skin='tank', rect=(40, 20, 1952, 320), cls='prop'),
-    # The cockpit's metal and brass fittings, along its top.
-    dict(skin='cockpit', rect=(0, 0, 2048, 470), cls='fittings'),
-]
-
-# The wings and wires, all flat linen and paint, have no normal map, as before: one shine each.
-UNIFORM = {'dash': 0.5, 'gauges': 0.6, 'pump': 0.5, 'sight': 0.6, 'wings': 0.18}
-
-# The cockpit's padded roll, in leather of its own (acleather.py): it sampled the palette's copper.
-RIMS = [dict(name='cockpit', material='fuselage', box=((0.78, 0.28, -0.35), (1.40, 0.43, 0.23)))]
-
 MATERIALS = [
-    (r'wings|fuselage(-[A-Za-z0-9_-]+)?', dict(hardness=2.0, specularity=1.5)),     # and its liveries'
-    (r'black|white|cowl|olive|fin|covers|airscrew|board', {}),                       # finishes.py's own
-    (r'gun|tank', dict(hardness=2.5, specularity=2.0)),
-    (r'cockpit', dict(hardness=2.0, specularity=1.5)),
-    (r'dash|gauges|pump|sight', dict(hardness=2.0, specularity=2.0)),
-    (r'.*glass.*', dict(hardness=3.0, specularity=6.0)),
-    COAMING,
+    # the instruments and controls, which are the X-Plane Triplane's (scripts/aces/acfittings.py): as Jay saved them
+    (r'board|cockpit|dash|gauges|sight|sightglass_glass', dict()),
+    (r'(wings|fuselage|tail)(-[a-z0-9-]+)?', dict(hardness=2.0, specularity=1.5)),
+    (r'fittings|iron|alloy|brass|gun', dict(hardness=2.0, specularity=2.0)),
+    (r'propeller|dials', dict(hardness=2.5, specularity=3.0)),
+    # aircraft/sopwith-triplane/finishes.py's own, which writes them whole: its FINISH holds the same
+    (r'cowl', dict(roughness=0.5, hardness=1.75, specularity=2.0)),
+    (r'disc', dict(roughness=1.0, hardness=1.0, specularity=1.25)),
+    (r'black', dict(roughness=0.5, hardness=1.5, specularity=1.5)),
+    (r'glass', dict()),                       # the windscreen, blended, as an aircraft's glass is
 ]

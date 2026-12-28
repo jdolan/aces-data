@@ -50,7 +50,7 @@ The airframe's origin is the centre of the whole aircraft's bounding box, propel
 propeller's two files have the hub at their origin, and the hub's position in the airframe's
 coordinates is printed.
 
-An aircraft whose meshes were exported from SketchUp (the Sopwith Triplane's, split into many objects
+An aircraft whose meshes were exported from SketchUp (the X-Plane Sopwith Triplane's, split into many objects
 that its .acf places) keeps each component's vertices in a frame of its own, which the mesh's
 ANIM_begin scopes put in place: --flatten reads them so, with every dataref at zero (--neutral says
 where it is not), and --acf and --place move each object to where the .acf puts it. A surface's scope

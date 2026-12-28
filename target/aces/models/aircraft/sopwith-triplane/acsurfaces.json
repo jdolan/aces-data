@@ -1,201 +1,260 @@
 {
  "materials": {
-  "coaming": {
+  "alloy": {
+   "hardness": 2.0,
+   "roughness": 2.0,
+   "specularity": 2.0
+  },
+  "black": {
    "hardness": 1.5,
-   "roughness": 1.0,
+   "roughness": 0.5,
    "specularity": 1.5
   },
-  "cockpit": {
+  "brass": {
    "hardness": 2.0,
-   "roughness": 1.0,
-   "specularity": 1.5
+   "roughness": 2.0,
+   "specularity": 2.0
   },
-  "dash": {
-   "hardness": 2.0,
+  "cowl": {
+   "hardness": 1.75,
+   "roughness": 0.5,
+   "specularity": 2.0
+  },
+  "dials": {
+   "hardness": 2.5,
+   "roughness": 2.0,
+   "specularity": 3.0
+  },
+  "disc": {
+   "hardness": 1.0,
    "roughness": 1.0,
+   "specularity": 1.25
+  },
+  "fittings": {
+   "hardness": 2.0,
+   "roughness": 2.0,
    "specularity": 2.0
   },
   "fuselage": {
    "hardness": 2.0,
-   "roughness": 1.0,
+   "roughness": 2.0,
    "specularity": 1.5
   },
   "fuselage-black-death": {
    "hardness": 2.0,
-   "roughness": 1.0,
+   "roughness": 2.0,
    "specularity": 1.5
   },
   "fuselage-black-maria": {
    "hardness": 2.0,
-   "roughness": 1.0,
+   "roughness": 2.0,
    "specularity": 1.5
   },
   "fuselage-black-prince": {
    "hardness": 2.0,
-   "roughness": 1.0,
+   "roughness": 2.0,
    "specularity": 1.5
   },
   "fuselage-black-roger": {
    "hardness": 2.0,
-   "roughness": 1.0,
+   "roughness": 2.0,
    "specularity": 1.5
   },
   "fuselage-black-sheep": {
    "hardness": 2.0,
-   "roughness": 1.0,
+   "roughness": 2.0,
    "specularity": 1.5
   },
-  "gauges": {
+  "fuselage-dixie": {
    "hardness": 2.0,
-   "roughness": 1.0,
-   "specularity": 2.0
+   "roughness": 2.0,
+   "specularity": 1.5
   },
   "gun": {
-   "hardness": 2.5,
-   "roughness": 1.0,
-   "specularity": 2.0
-  },
-  "pump": {
    "hardness": 2.0,
-   "roughness": 1.0,
+   "roughness": 2.0,
    "specularity": 2.0
   },
-  "sight": {
+  "iron": {
    "hardness": 2.0,
-   "roughness": 1.0,
+   "roughness": 2.0,
    "specularity": 2.0
   },
-  "sightglass_glass": {
-   "hardness": 3.0,
-   "roughness": 1.0,
-   "specularity": 6.0
-  },
-  "tank": {
+  "propeller": {
    "hardness": 2.5,
-   "roughness": 1.0,
-   "specularity": 2.0
+   "roughness": 2.0,
+   "specularity": 3.0
   },
-  "windscreen_glass": {
-   "hardness": 3.0,
-   "roughness": 1.0,
-   "specularity": 6.0
+  "tail": {
+   "hardness": 2.0,
+   "roughness": 2.0,
+   "specularity": 1.5
+  },
+  "tail-black-death": {
+   "hardness": 2.0,
+   "roughness": 2.0,
+   "specularity": 1.5
+  },
+  "tail-black-maria": {
+   "hardness": 2.0,
+   "roughness": 2.0,
+   "specularity": 1.5
+  },
+  "tail-black-prince": {
+   "hardness": 2.0,
+   "roughness": 2.0,
+   "specularity": 1.5
+  },
+  "tail-black-roger": {
+   "hardness": 2.0,
+   "roughness": 2.0,
+   "specularity": 1.5
+  },
+  "tail-black-sheep": {
+   "hardness": 2.0,
+   "roughness": 2.0,
+   "specularity": 1.5
   },
   "wings": {
    "hardness": 2.0,
-   "roughness": 1.0,
+   "roughness": 2.0,
    "specularity": 1.5
   }
  },
  "skins": {
-  "cockpit": {
+  "alloy": {
    "classes": {
     "fittings": {
-     "spec_mean": 0.472,
-     "texels": 159639,
-     "tilt_mean": 0.74,
-     "tilt_p95": 2.08
-    },
-    "interior": {
-     "spec_mean": 0.297,
-     "texels": 1709081,
-     "tilt_mean": 2.54,
-     "tilt_p95": 6.61
+     "spec_mean": 0.5,
+     "texels": 1,
+     "tilt_mean": 0.0,
+     "tilt_p95": 0.0
     }
    },
-   "source": "objects/cockpit_shell_texture.png"
+   "source": "alloy.jpg"
+  },
+  "brass": {
+   "classes": {
+    "fittings": {
+     "spec_mean": 0.5,
+     "texels": 1,
+     "tilt_mean": 0.0,
+     "tilt_p95": 0.0
+    }
+   },
+   "source": "brass.jpg"
+  },
+  "dials": {
+   "classes": {
+    "gauge": {
+     "spec_mean": 0.601,
+     "texels": 34437,
+     "tilt_mean": 0.0,
+     "tilt_p95": 0.0
+    }
+   },
+   "source": "dials.jpg"
+  },
+  "fittings": {
+   "classes": {
+    "interior": {
+     "spec_mean": 0.3,
+     "texels": 602263,
+     "tilt_mean": 0.57,
+     "tilt_p95": 1.44
+    },
+    "leather": {
+     "spec_mean": 0.3,
+     "texels": 96795,
+     "tilt_mean": 0.33,
+     "tilt_p95": 1.37
+    },
+    "strut": {
+     "spec_mean": 0.295,
+     "texels": 955532,
+     "tilt_mean": 0.42,
+     "tilt_p95": 0.92
+    },
+    "tyre": {
+     "spec_mean": 0.1,
+     "texels": 131721,
+     "tilt_mean": 0.0,
+     "tilt_p95": 0.0
+    }
+   },
+   "source": "fittings.jpg"
   },
   "fuselage": {
    "classes": {
     "fabric": {
-     "spec_mean": 0.17,
-     "texels": 1058983,
-     "tilt_mean": 0.0,
-     "tilt_p95": 0.0
-    },
-    "interior": {
-     "spec_mean": 0.3,
-     "texels": 38105,
-     "tilt_mean": 0.0,
-     "tilt_p95": 0.0
+     "spec_mean": 0.179,
+     "texels": 1194401,
+     "tilt_mean": 0.86,
+     "tilt_p95": 1.75
     },
     "metal": {
-     "spec_mean": 0.544,
-     "texels": 8128,
-     "tilt_mean": 0.28,
-     "tilt_p95": 1.07
-    },
-    "strut": {
-     "spec_mean": 0.291,
-     "texels": 237,
-     "tilt_mean": 0.02,
-     "tilt_p95": 0.13
-    },
-    "tyre": {
-     "spec_mean": 0.1,
-     "texels": 42,
-     "tilt_mean": 0.0,
-     "tilt_p95": 0.0
+     "spec_mean": 0.549,
+     "texels": 538519,
+     "tilt_mean": 0.17,
+     "tilt_p95": 0.42
     }
    },
-   "source": "objects/fuse_and_dark_colors_texture.png"
+   "source": "fuselage.jpg"
   },
   "gun": {
    "classes": {
     "gunmetal": {
-     "spec_mean": 0.447,
-     "texels": 493943,
-     "tilt_mean": 0.21,
-     "tilt_p95": 0.52
-    },
-    "interior": {
-     "spec_mean": 0.302,
-     "texels": 3950,
-     "tilt_mean": 0.63,
-     "tilt_p95": 2.49
-    },
-    "prop": {
      "spec_mean": 0.45,
-     "texels": 105615,
-     "tilt_mean": 4.09,
-     "tilt_p95": 8.63
+     "texels": 1,
+     "tilt_mean": 0.0,
+     "tilt_p95": 0.0
     }
    },
-   "source": "objects/vickers_texture_01.png"
+   "source": "gun.jpg"
   },
-  "tank": {
+  "iron": {
    "classes": {
-    "metal": {
-     "spec_mean": 0.549,
-     "texels": 1842967,
-     "tilt_mean": 0.12,
-     "tilt_p95": 0.6
-    },
-    "prop": {
-     "spec_mean": 0.453,
-     "texels": 41344,
-     "tilt_mean": 1.58,
-     "tilt_p95": 5.0
+    "fittings": {
+     "spec_mean": 0.5,
+     "texels": 1,
+     "tilt_mean": 0.0,
+     "tilt_p95": 0.0
     }
    },
-   "source": "objects/fuel_tank_pressure_prop_texture.png"
-  }
- },
- "textures": {
-  "dash": {
-   "spec_mean": 0.5,
-   "uniform": true
+   "source": "iron.jpg"
   },
-  "gauges": {
-   "spec_mean": 0.6,
-   "uniform": true
+  "propeller": {
+   "classes": {
+    "prop": {
+     "spec_mean": 0.447,
+     "texels": 63659,
+     "tilt_mean": 0.73,
+     "tilt_p95": 2.22
+    }
+   },
+   "source": "propeller.jpg"
   },
-  "pump": {
-   "spec_mean": 0.5,
-   "uniform": true
+  "tail": {
+   "classes": {
+    "ribbed": {
+     "spec_mean": 0.177,
+     "texels": 574579,
+     "tilt_mean": 1.45,
+     "tilt_p95": 3.37
+    }
+   },
+   "source": "tail.jpg"
   },
-  "sight": {
-   "spec_mean": 0.6,
-   "uniform": true
+  "wings": {
+   "classes": {
+    "ribbed": {
+     "spec_mean": 0.178,
+     "texels": 1908155,
+     "tilt_mean": 1.4,
+     "tilt_p95": 3.26
+    }
+   },
+   "source": "wings.jpg"
   }
  }
 }

@@ -158,21 +158,12 @@ RECIPES = {
         'fuselage': atlas(strength=24.0, relative=0.05),
         'parts': mapped(20.0, WOOD_B, relative=0.05),
     },
-    # The Sopwith Triplane's SketchUp UVs are a palette: 80 to 100 per cent of the texels that its
-    # textures use are shared by two or more faces from different places on the model (a mapped
-    # aircraft such as the SPAD VII has 0 to 20), so a rib drawn in metres from a texel's place on
-    # the model is wrong for all but one of its faces. It has no ribs, and its wings (flat paint)
-    # and the rudder's fabric have no map. What the diffuse itself shows (wood, weave, metal) is the
-    # same wherever it is sampled, so that is the relief.
-    'sopwith-triplane': {
-        'fuselage': mapped(8.0, WOOD), 'cockpit': mapped(4.0, WOOD), 'gear': mapped(8.0, WOOD),
-        'tank': mapped(6.0, WOOD), 'gun': mapped(6.0, WOOD), 'propeller': mapped(8.0, WOOD),
-    },
-    # The Siemens-Schuckert D.IV's UVs are a palette too: every texel its textures use is shared by
-    # two or more faces from different places on the model, so no rib can be drawn. What the diffuse
-    # shows is relief wherever it is sampled: the engine's cooling fins and the wood. The wings'
-    # hexagon fabric is flat colour (tried: 0.5 degrees), and the spandau flat black and white, so
-    # neither has a map.
+    # The Siemens-Schuckert D.IV's UVs are a palette: every texel its textures use is shared by two or
+    # more faces from different places on the model (a mapped aircraft such as the SPAD VII has 0 to
+    # 20 per cent), so a rib drawn in metres from a texel's place on the model is wrong for all but
+    # one of its faces, and no rib can be drawn. What the diffuse shows is relief wherever it is
+    # sampled: the engine's cooling fins and the wood. The wings' hexagon fabric is flat colour
+    # (tried: 0.5 degrees), and the spandau flat black and white, so neither has a map.
     'siemens-schuckert-d4': {
         'engine': mapped(8.0, WOOD), 'fuselage': mapped(6.0, WOOD, relative=0.3),
     },

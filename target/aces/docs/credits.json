@@ -1,7 +1,7 @@
 [
   { "section": "Aircraft", "credits": [
     {"who": "Emmanuel Baranger", "what": "D.H.2, Albatros B.II, SVA.5, Breguet 14, Ca.3, G.3, G.4, E.III, Gotha, O/400, Nieuport 11, S.E.5a, SPAD VII", "terms": "GPL 2"},
-    {"who": "mgg8", "what": "AEG G.IV, Rumpler C.IV, Staaken R.VI, 1½ Strutter, Dolphin, Pup, Snipe", "terms": "CC0"},
+    {"who": "mgg8", "what": "AEG G.IV, Rumpler C.IV, Staaken R.VI, 1½ Strutter, Dolphin, Pup, Snipe, Triplane", "terms": "CC0"},
     {"who": "Lester Boffo", "what": "Albatros C.III, D.I and D.III, Bristol Scout, B.E.12, gunners' posts and rings", "terms": "CC BY-NC-SA 3.0"},
     {"who": "ArgonV", "what": "Albatros D.III, Bristol Scout and B.E.12", "terms": "CC BY-NC-SA 3.0"},
     {"who": "3DP", "what": "Bristol Scout and B.E.12", "terms": "CC BY-NC-SA 3.0"},
@@ -19,7 +19,7 @@
     {"who": "crazyyaun", "what": "Fokker D.VII and D.VIIF"},
     {"who": "wayokama72", "what": "Halberstadt D.III"},
     {"who": "Gasthood", "what": "Siemens-Schuckert D.IV"},
-    {"who": "BSquared18 (aka Bill)", "what": "Sopwith Triplane"},
+    {"who": "BSquared18 (aka Bill)", "what": "The instruments and controls of the Sopwith Triplane, Pup and Dolphin"},
     {"who": "Rasmus.Eist", "what": "The shape of the Zeppelin L 30's hull", "terms": "CC BY 4.0"},
     {"who": "Mystic Mike (Mike Hosker)", "what": "The bombs", "terms": "GPL 2"},
     {"who": "Kutejnikov", "what": "The shells", "terms": "CC BY 4.0"}
