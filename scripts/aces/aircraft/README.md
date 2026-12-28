@@ -40,7 +40,10 @@ round inside it.
 
 `../acthin.py <aircraft>` comes after it, for every aircraft (Jay, 28 December): it
 takes out the repeats, the triangles that nobody can see and the corners that a flat area does not need, closes the
-hairlines in the skin that `../acweld.py` welds, and carries each vertex's grey. The surface stays within a fifth of a
+hairlines in the skin that `../acweld.py` welds, and carries each vertex's grey. A model whose skin is sheets with
+an inner face upon each, as the Siemens-Schuckert D.IV's bays of fabric are, hides the hairlines between its sheets
+behind the inner faces, which go: name its skin's materials in the script's `SKIN`, or the sky shows along every
+rib. The surface stays within a fifth of a
 millimetre of where it was, and each run says how far it came. A hinge is left as it is modelled, its gap open, and
 what shows through the gap stays; `--lips` lays a lip under each hinge line instead, as the Caudron G.4 has. Each part
 is looked at with its company, the parts it is fixed to
