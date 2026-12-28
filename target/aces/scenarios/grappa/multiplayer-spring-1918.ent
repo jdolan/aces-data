@@ -264,7 +264,7 @@ The first team to 30 objective points wins. Kills count toward your score, not t
 }
 
 {
-	"classname" "misc_hangar"
+	"classname" "func_hangar"
 	"origin" "-5345 -8332 157"
 	"angle" "90"
 	"model" "models/mapobjects/buildings/hangar/hangar-large.obj"
@@ -273,7 +273,7 @@ The first team to 30 objective points wins. Kills count toward your score, not t
 }
 
 {
-	"classname" "misc_hangar"
+	"classname" "func_hangar"
 	"origin" "-5415 -8320 157"
 	"angle" "90"
 	"model" "models/mapobjects/buildings/hangar/hangar-medium.obj"
@@ -282,19 +282,19 @@ The first team to 30 objective points wins. Kills count toward your score, not t
 }
 
 {
-	"classname" "misc_hangar"
+	"classname" "func_hangar"
 	"origin" "-5485 -8320 157"
 	"angle" "90"
 }
 
 {
-	"classname" "misc_hangar"
+	"classname" "func_hangar"
 	"origin" "-5555 -8320 157"
 	"angle" "90"
 }
 
 {
-	"classname" "misc_windsock"
+	"classname" "func_windsock"
 	"origin" "-5650 -8105 157"
 	"angle" "90"
 }
@@ -366,7 +366,7 @@ The first team to 30 objective points wins. Kills count toward your score, not t
 }
 
 {
-	"classname" "misc_hangar"
+	"classname" "func_hangar"
 	"origin" "2205 -9555 97"
 	"angle" "90"
 	"model" "models/mapobjects/buildings/hangar/hangar-medium.obj"
@@ -375,19 +375,19 @@ The first team to 30 objective points wins. Kills count toward your score, not t
 }
 
 {
-	"classname" "misc_hangar"
+	"classname" "func_hangar"
 	"origin" "2135 -9555 97"
 	"angle" "90"
 }
 
 {
-	"classname" "misc_hangar"
+	"classname" "func_hangar"
 	"origin" "2065 -9555 97"
 	"angle" "90"
 }
 
 {
-	"classname" "misc_hangar"
+	"classname" "func_hangar"
 	"origin" "1995 -9555 97"
 	"angle" "90"
 	"model" "models/mapobjects/buildings/hangar/hangar-medium.obj"
@@ -396,7 +396,7 @@ The first team to 30 objective points wins. Kills count toward your score, not t
 }
 
 {
-	"classname" "misc_windsock"
+	"classname" "func_windsock"
 	"origin" "1900 -9340 97"
 	"angle" "90"
 }
@@ -468,13 +468,13 @@ The first team to 30 objective points wins. Kills count toward your score, not t
 }
 
 {
-	"classname" "misc_hangar"
+	"classname" "func_hangar"
 	"origin" "9105 -8455 124"
 	"angle" "90"
 }
 
 {
-	"classname" "misc_hangar"
+	"classname" "func_hangar"
 	"origin" "9035 -8455 124"
 	"angle" "90"
 	"model" "models/mapobjects/buildings/hangar/hangar-medium.obj"
@@ -483,19 +483,19 @@ The first team to 30 objective points wins. Kills count toward your score, not t
 }
 
 {
-	"classname" "misc_hangar"
+	"classname" "func_hangar"
 	"origin" "8965 -8455 124"
 	"angle" "90"
 }
 
 {
-	"classname" "misc_hangar"
+	"classname" "func_hangar"
 	"origin" "8895 -8455 124"
 	"angle" "90"
 }
 
 {
-	"classname" "misc_windsock"
+	"classname" "func_windsock"
 	"origin" "8800 -8240 124"
 	"angle" "90"
 }
@@ -567,19 +567,19 @@ The first team to 30 objective points wins. Kills count toward your score, not t
 }
 
 {
-	"classname" "misc_hangar"
+	"classname" "func_hangar"
 	"origin" "2980 -2550 207"
 	"angle" "90"
 }
 
 {
-	"classname" "misc_hangar"
+	"classname" "func_hangar"
 	"origin" "2910 -2550 207"
 	"angle" "90"
 }
 
 {
-	"classname" "misc_hangar"
+	"classname" "func_hangar"
 	"origin" "2840 -2550 207"
 	"angle" "90"
 	"model" "models/mapobjects/buildings/hangar/hangar-medium.obj"
@@ -588,13 +588,13 @@ The first team to 30 objective points wins. Kills count toward your score, not t
 }
 
 {
-	"classname" "misc_hangar"
+	"classname" "func_hangar"
 	"origin" "2770 -2550 207"
 	"angle" "90"
 }
 
 {
-	"classname" "misc_windsock"
+	"classname" "func_windsock"
 	"origin" "2675 -2335 207"
 	"angle" "90"
 }
@@ -666,7 +666,7 @@ The first team to 30 objective points wins. Kills count toward your score, not t
 }
 
 {
-	"classname" "misc_hangar"
+	"classname" "func_hangar"
 	"origin" "-3780 9617 429"
 	"angle" "270"
 	"model" "models/mapobjects/buildings/hangar/hangar-large.obj"
@@ -675,13 +675,13 @@ The first team to 30 objective points wins. Kills count toward your score, not t
 }
 
 {
-	"classname" "misc_hangar"
+	"classname" "func_hangar"
 	"origin" "-3710 9605 429"
 	"angle" "270"
 }
 
 {
-	"classname" "misc_hangar"
+	"classname" "func_hangar"
 	"origin" "-3640 9605 429"
 	"angle" "270"
 	"model" "models/mapobjects/buildings/hangar/hangar-medium.obj"
@@ -690,13 +690,13 @@ The first team to 30 objective points wins. Kills count toward your score, not t
 }
 
 {
-	"classname" "misc_hangar"
+	"classname" "func_hangar"
 	"origin" "-3570 9605 429"
 	"angle" "270"
 }
 
 {
-	"classname" "misc_windsock"
+	"classname" "func_windsock"
 	"origin" "-3475 9390 429"
 	"angle" "270"
 }
@@ -768,13 +768,13 @@ The first team to 30 objective points wins. Kills count toward your score, not t
 }
 
 {
-	"classname" "misc_hangar"
+	"classname" "func_hangar"
 	"origin" "4310 5010 250"
 	"angle" "270"
 }
 
 {
-	"classname" "misc_hangar"
+	"classname" "func_hangar"
 	"origin" "4380 5010 250"
 	"angle" "270"
 	"model" "models/mapobjects/buildings/hangar/hangar-medium.obj"
@@ -783,7 +783,7 @@ The first team to 30 objective points wins. Kills count toward your score, not t
 }
 
 {
-	"classname" "misc_hangar"
+	"classname" "func_hangar"
 	"origin" "4450 5010 250"
 	"angle" "270"
 	"model" "models/mapobjects/buildings/hangar/hangar-medium.obj"
@@ -792,13 +792,13 @@ The first team to 30 objective points wins. Kills count toward your score, not t
 }
 
 {
-	"classname" "misc_hangar"
+	"classname" "func_hangar"
 	"origin" "4520 5010 250"
 	"angle" "270"
 }
 
 {
-	"classname" "misc_windsock"
+	"classname" "func_windsock"
 	"origin" "4615 4795 250"
 	"angle" "270"
 }
@@ -870,25 +870,25 @@ The first team to 30 objective points wins. Kills count toward your score, not t
 }
 
 {
-	"classname" "misc_hangar"
+	"classname" "func_hangar"
 	"origin" "6920 2290 166"
 	"angle" "270"
 }
 
 {
-	"classname" "misc_hangar"
+	"classname" "func_hangar"
 	"origin" "6990 2290 166"
 	"angle" "270"
 }
 
 {
-	"classname" "misc_hangar"
+	"classname" "func_hangar"
 	"origin" "7060 2290 166"
 	"angle" "270"
 }
 
 {
-	"classname" "misc_hangar"
+	"classname" "func_hangar"
 	"origin" "7130 2290 166"
 	"angle" "270"
 	"model" "models/mapobjects/buildings/hangar/hangar-medium.obj"
@@ -897,7 +897,7 @@ The first team to 30 objective points wins. Kills count toward your score, not t
 }
 
 {
-	"classname" "misc_windsock"
+	"classname" "func_windsock"
 	"origin" "7225 2075 166"
 	"angle" "270"
 }
@@ -969,7 +969,7 @@ The first team to 30 objective points wins. Kills count toward your score, not t
 }
 
 {
-	"classname" "misc_hangar"
+	"classname" "func_hangar"
 	"origin" "1560 3810 338"
 	"angle" "270"
 	"model" "models/mapobjects/buildings/hangar/hangar-medium.obj"
@@ -978,13 +978,13 @@ The first team to 30 objective points wins. Kills count toward your score, not t
 }
 
 {
-	"classname" "misc_hangar"
+	"classname" "func_hangar"
 	"origin" "1630 3810 338"
 	"angle" "270"
 }
 
 {
-	"classname" "misc_hangar"
+	"classname" "func_hangar"
 	"origin" "1700 3810 338"
 	"angle" "270"
 	"model" "models/mapobjects/buildings/hangar/hangar-medium.obj"
@@ -993,13 +993,13 @@ The first team to 30 objective points wins. Kills count toward your score, not t
 }
 
 {
-	"classname" "misc_hangar"
+	"classname" "func_hangar"
 	"origin" "1770 3810 338"
 	"angle" "270"
 }
 
 {
-	"classname" "misc_windsock"
+	"classname" "func_windsock"
 	"origin" "1865 3595 338"
 	"angle" "270"
 }
@@ -1369,28 +1369,28 @@ The first team to 30 objective points wins. Kills count toward your score, not t
 
 // Casoni
 {
-	"classname" "misc_aircraft_team1"
+	"classname" "func_aircraft_team1"
 	"origin" "-5345 -8279.95 157.35"
 	"angle" "97"
 	"aircraft" "spad-s7"
 }
 
 {
-	"classname" "misc_aircraft_team1"
+	"classname" "func_aircraft_team1"
 	"origin" "-5415 -8279.95 157.35"
 	"angle" "82.15"
 	"aircraft" "spad-s7"
 }
 
 {
-	"classname" "misc_aircraft_team1"
+	"classname" "func_aircraft_team1"
 	"origin" "-5485 -8279.86 157.35"
 	"angle" "81.17"
 	"aircraft" "spad-s13"
 }
 
 {
-	"classname" "misc_aircraft_team1"
+	"classname" "func_aircraft_team1"
 	"origin" "-5555 -8279.95 157.35"
 	"angle" "85.38"
 	"aircraft" "spad-s7"
@@ -1398,28 +1398,28 @@ The first team to 30 objective points wins. Kills count toward your score, not t
 
 // Asolo
 {
-	"classname" "misc_aircraft_team1"
+	"classname" "func_aircraft_team1"
 	"origin" "2205 -9515.05 96.71"
 	"angle" "84.86"
 	"aircraft" "nieuport-17"
 }
 
 {
-	"classname" "misc_aircraft_team1"
+	"classname" "func_aircraft_team1"
 	"origin" "2135 -9515.86 96.71"
 	"angle" "101.4"
 	"aircraft" "ansaldo-sva5"
 }
 
 {
-	"classname" "misc_aircraft_team1"
+	"classname" "func_aircraft_team1"
 	"origin" "2065 -9515.05 96.71"
 	"angle" "86.98"
 	"aircraft" "nieuport-17"
 }
 
 {
-	"classname" "misc_aircraft_team1"
+	"classname" "func_aircraft_team1"
 	"origin" "1995 -9515.86 96.71"
 	"angle" "100.44"
 	"aircraft" "ansaldo-sva5"
@@ -1427,28 +1427,28 @@ The first team to 30 objective points wins. Kills count toward your score, not t
 
 // Cornuda
 {
-	"classname" "misc_aircraft_team1"
+	"classname" "func_aircraft_team1"
 	"origin" "9105 -8414.71 124.18"
 	"angle" "78.16"
 	"aircraft" "sopwith-camel"
 }
 
 {
-	"classname" "misc_aircraft_team1"
+	"classname" "func_aircraft_team1"
 	"origin" "9035 -8414.71 124.18"
 	"angle" "83.91"
 	"aircraft" "sopwith-camel"
 }
 
 {
-	"classname" "misc_aircraft_team1"
+	"classname" "func_aircraft_team1"
 	"origin" "8965 -8414.71 124.18"
 	"angle" "96.08"
 	"aircraft" "sopwith-camel"
 }
 
 {
-	"classname" "misc_aircraft_team1"
+	"classname" "func_aircraft_team1"
 	"origin" "8895 -8414.71 124.18"
 	"angle" "80.62"
 	"aircraft" "sopwith-camel"
@@ -1456,28 +1456,28 @@ The first team to 30 objective points wins. Kills count toward your score, not t
 
 // Cavaso
 {
-	"classname" "misc_aircraft_team1"
+	"classname" "func_aircraft_team1"
 	"origin" "2980 -2510.05 207.16"
 	"angle" "100.16"
 	"aircraft" "nieuport-17"
 }
 
 {
-	"classname" "misc_aircraft_team1"
+	"classname" "func_aircraft_team1"
 	"origin" "2910 -2509.95 207.16"
 	"angle" "79.74"
 	"aircraft" "spad-s7"
 }
 
 {
-	"classname" "misc_aircraft_team1"
+	"classname" "func_aircraft_team1"
 	"origin" "2840 -2510.05 207.16"
 	"angle" "97.57"
 	"aircraft" "nieuport-17"
 }
 
 {
-	"classname" "misc_aircraft_team1"
+	"classname" "func_aircraft_team1"
 	"origin" "2770 -2509.95 207.16"
 	"angle" "83.45"
 	"aircraft" "spad-s7"
@@ -1485,28 +1485,28 @@ The first team to 30 objective points wins. Kills count toward your score, not t
 
 // Feltre
 {
-	"classname" "misc_aircraft_team2"
+	"classname" "func_aircraft_team2"
 	"origin" "-3780 9565.39 429.48"
 	"angle" "281.49"
 	"aircraft" "albatros-d3"
 }
 
 {
-	"classname" "misc_aircraft_team2"
+	"classname" "func_aircraft_team2"
 	"origin" "-3710 9565.39 429.48"
 	"angle" "263.29"
 	"aircraft" "albatros-d3"
 }
 
 {
-	"classname" "misc_aircraft_team2"
+	"classname" "func_aircraft_team2"
 	"origin" "-3640 9565.5 429.48"
 	"angle" "269.45"
 	"aircraft" "albatros-d5"
 }
 
 {
-	"classname" "misc_aircraft_team2"
+	"classname" "func_aircraft_team2"
 	"origin" "-3570 9565.39 429.48"
 	"angle" "256.17"
 	"aircraft" "albatros-d3"
@@ -1514,28 +1514,28 @@ The first team to 30 objective points wins. Kills count toward your score, not t
 
 // Quero
 {
-	"classname" "misc_aircraft_team2"
+	"classname" "func_aircraft_team2"
 	"origin" "4310 4970.95 250.22"
 	"angle" "268.57"
 	"aircraft" "albatros-c3"
 }
 
 {
-	"classname" "misc_aircraft_team2"
+	"classname" "func_aircraft_team2"
 	"origin" "4380 4970.8 250.22"
 	"angle" "256.18"
 	"aircraft" "rumpler-c4"
 }
 
 {
-	"classname" "misc_aircraft_team2"
+	"classname" "func_aircraft_team2"
 	"origin" "4450 4970.95 250.22"
 	"angle" "267.8"
 	"aircraft" "albatros-c3"
 }
 
 {
-	"classname" "misc_aircraft_team2"
+	"classname" "func_aircraft_team2"
 	"origin" "4520 4970.8 250.22"
 	"angle" "283.85"
 	"aircraft" "rumpler-c4"
@@ -1543,28 +1543,28 @@ The first team to 30 objective points wins. Kills count toward your score, not t
 
 // Segusino
 {
-	"classname" "misc_aircraft_team2"
+	"classname" "func_aircraft_team2"
 	"origin" "6920 2250.4 165.59"
 	"angle" "275.45"
 	"aircraft" "pfalz-d3"
 }
 
 {
-	"classname" "misc_aircraft_team2"
+	"classname" "func_aircraft_team2"
 	"origin" "6990 2250.5 165.59"
 	"angle" "259.74"
 	"aircraft" "albatros-d5"
 }
 
 {
-	"classname" "misc_aircraft_team2"
+	"classname" "func_aircraft_team2"
 	"origin" "7060 2250.4 165.59"
 	"angle" "268.01"
 	"aircraft" "pfalz-d3"
 }
 
 {
-	"classname" "misc_aircraft_team2"
+	"classname" "func_aircraft_team2"
 	"origin" "7130 2250.5 165.59"
 	"angle" "260.89"
 	"aircraft" "albatros-d5"
@@ -1572,28 +1572,28 @@ The first team to 30 objective points wins. Kills count toward your score, not t
 
 // Alano
 {
-	"classname" "misc_aircraft_team2"
+	"classname" "func_aircraft_team2"
 	"origin" "1560 3770.39 337.53"
 	"angle" "258.9"
 	"aircraft" "albatros-d3"
 }
 
 {
-	"classname" "misc_aircraft_team2"
+	"classname" "func_aircraft_team2"
 	"origin" "1630 3770.39 337.53"
 	"angle" "282.88"
 	"aircraft" "albatros-d3"
 }
 
 {
-	"classname" "misc_aircraft_team2"
+	"classname" "func_aircraft_team2"
 	"origin" "1700 3770.39 337.53"
 	"angle" "277.74"
 	"aircraft" "albatros-d3"
 }
 
 {
-	"classname" "misc_aircraft_team2"
+	"classname" "func_aircraft_team2"
 	"origin" "1770 3770.39 337.53"
 	"angle" "258.2"
 	"aircraft" "albatros-d3"

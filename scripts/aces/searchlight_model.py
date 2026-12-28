@@ -6,7 +6,7 @@ models/mapobjects/searchlight/, with its textures.
 
 Built here from nothing, after no one drawing. Units are metres, in the game's axes: x forward, out of the
 lens, y left, z up. All three parts have one origin, the lamp, 2 m above the ground, where the game's
-misc_searchlight entity is and its beam starts:
+func_searchlight entity is and its beam starts:
 
   base.obj   the trailer, its wheels, jacks, drawbar and the pedestal. It stands still.
   yoke.obj   the turntable and the two arms that carry the drum, which turn about the vertical through the

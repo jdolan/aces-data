@@ -138,7 +138,7 @@ Each minute held scores 5 objective points. Ten minutes completes the objective.
 }
 
 {
-	"classname" "misc_windsock"
+	"classname" "func_windsock"
 	"origin" "-6950.2 3514.9 524.26"
 	"angle" "0"
 }
@@ -274,7 +274,7 @@ Each minute held scores 5 objective points. Ten minutes completes the objective.
 }
 
 {
-	"classname" "misc_windsock"
+	"classname" "func_windsock"
 	"origin" "6765.8 1094.1 421.1"
 	"angle" "180"
 }
@@ -345,37 +345,37 @@ Each minute held scores 5 objective points. Ten minutes completes the objective.
 
 // The kite balloons, three to a team, placed for this scenario.
 {
-	"classname" "misc_balloon_team1"
+	"classname" "func_balloon_team1"
 	"origin" "-4311 -2706 1500"
 	"angle" "203"
 }
 
 {
-	"classname" "misc_balloon_team1"
+	"classname" "func_balloon_team1"
 	"origin" "-3499 372 1500"
 	"angle" "190"
 }
 
 {
-	"classname" "misc_balloon_team1"
+	"classname" "func_balloon_team1"
 	"origin" "-2591 2557 1500"
 	"angle" "170"
 }
 
 {
-	"classname" "misc_balloon_team2"
+	"classname" "func_balloon_team2"
 	"origin" "4437 -2642 1500"
 	"angle" "157"
 }
 
 {
-	"classname" "misc_balloon_team2"
+	"classname" "func_balloon_team2"
 	"origin" "3403 334 1500"
 	"angle" "177"
 }
 
 {
-	"classname" "misc_balloon_team2"
+	"classname" "func_balloon_team2"
 	"origin" "2758 2886 1500"
 	"angle" "209"
 }
@@ -1193,7 +1193,7 @@ Each minute held scores 5 objective points. Ten minutes completes the objective.
 }
 
 {
-	"classname" "misc_windsock"
+	"classname" "func_windsock"
 	"origin" "-6765.8 -1278.5 379"
 	"angle" "0"
 }
@@ -1265,7 +1265,7 @@ Each minute held scores 5 objective points. Ten minutes completes the objective.
 }
 
 {
-	"classname" "misc_windsock"
+	"classname" "func_windsock"
 	"origin" "4737.8 -3514.9 363"
 	"angle" "180"
 }
@@ -1273,7 +1273,7 @@ Each minute held scores 5 objective points. Ten minutes completes the objective.
 // Bertangles hangars
 
 {
-	"classname" "misc_hangar"
+	"classname" "func_hangar"
 	"origin" "-7176.5 3213.5 524"
 	"angle" "0"
 	"model" "models/mapobjects/buildings/hangar/hangar-medium.obj"
@@ -1282,19 +1282,19 @@ Each minute held scores 5 objective points. Ten minutes completes the objective.
 }
 
 {
-	"classname" "misc_hangar"
+	"classname" "func_hangar"
 	"origin" "-7176.5 3283.5 524"
 	"angle" "0"
 }
 
 {
-	"classname" "misc_hangar"
+	"classname" "func_hangar"
 	"origin" "-7176.5 3353.5 524"
 	"angle" "0"
 }
 
 {
-	"classname" "misc_hangar"
+	"classname" "func_hangar"
 	"origin" "-7176.5 3423.5 524"
 	"angle" "0"
 	"model" "models/mapobjects/buildings/hangar/hangar-medium.obj"
@@ -1305,19 +1305,19 @@ Each minute held scores 5 objective points. Ten minutes completes the objective.
 // Cappy hangars
 
 {
-	"classname" "misc_hangar"
+	"classname" "func_hangar"
 	"origin" "6992.1 1185.5 422"
 	"angle" "180"
 }
 
 {
-	"classname" "misc_hangar"
+	"classname" "func_hangar"
 	"origin" "6992.1 1255.5 422"
 	"angle" "180"
 }
 
 {
-	"classname" "misc_hangar"
+	"classname" "func_hangar"
 	"origin" "6992.1 1325.5 422"
 	"angle" "180"
 	"model" "models/mapobjects/buildings/hangar/hangar-medium.obj"
@@ -1326,7 +1326,7 @@ Each minute held scores 5 objective points. Ten minutes completes the objective.
 }
 
 {
-	"classname" "misc_hangar"
+	"classname" "func_hangar"
 	"origin" "6998.6 1395.5 422"
 	"angle" "180"
 	"model" "models/mapobjects/buildings/hangar/hangar-large.obj"
@@ -1337,7 +1337,7 @@ Each minute held scores 5 objective points. Ten minutes completes the objective.
 // Vert Galant hangars
 
 {
-	"classname" "misc_hangar"
+	"classname" "func_hangar"
 	"origin" "-6998.6 -1579.9 379"
 	"angle" "0"
 	"model" "models/mapobjects/buildings/hangar/hangar-large.obj"
@@ -1346,13 +1346,13 @@ Each minute held scores 5 objective points. Ten minutes completes the objective.
 }
 
 {
-	"classname" "misc_hangar"
+	"classname" "func_hangar"
 	"origin" "-6992.1 -1509.9 379"
 	"angle" "0"
 }
 
 {
-	"classname" "misc_hangar"
+	"classname" "func_hangar"
 	"origin" "-6992.1 -1439.9 379"
 	"angle" "0"
 	"model" "models/mapobjects/buildings/hangar/hangar-medium.obj"
@@ -1361,7 +1361,7 @@ Each minute held scores 5 objective points. Ten minutes completes the objective.
 }
 
 {
-	"classname" "misc_hangar"
+	"classname" "func_hangar"
 	"origin" "-6992.1 -1369.9 379"
 	"angle" "0"
 }
@@ -1369,13 +1369,13 @@ Each minute held scores 5 objective points. Ten minutes completes the objective.
 // Peronne hangars
 
 {
-	"classname" "misc_hangar"
+	"classname" "func_hangar"
 	"origin" "4964.1 -3423.5 363"
 	"angle" "180"
 }
 
 {
-	"classname" "misc_hangar"
+	"classname" "func_hangar"
 	"origin" "4964.1 -3353.5 363"
 	"angle" "180"
 	"model" "models/mapobjects/buildings/hangar/hangar-medium.obj"
@@ -1384,13 +1384,13 @@ Each minute held scores 5 objective points. Ten minutes completes the objective.
 }
 
 {
-	"classname" "misc_hangar"
+	"classname" "func_hangar"
 	"origin" "4964.1 -3283.5 363"
 	"angle" "180"
 }
 
 {
-	"classname" "misc_hangar"
+	"classname" "func_hangar"
 	"origin" "4964.1 -3213.5 363"
 	"angle" "180"
 	"model" "models/mapobjects/buildings/hangar/hangar-medium.obj"
@@ -1519,28 +1519,28 @@ Each minute held scores 5 objective points. Ten minutes completes the objective.
 
 // Bertangles
 {
-	"classname" "misc_aircraft_team1"
+	"classname" "func_aircraft_team1"
 	"origin" "-7136.21 3213.5 524.14"
 	"angle" "356.54"
 	"aircraft" "sopwith-camel"
 }
 
 {
-	"classname" "misc_aircraft_team1"
+	"classname" "func_aircraft_team1"
 	"origin" "-7136.36 3283.5 524.14"
 	"angle" "353.38"
 	"aircraft" "spad-s13"
 }
 
 {
-	"classname" "misc_aircraft_team1"
+	"classname" "func_aircraft_team1"
 	"origin" "-7136.45 3353.5 524.14"
 	"angle" "346.31"
 	"aircraft" "spad-s7"
 }
 
 {
-	"classname" "misc_aircraft_team1"
+	"classname" "func_aircraft_team1"
 	"origin" "-7136.28 3423.5 524.14"
 	"angle" "348.2"
 	"aircraft" "sopwith-triplane"
@@ -1548,28 +1548,28 @@ Each minute held scores 5 objective points. Ten minutes completes the objective.
 
 // Cappy
 {
-	"classname" "misc_aircraft_team2"
+	"classname" "func_aircraft_team2"
 	"origin" "6960.05 1395.5 421.94"
 	"angle" "188.47"
 	"aircraft" "staaken-r6"
 }
 
 {
-	"classname" "misc_aircraft_team2"
+	"classname" "func_aircraft_team2"
 	"origin" "6952.49 1325.5 421.94"
 	"angle" "192.26"
 	"aircraft" "albatros-d3"
 }
 
 {
-	"classname" "misc_aircraft_team2"
+	"classname" "func_aircraft_team2"
 	"origin" "6952.5 1255.5 421.94"
 	"angle" "181.71"
 	"aircraft" "pfalz-d3"
 }
 
 {
-	"classname" "misc_aircraft_team2"
+	"classname" "func_aircraft_team2"
 	"origin" "6951.95 1185.5 421.94"
 	"angle" "167.09"
 	"aircraft" "fokker-dr1"
@@ -1577,28 +1577,28 @@ Each minute held scores 5 objective points. Ten minutes completes the objective.
 
 // Vert Galant
 {
-	"classname" "misc_aircraft_team1"
+	"classname" "func_aircraft_team1"
 	"origin" "-6951.81 -1579.9 379"
 	"angle" "3.91"
 	"aircraft" "sopwith-camel"
 }
 
 {
-	"classname" "misc_aircraft_team1"
+	"classname" "func_aircraft_team1"
 	"origin" "-6952.1 -1509.9 379"
 	"angle" "349.96"
 	"aircraft" "raf-se5a"
 }
 
 {
-	"classname" "misc_aircraft_team1"
+	"classname" "func_aircraft_team1"
 	"origin" "-6951.81 -1439.9 379"
 	"angle" "350.87"
 	"aircraft" "sopwith-camel"
 }
 
 {
-	"classname" "misc_aircraft_team1"
+	"classname" "func_aircraft_team1"
 	"origin" "-6951.96 -1369.9 379"
 	"angle" "355.11"
 	"aircraft" "spad-s13"
@@ -1606,28 +1606,28 @@ Each minute held scores 5 objective points. Ten minutes completes the objective.
 
 // Peronne
 {
-	"classname" "misc_aircraft_team2"
+	"classname" "func_aircraft_team2"
 	"origin" "4924.49 -3213.5 363"
 	"angle" "182.7"
 	"aircraft" "albatros-d3"
 }
 
 {
-	"classname" "misc_aircraft_team2"
+	"classname" "func_aircraft_team2"
 	"origin" "4924.5 -3283.5 363"
 	"angle" "178.07"
 	"aircraft" "pfalz-d3"
 }
 
 {
-	"classname" "misc_aircraft_team2"
+	"classname" "func_aircraft_team2"
 	"origin" "4923.95 -3353.5 363"
 	"angle" "169.3"
 	"aircraft" "fokker-dr1"
 }
 
 {
-	"classname" "misc_aircraft_team2"
+	"classname" "func_aircraft_team2"
 	"origin" "4924.6 -3423.5 363"
 	"angle" "190.35"
 	"aircraft" "albatros-d5"

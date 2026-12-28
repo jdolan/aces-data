@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Parks aircraft at each field of each scenario: a misc_aircraft in front of each of its hangars, of an aircraft that
+Parks aircraft at each field of each scenario: a func_aircraft in front of each of its hangars, of an aircraft that
 the field keeps, so that a field is easier to spot from afar, and its bombs have something to find.
 
 A scenario's field is a func_aerodrome with a box, `mins` and `maxs`, and an `aircraft` list; an air start, which has
@@ -136,7 +136,7 @@ def fields_of(blocks):
         back = sum(frame(origin, heading, vec(s['origin']))[0] for s in spawns) / len(spawns)
         hangars = []
         for _, h in entities:
-            if h.get('classname') == 'misc_hangar':
+            if h.get('classname') == 'func_hangar':
                 ahead, left = frame(origin, heading, vec(h['origin']))
                 if back - 120 < ahead < back and abs(left) < 150:
                     hangars.append(h)
@@ -150,7 +150,7 @@ def size_of(hangar):
 
 
 def park(scenario, field, table):
-    """The misc_aircraft blocks that stand at the field."""
+    """The func_aircraft blocks that stand at the field."""
     d, origin, spawns, hangars = field
     kept = [a for a in d['aircraft'].split() if a in table and not table[a]['airship']]
     if not kept:
@@ -191,7 +191,7 @@ def park(scenario, field, table):
         x, y = world(origin, heading, ahead, slot['left'])
         turn = ((hash_of(scenario, d.get('name', ''), str(i)) % 2001) / 1000.0 - 1.0) * TURN
 
-        out.append('{\n\t"classname" "misc_aircraft%s"\n\t"origin" "%s %s %s"\n\t"angle" "%s"\n\t"aircraft" "%s"\n}\n' % (
+        out.append('{\n\t"classname" "func_aircraft%s"\n\t"origin" "%s %s %s"\n\t"angle" "%s"\n\t"aircraft" "%s"\n}\n' % (
             team, number(x), number(y), number(origin[2]), number((heading + turn) % 360.0), name))
     return out
 
@@ -225,7 +225,7 @@ def place(path, table):
         text = text.rstrip('\n') + '\n\n' + BEGIN + '\n\n' + '\n'.join(sections) + '\n' + END + '\n'
     with open(path, 'w', encoding='utf-8', newline='') as f:
         f.write(text)
-    return sum(s.count('misc_aircraft') for s in sections)
+    return sum(s.count('func_aircraft') for s in sections)
 
 
 def main():

@@ -68,13 +68,13 @@
 }
 
 {
-	"classname" "misc_hangar"
+	"classname" "func_hangar"
 	"origin" "1471.74 -8396.7 243"
 	"angle" "90"
 }
 
 {
-	"classname" "misc_hangar"
+	"classname" "func_hangar"
 	"origin" "1402.6 -8407.65 243"
 	"angle" "90"
 	"model" "models/mapobjects/buildings/hangar/hangar-medium.obj"
@@ -83,19 +83,19 @@
 }
 
 {
-	"classname" "misc_hangar"
+	"classname" "func_hangar"
 	"origin" "1333.47 -8418.6 243"
 	"angle" "90"
 }
 
 {
-	"classname" "misc_hangar"
+	"classname" "func_hangar"
 	"origin" "1264.33 -8429.55 243"
 	"angle" "90"
 }
 
 {
-	"classname" "misc_windsock"
+	"classname" "func_windsock"
 	"origin" "1136.86 -8232.06 243"
 	"angle" "99"
 }
@@ -166,7 +166,7 @@
 }
 
 {
-	"classname" "misc_hangar"
+	"classname" "func_hangar"
 	"origin" "-8057 5835.25 217"
 	"angle" "0"
 	"model" "models/mapobjects/buildings/hangar/hangar-medium.obj"
@@ -175,19 +175,19 @@
 }
 
 {
-	"classname" "misc_hangar"
+	"classname" "func_hangar"
 	"origin" "-8033.06 5901.03 217"
 	"angle" "0"
 }
 
 {
-	"classname" "misc_hangar"
+	"classname" "func_hangar"
 	"origin" "-8009.12 5966.81 217"
 	"angle" "0"
 }
 
 {
-	"classname" "misc_hangar"
+	"classname" "func_hangar"
 	"origin" "-7985.18 6032.58 217"
 	"angle" "0"
 	"model" "models/mapobjects/buildings/hangar/hangar-medium.obj"
@@ -196,7 +196,7 @@
 }
 
 {
-	"classname" "misc_windsock"
+	"classname" "func_windsock"
 	"origin" "-7750.65 6048.32 217"
 	"angle" "340"
 }
@@ -267,19 +267,19 @@
 }
 
 {
-	"classname" "misc_hangar"
+	"classname" "func_hangar"
 	"origin" "8619.5 -6960.25 229"
 	"angle" "180"
 }
 
 {
-	"classname" "misc_hangar"
+	"classname" "func_hangar"
 	"origin" "8595.56 -7026.03 229"
 	"angle" "180"
 }
 
 {
-	"classname" "misc_hangar"
+	"classname" "func_hangar"
 	"origin" "8571.62 -7091.81 229"
 	"angle" "180"
 	"model" "models/mapobjects/buildings/hangar/hangar-medium.obj"
@@ -288,13 +288,13 @@
 }
 
 {
-	"classname" "misc_hangar"
+	"classname" "func_hangar"
 	"origin" "8547.68 -7157.58 229"
 	"angle" "180"
 }
 
 {
-	"classname" "misc_windsock"
+	"classname" "func_windsock"
 	"origin" "8313.15 -7173.32 229"
 	"angle" "160"
 }
@@ -365,7 +365,7 @@
 }
 
 {
-	"classname" "misc_hangar"
+	"classname" "func_hangar"
 	"origin" "-8380.18 -7532.58 224"
 	"angle" "0"
 	"model" "models/mapobjects/buildings/hangar/hangar-large.obj"
@@ -374,13 +374,13 @@
 }
 
 {
-	"classname" "misc_hangar"
+	"classname" "func_hangar"
 	"origin" "-8384.12 -7466.81 224"
 	"angle" "0"
 }
 
 {
-	"classname" "misc_hangar"
+	"classname" "func_hangar"
 	"origin" "-8408.06 -7401.03 224"
 	"angle" "0"
 	"model" "models/mapobjects/buildings/hangar/hangar-medium.obj"
@@ -389,13 +389,13 @@
 }
 
 {
-	"classname" "misc_hangar"
+	"classname" "func_hangar"
 	"origin" "-8432 -7335.25 224"
 	"angle" "0"
 }
 
 {
-	"classname" "misc_windsock"
+	"classname" "func_windsock"
 	"origin" "-8262.46 -7172.44 224"
 	"angle" "20"
 }
@@ -466,7 +466,7 @@
 }
 
 {
-	"classname" "misc_hangar"
+	"classname" "func_hangar"
 	"origin" "7985.18 -3904.92 229"
 	"angle" "180"
 	"model" "models/mapobjects/buildings/hangar/hangar-medium.obj"
@@ -475,13 +475,13 @@
 }
 
 {
-	"classname" "misc_hangar"
+	"classname" "func_hangar"
 	"origin" "8009.12 -3970.69 229"
 	"angle" "180"
 }
 
 {
-	"classname" "misc_hangar"
+	"classname" "func_hangar"
 	"origin" "8033.06 -4036.47 229"
 	"angle" "180"
 	"model" "models/mapobjects/buildings/hangar/hangar-medium.obj"
@@ -490,13 +490,13 @@
 }
 
 {
-	"classname" "misc_hangar"
+	"classname" "func_hangar"
 	"origin" "8057 -4102.25 229"
 	"angle" "180"
 }
 
 {
-	"classname" "misc_windsock"
+	"classname" "func_windsock"
 	"origin" "7887.46 -4265.06 229"
 	"angle" "200"
 }
@@ -567,13 +567,13 @@
 }
 
 {
-	"classname" "misc_hangar"
+	"classname" "func_hangar"
 	"origin" "-3381.49 6410.33 283"
 	"angle" "180"
 }
 
 {
-	"classname" "misc_hangar"
+	"classname" "func_hangar"
 	"origin" "-3394.84 6341.62 283"
 	"angle" "180"
 	"model" "models/mapobjects/buildings/hangar/hangar-medium.obj"
@@ -582,7 +582,7 @@
 }
 
 {
-	"classname" "misc_hangar"
+	"classname" "func_hangar"
 	"origin" "-3408.2 6272.91 283"
 	"angle" "180"
 	"model" "models/mapobjects/buildings/hangar/hangar-medium.obj"
@@ -591,13 +591,13 @@
 }
 
 {
-	"classname" "misc_hangar"
+	"classname" "func_hangar"
 	"origin" "-3421.56 6204.19 283"
 	"angle" "180"
 }
 
 {
-	"classname" "misc_windsock"
+	"classname" "func_windsock"
 	"origin" "-3650.73 6151.96 283"
 	"angle" "169"
 }
@@ -668,25 +668,25 @@
 }
 
 {
-	"classname" "misc_hangar"
+	"classname" "func_hangar"
 	"origin" "4797.68 -529.92 233"
 	"angle" "180"
 }
 
 {
-	"classname" "misc_hangar"
+	"classname" "func_hangar"
 	"origin" "4821.62 -595.69 233"
 	"angle" "180"
 }
 
 {
-	"classname" "misc_hangar"
+	"classname" "func_hangar"
 	"origin" "4845.56 -661.47 233"
 	"angle" "180"
 }
 
 {
-	"classname" "misc_hangar"
+	"classname" "func_hangar"
 	"origin" "4869.5 -727.25 233"
 	"angle" "180"
 	"model" "models/mapobjects/buildings/hangar/hangar-medium.obj"
@@ -695,7 +695,7 @@
 }
 
 {
-	"classname" "misc_windsock"
+	"classname" "func_windsock"
 	"origin" "4699.96 -890.06 233"
 	"angle" "200"
 }
@@ -766,7 +766,7 @@
 }
 
 {
-	"classname" "misc_hangar"
+	"classname" "func_hangar"
 	"origin" "7442.68 2095.08 229"
 	"angle" "180"
 	"model" "models/mapobjects/buildings/hangar/hangar-large.obj"
@@ -775,7 +775,7 @@
 }
 
 {
-	"classname" "misc_hangar"
+	"classname" "func_hangar"
 	"origin" "7446.62 2029.31 229"
 	"angle" "180"
 	"model" "models/mapobjects/buildings/hangar/hangar-medium.obj"
@@ -784,19 +784,19 @@
 }
 
 {
-	"classname" "misc_hangar"
+	"classname" "func_hangar"
 	"origin" "7470.56 1963.53 229"
 	"angle" "180"
 }
 
 {
-	"classname" "misc_hangar"
+	"classname" "func_hangar"
 	"origin" "7494.5 1897.75 229"
 	"angle" "180"
 }
 
 {
-	"classname" "misc_windsock"
+	"classname" "func_windsock"
 	"origin" "7324.96 1734.94 229"
 	"angle" "200"
 }

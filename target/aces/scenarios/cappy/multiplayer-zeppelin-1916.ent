@@ -99,12 +99,12 @@ Burn one for 10 points; each field they bomb is 3 for them. 20 win."
 	"angles" "0 0 0"
 }
 {
-	"classname" "misc_windsock"
+	"classname" "func_windsock"
 	"origin" "-6950.2 3514.9 524"
 	"angle" "0"
 }
 {
-	"classname" "misc_hangar"
+	"classname" "func_hangar"
 	"origin" "-7176.5 3213.5 524"
 	"angle" "0"
 	"model" "models/mapobjects/buildings/hangar/hangar-medium.obj"
@@ -112,17 +112,17 @@ Burn one for 10 points; each field they bomb is 3 for them. 20 win."
 	"maxs" "14.97 11.36 10.8"
 }
 {
-	"classname" "misc_hangar"
+	"classname" "func_hangar"
 	"origin" "-7176.5 3283.5 524"
 	"angle" "0"
 }
 {
-	"classname" "misc_hangar"
+	"classname" "func_hangar"
 	"origin" "-7176.5 3353.5 524"
 	"angle" "0"
 }
 {
-	"classname" "misc_hangar"
+	"classname" "func_hangar"
 	"origin" "-7176.5 3423.5 524"
 	"angle" "0"
 	"model" "models/mapobjects/buildings/hangar/hangar-medium.obj"
@@ -187,22 +187,22 @@ Burn one for 10 points; each field they bomb is 3 for them. 20 win."
 	"angles" "0 0 0"
 }
 {
-	"classname" "misc_windsock"
+	"classname" "func_windsock"
 	"origin" "-5106.5 7017.9 688"
 	"angle" "0"
 }
 {
-	"classname" "misc_hangar"
+	"classname" "func_hangar"
 	"origin" "-5332.8 6716.5 688"
 	"angle" "0"
 }
 {
-	"classname" "misc_hangar"
+	"classname" "func_hangar"
 	"origin" "-5332.8 6786.5 688"
 	"angle" "0"
 }
 {
-	"classname" "misc_hangar"
+	"classname" "func_hangar"
 	"origin" "-5332.8 6856.5 688"
 	"angle" "0"
 	"model" "models/mapobjects/buildings/hangar/hangar-medium.obj"
@@ -210,7 +210,7 @@ Burn one for 10 points; each field they bomb is 3 for them. 20 win."
 	"maxs" "14.97 11.36 10.8"
 }
 {
-	"classname" "misc_hangar"
+	"classname" "func_hangar"
 	"origin" "-5332.8 6926.5 688"
 	"angle" "0"
 }
@@ -272,17 +272,17 @@ Burn one for 10 points; each field they bomb is 3 for them. 20 win."
 	"angles" "0 0 0"
 }
 {
-	"classname" "misc_windsock"
+	"classname" "func_windsock"
 	"origin" "-6765.8 -3490.9 421"
 	"angle" "0"
 }
 {
-	"classname" "misc_hangar"
+	"classname" "func_hangar"
 	"origin" "-6992.1 -3792.3 421"
 	"angle" "0"
 }
 {
-	"classname" "misc_hangar"
+	"classname" "func_hangar"
 	"origin" "-6992.1 -3722.3 421"
 	"angle" "0"
 	"model" "models/mapobjects/buildings/hangar/hangar-medium.obj"
@@ -290,7 +290,7 @@ Burn one for 10 points; each field they bomb is 3 for them. 20 win."
 	"maxs" "14.97 11.36 10.8"
 }
 {
-	"classname" "misc_hangar"
+	"classname" "func_hangar"
 	"origin" "-6992.1 -3652.3 421"
 	"angle" "0"
 	"model" "models/mapobjects/buildings/hangar/hangar-medium.obj"
@@ -298,7 +298,7 @@ Burn one for 10 points; each field they bomb is 3 for them. 20 win."
 	"maxs" "14.97 11.36 10.8"
 }
 {
-	"classname" "misc_hangar"
+	"classname" "func_hangar"
 	"origin" "-6992.1 -3582.3 421"
 	"angle" "0"
 }
@@ -360,22 +360,22 @@ Burn one for 10 points; each field they bomb is 3 for them. 20 win."
 	"angles" "0 180 0"
 }
 {
-	"classname" "misc_windsock"
+	"classname" "func_windsock"
 	"origin" "6765.8 1094.1 422"
 	"angle" "180"
 }
 {
-	"classname" "misc_hangar"
+	"classname" "func_hangar"
 	"origin" "6992.1 1185.5 422"
 	"angle" "180"
 }
 {
-	"classname" "misc_hangar"
+	"classname" "func_hangar"
 	"origin" "6992.1 1255.5 422"
 	"angle" "180"
 }
 {
-	"classname" "misc_hangar"
+	"classname" "func_hangar"
 	"origin" "6992.1 1325.5 422"
 	"angle" "180"
 	"model" "models/mapobjects/buildings/hangar/hangar-medium.obj"
@@ -383,7 +383,7 @@ Burn one for 10 points; each field they bomb is 3 for them. 20 win."
 	"maxs" "14.97 11.36 10.8"
 }
 {
-	"classname" "misc_hangar"
+	"classname" "func_hangar"
 	"origin" "6998.6 1395.5 422"
 	"angle" "180"
 	"model" "models/mapobjects/buildings/hangar/hangar-large.obj"
@@ -527,82 +527,82 @@ Burn one for 10 points; each field they bomb is 3 for them. 20 win."
 
 // The searchlights that look for them
 {
-	"classname" "misc_searchlight_team1"
+	"classname" "func_searchlight_team1"
 	"origin" "-5423 -2805 1500"
 	"angle" "0"
 }
 {
-	"classname" "misc_searchlight_team1"
+	"classname" "func_searchlight_team1"
 	"origin" "-7519 -2473 1500"
 	"angle" "0"
 }
 {
-	"classname" "misc_searchlight_team1"
+	"classname" "func_searchlight_team1"
 	"origin" "-7851 -4569 1500"
 	"angle" "0"
 }
 {
-	"classname" "misc_searchlight_team1"
+	"classname" "func_searchlight_team1"
 	"origin" "-5423 -4569 1500"
 	"angle" "0"
 }
 {
-	"classname" "misc_searchlight_team1"
+	"classname" "func_searchlight_team1"
 	"origin" "-5688 4141 1500"
 	"angle" "0"
 }
 {
-	"classname" "misc_searchlight_team1"
+	"classname" "func_searchlight_team1"
 	"origin" "-7644 4451 1500"
 	"angle" "0"
 }
 {
-	"classname" "misc_searchlight_team1"
+	"classname" "func_searchlight_team1"
 	"origin" "-7954 2495 1500"
 	"angle" "0"
 }
 {
-	"classname" "misc_searchlight_team1"
+	"classname" "func_searchlight_team1"
 	"origin" "-5688 2495 1500"
 	"angle" "0"
 }
 {
-	"classname" "misc_searchlight_team1"
+	"classname" "func_searchlight_team1"
 	"origin" "-4006 7526 1500"
 	"angle" "0"
 }
 {
-	"classname" "misc_searchlight_team1"
+	"classname" "func_searchlight_team1"
 	"origin" "-5682 7792 1500"
 	"angle" "0"
 }
 {
-	"classname" "misc_searchlight_team1"
+	"classname" "func_searchlight_team1"
 	"origin" "-5948 6116 1500"
 	"angle" "0"
 }
 {
-	"classname" "misc_searchlight_team1"
+	"classname" "func_searchlight_team1"
 	"origin" "-4006 6116 1500"
 	"angle" "0"
 }
 {
-	"classname" "misc_searchlight_team1"
+	"classname" "func_searchlight_team1"
 	"origin" "1100 -1500 1500"
 	"angle" "0"
 }
 {
-	"classname" "misc_searchlight_team1"
+	"classname" "func_searchlight_team1"
 	"origin" "-3100 -2200 1500"
 	"angle" "0"
 }
 {
-	"classname" "misc_searchlight_team1"
+	"classname" "func_searchlight_team1"
 	"origin" "1300 1800 1500"
 	"angle" "0"
 }
 {
-	"classname" "misc_searchlight_team1"
+	"classname" "func_searchlight_team1"
 	"origin" "-2000 5000 1500"
 	"angle" "0"
 }
@@ -1133,28 +1133,28 @@ Burn one for 10 points; each field they bomb is 3 for them. 20 win."
 
 // Bertangles
 {
-	"classname" "misc_aircraft_team1"
+	"classname" "func_aircraft_team1"
 	"origin" "-7137.75 3213.5 524"
 	"angle" "352.8"
 	"aircraft" "raf-be12"
 }
 
 {
-	"classname" "misc_aircraft_team1"
+	"classname" "func_aircraft_team1"
 	"origin" "-7136.55 3283.5 524"
 	"angle" "2.55"
 	"aircraft" "nieuport-17"
 }
 
 {
-	"classname" "misc_aircraft_team1"
+	"classname" "func_aircraft_team1"
 	"origin" "-7136.54 3353.5 524"
 	"angle" "348.93"
 	"aircraft" "bristol-scout"
 }
 
 {
-	"classname" "misc_aircraft_team1"
+	"classname" "func_aircraft_team1"
 	"origin" "-7137.16 3423.5 524"
 	"angle" "12.26"
 	"aircraft" "sopwith-strutter"
@@ -1162,28 +1162,28 @@ Burn one for 10 points; each field they bomb is 3 for them. 20 win."
 
 // Allonville
 {
-	"classname" "misc_aircraft_team1"
+	"classname" "func_aircraft_team1"
 	"origin" "-5294.05 6716.5 688"
 	"angle" "348.45"
 	"aircraft" "raf-be12"
 }
 
 {
-	"classname" "misc_aircraft_team1"
+	"classname" "func_aircraft_team1"
 	"origin" "-5293.57 6786.5 688"
 	"angle" "13.26"
 	"aircraft" "airco-dh2"
 }
 
 {
-	"classname" "misc_aircraft_team1"
+	"classname" "func_aircraft_team1"
 	"origin" "-5292.84 6856.5 688"
 	"angle" "0.63"
 	"aircraft" "bristol-scout"
 }
 
 {
-	"classname" "misc_aircraft_team1"
+	"classname" "func_aircraft_team1"
 	"origin" "-5292.65 6926.5 688"
 	"angle" "347.86"
 	"aircraft" "sopwith-pup"
@@ -1191,28 +1191,28 @@ Burn one for 10 points; each field they bomb is 3 for them. 20 win."
 
 // Villers-Bretonneux
 {
-	"classname" "misc_aircraft_team1"
+	"classname" "func_aircraft_team1"
 	"origin" "-6952.15 -3792.3 421"
 	"angle" "11.07"
 	"aircraft" "nieuport-17"
 }
 
 {
-	"classname" "misc_aircraft_team1"
+	"classname" "func_aircraft_team1"
 	"origin" "-6953.35 -3722.3 421"
 	"angle" "355.11"
 	"aircraft" "raf-be12"
 }
 
 {
-	"classname" "misc_aircraft_team1"
+	"classname" "func_aircraft_team1"
 	"origin" "-6952.88 -3652.3 421"
 	"angle" "349.02"
 	"aircraft" "airco-dh2"
 }
 
 {
-	"classname" "misc_aircraft_team1"
+	"classname" "func_aircraft_team1"
 	"origin" "-6952.15 -3582.3 421"
 	"angle" "3.78"
 	"aircraft" "nieuport-17"
@@ -1220,28 +1220,28 @@ Burn one for 10 points; each field they bomb is 3 for them. 20 win."
 
 // Cappy
 {
-	"classname" "misc_aircraft_team2"
+	"classname" "func_aircraft_team2"
 	"origin" "6952.69 1395.5 422"
 	"angle" "179.9"
 	"aircraft" "fokker-e3"
 }
 
 {
-	"classname" "misc_aircraft_team2"
+	"classname" "func_aircraft_team2"
 	"origin" "6952.6 1325.5 422"
 	"angle" "183.98"
 	"aircraft" "albatros-d1"
 }
 
 {
-	"classname" "misc_aircraft_team2"
+	"classname" "func_aircraft_team2"
 	"origin" "6952.4 1255.5 422"
 	"angle" "188.53"
 	"aircraft" "halberstadt-d3"
 }
 
 {
-	"classname" "misc_aircraft_team2"
+	"classname" "func_aircraft_team2"
 	"origin" "6952.69 1185.5 422"
 	"angle" "167.65"
 	"aircraft" "fokker-e3"

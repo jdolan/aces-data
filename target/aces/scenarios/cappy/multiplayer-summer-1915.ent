@@ -78,7 +78,7 @@ Four completes the objective; 20 objective points ends the match."
 
 
 {
-	"classname" "misc_balloon_team1"
+	"classname" "func_balloon_team1"
 	"origin" "-3400 400 1500"
 	"angle" "180"
 	"height" "700"
@@ -86,7 +86,7 @@ Four completes the objective; 20 objective points ends the match."
 }
 
 {
-	"classname" "misc_balloon_team1"
+	"classname" "func_balloon_team1"
 	"origin" "-2600 2900 1500"
 	"angle" "160"
 	"height" "700"
@@ -94,7 +94,7 @@ Four completes the objective; 20 objective points ends the match."
 }
 
 {
-	"classname" "misc_balloon_team2"
+	"classname" "func_balloon_team2"
 	"origin" "3300 300 1500"
 	"angle" "180"
 	"height" "700"
@@ -102,7 +102,7 @@ Four completes the objective; 20 objective points ends the match."
 }
 
 {
-	"classname" "misc_balloon_team2"
+	"classname" "func_balloon_team2"
 	"origin" "2600 2600 1500"
 	"angle" "200"
 	"height" "700"
@@ -832,7 +832,7 @@ Four completes the objective; 20 objective points ends the match."
 }
 
 {
-	"classname" "misc_windsock"
+	"classname" "func_windsock"
 	"origin" "-5106.5 7017.9 688"
 	"angle" "0"
 }
@@ -904,7 +904,7 @@ Four completes the objective; 20 objective points ends the match."
 }
 
 {
-	"classname" "misc_windsock"
+	"classname" "func_windsock"
 	"origin" "5106.5 3306.5 442"
 	"angle" "180"
 }
@@ -912,19 +912,19 @@ Four completes the objective; 20 objective points ends the match."
 // Allonville hangars
 
 {
-	"classname" "misc_hangar"
+	"classname" "func_hangar"
 	"origin" "-5332.8 6716.5 688"
 	"angle" "0"
 }
 
 {
-	"classname" "misc_hangar"
+	"classname" "func_hangar"
 	"origin" "-5332.8 6786.5 688"
 	"angle" "0"
 }
 
 {
-	"classname" "misc_hangar"
+	"classname" "func_hangar"
 	"origin" "-5332.8 6856.5 688"
 	"angle" "0"
 	"model" "models/mapobjects/buildings/hangar/hangar-medium.obj"
@@ -933,7 +933,7 @@ Four completes the objective; 20 objective points ends the match."
 }
 
 {
-	"classname" "misc_hangar"
+	"classname" "func_hangar"
 	"origin" "-5332.8 6926.5 688"
 	"angle" "0"
 }
@@ -941,19 +941,19 @@ Four completes the objective; 20 objective points ends the match."
 // Bernes hangars
 
 {
-	"classname" "misc_hangar"
+	"classname" "func_hangar"
 	"origin" "5332.8 3397.9 442"
 	"angle" "180"
 }
 
 {
-	"classname" "misc_hangar"
+	"classname" "func_hangar"
 	"origin" "5332.8 3467.9 442"
 	"angle" "180"
 }
 
 {
-	"classname" "misc_hangar"
+	"classname" "func_hangar"
 	"origin" "5332.8 3537.9 442"
 	"angle" "180"
 	"model" "models/mapobjects/buildings/hangar/hangar-medium.obj"
@@ -962,7 +962,7 @@ Four completes the objective; 20 objective points ends the match."
 }
 
 {
-	"classname" "misc_hangar"
+	"classname" "func_hangar"
 	"origin" "5332.8 3607.9 442"
 	"angle" "180"
 }
@@ -1064,28 +1064,28 @@ Four completes the objective; 20 objective points ends the match."
 
 // Allonville
 {
-	"classname" "misc_aircraft_team1"
+	"classname" "func_aircraft_team1"
 	"origin" "-5293.57 6716.5 688"
 	"angle" "3.98"
 	"aircraft" "airco-dh2"
 }
 
 {
-	"classname" "misc_aircraft_team1"
+	"classname" "func_aircraft_team1"
 	"origin" "-5293.06 6786.5 688"
 	"angle" "8.04"
 	"aircraft" "caudron-g3"
 }
 
 {
-	"classname" "misc_aircraft_team1"
+	"classname" "func_aircraft_team1"
 	"origin" "-5292.84 6856.5 688"
 	"angle" "352.66"
 	"aircraft" "bristol-scout"
 }
 
 {
-	"classname" "misc_aircraft_team1"
+	"classname" "func_aircraft_team1"
 	"origin" "-5293.57 6926.5 688"
 	"angle" "13.26"
 	"aircraft" "airco-dh2"
@@ -1093,28 +1093,28 @@ Four completes the objective; 20 objective points ends the match."
 
 // Bernes
 {
-	"classname" "misc_aircraft_team2"
+	"classname" "func_aircraft_team2"
 	"origin" "5293.51 3607.9 442"
 	"angle" "178.71"
 	"aircraft" "albatros-b2"
 }
 
 {
-	"classname" "misc_aircraft_team2"
+	"classname" "func_aircraft_team2"
 	"origin" "5293.39 3537.9 442"
 	"angle" "178.1"
 	"aircraft" "fokker-e3"
 }
 
 {
-	"classname" "misc_aircraft_team2"
+	"classname" "func_aircraft_team2"
 	"origin" "5293.51 3467.9 442"
 	"angle" "182.41"
 	"aircraft" "albatros-b2"
 }
 
 {
-	"classname" "misc_aircraft_team2"
+	"classname" "func_aircraft_team2"
 	"origin" "5293.39 3397.9 442"
 	"angle" "188.02"
 	"aircraft" "fokker-e3"

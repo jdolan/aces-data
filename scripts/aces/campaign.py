@@ -299,10 +299,10 @@ Your observer guards your tail.''',
     + route('flers', [(600, -5200, 1000, SPOT), (400, -4000, 1000), (1800, -5600, 1000)])
     + route('hunt', [(2400, -2600, 2200), (1000, -4200, 2200), (600, -1400, 2200)])
     + route('sweep', [(2600, 1600, 2400), (1200, -600, 2400), (2600, -3000, 2400)])
-    + ent('misc_balloon_team1', origin='-3500 -3200 1500', angle=190, height=800)
-    + ent('misc_balloon_team1', origin='-3500 3300 1500', angle=190, height=800)
-    + ent('misc_balloon_team2', origin='3600 -5200 1500', angle=170, height=800)
-    + ent('misc_balloon_team2', origin='3600 3200 1500', angle=170, height=800),
+    + ent('func_balloon_team1', origin='-3500 -3200 1500', angle=190, height=800)
+    + ent('func_balloon_team1', origin='-3500 3300 1500', angle=190, height=800)
+    + ent('func_balloon_team2', origin='3600 -5200 1500', angle=170, height=800)
+    + ent('func_balloon_team2', origin='3600 3200 1500', angle=170, height=800),
     '// One of the army\'s airships comes home late from a night\'s raid behind the lines, high over the opening of the\n'
     '// battle: the Zeppelin L 30 stands in for it.\n'
     + airship('Air start from Bapaume', (-7600, -600, 2900), (0, -400, 2900), (7600, -200, 2900)),
@@ -417,10 +417,10 @@ far east and it is a long way back.''',
              path('photo'), 360)
     + route('spot', [(800, -4400, 1100, SPOT), (400, -2800, 1100), (2400, -5200, 1200)])
     + route('photo', [(-1200, 600, 3600), (-1000, -2800, 3600), (2600, -800, 3600)])
-    + ent('misc_balloon_team1', origin='-3500 -3200 1500', angle=190, height=800)
-    + ent('misc_balloon_team1', origin='-3500 3300 1500', angle=190, height=800)
-    + ent('misc_balloon_team2', origin='3600 -5200 1500', angle=170, height=800)
-    + ent('misc_balloon_team2', origin='3600 3200 1500', angle=170, height=800),
+    + ent('func_balloon_team1', origin='-3500 -3200 1500', angle=190, height=800)
+    + ent('func_balloon_team1', origin='-3500 3300 1500', angle=190, height=800)
+    + ent('func_balloon_team2', origin='3600 -5200 1500', angle=170, height=800)
+    + ent('func_balloon_team2', origin='3600 3200 1500', angle=170, height=800),
 ], parts=('_world', '_landmarks', '_ambience', '_vegetation'), flak=True)
 
 
@@ -485,10 +485,10 @@ and land.''',
              path('high'), 300)
     + route('look', [(-2400, -5200, 1200, SPOT), (-1400, -6400, 1200), (600, -4800, 1300)])
     + route('high', [(-2400, -3600, 3400), (-4800, -1600, 3400), (-1000, -1000, 3400)])
-    + ent('misc_balloon_team1', origin='-6200 -4200 1000', angle=190, height=700)
-    + ent('misc_balloon_team1', origin='-6200 2000 1000', angle=190, height=700)
-    + ent('misc_balloon_team2', origin='1800 -4200 1000', angle=170, height=700)
-    + ent('misc_balloon_team2', origin='1400 1800 1000', angle=170, height=700),
+    + ent('func_balloon_team1', origin='-6200 -4200 1000', angle=190, height=700)
+    + ent('func_balloon_team1', origin='-6200 2000 1000', angle=190, height=700)
+    + ent('func_balloon_team2', origin='1800 -4200 1000', angle=170, height=700)
+    + ent('func_balloon_team2', origin='1400 1800 1000', angle=170, height=700),
 ], parts=('_world', '_landmarks', '_vegetation'), flak=True)
 
 
@@ -537,8 +537,8 @@ triplane fall, and land.''',
     + flight('the triplane', 'Air start, the triplane', 'fokker-dr1', 1, 'Voss', delay=60, objective='triplane', single_life=1)
     + flight('the Albatros', 'Air start, the Albatros', 'albatros-d5', 1, 'airmen-germany', delay=75)
     + flight('Jasta 10', 'Air start, Jasta 10', 'albatros-d5', 4, ' '.join(['airmen-germany'] * 4), delay=270)
-    + ent('misc_balloon_team1', origin='-6200 -4200 1000', angle=190, height=700)
-    + ent('misc_balloon_team2', origin='3800 2600 1000', angle=170, height=700),
+    + ent('func_balloon_team1', origin='-6200 -4200 1000', angle=190, height=700)
+    + ent('func_balloon_team2', origin='3800 2600 1000', angle=170, height=700),
 ], parts=('_world', '_landmarks', '_vegetation'), flak=True)
 
 
@@ -588,8 +588,8 @@ to Asolo.''',
     + flight('Jasta 1', 'Air start, Jasta 1', 'albatros-d5', 3, ' '.join(['airmen-germany'] * 3), delay=180)
     + flight('the Austrians', 'Air start, the Austrians', 'albatros-d3', 3, ' '.join(['airmen-austria'] * 3),
              delay=300)
-    + ent('misc_balloon_team2', origin='2200 4200 2000', angle=180, height=700, objective='balloon')
-    + ent('misc_balloon_team1', origin='-1800 -3200 2000', angle=0, height=600),
+    + ent('func_balloon_team2', origin='2200 4200 2000', angle=180, height=700, objective='balloon')
+    + ent('func_balloon_team1', origin='-1800 -3200 2000', angle=0, height=600),
 ], parts=('_world', '_landmarks', '_vegetation'), flak=True)
 
 
@@ -633,8 +633,8 @@ back to a field of ours. Any field will do.''',
     '// the Camels of No. 201, which were lower down, and come up late\n'
     + air_start('team1', 'no_201', 'Air start, No. 201', -5200, -3600, 1600, 'sopwith-camel', 30, 3)
     + flight('No. 201', 'Air start, No. 201', 'sopwith-camel', 3, ' '.join(['airmen-britain'] * 3), delay=240)
-    + ent('misc_balloon_team1', origin='-4200 1600 1000', angle=180, height=800)
-    + ent('misc_balloon_team2', origin='4200 0 1000', angle=180, height=800),
+    + ent('func_balloon_team1', origin='-4200 1600 1000', angle=180, height=800)
+    + ent('func_balloon_team2', origin='4200 0 1000', angle=180, height=800),
 ], parts=('_world', '_landmarks', '_ambience', '_vegetation'), flak=True)
 
 
@@ -670,7 +670,7 @@ of the three who fly with you.''',
     '// B Flight, which comes out to meet you\n'
     + air_start('team1', 'b_flight', 'Air start, B Flight', -3600, 2400, 2400, 'raf-se5a', 340, 4)
     + flight('B Flight', 'Air start, B Flight', 'raf-se5a', 4, ' '.join(['airmen-britain'] * 4))
-    + ent('misc_balloon_team1', origin='-4200 1600 1000', angle=180, height=700),
+    + ent('func_balloon_team1', origin='-4200 1600 1000', angle=180, height=700),
 ], parts=('_world', '_landmarks', '_ambience', '_vegetation'), flak=True)
 
 
@@ -755,8 +755,8 @@ low: they have brought machine guns too.''',
     + flight('the two-seaters', 'Air start, the two-seaters', 'rumpler-c4', 3, ' '.join(['airmen-germany'] * 3),
              path('infantry'))
     + route('infantry', [(-800, -2600, 800, SPOT), (1400, -4200, 900), (600, -800, 900)])
-    + ent('misc_balloon_team1', origin='-4400 3300 1500', angle=190, height=800)
-    + ent('misc_balloon_team2', origin='3600 -5200 1500', angle=170, height=800),
+    + ent('func_balloon_team1', origin='-4400 3300 1500', angle=190, height=800)
+    + ent('func_balloon_team2', origin='3600 -5200 1500', angle=170, height=800),
 ], parts=('_world', '_landmarks', '_ambience', '_vegetation'), flak=True)
 
 

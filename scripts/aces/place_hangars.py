@@ -11,7 +11,7 @@ deeper than the others, so it is set back off the line of the field's spawns, by
 as clear as the smaller hangars did, or 10 m. It takes the first end of the row, but at Colmar the last:
 a ditch between two fields runs under the first.
 
-A size is its hangar's `model` and its box, `mins` and `maxs`; S is misc_hangar's own, and takes no key.
+A size is its hangar's `model` and its box, `mins` and `maxs`; S is func_hangar's own, and takes no key.
 The files are rewritten in place, only these keys and a large hangar's `origin`, and a file whose hangars
 are sized already is left as it is.
 
@@ -74,7 +74,7 @@ def size_hangars(path, fields, plan):
     rows = {}
     for m in BLOCK.finditer(text):
         d = keys(m[0])
-        if d.get('classname') != 'misc_hangar':
+        if d.get('classname') != 'func_hangar':
             continue
         origin = [float(v) for v in d['origin'].split()]
         field = min(fields, key=lambda t: math.dist(origin[:2], fields[t]))

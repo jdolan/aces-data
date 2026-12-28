@@ -848,13 +848,13 @@ Bring the two-seater home, and yourself."
 }
 
 {
-	"classname" "misc_hangar"
+	"classname" "func_hangar"
 	"origin" "-6742.84 1270.74 18"
 	"angle" "0"
 }
 
 {
-	"classname" "misc_hangar"
+	"classname" "func_hangar"
 	"origin" "-6730.68 1339.68 18"
 	"angle" "0"
 	"model" "models/mapobjects/buildings/hangar/hangar-medium.obj"
@@ -863,19 +863,19 @@ Bring the two-seater home, and yourself."
 }
 
 {
-	"classname" "misc_hangar"
+	"classname" "func_hangar"
 	"origin" "-6718.53 1408.61 18"
 	"angle" "0"
 }
 
 {
-	"classname" "misc_hangar"
+	"classname" "func_hangar"
 	"origin" "-6706.37 1477.55 18"
 	"angle" "0"
 }
 
 {
-	"classname" "misc_windsock"
+	"classname" "func_windsock"
 	"origin" "-6478.14 1533.77 18"
 	"angle" "350"
 }
@@ -946,7 +946,7 @@ Bring the two-seater home, and yourself."
 }
 
 {
-	"classname" "misc_hangar"
+	"classname" "func_hangar"
 	"origin" "-3878.23 -3005.8 23"
 	"angle" "0"
 	"model" "models/mapobjects/buildings/hangar/hangar-medium.obj"
@@ -955,19 +955,19 @@ Bring the two-seater home, and yourself."
 }
 
 {
-	"classname" "misc_hangar"
+	"classname" "func_hangar"
 	"origin" "-3896.35 -2938.19 23"
 	"angle" "0"
 }
 
 {
-	"classname" "misc_hangar"
+	"classname" "func_hangar"
 	"origin" "-3914.46 -2870.57 23"
 	"angle" "0"
 }
 
 {
-	"classname" "misc_hangar"
+	"classname" "func_hangar"
 	"origin" "-3932.58 -2802.96 23"
 	"angle" "0"
 	"model" "models/mapobjects/buildings/hangar/hangar-medium.obj"
@@ -976,7 +976,7 @@ Bring the two-seater home, and yourself."
 }
 
 {
-	"classname" "misc_windsock"
+	"classname" "func_windsock"
 	"origin" "-3749.49 -2655.55 23"
 	"angle" "15"
 }
@@ -1048,7 +1048,7 @@ Bring the two-seater home, and yourself."
 }
 
 {
-	"classname" "misc_hangar"
+	"classname" "func_hangar"
 	"origin" "-6352.43 -2215.88 24"
 	"angle" "0"
 	"model" "models/mapobjects/buildings/hangar/hangar-large.obj"
@@ -1057,13 +1057,13 @@ Bring the two-seater home, and yourself."
 }
 
 {
-	"classname" "misc_hangar"
+	"classname" "func_hangar"
 	"origin" "-6346.67 -2146.57 24"
 	"angle" "0"
 }
 
 {
-	"classname" "misc_hangar"
+	"classname" "func_hangar"
 	"origin" "-6356.42 -2077.25 24"
 	"angle" "0"
 	"model" "models/mapobjects/buildings/hangar/hangar-medium.obj"
@@ -1072,13 +1072,13 @@ Bring the two-seater home, and yourself."
 }
 
 {
-	"classname" "misc_hangar"
+	"classname" "func_hangar"
 	"origin" "-6366.16 -2007.93 24"
 	"angle" "0"
 }
 
 {
-	"classname" "misc_windsock"
+	"classname" "func_windsock"
 	"origin" "-6166.47 -1883.93 24"
 	"angle" "8"
 }
@@ -1149,19 +1149,19 @@ Bring the two-seater home, and yourself."
 }
 
 {
-	"classname" "misc_hangar"
+	"classname" "func_hangar"
 	"origin" "-7815.73 -4130.8 24"
 	"angle" "0"
 }
 
 {
-	"classname" "misc_hangar"
+	"classname" "func_hangar"
 	"origin" "-7833.85 -4063.19 24"
 	"angle" "0"
 }
 
 {
-	"classname" "misc_hangar"
+	"classname" "func_hangar"
 	"origin" "-7851.96 -3995.57 24"
 	"angle" "0"
 	"model" "models/mapobjects/buildings/hangar/hangar-medium.obj"
@@ -1170,13 +1170,13 @@ Bring the two-seater home, and yourself."
 }
 
 {
-	"classname" "misc_hangar"
+	"classname" "func_hangar"
 	"origin" "-7870.08 -3927.96 24"
 	"angle" "0"
 }
 
 {
-	"classname" "misc_windsock"
+	"classname" "func_windsock"
 	"origin" "-7686.99 -3780.55 24"
 	"angle" "15"
 }
@@ -1247,7 +1247,7 @@ Bring the two-seater home, and yourself."
 }
 
 {
-	"classname" "misc_hangar"
+	"classname" "func_hangar"
 	"origin" "-1317.42 -6552.96 56"
 	"angle" "180"
 	"model" "models/mapobjects/buildings/hangar/hangar-medium.obj"
@@ -1256,13 +1256,13 @@ Bring the two-seater home, and yourself."
 }
 
 {
-	"classname" "misc_hangar"
+	"classname" "func_hangar"
 	"origin" "-1335.54 -6620.57 56"
 	"angle" "180"
 }
 
 {
-	"classname" "misc_hangar"
+	"classname" "func_hangar"
 	"origin" "-1353.65 -6688.19 56"
 	"angle" "180"
 	"model" "models/mapobjects/buildings/hangar/hangar-medium.obj"
@@ -1271,13 +1271,13 @@ Bring the two-seater home, and yourself."
 }
 
 {
-	"classname" "misc_hangar"
+	"classname" "func_hangar"
 	"origin" "-1371.77 -6755.8 56"
 	"angle" "180"
 }
 
 {
-	"classname" "misc_windsock"
+	"classname" "func_windsock"
 	"origin" "-1604.03 -6791.92 56"
 	"angle" "165"
 }
@@ -1348,13 +1348,13 @@ Bring the two-seater home, and yourself."
 }
 
 {
-	"classname" "misc_hangar"
+	"classname" "func_hangar"
 	"origin" "-4168.63 4477.55 19"
 	"angle" "180"
 }
 
 {
-	"classname" "misc_hangar"
+	"classname" "func_hangar"
 	"origin" "-4156.47 4408.61 19"
 	"angle" "180"
 	"model" "models/mapobjects/buildings/hangar/hangar-medium.obj"
@@ -1363,7 +1363,7 @@ Bring the two-seater home, and yourself."
 }
 
 {
-	"classname" "misc_hangar"
+	"classname" "func_hangar"
 	"origin" "-4144.32 4339.68 19"
 	"angle" "180"
 	"model" "models/mapobjects/buildings/hangar/hangar-medium.obj"
@@ -1372,13 +1372,13 @@ Bring the two-seater home, and yourself."
 }
 
 {
-	"classname" "misc_hangar"
+	"classname" "func_hangar"
 	"origin" "-4132.16 4270.74 19"
 	"angle" "180"
 }
 
 {
-	"classname" "misc_windsock"
+	"classname" "func_windsock"
 	"origin" "-4327.4 4139.85 19"
 	"angle" "190"
 }
@@ -1449,25 +1449,25 @@ Bring the two-seater home, and yourself."
 }
 
 {
-	"classname" "misc_hangar"
+	"classname" "func_hangar"
 	"origin" "3932.58 -6740.46 21"
 	"angle" "180"
 }
 
 {
-	"classname" "misc_hangar"
+	"classname" "func_hangar"
 	"origin" "3914.46 -6808.07 21"
 	"angle" "180"
 }
 
 {
-	"classname" "misc_hangar"
+	"classname" "func_hangar"
 	"origin" "3896.35 -6875.69 21"
 	"angle" "180"
 }
 
 {
-	"classname" "misc_hangar"
+	"classname" "func_hangar"
 	"origin" "3878.23 -6943.3 21"
 	"angle" "180"
 	"model" "models/mapobjects/buildings/hangar/hangar-medium.obj"
@@ -1476,7 +1476,7 @@ Bring the two-seater home, and yourself."
 }
 
 {
-	"classname" "misc_windsock"
+	"classname" "func_windsock"
 	"origin" "3645.97 -6979.42 21"
 	"angle" "165"
 }
@@ -1547,7 +1547,7 @@ Bring the two-seater home, and yourself."
 }
 
 {
-	"classname" "misc_hangar"
+	"classname" "func_hangar"
 	"origin" "2396.23 6380.8 25"
 	"angle" "180"
 	"model" "models/mapobjects/buildings/hangar/hangar-large.obj"
@@ -1556,7 +1556,7 @@ Bring the two-seater home, and yourself."
 }
 
 {
-	"classname" "misc_hangar"
+	"classname" "func_hangar"
 	"origin" "2396.35 6313.19 25"
 	"angle" "180"
 	"model" "models/mapobjects/buildings/hangar/hangar-medium.obj"
@@ -1565,19 +1565,19 @@ Bring the two-seater home, and yourself."
 }
 
 {
-	"classname" "misc_hangar"
+	"classname" "func_hangar"
 	"origin" "2414.46 6245.57 25"
 	"angle" "180"
 }
 
 {
-	"classname" "misc_hangar"
+	"classname" "func_hangar"
 	"origin" "2432.58 6177.96 25"
 	"angle" "180"
 }
 
 {
-	"classname" "misc_windsock"
+	"classname" "func_windsock"
 	"origin" "2249.49 6030.55 25"
 	"angle" "195"
 }
@@ -1796,28 +1796,28 @@ Bring the two-seater home, and yourself."
 
 // Vlamertinge
 {
-	"classname" "misc_aircraft_team1"
+	"classname" "func_aircraft_team1"
 	"origin" "-6297.66 -2208.18 23.56"
 	"angle" "14.47"
 	"aircraft" "bristol-scout"
 }
 
 {
-	"classname" "misc_aircraft_team1"
+	"classname" "func_aircraft_team1"
 	"origin" "-6307.1 -2141.01 23.56"
 	"angle" "357.72"
 	"aircraft" "bristol-scout"
 }
 
 {
-	"classname" "misc_aircraft_team1"
+	"classname" "func_aircraft_team1"
 	"origin" "-6316.84 -2071.69 23.56"
 	"angle" "9.51"
 	"aircraft" "bristol-scout"
 }
 
 {
-	"classname" "misc_aircraft_team1"
+	"classname" "func_aircraft_team1"
 	"origin" "-6326.59 -2002.37 23.56"
 	"angle" "15.73"
 	"aircraft" "bristol-scout"
