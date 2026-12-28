@@ -65,9 +65,13 @@ clean with their gunners in, "the hull's chine shows sky, and the twin rear guns
   It is the source's, or the first conversion's: d726a9a0 has the same gaps.
 - `acweld.py staaken-r6` (its `WELDS`: weld and onto 2 mm) welds them: 1,784 vertexes welded, 10 drawn onto an
   edge, and the three sheets are one piece of 29,680 faces. No vertex moved 2 mm; the triangles are the same.
-- `least=5000` keeps the weld to those sheets. Without it (tried on a copy) 600 corners of the crosses moved too:
-  they are forty small pieces that stand proud of their white, and welding draws them together. The wells'
-  linings and bulkheads are left as well.
+- The hull's last 3.7 m is in tail.obj, in three sheets as well: 436 vertexes welded there, one piece of 6,624
+  faces. The first weld (f3659cad) left it, and the Orchestrator's cameras looked at the nose and the belly: a
+  look from 6 cm at every crack in the fleet's meshes found the sky along it (8 of 18 places; none after).
+- `least=3.0` keeps the weld to those sheets: a piece of the skin under 3 m long is left. Without it (tried on a
+  copy) 600 corners of the crosses moved too: they are forty small pieces that stand proud of their white, and
+  welding draws them together. The wells' linings and bulkheads are left as well. `least` was a count of faces
+  at first (5000), which left the tail's sheets (1,474 faces) with the crosses' fields (1,792).
 - Proved offline, not in the game: the seams looked at straight on from 6 cm, at 80 places along them, against
   a yellow sky: sky at 39 before, at none after. Of the skin's open edges, 164 m lay within 4 mm of another
   before, and 8.6 m after, all at the rings' openings and the cabin's windows, where stations.py and cabin.py

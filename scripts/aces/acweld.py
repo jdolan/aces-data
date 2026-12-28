@@ -29,8 +29,8 @@ import acmaterials as am
 #   materials  the skin's materials, by the last part of their names
 #   weld, onto how far apart two vertices of open edges are welded, and how near another's open edge a vertex is
 #              drawn onto it, in metres
-#   least      the fewest faces in a piece of the skin that is welded, if given: a smaller piece, as a marking that
-#              stands proud of the skin, is left as it is
+#   least      the least length of a piece of the skin that is welded, in metres, if given: a shorter piece, as a
+#              marking that stands proud of the skin, is left as it is
 #   blank      {material: (uv above, uv below)}: the texel that a face left at (0, 0) takes, of the dope above and
 #              of the linen below
 #   margin     {material: discs}: the sheets whose white margin, which tiled and edge coordinates sample, takes paint
@@ -40,9 +40,10 @@ import acmaterials as am
 #   fold       how narrow a face is that is shaded as the surface about it where it folds, in metres
 WELDS = {
     # mgg8's hull is three sheets, a middle and two flanks, whose edges lie 0.1 to 2 mm apart along its four corners
-    # and up its nose: lines of sky from below, in the game (the Orchestrator, 28 December). Its crosses, proud of
-    # their white, and its gunners' wells are smaller pieces, and are left.
-    'staaken-r6': dict(materials=('fuselage',), weld=0.002, onto=0.002, least=5000,
+    # and up its nose: lines of sky from below, in the game (the Orchestrator, 28 December). The airframe holds 18 m
+    # of them and the tail the last 3.7 m. Its crosses, proud of their white, and its gunners' wells are shorter
+    # pieces, and are left.
+    'staaken-r6': dict(materials=('fuselage',), weld=0.002, onto=0.002, least=3.0,
                        blank={}, margin={}, under={}, smooth=()),
 }
 
@@ -78,7 +79,7 @@ def weld(path, cfg):
                     edges.add(e)
                     if material in cfg['materials']:
                         lips.add(e)
-    if cfg.get('least'):               # the skin's pieces, its faces that share vertices: the small ones are left
+    if cfg.get('least'):               # the skin's pieces, its faces that share vertices: the short ones are left
         piece = {n: n for n in skin}
 
         def root(n):
@@ -89,10 +90,11 @@ def weld(path, cfg):
         for ids in sheets:
             for n in ids[1:]:
                 piece[root(n)] = root(ids[0])
-        size = {}
-        for ids in sheets:
-            size[root(ids[0])] = size.get(root(ids[0]), 0) + 1
-        skin = {n for n in skin if size[root(n)] >= cfg['least']}
+        low, high = {}, {}
+        for n in skin:
+            low[root(n)] = np.minimum(low.get(root(n), key[n]), key[n])
+            high[root(n)] = np.maximum(high.get(root(n), key[n]), key[n])
+        skin = {n for n in skin if (high[root(n)] - low[root(n)]).max() >= cfg['least']}
         lips = {e for e in lips if e[0] in skin and e[1] in skin}
     open_edges = np.array([e for e, n in count.items() if n == 1 and e[0] in skin and e[1] in skin])
     if not len(open_edges):
@@ -168,6 +170,8 @@ def weld(path, cfg):
         pos[tris[over].ravel()] = key[tris[over].ravel()]
 
     moved = np.linalg.norm(pos - key, axis=1) > 1e-5
+    if not moved.any():                # nothing is written, nor marked
+        return 0, 0
     for k, i in enumerate(at):
         n = node[k]
         if moved[n]:
