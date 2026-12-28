@@ -59,9 +59,11 @@ SEASONS = spring summer autumn winter
 
 # the roads that vehicles drive: `terrainfu roadnet` reads a map's painted roads, as ground paints them, and writes the
 # roads between the hubs that scripts/aces/vehicles/<map>.json lists (its aerodromes, villages and depots) as chains of
-# path_corner, a lane each way, to scenarios/<map>/_roads.ent, which the game reads whole. `make roads` makes each map's that
-# has a hubs file; `make check-roads` reads them back against the painting, with check_roads.py. A road is cut at the water,
-# as no map's has a bridge, and its crossings are listed in the file's head. A hub that no road comes within reach of, as the
+# path_corner, one a road on its middle, which a vehicle drives both ways, to scenarios/<map>/_roads.ent, which the game reads
+# whole. `make roads` makes each map's that has a hubs file; `make check-roads` reads them back against the painting and the
+# ground, with check_roads.py. A road is cut at the water, as no map's has a bridge, and a little inside the chart's edge, and
+# its crossings are listed in the file's head. A road is moved from a building that stands within 4 units of it, where the
+# painted road has room, by the generated map's buildings; and its corners keep to the ground, within a unit. A hub that no road comes within reach of, as the
 # aerodromes' are, is optional and left out, with how far it is, until a road is painted to it.
 VEHICLES ?= ../../../scripts/aces/vehicles
 
@@ -475,12 +477,13 @@ $(SEASONS:%=$(GAME)/textures/$(1)/ground-%.jpg): $(GAME)/textures/$(1)/ground-%.
 	--keep-off $(GAME)/scenarios/$(1)/_aerodromes.ent $(GAME)/scenarios/$(1)/_guns.ent)
 
 $(GAME)/scenarios/$(1)/_roads.ent: $(IMAGES_DIR)/$(1)-heightmap.png $(IMAGES_DIR)/$(1)-terrain.png $(VEHICLES)/$(1).json \
-		$(TOOLS)/terrainfu/roadnet.py $(TOOLS)/terrainfu/ground.py
+		$(MAPS_DIR)/$(1).map $(TOOLS)/terrainfu/roadnet.py $(TOOLS)/terrainfu/ground.py
 	$$(TERRAINFU) roadnet $(IMAGES_DIR)/$(1)-terrain.png $$@ --hubs $(VEHICLES)/$(1).json --size $$($(1)_SIZE) \
-	--heights $$< --z-range $$($(1)_Z)
+	--heights $$< --z-range $$($(1)_Z) --map $(MAPS_DIR)/$(1).map --buildings $(BUILDINGS)
 
 check-roads-$(1): $(GAME)/scenarios/$(1)/_roads.ent
-	$$(PYTHON) $(TOOLS)/check_roads.py $$< $(IMAGES_DIR)/$(1)-terrain.png --size $$($(1)_SIZE) --hubs $(VEHICLES)/$(1).json
+	$$(PYTHON) $(TOOLS)/check_roads.py $$< $(IMAGES_DIR)/$(1)-terrain.png --size $$($(1)_SIZE) --hubs $(VEHICLES)/$(1).json \
+	--heights $(IMAGES_DIR)/$(1)-heightmap.png --z-range $$($(1)_Z)
 
 endef
 
