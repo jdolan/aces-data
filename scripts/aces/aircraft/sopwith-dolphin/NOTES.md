@@ -13,7 +13,7 @@
 - **26 December (Jay):** the dummy Aldis sight and the clock dials are gone; its own dash board carries the Triplane's
   panel, with its stick, rudder bar, throttle and trim wheel (`acfittings.py`, which replaced board.py and sight.py),
   and the two Lewis are `aclewis.py`'s. What below speaks of the dial board is history.
-- **28 December: converted again, 232,691 triangles (was 278,530).** The instruments' file is 40,263 triangles where
+- **27 December: converted again, 232,691 triangles (was 278,530).** The instruments' file is 40,263 triangles where
   the Dolphin carried 86,102: `sopwith-triplane/cockpit.py` drops the twins of its two-sided sheets and collapses the
   rest within 0.25 mm, but the throttle (see sopwith-triplane/NOTES.md). Every other face of every OBJ is where it
   was, value for value. **The panel is shaded now:** its baked occlusion was 1.0 by accident (a vertex that a face

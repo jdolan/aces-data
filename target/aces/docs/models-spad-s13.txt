@@ -165,7 +165,7 @@ face, before it writes either. Run in the data's checkout, with Q its path, afte
 acwheels.py:
     python3 $Q/scripts/aces/acbreak.py WORK spad-s13
 
-The elevator's leading edge is rounded about its hinge (2026-12-28), by
+The elevator's leading edge is rounded about its hinge (2026-12-27), by
 scripts/aces/aircraft/spad-s13/hinge.py. The package's elevator ends square at the hinge line, in a
 flat wall of 60 triangles that lies on the tailplane's own, so that the tailplane's wall stood in
 the gap that opened when it turned. That wall is taken out of elevator.obj, and a half-round of 256
