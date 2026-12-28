@@ -150,13 +150,14 @@ bsp: all
 # four villages and some 34 km of road. A track worn to a gun position meets its road as a lane does, which
 # --village-spur keeps sceneryfu from taking for a village.
 #
-# Each of its eight aerodromes has a road from its hangars to the nearest road, the layer tracks-aerodromes of cappy.xcf, which
-# `make tracks-cappy` lays with terrainfu tracks (it changes the .xcf: look at it, and commit it). A track is a road to the
+# Each of its eight aerodromes has a road from its hangars to the nearest road, the layer roads-aerodromes of cappy.xcf, which
+# `make aerodromes-cappy` lays with terrainfu aerodromes (it changes the .xcf: look at it, and commit it). It is a road to the
 # ground, the chart and the vehicles, but it carries no farms: sceneryfu stands them at random along every road's edge, and one
-# road more would move them all, and bake the map and its pk3 again for nothing. So <map>_TRACKS = 1 has terrainfu xcf write
-# <map>-houses.png, the terrain map without them, and the map is stood by that. The roads are lined with trees where the
-# old roads are, the layer verges-aerodromes (not near a landing ground), and so are left out of the houses image too. <map>_TRACKS
-# are the options that terrainfu tracks takes besides: the ground's preset, whose seed picks the stretches, and the villages' spur.
+# road more would move them all, and bake the map and its pk3 again for nothing. So <map>_AERODROMES has terrainfu xcf write
+# <map>-houses.png, the terrain map without the layers that end in -aerodromes, and the map is stood by that. The roads are
+# lined with trees where the old roads are, the layer forest-aerodromes (not near a landing ground), and so are left out of the
+# houses image too. <map>_AERODROMES are the options that terrainfu aerodromes takes: the ground's preset, whose seed picks the
+# stretches, and the villages' spur.
 cappy_NAME = Cappy
 cappy_SIZE = 16224
 cappy_HALF = 8112
@@ -164,7 +165,7 @@ cappy_Z = 0 800
 cappy_XCF = --heightmap-pixels 1024
 cappy_GROUND = --cell 184 --preset picardy
 cappy_SETTLED = 1
-cappy_TRACKS = --preset picardy --village-spur 300
+cappy_AERODROMES = --preset picardy --village-spur 300
 cappy_TERRAIN = --cell 184 --tolerance 4 --finest 23 --shore 6 --shore-width 6 --base -64 --sky-box 6000
 cappy_BUILDINGS = --village-spur 300
 
@@ -278,7 +279,7 @@ st-mihiel_FRONT = --pixels 4096
 st-mihiel_GROUND = --cell 120 --preset st-mihiel
 st-mihiel_BAND = -6 3
 st-mihiel_SETTLED = 1
-st-mihiel_TRACKS = --preset st-mihiel
+st-mihiel_AERODROMES = --preset st-mihiel
 st-mihiel_TERRAIN = --cell 188 --tolerance 6 --finest 23 --shore 23 --shore-width 6 --base 86 --sky-box 6000 \
 	--water-margin 2 --water-river-depth 5
 st-mihiel_RUINS = --village-radius 180 --village-density 0.9 --farm-density 0 --village -5733 3739 \
@@ -408,15 +409,15 @@ $(IMAGES_DIR)/$(1)-heightmap.png: $(1).xcf $(TOOLS)/terrainfu/xcf.py
 	$$(TERRAINFU) xcf $$< $$(@D) --size $$($(1)_SIZE) $$($(1)_XCF)
 	@touch $$@
 	@touch $(IMAGES_DIR)/$(1)-terrain.png $(IMAGES_DIR)/$(1)-city.png $(IMAGES_DIR)/$(1)-front.png \
-	$(if $($(1)_TRACKS),$(IMAGES_DIR)/$(1)-houses.png)
+	$(if $($(1)_AERODROMES),$(IMAGES_DIR)/$(1)-houses.png)
 
 $(IMAGES_DIR)/$(1)-terrain.png $(IMAGES_DIR)/$(1)-city.png $(IMAGES_DIR)/$(1)-front.png \
-	$(if $($(1)_TRACKS),$(IMAGES_DIR)/$(1)-houses.png): $(IMAGES_DIR)/$(1)-heightmap.png ;
+	$(if $($(1)_AERODROMES),$(IMAGES_DIR)/$(1)-houses.png): $(IMAGES_DIR)/$(1)-heightmap.png ;
 
 $(IMAGES_DIR)/$(1)-town.png: $(IMAGES_DIR)/$(1)-city.png $(TOOLS)/terrainfu/town.py
 	$$(TERRAINFU) town $$< $$@ --size $$($(1)_SIZE) $$($(1)_SIZE) $$($(1)_TOWN)
 
-$(MAPS_DIR)/$(1).map: $(IMAGES_DIR)/$(1)-heightmap.png $(IMAGES_DIR)/$(1)-$(if $($(1)_TRACKS),houses,terrain).png $(IMAGES_DIR)/$(1)-city.png \
+$(MAPS_DIR)/$(1).map: $(IMAGES_DIR)/$(1)-heightmap.png $(IMAGES_DIR)/$(1)-$(if $($(1)_AERODROMES),houses,terrain).png $(IMAGES_DIR)/$(1)-city.png \
 		$(BUILDINGS) $(if $($(1)_RUINS),$(RUINS)) $(GAME)/scenarios/$(1)/sortie-template.ent $(MAP_DEPENDS) \
 		$(if $($(1)_TERRACES),$(TOOLS)/terracefu.py) $(if $($(1)_BLOCKS),$(TOOLS)/blockfu.py $(wildcard $(1)-landmarks.json)) \
 		$(if $($(1)_HOUSES),$(TOOLS)/londonfu.py $(TOOLS)/terracefu.py) \
@@ -425,18 +426,18 @@ $(MAPS_DIR)/$(1).map: $(IMAGES_DIR)/$(1)-heightmap.png $(IMAGES_DIR)/$(1)-$(if $
 	set -o pipefail; \
 	$$(TERRAINFU) brushes $$< --size $$($(1)_SIZE) $$($(1)_SIZE) --z-range $$($(1)_Z) $$($(1)_TERRAIN) \
 	--texture $(1)/ground --texture-span $$(GROUND_PIXELS) $$(GROUND_PIXELS) \
-	--water $(IMAGES_DIR)/$(1)-$(if $($(1)_TRACKS),houses,terrain).png --water-texture $$(or $$($(1)_WATER),aces/water) \
+	--water $(IMAGES_DIR)/$(1)-$(if $($(1)_AERODROMES),houses,terrain).png --water-texture $$(or $$($(1)_WATER),aces/water) \
 	--key _tb_textures "textures/$(1);textures/aces;textures/common;textures/quake2" \
 	--key _tb_def "external:../scripts/Aces.fgd" --key message "$$($(1)_NAME)" --key games aces --key sky miramar \
 	--key ambient 0.05 --key fog_edge 900 --key fog_horizon "4096 8192" --key trace_epsilon 0.01 --key voxels 0 \
 	--key chart_bounds "-$$($(1)_HALF) -$$($(1)_HALF) $$($(1)_HALF) $$($(1)_HALF)" $$($(1)_KEYS) \
-	$(if $($(1)_RUINS),| $$(SCENERYFU) --buildings $$(RUINS) --terrain $$(IMAGES_DIR)/$(1)-$(if $($(1)_TRACKS),houses,terrain).png --fields $$(GAME)/scenarios/$(1)/sortie-template.ent --max-slope 15 --margin 50 --seed 7 $$($(1)_RUINS)) \
-	$(if $($(1)_BLOCKS),| $$(BLOCKFU) --terrain $(IMAGES_DIR)/$(1)-$(if $($(1)_TRACKS),houses,terrain).png --city $(IMAGES_DIR)/$(1)-city.png $$($(1)_BLOCKS),\
-	| $$(SCENERYFU) --buildings $(BUILDINGS) --terrain $(IMAGES_DIR)/$(1)-$(if $($(1)_TRACKS),houses,terrain).png --city $(IMAGES_DIR)/$(1)-city.png \
+	$(if $($(1)_RUINS),| $$(SCENERYFU) --buildings $$(RUINS) --terrain $$(IMAGES_DIR)/$(1)-$(if $($(1)_AERODROMES),houses,terrain).png --fields $$(GAME)/scenarios/$(1)/sortie-template.ent --max-slope 15 --margin 50 --seed 7 $$($(1)_RUINS)) \
+	$(if $($(1)_BLOCKS),| $$(BLOCKFU) --terrain $(IMAGES_DIR)/$(1)-$(if $($(1)_AERODROMES),houses,terrain).png --city $(IMAGES_DIR)/$(1)-city.png $$($(1)_BLOCKS),\
+	| $$(SCENERYFU) --buildings $(BUILDINGS) --terrain $(IMAGES_DIR)/$(1)-$(if $($(1)_AERODROMES),houses,terrain).png --city $(IMAGES_DIR)/$(1)-city.png \
 	--fields $(GAME)/scenarios/$(1)/sortie-template.ent \
 	--max-slope 15 --margin 50 --yard-density 0.25 --weight shed 0.5 1 --seed 6 $$($(1)_BUILDINGS)) \
-	$(if $($(1)_HOUSES),| $$(LONDONFU) --terrain $(IMAGES_DIR)/$(1)-$(if $($(1)_TRACKS),houses,terrain).png --city $(IMAGES_DIR)/$(1)-city.png --list $(GAME)/charts/$(1)/terraces.dat $$($(1)_HOUSES)) \
-	$(if $($(1)_TERRACES),| $$(TERRACEFU) --buildings $(BUILDINGS) --terrain $(IMAGES_DIR)/$(1)-$(if $($(1)_TRACKS),houses,terrain).png --city $(IMAGES_DIR)/$(1)-$(if $($(1)_TOWN),town,city).png --fields $(GAME)/scenarios/$(1)/sortie-template.ent --trees $(GAME)/charts/$(1)/trees.png $$($(1)_TERRACES)) \
+	$(if $($(1)_HOUSES),| $$(LONDONFU) --terrain $(IMAGES_DIR)/$(1)-$(if $($(1)_AERODROMES),houses,terrain).png --city $(IMAGES_DIR)/$(1)-city.png --list $(GAME)/charts/$(1)/terraces.dat $$($(1)_HOUSES)) \
+	$(if $($(1)_TERRACES),| $$(TERRACEFU) --buildings $(BUILDINGS) --terrain $(IMAGES_DIR)/$(1)-$(if $($(1)_AERODROMES),houses,terrain).png --city $(IMAGES_DIR)/$(1)-$(if $($(1)_TOWN),town,city).png --fields $(GAME)/scenarios/$(1)/sortie-template.ent --trees $(GAME)/charts/$(1)/trees.png $$($(1)_TERRACES)) \
 	| $$(STANDINFU) --buildings $(BUILDINGS) --atlas $(IMAGES_DIR)/$(1)-standin.png -o $$@
 	@cmp -s $(IMAGES_DIR)/$(1)-standin.png $(STANDIN_ATLAS) || cp $(IMAGES_DIR)/$(1)-standin.png $(STANDIN_ATLAS)
 
@@ -489,17 +490,17 @@ endef
 
 $(foreach map,$(MAPS),$(eval $(call MAP_RULES,$(map))))
 
-# `make tracks-<map>` lays the roads to a map's aerodromes into its .xcf, for each map that sets <map>_TRACKS
-define TRACKS_RULES
-tracks-$(1): $(1).xcf $(MAPS_DIR)/$(1).map $(GAME)/scenarios/$(1)/_aerodromes.ent
-	$$(TERRAINFU) tracks $$< $$< --size $$($(1)_SIZE) --z-range $$($(1)_Z) $$($(1)_TRACKS) --aerodromes $(GAME)/scenarios/$(1)/_aerodromes.ent \
+# `make aerodromes-<map>` lays the roads to a map's aerodromes into its .xcf, for each map that sets <map>_AERODROMES
+define AERODROMES_RULES
+aerodromes-$(1): $(1).xcf $(MAPS_DIR)/$(1).map $(GAME)/scenarios/$(1)/_aerodromes.ent
+	$$(TERRAINFU) aerodromes $$< $$< --size $$($(1)_SIZE) --z-range $$($(1)_Z) $$($(1)_AERODROMES) --aerodromes $(GAME)/scenarios/$(1)/_aerodromes.ent \
 	--map $(MAPS_DIR)/$(1).map --buildings $(BUILDINGS) \
 	--keep-off $(GAME)/scenarios/$(1)/_guns.ent $(GAME)/scenarios/$(1)/_nests.ent
 
-.PHONY: tracks-$(1)
+.PHONY: aerodromes-$(1)
 endef
 
-$(foreach map,$(MAPS),$(if $($(map)_TRACKS),$(eval $(call TRACKS_RULES,$(map)))))
+$(foreach map,$(MAPS),$(if $($(map)_AERODROMES),$(eval $(call AERODROMES_RULES,$(map)))))
 
 ROAD_MAPS = $(patsubst $(VEHICLES)/%.json,%,$(wildcard $(VEHICLES)/*.json))
 roads: $(ROAD_MAPS:%=$(GAME)/scenarios/%/_roads.ent)
