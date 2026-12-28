@@ -2189,3 +2189,36 @@ and land."
 	"angle" "198"
 }
 // The end of the machine guns along the front
+
+// Parked aircraft, placed by scripts/aces/place_parked_aircraft.py: do not edit between these lines.
+
+// Vlamertinge
+{
+	"classname" "misc_aircraft_team1"
+	"origin" "-6297.4 -2208.15 23.56"
+	"angle" "359.89"
+	"aircraft" "sopwith-triplane"
+}
+
+{
+	"classname" "misc_aircraft_team1"
+	"origin" "-6306.84 -2140.97 23.56"
+	"angle" "6.49"
+	"aircraft" "sopwith-triplane"
+}
+
+{
+	"classname" "misc_aircraft_team1"
+	"origin" "-6316.59 -2071.65 23.56"
+	"angle" "17.06"
+	"aircraft" "sopwith-triplane"
+}
+
+{
+	"classname" "misc_aircraft_team1"
+	"origin" "-6326.33 -2002.33 23.56"
+	"angle" "5.47"
+	"aircraft" "sopwith-triplane"
+}
+
+// End of the parked aircraft.

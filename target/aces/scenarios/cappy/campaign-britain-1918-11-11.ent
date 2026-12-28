@@ -2108,3 +2108,36 @@ of the three who fly with you."
 	"angle" "172"
 }
 // The end of the machine guns along the front
+
+// Parked aircraft, placed by scripts/aces/place_parked_aircraft.py: do not edit between these lines.
+
+// Bertangles
+{
+	"classname" "misc_aircraft_team1"
+	"origin" "-7136.5 3213.5 524"
+	"angle" "10.3"
+	"aircraft" "raf-se5a"
+}
+
+{
+	"classname" "misc_aircraft_team1"
+	"origin" "-7136.5 3283.5 524"
+	"angle" "346.92"
+	"aircraft" "raf-se5a"
+}
+
+{
+	"classname" "misc_aircraft_team1"
+	"origin" "-7136.5 3353.5 524"
+	"angle" "354.47"
+	"aircraft" "raf-se5a"
+}
+
+{
+	"classname" "misc_aircraft_team1"
+	"origin" "-7136.5 3423.5 524"
+	"angle" "349.14"
+	"aircraft" "raf-se5a"
+}
+
+// End of the parked aircraft.

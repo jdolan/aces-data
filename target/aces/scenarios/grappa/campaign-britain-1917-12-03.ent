@@ -1953,3 +1953,36 @@ to Asolo."
 	"angle" "246"
 }
 // The end of the machine guns along the front
+
+// Parked aircraft, placed by scripts/aces/place_parked_aircraft.py: do not edit between these lines.
+
+// Asolo
+{
+	"classname" "misc_aircraft_team1"
+	"origin" "2205 -9514.71 96.71"
+	"angle" "101.1"
+	"aircraft" "sopwith-camel"
+}
+
+{
+	"classname" "misc_aircraft_team1"
+	"origin" "2135 -9514.71 96.71"
+	"angle" "88.46"
+	"aircraft" "sopwith-camel"
+}
+
+{
+	"classname" "misc_aircraft_team1"
+	"origin" "2065 -9514.71 96.71"
+	"angle" "90.49"
+	"aircraft" "sopwith-camel"
+}
+
+{
+	"classname" "misc_aircraft_team1"
+	"origin" "1995 -9514.71 96.71"
+	"angle" "93.43"
+	"aircraft" "sopwith-camel"
+}
+
+// End of the parked aircraft.

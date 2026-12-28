@@ -1940,3 +1940,36 @@ triplane fall, and land."
 	"angle" "198"
 }
 // The end of the machine guns along the front
+
+// Parked aircraft, placed by scripts/aces/place_parked_aircraft.py: do not edit between these lines.
+
+// Vlamertinge
+{
+	"classname" "misc_aircraft_team1"
+	"origin" "-6297.62 -2208.18 23.56"
+	"angle" "6.53"
+	"aircraft" "raf-se5a"
+}
+
+{
+	"classname" "misc_aircraft_team1"
+	"origin" "-6307.06 -2141 23.56"
+	"angle" "3.51"
+	"aircraft" "raf-se5a"
+}
+
+{
+	"classname" "misc_aircraft_team1"
+	"origin" "-6316.8 -2071.68 23.56"
+	"angle" "18.88"
+	"aircraft" "raf-se5a"
+}
+
+{
+	"classname" "misc_aircraft_team1"
+	"origin" "-6326.55 -2002.36 23.56"
+	"angle" "15.25"
+	"aircraft" "raf-se5a"
+}
+
+// End of the parked aircraft.

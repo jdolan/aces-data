@@ -2484,3 +2484,36 @@ low: they have brought machine guns too."
 	"angle" "172"
 }
 // The end of the machine guns along the front
+
+// Parked aircraft, placed by scripts/aces/place_parked_aircraft.py: do not edit between these lines.
+
+// Bertangles
+{
+	"classname" "misc_aircraft_team1"
+	"origin" "-7136.6 3213.5 524"
+	"angle" "351.28"
+	"aircraft" "sopwith-dolphin"
+}
+
+{
+	"classname" "misc_aircraft_team1"
+	"origin" "-7136.6 3283.5 524"
+	"angle" "5.54"
+	"aircraft" "sopwith-dolphin"
+}
+
+{
+	"classname" "misc_aircraft_team1"
+	"origin" "-7136.6 3353.5 524"
+	"angle" "356.14"
+	"aircraft" "sopwith-dolphin"
+}
+
+{
+	"classname" "misc_aircraft_team1"
+	"origin" "-7136.6 3423.5 524"
+	"angle" "358.56"
+	"aircraft" "sopwith-dolphin"
+}
+
+// End of the parked aircraft.

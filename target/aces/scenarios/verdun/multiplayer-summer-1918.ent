@@ -1448,3 +1448,239 @@ The first team to 40 objective points wins. Kills count toward your score, not t
 	"angle" "202"
 }
 // The end of the machine guns along the front
+
+// Parked aircraft, placed by scripts/aces/place_parked_aircraft.py: do not edit between these lines.
+
+// Vadelaincourt
+{
+	"classname" "misc_aircraft_team1"
+	"origin" "-4434.17 -4246.35 315"
+	"angle" "0.31"
+	"aircraft" "nieuport-28"
+}
+
+{
+	"classname" "misc_aircraft_team1"
+	"origin" "-4437.6 -4176.43 315"
+	"angle" "16.36"
+	"aircraft" "spad-s13"
+}
+
+{
+	"classname" "misc_aircraft_team1"
+	"origin" "-4441.5 -4106.54 315"
+	"angle" "357.12"
+	"aircraft" "nieuport-28"
+}
+
+{
+	"classname" "misc_aircraft_team1"
+	"origin" "-4444.92 -4036.62 315"
+	"angle" "359.57"
+	"aircraft" "spad-s13"
+}
+
+// Dugny
+{
+	"classname" "misc_aircraft_team1"
+	"origin" "-3482.06 4534.54 226"
+	"angle" "3.55"
+	"aircraft" "spad-s13"
+}
+
+{
+	"classname" "misc_aircraft_team1"
+	"origin" "-3493.01 4603.68 226"
+	"angle" "22.33"
+	"aircraft" "spad-s13"
+}
+
+{
+	"classname" "misc_aircraft_team1"
+	"origin" "-3503.96 4672.81 226"
+	"angle" "22.61"
+	"aircraft" "spad-s13"
+}
+
+{
+	"classname" "misc_aircraft_team1"
+	"origin" "-3514.91 4741.95 226"
+	"angle" "4.35"
+	"aircraft" "spad-s13"
+}
+
+// Souilly
+{
+	"classname" "misc_aircraft_team1"
+	"origin" "-4645.55 -365.52 198"
+	"angle" "347.53"
+	"aircraft" "breguet-14"
+}
+
+{
+	"classname" "misc_aircraft_team1"
+	"origin" "-4620.34 -300.2 198"
+	"angle" "344.66"
+	"aircraft" "spad-s13"
+}
+
+{
+	"classname" "misc_aircraft_team1"
+	"origin" "-4597.66 -233.96 198"
+	"angle" "345.05"
+	"aircraft" "breguet-14"
+}
+
+{
+	"classname" "misc_aircraft_team1"
+	"origin" "-4572.46 -168.65 198"
+	"angle" "329.54"
+	"aircraft" "spad-s13"
+}
+
+// Lemmes
+{
+	"classname" "misc_aircraft_team1"
+	"origin" "-3891.58 2006.1 306"
+	"angle" "350.8"
+	"aircraft" "breguet-14"
+}
+
+{
+	"classname" "misc_aircraft_team1"
+	"origin" "-3879.2 2077.23 306"
+	"angle" "347.88"
+	"aircraft" "nieuport-28"
+}
+
+{
+	"classname" "misc_aircraft_team1"
+	"origin" "-3869.34 2146.53 306"
+	"angle" "349.73"
+	"aircraft" "breguet-14"
+}
+
+{
+	"classname" "misc_aircraft_team1"
+	"origin" "-3857.3 2215.5 306"
+	"angle" "354.75"
+	"aircraft" "nieuport-28"
+}
+
+// Brieulles
+{
+	"classname" "misc_aircraft_team2"
+	"origin" "4385.07 3956.39 264"
+	"angle" "200.71"
+	"aircraft" "fokker-d8"
+}
+
+{
+	"classname" "misc_aircraft_team2"
+	"origin" "4409.2 3890.69 264"
+	"angle" "201.81"
+	"aircraft" "fokker-d7"
+}
+
+{
+	"classname" "misc_aircraft_team2"
+	"origin" "4432.95 3824.84 264"
+	"angle" "194.75"
+	"aircraft" "fokker-d8"
+}
+
+{
+	"classname" "misc_aircraft_team2"
+	"origin" "4457.09 3759.13 264"
+	"angle" "212.15"
+	"aircraft" "fokker-d7"
+}
+
+// Dun-sur-Meuse
+{
+	"classname" "misc_aircraft_team2"
+	"origin" "5203.62 1173.67 232"
+	"angle" "158.95"
+	"aircraft" "fokker-d7f"
+}
+
+{
+	"classname" "misc_aircraft_team2"
+	"origin" "5191.47 1104.73 232"
+	"angle" "159.05"
+	"aircraft" "fokker-d7"
+}
+
+{
+	"classname" "misc_aircraft_team2"
+	"origin" "5179.31 1035.8 232"
+	"angle" "178.64"
+	"aircraft" "fokker-d7f"
+}
+
+{
+	"classname" "misc_aircraft_team2"
+	"origin" "5167.16 966.86 232"
+	"angle" "157.89"
+	"aircraft" "fokker-d7"
+}
+
+// Mangiennes
+{
+	"classname" "misc_aircraft_team2"
+	"origin" "4832.39 -946.74 276"
+	"angle" "162.56"
+	"aircraft" "albatros-d5"
+}
+
+{
+	"classname" "misc_aircraft_team2"
+	"origin" "4808.35 -1012.49 276"
+	"angle" "161.01"
+	"aircraft" "pfalz-d3"
+}
+
+{
+	"classname" "misc_aircraft_team2"
+	"origin" "4784.5 -1078.3 276"
+	"angle" "169.91"
+	"aircraft" "albatros-d5"
+}
+
+{
+	"classname" "misc_aircraft_team2"
+	"origin" "4760.47 -1144.04 276"
+	"angle" "173.64"
+	"aircraft" "pfalz-d3"
+}
+
+// Spincourt
+{
+	"classname" "misc_aircraft_team2"
+	"origin" "3341.73 -4692.86 232"
+	"angle" "151.03"
+	"aircraft" "staaken-r6"
+}
+
+{
+	"classname" "misc_aircraft_team2"
+	"origin" "3308.73 -4762.62 232"
+	"angle" "148.59"
+	"aircraft" "rumpler-c4"
+}
+
+{
+	"classname" "misc_aircraft_team2"
+	"origin" "3284.7 -4828.37 232"
+	"angle" "173.5"
+	"aircraft" "albatros-b2"
+}
+
+{
+	"classname" "misc_aircraft_team2"
+	"origin" "3260.57 -4894.07 232"
+	"angle" "158.63"
+	"aircraft" "albatros-d5"
+}
+
+// End of the parked aircraft.

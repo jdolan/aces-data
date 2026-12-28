@@ -615,3 +615,123 @@ Burn one for 10 points; each mark they bomb is 3 for them. 20 win."
 	"model" "models/mapobjects/trees/elm1/elm1.obj"
 	"origin" "0 0 1000"
 }
+
+// Parked aircraft, placed by scripts/aces/place_parked_aircraft.py: do not edit between these lines.
+
+// Hampstead Heath
+{
+	"classname" "misc_aircraft_team1"
+	"origin" "-7016.25 6196 88.1"
+	"angle" "353.27"
+	"aircraft" "raf-be12"
+}
+
+{
+	"classname" "misc_aircraft_team1"
+	"origin" "-7015.05 6265 88.1"
+	"angle" "350.07"
+	"aircraft" "nieuport-17"
+}
+
+{
+	"classname" "misc_aircraft_team1"
+	"origin" "-7015.04 6335 88.1"
+	"angle" "347.95"
+	"aircraft" "bristol-scout-d"
+}
+
+{
+	"classname" "misc_aircraft_team1"
+	"origin" "-7016.25 6404 88.1"
+	"angle" "354.68"
+	"aircraft" "raf-be12"
+}
+
+// Wanstead Flats
+{
+	"classname" "misc_aircraft_team1"
+	"origin" "6383.75 6296 14.2"
+	"angle" "7.27"
+	"aircraft" "raf-be12"
+}
+
+{
+	"classname" "misc_aircraft_team1"
+	"origin" "6385.15 6365 14.2"
+	"angle" "9.74"
+	"aircraft" "sopwith-pup"
+}
+
+{
+	"classname" "misc_aircraft_team1"
+	"origin" "6384.96 6435 14.2"
+	"angle" "2.51"
+	"aircraft" "bristol-scout-d"
+}
+
+{
+	"classname" "misc_aircraft_team1"
+	"origin" "6383.75 6504 14.2"
+	"angle" "1.12"
+	"aircraft" "raf-be12"
+}
+
+// Blackheath
+{
+	"classname" "misc_aircraft_team1"
+	"origin" "4483.75 -3504 45.3"
+	"angle" "351.46"
+	"aircraft" "raf-be12"
+}
+
+{
+	"classname" "misc_aircraft_team1"
+	"origin" "4484.96 -3435 45.3"
+	"angle" "347.83"
+	"aircraft" "bristol-scout-d"
+}
+
+{
+	"classname" "misc_aircraft_team1"
+	"origin" "4484.34 -3365 45.3"
+	"angle" "347.22"
+	"aircraft" "sopwith-strutter"
+}
+
+{
+	"classname" "misc_aircraft_team1"
+	"origin" "4483.75 -3296 45.3"
+	"angle" "12.21"
+	"aircraft" "raf-be12"
+}
+
+// Clapham Common
+{
+	"classname" "misc_aircraft_team1"
+	"origin" "-5616.25 -5204 25.6"
+	"angle" "6.44"
+	"aircraft" "raf-be12"
+}
+
+{
+	"classname" "misc_aircraft_team1"
+	"origin" "-5614.85 -5135 25.6"
+	"angle" "356.05"
+	"aircraft" "sopwith-pup"
+}
+
+{
+	"classname" "misc_aircraft_team1"
+	"origin" "-5615.77 -5065 25.6"
+	"angle" "8.09"
+	"aircraft" "airco-dh2"
+}
+
+{
+	"classname" "misc_aircraft_team1"
+	"origin" "-5616.25 -4996 25.6"
+	"angle" "346.81"
+	"aircraft" "raf-be12"
+}
+
+// End of the parked aircraft.

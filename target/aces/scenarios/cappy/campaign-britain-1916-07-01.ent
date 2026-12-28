@@ -2683,3 +2683,36 @@ Your observer guards your tail."
 	"angle" "172"
 }
 // The end of the machine guns along the front
+
+// Parked aircraft, placed by scripts/aces/place_parked_aircraft.py: do not edit between these lines.
+
+// Bertangles
+{
+	"classname" "misc_aircraft_team1"
+	"origin" "-7137.16 3213.5 524"
+	"angle" "10.65"
+	"aircraft" "sopwith-strutter"
+}
+
+{
+	"classname" "misc_aircraft_team1"
+	"origin" "-7137.27 3283.5 524"
+	"angle" "353.5"
+	"aircraft" "airco-dh2"
+}
+
+{
+	"classname" "misc_aircraft_team1"
+	"origin" "-7137.16 3353.5 524"
+	"angle" "353.24"
+	"aircraft" "sopwith-strutter"
+}
+
+{
+	"classname" "misc_aircraft_team1"
+	"origin" "-7137.27 3423.5 524"
+	"angle" "4.49"
+	"aircraft" "airco-dh2"
+}
+
+// End of the parked aircraft.

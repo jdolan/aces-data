@@ -826,3 +826,65 @@ Shoot it down, and come home to Bertangles."
 	"angle" "172"
 }
 // The end of the machine guns along the front
+
+// Parked aircraft, placed by scripts/aces/place_parked_aircraft.py: do not edit between these lines.
+
+// Bertangles
+{
+	"classname" "misc_aircraft_team1"
+	"origin" "-7137.27 3213.5 524"
+	"angle" "350.48"
+	"aircraft" "airco-dh2"
+}
+
+{
+	"classname" "misc_aircraft_team1"
+	"origin" "-7137.27 3283.5 524"
+	"angle" "1.33"
+	"aircraft" "airco-dh2"
+}
+
+{
+	"classname" "misc_aircraft_team1"
+	"origin" "-7137.27 3353.5 524"
+	"angle" "7.6"
+	"aircraft" "airco-dh2"
+}
+
+{
+	"classname" "misc_aircraft_team1"
+	"origin" "-7137.27 3423.5 524"
+	"angle" "6.38"
+	"aircraft" "airco-dh2"
+}
+
+// Bernes
+{
+	"classname" "misc_aircraft_team2"
+	"origin" "5293.75 3607.9 442"
+	"angle" "184.49"
+	"aircraft" "albatros-c3"
+}
+
+{
+	"classname" "misc_aircraft_team2"
+	"origin" "5293.75 3537.9 442"
+	"angle" "191.75"
+	"aircraft" "albatros-c3"
+}
+
+{
+	"classname" "misc_aircraft_team2"
+	"origin" "5293.75 3467.9 442"
+	"angle" "173.34"
+	"aircraft" "albatros-c3"
+}
+
+{
+	"classname" "misc_aircraft_team2"
+	"origin" "5293.75 3397.9 442"
+	"angle" "170.52"
+	"aircraft" "albatros-c3"
+}
+
+// End of the parked aircraft.

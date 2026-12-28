@@ -1457,3 +1457,36 @@ Shoot down two, and land."
 	"angle" "172"
 }
 // The end of the machine guns along the front
+
+// Parked aircraft, placed by scripts/aces/place_parked_aircraft.py: do not edit between these lines.
+
+// Bertangles
+{
+	"classname" "misc_aircraft_team1"
+	"origin" "-7137.27 3213.5 524"
+	"angle" "11.76"
+	"aircraft" "airco-dh2"
+}
+
+{
+	"classname" "misc_aircraft_team1"
+	"origin" "-7137.27 3283.5 524"
+	"angle" "1.39"
+	"aircraft" "airco-dh2"
+}
+
+{
+	"classname" "misc_aircraft_team1"
+	"origin" "-7137.27 3353.5 524"
+	"angle" "359.54"
+	"aircraft" "airco-dh2"
+}
+
+{
+	"classname" "misc_aircraft_team1"
+	"origin" "-7137.27 3423.5 524"
+	"angle" "358.77"
+	"aircraft" "airco-dh2"
+}
+
+// End of the parked aircraft.

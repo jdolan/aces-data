@@ -896,3 +896,65 @@ Drive down a Fokker, and bring the two-seater home."
 	"angle" "172"
 }
 // The end of the machine guns along the front
+
+// Parked aircraft, placed by scripts/aces/place_parked_aircraft.py: do not edit between these lines.
+
+// Bertangles
+{
+	"classname" "misc_aircraft_team1"
+	"origin" "-7137.27 3213.5 524"
+	"angle" "8.83"
+	"aircraft" "airco-dh2"
+}
+
+{
+	"classname" "misc_aircraft_team1"
+	"origin" "-7137.27 3283.5 524"
+	"angle" "0.73"
+	"aircraft" "airco-dh2"
+}
+
+{
+	"classname" "misc_aircraft_team1"
+	"origin" "-7137.27 3353.5 524"
+	"angle" "348.38"
+	"aircraft" "airco-dh2"
+}
+
+{
+	"classname" "misc_aircraft_team1"
+	"origin" "-7137.27 3423.5 524"
+	"angle" "350.7"
+	"aircraft" "airco-dh2"
+}
+
+// Bernes
+{
+	"classname" "misc_aircraft_team2"
+	"origin" "5293.39 3607.9 442"
+	"angle" "181.67"
+	"aircraft" "fokker-e3"
+}
+
+{
+	"classname" "misc_aircraft_team2"
+	"origin" "5293.39 3537.9 442"
+	"angle" "187.67"
+	"aircraft" "fokker-e3"
+}
+
+{
+	"classname" "misc_aircraft_team2"
+	"origin" "5293.39 3467.9 442"
+	"angle" "192.59"
+	"aircraft" "fokker-e3"
+}
+
+{
+	"classname" "misc_aircraft_team2"
+	"origin" "5293.39 3397.9 442"
+	"angle" "186.38"
+	"aircraft" "fokker-e3"
+}
+
+// End of the parked aircraft.

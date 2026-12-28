@@ -1417,3 +1417,239 @@ Two complete the objective; 10 objective points ends the match."
 	"angle" "198"
 }
 // The end of the machine guns along the front
+
+// Parked aircraft, placed by scripts/aces/place_parked_aircraft.py: do not edit between these lines.
+
+// Brielen
+{
+	"classname" "misc_aircraft_team1"
+	"origin" "-6703.45 1263.79 17.54"
+	"angle" "350.73"
+	"aircraft" "raf-se5a"
+}
+
+{
+	"classname" "misc_aircraft_team1"
+	"origin" "-6691.01 1332.68 17.54"
+	"angle" "342.72"
+	"aircraft" "sopwith-camel"
+}
+
+{
+	"classname" "misc_aircraft_team1"
+	"origin" "-6679.14 1401.66 17.54"
+	"angle" "352.28"
+	"aircraft" "raf-se5a"
+}
+
+{
+	"classname" "misc_aircraft_team1"
+	"origin" "-6666.7 1470.55 17.54"
+	"angle" "341.8"
+	"aircraft" "sopwith-camel"
+}
+
+// Kruisstraat
+{
+	"classname" "misc_aircraft_team1"
+	"origin" "-3839.59 -2995.45 22.82"
+	"angle" "7.36"
+	"aircraft" "raf-se5a"
+}
+
+{
+	"classname" "misc_aircraft_team1"
+	"origin" "-3857.71 -2927.84 22.82"
+	"angle" "24.2"
+	"aircraft" "raf-se5a"
+}
+
+{
+	"classname" "misc_aircraft_team1"
+	"origin" "-3875.82 -2860.22 22.82"
+	"angle" "24.2"
+	"aircraft" "raf-se5a"
+}
+
+{
+	"classname" "misc_aircraft_team1"
+	"origin" "-3893.94 -2792.61 22.82"
+	"angle" "23.95"
+	"aircraft" "raf-se5a"
+}
+
+// Vlamertinge
+{
+	"classname" "misc_aircraft_team1"
+	"origin" "-6304.12 -2209.09 23.56"
+	"angle" "354.78"
+	"aircraft" "handley-page-o400"
+}
+
+{
+	"classname" "misc_aircraft_team1"
+	"origin" "-6313.56 -2141.92 23.56"
+	"angle" "15.35"
+	"aircraft" "handley-page-o400"
+}
+
+{
+	"classname" "misc_aircraft_team1"
+	"origin" "-6316.76 -2071.68 23.56"
+	"angle" "2.97"
+	"aircraft" "spad-s7"
+}
+
+{
+	"classname" "misc_aircraft_team1"
+	"origin" "-6327.2 -2002.45 23.56"
+	"angle" "8.32"
+	"aircraft" "sopwith-strutter"
+}
+
+// Dikkebus
+{
+	"classname" "misc_aircraft_team1"
+	"origin" "-7783.43 -4122.15 24.09"
+	"angle" "15.74"
+	"aircraft" "handley-page-o400"
+}
+
+{
+	"classname" "misc_aircraft_team1"
+	"origin" "-7794.93 -4052.76 24.09"
+	"angle" "3.8"
+	"aircraft" "sopwith-camel"
+}
+
+{
+	"classname" "misc_aircraft_team1"
+	"origin" "-7819.67 -3986.92 24.09"
+	"angle" "23.22"
+	"aircraft" "handley-page-o400"
+}
+
+{
+	"classname" "misc_aircraft_team1"
+	"origin" "-7831.16 -3917.53 24.09"
+	"angle" "1.97"
+	"aircraft" "sopwith-camel"
+}
+
+// Hollebeke
+{
+	"classname" "misc_aircraft_team2"
+	"origin" "-1355.58 -6542.74 56.27"
+	"angle" "157.83"
+	"aircraft" "albatros-d5"
+}
+
+{
+	"classname" "misc_aircraft_team2"
+	"origin" "-1373.69 -6610.35 56.27"
+	"angle" "163.75"
+	"aircraft" "albatros-d5"
+}
+
+{
+	"classname" "misc_aircraft_team2"
+	"origin" "-1391.81 -6677.97 56.27"
+	"angle" "173.09"
+	"aircraft" "albatros-d5"
+}
+
+{
+	"classname" "misc_aircraft_team2"
+	"origin" "-1409.93 -6745.58 56.27"
+	"angle" "178.59"
+	"aircraft" "albatros-d5"
+}
+
+// Pilckem
+{
+	"classname" "misc_aircraft_team2"
+	"origin" "-4207.53 4470.69 18.77"
+	"angle" "187.91"
+	"aircraft" "albatros-d5"
+}
+
+{
+	"classname" "misc_aircraft_team2"
+	"origin" "-4196.01 4401.64 18.77"
+	"angle" "197.99"
+	"aircraft" "fokker-dr1"
+}
+
+{
+	"classname" "misc_aircraft_team2"
+	"origin" "-4183.22 4332.82 18.77"
+	"angle" "184.53"
+	"aircraft" "albatros-d5"
+}
+
+{
+	"classname" "misc_aircraft_team2"
+	"origin" "-4171.7 4263.77 18.77"
+	"angle" "190.74"
+	"aircraft" "fokker-dr1"
+}
+
+// Zandvoorde
+{
+	"classname" "misc_aircraft_team2"
+	"origin" "3894.33 -6730.21 21.48"
+	"angle" "155.89"
+	"aircraft" "pfalz-d3"
+}
+
+{
+	"classname" "misc_aircraft_team2"
+	"origin" "3876.6 -6797.93 21.48"
+	"angle" "158.1"
+	"aircraft" "rumpler-c4"
+}
+
+{
+	"classname" "misc_aircraft_team2"
+	"origin" "3858.63 -6865.58 21.48"
+	"angle" "152.01"
+	"aircraft" "albatros-c3"
+}
+
+{
+	"classname" "misc_aircraft_team2"
+	"origin" "3839.98 -6933.05 21.48"
+	"angle" "175.64"
+	"aircraft" "pfalz-d3"
+}
+
+// Poelcappelle
+{
+	"classname" "misc_aircraft_team2"
+	"origin" "2348.48 6368 25.29"
+	"angle" "184.15"
+	"aircraft" "staaken-r6"
+}
+
+{
+	"classname" "misc_aircraft_team2"
+	"origin" "2360.69 6303.63 25.29"
+	"angle" "188.64"
+	"aircraft" "gotha-g5"
+}
+
+{
+	"classname" "misc_aircraft_team2"
+	"origin" "2376.31 6235.35 25.29"
+	"angle" "200.63"
+	"aircraft" "albatros-d5"
+}
+
+{
+	"classname" "misc_aircraft_team2"
+	"origin" "2395.63 6168.06 25.29"
+	"angle" "192.48"
+	"aircraft" "aeg-g4"
+}
+
+// End of the parked aircraft.
