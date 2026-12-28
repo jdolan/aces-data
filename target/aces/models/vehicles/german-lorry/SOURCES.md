@@ -16,14 +16,12 @@ Wind in the Wires. `scripts/aces/vehicle_glb.py` converts it:
 - The glTF's axes (y up, the front toward -x) are the game's (x ahead, y left, z up), a rotation, and the model is
   scaled, the same in every direction, so that its wheelbase is 3.9 m, as a lorry of its kind's is. It is then 5.8 m long,
   1.8 m wide and 2.6 m high, and its origin is on the ground, midway between its axles, on its centreline.
-- The cargo tarpaulin's top is cut out as the material `roof`, with a plan view of its own, which each skin marks with
-  the Central Powers' cross, or the Entente's roundel, as the stand-ins' roofs are marked for a pilot who sees it from
-  300 m. The rest is the material `body`.
+- The model is one material, `body`, its tarpaulin included, which is left as the model has it: no roundel or cross is painted
+  on it. A truck is one team's, and has its own model.
 - The glTF's base colour is the `diffusemap`, brightened, as the model's is dark; its OpenGL normal map has its green
   inverted, to the DirectX-style that the engine reads; and its roughness, inverted, is the `specularmap`.
 - The skins are the model's own field grey (`team2`), the civilian's, which is the model's colour turned to brown, and a
-  burnt-out wreck's. The lorry served the Central Powers alone, and has no skin of the Entente's. The roofs' textures are
-  painted by the script.
+  burnt-out wreck's. The lorry served the Central Powers alone, and has no skin of the Entente's.
 - Its wheels are cut out of the mesh, as the faces within the tyres' radius of each axle, in the band of the track that
   the tyres are in: `wheels_front.obj` and `wheels_rear.obj` are the two axles' tyres and hubs, which the client turns as
   the lorry rolls, and `hull.obj` is what is left. `german-lorry.obj` is the whole of it, which is drawn from afar.

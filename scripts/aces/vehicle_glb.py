@@ -68,8 +68,7 @@ VEHICLES = {
         'wheelbase': 3.66,                                  # 144 inches
         'health': 120, 'points': 1, 'speed': 6.0,
         'gain': 1.65, 'civilian': ('hue', 0.38),                          # olive to a commercial blue
-        'roof': (0.80, 0.60),
-        'canvas': {'': (150, 140, 112), 'team1': (118, 108, 76)},
+        'roof': None,
         # each axle's centre and radius are a circle fitted to its tyres' outer corners: the front's are not the rear's
         'wheels': {'names': ('front', 'rear'), 'at': (1.814, -1.806), 'heights': (0.495, 0.464), 'radii': (0.484, 0.461),
                    'inner': 0.60, 'outer': 1.3},
@@ -80,8 +79,7 @@ VEHICLES = {
         'wheelbase': 3.9,
         'health': 120, 'points': 1, 'speed': 6.0,
         'gain': None, 'civilian': ('hue', -0.28),                         # field green to a commercial brown
-        'roof': (0.80, 0.60),
-        'canvas': {'': (150, 140, 112), 'team2': (96, 84, 58)},
+        'roof': None,
         'wheels': {'names': ('front', 'rear'), 'at': (1.955, -1.917), 'heights': (0.4475, 0.4525), 'radii': (0.4415, 0.4485),
                    'inner': 0.50, 'outer': 1.3},
     },
