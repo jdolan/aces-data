@@ -1,28 +1,48 @@
-# staaken-r6: where its polishing stands, 25 December 2026
+# staaken-r6: where its polishing stands, 28 December 2026
 
-**State:** the last pass, 25 Dec, on `polish-staaken-r6` (round two, 486426ed, is on main). A dark night bomber in
-large hand-painted polygons, satin-black strapped nacelles, laminated propellers,
-steel-tube struts; sheets of 4096 for wings and fuselage (96 texels a metre, from 48). Its cabin is lined in ply,
-nine dials stand on its board, its windows are open (the pilots see out of all nine panes), and its ribs are faint.
+**State:** the cabin was built anew on 28 Dec (`staaken-cabin`, #1364); the rest is the last polishing pass, 25 Dec,
+on `polish-staaken-r6`. A dark night bomber in large hand-painted polygons, satin-black strapped nacelles,
+laminated propellers, steel-tube struts; sheets of 4096 for wings and fuselage (96 texels a metre, from 48). Its
+ribs are faint. 248,191 triangles all-in (the ceiling is 250,000): the airframe 60,710, of which the cabin 12,254.
+
+**The cabin** (cabin.py; Jay, 28 Dec: "many deformed faces/floating triangles/gaps", "flat painted clocks"): a
+closed room within the hull, after `sdasm-16-004631-cockpit.jpg`. Everything of the source's cabin goes; see
+cabin.py's first lines for what is built. What to know before changing it:
+- The hull's skin has 5,244 open edges (its seams), so the skin can't be the room's wall: the lining is a surface
+  of its own 3 cm inside, built from the hull's sections (`Hull.outline`), and no sky shows through it. Prove that
+  after any change: swap the glass for an opaque material and count sky from inside, six ways from three places.
+- The panes stand in the plane of the skin's openings: the source's side panes were upright where the hull leans
+  in, and its outer windscreen panes reached past the hull's corners. Each frame reaches from outside the skin to
+  inside the lining and hides both cut edges. Frames wear the source's frame paint (`PAINT`, on the fittings' sheet).
+- The seats and the eye are 17 cm under the source's (aircraft.json's seats and pilot hit boxes, model.cfg's eye):
+  the source's eye was level with the windows' heads. The floor is 14 cm lower to make room.
+- The wheels, compass and six instruments are the Gotha's faces, in the Gotha's materials (`aircraft/gotha-g5/…`),
+  and are model.cfg's `internal` faces. The Gotha's `airtemp` is its altimeter (it reads "Höhe km"); its `bank` is a
+  red switch, not used. A change to the Gotha's model moves them: run cabin.py again on a file without its mark.
+- Faces wind by their normals in the OBJ's own coordinates (nose x, up y, left z), though aircraft.json is
+  (ahead, left, up).
+- The wheels' two parts are thinned by acthin.py (32,768 to 28,620), which is what keeps it under the ceiling.
+  Blender's decimate takes almost nothing more from them. The whole aircraft has not been through acthin.py.
 
 **Rebuild** (about 25 minutes; from the checkout's root):
 1. `ACES_PYTHON=~/Coding/quetoo/src/tools/.venv/bin/python3 scripts/aces/tools/heavy.sh scripts/aces/aircraft/staaken-r6/convert.sh`
 2. `git checkout -- target/aces/docs/models-staaken-r6.txt` (the conversion drops the pillars' line; not ours to change).
 - convert.sh runs night.py (mgg8 with a painter of its own), then the shared steps, metals.py (its own propeller
-  painter, the AEG's woods of 24 Dec), board.py, cabin.py, windows.py, acocclusion, and last restores `wings.mat`
-  and `fittings.mat` from git: Jay saved them in the viewer.
-- Run twice was NOT proven. board.py, cabin.py and windows.py each leave a file that has their work, and the
-  conversion writes the OBJ afresh in any case. The last pass's windows were opened by running windows.py and
-  acocclusion on the shipped files, not by a whole rebuild: the same steps convert.sh runs after cabin.py.
+  painter, the AEG's woods of 24 Dec), cabin.py (which calls windows.py to open the skin), acocclusion, acthin
+  on the wheels, and last restores `wings.mat` and `fittings.mat` from git: Jay saved them in the viewer.
+- cabin.py leaves a file that has its mark as it is (proved: a second run writes nothing), and the conversion
+  writes the OBJ afresh in any case. What ships was made on the shipped files, not by a whole rebuild: cabin.py,
+  acthin on the two wheels' parts, then acocclusion.
+- The surfaces' and the detail's recipes still name `dials`: the source's dials are there when those steps run,
+  and cabin.py removes them and their pictures after.
 - aircraft.json: the wheels' radius became 0.47129 (acwheels' result of 24 Dec); nothing else of it moved.
 
 **Left to do, worst first:**
-1. The reveals round the side windows read bright orange from outside in the sun (view 01): the cabin's ply. A
-   darker frame, or the hull's paint on their outer half, would sit better.
+1. The cabin has not been seen in the game: the pictures are offline renders. Look for the pilot figures against
+   the new seats and wheels, the frames' weight from the pilot's eye, and the glass.
 2. Ribs: at `RIB_LIMIT = 14` the bands across the upper wing's top are softer but still show in a low light (view
    01). Next: 8, or a narrower ridge in `RIBS`; try it on a scratch copy first (../POLISHING.md, Ribs and relief).
-3. The cabin's ply: its formers run as rings round the whole cabin, roof included, and its grain is bold; a floor of
-   boards and plain roof cloth, as the Zeppelin's `cabin_skin()`, would read better.
+3. The gunners' stations are the source's, untouched: the nose ring and the dorsal position have no floor or lining.
 4. Nose gunner's coat through the skin below the ring (view from below the nose): lower seat or a ring floor.
 5. Tailplane and lower wing tips are stepped. Not checked against `three-view-1919-typ-r6.jpg`: do that first.
 6. Audit: "the nose wears the wings' picture over 10.3 m2", never looked into. 6 "white" parts are the crosses' fields.
@@ -38,9 +58,14 @@ nine dials stand on its board, its windows are open (the pilots see out of all n
 - Hexagons by the corners' smoothed normals: drawn out 5x along leading edges. Use each face's own normal (`flat`).
 - Hexagons of 0.34 m with dark seams (SEAM_DARK 0.80): read as leaded glass, and are too small for the photographs.
 - acdetail wear and oil on the nacelles and struts: white flecks and rust streaks. Keep `wear=0, scratches=0`.
-- Clearing the cabin glass by its colour, its specularity or its sky stage: the panes were pale because the skin and
-  the lining ran on behind them. windows.py cuts both away within each pane's outline (the glass's nine pieces),
-  splitting the faces along it, and closes each opening's sides with a reveal. The glass is main's, reflecting.
+- Clearing the cabin glass by its colour, its specularity or its sky stage: the panes were pale because the skin
+  ran on behind them. windows.py cuts it away within each pane's outline (the source's glass's nine pieces),
+  splitting the faces along it.
+- Lining the cabin with the skin's own faces turned in (25 Dec): the skin's seams showed the sky, the lining stopped
+  a metre behind the seats, and ply reveals read bright orange from outside. Replaced by the room, 28 Dec.
+- Finding the window openings by walking the skin's open edges: the seams join them all into one net. The openings
+  come from the source's panes and the hull's sections instead.
+- Window frames 9 cm wide and 6.5 cm deep: grey slabs round every pane from inside. Now 3 to 4.5 cm.
 - `from_surfaces(interior='linen')`: a TypeError. Extra rules are positional: `('linen', dict(surf='interior'))`.
 
 **Decisions that must survive:**

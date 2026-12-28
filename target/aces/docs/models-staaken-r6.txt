@@ -10,10 +10,20 @@ scripts/aces/aircraft/staaken-r6/spec.py; staaken-r6/convert.sh runs it with the
 Nothing is decimated or left out, and every triangle is proved to be in the files written. The model stands
 on its wheels and skid: it is levelled by 8.06 degrees, the line from its rear propellers' hubs to its front
 ones'. Its upper ailerons, welded into the wing's top, are cut out of it along their hinge. Its two
-elevators and two rudders move, each as a part of its own. Its cabin's walls, of one face in the source,
-are lined within in bare wood, and a panel with three dials is added before the pilot on the source's
-board. The nose and dorsal gunners' Parabellums are levelled and lifted into their hands; the ventral
-gun stays in the belly, where its gunner is hidden.
+elevators and two rudders move, each as a part of its own. The nose and dorsal gunners' Parabellums are
+levelled and lifted into their hands; the ventral gun stays in the belly, where its gunner is hidden.
+
+Its cabin is ours, built by scripts/aces/aircraft/staaken-r6/cabin.py in place of the source's, which was
+the hull seen from inside with a floor, two seats, three painted dials and loose window frames: a room
+within the hull, after the photograph of an R.VI's cabin in the San Diego Air and Space Museum's archive
+(16_004631). Plywood walls, a floor of boards, a roof of cloth on its bows, a door behind and a doorway to
+the nose; the nine panes each in a frame, in the plane of its opening in the skin, which windows.py cuts;
+two padded seats, the engines' levers between them; and before each pilot a control wheel and three
+instruments, with a compass on the sill. The wheels, the compass and the instruments (a tachometer, an
+airspeed indicator and an altimeter) are those of our Gotha G.V, FlightGear's, by Emmanuel Baranger
+(models-gotha-g5.txt): its `yoke`, `compass`, `rpm`, `asi` and `airtemp`, with the Gotha's own materials.
+They are drawn for the aircraft's own pilot alone (model.cfg). The pilots sit 17 cm lower than the source's
+seats, whose eyes were level with the windows' heads, and the floor 14 cm lower.
 
 The wheels of staaken-r6 are lifted out of staaken-r6.obj, by scripts/aces/acwheels.py, into OBJs of
 their own: wheels (32768 triangles, radius 0.47486 m). They are the tyres, which are found as the
@@ -26,6 +36,8 @@ part's faces are the airframe's own, unchanged, in its coordinates and materials
 is the same less them: the script proves it, face for face, before it writes either. Run in the
 data's checkout, with Q its path, after acparts.py:
     python3 $Q/scripts/aces/acwheels.py WORK staaken-r6
+The wheels are then thinned by scripts/aces/acthin.py of the faces that nobody can see, to 28,620
+triangles, which keeps the aircraft within 250,000 with its cabin.
 
 The wings and tail of staaken-r6 are lifted out of staaken-r6.obj, by scripts/aces/acbreak.py, into
 OBJs of their own: wing-left (44771 triangles); wing-right (44772 triangles); tail (16316

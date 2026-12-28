@@ -1,0 +1,6 @@
+{
+	diffusemap aircraft/staaken-r6/boards
+	roughness 1.6
+	hardness 0.8
+	specularity 0.8
+}

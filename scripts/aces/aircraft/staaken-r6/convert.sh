@@ -1,7 +1,7 @@
 #!/bin/bash
 # The Zeppelin-Staaken R.VI, from mgg8's model, at full detail, as it ships: convert.sh [OUT]. OUT defaults to this
 # checkout's target/aces/models/aircraft/staaken-r6, which it writes into: the steps after the conversion (the
-# wheels, the wings and tail, the normal and specular maps, the wear, the gunners' guns and the ambient
+# wheels, the wings and tail, the normal and specular maps, the wear, the gunners' guns, the cabin and the ambient
 # occlusion) work on the data's own directory, and the clean skins go to src/aces/aircraft/staaken-r6. See
 # ../mgg8.py and spec.py, and target/aces/docs/models-staaken-r6.txt.
 #
@@ -42,12 +42,11 @@ fi
 "$PYTHON" -I "$Q/scripts/aces/acweapon.py" $NAME
 # the engines, exhausts, propellers, wheels and guns take materials of their own, and the shared metals
 "$PYTHON" -I "$HERE/$NAME/metals.py"
-# the three dials grow, and are copied along the source's bare instrument board
-"$PYTHON" -I "$HERE/$NAME/board.py"
-# the cabin lined in plywood of its own, and its windows opened through the skin and the lining
+# the cabin, built as a room within the hull in place of the source's, the skin opened behind its panes (windows.py)
 "$PYTHON" -I "$HERE/$NAME/cabin.py"
-"$PYTHON" -I "$HERE/$NAME/windows.py"
-# the ambient occlusion of what ships, last: whatever writes an OBJ again drops it
+# the ambient occlusion of what ships: whatever writes an OBJ again drops it
 "$PYTHON" -I "$Q/scripts/aces/acocclusion.py" $NAME
+# the sixteen wheels thinned of what nobody sees, which keeps the aircraft within 250,000 triangles with its cabin
+"$PYTHON" -I "$Q/scripts/aces/acthin.py" $NAME wheels-left.obj wheels-right.obj
 # the wings' and the fittings' .mat are as Jay saved them in the viewer, which the recipe's defaults would change
 git -C "$Q" checkout -- "target/aces/models/aircraft/$NAME/wings.mat" "target/aces/models/aircraft/$NAME/fittings.mat"

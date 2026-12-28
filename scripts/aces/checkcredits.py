@@ -30,7 +30,7 @@ COVERS = {
     'maps-london': ['Ordnance Survey'],
     'maps-grappa': ['INGV', 'Regione del Veneto', 'ESA WorldCover'],
     'maps-cappy': [], 'maps-verdun': [],
-    'models-aeg-g4': [MGG8], 'models-rumpler-c4': [MGG8], 'models-staaken-r6': [MGG8],
+    'models-aeg-g4': [MGG8], 'models-rumpler-c4': [MGG8], 'models-staaken-r6': [MGG8, BARANGER],
     'models-sopwith-strutter': [MGG8], 'models-sopwith-dolphin': [MGG8], 'models-sopwith-pup': [MGG8],
     'models-sopwith-snipe': [MGG8],
     'models-airco-dh2': [BARANGER], 'models-albatros-b2': [BARANGER], 'models-ansaldo-sva5': [BARANGER],
