@@ -1,0 +1,8 @@
+{
+	diffusemap vehicles/german-lorry/roof
+	normalmap vehicles/german-lorry/roof_norm
+	specularmap vehicles/german-lorry/roof_spec
+	roughness 1
+	hardness 1
+	specularity 0.3
+}

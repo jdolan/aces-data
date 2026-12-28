@@ -1,0 +1,14 @@
+{
+  "title": "German lorry",
+  "kind": "road",
+  "served": [1914, 1918],
+  "teams": "central",
+  "health": 120,
+  "points": 1,
+  "mins": [-3.28, -0.9, 0.0],
+  "maxs": [2.54, 0.88, 2.58],
+  "wheelbase": 3.9,
+  "track": 1.4,
+  "length": 5.8,
+  "speed": 6.0
+}
