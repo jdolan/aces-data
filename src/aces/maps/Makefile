@@ -41,10 +41,13 @@ GROUND_PIXELS ?= 8192
 # is mountains has the land's shape in its terrain mesh already, and a <map>_DETAIL shorter than the 60 m: the longest blur
 # at which a band of -8 3 clips 5 to 8% of the height, so that its relief is the ledges, tracks, banks and trenches.
 # terrainfu prints the parallax that shifts the ground as deep as that; the ground's material says it.
+# The material's roughness multiplies the normal map's slopes as the shader draws them, so the woods' canopy, a crown's own
+# relief in metres, is painted that much shallower: the rule reads it from the ground's ground.mat, so that the two agree.
 HEIGHT_BAND ?= -5 2
 HEIGHT_DETAIL ?= 60
 SUMMER = --normalmap $(GAME)/textures/$(1)/ground_norm.jpg --height-image $(GAME)/textures/$(1)/ground_height.jpg \
-	--height-detail $(or $($(1)_DETAIL),$(HEIGHT_DETAIL)) --height-range $(or $($(1)_BAND),$(HEIGHT_BAND))
+	--height-detail $(or $($(1)_DETAIL),$(HEIGHT_DETAIL)) --height-range $(or $($(1)_BAND),$(HEIGHT_BAND)) \
+	--roughness $(or $(shell awk '$$1 == "roughness" {print $$2}' $(GAME)/textures/$(1)/ground.mat),1)
 
 # the chart is an image of the whole terrain
 CHART_PIXELS ?= 4096
