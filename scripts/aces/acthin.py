@@ -967,15 +967,16 @@ def materials(mesh):
                 continue
             least = re.search(r'^\s*alpha_test\s+([\d.]+)', text, re.M)
             alpha = np.asarray(Image.open(path).convert('RGBA'))[:, :, 3] >= 255 * (float(least[1]) if least else 0.5)
-            # the least of the picture over each cell of a coarse grid, and the triangle's box of cells
-            n = 256
-            coarse = alpha[:alpha.shape[0] // n * n, :alpha.shape[1] // n * n] \
-                .reshape(n, alpha.shape[0] // n, n, alpha.shape[1] // n).min(axis=(1, 3))
+            # the least of the picture over each cell of a coarse grid, and the triangle's box of cells. A picture
+            # of under 256 texels a side is its own grid.
+            high, wide = alpha.shape
+            ny, nx = min(256, high), min(256, wide)
+            coarse = alpha[:high // ny * ny, :wide // nx * nx].reshape(ny, high // ny, nx, wide // nx).min(axis=(1, 3))
             uv = mesh.vt[mesh.f[mine][:, :, 1]] % 1.0
-            x, y = uv[:, :, 0] * n, (1 - uv[:, :, 1]) * n
-            x0, x1 = np.floor(x.min(axis=1)).astype(int), np.minimum(np.floor(x.max(axis=1)).astype(int), n - 1)
-            y0, y1 = np.clip(np.floor(y.min(axis=1)).astype(int), 0, n - 1), np.minimum(np.floor(y.max(axis=1)).astype(int), n - 1)
-            total = np.zeros((n + 1, n + 1), np.int64)
+            x, y = uv[:, :, 0] * nx, (1 - uv[:, :, 1]) * ny
+            x0, x1 = np.floor(x.min(axis=1)).astype(int), np.minimum(np.floor(x.max(axis=1)).astype(int), nx - 1)
+            y0, y1 = np.clip(np.floor(y.min(axis=1)).astype(int), 0, ny - 1), np.minimum(np.floor(y.max(axis=1)).astype(int), ny - 1)
+            total = np.zeros((ny + 1, nx + 1), np.int64)
             total[1:, 1:] = np.cumsum(np.cumsum(~coarse, axis=0), axis=1)
             clear = total[y1 + 1, x1 + 1] - total[y0, x1 + 1] - total[y1 + 1, x0] + total[y0, x0]
             casts[mine] = clear == 0
