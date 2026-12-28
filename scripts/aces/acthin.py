@@ -23,25 +23,34 @@ steps:
     material's is, the game lights by its own normal from either side: its back is dark. Where such a sheet has a
     twin upon it, each is seen from its own side alone, and the one whose side nobody looks at goes: a pipe keeps
     the wall that faces out;
-  - where a part's skin stops at the hinge of a control surface, a wing's at its aileron, its open edges are
-    given a lip that runs on beneath the control surface's skin, so that no sky shows between the two, at rest
-    or with the surface turned;
+  - with --lips alone, where a part's skin stops at the hinge of a control surface, a wing's at its aileron, its
+    open edges are given a lip that runs on beneath the control surface's skin, so that no sky shows between the
+    two, at rest or with the surface turned. Without it a hinge is left as it is modelled: a control surface
+    stands a little off what it hangs from, and the gap is to be seen (Jay, 28 December). What shows through the
+    gap, at rest or with the surface held full over, is seen, and stays;
   - where the triangles about a corner lie in one plane, or in two that meet along a straight line through it, and
     the paint and the shading run evenly across them, the corner goes, and its triangles are drawn from its
-    neighbour. The surface stays within FLAT, a fifth of a millimetre, of where it lay when the corner went, not
-    of where it was read: over the rounds a sheet that curves gently is drawn flatter. The Triplane's fuselage
-    behind the cockpit lies up to 9 mm inside where it was, under a triangle more than a metre long. No picture
-    shows it; it is to be put right, by measuring each corner against the surface as it was read.
+    neighbour. The surface stays within FLAT, a fifth of a millimetre, of where it was read, both ways and all over
+    each new triangle, and each new triangle faces within TURN of the surface that was read beneath it: see
+    flatten(). (Until 28 December a corner was measured against the surface as it lay when the corner went, and
+    over the rounds a sheet that curves gently was drawn flatter: the Sopwith Triplane's fuselage behind the
+    cockpit lay up to 9 mm inside where it was, under a triangle more than a metre long.)
 
 A wing that is torn away is seen from its root as it never was while it flew, and nothing is kept inside it for
 that: there the eye looks through it.
 
-    acthin.py AIRCRAFT [PART.obj ...] [--report]
+    acthin.py AIRCRAFT [PART.obj ...] [--report] [--lips] [--drift=REVISION]
 
 Run it last, after acocclusion.py, with Python's -I; needs numpy, scipy, Pillow, pygame and PyOpenGL. An OBJ thinned
 once is marked, and isn't thinned again. --report counts and writes nothing. The airframe is thinned first, then
 what the control surfaces hang from, and the surfaces last, as each is seen with what is left of the part it is
 fixed to: thin an aircraft whole.
+
+Each run says how far its flattening brought the surface from where it was read, and fails beyond FLAT.
+--drift=REVISION thins nothing: it says how far each thinned OBJ's surface lies from the one that git holds at that
+revision, which is the model before it was thinned. The corners that were joined or seated there have moved by up to
+SEAM, so a model thinned before 28 December reads a millimetre or two at its seams, and more only where its
+flattening drifted.
 
 The occlusion is baked before, with the unseen faces in place, and acocclusion.py leaves a thinned OBJ as it is. A
 face and its twin, wound the other way, share their vertexes, whose normals then cancel, so the bake leaves them in
@@ -57,6 +66,16 @@ from rewood import MODELS
 from acweld import WELDS
 
 THINNED = '# acthin.py: thinned'
+
+
+def thinned(path):
+    """Whether the OBJ is marked as thinned: the mark is among the comments at its head, which may be long."""
+    for line in open(path):
+        if line.startswith(THINNED):
+            return True
+        if line.startswith(('v ', 'f ')):
+            return False
+    return False
 
 
 class Mesh:
@@ -615,7 +634,7 @@ DIRECTIONS = 600         # how many ways each model is looked at from outside
 CELL = 0.00025           # the size of a cell of the picture it is drawn into, in metres, where the model allows it
 CELLS = 4096             # the cells across a picture, and
 TILES = 4                # the most pictures across the model: it is drawn in tiles, each a picture
-EYE_CELLS = 2048         # the cells across each of the six ways the pilot looks
+EYE_CELLS = 4096         # the cells across each of the six ways the pilot looks: 46 to a degree, as a wide screen has
 LEAN = 0.2               # how far the pilot's head leans from where the eye rests, in metres
 SHUT = 0.001             # a hairline in the skin is shut that is no wider than twice this, in metres
 SLACK = 0.0001           # how far behind a shut hairline's level a triangle may lie and still be seen, in metres
@@ -1087,17 +1106,95 @@ FLAT = 0.0002            # how far the surface may come from where it was, in me
 PAINT = 0.00012          # how far a texture coordinate may come from where it was: a quarter of a texel of 2048
 SHADE = 0.009            # and a normal: half a degree
 GREY = 0.02              # and the occlusion baked for a vertex, of 1
+TURN = 0.2               # how far a new triangle may face from the surface that was read beneath it, in radians
+SOUND = 0.0001           # a triangle lower than this, in metres, faces no way that can be held to
+STEP = 0.006             # how closely a triangle is sampled, to measure it against the surface as it was read
+STEPS = 12               # and the most samples along a new triangle's side; along one that was read, CLOUD
+CLOUD = 64
+NEIGHBOURS = 12          # how many of the nearest places of the surface as it was read are looked at, for each sample
+GRID = 0.00002           # two triangles this near a place are both at it: a vertex is read to a hundredth of a millimetre
 
 
-def flatten(mesh, flat=FLAT, paint=PAINT, shade=SHADE, grey=GREY, rounds=8):
+def sampled(triangles, step=STEP, steps=STEPS):
+    """Places over each triangle, a grid of them no wider than `step` or of `steps` to a side, without its corners,
+    and which triangle each is on."""
+    out, whose = [], []
+    sides = np.linalg.norm(triangles - np.roll(triangles, 1, axis=1), axis=2).max(axis=1)
+    count = np.clip(np.ceil(sides / step), 2, steps).astype(int)
+    for n in np.unique(count):
+        if n not in GRIDS:
+            GRIDS[n] = np.array([[i, j, n - i - j] for i in range(n + 1) for j in range(n + 1 - i)
+                                 if max(i, j, n - i - j) < n], float) / n
+        mine = np.nonzero(count == n)[0]
+        out.append(np.einsum('gk,tkx->tgx', GRIDS[n], triangles[mine]).reshape(-1, 3))
+        whose.append(np.repeat(mine, len(GRIDS[n])))
+    if not out:
+        return np.zeros((0, 3)), np.zeros(0, np.int64)
+    return np.concatenate(out), np.concatenate(whose)
+
+
+GRIDS = {}
+
+
+class Surface:
+    """A surface as it was read: its triangles, the way each faces, and a cloud of places over them, by which the
+    triangles near any place are found."""
+
+    def __init__(self, corners):
+        from scipy.spatial import cKDTree
+        self.corners = corners
+        cloud, of = sampled(corners, STEP, CLOUD)
+        self.of = np.concatenate([of, np.repeat(np.arange(len(corners)), 3)])
+        self.tree = cKDTree(np.concatenate([cloud, corners.reshape(-1, 3)]))
+        n = np.cross(corners[:, 1] - corners[:, 0], corners[:, 2] - corners[:, 0])
+        twice = np.linalg.norm(n, axis=1)
+        self.faced = n / np.maximum(twice, 1e-30)[:, None]
+        sides = np.linalg.norm(corners - np.roll(corners, 1, axis=1), axis=2).max(axis=1)
+        self.sound = twice > SOUND * np.maximum(sides, 1e-30)
+        # no place on a triangle is farther than this from one of the cloud that is on it
+        self.spread = float((sides / np.clip(np.ceil(sides / STEP), 2, CLOUD)).max()) if len(sides) else 0.0
+
+    def off(self, places, ways=None, turn=TURN):
+        """How far each place is from the surface: from the nearest of the triangles found near it, so never less
+        than it truly is. Given the way that a new surface faces at each place, also whether the surface faced
+        within `turn` of that there: the triangle nearest the place, or one of them where several meet."""
+        if not len(places):
+            return (np.zeros(0), np.zeros(0, bool)) if ways is not None else np.zeros(0)
+        owners = self.of[self.tree.query(places, min(NEIGHBOURS, len(self.of)))[1]].reshape(len(places), -1)
+        t = self.corners[owners]
+        far = apart(places[:, None], t[:, :, 0], t[:, :, 1], t[:, :, 2])
+        least = far.min(axis=1)
+        if ways is None:
+            return least
+        alike = ((ways[:, None] * self.faced[owners]).sum(axis=2) >= math.cos(turn)) | ~self.sound[owners]
+        return least, ((far <= least[:, None] + GRID) & alike).any(axis=1)
+
+    def exactly(self, places, beyond):
+        """How far each place is from the surface, truly so for each that off() puts farther than `beyond`."""
+        far = self.off(places)
+        for i in np.nonzero(far > beyond)[0]:
+            owners = np.unique(self.of[self.tree.query_ball_point(places[i], far[i] + self.spread)])
+            far[i] = distances(places[i:i + 1], self.corners[owners]).min()
+        return far
+
+
+def flatten(mesh, flat=FLAT, paint=PAINT, shade=SHADE, grey=GREY, rounds=8, turn=TURN):
     """Takes out each corner that its surface does not need: one whose triangles can be drawn from a neighbour and
     leave every point that the surface went through within `flat` of it, with the paint, the shading and the baked
     occlusion where they were. A corner on an edge of the surface, or on a line where its paint, its shading or its material parts, goes
     only along that line, and only if the line stays within `flat` too; one where three such lines meet stays.
+
+    The surface is held to where it was read, both ways: each point that it went through stays within `flat` of the
+    triangles that are drawn now, and those triangles lie within `flat` of the ones that were read, all over, and
+    not at their corners alone. A triangle a metre long, drawn across a hull that is round, has every corner on the
+    hull and its middle well inside it. Nor does a triangle face more than `turn` away from the surface that was
+    read at any place on it: within `flat` alone a wire of 3 mm, round in eighteen sides, keeps six, and is an eighth
+    narrower from where the pilot sits. With `turn` it keeps nine, and its width to a thirtieth.
     Returns how many corners went."""
     V = mesh.v
     F = mesh.f
     count = len(F)
+    read = Surface(V[F[:, :, 0]])                 # the surface as it was read, which every new triangle is held to
     # the corners of one point that share their paint, their shading and their grey are one corner
     order = np.lexsort((F[:, :, 2].reshape(-1), F[:, :, 1].reshape(-1), F[:, :, 0].reshape(-1)))
     flat_p, flat_t, flat_n, flat_v = (F[:, :, k].reshape(-1) for k in range(4))
@@ -1254,6 +1351,13 @@ def flatten(mesh, flat=FLAT, paint=PAINT, shade=SHADE, grey=GREY, rounds=8):
                 s_ = np.clip(r @ e / max(e @ e, 1e-30), 0, 1)
                 if np.linalg.norm(r - s_[:, None] * e, axis=1).max() > flat:
                     continue
+            # and the triangles that are drawn now lie within reach of the surface as it was read, all over, and face
+            # as it did there
+            drawn = size_now > 1e-13
+            samples, on = sampled(new[drawn])
+            least, alike = read.off(samples, (now[drawn] / size_now[drawn][:, None])[on], turn)
+            if len(least) and (least.max() > flat or not alike.all()):
+                continue
             # it goes
             for f in leave:
                 alive[f] = False
@@ -1322,9 +1426,9 @@ def config(directory):
     return own, eye
 
 
-def thin(directory, only=(), report=False):
-    """Thins the OBJs of an aircraft's directory, or those named."""
-    import fnmatch, time
+def thin(directory, only=(), report=False, lay=False):
+    """Thins the OBJs of an aircraft's directory, or those named. `lay` lays a lip under each hinge line."""
+    import fnmatch, time, types
     name = os.path.basename(directory)
     skin = WELDS.get(name, {}).get('materials', ())
     patterns, eye = config(directory)
@@ -1358,8 +1462,8 @@ def thin(directory, only=(), report=False):
     # but a lip is laid along what shows of a control surface, and not along what is inside it: so each surface is
     # looked at once alone, before the part it hangs from
     rest = {}
-    for model in order:
-        if model in hang and THINNED not in open(os.path.join(directory, model)).read(4096):
+    for model in order if lay else ():
+        if model in hang and not thinned(os.path.join(directory, model)):
             for m, _, _, _, _ in hang[model]:
                 if os.path.exists(os.path.join(directory, m)):
                     got = shown(m, alone=True)
@@ -1372,25 +1476,85 @@ def thin(directory, only=(), report=False):
         mesh, clear, (was, gone, again, parted, joined, unseen, seated) = got
         left = len(mesh.f)
         lipped = lips(mesh, [(rest[m], pivot, axis) for m, pivot, axis, _, _ in hang.get(model, ()) if m in rest],
-                      skin, clear)
+                      skin, clear) if lay else 0
+        before = types.SimpleNamespace(v=mesh.v, f=mesh.f.copy())
         corners = flatten(mesh)
+        far = drift(before, mesh)[0][0] if corners else 0.0
         total[0] += was
         total[1] += len(mesh.f)
         print('%s: %d triangles; %d with two corners at one point and %d repeats gone; %d edges parted and %d corners '
-              'joined; %d corners seated; %d unseen gone, %d left; %d edges given a lip; %d corners merged: %d '
-              'triangles (%.0f s)' % (model, was, gone, again, parted, joined, seated, unseen, left, lipped, corners,
-                                      len(mesh.f), time.time() - began), flush=True)
+              'joined; %d corners seated; %d unseen gone, %d left; %d edges given a lip; %d corners merged, the '
+              'surface within %.2f mm: %d triangles (%.0f s)' % (model, was, gone, again, parted, joined, seated,
+                                                                 unseen, left, lipped, corners, far * 1e3,
+                                                                 len(mesh.f), time.time() - began), flush=True)
+        assert far <= FLAT + GRID, 'the surface came %.2f mm from where it was read' % (far * 1e3)
         if not report:
             mesh.write()
     if total[0]:
         print('%s: %d triangles of %d' % (name, total[1], total[0]), flush=True)
 
 
+def drift(old, new, flat=FLAT):
+    """How far the surface of `new` lies from that of `old`, the model before it was thinned, over the triangles that
+    are drawn anew between corners that were there: which is what flatten() does, and what it is held to. A corner
+    that was seated or joined has moved, by up to SEAT or SEAM, and a lip is new: their triangles are measured
+    apart. Returns, for each of the two kinds, the farthest of the places sampled over them, where that is, how many
+    are beyond `flat`, and how many places there are."""
+    was, now = np.round(old.v[old.f[:, :, 0]], 5), np.round(new.v[new.f[:, :, 0]], 5)
+    points = {tuple(p) for p in was.reshape(-1, 3).tolist()}
+    held = {tuple(sorted(map(tuple, t))) for t in was.tolist()}
+    fresh = np.array([tuple(sorted(map(tuple, t))) not in held for t in now.tolist()], bool)
+    there = np.array([all(tuple(p) in points for p in t) for t in now.tolist()], bool)
+    surface = Surface(was) if fresh.any() else None
+    out = []
+    for which in (fresh & there, fresh & ~there):
+        if not which.any():
+            out.append((0.0, np.zeros(3), 0, 0))
+            continue
+        places = np.concatenate([sampled(now[which])[0], now[which].reshape(-1, 3)])
+        off = surface.exactly(places, flat / 2)
+        worst = int(off.argmax())
+        out.append((float(off[worst]), places[worst], int((off > flat).sum()), len(off)))
+    return out
+
+
+def drifts(directory, only, revision):
+    """Says how far each thinned OBJ of the directory, or of those named, lies from itself at a git revision."""
+    import subprocess, tempfile
+    top = subprocess.run(['git', '-C', directory, 'rev-parse', '--show-toplevel'], capture_output=True, text=True,
+                         check=True).stdout.strip()
+    for model in sorted(f for f in os.listdir(directory) if f.endswith('.obj') and (not only or f in only)):
+        path = os.path.join(directory, model)
+        if not thinned(path):
+            continue
+        before = subprocess.run(['git', '-C', top, 'show', '%s:%s' % (revision, os.path.relpath(path, top))],
+                                capture_output=True, text=True)
+        if before.returncode:
+            print('%s: not at %s' % (model, revision), flush=True)
+            continue
+        with tempfile.NamedTemporaryFile('w', suffix='.obj') as held:
+            held.write(before.stdout)
+            held.flush()
+            old = Mesh(held.name)
+        if THINNED in old.head:
+            print('%s: thinned at %s already' % (model, revision), flush=True)
+            continue
+        (far, where, beyond, places), (moved, _, _, others) = drift(old, Mesh(path))
+        print('%s: the triangles drawn anew between its corners lie up to %.2f mm from where its surface was at %s, '
+              'at %.3f %.3f %.3f: %d of %d places are beyond %.1f mm; those with a corner that was moved or is new, '
+              'up to %.2f mm (%d places)' % (model, far * 1e3, revision, *where, beyond, places, FLAT * 1e3,
+                                             moved * 1e3, others), flush=True)
+
+
 def main():
     args = [a for a in sys.argv[1:] if not a.startswith('--')]
     if not args:
         sys.exit(__doc__)
-    thin(os.path.join(MODELS, 'aircraft', args[0]), args[1:], '--report' in sys.argv)
+    revision = next((a.split('=', 1)[1] for a in sys.argv[1:] if a.startswith('--drift=')), None)
+    if revision:
+        drifts(os.path.join(MODELS, 'aircraft', args[0]), args[1:], revision)
+    else:
+        thin(os.path.join(MODELS, 'aircraft', args[0]), args[1:], '--report' in sys.argv, '--lips' in sys.argv)
 
 
 if __name__ == '__main__':

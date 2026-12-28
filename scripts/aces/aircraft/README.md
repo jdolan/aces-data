@@ -38,10 +38,12 @@ first, by its own `spad-s13/hinge.py`, and is no longer round to its skins: a ro
 skins read as one sheet that bends. Its skins now stop 10 mm short of the hinge line, behind a dark groove, with the
 round inside it.
 
-`../acthin.py <aircraft>` comes after it, for a model with far more triangles than show (as the X-Plane Sopwith Triplane had): it
+`../acthin.py <aircraft>` comes after it, for every aircraft (Jay, 28 December): it
 takes out the repeats, the triangles that nobody can see and the corners that a flat area does not need, closes the
-hairlines in the skin that `../acweld.py` welds, lays a lip under each hinge line where a wing's skin stops short of
-its aileron's, and carries each vertex's grey. Each part is looked at with its company, the parts it is fixed to
+hairlines in the skin that `../acweld.py` welds, and carries each vertex's grey. The surface stays within a fifth of a
+millimetre of where it was, and each run says how far it came. A hinge is left as it is modelled, its gap open, and
+what shows through the gap stays; `--lips` lays a lip under each hinge line instead, as the Caudron G.4 has. Each part
+is looked at with its company, the parts it is fixed to
 and the control surfaces that hang from it, so thin an aircraft whole. A thinned OBJ is marked, is not thinned again, and
 `../acocclusion.py` leaves it as it is. Thinning is the end of the line: the recipes that paint a model read its
 triangles, and paint a thinned one differently, so an aircraft's `rebuild.sh` stops at a thinned model. To change
