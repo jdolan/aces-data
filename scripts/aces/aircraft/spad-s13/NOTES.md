@@ -5,7 +5,7 @@
   wheel covers, a cowl in camouflage brown, metal parts on shared materials, linen cockpit walls. One later commit,
   `pieces.py` (a lister, changes no asset), is on the branch only.
 - **Rebuild:** `scripts/aces/aircraft/spad-s13/rebuild.sh` from the worktree, nothing else: it runs `plain.py`,
-  `cockpit.py`, `finishes.py`, `exhaust_normals.py` (turns the long pipes' inward faces; idempotent), `hinge.py` (rounds the elevator's leading edge; idempotent), then through `heavy.sh` `acsurfaces.py build surfaces/spad-s13.py` and
+  `cockpit.py`, `finishes.py`, `exhaust_normals.py` (turns the long pipes' inward faces; idempotent), `hinge.py` (sets the elevator back from its hinge behind a groove; idempotent), then through `heavy.sh` `acsurfaces.py build surfaces/spad-s13.py` and
   `acdetail.py build detail/spad-s13.py`, then `acmaps.py --list` (must print nothing). Never edit it while it runs.
   - `finishes.py` classifies only from the ORIGINAL OBJs: on shipped OBJs it says "the parts have their materials"
     and moves nothing. To re-classify after changing `kind()`:
@@ -28,6 +28,27 @@
   - Not looked at: the S.VII's tail, which is the package's too and square at the hinge in the same way. A check of
     every aircraft for faces of a fixed part that lie on its moving part's names, after this elevator, the ailerons
     of the Nieuport 17, the SVA, the Pfalz D.III and the Albatros D.I.
+- **28 December: the elevator stands off its hinge, behind a groove** (`hinge.py`, rewritten). The round of
+  27 December was as large as the skins are apart, so the elevator's skins ran on into the tailplane's at any angle,
+  and Jay saw one sheet that bends where a hinged panel should turn. Now both skins are cut back 10 mm from the hinge
+  line, each along its own slope with its paint where it was, and the elevator is closed there by a dark nose
+  (`materials/rubber`): a shoulder down from each skin's edge, a flat forward to the hinge and a half-round about it,
+  12 mm in radius at the root and 2 mm at the tip. The tailplane keeps its outline; its wall at the hinge, 20 faces of
+  `tail.obj`, is on `materials/rubber` too, as the groove's other side. The pivot stays where the round put it.
+  - Level, the groove is 10 mm wide at the skin above and below, and 6 mm deep at the root, 2.4 mm at the tip. Held
+    full over (25 degrees) it closes to 1.5 mm at the root and 7 mm at the tip on one side, where the skin's edge
+    stands 3 mm proud, and opens to 16.6 mm and 11 mm on the other. Renders from above, below, ahead and behind, and
+    close at the root and the tip, each level and full over both ways: no sky and no inside of the tailplane in it.
+  - `elevator.obj` has 848 triangles (564 as converted, 760 with the round): the wall of 60 and 24 slivers along the
+    cut are out, a nose of 368 is in, in a second block. `tail.obj` has its 1,844, in a fourth block. The bake after
+    it changed 8 greys of the tail and 1 of the rudder, each by 0.01. `check_aces` 235 of 235.
+  - At the tip the tailplane's lower corner is cut away, so the round would stand out past it (the round of
+    27 December did, by 2 mm): the nose ends flat there, in the hinge's plane.
+  - `hinge.py` reads the elevator as converted and refuses one that holds the round:
+    `git show 34d19764^:target/aces/models/aircraft/spad-s13/elevator.obj` is the converted one.
+  - Not run: the whole `rebuild.sh`. `hinge.py` and the bake were each run twice, the second changing nothing.
+    Not seen in the game. Not changed: the ailerons and the rudder, whose skins stop 5 mm and 7 mm from the wings
+    and the fin as modelled.
 - **Left to do, worst first:**
   2. Manifold bends faceted: the mesh is coarse (normals are already shared); needs subdivision, not smoothing.
   3. Underside still a little grey of the photographs' cream (GRIME is now 0.3; lift `PALE`/`LINEN` in `plain.py`).

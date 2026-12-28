@@ -32,9 +32,11 @@ wall that lies on the wall of the wing or tailplane it hangs on: held over, its 
 shows in the gaps, a strip that stands still while the surface turns. It lays a half-round in the wall's place, about
 the line midway between the skins, and moves the part's pivot and axis in `aircraft.json` onto that line, so that no
 gap opens at any angle. It reads the wall and the skins' edges from the OBJ; a surface built another way (a bevelled
-nose, as the SPAD S.VII's elevator has, or one that is round already) it refuses or leaves. The SPAD S.XIII's elevator
-was the first, by its own `spad-s13/hinge.py`; the ailerons of the Nieuport 17, the SVA, the Pfalz D.III, the Albatros
-D.I and the Fokker D.VIII are by this.
+nose, as the SPAD S.VII's elevator has, or one that is round already) it refuses or leaves. The ailerons of the Nieuport
+17, the SVA, the Pfalz D.III, the Albatros D.I and the Fokker D.VIII are by this. The SPAD S.XIII's elevator was the
+first, by its own `spad-s13/hinge.py`, and is no longer round to its skins: a round that large closes the hinge, and the
+skins read as one sheet that bends. Its skins now stop 10 mm short of the hinge line, behind a dark groove, with the
+round inside it.
 
 `../acthin.py <aircraft>` comes after it, for a model with far more triangles than show (as the X-Plane Sopwith Triplane had): it
 takes out the repeats, the triangles that nobody can see and the corners that a flat area does not need, closes the
