@@ -27,6 +27,7 @@ from tip to tip. Its colour is the honey of the propellers of the Musée de l'Ai
 that Jay sent. That machine's blades run straight through a small steel plate: the source's eye-shaped block
 about the hub (bol) is not there, so its wooden faces are dropped, and the faces that its picture paints as
 the plate go onto the shared blued steel, as C1720's dark plate is (the bright steel tile speckles on so small a part).
+That leaves nothing between the two plates: boss.py puts a round boss there, once the model is baked.
 
 The wheels (the source's roue) wore one picture of a tyre about a cover, whose edge was saw-toothed. Their
 faces are split by where they are about the axle: the tyre's rings go onto the shared rubber, the hub onto the
@@ -39,7 +40,11 @@ as a band of pale green: both go whole onto the blued steel (BORROWED).
 
 The cowls' faces take normals of their own, smoothed across every edge that turns less than 50 degrees: they
 were shaded in flat facets. The nacelle's linen where the skin is stretched more than three to one (the G.3's
-nose under its cowl, which wore bars of brown) goes onto the covers' plain linen, with texels of its own.
+nose under its cowl, which wore bars of brown) goes onto the covers' plain linen, with texels of its own. The G.3's
+goes whole, every face that lies ahead of a station (NOSE): a face is ahead of it whose rearmost corner is, so that
+the plain linen ends along one ring of the nacelle's edges. By the middle of a face it ended in a saw's teeth, a
+triangle of each quad of the ring to either side. cover.py then cuts the plain linen from the skin beside it, when
+that is built.
 
 Run with Python's -I; needs numpy, scipy and Pillow, and the sources (ACES_SOURCES). Run it again and nothing moves.
 """
@@ -58,8 +63,11 @@ from acleather import MARK
 PAINTED = {'caudron-g4': (176.0, 160.0, 124.0)}
 # materials of other aircraft that a Caudron's parts wore, and go whole onto the blued steel
 BORROWED = {'caudron-g4': ('aircraft/bristol-scout/lewis3', 'aircraft/albatros-c3/albatros_ciii_f')}
-# ahead of this station the nacelle's linen goes whole onto the plain linen: stretched faces alone left a patchwork
-NOSE = {'caudron-g3': 2.2}
+# ahead of this station the nacelle's linen goes whole onto the plain linen: stretched faces alone left a patchwork.
+# The G.3's lies behind the ring of edges at 2.121, and the few corners at 2.06 that the windscreen's foot adds to
+# it; the G.4's behind the ring at 3.11, where its crew nacelle's nose cap begins, whose skin was pale and crumpled
+# at the foot of the front hoop. Its engine nacelles are other parts of the source, and are not taken
+NOSE = {'caudron-g3': 2.05, 'caudron-g4': 3.05}
 PARTS = {'caudron-g3': ('capot', 'trous'), 'caudron-g4': ('caches', 'caches2', 'trous')}
 
 
@@ -127,11 +135,12 @@ def sheet(folder, name):
                    206 + 4 * broad, materials.FINISH['aluminium'][0])
 
 
-def linen(folder, name):
-    """The wheel covers' material: plain doped linen, in the cream that cream.py gives the airframe's."""
+def linen(folder, name, cream=(206.0, 188.0, 140.0)):
+    """The plain linen's material, `cover`, which the nacelle's stretched faces go onto: doped linen in the cream
+    that cream.py gives the airframe's, until cover.py cuts it from the weathered skin beside it."""
     shape = (256, 256)
     broad, cloud = noise(shape, 30, 1931), noise(shape, 8, 1932)
-    colour = np.array((206.0, 188.0, 140.0))[None, None] * (1 + 0.03 * broad + 0.015 * cloud)[..., None]
+    colour = np.array(cream, float)[None, None] * (1 + 0.03 * broad + 0.015 * cloud)[..., None]
     shine = np.dstack((45 * (1 + 0.04 * broad),) * 3)
     write_material(folder, 'aircraft/%s/' % name, 'cover', colour, 0.0 * cloud, shine, 120 + 4 * broad, (0.5, 1.0, 1.25))
 
@@ -328,7 +337,7 @@ def main():
                 part = part_of(at, [vt[int(c[1]) - 1] for c in corners])
                 if part in PARTS[name]:
                     found.append(corners)
-                elif part == 'fuselage' and (v[[int(c[0]) - 1 for c in corners]][:, 0].mean() > NOSE.get(name, 99) or (
+                elif part == 'fuselage' and (v[[int(c[0]) - 1 for c in corners]][:, 0].min() > NOSE.get(name, 99) or (
                         len(corners) == 3 and stretch(
                             v[[int(c[0]) - 1 for c in corners]], [vt[int(c[1]) - 1] for c in corners]) > 3)):
                     nose.append(corners)

@@ -2,8 +2,8 @@
 	diffusemap st-mihiel/ground
 	variant summer
 	hardness 1
-	roughness 8
-	parallax 0
+	roughness 5.33
+	parallax 2.02
 	footsteps grass
 	{
 		texture aces/aerial_grass_detail

@@ -4,6 +4,10 @@ aces's menus are doped linen (`../../../../quetoo/src/cgame/aces/ui/aces.css`, w
 loads over Quetoo's look). The client game registers the three faces below by family, and the main
 menu shows the two pictures.
 
+The engine ships its own copy of these files from Aces 0.1.1, in quetoo's `src/cgame/aces/ui`, as a new
+player's first launch shows them before this data has downloaded. Copy a changed one there. The copy here
+serves Aces 0.1.0, which has no other, and can go once nobody runs that.
+
 ## `fonts/StardosStencil-Bold.ttf`: the stencil
 
 Stardos Stencil Bold, by Vernon Adams, copied unchanged from

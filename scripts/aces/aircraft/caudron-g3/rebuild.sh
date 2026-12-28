@@ -17,3 +17,22 @@ $PY acdetail.py classes detail/$N.py
 $PY "$HERE/cream.py" $N        # the linen cream, in the clean skin that the build has just written
 $PY "$HERE/markings.py" $N     # the cockades sharp, and the script off the rudders, in the same skin
 $HEAVY $PY acdetail.py build detail/$N.py
+if [ "$N" = caudron-g4 ]; then
+    # the observer's Lewis and its post, which are written afresh: so the post goes onto the blued steel again
+    $PY acweapon.py $N
+    $PY "$HERE/finishes.py" $N
+fi
+$PY "$HERE/cover.py" $N        # the nacelle's plain linen, cut from the skin that is now built beside it
+if [ "$N" = caudron-g4 ]; then
+    $PY acocclusion.py $N      # the occlusion of what ships, last: the G.4 alone was baked again, with its Lewis
+fi
+$PY "$HERE/boss.py" $N         # the wooden boss between each hub's plates, where finishes.py dropped the block
+# the engine, after the bake: one rotary in three places, three quarters of each aircraft's triangles. acthin.py takes
+# what nobody sees of it, on the GPU, and acdecimate.py collapses the rest within the 2 mm that its WITHIN names
+# The G.4 is thinned whole, its airframe too (72,972 triangles to 65,123): about 50 minutes of the GPU
+HUBS="propeller-hub.obj"
+[ "$N" = caudron-g4 ] && HUBS="propeller-left-hub.obj propeller-right-hub.obj"
+THIN="$HUBS"
+[ "$N" = caudron-g4 ] && THIN=
+$PY acthin.py $N $THIN
+$PY acdecimate.py $N $HUBS
