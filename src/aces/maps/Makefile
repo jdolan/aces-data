@@ -276,6 +276,7 @@ st-mihiel_FRONT = --pixels 4096
 st-mihiel_GROUND = --cell 120 --preset st-mihiel
 st-mihiel_BAND = -6 3
 st-mihiel_SETTLED = 1
+st-mihiel_TRACKS = --preset st-mihiel
 st-mihiel_TERRAIN = --cell 188 --tolerance 6 --finest 23 --shore 23 --shore-width 6 --base 86 --sky-box 6000 \
 	--water-margin 2 --water-river-depth 5
 st-mihiel_RUINS = --village-radius 180 --village-density 0.9 --farm-density 0 --village -5733 3739 \
