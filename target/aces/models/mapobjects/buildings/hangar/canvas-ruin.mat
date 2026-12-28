@@ -1,0 +1,7 @@
+{
+	diffusemap mapobjects/buildings/hangar/canvas-ruin
+	normalmap mapobjects/buildings/hangar/canvas-ruin_norm
+	roughness 1
+	hardness 0.3
+	specularity 0.15
+}

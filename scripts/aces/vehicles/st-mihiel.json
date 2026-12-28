@@ -1,0 +1,31 @@
+// St-Mihiel's hubs: its eight aerodromes and the villages and the town that its chart names. `terrainfu roadnet` writes the roads between them to scenarios/st-mihiel/_roads.ent.
+//
+// A hub joins the road nearest it, within its `reach` (300 units, or as given here). The roads between hubs are the shortest:
+// a spanning tree of the hubs and each hub's two nearest, and any pair in "links". "drive" is the side the country drives on.
+//
+// An aerodrome's hub is the end of its road, the apron 22 units behind the hangars' back wall, where a lorry unloads: the layer
+// tracks-aerodromes of the map's .xcf, which `terrainfu tracks` lays from the field to the nearest road.
+{
+  "drive": "right",
+  "hubs": [
+    {"name": "f1", "kind": "aerodrome", "at": [1478, -8433]},
+    {"name": "f2", "kind": "aerodrome", "at": [-8092, 5848]},
+    {"name": "f3", "kind": "aerodrome", "at": [8582, -7170]},
+    {"name": "f4", "kind": "aerodrome", "at": [-8415, -7545]},
+    {"name": "g1", "kind": "aerodrome", "at": [8092, -4090]},
+    {"name": "g2", "kind": "aerodrome", "at": [-3385, 6197]},
+    {"name": "g3", "kind": "aerodrome", "at": [4904, -715]},
+    {"name": "g4", "kind": "aerodrome", "at": [7477, 2108]},
+    {"name": "montsec", "kind": "village", "reach": 600, "at": [6067, -2285]},
+    {"name": "st-mihiel", "kind": "village", "at": [-6597, -2289]},
+    {"name": "camp-des-romains", "kind": "village", "reach": 600, "at": [-6622, -3764]},
+    {"name": "chauvoncourt", "kind": "village", "at": [-7799, -993]},
+    {"name": "apremont", "kind": "village", "at": [671, -6085]},
+    {"name": "loupmont", "kind": "village", "at": [3217, -4387]},
+    {"name": "woinville", "kind": "village", "at": [2182, -1450]},
+    {"name": "heudicourt", "kind": "village", "at": [4988, 2500]},
+    {"name": "chaillon", "kind": "village", "at": [712, 4139]},
+    {"name": "vigneulles", "kind": "village", "at": [5395, 7906]}
+  ],
+  "links": []
+}
