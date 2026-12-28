@@ -53,5 +53,7 @@ rm -f "$OUT"/gun.jpg "$OUT"/gun.mat "$OUT"/gun_norm.jpg "$OUT"/gun_spec.png
 # the nose's sheet metal on a material of its own, to be tuned apart from the canvas
 "$PYTHON" -I "$Q/scripts/aces/acnose.py" $NAME
 "$PYTHON" -I "$Q/scripts/aces/aircraft/sopwith-dolphin/sights.py"          # the ring sight between the guns
+# the fuselage's sheets welded along its corners, where the sky showed between them
+"$PYTHON" -I "$Q/scripts/aces/acweld.py" $NAME
 # the ambient occlusion of what ships, last: whatever writes an OBJ again drops it
 "$PYTHON" -I "$Q/scripts/aces/acocclusion.py" $NAME

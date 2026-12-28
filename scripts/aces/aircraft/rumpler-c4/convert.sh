@@ -47,5 +47,7 @@ fi
 "$PYTHON" -I "$Q/scripts/aces/acweapon.py" $NAME
 # the engine, cowl, propeller, observer's gun and tyres take materials of their own, and the shared metals
 "$PYTHON" -I "$HERE/$NAME/finishes.py"
+# the fuselage's sheets welded along its corners, where the sky showed between them
+"$PYTHON" -I "$Q/scripts/aces/acweld.py" $NAME
 # the ambient occlusion of what ships, last: whatever writes an OBJ again drops it
 "$PYTHON" -I "$Q/scripts/aces/acocclusion.py" $NAME

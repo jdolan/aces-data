@@ -41,3 +41,11 @@ Default serial A.8226 stays. `.mat` values come from the recipes, but for cowl.m
 **Outside the repository:** the source model `~/Coding/aces-sources/sopwith-strutter/sopwith_1_12_strutter.glb`
 (spec.SOURCE, under ACES_SOURCES); photographs and `sources.md` in `~/Coding/aces-sources/photos/sopwith-strutter/`
 (36, read by no script). `metals.py` imports `scripts/aces/acpainters.py`: a change there changes this.
+
+- **28 December: the fuselage's seams are welded.** Its skin is in sheets whose edges lay 0.1 to 0.8 mm apart along
+  the fuselage's corners, in the airframe and on into `tail.obj`: a dotted line of sky from close by, as the
+  Staaken's hull had. `../../acweld.py sopwith-strutter` welds them, by its row in `WELDS`: 1,744 vertexes in the airframe and 412 in the tail, none moved more than 0.29 mm;
+  no triangle is added. Only `fuselage` is welded: a trial that welded `wings` too closed none of theirs. `least` is 0.7 m, which takes the tail's sheet (0.72 m) and leaves the wing roots' fairings (0.63 m). It is in convert.sh, before the bake: after a conversion, `acweld.py`, then
+  `acocclusion.py`. The bake changed a few dozen greys by 0.01. Checked offline: each crack looked at from 6 cm
+  against a yellow sky (25 of 113 places showed it before, about 12 m of seam, and 6 of 69 after, about 3 m by the estimate: the lower centre section under the fuselage and the fairings at the wing roots); six whole views against
+  the unwelded model, which differ by some twenty pixels in 700,000; `check_aces`. Not seen in the game.

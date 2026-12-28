@@ -51,6 +51,8 @@ fi
 "$PYTHON" -I "$HERE/$NAME/metals.py"
 # the nose cap's two small charts, which acdetail.py paints as flat diamonds
 "$PYTHON" -I "$HERE/$NAME/darn.py"
+# the fuselage's sheets welded along its corners, where the sky showed between them
+"$PYTHON" -I "$Q/scripts/aces/acweld.py" $NAME
 # the ambient occlusion of what ships, last: whatever writes an OBJ again drops it
 "$PYTHON" -I "$Q/scripts/aces/acocclusion.py" $NAME
 # the note on the gunners' pillars, which no step above writes, at the listing's end

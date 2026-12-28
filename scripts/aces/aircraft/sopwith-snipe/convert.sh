@@ -49,5 +49,7 @@ trap '"$PYTHON" -I -B "$Q/scripts/aces/acsaved.py" sopwith-snipe' EXIT    # the 
 "$PYTHON" -I "$Q/scripts/aces/acborrow.py" $NAME
 # the nose's sheet metal on a material of its own, to be tuned apart from the canvas
 "$PYTHON" -I "$Q/scripts/aces/acnose.py" $NAME
+# the fuselage's sheets welded along its corners, where the sky showed between them
+"$PYTHON" -I "$Q/scripts/aces/acweld.py" $NAME
 # the ambient occlusion of what ships, last: whatever writes an OBJ again drops it
 "$PYTHON" -I "$Q/scripts/aces/acocclusion.py" $NAME

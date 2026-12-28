@@ -57,3 +57,11 @@ at only) `~/Coding/aces-sources/photos/sopwith-pup/` with sources.md; pictures `
   had no way to face, and the bake left it lit. With the twins gone the instruments bake as the cockpit about them
   does, 0.44 to 0.50 of the ambient light, as the fleet's do (the Camel's 0.35, the S.E.5a's 0.56). Not seen in the
   game. If Jay finds it too dark, keep the instruments out of the bake; do not put the twins back.
+
+- **28 December: the fuselage's seams are welded.** Its skin is in sheets whose edges lay 0.1 to 0.8 mm apart along
+  the fuselage's corners, in the airframe and on into `tail.obj`: a dotted line of sky from close by, as the
+  Staaken's hull had. `../../acweld.py sopwith-pup` welds them, by its row in `WELDS`: 1,734 vertexes in the airframe, with 186 drawn onto an edge, and 492 in the tail; none moved more than 0.97 mm, and those are at the cowl's front lip;
+  no triangle is added. Its `wings` in the airframe are the centre section's three sheets. It is in convert.sh, before the bake: after a conversion, `acweld.py`, then
+  `acocclusion.py`. The bake changed a few dozen greys by 0.01. Checked offline: each crack looked at from 6 cm
+  against a yellow sky (52 of 160 places showed it before, about 9.4 m of seam, and 13 of 147 after, about 1 m: the cowl's own panels (0.3 m) and the cowl-painted pieces at the wings (0.6 m), which a weld of 1 mm does not take); six whole views against
+  the unwelded model, which differ by some twenty pixels in 700,000; `check_aces`. Not seen in the game.

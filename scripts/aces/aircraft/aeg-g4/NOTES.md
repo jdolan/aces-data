@@ -40,3 +40,11 @@ the parts lister `~/Coding/aces-sources/plans/aircraft-polish/pictures/aeg-g4/wi
 renderer `scripts/aces/aircraft/aeg-g4/render_crosses.py`. Pictures: `~/Coding/aces-sources/pictures/aeg-g4-1483a84a/`.
 
 # Handover: aeg
+
+- **28 December: the fuselage's seams are welded.** Its skin is in sheets whose edges lay 0.1 to 0.8 mm apart along
+  the fuselage's corners, in the airframe and on into `tail.obj`: a dotted line of sky from close by, as the
+  Staaken's hull had. `../../acweld.py aeg-g4` welds them, by its row in `WELDS`: 1,364 vertexes in the airframe and 452 in the tail, none moved more than 0.42 mm;
+  no triangle is added. `least` is 1.5 m, which takes the tail's sheets (1.74 m) and leaves the crosses on the flanks (0.96 m): they are pieces of their own, proud of the skin. It is in convert.sh, before the bake: after a conversion, `acweld.py`, then
+  `acocclusion.py`. The bake changed a few dozen greys by 0.01. Checked offline: each crack looked at from 6 cm
+  against a yellow sky (63 of 160 places showed it before, about 13 m of seam, and none of the 25 left to look at after); six whole views against
+  the unwelded model, which differ by some twenty pixels in 700,000; `check_aces`. Not seen in the game.

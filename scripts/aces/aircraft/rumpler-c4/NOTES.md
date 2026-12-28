@@ -34,3 +34,11 @@
   `~/Coding/aces-sources/photos/rumpler-c4/` with `sources.md` (12 frames, one machine); pictures
   `~/Coding/aces-sources/pictures/rumpler-c4-7a546ef1/` (before: `-71a7ac61`); audits
   `plans/aircraft-polish/pictures/rumpler-audit-before.txt` and `-after.txt`.
+
+- **28 December: the fuselage's seams are welded.** Its skin is in sheets whose edges lay 0.1 to 0.8 mm apart along
+  the fuselage's corners, in the airframe and on into `tail.obj`: a dotted line of sky from close by, as the
+  Staaken's hull had. `../../acweld.py rumpler-c4` welds them, by its row in `WELDS`: 1,400 vertexes in the airframe and 456 in the tail, none moved more than 0.35 mm;
+  no triangle is added. `least` is 1 m, which takes the tail's sheet (1.25 m) and the decking (2.5 m) and leaves the cross on the right flank (0.53 m), a piece of its own. It is in convert.sh, before the bake: after a conversion, `acweld.py`, then
+  `acocclusion.py`. The bake changed a few dozen greys by 0.01. Checked offline: each crack looked at from 6 cm
+  against a yellow sky (29 of 160 places showed it before, about 6 m of seam, and 1 of 160 after, in a wing); six whole views against
+  the unwelded model, which differ by some twenty pixels in 700,000; `check_aces`. Not seen in the game.
