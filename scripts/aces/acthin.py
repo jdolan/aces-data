@@ -20,8 +20,12 @@ steps:
     it is fixed to and the control surfaces that hang from it, at rest and at each end of their travel: a wing
     with the fuselage that closes its root, an aileron with its wing, and each once more without the other, as
     what shows through a hinge's gap is seen from too few ways to be found. The airframe is drawn alone, as a wing
-    can be torn from it. And nothing is seen from far off through a hairline in the skin of two millimetres or less:
-    what lay behind one was half of what a wing kept. A sheet that is drawn from both sides, as an `alpha_test`
+    can be torn from it. What shows through a hairline stays for as long as the hairline does: where the skin's
+    sheets were joined once the unseen had gone, the model is looked at again, and what showed through those
+    hairlines alone goes. (Until 28 December nothing was seen through a hairline in the skin of two millimetres or
+    less, joined or not. The Siemens-Schuckert's tail is closed bodies that stand half a millimetre apart, which
+    nothing joins: it lost what lay behind those gaps, and showed the sky through them. seen() can still shut the
+    hairlines of a skin that it is given, and thin() gives it none.) A sheet that is drawn from both sides, as an `alpha_test`
     material's is, the game lights by its own normal from either side: its back is dark. Where such a sheet has a
     twin upon it, each is seen from its own side alone, and the one whose side nobody looks at goes: a pipe keeps
     the wall that faces out;
@@ -1509,6 +1513,7 @@ def flatten(mesh, flat=FLAT, paint=PAINT, shade=SHADE, grey=GREY, rounds=8, turn
 # or the sky shows along every rib. A gap between two closed bodies is not the skin's: its cowl stands 1 to 2.5 mm
 # from its hull, no edge of either is open, and named as skin they lost what shows through that gap.
 SKIN = {
+    'pfalz-d3': ('wings',),
     'siemens-schuckert-d4': ('wings',),
 }
 
@@ -1556,12 +1561,18 @@ def thin(directory, only=(), report=False, lay=False):
         gone, again = repeats(mesh, clear)
         parted, joined = zip_edges(mesh, NEAR, skin, clear)
         seated = seat(mesh, SEAT, skin, clear)
-        shows = seen(mesh, own, eye if model == name + '.obj' else None,
-                     () if alone else company(directory, model, hang), skin)
+        where, poses = eye if model == name + '.obj' else None, () if alone else company(directory, model, hang)
+        shows = seen(mesh, own, where, poses)
         mesh.keep(shows)
+        unseen = int((~shows).sum())
         more = zip_edges(mesh, SEAM, skin, clear)
+        if more[0] or more[1]:
+            # the sheets are joined now: what showed through the hairlines between them alone is seen no more
+            shows = seen(mesh, own, where, poses)
+            mesh.keep(shows)
+            unseen += int((~shows).sum())
         repeats(mesh, clear)
-        return mesh, clear, (was, gone, again, parted + more[0], joined + more[1], int((~shows).sum()), seated)
+        return mesh, clear, (was, gone, again, parted + more[0], joined + more[1], unseen, seated)
 
     # the airframe first, then what control surfaces hang from, and the surfaces last: each is seen with what it
     # is fixed to, which is less by then, and has its lips, and hides as it will

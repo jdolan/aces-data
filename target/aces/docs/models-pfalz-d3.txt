@@ -227,9 +227,8 @@ aileron turned. The walls are out (2 faces each) and a half-round is in about ea
 each), in the skins' own paint; the pivots and axes in aircraft.json are on the lines midway between
 the skins; the occlusion is baked again.
 
-The airframe is thinned (2026-12-28), by scripts/aces/acthin.py, of the triangles that nobody can see:
-pfalz-d3.obj had 319,683 triangles, two thirds of them the engine and the guns, and has 185,812. The
-131,187 that are in front from no direction about the aircraft, nor from the pilot's eye, are out, with
-1,136 that repeated another, and 801 corners of flat areas are merged. No part is dropped and nothing
-that shows is changed; each vertex keeps the occlusion that was baked for it. The aircraft has 219,394
-triangles in all its parts.
+The aircraft is thinned (2026-12-28), by scripts/aces/acthin.py, of the triangles that nobody can see
+and of the corners that a flat area does not need: it had 353,265 triangles in all its parts, two thirds
+of them the engine and the guns, and has 211,414. What is in front from no direction about the aircraft,
+nor from the pilot's eye, with the control surfaces at rest or hard over, is out. No part is dropped and
+nothing that shows is changed; each vertex keeps the occlusion that was baked for it.
