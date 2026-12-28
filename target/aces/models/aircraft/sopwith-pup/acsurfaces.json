@@ -50,11 +50,6 @@
    "roughness": 2.0,
    "specularity": 2.0
   },
-  "jacket": {
-   "hardness": 1.5,
-   "roughness": 1.0,
-   "specularity": 2.0
-  },
   "propeller": {
    "hardness": 2.5,
    "roughness": 2.0,

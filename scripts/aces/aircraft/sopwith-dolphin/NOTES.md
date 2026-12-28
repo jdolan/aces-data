@@ -13,6 +13,12 @@
 - **26 December (Jay):** the dummy Aldis sight and the clock dials are gone; its own dash board carries the Triplane's
   panel, with its stick, rudder bar, throttle and trim wheel (`acfittings.py`, which replaced board.py and sight.py),
   and the two Lewis are `aclewis.py`'s. What below speaks of the dial board is history.
+- **28 December: converted again, 232,691 triangles (was 278,530).** The instruments' file is 40,263 triangles where
+  the Dolphin carried 86,102: `sopwith-triplane/cockpit.py` drops the twins of its two-sided sheets and collapses the
+  rest within 0.25 mm, but the throttle (see sopwith-triplane/NOTES.md). Every other face of every OBJ is where it
+  was, value for value. **The panel is shaded now:** its baked occlusion was 1.0 by accident (a vertex that a face
+  and its twin shared had no way to face, and the bake left it lit); it is 0.36 to 0.42 of the ambient light, as the
+  Camel's is. Not seen in the game. If Jay finds it too dark, keep the instruments out of the bake.
 - **Fixed in the last pass, each seen in a picture:** the rebuild (the MATERIALS rule gave only the tail a livery's
   suffix); the wings' broad dark bands (the rib ridges of the normal map at RIB_LIMIT 22: now 8); the speckled square
   under each lower wing's root (the wheels' mud, now a sixth); the dials (all four on the board; the lowest shows only

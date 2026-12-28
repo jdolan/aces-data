@@ -6,12 +6,10 @@ linen, a bare cowl, spruce struts, black undercarriage, the serial N5912. The gu
 sight; the instruments and controls are the X-Plane model's, as in the Pup and the Dolphin. The liveries keep their
 names: the Black Flight's five and `dixie`.
 
-**Triangles: 260,396**, which is 10,396 over Jay's 250,000. 205,678 are drawn for every Triplane in view; 54,718 are
-the instruments, drawn for the pilot's own aircraft alone. The model converts to 181,599. The Camel's Vickers is 24,263
+**Triangles: 245,941**, under Jay's 250,000. 205,678 are drawn for every Triplane in view; 40,263 are the
+instruments, drawn for the pilot's own aircraft alone. The model converts to 181,599. The Camel's Vickers is 24,263
 (the model's own gun was 1,464); its slotted jacket alone is 18,432, every face twice, and both sides show through the
-slots (looked at from twelve directions). What is left to take is for Blender's collapse within a limit
-(`acdecimate.py`): the Vickers, which is the Camel's, the Pup's, the Dolphin's and the Snipe's too, and the
-instruments' screws and knobs.
+slots (looked at from twelve directions).
 
 **Rebuild** (from the checkout's root, about five minutes):
 `ACES_SOURCES=~/Coding/aces-sources ACES_PYTHON=~/Coding/quetoo/src/tools/.venv/bin/python3 bash scripts/aces/aircraft/sopwith-triplane/convert.sh`
@@ -20,11 +18,12 @@ acbreak -> acborrow -> sights.py -> acfittings -> acocclusion.
 - Always the whole conversion. `finishes.py` comes before `acbreak.py`, so that a strut or a wire is one piece when it is
   laid. `acborrow.py` sets the gun by the muzzle in `aircraft.json` and cannot move it on a second run. `acfittings.py`
   leaves a cockpit that has the instruments as it is.
-- The instruments come from `src/aces/aircraft/sopwith-triplane/cockpit.obj`, which `cockpit.py OLD.obj` writes from the
-  X-Plane model as it shipped before any triangle was taken from it (`git show 839cb610^:target/aces/models/aircraft/
-  sopwith-triplane/sopwith-triplane.obj`). Run it again when a pilot's eye or a fitting in `acfittings.py` moves, or a
-  material of the instruments stops being alpha tested: it drops the twin of a two-sided sheet that is turned from every
-  pilot. Then convert the Pup and the Dolphin again too.
+- The instruments come from `src/aces/aircraft/sopwith-triplane/cockpit.obj`: 40,263 triangles of the old model's
+  86,102, its twins gone and then all but the throttle collapsed by Blender within 0.25 mm. `cockpit.py OLD.obj`
+  writes it from the X-Plane model as it shipped before any triangle was taken from it (`git show
+  839cb610^:target/aces/models/aircraft/sopwith-triplane/sopwith-triplane.obj`). Run it again when a pilot's eye or a
+  fitting in `acfittings.py` moves, or a material of the instruments stops being alpha tested: it drops the twin of
+  a two-sided sheet that is turned from every pilot. Then convert the Triplane, the Pup and the Dolphin again.
 - The instruments' materials and textures (`board cockpit dash gauges sight sightglass_glass`) are not made by any
   step: they are the X-Plane model's, with the values Jay saved. `board.jpg`'s dials were drawn by that model's
   `fittings.py`, which is in the history (`git show 9b4c8b16:scripts/aces/aircraft/sopwith-triplane/fittings.py`).
@@ -47,7 +46,9 @@ acbreak -> acborrow -> sights.py -> acfittings -> acocclusion.
 **Checked** (27 December): the conversion twice from nothing, once by `convert.sh`; `checkcredits.py`; `check_aces`,
 235 checks, with this checkout as `ACES_DATA`. Offline pictures only (`~/Coding/aces-sources/tools/triplane/look.py`):
 each livery's name, cowl and fin, the cockpit from the eye, the sight, the gun, the nose's metal edge. The instruments
-from six eye positions beside the full 86,102: a few dozen pixels in 490,000 differ from the pilot's seat.
+from six eye positions beside the full 86,102: a few dozen pixels in 490,000 differ from the pilot's seat. After
+the collapse: each group from the eye at 0.2 mm a pixel beside the uncollapsed one, and the conversion's OBJs beside
+the commit before, where every face that is not the instruments' is as it was.
 
 **Not tried:** the game itself (no windowed client was allowed), so the materials' shine, the worn skins and the
 under surfaces are as the scripts made them, unjudged; a second look at the six ailerons turning; the Flight agent's
@@ -58,6 +59,12 @@ proof that it flies to its figures with the new wheels, skid, track and airscrew
   gone from the throttle's handle and the trim wheel's rim, seen from the pilot's seat.
 - Welding the instruments' points that all but touch (0.3 mm): the figures on the throttle's quadrant went to dots.
 - Dropping the Vickers jacket's inner faces: its slots show them.
+- Blender's collapse of the Vickers: 24,263 to 19,800 within 0.25 mm, 18,400 within 0.5 and 16,700 within 1. The slots
+  are holes, whose rims the collapse holds, so there is little to take; and the gun is the Camel's, which would have to
+  be collapsed there. Left as it is.
+- Blender's collapse of the throttle, at 0.25 and 0.5 mm: the quadrant's figures fade or smear and its ball knob
+  goes lumpy (Jay saw the same in the pictures, 27 December). The rest of the instruments show nothing at 0.25 mm in
+  pictures at twice the game's sharpness; at 0.5 mm the board loses the strip along its top edge.
 
 **Outside the repository:** the source model `~/Coding/aces-sources/sopwith-triplane/sopwith_triplane.glb`; the X-Plane
 archive, which only `cockpit.py`'s `OLD.obj` still comes from, by way of the history.

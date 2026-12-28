@@ -9,22 +9,29 @@ materials are kept is in WITHIN, which Jay picks from pictures at two or three s
 
 Each material of each OBJ is collapsed alone, in these steps:
 
-  - its points that all but touch are made one, and Blender dissolves the edges that short and the faces of no
-    area: a third of the Sopwith Triplane's fabric was triangles lower than a millimetre;
-  - a face and the twin drawn behind it, which share their points, are parted, and each connected thing is taken by
-    itself. A small thing is kept nearer than the limit, to a quarter of its own thickness, so that a wire stays a
-    wire; one too thin for the limit halved four times, or of fewer than two dozen triangles, is left as it is;
+  - its points that all but touch are made one: a third of the Sopwith Triplane's fabric was triangles lower than
+    a millimetre. A face and the twin drawn behind it, which share their points, are parted first, and in Blender
+    only vertexes whose faces look the same way are made one, each corner keeping its paint;
+  - each connected thing is taken by itself. A small thing is kept nearer than the limit, to a quarter of its own
+    thickness, so that a wire stays a wire; one too thin for the limit halved four times, or of fewer than two
+    dozen triangles, is left as it is;
   - Blender's Decimate modifier collapses the rest at the least ratio that keeps all but one old corner in a
     thousand within the limit, and none beyond three times it. Held where they are: the vertexes of a rim, so that
     no sheet parts from its neighbour and no lip leaves its hinge; those where the paint has a seam; and those that
     another material meets. Where a stronger try goes beyond the limit the vertexes there are held too, and the
     ratio is sought again: Blender takes first the narrow strips, which cost it least and go farthest;
+  - then the paint: where a new triangle's paint has slipped more than four limits along the surface, the
+    vertexes there are held and the ratio is sought again. A flat sheet takes a triangle metres long within any
+    limit, drawn across every place where the paint's mapping turns;
+  - what came back is tried. A surface more than 2% of which has no face where it had one, or wears paint from
+    too far away, is left as it was, and that is said: LEFT AS IT IS. The distances above ask nothing of either;
   - the paint's coordinates come back from Blender; each corner's normal and grey come from the place on the old
     surface that lies there and faces as it does. Corners at one point with the same paint and shading are then
     made one vertex, as the game shares a vertex among corners whose values are equal.
 
 Left as they are: the materials that `model.cfg` shows the aircraft's own pilot alone, which are his cockpit, and
-those that are seen through.
+the glass. The instruments that acfittings.py sets in a cockpit are collapsed where they are kept, once for every
+aircraft that takes them, by aircraft/sopwith-triplane/cockpit.py, which calls collapse() for itself.
 
 Run it last, after acthin.py, with Python's -I; needs numpy, scipy and Blender (BLENDER names it, if it is not in
 /Applications or on the path). It leaves the GPU alone. An OBJ collapsed once is marked, and isn't collapsed again:
@@ -58,6 +65,9 @@ CLEAN = 0.0003           # Blender makes one of the points this near, or six ten
 SEAM = 0.00012           # a vertex whose corners differ by more than this in their paint is on a seam of it
 TEXEL = 1 / 8192.0       # corners at a point whose paint is within this are one vertex's
 LEAN = 0.02              # and whose normals are: about a degree
+LOST = 0.02              # a surface is left as it is if more of it than this has no face where it had one
+PAINT = 4                # the paint may slip this many limits along the surface: 4 mm of a wing kept within 1 mm
+SMEARED = 0.02           # and a surface is left as it is if it slipped further over more of it than this
 
 
 def blender_path():
@@ -123,7 +133,8 @@ def things(vertex, points):
 def blender(co, tris, uv, limit, seams):
     """Blender's collapse of one mesh, by acdecimate_bl.py: what it wrote."""
     with tempfile.TemporaryDirectory() as folder:
-        np.savez(folder + '/in.npz', co=co, tris=tris, uv=uv, limit=limit, clean=min(CLEAN, 0.6 * limit), seams=seams)
+        np.savez(folder + '/in.npz', co=co, tris=tris, uv=uv, limit=limit, clean=min(CLEAN, 0.6 * limit), seams=seams,
+                 tear=SEAM, slide=PAINT * limit)
         out = subprocess.run([blender_path(), '--background', '--factory-startup', '--python',
                               os.path.join(HERE, 'acdecimate_bl.py'), '--', folder + '/in.npz', folder + '/out.npz'],
                              capture_output=True, text=True)
@@ -145,10 +156,13 @@ def weights(p, a, b, c):
     return np.stack([1 - v - w, v, w], axis=1)
 
 
-def collapse(mesh, material, limit):
-    """Collapses the material's triangles as far as the limit, in metres, allows. Returns what was done, as lines."""
+def collapse(mesh, material, limit, where=None):
+    """Collapses the material's triangles as far as the limit, in metres, allows: all of them, or those that `where`
+    marks, the rest staying as they are with the points that the two share. Returns what was done, as lines."""
     groups = [g for g in range(len(mesh.groups)) if mesh.material(g).split('/')[-1] == material]
     mine = np.isin(mesh.group, groups)
+    if where is not None:
+        mine &= where
     if not mine.any():
         return []
     # the material's points that all but touch are one: a strip of slivers between two sheets closes, and they join
@@ -188,7 +202,7 @@ def collapse(mesh, material, limit):
     own = np.where(thick < SHEET, limit, np.minimum(limit, thick / 4))
     halved = np.ceil(np.log2(limit / np.maximum(own, 1e-12)) - 1e-9).astype(int)
     halved[(count < FEWEST) | (halved > HALVINGS)] = -1                          # left as it is
-    lines, kept, made = [], np.nonzero(mine)[0][halved[thing] < 0], []
+    lines, left, made = [], halved[thing] < 0, []
     for h in sorted(set(halved[halved >= 0])):
         chosen = halved[thing] == h
         ids, index, inverse = np.unique(vertex[chosen].reshape(-1), return_index=True, return_inverse=True)
@@ -198,17 +212,30 @@ def collapse(mesh, material, limit):
         area = np.linalg.norm(np.cross(co2[tris2[:, 1]] - co2[tris2[:, 0]], co2[tris2[:, 2]] - co2[tris2[:, 0]]), axis=1)
         whole = area > 1e-12
         tris2, uv2, source, at, slip = tris2[whole], uv2[whole], got['source'][whole], got['at'][whole], got['slip'][whole]
+        slid = got['slid'][whole]
         # each corner's normal and grey, from the old triangle that lies there
         was = f[chosen][source.reshape(-1)]
         w = weights(at.reshape(-1, 3), *(mesh.v[was[:, k, 0]] for k in range(3)))
         vn = (mesh.vn[was[:, :, 2]] * w[:, :, None]).sum(axis=1)
         vn /= np.maximum(np.linalg.norm(vn, axis=1), 1e-9)[:, None]
         grey = (mesh.grey[was[:, :, 3]] * w).sum(axis=1)
+        smeared = area[whole][slid > PAINT * limit / 2 ** h].sum() / max(area[whole].sum(), 1e-30)
+        # what came back is tried: a surface that lost its face, or wears paint from elsewhere, is left as it was
+        fault = next(('%.1f%% of it %s' % (100 * share, what)
+                      for share, most, what in ((float(got['lost']), LOST, 'has no face where it had one'),
+                                                (smeared, SMEARED, 'wears paint from too far away')) if share > most), None)
+        if fault:
+            left |= chosen
+            lines.append('%s within %.3f mm: LEFT AS IT IS, %d triangles: %s'
+                         % (material, 1000 * limit / 2 ** h, int(chosen.sum()), fault))
+            continue
         made.append((np.round(co2, 5), tris2, uv2, vn, grey))
         lines.append('%s within %.3f mm: %d things, %d -> %d triangles; it moved %.3f mm (99.9%%), %.3f mm at most; '
-                     'the paint slipped %.1f texels of 2048 (99%%)'
+                     'the paint slipped %.1f texels of 2048 (99%%), and too far over %.2f%% of it; '
+                     '%.2f%% of it lost its face'
                      % (material, 1000 * limit / 2 ** h, len(set(thing[chosen])), int(chosen.sum()), len(tris2),
-                        1000 * got['away'][1], 1000 * got['away'][2], 2048 * np.percentile(slip, 99) if len(slip) else 0))
+                        1000 * got['away'][1], 1000 * got['away'][2], 2048 * np.percentile(slip, 99) if len(slip) else 0,
+                        100 * smeared, 100 * float(got['lost'])))
     if (halved < 0).any():
         lines.append('%s: %d things of %d triangles left as they are' % (material, int((halved < 0).sum()),
                                                                            int((halved[thing] < 0).sum())))
@@ -217,8 +244,9 @@ def collapse(mesh, material, limit):
     # into the mesh: the triangles left as they are keep their corners, but for the points that were made one
     others = ~mine
     others[gone] = False
+    kept = np.nonzero(mine)[0][left]
     others[kept] = True
-    mesh.f[kept, :, 0] = t[halved[thing] < 0]
+    mesh.f[kept, :, 0] = t[left]
     keep_f, keep_group = mesh.f[others], mesh.group[others]
     for points, tris2, uv2, vn, grey in made:
         new = np.zeros((len(tris2), 3, 4), np.int64)
@@ -289,9 +317,12 @@ def decimate(directory, only=(), within=None, report=False, verbose=False):
             continue
         if acthin.THINNED not in mesh.head:
             sys.exit('%s: thin it first, with acthin.py' % model)
-        casts, both = acthin.materials(mesh)
-        clear = {mesh.material(g).split('/')[-1] for g in np.unique(mesh.group[both & ~casts])}
+        # glass: a material none of whose triangles hides what is behind it. One that is alpha tested hides where
+        # its picture is solid, as a gun's slotted jacket does, and is collapsed with the rest
+        casts = acthin.materials(mesh)[0]
         names = sorted({mesh.material(g).split('/')[-1] for g in range(len(mesh.groups))})
+        clear = {n for n in names
+                 if not casts[np.isin(mesh.group, [g for g in range(len(mesh.groups)) if mesh.material(g).split('/')[-1] == n])].any()}
         was, first, lines = len(mesh.f), len(mesh.grey), []
         for material in names:
             near = limits.get(material, limits.get('*'))
@@ -306,8 +337,7 @@ def decimate(directory, only=(), within=None, report=False, verbose=False):
         total[0] += was
         total[1] += len(mesh.f)
         print('%s: %d -> %d triangles, of %d vertexes' % (model, was, len(mesh.f), vertexes), flush=True)
-        if verbose:
-            print(''.join('  %s\n' % line for line in lines), end='', flush=True)
+        print(''.join('  %s\n' % line for line in lines if verbose or 'LEFT AS IT IS' in line), end='', flush=True)
         if not report:
             mesh.head = [h for h in mesh.head if h != COLLAPSED] + [COLLAPSED]
             mesh.write()
