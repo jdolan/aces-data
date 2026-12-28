@@ -241,7 +241,7 @@ propellers, skids and wheel covers; copy from another aircraft's folder what hol
 | Aileron hit boxes, one to each aileron (`check_aces` refuses open air in one) | `scripts/aces/acailerons.py AIRCRAFT` |
 | A Lewis gun, on a wing or a gunner's post: this repository's own, never a source's | `scripts/aces/aclewis.py AIRCRAFT`; its pictures, `aclewis.py --paint` |
 | A cockpit with clock faces and no controls | `scripts/aces/acfittings.py AIRCRAFT`: the X-Plane Sopwith Triplane's panel, stick, rudder bar, throttle and trim wheel (`src/aces/aircraft/sopwith-triplane/cockpit.obj`) |
-| Hairline cracks, and white slivers in them | `scripts/aces/acweld.py AIRCRAFT`: welds, and repaints faces with no texture place. Look in the game's viewer: the Python viewer hides both |
+| Hairline cracks, and white slivers in them | `scripts/aces/acweld.py AIRCRAFT`: welds, and repaints faces with no texture place. Look in the game's viewer: the Python viewer hides both. Give the aircraft a row in its `WELDS`; `least` keeps the weld to the skin's large sheets, where markings stand proud of it as small pieces (the Staaken's hull, three sheets a millimetre apart) |
 | Bare sheet metal with nothing on it: pits, scratches, scuffs | `acrelief.worn`: the Pup's and the Triplane's `cowl()` |
 | A ring sight, or a windscreen with square corners | `scripts/aces/acsights.py`: the Snipe's and the Pup's `sights.py` |
 | A flat normal map: plywood joints and pins, sheet-metal seams and rivets, paint's grain | `scripts/aces/acrelief.py`: its TABLE, `ansaldo-sva5/relief.py`, `siemens-schuckert-d4/finishes.py`. A material of roughness 0 shows none. Preview at the roughness the material has: sheet relief over painted seams reads as crumpled foil at 3 |
