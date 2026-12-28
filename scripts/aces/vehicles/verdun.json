@@ -1,4 +1,7 @@
-// Verdun's hubs: its eight aerodromes, the walled city and the villages about it. `terrainfu roadnet` writes the roads between them to scenarios/verdun/_roads.ent.
+// Verdun's hubs: its eight aerodromes, the walled city and the villages about it. Six aerodromes are at their aprons, where
+// the roads that `terrainfu aerodromes` lays end. f1 and g3 are left as they were, optional: water lies all round g3, and f1 has
+// water on its other sides and the front on this, which no road may cross, so that no road can reach either of them until there
+// is a bridge. `terrainfu roadnet` writes the roads between them to scenarios/verdun/_roads.ent.
 //
 // A hub joins the road nearest it, within its `reach` (300 units, or as given here). The roads between hubs are the shortest:
 // a spanning tree of the hubs and each hub's two nearest, and any pair in "links". "drive" is the side the country drives on.
@@ -6,13 +9,13 @@
   "drive": "right",
   "hubs": [
     {"name": "f1", "kind": "aerodrome", "optional": true, "at": [-4125, -4125]},
-    {"name": "f2", "kind": "aerodrome", "optional": true, "at": [-3188, 4688]},
-    {"name": "f3", "kind": "aerodrome", "optional": true, "at": [-4312, -375]},
-    {"name": "f4", "kind": "aerodrome", "optional": true, "at": [-3562, 2062]},
-    {"name": "g1", "kind": "aerodrome", "optional": true, "at": [4125, 3750]},
-    {"name": "g2", "kind": "aerodrome", "optional": true, "at": [4875, 1125]},
+    {"name": "f2", "kind": "aerodrome", "at": [-3591, 4730]},
+    {"name": "f3", "kind": "aerodrome", "at": [-4645, -142]},
+    {"name": "f4", "kind": "aerodrome", "at": [-3980, 2020]},
+    {"name": "g1", "kind": "aerodrome", "at": [4529, 3785]},
+    {"name": "g2", "kind": "aerodrome", "at": [5279, 1160]},
     {"name": "g3", "kind": "aerodrome", "optional": true, "at": [4500, -938]},
-    {"name": "g4", "kind": "aerodrome", "optional": true, "at": [3000, -4688]},
+    {"name": "g4", "kind": "aerodrome", "at": [3350, -4927]},
     {"name": "verdun", "kind": "town", "at": [-1200, 2056]},
     {"name": "village-north", "kind": "village", "at": [-1486, 4418]},
     {"name": "village-west", "kind": "village", "at": [-3070, -975]},

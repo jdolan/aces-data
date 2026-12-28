@@ -4,7 +4,7 @@
 // a spanning tree of the hubs and each hub's two nearest, and any pair in "links". "drive" is the side the country drives on.
 //
 // An aerodrome's hub is the end of its road, the apron 22 units behind the hangars' back wall, where a lorry unloads: the layer
-// tracks-aerodromes of cappy.xcf, which `terrainfu tracks` lays from the field to the nearest road.
+// roads-aerodromes of cappy.xcf, which `terrainfu aerodromes` lays from the field to the nearest road.
 {
   "drive": "right",
   "hubs": [
