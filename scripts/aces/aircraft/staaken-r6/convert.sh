@@ -1,9 +1,9 @@
 #!/bin/bash
 # The Zeppelin-Staaken R.VI, from mgg8's model, at full detail, as it ships: convert.sh [OUT]. OUT defaults to this
 # checkout's target/aces/models/aircraft/staaken-r6, which it writes into: the steps after the conversion (the
-# wheels, the wings and tail, the normal and specular maps, the wear, the gunners' guns, the cabin and the ambient
-# occlusion) work on the data's own directory, and the clean skins go to src/aces/aircraft/staaken-r6. See
-# ../mgg8.py and spec.py, and target/aces/docs/models-staaken-r6.txt.
+# wheels, the wings and tail, the normal and specular maps, the wear, the gunners' guns, the cabin, the gunners'
+# stations and the ambient occlusion) work on the data's own directory, and the clean skins go to
+# src/aces/aircraft/staaken-r6. See ../mgg8.py and spec.py, and target/aces/docs/models-staaken-r6.txt.
 #
 # Needs a Python with numpy, scipy and pillow (ACES_PYTHON). The download is $ACES_SOURCES/zeppelin-staaken/.
 set -euo pipefail
@@ -44,6 +44,8 @@ fi
 "$PYTHON" -I "$HERE/$NAME/metals.py"
 # the cabin, built as a room within the hull in place of the source's, the skin opened behind its panes (windows.py)
 "$PYTHON" -I "$HERE/$NAME/cabin.py"
+# the gunners' stations mended: each ring's opening filled round it and given a throat, the hatch's box closed
+"$PYTHON" -I "$HERE/$NAME/stations.py"
 # the ambient occlusion of what ships: whatever writes an OBJ again drops it. It runs daylight.py, for the cabin
 "$PYTHON" -I "$Q/scripts/aces/acocclusion.py" $NAME
 # the sixteen wheels thinned of what nobody sees, which keeps the aircraft within 250,000 triangles with its cabin

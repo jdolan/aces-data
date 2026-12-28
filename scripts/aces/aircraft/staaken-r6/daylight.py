@@ -7,8 +7,9 @@ game keeps its ambient light from a vertex by that, and all of the cabin is in t
 in the dark: the panel, the floor and the frames were all but black (the Orchestrator's frames of 28 December). A
 cabin with nine windows is not dark: the light that comes in is thrown about it.
 
-Here the room's vertexes, which are those that cabin.py wrote after its mark, are baked again with only what stands
-in the room casting on them: the seats, the window frames and their tubes, the controls and the instruments. The
+Here the room's vertexes, which are those that cabin.py wrote after its mark, as far as the mark of the next script
+to build (stations.py), are baked again with only what stands in the room casting on them: the seats, the window
+frames and their tubes, the controls and the instruments. The
 room's own shell (its walls, roof, floor and bulkheads, with the sill and the pedestal, which are of the bulkhead's
 panel) and the hull about it cast nothing, so that each vertex has the light of the open, less what the things
 beside it keep from it.
@@ -30,6 +31,7 @@ import aofu  # noqa: E402
 AIRCRAFT = 'staaken-r6'
 M = 'aircraft/%s/' % AIRCRAFT
 MARK = '# staaken-r6/cabin.py: the cabin, built as a room within the hull'
+NEXT = '# staaken-r6/'          # how the mark of each of the aircraft's scripts begins
 # the room's shell, which casts nothing: the walls and the rear bulkhead, the roof, the floor and the door, the front
 # bulkhead with the sill and the pedestal, and the panes
 SHELL = (M + 'cabin', M + 'cloth', M + 'boards', M + 'panel', M + 'glass')
@@ -53,12 +55,13 @@ def main():
     if MARK not in lines:
         sys.exit('daylight.py: %s has no cabin: run cabin.py first' % path)
     mark = lines.index(MARK)
+    end = next((k for k in range(mark + 1, len(lines)) if lines[k].startswith(NEXT)), len(lines))
     before = [sum(l.startswith(kind) for l in lines[:mark]) for kind in ('v ', 'vn ')]
-    rows = [k for k in range(mark, len(lines)) if lines[k].startswith('v ')]
+    rows = [k for k in range(mark, end) if lines[k].startswith('v ')]
     v = np.array([[float(a) for a in lines[k].split()[1:4]] for k in rows])
-    vn = np.array([[float(a) for a in l.split()[1:4]] for l in lines[mark:] if l.startswith('vn ')])
+    vn = np.array([[float(a) for a in l.split()[1:4]] for l in lines[mark:end] if l.startswith('vn ')])
     normals, standing, material = np.zeros_like(v), [], None
-    for line in lines[mark:]:
+    for line in lines[mark:end]:
         if line.startswith('usemtl '):
             material = line.split()[1]
         elif line.startswith('f '):
