@@ -1,78 +1,154 @@
 {
- "coaming": {
+ "alloy": {
   "classes": {
-   "leather": 1.0
+   "aluminium": 1.0
   },
   "default": {
-   "gloss_median": 18.4,
-   "spec_mean": 0.129
+   "gloss_median": 110.0,
+   "spec_mean": 0.55
   },
-  "specularity": 1.25
+  "specularity": 2.25
  },
- "fuselage": {
-  "black-death": {
-   "gloss_median": 15.5,
-   "spec_mean": 0.18
-  },
-  "black-maria": {
-   "gloss_median": 15.5,
-   "spec_mean": 0.18
-  },
-  "black-prince": {
-   "gloss_median": 15.5,
-   "spec_mean": 0.18
-  },
-  "black-roger": {
-   "gloss_median": 15.5,
-   "spec_mean": 0.18
-  },
-  "black-sheep": {
-   "gloss_median": 15.5,
-   "spec_mean": 0.18
-  },
+ "brass": {
   "classes": {
-   "aluminium": 0.0747,
-   "lacquer": 0.1558,
-   "leather": 0.0325,
-   "linen": 0.6597,
-   "paint": 0.0314,
-   "rubber": 0.0236,
-   "wood": 0.0223
+   "brass": 1.0
   },
   "default": {
-   "gloss_median": 15.5,
-   "spec_mean": 0.18
+   "gloss_median": 220.0,
+   "spec_mean": 0.58
   },
-  "dixie": {
-   "gloss_median": 15.5,
-   "spec_mean": 0.18
+  "specularity": 3.0
+ },
+ "dials": {
+  "classes": {
+   "gauge": 1.0
+  },
+  "default": {
+   "gloss_median": 556.4,
+   "spec_mean": 0.511
+  },
+  "specularity": 3.6
+ },
+ "fittings": {
+  "classes": {
+   "lacquer": 0.1392,
+   "leather": 0.0392,
+   "linen": 0.0598,
+   "paint": 0.1763,
+   "rubber": 0.0501,
+   "wood": 0.1575
+  },
+  "default": {
+   "gloss_median": 50.7,
+   "spec_mean": 0.213
   },
   "specularity": 3.25
  },
- "gun": {
+ "fuselage": {
+  "black-death": {
+   "gloss_median": 20.5,
+   "spec_mean": 0.245
+  },
+  "black-maria": {
+   "gloss_median": 20.5,
+   "spec_mean": 0.245
+  },
+  "black-prince": {
+   "gloss_median": 20.5,
+   "spec_mean": 0.245
+  },
+  "black-roger": {
+   "gloss_median": 20.5,
+   "spec_mean": 0.245
+  },
+  "black-sheep": {
+   "gloss_median": 20.5,
+   "spec_mean": 0.245
+  },
   "classes": {
-   "aluminium": 0.0969,
-   "blued": 0.5552,
-   "brass": 0.0248,
-   "lacquer": 0.0965,
-   "leather": 0.1394,
-   "steel": 0.0873
+   "aluminium": 0.1845,
+   "linen": 0.3627,
+   "paint": 0.0155
   },
   "default": {
-   "gloss_median": 67.3,
-   "spec_mean": 0.353
+   "gloss_median": 20.5,
+   "spec_mean": 0.245
   },
-  "specularity": 3.5
+  "dixie": {
+   "gloss_median": 20.5,
+   "spec_mean": 0.245
+  },
+  "specularity": 2.75
+ },
+ "gun": {
+  "classes": {
+   "linen": 0.1914
+  },
+  "default": {
+   "gloss_median": 14.2,
+   "spec_mean": 0.101
+  },
+  "specularity": 1.0
+ },
+ "iron": {
+  "classes": {
+   "iron": 1.0
+  },
+  "default": {
+   "gloss_median": 70.0,
+   "spec_mean": 0.32
+  },
+  "specularity": 2.0
+ },
+ "propeller": {
+  "classes": {
+   "lacquer": 0.6587,
+   "linen": 0.0986
+  },
+  "default": {
+   "gloss_median": 284.6,
+   "spec_mean": 0.338
+  },
+  "specularity": 3.25
+ },
+ "tail": {
+  "black-death": {
+   "gloss_median": 15.8,
+   "spec_mean": 0.109
+  },
+  "black-maria": {
+   "gloss_median": 15.8,
+   "spec_mean": 0.109
+  },
+  "black-prince": {
+   "gloss_median": 15.8,
+   "spec_mean": 0.109
+  },
+  "black-roger": {
+   "gloss_median": 15.8,
+   "spec_mean": 0.109
+  },
+  "black-sheep": {
+   "gloss_median": 15.8,
+   "spec_mean": 0.109
+  },
+  "classes": {
+   "linen": 0.6603
+  },
+  "default": {
+   "gloss_median": 15.8,
+   "spec_mean": 0.109
+  },
+  "specularity": 1.0
  },
  "wings": {
   "classes": {
-   "aluminium": 0.1035,
-   "linen": 0.8965
+   "linen": 0.7034
   },
   "default": {
-   "gloss_median": 15.1,
-   "spec_mean": 0.15
+   "gloss_median": 15.8,
+   "spec_mean": 0.109
   },
-  "specularity": 2.25
+  "specularity": 1.0
  }
 }

@@ -166,15 +166,16 @@ def post(height):
     return rows
 
 
-def ring_sight(mesh, old, centre, foot):
+def ring_sight(mesh, old, centre, foot, like=None):
     """Replaces the faces `old` with a ring at `centre`, facing along x, and its post up from the height `foot`; the
-    new faces take the old ones' material. Says how many they are, or 0 if `old` is them already."""
+    new faces take the old ones' material. Where the gun has no sight to replace, `old` is empty and the new faces
+    go with the faces `like`, in their material, which stay. Says how many they are, or 0 if `old` is them already."""
     sides, rows = 12, post(centre[1] - foot)
     count = 48 * 8 * 2 + sum(sides * (2 if high[1] > 1e-6 else 1) for _, high, _, _ in rows)
     if len(old) == count:
         return 0
-    grey = float(np.mean([mesh.grey[c[0]] for f in old for c in f[2]]))
-    at = old[0][1]
+    grey = float(np.mean([mesh.grey[c[0]] for f in old or like for c in f[2]]))
+    at = (old or like)[0][1]
     mesh.drop(old)
     nose = np.array((1.0, 0.0, 0.0))
     turn = np.arange(48) * 2 * np.pi / 48

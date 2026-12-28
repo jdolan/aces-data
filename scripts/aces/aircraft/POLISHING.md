@@ -226,7 +226,7 @@ propellers, skids and wheel covers; copy from another aircraft's folder what hol
 | A FlightGear model whose `.ac` names its objects | `raf-be12/finishes.py` (`parts_of`, `metal`, `centre`), `albatros-d1/finishes.py` |
 | A FlightGear (Baranger) one-sheet model, cowl cut from the fuselage | `breguet-14/parts.py` (`cut`, `lay_cowl`), `handley-page-o400/finishes.py` (`lay_rods`, `lay_flat`, `lay_tyres`) |
 | An X-Plane model with no part names (pieces by face count and box) | `nieuport-17/finishes.py`, `spad-s13/finishes.py`, `pfalz-d3/finishes.py` + `skin.py` |
-| A palette model (parts sample colour swatches) | `sopwith-triplane/finishes.py`, `siemens-schuckert-d4/finishes.py` |
+| A palette model (parts sample colour swatches) | `siemens-schuckert-d4/finishes.py` |
 | A converter that bakes its own atlases | `halberstadt-d3/convert.py` (`lay_tiles`, `write_paints`, `rod`) |
 | Parts in bands of an atlas | `fokker-d8/finishes.py` (`band`, `move`, `paint`) |
 | An mgg8 aircraft's sheet metal on a material of its own, `nose`, to be tuned apart from the canvas | `scripts/aces/acnose.py`, with `also=dict(nose=NOSE)` in the detail recipe: `sopwith-snipe`, `sopwith-dolphin`; a FlightGear skin: `sopwith-camel/nose.py` |
@@ -240,7 +240,7 @@ propellers, skids and wheel covers; copy from another aircraft's folder what hol
 | Engines, valve covers, radiators, cylinders | `raf-se5a/engine_bay.py`, `albatros-d1/engine.py`, `albatros-c3/radiator.py`, `acpainters.py` (`cylinder`, `crankcase`) |
 | Aileron hit boxes, one to each aileron (`check_aces` refuses open air in one) | `scripts/aces/acailerons.py AIRCRAFT` |
 | A Lewis gun, on a wing or a gunner's post: this repository's own, never a source's | `scripts/aces/aclewis.py AIRCRAFT`; its pictures, `aclewis.py --paint` |
-| A cockpit with clock faces and no controls | `scripts/aces/acfittings.py AIRCRAFT`: the Sopwith Triplane's panel, stick, rudder bar, throttle and trim wheel |
+| A cockpit with clock faces and no controls | `scripts/aces/acfittings.py AIRCRAFT`: the X-Plane Sopwith Triplane's panel, stick, rudder bar, throttle and trim wheel (`src/aces/aircraft/sopwith-triplane/cockpit.obj`) |
 | Hairline cracks, and white slivers in them | `scripts/aces/acweld.py AIRCRAFT`: welds, and repaints faces with no texture place. Look in the game's viewer: the Python viewer hides both |
 | Bare sheet metal with nothing on it: pits, scratches, scuffs | `acrelief.worn`: the Pup's and the Triplane's `cowl()` |
 | A ring sight, or a windscreen with square corners | `scripts/aces/acsights.py`: the Snipe's and the Pup's `sights.py` |
@@ -249,7 +249,7 @@ propellers, skids and wheel covers; copy from another aircraft's folder what hol
 | Gunners' rings, posts and guns on a mounting | `handley-page-o400/fittings.py` (`rings`, `post`, `tube`), `caproni-ca3/guns.py`, `breguet-14/fittings.py` `stanchions` |
 | Wires that end in the air, or ribbon wires | `fokker-e3/wires.py`, `albatros-d3/finishes.py` (`wire_of`, `rod`) |
 | Spoked wheels from covered ones | `caudron-g3/finishes.py` `wheels`, `breguet-14/fittings.py` `wheels` |
-| Instruments, board, bulkhead | `caudron-g3/bulkhead.py` (add to its `AIRCRAFT`), `airco-dh2/board.py` (notched), `sopwith-dolphin/board.py`, `handley-page-o400/fittings.py` `board`, `sopwith-triplane/fittings.py`, `staaken-r6/board.py` |
+| Instruments, board, bulkhead | `caudron-g3/bulkhead.py` (add to its `AIRCRAFT`), `airco-dh2/board.py` (notched), `sopwith-dolphin/board.py`, `handley-page-o400/fittings.py` `board`, `staaken-r6/board.py` |
 | Glass panes that are blind from inside | `staaken-r6/windows.py`, `cabin.py` |
 | Crosses: ragged, soft or lost | `fokker-e3/crosses.py`, `albatros-b2/crosses.py`, `albatros-c3/clean.py`, `albatros-d3/paint.py` |
 | Plywood or a fuselage drawn afresh, varnished | `albatros-d1/plywood.py`, `ansaldo-sva5/plywood.py`, `albatros-d5/plywood.py`, `varnish.py` |

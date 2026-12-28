@@ -248,9 +248,13 @@ def split(P, N, U, d):
 def cut(P, N, U, label, piece, spec):
     """Cuts the control surfaces that the source has welded into their wings out of them, along the hinge:
     spec.CUTS, each (test(label, lo, hi) of the pieces, the hinge's x, the |y| outboard of which it lies).
-    The faces that cross the hinge are split there, and those aft of it are pieces of their own."""
+    The faces that cross the hinge are split there, and those aft of it are pieces of their own. A fourth
+    value is how far nose up the source stands, in degrees: the hinge's x is then the levelled aircraft's,
+    for a hinge that the source's paint draws square to its wing, where the wing's rise would slant a cut
+    made at one x of the source."""
     P, N, U, label, piece = list(P), list(N), list(U), list(label), list(piece)
-    for test, x, outboard in getattr(spec, 'CUTS', ()):
+    for test, x, outboard, *stands in getattr(spec, 'CUTS', ()):
+        along = np.array((np.cos(np.radians(stands[0])), 0.0, np.sin(np.radians(stands[0]))) if stands else (1.0, 0.0, 0.0))
         q = np.array(P)
         k = np.array(piece)
         chosen = [j for j in np.unique(k) if test(label[int(np.nonzero(k == j)[0][0])], q[k == j].reshape(-1, 3).min(0),
@@ -264,7 +268,7 @@ def cut(P, N, U, label, piece, spec):
                 if np.abs(v[:, 1]).min() < outboard - 0.005:
                     continue
                 side = 1 if v[:, 1].mean() > 0 else -1
-                d = v[:, 0] - x
+                d = v @ along - x
                 if d.max() <= 1e-4:
                     piece[i] = fresh[side]
                 elif d.min() < -1e-4:

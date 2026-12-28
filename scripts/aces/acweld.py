@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Closes the hairline cracks in an aircraft's skin where its source left neighbouring vertices apart (Jay, 26 December,
-of the Sopwith Triplane): each vertex on an open edge of the skin is drawn to the others close by, and one that lies
+of the X-Plane Sopwith Triplane, since replaced): each vertex on an open edge of the skin is drawn to the others close by, and one that lies
 along another edge of the skin onto that edge, but never so that a face turns over. A face drawn from both sides counts
 once, or the edges of the source's two-sided wings would not show as open. The source also left many faces with no place
 on their sheet, so that they showed its white corner wherever a seam still parts: each takes the paint of the surface it
@@ -24,22 +24,19 @@ sys.path.insert(0, HERE)
 from rewood import MODELS
 import acmaterials as am
 
-# each aircraft's skin materials, by the last part of their names; how far apart two vertices of open edges are welded,
-# and how near another's open edge a vertex is drawn onto it, in metres
-WELDS = {
-    'sopwith-triplane': dict(materials=('wings',), weld=0.0035, onto=0.0035,
-                             # the faces left at (0, 0): the texel of the dope above, and of the linen below
-                             blank={'wings': ((0.4883, 0.8828), (0.4883, 0.6719))},
-                             # the sheets whose white margin, which tiled and edge coordinates sample, takes paint
-                             margin={'wings': ((909, 573, 98), (756, 804, 98))},
-                             # inner faces of the linen show through the dope at the ribs: what stays pale, the
-                             # roundels' discs on the sheet at 1024 and the bare metal below a line, and the dope's texel
-                             under={'wings': (((909, 573, 98), (756, 804, 98)), 918, (0.4883, 0.8828))},
-                             # the materials whose seam walls and turned faces take their surface's normal
-                             smooth=('wings',),
-                             # how narrow a face is that is shaded as the surface about it where it folds, in metres
-                             fold=0.008),
-}
+# Each aircraft's skin, by these keys. None is listed now: the X-Plane Sopwith Triplane, which this was written for,
+# has given way to another model.
+#   materials  the skin's materials, by the last part of their names
+#   weld, onto how far apart two vertices of open edges are welded, and how near another's open edge a vertex is
+#              drawn onto it, in metres
+#   blank      {material: (uv above, uv below)}: the texel that a face left at (0, 0) takes, of the dope above and
+#              of the linen below
+#   margin     {material: discs}: the sheets whose white margin, which tiled and edge coordinates sample, takes paint
+#   under      {material: (discs, row, uv)}: inner faces of the linen show through the dope at the ribs: what stays
+#              pale, the roundels' discs and the bare metal below a row of the sheet, and the dope's texel
+#   smooth     the materials whose seam walls and turned faces take their surface's normal
+#   fold       how narrow a face is that is shaded as the surface about it where it folds, in metres
+WELDS = {}
 
 
 WELDED = '# acweld.py: welded'
