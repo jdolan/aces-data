@@ -1,0 +1,14 @@
+{
+  "title": "staff car",
+  "kind": "road",
+  "served": [1914, 1918],
+  "teams": "civilian entente central",
+  "health": 80,
+  "points": 2,
+  "mins": [-2.0, -0.91, 0.0],
+  "maxs": [2.3, 0.91, 1.7],
+  "wheelbase": 2.7,
+  "track": 1.45,
+  "length": 4.6,
+  "speed": 9.0
+}

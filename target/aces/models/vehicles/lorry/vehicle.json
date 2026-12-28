@@ -1,0 +1,14 @@
+{
+  "title": "3-ton lorry",
+  "kind": "road",
+  "served": [1914, 1918],
+  "teams": "civilian entente central",
+  "health": 120,
+  "points": 1,
+  "mins": [-3.2, -1.21, 0.0],
+  "maxs": [3.0, 1.21, 2.6],
+  "wheelbase": 3.6,
+  "track": 1.85,
+  "length": 6.4,
+  "speed": 6.0
+}
