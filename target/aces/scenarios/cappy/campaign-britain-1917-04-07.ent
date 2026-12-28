@@ -2535,3 +2535,36 @@ far east and it is a long way back."
 	"angle" "172"
 }
 // The end of the machine guns along the front
+
+// Parked aircraft, placed by scripts/aces/place_parked_aircraft.py: do not edit between these lines.
+
+// Vert Galant
+{
+	"classname" "misc_aircraft_team1"
+	"origin" "-6951.95 -1579.9 379"
+	"angle" "9.37"
+	"aircraft" "sopwith-pup"
+}
+
+{
+	"classname" "misc_aircraft_team1"
+	"origin" "-6951.95 -1509.9 379"
+	"angle" "1.83"
+	"aircraft" "sopwith-pup"
+}
+
+{
+	"classname" "misc_aircraft_team1"
+	"origin" "-6951.95 -1439.9 379"
+	"angle" "7.73"
+	"aircraft" "sopwith-pup"
+}
+
+{
+	"classname" "misc_aircraft_team1"
+	"origin" "-6951.95 -1369.9 379"
+	"angle" "347.33"
+	"aircraft" "sopwith-pup"
+}
+
+// End of the parked aircraft.

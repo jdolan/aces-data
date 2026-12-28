@@ -2163,3 +2163,65 @@ back to a field of ours. Any field will do."
 	"angle" "172"
 }
 // The end of the machine guns along the front
+
+// Parked aircraft, placed by scripts/aces/place_parked_aircraft.py: do not edit between these lines.
+
+// Bertangles
+{
+	"classname" "misc_aircraft_team1"
+	"origin" "-7136.4 3213.5 524"
+	"angle" "347.22"
+	"aircraft" "sopwith-snipe"
+}
+
+{
+	"classname" "misc_aircraft_team1"
+	"origin" "-7136.4 3283.5 524"
+	"angle" "359.75"
+	"aircraft" "sopwith-snipe"
+}
+
+{
+	"classname" "misc_aircraft_team1"
+	"origin" "-7136.4 3353.5 524"
+	"angle" "9.37"
+	"aircraft" "sopwith-snipe"
+}
+
+{
+	"classname" "misc_aircraft_team1"
+	"origin" "-7136.4 3423.5 524"
+	"angle" "3.49"
+	"aircraft" "sopwith-snipe"
+}
+
+// Vert Galant
+{
+	"classname" "misc_aircraft_team1"
+	"origin" "-6951.81 -1579.9 379"
+	"angle" "353.22"
+	"aircraft" "sopwith-camel"
+}
+
+{
+	"classname" "misc_aircraft_team1"
+	"origin" "-6951.81 -1509.9 379"
+	"angle" "346.38"
+	"aircraft" "sopwith-camel"
+}
+
+{
+	"classname" "misc_aircraft_team1"
+	"origin" "-6951.81 -1439.9 379"
+	"angle" "5.53"
+	"aircraft" "sopwith-camel"
+}
+
+{
+	"classname" "misc_aircraft_team1"
+	"origin" "-6951.81 -1369.9 379"
+	"angle" "5.12"
+	"aircraft" "sopwith-camel"
+}
+
+// End of the parked aircraft.

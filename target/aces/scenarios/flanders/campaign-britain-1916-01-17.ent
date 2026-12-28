@@ -1791,3 +1791,36 @@ Bring the two-seater home, and yourself."
 	"angle" "198"
 }
 // The end of the machine guns along the front
+
+// Parked aircraft, placed by scripts/aces/place_parked_aircraft.py: do not edit between these lines.
+
+// Vlamertinge
+{
+	"classname" "misc_aircraft_team1"
+	"origin" "-6297.66 -2208.18 23.56"
+	"angle" "14.47"
+	"aircraft" "bristol-scout"
+}
+
+{
+	"classname" "misc_aircraft_team1"
+	"origin" "-6307.1 -2141.01 23.56"
+	"angle" "357.72"
+	"aircraft" "bristol-scout"
+}
+
+{
+	"classname" "misc_aircraft_team1"
+	"origin" "-6316.84 -2071.69 23.56"
+	"angle" "9.51"
+	"aircraft" "bristol-scout"
+}
+
+{
+	"classname" "misc_aircraft_team1"
+	"origin" "-6326.59 -2002.37 23.56"
+	"angle" "15.73"
+	"aircraft" "bristol-scout"
+}
+
+// End of the parked aircraft.

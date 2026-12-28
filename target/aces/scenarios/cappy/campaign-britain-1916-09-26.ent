@@ -842,3 +842,65 @@ and bet that scouts will be there to defend them."
 	"angle" "172"
 }
 // The end of the machine guns along the front
+
+// Parked aircraft, placed by scripts/aces/place_parked_aircraft.py: do not edit between these lines.
+
+// Vert Galant
+{
+	"classname" "misc_aircraft_team1"
+	"origin" "-6952.15 -1579.9 379"
+	"angle" "351.67"
+	"aircraft" "nieuport-17"
+}
+
+{
+	"classname" "misc_aircraft_team1"
+	"origin" "-6952.15 -1509.9 379"
+	"angle" "0.07"
+	"aircraft" "nieuport-17"
+}
+
+{
+	"classname" "misc_aircraft_team1"
+	"origin" "-6952.15 -1439.9 379"
+	"angle" "356.79"
+	"aircraft" "nieuport-17"
+}
+
+{
+	"classname" "misc_aircraft_team1"
+	"origin" "-6952.15 -1369.9 379"
+	"angle" "6.71"
+	"aircraft" "nieuport-17"
+}
+
+// Bernes
+{
+	"classname" "misc_aircraft_team2"
+	"origin" "5293.3 3607.9 442"
+	"angle" "175.84"
+	"aircraft" "albatros-d1"
+}
+
+{
+	"classname" "misc_aircraft_team2"
+	"origin" "5293.3 3537.9 442"
+	"angle" "169.36"
+	"aircraft" "albatros-d1"
+}
+
+{
+	"classname" "misc_aircraft_team2"
+	"origin" "5293.3 3467.9 442"
+	"angle" "175.66"
+	"aircraft" "albatros-d1"
+}
+
+{
+	"classname" "misc_aircraft_team2"
+	"origin" "5293.3 3397.9 442"
+	"angle" "187.92"
+	"aircraft" "albatros-d1"
+}
+
+// End of the parked aircraft.

@@ -1514,3 +1514,123 @@ Each minute held scores 5 objective points. Ten minutes completes the objective.
 	"angle" "172"
 }
 // The end of the machine guns along the front
+
+// Parked aircraft, placed by scripts/aces/place_parked_aircraft.py: do not edit between these lines.
+
+// Bertangles
+{
+	"classname" "misc_aircraft_team1"
+	"origin" "-7136.21 3213.5 524.14"
+	"angle" "356.54"
+	"aircraft" "sopwith-camel"
+}
+
+{
+	"classname" "misc_aircraft_team1"
+	"origin" "-7136.36 3283.5 524.14"
+	"angle" "353.38"
+	"aircraft" "spad-s13"
+}
+
+{
+	"classname" "misc_aircraft_team1"
+	"origin" "-7136.45 3353.5 524.14"
+	"angle" "346.31"
+	"aircraft" "spad-s7"
+}
+
+{
+	"classname" "misc_aircraft_team1"
+	"origin" "-7136.28 3423.5 524.14"
+	"angle" "348.2"
+	"aircraft" "sopwith-triplane"
+}
+
+// Cappy
+{
+	"classname" "misc_aircraft_team2"
+	"origin" "6960.05 1395.5 421.94"
+	"angle" "188.47"
+	"aircraft" "staaken-r6"
+}
+
+{
+	"classname" "misc_aircraft_team2"
+	"origin" "6952.49 1325.5 421.94"
+	"angle" "192.26"
+	"aircraft" "albatros-d3"
+}
+
+{
+	"classname" "misc_aircraft_team2"
+	"origin" "6952.5 1255.5 421.94"
+	"angle" "181.71"
+	"aircraft" "pfalz-d3"
+}
+
+{
+	"classname" "misc_aircraft_team2"
+	"origin" "6951.95 1185.5 421.94"
+	"angle" "167.09"
+	"aircraft" "fokker-dr1"
+}
+
+// Vert Galant
+{
+	"classname" "misc_aircraft_team1"
+	"origin" "-6951.81 -1579.9 379"
+	"angle" "3.91"
+	"aircraft" "sopwith-camel"
+}
+
+{
+	"classname" "misc_aircraft_team1"
+	"origin" "-6952.1 -1509.9 379"
+	"angle" "349.96"
+	"aircraft" "raf-se5a"
+}
+
+{
+	"classname" "misc_aircraft_team1"
+	"origin" "-6951.81 -1439.9 379"
+	"angle" "350.87"
+	"aircraft" "sopwith-camel"
+}
+
+{
+	"classname" "misc_aircraft_team1"
+	"origin" "-6951.96 -1369.9 379"
+	"angle" "355.11"
+	"aircraft" "spad-s13"
+}
+
+// Peronne
+{
+	"classname" "misc_aircraft_team2"
+	"origin" "4924.49 -3213.5 363"
+	"angle" "182.7"
+	"aircraft" "albatros-d3"
+}
+
+{
+	"classname" "misc_aircraft_team2"
+	"origin" "4924.5 -3283.5 363"
+	"angle" "178.07"
+	"aircraft" "pfalz-d3"
+}
+
+{
+	"classname" "misc_aircraft_team2"
+	"origin" "4923.95 -3353.5 363"
+	"angle" "169.3"
+	"aircraft" "fokker-dr1"
+}
+
+{
+	"classname" "misc_aircraft_team2"
+	"origin" "4924.6 -3423.5 363"
+	"angle" "190.35"
+	"aircraft" "albatros-d5"
+}
+
+// End of the parked aircraft.

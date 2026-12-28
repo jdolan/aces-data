@@ -1289,3 +1289,65 @@ Closing two completes the objective; 20 objective points ends the match."
 	"angle" "172"
 }
 // The end of the machine guns along the front
+
+// Parked aircraft, placed by scripts/aces/place_parked_aircraft.py: do not edit between these lines.
+
+// Vert Galant
+{
+	"classname" "misc_aircraft_team1"
+	"origin" "-6958.66 -1579.9 379"
+	"angle" "351.08"
+	"aircraft" "handley-page-o400"
+}
+
+{
+	"classname" "misc_aircraft_team1"
+	"origin" "-6958.66 -1509.9 379"
+	"angle" "348.86"
+	"aircraft" "handley-page-o400"
+}
+
+{
+	"classname" "misc_aircraft_team1"
+	"origin" "-6958.66 -1439.9 379"
+	"angle" "8.02"
+	"aircraft" "handley-page-o400"
+}
+
+{
+	"classname" "misc_aircraft_team1"
+	"origin" "-6958.66 -1369.9 379"
+	"angle" "353.95"
+	"aircraft" "handley-page-o400"
+}
+
+// Cartigny
+{
+	"classname" "misc_aircraft_team2"
+	"origin" "5669.45 -6900.8 562"
+	"angle" "193.08"
+	"aircraft" "staaken-r6"
+}
+
+{
+	"classname" "misc_aircraft_team2"
+	"origin" "5663.25 -6970.8 562"
+	"angle" "167.57"
+	"aircraft" "aeg-g4"
+}
+
+{
+	"classname" "misc_aircraft_team2"
+	"origin" "5669.45 -7040.8 562"
+	"angle" "187.11"
+	"aircraft" "staaken-r6"
+}
+
+{
+	"classname" "misc_aircraft_team2"
+	"origin" "5664.59 -7110.8 562"
+	"angle" "189.79"
+	"aircraft" "gotha-g5"
+}
+
+// End of the parked aircraft.
