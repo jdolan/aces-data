@@ -21,8 +21,9 @@ Wind in the Wires. `scripts/aces/vehicle_glb.py` converts it:
   300 m. The rest is the material `body`.
 - The glTF's base colour is the `diffusemap`, brightened, as the model's is dark; its OpenGL normal map has its green
   inverted, to the DirectX-style that the engine reads; and its roughness, inverted, is the `specularmap`.
-- The skins are the model's own field grey (`team2`), the same in khaki with a roundel, for a lorry that the Entente
-  captured (`team1`), the civilian's, which is the model's colour turned to brown, and a burnt-out wreck's. The roofs'
-  textures are painted by the script.
-
-The model is one piece, so its wheels do not turn.
+- The skins are the model's own field grey (`team2`), the civilian's, which is the model's colour turned to brown, and a
+  burnt-out wreck's. The lorry served the Central Powers alone, and has no skin of the Entente's. The roofs' textures are
+  painted by the script.
+- Its wheels are cut out of the mesh, as the faces within the tyres' radius of each axle, in the band of the track that
+  the tyres are in: `wheels_front.obj` and `wheels_rear.obj` are the two axles' tyres and hubs, which the client turns as
+  the lorry rolls, and `hull.obj` is what is left. `german-lorry.obj` is the whole of it, which is drawn from afar.

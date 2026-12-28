@@ -10,5 +10,32 @@
   "wheelbase": 5.04,
   "track": 1.54,
   "length": 9.6,
-  "speed": 12.0
+  "speed": 12.0,
+  "hull": "hull.obj",
+  "parts": [
+    {
+      "name": "front wheels",
+      "model": "wheels_front.obj",
+      "driver": "wheels",
+      "pivot": [2.573, 0.0, 0.735],
+      "axis": [0, 1, 0],
+      "radius": 0.722
+    },
+    {
+      "name": "middle wheels",
+      "model": "wheels_middle.obj",
+      "driver": "wheels",
+      "pivot": [0.159, 0.0, 0.735],
+      "axis": [0, 1, 0],
+      "radius": 0.722
+    },
+    {
+      "name": "rear wheels",
+      "model": "wheels_rear.obj",
+      "driver": "wheels",
+      "pivot": [-2.466, 0.0, 0.735],
+      "axis": [0, 1, 0],
+      "radius": 0.722
+    }
+  ]
 }

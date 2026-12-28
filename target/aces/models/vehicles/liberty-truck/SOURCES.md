@@ -21,8 +21,9 @@ Jay Dolan, Aces: Wind in the Wires. `scripts/aces/vehicle_glb.py` converts it:
   300 m. The rest is the material `body`.
 - The glTF's base colour is the `diffusemap`, brightened, as the model's is dark; its OpenGL normal map has its green
   inverted, to the DirectX-style that the engine reads; and its roughness, inverted, is the `specularmap`.
-- The skins are the model's own olive drab (`team1`), the same in field grey with a cross, for a truck of the Central
-  Powers' that the Entente's lost (`team2`), the civilian's, which is the model's colour turned, and a burnt-out
-  wreck's. The roofs' textures are painted by the script.
-
-The model is one piece, so its wheels do not turn.
+- The skins are the model's own olive drab (`team1`), the civilian's, which is the model's colour turned, and a burnt-out
+  wreck's. The Liberty served the Entente alone, and has no skin of the Central Powers'. The roofs' textures are painted by the
+  script.
+- Its wheels are cut out of the mesh, as the faces within the tyres' radius of each axle, in the band of the track that
+  the tyres are in: `wheels_front.obj` and `wheels_rear.obj` are the two axles' tyres and hubs, which the client turns as
+  the truck rolls, and `hull.obj` is what is left. `liberty-truck.obj` is the whole of it, which is drawn from afar.

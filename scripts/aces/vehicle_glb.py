@@ -5,10 +5,15 @@
 
 VEHICLE is a key of `VEHICLES` below, which says what the vehicle is, and what its model does not: its real wheelbase, the
 years it served and for whom, and how its tarpaulin and its skins are painted. A vehicle that comes after is one more entry.
-It writes `VEHICLE.obj`, its materials, `vehicle.json` and the three skins, `team1.skin`, `team2.skin` and `wreck.skin`.
-The model is one mesh and one material, so its wheels do not turn, and the body and the tarpaulin are two materials of the
-game's: the tarpaulin's top, if the vehicle has one, is cut out as `roof`, which a skin marks, with the roundel or the cross, as
-the stand-ins' roofs are, for a pilot who sees it from 300 m. The rest, the `body`, keeps the model's own texture.
+It writes `VEHICLE.obj`, its materials, `vehicle.json` and the skins of the teams that used it: `team1.skin` for the
+Entente's, `team2.skin` for the Central Powers', and `wreck.skin`; and `variant1.skin` and on, if the vehicle has variants, which
+are its body in other hues, one of which the client draws each in place of its team's, by its entity's number, as a train's cars
+are not all of a colour.
+The model is one mesh and one material. Its wheels are cut out of it, as the wheels of each axle, each a model of its own that the
+client turns as the vehicle rolls, and what is left is `hull.obj`; `VEHICLE.obj` is the whole of it, which is drawn from afar, where
+a wheel is a few pixels. The body and the tarpaulin are two materials of the game's: the tarpaulin's top, if the vehicle has one, is
+cut out as `roof`, which a skin marks, with the roundel or the cross, as the stand-ins' roofs are, for a pilot who sees it from
+300 m. The rest, the `body`, keeps the model's own texture.
 
 The glTF is y up, and the file's nodes may turn and scale the mesh, as Sketchfab's do: they are applied. Its front is toward -x
 and its left toward +z unless the vehicle's `front` says another way: this is a rotation of the axes, not a mirror, and the
@@ -20,8 +25,8 @@ A material's PBR maps become Quetoo's, as fbx2obj.py does: the base colour, dark
 diffusemap; the glTF's OpenGL normal map has its green inverted, to the DirectX-style that the engine reads; and the
 specularmap is the roughness, inverted, as the intensity of the sheen. The model's colours are dark, and are brightened by its
 `gain`. The skin of the team that used the vehicle is the model's own colours; the other team's is a recolour, a vehicle that
-it captured; the civilian's, which is the model as it stands in a scenario with no team, is its hue turned, a commercial
-vehicle's.
+it captured, and only if its `teams` lists it, as the client reads the skins of the teams that a type lists and a wreck's, and no
+more; the civilian's, which is the model as it stands in a scenario with no team, is its hue turned, a commercial vehicle's.
 
 Needs numpy and Pillow.
 """
@@ -45,37 +50,60 @@ DATA = os.path.normpath(os.path.join(HERE, '..', '..'))
 # or None for a vehicle with no tarpaulin. `front` is where the model's front is in the glTF, as its x and z; `axles` is how
 # many it has, which the first and the last of give the wheelbase; `length`, if there is one, is the real length that
 # the model is scaled to, in place of its wheelbase; `civilian` is a `hue` turn or a `tint` for the civilian's skin; `kind` is
-# `road` unless it is `rail`.
+# `road` unless it is `rail`. `wheels` says where its wheels are, in the model's metres once it is scaled, which no one can find
+# for it: the x of each axle, in the order that they are named, the radius of the tyres, the least and the most of |y| that a wheel
+# is in, so that the axle between them, and the rods and the springs outside them, stay with the hull, and the height of the axle
+# if it is not the tyre's radius, and the `reach` of the flange, if it is not the radius and a twentieth; `islands`, if the wheels are pieces of their own in the model, takes only the faces of those that
+# are all inside; `variants` are the hues that
+# its other bodies are, each `(turn, saturation, value)` of the body's own.
 FIELD_GREY = (0.92, 1.0, 1.0)
 KHAKI_TINT = (1.15, 1.0, 0.72)
+GREY_TINT = (0.95, 1.0, 1.05)
 CHAR = (34, 30, 28)
 
 VEHICLES = {
     'liberty-truck': {
         'title': 'Liberty Class B truck',                  # the US Army's, 1917 and 1918
-        'served': [1917, 1918], 'teams': 'entente', 'own': 'team1', 'other': FIELD_GREY,
+        'served': [1917, 1918], 'teams': 'entente', 'own': 'team1',
         'wheelbase': 3.66,                                  # 144 inches
         'health': 120, 'points': 1, 'speed': 6.0,
         'gain': 1.65, 'civilian': ('hue', 0.38),                          # olive to a commercial blue
         'roof': (0.80, 0.60),
-        'canvas': {'': (150, 140, 112), 'team1': (118, 108, 76), 'team2': (96, 102, 98)},
+        'canvas': {'': (150, 140, 112), 'team1': (118, 108, 76)},
+        'wheels': {'names': ('front', 'rear'), 'at': (1.82, -1.80), 'radius': 0.47, 'inner': 0.60, 'outer': 1.3},
     },
     'german-lorry': {
         'title': 'German lorry',                            # the army's, with its eagle, from 1914
-        'served': [1914, 1918], 'teams': 'central', 'own': 'team2', 'other': KHAKI_TINT,
+        'served': [1914, 1918], 'teams': 'central', 'own': 'team2',
         'wheelbase': 3.9,
         'health': 120, 'points': 1, 'speed': 6.0,
         'gain': None, 'civilian': ('hue', -0.28),                         # field green to a commercial brown
         'roof': (0.80, 0.60),
-        'canvas': {'': (150, 140, 112), 'team1': (118, 108, 76), 'team2': (96, 84, 58)},
+        'canvas': {'': (150, 140, 112), 'team2': (96, 84, 58)},
+        'wheels': {'names': ('front', 'rear'), 'at': (1.94, -1.93), 'radius': 0.44, 'inner': 0.50, 'outer': 1.3},
     },
     'jinty': {
         'title': 'Jinty 0-6-0T',                           # the Midland's and the LMS's tank engine, by pasquill on Sketchfab
-        'kind': 'rail', 'served': [1914, 1918], 'teams': 'entente', 'own': 'team1', 'other': FIELD_GREY,
+        'kind': 'rail', 'served': [1914, 1918], 'teams': 'entente', 'own': 'team1',
         'front': (0, 1), 'axles': 3, 'length': 9.57,
         'health': 400, 'points': 5, 'speed': 12.0,
         'gain': 2.4, 'civilian': ('tint', (0.45, 1.0, 0.55)),
         'roof': None,
+        'wheels': {'names': ('front', 'middle', 'rear'), 'at': (2.573, 0.159, -2.466), 'radius': 0.722, 'height': 0.735,
+                   'reach': 0.78, 'inner': 0.60, 'outer': 0.93},
+    },
+    'closed-rail-car': {
+        'title': 'Closed van',                              # a 10-ton covered goods van, as every railway had them
+        'kind': 'rail', 'served': [1914, 1918], 'teams': 'civilian entente central', 'own': 'team1', 'other': GREY_TINT,
+        'length': 6.2,
+        'health': 150, 'points': 1, 'speed': 8.0,
+        'gain': None, 'civilian': ('hue', 0.04),                          # oxide red to a brown
+        'roof': None,
+        'wheels': {'names': ('front', 'rear'), 'at': (1.475, -1.475), 'radius': 0.47, 'inner': 0.44, 'outer': 0.715},
+        # the body's own is the oxide red of the Midland's and the LMS's; the others are what a railway's and a trader's vans were
+        # painted, and a hue that no railway used would be a toy's
+        'variants': [(0.035, 0.80, 0.85, 'Bauxite brown'), (0.105, 0.70, 0.95, 'Ochre'), (0.30, 0.55, 0.75, 'Dark green'),
+                     (0.60, 0.50, 0.80, 'Slate blue'), (0.0, 0.07, 1.05, 'Grey')],
     },
 }
 GAIN_LUMA = 0.356       # a model's texture is dark: the mean luminance that its gain brings it to, if it has none given
@@ -233,6 +261,45 @@ def roof_faces(p, n_face, centroid, above, behind):
     return (n_face[:, 2] > 0.35) & (centroid[:, 2] > lo[2] + above * height) & (centroid[:, 0] < lo[0] + behind * (hi[0] - lo[0]))
 
 
+def islands(p, tris):
+    """Which piece of the mesh each face is in, where a piece is the faces that share a corner's place."""
+    _, weld = np.unique(np.round(p / 1e-4).astype(np.int64), axis=0, return_inverse=True)
+    weld = weld.reshape(-1)
+    parent = np.arange(weld.max() + 1)
+
+    def find(a):
+        while parent[a] != a:
+            parent[a] = parent[parent[a]]
+            a = parent[a]
+        return a
+
+    for tri in tris:
+        a, b, c = (find(weld[i]) for i in tri)
+        parent[b] = a
+        parent[find(c)] = find(a)
+    return np.array([find(weld[tri[0]]) for tri in tris])
+
+
+def wheel_faces(p, tris, wheels):
+    """The axle that each face is a wheel of, or -1: a face whose corners are all within the tyre's radius of the axle's, seen
+    from the side, and whose middle is in the wheel's band of |y|, which keeps the axle and the springs inboard, and the rods outboard,
+    in the hull."""
+    corners = p[tris]
+    outside = np.abs(corners[:, :, 1].mean(1))
+    owner = np.full(len(tris), -1)
+    for k, x in enumerate(wheels['at']):
+        d = np.hypot(corners[:, :, 0] - x, corners[:, :, 2] - wheels.get('height', wheels['radius'])).max(1)
+        inside = (d <= wheels.get('reach', wheels['radius'] * 1.05)) & (outside >= wheels['inner']) & (outside <= wheels['outer'])
+        owner[inside & (owner < 0)] = k
+    if wheels.get('islands'):
+        piece = islands(p, tris)
+        for r in np.unique(piece[owner >= 0]):
+            mine = piece == r
+            if (owner[mine] >= 0).mean() < 0.9:
+                owner[mine] = -1
+    return owner
+
+
 # ---------------------------------------------------------------------------------------------------
 # Textures
 
@@ -299,6 +366,15 @@ def turn_hue(diffuse, turn):
     hsv = np.asarray(Image.fromarray((diffuse * 255 + .5).astype(np.uint8)).convert('HSV')).astype(float)
     hsv[..., 0] = (hsv[..., 0] + turn * 255) % 256
     hsv[..., 1] = np.clip(hsv[..., 1] * 1.5, 0, 255)
+    return np.asarray(Image.fromarray(hsv.astype(np.uint8), 'HSV').convert('RGB')).astype(float) / 255
+
+
+def grade(diffuse, turn, saturation, value):
+    """The body in another paint: its hue turned, as a share of the circle, and its saturation and its value scaled."""
+    hsv = np.asarray(Image.fromarray((diffuse * 255 + .5).astype(np.uint8)).convert('HSV')).astype(float)
+    hsv[..., 0] = (hsv[..., 0] + turn * 255) % 256
+    hsv[..., 1] = np.clip(hsv[..., 1] * saturation, 0, 255)
+    hsv[..., 2] = np.clip(hsv[..., 2] * value, 0, 255)
     return np.asarray(Image.fromarray(hsv.astype(np.uint8), 'HSV').convert('RGB')).astype(float) / 255
 
 
@@ -370,18 +446,40 @@ def main():
     os.makedirs(out, exist_ok=True)
     write_obj(os.path.join(out, NAME + '.obj'), NAME, corners_p, corners_n, corners_uv, tris, roof)
 
+    # its wheels are models of their own, a pair of tyres to an axle, and what is left is the hull
+    parts, wheels = [], spec.get('wheels')
+    numWheelFaces = 0
+    if wheels:
+        owner = wheel_faces(corners_p, tris, wheels)
+        numWheelFaces = int((owner >= 0).sum())
+        write_obj(os.path.join(out, 'hull.obj'), NAME, corners_p, corners_n, corners_uv, tris[owner < 0], roof[owner < 0])
+        for k, name in enumerate(wheels['names']):
+            mine = owner == k
+            if not mine.any():
+                sys.exit('%s: no face of the %s wheels was found, from x %g at radius %g' % (NAME, name, wheels['at'][k], wheels['radius']))
+            write_obj(os.path.join(out, 'wheels_%s.obj' % name), NAME, corners_p, corners_n, corners_uv, tris[mine], roof[mine])
+            parts.append({'name': '%s wheels' % name, 'model': 'wheels_%s.obj' % name, 'driver': 'wheels',
+                          'pivot': [wheels['at'][k], 0.0, wheels.get('height', wheels['radius'])], 'axis': [0, 1, 0], 'radius': wheels['radius']})
+
     # materials
     diffuse, normal, specular = colour_maps(js, binary, args.size, spec['gain'])
     write_jpeg(Image.fromarray((normal * 255 + .5).astype(np.uint8)), os.path.join(out, 'body_norm.jpg'))
     write_jpeg(Image.fromarray((specular[..., 0] * 255 + .5).astype(np.uint8)), os.path.join(out, 'body_spec.jpg'))
-    own, other = spec['own'], 'team1' if spec['own'] == 'team2' else 'team2'
+    own = spec['own']
+    other = 'team1' if own == 'team2' else 'team2'
+    used = {'team1': 'entente' in spec['teams'].split(), 'team2': 'central' in spec['teams'].split()}
     how, value = spec['civilian']
     skins = {
         'body': turn_hue(diffuse, value) if how == 'hue' else recolour(diffuse, value),
-        'body_' + own: diffuse,
-        'body_' + other: recolour(diffuse, spec['other']),
         'body_wreck': wreck(diffuse, 1),
     }
+    if used[own]:
+        skins['body_' + own] = diffuse
+    if used[other]:
+        skins['body_' + other] = recolour(diffuse, spec['other'])
+    variants = spec.get('variants', [])
+    for k, (turn, saturation, brightness, label) in enumerate(variants, 1):
+        skins['body_v%d' % k] = grade(diffuse, turn, saturation, brightness)
     for name, array in skins.items():
         write_jpeg(Image.fromarray((np.clip(array, 0, 1) * 255 + .5).astype(np.uint8)), os.path.join(out, name + '.jpg'))
         write_material(out, NAME, name, name, 'body_norm', 'body_spec')
@@ -392,24 +490,30 @@ def main():
         canvas = spec['canvas']
         roofs = {
             'roof': paint_roof(canvas[''], 'stripe', 11),
-            'roof_team1': paint_roof(canvas['team1'], 'roundel', 12),
-            'roof_team2': paint_roof(canvas['team2'], 'cross', 13),
             'roof_wreck': paint_roof(CHAR, None, 14, soot=True),
         }
+        if used['team1']:
+            roofs['roof_team1'] = paint_roof(canvas['team1'], 'roundel', 12)
+        if used['team2']:
+            roofs['roof_team2'] = paint_roof(canvas['team2'], 'cross', 13)
         for name, im in roofs.items():
             im.save(os.path.join(out, name + '.png'))
             write_material(out, NAME, name, name, 'roof_norm', 'roof_spec', roughness=1.0, specularity=0.3)
 
     teams = {'team1': ("The Entente's", 'the roundel'), 'team2': ("The Central Powers'", 'the cross')}
     notes = {team: '%s: %s%s.' % (
-        teams[team][0], 'its own colours' if team == own else 'a recolour, a vehicle that it captured',
-        ', and %s on its tarpaulin' % teams[team][1] if spec['roof'] else '') for team in teams}
+        teams[team][0], 'its own colours' if team == own else 'a recolour',
+        ', and %s on its tarpaulin' % teams[team][1] if spec['roof'] else '') for team in teams if used[team]}
     notes['wreck'] = "Burnt out."
     for skin, note in notes.items():
         with open(os.path.join(out, skin + '.skin'), 'w') as f:
             f.write('# %s\nvehicles/%s/body,vehicles/%s/body_%s\n' % (note, NAME, NAME, skin))
             if spec['roof']:
                 f.write('vehicles/%s/roof,vehicles/%s/roof_%s\n' % (NAME, NAME, skin))
+    for k, (turn, saturation, brightness, label) in enumerate(variants, 1):
+        with open(os.path.join(out, 'variant%d.skin' % k), 'w') as f:
+            f.write('# %s: the body turned in hue by %g, saturation by %g and value by %g.\nvehicles/%s/body,vehicles/%s/body_v%d\n' % (
+                label, turn, saturation, brightness, NAME, NAME, k))
 
     lo, hi = corners_p.min(0), corners_p.max(0)
     data = {
@@ -426,12 +530,17 @@ def main():
         'length': round(float(hi[0] - lo[0]), 1),
         'speed': spec['speed'],
     }
+    if variants:
+        data['variants'] = len(variants)
+    if parts:
+        data['hull'] = 'hull.obj'
+        data['parts'] = parts
     text = json.dumps(data, indent=2, ensure_ascii=False)
     import re
     text = re.sub(r'\[\s+([^\[\]]*?)\s+\]', lambda m: '[' + ' '.join(m.group(1).split()) + ']', text)
     open(os.path.join(out, 'vehicle.json'), 'w').write(text + '\n')
-    print('%s: %d triangles (%d of them the tarpaulin\'s), %.2f m by %.2f m by %.2f m; wheelbase %.2f, track %.2f' % (
-        NAME, len(idx), int(roof.sum()), hi[0] - lo[0], hi[1] - lo[1], hi[2] - lo[2], wheelbase, track))
+    print('%s: %d triangles (%d of them the tarpaulin\'s, %d the wheels\'), %.2f m by %.2f m by %.2f m; wheelbase %.2f, track %.2f' % (
+        NAME, len(idx), int(roof.sum()), numWheelFaces, hi[0] - lo[0], hi[1] - lo[1], hi[2] - lo[2], wheelbase, track))
 
 
 if __name__ == '__main__':

@@ -10,5 +10,24 @@
   "wheelbase": 3.66,
   "track": 1.58,
   "length": 6.2,
-  "speed": 6.0
+  "speed": 6.0,
+  "hull": "hull.obj",
+  "parts": [
+    {
+      "name": "front wheels",
+      "model": "wheels_front.obj",
+      "driver": "wheels",
+      "pivot": [1.82, 0.0, 0.47],
+      "axis": [0, 1, 0],
+      "radius": 0.47
+    },
+    {
+      "name": "rear wheels",
+      "model": "wheels_rear.obj",
+      "driver": "wheels",
+      "pivot": [-1.8, 0.0, 0.47],
+      "axis": [0, 1, 0],
+      "radius": 0.47
+    }
+  ]
 }

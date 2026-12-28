@@ -22,9 +22,10 @@ and Aces: Wind in the Wires for what was changed. The file's own metadata says t
 - The glTF's base colour is the `diffusemap`, brightened, as the model's black is very dark; its OpenGL
   normal map has its green inverted, to the DirectX-style that the engine reads; and its roughness, inverted, is the
   `specularmap`.
-- The skins are the model's own colours (`team1`), a recolour for an engine that the Central Powers captured (`team2`), a
-  railway's green for a civilian's, and a burnt-out wreck's.
-
-The model is one piece, so its wheels and its rods do not turn. Its paint is of British Railways' (lined black, with the
+- The skins are the model's own colours (`team1`) and a burnt-out wreck's. Aces has the Jinty serve the Entente alone.
+- Its wheels are cut out of the mesh, as the faces within the flange's reach of each of the three axles that are in the
+  band of the track that the wheels are in: `wheels_front.obj`, `wheels_middle.obj` and `wheels_rear.obj` are the driving
+  wheels, which the client turns as the engine rolls, and `hull.obj` is what is left, with the coupling rods, which do not
+  turn. `jinty.obj` is the whole of it, which is drawn from afar. Its paint is of British Railways' (lined black, with the
 number 47606 and the emblem of 1949 on it), where the engine's own are of the war's; and the class itself was built from 1924,
 from the Midland's design of 1899, which it follows closely. It stands for the Midland's in the war.
