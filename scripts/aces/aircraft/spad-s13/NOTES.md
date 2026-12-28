@@ -13,7 +13,7 @@
   - Do NOT rerun the 4x upscales of the package skins; `plain.py` and `cockpit.py` only repaint them.
   - The second proving rebuild and `check_aces` were NOT run for round two, nor the audit (round one: 228 checks, 0
     failures; rods on a skin 64 to 7, engine 49 to 5, guns 76 to 4, ribs 38 to 21 degrees, stretched 12% to 7%).
-- **28 December: the elevator's leading edge is round** (`hinge.py`, in `rebuild.sh`, which now ends with
+- **27 December: the elevator's leading edge is round** (`hinge.py`, in `rebuild.sh`, which now ends with
   `acocclusion.py spad-s13`). Jay saw a long thin strip along the hinge that stayed put as the elevator moved. The
   package's elevator ended square, in a flat wall lying on the tailplane's own: deflected, its corner swung clear and
   the tailplane's wall stood in the gap. The wall is out of `elevator.obj` (60 faces) and a half-round about the hinge

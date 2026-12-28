@@ -47,7 +47,7 @@ at only) `~/Coding/aces-sources/photos/sopwith-pup/` with sources.md; pictures `
 - Jay: the Pup had clock faces and no controls. It now has the Triplane's panel, stick, rudder bar, throttle
   quadrant and trim wheel (`scripts/aces/acfittings.py`, the last step of convert.sh before the occlusion).
 
-## 28 December: converted again, 230,927 triangles (was 276,766)
+## 27 December: converted again, 230,927 triangles (was 276,766)
 
 - The whole conversion, for the instruments' file as `sopwith-triplane/cockpit.py` now writes it: 40,263 triangles
   where the Pup carried 86,102, the twins of its two-sided sheets gone and the rest collapsed within 0.25 mm, but the
