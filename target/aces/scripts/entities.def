@@ -597,15 +597,16 @@
  angle : The way the sock points in calm air, as a calm leaves it (default 0).
 */
 
-/*QUAKED func_hangar (.5 .55 .4) (-15 -11.4 0) (15 11.4 11.7)
- Aces: a canvas hangar at an aerodrome, which the scenario stands, and not the map: the map compiles in only the buildings whose box hulls it needs. The game makes it solid, as a box that does not turn, the box about the hangar's footprint turned to its angle, so that an aircraft that strikes it crashes, and shots and bombs stop on it; it can not be harmed. The client game draws its model. Stand it at the back of a field, its doors toward the field, at an angle of 0, 90, 180 or 270 degrees, where its box is no larger than the hangar: at another angle the box, which does not turn, holds the hangar's corners, and is larger.
+/*QUAKED func_hangar (.5 .55 .4) (-15 -11.4 0) (15 11.4 8.1)
+ Aces: a timber hangar at an aerodrome, which the scenario stands, and not the map: the map compiles in only the buildings whose box hulls it needs. The game makes it solid, as a box that does not turn, the box about the hangar's footprint turned to its angle, so that an aircraft that strikes it crashes, and shots and bombs stop on it; shots and bombs do it no harm. The client game draws its model. When the aerodrome whose field it stands at is bombed out, it is blown up, one after another with the field's others over about three seconds, and is a ruin, burning for two minutes and smoking on, a heap of rubble that stands 3.5 m at most, until the aerodrome is repaired and open again, when the hangar stands as it was. A hangar that stands at no field of a team's, or at one that the scenario does not use, is never blown up. Stand it at the back of a field, its doors toward the field, at an angle of 0, 90, 180 or 270 degrees, where its box is no larger than the hangar: at another angle the box, which does not turn, holds the hangar's corners, and is larger. It comes in three sizes, each its model and its box: hangar.obj, 8.1 m to the ridge and the default; hangar-medium.obj, 10.8 m on the same footprint; and hangar-large.obj, 45 by 52 m, for the bombers. aces-data's scripts/aces/place_hangars.py gives each field its sizes.
 
  -------- Keys --------
- origin : The middle of its floor, on the ground.
+ origin : The middle of its floor. It is set down on the highest ground under its footprint, within 10 m of here.
  angle : The way its doors face, in degrees (default 0, east).
  model : The hangar (default models/mapobjects/buildings/hangar/hangar.obj).
+ ruin : Its ruin, which its model is when it is blown up (default its model's name with -ruin before the .obj: hangar-ruin.obj, hangar-medium-ruin.obj, hangar-large-ruin.obj).
  mins : Its box, about its origin as it faces east (default -14.97 -11.36 0).
- maxs : Its box, about its origin as it faces east (default 14.97 11.36 11.7).
+ maxs : Its box, about its origin as it faces east (default 14.97 11.36 8.1).
 */
 
 /*QUAKED target_speaker (1 0 0) (-8 -8 -8) (8 8 8) loop_on loop_off
