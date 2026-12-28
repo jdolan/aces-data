@@ -73,9 +73,9 @@
   ],
   "seats": [
     // the pilot, on the right
-    { "origin": [8.4159, -0.36, -0.8085] },
+    { "origin": [8.4159, -0.36, -0.9785] },
     // the second pilot, on the left
-    { "origin": [8.4159, 0.36, -0.8085] },
+    { "origin": [8.4159, 0.36, -0.9785] },
     // the nose gunner
     { "origin": [10.1959, 0, -0.7985], "stance": "standing" },
     // the rear gunner
@@ -84,8 +84,8 @@
   // its bomb sight, before and beneath its nose, clear of its nose wheels
   "bombSight": [11.1, 0, -1.2],
   "hitBoxes": [
-    { "zone": "pilot", "mins": [8.1, -0.635, -1.058], "maxs": [9.35, -0.085, 0.041] },
-    { "zone": "pilot", "mins": [8.1, 0.085, -1.058], "maxs": [9.35, 0.635, 0.041] },
+    { "zone": "pilot", "mins": [8.1, -0.635, -1.228], "maxs": [9.35, -0.085, -0.129] },
+    { "zone": "pilot", "mins": [8.1, 0.085, -1.228], "maxs": [9.35, 0.635, -0.129] },
     { "zone": "engine", "mins": [4.8, 3.45, -0.65], "maxs": [7.21, 4.65, 0.75] },
     { "zone": "engine", "mins": [4.8, -4.65, -0.65], "maxs": [7.21, -3.45, 0.75] },
     { "zone": "engine", "mins": [1.69, 3.45, -0.65], "maxs": [4.1, 4.65, 0.75] },

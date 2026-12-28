@@ -1,31 +1,22 @@
 #!/usr/bin/env python3
 """
-Opens the Zeppelin-Staaken R.VI's cabin windows. The source's fuselage runs unbroken behind every pane, and its
-glass stands a few centimetres outside it, flat where the hull's side leans in: from the pilots' seats every pane
-showed the cabin's own lining, and from outside the skin behind the glass. Here, for each pane (the glass's
-pieces, nine: three down each side and three in the windscreen), the hull's skin and the cabin's lining within its
-outline are cut away, the faces split along the outline so that the opening's edges are straight, and a reveal
-closes the opening's sides from the glass to the lining, in the cabin's ply, so that no gap shows round a pane.
+Opens the Zeppelin-Staaken R.VI's hull behind its cabin's panes, for cabin.py, which calls opened().
 
-    windows.py [airframe.obj]
+The source's fuselage runs unbroken behind every pane of its glass: from the pilots' seats every pane showed the
+hull's own inside, and from outside the skin behind the glass. Here, for each pane (the glass's pieces, nine: three
+down each side and three in the windscreen), the hull's skin within its outline is cut away, along the pane's own
+normal, and the faces are split along the outline, so that the opening's edges are straight. cabin.py stands a pane
+in each opening and a frame round it.
 
-Run it after cabin.py and before acocclusion.py. A file whose windows are open is left as it is. Run with Python's
--I; needs numpy and scipy.
+Needs numpy and scipy.
 """
-import os, sys
 import numpy as np
 from scipy.spatial import ConvexHull
 
-HERE = os.path.dirname(os.path.abspath(__file__))
-AIRCRAFT = 'staaken-r6'
-FOLDER = os.path.normpath(os.path.join(HERE, '..', '..', '..', '..', 'target', 'aces', 'models', 'aircraft', AIRCRAFT))
-M = 'aircraft/%s/' % AIRCRAFT
 MARK = '# staaken-r6/windows.py: the cabin windows opened'
-CUT = (M + 'fuselage', M + 'cabin')     # the skin and the lining that close the windows
+CUT = 'aircraft/staaken-r6/fuselage'    # the skin, which closes the windows
 INSIDE, OUTSIDE = 0.15, 0.10            # how far behind and before a pane a face may lie and still be cut, in metres
 FACING = 0.35                           # and how nearly it must face the pane's way
-INSET = 0.008                           # the lining's depth inside the skin (mgg8.py's line())
-TILE = 1.0                              # cabin.py's tile, in metres
 CABIN = (8.5, -0.5, 0.0)                # a point inside the cabin, which says which way is out
 
 
@@ -47,31 +38,6 @@ def corners(line):
     return [tuple(int(a) - 1 for a in c.split('/')) for c in line.split()[1:]]
 
 
-def panes(lines, v):
-    """The glass's pieces, each as its corners' places."""
-    material, faces = None, []
-    for line in lines:
-        if line.startswith('usemtl '):
-            material = line.split()[1]
-        elif line.startswith('f ') and material == M + 'glass':
-            faces.append([c[0] for c in corners(line)])
-    parent = {}
-
-    def find(a):
-        while parent.setdefault(a, a) != a:
-            parent[a] = parent[parent[a]]
-            a = parent[a]
-        return a
-    key = lambda i: tuple(np.round(v[i], 4))
-    for f in faces:
-        for i in f[1:]:
-            parent[find(key(i))] = find(key(f[0]))
-    pieces = {}
-    for f in faces:
-        pieces.setdefault(find(key(f[0])), []).extend(f)
-    return [v[sorted(set(p))] for p in pieces.values()]
-
-
 class Pane:
     """A pane's mid plane (its origin and outward normal), the plane's axes, and its outline in them, anticlockwise."""
 
@@ -81,8 +47,7 @@ class Pane:
         self.normal = axes[2] if (self.origin - CABIN) @ axes[2] > 0 else -axes[2]
         self.axes = axes[:2]
         flat = self.flat(points)
-        hull = ConvexHull(flat)
-        self.outline = flat[hull.vertices]                       # anticlockwise in (axes[0], axes[1])
+        self.outline = flat[ConvexHull(flat).vertices]           # anticlockwise in (axes[0], axes[1])
 
     def flat(self, p):
         q = np.asarray(p) - self.origin
@@ -93,10 +58,6 @@ class Pane:
         a, b = self.outline[i], self.outline[(i + 1) % len(self.outline)]
         e = b - a
         return (e[0] * (q[..., 1] - a[1]) - e[1] * (q[..., 0] - a[0])) / np.linalg.norm(e)
-
-    def place(self, q, depth):
-        """The place at flat q, depth metres behind the mid plane."""
-        return self.origin + q[0] * self.axes[0] + q[1] * self.axes[1] - depth * self.normal
 
 
 def clip(poly, keep):
@@ -121,18 +82,11 @@ def area(poly, pane):
     return 0.5 * abs(np.sum(q[:, 0] * np.roll(q[:, 1], -1) - np.roll(q[:, 0], -1) * q[:, 1]))
 
 
-def main():
-    path = sys.argv[1] if len(sys.argv) > 1 else os.path.join(FOLDER, AIRCRAFT + '.obj')
-    lines = open(path).read().split('\n')
-    if MARK in lines:
-        print('the windows are open')
-        return
-    while lines and not lines[-1]:
-        lines.pop()
+def opened(lines, panes):
+    """An OBJ's lines with the skin cut away within each pane's outline. `panes` are the panes' corners' places."""
     v, vc, vt, vn = parse(lines)
-    glass = [Pane(p) for p in panes(lines, v)]
-    if not glass:
-        sys.exit('windows.py: no glass in ' + path)
+    glass = [Pane(p) for p in panes]
+    lines = list(lines)
     new_v, new_vt, new_vn = [], [], []
 
     def add(at):
@@ -142,12 +96,12 @@ def main():
         new_vn.append('vn %.4f %.4f %.4f' % tuple(n))
         return len(v) + len(new_v), len(vt) + len(new_vt), len(vn) + len(new_vn)
 
-    material, cut, skins = None, 0, [[] for _ in glass]
+    material, cut = None, 0
     for k, line in enumerate(lines):
         if line.startswith('usemtl '):
             material = line.split()[1]
             continue
-        if not line.startswith('f ') or material not in CUT:
+        if not line.startswith('f ') or material != CUT:
             continue
         cs = corners(line)
         p = v[[c[0] for c in cs]]
@@ -156,7 +110,7 @@ def main():
         normal /= max(np.linalg.norm(normal), 1e-12)
         polys = [[dict(at=np.concatenate([v[a], vc[a], vt[b], vn[c]]), index=(a + 1, b + 1, c + 1)) for a, b, c in cs]]
         touched = False
-        for i, pane in enumerate(glass):
+        for pane in glass:
             depth = (pane.origin - centre) @ pane.normal
             if not -OUTSIDE < depth < INSIDE or abs(normal @ pane.normal) < FACING:
                 continue
@@ -175,8 +129,6 @@ def main():
                     kept.append(poly)                            # nothing of it within the pane
                     continue
                 kept += [piece for piece in pieces if area(piece, pane) >= 1e-8]
-                if material == M + 'fuselage':
-                    skins[i].append(p)
                 touched = True
             polys = kept
         if not touched:
@@ -188,48 +140,9 @@ def main():
                 out.append('f ' + ' '.join('%d/%d/%d' % i for i in (idx[0], idx[j], idx[j + 1])))
         lines[k] = '\n'.join(out) if out else None
         cut += 1
-    # the reveals: round each opening, from the glass to the lining, in the cabin's ply, both ways
-    reveal = []
-    for pane, skin in zip(glass, skins):
-        if not skin:
-            continue
-        q = np.concatenate(skin)
-        c = q.mean(0)
-        m = np.linalg.svd(q - c)[2][2]
-        if m @ pane.normal < 0:
-            m = -m
-        nm = max(m @ pane.normal, 0.2)
-        ring = []
-        for a in pane.outline:
-            t = (pane.place(a, 0) - c) @ m / nm                 # how far behind the glass the skin is, here
-            ring.append((pane.place(a, min(0.0, t)), pane.place(a, max(0.0, t + INSET / nm))))
-        middle = pane.origin
-        for e in range(len(ring)):
-            (a0, a1), (b0, b1) = ring[e], ring[(e + 1) % len(ring)]
-            across = np.cross(b0 - a0, a1 - a0)
-            if np.linalg.norm(across) < 1e-9:
-                continue
-            across /= np.linalg.norm(across)
-            if across @ (middle - (a0 + b0) / 2) < 0:            # faces the opening's middle
-                a0, b0, a1, b1 = b0, a0, b1, a1
-                across = -across
-            length = np.linalg.norm(b0 - a0)
-            uv = {id(a0): (0, 0), id(b0): (length, 0), id(b1): (length, np.linalg.norm(b1 - b0)),
-                  id(a1): (0, np.linalg.norm(a1 - a0))}
-            for quad, n in (((a0, b0, b1, a1), across), ((a1, b1, b0, a0), -across)):
-                ids = [add(np.concatenate([corner, (1.0, 1.0, 1.0), np.array(uv[id(corner)]) / TILE, n]))
-                       for corner in quad]
-                reveal += ['f ' + ' '.join('%d/%d/%d' % i for i in (ids[0], ids[1], ids[2])),
-                           'f ' + ' '.join('%d/%d/%d' % i for i in (ids[0], ids[2], ids[3]))]
     # the new corners go after the file's last of each kind, so that no index before them moves
     for prefix, extra in (('v ', new_v), ('vt ', new_vt), ('vn ', new_vn)):
         last = max(i for i, l in enumerate(lines) if l is not None and l.startswith(prefix))
         lines = lines[:last + 1] + extra + lines[last + 1:]
-    lines = [l for l in lines if l is not None] + [MARK, 'usemtl ' + M + 'cabin'] + reveal
-    open(path, 'w').write('\n'.join(lines) + '\n')
-    print('%d panes: %d faces of skin and lining cut round them, %d faces of reveal'
-          % (len(glass), cut, len(reveal)))
-
-
-if __name__ == '__main__':
-    main()
+    print('%d panes: %d faces of the skin cut round them' % (len(glass), cut))
+    return '\n'.join(l for l in lines if l is not None).split('\n') + [MARK]

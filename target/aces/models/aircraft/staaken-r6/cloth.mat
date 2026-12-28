@@ -1,0 +1,6 @@
+{
+	diffusemap aircraft/staaken-r6/cloth
+	roughness 2
+	hardness 0.6
+	specularity 0.6
+}

@@ -1,5 +1,10 @@
 The model: "Zeppelin-Staaken R.VI — R.39/16" by mgg8, https://sketchfab.com/3d-models/zeppelin-staaken-rvi-r3916-47da21c11c844db5a8f3ac45d1c8a949
 CC0 1.0 Universal (public domain), https://creativecommons.org/publicdomain/zero/1.0/
 Changed here: turned into the game's axes and levelled, repainted onto UVs of its own, its control
-surfaces, wheels, wings, tail and gunners' guns lifted into models of their own, its cabin lined, a panel
-of dials added, and its ambient occlusion baked into its vertices.
+surfaces, wheels, wings, tail and gunners' guns lifted into models of their own, its cabin built anew, and
+its ambient occlusion baked into its vertices.
+
+The cabin's control wheels, compass and instruments, within staaken-r6.obj: from the 3D model of
+FlightGear's Gotha G.V by Emmanuel Baranger (models-gotha-g5.txt).
+GNU General Public License, version 2: models-gotha-g5.license.txt, which names their source.
+Changed here: grown, turned and stood in the Staaken's cabin.
