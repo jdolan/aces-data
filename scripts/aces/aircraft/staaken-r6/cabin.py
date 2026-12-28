@@ -80,7 +80,9 @@ DOOR = (0.27, -0.85, 0.28)      # the doorway to the nose: its half width, where
 WHEEL = (8.87, -0.62, 0.21)     # each control wheel: its station, its height and its radius: its rim's top lies 8 cm
 #                                 under the pilot's line of sight to the foot of his instruments
 COMPASS = 0.17                  # the compass's width on the sill
-DIALS = -0.44                   # the height of the instruments' row under the sill
+DIALS = -0.48                   # the height of the instruments' row: from the pilot's eye the tachometers' tops lie
+#                                 2 cm under the sill's edge, which stands before the panel, and their feet 3 cm
+#                                 over the wheel's rim
 
 # the textures
 TILE = 1.0                      # metres of wall that the cabin's tile covers, each way
@@ -457,8 +459,8 @@ def lining(build, hull, screen, sill, head):
             (screen.station(top, 0.70) - 0.02, 0.70), (screen.station(top, 0.0) - 0.03, 0.0)]
     board = [(x, top, z) for x, z in half] + [(x, top, -z) for x, z in half[-2::-1]]
     build.face(M + 'panel', board, tiled(ACROSS, X, 0.5), toward=(9.5, 0.0, 0.0))
-    build.face(M + 'panel', [(back, top, half[0][1]), (back, top, -half[0][1]), (back, top - 0.03, -half[0][1]),
-                             (back, top - 0.03, half[0][1])], tiled(ACROSS, UP, 0.5), toward=CENTRE)
+    build.face(M + 'panel', [(back, top, half[0][1]), (back, top, -half[0][1]), (back, top - 0.015, -half[0][1]),
+                             (back, top - 0.015, half[0][1])], tiled(ACROSS, UP, 0.5), toward=CENTRE)
     return top
 
 
