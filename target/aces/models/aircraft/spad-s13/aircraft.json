@@ -81,7 +81,7 @@
               "travel": [[-1, 25], [0, 0], [1, -22]] }
           ] },
         { "name": "elevator", "model": "elevator.obj", "driver": "elevator",
-          "pivot": [-2.3366, -0.0019, 0.4566], "axis": [0, 1, 0], "travel": [[-1, -25], [1, 25]] }
+          "pivot": [-2.3373, -0.0019, 0.4622], "axis": [0, 1, 0], "travel": [[-1, -25], [1, 25]] }
       ] },
     { "name": "wheels", "model": "wheels.obj", "driver": "wheels", "pivot": [2.26403, 0, -1.04318],
       "axis": [0, 1, 0], "radius": 0.32678 }
