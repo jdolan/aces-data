@@ -55,3 +55,14 @@ sources.md; Berthold's is commons-berthold-pfalz-d3-jasta18.png.
   mm forward, onto the walls: they lay behind them, in the ailerons. The occlusion is baked again. After a conversion:
   then `achinge.py`, then `acocclusion.py`. Checked in renders with the ailerons held over each way, from above and
   below, and by `check_aces`; not in the game. The hit boxes are as they were.
+- **28 December: the airframe is thinned, and the aircraft is under the ceiling.** It had 353,265 triangles all-in,
+  319,683 of them in `pfalz-d3.obj` and 219,023 of those on `jacket`, the engine and the guns. `../../acthin.py
+  pfalz-d3 pfalz-d3.obj` took out the 131,187 that nobody can see and 1,136 that repeated another, and merged 801
+  corners of flat areas: the airframe has 185,812 (`jacket` 110,539), the aircraft 219,394. The airframe alone was
+  thinned, so no lip was laid at any hinge, and no other part is changed. It keeps its greys: `acocclusion.py` leaves
+  a thinned model as it was baked.
+  - Checked: eight views of the nose, engine and guns (one from the pilot's eye) differ from before in at most 7
+    pixels of 921,600; six views of the whole aircraft in 8 pixels in all; `check_aces` 235 of 235. Not in the game.
+  - After a conversion: `achinge.py`, `acocclusion.py`, then `acthin.py pfalz-d3 pfalz-d3.obj`, last.
+  - Not done: `acdecimate.py` on `jacket`, which would bring it nearer 200,000. It changes what is seen, a little,
+    so its limit is Jay's to pick from pictures.
