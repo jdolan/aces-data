@@ -1,0 +1,7 @@
+// St-Mihiel's railways. South (team 1): in from the south edge through its villages, to a railhead 1.5 km short of the front.
+// North (team 2): the best that was found, and it BREAKS THE RULE: 4.4% over 200 units at (385, 5085), where 4% is the most.
+{ "lines": [
+  {"name": "south", "team": 1, "points": [[2300, -8850], [2128, -8003], [2767, -7481], [3658, -7400], [4549, -7478], [5383, -7228], [6225, -7450]], "band": [1400, 20000], "corridor": 400},
+  // breaks the rule
+  {"name": "north", "team": 2, "points": [[2500, 8850], [-1500, 4600]], "band": [1400, 20000]}
+] }
