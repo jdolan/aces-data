@@ -10,5 +10,6 @@
   "wheelbase": 3.6,
   "track": 1.85,
   "length": 6.4,
-  "speed": 6.0
+  "speed": 6.0,
+  "sound": "vehicles/lorry"
 }
