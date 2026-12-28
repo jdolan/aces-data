@@ -1,0 +1,8 @@
+{
+	diffusemap vehicles/v-class-destroyer/hull
+	normalmap vehicles/v-class-destroyer/hull_norm
+	specularmap vehicles/v-class-destroyer/hull_spec
+	roughness 1
+	hardness 1
+	specularity 1
+}
