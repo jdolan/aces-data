@@ -165,3 +165,7 @@ the aileron turned. The walls are out (39 and 40 faces) and a half-round is in a
 faces each), in the skins' own paint; the pivots and axes in aircraft.json are on the lines midway
 between the skins; the occlusion is baked again. Nine triangles of the ailerons' skin that the model
 keeps in the wing's object are the ailerons' now (scripts/aces/aircraft/ansaldo-sva5/ailerons.py).
+The same script mends the paint where each aileron's leading edge steps, 2.39 m and 4.18 m out: the
+model gives those corners a second, stray texture coordinate, which fourteen triangles wore, so that
+their paint was sheared or drawn out. Each takes the coordinate that the rest of its surface agrees
+with, and the normal map, texture_norm.jpg, is made smooth in the eight patches where they now lie.

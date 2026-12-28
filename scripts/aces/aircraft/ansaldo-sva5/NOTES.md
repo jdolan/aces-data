@@ -52,3 +52,15 @@ cowl, the cockpit and the airscrew theirs where the maps were flat; the cowl's r
   is baked again. After a conversion: `ailerons.py`, then `achinge.py`, then `acocclusion.py`. Checked in renders with
   the ailerons held over each way, from above and below, and by `check_aces`; not in the game. The hit boxes are as they
   were.
+- **28 December: the ailerons' paint lies straight at their leading edges' steps.** In the game the left aileron
+  showed a cluster of dashes on its top by the tip and a dash at the hinge's inboard end. FlightGear's model gives the
+  two corners of each aileron where its leading edge steps, 2.39 m and 4.18 m out, a second, stray texture coordinate,
+  4 cm and 17 cm along the span from the right one, and fourteen triangles wore it (six of the left aileron's, eight
+  of the right's, of up to 215 cm2), so their paint was sheared or drawn out: on the left's top by the tip, two texels
+  of the sheet over a wedge 19 cm long. `ailerons.py` now gives each of those corners the coordinate that the rest of
+  its surface agrees with, before `achinge.py` rounds the edge. The normal map was made through the stray
+  coordinates, so it had the ribs askew and rows of dashes where those triangles now lie: `ailerons.py` makes it
+  smooth in those eight patches (five needed it), and writes `texture_norm.jpg` once. Rebuilt from the model as it
+  was before the rounds (`git checkout b47d019c -- <folder>`), then `ailerons.py`, `achinge.py`, `acocclusion.py`.
+  Checked in renders at both steps of both ailerons, from above and below. Not done: the `serenissima` skin has a
+  faint paler streak under the right aileron's inboard step, painted through the old coordinates, which is left.
