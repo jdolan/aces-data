@@ -87,7 +87,44 @@
   takes about 25 minutes, 12 of them the thinning (it draws on the GPU, behind a hidden window).
 - **Tried, and no good:** covering the 975 gaps in the wing skin (inner faces in the same paint back them; nothing
   showed); a lip only where the edges lie within 1.5 mm (the gaps that show are wider); baking after the thinning.
-- **Still to come (Jay, 27 December):** a ceiling of 250,000 triangles an aircraft. 356,000 of these are wing fabric,
-  half of them under 10 mm2. Next is Blender's decimate, run headless, by material, the wings first.
+- **Still to come (Jay, 27 December):** a ceiling of 250,000 triangles an aircraft. See the second pass, below.
 - **Not measured yet:** the frame time. A window on this display is shown no faster than 120 Hz, so every play read
   8.33 ms; it wants `r_framebufferScale 2`, and a slot in which Jay allows game windows.
+
+## 27 December, evening: the second pass
+
+- **381,818** now, of 587,732. By part: aileron-left-lower 6,472; -left-middle 5,085; -left-upper 6,549; -right-lower
+  6,858; -right-middle 8,873; -right-upper 7,127; elevator-2 3,090; elevator 761; propeller-hub 19,588; propeller
+  1,358; rudder 3,760; sopwith-triplane 131,366; tail 19,348; wheels 11,998; wing-left 80,174; wing-right 69,411.
+  By material: wings 199,964; gunsteel 28,101; cockpit 25,842; gun 21,294; enamel 19,568; fuselage 19,395; gauges
+  13,066; black 11,702; tank 9,557; rubber 8,928; spruce 6,761; coaming 4,416; covers 3,011; sight 2,821; the rest
+  under 2,000 each. The pilot's own cockpit is some 55,000 of them.
+- **What took them:** each part is looked at with its company (a wing with the fuselage that closes its root, an
+  aileron with its wing), and nothing is seen from far off through a hairline in the skin of 2 mm or less. Half of
+  what a wing kept after the first pass lay behind such hairlines. A lapping sheet whose edge ends in the air is
+  seated on the sheet beneath. The hairline across the left under-wing roundel is closed by it.
+- **A fault of the first pass, put right:** the gun (`gun`) and the pump's pipes (`tank`) are drawn from both sides,
+  and of a face and its twin the pass might keep the twin, which the game lights by its own normal: dark from the
+  cockpit. The first pass's model had it. Now the face turned to the eye is the one kept.
+- **Checked,** offline, against the model before any thinning: twelve views from far off against a bright sky, at
+  4 mm a pixel, differ by at most 160 sky pixels of 3 million, and no patch that turned to sky is larger than 5
+  pixels; six close views, at 1 to 2.6 mm a pixel, differ in at most 101 pixels of a million, but for the one that
+  shows the roundel's hairline closing (728). Not tried: the game, and the frame time.
+- **Known, and left:** the last step, which takes the corners a flat area does not need, lets a gently curved sheet
+  drift over its rounds: the fuselage's side behind the cockpit lies up to 9 mm inside where it was, under a
+  triangle over a metre long. It was so after the first pass, and no picture shows it. acthin.py's head says how
+  it is to be put right.
+- **Blender, tried and not applied.** `acdecimate.py` (its branch, `acdecimate`) collapses everything but the wings'
+  fabric to 363,000, 361,000 or 358,000 at 0.5, 1 or 2 mm, with no change that shows; the strength hardly matters.
+  The wings' fabric, 200,000, yields a fifth with its paint smeared: it is hundreds of sheets that do not meet,
+  each with a twin behind it, and 77% of its vertexes are rims that must stay. The first try tore the wings and
+  called it 0.9 mm: the script now tries what comes back, and leaves a surface it would tear or smear.
+- **The source** is an X-Plane package, exported from SketchUp by SketchUp2XPlane. Each wing is one mesh of some
+  400,000 triangles with no names in it: nothing says which are spars, ribs or fabric. The twins are SketchUp's
+  faces, which have two sides.
+- **Jay, 27 December:** 380,000 is still too many for this model, and better than what main had. It stays over the
+  ceiling. The ways down from here: each wing's fabric made again as one skin, some 50,000 for all three in place
+  of 200,000, which is a day's work and changes the ribs, which are geometry on this model; or another model.
+- **To build again:** `git checkout 9dc0b678 -- target/aces/models/aircraft/sopwith-triplane/*.obj`, then
+  `acthin.py sopwith-triplane`: 36 minutes, on the GPU, behind a hidden window. Thin it whole: each part is seen
+  with what is left of its company.
