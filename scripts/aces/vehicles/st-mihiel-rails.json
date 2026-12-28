@@ -1,0 +1,5 @@
+// st-mihiel's railways, by hand: the west's, from the back edge in to a railhead near the front. The east's ground is steep, and no
+// line there holds the rule on grade.
+{ "lines": [
+  { "name": "west", "team": 1, "points": [[1100, -8850], [8100, -6200]], "band": [700, 14000] }
+] }

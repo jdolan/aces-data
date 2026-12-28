@@ -1,0 +1,6 @@
+// argonne's railways: no line holds the rule on grade here (2%, and 3% for one short stretch), and these two are the nearest that either team has: the
+// west's is 5.6 km, 3.4% at the worst and 1.1 km over 2%; the east's is 6.2 km, 2.9% and 630 m over 2%. Shown to be seen, and not to be painted.
+{ "lines": [
+  { "name": "west", "team": 1, "points": [[700, -8850], [400, -4400]], "band": [700, 14000] },
+  { "name": "east", "team": 2, "points": [[8250, 8850], [8900, 3525]], "band": [700, 14000] }
+] }

@@ -1,0 +1,5 @@
+// flanders' railways, by hand, one for each team, parallel to the front: the ground is flat, and a line has no steeper than 2% anywhere.
+{ "lines": [
+  { "name": "west", "team": 1, "points": [[-7962, 5612], [-8037, -7012]], "band": [700, 14000] },
+  { "name": "east", "team": 2, "points": [[4000, 7962], [4000, -7962]], "band": [700, 14000] }
+] }

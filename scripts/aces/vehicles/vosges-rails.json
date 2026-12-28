@@ -1,0 +1,5 @@
+// vosges' railways, by hand: the east's, from the back edge in to a railhead near the front. The west is mountains, and no line there holds
+// the rule on grade.
+{ "lines": [
+  { "name": "east", "team": 2, "points": [[8850, 8950], [4950, -400]], "band": [700, 14000] }
+] }

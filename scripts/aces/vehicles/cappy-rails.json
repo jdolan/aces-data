@@ -1,0 +1,7 @@
+// cappy's railways: no line holds the rule on grade here (2%, and 3% for one short stretch), and these two are the nearest that either team has: the
+// east's is 7.4 km, 1.3% on the whole, 2.7% at the worst and 1.5 km over 2%; the west's is 6.0 km, 3.8% at the worst and 1.4 km over 2%.
+// Shown to be seen, and not to be painted until they are agreed.
+{ "lines": [
+  { "name": "west", "team": 1, "points": [[-7962, 3487], [-3337, 587]], "band": [700, 14000] },
+  { "name": "east", "team": 2, "points": [[7962, -4812], [987, -5462]], "band": [700, 14000] }
+] }

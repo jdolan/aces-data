@@ -1,0 +1,5 @@
+// grappa's railways, by hand: the west's, from the back edge in to a railhead near the front, in the valley. The east's ground is in
+// pieces of 13,000 cells and fewer, which steep walls part, and no line there is 3 km long.
+{ "lines": [
+  { "name": "west", "team": 1, "points": [[875, -9850], [9925, -5000]], "band": [700, 14000] }
+] }
