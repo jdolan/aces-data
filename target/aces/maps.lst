@@ -8,6 +8,9 @@
 //
 // Any other key is a level setting, which a server setting other than "default" overrides: the
 // common game's, as time_limit and min_clients, and aces's realism and wind keys.
+//
+// Each scenario's worldspawn sets min_clients 16, and so fills its match to sixteen pilots, eight a side, with
+// bots. A map as it was built has no worldspawn of a scenario's, so its entry sets min_clients itself.
 
 // The rotation plays cappy as it was built, and then its four scenarios, one for each hour of the
 // day: the balloon bust of summer 1915 at golden hour, the combat patrol of autumn 1917 in the morning,
@@ -15,6 +18,7 @@
 
 {
 	name cappy
+	min_clients 16
 }
 {
 	name cappy
@@ -39,6 +43,7 @@
 
 {
 	name verdun
+	min_clients 16
 }
 {
 	name verdun
@@ -62,6 +67,7 @@
 
 {
 	name vosges
+	min_clients 16
 }
 {
 	name vosges
@@ -85,6 +91,7 @@
 
 {
 	name argonne
+	min_clients 16
 }
 {
 	name argonne
@@ -108,6 +115,7 @@
 
 {
 	name flanders
+	min_clients 16
 }
 {
 	name flanders
@@ -132,6 +140,7 @@
 
 {
 	name st-mihiel
+	min_clients 16
 }
 {
 	name st-mihiel
@@ -156,6 +165,7 @@
 
 {
 	name grappa
+	min_clients 16
 }
 {
 	name grappa
