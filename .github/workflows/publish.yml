@@ -22,6 +22,11 @@ jobs:
       with:
         fetch-depth: 0
 
+    # A map whose own manifest lists a file that aces does not ship has every player's client ask its server for it
+    # at each load, in vain. Nothing is committed or published until each such map is baked and zipped again.
+    - name: Check the maps' manifests
+      run: make map-manifests
+
     - name: Write manifest
       run: make manifest
 
