@@ -22,6 +22,7 @@ M = None                        # and its material prefix, aircraft/<name>/
 X, UP, ACROSS = 0, 1, 2         # an OBJ's axes: toward the nose, up, toward a wing
 TILE = 0.25                     # metres to one repeat of a metal of its own
 GUN = 64.0                      # a gunner's gun is at 64 to the metre (acweapon.py)
+TWIN = 0.05                     # a twin mount's two guns are alike to within this part of a gun's length
 ALLOY = (54.0, 53.0, 52.0)      # cast aluminium, the shared casting's own colour: the engine in one finish
 # The metals that the aircraft share (materials.py), which a part wears by name: a finish that Jay tunes reaches them.
 # The airscrews' flanges, the small nuts and the guns' steel; the castings, pipes and fittings; the filler caps; the tyres.
@@ -455,17 +456,19 @@ def lay_tyres(places):
 
 def lay_gun(places):
     """The Parabellum's faces: its butt, the part farthest aft, and its grip, which hangs, on walnut; its barrel's
-    jacket, its longest part, unrolled; the rest on blued steel."""
+    jacket, its longest part, unrolled; the rest on blued steel. A twin mount, as the Staaken's rear one, has two
+    of each, alike to within TWIN."""
     out = [None] * len(places)
     parts = pieces(places)
     points = [np.concatenate([places[i] for i in part]) for part in parts]
     length = [np.ptp(p, axis=0).max() for p in points]
     aft = min(p[:, X].mean() for p in points)
+    alike = TWIN * np.ptp(np.concatenate(points)[:, X])
     for part, p, size in zip(parts, points, length):
         some = [places[i] for i in part]
-        if p[:, X].mean() == aft or np.ptp(p[:, UP]) > 2 * np.ptp(p[:, X]):
+        if p[:, X].mean() - aft < alike or np.ptp(p[:, UP]) > 2 * np.ptp(p[:, X]):
             laid = lay_tile(some, 'gunstock', 0.12)
-        elif size == max(length) and long(some):
+        elif size > (1 - TWIN) * max(length) and long(some):
             middle = p.mean(0)
             axes = np.linalg.svd(p - middle, full_matrices=False)[2]
             reach = (p - middle) @ axes[0]

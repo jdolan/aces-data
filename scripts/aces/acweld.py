@@ -24,11 +24,13 @@ sys.path.insert(0, HERE)
 from rewood import MODELS
 import acmaterials as am
 
-# Each aircraft's skin, by these keys. None is listed now: the X-Plane Sopwith Triplane, which this was written for,
-# has given way to another model.
+# Each aircraft's skin, by these keys. The X-Plane Sopwith Triplane, which this was written for, has given way to
+# another model.
 #   materials  the skin's materials, by the last part of their names
 #   weld, onto how far apart two vertices of open edges are welded, and how near another's open edge a vertex is
 #              drawn onto it, in metres
+#   least      the fewest faces in a piece of the skin that is welded, if given: a smaller piece, as a marking that
+#              stands proud of the skin, is left as it is
 #   blank      {material: (uv above, uv below)}: the texel that a face left at (0, 0) takes, of the dope above and
 #              of the linen below
 #   margin     {material: discs}: the sheets whose white margin, which tiled and edge coordinates sample, takes paint
@@ -36,7 +38,13 @@ import acmaterials as am
 #              pale, the roundels' discs and the bare metal below a row of the sheet, and the dope's texel
 #   smooth     the materials whose seam walls and turned faces take their surface's normal
 #   fold       how narrow a face is that is shaded as the surface about it where it folds, in metres
-WELDS = {}
+WELDS = {
+    # mgg8's hull is three sheets, a middle and two flanks, whose edges lie 0.1 to 2 mm apart along its four corners
+    # and up its nose: lines of sky from below, in the game (the Orchestrator, 28 December). Its crosses, proud of
+    # their white, and its gunners' wells are smaller pieces, and are left.
+    'staaken-r6': dict(materials=('fuselage',), weld=0.002, onto=0.002, least=5000,
+                       blank={}, margin={}, under={}, smooth=()),
+}
 
 
 WELDED = '# acweld.py: welded'
@@ -51,7 +59,7 @@ def weld(path, cfg):
     key, node = np.unique(np.round(v, 5), axis=0, return_inverse=True)
 
     material, count, skin, seen = None, {}, set(), set()
-    edges, lips = set(), set()
+    edges, lips, sheets = set(), set(), []
     for s in lines:
         if s.startswith('usemtl '):
             material = s.split()[1].split('/')[-1]
@@ -59,6 +67,7 @@ def weld(path, cfg):
             ids = [int(node[int(c.split('/')[0]) - 1]) for c in s.split()[1:]]
             if material in cfg['materials']:
                 skin.update(ids)
+                sheets.append(ids)
             if frozenset(ids) in seen:        # a face drawn from both sides is one, or its open edges would not be
                 continue
             seen.add(frozenset(ids))
@@ -69,6 +78,22 @@ def weld(path, cfg):
                     edges.add(e)
                     if material in cfg['materials']:
                         lips.add(e)
+    if cfg.get('least'):               # the skin's pieces, its faces that share vertices: the small ones are left
+        piece = {n: n for n in skin}
+
+        def root(n):
+            while piece[n] != n:
+                piece[n] = n = piece[piece[n]]
+            return n
+
+        for ids in sheets:
+            for n in ids[1:]:
+                piece[root(n)] = root(ids[0])
+        size = {}
+        for ids in sheets:
+            size[root(ids[0])] = size.get(root(ids[0]), 0) + 1
+        skin = {n for n in skin if size[root(n)] >= cfg['least']}
+        lips = {e for e in lips if e[0] in skin and e[1] in skin}
     open_edges = np.array([e for e, n in count.items() if n == 1 and e[0] in skin and e[1] in skin])
     if not len(open_edges):
         return 0, 0

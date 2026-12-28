@@ -58,18 +58,44 @@ two bulkheads. Three faults, all small, and stations.py mends them:
 - The gunners are never the player (the README: "the gunners are always AI"), so nobody sees a station from
   within: what matters is the view into it from outside, and from the pilots' windscreen.
 
+**The hull's seams and the rear guns** (the Orchestrator's frames of 1f61836a in the game, 28 Dec: both rings
+clean with their gunners in, "the hull's chine shows sky, and the twin rear guns don't match").
+- The hull's skin is three sheets, a middle (its top and belly, 14,762 faces) and two flanks (7,459 each), whose
+  edges lay 0.1 to 2 mm apart along its four corners and up its nose: 82 m of crack, a pixel wide from 3 m at 4K.
+  It is the source's, or the first conversion's: d726a9a0 has the same gaps.
+- `acweld.py staaken-r6` (its `WELDS`: weld and onto 2 mm) welds them: 1,784 vertexes welded, 10 drawn onto an
+  edge, and the three sheets are one piece of 29,680 faces. No vertex moved 2 mm; the triangles are the same.
+- `least=5000` keeps the weld to those sheets. Without it (tried on a copy) 600 corners of the crosses moved too:
+  they are forty small pieces that stand proud of their white, and welding draws them together. The wells'
+  linings and bulkheads are left as well.
+- Proved offline, not in the game: the seams looked at straight on from 6 cm, at 80 places along them, against
+  a yellow sky: sky at 39 before, at none after. Of the skin's open edges, 164 m lay within 4 mm of another
+  before, and 8.6 m after, all at the rings' openings and the cabin's windows, where stations.py and cabin.py
+  join their faces to the skin's edges: the stations' 141 views and the cabin's leak test are still clean.
+- acpainters.py's `lay_gun` took the Parabellum's butt for the one part farthest aft, and its jacket for the one
+  longest part, so the twin mount's second gun kept a steel butt and the first a plain jacket. Now each part
+  within `TWIN` (a twentieth of the gun's length) of those is one. The single guns it lays (the AEG's two, the
+  Rumpler's, this nose's) come out face for face as they were.
+- rear-gun.obj was laid again from its first conversion (d726a9a0: all `parabellum`, the same vertexes), by
+  `acpainters.move` as metals.py calls it. The nose's gun laid that way comes out byte for byte as it ships.
+- A grip is walnut if it "hangs", twice as tall as it is long in its file. The rear guns' pass (2.05) and the
+  nose gun's does not (1.36): the same grip at another pitch. Left: it is under the gunner's hand.
+- The nose gunner's coat does not show through the skin below the ring: the Orchestrator looked from 3 m, from
+  below and ahead, twice. The old note of it is gone from the list below.
+
 **Rebuild** (about 25 minutes; from the checkout's root):
 1. `ACES_PYTHON=~/Coding/quetoo/src/tools/.venv/bin/python3 scripts/aces/tools/heavy.sh scripts/aces/aircraft/staaken-r6/convert.sh`
 2. `git checkout -- target/aces/docs/models-staaken-r6.txt` (the conversion drops the pillars' line; not ours to change).
 - convert.sh runs night.py (mgg8 with a painter of its own), then the shared steps, metals.py (its own propeller
   painter, the AEG's woods of 24 Dec), cabin.py (which calls windows.py to open the skin), stations.py,
-  acocclusion (which runs daylight.py), acthin on the wheels, and last restores `wings.mat` and `fittings.mat`
-  from git: Jay saved them in the viewer.
+  acweld, acocclusion (which runs daylight.py), acthin on the wheels, and last restores `wings.mat` and
+  `fittings.mat` from git: Jay saved them in the viewer.
 - cabin.py leaves a file that has its mark as it is (proved: a second run writes nothing), and the conversion
   writes the OBJ afresh in any case. What ships was made on the shipped files, not by a whole rebuild: cabin.py,
-  acthin on the two wheels' parts, then acocclusion; and stations.py on that, then acocclusion again. stations.py
-  has not been run on a fresh conversion: it finds the rings, the openings and the hatch by their shapes, and
-  stops with a word if it finds other than two rings, one opening each and six sheets.
+  acthin on the two wheels' parts, then acocclusion; stations.py on that, then acocclusion again; and acweld on
+  that, then acocclusion a third time. Neither stations.py nor acweld has been run on a fresh conversion:
+  stations.py finds the rings, the openings and the hatch by their shapes, and stops with a word if it finds
+  other than two rings, one opening each and six sheets.
 - A whole rebuild was run on 28 Dec, in a scratch worktree. It stopped at `acsurfaces.py mats`, which had no rule
   for the cabin's materials (nor had main's, for `cabin.mat`, since 25 Dec: the rebuild was broken there). With
   the rule added, the rest was run by hand on that conversion: cabin.py opened the skin (710 faces cut round nine
@@ -89,21 +115,18 @@ two bulkheads. Three faults, all small, and stations.py mends them:
    the new seats and wheels, the frames' weight from the pilot's eye, and the glass.
 2. Ribs: at `RIB_LIMIT = 14` the bands across the upper wing's top are softer but still show in a low light (view
    01). Next: 8, or a narrower ridge in `RIBS`; try it on a scratch copy first (../POLISHING.md, Ribs and relief).
-3. The gunners' stations, left after stations.py (below): the nose wheels' legs' tops stand 3 cm through the
+3. The gunners' stations, left after stations.py (above): the nose wheels' legs' tops stand 3 cm through the
    floor of the nose's well, two pale tips; the belly gun's butt comes through the rear well's aft wall; the nose
-   ring's pad lacks eight triangles underneath, behind its throat now. None shows from outside the ring.
-4. Nose gunner's coat through the skin below the ring (view from below the nose): lower seat or a ring floor.
-   Not looked at since: it needs the figure, so the game.
-5. The hull's side and belly sheets do not meet along the chine: from below, a dotted line of sky along it.
-   The three big pieces of the skin are a millimetre apart there (stations.py's Model.loops finds the edges).
-6. Tailplane and lower wing tips are stepped. Not checked against `three-view-1919-typ-r6.jpg`: do that first.
-7. Audit: "the nose wears the wings' picture over 10.3 m2", never looked into. 6 "white" parts are the crosses' fields.
-8. The fuselage's polygons break at each of its corners: each face takes the flat field of the axis it faces most.
+   ring's pad lacks eight triangles underneath, behind its throat now. None shows from outside the ring, and the
+   Orchestrator, having seen the rings in the game: "Leave the nose wheels' legs and the belly gun's butt".
+4. Tailplane and lower wing tips are stepped. Not checked against `three-view-1919-typ-r6.jpg`: do that first.
+5. Audit: "the nose wears the wings' picture over 10.3 m2", never looked into. 6 "white" parts are the crosses' fields.
+6. The fuselage's polygons break at each of its corners: each face takes the flat field of the axis it faces most.
    night.py's `hull()` and `unrolled()` lay them round the fuselage instead, but are off (`UNROLL = False`): on the
    cabin's sides they came out as tall slivers, so the sections hull() measures there are wrong (too deep or too
    wide: wing roots or the cabin's floor counted in). Round two's build began before that code, so main never had it.
-9. No second livery. R.30 flew in fine printed fabric, an even dark tone: a livery with a photograph behind it.
-10. No blind second look since the first version; no full views.sh set since then either.
+7. No second livery. R.30 flew in fine printed fabric, an even dark tone: a livery with a photograph behind it.
+8. No blind second look since the first version; no full views.sh set since then either.
 
 **Tried, and no good:**
 - A 4096 atlas of the source's paint: the paint itself is 48 texels a metre. Paint afresh by position (night.py).
