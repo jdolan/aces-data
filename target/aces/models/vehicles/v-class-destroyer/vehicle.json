@@ -22,6 +22,7 @@
   "track": 0.0,
   "length": 95.1,
   "speed": 14.0,
+  "sound": "vehicles/ship",
   "radius": 150.0,
   "gap": 30.0,
   "accel": 0.5,
