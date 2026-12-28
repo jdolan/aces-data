@@ -61,13 +61,14 @@
       "rest": 2.18672, "radius": 2.58192,
       "parts": [
         { "name": "aileron-left", "model": "aileron-left.obj", "driver": "aileron",
-          "pivot": [1.2372, 2.9582, 1.1481], "axis": [0.1187, 0.9929, 0], "travel": [[-1, 18], [1, -18]] }
+          "pivot": [1.2392, 2.958, 1.1558], "axis": [0.1224, 0.9924, 0.0142], "travel": [[-1, 18], [1, -18]] }
       ] },
     { "name": "wing-right", "model": "wing-right.obj", "break": "right",
       "pivot": [1.58806, -2.05527, 1.12051], "rest": 2.18672, "radius": 2.58414,
       "parts": [
         { "name": "aileron-right", "model": "aileron-right.obj", "driver": "aileron",
-          "pivot": [1.2372, -2.9581, 1.1481], "axis": [-0.1187, 0.9929, 0], "travel": [[-1, -18], [1, 18]] }
+          "pivot": [1.2392, -2.9579, 1.1558], "axis": [-0.1224, 0.9924, -0.0142],
+          "travel": [[-1, -18], [1, 18]] }
       ] },
     { "name": "tail", "model": "tail.obj", "break": "tail", "pivot": [-1.65435, -0.00317, 0.49726],
       "rest": 0.65072, "radius": 1.54979,

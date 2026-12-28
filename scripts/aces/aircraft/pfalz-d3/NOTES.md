@@ -48,3 +48,10 @@ not since, by tonight.md's leave.
 aircraft/handley-page-o400/finishes.py, aircraft/gotha-g5/repaint.py, acpainters.py, acmaps.py: a change
 there changes the Pfalz. Photographs (never into the repository): ~/Coding/aces-sources/photos/pfalz-d3/ with
 sources.md; Berthold's is commons-berthold-pfalz-d3-jasta18.png.
+- **28 December: the ailerons' leading edges are round.** Each ended square at its hinge, in a flat wall that lay on
+  the wing's own, and held over it showed that wall as a strip along the hinge that stood still. `../../achinge.py
+  pfalz-d3 aileron-left aileron-right` took the walls out (2 faces each) and laid a half-round about each hinge (32
+  faces each), with the pivots and axes in `aircraft.json` on the lines midway between the skins. The hinges moved 24
+  mm forward, onto the walls: they lay behind them, in the ailerons. The occlusion is baked again. After a conversion:
+  then `achinge.py`, then `acocclusion.py`. Checked in renders with the ailerons held over each way, from above and
+  below, and by `check_aces`; not in the game. The hit boxes are as they were.

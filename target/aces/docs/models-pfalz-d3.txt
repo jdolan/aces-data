@@ -220,3 +220,9 @@ shares, and a specular map: a PNG whose rgb is the specular colour (hardness 1) 
 gloss, which the engine reads as a scale of the material's specularity, so that each class shines with a
 highlight of its own. Its Mercedes D.IIIa's exhaust stack is on the right. X-Plane's model names no
 parts: the surfaces recipe's are split by place.
+
+The ailerons' leading edges are rounded about their hinges (2026-12-28), by scripts/aces/achinge.py:
+each ended square, in a flat wall on the wing's own, which showed as a strip that stood still when the
+aileron turned. The walls are out (2 faces each) and a half-round is in about each hinge (32 faces
+each), in the skins' own paint; the pivots and axes in aircraft.json are on the lines midway between
+the skins; the occlusion is baked again.

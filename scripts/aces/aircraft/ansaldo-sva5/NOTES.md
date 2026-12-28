@@ -42,3 +42,13 @@ The lion livery stays, as its own livery, default plain. Its ABOUT names no pilo
 
 **Relief (Jay, 25 December):** `relief.py`, after acdetail in rebuild.sh, gives the plywood, the nose's aluminium, the
 cowl, the cockpit and the airscrew theirs where the maps were flat; the cowl's roughness is 1 (at 0 nothing showed).
+- **28 December: the ailerons' leading edges are round.** Each ended square at its hinge, in a flat wall that lay on the
+  wing's own, and held over it showed that wall as a strip along the hinge that stood still. `../../achinge.py
+  ansaldo-sva5 aileron-left aileron-right` took the walls out (39 and 40 faces) and laid a half-round about each hinge
+  (304 faces each), with the pivots and axes in `aircraft.json` on the lines midway between the skins. The hinges moved
+  half a millimetre. Before it, `ailerons.py` gave each aileron the skin that FlightGear's model keeps in the wing's
+  object: three triangles of the underside behind the hinge, 46 cm of it, and on the right three of the top's by the
+  tip. They stood still in the wing while the aileron turned, and left a hole in it that showed the sky. The occlusion
+  is baked again. After a conversion: `ailerons.py`, then `achinge.py`, then `acocclusion.py`. Checked in renders with
+  the ailerons held over each way, from above and below, and by `check_aces`; not in the game. The hit boxes are as they
+  were.

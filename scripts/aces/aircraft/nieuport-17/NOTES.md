@@ -43,3 +43,11 @@
   clean.py writes `build/aircraft/nieuport-17/{FUSO,ALI}.png` in the worktree (ignored by git), which the recipe reads.
   Photographs and `sources.md`: `~/Coding/aces-sources/photos/nieuport-17/`. Pictures: `~/Coding/aces-sources/pictures/`
   `nieuport-17-08c40344/` (before), `-f126919a/`, `-52f2cc9c/`.
+- **28 December: the ailerons' leading edges are round.** Each ended square at its hinge, in a flat wall that lay on the
+  wing's own, and held over it showed that wall as a strip along the hinge that stood still. `../../achinge.py
+  nieuport-17 aileron-left aileron-right` took the walls out (24 and 28 faces) and laid a half-round about each hinge
+  (112 and 120 faces), with the pivots and axes in `aircraft.json` on the lines midway between the skins. The hinges
+  moved 11 and 9 mm, and turned 0.8 and 0.5 degrees, onto the middle of the walls, which the old ones crossed. The
+  occlusion is baked again. After a conversion: then `achinge.py`, then `acocclusion.py`. Checked in renders with the
+  ailerons held over each way, from above and below, and by `check_aces`; not in the game. The hit boxes are as they
+  were.

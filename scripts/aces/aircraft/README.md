@@ -27,6 +27,15 @@ quetoo's `aofu.py`. **Bake last, what ships.** Whatever writes an OBJ again drop
 its models are copied over and split into their parts. `--all` bakes every still model but the card trees and the grass, whose
 corners are all in the open, so that there is nothing to shade.
 
+`../achinge.py <aircraft> <part> ...` comes before it, for a control surface that ends square at its hinge, in a flat
+wall that lies on the wall of the wing or tailplane it hangs on: held over, its corners swing clear and that wall
+shows in the gaps, a strip that stands still while the surface turns. It lays a half-round in the wall's place, about
+the line midway between the skins, and moves the part's pivot and axis in `aircraft.json` onto that line, so that no
+gap opens at any angle. It reads the wall and the skins' edges from the OBJ; a surface built another way (a bevelled
+nose, as the SPAD S.VII's elevator has, or one that is round already) it refuses or leaves. The SPAD S.XIII's elevator
+was the first, by its own `spad-s13/hinge.py`; the ailerons of the Nieuport 17, the SVA, the Pfalz D.III, the Albatros
+D.I and the Fokker D.VIII are by this.
+
 `../acthin.py <aircraft>` comes after it, for a model with far more triangles than show (as the X-Plane Sopwith Triplane had): it
 takes out the repeats, the triangles that nobody can see and the corners that a flat area does not need, closes the
 hairlines in the skin that `../acweld.py` welds, lays a lip under each hinge line where a wing's skin stops short of

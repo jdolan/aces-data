@@ -72,3 +72,8 @@ airframe's own, unchanged, in its coordinates and materials, and the airframe is
 the script proves it, face for face, before it writes either. Run in the data's checkout, with Q its
 path, after acparts.py and acwheels.py:
     python3 $Q/scripts/aces/acbreak.py WORK albatros-d1
+
+The ailerons' leading edges are rounded about their hinges (2026-12-28), by scripts/aces/achinge.py: each ended
+square, in a flat wall on the wing's own, which showed as a strip that stood still when the aileron turned. The
+walls are out (18 faces each) and a half-round is in about each hinge (40 faces each), in the skins' own paint;
+the pivots and axes in aircraft.json are on the lines midway between the skins; the occlusion is baked again.

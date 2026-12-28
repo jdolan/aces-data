@@ -65,3 +65,9 @@ acwheels.py:
 The Spandaus are the Albatros D.III's, slotted jacket and breech, set at this aircraft's muzzles by
 scripts/aces/acborrow.py, after its surface maps, in place of its two guns, a flat black. They draw the
 D.III's textures and are under its licence, models-albatros-d3.license.txt.
+
+The ailerons' leading edges are rounded about their hinges (2026-12-28), by scripts/aces/achinge.py: each
+ended square, in a flat wall on the wing's own, which showed as a strip that stood still when the aileron
+turned. The walls are out (32 faces each) and a half-round is in about each hinge (80 faces each), in the
+skins' own paint; the pivots and axes in aircraft.json are on the lines midway between the skins; the
+occlusion is baked again.

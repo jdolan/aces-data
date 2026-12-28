@@ -77,5 +77,7 @@ SEED
 "$PYTHON" -I "$Q/scripts/aces/acdetail.py" build "$DETAIL"
 # acsurfaces.py sets each layered material's roughness only once acdetail.py has named its normal map
 "$PYTHON" -I "$Q/scripts/aces/acsurfaces.py" mats "$SURFACES"
+# the ailerons' leading edges, round about their hinges: the model's end square
+"$PYTHON" -I "$Q/scripts/aces/achinge.py" albatros-d1 aileron-left aileron-right
 # the ambient occlusion of what ships, last: whatever writes an OBJ again drops it
 "$PYTHON" -I "$Q/scripts/aces/acocclusion.py" albatros-d1

@@ -28,4 +28,6 @@ fi
 "$PYTHON" -I "$Q/scripts/aces/acsurfaces.py" mats "$SURFACES"
 # the ambient occlusion of what ships, last: whatever writes an OBJ again drops it
 "$PYTHON" -I "$Q/scripts/aces/acrelief.py" $NAME
+# the ailerons' leading edges, round about their hinges: the model's end square. Before the bake.
+"$PYTHON" -I "$Q/scripts/aces/achinge.py" $NAME aileron-left aileron-right
 "$PYTHON" -I "$Q/scripts/aces/acocclusion.py" $NAME
