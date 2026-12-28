@@ -205,7 +205,8 @@ def fmt(x):
 
 
 def write_obj(path, vehicle, p, n, uv, idx, roof):
-    """As the stand-ins are written: `v X Z Y`, faces reversed, and the roof's faces under a material of their own."""
+    """As the stand-ins are written: `v X Z Y`, faces reversed, and the roof's faces under a material of their own. A glTF's
+    v runs down its picture and an OBJ's runs up, which the engine turns back: so v is written as 1 - v."""
     v, vt, vn, body = {}, {}, {}, []
     for material, faces in (('body', idx[~roof]), ('roof', idx[roof])):
         if not len(faces):
@@ -216,7 +217,7 @@ def write_obj(path, vehicle, p, n, uv, idx, roof):
             for k in (0, 2, 1):
                 i = tri[k]
                 a = v.setdefault('%s %s %s' % (fmt(p[i, 0]), fmt(p[i, 2]), fmt(p[i, 1])), len(v) + 1)
-                b = vt.setdefault('%.5f %.5f' % tuple(uv[i]), len(vt) + 1)
+                b = vt.setdefault('%.5f %.5f' % (uv[i, 0], 1 - uv[i, 1]), len(vt) + 1)
                 c = vn.setdefault('%.4f %.4f %.4f' % (n[i, 0], n[i, 2], n[i, 1]), len(vn) + 1)
                 corner.append('%d/%d/%d' % (a, b, c))
             body.append('f ' + ' '.join(corner))
