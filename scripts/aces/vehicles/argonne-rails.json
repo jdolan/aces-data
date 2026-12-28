@@ -1,6 +1,8 @@
-// argonne's railways: no line holds the rule on grade here (2%, and 3% for one short stretch), and these two are the nearest that either team has: the
-// west's is 5.6 km, 3.4% at the worst and 1.1 km over 2%; the east's is 6.2 km, 2.9% and 630 m over 2%. Shown to be seen, and not to be painted.
+// Argonne's railways. Team 1 (south): in from the south edge up the open ground west of the Aire, to a railhead 3 km short of
+// the front. Team 2 (north): in from the east edge, parallel to the front 2 km behind it.
+// The valley of the Aire itself is shut by villages that stand on the river and the road together, at (-1700, 5500) in the north,
+// and cannot be passed without a bridge.
 { "lines": [
-  { "name": "west", "team": 1, "points": [[700, -8850], [400, -4400]], "band": [700, 14000] },
-  { "name": "east", "team": 2, "points": [[8250, 8850], [8900, 3525]], "band": [700, 14000] }
+  {"name": "south", "team": 1, "points": [[1950, -8850], [1826, -7926], [1592, -7057], [1134, -6290], [809, -5385], [375, -4400]], "band": [1400, 20000], "corridor": 400},
+  {"name": "north", "team": 2, "points": [[8850, 5000], [8084, 4453], [7244, 4054], [6270, 3863], [5366, 3491], [4402, 3312], [3750, 2925]], "band": [1400, 20000], "corridor": 400}
 ] }

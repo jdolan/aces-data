@@ -1,7 +1,8 @@
-// cappy's railways: no line holds the rule on grade here (2%, and 3% for one short stretch), and these two are the nearest that either team has: the
-// east's is 7.4 km, 1.3% on the whole, 2.7% at the worst and 1.5 km over 2%; the west's is 6.0 km, 3.8% at the worst and 1.4 km over 2%.
-// Shown to be seen, and not to be painted until they are agreed.
+// Cappy's railways, drawn by hand and laid by `terrainfu railnet`: the flattest way within `corridor` of the points.
+// West (team 1): in from the west edge past the aerodrome and two villages, to a railhead behind the front.
+// East (team 2): in from the east edge along the plain, through two villages, to a railhead 2 km short of the front.
+// (The flatter line that ran on to x = 987 comes within 0.8 km of the front, and is not wanted.)
 { "lines": [
-  { "name": "west", "team": 1, "points": [[-7962, 3487], [-3337, 587]], "band": [700, 14000] },
-  { "name": "east", "team": 2, "points": [[7962, -4812], [987, -5462]], "band": [700, 14000] }
+  {"name": "west", "team": 1, "points": [[-7962, 3487], [-7249, 2915], [-6266, 2862], [-5493, 2268], [-4824, 1543], [-4300, 725], [-3337, 588]], "band": [1400, 20000], "corridor": 300},
+  {"name": "east", "team": 2, "points": [[7962, -4737], [7018, -4962], [6075, -4775], [5126, -4649], [4178, -4837], [3268, -4493], [2696, -3690], [2687, -3187]], "band": [1400, 20000], "corridor": 300}
 ] }
