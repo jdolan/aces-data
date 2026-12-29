@@ -29,6 +29,8 @@
   unit's arrow and "3" are removed (`spec.REMOVE`, axes x, sideways, up): a plain machine of its nation. Values:
   `OLIVE`/`COWL_PAINT` (76, 78, 62); `TAPES` 0.075; `RIB_LIMIT` 8; weave 0.008; `GRIME` 0.5, `EXHAUSTS` [];
   cloth `wear=0, scratches=0`; skins 4096 (wings, fuselage) and 2048 (tail). No value was saved from the viewer.
+  `spinner.mat` and `cowl.mat` must keep one finish, line for line: the nose's sheets are of the two mixed face by
+  face (the last entry below), which shows the moment they differ.
 - **Outside the repository:** the source model `~/Coding/aces-sources/rumper-c4/` (spelled so);
   photographs, looked at only,
   `~/Coding/aces-sources/photos/rumpler-c4/` with `sources.md` (12 frames, one machine); pictures
