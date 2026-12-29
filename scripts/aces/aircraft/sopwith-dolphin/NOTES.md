@@ -61,3 +61,21 @@
   `acocclusion.py`. The bake changed a few dozen greys by 0.01. Checked offline: each crack looked at from 6 cm
   against a yellow sky (77 of 160 places showed it before, about 8.5 m of seam, and after it 4 of 29, all at the wings' tubes); six whole views against
   the unwelded model, which differ by some twenty pixels in 700,000; `check_aces`. Not seen in the game.
+- **29 December: the aircraft is thinned whole.** It had 232,691 triangles all-in. `../../acthin.py sopwith-dolphin`
+  takes out what nobody can see and the corners that a flat area does not need, of every part: it has 148,193. The
+  airframe went from 159,492 to 93,158 (44,810 of them unseen), the tail from 10,781 to 7,971, the wings from 16,735
+  each to 12,119 and 12,194, the elevator from 5,024 to 3,200, the rudder from 1,972 to 1,358, each of the four ailerons
+  from 2,244 to between 1,658 and 1,698, the wheels from 6,080 to 5,128, the propeller from 6,080 to 5,629 and its hub
+  from 816 to 732. No lip is laid at a hinge, so no hinge is closed, and no part is dropped. No skin is named for it
+  beyond its `WELDS` row's (`fuselage`, `nose`): its `wings` have no inner faces (0% twins), and the one material with
+  twins, `gunsteel` (32%), is iron. Every part's surface stays within 0.20 mm of where it was read.
+  - Checked by `aces-sources/tools/thin/check.py` against the models before: of 469 million pixels in 678 pictures (the
+    whole aircraft, every part from 1.6 m, the pilot's eye, the seat; control surfaces at rest and hard over each way)
+    6,675 differ, 60 of them in patches; 1,613 show sky where none was, 12 of them through the skin. The crack survey
+    (`aces-sources/tools/seams`) finds 0.2 m of crack before and 1.3 m after, and sky through 0.0 m of it before and 0.2
+    m after. The crack survey's rise is not sky that anyone sees: a sheet whose inner wall went now ends in an open rim,
+    and the survey counts rims. Each place where it finds sky after was drawn with the models before and after
+    (`cracklook.py`): it is main's own, the same picture on both, or it is seen from an eye inside the airframe, under
+    the cockpit's rim or inside the cowl. What is in patches is single pixels. Not in the game.
+  - `convert.sh` runs it last, after `acocclusion.py`: about 15 minutes of the GPU. A thinned OBJ is marked and is not
+    thinned again: to change anything earlier, bring back the OBJs from the commit before this one.
