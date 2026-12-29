@@ -65,3 +65,26 @@ at only) `~/Coding/aces-sources/photos/sopwith-pup/` with sources.md; pictures `
   `acocclusion.py`. The bake changed a few dozen greys by 0.01. Checked offline: each crack looked at from 6 cm
   against a yellow sky (52 of 160 places showed it before, about 9.4 m of seam, and 13 of 147 after, about 1 m: the cowl's own panels (0.3 m) and the cowl-painted pieces at the wings (0.6 m), which a weld of 1 mm does not take); six whole views against
   the unwelded model, which differ by some twenty pixels in 700,000; `check_aces`. Not seen in the game.
+- **29 December: the aircraft is thinned whole.** It had 230,927 triangles all-in. `../../acthin.py sopwith-pup` takes
+  out what nobody can see and the corners that a flat area does not need, of every part: it has 153,735. The airframe
+  went from 149,865 to 97,729 (29,690 of them unseen), the tail from 11,709 to 6,991, the wings from 20,523 each to
+  13,795 and 13,834, the rudder from 1,904 to 1,038, the elevator from 3,784 to 2,430 and the wheels from 6,080 to
+  5,154. No lip is laid at a hinge, so no hinge is closed, and no part is dropped. No skin is named for it beyond its
+  `WELDS` row's (`fuselage`, `wings`, `cowl`, `deck`): no sheet material has inner faces to speak of (`wings` has 1%
+  twins). Every part's surface stays within 0.20 mm of where it was read.
+  - Checked by `aces-sources/tools/thin/check.py` against the models before: of 435 million pixels in 630 pictures (the
+    whole aircraft, every part from 1.6 m, the pilot's eye, the seat; control surfaces at rest and hard over each way)
+    18,313 differ, 330 of them in patches; 3,462 show sky where none was, 29 of them through the skin. The crack survey
+    (`aces-sources/tools/seams`) finds 11.1 m of crack before and 14.4 m after, and sky through 1.0 m of it before and
+    0.8 m after. The crack survey's rise is not sky that anyone sees: a sheet whose inner wall went now ends in an open
+    rim, and the survey counts rims. Each place where it finds sky after was drawn with the models before and after
+    (`cracklook.py`): it is main's own, the same picture on both, or it is seen from an eye inside the airframe, under
+    the cockpit's rim or inside the cowl. One, a fitting at the cockpit's left rim, about (1.22, 0.55, 0.27), was drawn
+    from 81 eyes above it as well (`aces-sources/tools/thin/fan.py`): the same before and after from each. The corners
+    that its upper wings share with the centre section and with their ailerons stay where main has them: an earlier run
+    flattened each part alone, and the sky showed in dots along those joins. The patches are one sliver of shade at the
+    tail, about (-2.51, 0.43, -0.006), with no sky. Main's own sky places stay: the cowl's rim and the outer end of an
+    aileron. Left as modelled, and still to weld: the cowl's seam, and the join of the upper wing and the centre
+    section, 0.1 to 0.2 mm open at the rear. Not in the game.
+  - `convert.sh` runs it last, after `acocclusion.py`: about 26 minutes of the GPU. A thinned OBJ is marked and is not
+    thinned again: to change anything earlier, bring back the OBJs from the commit before this one.

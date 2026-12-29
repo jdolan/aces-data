@@ -317,3 +317,11 @@ ended square, in a flat wall on the wing's own, which showed as a strip that sto
 turned. The walls are out (24 and 28 faces) and a half-round is in about each hinge (112 and 120 faces), in
 the skins' own paint; the pivots and axes in aircraft.json are on the lines midway between the skins; the
 occlusion is baked again.
+
+
+The aircraft is thinned (2026-12-29), by scripts/aces/acthin.py, of the triangles that nobody can see and
+of the corners that a flat area does not need: it had 198,347 triangles in all its parts and has 126,655.
+What is in front from no direction about the aircraft, nor from the pilot's eye, with the control surfaces
+at rest or hard over, is out: 13,940 triangles of the airframe and 49,662 of the rotary engine,
+`propeller-hub.obj`, were that. No part is dropped and nothing that shows is changed; each vertex keeps
+the occlusion that was baked for it.

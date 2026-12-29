@@ -57,3 +57,5 @@ rm -f "$OUT"/gun.jpg "$OUT"/gun.mat "$OUT"/gun_norm.jpg "$OUT"/gun_spec.png
 "$PYTHON" -I "$Q/scripts/aces/acweld.py" $NAME
 # the ambient occlusion of what ships, last: whatever writes an OBJ again drops it
 "$PYTHON" -I "$Q/scripts/aces/acocclusion.py" $NAME
+# and what nobody can see goes, of every part (NOTES.md): 232,691 triangles to 148,193, about 15 minutes of the GPU
+"$PYTHON" -I "$Q/scripts/aces/acthin.py" $NAME

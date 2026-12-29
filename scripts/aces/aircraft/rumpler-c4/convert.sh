@@ -51,3 +51,5 @@ fi
 "$PYTHON" -I "$Q/scripts/aces/acweld.py" $NAME
 # the ambient occlusion of what ships, last: whatever writes an OBJ again drops it
 "$PYTHON" -I "$Q/scripts/aces/acocclusion.py" $NAME
+# and what nobody can see goes, of every part (NOTES.md): 207,216 triangles to 148,721, about 21 minutes of the GPU
+"$PYTHON" -I "$Q/scripts/aces/acthin.py" $NAME
