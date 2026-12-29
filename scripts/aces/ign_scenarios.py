@@ -7,6 +7,12 @@ grass that it has, and has the villages that the chart names besides (_landmarks
 into the map's xcf; the front is a polyline read off its front.png. Ground heights are read from the 16-bit heightmap
 that the map's build exports from the xcf, `make <map>` in src/aces/maps. The script needs Pillow and numpy.
 
+The shipped parts have been edited since this wrote them, so DO NOT RUN IT OVER THEM: vosges's and st-mihiel's `_vegetation.ent` have two more kinds of
+tree than this writes (a beech and an elm, seeds 31 and 32, each of the map's `charts/<map>/trees` mask), and argonne's `_world.ent`, `_vegetation.ent` and
+`_aerodromes.ent` begin "The argonne's" where this writes "The Argonne's". Flanders's and grappa's `_world`, `_vegetation` and `_aerodromes` are what this
+writes without a heightmap, as of 2026-12-29. What it writes with one, the guns and the scenarios, is not checked here: the heightmaps are made by
+`make <map>` and are not kept.
+
 A map whose terrain is not yet built is given no heightmap, or `-`: it gets its sun, its trees and grass and its fields alone,
 whose heights the table below has, which is what its build needs of a sortie.
 
