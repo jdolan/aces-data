@@ -1,0 +1,6 @@
+// The bridges of this map: where a road is carried over a river, by `terrainfu bridges`, which may be run again or the file
+// edited. `terrainfu roadnet --bridges` and `bridgefu` read it. See the head of terrainfu/bridges.py.
+// Left cut: none
+{"bridges": [
+  {"name": "b1", "kind": "road", "at": [-3700.4, -5012.3], "heading": 242.3, "length": 64.2, "width": 8.0}
+]}
