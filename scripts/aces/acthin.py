@@ -265,7 +265,8 @@ def split(mesh, edges, at):
 def zip_edges(mesh, near, skin, see_through=(), others=None):
     """Closes the hairlines between surfaces of the skin's materials that meet without sharing their corners: a corner
     of an open edge that lies along another open edge, no farther from it than `near`, parts that edge where it lies,
-    and two such corners that close are one. A corner that meets another part of the aircraft, one of `others` by
+    and two such corners that close are one, unless an edge joins them already and they are over NEAR apart. A corner
+    that meets another part of the aircraft, one of `others` by
     meets(), stays where it is: the other of the two comes to it, two such are left apart, and an edge between two
     such is the other part's edge too, and is parted by a third alone that lies upon it, within MEET. Parted by one a
     millimetre off, the Sopwith Pup's wing had a notch at each rib along its ailerons, which showed the sky with an
@@ -290,6 +291,13 @@ def zip_edges(mesh, near, skin, see_through=(), others=None):
             linked = np.isin(edge_keys(pairs[:, 0], pairs[:, 1], len(mesh.v)),
                              edge_keys(mesh.f[:, :, 0], mesh.f[:, [1, 2, 0], 0], len(mesh.v)).reshape(-1))
             d = np.linalg.norm(mesh.v[pairs[:, 0]] - mesh.v[pairs[:, 1]], axis=1)
+            # two corners that an edge joins are of one surface, and no hairline lies between them: they are one only
+            # where they all but touch, however wide the seam. A wire that has the skin's material is six-sided and
+            # 2 mm a side, and its end is open once its cap, inside the fuselage, has gone as unseen: joined at SEAM,
+            # each lost a side there and half a face along its whole length (the Sopwith Triplane's cabane and tail
+            # wires, of its cowl's material: a line of sky a pixel wide down each, from the seat)
+            ok = ~linked | (d <= NEAR)
+            pairs, d, linked = pairs[ok], d[ok], linked[ok]
             pairs = pairs[np.argsort(d + linked * 10)]          # the nearest first; those that share an edge last
             to = np.arange(len(mesh.v))
             taken = np.zeros(len(mesh.v), bool)
