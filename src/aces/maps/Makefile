@@ -272,8 +272,13 @@ flanders_NAME = Flanders
 flanders_SIZE = 16224
 flanders_HALF = 8112
 flanders_Z = 0 100
-flanders_GROUND = --cell 184 --preset flanders
+flanders_GROUND = --cell 184 --preset flanders --front-relief 3.55
 flanders_SETTLED = 1
+flanders_AERODROMES = --preset flanders
+flanders_ROADS = --road-width 6 8 --road-main-over 0
+flanders_BRIDGES = 1
+flanders_RAILS = 1
+flanders_RAILS_ARGS = --village-spur 0
 flanders_TERRAIN = --cell 184 --tolerance 4 --finest 23 --shore 12 --shore-width 6 --base -64 --sky-box 6000 \
 	--water-margin 2
 flanders_RUINS = --city $(IMAGES_DIR)/flanders-city.png --city-density 0.35 --village-density 0.9 --farm-density 0 --village 247 -2069 \

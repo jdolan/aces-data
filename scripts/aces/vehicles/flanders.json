@@ -1,0 +1,48 @@
+// Flanders's hubs: its aerodromes, at their aprons, and its villages, the real ones at their churches. `terrainfu roadnet` writes the roads between
+// them to scenarios/flanders/_roads.ent.
+//
+// A hub joins the road nearest it, within its `reach` (300 units, or as given here). The roads between hubs are the shortest:
+// a spanning tree of the hubs and each hub's two nearest, and any pair in "links". "drive" is the side the country drives on.
+//
+// An aerodrome's hub is the end of its road, the apron 22 units behind the hangars' back wall, where a lorry unloads: the layer
+// roads-aerodromes of the map's .xcf, which `terrainfu aerodromes` lays from the field to the nearest road. A village is optional,
+// and left out, with how far it is, if no road is within its reach.
+{
+  "drive": "right",
+  "hubs": [
+    {"name": "f1", "kind": "aerodrome", "at": [-6743, 1484]},
+    {"name": "f2", "kind": "aerodrome", "at": [-3968, -2813]},
+    {"name": "f3", "kind": "aerodrome", "at": [-6389, -2221]},
+    {"name": "f4", "kind": "aerodrome", "at": [-7851, -4140]},
+    {"name": "g1", "kind": "aerodrome", "at": [-1282, -6563]},
+    {"name": "g2", "kind": "aerodrome", "at": [-4096, 4277]},
+    {"name": "g3", "kind": "aerodrome", "at": [3914, -6953]},
+    {"name": "g4", "kind": "aerodrome", "at": [2432, 6390]},
+    {"name": "village-1", "kind": "village", "optional": true, "at": [247, -2069]},
+    {"name": "village-2", "kind": "village", "optional": true, "at": [-1233, -3493]},
+    {"name": "village-3", "kind": "village", "optional": true, "at": [-1338, 445]},
+    {"name": "village-4", "kind": "village", "optional": true, "at": [-2464, -333]},
+    {"name": "village-5", "kind": "village", "optional": true, "at": [-2042, -1001]},
+    {"name": "village-6", "kind": "village", "optional": true, "at": [-5804, 3374]},
+    {"name": "village-7", "kind": "village", "optional": true, "at": [-2814, 3561]},
+    {"name": "village-8", "kind": "village", "optional": true, "at": [0, 2559]},
+    {"name": "village-9", "kind": "village", "optional": true, "at": [704, -222]},
+    {"name": "village-10", "kind": "village", "optional": true, "at": [3322, 847]},
+    {"name": "village-11", "kind": "village", "optional": true, "at": [-3383, -6151]},
+    {"name": "village-12", "kind": "village", "optional": true, "at": [-4651, -5338]},
+    {"name": "village-13", "kind": "village", "optional": true, "at": [-1540, 5373]},
+    {"name": "village-14", "kind": "village", "optional": true, "at": [-8394, -1195]},
+    {"name": "village-15", "kind": "village", "optional": true, "at": [-8093, 2265]},
+    {"name": "village-16", "kind": "village", "optional": true, "at": [-5843, 115]},
+    {"name": "village-17", "kind": "village", "optional": true, "at": [-7674, -4967]},
+    {"name": "village-18", "kind": "village", "optional": true, "at": [1231, 5930]},
+    {"name": "village-19", "kind": "village", "optional": true, "at": [5670, 3930]},
+    {"name": "village-20", "kind": "village", "optional": true, "at": [4357, 1181]},
+    {"name": "village-21", "kind": "village", "optional": true, "at": [3945, -3447]},
+    {"name": "village-22", "kind": "village", "optional": true, "at": [2897, -5806]},
+    {"name": "village-23", "kind": "village", "optional": true, "at": [-134, -6641]},
+    {"name": "village-24", "kind": "village", "optional": true, "at": [4169, 7233]},
+    {"name": "village-25", "kind": "village", "optional": true, "at": [6057, -1999]}
+  ],
+  "links": []
+}
