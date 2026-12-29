@@ -49,7 +49,7 @@ cockpit by scripts/aces/acfittings.py. They draw their textures in the Triplane'
 
 
 The aircraft is thinned (2026-12-29), by scripts/aces/acthin.py, of the triangles that nobody can see and
-of the corners that a flat area does not need: it had 230,927 triangles in all its parts and has 153,735.
-What is in front from no direction about the aircraft, nor from the pilot's eye, with the control surfaces
-at rest or hard over, is out: 29,690 triangles of the airframe were that. No part is dropped and nothing
+of the corners that a flat area does not need: it had 230,927 triangles in all its parts and has 158,344.
+What is in front from no direction about the aircraft, nor from the pilot's eye wherever his head leans,
+with the control surfaces at rest or hard over, is out: 25,059 triangles of the airframe were that. No part is dropped and nothing
 that shows is changed; each vertex keeps the occlusion that was baked for it.
