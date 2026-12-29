@@ -65,6 +65,25 @@ at only) `~/Coding/aces-sources/photos/sopwith-pup/` with sources.md; pictures `
   `acocclusion.py`. The bake changed a few dozen greys by 0.01. Checked offline: each crack looked at from 6 cm
   against a yellow sky (52 of 160 places showed it before, about 9.4 m of seam, and 13 of 147 after, about 1 m: the cowl's own panels (0.3 m) and the cowl-painted pieces at the wings (0.6 m), which a weld of 1 mm does not take); six whole views against
   the unwelded model, which differ by some twenty pixels in 700,000; `check_aces`. Not seen in the game.
+- **29 December: mended (Jay, in the viewer: the undercarriage did not touch the fuselage, the wing's wires came out
+  under the lower wing and ended in the air, and the elevator's and rudder's cables ended in the air outside the
+  fuselage).** All of it is in mgg8's model: the .glb, laid on ours, is 0.05 mm from it, and the pictures of the model
+  before any thinning (5351c8b7) are the same. `../../acmend.py sopwith-pup` mends it, by its row in `MENDS` (legs of
+  `enamel`, wires of `casting`): 354 points moved, in the airframe, the tail and both wings, and no triangle added.
+  - The undercarriage's rear legs ended in blocks that hung under the lower wing, 106 mm short of it along the leg:
+    each goes up and inboard by 74 mm, with its block, its plate and the bracing wire made fast there (78 points a
+    side), 3 cm into the wing. The front legs' blocks lie on the cowl's lower rim, as modelled, and stay.
+  - The four flying wires that came out 157 and 169 mm below the lower wing are cut back into it.
+  - The elevator's cables, whose front ends hung 63 mm outside the fuselage, are led into it; the rudder's, which came
+    106 mm out of the fuselage's end, are cut back into it. The elevator's cables end at the small horns on the
+    elevator, as modelled.
+  - The cabane's wires: four ends that stopped 19 and 20 mm under the upper wing and two that stopped 57 mm short of
+    the cabane's strut are carried on into them.
+  - Then `acocclusion.py`, which bakes the changed places afresh, and the thinning below, a third time. Checked
+    offline, by the processor's own pictures (`aces-sources/tools/mend/look.py`: no GPU, so not the game's light):
+    the undercarriage and the wing from below, and the tail, before and after. Not seen in the game.
+  - Left as modelled: each of the tail's cables is cut lengthwise between the airframe's file and the tail's, by the
+    tail's break, so a torn-off tail takes half of each cable with it.
 - **29 December: the aircraft is thinned whole.** It had 230,927 triangles all-in. `../../acthin.py sopwith-pup` takes
   out what nobody can see and the corners that a flat area does not need, of every part: it has 158,344. The airframe
   went from 149,865 to 102,338 (25,059 of them unseen), the tail from 11,709 to 6,991, the wings from 20,523 each to

@@ -61,6 +61,33 @@
   `acocclusion.py`. The bake changed a few dozen greys by 0.01. Checked offline: each crack looked at from 6 cm
   against a yellow sky (77 of 160 places showed it before, about 8.5 m of seam, and after it 4 of 29, all at the wings' tubes); six whole views against
   the unwelded model, which differ by some twenty pixels in 700,000; `check_aces`. Not seen in the game.
+- **29 December: mended (Jay, in the viewer: the lower wings and the undercarriage did not touch the fuselage, the
+  radiators' frames were see-through, two wide slots stood at the fin and the rudder's horn, the decking's paint ended
+  in teeth behind the cockpit, and the airscrew was not wood).** All but the airscrew's grey is in mgg8's model: the
+  .glb, laid on ours, is 0.05 mm from it, and the pictures of the model before any thinning (5351c8b7) are the same.
+  - `mend.py`, this aircraft's own. The lower wings ended in the air, 4 to 7 cm from the fuselage at the spars and
+    9 to 15 cm at the leading edge: each root's row of 50 points, and the rib that closes it, which lives in the
+    airframe's file (102 points; left behind it showed as a dark line under the wing), go to the aircraft's middle,
+    under the belly, which is deeper than the root at every station. Each radiator's frame, a thin rectangle 1 cm off
+    the skin and 2 cm outside the core, is walled in as a box: a face that laps 8 mm over the core, whose corners are
+    round, and four sides in to 25 cm from the middle, 16 triangles a side, in the frame's `tubes`. The fin's two
+    slots at the horn, 35 mm wide, are 10 mm: its trailing edge beside the horn goes aft, and the corners of its
+    skin's triangles that reach under the horn go to 10 mm below it (54 points). The fin's top under the horn was the
+    tail of its shoulder, a ridge that rose into the horn: at rest the two touched (0.2 mm). Now the horn stays 6.8 mm
+    or more from the fin through the rudder's 25 degrees each way. The hinge line itself is as it was.
+  - `../../acmend.py sopwith-dolphin` then finds nothing loose: with the roots carried in, the legs' blocks lie on
+    the wing's underside and on the belly. Before, the front legs ended 82 mm short of the nose and the rear 33 mm.
+  - `../../acnose.py sopwith-dolphin --line`. The teeth were the `nose` material's finish, not its paint and not two
+    skins fighting: a face is `nose` or `fuselage` whole, and along the decking's lower edge and its rear end the
+    paint's edge crosses a row of faces, one in and one out. 232 edges are cut where the paint ends along them, 263
+    faces become 727, and each piece goes to the material its paint is: the canvas-painted area that wore the
+    metal's finish goes from 211 cm2 to 33, the metal-painted area on canvas from 95 to 23.
+  - The airscrew is varnished wood from boss to tip: `finishes.py` painted its blades grey beyond the boss, as C3988's
+    are, and that read as a fault. `blades()` is gone; only `propeller.jpg`, `_spec.png` and `_norm.jpg` were painted
+    again (`finishes.propeller()` alone), no other material.
+  - Then `acocclusion.py`, which bakes the changed places afresh, and the thinning below. Checked offline, by the
+    processor's own pictures (`aces-sources/tools/mend/look.py`: no GPU, so not the game's light): each of Jay's places
+    before and after. Not seen in the game.
 - **29 December: the aircraft is thinned whole.** It had 232,691 triangles all-in. `../../acthin.py sopwith-dolphin`
   takes out what nobody can see and the corners that a flat area does not need, of every part: it has 148,193. The
   airframe went from 159,492 to 93,158 (44,810 of them unseen), the tail from 10,781 to 7,971, the wings from 16,735

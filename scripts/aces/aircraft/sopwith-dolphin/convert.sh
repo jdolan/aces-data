@@ -53,6 +53,12 @@ rm -f "$OUT"/gun.jpg "$OUT"/gun.mat "$OUT"/gun_norm.jpg "$OUT"/gun_spec.png
 # the nose's sheet metal on a material of its own, to be tuned apart from the canvas
 "$PYTHON" -I "$Q/scripts/aces/acnose.py" $NAME
 "$PYTHON" -I "$Q/scripts/aces/aircraft/sopwith-dolphin/sights.py"          # the ring sight between the guns
+# what the source leaves open (NOTES.md, 29 December): the lower wings' roots carried in under the belly, the
+# radiators' frames walled in, the fin's slots at the rudder's horn narrowed; then the undercarriage's legs and the
+# wires made fast where they hung in the air, and the nose's faces cut along the edge of its paint
+"$PYTHON" -I "$Q/scripts/aces/aircraft/sopwith-dolphin/mend.py"
+"$PYTHON" -I "$Q/scripts/aces/acmend.py" $NAME
+"$PYTHON" -I "$Q/scripts/aces/acnose.py" $NAME --line
 # the fuselage's sheets welded along its corners, where the sky showed between them
 "$PYTHON" -I "$Q/scripts/aces/acweld.py" $NAME
 # the ambient occlusion of what ships, last: whatever writes an OBJ again drops it

@@ -16,8 +16,8 @@ read as chalk, the tubes as white sticks, the struts as orange planks and the ai
 - the wires: the shared gun steel; the tyres: the shared rubber; the radiators' cores: the shared radiator;
 - the wheels' covers: disc, doped fabric in the airframe's khaki;
 - the airscrew: propeller, a picture from where each texel is on the blade (its plies and its boss's plate, painted
-  here), and its blades painted grey
-  beyond the boss; its boss's plate and its bolts on gun steel.
+  here), varnished wood from boss to tip (Jay, 29 December: the grey paint of C3988's blades read as a fault); its
+  boss's plate and its bolts on gun steel.
 
     finishes.py
 
@@ -53,7 +53,6 @@ BLUED, RUBBER, CORE, SPRUCE = 'materials/gunsteel', 'materials/rubber', 'materia
 # cosford-struts-fuselage-left.jpg): the shared spruce, browned by its varnish, read as mahogany beside them.
 HONEY = dict(woods.WOODS['spruce'], early=(190, 140, 70), late=(150, 105, 48))
 PINE = 'woods/pine'
-BOSS = 0.20                                     # the airscrew's boss is varnished out to here, in metres from its axis
 WOOD_TILE = 1.6                                 # metres to one repeat of a shared wood (woods.py)
 WIRE = 0.012                                    # a wire is no thicker than this, in metres
 
@@ -67,8 +66,6 @@ PAINTS = {
     'tubes': ((40.0, 42.0, 42.0), 44, 150, (1.0, 1.25, 2.0)),
     # an exhaust's steel in black enamel, burnt dull, a little brown (hendon-nose-exhaust-radiator-left.jpg)
     'manifold': ((27.0, 24.0, 22.0), 34, 110, (1.0, 1.0, 1.5)),
-    # the airscrew's blades, painted grey beyond its varnished boss (hendon-nose-cowl-propeller-hub.jpg)
-    'blade': ((66.0, 65.0, 58.0), 34, 120, None),
     # a wheel cover's doped fabric, in the airframe's khaki
     'disc': ((72.0, 70.0, 52.0), 30, 110, (1.0, 1.0, 1.25)),
 }
@@ -144,25 +141,6 @@ def propeller(paths):
     ring = plate & (np.abs(radius - 0.094) < 0.003)
     colour[ring] *= 0.6
     write_material(FOLDER, M, 'propeller', colour, height, np.dstack((shine,) * 3), gloss, PROPELLER)
-
-
-def blades(path):
-    """Paints the airscrew's blades grey beyond its boss, over the wood that propeller() drew: the paint ends
-    in a soft line across each blade."""
-    faces = painters.faces_of(path, 'propeller')
-    files = [os.path.join(FOLDER, 'propeller' + end) for end in ('.jpg', '_spec.png', '_norm.jpg')]
-    colour, shine, normal = [np.array(Image.open(f)).astype(float) for f in files]
-    size = colour.shape[0]
-    pos, _ = painters.raster(size, [uv for _, uv in faces], [p for p, _ in faces])
-    radius = np.hypot(pos[..., UP], pos[..., ACROSS])
-    painted = np.clip((radius - BOSS) / 0.012, 0, 1)
-    rgb, level, gloss, _ = PAINTS['blade']
-    broad = noise((size, size), 40, 1920)
-    colour += painted[..., None] * (np.array(rgb) * (1 + 0.05 * broad)[..., None] - colour)
-    shine += painted[..., None] * (np.array((level, level, level, gloss)) - shine)
-    normal += painted[..., None] * (np.array((127.5, 127.5, 255.0)) - normal)
-    for a, f in zip((colour, shine, normal), files):
-        Image.fromarray(np.clip(a, 0, 255).round().astype(np.uint8)).save(f, quality=92)
 
 
 def move(path, source, lay):
@@ -324,7 +302,6 @@ def main():
             paint(name)
     spruce()
     propeller([p for p in paths if os.path.basename(p) == 'propeller.obj'])
-    blades(os.path.join(FOLDER, 'propeller.obj'))
     skin = np.array(Image.open(os.path.join(CLEAN, 'fittings.jpg')).convert('RGB'))
     lay_fittings = fittings(skin, json.load(open(os.path.join(CLEAN, 'atlas.json')))['fittings'])
     total = dict.fromkeys(('fittings', 'alloy', 'exhaust', 'boss'), 0)
