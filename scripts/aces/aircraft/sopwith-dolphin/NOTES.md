@@ -88,21 +88,33 @@
   - Then `acocclusion.py`, which bakes the changed places afresh, and the thinning below. Checked offline, by the
     processor's own pictures (`aces-sources/tools/mend/look.py`: no GPU, so not the game's light): each of Jay's places
     before and after. Not seen in the game.
-- **29 December: the aircraft is thinned whole.** It had 232,691 triangles all-in. `../../acthin.py sopwith-dolphin`
-  takes out what nobody can see and the corners that a flat area does not need, of every part: it has 148,193. The
-  airframe went from 159,492 to 93,158 (44,810 of them unseen), the tail from 10,781 to 7,971, the wings from 16,735
-  each to 12,119 and 12,194, the elevator from 5,024 to 3,200, the rudder from 1,972 to 1,358, each of the four ailerons
+- **29 December: the aircraft is thinned whole.** It had 233,187 triangles all-in, mended (232,691 before: the paint
+  line's cuts and the radiators' boxes are 496). `../../acthin.py sopwith-dolphin`
+  takes out what nobody can see and the corners that a flat area does not need, of every part: it has 150,992. The
+  airframe went from 159,988 to 95,967 (42,355 of them unseen), the tail from 10,781 to 7,969, the wings from 16,735
+  each to 12,137 and 12,168, the elevator from 5,024 to 3,200, the rudder from 1,972 to 1,358, each of the four ailerons
   from 2,244 to between 1,658 and 1,698, the wheels from 6,080 to 5,128, the propeller from 6,080 to 5,629 and its hub
   from 816 to 732. No lip is laid at a hinge, so no hinge is closed, and no part is dropped. No skin is named for it
   beyond its `WELDS` row's (`fuselage`, `nose`): its `wings` have no inner faces (0% twins), and the one material with
   twins, `gunsteel` (32%), is iron. Every part's surface stays within 0.20 mm of where it was read.
   - Checked by `aces-sources/tools/thin/check.py` against the models before: of 469 million pixels in 678 pictures (the
     whole aircraft, every part from 1.6 m, the pilot's eye, the seat; control surfaces at rest and hard over each way)
-    6,675 differ, 60 of them in patches; 1,613 show sky where none was, 12 of them through the skin. The crack survey
-    (`aces-sources/tools/seams`) finds 0.2 m of crack before and 1.3 m after, and sky through 0.0 m of it before and 0.2
-    m after. The crack survey's rise is not sky that anyone sees: a sheet whose inner wall went now ends in an open rim,
+    7,054 differ, 60 of them in patches; 1,686 show sky where none was, 12 of them through the skin. The crack survey
+    (`aces-sources/tools/seams`) finds 0.2 m of crack before and 1.3 m after, and sky through 0.0 m of it before and 0.1
+    m after, at six places. The crack survey's rise is not sky that anyone sees: a sheet whose inner wall went now ends in an open rim,
     and the survey counts rims. Each place where it finds sky after was drawn with the models before and after
     (`cracklook.py`): it is main's own, the same picture on both, or it is seen from an eye inside the airframe, under
-    the cockpit's rim or inside the cowl. What is in patches is single pixels. Not in the game.
-  - `convert.sh` runs it last, after `acocclusion.py`: about 15 minutes of the GPU. A thinned OBJ is marked and is not
-    thinned again: to change anything earlier, bring back the OBJs from the commit before this one.
+    the cockpit's rim or inside the cowl. What is in patches is single pixels. At this second thinning the six places
+    were drawn with the mended models, with main's and with these (`aces-sources/tools/mend/cracksheet.py`): the same
+    picture on all three. Each of Jay's places was drawn again, mended and thinned beside mended alone
+    (`aces-sources/tools/mend/sheet.sh`): the roots, the legs, the radiators' boxes, the fin's slots and the paint's
+    edge are as the mends left them. Not in the game.
+  - **Thinned twice.** The first thinning (148,193, in main for some hours) was of the model before its mends, and
+    shut hairlines in the pictures from the pilot's eye, as it does in those from outside: 1,050 pixels of sky from the
+    seat, in 28 pictures. `acthin.py` shuts no hairline from an eye now, and looks from where the eye rests and from
+    some 4,000 places in open air within 20 cm of it, so the airframe keeps 2,809 triangles more. This thinning is of
+    the mended models (b74fbcb4). From the seat (`aces-sources/tools/thin/seat.py`, the rest eye and 48 places in open
+    air, 4,050 pictures of 16 million pixels), against those models: 160 pixels of sky where none was, in 24 pictures,
+    none in a patch and none from where the eye rests.
+  - `convert.sh` runs it last, after `acocclusion.py`: about 25 minutes of the GPU. A thinned OBJ is marked and is not
+    thinned again: to change anything earlier, bring back the OBJs from b74fbcb4, the mended models before the thinning.
