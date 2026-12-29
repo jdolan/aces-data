@@ -159,6 +159,7 @@ back to a field of ours. Any field will do."
 	"snow" "0"
 }
 {
+	"cell" "2048"
 	"classname" "misc_vegetation"
 	"origin" "0 0 1000"
 	"model" "models/mapobjects/trees/oak1/oak1.obj"
@@ -169,6 +170,7 @@ back to a field of ours. Any field will do."
 }
 
 {
+	"cell" "2048"
 	"classname" "misc_vegetation"
 	"origin" "0 0 1000"
 	"model" "models/mapobjects/trees/oak2/oak2.obj"
@@ -179,6 +181,7 @@ back to a field of ours. Any field will do."
 }
 
 {
+	"cell" "2048"
 	"classname" "misc_vegetation"
 	"origin" "0 0 1000"
 	"model" "models/mapobjects/trees/oak3/oak3.obj"
@@ -189,6 +192,7 @@ back to a field of ours. Any field will do."
 }
 
 {
+	"cell" "2048"
 	"classname" "misc_vegetation"
 	"origin" "0 0 1000"
 	"model" "models/mapobjects/trees/oak4/oak4.obj"
@@ -199,6 +203,7 @@ back to a field of ours. Any field will do."
 }
 
 {
+	"cell" "2048"
 	"classname" "misc_vegetation"
 	"origin" "0 0 1000"
 	"model" "models/mapobjects/trees/elm1/elm1.obj"
@@ -209,6 +214,7 @@ back to a field of ours. Any field will do."
 }
 
 {
+	"cell" "2048"
 	"classname" "misc_vegetation"
 	"origin" "0 0 1000"
 	"model" "models/mapobjects/trees/elm2/elm2.obj"
@@ -219,6 +225,7 @@ back to a field of ours. Any field will do."
 }
 
 {
+	"cell" "2048"
 	"classname" "misc_vegetation"
 	"origin" "0 0 1000"
 	"model" "models/mapobjects/trees/beech1/beech1.obj"
@@ -229,6 +236,7 @@ back to a field of ours. Any field will do."
 }
 
 {
+	"cell" "2048"
 	"classname" "misc_vegetation"
 	"origin" "0 0 1000"
 	"model" "models/mapobjects/trees/beech2/beech2.obj"
@@ -239,6 +247,7 @@ back to a field of ours. Any field will do."
 }
 
 {
+	"cell" "2048"
 	"classname" "misc_vegetation"
 	"origin" "0 0 1000"
 	"model" "models/mapobjects/trees/beech3/beech3.obj"
@@ -249,6 +258,7 @@ back to a field of ours. Any field will do."
 }
 
 {
+	"cell" "2048"
 	"classname" "misc_vegetation"
 	"origin" "0 0 1000"
 	"model" "models/mapobjects/trees/poplar1/poplar1.obj"
@@ -259,6 +269,7 @@ back to a field of ours. Any field will do."
 }
 
 {
+	"cell" "2048"
 	"classname" "misc_vegetation"
 	"origin" "0 0 1000"
 	"model" "models/mapobjects/trees/pine1/pine1.obj"
@@ -269,6 +280,7 @@ back to a field of ours. Any field will do."
 }
 
 {
+	"cell" "2048"
 	"classname" "misc_vegetation"
 	"origin" "0 0 1000"
 	"model" "models/mapobjects/trees/pine2/pine2.obj"
@@ -279,6 +291,7 @@ back to a field of ours. Any field will do."
 }
 
 {
+	"cell" "2048"
 	"classname" "misc_vegetation"
 	"origin" "0 0 1000"
 	"model" "models/mapobjects/trees/pine3/pine3.obj"
@@ -289,6 +302,7 @@ back to a field of ours. Any field will do."
 }
 
 {
+	"cell" "2048"
 	"classname" "misc_vegetation"
 	"origin" "0 0 1000"
 	"model" "models/mapobjects/trees/pine4/pine4.obj"
@@ -299,6 +313,7 @@ back to a field of ours. Any field will do."
 }
 
 {
+	"cell" "2048"
 	"classname" "misc_vegetation"
 	"origin" "0 0 1000"
 	"model" "models/mapobjects/trees/pine5/pine5.obj"
@@ -309,6 +324,7 @@ back to a field of ours. Any field will do."
 }
 
 {
+	"cell" "2048"
 	"classname" "misc_vegetation"
 	"origin" "0 0 1000"
 	"model" "models/mapobjects/trees/pine6/pine6.obj"
@@ -319,6 +335,7 @@ back to a field of ours. Any field will do."
 }
 
 {
+	"cell" "2048"
 	"classname" "misc_vegetation"
 	"origin" "0 0 1000"
 	"model" "models/mapobjects/trees/pine7/pine7.obj"
@@ -329,6 +346,7 @@ back to a field of ours. Any field will do."
 }
 
 {
+	"cell" "2048"
 	"classname" "misc_vegetation"
 	"origin" "0 0 1000"
 	"model" "models/mapobjects/trees/pine8/pine8.obj"
@@ -339,6 +357,7 @@ back to a field of ours. Any field will do."
 }
 
 {
+	"cell" "2048"
 	"classname" "misc_vegetation"
 	"origin" "0 0 1000"
 	"model" "models/mapobjects/trees/fir1/fir1.obj"
@@ -349,6 +368,7 @@ back to a field of ours. Any field will do."
 }
 
 {
+	"cell" "2048"
 	"classname" "misc_vegetation"
 	"origin" "0 0 1000"
 	"model" "models/mapobjects/trees/fir2/fir2.obj"

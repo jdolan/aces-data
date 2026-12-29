@@ -731,6 +731,7 @@ Closing two completes the objective; 20 objective points ends the match."
 
 // from _vegetation.ent
 {
+	"cell" "2048"
 	"classname" "misc_vegetation"
 	"origin" "0 0 1000"
 	"model" "models/mapobjects/trees/oak1/oak1.obj"
@@ -741,6 +742,7 @@ Closing two completes the objective; 20 objective points ends the match."
 }
 
 {
+	"cell" "2048"
 	"classname" "misc_vegetation"
 	"origin" "0 0 1000"
 	"model" "models/mapobjects/trees/oak2/oak2.obj"
@@ -751,6 +753,7 @@ Closing two completes the objective; 20 objective points ends the match."
 }
 
 {
+	"cell" "2048"
 	"classname" "misc_vegetation"
 	"origin" "0 0 1000"
 	"model" "models/mapobjects/trees/oak3/oak3.obj"
@@ -761,6 +764,7 @@ Closing two completes the objective; 20 objective points ends the match."
 }
 
 {
+	"cell" "2048"
 	"classname" "misc_vegetation"
 	"origin" "0 0 1000"
 	"model" "models/mapobjects/trees/oak4/oak4.obj"
@@ -771,6 +775,7 @@ Closing two completes the objective; 20 objective points ends the match."
 }
 
 {
+	"cell" "2048"
 	"classname" "misc_vegetation"
 	"origin" "0 0 1000"
 	"model" "models/mapobjects/trees/elm1/elm1.obj"
@@ -781,6 +786,7 @@ Closing two completes the objective; 20 objective points ends the match."
 }
 
 {
+	"cell" "2048"
 	"classname" "misc_vegetation"
 	"origin" "0 0 1000"
 	"model" "models/mapobjects/trees/elm2/elm2.obj"
@@ -791,6 +797,7 @@ Closing two completes the objective; 20 objective points ends the match."
 }
 
 {
+	"cell" "2048"
 	"classname" "misc_vegetation"
 	"origin" "0 0 1000"
 	"model" "models/mapobjects/trees/beech1/beech1.obj"
@@ -801,6 +808,7 @@ Closing two completes the objective; 20 objective points ends the match."
 }
 
 {
+	"cell" "2048"
 	"classname" "misc_vegetation"
 	"origin" "0 0 1000"
 	"model" "models/mapobjects/trees/beech2/beech2.obj"
@@ -811,6 +819,7 @@ Closing two completes the objective; 20 objective points ends the match."
 }
 
 {
+	"cell" "2048"
 	"classname" "misc_vegetation"
 	"origin" "0 0 1000"
 	"model" "models/mapobjects/trees/beech3/beech3.obj"
@@ -821,6 +830,7 @@ Closing two completes the objective; 20 objective points ends the match."
 }
 
 {
+	"cell" "2048"
 	"classname" "misc_vegetation"
 	"origin" "0 0 1000"
 	"model" "models/mapobjects/trees/poplar1/poplar1.obj"
@@ -831,6 +841,7 @@ Closing two completes the objective; 20 objective points ends the match."
 }
 
 {
+	"cell" "2048"
 	"classname" "misc_vegetation"
 	"origin" "0 0 1000"
 	"model" "models/mapobjects/trees/pine1/pine1.obj"
@@ -841,6 +852,7 @@ Closing two completes the objective; 20 objective points ends the match."
 }
 
 {
+	"cell" "2048"
 	"classname" "misc_vegetation"
 	"origin" "0 0 1000"
 	"model" "models/mapobjects/trees/pine2/pine2.obj"
@@ -851,6 +863,7 @@ Closing two completes the objective; 20 objective points ends the match."
 }
 
 {
+	"cell" "2048"
 	"classname" "misc_vegetation"
 	"origin" "0 0 1000"
 	"model" "models/mapobjects/trees/pine3/pine3.obj"
@@ -861,6 +874,7 @@ Closing two completes the objective; 20 objective points ends the match."
 }
 
 {
+	"cell" "2048"
 	"classname" "misc_vegetation"
 	"origin" "0 0 1000"
 	"model" "models/mapobjects/trees/pine4/pine4.obj"
@@ -871,6 +885,7 @@ Closing two completes the objective; 20 objective points ends the match."
 }
 
 {
+	"cell" "2048"
 	"classname" "misc_vegetation"
 	"origin" "0 0 1000"
 	"model" "models/mapobjects/trees/pine5/pine5.obj"
@@ -881,6 +896,7 @@ Closing two completes the objective; 20 objective points ends the match."
 }
 
 {
+	"cell" "2048"
 	"classname" "misc_vegetation"
 	"origin" "0 0 1000"
 	"model" "models/mapobjects/trees/pine6/pine6.obj"
@@ -891,6 +907,7 @@ Closing two completes the objective; 20 objective points ends the match."
 }
 
 {
+	"cell" "2048"
 	"classname" "misc_vegetation"
 	"origin" "0 0 1000"
 	"model" "models/mapobjects/trees/pine7/pine7.obj"
@@ -901,6 +918,7 @@ Closing two completes the objective; 20 objective points ends the match."
 }
 
 {
+	"cell" "2048"
 	"classname" "misc_vegetation"
 	"origin" "0 0 1000"
 	"model" "models/mapobjects/trees/pine8/pine8.obj"
@@ -911,6 +929,7 @@ Closing two completes the objective; 20 objective points ends the match."
 }
 
 {
+	"cell" "2048"
 	"classname" "misc_vegetation"
 	"origin" "0 0 1000"
 	"model" "models/mapobjects/trees/fir1/fir1.obj"
@@ -921,6 +940,7 @@ Closing two completes the objective; 20 objective points ends the match."
 }
 
 {
+	"cell" "2048"
 	"classname" "misc_vegetation"
 	"origin" "0 0 1000"
 	"model" "models/mapobjects/trees/fir2/fir2.obj"

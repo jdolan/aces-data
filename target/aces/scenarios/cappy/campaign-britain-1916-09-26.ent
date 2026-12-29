@@ -156,6 +156,7 @@ and bet that scouts will be there to defend them."
 	"snow" "0"
 }
 {
+	"cell" "2048"
 	"classname" "misc_vegetation"
 	"origin" "0 0 1000"
 	"model" "models/mapobjects/trees/oak1/oak1.obj"
@@ -165,6 +166,7 @@ and bet that scouts will be there to defend them."
 	"seed" "1"
 }
 {
+	"cell" "2048"
 	"classname" "misc_vegetation"
 	"origin" "0 0 1000"
 	"model" "models/mapobjects/trees/oak2/oak2.obj"
@@ -174,6 +176,7 @@ and bet that scouts will be there to defend them."
 	"seed" "2"
 }
 {
+	"cell" "2048"
 	"classname" "misc_vegetation"
 	"origin" "0 0 1000"
 	"model" "models/mapobjects/trees/oak3/oak3.obj"
@@ -183,6 +186,7 @@ and bet that scouts will be there to defend them."
 	"seed" "3"
 }
 {
+	"cell" "2048"
 	"classname" "misc_vegetation"
 	"origin" "0 0 1000"
 	"model" "models/mapobjects/trees/oak4/oak4.obj"
@@ -192,6 +196,7 @@ and bet that scouts will be there to defend them."
 	"seed" "4"
 }
 {
+	"cell" "2048"
 	"classname" "misc_vegetation"
 	"origin" "0 0 1000"
 	"model" "models/mapobjects/trees/elm1/elm1.obj"
@@ -201,6 +206,7 @@ and bet that scouts will be there to defend them."
 	"seed" "5"
 }
 {
+	"cell" "2048"
 	"classname" "misc_vegetation"
 	"origin" "0 0 1000"
 	"model" "models/mapobjects/trees/elm2/elm2.obj"
@@ -210,6 +216,7 @@ and bet that scouts will be there to defend them."
 	"seed" "6"
 }
 {
+	"cell" "2048"
 	"classname" "misc_vegetation"
 	"origin" "0 0 1000"
 	"model" "models/mapobjects/trees/beech1/beech1.obj"
@@ -219,6 +226,7 @@ and bet that scouts will be there to defend them."
 	"seed" "7"
 }
 {
+	"cell" "2048"
 	"classname" "misc_vegetation"
 	"origin" "0 0 1000"
 	"model" "models/mapobjects/trees/beech2/beech2.obj"
@@ -228,6 +236,7 @@ and bet that scouts will be there to defend them."
 	"seed" "8"
 }
 {
+	"cell" "2048"
 	"classname" "misc_vegetation"
 	"origin" "0 0 1000"
 	"model" "models/mapobjects/trees/beech3/beech3.obj"
@@ -237,6 +246,7 @@ and bet that scouts will be there to defend them."
 	"seed" "9"
 }
 {
+	"cell" "2048"
 	"classname" "misc_vegetation"
 	"origin" "0 0 1000"
 	"model" "models/mapobjects/trees/poplar1/poplar1.obj"
@@ -246,6 +256,7 @@ and bet that scouts will be there to defend them."
 	"seed" "10"
 }
 {
+	"cell" "2048"
 	"classname" "misc_vegetation"
 	"origin" "0 0 1000"
 	"model" "models/mapobjects/trees/pine1/pine1.obj"
@@ -255,6 +266,7 @@ and bet that scouts will be there to defend them."
 	"seed" "11"
 }
 {
+	"cell" "2048"
 	"classname" "misc_vegetation"
 	"origin" "0 0 1000"
 	"model" "models/mapobjects/trees/pine2/pine2.obj"
@@ -264,6 +276,7 @@ and bet that scouts will be there to defend them."
 	"seed" "12"
 }
 {
+	"cell" "2048"
 	"classname" "misc_vegetation"
 	"origin" "0 0 1000"
 	"model" "models/mapobjects/trees/pine3/pine3.obj"
@@ -273,6 +286,7 @@ and bet that scouts will be there to defend them."
 	"seed" "13"
 }
 {
+	"cell" "2048"
 	"classname" "misc_vegetation"
 	"origin" "0 0 1000"
 	"model" "models/mapobjects/trees/pine4/pine4.obj"
@@ -282,6 +296,7 @@ and bet that scouts will be there to defend them."
 	"seed" "14"
 }
 {
+	"cell" "2048"
 	"classname" "misc_vegetation"
 	"origin" "0 0 1000"
 	"model" "models/mapobjects/trees/pine5/pine5.obj"
@@ -291,6 +306,7 @@ and bet that scouts will be there to defend them."
 	"seed" "15"
 }
 {
+	"cell" "2048"
 	"classname" "misc_vegetation"
 	"origin" "0 0 1000"
 	"model" "models/mapobjects/trees/pine6/pine6.obj"
@@ -300,6 +316,7 @@ and bet that scouts will be there to defend them."
 	"seed" "16"
 }
 {
+	"cell" "2048"
 	"classname" "misc_vegetation"
 	"origin" "0 0 1000"
 	"model" "models/mapobjects/trees/pine7/pine7.obj"
@@ -309,6 +326,7 @@ and bet that scouts will be there to defend them."
 	"seed" "17"
 }
 {
+	"cell" "2048"
 	"classname" "misc_vegetation"
 	"origin" "0 0 1000"
 	"model" "models/mapobjects/trees/pine8/pine8.obj"
@@ -318,6 +336,7 @@ and bet that scouts will be there to defend them."
 	"seed" "18"
 }
 {
+	"cell" "2048"
 	"classname" "misc_vegetation"
 	"origin" "0 0 1000"
 	"model" "models/mapobjects/trees/fir1/fir1.obj"
@@ -327,6 +346,7 @@ and bet that scouts will be there to defend them."
 	"seed" "19"
 }
 {
+	"cell" "2048"
 	"classname" "misc_vegetation"
 	"origin" "0 0 1000"
 	"model" "models/mapobjects/trees/fir2/fir2.obj"

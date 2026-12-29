@@ -150,6 +150,7 @@ Drive down a Fokker, and bring the two-seater home."
 	"snow" "0"
 }
 {
+	"cell" "2048"
 	"classname" "misc_vegetation"
 	"origin" "0 0 1000"
 	"model" "models/mapobjects/trees/oak1/oak1.obj"
@@ -159,6 +160,7 @@ Drive down a Fokker, and bring the two-seater home."
 	"seed" "1"
 }
 {
+	"cell" "2048"
 	"classname" "misc_vegetation"
 	"origin" "0 0 1000"
 	"model" "models/mapobjects/trees/oak2/oak2.obj"
@@ -168,6 +170,7 @@ Drive down a Fokker, and bring the two-seater home."
 	"seed" "2"
 }
 {
+	"cell" "2048"
 	"classname" "misc_vegetation"
 	"origin" "0 0 1000"
 	"model" "models/mapobjects/trees/oak3/oak3.obj"
@@ -177,6 +180,7 @@ Drive down a Fokker, and bring the two-seater home."
 	"seed" "3"
 }
 {
+	"cell" "2048"
 	"classname" "misc_vegetation"
 	"origin" "0 0 1000"
 	"model" "models/mapobjects/trees/oak4/oak4.obj"
@@ -186,6 +190,7 @@ Drive down a Fokker, and bring the two-seater home."
 	"seed" "4"
 }
 {
+	"cell" "2048"
 	"classname" "misc_vegetation"
 	"origin" "0 0 1000"
 	"model" "models/mapobjects/trees/elm1/elm1.obj"
@@ -195,6 +200,7 @@ Drive down a Fokker, and bring the two-seater home."
 	"seed" "5"
 }
 {
+	"cell" "2048"
 	"classname" "misc_vegetation"
 	"origin" "0 0 1000"
 	"model" "models/mapobjects/trees/elm2/elm2.obj"
@@ -204,6 +210,7 @@ Drive down a Fokker, and bring the two-seater home."
 	"seed" "6"
 }
 {
+	"cell" "2048"
 	"classname" "misc_vegetation"
 	"origin" "0 0 1000"
 	"model" "models/mapobjects/trees/beech1/beech1.obj"
@@ -213,6 +220,7 @@ Drive down a Fokker, and bring the two-seater home."
 	"seed" "7"
 }
 {
+	"cell" "2048"
 	"classname" "misc_vegetation"
 	"origin" "0 0 1000"
 	"model" "models/mapobjects/trees/beech2/beech2.obj"
@@ -222,6 +230,7 @@ Drive down a Fokker, and bring the two-seater home."
 	"seed" "8"
 }
 {
+	"cell" "2048"
 	"classname" "misc_vegetation"
 	"origin" "0 0 1000"
 	"model" "models/mapobjects/trees/beech3/beech3.obj"
@@ -231,6 +240,7 @@ Drive down a Fokker, and bring the two-seater home."
 	"seed" "9"
 }
 {
+	"cell" "2048"
 	"classname" "misc_vegetation"
 	"origin" "0 0 1000"
 	"model" "models/mapobjects/trees/poplar1/poplar1.obj"
@@ -240,6 +250,7 @@ Drive down a Fokker, and bring the two-seater home."
 	"seed" "10"
 }
 {
+	"cell" "2048"
 	"classname" "misc_vegetation"
 	"origin" "0 0 1000"
 	"model" "models/mapobjects/trees/pine1/pine1.obj"
@@ -249,6 +260,7 @@ Drive down a Fokker, and bring the two-seater home."
 	"seed" "11"
 }
 {
+	"cell" "2048"
 	"classname" "misc_vegetation"
 	"origin" "0 0 1000"
 	"model" "models/mapobjects/trees/pine2/pine2.obj"
@@ -258,6 +270,7 @@ Drive down a Fokker, and bring the two-seater home."
 	"seed" "12"
 }
 {
+	"cell" "2048"
 	"classname" "misc_vegetation"
 	"origin" "0 0 1000"
 	"model" "models/mapobjects/trees/pine3/pine3.obj"
@@ -267,6 +280,7 @@ Drive down a Fokker, and bring the two-seater home."
 	"seed" "13"
 }
 {
+	"cell" "2048"
 	"classname" "misc_vegetation"
 	"origin" "0 0 1000"
 	"model" "models/mapobjects/trees/pine4/pine4.obj"
@@ -276,6 +290,7 @@ Drive down a Fokker, and bring the two-seater home."
 	"seed" "14"
 }
 {
+	"cell" "2048"
 	"classname" "misc_vegetation"
 	"origin" "0 0 1000"
 	"model" "models/mapobjects/trees/pine5/pine5.obj"
@@ -285,6 +300,7 @@ Drive down a Fokker, and bring the two-seater home."
 	"seed" "15"
 }
 {
+	"cell" "2048"
 	"classname" "misc_vegetation"
 	"origin" "0 0 1000"
 	"model" "models/mapobjects/trees/pine6/pine6.obj"
@@ -294,6 +310,7 @@ Drive down a Fokker, and bring the two-seater home."
 	"seed" "16"
 }
 {
+	"cell" "2048"
 	"classname" "misc_vegetation"
 	"origin" "0 0 1000"
 	"model" "models/mapobjects/trees/pine7/pine7.obj"
@@ -303,6 +320,7 @@ Drive down a Fokker, and bring the two-seater home."
 	"seed" "17"
 }
 {
+	"cell" "2048"
 	"classname" "misc_vegetation"
 	"origin" "0 0 1000"
 	"model" "models/mapobjects/trees/pine8/pine8.obj"
@@ -312,6 +330,7 @@ Drive down a Fokker, and bring the two-seater home."
 	"seed" "18"
 }
 {
+	"cell" "2048"
 	"classname" "misc_vegetation"
 	"origin" "0 0 1000"
 	"model" "models/mapobjects/trees/fir1/fir1.obj"
@@ -321,6 +340,7 @@ Drive down a Fokker, and bring the two-seater home."
 	"seed" "19"
 }
 {
+	"cell" "2048"
 	"classname" "misc_vegetation"
 	"origin" "0 0 1000"
 	"model" "models/mapobjects/trees/fir2/fir2.obj"
