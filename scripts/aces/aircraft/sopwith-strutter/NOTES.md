@@ -65,3 +65,26 @@ Default serial A.8226 stays. `.mat` values come from the recipes, but for cowl.m
   - It runs after `acweld.py` and before `acocclusion.py`, which bakes the changed places afresh, and the thinning.
     Checked offline, by the processor's own pictures (`aces-sources/tools/mend/look.py`: no GPU, so not the game's
     light), each kind of place before and after. Not seen in the game.
+- **29 December: thinned.** It had 179,910 triangles all-in (175,070 without the observer's gun and post, which
+  `check.py` leaves out). `../../acthin.py sopwith-strutter` takes out what nobody can see and the corners that a flat
+  area does not need: it has 133,840 (129,004). The airframe went from 93,321 to 69,016 (7,654 of them unseen), the
+  tail from 13,559 to 10,219, the wings from 19,158 and 18,998 to 13,288 and 13,023, the four ailerons from 11,098 to
+  8,442, the elevator from 4,844 to 2,838, the rudder from 2,040 to 1,396, the wheels from 6,080 to 5,174, the
+  propeller from 5,972 to 5,608; the observer's gun keeps its 3,822 and his post has 1,014 of 1,018. No lip is laid
+  at a hinge, so no hinge is closed, and no part is dropped. Every part's surface stays within 0.20 mm of where it
+  was read. Thinned from the mended models (d0c6b4f0), by acthin as it stood at 71210376; 954f9a2a, which came
+  while it ran, joins fewer corners along the fuselage's open edges, so a rebuild's count will differ by a little.
+  - Checked by `aces-sources/tools/thin/check.py` against the mended models (735 pictures, the close eyes that stand
+    inside the structure left out): of 508 million pixels 11,466 differ, 21 of them in patches; 1,804 show sky where
+    none was, 21 of them through the skin, a pixel at a time.
+  - From the seat (`seat.py`: 49 eyes, 4,050 pictures): 19 pixels of sky, none in patches, none from where the eye
+    rests.
+  - The crack survey (`aces-sources/tools/seams`): 32.6 m of open rim before and 11.2 m after; sky through 2.7 m at 6
+    places before and through 2.1 m at 20 after. Seven of the new places are the rails of `fittings` along the
+    cockpits' floors: each lay 3 mm above the floor, its underside went as unseen, and the survey's eye looks
+    along the floor under it. From the seat and three places a head can lean to, rays cast at one of them meet no
+    sky. The rest are the cowl's rim, the centre section and the wing roots, drawn before and after: the same.
+  - The mended ends drawn before and after the thinning (`aces-sources/tools/mend/sheet.sh`: an undercarriage leg's
+    head, a tail cable, a cabane wire, a wing wire at the fuselage): the same.
+  - `convert.sh` runs it last, after `acocclusion.py`: about 24 minutes of the GPU. A thinned OBJ is marked and is
+    not thinned again. Not seen in the game.

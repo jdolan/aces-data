@@ -39,3 +39,16 @@ with Q its path, after acparts.py and acwheels.py:
     python3 $Q/scripts/aces/acbreak.py WORK sopwith-strutter
 
 The Lewis gun is this repository's own, built by scripts/aces/aclewis.py and painted by it: no other work is in it.
+
+
+What the maker's model left hanging in the air is mended (2026-12-29), by scripts/aces/acmend.py: the
+undercarriage's legs are carried up into the fuselage and the lower wing, the tail's cables are led in
+and made fast, the wires that came out of the far side of the cabane are cut back, and the wing wires
+that stopped short of the fuselage are carried on to it.
+
+The aircraft is thinned (2026-12-29), by scripts/aces/acthin.py, of the triangles that nobody can see and
+of the corners that a flat area does not need: it had 179,910 triangles in all its parts and has 133,840.
+What is in front from no direction about the aircraft, nor from the pilot's eye wherever the seat and the
+head put it, with the control surfaces at rest or hard over, is out: 7,654 triangles of the airframe were
+that. The observer's gun and post are thinned alone, in their own axes. No part is dropped and nothing
+that shows is changed; each vertex keeps the occlusion that was baked for it.
