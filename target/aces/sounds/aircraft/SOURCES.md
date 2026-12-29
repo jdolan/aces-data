@@ -25,9 +25,11 @@ The audio was downloaded alone, with `yt-dlp -f bestaudio`, and decoded to mono 
 
 Each loop is the stretch of a ground run at full or part throttle where the engine held its speed
 steadiest. Its speed was measured from its firing frequency: a nine-cylinder four-stroke rotary
-fires 4.5 times a revolution. Each was high-passed at 25 Hz, cut to a whole number of the engine's
-cycles (two revolutions) of about 3 s, its seam crossfaded over 0.25 s at equal power, normalized to
--16 dBFS RMS, and its peaks above -2 dBFS softly limited. Mono, 16 bit, 44.1 kHz.
+fires 4.5 times a revolution. Each was high-passed at 25 Hz, cut to about 3 s, meant for a whole number
+of the engine's cycles (two revolutions), its seam crossfaded over 0.25 s at equal power, normalized to
+-16 dBFS RMS, and its peaks above -2 dBFS softly limited. Mono, 16 bit, 44.1 kHz. Measured, by the
+beat that each holds in itself, two of them were not whole cycles, and were cut anew: see "The loops'
+beats", below.
 
 | File | Engine | Video | From | rpm |
 |---|---|---|---|---|
@@ -43,7 +45,8 @@ cycles (two revolutions) of about 3 s, its seam crossfaded over 0.25 s at equal 
 | `rotary/start.wav` | Clerget 9B | MsLQhapz7D0 | 0:07.30 to 0:10.60 | its first coughs and catch |
 | `rotary/windmill.wav` | any rotary | none: synthesized | | 605.6 |
 
-Each loop lasts from the time given for a whole number of cycles, 2.8 to 3.3 s.
+Each loop lasts from the time given, 2.8 to 3.3 s; `nieuport-11/running.wav` and `nieuport-17/fastrunning.wav`, 2.8 and 2.9 s,
+are the two cut anew.
 
 `rotary/start.wav` is the Camel's start, faded in over 20 ms and out over its last second, and
 normalized so that its loudest half second is at -16 dBFS RMS.
@@ -71,6 +74,76 @@ Historical Aviation Film Unit's "Sopwith Camel Rotary Engine Rock 'n' Roll"
 it is in these files. Its blips, at 0:42 to 0:46, were measured to set how the client game cuts and
 catches an engine: its firing stops and starts within 0.1 to 0.15 s, and blipped, it is 11 to 13 dB
 quieter.
+
+## The loops' beats
+
+An engine's loop that is not a whole number of its beats stumbles each time it wraps: the beat that
+the engine makes, of its firings and its cylinders' unevenness, comes a part of a beat early or late
+at the seam. Each loop that an engine plays (`engines/*.json` name them) was measured on
+2026-12-28: the envelope of its
+30 to 800 Hz band, smoothed at 80 Hz, its autocorrelation, and the period of its strongest peak refined at its multiples
+over 0.85 of the file, which gives the beat to better than a part in a thousand; its strength is
+that peak's height, 0 to 1. A rotary's beat is its cycle of two revolutions (nine firings), at the
+rpm it was cut at; an inline engine's is the 9.4 or 25.4 a second that the SPAD's files beat at.
+"Slip" is the file's length in beats less the whole number nearest it: how far the beat comes
+early (-) or late (+) at each wrap. A beat is clear at a strength of 0.25 and more, and held to a
+slip of 0.06 of a beat or less.
+
+| File | Rate | Length | Beat | Strength | Beats in the file | Slip | |
+|---|---|---|---|---|---|---|---|
+| `spad-s7/running.wav` | 44.1 kHz | 1.9505 s | 0.1061 s | 0.52 | 18.38 | +0.38 beat, +40.7 ms | cut anew |
+| `spad-s7/slowrunning.wav` | 22.05 kHz | 3.2970 s | 0.0393 s | 0.42 | 83.89 | -0.11 beat, -4.3 ms | cut anew; its wrap stepped, too |
+| `nieuport-17/fastrunning.wav` | 44.1 kHz | 3.0450 s | 0.1075 s | 0.63 | 28.34 | +0.34 beat, +36.3 ms | cut anew |
+| `nieuport-11/running.wav` | 44.1 kHz | 3.0697 s | 0.1410 s | 0.32 | 21.78 | -0.22 beat, -31.5 ms | cut anew |
+| `nieuport-17/slowrunning.wav` | 44.1 kHz | 3.0639 s | 0.1463 s | 0.49 | 20.95 | -0.06 beat, -8.1 ms | holds |
+| `nieuport-11/slowrunning.wav` | 44.1 kHz | 3.2717 s | 0.1927 s | 0.35 | 16.98 | -0.02 beat, -4.5 ms | holds |
+| `nieuport-17/running.wav` | 44.1 kHz | 2.8497 s | 0.1239 s | 0.43 | 23.00 | +0.00 beat, +0.5 ms | holds |
+| `sopwith-camel/running.wav` | 44.1 kHz | 2.9238 s | 0.1329 s | 0.47 | 22.00 | -0.00 beat, -0.2 ms | holds |
+| `sopwith-camel/fastrunning.wav` | 44.1 kHz | 3.1145 s | 0.1075 s | 0.54 | 28.98 | -0.02 beat, -2.0 ms | holds |
+| `nieuport-11/fastrunning.wav` | 44.1 kHz | 3.1207 s | 0.1166 s | 0.17 | 26.77 | -0.23 beat, -27.2 ms | no clear beat: left |
+| `sopwith-camel/slowrunning.wav` | 44.1 kHz | 2.8068 s | 0.1571 s | 0.12 | 17.87 | -0.14 beat, -21.2 ms | no clear beat: left |
+| `fokker-dr1/engine.wav` | 44.1 kHz | 3.9388 s | | 0.37 | | | a pattern of its own: left |
+
+`fokker-dr1/engine.wav` has no single beat: the gaps between the peaks of its envelope run from 0.18
+to 0.45 s, and repeat every 3.9388 s, the file's own length, to the millisecond, across its wrap.
+Its wrap steps no more than any other place in it. The two with no clear beat have an idle that is
+smooth, and a stumble of their weak beat is small; they are left as they were. Held to 0.06, the
+rest hold, though the rotaries' beats wander by 0.04 to 0.3 of a beat between one three beats and the
+next, in the recordings themselves, which no seam can be asked to better.
+
+### The four cut anew
+
+Each is a loop of a whole number of the file's own beats, taken from inside the file as it was (the
+git commit `deb9f84c`), at the position that joins best: by how the beat is kept across the seam (the
+beat's phase over the three beats before it against after it), by its step, level and spectrum
+against the same at other places in the loop, and by its loudness against the file's. The seam is
+crossfaded at equal power over the samples that follow the loop, which the file has. The sample rate,
+the pitch (the strongest peaks of the spectrum are at the same frequencies; each third-octave band
+within 0.5 dB), the loudness (RMS, within 0.1 dB), the format and the name are the file's. Its
+rpm, as `engines/*.json` name it, is the file's. Nothing else was changed.
+
+| File | From (sample) | Length | Beats | Crossfade | Beat moves across the seam | Slip: before, after | SHA-256 before | SHA-256 after |
+|---|---|---|---|---|---|---|---|---|
+| `spad-s7/running.wav` | 3080 | 74890 (1.6982 s) | 16 | 3528 | -0.017 (was -0.441) | +0.38, +0.00 | `4348e1d2...efbd1cb44` | `07402a8b...c2bfb1d` |
+| `spad-s7/slowrunning.wav` | 440 | 68462 (3.1049 s) | 79 | 1764 | -0.043 (was +0.051) | -0.11, -0.04 | `75667a7d...b21` | `9895c72e...ac95c55` |
+| `nieuport-11/running.wav` | 6820 | 124325 (2.8192 s) | 20 | 882 | -0.003 (was +0.006) | -0.22, -0.00 | `680bff58...d407d` | `4251758b...e7fb` |
+| `nieuport-17/fastrunning.wav` | 2200 | 127775 (2.8974 s) | 27 | 882 | +0.060 (was -0.235) | +0.34, -0.04 | `2f8a91ed...e820535` | `2f57c5c4...c423733` |
+
+`spad-s7/running.wav` is a hard-limited file (1.7% of its samples are at full scale): its loop is at
+the same loudness (-8.29 dB RMS against -8.22), and so, to keep its peaks under full scale as
+the file's are, is softly limited above 0.8 (a knee of tanh) at 4.8% of its samples, as many as the
+file has above 0.8.
+
+Full SHA-256 sums, before and after:
+
+- `spad-s7/running.wav`: `4348e1d28075a9637560399842cd5e295379ccc81723902d72300b4efbd1cb44`, `07402a8b35976a3d6762de051742b34b6780beed74f821d80f8ddbf60c2bfb1d`
+- `spad-s7/slowrunning.wav`: `75667a7d5e95eae965cda8c3edbb7b17312bed738ffdd74aef5c98210d0b9e21`, `9895c72e153b02c389e9c48869c773b7be5a91839de29f47c3c093e399a95c55`
+- `nieuport-11/running.wav`: `680bff58d91bfaf7fe85b50975dbd81f37b2e5f799ea2d2b4e4c1d904f7d407d`, `4251758b5fb94637db1b7486f575e0a5d4c256b56fdb4aee14c3459e6156e7fb`
+- `nieuport-17/fastrunning.wav`: `2f8a91ed201e62e47004dc851f9f51a10f9807f5bb33fb3a0be278425e820535`, `2f57c5c4b527de49e6ac034fa913852acff8fd7fd7587246ad4dae017c423733`
+
+The SPAD's two files are Emmanuel Baranger's, under the GPL, version 2, from FlightGear's
+SPAD-VII (below); they were changed as this section says, on 2026-12-28, for Aces. The other two are
+the Shuttleworth Trust's recordings, on the terms of the rotaries above.
 
 ## The engine's faults
 
@@ -172,7 +245,9 @@ licence file of its own, so FlightGear's terms cover it.
 ## The SPAD VII's Hispano-Suiza, from FlightGear's SPAD-VII
 
 `spad-s7/running.wav` is `Sounds/running.wav`, and `spad-s7/slowrunning.wav` is
-`Sounds/slowrunning.wav`, unmodified: mono, 16 bit, at 44.1 and 22.05 kHz. They are the engine of
+`Sounds/slowrunning.wav`, trimmed on 2026-12-28 to a whole number of the engine's beats, and
+otherwise unmodified (see "The loops' beats", below, for what was changed, which the licence asks
+us to mark): mono, 16 bit, at 44.1 and 22.05 kHz. They are the engine of
 FlightGear's SPAD-VII by Emmanuel Baranger, in FGAddon:
 https://sourceforge.net/p/flightgear/fgaddon/HEAD/tree/trunk/Aircraft/SPAD-VII/Sounds/
 (Subversion: https://svn.code.sf.net/p/flightgear/fgaddon/trunk/Aircraft/SPAD-VII, revision 21878).
