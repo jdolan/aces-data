@@ -117,11 +117,12 @@ bsp: all
 #               keeps its corridor: --road-width BACK [MAIN], and --road-main-over where the map has roads of two widths. The map's
 #               aerodromes' roads are back roads. `make roads` writes the same widths to the roads' corners, for the vehicles' lanes
 #   _RAILS_ARGS what `terrainfu railnet` takes besides, as --village-spur does for a map whose buildings have one
-#   _RAILS      set to 1 where a map has railways: scripts/aces/vehicles/<map>-rails.json holds their points, `make rails-<map>` lays
-#               them into scenarios/<map>/_rails.ent, which is a source and kept, and draws them as the layer `rails` of the map's
-#               .xcf. The terrain map's woods are cleared from under the track, the ground, the chart and the grass draw and keep off
-#               it, and sceneryfu stands no building on it. A map reads the file as it stands, and makes its images without it until
-#               it exists
+#   _RAILS      set to 1 where a map has railways: the layer `rails` of the map's .xcf is the railway, drawn, and scripts/aces/vehicles/
+#               <map>-rails.json names each line, with its team and first point (and, where the layer has not been drawn yet, its points,
+#               from which `make rails-<map>` lays the flattest way and draws it as the layer). `make rails-<map>` lays the track along
+#               the layer, which `terrainfu xcf` writes as <map>-rails.png, into scenarios/<map>/_rails.ent, which is a source and kept;
+#               `make check-rails-<map>` fails where that file and the layer lie apart. The terrain map's woods are cleared from under
+#               the drawing, the ground, the chart and the grass draw and keep off the track, and sceneryfu stands no building on it
 #   _SETTLED    its preset paints about the villages' buildings and behind the front, which the .map and the
 #               scenarios' airfields and guns give
 #   _TERRAIN    how the land is cut into brushes. Each cell is a quadtree, whose leaves halve until the ground is within
@@ -574,10 +575,16 @@ rails-$(1): $(IMAGES_DIR)/$(1)-terrain.png $(IMAGES_DIR)/$(1)-heightmap.png $(IM
 		$(GAME)/scenarios/$(1)/_aerodromes.ent
 	$$(TERRAINFU) railnet $(1) --points $(VEHICLES)/$(1)-rails.json --images $(IMAGES_DIR) --size $$($(1)_SIZE) --z-range $$($(1)_Z) \
 	--aerodromes $(GAME)/scenarios/$(1)/_aerodromes.ent --keep-off $(GAME)/scenarios/$(1)/_guns.ent $(GAME)/scenarios/$(1)/_nests.ent \
-	$$($(1)_RAILS_ARGS) --ent $(GAME)/scenarios/$(1)/_rails.ent
-	$$(TERRAINFU) raillayer $(1).xcf $(1).xcf --rails $(GAME)/scenarios/$(1)/_rails.ent --size $$($(1)_SIZE) --like $(IMAGES_DIR)/$(1)-terrain.png
+	$$($(1)_RAILS_ARGS) $$(if $$(wildcard $(IMAGES_DIR)/$(1)-rails.png),--drawn $(IMAGES_DIR)/$(1)-rails.png) --ent $(GAME)/scenarios/$(1)/_rails.ent
+	$$(if $$(wildcard $(IMAGES_DIR)/$(1)-rails.png),,$$(TERRAINFU) raillayer $(1).xcf $(1).xcf --rails $(GAME)/scenarios/$(1)/_rails.ent --size $$($(1)_SIZE) --like $(IMAGES_DIR)/$(1)-terrain.png)
 
-.PHONY: rails-$(1)
+# `make check-rails-<map>` reads the track back against the layer `rails` that it was laid from, and fails where they lie apart: a line that is
+# painted in the layer and not laid, or laid and not painted, or a layer that has changed since it was laid
+check-rails-$(1): $(IMAGES_DIR)/$(1)-heightmap.png
+	@if [ -f $(IMAGES_DIR)/$(1)-rails.png ]; then \
+	$$(TERRAINFU) railnet $(1) --check-only $(GAME)/scenarios/$(1)/_rails.ent --drawn $(IMAGES_DIR)/$(1)-rails.png --size $$($(1)_SIZE); fi
+
+.PHONY: rails-$(1) check-rails-$(1)
 endef
 
 $(foreach map,$(MAPS),$(if $($(map)_RAILS),$(eval $(call RAILS_RULES,$(map)))))
@@ -585,4 +592,7 @@ $(foreach map,$(MAPS),$(if $($(map)_RAILS),$(eval $(call RAILS_RULES,$(map)))))
 ROAD_MAPS = $(patsubst $(VEHICLES)/%.json,%,$(wildcard $(VEHICLES)/*.json))
 roads: $(ROAD_MAPS:%=$(GAME)/scenarios/%/_roads.ent)
 check-roads: $(ROAD_MAPS:%=check-roads-%)
+RAIL_MAPS = $(foreach map,$(MAPS),$(if $($(map)_RAILS),$(map)))
+check-rails: $(RAIL_MAPS:%=check-rails-%)
+.PHONY: check-rails
 .PHONY: roads check-roads $(MAPS:%=check-roads-%)
