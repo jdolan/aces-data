@@ -49,3 +49,19 @@ Default serial A.8226 stays. `.mat` values come from the recipes, but for cowl.m
   `acocclusion.py`. The bake changed a few dozen greys by 0.01. Checked offline: each crack looked at from 6 cm
   against a yellow sky (25 of 113 places showed it before, about 12 m of seam, and 6 of 69 after, about 3 m by the estimate: the lower centre section under the fuselage and the fairings at the wing roots); six whole views against
   the unwelded model, which differ by some twenty pixels in 700,000; `check_aces`. Not seen in the game.
+- **29 December: mended, as the Dolphin and the Pup were (Jay found theirs in the viewer; `../../acmend.py --report`
+  then found the same kinds of loose end on every one of mgg8's models).** `../../acmend.py sopwith-strutter` ties
+  down, by its row in `MENDS` (legs of `paint`, wires of `casting` no thicker than 8 mm), what the source leaves
+  hanging in the air; 485 points move, in the airframe, the tail and both wings, and no triangle is added.
+  - The undercarriage's four legs ended in blocks 35 mm under the fuselage (the front pair) and 20 mm under the
+    lower wing's centre section (the rear): each goes up by about 4 cm with its block and the wires made fast there
+    (78 points a leg).
+  - The tail's cables: two front ends hung 49 mm outside the fuselage's lower sides, and are led into it; the
+    rudder's two ended 52 mm to either side of the plate at the rudder's foot, and are made fast to it.
+  - Two wires came 104 mm out of the far side of the cabane's front struts: cut back into them. Two landing wires
+    passed the rear struts' feet and stopped 103 mm short of the fuselage's deck: carried on into it, 12 cm past the
+    foot, which is where they are made fast in truth; cutting them back to the foot would be better, and is not done.
+  - Left: two rods of the tail skid's fitting, of `paint` too, which `acmend.py` lists as loose at every run.
+  - It runs after `acweld.py` and before `acocclusion.py`, which bakes the changed places afresh, and the thinning.
+    Checked offline, by the processor's own pictures (`aces-sources/tools/mend/look.py`: no GPU, so not the game's
+    light), each kind of place before and after. Not seen in the game.

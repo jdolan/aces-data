@@ -161,3 +161,19 @@ clean with their gunners in, "the hull's chine shows sky, and the twin rear guns
 at only: `~/Coding/aces-sources/photos/staaken-r6/` with `sources.md`. Pictures: `~/Coding/aces-sources/pictures/`
 `staaken-r6-53f4dd36/` (main before), `staaken-r6-cdfab0d3/` (first version), `staaken-r6-round2/`,
 `staaken-r6-last/` (the last pass).
+
+- **29 December: mended, as the Dolphin and the Pup were (Jay found theirs in the viewer; `../../acmend.py --report`
+  then found the same kinds of loose end on every one of mgg8's models).** `../../acmend.py staaken-r6` ties down, by
+  its row in `MENDS` (wires of `fittings` no thicker than 12 mm, carried as far as 30 cm; no legs), what the source
+  leaves hanging in the air; 154 points move, in the airframe and both wings, and no triangle is added.
+  - Beside the fuselage, at the two stations of the inner struts and on both sides, three wires ended in the air
+    within 6 cm of each other and 11 cm from anything: the one that comes down from the upper wing is led to the
+    fuselage's side at the strut's foot, and the two that come in from the nacelles are carried on 28 cm into the
+    strut. Twelve wires in all.
+  - The wires to the upper wing's tips ended 79 mm ahead of the wing: led into its leading edge. Five undercarriage
+    wires came 10 to 32 mm out of the far side of their fittings: cut back.
+  - No legs: the nacelles' struts and the undercarriage's tubes read as some centimetres short of the skins, and
+    look made fast in the pictures; carrying them skewed the short ones, so they stay as modelled.
+  - It runs after `acweld.py` and before `acocclusion.py`, which bakes the changed places afresh, and the thinning.
+    Checked offline, by the processor's own pictures (`aces-sources/tools/mend/look.py`: no GPU, so not the game's
+    light), each kind of place before and after. Not seen in the game.

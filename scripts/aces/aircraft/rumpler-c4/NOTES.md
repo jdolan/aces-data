@@ -42,6 +42,18 @@
   `acocclusion.py`. The bake changed a few dozen greys by 0.01. Checked offline: each crack looked at from 6 cm
   against a yellow sky (29 of 160 places showed it before, about 6 m of seam, and 1 of 160 after, in a wing); six whole views against
   the unwelded model, which differ by some twenty pixels in 700,000; `check_aces`. Not seen in the game.
+- **29 December: mended, as the Dolphin and the Pup were (Jay found theirs in the viewer; `../../acmend.py --report`
+  then found the same kinds of loose end on every one of mgg8's models).** `../../acmend.py rumpler-c4` ties down, by
+  its row in `MENDS` (wires of `wire` and `crankcase` no thicker than 8 mm), what the source leaves hanging in the
+  air; 155 points move, in the airframe, the tail and both wings, and no triangle is added.
+  - Twelve of the wings' wires stopped 9 to 32 mm short of the wing they are made fast to, at the centre section,
+    the lower wing's roots and the outer bays: carried on. The elevator's cables' front ends hung 19 mm outside the
+    fuselage: led into it. Two undercarriage wires came 150 mm out of the far side of a strut: cut back into it.
+  - Left as modelled: the rudder's cables come 90 mm out of the fuselage's end, and a fitting 40 mm long carries each
+    on to the rudder's horn, which is right; `acmend.py` lists them as loose at every run and leaves them.
+  - It runs after `acweld.py` and before `acocclusion.py`, which bakes the changed places afresh, and the thinning.
+    Checked offline, by the processor's own pictures (`aces-sources/tools/mend/look.py`: no GPU, so not the game's
+    light), each kind of place before and after. Not seen in the game.
 - **29 December: the aircraft is thinned whole.** It had 207,216 triangles all-in. `../../acthin.py rumpler-c4` takes
   out what nobody can see and the corners that a flat area does not need, of every part: it has 148,721 (205,850 to
   147,359 without the observer's gun and post, which `check.py` leaves out). The airframe went from 52,741 to 40,084,

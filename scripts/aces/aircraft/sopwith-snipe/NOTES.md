@@ -56,6 +56,20 @@
   `acocclusion.py`. The bake changed a few dozen greys by 0.01. Checked offline: each crack looked at from 6 cm
   against a yellow sky (58 of 160 places showed it before, about 5.5 m of seam, and 4 of 51 after, 0.1 m at the nose's ring and the wings); six whole views against
   the unwelded model, which differ by some twenty pixels in 700,000; `check_aces`. Not seen in the game.
+- **29 December: mended, as the Dolphin and the Pup were (Jay found theirs in the viewer; `../../acmend.py --report`
+  then found the same kinds of loose end on every one of mgg8's models).** `../../acmend.py sopwith-snipe` ties down,
+  by its row in `MENDS` (wires of `gunsteel` no thicker than 8 mm: the Vickers' barrels are of the same steel), what
+  the source leaves hanging in the air; 154 points move, in the airframe, the tail and both wings, and no triangle is
+  added.
+  - The elevator's four cables stopped 4 to 5 mm short of the horns' tips: made fast to them. The upper pair's front
+    ends hung 70 mm outside the fuselage behind the cockpit: led into it. The rudder's two cables ended 42 mm to
+    either side of the plate at the rudder's foot: made fast to it.
+  - The tailplane's four bracing wires stopped 25 and 33 mm short of it, and the two landing wires 36 mm short of
+    the nose's side: carried on.
+  - `../../acnose.py sopwith-snipe --line` finds nothing to cut: the nose's paint ends along the faces' edges here.
+  - It runs after `acweld.py` and before `acocclusion.py`, which bakes the changed places afresh, and the thinning.
+    Checked offline, by the processor's own pictures (`aces-sources/tools/mend/look.py`: no GPU, so not the game's
+    light), each kind of place before and after. Not seen in the game.
 - **29 December: the aircraft is thinned whole.** It had 220,685 triangles all-in. `../../acthin.py sopwith-snipe` takes
   out what nobody can see and the corners that a flat area does not need, of every part: it has 143,464. The airframe
   went from 141,343 to 86,989, the tail from 8,989 to 6,105, the wings from 16,729 and 16,739 to 11,156 and 11,159,
