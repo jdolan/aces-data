@@ -84,6 +84,23 @@ at only) `~/Coding/aces-sources/photos/sopwith-pup/` with sources.md; pictures `
     the undercarriage and the wing from below, and the tail, before and after. Not seen in the game.
   - Left as modelled: each of the tail's cables is cut lengthwise between the airframe's file and the tail's, by the
     tail's break, so a torn-off tail takes half of each cable with it.
+- **29 December: the cowl's edges straightened (the Orchestrator, in its frames from the seat: the edge between the
+  orange decking and the grey cowl was a sawtooth).** `finishes.py` gives a face of the fuselage's skin to the cowl's
+  aluminium or to the plywood decking whole, by its middle. A ring of faces 22 mm wide, at x = 1.49 to 1.51, lies
+  between the decking and the panels ahead of it, each of its quads cut corner to corner: one triangle's middle fell
+  behind 1.50 and the other's ahead, so the ring was orange and grey by turns, all round the top. On the fuselage's
+  sides, at x = 1.9 to 2.16, a panel's shaded line runs through a row of faces, which `finishes.py` does not take for
+  metal: slivers of the source's paint in the aluminium. `mend.py`, this aircraft's own, gives the cowl each face that
+  has the cowl on two of its sides and is of the decking's ring, or of the canvas and painted grey over most of
+  itself, laid on the aluminium as `finishes.py` lays it: 60 faces of the thinned airframe (30 of the decking, 30 of
+  the canvas; 65 of the model before its thinning), 221 cm2. No point moves and no face is added; every vertex, its
+  shade and every face's corners were compared with the file before. A canvas face that is painted khaki stays: the
+  first try took one, a wedge of aluminium on the linen.
+  - The shipped airframe was mended after its thinning, since nothing that is seen or hidden changes. `convert.sh`
+    runs `mend.py` before the bake and the thinning, which may then take a few corners of the ring's forward edge.
+  - Left: the rear edge of the side panels against the linen is the source's own paint, stepped by its texels.
+  - Checked offline, by the processor's pictures (`aces-sources/tools/mend/look.py`): the decking's edge from above
+    and both sides, before and after. Not seen in the game.
 - **29 December: the aircraft is thinned whole.** It had 230,927 triangles all-in. `../../acthin.py sopwith-pup` takes
   out what nobody can see and the corners that a flat area does not need, of every part: it has 158,000. The airframe
   went from 149,865 to 102,026 (25,139 of them unseen), the tail from 11,709 to 7,009, the wings from 20,523 each to

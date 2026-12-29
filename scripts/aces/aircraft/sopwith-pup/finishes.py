@@ -225,8 +225,9 @@ def sized(places, part):
 def lay_fuselage(places, uvs, clean):
     """The fuselage skin's sheet metal: the faces in its metal band whose texel of the clean skin is the source's
     pale grey. The linen and the wood beside them stay. The fuselage's top about the cockpit goes by place, each
-    face by its middle, so that no edge is left in teeth: plywood decking back of DECK's far end, the grain along
-    the fuselage, and sheet metal ahead of it."""
+    face by its middle: plywood decking back of DECK's far end, the grain along the fuselage, and sheet metal ahead
+    of it. A face goes whole, so where a row of faces straddles an edge it is left in teeth: mend.py straightens
+    those."""
     size = clean.shape[0]
     (x0, x1), floor = DECK
     out = [None] * len(places)

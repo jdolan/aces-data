@@ -53,6 +53,8 @@ trap '"$PYTHON" -I -B "$Q/scripts/aces/acsaved.py" sopwith-pup' EXIT    # the fi
 # what the source leaves hanging in the air (NOTES.md, 29 December): the undercarriage's rear legs carried up into the
 # lower wing, the wing's wires cut back into it, the tail's cables led into the fuselage
 "$PYTHON" -I "$Q/scripts/aces/acmend.py" $NAME
+# the cowl's edges, which finishes.py leaves in teeth where a row of faces straddles them (NOTES.md, 29 December)
+"$PYTHON" -I "$HERE/$NAME/mend.py"
 # the ambient occlusion of what ships, last: whatever writes an OBJ again drops it
 "$PYTHON" -I "$Q/scripts/aces/acocclusion.py" $NAME
 # and what nobody can see goes, of every part (NOTES.md): 230,927 triangles to 158,344, about 38 minutes of the GPU
