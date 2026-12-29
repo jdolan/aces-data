@@ -2,7 +2,7 @@
 	diffusemap cappy/ground
 	variant summer
 	hardness 1
-	roughness 5.33
+	roughness 1.5
 	parallax 1.88
 	footsteps grass
 	{

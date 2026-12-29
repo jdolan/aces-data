@@ -1,2051 +1,2450 @@
 // cappy's roads, as chains of path_corner for the vehicles that drive on them: one chain a road, on the road's middle, that a
-// vehicle drives both ways, on the right of its travel. Made by `terrainfu roadnet ../../../build/aces/images/cappy-terrain.png ../../../target/aces/scenarios/cappy/_roads.ent --hubs ../../../scripts/aces/vehicles/cappy.json --size 16224 --heights ../../../build/aces/images/cappy-heightmap.png --z-range 0 800 --map ../../../build/aces/maps/cappy.map --buildings ../../../target/aces/models/mapobjects/buildings/buildings.json`: do not edit it, but its
+// vehicle drives both ways, on the right of its travel. Made by `terrainfu roadnet ../../../build/aces/images/cappy-terrain.png ../../../target/aces/scenarios/cappy/_roads.ent --hubs ../../../scripts/aces/vehicles/cappy.json --size 16224 --heights ../../../build/aces/images/cappy-heightmap.png --z-range 0 800 --map ../../../build/aces/maps/cappy.map --buildings ../../../target/aces/models/mapobjects/buildings/buildings.json --road-width 6 8 --road-main-over 0 --main-roads ../../../build/aces/images/cappy-houses.png --bridges cappy-bridges.json`: do not edit it, but its
 // hubs' file, and make it again. The game reads this whole, and not through the scenario overlay, which would merge
 // the corners of one name. Where roads meet, the junction is one place, named j<n>: each road that begins there begins
 // with a corner of that name, all at one origin, and each that ends there ends with a target of it. A corner with no target
 // and nothing past it is a dead end, where a vehicle turns round.
 //
-// 807 corners, 61.4 km of road in 2 pieces, the longest straight 100 units, 7 junctions, 12 dead ends
+// 828 corners, 62.3 km of road in 1 piece, the longest straight 100 units, 7 junctions, 10 dead ends
 //
 // hubs, and how far from its road each stands, and the corner nearest it:
-//   bertangles               aerodrome     -7214     3214      8 from its road, at r4f59
-//   allonville               aerodrome     -5370     6716     15 from its road, at r2f0
-//   vert_galant              aerodrome     -7036    -1370     47 from its road, at r1f32
-//   villers_bretonneux       aerodrome     -7029    -3582     11 from its road, at r1f0
-//   cappy                    aerodrome      7036     1186      4 from its road, at r17f0
-//   bernes                   aerodrome      5370     3398      6 from its road, at r14f0
-//   peronne                  aerodrome      5001    -3424      7 from its road, at r11f0
-//   cartigny                 aerodrome      5745    -6901      4 from its road, at r16f38
-//   eclusier                 village        1720     6810      4 from its road, at r6f74
-//   chuignes                 village       -4460     5610      1 from its road, at r5f6
-//   dompierre                village        3625     2554      5 from its road, at r10f6
-//   frise                    village        1149    -3912     15 from its road, at r15f62
-//   herbecourt               village        5718    -4960     16 from its road, at r12f21
-//   suzanne                  village       -4621    -6998      2 from its road, at r8f28
-//   proyart                  village       -4250     1420     62 from its road, at r9f33
-//   morcourt                 village       -2550     2600     50 from its road, at r9f0
+//   bertangles               aerodrome     -7214     3214      8 from its road, at r5f59
+//   allonville               aerodrome     -5370     6716     15 from its road, at r1f0
+//   vert_galant              aerodrome     -7036    -1370     47 from its road, at r3f42
+//   villers_bretonneux       aerodrome     -7029    -3582     11 from its road, at r3f74
+//   cappy                    aerodrome      7036     1186      4 from its road, at r16f0
+//   bernes                   aerodrome      5370     3398      6 from its road, at r13f0
+//   peronne                  aerodrome      5001    -3424      7 from its road, at r10f0
+//   cartigny                 aerodrome      5745    -6901      4 from its road, at r15f38
+//   eclusier                 village        1720     6810      4 from its road, at r7f74
+//   chuignes                 village       -4460     5610      1 from its road, at r6f6
+//   dompierre                village        3625     2554      5 from its road, at r9f6
+//   frise                    village        1149    -3912     15 from its road, at r14f62
+//   herbecourt               village        5718    -4960     16 from its road, at r11f21
+//   suzanne                  village       -4621    -6998      2 from its road, at r2f0
+//   proyart                  village       -4250     1420     62 from its road, at r8f33
+//   morcourt                 village       -2550     2600     50 from its road, at r8f0
 //
 // 3 stretches of road within 10 units of the chart's edge are left off, where the sky box's walls stand
 //
-// crossings of water, where the roads are cut, and the net stops at the banks: no road but London's has a bridge
-//     1  from   -3681   -4970  to   -3720   -5047     87 units,   53 of them wet  (needed by a hub route)
+// bridges, which carry the roads over water on decks, as the map's bridges file lists them: b1
 
 {
 	"classname" "path_corner"
 	"targetname" "r1f0"
 	"target" "r1f1"
-	"hub" "villers_bretonneux"
-	"origin" "-7042.1 -3574.5 420.7"
+	"hub" "allonville"
+	"width" "6"
+	"origin" "-5388.6 6720.0 687.7"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r1f1"
 	"target" "r1f2"
-	"origin" "-7066.4 -3565.2 421.0"
+	"width" "6"
+	"origin" "-5404.4 6709.1 687.2"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r1f2"
 	"target" "r1f3"
-	"origin" "-7078.6 -3546.2 421.3"
+	"width" "6"
+	"origin" "-5409.4 6686.2 687.0"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r1f3"
 	"target" "r1f4"
-	"origin" "-7095.8 -3503.2 422.1"
+	"width" "6"
+	"origin" "-5406.5 6629.5 687.3"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r1f4"
 	"target" "r1f5"
-	"origin" "-7166.7 -3432.9 428.4"
+	"width" "6"
+	"origin" "-5387.1 6595.7 687.6"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r1f5"
 	"target" "r1f6"
-	"origin" "-7235.5 -3361.3 440.0"
+	"width" "6"
+	"origin" "-5342.3 6557.2 687.4"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r1f6"
 	"target" "r1f7"
-	"origin" "-7302.0 -3291.0 449.3"
+	"width" "6"
+	"origin" "-5297.9 6526.3 687.9"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r1f7"
 	"target" "r1f8"
-	"origin" "-7315.1 -3259.5 452.1"
+	"width" "6"
+	"origin" "-5245.9 6473.8 691.4"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r1f8"
 	"target" "r1f9"
-	"origin" "-7319.5 -3159.9 458.8"
+	"width" "6"
+	"origin" "-5175.0 6403.5 700.4"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r1f9"
 	"target" "r1f10"
-	"origin" "-7323.4 -3060.5 463.7"
+	"width" "6"
+	"origin" "-5119.5 6349.7 709.5"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r1f10"
 	"target" "r1f11"
-	"origin" "-7323.4 -2960.5 465.9"
+	"width" "6"
+	"origin" "-5050.2 6278.8 720.7"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r1f11"
 	"target" "r1f12"
-	"origin" "-7323.4 -2860.5 464.5"
+	"width" "6"
+	"origin" "-4978.3 6210.7 728.2"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r1f12"
 	"target" "r1f13"
-	"origin" "-7323.4 -2760.6 459.2"
+	"width" "6"
+	"origin" "-4947.5 6188.8 729.7"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r1f13"
 	"target" "r1f14"
-	"origin" "-7327.3 -2661.2 451.4"
+	"width" "6"
+	"origin" "-4923.6 6182.2 730.3"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r1f14"
 	"target" "r1f15"
-	"origin" "-7331.3 -2561.9 442.5"
+	"width" "6"
+	"origin" "-4834.6 6174.2 733.2"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r1f15"
 	"target" "r1f16"
-	"origin" "-7331.3 -2461.9 433.5"
+	"width" "6"
+	"origin" "-4774.1 6150.9 737.4"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r1f16"
 	"target" "r1f17"
-	"origin" "-7331.3 -2361.9 424.9"
+	"width" "6"
+	"origin" "-4684.1 6132.1 745.0"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r1f17"
 	"target" "r1f18"
-	"origin" "-7331.3 -2261.9 416.9"
+	"width" "6"
+	"origin" "-4641.6 6106.7 749.4"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r1f18"
 	"target" "r1f19"
-	"origin" "-7331.3 -2161.9 409.2"
+	"width" "6"
+	"origin" "-4569.2 6037.8 756.4"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r1f19"
 	"target" "r1f20"
-	"origin" "-7331.3 -2061.9 401.0"
+	"width" "6"
+	"origin" "-4527.0 6002.4 758.8"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r1f20"
 	"target" "r1f21"
-	"origin" "-7332.8 -1962.0 393.3"
+	"width" "6"
+	"origin" "-4497.2 5991.8 759.6"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r1f21"
 	"target" "r1f22"
-	"origin" "-7338.3 -1862.3 390.0"
+	"width" "6"
+	"origin" "-4434.1 5989.2 760.2"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r1f22"
 	"target" "r1f23"
-	"origin" "-7339.3 -1763.2 393.6"
+	"width" "6"
+	"origin" "-4358.2 5985.1 761.3"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r1f23"
 	"target" "r1f24"
-	"origin" "-7342.2 -1684.8 397.8"
+	"width" "6"
+	"origin" "-4326.9 5970.9 762.3"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r1f24"
 	"target" "r1f25"
-	"origin" "-7346.1 -1593.5 399.6"
+	"width" "6"
+	"origin" "-4254.1 5902.7 765.6"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r1f25"
 	"target" "r1f26"
-	"origin" "-7347.3 -1493.8 397.9"
+	"width" "6"
+	"origin" "-4181.9 5833.6 769.6"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r1f26"
 	"target" "r1f27"
-	"origin" "-7342.2 -1468.2 397.1"
+	"width" "6"
+	"origin" "-4132.8 5777.3 772.8"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r1f27"
-	"target" "r1f28"
-	"origin" "-7319.2 -1434.4 395.9"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r1f28"
-	"target" "r1f29"
-	"origin" "-7268.5 -1387.2 392.6"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r1f29"
-	"target" "r1f30"
-	"origin" "-7236.3 -1375.4 390.2"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r1f30"
-	"target" "r1f31"
-	"origin" "-7136.9 -1371.1 382.6"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r1f31"
-	"target" "r1f32"
-	"origin" "-7094.1 -1366.7 380.2"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r1f32"
-	"target" "r1f33"
-	"hub" "vert_galant"
-	"origin" "-7081.4 -1356.7 379.7"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r1f33"
-	"target" "r1f34"
-	"origin" "-7085.8 -1305.4 379.8"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r1f34"
-	"target" "r1f35"
-	"origin" "-7081.7 -1277.5 379.6"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r1f35"
-	"target" "r1f36"
-	"origin" "-7054.9 -1241.4 379.2"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r1f36"
-	"target" "r1f37"
-	"origin" "-6984.9 -1170.8 381.3"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r1f37"
-	"target" "r1f38"
-	"origin" "-6914.3 -1100.8 386.0"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r1f38"
-	"target" "r1f39"
-	"origin" "-6885.1 -1076.6 387.6"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r1f39"
-	"target" "r1f40"
-	"origin" "-6854.2 -1066.2 388.4"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r1f40"
-	"target" "r1f41"
-	"origin" "-6754.3 -1066.0 387.2"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r1f41"
-	"target" "r1f42"
-	"origin" "-6702.4 -1068.9 385.5"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r1f42"
-	"target" "r1f43"
-	"origin" "-6628.4 -1090.8 382.1"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r1f43"
-	"target" "r1f44"
-	"origin" "-6549.4 -1151.2 378.8"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r1f44"
-	"target" "r1f45"
-	"origin" "-6482.9 -1198.2 378.0"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r1f45"
-	"target" "r1f46"
-	"origin" "-6449.0 -1204.7 377.8"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r1f46"
-	"target" "r1f47"
-	"origin" "-6383.5 -1207.5 377.3"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r1f47"
-	"target" "r1f48"
-	"origin" "-6284.5 -1208.7 376.6"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r1f48"
-	"target" "r1f49"
-	"origin" "-6192.3 -1212.6 374.6"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r1f49"
-	"target" "r1f50"
-	"origin" "-6107.8 -1216.7 364.8"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r1f50"
-	"target" "r1f51"
-	"origin" "-6008.2 -1212.5 347.1"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r1f51"
-	"target" "r1f52"
-	"origin" "-5978.8 -1202.3 342.4"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r1f52"
-	"target" "r1f53"
-	"origin" "-5948.4 -1177.1 338.8"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r1f53"
-	"target" "r1f54"
-	"origin" "-5875.8 -1108.5 331.1"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r1f54"
-	"target" "r1f55"
-	"origin" "-5805.2 -1037.9 323.8"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r1f55"
-	"target" "r1f56"
-	"origin" "-5733.8 -968.8 315.9"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r1f56"
-	"target" "r1f57"
-	"origin" "-5700.4 -950.5 312.1"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r1f57"
-	"target" "r1f58"
-	"origin" "-5625.0 -931.4 301.9"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r1f58"
-	"target" "r1f59"
-	"origin" "-5531.1 -931.3 283.5"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r1f59"
-	"target" "r1f60"
-	"origin" "-5431.1 -931.3 258.4"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r1f60"
-	"target" "r1f61"
-	"origin" "-5331.2 -931.3 234.3"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r1f61"
-	"target" "r1f62"
-	"origin" "-5231.2 -931.3 214.8"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r1f62"
-	"target" "r1f63"
-	"origin" "-5131.2 -931.3 199.7"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r1f63"
-	"target" "r1f64"
-	"origin" "-5031.2 -931.3 188.6"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r1f64"
-	"target" "r1f65"
-	"origin" "-4931.2 -931.3 182.2"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r1f65"
-	"target" "r1f66"
-	"origin" "-4889.3 -934.1 181.1"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r1f66"
-	"target" "r1f67"
-	"origin" "-4850.0 -957.6 180.7"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r1f67"
-	"target" "r1f68"
-	"origin" "-4808.5 -981.4 180.9"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r1f68"
-	"target" "r1f69"
-	"origin" "-4713.5 -990.2 183.4"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r1f69"
-	"target" "r1f70"
-	"origin" "-4680.0 -1010.6 183.1"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r1f70"
-	"target" "r1f71"
-	"origin" "-4634.3 -1045.4 181.2"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r1f71"
-	"target" "r1f72"
-	"origin" "-4563.8 -1073.3 178.6"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r1f72"
-	"target" "r1f73"
-	"origin" "-4492.7 -1142.5 173.4"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r1f73"
-	"target" "r1f74"
-	"origin" "-4422.0 -1213.1 170.9"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r1f74"
-	"target" "r1f75"
-	"origin" "-4407.1 -1230.5 170.8"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r1f75"
-	"target" "r1f76"
-	"origin" "-4382.7 -1224.5 171.8"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r1f76"
-	"target" "r1f77"
-	"origin" "-4298.4 -1172.1 174.8"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r1f77"
-	"target" "r1f78"
-	"origin" "-4237.6 -1114.9 177.1"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r1f78"
-	"target" "r1f79"
-	"origin" "-4166.9 -1044.2 178.8"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r1f79"
-	"target" "r1f80"
-	"origin" "-4097.7 -973.2 179.9"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r1f80"
-	"target" "r1f81"
-	"origin" "-4063.1 -914.7 181.4"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r1f81"
-	"target" "r1f82"
-	"origin" "-4050.4 -862.7 183.5"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r1f82"
-	"target" "r1f83"
-	"origin" "-4050.1 -762.7 188.8"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r1f83"
-	"target" "r1f84"
-	"origin" "-4050.1 -662.8 193.6"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r1f84"
-	"target" "r1f85"
-	"origin" "-4042.5 -611.3 195.2"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r1f85"
-	"target" "r1f86"
-	"origin" "-4024.1 -560.8 196.3"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r1f86"
-	"target" "r1f87"
-	"origin" "-4005.0 -540.3 197.0"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r1f87"
-	"target" "r1f88"
-	"origin" "-3936.0 -468.5 203.4"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r1f88"
-	"target" "r1f89"
-	"origin" "-3865.3 -397.8 215.4"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r1f89"
-	"target" "r1f90"
-	"origin" "-3796.3 -325.7 230.4"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r1f90"
-	"target" "r1f91"
-	"origin" "-3759.1 -275.4 242.7"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r1f91"
-	"target" "r1f92"
-	"origin" "-3738.1 -225.0 256.8"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r1f92"
-	"target" "r1f93"
-	"origin" "-3733.0 -183.3 269.8"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r1f93"
-	"target" "r1f94"
-	"origin" "-3733.0 -88.3 305.2"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r1f94"
-	"target" "r1f95"
-	"origin" "-3733.0 11.7 348.8"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r1f95"
-	"target" "r1f96"
-	"origin" "-3733.0 111.7 393.9"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r1f96"
-	"target" "r1f97"
-	"origin" "-3733.0 211.7 435.1"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r1f97"
-	"target" "r1f98"
-	"origin" "-3733.0 305.7 466.6"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r1f98"
-	"target" "r1f99"
-	"origin" "-3735.5 379.4 485.9"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r1f99"
-	"target" "r1f100"
-	"origin" "-3754.3 432.8 497.7"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r1f100"
-	"target" "r1f101"
-	"origin" "-3786.8 481.3 506.8"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r1f101"
-	"target" "r1f102"
-	"origin" "-3851.6 550.5 516.9"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r1f102"
-	"target" "r1f103"
-	"origin" "-3922.3 621.2 524.8"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r1f103"
-	"target" "r1f104"
-	"origin" "-3993.0 691.9 529.6"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r1f104"
-	"target" "r1f105"
-	"origin" "-4065.0 760.5 529.4"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r1f105"
-	"target" "r1f106"
-	"origin" "-4106.9 798.6 527.6"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r1f106"
-	"target" "r1f107"
-	"origin" "-4114.5 804.5 527.2"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r1f107"
-	"target" "r1f108"
-	"origin" "-4126.6 821.6 526.7"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r1f108"
-	"target" "r1f109"
-	"origin" "-4180.9 890.1 525.2"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r1f109"
-	"target" "r1f110"
-	"origin" "-4203.2 942.8 526.3"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r1f110"
-	"target" "r1f111"
-	"origin" "-4208.6 985.2 527.9"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r1f111"
-	"target" "r1f112"
-	"origin" "-4208.6 1085.1 531.8"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r1f112"
-	"target" "r1f113"
-	"origin" "-4218.8 1136.2 532.8"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r1f113"
-	"target" "r1f114"
-	"origin" "-4242.5 1182.4 533.3"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r1f114"
-	"target" "r1f115"
-	"origin" "-4273.9 1222.4 533.9"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r1f115"
-	"target" "r1f116"
-	"origin" "-4344.5 1293.1 536.1"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r1f116"
-	"target" "j12"
-	"origin" "-4397.8 1350.7 536.8"
+	"target" "j0"
+	"width" "6"
+	"origin" "-4080.7 5720.8 775.5"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r2f0"
 	"target" "r2f1"
-	"hub" "allonville"
-	"origin" "-5388.6 6720.0 687.7"
+	"hub" "suzanne"
+	"width" "8"
+	"origin" "-4625.6 -6995.0 383.0"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r2f1"
 	"target" "r2f2"
-	"origin" "-5404.4 6709.1 687.2"
+	"width" "8"
+	"origin" "-4725.2 -6994.5 389.8"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r2f2"
 	"target" "r2f3"
-	"origin" "-5409.4 6686.2 687.0"
+	"width" "8"
+	"origin" "-4779.4 -6996.0 393.3"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r2f3"
 	"target" "r2f4"
-	"origin" "-5406.5 6629.5 687.3"
+	"width" "8"
+	"origin" "-4779.2 -6896.0 390.6"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r2f4"
 	"target" "r2f5"
-	"origin" "-5387.1 6595.7 687.6"
+	"width" "8"
+	"origin" "-4779.2 -6796.1 387.9"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r2f5"
 	"target" "r2f6"
-	"origin" "-5342.3 6557.2 687.4"
+	"width" "8"
+	"origin" "-4779.2 -6696.1 384.9"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r2f6"
 	"target" "r2f7"
-	"origin" "-5297.9 6526.3 687.9"
+	"width" "8"
+	"origin" "-4779.2 -6596.1 382.2"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r2f7"
 	"target" "r2f8"
-	"origin" "-5245.9 6473.8 691.4"
+	"width" "8"
+	"origin" "-4779.2 -6496.1 381.1"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r2f8"
 	"target" "r2f9"
-	"origin" "-5175.0 6403.5 700.4"
+	"width" "8"
+	"origin" "-4779.2 -6396.1 378.9"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r2f9"
 	"target" "r2f10"
-	"origin" "-5119.5 6349.7 709.5"
+	"width" "8"
+	"origin" "-4779.2 -6296.1 373.3"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r2f10"
 	"target" "r2f11"
-	"origin" "-5050.2 6278.8 720.7"
+	"width" "8"
+	"origin" "-4779.2 -6196.1 366.6"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r2f11"
 	"target" "r2f12"
-	"origin" "-4978.3 6210.7 728.2"
+	"width" "8"
+	"origin" "-4779.2 -6096.1 362.7"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r2f12"
 	"target" "r2f13"
-	"origin" "-4947.5 6188.8 729.7"
+	"width" "8"
+	"origin" "-4779.2 -5996.1 360.6"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r2f13"
 	"target" "r2f14"
-	"origin" "-4923.6 6182.2 730.3"
+	"width" "8"
+	"origin" "-4779.2 -5896.2 357.6"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r2f14"
 	"target" "r2f15"
-	"origin" "-4834.6 6174.2 733.2"
+	"width" "8"
+	"origin" "-4774.2 -5854.5 355.6"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r2f15"
 	"target" "r2f16"
-	"origin" "-4774.1 6150.9 737.4"
+	"width" "8"
+	"origin" "-4751.5 -5804.0 352.2"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r2f16"
 	"target" "r2f17"
-	"origin" "-4684.1 6132.1 745.0"
+	"width" "8"
+	"origin" "-4711.4 -5750.3 346.8"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r2f17"
 	"target" "r2f18"
-	"origin" "-4641.6 6106.7 749.4"
+	"width" "8"
+	"origin" "-4641.0 -5679.3 334.6"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r2f18"
 	"target" "r2f19"
-	"origin" "-4569.2 6037.8 756.4"
+	"width" "8"
+	"origin" "-4570.3 -5608.6 317.5"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r2f19"
 	"target" "r2f20"
-	"origin" "-4527.0 6002.4 758.8"
+	"width" "8"
+	"origin" "-4505.2 -5548.0 300.5"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r2f20"
 	"target" "r2f21"
-	"origin" "-4497.2 5991.8 759.6"
+	"width" "8"
+	"origin" "-4435.0 -5499.3 284.5"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r2f21"
 	"target" "r2f22"
-	"origin" "-4434.1 5989.2 760.2"
+	"width" "8"
+	"origin" "-4410.6 -5471.3 277.8"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r2f22"
 	"target" "r2f23"
-	"origin" "-4358.2 5985.1 761.3"
+	"width" "8"
+	"origin" "-4395.4 -5421.6 270.6"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r2f23"
 	"target" "r2f24"
-	"origin" "-4326.9 5970.9 762.3"
+	"width" "8"
+	"origin" "-4376.1 -5369.6 262.0"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r2f24"
 	"target" "r2f25"
-	"origin" "-4254.1 5902.7 765.6"
+	"width" "8"
+	"origin" "-4339.0 -5317.8 248.3"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r2f25"
 	"target" "r2f26"
-	"origin" "-4181.9 5833.6 769.6"
+	"width" "8"
+	"origin" "-4295.0 -5271.3 232.5"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r2f26"
 	"target" "r2f27"
-	"origin" "-4132.8 5777.3 772.8"
+	"width" "8"
+	"origin" "-4235.5 -5233.5 214.2"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r2f27"
-	"target" "j0"
-	"origin" "-4080.7 5720.8 775.5"
+	"target" "r2f28"
+	"width" "8"
+	"origin" "-4187.3 -5219.3 200.7"
 }
 
 {
 	"classname" "path_corner"
-	"targetname" "j30"
+	"targetname" "r2f28"
+	"target" "r2f29"
+	"width" "8"
+	"origin" "-4125.9 -5215.2 183.5"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r2f29"
+	"target" "r2f30"
+	"width" "8"
+	"origin" "-4025.9 -5215.2 154.4"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r2f30"
+	"target" "r2f31"
+	"width" "8"
+	"origin" "-3926.0 -5215.2 127.2"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r2f31"
+	"target" "r2f32"
+	"width" "8"
+	"origin" "-3890.4 -5209.7 118.2"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r2f32"
+	"target" "r2f33"
+	"width" "8"
+	"origin" "-3842.0 -5188.7 106.1"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r2f33"
+	"target" "r2f34"
+	"width" "8"
+	"origin" "-3799.3 -5155.1 95.7"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r2f34"
+	"target" "b1a"
+	"width" "8"
+	"origin" "-3760.4 -5104.5 86.9"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "b1a"
+	"target" "b1b"
+	"width" "8"
+	"origin" "-3711.8 -5032.2 80.0"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "b1b"
+	"target" "b1c"
+	"width" "8"
+	"origin" "-3715.3 -5040.7 81.0"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "b1c"
+	"target" "b1d"
+	"width" "8"
+	"origin" "-3700.4 -5012.3 80.0"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "b1d"
+	"target" "b1e"
+	"width" "8"
+	"origin" "-3685.5 -4983.9 79.0"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "b1e"
+	"target" "r2f36"
+	"width" "8"
+	"origin" "-3678.6 -4963.3 78.0"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r2f36"
+	"target" "r2f37"
+	"width" "8"
+	"origin" "-3678.6 -4963.3 78.1"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r2f37"
+	"target" "r2f38"
+	"width" "8"
+	"origin" "-3677.1 -4933.2 77.2"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r2f38"
+	"target" "r2f39"
+	"width" "8"
+	"origin" "-3697.1 -4835.5 70.5"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r2f39"
+	"target" "r2f40"
+	"width" "8"
+	"origin" "-3716.0 -4764.4 62.5"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r2f40"
+	"target" "r2f41"
+	"width" "8"
+	"origin" "-3736.5 -4702.9 55.0"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r2f41"
+	"target" "r2f42"
+	"width" "8"
+	"origin" "-3767.8 -4608.9 45.3"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r2f42"
+	"target" "r2f43"
+	"width" "8"
+	"origin" "-3805.7 -4516.6 36.4"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r2f43"
+	"target" "r2f44"
+	"width" "8"
+	"origin" "-3823.9 -4448.1 30.1"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r2f44"
+	"target" "r2f45"
+	"width" "8"
+	"origin" "-3828.1 -4398.3 26.4"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r2f45"
+	"target" "r2f46"
+	"width" "8"
+	"origin" "-3828.1 -4298.3 20.7"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r2f46"
+	"target" "r2f47"
+	"width" "8"
+	"origin" "-3830.8 -4224.0 17.3"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r2f47"
+	"target" "r2f48"
+	"width" "8"
+	"origin" "-3850.0 -4126.0 13.5"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r2f48"
+	"target" "r2f49"
+	"width" "8"
+	"origin" "-3871.1 -4032.7 13.7"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r2f49"
+	"target" "r2f50"
+	"width" "8"
+	"origin" "-3901.8 -3973.4 13.0"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r2f50"
+	"target" "r2f51"
+	"width" "8"
+	"origin" "-3958.0 -3890.7 11.3"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r2f51"
+	"target" "r2f52"
+	"width" "8"
+	"origin" "-3996.4 -3798.6 11.3"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r2f52"
+	"target" "r2f53"
+	"width" "8"
+	"origin" "-4033.2 -3712.9 12.4"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r2f53"
+	"target" "r2f54"
+	"width" "8"
+	"origin" "-4057.3 -3657.9 13.6"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r2f54"
+	"target" "r2f55"
+	"width" "8"
+	"origin" "-4061.7 -3621.8 15.3"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r2f55"
+	"target" "r2f56"
+	"width" "8"
+	"origin" "-4046.5 -3573.1 20.8"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r2f56"
+	"target" "r2f57"
+	"width" "8"
+	"origin" "-4028.0 -3526.2 29.2"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r2f57"
+	"target" "r2f58"
+	"width" "8"
+	"origin" "-4034.8 -3512.4 29.6"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r2f58"
+	"target" "r2f59"
+	"width" "8"
+	"origin" "-4056.6 -3507.0 26.0"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r2f59"
+	"target" "r2f60"
+	"width" "8"
+	"origin" "-4095.0 -3506.7 19.6"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r2f60"
+	"target" "r2f61"
+	"width" "8"
+	"origin" "-4146.1 -3485.3 14.3"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r2f61"
+	"target" "r2f62"
+	"width" "8"
+	"origin" "-4191.3 -3447.4 11.4"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r2f62"
+	"target" "r2f63"
+	"width" "8"
+	"origin" "-4237.2 -3369.4 9.8"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r2f63"
+	"target" "r2f64"
+	"width" "8"
+	"origin" "-4275.2 -3291.1 8.7"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r2f64"
+	"target" "r2f65"
+	"width" "8"
+	"origin" "-4312.4 -3198.6 10.1"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r2f65"
+	"target" "r2f66"
+	"width" "8"
+	"origin" "-4344.1 -3131.6 13.5"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r2f66"
+	"target" "r2f67"
+	"width" "8"
+	"origin" "-4397.1 -3048.7 19.7"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r2f67"
+	"target" "r2f68"
+	"width" "8"
+	"origin" "-4453.6 -2971.0 24.2"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r2f68"
+	"target" "r2f69"
+	"width" "8"
+	"origin" "-4502.1 -2884.2 27.4"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r2f69"
+	"target" "r2f70"
+	"width" "8"
+	"origin" "-4525.9 -2809.1 31.1"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r2f70"
+	"target" "r2f71"
+	"width" "8"
+	"origin" "-4563.1 -2716.5 36.7"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r2f71"
+	"target" "r2f72"
+	"width" "8"
+	"origin" "-4592.6 -2657.8 41.3"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r2f72"
+	"target" "r2f73"
+	"width" "8"
+	"origin" "-4638.1 -2569.6 50.3"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r2f73"
+	"target" "r2f74"
+	"width" "8"
+	"origin" "-4689.5 -2483.9 59.4"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r2f74"
+	"target" "r2f75"
+	"width" "8"
+	"origin" "-4731.0 -2407.2 66.0"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r2f75"
+	"target" "r2f76"
+	"width" "8"
+	"origin" "-4747.5 -2334.2 71.1"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r2f76"
+	"target" "r2f77"
+	"width" "8"
+	"origin" "-4747.5 -2234.3 78.2"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r2f77"
+	"target" "r2f78"
+	"width" "8"
+	"origin" "-4747.5 -2134.3 86.6"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r2f78"
+	"target" "r2f79"
+	"width" "8"
+	"origin" "-4747.5 -2034.4 96.4"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r2f79"
+	"target" "r2f80"
+	"width" "8"
+	"origin" "-4750.7 -1978.4 101.6"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r2f80"
+	"target" "r2f81"
+	"width" "8"
+	"origin" "-4761.4 -1909.0 107.4"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r2f81"
+	"target" "r2f82"
+	"width" "8"
+	"origin" "-4778.9 -1830.2 113.6"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r2f82"
+	"target" "r2f83"
+	"width" "8"
+	"origin" "-4779.2 -1730.5 122.5"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r2f83"
+	"target" "r2f84"
+	"width" "8"
+	"origin" "-4776.8 -1645.7 129.1"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r2f84"
+	"target" "r2f85"
+	"width" "8"
+	"origin" "-4759.7 -1597.9 132.7"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r2f85"
+	"target" "r2f86"
+	"width" "8"
+	"origin" "-4723.2 -1544.8 136.7"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r2f86"
+	"target" "r2f87"
+	"width" "8"
+	"origin" "-4655.0 -1472.8 142.4"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r2f87"
+	"target" "r2f88"
+	"width" "8"
+	"origin" "-4584.3 -1402.1 149.4"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r2f88"
+	"target" "r2f89"
+	"width" "8"
+	"origin" "-4515.7 -1329.5 159.2"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r2f89"
+	"target" "r2f90"
+	"width" "8"
+	"origin" "-4442.2 -1262.4 168.0"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r2f90"
+	"target" "j19"
+	"width" "8"
+	"origin" "-4411.0 -1237.5 170.4"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "j19"
 	"target" "r3f1"
-	"origin" "-4779.4 -6996.0 393.3"
+	"width" "8"
+	"origin" "-4409.0 -1230.9 170.7"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r3f1"
 	"target" "r3f2"
-	"origin" "-4779.2 -7095.9 395.7"
+	"width" "6"
+	"origin" "-4422.0 -1213.1 170.9"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r3f2"
 	"target" "r3f3"
-	"origin" "-4779.2 -7195.8 397.9"
+	"width" "6"
+	"origin" "-4492.7 -1142.5 173.4"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r3f3"
 	"target" "r3f4"
-	"origin" "-4779.2 -7295.7 399.7"
+	"width" "6"
+	"origin" "-4563.8 -1073.3 178.6"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r3f4"
 	"target" "r3f5"
-	"origin" "-4779.2 -7395.7 399.2"
+	"width" "6"
+	"origin" "-4644.2 -1040.0 181.6"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r3f5"
 	"target" "r3f6"
-	"origin" "-4779.2 -7495.6 394.5"
+	"width" "6"
+	"origin" "-4701.7 -995.7 183.5"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r3f6"
 	"target" "r3f7"
-	"origin" "-4779.2 -7595.5 387.3"
+	"width" "6"
+	"origin" "-4730.2 -986.8 183.0"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r3f7"
 	"target" "r3f8"
-	"origin" "-4779.2 -7695.4 379.8"
+	"width" "6"
+	"origin" "-4813.0 -979.7 180.8"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r3f8"
 	"target" "r3f9"
-	"origin" "-4779.2 -7795.3 371.5"
+	"width" "6"
+	"origin" "-4888.4 -934.5 181.1"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r3f9"
 	"target" "r3f10"
-	"origin" "-4779.2 -7895.3 362.6"
+	"width" "6"
+	"origin" "-4930.2 -931.3 182.2"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r3f10"
 	"target" "r3f11"
-	"origin" "-4779.2 -7995.2 354.7"
+	"width" "6"
+	"origin" "-5030.2 -931.3 188.5"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r3f11"
 	"target" "r3f12"
-	"origin" "-4779.2 -8068.1 350.3"
+	"width" "6"
+	"origin" "-5130.2 -931.3 199.6"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r3f12"
-	"origin" "-4779.6 -8097.1 354.2"
+	"target" "r3f13"
+	"width" "6"
+	"origin" "-5230.2 -931.3 214.7"
 }
 
 {
 	"classname" "path_corner"
-	"targetname" "j12"
+	"targetname" "r3f13"
+	"target" "r3f14"
+	"width" "6"
+	"origin" "-5330.2 -931.3 234.1"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r3f14"
+	"target" "r3f15"
+	"width" "6"
+	"origin" "-5430.1 -931.3 258.2"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r3f15"
+	"target" "r3f16"
+	"width" "6"
+	"origin" "-5530.1 -931.3 283.3"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r3f16"
+	"target" "r3f17"
+	"width" "6"
+	"origin" "-5624.1 -931.3 301.7"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r3f17"
+	"target" "r3f18"
+	"width" "6"
+	"origin" "-5695.1 -948.8 311.5"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r3f18"
+	"target" "r3f19"
+	"width" "6"
+	"origin" "-5720.2 -960.5 314.4"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r3f19"
+	"target" "r3f20"
+	"width" "6"
+	"origin" "-5752.2 -984.9 318.0"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r3f20"
+	"target" "r3f21"
+	"width" "6"
+	"origin" "-5822.7 -1055.8 325.6"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r3f21"
+	"target" "r3f22"
+	"width" "6"
+	"origin" "-5894.9 -1124.9 333.0"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r3f22"
+	"target" "r3f23"
+	"width" "6"
+	"origin" "-5966.1 -1194.3 340.7"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r3f23"
+	"target" "r3f24"
+	"width" "6"
+	"origin" "-6003.3 -1212.1 346.2"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r3f24"
+	"target" "r3f25"
+	"width" "6"
+	"origin" "-6082.6 -1215.8 360.5"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r3f25"
+	"target" "r3f26"
+	"width" "6"
+	"origin" "-6150.5 -1214.4 370.7"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r3f26"
+	"target" "r3f27"
+	"width" "6"
+	"origin" "-6230.3 -1212.6 376.4"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r3f27"
+	"target" "r3f28"
+	"width" "6"
+	"origin" "-6290.5 -1208.7 376.7"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r3f28"
+	"target" "r3f29"
+	"width" "6"
+	"origin" "-6389.2 -1206.2 377.3"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r3f29"
+	"target" "r3f30"
+	"width" "6"
+	"origin" "-6472.3 -1201.7 378.0"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r3f30"
+	"target" "r3f31"
+	"width" "6"
+	"origin" "-6500.6 -1187.7 378.1"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r3f31"
+	"target" "r3f32"
+	"width" "6"
+	"origin" "-6579.3 -1126.6 379.8"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r3f32"
+	"target" "r3f33"
+	"width" "6"
+	"origin" "-6636.0 -1087.4 382.5"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r3f33"
+	"target" "r3f34"
+	"width" "6"
+	"origin" "-6719.4 -1066.0 386.2"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r3f34"
+	"target" "r3f35"
+	"width" "6"
+	"origin" "-6819.3 -1066.0 388.3"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r3f35"
+	"target" "r3f36"
+	"width" "6"
+	"origin" "-6868.2 -1068.9 388.2"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r3f36"
+	"target" "r3f37"
+	"width" "6"
+	"origin" "-6900.8 -1087.5 386.9"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r3f37"
+	"target" "r3f38"
+	"width" "6"
+	"origin" "-6971.3 -1157.6 382.1"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r3f38"
+	"target" "r3f39"
+	"width" "6"
+	"origin" "-7041.5 -1228.0 379.2"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r3f39"
+	"target" "r3f40"
+	"width" "6"
+	"origin" "-7074.3 -1265.6 379.4"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r3f40"
+	"target" "r3f41"
+	"width" "6"
+	"origin" "-7085.3 -1290.1 379.7"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r3f41"
+	"target" "r3f42"
+	"width" "6"
+	"origin" "-7083.1 -1343.8 379.7"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r3f42"
+	"target" "r3f43"
+	"hub" "vert_galant"
+	"width" "6"
+	"origin" "-7081.4 -1356.7 379.7"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r3f43"
+	"target" "r3f44"
+	"width" "6"
+	"origin" "-7095.8 -1367.3 380.3"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r3f44"
+	"target" "r3f45"
+	"width" "6"
+	"origin" "-7145.9 -1371.1 383.2"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r3f45"
+	"target" "r3f46"
+	"width" "6"
+	"origin" "-7245.6 -1377.1 390.9"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r3f46"
+	"target" "r3f47"
+	"width" "6"
+	"origin" "-7280.3 -1395.6 393.5"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r3f47"
+	"target" "r3f48"
+	"width" "6"
+	"origin" "-7333.9 -1452.6 396.6"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r3f48"
+	"target" "r3f49"
+	"width" "6"
+	"origin" "-7346.9 -1483.3 397.6"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r3f49"
+	"target" "r3f50"
+	"width" "6"
+	"origin" "-7347.1 -1583.0 399.6"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r3f50"
+	"target" "r3f51"
+	"width" "6"
+	"origin" "-7343.2 -1645.9 399.1"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r3f51"
+	"target" "r3f52"
+	"width" "6"
+	"origin" "-7339.3 -1745.2 394.6"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r3f52"
+	"target" "r3f53"
+	"width" "6"
+	"origin" "-7339.4 -1845.0 390.2"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r3f53"
+	"target" "r3f54"
+	"width" "6"
+	"origin" "-7335.3 -1919.6 391.1"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r3f54"
+	"target" "r3f55"
+	"width" "6"
+	"origin" "-7331.3 -2018.9 397.4"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r3f55"
+	"target" "r3f56"
+	"width" "6"
+	"origin" "-7331.3 -2118.9 405.8"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r3f56"
+	"target" "r3f57"
+	"width" "6"
+	"origin" "-7331.3 -2218.9 413.6"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r3f57"
+	"target" "r3f58"
+	"width" "6"
+	"origin" "-7331.3 -2318.9 421.4"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r3f58"
+	"target" "r3f59"
+	"width" "6"
+	"origin" "-7331.3 -2418.9 429.7"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r3f59"
+	"target" "r3f60"
+	"width" "6"
+	"origin" "-7331.3 -2518.9 438.6"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r3f60"
+	"target" "r3f61"
+	"width" "6"
+	"origin" "-7329.7 -2618.7 447.7"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r3f61"
+	"target" "r3f62"
+	"width" "6"
+	"origin" "-7324.5 -2717.6 456.1"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r3f62"
+	"target" "r3f63"
+	"width" "6"
+	"origin" "-7323.4 -2817.5 462.6"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r3f63"
+	"target" "r3f64"
+	"width" "6"
+	"origin" "-7323.4 -2917.5 465.8"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r3f64"
+	"target" "r3f65"
+	"width" "6"
+	"origin" "-7323.4 -3017.5 465.0"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r3f65"
+	"target" "r3f66"
+	"width" "6"
+	"origin" "-7321.0 -3103.1 461.8"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r3f66"
+	"target" "r3f67"
+	"width" "6"
+	"origin" "-7316.4 -3194.2 456.5"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r3f67"
+	"target" "r3f68"
+	"width" "6"
+	"origin" "-7312.6 -3270.5 451.2"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r3f68"
+	"target" "r3f69"
+	"width" "6"
+	"origin" "-7290.6 -3305.5 447.9"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r3f69"
+	"target" "r3f70"
+	"width" "6"
+	"origin" "-7220.6 -3376.1 437.3"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r3f70"
+	"target" "r3f71"
+	"width" "6"
+	"origin" "-7152.0 -3448.7 426.5"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r3f71"
+	"target" "r3f72"
+	"width" "6"
+	"origin" "-7095.3 -3504.0 422.0"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r3f72"
+	"target" "r3f73"
+	"width" "6"
+	"origin" "-7070.7 -3561.1 421.1"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r3f73"
+	"target" "r3f74"
+	"width" "6"
+	"origin" "-7049.4 -3573.1 420.7"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r3f74"
+	"hub" "villers_bretonneux"
+	"width" "6"
+	"origin" "-7042.1 -3574.5 420.7"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "j19"
 	"target" "r4f1"
-	"origin" "-4401.6 1359.6 536.8"
+	"width" "8"
+	"origin" "-4409.0 -1230.9 170.7"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r4f1"
 	"target" "r4f2"
-	"origin" "-4419.7 1363.9 536.6"
+	"width" "8"
+	"origin" "-4382.7 -1224.5 171.8"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r4f2"
 	"target" "r4f3"
-	"origin" "-4448.4 1385.8 536.0"
+	"width" "8"
+	"origin" "-4298.4 -1172.1 174.8"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r4f3"
 	"target" "r4f4"
-	"origin" "-4480.5 1395.3 535.1"
+	"width" "8"
+	"origin" "-4237.6 -1114.9 177.1"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r4f4"
 	"target" "r4f5"
-	"origin" "-4550.2 1439.9 531.4"
+	"width" "8"
+	"origin" "-4166.9 -1044.2 178.8"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r4f5"
 	"target" "r4f6"
-	"origin" "-4622.5 1508.7 525.5"
+	"width" "8"
+	"origin" "-4097.7 -973.2 179.9"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r4f6"
 	"target" "r4f7"
-	"origin" "-4675.4 1549.7 521.8"
+	"width" "8"
+	"origin" "-4063.1 -914.7 181.4"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r4f7"
 	"target" "r4f8"
-	"origin" "-4736.5 1583.0 519.1"
+	"width" "8"
+	"origin" "-4050.4 -862.7 183.5"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r4f8"
 	"target" "r4f9"
-	"origin" "-4788.5 1597.2 517.8"
+	"width" "8"
+	"origin" "-4050.1 -762.7 188.8"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r4f9"
 	"target" "r4f10"
-	"origin" "-4860.6 1608.9 516.5"
+	"width" "8"
+	"origin" "-4050.1 -662.8 193.6"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r4f10"
 	"target" "r4f11"
-	"origin" "-4910.0 1615.4 516.1"
+	"width" "8"
+	"origin" "-4042.5 -611.3 195.2"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r4f11"
 	"target" "r4f12"
-	"origin" "-4956.5 1636.0 515.8"
+	"width" "8"
+	"origin" "-4024.1 -560.8 196.3"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r4f12"
 	"target" "r4f13"
-	"origin" "-5008.4 1675.7 514.8"
+	"width" "8"
+	"origin" "-4005.0 -540.3 197.0"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r4f13"
 	"target" "r4f14"
-	"origin" "-5079.1 1746.3 511.5"
+	"width" "8"
+	"origin" "-3936.0 -468.5 203.4"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r4f14"
 	"target" "r4f15"
-	"origin" "-5149.7 1817.0 508.4"
+	"width" "8"
+	"origin" "-3865.3 -397.8 215.4"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r4f15"
 	"target" "r4f16"
-	"origin" "-5220.4 1887.7 508.5"
+	"width" "8"
+	"origin" "-3796.3 -325.7 230.4"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r4f16"
 	"target" "r4f17"
-	"origin" "-5290.7 1957.9 509.3"
+	"width" "8"
+	"origin" "-3759.1 -275.4 242.7"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r4f17"
 	"target" "r4f18"
-	"origin" "-5361.3 2028.6 508.9"
+	"width" "8"
+	"origin" "-3738.1 -225.0 256.8"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r4f18"
 	"target" "r4f19"
-	"origin" "-5432.0 2099.3 508.7"
+	"width" "8"
+	"origin" "-3733.0 -183.3 269.8"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r4f19"
 	"target" "r4f20"
-	"origin" "-5502.6 2169.9 508.9"
+	"width" "8"
+	"origin" "-3733.0 -88.3 305.2"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r4f20"
 	"target" "r4f21"
-	"origin" "-5522.6 2184.9 508.5"
+	"width" "8"
+	"origin" "-3733.0 11.7 348.8"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r4f21"
 	"target" "r4f22"
-	"origin" "-5535.5 2202.8 508.1"
+	"width" "8"
+	"origin" "-3733.0 111.7 393.9"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r4f22"
 	"target" "r4f23"
-	"origin" "-5595.7 2258.2 505.4"
+	"width" "8"
+	"origin" "-3733.0 211.7 435.1"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r4f23"
 	"target" "r4f24"
-	"origin" "-5651.2 2293.2 502.8"
+	"width" "8"
+	"origin" "-3733.0 305.7 466.6"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r4f24"
 	"target" "r4f25"
-	"origin" "-5702.8 2306.3 500.4"
+	"width" "8"
+	"origin" "-3735.5 379.4 485.9"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r4f25"
 	"target" "r4f26"
-	"origin" "-5766.5 2309.1 497.3"
+	"width" "8"
+	"origin" "-3754.3 432.8 497.7"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r4f26"
 	"target" "r4f27"
-	"origin" "-5804.4 2316.6 495.9"
+	"width" "8"
+	"origin" "-3786.8 481.3 506.8"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r4f27"
 	"target" "r4f28"
-	"origin" "-5859.8 2344.8 495.1"
+	"width" "8"
+	"origin" "-3851.6 550.5 516.9"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r4f28"
 	"target" "r4f29"
-	"origin" "-5908.4 2385.4 496.9"
+	"width" "8"
+	"origin" "-3922.3 621.2 524.8"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r4f29"
 	"target" "r4f30"
-	"origin" "-5977.2 2450.1 501.2"
+	"width" "8"
+	"origin" "-3993.0 691.9 529.6"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r4f30"
 	"target" "r4f31"
-	"origin" "-6028.7 2482.3 502.7"
+	"width" "8"
+	"origin" "-4065.0 760.5 529.4"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r4f31"
 	"target" "r4f32"
-	"origin" "-6079.9 2496.5 503.2"
+	"width" "8"
+	"origin" "-4106.9 798.6 527.6"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r4f32"
 	"target" "r4f33"
-	"origin" "-6146.7 2499.3 503.3"
+	"width" "8"
+	"origin" "-4114.5 804.5 527.2"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r4f33"
 	"target" "r4f34"
-	"origin" "-6196.7 2511.1 504.0"
+	"width" "8"
+	"origin" "-4126.6 821.6 526.7"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r4f34"
 	"target" "r4f35"
-	"origin" "-6283.4 2560.3 509.4"
+	"width" "8"
+	"origin" "-4180.9 890.1 525.2"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r4f35"
 	"target" "r4f36"
-	"origin" "-6335.8 2585.8 513.8"
+	"width" "8"
+	"origin" "-4203.2 942.8 526.3"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r4f36"
 	"target" "r4f37"
-	"origin" "-6375.4 2591.7 515.7"
+	"width" "8"
+	"origin" "-4208.6 985.2 527.9"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r4f37"
 	"target" "r4f38"
-	"origin" "-6412.3 2593.3 516.6"
+	"width" "8"
+	"origin" "-4208.6 1085.1 531.8"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r4f38"
 	"target" "r4f39"
-	"origin" "-6464.2 2580.2 515.9"
+	"width" "8"
+	"origin" "-4218.8 1136.2 532.8"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r4f39"
 	"target" "r4f40"
-	"origin" "-6561.9 2562.9 513.8"
+	"width" "8"
+	"origin" "-4242.5 1182.4 533.3"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r4f40"
 	"target" "r4f41"
-	"origin" "-6620.6 2560.0 513.4"
+	"width" "8"
+	"origin" "-4273.9 1222.4 533.9"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r4f41"
 	"target" "r4f42"
-	"origin" "-6720.6 2560.0 514.2"
+	"width" "8"
+	"origin" "-4344.5 1293.1 536.1"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r4f42"
-	"target" "r4f43"
-	"origin" "-6820.6 2560.0 513.9"
+	"target" "j12"
+	"width" "8"
+	"origin" "-4397.8 1350.7 536.8"
 }
 
 {
 	"classname" "path_corner"
-	"targetname" "r4f43"
-	"target" "r4f44"
-	"origin" "-6920.6 2560.0 509.1"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r4f44"
-	"target" "r4f45"
-	"origin" "-7020.5 2560.0 501.4"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r4f45"
-	"target" "r4f46"
-	"origin" "-7120.5 2560.0 495.4"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r4f46"
-	"target" "r4f47"
-	"origin" "-7220.5 2560.0 491.8"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r4f47"
-	"target" "r4f48"
-	"origin" "-7285.5 2562.4 489.9"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r4f48"
-	"target" "r4f49"
-	"origin" "-7295.5 2568.3 489.8"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r4f49"
-	"target" "r4f50"
-	"origin" "-7291.8 2620.1 491.8"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r4f50"
-	"target" "r4f51"
-	"origin" "-7262.5 2651.6 494.2"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r4f51"
-	"target" "r4f52"
-	"origin" "-7244.5 2691.6 497.0"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r4f52"
-	"target" "r4f53"
-	"origin" "-7241.2 2767.9 502.3"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r4f53"
-	"target" "r4f54"
-	"origin" "-7240.2 2867.9 508.4"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r4f54"
-	"target" "r4f55"
-	"origin" "-7237.6 2938.0 511.0"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r4f55"
-	"target" "r4f56"
-	"origin" "-7236.2 3011.9 515.2"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r4f56"
-	"target" "r4f57"
-	"origin" "-7238.9 3079.2 521.9"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r4f57"
-	"target" "r4f58"
-	"origin" "-7259.6 3138.6 521.4"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r4f58"
-	"target" "r4f59"
-	"origin" "-7256.6 3168.8 522.0"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r4f59"
-	"hub" "bertangles"
-	"origin" "-7225.1 3209.6 524.0"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "j0"
+	"targetname" "j12"
 	"target" "r5f1"
-	"origin" "-4066.2 5695.5 776.4"
+	"width" "8"
+	"origin" "-4401.6 1359.6 536.8"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r5f1"
 	"target" "r5f2"
-	"origin" "-4079.8 5676.3 777.4"
+	"width" "8"
+	"origin" "-4419.7 1363.9 536.6"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r5f2"
 	"target" "r5f3"
-	"origin" "-4141.5 5632.2 779.6"
+	"width" "8"
+	"origin" "-4448.4 1385.8 536.0"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r5f3"
 	"target" "r5f4"
-	"origin" "-4200.2 5611.8 780.2"
+	"width" "8"
+	"origin" "-4480.5 1395.3 535.1"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r5f4"
 	"target" "r5f5"
-	"origin" "-4300.0 5611.4 779.4"
+	"width" "8"
+	"origin" "-4550.2 1439.9 531.4"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r5f5"
 	"target" "r5f6"
-	"origin" "-4400.0 5611.4 777.4"
+	"width" "8"
+	"origin" "-4622.5 1508.7 525.5"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r5f6"
 	"target" "r5f7"
-	"hub" "chuignes"
-	"origin" "-4460.0 5611.4 775.1"
+	"width" "8"
+	"origin" "-4675.4 1549.7 521.8"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r5f7"
 	"target" "r5f8"
-	"origin" "-4522.8 5608.6 771.9"
+	"width" "8"
+	"origin" "-4736.5 1583.0 519.1"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r5f8"
 	"target" "r5f9"
-	"origin" "-4574.2 5605.8 768.6"
+	"width" "8"
+	"origin" "-4788.5 1597.2 517.8"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r5f9"
 	"target" "r5f10"
-	"origin" "-4592.8 5600.7 767.2"
+	"width" "8"
+	"origin" "-4860.6 1608.9 516.5"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r5f10"
 	"target" "r5f11"
-	"origin" "-4618.0 5576.9 764.5"
+	"width" "8"
+	"origin" "-4910.0 1615.4 516.1"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r5f11"
 	"target" "r5f12"
-	"origin" "-4610.5 5557.2 764.1"
+	"width" "8"
+	"origin" "-4956.5 1636.0 515.8"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r5f12"
 	"target" "r5f13"
-	"origin" "-4590.0 5530.3 764.1"
+	"width" "8"
+	"origin" "-5008.4 1675.7 514.8"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r5f13"
 	"target" "r5f14"
-	"origin" "-4589.0 5430.4 756.6"
+	"width" "8"
+	"origin" "-5079.1 1746.3 511.5"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r5f14"
 	"target" "r5f15"
-	"origin" "-4589.0 5330.4 748.8"
+	"width" "8"
+	"origin" "-5149.7 1817.0 508.4"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r5f15"
 	"target" "r5f16"
-	"origin" "-4588.3 5231.0 742.3"
+	"width" "8"
+	"origin" "-5220.4 1887.7 508.5"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r5f16"
 	"target" "r5f17"
-	"origin" "-4589.0 5131.2 735.0"
+	"width" "8"
+	"origin" "-5290.7 1957.9 509.3"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r5f17"
 	"target" "r5f18"
-	"origin" "-4588.5 5031.7 725.5"
+	"width" "8"
+	"origin" "-5361.3 2028.6 508.9"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r5f18"
 	"target" "r5f19"
-	"origin" "-4576.9 4986.6 722.1"
+	"width" "8"
+	"origin" "-5432.0 2099.3 508.7"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r5f19"
 	"target" "r5f20"
-	"origin" "-4527.5 4900.1 717.7"
+	"width" "8"
+	"origin" "-5502.6 2169.9 508.9"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r5f20"
 	"target" "r5f21"
-	"origin" "-4503.5 4850.0 712.8"
+	"width" "8"
+	"origin" "-5522.6 2184.9 508.5"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r5f21"
 	"target" "r5f22"
-	"origin" "-4493.9 4793.7 703.1"
+	"width" "8"
+	"origin" "-5535.5 2202.8 508.1"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r5f22"
 	"target" "r5f23"
-	"origin" "-4493.9 4693.7 680.7"
+	"width" "8"
+	"origin" "-5595.7 2258.2 505.4"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r5f23"
 	"target" "r5f24"
-	"origin" "-4493.9 4593.8 658.1"
+	"width" "8"
+	"origin" "-5651.2 2293.2 502.8"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r5f24"
 	"target" "r5f25"
-	"origin" "-4493.9 4493.8 636.9"
+	"width" "8"
+	"origin" "-5702.8 2306.3 500.4"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r5f25"
 	"target" "r5f26"
-	"origin" "-4493.9 4393.8 612.1"
+	"width" "8"
+	"origin" "-5766.5 2309.1 497.3"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r5f26"
 	"target" "r5f27"
-	"origin" "-4493.9 4309.9 584.2"
+	"width" "8"
+	"origin" "-5804.4 2316.6 495.9"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r5f27"
 	"target" "r5f28"
-	"origin" "-4493.9 4216.9 544.8"
+	"width" "8"
+	"origin" "-5859.8 2344.8 495.1"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r5f28"
 	"target" "r5f29"
-	"origin" "-4493.9 4117.0 495.7"
+	"width" "8"
+	"origin" "-5908.4 2385.4 496.9"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r5f29"
 	"target" "r5f30"
-	"origin" "-4493.9 4017.0 446.1"
+	"width" "8"
+	"origin" "-5977.2 2450.1 501.2"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r5f30"
 	"target" "r5f31"
-	"origin" "-4492.7 3945.8 415.5"
+	"width" "8"
+	"origin" "-6028.7 2482.3 502.7"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r5f31"
 	"target" "r5f32"
-	"origin" "-4481.5 3904.5 402.9"
+	"width" "8"
+	"origin" "-6079.9 2496.5 503.2"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r5f32"
 	"target" "r5f33"
-	"origin" "-4457.5 3849.5 392.3"
+	"width" "8"
+	"origin" "-6146.7 2499.3 503.3"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r5f33"
 	"target" "r5f34"
-	"origin" "-4434.6 3807.0 388.9"
+	"width" "8"
+	"origin" "-6196.7 2511.1 504.0"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r5f34"
 	"target" "r5f35"
-	"origin" "-4431.8 3782.6 388.4"
+	"width" "8"
+	"origin" "-6283.4 2560.3 509.4"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r5f35"
 	"target" "r5f36"
-	"origin" "-4443.1 3734.3 393.5"
+	"width" "8"
+	"origin" "-6335.8 2585.8 513.8"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r5f36"
 	"target" "r5f37"
-	"origin" "-4459.1 3687.0 406.5"
+	"width" "8"
+	"origin" "-6375.4 2591.7 515.7"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r5f37"
 	"target" "r5f38"
-	"origin" "-4462.2 3634.5 427.9"
+	"width" "8"
+	"origin" "-6412.3 2593.3 516.6"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r5f38"
 	"target" "r5f39"
-	"origin" "-4462.2 3534.6 477.3"
+	"width" "8"
+	"origin" "-6464.2 2580.2 515.9"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r5f39"
 	"target" "r5f40"
-	"origin" "-4462.2 3439.6 521.6"
+	"width" "8"
+	"origin" "-6561.9 2562.9 513.8"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r5f40"
 	"target" "r5f41"
-	"origin" "-4462.2 3354.6 553.3"
+	"width" "8"
+	"origin" "-6620.6 2560.0 513.4"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r5f41"
 	"target" "r5f42"
-	"origin" "-4462.2 3267.7 578.3"
+	"width" "8"
+	"origin" "-6720.6 2560.0 514.2"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r5f42"
 	"target" "r5f43"
-	"origin" "-4459.5 3210.1 590.3"
+	"width" "8"
+	"origin" "-6820.6 2560.0 513.9"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r5f43"
 	"target" "r5f44"
-	"origin" "-4444.7 3165.3 597.4"
+	"width" "8"
+	"origin" "-6920.6 2560.0 509.1"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r5f44"
 	"target" "r5f45"
-	"origin" "-4418.5 3123.1 602.3"
+	"width" "8"
+	"origin" "-7020.5 2560.0 501.4"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r5f45"
 	"target" "r5f46"
-	"origin" "-4373.3 3087.4 606.3"
+	"width" "8"
+	"origin" "-7120.5 2560.0 495.4"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r5f46"
 	"target" "r5f47"
-	"origin" "-4281.2 3049.0 613.3"
+	"width" "8"
+	"origin" "-7220.5 2560.0 491.8"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r5f47"
 	"target" "r5f48"
-	"origin" "-4223.4 3012.5 617.9"
+	"width" "8"
+	"origin" "-7285.5 2562.4 489.9"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r5f48"
 	"target" "r5f49"
-	"origin" "-4151.7 2943.1 623.6"
+	"width" "8"
+	"origin" "-7295.5 2568.3 489.8"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r5f49"
 	"target" "r5f50"
-	"origin" "-4117.0 2901.1 625.7"
+	"width" "8"
+	"origin" "-7291.8 2620.1 491.8"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r5f50"
 	"target" "r5f51"
-	"origin" "-4087.2 2845.9 626.4"
+	"width" "8"
+	"origin" "-7262.5 2651.6 494.2"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r5f51"
 	"target" "r5f52"
-	"origin" "-4081.8 2780.9 624.4"
+	"width" "8"
+	"origin" "-7244.5 2691.6 497.0"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r5f52"
 	"target" "r5f53"
-	"origin" "-4083.8 2681.4 619.2"
+	"width" "8"
+	"origin" "-7241.2 2767.9 502.3"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r5f53"
 	"target" "r5f54"
-	"origin" "-4097.6 2633.1 615.1"
+	"width" "8"
+	"origin" "-7240.2 2867.9 508.4"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r5f54"
 	"target" "r5f55"
-	"origin" "-4134.9 2574.7 608.1"
+	"width" "8"
+	"origin" "-7237.6 2938.0 511.0"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r5f55"
 	"target" "r5f56"
-	"origin" "-4182.6 2510.3 598.8"
+	"width" "8"
+	"origin" "-7236.2 3011.9 515.2"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r5f56"
 	"target" "r5f57"
-	"origin" "-4221.4 2418.5 587.9"
+	"width" "8"
+	"origin" "-7238.9 3079.2 521.9"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r5f57"
 	"target" "r5f58"
-	"origin" "-4251.4 2366.9 581.7"
+	"width" "8"
+	"origin" "-7259.6 3138.6 521.4"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r5f58"
 	"target" "r5f59"
-	"origin" "-4295.5 2318.6 574.8"
+	"width" "8"
+	"origin" "-7256.6 3168.8 522.0"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r5f59"
-	"target" "r5f60"
-	"origin" "-4352.2 2255.8 564.5"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r5f60"
-	"target" "r5f61"
-	"origin" "-4381.9 2207.1 557.1"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r5f61"
-	"target" "r5f62"
-	"origin" "-4398.3 2152.9 550.8"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r5f62"
-	"target" "r5f63"
-	"origin" "-4398.8 2053.5 543.3"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r5f63"
-	"target" "r5f64"
-	"origin" "-4398.8 1953.5 536.8"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r5f64"
-	"target" "r5f65"
-	"origin" "-4398.8 1853.6 533.1"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r5f65"
-	"target" "r5f66"
-	"origin" "-4398.8 1753.6 532.4"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r5f66"
-	"target" "r5f67"
-	"origin" "-4398.8 1653.6 532.9"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r5f67"
-	"target" "r5f68"
-	"origin" "-4398.8 1553.7 533.9"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r5f68"
-	"target" "j12"
-	"origin" "-4398.8 1453.7 535.9"
+	"hub" "bertangles"
+	"width" "8"
+	"origin" "-7225.1 3209.6 524.0"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "j0"
 	"target" "r6f1"
+	"width" "8"
 	"origin" "-4066.2 5695.5 776.4"
 }
 
@@ -2053,2028 +2452,2558 @@
 	"classname" "path_corner"
 	"targetname" "r6f1"
 	"target" "r6f2"
-	"origin" "-4041.5 5701.8 775.8"
+	"width" "7.38653"
+	"origin" "-4079.8 5676.3 777.4"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r6f2"
 	"target" "r6f3"
-	"origin" "-3988.5 5728.1 773.8"
+	"width" "7.38653"
+	"origin" "-4141.5 5632.2 779.6"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r6f3"
 	"target" "r6f4"
-	"origin" "-3927.7 5738.2 772.4"
+	"width" "7.38653"
+	"origin" "-4200.2 5611.8 780.2"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r6f4"
 	"target" "r6f5"
-	"origin" "-3827.7 5738.2 771.5"
+	"width" "7.38653"
+	"origin" "-4300.0 5611.4 779.4"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r6f5"
 	"target" "r6f6"
-	"origin" "-3727.7 5738.2 772.2"
+	"width" "7.38653"
+	"origin" "-4400.0 5611.4 777.4"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r6f6"
 	"target" "r6f7"
-	"origin" "-3627.7 5738.2 773.6"
+	"hub" "chuignes"
+	"width" "7.38653"
+	"origin" "-4460.0 5611.4 775.1"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r6f7"
 	"target" "r6f8"
-	"origin" "-3527.8 5738.2 775.2"
+	"width" "7.38653"
+	"origin" "-4522.8 5608.6 771.9"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r6f8"
 	"target" "r6f9"
-	"origin" "-3459.8 5740.8 776.5"
+	"width" "7.38653"
+	"origin" "-4574.2 5605.8 768.6"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r6f9"
 	"target" "r6f10"
-	"origin" "-3409.1 5758.8 777.8"
+	"width" "7.38653"
+	"origin" "-4592.8 5600.7 767.2"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r6f10"
 	"target" "r6f11"
-	"origin" "-3323.1 5809.3 781.2"
+	"width" "7.38653"
+	"origin" "-4618.0 5576.9 764.5"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r6f11"
 	"target" "r6f12"
-	"origin" "-3273.2 5828.8 782.3"
+	"width" "7.38653"
+	"origin" "-4610.5 5557.2 764.1"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r6f12"
 	"target" "r6f13"
-	"origin" "-3217.2 5833.4 782.8"
+	"width" "7.38653"
+	"origin" "-4590.0 5530.3 764.1"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r6f13"
 	"target" "r6f14"
-	"origin" "-3117.2 5833.4 782.9"
+	"width" "7.38653"
+	"origin" "-4589.0 5430.4 756.6"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r6f14"
 	"target" "r6f15"
-	"origin" "-3068.0 5837.8 782.9"
+	"width" "7.38653"
+	"origin" "-4589.0 5330.4 748.8"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r6f15"
 	"target" "r6f16"
-	"origin" "-2983.5 5858.3 783.1"
+	"width" "7.38653"
+	"origin" "-4588.3 5231.0 742.3"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r6f16"
 	"target" "r6f17"
-	"origin" "-2890.7 5895.1 783.3"
+	"width" "7.38653"
+	"origin" "-4589.0 5131.2 735.0"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r6f17"
 	"target" "r6f18"
-	"origin" "-2821.6 5918.9 783.3"
+	"width" "7.38653"
+	"origin" "-4588.5 5031.7 725.5"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r6f18"
 	"target" "r6f19"
-	"origin" "-2748.4 5940.0 783.3"
+	"width" "7.38653"
+	"origin" "-4576.9 4986.6 722.1"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r6f19"
 	"target" "r6f20"
-	"origin" "-2687.0 5958.6 783.3"
+	"width" "7.38653"
+	"origin" "-4527.5 4900.1 717.7"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r6f20"
 	"target" "r6f21"
-	"origin" "-2622.6 5979.1 783.5"
+	"width" "7.38653"
+	"origin" "-4503.5 4850.0 712.8"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r6f21"
 	"target" "r6f22"
-	"origin" "-2568.5 6003.3 784.2"
+	"width" "7.38653"
+	"origin" "-4493.9 4793.7 703.1"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r6f22"
 	"target" "r6f23"
-	"origin" "-2492.4 6055.9 786.9"
+	"width" "7.38653"
+	"origin" "-4493.9 4693.7 680.7"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r6f23"
 	"target" "r6f24"
-	"origin" "-2436.6 6095.1 789.4"
+	"width" "7.38653"
+	"origin" "-4493.9 4593.8 658.1"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r6f24"
 	"target" "r6f25"
-	"origin" "-2379.9 6115.0 790.6"
+	"width" "7.38653"
+	"origin" "-4493.9 4493.8 636.9"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r6f25"
 	"target" "r6f26"
-	"origin" "-2330.3 6118.7 790.2"
+	"width" "7.38653"
+	"origin" "-4493.9 4393.8 612.1"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r6f26"
 	"target" "r6f27"
-	"origin" "-2230.4 6118.7 786.9"
+	"width" "7.38653"
+	"origin" "-4493.9 4309.9 584.2"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r6f27"
 	"target" "r6f28"
-	"origin" "-2130.4 6118.7 783.4"
+	"width" "7.38653"
+	"origin" "-4493.9 4216.9 544.8"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r6f28"
 	"target" "r6f29"
-	"origin" "-2030.4 6118.7 783.3"
+	"width" "7.38653"
+	"origin" "-4493.9 4117.0 495.7"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r6f29"
 	"target" "r6f30"
-	"origin" "-1930.4 6118.7 785.2"
+	"width" "7.38653"
+	"origin" "-4493.9 4017.0 446.1"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r6f30"
 	"target" "r6f31"
-	"origin" "-1830.4 6118.7 785.0"
+	"width" "7.38653"
+	"origin" "-4492.7 3945.8 415.5"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r6f31"
 	"target" "r6f32"
-	"origin" "-1730.4 6118.7 780.0"
+	"width" "7.38653"
+	"origin" "-4481.5 3904.5 402.9"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r6f32"
 	"target" "r6f33"
-	"origin" "-1630.4 6118.7 773.6"
+	"width" "7.38653"
+	"origin" "-4457.5 3849.5 392.3"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r6f33"
 	"target" "r6f34"
-	"origin" "-1530.4 6118.7 768.7"
+	"width" "7.38653"
+	"origin" "-4434.6 3807.0 388.9"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r6f34"
 	"target" "r6f35"
-	"origin" "-1430.4 6118.7 763.5"
+	"width" "7.38653"
+	"origin" "-4431.8 3782.6 388.4"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r6f35"
 	"target" "r6f36"
-	"origin" "-1330.4 6118.7 755.0"
+	"width" "7.38653"
+	"origin" "-4443.1 3734.3 393.5"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r6f36"
 	"target" "r6f37"
-	"origin" "-1230.4 6118.7 743.9"
+	"width" "7.38653"
+	"origin" "-4459.1 3687.0 406.5"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r6f37"
 	"target" "r6f38"
-	"origin" "-1130.4 6118.7 734.2"
+	"width" "7.38653"
+	"origin" "-4462.2 3634.5 427.9"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r6f38"
 	"target" "r6f39"
-	"origin" "-1030.4 6118.7 728.2"
+	"width" "7.38653"
+	"origin" "-4462.2 3534.6 477.3"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r6f39"
 	"target" "r6f40"
-	"origin" "-930.4 6118.7 723.9"
+	"width" "7.38653"
+	"origin" "-4462.2 3439.6 521.6"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r6f40"
 	"target" "r6f41"
-	"origin" "-830.4 6118.7 719.9"
+	"width" "7.38653"
+	"origin" "-4462.2 3354.6 553.3"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r6f41"
 	"target" "r6f42"
-	"origin" "-730.5 6118.7 715.2"
+	"width" "7.38653"
+	"origin" "-4462.2 3267.7 578.3"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r6f42"
 	"target" "r6f43"
-	"origin" "-630.5 6118.7 709.0"
+	"width" "7.38653"
+	"origin" "-4459.5 3210.1 590.3"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r6f43"
 	"target" "r6f44"
-	"origin" "-530.5 6118.7 700.3"
+	"width" "7.38653"
+	"origin" "-4444.7 3165.3 597.4"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r6f44"
 	"target" "r6f45"
-	"origin" "-430.5 6118.7 690.8"
+	"width" "7.38653"
+	"origin" "-4418.5 3123.1 602.3"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r6f45"
 	"target" "r6f46"
-	"origin" "-330.5 6118.7 683.1"
+	"width" "7.38653"
+	"origin" "-4373.3 3087.4 606.3"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r6f46"
 	"target" "r6f47"
-	"origin" "-230.5 6118.7 677.7"
+	"width" "7.38653"
+	"origin" "-4281.2 3049.0 613.3"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r6f47"
 	"target" "r6f48"
-	"origin" "-130.5 6118.7 674.3"
+	"width" "7.38653"
+	"origin" "-4223.4 3012.5 617.9"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r6f48"
 	"target" "r6f49"
-	"origin" "-30.5 6118.7 673.2"
+	"width" "7.38653"
+	"origin" "-4151.7 2943.1 623.6"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r6f49"
 	"target" "r6f50"
-	"origin" "69.5 6118.7 673.4"
+	"width" "7.38653"
+	"origin" "-4117.0 2901.1 625.7"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r6f50"
 	"target" "r6f51"
-	"origin" "157.4 6121.2 672.1"
+	"width" "7.38653"
+	"origin" "-4087.2 2845.9 626.4"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r6f51"
 	"target" "r6f52"
-	"origin" "202.6 6137.6 670.3"
+	"width" "7.38653"
+	"origin" "-4081.8 2780.9 624.4"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r6f52"
 	"target" "r6f53"
-	"origin" "255.3 6171.8 667.6"
+	"width" "7.38653"
+	"origin" "-4083.8 2681.4 619.2"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r6f53"
 	"target" "r6f54"
-	"origin" "327.8 6240.4 664.8"
+	"width" "7.38653"
+	"origin" "-4097.6 2633.1 615.1"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r6f54"
 	"target" "r6f55"
-	"origin" "385.7 6294.3 664.6"
+	"width" "7.38653"
+	"origin" "-4134.9 2574.7 608.1"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r6f55"
 	"target" "r6f56"
-	"origin" "469.8 6347.3 664.5"
+	"width" "7.38653"
+	"origin" "-4182.6 2510.3 598.8"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r6f56"
 	"target" "r6f57"
-	"origin" "541.8 6394.9 663.3"
+	"width" "7.38653"
+	"origin" "-4221.4 2418.5 587.9"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r6f57"
 	"target" "r6f58"
-	"origin" "614.3 6463.5 661.1"
+	"width" "7.38653"
+	"origin" "-4251.4 2366.9 581.7"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r6f58"
 	"target" "r6f59"
-	"origin" "685.0 6534.2 658.2"
+	"width" "7.38653"
+	"origin" "-4295.5 2318.6 574.8"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r6f59"
 	"target" "r6f60"
-	"origin" "737.3 6582.5 655.2"
+	"width" "7.38653"
+	"origin" "-4352.2 2255.8 564.5"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r6f60"
 	"target" "r6f61"
-	"origin" "790.5 6613.3 652.2"
+	"width" "7.38653"
+	"origin" "-4381.9 2207.1 557.1"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r6f61"
 	"target" "r6f62"
-	"origin" "882.5 6652.1 647.9"
+	"width" "7.38653"
+	"origin" "-4398.3 2152.9 550.8"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r6f62"
 	"target" "r6f63"
-	"origin" "957.5 6702.6 647.6"
+	"width" "7.38653"
+	"origin" "-4398.8 2053.5 543.3"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r6f63"
 	"target" "r6f64"
-	"origin" "1034.8 6764.4 649.5"
+	"width" "7.38653"
+	"origin" "-4398.8 1953.5 536.8"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r6f64"
 	"target" "r6f65"
-	"origin" "1107.1 6833.4 650.9"
+	"width" "7.38653"
+	"origin" "-4398.8 1853.6 533.1"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r6f65"
 	"target" "r6f66"
-	"origin" "1177.7 6897.5 650.6"
+	"width" "7.38653"
+	"origin" "-4398.8 1753.6 532.4"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r6f66"
 	"target" "r6f67"
-	"origin" "1227.4 6927.4 649.7"
+	"width" "7.38653"
+	"origin" "-4398.8 1653.6 532.9"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r6f67"
 	"target" "r6f68"
-	"origin" "1281.2 6942.7 647.6"
+	"width" "7.38653"
+	"origin" "-4398.8 1553.7 533.9"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r6f68"
-	"target" "r6f69"
-	"origin" "1381.1 6942.9 641.6"
+	"target" "j12"
+	"width" "7.38653"
+	"origin" "-4398.8 1453.7 535.9"
 }
 
 {
 	"classname" "path_corner"
-	"targetname" "r6f69"
-	"target" "r6f70"
-	"origin" "1481.1 6942.9 634.2"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r6f70"
-	"target" "r6f71"
-	"origin" "1581.1 6942.9 625.9"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r6f71"
-	"target" "r6f72"
-	"origin" "1660.6 6938.9 620.4"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r6f72"
-	"target" "r6f73"
-	"origin" "1698.2 6899.6 614.9"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r6f73"
-	"target" "r6f74"
-	"origin" "1720.0 6837.6 607.7"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r6f74"
-	"target" "r6f75"
-	"hub" "eclusier"
-	"origin" "1723.9 6810.3 604.5"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r6f75"
-	"target" "r6f76"
-	"origin" "1726.6 6742.4 596.6"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r6f76"
-	"target" "r6f77"
-	"origin" "1740.8 6694.3 590.4"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r6f77"
-	"target" "r6f78"
-	"origin" "1773.7 6642.0 583.1"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r6f78"
-	"target" "r6f79"
-	"origin" "1842.7 6570.5 573.4"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r6f79"
-	"target" "r6f80"
-	"origin" "1900.3 6507.5 567.0"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r6f80"
-	"target" "r6f81"
-	"origin" "1932.8 6451.9 563.8"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r6f81"
-	"target" "r6f82"
-	"origin" "1945.7 6404.2 561.8"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r6f82"
-	"target" "r6f83"
-	"origin" "1945.8 6304.2 556.8"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r6f83"
-	"target" "r6f84"
-	"origin" "1945.8 6204.2 550.4"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r6f84"
-	"target" "r6f85"
-	"origin" "1948.3 6109.2 545.1"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r6f85"
-	"target" "r6f86"
-	"origin" "1967.2 6052.1 542.6"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r6f86"
-	"target" "r6f87"
-	"origin" "2005.3 5995.9 538.9"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r6f87"
-	"target" "r6f88"
-	"origin" "2075.9 5925.1 530.3"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r6f88"
-	"target" "r6f89"
-	"origin" "2146.6 5854.4 522.3"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r6f89"
-	"target" "r6f90"
-	"origin" "2217.3 5783.7 520.0"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r6f90"
-	"target" "r6f91"
-	"origin" "2288.0 5713.0 519.1"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r6f91"
-	"target" "r6f92"
-	"origin" "2358.7 5642.3 516.1"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r6f92"
-	"target" "r6f93"
-	"origin" "2429.4 5571.6 511.7"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r6f93"
-	"target" "r6f94"
-	"origin" "2500.1 5500.9 507.2"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r6f94"
-	"target" "r6f95"
-	"origin" "2545.1 5447.6 503.9"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r6f95"
-	"target" "r6f96"
-	"origin" "2572.6 5393.9 501.1"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r6f96"
-	"target" "r6f97"
-	"origin" "2593.0 5332.3 499.1"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r6f97"
-	"target" "r6f98"
-	"origin" "2610.9 5265.8 498.5"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r6f98"
-	"target" "r6f99"
-	"origin" "2629.9 5209.7 499.0"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r6f99"
-	"target" "r6f100"
-	"origin" "2643.2 5134.1 500.5"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r6f100"
-	"target" "r6f101"
-	"origin" "2645.7 5047.2 502.7"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r6f101"
-	"target" "r6f102"
-	"origin" "2663.1 4949.4 506.5"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r6f102"
-	"target" "r6f103"
-	"origin" "2678.7 4890.9 509.4"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r6f103"
-	"target" "r6f104"
-	"origin" "2707.3 4829.8 513.1"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r6f104"
-	"target" "r6f105"
-	"origin" "2766.8 4750.5 518.2"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r6f105"
-	"target" "r6f106"
-	"origin" "2794.9 4696.1 521.1"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r6f106"
-	"target" "r6f107"
-	"origin" "2805.6 4637.4 523.5"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r6f107"
-	"target" "r6f108"
-	"origin" "2808.3 4573.6 525.5"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r6f108"
-	"target" "r6f109"
-	"origin" "2829.7 4519.5 526.3"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r6f109"
-	"target" "r6f110"
-	"origin" "2875.1 4460.2 525.3"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r6f110"
-	"target" "r6f111"
-	"origin" "2945.8 4389.5 523.1"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r6f111"
-	"target" "r6f112"
-	"origin" "3016.5 4318.8 521.0"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r6f112"
-	"target" "r6f113"
-	"origin" "3087.2 4248.0 516.6"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r6f113"
-	"target" "r6f114"
-	"origin" "3157.9 4177.3 510.1"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r6f114"
-	"target" "r6f115"
-	"origin" "3235.2 4114.9 504.5"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r6f115"
-	"target" "r6f116"
-	"origin" "3311.3 4051.6 499.8"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r6f116"
-	"target" "r6f117"
-	"origin" "3353.7 4012.3 496.4"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r6f117"
-	"target" "r6f118"
-	"origin" "3360.8 4007.4 495.8"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r6f118"
-	"target" "r6f119"
-	"origin" "3375.6 3987.3 494.2"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r6f119"
-	"target" "r6f120"
-	"origin" "3445.7 3917.0 487.2"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r6f120"
-	"target" "r6f121"
-	"origin" "3484.3 3858.7 482.9"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r6f121"
-	"target" "r6f122"
-	"origin" "3499.7 3809.1 480.2"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r6f122"
-	"target" "r6f123"
-	"origin" "3503.2 3756.3 477.4"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r6f123"
-	"target" "r6f124"
-	"origin" "3503.2 3656.4 472.6"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r6f124"
-	"target" "r6f125"
-	"origin" "3503.2 3556.6 470.5"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r6f125"
-	"target" "r6f126"
-	"origin" "3503.2 3456.7 472.1"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r6f126"
-	"target" "r6f127"
-	"origin" "3503.1 3356.9 473.6"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r6f127"
-	"target" "r6f128"
-	"origin" "3514.1 3298.6 473.1"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r6f128"
-	"target" "r6f129"
-	"origin" "3522.7 3291.3 472.9"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r6f129"
-	"target" "r6f130"
-	"origin" "3557.4 3238.8 470.2"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r6f130"
-	"target" "r6f131"
-	"origin" "3621.3 3165.2 463.3"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r6f131"
-	"target" "r6f132"
-	"origin" "3646.7 3120.7 460.0"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r6f132"
-	"target" "j4"
-	"origin" "3660.7 3067.4 458.0"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r7f0"
+	"targetname" "j0"
 	"target" "r7f1"
-	"origin" "-3722.8 -5051.1 81.1"
+	"width" "8"
+	"origin" "-4066.2 5695.5 776.4"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r7f1"
 	"target" "r7f2"
-	"origin" "-3779.4 -5132.5 91.1"
+	"width" "8"
+	"origin" "-4041.5 5701.8 775.8"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r7f2"
 	"target" "r7f3"
-	"origin" "-3821.7 -5175.2 101.1"
+	"width" "8"
+	"origin" "-3988.5 5728.1 773.8"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r7f3"
 	"target" "r7f4"
-	"origin" "-3869.4 -5202.4 112.9"
+	"width" "8"
+	"origin" "-3927.7 5738.2 772.4"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r7f4"
 	"target" "r7f5"
-	"origin" "-3918.0 -5215.2 125.2"
+	"width" "8"
+	"origin" "-3827.7 5738.2 771.5"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r7f5"
 	"target" "r7f6"
-	"origin" "-4017.9 -5215.2 152.1"
+	"width" "8"
+	"origin" "-3727.7 5738.2 772.2"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r7f6"
 	"target" "r7f7"
-	"origin" "-4117.9 -5215.2 181.2"
+	"width" "8"
+	"origin" "-3627.7 5738.2 773.6"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r7f7"
 	"target" "r7f8"
-	"origin" "-4175.8 -5218.3 197.6"
+	"width" "8"
+	"origin" "-3527.8 5738.2 775.2"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r7f8"
 	"target" "r7f9"
-	"origin" "-4222.0 -5227.5 210.3"
+	"width" "8"
+	"origin" "-3459.8 5740.8 776.5"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r7f9"
 	"target" "r7f10"
-	"origin" "-4277.3 -5258.2 226.8"
+	"width" "8"
+	"origin" "-3409.1 5758.8 777.8"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r7f10"
 	"target" "r7f11"
-	"origin" "-4324.5 -5299.6 242.8"
+	"width" "8"
+	"origin" "-3323.1 5809.3 781.2"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r7f11"
 	"target" "r7f12"
-	"origin" "-4373.9 -5365.5 261.1"
+	"width" "8"
+	"origin" "-3273.2 5828.8 782.3"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r7f12"
 	"target" "r7f13"
-	"origin" "-4394.2 -5416.1 269.9"
+	"width" "8"
+	"origin" "-3217.2 5833.4 782.8"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r7f13"
 	"target" "r7f14"
-	"origin" "-4409.7 -5469.7 277.5"
+	"width" "8"
+	"origin" "-3117.2 5833.4 782.9"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r7f14"
 	"target" "r7f15"
-	"origin" "-4432.1 -5496.7 283.8"
+	"width" "8"
+	"origin" "-3068.0 5837.8 782.9"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r7f15"
 	"target" "r7f16"
-	"origin" "-4513.1 -5555.0 302.5"
+	"width" "8"
+	"origin" "-2983.5 5858.3 783.1"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r7f16"
 	"target" "r7f17"
-	"origin" "-4585.1 -5623.4 321.4"
+	"width" "8"
+	"origin" "-2890.7 5895.1 783.3"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r7f17"
 	"target" "r7f18"
-	"origin" "-4655.9 -5694.1 337.7"
+	"width" "8"
+	"origin" "-2821.6 5918.9 783.3"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r7f18"
 	"target" "r7f19"
-	"origin" "-4724.0 -5766.2 348.7"
+	"width" "8"
+	"origin" "-2748.4 5940.0 783.3"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r7f19"
 	"target" "r7f20"
-	"origin" "-4758.5 -5816.1 353.2"
+	"width" "8"
+	"origin" "-2687.0 5958.6 783.3"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r7f20"
 	"target" "r7f21"
-	"origin" "-4776.4 -5864.6 356.1"
+	"width" "8"
+	"origin" "-2622.6 5979.1 783.5"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r7f21"
 	"target" "r7f22"
-	"origin" "-4779.2 -5920.2 358.6"
+	"width" "8"
+	"origin" "-2568.5 6003.3 784.2"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r7f22"
 	"target" "r7f23"
-	"origin" "-4779.2 -6020.1 361.1"
+	"width" "8"
+	"origin" "-2492.4 6055.9 786.9"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r7f23"
 	"target" "r7f24"
-	"origin" "-4779.2 -6120.1 363.3"
+	"width" "8"
+	"origin" "-2436.6 6095.1 789.4"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r7f24"
 	"target" "r7f25"
-	"origin" "-4779.2 -6220.1 368.0"
+	"width" "8"
+	"origin" "-2379.9 6115.0 790.6"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r7f25"
 	"target" "r7f26"
-	"origin" "-4779.2 -6320.1 374.9"
+	"width" "8"
+	"origin" "-2330.3 6118.7 790.2"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r7f26"
 	"target" "r7f27"
-	"origin" "-4779.2 -6420.1 379.7"
+	"width" "8"
+	"origin" "-2230.4 6118.7 786.9"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r7f27"
 	"target" "r7f28"
-	"origin" "-4779.2 -6520.1 381.3"
+	"width" "8"
+	"origin" "-2130.4 6118.7 783.4"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r7f28"
 	"target" "r7f29"
-	"origin" "-4779.2 -6620.1 382.6"
+	"width" "8"
+	"origin" "-2030.4 6118.7 783.3"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r7f29"
 	"target" "r7f30"
-	"origin" "-4779.2 -6720.1 385.6"
+	"width" "8"
+	"origin" "-1930.4 6118.7 785.2"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r7f30"
 	"target" "r7f31"
-	"origin" "-4779.2 -6820.1 388.6"
+	"width" "8"
+	"origin" "-1830.4 6118.7 785.0"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r7f31"
-	"target" "j30"
-	"origin" "-4779.2 -6920.0 391.2"
+	"target" "r7f32"
+	"width" "8"
+	"origin" "-1730.4 6118.7 780.0"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r7f32"
+	"target" "r7f33"
+	"width" "8"
+	"origin" "-1630.4 6118.7 773.6"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r7f33"
+	"target" "r7f34"
+	"width" "8"
+	"origin" "-1530.4 6118.7 768.7"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r7f34"
+	"target" "r7f35"
+	"width" "8"
+	"origin" "-1430.4 6118.7 763.5"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r7f35"
+	"target" "r7f36"
+	"width" "8"
+	"origin" "-1330.4 6118.7 755.0"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r7f36"
+	"target" "r7f37"
+	"width" "8"
+	"origin" "-1230.4 6118.7 743.9"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r7f37"
+	"target" "r7f38"
+	"width" "8"
+	"origin" "-1130.4 6118.7 734.2"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r7f38"
+	"target" "r7f39"
+	"width" "8"
+	"origin" "-1030.4 6118.7 728.2"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r7f39"
+	"target" "r7f40"
+	"width" "8"
+	"origin" "-930.4 6118.7 723.9"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r7f40"
+	"target" "r7f41"
+	"width" "8"
+	"origin" "-830.4 6118.7 719.9"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r7f41"
+	"target" "r7f42"
+	"width" "8"
+	"origin" "-730.5 6118.7 715.2"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r7f42"
+	"target" "r7f43"
+	"width" "8"
+	"origin" "-630.5 6118.7 709.0"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r7f43"
+	"target" "r7f44"
+	"width" "8"
+	"origin" "-530.5 6118.7 700.3"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r7f44"
+	"target" "r7f45"
+	"width" "8"
+	"origin" "-430.5 6118.7 690.8"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r7f45"
+	"target" "r7f46"
+	"width" "8"
+	"origin" "-330.5 6118.7 683.1"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r7f46"
+	"target" "r7f47"
+	"width" "8"
+	"origin" "-230.5 6118.7 677.7"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r7f47"
+	"target" "r7f48"
+	"width" "8"
+	"origin" "-130.5 6118.7 674.3"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r7f48"
+	"target" "r7f49"
+	"width" "8"
+	"origin" "-30.5 6118.7 673.2"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r7f49"
+	"target" "r7f50"
+	"width" "8"
+	"origin" "69.5 6118.7 673.4"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r7f50"
+	"target" "r7f51"
+	"width" "8"
+	"origin" "157.4 6121.2 672.1"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r7f51"
+	"target" "r7f52"
+	"width" "8"
+	"origin" "202.6 6137.6 670.3"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r7f52"
+	"target" "r7f53"
+	"width" "8"
+	"origin" "255.3 6171.8 667.6"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r7f53"
+	"target" "r7f54"
+	"width" "8"
+	"origin" "327.8 6240.4 664.8"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r7f54"
+	"target" "r7f55"
+	"width" "8"
+	"origin" "385.7 6294.3 664.6"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r7f55"
+	"target" "r7f56"
+	"width" "8"
+	"origin" "469.8 6347.3 664.5"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r7f56"
+	"target" "r7f57"
+	"width" "8"
+	"origin" "541.8 6394.9 663.3"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r7f57"
+	"target" "r7f58"
+	"width" "8"
+	"origin" "614.3 6463.5 661.1"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r7f58"
+	"target" "r7f59"
+	"width" "8"
+	"origin" "685.0 6534.2 658.2"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r7f59"
+	"target" "r7f60"
+	"width" "8"
+	"origin" "737.3 6582.5 655.2"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r7f60"
+	"target" "r7f61"
+	"width" "8"
+	"origin" "790.5 6613.3 652.2"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r7f61"
+	"target" "r7f62"
+	"width" "8"
+	"origin" "882.5 6652.1 647.9"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r7f62"
+	"target" "r7f63"
+	"width" "8"
+	"origin" "957.5 6702.6 647.6"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r7f63"
+	"target" "r7f64"
+	"width" "8"
+	"origin" "1034.8 6764.4 649.5"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r7f64"
+	"target" "r7f65"
+	"width" "8"
+	"origin" "1107.1 6833.4 650.9"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r7f65"
+	"target" "r7f66"
+	"width" "8"
+	"origin" "1177.7 6897.5 650.6"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r7f66"
+	"target" "r7f67"
+	"width" "8"
+	"origin" "1227.4 6927.4 649.7"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r7f67"
+	"target" "r7f68"
+	"width" "8"
+	"origin" "1281.2 6942.7 647.6"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r7f68"
+	"target" "r7f69"
+	"width" "8"
+	"origin" "1381.1 6942.9 641.6"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r7f69"
+	"target" "r7f70"
+	"width" "8"
+	"origin" "1481.1 6942.9 634.2"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r7f70"
+	"target" "r7f71"
+	"width" "8"
+	"origin" "1581.1 6942.9 625.9"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r7f71"
+	"target" "r7f72"
+	"width" "8"
+	"origin" "1660.6 6938.9 620.4"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r7f72"
+	"target" "r7f73"
+	"width" "8"
+	"origin" "1698.2 6899.6 614.9"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r7f73"
+	"target" "r7f74"
+	"width" "8"
+	"origin" "1720.0 6837.6 607.7"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r7f74"
+	"target" "r7f75"
+	"hub" "eclusier"
+	"width" "8"
+	"origin" "1723.9 6810.3 604.5"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r7f75"
+	"target" "r7f76"
+	"width" "8"
+	"origin" "1726.6 6742.4 596.6"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r7f76"
+	"target" "r7f77"
+	"width" "8"
+	"origin" "1740.8 6694.3 590.4"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r7f77"
+	"target" "r7f78"
+	"width" "8"
+	"origin" "1773.7 6642.0 583.1"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r7f78"
+	"target" "r7f79"
+	"width" "8"
+	"origin" "1842.7 6570.5 573.4"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r7f79"
+	"target" "r7f80"
+	"width" "8"
+	"origin" "1900.3 6507.5 567.0"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r7f80"
+	"target" "r7f81"
+	"width" "8"
+	"origin" "1932.8 6451.9 563.8"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r7f81"
+	"target" "r7f82"
+	"width" "8"
+	"origin" "1945.7 6404.2 561.8"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r7f82"
+	"target" "r7f83"
+	"width" "8"
+	"origin" "1945.8 6304.2 556.8"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r7f83"
+	"target" "r7f84"
+	"width" "8"
+	"origin" "1945.8 6204.2 550.4"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r7f84"
+	"target" "r7f85"
+	"width" "8"
+	"origin" "1948.3 6109.2 545.1"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r7f85"
+	"target" "r7f86"
+	"width" "8"
+	"origin" "1967.2 6052.1 542.6"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r7f86"
+	"target" "r7f87"
+	"width" "8"
+	"origin" "2005.3 5995.9 538.9"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r7f87"
+	"target" "r7f88"
+	"width" "8"
+	"origin" "2075.9 5925.1 530.3"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r7f88"
+	"target" "r7f89"
+	"width" "8"
+	"origin" "2146.6 5854.4 522.3"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r7f89"
+	"target" "r7f90"
+	"width" "8"
+	"origin" "2217.3 5783.7 520.0"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r7f90"
+	"target" "r7f91"
+	"width" "8"
+	"origin" "2288.0 5713.0 519.1"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r7f91"
+	"target" "r7f92"
+	"width" "8"
+	"origin" "2358.7 5642.3 516.1"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r7f92"
+	"target" "r7f93"
+	"width" "8"
+	"origin" "2429.4 5571.6 511.7"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r7f93"
+	"target" "r7f94"
+	"width" "8"
+	"origin" "2500.1 5500.9 507.2"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r7f94"
+	"target" "r7f95"
+	"width" "8"
+	"origin" "2545.1 5447.6 503.9"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r7f95"
+	"target" "r7f96"
+	"width" "8"
+	"origin" "2572.6 5393.9 501.1"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r7f96"
+	"target" "r7f97"
+	"width" "8"
+	"origin" "2593.0 5332.3 499.1"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r7f97"
+	"target" "r7f98"
+	"width" "8"
+	"origin" "2610.9 5265.8 498.5"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r7f98"
+	"target" "r7f99"
+	"width" "8"
+	"origin" "2629.9 5209.7 499.0"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r7f99"
+	"target" "r7f100"
+	"width" "8"
+	"origin" "2643.2 5134.1 500.5"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r7f100"
+	"target" "r7f101"
+	"width" "8"
+	"origin" "2645.7 5047.2 502.7"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r7f101"
+	"target" "r7f102"
+	"width" "8"
+	"origin" "2663.1 4949.4 506.5"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r7f102"
+	"target" "r7f103"
+	"width" "8"
+	"origin" "2678.7 4890.9 509.4"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r7f103"
+	"target" "r7f104"
+	"width" "8"
+	"origin" "2707.3 4829.8 513.1"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r7f104"
+	"target" "r7f105"
+	"width" "8"
+	"origin" "2766.8 4750.5 518.2"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r7f105"
+	"target" "r7f106"
+	"width" "8"
+	"origin" "2794.9 4696.1 521.1"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r7f106"
+	"target" "r7f107"
+	"width" "8"
+	"origin" "2805.6 4637.4 523.5"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r7f107"
+	"target" "r7f108"
+	"width" "8"
+	"origin" "2808.3 4573.6 525.5"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r7f108"
+	"target" "r7f109"
+	"width" "8"
+	"origin" "2829.7 4519.5 526.3"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r7f109"
+	"target" "r7f110"
+	"width" "8"
+	"origin" "2875.1 4460.2 525.3"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r7f110"
+	"target" "r7f111"
+	"width" "8"
+	"origin" "2945.8 4389.5 523.1"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r7f111"
+	"target" "r7f112"
+	"width" "8"
+	"origin" "3016.5 4318.8 521.0"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r7f112"
+	"target" "r7f113"
+	"width" "8"
+	"origin" "3087.2 4248.0 516.6"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r7f113"
+	"target" "r7f114"
+	"width" "8"
+	"origin" "3157.9 4177.3 510.1"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r7f114"
+	"target" "r7f115"
+	"width" "8"
+	"origin" "3235.2 4114.9 504.5"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r7f115"
+	"target" "r7f116"
+	"width" "8"
+	"origin" "3311.3 4051.6 499.8"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r7f116"
+	"target" "r7f117"
+	"width" "8"
+	"origin" "3353.7 4012.3 496.4"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r7f117"
+	"target" "r7f118"
+	"width" "8"
+	"origin" "3360.8 4007.4 495.8"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r7f118"
+	"target" "r7f119"
+	"width" "8"
+	"origin" "3375.6 3987.3 494.2"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r7f119"
+	"target" "r7f120"
+	"width" "8"
+	"origin" "3445.7 3917.0 487.2"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r7f120"
+	"target" "r7f121"
+	"width" "8"
+	"origin" "3484.3 3858.7 482.9"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r7f121"
+	"target" "r7f122"
+	"width" "8"
+	"origin" "3499.7 3809.1 480.2"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r7f122"
+	"target" "r7f123"
+	"width" "8"
+	"origin" "3503.2 3756.3 477.4"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r7f123"
+	"target" "r7f124"
+	"width" "8"
+	"origin" "3503.2 3656.4 472.6"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r7f124"
+	"target" "r7f125"
+	"width" "8"
+	"origin" "3503.2 3556.6 470.5"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r7f125"
+	"target" "r7f126"
+	"width" "8"
+	"origin" "3503.2 3456.7 472.1"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r7f126"
+	"target" "r7f127"
+	"width" "8"
+	"origin" "3503.1 3356.9 473.6"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r7f127"
+	"target" "r7f128"
+	"width" "8"
+	"origin" "3514.1 3298.6 473.1"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r7f128"
+	"target" "r7f129"
+	"width" "8"
+	"origin" "3522.7 3291.3 472.9"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r7f129"
+	"target" "r7f130"
+	"width" "8"
+	"origin" "3557.4 3238.8 470.2"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r7f130"
+	"target" "r7f131"
+	"width" "8"
+	"origin" "3621.3 3165.2 463.3"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r7f131"
+	"target" "r7f132"
+	"width" "8"
+	"origin" "3646.7 3120.7 460.0"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r7f132"
+	"target" "j4"
+	"width" "8"
+	"origin" "3660.7 3067.4 458.0"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r8f0"
 	"target" "r8f1"
-	"origin" "-2682.6 -8100.7 328.5"
+	"hub" "morcourt"
+	"width" "8"
+	"origin" "-2570.7 2554.3 645.9"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r8f1"
 	"target" "r8f2"
-	"origin" "-2736.2 -8077.7 317.1"
+	"width" "8"
+	"origin" "-2670.1 2555.0 646.8"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r8f2"
 	"target" "r8f3"
-	"origin" "-2792.4 -8034.1 299.1"
+	"width" "8"
+	"origin" "-2705.7 2550.2 646.9"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r8f3"
 	"target" "r8f4"
-	"origin" "-2863.2 -7963.4 267.3"
+	"width" "8"
+	"origin" "-2762.8 2511.5 646.9"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r8f4"
 	"target" "r8f5"
-	"origin" "-2933.5 -7893.1 235.1"
+	"width" "8"
+	"origin" "-2830.6 2448.0 647.8"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r8f5"
 	"target" "r8f6"
-	"origin" "-3003.5 -7823.1 209.2"
+	"width" "8"
+	"origin" "-2874.6 2409.9 648.1"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r8f6"
 	"target" "r8f7"
-	"origin" "-3063.8 -7779.9 194.2"
+	"width" "8"
+	"origin" "-2927.2 2380.0 647.7"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r8f7"
 	"target" "r8f8"
-	"origin" "-3113.7 -7760.5 185.2"
+	"width" "8"
+	"origin" "-2989.4 2365.9 646.3"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r8f8"
 	"target" "r8f9"
-	"origin" "-3171.2 -7755.3 177.0"
+	"width" "8"
+	"origin" "-3089.2 2365.8 642.7"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r8f9"
 	"target" "r8f10"
-	"origin" "-3271.2 -7755.3 167.2"
+	"width" "8"
+	"origin" "-3189.2 2365.8 638.1"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r8f10"
 	"target" "r8f11"
-	"origin" "-3371.2 -7755.3 163.9"
+	"width" "8"
+	"origin" "-3289.0 2366.6 632.1"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r8f11"
 	"target" "r8f12"
-	"origin" "-3471.2 -7755.3 167.0"
+	"width" "8"
+	"origin" "-3305.9 2366.7 631.0"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r8f12"
 	"target" "r8f13"
-	"origin" "-3571.2 -7755.3 173.2"
+	"width" "8"
+	"origin" "-3364.0 2342.4 626.2"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r8f13"
 	"target" "r8f14"
-	"origin" "-3671.2 -7755.3 178.9"
+	"width" "8"
+	"origin" "-3425.3 2296.9 619.0"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r8f14"
 	"target" "r8f15"
-	"origin" "-3753.5 -7752.9 183.1"
+	"width" "8"
+	"origin" "-3496.1 2226.3 606.8"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r8f15"
 	"target" "r8f16"
-	"origin" "-3804.7 -7733.9 187.0"
+	"width" "8"
+	"origin" "-3566.8 2155.6 594.5"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r8f16"
 	"target" "r8f17"
-	"origin" "-3867.2 -7688.2 195.1"
+	"width" "8"
+	"origin" "-3637.5 2084.9 586.4"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r8f17"
 	"target" "r8f18"
-	"origin" "-3938.0 -7617.7 211.8"
+	"width" "8"
+	"origin" "-3693.9 2024.1 583.4"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r8f18"
 	"target" "r8f19"
-	"origin" "-4008.3 -7547.4 234.9"
+	"width" "8"
+	"origin" "-3721.2 1977.3 581.5"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r8f19"
 	"target" "r8f20"
-	"origin" "-4080.6 -7479.1 260.5"
+	"width" "8"
+	"origin" "-3736.1 1926.5 579.5"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r8f20"
 	"target" "r8f21"
-	"origin" "-4151.3 -7408.3 284.3"
+	"width" "8"
+	"origin" "-3737.0 1827.4 577.0"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r8f21"
 	"target" "r8f22"
-	"origin" "-4222.0 -7337.6 304.6"
+	"width" "8"
+	"origin" "-3737.0 1727.4 574.2"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r8f22"
 	"target" "r8f23"
-	"origin" "-4292.4 -7267.3 322.8"
+	"width" "8"
+	"origin" "-3737.1 1627.4 571.7"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r8f23"
 	"target" "r8f24"
-	"origin" "-4363.0 -7196.6 339.9"
+	"width" "8"
+	"origin" "-3729.7 1555.7 570.4"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r8f24"
 	"target" "r8f25"
-	"origin" "-4433.7 -7125.9 355.5"
+	"width" "8"
+	"origin" "-3738.3 1540.8 570.3"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r8f25"
 	"target" "r8f26"
-	"origin" "-4504.5 -7055.3 369.1"
+	"width" "8"
+	"origin" "-3752.4 1541.3 570.4"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r8f26"
 	"target" "r8f27"
-	"origin" "-4565.2 -7013.3 377.2"
+	"width" "8"
+	"origin" "-3837.3 1590.2 570.1"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r8f27"
 	"target" "r8f28"
-	"origin" "-4614.5 -6997.2 382.0"
+	"width" "8"
+	"origin" "-3891.1 1604.9 567.6"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r8f28"
 	"target" "r8f29"
-	"hub" "suzanne"
-	"origin" "-4620.9 -6995.8 382.6"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r8f29"
-	"target" "j30"
-	"origin" "-4720.2 -6994.5 389.5"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r9f0"
-	"target" "r9f1"
-	"hub" "morcourt"
-	"origin" "-2570.7 2554.3 645.9"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r9f1"
-	"target" "r9f2"
-	"origin" "-2670.1 2555.0 646.8"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r9f2"
-	"target" "r9f3"
-	"origin" "-2705.7 2550.2 646.9"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r9f3"
-	"target" "r9f4"
-	"origin" "-2762.8 2511.5 646.9"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r9f4"
-	"target" "r9f5"
-	"origin" "-2830.6 2448.0 647.8"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r9f5"
-	"target" "r9f6"
-	"origin" "-2874.6 2409.9 648.1"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r9f6"
-	"target" "r9f7"
-	"origin" "-2927.2 2380.0 647.7"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r9f7"
-	"target" "r9f8"
-	"origin" "-2989.4 2365.9 646.3"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r9f8"
-	"target" "r9f9"
-	"origin" "-3089.2 2365.8 642.7"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r9f9"
-	"target" "r9f10"
-	"origin" "-3189.2 2365.8 638.1"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r9f10"
-	"target" "r9f11"
-	"origin" "-3289.0 2366.6 632.1"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r9f11"
-	"target" "r9f12"
-	"origin" "-3305.9 2366.7 631.0"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r9f12"
-	"target" "r9f13"
-	"origin" "-3364.0 2342.4 626.2"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r9f13"
-	"target" "r9f14"
-	"origin" "-3425.3 2296.9 619.0"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r9f14"
-	"target" "r9f15"
-	"origin" "-3496.1 2226.3 606.8"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r9f15"
-	"target" "r9f16"
-	"origin" "-3566.8 2155.6 594.5"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r9f16"
-	"target" "r9f17"
-	"origin" "-3637.5 2084.9 586.4"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r9f17"
-	"target" "r9f18"
-	"origin" "-3693.9 2024.1 583.4"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r9f18"
-	"target" "r9f19"
-	"origin" "-3721.2 1977.3 581.5"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r9f19"
-	"target" "r9f20"
-	"origin" "-3736.1 1926.5 579.5"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r9f20"
-	"target" "r9f21"
-	"origin" "-3737.0 1827.4 577.0"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r9f21"
-	"target" "r9f22"
-	"origin" "-3737.0 1727.4 574.2"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r9f22"
-	"target" "r9f23"
-	"origin" "-3737.1 1627.4 571.7"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r9f23"
-	"target" "r9f24"
-	"origin" "-3729.7 1555.7 570.4"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r9f24"
-	"target" "r9f25"
-	"origin" "-3738.3 1540.8 570.3"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r9f25"
-	"target" "r9f26"
-	"origin" "-3752.4 1541.3 570.4"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r9f26"
-	"target" "r9f27"
-	"origin" "-3837.3 1590.2 570.1"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r9f27"
-	"target" "r9f28"
-	"origin" "-3891.1 1604.9 567.6"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r9f28"
-	"target" "r9f29"
+	"width" "8"
 	"origin" "-3991.0 1605.0 560.0"
 }
 
 {
 	"classname" "path_corner"
-	"targetname" "r9f29"
-	"target" "r9f30"
+	"targetname" "r8f29"
+	"target" "r8f30"
+	"width" "8"
 	"origin" "-4090.8 1604.7 551.8"
 }
 
 {
 	"classname" "path_corner"
-	"targetname" "r9f30"
-	"target" "r9f31"
+	"targetname" "r8f30"
+	"target" "r8f31"
+	"width" "8"
 	"origin" "-4149.2 1586.3 547.2"
 }
 
 {
 	"classname" "path_corner"
-	"targetname" "r9f31"
-	"target" "r9f32"
+	"targetname" "r8f31"
+	"target" "r8f32"
+	"width" "8"
 	"origin" "-4199.0 1554.2 543.0"
 }
 
 {
 	"classname" "path_corner"
-	"targetname" "r9f32"
-	"target" "r9f33"
+	"targetname" "r8f32"
+	"target" "r8f33"
+	"width" "8"
 	"origin" "-4271.9 1486.1 538.4"
 }
 
 {
 	"classname" "path_corner"
-	"targetname" "r9f33"
-	"target" "r9f34"
+	"targetname" "r8f33"
+	"target" "r8f34"
 	"hub" "proyart"
+	"width" "8"
 	"origin" "-4293.8 1464.2 537.8"
 }
 
 {
 	"classname" "path_corner"
-	"targetname" "r9f34"
+	"targetname" "r8f34"
 	"target" "j12"
+	"width" "8"
 	"origin" "-4364.5 1393.5 537.1"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "j4"
-	"target" "r10f1"
+	"target" "r9f1"
+	"width" "8"
 	"origin" "3663.4 2995.5 457.2"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r9f1"
+	"target" "r9f2"
+	"width" "8"
+	"origin" "3661.7 2896.4 456.8"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r9f2"
+	"target" "r9f3"
+	"width" "8"
+	"origin" "3661.7 2796.5 455.7"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r9f3"
+	"target" "r9f4"
+	"width" "8"
+	"origin" "3661.7 2696.5 454.5"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r9f4"
+	"target" "r9f5"
+	"width" "8"
+	"origin" "3658.4 2643.6 454.6"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r9f5"
+	"target" "r9f6"
+	"width" "8"
+	"origin" "3643.4 2593.9 455.9"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r9f6"
+	"target" "r9f7"
+	"hub" "dompierre"
+	"width" "8"
+	"origin" "3621.3 2557.1 458.0"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r9f7"
+	"target" "r9f8"
+	"width" "8"
+	"origin" "3583.3 2513.9 462.3"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r9f8"
+	"target" "r9f9"
+	"width" "8"
+	"origin" "3574.1 2497.6 463.8"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r9f9"
+	"target" "r9f10"
+	"width" "8"
+	"origin" "3576.4 2493.9 463.9"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r9f10"
+	"target" "r9f11"
+	"width" "8"
+	"origin" "3675.9 2492.6 458.6"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r9f11"
+	"target" "r9f12"
+	"width" "8"
+	"origin" "3775.8 2492.6 455.0"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r9f12"
+	"target" "r9f13"
+	"width" "8"
+	"origin" "3843.9 2490.2 452.9"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r9f13"
+	"target" "r9f14"
+	"width" "8"
+	"origin" "3899.4 2467.5 451.1"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r9f14"
+	"target" "r9f15"
+	"width" "8"
+	"origin" "3955.9 2424.3 450.1"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r9f15"
+	"target" "r9f16"
+	"width" "8"
+	"origin" "4026.2 2354.1 451.2"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r9f16"
+	"target" "r9f17"
+	"width" "8"
+	"origin" "4098.4 2285.8 452.6"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r9f17"
+	"target" "r9f18"
+	"width" "8"
+	"origin" "4168.7 2215.5 452.2"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r9f18"
+	"target" "r9f19"
+	"width" "8"
+	"origin" "4222.5 2173.5 451.2"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r9f19"
+	"target" "r9f20"
+	"width" "8"
+	"origin" "4308.2 2122.2 449.0"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r9f20"
+	"target" "r9f21"
+	"width" "8"
+	"origin" "4366.1 2080.6 446.5"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r9f21"
+	"target" "r9f22"
+	"width" "8"
+	"origin" "4399.8 2051.1 444.6"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r9f22"
+	"target" "r9f23"
+	"width" "8"
+	"origin" "4406.2 2048.5 444.3"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r9f23"
+	"target" "r9f24"
+	"width" "8"
+	"origin" "4414.9 2032.6 443.6"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r9f24"
+	"target" "r9f25"
+	"width" "8"
+	"origin" "4485.6 1962.0 440.4"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r9f25"
+	"target" "r9f26"
+	"width" "8"
+	"origin" "4556.3 1891.3 439.1"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r9f26"
+	"target" "r9f27"
+	"width" "8"
+	"origin" "4627.0 1820.6 437.9"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r9f27"
+	"target" "r9f28"
+	"width" "8"
+	"origin" "4697.7 1749.9 436.8"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r9f28"
+	"target" "r9f29"
+	"width" "8"
+	"origin" "4768.4 1679.2 439.9"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r9f29"
+	"target" "r9f30"
+	"width" "8"
+	"origin" "4839.1 1608.5 445.6"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r9f30"
+	"target" "r9f31"
+	"width" "8"
+	"origin" "4909.8 1537.8 446.2"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r9f31"
+	"target" "r9f32"
+	"width" "8"
+	"origin" "4980.5 1467.1 440.8"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r9f32"
+	"target" "r9f33"
+	"width" "8"
+	"origin" "5051.2 1396.4 434.8"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r9f33"
+	"target" "r9f34"
+	"width" "8"
+	"origin" "5122.4 1329.0 431.4"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r9f34"
+	"target" "r9f35"
+	"width" "8"
+	"origin" "5199.8 1267.1 429.7"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r9f35"
+	"target" "r9f36"
+	"width" "8"
+	"origin" "5262.6 1212.7 426.4"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r9f36"
+	"target" "r9f37"
+	"width" "8"
+	"origin" "5333.1 1142.2 418.4"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r9f37"
+	"target" "r9f38"
+	"width" "8"
+	"origin" "5403.6 1071.8 409.0"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r9f38"
+	"target" "r9f39"
+	"width" "8"
+	"origin" "5466.5 1015.7 401.5"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r9f39"
+	"target" "r9f40"
+	"width" "8"
+	"origin" "5515.4 986.4 396.6"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r9f40"
+	"target" "r9f41"
+	"width" "8"
+	"origin" "5564.3 971.5 392.5"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r9f41"
+	"target" "r9f42"
+	"width" "8"
+	"origin" "5663.6 970.2 385.6"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r9f42"
+	"target" "r9f43"
+	"width" "8"
+	"origin" "5721.0 954.2 382.1"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r9f43"
+	"target" "r9f44"
+	"width" "8"
+	"origin" "5767.6 929.9 379.5"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r9f44"
+	"target" "r9f45"
+	"width" "8"
+	"origin" "5837.9 859.4 376.2"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r9f45"
+	"target" "r9f46"
+	"width" "8"
+	"origin" "5908.4 788.8 376.8"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r9f46"
+	"target" "r9f47"
+	"width" "8"
+	"origin" "5978.8 718.4 379.6"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r9f47"
+	"target" "r9f48"
+	"width" "8"
+	"origin" "6050.3 649.1 380.2"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r9f48"
+	"target" "r9f49"
+	"width" "8"
+	"origin" "6128.7 590.0 379.2"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r9f49"
+	"target" "r9f50"
+	"width" "8"
+	"origin" "6186.7 558.6 378.6"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r9f50"
+	"target" "r9f51"
+	"width" "8"
+	"origin" "6278.3 519.2 377.2"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r9f51"
+	"target" "r9f52"
+	"width" "8"
+	"origin" "6342.9 477.4 375.1"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r9f52"
+	"target" "r9f53"
+	"width" "8"
+	"origin" "6415.0 409.0 369.4"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r9f53"
+	"target" "r9f54"
+	"width" "8"
+	"origin" "6485.3 338.8 358.4"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r9f54"
+	"target" "r9f55"
+	"width" "8"
+	"origin" "6556.0 268.1 345.5"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r9f55"
+	"target" "j16"
+	"width" "8"
+	"origin" "6591.8 235.7 340.3"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r10f0"
+	"target" "r10f1"
+	"hub" "peronne"
+	"width" "6"
+	"origin" "5009.6 -3419.5 362.8"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r10f1"
 	"target" "r10f2"
-	"origin" "3661.7 2896.4 456.8"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r10f2"
-	"target" "r10f3"
-	"origin" "3661.7 2796.5 455.7"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r10f3"
-	"target" "r10f4"
-	"origin" "3661.7 2696.5 454.5"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r10f4"
-	"target" "r10f5"
-	"origin" "3658.4 2643.6 454.6"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r10f5"
-	"target" "r10f6"
-	"origin" "3643.4 2593.9 455.9"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r10f6"
-	"target" "r10f7"
-	"hub" "dompierre"
-	"origin" "3621.3 2557.1 458.0"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r10f7"
-	"target" "r10f8"
-	"origin" "3583.3 2513.9 462.3"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r10f8"
-	"target" "r10f9"
-	"origin" "3574.1 2497.6 463.8"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r10f9"
-	"target" "r10f10"
-	"origin" "3576.4 2493.9 463.9"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r10f10"
-	"target" "r10f11"
-	"origin" "3675.9 2492.6 458.6"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r10f11"
-	"target" "r10f12"
-	"origin" "3775.8 2492.6 455.0"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r10f12"
-	"target" "r10f13"
-	"origin" "3843.9 2490.2 452.9"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r10f13"
-	"target" "r10f14"
-	"origin" "3899.4 2467.5 451.1"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r10f14"
-	"target" "r10f15"
-	"origin" "3955.9 2424.3 450.1"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r10f15"
-	"target" "r10f16"
-	"origin" "4026.2 2354.1 451.2"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r10f16"
-	"target" "r10f17"
-	"origin" "4098.4 2285.8 452.6"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r10f17"
-	"target" "r10f18"
-	"origin" "4168.7 2215.5 452.2"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r10f18"
-	"target" "r10f19"
-	"origin" "4222.5 2173.5 451.2"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r10f19"
-	"target" "r10f20"
-	"origin" "4308.2 2122.2 449.0"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r10f20"
-	"target" "r10f21"
-	"origin" "4366.1 2080.6 446.5"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r10f21"
-	"target" "r10f22"
-	"origin" "4399.8 2051.1 444.6"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r10f22"
-	"target" "r10f23"
-	"origin" "4406.2 2048.5 444.3"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r10f23"
-	"target" "r10f24"
-	"origin" "4414.9 2032.6 443.6"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r10f24"
-	"target" "r10f25"
-	"origin" "4485.6 1962.0 440.4"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r10f25"
-	"target" "r10f26"
-	"origin" "4556.3 1891.3 439.1"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r10f26"
-	"target" "r10f27"
-	"origin" "4627.0 1820.6 437.9"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r10f27"
-	"target" "r10f28"
-	"origin" "4697.7 1749.9 436.8"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r10f28"
-	"target" "r10f29"
-	"origin" "4768.4 1679.2 439.9"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r10f29"
-	"target" "r10f30"
-	"origin" "4839.1 1608.5 445.6"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r10f30"
-	"target" "r10f31"
-	"origin" "4909.8 1537.8 446.2"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r10f31"
-	"target" "r10f32"
-	"origin" "4980.5 1467.1 440.8"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r10f32"
-	"target" "r10f33"
-	"origin" "5051.2 1396.4 434.8"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r10f33"
-	"target" "r10f34"
-	"origin" "5122.4 1329.0 431.4"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r10f34"
-	"target" "r10f35"
-	"origin" "5199.8 1267.1 429.7"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r10f35"
-	"target" "r10f36"
-	"origin" "5262.6 1212.7 426.4"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r10f36"
-	"target" "r10f37"
-	"origin" "5333.1 1142.2 418.4"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r10f37"
-	"target" "r10f38"
-	"origin" "5403.6 1071.8 409.0"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r10f38"
-	"target" "r10f39"
-	"origin" "5466.5 1015.7 401.5"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r10f39"
-	"target" "r10f40"
-	"origin" "5515.4 986.4 396.6"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r10f40"
-	"target" "r10f41"
-	"origin" "5564.3 971.5 392.5"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r10f41"
-	"target" "r10f42"
-	"origin" "5663.6 970.2 385.6"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r10f42"
-	"target" "r10f43"
-	"origin" "5721.0 954.2 382.1"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r10f43"
-	"target" "r10f44"
-	"origin" "5767.6 929.9 379.5"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r10f44"
-	"target" "r10f45"
-	"origin" "5837.9 859.4 376.2"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r10f45"
-	"target" "r10f46"
-	"origin" "5908.4 788.8 376.8"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r10f46"
-	"target" "r10f47"
-	"origin" "5978.8 718.4 379.6"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r10f47"
-	"target" "r10f48"
-	"origin" "6050.3 649.1 380.2"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r10f48"
-	"target" "r10f49"
-	"origin" "6128.7 590.0 379.2"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r10f49"
-	"target" "r10f50"
-	"origin" "6186.7 558.6 378.6"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r10f50"
-	"target" "r10f51"
-	"origin" "6278.3 519.2 377.2"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r10f51"
-	"target" "r10f52"
-	"origin" "6342.9 477.4 375.1"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r10f52"
-	"target" "r10f53"
-	"origin" "6415.0 409.0 369.4"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r10f53"
-	"target" "r10f54"
-	"origin" "6485.3 338.8 358.4"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r10f54"
-	"target" "r10f55"
-	"origin" "6556.0 268.1 345.5"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r10f55"
-	"target" "j16"
-	"origin" "6591.8 235.7 340.3"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r11f0"
-	"target" "r11f1"
-	"hub" "peronne"
-	"origin" "5009.6 -3419.5 362.8"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r11f1"
-	"target" "r11f2"
+	"width" "6"
 	"origin" "5109.5 -3420.0 365.2"
 }
 
 {
 	"classname" "path_corner"
-	"targetname" "r11f2"
+	"targetname" "r10f2"
 	"target" "j24"
+	"width" "6"
 	"origin" "5209.3 -3420.0 371.0"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "j24"
+	"target" "r11f1"
+	"width" "8"
+	"origin" "5276.3 -3421.9 373.4"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r11f1"
+	"target" "r11f2"
+	"width" "8"
+	"origin" "5282.6 -3452.3 375.9"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r11f2"
+	"target" "r11f3"
+	"width" "8"
+	"origin" "5295.2 -3517.2 381.6"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r11f3"
+	"target" "r11f4"
+	"width" "8"
+	"origin" "5335.0 -3589.7 390.0"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r11f4"
+	"target" "r11f5"
+	"width" "8"
+	"origin" "5368.7 -3652.7 398.3"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r11f5"
+	"target" "r11f6"
+	"width" "8"
+	"origin" "5377.7 -3691.9 403.2"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r11f6"
+	"target" "r11f7"
+	"width" "8"
+	"origin" "5377.6 -3791.8 415.5"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r11f7"
+	"target" "r11f8"
+	"width" "8"
+	"origin" "5377.6 -3891.8 425.8"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r11f8"
+	"target" "r11f9"
+	"width" "8"
+	"origin" "5377.6 -3991.8 433.4"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r11f9"
+	"target" "r11f10"
+	"width" "8"
+	"origin" "5380.2 -4071.8 438.5"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r11f10"
+	"target" "r11f11"
+	"width" "8"
+	"origin" "5397.5 -4169.7 444.9"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r11f11"
+	"target" "r11f12"
+	"width" "8"
+	"origin" "5413.2 -4263.0 451.3"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r11f12"
+	"target" "r11f13"
+	"width" "8"
+	"origin" "5413.3 -4362.9 459.1"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r11f13"
+	"target" "r11f14"
+	"width" "8"
+	"origin" "5413.3 -4462.8 468.6"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r11f14"
+	"target" "r11f15"
+	"width" "8"
+	"origin" "5413.3 -4562.8 478.9"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r11f15"
+	"target" "r11f16"
+	"width" "8"
+	"origin" "5416.7 -4612.5 483.7"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r11f16"
+	"target" "r11f17"
+	"width" "8"
+	"origin" "5439.6 -4666.0 488.4"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r11f17"
+	"target" "r11f18"
+	"width" "8"
+	"origin" "5486.1 -4725.2 493.5"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r11f18"
+	"target" "r11f19"
+	"width" "8"
+	"origin" "5556.8 -4795.9 500.6"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r11f19"
+	"target" "r11f20"
+	"width" "8"
+	"origin" "5627.6 -4866.4 507.0"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r11f20"
+	"target" "r11f21"
+	"width" "8"
+	"origin" "5704.9 -4929.2 509.5"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r11f21"
+	"target" "r11f22"
+	"hub" "herbecourt"
+	"width" "8"
+	"origin" "5727.6 -4946.6 509.5"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r11f22"
+	"target" "j27"
+	"width" "8"
+	"origin" "5770.2 -4980.1 508.8"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "j24"
 	"target" "r12f1"
+	"width" "8"
 	"origin" "5276.3 -3421.9 373.4"
 }
 
@@ -4082,778 +5011,1208 @@
 	"classname" "path_corner"
 	"targetname" "r12f1"
 	"target" "r12f2"
-	"origin" "5282.6 -3452.3 375.9"
+	"width" "8"
+	"origin" "5282.6 -3401.6 371.8"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r12f2"
 	"target" "r12f3"
-	"origin" "5295.2 -3517.2 381.6"
+	"width" "8"
+	"origin" "5282.5 -3301.8 363.2"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r12f3"
 	"target" "r12f4"
-	"origin" "5335.0 -3589.7 390.0"
+	"width" "8"
+	"origin" "5282.5 -3201.9 354.4"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r12f4"
 	"target" "r12f5"
-	"origin" "5368.7 -3652.7 398.3"
+	"width" "8"
+	"origin" "5283.2 -3102.2 346.1"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r12f5"
 	"target" "r12f6"
-	"origin" "5377.7 -3691.9 403.2"
+	"width" "8"
+	"origin" "5297.3 -3040.0 340.2"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r12f6"
 	"target" "r12f7"
-	"origin" "5377.6 -3791.8 415.5"
+	"width" "8"
+	"origin" "5328.5 -2986.9 333.3"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r12f7"
 	"target" "r12f8"
-	"origin" "5377.6 -3891.8 425.8"
+	"width" "8"
+	"origin" "5385.4 -2924.8 322.4"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r12f8"
 	"target" "r12f9"
-	"origin" "5377.6 -3991.8 433.4"
+	"width" "8"
+	"origin" "5447.2 -2860.3 312.5"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r12f9"
 	"target" "r12f10"
-	"origin" "5380.2 -4071.8 438.5"
+	"width" "8"
+	"origin" "5449.9 -2855.3 312.1"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r12f10"
 	"target" "r12f11"
-	"origin" "5397.5 -4169.7 444.9"
+	"width" "8"
+	"origin" "5464.1 -2850.5 310.6"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r12f11"
 	"target" "r12f12"
-	"origin" "5413.2 -4263.0 451.3"
+	"width" "8"
+	"origin" "5514.3 -2819.7 304.6"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r12f12"
 	"target" "r12f13"
-	"origin" "5413.3 -4362.9 459.1"
+	"width" "8"
+	"origin" "5606.4 -2781.3 292.8"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r12f13"
 	"target" "r12f14"
-	"origin" "5413.3 -4462.8 468.6"
+	"width" "8"
+	"origin" "5673.6 -2733.9 281.1"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r12f14"
 	"target" "r12f15"
-	"origin" "5413.3 -4562.8 478.9"
+	"width" "8"
+	"origin" "5750.6 -2671.2 266.2"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r12f15"
 	"target" "r12f16"
-	"origin" "5416.7 -4612.5 483.7"
+	"width" "8"
+	"origin" "5828.3 -2608.8 250.5"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r12f16"
 	"target" "r12f17"
-	"origin" "5439.6 -4666.0 488.4"
+	"width" "8"
+	"origin" "5898.8 -2538.2 234.3"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r12f17"
 	"target" "r12f18"
-	"origin" "5486.1 -4725.2 493.5"
+	"width" "8"
+	"origin" "5969.3 -2467.7 219.9"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r12f18"
 	"target" "r12f19"
-	"origin" "5556.8 -4795.9 500.6"
+	"width" "8"
+	"origin" "6039.7 -2397.3 209.0"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r12f19"
 	"target" "r12f20"
-	"origin" "5627.6 -4866.4 507.0"
+	"width" "8"
+	"origin" "6110.2 -2326.8 198.0"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r12f20"
 	"target" "r12f21"
-	"origin" "5704.9 -4929.2 509.5"
+	"width" "8"
+	"origin" "6180.7 -2256.3 184.5"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r12f21"
 	"target" "r12f22"
-	"hub" "herbecourt"
-	"origin" "5727.6 -4946.6 509.5"
+	"width" "8"
+	"origin" "6251.2 -2185.8 171.0"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r12f22"
-	"target" "j27"
-	"origin" "5770.2 -4980.1 508.8"
+	"target" "r12f23"
+	"width" "8"
+	"origin" "6321.7 -2115.3 159.9"
 }
 
 {
 	"classname" "path_corner"
-	"targetname" "j24"
+	"targetname" "r12f23"
+	"target" "r12f24"
+	"width" "8"
+	"origin" "6392.1 -2044.9 151.1"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r12f24"
+	"target" "r12f25"
+	"width" "8"
+	"origin" "6462.6 -1974.4 146.0"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r12f25"
+	"target" "r12f26"
+	"width" "8"
+	"origin" "6532.6 -1904.0 144.9"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r12f26"
+	"target" "r12f27"
+	"width" "8"
+	"origin" "6571.3 -1843.0 144.9"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r12f27"
+	"target" "r12f28"
+	"width" "8"
+	"origin" "6585.1 -1792.7 144.9"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r12f28"
+	"target" "r12f29"
+	"width" "8"
+	"origin" "6586.3 -1693.1 145.6"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r12f29"
+	"target" "r12f30"
+	"width" "8"
+	"origin" "6589.7 -1644.6 146.4"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r12f30"
+	"target" "r12f31"
+	"width" "8"
+	"origin" "6610.2 -1555.1 148.4"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r12f31"
+	"target" "r12f32"
+	"width" "8"
+	"origin" "6617.5 -1527.6 149.0"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r12f32"
+	"target" "r12f33"
+	"width" "8"
+	"origin" "6629.0 -1516.7 149.3"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r12f33"
+	"target" "r12f34"
+	"width" "8"
+	"origin" "6670.2 -1454.5 151.8"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r12f34"
+	"target" "r12f35"
+	"width" "8"
+	"origin" "6738.1 -1381.9 159.0"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r12f35"
+	"target" "r12f36"
+	"width" "8"
+	"origin" "6775.0 -1346.5 164.6"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r12f36"
+	"target" "r12f37"
+	"width" "8"
+	"origin" "6844.6 -1275.3 177.3"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r12f37"
+	"target" "r12f38"
+	"width" "8"
+	"origin" "6915.3 -1204.7 191.2"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r12f38"
+	"target" "r12f39"
+	"width" "8"
+	"origin" "6968.8 -1137.9 205.1"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r12f39"
+	"target" "r12f40"
+	"width" "8"
+	"origin" "6992.3 -1084.6 215.2"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r12f40"
+	"target" "r12f41"
+	"width" "8"
+	"origin" "6998.4 -1042.0 222.3"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r12f41"
+	"target" "r12f42"
+	"width" "8"
+	"origin" "6998.4 -942.0 237.8"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r12f42"
+	"target" "r12f43"
+	"width" "8"
+	"origin" "6998.4 -842.0 251.3"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r12f43"
+	"target" "r12f44"
+	"width" "8"
+	"origin" "6998.4 -742.1 262.4"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r12f44"
+	"target" "r12f45"
+	"width" "8"
+	"origin" "6998.4 -642.1 272.0"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r12f45"
+	"target" "r12f46"
+	"width" "8"
+	"origin" "6998.4 -542.1 280.7"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r12f46"
+	"target" "r12f47"
+	"width" "8"
+	"origin" "6998.4 -442.2 288.8"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r12f47"
+	"target" "r12f48"
+	"width" "8"
+	"origin" "6998.4 -342.2 297.5"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r12f48"
+	"target" "r12f49"
+	"width" "8"
+	"origin" "6998.4 -242.2 307.1"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r12f49"
+	"target" "r12f50"
+	"width" "8"
+	"origin" "6987.0 -191.8 311.7"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r12f50"
+	"target" "r12f51"
+	"width" "8"
+	"origin" "6958.5 -138.5 316.3"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r12f51"
+	"target" "r12f52"
+	"width" "8"
+	"origin" "6894.0 -66.0 320.7"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r12f52"
+	"target" "r12f53"
+	"width" "8"
+	"origin" "6823.7 4.3 322.3"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r12f53"
+	"target" "r12f54"
+	"width" "8"
+	"origin" "6799.4 32.5 322.9"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r12f54"
+	"target" "r12f55"
+	"width" "8"
+	"origin" "6796.1 38.5 323.0"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r12f55"
+	"target" "r12f56"
+	"width" "8"
+	"origin" "6781.9 46.1 323.5"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r12f56"
+	"target" "r12f57"
+	"width" "8"
+	"origin" "6709.4 114.6 327.6"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r12f57"
+	"target" "r12f58"
+	"width" "8"
+	"origin" "6638.8 185.3 334.3"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r12f58"
+	"target" "j16"
+	"width" "8"
+	"origin" "6603.4 223.7 338.7"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r13f0"
 	"target" "r13f1"
-	"origin" "5276.3 -3421.9 373.4"
+	"hub" "bernes"
+	"width" "6"
+	"origin" "5380.3 3397.9 442.1"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r13f1"
 	"target" "r13f2"
-	"origin" "5282.6 -3401.6 371.8"
+	"width" "6"
+	"origin" "5401.1 3383.8 442.2"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r13f2"
 	"target" "r13f3"
-	"origin" "5282.5 -3301.8 363.2"
+	"width" "6"
+	"origin" "5405.3 3360.8 442.2"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r13f3"
 	"target" "r13f4"
-	"origin" "5282.5 -3201.9 354.4"
+	"width" "6"
+	"origin" "5402.6 3318.4 442.1"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r13f4"
 	"target" "r13f5"
-	"origin" "5283.2 -3102.2 346.1"
+	"width" "6"
+	"origin" "5377.9 3281.5 442.0"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r13f5"
 	"target" "r13f6"
-	"origin" "5297.3 -3040.0 340.2"
+	"width" "6"
+	"origin" "5348.0 3256.5 441.8"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r13f6"
 	"target" "r13f7"
-	"origin" "5328.5 -2986.9 333.3"
+	"width" "6"
+	"origin" "5316.9 3245.7 441.6"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r13f7"
 	"target" "r13f8"
-	"origin" "5385.4 -2924.8 322.4"
+	"width" "6"
+	"origin" "5253.4 3242.9 441.6"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r13f8"
 	"target" "r13f9"
-	"origin" "5447.2 -2860.3 312.5"
+	"width" "6"
+	"origin" "5153.5 3241.6 441.6"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r13f9"
 	"target" "r13f10"
-	"origin" "5449.9 -2855.3 312.1"
+	"width" "6"
+	"origin" "5053.5 3241.6 441.7"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r13f10"
 	"target" "r13f11"
-	"origin" "5464.1 -2850.5 310.6"
+	"width" "6"
+	"origin" "4953.5 3241.6 441.8"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r13f11"
 	"target" "r13f12"
-	"origin" "5514.3 -2819.7 304.6"
+	"width" "6"
+	"origin" "4853.6 3241.6 441.8"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r13f12"
 	"target" "r13f13"
-	"origin" "5606.4 -2781.3 292.8"
+	"width" "6"
+	"origin" "4753.6 3241.6 441.9"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r13f13"
 	"target" "r13f14"
-	"origin" "5673.6 -2733.9 281.1"
+	"width" "6"
+	"origin" "4714.3 3238.8 441.8"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r13f14"
 	"target" "r13f15"
-	"origin" "5750.6 -2671.2 266.2"
+	"width" "6"
+	"origin" "4679.4 3217.2 441.7"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r13f15"
 	"target" "r13f16"
-	"origin" "5828.3 -2608.8 250.5"
+	"width" "6"
+	"origin" "4605.1 3150.7 441.3"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r13f16"
 	"target" "r13f17"
-	"origin" "5898.8 -2538.2 234.3"
+	"width" "6"
+	"origin" "4564.0 3135.1 441.1"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r13f17"
 	"target" "r13f18"
-	"origin" "5969.3 -2467.7 219.9"
+	"width" "6"
+	"origin" "4484.6 3132.0 440.2"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r13f18"
 	"target" "r13f19"
-	"origin" "6039.7 -2397.3 209.0"
+	"width" "6"
+	"origin" "4384.7 3130.7 438.4"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r13f19"
 	"target" "r13f20"
-	"origin" "6110.2 -2326.8 198.0"
+	"width" "6"
+	"origin" "4284.7 3130.7 436.5"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r13f20"
 	"target" "r13f21"
-	"origin" "6180.7 -2256.3 184.5"
+	"width" "6"
+	"origin" "4227.5 3127.8 435.5"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r13f21"
 	"target" "r13f22"
-	"origin" "6251.2 -2185.8 171.0"
+	"width" "6"
+	"origin" "4185.7 3103.3 435.2"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r13f22"
 	"target" "r13f23"
-	"origin" "6321.7 -2115.3 159.9"
+	"width" "6"
+	"origin" "4113.0 3035.1 437.7"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r13f23"
 	"target" "r13f24"
-	"origin" "6392.1 -2044.9 151.1"
+	"width" "6"
+	"origin" "4083.1 3010.5 439.7"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r13f24"
 	"target" "r13f25"
-	"origin" "6462.6 -1974.4 146.0"
+	"width" "6"
+	"origin" "4054.0 3000.1 441.5"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r13f25"
 	"target" "r13f26"
-	"origin" "6532.6 -1904.0 144.9"
+	"width" "6"
+	"origin" "3985.5 2997.3 445.8"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r13f26"
 	"target" "r13f27"
-	"origin" "6571.3 -1843.0 144.9"
+	"width" "6"
+	"origin" "3885.5 2996.0 451.5"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r13f27"
 	"target" "r13f28"
-	"origin" "6585.1 -1792.7 144.9"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r13f28"
-	"target" "r13f29"
-	"origin" "6586.3 -1693.1 145.6"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r13f29"
-	"target" "r13f30"
-	"origin" "6589.7 -1644.6 146.4"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r13f30"
-	"target" "r13f31"
-	"origin" "6610.2 -1555.1 148.4"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r13f31"
-	"target" "r13f32"
-	"origin" "6617.5 -1527.6 149.0"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r13f32"
-	"target" "r13f33"
-	"origin" "6629.0 -1516.7 149.3"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r13f33"
-	"target" "r13f34"
-	"origin" "6670.2 -1454.5 151.8"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r13f34"
-	"target" "r13f35"
-	"origin" "6738.1 -1381.9 159.0"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r13f35"
-	"target" "r13f36"
-	"origin" "6775.0 -1346.5 164.6"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r13f36"
-	"target" "r13f37"
-	"origin" "6844.6 -1275.3 177.3"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r13f37"
-	"target" "r13f38"
-	"origin" "6915.3 -1204.7 191.2"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r13f38"
-	"target" "r13f39"
-	"origin" "6968.8 -1137.9 205.1"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r13f39"
-	"target" "r13f40"
-	"origin" "6992.3 -1084.6 215.2"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r13f40"
-	"target" "r13f41"
-	"origin" "6998.4 -1042.0 222.3"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r13f41"
-	"target" "r13f42"
-	"origin" "6998.4 -942.0 237.8"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r13f42"
-	"target" "r13f43"
-	"origin" "6998.4 -842.0 251.3"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r13f43"
-	"target" "r13f44"
-	"origin" "6998.4 -742.1 262.4"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r13f44"
-	"target" "r13f45"
-	"origin" "6998.4 -642.1 272.0"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r13f45"
-	"target" "r13f46"
-	"origin" "6998.4 -542.1 280.7"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r13f46"
-	"target" "r13f47"
-	"origin" "6998.4 -442.2 288.8"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r13f47"
-	"target" "r13f48"
-	"origin" "6998.4 -342.2 297.5"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r13f48"
-	"target" "r13f49"
-	"origin" "6998.4 -242.2 307.1"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r13f49"
-	"target" "r13f50"
-	"origin" "6987.0 -191.8 311.7"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r13f50"
-	"target" "r13f51"
-	"origin" "6958.5 -138.5 316.3"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r13f51"
-	"target" "r13f52"
-	"origin" "6894.0 -66.0 320.7"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r13f52"
-	"target" "r13f53"
-	"origin" "6823.7 4.3 322.3"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r13f53"
-	"target" "r13f54"
-	"origin" "6799.4 32.5 322.9"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r13f54"
-	"target" "r13f55"
-	"origin" "6796.1 38.5 323.0"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r13f55"
-	"target" "r13f56"
-	"origin" "6781.9 46.1 323.5"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r13f56"
-	"target" "r13f57"
-	"origin" "6709.4 114.6 327.6"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r13f57"
-	"target" "r13f58"
-	"origin" "6638.8 185.3 334.3"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r13f58"
-	"target" "j16"
-	"origin" "6603.4 223.7 338.7"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r14f0"
-	"target" "r14f1"
-	"hub" "bernes"
-	"origin" "5380.3 3397.9 442.1"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r14f1"
-	"target" "r14f2"
-	"origin" "5401.1 3383.8 442.2"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r14f2"
-	"target" "r14f3"
-	"origin" "5405.3 3360.8 442.2"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r14f3"
-	"target" "r14f4"
-	"origin" "5402.6 3318.4 442.1"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r14f4"
-	"target" "r14f5"
-	"origin" "5377.9 3281.5 442.0"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r14f5"
-	"target" "r14f6"
-	"origin" "5348.0 3256.5 441.8"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r14f6"
-	"target" "r14f7"
-	"origin" "5316.9 3245.7 441.6"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r14f7"
-	"target" "r14f8"
-	"origin" "5253.4 3242.9 441.6"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r14f8"
-	"target" "r14f9"
-	"origin" "5153.5 3241.6 441.6"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r14f9"
-	"target" "r14f10"
-	"origin" "5053.5 3241.6 441.7"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r14f10"
-	"target" "r14f11"
-	"origin" "4953.5 3241.6 441.8"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r14f11"
-	"target" "r14f12"
-	"origin" "4853.6 3241.6 441.8"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r14f12"
-	"target" "r14f13"
-	"origin" "4753.6 3241.6 441.9"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r14f13"
-	"target" "r14f14"
-	"origin" "4714.3 3238.8 441.8"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r14f14"
-	"target" "r14f15"
-	"origin" "4679.4 3217.2 441.7"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r14f15"
-	"target" "r14f16"
-	"origin" "4605.1 3150.7 441.3"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r14f16"
-	"target" "r14f17"
-	"origin" "4564.0 3135.1 441.1"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r14f17"
-	"target" "r14f18"
-	"origin" "4484.6 3132.0 440.2"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r14f18"
-	"target" "r14f19"
-	"origin" "4384.7 3130.7 438.4"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r14f19"
-	"target" "r14f20"
-	"origin" "4284.7 3130.7 436.5"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r14f20"
-	"target" "r14f21"
-	"origin" "4227.5 3127.8 435.5"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r14f21"
-	"target" "r14f22"
-	"origin" "4185.7 3103.3 435.2"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r14f22"
-	"target" "r14f23"
-	"origin" "4113.0 3035.1 437.7"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r14f23"
-	"target" "r14f24"
-	"origin" "4083.1 3010.5 439.7"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r14f24"
-	"target" "r14f25"
-	"origin" "4054.0 3000.1 441.5"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r14f25"
-	"target" "r14f26"
-	"origin" "3985.5 2997.3 445.8"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r14f26"
-	"target" "r14f27"
-	"origin" "3885.5 2996.0 451.5"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r14f27"
-	"target" "r14f28"
+	"width" "6"
 	"origin" "3785.5 2996.0 454.2"
 }
 
 {
 	"classname" "path_corner"
-	"targetname" "r14f28"
+	"targetname" "r13f28"
 	"target" "j4"
+	"width" "6"
 	"origin" "3685.6 2996.0 456.4"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "j27"
+	"target" "r14f1"
+	"width" "8"
+	"origin" "5778.7 -4987.2 508.5"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r14f1"
+	"target" "r14f2"
+	"width" "8"
+	"origin" "5758.9 -4996.6 508.3"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r14f2"
+	"target" "r14f3"
+	"width" "8"
+	"origin" "5721.7 -5004.2 508.1"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r14f3"
+	"target" "r14f4"
+	"width" "8"
+	"origin" "5669.7 -5030.4 506.8"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r14f4"
+	"target" "r14f5"
+	"width" "8"
+	"origin" "5590.5 -5090.1 503.6"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r14f5"
+	"target" "r14f6"
+	"width" "8"
+	"origin" "5546.2 -5111.3 502.1"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r14f6"
+	"target" "r14f7"
+	"width" "8"
+	"origin" "5501.1 -5120.1 501.0"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r14f7"
+	"target" "r14f8"
+	"width" "8"
+	"origin" "5401.2 -5120.0 498.8"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r14f8"
+	"target" "r14f9"
+	"width" "8"
+	"origin" "5318.1 -5122.7 498.4"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r14f9"
+	"target" "r14f10"
+	"width" "8"
+	"origin" "5219.8 -5141.1 498.4"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r14f10"
+	"target" "r14f11"
+	"width" "8"
+	"origin" "5152.4 -5151.8 496.6"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r14f11"
+	"target" "r14f12"
+	"width" "8"
+	"origin" "5052.5 -5151.7 489.5"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r14f12"
+	"target" "r14f13"
+	"width" "8"
+	"origin" "4952.6 -5151.7 480.9"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r14f13"
+	"target" "r14f14"
+	"width" "8"
+	"origin" "4852.6 -5151.7 477.0"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r14f14"
+	"target" "r14f15"
+	"width" "8"
+	"origin" "4752.7 -5151.7 478.0"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r14f15"
+	"target" "r14f16"
+	"width" "8"
+	"origin" "4652.7 -5151.7 479.2"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r14f16"
+	"target" "r14f17"
+	"width" "8"
+	"origin" "4552.8 -5151.7 477.1"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r14f17"
+	"target" "r14f18"
+	"width" "8"
+	"origin" "4468.1 -5149.4 474.0"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r14f18"
+	"target" "r14f19"
+	"width" "8"
+	"origin" "4391.4 -5119.4 471.0"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r14f19"
+	"target" "r14f20"
+	"width" "8"
+	"origin" "4309.6 -5075.8 469.3"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r14f20"
+	"target" "r14f21"
+	"width" "8"
+	"origin" "4266.6 -5062.0 469.2"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r14f21"
+	"target" "r14f22"
+	"width" "8"
+	"origin" "4184.7 -5056.6 469.6"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r14f22"
+	"target" "r14f23"
+	"width" "8"
+	"origin" "4084.7 -5056.6 468.4"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r14f23"
+	"target" "r14f24"
+	"width" "8"
+	"origin" "3984.8 -5056.6 465.5"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r14f24"
+	"target" "r14f25"
+	"width" "8"
+	"origin" "3884.8 -5056.6 464.8"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r14f25"
+	"target" "r14f26"
+	"width" "8"
+	"origin" "3784.8 -5056.6 469.8"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r14f26"
+	"target" "r14f27"
+	"width" "8"
+	"origin" "3684.8 -5056.6 477.1"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r14f27"
+	"target" "r14f28"
+	"width" "8"
+	"origin" "3584.8 -5056.6 480.8"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r14f28"
+	"target" "r14f29"
+	"width" "8"
+	"origin" "3484.8 -5056.6 480.9"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r14f29"
+	"target" "r14f30"
+	"width" "8"
+	"origin" "3384.8 -5056.6 481.4"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r14f30"
+	"target" "r14f31"
+	"width" "8"
+	"origin" "3284.9 -5056.6 484.2"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r14f31"
+	"target" "r14f32"
+	"width" "8"
+	"origin" "3199.1 -5054.2 486.7"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r14f32"
+	"target" "r14f33"
+	"width" "8"
+	"origin" "3147.6 -5036.0 487.2"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r14f33"
+	"target" "r14f34"
+	"width" "8"
+	"origin" "3081.4 -4987.6 486.0"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r14f34"
+	"target" "r14f35"
+	"width" "8"
+	"origin" "3010.7 -4916.9 484.3"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r14f35"
+	"target" "r14f36"
+	"width" "8"
+	"origin" "2940.0 -4846.2 483.3"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r14f36"
+	"target" "r14f37"
+	"width" "8"
+	"origin" "2869.3 -4775.5 481.4"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r14f37"
+	"target" "r14f38"
+	"width" "8"
+	"origin" "2798.6 -4704.8 478.5"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r14f38"
+	"target" "r14f39"
+	"width" "8"
+	"origin" "2727.9 -4634.1 475.8"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r14f39"
+	"target" "r14f40"
+	"width" "8"
+	"origin" "2657.2 -4563.4 473.7"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r14f40"
+	"target" "r14f41"
+	"width" "8"
+	"origin" "2586.5 -4492.7 472.6"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r14f41"
+	"target" "r14f42"
+	"width" "8"
+	"origin" "2515.8 -4422.0 474.0"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r14f42"
+	"target" "r14f43"
+	"width" "8"
+	"origin" "2445.1 -4351.3 476.9"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r14f43"
+	"target" "r14f44"
+	"width" "8"
+	"origin" "2374.4 -4280.6 479.5"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r14f44"
+	"target" "r14f45"
+	"width" "8"
+	"origin" "2303.7 -4209.9 479.1"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r14f45"
+	"target" "r14f46"
+	"width" "8"
+	"origin" "2233.0 -4139.2 475.2"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r14f46"
+	"target" "r14f47"
+	"width" "8"
+	"origin" "2162.3 -4068.5 471.0"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r14f47"
+	"target" "r14f48"
+	"width" "8"
+	"origin" "2093.8 -3996.4 468.6"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r14f48"
+	"target" "r14f49"
+	"width" "8"
+	"origin" "2027.5 -3943.5 467.2"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r14f49"
+	"target" "r14f50"
+	"width" "8"
+	"origin" "1974.9 -3921.0 466.9"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r14f50"
+	"target" "r14f51"
+	"width" "8"
+	"origin" "1932.6 -3915.3 466.9"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r14f51"
+	"target" "r14f52"
+	"width" "8"
+	"origin" "1832.6 -3915.3 467.0"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r14f52"
+	"target" "r14f53"
+	"width" "8"
+	"origin" "1732.7 -3915.3 466.4"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r14f53"
+	"target" "r14f54"
+	"width" "8"
+	"origin" "1632.7 -3915.3 464.7"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r14f54"
+	"target" "r14f55"
+	"width" "8"
+	"origin" "1532.7 -3915.3 461.3"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r14f55"
+	"target" "r14f56"
+	"width" "8"
+	"origin" "1433.2 -3913.3 457.3"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r14f56"
+	"target" "r14f57"
+	"width" "8"
+	"origin" "1385.0 -3899.3 456.1"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r14f57"
+	"target" "r14f58"
+	"width" "8"
+	"origin" "1320.0 -3860.0 455.5"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r14f58"
+	"target" "r14f59"
+	"width" "8"
+	"origin" "1253.8 -3798.6 455.3"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r14f59"
+	"target" "r14f60"
+	"width" "8"
+	"origin" "1238.1 -3802.5 454.7"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r14f60"
+	"target" "r14f61"
+	"width" "8"
+	"origin" "1181.9 -3861.9 452.7"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r14f61"
+	"target" "r14f62"
+	"width" "8"
+	"origin" "1171.1 -3881.6 452.5"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r14f62"
+	"hub" "frise"
+	"width" "8"
+	"origin" "1164.8 -3911.9 452.3"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "j27"
 	"target" "r15f1"
+	"width" "8"
 	"origin" "5778.7 -4987.2 508.5"
 }
 
@@ -4861,831 +6220,446 @@
 	"classname" "path_corner"
 	"targetname" "r15f1"
 	"target" "r15f2"
-	"origin" "5758.9 -4996.6 508.3"
+	"width" "6"
+	"origin" "5808.3 -4994.8 508.2"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r15f2"
 	"target" "r15f3"
-	"origin" "5721.7 -5004.2 508.1"
+	"width" "6"
+	"origin" "5907.7 -4997.2 507.5"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r15f3"
 	"target" "r15f4"
-	"origin" "5669.7 -5030.4 506.8"
+	"width" "6"
+	"origin" "6007.6 -4997.2 505.7"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r15f4"
 	"target" "r15f5"
-	"origin" "5590.5 -5090.1 503.6"
+	"width" "6"
+	"origin" "6081.7 -4999.9 503.7"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r15f5"
 	"target" "r15f6"
-	"origin" "5546.2 -5111.3 502.1"
+	"width" "6"
+	"origin" "6151.9 -5016.0 502.2"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r15f6"
 	"target" "r15f7"
-	"origin" "5501.1 -5120.1 501.0"
+	"width" "6"
+	"origin" "6201.1 -5041.8 502.3"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r15f7"
 	"target" "r15f8"
-	"origin" "5401.2 -5120.0 498.8"
+	"width" "6"
+	"origin" "6278.1 -5105.0 506.1"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r15f8"
 	"target" "r15f9"
-	"origin" "5318.1 -5122.7 498.4"
+	"width" "6"
+	"origin" "6348.3 -5175.3 511.8"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r15f9"
 	"target" "r15f10"
-	"origin" "5219.8 -5141.1 498.4"
+	"width" "6"
+	"origin" "6403.9 -5220.2 514.0"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r15f10"
 	"target" "r15f11"
-	"origin" "5152.4 -5151.8 496.6"
+	"width" "6"
+	"origin" "6447.1 -5241.6 514.5"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r15f11"
 	"target" "r15f12"
-	"origin" "5052.5 -5151.7 489.5"
+	"width" "6"
+	"origin" "6486.1 -5250.9 514.6"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r15f12"
 	"target" "r15f13"
-	"origin" "4952.6 -5151.7 480.9"
+	"width" "6"
+	"origin" "6585.9 -5251.3 513.9"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r15f13"
 	"target" "r15f14"
-	"origin" "4852.6 -5151.7 477.0"
+	"width" "6"
+	"origin" "6601.5 -5257.8 514.1"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r15f14"
 	"target" "r15f15"
-	"origin" "4752.7 -5151.7 478.0"
+	"width" "6"
+	"origin" "6602.2 -5357.7 517.0"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r15f15"
 	"target" "r15f16"
-	"origin" "4652.7 -5151.7 479.2"
+	"width" "6"
+	"origin" "6602.2 -5457.7 517.9"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r15f16"
 	"target" "r15f17"
-	"origin" "4552.8 -5151.7 477.1"
+	"width" "6"
+	"origin" "6602.2 -5557.7 517.0"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r15f17"
 	"target" "r15f18"
-	"origin" "4468.1 -5149.4 474.0"
+	"width" "6"
+	"origin" "6602.2 -5657.6 517.5"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r15f18"
 	"target" "r15f19"
-	"origin" "4391.4 -5119.4 471.0"
+	"width" "6"
+	"origin" "6602.2 -5757.6 521.1"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r15f19"
 	"target" "r15f20"
-	"origin" "4309.6 -5075.8 469.3"
+	"width" "6"
+	"origin" "6601.8 -5857.4 524.9"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r15f20"
 	"target" "r15f21"
-	"origin" "4266.6 -5062.0 469.2"
+	"width" "6"
+	"origin" "6594.8 -5946.5 525.3"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r15f21"
 	"target" "r15f22"
-	"origin" "4184.7 -5056.6 469.6"
+	"width" "6"
+	"origin" "6574.9 -5979.4 524.1"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r15f22"
 	"target" "r15f23"
-	"origin" "4084.7 -5056.6 468.4"
+	"width" "6"
+	"origin" "6515.3 -6038.5 521.9"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r15f23"
 	"target" "r15f24"
-	"origin" "3984.8 -5056.6 465.5"
+	"width" "6"
+	"origin" "6470.4 -6087.9 522.0"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r15f24"
 	"target" "r15f25"
-	"origin" "3884.8 -5056.6 464.8"
+	"width" "6"
+	"origin" "6399.7 -6158.6 521.8"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r15f25"
 	"target" "r15f26"
-	"origin" "3784.8 -5056.6 469.8"
+	"width" "6"
+	"origin" "6329.0 -6229.3 518.2"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r15f26"
 	"target" "r15f27"
-	"origin" "3684.8 -5056.6 477.1"
+	"width" "6"
+	"origin" "6258.3 -6300.0 517.1"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r15f27"
 	"target" "r15f28"
-	"origin" "3584.8 -5056.6 480.8"
+	"width" "6"
+	"origin" "6187.7 -6370.7 521.0"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r15f28"
 	"target" "r15f29"
-	"origin" "3484.8 -5056.6 480.9"
+	"width" "6"
+	"origin" "6160.7 -6403.5 522.9"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r15f29"
 	"target" "r15f30"
-	"origin" "3384.8 -5056.6 481.4"
+	"width" "6"
+	"origin" "6138.7 -6455.2 525.1"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r15f30"
 	"target" "r15f31"
-	"origin" "3284.9 -5056.6 484.2"
+	"width" "6"
+	"origin" "6118.5 -6521.8 527.7"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r15f31"
 	"target" "r15f32"
-	"origin" "3199.1 -5054.2 486.7"
+	"width" "6"
+	"origin" "6088.7 -6610.6 531.1"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r15f32"
 	"target" "r15f33"
-	"origin" "3147.6 -5036.0 487.2"
+	"width" "6"
+	"origin" "6060.8 -6652.0 533.0"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r15f33"
 	"target" "r15f34"
-	"origin" "3081.4 -4987.6 486.0"
+	"width" "6"
+	"origin" "5991.5 -6723.2 538.1"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r15f34"
 	"target" "r15f35"
-	"origin" "3010.7 -4916.9 484.3"
+	"width" "6"
+	"origin" "5920.3 -6792.6 549.4"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r15f35"
 	"target" "r15f36"
-	"origin" "2940.0 -4846.2 483.3"
+	"width" "6"
+	"origin" "5840.8 -6844.4 558.3"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r15f36"
 	"target" "r15f37"
-	"origin" "2869.3 -4775.5 481.4"
+	"width" "6"
+	"origin" "5791.4 -6884.7 561.1"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r15f37"
 	"target" "r15f38"
-	"origin" "2798.6 -4704.8 478.5"
+	"width" "6"
+	"origin" "5760.8 -6895.5 561.9"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r15f38"
-	"target" "r15f39"
-	"origin" "2727.9 -4634.1 475.8"
+	"hub" "cartigny"
+	"width" "6"
+	"origin" "5752.6 -6897.1 562.0"
 }
 
 {
 	"classname" "path_corner"
-	"targetname" "r15f39"
-	"target" "r15f40"
-	"origin" "2657.2 -4563.4 473.7"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r15f40"
-	"target" "r15f41"
-	"origin" "2586.5 -4492.7 472.6"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r15f41"
-	"target" "r15f42"
-	"origin" "2515.8 -4422.0 474.0"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r15f42"
-	"target" "r15f43"
-	"origin" "2445.1 -4351.3 476.9"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r15f43"
-	"target" "r15f44"
-	"origin" "2374.4 -4280.6 479.5"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r15f44"
-	"target" "r15f45"
-	"origin" "2303.7 -4209.9 479.1"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r15f45"
-	"target" "r15f46"
-	"origin" "2233.0 -4139.2 475.2"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r15f46"
-	"target" "r15f47"
-	"origin" "2162.3 -4068.5 471.0"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r15f47"
-	"target" "r15f48"
-	"origin" "2093.8 -3996.4 468.6"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r15f48"
-	"target" "r15f49"
-	"origin" "2027.5 -3943.5 467.2"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r15f49"
-	"target" "r15f50"
-	"origin" "1974.9 -3921.0 466.9"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r15f50"
-	"target" "r15f51"
-	"origin" "1932.6 -3915.3 466.9"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r15f51"
-	"target" "r15f52"
-	"origin" "1832.6 -3915.3 467.0"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r15f52"
-	"target" "r15f53"
-	"origin" "1732.7 -3915.3 466.4"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r15f53"
-	"target" "r15f54"
-	"origin" "1632.7 -3915.3 464.7"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r15f54"
-	"target" "r15f55"
-	"origin" "1532.7 -3915.3 461.3"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r15f55"
-	"target" "r15f56"
-	"origin" "1433.2 -3913.3 457.3"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r15f56"
-	"target" "r15f57"
-	"origin" "1385.0 -3899.3 456.1"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r15f57"
-	"target" "r15f58"
-	"origin" "1320.0 -3860.0 455.5"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r15f58"
-	"target" "r15f59"
-	"origin" "1253.8 -3798.6 455.3"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r15f59"
-	"target" "r15f60"
-	"origin" "1238.1 -3802.5 454.7"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r15f60"
-	"target" "r15f61"
-	"origin" "1181.9 -3861.9 452.7"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r15f61"
-	"target" "r15f62"
-	"origin" "1171.1 -3881.6 452.5"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r15f62"
-	"hub" "frise"
-	"origin" "1164.8 -3911.9 452.3"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "j27"
+	"targetname" "r16f0"
 	"target" "r16f1"
-	"origin" "5778.7 -4987.2 508.5"
+	"hub" "cappy"
+	"width" "6"
+	"origin" "7042.3 1188.3 421.6"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r16f1"
 	"target" "r16f2"
-	"origin" "5808.3 -4994.8 508.2"
+	"width" "6"
+	"origin" "7109.0 1178.3 415.3"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r16f2"
 	"target" "r16f3"
-	"origin" "5907.7 -4997.2 507.5"
+	"width" "6"
+	"origin" "7150.7 1158.7 408.8"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r16f3"
 	"target" "r16f4"
-	"origin" "6007.6 -4997.2 505.7"
+	"width" "6"
+	"origin" "7171.8 1121.5 405.4"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r16f4"
 	"target" "r16f5"
-	"origin" "6081.7 -4999.9 503.7"
+	"width" "6"
+	"origin" "7170.5 1031.6 401.8"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r16f5"
 	"target" "r16f6"
-	"origin" "6151.9 -5016.0 502.2"
+	"width" "6"
+	"origin" "7168.9 931.6 397.1"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r16f6"
 	"target" "r16f7"
-	"origin" "6201.1 -5041.8 502.3"
+	"width" "6"
+	"origin" "7164.9 838.3 393.4"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r16f7"
 	"target" "r16f8"
-	"origin" "6278.1 -5105.0 506.1"
+	"width" "6"
+	"origin" "7159.0 812.5 392.5"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r16f8"
 	"target" "r16f9"
-	"origin" "6348.3 -5175.3 511.8"
+	"width" "6"
+	"origin" "7137.5 781.2 391.0"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r16f9"
 	"target" "r16f10"
-	"origin" "6403.9 -5220.2 514.0"
+	"width" "6"
+	"origin" "7066.9 710.5 384.0"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r16f10"
 	"target" "r16f11"
-	"origin" "6447.1 -5241.6 514.5"
+	"width" "6"
+	"origin" "6998.8 638.3 374.2"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r16f11"
 	"target" "r16f12"
-	"origin" "6486.1 -5250.9 514.6"
+	"width" "6"
+	"origin" "6928.1 567.6 365.8"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r16f12"
 	"target" "r16f13"
-	"origin" "6585.9 -5251.3 513.9"
+	"width" "6"
+	"origin" "6880.7 520.3 362.7"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r16f13"
 	"target" "r16f14"
-	"origin" "6601.5 -5257.8 514.1"
+	"width" "6"
+	"origin" "6833.9 469.5 360.3"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r16f14"
 	"target" "r16f15"
-	"origin" "6602.2 -5357.7 517.0"
+	"width" "6"
+	"origin" "6765.7 397.3 354.6"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "r16f15"
 	"target" "r16f16"
-	"origin" "6602.2 -5457.7 517.9"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r16f16"
-	"target" "r16f17"
-	"origin" "6602.2 -5557.7 517.0"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r16f17"
-	"target" "r16f18"
-	"origin" "6602.2 -5657.6 517.5"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r16f18"
-	"target" "r16f19"
-	"origin" "6602.2 -5757.6 521.1"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r16f19"
-	"target" "r16f20"
-	"origin" "6601.8 -5857.4 524.9"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r16f20"
-	"target" "r16f21"
-	"origin" "6594.8 -5946.5 525.3"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r16f21"
-	"target" "r16f22"
-	"origin" "6574.9 -5979.4 524.1"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r16f22"
-	"target" "r16f23"
-	"origin" "6515.3 -6038.5 521.9"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r16f23"
-	"target" "r16f24"
-	"origin" "6470.4 -6087.9 522.0"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r16f24"
-	"target" "r16f25"
-	"origin" "6399.7 -6158.6 521.8"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r16f25"
-	"target" "r16f26"
-	"origin" "6329.0 -6229.3 518.2"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r16f26"
-	"target" "r16f27"
-	"origin" "6258.3 -6300.0 517.1"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r16f27"
-	"target" "r16f28"
-	"origin" "6187.7 -6370.7 521.0"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r16f28"
-	"target" "r16f29"
-	"origin" "6160.7 -6403.5 522.9"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r16f29"
-	"target" "r16f30"
-	"origin" "6138.7 -6455.2 525.1"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r16f30"
-	"target" "r16f31"
-	"origin" "6118.5 -6521.8 527.7"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r16f31"
-	"target" "r16f32"
-	"origin" "6088.7 -6610.6 531.1"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r16f32"
-	"target" "r16f33"
-	"origin" "6060.8 -6652.0 533.0"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r16f33"
-	"target" "r16f34"
-	"origin" "5991.5 -6723.2 538.1"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r16f34"
-	"target" "r16f35"
-	"origin" "5920.3 -6792.6 549.4"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r16f35"
-	"target" "r16f36"
-	"origin" "5840.8 -6844.4 558.3"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r16f36"
-	"target" "r16f37"
-	"origin" "5791.4 -6884.7 561.1"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r16f37"
-	"target" "r16f38"
-	"origin" "5760.8 -6895.5 561.9"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r16f38"
-	"hub" "cartigny"
-	"origin" "5752.6 -6897.1 562.0"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r17f0"
-	"target" "r17f1"
-	"hub" "cappy"
-	"origin" "7042.3 1188.3 421.6"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r17f1"
-	"target" "r17f2"
-	"origin" "7109.0 1178.3 415.3"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r17f2"
-	"target" "r17f3"
-	"origin" "7150.7 1158.7 408.8"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r17f3"
-	"target" "r17f4"
-	"origin" "7171.8 1121.5 405.4"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r17f4"
-	"target" "r17f5"
-	"origin" "7170.5 1031.6 401.8"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r17f5"
-	"target" "r17f6"
-	"origin" "7168.9 931.6 397.1"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r17f6"
-	"target" "r17f7"
-	"origin" "7164.9 838.3 393.4"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r17f7"
-	"target" "r17f8"
-	"origin" "7159.0 812.5 392.5"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r17f8"
-	"target" "r17f9"
-	"origin" "7137.5 781.2 391.0"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r17f9"
-	"target" "r17f10"
-	"origin" "7066.9 710.5 384.0"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r17f10"
-	"target" "r17f11"
-	"origin" "6998.8 638.3 374.2"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r17f11"
-	"target" "r17f12"
-	"origin" "6928.1 567.6 365.8"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r17f12"
-	"target" "r17f13"
-	"origin" "6880.7 520.3 362.7"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r17f13"
-	"target" "r17f14"
-	"origin" "6833.9 469.5 360.3"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r17f14"
-	"target" "r17f15"
-	"origin" "6765.7 397.3 354.6"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r17f15"
-	"target" "r17f16"
+	"width" "6"
 	"origin" "6723.2 356.2 350.2"
 }
 
 {
 	"classname" "path_corner"
-	"targetname" "r17f16"
+	"targetname" "r16f16"
 	"target" "j16"
+	"width" "6"
 	"origin" "6653.7 285.3 343.2"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "j16"
+	"width" "8"
 	"origin" "6601.2 234.0 339.8"
 }
