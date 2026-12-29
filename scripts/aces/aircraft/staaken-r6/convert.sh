@@ -48,6 +48,9 @@ fi
 "$PYTHON" -I "$HERE/$NAME/stations.py"
 # the hull's three sheets welded along its four corners and up its nose, where the sky showed between them
 "$PYTHON" -I "$Q/scripts/aces/acweld.py" $NAME
+# what the source leaves hanging in the air (NOTES.md, 29 December): the wires that ended beside the fuselage
+# carried on to its struts and its side, the wing tips' wires led into the wing
+"$PYTHON" -I "$Q/scripts/aces/acmend.py" $NAME
 # the ambient occlusion of what ships: whatever writes an OBJ again drops it. It runs daylight.py, for the cabin
 "$PYTHON" -I "$Q/scripts/aces/acocclusion.py" $NAME
 # the sixteen wheels thinned of what nobody sees, which keeps the aircraft within 250,000 triangles with its cabin

@@ -2,10 +2,10 @@
 """
 Ties down what an aircraft's source left hanging in the air (Jay, 29 December, of mgg8's Sopwith Dolphin and Pup,
 whose undercarriages stood clear of their fuselages, and whose wires came out under the lower wing or stopped short
-of the fuselage): a leg that ends in the air is carried into the body nearest it, with the block it ends in and
-the wires made fast there; a wire that comes out of a body and ends in the air past it is cut back into the body;
-one that stops in the air short of a body is carried on into it; and one that ends in the air beside a body is led
-to it.
+of the fuselage; all eight of mgg8's models have such ends): a leg that ends in the air is carried into the body
+nearest it, with the block it ends in and the wires made fast there; a wire that comes out of a body and ends in the
+air past it is cut back into the body; one that stops in the air short of a body is carried on into it; one that
+stops beside a horn, a lug or a plate is made fast to it; and one that ends in the air beside a body is led to it.
 
     acmend.py AIRCRAFT [--report] [--all]
 
@@ -13,13 +13,18 @@ A rod is a wire, a strut or a leg: a closed tube of long narrow triangles, strai
 part files its triangles lie in. A body is a rod that is no wire, or whatever else has BIG of surface. What a
 rod's end is joined to at its corners, and the small things that lie against that, is its fitting: a block, a plate
 or a cap is no body. Each end's verdict is 'joined' (to a body, at its corners), 'on' (it or its fitting lies on a
-body), 'in' (in one), 'pokes', 'short' or 'air'. Only the rods of the materials in the aircraft's row of MENDS are
-mended, and of the wires only those WIRE long or more: an engine's pushrods and a gun's are left as they are.
+body, or a wire's end on a fitting that is none of its own), 'in' (in one), 'pokes', 'short', 'beside' (a fitting,
+LATCH away at most) or 'air'. Only the rods of the materials in the aircraft's row of MENDS are mended, and of the
+wires only those WIRE long or more and no thicker than the row's `thick`: an engine's pushrods and a gun's barrel
+are left as they are. A wire that comes out of a skin with a fitting that carries it on is a control cable on its
+way to a horn, and is left. The guns that swing on posts, and the posts, are left out: nothing is made fast to them.
 --report mends nothing, and lists the ends that hang loose (of an aircraft with no row yet, those of every wire
 WIRE long and of every thicker rod: read it to write the row); --all lists every end.
 
-Run it after the aircraft's own mends and before acweld.py and acthin.py, with Python's -I; needs numpy and scipy.
-An OBJ mended once is marked, and isn't mended again. OBJ axes: nose x, up y, left z.
+Run it after acweld.py and the aircraft's own mends, and before acocclusion.py and acthin.py, with Python's -I;
+needs numpy and scipy. An OBJ mended once is marked, and isn't mended again. Look at each mended end in a picture
+before a row is kept: a verdict is a measurement, and what the end was meant for is not in the model. OBJ axes:
+nose x, up y, left z.
 """
 import glob, os, sys
 import numpy as np
@@ -32,10 +37,17 @@ sys.path.insert(0, HERE)
 import acthin
 from rewood import MODELS
 
-# Each aircraft's rods to mend, by the last part of their materials' names: its legs, and its wires.
+# Each aircraft's rods to mend, by the last part of their materials' names: its legs, and its wires; `thick`, the
+# thickest wire, where a gun's barrel or a tube is of the wires' material; `far`, how far a short wire is carried.
 MENDS = {
     'sopwith-dolphin': dict(legs=('tubes',), wires=('tubes',)),
     'sopwith-pup': dict(legs=('enamel',), wires=('casting',)),
+    'aeg-g4': dict(legs=('fittings',), wires=('fittings',), thick=0.008),
+    'rumpler-c4': dict(legs=(), wires=('wire', 'crankcase'), thick=0.008),
+    'sopwith-snipe': dict(legs=(), wires=('gunsteel',), thick=0.008),
+    'sopwith-strutter': dict(legs=('paint',), wires=('casting',), thick=0.008),
+    'staaken-r6': dict(legs=(), wires=('fittings',), thick=0.012, far=0.30),
+    'sopwith-triplane': dict(legs=('enamel',), wires=('gunsteel', 'cowl'), thick=0.008),
 }
 
 MENDED = '# acmend.py: mended'
@@ -55,6 +67,8 @@ STEP = 0.006        # the spacing of the points that stand for a surface
 SINK = 0.03         # how deep a leg's fitting is sunk in the body it is carried to
 DEEP = 0.02         # how deep in a body a wire's end is left
 SNAP = 0.15         # how far a wire's end is led sideways to a body
+LATCH = 0.06        # how far from a fitting a wire's end may stop and still be meant for it
+FAST = 0.002        # how deep in its fitting a wire's end is made fast
 # the ways to look from a point to tell whether it is in a body, each looked along both ways: none along an axis,
 # where a mirrored model's edges lie
 WAYS = np.array([(1, 0.137, 0.071), (0.093, 1, 0.151), (0.117, 0.083, 1), (1, 1.07, 0.13), (1, -0.11, 1.09),
@@ -112,9 +126,11 @@ def sampled(tri, step=STEP):
 
 
 def read(directory):
-    """The aircraft's part files at rest, as meshes, but the airscrew's, which are written about their own hub."""
+    """The aircraft's part files at rest, as meshes, but the airscrew's, which are written about their own hub, and
+    the guns that swing on posts and the posts: nothing is made fast to those."""
     return [acthin.Mesh(path) for path in sorted(glob.glob(os.path.join(directory, '*.obj')))
-            if not os.path.basename(path).startswith('propeller')]
+            if not os.path.basename(path).startswith('propeller')
+            and not os.path.basename(path)[:-4].endswith(('gun', 'post'))]
 
 
 def marked(mesh, mark=MENDED):
@@ -128,6 +144,26 @@ def write(mesh, mark=MENDED):
     mesh.write()
     lines = open(mesh.path).read().split('\n')
     lines.remove(acthin.THINNED)
+    with open(mesh.path, 'w') as file:
+        file.write('\n'.join(lines))
+
+
+def shift(mesh, old, mark=MENDED):
+    """Writes the mesh's points that have moved from `old`, each where its line stands in the file, and the mark
+    after the comments at the file's top. Every other line stays as it is and where it is: some aircraft's scripts
+    go by where things stand in the file (the Staaken's cabin is what follows cabin.py's mark)."""
+    lines = open(mesh.path).read().split('\n')
+    rows = [k for k, line in enumerate(lines) if line.startswith('v ')]
+    v = np.array([lines[k].split()[1:4] for k in rows], float).reshape(-1, 3)
+    points, point = np.unique(np.round(v, 5), axis=0, return_inverse=True)
+    if len(points) != len(old):
+        sys.exit('%s: its points are not those that were read' % mesh.path)
+    by = (mesh.v - old)[point.reshape(-1)]
+    for k, at, d in zip(rows, v, by):
+        if np.abs(d).max() > 1e-6:
+            lines[k] = ' '.join(['v'] + ['%.5f' % x for x in at + d] + lines[k].split()[4:])
+    if mark not in lines:
+        lines.insert(next(k for k, line in enumerate(lines) if not line.startswith('#')), mark)
     with open(mesh.path, 'w') as file:
         file.write('\n'.join(lines))
 
@@ -171,6 +207,10 @@ class Aircraft:
         self.thin = np.array([rod.r <= THIN for rod in self.rods] + [False])
         self.small = (self.wall < 0) & (self.rest_area[np.maximum(self.rest, 0)] < BIG)
         self.body = ((self.wall < 0) & ~self.small) | ((self.wall >= 0) & ~self.thin[self.wall])
+        # the wires' own caps: small things joined to a wire's end, which no other wire is made fast to
+        ends = [rod.ring[sign] for rod in self.rods if rod.r <= THIN and rod.hi - rod.lo >= WIRE for sign in (1, -1)]
+        capped = np.isin(self.F, np.concatenate(ends)).any(axis=1) & self.small if ends else np.zeros(len(self.F), bool)
+        self.cap = np.isin(self.rest, np.unique(self.rest[capped])) & self.small
         self.tree = None
 
     def sets(self, tri):
@@ -319,6 +359,16 @@ class Aircraft:
             deep = float(ahead[1] - ahead[0]) if len(ahead) > 1 else 0.0
             return dict(out, verdict='short', by=float(ahead[0]) - carry, through=deep,
                         on=int(index[which[s == ahead[0]][0]]))
+        # or it stops beside a fitting that is none of its own: a horn, a lug, a plate
+        joined = np.isin(self.rest, np.unique(self.rest[uses & self.small])) & self.small
+        wire = np.array([r.r <= THIN and r.hi - r.lo >= WIRE for r in self.rods] + [False])
+        other = ~body & ~joined & ~self.cap & (self.wall != i) & ~wire[self.wall]
+        if rod.r <= THIN and other.any():
+            beside, what, _, spot = self.touches(self.V[ring], ~other)
+            if beside <= ON:
+                return dict(out, verdict='on', on=what)
+            if beside <= LATCH and beside <= gap + ON:
+                return dict(out, verdict='beside', on=what, near=beside, where=spot, at=point)
         return dict(out, verdict='air', on=who)
 
     def inside(self, point, body):
@@ -342,6 +392,8 @@ class Aircraft:
             extra = '%.0f mm out of %s, %.0f mm through there' % (e['by'] * 1000, self.name(e['on']), e['through'] * 1000)
         elif v == 'short':
             extra = '%.0f mm short of %s' % (e['by'] * 1000, self.name(e['on']))
+        elif v == 'beside':
+            extra = '%s, %.0f mm' % (self.name(e['on']), e['near'] * 1000)
         elif v == 'air':
             extra = ('nearest %s, %.0f mm' % (self.name(e['on']), e['near'] * 1000)) if e['on'] >= 0 else 'no body within half a metre'
         else:
@@ -384,21 +436,30 @@ def legs(a, materials, tell):
     return by
 
 
-def wires(a, materials, tell):
-    """Cuts back each wire that pokes out of a body, carries on each that stops short of one, and leads to a body
-    each that ends in the air beside one. Returns each point's move."""
+def wires(a, materials, tell, thick=2 * THIN, far=SNAP):
+    """Cuts back each wire that pokes out of a body, carries on each that stops short of one, makes fast each
+    that stops beside a fitting, and leads to a body each that ends in the air beside one. Returns each point's
+    move. A rod thicker than `thick` is no wire: a gun's barrel is of the wires' steel. A wire that stops more than
+    `far` short is left: it is meant for something that is not there."""
     by = np.zeros_like(a.V)
     for i, rod in enumerate(a.rods):
-        if rod.r > THIN or rod.hi - rod.lo < WIRE or a.material[rod.tri[0]] not in materials:
+        if rod.r > THIN or 2 * rod.r > thick or rod.hi - rod.lo < WIRE or a.material[rod.tri[0]] not in materials:
             continue
         for e in a.ends([i]):
             v = e['verdict']
-            if v == 'pokes':
+            if v == 'pokes' and e['carry'] > ON:
+                # its fitting carries it on from the skin it comes out of, to a horn: a control cable, as it should be
+                continue
+            elif v == 'pokes':
                 step = -e['way'] * (e['by'] - e['carry'] + min(e['through'] / 2, DEEP))
                 how = 'cut back'
-            elif v == 'short':
+            elif v == 'short' and e['by'] <= far:
                 step = e['way'] * (e['by'] + (min(e['through'] / 2, DEEP) if e['through'] else DEEP))
                 how = 'carried on'
+            elif v == 'beside':
+                way = e['where'] - a.V[e['ring']].mean(0)
+                step = way / np.linalg.norm(way) * (e['near'] + FAST)
+                how = 'made fast'
             elif v == 'air' and e.get('where') is not None and e['near'] <= SNAP:
                 way = e['where'] - e['at']
                 step = way / np.linalg.norm(way) * (e['near'] + DEEP)
@@ -425,11 +486,12 @@ def loose(a, row, everything=False):
         if row is None:
             mine = rod.r > THIN or rod.hi - rod.lo >= WIRE
         else:
-            mine = name in row['legs'] if rod.r > THIN else name in row['wires'] and rod.hi - rod.lo >= WIRE
+            mine = name in row['legs'] if rod.r > THIN else (
+                name in row['wires'] and rod.hi - rod.lo >= WIRE and 2 * rod.r <= row.get('thick', 2 * THIN))
         if not (mine or everything):
             continue
         tally[e['verdict']] = tally.get(e['verdict'], 0) + 1
-        if e['verdict'] in ('pokes', 'short', 'air') or everything:
+        if e['verdict'] in ('pokes', 'short', 'air', 'beside') or everything:
             lines.append('  ' + a.says(e))
     return lines, tally
 
@@ -452,17 +514,25 @@ def mend(directory, report=False, everything=False):
         if acthin.thinned(m.path):
             sys.exit('%s is thinned: bring back the OBJs from before the thinning, mend them, and thin again' % m.path)
     before = [m.v.copy() for m in a.meshes]
-    a.move(legs(a, row['legs'], print))
-    a = Aircraft(a.meshes)
-    a.move(wires(a, row['wires'], print))
-    a = Aircraft(a.meshes)
+    for _ in range(2):  # twice: a rod carried by its end alone turns a little, and may still stop short
+        by = legs(a, row['legs'], print)
+        if not by.any():
+            break
+        a.move(by)
+        a = Aircraft(a.meshes)
+    for _ in range(2):  # twice: an end a hair short of a skin is read as on it one time, and short the next
+        by = wires(a, row['wires'], print, row.get('thick', 2 * THIN), row.get('far', SNAP))
+        if not by.any():
+            break
+        a.move(by)
+        a = Aircraft(a.meshes)
     lines, tally = loose(a, row)
     print('  left loose:' if lines else '  nothing left loose')
     print('\n'.join(lines + ['  rod ends: ' + ', '.join('%d %s' % (n, v) for v, n in sorted(tally.items()))]))
     for m, old in zip(a.meshes, before):
         changed = int((np.abs(m.v - old) > 1e-6).any(axis=1).sum())
         if changed:
-            write(m)
+            shift(m, old)
             print('  %s: %d points moved' % (os.path.basename(m.path), changed))
 
 

@@ -48,3 +48,16 @@ renderer `scripts/aces/aircraft/aeg-g4/render_crosses.py`. Pictures: `~/Coding/a
   `acocclusion.py`. The bake changed a few dozen greys by 0.01. Checked offline: each crack looked at from 6 cm
   against a yellow sky (63 of 160 places showed it before, about 13 m of seam, and none of the 25 left to look at after); six whole views against
   the unwelded model, which differ by some twenty pixels in 700,000; `check_aces`. Not seen in the game.
+- **29 December: mended, as the Dolphin and the Pup were (Jay found theirs in the viewer; `../../acmend.py --report`
+  then found the same kinds of loose end on every one of mgg8's models).** `../../acmend.py aeg-g4` ties down, by its
+  row in `MENDS` (legs and wires of `fittings`, the wires no thicker than 8 mm), what the source leaves hanging in the
+  air; 46 points move, in both wings' files, which hold the nacelles and their stays, and no triangle is added.
+  - The four stay tubes that run from the engines to the fuselage's upper sides stopped 50 and 64 mm short of it:
+    their ends are carried on to the skin, the rear pair in two steps.
+  - Three bracing wires ended 17 to 19 mm outside the fuselage's lower sides: led into it. One came 22 mm out of
+    the far side of a fitting: cut back.
+  - Left: the axles, which come 20 mm out of the wheels' hubs as they should, and a few ends that `acmend.py` reads
+    as a few millimetres short at one run and on the skin at the next; it lists them at every run.
+  - It runs after `acweld.py` and before `acocclusion.py`, which bakes the changed places afresh, and the thinning.
+    Checked offline, by the processor's own pictures (`aces-sources/tools/mend/look.py`: no GPU, so not the game's
+    light), each kind of place before and after. Not seen in the game.

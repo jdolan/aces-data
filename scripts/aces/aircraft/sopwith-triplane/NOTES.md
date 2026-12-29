@@ -76,3 +76,18 @@ archive, which only `cockpit.py`'s `OLD.obj` still comes from, by way of the his
   `acocclusion.py`. The bake changed a few dozen greys by 0.01. Checked offline: each crack looked at from 6 cm
   against a yellow sky (21 of 160 places showed it before, about 5 m of seam, and none of 160 after); six whole views against
   the unwelded model, which differ by some twenty pixels in 700,000; `check_aces`. Not seen in the game.
+- **29 December: mended, as the Dolphin and the Pup were (Jay found theirs in the viewer; `../../acmend.py --report`
+  then found the same kinds of loose end on every one of mgg8's models).** `../../acmend.py sopwith-triplane` ties
+  down, by its row in `MENDS` (legs of `enamel`, wires of `gunsteel` and `cowl` no thicker than 8 mm: the Vickers'
+  barrel is of the same steel), what the source leaves hanging in the air; 273 points move, in the airframe and the
+  tail, and no triangle is added.
+  - The undercarriage's front legs ended in blocks 43 mm under the nose: each goes up and inboard by 52 mm, with
+    its block, its plate and the bracing wire made fast there (78 points a side).
+  - The elevator's cables: their front ends hung 27 mm outside the fuselage's lower sides, and are led into it;
+    their rear ends stopped 5 mm short of the horns, and are made fast. The rudder's cables came 149 mm out of the
+    fuselage's end and ended in the air beside the rudder, with no horn to go to: cut back into the fuselage.
+  - The tailplane's four bracing wires stopped 25 and 31 mm short of it: carried on. The lower pair came 28 mm out
+    of the far side of the skid's post: cut back into it.
+  - It runs after `acweld.py` and before `acocclusion.py`, which bakes the changed places afresh, and the thinning.
+    Checked offline, by the processor's own pictures (`aces-sources/tools/mend/look.py`: no GPU, so not the game's
+    light), each kind of place before and after. Not seen in the game.
