@@ -1,0 +1,5501 @@
+// flanders's railways, as chains of path_corner for the trains that run on them: one chain a line, in the order of the points file, from its
+// first end to its last, which a train runs both ways and turns round at the end of. Made by `terrainfu railnet flanders --points ../../../scripts/aces/vehicles/flanders-rails.json --images ../../../build/aces/images --size 16224 --z-range 0 100 --aerodromes ../../../target/aces/scenarios/flanders/_aerodromes.ent --keep-off ../../../target/aces/scenarios/flanders/_guns.ent ../../../target/aces/scenarios/flanders/_nests.ent --village-spur 0 --ent ../../../target/aces/scenarios/flanders/_rails.ent`: do not edit it, but its
+// points file, and make it again. Corners stand no more than 100 units apart, and on a curve so that no chord lies
+// more than 0.35 unit from its arc. The game reads this whole, and not through the scenario overlay.
+//
+//   west         team 1    3.9 km    87 corners  worst grade 0.8% over 200 m, mean 0.2%, tightest curve 309, 0 road crossings
+//   east         team 2   21.7 km   600 corners  worst grade 2.7% over 200 m, mean 0.7%, tightest curve 309, 7 road crossings
+
+{
+	"classname" "path_corner"
+	"targetname" "west1"
+	"target" "west2"
+	"net" "rail"
+	"origin" "-7962.0 1512.4 14.9"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "west2"
+	"target" "west3"
+	"net" "rail"
+	"origin" "-7945.0 1470.8 15.5"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "west3"
+	"target" "west4"
+	"net" "rail"
+	"origin" "-7933.1 1443.2 15.7"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "west4"
+	"target" "west5"
+	"net" "rail"
+	"origin" "-7919.9 1416.4 15.8"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "west5"
+	"target" "west6"
+	"net" "rail"
+	"origin" "-7904.5 1390.6 15.7"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "west6"
+	"target" "west7"
+	"net" "rail"
+	"origin" "-7886.7 1366.5 15.7"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "west7"
+	"target" "west8"
+	"net" "rail"
+	"origin" "-7867.0 1343.9 15.6"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "west8"
+	"target" "west9"
+	"net" "rail"
+	"origin" "-7846.1 1322.4 15.5"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "west9"
+	"target" "west10"
+	"net" "rail"
+	"origin" "-7824.3 1301.8 15.2"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "west10"
+	"target" "west11"
+	"net" "rail"
+	"origin" "-7805.3 1285.6 15.1"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "west11"
+	"target" "west12"
+	"net" "rail"
+	"origin" "-7785.1 1270.8 15.0"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "west12"
+	"target" "west13"
+	"net" "rail"
+	"origin" "-7763.8 1257.8 15.0"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "west13"
+	"target" "west14"
+	"net" "rail"
+	"origin" "-7741.6 1246.5 15.1"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "west14"
+	"target" "west15"
+	"net" "rail"
+	"origin" "-7718.5 1236.8 15.2"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "west15"
+	"target" "west16"
+	"net" "rail"
+	"origin" "-7695.0 1228.5 15.2"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "west16"
+	"target" "west17"
+	"net" "rail"
+	"origin" "-7670.8 1222.1 15.3"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "west17"
+	"target" "west18"
+	"net" "rail"
+	"origin" "-7646.3 1217.5 15.3"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "west18"
+	"target" "west19"
+	"net" "rail"
+	"origin" "-7621.4 1215.0 15.4"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "west19"
+	"target" "west20"
+	"net" "rail"
+	"origin" "-7596.4 1214.3 15.4"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "west20"
+	"target" "west21"
+	"net" "rail"
+	"origin" "-7566.5 1215.9 15.2"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "west21"
+	"target" "west22"
+	"net" "rail"
+	"origin" "-7536.8 1220.2 15.0"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "west22"
+	"target" "west23"
+	"net" "rail"
+	"origin" "-7507.7 1227.2 14.9"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "west23"
+	"target" "west24"
+	"net" "rail"
+	"origin" "-7479.0 1236.0 15.0"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "west24"
+	"target" "west25"
+	"net" "rail"
+	"origin" "-7450.4 1245.0 15.1"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "west25"
+	"target" "west26"
+	"net" "rail"
+	"origin" "-7421.5 1252.7 15.2"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "west26"
+	"target" "west27"
+	"net" "rail"
+	"origin" "-7392.0 1258.0 15.2"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "west27"
+	"target" "west28"
+	"net" "rail"
+	"origin" "-7362.1 1260.8 15.1"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "west28"
+	"target" "west29"
+	"net" "rail"
+	"origin" "-7332.2 1262.0 15.0"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "west29"
+	"target" "west30"
+	"net" "rail"
+	"origin" "-7297.2 1262.3 14.8"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "west30"
+	"target" "west31"
+	"net" "rail"
+	"origin" "-7247.2 1262.1 14.7"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "west31"
+	"target" "west32"
+	"net" "rail"
+	"origin" "-7217.2 1261.1 14.8"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "west32"
+	"target" "west33"
+	"net" "rail"
+	"origin" "-7187.4 1258.7 15.0"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "west33"
+	"target" "west34"
+	"net" "rail"
+	"origin" "-7157.8 1253.8 15.2"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "west34"
+	"target" "west35"
+	"net" "rail"
+	"origin" "-7128.8 1246.4 15.4"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "west35"
+	"target" "west36"
+	"net" "rail"
+	"origin" "-7100.3 1236.9 15.7"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "west36"
+	"target" "west37"
+	"net" "rail"
+	"origin" "-7067.6 1224.5 16.0"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "west37"
+	"target" "west38"
+	"net" "rail"
+	"origin" "-7025.8 1207.9 16.4"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "west38"
+	"target" "west39"
+	"net" "rail"
+	"origin" "-6988.8 1192.7 16.6"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "west39"
+	"target" "west40"
+	"net" "rail"
+	"origin" "-6961.4 1180.5 16.8"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "west40"
+	"target" "west41"
+	"net" "rail"
+	"origin" "-6934.7 1166.8 16.9"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "west41"
+	"target" "west42"
+	"net" "rail"
+	"origin" "-6909.4 1150.8 16.9"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "west42"
+	"target" "west43"
+	"net" "rail"
+	"origin" "-6885.7 1132.5 17.0"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "west43"
+	"target" "west44"
+	"net" "rail"
+	"origin" "-6863.3 1112.6 17.1"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "west44"
+	"target" "west45"
+	"net" "rail"
+	"origin" "-6841.7 1091.8 17.3"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "west45"
+	"target" "west46"
+	"net" "rail"
+	"origin" "-6809.8 1060.1 17.5"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "west46"
+	"target" "west47"
+	"net" "rail"
+	"origin" "-6742.6 993.0 17.9"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "west47"
+	"target" "west48"
+	"net" "rail"
+	"origin" "-6671.9 922.3 18.2"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "west48"
+	"target" "west49"
+	"net" "rail"
+	"origin" "-6601.3 851.6 18.7"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "west49"
+	"target" "west50"
+	"net" "rail"
+	"origin" "-6530.6 780.9 18.5"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "west50"
+	"target" "west51"
+	"net" "rail"
+	"origin" "-6459.9 710.3 18.4"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "west51"
+	"target" "west52"
+	"net" "rail"
+	"origin" "-6389.2 639.6 18.7"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "west52"
+	"target" "west53"
+	"net" "rail"
+	"origin" "-6350.6 600.5 18.7"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "west53"
+	"target" "west54"
+	"net" "rail"
+	"origin" "-6330.0 578.7 18.7"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "west54"
+	"target" "west55"
+	"net" "rail"
+	"origin" "-6313.6 559.8 18.7"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "west55"
+	"target" "west56"
+	"net" "rail"
+	"origin" "-6298.5 539.9 18.8"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "west56"
+	"target" "west57"
+	"net" "rail"
+	"origin" "-6285.1 518.9 18.8"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "west57"
+	"target" "west58"
+	"net" "rail"
+	"origin" "-6273.4 496.8 18.9"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "west58"
+	"target" "west59"
+	"net" "rail"
+	"origin" "-6263.4 473.9 18.9"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "west59"
+	"target" "west60"
+	"net" "rail"
+	"origin" "-6253.3 445.7 18.8"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "west60"
+	"target" "west61"
+	"net" "rail"
+	"origin" "-6245.7 416.7 18.7"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "west61"
+	"target" "west62"
+	"net" "rail"
+	"origin" "-6240.7 387.1 18.7"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "west62"
+	"target" "west63"
+	"net" "rail"
+	"origin" "-6237.7 357.3 18.8"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "west63"
+	"target" "west64"
+	"net" "rail"
+	"origin" "-6235.2 327.4 18.9"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "west64"
+	"target" "west65"
+	"net" "rail"
+	"origin" "-6231.3 297.7 19.0"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "west65"
+	"target" "west66"
+	"net" "rail"
+	"origin" "-6225.0 268.4 19.2"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "west66"
+	"target" "west67"
+	"net" "rail"
+	"origin" "-6216.0 239.8 19.3"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "west67"
+	"target" "west68"
+	"net" "rail"
+	"origin" "-6206.9 216.5 19.4"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "west68"
+	"target" "west69"
+	"net" "rail"
+	"origin" "-6196.2 194.0 19.4"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "west69"
+	"target" "west70"
+	"net" "rail"
+	"origin" "-6183.8 172.3 19.5"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "west70"
+	"target" "west71"
+	"net" "rail"
+	"origin" "-6169.6 151.7 19.6"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "west71"
+	"target" "west72"
+	"net" "rail"
+	"origin" "-6154.0 132.2 19.6"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "west72"
+	"target" "west73"
+	"net" "rail"
+	"origin" "-6133.8 110.0 19.6"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "west73"
+	"target" "west74"
+	"net" "rail"
+	"origin" "-6109.4 84.9 19.6"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "west74"
+	"target" "west75"
+	"net" "rail"
+	"origin" "-6074.2 49.5 19.7"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "west75"
+	"target" "west76"
+	"net" "rail"
+	"origin" "-6003.5 -21.1 20.1"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "west76"
+	"target" "west77"
+	"net" "rail"
+	"origin" "-5932.8 -91.8 20.3"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "west77"
+	"target" "west78"
+	"net" "rail"
+	"origin" "-5862.1 -162.5 20.6"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "west78"
+	"target" "west79"
+	"net" "rail"
+	"origin" "-5791.5 -233.2 20.6"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "west79"
+	"target" "west80"
+	"net" "rail"
+	"origin" "-5720.8 -303.8 21.0"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "west80"
+	"target" "west81"
+	"net" "rail"
+	"origin" "-5650.1 -374.5 20.3"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "west81"
+	"target" "west82"
+	"net" "rail"
+	"origin" "-5579.4 -445.2 19.6"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "west82"
+	"target" "west83"
+	"net" "rail"
+	"origin" "-5508.8 -515.9 19.2"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "west83"
+	"target" "west84"
+	"net" "rail"
+	"origin" "-5438.1 -586.5 19.1"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "west84"
+	"target" "west85"
+	"net" "rail"
+	"origin" "-5367.4 -657.2 19.2"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "west85"
+	"target" "west86"
+	"net" "rail"
+	"origin" "-5296.7 -727.9 19.6"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "west86"
+	"target" "west87"
+	"net" "rail"
+	"origin" "-5226.1 -798.6 19.6"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "west87"
+	"net" "rail"
+	"origin" "-5187.2 -837.4 19.4"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east1"
+	"target" "east2"
+	"net" "rail"
+	"origin" "4012.3 7962.0 31.6"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east2"
+	"target" "east3"
+	"net" "rail"
+	"origin" "4012.2 7867.0 32.1"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east3"
+	"target" "east4"
+	"net" "rail"
+	"origin" "4012.0 7802.0 31.8"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east4"
+	"target" "east5"
+	"net" "rail"
+	"origin" "4011.2 7772.0 31.2"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east5"
+	"target" "east6"
+	"net" "rail"
+	"origin" "4009.1 7742.1 30.5"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east6"
+	"target" "east7"
+	"net" "rail"
+	"origin" "4004.6 7712.4 30.0"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east7"
+	"target" "east8"
+	"net" "rail"
+	"origin" "3997.4 7683.3 29.6"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east8"
+	"target" "east9"
+	"net" "rail"
+	"origin" "3987.7 7654.9 29.2"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east9"
+	"target" "east10"
+	"net" "rail"
+	"origin" "3977.9 7631.9 28.8"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east10"
+	"target" "east11"
+	"net" "rail"
+	"origin" "3966.5 7609.7 28.5"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east11"
+	"target" "east12"
+	"net" "rail"
+	"origin" "3953.4 7588.4 28.2"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east12"
+	"target" "east13"
+	"net" "rail"
+	"origin" "3938.6 7568.3 27.9"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east13"
+	"target" "east14"
+	"net" "rail"
+	"origin" "3922.5 7549.2 27.6"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east14"
+	"target" "east15"
+	"net" "rail"
+	"origin" "3902.0 7527.3 27.1"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east15"
+	"target" "east16"
+	"net" "rail"
+	"origin" "3877.4 7502.3 26.4"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east16"
+	"target" "east17"
+	"net" "rail"
+	"origin" "3835.0 7459.8 25.3"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east17"
+	"target" "east18"
+	"net" "rail"
+	"origin" "3771.7 7395.9 24.8"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east18"
+	"target" "east19"
+	"net" "rail"
+	"origin" "3751.2 7373.9 24.8"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east19"
+	"target" "east20"
+	"net" "rail"
+	"origin" "3735.1 7354.9 24.9"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east20"
+	"target" "east21"
+	"net" "rail"
+	"origin" "3720.4 7334.7 25.0"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east21"
+	"target" "east22"
+	"net" "rail"
+	"origin" "3707.3 7313.3 25.2"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east22"
+	"target" "east23"
+	"net" "rail"
+	"origin" "3696.1 7291.0 25.4"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east23"
+	"target" "east24"
+	"net" "rail"
+	"origin" "3686.4 7268.0 25.7"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east24"
+	"target" "east25"
+	"net" "rail"
+	"origin" "3678.2 7244.3 26.1"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east25"
+	"target" "east26"
+	"net" "rail"
+	"origin" "3671.8 7220.2 26.6"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east26"
+	"target" "east27"
+	"net" "rail"
+	"origin" "3667.3 7195.6 27.1"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east27"
+	"target" "east28"
+	"net" "rail"
+	"origin" "3664.8 7170.7 27.6"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east28"
+	"target" "east29"
+	"net" "rail"
+	"origin" "3664.2 7145.7 28.1"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east29"
+	"target" "east30"
+	"net" "rail"
+	"origin" "3665.4 7120.8 28.5"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east30"
+	"target" "east31"
+	"net" "rail"
+	"origin" "3668.4 7096.0 28.9"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east31"
+	"target" "east32"
+	"net" "rail"
+	"origin" "3673.5 7071.5 29.2"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east32"
+	"target" "east33"
+	"net" "rail"
+	"origin" "3680.5 7047.5 29.6"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east33"
+	"target" "east34"
+	"net" "rail"
+	"origin" "3689.2 7024.1 29.9"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east34"
+	"target" "east35"
+	"net" "rail"
+	"origin" "3699.4 7001.2 30.2"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east35"
+	"target" "east36"
+	"net" "rail"
+	"origin" "3711.1 6979.2 30.6"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east36"
+	"target" "east37"
+	"net" "rail"
+	"origin" "3724.7 6958.2 31.0"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east37"
+	"target" "east38"
+	"net" "rail"
+	"origin" "3739.9 6938.4 31.5"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east38"
+	"target" "east39"
+	"net" "rail"
+	"origin" "3756.4 6919.6 31.9"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east39"
+	"target" "east40"
+	"net" "rail"
+	"origin" "3777.2 6898.0 32.6"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east40"
+	"target" "east41"
+	"net" "rail"
+	"origin" "3799.0 6877.3 33.4"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east41"
+	"target" "east42"
+	"net" "rail"
+	"origin" "3821.9 6858.0 34.2"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east42"
+	"target" "east43"
+	"net" "rail"
+	"origin" "3846.4 6840.7 34.8"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east43"
+	"target" "east44"
+	"net" "rail"
+	"origin" "3872.4 6825.7 35.2"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east44"
+	"target" "east45"
+	"net" "rail"
+	"origin" "3899.3 6812.3 35.4"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east45"
+	"target" "east46"
+	"net" "rail"
+	"origin" "3926.1 6798.9 35.7"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east46"
+	"target" "east47"
+	"net" "rail"
+	"origin" "3952.1 6784.0 36.0"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east47"
+	"target" "east48"
+	"net" "rail"
+	"origin" "3976.7 6766.8 36.2"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east48"
+	"target" "east49"
+	"net" "rail"
+	"origin" "3999.7 6747.6 36.3"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east49"
+	"target" "east50"
+	"net" "rail"
+	"origin" "4021.7 6727.1 36.4"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east50"
+	"target" "east51"
+	"net" "rail"
+	"origin" "4046.6 6702.6 36.8"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east51"
+	"target" "east52"
+	"net" "rail"
+	"origin" "4089.1 6660.2 37.8"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east52"
+	"target" "east53"
+	"net" "rail"
+	"origin" "4156.3 6593.0 38.2"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east53"
+	"target" "east54"
+	"net" "rail"
+	"origin" "4223.5 6525.9 38.3"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east54"
+	"target" "east55"
+	"net" "rail"
+	"origin" "4273.2 6476.6 39.0"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east55"
+	"target" "east56"
+	"net" "rail"
+	"origin" "4295.0 6455.9 39.6"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east56"
+	"target" "east57"
+	"net" "rail"
+	"origin" "4313.8 6439.5 40.1"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east57"
+	"target" "east58"
+	"net" "rail"
+	"origin" "4333.7 6424.3 40.6"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east58"
+	"target" "east59"
+	"net" "rail"
+	"origin" "4354.7 6410.8 40.9"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east59"
+	"target" "east60"
+	"net" "rail"
+	"origin" "4376.7 6399.0 41.2"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east60"
+	"target" "east61"
+	"net" "rail"
+	"origin" "4399.6 6388.9 41.4"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east61"
+	"target" "east62"
+	"net" "rail"
+	"origin" "4427.8 6378.7 41.6"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east62"
+	"target" "east63"
+	"net" "rail"
+	"origin" "4456.8 6370.9 41.7"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east63"
+	"target" "east64"
+	"net" "rail"
+	"origin" "4486.3 6365.8 41.8"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east64"
+	"target" "east65"
+	"net" "rail"
+	"origin" "4516.2 6362.8 42.0"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east65"
+	"target" "east66"
+	"net" "rail"
+	"origin" "4546.1 6360.3 42.4"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east66"
+	"target" "east67"
+	"net" "rail"
+	"origin" "4575.8 6356.5 42.7"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east67"
+	"target" "east68"
+	"net" "rail"
+	"origin" "4605.2 6350.2 43.1"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east68"
+	"target" "east69"
+	"net" "rail"
+	"origin" "4633.8 6341.4 43.3"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east69"
+	"target" "east70"
+	"net" "rail"
+	"origin" "4657.1 6332.3 43.5"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east70"
+	"target" "east71"
+	"net" "rail"
+	"origin" "4679.7 6321.7 43.8"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east71"
+	"target" "east72"
+	"net" "rail"
+	"origin" "4701.5 6309.4 44.2"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east72"
+	"target" "east73"
+	"net" "rail"
+	"origin" "4722.1 6295.3 44.7"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east73"
+	"target" "east74"
+	"net" "rail"
+	"origin" "4741.6 6279.7 45.1"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east74"
+	"target" "east75"
+	"net" "rail"
+	"origin" "4763.8 6259.4 45.7"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east75"
+	"target" "east76"
+	"net" "rail"
+	"origin" "4785.0 6238.2 46.2"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east76"
+	"target" "east77"
+	"net" "rail"
+	"origin" "4805.2 6216.0 46.8"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east77"
+	"target" "east78"
+	"net" "rail"
+	"origin" "4823.7 6192.5 47.3"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east78"
+	"target" "east79"
+	"net" "rail"
+	"origin" "4840.0 6167.3 47.9"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east79"
+	"target" "east80"
+	"net" "rail"
+	"origin" "4854.2 6140.9 48.4"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east80"
+	"target" "east81"
+	"net" "rail"
+	"origin" "4867.4 6113.9 48.9"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east81"
+	"target" "east82"
+	"net" "rail"
+	"origin" "4881.3 6087.3 49.3"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east82"
+	"target" "east83"
+	"net" "rail"
+	"origin" "4897.1 6061.8 49.6"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east83"
+	"target" "east84"
+	"net" "rail"
+	"origin" "4915.2 6037.9 49.8"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east84"
+	"target" "east85"
+	"net" "rail"
+	"origin" "4935.0 6015.4 50.0"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east85"
+	"target" "east86"
+	"net" "rail"
+	"origin" "4955.5 5993.5 50.0"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east86"
+	"target" "east87"
+	"net" "rail"
+	"origin" "4975.7 5971.3 50.1"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east87"
+	"target" "east88"
+	"net" "rail"
+	"origin" "4994.6 5948.0 50.2"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east88"
+	"target" "east89"
+	"net" "rail"
+	"origin" "5011.5 5923.2 50.2"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east89"
+	"target" "east90"
+	"net" "rail"
+	"origin" "5025.9 5896.9 50.2"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east90"
+	"target" "east91"
+	"net" "rail"
+	"origin" "5038.5 5869.7 50.2"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east91"
+	"target" "east92"
+	"net" "rail"
+	"origin" "5052.0 5837.4 50.3"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east92"
+	"target" "east93"
+	"net" "rail"
+	"origin" "5070.6 5791.0 50.1"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east93"
+	"target" "east94"
+	"net" "rail"
+	"origin" "5105.9 5702.8 49.0"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east94"
+	"target" "east95"
+	"net" "rail"
+	"origin" "5128.5 5647.2 48.6"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east95"
+	"target" "east96"
+	"net" "rail"
+	"origin" "5140.3 5619.6 48.5"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east96"
+	"target" "east97"
+	"net" "rail"
+	"origin" "5153.4 5592.6 48.4"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east97"
+	"target" "east98"
+	"net" "rail"
+	"origin" "5168.7 5566.8 48.3"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east98"
+	"target" "east99"
+	"net" "rail"
+	"origin" "5186.4 5542.6 48.2"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east99"
+	"target" "east100"
+	"net" "rail"
+	"origin" "5206.0 5519.9 48.1"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east100"
+	"target" "east101"
+	"net" "rail"
+	"origin" "5226.6 5498.1 48.1"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east101"
+	"target" "east102"
+	"net" "rail"
+	"origin" "5254.7 5469.6 48.1"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east102"
+	"target" "east103"
+	"net" "rail"
+	"origin" "5304.2 5420.1 48.6"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east103"
+	"target" "east104"
+	"net" "rail"
+	"origin" "5371.4 5352.9 50.1"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east104"
+	"target" "east105"
+	"net" "rail"
+	"origin" "5438.6 5285.8 49.7"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east105"
+	"target" "east106"
+	"net" "rail"
+	"origin" "5505.8 5218.6 49.3"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east106"
+	"target" "east107"
+	"net" "rail"
+	"origin" "5573.0 5151.4 49.8"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east107"
+	"target" "east108"
+	"net" "rail"
+	"origin" "5601.5 5123.4 50.1"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east108"
+	"target" "east109"
+	"net" "rail"
+	"origin" "5623.4 5102.8 50.2"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east109"
+	"target" "east110"
+	"net" "rail"
+	"origin" "5646.3 5083.5 50.2"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east110"
+	"target" "east111"
+	"net" "rail"
+	"origin" "5670.8 5066.2 50.2"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east111"
+	"target" "east112"
+	"net" "rail"
+	"origin" "5696.7 5051.2 50.2"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east112"
+	"target" "east113"
+	"net" "rail"
+	"origin" "5723.6 5037.7 50.4"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east113"
+	"target" "east114"
+	"net" "rail"
+	"origin" "5750.4 5024.4 50.6"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east114"
+	"target" "east115"
+	"net" "rail"
+	"origin" "5776.5 5009.5 50.8"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east115"
+	"target" "east116"
+	"net" "rail"
+	"origin" "5801.1 4992.4 51.0"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east116"
+	"target" "east117"
+	"net" "rail"
+	"origin" "5824.1 4973.1 51.1"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east117"
+	"target" "east118"
+	"net" "rail"
+	"origin" "5845.9 4952.5 51.1"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east118"
+	"target" "east119"
+	"net" "rail"
+	"origin" "5866.8 4931.0 51.0"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east119"
+	"target" "east120"
+	"net" "rail"
+	"origin" "5883.4 4912.3 50.9"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east120"
+	"target" "east121"
+	"net" "rail"
+	"origin" "5898.7 4892.5 50.8"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east121"
+	"target" "east122"
+	"net" "rail"
+	"origin" "5912.4 4871.6 50.7"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east122"
+	"target" "east123"
+	"net" "rail"
+	"origin" "5924.3 4849.6 50.5"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east123"
+	"target" "east124"
+	"net" "rail"
+	"origin" "5934.5 4826.8 50.4"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east124"
+	"target" "east125"
+	"net" "rail"
+	"origin" "5944.9 4798.7 50.1"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east125"
+	"target" "east126"
+	"net" "rail"
+	"origin" "5952.8 4769.8 49.9"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east126"
+	"target" "east127"
+	"net" "rail"
+	"origin" "5958.0 4740.2 49.6"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east127"
+	"target" "east128"
+	"net" "rail"
+	"origin" "5960.7 4710.3 49.2"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east128"
+	"target" "east129"
+	"net" "rail"
+	"origin" "5961.7 4680.4 48.7"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east129"
+	"target" "east130"
+	"net" "rail"
+	"origin" "5962.1 4645.4 48.0"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east130"
+	"target" "east131"
+	"net" "rail"
+	"origin" "5962.1 4585.4 47.0"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east131"
+	"target" "east132"
+	"net" "rail"
+	"origin" "5962.0 4490.3 46.3"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east132"
+	"target" "east133"
+	"net" "rail"
+	"origin" "5961.4 4455.3 45.7"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east133"
+	"target" "east134"
+	"net" "rail"
+	"origin" "5959.7 4425.4 45.1"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east134"
+	"target" "east135"
+	"net" "rail"
+	"origin" "5956.0 4395.6 44.5"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east135"
+	"target" "east136"
+	"net" "rail"
+	"origin" "5949.7 4366.3 44.0"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east136"
+	"target" "east137"
+	"net" "rail"
+	"origin" "5941.2 4337.5 43.6"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east137"
+	"target" "east138"
+	"net" "rail"
+	"origin" "5932.1 4308.9 43.5"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east138"
+	"target" "east139"
+	"net" "rail"
+	"origin" "5923.8 4280.1 43.5"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east139"
+	"target" "east140"
+	"net" "rail"
+	"origin" "5917.8 4250.7 43.6"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east140"
+	"target" "east141"
+	"net" "rail"
+	"origin" "5914.3 4220.9 43.5"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east141"
+	"target" "east142"
+	"net" "rail"
+	"origin" "5912.8 4191.0 43.5"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east142"
+	"target" "east143"
+	"net" "rail"
+	"origin" "5912.2 4156.0 43.3"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east143"
+	"target" "east144"
+	"net" "rail"
+	"origin" "5911.9 4106.0 43.1"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east144"
+	"target" "east145"
+	"net" "rail"
+	"origin" "5911.2 4076.0 43.1"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east145"
+	"target" "east146"
+	"net" "rail"
+	"origin" "5909.3 4046.0 43.1"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east146"
+	"target" "east147"
+	"net" "rail"
+	"origin" "5905.2 4016.3 43.1"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east147"
+	"target" "east148"
+	"net" "rail"
+	"origin" "5898.6 3987.1 43.1"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east148"
+	"target" "east149"
+	"net" "rail"
+	"origin" "5889.9 3958.4 43.2"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east149"
+	"target" "east150"
+	"net" "rail"
+	"origin" "5880.8 3929.8 43.2"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east150"
+	"target" "east151"
+	"net" "rail"
+	"origin" "5872.8 3900.9 43.3"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east151"
+	"target" "east152"
+	"net" "rail"
+	"origin" "5867.0 3871.4 43.5"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east152"
+	"target" "east153"
+	"net" "rail"
+	"origin" "5863.6 3841.6 43.8"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east153"
+	"target" "east154"
+	"net" "rail"
+	"origin" "5861.1 3811.7 44.2"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east154"
+	"target" "east155"
+	"net" "rail"
+	"origin" "5857.8 3781.9 44.7"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east155"
+	"target" "east156"
+	"net" "rail"
+	"origin" "5852.3 3752.4 45.2"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east156"
+	"target" "east157"
+	"net" "rail"
+	"origin" "5844.1 3723.6 45.5"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east157"
+	"target" "east158"
+	"net" "rail"
+	"origin" "5833.6 3695.5 45.8"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east158"
+	"target" "east159"
+	"net" "rail"
+	"origin" "5823.2 3672.7 46.0"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east159"
+	"target" "east160"
+	"net" "rail"
+	"origin" "5811.2 3650.9 46.1"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east160"
+	"target" "east161"
+	"net" "rail"
+	"origin" "5797.3 3630.0 46.2"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east161"
+	"target" "east162"
+	"net" "rail"
+	"origin" "5781.9 3610.4 46.3"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east162"
+	"target" "east163"
+	"net" "rail"
+	"origin" "5761.9 3588.0 46.4"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east163"
+	"target" "east164"
+	"net" "rail"
+	"origin" "5741.1 3566.4 46.8"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east164"
+	"target" "east165"
+	"net" "rail"
+	"origin" "5709.3 3534.5 47.4"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east165"
+	"target" "east166"
+	"net" "rail"
+	"origin" "5642.2 3467.3 49.3"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east166"
+	"target" "east167"
+	"net" "rail"
+	"origin" "5575.0 3400.1 50.7"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east167"
+	"target" "east168"
+	"net" "rail"
+	"origin" "5507.8 3332.9 51.5"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east168"
+	"target" "east169"
+	"net" "rail"
+	"origin" "5440.6 3265.8 52.4"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east169"
+	"target" "east170"
+	"net" "rail"
+	"origin" "5373.4 3198.6 52.9"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east170"
+	"target" "east171"
+	"net" "rail"
+	"origin" "5306.3 3131.4 52.3"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east171"
+	"target" "east172"
+	"net" "rail"
+	"origin" "5239.1 3064.2 51.5"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east172"
+	"target" "east173"
+	"net" "rail"
+	"origin" "5171.9 2997.0 53.2"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east173"
+	"target" "east174"
+	"net" "rail"
+	"origin" "5104.7 2929.8 55.4"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east174"
+	"target" "east175"
+	"net" "rail"
+	"origin" "5037.5 2862.7 54.7"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east175"
+	"target" "east176"
+	"net" "rail"
+	"origin" "4970.3 2795.5 52.6"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east176"
+	"target" "east177"
+	"net" "rail"
+	"origin" "4903.2 2728.3 52.7"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east177"
+	"target" "east178"
+	"net" "rail"
+	"origin" "4836.0 2661.1 53.5"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east178"
+	"target" "east179"
+	"net" "rail"
+	"origin" "4768.9 2593.9 52.4"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east179"
+	"target" "east180"
+	"net" "rail"
+	"origin" "4744.4 2568.9 52.0"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east180"
+	"target" "east181"
+	"net" "rail"
+	"origin" "4724.0 2546.8 51.9"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east181"
+	"target" "east182"
+	"net" "rail"
+	"origin" "4708.1 2527.6 51.9"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east182"
+	"target" "east183"
+	"net" "rail"
+	"origin" "4693.5 2507.3 51.9"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east183"
+	"target" "east184"
+	"net" "rail"
+	"origin" "4680.8 2485.8 51.9"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east184"
+	"target" "east185"
+	"net" "rail"
+	"origin" "4669.7 2463.4 51.8"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east185"
+	"target" "east186"
+	"net" "rail"
+	"origin" "4660.2 2440.2 51.8"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east186"
+	"target" "east187"
+	"net" "rail"
+	"origin" "4650.8 2411.7 51.9"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east187"
+	"target" "east188"
+	"net" "rail"
+	"origin" "4644.0 2382.5 51.9"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east188"
+	"target" "east189"
+	"net" "rail"
+	"origin" "4639.7 2352.8 51.8"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east189"
+	"target" "east190"
+	"net" "rail"
+	"origin" "4637.1 2323.0 51.5"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east190"
+	"target" "east191"
+	"net" "rail"
+	"origin" "4634.3 2293.1 51.3"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east191"
+	"target" "east192"
+	"net" "rail"
+	"origin" "4629.7 2263.4 51.3"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east192"
+	"target" "east193"
+	"net" "rail"
+	"origin" "4622.7 2234.3 51.2"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east193"
+	"target" "east194"
+	"net" "rail"
+	"origin" "4613.5 2205.7 50.9"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east194"
+	"target" "east195"
+	"net" "rail"
+	"origin" "4603.0 2177.6 50.5"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east195"
+	"target" "east196"
+	"net" "rail"
+	"origin" "4588.4 2140.4 50.2"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east196"
+	"target" "east197"
+	"net" "rail"
+	"origin" "4570.1 2093.8 50.1"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east197"
+	"target" "east198"
+	"net" "rail"
+	"origin" "4559.8 2065.7 50.2"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east198"
+	"target" "east199"
+	"net" "rail"
+	"origin" "4550.8 2037.1 50.2"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east199"
+	"target" "east200"
+	"net" "rail"
+	"origin" "4544.1 2007.8 50.2"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east200"
+	"target" "east201"
+	"net" "rail"
+	"origin" "4540.0 1978.1 49.9"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east201"
+	"target" "east202"
+	"net" "rail"
+	"origin" "4538.1 1948.2 49.5"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east202"
+	"target" "east203"
+	"net" "rail"
+	"origin" "4537.4 1918.2 49.0"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east203"
+	"target" "east204"
+	"net" "rail"
+	"origin" "4537.2 1878.2 48.4"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east204"
+	"target" "east205"
+	"net" "rail"
+	"origin" "4537.2 1798.2 48.3"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east205"
+	"target" "east206"
+	"net" "rail"
+	"origin" "4537.2 1703.2 49.2"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east206"
+	"target" "east207"
+	"net" "rail"
+	"origin" "4537.2 1608.2 49.7"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east207"
+	"target" "east208"
+	"net" "rail"
+	"origin" "4537.3 1513.1 50.2"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east208"
+	"target" "east209"
+	"net" "rail"
+	"origin" "4537.6 1468.1 49.6"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east209"
+	"target" "east210"
+	"net" "rail"
+	"origin" "4538.7 1438.2 49.1"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east210"
+	"target" "east211"
+	"net" "rail"
+	"origin" "4541.5 1408.3 49.2"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east211"
+	"target" "east212"
+	"net" "rail"
+	"origin" "4546.7 1378.8 49.8"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east212"
+	"target" "east213"
+	"net" "rail"
+	"origin" "4554.4 1349.8 50.7"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east213"
+	"target" "east214"
+	"net" "rail"
+	"origin" "4563.4 1321.1 51.4"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east214"
+	"target" "east215"
+	"net" "rail"
+	"origin" "4572.3 1292.5 51.9"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east215"
+	"target" "east216"
+	"net" "rail"
+	"origin" "4579.3 1263.3 52.3"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east216"
+	"target" "east217"
+	"net" "rail"
+	"origin" "4583.9 1233.7 53.0"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east217"
+	"target" "east218"
+	"net" "rail"
+	"origin" "4586.1 1203.8 53.6"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east218"
+	"target" "east219"
+	"net" "rail"
+	"origin" "4586.9 1173.8 53.8"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east219"
+	"target" "east220"
+	"net" "rail"
+	"origin" "4587.2 1133.8 53.3"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east220"
+	"target" "east221"
+	"net" "rail"
+	"origin" "4587.2 1063.8 51.9"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east221"
+	"target" "east222"
+	"net" "rail"
+	"origin" "4586.8 968.8 51.6"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east222"
+	"target" "east223"
+	"net" "rail"
+	"origin" "4585.7 938.8 51.7"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east223"
+	"target" "east224"
+	"net" "rail"
+	"origin" "4583.0 908.9 51.6"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east224"
+	"target" "east225"
+	"net" "rail"
+	"origin" "4577.9 879.4 51.3"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east225"
+	"target" "east226"
+	"net" "rail"
+	"origin" "4570.2 850.3 50.8"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east226"
+	"target" "east227"
+	"net" "rail"
+	"origin" "4561.2 821.7 50.3"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east227"
+	"target" "east228"
+	"net" "rail"
+	"origin" "4552.3 793.1 50.0"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east228"
+	"target" "east229"
+	"net" "rail"
+	"origin" "4545.2 763.9 50.0"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east229"
+	"target" "east230"
+	"net" "rail"
+	"origin" "4540.8 734.3 50.1"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east230"
+	"target" "east231"
+	"net" "rail"
+	"origin" "4539.2 704.3 50.6"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east231"
+	"target" "east232"
+	"net" "rail"
+	"origin" "4539.7 679.3 51.1"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east232"
+	"target" "east233"
+	"net" "rail"
+	"origin" "4542.1 654.5 51.8"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east233"
+	"target" "east234"
+	"net" "rail"
+	"origin" "4546.5 629.8 52.6"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east234"
+	"target" "east235"
+	"net" "rail"
+	"origin" "4552.8 605.7 53.4"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east235"
+	"target" "east236"
+	"net" "rail"
+	"origin" "4562.2 577.2 54.2"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east236"
+	"target" "east237"
+	"net" "rail"
+	"origin" "4572.8 549.1 54.7"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east237"
+	"target" "east238"
+	"net" "rail"
+	"origin" "4589.3 507.2 54.9"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east238"
+	"target" "east239"
+	"net" "rail"
+	"origin" "4605.7 465.3 55.0"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east239"
+	"target" "east240"
+	"net" "rail"
+	"origin" "4615.9 437.1 55.2"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east240"
+	"target" "east241"
+	"net" "rail"
+	"origin" "4623.4 413.2 55.4"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east241"
+	"target" "east242"
+	"net" "rail"
+	"origin" "4629.2 388.9 55.5"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east242"
+	"target" "east243"
+	"net" "rail"
+	"origin" "4633.1 364.2 55.6"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east243"
+	"target" "east244"
+	"net" "rail"
+	"origin" "4635.0 339.3 55.7"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east244"
+	"target" "east245"
+	"net" "rail"
+	"origin" "4635.1 314.3 55.7"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east245"
+	"target" "east246"
+	"net" "rail"
+	"origin" "4633.5 289.4 55.7"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east246"
+	"target" "east247"
+	"net" "rail"
+	"origin" "4629.8 264.7 55.6"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east247"
+	"target" "east248"
+	"net" "rail"
+	"origin" "4624.2 240.3 55.6"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east248"
+	"target" "east249"
+	"net" "rail"
+	"origin" "4616.7 216.5 55.6"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east249"
+	"target" "east250"
+	"net" "rail"
+	"origin" "4607.7 193.2 55.6"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east250"
+	"target" "east251"
+	"net" "rail"
+	"origin" "4597.1 170.5 55.6"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east251"
+	"target" "east252"
+	"net" "rail"
+	"origin" "4584.8 148.7 55.7"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east252"
+	"target" "east253"
+	"net" "rail"
+	"origin" "4570.8 128.1 55.7"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east253"
+	"target" "east254"
+	"net" "rail"
+	"origin" "4555.2 108.5 55.8"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east254"
+	"target" "east255"
+	"net" "rail"
+	"origin" "4535.2 86.2 55.8"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east255"
+	"target" "east256"
+	"net" "rail"
+	"origin" "4511.3 60.6 55.7"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east256"
+	"target" "east257"
+	"net" "rail"
+	"origin" "4491.4 38.1 55.9"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east257"
+	"target" "east258"
+	"net" "rail"
+	"origin" "4473.2 14.3 56.2"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east258"
+	"target" "east259"
+	"net" "rail"
+	"origin" "4457.3 -11.1 56.6"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east259"
+	"target" "east260"
+	"net" "rail"
+	"origin" "4443.7 -37.8 56.9"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east260"
+	"target" "east261"
+	"net" "rail"
+	"origin" "4431.5 -65.3 57.2"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east261"
+	"target" "east262"
+	"net" "rail"
+	"origin" "4418.2 -97.7 57.4"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east262"
+	"target" "east263"
+	"net" "rail"
+	"origin" "4397.7 -148.7 57.5"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east263"
+	"target" "east264"
+	"net" "rail"
+	"origin" "4362.5 -236.9 57.7"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east264"
+	"target" "east265"
+	"net" "rail"
+	"origin" "4327.2 -325.1 57.7"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east265"
+	"target" "east266"
+	"net" "rail"
+	"origin" "4291.9 -413.4 57.4"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east266"
+	"target" "east267"
+	"net" "rail"
+	"origin" "4256.6 -501.6 57.4"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east267"
+	"target" "east268"
+	"net" "rail"
+	"origin" "4221.3 -589.8 57.3"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east268"
+	"target" "east269"
+	"net" "rail"
+	"origin" "4186.0 -678.0 56.9"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east269"
+	"target" "east270"
+	"net" "rail"
+	"origin" "4150.7 -766.2 56.5"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east270"
+	"target" "east271"
+	"net" "rail"
+	"origin" "4115.4 -854.4 56.0"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east271"
+	"target" "east272"
+	"net" "rail"
+	"origin" "4094.7 -905.4 55.8"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east272"
+	"target" "east273"
+	"net" "rail"
+	"origin" "4082.8 -932.9 55.6"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east273"
+	"target" "east274"
+	"net" "rail"
+	"origin" "4069.4 -959.8 55.3"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east274"
+	"target" "east275"
+	"net" "rail"
+	"origin" "4053.9 -985.4 54.9"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east275"
+	"target" "east276"
+	"net" "rail"
+	"origin" "4036.0 -1009.5 54.5"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east276"
+	"target" "east277"
+	"net" "rail"
+	"origin" "4016.2 -1032.0 54.1"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east277"
+	"target" "east278"
+	"net" "rail"
+	"origin" "3995.3 -1053.5 53.8"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east278"
+	"target" "east279"
+	"net" "rail"
+	"origin" "3973.4 -1074.1 53.7"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east279"
+	"target" "east280"
+	"net" "rail"
+	"origin" "3954.3 -1090.2 53.7"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east280"
+	"target" "east281"
+	"net" "rail"
+	"origin" "3934.1 -1104.9 53.8"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east281"
+	"target" "east282"
+	"net" "rail"
+	"origin" "3912.7 -1117.8 54.0"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east282"
+	"target" "east283"
+	"net" "rail"
+	"origin" "3890.4 -1129.0 54.1"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east283"
+	"target" "east284"
+	"net" "rail"
+	"origin" "3867.3 -1138.6 54.0"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east284"
+	"target" "east285"
+	"net" "rail"
+	"origin" "3838.9 -1148.2 53.6"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east285"
+	"target" "east286"
+	"net" "rail"
+	"origin" "3809.7 -1155.2 53.1"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east286"
+	"target" "east287"
+	"net" "rail"
+	"origin" "3780.0 -1159.7 52.5"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east287"
+	"target" "east288"
+	"net" "rail"
+	"origin" "3750.2 -1162.4 52.2"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east288"
+	"target" "east289"
+	"net" "rail"
+	"origin" "3720.3 -1165.1 52.0"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east289"
+	"target" "east290"
+	"net" "rail"
+	"origin" "3690.6 -1169.4 51.7"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east290"
+	"target" "east291"
+	"net" "rail"
+	"origin" "3661.4 -1176.2 51.3"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east291"
+	"target" "east292"
+	"net" "rail"
+	"origin" "3632.7 -1184.9 50.9"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east292"
+	"target" "east293"
+	"net" "rail"
+	"origin" "3604.1 -1194.0 50.8"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east293"
+	"target" "east294"
+	"net" "rail"
+	"origin" "3575.2 -1202.0 51.0"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east294"
+	"target" "east295"
+	"net" "rail"
+	"origin" "3545.7 -1207.6 51.5"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east295"
+	"target" "east296"
+	"net" "rail"
+	"origin" "3515.9 -1210.6 51.7"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east296"
+	"target" "east297"
+	"net" "rail"
+	"origin" "3485.9 -1211.9 51.7"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east297"
+	"target" "east298"
+	"net" "rail"
+	"origin" "3450.9 -1212.4 51.6"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east298"
+	"target" "east299"
+	"net" "rail"
+	"origin" "3400.9 -1212.7 51.4"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east299"
+	"target" "east300"
+	"net" "rail"
+	"origin" "3370.9 -1213.6 51.3"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east300"
+	"target" "east301"
+	"net" "rail"
+	"origin" "3341.0 -1215.8 51.4"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east301"
+	"target" "east302"
+	"net" "rail"
+	"origin" "3311.3 -1220.3 51.6"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east302"
+	"target" "east303"
+	"net" "rail"
+	"origin" "3282.2 -1227.5 51.8"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east303"
+	"target" "east304"
+	"net" "rail"
+	"origin" "3253.7 -1236.9 52.1"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east304"
+	"target" "east305"
+	"net" "rail"
+	"origin" "3225.6 -1247.4 52.4"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east305"
+	"target" "east306"
+	"net" "rail"
+	"origin" "3188.4 -1262.0 52.8"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east306"
+	"target" "east307"
+	"net" "rail"
+	"origin" "3118.7 -1289.9 53.5"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east307"
+	"target" "east308"
+	"net" "rail"
+	"origin" "3030.6 -1325.3 54.5"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east308"
+	"target" "east309"
+	"net" "rail"
+	"origin" "3002.9 -1337.0 54.8"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east309"
+	"target" "east310"
+	"net" "rail"
+	"origin" "2975.7 -1349.6 55.0"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east310"
+	"target" "east311"
+	"net" "rail"
+	"origin" "2949.5 -1364.2 55.0"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east311"
+	"target" "east312"
+	"net" "rail"
+	"origin" "2924.8 -1381.2 55.0"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east312"
+	"target" "east313"
+	"net" "rail"
+	"origin" "2901.7 -1400.3 55.1"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east313"
+	"target" "east314"
+	"net" "rail"
+	"origin" "2879.8 -1420.8 55.3"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east314"
+	"target" "east315"
+	"net" "rail"
+	"origin" "2858.9 -1442.3 55.5"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east315"
+	"target" "east316"
+	"net" "rail"
+	"origin" "2839.0 -1464.8 55.7"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east316"
+	"target" "east317"
+	"net" "rail"
+	"origin" "2821.1 -1488.8 55.9"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east317"
+	"target" "east318"
+	"net" "rail"
+	"origin" "2805.5 -1514.4 56.1"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east318"
+	"target" "east319"
+	"net" "rail"
+	"origin" "2792.1 -1541.3 56.4"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east319"
+	"target" "east320"
+	"net" "rail"
+	"origin" "2780.1 -1568.8 56.7"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east320"
+	"target" "east321"
+	"net" "rail"
+	"origin" "2765.0 -1605.8 57.1"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east321"
+	"target" "east322"
+	"net" "rail"
+	"origin" "2740.8 -1666.2 57.5"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east322"
+	"target" "east323"
+	"net" "rail"
+	"origin" "2705.5 -1754.4 58.2"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east323"
+	"target" "east324"
+	"net" "rail"
+	"origin" "2670.2 -1842.6 58.8"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east324"
+	"target" "east325"
+	"net" "rail"
+	"origin" "2635.0 -1930.8 58.8"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east325"
+	"target" "east326"
+	"net" "rail"
+	"origin" "2599.8 -2019.1 58.0"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east326"
+	"target" "east327"
+	"net" "rail"
+	"origin" "2587.5 -2051.8 57.6"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east327"
+	"target" "east328"
+	"net" "rail"
+	"origin" "2578.0 -2080.3 57.4"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east328"
+	"target" "east329"
+	"net" "rail"
+	"origin" "2571.7 -2104.5 57.3"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east329"
+	"target" "east330"
+	"net" "rail"
+	"origin" "2567.3 -2129.1 57.2"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east330"
+	"target" "east331"
+	"net" "rail"
+	"origin" "2564.8 -2154.0 57.0"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east331"
+	"target" "east332"
+	"net" "rail"
+	"origin" "2564.3 -2179.0 56.9"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east332"
+	"target" "east333"
+	"net" "rail"
+	"origin" "2565.4 -2203.9 56.8"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east333"
+	"target" "east334"
+	"net" "rail"
+	"origin" "2568.6 -2228.7 56.8"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east334"
+	"target" "east335"
+	"net" "rail"
+	"origin" "2573.7 -2253.2 57.0"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east335"
+	"target" "east336"
+	"net" "rail"
+	"origin" "2580.7 -2277.2 57.2"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east336"
+	"target" "east337"
+	"net" "rail"
+	"origin" "2589.4 -2300.6 57.3"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east337"
+	"target" "east338"
+	"net" "rail"
+	"origin" "2599.6 -2323.5 57.4"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east338"
+	"target" "east339"
+	"net" "rail"
+	"origin" "2611.4 -2345.5 57.4"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east339"
+	"target" "east340"
+	"net" "rail"
+	"origin" "2624.9 -2366.5 57.3"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east340"
+	"target" "east341"
+	"net" "rail"
+	"origin" "2640.2 -2386.3 57.3"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east341"
+	"target" "east342"
+	"net" "rail"
+	"origin" "2656.6 -2405.1 57.2"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east342"
+	"target" "east343"
+	"net" "rail"
+	"origin" "2677.3 -2426.9 57.1"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east343"
+	"target" "east344"
+	"net" "rail"
+	"origin" "2705.4 -2455.4 56.9"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east344"
+	"target" "east345"
+	"net" "rail"
+	"origin" "2754.9 -2504.9 56.8"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east345"
+	"target" "east346"
+	"net" "rail"
+	"origin" "2822.0 -2572.1 56.8"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east346"
+	"target" "east347"
+	"net" "rail"
+	"origin" "2889.2 -2639.2 56.9"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east347"
+	"target" "east348"
+	"net" "rail"
+	"origin" "2924.8 -2674.4 56.9"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east348"
+	"target" "east349"
+	"net" "rail"
+	"origin" "2946.6 -2695.0 56.9"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east349"
+	"target" "east350"
+	"net" "rail"
+	"origin" "2965.6 -2711.3 57.0"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east350"
+	"target" "east351"
+	"net" "rail"
+	"origin" "2985.5 -2726.4 57.2"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east351"
+	"target" "east352"
+	"net" "rail"
+	"origin" "3006.6 -2739.7 57.3"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east352"
+	"target" "east353"
+	"net" "rail"
+	"origin" "3028.7 -2751.4 57.4"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east353"
+	"target" "east354"
+	"net" "rail"
+	"origin" "3051.7 -2761.3 57.3"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east354"
+	"target" "east355"
+	"net" "rail"
+	"origin" "3079.9 -2771.4 57.2"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east355"
+	"target" "east356"
+	"net" "rail"
+	"origin" "3108.9 -2778.9 56.9"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east356"
+	"target" "east357"
+	"net" "rail"
+	"origin" "3138.5 -2783.9 56.7"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east357"
+	"target" "east358"
+	"net" "rail"
+	"origin" "3168.4 -2786.8 56.6"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east358"
+	"target" "east359"
+	"net" "rail"
+	"origin" "3198.3 -2789.4 56.6"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east359"
+	"target" "east360"
+	"net" "rail"
+	"origin" "3228.0 -2793.3 56.8"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east360"
+	"target" "east361"
+	"net" "rail"
+	"origin" "3257.3 -2799.7 57.1"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east361"
+	"target" "east362"
+	"net" "rail"
+	"origin" "3285.9 -2808.7 57.3"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east362"
+	"target" "east363"
+	"net" "rail"
+	"origin" "3309.1 -2818.0 57.2"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east363"
+	"target" "east364"
+	"net" "rail"
+	"origin" "3331.7 -2828.7 57.0"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east364"
+	"target" "east365"
+	"net" "rail"
+	"origin" "3353.4 -2841.2 56.7"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east365"
+	"target" "east366"
+	"net" "rail"
+	"origin" "3373.9 -2855.4 56.4"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east366"
+	"target" "east367"
+	"net" "rail"
+	"origin" "3393.3 -2871.2 56.1"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east367"
+	"target" "east368"
+	"net" "rail"
+	"origin" "3415.4 -2891.5 56.0"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east368"
+	"target" "east369"
+	"net" "rail"
+	"origin" "3436.6 -2912.8 56.0"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east369"
+	"target" "east370"
+	"net" "rail"
+	"origin" "3453.4 -2931.2 56.1"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east370"
+	"target" "east371"
+	"net" "rail"
+	"origin" "3469.2 -2950.6 56.2"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east371"
+	"target" "east372"
+	"net" "rail"
+	"origin" "3483.4 -2971.2 56.4"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east372"
+	"target" "east373"
+	"net" "rail"
+	"origin" "3495.9 -2992.8 56.6"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east373"
+	"target" "east374"
+	"net" "rail"
+	"origin" "3506.6 -3015.4 56.8"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east374"
+	"target" "east375"
+	"net" "rail"
+	"origin" "3517.5 -3043.4 56.8"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east375"
+	"target" "east376"
+	"net" "rail"
+	"origin" "3526.1 -3072.1 56.6"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east376"
+	"target" "east377"
+	"net" "rail"
+	"origin" "3532.0 -3101.5 56.1"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east377"
+	"target" "east378"
+	"net" "rail"
+	"origin" "3535.3 -3131.3 55.6"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east378"
+	"target" "east379"
+	"net" "rail"
+	"origin" "3536.7 -3161.3 55.0"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east379"
+	"target" "east380"
+	"net" "rail"
+	"origin" "3537.2 -3196.3 54.3"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east380"
+	"target" "east381"
+	"net" "rail"
+	"origin" "3537.5 -3246.3 53.6"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east381"
+	"target" "east382"
+	"net" "rail"
+	"origin" "3538.3 -3276.3 53.5"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east382"
+	"target" "east383"
+	"net" "rail"
+	"origin" "3540.4 -3306.2 53.7"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east383"
+	"target" "east384"
+	"net" "rail"
+	"origin" "3544.8 -3335.9 53.9"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east384"
+	"target" "east385"
+	"net" "rail"
+	"origin" "3551.9 -3365.0 54.0"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east385"
+	"target" "east386"
+	"net" "rail"
+	"origin" "3561.5 -3393.4 54.1"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east386"
+	"target" "east387"
+	"net" "rail"
+	"origin" "3571.2 -3416.5 54.2"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east387"
+	"target" "east388"
+	"net" "rail"
+	"origin" "3582.5 -3438.7 54.2"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east388"
+	"target" "east389"
+	"net" "rail"
+	"origin" "3595.5 -3460.1 54.2"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east389"
+	"target" "east390"
+	"net" "rail"
+	"origin" "3610.3 -3480.3 54.3"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east390"
+	"target" "east391"
+	"net" "rail"
+	"origin" "3626.4 -3499.4 54.4"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east391"
+	"target" "east392"
+	"net" "rail"
+	"origin" "3646.8 -3521.3 54.6"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east392"
+	"target" "east393"
+	"net" "rail"
+	"origin" "3671.4 -3546.3 54.8"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east393"
+	"target" "east394"
+	"net" "rail"
+	"origin" "3713.7 -3588.8 54.8"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east394"
+	"target" "east395"
+	"net" "rail"
+	"origin" "3780.9 -3655.9 54.2"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east395"
+	"target" "east396"
+	"net" "rail"
+	"origin" "3848.1 -3723.1 53.0"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east396"
+	"target" "east397"
+	"net" "rail"
+	"origin" "3897.8 -3772.4 52.0"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east397"
+	"target" "east398"
+	"net" "rail"
+	"origin" "3919.6 -3793.1 51.6"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east398"
+	"target" "east399"
+	"net" "rail"
+	"origin" "3938.4 -3809.5 51.2"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east399"
+	"target" "east400"
+	"net" "rail"
+	"origin" "3958.2 -3824.7 50.8"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east400"
+	"target" "east401"
+	"net" "rail"
+	"origin" "3979.2 -3838.3 50.5"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east401"
+	"target" "east402"
+	"net" "rail"
+	"origin" "4001.3 -3850.1 50.1"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east402"
+	"target" "east403"
+	"net" "rail"
+	"origin" "4024.1 -3860.3 49.8"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east403"
+	"target" "east404"
+	"net" "rail"
+	"origin" "4052.3 -3870.5 49.4"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east404"
+	"target" "east405"
+	"net" "rail"
+	"origin" "4081.3 -3878.3 49.1"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east405"
+	"target" "east406"
+	"net" "rail"
+	"origin" "4110.8 -3883.4 48.8"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east406"
+	"target" "east407"
+	"net" "rail"
+	"origin" "4140.6 -3886.5 48.3"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east407"
+	"target" "east408"
+	"net" "rail"
+	"origin" "4170.5 -3889.0 47.8"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east408"
+	"target" "east409"
+	"net" "rail"
+	"origin" "4200.3 -3892.8 47.4"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east409"
+	"target" "east410"
+	"net" "rail"
+	"origin" "4229.6 -3899.0 47.1"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east410"
+	"target" "east411"
+	"net" "rail"
+	"origin" "4258.3 -3907.8 46.8"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east411"
+	"target" "east412"
+	"net" "rail"
+	"origin" "4281.6 -3916.8 46.3"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east412"
+	"target" "east413"
+	"net" "rail"
+	"origin" "4304.3 -3927.4 45.8"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east413"
+	"target" "east414"
+	"net" "rail"
+	"origin" "4326.0 -3939.7 45.4"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east414"
+	"target" "east415"
+	"net" "rail"
+	"origin" "4346.7 -3953.7 45.2"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east415"
+	"target" "east416"
+	"net" "rail"
+	"origin" "4366.2 -3969.4 45.1"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east416"
+	"target" "east417"
+	"net" "rail"
+	"origin" "4388.4 -3989.5 45.1"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east417"
+	"target" "east418"
+	"net" "rail"
+	"origin" "4409.6 -4010.7 45.0"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east418"
+	"target" "east419"
+	"net" "rail"
+	"origin" "4429.8 -4032.9 44.7"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east419"
+	"target" "east420"
+	"net" "rail"
+	"origin" "4445.5 -4052.4 44.3"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east420"
+	"target" "east421"
+	"net" "rail"
+	"origin" "4459.6 -4073.1 43.7"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east421"
+	"target" "east422"
+	"net" "rail"
+	"origin" "4471.9 -4094.8 43.0"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east422"
+	"target" "east423"
+	"net" "rail"
+	"origin" "4482.5 -4117.5 42.2"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east423"
+	"target" "east424"
+	"net" "rail"
+	"origin" "4493.2 -4145.5 41.3"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east424"
+	"target" "east425"
+	"net" "rail"
+	"origin" "4501.6 -4174.3 40.4"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east425"
+	"target" "east426"
+	"net" "rail"
+	"origin" "4507.3 -4203.7 39.7"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east426"
+	"target" "east427"
+	"net" "rail"
+	"origin" "4510.4 -4233.5 39.1"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east427"
+	"target" "east428"
+	"net" "rail"
+	"origin" "4511.7 -4263.5 38.9"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east428"
+	"target" "east429"
+	"net" "rail"
+	"origin" "4512.1 -4298.5 38.9"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east429"
+	"target" "east430"
+	"net" "rail"
+	"origin" "4511.9 -4348.5 38.5"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east430"
+	"target" "east431"
+	"net" "rail"
+	"origin" "4511.1 -4378.5 38.1"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east431"
+	"target" "east432"
+	"net" "rail"
+	"origin" "4508.9 -4408.4 37.6"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east432"
+	"target" "east433"
+	"net" "rail"
+	"origin" "4504.3 -4438.1 37.2"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east433"
+	"target" "east434"
+	"net" "rail"
+	"origin" "4497.0 -4467.1 36.9"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east434"
+	"target" "east435"
+	"net" "rail"
+	"origin" "4487.2 -4495.5 36.6"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east435"
+	"target" "east436"
+	"net" "rail"
+	"origin" "4477.3 -4518.5 36.2"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east436"
+	"target" "east437"
+	"net" "rail"
+	"origin" "4465.9 -4540.7 35.6"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east437"
+	"target" "east438"
+	"net" "rail"
+	"origin" "4452.7 -4561.9 35.0"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east438"
+	"target" "east439"
+	"net" "rail"
+	"origin" "4437.8 -4582.0 34.3"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east439"
+	"target" "east440"
+	"net" "rail"
+	"origin" "4421.5 -4601.0 33.5"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east440"
+	"target" "east441"
+	"net" "rail"
+	"origin" "4400.9 -4622.7 32.7"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east441"
+	"target" "east442"
+	"net" "rail"
+	"origin" "4379.3 -4643.5 31.9"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east442"
+	"target" "east443"
+	"net" "rail"
+	"origin" "4356.6 -4663.1 31.3"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east443"
+	"target" "east444"
+	"net" "rail"
+	"origin" "4332.3 -4680.8 30.7"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east444"
+	"target" "east445"
+	"net" "rail"
+	"origin" "4306.5 -4696.0 30.3"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east445"
+	"target" "east446"
+	"net" "rail"
+	"origin" "4279.5 -4709.2 29.8"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east446"
+	"target" "east447"
+	"net" "rail"
+	"origin" "4252.0 -4721.0 29.2"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east447"
+	"target" "east448"
+	"net" "rail"
+	"origin" "4214.9 -4736.1 28.3"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east448"
+	"target" "east449"
+	"net" "rail"
+	"origin" "4168.6 -4755.0 27.3"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east449"
+	"target" "east450"
+	"net" "rail"
+	"origin" "4141.1 -4767.0 26.8"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east450"
+	"target" "east451"
+	"net" "rail"
+	"origin" "4114.3 -4780.4 26.3"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east451"
+	"target" "east452"
+	"net" "rail"
+	"origin" "4088.6 -4796.0 25.7"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east452"
+	"target" "east453"
+	"net" "rail"
+	"origin" "4064.6 -4813.9 25.2"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east453"
+	"target" "east454"
+	"net" "rail"
+	"origin" "4042.1 -4833.7 24.8"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east454"
+	"target" "east455"
+	"net" "rail"
+	"origin" "4020.4 -4854.4 24.5"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east455"
+	"target" "east456"
+	"net" "rail"
+	"origin" "3991.9 -4882.6 24.3"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east456"
+	"target" "east457"
+	"net" "rail"
+	"origin" "3938.9 -4935.6 24.1"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east457"
+	"target" "east458"
+	"net" "rail"
+	"origin" "3871.7 -5002.8 23.9"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east458"
+	"target" "east459"
+	"net" "rail"
+	"origin" "3804.5 -5070.0 23.8"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east459"
+	"target" "east460"
+	"net" "rail"
+	"origin" "3772.9 -5102.0 23.7"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east460"
+	"target" "east461"
+	"net" "rail"
+	"origin" "3752.4 -5123.9 23.5"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east461"
+	"target" "east462"
+	"net" "rail"
+	"origin" "3736.3 -5143.0 23.4"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east462"
+	"target" "east463"
+	"net" "rail"
+	"origin" "3721.4 -5163.1 23.3"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east463"
+	"target" "east464"
+	"net" "rail"
+	"origin" "3708.3 -5184.3 23.2"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east464"
+	"target" "east465"
+	"net" "rail"
+	"origin" "3696.9 -5206.6 23.1"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east465"
+	"target" "east466"
+	"net" "rail"
+	"origin" "3687.1 -5229.6 23.0"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east466"
+	"target" "east467"
+	"net" "rail"
+	"origin" "3677.3 -5257.9 22.9"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east467"
+	"target" "east468"
+	"net" "rail"
+	"origin" "3670.0 -5287.0 22.9"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east468"
+	"target" "east469"
+	"net" "rail"
+	"origin" "3665.3 -5316.6 23.0"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east469"
+	"target" "east470"
+	"net" "rail"
+	"origin" "3662.5 -5346.5 23.2"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east470"
+	"target" "east471"
+	"net" "rail"
+	"origin" "3659.9 -5376.4 23.3"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east471"
+	"target" "east472"
+	"net" "rail"
+	"origin" "3655.8 -5406.1 23.4"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east472"
+	"target" "east473"
+	"net" "rail"
+	"origin" "3649.2 -5435.4 23.5"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east473"
+	"target" "east474"
+	"net" "rail"
+	"origin" "3640.7 -5464.1 23.5"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east474"
+	"target" "east475"
+	"net" "rail"
+	"origin" "3631.5 -5492.7 23.5"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east475"
+	"target" "east476"
+	"net" "rail"
+	"origin" "3623.4 -5521.6 23.4"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east476"
+	"target" "east477"
+	"net" "rail"
+	"origin" "3617.5 -5551.0 23.3"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east477"
+	"target" "east478"
+	"net" "rail"
+	"origin" "3614.3 -5580.8 23.0"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east478"
+	"target" "east479"
+	"net" "rail"
+	"origin" "3612.9 -5610.8 22.8"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east479"
+	"target" "east480"
+	"net" "rail"
+	"origin" "3612.4 -5645.8 22.6"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east480"
+	"target" "east481"
+	"net" "rail"
+	"origin" "3612.3 -5695.8 22.7"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east481"
+	"target" "east482"
+	"net" "rail"
+	"origin" "3612.3 -5790.8 22.9"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east482"
+	"target" "east483"
+	"net" "rail"
+	"origin" "3612.3 -5885.8 22.8"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east483"
+	"target" "east484"
+	"net" "rail"
+	"origin" "3612.0 -5945.8 22.7"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east484"
+	"target" "east485"
+	"net" "rail"
+	"origin" "3611.3 -5975.8 22.6"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east485"
+	"target" "east486"
+	"net" "rail"
+	"origin" "3609.2 -6005.7 22.5"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east486"
+	"target" "east487"
+	"net" "rail"
+	"origin" "3604.9 -6035.4 22.4"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east487"
+	"target" "east488"
+	"net" "rail"
+	"origin" "3597.8 -6064.6 22.3"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east488"
+	"target" "east489"
+	"net" "rail"
+	"origin" "3588.2 -6093.0 22.3"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east489"
+	"target" "east490"
+	"net" "rail"
+	"origin" "3578.5 -6116.0 22.2"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east490"
+	"target" "east491"
+	"net" "rail"
+	"origin" "3567.2 -6138.3 22.2"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east491"
+	"target" "east492"
+	"net" "rail"
+	"origin" "3554.2 -6159.7 22.2"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east492"
+	"target" "east493"
+	"net" "rail"
+	"origin" "3539.5 -6179.9 22.2"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east493"
+	"target" "east494"
+	"net" "rail"
+	"origin" "3523.3 -6198.9 22.1"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east494"
+	"target" "east495"
+	"net" "rail"
+	"origin" "3502.7 -6220.8 22.1"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east495"
+	"target" "east496"
+	"net" "rail"
+	"origin" "3481.2 -6241.7 22.0"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east496"
+	"target" "east497"
+	"net" "rail"
+	"origin" "3462.5 -6258.2 22.1"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east497"
+	"target" "east498"
+	"net" "rail"
+	"origin" "3442.8 -6273.6 22.2"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east498"
+	"target" "east499"
+	"net" "rail"
+	"origin" "3421.9 -6287.3 22.2"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east499"
+	"target" "east500"
+	"net" "rail"
+	"origin" "3399.9 -6299.2 22.2"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east500"
+	"target" "east501"
+	"net" "rail"
+	"origin" "3377.1 -6309.4 22.3"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east501"
+	"target" "east502"
+	"net" "rail"
+	"origin" "3348.9 -6319.8 22.5"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east502"
+	"target" "east503"
+	"net" "rail"
+	"origin" "3320.0 -6327.7 22.7"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east503"
+	"target" "east504"
+	"net" "rail"
+	"origin" "3290.5 -6332.9 22.8"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east504"
+	"target" "east505"
+	"net" "rail"
+	"origin" "3260.6 -6335.6 22.9"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east505"
+	"target" "east506"
+	"net" "rail"
+	"origin" "3230.6 -6336.7 23.1"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east506"
+	"target" "east507"
+	"net" "rail"
+	"origin" "3195.6 -6337.0 23.3"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east507"
+	"target" "east508"
+	"net" "rail"
+	"origin" "3135.6 -6337.1 23.6"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east508"
+	"target" "east509"
+	"net" "rail"
+	"origin" "3040.6 -6337.1 24.2"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east509"
+	"target" "east510"
+	"net" "rail"
+	"origin" "2945.6 -6337.1 24.1"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east510"
+	"target" "east511"
+	"net" "rail"
+	"origin" "2900.6 -6337.4 23.9"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east511"
+	"target" "east512"
+	"net" "rail"
+	"origin" "2870.6 -6338.3 23.8"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east512"
+	"target" "east513"
+	"net" "rail"
+	"origin" "2840.7 -6340.5 23.6"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east513"
+	"target" "east514"
+	"net" "rail"
+	"origin" "2811.1 -6345.1 23.6"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east514"
+	"target" "east515"
+	"net" "rail"
+	"origin" "2782.0 -6352.5 23.7"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east515"
+	"target" "east516"
+	"net" "rail"
+	"origin" "2753.6 -6362.3 23.8"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east516"
+	"target" "east517"
+	"net" "rail"
+	"origin" "2730.7 -6372.2 23.8"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east517"
+	"target" "east518"
+	"net" "rail"
+	"origin" "2708.5 -6383.6 23.6"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east518"
+	"target" "east519"
+	"net" "rail"
+	"origin" "2687.3 -6396.9 23.3"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east519"
+	"target" "east520"
+	"net" "rail"
+	"origin" "2667.2 -6411.8 23.1"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east520"
+	"target" "east521"
+	"net" "rail"
+	"origin" "2648.2 -6428.0 23.1"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east521"
+	"target" "east522"
+	"net" "rail"
+	"origin" "2626.3 -6448.6 23.1"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east522"
+	"target" "east523"
+	"net" "rail"
+	"origin" "2601.4 -6473.1 23.0"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east523"
+	"target" "east524"
+	"net" "rail"
+	"origin" "2558.9 -6515.5 22.7"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east524"
+	"target" "east525"
+	"net" "rail"
+	"origin" "2498.6 -6575.4 22.4"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east525"
+	"target" "east526"
+	"net" "rail"
+	"origin" "2476.7 -6595.9 22.3"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east526"
+	"target" "east527"
+	"net" "rail"
+	"origin" "2457.7 -6612.2 22.3"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east527"
+	"target" "east528"
+	"net" "rail"
+	"origin" "2437.7 -6627.1 22.3"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east528"
+	"target" "east529"
+	"net" "rail"
+	"origin" "2416.5 -6640.4 22.3"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east529"
+	"target" "east530"
+	"net" "rail"
+	"origin" "2394.3 -6651.9 22.2"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east530"
+	"target" "east531"
+	"net" "rail"
+	"origin" "2371.3 -6661.8 22.2"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east531"
+	"target" "east532"
+	"net" "rail"
+	"origin" "2343.0 -6671.6 22.2"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east532"
+	"target" "east533"
+	"net" "rail"
+	"origin" "2314.0 -6679.0 22.3"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east533"
+	"target" "east534"
+	"net" "rail"
+	"origin" "2284.3 -6683.6 22.4"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east534"
+	"target" "east535"
+	"net" "rail"
+	"origin" "2254.4 -6685.9 22.5"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east535"
+	"target" "east536"
+	"net" "rail"
+	"origin" "2224.4 -6686.8 22.7"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east536"
+	"target" "east537"
+	"net" "rail"
+	"origin" "2184.4 -6687.1 23.0"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east537"
+	"target" "east538"
+	"net" "rail"
+	"origin" "2144.4 -6687.5 23.4"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east538"
+	"target" "east539"
+	"net" "rail"
+	"origin" "2114.4 -6688.6 23.6"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east539"
+	"target" "east540"
+	"net" "rail"
+	"origin" "2084.6 -6691.2 23.8"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east540"
+	"target" "east541"
+	"net" "rail"
+	"origin" "2055.0 -6696.4 24.0"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east541"
+	"target" "east542"
+	"net" "rail"
+	"origin" "2026.1 -6704.3 24.0"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east542"
+	"target" "east543"
+	"net" "rail"
+	"origin" "1997.9 -6714.6 23.8"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east543"
+	"target" "east544"
+	"net" "rail"
+	"origin" "1975.1 -6724.9 23.7"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east544"
+	"target" "east545"
+	"net" "rail"
+	"origin" "1953.1 -6736.7 23.6"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east545"
+	"target" "east546"
+	"net" "rail"
+	"origin" "1932.2 -6750.4 23.4"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east546"
+	"target" "east547"
+	"net" "rail"
+	"origin" "1912.4 -6765.7 23.1"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east547"
+	"target" "east548"
+	"net" "rail"
+	"origin" "1893.7 -6782.3 22.8"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east548"
+	"target" "east549"
+	"net" "rail"
+	"origin" "1872.2 -6803.2 22.3"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east549"
+	"target" "east550"
+	"net" "rail"
+	"origin" "1851.6 -6825.0 21.9"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east550"
+	"target" "east551"
+	"net" "rail"
+	"origin" "1835.4 -6844.0 21.7"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east551"
+	"target" "east552"
+	"net" "rail"
+	"origin" "1820.7 -6864.2 21.6"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east552"
+	"target" "east553"
+	"net" "rail"
+	"origin" "1807.6 -6885.5 21.4"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east553"
+	"target" "east554"
+	"net" "rail"
+	"origin" "1796.3 -6907.8 21.3"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east554"
+	"target" "east555"
+	"net" "rail"
+	"origin" "1786.6 -6930.9 21.1"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east555"
+	"target" "east556"
+	"net" "rail"
+	"origin" "1778.4 -6954.5 21.0"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east556"
+	"target" "east557"
+	"net" "rail"
+	"origin" "1772.0 -6978.6 21.1"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east557"
+	"target" "east558"
+	"net" "rail"
+	"origin" "1767.4 -7003.2 21.4"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east558"
+	"target" "east559"
+	"net" "rail"
+	"origin" "1765.0 -7028.1 21.8"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east559"
+	"target" "east560"
+	"net" "rail"
+	"origin" "1764.3 -7053.1 22.3"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east560"
+	"target" "east561"
+	"net" "rail"
+	"origin" "1765.5 -7078.0 22.8"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east561"
+	"target" "east562"
+	"net" "rail"
+	"origin" "1768.5 -7102.9 23.1"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east562"
+	"target" "east563"
+	"net" "rail"
+	"origin" "1773.6 -7127.3 23.2"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east563"
+	"target" "east564"
+	"net" "rail"
+	"origin" "1780.6 -7151.3 23.2"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east564"
+	"target" "east565"
+	"net" "rail"
+	"origin" "1789.2 -7174.8 23.0"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east565"
+	"target" "east566"
+	"net" "rail"
+	"origin" "1799.3 -7197.6 22.8"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east566"
+	"target" "east567"
+	"net" "rail"
+	"origin" "1811.1 -7219.7 22.6"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east567"
+	"target" "east568"
+	"net" "rail"
+	"origin" "1824.6 -7240.7 22.3"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east568"
+	"target" "east569"
+	"net" "rail"
+	"origin" "1839.8 -7260.5 22.0"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east569"
+	"target" "east570"
+	"net" "rail"
+	"origin" "1856.3 -7279.3 21.8"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east570"
+	"target" "east571"
+	"net" "rail"
+	"origin" "1877.1 -7300.9 21.6"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east571"
+	"target" "east572"
+	"net" "rail"
+	"origin" "1898.9 -7321.6 21.5"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east572"
+	"target" "east573"
+	"net" "rail"
+	"origin" "1921.8 -7341.0 21.4"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east573"
+	"target" "east574"
+	"net" "rail"
+	"origin" "1946.3 -7358.2 21.5"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east574"
+	"target" "east575"
+	"net" "rail"
+	"origin" "1972.4 -7373.1 21.6"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east575"
+	"target" "east576"
+	"net" "rail"
+	"origin" "1999.5 -7386.0 21.7"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east576"
+	"target" "east577"
+	"net" "rail"
+	"origin" "2027.1 -7397.7 21.8"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east577"
+	"target" "east578"
+	"net" "rail"
+	"origin" "2064.1 -7412.8 21.7"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east578"
+	"target" "east579"
+	"net" "rail"
+	"origin" "2105.8 -7429.8 21.5"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east579"
+	"target" "east580"
+	"net" "rail"
+	"origin" "2133.3 -7441.7 21.6"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east580"
+	"target" "east581"
+	"net" "rail"
+	"origin" "2160.2 -7455.1 21.7"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east581"
+	"target" "east582"
+	"net" "rail"
+	"origin" "2185.8 -7470.7 21.6"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east582"
+	"target" "east583"
+	"net" "rail"
+	"origin" "2209.8 -7488.6 21.4"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east583"
+	"target" "east584"
+	"net" "rail"
+	"origin" "2232.3 -7508.4 21.1"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east584"
+	"target" "east585"
+	"net" "rail"
+	"origin" "2253.8 -7529.4 20.9"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east585"
+	"target" "east586"
+	"net" "rail"
+	"origin" "2274.3 -7551.3 21.0"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east586"
+	"target" "east587"
+	"net" "rail"
+	"origin" "2290.4 -7570.4 21.0"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east587"
+	"target" "east588"
+	"net" "rail"
+	"origin" "2305.1 -7590.7 21.1"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east588"
+	"target" "east589"
+	"net" "rail"
+	"origin" "2318.0 -7612.1 21.1"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east589"
+	"target" "east590"
+	"net" "rail"
+	"origin" "2329.1 -7634.4 21.0"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east590"
+	"target" "east591"
+	"net" "rail"
+	"origin" "2338.8 -7657.5 21.0"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east591"
+	"target" "east592"
+	"net" "rail"
+	"origin" "2348.3 -7685.9 21.0"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east592"
+	"target" "east593"
+	"net" "rail"
+	"origin" "2355.3 -7715.1 21.0"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east593"
+	"target" "east594"
+	"net" "rail"
+	"origin" "2359.7 -7744.8 20.9"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east594"
+	"target" "east595"
+	"net" "rail"
+	"origin" "2362.4 -7774.7 20.7"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east595"
+	"target" "east596"
+	"net" "rail"
+	"origin" "2365.1 -7804.5 20.5"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east596"
+	"target" "east597"
+	"net" "rail"
+	"origin" "2369.5 -7834.2 20.3"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east597"
+	"target" "east598"
+	"net" "rail"
+	"origin" "2376.4 -7863.4 20.2"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east598"
+	"target" "east599"
+	"net" "rail"
+	"origin" "2385.5 -7892.0 20.2"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east599"
+	"target" "east600"
+	"net" "rail"
+	"origin" "2395.9 -7920.1 20.2"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "east600"
+	"net" "rail"
+	"origin" "2412.4 -7962.0 20.3"
+}
