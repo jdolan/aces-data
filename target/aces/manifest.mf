@@ -180,7 +180,7 @@ e25a0c57c73b3e1052a123fa40fe5d0e 452 docs/models-rumpler-c4.license.txt
 6c8394b2ad1212c9eb600550f36be829 430 docs/models-sopwith-dolphin.license.txt
 f4f4a48a21ff93d8a2c92b5c1fa1dd5b 4096 docs/models-sopwith-dolphin.txt
 0e7cd521c39bb2ef43320bc0c89d5b02 451 docs/models-sopwith-pup.license.txt
-5037c6c827785ecc0d6a2f8bcf4edee0 4286 docs/models-sopwith-pup.txt
+092805b697c5f87307de420f414d691f 4310 docs/models-sopwith-pup.txt
 9b18e282733ae8993fdc17bb7296fde4 426 docs/models-sopwith-snipe.license.txt
 03b995b6a6ddc29d3c7c578b1cedb010 3777 docs/models-sopwith-snipe.txt
 d909415ae40837e06cd227409b289034 450 docs/models-sopwith-strutter.license.txt
@@ -3329,7 +3329,7 @@ ca2aec8ee5fef200a3f2512de41525a2 432192 models/aircraft/sopwith-pup/propeller.ob
 6cec92ade9dce3caf1403c6ceb3bc78b 66165 models/aircraft/sopwith-pup/propeller_norm.jpg
 2b80c36e5f3a9c502a2674ce301a4993 206227 models/aircraft/sopwith-pup/propeller_spec.png
 d0f885665cff320fd55e791b24c5fe4a 78529 models/aircraft/sopwith-pup/rudder.obj
-9828b9754820bfdb96a90ed401788987 10069887 models/aircraft/sopwith-pup/sopwith-pup.obj
+20b2b07667668ccd04efb69c97080467 10535166 models/aircraft/sopwith-pup/sopwith-pup.obj
 ff0d410898f97cc14a14450738e1254a 93803 models/aircraft/sopwith-pup/tail.jpg
 a145d7b15ca80fdfc3b5590ddb2ff54c 168 models/aircraft/sopwith-pup/tail.mat
 3dfd392da02687a18f6298ad386ace00 634476 models/aircraft/sopwith-pup/tail.obj
