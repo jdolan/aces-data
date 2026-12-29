@@ -244,10 +244,15 @@ vosges_HALF = 9000
 vosges_Z = 200 1450
 vosges_XCF = --heightmap-pixels 4096
 vosges_FRONT = --pixels 4096
-vosges_GROUND = --cell 120 --preset vosges
+vosges_GROUND = --cell 120 --preset vosges --front-relief 3.55
 vosges_BAND = -8 3
 vosges_DETAIL = 30
 vosges_SETTLED = 1
+vosges_AERODROMES = --preset vosges --link -4838 -6428 -4619 -6400 --link 5843 -1058 6037 -1008 --link 7297 -1106 7681 -1110 --link -5120 -4209 -5187 -4144
+vosges_ROADS = --road-width 6 8
+vosges_BRIDGES = 1
+vosges_RAILS = 1
+vosges_RAILS_ARGS = --village-spur 0
 vosges_TERRAIN = --cell 188 --tolerance 6 --finest 23 --shore 23 --shore-width 6 --base 136 --sky-box 7000 \
 	--water-margin 2 --water-river-depth 5
 vosges_BUILDINGS = --city-density 0.1 --village-radius 180 \
