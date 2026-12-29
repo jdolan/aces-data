@@ -1,0 +1,20 @@
+// The bridges of this map: where a road is carried over a river, by `terrainfu bridges`, which may be run again or the file
+// edited. `terrainfu roadnet --bridges` and `bridgefu` read it. See the head of terrainfu/bridges.py.
+// Left cut: (-4220, 3241), (-1623, -213), (4524, -595), (4697, -513), (3748, -686), (3785, -697), (3731, -682), (3836, -727), (3724, -687), (3574, -701), (3480, -706), (3835, -730), (3835, -730), (716, -787), (2672, -848), (-8099, -6362), (-3286, 1886), (3486, -711)
+{"bridges": [
+  {"name": "b1", "kind": "road", "at": [-8431.9, 6963.8], "heading": 238.7, "length": 44.7, "width": 6.0},
+  {"name": "b2", "kind": "road", "at": [-6723.0, 5842.0], "heading": 236.4, "length": 41.4, "width": 6.0},
+  {"name": "b3", "kind": "road", "at": [-1846.5, -166.9], "heading": 264.3, "length": 37.3, "width": 6.0},
+  {"name": "b4", "kind": "road", "at": [4152.3, -615.5], "heading": 278.4, "length": 24.5, "width": 6.0},
+  {"name": "b5", "kind": "road", "at": [3655.9, -678.0], "heading": 350.8, "length": 25.5, "width": 6.0},
+  {"name": "b6", "kind": "road", "at": [3685.1, -671.4], "heading": 270.3, "length": 23.9, "width": 8.0},
+  {"name": "b7", "kind": "road", "at": [3519.6, -692.0], "heading": 351.1, "length": 32.9, "width": 6.0},
+  {"name": "b8", "kind": "road", "at": [3428.2, -720.6], "heading": 279.4, "length": 22.9, "width": 6.0},
+  {"name": "b9", "kind": "road", "at": [-22.3, -723.9], "heading": 192.2, "length": 49.5, "width": 6.0},
+  {"name": "b10", "kind": "road", "at": [3682.6, -986.6], "heading": 287.8, "length": 44.5, "width": 6.0},
+  {"name": "b11", "kind": "road", "at": [-2688.2, -6392.2], "heading": 281.5, "length": 35.7, "width": 6.0},
+  {"name": "b12", "kind": "road", "at": [-6493.7, -6248.1], "heading": 341.3, "length": 37.0, "width": 6.0},
+  {"name": "b13", "kind": "road", "at": [7990.9, -7591.9], "heading": 280.1, "length": 32.5, "width": 6.0},
+  {"name": "b14", "kind": "road", "at": [-3986.6, 3058.0], "heading": 312.9, "length": 42.4, "width": 6.0},
+  {"name": "b15", "kind": "road", "at": [-4583.7, -6134.6], "heading": 261.9, "length": 38.4, "width": 6.0}
+]}
