@@ -3,7 +3,8 @@ date, that practice-britain.lst lists in order. It takes the map's sun, landmark
 a part of them, and machine-gun nests from the parts beside it, so that a mission flies over the same ground as the map's matches, and adds what is
 the mission's own: its worldspawn, the fields it uses, its air starts, flights and routes.
 
-The missions that this does not list were written by hand, and it leaves them alone.
+The missions that this does not list were written by hand, and it leaves them alone. Each that it writes is given its
+parked aircraft, by place_parked_aircraft.py, as the last of it.
 
 Usage: python3 scripts/aces/campaign.py [<mission>...]
 """
@@ -11,6 +12,9 @@ Usage: python3 scripts/aces/campaign.py [<mission>...]
 import os
 import re
 import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import place_parked_aircraft
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'target', 'aces', 'scenarios')
 
@@ -769,8 +773,13 @@ def write(name):
         ('' if flak is None else guns(mission['map'], flak)) + ''.join(body[1:]) + '\n' + NESTS_BEGIN + nests + NESTS_END
     out = os.path.join(ROOT, mission['map'], name + '.ent')
     open(out, 'w').write(text)
+
+    # a mission's parked aircraft are the last of it, as place_parked_aircraft.py puts them: one run is the shipped file
+    place_parked_aircraft.place(out, TABLE)
     print(out)
 
+
+TABLE = place_parked_aircraft.aircraft_table()
 
 for name in sys.argv[1:] or MISSIONS:
     write(name)
