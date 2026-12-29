@@ -1,5 +1,5 @@
 """Builds scenarios/<map>/sortie-template.ent from the map's parts and scenarios: every aerodrome keeping every aircraft of its team,
-the balloons and the guns that the map's scenarios place (and a part, _guns.ent, if it has one), and a bomber raid from every
+the balloons and the guns that the map's scenarios place (and a part, _guns.ent, if it has one, but for Cappy's, which holds a campaign day's: its template has the matches'), and a bomber raid from every
 field to the nearest enemy one, or the raids of a part, _raids.ent, where it has one. The base scenario lends its air starts and its patrols; a map that has no scenario
 yet has neither.
 
@@ -15,6 +15,12 @@ BASES={'argonne':'multiplayer-autumn-1916','cappy':'multiplayer-winter-1917','fl
        'grappa':'multiplayer-autumn-1918','st-mihiel':'multiplayer-spring-1918','verdun':'multiplayer-autumn-1916',
        'vosges':'multiplayer-summer-1918'}
 BASE=sys.argv[2] if len(sys.argv)>2 else BASES.get(MAP)
+# the maps whose template has no raids: London's enemy has no fields, only air starts over Essex, for a bomber to set out from, and the
+# Entente's fields keep the Home Defence's fighters and no bombers, so that a raid from a field to the nearest enemy one has no place to begin.
+# London's shipped template is written by hand besides (by night, in autumn, under a full moon, with a brief of its own): this does not write it
+NO_RAIDS=('london',)
+# and the maps whose guns part is a campaign day's, and not what their template holds
+MATCH_GUNS=('cappy',)
 BOMBERS={1:[('breguet-14',2),('handley-page-o400',2),('caproni-ca3',2),('breguet-14',2)],2:[('gotha-g5',2),('gotha-g5',2),('albatros-c3',1),('gotha-g5',2)]}
 BLOCK=r'(?:^//[^\n]*\n)*\{\n.*?\n\}\n'
 def blocks(t): return re.findall(BLOCK,t,flags=re.S|re.M)
@@ -66,8 +72,9 @@ for f in files:
             if 'target' in d: need.add(re.sub(r'_\d+$','',d['target']))
         elif c=='info_notnull' and 'team' in d: notnull.setdefault(d['targetname'],b)
 chains=[b for tn,b in notnull.items() if kv(b)['team'] in need]
-# a map's guns part holds all its guns, and a scenario's own are among them
-if strip('_guns.ent'): gunsA=[];gunsB=[];chains=[]
+# a map's guns part holds all its guns, and a scenario's own are among them: but Cappy's holds a campaign day's, which no match is, and its
+# template has the guns of the matches, as the Sortie menu flies over what they do
+if strip('_guns.ent') and MAP not in MATCH_GUNS: gunsA=[];gunsB=[];chains=[]
 def tidy(b):
     return b if kv(b).get('objective')!=None or True else b
 
@@ -109,19 +116,19 @@ hdr='''// %s, a sortie: the scenario that the Sortie menu rewrites for each flig
 
 '''%MAP.title()
 body=hdr+w+'\n'
-body+=(obj('Balloon Bust',5,4) if balloons else '')+(obj('Combat Patrol',5,10) if caps else '')+obj('Aerodrome Raid',5,len(order)//2)+'\n'
+body+=(obj('Balloon Bust',5,4) if balloons else '')+(obj('Combat Patrol',5,10) if caps else '')+('' if MAP in NO_RAIDS else obj('Aerodrome Raid',5,len(order)//2))+'\n'
 body+='\n'.join(caps)+'\n'
 body+='\n'.join(balloons)+'\n'
 for b in air:
-    if kv(b)['classname'].startswith('func_aerodrome'): b=setkey(b,'aircraft','all'); b=setkey(b,'objective','Aerodrome Raid')
+    if kv(b)['classname'].startswith('func_aerodrome'): b=setkey(b,'aircraft','all'); b=b if MAP in NO_RAIDS else setkey(b,'objective','Aerodrome Raid')
     body+=b+'\n'
 for tn in order:
-    f=fields[tn]; a=setkey(f['aero'],'aircraft','all'); a=setkey(a,'objective','Aerodrome Raid')
+    f=fields[tn]; a=setkey(f['aero'],'aircraft','all'); a=a if MAP in NO_RAIDS else setkey(a,'objective','Aerodrome Raid')
     body+=a+'\n'+'\n'.join(f['rest'])+'\n'
 body+='\n// Guns.\n\n'+'\n'.join(gunsA+chains+gunsB)+'\n'
-if strip('_guns.ent'): body+='\n'+strip('_guns.ent')+'\n'
+if strip('_guns.ent') and MAP not in MATCH_GUNS: body+='\n'+strip('_guns.ent')+'\n'
 if strip('_nests.ent'): body+='\n// The machine guns along the front, by scripts/aces/nestline.py\n'+strip('_nests.ent')+'\n// The end of the machine guns along the front\n'
-body+='\n// Raids.\n\n'+(strip('_raids.ent') or flights())
+body+='\n// Raids.\n\n'+(strip('_raids.ent') or ('' if MAP in NO_RAIDS else flights()))
 for p in ('_world.ent','_landmarks.ent','_ambience.ent','_vegetation.ent'):
     s=strip(p)
     if s: body+='\n'+s+'\n'
