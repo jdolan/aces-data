@@ -48,8 +48,13 @@ draw the D.III's textures and are under its licence, models-albatros-d3.license.
 
 
 The aircraft is thinned (2026-12-29), by scripts/aces/acthin.py, of the triangles that nobody can see and
-of the corners that a flat area does not need: it had 207,216 triangles in all its parts and has 148,721.
-What is in front from no direction about the aircraft, nor from the pilot's eye, with the control surfaces
-at rest or hard over, is out: 1,920 triangles of the airframe were that. The observer's gun and post are
+of the corners that a flat area does not need: it had 207,216 triangles in all its parts and has 148,693.
+What is in front from no direction about the aircraft, nor from the pilot's eye wherever the seat and the
+head put it, with the control surfaces at rest or hard over, is out: 1,910 triangles of the airframe were
+that. The observer's gun and post are
 thinned alone, in their own axes. No part is dropped and nothing that shows is changed; each vertex keeps
 the occlusion that was baked for it.
+
+What the maker's model left hanging in the air is mended (2026-12-29), by scripts/aces/acmend.py: the
+bracing wires that stopped short of the wings and the fuselage are carried on into them, the tail's wires
+are led into the fuselage, and two undercarriage wires that poked through their strut are cut back to it.
