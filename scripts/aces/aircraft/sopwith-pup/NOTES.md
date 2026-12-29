@@ -66,15 +66,15 @@ at only) `~/Coding/aces-sources/photos/sopwith-pup/` with sources.md; pictures `
   against a yellow sky (52 of 160 places showed it before, about 9.4 m of seam, and 13 of 147 after, about 1 m: the cowl's own panels (0.3 m) and the cowl-painted pieces at the wings (0.6 m), which a weld of 1 mm does not take); six whole views against
   the unwelded model, which differ by some twenty pixels in 700,000; `check_aces`. Not seen in the game.
 - **29 December: the aircraft is thinned whole.** It had 230,927 triangles all-in. `../../acthin.py sopwith-pup` takes
-  out what nobody can see and the corners that a flat area does not need, of every part: it has 153,735. The airframe
-  went from 149,865 to 97,729 (29,690 of them unseen), the tail from 11,709 to 6,991, the wings from 20,523 each to
+  out what nobody can see and the corners that a flat area does not need, of every part: it has 158,344. The airframe
+  went from 149,865 to 102,338 (25,059 of them unseen), the tail from 11,709 to 6,991, the wings from 20,523 each to
   13,795 and 13,834, the rudder from 1,904 to 1,038, the elevator from 3,784 to 2,430 and the wheels from 6,080 to
   5,154. No lip is laid at a hinge, so no hinge is closed, and no part is dropped. No skin is named for it beyond its
   `WELDS` row's (`fuselage`, `wings`, `cowl`, `deck`): no sheet material has inner faces to speak of (`wings` has 1%
   twins). Every part's surface stays within 0.20 mm of where it was read.
   - Checked by `aces-sources/tools/thin/check.py` against the models before: of 435 million pixels in 630 pictures (the
     whole aircraft, every part from 1.6 m, the pilot's eye, the seat; control surfaces at rest and hard over each way)
-    18,313 differ, 330 of them in patches; 3,462 show sky where none was, 29 of them through the skin. The crack survey
+    18,420 differ, 345 of them in patches; 3,421 show sky where none was, 23 of them through the skin. The crack survey
     (`aces-sources/tools/seams`) finds 11.1 m of crack before and 14.4 m after, and sky through 1.0 m of it before and
     0.8 m after. The crack survey's rise is not sky that anyone sees: a sheet whose inner wall went now ends in an open
     rim, and the survey counts rims. Each place where it finds sky after was drawn with the models before and after
@@ -86,5 +86,22 @@ at only) `~/Coding/aces-sources/photos/sopwith-pup/` with sources.md; pictures `
     tail, about (-2.51, 0.43, -0.006), with no sky. Main's own sky places stay: the cowl's rim and the outer end of an
     aileron. Left as modelled, and still to weld: the cowl's seam, and the join of the upper wing and the centre
     section, 0.1 to 0.2 mm open at the rear. Not in the game.
-  - `convert.sh` runs it last, after `acocclusion.py`: about 26 minutes of the GPU. A thinned OBJ is marked and is not
-    thinned again: to change anything earlier, bring back the OBJs from the commit before this one.
+  - **Thinned twice, the second time for the seat.** The first thinning (in main for some hours) had 153,735 triangles:
+    it shut hairlines in the pictures from the pilot's eye, as it does in those from outside, and took 4,631 more
+    triangles of the airframe as unseen. Some of them a head that leans in the cockpit sees through an opening: they
+    showed as patches of sky, the largest about (1.69, 0.69, -0.06). `acthin.py` shuts no hairline from an eye now, and
+    looks from where the eye rests and from some 4,000 places in open air within 20 cm of it (20 of the 26 corners of
+    that box are in open air here). Only the airframe differs from the first thinning: the other eleven parts came out
+    the same, byte for byte.
+  - Checked from the seat by `aces-sources/tools/thin/seat.py` against the models before: from where the eye rests and
+    from 48 places in open air about it, 4,050 pictures of 16 million pixels at the scale of the zoom. 7,674 pixels show
+    sky where none was near, 108 of them in a patch two pixels thick (one sliver at the cockpit's right rim, about
+    (0.92, 0.59, -0.27), from an eye 16 cm down: a slit that the picture before shows too, which runs farther now as an
+    edge beside it moved by about 0.1 mm). The rest are single pixels and lines one pixel wide: in the twelve worst
+    pictures, along seams that main has open, the join of the upper wing and the centre section, about
+    (1.66, 1.16, +-0.19), and the rudder's hinge line. They fall on other pixels whenever a corner moves within the
+    0.20 mm, and 15,510 such pixels of the pictures before are gone by the same count. From where the eye rests: 95,
+    none in a patch, and 162 gone. The first thinning showed 10,919, 2,701 of them in patches, and 131 from where the
+    eye rests, 11 in patches. Not in the game.
+  - `convert.sh` runs it last, after `acocclusion.py`: about 38 minutes of the GPU. A thinned OBJ is marked and is not
+    thinned again: to change anything earlier, bring back the OBJs from 5351c8b7, the commit before the first thinning.

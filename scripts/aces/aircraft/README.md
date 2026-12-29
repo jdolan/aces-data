@@ -53,6 +53,9 @@ is not thinned again, and `../acocclusion.py` leaves it as it is.
 The pilot's eye is looked from more closely than any place outside, as it is where a player looks for the whole
 flight: from where the `model.cfg` rests it, at the scale of the game's zoom, and from some thousands of places
 within 20 cm of that each way, as the seat moves and the head leans, until more places find next to nothing more.
+Only a place in open air is looked from, but for where the eye rests: one that the head reaches from there
+through no surface, with no surface that faces it within 5 cm. From inside a wall, or with a skin that near, which
+the game cuts away, the view is broken whatever the model holds, and nothing is kept for it.
 From there the airframe is seen alone, and every part that is fixed to it behind its company; nothing within 5 cm
 of the eye hides anything, as the game does not draw it; and no hairline is shut, so what shows through a slot or
 a crack from the seat stays. The Sopwith Snipe's gun jackets lost their inner faces behind the louvres while a
