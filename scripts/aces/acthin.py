@@ -13,22 +13,27 @@ steps:
     is joined: the end of a wire is a ring of corners as close as a hairline is wide. It is done before the unseen
     go, within NEAR, and again after, within SEAM: a sheet with an inner face upon it has no open edge until then;
   - where a sheet of the skin laps another and its edge ends in the air above it, within SEAT, its corners are
-    moved down onto the sheet beneath;
+    moved down onto the sheet beneath. Neither step moves a corner that meets another part of the aircraft, as a
+    wing's edge meets its aileron's where the two were cut apart, meets(), nor the edge between two such corners: a
+    step would open between the parts;
   - what can't be seen goes: the model is drawn from some hundreds of directions about it, and from the pilot's
-    eye, as the game draws it, without the faces that are turned away. A triangle that is in front in none of them,
-    such as the inner face of a closed wing's skin, is seen by nobody. A part is drawn with its company, the parts
-    it is fixed to and the control surfaces that hang from it, at rest and at each end of their travel: a wing
-    with the fuselage that closes its root, an aileron with its wing, and each once more without the other, as
-    what shows through a hinge's gap is seen from too few ways to be found. The airframe is drawn alone, as a wing
-    can be torn from it. What shows through a hairline stays for as long as the hairline does: where the skin's
-    sheets were joined once the unseen had gone, the model is looked at again, and what showed through those
-    hairlines alone goes. (Until 28 December nothing was seen through a hairline in the skin of two millimetres or
-    less, joined or not. The Siemens-Schuckert's tail is closed bodies that stand half a millimetre apart, which
-    nothing joins: it lost what lay behind those gaps, and showed the sky through them. seen() can still shut the
-    hairlines of a skin that it is given, and thin() gives it none.) A sheet that is drawn from both sides, as an `alpha_test`
-    material's is, the game lights by its own normal from either side: its back is dark. Where such a sheet has a
-    twin upon it, each is seen from its own side alone, and the one whose side nobody looks at goes: a pipe keeps
-    the wall that faces out;
+    eye, as the game draws it, without the faces that are turned away, and without what stands within 5 cm of that
+    eye, which the game cuts away. A triangle that is in front in none of them, such as the inner face of a closed
+    wing's skin, is seen by nobody. A part is drawn with its company, the parts it is fixed to and the control
+    surfaces that hang from it, at rest and at each end of their travel: a wing with the fuselage that closes its
+    root, an aileron with its wing, and each once more without the other, as what shows through a hinge's gap is
+    seen from too few ways to be found. The airframe is drawn alone, as a wing can be torn from it. A triangle of
+    10 cm2 or more that lies beside a seen one, in the same surface, is seen: it shows from too few ways as well,
+    and shows much. What is seen on one side of the aircraft is seen on the other, mirrored(): the slot under the
+    edge of a lapped panel is another gap that few ways look into. What shows through a hairline stays for as long
+    as the hairline does: where the skin's sheets were joined once the unseen had gone, the model is looked at
+    again, and what showed through those hairlines alone goes. (Until 28 December nothing was seen through a
+    hairline in the skin of two millimetres or less, joined or not. The Siemens-Schuckert's tail is closed bodies
+    that stand half a millimetre apart, which nothing joins: it lost what lay behind those gaps, and showed the sky
+    through them. seen() can still shut the hairlines of a skin that it is given, and thin() gives it none.) A
+    sheet that is drawn from both sides, as an `alpha_test` material's is, the game lights by its own normal from
+    either side: its back is dark. Where such a sheet has a twin upon it, each is seen from its own side alone, and
+    the one whose side nobody looks at goes: a pipe keeps the wall that faces out;
   - with --lips alone, where a part's skin stops at the hinge of a control surface, a wing's at its aileron, its
     open edges are given a lip that runs on beneath the control surface's skin, so that no sky shows between the
     two, at rest or with the surface turned. Without it a hinge is left as it is modelled: a control surface
@@ -38,9 +43,10 @@ steps:
     the paint and the shading run evenly across them, the corner goes, and its triangles are drawn from its
     neighbour. The surface stays within FLAT, a fifth of a millimetre, of where it was read, both ways and all over
     each new triangle, and each new triangle faces within TURN of the surface that was read beneath it: see
-    flatten(). (Until 28 December a corner was measured against the surface as it lay when the corner went, and
-    over the rounds a sheet that curves gently was drawn flatter: the Sopwith Triplane's fuselage behind the
-    cockpit lay up to 9 mm inside where it was, under a triangle more than a metre long.)
+    flatten(). A corner that meets another part stays, so that the two go on sharing their corners. (Until
+    28 December a corner was measured against the surface as it lay when the corner went, and over the rounds a
+    sheet that curves gently was drawn flatter: the Sopwith Triplane's fuselage behind the cockpit lay up to 9 mm
+    inside where it was, under a triangle more than a metre long.)
 
 A wing that is torn away is seen from its root as it never was while it flew, and nothing is kept inside it for
 that: there the eye looks through it.
@@ -256,13 +262,18 @@ def split(mesh, edges, at):
     return len(rows)
 
 
-def zip_edges(mesh, near, skin, see_through=()):
+def zip_edges(mesh, near, skin, see_through=(), others=None):
     """Closes the hairlines between surfaces of the skin's materials that meet without sharing their corners: a corner
     of an open edge that lies along another open edge, no farther from it than `near`, parts that edge where it lies,
-    and two such corners that close are one. Returns how many edges were parted and how many corners joined."""
+    and two such corners that close are one. A corner that meets another part of the aircraft, one of `others` by
+    meets(), stays where it is: the other of the two comes to it, two such are left apart, and an edge between two
+    such is the other part's edge too, and is parted by a third alone that lies upon it, within MEET. Parted by one a
+    millimetre off, the Sopwith Pup's wing had a notch at each rib along its ailerons, which showed the sky with an
+    aileron held over. Returns how many edges were parted and how many corners joined."""
     from scipy.spatial import cKDTree
     parted = joined = 0
     groups = [g for g in range(len(mesh.groups)) if mesh.material(g).split('/')[-1] in skin]
+    held = meets(mesh, others) if groups else None
     for _ in range(40 if groups else 0):
         edges, owner = open_edges(mesh)[:2]
         edges = edges[np.isin(mesh.group[owner], groups)]
@@ -283,8 +294,10 @@ def zip_edges(mesh, near, skin, see_through=()):
             to = np.arange(len(mesh.v))
             taken = np.zeros(len(mesh.v), bool)
             for a, b in pairs:
-                if not taken[a] and not taken[b]:
+                if not taken[a] and not taken[b] and not (held[a] and held[b]):
                     taken[a] = taken[b] = True
+                    if held[b]:
+                        a, b = b, a
                     to[b] = a
             normal, size = mesh.normals()
             t = to[mesh.f[:, :, 0]]
@@ -311,8 +324,9 @@ def zip_edges(mesh, near, skin, see_through=()):
         p = mesh.v[node] - a[edge]
         along = (p * ab[edge]).sum(axis=1) / np.maximum(length[edge], 1e-30)
         off = np.linalg.norm(p - (along / np.maximum(length[edge], 1e-30))[:, None] * ab[edge], axis=1)
+        shared = held[edges[edge, 0]] & held[edges[edge, 1]]
         ok = (along > near) & (along < length[edge] - near) & (off <= near) & \
-            (node != edges[edge, 0]) & (node != edges[edge, 1])
+            (node != edges[edge, 0]) & (node != edges[edge, 1]) & (~shared | (held[node] & (off <= MEET)))
         edge, node, off = edge[ok], node[ok], off[ok]
         if not len(edge):
             break
@@ -450,13 +464,45 @@ def stops(mesh, near, skin):
     return nodes[who[lead]], place[lead], far[lead]
 
 
-def seat(mesh, near, skin, see_through=()):
+MEET = 0.0003            # a corner this near another part of the aircraft meets it there, in metres: FLAT and half
+
+
+def meets(mesh, others):
+    """Which of the model's points meet another part of the aircraft, `others` as its triangles' corners: those of
+    the model's open edges that lie on it, within MEET. Where two parts were cut from one surface, as a wing and its
+    aileron were at the hinge, their edges still meet point for point, and a corner that is moved from there opens
+    a step between the two, through which the sky shows: the Sopwith Pup's upper wing had its edge seated on its own
+    under sheet, a millimetre below its aileron's, and showed a line of sky along each aileron (28 December)."""
+    from scipy.spatial import cKDTree
+    out = np.zeros(len(mesh.v), bool)
+    if others is None or not len(others) or not len(mesh.f):
+        return out
+    nodes = np.unique(open_edges(mesh)[0])
+    if not len(nodes):
+        return out
+    middle = others.mean(axis=1)
+    reach = np.linalg.norm(others - middle[:, None], axis=2).max(axis=1)
+    found = cKDTree(mesh.v[nodes]).query_ball_point(middle, reach + MEET)
+    count = np.array([len(f) for f in found])
+    if not count.sum():
+        return out
+    which = np.repeat(np.arange(len(others)), count)
+    node = nodes[np.concatenate([f for f in found if f]).astype(np.int64)]
+    far = apart(mesh.v[node], others[which, 0], others[which, 1], others[which, 2])
+    out[node[far <= MEET]] = True
+    return out
+
+
+def seat(mesh, near, skin, see_through=(), others=None):
     """Seats the skin's open edges on the skin they stop over. Its sheets lap in places, as the fabric of one bay
     does over the next at a rib: the edge of the upper one ends in the air, a millimetre above the lower, and between
     the two the eye looks into the wing, at the inner faces, or at the sky where those are gone. A corner of an open
-    edge that stops within `near` of the skin, by stops(), is moved onto it. Returns how many were moved."""
+    edge that stops within `near` of the skin, by stops(), is moved onto it; but not one that meets another part of
+    the aircraft, of `others` by meets(), which ends in no air. Returns how many were moved."""
     nodes, place, far = stops(mesh, near, skin)
     move = far > 1e-7
+    if move.any():
+        move &= ~meets(mesh, others)[nodes]
     mesh.v[nodes[move]] = place[move]
     return int(move.sum())
 
@@ -648,10 +694,12 @@ CELLS = 4096             # the cells across a picture, and
 TILES = 4                # the most pictures across the model: it is drawn in tiles, each a picture
 EYE_CELLS = 4096         # the cells across each of the six ways the pilot looks: 46 to a degree, as a wide screen has
 LEAN = 0.2               # how far the pilot's head leans from where the eye rests, in metres
+LENSES = (0.01, 0.05, 0.075, 0.1)   # how near the pilot's eye a picture begins, in metres: see seen()
 SHUT = 0.001             # a hairline in the skin is shut that is no wider than twice this, in metres
 SLACK = 0.0001           # how far behind a shut hairline's level a triangle may lie and still be seen, in metres
 SMALL = 4.0              # a triangle of fewer cells than this may show and yet never be drawn
-RINGS = 3                # how many triangles deep the small ones are kept beside one that is drawn
+RINGS = 3                # how many triangles deep the small ones are kept beside one that is drawn, and the large
+LARGE = 0.001            # a triangle of this area or more, in square metres, is large: 10 cm2
 
 
 def directions(count):
@@ -1095,11 +1143,21 @@ def seen(mesh, own=(), eye=None, poses=(), skin=()):
     """Which triangles anybody can see: from far off in every direction, and from the pilot's eye, as the game
     draws the model, where a face that is turned away is neither drawn nor hides anything. A triangle is seen if it
     is drawn in any of the pictures. One too small for that to be sure is seen if it lies beside one that is, in the
-    same surface. The materials that only the aircraft's own pilot is shown, `own`, are left out of a second round:
+    same surface, and so is a large one: the model is looked at from some hundreds of directions, and a large
+    triangle that is hidden but for a corner shows from fewer than those find, and shows much when it does. The
+    Nieuport 17's rudder is two sheets of fabric, each drawn on both faces and open beneath, whose inner faces are
+    fans of a few triangles: those that went showed the sky in a line of dots, from below, with the rudder held
+    over. The materials that only the aircraft's own pilot is shown, `own`, are left out of a second round:
     the others see what they'd hide. `poses` are the model's company, by company(): it is drawn once with each,
     which hides what it hides and is not itself looked for; with none, the model is drawn alone. `skin` names the
     materials of the skin: nothing is seen through a hairline between its sheets that is no wider than twice SHUT,
-    from far off; the pilot's eye is too near for that."""
+    from far off; the pilot's eye is too near for that.
+
+    The game draws nothing that stands within 5 cm of the pilot's eye, measured along his view (CG_COCKPIT_NEAR): a
+    sheet nearer than that is cut away, toward the edge of the screen one up to twice as far, and what lay behind
+    it shows. So the pilot's eye looks through several lenses, LENSES, the nearest for what is close to him and the
+    rest for what the game shows behind it. The Nieuport 17's eye rests 16 mm above the decking behind the cockpit:
+    looking back, its pilot sees the sheet under that decking, which went while one lens was looked through."""
     casts, both = materials(mesh)
     hidden = np.isin(mesh.group, [g for g in range(len(mesh.groups)) if mesh.material(g).split('/')[-1] in own])
     corners = mesh.v[mesh.f[:, :, 0]]
@@ -1173,13 +1231,15 @@ def seen(mesh, own=(), eye=None, poses=(), skin=()):
         for lean in [(i, j, k) for i in (-1, 0, 1) for j in (-1, 0, 1) for k in (-1, 0, 1)]:
             at = np.asarray(eye, float) + np.array(lean) * LEAN
             for forward, up in ways:
-                pictures.draw(inside(at, np.array(forward, float), np.array(up, float), 0.01, 4 * radius))
+                for near in LENSES:
+                    pictures.draw(inside(at, np.array(forward, float), np.array(up, float), near, 4 * radius))
         visible |= pictures.drawn[:-1]
         pictures.close()
 
-    # the small ones beside a seen one: across an edge that both run along, each its own way, and not folded back
+    # the small ones beside a seen one, and the large: across an edge that both run along, each its own way, and not
+    # folded back
     normal, size = mesh.normals()
-    small = size / 2 < SMALL * (2 * radius / cells) ** 2
+    small, large = size / 2 < SMALL * (2 * radius / cells) ** 2, size / 2 >= LARGE
     t = mesh.f[:, :, 0]
     n = len(mesh.v)
     forth = np.concatenate([t[:, k] * n + t[:, (k + 1) % 3] for k in range(3)])
@@ -1198,7 +1258,7 @@ def seen(mesh, own=(), eye=None, poses=(), skin=()):
     for _ in range(RINGS):
         beside = np.zeros(len(t), bool)
         beside[pairs[visible[pairs[:, 1]], 0]] = True
-        more = beside & small & ~visible
+        more = beside & (small | large) & ~visible
         if not more.any():
             break
         visible |= more
@@ -1281,7 +1341,7 @@ class Surface:
         return far
 
 
-def flatten(mesh, flat=FLAT, paint=PAINT, shade=SHADE, grey=GREY, rounds=8, turn=TURN):
+def flatten(mesh, flat=FLAT, paint=PAINT, shade=SHADE, grey=GREY, rounds=8, turn=TURN, keep=None):
     """Takes out each corner that its surface does not need: one whose triangles can be drawn from a neighbour and
     leave every point that the surface went through within `flat` of it, with the paint, the shading and the baked
     occlusion where they were. A corner on an edge of the surface, or on a line where its paint, its shading or its material parts, goes
@@ -1293,6 +1353,11 @@ def flatten(mesh, flat=FLAT, paint=PAINT, shade=SHADE, grey=GREY, rounds=8, turn
     hull and its middle well inside it. Nor does a triangle face more than `turn` away from the surface that was
     read at any place on it: within `flat` alone a wire of 3 mm, round in eighteen sides, keeps six, and is an eighth
     narrower from where the pilot sits. With `turn` it keeps nine, and its width to a thirtieth.
+
+    The points that `keep` marks stay: those that meet another part of the aircraft, by meets(). Two parts that
+    were cut from one surface share the corners along the cut, and each is flattened alone: where one lost a corner
+    that the other kept, the two edges lay up to `flat` apart there, and the sky showed between them in dots, as it
+    did from the Sopwith Pup's seat between its upper wing and the centre section.
     Returns how many corners went."""
     V = mesh.v
     F = mesh.f
@@ -1365,7 +1430,7 @@ def flatten(mesh, flat=FLAT, paint=PAINT, shade=SHADE, grey=GREY, rounds=8, turn
 
     def attempt(v):
         ring = at[v]
-        if not ring:
+        if not ring or (keep is not None and keep[v]):
             return False
         if len(lined[v]) == 0:
             near = set()
@@ -1513,7 +1578,9 @@ def flatten(mesh, flat=FLAT, paint=PAINT, shade=SHADE, grey=GREY, rounds=8, turn
 # or the sky shows along every rib. A gap between two closed bodies is not the skin's: its cowl stands 1 to 2.5 mm
 # from its hull, no edge of either is open, and named as skin they lost what shows through that gap.
 SKIN = {
+    'nieuport-17': ('ali',),
     'pfalz-d3': ('wings',),
+    'rumpler-c4': ('wings',),
     'siemens-schuckert-d4': ('wings',),
 }
 
@@ -1539,6 +1606,43 @@ def config(directory):
     return own, eye
 
 
+MIRROR = 0.0005    # how near a triangle's mirror image lies to the surface that is it, in metres
+
+
+def mirrored(mesh, shows):
+    """Which of the triangles that are not seen are the mirror image, left for right, of a surface that is. An
+    aircraft is the same to left and to right, and the directions that it is looked at from are not: the sheet under
+    a lapped panel is seen through the slot under the panel's edge, from one direction in a thousand, and it went
+    from the left of the Dolphin's fuselage and stayed on the right, and the sky showed where it had been. What is
+    seen on one side is seen on the other. The two sides are not cut into the same triangles, so it is the middle
+    of the triangle whose image must lie in a seen triangle that faces as the image does: the other face of a sheet
+    does not. A part that is all to one side, as a wing is, has no image in itself."""
+    from scipy.spatial import cKDTree
+    out = np.zeros(len(shows), bool)
+    normal, size = mesh.normals()
+    lit, dark = np.flatnonzero(shows & (size > 1e-12)), np.flatnonzero(~shows & (size > 1e-12))
+    if not len(lit) or not len(dark):
+        return out
+    flip = np.array((1, 1, -1))
+    p = mesh.v[mesh.f[:, :, 0]]
+    middle = p.mean(axis=1)
+    reach = 1.5 * np.linalg.norm(p - p[:, [1, 2, 0]], axis=2).max(axis=1)
+    tree = cKDTree(middle[lit])
+    image = middle[dark] * flip
+    for k, at, near in zip(dark, image, tree.query_ball_point(image, reach[dark])):
+        j = lit[near]
+        j = j[normal[j] @ (normal[k] * flip) > 0.9]
+        if not len(j):
+            continue
+        a, u, v, w = p[j, 0], p[j, 1] - p[j, 0], p[j, 2] - p[j, 0], at - p[j, 0]
+        uu, uv, vv, wu, wv = (u * u).sum(1), (u * v).sum(1), (v * v).sum(1), (w * u).sum(1), (w * v).sum(1)
+        den = uu * vv - uv * uv
+        s, t = (vv * wu - uv * wv) / den, (uu * wv - uv * wu) / den
+        off = np.abs((w * normal[j]).sum(1))
+        out[k] = bool(((s >= -0.01) & (t >= -0.01) & (s + t <= 1.01) & (off < MIRROR)).any())
+    return out
+
+
 def thin(directory, only=(), report=False, lay=False):
     """Thins the OBJs of an aircraft's directory, or those named. `lay` lays a lip under each hinge line."""
     import fnmatch, time, types
@@ -1547,6 +1651,23 @@ def thin(directory, only=(), report=False, lay=False):
     patterns, eye = config(directory)
     hang = hinges(directory)
     total = [0, 0]
+    on = stands_on(directory)
+    placed = set(on) | set(on.values())          # the parts that stand in the aircraft's own axes
+    read = {}
+
+    def others(model):
+        """The other parts that the model stands among, as their triangles' corners, for meets(): each as it is
+        now. A part that spins, or a gunner's, has axes of its own, and meets nothing."""
+        if model not in placed:
+            return None
+        found = []
+        for m in sorted(placed - {model}):
+            if m not in read and os.path.exists(os.path.join(directory, m)):
+                part = Mesh(os.path.join(directory, m))
+                read[m] = part.v[part.f[:, :, 0]]
+            if m in read:
+                found.append(read[m])
+        return np.concatenate(found) if found else None
 
     def shown(model, alone=False):
         """The model with what can't be seen gone: alone, or with its company. None if it is thinned already."""
@@ -1559,16 +1680,19 @@ def thin(directory, only=(), report=False, lay=False):
         clear = {mesh.material(g).split('/')[-1] for g in np.unique(mesh.group[both & ~casts])}
         was = len(mesh.f)
         gone, again = repeats(mesh, clear)
-        parted, joined = zip_edges(mesh, NEAR, skin, clear)
-        seated = seat(mesh, SEAT, skin, clear)
+        beside = others(model)
+        parted, joined = zip_edges(mesh, NEAR, skin, clear, beside)
+        seated = seat(mesh, SEAT, skin, clear, beside)
         where, poses = eye if model == name + '.obj' else None, () if alone else company(directory, model, hang)
         shows = seen(mesh, own, where, poses)
+        shows |= mirrored(mesh, shows)
         mesh.keep(shows)
         unseen = int((~shows).sum())
-        more = zip_edges(mesh, SEAM, skin, clear)
+        more = zip_edges(mesh, SEAM, skin, clear, beside)
         if more[0] or more[1]:
             # the sheets are joined now: what showed through the hairlines between them alone is seen no more
             shows = seen(mesh, own, where, poses)
+            shows |= mirrored(mesh, shows)
             mesh.keep(shows)
             unseen += int((~shows).sum())
         repeats(mesh, clear)
@@ -1597,7 +1721,7 @@ def thin(directory, only=(), report=False, lay=False):
         lipped = lips(mesh, [(rest[m], pivot, axis) for m, pivot, axis, _, _ in hang.get(model, ()) if m in rest],
                       skin, clear) if lay else 0
         before = types.SimpleNamespace(v=mesh.v, f=mesh.f.copy())
-        corners = flatten(mesh)
+        corners = flatten(mesh, keep=meets(mesh, others(model)))
         far = drift(before, mesh)[0][0] if corners else 0.0
         total[0] += was
         total[1] += len(mesh.f)
@@ -1609,6 +1733,7 @@ def thin(directory, only=(), report=False, lay=False):
         assert far <= FLAT + GRID, 'the surface came %.2f mm from where it was read' % (far * 1e3)
         if not report:
             mesh.write()
+            read.pop(model, None)
     if total[0]:
         print('%s: %d triangles of %d' % (name, total[1], total[0]), flush=True)
 

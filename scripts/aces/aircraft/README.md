@@ -38,19 +38,22 @@ first, by its own `spad-s13/hinge.py`, and is no longer round to its skins: a ro
 skins read as one sheet that bends. Its skins now stop 10 mm short of the hinge line, behind a dark groove, with the
 round inside it.
 
-`../acthin.py <aircraft>` comes after it, for every aircraft (Jay, 28 December): it
-takes out the repeats, the triangles that nobody can see and the corners that a flat area does not need, closes the
-hairlines in the skin that `../acweld.py` welds, and carries each vertex's grey. A model whose skin is sheets with
-an inner face upon each, as the Siemens-Schuckert D.IV's bays of fabric are, hides the hairlines between its sheets
-behind the inner faces, which go: name its skin's materials in the script's `SKIN`, or the sky shows along every
-rib. The surface stays within a fifth of a
-millimetre of where it was, and each run says how far it came. A hinge is left as it is modelled, its gap open, and
-what shows through the gap stays; `--lips` lays a lip under each hinge line instead, as the Caudron G.4 has. Each part
-is looked at with its company, the parts it is fixed to
-and the control surfaces that hang from it, so thin an aircraft whole. A thinned OBJ is marked, is not thinned again, and
-`../acocclusion.py` leaves it as it is. Thinning is the end of the line: the recipes that paint a model read its
-triangles, and paint a thinned one differently, so an aircraft's `rebuild.sh` stops at a thinned model. To change
-anything earlier, bring back the OBJs from the commit before it was thinned (its `NOTES.md` names it) and rebuild.
+`../acthin.py <aircraft>` comes after it, for every aircraft (Jay, 28 December): it takes out the repeats, the
+triangles that nobody can see and the corners that a flat area does not need, closes the hairlines in the skin that
+`../acweld.py` welds, and carries each vertex's grey. A model whose skin is sheets with an inner face upon each, as
+the Siemens-Schuckert D.IV's bays of fabric are, hides the hairlines between its sheets behind the inner faces,
+which go: name its skin's materials in the script's `SKIN`, or the sky shows along every rib. The surface stays
+within a fifth of a millimetre of where it was, and each run says how far it came. A hinge is left as it is
+modelled, its gap open, and what shows through the gap stays; `--lips` lays a lip under each hinge line instead, as
+the Caudron G.4 has. A corner that meets another part, as a wing's edge meets its aileron's, is neither moved nor
+taken out, so the two go on sharing their corners. What is seen on one side of the aircraft stays on the other
+too, and so does what the pilot sees behind whatever stands within 5 cm of his eye, which the game does not draw,
+and a triangle of 10 cm2 or more that borders a seen one. Each part is looked at with its company, the parts it is
+fixed to and the control surfaces that hang from it, so thin an aircraft whole. A thinned OBJ is marked, is not
+thinned again, and `../acocclusion.py` leaves it as it is.
+Thinning is the end of the line: the recipes that paint a model read its triangles, and paint a thinned one
+differently, so an aircraft's `rebuild.sh` stops at a thinned model. To change anything earlier, bring back the
+OBJs from the commit before it was thinned (its `NOTES.md` names it) and rebuild.
 
 `../acdecimate.py <aircraft>` comes last of all, for an aircraft that thinning leaves over 250,000 triangles, its
 cockpit's with them, which is the most that one may have (Jay, 27 December). Blender collapses each material's
