@@ -553,9 +553,10 @@ $(SEASONS:%=$(GAME)/textures/$(1)/ground-%.jpg): $(GAME)/textures/$(1)/ground-%.
 	$$(ROAD_WIDTHS_$(1)) $$(RAILS_$(1))
 
 $(GAME)/scenarios/$(1)/_roads.ent: $(IMAGES_DIR)/$(1)-heightmap.png $(IMAGES_DIR)/$(1)-terrain.png $(VEHICLES)/$(1).json \
-		$(MAPS_DIR)/$(1).map $(TOOLS)/terrainfu/roadnet.py $(TOOLS)/terrainfu/ground.py $(if $($(1)_BRIDGES),$(1)-bridges.json)
+		$(MAPS_DIR)/$(1).map $(TOOLS)/terrainfu/roadnet.py $(TOOLS)/terrainfu/ground.py $(if $($(1)_BRIDGES),$(1)-bridges.json) \
+		$(if $($(1)_BOXES),$(wildcard $(1)-landmarks.json))
 	$$(TERRAINFU) roadnet $(IMAGES_DIR)/$(1)-terrain.png $$@ --hubs $(VEHICLES)/$(1).json --size $$($(1)_SIZE) \
-	--heights $$< --z-range $$($(1)_Z) --map $(MAPS_DIR)/$(1).map $$(if $$($(1)_BOXES),,--buildings $(BUILDINGS)) $$(ROAD_WIDTHS_$(1)) \
+	--heights $$< --z-range $$($(1)_Z) --map $(MAPS_DIR)/$(1).map $$(if $$($(1)_BOXES),$(if $(wildcard $(1)-landmarks.json),--landmarks $(1)-landmarks.json),--buildings $(BUILDINGS)) $$(ROAD_WIDTHS_$(1)) \
 	$(if $($(1)_BRIDGES),--bridges $(1)-bridges.json)
 
 check-roads-$(1): $(GAME)/scenarios/$(1)/_roads.ent
