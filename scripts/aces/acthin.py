@@ -1517,11 +1517,22 @@ class Surface:
         return far
 
 
+def weights(p, t):
+    """A point's weights of a triangle's three corners, at the place in the triangle that is nearest it or nearly."""
+    e1, e2, r = t[1] - t[0], t[2] - t[0], p - t[0]
+    d11, d12, d22 = e1 @ e1, e1 @ e2, e2 @ e2
+    den = max(d11 * d22 - d12 * d12, 1e-30)
+    b, c = (d22 * (r @ e1) - d12 * (r @ e2)) / den, (d11 * (r @ e2) - d12 * (r @ e1)) / den
+    w = np.clip([1 - b - c, b, c], 0, 1)
+    return w / w.sum()
+
+
 def flatten(mesh, flat=FLAT, paint=PAINT, shade=SHADE, grey=GREY, rounds=8, turn=TURN, keep=None):
     """Takes out each corner that its surface does not need: one whose triangles can be drawn from a neighbour and
     leave every point that the surface went through within `flat` of it, with the paint, the shading and the baked
-    occlusion where they were. A corner on an edge of the surface, or on a line where its paint, its shading or its material parts, goes
-    only along that line, and only if the line stays within `flat` too; one where three such lines meet stays.
+    occlusion where they were, the occlusion measured at the point itself as well. A corner on an edge of the
+    surface, or on a line where its paint, its shading or its material parts, goes only along that line, and only if
+    the line stays within `flat` too; one where three such lines meet stays.
 
     The surface is held to where it was read, both ways: each point that it went through stays within `flat` of the
     triangles that are drawn now, and those triangles lie within `flat` of the ones that were read, all over, and
@@ -1685,6 +1696,21 @@ def flatten(mesh, flat=FLAT, paint=PAINT, shade=SHADE, grey=GREY, rounds=8, turn
             far = distances(V[points], new)
             nearest = far.argmin(axis=1)
             if far[np.arange(len(points)), nearest].max() > flat:
+                continue
+            # and the occlusion baked at the point is what the triangles drawn over it give there. The fit above is
+            # over three dimensions: where the surface bends by a degree or two beside the point, it takes the bend
+            # for the cause of a step in the occlusion there, and the step was drawn out over the next triangle (the
+            # Sopwith Snipe's centre section beside the trim of its cut-out: a shadow 3 cm wide where a line was)
+            for i in np.nonzero(far[0] <= flat)[0]:
+                if size_now[i] <= 1e-13:
+                    continue
+                kind = list(fw[stay[i]])
+                own = kind[where[i]]
+                kind[where[i]] = to[own]
+                if abs(weights(V[v], new[i]) @ greys[kind, 0] - greys[own, 0]) > grey:
+                    ok = False
+                    break
+            if not ok:
                 continue
             if lined[v]:
                 w_ = next(q for q in lined[v] if q != u)
