@@ -343,10 +343,13 @@ grappa_HALF = 10000
 grappa_Z = 0 2000
 grappa_XCF = --heightmap-pixels 4096
 grappa_FRONT = --pixels 4096
-grappa_GROUND = --cell 188 --preset grappa --snowline 1150
+grappa_GROUND = --cell 188 --preset grappa --snowline 1150 --front-relief 3.55
 grappa_BAND = -8 3
 grappa_DETAIL = 15
 grappa_SETTLED = 1
+grappa_AERODROMES = --preset grappa --steep-wall 25 --cross 6633 2382 6045 1509
+grappa_ROADS = --road-width 6 8
+grappa_BRIDGES = 1
 grappa_TERRAIN = --cell 188 --tolerance 12 --finest 31 --shore 31 --shore-width 6 --base -64 --sky-box 7000 \
 	--water-margin 2 --water-river-depth 5
 # the land is lost in the haze farther off, so that the mountains show, and the clouds ride above Grappa
@@ -525,7 +528,7 @@ $(GAME)/scenarios/$(1)/_roads.ent: $(IMAGES_DIR)/$(1)-heightmap.png $(IMAGES_DIR
 
 check-roads-$(1): $(GAME)/scenarios/$(1)/_roads.ent
 	$$(PYTHON) $(TOOLS)/check_roads.py $$< $(IMAGES_DIR)/$(1)-terrain.png --size $$($(1)_SIZE) --hubs $(VEHICLES)/$(1).json \
-	--heights $(IMAGES_DIR)/$(1)-heightmap.png --z-range $$($(1)_Z)
+	--heights $(IMAGES_DIR)/$(1)-heightmap.png --z-range $$($(1)_Z) --map $(MAPS_DIR)/$(1).map
 
 endef
 
