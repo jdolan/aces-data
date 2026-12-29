@@ -215,9 +215,14 @@ argonne_HALF = 9000
 argonne_Z = 100 400
 argonne_XCF = --heightmap-pixels 4096
 argonne_FRONT = --pixels 4096
-argonne_GROUND = --cell 120 --preset argonne
+argonne_GROUND = --cell 120 --preset argonne --front-relief 3.55
 argonne_BAND = -8 3
 argonne_SETTLED = 1
+argonne_AERODROMES = --preset argonne
+argonne_ROADS = --road-width 6 8
+argonne_BRIDGES = 1
+argonne_RAILS = 1
+argonne_RAILS_ARGS = --village-spur 0
 argonne_TERRAIN = --cell 188 --tolerance 6 --finest 23 --shore 23 --shore-width 6 --base 36 --sky-box 6000 \
 	--water-margin 2 --water-river-depth 5
 argonne_BUILDINGS = --city-density 0.1 --village-radius 180 \
