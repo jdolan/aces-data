@@ -79,11 +79,31 @@
   own, gives the hub each face of the blued steel that has the hub on two of its sides (`../../acteeth.py`), laid on
   the hub's tile: 42 faces, 50 cm2. The plate's back, which faces the engine, stays blued. No point moves.
   `convert.sh` runs it after `acmend.py`. Drawn before and after by the processor; not seen in the game.
-  - **Not mended, and not known to show:** where the metal nose ends against the canvas, a ring about the fuselage
-    at x 1.41 to 1.68, 31 faces are in teeth the same way (16 of the canvas in the nose, 15 of the nose in the
-    canvas, 150 cm2). Both draw the fuselage's skin, so only the finish differs, which the processor's pictures do
-    not show; `../../acnose.py --line` finds no edge of paint to cut there. If it shows in the sun, `mend.py` can
-    take them with one more call of `acteeth.straighten()`, to `nose`, of `fuselage`, with no laying.
+- **29 December: the nose's edge against the canvas levelled** (the Orchestrator saw it in the game, in the thinned
+  model and the one before alike: "a ragged, stepped edge down the whole side, seen from 1.7 m out", in the open on
+  every Snipe). The nose's metal ends against the canvas all round the fuselage, aslant: x 1.41 at the keel, 1.67 at
+  the top. The model's maker gave the metal its part of the skin by whole faces, and the faces' rows run upright, so
+  the edge went down each side in steps: 3.89 m of edge, 42 steps, 1.38 m of them, as much as 23 mm to either side of
+  the plane that it follows. The two materials lie on different parts of the fuselage's skin, the one grey and the
+  other olive, so the steps were in the paint and not in the finish alone (the earlier line here, that only the finish
+  differed, was wrong; `../../acnose.py --line` found nothing to cut because the paint ends along the faces' edges).
+  `acteeth.straighten()` does not help: few of these faces have the other material on two sides.
+  - `../../acteeth.py` has `level()` for it, and `mend.py` calls it with the plane `NOSE`, fitted to the edge as it
+    was (left x = 0.255 y + 1.487, right x = 0.253 y + 1.488, OBJ axes). It cuts the faces that the plane crosses
+    within 5 cm of the edge, and gives each piece on the wrong side to the other material, in the paint of the face
+    beside it: that face's own texture coordinates at the corners they share, the third a quarter of the piece's depth
+    inside that face. 174 edges cut, 178 faces made 522, 81 pieces to the nose (57 cm2) and 99 to the canvas (81 cm2).
+    The edge is 3.21 m now, with 4 steps left, 1.5 cm of them: 5.5 mm over 12 mm at (1.43, -0.21, 0.46), under the
+    lower wing's root, 2.9 mm over 34 mm at the keel, 1.4 mm over 3 mm on the right side.
+  - No point of the model moves: the cuts are in the faces' own planes. The airframe has 87,624 triangles, 344 more,
+    and the aircraft 144,241. The edges that one face alone uses went from 14,126 to 14,130: four of the cut edges
+    were open already. It was done on the thinned model, which stays marked as thinned; a rebuild does it before the
+    thinning.
+  - A piece's paint is its neighbour's, turned over along their common edge, so the normal map's grain is mirrored on
+    a strip 5 to 23 mm wide at the edge. On sheet metal and doped canvas that was not seen in the processor's pictures.
+  - Drawn before and after by the processor (`aces-sources/tools/mend/look.py`), from the Orchestrator's eye on both
+    sides and from below, and square from the left with each face's material and its paint: one straight edge, no
+    streak in the paint. Not seen in the game.
 - **29 December: the aircraft is thinned whole.** It had 220,685 triangles all-in. `../../acthin.py sopwith-snipe` takes
   out what nobody can see and the corners that a flat area does not need, of every part: it has 143,897. The airframe
   went from 141,343 to 87,280, the tail from 8,989 to 6,135, the wings from 16,729 and 16,739 to 11,118 and 11,221,
