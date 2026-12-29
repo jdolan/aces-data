@@ -279,9 +279,9 @@ D.III's textures and are under its licence, models-albatros-d3.license.txt.
 
 The aircraft is thinned (2026-12-28), by scripts/aces/acthin.py, of the triangles that nobody can see
 and of the corners that a flat area does not need: it had 284,297 triangles in all its parts, 279,997
-without the two ailerons that were drawn twice, and has 182,780. What is in front from no direction
-about the aircraft, nor from the pilot's eye, with the control surfaces at rest or hard over, is out:
-the inner face of every sheet of its fabric was that, and the bays of fabric, which met without sharing
-their corners, are joined. The two slits in its tailplane and elevator, 3 mm wide and clean through,
+without the two ailerons that were drawn twice, and has 187,549. What is in front from no direction
+about the aircraft, nor from the pilot's eye wherever his head leans, with the control surfaces at rest
+or hard over, is out: the inner face of every sheet of its fabric was that, and the bays of fabric,
+which met without sharing their corners, are joined. The two slits in its tailplane and elevator, 3 mm wide and clean through,
 0.44 m to each side, are closed by scripts/aces/aircraft/siemens-schuckert-d4/slits.py. No part that
 shows is dropped; each vertex keeps the occlusion that was baked for it.

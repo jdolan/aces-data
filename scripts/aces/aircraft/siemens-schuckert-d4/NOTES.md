@@ -65,8 +65,8 @@ cowl's seams and rivets, and a grain on the paint, iron and cockpit, with `../..
   pieces of one aileron. They are dropped, from `aircraft.json` and from the folder (Jay, 28 December: "We should
   definitely drop duplicate parts"): 279,997.
 - `../../acthin.py siemens-schuckert-d4` takes out what nobody can see and the corners that a flat area does not
-  need, of every part: 182,780. The airframe 113,341 of 165,109, the wings 18,877 and 18,975 of 37,514 and 37,454,
-  the tail 5,016 of 6,082. No lip is laid at a hinge.
+  need, of every part: 187,549. The airframe 115,547 of 165,109, the wings 19,235 and 19,037 of 37,514 and 37,454,
+  the tail 5,048 of 6,082. No lip is laid at a hinge.
 - Its fabric, `wings`, is named in acthin's `SKIN`. It is bays, rib to rib, whose edges lie a tenth of a millimetre
   apart and share no corner, and every sheet has an inner face upon it: 58% of the material. The inner faces hid the
   hairlines. Without the skin named they went and the sky showed along every rib; with it the bays are joined once
@@ -74,12 +74,27 @@ cowl's seams and rivets, and a grain on the paint, iron and cockpit, with `../..
   nothing joins, and what shows between them stays.
 - `slits.py` closes the two slits in the horizontal tail. The X-Plane model cuts the tailplane and the elevator in
   three across the span, and the pieces stood 3.0 mm apart at 0.44 m to each side: a line of sky clean through,
-  before any thinning. 44 corners of `tail.obj` and 40 of `elevator.obj` are brought to the middle of each pair.
-- Checked by `aces-sources/tools/thin/check.py` against the models before: of 450 million pixels in 651 pictures
-  (the whole aircraft, every part from 1.6 m, the pilot's eye, the seat; control surfaces at rest and hard over each
-  way) 179,591 differ, most of them edges that the joining moved by up to 2 mm, 50,349 in patches, nearly all where
-  the tail's slits closed, and 49 show sky where none was. The survey of cracks (`aces-sources/tools/seams`): 27.2 m
-  to 16.8 m, and about 2.5 m of it shows sky before and after, now all at the nose, between the cowl and the hull.
-  `check_aces` 235 of 235. Not in the game.
-- To change anything earlier, bring back the OBJs from the commit before this one.
+  before any thinning. 56 corners of `tail.obj` and 36 of `elevator.obj` are brought to the middle of each pair.
+- Checked by `aces-sources/tools/thin/check.py` against the models before: of 450 million pixels in 651 pictures (the
+  whole aircraft, every part from 1.6 m, the pilot's eye, the seat; control surfaces at rest and hard over each way)
+  164,366 differ, most of them edges that the joining moved by up to 2 mm, 44,213 in patches, nearly all where the
+  tail's slits closed; 2,056 show sky where none was, 40 of them through the skin. The survey of cracks
+  (`aces-sources/tools/seams`): 27.2 m to 18.0 m, and sky shows through 2.4 m of it before and 2.2 m after, nearly all
+  at the nose, between the cowl and the hull. Each of the 17 places where it finds sky after was drawn with this model
+  and with the first thinning's (`cracklook.py`): the same picture on both, but for the rudder's, which is shorter now.
+  `check_aces` passes. Not in the game.
+- **Thinned twice, the second time (29 December) for the seat.** The first thinning (182,780 triangles) shut hairlines
+  in the pictures from the pilot's eye, as it does in those from outside, and took faces that a head which leans in the
+  cockpit sees: 3,113 pixels of sky from the seat, the most at the upper ailerons' outer ends at full travel, about
+  (1.29, 1.09, +-4.20), on the rudder and in the airframe. `acthin.py` shuts no hairline from an eye now, and looks from
+  where the eye rests and from some 900 places in open air within 20 cm of it (21 of the 26 corners of that box are in
+  open air here). Every part is thinned again from the models of 2f4b68f2, after `slits.py`. The airframe keeps 2,206
+  triangles more and the other parts some hundreds between them, as `acthin.py` has changed since the first thinning:
+  each part is looked at from the seat behind its company, and a corner that meets another part stays where it is.
+- Checked from the seat by `aces-sources/tools/thin/seat.py` against the models before: from where the eye rests and
+  from 48 places in open air about it, 4,050 pictures of 16 million pixels at the scale of the zoom. 20 pixels show sky
+  where none was near, none of them in a patch and none from where the eye rests; the most in one picture is 3, at the
+  rudder's hinge at full travel, 3.3 m off. 14,021 pixels of sky that the models before show are gone by the same count.
+  The first thinning showed 3,113, 8 of them from where the eye rests.
+- To change anything earlier, bring back the OBJs from 2f4b68f2, the commit before the first thinning.
 
