@@ -54,7 +54,8 @@
   { "section": "Vehicles", "credits": [
     {"who": "Jay Dolan, with Meshy (meshy.ai)", "what": "The Liberty truck, the German lorry and the railway goods van", "terms": "CC BY 4.0"},
     {"who": "pasquill", "what": "Jinty low poly bake., the Jinty tank engine, from Sketchfab", "terms": "CC BY 4.0"},
-    {"who": "fabirbige", "what": "British V-class Destroyer WW1, from Sketchfab", "terms": "CC BY 4.0"}
+    {"who": "fabirbige", "what": "British V-class Destroyer WW1, from Sketchfab", "terms": "CC BY 4.0"},
+    {"who": "sayoend", "what": "17m Motor Pinnace, from CGTrader"}
   ] },
   { "section": "Trees and grass", "credits": [
     {"who": "FlightGear's authors", "what": "The trees seen from the air", "terms": "GPL 2"},

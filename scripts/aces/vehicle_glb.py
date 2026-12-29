@@ -95,6 +95,14 @@ VEHICLES = {
         'wheels': {'names': ('front', 'middle', 'rear'), 'at': (2.573, 0.159, -2.466), 'radius': 0.722, 'height': 0.735,
                    'reach': 0.78, 'inner': 0.60, 'outer': 0.93},
     },
+    'motor-pinnace': {
+        'title': 'Motor pinnace',                           # a ship's boat, 17 m, by sayoend on CGTrader
+        'kind': 'water', 'served': [1914, 1918], 'teams': 'entente', 'own': 'team1',
+        'front': (0, 1), 'length': 17.78, 'waterline': 0.0,
+        'health': 160, 'points': 3, 'speed': 6.0, 'radius': 40.0, 'gap': 8.0, 'accel': 1.0, 'brake': 1.5,
+        'gain': None, 'civilian': ('hue', 0.0),
+        'roof': None,
+    },
     'closed-rail-car': {
         'title': 'Closed van',                              # a 10-ton covered goods van, as every railway had them
         'kind': 'rail', 'served': [1914, 1918], 'teams': 'civilian entente central', 'own': 'team1', 'other': GREY_TINT,
@@ -365,9 +373,13 @@ def write_jpeg(im, path):
 
 def colour_maps(js, binary, size, gain):
     """The model's base colour, its normal map (DirectX) and its specularmap."""
-    base = np.asarray(image(js, binary, 0).convert('RGB').resize((size, size), Image.LANCZOS)).astype(float) / 255
-    rough_metal = np.asarray(image(js, binary, 1).convert('RGB').resize((size, size), Image.LANCZOS)).astype(float) / 255
-    normal = np.asarray(image(js, binary, 2).convert('RGB').resize((size, size), Image.LANCZOS)).astype(float) / 255
+    material = js['materials'][0]
+    pbr = material.get('pbrMetallicRoughness', {})
+    # the order of the file's textures is the exporter's, and not always base colour, roughness and metal, then normal
+    texture = lambda slot, found, otherwise: (found or {}).get('index', otherwise)
+    base = np.asarray(image(js, binary, texture('base', pbr.get('baseColorTexture'), 0)).convert('RGB').resize((size, size), Image.LANCZOS)).astype(float) / 255
+    rough_metal = np.asarray(image(js, binary, texture('mr', pbr.get('metallicRoughnessTexture'), 1)).convert('RGB').resize((size, size), Image.LANCZOS)).astype(float) / 255
+    normal = np.asarray(image(js, binary, texture('normal', material.get('normalTexture'), 2)).convert('RGB').resize((size, size), Image.LANCZOS)).astype(float) / 255
     rough, metal = rough_metal[..., 1:2], rough_metal[..., 2:3]
 
     if gain is None:
@@ -426,8 +438,13 @@ def main():
     js, binary = read_glb(args.glb)
     p, n, uv, idx = geometry(js, binary, spec.get('front', (-1, 0)))
 
-    # to metres, about the middle of the axles on the ground
-    wheelbase, track, mid_x, mid_y, ground = axles(p, spec.get('axles', 2))
+    # to metres, about the middle of the axles on the ground; a boat's, amidships on its centreline, at its waterline, which is the
+    # model's own height in its own units
+    if 'waterline' in spec:
+        wheelbase = track = 0.0
+        mid_x, mid_y, ground = (p[:, 0].max() + p[:, 0].min()) / 2, (p[:, 1].max() + p[:, 1].min()) / 2, spec['waterline']
+    else:
+        wheelbase, track, mid_x, mid_y, ground = axles(p, spec.get('axles', 2))
     scale = spec['length'] / (p[:, 0].max() - p[:, 0].min()) if 'length' in spec else spec['wheelbase'] / wheelbase
     wheelbase *= scale
     origin = np.array([mid_x, mid_y, ground])
@@ -553,6 +570,10 @@ def main():
         'length': round(float(hi[0] - lo[0]), 1),
         'speed': spec['speed'],
     }
+    # a boat's handling, where the type's own is not the default
+    for key in ('radius', 'gap', 'accel', 'brake'):
+        if key in spec:
+            data[key] = spec[key]
     if variants:
         data['variants'] = len(variants)
     if parts:
