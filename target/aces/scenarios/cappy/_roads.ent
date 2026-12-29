@@ -540,7 +540,7 @@
 	"targetname" "b1a"
 	"target" "b1b"
 	"width" "8"
-	"origin" "-3711.8 -5032.2 80.0"
+	"origin" "-3724.0 -5050.4 80.0"
 }
 
 {
@@ -572,7 +572,7 @@
 	"targetname" "b1e"
 	"target" "r2f36"
 	"width" "8"
-	"origin" "-3678.6 -4963.3 78.0"
+	"origin" "-3682.2 -4971.3 78.0"
 }
 
 {
