@@ -55,8 +55,13 @@ crosses along that edge, so that the metal's finish ends where its paint does an
 face out. Where an aircraft's finishes give each face to a material whole, by its middle, and a row of faces
 straddles the material's edge, the edge is in teeth as well, with nothing to cut: `../acteeth.py` gives the material
 each face that has it on two sides, called by the aircraft's `mend.py` (`sopwith-pup/mend.py`: the plywood decking
-against the cowl; `sopwith-snipe/mend.py`: the rims of the hub's plates). All of them mark what they change, and
-change it once.
+against the cowl; `sopwith-snipe/mend.py`: the rims of the hub's plates). Where the source itself ends a panel by
+whole faces along a line that its rows of faces do not follow, the edge goes in steps and no face is a tooth:
+`acteeth.level()` cuts the faces along the plane that the edge follows, and gives each piece on the wrong side to the
+other material in its neighbour's paint (`sopwith-snipe/mend.py`: the metal nose against the canvas). All of them mark
+what they change, and change it once. `../acteeth.py`, run by itself, mends nothing and lists such edges for the whole
+fleet, the worst first: read it before an aircraft is called finished, and look at what it lists before mending,
+since a part's own shape (a windscreen's frame, an engine's fins) steps as well.
 
 `../acthin.py <aircraft>` comes after it, for every aircraft (Jay, 28 December): it takes out the repeats, the
 triangles that nobody can see and the corners that a flat area does not need, closes the hairlines in the skin that
