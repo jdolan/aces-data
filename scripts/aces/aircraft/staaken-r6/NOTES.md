@@ -211,8 +211,11 @@ at only: `~/Coding/aces-sources/photos/staaken-r6/` with `sources.md`. Pictures:
   - The mended ends drawn before and after the thinning (`aces-sources/tools/mend/sheet.sh`: the wires at the inner
     struts' feet on both sides, a wing tip's wire, an undercarriage wire): the same. The wires' ends that were led
     into the hull went, inside it.
-  - Not done: `check.py` should leave out an eye that stands inside a closed hull; then its figures for this
-    aircraft, the Gotha, the O/400, the Caproni and the AEG mean what they do for the small ones. Not in the game.
+  - `check.py` now leaves out an eye that stands inside the structure (every axis blocked, and nine tenths of 64
+    ways). Run again, it leaves out 3 of this aircraft's eyes: 12,718 pixels differ, 3,243 of them in patches; 1,474
+    show sky where none was, 75 of them through the skin. The worst is the tail's 2,433, as above, then 245, 126
+    and less; the whole aircraft, the pilot's eye and the stations read as they did.
+  - Not in the game.
   - `convert.sh` runs it last, after `acocclusion.py`: about 50 minutes of the GPU. A thinned OBJ is marked and is not
     thinned again, and `daylight.py` cannot find the cabin in one (acthin writes the file whole): to change anything
     earlier, bring back the OBJs from d0c6b4f0.
