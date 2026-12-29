@@ -2,5 +2,11 @@
 // edited. `terrainfu roadnet --bridges` and `bridgefu` read it. See the head of terrainfu/bridges.py.
 // Left cut: none
 {"bridges": [
-  {"name": "b1", "kind": "road", "at": [-3700.4, -5012.3], "heading": 242.3, "length": 64.2, "width": 8.0}
+  {"name": "b1", "kind": "road", "at": [-4436.6, 3792.1], "heading": 274.2, "length": 50.7, "width": 6.0},
+  {"name": "b2", "kind": "road", "at": [-4050.1, -690.3], "heading": 270.0, "length": 49.0, "width": 8.0},
+  {"name": "b3", "kind": "road", "at": [6583.5, -1791.5], "heading": 263.6, "length": 49.1, "width": 8.0},
+  {"name": "b4", "kind": "road", "at": [-3701.0, -5012.6], "heading": 242.0, "length": 64.1, "width": 8.0},
+  {"name": "b5", "kind": "road", "at": [-3364.2, -7755.3], "heading": 180.0, "length": 46.0, "width": 8.0},
+  {"name": "b6", "kind": "road", "at": [-5012.2, -931.3], "heading": 180.0, "length": 46.0, "width": 6.0},
+  {"name": "b7", "kind": "road", "at": [-4713.2, -1534.4], "heading": 228.7, "length": 71.6, "width": 8.0}
 ]}
