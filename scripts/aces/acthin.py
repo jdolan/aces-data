@@ -604,6 +604,78 @@ def hinges(directory):
     return hang
 
 
+def standing(directory):
+    """The triangles that hide, of the airframe and of every part that is fixed to it, at rest: the aircraft as its
+    pilot sits in it. A part that spins is not among them."""
+    name = os.path.basename(directory)
+    models = [name + '.obj'] + sorted(stands_on(directory))
+    return np.concatenate([hiding(Mesh(os.path.join(directory, m))) for m in models
+                           if os.path.exists(os.path.join(directory, m))])
+
+
+def open_air(triangles, rest, places):
+    """Which of the places an eye stands at in open air, having come there from where it rests: the line from
+    there to the place passes through no triangle, and no triangle that faces the place comes within CLIP of it.
+    The game draws nothing within CLIP of the eye, so a skin that near is cut away before it, and from inside a
+    wall, the decking or a gun's breech there is no skin at all: the view is broken, with the aircraft as it was
+    and as it is, and nothing is kept for it (Jay's coordinating session, 29 December)."""
+    from scipy.spatial import cKDTree
+    rest, places = np.asarray(rest, float), np.asarray(places, float).reshape(-1, 3)
+    ok = np.ones(len(places), bool)
+    if not len(places):
+        return ok
+    low, high = np.minimum(rest, places.min(axis=0)) - CLIP, np.maximum(rest, places.max(axis=0)) + CLIP
+    t = triangles[(triangles.max(axis=1) >= low).all(axis=1) & (triangles.min(axis=1) <= high).all(axis=1)]
+    if not len(t):
+        return ok
+    a, e1, e2 = t[:, 0], t[:, 1] - t[:, 0], t[:, 2] - t[:, 0]
+    normal = np.cross(e1, e2)
+    normal /= np.maximum(np.linalg.norm(normal, axis=1), 1e-30)[:, None]
+    # no triangle that faces it within CLIP: by places over each triangle a few millimetres apart, and its corners
+    points, whose = sampled(t, 0.004, 128)
+    points, whose = np.concatenate([points, t.reshape(-1, 3)]), np.concatenate([whose, np.repeat(np.arange(len(t)), 3)])
+    for i, near in enumerate(cKDTree(points).query_ball_point(places, CLIP)):
+        if near and (((places[i] - points[near]) * normal[whose[near]]).sum(axis=1) > 0).any():
+            ok[i] = False
+    # through no triangle: each line from where the eye rests against every triangle
+    left = np.nonzero(ok)[0]
+    s, q = rest - a, np.cross(rest - a, e1)
+    along = (e2 * q).sum(axis=1)
+    some = max(1, 3000000 // len(t))
+    for i in range(0, len(left), some):
+        mine = left[i:i + some]
+        d = places[mine] - rest
+        h = np.cross(d[:, None, :], e2[None, :, :])
+        det = (h * e1[None]).sum(axis=2)
+        with np.errstate(divide='ignore', invalid='ignore'):
+            u, v, w = (h * s[None]).sum(axis=2) / det, (d @ q.T) / det, along[None] / det
+            hit = (np.abs(det) > 1e-14) & (u >= 0) & (v >= 0) & (u + v <= 1) & (w > 0) & (w < 1)
+        ok[mine] &= ~hit.any(axis=1)
+    return ok
+
+
+def eye_places(triangles, at, lean):
+    """Where an eye is looked from, as (corners, others). The corners are where it rests, first, and then the
+    corners, the edges and the faces of the box that reaches `lean` from there each way. The others fill the box
+    evenly, no two at one height, reach or lean, so that each looks through a slot from a line of its own: SEAT_ROUNDS
+    times SEAT_EYES of them. With `triangles`, the aircraft as it stands, only places in open air are among them, by
+    open_air(): where the eye rests always is, as that is where the game puts the player."""
+    at = np.asarray(at, float)
+    most = SEAT_ROUNDS * SEAT_EYES
+    corners = np.array([(i, j, k) for i in (-1, 0, 1) for j in (-1, 0, 1) for k in (-1, 0, 1) if i or j or k], float)
+    corners = corners * lean + at
+    if triangles is None:
+        others = np.array([[halton(n, 2), halton(n, 3), halton(n, 5)] for n in range(1, most + 1)])
+        return np.concatenate([at[None], corners]), (2 * others - 1) * lean + at
+    corners, others, n = corners[open_air(triangles, at, corners)], [], 1
+    while sum(len(o) for o in others) < most and n < 16 * most:
+        some = np.array([[halton(k, 2), halton(k, 3), halton(k, 5)] for k in range(n, n + most // 2)])
+        some = (2 * some - 1) * lean + at
+        others.append(some[open_air(triangles, at, some)])
+        n += most // 2
+    return np.concatenate([at[None], corners]), np.concatenate(others)[:most]
+
+
 def bomb_sight(directory):
     """Where the aircraft's bomb sight looks from, by the aircraft.json, in an OBJ's axes; None if it has none."""
     import acjson
@@ -707,6 +779,7 @@ SEAT_EYES = 128          # how many places in that box the eye is put at a time
 SEAT_ROUNDS = 32         # and how many times at most: it stops when a time finds no more than
 SEAT_FEW = 4             # this many triangles
 SIGHT = 0.02             # how far the bomb sight's eye is taken from where it is fixed, each way, in metres
+CLIP = 0.05              # the game draws nothing nearer to the pilot's eye than this, in metres (CG_COCKPIT_NEAR)
 ZOOM = 3                 # the pictures across each way from where the eye rests: 107 cells to a degree, as the
                          # game's zoom of 30 degrees shows on a screen 3840 wide
 LENSES = (0.01, 0.05, 0.075, 0.1)   # how near the pilot's eye a picture begins, in metres: see seen()
@@ -1194,9 +1267,10 @@ def seen(mesh, own=(), eye=None, poses=(), skin=(), seats=(), sights=(), tell=No
     apart, and from the seat as it was filmed the sky showed through the jackets in three slivers. So `eye`, where
     the eye rests, is looked from at each of those 27, and at the zoom's scale from where it rests, and then from
     SEAT_EYES places at a time, anywhere within LEAN of it each way, until a time finds next to nothing more:
-    whatever one of them draws is seen. `tell`, a list, is told how many it took. `seats` are (eye, company) for a
-    part that is not the airframe: the eye as it stands to the part in a pose, and what hides the part from it in
-    that pose.
+    whatever one of them draws is seen. Only a place in open air is looked from, by open_air(), but for where the
+    eye rests: `eye` is those places, by eye_places(). `tell`, a list, is told how many it took. `seats` are
+    (places, company) for a part that is not the airframe: the eye's places as they stand to the part in a pose,
+    and what hides the part from them in that pose.
 
     From an eye no hairline is shut. Far off, a crack of half a millimetre is a fault of the model's that nobody
     sees through. But the pictures from the eye are of 36 cells to a degree, where two cells are a millimetre and
@@ -1204,9 +1278,9 @@ def seen(mesh, own=(), eye=None, poses=(), skin=(), seats=(), sights=(), tell=No
     than the places of the eye, is why the jackets' inner faces went. From an eye a crack shows what the game shows
     through it, and that is kept.
 
-    `sights` are (eye, company) too, for the bomb sight (`bombSight` in the aircraft.json), which looks from a place
-    fixed under the floor at where a bomb would fall, with the aircraft drawn as others see it, without `own`: it
-    is looked from as the pilot's eye is, all round, from places within SIGHT of it."""
+    `sights` are (places, company) too, for the bomb sight (`bombSight` in the aircraft.json), which looks from a
+    place fixed under the floor at where a bomb would fall, with the aircraft drawn as others see it, without
+    `own`: it is looked from as the pilot's eye is, all round, from every place within SIGHT of it."""
     casts, both = materials(mesh)
     hidden = np.isin(mesh.group, [g for g in range(len(mesh.groups)) if mesh.material(g).split('/')[-1] in own])
     corners = mesh.v[mesh.f[:, :, 0]]
@@ -1294,32 +1368,28 @@ def seen(mesh, own=(), eye=None, poses=(), skin=(), seats=(), sights=(), tell=No
                     drew += 1
         return drew
 
-    def box(at, i, lean=LEAN):
-        """The i-th place of the eye in the box about where it rests: they fill it evenly, and no two share a
-        height, a reach or a lean, so each looks through a slot from a line of its own."""
-        return np.asarray(at, float) + (2 * np.array([halton(i, 2), halton(i, 3), halton(i, 5)]) - 1) * lean
-
-    def gaze(which, others, at, lean, lenses):
-        """Looks at the model from an eye that rests at `at` and is taken up to `lean` from it each way, and adds
-        what any picture draws to what is seen. From where it rests, at the zoom's scale; from the corners, the
-        edges and the faces of its box; and then from SEAT_EYES places in the box at a time, until a time finds no
-        more than SEAT_FEW or SEAT_ROUNDS are done. Returns how many places those were, and what each time found."""
-        at = np.asarray(at, float)
+    def gaze(which, others, places, lenses):
+        """Looks at the model from an eye, and adds what any picture draws to what is seen. `places` are where the
+        eye is put, by eye_places(): where it rests, from which it looks at the zoom's scale too, with the corners,
+        the edges and the faces of its box; and the many others in the box, which are looked from SEAT_EYES at a
+        time until a time finds no more than SEAT_FEW, or they are all done. Returns how many of those were looked
+        from, and what each time found."""
+        corners, more = places
         pictures = Pictures(EYE_CELLS)
         load(pictures, which, others)
-        far = 1.1 * (np.linalg.norm(centre - at) + 2 * lean + deep)
-        cull = np.linalg.norm(centre - at) > radius + 2 * lean         # an eye within the model looks every way
+        away = np.linalg.norm(np.concatenate([corners, more]) - centre, axis=1)
+        far = 1.1 * (away.max() + deep)
+        cull = away.min() > radius                                      # an eye within the model looks every way
         for near in lenses:
-            looks(pictures, at, near, far, ZOOM, cull)
-            for corner in [(i, j, k) for i in (-1, 0, 1) for j in (-1, 0, 1) for k in (-1, 0, 1)]:
-                looks(pictures, at + np.array(corner) * lean, near, far, 1, cull)
+            looks(pictures, corners[0], near, far, ZOOM, cull)
+            for at in corners:
+                looks(pictures, at, near, far, 1, cull)
         visible[:] |= pictures.drawn[:-1]
         was, eyes, found = int(visible.sum()), 0, []
-        while len(found) < SEAT_ROUNDS and (not found or found[-1] > SEAT_FEW):
-            for _ in range(SEAT_EYES):
+        while eyes < len(more) and (not found or found[-1] > SEAT_FEW):
+            for at in more[eyes:eyes + SEAT_EYES]:
                 eyes += 1
-                near = (lenses[1:] or lenses)[eyes % max(1, len(lenses) - 1)]
-                looks(pictures, box(at, eyes, lean), near, far, 1, cull)
+                looks(pictures, at, (lenses[1:] or lenses)[eyes % max(1, len(lenses) - 1)], far, 1, cull)
             visible[:] |= pictures.drawn[:-1]
             found.append(int(visible.sum()) - was)
             was += found[-1]
@@ -1328,19 +1398,18 @@ def seen(mesh, own=(), eye=None, poses=(), skin=(), seats=(), sights=(), tell=No
 
     if eye is not None:
         # the airframe, from the pilot's eye, alone: what a wing or the tail hid from him shows when it is torn off
-        eyes, found = gaze(everything, None, eye, LEAN, LENSES)
+        eyes, found = gaze(everything, None, eye, LENSES)
         if tell is not None:
             tell.append('the eye looked from %d places in its box, %d at a time, which found %s more' % (
                 eyes, SEAT_EYES, ', '.join(str(n) for n in found)))
     # another part, from the pilot's eye, behind its company: the airframe hides most of it from him. And any part,
     # the airframe too, from the bomb sight
-    for places, lean, which, whose in ((seats, LEAN, everything, 'the eye'),
-                                       (sights, SIGHT, ~hidden, 'the bomb sight')):
+    for each, which, whose in ((seats, everything, 'the eye'), (sights, ~hidden, 'the bomb sight')):
         eyes, more = 0, 0
-        for at, others in places:
-            n, found = gaze(which, others if others is not None and len(others) else None, at, lean, LENSES[1:2])
+        for places, others in each:
+            n, found = gaze(which, others if others is not None and len(others) else None, places, LENSES[1:2])
             eyes, more = eyes + n, more + sum(found)
-        if places and tell is not None:
+        if each and tell is not None:
             tell.append('%s looked at it from %d places, which found %d more' % (whose, eyes, more))
 
     # the small ones beside a seen one, and the large: across an edge that both run along, each its own way, and not
@@ -1757,7 +1826,13 @@ def thin(directory, only=(), report=False, lay=False):
     skin = tuple(WELDS.get(name, {}).get('materials', ())) + SKIN.get(name, ())
     patterns, eye = config(directory)
     hang = hinges(directory)
+    # where the pilot's eye and the bomb sight are looked from: the places in open air about where each rests
     sight = bomb_sight(directory)
+    sight = eye_places(None, sight, SIGHT) if sight is not None else None
+    if eye is not None:
+        eye = eye_places(standing(directory), eye, LEAN)
+        print("the pilot's eye is looked from where it rests, %d of the 26 corners of its box and %d places in it, "
+              "all in open air" % (len(eye[0]) - 1, len(eye[1])), flush=True)
     total = [0, 0]
     on = stands_on(directory)
     placed = set(on) | set(on.values())          # the parts that stand in the aircraft's own axes
@@ -1799,13 +1874,14 @@ def thin(directory, only=(), report=False, lay=False):
         mine = next(((pivot, axis, travel) for surfaces in hang.values() for m, pivot, axis, _, travel in surfaces
                      if m == model), None)
 
-        def stood(at):
-            """An eye that is fixed to the airframe, as it stands to this part with its company in each pose."""
+        def stood(places):
+            """The places of an eye that is fixed to the airframe, as they stand to this part with its company in
+            each pose."""
             if mine:
                 pivot, axis, travel = mine
-                return [(turned_about(np.asarray(at, float), pivot, axis, -degrees) if degrees else at, pose)
+                return [(tuple(turned_about(p, pivot, axis, -degrees) if degrees else p for p in places), pose)
                         for degrees, pose in zip((0.0, travel[0][1], travel[-1][1]), poses) if len(pose)]
-            return [(at, pose) for pose in poses if len(pose)]
+            return [(places, pose) for pose in poses if len(pose)]
 
         if model in on:
             seats = stood(eye) if eye is not None else []
