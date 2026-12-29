@@ -420,8 +420,14 @@ london_TERRAIN = --cell 281 --tolerance 12 --finest 70 --shore 46 --shore-width 
 	--water-margin 1 --water-river-depth 3
 # its river is paler than the other maps', to catch the moon, which the raiders steered by
 london_WATER = aces/water-london
-# its blocks are solid but not drawn: the client game draws London's terraces where londonfu's list says
-london_BLOCKS = --heights 8 13 --bridges --landmarks london-landmarks.json --hide -9000 -9000 9000 9000
+# its blocks are solid but not drawn: the client game draws London's terraces where londonfu's list says. A block is a convex hull
+# of its pixels, and a street that bends round one lies in it, an invisible wall for a pilot and a lorry. None stands within a lane
+# of the roads that vehicles drive, nor of the streets painted 6 units or more from their middle to their edges: 4 of a main road's
+# middle, 3 of a side road's. Not of every street, for London has 4,100 km of them: quemap's planes and a pk3's 100 MB run out
+# at a third of that. The roads file is the committed one, and not a prerequisite, which would be a cycle: `make roads` reads this
+# map's ground (--map), and the blocks stand on none of it. Make the map again after the roads change.
+london_BLOCKS = --heights 8 13 --bridges --landmarks london-landmarks.json --hide -9000 -9000 9000 9000 \
+	--along $(GAME)/scenarios/london/_roads.ent --streets 6
 london_HOUSES = --models $(GAME)/models/mapobjects/london
 # the four fields on the ground, f1 to f4, have a road each to the nearest street, the layer roads-aerodromes of london.xcf (`make
 # aerodromes-london`); the Zeppelins' stations g1 to g4, 3500 units up over Essex, have no ground and no hangars. The terrain map's
