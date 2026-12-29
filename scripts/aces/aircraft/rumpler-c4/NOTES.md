@@ -92,3 +92,16 @@
     did not need it. Not in the game.
   - `convert.sh` runs it last, after `acocclusion.py`: about 29 minutes of the GPU. A thinned OBJ is marked and is not
     thinned again: to change anything earlier, bring back the OBJs from d0c6b4f0.
+- **29 December: an edge that looked ragged in the game, and is paint.** The Orchestrator's film showed "the green
+  nose against the lozenge", ragged, low on the fuselage's side ahead of the pilot, from an eye over the gunner's
+  ring (OBJ (0.7, 1.5, -0.9) toward (1.5, 0.45, 0)), in the thinned model and the one before alike. Nothing there is
+  in teeth: `../../acteeth.py rumpler-c4` finds no step between the nose's panel (`spinner`) and the canvas
+  (`fuselage`), whose edge is one straight line at x 2.15, and the faces about the place are all `fuselage`. What
+  shows is the laced seam that the source's skin paints 11 cm behind that edge, at x 2.04: two rows of dark eyelets
+  in a zigzag, with a sunlit strip on one side of it and shade on the other in that picture (whose shade, and why
+  its edge lies at the lacing, was not worked out: the processor's pictures have no sun). Left as it is; if the
+  lacing reads as a fault, that is the skin's paint and Jay's to say.
+  - The survey lists one edge here: `spinner` against `cowl` at the nose, x 2.89 to 3.79, 131 steps in 11 m of
+    edge. The source's two colours for those sheets are mixed face by face. Both draw the same olive (2 of 255 apart)
+    and their `.mat` files give one finish, so it cannot show. It would, if one of the two were tuned apart from the
+    other: tune them together, or give both sheets one material first.
