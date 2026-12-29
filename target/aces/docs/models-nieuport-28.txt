@@ -120,7 +120,7 @@ path, after acparts.py and acwheels.py:
 
 The aircraft is thinned (2026-12-28), by scripts/aces/acthin.py, of the triangles that nobody can see
 and of the corners that a flat area does not need: it had 260,547 triangles in all its parts and has
-180,563. What is in front from no direction about the aircraft, nor from the pilot's eye, with the
-control surfaces at rest or hard over, is out: half of the rotary engine that turns with the propeller
+182,888. What is in front from no direction about the aircraft, nor from the pilot's eye wherever his
+head leans, with the control surfaces at rest or hard over, is out: half of the rotary engine that turns with the propeller
 was that. No part is dropped and nothing that shows is changed; each vertex keeps the occlusion that
 was baked for it.
