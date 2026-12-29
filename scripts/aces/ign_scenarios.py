@@ -1111,3 +1111,11 @@ place(D)
 if os.path.exists('%s/charts/%s/teams.dat' % (ROOT, MAP)):
     from nestline import write as nestLine
     nestLine(ROOT, MAP)
+
+# and each scenario's parked aircraft, last of all, as place_parked_aircraft.py puts them: they stand before the hangars as
+# they are sized, and follow the machine guns, and one run is the shipped file
+import glob
+import place_parked_aircraft
+parkedTable = place_parked_aircraft.aircraft_table()
+for path in sorted(glob.glob(D + '/multiplayer-*.ent')):
+    place_parked_aircraft.place(path, parkedTable)
