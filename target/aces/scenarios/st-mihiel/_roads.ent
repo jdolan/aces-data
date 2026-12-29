@@ -5,7 +5,7 @@
 // with a corner of that name, all at one origin, and each that ends there ends with a target of it. A corner with no target
 // and nothing past it is a dead end, where a vehicle turns round.
 //
-// 1501 corners, 87.9 km of road in 3 pieces, the longest straight 100 units, 17 junctions, 17 dead ends
+// 1500 corners, 87.9 km of road in 3 pieces, the longest straight 100 units, 17 junctions, 17 dead ends
 //
 // hubs, and how far from its road each stands, and the corner nearest it:
 //   f1                       aerodrome      1478    -8433      6 from its road, at r21f34
@@ -1682,7 +1682,7 @@
 	"targetname" "b6e"
 	"target" "r6f5"
 	"width" "6"
-	"origin" "-6754.7 -1783.3 218.7"
+	"origin" "-6758.0 -1779.9 218.7"
 }
 
 {
@@ -9695,7 +9695,7 @@
 	"targetname" "b4a"
 	"target" "b4b"
 	"width" "6"
-	"origin" "5261.4 -1344.8 228.3"
+	"origin" "5274.2 -1349.9 228.3"
 }
 
 {
@@ -9727,7 +9727,7 @@
 	"targetname" "b4e"
 	"target" "r26f81"
 	"width" "6"
-	"origin" "5233.5 -1333.2 228.5"
+	"origin" "5223.3 -1328.9 228.5"
 }
 
 {
@@ -11199,17 +11199,9 @@
 {
 	"classname" "path_corner"
 	"targetname" "r32f7"
-	"target" "r32f8"
-	"width" "6"
-	"origin" "5308.3 7906.6 261.5"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r32f8"
 	"target" "r32f9"
 	"width" "6"
-	"origin" "5305.5 7910.3 261.6"
+	"origin" "5308.3 7906.6 261.5"
 }
 
 {
@@ -11930,7 +11922,7 @@
 	"targetname" "b12a"
 	"target" "b12b"
 	"width" "6"
-	"origin" "6842.7 -7455.1 226.0"
+	"origin" "6828.8 -7454.6 226.0"
 }
 
 {
@@ -11962,7 +11954,7 @@
 	"targetname" "b12e"
 	"target" "r34f34"
 	"width" "6"
-	"origin" "6722.6 -7451.0 227.9"
+	"origin" "6745.8 -7451.6 227.9"
 }
 
 {
