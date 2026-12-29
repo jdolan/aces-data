@@ -47,10 +47,17 @@ within a fifth of a millimetre of where it was, and each run says how far it cam
 modelled, its gap open, and what shows through the gap stays; `--lips` lays a lip under each hinge line instead, as
 the Caudron G.4 has. A corner that meets another part, as a wing's edge meets its aileron's, is neither moved nor
 taken out, so the two go on sharing their corners. What is seen on one side of the aircraft stays on the other
-too, and so does what the pilot sees behind whatever stands within 5 cm of his eye, which the game does not draw,
-and a triangle of 10 cm2 or more that borders a seen one. Each part is looked at with its company, the parts it is
-fixed to and the control surfaces that hang from it, so thin an aircraft whole. A thinned OBJ is marked, is not
-thinned again, and `../acocclusion.py` leaves it as it is.
+too, and so does a triangle of 10 cm2 or more that borders a seen one. Each part is looked at with its company, the
+parts it is fixed to and the control surfaces that hang from it, so thin an aircraft whole. A thinned OBJ is marked,
+is not thinned again, and `../acocclusion.py` leaves it as it is.
+The pilot's eye is looked from more closely than any place outside, as it is where a player looks for the whole
+flight: from where the `model.cfg` rests it, at the scale of the game's zoom, and from some thousands of places
+within 20 cm of that each way, as the seat moves and the head leans, until more places find next to nothing more.
+From there the airframe is seen alone, and every part that is fixed to it behind its company; nothing within 5 cm
+of the eye hides anything, as the game does not draw it; and no hairline is shut, so what shows through a slot or
+a crack from the seat stays. The Sopwith Snipe's gun jackets lost their inner faces behind the louvres while a
+slot of a millimetre and a half was shut as a crack is, and showed the sky from the seat. The bomb sight of an
+aircraft that has one (`bombSight` in its `aircraft.json`) is looked from in the same way, as others see the aircraft.
 Thinning is the end of the line: the recipes that paint a model read its triangles, and paint a thinned one
 differently, so an aircraft's `rebuild.sh` stops at a thinned model. To change anything earlier, bring back the
 OBJs from the commit before it was thinned (its `NOTES.md` names it) and rebuild.

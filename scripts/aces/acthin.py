@@ -604,6 +604,14 @@ def hinges(directory):
     return hang
 
 
+def bomb_sight(directory):
+    """Where the aircraft's bomb sight looks from, by the aircraft.json, in an OBJ's axes; None if it has none."""
+    import acjson
+    path = acjson.aircraft_json(directory)
+    at = acjson.load(path)[0].get('bombSight') if os.path.exists(path) else None
+    return (float(at[0]), float(at[2]), float(at[1])) if at else None
+
+
 def turned_about(corners, pivot, axis, degrees):
     """The corners turned about the hinge by an angle of the aircraft.json, whose axes are an OBJ's with two of them
     changed about: so the turn is the other way round here."""
@@ -692,14 +700,31 @@ DIRECTIONS = 600         # how many ways each model is looked at from outside
 CELL = 0.00025           # the size of a cell of the picture it is drawn into, in metres, where the model allows it
 CELLS = 4096             # the cells across a picture, and
 TILES = 4                # the most pictures across the model: it is drawn in tiles, each a picture
-EYE_CELLS = 4096         # the cells across each of the six ways the pilot looks: 46 to a degree, as a wide screen has
-LEAN = 0.2               # how far the pilot's head leans from where the eye rests, in metres
+EYE_CELLS = 4096         # the cells across each of the six ways the pilot looks: 36 to a degree in the middle
+LEAN = 0.2               # how far the pilot's eye is taken from where it rests, each way, in metres: the seat
+                         # moves, and the head leans
+SEAT_EYES = 128          # how many places in that box the eye is put at a time
+SEAT_ROUNDS = 32         # and how many times at most: it stops when a time finds no more than
+SEAT_FEW = 4             # this many triangles
+SIGHT = 0.02             # how far the bomb sight's eye is taken from where it is fixed, each way, in metres
+ZOOM = 3                 # the pictures across each way from where the eye rests: 107 cells to a degree, as the
+                         # game's zoom of 30 degrees shows on a screen 3840 wide
 LENSES = (0.01, 0.05, 0.075, 0.1)   # how near the pilot's eye a picture begins, in metres: see seen()
 SHUT = 0.001             # a hairline in the skin is shut that is no wider than twice this, in metres
 SLACK = 0.0001           # how far behind a shut hairline's level a triangle may lie and still be seen, in metres
 SMALL = 4.0              # a triangle of fewer cells than this may show and yet never be drawn
 RINGS = 3                # how many triangles deep the small ones are kept beside one that is drawn, and the large
 LARGE = 0.001            # a triangle of this area or more, in square metres, is large: 10 cm2
+
+
+def halton(i, base):
+    """The i-th of the numbers from 0 to 1 that fill it evenly in the order they come."""
+    f, r = 1.0, 0.0
+    while i:
+        f /= base
+        r += f * (i % base)
+        i //= base
+    return r
 
 
 def directions(count):
@@ -906,7 +931,7 @@ class Pictures:
         GL.glBindFramebuffer(GL.GL_FRAMEBUFFER, self.buffer)
         return np.frombuffer(got, np.uint8)[::4][:self.most + 1] > 0
 
-    def draw(self, matrix, reach=1, slack=1e-6, box=None):
+    def draw(self, matrix, reach=1, slack=1e-6, box=None, hairlines=True):
         """Draws the triangles under a matrix that takes a point to the cube from -1 to 1, and marks those in front.
         `box` is the part of the picture, in cells (x0, y0, x1, y1), that holds every triangle that is looked for:
         nothing is drawn or marked outside it, and what it gives within is the same. A wing fills a strip of its
@@ -916,7 +941,9 @@ class Pictures:
         as it was, however it is turned, and fills a crack of two cells to the level of its edges. The skin is
         drawn by itself too, and shut `reach` cells wide: what lies between its sheets where they lap or all but
         meet is not seen through them, and the gap between two fins of an engine is left open. Then each triangle
-        is drawn where it is in front, and no more than `slack` of the depth behind either shut picture."""
+        is drawn where it is in front, and no more than `slack` of the depth behind either shut picture.
+        Without `hairlines` nothing is shut, and a triangle is drawn wherever it is in front, as the game draws it:
+        through every crack and slot, however narrow."""
         GL = self.GL
         GL.glMatrixMode(GL.GL_MODELVIEW)
         GL.glLoadIdentity()
@@ -974,27 +1001,29 @@ class Pictures:
             GL.glScissor(x0, y0, x1 - x0, y1 - y0)
         GL.glColorMask(False, False, False, False)
         triangles()
-        # shut the hairlines
-        GL.glDepthFunc(GL.GL_ALWAYS)
-        GL.glDisable(GL.GL_CULL_FACE)
-        GL.glDisableClientState(GL.GL_COLOR_ARRAY)
-        GL.glBindBuffer(GL.GL_ARRAY_BUFFER, self.sheet)
-        GL.glVertexPointer(2, GL.GL_FLOAT, 0, None)
-        shut = self.closed(self.depth, self.shut, 1)
-        tight = self.closed(self.only[0][1], self.tight, reach) if wide else shut
-        GL.glEnable(GL.GL_CULL_FACE)
-        GL.glBindBuffer(GL.GL_ARRAY_BUFFER, self.at)
-        GL.glVertexPointer(3, GL.GL_FLOAT, 0, None)
-        GL.glBindBuffer(GL.GL_ARRAY_BUFFER, self.ids)
-        GL.glEnableClientState(GL.GL_COLOR_ARRAY)
-        # the numbers, of what is in front and no farther than the shut depths
-        GL.glBindFramebuffer(GL.GL_FRAMEBUFFER, self.buffer)
-        GL.glUseProgram(self.painter)
-        GL.glUniform1f(self.uniform(self.painter, 'slack'), slack)
-        GL.glActiveTexture(GL.GL_TEXTURE1)
-        GL.glBindTexture(GL.GL_TEXTURE_2D, tight)
-        GL.glActiveTexture(GL.GL_TEXTURE0)
-        GL.glBindTexture(GL.GL_TEXTURE_2D, shut)
+        if hairlines:
+            # shut the hairlines
+            GL.glDepthFunc(GL.GL_ALWAYS)
+            GL.glDisable(GL.GL_CULL_FACE)
+            GL.glDisableClientState(GL.GL_COLOR_ARRAY)
+            GL.glBindBuffer(GL.GL_ARRAY_BUFFER, self.sheet)
+            GL.glVertexPointer(2, GL.GL_FLOAT, 0, None)
+            shut = self.closed(self.depth, self.shut, 1)
+            tight = self.closed(self.only[0][1], self.tight, reach) if wide else shut
+            GL.glEnable(GL.GL_CULL_FACE)
+            GL.glBindBuffer(GL.GL_ARRAY_BUFFER, self.at)
+            GL.glVertexPointer(3, GL.GL_FLOAT, 0, None)
+            GL.glBindBuffer(GL.GL_ARRAY_BUFFER, self.ids)
+            GL.glEnableClientState(GL.GL_COLOR_ARRAY)
+            # the numbers, of what is in front and no farther than the shut depths
+            GL.glBindFramebuffer(GL.GL_FRAMEBUFFER, self.buffer)
+            GL.glUseProgram(self.painter)
+            GL.glUniform1f(self.uniform(self.painter, 'slack'), slack)
+            GL.glActiveTexture(GL.GL_TEXTURE1)
+            GL.glBindTexture(GL.GL_TEXTURE_2D, tight)
+            GL.glActiveTexture(GL.GL_TEXTURE0)
+            GL.glBindTexture(GL.GL_TEXTURE_2D, shut)
+        # else the numbers of what is in front: the slack is still the whole depth, which sets no triangle aside
         GL.glColorMask(True, True, True, True)
         GL.glDepthMask(False)
         GL.glDepthFunc(GL.GL_LEQUAL)
@@ -1139,7 +1168,7 @@ def materials(mesh):
     return casts, both
 
 
-def seen(mesh, own=(), eye=None, poses=(), skin=()):
+def seen(mesh, own=(), eye=None, poses=(), skin=(), seats=(), sights=(), tell=None):
     """Which triangles anybody can see: from far off in every direction, and from the pilot's eye, as the game
     draws the model, where a face that is turned away is neither drawn nor hides anything. A triangle is seen if it
     is drawn in any of the pictures. One too small for that to be sure is seen if it lies beside one that is, in the
@@ -1157,7 +1186,27 @@ def seen(mesh, own=(), eye=None, poses=(), skin=()):
     sheet nearer than that is cut away, toward the edge of the screen one up to twice as far, and what lay behind
     it shows. So the pilot's eye looks through several lenses, LENSES, the nearest for what is close to him and the
     rest for what the game shows behind it. The Nieuport 17's eye rests 16 mm above the decking behind the cockpit:
-    looking back, its pilot sees the sheet under that decking, which went while one lens was looked through."""
+    looking back, its pilot sees the sheet under that decking, which went while one lens was looked through.
+
+    The pilot's eye is not at one place. The seat moves by half a metre each way (CG_SEAT_RANGE), the head leans as
+    it is tracked, and the view zooms to 30 degrees. What lies behind a slot shows from a line of places and from no
+    other: the inner faces of the Snipe's gun jackets, behind their louvres, were seen from none of 27 places 20 cm
+    apart, and from the seat as it was filmed the sky showed through the jackets in three slivers. So `eye`, where
+    the eye rests, is looked from at each of those 27, and at the zoom's scale from where it rests, and then from
+    SEAT_EYES places at a time, anywhere within LEAN of it each way, until a time finds next to nothing more:
+    whatever one of them draws is seen. `tell`, a list, is told how many it took. `seats` are (eye, company) for a
+    part that is not the airframe: the eye as it stands to the part in a pose, and what hides the part from it in
+    that pose.
+
+    From an eye no hairline is shut. Far off, a crack of half a millimetre is a fault of the model's that nobody
+    sees through. But the pictures from the eye are of 36 cells to a degree, where two cells are a millimetre and
+    a half at the guns: the slots between the louvres of the Snipe's jackets were shut as cracks are, and that, more
+    than the places of the eye, is why the jackets' inner faces went. From an eye a crack shows what the game shows
+    through it, and that is kept.
+
+    `sights` are (eye, company) too, for the bomb sight (`bombSight` in the aircraft.json), which looks from a place
+    fixed under the floor at where a bomb would fall, with the aircraft drawn as others see it, without `own`: it
+    is looked from as the pilot's eye is, all round, from places within SIGHT of it."""
     casts, both = materials(mesh)
     hidden = np.isin(mesh.group, [g for g in range(len(mesh.groups)) if mesh.material(g).split('/')[-1] in own])
     corners = mesh.v[mesh.f[:, :, 0]]
@@ -1223,18 +1272,76 @@ def seen(mesh, own=(), eye=None, poses=(), skin=()):
     pictures.close()
     cells *= tiles
 
-    if eye is not None:
+    ways = [((1, 0, 0), (0, 1, 0)), ((-1, 0, 0), (0, 1, 0)), ((0, 1, 0), (0, 0, 1)), ((0, -1, 0), (0, 0, 1)),
+            ((0, 0, 1), (0, 1, 0)), ((0, 0, -1), (0, 1, 0))]
+    points = mesh.v[np.unique(mesh.f[casts][:, :, 0])] if casts.any() else np.zeros((0, 3))
+
+    def looks(pictures, at, near, far, across=1, cull=False):
+        """The six ways from an eye, each `across` pictures wide; with `cull`, only the ways that hold some of the
+        model, or come near to. Returns how many pictures it drew."""
+        drew = 0
+        for forward, up in ways:
+            whole = inside(at, np.array(forward, float), np.array(up, float), near, far)
+            if cull:
+                c = points @ whole[:, :3].T + whole[:, 3]
+                if not ((c[:, 3] > 0) & (np.abs(c[:, 0]) <= 2 * c[:, 3]) & (np.abs(c[:, 1]) <= 2 * c[:, 3])).any():
+                    continue
+            for i in range(across):
+                for j in range(across):
+                    tile = np.diag([across, across, 1.0, 1.0])
+                    tile[0, 3], tile[1, 3] = across - 1 - 2 * i, across - 1 - 2 * j
+                    pictures.draw(tile @ whole, hairlines=False)
+                    drew += 1
+        return drew
+
+    def box(at, i, lean=LEAN):
+        """The i-th place of the eye in the box about where it rests: they fill it evenly, and no two share a
+        height, a reach or a lean, so each looks through a slot from a line of its own."""
+        return np.asarray(at, float) + (2 * np.array([halton(i, 2), halton(i, 3), halton(i, 5)]) - 1) * lean
+
+    def gaze(which, others, at, lean, lenses):
+        """Looks at the model from an eye that rests at `at` and is taken up to `lean` from it each way, and adds
+        what any picture draws to what is seen. From where it rests, at the zoom's scale; from the corners, the
+        edges and the faces of its box; and then from SEAT_EYES places in the box at a time, until a time finds no
+        more than SEAT_FEW or SEAT_ROUNDS are done. Returns how many places those were, and what each time found."""
+        at = np.asarray(at, float)
         pictures = Pictures(EYE_CELLS)
-        load(pictures, everything)
-        ways = [((1, 0, 0), (0, 1, 0)), ((-1, 0, 0), (0, 1, 0)), ((0, 1, 0), (0, 0, 1)), ((0, -1, 0), (0, 0, 1)),
-                ((0, 0, 1), (0, 1, 0)), ((0, 0, -1), (0, 1, 0))]
-        for lean in [(i, j, k) for i in (-1, 0, 1) for j in (-1, 0, 1) for k in (-1, 0, 1)]:
-            at = np.asarray(eye, float) + np.array(lean) * LEAN
-            for forward, up in ways:
-                for near in LENSES:
-                    pictures.draw(inside(at, np.array(forward, float), np.array(up, float), near, 4 * radius))
-        visible |= pictures.drawn[:-1]
+        load(pictures, which, others)
+        far = 1.1 * (np.linalg.norm(centre - at) + 2 * lean + deep)
+        cull = np.linalg.norm(centre - at) > radius + 2 * lean         # an eye within the model looks every way
+        for near in lenses:
+            looks(pictures, at, near, far, ZOOM, cull)
+            for corner in [(i, j, k) for i in (-1, 0, 1) for j in (-1, 0, 1) for k in (-1, 0, 1)]:
+                looks(pictures, at + np.array(corner) * lean, near, far, 1, cull)
+        visible[:] |= pictures.drawn[:-1]
+        was, eyes, found = int(visible.sum()), 0, []
+        while len(found) < SEAT_ROUNDS and (not found or found[-1] > SEAT_FEW):
+            for _ in range(SEAT_EYES):
+                eyes += 1
+                near = (lenses[1:] or lenses)[eyes % max(1, len(lenses) - 1)]
+                looks(pictures, box(at, eyes, lean), near, far, 1, cull)
+            visible[:] |= pictures.drawn[:-1]
+            found.append(int(visible.sum()) - was)
+            was += found[-1]
         pictures.close()
+        return eyes, found
+
+    if eye is not None:
+        # the airframe, from the pilot's eye, alone: what a wing or the tail hid from him shows when it is torn off
+        eyes, found = gaze(everything, None, eye, LEAN, LENSES)
+        if tell is not None:
+            tell.append('the eye looked from %d places in its box, %d at a time, which found %s more' % (
+                eyes, SEAT_EYES, ', '.join(str(n) for n in found)))
+    # another part, from the pilot's eye, behind its company: the airframe hides most of it from him. And any part,
+    # the airframe too, from the bomb sight
+    for places, lean, which, whose in ((seats, LEAN, everything, 'the eye'),
+                                       (sights, SIGHT, ~hidden, 'the bomb sight')):
+        eyes, more = 0, 0
+        for at, others in places:
+            n, found = gaze(which, others if others is not None and len(others) else None, at, lean, LENSES[1:2])
+            eyes, more = eyes + n, more + sum(found)
+        if places and tell is not None:
+            tell.append('%s looked at it from %d places, which found %d more' % (whose, eyes, more))
 
     # the small ones beside a seen one, and the large: across an edge that both run along, each its own way, and not
     # folded back
@@ -1650,6 +1757,7 @@ def thin(directory, only=(), report=False, lay=False):
     skin = tuple(WELDS.get(name, {}).get('materials', ())) + SKIN.get(name, ())
     patterns, eye = config(directory)
     hang = hinges(directory)
+    sight = bomb_sight(directory)
     total = [0, 0]
     on = stands_on(directory)
     placed = set(on) | set(on.values())          # the parts that stand in the aircraft's own axes
@@ -1684,19 +1792,39 @@ def thin(directory, only=(), report=False, lay=False):
         parted, joined = zip_edges(mesh, NEAR, skin, clear, beside)
         seated = seat(mesh, SEAT, skin, clear, beside)
         where, poses = eye if model == name + '.obj' else None, () if alone else company(directory, model, hang)
-        shows = seen(mesh, own, where, poses)
+        # the pilot's eye looks at the airframe alone, and at each part that is fixed to it behind the part's company:
+        # a control surface's company is turned about it, and the eye with it. A part that spins is not looked at
+        # from the seat: where it stands to the eye changes as it turns.
+        seats, sights, said = [], [], []
+        mine = next(((pivot, axis, travel) for surfaces in hang.values() for m, pivot, axis, _, travel in surfaces
+                     if m == model), None)
+
+        def stood(at):
+            """An eye that is fixed to the airframe, as it stands to this part with its company in each pose."""
+            if mine:
+                pivot, axis, travel = mine
+                return [(turned_about(np.asarray(at, float), pivot, axis, -degrees) if degrees else at, pose)
+                        for degrees, pose in zip((0.0, travel[0][1], travel[-1][1]), poses) if len(pose)]
+            return [(at, pose) for pose in poses if len(pose)]
+
+        if model in on:
+            seats = stood(eye) if eye is not None else []
+            sights = stood(sight) if sight is not None else []
+        elif model == name + '.obj' and sight is not None:
+            sights = [(sight, None)]
+        shows = seen(mesh, own, where, poses, seats=seats, sights=sights, tell=said)
         shows |= mirrored(mesh, shows)
         mesh.keep(shows)
         unseen = int((~shows).sum())
         more = zip_edges(mesh, SEAM, skin, clear, beside)
         if more[0] or more[1]:
             # the sheets are joined now: what showed through the hairlines between them alone is seen no more
-            shows = seen(mesh, own, where, poses)
+            shows = seen(mesh, own, where, poses, seats=seats, sights=sights)
             shows |= mirrored(mesh, shows)
             mesh.keep(shows)
             unseen += int((~shows).sum())
         repeats(mesh, clear)
-        return mesh, clear, (was, gone, again, parted + more[0], joined + more[1], unseen, seated)
+        return mesh, clear, (was, gone, again, parted + more[0], joined + more[1], unseen, seated, '; '.join(said))
 
     # the airframe first, then what control surfaces hang from, and the surfaces last: each is seen with what it
     # is fixed to, which is less by then, and has its lips, and hides as it will
@@ -1716,7 +1844,7 @@ def thin(directory, only=(), report=False, lay=False):
         got = shown(model)
         if not got:
             continue
-        mesh, clear, (was, gone, again, parted, joined, unseen, seated) = got
+        mesh, clear, (was, gone, again, parted, joined, unseen, seated, said) = got
         left = len(mesh.f)
         lipped = lips(mesh, [(rest[m], pivot, axis) for m, pivot, axis, _, _ in hang.get(model, ()) if m in rest],
                       skin, clear) if lay else 0
@@ -1726,10 +1854,11 @@ def thin(directory, only=(), report=False, lay=False):
         total[0] += was
         total[1] += len(mesh.f)
         print('%s: %d triangles; %d with two corners at one point and %d repeats gone; %d edges parted and %d corners '
-              'joined; %d corners seated; %d unseen gone, %d left; %d edges given a lip; %d corners merged, the '
+              'joined; %d corners seated; %d unseen gone, %d left%s; %d edges given a lip; %d corners merged, the '
               'surface within %.2f mm: %d triangles (%.0f s)' % (model, was, gone, again, parted, joined, seated,
-                                                                 unseen, left, lipped, corners, far * 1e3,
-                                                                 len(mesh.f), time.time() - began), flush=True)
+                                                                 unseen, left, said and ' (%s)' % said, lipped,
+                                                                 corners, far * 1e3, len(mesh.f),
+                                                                 time.time() - began), flush=True)
         assert far <= FLAT + GRID, 'the surface came %.2f mm from where it was read' % (far * 1e3)
         if not report:
             mesh.write()
