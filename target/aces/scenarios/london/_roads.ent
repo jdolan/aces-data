@@ -5,7 +5,7 @@
 // with a corner of that name, all at one origin, and each that ends there ends with a target of it. A corner with no target
 // and nothing past it is a dead end, where a vehicle turns round.
 //
-// 1993 corners, 85.1 km of road in 2 pieces, the longest straight 100 units, 18 junctions, 10 dead ends
+// 1992 corners, 85.1 km of road in 2 pieces, the longest straight 100 units, 18 junctions, 10 dead ends
 //
 // hubs, and how far from its road each stands, and the corner nearest it:
 //   f1                       aerodrome     -7087     6196      7 from its road, at r4f0
@@ -895,8 +895,15 @@
 {
 	"classname" "path_corner"
 	"targetname" "r2f20"
+	"target" "r2f20e"
+	"origin" "-7715.8 1295.0 27.4"
+}
+
+{
+	"classname" "path_corner"
+	"targetname" "r2f20e"
 	"target" "r2f21"
-	"origin" "-7713.3 1291.9 27.4"
+	"origin" "-7711.2 1295.2 27.4"
 }
 
 {
@@ -5068,15 +5075,8 @@
 {
 	"classname" "path_corner"
 	"targetname" "r6f243"
-	"target" "r6f244"
-	"origin" "3226.8 -3853.5 7.9"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r6f244"
 	"target" "r6f245"
-	"origin" "3232.0 -3850.1 7.7"
+	"origin" "3226.8 -3853.5 7.9"
 }
 
 {
@@ -10120,15 +10120,8 @@
 {
 	"classname" "path_corner"
 	"targetname" "r21f6"
-	"target" "r21f7"
-	"origin" "2839.2 -3074.3 5.0"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r21f7"
 	"target" "r21f8"
-	"origin" "2833.5 -3074.5 5.0"
+	"origin" "2839.2 -3074.3 5.0"
 }
 
 {
