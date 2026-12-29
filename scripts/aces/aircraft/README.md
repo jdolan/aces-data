@@ -52,7 +52,11 @@ horn reads as poking out of the fuselage; a short strut carried by its end alone
 needs is in a `mend.py` of its own (`sopwith-dolphin/mend.py`: its wing roots, its radiators' frames, its fin's
 slots), which runs first. `../acnose.py <aircraft> --line` then cuts the faces that the edge of the nose's paint
 crosses along that edge, so that the metal's finish ends where its paint does and not in teeth, a face in and a
-face out. All three mark what they change, and change it once.
+face out. Where an aircraft's finishes give each face to a material whole, by its middle, and a row of faces
+straddles the material's edge, the edge is in teeth as well, with nothing to cut: `../acteeth.py` gives the material
+each face that has it on two sides, called by the aircraft's `mend.py` (`sopwith-pup/mend.py`: the plywood decking
+against the cowl; `sopwith-snipe/mend.py`: the rims of the hub's plates). All of them mark what they change, and
+change it once.
 
 `../acthin.py <aircraft>` comes after it, for every aircraft (Jay, 28 December): it takes out the repeats, the
 triangles that nobody can see and the corners that a flat area does not need, closes the hairlines in the skin that
