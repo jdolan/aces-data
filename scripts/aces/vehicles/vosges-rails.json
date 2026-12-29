@@ -1,0 +1,5 @@
+// Vosges' railway, east only. Team 2: in from the east edge among its villages, down to a railhead behind the front.
+// West (team 1): none. The valley's floor is a ribbon of 100 to 300 units that its villages' houses fill.
+{ "lines": [
+  {"name": "east", "team": 2, "points": [[8850, -1875], [8097, -2048], [7195, -1772], [7002, -2693], [7200, -3665], [6595, -4323], [6309, -5218], [6168, -6180], [5500, -6325]], "band": [1400, 20000], "corridor": 400}
+] }

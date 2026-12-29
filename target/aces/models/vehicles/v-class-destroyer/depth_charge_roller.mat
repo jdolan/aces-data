@@ -1,0 +1,8 @@
+{
+	diffusemap vehicles/v-class-destroyer/depth_charge_roller
+	normalmap vehicles/v-class-destroyer/flat_norm
+	specularmap vehicles/v-class-destroyer/flat_spec
+	roughness 1
+	hardness 1
+	specularity 1
+}

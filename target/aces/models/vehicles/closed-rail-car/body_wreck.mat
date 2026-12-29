@@ -1,0 +1,8 @@
+{
+	diffusemap vehicles/closed-rail-car/body_wreck
+	normalmap vehicles/closed-rail-car/body_norm
+	specularmap vehicles/closed-rail-car/body_spec
+	roughness 1
+	hardness 1
+	specularity 1
+}

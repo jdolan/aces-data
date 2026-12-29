@@ -73,6 +73,7 @@ SCENERYFU = $(PYTHON) $(TOOLS)/sceneryfu.py
 STANDINFU = $(PYTHON) $(TOOLS)/standinfu.py
 TERRACEFU = $(PYTHON) $(TOOLS)/terracefu.py
 BLOCKFU = $(PYTHON) $(TOOLS)/blockfu.py
+BRIDGEFU = $(PYTHON) $(TOOLS)/bridgefu.py
 LONDONFU = $(PYTHON) $(TOOLS)/londonfu.py
 MAP_DEPENDS = Makefile $(TOOLS)/mapfile.py $(TOOLS)/terrainfu/brushes.py $(TOOLS)/terrainfu/water.py \
 	$(TOOLS)/sceneryfu.py $(TOOLS)/standinfu.py
@@ -107,6 +108,23 @@ bsp: all
 #   _XCF        what the export needs besides: --heightmap-pixels, where the heightmap is not of the default size
 #   _FRONT      what the front's mask needs besides: its --pixels, where it is not of the default size
 #   _GROUND     how the ground is painted: --cell, the span of the relief that its normal map leaves to the brushes
+#   _BRIDGES_ARGS  what `terrainfu bridges` takes besides: --also X Y for a crossing that an aerodrome's one way in needs, which no
+#               hub's route names (St-Mihiel's f4)
+#   _BRIDGES    set to 1 where a map's roads go over its rivers on decks: <map>-bridges.json lists them, `make bridges-<map>` writes it
+#               from the roads and the hubs (it may be edited, and kept), bridgefu stands them in the map as func_walls and `terrainfu
+#               roadnet` carries the roads over them. Their textures, aces/bridge-stone and bridge-road, are drawn by `bridgefu --paint`
+#   _ROADS      how wide the ground paints the roads, as `terrainfu ground --road-width` takes it, besides the terrain map's red, which
+#               keeps its corridor: --road-width BACK [MAIN], and --road-main-over where the map has roads of two widths. The map's
+#               aerodromes' roads are back roads. `make roads` writes the same widths to the roads' corners, for the vehicles' lanes
+#   _BOXES      set to 1 where the buildings' footprints, the bounding boxes of their models, cover the map's streets (London's blocks):
+#               `terrainfu roadnet` then keeps the roads on the painted middle, moved from no building and cut for none
+#   _RAILS_ARGS what `terrainfu railnet` takes besides, as --village-spur does for a map whose buildings have one
+#   _RAILS      set to 1 where a map has railways: the layer `rails` of the map's .xcf is the railway, drawn, and scripts/aces/vehicles/
+#               <map>-rails.json names each line, with its team and first point (and, where the layer has not been drawn yet, its points,
+#               from which `make rails-<map>` lays the flattest way and draws it as the layer). `make rails-<map>` lays the track along
+#               the layer, which `terrainfu xcf` writes as <map>-rails.png, into scenarios/<map>/_rails.ent, which is a source and kept;
+#               `make check-rails-<map>` fails where that file and the layer lie apart. The terrain map's woods are cleared from under
+#               the drawing, the ground, the chart and the grass draw and keep off the track, and sceneryfu stands no building on it
 #   _SETTLED    its preset paints about the villages' buildings and behind the front, which the .map and the
 #               scenarios' airfields and guns give
 #   _TERRAIN    how the land is cut into brushes. Each cell is a quadtree, whose leaves halve until the ground is within
@@ -163,9 +181,13 @@ cappy_SIZE = 16224
 cappy_HALF = 8112
 cappy_Z = 0 800
 cappy_XCF = --heightmap-pixels 1024
-cappy_GROUND = --cell 184 --preset picardy
+cappy_GROUND = --cell 184 --preset picardy --front-relief 3.55
 cappy_SETTLED = 1
 cappy_AERODROMES = --preset picardy --village-spur 300
+cappy_ROADS = --road-width 6 8 --road-main-over 0
+cappy_BRIDGES = 1
+cappy_RAILS = 1
+cappy_RAILS_ARGS = --village-spur 300
 cappy_TERRAIN = --cell 184 --tolerance 4 --finest 23 --shore 6 --shore-width 6 --base -64 --sky-box 6000
 cappy_BUILDINGS = --village-spur 300
 
@@ -176,7 +198,7 @@ verdun_NAME = Verdun
 verdun_SIZE = 12000
 verdun_HALF = 6000
 verdun_Z = 0 400
-verdun_GROUND = --cell 120 --preset verdun
+verdun_GROUND = --cell 120 --preset verdun --front-relief 3.55
 verdun_BAND = -8 3
 verdun_SETTLED = 1
 verdun_TERRAIN = --cell 188 --tolerance 6 --finest 23 --shore 23 --shore-width 6 --base -64 --sky-box 6000 \
@@ -184,7 +206,10 @@ verdun_TERRAIN = --cell 188 --tolerance 6 --finest 23 --shore 23 --shore-width 6
 verdun_BUILDINGS = --city-density 0.1
 # a road from each aerodrome's hangars to the nearest road, the layers roads-aerodromes and forest-aerodromes of verdun.xcf, but those
 # of f1 and g3, which no road reaches without crossing the water or the front (terrainfu aerodromes says so)
-verdun_AERODROMES = --preset verdun
+verdun_AERODROMES = --preset verdun --wade f1
+verdun_ROADS = --road-width 6 8
+verdun_BRIDGES = 1
+verdun_BRIDGES_ARGS = --also -4375 -3257
 verdun_TERRACES = --cobbles --walls --models $(GAME)/models/mapobjects/streets/verdun --keep-out -1200 3000 20
 
 # argonne: the real forest and the valleys about it, 18 km across, painted from the surveys that
@@ -196,9 +221,14 @@ argonne_HALF = 9000
 argonne_Z = 100 400
 argonne_XCF = --heightmap-pixels 4096
 argonne_FRONT = --pixels 4096
-argonne_GROUND = --cell 120 --preset argonne
+argonne_GROUND = --cell 120 --preset argonne --front-relief 3.55
 argonne_BAND = -8 3
 argonne_SETTLED = 1
+argonne_AERODROMES = --preset argonne
+argonne_ROADS = --road-width 6 8
+argonne_BRIDGES = 1
+argonne_RAILS = 1
+argonne_RAILS_ARGS = --village-spur 0
 argonne_TERRAIN = --cell 188 --tolerance 6 --finest 23 --shore 23 --shore-width 6 --base 36 --sky-box 6000 \
 	--water-margin 2 --water-river-depth 5
 argonne_BUILDINGS = --city-density 0.1 --village-radius 180 \
@@ -216,10 +246,15 @@ vosges_HALF = 9000
 vosges_Z = 200 1450
 vosges_XCF = --heightmap-pixels 4096
 vosges_FRONT = --pixels 4096
-vosges_GROUND = --cell 120 --preset vosges
+vosges_GROUND = --cell 120 --preset vosges --front-relief 3.55
 vosges_BAND = -8 3
 vosges_DETAIL = 30
 vosges_SETTLED = 1
+vosges_AERODROMES = --preset vosges --link -4838 -6428 -4619 -6400 --link 5843 -1058 6037 -1008 --link 7297 -1106 7681 -1110 --link -5120 -4209 -5187 -4144
+vosges_ROADS = --road-width 6 8
+vosges_BRIDGES = 1
+vosges_RAILS = 1
+vosges_RAILS_ARGS = --village-spur 0
 vosges_TERRAIN = --cell 188 --tolerance 6 --finest 23 --shore 23 --shore-width 6 --base 136 --sky-box 7000 \
 	--water-margin 2 --water-river-depth 5
 vosges_BUILDINGS = --city-density 0.1 --village-radius 180 \
@@ -244,8 +279,13 @@ flanders_NAME = Flanders
 flanders_SIZE = 16224
 flanders_HALF = 8112
 flanders_Z = 0 100
-flanders_GROUND = --cell 184 --preset flanders
+flanders_GROUND = --cell 184 --preset flanders --front-relief 3.55
 flanders_SETTLED = 1
+flanders_AERODROMES = --preset flanders
+flanders_ROADS = --road-width 6 8 --road-main-over 0
+flanders_BRIDGES = 1
+flanders_RAILS = 1
+flanders_RAILS_ARGS = --village-spur 0
 flanders_TERRAIN = --cell 184 --tolerance 4 --finest 23 --shore 12 --shore-width 6 --base -64 --sky-box 6000 \
 	--water-margin 2
 flanders_RUINS = --city $(IMAGES_DIR)/flanders-city.png --city-density 0.35 --village-density 0.9 --farm-density 0 --village 247 -2069 \
@@ -279,10 +319,15 @@ st-mihiel_HALF = 9000
 st-mihiel_Z = 150 450
 st-mihiel_XCF = --heightmap-pixels 4096
 st-mihiel_FRONT = --pixels 4096
-st-mihiel_GROUND = --cell 120 --preset st-mihiel
+st-mihiel_GROUND = --cell 120 --preset st-mihiel --front-relief 3.55
 st-mihiel_BAND = -6 3
 st-mihiel_SETTLED = 1
 st-mihiel_AERODROMES = --preset st-mihiel
+st-mihiel_ROADS = --road-width 6 8
+st-mihiel_BRIDGES = 1
+st-mihiel_BRIDGES_ARGS = --also -7349 -6313
+st-mihiel_RAILS = 1
+st-mihiel_RAILS_ARGS = --village-spur 0
 st-mihiel_TERRAIN = --cell 188 --tolerance 6 --finest 23 --shore 23 --shore-width 6 --base 86 --sky-box 6000 \
 	--water-margin 2 --water-river-depth 5
 st-mihiel_RUINS = --village-radius 180 --village-density 0.9 --farm-density 0 --village -5733 3739 \
@@ -319,10 +364,13 @@ grappa_HALF = 10000
 grappa_Z = 0 2000
 grappa_XCF = --heightmap-pixels 4096
 grappa_FRONT = --pixels 4096
-grappa_GROUND = --cell 188 --preset grappa --snowline 1150
+grappa_GROUND = --cell 188 --preset grappa --snowline 1150 --front-relief 3.55
 grappa_BAND = -8 3
 grappa_DETAIL = 15
 grappa_SETTLED = 1
+grappa_AERODROMES = --preset grappa --steep-wall 25 --cross 6633 2382 6045 1509
+grappa_ROADS = --road-width 6 8
+grappa_BRIDGES = 1
 grappa_TERRAIN = --cell 188 --tolerance 12 --finest 31 --shore 31 --shore-width 6 --base -64 --sky-box 7000 \
 	--water-margin 2 --water-river-depth 5
 # the land is lost in the haze farther off, so that the mountains show, and the clouds ride above Grappa
@@ -372,9 +420,20 @@ london_TERRAIN = --cell 281 --tolerance 12 --finest 70 --shore 46 --shore-width 
 	--water-margin 1 --water-river-depth 3
 # its river is paler than the other maps', to catch the moon, which the raiders steered by
 london_WATER = aces/water-london
-# its blocks are solid but not drawn: the client game draws London's terraces where londonfu's list says
-london_BLOCKS = --heights 8 13 --bridges --landmarks london-landmarks.json --hide -9000 -9000 9000 9000
+# its blocks are solid but not drawn: the client game draws London's terraces where londonfu's list says. A block is a convex hull
+# of its pixels, and a street that bends round one lies in it, an invisible wall for a pilot and a lorry. None stands within a lane
+# of the roads that vehicles drive, nor of the streets painted 6 units or more from their middle to their edges: 4 of a main road's
+# middle, 3 of a side road's. Not of every street, for London has 4,100 km of them: quemap's planes and a pk3's 100 MB run out
+# at a third of that. The roads file is the committed one, and not a prerequisite, which would be a cycle: `make roads` reads this
+# map's ground (--map), and the blocks stand on none of it. Make the map again after the roads change.
+london_BLOCKS = --heights 8 13 --bridges --landmarks london-landmarks.json --hide -9000 -9000 9000 9000 \
+	--along $(GAME)/scenarios/london/_roads.ent --streets 6
 london_HOUSES = --models $(GAME)/models/mapobjects/london
+# the four fields on the ground, f1 to f4, have a road each to the nearest street, the layer roads-aerodromes of london.xcf (`make
+# aerodromes-london`); the Zeppelins' stations g1 to g4, 3500 units up over Essex, have no ground and no hangars. The terrain map's
+# streets are the city's every street, and the ground narrows none of them: london_ROADS is not set
+london_BOXES = 1
+london_AERODROMES = --preset london --only f1 f2 f3 f4
 
 $(ROOFS_TEXTURE): $(TOOLS)/blockfu.py
 	@mkdir -p $(@D)
@@ -403,13 +462,23 @@ $(ROOFS_TEXTURE): $(TOOLS)/blockfu.py
 # over terrain this coarse
 define MAP_RULES
 
+# the widths that a map's roads are painted and written to the roads' corners, if the map sets _ROADS; its aerodromes' roads are back
+# roads, which are what its terrain map has and the houses image has not
+ROAD_WIDTHS_$(1) = $($(1)_ROADS) $(if $($(1)_ROADS),$(if $($(1)_AERODROMES),--main-roads $(IMAGES_DIR)/$(1)-houses.png))
+
+# the railway's lines, if the map has them and they are laid: every pass that draws or keeps off them takes them, and is made again
+# when they change
+RAILS_FILE_$(1) = $(wildcard $(GAME)/scenarios/$(1)/_rails.ent)
+RAILS_$(1) = $(if $($(1)_RAILS),$$(if $$(RAILS_FILE_$(1)),--rails $$(RAILS_FILE_$(1))))
+RAILS_DEPENDS_$(1) = $(if $($(1)_RAILS),$$(RAILS_FILE_$(1)))
+
 $(1): $(MAPS_DIR)/$(1).map $(GAME)/charts/$(1)/terrain.png $(GAME)/charts/$(1)/grass.png $(GAME)/charts/$(1)/chart.jpg \
 	$(if $($(1)_BLOCKS),$(ROOFS_TEXTURE) $(TERRACE_TEXTURE),$(GAME)/charts/$(1)/teams.dat) \
 	$(SEASONS:%=$(GAME)/textures/$(1)/ground-%.jpg) $(if $($(1)_TERRACES),$(TERRACE_TEXTURE))
 
-$(IMAGES_DIR)/$(1)-heightmap.png: $(1).xcf $(TOOLS)/terrainfu/xcf.py
+$(IMAGES_DIR)/$(1)-heightmap.png: $(1).xcf $(TOOLS)/terrainfu/xcf.py $$(RAILS_DEPENDS_$(1))
 	@mkdir -p $$(@D)
-	$$(TERRAINFU) xcf $$< $$(@D) --size $$($(1)_SIZE) $$($(1)_XCF)
+	$$(TERRAINFU) xcf $$< $$(@D) --size $$($(1)_SIZE) $$($(1)_XCF) $$(RAILS_$(1))
 	@touch $$@
 	@touch $(IMAGES_DIR)/$(1)-terrain.png $(IMAGES_DIR)/$(1)-city.png $(IMAGES_DIR)/$(1)-front.png \
 	$(if $($(1)_AERODROMES),$(IMAGES_DIR)/$(1)-houses.png)
@@ -421,10 +490,10 @@ $(IMAGES_DIR)/$(1)-town.png: $(IMAGES_DIR)/$(1)-city.png $(TOOLS)/terrainfu/town
 	$$(TERRAINFU) town $$< $$@ --size $$($(1)_SIZE) $$($(1)_SIZE) $$($(1)_TOWN)
 
 $(MAPS_DIR)/$(1).map: $(IMAGES_DIR)/$(1)-heightmap.png $(IMAGES_DIR)/$(1)-$(if $($(1)_AERODROMES),houses,terrain).png $(IMAGES_DIR)/$(1)-city.png \
-		$(BUILDINGS) $(if $($(1)_RUINS),$(RUINS)) $(GAME)/scenarios/$(1)/sortie-template.ent $(MAP_DEPENDS) \
+		$(BUILDINGS) $(if $($(1)_RUINS),$(RUINS)) $(GAME)/scenarios/$(1)/sortie-template.ent $(MAP_DEPENDS) $$(RAILS_DEPENDS_$(1)) \
 		$(if $($(1)_TERRACES),$(TOOLS)/terracefu.py) $(if $($(1)_BLOCKS),$(TOOLS)/blockfu.py $(wildcard $(1)-landmarks.json)) \
 		$(if $($(1)_HOUSES),$(TOOLS)/londonfu.py $(TOOLS)/terracefu.py) \
-		$(if $($(1)_TOWN),$(IMAGES_DIR)/$(1)-town.png)
+		$(if $($(1)_TOWN),$(IMAGES_DIR)/$(1)-town.png) $(if $($(1)_BRIDGES),$(1)-bridges.json $(TOOLS)/bridgefu.py $(TOOLS)/terrainfu/bridges.py)
 	@mkdir -p $$(@D) $(GAME)/charts/$(1)
 	set -o pipefail; \
 	$$(TERRAINFU) brushes $$< --size $$($(1)_SIZE) $$($(1)_SIZE) --z-range $$($(1)_Z) $$($(1)_TERRAIN) \
@@ -434,13 +503,14 @@ $(MAPS_DIR)/$(1).map: $(IMAGES_DIR)/$(1)-heightmap.png $(IMAGES_DIR)/$(1)-$(if $
 	--key _tb_def "external:../scripts/Aces.fgd" --key message "$$($(1)_NAME)" --key games aces --key sky miramar \
 	--key ambient 0.05 --key fog_edge 900 --key fog_horizon "4096 8192" --key trace_epsilon 0.01 --key voxels 0 \
 	--key chart_bounds "-$$($(1)_HALF) -$$($(1)_HALF) $$($(1)_HALF) $$($(1)_HALF)" $$($(1)_KEYS) \
-	$(if $($(1)_RUINS),| $$(SCENERYFU) --buildings $$(RUINS) --terrain $$(IMAGES_DIR)/$(1)-$(if $($(1)_AERODROMES),houses,terrain).png --fields $$(GAME)/scenarios/$(1)/sortie-template.ent --max-slope 15 --margin 50 --seed 7 $$($(1)_RUINS)) \
+	$(if $($(1)_RUINS),| $$(SCENERYFU) --buildings $$(RUINS) --terrain $$(IMAGES_DIR)/$(1)-$(if $($(1)_AERODROMES),houses,terrain).png --fields $$(GAME)/scenarios/$(1)/sortie-template.ent --max-slope 15 --margin 50 --seed 7 $$($(1)_RUINS) $$(RAILS_$(1))) \
 	$(if $($(1)_BLOCKS),| $$(BLOCKFU) --terrain $(IMAGES_DIR)/$(1)-$(if $($(1)_AERODROMES),houses,terrain).png --city $(IMAGES_DIR)/$(1)-city.png $$($(1)_BLOCKS),\
 	| $$(SCENERYFU) --buildings $(BUILDINGS) --terrain $(IMAGES_DIR)/$(1)-$(if $($(1)_AERODROMES),houses,terrain).png --city $(IMAGES_DIR)/$(1)-city.png \
 	--fields $(GAME)/scenarios/$(1)/sortie-template.ent \
-	--max-slope 15 --margin 50 --yard-density 0.25 --weight shed 0.5 1 --seed 6 $$($(1)_BUILDINGS)) \
+	--max-slope 15 --margin 50 --yard-density 0.25 --weight shed 0.5 1 --seed 6 $$($(1)_BUILDINGS) $$(RAILS_$(1))) \
 	$(if $($(1)_HOUSES),| $$(LONDONFU) --terrain $(IMAGES_DIR)/$(1)-$(if $($(1)_AERODROMES),houses,terrain).png --city $(IMAGES_DIR)/$(1)-city.png --list $(GAME)/charts/$(1)/terraces.dat $$($(1)_HOUSES)) \
 	$(if $($(1)_TERRACES),| $$(TERRACEFU) --buildings $(BUILDINGS) --terrain $(IMAGES_DIR)/$(1)-$(if $($(1)_AERODROMES),houses,terrain).png --city $(IMAGES_DIR)/$(1)-$(if $($(1)_TOWN),town,city).png --fields $(GAME)/scenarios/$(1)/sortie-template.ent --trees $(GAME)/charts/$(1)/trees.png $$($(1)_TERRACES)) \
+	$(if $($(1)_BRIDGES),| $$(BRIDGEFU) --bridges $(1)-bridges.json) \
 	| $$(STANDINFU) --buildings $(BUILDINGS) --atlas $(IMAGES_DIR)/$(1)-standin.png -o $$@
 	@cmp -s $(IMAGES_DIR)/$(1)-standin.png $(STANDIN_ATLAS) || cp $(IMAGES_DIR)/$(1)-standin.png $(STANDIN_ATLAS)
 
@@ -450,16 +520,17 @@ $(GAME)/charts/$(1)/terrain.png: $(IMAGES_DIR)/$(1)-terrain.png $(IMAGES_DIR)/$(
 	--mask $(IMAGES_DIR)/$(1)-front.png --terrain $$< --clear-woods $$@
 	@rm -f $(IMAGES_DIR)/$(1)-front-again.png
 
-$(GAME)/charts/$(1)/grass.png: $(GAME)/charts/$(1)/terrain.png $(IMAGES_DIR)/$(1)-front.png $(TOOLS)/terrainfu/mask.py \
+$(GAME)/charts/$(1)/grass.png: $(GAME)/charts/$(1)/terrain.png $(IMAGES_DIR)/$(1)-front.png $(TOOLS)/terrainfu/mask.py $$(RAILS_DEPENDS_$(1)) \
 		$(if $($(1)_TERRACES)$($(1)_BLOCKS),$(IMAGES_DIR)/$(1)-$(if $($(1)_TOWN),town,city).png)
-	$$(TERRAINFU) mask $$< $$@ --front $(IMAGES_DIR)/$(1)-front.png $(if $($(1)_TERRACES)$($(1)_BLOCKS),--city $(IMAGES_DIR)/$(1)-$(if $($(1)_TOWN),town,city).png)
+	$$(TERRAINFU) mask $$< $$@ --front $(IMAGES_DIR)/$(1)-front.png $(if $($(1)_TERRACES)$($(1)_BLOCKS),--city $(IMAGES_DIR)/$(1)-$(if $($(1)_TOWN),town,city).png) \
+	$$(if $$(RAILS_$(1)),$$(RAILS_$(1)) --size $$($(1)_SIZE))
 
 $(GAME)/charts/$(1)/chart.jpg: $(IMAGES_DIR)/$(1)-heightmap.png $(IMAGES_DIR)/$(1)-terrain.png $(IMAGES_DIR)/$(1)-front.png \
-		$(MAPS_DIR)/$(1).map $(BUILDINGS) $(CHART_DEPENDS)
+		$(MAPS_DIR)/$(1).map $(BUILDINGS) $(CHART_DEPENDS) $$(RAILS_DEPENDS_$(1))
 	@mkdir -p $$(@D)
 	$$(TERRAINFU) chart $$< $$@ --size $$($(1)_SIZE) $$($(1)_SIZE) --z-range $$($(1)_Z) \
 	--terrain $(IMAGES_DIR)/$(1)-terrain.png --front $(IMAGES_DIR)/$(1)-front.png --map $(MAPS_DIR)/$(1).map \
-	--buildings $(BUILDINGS) --pixels $$(CHART_PIXELS)
+	--buildings $(BUILDINGS) --pixels $$(CHART_PIXELS) $$(RAILS_$(1))
 
 $(GAME)/charts/$(1)/teams.dat: $(IMAGES_DIR)/$(1)-front.png $(GAME)/scenarios/$(1)/sortie-template.ent $(GAME)/charts/$(1)/chart.jpg \
 		$(TOOLS)/terrainfu/teams.py
@@ -467,7 +538,7 @@ $(GAME)/charts/$(1)/teams.dat: $(IMAGES_DIR)/$(1)-front.png $(GAME)/scenarios/$(
 	--chart $(GAME)/charts/$(1)/chart.jpg --picture $(IMAGES_DIR)/$(1)-teams.jpg
 
 $(SEASONS:%=$(GAME)/textures/$(1)/ground-%.jpg): $(GAME)/textures/$(1)/ground-%.jpg: $(IMAGES_DIR)/$(1)-heightmap.png \
-		$(IMAGES_DIR)/$(1)-terrain.png $(IMAGES_DIR)/$(1)-city.png $(IMAGES_DIR)/$(1)-front.png $(GROUND_DEPENDS) \
+		$(IMAGES_DIR)/$(1)-terrain.png $(IMAGES_DIR)/$(1)-city.png $(IMAGES_DIR)/$(1)-front.png $(GROUND_DEPENDS) $$(RAILS_DEPENDS_$(1)) \
 		$(if $($(1)_TOWN),$(IMAGES_DIR)/$(1)-town.png) $(if $($(1)_SETTLED),$(MAPS_DIR)/$(1).map) \
 		$(if $($(1)_SURVEY),$($(1)_SURVEY) $(MAPS_DIR)/$(1).map $(TOOLS)/terrainfu/london.py)
 	@mkdir -p $$(@D)
@@ -478,16 +549,18 @@ $(SEASONS:%=$(GAME)/textures/$(1)/ground-%.jpg): $(GAME)/textures/$(1)/ground-%.
 	$(if $($(1)_TERRACES),--gardens $(if $($(1)_TOWN),$(IMAGES_DIR)/$(1)-town.png)) \
 	$(if $($(1)_SURVEY),--survey $($(1)_SURVEY) --houses $(GAME)/charts/$(1)/terraces.dat) \
 	$(if $($(1)_SETTLED),--map $(MAPS_DIR)/$(1).map --buildings $(BUILDINGS) \
-	--keep-off $(GAME)/scenarios/$(1)/_aerodromes.ent $(GAME)/scenarios/$(1)/_guns.ent)
+	--keep-off $(GAME)/scenarios/$(1)/_aerodromes.ent $(GAME)/scenarios/$(1)/_guns.ent) \
+	$$(ROAD_WIDTHS_$(1)) $$(RAILS_$(1))
 
 $(GAME)/scenarios/$(1)/_roads.ent: $(IMAGES_DIR)/$(1)-heightmap.png $(IMAGES_DIR)/$(1)-terrain.png $(VEHICLES)/$(1).json \
-		$(MAPS_DIR)/$(1).map $(TOOLS)/terrainfu/roadnet.py $(TOOLS)/terrainfu/ground.py
+		$(MAPS_DIR)/$(1).map $(TOOLS)/terrainfu/roadnet.py $(TOOLS)/terrainfu/ground.py $(if $($(1)_BRIDGES),$(1)-bridges.json)
 	$$(TERRAINFU) roadnet $(IMAGES_DIR)/$(1)-terrain.png $$@ --hubs $(VEHICLES)/$(1).json --size $$($(1)_SIZE) \
-	--heights $$< --z-range $$($(1)_Z) --map $(MAPS_DIR)/$(1).map --buildings $(BUILDINGS)
+	--heights $$< --z-range $$($(1)_Z) --map $(MAPS_DIR)/$(1).map $$(if $$($(1)_BOXES),,--buildings $(BUILDINGS)) $$(ROAD_WIDTHS_$(1)) \
+	$(if $($(1)_BRIDGES),--bridges $(1)-bridges.json)
 
 check-roads-$(1): $(GAME)/scenarios/$(1)/_roads.ent
 	$$(PYTHON) $(TOOLS)/check_roads.py $$< $(IMAGES_DIR)/$(1)-terrain.png --size $$($(1)_SIZE) --hubs $(VEHICLES)/$(1).json \
-	--heights $(IMAGES_DIR)/$(1)-heightmap.png --z-range $$($(1)_Z)
+	--heights $(IMAGES_DIR)/$(1)-heightmap.png --z-range $$($(1)_Z) --map $(MAPS_DIR)/$(1).map
 
 endef
 
@@ -498,14 +571,51 @@ define AERODROMES_RULES
 aerodromes-$(1): $(1).xcf $(MAPS_DIR)/$(1).map $(GAME)/scenarios/$(1)/_aerodromes.ent
 	$$(TERRAINFU) aerodromes $$< $$< --size $$($(1)_SIZE) --z-range $$($(1)_Z) $$($(1)_AERODROMES) --aerodromes $(GAME)/scenarios/$(1)/_aerodromes.ent \
 	--map $(MAPS_DIR)/$(1).map --buildings $(BUILDINGS) \
-	--keep-off $(GAME)/scenarios/$(1)/_guns.ent $(GAME)/scenarios/$(1)/_nests.ent
+	--keep-off $(wildcard $(GAME)/scenarios/$(1)/_guns.ent $(GAME)/scenarios/$(1)/_nests.ent)
 
 .PHONY: aerodromes-$(1)
 endef
 
 $(foreach map,$(MAPS),$(if $($(map)_AERODROMES),$(eval $(call AERODROMES_RULES,$(map)))))
 
+# `make bridges-<map>` lists the decks that carry a map's roads over its rivers, from its terrain map and its hubs, into <map>-bridges.json,
+# for each map that sets <map>_BRIDGES: a river up to 210 units of water, on a hub's route or no wider than 40 with the road gone on beyond
+define BRIDGES_RULES
+bridges-$(1): $(IMAGES_DIR)/$(1)-terrain.png $(VEHICLES)/$(1).json
+	$$(TERRAINFU) bridges $$< $(1)-bridges.json --hubs $(VEHICLES)/$(1).json --size $$($(1)_SIZE) $$(ROAD_WIDTHS_$(1)) $$($(1)_BRIDGES_ARGS)
+
+.PHONY: bridges-$(1)
+endef
+
+$(foreach map,$(MAPS),$(if $($(map)_BRIDGES),$(eval $(call BRIDGES_RULES,$(map)))))
+
+# `make rails-<map>` lays the railways of each map that sets <map>_RAILS: `terrainfu railnet` finds the flattest line within each one's
+# corridor of the points in scripts/aces/vehicles/<map>-rails.json, over the map's images, and writes scenarios/<map>/_rails.ent, which is
+# committed with the roads' and is not made by any other rule; `terrainfu raillayer` then draws the lines as the layer `rails` of the
+# .xcf, which the xcf's images do not take, and the .xcf is newer than they are, which are made again, with the woods cleared under the track
+define RAILS_RULES
+rails-$(1): $(IMAGES_DIR)/$(1)-terrain.png $(IMAGES_DIR)/$(1)-heightmap.png $(IMAGES_DIR)/$(1)-front.png $(VEHICLES)/$(1)-rails.json \
+		$(GAME)/scenarios/$(1)/_aerodromes.ent
+	$$(TERRAINFU) railnet $(1) --points $(VEHICLES)/$(1)-rails.json --images $(IMAGES_DIR) --size $$($(1)_SIZE) --z-range $$($(1)_Z) \
+	--aerodromes $(GAME)/scenarios/$(1)/_aerodromes.ent --keep-off $(GAME)/scenarios/$(1)/_guns.ent $(GAME)/scenarios/$(1)/_nests.ent \
+	$$($(1)_RAILS_ARGS) $$(if $$(wildcard $(IMAGES_DIR)/$(1)-rails.png),--drawn $(IMAGES_DIR)/$(1)-rails.png) --ent $(GAME)/scenarios/$(1)/_rails.ent
+	$$(if $$(wildcard $(IMAGES_DIR)/$(1)-rails.png),,$$(TERRAINFU) raillayer $(1).xcf $(1).xcf --rails $(GAME)/scenarios/$(1)/_rails.ent --size $$($(1)_SIZE) --like $(IMAGES_DIR)/$(1)-terrain.png)
+
+# `make check-rails-<map>` reads the track back against the layer `rails` that it was laid from, and fails where they lie apart: a line that is
+# painted in the layer and not laid, or laid and not painted, or a layer that has changed since it was laid
+check-rails-$(1): $(IMAGES_DIR)/$(1)-heightmap.png
+	@if [ -f $(IMAGES_DIR)/$(1)-rails.png ]; then \
+	$$(TERRAINFU) railnet $(1) --check-only $(GAME)/scenarios/$(1)/_rails.ent --drawn $(IMAGES_DIR)/$(1)-rails.png --size $$($(1)_SIZE); fi
+
+.PHONY: rails-$(1) check-rails-$(1)
+endef
+
+$(foreach map,$(MAPS),$(if $($(map)_RAILS),$(eval $(call RAILS_RULES,$(map)))))
+
 ROAD_MAPS = $(patsubst $(VEHICLES)/%.json,%,$(wildcard $(VEHICLES)/*.json))
 roads: $(ROAD_MAPS:%=$(GAME)/scenarios/%/_roads.ent)
 check-roads: $(ROAD_MAPS:%=check-roads-%)
+RAIL_MAPS = $(foreach map,$(MAPS),$(if $($(map)_RAILS),$(map)))
+check-rails: $(RAIL_MAPS:%=check-rails-%)
+.PHONY: check-rails
 .PHONY: roads check-roads $(MAPS:%=check-roads-%)

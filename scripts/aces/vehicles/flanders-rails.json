@@ -1,0 +1,7 @@
+// Flanders' railways. Flat ground everywhere, so the lines are chosen for what they serve.
+// West (team 1): in from the west edge past a village and the aerodrome, to a railhead behind the town.
+// East (team 2): a line the length of the map, 3 to 8 km behind the front, through its villages.
+{ "lines": [
+  {"name": "west", "team": 1, "points": [[-7962, 1512], [-7111, 1241], [-6356, 606], [-5822, -202], [-5187, -837]], "band": [1400, 20000], "corridor": 300},
+  {"name": "east", "team": 2, "points": [[4012, 7962], [4100, 6460], [5262, 5701], [5340, 3681], [4204, 1930], [3931, 0], [3062, -1893], [3884, -3779], [3716, -5359], [2364, -6664], [2400, -7962]], "band": [1400, 20000], "corridor": 700}
+] }

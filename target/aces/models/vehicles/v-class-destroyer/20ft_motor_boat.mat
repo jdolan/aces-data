@@ -1,0 +1,8 @@
+{
+	diffusemap vehicles/v-class-destroyer/20ft_motor_boat
+	normalmap vehicles/v-class-destroyer/20ft_motor_boat_norm
+	specularmap vehicles/v-class-destroyer/20ft_motor_boat_spec
+	roughness 1
+	hardness 1
+	specularity 1
+}

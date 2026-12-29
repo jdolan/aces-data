@@ -10,5 +10,6 @@
   "wheelbase": 0.0,
   "track": 0.0,
   "length": 38.5,
-  "speed": 1.2
+  "speed": 1.2,
+  "sound": "vehicles/ship"
 }

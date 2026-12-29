@@ -1,0 +1,15 @@
+{
+  "title": "steam locomotive",
+  "kind": "rail",
+  "served": [1914, 1918],
+  "teams": "civilian entente central",
+  "health": 400,
+  "points": 5,
+  "mins": [-4.9, -1.4, 0.0],
+  "maxs": [4.8, 1.4, 4.3],
+  "wheelbase": 5.6,
+  "track": 1.435,
+  "length": 9.7,
+  "speed": 12.0,
+  "sound": "vehicles/locomotive"
+}

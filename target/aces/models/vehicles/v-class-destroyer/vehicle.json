@@ -1,0 +1,30 @@
+{
+  "title": "V-class destroyer",
+  "kind": "water",
+  "served": [
+    1917,
+    1918
+  ],
+  "teams": "entente",
+  "health": 900,
+  "points": 12,
+  "mins": [
+    -47.55,
+    -4.49,
+    -4.61
+  ],
+  "maxs": [
+    47.55,
+    4.49,
+    20.53
+  ],
+  "wheelbase": 0.0,
+  "track": 0.0,
+  "length": 95.1,
+  "speed": 14.0,
+  "sound": "vehicles/ship",
+  "radius": 150.0,
+  "gap": 30.0,
+  "accel": 0.5,
+  "brake": 1.0
+}

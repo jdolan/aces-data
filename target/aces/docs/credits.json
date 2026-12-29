@@ -51,6 +51,12 @@
     {"who": "Jay Dolan, with Meshy (meshy.ai)", "what": "Field gun and howitzers", "terms": "CC BY 4.0"},
     {"who": "Erik Hofman", "what": "Windsock", "terms": "GPL 2"}
   ] },
+  { "section": "Vehicles", "credits": [
+    {"who": "Jay Dolan, with Meshy (meshy.ai)", "what": "The Liberty truck, the German lorry and the railway goods van", "terms": "CC BY 4.0"},
+    {"who": "pasquill", "what": "Jinty low poly bake., the Jinty tank engine, from Sketchfab", "terms": "CC BY 4.0"},
+    {"who": "fabirbige", "what": "British V-class Destroyer WW1, from Sketchfab", "terms": "CC BY 4.0"},
+    {"who": "sayoend", "what": "17m Motor Pinnace, from CGTrader"}
+  ] },
   { "section": "Trees and grass", "credits": [
     {"who": "FlightGear's authors", "what": "The trees seen from the air", "terms": "GPL 2"},
     {"who": "Julius Krischan Makowka (Julius)", "what": "JKM's tree set, old oak tree", "terms": "CC BY-SA 3.0"},
@@ -79,7 +85,10 @@
     {"who": "Wolfgang_", "what": "Crickets", "terms": "CC0"},
     {"who": "Flixberry Entertainment", "what": "strong wind blowing: the rush of the air past the cockpit", "terms": "CC BY 4.0"},
     {"who": "U.S. Army", "what": "Recall, the bugle call", "terms": "Public domain"},
-    {"who": "Slave2theLight", "what": "A pilot leaving the game", "terms": "CC BY 3.0"}
+    {"who": "Slave2theLight", "what": "A pilot leaving the game", "terms": "CC BY 3.0"},
+    {"who": "craigsmith", "what": "The lorries' engine, from R19-48-Old Large Truck Start Idle Out.wav", "terms": "CC0"},
+    {"who": "Benboncan", "what": "The locomotives' chuffs, from Steam Train.wav, on Freesound", "terms": "CC BY 4.0"},
+    {"who": "derplayer", "what": "The ships' engine, from Running ship steam engine", "terms": "CC0"}
   ] },
   { "section": "Music", "credits": [
     {"who": "The United States Marine Band", "what": "Marches by Sousa, the Radetzky March and the Yorckscher Marsch", "terms": "Public domain"},

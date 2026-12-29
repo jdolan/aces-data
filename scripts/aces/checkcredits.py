@@ -14,7 +14,7 @@ import re
 import sys
 
 ACES = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'target', 'aces')
-SECTIONS = ['Aircraft', 'The pilot', 'Buildings', 'Trees and grass', 'Sky and clouds', 'Sounds', 'Music', 'Maps',
+SECTIONS = ['Aircraft', 'The pilot', 'Buildings', 'Vehicles', 'Trees and grass', 'Sky and clouds', 'Sounds', 'Music', 'Maps',
             'Lettering']
 
 FG = 'FlightGear\'s authors'
@@ -22,6 +22,7 @@ BARANGER, BOFFO, HOFMAN, MGG8 = 'Emmanuel Baranger', 'Lester Boffo', 'Erik Hofma
 ARGONV, FSWWI = 'ArgonV', 'The artists of Fighter Squadron-WWI'
 MARINES, NAVY = 'The United States Marine Band', 'The United States Navy Band'
 TUYTEL, KUMAR = 'Rob Tuytel', 'Amal Kumar'
+MESHY = 'Jay Dolan, with Meshy (meshy.ai)'
 POLYHAVEN = [TUYTEL, KUMAR, 'Stephan Seeliger', 'Dimitrios Savva']
 
 COVERS = {
@@ -87,7 +88,12 @@ COVERS = {
     'sounds/artillery/SOURCES': [],
     'models/projectiles/bomb/SOURCES': ['Mystic Mike (Mike Hosker)'],
     'models/projectiles/shell/SOURCES': ['Kutejnikov'],
-    'models/mapobjects/artillery/SOURCES': ['Jay Dolan, with Meshy (meshy.ai)'],
+    'models/mapobjects/artillery/SOURCES': [MESHY],
+    'models/vehicles/closed-rail-car/SOURCES': [MESHY], 'models/vehicles/german-lorry/SOURCES': [MESHY],
+    'models/vehicles/liberty-truck/SOURCES': [MESHY], 'models/vehicles/jinty/SOURCES': ['pasquill'],
+    'models/vehicles/motor-pinnace/SOURCES': ['sayoend'],
+    'models/vehicles/v-class-destroyer/SOURCES': ['fabirbige'],
+    'sounds/vehicles/SOURCES': ['craigsmith', 'Benboncan', 'derplayer'],
     'ui/SOURCES': ['Vernon Adams', 'Impallari Type'],
 }
 
