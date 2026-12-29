@@ -10,8 +10,9 @@ steps:
   - in the skin, which is the materials that acweld.py welds and those that SKIN names for the aircraft, a corner
     that lies along another triangle's open edge parts that edge in two, and two corners of open edges that all but
     touch are one, so that both surfaces meet in the same corners and no hairline shows between them. Nothing else
-    is joined: the end of a wire is a ring of corners as close as a hairline is wide. It is done before the unseen
-    go, within NEAR, and again after, within SEAM: a sheet with an inner face upon it has no open edge until then;
+    is joined: the end of a wire is a ring of corners as close as a hairline is wide, and a wire that has one of the
+    skin's materials is left out of this step and the next, wires(). It is done before the unseen go, within NEAR,
+    and again after, within SEAM: a sheet with an inner face upon it has no open edge until then;
   - where a sheet of the skin laps another and its edge ends in the air above it, within SEAT, its corners are
     moved down onto the sheet beneath. Neither step moves a corner that meets another part of the aircraft, as a
     wing's edge meets its aileron's where the two were cut apart, meets(), nor the edge between two such corners: a
@@ -262,7 +263,27 @@ def split(mesh, edges, at):
     return len(rows)
 
 
-def zip_edges(mesh, near, skin, see_through=(), others=None):
+def wires(mesh, skin):
+    """Which of the mesh's points are a wire's that has one of the skin's materials: a thin rod, as acmend.py
+    measures one. A wire is six-sided and 2 mm a side, which is a hairline's width, and its end is open once its cap,
+    inside the body that it is made fast in, has gone as unseen. Two wires that are made fast at one place end in two
+    such rings, each within SEAM of the other: joined, the corners of one came to the other's, up to 1.3 mm, and each
+    of the wire's long triangles that ends in such a corner turned by up to 30 degrees along its whole length, so
+    that half a face showed its back from some ways (the Sopwith Triplane's cabane and tail wires, of its cowl's
+    material: a line of sky a pixel wide down each, from close by)."""
+    out = np.zeros(len(mesh.v), bool)
+    groups = [g for g in range(len(mesh.groups)) if mesh.material(g).split('/')[-1] in skin]
+    if not groups or not len(mesh.f):
+        return out
+    import acmend
+    whole = acmend.Aircraft([mesh])
+    for rod in whole.rods:
+        if rod.r <= acmend.THIN and whole.material[rod.tri[0]] in skin:
+            out |= np.isin(whole.own[0], rod.points)
+    return out
+
+
+def zip_edges(mesh, near, skin, see_through=(), others=None, leave=None):
     """Closes the hairlines between surfaces of the skin's materials that meet without sharing their corners: a corner
     of an open edge that lies along another open edge, no farther from it than `near`, parts that edge where it lies,
     and two such corners that close are one, unless an edge joins them already and they are over NEAR apart. A corner
@@ -270,7 +291,8 @@ def zip_edges(mesh, near, skin, see_through=(), others=None):
     meets(), stays where it is: the other of the two comes to it, two such are left apart, and an edge between two
     such is the other part's edge too, and is parted by a third alone that lies upon it, within MEET. Parted by one a
     millimetre off, the Sopwith Pup's wing had a notch at each rib along its ailerons, which showed the sky with an
-    aileron held over. Returns how many edges were parted and how many corners joined."""
+    aileron held over. An open edge with a corner among the points of `leave`, which are the wires' by wires(), is no
+    hairline's: it is neither parted nor joined. Returns how many edges were parted and how many corners joined."""
     from scipy.spatial import cKDTree
     parted = joined = 0
     groups = [g for g in range(len(mesh.groups)) if mesh.material(g).split('/')[-1] in skin]
@@ -278,6 +300,8 @@ def zip_edges(mesh, near, skin, see_through=(), others=None):
     for _ in range(40 if groups else 0):
         edges, owner = open_edges(mesh)[:2]
         edges = edges[np.isin(mesh.group[owner], groups)]
+        if leave is not None:
+            edges = edges[~leave[edges].any(axis=1)]
         if not len(edges):
             break
         nodes = np.unique(edges)
@@ -501,16 +525,19 @@ def meets(mesh, others):
     return out
 
 
-def seat(mesh, near, skin, see_through=(), others=None):
+def seat(mesh, near, skin, see_through=(), others=None, leave=None):
     """Seats the skin's open edges on the skin they stop over. Its sheets lap in places, as the fabric of one bay
     does over the next at a rib: the edge of the upper one ends in the air, a millimetre above the lower, and between
     the two the eye looks into the wing, at the inner faces, or at the sky where those are gone. A corner of an open
     edge that stops within `near` of the skin, by stops(), is moved onto it; but not one that meets another part of
-    the aircraft, of `others` by meets(), which ends in no air. Returns how many were moved."""
+    the aircraft, of `others` by meets(), which ends in no air, nor one among the points of `leave`, the wires' by
+    wires(): the open end of a wire is no sheet's edge. Returns how many were moved."""
     nodes, place, far = stops(mesh, near, skin)
     move = far > 1e-7
     if move.any():
         move &= ~meets(mesh, others)[nodes]
+    if leave is not None:
+        move &= ~leave[nodes]
     mesh.v[nodes[move]] = place[move]
     return int(move.sum())
 
@@ -1898,8 +1925,9 @@ def thin(directory, only=(), report=False, lay=False):
         was = len(mesh.f)
         gone, again = repeats(mesh, clear)
         beside = others(model)
-        parted, joined = zip_edges(mesh, NEAR, skin, clear, beside)
-        seated = seat(mesh, SEAT, skin, clear, beside)
+        rods = wires(mesh, skin)                 # by the model as it is read: a wire is whole then, and capped
+        parted, joined = zip_edges(mesh, NEAR, skin, clear, beside, rods)
+        seated = seat(mesh, SEAT, skin, clear, beside, rods)
         where, poses = eye if model == name + '.obj' else None, () if alone else company(directory, model, hang)
         # the pilot's eye looks at the airframe alone, and at each part that is fixed to it behind the part's company:
         # a control surface's company is turned about it, and the eye with it. A part that spins is not looked at
@@ -1926,7 +1954,7 @@ def thin(directory, only=(), report=False, lay=False):
         shows |= mirrored(mesh, shows)
         mesh.keep(shows)
         unseen = int((~shows).sum())
-        more = zip_edges(mesh, SEAM, skin, clear, beside)
+        more = zip_edges(mesh, SEAM, skin, clear, beside, rods)
         if more[0] or more[1]:
             # the sheets are joined now: what showed through the hairlines between them alone is seen no more
             shows = seen(mesh, own, where, poses, seats=seats, sights=sights)
