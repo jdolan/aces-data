@@ -302,6 +302,11 @@ st-mihiel_GROUND = --cell 120 --preset st-mihiel
 st-mihiel_BAND = -6 3
 st-mihiel_SETTLED = 1
 st-mihiel_AERODROMES = --preset st-mihiel
+st-mihiel_ROADS = --road-width 6 8
+st-mihiel_BRIDGES = 1
+st-mihiel_BRIDGES_ARGS = --also -7349 -6313
+st-mihiel_RAILS = 1
+st-mihiel_RAILS_ARGS = --village-spur 0
 st-mihiel_TERRAIN = --cell 188 --tolerance 6 --finest 23 --shore 23 --shore-width 6 --base 86 --sky-box 6000 \
 	--water-margin 2 --water-river-depth 5
 st-mihiel_RUINS = --village-radius 180 --village-density 0.9 --farm-density 0 --village -5733 3739 \
