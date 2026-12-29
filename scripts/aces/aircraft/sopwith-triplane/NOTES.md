@@ -6,15 +6,17 @@ linen, a bare cowl, spruce struts, black undercarriage, the serial N5912. The gu
 sight; the instruments and controls are the X-Plane model's, as in the Pup and the Dolphin. The liveries keep their
 names: the Black Flight's five and `dixie`.
 
-**Triangles: 245,941**, under Jay's 250,000. 205,678 are drawn for every Triplane in view; 40,263 are the
-instruments, drawn for the pilot's own aircraft alone. The model converts to 181,599. The Camel's Vickers is 24,263
-(the model's own gun was 1,464); its slotted jacket alone is 18,432, every face twice, and both sides show through the
-slots (looked at from twelve directions).
+**Triangles: 167,129**, thinned (29 December, below), under Jay's 250,000. 135,286 are drawn for every Triplane in
+view; 31,843 are the instruments, drawn for the pilot's own aircraft alone. Before the thinning it was 245,941:
+205,678 and 40,263. The model converts to 181,599. The Camel's Vickers is 24,263 as it comes (the model's own gun
+was 1,464); its slotted jacket alone is 18,432, every face twice, and both sides show through the slots (looked at
+from twelve directions).
 
-**Rebuild** (from the checkout's root, about five minutes):
+**Rebuild** (from the checkout's root, about five minutes, and then about 27 of the GPU for the thinning):
 `ACES_SOURCES=~/Coding/aces-sources ACES_PYTHON=~/Coding/quetoo/src/tools/.venv/bin/python3 bash scripts/aces/aircraft/sopwith-triplane/convert.sh`
 Its order: mgg8 -> acwheels, acround -> acsurfaces build -> acdetail classes, build -> acsurfaces mats -> finishes.py ->
-acbreak -> acborrow -> sights.py -> acfittings -> acocclusion.
+acbreak -> acborrow -> sights.py -> acfittings -> acweld -> acmend ->
+acocclusion -> acthin.
 - Always the whole conversion. `finishes.py` comes before `acbreak.py`, so that a strut or a wire is one piece when it is
   laid. `acborrow.py` sets the gun by the muzzle in `aircraft.json` and cannot move it on a second run. `acfittings.py`
   leaves a cockpit that has the instruments as it is.
@@ -76,3 +78,54 @@ archive, which only `cockpit.py`'s `OLD.obj` still comes from, by way of the his
   `acocclusion.py`. The bake changed a few dozen greys by 0.01. Checked offline: each crack looked at from 6 cm
   against a yellow sky (21 of 160 places showed it before, about 5 m of seam, and none of 160 after); six whole views against
   the unwelded model, which differ by some twenty pixels in 700,000; `check_aces`. Not seen in the game.
+- **29 December: mended, as the Dolphin and the Pup were (Jay found theirs in the viewer; `../../acmend.py --report`
+  then found the same kinds of loose end on every one of mgg8's models).** `../../acmend.py sopwith-triplane` ties
+  down, by its row in `MENDS` (legs of `enamel`, wires of `gunsteel` and `cowl` no thicker than 8 mm: the Vickers'
+  barrel is of the same steel), what the source leaves hanging in the air; 273 points move, in the airframe and the
+  tail, and no triangle is added.
+  - The undercarriage's front legs ended in blocks 43 mm under the nose: each goes up and inboard by 52 mm, with
+    its block, its plate and the bracing wire made fast there (78 points a side).
+  - The elevator's cables: their front ends hung 27 mm outside the fuselage's lower sides, and are led into it;
+    their rear ends stopped 5 mm short of the horns, and are made fast. The rudder's cables came 149 mm out of the
+    fuselage's end and ended in the air beside the rudder, with no horn to go to: cut back into the fuselage.
+  - The tailplane's four bracing wires stopped 25 and 31 mm short of it: carried on. The lower pair came 28 mm out
+    of the far side of the skid's post: cut back into it.
+  - It runs after `acweld.py` and before `acocclusion.py`, which bakes the changed places afresh, and the thinning.
+    Checked offline, by the processor's own pictures (`aces-sources/tools/mend/look.py`: no GPU, so not the game's
+    light), each kind of place before and after. Not seen in the game.
+- **29 December: thinned, from the mended models.** `../../acthin.py sopwith-triplane`, every part: 245,941
+  triangles to 167,129 (the airframe 165,655 to 108,057, of which 28,629 were in front from no direction about the
+  aircraft nor from the pilot's eye; the tail 10,391 to 6,275; the wings 18,310 and 18,297 to 13,855 and 13,787).
+  No part is dropped and no hinge is closed; each vertex keeps the occlusion that was baked for it.
+  - **It took three runs, for the wires.** The cabane's four wires and the tail's four have the cowl's material,
+    which `acweld.py` welds, so the thinning read them as skin. A wire is six-sided and 2 mm a side, which is the
+    width of the seam that the thinning closes once the unseen have gone, and a wire's end is open by then: its
+    cap, inside the wing or the fuselage, is unseen. The first run joined two corners of each end's ring, and each
+    wire lost a side and half a face along its whole length (954f9a2a: two corners that an edge joins stay apart).
+    The second joined the rings of two wires that are made fast at one place, at the top of each front cabane strut
+    and at the fin's top and the skid's post: corners moved up to 1.3 mm, and every long triangle that ends in one
+    turned by up to 30 degrees. Either way a line of sky a pixel wide ran down the wire from close by (6,447 pixels
+    from the seat the first time, 325 the second). `acthin.py` now leaves a wire that has a skin's material out of
+    its joining and its seating (efffde2e, `wires()`), and all eight stand corner for corner as they were read
+    (`aces-sources/tools/thin/try/rodsafter.py`). The figures below are the third run's.
+  - Checked by `aces-sources/tools/thin/check.py` against the mended models: of 396 million pixels in 573 pictures
+    (the whole aircraft, every part from 1.6 m, the pilot's eye, the seat; control surfaces at rest and hard over
+    each way) 16,012 differ, 181 of them in patches; 2,410 show sky where none was, 1 of them through the skin. The
+    worst are 21 pixels at the tailplane from one whole view, and 14 and 12 at the end of a dark slot in the cowl's
+    front ring, from two eyes ahead of the nose.
+  - Checked from the seat by `aces-sources/tools/thin/seat.py`: the eye at rest and 48 other places within 20 cm of
+    it, six ways each at 107 pixels a degree, with the control surfaces at rest and hard over: 77 pixels of sky in
+    one of 4,050 pictures, none in patches and none from where the eye rests. The 77 are one line a pixel high
+    along the tailplane's rear edge, 3.1 m off, seen with the elevator hard over from a head 12 cm low and 17 cm
+    to the left: the tailplane's top lies 0.07 mm lower there, where a corner was merged, within the 0.2 mm.
+  - The crack survey (`aces-sources/tools/seams`) finds 27.2 m of crack before and 32.1 m after, and sky through none
+    of it before and through about 1.4 m after, at 7 of 160 places: 5 in the cowl's metal (2 on the right side
+    panel behind the engine, 3 at the lower rim of the front ring) and 1 on each wing. The rise is rims: a sheet whose inner wall went ends in an open edge, and the survey
+    counts those, from 6 cm off, where nobody's eye is. Each of the 7 was drawn with the models before and after
+    (`aces-sources/tools/mend/cracksheet.py`): the same picture, but for a hairline inside the cowl that the model
+    before has and this one has not.
+  - The mended ends (the cabane wires' tops, the tail wires at the fin, the undercarriage's front legs, the
+    elevator's cables at their horns) were drawn before and after: the same.
+  - Not in the game.
+  - `convert.sh` runs it last, after `acocclusion.py`. A thinned OBJ is marked and is not thinned again: to change
+    anything earlier, bring back the OBJs from d0c6b4f0, mended and not thinned.

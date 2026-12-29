@@ -53,8 +53,13 @@ fi
 "$PYTHON" -I "$HERE/$NAME/darn.py"
 # the fuselage's sheets welded along its corners, where the sky showed between them
 "$PYTHON" -I "$Q/scripts/aces/acweld.py" $NAME
-# the ambient occlusion of what ships, last: whatever writes an OBJ again drops it
+# what the source leaves hanging in the air (NOTES.md, 29 December): the engines' stay tubes carried on to the
+# fuselage, and the wires that ended beside it led in
+"$PYTHON" -I "$Q/scripts/aces/acmend.py" $NAME
+# the ambient occlusion of what ships: whatever writes an OBJ again drops it
 "$PYTHON" -I "$Q/scripts/aces/acocclusion.py" $NAME
+# and what nobody can see goes, of every part (NOTES.md): 134,218 triangles to 105,817, about 37 minutes of the GPU
+"$PYTHON" -I "$Q/scripts/aces/acthin.py" $NAME
 # the note on the gunners' pillars, which no step above writes, at the listing's end
 DOC="$Q/target/aces/docs/models-$NAME.txt"
 grep -qF "$(head -1 "$HERE/$NAME/notes.txt")" "$DOC" || { echo >> "$DOC"; cat "$HERE/$NAME/notes.txt" >> "$DOC"; }

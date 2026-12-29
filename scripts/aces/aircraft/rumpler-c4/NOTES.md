@@ -42,26 +42,53 @@
   `acocclusion.py`. The bake changed a few dozen greys by 0.01. Checked offline: each crack looked at from 6 cm
   against a yellow sky (29 of 160 places showed it before, about 6 m of seam, and 1 of 160 after, in a wing); six whole views against
   the unwelded model, which differ by some twenty pixels in 700,000; `check_aces`. Not seen in the game.
+- **29 December: mended, as the Dolphin and the Pup were (Jay found theirs in the viewer; `../../acmend.py --report`
+  then found the same kinds of loose end on every one of mgg8's models).** `../../acmend.py rumpler-c4` ties down, by
+  its row in `MENDS` (wires of `wire` and `crankcase` no thicker than 8 mm), what the source leaves hanging in the
+  air; 155 points move, in the airframe, the tail and both wings, and no triangle is added.
+  - Twelve of the wings' wires stopped 9 to 32 mm short of the wing they are made fast to, at the centre section,
+    the lower wing's roots and the outer bays: carried on. The elevator's cables' front ends hung 19 mm outside the
+    fuselage: led into it. Two undercarriage wires came 150 mm out of the far side of a strut: cut back into it.
+  - Left as modelled: the rudder's cables come 90 mm out of the fuselage's end, and a fitting 40 mm long carries each
+    on to the rudder's horn, which is right; `acmend.py` lists them as loose at every run and leaves them.
+  - It runs after `acweld.py` and before `acocclusion.py`, which bakes the changed places afresh, and the thinning.
+    Checked offline, by the processor's own pictures (`aces-sources/tools/mend/look.py`: no GPU, so not the game's
+    light), each kind of place before and after. Not seen in the game.
 - **29 December: the aircraft is thinned whole.** It had 207,216 triangles all-in. `../../acthin.py rumpler-c4` takes
-  out what nobody can see and the corners that a flat area does not need, of every part: it has 148,721 (205,850 to
-  147,359 without the observer's gun and post, which `check.py` leaves out). The airframe went from 52,741 to 40,084,
-  the tail from 52,107 to 35,502, the wings from 20,364 and 20,396 to 14,829 and 14,949, the elevator from 23,157 to
-  16,301, the rudder from 11,257 to 4,848, the ailerons from 4,746 and 4,740 to 3,633 and 3,621, the wheels from 8,832
-  to 7,119, and the observer's gun and post (`observer-gun.obj` and `observer-post.obj`, named in `aircraft.json`'s
-  `mounts`) from 348 and 1,018 to 348 and 1,014, each thinned alone, in its own axes. No lip is laid at a hinge, so no
-  hinge is closed, and no part is dropped. Its `wings` are named in acthin's `SKIN`, beside its `WELDS` row's
-  (`fuselage`, `spinner`, `cowl`): they are sheets with an inner face on each, and without that a hairline of 0.7 mm in
-  the lower wing showed sky once the inner faces went. Every part's surface stays within 0.20 mm of where it was read.
-  - Checked by `aces-sources/tools/thin/check.py` against the models before: of 442 million pixels in 639 pictures,
+  out what nobody can see and the corners that a flat area does not need, of every part: it has 148,693 (205,850 to
+  147,331 without the observer's gun and post, which `check.py` leaves out). The airframe went from 52,741 to 40,112,
+  the tail from 52,107 to 35,492, the wings from 20,364 and 20,396 to 14,804 and 14,927, the elevator from 23,157 to
+  16,301, the rudder from 11,257 to 4,848, the ailerons from 4,746 and 4,740 to 3,632 and 3,623, the wheels from 8,832
+  to 7,119, the airscrew from 6,358 to 5,325, and the observer's gun and post (`observer-gun.obj` and
+  `observer-post.obj`, named in `aircraft.json`'s `mounts`) from 348 and 1,018 to 348 and 1,014, each thinned alone,
+  in its own axes. No lip is laid at a hinge, so no hinge is closed, and no part is dropped. Its `wings` are named in
+  acthin's `SKIN`, beside its `WELDS` row's (`fuselage`, `spinner`, `cowl`): they are sheets with an inner face on
+  each, and without that a hairline of 0.7 mm in the lower wing showed sky once the inner faces went. Every part's
+  surface stays within 0.20 mm of where it was read.
+  - Thinned twice that day: the second time from the mended models (d0c6b4f0), with the pilot's eye looked from the
+    26 corners of its box and 4,096 places in it. The first (148,721) is what the figures above replace.
+  - Checked by `aces-sources/tools/thin/check.py` against the mended models: of 442 million pixels in 639 pictures,
     without the observer's gun and post (the whole aircraft, every part from 1.6 m, the pilot's eye, the seat; control
-    surfaces at rest and hard over each way) 9,862 differ, 627 of them in patches; 1,253 show sky where none was, 9 of
-    them through the skin. The crack survey (`aces-sources/tools/seams`) finds 6.0 m of crack before and 10.5 m after,
-    and sky through 0.0 m of it before and 0.2 m after. The crack survey's rise is not sky that anyone sees: a sheet
-    whose inner wall went now ends in an open rim, and the survey counts rims. Each place where it finds sky after was
-    drawn with the models before and after (`cracklook.py`): it is main's own, the same picture on both, or it is seen
-    from an eye inside the airframe, under the cockpit's rim or inside the cowl. The patches are shade on the axle
-    fairing, about (2.15, -1.19, +-0.08), and a triangle of shade at a corner of the tail, about (-3.98, 1.10, -0.20);
-    no sky. Main's own gap stays at the lower wing roots, 3.7 mm between wing and fuselage, about (1.09, -0.49, +-0.50).
-    Not in the game.
-  - `convert.sh` runs it last, after `acocclusion.py`: about 21 minutes of the GPU. A thinned OBJ is marked and is not
-    thinned again: to change anything earlier, bring back the OBJs from the commit before this one.
+    surfaces at rest and hard over each way) 9,363 differ, 702 of them in patches; 1,258 show sky where none was, 9 of
+    them through the skin. The patches are shade on the axle fairing, about (2.15, -1.19, +-0.08), and a triangle of
+    shade at a corner of the tail, about (-3.98, 1.10, -0.20), as the first time; no sky.
+  - The crack survey (`aces-sources/tools/seams`) finds 6.0 m of crack before and 10.7 m after, and sky through one
+    place before and one after (0.1 m). The rise is not sky that anyone sees: a sheet whose inner wall went now ends
+    in an open rim, and the survey counts rims. The one place after, (1.62, 0.54, 0.29), is the underside of the
+    cockpit's rim seen from an eye inside the fuselage at knee height, drawn on three models
+    (`aces-sources/tools/mend/cracksheet.py`): main's first thinning shows the same.
+  - **From the seat** (`seat.py`: 49 eyes within 20 cm of where the eye rests, 4,050 pictures): 395 pixels of sky
+    that were not, 293 of them in patches, in 9 pictures from the two lowest eyes; none from where the eye rests. It
+    is one hairline on each side, about (1.33, 0.49, +-0.29): with the head 18 cm down, the eye looks along the
+    underside of the rail of the cockpit's rim, between its lower edge and the member beside it, at the fuselage's
+    skin from inside, which is drawn from outside alone. Rays cast there (0.1 mrad apart, back faces left out) find
+    the slit 0.17 to 0.21 mm wide at 0.35 m along the whole rail on the thinned model, and along two thirds of it on
+    the model before: the thinning straightened the rail's edge by up to its 0.20 mm and opened the rest. It is
+    under a pixel at the game's size. Not mended: the cure is an inner face for the skin there, which is not a weld.
+  - The mended ends drawn before and after the thinning (`aces-sources/tools/mend/sheet.sh`: a wire at the
+    undercarriage, a tail wire, a wire at the lower wing's root and one at the upper wing): the same.
+  - Main's own gap stays at the lower wing roots, 3.7 mm between wing and fuselage, about (1.09, -0.49, +-0.50).
+  - This thinning was by acthin before 71210376 (the occlusion measured at a merged corner); its patches say it
+    did not need it. Not in the game.
+  - `convert.sh` runs it last, after `acocclusion.py`: about 29 minutes of the GPU. A thinned OBJ is marked and is not
+    thinned again: to change anything earlier, bring back the OBJs from d0c6b4f0.

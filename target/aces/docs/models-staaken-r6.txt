@@ -25,8 +25,9 @@ airspeed indicator and an altimeter) are those of our Gotha G.V, FlightGear's, b
 They are drawn for the aircraft's own pilot alone (model.cfg). The cabin's vertices are lit as a room glazed
 all round, by staaken-r6/daylight.py, where the bake of the whole aircraft finds a closed box. The pilots sit
 17 cm lower than the source's seats, whose eyes were level with the windows' heads, and the floor 14 cm
-lower. With its cabin the aircraft is kept within 250,000 triangles by thinning its wheels' two parts, with
-scripts/aces/acthin.py, of the faces that nobody can see: 32,768 triangles to 28,620.
+lower. With its cabin the aircraft was kept within 250,000 triangles by thinning its wheels' two parts, with
+scripts/aces/acthin.py, of the faces that nobody can see: 32,768 triangles to 28,620. The whole aircraft is
+thinned since (below).
 
 Its gunners' stations are the source's, mended by staaken-r6/stations.py. The source cuts each ring's opening
 in the deck as a rectangle with stepped corners, which lie outside the ring, and leaves a slit all round
@@ -65,3 +66,17 @@ path, after acparts.py and acwheels.py:
     python3 $Q/scripts/aces/acbreak.py WORK staaken-r6
 
 The nose and dorsal gunners' pillars (nose-post.obj, rear-post.obj) are built by scripts/aces/pillar.py: see models-mounts.txt.
+
+
+What the maker's model left hanging in the air is mended (2026-12-29), by scripts/aces/acmend.py: beside
+the fuselage, at the inner struts, the wire from the upper wing is led to the fuselage's side and the two
+from the nacelles are carried on into the strut; the wires to the upper wing's tips are led into its
+leading edge; five undercarriage wires that came out of the far side of their fittings are cut back.
+
+The aircraft is thinned (2026-12-29), by scripts/aces/acthin.py, of the triangles that nobody can see and
+of the corners that a flat area does not need: it had 252,813 triangles in all its parts and has 187,534.
+What is in front from no direction about the aircraft, nor from the pilot's eye wherever the seat and the
+head put it, nor from the bomb sight, with the control surfaces at rest or hard over, is out: 3,776
+triangles of the airframe and 21,804 of the wings, the inner faces of their sheets, were that. The
+gunners' guns and posts are thinned alone, in their own axes. No part is dropped and nothing that shows
+is changed; each vertex keeps the occlusion that was baked for it.

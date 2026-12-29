@@ -49,5 +49,10 @@ fi
 "$PYTHON" -I "$Q/scripts/aces/acfittings.py" $NAME
 # the fuselage's sheets welded along its corners, where the sky showed between them
 "$PYTHON" -I "$Q/scripts/aces/acweld.py" $NAME
-# the ambient occlusion of what ships, last: whatever writes an OBJ again drops it
+# what the source leaves hanging in the air (NOTES.md, 29 December): the undercarriage's front legs carried up into
+# the fuselage, the tail's cables led into it and made fast to their horns, the tail's wires carried on to the tailplane
+"$PYTHON" -I "$Q/scripts/aces/acmend.py" $NAME
+# the ambient occlusion of what ships: whatever writes an OBJ again drops it
 "$PYTHON" -I "$Q/scripts/aces/acocclusion.py" $NAME
+# and what nobody can see goes, of every part (NOTES.md): 245,941 triangles to 167,129, about 27 minutes of the GPU
+"$PYTHON" -I "$Q/scripts/aces/acthin.py" $NAME

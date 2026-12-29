@@ -48,3 +48,37 @@ renderer `scripts/aces/aircraft/aeg-g4/render_crosses.py`. Pictures: `~/Coding/a
   `acocclusion.py`. The bake changed a few dozen greys by 0.01. Checked offline: each crack looked at from 6 cm
   against a yellow sky (63 of 160 places showed it before, about 13 m of seam, and none of the 25 left to look at after); six whole views against
   the unwelded model, which differ by some twenty pixels in 700,000; `check_aces`. Not seen in the game.
+- **29 December: mended, as the Dolphin and the Pup were (Jay found theirs in the viewer; `../../acmend.py --report`
+  then found the same kinds of loose end on every one of mgg8's models).** `../../acmend.py aeg-g4` ties down, by its
+  row in `MENDS` (legs and wires of `fittings`, the wires no thicker than 8 mm), what the source leaves hanging in the
+  air; 46 points move, in both wings' files, which hold the nacelles and their stays, and no triangle is added.
+  - The four stay tubes that run from the engines to the fuselage's upper sides stopped 50 and 64 mm short of it:
+    their ends are carried on to the skin, the rear pair in two steps.
+  - Three bracing wires ended 17 to 19 mm outside the fuselage's lower sides: led into it. One came 22 mm out of
+    the far side of a fitting: cut back.
+  - Left: the axles, which come 20 mm out of the wheels' hubs as they should, and a few ends that `acmend.py` reads
+    as a few millimetres short at one run and on the skin at the next; it lists them at every run.
+  - It runs after `acweld.py` and before `acocclusion.py`, which bakes the changed places afresh, and the thinning.
+    Checked offline, by the processor's own pictures (`aces-sources/tools/mend/look.py`: no GPU, so not the game's
+    light), each kind of place before and after. Not seen in the game.
+- **29 December: thinned.** It had 134,218 triangles all-in (131,594 without the two gunners' guns and posts, which
+  `check.py` leaves out). `../../acthin.py aeg-g4` takes out what nobody can see and the corners that a flat area
+  does not need: it has 105,817 (103,201). The airframe went from 28,086 to 23,453, the wings, which hold the
+  nacelles, from 30,572 and 30,764 to 21,816 and 22,007 (3,982 and 3,948 of them unseen), the tail from 11,280 to
+  8,835, the ailerons from 2,507 and 2,505 to 1,899 and 1,889, the elevator from 3,332 to 3,044, the rudder from
+  2,540 to 2,018, the wheels' three parts from 11,904 to 10,896, the two airscrews from 8,104 to 7,344; the guns
+  keep their 588 and the posts have 2,028 of 2,036. No lip is laid at a hinge, so no hinge is closed, and no part is
+  dropped. Every part's surface stays within 0.20 mm of where it was read. Thinned from the mended models
+  (d0c6b4f0), by acthin at 954f9a2a.
+  - Checked by `aces-sources/tools/thin/check.py` against the mended models (852 pictures, the close eyes that stand
+    inside the structure left out): of 589 million pixels 4,043 differ, 3 of them in patches; 972 show sky where
+    none was, 3 of them through the skin, in one picture from the pilot's eye.
+  - From the seat and the bomb sight (`seat.py`: 58 eyes, 5,508 pictures): 4 pixels of sky, none in patches, none
+    from where the eye rests.
+  - The crack survey (`aces-sources/tools/seams`): 0.2 m of open rim before and 6.0 m after, the rims that the
+    unseen faces left; sky through none before and at one place after, under the pilot's coaming at (2.90, 0.42,
+    0.46), which reads no length and looks the same in the pictures before and after.
+  - The mended ends drawn before and after the thinning (`aces-sources/tools/mend/sheet.sh`: two stay tubes at the
+    fuselage, a bracing wire at its lower side): the same.
+  - `convert.sh` runs it last, after `acocclusion.py`: about 37 minutes of the GPU. A thinned OBJ is marked and is
+    not thinned again. Not seen in the game.

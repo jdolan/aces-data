@@ -42,8 +42,14 @@ the Camel's textures, and the S.E.5a's copy of its brass, and are under its lice
 
 
 The aircraft is thinned (2026-12-29), by scripts/aces/acthin.py, of the triangles that nobody can see and
-of the corners that a flat area does not need: it had 220,685 triangles in all its parts and has 143,464.
+of the corners that a flat area does not need: it had 220,685 triangles in all its parts and has 143,897.
 What is in front from no direction about the aircraft, nor from the pilot's eye wherever the seat and the
-head put it, with the control surfaces at rest or hard over, is out: 33,034 triangles of the airframe were
+head put it, with the control surfaces at rest or hard over, is out: 33,063 triangles of the airframe were
 that. No part is dropped and nothing that shows is changed; each vertex keeps the occlusion that was baked
 for it.
+
+Before that, what the maker's model left hanging in the air is mended (2026-12-29), by
+scripts/aces/acmend.py: the elevator's cables are made fast to the horns and the upper pair led into the
+fuselage, the rudder's cables are made fast to the plate at its foot, and the tailplane's bracing wires
+and the two landing wires are carried on to what they stopped short of. The rims of the airscrew's hub
+plates, which were bright and blued by turns, are bright all round (scripts/aces/aircraft/sopwith-snipe/mend.py).

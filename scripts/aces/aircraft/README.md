@@ -38,17 +38,25 @@ first, by its own `spad-s13/hinge.py`, and is no longer round to its skins: a ro
 skins read as one sheet that bends. Its skins now stop 10 mm short of the hinge line, behind a dark groove, with the
 round inside it.
 
-`../acmend.py <aircraft>` comes before it too, for a model whose source leaves things hanging in the air, as mgg8's
-Sopwith Dolphin and Pup did (Jay, 29 December): an undercarriage leg that ends short of the fuselage is carried into
-the body nearest it, with the block it ends in and the wires made fast there; a wire that comes out of a wing and
-ends in the air beyond it is cut back into the wing; one that stops short of a body is carried on into it. It finds
-the rods by their shape (closed tubes of long narrow triangles, whichever part files they lie in), and mends only
-those of the materials in the aircraft's row of `MENDS`, so that an engine's pushrods stay as they are;
-`--report` lists the ends that hang loose and mends nothing. What only one aircraft needs is in a `mend.py` of its
-own (`sopwith-dolphin/mend.py`: its wing roots, its radiators' frames, its fin's slots), which runs first.
-`../acnose.py <aircraft> --line` then cuts the faces that the edge of the nose's paint crosses along that edge, so
-that the metal's finish ends where its paint does and not in teeth, a face in and a face out. All three mark what
-they change, and change it once.
+`../acmend.py <aircraft>` comes before it too, after `../acweld.py`, for a model whose source leaves things hanging
+in the air, as all eight of mgg8's do (Jay, 29 December, of the Sopwith Dolphin and Pup): an undercarriage leg that
+ends short of the fuselage is carried into the body nearest it, with the block it ends in and the wires made fast
+there; a wire that comes out of a wing and ends in the air beyond it is cut back into the wing; one that stops short
+of a body is carried on into it; one that stops beside a horn or a lug is made fast to it; one that ends in the air
+beside the fuselage is led into it. It finds the rods by their shape (closed tubes of long narrow triangles,
+whichever part files they lie in), and mends only those of the materials in the aircraft's row of `MENDS`, so that
+an engine's pushrods and a gun's barrel stay as they are; `--report` lists the ends that hang loose and mends
+nothing. Write a new aircraft's row from its report, and look at each mended end in a picture, before and after: a
+verdict is a measurement, and what an end was meant for is not in the model (a cable carried by its fitting to a
+horn reads as poking out of the fuselage; a short strut carried by its end alone is skewed). What only one aircraft
+needs is in a `mend.py` of its own (`sopwith-dolphin/mend.py`: its wing roots, its radiators' frames, its fin's
+slots), which runs first. `../acnose.py <aircraft> --line` then cuts the faces that the edge of the nose's paint
+crosses along that edge, so that the metal's finish ends where its paint does and not in teeth, a face in and a
+face out. Where an aircraft's finishes give each face to a material whole, by its middle, and a row of faces
+straddles the material's edge, the edge is in teeth as well, with nothing to cut: `../acteeth.py` gives the material
+each face that has it on two sides, called by the aircraft's `mend.py` (`sopwith-pup/mend.py`: the plywood decking
+against the cowl; `sopwith-snipe/mend.py`: the rims of the hub's plates). All of them mark what they change, and
+change it once.
 
 `../acthin.py <aircraft>` comes after it, for every aircraft (Jay, 28 December): it takes out the repeats, the
 triangles that nobody can see and the corners that a flat area does not need, closes the hairlines in the skin that

@@ -22,8 +22,9 @@ cabin.py's first lines for what is built. What to know before changing it:
   red switch, not used. A change to the Gotha's model moves them: run cabin.py again on a file without its mark.
 - Faces wind by their normals in the OBJ's own coordinates (nose x, up y, left z), though aircraft.json is
   (ahead, left, up).
-- The wheels' two parts are thinned by acthin.py (32,768 to 28,620), which is what keeps it under the ceiling.
-  Blender's decimate takes almost nothing more from them. The whole aircraft has not been through acthin.py.
+- The whole aircraft is thinned by acthin.py (29 December, below): 252,813 triangles to 187,534. Before that only
+  the wheels' two parts were (32,768 to 28,620), which kept it just under the ceiling; Blender's decimate takes
+  almost nothing more from them.
 - **Light** (the Orchestrator's flight of 28 Dec: 95% of the view down under 16 of 255). The game draws the shade
   deep: a shaded face gets the ambient light alone, times its baked grey, and that light is weak from the sky
   (a floor) and stronger from the ground (a roof). The Gotha's shaded panel is as dark, patch for patch; its cockpit
@@ -92,7 +93,7 @@ clean with their gunners in, "the hull's chine shows sky, and the twin rear guns
 2. `git checkout -- target/aces/docs/models-staaken-r6.txt` (the conversion drops the pillars' line; not ours to change).
 - convert.sh runs night.py (mgg8 with a painter of its own), then the shared steps, metals.py (its own propeller
   painter, the AEG's woods of 24 Dec), cabin.py (which calls windows.py to open the skin), stations.py,
-  acweld, acocclusion (which runs daylight.py), acthin on the wheels, and last restores `wings.mat` and
+  acweld, acmend, acocclusion (which runs daylight.py), acthin, and last restores `wings.mat` and
   `fittings.mat` from git: Jay saved them in the viewer.
 - cabin.py leaves a file that has its mark as it is (proved: a second run writes nothing), and the conversion
   writes the OBJ afresh in any case. What ships was made on the shipped files, not by a whole rebuild: cabin.py,
@@ -161,3 +162,60 @@ clean with their gunners in, "the hull's chine shows sky, and the twin rear guns
 at only: `~/Coding/aces-sources/photos/staaken-r6/` with `sources.md`. Pictures: `~/Coding/aces-sources/pictures/`
 `staaken-r6-53f4dd36/` (main before), `staaken-r6-cdfab0d3/` (first version), `staaken-r6-round2/`,
 `staaken-r6-last/` (the last pass).
+
+- **29 December: mended, as the Dolphin and the Pup were (Jay found theirs in the viewer; `../../acmend.py --report`
+  then found the same kinds of loose end on every one of mgg8's models).** `../../acmend.py staaken-r6` ties down, by
+  its row in `MENDS` (wires of `fittings` no thicker than 12 mm, carried as far as 30 cm; no legs), what the source
+  leaves hanging in the air; 154 points move, in the airframe and both wings, and no triangle is added.
+  - Beside the fuselage, at the two stations of the inner struts and on both sides, three wires ended in the air
+    within 6 cm of each other and 11 cm from anything: the one that comes down from the upper wing is led to the
+    fuselage's side at the strut's foot, and the two that come in from the nacelles are carried on 28 cm into the
+    strut. Twelve wires in all.
+  - The wires to the upper wing's tips ended 79 mm ahead of the wing: led into its leading edge. Five undercarriage
+    wires came 10 to 32 mm out of the far side of their fittings: cut back.
+  - No legs: the nacelles' struts and the undercarriage's tubes read as some centimetres short of the skins, and
+    look made fast in the pictures; carrying them skewed the short ones, so they stay as modelled.
+  - It runs after `acweld.py` and before `acocclusion.py`, which bakes the changed places afresh, and the thinning.
+    Checked offline, by the processor's own pictures (`aces-sources/tools/mend/look.py`: no GPU, so not the game's
+    light), each kind of place before and after. Not seen in the game.
+- **29 December: the aircraft is thinned whole.** It had 252,813 triangles all-in, its wheels not thinned (250,057
+  without the two gunners' guns and posts, which `check.py` leaves out). `../../acthin.py staaken-r6` takes out what
+  nobody can see and the corners that a flat area does not need, of every part: it has 187,534 (184,786). The
+  airframe went from 61,184 to 47,519, the wings from 44,958 and 44,945 to 29,443 and 29,792 (11,064 and 10,740 of
+  them unseen: the sheets' inner faces), the tail from 16,316 to 14,724, the rudders from 8,420 each to 4,753 and
+  4,658, the elevators from 3,576 and 3,500 to 1,834 and 1,858, the ailerons from 4,613 and 4,627 to 2,794 and
+  2,753, the wheels from 16,384 each to 14,314 and 14,326, the four airscrews from 16,730 to 16,018, and the guns
+  and posts from 2,756 to 2,748, each thinned alone, in its own axes. No lip is laid at a hinge, so no hinge is
+  closed, and no part is dropped. Every part's surface stays within 0.20 mm of where it was read. Thinned from the
+  mended models (d0c6b4f0), by acthin with the occlusion measured at a merged corner (71210376).
+  - The eyes: 600 ways from outside, each part alone and in its company; the pilot's eye where it rests, the 26
+    corners of its box and 4,096 places in it; the bomb sight, from 128 places. The gunners' own eyes are not looked
+    from: nobody plays them. What they see of the hull from their rings is not held to.
+  - Checked by `aces-sources/tools/thin/check.py` against the mended models: of 1,252 million pixels in 1,812
+    pictures 58,627 differ, 49,185 of them in patches; 10,462 show sky where none was, 7,695 of them through the skin.
+    **Nearly all of that is the check's own:** its close eyes stand 1.6 m from each part, and this hull is 1.9 m
+    deep and 1.8 m wide, so some stand inside it, clear of every skin by more than the 25 cm at which the check
+    steps an eye back. The three worst places (53,922, 7,148 and 5,044 by its score) are from eyes at (2.20, -1.26,
+    0.57), (3.61, -1.26, 0.57) and (6.44, -1.26, 0.57), inside the hull beneath the rear gunner's ring and the
+    wings' spars: they see the ring from below, against the sky, and the undersides of the spars' fittings under
+    the decking, which went as unseen, and are. Rays cast from those eyes meet the hull's skin every way. Each of
+    those faces is in front from none of acthin's 600 ways (counted: the hull's skin is before it every time).
+    From outside, the worst is 2,433 pixels at the tail, about (-10.59, 0.03, -2.68), an edge between two shades a
+    part of a pixel over; then 245 and less. The whole aircraft: 82 pixels, none in patches; the pilot's eye: 81,
+    none; into the stations from outside: 279, none.
+  - From the seat (`seat.py`: 58 eyes, the bomb sight's 9 among them, 5,508 pictures): 3 pixels of sky, none in
+    patches, none from where the eye rests.
+  - The crack survey (`aces-sources/tools/seams`): 57.5 m of open rim before and 68.2 m after; sky through 4.3 m at
+    12 places before (the wings' sheets, 3.6 m) and through 0.4 m at one after, under the hull at (-0.08, -1.78,
+    -0.19), which the model before has as well.
+  - The mended ends drawn before and after the thinning (`aces-sources/tools/mend/sheet.sh`: the wires at the inner
+    struts' feet on both sides, a wing tip's wire, an undercarriage wire): the same. The wires' ends that were led
+    into the hull went, inside it.
+  - `check.py` now leaves out an eye that stands inside the structure (every axis blocked, and nine tenths of 64
+    ways). Run again, it leaves out 3 of this aircraft's eyes: 12,718 pixels differ, 3,243 of them in patches; 1,474
+    show sky where none was, 75 of them through the skin. The worst is the tail's 2,433, as above, then 245, 126
+    and less; the whole aircraft, the pilot's eye and the stations read as they did.
+  - Not in the game.
+  - `convert.sh` runs it last, after `acocclusion.py`: about 50 minutes of the GPU. A thinned OBJ is marked and is not
+    thinned again, and `daylight.py` cannot find the cabin in one (acthin writes the file whole): to change anything
+    earlier, bring back the OBJs from d0c6b4f0.
