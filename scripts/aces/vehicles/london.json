@@ -1,0 +1,25 @@
+// London's hubs: the four fields on the ground, f1 to f4, at their aprons, where the roads that `terrainfu aerodromes` lays (the layer roads-aerodromes of london.xcf) end, the
+// Houses of Parliament, and the termini and gasholders that a lorry would carry to. The Zeppelins' stations g1 to g4 stand 3500 units up over Essex and have no ground, no road and no
+// hangar, so no lorry drives to them. The city's streets are what the terrain map paints, every one of them, and the ground narrows none; `terrainfu roadnet` writes the roads between
+// the hubs to scenarios/london/_roads.ent.
+//
+// A hub joins the road nearest it, within its `reach` (300 units, or as given here). The roads between hubs are the shortest: a spanning tree of the hubs and each hub's two nearest,
+// and any pair in "links". "drive" is the side the country drives on: London drives on the left.
+{
+  "drive": "left",
+  "hubs": [
+    {"name": "f1", "kind": "aerodrome", "reach": 500, "at": [-7087, 6196]},
+    {"name": "f2", "kind": "aerodrome", "at": [6313, 6296]},
+    {"name": "f3", "kind": "aerodrome", "at": [4401, -3296]},
+    {"name": "f4", "kind": "aerodrome", "at": [-5687, -5204]},
+    {"name": "westminster", "kind": "town", "at": [-4230, -450]},
+    {"name": "kings-cross", "kind": "depot", "at": [-4210, 3140]},
+    {"name": "liverpool-street", "kind": "depot", "at": [-1262, 1719]},
+    {"name": "victoria", "kind": "depot", "at": [-5601, -1052]},
+    {"name": "waterloo", "kind": "depot", "at": [-3494, -120]},
+    {"name": "paddington", "kind": "depot", "at": [-7944, 1380]},
+    {"name": "east-greenwich", "kind": "depot", "at": [4850, -350]},
+    {"name": "bromley", "kind": "depot", "at": [3920, 2500]}
+  ],
+  "links": [], "district": 250
+}

@@ -116,6 +116,8 @@ bsp: all
 #   _ROADS      how wide the ground paints the roads, as `terrainfu ground --road-width` takes it, besides the terrain map's red, which
 #               keeps its corridor: --road-width BACK [MAIN], and --road-main-over where the map has roads of two widths. The map's
 #               aerodromes' roads are back roads. `make roads` writes the same widths to the roads' corners, for the vehicles' lanes
+#   _BOXES      set to 1 where the buildings' footprints, the bounding boxes of their models, cover the map's streets (London's blocks):
+#               `terrainfu roadnet` then keeps the roads on the painted middle, moved from no building and cut for none
 #   _RAILS_ARGS what `terrainfu railnet` takes besides, as --village-spur does for a map whose buildings have one
 #   _RAILS      set to 1 where a map has railways: the layer `rails` of the map's .xcf is the railway, drawn, and scripts/aces/vehicles/
 #               <map>-rails.json names each line, with its team and first point (and, where the layer has not been drawn yet, its points,
@@ -416,6 +418,11 @@ london_WATER = aces/water-london
 # its blocks are solid but not drawn: the client game draws London's terraces where londonfu's list says
 london_BLOCKS = --heights 8 13 --bridges --landmarks london-landmarks.json --hide -9000 -9000 9000 9000
 london_HOUSES = --models $(GAME)/models/mapobjects/london
+# the four fields on the ground, f1 to f4, have a road each to the nearest street, the layer roads-aerodromes of london.xcf (`make
+# aerodromes-london`); the Zeppelins' stations g1 to g4, 3500 units up over Essex, have no ground and no hangars. The terrain map's
+# streets are the city's every street, and the ground narrows none of them: london_ROADS is not set
+london_BOXES = 1
+london_AERODROMES = --preset london --only f1 f2 f3 f4
 
 $(ROOFS_TEXTURE): $(TOOLS)/blockfu.py
 	@mkdir -p $(@D)
@@ -537,7 +544,7 @@ $(SEASONS:%=$(GAME)/textures/$(1)/ground-%.jpg): $(GAME)/textures/$(1)/ground-%.
 $(GAME)/scenarios/$(1)/_roads.ent: $(IMAGES_DIR)/$(1)-heightmap.png $(IMAGES_DIR)/$(1)-terrain.png $(VEHICLES)/$(1).json \
 		$(MAPS_DIR)/$(1).map $(TOOLS)/terrainfu/roadnet.py $(TOOLS)/terrainfu/ground.py $(if $($(1)_BRIDGES),$(1)-bridges.json)
 	$$(TERRAINFU) roadnet $(IMAGES_DIR)/$(1)-terrain.png $$@ --hubs $(VEHICLES)/$(1).json --size $$($(1)_SIZE) \
-	--heights $$< --z-range $$($(1)_Z) --map $(MAPS_DIR)/$(1).map --buildings $(BUILDINGS) $$(ROAD_WIDTHS_$(1)) \
+	--heights $$< --z-range $$($(1)_Z) --map $(MAPS_DIR)/$(1).map $$(if $$($(1)_BOXES),,--buildings $(BUILDINGS)) $$(ROAD_WIDTHS_$(1)) \
 	$(if $($(1)_BRIDGES),--bridges $(1)-bridges.json)
 
 check-roads-$(1): $(GAME)/scenarios/$(1)/_roads.ent
@@ -553,7 +560,7 @@ define AERODROMES_RULES
 aerodromes-$(1): $(1).xcf $(MAPS_DIR)/$(1).map $(GAME)/scenarios/$(1)/_aerodromes.ent
 	$$(TERRAINFU) aerodromes $$< $$< --size $$($(1)_SIZE) --z-range $$($(1)_Z) $$($(1)_AERODROMES) --aerodromes $(GAME)/scenarios/$(1)/_aerodromes.ent \
 	--map $(MAPS_DIR)/$(1).map --buildings $(BUILDINGS) \
-	--keep-off $(GAME)/scenarios/$(1)/_guns.ent $(GAME)/scenarios/$(1)/_nests.ent
+	--keep-off $(wildcard $(GAME)/scenarios/$(1)/_guns.ent $(GAME)/scenarios/$(1)/_nests.ent)
 
 .PHONY: aerodromes-$(1)
 endef
