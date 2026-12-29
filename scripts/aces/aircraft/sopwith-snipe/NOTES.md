@@ -85,10 +85,10 @@
     not show; `../../acnose.py --line` finds no edge of paint to cut there. If it shows in the sun, `mend.py` can
     take them with one more call of `acteeth.straighten()`, to `nose`, of `fuselage`, with no laying.
 - **29 December: the aircraft is thinned whole.** It had 220,685 triangles all-in. `../../acthin.py sopwith-snipe` takes
-  out what nobody can see and the corners that a flat area does not need, of every part: it has 143,464. The airframe
-  went from 141,343 to 86,989, the tail from 8,989 to 6,105, the wings from 16,729 and 16,739 to 11,156 and 11,159,
-  the rudder from 4,548 to 2,930, each of the four ailerons from about 4,200 to between 3,093 and 3,180, the elevator
-  from 3,358 to 2,440, the wheels from 6,160 to 4,820 and the propeller from 6,007 to 5,312. No lip is laid at a
+  out what nobody can see and the corners that a flat area does not need, of every part: it has 143,897. The airframe
+  went from 141,343 to 87,280, the tail from 8,989 to 6,135, the wings from 16,729 and 16,739 to 11,118 and 11,221,
+  the rudder from 4,548 to 2,942, each of the four ailerons from about 4,200 to between 3,095 and 3,194, the elevator
+  from 3,358 to 2,488, the wheels from 6,160 to 4,820 and the propeller from 6,007 to 5,312. No lip is laid at a
   hinge, so no hinge is closed, and no part is dropped. No skin is named for it beyond its `WELDS` row's (`fuselage`,
   `nose`): its `wings` have no inner faces (0% twins), and the one material with many twins, `gunsteel` (26%), is
   iron. Every part's surface stays within 0.20 mm of where it was read.
@@ -98,26 +98,35 @@
     as it shuts a hairline crack in those from outside; from the eye two cells are a millimetre and a half at the
     guns, a slot's width. It shuts nothing from an eye now, and looks from where the eye rests at the scale of the
     game's zoom, and from 4,096 places within 20 cm of that. The aircraft was thinned again from the models of
-    5351c8b7, and keeps 1,701 triangles more than the first time.
-  - Checked by `aces-sources/tools/thin/check.py` against the models before: of 402 million pixels in 582 pictures (the
+    5351c8b7, and kept 1,701 triangles more than the first time (143,464).
+  - And twice more, from the mended models (d0c6b4f0). The third time (143,457, set aside) a shadow 3 cm by 17 cm
+    lay on the centre section's top beside the trim of its cut-out, about (1.995, 1.046, -0.219): 11,529 of
+    `check.py`'s 11,601 pixels in patches. A corner in full light at the trim's edge had been merged into one in
+    its shade 6 mm off: `flatten()` held the occlusion to an even run about the corner, fitted over three
+    dimensions, and where the surface bends by a degree or two beside the corner the fit took the bend for the
+    cause of the step. It now measures the occlusion at the corner under the triangles drawn over it (71210376).
+    The fourth time, with that and with the hub's rims straightened (52870613), is what ships: the corner stands,
+    and the aircraft keeps 440 triangles more. The figures below are the fourth's.
+  - Checked by `aces-sources/tools/thin/check.py` against the mended models: of 406 million pixels in 588 pictures (the
     whole aircraft, every part from 1.6 m, the pilot's eye, the seat; control surfaces at rest and hard over each way)
-    11,135 differ, 50 of them in patches; 1,749 show sky where none was, 50 of them through the skin, none of those
-    from the pilot's eye or into the seat: about 12 between the engine's cylinder fins from one close eye, the rest a
-    pixel or two each.
+    10,944 differ, 65 of them in patches; 1,827 show sky where none was, 65 of them through the skin, none of those
+    from the pilot's eye or into the seat: about 12 between the engine's cylinder fins from one close eye, under
+    the cowl, the rest a pixel or three each.
   - Checked from the seat by `aces-sources/tools/thin/seat.py`: the eye at rest, 48 other places within 20 cm of it,
     and the eye that the fault was filmed from (1.33, 0, 1.024), six ways each at 107 pixels a degree, with the
     control surfaces at rest and hard over. The first thinning shows the sky through the jackets in 66 pixels from
-    the rest eye and in 102 from the filmed one. This one shows none from either: 53 pixels of 70 billion from the
-    other eyes, 40 of them along the rudder's hinge edge, 3.6 m off, where a sliver a pixel wide moved within the
-    0.2 mm, and the rest one to three pixels each, two of them single pixels at the guns.
+    the rest eye and in 102 from the filmed one. The second showed none from either. The fourth: 56 pixels of
+    sky from 49 eyes, none in patches and none from where the eye rests, 40 of them along the rudder's hinge edge,
+    3.7 m off, where a sliver a pixel wide moved within the 0.2 mm, and the rest one to three pixels each.
   - The crack survey (`aces-sources/tools/seams`) finds 1.8 m of crack before and 6.4 m after, and sky through 0.1 m
-    of it before and 0.7 m after. The rise is not sky that anyone sees: a sheet whose inner wall went now ends in an
-    open rim, and the survey counts rims. The places where it finds sky after are those of the first thinning, each
+    of it before and 0.7 m after, the fourth time as the second. The rise is not sky that anyone sees: a sheet whose
+    inner wall went now ends in an open rim, and the survey counts rims. The places where it finds sky after are
+    those of the first thinning (the tyres' 14, and one fitting), each
     of which was drawn with the models before and after (`cracklook.py`): it is main's own, the same picture on
     both, or it is seen from an eye inside the airframe, under the cockpit's rim or inside the cowl. One, a fitting
     at the cockpit's left rim, about (1.58, 0.65, 0.26), was drawn from 81 eyes above it as well
     (`aces-sources/tools/thin/fan.py`): the same before and after from each but one, which stands under the decking
     between the guns. The tyres' places in the survey (0.6 m of its 0.7) are main's own: the sky beside the wheel.
   - Not in the game.
-  - `convert.sh` runs it last, after `acocclusion.py`: about 25 minutes of the GPU. A thinned OBJ is marked and is not
-    thinned again: to change anything earlier, bring back the OBJs from the commit before this one.
+  - `convert.sh` runs it last, after `acocclusion.py`: about 30 minutes of the GPU. A thinned OBJ is marked and is not
+    thinned again: to change anything earlier, bring back the OBJs from 52870613, mended and not thinned.
