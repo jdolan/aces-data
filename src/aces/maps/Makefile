@@ -533,7 +533,7 @@ $(GAME)/scenarios/$(1)/_roads.ent: $(IMAGES_DIR)/$(1)-heightmap.png $(IMAGES_DIR
 
 check-roads-$(1): $(GAME)/scenarios/$(1)/_roads.ent
 	$$(PYTHON) $(TOOLS)/check_roads.py $$< $(IMAGES_DIR)/$(1)-terrain.png --size $$($(1)_SIZE) --hubs $(VEHICLES)/$(1).json \
-	--heights $(IMAGES_DIR)/$(1)-heightmap.png --z-range $$($(1)_Z)
+	--heights $(IMAGES_DIR)/$(1)-heightmap.png --z-range $$($(1)_Z) --map $(MAPS_DIR)/$(1).map
 
 endef
 
