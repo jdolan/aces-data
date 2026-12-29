@@ -52,10 +52,10 @@
   ailerons held over each way, from above and below, and by `check_aces`; not in the game. The hit boxes are as they
   were.
 - **29 December: the aircraft is thinned whole.** It had 198,347 triangles all-in. `../../acthin.py nieuport-17` takes
-  out what nobody can see and the corners that a flat area does not need, of every part: it has 126,655. The airframe
-  went from 65,806 to 46,912 (13,940 of them unseen) and `propeller-hub.obj`, the rotary engine and the largest part,
-  from 116,236 to 66,218 (49,662 unseen), the wings from 3,070 and 3,541 to 2,247 and 2,218, the elevator from 812 to
-  401, the tail from 772 to 657 and the rudder from 568 to 470. Each aileron has three triangles more (166 to 169, 176
+  out what nobody can see and the corners that a flat area does not need, of every part: it has 128,056. The airframe
+  went from 65,806 to 48,266 (12,569 of them unseen) and `propeller-hub.obj`, the rotary engine and the largest part,
+  from 116,236 to 66,218 (49,662 unseen), the wings from 3,070 and 3,541 to 2,271 and 2,238, the elevator from 812 to
+  401, the tail from 772 to 657 and the rudder from 568 to 473. Each aileron has three triangles more (166 to 169, 176
   to 179), where open edges of its skin were parted. No lip is laid at a hinge, so no hinge is closed, and no part is
   dropped. Its `ali`, the fabric of the wings, the ailerons, the tailplane and the elevator, is named in acthin's
   `SKIN`: 43% of it is twins, upon sheets with 3.1 m of hairline between them. The pilot's eye rests 16 mm above the
@@ -65,17 +65,23 @@
   and the sky showed in a dotted line under the rudder, held over (139 pixels through the skin). acthin now keeps a
   triangle of 10 cm2 or more that borders a seen one (`LARGE`), and the line is gone. Every part's surface stays
   within 0.20 mm of where it was read.
+  - It was thinned twice that day. The first thinning (126,655) shut hairlines in the pictures from the pilot's eye, as
+    it does in those from outside, and took faces that a head which leans in the cockpit sees: 655 pixels of sky from
+    the seat, 602 of them in one picture. acthin shuts no hairline from an eye now, and looks from where the eye rests
+    and from places in open air within 20 cm of it, so the airframe keeps 1,354 triangles more. From the seat
+    (`aces-sources/tools/thin/seat.py`, the rest eye and 48 places in open air, 4,050 pictures of 16 million pixels),
+    against the models before any thinning: no pixel of sky where none was.
   - Checked by `aces-sources/tools/thin/check.py` against the models before: of 398 million pixels in 576 pictures (the
     whole aircraft, every part from 1.6 m, the pilot's eye, the seat; control surfaces at rest and hard over each way)
-    9,740 differ, 3,194 of them in patches; 360 show sky where none was, 9 of them through the skin. The crack survey
-    (`aces-sources/tools/seams`) finds 7.9 m of crack before and 9.0 m after, and sky through 0.3 m of it before and 1.1
-    m after. The crack survey's rise is not sky that anyone sees: a sheet whose inner wall went now ends in an open rim,
-    and the survey counts rims. Each place where it finds sky after was drawn with the models before and after
-    (`cracklook.py`): it is main's own, the same picture on both, or it is seen from an eye inside the airframe, under
-    the cockpit's rim or inside the cowl. One, on the fuselage's front edge within the cowl, about (2.40, 0.54, 0.30),
-    was drawn from 81 eyes ahead of it as well (`aces-sources/tools/thin/fan.py`): the same before and after from
-    each. The largest patch is a wedge of shade at the cockpit's edge, about (1.48, 1.04, -0.39), with no sky. Not in
-    the game.
+    9,491 differ, 3,218 of them in patches; 357 show sky where none was, 9 of them through the skin. The crack survey
+    (`aces-sources/tools/seams`) finds 7.9 m of crack before and 8.8 m after, and sky through 0.3 m of it before and 0.8
+    m after, at nine places. The crack survey's rise is not sky that anyone sees: a sheet whose inner wall went now ends
+    in an open rim, and the survey counts rims. Each of the nine was drawn with the models before, with the first
+    thinning's and with these (`aces-sources/tools/mend/cracksheet.py`): it is the same picture on all three, or it is
+    seen from an eye inside the airframe, under the cockpit's rim or inside the cowl, with no more sky than before. One,
+    on the fuselage's front edge within the cowl, about (2.39, 0.54, 0.30), opened a wedge of sky at the first thinning
+    and is as it was before now. The largest patch is a wedge of shade at the cockpit's edge, about (1.48, 1.04,
+    -0.39), with no sky. Not in the game.
   - `rebuild.sh` runs it last, and it runs after `achinge.py` and `acocclusion.py` (see above): about 44 minutes of the
     GPU. A thinned OBJ is marked and is not thinned again: to change anything earlier, bring back the OBJs from the
     commit before this one.

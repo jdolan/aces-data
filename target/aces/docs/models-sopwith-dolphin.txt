@@ -46,8 +46,14 @@ The instruments and controls are not this model's own: they are the X-Plane Sopw
 cockpit by scripts/aces/acfittings.py. They draw their textures in the Triplane's directory and are under their terms.
 
 
+The model is mended (2026-12-29) where its parts ended in the air or let the sky through, by
+scripts/aces/aircraft/sopwith-dolphin/mend.py, scripts/aces/acmend.py and scripts/aces/acnose.py: the lower
+wings' roots are carried in to the fuselage, each radiator's frame is walled in as a box, the fin's two slots
+beside the rudder's horn are narrowed to 10 mm, and the faces that the edge of the decking's paint crosses
+are cut along it. The airscrew is painted as varnished wood from boss to tip.
+
 The aircraft is thinned (2026-12-29), by scripts/aces/acthin.py, of the triangles that nobody can see and
-of the corners that a flat area does not need: it had 232,691 triangles in all its parts and has 148,193.
-What is in front from no direction about the aircraft, nor from the pilot's eye, with the control surfaces
-at rest or hard over, is out: 44,810 triangles of the airframe were that. No part is dropped and nothing
+of the corners that a flat area does not need: it had 233,187 triangles in all its parts and has 150,992.
+What is in front from no direction about the aircraft, nor from the pilot's eye wherever his head leans,
+with the control surfaces at rest or hard over, is out: 42,355 triangles of the airframe were that. No part is dropped and nothing
 that shows is changed; each vertex keeps the occlusion that was baked for it.
