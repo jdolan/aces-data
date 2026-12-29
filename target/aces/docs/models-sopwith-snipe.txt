@@ -53,3 +53,5 @@ scripts/aces/acmend.py: the elevator's cables are made fast to the horns and the
 fuselage, the rudder's cables are made fast to the plate at its foot, and the tailplane's bracing wires
 and the two landing wires are carried on to what they stopped short of. The rims of the airscrew's hub
 plates, which were bright and blued by turns, are bright all round (scripts/aces/aircraft/sopwith-snipe/mend.py).
+The edge of the nose's sheet metal against the canvas, which went down each side in steps, is cut along
+the one plane that it follows (scripts/aces/acteeth.py, by the same mend.py).

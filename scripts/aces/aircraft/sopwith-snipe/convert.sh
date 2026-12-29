@@ -54,7 +54,8 @@ trap '"$PYTHON" -I -B "$Q/scripts/aces/acsaved.py" sopwith-snipe' EXIT    # the 
 # what the source leaves hanging in the air (NOTES.md, 29 December): the tail's cables made fast to their horns
 # and led into the fuselage, the tail's and the wings' wires carried on to the skin they stopped short of
 "$PYTHON" -I "$Q/scripts/aces/acmend.py" $NAME
-# the rims of the hub's plates, which finishes.py leaves in teeth (NOTES.md, 29 December)
+# the rims of the hub's plates, which finishes.py leaves in teeth, and the nose's metal against the canvas, which
+# the source leaves in steps (NOTES.md, 29 December)
 "$PYTHON" -I "$HERE/$NAME/mend.py"
 # the ambient occlusion of what ships, last: whatever writes an OBJ again drops it
 "$PYTHON" -I "$Q/scripts/aces/acocclusion.py" $NAME
