@@ -1,0 +1,16 @@
+// The bridges of this map: where a road is carried over a river, by `terrainfu bridges`, which may be run again or the file
+// edited. `terrainfu roadnet --bridges` and `bridgefu` read it. See the head of terrainfu/bridges.py.
+// Left cut: (-427, 3229), (-392, 2987), (2883, -6481)
+{"bridges": [
+  {"name": "b1", "kind": "road", "at": [-3348.4, 7822.6], "heading": 205.6, "length": 57.3, "width": 6.0},
+  {"name": "b2", "kind": "road", "at": [-1549.0, 5501.0], "heading": 213.5, "length": 43.3, "width": 6.0},
+  {"name": "b3", "kind": "road", "at": [-1775.9, 5470.1], "heading": 180.7, "length": 31.8, "width": 6.0},
+  {"name": "b4", "kind": "road", "at": [-1015.8, 2987.5], "heading": 330.3, "length": 44.8, "width": 6.0},
+  {"name": "b5", "kind": "road", "at": [-900.6, 2917.2], "heading": 326.0, "length": 117.4, "width": 6.0},
+  {"name": "b6", "kind": "road", "at": [-409.1, 3100.2], "heading": 183.2, "length": 60.8, "width": 6.0},
+  {"name": "b7", "kind": "road", "at": [-113.7, 577.0], "heading": 284.6, "length": 55.1, "width": 6.0},
+  {"name": "b8", "kind": "road", "at": [-6405.5, -2824.6], "heading": 297.3, "length": 127.0, "width": 6.0},
+  {"name": "b9", "kind": "road", "at": [1051.5, -4475.7], "heading": 237.0, "length": 46.1, "width": 6.0},
+  {"name": "b10", "kind": "road", "at": [-5127.4, -6428.0], "heading": 193.4, "length": 25.3, "width": 6.0},
+  {"name": "b11", "kind": "road", "at": [5537.3, -6769.3], "heading": 263.4, "length": 29.8, "width": 6.0}
+]}
