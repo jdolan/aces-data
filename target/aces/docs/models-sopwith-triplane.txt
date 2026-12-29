@@ -86,3 +86,16 @@ with Q its path, after acparts.py and acwheels.py:
 The Vickers is not this model's own: it is the Sopwith Camel's, FlightGear's Models/vickersMG-ver6.ac
 of its Sopwith Camel (models-sopwith-camel.txt), set at this aircraft's muzzle by scripts/aces/acborrow.py. It draws
 the Camel's textures, and the S.E.5a's copy of its brass, and is under its licence, models-sopwith-camel.license.txt.
+
+
+What the maker's model left hanging in the air is mended (2026-12-29), by scripts/aces/acmend.py: the
+undercarriage's front legs are carried up into the fuselage, the elevator's cables are led into it and
+made fast to their horns, the rudder's cables and the tail's lower wires are cut back, and the tailplane's
+bracing wires are carried on to it.
+
+The aircraft is thinned (2026-12-29), by scripts/aces/acthin.py, of the triangles that nobody can see and
+of the corners that a flat area does not need: it had 245,941 triangles in all its parts and has 167,129.
+What is in front from no direction about the aircraft, nor from the pilot's eye wherever the seat and the
+head put it, with the control surfaces at rest or hard over, is out: 28,629 triangles of the airframe were
+that. No part is dropped and nothing that shows is changed; each vertex keeps the occlusion that was baked
+for it.
