@@ -91,6 +91,7 @@ COVERS = {
     'models/mapobjects/artillery/SOURCES': [MESHY],
     'models/vehicles/closed-rail-car/SOURCES': [MESHY], 'models/vehicles/german-lorry/SOURCES': [MESHY],
     'models/vehicles/liberty-truck/SOURCES': [MESHY], 'models/vehicles/jinty/SOURCES': ['pasquill'],
+    'models/vehicles/motor-pinnace/SOURCES': ['sayoend'],
     'models/vehicles/v-class-destroyer/SOURCES': ['fabirbige'],
     'sounds/vehicles/SOURCES': ['craigsmith', 'Benboncan', 'derplayer'],
     'ui/SOURCES': ['Vernon Adams', 'Impallari Type'],
