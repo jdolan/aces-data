@@ -4,10 +4,17 @@ field to the nearest enemy one, or the raids of a part, _raids.ent, where it has
 yet has neither.
 
 Usage: python3 scripts/aces/sortie.py target/aces/scenarios/<map> [<base scenario>]
+The base scenario is the map's in BASES, below, unless one is named.
 """
 import re,sys,glob,os,math
-D=sys.argv[1].rstrip('/'); BASE=sys.argv[2] if len(sys.argv)>2 else None
+D=sys.argv[1].rstrip('/')
 MAP=os.path.basename(D)
+# the scenario that lends each map's template its air starts and its patrols, where none is named: the one whose are the shipped
+# template's. Where two do alike they are the same to the line, and the first is named; London's template has no patrol, and no base
+BASES={'argonne':'multiplayer-autumn-1916','cappy':'multiplayer-winter-1917','flanders':'multiplayer-spring-1918',
+       'grappa':'multiplayer-autumn-1918','st-mihiel':'multiplayer-spring-1918','verdun':'multiplayer-autumn-1916',
+       'vosges':'multiplayer-summer-1918'}
+BASE=sys.argv[2] if len(sys.argv)>2 else BASES.get(MAP)
 BOMBERS={1:[('breguet-14',2),('handley-page-o400',2),('caproni-ca3',2),('breguet-14',2)],2:[('gotha-g5',2),('gotha-g5',2),('albatros-c3',1),('gotha-g5',2)]}
 BLOCK=r'(?:^//[^\n]*\n)*\{\n.*?\n\}\n'
 def blocks(t): return re.findall(BLOCK,t,flags=re.S|re.M)
