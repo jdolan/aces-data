@@ -57,6 +57,22 @@ CHART_PIXELS ?= 4096
 MAPS = cappy verdun argonne vosges flanders st-mihiel london grappa
 SEASONS = spring summer autumn winter
 
+# a ring (#1368) is the land past a map's edge, out to the world's end: a terrain of its own about the map's, a ground painted over the whole
+# world, and a sky box round it, so that no map ends in a grey sea. RING_MAPS are the maps that have one; `make RING_MAPS= <map>` makes a map as
+# it was, without. The world is RING_SIZE across (65536 is the engine's limit, and the sky box's walls need room inside it) and its land lies
+# between the heights RING_Z. The ring's ground is one texture of RING_PIXELS, whose texels are a world's 8 units: it is the map's own ground
+# painted again, over the whole world, from `terrainfu ring-heights` and `ring-world`, with the roads, rivers and the front that leave the map
+# carried on, and the map's own ground is eased into it over its outermost RING_EASE units, and its sharpness taken RING_SOFTEN of the way to
+# the ring's. A ring's brushes are the last stage of its map's pipe (`terrainfu ring`), and a map's <map>_RING says how they are cut: a ring is
+# its own grid of cells that grow outward from the map's, each a quadtree whose leaves halve where the ground departs from the heights by more
+# than a tolerance that grows with the distance: --finest, --growth, --cap and --tolerance NEAR FAR, which is what the brushes cost
+RING_MAPS ?= cappy
+RING_SIZE = 64000
+RING_Z = -500 1500
+RING_PIXELS = 8192
+RING_EASE = 350
+RING_SOFTEN = 0.8
+
 # the roads that vehicles drive: `terrainfu roadnet` reads a map's painted roads, as ground paints them, and writes the
 # roads between the hubs that scripts/aces/vehicles/<map>.json lists (its aerodromes, villages and depots) as chains of
 # path_corner, one a road on its middle, which a vehicle drives both ways, to scenarios/<map>/_roads.ent, which the game reads
@@ -190,6 +206,10 @@ cappy_RAILS = 1
 cappy_RAILS_ARGS = --village-spur 300
 cappy_TERRAIN = --cell 184 --tolerance 4 --finest 23 --shore 6 --shore-width 6 --base -64 --sky-box 6000
 cappy_BUILDINGS = --village-spur 300
+cappy_RING = --cell 184 --finest 92 --growth 2 --cap 4096 --tolerance 10 80 --sky-box 6000
+# the ring's land is the map's edge heights carried on, their deviation from the edge's smooth line dying away over --edge-reach: a valley that
+# the edge cuts runs on, as Cappy's two do at the west edge, where a short reach (120 units) made a cliff of 50 degrees at a river's mouth
+cappy_RING_HEIGHTS = --edge-reach 600
 
 # verdun: the hills about a walled town on the Meuse, invented, 12 km across. Its painted city is built up in terraces,
 # brushes of the BSP, and its land is coarser than cappy's, to leave room for them. Its terraces keep off the winch of a
@@ -474,7 +494,7 @@ RAILS_DEPENDS_$(1) = $(if $($(1)_RAILS),$$(RAILS_FILE_$(1)))
 
 $(1): $(MAPS_DIR)/$(1).map $(GAME)/charts/$(1)/terrain.png $(GAME)/charts/$(1)/grass.png $(GAME)/charts/$(1)/chart.jpg \
 	$(if $($(1)_BLOCKS),$(ROOFS_TEXTURE) $(TERRACE_TEXTURE),$(GAME)/charts/$(1)/teams.dat) \
-	$(SEASONS:%=$(GAME)/textures/$(1)/ground-%.jpg) $(if $($(1)_TERRACES),$(TERRACE_TEXTURE))
+	$(SEASONS:%=$(GAME)/textures/$(1)/ground-%.jpg) $(if $($(1)_TERRACES),$(TERRACE_TEXTURE)) $$(RING_TEXTURES_$(1))
 
 $(IMAGES_DIR)/$(1)-heightmap.png: $(1).xcf $(TOOLS)/terrainfu/xcf.py $$(RAILS_DEPENDS_$(1))
 	@mkdir -p $$(@D)
@@ -493,7 +513,8 @@ $(MAPS_DIR)/$(1).map: $(IMAGES_DIR)/$(1)-heightmap.png $(IMAGES_DIR)/$(1)-$(if $
 		$(BUILDINGS) $(if $($(1)_RUINS),$(RUINS)) $(GAME)/scenarios/$(1)/sortie-template.ent $(MAP_DEPENDS) $$(RAILS_DEPENDS_$(1)) \
 		$(if $($(1)_TERRACES),$(TOOLS)/terracefu.py) $(if $($(1)_BLOCKS),$(TOOLS)/blockfu.py $(wildcard $(1)-landmarks.json)) \
 		$(if $($(1)_HOUSES),$(TOOLS)/londonfu.py $(TOOLS)/terracefu.py) \
-		$(if $($(1)_TOWN),$(IMAGES_DIR)/$(1)-town.png) $(if $($(1)_BRIDGES),$(1)-bridges.json $(TOOLS)/bridgefu.py $(TOOLS)/terrainfu/bridges.py)
+		$(if $($(1)_TOWN),$(IMAGES_DIR)/$(1)-town.png) $(if $($(1)_BRIDGES),$(1)-bridges.json $(TOOLS)/bridgefu.py $(TOOLS)/terrainfu/bridges.py) \
+		$$(RING_DEPENDS_$(1))
 	@mkdir -p $$(@D) $(GAME)/charts/$(1)
 	set -o pipefail; \
 	$$(TERRAINFU) brushes $$< --size $$($(1)_SIZE) $$($(1)_SIZE) --z-range $$($(1)_Z) $$($(1)_TERRAIN) \
@@ -511,7 +532,7 @@ $(MAPS_DIR)/$(1).map: $(IMAGES_DIR)/$(1)-heightmap.png $(IMAGES_DIR)/$(1)-$(if $
 	$(if $($(1)_HOUSES),| $$(LONDONFU) --terrain $(IMAGES_DIR)/$(1)-$(if $($(1)_AERODROMES),houses,terrain).png --city $(IMAGES_DIR)/$(1)-city.png --list $(GAME)/charts/$(1)/terraces.dat $$($(1)_HOUSES)) \
 	$(if $($(1)_TERRACES),| $$(TERRACEFU) --buildings $(BUILDINGS) --terrain $(IMAGES_DIR)/$(1)-$(if $($(1)_AERODROMES),houses,terrain).png --city $(IMAGES_DIR)/$(1)-$(if $($(1)_TOWN),town,city).png --fields $(GAME)/scenarios/$(1)/sortie-template.ent --trees $(GAME)/charts/$(1)/trees.png $$($(1)_TERRACES)) \
 	$(if $($(1)_BRIDGES),| $$(BRIDGEFU) --bridges $(1)-bridges.json) \
-	| $$(STANDINFU) --buildings $(BUILDINGS) --atlas $(IMAGES_DIR)/$(1)-standin.png -o $$@
+	| $$(STANDINFU) --buildings $(BUILDINGS) --atlas $(IMAGES_DIR)/$(1)-standin.png $$(or $$(RING_PIPE_$(1)),-o $$@)
 	@cmp -s $(IMAGES_DIR)/$(1)-standin.png $(STANDIN_ATLAS) || cp $(IMAGES_DIR)/$(1)-standin.png $(STANDIN_ATLAS)
 
 $(GAME)/charts/$(1)/terrain.png: $(IMAGES_DIR)/$(1)-terrain.png $(IMAGES_DIR)/$(1)-front.png $(TOOLS)/terrainfu/front.py
@@ -540,7 +561,7 @@ $(GAME)/charts/$(1)/teams.dat: $(IMAGES_DIR)/$(1)-front.png $(GAME)/scenarios/$(
 $(SEASONS:%=$(GAME)/textures/$(1)/ground-%.jpg): $(GAME)/textures/$(1)/ground-%.jpg: $(IMAGES_DIR)/$(1)-heightmap.png \
 		$(IMAGES_DIR)/$(1)-terrain.png $(IMAGES_DIR)/$(1)-city.png $(IMAGES_DIR)/$(1)-front.png $(GROUND_DEPENDS) $$(RAILS_DEPENDS_$(1)) \
 		$(if $($(1)_TOWN),$(IMAGES_DIR)/$(1)-town.png) $(if $($(1)_SETTLED),$(MAPS_DIR)/$(1).map) \
-		$(if $($(1)_SURVEY),$($(1)_SURVEY) $(MAPS_DIR)/$(1).map $(TOOLS)/terrainfu/london.py)
+		$(if $($(1)_SURVEY),$($(1)_SURVEY) $(MAPS_DIR)/$(1).map $(TOOLS)/terrainfu/london.py) $$(if $$(RING_PIPE_$(1)),$(GAME)/textures/$(1)/ring-%.jpg $(TOOLS)/terrainfu/ringedge.py)
 	@mkdir -p $$(@D)
 	$$(TERRAINFU) ground $$< $$@ --size $$($(1)_SIZE) $$($(1)_SIZE) --z-range $$($(1)_Z) $$($(1)_GROUND) --season $$* \
 	--terrain $(IMAGES_DIR)/$(1)-terrain.png --front $(IMAGES_DIR)/$(1)-front.png --city $(IMAGES_DIR)/$(1)-city.png \
@@ -550,7 +571,8 @@ $(SEASONS:%=$(GAME)/textures/$(1)/ground-%.jpg): $(GAME)/textures/$(1)/ground-%.
 	$(if $($(1)_SURVEY),--survey $($(1)_SURVEY) --houses $(GAME)/charts/$(1)/terraces.dat) \
 	$(if $($(1)_SETTLED),--map $(MAPS_DIR)/$(1).map --buildings $(BUILDINGS) \
 	--keep-off $(GAME)/scenarios/$(1)/_aerodromes.ent $(GAME)/scenarios/$(1)/_guns.ent) \
-	$$(ROAD_WIDTHS_$(1)) $$(RAILS_$(1))
+	$$(ROAD_WIDTHS_$(1)) $$(RAILS_$(1)) \
+	$$(if $$(RING_PIPE_$(1)),--edge-ring $(GAME)/textures/$(1)/ring-$$*.jpg --edge-ring-size $(RING_SIZE) --edge-ease $(RING_EASE) --edge-soften $(RING_SOFTEN))
 
 $(GAME)/scenarios/$(1)/_roads.ent: $(IMAGES_DIR)/$(1)-heightmap.png $(IMAGES_DIR)/$(1)-terrain.png $(VEHICLES)/$(1).json \
 		$(MAPS_DIR)/$(1).map $(TOOLS)/terrainfu/roadnet.py $(TOOLS)/terrainfu/ground.py $(if $($(1)_BRIDGES),$(1)-bridges.json) \
@@ -565,6 +587,45 @@ check-roads-$(1): $(GAME)/scenarios/$(1)/_roads.ent
 
 endef
 
+# What a ring is made from, for each map in RING_MAPS: its heights (`terrainfu ring-heights`), the world's heightmap, terrain map and front
+# (`ring-world`: the map's laid in the middle of the world, and the rivers, roads and front that leave it carried on), the ground painted from
+# them in each season, and the .map's last stage, which the map's rule reads as RING_PIPE_<map>. A texel of the ring's world is 8 units, which
+# no trench or coil of wire can fill: the painter lays the earth and the craters that a texel can hold (--front-coarse). The fields are drawn at
+# the map's own size (--fields-size), so that they line up across its edge. A ring has no water brushes: what water there is, is painted. The
+# worldspawn's shadow_bounds is the painted map, as chart_bounds is: beyond it the sun's shadows fade out
+define RING_RULES
+
+RING_PIPE_$(1) = | $$(TERRAINFU) ring --heightmap $(IMAGES_DIR)/$(1)-heightmap.png --size $($(1)_SIZE) --z-range $($(1)_Z) $($(1)_RING) \
+	--ring $(IMAGES_DIR)/$(1)-ring.png --ring-size $(RING_SIZE) --ring-z-range $(RING_Z) --terrain $(IMAGES_DIR)/$(1)-terrain.png \
+	--texture $(1)/ring --texture-span $(RING_PIXELS) $(RING_PIXELS) --key fog_edge 0 --key fog_horizon "8192 30000" \
+	--key shadow_bounds "-$($(1)_HALF) -$($(1)_HALF) $($(1)_HALF) $($(1)_HALF)" -o $$@
+RING_DEPENDS_$(1) = $(IMAGES_DIR)/$(1)-ring.png $(IMAGES_DIR)/$(1)-terrain.png $(TOOLS)/terrainfu/ring.py $(TOOLS)/terrainfu/ringlines.py
+RING_TEXTURES_$(1) = $(SEASONS:%=$(GAME)/textures/$(1)/ring-%.jpg)
+
+$(IMAGES_DIR)/$(1)-ring.png: $(IMAGES_DIR)/$(1)-heightmap.png $(TOOLS)/terrainfu/ringheights.py Makefile
+	$$(TERRAINFU) ring-heights $$@ --heightmap $$< --size $($(1)_SIZE) --z-range $($(1)_Z) --ring-size $(RING_SIZE) --ring-z-range $(RING_Z) \
+	--pixels $(RING_PIXELS) $($(1)_RING_HEIGHTS)
+
+$(IMAGES_DIR)/$(1)-world-terrain.png $(IMAGES_DIR)/$(1)-world-front.png: $(IMAGES_DIR)/$(1)-world-heightmap.png ;
+
+$(IMAGES_DIR)/$(1)-world-heightmap.png: $(IMAGES_DIR)/$(1)-heightmap.png $(IMAGES_DIR)/$(1)-terrain.png $(IMAGES_DIR)/$(1)-front.png \
+		$(IMAGES_DIR)/$(1)-ring.png $(TOOLS)/terrainfu/ringworld.py $(TOOLS)/terrainfu/ringlines.py
+	$$(TERRAINFU) ring-world $$@ $(IMAGES_DIR)/$(1)-world-terrain.png --heightmap $$< --terrain $(IMAGES_DIR)/$(1)-terrain.png \
+	--ring $(IMAGES_DIR)/$(1)-ring.png --size $($(1)_SIZE) --z-range $($(1)_Z) --ring-size $(RING_SIZE) --ring-z-range $(RING_Z) \
+	--front $(IMAGES_DIR)/$(1)-front.png --front-out $(IMAGES_DIR)/$(1)-world-front.png
+	@touch $(IMAGES_DIR)/$(1)-world-terrain.png $(IMAGES_DIR)/$(1)-world-front.png
+
+$(SEASONS:%=$(GAME)/textures/$(1)/ring-%.jpg): $(GAME)/textures/$(1)/ring-%.jpg: $(IMAGES_DIR)/$(1)-world-heightmap.png \
+		$(IMAGES_DIR)/$(1)-world-terrain.png $(IMAGES_DIR)/$(1)-world-front.png $(GROUND_DEPENDS)
+	@mkdir -p $$(@D)
+	$$(TERRAINFU) ground $$< $$@ --size $(RING_SIZE) $(RING_SIZE) --z-range $(RING_Z) $($(1)_GROUND) --season $$* \
+	--terrain $(IMAGES_DIR)/$(1)-world-terrain.png --front $(IMAGES_DIR)/$(1)-world-front.png --front-coarse \
+	--fields-size $($(1)_SIZE) $($(1)_SIZE) --pixels $(RING_PIXELS) $($(1)_ROADS)
+
+endef
+
+# the ring's variables first: a map's rules read them in their prerequisites
+$(foreach map,$(filter $(MAPS),$(RING_MAPS)),$(eval $(call RING_RULES,$(map))))
 $(foreach map,$(MAPS),$(eval $(call MAP_RULES,$(map))))
 
 # `make aerodromes-<map>` lays the roads to a map's aerodromes into its .xcf, for each map that sets <map>_AERODROMES
