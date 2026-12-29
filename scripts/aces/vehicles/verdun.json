@@ -1,14 +1,14 @@
-// Verdun's hubs: its eight aerodromes, the walled city and the villages about it. Six aerodromes are at their aprons, where
-// the roads that `terrainfu aerodromes` lays end. f1 and g3 are left as they were, optional: water lies all round g3, and f1 has
-// water on its other sides and the front on this, which no road may cross, so that no road can reach either of them until there
-// is a bridge. `terrainfu roadnet` writes the roads between them to scenarios/verdun/_roads.ent.
+// Verdun's hubs: its eight aerodromes, the walled city and the villages about it. Seven aerodromes are at their aprons, where
+// the roads that `terrainfu aerodromes` lays end, and f1 is reached across the Meuse by a road that wades it (`--wade f1`: 160 units of water,
+// which the deck b5 of verdun-bridges.json carries). g3 is left as it was, optional: water lies all round it, and its road would be
+// 5.7 km long and climb 20.7 degrees. `terrainfu roadnet` writes the roads between them to scenarios/verdun/_roads.ent.
 //
 // A hub joins the road nearest it, within its `reach` (300 units, or as given here). The roads between hubs are the shortest:
 // a spanning tree of the hubs and each hub's two nearest, and any pair in "links". "drive" is the side the country drives on.
 {
   "drive": "right",
   "hubs": [
-    {"name": "f1", "kind": "aerodrome", "optional": true, "at": [-4125, -4125]},
+    {"name": "f1", "kind": "aerodrome", "reach": 500, "at": [-4125, -4125]},
     {"name": "f2", "kind": "aerodrome", "at": [-3591, 4730]},
     {"name": "f3", "kind": "aerodrome", "at": [-4645, -142]},
     {"name": "f4", "kind": "aerodrome", "at": [-3980, 2020]},
