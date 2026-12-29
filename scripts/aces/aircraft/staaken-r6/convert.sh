@@ -53,7 +53,7 @@ fi
 "$PYTHON" -I "$Q/scripts/aces/acmend.py" $NAME
 # the ambient occlusion of what ships: whatever writes an OBJ again drops it. It runs daylight.py, for the cabin
 "$PYTHON" -I "$Q/scripts/aces/acocclusion.py" $NAME
-# the sixteen wheels thinned of what nobody sees, which keeps the aircraft within 250,000 triangles with its cabin
-"$PYTHON" -I "$Q/scripts/aces/acthin.py" $NAME wheels-left.obj wheels-right.obj
+# and what nobody can see goes, of every part (NOTES.md): 252,813 triangles to 187,534, about 50 minutes of the GPU
+"$PYTHON" -I "$Q/scripts/aces/acthin.py" $NAME
 # the wings' and the fittings' .mat are as Jay saved them in the viewer, which the recipe's defaults would change
 git -C "$Q" checkout -- "target/aces/models/aircraft/$NAME/wings.mat" "target/aces/models/aircraft/$NAME/fittings.mat"
