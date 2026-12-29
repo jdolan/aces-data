@@ -70,6 +70,20 @@
   - It runs after `acweld.py` and before `acocclusion.py`, which bakes the changed places afresh, and the thinning.
     Checked offline, by the processor's own pictures (`aces-sources/tools/mend/look.py`: no GPU, so not the game's
     light), each kind of place before and after. Not seen in the game.
+- **29 December: the rims of the hub's plates straightened** (the Orchestrator asked, after the Pup's decking: the
+  survey for teeth found them here). `finishes.py` gives the hub's two plates their bright steel face by face, by
+  each face's middle: the plate aft is what lies 65 to 79 mm behind the airscrew's middle. That plate is 13 mm thick
+  (x 2.837 to 2.850), and of the two triangles of each face of its rim one's middle is within that and the other's
+  behind it: 40 teeth round the rim, bright and blued by turns, seen behind the airscrew. Two faces of the fore
+  plate's rim stood where `finishes.py`'s reach about the axis ends, and stayed blued. `mend.py`, this aircraft's
+  own, gives the hub each face of the blued steel that has the hub on two of its sides (`../../acteeth.py`), laid on
+  the hub's tile: 42 faces, 50 cm2. The plate's back, which faces the engine, stays blued. No point moves.
+  `convert.sh` runs it after `acmend.py`. Drawn before and after by the processor; not seen in the game.
+  - **Not mended, and not known to show:** where the metal nose ends against the canvas, a ring about the fuselage
+    at x 1.41 to 1.68, 31 faces are in teeth the same way (16 of the canvas in the nose, 15 of the nose in the
+    canvas, 150 cm2). Both draw the fuselage's skin, so only the finish differs, which the processor's pictures do
+    not show; `../../acnose.py --line` finds no edge of paint to cut there. If it shows in the sun, `mend.py` can
+    take them with one more call of `acteeth.straighten()`, to `nose`, of `fuselage`, with no laying.
 - **29 December: the aircraft is thinned whole.** It had 220,685 triangles all-in. `../../acthin.py sopwith-snipe` takes
   out what nobody can see and the corners that a flat area does not need, of every part: it has 143,464. The airframe
   went from 141,343 to 86,989, the tail from 8,989 to 6,105, the wings from 16,729 and 16,739 to 11,156 and 11,159,

@@ -152,7 +152,8 @@ def hub():
 
 
 def lay_hub(places):
-    """The hub's plates fore and aft of the boss, and their bolts, on `hub`; any other face stays."""
+    """The hub's plates fore and aft of the boss, and their bolts, on `hub`; any other face stays. A face goes by
+    its middle, which leaves the plates' rims in teeth: mend.py straightens those."""
     places = list(places)
     near = [i for i, p in enumerate(places)
             if (0.06 < p[:, X].mean() - HUB[0] < 0.12 or 0.065 < HUB[0] - p[:, X].mean() < 0.079)
