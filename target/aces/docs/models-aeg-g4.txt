@@ -39,3 +39,17 @@ acwheels.py:
     python3 $Q/scripts/aces/acbreak.py WORK aeg-g4
 
 The nose and rear gunners' pillars (nose-post.obj, rear-post.obj) are built by scripts/aces/pillar.py: see models-mounts.txt.
+
+
+What the maker's model left hanging in the air is mended (2026-12-29), by scripts/aces/acmend.py: the
+four stay tubes from the engines are carried on to the fuselage's upper sides, three bracing wires that
+ended beside its lower sides are led into it, and one that came out of the far side of a fitting is cut
+back.
+
+The aircraft is thinned (2026-12-29), by scripts/aces/acthin.py, of the triangles that nobody can see and
+of the corners that a flat area does not need: it had 134,218 triangles in all its parts and has 105,817.
+What is in front from no direction about the aircraft, nor from the pilot's eye wherever the seat and the
+head put it, nor from the bomb sight, with the control surfaces at rest or hard over, is out: 7,930
+triangles of the wings and their nacelles were that. The gunners' guns and posts are thinned alone, in
+their own axes. No part is dropped and nothing that shows is changed; each vertex keeps the occlusion
+that was baked for it.
