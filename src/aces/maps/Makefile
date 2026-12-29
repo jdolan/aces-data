@@ -195,7 +195,7 @@ verdun_NAME = Verdun
 verdun_SIZE = 12000
 verdun_HALF = 6000
 verdun_Z = 0 400
-verdun_GROUND = --cell 120 --preset verdun
+verdun_GROUND = --cell 120 --preset verdun --front-relief 3.55
 verdun_BAND = -8 3
 verdun_SETTLED = 1
 verdun_TERRAIN = --cell 188 --tolerance 6 --finest 23 --shore 23 --shore-width 6 --base -64 --sky-box 6000 \
@@ -203,7 +203,10 @@ verdun_TERRAIN = --cell 188 --tolerance 6 --finest 23 --shore 23 --shore-width 6
 verdun_BUILDINGS = --city-density 0.1
 # a road from each aerodrome's hangars to the nearest road, the layers roads-aerodromes and forest-aerodromes of verdun.xcf, but those
 # of f1 and g3, which no road reaches without crossing the water or the front (terrainfu aerodromes says so)
-verdun_AERODROMES = --preset verdun
+verdun_AERODROMES = --preset verdun --wade f1
+verdun_ROADS = --road-width 6 8
+verdun_BRIDGES = 1
+verdun_BRIDGES_ARGS = --also -4375 -3257
 verdun_TERRACES = --cobbles --walls --models $(GAME)/models/mapobjects/streets/verdun --keep-out -1200 3000 20
 
 # argonne: the real forest and the valleys about it, 18 km across, painted from the surveys that
