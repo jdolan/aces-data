@@ -1635,3 +1635,122 @@ The first team to 30 objective points wins. Kills count toward your score, not t
 }
 
 // End of the parked aircraft.
+
+// The trucks and the trains, by src/tools/aces_traffic.py
+// the south line, from its end at south1
+{
+	"classname" "func_train_team1"
+	"consist" "jinty closed-rail-car closed-rail-car"
+	"origin" "2286.1 -8835.9 239.5"
+	"angle" "135"
+	"target" "south2"
+}
+// the north line, from its end at north1
+{
+	"classname" "func_train_team2"
+	"consist" "jinty closed-rail-car closed-rail-car"
+	"origin" "2518.4 8857.2 401.8"
+	"angle" "21"
+	"target" "north2"
+}
+// the convoy from Saint-Agnant
+{
+	"classname" "func_vehicle_team1"
+	"vehicle" "liberty-truck"
+	"group" "convoy1_1"
+	"origin" "1536.8 -8468.4 242.5"
+	"angle" "1"
+	"target" "r21f31"
+}
+{
+	"classname" "func_vehicle_team1"
+	"vehicle" "liberty-truck"
+	"group" "convoy1_1"
+	"origin" "1522.8 -8468.7 242.6"
+	"angle" "1"
+	"target" "r21f31"
+}
+{
+	"classname" "func_vehicle_team1"
+	"vehicle" "liberty-truck"
+	"group" "convoy1_1"
+	"origin" "1508.8 -8469.0 242.8"
+	"angle" "1"
+	"target" "r21f31"
+}
+// the convoy from Lacroix
+{
+	"classname" "func_vehicle_team1"
+	"vehicle" "liberty-truck"
+	"group" "convoy1_2"
+	"origin" "-8135.7 5849.6 215.8"
+	"angle" "180"
+	"target" "r1f39"
+}
+{
+	"classname" "func_vehicle_team1"
+	"vehicle" "liberty-truck"
+	"group" "convoy1_2"
+	"origin" "-8121.7 5849.5 216.0"
+	"angle" "180"
+	"target" "r1f39"
+}
+{
+	"classname" "func_vehicle_team1"
+	"vehicle" "liberty-truck"
+	"group" "convoy1_2"
+	"origin" "-8107.7 5849.4 216.3"
+	"angle" "180"
+	"target" "r1f39"
+}
+// the convoy from Richecourt
+{
+	"classname" "func_vehicle_team2"
+	"vehicle" "german-lorry"
+	"group" "convoy2_1"
+	"origin" "8154.3 -4111.4 228.8"
+	"angle" "319"
+	"target" "r33f49"
+}
+{
+	"classname" "func_vehicle_team2"
+	"vehicle" "german-lorry"
+	"group" "convoy2_1"
+	"origin" "8143.7 -4102.3 228.7"
+	"angle" "319"
+	"target" "r33f49"
+}
+{
+	"classname" "func_vehicle_team2"
+	"vehicle" "german-lorry"
+	"group" "convoy2_1"
+	"origin" "8133.1 -4093.2 228.6"
+	"angle" "319"
+	"target" "r33f49"
+}
+// the convoy from Spada
+{
+	"classname" "func_vehicle_team2"
+	"vehicle" "german-lorry"
+	"group" "convoy2_2"
+	"origin" "-3356.7 6159.9 281.4"
+	"angle" "305"
+	"target" "r12f1"
+}
+{
+	"classname" "func_vehicle_team2"
+	"vehicle" "german-lorry"
+	"group" "convoy2_2"
+	"origin" "-3364.8 6171.3 282.1"
+	"angle" "305"
+	"target" "r12f1"
+}
+{
+	"classname" "func_vehicle_team2"
+	"vehicle" "german-lorry"
+	"group" "convoy2_2"
+	"origin" "-3372.9 6182.8 282.8"
+	"angle" "305"
+	"target" "r12f1"
+}
+// The end of the trucks and the trains
