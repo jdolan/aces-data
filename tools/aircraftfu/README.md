@@ -41,3 +41,30 @@ pictures of a bake: it needs a window, so ask first.
   The ceiling is **250,000 triangles an aircraft, all in**, cockpit faces included; a model has at most 64 `usemtl` blocks an OBJ.
 - **Time one item before a batch**, and run checks four at a time. Over 10 minutes is a message to the Orchestrator.
 - **Words:** things are damaged, people are wounded. An aircraft's JSON keeps its published figures.
+
+## Importing the next aircraft: the pattern and the command
+
+The Albatros D.III's recipe is the pattern: `scripts/aces/aircraft/albatros-d3/`. `tools/aircraftfu/aircraftfu NAME` runs a recipe that is written like it,
+from the original to the thinned model, with a check and a time after each step, in about 5.5 minutes for the D.III (the bake is 32 s of it, the thinning
+119 s, the detail 81 s). `aircraftfu --view NAME` opens the viewer. Run it in a worktree: it writes into that checkout's `target/` and `src/`.
+
+1. **The original first.** Put it in `src/aces/models/aircraft/NAME/` if its licence lets it be public (with LICENSE.txt and CREDITS.md, from the
+   licence and the source link), or in aces-data-private under `aircraft/NAME/` if not (`originals.py` lists and copies; it knows the lists). Do not read
+   from aces-sources. A recipe finds a file with `tools/aircraftfu/original.sh NAME PATH` (or `original.py`), which tries the public folder and then the private
+   one, and says what is missing. An upscale or any other prepared copy goes in the private repository under `aircraft/NAME/prepared/`, with a NOTE.txt.
+2. **`convert.sh`** holds what is done once, from the original to the parts: the conversion (`ac2obj.py`, `fbx2obj.py` or `mgg8.py`), the parts and wheels and
+   the rest (`acparts.py`, `acwheels.py`, `acround.py`, `acbreak.py`), the leather. It ends by handing over to `rebuild.sh`, as the D.III's does.
+3. **`rebuild.sh`** holds what is done again and again: the painting of the sheets, the finishes, the shapes, the surfaces and the detail, the
+   fleet's passes that apply (`acringsight.py NAME` is one: look through `git log` for a pass that was run "over every aircraft" and that your aircraft
+   would have missed), then the occlusion bake and the thinning, last. A recipe that writes what it paints into `ACES_OUT` or `build/`, and reads
+   only the original and the repository, runs from an empty `ACES_SOURCES`: try it so.
+4. **Mark the steps.** Give each script a `step()` function and a `step LABEL` line after each command, as the D.III's two scripts do. Under aircraftfu it
+   prints the seconds, runs `checks.py` (OBJs, triangles, materials and their .mat files, at most 64 materials an OBJ, under 250,000 triangles) and stops
+   after the step named by `--until`. A recipe with no `^step ` line is refused.
+5. **Run it.** `tools/aircraftfu/aircraftfu NAME`. If a step is over a minute, say which. If it fails, the failing check says what. Then `git status`: the diff
+   of `target/` is the model, and the remake is what ships only when the recipe has been tried against it, as the D.III's was (same vertices, UVs and
+   faces as the commit before its thinning; the textures differ a little where the recipe has moved on since they were made).
+6. **What to know about the cost.** The thinning is on the GPU and takes most of it: 99 of its 119 s are one function, `draw`, which is 54,889 GPU draws
+   at about 1.8 ms each; the reads of the pictures are 4 s and the Python around them under 10. It was profiled and left alone: cutting it means drawing less, which
+   changes what is deleted. The bake (aofu, CPU) is linear in the vertices and the directions: minutes for any aircraft. Do not start a thinning while a game
+   of Jay's runs.
