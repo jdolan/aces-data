@@ -1,0 +1,84 @@
+"""The flow's commands for Cappy and Verdun against what `make -n -B <map>` prints for them (tests/golden), run in src/aces/maps of aces-data with
+TOOLS=../../../../quetoo/src/tools PYTHON=python3. The order of the steps is not compared, only what each is: the Makefile orders them by what each needs."""
+import json
+import os
+import shlex
+import sys
+import unittest
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.dirname(HERE))
+
+import flow  # noqa: E402
+
+MAPS = os.path.join(HERE, "..", "..", "..", "src", "aces", "maps")
+DIRS = flow.Dirs("../../../target/aces", "../../../build/aces/images", "../../../build/aces/maps")
+
+
+def golden(name):
+    """The pipelines in a `make -n` listing, as lists of (program, args): shared textures (`--paint`), mkdir, touch, cp and the rest left out."""
+    out = []
+    for line in open(os.path.join(HERE, "golden", name + "-make-n.txt")):
+        line = line.strip()
+        if line.startswith("set -o pipefail; "):
+            line = line[len("set -o pipefail; "):]
+        if "python3" not in line.split(" ")[0:2] and not line.startswith("PYTHONPATH="):
+            continue
+        tokens = shlex.split(line)
+        stages, cur = [], []
+        for t in tokens + ["|"]:
+            if t == "|":
+                if cur and cur[0].startswith("PYTHONPATH="):
+                    cur = cur[1:]
+                assert cur[0] == "python3", cur
+                if cur[1] == "-m":
+                    stages.append((cur[2], cur[3:]))
+                else:
+                    stages.append((os.path.basename(cur[1])[:-3], cur[2:]))
+                cur = []
+            else:
+                cur.append(t)
+        if stages[0][1][:1] == ["--paint"]:
+            continue
+        out.append([(p, a) for p, a in stages])
+    return out
+
+
+def ours(name):
+    s = json.load(open(os.path.join(MAPS, name + ".json")))
+    game = os.path.join(MAPS, DIRS.game)
+    roughness = None
+    mat = os.path.join(game, "textures", name, "ground.mat")
+    for line in open(mat):
+        f = line.split()
+        if len(f) > 1 and f[0] == "roughness":
+            roughness = f[1]
+    steps = flow.build(name, s, DIRS, exists=lambda p: os.path.exists(os.path.join(MAPS, p)), roughness=roughness)
+    return [[(st.program, st.args) for st in step.stages] for step in steps]
+
+
+def flat(pipelines):
+    return sorted(repr(p) for p in pipelines)
+
+
+class FlowTest(unittest.TestCase):
+    def check(self, name):
+        want, got = golden(name), ours(name)
+        # the .map's pipeline names terrainfu's subcommand first, as make does
+        self.assertEqual(len(want), len(got), "steps")
+        for w, g in zip(flat(want), flat(got)):
+            self.assertEqual(w, g)
+
+    def test_cappy(self):
+        self.check("cappy")
+
+    def test_verdun(self):
+        self.check("verdun")
+
+    def test_a_map_that_needs_what_the_flow_has_not_is_refused(self):
+        with self.assertRaises(ValueError):
+            flow.build("x", {"name": "X", "size": 1, "half": 1, "z": "0 1", "blocks": "--x"}, DIRS)
+
+
+if __name__ == "__main__":
+    unittest.main()
