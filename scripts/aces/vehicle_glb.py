@@ -69,7 +69,9 @@ CHAR = (34, 30, 28)
 VEHICLES = {
     'liberty-truck': {
         'title': 'Liberty Class B truck',                  # the US Army's, 1917 and 1918
-        'served': [1917, 1918], 'teams': 'entente', 'own': 'team1',
+        # the Liberty served in 1917 and 1918; it is served from 1914 as the closest finished lorry of the Entente's, which
+        # stands in for the earlier ones until then, as an aircraft stands in before its debut (see its SOURCES.md)
+        'served': [1914, 1918], 'teams': 'entente', 'own': 'team1',
         'wheelbase': 3.66,                                  # 144 inches
         'health': 120, 'points': 1, 'speed': 6.0, 'sound': 'vehicles/lorry',
         'gain': 1.65, 'civilian': ('hue', 0.38),                          # olive to a commercial blue
