@@ -134,7 +134,11 @@ less them: the script proves it, face for face, before it writes either. Run in 
 with Q its path, after acparts.py and acwheels.py:
     python3 $Q/scripts/aces/acbreak.py WORK halberstadt-d3
 
+The seams along the top corners of the fuselage, where the flank and the deck did not share their corners and
+the sky showed between them, are closed (2026-12-30), by scripts/aces/aircraft/halberstadt-d3/seam.py: 37
+corners moved, by up to 7.3 mm.
+
 The aircraft is thinned (2026-12-30), by scripts/aces/acthin.py, of the triangles that a part hides
 itself, from every direction outside it and from the pilot's eye wherever the seat and the head put it: it
-had 94,755 triangles in all its parts and has 79,792. Triangles are only taken out: no part is dropped, no
-corner is moved, and each vertex keeps the occlusion that was baked for it.
+had 94,856 triangles in all its parts and has 78,082. Triangles are only taken out: no part is dropped, no
+corner is moved by it, and each vertex keeps the occlusion that was baked for it.
