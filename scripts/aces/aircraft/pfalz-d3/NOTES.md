@@ -77,3 +77,8 @@ sources.md; Berthold's is commons-berthold-pfalz-d3-jasta18.png.
   up to 7 degrees off: 1,995 cm2 of it over 2 degrees. It is again the elevator of 15ebff9b, less the 8 triangles that it
   hides itself, by `../../acthin.py pfalz-d3 elevator.obj`: 220 of 228, and the aircraft has 211,416. Every other part
   is as it was, and rebuild.sh thins it with `--join`, as it shipped. Not seen in the game.
+- **30 December: what the thinning should not have lost is back.** `acthin.py` now also looks from 0.5 to 4 m off, as a
+  wing or a hull can hide from afar what shows from close by. 8,048 triangles that it sees are back, each whole, by
+  `aces-sources/tools/thin/putback.py`: 211,416 to 219,464. Nothing else is changed, and the cracks that were closed
+  stay closed. Against the models before any thinning, 42 pixels of new sky through the skin in 5,628 pictures; from the
+  seat, 489 pixels of sky, 27 in patches. The figures above are from before this. Not seen in the game.

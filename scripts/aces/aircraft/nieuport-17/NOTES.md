@@ -85,3 +85,8 @@
   - `rebuild.sh` runs it last, and it runs after `achinge.py` and `acocclusion.py` (see above): about 44 minutes of the
     GPU. A thinned OBJ is marked and is not thinned again: to change anything earlier, bring back the OBJs from the
     commit before this one.
+- **30 December: what the thinning should not have lost is back.** `acthin.py` now also looks from 0.5 to 4 m off, as a
+  wing or a hull can hide from afar what shows from close by. 1,614 triangles that it sees are back, each whole, by
+  `aces-sources/tools/thin/putback.py`: 128,056 to 129,670. Nothing else is changed, and the cracks that were closed
+  stay closed. Against the models before any thinning, 36 pixels of new sky through the skin in 4,651 pictures; from the
+  seat, no pixels of sky, none in patches. The figures above are from before this. Not seen in the game.

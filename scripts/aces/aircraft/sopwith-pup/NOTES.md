@@ -154,3 +154,8 @@ at only) `~/Coding/aces-sources/photos/sopwith-pup/` with sources.md; pictures `
     eye rests, 11 in patches. Not in the game.
   - `convert.sh` runs it last, after `acocclusion.py`: about 38 minutes of the GPU. A thinned OBJ is marked and is not
     thinned again: to change anything earlier, bring back the OBJs from b74fbcb4, the mended models before the thinning.
+- **30 December: what the thinning should not have lost is back.** `acthin.py` now also looks from 0.5 to 4 m off, as a
+  wing or a hull can hide from afar what shows from close by. 3,864 triangles that it sees are back, each whole, by
+  `aces-sources/tools/thin/putback.py`: 158,000 to 161,864. Nothing else is changed, and the cracks that were closed
+  stay closed. Against the models before any thinning, 133 pixels of new sky through the skin in 5,473 pictures; from
+  the seat, 7,314 pixels of sky, none in patches. The figures above are from before this. Not seen in the game.

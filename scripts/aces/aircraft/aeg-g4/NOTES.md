@@ -82,3 +82,8 @@ renderer `scripts/aces/aircraft/aeg-g4/render_crosses.py`. Pictures: `~/Coding/a
     fuselage, a bracing wire at its lower side): the same.
   - `convert.sh` runs it last, after `acocclusion.py`: about 37 minutes of the GPU. A thinned OBJ is marked and is
     not thinned again. Not seen in the game.
+- **30 December: what the thinning should not have lost is back.** `acthin.py` now also looks from 0.5 to 4 m off, as a
+  wing or a hull can hide from afar what shows from close by. 875 triangles that it sees are back, each whole, by
+  `aces-sources/tools/thin/putback.py`: 105,817 to 106,692. Nothing else is changed, and the cracks that were closed
+  stay closed. Against the models before any thinning, 21 pixels of new sky through the skin in 6,842 pictures; from the
+  seat, 3 pixels of sky, none in patches. The figures above are from before this. Not seen in the game.

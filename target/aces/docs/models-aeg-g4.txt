@@ -47,7 +47,7 @@ ended beside its lower sides are led into it, and one that came out of the far s
 back.
 
 The aircraft is thinned (2026-12-29), by scripts/aces/acthin.py, of the triangles that nobody can see and
-of the corners that a flat area does not need: it had 134,218 triangles in all its parts and has 105,817.
+of the corners that a flat area does not need: it had 134,218 triangles in all its parts and has 106,692.
 What is in front from no direction about the aircraft, nor from the pilot's eye wherever the seat and the
 head put it, nor from the bomb sight, with the control surfaces at rest or hard over, is out: 7,930
 triangles of the wings and their nacelles were that. The gunners' guns and posts are thinned alone, in

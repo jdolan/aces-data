@@ -87,3 +87,9 @@ It gives back 254 triangles: 146,151 to 142,007, where the thinning before left 
 247425d4. Looked at old against new from 4,380 places round all that went, 0.5 to 4 m off: 14 pixels of 3,556 million
 differ in all the 5,145 pictures, 9 in patches, 2 pixels of sky through the skin; from the seat, no pixels of sky in
 4,050 pictures. The figures above are the thinning before this one. Not seen in the game.
+
+- **30 December: what the Caudron G.4's thinning should not have lost is back.** `acthin.py` now also looks from 0.5 to
+  4 m off, as a wing or a hull can hide from afar what shows from close by. 821 triangles that it sees are back, each
+  whole, by `aces-sources/tools/thin/putback.py`: 228,853 to 229,674. Nothing else is changed, and the cracks that were
+  closed stay closed. Against the models before any thinning, 15 pixels of new sky through the skin in 6,679 pictures;
+  from the seat, 2 pixels of sky, none in patches. The figures above are from before this. Not seen in the game.

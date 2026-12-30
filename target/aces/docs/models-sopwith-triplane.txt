@@ -94,7 +94,7 @@ made fast to their horns, the rudder's cables and the tail's lower wires are cut
 bracing wires are carried on to it.
 
 The aircraft is thinned (2026-12-29), by scripts/aces/acthin.py, of the triangles that nobody can see and
-of the corners that a flat area does not need: it had 245,941 triangles in all its parts and has 167,129.
+of the corners that a flat area does not need: it had 245,941 triangles in all its parts and has 171,635.
 What is in front from no direction about the aircraft, nor from the pilot's eye wherever the seat and the
 head put it, with the control surfaces at rest or hard over, is out: 28,629 triangles of the airframe were
 that. No part is dropped and nothing that shows is changed; each vertex keeps the occlusion that was baked
