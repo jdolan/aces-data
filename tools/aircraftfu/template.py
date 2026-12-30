@@ -82,8 +82,15 @@ def read_faces(directory):
     return out, bounds
 
 
-def ray_hits(origin, direction, tris):
-    """True if the ray meets any of the triangles (Moller-Trumbore, all at once), past a small step."""
+def ray_hits(origin, direction, tris, lo, hi, reach=4.0):
+    """True if the ray meets any of the triangles (Moller-Trumbore) within reach metres, past a small step. lo and hi are the triangles'
+    own bounding boxes: only those the ray's box touches are tested exactly."""
+    end = origin + direction * reach
+    a, b = np.minimum(origin, end), np.maximum(origin, end)
+    near = np.all((hi >= a) & (lo <= b), axis=1)
+    if not near.any():
+        return False
+    tris = tris[near]
     e1 = tris[:, 1] - tris[:, 0]
     e2 = tris[:, 2] - tris[:, 0]
     p = np.cross(direction, e2)
@@ -95,7 +102,7 @@ def ray_hits(origin, direction, tris):
     q = np.cross(t_vec, e1)
     v = (q @ direction) * inv
     t = np.einsum('ij,ij->i', e2, q) * inv
-    return bool(np.any(ok & (u >= 0) & (v >= 0) & (u + v <= 1) & (t > 1e-4)))
+    return bool(np.any(ok & (u >= 0) & (v >= 0) & (u + v <= 1) & (t > 1e-4) & (t < reach)))
 
 
 def drop_doubles(faces):
@@ -111,12 +118,45 @@ def drop_doubles(faces):
     for f in faces:
         by_stem.setdefault(f['stem'], []).append(f['pos'])
     meshes = {k: np.array(v) for k, v in by_stem.items()}
+    boxes = {k: (v.min(axis=1), v.max(axis=1)) for k, v in meshes.items()}
+    pairs = [ids for ids in seen.values() if len(ids) == 2 and np.dot(faces[ids[0]]['n'], faces[ids[1]]['n']) <= -0.9]
+    # The choice belongs to a whole surface, not to a triangle: faces of the pairs that meet along an edge and lean the same way are one
+    # surface, and a few rays from its biggest faces say whether it looks into the part. Where they split closely, more rays decide.
+    member = {i for ids in pairs for i in ids}
+    parent = {i: i for i in member}
+
+    def find(i):
+        while parent[i] != i:
+            parent[i] = parent[parent[i]]
+            i = parent[i]
+        return i
+    edges = {}
+    for i in member:
+        pos = [tuple(np.round(p, 4)) for p in faces[i]['pos']]
+        for k in range(3):
+            e = tuple(sorted((pos[k], pos[(k + 1) % 3])))
+            for j in edges.setdefault((faces[i]['stem'], e), []):
+                if np.dot(faces[i]['n'], faces[j]['n']) > 0.5:
+                    parent[find(i)] = find(j)
+            edges[(faces[i]['stem'], e)].append(i)
+    groups = {}
+    for i in member:
+        groups.setdefault(find(i), []).append(i)
+    score = {}
+    for root, ids in groups.items():
+        ids.sort(key=lambda i: -faces[i]['area'])
+        stem = faces[ids[0]]['stem']
+        blocked, shots = 0, 0
+        for count in (9, 40):
+            for i in (ids[:count] if count == 9 else ids[9:count]):
+                blocked += ray_hits(faces[i]['at'], faces[i]['n'], meshes[stem], *boxes[stem])
+                shots += 1
+            if shots < 9 or not 0.3 < blocked / shots < 0.7:
+                break
+        score[root] = blocked / max(shots, 1)
     gone = set()
-    for ids in seen.values():
-        if len(ids) != 2 or np.dot(faces[ids[0]]['n'], faces[ids[1]]['n']) > -0.9:
-            continue
-        free = [not ray_hits(faces[i]['at'], faces[i]['n'], meshes[faces[i]['stem']]) for i in ids]
-        gone.add(ids[free.index(False)] if free[0] != free[1] else ids[1])
+    for a_, b_ in pairs:
+        gone.add(a_ if score[find(a_)] > score[find(b_)] else b_)       # the more blocked looks into the part; a tie is a thin sheet: the second goes
     return [f for i, f in enumerate(faces) if i not in gone]
 
 
@@ -186,6 +226,7 @@ def load(aircraft, models, sheets=None):
     shipped, bounds = read_faces(aircraft)
     wire = read_faces(models)[0] if models else shipped
     wire = drop_doubles(wire)
+    name = os.path.basename(aircraft.rstrip('/'))
     levels = wing_levels(shipped or wire)
     named = set()
     for s in glob.glob(os.path.join(aircraft, '*.skin')):
@@ -193,16 +234,23 @@ def load(aircraft, models, sheets=None):
             line = line.strip()
             if line and not line.startswith('#') and ',' in line:
                 named.add(line.split(',')[0].strip())
+    # a part that the game scales (the Rumpler's observer's gun is 85 m long as written) must not pick the sheets
+    reach = {}
+    for f in wire:
+        r = np.ptp(f['pos'], axis=0).max()
+        reach[f['stem']] = max(reach.get(f['stem'], 0), r)
+    big = {k for k, r in reach.items() if r > 30}
     by, area = {}, {}
     for f in wire:
         by.setdefault(f['mtl'], []).append(f)
-        area[f['mtl']] = area.get(f['mtl'], 0) + f['area']
+        if f['stem'] not in big and (f['stem'] == name or f['stem'].startswith('wing-') or f['stem'] in ('tail', 'elevator', 'rudder', 'aileron-left', 'aileron-right', 'cowl')):
+            area[f['mtl']] = area.get(f['mtl'], 0) + f['area']
     if sheets:
         chosen = sheets
     elif named:
         chosen = [m for m in by if m in named]
     else:
-        chosen = sorted(by, key=lambda m: -area[m])[:2]
+        chosen = [m for m in sorted((m for m in by if m in area), key=lambda m: -area[m]) if sheet_size(aircraft, m)[0] >= 1024][:3]
     out = {}
     for m in chosen:
         if m in by:
@@ -454,13 +502,52 @@ def draw_sheet(name, material, faces, isl, size, outdir, col):
     return base, names, float(shared.mean())
 
 
-def write_key(path, names, col):
+def mixed_sides(faces, isl):
+    """The lines for the key: a patch of the sheet (islands that touch) that holds the left side of one part and the right side of
+    another paints both, and a painter would take it for a mistake. -> sorted, each once."""
+    corner = {}
+    for k, members in enumerate(isl):
+        for i in members:
+            for c in faces[i]['uv']:
+                corner.setdefault(tuple(np.round(c * 4000).astype(int)), set()).add(k)
+    parent = list(range(len(isl)))
+
+    def find(k):
+        while parent[k] != k:
+            parent[k] = parent[parent[k]]
+            k = parent[k]
+        return k
+    for ks in corner.values():
+        ks = sorted(ks)
+        for k in ks[1:]:
+            parent[find(k)] = find(ks[0])
+    patches = {}
+    for k, members in enumerate(isl):
+        patches.setdefault(find(k), []).extend(members)
+    notes = set()
+    for members in patches.values():
+        total = sum(faces[i]['area'] for i in members)
+        share = {}
+        for i in members:
+            share[faces[i]['part']] = share.get(faces[i]['part'], 0) + faces[i]['area']
+        big = [n for n, a in share.items() if a >= 0.15 * total]
+        lefts = sorted(n[:-len(' left side')] for n in big if n.endswith(' left side'))
+        rights = sorted(n[:-len(' right side')] for n in big if n.endswith(' right side'))
+        if lefts and rights and set(lefts) != set(rights):
+            parts = ["the %s's right side" % r for r in rights] + ["the %s's left side" % l for l in lefts]
+            notes.add('this patch paints ' + ' and '.join(parts))
+    return sorted(notes)
+
+
+def write_key(path, names, col, notes=()):
     f = font(22)
-    img = Image.new('RGB', (640, 34 * len(names) + 20), (255, 255, 255))
+    img = Image.new('RGB', (1100 if notes else 640, 34 * (len(names) + len(notes)) + 20), (255, 255, 255))
     d = ImageDraw.Draw(img)
     for i, n in enumerate(names):
         d.rectangle([12, 12 + 34 * i, 56, 38 + 34 * i], fill=col[n], outline=(0, 0, 0))
         d.text((70, 14 + 34 * i), n, fill=(0, 0, 0), font=f)
+    for k, n in enumerate(notes):
+        d.text((12, 14 + 34 * (len(names) + k)), n, fill=(0, 0, 0), font=f)
     img.save(path)
 
 
@@ -519,7 +606,7 @@ def main():
     col = colours({f['part'] for faces, _, _ in keep.values() for f in faces})
     for material, (faces, isl, size) in keep.items():
         base, names, shared = draw_sheet(name, material, faces, isl, size, outdir, col)
-        write_key(base + '-key.png', names, col)
+        write_key(base + '-key.png', names, col, mixed_sides(faces, isl))
         print('template: %s %dx%d: %d parts, %.1f%% of the sheet shared -> %s-template.png, -lines.png, -key.png' % (
             material.split('/')[-1], size[0], size[1], len(names), 100 * shared, base))
     if not keep:
