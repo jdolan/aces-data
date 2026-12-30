@@ -5,7 +5,7 @@ HERE=$(cd "$(dirname "$0")/.." && pwd)
 PY=${ACES_PYTHON:-python3}
 X=$S/albatros-d5a/x/Albatros_DVa
 U=$S/albatros-d5a/up
-UP=$HERE/upscale4096.py
+UP="$HERE/../../../tools/aircraftfu/convert/upscale.py --size 4096"            # unquoted where it is used, so that the size is a word of its own
 mkdir -p $U
 for m in remacri-4x ultrasharp-4x; do
   for t in objects/Albatros_DVa_fuselage objects/Albatros_DVa_left_wings objects/Albatros_DVa_right_wings objects/Parts objects/wheels \

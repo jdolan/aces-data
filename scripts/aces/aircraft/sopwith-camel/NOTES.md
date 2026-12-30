@@ -107,13 +107,13 @@ measures along the surface must test `P['used']`.
 
 
 **29 December: the airframe's occlusion baked afresh.** The shipped bake was older than the windscreen: windscreen.py
-made the frame after it, and the frame's vertices kept greys that were never baked for them. `../../acocclusion.py
+made the frame after it, and the frame's vertices kept greys that were never baked for them. `tools/aircraftfu/convert/acocclusion.py
 sopwith-camel` changes 644 of the airframe's 45,489 greys by more than 0.02 (576 of them the frame's `aluminium`, the
 most by 0.66), and nothing else: no place, no face, no other part's file. It is baked before the thinning because
 a thinned OBJ is never baked again. Drawn before and after by the processor from the seat and from outside: the frame's
 bends are a little lighter. Not seen in the game.
 
-**29 December: thinned.** `../../acthin.py sopwith-camel`, after the bake, as rebuild.sh ends now: 168,273 triangles to
+**29 December: thinned.** `tools/aircraftfu/convert/acthin.py sopwith-camel`, after the bake, as rebuild.sh ends now: 168,273 triangles to
 114,789 in all its parts, in 88 seconds. Triangles are only taken out, those that each part hides itself; no corner is
 moved and no hinge is closed. The airframe had 109,399 and has 71,795, the Clerget 35,949 and 20,792, the wheels 3,824
 and 3,248. Looked at in 639 pictures before and after, from all round, close to and from the seat: 118 pixels of 442

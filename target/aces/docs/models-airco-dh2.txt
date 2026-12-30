@@ -22,13 +22,13 @@ Interior/Panel/panel.xml turns the rev counter by -90 degrees of heading, and En
 rolls the nine cylinder blocks 40 degrees apart about x, which --add cannot do, so those were first
 written turned about their own origins, with their textures' paths made absolute: the rev counter to
 $P/rpm/rpm.ac, and the blocks to $P/blocK/blocpiston.ac, K from 1 to 9, rolled (K - 1) x 40 degrees.
-Then all were converted with scripts/aces/ac2obj.py (Python 3.12, with pillow), run in
+Then all were converted with tools/aircraftfu/convert/ac2obj.py (Python 3.12, with pillow), run in
 Aircraft/Airco-DH2/Models with Q the aces-data checkout, twice: once with everything that spins
 with the propeller as --propeller, as below, for airco-dh2.obj; and once with the blades alone,
 --propeller '^dh2/helice$', for propeller.obj. propeller-hub.obj is the first run's propeller less
 the second's, face for face:
 
-    python3 $Q/scripts/aces/ac2obj.py dh2.ac $Q/target/aces/models/aircraft/airco-dh2 airco-dh2 \
+    python3 $Q/tools/aircraftfu/convert/ac2obj.py dh2.ac $Q/target/aces/models/aircraft/airco-dh2 airco-dh2 \
         --add Engine/gnome.ac@-1.000,0,0.232 \
         --add $P/bloc1/blocpiston.ac@-1.000,0,0.232 --add $P/bloc2/blocpiston.ac@-1.000,0,0.232 \
         --add $P/bloc3/blocpiston.ac@-1.000,0,0.232 --add $P/bloc4/blocpiston.ac@-1.000,0,0.232 \
@@ -94,7 +94,7 @@ Rerunning the split moves nothing.
 
 These derivatives stay under the GPL, version 2, as their sources are.
 
-The control surfaces of airco-dh2 are lifted out of airco-dh2.obj, by scripts/aces/acparts.py, into
+The control surfaces of airco-dh2 are lifted out of airco-dh2.obj, by tools/aircraftfu/convert/acparts.py, into
 OBJs of their own: elevator (614 triangles); rudder (360 triangles); aileron-left (442 triangles);
 aileron- right (442 triangles); aileron-left-2 (384 triangles); aileron-right-2 (384 triangles). The
 parts of its aircraft.json say what turns each, from the rotate animations of dh2.xml that move the
@@ -105,7 +105,7 @@ part's faces are the airframe's own, unchanged, in its coordinates and materials
 is the same less them: the script proves it, face for face, before it writes either. Surfaces
 FlightGear scales, and the cables and linkages that it moves by animations of their own, stay in the
 airframe. Run in the data's checkout, with Q its path:
-    python3 $Q/scripts/aces/acparts.py WORK airco-dh2
+    python3 $Q/tools/aircraftfu/convert/acparts.py WORK airco-dh2
 
 Materials, by scripts/aces/acmaterials.py. Run it on this directory after the conversion command,
 as its last step (the conversion rewrites the .mat files and, for the textures it makes, the textures):
@@ -129,7 +129,7 @@ png, jpg, tga). A normal map is made from the lossless diffuse map the converter
 acmaterials.py makes that a JPEG; run on a directory whose diffuse maps are JPEG already, it keeps
 its normal maps (--regenerate remakes them from the JPEG).
 
-The wheels of airco-dh2 are lifted out of airco-dh2.obj, by scripts/aces/acwheels.py, into OBJs of
+The wheels of airco-dh2 are lifted out of airco-dh2.obj, by tools/aircraftfu/convert/acwheels.py, into OBJs of
 their own: wheels (1920 triangles, radius 0.33697 m). They are the tyres, which are found as the
 meshes that are flat round discs with their axle along y, down at the airframe's lowest point, and
 what lies within each tyre's own cylinder: the spokes, the covers and the hub. The axle between the
@@ -139,7 +139,7 @@ tyres, which the client game divides the distance that the aircraft rolls by to 
 part's faces are the airframe's own, unchanged, in its coordinates and materials, and the airframe
 is the same less them: the script proves it, face for face, before it writes either. Run in the
 data's checkout, with Q its path, after acparts.py:
-    python3 $Q/scripts/aces/acwheels.py WORK airco-dh2
+    python3 $Q/tools/aircraftfu/convert/acwheels.py WORK airco-dh2
 
 The wings and tail of airco-dh2 are lifted out of airco-dh2.obj, by scripts/aces/acbreak.py, into
 OBJs of their own: wing-left (2413 triangles); wing-right (2413 triangles); tail (1613 triangles).
@@ -184,7 +184,7 @@ The engine's nine cylinders share one block's texels, so its oil is laid in the 
 
 The Lewis gun is this repository's own, built by scripts/aces/aclewis.py and painted by it: no other work is in it.
 
-The aircraft is thinned (2026-12-30), by scripts/aces/acthin.py, of the triangles that a part hides itself,
+The aircraft is thinned (2026-12-30), by tools/aircraftfu/convert/acthin.py, of the triangles that a part hides itself,
 from every direction outside it, far off and close by, and from the pilot's eye wherever the seat and the
 head put it: it had 111,731 triangles in all its parts and has 110,384. Triangles are only taken out: no
 part is dropped, no corner is moved, and each vertex keeps the occlusion that was baked for it.

@@ -15,7 +15,7 @@ on its wheels and skid: it is levelled by 17.64 degrees, as its rotary and airsc
 welded into the wing and marked only by the mesh's rows and the paint, are cut from it at x 1.11, where the
 lower ailerons hinge. The Vickers is fixed.
 
-The wheels of sopwith-pup are lifted out of sopwith-pup.obj, by scripts/aces/acwheels.py, into OBJs
+The wheels of sopwith-pup are lifted out of sopwith-pup.obj, by tools/aircraftfu/convert/acwheels.py, into OBJs
 of their own: wheels (6080 triangles, radius 0.35525 m). They are the tyres, which are found as the
 meshes that are flat round discs with their axle along y, down at the airframe's lowest point, and
 what lies within each tyre's own cylinder: the spokes, the covers and the hub. The axle between the
@@ -25,7 +25,7 @@ tyres, which the client game divides the distance that the aircraft rolls by to 
 part's faces are the airframe's own, unchanged, in its coordinates and materials, and the airframe
 is the same less them: the script proves it, face for face, before it writes either. Run in the
 data's checkout, with Q its path, after acparts.py:
-    python3 $Q/scripts/aces/acwheels.py WORK sopwith-pup
+    python3 $Q/tools/aircraftfu/convert/acwheels.py WORK sopwith-pup
 
 The wings and tail of sopwith-pup are lifted out of sopwith-pup.obj, by scripts/aces/acbreak.py,
 into OBJs of their own: wing-left (20523 triangles); wing-right (20523 triangles); tail (11709
@@ -54,7 +54,7 @@ wing are cut back into it, the elevator's and the rudder's cables are led into t
 wires are carried on to the upper wing and the struts. The edges of the cowl's aluminium, which ended in teeth
 between the decking and the panels ahead of it, are straightened by scripts/aces/aircraft/sopwith-pup/mend.py.
 
-The aircraft is thinned (2026-12-29), by scripts/aces/acthin.py, of the triangles that nobody can see and
+The aircraft is thinned (2026-12-29), by tools/aircraftfu/convert/acthin.py, of the triangles that nobody can see and
 of the corners that a flat area does not need: it had 230,927 triangles in all its parts and has 161,864.
 What is in front from no direction about the aircraft, nor from the pilot's eye wherever his head leans,
 with the control surfaces at rest or hard over, is out: 25,139 triangles of the airframe were that. No part is dropped and nothing

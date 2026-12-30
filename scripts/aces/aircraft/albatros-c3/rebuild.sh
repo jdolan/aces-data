@@ -30,7 +30,7 @@ $PY -I -B "$HERE/radiator.py"
 cp "$KEEP"/* "$D"/ && rm -r "$KEEP"
 $PY -I -B "$HERE/varnish.py"
 # the ambient occlusion of what ships: whatever writes an OBJ again drops it
-$PY -I -B "$A/acocclusion.py" albatros-c3
+$PY -I -B "$A/../../tools/aircraftfu/convert/acocclusion.py" albatros-c3
 # last, what each part hides of itself goes (NOTES.md): 17,274 triangles to 14,928
-$PY -I -B "$A/acthin.py" albatros-c3
+$PY -I -B "$A/../../tools/aircraftfu/convert/acthin.py" albatros-c3
 echo done

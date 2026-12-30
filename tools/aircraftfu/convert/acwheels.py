@@ -39,7 +39,7 @@ boxes of the part of its name:
            they turn right-handed about it
   radius   the tyre's radius, in metres, which the distance rolled is divided by to turn them
 
-Usage: python3 scripts/aces/acwheels.py WORK [name ...]
+Usage: python3 tools/aircraftfu/convert/acwheels.py WORK [name ...]
   WORK  a scratch directory; each aircraft is staged in WORK/<name>/ (its OBJs, and a copy of its
         aircraft.json with the new parts) and, once proved, its *.obj are copied into the data and
         its parts written into the data's aircraft.json. With no names, every model: every
@@ -52,7 +52,8 @@ import collections, importlib.util, os, re, shutil, sys, textwrap
 import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-DATA = os.path.dirname(os.path.dirname(HERE))
+DATA = os.path.dirname(os.path.dirname(os.path.dirname(HERE)))
+SCRIPTS = os.path.join(DATA, 'scripts', 'aces')
 AIRCRAFT = DATA + '/target/aces/models/aircraft'
 DOCS = DATA + '/target/aces/docs'
 
@@ -61,7 +62,7 @@ acparts = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(acparts)
 read_obj, write_obj, face_key, fmt, fail = acparts.read_obj, acparts.write_obj, acparts.face_key, acparts.fmt, acparts.fail
 acjson, num = acparts.acjson, acparts.num
-spec = importlib.util.spec_from_file_location('acaxes', HERE + '/acaxes.py')    # its circle about a round mesh
+spec = importlib.util.spec_from_file_location('acaxes', SCRIPTS + '/acaxes.py')    # its circle about a round mesh
 acaxes = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(acaxes)
 
@@ -285,7 +286,7 @@ def without_wheels(flat):
 # ---------------------------------------------------------------------------------------------------
 # Staging
 
-NOTE = '; less its wheels, by scripts/aces/acwheels.py'
+NOTE = '; less its wheels, by tools/aircraftfu/convert/acwheels.py'
 
 
 def stage(name, work):
@@ -337,7 +338,7 @@ def stage(name, work):
 
     header = [l.rstrip('\n') for l in open('%s/%s.obj' % (dest, name)) if l.startswith('#')]
     header[0] = header[0].replace(NOTE, '') + NOTE
-    comment = '%s of %s, lifted out of its airframe by scripts/aces/acwheels.py'
+    comment = '%s of %s, lifted out of its airframe by tools/aircraftfu/convert/acwheels.py'
     for part, axle in zip(names, axles):
         write_obj('%s/%s.obj' % (where, part), original, [original.faces[k] for k in axle.faces], comment % (part, name))
     write_obj('%s/%s.obj' % (where, name), original, [f for k, f in enumerate(original.faces) if k not in owner], header[0][2:])
@@ -371,7 +372,7 @@ def document(name, axles, names):
     if marker in text:
         text = text[:text.index(marker)].rstrip('\n') + '\n'
     lines = ['%s (%d triangles, radius %s m)' % (p, len(a.faces), fmt(a.radius)) for p, a in zip(names, axles)]
-    prose = (marker + name + ' are lifted out of ' + name + '.obj, by scripts/aces/acwheels.py, into OBJs of their own: ' +
+    prose = (marker + name + ' are lifted out of ' + name + '.obj, by tools/aircraftfu/convert/acwheels.py, into OBJs of their own: ' +
              '; '.join(lines) + '. They are the tyres, which are found as the meshes that are flat round discs with their axle along y, '
              'down at the airframe\'s lowest point, and what lies within each tyre\'s own cylinder: the spokes, the covers and the hub. '
              'The axle between the wheels, its fairing, the legs and the struts stay in the airframe. The parts of its aircraft.json say '
@@ -379,7 +380,7 @@ def document(name, axles, names):
              'game divides the distance that the aircraft rolls by to turn them. Each part\'s faces are the airframe\'s own, '
              'unchanged, in its coordinates and materials, and the airframe is the same less them: the script proves it, face for '
              'face, before it writes either. Run in the data\'s checkout, with Q its path, after acparts.py:')
-    text += '\n' + textwrap.fill(prose, 100) + '\n    python3 $Q/scripts/aces/acwheels.py WORK ' + name + '\n'
+    text += '\n' + textwrap.fill(prose, 100) + '\n    python3 $Q/tools/aircraftfu/convert/acwheels.py WORK ' + name + '\n'
     open(path, 'w').write(text)
 
 

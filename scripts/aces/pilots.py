@@ -67,7 +67,7 @@ a seat, and Ctrl+S rewrites the seats of its aircraft.json and the matching seat
 import glob, importlib.util, os, re, shlex, shutil, subprocess, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-spec = importlib.util.spec_from_file_location('acjson', HERE + '/acjson.py')
+spec = importlib.util.spec_from_file_location('acjson', os.path.join(HERE, '..', '..', 'tools', 'aircraftfu', 'convert', 'acjson.py'))
 acjson = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(acjson)
 

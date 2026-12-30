@@ -12,7 +12,7 @@ OUT_DEFAULT="${ACES_OUT:-$Q/build/aircraft}/breguet-14"
 OUT=${1:-$OUT_DEFAULT}
 cd "$B"
 # The panel is at -1.8417 0 0.67996; each instrument at the panel plus its own offset.
-"$PYTHON" -I "$Q/scripts/aces/ac2obj.py" "$M/breguet14.ac" "$OUT" breguet14 \
+"$PYTHON" -I "$Q/tools/aircraftfu/convert/ac2obj.py" "$M/breguet14.ac" "$OUT" breguet14 \
     --add "$M/Interior/interior.ac@0,0,0" \
     --add "$M/Interior/Panel/panel.ac@-1.8417,0,0.67996" \
     --add "$I/alt/alt.ac@-1.8417,-0.122,0.68196" --add "$I/compass/compass.ac@-1.8367,0.122,0.68196" \

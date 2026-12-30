@@ -45,7 +45,7 @@ the venv `~/Coding/quetoo/src/tools/.venv/bin/python3`;
 `finishes.py` imports `scripts/aces/acpainters.py` (in the repository, shared).
 Photographs, looked at only: `~/Coding/aces-sources/photos/nieuport-11/` with `sources.md`.
 
-**30 December: thinned.** `../../acthin.py nieuport-11`, as rebuild.sh ends now: 91,379 triangles to 91,010 in all its
+**30 December: thinned.** `tools/aircraftfu/convert/acthin.py nieuport-11`, as rebuild.sh ends now: 91,379 triangles to 91,010 in all its
 parts, the airframe's 9,875 to 9,544. Triangles are only taken out, those that each part hides itself; no corner is
 moved. Looked at in 537 pictures before and after: none of 371 million pixels differs; from 49 places of the seat and
 the sights, no sky in 4050 pictures. A thinned OBJ is marked, and is neither baked nor thinned again: to change

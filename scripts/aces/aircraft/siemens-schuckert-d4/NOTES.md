@@ -64,7 +64,7 @@ cowl's seams and rivets, and a grain on the paint, iron and cockpit, with `../..
   over again, corner for corner, on the same hinge: the converter took two of the X-Plane model's objects for two
   pieces of one aileron. They are dropped, from `aircraft.json` and from the folder (Jay, 28 December: "We should
   definitely drop duplicate parts"): 279,997.
-- `../../acthin.py siemens-schuckert-d4` takes out what nobody can see and the corners that a flat area does not
+- `tools/aircraftfu/convert/acthin.py siemens-schuckert-d4` takes out what nobody can see and the corners that a flat area does not
   need, of every part: 187,549. The airframe 115,547 of 165,109, the wings 19,235 and 19,037 of 37,514 and 37,454,
   the tail 5,048 of 6,082. No lip is laid at a hinge.
 - Its fabric, `wings`, is named in acthin's `SKIN`. It is bays, rib to rib, whose edges lie a tenth of a millimetre

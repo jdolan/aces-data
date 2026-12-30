@@ -14,7 +14,7 @@ mkdir -p "$U"
 up() {
   local src=$1 model=$2 n
   n=$(basename "$src" .png)
-  [ -f "$U/$n.png" ] || "$PY" -I "$HERE/upscale.py" "$src" "$U/$n.png" "$model"
+  [ -f "$U/$n.png" ] || "$PY" -I "$HERE/../../../tools/aircraftfu/convert/upscale.py" "$src" "$U/$n.png" "$model"
 }
 for t in Bristol1 Bristol2 BScoutCp Lewis3 Lerhone-9C Canvas cockpitMisc; do up "$M/$t.png" ultramix-balanced-4x; done
 for t in alt/alt asi/asi tach/tach compass/compass compass/compassdisc fuelvalve/instruments; do

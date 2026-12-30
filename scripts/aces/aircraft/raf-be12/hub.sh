@@ -13,7 +13,7 @@ PYTHON=${ACES_PYTHON:-python3}
 AC=$1; OUT=$2; WORK=$3; HUB=$4
 rm -rf "$WORK/blades"
 cd "$S"
-"$PYTHON" -I "$Q/scripts/aces/ac2obj.py" "$AC" "$WORK/blades" raf-be12 --propeller '^rafbe12/propeller$' \
+"$PYTHON" -I "$Q/tools/aircraftfu/convert/ac2obj.py" "$AC" "$WORK/blades" raf-be12 --propeller '^rafbe12/propeller$' \
     --drop '^rafbe12/propdisk$' --hub="$HUB" > "$WORK/blades.log"
-"$PYTHON" -I "$HERE/hubsplit.py" "$OUT/propeller.obj" "$WORK/blades/propeller.obj" "$OUT/propeller.obj" \
+"$PYTHON" -I "$HERE/../../../tools/aircraftfu/convert/hubsplit.py" "$OUT/propeller.obj" "$WORK/blades/propeller.obj" "$OUT/propeller.obj" \
     "$OUT/propeller-hub.obj"

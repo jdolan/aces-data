@@ -162,6 +162,7 @@ def main():
     convert(path, name, wheels, band, args.out)
 
   sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+  sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'tools', 'aircraftfu', 'convert'))
   import acocclusion  # the ambient occlusion of what was written, which writing it dropped
   for _, name, _, _ in PIECES:
     acocclusion.one(os.path.join(args.out, name, name + '.obj'))

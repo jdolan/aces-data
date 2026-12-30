@@ -42,7 +42,7 @@
     { "model": "propeller-left", "hub": [6.952, 2.38, -0.245], "spin": 1, "radius": 1.621 },
     { "model": "propeller-right", "hub": [6.952, -2.38, -0.245], "spin": 1, "radius": 1.621 }
   ],
-  // Each mount's "bearing", "elevation" and "masks" are written by scripts/aces/acarcs.py from the model; rerun it after a conversion.
+  // Each mount's "bearing", "elevation" and "masks" are written by tools/aircraftfu/convert/acarcs.py from the model; rerun it after a conversion.
   "mounts": [
     // the nose gunner, with the Bristol Scout's Lewis on the Albatros C.III's ring (scripts/aces/acweapon.py),
     // which its own model has neither of

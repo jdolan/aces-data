@@ -51,7 +51,7 @@
   occlusion is baked again. After a conversion: then `achinge.py`, then `acocclusion.py`. Checked in renders with the
   ailerons held over each way, from above and below, and by `check_aces`; not in the game. The hit boxes are as they
   were.
-- **29 December: the aircraft is thinned whole.** It had 198,347 triangles all-in. `../../acthin.py nieuport-17` takes
+- **29 December: the aircraft is thinned whole.** It had 198,347 triangles all-in. `tools/aircraftfu/convert/acthin.py nieuport-17` takes
   out what nobody can see and the corners that a flat area does not need, of every part: it has 128,056. The airframe
   went from 65,806 to 48,266 (12,569 of them unseen) and `propeller-hub.obj`, the rotary engine and the largest part,
   from 116,236 to 66,218 (49,662 unseen), the wings from 3,070 and 3,541 to 2,271 and 2,238, the elevator from 812 to

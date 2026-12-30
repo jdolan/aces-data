@@ -32,7 +32,7 @@ fi
 trap '"$PYTHON" -I -B "$Q/scripts/aces/acsaved.py" sopwith-pup' EXIT    # the finishes Jay saved
 # the khaki, in the clean skins, as the brown that PC10 is on the Pups that fly
 "$PYTHON" -I "$HERE/$NAME/pc10.py"
-"$PYTHON" -I "$Q/scripts/aces/acwheels.py" "$WORK/acwheels" $NAME
+"$PYTHON" -I "$Q/tools/aircraftfu/convert/acwheels.py" "$WORK/acwheels" $NAME
 "$PYTHON" -I "$Q/scripts/aces/acround.py" $NAME
 "$PYTHON" -I "$Q/scripts/aces/acbreak.py" "$WORK/acbreak" $NAME
 "$PYTHON" -I "$Q/scripts/aces/acsurfaces.py" build "$SURFACES"
@@ -56,6 +56,6 @@ trap '"$PYTHON" -I -B "$Q/scripts/aces/acsaved.py" sopwith-pup' EXIT    # the fi
 # the cowl's edges, which finishes.py leaves in teeth where a row of faces straddles them (NOTES.md, 29 December)
 "$PYTHON" -I "$HERE/$NAME/mend.py"
 # the ambient occlusion of what ships, last: whatever writes an OBJ again drops it
-"$PYTHON" -I "$Q/scripts/aces/acocclusion.py" $NAME
+"$PYTHON" -I "$Q/tools/aircraftfu/convert/acocclusion.py" $NAME
 # and what nobody can see goes, of every part (NOTES.md): 230,927 triangles to 158,344, about 38 minutes of the GPU
-"$PYTHON" -I "$Q/scripts/aces/acthin.py" $NAME --join
+"$PYTHON" -I "$Q/tools/aircraftfu/convert/acthin.py" $NAME --join

@@ -49,10 +49,10 @@ xp2obj.py seats the pilot model itself, whose origin is its seat, and prints the
 model.cfg, is the seat's with the offset that spad-s7's has from its own, and the instruments
 (cockpit and panel) are internal faces, drawn only for the pilot.
 
-Converted with scripts/aces/xp2obj.py (Python 3.12, with numpy and pillow), run with Q the
+Converted with tools/aircraftfu/convert/xp2obj.py (Python 3.12, with numpy and pillow), run with Q the
 aces-data checkout and X the archive extracted, X-Plane's own `SPAD XIII` directory:
 
-    python3 -I $Q/scripts/aces/xp2obj.py "$X" $Q/target/aces/models/aircraft/spad-s13 spad-s13 \
+    python3 -I $Q/tools/aircraftfu/convert/xp2obj.py "$X" $Q/target/aces/models/aircraft/spad-s13 spad-s13 \
         --object objects/fuso.obj --object objects/ali.obj --object objects/STAB.obj \
         --object objects/MG.obj --object objects/dentro.obj --object Spad_cockpit.obj=cockpit \
         --lift objects/fuso.obj --lift objects/ali.obj --lift objects/STAB.obj \
@@ -140,7 +140,7 @@ texture; a material names a texture without its extension, and the engine finds 
 converter wrote, before acmaterials.py makes that a JPEG; run on a directory whose diffuse maps are
 JPEG already, it keeps its normal maps (--regenerate remakes them from the JPEG).
 
-The wheels of spad-s13 are lifted out of spad-s13.obj, by scripts/aces/acwheels.py, into OBJs of
+The wheels of spad-s13 are lifted out of spad-s13.obj, by tools/aircraftfu/convert/acwheels.py, into OBJs of
 their own: wheels (6580 triangles, radius 0.32678 m). They are the tyres, which are found as the
 meshes that are flat round discs with their axle along y, down at the airframe's lowest point, and
 what lies within each tyre's own cylinder: the spokes, the covers and the hub. The axle between the
@@ -150,7 +150,7 @@ tyres, which the client game divides the distance that the aircraft rolls by to 
 part's faces are the airframe's own, unchanged, in its coordinates and materials, and the airframe
 is the same less them: the script proves it, face for face, before it writes either. Run in the
 data's checkout, with Q its path, after acparts.py:
-    python3 $Q/scripts/aces/acwheels.py WORK spad-s13
+    python3 $Q/tools/aircraftfu/convert/acwheels.py WORK spad-s13
 
 The wings and tail of spad-s13 are lifted out of spad-s13.obj, by scripts/aces/acbreak.py, into OBJs
 of their own: wing-left (12940 triangles); wing-right (12952 triangles); tail (1844 triangles). They
@@ -177,7 +177,7 @@ the tip, where the tailplane's corner is cut away. The tailplane's wall at the h
 of tail.obj, is moved to materials/rubber as well, with no vertex changed: it is the groove's other
 side. The elevator's pivot in aircraft.json is on the line the nose is round about, 5.6 mm above
 X-Plane's hinge: the elevator has 848 triangles. The ambient occlusion is baked again after it, by
-scripts/aces/acocclusion.py. (On 2026-12-27 a half-round as large as the skins are apart stood in
+tools/aircraftfu/convert/acocclusion.py. (On 2026-12-27 a half-round as large as the skins are apart stood in
 the wall's place, which closed the hinge altogether; this replaces it.)
 
 Since 2026-12-19 the ribs are smooth ridges, the D.VII's style (ridge() in surfaces/common.py),
@@ -209,7 +209,7 @@ specularity is the sharpest its skin holds. The layers are laid by place: the ex
 heat-tinted toward their stubs, with a highlight of their own, and stain the fuselage aft of their ends;
 oil weeps from the cowl; mud spatters behind the wheels.
 
-The aircraft is thinned (2026-12-30), by scripts/aces/acthin.py, of the triangles that a part hides itself,
+The aircraft is thinned (2026-12-30), by tools/aircraftfu/convert/acthin.py, of the triangles that a part hides itself,
 from every direction outside it, far off and close by, and from the pilot's eye wherever the seat and the
 head put it: it had 112,105 triangles in all its parts and has 90,472. Triangles are only taken out: no
 part is dropped, no corner is moved, and each vertex keeps the occlusion that was baked for it.

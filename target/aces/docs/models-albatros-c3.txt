@@ -11,15 +11,15 @@ albatros-c3.obj is Models/albatros_ciii.ac, and propeller.obj its propeller, sha
 The whole aircraft measures 8.43 m long with its propeller, 12.10 m in span and 3.25 m high, level; its published
 length is 8.0 m (7.9 in some sources), its span 11.69 m and its height 3.1 to 3.2 m. The span is 3.5% over, the
 length 5% and the height right, so that no one scale suits all three, and the model is used as it is drawn. It was
-converted by scripts/aces/aircraft/albatros-c3/convert.sh, which runs scripts/aces/ac2obj.py on a copy of
+converted by scripts/aces/aircraft/albatros-c3/convert.sh, which runs tools/aircraftfu/convert/ac2obj.py on a copy of
 albatros_ciii.ac whose textures are named by their absolute paths:
 
-    python3 $Q/scripts/aces/ac2obj.py albatros_ciii.ac $Q/target/aces/models/aircraft/albatros-c3 \
+    python3 $Q/tools/aircraftfu/convert/ac2obj.py albatros_ciii.ac $Q/target/aces/models/aircraft/albatros-c3 \
         albatros-c3 --propeller '^albatros_ciii/(propeller|propshaft|bol)$' \
         --drop '^albatros_ciii/propfast$' --hub=-2.0002,-0.0004,0.2617
 
 Its hub is albatros-ciii-model.xml's spin centre, which is the centre of the propeller's and shaft's bounds. hub.sh
-converts the blades alone about the same hub, and scripts/aces/aircraft/hubsplit.py splits the shaft and spinner
+converts the blades alone about the same hub, and tools/aircraftfu/convert/hubsplit.py splits the shaft and spinner
 from them, into propeller-hub.obj, which stays solid while the blades blur. Left out: the propeller's blur
 (propfast), its pilot and observer (Models/Pilot/pilot.xml and observer.xml, which the client game draws as its own
 pilot at each seat), and the effects. Nothing is decimated.
@@ -41,7 +41,7 @@ Its pilot and observer sit where albatros-ciii-model.xml seats FlightGear's pilo
 1.437 m aft of its origin and 0.162 m and 0.158 m above it (scripts/aces/pilots.py). The observer's Parabellum, on its
 ring (parabell-ring), is part of the airframe.
 
-The control surfaces of albatros-c3 are lifted out of albatros-c3.obj, by scripts/aces/acparts.py,
+The control surfaces of albatros-c3 are lifted out of albatros-c3.obj, by tools/aircraftfu/convert/acparts.py,
 into OBJs of their own: rudder (120 triangles); elevator (520 triangles); aileron-left (92
 triangles); aileron-right (92 triangles). The parts of its aircraft.json say what turns each, from
 the rotate animations of albatros-ciii-model.xml that move the surface: the hinge and the travel are
@@ -52,9 +52,9 @@ unchanged, in its coordinates and materials, and the airframe is the same less t
 proves it, face for face, before it writes either. Surfaces FlightGear scales, and the cables and
 linkages that it moves by animations of their own, stay in the airframe. Run in the data's checkout,
 with Q its path:
-    python3 $Q/scripts/aces/acparts.py WORK albatros-c3
+    python3 $Q/tools/aircraftfu/convert/acparts.py WORK albatros-c3
 
-The wheels of albatros-c3 are lifted out of albatros-c3.obj, by scripts/aces/acwheels.py, into OBJs
+The wheels of albatros-c3 are lifted out of albatros-c3.obj, by tools/aircraftfu/convert/acwheels.py, into OBJs
 of their own: wheels (752 triangles, radius 0.39481 m). They are the tyres, which are found as the
 meshes that are flat round discs with their axle along y, down at the airframe's lowest point, and
 what lies within each tyre's own cylinder: the spokes, the covers and the hub. The axle between the
@@ -64,7 +64,7 @@ tyres, which the client game divides the distance that the aircraft rolls by to 
 part's faces are the airframe's own, unchanged, in its coordinates and materials, and the airframe
 is the same less them: the script proves it, face for face, before it writes either. Run in the
 data's checkout, with Q its path, after acparts.py:
-    python3 $Q/scripts/aces/acwheels.py WORK albatros-c3
+    python3 $Q/tools/aircraftfu/convert/acwheels.py WORK albatros-c3
 
 The wheels of albatros-c3 are rounded by scripts/aces/acround.py: wheels, 2 meshes of 16 sides to 32
 (752 triangles to 3008). Each round mesh, a tyre, a cover or a hub, that had fewer than 32 sides,
@@ -103,7 +103,7 @@ in past the model's own.
 scripts/aces/aircraft/albatros-c3/radiator.py: radiator, a finned core in a riveted frame on its core faces, and
 radiator_case on the header tank, sides and filler cap. The ring sight's card is gunmetal (scripts/aces/acringsight.py).
 
-The aircraft is thinned (2026-12-30), by scripts/aces/acthin.py, of the triangles that a part hides itself,
+The aircraft is thinned (2026-12-30), by tools/aircraftfu/convert/acthin.py, of the triangles that a part hides itself,
 from every direction outside it, far off and close by, and from the pilot's eye wherever the seat and the
 head put it: it had 17,274 triangles in all its parts and has 14,928. Triangles are only taken out: no part
 is dropped, no corner is moved, and each vertex keeps the occlusion that was baked for it.

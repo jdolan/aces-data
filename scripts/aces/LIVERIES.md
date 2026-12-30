@@ -31,14 +31,14 @@ look in the game.
 Each aircraft is a directory, `target/aces/models/aircraft/<aircraft>/`:
 
 - `<aircraft>.obj` is the airframe. `aileron-left.obj`, `elevator.obj` and the other control
-  surfaces are lifted out of it by `scripts/aces/acparts.py`, and `wheels.obj` (the main wheels,
-  both of them, tyres, spokes and hubs) by `scripts/aces/acwheels.py`. `propeller.obj` and
+  surfaces are lifted out of it by `tools/aircraftfu/convert/acparts.py`, and `wheels.obj` (the main wheels,
+  both of them, tyres, spokes and hubs) by `tools/aircraftfu/convert/acwheels.py`. `propeller.obj` and
   `propeller-hub.obj` hold the propeller. The crew are not the aircraft's: each is the shared
   pilot model, `target/aces/players/pilot`, which a livery does not paint.
 - `aircraft.json` is the aircraft's spec sheet. Its `parts` say how the control surfaces turn, how
   the wheels roll and where the wings and tail break away (`acbreak.py`), and its `seats` where the
   crew sit (`pilots.py`). The scripts that lift parts rewrite only that key, through
-  `scripts/aces/acjson.py`, and keep the rest of the file, comments and all. `model.cfg` says where
+  `tools/aircraftfu/convert/acjson.py`, and keep the rest of the file, comments and all. `model.cfg` says where
   the eye is.
 - Each OBJ face group names a material: `usemtl aircraft/<aircraft>/<name>`. That is
   `<name>.mat` beside it, whose `diffusemap` is `<name>.jpg` (or `.png`).
@@ -65,7 +65,7 @@ before you paint.
 - **The original textures** sit beside the models. For the Dr.I that is `fg-src/dr1/Models/dr1.rgb`
   (1024 px SGI RGBA) and `dr1trans.rgb` (the cross, 256 px), plus `Cockpit/*.rgb` and
   `cylinder.png`.
-  - Pillow cannot read every SGI file; use `ac2obj.read_sgi` from `scripts/aces/ac2obj.py`. It also
+  - Pillow cannot read every SGI file; use `ac2obj.read_sgi` from `tools/aircraftfu/convert/ac2obj.py`. It also
     turns the rows the right way up.
   - The Upscayl upscales are in `up/` (the Dr.I's, as `up/dr1_dr1.png` at 4096 px) or in
     `<aircraft>/up/`.
@@ -76,7 +76,7 @@ before you paint.
 - **The object tree.** To see an AC3D model's objects with the paths the recipes use, run from the
   model's directory. With `--list` it writes nothing; the output directory is a placeholder:
 
-  `python3 $Q/scripts/aces/ac2obj.py dr1.ac unused fokker-dr1 --list`
+  `python3 $Q/tools/aircraftfu/convert/ac2obj.py dr1.ac unused fokker-dr1 --list`
 
 ### The label overlay
 
@@ -242,8 +242,8 @@ wrong paint (wood), split them. Where the paint is right but the class is not (a
 
 To change UVs otherwise, edit them in the source model:
 - **FlightGear.** Edit the UVs (or the texture) of the AC3D object in a copy of the source, and
-  rerun the conversion command in the model notes (`scripts/aces/ac2obj.py`), then
-  `scripts/aces/acparts.py` for the control surfaces, then `scripts/aces/acwheels.py` for the
+  rerun the conversion command in the model notes (`tools/aircraftfu/convert/ac2obj.py`), then
+  `tools/aircraftfu/convert/acparts.py` for the control surfaces, then `tools/aircraftfu/convert/acwheels.py` for the
   wheels and `scripts/aces/acround.py` to round them.
   - When rerunning a converter, copy only the `.obj` files over the aircraft's directory. Its
     textures are the upscaled ones, which the converter would overwrite.
@@ -251,7 +251,7 @@ To change UVs otherwise, edit them in the source model:
     normalized material names, five instruments pre-turned. Its notes describe them. I do not know
     where those copies are kept; `~/Coding/aces-sources/nodec/dr1.sh` points at a scratch
     directory that may be gone.
-- **X-Plane.** `scripts/aces/xp2obj.py` converts; the SPAD XIII's notes give its command.
+- **X-Plane.** `tools/aircraftfu/convert/xp2obj.py` converts; the SPAD XIII's notes give its command.
 - **Afterwards**, point the recipe's `SOURCE` at the edited copy, so that the `labels` UV check
   passes, and rerun `acsurfaces.py build` (section 3).
 

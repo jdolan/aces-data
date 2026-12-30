@@ -35,7 +35,7 @@ The airframe's origin is the centre of the whole aircraft's bounding box, propel
 propeller.obj's origin is the propeller hub, and the hub's position in the airframe's coordinates is
 printed. A texture's .mat takes alpha_test only if the faces that use it cover clear texels.
 
-Usage: python3 scripts/aces/ac2obj.py <model.ac> <out dir> <name> [options]
+Usage: python3 tools/aircraftfu/convert/ac2obj.py <model.ac> <out dir> <name> [options]
   --list               print the object tree, with each object's path and triangles, and exit
   --add FILE.ac@X,Y,Z  also read FILE.ac, placed by a sub-model's <offsets>: x-m aft, y-m right and
                        z-m up, in metres. Repeatable; a file added again has paths named file#2, file#3
@@ -59,7 +59,7 @@ Usage: python3 scripts/aces/ac2obj.py <model.ac> <out dir> <name> [options]
   --scale S            multiply all positions (default 1)
 
 For example, the Fokker Dr.I's airframe and propeller, run in FGAddon's Aircraft/fkdr1/Models:
-       python3 scripts/aces/ac2obj.py dr1.ac target/aces/models/aircraft/fokker-dr1 fokker-dr1 \
+       python3 tools/aircraftfu/convert/ac2obj.py dr1.ac target/aces/models/aircraft/fokker-dr1 fokker-dr1 \
            --add propulsion.ac@0,0,0 --propeller '^propulsion/propeller$' --hub=-0.88,0,-0.40 \
            --drop '^propulsion/(engine|propeller_disk|engine_disk)$' --decimate '^dr1/wings$=0.3'
 The command for each aircraft converted is in its target/aces/docs/models-<name>.txt.
@@ -725,13 +725,13 @@ def main():
 
     source = ', '.join(os.path.basename(f) for f, *_ in files)
     write(os.path.join(args.out, args.name + '.obj'), outputs[False],
-          '%s from %s by scripts/aces/ac2obj.py' % (args.name, source))
+          '%s from %s by tools/aircraftfu/convert/ac2obj.py' % (args.name, source))
     for stem in sorted(k for k in outputs if isinstance(k, str)):
         write(os.path.join(args.out, stem + '.obj'), outputs[stem],
-              '%s of %s from %s by scripts/aces/ac2obj.py' % (stem, args.name, source))
+              '%s of %s from %s by tools/aircraftfu/convert/ac2obj.py' % (stem, args.name, source))
     if outputs.get(True):
         write(os.path.join(args.out, 'propeller.obj'), outputs[True],
-              'propeller of %s from %s by scripts/aces/ac2obj.py, its hub at the origin' % (args.name, source))
+              'propeller of %s from %s by tools/aircraftfu/convert/ac2obj.py, its hub at the origin' % (args.name, source))
 
     # The textures as PNG, each with a .mat: glass blended, any other alpha tested only where the faces
     # cover clear texels.

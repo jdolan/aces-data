@@ -33,7 +33,7 @@ trap '"$PYTHON" -I -B "$Q/scripts/aces/acsaved.py" sopwith-snipe' EXIT    # the 
 "$PYTHON" -I "$HERE/$NAME/cowl.py"
 # the maker's silver dope to PC10 and clear-doped linen, on the clean sheets the weathering reads
 "$PYTHON" -I "$HERE/$NAME/livery.py"
-"$PYTHON" -I "$Q/scripts/aces/acwheels.py" "$WORK/acwheels" $NAME
+"$PYTHON" -I "$Q/tools/aircraftfu/convert/acwheels.py" "$WORK/acwheels" $NAME
 "$PYTHON" -I "$Q/scripts/aces/acround.py" $NAME
 "$PYTHON" -I "$Q/scripts/aces/acbreak.py" "$WORK/acbreak" $NAME
 "$PYTHON" -I "$Q/scripts/aces/acsurfaces.py" build "$SURFACES"
@@ -58,6 +58,6 @@ trap '"$PYTHON" -I -B "$Q/scripts/aces/acsaved.py" sopwith-snipe' EXIT    # the 
 # the source leaves in steps (NOTES.md, 29 December)
 "$PYTHON" -I "$HERE/$NAME/mend.py"
 # the ambient occlusion of what ships, last: whatever writes an OBJ again drops it
-"$PYTHON" -I "$Q/scripts/aces/acocclusion.py" $NAME
+"$PYTHON" -I "$Q/tools/aircraftfu/convert/acocclusion.py" $NAME
 # and what nobody can see goes, of every part (NOTES.md): 220,685 triangles to 143,897, about 30 minutes of the GPU
-"$PYTHON" -I "$Q/scripts/aces/acthin.py" $NAME --join
+"$PYTHON" -I "$Q/tools/aircraftfu/convert/acthin.py" $NAME --join

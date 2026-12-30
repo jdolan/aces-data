@@ -56,7 +56,7 @@ sources.md; Berthold's is commons-berthold-pfalz-d3-jasta18.png.
   then `achinge.py`, then `acocclusion.py`. Checked in renders with the ailerons held over each way, from above and
   below, and by `check_aces`; not in the game. The hit boxes are as they were.
 - **28 December: the aircraft is thinned whole, and is under the ceiling.** It had 353,265 triangles all-in, 319,683
-  of them in `pfalz-d3.obj` and 219,023 of those on `jacket`, the engine and the guns. `../../acthin.py pfalz-d3`
+  of them in `pfalz-d3.obj` and 219,023 of those on `jacket`, the engine and the guns. `tools/aircraftfu/convert/acthin.py pfalz-d3`
   takes out what nobody can see and the corners that a flat area does not need, of every part: the aircraft has
   211,414, the airframe 186,689, the wings 6,818 and 7,593 (of 9,854 and 11,675), the tail 2,629 (of 3,049). No lip
   is laid at a hinge, and no part is dropped. It keeps its greys: `acocclusion.py` leaves a thinned model as it was
@@ -75,7 +75,7 @@ sources.md; Berthold's is commons-berthold-pfalz-d3-jasta18.png.
 
 - **29 December: the elevator is thinned anew.** The thinning of the 28th lit a triangle of its underside, long and thin,
   up to 7 degrees off: 1,995 cm2 of it over 2 degrees. It is again the elevator of 15ebff9b, less the 8 triangles that it
-  hides itself, by `../../acthin.py pfalz-d3 elevator.obj`: 220 of 228, and the aircraft has 211,416. Every other part
+  hides itself, by `tools/aircraftfu/convert/acthin.py pfalz-d3 elevator.obj`: 220 of 228, and the aircraft has 211,416. Every other part
   is as it was, and rebuild.sh thins it with `--join`, as it shipped. Not seen in the game.
 - **30 December: what the thinning should not have lost is back.** `acthin.py` now also looks from 0.5 to 4 m off, as a
   wing or a hull can hide from afar what shows from close by. 8,048 triangles that it sees are back, each whole, by

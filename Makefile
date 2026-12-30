@@ -66,11 +66,11 @@ GAME_DIRS = $(patsubst $(TARGET)/%/,%,$(wildcard $(TARGET)/*/))
 axes:
 	python3 scripts/aces/acaxes.py
 
-# Each flexible gun's arcs and masks are what scripts/aces/acarcs.py finds for its aircraft's model: fails where a
+# Each flexible gun's arcs and masks are what tools/aircraftfu/convert/acarcs.py finds for its aircraft's model: fails where a
 # reconversion has moved a tail, a wing or a mount.
 .PHONY: arcs
 arcs:
-	python3 scripts/aces/acarcs.py --check
+	python3 tools/aircraftfu/convert/acarcs.py --check
 
 # Each map's own manifest, maps/<name>.mf in its pk3, lists only files that aces ships: a client asks its server at
 # each load for every file it lists that the client lacks, and a texture renamed or removed after the map was zipped is

@@ -17,19 +17,19 @@ PY="$PYTHON -I"
 
 # panel.xml turns the rev counter by -90 degrees of heading, which --add cannot do: a turned copy.
 mkdir -p "$P/rpm"
-$PY "$HERE/acturn.py" "$M/Interior/Panel/Instruments/rpm/rpm.ac" "$P/rpm/rpm.ac" --heading -90 > /dev/null
+$PY "$HERE/../../../tools/aircraftfu/convert/acturn.py" "$M/Interior/Panel/Instruments/rpm/rpm.ac" "$P/rpm/rpm.ac" --heading -90 > /dev/null
 # engine.xml rolls its nine cylinder blocks, Engine/blocpiston.ac, 40 degrees apart about x.
 BLOCS=()
 for k in 1 2 3 4 5 6 7 8 9; do
     mkdir -p "$P/bloc$k"
-    $PY "$HERE/acturn.py" "$M/Engine/blocpiston.ac" "$P/bloc$k/blocpiston.ac" --roll $(( (k - 1) * 40 )) > /dev/null
+    $PY "$HERE/../../../tools/aircraftfu/convert/acturn.py" "$M/Engine/blocpiston.ac" "$P/bloc$k/blocpiston.ac" --roll $(( (k - 1) * 40 )) > /dev/null
     BLOCS+=(--add "$P/bloc$k/blocpiston.ac@-1.000,0,0.232")
 done
 
 # Sub-models as dh2.xml, interior.xml, all-panels.xml, panel.xml, all-seats.xml and all-engines.xml
 # place them: the panel at -3.4 0 0.308, its instruments at their offsets added to it; the engine at
 # -1.000 0 0.232, its high-detail crankcase (moteur) and blocks, with its low-detail twin (lowpoly) out.
-$PY "$Q/scripts/aces/ac2obj.py" "$M/dh2.ac" "$OUT" dh2 \
+$PY "$Q/tools/aircraftfu/convert/ac2obj.py" "$M/dh2.ac" "$OUT" dh2 \
     --add "$M/Engine/gnome.ac@-1.000,0,0.232" "${BLOCS[@]}" \
     --add "$M/Interior/interior.ac@0,0,0" \
     --add "$M/Interior/Panel/panel.ac@-3.4,0,0.308" \

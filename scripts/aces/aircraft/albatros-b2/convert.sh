@@ -16,9 +16,9 @@ OUT=${1:-$OUT_DEFAULT}
 PROP=${2:-'^albatrosbII/(helice|bol)$'}
 P="$OUT.prep"
 mkdir -p "$P/compass"
-"$PYTHON" -I "$HERE/acturn.py" "$I/compass/compass.ac" "$P/compass/compass.ac" --pitch 30 > /dev/null
+"$PYTHON" -I "$HERE/../../../tools/aircraftfu/convert/acturn.py" "$I/compass/compass.ac" "$P/compass/compass.ac" --pitch 30 > /dev/null
 cd "$S"
-"$PYTHON" -I "$Q/scripts/aces/ac2obj.py" "$M/albatrosbII.ac" "$OUT" albatros \
+"$PYTHON" -I "$Q/tools/aircraftfu/convert/ac2obj.py" "$M/albatrosbII.ac" "$OUT" albatros \
     --add "$M/Interior/interior.ac@0,0,0" \
     --add "$M/Interior/Panel/panel.ac@-2.30201,0,0.37970" \
     --add "$I/alt/alt.ac@-2.29301,-0.200,0.39970" --add "$I/asi/asi.ac@-2.27851,0.100,0.40070" \

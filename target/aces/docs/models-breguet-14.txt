@@ -20,10 +20,10 @@ Interior/Panel/panel.xml scales the instruments, which ac2obj.py does not: alt b
 0.848, controleur 0.6, oilpress 0.85, oiltemp 0.86, press 0.85, tach 0.5 and temp 0.85, fuel not
 at all. Each was first copied with its vertices and its objects' locations multiplied by its
 factor, to $I/<name>/<name>.ac with its texture beside it. Then all were converted with
-scripts/aces/ac2obj.py (Python 3.12, with pillow and pymeshlab), run in Aircraft/Breguet-14/Models
+tools/aircraftfu/convert/ac2obj.py (Python 3.12, with pillow and pymeshlab), run in Aircraft/Breguet-14/Models
 with Q the aces-data checkout:
 
-    python3 $Q/scripts/aces/ac2obj.py breguet14.ac \
+    python3 $Q/tools/aircraftfu/convert/ac2obj.py breguet14.ac \
         $Q/target/aces/models/aircraft/breguet-14 breguet-14 \
         --add Interior/interior.ac@0,0,0 --add Interior/Panel/panel.ac@-1.8417,0,0.67996 \
         --add $I/alt/alt.ac@-1.8417,-0.122,0.68196 \
@@ -97,7 +97,7 @@ paint is grimy; the instruments' dials take one value each, and have no normal m
 
 These derivatives stay under the GPL, version 2, as their sources are.
 
-The control surfaces of breguet-14 are lifted out of breguet-14.obj, by scripts/aces/acparts.py,
+The control surfaces of breguet-14 are lifted out of breguet-14.obj, by tools/aircraftfu/convert/acparts.py,
 into OBJs of their own: rudder (662 triangles); elevator (2460 triangles); aileron-left (1956
 triangles); aileron-right (1950 triangles). The parts of its aircraft.json say what turns each, from
 the rotate animations of breguet14.xml that move the surface: the hinge and the travel are
@@ -108,7 +108,7 @@ unchanged, in its coordinates and materials, and the airframe is the same less t
 proves it, face for face, before it writes either. Surfaces FlightGear scales, and the cables and
 linkages that it moves by animations of their own, stay in the airframe. Run in the data's checkout,
 with Q its path:
-    python3 $Q/scripts/aces/acparts.py WORK breguet-14
+    python3 $Q/tools/aircraftfu/convert/acparts.py WORK breguet-14
 
 Materials, by scripts/aces/acmaterials.py. Run it on this directory after the conversion command,
 as its last step (the conversion rewrites the .mat files and, for the textures it makes, the textures):
@@ -133,7 +133,7 @@ made from the lossless diffuse map the converter wrote, before acmaterials.py ma
 on a directory whose diffuse maps are JPEG already, it keeps its normal maps (--regenerate remakes
 them from the JPEG).
 
-The wheels of breguet-14 are lifted out of breguet-14.obj, by scripts/aces/acwheels.py, into OBJs of
+The wheels of breguet-14 are lifted out of breguet-14.obj, by tools/aircraftfu/convert/acwheels.py, into OBJs of
 their own: wheels (2496 triangles, radius 0.40663 m). They are the tyres, which are found as the
 meshes that are flat round discs with their axle along y, down at the airframe's lowest point, and
 what lies within each tyre's own cylinder: the spokes, the covers and the hub. The axle between the
@@ -143,7 +143,7 @@ tyres, which the client game divides the distance that the aircraft rolls by to 
 part's faces are the airframe's own, unchanged, in its coordinates and materials, and the airframe
 is the same less them: the script proves it, face for face, before it writes either. Run in the
 data's checkout, with Q its path, after acparts.py:
-    python3 $Q/scripts/aces/acwheels.py WORK breguet-14
+    python3 $Q/tools/aircraftfu/convert/acwheels.py WORK breguet-14
 
 The wings and tail of breguet-14 are lifted out of breguet-14.obj, by scripts/aces/acbreak.py, into
 OBJs of their own: wing-left (10595 triangles); wing-right (10601 triangles); tail (1256 triangles).
@@ -188,7 +188,7 @@ rest of this model, and are separate files.
 
 The Lewis gun is this repository's own, built by scripts/aces/aclewis.py and painted by it: no other work is in it.
 
-The aircraft is thinned (2026-12-30), by scripts/aces/acthin.py, of the triangles that a part hides itself,
+The aircraft is thinned (2026-12-30), by tools/aircraftfu/convert/acthin.py, of the triangles that a part hides itself,
 from every direction outside it, far off and close by, and from the pilot's eye wherever the seat and the
 head put it: it had 73,867 triangles in all its parts and has 72,062. Triangles are only taken out: no part
 is dropped, no corner is moved, and each vertex keeps the occlusion that was baked for it.

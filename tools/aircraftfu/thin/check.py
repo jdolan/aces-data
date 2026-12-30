@@ -29,7 +29,7 @@ from scipy.ndimage import binary_dilation
 from scipy.spatial import cKDTree
 from PIL import Image
 
-SCRIPTS = os.environ.get('ACES_SCRIPTS', os.path.join(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..'), 'scripts', 'aces'))
+SCRIPTS = os.environ.get('ACES_SCRIPTS', os.path.join(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..'), 'tools', 'aircraftfu', 'convert'))
 sys.path.insert(0, SCRIPTS)
 import acthin, acjson
 

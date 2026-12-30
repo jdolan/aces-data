@@ -1,5 +1,5 @@
 #!/bin/bash
-# Rebuilds the Albatros B.II from its scripts, in order (the upscale, once: aircraft/upscale4096.py, remacri-4x, into
+# Rebuilds the Albatros B.II from its scripts, in order (the upscale, once: tools/aircraftfu/convert/upscale.py --size 4096, remacri-4x, into
 # $ACES_SOURCES/albatros-b2-up/texture.png). Run it from the aces-data worktree, through heavy.sh.
 set -euo pipefail
 PY=/Users/jdolan/Coding/quetoo/src/tools/.venv/bin/python3
@@ -30,6 +30,6 @@ git checkout HEAD -- $F/alt.mat $F/asi.mat $F/divers.mat $F/fuelselector.mat $F/
 $PY -I -B $A/interior.py
 $PY -I -B $A/glass.py
 # the ambient occlusion of what ships: whatever writes an OBJ again drops it
-$PY -I -B scripts/aces/acocclusion.py albatros-b2
+$PY -I -B tools/aircraftfu/convert/acocclusion.py albatros-b2
 # last, what each part hides of itself goes (NOTES.md): 66,667 triangles to 61,610
-$PY -I -B scripts/aces/acthin.py albatros-b2
+$PY -I -B tools/aircraftfu/convert/acthin.py albatros-b2

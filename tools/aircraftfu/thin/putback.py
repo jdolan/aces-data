@@ -9,7 +9,8 @@ import glob, os, sys
 import numpy as np
 from collections import Counter
 from scipy.spatial import cKDTree
-sys.path.insert(0, os.environ.get('ACES_SCRIPTS', os.path.join(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..'), 'scripts', 'aces')))
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'scripts', 'aces'))   # acweapon
+sys.path.insert(0, os.environ.get('ACES_SCRIPTS', os.path.join(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..'), 'tools', 'aircraftfu', 'convert')))
 import acthin
 
 NEAR = 0.003                    # metres: what --join may have moved a corner by, and half as much again

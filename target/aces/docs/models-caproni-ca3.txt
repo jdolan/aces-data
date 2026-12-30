@@ -32,13 +32,13 @@ default heading of 180 degrees, so the tail gun points aft; and rpm-tilted.ac, r
 degrees, as panel.xml pitches it onto the sloping panel. The gun's pivot moves with the turn, to
 -0.02883 0 1.91083 in FlightGear's frame.
 
-All were converted with scripts/aces/ac2obj.py (Python 3.12, with pillow and pymeshlab), run in
+All were converted with tools/aircraftfu/convert/ac2obj.py (Python 3.12, with pillow and pymeshlab), run in
 Aircraft/Caproni-Ca3/Models with Q the aces-data checkout and the four copies beside ca3.ac, three
 times, once for each propeller: each run keeps its own propeller and leaves out the other two, which
 lie within the aircraft's bounds, so that caproni-ca3.obj and its centre come out the same from all three.
 The pusher's run, whose caproni-ca3.obj is kept:
 
-    python3 $Q/scripts/aces/ac2obj.py ca3.ac $Q/target/aces/models/aircraft/caproni-ca3 caproni-ca3 \
+    python3 $Q/tools/aircraftfu/convert/ac2obj.py ca3.ac $Q/target/aces/models/aircraft/caproni-ca3 caproni-ca3 \
         --add Interior/interior.ac@0,0,0 --add tailrail-aft.ac@0,0,0 \
         --add Interior/Panel/panel.ac@-4.21047,0,-0.29975 \
         --add rpm-tilted.ac@-4.42796,0,0.39511 \
@@ -107,7 +107,7 @@ value, and have no normal map.
 
 These derivatives stay under the GPL, version 2, as their sources are.
 
-The control surfaces of caproni-ca3 are lifted out of caproni-ca3.obj, by scripts/aces/acparts.py,
+The control surfaces of caproni-ca3 are lifted out of caproni-ca3.obj, by tools/aircraftfu/convert/acparts.py,
 into OBJs of their own: elevator (1256 triangles); rudder (714 triangles); rudder-2 (554 triangles);
 rudder-3 (714 triangles); aileron-left (772 triangles); aileron-right (784 triangles); aileron-
 left-2 (784 triangles); aileron-right-2 (784 triangles). The parts of its aircraft.json say what
@@ -119,7 +119,7 @@ unchanged, in its coordinates and materials, and the airframe is the same less t
 proves it, face for face, before it writes either. Surfaces FlightGear scales, and the cables and
 linkages that it moves by animations of their own, stay in the airframe. Run in the data's checkout,
 with Q its path:
-    python3 $Q/scripts/aces/acparts.py WORK caproni-ca3
+    python3 $Q/tools/aircraftfu/convert/acparts.py WORK caproni-ca3
 
 Materials, by scripts/aces/acmaterials.py. Run it on this directory after the conversion command,
 as its last step (the conversion rewrites the .mat files and, for the textures it makes, the textures):
@@ -143,7 +143,7 @@ png, jpg, tga). A normal map is made from the lossless diffuse map the converter
 acmaterials.py makes that a JPEG; run on a directory whose diffuse maps are JPEG already, it keeps
 its normal maps (--regenerate remakes them from the JPEG).
 
-The wheels of caproni-ca3 are lifted out of caproni-ca3.obj, by scripts/aces/acwheels.py, into OBJs
+The wheels of caproni-ca3 are lifted out of caproni-ca3.obj, by tools/aircraftfu/convert/acwheels.py, into OBJs
 of their own: wheels (5120 triangles, radius 0.37385 m); wheels-2 (1472 triangles, radius 0.3668 m).
 They are the tyres, which are found as the meshes that are flat round discs with their axle along y,
 down at the airframe's lowest point, and what lies within each tyre's own cylinder: the spokes, the
@@ -153,7 +153,7 @@ airframe's coordinates) and the radius of its tyres, which the client game divid
 the aircraft rolls by to turn them. Each part's faces are the airframe's own, unchanged, in its
 coordinates and materials, and the airframe is the same less them: the script proves it, face for
 face, before it writes either. Run in the data's checkout, with Q its path, after acparts.py:
-    python3 $Q/scripts/aces/acwheels.py WORK caproni-ca3
+    python3 $Q/tools/aircraftfu/convert/acwheels.py WORK caproni-ca3
 
 The wings and tail of caproni-ca3 are lifted out of caproni-ca3.obj, by scripts/aces/acbreak.py,
 into OBJs of their own: wing-left (40329 triangles); wing-right (40252 triangles); tail (4734
@@ -179,7 +179,7 @@ class shines with a highlight of its own. Three Isotta Fraschini: two tractors o
 behind the nacelle. The engines' and the guns' textures are each shared by all of them, and laid in the
 texture.
 
-The aircraft is thinned (2026-12-29), by scripts/aces/acthin.py, of the triangles that a part hides itself,
+The aircraft is thinned (2026-12-29), by tools/aircraftfu/convert/acthin.py, of the triangles that a part hides itself,
 from every direction outside it, far off and close by, and from the pilot's eye wherever the seat and the
 head put it: it had 159,144 triangles in all its parts and has 150,120. Triangles are only taken out: no
 part is dropped, no corner is moved, and each vertex keeps the occlusion that was baked for it. The

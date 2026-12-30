@@ -54,7 +54,7 @@ from PIL import Image
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 
-spec = importlib.util.spec_from_file_location('acjson', HERE + '/acjson.py')
+spec = importlib.util.spec_from_file_location('acjson', os.path.join(HERE, '..', '..', 'tools', 'aircraftfu', 'convert', 'acjson.py'))
 acjson = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(acjson)
 NAME = 'fokker-d7'

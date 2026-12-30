@@ -20,7 +20,7 @@ for n in "$@"; do
   for f in $D/*.obj; do [ -e $B/$(basename $f) ] || echo "$n: $(basename $f) is not in $REV"; done
   cp $B/*.obj $D/
   t=$(date +%s)
-  ( cd $W/scripts/aces && $PY acthin.py $n ) > $O/$n.thin.log 2>&1 || echo "$n: THIN FAILED"
+  ( cd $W && $PY tools/aircraftfu/convert/acthin.py $n ) > $O/$n.thin.log 2>&1 || echo "$n: THIN FAILED"
   echo "$(date +%H:%M) $n: $(count $B/*.obj) unthinned, $now as committed, $(count $D/*.obj) now, $(( $(date +%s) - t )) s; beside it: $(grep -oE 'from [0-9]+ places beside it, which found [0-9, ]+' $O/$n.thin.log | sed -E 's/from ([0-9]+) places beside it, which found/\1 places:/' | tr '\n' ';')"
   # KEEP=DIR: what was made goes there, and the committed models come back: the older thirteen, for putback.py
   if [ -n "${KEEP:-}" ]; then mkdir -p $KEEP/$n && cp $D/*.obj $KEEP/$n/ && git -C $W checkout HEAD -- target/aces/models/aircraft/$n; fi

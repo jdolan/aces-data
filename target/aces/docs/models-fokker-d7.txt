@@ -122,7 +122,7 @@ some). Glass (surface "blend_100") and every other key are as ac2obj.py and the 
 them. acmaterials.json, beside the .mat files, records what the script wrote, so that running it
 again does not multiply the hardness again.
 
-The wheels of fokker-d7 are lifted out of fokker-d7.obj, by scripts/aces/acwheels.py, into OBJs of
+The wheels of fokker-d7 are lifted out of fokker-d7.obj, by tools/aircraftfu/convert/acwheels.py, into OBJs of
 their own: wheels (1792 triangles, radius 0.36743 m). They are the tyres, which are found as the
 meshes that are flat round discs with their axle along y, down at the airframe's lowest point, and
 what lies within each tyre's own cylinder: the spokes, the covers and the hub. The axle between the
@@ -132,7 +132,7 @@ tyres, which the client game divides the distance that the aircraft rolls by to 
 part's faces are the airframe's own, unchanged, in its coordinates and materials, and the airframe
 is the same less them: the script proves it, face for face, before it writes either. Run in the
 data's checkout, with Q its path, after acparts.py:
-    python3 $Q/scripts/aces/acwheels.py WORK fokker-d7
+    python3 $Q/tools/aircraftfu/convert/acwheels.py WORK fokker-d7
 
 The wings and tail of fokker-d7 are lifted out of fokker-d7.obj, by scripts/aces/acbreak.py, into
 OBJs of their own: wing-left (6255 triangles); wing-right (6319 triangles); tail (2298 triangles).
@@ -160,7 +160,7 @@ exhaust stack is on the right. Its maps are hand-made, and it has no surfaces re
 classed by place and colour. Its default is painted from the clean skins by the liveries recipe's
 DEFAULT, as aclivery.py painted it, and every livery likewise; the D.VIIF wears its model.
 
-The aircraft is thinned (2026-12-29), by scripts/aces/acthin.py, of the triangles that a part hides itself,
+The aircraft is thinned (2026-12-29), by tools/aircraftfu/convert/acthin.py, of the triangles that a part hides itself,
 from every direction outside it, far off and close by, and from the pilot's eye wherever the seat and the
 head put it: it had 141,909 triangles in all its parts and has 136,014. Triangles are only taken out: no
 part is dropped, no corner is moved, and each vertex keeps the occlusion that was baked for it. The D.VIIF

@@ -40,7 +40,7 @@ text = open(src, encoding='latin-1').read()
 open(dst, 'w', encoding='latin-1').write(re.sub(r'texture "([^"]*)"', absolute, text))
 PY
 cd "$S"
-"$PYTHON" -I "$Q/scripts/aces/ac2obj.py" "$P/albatros_d.i.ac" "$OUT" albatros-d1 \
+"$PYTHON" -I "$Q/tools/aircraftfu/convert/ac2obj.py" "$P/albatros_d.i.ac" "$OUT" albatros-d1 \
     --propeller '^albatros_d.i/(propeller|spinner)$' \
     --drop '^albatros_d.i/propdisc$' --hub="$HUB"
 
@@ -54,8 +54,8 @@ SURFACES=$Q/scripts/aces/surfaces/$NAME.py
 DETAIL=$Q/scripts/aces/detail/$NAME.py
 mkdir -p "$WORK"
 bash "$HERE/$NAME/hub.sh" "$P/albatros_d.i.ac" "$OUT" "$WORK" "$HUB"
-"$PYTHON" -I "$Q/scripts/aces/acparts.py" "$WORK/acparts" $NAME
-"$PYTHON" -I "$Q/scripts/aces/acwheels.py" "$WORK/acwheels" $NAME
+"$PYTHON" -I "$Q/tools/aircraftfu/convert/acparts.py" "$WORK/acparts" $NAME
+"$PYTHON" -I "$Q/tools/aircraftfu/convert/acwheels.py" "$WORK/acwheels" $NAME
 "$PYTHON" -I "$Q/scripts/aces/acround.py" $NAME
 "$PYTHON" -I "$Q/scripts/aces/acbreak.py" "$WORK/acbreak" $NAME
 # The upscales in place of the conversion's textures: the skins' as their clean skins, from which
@@ -80,4 +80,4 @@ SEED
 # the ailerons' leading edges, round about their hinges: the model's end square
 "$PYTHON" -I "$Q/scripts/aces/achinge.py" albatros-d1 aileron-left aileron-right
 # the ambient occlusion of what ships, last: whatever writes an OBJ again drops it
-"$PYTHON" -I "$Q/scripts/aces/acocclusion.py" albatros-d1
+"$PYTHON" -I "$Q/tools/aircraftfu/convert/acocclusion.py" albatros-d1

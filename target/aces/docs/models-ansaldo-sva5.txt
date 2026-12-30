@@ -15,11 +15,11 @@ in metres) the hub is at 3.955 0.000 0.136, and the propeller spins about x, clo
 cockpit. The whole aircraft measures 8.08 m long, 9.09 m in span and 3.38 m high, level, with a
 blade upright (7.91 m long and 3.00 m high without the propeller).
 
-Both were converted with scripts/aces/ac2obj.py (Python 3.12, with pillow and pymeshlab), run in
+Both were converted with tools/aircraftfu/convert/ac2obj.py (Python 3.12, with pillow and pymeshlab), run in
 Aircraft/Ansaldo-SVA5/Models with Q the aces-data checkout:
 
     I=Interior/Panel/Instruments
-    python3 $Q/scripts/aces/ac2obj.py sva5.ac $Q/target/aces/models/aircraft/ansaldo-sva5 ansaldo-sva5 \
+    python3 $Q/tools/aircraftfu/convert/ac2obj.py sva5.ac $Q/target/aces/models/aircraft/ansaldo-sva5 ansaldo-sva5 \
         --add Interior/interior.ac@0,0,0 --add Interior/Panel/panel.ac@-1.2589,0,0.80517 \
         --add $I/alt/alt.ac@-1.2589,0,0.87517 --add $I/oilpress/oilpress.ac@-1.2609,0.065,0.78017 \
         --add $I/rpm/tach.ac@-1.2609,-0.065,0.78017 \
@@ -85,7 +85,7 @@ aileron-right.obj and 74 in each of elevator.obj and rudder.obj. Rerunning the s
 
 These derivatives stay under the GPL, version 2 or later, as their sources are.
 
-The control surfaces of ansaldo-sva5 are lifted out of ansaldo-sva5.obj, by scripts/aces/acparts.py,
+The control surfaces of ansaldo-sva5 are lifted out of ansaldo-sva5.obj, by tools/aircraftfu/convert/acparts.py,
 into OBJs of their own: rudder (1572 triangles); elevator (3276 triangles); aileron-left (577
 triangles); aileron-right (571 triangles). The parts of its aircraft.json say what turns each, from
 the rotate animations of sva5.xml that move the surface: the hinge and the travel are FlightGear's,
@@ -95,7 +95,7 @@ aft, a stick right and a right rudder. Each part's faces are the airframe's own,
 coordinates and materials, and the airframe is the same less them: the script proves it, face for
 face, before it writes either. Surfaces FlightGear scales, and the cables and linkages that it moves
 by animations of their own, stay in the airframe. Run in the data's checkout, with Q its path:
-    python3 $Q/scripts/aces/acparts.py WORK ansaldo-sva5
+    python3 $Q/tools/aircraftfu/convert/acparts.py WORK ansaldo-sva5
 
 Materials, by scripts/aces/acmaterials.py. Run it on this directory after the conversion command,
 as its last step (the conversion rewrites the .mat files and, for the textures it makes, the textures):
@@ -119,7 +119,7 @@ either (Material_Resolve probes png, jpg, tga). A normal map is made from the lo
 the converter wrote, before acmaterials.py makes that a JPEG; run on a directory whose diffuse maps
 are JPEG already, it keeps its normal maps (--regenerate remakes them from the JPEG).
 
-The wheels of ansaldo-sva5 are lifted out of ansaldo-sva5.obj, by scripts/aces/acwheels.py, into
+The wheels of ansaldo-sva5 are lifted out of ansaldo-sva5.obj, by tools/aircraftfu/convert/acwheels.py, into
 OBJs of their own: wheels (3136 triangles, radius 0.33253 m). They are the tyres, which are found as
 the meshes that are flat round discs with their axle along y, down at the airframe's lowest point,
 and what lies within each tyre's own cylinder: the spokes, the covers and the hub. The axle between
@@ -129,7 +129,7 @@ radius of its tyres, which the client game divides the distance that the aircraf
 them. Each part's faces are the airframe's own, unchanged, in its coordinates and materials, and the
 airframe is the same less them: the script proves it, face for face, before it writes either. Run in
 the data's checkout, with Q its path, after acparts.py:
-    python3 $Q/scripts/aces/acwheels.py WORK ansaldo-sva5
+    python3 $Q/tools/aircraftfu/convert/acwheels.py WORK ansaldo-sva5
 
 The wings and tail of ansaldo-sva5 are lifted out of ansaldo-sva5.obj, by scripts/aces/acbreak.py,
 into OBJs of their own: wing-left (4830 triangles); wing-right (4825 triangles); tail (2354
@@ -170,7 +170,7 @@ model gives those corners a second, stray texture coordinate, which fourteen tri
 their paint was sheared or drawn out. Each takes the coordinate that the rest of its surface agrees
 with, and the normal map, texture_norm.jpg, is made smooth in the eight patches where they now lie.
 
-The aircraft is thinned (2026-12-30), by scripts/aces/acthin.py, of the triangles that a part hides itself,
+The aircraft is thinned (2026-12-30), by tools/aircraftfu/convert/acthin.py, of the triangles that a part hides itself,
 from every direction outside it, far off and close by, and from the pilot's eye wherever the seat and the
 head put it: it had 41,004 triangles in all its parts and has 39,225. Triangles are only taken out: no part
 is dropped, no corner is moved, and each vertex keeps the occlusion that was baked for it.

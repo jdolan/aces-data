@@ -29,6 +29,7 @@ import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 from searchlight_model import Mesh, turned, cylinder, ring, prism, box, noise, save, normal_map, unit, X, Y, Z
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'tools', 'aircraftfu', 'convert'))
 import acocclusion
 
 OUT = os.path.join(HERE, '..', '..', 'target', 'aces', 'models', 'mapobjects', 'artillery')

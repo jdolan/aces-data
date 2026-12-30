@@ -16,6 +16,6 @@ $PY "$A/aircraft/airco-dh2/finishes.py"
 $PY "$A/aircraft/airco-dh2/board.py"
 # this repository's own Lewis in place of the model's, and the occlusion of what ships, last
 $PY "$A/aclewis.py" airco-dh2
-$PY "$A/acocclusion.py" airco-dh2
+$PY "$A/../../tools/aircraftfu/convert/acocclusion.py" airco-dh2
 # last, what each part hides of itself goes (NOTES.md): 111,731 triangles to 110,384
-$PY "$A/acthin.py" airco-dh2
+$PY "$A/../../tools/aircraftfu/convert/acthin.py" airco-dh2

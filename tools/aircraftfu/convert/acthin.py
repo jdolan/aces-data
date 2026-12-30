@@ -90,7 +90,8 @@ import math, os, sys
 import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, HERE)
+SCRIPTS = os.path.join(HERE, '..', '..', '..', 'scripts', 'aces')                      # rewood, acweld, acmend, acweapon: the finishing scripts that stayed
+sys.path[:0] = [HERE, SCRIPTS]
 from rewood import MODELS
 from acweld import WELDS
 

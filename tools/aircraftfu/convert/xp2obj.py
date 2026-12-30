@@ -59,7 +59,7 @@ dataref of -1 and 1 (Obj8Placed). --unit-slopes takes each such turn, if within 
 times a degree per degree, as one. A surface's pieces are on one hinge if their hinge lines are
 within 0.15 m; --lift FILE=TAG names the surfaces of that object with TAG after the kind.
 
-Usage: python3 scripts/aces/xp2obj.py SRC OUT NAME [options]
+Usage: python3 tools/aircraftfu/convert/xp2obj.py SRC OUT NAME [options]
   SRC                  the aircraft's directory; --object's paths are relative to it
   --flatten            read the meshes as above, from SketchUp2XPlane's component frames
   --acf FILE           with --flatten, place each object where this .acf's _obja entries put it
@@ -837,7 +837,7 @@ def seat_pilot(pilot, figure_path, figure_origin, centre, at):
     figure_origin in its own frame."""
     ours = []
     if os.path.isdir(figure_path):
-        spec = importlib.util.spec_from_file_location('pilot_md3', os.path.join(HERE, 'pilot_md3.py'))
+        spec = importlib.util.spec_from_file_location('pilot_md3', os.path.join(HERE, '..', '..', '..', 'scripts', 'aces', 'pilot_md3.py'))
         pilot_md3 = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(pilot_md3)
         ours = pilot_md3.figure(figure_path)[0]
@@ -1114,12 +1114,12 @@ def main():
     written = collections.Counter()
     airframe = [t for t in every if t.part is None]
     k = write_obj('%s/%s.obj' % (args.out, args.name), by_material(airframe),
-                  '%s from %s by scripts/aces/xp2obj.py, less its control surfaces' % (args.name, source), centre, name_of)
+                  '%s from %s by tools/aircraftfu/convert/xp2obj.py, less its control surfaces' % (args.name, source), centre, name_of)
     written.update(k)
     report = [('%s.obj' % args.name, sum(by_material(airframe)[m].__len__() for m in by_material(airframe)))]
     for p in parts:
         n = write_obj('%s/%s.obj' % (args.out, p['name']), by_material(p['tris']),
-                      '%s of %s, lifted out of its airframe by scripts/aces/xp2obj.py' % (p['name'], args.name), centre, name_of)
+                      '%s of %s, lifted out of its airframe by tools/aircraftfu/convert/xp2obj.py' % (p['name'], args.name), centre, name_of)
         written.update(n)
         report.append(('%s.obj' % p['name'], len(n)))
     acjson.write_flat(acjson.aircraft_json(args.out), part_list(parts, centre))
@@ -1139,13 +1139,13 @@ def main():
             if not ts:
                 continue
             g = by_material(ts)
-            write_obj('%s/%s' % (args.out, fname), g, 'propeller %s of %s from %s by scripts/aces/xp2obj.py, its hub at the origin' % (
+            write_obj('%s/%s' % (args.out, fname), g, 'propeller %s of %s from %s by tools/aircraftfu/convert/xp2obj.py, its hub at the origin' % (
                 what, args.name, os.path.basename(args.propeller)), origin, name_of)
             report.append((fname, sum(len(v) for v in g.values())))
         print('propeller hub in %s.obj (game x y z): %.3f %.3f %.3f' % (args.name, *(origin[k] - centre[k] for k in range(3))))
 
     if args.pilot:
-        figure = args.figure or os.path.join(os.path.dirname(os.path.dirname(HERE)), 'target', 'aces', 'players', 'pilot')
+        figure = args.figure or os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(HERE))), 'target', 'aces', 'players', 'pilot')
         seat_pilot(load_obj8(os.path.join(args.src, args.pilot)), figure, [float(x) for x in (args.figure_origin or '0,0,0').split(',')],
                    centre, np.array([float(x) for x in args.pilot_at.split(',')]))
 

@@ -51,7 +51,7 @@ Photographs: `~/Coding/aces-sources/photos/albatros-d1/`.
   renders with the ailerons held over each way, from above and below, and by `check_aces`; not in the game. The hit
   boxes are as they were.
 
-**30 December: thinned.** `../../acthin.py albatros-d1`, as rebuild.sh ends now: 20,392 triangles to 16,720 in all its
+**30 December: thinned.** `tools/aircraftfu/convert/acthin.py albatros-d1`, as rebuild.sh ends now: 20,392 triangles to 16,720 in all its
 parts, the airframe's 11,846 to 9,788. Triangles are only taken out, those that each part hides itself; no corner is
 moved. Looked at in 534 pictures before and after: 17 pixels of 369 million differ, none in patches and none of sky
 through the skin; from 49 places of the seat and the sights, no sky in 4050 pictures. A thinned OBJ is marked, and is

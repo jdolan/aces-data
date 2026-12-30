@@ -9,7 +9,7 @@ mkdir -p "$U"
 for m in ultrasharp-4x remacri-4x; do
   for t in "objects/FUSO" "objects/STAB" "objects/elica" "objects/DENTRO" "cockpit_inn" "cockpit/-PANELS-/panel" "objects/ALI"; do
     n=$(basename "$t")
-    [ -f "$U/${n}_$m.png" ] || "$PY" -I "$HERE/upscale4096.py" "$X/$t.png" "$U/${n}_$m.png" $m
+    [ -f "$U/${n}_$m.png" ] || "$PY" -I "$HERE/../../../tools/aircraftfu/convert/upscale.py" --size 4096 "$X/$t.png" "$U/${n}_$m.png" $m
   done
 done
 echo done

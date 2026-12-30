@@ -26,7 +26,7 @@ They are drawn for the aircraft's own pilot alone (model.cfg). The cabin's verti
 all round, by staaken-r6/daylight.py, where the bake of the whole aircraft finds a closed box. The pilots sit
 17 cm lower than the source's seats, whose eyes were level with the windows' heads, and the floor 14 cm
 lower. With its cabin the aircraft was kept within 250,000 triangles by thinning its wheels' two parts, with
-scripts/aces/acthin.py, of the faces that nobody can see: 32,768 triangles to 28,620. The whole aircraft is
+tools/aircraftfu/convert/acthin.py, of the faces that nobody can see: 32,768 triangles to 28,620. The whole aircraft is
 thinned since (below).
 
 Its gunners' stations are the source's, mended by staaken-r6/stations.py. The source cuts each ring's opening
@@ -40,7 +40,7 @@ Its hull is three sheets in the source, a middle and two flanks, whose edges lay
 hull's four corners and up its nose, with the sky between them from close by. scripts/aces/acweld.py welds
 them into one, with no vertex moved 2 mm and no triangle added.
 
-The wheels of staaken-r6 are lifted out of staaken-r6.obj, by scripts/aces/acwheels.py, into OBJs of
+The wheels of staaken-r6 are lifted out of staaken-r6.obj, by tools/aircraftfu/convert/acwheels.py, into OBJs of
 their own: wheels (32768 triangles, radius 0.47486 m). They are the tyres, which are found as the
 meshes that are flat round discs with their axle along y, down at the airframe's lowest point, and
 what lies within each tyre's own cylinder: the spokes, the covers and the hub. The axle between the
@@ -50,7 +50,7 @@ tyres, which the client game divides the distance that the aircraft rolls by to 
 part's faces are the airframe's own, unchanged, in its coordinates and materials, and the airframe
 is the same less them: the script proves it, face for face, before it writes either. Run in the
 data's checkout, with Q its path, after acparts.py:
-    python3 $Q/scripts/aces/acwheels.py WORK staaken-r6
+    python3 $Q/tools/aircraftfu/convert/acwheels.py WORK staaken-r6
 
 The wings and tail of staaken-r6 are lifted out of staaken-r6.obj, by scripts/aces/acbreak.py, into
 OBJs of their own: wing-left (44771 triangles); wing-right (44772 triangles); tail (16316
@@ -73,7 +73,7 @@ the fuselage, at the inner struts, the wire from the upper wing is led to the fu
 from the nacelles are carried on into the strut; the wires to the upper wing's tips are led into its
 leading edge; five undercarriage wires that came out of the far side of their fittings are cut back.
 
-The aircraft is thinned (2026-12-29), by scripts/aces/acthin.py, of the triangles that nobody can see and
+The aircraft is thinned (2026-12-29), by tools/aircraftfu/convert/acthin.py, of the triangles that nobody can see and
 of the corners that a flat area does not need: it had 252,813 triangles in all its parts and has 202,170.
 What is in front from no direction about the aircraft, nor from the pilot's eye wherever the seat and the
 head put it, nor from the bomb sight, with the control surfaces at rest or hard over, is out: 3,776

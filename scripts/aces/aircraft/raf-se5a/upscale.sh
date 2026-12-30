@@ -9,6 +9,6 @@ for f in "$S"/se5a/out/*.png; do
         interior|panel) m=upscayl-standard-4x ;;
         *) m=upscayl-standard-4x ;;
     esac
-    ${ACES_PYTHON:-python3} -I "$HERE/upscale.py" "$f" "$S/se5a/up/$n.png" "$m"
+    ${ACES_PYTHON:-python3} -I "$HERE/../../../tools/aircraftfu/convert/upscale.py" "$f" "$S/se5a/up/$n.png" "$m"
 done
 echo done

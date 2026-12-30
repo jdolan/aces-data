@@ -99,7 +99,7 @@ Mended, where the FBX has the aircraft wrong (convert.py's constants say which n
 - The decking's lower edge is lapped 6 mm over the fuselage's side, where their edges fell 2 to 3 mm short of
   each other and showed the inside.
 
-The wheels of halberstadt-d3 are lifted out of halberstadt-d3.obj, by scripts/aces/acwheels.py, into
+The wheels of halberstadt-d3 are lifted out of halberstadt-d3.obj, by tools/aircraftfu/convert/acwheels.py, into
 OBJs of their own: wheels (1318 triangles, radius 0.37308 m); wheels-2 (1318 triangles, radius
 0.37308 m). They are the tyres, which are found as the meshes that are flat round discs with their
 axle along y, down at the airframe's lowest point, and what lies within each tyre's own cylinder:
@@ -110,7 +110,7 @@ distance that the aircraft rolls by to turn them. Each part's faces are the airf
 unchanged, in its coordinates and materials, and the airframe is the same less them: the script
 proves it, face for face, before it writes either. Run in the data's checkout, with Q its path,
 after acparts.py:
-    python3 $Q/scripts/aces/acwheels.py WORK halberstadt-d3
+    python3 $Q/tools/aircraftfu/convert/acwheels.py WORK halberstadt-d3
 
 The wheels of halberstadt-d3 are rounded by scripts/aces/acround.py: wheels, 3 meshes of 24 sides to
 48 (1318 triangles to 5272); wheels-2, 3 meshes of 24 sides to 48 (1318 triangles to 5272). Each
@@ -138,7 +138,7 @@ The seams along the top corners of the fuselage, where the flank and the deck di
 the sky showed between them, are closed (2026-12-30), by scripts/aces/aircraft/halberstadt-d3/seam.py: 37
 corners moved, by up to 7.3 mm.
 
-The aircraft is thinned (2026-12-30), by scripts/aces/acthin.py, of the triangles that a part hides itself,
+The aircraft is thinned (2026-12-30), by tools/aircraftfu/convert/acthin.py, of the triangles that a part hides itself,
 from every direction outside it, far off and close by, and from the pilot's eye wherever the seat and the
 head put it: it had 94,856 triangles in all its parts and has 82,560. Triangles are only taken out: no part
 is dropped, no corner is moved by it, and each vertex keeps the occlusion that was baked for it.

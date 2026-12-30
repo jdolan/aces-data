@@ -22,10 +22,10 @@ E=-3.218,0,0.281
 # (Engine/blocpiston.ac) 0, 40 ... 320 degrees about x, and panel.xml turns the compass.
 mkdir -p "$P"
 for a in 0 40 80 120 160 200 240 280 320; do
-    "$PYTHON" -I "$HERE/acturn.py" "$M/Engine/blocpiston.ac" "$P/bloc$a.ac" --roll $a > /dev/null
+    "$PYTHON" -I "$HERE/../../../tools/aircraftfu/convert/acturn.py" "$M/Engine/blocpiston.ac" "$P/bloc$a.ac" --roll $a > /dev/null
 done
-"$PYTHON" -I "$HERE/acturn.py" "$I/compass/compass.ac" "$P/compass.ac" --pitch 30 --heading -50 > /dev/null
-"$PYTHON" -I "$Q/scripts/aces/ac2obj.py" "$M/eiii.ac" "$OUT" fokker-e3 \
+"$PYTHON" -I "$HERE/../../../tools/aircraftfu/convert/acturn.py" "$I/compass/compass.ac" "$P/compass.ac" --pitch 30 --heading -50 > /dev/null
+"$PYTHON" -I "$Q/tools/aircraftfu/convert/ac2obj.py" "$M/eiii.ac" "$OUT" fokker-e3 \
     --add "$M/Interior/interior.ac@0,0,0" \
     --add "$M/Interior/Panel/panel.ac@-2.073,0.060,0.673" \
     --add "$I/turn/turn.ac@-2.132,0.000,0.743" --add "$I/alt/alt.ac@-2.128,-0.103,0.708" \

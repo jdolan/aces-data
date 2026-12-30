@@ -4,7 +4,7 @@ and PITCH degrees up, HFOV degrees across. PERSP_SIZE=WxH is the picture's size.
 import os, re, sys
 import numpy as np
 from PIL import Image
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..', 'scripts', 'aces'))
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..', 'tools', 'aircraftfu', 'convert'))
 import acthin
 out = sys.argv[1]
 import math

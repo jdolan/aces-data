@@ -21,9 +21,9 @@ $PY scripts/aces/acsaved.py pfalz-d3    # the finishes Jay saved
 # then the ailerons' rounds and the bake (see NOTES.md, 28 December), and last the thinning of every part, which
 # takes what nobody sees: 353,265 triangles to 211,414, about 26 minutes of the GPU
 $PY scripts/aces/achinge.py pfalz-d3 aileron-left aileron-right
-$PY scripts/aces/acocclusion.py pfalz-d3
+$PY tools/aircraftfu/convert/acocclusion.py pfalz-d3
 # the elevator only of what it hides itself: --join, which every other part has, lit a long triangle of it 7 degrees off
-$PY scripts/aces/acthin.py pfalz-d3 elevator.obj
-$PY scripts/aces/acthin.py pfalz-d3 --join
+$PY tools/aircraftfu/convert/acthin.py pfalz-d3 elevator.obj
+$PY tools/aircraftfu/convert/acthin.py pfalz-d3 --join
 git add -A scripts target
 git status --short

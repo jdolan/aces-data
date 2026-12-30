@@ -2,7 +2,7 @@ Farm shed, from FlightGear's FGData:
 https://gitlab.com/flightgear/fgdata/-/blob/54618c379d7837a70140aee0dfa1019c9b96aa77/Models/Agriculture/small-shed.ac
 
 The mesh, 25 triangles with its foundations, is small-shed.ac, turned to face +X with its barn
-doors, and used at its own scale, which is metres. It was read with scripts/aces/ac2obj.py, which
+doors, and used at its own scale, which is metres. It was read with tools/aircraftfu/convert/ac2obj.py, which
 turns its y-up AC3D into OBJ. It stands on z = 0, its footprint centred on the origin. Each wall
 that meets the ground is carried 0.75 m below it by a skirt that repeats the texels just above its
 foot, so that it does not float on sloping ground. Normals are faceted across edges sharper than 40

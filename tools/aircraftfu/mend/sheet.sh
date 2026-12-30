@@ -11,7 +11,7 @@ i=0
 for view in "$@"; do
   for w in before after; do
     if [ $w = before ]; then D=$B; else D=$A; fi
-    PERSP_SIZE=${SIZE:-800x480} ACES_DATA_SCRIPTS=$W/scripts/aces $PY $ROOT/tools/aircraftfu/mend/look.py $OUT.$i.$w.png $view $(ls $D/*.obj | grep -v propeller) > /dev/null 2>&1 || echo "view $i $w failed"
+    PERSP_SIZE=${SIZE:-800x480} ACES_DATA_SCRIPTS=$W/tools/aircraftfu/convert $PY $ROOT/tools/aircraftfu/mend/look.py $OUT.$i.$w.png $view $(ls $D/*.obj | grep -v propeller) > /dev/null 2>&1 || echo "view $i $w failed"
   done
   i=$((i + 1))
 done

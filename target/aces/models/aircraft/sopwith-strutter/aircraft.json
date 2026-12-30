@@ -52,7 +52,7 @@
   "guns": [
     { "gun": "vickers", "muzzle": [3.66, 0, 0.51] }
   ],
-  // Each mount's "bearing", "elevation" and "masks" are written by scripts/aces/acarcs.py from the model; rerun it after a conversion.
+  // Each mount's "bearing", "elevation" and "masks" are written by tools/aircraftfu/convert/acarcs.py from the model; rerun it after a conversion.
   "mounts": [
     // the observer, behind the pilot, with a Lewis on a Scarff ring, which his mount carries
     { "gun": "lewis", "muzzle": [0.7, 0, 0.84], "bearing": [70, 180], "elevation": [-25, 85], "masks": [[70, 90, -25, 25], [82.5, 95, -25, -12.5], [117.5, 150, -25, -15], [150, 180, -25, 5]],

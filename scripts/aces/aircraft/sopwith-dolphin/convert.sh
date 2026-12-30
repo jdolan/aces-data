@@ -31,7 +31,7 @@ if [ "$OUT" != "$DATA" ]; then
 fi
 # the nose's panels in grey paint and the forward fuselage in khaki, in the clean skin
 "$PYTHON" -I "$HERE/$NAME/paint.py"
-"$PYTHON" -I "$Q/scripts/aces/acwheels.py" "$WORK/acwheels" $NAME
+"$PYTHON" -I "$Q/tools/aircraftfu/convert/acwheels.py" "$WORK/acwheels" $NAME
 "$PYTHON" -I "$Q/scripts/aces/acround.py" $NAME
 "$PYTHON" -I "$Q/scripts/aces/acbreak.py" "$WORK/acbreak" $NAME
 "$PYTHON" -I "$Q/scripts/aces/acsurfaces.py" build "$SURFACES"
@@ -62,6 +62,6 @@ rm -f "$OUT"/gun.jpg "$OUT"/gun.mat "$OUT"/gun_norm.jpg "$OUT"/gun_spec.png
 "$PYTHON" -I "$Q/scripts/aces/acmend.py" $NAME
 "$PYTHON" -I "$Q/scripts/aces/acnose.py" $NAME --line
 # the ambient occlusion of what ships, last: whatever writes an OBJ again drops it
-"$PYTHON" -I "$Q/scripts/aces/acocclusion.py" $NAME
+"$PYTHON" -I "$Q/tools/aircraftfu/convert/acocclusion.py" $NAME
 # and what nobody can see goes, of every part (NOTES.md): 232,691 triangles to 148,193, about 15 minutes of the GPU
-"$PYTHON" -I "$Q/scripts/aces/acthin.py" $NAME --join
+"$PYTHON" -I "$Q/tools/aircraftfu/convert/acthin.py" $NAME --join

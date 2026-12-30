@@ -49,7 +49,7 @@
     { "model": "propeller-left", "hub": [3.5428, 2.39, 0.0939], "spin": 1, "radius": 1.573 },
     { "model": "propeller-right", "hub": [3.5428, -2.39, 0.094], "spin": 1, "radius": 1.572 }
   ],
-  // Each mount's "bearing", "elevation" and "masks" are written by scripts/aces/acarcs.py from the model; rerun it after a conversion.
+  // Each mount's "bearing", "elevation" and "masks" are written by tools/aircraftfu/convert/acarcs.py from the model; rerun it after a conversion.
   "mounts": [
     // the nose gunner, whose gun he holds on a pillar (scripts/aces/acweapon.py)
     { "gun": "parabellum", "muzzle": [4.2, 0, 0.66], "bearing": [0, 110], "elevation": [-30, 85], "masks": [[0, 72.5, -30, -22.5], [87.5, 92.5, -30, -12.5], [95, 110, -30, 17.5], [102.5, 110, 12.5, 30]],

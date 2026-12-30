@@ -15,11 +15,11 @@ spins about x. The whole aircraft measures 6.04 m long, 7.80 m in span and 2.64 
 a blade upright.
 
 Each instrument's offset is the panel's, in Interior/Panel/all-panels.xml, plus its own, in
-Interior/Panel/panel.xml; none is turned. All three were converted with scripts/aces/ac2obj.py
+Interior/Panel/panel.xml; none is turned. All three were converted with tools/aircraftfu/convert/ac2obj.py
 (Python 3.12, with pillow and pymeshlab), run in Aircraft/SPAD-VII/Models with Q the aces-data
 checkout:
 
-    python3 $Q/scripts/aces/ac2obj.py spadvii.ac $Q/target/aces/models/aircraft/spad-s7 spad-s7 \
+    python3 $Q/tools/aircraftfu/convert/ac2obj.py spadvii.ac $Q/target/aces/models/aircraft/spad-s7 spad-s7 \
         --add Interior/interior.ac@0,0,0 --add Interior/Panel/panel.ac@-1.284,0,0.562 \
         --add Interior/Panel/Instruments/alt/alt.ac@-1.611,0.130,0.562 \
         --add Interior/Panel/Instruments/turn/turn.ac@-1.61524,0,0.53673 \
@@ -81,7 +81,7 @@ have no normal map.
 
 These derivatives stay under the GPL, version 2, as their sources are.
 
-The control surfaces of spad-s7 are lifted out of spad-s7.obj, by scripts/aces/acparts.py, into OBJs
+The control surfaces of spad-s7 are lifted out of spad-s7.obj, by tools/aircraftfu/convert/acparts.py, into OBJs
 of their own: rudder (638 triangles); elevator (1134 triangles); aileron-left (638 triangles);
 aileron- right (638 triangles). The parts of its aircraft.json say what turns each, from the rotate
 animations of spadvii.xml that move the surface: the hinge and the travel are FlightGear's, and the
@@ -91,7 +91,7 @@ right and a right rudder. Each part's faces are the airframe's own, unchanged, i
 and materials, and the airframe is the same less them: the script proves it, face for face, before
 it writes either. Surfaces FlightGear scales, and the cables and linkages that it moves by
 animations of their own, stay in the airframe. Run in the data's checkout, with Q its path:
-    python3 $Q/scripts/aces/acparts.py WORK spad-s7
+    python3 $Q/tools/aircraftfu/convert/acparts.py WORK spad-s7
 
 Materials, by scripts/aces/acmaterials.py. Run it on this directory after the conversion command,
 as its last step (the conversion rewrites the .mat files and, for the textures it makes, the textures):
@@ -115,7 +115,7 @@ either (Material_Resolve probes png, jpg, tga). A normal map is made from the lo
 the converter wrote, before acmaterials.py makes that a JPEG; run on a directory whose diffuse maps
 are JPEG already, it keeps its normal maps (--regenerate remakes them from the JPEG).
 
-The wheels of spad-s7 are lifted out of spad-s7.obj, by scripts/aces/acwheels.py, into OBJs of their
+The wheels of spad-s7 are lifted out of spad-s7.obj, by tools/aircraftfu/convert/acwheels.py, into OBJs of their
 own: wheels (3328 triangles, radius 0.32678 m). They are the tyres, which are found as the meshes
 that are flat round discs with their axle along y, down at the airframe's lowest point, and what
 lies within each tyre's own cylinder: the spokes, the covers and the hub. The axle between the
@@ -125,7 +125,7 @@ tyres, which the client game divides the distance that the aircraft rolls by to 
 part's faces are the airframe's own, unchanged, in its coordinates and materials, and the airframe
 is the same less them: the script proves it, face for face, before it writes either. Run in the
 data's checkout, with Q its path, after acparts.py:
-    python3 $Q/scripts/aces/acwheels.py WORK spad-s7
+    python3 $Q/tools/aircraftfu/convert/acwheels.py WORK spad-s7
 
 The wings and tail of spad-s7 are lifted out of spad-s7.obj, by scripts/aces/acbreak.py, into OBJs
 of their own: wing-left (11279 triangles); wing-right (11279 triangles); tail (1626 triangles). They
@@ -165,7 +165,7 @@ highlight of its own. Its Hispano-Suiza's exhausts are its own parts, stubs each
 The airspeed dial and tachometer at the ends of its board are the Caudron G.3's (models-caudron-g3.txt), set
 there by scripts/aces/acborrow.py, which turns each to face the pilot; they draw the Caudron's textures.
 
-The aircraft is thinned (2026-12-30), by scripts/aces/acthin.py, of the triangles that a part hides itself,
+The aircraft is thinned (2026-12-30), by tools/aircraftfu/convert/acthin.py, of the triangles that a part hides itself,
 from every direction outside it, far off and close by, and from the pilot's eye wherever the seat and the
 head put it: it had 78,317 triangles in all its parts and has 74,881. Triangles are only taken out: no part
 is dropped, no corner is moved, and each vertex keeps the occlusion that was baked for it. The occlusion

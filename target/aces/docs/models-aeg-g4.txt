@@ -13,7 +13,7 @@ are levelled, the rear one turned about from its rest aft, and lifted into their
 panel with three dials is added under the pilot's front coaming. Its cockpits' inside, painted the
 night's black in the source, is painted bare wood and canvas.
 
-The wheels of aeg-g4 are lifted out of aeg-g4.obj, by scripts/aces/acwheels.py, into OBJs of their
+The wheels of aeg-g4 are lifted out of aeg-g4.obj, by tools/aircraftfu/convert/acwheels.py, into OBJs of their
 own: wheels (11904 triangles, radius 0.41042 m). They are the tyres, which are found as the meshes
 that are flat round discs with their axle along y, down at the airframe's lowest point, and what
 lies within each tyre's own cylinder: the spokes, the covers and the hub. The axle between the
@@ -23,7 +23,7 @@ tyres, which the client game divides the distance that the aircraft rolls by to 
 part's faces are the airframe's own, unchanged, in its coordinates and materials, and the airframe
 is the same less them: the script proves it, face for face, before it writes either. Run in the
 data's checkout, with Q its path, after acparts.py:
-    python3 $Q/scripts/aces/acwheels.py WORK aeg-g4
+    python3 $Q/tools/aircraftfu/convert/acwheels.py WORK aeg-g4
 
 The wings and tail of aeg-g4 are lifted out of aeg-g4.obj, by scripts/aces/acbreak.py, into OBJs of
 their own: wing-left (30564 triangles); wing-right (30756 triangles); tail (11280 triangles). They
@@ -46,7 +46,7 @@ four stay tubes from the engines are carried on to the fuselage's upper sides, t
 ended beside its lower sides are led into it, and one that came out of the far side of a fitting is cut
 back.
 
-The aircraft is thinned (2026-12-29), by scripts/aces/acthin.py, of the triangles that nobody can see and
+The aircraft is thinned (2026-12-29), by tools/aircraftfu/convert/acthin.py, of the triangles that nobody can see and
 of the corners that a flat area does not need: it had 134,218 triangles in all its parts and has 106,692.
 What is in front from no direction about the aircraft, nor from the pilot's eye wherever the seat and the
 head put it, nor from the bomb sight, with the control surfaces at rest or hard over, is out: 7,930

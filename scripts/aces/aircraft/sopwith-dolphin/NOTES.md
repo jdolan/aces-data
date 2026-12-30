@@ -89,7 +89,7 @@
     processor's own pictures (`aces-sources/tools/mend/look.py`: no GPU, so not the game's light): each of Jay's places
     before and after. Not seen in the game.
 - **29 December: the aircraft is thinned whole.** It had 233,187 triangles all-in, mended (232,691 before: the paint
-  line's cuts and the radiators' boxes are 496). `../../acthin.py sopwith-dolphin`
+  line's cuts and the radiators' boxes are 496). `tools/aircraftfu/convert/acthin.py sopwith-dolphin`
   takes out what nobody can see and the corners that a flat area does not need, of every part: it has 150,992. The
   airframe went from 159,988 to 95,967 (42,355 of them unseen), the tail from 10,781 to 7,969, the wings from 16,735
   each to 12,137 and 12,168, the elevator from 5,024 to 3,200, the rudder from 1,972 to 1,358, each of the four ailerons

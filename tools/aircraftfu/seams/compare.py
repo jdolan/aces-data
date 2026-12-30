@@ -4,7 +4,7 @@ compare.py AIRCRAFT …   writes out/compare-<aircraft>.jpg (welded above, diffe
 import glob, math, os, re, sys
 import numpy as np
 from PIL import Image
-sys.path.insert(0, os.path.join(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..'), 'scripts', 'aces'))
+sys.path.insert(0, os.path.join(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..'), 'tools', 'aircraftfu', 'convert'))
 import acthin
 acthin.MODELS = os.path.join(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..'), 'target', 'aces', 'models')
 A = os.path.join(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..'), 'target', 'aces', 'models', 'aircraft')

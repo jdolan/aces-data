@@ -16,7 +16,7 @@ within it: a nacelle, a wing, the tail. A hidden way that no mask is left for is
 mask, which grows to hold it. What a mounting can swing to is not in the model: SWING, below, gives
 where a source says that a position could not fire, and the arcs are inside it.
 
-Usage: python3 scripts/aces/acarcs.py [--write | --check] aircraft [aircraft ...]
+Usage: python3 tools/aircraftfu/convert/acarcs.py [--write | --check] aircraft [aircraft ...]
   With neither option, prints each mount's map ('.' clear, '#' hidden) and the arcs that it finds.
   --write  sets each mount's "bearing", "elevation" and "masks" in the aircraft's aircraft.json, and says
            in a comment above "mounts" that the script did.
@@ -55,7 +55,7 @@ SWING = {
     ('gotha-g5', 2): (110.0, 180.0, -85.0, -15.0),
 }
 
-MARKER = '// Each mount\'s "bearing", "elevation" and "masks" are written by scripts/aces/acarcs.py from the model; rerun it after a conversion.'
+MARKER = '// Each mount\'s "bearing", "elevation" and "masks" are written by tools/aircraftfu/convert/acarcs.py from the model; rerun it after a conversion.'
 
 
 def read_obj(path):

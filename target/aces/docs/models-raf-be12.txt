@@ -8,9 +8,9 @@ its cockpit: the rev counter, the magneto switch, the throttle quadrant, the alt
 airspeed indicator and the compass, and the Sopwith Camel's Vickers (below), 24,263 triangles. propeller.obj is its airscrew, with its hub and its bolt, which
 raf-be-12.xml spins together. The whole aircraft measures 8.67 m long, 11.27 m in span and 3.46 m
 high, level (its span is published as 37 ft, 11.28 m). It was converted by
-scripts/aces/aircraft/raf-be12/convert.sh, which runs scripts/aces/ac2obj.py:
+scripts/aces/aircraft/raf-be12/convert.sh, which runs tools/aircraftfu/convert/ac2obj.py:
 
-    python3 $Q/scripts/aces/ac2obj.py rafbe12.ac $Q/target/aces/models/aircraft/raf-be12 raf-be12 \
+    python3 $Q/tools/aircraftfu/convert/ac2obj.py rafbe12.ac $Q/target/aces/models/aircraft/raf-be12 raf-be12 \
         --add tach.ac@0.503,0,0.481 --add magneto.ac@0.505,-0.20,0.325 \
         --add throttle.ac@0.629,-0.283,0.155 --add alt.ac@0.505,-0.157,0.392 \
         --add compass.ac@0.57,0.235,0.179 --add asi.ac@0.505,0.157,0.392 \
@@ -22,7 +22,7 @@ The compass is a copy whose glass is a copy of its glass.png, which the rev coun
 a material of another transparency. Its hub is the centre of the airscrew's bounds, on the axis that
 raf-be-12.xml spins it about (its spin centre is 0.2 m aft of that, which changes nothing but where
 the airscrew is drawn). hub.sh converts the blades alone about the same hub, and
-scripts/aces/aircraft/hubsplit.py splits the rest from them, into propeller-hub.obj, which stays solid
+tools/aircraftfu/convert/hubsplit.py splits the rest from them, into propeller-hub.obj, which stays solid
 while the blades blur. Left out: the airscrew's blur (propdisk), the pilot, the groundcrew, the
 effects and the instruments' unplaced fuel gauge. Nothing is decimated.
 
@@ -54,7 +54,7 @@ Its pilot sits where raf-be-12.xml seats FlightGear's pilot, 1.092 m aft of its 
 below it (scripts/aces/pilots.py). The eye, in model.cfg, is at the pilot's face. The instruments,
 their glass and the magneto switch are internal faces, drawn only from the cockpit.
 
-The control surfaces of raf-be12 are lifted out of raf-be12.obj, by scripts/aces/acparts.py, into
+The control surfaces of raf-be12 are lifted out of raf-be12.obj, by tools/aircraftfu/convert/acparts.py, into
 OBJs of their own: rudder (198 triangles); elevator (172 triangles); aileron-left (25 triangles);
 aileron-right (25 triangles); aileron-left-2 (25 triangles); aileron-right-2 (25 triangles). The
 parts of its aircraft.json say what turns each, from the rotate animations of raf-be-12.xml that
@@ -65,9 +65,9 @@ Each part's faces are the airframe's own, unchanged, in its coordinates and mate
 airframe is the same less them: the script proves it, face for face, before it writes either.
 Surfaces FlightGear scales, and the cables and linkages that it moves by animations of their own,
 stay in the airframe. Run in the data's checkout, with Q its path:
-    python3 $Q/scripts/aces/acparts.py WORK raf-be12
+    python3 $Q/tools/aircraftfu/convert/acparts.py WORK raf-be12
 
-The wheels of raf-be12 are lifted out of raf-be12.obj, by scripts/aces/acwheels.py, into OBJs of
+The wheels of raf-be12 are lifted out of raf-be12.obj, by tools/aircraftfu/convert/acwheels.py, into OBJs of
 their own: wheels (799 triangles, radius 0.36643 m). They are the tyres, which are found as the
 meshes that are flat round discs with their axle along y, down at the airframe's lowest point, and
 what lies within each tyre's own cylinder: the spokes, the covers and the hub. The axle between the
@@ -77,7 +77,7 @@ tyres, which the client game divides the distance that the aircraft rolls by to 
 part's faces are the airframe's own, unchanged, in its coordinates and materials, and the airframe
 is the same less them: the script proves it, face for face, before it writes either. Run in the
 data's checkout, with Q its path, after acparts.py:
-    python3 $Q/scripts/aces/acwheels.py WORK raf-be12
+    python3 $Q/tools/aircraftfu/convert/acwheels.py WORK raf-be12
 
 The wheels of raf-be12 are rounded by scripts/aces/acround.py: wheels, 2 meshes of 16 sides to 32
 (797 triangles to 3188). Each round mesh, a tyre, a cover or a hub, that had fewer than 32 sides,
@@ -102,7 +102,7 @@ acwheels.py:
 
 The Lewis guns are this repository's own, built by scripts/aces/aclewis.py and painted by it: no other work is in it.
 
-The aircraft is thinned (2026-12-30), by scripts/aces/acthin.py, of the triangles that a part hides itself,
+The aircraft is thinned (2026-12-30), by tools/aircraftfu/convert/acthin.py, of the triangles that a part hides itself,
 from every direction outside it, far off and close by, and from the pilot's eye wherever the seat and the
 head put it: it had 53,929 triangles in all its parts and has 41,585. Triangles are only taken out: no part
 is dropped, no corner is moved, and each vertex keeps the occlusion that was baked for it.

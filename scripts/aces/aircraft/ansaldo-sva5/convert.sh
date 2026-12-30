@@ -10,7 +10,7 @@ I=$M/Interior
 OUT_DEFAULT="${ACES_OUT:-$Q/build/aircraft}/ansaldo-sva5"
 OUT=${1:-$OUT_DEFAULT}
 cd "$S"
-"$PYTHON" -I "$Q/scripts/aces/ac2obj.py" "$M/sva5.ac" "$OUT" sva5 \
+"$PYTHON" -I "$Q/tools/aircraftfu/convert/ac2obj.py" "$M/sva5.ac" "$OUT" sva5 \
     --add "$I/interior.ac@0,0,0" \
     --add "$I/Panel/panel.ac@-1.2589,0,0.80517" \
     --add "$I/Panel/Instruments/alt/alt.ac@-1.2589,0,0.87517" \

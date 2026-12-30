@@ -98,12 +98,12 @@ in model.cfg, drawn only for the pilot. dentro (the cockpit's walls, which the g
 windscreen are drawn from outside as well. The instruments are the author's meshes in the pose he modelled them; the needles that
 X-Plane draws by animation stay where they are.
 
-Converted with scripts/aces/xp2obj.py (Python 3.12, with numpy and pillow), extended for this aircraft by
+Converted with tools/aircraftfu/convert/xp2obj.py (Python 3.12, with numpy and pillow), extended for this aircraft by
 two options that change nothing for the others (--all-drivers and --lift-triangles, below), run with Q the
 aces-data checkout, X the archive extracted (the `Nieuport XVII_12_0_4` directory) and U the upscaled
 textures:
 
-    python3 -I $Q/scripts/aces/xp2obj.py "$X" $Q/target/aces/models/aircraft/nieuport-17 nieuport-17 \
+    python3 -I $Q/tools/aircraftfu/convert/xp2obj.py "$X" $Q/target/aces/models/aircraft/nieuport-17 nieuport-17 \
         --object objects/fuso.obj=fuso --object objects/carrello.obj=fuso \
         --object objects/ali.obj=ali --object objects/wires.obj=ali \
         --object objects/dentro.obj=dentro --object objects/MG.obj=dentro \
@@ -254,7 +254,7 @@ and the normal maps as the renderer draws them (aircraftfu does not draw them; s
 does, in broad strokes), and the liveries' absence. The wings' ridges are laid under the painted lines
 by measure.
 
-The wheels of nieuport-17 are lifted out of nieuport-17.obj, by scripts/aces/acwheels.py, into OBJs
+The wheels of nieuport-17 are lifted out of nieuport-17.obj, by tools/aircraftfu/convert/acwheels.py, into OBJs
 of their own: wheels (6612 triangles, radius 0.32679 m). They are the tyres, which are found as the
 meshes that are flat round discs with their axle along y, down at the airframe's lowest point, and
 what lies within each tyre's own cylinder: the spokes, the covers and the hub. The axle between the
@@ -264,7 +264,7 @@ tyres, which the client game divides the distance that the aircraft rolls by to 
 part's faces are the airframe's own, unchanged, in its coordinates and materials, and the airframe
 is the same less them: the script proves it, face for face, before it writes either. Run in the
 data's checkout, with Q its path, after acparts.py:
-    python3 $Q/scripts/aces/acwheels.py WORK nieuport-17
+    python3 $Q/tools/aircraftfu/convert/acwheels.py WORK nieuport-17
 
 The wings and tail of nieuport-17 are lifted out of nieuport-17.obj, by scripts/aces/acbreak.py,
 into OBJs of their own: wing-left (3070 triangles); wing-right (3541 triangles); tail (772
@@ -319,7 +319,7 @@ the skins' own paint; the pivots and axes in aircraft.json are on the lines midw
 occlusion is baked again.
 
 
-The aircraft is thinned (2026-12-29), by scripts/aces/acthin.py, of the triangles that nobody can see and
+The aircraft is thinned (2026-12-29), by tools/aircraftfu/convert/acthin.py, of the triangles that nobody can see and
 of the corners that a flat area does not need: it had 198,347 triangles in all its parts and has 126,655.
 What is in front from no direction about the aircraft, nor from the pilot's eye, with the control surfaces
 at rest or hard over, is out: 13,940 triangles of the airframe and 49,662 of the rotary engine,

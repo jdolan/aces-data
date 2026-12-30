@@ -6,7 +6,7 @@ import os
 import sys
 from collections import Counter
 
-sys.path[:0] = [os.environ.get('ACES_SCRIPTS', os.path.join(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..'), 'scripts', 'aces'))]
+sys.path[:0] = [os.environ.get('ACES_SCRIPTS', os.path.join(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..'), 'tools', 'aircraftfu', 'convert'))]
 import numpy as np
 import acthin
 

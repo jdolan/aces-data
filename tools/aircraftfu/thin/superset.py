@@ -4,7 +4,7 @@ from other models than the ones that shipped, as the Camel's and the Caproni's n
 their occlusion was baked afresh. Exits 1 if any is missing."""
 import glob, os, subprocess, sys, tempfile
 import numpy as np
-sys.path.insert(0, os.path.join(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..'), 'scripts', 'aces'))
+sys.path.insert(0, os.path.join(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..'), 'tools', 'aircraftfu', 'convert'))
 import acthin
 W = os.environ.get('WORKTREE', os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..')) + '/'
 bad = 0

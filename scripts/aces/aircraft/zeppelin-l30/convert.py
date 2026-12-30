@@ -13,7 +13,7 @@ the Rumpler's Parabellum. Rudders and elevators turn.
 
 Usage: python3 -I convert.py
 Writes target/aces/models/aircraft/zeppelin-l30/ (its OBJs, skins, .mat files and model.cfg), then run
-scripts/aces/acocclusion.py zeppelin-l30. aircraft.json is written by hand: it must agree with this script's
+tools/aircraftfu/convert/acocclusion.py zeppelin-l30. aircraft.json is written by hand: it must agree with this script's
 places. Needs numpy, scipy and Pillow.
 """
 import math, os, shutil, sys

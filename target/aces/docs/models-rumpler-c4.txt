@@ -15,7 +15,7 @@ skin is given UVs of its own, every texel one place on the model, and painted fo
 maker's paint and palette, its seams and lacing drawn in; the ribs of the normal maps are drawn where
 the maker's mark them, every 0.322 m.
 
-The wheels of rumpler-c4 are lifted out of rumpler-c4.obj, by scripts/aces/acwheels.py, into OBJs of
+The wheels of rumpler-c4 are lifted out of rumpler-c4.obj, by tools/aircraftfu/convert/acwheels.py, into OBJs of
 their own: wheels (8832 triangles, radius 0.40982 m). They are the tyres, which are found as the
 meshes that are flat round discs with their axle along y, down at the airframe's lowest point, and
 what lies within each tyre's own cylinder: the spokes, the covers and the hub. The axle between the
@@ -25,7 +25,7 @@ tyres, which the client game divides the distance that the aircraft rolls by to 
 part's faces are the airframe's own, unchanged, in its coordinates and materials, and the airframe
 is the same less them: the script proves it, face for face, before it writes either. Run in the
 data's checkout, with Q its path, after acparts.py:
-    python3 $Q/scripts/aces/acwheels.py WORK rumpler-c4
+    python3 $Q/tools/aircraftfu/convert/acwheels.py WORK rumpler-c4
 
 The wings and tail of rumpler-c4 are lifted out of rumpler-c4.obj, by scripts/aces/acbreak.py, into
 OBJs of their own: wing-left (19996 triangles); wing-right (20020 triangles); tail (52107
@@ -47,7 +47,7 @@ scripts/aces/acborrow.py, after its surface maps, in place of its pilot's gun, w
 draw the D.III's textures and are under its licence, models-albatros-d3.license.txt.
 
 
-The aircraft is thinned (2026-12-29), by scripts/aces/acthin.py, of the triangles that nobody can see and
+The aircraft is thinned (2026-12-29), by tools/aircraftfu/convert/acthin.py, of the triangles that nobody can see and
 of the corners that a flat area does not need: it had 207,216 triangles in all its parts and has 160,282.
 What is in front from no direction about the aircraft, nor from the pilot's eye wherever the seat and the
 head put it, with the control surfaces at rest or hard over, is out: 1,910 triangles of the airframe were

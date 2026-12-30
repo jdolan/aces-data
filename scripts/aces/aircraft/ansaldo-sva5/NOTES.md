@@ -24,7 +24,7 @@ acsurfaces build, acdetail classes and build, cockpit.py glass; the heavy steps 
 5. No blind second look was made.
 
 **Tried, and no good:** a bilateral blur for the linen (erased the wings' outlines); `upscale.py` for 4096 (caps at
-2048: use `aircraft/upscale4096.py`); ridge 0.33 on the fin and rudder (still banded; 0.12 now); finding the lion's
+2048: use `tools/aircraftfu/convert/upscale.py --size 4096`); ridge 0.33 on the fin and rudder (still banded; 0.12 now); finding the lion's
 field as "the largest red pieces" of the whole sheet (they are the wings' red tips: mask to the fuselage first); closing
 the field's hole by red alone (the lion's wing touches the yellow edge: fill red | yellow); a grain relief on the plywood class (it broke the deck's highlight into wool: `grain=0.0`); the package's picture as the source of the skin's relief and grime (it carried the lion's stains into the plain skin: classes `ribbed`, `plywood`, `metal` take detail 0 and grime 0).
 
@@ -65,7 +65,7 @@ cowl, the cockpit and the airscrew theirs where the maps were flat; the cowl's r
   Checked in renders at both steps of both ailerons, from above and below. Not done: the `serenissima` skin has a
   faint paler streak under the right aileron's inboard step, painted through the old coordinates, which is left.
 
-**30 December: thinned.** `../../acthin.py ansaldo-sva5`, as rebuild.sh ends now: 41,004 triangles to 39,218 in all
+**30 December: thinned.** `tools/aircraftfu/convert/acthin.py ansaldo-sva5`, as rebuild.sh ends now: 41,004 triangles to 39,218 in all
 its parts, the airframe's 17,832 to 16,158. Triangles are only taken out, those that each part hides itself; no corner
 is moved. Looked at in 582 pictures before and after: none of 402 million pixels differs; from 49 places of the seat
 and the sights, no sky in 4050 pictures. A thinned OBJ is marked, and is neither baked nor thinned again: to change

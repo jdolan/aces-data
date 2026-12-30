@@ -32,10 +32,11 @@ import sys
 from multiprocessing import Pool
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-DATA = os.path.dirname(os.path.dirname(HERE))
+DATA = os.path.dirname(os.path.dirname(os.path.dirname(HERE)))
+SCRIPTS = os.path.join(DATA, 'scripts', 'aces')
 MODELS = os.path.join(DATA, 'target', 'aces', 'models')
 QUETOO = os.environ.get('QUETOO') or os.path.join(os.path.dirname(DATA), 'quetoo')
-sys.path[:0] = [HERE, os.path.join(QUETOO, 'src', 'tools')]
+sys.path[:0] = [HERE, SCRIPTS, os.path.join(QUETOO, 'src', 'tools')]
 
 # a thread to each process, so that five at a time take five cores
 os.environ.setdefault('VECLIB_MAXIMUM_THREADS', '1')
@@ -73,7 +74,7 @@ def aircraft(directory):
     airframe += [model(m) for m in acjson.models(acjson.flatten(data.get('parts') or []))]
     bake(airframe)
     # an aircraft's own light for what is within it: the Staaken's cabin, a room glazed all round
-    own = os.path.join(HERE, 'aircraft', os.path.basename(directory), 'daylight.py')
+    own = os.path.join(SCRIPTS, 'aircraft', os.path.basename(directory), 'daylight.py')
     if os.path.exists(own) and THINNED not in airframe[0].lines:
         subprocess.run([sys.executable, '-I', own, str(airframe[0].path)], check=True)
 

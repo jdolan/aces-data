@@ -40,9 +40,9 @@ $PY -I -B "$HERE/varnish.py" "$ROOT/target/aces"
 # the ring sight's card black, as the fleet's (a pass over every aircraft that was run once, at 12-24 17:43, a4ba388c)
 $PY -I -B "$A/acringsight.py" albatros-d3
 step materials
-$PY -I -B "$A/acocclusion.py" albatros-d3
+$PY -I -B "$A/../../tools/aircraftfu/convert/acocclusion.py" albatros-d3
 step occlusion
 # last, what each part hides of itself goes (NOTES.md): 11,013 triangles to 9,776
-$PY -I -B "$A/acthin.py" albatros-d3
+$PY -I -B "$A/../../tools/aircraftfu/convert/acthin.py" albatros-d3
 step thin
 echo done

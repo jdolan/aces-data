@@ -31,7 +31,7 @@ AIRCRAFT = DATA + '/target/aces/models/aircraft'
 sys.path.insert(0, HERE)
 import aclewis                              # it needs numpy, which the rest doesn't
 
-spec = importlib.util.spec_from_file_location('acparts', HERE + '/acparts.py')
+spec = importlib.util.spec_from_file_location('acparts', os.path.join(HERE, '..', '..', 'tools', 'aircraftfu', 'convert', 'acparts.py'))
 acparts = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(acparts)
 

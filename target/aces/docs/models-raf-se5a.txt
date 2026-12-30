@@ -16,11 +16,11 @@ propeller spins about x, counter-clockwise seen from the cockpit (as se5.xml spi
 aircraft measures 6.35 m long, 8.06 m in span and 2.97 m high, level, with a blade upright and the
 Lewis gun on top.
 
-Both were converted with scripts/aces/ac2obj.py (Python 3.12, with pillow and pymeshlab), run in
+Both were converted with tools/aircraftfu/convert/ac2obj.py (Python 3.12, with pillow and pymeshlab), run in
 Aircraft/RAF-S-E-5/Models with Q the aces-data checkout:
 
     I=Interior/Panel/Instruments
-    python3 $Q/scripts/aces/ac2obj.py se5.ac $Q/target/aces/models/aircraft/raf-se5a raf-se5a \
+    python3 $Q/tools/aircraftfu/convert/ac2obj.py se5.ac $Q/target/aces/models/aircraft/raf-se5a raf-se5a \
         --add Interior/interior.ac@0,0,0 --add Interior/Panel/panel.ac@-0.412,0,0.558 \
         --add $I/ai/ai.ac@-0.522,0,0.588 --add $I/tach/tach.ac@-0.520,-0.090,0.568 \
         --add $I/asi/asi.ac@-0.522,0.073,0.583 --add $I/alt/alt.ac@-0.520,0.120,0.528 \
@@ -104,7 +104,7 @@ instruments take one value each, and have no normal map.
 
 These derivatives stay under the GPL, version 2, as their sources are.
 
-The control surfaces of raf-se5a are lifted out of raf-se5a.obj, by scripts/aces/acparts.py, into
+The control surfaces of raf-se5a are lifted out of raf-se5a.obj, by tools/aircraftfu/convert/acparts.py, into
 OBJs of their own: elevator (624 triangles); rudder (262 triangles); aileron-left (384 triangles);
 aileron- right (382 triangles); aileron-left-2 (384 triangles); aileron-right-2 (384 triangles). The
 parts of its aircraft.json say what turns each, from the rotate animations of se5.xml that move the
@@ -115,7 +115,7 @@ part's faces are the airframe's own, unchanged, in its coordinates and materials
 is the same less them: the script proves it, face for face, before it writes either. Surfaces
 FlightGear scales, and the cables and linkages that it moves by animations of their own, stay in the
 airframe. Run in the data's checkout, with Q its path:
-    python3 $Q/scripts/aces/acparts.py WORK raf-se5a
+    python3 $Q/tools/aircraftfu/convert/acparts.py WORK raf-se5a
 
 Materials, by scripts/aces/acmaterials.py. Run it on this directory after the conversion command,
 as its last step (the conversion rewrites the .mat files and, for the textures it makes, the textures):
@@ -139,7 +139,7 @@ engine finds either (Material_Resolve probes png, jpg, tga). A normal map is mad
 diffuse map the converter wrote, before acmaterials.py makes that a JPEG; run on a directory whose
 diffuse maps are JPEG already, it keeps its normal maps (--regenerate remakes them from the JPEG).
 
-The wheels of raf-se5a are lifted out of raf-se5a.obj, by scripts/aces/acwheels.py, into OBJs of
+The wheels of raf-se5a are lifted out of raf-se5a.obj, by tools/aircraftfu/convert/acwheels.py, into OBJs of
 their own: wheels (1920 triangles, radius 0.34503 m). They are the tyres, which are found as the
 meshes that are flat round discs with their axle along y, down at the airframe's lowest point, and
 what lies within each tyre's own cylinder: the spokes, the covers and the hub. The axle between the
@@ -149,7 +149,7 @@ tyres, which the client game divides the distance that the aircraft rolls by to 
 part's faces are the airframe's own, unchanged, in its coordinates and materials, and the airframe
 is the same less them: the script proves it, face for face, before it writes either. Run in the
 data's checkout, with Q its path, after acparts.py:
-    python3 $Q/scripts/aces/acwheels.py WORK raf-se5a
+    python3 $Q/tools/aircraftfu/convert/acwheels.py WORK raf-se5a
 
 The wings and tail of raf-se5a are lifted out of raf-se5a.obj, by scripts/aces/acbreak.py, into OBJs
 of their own: wing-left (2821 triangles); wing-right (2821 triangles); tail (737 triangles). They
@@ -200,7 +200,7 @@ light in the vertex colors; its gun skin is gone.
 
 The Lewis gun is this repository's own, built by scripts/aces/aclewis.py and painted by it: no other work is in it.
 
-The aircraft is thinned (2026-12-30), by scripts/aces/acthin.py, of the triangles that a part hides itself,
+The aircraft is thinned (2026-12-30), by tools/aircraftfu/convert/acthin.py, of the triangles that a part hides itself,
 from every direction outside it, far off and close by, and from the pilot's eye wherever the seat and the
 head put it: it had 47,316 triangles in all its parts and has 34,920. Triangles are only taken out: no part
 is dropped, no corner is moved, and each vertex keeps the occlusion that was baked for it.

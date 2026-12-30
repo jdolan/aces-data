@@ -179,7 +179,7 @@ at only: `~/Coding/aces-sources/photos/staaken-r6/` with `sources.md`. Pictures:
     Checked offline, by the processor's own pictures (`aces-sources/tools/mend/look.py`: no GPU, so not the game's
     light), each kind of place before and after. Not seen in the game.
 - **29 December: the aircraft is thinned whole.** It had 252,813 triangles all-in, its wheels not thinned (250,057
-  without the two gunners' guns and posts, which `check.py` leaves out). `../../acthin.py staaken-r6` takes out what
+  without the two gunners' guns and posts, which `check.py` leaves out). `tools/aircraftfu/convert/acthin.py staaken-r6` takes out what
   nobody can see and the corners that a flat area does not need, of every part: it has 187,534 (184,786). The
   airframe went from 61,184 to 47,519, the wings from 44,958 and 44,945 to 29,443 and 29,792 (11,064 and 10,740 of
   them unseen: the sheets' inner faces), the tail from 16,316 to 14,724, the rudders from 8,420 each to 4,753 and

@@ -14,20 +14,20 @@ places in its cockpit: the rev counter, the altimeter, the airspeed indicator, t
 magneto switches and the fuel valve. propeller.obj is its propeller, its hub and spinner and its
 Le Rhone 9C, which BristolScoutD.xml spins together, as a rotary's engine turns with its propeller.
 The whole aircraft measures 6.34 m long, 7.48 m in span and 2.92 m high, level. It was converted by
-scripts/aces/aircraft/bristol-scout/convert.sh, which runs scripts/aces/ac2obj.py:
+scripts/aces/aircraft/bristol-scout/convert.sh, which runs tools/aircraftfu/convert/ac2obj.py:
 
-    python3 $Q/scripts/aces/ac2obj.py bristol-scout.ac $Q/target/aces/models/aircraft/bristol-scout \
+    python3 $Q/tools/aircraftfu/convert/ac2obj.py bristol-scout.ac $Q/target/aces/models/aircraft/bristol-scout \
         bristol-scout --add fuelvalve.ac@0.224,-0.201,0.307 --add tach.ac@0.298,-0.151,0.349 \
         --add mag_switch.ac@0.298,-0.195,0.248 --add mag_switch.ac@0.298,-0.253,0.248 \
         --add alt.ac@0.298,0,0.280 --add compass.ac@0.157,0.27,-0.072 --add asi.ac@0.298,0.141,0.376 \
         --propeller '^bristol-scout/(propeller|prophub|propbol|LeRhone-9C)$' \
         --drop '^bristol-scout/propdisk$' --hub=-1.635,0,0
 
-The fuel valve is a copy turned -90 degrees in roll, as panel.xml turns it (scripts/aces/aircraft/acturn.py),
+The fuel valve is a copy turned -90 degrees in roll, as panel.xml turns it (tools/aircraftfu/convert/acturn.py),
 and the compass a copy whose glass is a copy of its glass.png, which the rev counter's glass shares under a
 material of another transparency. Its hub is the centre of the blades' bounds, on the axis that
 BristolScoutD.xml spins them about. hub.sh converts the blades alone about the same hub, and
-scripts/aces/aircraft/hubsplit.py splits the rest from them, into propeller-hub.obj, which stays solid while
+tools/aircraftfu/convert/hubsplit.py splits the rest from them, into propeller-hub.obj, which stays solid while
 the blades blur. Left out: the propeller's blur (propdisk), the pilot, the shadow and the effects. Nothing
 is decimated.
 
@@ -57,7 +57,7 @@ below it (scripts/aces/pilots.py). The eye, in model.cfg, is at the pilot's face
 switches are internal faces, drawn only from the cockpit.
 
 The control surfaces of bristol-scout are lifted out of bristol-scout.obj, by
-scripts/aces/acparts.py, into OBJs of their own: rudder (184 triangles); elevator (260 triangles);
+tools/aircraftfu/convert/acparts.py, into OBJs of their own: rudder (184 triangles); elevator (260 triangles);
 aileron-left (70 triangles); aileron-right (70 triangles); aileron-left-2 (50 triangles); aileron-
 right-2 (50 triangles). The parts of its aircraft.json say what turns each, from the rotate
 animations of BristolScoutD.xml that move the surface: the hinge and the travel are FlightGear's,
@@ -67,9 +67,9 @@ aft, a stick right and a right rudder. Each part's faces are the airframe's own,
 coordinates and materials, and the airframe is the same less them: the script proves it, face for
 face, before it writes either. Surfaces FlightGear scales, and the cables and linkages that it moves
 by animations of their own, stay in the airframe. Run in the data's checkout, with Q its path:
-    python3 $Q/scripts/aces/acparts.py WORK bristol-scout
+    python3 $Q/tools/aircraftfu/convert/acparts.py WORK bristol-scout
 
-The wheels of bristol-scout are lifted out of bristol-scout.obj, by scripts/aces/acwheels.py, into
+The wheels of bristol-scout are lifted out of bristol-scout.obj, by tools/aircraftfu/convert/acwheels.py, into
 OBJs of their own: wheels (336 triangles, radius 0.37136 m). They are the tyres, which are found as
 the meshes that are flat round discs with their axle along y, down at the airframe's lowest point,
 and what lies within each tyre's own cylinder: the spokes, the covers and the hub. The axle between
@@ -79,7 +79,7 @@ radius of its tyres, which the client game divides the distance that the aircraf
 them. Each part's faces are the airframe's own, unchanged, in its coordinates and materials, and the
 airframe is the same less them: the script proves it, face for face, before it writes either. Run in
 the data's checkout, with Q its path, after acparts.py:
-    python3 $Q/scripts/aces/acwheels.py WORK bristol-scout
+    python3 $Q/tools/aircraftfu/convert/acwheels.py WORK bristol-scout
 
 The wheels of bristol-scout are rounded by scripts/aces/acround.py: wheels, 2 meshes of 12 sides to
 36 (336 triangles to 3024). Each round mesh, a tyre, a cover or a hub, that had fewer than 32 sides,
@@ -104,7 +104,7 @@ path, after acparts.py and acwheels.py:
 
 The Lewis guns are this repository's own, built by scripts/aces/aclewis.py and painted by it: no other work is in it.
 
-The aircraft is thinned (2026-12-30), by scripts/aces/acthin.py, of the triangles that a part hides itself,
+The aircraft is thinned (2026-12-30), by tools/aircraftfu/convert/acthin.py, of the triangles that a part hides itself,
 from every direction outside it, far off and close by, and from the pilot's eye wherever the seat and the
 head put it: it had 41,696 triangles in all its parts and has 36,777. Triangles are only taken out: no part
 is dropped, no corner is moved, and each vertex keeps the occlusion that was baked for it.

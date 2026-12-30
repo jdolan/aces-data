@@ -11,7 +11,7 @@ OUT_DEFAULT="${ACES_OUT:-$Q/build/aircraft}/sopwith-camel"
 OUT=${1:-$OUT_DEFAULT}
 PROP=${2:-'^clerget/complete_engine(/|$)'}
 cd "$S"
-"$PYTHON" -I "$Q/scripts/aces/ac2obj.py" "$M/camel.ac" "$OUT" camel \
+"$PYTHON" -I "$Q/tools/aircraftfu/convert/ac2obj.py" "$M/camel.ac" "$OUT" camel \
     --add "$M/clerget.ac@-0.70,0,-0.05" \
     --add "$M/stick.ac@0.09,0,-0.44" --add "$M/fuel_controls.ac@0.1374,0,-0.2069" \
     --add "$M/fakepanel.ac@-0.0775,0,0.04" \

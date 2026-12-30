@@ -58,7 +58,7 @@ panel's picture, which that model's fittings.py drew (in this repository's histo
 tachometer, an air speed indicator in knots, an altimeter, the air pressure gauge and the switches' plates.
 cockpit and gauges are alpha tested, which the engine draws from both sides; sightglass_glass blends.
 
-The wheels of sopwith-triplane are lifted out of sopwith-triplane.obj, by scripts/aces/acwheels.py,
+The wheels of sopwith-triplane are lifted out of sopwith-triplane.obj, by tools/aircraftfu/convert/acwheels.py,
 into OBJs of their own: wheels (6080 triangles, radius 0.35023 m). They are the tyres, which are
 found as the meshes that are flat round discs with their axle along y, down at the airframe's lowest
 point, and what lies within each tyre's own cylinder: the spokes, the covers and the hub. The axle
@@ -68,7 +68,7 @@ radius of its tyres, which the client game divides the distance that the aircraf
 them. Each part's faces are the airframe's own, unchanged, in its coordinates and materials, and the
 airframe is the same less them: the script proves it, face for face, before it writes either. Run in
 the data's checkout, with Q its path, after acparts.py:
-    python3 $Q/scripts/aces/acwheels.py WORK sopwith-triplane
+    python3 $Q/tools/aircraftfu/convert/acwheels.py WORK sopwith-triplane
 
 The wings and tail of sopwith-triplane are lifted out of sopwith-triplane.obj, by
 scripts/aces/acbreak.py, into OBJs of their own: wing-left (18310 triangles); wing-right (18297
@@ -93,7 +93,7 @@ undercarriage's front legs are carried up into the fuselage, the elevator's cabl
 made fast to their horns, the rudder's cables and the tail's lower wires are cut back, and the tailplane's
 bracing wires are carried on to it.
 
-The aircraft is thinned (2026-12-29), by scripts/aces/acthin.py, of the triangles that nobody can see and
+The aircraft is thinned (2026-12-29), by tools/aircraftfu/convert/acthin.py, of the triangles that nobody can see and
 of the corners that a flat area does not need: it had 245,941 triangles in all its parts and has 171,635.
 What is in front from no direction about the aircraft, nor from the pilot's eye wherever the seat and the
 head put it, with the control surfaces at rest or hard over, is out: 28,629 triangles of the airframe were

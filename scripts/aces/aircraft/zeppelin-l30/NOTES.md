@@ -6,7 +6,7 @@ about the eye, broad dark propellers; right at a fighter's distance and by night
 
 **Rebuild:** the ship is wholly procedural; nothing is hand-made and nothing must be kept from a rebuild.
 `scripts/aces/aircraft/zeppelin-l30/rebuild.sh`, which runs, in this order: `convert.py` (4 s; OBJs, textures, `.mat`,
-`black.skin`, `model.cfg`), then `scripts/aces/acmaps.py`, then `scripts/aces/acocclusion.py zeppelin-l30` (1 min, always
+`black.skin`, `model.cfg`), then `scripts/aces/acmaps.py`, then `tools/aircraftfu/convert/acocclusion.py zeppelin-l30` (1 min, always
 last). A second run changes nothing. `aircraft.json` was never touched. No `acsurfaces`/`acdetail` recipe: don't add one.
 
 **Left to do:** nothing open before the blind look. What became of the list of 1c09a13f:

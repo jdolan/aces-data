@@ -13,7 +13,7 @@ mkdir -p "$U"
 up() {
   local src=$1 model=$2 n
   n=$(basename "${src%.*}")
-  [ -f "$U/$n.png" ] || "$PY" -I "$HERE/upscale.py" "$src" "$U/$n.png" "$model"
+  [ -f "$U/$n.png" ] || "$PY" -I "$HERE/../../../tools/aircraftfu/convert/upscale.py" "$src" "$U/$n.png" "$model"
 }
 for t in albatros_ciii_F albatros_ciii_w wood2 Mercedes160 Parabellum spandau; do up "$M/$t.png" ultramix-balanced-4x; done
 up "$M/Liveries/ciii1359-16F.png" ultramix-balanced-4x

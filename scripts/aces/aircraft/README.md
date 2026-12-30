@@ -20,9 +20,9 @@ ships is copied from there once it is final.
 
 ## Ambient occlusion
 
-Every still model ships with its ambient occlusion baked into its vertices, by `../acocclusion.py`, which uses
+Every still model ships with its ambient occlusion baked into its vertices, by `tools/aircraftfu/convert/acocclusion.py`, which uses
 quetoo's `aofu.py`. **Bake last, what ships.** Whatever writes an OBJ again drops its greys, so run
-`../acocclusion.py <aircraft>` after it: the conversions that write into `target/` end with it, as do
+`tools/aircraftfu/convert/acocclusion.py <aircraft>` after it: the conversions that write into `target/` end with it, as do
 `artillery.py`, `balloon.py`, `windsock.py`, `shell.py` and `hangar.py`, and one that writes to `build/` needs it once
 its models are copied over and split into their parts. `--all` bakes every still model but the card trees and the grass, whose
 corners are all in the open, so that there is nothing to shade.
@@ -63,7 +63,7 @@ what they change, and change it once. `../acteeth.py`, run by itself, mends noth
 fleet, the worst first: read it before an aircraft is called finished, and look at what it lists before mending,
 since a part's own shape (a windscreen's frame, an engine's fins) steps as well.
 
-`../acthin.py <aircraft>` comes after it, for every aircraft (Jay, 28 December). It only takes triangles out: no part
+`tools/aircraftfu/convert/acthin.py <aircraft>` comes after it, for every aircraft (Jay, 28 December). It only takes triangles out: no part
 is dropped, and no corner is moved. Each part is looked at alone, so a wing that is torn off uncovers nothing that
 went: from 600 directions far off; from beside it, 0.5 to 4 m off, wherever something was not seen from far off, as
 a wing or a hull hides from afar what shows from two metres; and from the pilot's eye and the bomb sight, wherever
@@ -81,7 +81,7 @@ the Caudron G.4 has. A corner that meets another part, as a wing's edge meets it
 taken out, so the two go on sharing their corners. What is seen on one side of the aircraft stays on the other
 too, and so does a triangle of 10 cm2 or more that borders a seen one. Each part is looked at with its company, the
 parts it is fixed to and the control surfaces that hang from it, so thin an aircraft whole. A thinned OBJ is marked,
-is not thinned again, and `../acocclusion.py` leaves it as it is.
+is not thinned again, and `tools/aircraftfu/convert/acocclusion.py` leaves it as it is.
 The pilot's eye is looked from more closely than any place outside, as it is where a player looks for the whole
 flight: from where the `model.cfg` rests it, at the scale of the game's zoom, and from some thousands of places
 within 20 cm of that each way, as the seat moves and the head leans, until more places find next to nothing more.
@@ -111,7 +111,7 @@ The instruments and controls that `../acfittings.py` sets in the Sopwith Triplan
 
 ## Aircraft
 
-`<aircraft>/convert.sh [OUT ...]` converts one aircraft with `../ac2obj.py`, at full detail and with
+`<aircraft>/convert.sh [OUT ...]` converts one aircraft with `tools/aircraftfu/convert/ac2obj.py`, at full detail and with
 its glass. The folder is the aircraft's name in `target/aces/models/aircraft/`. Options and
 defaults are in each script's header: some take a mode (`combined`, `blades`, `left`, `right`)
 because `ac2obj.py` writes one `propeller.obj` per run, and the blades alone are a second run, from
@@ -141,13 +141,12 @@ conversions write only to `build/`, so run it again if their airframes are shipp
 `aircraft.json` mount's `weapon`, `post`, `tip` and `pivot`; `hang`, how the gun hangs when its gunner is
 killed, is chosen by looking.
 
-- `acturn.py` writes a turned copy of an AC3D file, with its objects' locations baked in.
-- `hubsplit.py` splits a combined propeller into blades and hub.
-- `disc.py` and `spindisc.py` make an aircraft's propeller disc.
 - `merge_glass.py` adds a conversion's glass to a committed airframe, without changing a line of it.
-- `normalgen.py --jobs <aircraft>/jobs.py JOB...` writes the aircraft's tangent-space normal maps.
-- `upscale.py`, `upscale4096.py` and `upscale2048.py` upscale a texture with Upscayl, and each
-  aircraft's `upscale.sh` or `runup.sh` runs them over its textures. `halve.py` halves a texture.
+- The tools that the recipes call are in `tools/aircraftfu/convert/`: `acturn.py` writes a turned copy of an AC3D
+  file, with its objects' locations baked in; `hubsplit.py` splits a combined propeller into blades and hub;
+  `disc.py` and `spindisc.py` make a propeller disc; `normalgen.py --jobs <aircraft>/jobs.py JOB...` writes the
+  aircraft's tangent-space normal maps; `upscale.py [--size N]` upscales a texture with Upscayl, capped at 2048
+  px or at N (each aircraft's `upscale.sh` or `runup.sh` runs it over its textures); `halve.py` halves a texture.
 
 ## Buildings
 

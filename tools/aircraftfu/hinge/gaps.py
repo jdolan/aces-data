@@ -5,7 +5,7 @@ distance from each to the surface's nearest face; and the surface's own open edg
 shell if it has them), with their distance to the fixed part."""
 import os, sys
 import numpy as np
-sys.path.insert(0, os.path.join(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..'), 'scripts', 'aces'))
+sys.path.insert(0, os.path.join(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..'), 'tools', 'aircraftfu', 'convert'))
 import acthin
 from scipy.spatial import cKDTree
 

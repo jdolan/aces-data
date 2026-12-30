@@ -8,7 +8,7 @@ absolute, so the copy may live anywhere.
 """
 import argparse, importlib.util, math, os, re
 
-spec = importlib.util.spec_from_file_location('ac2obj', os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..', 'scripts', 'aces', 'ac2obj.py'))
+spec = importlib.util.spec_from_file_location('ac2obj', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'ac2obj.py'))
 ac2obj = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(ac2obj)
 

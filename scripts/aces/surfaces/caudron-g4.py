@@ -31,7 +31,7 @@ DROPS = [r'^g4/(freins|aileH|aileB|propblur[DG]|propdisc[DG])$', r'^rhone[^/]*/m
 SKINS = {
     'texture': dict(
         source='texture.png', material='aircraft/caudron-g4/texture', 
-        # the source's skin taken to 4096 (aircraft/upscale4096.py, remacri-4x), for the ribs and the stripes' edges
+        # the source's skin taken to 4096 (tools/aircraftfu/convert/upscale.py --size 4096, remacri-4x), for the ribs and the stripes' edges
         diffuse='~/Coding/aces-sources/caudron-g4-up/texture.png',
         # struts.py and finishes.py have moved its struts and cowls onto the shared spruce and an aluminium of their own
         rewooded=True,

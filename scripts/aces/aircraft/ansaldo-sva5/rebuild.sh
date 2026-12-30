@@ -15,7 +15,7 @@ trap '"$PY" -I -B "$A/acsaved.py" ansaldo-sva5' EXIT    # the finishes Jay saved
 # first, so that the skins are made for the faces that still wear them
 $PY -I -B "$HERE/finishes.py"
 S=${ACES_SOURCES:-$HOME/Coding/aces-sources}/sva5
-[ -e "$S/up/texture_4096.png" ] || $HEAVY $PY -I "$A/aircraft/upscale4096.py" "$S/dl/x/Ansaldo-SVA5/Models/texture.png" "$S/up/texture_4096.png" upscayl-standard-4x
+[ -e "$S/up/texture_4096.png" ] || $HEAVY $PY -I "$A/../../tools/aircraftfu/convert/upscale.py" --size 4096 "$S/dl/x/Ansaldo-SVA5/Models/texture.png" "$S/up/texture_4096.png" upscayl-standard-4x
 $PY -I -B "$HERE/plywood.py"
 $PY -I -B "$HERE/cockpit.py" board
 $HEAVY $PY -I -B "$A/acsurfaces.py" build "$A/surfaces/ansaldo-sva5.py"
@@ -24,7 +24,7 @@ $HEAVY $PY -I -B "$A/acdetail.py" build "$A/detail/ansaldo-sva5.py"
 $PY -I -B "$HERE/relief.py"
 $PY -I -B "$HERE/cockpit.py" glass
 # the ambient occlusion of what ships: whatever writes an OBJ again drops it
-$PY -I -B "$A/acocclusion.py" ansaldo-sva5
+$PY -I -B "$A/../../tools/aircraftfu/convert/acocclusion.py" ansaldo-sva5
 # last, what each part hides of itself goes (NOTES.md): 41,004 triangles to 39,225
-$PY -I -B "$A/acthin.py" ansaldo-sva5
+$PY -I -B "$A/../../tools/aircraftfu/convert/acthin.py" ansaldo-sva5
 echo done

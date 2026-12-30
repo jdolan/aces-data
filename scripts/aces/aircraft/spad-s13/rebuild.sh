@@ -17,6 +17,6 @@ trap '"$PY" -I -B "$A/acsaved.py" spad-s13' EXIT    # the finishes Jay saved
 "$HEAVY" "$PY" -I -B acsurfaces.py build surfaces/spad-s13.py
 "$HEAVY" "$PY" -I -B acdetail.py build detail/spad-s13.py
 "$PY" -I -B acmaps.py --list
-"$PY" -I -B acocclusion.py spad-s13    # last: a bake follows whatever writes an OBJ
+"$PY" -I -B ../../tools/aircraftfu/convert/acocclusion.py spad-s13    # last: a bake follows whatever writes an OBJ
 # last, what each part hides of itself goes (NOTES.md): 112,105 triangles to 90,472
-"$PY" -I -B acthin.py spad-s13
+"$PY" -I -B ../../tools/aircraftfu/convert/acthin.py spad-s13

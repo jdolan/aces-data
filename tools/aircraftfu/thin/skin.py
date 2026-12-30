@@ -12,7 +12,7 @@ A closed body that stands a millimetre from another has no open edge, counts not
 import collections, glob, os, sys
 import numpy as np
 from scipy.spatial import cKDTree
-sys.path.insert(0, os.environ.get('ACES_SCRIPTS', os.path.join(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..'), 'scripts', 'aces')))
+sys.path.insert(0, os.environ.get('ACES_SCRIPTS', os.path.join(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..'), 'tools', 'aircraftfu', 'convert')))
 import acthin
 
 directory = sys.argv[1].rstrip('/')

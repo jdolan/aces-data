@@ -1,8 +1,8 @@
-"""The AC3D importer (FlightGear's models): reads with scripts/aces/ac2obj.py, converts with it. Its pieces are the file's objects."""
+"""The AC3D importer (FlightGear's models): reads with tools/aircraftfu/convert/ac2obj.py, converts with it. Its pieces are the file's objects."""
 import os, re, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-SCRIPTS = os.path.normpath(os.path.join(HERE, '..', '..', '..', 'scripts', 'aces'))
+SCRIPTS = os.path.normpath(os.path.join(HERE, '..', 'convert'))
 sys.path.insert(0, SCRIPTS)
 EXTENSIONS = ('.ac',)
 

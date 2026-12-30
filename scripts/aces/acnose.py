@@ -117,6 +117,7 @@ def line(aircraft):
     canvas are looked at: a corner is painted or not by its own texel, an edge whose ends differ is cut where the
     paint ends along it, once for the faces on both sides of it, and each piece goes to the material that most of
     its texels are."""
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'tools', 'aircraftfu', 'convert'))
     import acthin, acmend
     folder = aircraft if os.sep in aircraft else os.path.join(ROOT, 'target', 'aces', 'models', 'aircraft', aircraft)
     aircraft = os.path.basename(os.path.normpath(folder))

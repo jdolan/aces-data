@@ -66,7 +66,7 @@ Default serial A.8226 stays. `.mat` values come from the recipes, but for cowl.m
     Checked offline, by the processor's own pictures (`aces-sources/tools/mend/look.py`: no GPU, so not the game's
     light), each kind of place before and after. Not seen in the game.
 - **29 December: thinned.** It had 179,910 triangles all-in (175,070 without the observer's gun and post, which
-  `check.py` leaves out). `../../acthin.py sopwith-strutter` takes out what nobody can see and the corners that a flat
+  `check.py` leaves out). `tools/aircraftfu/convert/acthin.py sopwith-strutter` takes out what nobody can see and the corners that a flat
   area does not need: it has 133,840 (129,004). The airframe went from 93,321 to 69,016 (7,654 of them unseen), the
   tail from 13,559 to 10,219, the wings from 19,158 and 18,998 to 13,288 and 13,023, the four ailerons from 11,098 to
   8,442, the elevator from 4,844 to 2,838, the rudder from 2,040 to 1,396, the wheels from 6,080 to 5,174, the

@@ -4,7 +4,7 @@ bottom Y0..Y1 is z, toward the left wing): to the left each face in a colour for
 to the right the paint that it wears (its diffuse map). The outermost face at each place. MODELS= is the models'
 folder, the worktree's by default. The processor alone: no GPU."""
 import sys, os
-sys.path[:0] = [os.path.join(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..'), 'scripts', 'aces')]
+sys.path[:0] = [os.path.join(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..'), 'tools', 'aircraftfu', 'convert')]
 import numpy as np
 from PIL import Image
 import acthin
