@@ -196,8 +196,8 @@ The Spandaus are the Albatros D.III's, slotted jacket and breech, set at this ai
 scripts/aces/acborrow.py, after its surface maps, in place of its two guns, a bare cage. They draw the D.III's
 textures and are under its licence, models-albatros-d3.license.txt.
 
-The aircraft is thinned (2026-12-30), by scripts/aces/acthin.py, of the triangles that a part hides
-itself, from every direction outside it and from the pilot's eye wherever the seat and the head put it: it
-had 27,576 triangles in all its parts and has 23,185. Triangles are only taken out: no part is dropped, no
-corner is moved, and each vertex keeps the occlusion that was baked for it. The occlusion was baked afresh
-first.
+The aircraft is thinned (2026-12-30), by scripts/aces/acthin.py, of the triangles that a part hides itself,
+from every direction outside it, far off and close by, and from the pilot's eye wherever the seat and the
+head put it: it had 27,576 triangles in all its parts and has 23,889. Triangles are only taken out: no part
+is dropped, no corner is moved, and each vertex keeps the occlusion that was baked for it. The occlusion
+was baked afresh first.

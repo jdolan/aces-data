@@ -161,7 +161,7 @@ classed by place and colour. Its default is painted from the clean skins by the 
 DEFAULT, as aclivery.py painted it, and every livery likewise; the D.VIIF wears its model.
 
 The aircraft is thinned (2026-12-29), by scripts/aces/acthin.py, of the triangles that a part hides itself,
-from every direction outside it and from the pilot's eye wherever the seat and the head put it: it had
-141,909 triangles in all its parts and has 134,304. Triangles are only taken out: no part is dropped, no
-corner is moved, and each vertex keeps the occlusion that was baked for it. The D.VIIF
+from every direction outside it, far off and close by, and from the pilot's eye wherever the seat and the
+head put it: it had 141,909 triangles in all its parts and has 136,014. Triangles are only taken out: no
+part is dropped, no corner is moved, and each vertex keeps the occlusion that was baked for it. The D.VIIF
 wears this model.

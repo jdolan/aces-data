@@ -178,7 +178,7 @@ class shines with a highlight of its own. A rotary at the nose of its nacelle th
 over the nacelle and the booms. Its engine's texture is shared by its cylinders, and laid in the texture.
 
 The aircraft is thinned (2026-12-29), by scripts/aces/acthin.py, of the triangles that a part hides itself,
-from every direction outside it and from the pilot's eye wherever the seat and the head put it: it had
-146,151 triangles in all its parts and has 141,753. Triangles are only taken out: no part is dropped, no
-corner is moved, and each vertex keeps the occlusion that was baked for it.
-The occlusion was baked afresh first. Its rotary was thinned and collapsed two days before.
+from every direction outside it, far off and close by, and from the pilot's eye wherever the seat and the
+head put it: it had 146,151 triangles in all its parts and has 142,007. Triangles are only taken out: no
+part is dropped, no corner is moved, and each vertex keeps the occlusion that was baked for it. The
+occlusion was baked afresh first. Its rotary was thinned and collapsed two days before.

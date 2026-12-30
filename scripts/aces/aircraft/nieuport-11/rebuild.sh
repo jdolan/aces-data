@@ -20,5 +20,5 @@ cd "$A"
 # this repository's own Lewis in place of the model's, and the occlusion of what ships, last
 "$PYTHON" -I -B aclewis.py nieuport-11
 "$PYTHON" -I -B acocclusion.py nieuport-11
-# last, what each part hides of itself goes (NOTES.md): 91,379 triangles to 91,010
+# last, what each part hides of itself goes (NOTES.md): 91,379 triangles to 91,019
 "$PYTHON" -I -B acthin.py nieuport-11

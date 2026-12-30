@@ -25,5 +25,5 @@ $PY scripts/aces/acsurfaces.py mats scripts/aces/surfaces/raf-se5a.py
 # this repository's own Lewis in place of the model's, and the occlusion of what ships, last
 $PY scripts/aces/aclewis.py raf-se5a
 $PY scripts/aces/acocclusion.py raf-se5a
-# last, what each part hides of itself goes (NOTES.md): 47,316 triangles to 32,952
+# last, what each part hides of itself goes (NOTES.md): 47,316 triangles to 34,920
 $PY scripts/aces/acthin.py raf-se5a

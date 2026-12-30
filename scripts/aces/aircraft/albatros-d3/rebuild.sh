@@ -23,6 +23,6 @@ $HEAVY $PY -I -B "$A/acdetail.py" build "$A/detail/albatros-d3.py"
 $PY -I -B "$A/acsurfaces.py" mats "$A/surfaces/albatros-d3.py"
 $PY -I -B "$HERE/varnish.py" "$ROOT/target/aces"
 $PY -I -B "$A/acocclusion.py" albatros-d3
-# last, what each part hides of itself goes (NOTES.md): 11,013 triangles to 9,551
+# last, what each part hides of itself goes (NOTES.md): 11,013 triangles to 9,776
 $PY -I -B "$A/acthin.py" albatros-d3
 echo done

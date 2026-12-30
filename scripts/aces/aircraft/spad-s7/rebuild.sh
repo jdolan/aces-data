@@ -19,6 +19,6 @@ for f in $(git status --short $D | awk '$1 == "M" {print $2}' | grep '\.mat$' | 
 $P $A/acsaved.py spad-s7          # the finishes Jay saved
 # the ambient occlusion of what ships: whatever writes an OBJ again drops it
 $P $A/acocclusion.py spad-s7
-# last, what each part hides of itself goes (NOTES.md): 78,317 triangles to 74,594
+# last, what each part hides of itself goes (NOTES.md): 78,317 triangles to 74,881
 $P $A/acthin.py spad-s7
 git status --short

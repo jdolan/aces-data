@@ -48,3 +48,9 @@
   airframe had 23,352 and has 19,830. The rotary keeps 74,332 of 75,574: nearly all of it shows. Looked at in 543
   pictures before and after: 3 pixels of 375 million differ; from 49 places of the seat, none of 4,050 pictures shows
   sky. Not seen in the game.
+- **30 December: thinned anew, with a look from beside.** Before anything goes, `acthin.py` now also looks from 0.5 to 4
+  m off at what it did not see from far off, as a wing, a hull or a neighbour can hide from afar what shows from close
+  by. It gives back 492 triangles: 118,905 to 114,206, where the thinning before left 113,714. Thinned from the OBJs of
+  db49091c. Looked at old against new from 3,444 places round all that went, 0.5 to 4 m off: 15 pixels of 2,756 million
+  differ in all the 3,987 pictures, none in patches, no pixels of sky through the skin; from the seat, no pixels of sky
+  in 4,050 pictures. The figures above are the thinning before this one. Not seen in the game.
