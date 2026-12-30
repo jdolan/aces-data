@@ -1565,7 +1565,7 @@ def weights(p, t):
 def flatten(mesh, flat=FLAT, paint=PAINT, shade=SHADE, grey=GREY, rounds=8, turn=TURN, keep=None):
     """Takes out each corner that its surface does not need: one whose triangles can be drawn from a neighbour and
     leave every point that the surface went through within `flat` of it, with the paint, the shading and the baked
-    occlusion where they were, the occlusion measured at the point itself as well. A corner on an edge of the
+    occlusion where they were, each measured at the point itself as well. A corner on an edge of the
     surface, or on a line where its paint, its shading or its material parts, goes only along that line, and only if
     the line stays within `flat` too; one where three such lines meet stays.
 
@@ -1732,17 +1732,24 @@ def flatten(mesh, flat=FLAT, paint=PAINT, shade=SHADE, grey=GREY, rounds=8, turn
             nearest = far.argmin(axis=1)
             if far[np.arange(len(points)), nearest].max() > flat:
                 continue
-            # and the occlusion baked at the point is what the triangles drawn over it give there. The fit above is
-            # over three dimensions: where the surface bends by a degree or two beside the point, it takes the bend
-            # for the cause of a step in the occlusion there, and the step was drawn out over the next triangle (the
-            # Sopwith Snipe's centre section beside the trim of its cut-out: a shadow 3 cm wide where a line was)
+            # and the occlusion baked at the point, its paint and its shading are what the triangles drawn over it
+            # give there. The fit above is over three dimensions: where the surface bends by a degree or two beside
+            # the point, it takes the bend for the cause of a step there, and the step was drawn out over the next
+            # triangle (in the occlusion, the Sopwith Snipe's centre section beside the trim of its cut-out: a shadow
+            # 3 cm wide where a line was; in the shading, the Sopwith Camel's tailplane, flat beneath to 3 mm from
+            # its hinge and round from there: the corner where the round begins went, and a triangle a metre long
+            # was lit 8 degrees off at that end)
             for i in np.nonzero(far[0] <= flat)[0]:
                 if size_now[i] <= 1e-13:
                     continue
                 kind = list(fw[stay[i]])
                 own = kind[where[i]]
                 kind[where[i]] = to[own]
-                if abs(weights(V[v], new[i]) @ greys[kind, 0] - greys[own, 0]) > grey:
+                share = weights(V[v], new[i])
+                faces = share @ shades[kind]
+                if abs(share @ greys[kind, 0] - greys[own, 0]) > grey or \
+                        np.abs(share @ uvs[kind] - uvs[own]).max() > paint or \
+                        np.abs(faces / max(np.linalg.norm(faces), 1e-30) - shades[own]).sum() > shade:
                     ok = False
                     break
             if not ok:
