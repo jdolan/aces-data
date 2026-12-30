@@ -99,6 +99,13 @@ def build(name, cfg, out, res, wheel, hub, centre, assign, like):
             mn, mx = pv.min(axis=0), pv.max(axis=0)
             pad = np.maximum(0, 0.2 - (mx - mn)) / 2                     # a flat surface still has a body to hit
             boxes.append(dict(zone=zone, mins=[round(float(x), 3) for x in mn - pad], maxs=[round(float(x), 3) for x in mx + pad]))
+    for part in cfg.get('_extra_parts', []):                        # the surfaces on a second wing and the ribs that turn with a surface have a hit box too
+        zone = {'aileron': 'ailerons', 'elevator': 'elevator', 'rudder': 'rudder'}.get(part.get('driver'))
+        if zone and os.path.exists(os.path.join(out, part['model'])):
+            pv = hinges.read_vertices(os.path.join(out, part['model']))
+            mn, mx = pv.min(axis=0), pv.max(axis=0)
+            pad = np.maximum(0, 0.2 - (mx - mn)) / 2
+            boxes.append(dict(zone=zone, mins=[round(float(x), 3) for x in mn - pad], maxs=[round(float(x), 3) for x in mx + pad]))
     boxes.append(dict(zone='airframe', mins=[round(float(lo[0]), 3), -0.45, round(float(lo[2] + 0.9), 3)], maxs=[round(float(hi[0] - 1.6), 3), 0.45, round(float(hi[2]), 3)]))
     boxes.append(dict(zone='airframe', mins=[round(float(lo[0] + 0.45 * length), 3), round(float(lo[1]), 3), round(float(lo[2] + 0.9), 3)],
                       maxs=[round(float(hi[0] - 0.3), 3), round(float(hi[1]), 3), round(float(hi[2]), 3)]))
@@ -108,6 +115,7 @@ def build(name, cfg, out, res, wheel, hub, centre, assign, like):
             h = res[stem]
             e = dict(name=stem, model=stem + '.obj', driver=h['driver'], pivot=h['pivot'], axis=h['axis'], travel=h['travel'])
             plist.append(e)
+    plist += cfg.get('_extra_parts', [])
     if wheel:
         plist.append(dict(name='wheels', model='wheels.obj', driver='wheels', pivot=wheel['pivot'], axis=wheel['axis'], radius=wheel['radius']))
     lines = ['{']

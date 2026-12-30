@@ -90,8 +90,18 @@ def main(argv):
     if scale != 1.0:
         conv['scale'] = scale
     imp.convert(original, out, name, assign, conv)
+    cfg['_extra_parts'] = conv.get('extra_parts', [])
+    if conv.get('hub_printed'):
+        hub = conv['hub_printed']                                  # the converter's own: where the propeller's mesh has its hub in the airframe's coordinates
+        guessed.append('propeller hub %s: the converter\'s' % hub)
     guessed += conv.get('notes', [])
 
+    for stem in list(absent):
+        if os.path.exists(os.path.join(out, stem + '.obj')):
+            absent.remove(stem); missing.remove(stem)
+            guessed.append('%s found by the format\'s animation, inside the airframe\'s mesh, and lifted out of it' % stem)
+    if 'wheels' in assign and not os.path.exists(os.path.join(out, 'wheels.obj')):
+        missing.append('wheels as a part of their own (%s found, but the converter left them in the airframe: acwheels.py lifts them)' % assign['wheels'])
     res = {}
     airframe = os.path.join(out, name + '.obj')
     for stem in ('aileron-left', 'aileron-right', 'elevator', 'rudder'):
@@ -159,6 +169,8 @@ def main(argv):
         for l in lines:
             print('    - ' + l)
     print('  triangles: %d in %d OBJs' % (tris, len(sizes)))
+    if tris > 250000:
+        print('  WARNING: %d triangles is %d over the 250,000 an aircraft may have (thinning takes out only what is never seen; more than that is a decimation, which is a person\'s choice)' % (tris, tris - 250000))
     return 1 if failed else 0
 
 
