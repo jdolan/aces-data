@@ -1,0 +1,73 @@
+// London's trucks and trains, a part that src/tools/aces_traffic.py writes, and puts into each of the map's matches: a
+// train on each line of its railway, and two convoys of lorries for each team on the roads from its aerodromes.
+// The Sortie page's template holds them all (aces-data's scripts/aces/sortie.py); a campaign's missions hold none.
+
+// the kings-cross line, from its end at kings-cross1
+{
+	"classname" "func_train_team1"
+	"consist" "jinty closed-rail-car closed-rail-car"
+	"origin" "-4016.9 4870.5 33.9"
+	"angle" "57"
+	"target" "kings-cross2"
+}
+
+// the london-bridge line, from its end at london-bridge1
+{
+	"classname" "func_train_team1"
+	"consist" "jinty closed-rail-car closed-rail-car"
+	"origin" "-1480.0 96.4 12.3"
+	"angle" "325"
+	"target" "london-bridge2"
+}
+
+// the convoy from Hampstead Heath
+{
+	"classname" "func_vehicle_team1"
+	"vehicle" "liberty-truck"
+	"group" "convoy1_1"
+	"origin" "-7129.3 6196.0 84.9"
+	"angle" "185"
+	"target" "r2f1"
+}
+{
+	"classname" "func_vehicle_team1"
+	"vehicle" "liberty-truck"
+	"group" "convoy1_1"
+	"origin" "-7115.3 6197.2 85.5"
+	"angle" "185"
+	"target" "r2f1"
+}
+{
+	"classname" "func_vehicle_team1"
+	"vehicle" "liberty-truck"
+	"group" "convoy1_1"
+	"origin" "-7101.4 6198.4 86.1"
+	"angle" "185"
+	"target" "r2f1"
+}
+
+// the convoy from Blackheath
+{
+	"classname" "func_vehicle_team1"
+	"vehicle" "liberty-truck"
+	"group" "convoy1_2"
+	"origin" "4357.6 -3295.8 45.5"
+	"angle" "185"
+	"target" "r30f1"
+}
+{
+	"classname" "func_vehicle_team1"
+	"vehicle" "liberty-truck"
+	"group" "convoy1_2"
+	"origin" "4371.6 -3294.6 45.4"
+	"angle" "185"
+	"target" "r30f1"
+}
+{
+	"classname" "func_vehicle_team1"
+	"vehicle" "liberty-truck"
+	"group" "convoy1_2"
+	"origin" "4385.5 -3293.4 45.4"
+	"angle" "185"
+	"target" "r30f1"
+}
