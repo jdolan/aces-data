@@ -163,14 +163,36 @@ def layers_of_earthworks(made, rails, size, z_low, z_high):
             "grids": (z, bed, full)}
 
 
-def water(xcf, plan_file, out, land_file, size, z_low, z_high, work, rails=None):
+def quantise(value, step):
+    """16-bit values rounded to a multiple of `step`, so that the file's lowest bits are not noise: monotone, so that a surface that ran downhill still does."""
+    if step <= 1:
+        return value.astype(np.uint16)
+    return np.minimum(np.round(value / step) * step, 65535).astype(np.uint16)
+
+
+def airfield_layer(dump_file, graded_file, n, z_low, z_high, grow=4):
+    """The layer `heightmap-airfields` as it is repainted: the ground as the build has it (the graded heightmap, 16 bits, at its own pixels, resampled to the layer's)
+    wherever the old layer had any opacity and `grow` pixels beyond, fully opaque, and transparent elsewhere. Returns (16-bit values, mask)."""
+    from PIL import Image
+    from scipy import ndimage
+    old = np.fromfile(dump_file, np.uint8).reshape(n, n, 4)
+    mask = ndimage.binary_dilation(old[..., 3] > 0, structure=np.ones((3, 3), dtype=bool), iterations=grow)
+    graded = np.asarray(Image.open(graded_file)).astype(np.float64) / 65535.0
+    m = graded.shape[0]
+    index = np.arange(n) * (m - 1) / (n - 1)
+    rows, cols = np.meshgrid(index, index, indexing="ij")
+    ground = ndimage.map_coordinates(graded, [rows, cols], order=1, mode="nearest")
+    return np.round(ground * 65535).astype(np.uint16), mask
+
+
+def water(xcf, plan_file, out, land_file, size, z_low, z_high, work, rails=None, airfields=None, step=1, base_step=0):
     """Writes the new .xcf. Returns what it put in the two layers, for the measurements."""
     made = prepare(plan_file, land_file, z_low, z_high)
     value, alpha = made["value"], made["alpha"]
     n = value.shape[0]
     os.makedirs(work, exist_ok=True)
     gray = np.empty((n, n, 4), np.uint16)
-    gray[..., 0] = gray[..., 1] = gray[..., 2] = value
+    gray[..., 0] = gray[..., 1] = gray[..., 2] = quantise(value, base_step or step)
     gray[..., 3] = 65535
     gray.tofile(os.path.join(work, "heightmap.rgba16"))
     paint = np.zeros((n, n, 4), np.uint16)
@@ -184,10 +206,17 @@ def water(xcf, plan_file, out, land_file, size, z_low, z_high, work, rails=None)
             value, mask = made["rails"][name]
             if mask.any():
                 pixels = np.zeros((n, n, 4), np.uint16)
-                pixels[..., 0] = pixels[..., 1] = pixels[..., 2] = np.where(mask, value, 0)
+                pixels[..., 0] = pixels[..., 1] = pixels[..., 2] = np.where(mask, quantise(value, step), 0)
                 pixels[..., 3] = np.where(mask, 65535, 0)
                 pixels.tofile(os.path.join(work, name + ".rgba16"))
                 new.append(name)
+    if airfields:
+        value, mask = airfield_layer(airfields[0], airfields[1], n, z_low, z_high)
+        pixels = np.zeros((n, n, 4), np.uint16)
+        pixels[..., 0] = pixels[..., 1] = pixels[..., 2] = np.where(mask, quantise(value, step), 0)
+        pixels[..., 3] = np.where(mask, 65535, 0)
+        pixels.tofile(os.path.join(work, "heightmap-airfields.rgba16"))
+        made["airfields"] = (value, mask)
     run_gimp(WRITE, dict(RETRO_XCF=os.path.abspath(xcf), RETRO_DIR=work, RETRO_OUT=os.path.abspath(out), RETRO_NEW=",".join(new)), work, 1800)
     return made
 
@@ -207,6 +236,9 @@ def main(argv=None):
     w.add_argument("--z-range", type=float, nargs=2, required=True)
     w.add_argument("--work", default=None)
     w.add_argument("--rails", help="the railway's _rails.ent: its earthworks and the roads' ramps become the layers heightmap-rails and heightmap-roads")
+    w.add_argument("--airfields", nargs=2, metavar=("DUMP", "GRADED"), help="repaints the layer heightmap-airfields: its old dump (NN-heightmap-airfields.rgba) and the graded heightmap png")
+    w.add_argument("--step", type=int, default=1, help="rounds the heights to a multiple of this many 16-bit counts (3 is 0.018 units over 400)")
+    w.add_argument("--base-step", type=float, default=0, help="the same for the layer heightmap alone, whose size in the file is most of it (163.84 is a quarter unit over 400, which a water level is already a multiple of)")
     w.add_argument("--roads", help="the terrain map (red: the roads), for the ramps")
     a = p.parse_args(argv)
     if a.command == "dump":
@@ -220,7 +252,7 @@ def main(argv=None):
     if a.rails:
         from PIL import Image
         rails = (a.rails, np.asarray(Image.open(a.roads).convert("RGB").getchannel("R")) > 127)
-    water(a.xcf, a.plan, a.out, a.land, a.size, a.z_range[0], a.z_range[1], work, rails)
+    water(a.xcf, a.plan, a.out, a.land, a.size, a.z_range[0], a.z_range[1], work, rails, a.airfields, a.step, a.base_step)
     print("wrote", a.out)
     return 0
 
