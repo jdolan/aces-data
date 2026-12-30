@@ -59,7 +59,7 @@ def ours(name):
         f = line.split()
         if len(f) > 1 and f[0] == "roughness":
             roughness = f[1]
-    steps = flow.build(name, s, DIRS, exists=lambda p: os.path.exists(os.path.join(MAPS, p)), roughness=roughness)
+    steps = flow.build(name, s, DIRS, exists=lambda p: os.path.exists(os.path.join(MAPS, p)), roughness=roughness, share=0)
     return [[(st.program, st.args) for st in step.stages] for step in steps]
 
 
@@ -87,3 +87,17 @@ class FlowTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class SharingTest(unittest.TestCase):
+
+    def test_the_seasons_of_a_picture_share_and_the_last_lets_go(self):
+        s = json.load(open(os.path.join(MAPS, "cappy.json")))
+        steps = flow.build("cappy", s, DIRS, exists=lambda p: True, share=4)
+        for prefix in ("ground-", "ring-"):
+            mine = [st for st in steps if st.name in [prefix + season for season in flow.SEASONS]]
+            self.assertEqual(len(mine), 4)
+            for st in mine:
+                args = st.stages[0].args
+                self.assertEqual(args[args.index("--share") + 1], "4")
+                self.assertEqual("--share-last" in args, st.name == prefix + flow.SEASONS[-1])
