@@ -72,6 +72,13 @@ axes:
 arcs:
 	python3 scripts/aces/acarcs.py --check
 
+# Each map's own manifest, maps/<name>.mf in its pk3, lists only files that aces ships: a client asks its server at
+# each load for every file it lists that the client lacks, and a texture renamed or removed after the map was zipped is
+# in no installation: scripts/aces/checkmapmanifests.py. Publishing runs it first.
+.PHONY: map-manifests
+map-manifests:
+	python3 scripts/aces/checkmapmanifests.py
+
 .PHONY: manifest
 manifest:
 	@for game in $(GAME_DIRS); do \
