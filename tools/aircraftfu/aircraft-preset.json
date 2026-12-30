@@ -1,0 +1,12 @@
+{
+  "comment": "One gentle preset for an aircraft's sheets, for importer/maps.py (matfu's functions): low strength and a low cutoff keep panel lines and lettering from becoming relief. Sheets do not tile, so the maps are made with tiling off.",
+  "normal_convention": "DirectX",
+  "height_convention": "Heightmap",
+  "generate_height": true,
+  "tiling": false,
+  "params": {
+    "normal_strength": 0.5, "n_freq_cutoff": 0.2, "n_freq_low_gain": 1.0, "n_freq_high_gain": 0.35,
+    "h_strength": 1.0, "h_freq_cutoff": 0.3, "h_freq_low_gain": 1.0, "h_freq_high_gain": 1.0,
+    "s_input_black": 0.0, "s_input_white": 1.0, "s_output_black": 0.15, "s_output_white": 0.7, "s_cavity_strength": 0.4
+  }
+}

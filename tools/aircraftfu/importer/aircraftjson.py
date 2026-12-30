@@ -1,0 +1,169 @@
+"""aircraft.json for an imported aircraft: the geometry measured from the OBJs, the figures told, and a first estimate of the rest copied from
+`like` (a finished aircraft) and marked estimated. The Flight agent proves and tunes what is estimated. -> (text, notes)."""
+import json, math
+import numpy as np
+from importer import hinges, checks
+
+
+def fmt(v):
+    return json.dumps(v)
+
+
+def build(name, cfg, out, res, wheel, hub, centre, assign, like):
+    import os
+    notes = dict(defaulted=[], guessed=[], failed=[])
+    airframe = hinges.read_vertices(os.path.join(out, name + '.obj'))
+    every = [airframe]
+    for stem in list(res) + ['wheels']:
+        p = os.path.join(out, stem + '.obj')
+        if os.path.exists(p):
+            every.append(hinges.read_vertices(p))
+    prop_path = os.path.join(out, 'propeller.obj')
+    allv = np.concatenate(every)
+    lo, hi = allv.min(axis=0), allv.max(axis=0)
+    length = hi[0] - lo[0]
+    # the wing area: the up-facing faces outside the fuselage and ahead of the tail, projected on the ground
+    v, f = checks.read_obj(os.path.join(out, name + '.obj'))
+    tri = v[f]
+    n = np.cross(tri[:, 1] - tri[:, 0], tri[:, 2] - tri[:, 0])
+    area_z = n[:, 2] / 2
+    mid = tri.mean(axis=1)
+    sel = (area_z > 0) & (np.abs(mid[:, 1]) > 0.5) & (mid[:, 0] > lo[0] + 0.3 * length)
+    # a two-sided surface is written twice, facing each way: the up-facing copies are counted once
+    wing_area = float(area_z[sel].sum())
+    for stem in ('aileron-left', 'aileron-right'):
+        if stem in res:
+            av, af = checks.read_obj(os.path.join(out, stem + '.obj'))
+            t = av[af]
+            az = np.cross(t[:, 1] - t[:, 0], t[:, 2] - t[:, 0])[:, 2] / 2
+            wing_area += float(az[az > 0].sum())
+    wing_area = round(wing_area, 1)
+    notes['guessed'].append('wingArea %.1f m^2 from the up-facing surface outside the fuselage' % wing_area)
+    d = {}
+    d['title'] = cfg.get('title', name)
+    d['nations'] = cfg.get('nations', [])
+    # the figures: copied from `like` at the same wing loading unless told
+    lk = like or {}
+    loading = lk.get('mass', 0) / lk.get('wingArea', 1) if lk else None
+    if 'mass' in cfg:
+        mass = cfg['mass']
+        speed = math.sqrt((mass / wing_area) / loading) if loading else 1.0
+        notes['guessed'].append('speeds scaled by %.3f, the root of the wing-loading ratio, for the told mass' % speed)
+    else:
+        mass = round(loading * wing_area) if loading else 800
+        speed = 1.0
+        notes['defaulted'].append('mass %d kg: %s\'s wing loading (%.1f kg/m^2) times the wing area; the speeds carry over unchanged' % (mass, cfg.get('like'), loading or 0))
+    empty = cfg.get('emptyMass', round(mass * lk.get('emptyMass', 0.8 * mass) / lk.get('mass', mass)) if lk else round(0.8 * mass))
+    if 'emptyMass' not in cfg:
+        notes['defaulted'].append('emptyMass %d kg: the same share of the mass as %s' % (empty, cfg.get('like')))
+    est = '(estimated: copied from %s)' % cfg.get('like')
+    L = [None]
+    seat = cfg.get('seat')
+    seatwhy = 'told'
+    if not seat:
+        seat, seatwhy = guess_seat(out, name, hub, centre, cfg)
+        notes['guessed'].append('seat %s' % seatwhy)
+    # geometry
+    wheels_pos = [wheel['pivot'][0], 0, round(wheel['lowest'], 4)] if wheel else [0, 0, round(float(lo[2]), 4)]
+    track = round(float(wheel_track(os.path.join(out, 'wheels.obj'))), 3) if wheel else 0.0
+    rear = airframe[airframe[:, 0] < lo[0] + 0.25 * length]
+    skid_pt = rear[rear[:, 2].argmin()] if len(rear) else lo
+    skid = [round(float(skid_pt[0]), 4), 0, round(float(skid_pt[2]), 4)]
+    if abs(skid[0] - wheels_pos[0]) < 0.1:
+        notes['failed'].append('wheels and skid at the same x (the game refuses it)')
+    radius = 0.0
+    if os.path.exists(prop_path):
+        pv = hinges.read_vertices(prop_path)
+        radius = float(np.sqrt(pv[:, 1] ** 2 + pv[:, 2] ** 2).max())
+    props = [dict(model='propeller', hub=[round(float(x), 4) for x in hub] if hub else [0, 0, 0], spin=1, radius=round(radius, 3))]
+    notes['defaulted'].append('propeller spin +1 (turns as a right-hand screw: look at the first flight)')
+    half = max(hi[0] - lo[0], hi[1] - lo[1]) / 2
+    bounds = dict(mins=[round(float(-length / 2), 2), round(float(-length / 2), 2), round(float(lo[2]), 2)],
+                  maxs=[round(float(length / 2), 2), round(float(length / 2), 2), round(float(hi[2]), 2)])
+    sx, sy, sz = seat
+    boxes = [dict(zone='pilot', mins=[round(sx - 0.45, 3), -0.27, round(sz - 0.25, 3)], maxs=[round(sx + 0.65, 3), 0.27, round(sz + 0.85, 3)])]
+    if hub:
+        boxes.append(dict(zone='engine', mins=[round(hub[0] - 1.45, 3), -0.42, round(hub[2] - 0.45, 3)], maxs=[round(hub[0] - 0.1, 3), 0.42, round(hub[2] + 0.85, 3)]))
+    for stem, zone in (('elevator', 'elevator'), ('rudder', 'rudder'), ('aileron-left', 'ailerons'), ('aileron-right', 'ailerons')):
+        p = os.path.join(out, stem + '.obj')
+        if os.path.exists(p):
+            pv = hinges.read_vertices(p)
+            mn, mx = pv.min(axis=0), pv.max(axis=0)
+            pad = np.maximum(0, 0.2 - (mx - mn)) / 2                     # a flat surface still has a body to hit
+            boxes.append(dict(zone=zone, mins=[round(float(x), 3) for x in mn - pad], maxs=[round(float(x), 3) for x in mx + pad]))
+    boxes.append(dict(zone='airframe', mins=[round(float(lo[0]), 3), -0.45, round(float(lo[2] + 0.9), 3)], maxs=[round(float(hi[0] - 1.6), 3), 0.45, round(float(hi[2]), 3)]))
+    boxes.append(dict(zone='airframe', mins=[round(float(lo[0] + 0.45 * length), 3), round(float(lo[1]), 3), round(float(lo[2] + 0.9), 3)],
+                      maxs=[round(float(hi[0] - 0.3), 3), round(float(hi[1]), 3), round(float(hi[2]), 3)]))
+    plist = []
+    for stem in ('aileron-left', 'aileron-right', 'rudder', 'elevator'):
+        if stem in res:
+            h = res[stem]
+            e = dict(name=stem, model=stem + '.obj', driver=h['driver'], pivot=h['pivot'], axis=h['axis'], travel=h['travel'])
+            plist.append(e)
+    if wheel:
+        plist.append(dict(name='wheels', model='wheels.obj', driver='wheels', pivot=wheel['pivot'], axis=wheel['axis'], radius=wheel['radius']))
+    lines = ['{']
+    lines.append('  // %s, imported by aircraftfu from %s.' % (d['title'], os.path.basename(cfg['original'])))
+    lines.append('  // TOLD: ' + ', '.join(k for k in ('title', 'nations', 'like', 'span', 'mass', 'emptyMass', 'guns', 'seat') if k in cfg) + '. MEASURED from the model: bounds, wingArea,')
+    lines.append('  // wheels, skid, track, propellers (hub, radius), hit boxes, and each part\'s pivot and axis. GUESSED: seat (weakest), the propeller\'s spin, travel.')
+    lines.append('  // ESTIMATED, copied from %s and marked so: every figure of the flight that is not told. The Flight agent proves them and tunes them.' % cfg.get('like', '(no like given)'))
+    lines.append('  "title": %s,' % fmt(d['title']))
+    lines.append('  "nations": %s,' % fmt(d['nations']))
+    lines.append('  "mass": %s,  // %s' % (fmt(mass), 'told' if 'mass' in cfg else 'estimated: ' + str(cfg.get('like')) + '\'s wing loading'))
+    lines.append('  "emptyMass": %s,' % fmt(empty))
+    for k in ('crew', 'bullets'):
+        lines.append('  "%s": %s,' % (k, fmt(lk.get(k, 1))))
+    lines.append('  "wingArea": %s,' % fmt(wing_area))
+    lines.append('  "bounds": %s,' % fmt(bounds))
+    lines.append('  "engine": %s,  // %s' % (fmt(cfg.get('engine', lk.get('engine'))), 'told' if 'engine' in cfg else est))
+    for k in ('power', 'fuel'):
+        lines.append('  "%s": %s,  // %s' % (k, fmt(lk.get(k, 0)), est))
+    for k in ('stallSpeed', 'maxSpeed', 'climbRate', 'climbSpeed', 'ceiling', 'vne'):
+        if k in lk:
+            val = round(lk[k] * speed, 2) if k in ('stallSpeed', 'maxSpeed', 'vne') else lk[k]
+            lines.append('  "%s": %s,  // %s' % (k, fmt(val), est))
+    for k in ('rollRate', 'pitchRate', 'yawRate', 'gLimit', 'crashSpeed', 'robustness'):
+        lines.append('  "%s": %s,  // %s' % (k, fmt(lk.get(k, 1)), est))
+    lines.append('  "wheels": %s,' % fmt(wheels_pos))
+    lines.append('  "skid": %s,' % fmt(skid))
+    lines.append('  "track": %s,' % fmt(track))
+    lines.append('  "propellers": %s,' % fmt(props))
+    if cfg.get('guns'):
+        lines.append('  "guns": %s,' % fmt(cfg['guns']))
+    lines.append('  "seats": [ { "origin": %s } ],  // %s' % (fmt([round(float(x), 4) for x in seat]), seatwhy))
+    lines.append('  "hitBoxes": [')
+    lines += ['    %s%s' % (fmt(b), ',' if i < len(boxes) - 1 else '') for i, b in enumerate(boxes)]
+    lines.append('  ],')
+    lines.append('  "parts": [')
+    lines += ['    %s%s' % (fmt(p), ',' if i < len(plist) - 1 else '') for i, p in enumerate(plist)]
+    lines.append('  ]')
+    lines.append('}')
+    # model.cfg: the eye
+    ex = [round(float(seat[0]) - 0.33, 3), 0, round(float(seat[2]) + 0.72, 3)]
+    cfgtxt = '{\n"type" "eye"\n"origin" "%g %g %g"\n}\n' % tuple(ex)
+    if os.path.exists(os.path.join(out, 'instruments.mat')):
+        cfgtxt += '{\n"type" "internal"\n"face" "instruments"\n}\n'
+    open(os.path.join(out, 'model.cfg'), 'w').write(cfgtxt)
+    notes['guessed'].append('eye origin %s: the seat, 0.33 m aft and 0.72 m up, as the D.III has it' % ex)
+    return '\n'.join(lines) + '\n', notes
+
+
+def wheel_track(path):
+    v = hinges.read_vertices(path)
+    left, right = v[v[:, 1] > 0], v[v[:, 1] < 0]
+    if not len(left) or not len(right):
+        return 0.0
+    return (left[:, 1].min() + left[:, 1].max()) / 2 - (right[:, 1].min() + right[:, 1].max()) / 2
+
+
+def guess_seat(out, name, hub, centre, cfg):
+    """The weakest guess: the origin of the pilot model, at the piece named a seat, else halfway between the engine and the tail at the height
+    of the cockpit's opening. -> (origin, how)."""
+    import os, re
+    v = hinges.read_vertices(os.path.join(out, name + '.obj'))
+    sel = cfg.get('_seat_piece')
+    if sel:
+        return [sel[0], 0.0, sel[3]], 'guessed from the piece named like a seat: its middle fore and aft, at its bottom'
+    x = (v[:, 0].max() + v[:, 0].min()) / 2 + 0.25 * (v[:, 0].max() - v[:, 0].min()) if hub is None else hub[0] - 0.28 * (v[:, 0].max() - v[:, 0].min())
+    z = hub[2] if hub else 0.0
+    return [x, 0.0, z - 0.03], 'guessed: %.0f%% of the length aft of the hub, at the hub\'s height; name the seat piece in the settings if this is wrong' % 28
