@@ -21,7 +21,7 @@ $P $A/aircraft/gotha-g5/engine.py
 git checkout -- $D/guns.jpg $D/guns_norm.jpg $D/guns_spec.png
 for f in $(git status --short $D | awk '{print $2}' | grep '\.mat$' | grep -v '/texture\.mat$'); do git checkout -- "$f"; done
 # the ambient occlusion of what ships, and then what each part hides of itself goes (NOTES.md): 115,445 triangles to
-# 104,738, three and a half minutes of the GPU. A thinned OBJ is neither baked nor thinned again.
+# 107,126. A thinned OBJ is neither baked nor thinned again.
 $P $A/acocclusion.py gotha-g5
 $P $A/acthin.py gotha-g5
 git status --short

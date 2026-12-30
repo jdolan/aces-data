@@ -120,3 +120,10 @@ and 3,248. Looked at in 639 pictures before and after, from all round, close to 
 million differ, none in a patch, none of sky through the skin; from 49 places of the seat, 2 pixels of sky in 4,050
 pictures. The airframe's OBJ holds 63 blocks of faces, as it did: the engine loads no model of over 64, so count its
 `usemtl` lines after any change. Not seen in the game.
+
+**30 December: thinned anew, with a look from beside.** Before anything goes, `acthin.py` now also looks from 0.5 to 4 m
+off at what it did not see from far off, as a wing, a hull or a neighbour can hide from afar what shows from close by.
+It gives back 10,658 triangles: 168,273 to 125,447, where the thinning before left 114,789. Thinned from the OBJs of
+370dc25e. Looked at old against new from 3,445 places round all that went, 0.5 to 4 m off: 153 pixels of 2,823 million
+differ in all the 4,084 pictures, 5 in patches, 1 pixel of sky through the skin; from the seat, 1 pixel of sky in 4,050
+pictures. The figures above are the thinning before this one. Not seen in the game.
