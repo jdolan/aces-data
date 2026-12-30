@@ -55,4 +55,7 @@ fi
 # the ambient occlusion of what ships, last: whatever writes an OBJ again drops it
 "$PYTHON" -I "$Q/scripts/aces/acocclusion.py" $NAME
 # and what nobody can see goes, of every part (NOTES.md): 207,216 triangles to 148,693, about 29 minutes of the GPU
-"$PYTHON" -I "$Q/scripts/aces/acthin.py" $NAME
+# the wings only of what they hide themselves: --join, which every other part has, pushed their stacked sheets of
+# paint through one another, a white streak in the black of the lower cross
+"$PYTHON" -I "$Q/scripts/aces/acthin.py" $NAME wing-left.obj wing-right.obj
+"$PYTHON" -I "$Q/scripts/aces/acthin.py" $NAME --join
