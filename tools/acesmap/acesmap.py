@@ -125,6 +125,9 @@ def main(argv=None):
         unknown = set(wanted) - set(s.name for s in steps)
         if unknown:
             p.error("no such step: %s (the steps are %s)" % (", ".join(sorted(unknown)), ", ".join(s.name for s in steps)))
+        # the map's pipeline reads the town image and the ruins' manifest, which are steps of their own
+        if "map" in wanted:
+            wanted += [n for n in ("town", "ruins") if n not in wanted]
         steps = [s for s in steps if s.name in wanted]
     if a.dry_run:
         for s in steps:
