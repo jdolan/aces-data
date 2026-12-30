@@ -75,20 +75,49 @@ def read_faces(directory):
             if abs(det) < 1e-14:
                 continue
             grad = np.linalg.solve(e, np.array([pb - pa, pc - pa]))     # rows: d position / d u, d position / d v
-            out.append(dict(stem=stem, mtl=m, uv=uv, n=n / ln, at=(pa + pb + pc) / 3, area=ln / 2,
+            out.append(dict(stem=stem, mtl=m, uv=uv, n=n / ln, at=(pa + pb + pc) / 3, area=ln / 2, pos=np.array([pa, pb, pc]),
+                            
                             nose=np.array([grad[0][0], grad[1][0]]), up=np.array([grad[0][1], grad[1][1]]),
                             key=(stem, m) + tuple(sorted(map(tuple, np.round(uv, 5))))))
-    # a surface of two sides is written once facing each way (ac2obj.py), on the same texels: the face that looks toward the middle of
-    # its part, and not away from it, is the inside's, seen only from within, and is not a part to paint
-    centre = {}
-    for f in out:
-        c = centre.setdefault(f['stem'], [np.zeros(3), 0.0])
-        c[0] += f['at'] * f['area']
-        c[1] += f['area']
-    for f in out:
-        mid = centre[f['stem']][0] / centre[f['stem']][1]
-        f['outer'] = bool(np.dot(f['n'], f['at'] - np.array([f['at'][0], mid[1], mid[2]])) >= 0)
     return out, bounds
+
+
+def ray_hits(origin, direction, tris):
+    """True if the ray meets any of the triangles (Moller-Trumbore, all at once), past a small step."""
+    e1 = tris[:, 1] - tris[:, 0]
+    e2 = tris[:, 2] - tris[:, 0]
+    p = np.cross(direction, e2)
+    det = np.einsum('ij,ij->i', e1, p)
+    ok = np.abs(det) > 1e-12
+    inv = np.where(ok, 1.0 / np.where(ok, det, 1.0), 0.0)
+    t_vec = origin - tris[:, 0]
+    u = np.einsum('ij,ij->i', t_vec, p) * inv
+    q = np.cross(t_vec, e1)
+    v = (q @ direction) * inv
+    t = np.einsum('ij,ij->i', e2, q) * inv
+    return bool(np.any(ok & (u >= 0) & (v >= 0) & (u + v <= 1) & (t > 1e-4)))
+
+
+def drop_doubles(faces):
+    """A surface of two sides is written once facing each way (ac2obj.py), the two on the same three positions, the same texels. Of each
+    such pair the face that has the open air before it (a ray from it along its normal meets nothing) is the outside's and is kept; the
+    other looks into the part, and is not a part to paint. (The texture's handedness does not tell: the fuselage's left wall is mapped
+    mirrored.) Of a pair that is open on both sides, a thin sheet, the first is kept.
+    -> the faces without the inner ones."""
+    seen = {}
+    for i, f in enumerate(faces):
+        seen.setdefault(tuple(sorted(tuple(np.round(p, 4)) for p in f['pos'])), []).append(i)
+    by_stem = {}
+    for f in faces:
+        by_stem.setdefault(f['stem'], []).append(f['pos'])
+    meshes = {k: np.array(v) for k, v in by_stem.items()}
+    gone = set()
+    for ids in seen.values():
+        if len(ids) != 2 or np.dot(faces[ids[0]]['n'], faces[ids[1]]['n']) > -0.9:
+            continue
+        free = [not ray_hits(faces[i]['at'], faces[i]['n'], meshes[faces[i]['stem']]) for i in ids]
+        gone.add(ids[free.index(False)] if free[0] != free[1] else ids[1])
+    return [f for i, f in enumerate(faces) if i not in gone]
 
 
 def wing_levels(faces):
@@ -146,21 +175,17 @@ def name_of(f, levels, bounds, flip=False):
     if stem.startswith('wing-'):
         lr = 'left' if stem.endswith('left') else 'right'
         return '%s%s wing %s' % (level_name(levels, f['at'][1], 0.15) or '', lr, facing or 'edge')
-    # the airframe: its horizontal faces at a wing's height are the wing's centre section, or its roots
+    # the airframe: a fuselage, until its island turns out to hold a wing (rename_wing_sections)
     if horizontal:
-        level = level_name(levels, f['at'][1])
-        if level is not None:
-            upper = level.strip() in ('upper', 'top', '')
-            return '%swing, %s' % (level, 'centre' if upper and abs(f['at'][2]) < 0.6 else 'root')
         return 'fuselage %s' % facing
     return 'fuselage %s' % (side if a[2] >= a[0] else end)
 
 
 def load(aircraft, models, sheets=None):
-    """-> (faces by sheet, bounds, wing levels). A face: a dict (see read_faces) with its `part` (None if it cannot be seen) and `visible`."""
+    """-> (faces by sheet, bounds, wing levels). A face: a dict (see read_faces) with its `part`, named as it looks."""
     shipped, bounds = read_faces(aircraft)
-    seen = {f['key'] for f in shipped}
     wire = read_faces(models)[0] if models else shipped
+    wire = drop_doubles(wire)
     levels = wing_levels(shipped or wire)
     named = set()
     for s in glob.glob(os.path.join(aircraft, '*.skin')):
@@ -170,7 +195,6 @@ def load(aircraft, models, sheets=None):
                 named.add(line.split(',')[0].strip())
     by, area = {}, {}
     for f in wire:
-        f['visible'] = f['key'] in seen and f['outer']
         by.setdefault(f['mtl'], []).append(f)
         area[f['mtl']] = area.get(f['mtl'], 0) + f['area']
     if sheets:
@@ -183,7 +207,7 @@ def load(aircraft, models, sheets=None):
     for m in chosen:
         if m in by:
             for f in by[m]:
-                f['part'] = name_of(f, levels, bounds) if f['visible'] else None
+                f['part'] = name_of(f, levels, bounds)
             out[m] = by[m]
     return out, bounds, levels
 
@@ -235,7 +259,7 @@ def islands(faces):
     seen = {}
     for i, f in enumerate(faces):
         for p in f['uv']:
-            k = (round(p[0] * 2000), round(p[1] * 2000), f['stem'])
+            k = (round(p[0] * 2000), round(p[1] * 2000))
             if k in seen:
                 parent[find(i)] = find(seen[k])
             else:
@@ -246,19 +270,69 @@ def islands(faces):
     return list(groups.values())
 
 
-def give_names(faces, isl, levels, bounds):
-    """A face that cannot be seen takes the name that most of its island's visible faces have, by area; an island with none
-    names its faces as they would look turned about (a wall's inside is its outside's other way)."""
+def rename_wing_sections(faces, isl, levels):
+    """The airframe's horizontal faces at a wing's height, on an island that holds a wing's own faces, are that wing's centre section or
+    its roots: the sheet runs on from the wing into them. An island that is mostly fuselage has none."""
     for members in isl:
-        count = {}
+        wing = sum(faces[i]['area'] for i in members if faces[i]['stem'].startswith('wing-'))
+        total = sum(faces[i]['area'] for i in members)
+        if wing < 0.1 * total:
+            continue
         for i in members:
-            if faces[i]['part']:
-                count[faces[i]['part']] = count.get(faces[i]['part'], 0) + faces[i]['area']
-        top = max(count, key=count.get) if count else None
+            f = faces[i]
+            if f['part'] in ('fuselage top', 'fuselage underside'):
+                level = level_name(levels, f['at'][1])
+                if level is not None:
+                    upper = level.strip() in ('upper', 'top', '')
+                    f['part'] = '%swing, %s' % (level, 'centre' if upper and abs(f['at'][2]) < 0.6 else 'root')
+
+
+def smooth_names(faces, isl):
+    """A small patch of one name that another name encloses, on an island, takes the enclosing name (a few stray faces of a hollow,
+    a hinge's sliver). Faces are neighbours where they share a UV edge."""
+    for members in isl:
+        edge_faces = {}
         for i in members:
-            if not faces[i]['part']:
-                faces[i]['part'] = top or name_of(faces[i], levels, bounds, flip=True)
-                faces[i]['guess'] = True
+            uv = faces[i]['uv']
+            for k in range(3):
+                a, b = tuple(np.round(uv[k] * 4000).astype(int)), tuple(np.round(uv[(k + 1) % 3] * 4000).astype(int))
+                edge_faces.setdefault((a, b) if a <= b else (b, a), []).append(i)
+        near = {i: set() for i in members}
+        for ids in edge_faces.values():
+            for x in ids:
+                for y in ids:
+                    if x != y:
+                        near[x].add(y)
+        # patches: connected faces of one name
+        patch, count = {}, 0
+        for i in members:
+            if i in patch:
+                continue
+            stack = [i]
+            patch[i] = count
+            while stack:
+                x = stack.pop()
+                for y in near[x]:
+                    if y not in patch and faces[y]['part'] == faces[x]['part']:
+                        patch[y] = count
+                        stack.append(y)
+            count += 1
+        size = {}
+        for i in members:
+            size[patch[i]] = size.get(patch[i], 0) + faces[i]['area']
+        total = sum(size.values())
+        for p in range(count):
+            if size[p] > 0.06 * total:
+                continue
+            ids = [i for i in members if patch[i] == p]
+            around = {}
+            for i in ids:
+                for y in near[i]:
+                    if patch[y] != p:
+                        around[faces[y]['part']] = around.get(faces[y]['part'], 0) + 1
+            if around and len(around) == 1:
+                for i in ids:
+                    faces[i]['part'] = next(iter(around))
 
 
 def label_names(names):
@@ -301,7 +375,7 @@ def draw_sheet(name, material, faces, isl, size, outdir, col):
         m = Image.new('L', (W, H), 0)
         md = ImageDraw.Draw(m)
         for f in faces:
-            if f['part'] == n and not f.get('guess'):
+            if f['part'] == n:
                 md.polygon([(p[0] * W, (1 - p[1]) * H) for p in f['uv']], fill=255)
         cover += (np.asarray(m) > 0).astype(np.uint8)
     shared = (cover >= 2)
@@ -309,30 +383,36 @@ def draw_sheet(name, material, faces, isl, size, outdir, col):
     ld = ImageDraw.Draw(lines)
     for f in faces:
         ld.polygon([px(p) for p in f['uv']], outline=(0, 0, 0, 110), width=1)
+    # outlines: the edges that one face of the sheet has alone, whatever the names (the borders of the UV islands)
+    count = {}
+    for f in faces:
+        uv = f['uv']
+        for k in range(3):
+            a, b = tuple(np.round(uv[k] * 4000).astype(int)), tuple(np.round(uv[(k + 1) % 3] * 4000).astype(int))
+            e = (a, b) if a <= b else (b, a)
+            count[e] = count.get(e, 0) + 1
+    for (a, b), c in count.items():
+        if c == 1:
+            ld.line([px(np.array(a) / 4000.0), px(np.array(b) / 4000.0)], fill=(0, 0, 0, 255), width=3 * SS)
+    # a label for each name that has a fair share of an island: at the middle of its faces
     notes = []
     for members in isl:
-        count = {}
+        by_part = {}
         for i in members:
-            uv = faces[i]['uv']
-            for k in range(3):
-                a, b = tuple(np.round(uv[k] * 4000).astype(int)), tuple(np.round(uv[(k + 1) % 3] * 4000).astype(int))
-                e = (a, b) if a <= b else (b, a)
-                count[e] = count.get(e, 0) + 1
-        for (a, b), c in count.items():
-            if c == 1:
-                ld.line([px(np.array(a) / 4000.0), px(np.array(b) / 4000.0)], fill=(0, 0, 0, 255), width=3 * SS)
-        pts = np.concatenate([faces[i]['uv'] for i in members])
-        x0, y0 = pts.min(axis=0)
-        x1, y1 = pts.max(axis=0)
-        by_area = {}
-        for i in members:
-            if not faces[i].get('guess'):
-                by_area[faces[i]['part']] = by_area.get(faces[i]['part'], 0) + faces[i]['area']
-        if not by_area:
-            continue
-        total = sum(by_area.values())
-        notes.append(dict(main=max(by_area, key=by_area.get), parts={p for p, a in by_area.items() if a >= 0.15 * total}, w=(x1 - x0) * W, h=(y1 - y0) * H,
-                          cx=(x0 + x1) / 2, cy=(y0 + y1) / 2, members=members))
+            by_part.setdefault(faces[i]['part'], []).append(i)
+        total = sum(faces[i]['area'] for i in members)
+        for part, ids in by_part.items():
+            if part.endswith(' edge'):
+                continue                                  # a rim is not labelled: it is a hair's breadth wide
+            share = sum(faces[i]['area'] for i in ids)
+            pts = np.concatenate([faces[i]['uv'] for i in ids])
+            x0, y0 = pts.min(axis=0)
+            x1, y1 = pts.max(axis=0)
+            # a name with a fair share of its island, or a patch big enough to show a label (an island may run on through several parts)
+            if share < 0.15 * total and not ((x1 - x0) * W > 160 and (y1 - y0) * H > 80 and share > 0.01 * total):
+                continue
+            centre = np.average([faces[i]['uv'].mean(axis=0) for i in ids], axis=0, weights=[faces[i]['area'] for i in ids])
+            notes.append(dict(main=part, parts={part}, w=(x1 - x0) * W, h=(y1 - y0) * H, cx=centre[0], cy=centre[1], members=ids))
     if shared.any():
         ys, xs = np.mgrid[0:H, 0:W]
         hat = Image.fromarray((((xs + ys) % 16 < 5) & shared).astype(np.uint8) * 255).resize(big, Image.NEAREST)
@@ -432,7 +512,8 @@ def main():
             print('template: %s %dx%d: nothing to paint, left out' % (material.split('/')[-1], size[0], size[1]))
             continue
         isl = islands(faces)
-        give_names(faces, isl, levels, bounds)
+        rename_wing_sections(faces, isl, levels)
+        smooth_names(faces, isl)
         keep[material] = (faces, isl, size)
     col = colours({f['part'] for faces, _, _ in keep.values() for f in faces})
     for material, (faces, isl, size) in keep.items():
