@@ -1,6 +1,7 @@
 #!/bin/sh
 # aircraftfu NAME [--until STEP] [--force]   runs the aircraft's recipe from its original to its thinned model, through original.sh,
 #                                  with a check and a time after each step (checks.py); it stops at the first check that fails.
+# aircraftfu --template NAME [--out FOLDER]  the livery templates: each sheet's UV unwrap, a colour for each part (template.py).
 # aircraftfu --view NAME           the viewer (src/tools/aircraftfu.py in quetoo), for the aircraft as it stands.
 # It refuses an aircraft already committed in target/ (the committed files are the masters) unless --force is given (only in a worktree of your own).
 # --until STEP stops after a step, for tests: the recipe marks its steps, the D.III's are import, split, leather, conversion, paint,
@@ -15,6 +16,10 @@ QUETOO=${QUETOO:-$Q/../quetoo}
 if [ "${1:-}" = "--view" ]; then
     NAME=${2:?usage: aircraftfu --view NAME}
     exec "${ACES_PYTHON:-$QUETOO/src/tools/.venv/bin/python3}" "$QUETOO/src/tools/aircraftfu.py" "$NAME"
+fi
+if [ "${1:-}" = "--template" ]; then
+    shift
+    exec "${ACES_PYTHON:-$QUETOO/src/tools/.venv/bin/python3}" -I "$HERE/template.py" "$@"
 fi
 NAME=${1:?usage: aircraftfu NAME [--until STEP] | aircraftfu --view NAME}
 shift
