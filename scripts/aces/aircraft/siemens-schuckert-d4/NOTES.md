@@ -97,4 +97,8 @@ cowl's seams and rivets, and a grain on the paint, iron and cockpit, with `../..
   rudder's hinge at full travel, 3.3 m off. 14,021 pixels of sky that the models before show are gone by the same count.
   The first thinning showed 3,113, 8 of them from where the eye rests.
 - To change anything earlier, bring back the OBJs from 2f4b68f2, the commit before the first thinning.
-
+- **30 December: what the thinning should not have lost is back.** `acthin.py` now also looks from 0.5 to 4 m off, as a
+  wing or a hull can hide from afar what shows from close by. 2,871 triangles that it sees are back, each whole, by
+  `aces-sources/tools/thin/putback.py`: 187,549 to 190,420. Nothing else is changed, and the cracks that were closed
+  stay closed. Against the models before any thinning, 115 pixels of new sky through the skin in 6,377 pictures; from
+  the seat, 20 pixels of sky, none in patches. The figures above are from before this. Not seen in the game.

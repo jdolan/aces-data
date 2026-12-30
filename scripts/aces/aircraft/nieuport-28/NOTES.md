@@ -31,3 +31,8 @@
     well. The tyres' six are main's own, the same picture on both. `check_aces` passes. Not in the game.
   - `convert.sh` runs it last, after `acocclusion.py`. A thinned OBJ is marked and is not thinned again: to change
     anything earlier, bring back the OBJs from 2f4b68f2, the commit before the first thinning.
+- **30 December: what the thinning should not have lost is back.** `acthin.py` now also looks from 0.5 to 4 m off, as a
+  wing or a hull can hide from afar what shows from close by. 3,956 triangles that it sees are back, each whole, by
+  `aces-sources/tools/thin/putback.py`: 182,888 to 186,844. Nothing else is changed, and the cracks that were closed
+  stay closed. Against the models before any thinning, 19 pixels of new sky through the skin in 6,260 pictures; from the
+  seat, 21 pixels of sky, none in patches. The figures above are from before this. Not seen in the game.

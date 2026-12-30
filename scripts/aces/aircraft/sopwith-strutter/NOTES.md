@@ -88,3 +88,8 @@ Default serial A.8226 stays. `.mat` values come from the recipes, but for cowl.m
     head, a tail cable, a cabane wire, a wing wire at the fuselage): the same.
   - `convert.sh` runs it last, after `acocclusion.py`: about 24 minutes of the GPU. A thinned OBJ is marked and is
     not thinned again. Not seen in the game.
+- **30 December: what the thinning should not have lost is back.** `acthin.py` now also looks from 0.5 to 4 m off, as a
+  wing or a hull can hide from afar what shows from close by. 3,232 triangles that it sees are back, each whole, by
+  `aces-sources/tools/thin/putback.py`: 133,840 to 137,072. Nothing else is changed, and the cracks that were closed
+  stay closed. Against the models before any thinning, 153 pixels of new sky through the skin in 5,536 pictures; from
+  the seat, 19 pixels of sky, none in patches. The figures above are from before this. Not seen in the game.

@@ -51,5 +51,5 @@ trap '"$PYTHON" -I -B "$Q/scripts/aces/acsaved.py" sopwith-strutter' EXIT    # t
 "$PYTHON" -I "$Q/scripts/aces/acmend.py" $NAME
 # the ambient occlusion of what ships: whatever writes an OBJ again drops it
 "$PYTHON" -I "$Q/scripts/aces/acocclusion.py" $NAME
-# and what nobody can see goes, of every part (NOTES.md): 179,910 triangles to 133,840, about 24 minutes of the GPU
+# and what nobody can see goes, of every part (NOTES.md): 179,910 triangles to 137,072, about 24 minutes of the GPU
 "$PYTHON" -I "$Q/scripts/aces/acthin.py" $NAME --join

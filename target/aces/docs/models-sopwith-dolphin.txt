@@ -53,7 +53,7 @@ beside the rudder's horn are narrowed to 10 mm, and the faces that the edge of t
 are cut along it. The airscrew is painted as varnished wood from boss to tip.
 
 The aircraft is thinned (2026-12-29), by scripts/aces/acthin.py, of the triangles that nobody can see and
-of the corners that a flat area does not need: it had 233,187 triangles in all its parts and has 150,992.
+of the corners that a flat area does not need: it had 233,187 triangles in all its parts and has 154,719.
 What is in front from no direction about the aircraft, nor from the pilot's eye wherever his head leans,
 with the control surfaces at rest or hard over, is out: 42,355 triangles of the airframe were that. No part is dropped and nothing
 that shows is changed; each vertex keeps the occlusion that was baked for it.

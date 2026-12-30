@@ -54,5 +54,5 @@ fi
 "$PYTHON" -I "$Q/scripts/aces/acmend.py" $NAME
 # the ambient occlusion of what ships: whatever writes an OBJ again drops it
 "$PYTHON" -I "$Q/scripts/aces/acocclusion.py" $NAME
-# and what nobody can see goes, of every part (NOTES.md): 245,941 triangles to 167,129, about 27 minutes of the GPU
+# and what nobody can see goes, of every part (NOTES.md): 245,941 triangles to 171,635, about 27 minutes of the GPU
 "$PYTHON" -I "$Q/scripts/aces/acthin.py" $NAME --join

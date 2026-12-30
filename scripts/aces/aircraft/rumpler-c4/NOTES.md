@@ -115,3 +115,8 @@
   the aircraft has 158,414. Drawn again by the processor: no streak. Every other part is as it was, and convert.sh
   thins it with `--join`, as it shipped. Against the mended models 8,268 pixels differ where 9,363 did. Not seen in
   the game.
+- **30 December: what the thinning should not have lost is back.** `acthin.py` now also looks from 0.5 to 4 m off, as a
+  wing or a hull can hide from afar what shows from close by. 1,868 triangles that it sees are back, each whole, by
+  `aces-sources/tools/thin/putback.py`: 158,414 to 160,282. Nothing else is changed, and the cracks that were closed
+  stay closed. Against the models before any thinning, 5 pixels of new sky through the skin in 5,313 pictures; from the
+  seat, 395 pixels of sky, 293 in patches. The figures above are from before this. Not seen in the game.

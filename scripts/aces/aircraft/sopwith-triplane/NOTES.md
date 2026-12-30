@@ -129,3 +129,8 @@ archive, which only `cockpit.py`'s `OLD.obj` still comes from, by way of the his
   - Not in the game.
   - `convert.sh` runs it last, after `acocclusion.py`. A thinned OBJ is marked and is not thinned again: to change
     anything earlier, bring back the OBJs from d0c6b4f0, mended and not thinned.
+- **30 December: what the thinning should not have lost is back.** `acthin.py` now also looks from 0.5 to 4 m off, as a
+  wing or a hull can hide from afar what shows from close by. 4,506 triangles that it sees are back, each whole, by
+  `aces-sources/tools/thin/putback.py`: 167,129 to 171,635. Nothing else is changed, and the cracks that were closed
+  stay closed. Against the models before any thinning, 43 pixels of new sky through the skin in 5,165 pictures; from the
+  seat, 77 pixels of sky, none in patches. The figures above are from before this. Not seen in the game.
