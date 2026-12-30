@@ -21,6 +21,7 @@ HEIGHT_DETAIL = "60"
 RING_SIZE = 64000
 RING_Z = "-500 1500"
 RING_PIXELS = 8192
+SHARE_GB = 6.0  # what the seasons of a picture may keep of what they share (terrainfu ground --share)
 RING_EASE = 350
 RING_SOFTEN = 0.8
 TREELINE_MARGIN = 800
@@ -49,7 +50,12 @@ def words(text, dirs):
     return shlex.split(dirs.path(text or ""))
 
 
-def build(name, s, dirs, exists=os.path.exists, roughness=None, pixels=GROUND_PIXELS):
+def sharing(season, share):
+    """What the seasons of a picture keep for one another: each keeps up to `share` GB, and the last lets it go."""
+    return ["--share", str(share)] + (["--share-last"] if season == SEASONS[-1] else []) if share else []
+
+
+def build(name, s, dirs, exists=os.path.exists, roughness=None, pixels=GROUND_PIXELS, ring_pixels=RING_PIXELS, share=SHARE_GB):
     """The steps of building map `name` from settings `s`, as a list of Step.
 
     `exists` says whether a file is there, as the Makefile's `$(wildcard)` does, and `roughness` is the value of the ground material's `roughness`
@@ -57,7 +63,7 @@ def build(name, s, dirs, exists=os.path.exists, roughness=None, pixels=GROUND_PI
     """
     unknown = set(s) - KNOWN
     if unknown:
-        raise ValueError("%s: acesmap does not know %s" % (name, ", ".join(sorted(unknown))))
+        raise ValueError("%s: acemap does not know %s" % (name, ", ".join(sorted(unknown))))
 
     game, images, maps = dirs.game, dirs.images, dirs.maps
     size = s["size"]
@@ -90,7 +96,7 @@ def build(name, s, dirs, exists=os.path.exists, roughness=None, pixels=GROUND_PI
     if s.get("town"):
         steps.append(Step("town", [Stage("terrainfu", ["town", img("city"), img("town"), "--size", str(size), str(size)] + words(s["town"], dirs))]))
     if s.get("ruins"):
-        steps.append(Step("ruins", [Stage("acesmap", ["ruins", buildings, "%s/ruins.json" % images])]))
+        steps.append(Step("ruins", [Stage("acemap", ["ruins", buildings, "%s/ruins.json" % images])]))
 
     if ring:
         steps.append(Step("ring-heights", [Stage("terrainfu", [
@@ -174,7 +180,7 @@ def build(name, s, dirs, exists=os.path.exists, roughness=None, pixels=GROUND_PI
         out = texture("ground-%s.jpg" % season)
         args = ["ground", img("heightmap"), out, "--size", str(size), str(size), "--z-range"] + z.split() + words(s.get("ground"), dirs) + [
             "--season", season, "--terrain", img("terrain"), "--front", img("front"), "--city", img("city"), "--pixels", str(pixels),
-            "--specularmap", out[:-4] + "_spec.jpg"]
+            "--specularmap", out[:-4] + "_spec.jpg"] + sharing(season, share)
         if season == "summer":
             args += ["--normalmap", texture("ground_norm.jpg"), "--height-image", texture("ground_height.jpg"),
                      "--height-detail", s.get("detail") or HEIGHT_DETAIL, "--height-range"] + (s.get("band") or HEIGHT_BAND).split() + [
@@ -187,7 +193,7 @@ def build(name, s, dirs, exists=os.path.exists, roughness=None, pixels=GROUND_PI
             args += ["--map", mapfile, "--buildings", buildings, "--keep-off", scenario("_aerodromes.ent"), scenario("_guns.ent")]
         args += road_widths + rails
         if ring:
-            args += ["--edge-ring-size", str(RING_SIZE), "--edge-ring-pixels", str(RING_PIXELS), "--edge-ease", str(RING_EASE),
+            args += ["--edge-ring-size", str(RING_SIZE), "--edge-ring-pixels", str(ring_pixels), "--edge-ease", str(RING_EASE),
                      "--edge-soften", str(RING_SOFTEN), "--treeline", chart("vegetation.png"), "--treeline-margin", str(TREELINE_MARGIN)]
         steps.append(Step("ground-" + season, [Stage("terrainfu", args)]))
 
@@ -197,8 +203,8 @@ def build(name, s, dirs, exists=os.path.exists, roughness=None, pixels=GROUND_PI
             out = texture("ring-%s.jpg" % season)
             args = ["ground", img("world-heightmap"), out, "--size", str(RING_SIZE), str(RING_SIZE), "--z-range"] + ring_z + words(
                 s.get("ground"), dirs) + ["--season", season, "--terrain", img("world-terrain"), "--front", img("world-front"), "--front-coarse",
-                "--fields-size", str(size), str(size), "--pixels", str(RING_PIXELS)] + words(s.get("roads"), dirs) + [
+                "--fields-size", str(size), str(size), "--pixels", str(ring_pixels)] + words(s.get("roads"), dirs) + [
                 "--specularmap", out[:-4] + "_spec.jpg", "--edge-map", texture("ground-%s.jpg" % season), "--edge-ease", str(RING_EASE),
-                "--treeline", chart("vegetation.png"), "--treeline-margin", str(TREELINE_MARGIN)]
+                "--treeline", chart("vegetation.png"), "--treeline-margin", str(TREELINE_MARGIN)] + sharing(season, share)
             steps.append(Step("ring-" + season, [Stage("terrainfu", args)]))
     return steps

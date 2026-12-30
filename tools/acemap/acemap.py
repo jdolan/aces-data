@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""acesmap MAP.xcf: a map's whole build, from its painting to its .map, its pictures and its charts, in one process.
+"""acemap MAP.xcf: a map's whole build, from its painting to its .map, its pictures and its charts, in one process.
 
-    acesmap src/aces/maps/cappy.xcf -o build/aces/maps/cappy.map
+    acemap src/aces/maps/cappy.xcf -o build/aces/maps/cappy.map
 
 The settings are the .json beside the .xcf. The steps are flow.py's, in its order: each is today's tool, its module's own main(), called here with
 the map text that the step before it wrote on its standard input, as a pipe does. The .xcf is only read. The images that the steps make for one
 another live in a folder of the run's own, which is removed at the end (--keep leaves it, for looking into a fault).
-Step 1 of docs/acesmap: the tools are quetoo's, found by --tools, and nothing else about them has changed.
+Step 1 of docs/acemap: the tools are quetoo's, found by --tools, and nothing else about them has changed.
 """
 import argparse
 import importlib
@@ -49,12 +49,12 @@ def own(args):
         manifest["buildings"] = [b for b in manifest["buildings"] if b["category"] == "ruin"]
         json.dump(manifest, open(args[2], "w"))
         return
-    raise BuildError("acesmap has no %r" % args[0])
+    raise BuildError("acemap has no %r" % args[0])
 
 
 def call(program, args):
     """Runs one stage in this process, as its own program would run: its module's main, with `args`."""
-    if program == "acesmap":
+    if program == "acemap":
         return own(args)
     module = importlib.import_module(program)
     try:
@@ -81,7 +81,7 @@ def run_step(step, log):
                 call(stage.program, stage.args)
             finally:
                 if len(step.stages) > 1:
-                    print("acesmap: %s: %s %s took %.1f s" % (step.name, stage.program, stage.args[0] if stage.program == "terrainfu" else "",
+                    print("acemap: %s: %s %s took %.1f s" % (step.name, stage.program, stage.args[0] if stage.program == "terrainfu" else "",
                                                           time.time() - started), file=log)
                 if not last:
                     text = sys.stdout.getvalue()
@@ -92,7 +92,7 @@ def run_step(step, log):
 
 
 def main(argv=None):
-    p = argparse.ArgumentParser(prog="acesmap", description=__doc__.split("\n\n")[0])
+    p = argparse.ArgumentParser(prog="acemap", description=__doc__.split("\n\n")[0])
     p.add_argument("xcf", help="the map's painting, <name>.xcf, with <name>.json beside it")
     p.add_argument("-o", "--output", help="the .map to write (default: build/aces/maps/<name>.map)")
     p.add_argument("--tools", default=DEFAULT_TOOLS, help="quetoo's src/tools, where terrainfu and the rest are (default: %(default)s)")
@@ -102,6 +102,8 @@ def main(argv=None):
     p.add_argument("--keep", action="store_true", help="keep the run's folder")
     p.add_argument("--out", help="write the charts and the textures under this folder, as <out>/charts and <out>/textures, and not into the game's")
     p.add_argument("--pixels", type=int, default=flow.GROUND_PIXELS, help="the size of the map's ground, for a try (default: %(default)s); the ring's is not changed")
+    p.add_argument("--ring-pixels", type=int, default=flow.RING_PIXELS, help="the size of the ring's ground, for a try (default: %(default)s)")
+    p.add_argument("--share", type=float, default=flow.SHARE_GB, help="GB that a picture's seasons may keep of what they share, 0 for none (default: %(default)s)")
     p.add_argument("--dry-run", action="store_true", help="print the steps and stop")
     a = p.parse_args(argv)
 
@@ -113,14 +115,14 @@ def main(argv=None):
     output = os.path.abspath(a.output or os.path.join(ROOT, "build", "aces", "maps", name + ".map"))
     if os.path.basename(output) != name + ".map":
         p.error("the .map is named for the map: %s.map" % name)
-    work = os.path.abspath(a.work) if a.work else tempfile.mkdtemp(prefix="acesmap-")
+    work = os.path.abspath(a.work) if a.work else tempfile.mkdtemp(prefix="acemap-")
     os.makedirs(work, exist_ok=True)
     out = os.path.abspath(a.out) if a.out else None
     dirs = flow.Dirs(game, work, os.path.dirname(output), src, os.path.join(out, "charts") if out else None,
                      os.path.join(out, "textures") if out else None)
     wanted = a.steps.split(",") if a.steps else None
 
-    steps = flow.build(name, settings, dirs, roughness=roughness(game, name), pixels=a.pixels)
+    steps = flow.build(name, settings, dirs, roughness=roughness(game, name), pixels=a.pixels, ring_pixels=a.ring_pixels, share=a.share)
     if wanted:
         unknown = set(wanted) - set(s.name for s in steps)
         if unknown:
@@ -141,22 +143,24 @@ def main(argv=None):
     started = time.time()
     try:
         for step in steps:
-            t = time.time()
-            print("acesmap %s: %s" % (name, step.name), file=sys.stderr)
+            t, cpu = time.time(), sum(os.times()[:2])
+            print("acemap %s: %s" % (name, step.name), file=sys.stderr)
             run_step(step, sys.stderr)
-            print("acesmap %s: %s took %.0f s" % (name, step.name, time.time() - t), file=sys.stderr)
+            wall = time.time() - t
+            # the cores a step kept busy, on average: its processor seconds (this process's threads) over its wall seconds
+            print("acemap %s: %s took %.0f s, %.1f cores" % (name, step.name, wall, (sum(os.times()[:2]) - cpu) / wall if wall > 0 else 0), file=sys.stderr)
             if step.name == "map":
                 atlas = os.path.join(work, "%s-standin.png" % name)
                 shared = os.path.join(game, "textures", "aces", "buildings-standin.png")
                 if os.path.exists(atlas) and not (os.path.exists(shared) and open(atlas, "rb").read() == open(shared, "rb").read()):
                     shutil.copyfile(atlas, shared)
     except BuildError as e:
-        print("acesmap %s: %s" % (name, e), file=sys.stderr)
+        print("acemap %s: %s" % (name, e), file=sys.stderr)
         return 1
     finally:
         if not a.keep and not a.work:
             shutil.rmtree(work, ignore_errors=True)
-    print("acesmap %s: done in %.0f s" % (name, time.time() - started), file=sys.stderr)
+    print("acemap %s: done in %.0f s" % (name, time.time() - started), file=sys.stderr)
     return 0
 
 

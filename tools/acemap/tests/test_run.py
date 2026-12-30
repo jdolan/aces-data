@@ -1,4 +1,4 @@
-"""acesmap's runner: stages of a step are a pipeline of in-process mains, and a stage that fails stops the build."""
+"""acemap's runner: stages of a step are a pipeline of in-process mains, and a stage that fails stops the build."""
 import os
 import sys
 import types
@@ -7,7 +7,7 @@ import unittest
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.dirname(HERE))
 
-import acesmap  # noqa: E402
+import acemap  # noqa: E402
 import flow  # noqa: E402
 
 
@@ -32,15 +32,15 @@ class RunTest(unittest.TestCase):
             seen.append(sys.stdin.read())
             return 0
         module("fakec", last)
-        acesmap.run_step(flow.Step("t", [flow.Stage("fakea", ["x"]), flow.Stage("fakeb", []), flow.Stage("fakec", [])]), sys.stderr)
+        acemap.run_step(flow.Step("t", [flow.Stage("fakea", ["x"]), flow.Stage("fakeb", []), flow.Stage("fakec", [])]), sys.stderr)
         self.assertEqual(seen, ["ONE X two\n"])
 
     def test_a_stage_that_ends_badly_stops_the_step_and_standard_streams_are_back(self):
         out, inn = sys.stdout, sys.stdin
         module("fakea", lambda args: 3)
         module("fakeb", lambda args: self.fail("ran"))
-        with self.assertRaises(acesmap.BuildError):
-            acesmap.run_step(flow.Step("t", [flow.Stage("fakea", []), flow.Stage("fakeb", [])]), sys.stderr)
+        with self.assertRaises(acemap.BuildError):
+            acemap.run_step(flow.Step("t", [flow.Stage("fakea", []), flow.Stage("fakeb", [])]), sys.stderr)
         self.assertIs(sys.stdout, out)
         self.assertIs(sys.stdin, inn)
 
@@ -48,8 +48,8 @@ class RunTest(unittest.TestCase):
         def quit_(args):
             raise SystemExit(2)
         module("fakea", quit_)
-        with self.assertRaises(acesmap.BuildError):
-            acesmap.run_step(flow.Step("t", [flow.Stage("fakea", [])]), sys.stderr)
+        with self.assertRaises(acemap.BuildError):
+            acemap.run_step(flow.Step("t", [flow.Stage("fakea", [])]), sys.stderr)
 
 
 if __name__ == "__main__":

@@ -1,4 +1,4 @@
-# Builds the aces maps: <map>.xcf and <map>.json to the map's .map, its pictures and charts (acesmap), its .bsp and its pk3. Run it in this directory:
+# Builds the aces maps: <map>.xcf and <map>.json to the map's .map, its pictures and charts (acemap), its .bsp and its pk3. Run it in this directory:
 #
 #   make              each map that is not current
 #   make <map>        that one, if it is not current
@@ -6,7 +6,7 @@
 #
 # A map is current when what it reads has the checksums that <map>.lock holds, a line for each file, of what the map's pk3 was last built from: its painting and
 # settings, what they name beside them, the scenario parts it lies along and keeps clear of, the buildings' manifest and the ground's material
-# (tools/acesmap/inputs.py lists them). It is the files' contents, never their dates, which git does not keep: a fresh clone, or a `touch`, builds
+# (tools/acemap/inputs.py lists them). It is the files' contents, never their dates, which git does not keep: a fresh clone, or a `touch`, builds
 # nothing, and a change to one map's painting or settings builds that map alone. A change to a tool does not build any map; `make rebuild-<map>` does.
 # A map's lock is written when its pk3 is built, and is committed with it. `make` says what differs before it builds: "vosges: vosges.json changed".
 #
@@ -19,8 +19,8 @@ TOOLS ?= ../../../../quetoo/src/tools
 PYTHON ?= $(if $(wildcard $(TOOLS)/.venv/bin/python3),$(TOOLS)/.venv/bin/python3,python3)
 GAME ?= ../../../target/aces
 MAPS_DIR ?= ../../../build/aces/maps
-ACESMAP = $(PYTHON) ../../../tools/acesmap/acesmap.py --tools $(TOOLS)
-INPUTS = $(PYTHON) ../../../tools/acesmap/inputs.py
+ACEMAP = $(PYTHON) ../../../tools/acemap/acemap.py --tools $(TOOLS)
+INPUTS = $(PYTHON) ../../../tools/acemap/inputs.py
 
 MAPS = cappy verdun argonne vosges flanders st-mihiel london grappa
 
@@ -37,7 +37,7 @@ rebuild-$(1): build-$(1)
 build-$(1):
 	@echo "$$(or $$(CHANGED_$(1)),$(1): rebuilt on request)"
 	@mkdir -p $(MAPS_DIR)
-	$$(ACESMAP) $(1).xcf -o $(MAPS_DIR)/$(1).map
+	$$(ACEMAP) $(1).xcf -o $(MAPS_DIR)/$(1).map
 	$$(MAKE) -C ../../.. target/aces/map-$(1).pk3
 	@$(INPUTS) $(1) > $(1).lock
 endef
