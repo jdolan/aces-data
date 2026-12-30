@@ -65,3 +65,9 @@ finishes.py before this change, gave the shipped OBJs face for face. Step 2 of t
 **Jay, 26 December:** windscreen.py (after aclewis.py in convert.sh) rounds the windscreen and takes off the ring
 sight's card, which hung under the top wing fixed to nothing. The Lewis guns are 30 degrees up, turned about the
 stand's cross bar (aircraft.json); aclewis.py finds the model's own by its `source` pose.
+
+**30 December: thinned.** `../../acthin.py raf-be12`, as convert.sh ends now: 53,929 triangles to 39,428 in all its
+parts, the airframe's 45,616 to 31,939. Triangles are only taken out, those that each part hides itself; no corner is
+moved. Looked at in 780 pictures before and after: 55 pixels of 539 million differ, 12 in patches and none of sky
+through the skin; from 49 places of the seat and the sights, no sky in 4050 pictures. A thinned OBJ is marked, and is
+neither baked nor thinned again: to change anything earlier, bring back the OBJs from 462087e0. Not seen in the game.

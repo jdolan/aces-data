@@ -47,3 +47,9 @@ and arcs were moved (first round), to stand him in the ring.
 - `/System/Library/Fonts/Supplemental/Times New Roman Bold.ttf` (the rudder's lettering; macOS only).
 - Photographs, to look at only: `~/Coding/aces-sources/photos/breguet-14/` with `sources.md`.
 - Pictures: `~/Coding/aces-sources/pictures/breguet-14-fb8ba287/` (final), `breguet-14-08c40344/` (before).
+
+**30 December: thinned.** `../../acthin.py breguet-14`, as rebuild.sh ends now: 73,867 triangles to 70,372 in all its
+parts, the airframe's 36,669 to 33,250. Triangles are only taken out, those that each part hides itself; no corner is
+moved. Looked at in 720 pictures before and after: none of 498 million pixels differs; from 58 places of the seat and
+the sights, no sky in 5508 pictures. A thinned OBJ is marked, and is neither baked nor thinned again: to change
+anything earlier, bring back the OBJs from 462087e0. Not seen in the game.

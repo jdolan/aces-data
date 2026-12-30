@@ -183,3 +183,8 @@ streaks, glossy where wet; the wheels' mud spatters the lower wing's underside a
 The engine's nine cylinders share one block's texels, so its oil is laid in the texture.
 
 The Lewis gun is this repository's own, built by scripts/aces/aclewis.py and painted by it: no other work is in it.
+
+The aircraft is thinned (2026-12-30), by scripts/aces/acthin.py, of the triangles that a part hides
+itself, from every direction outside it and from the pilot's eye wherever the seat and the head put it: it
+had 111,731 triangles in all its parts and has 110,292. Triangles are only taken out: no part is dropped,
+no corner is moved, and each vertex keeps the occlusion that was baked for it.

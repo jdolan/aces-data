@@ -44,3 +44,11 @@ Worktree `~/Coding/aces-data-b2`, branch `polish-b2` (main merged in, WIP commit
 - Rebuild order: finishes, shared, upscale, crosses, `acsurfaces.py build`, `acdetail.py classes`, `acdetail.py build`, then `git checkout` the instrument and glass `.mat` and interior files that it resets.
 - Half done: the last rebuild (cross windows no longer take the metal's colour) is not yet looked at. Check the grey patch above the tail cross is gone (`shot.sh ... "45 20 0.3"`).
 - Still wrong: cowl too bright and furred; radiator honeycomb unchecked from close; ~385 wood faces still red; hub blur; saw-toothed trailing edges (smooth curves rib to rib); cockpit board and bulkhead; fabric is smoothed by the upscale; wheels tyre/cover split; no audit "after", no `check_aces`, no MB figure yet.
+
+**30 December: baked afresh and thinned.** The shipped occlusion was older than the model, so `../../acocclusion.py`
+ran first; from a few metres it looks as it did. Then `../../acthin.py albatros-b2`, as rebuild.sh ends now: 66,667
+triangles to 60,843 in all its parts, the airframe's 35,592 to 29,874. Triangles are only taken out, those that each
+part hides itself; no corner is moved. Looked at in 684 pictures before and after: 15 pixels of 473 million differ,
+none in patches and none of sky through the skin; from 49 places of the seat and the sights, 3 pixels of sky in 4050
+pictures. A thinned OBJ is marked, and is neither baked nor thinned again: to change anything earlier, bring back the
+OBJs from 718e1778. Not seen in the game.

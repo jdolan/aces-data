@@ -17,3 +17,7 @@ H="${HEAVY:-$PWD/tools/heavy.sh}"
 "$H" "$P" -I -B acdetail.py classes detail/fokker-e3.py
 "$H" "$P" -I -B acdetail.py build detail/fokker-e3.py
 "$P" -I -B aircraft/fokker-e3/crosses.py
+# the ambient occlusion of what ships: whatever writes an OBJ again drops it
+"$P" -I -B acocclusion.py fokker-e3
+# last, what each part hides of itself goes (NOTES.md): 100,822 triangles to 98,868
+"$P" -I -B acthin.py fokker-e3

@@ -40,3 +40,5 @@ fi
 "$PYTHON" -I "$Q/scripts/aces/aircraft/$NAME/skins.py" "$Q/target/aces/models/aircraft/$NAME" "$Q/scripts/aces/liveries/$NAME.py"
 # the ambient occlusion of what ships, last: whatever writes an OBJ again drops it
 "$PYTHON" -I "$Q/scripts/aces/acocclusion.py" halberstadt-d3
+# last, what each part hides of itself goes (NOTES.md): 94,755 triangles to 79,792
+"$PYTHON" -I "$Q/scripts/aces/acthin.py" halberstadt-d3

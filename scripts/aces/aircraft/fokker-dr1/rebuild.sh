@@ -11,3 +11,7 @@ $PY -I -B scripts/aces/acleather.py scripts/aces/surfaces/fokker-dr1.py
 $PY -I -B scripts/aces/acsurfaces.py build scripts/aces/surfaces/fokker-dr1.py
 $PY -I -B scripts/aces/acdetail.py classes scripts/aces/detail/fokker-dr1.py
 $PY -I -B scripts/aces/acdetail.py build scripts/aces/detail/fokker-dr1.py
+# the ambient occlusion of what ships: whatever writes an OBJ again drops it
+$PY -I -B scripts/aces/acocclusion.py fokker-dr1
+# last, what each part hides of itself goes (NOTES.md): 27,576 triangles to 23,185
+$PY -I -B scripts/aces/acthin.py fokker-dr1

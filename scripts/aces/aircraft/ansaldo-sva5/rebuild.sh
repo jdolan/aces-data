@@ -23,4 +23,8 @@ $PY -I -B "$A/acdetail.py" classes "$A/detail/ansaldo-sva5.py"
 $HEAVY $PY -I -B "$A/acdetail.py" build "$A/detail/ansaldo-sva5.py"
 $PY -I -B "$HERE/relief.py"
 $PY -I -B "$HERE/cockpit.py" glass
+# the ambient occlusion of what ships: whatever writes an OBJ again drops it
+$PY -I -B "$A/acocclusion.py" ansaldo-sva5
+# last, what each part hides of itself goes (NOTES.md): 41,004 triangles to 39,218
+$PY -I -B "$A/acthin.py" ansaldo-sva5
 echo done

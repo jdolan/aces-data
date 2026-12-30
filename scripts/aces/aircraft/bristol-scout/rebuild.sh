@@ -20,4 +20,8 @@ $PY -I -B "$A/acsurfaces.py" mats "$A/surfaces/bristol-scout.py"
 # the glasses', the brass's and the sight's materials (0). Every .mat that was there before is put back as it was.
 D=target/aces/models/aircraft/bristol-scout
 for f in $(git diff --name-only -- "$D/*.mat"); do [ -e "$f" ] && git checkout -- "$f"; done
+# the ambient occlusion of what ships: whatever writes an OBJ again drops it
+$PY -I -B scripts/aces/acocclusion.py bristol-scout
+# last, what each part hides of itself goes (NOTES.md): 41,696 triangles to 36,235
+$PY -I -B scripts/aces/acthin.py bristol-scout
 echo done

@@ -29,3 +29,7 @@ git checkout HEAD -- $F/alt.mat $F/asi.mat $F/divers.mat $F/fuelselector.mat $F/
   src/aces/aircraft/albatros-b2/interior_class.png src/aces/aircraft/albatros-b2/interior_norm.jpg
 $PY -I -B $A/interior.py
 $PY -I -B $A/glass.py
+# the ambient occlusion of what ships: whatever writes an OBJ again drops it
+$PY -I -B scripts/aces/acocclusion.py albatros-b2
+# last, what each part hides of itself goes (NOTES.md): 66,667 triangles to 60,843
+$PY -I -B scripts/aces/acthin.py albatros-b2

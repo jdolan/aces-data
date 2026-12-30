@@ -208,3 +208,8 @@ the material's specularity, so that each class shines with a highlight of its ow
 specularity is the sharpest its skin holds. The layers are laid by place: the exhaust pipes are
 heat-tinted toward their stubs, with a highlight of their own, and stain the fuselage aft of their ends;
 oil weeps from the cowl; mud spatters behind the wheels.
+
+The aircraft is thinned (2026-12-30), by scripts/aces/acthin.py, of the triangles that a part hides
+itself, from every direction outside it and from the pilot's eye wherever the seat and the head put it: it
+had 112,105 triangles in all its parts and has 85,439. Triangles are only taken out: no part is dropped,
+no corner is moved, and each vertex keeps the occlusion that was baked for it.

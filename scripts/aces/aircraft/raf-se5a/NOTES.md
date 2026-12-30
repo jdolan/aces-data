@@ -70,3 +70,9 @@ green fern; A8898 in white, 0.155 m, on the fin's base.
   the engine bay's panels.
 - A rebuild writes wood1.jpg, its maps and brushed_brass2.jpg again, different each time and no better: take them back
   with `git checkout` before a commit.
+
+**30 December: thinned.** `../../acthin.py raf-se5a`, as rebuild.sh ends now: 47,316 triangles to 32,952 in all its
+parts, the airframe's 35,383 to 21,130. Triangles are only taken out, those that each part hides itself; no corner is
+moved. Looked at in 534 pictures before and after: 45 pixels of 369 million differ, 3 in patches and 3 of sky through
+the skin; from 49 places of the seat and the sights, 4 pixels of sky in 4050 pictures. A thinned OBJ is marked, and is
+neither baked nor thinned again: to change anything earlier, bring back the OBJs from 462087e0. Not seen in the game.

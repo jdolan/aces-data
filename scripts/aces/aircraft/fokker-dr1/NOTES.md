@@ -51,3 +51,11 @@ specularity 1; dirtmap tints roughness 0, hardness 1, specularity 2.25): `git di
 `~/Coding/aces-sources/fg-src/dr1/Models` (convert.sh and the surfaces recipe's SOURCE),
 `~/Coding/aces-sources/photos/fokker-dr1/` (15 photographs, sources.md; look only).
 Pictures: `~/Coding/aces-sources/pictures/fokker-dr1-08c40344/` (before), `fokker-dr1-round2..4/` (after).
+
+**30 December: baked afresh and thinned.** The shipped occlusion was older than the model, so `../../acocclusion.py`
+ran first; from a few metres it looks as it did. Then `../../acthin.py fokker-dr1`, as rebuild.sh ends now: 27,576
+triangles to 23,185 in all its parts, the airframe's 14,538 to 11,430. Triangles are only taken out, those that each
+part hides itself; no corner is moved. Looked at in 549 pictures before and after: 8 pixels of 379 million differ,
+none in patches and none of sky through the skin; from 49 places of the seat and the sights, no sky in 4050 pictures.
+A thinned OBJ is marked, and is neither baked nor thinned again: to change anything earlier, bring back the OBJs from
+718e1778. Not seen in the game.

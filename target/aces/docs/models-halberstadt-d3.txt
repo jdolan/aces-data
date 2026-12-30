@@ -133,3 +133,8 @@ are the airframe's own, unchanged, in its coordinates and materials, and the air
 less them: the script proves it, face for face, before it writes either. Run in the data's checkout,
 with Q its path, after acparts.py and acwheels.py:
     python3 $Q/scripts/aces/acbreak.py WORK halberstadt-d3
+
+The aircraft is thinned (2026-12-30), by scripts/aces/acthin.py, of the triangles that a part hides
+itself, from every direction outside it and from the pilot's eye wherever the seat and the head put it: it
+had 94,755 triangles in all its parts and has 79,792. Triangles are only taken out: no part is dropped, no
+corner is moved, and each vertex keeps the occlusion that was baked for it.

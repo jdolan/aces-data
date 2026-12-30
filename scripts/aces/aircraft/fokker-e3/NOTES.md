@@ -46,3 +46,11 @@ band follows the replicas (the original 210/16 has rivets but no strap). No seco
 gone by": san-diego, gatow, cockpit, though all three were used). Pictures: `~/Coding/aces-sources/pictures/`
 `fokker-e3-71a7ac61` (before), `fokker-e3-fa3621f7`, `fokker-e3-round2`, `fokker-e3-dfd59f27`, `fokker-e3-round4` (last;
 `fokker-e3-dcbb558f` is a link to it).
+
+**30 December: baked afresh and thinned.** The shipped occlusion was older than the model, so `../../acocclusion.py`
+ran first; from a few metres it looks as it did. Then `../../acthin.py fokker-e3`, as rebuild.sh ends now: 100,822
+triangles to 98,868 in all its parts, the airframe's 17,330 to 15,709. Triangles are only taken out, those that each
+part hides itself; no corner is moved. Looked at in 684 pictures before and after: 6 pixels of 473 million differ,
+none in patches and none of sky through the skin; from 49 places of the seat and the sights, no sky in 4050 pictures.
+A thinned OBJ is marked, and is neither baked nor thinned again: to change anything earlier, bring back the OBJs from
+718e1778. Not seen in the game.

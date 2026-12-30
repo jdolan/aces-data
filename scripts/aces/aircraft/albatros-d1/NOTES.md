@@ -50,3 +50,9 @@ Photographs: `~/Coding/aces-sources/photos/albatros-d1/`.
   a millimetre. The occlusion is baked again. After a conversion: then `achinge.py`, then `acocclusion.py`. Checked in
   renders with the ailerons held over each way, from above and below, and by `check_aces`; not in the game. The hit
   boxes are as they were.
+
+**30 December: thinned.** `../../acthin.py albatros-d1`, as rebuild.sh ends now: 20,392 triangles to 16,720 in all its
+parts, the airframe's 11,846 to 9,788. Triangles are only taken out, those that each part hides itself; no corner is
+moved. Looked at in 534 pictures before and after: 17 pixels of 369 million differ, none in patches and none of sky
+through the skin; from 49 places of the seat and the sights, no sky in 4050 pictures. A thinned OBJ is marked, and is
+neither baked nor thinned again: to change anything earlier, bring back the OBJs from 462087e0. Not seen in the game.

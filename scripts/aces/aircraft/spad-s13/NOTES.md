@@ -74,3 +74,9 @@
   `~/Coding/aces-sources/pictures/spad-s13-08c40344/` (before), `spad-s13-fe27a129/` (round two).
 - **Metal and canvas (Jay, 25 December):** `acnose.py` puts the fuselage sheet's cowling, panels and radiator ring on
   `nose`, a material of their own (rebuild.sh runs it last); `fuso` is the canvas. Tune `nose.mat` and its liveries'.
+
+**30 December: thinned.** `../../acthin.py spad-s13`, as rebuild.sh ends now: 112,105 triangles to 85,439 in all its
+parts, the airframe's 73,537 to 52,227. Triangles are only taken out, those that each part hides itself; no corner is
+moved. Looked at in 570 pictures before and after: 129 pixels of 394 million differ, none in patches and none of sky
+through the skin; from 49 places of the seat and the sights, no sky in 4050 pictures. A thinned OBJ is marked, and is
+neither baked nor thinned again: to change anything earlier, bring back the OBJs from 462087e0. Not seen in the game.

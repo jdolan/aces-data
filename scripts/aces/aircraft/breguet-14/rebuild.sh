@@ -14,3 +14,5 @@ A=scripts/aces/aircraft/breguet-14
 "$PY" -I -B scripts/aces/acdetail.py build scripts/aces/detail/breguet-14.py
 "$PY" -I -B scripts/aces/acocclusion.py breguet-14 > /dev/null
 "$PY" -I -B scripts/aces/acmaps.py --list
+# last, what each part hides of itself goes (NOTES.md): 73,867 triangles to 70,372
+"$PY" -I -B scripts/aces/acthin.py breguet-14
