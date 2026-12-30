@@ -49,7 +49,7 @@ def words(text, dirs):
     return shlex.split(dirs.path(text or ""))
 
 
-def build(name, s, dirs, exists=os.path.exists, roughness=None, pixels=GROUND_PIXELS):
+def build(name, s, dirs, exists=os.path.exists, roughness=None, pixels=GROUND_PIXELS, ring_pixels=RING_PIXELS):
     """The steps of building map `name` from settings `s`, as a list of Step.
 
     `exists` says whether a file is there, as the Makefile's `$(wildcard)` does, and `roughness` is the value of the ground material's `roughness`
@@ -187,7 +187,7 @@ def build(name, s, dirs, exists=os.path.exists, roughness=None, pixels=GROUND_PI
             args += ["--map", mapfile, "--buildings", buildings, "--keep-off", scenario("_aerodromes.ent"), scenario("_guns.ent")]
         args += road_widths + rails
         if ring:
-            args += ["--edge-ring-size", str(RING_SIZE), "--edge-ring-pixels", str(RING_PIXELS), "--edge-ease", str(RING_EASE),
+            args += ["--edge-ring-size", str(RING_SIZE), "--edge-ring-pixels", str(ring_pixels), "--edge-ease", str(RING_EASE),
                      "--edge-soften", str(RING_SOFTEN), "--treeline", chart("vegetation.png"), "--treeline-margin", str(TREELINE_MARGIN)]
         steps.append(Step("ground-" + season, [Stage("terrainfu", args)]))
 
@@ -197,7 +197,7 @@ def build(name, s, dirs, exists=os.path.exists, roughness=None, pixels=GROUND_PI
             out = texture("ring-%s.jpg" % season)
             args = ["ground", img("world-heightmap"), out, "--size", str(RING_SIZE), str(RING_SIZE), "--z-range"] + ring_z + words(
                 s.get("ground"), dirs) + ["--season", season, "--terrain", img("world-terrain"), "--front", img("world-front"), "--front-coarse",
-                "--fields-size", str(size), str(size), "--pixels", str(RING_PIXELS)] + words(s.get("roads"), dirs) + [
+                "--fields-size", str(size), str(size), "--pixels", str(ring_pixels)] + words(s.get("roads"), dirs) + [
                 "--specularmap", out[:-4] + "_spec.jpg", "--edge-map", texture("ground-%s.jpg" % season), "--edge-ease", str(RING_EASE),
                 "--treeline", chart("vegetation.png"), "--treeline-margin", str(TREELINE_MARGIN)]
             steps.append(Step("ring-" + season, [Stage("terrainfu", args)]))
