@@ -123,7 +123,7 @@ def build(name, s, dirs, exists=os.path.exists, roughness=None, pixels=GROUND_PI
     steps = []
 
     xcf = ["xcf", os.path.join(dirs.src, "%s.xcf" % name), images, "--size", str(size)] + flags(s.get("xcf"), dirs, "xcf") + rails
-    if s.get("rails_grade"):
+    if s.get("rails_grade") is True:  # "layer": the painting's layer heightmap-rails holds the grading already
         xcf += ["--grade-rails", "--z-range"] + z
     images_stages = [Stage("terrainfu", xcf)]
     if s.get("bridges") == "layer":
