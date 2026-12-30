@@ -22,6 +22,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 
 import flow  # noqa: E402
+import layers  # noqa: E402
 import options  # noqa: E402
 
 ROOT = os.path.normpath(os.path.join(HERE, "..", ".."))
@@ -49,6 +50,9 @@ def own(args):
         manifest = json.load(open(args[1]))
         manifest["buildings"] = [b for b in manifest["buildings"] if b["category"] == "ruin"]
         json.dump(manifest, open(args[2], "w"))
+        return
+    if args[0] == "layers":
+        layers.apply_file(args[1], args[2])
         return
     raise BuildError("acemap has no %r" % args[0])
 
@@ -135,7 +139,7 @@ def main(argv=None):
             p.error("no such step: %s (the steps are %s)" % (", ".join(sorted(unknown)), ", ".join(s.name for s in steps)))
         # the map's pipeline reads the town image and the ruins' manifest, which are steps of their own
         if "map" in wanted:
-            wanted += [n for n in ("town", "ruins") if n not in wanted]
+            wanted += [n for n in ("town", "ruins", "layers") if n not in wanted]
         steps = [s for s in steps if s.name in wanted]
     if a.dry_run:
         for s in steps:

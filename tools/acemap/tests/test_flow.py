@@ -52,6 +52,7 @@ def golden(name):
 
 def ours(name):
     s = json.load(open(os.path.join(MAPS, name + ".json")))
+    s.pop("layers", None)  # the old Makefile has no such step
     game = os.path.join(MAPS, DIRS.game)
     roughness = None
     mat = os.path.join(game, "textures", name, "ground.mat")

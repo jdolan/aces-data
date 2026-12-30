@@ -9,6 +9,7 @@ sys.path.insert(0, os.path.dirname(HERE))
 
 import acemap  # noqa: E402
 import flow  # noqa: E402
+import layers  # noqa: E402
 
 
 def module(name, main):
@@ -88,3 +89,33 @@ class OptionsTest(unittest.TestCase):
         maps = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(HERE))), "src", "aces", "maps")
         for name in ("cappy", "verdun", "argonne", "vosges", "flanders", "st-mihiel", "london", "grappa"):
             self.options.check(name, json.load(open(os.path.join(maps, name + ".json"))))
+
+
+class LayersTest(unittest.TestCase):
+    MAP = ('// Game: Quetoo\n// Format: Quake3 (Valve)\n// entity 0\n{\n"classname" "worldspawn"\n"message" "m"\n'
+           '// brush 0\n{\n( 0 0 0 ) ( 1 0 0 ) ( 0 1 0 ) m/ground [ 1 0 0 0 ] [ 0 -1 0 0 ] 0 1 1\n}\n'
+           '// brush 1\n{\n( 0 0 0 ) ( 1 0 0 ) ( 0 1 0 ) aces/buildings-standin [ 1 0 0 0 ] [ 0 -1 0 0 ] 0 1 1\n}\n'
+           '// brush 2\n{\n( 0 0 0 ) ( 1 0 0 ) ( 0 1 0 ) common/caulk [ 1 0 0 0 ] [ 0 -1 0 0 ] 0 1 1\n( 0 0 0 ) ( 1 0 0 ) ( 0 1 0 ) m/ring [ 1 0 0 0 ] [ 0 -1 0 0 ] 0 1 1\n}\n}\n'
+           '// entity 1\n{\n"classname" "misc_model"\n"model" "models/mapobjects/buildings/shed/shed.obj"\n}\n'
+           '// entity 2\n{\n"classname" "misc_model"\n"model" "models/mapobjects/rails/m/a.obj"\n}\n'
+           '// entity 3\n{\n"classname" "func_wall"\n// brush 0\n{\n( 0 0 0 ) ( 1 0 0 ) ( 0 1 0 ) aces/bridge-road [ 1 0 0 0 ] [ 0 -1 0 0 ] 0 1 1\n}\n}\n'
+           '// entity 4\n{\n"classname" "info_null"\n}\n')
+
+    def test_brushes_go_to_their_layers_in_the_order_they_were_in_and_entities_say_theirs(self):
+        text = layers.apply(self.MAP, "m")
+        entities, _ = layers.split(text.splitlines(keepends=True))
+        names = [(layers.value(k, "classname"), layers.value(k, "_tb_name"), len(b)) for _, k, b in entities]
+        self.assertEqual(names[:4], [("worldspawn", None, 0), ("func_group", "terrain", 1), ("func_group", "buildings", 1), ("func_group", "ring", 1)])
+        self.assertEqual([n for n in names[4:] if n[0] == "func_group"], [("func_group", "bridges", 0), ("func_group", "track", 0)])
+        by = {layers.value(k, "classname") + (layers.value(k, "model") or ""): layers.value(k, "_tb_layer") for _, k, _ in entities[1:] if layers.value(k, "_tb_layer")}
+        self.assertEqual(by["misc_modelmodels/mapobjects/buildings/shed/shed.obj"], layers.ID["buildings"])
+        self.assertEqual(by["misc_modelmodels/mapobjects/rails/m/a.obj"], layers.ID["track"])
+        self.assertEqual(by["func_wall"], layers.ID["bridges"])
+        self.assertEqual(by["info_null"], layers.ID["terrain"])
+
+    def test_the_files_own_comments_are_kept(self):
+        self.assertTrue(layers.apply(self.MAP, "m").startswith("// Game: Quetoo\n// Format: Quake3 (Valve)\n// entity 0\n"))
+
+    def test_it_is_done_once(self):
+        once = layers.apply(self.MAP, "m")
+        self.assertEqual(layers.apply(once, "m"), once)

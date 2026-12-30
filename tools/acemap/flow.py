@@ -32,7 +32,7 @@ Step = namedtuple("Step", "name stages")
 # what a map's settings may say: any other is refused, not built differently
 KNOWN = set("name size half z xcf front ground band detail settled aerodromes roads bridges rails rails_grade rail_brushes skin terrain water "
             "water_streams keys ruins buildings blocks houses terraces town survey ring ring_survey ring_heights ring_rivers ring_woods "
-            "ring_world ring_z".split())
+            "ring_world ring_z layers".split())
 
 
 class Dirs(namedtuple("Dirs", "game images maps src charts textures")):
@@ -180,6 +180,8 @@ def build(name, s, dirs, exists=os.path.exists, roughness=None, pixels=GROUND_PI
     else:
         pipe.append(Stage("standinfu", stand + ["-o", mapfile]))
     steps.append(Step("map", pipe))
+    if s.get("layers"):
+        steps.append(Step("layers", [Stage("acemap", ["layers", mapfile, name])]))
 
     # the charts
     steps.append(Step("terrain-chart", [Stage("terrainfu", [
