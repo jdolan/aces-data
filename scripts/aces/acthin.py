@@ -1,9 +1,24 @@
 #!/usr/bin/env python3
 """
-Thins an aircraft's models of the triangles that nobody can see, and of those that a flat area does not need
-(Jay, 27 December, of the Sopwith Triplane, whose 1.36 million dragged the frame rate with three in view). No part
-is dropped, and each vertex keeps the occlusion that was baked for it. Each OBJ of the aircraft is thinned in these
-steps:
+Thins an aircraft's models of the triangles that nobody can see (Jay, 27 December, of the Sopwith Triplane, whose
+1.36 million dragged the frame rate with three in view). No part is dropped, and each vertex keeps the occlusion that
+was baked for it.
+
+As it runs now (Jay, 29 December), it only takes triangles out, and it looks at each part alone: a triangle goes if
+the part itself hides it from 600 directions outside it, and from the pilot's eye and the bomb sight: the eye from
+where it rests and from places about it, as the seat and the head move, but for a part that spins. No other part is counted on to hide anything,
+so a wing that is torn off or a control surface hard over uncovers nothing that went; and no corner is moved or taken
+out, so every triangle that is left is the one that was read, with its paint and its shading. What shows through a
+crack or a slot is seen, and stays. An aircraft takes from forty seconds to three and a half minutes. Of the steps
+below it does the first, the look and the mirrored twins, and none of the others.
+
+--join runs every step, as the fleet's first thirteen were thinned (the AEG G.IV, the Caudron G.4, the Nieuports 17
+and 28, the Pfalz, the Rumpler, the Siemens-Schuckert, the Staaken and the Sopwith Dolphin, Pup, Snipe, Strutter and
+Triplane): each part is looked at among the others, with the control surfaces at rest and hard over, the skin's
+sheets are joined and seated, and the corners that a flat area does not need are taken out. Those steps move what
+shows, and two of them left marks: flatten() lit long triangles a few degrees off, and seat() pushed the Rumpler's
+stacked sheets of paint through one another, a thin white streak in the black of its cross. With --join, each OBJ of the
+aircraft is thinned in these steps:
 
   - the triangles with two corners at one point go, and of those that repeat another, corner for corner and wound
     the same way, the last stays: it is the one the game shows, as it draws over what lies at its own depth;
@@ -55,9 +70,9 @@ that: there the eye looks through it.
     acthin.py AIRCRAFT [PART.obj ...] [--report] [--lips] [--drift=REVISION]
 
 Run it last, after acocclusion.py, with Python's -I; needs numpy, scipy, Pillow, pygame and PyOpenGL. An OBJ thinned
-once is marked, and isn't thinned again. --report counts and writes nothing. The airframe is thinned first, then
-what the control surfaces hang from, and the surfaces last, as each is seen with what is left of the part it is
-fixed to: thin an aircraft whole.
+once is marked, and isn't thinned again. --report counts and writes nothing. With --join the airframe is thinned
+first, then what the control surfaces hang from, and the surfaces last, as each is seen with what is left of the part
+it is fixed to: thin an aircraft whole.
 
 Each run says how far its flattening brought the surface from where it was read, and fails beyond FLAT.
 --drift=REVISION thins nothing: it says how far each thinned OBJ's surface lies from the one that git holds at that
@@ -813,6 +828,14 @@ LEAN = 0.2               # how far the pilot's eye is taken from where it rests,
 SEAT_EYES = 128          # how many places in that box the eye is put at a time
 SEAT_ROUNDS = 32         # and how many times at most: it stops when a time finds no more than
 SEAT_FEW = 4             # this many triangles
+ALONE = {'cell': 0.001, 'rounds': 4, 'few': 32, 'hairlines': False}    # a part looked at alone: cells of a
+                         # millimetre from far off, as nobody outside an aircraft sees less; no hairline shut, as no
+                         # sheets are joined, so what shows through a crack is seen and stays; and the eye put in its
+                         # box at most four times, 512 places, or until a time finds 32 triangles: a whole aircraft
+                         # in a minute or two (Jay, 29 December). `sphere` looks from where the eye rests alone,
+                         # every way: the Camel in 45 s and not 82, but from 49 other places of the seat the sky
+                         # then showed through its cockpit in 197 pictures of 4,050, a hole 484 pixels wide in the
+                         # worst
 SIGHT = 0.02             # how far the bomb sight's eye is taken from where it is fixed, each way, in metres
 CLIP = 0.05              # the game draws nothing nearer to the pilot's eye than this, in metres (CG_COCKPIT_NEAR)
 ZOOM = 3                 # the pictures across each way from where the eye rests: 107 cells to a degree, as the
@@ -1276,7 +1299,8 @@ def materials(mesh):
     return casts, both
 
 
-def seen(mesh, own=(), eye=None, poses=(), skin=(), seats=(), sights=(), tell=None):
+def seen(mesh, own=(), eye=None, poses=(), skin=(), seats=(), sights=(), tell=None, cell=CELL, rounds=SEAT_ROUNDS,
+         few=SEAT_FEW, sphere=False, hairlines=True):
     """Which triangles anybody can see: from far off in every direction, and from the pilot's eye, as the game
     draws the model, where a face that is turned away is neither drawn nor hides anything. A triangle is seen if it
     is drawn in any of the pictures. One too small for that to be sure is seen if it lies beside one that is, in the
@@ -1319,8 +1343,11 @@ def seen(mesh, own=(), eye=None, poses=(), skin=(), seats=(), sights=(), tell=No
     casts, both = materials(mesh)
     hidden = np.isin(mesh.group, [g for g in range(len(mesh.groups)) if mesh.material(g).split('/')[-1] in own])
     corners = mesh.v[mesh.f[:, :, 0]]
-    centre = (mesh.v.max(axis=0) + mesh.v.min(axis=0)) / 2
-    radius = np.linalg.norm(mesh.v - centre, axis=1).max() * 1.02
+    # by the corners that its triangles use: the Gotha's gun posts, of 20 triangles, carry the whole aircraft's
+    # points, and were drawn as large as it is
+    used = mesh.v[np.unique(mesh.f[:, :, 0])] if len(mesh.f) else mesh.v
+    centre = (used.max(axis=0) + used.min(axis=0)) / 2
+    radius = np.linalg.norm(used - centre, axis=1).max() * 1.02
     visible = ~casts                                    # what hides nothing is kept
     tight = np.isin(mesh.group, [g for g in range(len(mesh.groups)) if mesh.material(g).split('/')[-1] in skin])
     numbers = np.arange(len(mesh.f))
@@ -1349,8 +1376,8 @@ def seen(mesh, own=(), eye=None, poses=(), skin=(), seats=(), sights=(), tell=No
         if len(others):
             deep = max(deep, np.linalg.norm(others.reshape(-1, 3) - centre, axis=1).max() * 1.02)
 
-    tiles = int(np.clip(np.ceil(2 * radius / CELL / CELLS), 1, TILES))
-    cells = int(np.clip(2 * radius / CELL / tiles, 512, CELLS))
+    tiles = int(np.clip(np.ceil(2 * radius / cell / CELLS), 1, TILES))
+    cells = int(np.clip(2 * radius / cell / tiles, 512, CELLS))
     pictures = Pictures(cells)
     reach = max(1, int(np.ceil(SHUT / (2 * radius / cells / tiles))))
     # the way the model is longest, for the pictures to lie along
@@ -1376,7 +1403,7 @@ def seen(mesh, own=(), eye=None, poses=(), skin=(), seats=(), sights=(), tell=No
                                min(high[mine, 0].max() - x0 + 1, cells), min(high[mine, 1].max() - y0 + 1, cells))
                         tile = np.diag([tiles, tiles, 1.0, 1.0])
                         tile[0, 3], tile[1, 3] = tiles - 1 - 2 * i, tiles - 1 - 2 * j
-                        pictures.draw(tile @ whole, reach, SLACK / (2 * deep), box)
+                        pictures.draw(tile @ whole, reach, SLACK / (2 * deep), box, hairlines)
             visible |= pictures.drawn[:-1]
     pictures.close()
     cells *= tiles
@@ -1421,7 +1448,7 @@ def seen(mesh, own=(), eye=None, poses=(), skin=(), seats=(), sights=(), tell=No
                 looks(pictures, at, near, far, 1, cull)
         visible[:] |= pictures.drawn[:-1]
         was, eyes, found = int(visible.sum()), 0, []
-        while eyes < len(more) and (not found or found[-1] > SEAT_FEW):
+        while eyes < len(more) and (not found or found[-1] > few) and len(found) < rounds:
             for at in more[eyes:eyes + SEAT_EYES]:
                 eyes += 1
                 looks(pictures, at, (lenses[1:] or lenses)[eyes % max(1, len(lenses) - 1)], far, 1, cull)
@@ -1431,7 +1458,28 @@ def seen(mesh, own=(), eye=None, poses=(), skin=(), seats=(), sights=(), tell=No
         pictures.close()
         return eyes, found
 
-    if eye is not None:
+    def around(which, others, at):
+        """Looks every way from one place: as many views as the model is looked at from outside, each a quarter of
+        a turn wide and turned its own way, so that each way is looked along through many grids of cells; nothing
+        nearer than the game draws, CLIP. Returns how many more triangles that found."""
+        pictures = Pictures(EYE_CELLS)
+        load(pictures, which, others)
+        far = 1.1 * (np.linalg.norm(at - centre) + deep)
+        for d in directions(DIRECTIONS):
+            d = np.asarray(d, float)
+            up = np.array([0.0, 1.0, 0.0]) if abs(d[1]) < 0.9 else np.array([1.0, 0.0, 0.0])
+            up -= d * (up @ d)
+            pictures.draw(inside(at, d, up / np.linalg.norm(up), CLIP, far), hairlines=False)
+        was = int(visible.sum())
+        visible[:] |= pictures.drawn[:-1]
+        pictures.close()
+        return int(visible.sum()) - was
+
+    if eye is not None and sphere:
+        found = around(everything, None, np.asarray(eye[0][0], float))
+        if tell is not None:
+            tell.append('the eye looked every way from where it rests, which found %d more' % found)
+    elif eye is not None:
         # the airframe, from the pilot's eye, alone: what a wing or the tail hid from him shows when it is torn off
         eyes, found = gaze(everything, None, eye, LENSES)
         if tell is not None:
@@ -1442,6 +1490,9 @@ def seen(mesh, own=(), eye=None, poses=(), skin=(), seats=(), sights=(), tell=No
     for each, which, whose in ((seats, everything, 'the eye'), (sights, ~hidden, 'the bomb sight')):
         eyes, more = 0, 0
         for places, others in each:
+            if sphere:
+                eyes, more = eyes + 1, more + around(which, None, np.asarray(places[0][0], float))
+                continue
             n, found = gaze(which, others if others is not None and len(others) else None, places, LENSES[1:2])
             eyes, more = eyes + n, more + sum(found)
         if each and tell is not None:
@@ -1887,8 +1938,11 @@ def mirrored(mesh, shows):
     return out
 
 
-def thin(directory, only=(), report=False, lay=False):
-    """Thins the OBJs of an aircraft's directory, or those named. `lay` lays a lip under each hinge line."""
+def thin(directory, only=(), report=False, lay=False, join=False):
+    """Thins the OBJs of an aircraft's directory, or those named: each alone, of the triangles that it hides itself.
+    `join` looks at each among the others instead, joins and seats the skin's sheets and flattens what is left; `lay`
+    lays a lip under each hinge line besides."""
+    join = join or lay
     import fnmatch, time, types
     name = os.path.basename(directory)
     skin = tuple(WELDS.get(name, {}).get('materials', ())) + SKIN.get(name, ())
@@ -1931,10 +1985,14 @@ def thin(directory, only=(), report=False, lay=False):
         clear = {mesh.material(g).split('/')[-1] for g in np.unique(mesh.group[both & ~casts])}
         was = len(mesh.f)
         gone, again = repeats(mesh, clear)
-        beside = others(model)
-        rods = wires(mesh, skin)                 # by the model as it is read: a wire is whole then, and capped
-        parted, joined = zip_edges(mesh, NEAR, skin, clear, beside, rods)
-        seated = seat(mesh, SEAT, skin, clear, beside, rods)
+        parted = joined = seated = 0
+        beside = rods = None
+        if join:
+            beside = others(model)
+            rods = wires(mesh, skin)             # by the model as it is read: a wire is whole then, and capped
+            parted, joined = zip_edges(mesh, NEAR, skin, clear, beside, rods)
+            seated = seat(mesh, SEAT, skin, clear, beside, rods)
+        alone = alone or not join                # no pose and no company: nor, then, any look from the seat at a part
         where, poses = eye if model == name + '.obj' else None, () if alone else company(directory, model, hang)
         # the pilot's eye looks at the airframe alone, and at each part that is fixed to it behind the part's company:
         # a control surface's company is turned about it, and the eye with it. A part that spins is not looked at
@@ -1957,11 +2015,19 @@ def thin(directory, only=(), report=False, lay=False):
             sights = stood(sight) if sight is not None else []
         elif model == name + '.obj' and sight is not None:
             sights = [(sight, None)]
-        shows = seen(mesh, own, where, poses, seats=seats, sights=sights, tell=said)
+        if not join and model in on:
+            # alone, a part is still looked at from the pilot's eye and from the bomb sight, as it stands at rest,
+            # with nothing before it: from outside it is looked at from 600 ways, eight degrees apart, and what
+            # shows between two of them shows to the pilot, whose eye is level with it. The undersides of the pipes
+            # on the Caproni's engines went, and from the seat the sky showed under them in slivers
+            seats = [(eye, None)] if eye is not None else []
+            sights = [(sight, None)] if sight is not None else []
+        look = {} if join else ALONE
+        shows = seen(mesh, own, where, poses, seats=seats, sights=sights, tell=said, **look)
         shows |= mirrored(mesh, shows)
         mesh.keep(shows)
         unseen = int((~shows).sum())
-        more = zip_edges(mesh, SEAM, skin, clear, beside, rods)
+        more = zip_edges(mesh, SEAM, skin, clear, beside, rods) if join else (0, 0)
         if more[0] or more[1]:
             # the sheets are joined now: what showed through the hairlines between them alone is seen no more
             shows = seen(mesh, own, where, poses, seats=seats, sights=sights)
@@ -1994,7 +2060,7 @@ def thin(directory, only=(), report=False, lay=False):
         lipped = lips(mesh, [(rest[m], pivot, axis) for m, pivot, axis, _, _ in hang.get(model, ()) if m in rest],
                       skin, clear) if lay else 0
         before = types.SimpleNamespace(v=mesh.v, f=mesh.f.copy())
-        corners = flatten(mesh, keep=meets(mesh, others(model)))
+        corners = flatten(mesh, keep=meets(mesh, others(model))) if join else 0
         far = drift(before, mesh)[0][0] if corners else 0.0
         total[0] += was
         total[1] += len(mesh.f)
@@ -2072,7 +2138,8 @@ def main():
     if revision:
         drifts(os.path.join(MODELS, 'aircraft', args[0]), args[1:], revision)
     else:
-        thin(os.path.join(MODELS, 'aircraft', args[0]), args[1:], '--report' in sys.argv, '--lips' in sys.argv)
+        thin(os.path.join(MODELS, 'aircraft', args[0]), args[1:], '--report' in sys.argv, '--lips' in sys.argv,
+             '--join' in sys.argv)
 
 
 if __name__ == '__main__':

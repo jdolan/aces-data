@@ -21,5 +21,5 @@ $HEAVY $PY -I -B "$A/acdetail.py" build "$A/detail/nieuport-17.py"
 git checkout -- $D/screen_glass.mat $D/shade.mat
 # and what nobody can see goes, of every part, after `achinge.py` and `acocclusion.py` (NOTES.md): 198,347 triangles to
 # 126,655, about 44 minutes of the GPU
-$PY -I -B "$A/acthin.py" nieuport-17
+$PY -I -B "$A/acthin.py" nieuport-17 --join
 echo done
