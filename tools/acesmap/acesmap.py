@@ -1,0 +1,147 @@
+#!/usr/bin/env python3
+"""acesmap MAP.xcf: a map's whole build, from its painting to its .map, its pictures and its charts, in one process.
+
+    acesmap src/aces/maps/cappy.xcf -o build/aces/maps/cappy.map
+
+The settings are the .json beside the .xcf. The steps are flow.py's, in its order: each is today's tool, its module's own main(), called here with
+the map text that the step before it wrote on its standard input, as a pipe does. The .xcf is only read. The images that the steps make for one
+another live in a folder of the run's own, which is removed at the end (--keep leaves it, for looking into a fault).
+Step 1 of docs/acesmap: the tools are quetoo's, found by --tools, and nothing else about them has changed.
+"""
+import argparse
+import importlib
+import io
+import os
+import shutil
+import sys
+import tempfile
+import time
+import json
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+
+import flow  # noqa: E402
+
+ROOT = os.path.normpath(os.path.join(HERE, "..", ".."))
+DEFAULT_TOOLS = os.path.normpath(os.path.join(ROOT, "..", "quetoo", "src", "tools"))
+
+
+class BuildError(Exception):
+    pass
+
+
+def roughness(game, name):
+    """The `roughness` of the map's ground material: the ground's canopy is painted that much shallower, so the two agree."""
+    path = os.path.join(game, "textures", name, "ground.mat")
+    if os.path.exists(path):
+        for line in open(path):
+            f = line.split()
+            if len(f) > 1 and f[0] == "roughness":
+                return f[1]
+    return None
+
+
+def call(program, args):
+    """Runs one stage in this process, as its own program would run: its module's main, with `args`."""
+    if program == "terrainfu":
+        module = importlib.import_module("terrainfu")
+    else:
+        module = importlib.import_module(program)
+    try:
+        rc = module.main(args)
+    except SystemExit as e:
+        rc = e.code
+    if rc not in (0, None):
+        raise BuildError("%s %s ended with %r" % (program, " ".join(args[:1]) if program == "terrainfu" else "", rc))
+
+
+def run_step(step, log):
+    """A step's stages as a pipeline: each stage but the last writes the map text that the next reads."""
+    text = None
+    stdin, stdout = sys.stdin, sys.stdout
+    try:
+        for i, stage in enumerate(step.stages):
+            last = i == len(step.stages) - 1
+            if i:
+                sys.stdin = io.StringIO(text)
+            if not last:
+                sys.stdout = io.StringIO()
+            try:
+                call(stage.program, stage.args)
+            finally:
+                if not last:
+                    text = sys.stdout.getvalue()
+                    sys.stdout = stdout
+                sys.stdin = stdin
+    finally:
+        sys.stdin, sys.stdout = stdin, stdout
+
+
+def main(argv=None):
+    p = argparse.ArgumentParser(prog="acesmap", description=__doc__.split("\n\n")[0])
+    p.add_argument("xcf", help="the map's painting, <name>.xcf, with <name>.json beside it")
+    p.add_argument("-o", "--output", help="the .map to write (default: build/aces/maps/<name>.map)")
+    p.add_argument("--tools", default=DEFAULT_TOOLS, help="quetoo's src/tools, where terrainfu and the rest are (default: %(default)s)")
+    p.add_argument("--game", default=os.path.join(ROOT, "target", "aces"), help="the game's folder, where the scenarios, models and textures are")
+    p.add_argument("--steps", help="only these steps, a comma-separated list of their names")
+    p.add_argument("--work", help="the folder for the run's images (default: a new temporary one, removed at the end)")
+    p.add_argument("--keep", action="store_true", help="keep the run's folder")
+    p.add_argument("--out", help="write the charts and the textures under this folder, as <out>/charts and <out>/textures, and not into the game's")
+    p.add_argument("--dry-run", action="store_true", help="print the steps and stop")
+    a = p.parse_args(argv)
+
+    xcf = os.path.abspath(a.xcf)
+    name = os.path.splitext(os.path.basename(xcf))[0]
+    src = os.path.dirname(xcf)
+    settings = json.load(open(os.path.join(src, name + ".json")))
+    game = os.path.abspath(a.game)
+    output = os.path.abspath(a.output or os.path.join(ROOT, "build", "aces", "maps", name + ".map"))
+    if os.path.basename(output) != name + ".map":
+        p.error("the .map is named for the map: %s.map" % name)
+    work = os.path.abspath(a.work) if a.work else tempfile.mkdtemp(prefix="acesmap-")
+    os.makedirs(work, exist_ok=True)
+    out = os.path.abspath(a.out) if a.out else None
+    dirs = flow.Dirs(game, work, os.path.dirname(output), src, os.path.join(out, "charts") if out else None,
+                     os.path.join(out, "textures") if out else None)
+    wanted = a.steps.split(",") if a.steps else None
+
+    steps = flow.build(name, settings, dirs, roughness=roughness(game, name))
+    if wanted:
+        unknown = set(wanted) - set(s.name for s in steps)
+        if unknown:
+            p.error("no such step: %s (the steps are %s)" % (", ".join(sorted(unknown)), ", ".join(s.name for s in steps)))
+        steps = [s for s in steps if s.name in wanted]
+    if a.dry_run:
+        for s in steps:
+            print(s.name + ":", " | ".join(st.program + " " + " ".join(st.args[:1]) for st in s.stages))
+        return 0
+
+    sys.path.insert(0, os.path.abspath(a.tools))
+    os.makedirs(dirs.maps, exist_ok=True)
+    for sub in (dirs.charts, dirs.textures):
+        os.makedirs(os.path.join(sub, name), exist_ok=True)
+    started = time.time()
+    try:
+        for step in steps:
+            t = time.time()
+            print("acesmap %s: %s" % (name, step.name), file=sys.stderr)
+            run_step(step, sys.stderr)
+            print("acesmap %s: %s took %.0f s" % (name, step.name, time.time() - t), file=sys.stderr)
+            if step.name == "map":
+                atlas = os.path.join(work, "%s-standin.png" % name)
+                shared = os.path.join(game, "textures", "aces", "buildings-standin.png")
+                if os.path.exists(atlas) and not (os.path.exists(shared) and open(atlas, "rb").read() == open(shared, "rb").read()):
+                    shutil.copyfile(atlas, shared)
+    except BuildError as e:
+        print("acesmap %s: %s" % (name, e), file=sys.stderr)
+        return 1
+    finally:
+        if not a.keep and not a.work:
+            shutil.rmtree(work, ignore_errors=True)
+    print("acesmap %s: done in %.0f s" % (name, time.time() - started), file=sys.stderr)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

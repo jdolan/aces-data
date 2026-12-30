@@ -32,8 +32,12 @@ Step = namedtuple("Step", "name stages")
 UNSUPPORTED = ("blocks", "houses", "survey", "ruins", "boxes", "ring_survey", "ring_woods", "ring_world", "ring_z")
 
 
-class Dirs(namedtuple("Dirs", "game images maps")):
-    """Where a map's files are: the game's target folder, the images made on the way, and the generated .map."""
+class Dirs(namedtuple("Dirs", "game images maps src charts textures")):
+    """Where a map's files are: the game's target folder, the images made on the way, the generated .map, the folder of the map's .xcf, and the
+    folders that the run writes the charts and the textures to (the game's own, as make does, or a folder of the run's)."""
+
+    def __new__(cls, game, images, maps, src="", charts=None, textures=None):
+        return super().__new__(cls, game, images, maps, src, charts or game + "/charts", textures or game + "/textures")
 
     def path(self, text):
         return text.replace("$(GAME)", self.game).replace("$(IMAGES_DIR)", self.images)
@@ -58,9 +62,9 @@ def build(name, s, dirs, exists=os.path.exists, roughness=None):
     z = s["z"]
     half = s["half"]
     img = lambda suffix, ext="png": "%s/%s-%s.%s" % (images, name, suffix, ext)
-    chart = lambda f: "%s/charts/%s/%s" % (game, name, f)
+    chart = lambda f: "%s/%s/%s" % (dirs.charts, name, f)
     scenario = lambda f: "%s/scenarios/%s/%s" % (game, name, f)
-    texture = lambda f: "%s/textures/%s/%s" % (game, name, f)
+    texture = lambda f: "%s/%s/%s" % (dirs.textures, name, f)
     mapfile = "%s/%s.map" % (maps, name)
     buildings = "%s/models/mapobjects/buildings/buildings.json" % game
     ring = bool(s.get("ring"))
@@ -75,7 +79,7 @@ def build(name, s, dirs, exists=os.path.exists, roughness=None):
 
     steps = []
 
-    xcf = ["xcf", "%s.xcf" % name, images, "--size", str(size)] + words(s.get("xcf"), dirs) + rails
+    xcf = ["xcf", os.path.join(dirs.src, "%s.xcf" % name), images, "--size", str(size)] + words(s.get("xcf"), dirs) + rails
     if s.get("rails_grade"):
         xcf += ["--grade-rails", "--z-range"] + z.split()
     steps.append(Step("images", [Stage("terrainfu", xcf)]))
@@ -105,7 +109,7 @@ def build(name, s, dirs, exists=os.path.exists, roughness=None):
             "--buildings", buildings, "--terrain", terrain, "--city", city, "--fields", scenario("sortie-template.ent"),
             "--trees", chart("trees.png")] + words(s["terraces"], dirs)))
     if s.get("bridges"):
-        pipe.append(Stage("bridgefu", ["--bridges", "%s-bridges.json" % name]))
+        pipe.append(Stage("bridgefu", ["--bridges", os.path.join(dirs.src, "%s-bridges.json" % name)]))
     if s.get("skin"):
         pipe.append(Stage("skinfu", ["--lines", rails_file] + (["--roads", roads_file] if exists(roads_file) else []) + [
             "--models", "%s/models/mapobjects/rails/%s" % (game, name)]))
