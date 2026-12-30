@@ -11,7 +11,7 @@ Nothing is decimated or left out, and every triangle is proved to be in the file
 on its wheels and skid: it is levelled by 13.4 degrees, as its airscrew and Vickers lie. Its two Vickers and
 two Lewis are fixed.
 
-The wheels of sopwith-dolphin are lifted out of sopwith-dolphin.obj, by scripts/aces/acwheels.py,
+The wheels of sopwith-dolphin are lifted out of sopwith-dolphin.obj, by tools/aircraftfu/convert/acwheels.py,
 into OBJs of their own: wheels (6080 triangles, radius 0.35029 m). They are the tyres, which are
 found as the meshes that are flat round discs with their axle along y, down at the airframe's lowest
 point, and what lies within each tyre's own cylinder: the spokes, the covers and the hub. The axle
@@ -21,7 +21,7 @@ radius of its tyres, which the client game divides the distance that the aircraf
 them. Each part's faces are the airframe's own, unchanged, in its coordinates and materials, and the
 airframe is the same less them: the script proves it, face for face, before it writes either. Run in
 the data's checkout, with Q its path, after acparts.py:
-    python3 $Q/scripts/aces/acwheels.py WORK sopwith-dolphin
+    python3 $Q/tools/aircraftfu/convert/acwheels.py WORK sopwith-dolphin
 
 The wings and tail of sopwith-dolphin are lifted out of sopwith-dolphin.obj, by
 scripts/aces/acbreak.py, into OBJs of their own: wing-left (16735 triangles); wing-right (16735
@@ -52,7 +52,7 @@ wings' roots are carried in to the fuselage, each radiator's frame is walled in 
 beside the rudder's horn are narrowed to 10 mm, and the faces that the edge of the decking's paint crosses
 are cut along it. The airscrew is painted as varnished wood from boss to tip.
 
-The aircraft is thinned (2026-12-29), by scripts/aces/acthin.py, of the triangles that nobody can see and
+The aircraft is thinned (2026-12-29), by tools/aircraftfu/convert/acthin.py, of the triangles that nobody can see and
 of the corners that a flat area does not need: it had 233,187 triangles in all its parts and has 154,719.
 What is in front from no direction about the aircraft, nor from the pilot's eye wherever his head leans,
 with the control surfaces at rest or hard over, is out: 42,355 triangles of the airframe were that. No part is dropped and nothing

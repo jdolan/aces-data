@@ -30,7 +30,7 @@ if [ "$OUT" != "$DATA" ]; then
     echo "converted into $OUT; the steps after it work on the data's own directory, so they are not run"
     exit 0
 fi
-"$PYTHON" -I "$Q/scripts/aces/acwheels.py" "$WORK/acwheels" $NAME
+"$PYTHON" -I "$Q/tools/aircraftfu/convert/acwheels.py" "$WORK/acwheels" $NAME
 "$PYTHON" -I "$Q/scripts/aces/acround.py" $NAME
 "$PYTHON" -I "$Q/scripts/aces/acsurfaces.py" build "$SURFACES"
 "$PYTHON" -I "$Q/scripts/aces/acdetail.py" classes "$DETAIL"
@@ -53,6 +53,6 @@ fi
 # the fuselage, the tail's cables led into it and made fast to their horns, the tail's wires carried on to the tailplane
 "$PYTHON" -I "$Q/scripts/aces/acmend.py" $NAME
 # the ambient occlusion of what ships: whatever writes an OBJ again drops it
-"$PYTHON" -I "$Q/scripts/aces/acocclusion.py" $NAME
+"$PYTHON" -I "$Q/tools/aircraftfu/convert/acocclusion.py" $NAME
 # and what nobody can see goes, of every part (NOTES.md): 245,941 triangles to 171,635, about 27 minutes of the GPU
-"$PYTHON" -I "$Q/scripts/aces/acthin.py" $NAME --join
+"$PYTHON" -I "$Q/tools/aircraftfu/convert/acthin.py" $NAME --join

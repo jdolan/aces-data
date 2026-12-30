@@ -43,7 +43,7 @@
   `acocclusion.py`. Checked in renders with the ailerons held over each way, from above and below, and by `check_aces`;
   not in the game. The hit boxes are as they were.
 
-- **29 December: thinned.** `../../acthin.py fokker-d8`, as rebuild.sh ends now: 118,905 triangles to 113,714 in all its
+- **29 December: thinned.** `tools/aircraftfu/convert/acthin.py fokker-d8`, as rebuild.sh ends now: 118,905 triangles to 113,714 in all its
   parts, in 51 seconds. Triangles are only taken out, those that each part hides itself; no corner is moved. The
   airframe had 23,352 and has 19,830. The rotary keeps 74,332 of 75,574: nearly all of it shows. Looked at in 543
   pictures before and after: 3 pixels of 375 million differ; from 49 places of the seat, none of 4,050 pictures shows

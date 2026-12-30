@@ -26,10 +26,10 @@ altimeter and the cylinder blocks come from turned copies, in a directory W, wit
 rotation baked into their vertices: alt.ac, Interior/Panel/Instruments/alt/alt.ac turned -20 degrees
 in heading, as Panel/panel.xml turns it, which toes it in toward the pilot; and bloc0.ac to
 bloc8.ac, Engine/blocpiston.ac rolled 0, 40 ... 320 degrees about x, as engine.xml rolls Bloc1 to
-Bloc9 about the engine's origin. Both OBJs were then converted with scripts/aces/ac2obj.py (Python
+Bloc9 about the engine's origin. Both OBJs were then converted with tools/aircraftfu/convert/ac2obj.py (Python
 3.12, with pillow), run in Aircraft/Nieuport-11/Models with Q the aces-data checkout:
 
-    python3 $Q/scripts/aces/ac2obj.py nieuport11.ac $Q/target/aces/models/aircraft/nieuport-11 \
+    python3 $Q/tools/aircraftfu/convert/ac2obj.py nieuport11.ac $Q/target/aces/models/aircraft/nieuport-11 \
         nieuport-11 \
         --add Interior/interior.ac@0,0,0 --add Interior/Panel/panel.ac@-1.480,0,0.503 \
         --add Interior/Panel/Instruments/asi/asi.ac@-1.481,0.180,0.483 \
@@ -94,7 +94,7 @@ value each, and have no normal map.
 
 These derivatives stay under the GPL, version 2, as their sources are.
 
-The control surfaces of nieuport-11 are lifted out of nieuport-11.obj, by scripts/aces/acparts.py,
+The control surfaces of nieuport-11 are lifted out of nieuport-11.obj, by tools/aircraftfu/convert/acparts.py,
 into OBJs of their own: rudder (366 triangles); elevator (500 triangles); aileron-left (324
 triangles); aileron-right (324 triangles). The parts of its aircraft.json say what turns each, from
 the rotate animations of nieuport11.xml that move the surface: the hinge and the travel are
@@ -105,7 +105,7 @@ unchanged, in its coordinates and materials, and the airframe is the same less t
 proves it, face for face, before it writes either. Surfaces FlightGear scales, and the cables and
 linkages that it moves by animations of their own, stay in the airframe. Run in the data's checkout,
 with Q its path:
-    python3 $Q/scripts/aces/acparts.py WORK nieuport-11
+    python3 $Q/tools/aircraftfu/convert/acparts.py WORK nieuport-11
 
 Materials, by scripts/aces/acmaterials.py. Run it on this directory after the conversion command,
 as its last step (the conversion rewrites the .mat files and, for the textures it makes, the textures):
@@ -129,7 +129,7 @@ finds either (Material_Resolve probes png, jpg, tga). A normal map is made from 
 map the converter wrote, before acmaterials.py makes that a JPEG; run on a directory whose diffuse
 maps are JPEG already, it keeps its normal maps (--regenerate remakes them from the JPEG).
 
-The wheels of nieuport-11 are lifted out of nieuport-11.obj, by scripts/aces/acwheels.py, into OBJs
+The wheels of nieuport-11 are lifted out of nieuport-11.obj, by tools/aircraftfu/convert/acwheels.py, into OBJs
 of their own: wheels (2176 triangles, radius 0.3121 m). They are the tyres, which are found as the
 meshes that are flat round discs with their axle along y, down at the airframe's lowest point, and
 what lies within each tyre's own cylinder: the spokes, the covers and the hub. The axle between the
@@ -139,7 +139,7 @@ tyres, which the client game divides the distance that the aircraft rolls by to 
 part's faces are the airframe's own, unchanged, in its coordinates and materials, and the airframe
 is the same less them: the script proves it, face for face, before it writes either. Run in the
 data's checkout, with Q its path, after acparts.py:
-    python3 $Q/scripts/aces/acwheels.py WORK nieuport-11
+    python3 $Q/tools/aircraftfu/convert/acwheels.py WORK nieuport-11
 
 The wings and tail of nieuport-11 are lifted out of nieuport-11.obj, by scripts/aces/acbreak.py,
 into OBJs of their own: wing-left (1695 triangles); wing-right (1695 triangles); tail (328
@@ -180,7 +180,7 @@ texture, so that the wings' rims sample their paint and no bare sheet.
 
 The Lewis gun is this repository's own, built by scripts/aces/aclewis.py and painted by it: no other work is in it.
 
-The aircraft is thinned (2026-12-30), by scripts/aces/acthin.py, of the triangles that a part hides itself,
+The aircraft is thinned (2026-12-30), by tools/aircraftfu/convert/acthin.py, of the triangles that a part hides itself,
 from every direction outside it, far off and close by, and from the pilot's eye wherever the seat and the
 head put it: it had 91,379 triangles in all its parts and has 91,019. Triangles are only taken out: no part
 is dropped, no corner is moved, and each vertex keeps the occlusion that was baked for it.

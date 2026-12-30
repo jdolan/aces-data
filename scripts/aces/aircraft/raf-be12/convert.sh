@@ -74,7 +74,7 @@ text = text.replace('texture "GlassWindshield.png"\r\n', '').replace('texture "G
 open(dst, 'w', encoding='latin-1').write(re.sub(r'texture "([^"]*)"', lambda m: 'texture "%s"' % os.path.join(models, m.group(1)), text))
 PY
 cd "$S"
-"$PYTHON" -I "$Q/scripts/aces/ac2obj.py" "$P/rafbe12.ac" "$OUT" raf-be12 \
+"$PYTHON" -I "$Q/tools/aircraftfu/convert/ac2obj.py" "$P/rafbe12.ac" "$OUT" raf-be12 \
     --add "$I/tach/tach.ac@0.503,0,0.481" --add "$I/magneto/magneto.ac@0.505,-0.20,0.325" \
     --add "$I/throttle/throttle.ac@0.629,-0.283,0.155" --add "$I/alt/alt.ac@0.505,-0.157,0.392" \
     --add "$P/compass/compass.ac@0.57,0.235,0.179" --add "$I/asi/asi.ac@0.505,0.157,0.392" \
@@ -93,8 +93,8 @@ SURFACES=$Q/scripts/aces/surfaces/$NAME.py
 DETAIL=$Q/scripts/aces/detail/$NAME.py
 mkdir -p "$WORK"
 bash "$HERE/$NAME/hub.sh" "$P/rafbe12.ac" "$OUT" "$WORK" "$HUB"
-"$PYTHON" -I "$Q/scripts/aces/acparts.py" "$WORK/acparts" $NAME
-"$PYTHON" -I "$Q/scripts/aces/acwheels.py" "$WORK/acwheels" $NAME
+"$PYTHON" -I "$Q/tools/aircraftfu/convert/acparts.py" "$WORK/acparts" $NAME
+"$PYTHON" -I "$Q/tools/aircraftfu/convert/acwheels.py" "$WORK/acwheels" $NAME
 "$PYTHON" -I "$Q/scripts/aces/acround.py" $NAME
 "$PYTHON" -I "$Q/scripts/aces/acbreak.py" "$WORK/acbreak" $NAME
 # The upscales in place of the conversion's textures: the skins', the cockpit's and the guns' as their
@@ -132,6 +132,6 @@ SEED
 # the windscreen rounded, and the ring sight's card, which was fixed to nothing, taken off
 "$PYTHON" -I "$HERE/$NAME/windscreen.py"
 # the ambient occlusion of what ships, last: whatever writes an OBJ again drops it
-"$PYTHON" -I "$Q/scripts/aces/acocclusion.py" raf-be12
+"$PYTHON" -I "$Q/tools/aircraftfu/convert/acocclusion.py" raf-be12
 # last, what each part hides of itself goes (NOTES.md): 53,929 triangles to 41,585
-"$PYTHON" -I "$Q/scripts/aces/acthin.py" raf-be12
+"$PYTHON" -I "$Q/tools/aircraftfu/convert/acthin.py" raf-be12

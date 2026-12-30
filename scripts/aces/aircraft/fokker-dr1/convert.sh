@@ -7,7 +7,7 @@ Q=$(cd "$HERE/../../.." && pwd)                       # this aces-data checkout
 PYTHON=${ACES_PYTHON:-python3}                        # needs pillow and numpy
 M=$S/fg-src/dr1/Models
 OUT=${1:-${ACES_OUT:-$Q/build/aircraft}/fokker-dr1}
-"$PYTHON" -I "$Q/scripts/aces/ac2obj.py" "$M/dr1.ac" "$OUT" dr1 \
+"$PYTHON" -I "$Q/tools/aircraftfu/convert/ac2obj.py" "$M/dr1.ac" "$OUT" dr1 \
     --add "$M/propulsion.ac@0,0,0" \
     --add "$M/MG-ver6.ac@0.535,-0.15,0.149" --add "$M/MG-ver6.ac@0.535,0.15,0.149" \
     --add "$M/Cockpit/cockpit.ac@0,0,0" \

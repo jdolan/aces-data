@@ -62,7 +62,7 @@ renderer `scripts/aces/aircraft/aeg-g4/render_crosses.py`. Pictures: `~/Coding/a
     Checked offline, by the processor's own pictures (`aces-sources/tools/mend/look.py`: no GPU, so not the game's
     light), each kind of place before and after. Not seen in the game.
 - **29 December: thinned.** It had 134,218 triangles all-in (131,594 without the two gunners' guns and posts, which
-  `check.py` leaves out). `../../acthin.py aeg-g4` takes out what nobody can see and the corners that a flat area
+  `check.py` leaves out). `tools/aircraftfu/convert/acthin.py aeg-g4` takes out what nobody can see and the corners that a flat area
   does not need: it has 105,817 (103,201). The airframe went from 28,086 to 23,453, the wings, which hold the
   nacelles, from 30,572 and 30,764 to 21,816 and 22,007 (3,982 and 3,948 of them unseen), the tail from 11,280 to
   8,835, the ailerons from 2,507 and 2,505 to 1,899 and 1,889, the elevator from 3,332 to 3,044, the rudder from

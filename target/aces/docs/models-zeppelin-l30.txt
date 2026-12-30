@@ -1,5 +1,5 @@
 Zeppelin L 30 (LZ 62), by scripts/aces/aircraft/zeppelin-l30/convert.py, followed by
-scripts/aces/acocclusion.py zeppelin-l30. Its hull's proportions are those of Rasmus.Eist's "Zeppelin" (Week
+tools/aircraftfu/convert/acocclusion.py zeppelin-l30. Its hull's proportions are those of Rasmus.Eist's "Zeppelin" (Week
 of 3D model nr.1, Sketchfab,
 https://sketchfab.com/3d-models/zeppelin-week-of-3d-model-nr1-aa0c76cb8ecd40c5a61846b83df143d0), under CC BY
 4.0 (http://creativecommons.org/licenses/by/4.0/): its radius is sampled along its length and scaled to the

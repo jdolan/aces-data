@@ -90,11 +90,11 @@ not the format's documentation), is the "interior" material, 4,628 faces, an ali
 texture (its .mat is a copy of fuselage.mat, which loads the texture once), and the one internal face in
 model.cfg: drawn only for the pilot.
 
-Converted with scripts/aces/xp2obj.py (Python 3.12, with numpy and pillow), run with Q the aces-data
+Converted with tools/aircraftfu/convert/xp2obj.py (Python 3.12, with numpy and pillow), run with Q the aces-data
 checkout, X the archive extracted (`Siemens Schuckert D-IV to upload`) and U the upscaled textures
 (below):
 
-    python3 -I $Q/scripts/aces/xp2obj.py "$X" $Q/target/aces/models/aircraft/siemens-schuckert-d4 siemens-schuckert-d4 \
+    python3 -I $Q/tools/aircraftfu/convert/xp2obj.py "$X" $Q/target/aces/models/aircraft/siemens-schuckert-d4 siemens-schuckert-d4 \
         --object objects/fuselage4.obj=fuselage --object objects/interieurfuselage.obj=interior \
         --object objects/derive1animee.obj=fuselage --object objects/planhorizontal1anime.obj=fuselage \
         --object objects/trainavantanime.obj=fuselage \
@@ -143,7 +143,7 @@ Textures. fuselage_paint.png, voilure_paint.png and moteur_paint.png (RGBA) and 
 (1024 px each), the archive's objects/ ones, are upscaled by Upscayl 2.15's upscayl-bin (Real-ESRGAN on
 ncnn) with its ultrasharp-4x model, 4x, with test-time augmentation (-x), after padding each by wrapping
 and cropping it after (the SPAD's script with its cap set to 2048 px: ~/Coding/aces-sources/
-siemens-schuckert-d4/tools/upscale2048.py, run by tools/runup.sh), so that its edges match as the GPU samples
+tools/aircraftfu/convert/upscale.py --size 2048, run by tools/runup.sh), so that its edges match as the GPU samples
 them, and then brought to 2048 px by Lanczos: the cap for this aircraft, which is 2048 px, not the 4096 of
 the Albatros's. remacri-4x, the Pfalz's and the Albatros's, was tried on all four as well: on the
 hexagons of the lozenge fabric (fuselage, wings) and the engine's fins ultrasharp-4x draws clean, even
@@ -229,7 +229,7 @@ before acmaterials.py makes that a JPEG; run on a directory whose diffuse maps a
 keeps its normal maps (--regenerate remakes them from the JPEG).
 
 The wheels of siemens-schuckert-d4 are lifted out of siemens-schuckert-d4.obj, by
-scripts/aces/acwheels.py, into OBJs of their own: wheels (7040 triangles, radius 0.35574 m). They
+tools/aircraftfu/convert/acwheels.py, into OBJs of their own: wheels (7040 triangles, radius 0.35574 m). They
 are the tyres, which are found as the meshes that are flat round discs with their axle along y, down
 at the airframe's lowest point, and what lies within each tyre's own cylinder: the spokes, the
 covers and the hub. The axle between the wheels, its fairing, the legs and the struts stay in the
@@ -238,7 +238,7 @@ airframe's coordinates) and the radius of its tyres, which the client game divid
 the aircraft rolls by to turn them. Each part's faces are the airframe's own, unchanged, in its
 coordinates and materials, and the airframe is the same less them: the script proves it, face for
 face, before it writes either. Run in the data's checkout, with Q its path, after acparts.py:
-    python3 $Q/scripts/aces/acwheels.py WORK siemens-schuckert-d4
+    python3 $Q/tools/aircraftfu/convert/acwheels.py WORK siemens-schuckert-d4
 
 The wings and tail of siemens-schuckert-d4 are lifted out of siemens-schuckert-d4.obj, by
 scripts/aces/acbreak.py, into OBJs of their own: wing-left (37514 triangles); wing-right (37454
@@ -277,7 +277,7 @@ The Spandaus are the Albatros D.III's, slotted jacket and breech, set at this ai
 scripts/aces/acborrow.py, after its surface maps, in place of its two guns, a flat black. They draw the
 D.III's textures and are under its licence, models-albatros-d3.license.txt.
 
-The aircraft is thinned (2026-12-28), by scripts/aces/acthin.py, of the triangles that nobody can see
+The aircraft is thinned (2026-12-28), by tools/aircraftfu/convert/acthin.py, of the triangles that nobody can see
 and of the corners that a flat area does not need: it had 284,297 triangles in all its parts, 279,997
 without the two ailerons that were drawn twice, and has 190,420. What is in front from no direction
 about the aircraft, nor from the pilot's eye wherever his head leans, with the control surfaces at rest

@@ -30,6 +30,6 @@ fi
 "$PYTHON" -I "$Q/scripts/aces/acrelief.py" $NAME
 # the ailerons' leading edges, round about their hinges: the model's end square. Before the bake.
 "$PYTHON" -I "$Q/scripts/aces/achinge.py" $NAME aileron-left aileron-right
-"$PYTHON" -I "$Q/scripts/aces/acocclusion.py" $NAME
+"$PYTHON" -I "$Q/tools/aircraftfu/convert/acocclusion.py" $NAME
 # and what each part hides of itself goes (NOTES.md): 118,905 triangles to 114,206, a minute of the GPU
-"$PYTHON" -I "$Q/scripts/aces/acthin.py" $NAME
+"$PYTHON" -I "$Q/tools/aircraftfu/convert/acthin.py" $NAME

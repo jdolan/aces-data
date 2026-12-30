@@ -1,4 +1,4 @@
-"""The X-Plane importer: the aircraft's .acf names its OBJ8 meshes (the _obja entries, in feet from the aircraft's origin); scripts/aces/xp2obj.py reads
+"""The X-Plane importer: the aircraft's .acf names its OBJ8 meshes (the _obja entries, in feet from the aircraft's origin); tools/aircraftfu/convert/xp2obj.py reads
 them and writes the airframe, the control surfaces lifted by their rotate animations, the propeller and its textures. The pieces here are the meshes,
 one each, not the groups inside them: a surface that is lifted out of the airframe's own mesh is found by xp2obj and not by name.
 
@@ -8,7 +8,7 @@ The settings' `xplane` is a list of xp2obj.py's own options for what that does n
 import os, re, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-SCRIPTS = os.path.normpath(os.path.join(HERE, '..', '..', '..', 'scripts', 'aces'))
+SCRIPTS = os.path.normpath(os.path.join(HERE, '..', 'convert'))
 EXTENSIONS = ('.acf',)
 FEET = 0.3048
 LEFT_OUT = re.compile(r'pilot|glass', re.I)

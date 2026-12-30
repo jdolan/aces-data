@@ -11,7 +11,7 @@ Nothing is decimated or left out, and every triangle is proved to be in the file
 on its wheels and skid: it is levelled by 14.24 degrees, as its rotary and airscrew lie. Its two Vickers are
 fixed, and its ailerons' horns, past the wingtips, move with them.
 
-The wheels of sopwith-snipe are lifted out of sopwith-snipe.obj, by scripts/aces/acwheels.py, into
+The wheels of sopwith-snipe are lifted out of sopwith-snipe.obj, by tools/aircraftfu/convert/acwheels.py, into
 OBJs of their own: wheels (6160 triangles, radius 0.35031 m). They are the tyres, which are found as
 the meshes that are flat round discs with their axle along y, down at the airframe's lowest point,
 and what lies within each tyre's own cylinder: the spokes, the covers and the hub. The axle between
@@ -21,7 +21,7 @@ radius of its tyres, which the client game divides the distance that the aircraf
 them. Each part's faces are the airframe's own, unchanged, in its coordinates and materials, and the
 airframe is the same less them: the script proves it, face for face, before it writes either. Run in
 the data's checkout, with Q its path, after acparts.py:
-    python3 $Q/scripts/aces/acwheels.py WORK sopwith-snipe
+    python3 $Q/tools/aircraftfu/convert/acwheels.py WORK sopwith-snipe
 
 The wings and tail of sopwith-snipe are lifted out of sopwith-snipe.obj, by scripts/aces/acbreak.py,
 into OBJs of their own: wing-left (16729 triangles); wing-right (16739 triangles); tail (8989
@@ -41,7 +41,7 @@ of its Sopwith Camel (models-sopwith-camel.txt), set at this aircraft's muzzles 
 the Camel's textures, and the S.E.5a's copy of its brass, and are under its licence, models-sopwith-camel.license.txt.
 
 
-The aircraft is thinned (2026-12-29), by scripts/aces/acthin.py, of the triangles that nobody can see and
+The aircraft is thinned (2026-12-29), by tools/aircraftfu/convert/acthin.py, of the triangles that nobody can see and
 of the corners that a flat area does not need: it had 220,685 triangles in all its parts and has 143,897.
 What is in front from no direction about the aircraft, nor from the pilot's eye wherever the seat and the
 head put it, with the control surfaces at rest or hard over, is out: 33,063 triangles of the airframe were

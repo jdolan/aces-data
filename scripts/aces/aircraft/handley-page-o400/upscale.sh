@@ -8,5 +8,5 @@ for f in "$S"/hp-o400/out-both/*.png; do
         texture|alt|asi|turn|interior) m=upscayl-standard-4x ;;
         *) m=ultramix-balanced-4x ;;
     esac
-    ${ACES_PYTHON:-python3} -I "$HERE/upscale.py" "$f" "$S/hp-o400/up/$n.png" "$m"
+    ${ACES_PYTHON:-python3} -I "$HERE/../../../tools/aircraftfu/convert/upscale.py" "$f" "$S/hp-o400/up/$n.png" "$m"
 done

@@ -18,7 +18,7 @@ case "${2:-both}" in
     *) echo "usage: convert.sh [OUT [both|left|right]]" >&2; exit 1 ;;
 esac
 cd "$S"
-"$PYTHON" -I "$Q/scripts/aces/ac2obj.py" "$M/hpO400.ac" "$OUT" hp-o400 \
+"$PYTHON" -I "$Q/tools/aircraftfu/convert/ac2obj.py" "$M/hpO400.ac" "$OUT" hp-o400 \
     --add "$M/Interior/interior.ac@0,0,0" \
     --add "$M/Interior/Panel/panel.ac@-8.34718,0,-0.32498" \
     --add "$M/Interior/Panel/Instruments/asi/asi.ac@-8.32718,0.2,-0.23498" \

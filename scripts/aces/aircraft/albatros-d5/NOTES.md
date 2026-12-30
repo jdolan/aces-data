@@ -48,7 +48,7 @@ Save in the viewer). Brightness is not to be tuned to the viewer: its light is J
 - `~/Coding/aces-sources/albatros-d5a/up/` : the upscaled sheets, written by runup.sh and read by the later steps;
 Pictures of each build: `~/Coding/aces-sources/pictures/albatros-d5-{d58eaf7e,c8491b2f,b54de515}`.
 
-**30 December: thinned.** `../../acthin.py albatros-d5`, as rebuild.sh ends now: 107,480 triangles to 88,704 in all
+**30 December: thinned.** `tools/aircraftfu/convert/acthin.py albatros-d5`, as rebuild.sh ends now: 107,480 triangles to 88,704 in all
 its parts, the airframe's 60,019 to 43,122. Triangles are only taken out, those that each part hides itself; no corner
 is moved. Looked at in 573 pictures before and after: 87 pixels of 396 million differ, none in patches and none of sky
 through the skin; from 49 places of the seat and the sights, no sky in 4050 pictures. A thinned OBJ is marked, and is

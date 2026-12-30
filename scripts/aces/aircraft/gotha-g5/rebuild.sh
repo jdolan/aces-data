@@ -22,6 +22,6 @@ git checkout -- $D/guns.jpg $D/guns_norm.jpg $D/guns_spec.png
 for f in $(git status --short $D | awk '{print $2}' | grep '\.mat$' | grep -v '/texture\.mat$'); do git checkout -- "$f"; done
 # the ambient occlusion of what ships, and then what each part hides of itself goes (NOTES.md): 115,445 triangles to
 # 107,126. A thinned OBJ is neither baked nor thinned again.
-$P $A/acocclusion.py gotha-g5
-$P $A/acthin.py gotha-g5
+$P $A/../../tools/aircraftfu/convert/acocclusion.py gotha-g5
+$P $A/../../tools/aircraftfu/convert/acthin.py gotha-g5
 git status --short

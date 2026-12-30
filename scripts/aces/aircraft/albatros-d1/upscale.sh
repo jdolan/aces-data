@@ -13,7 +13,7 @@ mkdir -p "$U"
 up() {
   local src=$1 model=$2 n
   n=$(basename "${src%.*}")
-  [ -f "$U/$n.png" ] || "$PY" -I "$HERE/upscale.py" "$src" "$U/$n.png" "$model"
+  [ -f "$U/$n.png" ] || "$PY" -I "$HERE/../../../tools/aircraftfu/convert/upscale.py" "$src" "$U/$n.png" "$model"
 }
 for t in albd2_F albd2_W albintwalls spandau wood2; do up "$M/$t.png" ultramix-balanced-4x; done
 for t in 460-16 910-16 1773-16 1782-16; do

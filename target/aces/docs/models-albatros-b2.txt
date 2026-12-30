@@ -14,13 +14,13 @@ origin. In albatros-b2.obj's coordinates (x toward the nose, y toward the left w
 the hub is at 3.745 0.000 0.213, and the propeller spins about x. The whole aircraft measures 7.65 m
 long, 12.76 m in span and 3.09 m high, with a blade upright.
 
-Both were converted with scripts/aces/ac2obj.py (Python 3.12, with pillow), run in
+Both were converted with tools/aircraftfu/convert/ac2obj.py (Python 3.12, with pillow), run in
 Aircraft/Albatros-BII/Models with Q the aces-data checkout, I its Interior/Panel/Instruments, and
 C a copy of $I/compass/compass.ac turned 30 degrees in pitch about its origin, nose up, as panel.xml
 places it (each object's location baked into its vertices), since ac2obj.py places an added file
 only by translation:
 
-    python3 $Q/scripts/aces/ac2obj.py albatrosbII.ac \
+    python3 $Q/tools/aircraftfu/convert/ac2obj.py albatrosbII.ac \
         $Q/target/aces/models/aircraft/albatros-b2 albatros-b2 \
         --add Interior/interior.ac@0,0,0 --add Interior/Panel/panel.ac@-2.30201,0,0.37970 \
         --add $I/alt/alt.ac@-2.29301,-0.200,0.39970 --add $I/asi/asi.ac@-2.27851,0.100,0.40070 \
@@ -94,7 +94,7 @@ the split moves nothing.
 
 These derivatives stay under the GPL, version 2, as their sources are.
 
-The control surfaces of albatros-b2 are lifted out of albatros-b2.obj, by scripts/aces/acparts.py,
+The control surfaces of albatros-b2 are lifted out of albatros-b2.obj, by tools/aircraftfu/convert/acparts.py,
 into OBJs of their own: aileron-left (156 triangles); aileron-right (156 triangles); rudder (608
 triangles); elevator (1092 triangles). The parts of its aircraft.json say what turns each, from the
 rotate animations of albatrosbII.xml that move the surface: the hinge and the travel are
@@ -105,7 +105,7 @@ unchanged, in its coordinates and materials, and the airframe is the same less t
 proves it, face for face, before it writes either. Surfaces FlightGear scales, and the cables and
 linkages that it moves by animations of their own, stay in the airframe. Run in the data's checkout,
 with Q its path:
-    python3 $Q/scripts/aces/acparts.py WORK albatros-b2
+    python3 $Q/tools/aircraftfu/convert/acparts.py WORK albatros-b2
 
 Materials, by scripts/aces/acmaterials.py. Run it on this directory after the conversion command,
 as its last step (the conversion rewrites the .mat files and, for the textures it makes, the textures):
@@ -132,7 +132,7 @@ either (Material_Resolve probes png, jpg, tga). A normal map is made from the lo
 the converter wrote, before acmaterials.py makes that a JPEG; run on a directory whose diffuse maps
 are JPEG already, it keeps its normal maps (--regenerate remakes them from the JPEG).
 
-The wheels of albatros-b2 are lifted out of albatros-b2.obj, by scripts/aces/acwheels.py, into OBJs
+The wheels of albatros-b2 are lifted out of albatros-b2.obj, by tools/aircraftfu/convert/acwheels.py, into OBJs
 of their own: wheels (3136 triangles, radius 0.36032 m). They are the tyres, which are found as the
 meshes that are flat round discs with their axle along y, down at the airframe's lowest point, and
 what lies within each tyre's own cylinder: the spokes, the covers and the hub. The axle between the
@@ -142,7 +142,7 @@ tyres, which the client game divides the distance that the aircraft rolls by to 
 part's faces are the airframe's own, unchanged, in its coordinates and materials, and the airframe
 is the same less them: the script proves it, face for face, before it writes either. Run in the
 data's checkout, with Q its path, after acparts.py:
-    python3 $Q/scripts/aces/acwheels.py WORK albatros-b2
+    python3 $Q/tools/aircraftfu/convert/acwheels.py WORK albatros-b2
 
 The wings and tail of albatros-b2 are lifted out of albatros-b2.obj, by scripts/aces/acbreak.py,
 into OBJs of their own: wing-left (10314 triangles); wing-right (10311 triangles); tail (2998
@@ -174,7 +174,7 @@ whose alpha is the gloss, which the engine reads as a scale of the material's sp
 class shines with a highlight of its own. A two-seater with a Mercedes D.II: its exhaust stack on the
 right, its plywood fuselage varnished.
 
-The aircraft is thinned (2026-12-30), by scripts/aces/acthin.py, of the triangles that a part hides itself,
+The aircraft is thinned (2026-12-30), by tools/aircraftfu/convert/acthin.py, of the triangles that a part hides itself,
 from every direction outside it, far off and close by, and from the pilot's eye wherever the seat and the
 head put it: it had 66,667 triangles in all its parts and has 61,610. Triangles are only taken out: no part
 is dropped, no corner is moved, and each vertex keeps the occlusion that was baked for it. The occlusion

@@ -722,6 +722,7 @@ def main():
     print('parachute.obj: %d vertices, %d triangles' % (len(p.v), p.triangles()))
 
     sys.path.insert(0, HERE)
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'tools', 'aircraftfu', 'convert'))
     import acocclusion  # the ambient occlusion of what was written, which writing it dropped
     for name in ('balloon.obj', 'parachute.obj'):
         acocclusion.one(os.path.join(args.out, name))

@@ -78,7 +78,7 @@ FG = (ENGINE_PARTS, EXHAUST_PARTS, GUN_PARTS)
 
 
 def _craft(aircraft):
-    spec = importlib.util.spec_from_file_location('acjson', os.path.join(HERE, '..', 'acjson.py'))
+    spec = importlib.util.spec_from_file_location('acjson', os.path.join(HERE, '..', '..', '..', 'tools', 'aircraftfu', 'convert', 'acjson.py'))
     acjson = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(acjson)
     return acjson.load(acjson.aircraft_json(os.path.join(acjson.AIRCRAFT, aircraft)))[0]

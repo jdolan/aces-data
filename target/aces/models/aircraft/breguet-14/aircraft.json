@@ -40,7 +40,7 @@
   "propellers": [
     { "model": "propeller", "hub": [4.274, 0, 0.134], "spin": 1, "radius": 1.359 }
   ],
-  // Each mount's "bearing", "elevation" and "masks" are written by scripts/aces/acarcs.py from the model; rerun it after a conversion.
+  // Each mount's "bearing", "elevation" and "masks" are written by tools/aircraftfu/convert/acarcs.py from the model; rerun it after a conversion.
   "mounts": [
     // the observer, behind the pilot, with the Bristol Scout's Lewis (scripts/aces/acweapon.py) on a ring and
     // bow of its own (scripts/aces/aircraft/breguet-14/fittings.py)

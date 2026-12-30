@@ -39,7 +39,7 @@ import collections, importlib.util, math, os, sys, textwrap
 import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-spec = importlib.util.spec_from_file_location('acwheels', HERE + '/acwheels.py')
+spec = importlib.util.spec_from_file_location('acwheels', os.path.join(HERE, '..', '..', 'tools', 'aircraftfu', 'convert', 'acwheels.py'))
 acwheels = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(acwheels)
 read_obj, write_obj, meshes_of, positions = acwheels.read_obj, acwheels.write_obj, acwheels.meshes_of, acwheels.positions
@@ -325,7 +325,7 @@ def document(name, rounded):
              'only the chords between its sides are arcs. The script proves it before it writes. Run in the data\'s '
              'checkout, with Q its path, after acwheels.py:' % SIDES)
     block = textwrap.fill(prose, 100) + '\n' + command
-    anchor = 'python3 $Q/scripts/aces/acwheels.py WORK ' + name + '\n'
+    anchor = 'python3 $Q/tools/aircraftfu/convert/acwheels.py WORK ' + name + '\n'
     if anchor in text:
         at = text.index(anchor) + len(anchor)
         text = text[:at] + '\n' + block + ('\n' if text[at:].strip() else '') + text[at:].lstrip('\n')

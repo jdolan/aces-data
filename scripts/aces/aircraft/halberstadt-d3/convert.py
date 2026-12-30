@@ -70,6 +70,7 @@ SCRIPTS = os.path.dirname(os.path.dirname(HERE))                    # scripts/ac
 DATA = os.path.dirname(os.path.dirname(SCRIPTS))                    # this aces-data checkout
 
 sys.path.insert(0, SCRIPTS)
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..', '..', 'tools', 'aircraftfu', 'convert'))
 import acjson, materials, woods
 from acmaps import noise, write_material
 from acatlas import (Tri, atlas, bake, components, face_normals, fail, fmt, lattice_noise, mottle, part_list, points, prove,

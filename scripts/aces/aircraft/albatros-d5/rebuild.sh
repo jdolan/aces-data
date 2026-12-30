@@ -25,7 +25,7 @@ $HEAVY $PY -I -B "$A/acdetail.py" build "$A/detail/albatros-d5.py"
 $PY -I -B "$HERE/varnish.py" "$ROOT/target/aces"
 $PY -I -B "$HERE/centreline.py"
 # last, for tailplane.py and rudder_seam.py change the tail's and the rudder's points
-$PY -I -B "$A/acocclusion.py" albatros-d5
+$PY -I -B "$A/../../tools/aircraftfu/convert/acocclusion.py" albatros-d5
 # last, what each part hides of itself goes (NOTES.md): 107,480 triangles to 91,868
-$PY -I -B "$A/acthin.py" albatros-d5
+$PY -I -B "$A/../../tools/aircraftfu/convert/acthin.py" albatros-d5
 echo done

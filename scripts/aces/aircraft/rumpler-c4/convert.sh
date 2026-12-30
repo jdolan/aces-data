@@ -33,7 +33,7 @@ fi
 "$PYTHON" -I "$HERE/$NAME/struts.py"
 # printed lozenge on the wings, the tail and the fuselage aft, and an olive-grey nose, in the clean skins
 "$PYTHON" -I "$HERE/$NAME/lozenge.py"
-"$PYTHON" -I "$Q/scripts/aces/acwheels.py" "$WORK/acwheels" $NAME
+"$PYTHON" -I "$Q/tools/aircraftfu/convert/acwheels.py" "$WORK/acwheels" $NAME
 "$PYTHON" -I "$Q/scripts/aces/acround.py" $NAME
 "$PYTHON" -I "$Q/scripts/aces/acbreak.py" "$WORK/acbreak" $NAME
 "$PYTHON" -I "$Q/scripts/aces/acsurfaces.py" build "$SURFACES"
@@ -53,9 +53,9 @@ fi
 # stopped short of, the elevator's cables led into the fuselage
 "$PYTHON" -I "$Q/scripts/aces/acmend.py" $NAME
 # the ambient occlusion of what ships, last: whatever writes an OBJ again drops it
-"$PYTHON" -I "$Q/scripts/aces/acocclusion.py" $NAME
+"$PYTHON" -I "$Q/tools/aircraftfu/convert/acocclusion.py" $NAME
 # and what nobody can see goes, of every part (NOTES.md): 207,216 triangles to 148,693, about 29 minutes of the GPU
 # the wings only of what they hide themselves: --join, which every other part has, pushed their stacked sheets of
 # paint through one another, a white streak in the black of the lower cross
-"$PYTHON" -I "$Q/scripts/aces/acthin.py" $NAME wing-left.obj wing-right.obj
-"$PYTHON" -I "$Q/scripts/aces/acthin.py" $NAME --join
+"$PYTHON" -I "$Q/tools/aircraftfu/convert/acthin.py" $NAME wing-left.obj wing-right.obj
+"$PYTHON" -I "$Q/tools/aircraftfu/convert/acthin.py" $NAME --join

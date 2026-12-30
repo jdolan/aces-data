@@ -55,7 +55,7 @@ text = open(src, encoding='latin-1').read()
 open(dst, 'w', encoding='latin-1').write(re.sub(r'texture "([^"]*)"', absolute, text))
 PY
 cd "$S"
-"$PYTHON" -I "$Q/scripts/aces/ac2obj.py" "$P/albatros_diii.ac" "$OUT" albatros-d3 \
+"$PYTHON" -I "$Q/tools/aircraftfu/convert/ac2obj.py" "$P/albatros_diii.ac" "$OUT" albatros-d3 \
     --propeller '^albatros_diii/(propeller|spinner)$' \
     --drop '^albatros_diii/(propfast|line)$' --hub="$HUB"
 step import
@@ -70,8 +70,8 @@ SURFACES=$Q/scripts/aces/surfaces/$NAME.py
 DETAIL=$Q/scripts/aces/detail/$NAME.py
 mkdir -p "$WORK"
 bash "$HERE/$NAME/hub.sh" "$P/albatros_diii.ac" "$OUT" "$WORK" "$HUB"
-"$PYTHON" -I "$Q/scripts/aces/acparts.py" "$WORK/acparts" $NAME
-"$PYTHON" -I "$Q/scripts/aces/acwheels.py" "$WORK/acwheels" $NAME
+"$PYTHON" -I "$Q/tools/aircraftfu/convert/acparts.py" "$WORK/acparts" $NAME
+"$PYTHON" -I "$Q/tools/aircraftfu/convert/acwheels.py" "$WORK/acwheels" $NAME
 "$PYTHON" -I "$Q/scripts/aces/acround.py" $NAME
 "$PYTHON" -I "$Q/scripts/aces/acbreak.py" "$WORK/acbreak" $NAME
 step split

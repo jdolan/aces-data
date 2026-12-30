@@ -1,18 +1,20 @@
-"""Upscale a texture 4x with Upscayl, seamlessly, capped at 4096 px per side.
+"""Upscale a texture 4x with Upscayl, seamlessly, capped at 2048 px per side (--size N for another cap, which also upscales a source already at it).
 
 The image is padded by wrapping before upscaling and cropped after, so that a tiling texture stays
 seamless and an atlas's edges see the same context the GPU's repeat sampler does. Alpha, if any, is
-carried through by upscayl-bin. Usage: upscale.py IN OUT MODEL [split_row:MODEL2]
+carried through by upscayl-bin. Usage: upscale.py [--size N] IN OUT MODEL [split_row:MODEL2]
 With split_row:MODEL2, the rows from split_row (in source pixels) down are taken from MODEL2's run.
 """
 import os, subprocess, sys, tempfile
 import numpy as np
 from PIL import Image
 
-BIN = '/Applications/Upscayl.app/Contents/Resources/bin/upscayl-bin'
-MODELS = '/Applications/Upscayl.app/Contents/Resources/models'
+UPSCAYL = os.environ.get('UPSCAYL', '/Applications/Upscayl.app/Contents/Resources')
+BIN = UPSCAYL + '/bin/upscayl-bin'
+MODELS = UPSCAYL + '/models'
 # Video memory: a material is four RGBA8 layers at its diffuse's size, so 2048 px at most.
 CAP = 2048
+SIZED = False                 # a cap told by --size: a source already at it is upscaled all the same, as upscale2048.py and upscale4096.py did
 
 
 def run(src, model, tmp, pad):
@@ -34,13 +36,17 @@ def run(src, model, tmp, pad):
 
 
 def main():
-    src_path, dst_path, model = sys.argv[1:4]
-    split = sys.argv[4] if len(sys.argv) > 4 else None
+    global CAP, SIZED
+    args = sys.argv[1:]
+    if args[:1] == ['--size']:
+        CAP, SIZED, args = int(args[1]), True, args[2:]
+    src_path, dst_path, model = args[0:3]
+    split = args[3] if len(args) > 3 else None
     src = Image.open(src_path)
     src.load()
     mode = 'RGBA' if 'A' in src.getbands() else 'RGB'
     src = src.convert(mode)
-    if max(src.width, src.height) >= CAP:
+    if not SIZED and max(src.width, src.height) >= CAP:
         # Already at the cap: kept as it is.
         src.save(dst_path, optimize=True)
         print('%s %dx%d kept: already at the %d px cap' % (os.path.basename(src_path), src.width,

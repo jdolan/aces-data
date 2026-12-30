@@ -39,6 +39,7 @@ DATA = os.path.dirname(os.path.dirname(SCRIPTS))                    # this aces-
 SOURCES = os.path.expanduser(os.environ.get('ACES_SOURCES', '~/Coding/aces-sources'))
 
 sys.path.insert(0, SCRIPTS)
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..', 'tools', 'aircraftfu', 'convert'))
 import acjson
 from acatlas import Tri, atlas, bake, fail, fmt, mottle, part_list, points, prove, save_jpeg, write_mat, write_obj
 

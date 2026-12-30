@@ -22,14 +22,14 @@ the nose, y toward the left wing, z up, in metres) the hubs are at 6.952 2.380 -
 -2.380 -0.245, and both propellers spin about x the same way, clockwise seen from the cockpit. The
 whole aircraft measures 19.13 m long, 29.87 m in span and 6.69 m high, level.
 
-All three were converted with scripts/aces/ac2obj.py (Python 3.12, with pillow and pymeshlab), run
+All three were converted with tools/aircraftfu/convert/ac2obj.py (Python 3.12, with pillow and pymeshlab), run
 in Aircraft/Handley-Page-O-400/Models with Q the aces-data checkout. ac2obj.py writes one
 propeller.obj, so it runs three times with the same options, the propellers kept in every run so
 that the airframe's centre is the same: with both propellers as --propeller, for handley-page-o400.obj,
 which then has neither; and with each alone, its propeller.obj renamed propeller-left.obj or
 propeller-right.obj:
 
-    python3 $Q/scripts/aces/ac2obj.py hpO400.ac OUT handley-page-o400 \
+    python3 $Q/tools/aircraftfu/convert/ac2obj.py hpO400.ac OUT handley-page-o400 \
         --add Interior/interior.ac@0,0,0 \
         --add Interior/Panel/panel.ac@-8.34718,0,-0.32498 \
         --add Interior/Panel/Instruments/asi/asi.ac@-8.32718,0.2,-0.23498 \
@@ -126,7 +126,7 @@ the paint is grimy; the airspeed and turn indicators take one value each, and ha
 These derivatives stay under the GPL, version 2, as their sources are.
 
 The control surfaces of handley-page-o400 are lifted out of handley-page-o400.obj, by
-scripts/aces/acparts.py, into OBJs of their own: elevator (440 triangles); elevator-2 (440
+tools/aircraftfu/convert/acparts.py, into OBJs of their own: elevator (440 triangles); elevator-2 (440
 triangles); rudder (104 triangles); rudder-2 (104 triangles); aileron-left (642 triangles); aileron-
 right (642 triangles). The parts of its aircraft.json say what turns each, from the rotate
 animations of hpO400.xml that move the surface: the hinge and the travel are FlightGear's, and the
@@ -136,7 +136,7 @@ right and a right rudder. Each part's faces are the airframe's own, unchanged, i
 and materials, and the airframe is the same less them: the script proves it, face for face, before
 it writes either. Surfaces FlightGear scales, and the cables and linkages that it moves by
 animations of their own, stay in the airframe. Run in the data's checkout, with Q its path:
-    python3 $Q/scripts/aces/acparts.py WORK handley-page-o400
+    python3 $Q/tools/aircraftfu/convert/acparts.py WORK handley-page-o400
 
 Materials, by scripts/aces/acmaterials.py. Run it on this directory after the conversion command,
 as its last step (the conversion rewrites the .mat files and, for the textures it makes, the textures):
@@ -161,7 +161,7 @@ the converter wrote, before acmaterials.py makes that a JPEG; run on a directory
 are JPEG already, it keeps its normal maps (--regenerate remakes them from the JPEG).
 
 The wheels of handley-page-o400 are lifted out of handley-page-o400.obj, by
-scripts/aces/acwheels.py, into OBJs of their own: wheels (2816 triangles, radius 0.45452 m). They
+tools/aircraftfu/convert/acwheels.py, into OBJs of their own: wheels (2816 triangles, radius 0.45452 m). They
 are the tyres, which are found as the meshes that are flat round discs with their axle along y, down
 at the airframe's lowest point, and what lies within each tyre's own cylinder: the spokes, the
 covers and the hub. The axle between the wheels, its fairing, the legs and the struts stay in the
@@ -170,7 +170,7 @@ airframe's coordinates) and the radius of its tyres, which the client game divid
 the aircraft rolls by to turn them. Each part's faces are the airframe's own, unchanged, in its
 coordinates and materials, and the airframe is the same less them: the script proves it, face for
 face, before it writes either. Run in the data's checkout, with Q its path, after acparts.py:
-    python3 $Q/scripts/aces/acwheels.py WORK handley-page-o400
+    python3 $Q/tools/aircraftfu/convert/acwheels.py WORK handley-page-o400
 
 The wings and tail of handley-page-o400 are lifted out of handley-page-o400.obj, by
 scripts/aces/acbreak.py, into OBJs of their own: wing-left (8878 triangles); wing-right (8878
@@ -216,7 +216,7 @@ and are separate files.
 
 The Lewis guns are this repository's own, built by scripts/aces/aclewis.py and painted by it: no other work is in it.
 
-The aircraft is thinned (2026-12-30), by scripts/aces/acthin.py, of the triangles that a part hides itself,
+The aircraft is thinned (2026-12-30), by tools/aircraftfu/convert/acthin.py, of the triangles that a part hides itself,
 from every direction outside it, far off and close by, and from the pilot's eye wherever the seat and the
 head put it: it had 48,065 triangles in all its parts and has 46,081. Triangles are only taken out: no part
 is dropped, no corner is moved, and each vertex keeps the occlusion that was baked for it.

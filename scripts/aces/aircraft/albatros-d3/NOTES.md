@@ -41,7 +41,7 @@
   photographs in `~/Coding/aces-sources/photos/albatros-d3`.
 - The pilot's seat and hit box are 18 cm ahead of the conversion's (Jay, 25 Dec): his back was through the wall behind the seat.
 
-**30 December: thinned.** `../../acthin.py albatros-d3`, as rebuild.sh ends now: 11,013 triangles to 9,551 in all its
+**30 December: thinned.** `tools/aircraftfu/convert/acthin.py albatros-d3`, as rebuild.sh ends now: 11,013 triangles to 9,551 in all its
 parts, the airframe's 6,904 to 5,809. Triangles are only taken out, those that each part hides itself; no corner is
 moved. Looked at in 534 pictures before and after: none of 369 million pixels differs; from 49 places of the seat and
 the sights, no sky in 4050 pictures. A thinned OBJ is marked, and is neither baked nor thinned again: to change

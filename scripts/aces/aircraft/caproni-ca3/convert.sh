@@ -20,7 +20,7 @@ cd "$W"
 # ac2obj.py only translates, so the turned copies are made by acturn.py: the pusher engine and the
 # tail gun and rail turned 180 degrees as the tail turret stands, and the rev counter pitched onto the panel.
 mkdir -p "$P"
-A="$PYTHON -I $HERE/acturn.py"
+A="$PYTHON -I $HERE/../../../tools/aircraftfu/convert/acturn.py"
 $A "$M/Engine/Isotta-Fraschini-V4-B-C.ac" "$P/engine-pusher.ac" --heading 180 > /dev/null
 $A "$M/Effects/Weapons/3D/gun.ac" "$P/gun-aft.ac" --heading 180 > /dev/null
 $A "$M/Interior/interior.ac" "$P/tailrail-aft.ac" --only 'tailgardefou2' --heading 180 --about -0.42478,0,0 > /dev/null
@@ -28,7 +28,7 @@ $A "$M/Interior/Panel/Instruments/rpm/rpm.ac" "$P/rpm-tilted.ac" --pitch -15 > /
 
 convert() {   # convert OUTDIR PROPELLER-REGEX HUB OTHER-PROPELLERS-REGEX
     rm -rf "$1"
-    "$PYTHON" -I "$Q/scripts/aces/ac2obj.py" "$M/ca3.ac" "$1" ca3 \
+    "$PYTHON" -I "$Q/tools/aircraftfu/convert/ac2obj.py" "$M/ca3.ac" "$1" ca3 \
         --add "$M/Interior/interior.ac@0,0,0" --add "$P/tailrail-aft.ac@0,0,0" \
         --add "$M/Interior/Panel/panel.ac@-4.21047,0,-0.29975" \
         --add "$P/rpm-tilted.ac@-4.42796,0,0.39511" \

@@ -1,7 +1,7 @@
 """pose.py MODELS AIRCRAFT SURFACE.obj END OUT.obj: a control surface's OBJ at an end of its travel (0 or -1)."""
 import os, sys
 import numpy as np
-sys.path.insert(0, os.path.join(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..'), 'scripts', 'aces'))
+sys.path.insert(0, os.path.join(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..'), 'tools', 'aircraftfu', 'convert'))
 import acthin
 models, name, surface, end, out = sys.argv[1:6]
 directory = os.path.join(models, 'aircraft', name)

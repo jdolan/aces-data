@@ -23,7 +23,7 @@ DROPS = [r'^albatrosbII/(propblur|propdisc)$', r'/HDR[^/]*$']
 # are as good as dropped from it: their texture coordinates are no longer the source's.
 DROPS += [r'/(moteur|radiateurs|reservoir|capot|trous|tourvitres|events|structure|bequille|axes|bol|roue[DG]|helice|cables?[A-Za-z]*)$']
 
-# The sheet upscaled to 4096 px (aircraft/upscale4096.py, remacri-4x), its crosses redrawn (aircraft/albatros-b2/crosses.py).
+# The sheet upscaled to 4096 px (tools/aircraftfu/convert/upscale.py --size 4096, remacri-4x), its crosses redrawn (aircraft/albatros-b2/crosses.py).
 UP = '~/Coding/aces-sources/albatros-b2-up'
 
 # Gentler ribs than the common 30 degrees: Malmen's Sk 1 (photos/albatros-b2, "Albatros B.II (Sk-1) 04 (7713136876).jpg")

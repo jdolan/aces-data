@@ -8,14 +8,14 @@ pokes out) or stops in the air short of one (it is short). For each piece, the t
 are joined at their corners, says how far it lies from everything else, when that is more than a hair.
 
 OBJ axes: nose x, up y, left z. Reads only; needs numpy and scipy, and acthin.py from the aces-data checkout named
-by ACES_DATA_SCRIPTS (default ~/Coding/aces-data/scripts/aces)."""
+by ACES_DATA_SCRIPTS (default ~/Coding/aces-data/tools/aircraftfu/convert)."""
 import glob, os, sys
 import numpy as np
 from scipy.sparse import coo_matrix
 from scipy.sparse.csgraph import connected_components
 from scipy.spatial import cKDTree
 
-sys.path.insert(0, os.path.expanduser(os.environ.get('ACES_DATA_SCRIPTS', '~/Coding/aces-data/scripts/aces')))
+sys.path.insert(0, os.path.expanduser(os.environ.get('ACES_DATA_SCRIPTS', '~/Coding/aces-data/tools/aircraftfu/convert')))
 import acthin
 
 NARROW = 0.035      # a rod's triangles are no wider than this, in metres

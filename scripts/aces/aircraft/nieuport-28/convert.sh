@@ -12,11 +12,11 @@ F=$S/nieuport-n28
 OUT=$Q/target/aces/models/aircraft/nieuport-28
 WORK=${ACES_WORK:-${TMPDIR:-/tmp}/nieuport-28}
 "$PYTHON" -I "$HERE/nieuport-28/convert.py" "$F/Nieuport_28_FBX2017.FBX" "$F/tex" "$OUT" --work "$WORK/fbx"
-"$PYTHON" -I "$Q/scripts/aces/acwheels.py" "$WORK/wheels" nieuport-28
+"$PYTHON" -I "$Q/tools/aircraftfu/convert/acwheels.py" "$WORK/wheels" nieuport-28
 "$PYTHON" -I "$Q/scripts/aces/acround.py" nieuport-28
 "$PYTHON" -I "$Q/scripts/aces/acbreak.py" "$WORK/break" nieuport-28
 "$PYTHON" -I "$Q/scripts/aces/acmaterials.py" --authored "$OUT"
 # the ambient occlusion of what ships, last: whatever writes an OBJ again drops it
-"$PYTHON" -I "$Q/scripts/aces/acocclusion.py" nieuport-28
+"$PYTHON" -I "$Q/tools/aircraftfu/convert/acocclusion.py" nieuport-28
 # and what nobody can see goes, of every part (NOTES.md): 260,547 triangles to 180,563, about 15 minutes of the GPU
-"$PYTHON" -I "$Q/scripts/aces/acthin.py" nieuport-28 --join
+"$PYTHON" -I "$Q/tools/aircraftfu/convert/acthin.py" nieuport-28 --join

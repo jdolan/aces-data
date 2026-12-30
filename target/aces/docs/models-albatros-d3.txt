@@ -8,16 +8,16 @@ and colorsint.png, the gun sight's bead, from the earlier Albatros-DIII
 
 albatros-d3.obj is Models/albatros_diii.ac, and propeller.obj its propeller and spinner, which spin
 together. The whole aircraft measures 7.39 m long, 9.00 m in span and 2.97 m high, level. It was
-converted by scripts/aces/aircraft/albatros-d3/convert.sh, which runs scripts/aces/ac2obj.py on a copy
+converted by scripts/aces/aircraft/albatros-d3/convert.sh, which runs tools/aircraftfu/convert/ac2obj.py on a copy
 of albatros_diii.ac whose textures are named by their absolute paths:
 
-    python3 $Q/scripts/aces/ac2obj.py albatros_diii.ac $Q/target/aces/models/aircraft/albatros-d3 \
+    python3 $Q/tools/aircraftfu/convert/ac2obj.py albatros_diii.ac $Q/target/aces/models/aircraft/albatros-d3 \
         albatros-d3 --propeller '^albatros_diii/(propeller|spinner)$' \
         --drop '^albatros_diii/(propfast|line)$' --hub=-1.7145,-0.0108,-0.0006
 
 Its hub is the centre of the propeller's and spinner's bounds: Albatros-DIII-model.xml spins them about
 a centre as far aft of the nose as the propeller is before it. hub.sh converts the blades alone about the
-same hub, and scripts/aces/aircraft/hubsplit.py splits the spinner from them, into propeller-hub.obj,
+same hub, and tools/aircraftfu/convert/hubsplit.py splits the spinner from them, into propeller-hub.obj,
 which stays solid while the blades blur. Left out: the propeller's blur (propfast), an empty
 object (line), the pilot, from Bertrand Augras's X-Plane pilots, which has no stated licence, and the
 effects. Nothing is decimated.
@@ -43,7 +43,7 @@ Its pilot sits where Albatros-DIII-model.xml seats FlightGear's pilot, 1.0 m aft
 0.03 m below it (scripts/aces/pilots.py). The eye, in model.cfg, is at the pilot's face, at the rear of
 the cockpit's opening, on the line through the gun sight's bead and ring.
 
-The control surfaces of albatros-d3 are lifted out of albatros-d3.obj, by scripts/aces/acparts.py,
+The control surfaces of albatros-d3 are lifted out of albatros-d3.obj, by tools/aircraftfu/convert/acparts.py,
 into OBJs of their own: rudder (72 triangles); elevator (44 triangles); aileron-left (76 triangles);
 aileron-right (78 triangles). The parts of its aircraft.json say what turns each, from the rotate
 animations of Albatros-DIII-model.xml that move the surface: the hinge and the travel are
@@ -54,9 +54,9 @@ unchanged, in its coordinates and materials, and the airframe is the same less t
 proves it, face for face, before it writes either. Surfaces FlightGear scales, and the cables and
 linkages that it moves by animations of their own, stay in the airframe. Run in the data's checkout,
 with Q its path:
-    python3 $Q/scripts/aces/acparts.py WORK albatros-d3
+    python3 $Q/tools/aircraftfu/convert/acparts.py WORK albatros-d3
 
-The wheels of albatros-d3 are lifted out of albatros-d3.obj, by scripts/aces/acwheels.py, into OBJs
+The wheels of albatros-d3 are lifted out of albatros-d3.obj, by tools/aircraftfu/convert/acwheels.py, into OBJs
 of their own: wheels (1920 triangles, radius 0.36516 m). They are the tyres, which are found as the
 meshes that are flat round discs with their axle along y, down at the airframe's lowest point, and
 what lies within each tyre's own cylinder: the spokes, the covers and the hub. The axle between the
@@ -66,7 +66,7 @@ tyres, which the client game divides the distance that the aircraft rolls by to 
 part's faces are the airframe's own, unchanged, in its coordinates and materials, and the airframe
 is the same less them: the script proves it, face for face, before it writes either. Run in the
 data's checkout, with Q its path, after acparts.py:
-    python3 $Q/scripts/aces/acwheels.py WORK albatros-d3
+    python3 $Q/tools/aircraftfu/convert/acwheels.py WORK albatros-d3
 
 The wings and tail of albatros-d3 are lifted out of albatros-d3.obj, by scripts/aces/acbreak.py,
 into OBJs of their own: wing-left (471 triangles); wing-right (470 triangles); tail (154 triangles).
@@ -81,7 +81,7 @@ for face, before it writes either. Run in the data's checkout, with Q its path, 
 acwheels.py:
     python3 $Q/scripts/aces/acbreak.py WORK albatros-d3
 
-The aircraft is thinned (2026-12-30), by scripts/aces/acthin.py, of the triangles that a part hides itself,
+The aircraft is thinned (2026-12-30), by tools/aircraftfu/convert/acthin.py, of the triangles that a part hides itself,
 from every direction outside it, far off and close by, and from the pilot's eye wherever the seat and the
 head put it: it had 11,013 triangles in all its parts and has 9,776. Triangles are only taken out: no part
 is dropped, no corner is moved, and each vertex keeps the occlusion that was baked for it.

@@ -32,7 +32,7 @@ fi
 trap '"$PYTHON" -I -B "$Q/scripts/aces/acsaved.py" sopwith-strutter' EXIT    # the finishes Jay saved
 # the frames', stitching's and ribs' dark lines softened, in the clean skins
 "$PYTHON" -I "$HERE/$NAME/seams.py"
-"$PYTHON" -I "$Q/scripts/aces/acwheels.py" "$WORK/acwheels" $NAME
+"$PYTHON" -I "$Q/tools/aircraftfu/convert/acwheels.py" "$WORK/acwheels" $NAME
 "$PYTHON" -I "$Q/scripts/aces/acround.py" $NAME
 "$PYTHON" -I "$Q/scripts/aces/acbreak.py" "$WORK/acbreak" $NAME
 "$PYTHON" -I "$Q/scripts/aces/acsurfaces.py" build "$SURFACES"
@@ -50,6 +50,6 @@ trap '"$PYTHON" -I -B "$Q/scripts/aces/acsaved.py" sopwith-strutter' EXIT    # t
 # fuselage and the lower wing, the tail's cables led in and made fast, the wires that came out of the cabane cut back
 "$PYTHON" -I "$Q/scripts/aces/acmend.py" $NAME
 # the ambient occlusion of what ships: whatever writes an OBJ again drops it
-"$PYTHON" -I "$Q/scripts/aces/acocclusion.py" $NAME
+"$PYTHON" -I "$Q/tools/aircraftfu/convert/acocclusion.py" $NAME
 # and what nobody can see goes, of every part (NOTES.md): 179,910 triangles to 137,072, about 24 minutes of the GPU
-"$PYTHON" -I "$Q/scripts/aces/acthin.py" $NAME --join
+"$PYTHON" -I "$Q/tools/aircraftfu/convert/acthin.py" $NAME --join

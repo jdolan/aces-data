@@ -43,7 +43,7 @@
     { "model": "propeller-left", "hub": [2.849, 2.09, -0.112], "spin": 1, "radius": 1.154 },
     { "model": "propeller-right", "hub": [2.849, -2.09, -0.112], "spin": 1, "radius": 1.154 }
   ],
-  // Each mount's "bearing", "elevation" and "masks" are written by scripts/aces/acarcs.py from the model; rerun it after a conversion.
+  // Each mount's "bearing", "elevation" and "masks" are written by tools/aircraftfu/convert/acarcs.py from the model; rerun it after a conversion.
   "mounts": [
     // the nose gunner
     { "gun": "fiat-revelli", "muzzle": [4.78, 0, 0.72], "bearing": [0, 110], "elevation": [-42.5, 85], "masks": [[17.5, 65, -42.5, -32.5], [52.5, 65, -32.5, -25], [65, 110, -42.5, -17.5], [100, 110, -15, 10]],

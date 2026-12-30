@@ -56,7 +56,7 @@
   - It runs after `acweld.py` and before `acocclusion.py`, which bakes the changed places afresh, and the thinning.
     Checked offline, by the processor's own pictures (`aces-sources/tools/mend/look.py`: no GPU, so not the game's
     light), each kind of place before and after. Not seen in the game.
-- **29 December: the aircraft is thinned whole.** It had 207,216 triangles all-in. `../../acthin.py rumpler-c4` takes
+- **29 December: the aircraft is thinned whole.** It had 207,216 triangles all-in. `tools/aircraftfu/convert/acthin.py rumpler-c4` takes
   out what nobody can see and the corners that a flat area does not need, of every part: it has 148,693 (205,850 to
   147,331 without the observer's gun and post, which `check.py` leaves out). The airframe went from 52,741 to 40,112,
   the tail from 52,107 to 35,492, the wings from 20,364 and 20,396 to 14,804 and 14,927, the elevator from 23,157 to
@@ -111,7 +111,7 @@
 - **29 December: the wings are thinned anew.** The thinning before seated corners of the wings' stacked sheets on one
   another, 2 mm off, whatever paint each wears: a thin white streak, about 5 cm long, showed in the black of the lower
   left cross, near OBJ (1.44, -0.20, 4.73). They are again the mended wings of d0c6b4f0, less what each hides itself, by
-  `../../acthin.py rumpler-c4 wing-left.obj wing-right.obj`: 19,699 and 19,753 triangles, from 14,804 and 14,927, and
+  `tools/aircraftfu/convert/acthin.py rumpler-c4 wing-left.obj wing-right.obj`: 19,699 and 19,753 triangles, from 14,804 and 14,927, and
   the aircraft has 158,414. Drawn again by the processor: no streak. Every other part is as it was, and convert.sh
   thins it with `--join`, as it shipped. Against the mended models 8,268 pixels differ where 9,363 did. Not seen in
   the game.

@@ -32,6 +32,7 @@ from scipy.interpolate import UnivariateSpline
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, '..', '..'))
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..', '..', 'tools', 'aircraftfu', 'convert'))
 import ac2obj
 sys.path.insert(0, HERE)
 import edges

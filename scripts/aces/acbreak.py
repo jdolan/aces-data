@@ -75,7 +75,7 @@ DATA = os.path.dirname(os.path.dirname(HERE))
 AIRCRAFT = DATA + '/target/aces/models/aircraft'
 DOCS = DATA + '/target/aces/docs'
 
-spec = importlib.util.spec_from_file_location('acwheels', HERE + '/acwheels.py')
+spec = importlib.util.spec_from_file_location('acwheels', os.path.join(HERE, '..', '..', 'tools', 'aircraftfu', 'convert', 'acwheels.py'))
 acwheels = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(acwheels)
 read_obj, write_obj, face_key, fmt, fail = acwheels.read_obj, acwheels.write_obj, acwheels.face_key, acwheels.fmt, acwheels.fail
@@ -334,7 +334,7 @@ def stage(name, work):
                 sides[kind] = faces
         rest = [f for f, k in zip(obj.faces, ks) if not k]
         if rest:
-            write_obj('%s/%s.obj' % (where, base), obj, rest, '%s of %s, lifted out of its airframe by scripts/aces/acwheels.py' % (base, name))
+            write_obj('%s/%s.obj' % (where, base), obj, rest, '%s of %s, lifted out of its airframe by tools/aircraftfu/convert/acwheels.py' % (base, name))
             wheel_blocks.append(b)
             wheel_models[base] = rest
         for kind, faces in sides.items():

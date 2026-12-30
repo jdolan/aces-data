@@ -350,6 +350,7 @@ def main():
         fail('some faces face the wrong way')
 
     sys.path.insert(0, HERE)
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'tools', 'aircraftfu', 'convert'))
     import acocclusion  # the ambient occlusion of what was written, which writing it dropped
     acocclusion.one(path)
 

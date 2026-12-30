@@ -4,7 +4,7 @@ An OBJ may carry thousands of vertexes that no face uses (the Fokker Dr.I has 7,
 import glob
 import os
 import sys
-sys.path[:0] = [os.path.join(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..'), 'scripts', 'aces')]
+sys.path[:0] = [os.path.join(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..'), 'tools', 'aircraftfu', 'convert')]
 import numpy as np
 import acthin
 total = drawn = 0

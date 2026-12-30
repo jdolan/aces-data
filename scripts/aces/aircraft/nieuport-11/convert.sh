@@ -15,12 +15,12 @@ PROP=${2:-'^(nieuport11/helice|rhone9C/(moteur\.001|bol)|bloc[0-8]/bloc)$'}
 P="$OUT.prep"
 E=-2.659,0,0.087
 mkdir -p "$P"
-"$PYTHON" -I "$HERE/acturn.py" "$M/Interior/Panel/Instruments/alt/alt.ac" "$P/alt.ac" --heading -20 > /dev/null
+"$PYTHON" -I "$HERE/../../../tools/aircraftfu/convert/acturn.py" "$M/Interior/Panel/Instruments/alt/alt.ac" "$P/alt.ac" --heading -20 > /dev/null
 for k in 0 1 2 3 4 5 6 7 8; do
-    "$PYTHON" -I "$HERE/acturn.py" "$M/Engine/blocpiston.ac" "$P/bloc$k.ac" --roll $((k * 40)) > /dev/null
+    "$PYTHON" -I "$HERE/../../../tools/aircraftfu/convert/acturn.py" "$M/Engine/blocpiston.ac" "$P/bloc$k.ac" --roll $((k * 40)) > /dev/null
 done
 cd "$S"
-"$PYTHON" -I "$Q/scripts/aces/ac2obj.py" "$M/nieuport11.ac" "$OUT" nieuport11 \
+"$PYTHON" -I "$Q/tools/aircraftfu/convert/ac2obj.py" "$M/nieuport11.ac" "$OUT" nieuport11 \
     --add "$M/Interior/interior.ac@0,0,0" \
     --add "$M/Interior/Panel/panel.ac@-1.480,0,0.503" \
     --add "$M/Interior/Panel/Instruments/asi/asi.ac@-1.481,0.180,0.483" \

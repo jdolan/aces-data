@@ -34,12 +34,12 @@ for a in 000 040 080 120 160 200 240 280 320; do
 done
 mkdir -p "$B"
 for a in 000 040 080 120 160 200 240 280 320; do
-    "$PYTHON" -I "$HERE/acturn.py" "$M/Engine/blocpiston.ac" "$B/bloc$a.ac" --roll $((10#$a)) > /dev/null
+    "$PYTHON" -I "$HERE/../../../tools/aircraftfu/convert/acturn.py" "$M/Engine/blocpiston.ac" "$B/bloc$a.ac" --roll $((10#$a)) > /dev/null
 done
 cd "$W"
 # src/g4.ac is Models/g4.ac with its "Tissus" material's trans 0.01 set to 0, beside a copy of its
 # texture.png: ac2obj.py leaves out transparent materials, and the fabric is opaque in effect.
-"$PYTHON" -I "$Q/scripts/aces/ac2obj.py" "$W/src/g4.ac" "$OUT" caudron-g4 \
+"$PYTHON" -I "$Q/tools/aircraftfu/convert/ac2obj.py" "$W/src/g4.ac" "$OUT" caudron-g4 \
     --add "$M/Interior/interior.ac@0,0,0" \
     --add "$M/Interior/Seat/seat.ac@-1.390,0,0.130" --add "$M/Interior/Seat/seat.ac@-2.290,0,0.130" \
     --add "$M/Engine/rhone.ac@$ENG_L" --add "$M/Engine/rhone.ac@$ENG_R" \

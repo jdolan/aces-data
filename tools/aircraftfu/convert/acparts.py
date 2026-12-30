@@ -47,7 +47,7 @@ each nesting the parts it turns in its own "parts" (aces-sources' plans/aircraft
   fixed    true for a part that stays on when its control is shot away, and goes slack: a warping
            wing's, which is the wing itself (FIXED)
 
-Usage: python3 scripts/aces/acparts.py WORK [name ...]
+Usage: python3 tools/aircraftfu/convert/acparts.py WORK [name ...]
   WORK  a scratch directory; each aircraft is staged in WORK/<name>/ (its OBJs, and a copy of its
         aircraft.json with the new parts) and, once proved, its *.obj are copied into the data and
         its parts written into the data's aircraft.json. With no names, all 19.
@@ -59,7 +59,8 @@ import xml.etree.ElementTree as ET
 import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-DATA = os.path.dirname(os.path.dirname(HERE))
+DATA = os.path.dirname(os.path.dirname(os.path.dirname(HERE)))
+SCRIPTS = os.path.join(DATA, 'scripts', 'aces')
 AIRCRAFT = DATA + '/target/aces/models/aircraft'
 DOCS = DATA + '/target/aces/docs'
 SOURCES = '/Users/jdolan/Coding/aces-sources'
@@ -636,12 +637,12 @@ def stage(name, work):
                 fail('%s: a face is in both %s and %s' % (name, owner[k], p['name']))
             owner[k] = p['name']
 
-    comment = '%s of %s, lifted out of its airframe by scripts/aces/acparts.py'
+    comment = '%s of %s, lifted out of its airframe by tools/aircraftfu/convert/acparts.py'
     for p in parts:
         if p['faces']:
             write_obj('%s/%s.obj' % (where, p['name']), original, [original.faces[k] for k in p['faces']], comment % (p['name'], name))
     write_obj('%s/%s.obj' % (where, name), original, [f for k, f in enumerate(original.faces) if k not in owner],
-              '%s from %s, less its control surfaces, by scripts/aces/acparts.py' % (name, os.path.basename(MODELS[name][0])))
+              '%s from %s, less its control surfaces, by tools/aircraftfu/convert/acparts.py' % (name, os.path.basename(MODELS[name][0])))
     stage_json(dest, where, part_list(parts, FIXED.get(name, ())))
 
     # proof: the airframe and its parts, read back, hold the original's faces, corner for corner
@@ -668,7 +669,7 @@ def document(name, parts):
     if marker in text:
         text = text[:text.index(marker)].rstrip('\n') + '\n'
     lines = ['%s (%d triangles)' % (p['name'], len(p['faces'])) for p in parts if p['faces']]
-    prose = (marker + name + ' are lifted out of ' + name + '.obj, by scripts/aces/acparts.py, into OBJs of their own: ' +
+    prose = (marker + name + ' are lifted out of ' + name + '.obj, by tools/aircraftfu/convert/acparts.py, into OBJs of their own: ' +
              '; '.join(lines) + '. The parts of its aircraft.json say what turns each, from the rotate animations of ' + os.path.basename(MODELS[name][1]) +
              ' that move the surface: the hinge and the travel are FlightGear\'s, and the sign of the turn is taken from the geometry, '
              'so that the elevator\'s trailing edge goes up, the right aileron\'s goes up and the left\'s down, and the rudder\'s goes to '
@@ -676,7 +677,7 @@ def document(name, parts):
              'coordinates and materials, and the airframe is the same less them: the script proves it, face for face, before it writes '
              'either. Surfaces FlightGear scales, and the cables and linkages that it moves by animations of their own, stay in the '
              'airframe. Run in the data\'s checkout, with Q its path:')
-    text += '\n' + textwrap.fill(prose, 100) + '\n    python3 $Q/scripts/aces/acparts.py WORK ' + name + '\n'
+    text += '\n' + textwrap.fill(prose, 100) + '\n    python3 $Q/tools/aircraftfu/convert/acparts.py WORK ' + name + '\n'
     open(path, 'w').write(text)
 
 

@@ -23,11 +23,11 @@ turned copy of each, its objects' locations baked in, turned in FlightGear's fra
 directory P: the nine cylinder blocks, Engine/blocpiston.ac rolled 0, 40, ..., 320 degrees about x,
 as engine.xml places Bloc1 to Bloc9, as P/bloc0.ac to P/bloc320.ac; and the compass,
 Interior/Panel/Instruments/compass/compass.ac turned 30 degrees in pitch and -50 in heading, as
-panel.xml turns it, as P/compass.ac. All were then converted with scripts/aces/ac2obj.py (Python
+panel.xml turns it, as P/compass.ac. All were then converted with tools/aircraftfu/convert/ac2obj.py (Python
 3.12, with pillow), run in Aircraft/Fokker-Eindecker-EIII/Models with Q the aces-data checkout:
 
     I=Interior/Panel/Instruments E=-3.218,0,0.281
-    python3 $Q/scripts/aces/ac2obj.py eiii.ac $Q/target/aces/models/aircraft/fokker-e3 fokker-e3 \
+    python3 $Q/tools/aircraftfu/convert/ac2obj.py eiii.ac $Q/target/aces/models/aircraft/fokker-e3 fokker-e3 \
         --add Interior/interior.ac@0,0,0 --add Interior/Panel/panel.ac@-2.073,0.060,0.673 \
         --add $I/turn/turn.ac@-2.132,0.000,0.743 --add $I/alt/alt.ac@-2.128,-0.103,0.708 \
         --add $I/asi/asi.ac@-2.118,0.107,0.708 --add $I/rpm/tach.ac@-2.138,0.000,0.609 \
@@ -98,7 +98,7 @@ and have no normal map.
 
 These derivatives stay under the GPL, version 2, as their sources are.
 
-The control surfaces of fokker-e3 are lifted out of fokker-e3.obj, by scripts/aces/acparts.py, into
+The control surfaces of fokker-e3 are lifted out of fokker-e3.obj, by tools/aircraftfu/convert/acparts.py, into
 OBJs of their own: elevator (1448 triangles); rudder (428 triangles); aileron-left (163 triangles);
 aileron-left-2 (274 triangles); aileron-left-3 (346 triangles); aileron-right (169 triangles);
 aileron-right-2 (279 triangles); aileron-right-3 (346 triangles). The parts of its aircraft.json say
@@ -110,7 +110,7 @@ unchanged, in its coordinates and materials, and the airframe is the same less t
 proves it, face for face, before it writes either. Surfaces FlightGear scales, and the cables and
 linkages that it moves by animations of their own, stay in the airframe. Run in the data's checkout,
 with Q its path:
-    python3 $Q/scripts/aces/acparts.py WORK fokker-e3
+    python3 $Q/tools/aircraftfu/convert/acparts.py WORK fokker-e3
 
 Materials, by scripts/aces/acmaterials.py. Run it on this directory after the conversion command,
 as its last step (the conversion rewrites the .mat files and, for the textures it makes, the textures):
@@ -134,7 +134,7 @@ either (Material_Resolve probes png, jpg, tga). A normal map is made from the lo
 the converter wrote, before acmaterials.py makes that a JPEG; run on a directory whose diffuse maps
 are JPEG already, it keeps its normal maps (--regenerate remakes them from the JPEG).
 
-The wheels of fokker-e3 are lifted out of fokker-e3.obj, by scripts/aces/acwheels.py, into OBJs of
+The wheels of fokker-e3 are lifted out of fokker-e3.obj, by tools/aircraftfu/convert/acwheels.py, into OBJs of
 their own: wheels (960 triangles, radius 0.3193 m); wheels-2 (960 triangles, radius 0.3193 m). They
 are the tyres, which are found as the meshes that are flat round discs with their axle along y, down
 at the airframe's lowest point, and what lies within each tyre's own cylinder: the spokes, the
@@ -144,7 +144,7 @@ airframe's coordinates) and the radius of its tyres, which the client game divid
 the aircraft rolls by to turn them. Each part's faces are the airframe's own, unchanged, in its
 coordinates and materials, and the airframe is the same less them: the script proves it, face for
 face, before it writes either. Run in the data's checkout, with Q its path, after acparts.py:
-    python3 $Q/scripts/aces/acwheels.py WORK fokker-e3
+    python3 $Q/tools/aircraftfu/convert/acwheels.py WORK fokker-e3
 
 The wings and tail of fokker-e3 are lifted out of fokker-e3.obj, by scripts/aces/acbreak.py, into
 OBJs of their own: wing-left (428 triangles); wing-right (356 triangles); tail (711 triangles). They
@@ -192,7 +192,7 @@ propeller to propeller, both computed there; the engine's own sheet is gone. wir
 skin. The fabric's ribs are limited to 15 degrees and the rudder has none, by the photographs that
 scripts/aces/surfaces/fokker-e3.py names.
 
-The aircraft is thinned (2026-12-30), by scripts/aces/acthin.py, of the triangles that a part hides itself,
+The aircraft is thinned (2026-12-30), by tools/aircraftfu/convert/acthin.py, of the triangles that a part hides itself,
 from every direction outside it, far off and close by, and from the pilot's eye wherever the seat and the
 head put it: it had 100,822 triangles in all its parts and has 99,188. Triangles are only taken out: no
 part is dropped, no corner is moved, and each vertex keeps the occlusion that was baked for it. The

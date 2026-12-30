@@ -58,7 +58,7 @@ It gives back 4,478 triangles: 94,856 to 82,560, where the thinning before left 
 patches, 1 pixel of sky through the skin; from the seat, no pixels of sky in 4,050 pictures. The figures above are the
 thinning before this one. Not seen in the game.
 
-Then baked, and `../../acthin.py halberstadt-d3`, as convert.sh ends now: 94,755 triangles as it shipped, 94,856 with
+Then baked, and `tools/aircraftfu/convert/acthin.py halberstadt-d3`, as convert.sh ends now: 94,755 triangles as it shipped, 94,856 with
 its corners closed, 78,082 thinned; the airframe's 64,073, 64,174 and 49,514. Triangles are only taken out, those that
 each part hides itself. Looked at in 567 pictures before and after the thinning: 48 pixels of 392 million differ, and
 none is sky; from 49 places of the seat and the sights, no sky in 4,050 pictures. A thinned OBJ is marked, and is

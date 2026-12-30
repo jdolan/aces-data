@@ -93,7 +93,7 @@ archive, which only `cockpit.py`'s `OLD.obj` still comes from, by way of the his
   - It runs after `acweld.py` and before `acocclusion.py`, which bakes the changed places afresh, and the thinning.
     Checked offline, by the processor's own pictures (`aces-sources/tools/mend/look.py`: no GPU, so not the game's
     light), each kind of place before and after. Not seen in the game.
-- **29 December: thinned, from the mended models.** `../../acthin.py sopwith-triplane`, every part: 245,941
+- **29 December: thinned, from the mended models.** `tools/aircraftfu/convert/acthin.py sopwith-triplane`, every part: 245,941
   triangles to 167,129 (the airframe 165,655 to 108,057, of which 28,629 were in front from no direction about the
   aircraft nor from the pilot's eye; the tail 10,391 to 6,275; the wings 18,310 and 18,297 to 13,855 and 13,787).
   No part is dropped and no hinge is closed; each vertex keeps the occlusion that was baked for it.

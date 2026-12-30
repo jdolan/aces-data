@@ -1,5 +1,5 @@
 """Runs acthin.materials() over every OBJ of every aircraft with two copies of acthin, and says where they differ or
-fail: materials_check.py OLD_SCRIPTS NEW_SCRIPTS MODELS"""
+fail: materials_check.py OLD_CONVERT NEW_CONVERT MODELS   (each the tools/aircraftfu/convert folder of a checkout)"""
 import glob, importlib.util, os, sys
 import numpy as np
 def load(folder, name):

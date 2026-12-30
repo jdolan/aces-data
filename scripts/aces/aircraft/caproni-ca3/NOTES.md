@@ -45,7 +45,7 @@ the font `target/aces/ui/fonts/StardosStencil-Bold.ttf`, and `scripts/aces/aircr
 `~/Coding/aces-sources/pictures/caproni-ca3-*/`. Nothing of worth is left in a scratch folder.
 
 **29 December: baked afresh and thinned**, by rebuild.sh, which runs polish.sh first. The shipped occlusion was older
-than the model: 6,500 greys changed. Then `../../acthin.py caproni-ca3`: 159,144 triangles to 149,255 in all its parts,
+than the model: 6,500 greys changed. Then `tools/aircraftfu/convert/acthin.py caproni-ca3`: 159,144 triangles to 149,255 in all its parts,
 in 188 seconds. Triangles are only taken out, those that each part hides itself; no corner is moved. The airframe had
 55,037 and has 52,131, the wings 80,581 and 73,624, with the two tractors on them. Looked at in 1,245 pictures before and
 after: 36 pixels of 861 million differ, none in a patch, no sky through the skin; from 58 places of the seat and the

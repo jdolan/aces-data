@@ -40,8 +40,8 @@ the nose (riveted cowl, radiator core, dark exhausts, red-brown propeller, beige
 - `build/aircraft/spad-s7/texture_plain.png` is made by `plain.py` and git-ignored.
 - Pictures: `~/Coding/aces-sources/pictures/spad-s7-08c40344/` (before), `-3bae7724/`, `-8b14e87a/`, `spad-s7-round3/`.
 
-**30 December: baked afresh and thinned.** The shipped occlusion was older than the model, so `../../acocclusion.py`
-ran first; from a few metres it looks as it did. Then `../../acthin.py spad-s7`, as rebuild.sh ends now: 78,317
+**30 December: baked afresh and thinned.** The shipped occlusion was older than the model, so `tools/aircraftfu/convert/acocclusion.py`
+ran first; from a few metres it looks as it did. Then `tools/aircraftfu/convert/acthin.py spad-s7`, as rebuild.sh ends now: 78,317
 triangles to 74,594 in all its parts, the airframe's 32,047 to 28,364. Triangles are only taken out, those that each
 part hides itself; no corner is moved. Looked at in 534 pictures before and after: 3 pixels of 369 million differ,
 none in patches and none of sky through the skin; from 49 places of the seat and the sights, no sky in 4050 pictures.

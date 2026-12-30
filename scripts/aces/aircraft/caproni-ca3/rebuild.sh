@@ -7,5 +7,5 @@ set -euo pipefail
 HERE=$(cd "$(dirname "$0")" && pwd)
 PYTHON=${ACES_PYTHON:-/Users/jdolan/Coding/quetoo/src/tools/.venv/bin/python3}
 "$HERE/polish.sh"
-"$PYTHON" -I -B "$HERE/../../acocclusion.py" caproni-ca3
-"$PYTHON" -I -B "$HERE/../../acthin.py" caproni-ca3
+"$PYTHON" -I -B "$HERE/../../../../tools/aircraftfu/convert/acocclusion.py" caproni-ca3
+"$PYTHON" -I -B "$HERE/../../../../tools/aircraftfu/convert/acthin.py" caproni-ca3

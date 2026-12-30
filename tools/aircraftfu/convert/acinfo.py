@@ -7,7 +7,7 @@ Each object's bounds include everything beneath it.
 import os
 import argparse, importlib.util, re, sys
 
-spec = importlib.util.spec_from_file_location('ac2obj', os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..', 'scripts', 'aces', 'ac2obj.py'))
+spec = importlib.util.spec_from_file_location('ac2obj', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'ac2obj.py'))
 ac2obj = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(ac2obj)
 

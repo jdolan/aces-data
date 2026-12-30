@@ -32,6 +32,7 @@ from acmaps import noise, write_material
 import acrelief
 import acsaved
 from scipy.spatial import cKDTree
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..', '..', 'tools', 'aircraftfu', 'convert'))
 import acjson
 
 

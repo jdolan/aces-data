@@ -9,7 +9,7 @@ M=$S/se5a/dl/x/RAF-S-E-5/Models
 OUT_DEFAULT="${ACES_OUT:-$Q/build/aircraft}/raf-se5a"
 OUT=${1:-$OUT_DEFAULT}
 cd "$S/se5a"
-"$PYTHON" -I "$Q/scripts/aces/ac2obj.py" "$M/se5.ac" "$OUT" se5a \
+"$PYTHON" -I "$Q/tools/aircraftfu/convert/ac2obj.py" "$M/se5.ac" "$OUT" se5a \
     --add "$M/Interior/interior.ac@0,0,0" \
     --add "$M/Interior/Panel/panel.ac@-0.412,0,0.558" \
     --add "$M/Interior/Panel/Instruments/ai/ai.ac@-0.522,0,0.588" \

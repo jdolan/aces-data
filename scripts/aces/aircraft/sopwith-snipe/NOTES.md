@@ -104,7 +104,7 @@
   - Drawn before and after by the processor (`aces-sources/tools/mend/look.py`), from the Orchestrator's eye on both
     sides and from below, and square from the left with each face's material and its paint: one straight edge, no
     streak in the paint. Not seen in the game.
-- **29 December: the aircraft is thinned whole.** It had 220,685 triangles all-in. `../../acthin.py sopwith-snipe` takes
+- **29 December: the aircraft is thinned whole.** It had 220,685 triangles all-in. `tools/aircraftfu/convert/acthin.py sopwith-snipe` takes
   out what nobody can see and the corners that a flat area does not need, of every part: it has 143,897. The airframe
   went from 141,343 to 87,280, the tail from 8,989 to 6,135, the wings from 16,729 and 16,739 to 11,118 and 11,221,
   the rudder from 4,548 to 2,942, each of the four ailerons from about 4,200 to between 3,095 and 3,194, the elevator

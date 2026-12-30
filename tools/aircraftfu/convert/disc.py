@@ -16,7 +16,7 @@ import argparse, collections, importlib.util, os, re, shutil, subprocess, sys, t
 import numpy as np
 from PIL import Image
 
-AC2OBJ = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..', 'scripts', 'aces', 'ac2obj.py')
+AC2OBJ = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'ac2obj.py')
 PYTHON = os.environ.get('PYTHON', sys.executable)
 
 spec = importlib.util.spec_from_file_location('ac2obj', AC2OBJ)
@@ -173,7 +173,7 @@ def main():
         open(os.path.join(args.out, args.material + '.mat'), 'w').write(MAT % (args.name, args.material))
 
         out = ['# %s: the propeller disc of %s, about the same hub as its propeller, by disc.py over '
-               'scripts/aces/ac2obj.py' % (args.obj, args.name)]
+               'tools/aircraftfu/convert/ac2obj.py' % (args.obj, args.name)]
         out += ['v ' + x for x in v]
         out += ['vt %.5f %.5f' % tuple(x) for x in vt]
         out += ['vn %.5f %.5f %.5f' % tuple(x) for x in vn]

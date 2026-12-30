@@ -6,7 +6,7 @@ and a roundel and clean clear-doped linen; and 11721 of the 87a Squadriglia, wit
 
 The package's one skin is 11721's, the Vigna di Valle machine: the lion of St Mark and its ribbons, the serial and the
 list of its flights, on plywood painted a blotched red-brown, at a texel to 4 mm. It is read here from its upscale
-(sva5/up/texture_4096.png, by aircraft/upscale4096.py, which rebuild.sh makes once). The fuselage is drawn afresh,
+(sva5/up/texture_4096.png, by tools/aircraftfu/convert/upscale.py --size 4096, which rebuild.sh makes once). The fuselage is drawn afresh,
 from nothing but where its faces lie on the sheet:
 
 - the plywood in the honey amber of the survivors' varnish (the SVA.9 at Volandia, volandia-sva9-riva-02 and -07 in

@@ -5,16 +5,16 @@ Albatros D.I, the 3D model of FlightGear's Albatros-DI by Lester Boffo, as its A
 albatros-d1.obj is Models/albatros_d.i.ac, and propeller.obj its propeller and spinner, which spin together.
 The whole aircraft measures 7.76 m long with its propeller, 8.60 m in span and 2.76 m high, level; its
 published length is 7.40 m, its span 8.50 m and its height 2.95 m, and the model is used as it is drawn. It was
-converted by scripts/aces/aircraft/albatros-d1/convert.sh, which runs scripts/aces/ac2obj.py on a copy of
+converted by scripts/aces/aircraft/albatros-d1/convert.sh, which runs tools/aircraftfu/convert/ac2obj.py on a copy of
 albatros_d.i.ac whose textures are named by their absolute paths:
 
-    python3 $Q/scripts/aces/ac2obj.py albatros_d.i.ac $Q/target/aces/models/aircraft/albatros-d1 \
+    python3 $Q/tools/aircraftfu/convert/ac2obj.py albatros_d.i.ac $Q/target/aces/models/aircraft/albatros-d1 \
         albatros-d1 --propeller '^albatros_d.i/(propeller|spinner)$' \
         --drop '^albatros_d.i/propdisc$' --hub=-1.963,-0.001,0
 
 Its hub is the centre of the propeller's and spinner's bounds, which albatros-di-model.xml's spin centre,
 x-m -1.872, lies within, and about which nothing moves in y or z. hub.sh converts the blades alone about the
-same hub, and scripts/aces/aircraft/hubsplit.py splits the spinner from them, into propeller-hub.obj, which
+same hub, and tools/aircraftfu/convert/hubsplit.py splits the spinner from them, into propeller-hub.obj, which
 stays solid while the blades blur. Left out: the propeller's blur (propdisc), the pilot, and the effects.
 Nothing is decimated.
 
@@ -35,7 +35,7 @@ layout, and are not used. convert.sh runs every step after the conversion, given
 Its pilot sits where albatros-di-model.xml seats FlightGear's pilot, 1.022 m aft of its origin and 0.032 m below
 it (scripts/aces/pilots.py).
 
-The control surfaces of albatros-d1 are lifted out of albatros-d1.obj, by scripts/aces/acparts.py,
+The control surfaces of albatros-d1 are lifted out of albatros-d1.obj, by tools/aircraftfu/convert/acparts.py,
 into OBJs of their own: rudder (144 triangles); elevator (88 triangles); aileron-left (46
 triangles); aileron-right (46 triangles). The parts of its aircraft.json say what turns each, from
 the rotate animations of albatros-di-model.xml that move the surface: the hinge and the travel are
@@ -46,9 +46,9 @@ unchanged, in its coordinates and materials, and the airframe is the same less t
 proves it, face for face, before it writes either. Surfaces FlightGear scales, and the cables and
 linkages that it moves by animations of their own, stay in the airframe. Run in the data's checkout,
 with Q its path:
-    python3 $Q/scripts/aces/acparts.py WORK albatros-d1
+    python3 $Q/tools/aircraftfu/convert/acparts.py WORK albatros-d1
 
-The wheels of albatros-d1 are lifted out of albatros-d1.obj, by scripts/aces/acwheels.py, into OBJs
+The wheels of albatros-d1 are lifted out of albatros-d1.obj, by tools/aircraftfu/convert/acwheels.py, into OBJs
 of their own: wheels (1920 triangles, radius 0.36516 m). They are the tyres, which are found as the
 meshes that are flat round discs with their axle along y, down at the airframe's lowest point, and
 what lies within each tyre's own cylinder: the spokes, the covers and the hub. The axle between the
@@ -58,7 +58,7 @@ tyres, which the client game divides the distance that the aircraft rolls by to 
 part's faces are the airframe's own, unchanged, in its coordinates and materials, and the airframe
 is the same less them: the script proves it, face for face, before it writes either. Run in the
 data's checkout, with Q its path, after acparts.py:
-    python3 $Q/scripts/aces/acwheels.py WORK albatros-d1
+    python3 $Q/tools/aircraftfu/convert/acwheels.py WORK albatros-d1
 
 The wings and tail of albatros-d1 are lifted out of albatros-d1.obj, by scripts/aces/acbreak.py,
 into OBJs of their own: wing-left (2507 triangles); wing-right (2507 triangles); tail (484
@@ -78,7 +78,7 @@ square, in a flat wall on the wing's own, which showed as a strip that stood sti
 walls are out (18 faces each) and a half-round is in about each hinge (40 faces each), in the skins' own paint;
 the pivots and axes in aircraft.json are on the lines midway between the skins; the occlusion is baked again.
 
-The aircraft is thinned (2026-12-30), by scripts/aces/acthin.py, of the triangles that a part hides itself,
+The aircraft is thinned (2026-12-30), by tools/aircraftfu/convert/acthin.py, of the triangles that a part hides itself,
 from every direction outside it, far off and close by, and from the pilot's eye wherever the seat and the
 head put it: it had 20,392 triangles in all its parts and has 17,151. Triangles are only taken out: no part
 is dropped, no corner is moved, and each vertex keeps the occlusion that was baked for it.

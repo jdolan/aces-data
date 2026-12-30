@@ -21,6 +21,7 @@ import numpy as np
 from scipy.spatial import ConvexHull
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'tools', 'aircraftfu', 'convert'))
 import acjson
 
 # The widest wobble allowed, in metres.

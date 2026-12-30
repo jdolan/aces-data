@@ -18,10 +18,10 @@ coordinates (x toward the nose, y toward the left wing, z up, in metres) the hub
 5.80 m long, 8.48 m in span and 2.96 m high, level, with a blade upright; 5.57 m long and 2.79 m
 high without the propeller and engine.
 
-Both were converted with scripts/aces/ac2obj.py (Python 3.12, with pillow and pymeshlab), run in
+Both were converted with tools/aircraftfu/convert/ac2obj.py (Python 3.12, with pillow and pymeshlab), run in
 Aircraft/sopwithCamel/Models with Q the aces-data checkout:
 
-    python3 $Q/scripts/aces/ac2obj.py camel.ac $Q/target/aces/models/aircraft/sopwith-camel sopwith-camel \
+    python3 $Q/tools/aircraftfu/convert/ac2obj.py camel.ac $Q/target/aces/models/aircraft/sopwith-camel sopwith-camel \
         --add clerget.ac@-0.70,0,-0.05 --add stick.ac@0.09,0,-0.44 \
         --add fuel_controls.ac@0.1374,0,-0.2069 --add fakepanel.ac@-0.0775,0,0.04 \
         --add tacho.ac@-0.0782,-0.1386,0.3611 --add asi.ac@-0.0782,0.1386,0.3611 \
@@ -138,7 +138,7 @@ tail skid's shoe and the control surfaces' horns (which wore its black) take ste
 These derivatives stay under the GPL, version 2 or later, as their sources are.
 
 The control surfaces of sopwith-camel are lifted out of sopwith-camel.obj, by
-scripts/aces/acparts.py, into OBJs of their own: rudder (494 triangles); rudder-2 (316 triangles);
+tools/aircraftfu/convert/acparts.py, into OBJs of their own: rudder (494 triangles); rudder-2 (316 triangles);
 aileron-right (240 triangles); aileron- left (240 triangles); aileron-right-2 (200 triangles);
 aileron-left-2 (200 triangles); elevator (858 triangles). The parts of its aircraft.json say what
 turns each, from the rotate animations of sopwithCamel-model-Y.xml that move the surface: the hinge
@@ -149,7 +149,7 @@ airframe's own, unchanged, in its coordinates and materials, and the airframe is
 the script proves it, face for face, before it writes either. Surfaces FlightGear scales, and the
 cables and linkages that it moves by animations of their own, stay in the airframe. Run in the
 data's checkout, with Q its path:
-    python3 $Q/scripts/aces/acparts.py WORK sopwith-camel
+    python3 $Q/tools/aircraftfu/convert/acparts.py WORK sopwith-camel
 
 Materials, by scripts/aces/acmaterials.py. Run it on this directory after the conversion command,
 as its last step (the conversion rewrites the .mat files and, for the textures it makes, the textures):
@@ -175,7 +175,7 @@ from the lossless diffuse map the converter wrote, before acmaterials.py makes t
 directory whose diffuse maps are JPEG already, it keeps its normal maps (--regenerate remakes them
 from the JPEG).
 
-The wheels of sopwith-camel are lifted out of sopwith-camel.obj, by scripts/aces/acwheels.py, into
+The wheels of sopwith-camel are lifted out of sopwith-camel.obj, by tools/aircraftfu/convert/acwheels.py, into
 OBJs of their own: wheels (3548 triangles, radius 0.35439 m). They are the tyres, which are found as
 the meshes that are flat round discs with their axle along y, down at the airframe's lowest point,
 and what lies within each tyre's own cylinder: the spokes, the covers and the hub. The axle between
@@ -185,7 +185,7 @@ radius of its tyres, which the client game divides the distance that the aircraf
 them. Each part's faces are the airframe's own, unchanged, in its coordinates and materials, and the
 airframe is the same less them: the script proves it, face for face, before it writes either. Run in
 the data's checkout, with Q its path, after acparts.py:
-    python3 $Q/scripts/aces/acwheels.py WORK sopwith-camel
+    python3 $Q/tools/aircraftfu/convert/acwheels.py WORK sopwith-camel
 
 The wheels of sopwith-camel are rounded by scripts/aces/acround.py: wheels, 4 meshes of 23 sides to
 46 (92 triangles to 368). Each round mesh, a tyre, a cover or a hub, that had fewer than 32 sides,
@@ -245,7 +245,7 @@ tinted copies (brushed_alloy_171414, ...) take their maps and shine. The centre 
 take camel_plan's linen at their own UVs (2026-12-19). The Vickers' flat colours are blued, its fittings
 steel.
 
-The aircraft is thinned (2026-12-29), by scripts/aces/acthin.py, of the triangles that a part hides itself,
+The aircraft is thinned (2026-12-29), by tools/aircraftfu/convert/acthin.py, of the triangles that a part hides itself,
 from every direction outside it, far off and close by, and from the pilot's eye wherever the seat and the
 head put it: it had 168,273 triangles in all its parts and has 125,447. Triangles are only taken out: no
 part is dropped, no corner is moved, and each vertex keeps the occlusion that was baked for it.

@@ -24,10 +24,10 @@ esac
 E=-3.02391,0,0.23041
 mkdir -p "$B"
 for k in 1 2 3 4 5 6 7 8 9; do
-    "$PYTHON" -I "$HERE/acturn.py" "$M/Engine/blocpiston.ac" "$B/bloc$k.ac" --roll $(((k - 1) * 40)) > /dev/null
+    "$PYTHON" -I "$HERE/../../../tools/aircraftfu/convert/acturn.py" "$M/Engine/blocpiston.ac" "$B/bloc$k.ac" --roll $(((k - 1) * 40)) > /dev/null
 done
 "$PYTHON" -I "$HERE/caudron-g3/prep.py" "$M" "$W"
-"$PYTHON" -I "$Q/scripts/aces/ac2obj.py" "$W/g3.ac" "$OUT" caudron-g3 \
+"$PYTHON" -I "$Q/tools/aircraftfu/convert/ac2obj.py" "$W/g3.ac" "$OUT" caudron-g3 \
     --add "$M/Interior/interior.ac@0,0,0" \
     --add "$M/Interior/Panel/panel.ac@-2.04772,0,0.52889" \
     --add "$W/Interior/Panel/Instruments/alt/alt.ac@-1.93965,-0.31127,0.50889" \

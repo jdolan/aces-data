@@ -20,7 +20,7 @@ for row in probe[name]['rows']:
         parts = [p for p in sorted(glob.glob(os.path.join(models, 'aircraft', name, '*.obj'))) if not p.endswith('-gun.obj')]
         path = '%s.%d.%d.png' % (out, len(rows), k)
         env = dict(os.environ, LOOK_SKY='yellow', PERSP_SIZE='480x360',
-                   ACES_DATA_SCRIPTS=os.path.join(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..'), 'scripts', 'aces'))
+                   ACES_DATA_SCRIPTS=os.path.join(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..'), 'tools', 'aircraftfu', 'convert'))
         subprocess.run([sys.executable, '-I', '-B', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'look.py'), path] +
                        ['%.4f' % x for x in eye + at] + ['40'] + parts, env=env, capture_output=True)
         shots.append(path)

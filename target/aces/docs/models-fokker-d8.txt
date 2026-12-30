@@ -37,7 +37,7 @@ streaked dark green over pale blue, which is a guess. The printed fabric's colou
 approximations of the five-colour lozenge, generated. The livery jasta6 stripes the tailplane and
 elevator black and white, Jasta 6's marking.
 
-The wheels of fokker-d8 are lifted out of fokker-d8.obj, by scripts/aces/acwheels.py, into OBJs of
+The wheels of fokker-d8 are lifted out of fokker-d8.obj, by tools/aircraftfu/convert/acwheels.py, into OBJs of
 their own: wheels (3448 triangles, radius 0.36456 m). They are the tyres, which are found as the
 meshes that are flat round discs with their axle along y, down at the airframe's lowest point, and
 what lies within each tyre's own cylinder: the spokes, the covers and the hub. The axle between the
@@ -47,7 +47,7 @@ tyres, which the client game divides the distance that the aircraft rolls by to 
 part's faces are the airframe's own, unchanged, in its coordinates and materials, and the airframe
 is the same less them: the script proves it, face for face, before it writes either. Run in the
 data's checkout, with Q its path, after acparts.py:
-    python3 $Q/scripts/aces/acwheels.py WORK fokker-d8
+    python3 $Q/tools/aircraftfu/convert/acwheels.py WORK fokker-d8
 
 The wings and tail of fokker-d8 are lifted out of fokker-d8.obj, by scripts/aces/acbreak.py, into
 OBJs of their own: wing-left (3216 triangles); wing-right (3216 triangles); tail (6859 triangles).
@@ -72,7 +72,7 @@ turned. The walls are out (32 faces each) and a half-round is in about each hing
 skins' own paint; the pivots and axes in aircraft.json are on the lines midway between the skins; the
 occlusion is baked again.
 
-The aircraft is thinned (2026-12-29), by scripts/aces/acthin.py, of the triangles that a part hides itself,
+The aircraft is thinned (2026-12-29), by tools/aircraftfu/convert/acthin.py, of the triangles that a part hides itself,
 from every direction outside it, far off and close by, and from the pilot's eye wherever the seat and the
 head put it: it had 118,905 triangles in all its parts and has 114,206. Triangles are only taken out: no
 part is dropped, no corner is moved, and each vertex keeps the occlusion that was baked for it.

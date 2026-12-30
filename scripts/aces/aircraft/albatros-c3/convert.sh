@@ -47,7 +47,7 @@ text = open(src, encoding='latin-1').read()
 open(dst, 'w', encoding='latin-1').write(re.sub(r'texture "([^"]*)"', absolute, text))
 PY
 cd "$S"
-"$PYTHON" -I "$Q/scripts/aces/ac2obj.py" "$P/albatros_ciii.ac" "$OUT" albatros-c3 \
+"$PYTHON" -I "$Q/tools/aircraftfu/convert/ac2obj.py" "$P/albatros_ciii.ac" "$OUT" albatros-c3 \
     --propeller '^albatros_ciii/(propeller|propshaft|bol)$' \
     --drop '^albatros_ciii/propfast$' --hub="$HUB"
 
@@ -61,8 +61,8 @@ SURFACES=$Q/scripts/aces/surfaces/$NAME.py
 DETAIL=$Q/scripts/aces/detail/$NAME.py
 mkdir -p "$WORK"
 bash "$HERE/$NAME/hub.sh" "$P/albatros_ciii.ac" "$OUT" "$WORK" "$HUB"
-"$PYTHON" -I "$Q/scripts/aces/acparts.py" "$WORK/acparts" $NAME
-"$PYTHON" -I "$Q/scripts/aces/acwheels.py" "$WORK/acwheels" $NAME
+"$PYTHON" -I "$Q/tools/aircraftfu/convert/acparts.py" "$WORK/acparts" $NAME
+"$PYTHON" -I "$Q/tools/aircraftfu/convert/acwheels.py" "$WORK/acwheels" $NAME
 "$PYTHON" -I "$Q/scripts/aces/acround.py" $NAME
 "$PYTHON" -I "$Q/scripts/aces/acbreak.py" "$WORK/acbreak" $NAME
 # the source's mapping mended, before anything is baked through it: the wing at the ailerons' slots, and the
@@ -91,4 +91,4 @@ SEED
 # last: the observer's Parabellum and its post leave the airframe, to be drawn in his hands
 "$PYTHON" -I "$Q/scripts/aces/acweapon.py" $NAME
 # the ambient occlusion of what ships, last: whatever writes an OBJ again drops it
-"$PYTHON" -I "$Q/scripts/aces/acocclusion.py" albatros-c3
+"$PYTHON" -I "$Q/tools/aircraftfu/convert/acocclusion.py" albatros-c3

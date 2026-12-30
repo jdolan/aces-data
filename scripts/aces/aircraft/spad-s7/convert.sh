@@ -10,7 +10,7 @@ M=$S/fg-src/spad7/Models
 I=$M/Interior/Panel/Instruments
 OUT_DEFAULT="${ACES_OUT:-$Q/build/aircraft}/spad-s7"
 OUT=${1:-$OUT_DEFAULT}
-"$PYTHON" -I "$Q/scripts/aces/ac2obj.py" "$M/spadvii.ac" "$OUT" spad7 \
+"$PYTHON" -I "$Q/tools/aircraftfu/convert/ac2obj.py" "$M/spadvii.ac" "$OUT" spad7 \
     --add "$M/Interior/interior.ac@0,0,0" \
     --add "$M/Interior/Panel/panel.ac@-1.284,0,0.562" \
     --add "$I/alt/alt.ac@-1.611,0.130,0.562" --add "$I/turn/turn.ac@-1.61524,0,0.53673" \

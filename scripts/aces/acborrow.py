@@ -19,6 +19,7 @@ import numpy as np
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from rewood import MODELS, pieces, read_obj, write_obj
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'tools', 'aircraftfu', 'convert'))
 import acjson
 
 # Each aircraft's borrowings: the donor, its instrument's material, where its dial's middle goes, in the OBJ's

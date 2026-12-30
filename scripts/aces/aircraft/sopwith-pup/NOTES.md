@@ -109,7 +109,7 @@ at only) `~/Coding/aces-sources/photos/sopwith-pup/` with sources.md; pictures `
   - Left: the rear edge of the side panels against the linen is the source's own paint, stepped by its texels.
   - Checked offline, by the processor's pictures (`aces-sources/tools/mend/look.py`): the decking's edge from above
     and both sides, before and after. Not seen in the game.
-- **29 December: the aircraft is thinned whole.** It had 230,927 triangles all-in. `../../acthin.py sopwith-pup` takes
+- **29 December: the aircraft is thinned whole.** It had 230,927 triangles all-in. `tools/aircraftfu/convert/acthin.py sopwith-pup` takes
   out what nobody can see and the corners that a flat area does not need, of every part: it has 158,000. The airframe
   went from 149,865 to 102,026 (25,139 of them unseen), the tail from 11,709 to 7,009, the wings from 20,523 each to
   13,812 and 13,804, the rudder from 1,904 to 1,034, the elevator from 3,784 to 2,428 and the wheels from 6,080 to

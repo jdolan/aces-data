@@ -9,7 +9,7 @@
      shows only from the first pass's OBJs (c791adf3), not from main's. `dorsal-post.obj` isn't in c791adf3: leave it.
   2. `ACES_PYTHON=$P scripts/aces/tools/heavy.sh scripts/aces/aircraft/handley-page-o400/polish.sh`
      (wartime.py, finishes.py, wings.py, fittings.py, then acocclusion.py). A second run must change nothing.
-  3. Only if a gunner's seat or muzzle moved: `$P -I -B scripts/aces/acarcs.py --write handley-page-o400`, then check_g_aces.
+  3. Only if a gunner's seat or muzzle moved: `$P -I -B tools/aircraftfu/convert/acarcs.py --write handley-page-o400`, then check_g_aces.
   Do NOT rebuild `alt`, `asi`, `turn`, `pedals`, `yoke`, `glass_ffffff`: they are the model's own, no script makes them.
   Never rerun acarcs for nothing: the ventral arc (bearing 135..180) is the Orchestrator's, from its SWING entry.
 - **Left to do**, worst first:
@@ -35,7 +35,7 @@
 
 # Handover: o400
 
-**30 December: thinned.** `../../acthin.py handley-page-o400`, as polish.sh ends now: 48,065 triangles to 45,315 in
+**30 December: thinned.** `tools/aircraftfu/convert/acthin.py handley-page-o400`, as polish.sh ends now: 48,065 triangles to 45,315 in
 all its parts, the airframe's 17,611 to 16,084. Triangles are only taken out, those that each part hides itself; no
 corner is moved. Looked at in 1407 pictures before and after: none of 973 million pixels differs; from 58 places of
 the seat and the sights, no sky in 5508 pictures. A thinned OBJ is marked, and is neither baked nor thinned again: to

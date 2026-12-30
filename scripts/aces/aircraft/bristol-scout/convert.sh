@@ -36,7 +36,7 @@ fi
 HUB=-1.635,0,0                                        # x aft, y right, z up, from the model's origin
 P="${ACES_OUT:-$Q/build/aircraft}/bristol-scout.prep"         # never beside OUT, which may be target/
 mkdir -p "$P/fuelvalve"
-"$PYTHON" -I "$HERE/acturn.py" "$I/fuelvalve/fuelvalve.ac" "$P/fuelvalve/fuelvalve.ac" --roll -90 > /dev/null
+"$PYTHON" -I "$HERE/../../../tools/aircraftfu/convert/acturn.py" "$I/fuelvalve/fuelvalve.ac" "$P/fuelvalve/fuelvalve.ac" --roll -90 > /dev/null
 # The compass's glass and the rev counter's are one file, glass.png, under materials of two
 # transparencies, which ac2obj.py would write to one texture: the compass's copy names a copy of it.
 mkdir -p "$P/compass"
@@ -52,7 +52,7 @@ text = open(src, encoding='latin-1').read()
 open(dst, 'w', encoding='latin-1').write(re.sub(r'texture "([^"]*)"', absolute, text))
 PY
 cd "$S"
-"$PYTHON" -I "$Q/scripts/aces/ac2obj.py" "$M/bristol-scout.ac" "$OUT" bristol-scout \
+"$PYTHON" -I "$Q/tools/aircraftfu/convert/ac2obj.py" "$M/bristol-scout.ac" "$OUT" bristol-scout \
     --add "$P/fuelvalve/fuelvalve.ac@0.224,-0.201,0.307" \
     --add "$I/tach/tach.ac@0.298,-0.151,0.349" \
     --add "$I/magneto/mag_switch.ac@0.298,-0.195,0.248" --add "$I/magneto/mag_switch.ac@0.298,-0.253,0.248" \
@@ -71,8 +71,8 @@ SURFACES=$Q/scripts/aces/surfaces/$NAME.py
 DETAIL=$Q/scripts/aces/detail/$NAME.py
 mkdir -p "$WORK"
 bash "$HERE/$NAME/hub.sh" "$M/bristol-scout.ac" "$OUT" "$WORK" "$HUB"
-"$PYTHON" -I "$Q/scripts/aces/acparts.py" "$WORK/acparts" $NAME
-"$PYTHON" -I "$Q/scripts/aces/acwheels.py" "$WORK/acwheels" $NAME
+"$PYTHON" -I "$Q/tools/aircraftfu/convert/acparts.py" "$WORK/acparts" $NAME
+"$PYTHON" -I "$Q/tools/aircraftfu/convert/acwheels.py" "$WORK/acwheels" $NAME
 "$PYTHON" -I "$Q/scripts/aces/acround.py" $NAME
 "$PYTHON" -I "$Q/scripts/aces/acbreak.py" "$WORK/acbreak" $NAME
 # The upscales in place of the conversion's textures: the skins', the engine's and the guns' as their
@@ -100,4 +100,4 @@ SEED
 # this repository's own Lewis in place of the model's
 "$PYTHON" -I "$Q/scripts/aces/aclewis.py" bristol-scout
 # the ambient occlusion of what ships, last: whatever writes an OBJ again drops it
-"$PYTHON" -I "$Q/scripts/aces/acocclusion.py" bristol-scout
+"$PYTHON" -I "$Q/tools/aircraftfu/convert/acocclusion.py" bristol-scout

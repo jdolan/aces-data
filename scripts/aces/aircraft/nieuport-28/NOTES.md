@@ -1,6 +1,6 @@
 # Nieuport 28: notes
 
-- **28 December: the aircraft is thinned whole.** It had 260,547 triangles all-in. `../../acthin.py nieuport-28` takes
+- **28 December: the aircraft is thinned whole.** It had 260,547 triangles all-in. `tools/aircraftfu/convert/acthin.py nieuport-28` takes
   out what nobody can see and the corners that a flat area does not need, of every part: it has 182,888. The airframe
   went from 114,279 to 92,604 (17,647 of them unseen) and `propeller-hub.obj`, the rotary engine that turns with the
   propeller, from 103,024 to 54,310. No lip is laid at a hinge and no part is dropped. No skin is named for it: its

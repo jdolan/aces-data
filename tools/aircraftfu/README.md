@@ -18,7 +18,7 @@ with a default and says so, or stops with one sentence on what to put in the set
 It does not make grime, leather, wood, liveries or borrowed parts, and it does not tune what it cannot measure: that is the Flight agent's.
 
 The importers are `importer/ac.py` (FlightGear's AC3D), `glb.py` (glTF) and `xplane.py` (an X-Plane `.acf` and the OBJ8 meshes it names; it runs
-`scripts/aces/xp2obj.py`, and the settings' `xplane` list passes that script's own options, `--flatten` for a SketchUp export), behind the one interface in
+`tools/aircraftfu/convert/xp2obj.py`, and the settings' `xplane` list passes that script's own options, `--flatten` for a SketchUp export), behind the one interface in
 `importer/__init__.py`. There is no FBX or Blender importer: open an `.fbx` or a `.blend` in Blender and export it as `.glb`, which the tool reads.
 The settings: see `importer/example/` for the D.III's and the Bristol's. Every figure goes through one rule: told in the settings, it is written as told
 (never scaled) and marked `told`; missing, it is copied from `like` (speeds scaled by the root of the wing-loading ratio for a told mass) and marked
@@ -37,7 +37,7 @@ The tools here are the ones that make and judge them. Run them with Python 3 and
 
 | Step | What | Script |
 |---|---|---|
-| 1 Import | the original (AC3D, X-Plane, GLB; an FBX or a Blender file is exported as GLB first) to OBJ in our axes | `importer/ac.py`, `xplane.py`, `glb.py` (over `scripts/aces/ac2obj.py`, `xp2obj.py`); look at it with `convert/acinfo.py`, `convert/render.py` |
+| 1 Import | the original (AC3D, X-Plane, GLB; an FBX or a Blender file is exported as GLB first) to OBJ in our axes | `importer/ac.py`, `xplane.py`, `glb.py` (over `tools/aircraftfu/convert/ac2obj.py`, `xp2obj.py`); look at it with `convert/acinfo.py`, `convert/render.py` |
 | 2 Weld | close cracks in the skin; survey those that remain | `acweld.py`; `seams/fleet.py` finds them, `seams/probe.py` looks at each against a yellow sky, `seams/seams.py`, `seams/cracks.py` |
 | 3 Split | control surfaces, wheels, propellers, wings, tail, each its own OBJ | `achinge.py`, `acparts.py`; `convert/hubsplit.py` (hub from blades), `convert/disc.py` and `convert/spindisc.py` (a propeller disc to round blades), `convert/acturn.py` |
 | 4 Materials | each part split by material; normal and specular maps | `acsurfaces.py`, `acmaterials.py`; `convert/normalgen.py` with `convert/jobs.py`; `convert/upscale.py`, `convert/halve.py`, `convert/uvraster.py` |
@@ -126,3 +126,51 @@ from the original to the thinned model, with a check and a time after each step,
    at about 1.8 ms each; the reads of the pictures are 4 s and the Python around them under 10. It was profiled and left alone: cutting it means drawing less, which
    changes what is deleted. The bake (aofu, CPU) is linear in the vertices and the directions: minutes for any aircraft. Do not start a thinning while a game
    of Jay's runs.
+
+## The viewer: `aircraftfu --view`
+
+View the aces aircraft as the game draws them, and place each pilot's eye and each seat:
+
+```sh
+aircraftfu --view                  # every aircraft; Tab, PgUp and PgDn cycle them
+aircraftfu --view 'sopwith-camel' 'spad-*' --screenshot out.png
+```
+
+The aircraft are names or globs. `-p PATH` adds a data root to search, repeatable. `--cockpit` starts in the cockpit
+view and `--markers` with the eye and gun markers shown; `--yaw` (default 35) and `--pitch` (default 20) are the
+external camera's starting angles in degrees. `--screenshot PATH` renders one frame of the first aircraft into a
+hidden window, saves it and exits.
+
+The aircraft are the game's roster: every `models/aircraft/<name>/aircraft.json` in the data roots
+(`-p`, by default this checkout's `target/aces` and quetoo-data's `target/default`), sorted by name. Propellers,
+guns, hit boxes and seats come from each aircraft's own `aircraft.json`; its airframe, propeller
+models, `model.cfg` and parts from its model's directory, which is its own unless its `model` names
+another's (the D.VIIF, `fokker-d7f`, is drawn as `fokker-d7`). Its crew is the pilot model,
+`players/pilot`'s `head`, `upper` and `lower` OBJs in its `default.skin`, drawn whole at each seat, as
+the client game seats it; the first seat is the pilot's, which the cockpit view leaves out. The guns'
+convergence is `PM_GUN_CONVERGENCE`, read from quetoo's `src/game/aces/g_aces_flight.h` (the quetoo checkout beside this one, or `$QUETOO`).
+
+`V` toggles the external and cockpit views, `M` the eye and gun markers, `B` the hit boxes (the
+aircraft's own, its parts' and its gunners', as the game collects them). The arrow keys and `R`/`F`
+nudge the eye (`Shift` for coarse steps), `0` resets it and `Ctrl+S` writes it into the model's
+`model.cfg`, changing only the eye's origin. Propellers are drawn at rest.
+
+Control surfaces are the `parts` of the model's `aircraft.json`, turned about their hinges as the
+client game turns them. `K`/`I` work the elevator (stick aft and forward), `L`/`J` the ailerons
+(stick right and left) and `.`/`,` the rudder, a quarter of its travel at a time; `C` centres them.
+`N` selects the aircraft's seats one after another, and then the eye again: the pilot's first, then
+the rest of its crew's, the figure in it boxed in red and the seat marked (the pilot's is not drawn in the
+cockpit view, as in the game). The nudge keys, `0` and `Ctrl+S` then work on that seat instead of the eye,
+and the view updates live. Saving writes the seat's `origin` into the `aircraft.json` it was read from,
+changing nothing else of the file, and moves the matching seat of the `CREW` table in aces-data's
+`scripts/aces/pilots.py` by the same shift, found by matching the seats to CREW's, so that a later run of
+`pilots.py` keeps it. An aircraft that `CREW` does not list, which `pilots.py` does not seat, has its
+`aircraft.json` alone written; if the table cannot be read, or its entry does not fit the seats, nothing is
+written.
+
+`--deflect elevator=1,aileron=-1,rudder=.5` sets them, each from -1 to 1, which is how to take a
+`--screenshot` of a surface at full travel. A `--screenshot` renders into a hidden window. The
+wheels, which the game turns by the distance an aircraft rolls on the ground, and the wings and tail
+it breaks into, are drawn at rest.
+
+It runs with quetoo's `src/tools/.venv` (pygame and PyOpenGL), at `viewer/viewer.py`. Its tests need neither: `cd tools/aircraftfu/viewer; python3 -B -m unittest test_viewer`.

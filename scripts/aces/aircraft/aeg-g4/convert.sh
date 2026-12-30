@@ -35,7 +35,7 @@ fi
 "$PYTHON" -I "$HERE/$NAME/night.py"
 # the crosses' white open at their arms' ends, as the survivor's are
 "$PYTHON" -I "$HERE/$NAME/crosses.py"
-"$PYTHON" -I "$Q/scripts/aces/acwheels.py" "$WORK/acwheels" $NAME
+"$PYTHON" -I "$Q/tools/aircraftfu/convert/acwheels.py" "$WORK/acwheels" $NAME
 "$PYTHON" -I "$Q/scripts/aces/acround.py" $NAME
 "$PYTHON" -I "$Q/scripts/aces/acbreak.py" "$WORK/acbreak" $NAME
 # the cockpits' rims take leather of their own
@@ -57,9 +57,9 @@ fi
 # fuselage, and the wires that ended beside it led in
 "$PYTHON" -I "$Q/scripts/aces/acmend.py" $NAME
 # the ambient occlusion of what ships: whatever writes an OBJ again drops it
-"$PYTHON" -I "$Q/scripts/aces/acocclusion.py" $NAME
+"$PYTHON" -I "$Q/tools/aircraftfu/convert/acocclusion.py" $NAME
 # and what nobody can see goes, of every part (NOTES.md): 134,218 triangles to 106,692, about 37 minutes of the GPU
-"$PYTHON" -I "$Q/scripts/aces/acthin.py" $NAME --join
+"$PYTHON" -I "$Q/tools/aircraftfu/convert/acthin.py" $NAME --join
 # the note on the gunners' pillars, which no step above writes, at the listing's end
 DOC="$Q/target/aces/docs/models-$NAME.txt"
 grep -qF "$(head -1 "$HERE/$NAME/notes.txt")" "$DOC" || { echo >> "$DOC"; cat "$HERE/$NAME/notes.txt" >> "$DOC"; }

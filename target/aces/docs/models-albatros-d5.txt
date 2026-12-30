@@ -115,12 +115,12 @@ compass is flagged for both, and is a gauge in the cockpit: it is internal here.
 (32,369 faces in "parts") are drawn from outside as well, since the engine's cylinders and the guns stand
 above the cowl; the .acf has them for both views.
 
-Converted with scripts/aces/xp2obj.py and scripts/aces/wood_prop.py (Python 3.12, with numpy and pillow), run
+Converted with tools/aircraftfu/convert/xp2obj.py and scripts/aces/wood_prop.py (Python 3.12, with numpy and pillow), run
 with Q the aces-data checkout, X the archive extracted (`Albatros_DVa`), U the upscaled textures (below)
 and P a directory for the propeller:
 
     python3 -I $Q/scripts/aces/wood_prop.py $P --hub 0,-0.0137,0.30
-    python3 -I $Q/scripts/aces/xp2obj.py "$X" $Q/target/aces/models/aircraft/albatros-d5 albatros-d5 \
+    python3 -I $Q/tools/aircraftfu/convert/xp2obj.py "$X" $Q/target/aces/models/aircraft/albatros-d5 albatros-d5 \
         --object objects/DVa_fuselage.obj=fuselage \
         --object objects/DVa_fuselage_interior_engine.obj=parts \
         --offset objects/DVa_fuselage_interior_engine.obj=0,-0.006096,0 \
@@ -295,7 +295,7 @@ png, jpg, tga). A normal map is made from the lossless diffuse map the converter
 acmaterials.py makes that a JPEG; run on a directory whose diffuse maps are JPEG already, it keeps
 its normal maps (--regenerate remakes them from the JPEG).
 
-The wheels of albatros-d5 are lifted out of albatros-d5.obj, by scripts/aces/acwheels.py, into OBJs
+The wheels of albatros-d5 are lifted out of albatros-d5.obj, by tools/aircraftfu/convert/acwheels.py, into OBJs
 of their own: wheels (932 triangles, radius 0.39782 m). They are the tyres, which are found as the
 meshes that are flat round discs with their axle along y, down at the airframe's lowest point, and
 what lies within each tyre's own cylinder: the spokes, the covers and the hub. The axle between the
@@ -305,7 +305,7 @@ tyres, which the client game divides the distance that the aircraft rolls by to 
 part's faces are the airframe's own, unchanged, in its coordinates and materials, and the airframe
 is the same less them: the script proves it, face for face, before it writes either. Run in the
 data's checkout, with Q its path, after acparts.py:
-    python3 $Q/scripts/aces/acwheels.py WORK albatros-d5
+    python3 $Q/tools/aircraftfu/convert/acwheels.py WORK albatros-d5
 
 The wheels of albatros-d5 are rounded by scripts/aces/acround.py: wheels, 2 meshes of 20 sides to 40
 (836 triangles to 3344). Each round mesh, a tyre, a cover or a hub, that had fewer than 32 sides,
@@ -353,7 +353,7 @@ plywood fuselage varnished, where the paint leaves the wood. X-Plane's model nam
 recipe's are split by place. The 'parts' and 'wheels' textures' texels are shared by many places, and
 laid in the texture.
 
-The aircraft is thinned (2026-12-30), by scripts/aces/acthin.py, of the triangles that a part hides itself,
+The aircraft is thinned (2026-12-30), by tools/aircraftfu/convert/acthin.py, of the triangles that a part hides itself,
 from every direction outside it, far off and close by, and from the pilot's eye wherever the seat and the
 head put it: it had 107,480 triangles in all its parts and has 91,868. Triangles are only taken out: no
 part is dropped, no corner is moved, and each vertex keeps the occlusion that was baked for it.

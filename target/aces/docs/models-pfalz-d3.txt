@@ -62,10 +62,10 @@ seat, the coaming, the fuselage's inside), so those cannot be told from the airf
 material, and are drawn from outside as well. 740 of the internal faces lie aft of 1 m behind the
 centre, which are control cables and rods, so the cables are not drawn from outside.
 
-Converted with scripts/aces/xp2obj.py (Python 3.12, with numpy and pillow), run with Q the
+Converted with tools/aircraftfu/convert/xp2obj.py (Python 3.12, with numpy and pillow), run with Q the
 aces-data checkout and X the archive extracted, X-Plane's own `Pfalz-DIII` directory:
 
-    python3 -I $Q/scripts/aces/xp2obj.py "$X" $Q/target/aces/models/aircraft/pfalz-d3 pfalz-d3 \
+    python3 -I $Q/tools/aircraftfu/convert/xp2obj.py "$X" $Q/target/aces/models/aircraft/pfalz-d3 pfalz-d3 \
         --object Pfalz_DIII_cockpit.obj=pfalz --lift Pfalz_DIII_cockpit.obj --surface-datarefs \
         --hub-from Pfalz_DIII_cockpit.obj --propeller objects/prop.obj \
         --panel "$X/cockpit/-PANELS-/Panel.png" --glass-object objects/glass_out.obj=screen \
@@ -174,7 +174,7 @@ texture; a material names a texture without its extension, and the engine finds 
 converter wrote, before acmaterials.py makes that a JPEG; run on a directory whose diffuse maps are
 JPEG already, it keeps its normal maps (--regenerate remakes them from the JPEG).
 
-The wheels of pfalz-d3 are lifted out of pfalz-d3.obj, by scripts/aces/acwheels.py, into OBJs of
+The wheels of pfalz-d3 are lifted out of pfalz-d3.obj, by tools/aircraftfu/convert/acwheels.py, into OBJs of
 their own: wheels (2952 triangles, radius 0.38149 m). They are the tyres, which are found as the
 meshes that are flat round discs with their axle along y, down at the airframe's lowest point, and
 what lies within each tyre's own cylinder: the spokes, the covers and the hub. The axle between the
@@ -184,7 +184,7 @@ tyres, which the client game divides the distance that the aircraft rolls by to 
 part's faces are the airframe's own, unchanged, in its coordinates and materials, and the airframe
 is the same less them: the script proves it, face for face, before it writes either. Run in the
 data's checkout, with Q its path, after acparts.py:
-    python3 $Q/scripts/aces/acwheels.py WORK pfalz-d3
+    python3 $Q/tools/aircraftfu/convert/acwheels.py WORK pfalz-d3
 
 The wings and tail of pfalz-d3 are lifted out of pfalz-d3.obj, by scripts/aces/acbreak.py, into OBJs
 of their own: wing-left (9854 triangles); wing-right (11675 triangles); tail (3049 triangles). They
@@ -227,7 +227,7 @@ aileron turned. The walls are out (2 faces each) and a half-round is in about ea
 each), in the skins' own paint; the pivots and axes in aircraft.json are on the lines midway between
 the skins; the occlusion is baked again.
 
-The aircraft is thinned (2026-12-28), by scripts/aces/acthin.py, of the triangles that nobody can see
+The aircraft is thinned (2026-12-28), by tools/aircraftfu/convert/acthin.py, of the triangles that nobody can see
 and of the corners that a flat area does not need: it had 353,265 triangles in all its parts, two thirds
 of them the engine and the guns, and has 219,464. What is in front from no direction about the aircraft,
 nor from the pilot's eye, with the control surfaces at rest or hard over, is out. No part is dropped and

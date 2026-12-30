@@ -14,7 +14,7 @@ for n in "$@"; do
   date "+%H:%M baking $n of $REV"
   [ -e $O/$n ] && { echo "$O/$n is there already: left"; continue; }
   cp -RL $OLD/$REV/target/aces/models/aircraft/$n $O/$n
-  nice -n 10 $PY $W/scripts/aces/acocclusion.py $O/$n > $O/$n.bake.log 2>&1 || { tail -5 $O/$n.bake.log | cut -c1-300; echo "$n: THE BAKE FAILED"; continue; }
+  nice -n 10 $PY $W/tools/aircraftfu/convert/acocclusion.py $O/$n > $O/$n.bake.log 2>&1 || { tail -5 $O/$n.bake.log | cut -c1-300; echo "$n: THE BAKE FAILED"; continue; }
   $PY $HERE/greys.py $OLD/$REV/target/aces/models/aircraft/$n $O/$n > $O/$n.greys.txt 2>&1
   tail -1 $O/$n.greys.txt
 done

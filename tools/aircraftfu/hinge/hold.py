@@ -2,7 +2,7 @@
 TO is made as .../models/aircraft/NAME, with the materials of FROM's tree beside it, so that persp.py paints it."""
 import os, shutil, sys
 import numpy as np
-sys.path.insert(0, os.path.join(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..'), 'scripts', 'aces'))
+sys.path.insert(0, os.path.join(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..'), 'tools', 'aircraftfu', 'convert'))
 import acthin
 src, dst, driver, degrees = sys.argv[1], sys.argv[2], sys.argv[3], float(sys.argv[4])
 assert '/models/aircraft/' in dst

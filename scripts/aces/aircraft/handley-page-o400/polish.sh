@@ -8,6 +8,6 @@ PYTHON=${ACES_PYTHON:-python3}
 "$PYTHON" -I -B "$HERE/finishes.py"
 "$PYTHON" -I -B "$HERE/wings.py"
 "$PYTHON" -I -B "$HERE/fittings.py"
-"$PYTHON" -I -B "$HERE/../../acocclusion.py" handley-page-o400 > /dev/null
+"$PYTHON" -I -B "$HERE/../../../../tools/aircraftfu/convert/acocclusion.py" handley-page-o400 > /dev/null
 # last, what each part hides of itself goes (NOTES.md): 48,065 triangles to 46,081
-"$PYTHON" -I -B "$HERE/../../acthin.py" handley-page-o400
+"$PYTHON" -I -B "$HERE/../../../../tools/aircraftfu/convert/acthin.py" handley-page-o400

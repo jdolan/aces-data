@@ -27,7 +27,7 @@ if [ "$OUT" != "$Q/target/aces/models/aircraft/$NAME" ]; then
     echo "converted into $OUT; the steps after it work on the data's own directory, so they are not run"
     exit 0
 fi
-"$PYTHON" -I "$Q/scripts/aces/acwheels.py" "$WORK/acwheels" $NAME
+"$PYTHON" -I "$Q/tools/aircraftfu/convert/acwheels.py" "$WORK/acwheels" $NAME
 "$PYTHON" -I "$Q/scripts/aces/acround.py" $NAME
 "$PYTHON" -I "$Q/scripts/aces/acbreak.py" "$WORK/acbreak" $NAME
 "$PYTHON" -I "$Q/scripts/aces/acleather.py" "$SURFACES"
@@ -41,6 +41,6 @@ fi
 # the seams along the top corners of the fuselage closed
 "$PYTHON" -I "$HERE/$NAME/seam.py"
 # the ambient occlusion of what ships, last: whatever writes an OBJ again drops it
-"$PYTHON" -I "$Q/scripts/aces/acocclusion.py" halberstadt-d3
+"$PYTHON" -I "$Q/tools/aircraftfu/convert/acocclusion.py" halberstadt-d3
 # last, what each part hides of itself goes (NOTES.md): 94,856 triangles to 82,560
-"$PYTHON" -I "$Q/scripts/aces/acthin.py" halberstadt-d3
+"$PYTHON" -I "$Q/tools/aircraftfu/convert/acthin.py" halberstadt-d3

@@ -65,7 +65,7 @@ OUT = os.path.join(DATA, 'target', 'aces', 'models', 'mapobjects', 'windsock')
 SOURCE = os.path.expanduser('~/Coding/aces-sources/windsock')
 MATERIAL = 'mapobjects/windsock'
 
-spec = importlib.util.spec_from_file_location('ac2obj', os.path.join(HERE, 'ac2obj.py'))
+spec = importlib.util.spec_from_file_location('ac2obj', os.path.join(HERE, '..', '..', 'tools', 'aircraftfu', 'convert', 'ac2obj.py'))
 ac2obj = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(ac2obj)
 
@@ -820,6 +820,7 @@ def main():
         print('%s: %d' % (k, n))
 
     sys.path.insert(0, HERE)
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'tools', 'aircraftfu', 'convert'))
     import acocclusion  # the ambient occlusion of what was written, which writing it dropped
     for name in ['pole', 'frame'] + ['sock%d' % k for k in range(len(SEGMENTS))]:
         acocclusion.one(os.path.join(args.out, name + '.obj'))

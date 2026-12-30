@@ -16,13 +16,13 @@ for n in "$@"; do
   B=$OLD/$REV/target/aces/models
   t0=$(date +%s)
   case " $STEPS " in *" thin "*)
-    ( cd $W/scripts/aces && $PY acthin.py $n ) > $O/$n.thin.log 2>&1; echo "exit $?" >> $O/$n.thin.log;; esac
+    ( cd $W && $PY tools/aircraftfu/convert/acthin.py $n ) > $O/$n.thin.log 2>&1; echo "exit $?" >> $O/$n.thin.log;; esac
   t1=$(date +%s)
   case " $STEPS " in *" check "*)
-    ACES_SCRIPTS=$W/scripts/aces $PY $T/check.py $n $B $W/target/aces/models $O/check > $O/$n.check.log 2>&1;; esac
+    ACES_SCRIPTS=$W/tools/aircraftfu/convert $PY $T/check.py $n $B $W/target/aces/models $O/check > $O/$n.check.log 2>&1;; esac
   t2=$(date +%s)
   case " $STEPS " in *" seat "*)
-    ACES_SCRIPTS=$W/scripts/aces $PY $T/seat.py $n $B $W/target/aces/models $O/seat > $O/$n.seat.log 2>&1;; esac
+    ACES_SCRIPTS=$W/tools/aircraftfu/convert $PY $T/seat.py $n $B $W/target/aces/models $O/seat > $O/$n.seat.log 2>&1;; esac
   t3=$(date +%s)
   echo "$(date +%H:%M) $n: thinned in $((t1 - t0)) s, checked in $((t2 - t1)) s, from the seat in $((t3 - t2)) s"
   tail -2 $O/$n.thin.log | cut -c1-120

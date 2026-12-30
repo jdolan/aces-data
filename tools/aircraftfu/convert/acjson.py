@@ -39,7 +39,7 @@ airframe's coordinates, the pilot's first, with a comment before each of a multi
 who sits in it. They are written by hand, and set_seats() replaces only the numbers of each seat's
 "origin", in order, so that the comments, and every other byte, stay.
 
-Usage: python3 scripts/aces/acjson.py [aircraft.json ...]
+Usage: python3 tools/aircraftfu/convert/acjson.py [aircraft.json ...]
   Checks that each file (with none, every aircraft.json of the data) reads, and that its parts and
   its seats, written back as they were read, leave it byte for byte as it was. Writes nothing.
 """
@@ -47,7 +47,7 @@ import glob, json, os, re, sys
 from decimal import Decimal
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-DATA = os.path.dirname(os.path.dirname(HERE))
+DATA = os.path.dirname(os.path.dirname(os.path.dirname(HERE)))
 AIRCRAFT = DATA + '/target/aces/models/aircraft'
 
 # The widest line, and a part's keys in the order they are written; "parts" goes last.

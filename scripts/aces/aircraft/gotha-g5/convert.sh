@@ -22,9 +22,9 @@ PY="$PYTHON -I"
 # the magneto switch's no longer collides with the selectors' selector.png.
 rm -rf "$P"
 mkdir -p "$P/asi" "$P/fuel-pump" "$P/magnetos"
-$PY "$HERE/acturn.py" "$I/asi/asi.ac" "$P/asi/asi.ac" --heading 90 > /dev/null
-$PY "$HERE/acturn.py" "$I/fuel-pump/fuel-pump.ac" "$P/fuel-pump/fuel-pump.ac" --pitch 70 > /dev/null
-$PY "$HERE/acturn.py" "$I/magnetos/magnetos.ac" "$P/magnetos/magnetos.ac" > /dev/null
+$PY "$HERE/../../../tools/aircraftfu/convert/acturn.py" "$I/asi/asi.ac" "$P/asi/asi.ac" --heading 90 > /dev/null
+$PY "$HERE/../../../tools/aircraftfu/convert/acturn.py" "$I/fuel-pump/fuel-pump.ac" "$P/fuel-pump/fuel-pump.ac" --pitch 70 > /dev/null
+$PY "$HERE/../../../tools/aircraftfu/convert/acturn.py" "$I/magnetos/magnetos.ac" "$P/magnetos/magnetos.ac" > /dev/null
 sed -i '' "s|^texture \".*/fuel-pump/fuel-pump.png\"|texture \"$I/mag-switch/mag-switch.png\"|" "$P/fuel-pump/fuel-pump.ac"
 sed -i '' "s|^texture \".*/magnetos/selector.png\"|texture \"$I/mag-switch/mag-switch.png\"|" "$P/magnetos/magnetos.ac"
 if grep -q "fuel-pump.png\|selector.png" "$P/fuel-pump/fuel-pump.ac" "$P/magnetos/magnetos.ac"; then
@@ -34,7 +34,7 @@ fi
 run() {
     local out=$1 prop=$2 hub=$3
     rm -rf "$out"
-    $PY "$Q/scripts/aces/ac2obj.py" "$M/GV.ac" "$out" gotha-g5 \
+    $PY "$Q/tools/aircraftfu/convert/ac2obj.py" "$M/GV.ac" "$out" gotha-g5 \
         --add "$M/Engine/mercedes.ac@-2.90,-2.16,0.31978" --add "$M/Engine/mercedes.ac@-2.90,2.16,0.31978" \
         --add "$M/Interior/interior.ac@0,0,0" \
         --add "$M/Interior/Panel/panel.ac@-4.45341,-0.28450,0.38773" \
