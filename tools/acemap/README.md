@@ -35,3 +35,11 @@ the checksum of the contents of its .xcf, its .json, what the .json names beside
 ground's material. Dates play no part, so a fresh clone and a `touch` build nothing, and a changed painting or setting builds that map alone. A tool's
 change builds nothing: `make rebuild-<map>` does. `make -f Makefile.authoring <target>` is what was left of the old Makefile: roads, railways,
 aerodromes, bridges and their checks.
+
+## Layers
+
+With `"layers": true` in a map's settings the `.map` is written in TrenchBroom's layers, so that one can be hidden or selected when the map is opened: `terrain`,
+`ring`, `buildings`, `bridges` and `track`. A layer is a `func_group` with `_tb_type` `_tb_layer`, a `_tb_name`, a `_tb_id` and a `_tb_layer_sort_index`; its brushes
+are its own, and every other entity in it carries `_tb_layer` with the id. quemap reads them and merges a `func_group`'s brushes into the world, after worldspawn's own, in
+the order of the file: worldspawn is left with none, and the layers that hold brushes come in the order that they were in. `layers.py` has the rule for what is in which
+layer (worldspawn's brushes by the order the stages laid them, an entity by its model or its textures). The step is the last of the `.map`'s, after `map`.
