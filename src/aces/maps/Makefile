@@ -230,9 +230,10 @@ cappy_ROADS = --road-width 6 8 --road-main-over 0
 cappy_BRIDGES = 1
 cappy_RAILS = 1
 cappy_RAILS_ARGS = --village-spur 300
+cappy_SKIN = 1
 cappy_TERRAIN = --cell 184 --tolerance 4 --finest 23 --shore 6 --shore-width 6 --base -64 --sky-box 6000
 cappy_BUILDINGS = --village-spur 300
-cappy_RING = --cell 184 --finest 92 --growth 2 --cap 4096 --tolerance 10 80 --sky-box 6000
+cappy_RING = --cell 184 --finest 92 --growth 2 --cap 4096 --tolerance 10 80 --grade 0.5 --sky-box 6000
 # the ring's land is the map's edge heights carried on, their deviation from the edge's smooth line carried straight out for --edge-carry units and
 # then dying away over --edge-reach: a valley that the edge cuts runs on, as Cappy's two do at the west edge, where a short reach (120 units) made a
 # cliff of 50 degrees at a river's mouth, and an exponential from the edge (600) still closed the valley's floor by 85 m in 300 units
