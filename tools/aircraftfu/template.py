@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Livery templates: the UV unwrap of each sheet a livery may paint, with each part in a colour of its own.
 
-    template.py NAME [--out FOLDER] [--models FOLDER] [--sheet MATERIAL ...] [--shipped]
+    template.py NAME [--aircraft FOLDER] [--out FOLDER] [--models FOLDER] [--sheet MATERIAL ...] [--shipped]
 
 Per sheet, in FOLDER (default build/templates/NAME of this checkout), at the sheet's own size:
   NAME-SHEET-template.png  each part's islands filled in a flat colour, the triangles' edges thin over them, the islands'
@@ -600,6 +600,7 @@ def main():
     args = sys.argv[1:]
     out = None
     models = None
+    folder = None
     sheets = []
     shipped = '--shipped' in args
     it = iter([a for a in args if a != '--shipped'])
@@ -609,6 +610,8 @@ def main():
             out = next(it)
         elif a == '--models':
             models = next(it)
+        elif a == '--aircraft':
+            folder = next(it)                       # an aircraft folder of its own (the importer's), not this checkout's
         elif a == '--sheet':
             sheets.append(next(it))
         else:
@@ -617,7 +620,7 @@ def main():
         print(__doc__)
         return 2
     name = rest[0]
-    aircraft = os.path.join(ROOT, 'target', 'aces', 'models', 'aircraft', name)
+    aircraft = folder or os.path.join(ROOT, 'target', 'aces', 'models', 'aircraft', name)
     if not os.path.isdir(aircraft):
         print('template: no aircraft %s in %s' % (name, aircraft), file=sys.stderr)
         return 1

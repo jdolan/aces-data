@@ -46,9 +46,10 @@ def main(argv):
         print(__doc__); return 2
     set_path = os.path.abspath(args[0])
     cfg = S.load(set_path)
-    name = os.path.splitext(os.path.basename(set_path))[0]
+    name = os.path.splitext(os.path.basename(set_path))[0]            # the aircraft's name is its folder's: the game finds the OBJ and the materials by it
     original = cfg['original'] if os.path.isabs(cfg['original']) else os.path.join(ROOT, cfg['original'])
     out = os.path.abspath(out or os.path.join(ROOT, 'build', 'general', name))
+    name = os.path.basename(out)
     os.makedirs(out, exist_ok=True)
     told, guessed, defaulted, failed, missing = [], [], [], [], []
     for k in ('title', 'nations', 'like', 'span', 'mass', 'emptyMass', 'guns', 'drop', 'engine', 'seat'):
@@ -141,6 +142,14 @@ def main(argv):
     from importer import picture
     png, drawn = picture.make(out)
     guessed.append('assembled picture %s: %s' % (os.path.basename(png), ', '.join(drawn)))
+    if "--no-finish" not in argv:
+        from importer import finish
+        fn, ff = finish.run(out, name, sys.executable)
+        guessed.extend(fn)
+        failed.extend(ff)
+        after = sum(sum(checks.loose_parts(os.path.join(out, f))) for f in sorted(os.listdir(out)) if f.endswith('.obj'))
+        guessed.append('triangles %d before thinning, %d after' % (tris, after))
+        tris = after
     print('\naircraftfu report: %s' % name)
     for label, lines in (('told', told), ('guessed', guessed), ('defaulted', defaulted), ('FAILED a check', failed), ('missing', missing)):
         print('  %s:' % label)
