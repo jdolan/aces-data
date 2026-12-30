@@ -1,4 +1,5 @@
 """acemap's runner: stages of a step are a pipeline of in-process mains, and a stage that fails stops the build."""
+import io
 import os
 import sys
 import types
@@ -133,3 +134,48 @@ class LayersTest(unittest.TestCase):
     def test_it_is_done_once(self):
         once = layers.apply(self.MAP, "m", self.marks())
         self.assertEqual(layers.apply(once, "m", self.marks()), once)
+
+
+class BspTest(unittest.TestCase):
+    """quemap's BSP, beside the pictures: when it may start, and what it refuses."""
+
+    def make(self, pixels=8, ring=8, sizes=None):
+        import bsp
+        import tempfile
+        from PIL import Image
+        base = tempfile.mkdtemp()
+        os.makedirs(os.path.join(base, "textures", "m"))
+        os.makedirs(os.path.join(base, "build", "aces", "maps"))
+        for picture, size in (sizes or {}).items():
+            Image.new("RGB", (size, size)).save(os.path.join(base, "textures", "m", picture))
+        return bsp.Bsp("m", os.path.join(base, "target", "aces"), os.path.join(base, "build", "aces", "maps"), pixels, ring, os.path.join(base, "textures"))
+
+    def test_it_starts_when_the_pictures_of_summer_are_there_at_the_size_that_will_be_painted(self):
+        self.assertTrue(self.make(sizes={"ground-summer.jpg": 8, "ring-summer.jpg": 8}).ready())
+        self.assertFalse(self.make(sizes={"ground-summer.jpg": 8}).ready())
+        self.assertFalse(self.make(sizes={"ground-summer.jpg": 8, "ring-summer.jpg": 4}).ready())
+
+    def test_otherwise_it_starts_when_both_are_painted(self):
+        b = self.make()
+        self.assertFalse(b.painted_now("ground-summer.jpg"))
+        self.assertTrue(b.painted_now("ring-summer.jpg"))
+
+    def test_an_empty_map_or_an_error_in_its_log_is_refused(self):
+        import bsp
+        import subprocess
+        b = self.make()
+        for line in ("Empty map: no point entity in the air", "ERROR: broke"):
+            with open(b.log, "w") as f:
+                f.write("fine\n" + line + "\n")
+            b.process = subprocess.Popen(["/usr/bin/true"])
+            with self.assertRaises(bsp.BspError):
+                b.finish(io.StringIO())
+
+    def test_a_failed_quemap_is_reported(self):
+        import bsp
+        import subprocess
+        b = self.make()
+        b.process = subprocess.Popen(["/usr/bin/false"])
+        b.process.wait()
+        with self.assertRaises(bsp.BspError):
+            b.failed()
