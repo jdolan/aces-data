@@ -1,6 +1,6 @@
 # aircraftfu: from an original model to a finished aircraft
 
-The committed files in `target/aces/models/aircraft/` are the masters: `aircraftfu` refuses an aircraft already committed there, unless `--out FOLDER` or `--force` is given.
+The committed files in `target/aces/models/aircraft/` are the masters: `aircraftfu` refuses an aircraft already committed there, unless `--force` is given, and then only in a worktree of your own.
 
 The tools that build and check an aircraft. The conversion scripts themselves are `scripts/aces/ac*.py`, which each
 aircraft's recipe (`scripts/aces/aircraft/<name>/convert.sh` or `rebuild.sh`, with its `NOTES.md`) calls in order.

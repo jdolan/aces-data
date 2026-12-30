@@ -1,8 +1,8 @@
 #!/bin/sh
-# aircraftfu NAME [--until STEP] [--out DIR] [--force]   runs the aircraft's recipe from its original to its thinned model, through original.sh,
+# aircraftfu NAME [--until STEP] [--force]   runs the aircraft's recipe from its original to its thinned model, through original.sh,
 #                                  with a check and a time after each step (checks.py); it stops at the first check that fails.
 # aircraftfu --view NAME           the viewer (src/tools/aircraftfu.py in quetoo), for the aircraft as it stands.
-# It refuses an aircraft already committed in target/ (the committed files are the masters) unless --out or --force is given.
+# It refuses an aircraft already committed in target/ (the committed files are the masters) unless --force is given (only in a worktree of your own).
 # --until STEP stops after a step, for tests: the recipe marks its steps, the D.III's are import, split, leather, conversion, paint,
 # finishes, shape, surfaces, classes, detail, mats, materials, occlusion, thin. Only a recipe with step marks (the Albatros D.III's)
 # runs. The whole flow takes the D.III about 5.5 minutes: the bake (aofu, on the CPU) is 32 s of it and is minutes for any aircraft,
@@ -18,22 +18,20 @@ if [ "${1:-}" = "--view" ]; then
 fi
 NAME=${1:?usage: aircraftfu NAME [--until STEP] | aircraftfu --view NAME}
 shift
-UNTIL=thin; OUT=; FORCE=
+UNTIL=thin; FORCE=
 while [ $# -gt 0 ]; do
     case "$1" in
         --until) UNTIL=${2:?--until needs a step}; shift 2 ;;
-        --out) OUT=${2:?--out needs a folder}; shift 2 ;;
         --force) FORCE=1; shift ;;
         *) echo "aircraftfu: unknown argument $1" >&2; exit 1 ;;
     esac
 done
 DEST=$Q/target/aces/models/aircraft/$NAME
 # what is committed there is the master: a remake would replace its textures with the recipe's
-if [ -z "$OUT" ] && [ -z "$FORCE" ] && [ -n "$(git -C "$Q" ls-files -- "target/aces/models/aircraft/$NAME" | head -1)" ]; then
-    echo "aircraftfu: $NAME is committed in target/aces/models/aircraft/: the committed files are the masters, and a run would replace their textures with a remake's. Give --out FOLDER to write elsewhere, or --force to overwrite them." >&2
+if [ -z "$FORCE" ] && [ -n "$(git -C "$Q" ls-files -- "target/aces/models/aircraft/$NAME" | head -1)" ]; then
+    echo "aircraftfu: $NAME is committed in target/aces/models/aircraft/: the committed files are the masters, and a run would replace their textures with a remake's. Give --force to overwrite them, and only in a worktree of your own." >&2
     exit 1
 fi
-[ -n "$OUT" ] && { DEST=$OUT; export ACES_OUT=$OUT; }
 RECIPE=$Q/scripts/aces/aircraft/$NAME/convert.sh
 [ -f "$RECIPE" ] || { echo "aircraftfu: no recipe for $NAME" >&2; exit 1; }
 grep -q '^step ' "$RECIPE" || { echo "aircraftfu: $NAME's recipe has no step marks yet" >&2; exit 1; }
