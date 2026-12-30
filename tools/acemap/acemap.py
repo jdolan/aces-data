@@ -51,9 +51,6 @@ def own(args):
         manifest["buildings"] = [b for b in manifest["buildings"] if b["category"] == "ruin"]
         json.dump(manifest, open(args[2], "w"))
         return
-    if args[0] == "layers":
-        layers.apply_file(args[1], args[2])
-        return
     raise BuildError("acemap has no %r" % args[0])
 
 
@@ -70,9 +67,11 @@ def call(program, args):
         raise BuildError("%s %s ended with %r" % (program, " ".join(args[:1]) if program == "terrainfu" else "", rc))
 
 
-def run_step(step, log):
-    """A step's stages as a pipeline: each stage but the last writes the map text that the next reads."""
+def run_step(step, log, name=None):
+    """A step's stages as a pipeline: each stage but the last writes the map text that the next reads. Where the step's map is to be in layers, the
+    map that each stage left is shown to `layers.Marks` as it goes, and the layers are made of what it saw."""
     text = None
+    marks = layers.Marks()
     stdin, stdout = sys.stdin, sys.stdout
     try:
         for i, stage in enumerate(step.stages):
@@ -92,8 +91,15 @@ def run_step(step, log):
                     text = sys.stdout.getvalue()
                     sys.stdout = stdout
                 sys.stdin = stdin
+            if step.layers:
+                if last:
+                    with open(step.output) as f:
+                        text = f.read()
+                marks.stage(stage.layer, text)
     finally:
         sys.stdin, sys.stdout = stdin, stdout
+    if step.layers:
+        layers.apply_file(step.output, name, marks)
 
 
 def main(argv=None):
@@ -139,7 +145,7 @@ def main(argv=None):
             p.error("no such step: %s (the steps are %s)" % (", ".join(sorted(unknown)), ", ".join(s.name for s in steps)))
         # the map's pipeline reads the town image and the ruins' manifest, which are steps of their own
         if "map" in wanted:
-            wanted += [n for n in ("town", "ruins", "layers") if n not in wanted]
+            wanted += [n for n in ("town", "ruins") if n not in wanted]
         steps = [s for s in steps if s.name in wanted]
     if a.dry_run:
         for s in steps:
@@ -154,7 +160,7 @@ def main(argv=None):
         for step in steps:
             t, cpu = time.time(), sum(os.times()[:2])
             print("acemap %s: %s" % (name, step.name), file=sys.stderr)
-            run_step(step, sys.stderr)
+            run_step(step, sys.stderr, name)
             wall = time.time() - t
             # the cores a step kept busy, on average: its processor seconds (this process's threads) over its wall seconds
             print("acemap %s: %s took %.0f s, %.1f cores" % (name, step.name, wall, (sum(os.times()[:2]) - cpu) / wall if wall > 0 else 0), file=sys.stderr)

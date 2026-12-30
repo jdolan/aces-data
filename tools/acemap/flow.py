@@ -26,8 +26,11 @@ RING_EASE = 350
 RING_SOFTEN = 0.8
 TREELINE_MARGIN = 800
 
-Stage = namedtuple("Stage", "program args")
-Step = namedtuple("Step", "name stages")
+Stage = namedtuple("Stage", "program args layer", defaults=(None,))  # layer: what the stage adds to the map, for the layers of its .map
+Step = namedtuple("Step", "name stages output layers", defaults=(None, False))  # output: the file that the last stage writes; layers: put it in layers there
+# the layer of what each stage of the map's pipeline adds: its brushes to worldspawn, and its entities
+LAYER_OF = {("terrainfu", "brushes"): "terrain", ("terrainfu", "ring"): "ring", ("bridgefu", None): "bridges", ("skinfu", None): "track"}
+BUILDERS = ("sceneryfu", "blockfu", "londonfu", "terracefu", "standinfu")
 
 # what a map's settings may say: any other is refused, not built differently
 KNOWN = set("name size half z xcf front ground band detail settled aerodromes roads bridges rails rails_grade rail_brushes skin terrain water "
@@ -179,9 +182,8 @@ def build(name, s, dirs, exists=os.path.exists, roughness=None, pixels=GROUND_PI
             "--key", "fog_horizon", "8192 30000", "--key", "shadow_bounds", "-%d -%d %d %d" % (half, half, half, half), "-o", mapfile]))
     else:
         pipe.append(Stage("standinfu", stand + ["-o", mapfile]))
-    steps.append(Step("map", pipe))
-    if s.get("layers"):
-        steps.append(Step("layers", [Stage("acemap", ["layers", mapfile, name])]))
+    pipe = [st._replace(layer="buildings" if st.program in BUILDERS else LAYER_OF[(st.program, st.args[0] if st.program == "terrainfu" else None)]) for st in pipe]
+    steps.append(Step("map", pipe, mapfile, bool(s.get("layers"))))
 
     # the charts
     steps.append(Step("terrain-chart", [Stage("terrainfu", [

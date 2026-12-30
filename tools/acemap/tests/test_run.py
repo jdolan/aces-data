@@ -96,13 +96,27 @@ class LayersTest(unittest.TestCase):
            '// brush 0\n{\n( 0 0 0 ) ( 1 0 0 ) ( 0 1 0 ) m/ground [ 1 0 0 0 ] [ 0 -1 0 0 ] 0 1 1\n}\n'
            '// brush 1\n{\n( 0 0 0 ) ( 1 0 0 ) ( 0 1 0 ) aces/buildings-standin [ 1 0 0 0 ] [ 0 -1 0 0 ] 0 1 1\n}\n'
            '// brush 2\n{\n( 0 0 0 ) ( 1 0 0 ) ( 0 1 0 ) common/caulk [ 1 0 0 0 ] [ 0 -1 0 0 ] 0 1 1\n( 0 0 0 ) ( 1 0 0 ) ( 0 1 0 ) m/ring [ 1 0 0 0 ] [ 0 -1 0 0 ] 0 1 1\n}\n}\n'
-           '// entity 1\n{\n"classname" "misc_model"\n"model" "models/mapobjects/buildings/shed/shed.obj"\n}\n'
-           '// entity 2\n{\n"classname" "misc_model"\n"model" "models/mapobjects/rails/m/a.obj"\n}\n'
+           '// entity 1\n{\n"classname" "info_null"\n}\n'
+           '// entity 2\n{\n"classname" "misc_model"\n"model" "models/mapobjects/buildings/shed/shed.obj"\n}\n'
            '// entity 3\n{\n"classname" "func_wall"\n// brush 0\n{\n( 0 0 0 ) ( 1 0 0 ) ( 0 1 0 ) aces/bridge-road [ 1 0 0 0 ] [ 0 -1 0 0 ] 0 1 1\n}\n}\n'
-           '// entity 4\n{\n"classname" "info_null"\n}\n')
+           '// entity 4\n{\n"classname" "misc_model"\n"model" "models/mapobjects/rails/m/a.obj"\n}\n')
+
+    def marks(self):
+        """What the stages of the pipeline would have left: each made the map as far as its own, so the text is cut short."""
+        marks = layers.Marks()
+        brush = lambda n: self.MAP.split("// brush %d\n" % n)[1].split("\n}\n")[0] + "\n}\n"
+        head = self.MAP[:self.MAP.index("// brush 0")]
+
+        def upto(brushes, entities):
+            text = head + "".join("// brush %d\n%s" % (n, brush(n)) for n in range(brushes)) + "}\n"
+            chunks = self.MAP.split("// entity ")
+            return text + "".join("// entity " + chunks[1 + n] for n in range(1, entities))
+        for layer, brushes, entities in [("terrain", 1, 2), ("buildings", 2, 3), ("bridges", 2, 4), ("track", 2, 5), ("ring", 3, 5)]:
+            marks.stage(layer, upto(brushes, entities))
+        return marks
 
     def test_brushes_go_to_their_layers_in_the_order_they_were_in_and_entities_say_theirs(self):
-        text = layers.apply(self.MAP, "m")
+        text = layers.apply(self.MAP, "m", self.marks())
         entities, _ = layers.split(text.splitlines(keepends=True))
         names = [(layers.value(k, "classname"), layers.value(k, "_tb_name"), len(b)) for _, k, b in entities]
         self.assertEqual(names[:4], [("worldspawn", None, 0), ("func_group", "terrain", 1), ("func_group", "buildings", 1), ("func_group", "ring", 1)])
@@ -114,8 +128,8 @@ class LayersTest(unittest.TestCase):
         self.assertEqual(by["info_null"], layers.ID["terrain"])
 
     def test_the_files_own_comments_are_kept(self):
-        self.assertTrue(layers.apply(self.MAP, "m").startswith("// Game: Quetoo\n// Format: Quake3 (Valve)\n// entity 0\n"))
+        self.assertTrue(layers.apply(self.MAP, "m", self.marks()).startswith("// Game: Quetoo\n// Format: Quake3 (Valve)\n// entity 0\n"))
 
     def test_it_is_done_once(self):
-        once = layers.apply(self.MAP, "m")
-        self.assertEqual(layers.apply(once, "m"), once)
+        once = layers.apply(self.MAP, "m", self.marks())
+        self.assertEqual(layers.apply(once, "m", self.marks()), once)

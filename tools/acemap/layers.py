@@ -5,13 +5,9 @@ carries `_tb_layer` with that id. quemap reads them (`ParseLayers` and `LayerFor
 world, after worldspawn's own, in the order of the file. So worldspawn is left with none, the layers that hold brushes come in the order that the brushes were
 in, and the compiled world is made of the same brushes in the same order: what differs in the BSP is its entity text.
 
-Which layer a thing is in is its kind, for now (4.3 gives each stage its own layer, when the stages work on the map in memory):
-  worldspawn's brushes lie in this order, the terrain's, then the buildings' stand-ins (`aces/buildings-standin`, and the hulls among them), then the ring's, which
-  are the rest from the last of the buildings' on (or from the first brush of the ring's texture, when there are no buildings');
-  a `misc_model` of mapobjects/rails is track, any other `misc_model` is a building, a `func_wall` of the `aces/bridge-` textures is a bridge,
-  and the rest (an `info_null`) is the terrain's.
+Which layer a thing is in is the stage that made it. The runner shows each stage's map to a `Marks` (below); a brush of worldspawn's is in the layer of the first
+stage whose map held it, and an entity in that of the stage after which it was first there.
 """
-import re
 
 LAYERS = (("terrain", 0), ("ring", 1), ("buildings", 2), ("bridges", 3), ("track", 4))  # name, sort index: the order TrenchBroom lists them in
 ID = {name: str(i + 1) for i, (name, _) in enumerate(LAYERS)}
@@ -64,37 +60,62 @@ def value(keys, name):
     return None
 
 
-def textures(brush):
-    return {line.rsplit(")", 1)[1].split()[0] for line in brush if line.startswith("(")}
+def is_sky(brush):
+    """Whether every face of the brush (its lines, or its text) is sky: the map's own sky box, which the ring takes out and replaces."""
+    text = brush if isinstance(brush, str) else "".join(brush)
+    faces = text.count("\n(") + (1 if text.startswith("(") else 0)
+    return "common/sky" in text and text.count(" common/sky ") == faces
 
 
-def brush_layers(brushes, name):
-    """The layer of each of worldspawn's brushes, by the order in which the stages laid them."""
-    kinds = [textures(b) for b in brushes]
-    stand = [i for i, t in enumerate(kinds) if t & set(BUILDINGS) and "aces/buildings-standin" in t]
-    ring = [i for i, t in enumerate(kinds) if any(x.endswith("/ring") for x in t)]
-    first_building = stand[0] if stand else None
-    last_building = stand[-1] if stand else None
-    first_ring = (last_building + 1) if stand else (ring[0] if ring else len(brushes))
-    out = []
-    for i in range(len(brushes)):
-        if first_building is not None and first_building <= i <= last_building:
-            out.append("buildings")
-        elif i >= first_ring:
-            out.append("ring")
-        else:
-            out.append("terrain")
-    return out
+class Marks:
+    """What the stages of the map's pipeline made, kept as they go: the runner hands each stage's map text to `stage`, with the layer of the stage.
+    worldspawn's brushes lie in the order that the stages laid them, so each layer's are those up to the count after its last stage. The map's own sky
+    box is not counted: the ring takes it out (and the stand-ins replace the hulls, and the ring's first brushes are the terrain's, made again, in place,
+    so only what a stage leaves in the list tells). An entity is in the layer of the stage after which it was first there, an entity being only added."""
 
+    def __init__(self):
+        self.stages = []  # (layer, worldspawn's brushes that are not sky, the entities), after each stage
 
-def entity_layer(keys, brushes):
-    classname = value(keys, "classname")
-    model = value(keys, "model") or ""
-    if classname == "misc_model":
-        return "track" if "/rails/" in model else "buildings"
-    if classname == "func_wall" and any(x.startswith("aces/bridge-") for b in brushes for x in textures(b)):
-        return "bridges"
-    return "terrain"
+    def stage(self, layer, text):
+        second = text.find("\n// entity 1\n")
+        world = text if second < 0 else text[:second + 1]
+        brushes = 0
+        for part in world.split("// brush ")[1:]:
+            brushes += 0 if is_sky(part.split("\n", 1)[1]) else 1
+        self.stages.append((layer, brushes, text.count("\n// entity ")))
+
+    def brushes(self, brushes):
+        """The layer of each of worldspawn's `brushes`, as lists of lines: by their place among those that are not sky, a sky brush with the one before."""
+        ends = {}
+        for layer, count, _ in self.stages:
+            ends[layer] = count
+        bounds = []
+        start = 0
+        for layer in FILE_ORDER:
+            if layer in ends:
+                start = max(start, ends[layer])
+                bounds.append((start, layer))
+        out = []
+        place = 0
+        for brush in brushes:
+            if not is_sky(brush):
+                place += 1
+            for end, layer in bounds:
+                if max(place, 1) <= end:
+                    out.append(layer)
+                    break
+            else:
+                raise ValueError("brush %d of worldspawn's is in no layer" % len(out))
+        return out
+
+    def entity_layers(self, total):
+        """The layer of each of the `total` entities, worldspawn first."""
+        out = []
+        for layer, _, entities in self.stages:
+            out += [layer] * max(0, min(entities, total) - len(out))
+        if len(out) < total:
+            raise ValueError("%d entities are in no layer" % (total - len(out)))
+        return out
 
 
 def put(text_lines, entities, out):
@@ -109,8 +130,8 @@ def put(text_lines, entities, out):
         n += 1
 
 
-def apply(text, name):
-    """The map `text` of `name`, in layers. A map that holds layers already is left as it is."""
+def apply(text, name, marks):
+    """The map `text` of `name`, in layers, by the `marks` of the stages that made it. A map that holds layers already is left as it is."""
     lines = text.splitlines(keepends=True)
     entities, preamble = split(lines)
     if not entities or value(entities[0][1], "classname") != "worldspawn":
@@ -118,14 +139,14 @@ def apply(text, name):
     if any(value(k, "_tb_type") for _, k, _ in entities):
         return text
     world = entities[0]
-    which = brush_layers(world[2], name)
+    which = marks.brushes(world[2])
+    kinds = marks.entity_layers(len(entities))
     held = {layer: [] for layer in FILE_ORDER}
     for brush, layer in zip(world[2], which):
         held[layer].append(brush)
     rest = []
     used = set(layer for layer in FILE_ORDER if held[layer])
-    for header, keys, brushes in entities[1:]:
-        layer = entity_layer(keys, brushes)
+    for (header, keys, brushes), layer in zip(entities[1:], kinds[1:]):
         used.add(layer)
         keys = keys[:1] + ['"_tb_layer" "%s"\n' % ID[layer]] + keys[1:] if keys and keys[0].startswith('"classname"') else ['"_tb_layer" "%s"\n' % ID[layer]] + keys
         rest.append([header, keys, brushes])
@@ -149,10 +170,10 @@ def group(layer):
             '"_tb_layer_sort_index" "%d"\n' % sort]
 
 
-def apply_file(path, name):
+def apply_file(path, name, marks):
     with open(path) as f:
         text = f.read()
-    result = apply(text, name)
+    result = apply(text, name, marks)
     if result != text:
         with open(path, "w") as f:
             f.write(result)
