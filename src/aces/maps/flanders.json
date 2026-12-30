@@ -1,0 +1,18 @@
+{
+  "name": "Flanders",
+  "size": 16224,
+  "half": 8112,
+  "z": "0 100",
+  "ground": "--cell 184 --preset flanders --front-relief 3.55",
+  "settled": true,
+  "aerodromes": "--preset flanders",
+  "roads": "--road-width 6 8 --road-main-over 0",
+  "bridges": true,
+  "rails": true,
+  "skin": true,
+  "terrain": "--cell 184 --tolerance 4 --finest 23 --shore 12 --shore-width 6 --base -64 --sky-box 6000 --water-margin 2",
+  "ruins": "--city $(IMAGES_DIR)/flanders-city.png --city-density 0.35 --village-density 0.9 --farm-density 0 --village 247 -2069 --village -1233 -3493 --village -1338 445 --village -2464 -333 --village -2042 -1001 --village -5804 3374 --village -2814 3561 --village 0 2559 --village 704 -222 --village 3322 847 --village -3383 -6151 --village -4651 -5338 --village -1540 5373",
+  "buildings": "--city-density 0 --village -8394 -1195 --village -8093 2265 --village -5843 115 --village -7674 -4967 --village 1231 5930 --village 5670 3930 --village 4357 1181 --village 3945 -3447 --village 2897 -5806 --village -134 -6641 --village 4169 7233 --village 6057 -1999 --keep-out -8048 8350 750 --keep-out -7803 7682 750 --keep-out -7558 7014 750 --keep-out -7313 6346 750 --keep-out -6985 5752 750 --keep-out -6658 5159 750 --keep-out -6331 4565 750 --keep-out -5944 3897 750 --keep-out -5558 3229 750 --keep-out -4820 2895 750 --keep-out -4081 2560 750 --keep-out -3636 2152 750 --keep-out -3190 1744 750 --keep-out -2745 1336 750 --keep-out -1936 1168 750 --keep-out -1126 1001 750 --keep-out -563 334 750 --keep-out -0 -334 750 --keep-out 317 -1057 750 --keep-out 634 -1780 750 --keep-out 423 -2559 750 --keep-out 211 -3337 750 --keep-out -176 -3894 750 --keep-out -564 -4450 750 --keep-out -1304 -4950 750 --keep-out -2044 -5451 750 --keep-out -2784 -5839 750 --keep-out -3524 -6228 750 --keep-out -4159 -6673 750 --keep-out -4794 -7117 750 --keep-out -5076 -7729 750 --keep-out -5359 -8341 750 --keep-out -3873 -1556 850 --keep-out 247 -2069 350 --keep-out -1233 -3493 350 --keep-out -1338 445 350 --keep-out -2464 -333 350 --keep-out -2042 -1001 350 --keep-out -5804 3374 350 --keep-out -2814 3561 350 --keep-out 0 2559 350 --keep-out 704 -222 350 --keep-out 3322 847 350 --keep-out -3383 -6151 350 --keep-out -4651 -5338 350 --keep-out -1540 5373 350",
+  "ring": "--cell 184 --finest 92 --growth 2 --cap 4096 --tolerance 10 80 --grade 0.5 --sky-box 6000",
+  "ring_heights": "--edge-reach 500 --edge-carry 300"
+}

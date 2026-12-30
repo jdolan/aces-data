@@ -12,8 +12,8 @@
   "rails": true,
   "skin": true,
   "terrain": "--cell 184 --tolerance 4 --finest 23 --shore 6 --shore-width 6 --base -64 --sky-box 6000",
+  "water_streams": true,
   "buildings": "--village-spur 300",
   "ring": "--cell 184 --finest 92 --growth 2 --cap 4096 --tolerance 10 80 --grade 0.5 --sky-box 6000",
-  "ring_heights": "--edge-reach 500 --edge-carry 300",
-  "water_streams": true
+  "ring_heights": "--edge-reach 500 --edge-carry 300"
 }

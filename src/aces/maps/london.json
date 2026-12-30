@@ -1,0 +1,21 @@
+{
+  "name": "London",
+  "size": 18000,
+  "half": 9000,
+  "z": "-20 180",
+  "xcf": "--heightmap-pixels 4096",
+  "front": "--pixels 4096",
+  "ground": "--cell 120 --preset london",
+  "aerodromes": "--preset london --only f1 f2 f3 f4",
+  "rails": true,
+  "rails_grade": true,
+  "skin": true,
+  "terrain": "--cell 281 --tolerance 12 --finest 70 --shore 46 --shore-width 6 --base -64 --sky-box 6000 --water-margin 1 --water-river-depth 3",
+  "water": "aces/water-london",
+  "blocks": "--heights 8 13 --bridges --landmarks $(SRC)/london-landmarks.json --hide -9000 -9000 9000 9000 --along $(GAME)/scenarios/london/_roads.ent --streets 6",
+  "houses": "--models $(GAME)/models/mapobjects/london",
+  "survey": "$(SRC)/london-survey.png",
+  "ring": "--cell 281 --finest 140 --growth 2 --cap 4096 --tolerance 10 80 --sky-box 6000",
+  "ring_heights": "--edge-reach 500 --edge-carry 300",
+  "ring_rivers": "--river-keep 7 8 --river-widen 7 1.6 --river-join 6 7 5000 --river-lake 0 1 2 3 4 --lake-length 1200"
+}

@@ -18,13 +18,19 @@ DIRS = flow.Dirs("../../../target/aces", "../../../build/aces/images", "../../..
 def golden(name):
     """The pipelines in a `make -n` listing, as lists of (program, args): shared textures (`--paint`), mkdir, touch, cp and the rest left out."""
     out = []
-    for line in open(os.path.join(HERE, "golden", name + "-make-n.txt")):
+    with open(os.path.join(HERE, "golden", name + "-make-n.txt")) as f:
+        text = f.read().replace("\\\n", " ")
+    for line in text.split("\n"):
         line = line.strip()
         if line.startswith("set -o pipefail; "):
             line = line[len("set -o pipefail; "):]
         if "python3" not in line.split(" ")[0:2] and not line.startswith("PYTHONPATH="):
             continue
         tokens = shlex.split(line)
+        if tokens[:2] == ["python3", "-c"]:
+            # the manifest of the buildings' ruins alone
+            out.append([("acesmap", ["ruins", tokens[-2], tokens[-1]])])
+            continue
         stages, cur = [], []
         for t in tokens + ["|"]:
             if t == "|":
@@ -69,15 +75,14 @@ class FlowTest(unittest.TestCase):
         for w, g in zip(flat(want), flat(got)):
             self.assertEqual(w, g)
 
-    def test_cappy(self):
-        self.check("cappy")
-
-    def test_verdun(self):
-        self.check("verdun")
+    def test_each_of_the_eight_maps(self):
+        for name in ("cappy", "verdun", "argonne", "vosges", "flanders", "st-mihiel", "london", "grappa"):
+            with self.subTest(name):
+                self.check(name)
 
     def test_a_map_that_needs_what_the_flow_has_not_is_refused(self):
         with self.assertRaises(ValueError):
-            flow.build("x", {"name": "X", "size": 1, "half": 1, "z": "0 1", "blocks": "--x"}, DIRS)
+            flow.build("x", {"name": "X", "size": 1, "half": 1, "z": "0 1", "nonsense": "--x"}, DIRS)
 
 
 if __name__ == "__main__":
