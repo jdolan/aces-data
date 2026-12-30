@@ -58,3 +58,8 @@ radiators smaller. **Dropped** from that look: cars of two tones (sun and the hu
 shared `materials/casting`, `materials/gunsteel`, `materials/radiator`, `woods/spruce`, `mounts/pillar`.
 Photographs to look at: `~/Coding/aces-sources/photos/zeppelin-l30/` with `sources.md` (13 Commons files still unfetched).
 The Python is `~/Coding/quetoo/src/tools/.venv/bin/python3 -I -B`.
+
+**30 December: not thinned, and don't.** acthin.py looks at each part from far off, every way. The hull stands between
+most of those ways and the cars, so the far wall that shows through a wing car's window from 1.6 m, and faces of the
+pipes above the forward car, went as unseen, and left holes. It would have saved 2,823 of 73,808 triangles at most.
+`~/Coding/aces-sources/tools/thin/check.py` skips the cars too, unless told `NEAR=cars,cabin`.

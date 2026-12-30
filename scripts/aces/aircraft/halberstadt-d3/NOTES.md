@@ -42,10 +42,17 @@
   `~/Coding/quetoo/src/tools/.venv/bin/python3`. Photographs (look only):
   `~/Coding/aces-sources/photos/halberstadt-d3/` with `sources.md`.
 
-**30 December: thinned.** `../../acthin.py halberstadt-d3`, as convert.sh ends now: 94,755 triangles to 79,792 in all
-its parts, the airframe's 64,073 to 51,224. Triangles are only taken out, those that each part hides itself; no corner
-is moved. Looked at in 567 pictures before and after: 141 pixels of 392 million differ, 84 in patches and 84 of sky
-through the skin; from 49 places of the seat and the sights, no sky in 4050 pictures. Those
-84 are along a seam near OBJ (2.0, 0.44, 0.10), which showed a dotted line of sky before and shows a few centimetres more
-of it now: a weld would close both. A thinned OBJ is marked, and is neither baked nor thinned again: to change
-anything earlier, bring back the OBJs from 462087e0. Not seen in the game.
+**30 December: the top corners closed, and thinned.** The flank and the deck are sheets that don't share their
+corners. From behind the cockpit to the nose, on both sides, their edges stood 0.1 to 3 mm apart, and showed the sky;
+from x 0.2 to 1.7 m the deck ended 6 mm below the flank's edge, which showed it from low astern. `seam.py` parts each
+edge where the other's corner lies and joins the two, with acthin.py's zip: 101 triangles more, 37 corners moved, the
+farthest 7.3 mm. No hinge is near. acweld.py was tried first, at 3 mm: it moved each edge to where the other had been,
+and left dots of sky. Drawn in paint from four places before and after, the shape and the paint look the same; the
+flank's shade changes by a few parts in 255 where it has more corners.
+
+Then baked, and `../../acthin.py halberstadt-d3`, as convert.sh ends now: 94,755 triangles as it shipped, 94,856 with
+its corners closed, 78,082 thinned; the airframe's 64,073, 64,174 and 49,514. Triangles are only taken out, those that
+each part hides itself. Looked at in 567 pictures before and after the thinning: 48 pixels of 392 million differ, and
+none is sky; from 49 places of the seat and the sights, no sky in 4,050 pictures. A thinned OBJ is marked, and is
+neither baked nor thinned again: to change anything earlier, bring back the OBJs from 462087e0 and run seam.py,
+acocclusion.py and acthin.py. Not seen in the game.
