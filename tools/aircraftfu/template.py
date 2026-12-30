@@ -284,7 +284,8 @@ def rename_wing_sections(faces, isl, levels):
                 level = level_name(levels, f['at'][1])
                 if level is not None:
                     upper = level.strip() in ('upper', 'top', '')
-                    f['part'] = '%swing, %s' % (level, 'centre' if upper and abs(f['at'][2]) < 0.6 else 'root')
+                    side = 'top' if f['part'] == 'fuselage top' else 'underside'
+                    f['part'] = '%swing, %s, %s' % (level, 'centre' if upper and abs(f['at'][2]) < 0.6 else 'root', side)
 
 
 def smooth_names(faces, isl):
