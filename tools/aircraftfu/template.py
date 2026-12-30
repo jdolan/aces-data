@@ -17,7 +17,7 @@ models; the names and the hatching are from the shipped models, which hold only 
 the texels of its outside and faces the other way, is not a part. It says which set it read. Reads only. Needs numpy and Pillow; run it
 with Python's -I.
 """
-import colorsys, glob, os, re, sys
+import collections, colorsys, glob, os, re, sys
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
@@ -228,29 +228,74 @@ def load(aircraft, models, sheets=None):
     wire = drop_doubles(wire)
     name = os.path.basename(aircraft.rstrip('/'))
     levels = wing_levels(shipped or wire)
-    named = set()
-    for s in glob.glob(os.path.join(aircraft, '*.skin')):
-        for line in open(s):
-            line = line.strip()
-            if line and not line.startswith('#') and ',' in line:
-                named.add(line.split(',')[0].strip())
     # a part that the game scales (the Rumpler's observer's gun is 85 m long as written) must not pick the sheets
     reach = {}
     for f in wire:
         r = np.ptp(f['pos'], axis=0).max()
         reach[f['stem']] = max(reach.get(f['stem'], 0), r)
     big = {k for k, r in reach.items() if r > 30}
-    by, area = {}, {}
+    by = {}
     for f in wire:
         by.setdefault(f['mtl'], []).append(f)
-        if f['stem'] not in big and (f['stem'] == name or f['stem'].startswith('wing-') or f['stem'] in ('tail', 'elevator', 'rudder', 'aileron-left', 'aileron-right', 'cowl')):
-            area[f['mtl']] = area.get(f['mtl'], 0) + f['area']
+    outside = [f for f in wire if f['stem'] not in big and (f['stem'] == name or f['stem'].startswith('wing-') or
+                                                          f['stem'] in ('tail', 'elevator', 'rudder', 'aileron-left', 'aileron-right'))]
+    total = sum(f['area'] for f in outside)
+    carried = {}
+    for f in outside:
+        carried.setdefault(f['mtl'], []).append(f)
+
+    named = set()
+    for sk in glob.glob(os.path.join(aircraft, '*.skin')):
+        for line in open(sk):
+            line = line.strip()
+            if line and not line.startswith('#') and ',' in line:
+                named.add(line.split(',')[0].strip())
+
+    def measure(m):
+        """-> (the layers on average over the texels it covers, the share of its area whose UVs run beyond 0 to 1). Layers: each face goes
+        on the first layer where its middle is free, so a sheet that two sides share has two, and a tiling one many."""
+        fs = carried[m]                                    # the outside's faces: a hub or a gun on the sheet is not the sheet's
+        a = sum(f['area'] for f in fs) or 1e-9
+        beyond = sum(f['area'] for f in fs if f['uv'].min() < -0.001 or f['uv'].max() > 1.001) / a
+        union = Image.new('L', (1024, 1024), 0)
+        draw = ImageDraw.Draw(union)
+        sheet_area = 0.0
+        for f in fs:
+            uv = f['uv']
+            if uv.min() < -0.001 or uv.max() > 1.001:
+                continue                                 # a wrapped face tiles by definition: counted by `beyond`
+            sheet_area += abs((uv[1][0] - uv[0][0]) * (uv[2][1] - uv[0][1]) - (uv[2][0] - uv[0][0]) * (uv[1][1] - uv[0][1])) / 2
+            draw.polygon([(float(u) * 1023, float(1 - v) * 1023) for u, v in uv], fill=1)
+        covered = np.asarray(union).sum() / 1023.0 ** 2
+        return (float(sheet_area / covered) if covered else 0.0), beyond
+    report = []
+    table = []
     if sheets:
         chosen = sheets
-    elif named:
-        chosen = [m for m in by if m in named]
     else:
-        chosen = [m for m in sorted((m for m in by if m in area), key=lambda m: -area[m]) if sheet_size(aircraft, m)[0] >= 1024][:3]
+        chosen = []
+        for m in sorted(carried, key=lambda m: -sum(f['area'] for f in carried[m])):
+            share = sum(f['area'] for f in carried[m]) / total
+            layers, beyond = measure(m)
+            if m in named:
+                verdict = 'in: a .skin names it'
+            elif share < 0.05:
+                verdict = 'out: under 5% of the outside'
+            elif beyond > 0.5:
+                verdict = 'out: %.0f%% of its area has UVs beyond 0 to 1' % (100 * beyond)
+            elif layers > 4:
+                verdict = 'out: %.1f layers on average' % layers
+            else:
+                verdict = 'in'
+            if verdict.startswith('in'):
+                chosen.append(m)
+            table.append((name, m.split('/')[-1], share, layers, beyond, verdict))
+        for label, test in (('wings', lambda f: f['stem'].startswith('wing-')), ('fuselage', lambda f: f['stem'] == name)):
+            on = {m for m in chosen if any(test(f) for f in carried[m])}
+            if not on and any(test(f) for f in outside):
+                report.append('%s: no %s sheet: the %s are painted with %s' % (name, label, label, ', '.join(sorted({f['mtl'].split('/')[-1] for f in outside if test(f)}))[:120]))
+    load.table = table
+    load.report = report
     out = {}
     for m in chosen:
         if m in by:
@@ -509,7 +554,7 @@ def mixed_sides(faces, isl):
     for k, members in enumerate(isl):
         for i in members:
             for c in faces[i]['uv']:
-                corner.setdefault(tuple(np.round(c * 4000).astype(int)), set()).add(k)
+                corner.setdefault(tuple(np.floor(c * 300).astype(int)), set()).add(k)
     parent = list(range(len(isl)))
 
     def find(k):
@@ -609,9 +654,16 @@ def main():
         write_key(base + '-key.png', names, col, mixed_sides(faces, isl))
         print('template: %s %dx%d: %d parts, %.1f%% of the sheet shared -> %s-template.png, -lines.png, -key.png' % (
             material.split('/')[-1], size[0], size[1], len(names), 100 * shared, base))
+    tablefile = os.environ.get('TEMPLATE_TABLE')
+    if tablefile:
+        with open(tablefile, 'a') as tf:
+            for r in getattr(load, 'table', []):
+                tf.write('%-22s %-18s %5.1f%% %6.1f %5.0f%%  %s\n' % (r[0], r[1], 100 * r[2], r[3], 100 * r[4], r[5]))
+    for line in getattr(load, 'report', []):
+        print('template: ' + line)
     if not keep:
-        print('template: no sheet to paint', file=sys.stderr)
-        return 1
+        print('template: %s painted with plain materials: no skin to template' % name)
+        return 0
     return 0
 
 
