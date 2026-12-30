@@ -103,7 +103,7 @@ in past the model's own.
 scripts/aces/aircraft/albatros-c3/radiator.py: radiator, a finned core in a riveted frame on its core faces, and
 radiator_case on the header tank, sides and filler cap. The ring sight's card is gunmetal (scripts/aces/acringsight.py).
 
-The aircraft is thinned (2026-12-30), by scripts/aces/acthin.py, of the triangles that a part hides
-itself, from every direction outside it and from the pilot's eye wherever the seat and the head put it: it
-had 17,274 triangles in all its parts and has 13,518. Triangles are only taken out: no part is dropped, no
-corner is moved, and each vertex keeps the occlusion that was baked for it.
+The aircraft is thinned (2026-12-30), by scripts/aces/acthin.py, of the triangles that a part hides itself,
+from every direction outside it, far off and close by, and from the pilot's eye wherever the seat and the
+head put it: it had 17,274 triangles in all its parts and has 14,928. Triangles are only taken out: no part
+is dropped, no corner is moved, and each vertex keeps the occlusion that was baked for it.

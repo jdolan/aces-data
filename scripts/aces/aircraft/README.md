@@ -63,7 +63,14 @@ what they change, and change it once. `../acteeth.py`, run by itself, mends noth
 fleet, the worst first: read it before an aircraft is called finished, and look at what it lists before mending,
 since a part's own shape (a windscreen's frame, an engine's fins) steps as well.
 
-`../acthin.py <aircraft>` comes after it, for every aircraft (Jay, 28 December): it takes out the repeats, the
+`../acthin.py <aircraft>` comes after it, for every aircraft (Jay, 28 December). It only takes triangles out: no part
+is dropped, and no corner is moved. Each part is looked at alone, so a wing that is torn off uncovers nothing that
+went: from 600 directions far off; from beside it, 0.5 to 4 m off, wherever something was not seen from far off, as
+a wing or a hull hides from afar what shows from two metres; and from the pilot's eye and the bomb sight, wherever
+the seat and the head put it. It takes a few minutes. Thin an aircraft from its last OBJs, any later bake included.
+
+`--join` does more, and moves corners. The fleet's first thirteen were thinned with it (its header names them), and
+no other should be. It takes out the repeats, the
 triangles that nobody can see and the corners that a flat area does not need, closes the hairlines in the skin that
 `../acweld.py` welds, and carries each vertex's grey. A model whose skin is sheets with an inner face upon each, as
 the Siemens-Schuckert D.IV's bays of fabric are, hides the hairlines between its sheets behind the inner faces,

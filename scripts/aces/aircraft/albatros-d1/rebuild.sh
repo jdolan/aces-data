@@ -26,6 +26,6 @@ $PY -I -B "$A/acdetail.py" build "$A/detail/albatros-d1.py"
 $PY -I -B "$A/acsurfaces.py" mats "$A/surfaces/albatros-d1.py"
 $PY -I -B "$HERE/varnish.py"
 $PY -I -B "$A/acocclusion.py" albatros-d1
-# last, what each part hides of itself goes (NOTES.md): 20,392 triangles to 16,720
+# last, what each part hides of itself goes (NOTES.md): 20,392 triangles to 17,151
 $PY -I -B "$A/acthin.py" albatros-d1
 echo done

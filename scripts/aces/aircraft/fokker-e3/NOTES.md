@@ -54,3 +54,10 @@ part hides itself; no corner is moved. Looked at in 684 pictures before and afte
 none in patches and none of sky through the skin; from 49 places of the seat and the sights, no sky in 4050 pictures.
 A thinned OBJ is marked, and is neither baked nor thinned again: to change anything earlier, bring back the OBJs from
 718e1778. Not seen in the game.
+
+**30 December: thinned anew, with a look from beside.** Before anything goes, `acthin.py` now also looks from 0.5 to 4 m
+off at what it did not see from far off, as a wing, a hull or a neighbour can hide from afar what shows from close by.
+It gives back 320 triangles: 100,822 to 99,188, where the thinning before left 98,868. Thinned from the OBJs of
+718e1778. Looked at old against new from 1,965 places round all that went, 0.5 to 4 m off: 12 pixels of 1,831 million
+differ in all the 2,649 pictures, none in patches, no pixels of sky through the skin; from the seat, no pixels of sky in
+4,050 pictures. The figures above are the thinning before this one. Not seen in the game.

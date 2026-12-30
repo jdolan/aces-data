@@ -165,8 +165,8 @@ highlight of its own. Its Hispano-Suiza's exhausts are its own parts, stubs each
 The airspeed dial and tachometer at the ends of its board are the Caudron G.3's (models-caudron-g3.txt), set
 there by scripts/aces/acborrow.py, which turns each to face the pilot; they draw the Caudron's textures.
 
-The aircraft is thinned (2026-12-30), by scripts/aces/acthin.py, of the triangles that a part hides
-itself, from every direction outside it and from the pilot's eye wherever the seat and the head put it: it
-had 78,317 triangles in all its parts and has 74,594. Triangles are only taken out: no part is dropped, no
-corner is moved, and each vertex keeps the occlusion that was baked for it. The occlusion was baked afresh
-first.
+The aircraft is thinned (2026-12-30), by scripts/aces/acthin.py, of the triangles that a part hides itself,
+from every direction outside it, far off and close by, and from the pilot's eye wherever the seat and the
+head put it: it had 78,317 triangles in all its parts and has 74,881. Triangles are only taken out: no part
+is dropped, no corner is moved, and each vertex keeps the occlusion that was baked for it. The occlusion
+was baked afresh first.

@@ -34,7 +34,7 @@ THIN="$HUBS"
 [ "$N" = caudron-g4 ] && THIN=
 $PY acthin.py $N $THIN --join
 $PY acdecimate.py $N $HUBS
-# the rest of the G.3, of what each part hides itself (NOTES.md): 146,151 triangles to 141,753, forty seconds
+# the rest of the G.3, of what each part hides itself (NOTES.md): 146,151 triangles to 142,007, forty seconds
 if [ "$N" = caudron-g3 ]; then
     $PY acthin.py $N
 fi

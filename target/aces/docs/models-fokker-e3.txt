@@ -192,8 +192,8 @@ propeller to propeller, both computed there; the engine's own sheet is gone. wir
 skin. The fabric's ribs are limited to 15 degrees and the rudder has none, by the photographs that
 scripts/aces/surfaces/fokker-e3.py names.
 
-The aircraft is thinned (2026-12-30), by scripts/aces/acthin.py, of the triangles that a part hides
-itself, from every direction outside it and from the pilot's eye wherever the seat and the head put it: it
-had 100,822 triangles in all its parts and has 98,868. Triangles are only taken out: no part is dropped,
-no corner is moved, and each vertex keeps the occlusion that was baked for it. The occlusion was baked
-afresh first.
+The aircraft is thinned (2026-12-30), by scripts/aces/acthin.py, of the triangles that a part hides itself,
+from every direction outside it, far off and close by, and from the pilot's eye wherever the seat and the
+head put it: it had 100,822 triangles in all its parts and has 99,188. Triangles are only taken out: no
+part is dropped, no corner is moved, and each vertex keeps the occlusion that was baked for it. The
+occlusion was baked afresh first.

@@ -50,6 +50,14 @@ farthest 7.3 mm. No hinge is near. acweld.py was tried first, at 3 mm: it moved 
 and left dots of sky. Drawn in paint from four places before and after, the shape and the paint look the same; the
 flank's shade changes by a few parts in 255 where it has more corners.
 
+**30 December: thinned anew, with a look from beside.** Before anything goes, `acthin.py` now also looks from 0.5 to 4 m
+off at what it did not see from far off, as a wing, a hull or a neighbour can hide from afar what shows from close by.
+It gives back 4,478 triangles: 94,856 to 82,560, where the thinning before left 78,082. Thinned from the OBJs of
+462087e0, with the top corners closed by `seam.py` and the occlusion baked after it. Looked at old against new from
+4,866 places round all that went, 0.5 to 4 m off: 162 pixels of 3,755 million differ in all the 5,433 pictures, 1 in
+patches, 1 pixel of sky through the skin; from the seat, no pixels of sky in 4,050 pictures. The figures above are the
+thinning before this one. Not seen in the game.
+
 Then baked, and `../../acthin.py halberstadt-d3`, as convert.sh ends now: 94,755 triangles as it shipped, 94,856 with
 its corners closed, 78,082 thinned; the airframe's 64,073, 64,174 and 49,514. Triangles are only taken out, those that
 each part hides itself. Looked at in 567 pictures before and after the thinning: 48 pixels of 392 million differ, and

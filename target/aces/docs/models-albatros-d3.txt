@@ -81,7 +81,7 @@ for face, before it writes either. Run in the data's checkout, with Q its path, 
 acwheels.py:
     python3 $Q/scripts/aces/acbreak.py WORK albatros-d3
 
-The aircraft is thinned (2026-12-30), by scripts/aces/acthin.py, of the triangles that a part hides
-itself, from every direction outside it and from the pilot's eye wherever the seat and the head put it: it
-had 11,013 triangles in all its parts and has 9,551. Triangles are only taken out: no part is dropped, no
-corner is moved, and each vertex keeps the occlusion that was baked for it.
+The aircraft is thinned (2026-12-30), by scripts/aces/acthin.py, of the triangles that a part hides itself,
+from every direction outside it, far off and close by, and from the pilot's eye wherever the seat and the
+head put it: it had 11,013 triangles in all its parts and has 9,776. Triangles are only taken out: no part
+is dropped, no corner is moved, and each vertex keeps the occlusion that was baked for it.

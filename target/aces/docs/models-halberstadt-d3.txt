@@ -138,7 +138,7 @@ The seams along the top corners of the fuselage, where the flank and the deck di
 the sky showed between them, are closed (2026-12-30), by scripts/aces/aircraft/halberstadt-d3/seam.py: 37
 corners moved, by up to 7.3 mm.
 
-The aircraft is thinned (2026-12-30), by scripts/aces/acthin.py, of the triangles that a part hides
-itself, from every direction outside it and from the pilot's eye wherever the seat and the head put it: it
-had 94,856 triangles in all its parts and has 78,082. Triangles are only taken out: no part is dropped, no
-corner is moved by it, and each vertex keeps the occlusion that was baked for it.
+The aircraft is thinned (2026-12-30), by scripts/aces/acthin.py, of the triangles that a part hides itself,
+from every direction outside it, far off and close by, and from the pilot's eye wherever the seat and the
+head put it: it had 94,856 triangles in all its parts and has 82,560. Triangles are only taken out: no part
+is dropped, no corner is moved by it, and each vertex keeps the occlusion that was baked for it.

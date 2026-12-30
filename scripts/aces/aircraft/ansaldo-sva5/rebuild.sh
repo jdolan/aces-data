@@ -25,6 +25,6 @@ $PY -I -B "$HERE/relief.py"
 $PY -I -B "$HERE/cockpit.py" glass
 # the ambient occlusion of what ships: whatever writes an OBJ again drops it
 $PY -I -B "$A/acocclusion.py" ansaldo-sva5
-# last, what each part hides of itself goes (NOTES.md): 41,004 triangles to 39,218
+# last, what each part hides of itself goes (NOTES.md): 41,004 triangles to 39,225
 $PY -I -B "$A/acthin.py" ansaldo-sva5
 echo done

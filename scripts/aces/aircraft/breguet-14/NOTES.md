@@ -53,3 +53,10 @@ parts, the airframe's 36,669 to 33,250. Triangles are only taken out, those that
 moved. Looked at in 720 pictures before and after: none of 498 million pixels differs; from 58 places of the seat and
 the sights, no sky in 5508 pictures. A thinned OBJ is marked, and is neither baked nor thinned again: to change
 anything earlier, bring back the OBJs from 462087e0. Not seen in the game.
+
+**30 December: thinned anew, with a look from beside.** Before anything goes, `acthin.py` now also looks from 0.5 to 4 m
+off at what it did not see from far off, as a wing, a hull or a neighbour can hide from afar what shows from close by.
+It gives back 1,690 triangles: 73,867 to 72,062, where the thinning before left 70,372. Thinned from the OBJs of
+462087e0. Looked at old against new from 2,985 places round all that went, 0.5 to 4 m off: no pixels of 2,561 million
+differ in all the 3,705 pictures, none in patches, no pixels of sky through the skin; from the seat, no pixels of sky in
+5,508 pictures. The figures above are the thinning before this one. Not seen in the game.

@@ -80,3 +80,10 @@ scripts/aces/aircraft/upscale4096.py SOURCE/texture.png OUT remacri-4x); photogr
 collapsed on 27 December and is left as it was. Triangles are only taken out, those that each part hides itself; no
 corner is moved. Looked at in 765 pictures before and after: 14 pixels of 529 million differ, 2 of them sky through the
 skin; from 49 places of the seat, no sky in 4,050 pictures. Not seen in the game.
+
+**30 December: thinned anew, with a look from beside.** Before anything goes, `acthin.py` now also looks from 0.5 to 4 m
+off at what it did not see from far off, as a wing, a hull or a neighbour can hide from afar what shows from close by.
+It gives back 254 triangles: 146,151 to 142,007, where the thinning before left 141,753. Thinned from the OBJs of
+247425d4. Looked at old against new from 4,380 places round all that went, 0.5 to 4 m off: 14 pixels of 3,556 million
+differ in all the 5,145 pictures, 9 in patches, 2 pixels of sky through the skin; from the seat, no pixels of sky in
+4,050 pictures. The figures above are the thinning before this one. Not seen in the game.

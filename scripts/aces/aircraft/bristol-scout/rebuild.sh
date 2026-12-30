@@ -22,6 +22,6 @@ D=target/aces/models/aircraft/bristol-scout
 for f in $(git diff --name-only -- "$D/*.mat"); do [ -e "$f" ] && git checkout -- "$f"; done
 # the ambient occlusion of what ships: whatever writes an OBJ again drops it
 $PY -I -B scripts/aces/acocclusion.py bristol-scout
-# last, what each part hides of itself goes (NOTES.md): 41,696 triangles to 36,235
+# last, what each part hides of itself goes (NOTES.md): 41,696 triangles to 36,777
 $PY -I -B scripts/aces/acthin.py bristol-scout
 echo done
