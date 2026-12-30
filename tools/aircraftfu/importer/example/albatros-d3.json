@@ -1,0 +1,10 @@
+{
+  // T = told, G = guessed from the model (the tool says what it guessed), D = a default of the tool's
+  "original": "src/aces/models/aircraft/albatros-d3/Models/albatros_diii.ac",   // T the file; its format is its ending
+  "title": "Albatros D.III",                       // T
+  "nations": ["germany", "austria-hungary"],       // T builder first
+  "like": "albatros-d5",                           // T a finished aircraft: engine, fuel, rates, gun mounts copied, marked estimated
+  "span": 9.0,                                     // T scales the model if it is not in metres
+  "drop": ["^albatros_diii/(propfast|line)$"],     // T pieces that are not the aircraft (a blur disc, a nothing)
+  "guns": [{"gun": "spandau", "muzzle": [2.64, 0.14, 0.76]}]   // T
+}

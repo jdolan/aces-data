@@ -608,7 +608,7 @@ def main():
     lo = [min(p[k] for p in every) for k in range(3)]
     hi = [max(p[k] for p in every) for k in range(3)]
     centre = tuple((lo[k] + hi[k]) / 2 for k in range(3))
-    prop_points = [game(p) for part in parts if part[1] for ps, uvs, ns in part[5] for p in ps]
+    prop_points = [game(p) for part in parts if part[1] is True for ps, uvs, ns in part[5] for p in ps]
     if args.hub:
         hub = game(offset_to_ac(*vector(args.hub, '--hub')))
     elif prop_points:
