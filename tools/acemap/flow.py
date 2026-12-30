@@ -29,7 +29,7 @@ TREELINE_MARGIN = 800
 Stage = namedtuple("Stage", "program args layer", defaults=(None,))  # layer: what the stage adds to the map, for the layers of its .map
 Step = namedtuple("Step", "name stages output layers", defaults=(None, False))  # output: the file that the last stage writes; layers: put it in layers there
 # the layer of what each stage of the map's pipeline adds: its brushes to worldspawn, and its entities
-LAYER_OF = {("terrainfu", "brushes"): "terrain", ("terrainfu", "ring"): "ring", ("bridgefu", None): "bridges", ("skinfu", None): "track"}
+LAYER_OF = {("terrainfu", "brushes"): "terrain", ("terrainfu", "ring"): "ring", ("bridgefu", None): "bridges", ("skinfu", None): "rails"}
 BUILDERS = ("sceneryfu", "blockfu", "londonfu", "terracefu", "standinfu")
 
 # what a map's settings may say: any other is refused, not built differently

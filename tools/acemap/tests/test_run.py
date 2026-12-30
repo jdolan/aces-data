@@ -112,7 +112,7 @@ class LayersTest(unittest.TestCase):
             text = head + "".join("// brush %d\n%s" % (n, brush(n)) for n in range(brushes)) + "}\n"
             chunks = self.MAP.split("// entity ")
             return text + "".join("// entity " + chunks[1 + n] for n in range(1, entities))
-        for layer, brushes, entities in [("terrain", 1, 2), ("buildings", 2, 3), ("bridges", 2, 4), ("track", 2, 5), ("ring", 3, 5)]:
+        for layer, brushes, entities in [("terrain", 1, 2), ("buildings", 2, 3), ("bridges", 2, 4), ("rails", 2, 5), ("ring", 3, 5)]:
             marks.stage(layer, upto(brushes, entities))
         return marks
 
@@ -121,10 +121,10 @@ class LayersTest(unittest.TestCase):
         entities, _ = layers.split(text.splitlines(keepends=True))
         names = [(layers.value(k, "classname"), layers.value(k, "_tb_name"), len(b)) for _, k, b in entities]
         self.assertEqual(names[:4], [("worldspawn", None, 0), ("func_group", "terrain", 1), ("func_group", "buildings", 1), ("func_group", "ring", 1)])
-        self.assertEqual([n for n in names[4:] if n[0] == "func_group"], [("func_group", "bridges", 0), ("func_group", "track", 0)])
+        self.assertEqual([n for n in names[4:] if n[0] == "func_group"], [("func_group", "bridges", 0), ("func_group", "rails", 0)])
         by = {layers.value(k, "classname") + (layers.value(k, "model") or ""): layers.value(k, "_tb_layer") for _, k, _ in entities[1:] if layers.value(k, "_tb_layer")}
         self.assertEqual(by["misc_modelmodels/mapobjects/buildings/shed/shed.obj"], layers.ID["buildings"])
-        self.assertEqual(by["misc_modelmodels/mapobjects/rails/m/a.obj"], layers.ID["track"])
+        self.assertEqual(by["misc_modelmodels/mapobjects/rails/m/a.obj"], layers.ID["rails"])
         self.assertEqual(by["func_wall"], layers.ID["bridges"])
         self.assertEqual(by["info_null"], layers.ID["terrain"])
 

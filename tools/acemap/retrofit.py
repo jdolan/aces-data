@@ -127,7 +127,8 @@ def prepare(plan_file, land_file, z_low, z_high):
     surface = np.where(wet, (level - z_low) / (z_high - z_low), ground)
     if (surface[wet] < 0).any() or (surface > 1).any():
         raise SystemExit("retrofit: the water's surface lies outside the z range")
-    taper = np.clip((blue - threshold) / (1.0 - threshold), 0.0, 1.0)
+    from toolcommon import blue_depth
+    taper = blue_depth(blue, threshold)
     return dict(value=np.round(surface * 65535).astype(np.uint16), alpha=np.round(taper * 65535).astype(np.uint16), wet=wet, ground=ground, taper=taper,
                 blue=blue, level=level, threshold=threshold, land=land, bed=plan["bed"], river_depth=float(plan["river_depth"]), fine=float(plan["fine"]))
 

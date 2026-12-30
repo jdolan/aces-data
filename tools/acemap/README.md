@@ -39,7 +39,7 @@ aerodromes, bridges and their checks.
 ## Layers
 
 With `"layers": true` in a map's settings the `.map` is written in TrenchBroom's layers, so that one can be hidden or selected when the map is opened: `terrain`,
-`ring`, `buildings`, `bridges` and `track`. A layer is a `func_group` with `_tb_type` `_tb_layer`, a `_tb_name`, a `_tb_id` and a `_tb_layer_sort_index`; its brushes
+`ring`, `buildings`, `bridges` and `rails`. A layer is a `func_group` with `_tb_type` `_tb_layer`, a `_tb_name`, a `_tb_id` and a `_tb_layer_sort_index`; its brushes
 are its own, and every other entity in it carries `_tb_layer` with the id. quemap reads them and merges a `func_group`'s brushes into the world, after worldspawn's own, in
 the order of the file: worldspawn is left with none, and the layers that hold brushes come in the order that they were in.
 
