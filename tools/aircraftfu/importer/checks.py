@@ -227,3 +227,12 @@ def assembled_clear(out, reach=0.10):
         if d.min() > reach:
             bad.append((name, float(d.min())))
     return bad
+
+
+def wheels_clean(path, wheel):
+    """Each wheel part turns about its axle, so everything in it must lie within the tyre's radius of that axle: a strut or a fork taken with a wheel
+    would swing round with it. -> the number of vertices farther from the axle than 1.15 times the radius that most of them lie at."""
+    v = read_obj(path)[0]
+    r = np.hypot(v[:, 0] - wheel['pivot'][0], v[:, 2] - wheel['pivot'][2])
+    tyre = np.percentile(r, 85)
+    return int((r > 1.15 * tyre).sum())

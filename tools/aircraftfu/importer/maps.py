@@ -49,3 +49,34 @@ def make(out, notes):
         made.append(base)
     notes.append('maps by matfu (tiling off, the gentle preset) for: %s' % ', '.join(made))
     return made
+
+
+def from_source(out, base, diffuse, normal, metal_rough, notes):
+    """The maps of a source that brought its own (glTF's PBR): the normal map with its green flipped by matfu's to_engine_normal (glTF's is OpenGL, ours is
+    DirectX), a height from the colour in its alpha, and a specular from the roughness (green) and the metalness (blue). A missing map is made
+    from the colour, as for any sheet."""
+    import numpy as np
+    from PIL import Image
+    from pathlib import Path
+    m = _matfu()
+    preset = json.load(open(PRESET))['params']
+    rgb = np.asarray(diffuse.convert('RGB'))
+    gen_n, height = m.normals_from_diffuse(rgb, strength=preset['normal_strength'], cutoff=preset['n_freq_cutoff'], low_gain=preset['n_freq_low_gain'],
+                                           high_gain=preset['n_freq_high_gain'], tiling=False)
+    height = m.apply_height_filters(height, preset, as_heightmap=True)
+    if normal is not None:
+        raw = np.asarray(normal.convert('RGB').resize(diffuse.size, Image.BILINEAR))
+        raw = m.to_engine_normal(raw, source_is_directx=False)
+        m._save_normal_rgba(Path(out, base + '_norm.png'), np.ascontiguousarray(raw), height, False)
+    else:
+        m._save_normal_rgba(Path(out, base + '_norm.png'), gen_n, height, False)
+        notes.append('%s: no normal map in the source: made from the colour' % base)
+    if metal_rough is not None:
+        mr = np.asarray(metal_rough.convert('RGB').resize(diffuse.size, Image.BILINEAR)).astype(np.float32) / 255.0
+        shine = np.clip((1.0 - mr[:, :, 1]) * 0.8 + mr[:, :, 2] * 0.5, 0, 1)
+        spec = (0.15 + 0.55 * shine) * 255
+        Image.fromarray(spec.astype(np.uint8), 'L').convert('RGB').save(os.path.join(out, base + '_spec.jpg'), quality=92)
+    else:
+        m._save_spec_jpg(Path(out, base + '_spec.jpg'), m.process_spec(rgb, height, preset))
+        notes.append('%s: no roughness map in the source: the specular is made from the colour' % base)
+    notes.append('%s: normal map from the source (green flipped to DirectX), specular from its roughness and metalness' % base)

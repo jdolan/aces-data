@@ -1,5 +1,28 @@
 # aircraftfu: from an original model to a finished aircraft
 
+aircraftfu is a baseline import tool: it takes a random model of a plane from the internet to something that flies in Aces and doesn't look terrible.
+It does not make a finished aircraft. A person (with scripts, or GIMP) does the rest.
+
+## `aircraftfu --import SETTINGS.json [--out FOLDER] [--no-finish]`
+
+An original in any of four formats (FlightGear `.ac`, X-Plane `.obj`, `.fbx`, `.glb`) and one small settings file, and it gives an aircraft folder
+that the game loads and a bot can fly. In order: the pieces, the parts (control surfaces, wheels and the propeller, by name, the format's own
+animation, or shape, else a box in the settings), the OBJs, the hinges, `aircraft.json` and `model.cfg`, normal and specular maps (matfu), the checks
+(cracks, loose pieces, each surface on its hinge, the wheels on the ground, the seat, the assembled picture), the ambient-occlusion bake, the livery
+templates and the thinning. It ends with one report: what was told, guessed and defaulted, which checks failed, what is missing, the triangles. The report
+also says plainly what is left for a person: bad unwraps, coarse round parts, missing textures, shared texels, no gun model, wings and tail that can't
+break off, the flight figures that are copies of another aircraft's.
+
+A random model is messy: no useful names, odd units and axes, missing textures, one mesh for everything, a million triangles. For each, the tool carries on
+with a default and says so, or stops with one sentence on what to put in the settings. It should never end in a Python traceback: where it does, that is a bug in the tool.
+It does not make grime, leather, wood, liveries or borrowed parts, and it does not tune what it cannot measure: that is the Flight agent's.
+
+The importers are `importer/ac.py`, `glb.py` (and `xplane.py` and `fbx.py` where they exist), behind the one interface in `importer/__init__.py`.
+The settings: see `importer/example/` for the D.III's and the Bristol's. Every figure goes through one rule: told in the settings, it is written as told
+(never scaled) and marked `told`; missing, it is copied from `like` (speeds scaled by the root of the wing-loading ratio for a told mass) and marked
+`estimated`. A key that nothing reads is refused, with the nearest known name, so that no told setting is ignored in silence. The keys and their units
+(power in kW, speeds in m/s, lengths in metres, masses in kg, fuel in litres) are in `KEYS` in `importer/settings.py`.
+
 The committed files in `target/aces/models/aircraft/` are the masters: `aircraftfu` refuses an aircraft already committed there, unless `--force` is given, and then only in a worktree of your own.
 
 The tools that build and check an aircraft. The conversion scripts themselves are `scripts/aces/ac*.py`, which each

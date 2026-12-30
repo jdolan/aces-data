@@ -2,7 +2,7 @@
 `like` (a finished aircraft) and marked estimated. The Flight agent proves and tunes what is estimated. -> (text, notes)."""
 import json, math
 import numpy as np
-from importer import hinges, checks
+from importer import hinges, checks, settings
 
 
 def fmt(v):
@@ -57,8 +57,16 @@ def build(name, cfg, out, res, wheel, hub, centre, assign, like):
     if 'emptyMass' not in cfg:
         notes['defaulted'].append('emptyMass %d kg: the same share of the mass as %s' % (empty, cfg.get('like')))
     est = '(estimated: copied from %s)' % cfg.get('like')
-    L = [None]
-    seat = cfg.get('seat')
+
+    def figure(key, default=None, scaled=False):
+        """-> (value, comment) of a figure. Told in the settings: as told, never scaled. Else copied from `like` (scaled when it is a speed), else the default."""
+        if key in cfg:
+            return cfg[key], 'told'
+        if key in lk:
+            return (round(lk[key] * speed, 2) if scaled else lk[key]), est
+        return default, est
+    seat = cfg.get('seat') or (cfg['seats'][0] if cfg.get('seats') else None)
+    seat = seat['origin'] if isinstance(seat, dict) else seat
     seatwhy = 'told'
     if not seat:
         seat, seatwhy = guess_seat(out, name, hub, centre, cfg)
@@ -104,33 +112,55 @@ def build(name, cfg, out, res, wheel, hub, centre, assign, like):
         plist.append(dict(name='wheels', model='wheels.obj', driver='wheels', pivot=wheel['pivot'], axis=wheel['axis'], radius=wheel['radius']))
     lines = ['{']
     lines.append('  // %s, imported by aircraftfu from %s.' % (d['title'], os.path.basename(cfg['original'])))
-    lines.append('  // TOLD: ' + ', '.join(k for k in ('title', 'nations', 'like', 'span', 'mass', 'emptyMass', 'guns', 'seat') if k in cfg) + '. MEASURED from the model: bounds, wingArea,')
+    written = [k for k in settings.KEYS if k in cfg and k not in ('original', 'span', 'like', 'drop', 'cut', 'nose', 'parts', 'xml')]
+    lines.append('  // TOLD: ' + ', '.join(written) + '; the span and `like` also. MEASURED from the model: bounds, wingArea,')
     lines.append('  // wheels, skid, track, propellers (hub, radius), hit boxes, and each part\'s pivot and axis. GUESSED: seat (weakest), the propeller\'s spin, travel.')
     lines.append('  // ESTIMATED, copied from %s and marked so: every figure of the flight that is not told. The Flight agent proves them and tunes them.' % cfg.get('like', '(no like given)'))
     lines.append('  "title": %s,' % fmt(d['title']))
     lines.append('  "nations": %s,' % fmt(d['nations']))
     lines.append('  "mass": %s,  // %s' % (fmt(mass), 'told' if 'mass' in cfg else 'estimated: ' + str(cfg.get('like')) + '\'s wing loading'))
-    lines.append('  "emptyMass": %s,' % fmt(empty))
+    lines.append('  "emptyMass": %s,  // %s' % (fmt(empty), 'told' if 'emptyMass' in cfg else 'estimated: the share of the mass that ' + str(cfg.get('like')) + ' has'))
     for k in ('crew', 'bullets'):
-        lines.append('  "%s": %s,' % (k, fmt(lk.get(k, 1))))
+        v, why = figure(k, 1)
+        lines.append('  "%s": %s,  // %s' % (k, fmt(v), why))
     lines.append('  "wingArea": %s,' % fmt(wing_area))
     lines.append('  "bounds": %s,' % fmt(bounds))
-    lines.append('  "engine": %s,  // %s' % (fmt(cfg.get('engine', lk.get('engine'))), 'told' if 'engine' in cfg else est))
+    v, why = figure('engine')
+    lines.append('  "engine": %s,  // %s' % (fmt(v), why))
     for k in ('power', 'fuel'):
-        lines.append('  "%s": %s,  // %s' % (k, fmt(lk.get(k, 0)), est))
-    for k in ('stallSpeed', 'maxSpeed', 'climbRate', 'climbSpeed', 'ceiling', 'vne'):
-        if k in lk:
-            val = round(lk[k] * speed, 2) if k in ('stallSpeed', 'maxSpeed', 'vne') else lk[k]
-            lines.append('  "%s": %s,  // %s' % (k, fmt(val), est))
+        v, why = figure(k, 0)
+        lines.append('  "%s": %s,  // %s' % (k, fmt(v), why))
+    for k in ('stallSpeed', 'maxSpeed', 'vne', 'climbRate', 'climbSpeed', 'ceiling'):
+        v, why = figure(k, scaled=k in ('stallSpeed', 'maxSpeed', 'vne'))
+        if v is not None:
+            lines.append('  "%s": %s,  // %s' % (k, fmt(v), why))
     for k in ('rollRate', 'pitchRate', 'yawRate', 'gLimit', 'crashSpeed', 'robustness'):
-        lines.append('  "%s": %s,  // %s' % (k, fmt(lk.get(k, 1)), est))
+        v, why = figure(k, 1)
+        lines.append('  "%s": %s,  // %s' % (k, fmt(v), why))
     lines.append('  "wheels": %s,' % fmt(wheels_pos))
     lines.append('  "skid": %s,' % fmt(skid))
     lines.append('  "track": %s,' % fmt(track))
     lines.append('  "propellers": %s,' % fmt(props))
     if cfg.get('guns'):
         lines.append('  "guns": %s,' % fmt(cfg['guns']))
-    lines.append('  "seats": [ { "origin": %s } ],  // %s' % (fmt([round(float(x), 4) for x in seat]), seatwhy))
+    for mi, mt in enumerate(cfg.get('mounts') or []):
+        if 'hitBoxes' not in mt and cfg.get('seats') and len(cfg['seats']) > 1:
+            sx2, _, sz2 = (cfg['seats'][1]['origin'] if isinstance(cfg['seats'][1], dict) else cfg['seats'][1])
+            mt['hitBoxes'] = [{'mins': [round(sx2 - 0.4, 2), -0.3, round(sz2 + 0.05, 2)], 'maxs': [round(sx2 + 0.4, 2), 0.3, round(sz2 + 1.0, 2)]}]
+            notes['guessed'].append('mount %d: a gunner hit box 0.8 x 0.6 x 0.95 m over the second seat' % mi)
+    if cfg.get('mounts'):
+        arcs = all('bearing' in m and 'elevation' in m for m in cfg['mounts'])
+        lines.append('  "mounts": %s,  // told%s' % (fmt(cfg['mounts']), ', arcs too (check_Aces_MountArcs proves them; acarcs.py writes them from a model)' if arcs else ', but not their arcs: acarcs.py writes them from a model'))
+    if cfg.get('seats'):
+        entries = []
+        for i, sd in enumerate(cfg['seats']):
+            sd = sd if isinstance(sd, dict) else {'origin': sd}
+            if i and 'stance' not in sd:
+                sd = dict(sd, stance='standing')                   # an observer or gunner stands to his gun, as the Strutter's does
+            entries.append(fmt(sd))
+        lines.append('  "seats": [ %s ],  // told' % ', '.join(entries))
+    else:
+        lines.append('  "seats": [ { "origin": %s } ],  // %s' % (fmt([round(float(x), 4) for x in seat]), seatwhy))
     lines.append('  "hitBoxes": [')
     lines += ['    %s%s' % (fmt(b), ',' if i < len(boxes) - 1 else '') for i, b in enumerate(boxes)]
     lines.append('  ],')
