@@ -57,7 +57,10 @@ DATA = os.path.normpath(os.path.join(HERE, '..', '..'))
 # is in, so that the axle between them, and the rods and the springs outside them, stay with the hull, and the height of the axle
 # if it is not the tyre's radius, and the `reach` of the flange, if it is not the radius and a twentieth; `islands`, if the wheels are pieces of their own in the model, takes only the faces of those that
 # are all inside; `variants` are the hues that
-# its other bodies are, each `(turn, saturation, value)` of the body's own.
+# its other bodies are, each `(turn, saturation, value)` of the body's own. `plain` are the boxes of the model's texture that
+# are painted out, for what is lettered there that the war never saw: see plain(). `sound` is the loop that the
+# vehicle is heard by as it runs, which its vehicle.json names, if it has one. `unlettered` are the boxes whose white
+# lettering alone is painted out, where the paint under it is not plain: see unletter().
 FIELD_GREY = (0.92, 1.0, 1.0)
 KHAKI_TINT = (1.15, 1.0, 0.72)
 GREY_TINT = (0.95, 1.0, 1.05)
@@ -66,9 +69,11 @@ CHAR = (34, 30, 28)
 VEHICLES = {
     'liberty-truck': {
         'title': 'Liberty Class B truck',                  # the US Army's, 1917 and 1918
-        'served': [1917, 1918], 'teams': 'entente', 'own': 'team1',
+        # the Liberty served in 1917 and 1918; it is served from 1914 as the closest finished lorry of the Entente's, which
+        # stands in for the earlier ones until then, as an aircraft stands in before its debut (see its SOURCES.md)
+        'served': [1914, 1918], 'teams': 'entente', 'own': 'team1',
         'wheelbase': 3.66,                                  # 144 inches
-        'health': 120, 'points': 1, 'speed': 6.0,
+        'health': 120, 'points': 1, 'speed': 6.0, 'sound': 'vehicles/lorry',
         'gain': 1.65, 'civilian': ('hue', 0.38),                          # olive to a commercial blue
         'roof': None,
         # each axle's centre and radius are a circle fitted to its tyres' outer corners: the front's are not the rear's
@@ -79,7 +84,7 @@ VEHICLES = {
         'title': 'German lorry',                            # the army's, with its eagle, from 1914
         'served': [1914, 1918], 'teams': 'central', 'own': 'team2',
         'wheelbase': 3.9,
-        'health': 120, 'points': 1, 'speed': 6.0,
+        'health': 120, 'points': 1, 'speed': 6.0, 'sound': 'vehicles/lorry',
         'gain': None, 'civilian': ('hue', -0.28),                         # field green to a commercial brown
         'roof': None,
         'wheels': {'names': ('front', 'rear'), 'at': (1.955, -1.917), 'heights': (0.4475, 0.4525), 'radii': (0.4415, 0.4485),
@@ -89,11 +94,15 @@ VEHICLES = {
         'title': 'Jinty 0-6-0T',                           # the Midland's and the LMS's tank engine, by pasquill on Sketchfab
         'kind': 'rail', 'served': [1914, 1918], 'teams': 'entente central', 'own': 'team1', 'other': GREY_TINT,
         'front': (0, 1), 'axles': 3, 'length': 9.57,
-        'health': 400, 'points': 5, 'speed': 12.0,
+        'health': 400, 'points': 5, 'speed': 12.0, 'sound': 'vehicles/locomotive',
         'gain': 2.4, 'civilian': ('tint', (0.45, 1.0, 0.55)),
         'roof': None,
         'wheels': {'names': ('front', 'middle', 'rear'), 'at': (2.573, 0.159, -2.466), 'radius': 0.722, 'height': 0.735,
                    'reach': 0.78, 'inner': 0.60, 'outer': 0.93},
+        # the model wears British Railways' emblem of 1949 on each tank and the number 47606 on each side of the cab, which
+        # the war never saw: they are painted out, and the lining about them stays. The grain is the left tank's own
+        'plain': [(144, 902, 194, 997, 140, 780), (413, 871, 463, 966, 140, 780),
+                  (73, 1645, 165, 1677, 125, 780), (1486, 1644, 1578, 1677, 125, 780)],
     },
     'motor-pinnace': {
         'title': 'Motor pinnace',                           # a ship's boat, 17 m, by sayoend on CGTrader
@@ -115,6 +124,9 @@ VEHICLES = {
         # painted, and a hue that no railway used would be a toy's
         'variants': [(0.035, 0.80, 0.85, 'Bauxite brown'), (0.105, 0.70, 0.95, 'Ochre'), (0.30, 0.55, 0.75, 'Dark green'),
                      (0.60, 0.50, 0.80, 'Slate blue'), (0.0, 0.07, 1.05, 'Grey')],
+        # the model is lettered in white as a van of British Railways' own building, B98832, and XP over its 10 TON, a mark
+        # of 1938, twice each: they are painted out
+        'unlettered': [(393, 274, 483, 375), (1095, 350, 1184, 451), (1624, 1644, 1716, 1737), (1688, 1910, 1789, 1983)],
     },
 }
 GAIN_LUMA = 0.356       # a model's texture is dark: the mean luminance that its gain brings it to, if it has none given
@@ -371,8 +383,83 @@ def write_jpeg(im, path):
     im.convert('RGB').save(path, quality=90, optimize=True)
 
 
-def colour_maps(js, binary, size, gain):
-    """The model's base colour, its normal map (DirectX) and its specularmap."""
+PLAIN_OF = 2048         # the width of the texture that a `plain` box's pixels are counted in
+PLAIN_EDGE = 7          # how far along itself each side of a box is smoothed, in pixels, before the box is filled from it
+PLAIN_GRAIN = 3         # the blur that the grain is the paint less, in pixels
+
+
+def plain(base, boxes):
+    """The base colour with each box painted out: `(left, top, right, bottom, grain left, grain top)`, in pixels of a
+    texture PLAIN_OF wide, the right and the bottom not in it. A box is filled from the paint on its four sides, each
+    smoothed along itself, as a Coons patch is: so it must lie in plain paint, clear of what it paints out and of any
+    lining. It then takes the grain of the plain paint whose corner the box names, which is that paint less its own blur,
+    or the box would be a smooth patch in paint that is not."""
+    from PIL import ImageFilter
+    k = base.shape[1] / PLAIN_OF
+    out = base.copy()
+
+    def along(line):
+        pad = PLAIN_EDGE // 2
+        line = np.concatenate([line[:1].repeat(pad, 0), line, line[-1:].repeat(pad, 0)])
+        return np.stack([np.convolve(line[:, c], np.full(PLAIN_EDGE, 1 / PLAIN_EDGE), 'valid') for c in range(3)], axis=1)
+
+    for box in boxes:
+        x0, y0, x1, y1, gx, gy = (int(round(v * k)) for v in box)
+        nx, ny = x1 - x0, y1 - y0
+        top, bottom = along(base[y0 - 1, x0:x1]), along(base[y1, x0:x1])
+        left, right = along(base[y0:y1, x0 - 1]), along(base[y0:y1, x1])
+        u, v = ((np.arange(nx) + .5) / nx)[None, :, None], ((np.arange(ny) + .5) / ny)[:, None, None]
+        corners = ((1 - u) * (1 - v) * (top[0] + left[0]) + u * (1 - v) * (top[-1] + right[0]) +
+                   (1 - u) * v * (bottom[0] + left[-1]) + u * v * (bottom[-1] + right[-1])) / 2
+        fill = (1 - v) * top[None] + v * bottom[None] + (1 - u) * left[:, None] + u * right[:, None] - corners
+        paint = base[gy:gy + ny, gx:gx + nx]
+        soft = Image.fromarray((paint * 255 + .5).astype(np.uint8)).filter(ImageFilter.GaussianBlur(PLAIN_GRAIN))
+        out[y0:y1, x0:x1] = np.clip(fill + paint - np.asarray(soft).astype(float) / 255, 0, 1)
+    return out
+
+
+LETTER = 0.6            # a pixel whose least channel is over this is white lettering, on a paint that is darker
+LETTER_EDGE = 3         # how far about such a pixel its soft edge reaches, in pixels of a texture PLAIN_OF wide
+LETTER_ROUNDS = 400     # how many times the paint about a letter is drawn in over it
+
+
+def unletter(base, boxes):
+    """The base colour with the white lettering in each box painted out: `(left, top, right, bottom)`, in pixels of a
+    texture PLAIN_OF wide. Only a letter's own pixels are painted, and their soft edge: the paint about each stroke is
+    drawn in over it, each pixel the mean of the four beside it, until it is still, so that the planks between the
+    letters stay as they are. Each painted pixel then takes the grain of one of the box's others, by chance, of those
+    whose grain is the paint's and not a plank's groove or a speck, or the strokes would be read as smooth paint. A box's
+    edge must be clear of its lettering."""
+    from PIL import ImageFilter
+    k = base.shape[1] / PLAIN_OF
+    out = base.copy()
+    rng = np.random.default_rng(1918)
+    for box in boxes:
+        x0, y0, x1, y1 = (int(round(v * k)) for v in box)
+        paint = out[y0:y1, x0:x1].copy()
+        letter = paint.min(axis=2) > LETTER
+        for _ in range(int(np.ceil(LETTER_EDGE * k))):
+            wide = letter.copy()
+            wide[1:] |= letter[:-1]; wide[:-1] |= letter[1:]; wide[:, 1:] |= letter[:, :-1]; wide[:, :-1] |= letter[:, 1:]
+            letter = wide
+        if letter[0].any() or letter[-1].any() or letter[:, 0].any() or letter[:, -1].any():
+            sys.exit('a box of lettering, %s, is not clear of it at its edge' % (box,))
+        paint[letter] = np.median(paint[~letter], axis=0)
+        for _ in range(LETTER_ROUNDS):
+            mean = paint.copy()
+            mean[1:-1, 1:-1] = (paint[:-2, 1:-1] + paint[2:, 1:-1] + paint[1:-1, :-2] + paint[1:-1, 2:]) / 4
+            paint[letter] = mean[letter]
+        soft = Image.fromarray((paint * 255 + .5).astype(np.uint8)).filter(ImageFilter.GaussianBlur(PLAIN_GRAIN))
+        grain = (paint - np.asarray(soft).astype(float) / 255)[~letter]
+        grain = grain[np.abs(grain).max(axis=1) <= 3 * np.median(np.abs(grain))]    # less the grooves and the specks
+        paint[letter] += grain[rng.integers(0, len(grain), int(letter.sum()))]
+        out[y0:y1, x0:x1] = np.clip(paint, 0, 1)
+    return out
+
+
+def colour_maps(js, binary, size, gain, boxes=(), lettered=()):
+    """The model's base colour, its normal map (DirectX) and its specularmap. `boxes` are painted out of the base
+    colour, by plain(), and the white lettering in `lettered`, by unletter()."""
     material = js['materials'][0]
     pbr = material.get('pbrMetallicRoughness', {})
     # the order of the file's textures is the exporter's, and not always base colour, roughness and metal, then normal
@@ -384,6 +471,7 @@ def colour_maps(js, binary, size, gain):
 
     if gain is None:
         gain = GAIN_LUMA / max(float((base @ np.array([0.3, 0.59, 0.11])).mean()), 1e-3)
+    base = unletter(plain(base, boxes), lettered)       # after the gain is found, which is the model's as it came
     diffuse = np.clip(base * gain * (1 - 0.5 * metal), 0, 1)
     specular = np.clip((1 - rough) * ((1 - metal) * 0.5 + metal * base), 0, 1)
     normal[..., 1] = 1 - normal[..., 1]             # OpenGL's green up, DirectX's down
@@ -496,7 +584,7 @@ def main():
                           'pivot': [xs[k], 0.0, heights[k]], 'axis': [0, 1, 0], 'radius': radii[k]})
 
     # materials
-    diffuse, normal, specular = colour_maps(js, binary, args.size, spec['gain'])
+    diffuse, normal, specular = colour_maps(js, binary, args.size, spec['gain'], spec.get('plain', ()), spec.get('unlettered', ()))
     write_jpeg(Image.fromarray((normal * 255 + .5).astype(np.uint8)), os.path.join(out, 'body_norm.jpg'))
     write_jpeg(Image.fromarray((specular[..., 0] * 255 + .5).astype(np.uint8)), os.path.join(out, 'body_spec.jpg'))
     own = spec['own']
@@ -570,8 +658,8 @@ def main():
         'length': round(float(hi[0] - lo[0]), 1),
         'speed': spec['speed'],
     }
-    # a boat's handling, where the type's own is not the default
-    for key in ('radius', 'gap', 'accel', 'brake'):
+    # the loop that it is heard by, of sounds/, where it has one; and a boat's handling, where the type's own is not the default
+    for key in ('sound', 'radius', 'gap', 'accel', 'brake'):
         if key in spec:
             data[key] = spec[key]
     if variants:

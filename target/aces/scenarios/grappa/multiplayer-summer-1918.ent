@@ -1722,3 +1722,109 @@ Two complete the objective; 10 objective points ends the match."
 }
 
 // End of the parked aircraft.
+
+// The trucks and the trains, by src/tools/aces_traffic.py
+// the convoy from Casoni
+{
+	"classname" "func_vehicle_team1"
+	"vehicle" "liberty-truck"
+	"group" "convoy1_1"
+	"origin" "-5612.1 -8409.7 153.8"
+	"angle" "181"
+	"target" "r2f14"
+}
+{
+	"classname" "func_vehicle_team1"
+	"vehicle" "liberty-truck"
+	"group" "convoy1_1"
+	"origin" "-5598.1 -8409.3 153.9"
+	"angle" "181"
+	"target" "r2f14"
+}
+{
+	"classname" "func_vehicle_team1"
+	"vehicle" "liberty-truck"
+	"group" "convoy1_1"
+	"origin" "-5584.1 -8409.0 154.0"
+	"angle" "181"
+	"target" "r2f14"
+}
+
+// the convoy from Cornuda
+{
+	"classname" "func_vehicle_team1"
+	"vehicle" "liberty-truck"
+	"group" "convoy1_2"
+	"origin" "8735.4 -8103.5 124.0"
+	"angle" "102"
+	"target" "r39f15"
+}
+{
+	"classname" "func_vehicle_team1"
+	"vehicle" "liberty-truck"
+	"group" "convoy1_2"
+	"origin" "8738.3 -8117.3 124.0"
+	"angle" "102"
+	"target" "r39f15"
+}
+{
+	"classname" "func_vehicle_team1"
+	"vehicle" "liberty-truck"
+	"group" "convoy1_2"
+	"origin" "8741.1 -8131.0 124.0"
+	"angle" "102"
+	"target" "r39f15"
+}
+
+// the convoy from Quero
+{
+	"classname" "func_vehicle_team2"
+	"vehicle" "german-lorry"
+	"group" "convoy2_1"
+	"origin" "4160.8 4452.4 247.7"
+	"angle" "280"
+	"target" "r27f12"
+}
+{
+	"classname" "func_vehicle_team2"
+	"vehicle" "german-lorry"
+	"group" "convoy2_1"
+	"origin" "4158.3 4466.2 247.9"
+	"angle" "280"
+	"target" "r27f12"
+}
+{
+	"classname" "func_vehicle_team2"
+	"vehicle" "german-lorry"
+	"group" "convoy2_1"
+	"origin" "4155.8 4479.9 248.2"
+	"angle" "280"
+	"target" "r27f12"
+}
+
+// the convoy from Segusino
+{
+	"classname" "func_vehicle_team2"
+	"vehicle" "german-lorry"
+	"group" "convoy2_2"
+	"origin" "6852.0 2372.3 170.8"
+	"angle" "180"
+	"target" "r34f3"
+}
+{
+	"classname" "func_vehicle_team2"
+	"vehicle" "german-lorry"
+	"group" "convoy2_2"
+	"origin" "6866.0 2372.4 170.9"
+	"angle" "180"
+	"target" "r34f3"
+}
+{
+	"classname" "func_vehicle_team2"
+	"vehicle" "german-lorry"
+	"group" "convoy2_2"
+	"origin" "6880.0 2372.4 170.9"
+	"angle" "180"
+	"target" "r34f3"
+}
+// The end of the trucks and the trains

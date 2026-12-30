@@ -28,6 +28,9 @@ and Aces: Wind in the Wires for what was changed. The file's own metadata says t
 - Its wheels are cut out of the mesh, as the faces within the flange's reach of each of the three axles that are in the
   band of the track that the wheels are in: `wheels_front.obj`, `wheels_middle.obj` and `wheels_rear.obj` are the driving
   wheels, which the client turns as the engine rolls, and `hull.obj` is what is left, with the coupling rods, which do not
-  turn. `jinty.obj` is the whole of it, which is drawn from afar. Its paint is of British Railways' (lined black, with the
-number 47606 and the emblem of 1949 on it), where the engine's own are of the war's; and the class itself was built from 1924,
-from the Midland's design of 1899, which it follows closely. It stands for the Midland's in the war.
+  turn. `jinty.obj` is the whole of it, which is drawn from afar.
+- The model's paint is British Railways' lined black, with the emblem of 1949 on each tank and the number 47606 on each side
+  of the cab, neither of which the war saw. The script paints the four out of the base colour, each box filled from the black
+  about it with that black's grain (`plain` in its entry), so no skin wears them: the engine has no number and no
+  lettering. The red and white lining stays, as the model has it. The class itself was built from 1924, from the Midland's
+  design of 1899, which it follows closely: it stands for the Midland's in the war.
