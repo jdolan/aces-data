@@ -80,7 +80,15 @@ def ours(name):
         if len(f) > 1 and f[0] == "roughness":
             roughness = f[1]
     steps = flow.build(name, s, DIRS, exists=lambda p: os.path.exists(os.path.join(MAPS, p)), roughness=roughness, share=0)
-    return [[(st.program, st.args) for st in step.stages] for step in steps]
+    return [[(st.program, without_bridges(st.args)) for st in step.stages] for step in steps]
+
+
+def without_bridges(args):
+    # the old Makefile's chart didn't draw the bridges, so its golden steps don't name them
+    if args[0] != "chart" or "--bridges" not in args:
+        return args
+    i = args.index("--bridges")
+    return args[:i] + args[i + 2:]
 
 
 def flat(pipelines):
@@ -126,6 +134,15 @@ class SharingTest(unittest.TestCase):
 
 
 class BridgesLayerTest(unittest.TestCase):
+
+    def test_the_chart_draws_the_same_bridges_that_bridgefu_builds(self):
+        for how in ("layer", True):
+            s = json.load(open(os.path.join(MAPS, "verdun.json")))
+            s["bridges"] = how
+            steps = {st.name: st for st in flow.build("verdun", s, DIRS, exists=lambda p: True)}
+            bridgefu = [st for st in steps["map"].stages if st.program == "bridgefu"][0].args
+            drawn = steps["chart"].stages[0].args
+            self.assertEqual(drawn[drawn.index("--bridges") + 1], bridgefu[bridgefu.index("--bridges") + 1])
 
     def test_bridges_from_the_layer_are_made_after_the_painting_is_read_and_read_by_bridgefu(self):
         s = json.load(open(os.path.join(MAPS, "verdun.json")))

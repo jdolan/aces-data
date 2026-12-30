@@ -114,6 +114,7 @@ def build(name, s, dirs, exists=os.path.exists, roughness=None, pixels=GROUND_PI
     terrain = img("houses") if s.get("aerodromes") else img("terrain")
     city = img("town") if s.get("town") else img("city")
 
+    bridges_file = img("bridges", "json") if s.get("bridges") == "layer" else os.path.join(dirs.src, "%s-bridges.json" % name)
     rails_file = scenario("_rails.ent")
     rails = ["--rails", rails_file] if s.get("rails") and exists(rails_file) else []
     grade = ["--rail-footprint", img("grade")] if s.get("rails_grade") else []
@@ -173,7 +174,7 @@ def build(name, s, dirs, exists=os.path.exists, roughness=None, pixels=GROUND_PI
             "--trees", chart("trees.png")] + flags(s["terraces"], dirs, "terraces")))
     pipe.append(Stage("standinfu", ["--buildings", buildings, "--atlas", img("standin")]))
     if s.get("bridges"):
-        pipe.append(Stage("bridgefu", ["--bridges", img("bridges", "json") if s["bridges"] == "layer" else os.path.join(dirs.src, "%s-bridges.json" % name)]))
+        pipe.append(Stage("bridgefu", ["--bridges", bridges_file]))
     if s.get("skin"):
         pipe.append(Stage("skinfu", ["--lines", rails_file] + (["--roads", roads_file] if exists(roads_file) else []) + [
             "--models", "%s/models/mapobjects/rails/%s" % (game, name)]))
@@ -199,7 +200,7 @@ def build(name, s, dirs, exists=os.path.exists, roughness=None, pixels=GROUND_PI
     steps.append(Step("chart", [Stage("terrainfu", [
         "chart", img("heightmap"), chart("chart.jpg"), "--size", str(size), str(size), "--z-range"] + z + [
         "--terrain", img("terrain"), "--front", img("front"), "--map", mapfile, "--buildings", buildings,
-        "--pixels", str(CHART_PIXELS)] + rails)]))
+        "--pixels", str(CHART_PIXELS)] + rails + (["--bridges", bridges_file] if s.get("bridges") else []))]))
     if not s.get("blocks"):
         steps.append(Step("teams", [Stage("terrainfu", [
             "teams", img("front"), chart("teams.dat"), "--size", str(size), "--scenario", scenario("sortie-template.ent"),
