@@ -1,4 +1,4 @@
-"""The .map in TrenchBroom's layers: terrain, ring, buildings, bridges and track, so that one can be hidden or selected when the map is opened.
+"""The .map in TrenchBroom's layers: terrain, ring, buildings, bridges and rails, so that one can be hidden or selected when the map is opened.
 
 A layer is a `func_group` entity with `_tb_type` `_tb_layer`, a `_tb_name` and a `_tb_id`; the brushes of the layer are its own, and every other entity in it
 carries `_tb_layer` with that id. quemap reads them (`ParseLayers` and `LayerForEntity` in src/quemap/map.c) and merges a `func_group`'s brushes into the
@@ -9,7 +9,7 @@ Which layer a thing is in is the stage that made it. The runner shows each stage
 stage whose map held it, and an entity in that of the stage after which it was first there.
 """
 
-LAYERS = (("terrain", 0), ("ring", 1), ("buildings", 2), ("bridges", 3), ("track", 4))  # name, sort index: the order TrenchBroom lists them in
+LAYERS = (("terrain", 0), ("ring", 1), ("buildings", 2), ("bridges", 3), ("rails", 4))  # name, sort index: the order TrenchBroom lists them in
 ID = {name: str(i + 1) for i, (name, _) in enumerate(LAYERS)}
 FILE_ORDER = ("terrain", "buildings", "ring")  # the order of worldspawn's brushes, which the layers' file order keeps
 BUILDINGS = ("aces/buildings-standin", "common/hull")

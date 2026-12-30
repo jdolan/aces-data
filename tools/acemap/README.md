@@ -39,10 +39,17 @@ aerodromes, bridges and their checks.
 ## Layers
 
 With `"layers": true` in a map's settings the `.map` is written in TrenchBroom's layers, so that one can be hidden or selected when the map is opened: `terrain`,
-`ring`, `buildings`, `bridges` and `track`. A layer is a `func_group` with `_tb_type` `_tb_layer`, a `_tb_name`, a `_tb_id` and a `_tb_layer_sort_index`; its brushes
+`ring`, `buildings`, `bridges` and `rails`. A layer is a `func_group` with `_tb_type` `_tb_layer`, a `_tb_name`, a `_tb_id` and a `_tb_layer_sort_index`; its brushes
 are its own, and every other entity in it carries `_tb_layer` with the id. quemap reads them and merges a `func_group`'s brushes into the world, after worldspawn's own, in
 the order of the file: worldspawn is left with none, and the layers that hold brushes come in the order that they were in.
 
 What is in which layer is the stage that made it: the runner shows each stage's map to `layers.Marks`, and a layer's brushes are worldspawn's up to the count after
 its last stage (not counting the map's own sky box, which the ring takes out), an entity is in the layer of the stage after which it first stood. It is done as the
 last act of the `map` step, so a map's layers need its whole pipeline in one run.
+
+## Water, rails and bridges from the painting
+
+Verdun's file holds them (a map is converted by `retrofit.py`, once): `"xcf": {"water_depth": true}` reads the layer `water`'s opacity as the water's depth and
+`"terrain": {"water_depth": 5}` lays the brushes from it: the heightmap under the water is its surface, the bed lies 5 units under it where the opacity is full. Nothing is
+planned, and `terrainfu brushes` says where water stands over its bank. `"rails_grade": "layer"` has the cuttings and banks in the layer `heightmap-rails`, and
+`"bridges": "layer"` makes the decks from the strokes of the layer `bridges` (`terrainfu bridges --strokes`, with its warnings) instead of `<map>-bridges.json`.

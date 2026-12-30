@@ -53,6 +53,12 @@ def golden(name):
 def ours(name):
     s = json.load(open(os.path.join(MAPS, name + ".json")))
     s.pop("layers", None)  # the old Makefile has no such step
+    if name == "verdun":
+        # its water, rails and bridges are the painting's layers now; the old Makefile read the planner's, `terrainfu railgrade` and the bridges file
+        s.pop("xcf", None)
+        s["bridges"], s["rails_grade"] = True, True
+        s["terrain"] = dict(s["terrain"], water_river_depth=5)
+        s["terrain"].pop("water_depth")
     game = os.path.join(MAPS, DIRS.game)
     roughness = None
     mat = os.path.join(game, "textures", name, "ground.mat")
@@ -104,3 +110,18 @@ class SharingTest(unittest.TestCase):
                 args = st.stages[0].args
                 self.assertEqual(args[args.index("--share") + 1], "4")
                 self.assertEqual("--share-last" in args, st.name == prefix + flow.SEASONS[-1])
+
+
+class BridgesLayerTest(unittest.TestCase):
+
+    def test_bridges_from_the_layer_are_made_after_the_painting_is_read_and_read_by_bridgefu(self):
+        s = json.load(open(os.path.join(MAPS, "verdun.json")))
+        s["bridges"] = "layer"
+        steps = {st.name: st for st in flow.build("verdun", s, DIRS, exists=lambda p: True)}
+        made = [st for st in steps["images"].stages if st.args[0] == "bridges"]
+        self.assertEqual(len(made), 1)
+        self.assertIn("--strokes", made[0].args)
+        self.assertIn("--rails-mask", made[0].args)
+        self.assertIn("--road-width", made[0].args)
+        bridgefu = [st for st in steps["map"].stages if st.program == "bridgefu"][0]
+        self.assertEqual(bridgefu.args[1], made[0].args[2])

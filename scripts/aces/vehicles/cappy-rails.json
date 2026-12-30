@@ -1,5 +1,5 @@
-// Cappy's railways: the layer `rails` of cappy.xcf is the railway, drawn, and `make rails-cappy` lays the track along it (terrainfu railnet --drawn); `make check-rails-cappy` reads the
-// track back against it. This file says what a drawing cannot, each line's name and team, and the points below are the line as it is drawn, for where the layer has not been drawn.
+// Cappy's railways: the layer `rails` of cappy.xcf is the railway, drawn, and `make rails-cappy` lays the rails along it (terrainfu railnet --drawn); `make check-rails-cappy` reads the
+// rails back against it. This file says what a drawing cannot, each line's name and team, and the points below are the line as it is drawn, for where the layer has not been drawn.
 // West (team 1): in from the west edge past the aerodrome and two villages and on the gentlest way, 8.3 km (worst grade 4.2% over 200 m, mean 1.8%), to a railhead 250 m short of the
 // village at (-860, 1819). Jay chose it (28 Dec): a first drawing that ran straight to the village climbed to 18% over 200 m, and no way within 300 units of it was flatter than 7.9%.
 // East (team 2): in from the east edge along the plain, through two villages, to a railhead 2 km short of the front.

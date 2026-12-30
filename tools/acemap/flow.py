@@ -29,7 +29,7 @@ TREELINE_MARGIN = 800
 Stage = namedtuple("Stage", "program args layer", defaults=(None,))  # layer: what the stage adds to the map, for the layers of its .map
 Step = namedtuple("Step", "name stages output layers", defaults=(None, False))  # output: the file that the last stage writes; layers: put it in layers there
 # the layer of what each stage of the map's pipeline adds: its brushes to worldspawn, and its entities
-LAYER_OF = {("terrainfu", "brushes"): "terrain", ("terrainfu", "ring"): "ring", ("bridgefu", None): "bridges", ("skinfu", None): "track"}
+LAYER_OF = {("terrainfu", "brushes"): "terrain", ("terrainfu", "ring"): "ring", ("bridgefu", None): "bridges", ("skinfu", None): "rails"}
 BUILDERS = ("sceneryfu", "blockfu", "londonfu", "terracefu", "standinfu")
 
 # what a map's settings may say: any other is refused, not built differently
@@ -123,9 +123,14 @@ def build(name, s, dirs, exists=os.path.exists, roughness=None, pixels=GROUND_PI
     steps = []
 
     xcf = ["xcf", os.path.join(dirs.src, "%s.xcf" % name), images, "--size", str(size)] + flags(s.get("xcf"), dirs, "xcf") + rails
-    if s.get("rails_grade"):
+    if s.get("rails_grade") is True:  # "layer": the painting's layer heightmap-rails holds the grading already
         xcf += ["--grade-rails", "--z-range"] + z
-    steps.append(Step("images", [Stage("terrainfu", xcf)]))
+    images_stages = [Stage("terrainfu", xcf)]
+    if s.get("bridges") == "layer":
+        # the decks are the strokes of the painting's layer `bridges`, with the width of the road or rails that each joins
+        images_stages.append(Stage("terrainfu", ["bridges", img("terrain"), img("bridges", "json"), "--strokes", img("bridges"), "--size", str(size)]
+                                   + road_widths + (["--rails-mask", img("rails")] if s.get("rails") else [])))
+    steps.append(Step("images", images_stages))
 
     if s.get("town"):
         steps.append(Step("town", [Stage("terrainfu", ["town", img("city"), img("town"), "--size", str(size), str(size)] + flags(s["town"], dirs, "town"))]))
@@ -168,7 +173,7 @@ def build(name, s, dirs, exists=os.path.exists, roughness=None, pixels=GROUND_PI
             "--trees", chart("trees.png")] + flags(s["terraces"], dirs, "terraces")))
     pipe.append(Stage("standinfu", ["--buildings", buildings, "--atlas", img("standin")]))
     if s.get("bridges"):
-        pipe.append(Stage("bridgefu", ["--bridges", os.path.join(dirs.src, "%s-bridges.json" % name)]))
+        pipe.append(Stage("bridgefu", ["--bridges", img("bridges", "json") if s["bridges"] == "layer" else os.path.join(dirs.src, "%s-bridges.json" % name)]))
     if s.get("skin"):
         pipe.append(Stage("skinfu", ["--lines", rails_file] + (["--roads", roads_file] if exists(roads_file) else []) + [
             "--models", "%s/models/mapobjects/rails/%s" % (game, name)]))

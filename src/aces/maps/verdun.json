@@ -7,10 +7,11 @@
   "band": [-8, 3],
   "settled": true,
   "aerodromes": {"preset": "verdun", "wade": "f1"},
+  "xcf": {"heightmap_pixels": 0, "water_depth": true},
   "roads": {"road_width": [6, 8]},
-  "bridges": true,
+  "bridges": "layer",
   "rails": true,
-  "rails_grade": true,
+  "rails_grade": "layer",
   "skin": true,
   "terrain": {
     "cell": 188,
@@ -21,7 +22,7 @@
     "base": -64,
     "sky_box": 6000,
     "water_margin": 2,
-    "water_river_depth": 5
+    "water_depth": 5
   },
   "buildings": {"city_density": 0.1},
   "terraces": {
