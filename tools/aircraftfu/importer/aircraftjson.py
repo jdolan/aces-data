@@ -113,12 +113,12 @@ def build(name, cfg, out, res, wheel, hub, centre, assign, like):
     lines.append('  "mass": %s,  // %s' % (fmt(mass), 'told' if 'mass' in cfg else 'estimated: ' + str(cfg.get('like')) + '\'s wing loading'))
     lines.append('  "emptyMass": %s,' % fmt(empty))
     for k in ('crew', 'bullets'):
-        lines.append('  "%s": %s,' % (k, fmt(lk.get(k, 1))))
+        lines.append('  "%s": %s,  // %s' % (k, fmt(cfg.get(k, lk.get(k, 1))), 'told' if k in cfg else est))
     lines.append('  "wingArea": %s,' % fmt(wing_area))
     lines.append('  "bounds": %s,' % fmt(bounds))
     lines.append('  "engine": %s,  // %s' % (fmt(cfg.get('engine', lk.get('engine'))), 'told' if 'engine' in cfg else est))
     for k in ('power', 'fuel'):
-        lines.append('  "%s": %s,  // %s' % (k, fmt(lk.get(k, 0)), est))
+        lines.append('  "%s": %s,  // %s' % (k, fmt(cfg.get(k, lk.get(k, 0))), 'told' if k in cfg else est))
     for k in ('stallSpeed', 'maxSpeed', 'climbRate', 'climbSpeed', 'ceiling', 'vne'):
         if k in lk:
             val = round(lk[k] * speed, 2) if k in ('stallSpeed', 'maxSpeed', 'vne') else lk[k]

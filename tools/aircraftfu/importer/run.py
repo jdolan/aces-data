@@ -53,7 +53,7 @@ def main(argv):
     name = os.path.basename(out)
     os.makedirs(out, exist_ok=True)
     told, guessed, defaulted, failed, missing = [], [], [], [], []
-    for k in ('title', 'nations', 'like', 'span', 'mass', 'emptyMass', 'guns', 'drop', 'engine', 'seat', 'seats', 'cut', 'nose', 'mounts'):
+    for k in ('title', 'nations', 'like', 'span', 'mass', 'emptyMass', 'guns', 'drop', 'engine', 'seat', 'seats', 'cut', 'nose', 'mounts', 'power', 'fuel', 'crew', 'bullets'):
         if k in cfg:
             told.append(k)
 
@@ -105,6 +105,9 @@ def main(argv):
     wheel = None
     if os.path.exists(os.path.join(out, 'wheels.obj')):
         wheel = hinges.wheels(os.path.join(out, 'wheels.obj'))
+        stray = checks.wheels_clean(os.path.join(out, 'wheels.obj'), wheel)
+        if stray:
+            failed.append('wheels: %d vertices lie beyond the tyre\'s radius from the axle (a strut or a fork taken with a wheel turns with it): tighten the box' % stray)
         low, aflow = checks.wheels_on_ground(os.path.join(out, 'wheels.obj'), airframe)
         if low > aflow + 0.05:
             failed.append('wheels: the lowest point of the airframe is %.2f m below the tyres' % (low - aflow))
