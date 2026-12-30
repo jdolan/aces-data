@@ -44,6 +44,8 @@ Usage: python3 scripts/aces/ac2obj.py <model.ac> <out dir> <name> [options]
   --drop REGEX         leave out objects whose path (file/parent/.../name) matches. Repeatable. A
                        name repeated among siblings is numbered in the path from its second: name#2.
   --propeller REGEX    write the objects whose path matches to propeller.obj
+  --part STEM=REGEX    write the objects whose path matches to STEM.obj, in the airframe's coordinates (a control
+                       surface, a wheel). Repeatable.
   --hub=X,Y,Z          the hub, as the spin animation's <center>, in FlightGear metres as --add;
                        by default, the centre of the propeller's bounds
   --one-sided REGEX    write the matching objects' two-sided surfaces once, facing as authored.
@@ -460,6 +462,7 @@ def main():
     ap.add_argument('--add', action='append', default=[])
     ap.add_argument('--drop', action='append', default=[])
     ap.add_argument('--propeller')
+    ap.add_argument('--part', action='append', default=[])
     ap.add_argument('--hub')
     ap.add_argument('--one-sided', action='append', default=[])
     ap.add_argument('--decimate', action='append', default=[])
@@ -498,6 +501,7 @@ def main():
     drops = [re.compile(r) for r in args.drop]
     one_sided = [re.compile(r) for r in args.one_sided]
     propeller = re.compile(args.propeller) if args.propeller else None
+    named_parts = [(p.partition('=')[0], re.compile(p.partition('=')[2])) for p in args.part]
     decimations = []
     for d, open_ in [(d, False) for d in args.decimate] + [(d, True) for d in args.decimate_open]:
         r, _, f = d.rpartition('=')
@@ -568,7 +572,7 @@ def main():
 
                 gather(o, m)
                 crease = min(creases, default=o.crease)
-            is_prop = bool(propeller and propeller.search(o.path))
+            is_prop = bool(propeller and propeller.search(o.path)) or next((stem for stem, r in named_parts if r.search(o.path)), False)
             for (t, tint, smooth, two, glass), tris in groups.items():
                 if fraction is not None:
                     before = len(tris)
@@ -590,7 +594,10 @@ def main():
 
         visit(world, at)
 
-    if propeller and not any(p[1] for p in parts):
+    for stem, r in named_parts:
+        if not any(p[1] == stem for p in parts):
+            fail('no object matches --part %s=%s' % (stem, r.pattern))
+    if propeller and not any(p[1] is True for p in parts):
         fail('no object matches --propeller %s' % args.propeller)
 
     # Game coordinates, scaled; the airframe's origin is the centre of the whole aircraft's bounds.
@@ -670,9 +677,9 @@ def main():
         textures[None] = ('palette', palette.convert('RGBA'))
 
     # Each output's triangles by material, in game coordinates, wound for the OBJ's mirroring write.
-    outputs = {False: collections.defaultdict(list), True: collections.defaultdict(list)}
+    outputs = collections.defaultdict(lambda: collections.defaultdict(list))
     for path, is_prop, tex, tint, glass, tris in parts:
-        origin = hub if is_prop else centre
+        origin = hub if is_prop is True else centre
         material = textures[texture_key(tex, tint, glass)][0]
         uv = None if tex else (0.5, 0.5) if glass is not None else palette_uv[colour(tint[1])]
         for ps, uvs, ns in tris:
@@ -719,7 +726,10 @@ def main():
     source = ', '.join(os.path.basename(f) for f, *_ in files)
     write(os.path.join(args.out, args.name + '.obj'), outputs[False],
           '%s from %s by scripts/aces/ac2obj.py' % (args.name, source))
-    if outputs[True]:
+    for stem in sorted(k for k in outputs if isinstance(k, str)):
+        write(os.path.join(args.out, stem + '.obj'), outputs[stem],
+              '%s of %s from %s by scripts/aces/ac2obj.py' % (stem, args.name, source))
+    if outputs.get(True):
         write(os.path.join(args.out, 'propeller.obj'), outputs[True],
               'propeller of %s from %s by scripts/aces/ac2obj.py, its hub at the origin' % (args.name, source))
 
