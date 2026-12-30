@@ -48,3 +48,4 @@
 - `occlusion/lib.sh`: A scratch client game with a camera for pictures, into pics/lib; the source is restored.
 - `occlusion/pairs.py`: pairs.py OUT "label|name/shot" ...: each row before on the left and after on the right, the console lines cropped.
 - `occlusion/shots.sh`: shots.sh <label> <data target dir> <aircraft> <team> <spawn> <shot list file>
+- `thin/cracklook.py`: a sheet of the places where probe.py saw sky through a crack, drawn from the models before and after (used by mend/cracksheet.py)
