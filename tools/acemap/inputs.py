@@ -28,11 +28,8 @@ def files(name, src=SRC, game=GAME):
     """The files that map `name`'s build reads, as paths that exist, in a fixed order."""
     out = [os.path.join(src, name + ".xcf"), os.path.join(src, name + ".json")]
     with open(os.path.join(src, name + ".json")) as f:
-        settings = json.load(f)
-    beside = set()
-    for value in settings.values():
-        if isinstance(value, str):
-            beside.update(re.findall(r"\$\(SRC\)/([^\s\"']+)", value))
+        text = f.read()
+    beside = set(re.findall(r"\$\(SRC\)/([^\s\"']+)", text))
     for extra in ("%s-bridges.json" % name, "%s-landmarks.json" % name):
         if os.path.exists(os.path.join(src, extra)):
             beside.add(extra)

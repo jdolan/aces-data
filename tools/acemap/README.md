@@ -2,7 +2,13 @@
 
 `acemap MAP.xcf -o MAP.map` builds a map: its `.map`, its charts and its pictures, in one process. Step 1 of `plans/acemap.md`.
 
-- The settings are `<map>.json` beside the `.xcf`: what the map's lines in `src/aces/maps/Makefile` hold, under their names in lower case.
+- The settings are `<map>.json` beside the `.xcf`. A section is the options of one of the tools, as named values, not a command line: `"ground": {"cell": 184,
+  "preset": "picardy", "front_relief": 3.55}` is `terrainfu ground --cell 184 --preset picardy --front-relief 3.55`. A name is the option's, its dashes as
+  underscores; a value is a number or a word, a list for an option of several values (`"road_width": [6, 8]`), `true` for an option alone, and a list of lists
+  for an option given more than once (`"village": [[247, -2069], [-1233, -3493]]`); `$(GAME)`, `$(IMAGES_DIR)` and `$(SRC)/` are filled in. `z`, `band` and
+  `ring_z` are lists of numbers. A section names the options of the tools that it is for (`options.py` lists which), and each tool's own parser says what it has, so a
+  name it does not know is an error before anything is built: `cappy.json: "ground" has no option "front_relieff" in terrainfu ground; did you mean "front_relief"?`
+  A setting that acemap does not have is one too. A command line in a section is refused.
   `$(GAME)` and `$(IMAGES_DIR)` mean there what they mean in the Makefile. Cappy's and Verdun's are written; a map that sets something `flow.py` does
   not know yet (blocks, houses, a survey, ruins) is refused, not built differently.
 - `flow.py` is the build as data: `build(name, settings, dirs)` returns the steps in order, each a pipeline of stages (a program of quetoo's tools and
