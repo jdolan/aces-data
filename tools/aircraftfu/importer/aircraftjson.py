@@ -58,7 +58,8 @@ def build(name, cfg, out, res, wheel, hub, centre, assign, like):
         notes['defaulted'].append('emptyMass %d kg: the same share of the mass as %s' % (empty, cfg.get('like')))
     est = '(estimated: copied from %s)' % cfg.get('like')
     L = [None]
-    seat = cfg.get('seat')
+    seat = cfg.get('seat') or (cfg['seats'][0] if cfg.get('seats') else None)
+    seat = seat['origin'] if isinstance(seat, dict) else seat
     seatwhy = 'told'
     if not seat:
         seat, seatwhy = guess_seat(out, name, hub, centre, cfg)
@@ -130,7 +131,23 @@ def build(name, cfg, out, res, wheel, hub, centre, assign, like):
     lines.append('  "propellers": %s,' % fmt(props))
     if cfg.get('guns'):
         lines.append('  "guns": %s,' % fmt(cfg['guns']))
-    lines.append('  "seats": [ { "origin": %s } ],  // %s' % (fmt([round(float(x), 4) for x in seat]), seatwhy))
+    for mi, mt in enumerate(cfg.get('mounts') or []):
+        if 'hitBoxes' not in mt and cfg.get('seats') and len(cfg['seats']) > 1:
+            sx2, _, sz2 = (cfg['seats'][1]['origin'] if isinstance(cfg['seats'][1], dict) else cfg['seats'][1])
+            mt['hitBoxes'] = [{'mins': [round(sx2 - 0.4, 2), -0.3, round(sz2 + 0.05, 2)], 'maxs': [round(sx2 + 0.4, 2), 0.3, round(sz2 + 1.0, 2)]}]
+            notes['guessed'].append('mount %d: a gunner hit box 0.8 x 0.6 x 0.95 m over the second seat' % mi)
+    if cfg.get('mounts'):
+        lines.append('  "mounts": %s,  // told: its arcs are the Strutter\'s, estimated; acarcs.py writes them from a model' % fmt(cfg['mounts']))
+    if cfg.get('seats'):
+        entries = []
+        for i, sd in enumerate(cfg['seats']):
+            sd = sd if isinstance(sd, dict) else {'origin': sd}
+            if i and 'stance' not in sd:
+                sd = dict(sd, stance='standing')                   # an observer or gunner stands to his gun, as the Strutter's does
+            entries.append(fmt(sd))
+        lines.append('  "seats": [ %s ],  // told' % ', '.join(entries))
+    else:
+        lines.append('  "seats": [ { "origin": %s } ],  // %s' % (fmt([round(float(x), 4) for x in seat]), seatwhy))
     lines.append('  "hitBoxes": [')
     lines += ['    %s%s' % (fmt(b), ',' if i < len(boxes) - 1 else '') for i, b in enumerate(boxes)]
     lines.append('  ],')

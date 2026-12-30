@@ -68,8 +68,6 @@ def draw(items, path, size=700):
                 w = ((xs[1] - xs[0]) * (gy - ys[0]) - (gx - xs[0]) * (ys[1] - ys[0])) / d
                 inside = (u >= -0.02) & (w >= -0.02) & (u + w <= 1.02)
                 depth = (t[0, dz] + u * (t[1, dz] - t[0, dz]) + w * (t[2, dz] - t[0, dz])) * (1 if label != 'side' else -1)
-                if label == 'top':
-                    depth = -depth
                 better = inside & (depth > zb[gy, gx])
                 zb[gy[better], gx[better]] = depth[better]
                 img[gy[better], gx[better]] = (colour * shade).astype(np.uint8)

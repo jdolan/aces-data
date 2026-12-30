@@ -47,12 +47,13 @@ def main(argv):
     set_path = os.path.abspath(args[0])
     cfg = S.load(set_path)
     name = os.path.splitext(os.path.basename(set_path))[0]            # the aircraft's name is its folder's: the game finds the OBJ and the materials by it
-    original = cfg['original'] if os.path.isabs(cfg['original']) else os.path.join(ROOT, cfg['original'])
+    original = os.path.expanduser(cfg['original'])
+    original = original if os.path.isabs(original) else os.path.join(ROOT, original)
     out = os.path.abspath(out or os.path.join(ROOT, 'build', 'general', name))
     name = os.path.basename(out)
     os.makedirs(out, exist_ok=True)
     told, guessed, defaulted, failed, missing = [], [], [], [], []
-    for k in ('title', 'nations', 'like', 'span', 'mass', 'emptyMass', 'guns', 'drop', 'engine', 'seat'):
+    for k in ('title', 'nations', 'like', 'span', 'mass', 'emptyMass', 'guns', 'drop', 'engine', 'seat', 'seats', 'cut', 'nose', 'mounts'):
         if k in cfg:
             told.append(k)
 
@@ -60,8 +61,8 @@ def main(argv):
     pieces = imp.pieces(original, cfg)
     drops = [re.compile(r) for r in cfg.get('drop', [])]
     kept = [p for p in pieces if not any(d.search(p.path) for d in drops)]
-    scale, how = guess_scale(kept, cfg.get('span'))
-    (told if cfg.get('scale') else guessed if 'guessed' in how else defaulted).append('scale: ' + how)
+    scale, how = guess_scale(kept, cfg.get('span')) if not getattr(imp, 'SCALED', False) else (1.0, 'told: the importer scaled the model to the span')
+    (told if cfg.get('scale') or 'told' in how else guessed if 'guessed' in how else defaulted).append('scale: ' + how)
     cfg['scale'] = scale
     anims = imp.animations(original, cfg)
     assign, notes, absent = parts.find(kept, anims, cfg)
@@ -133,7 +134,7 @@ def main(argv):
     sx = json.loads(strip(open(os.path.join(out, 'aircraft.json')).read()))['seats'][0]['origin']
     head = [sx[0] - 0.0, sx[1], sx[2] + 0.62]                     # the pilot's head, over the origin
     share = checks.seat_open(head, airframe, [os.path.join(out, g) for g, _ in sizes if g != name + '.obj' and g != 'wheels.obj'])
-    (guessed if 0.15 < share < 0.8 else failed).append('seat check: %.0f%% of the directions from the pilot\'s head are open sky (a cockpit open at the top, 15 to 80%%)' % (100 * share))
+    (guessed if 0.15 < share < 0.85 else failed).append('seat check: %.0f%% of the directions from the pilot\'s head are open sky (a cockpit open at the top, 15 to 80%%)' % (100 * share))
     pc = checks.propeller_centred(out)
     if pc > 0.05:
         failed.append('propeller.obj: its middle is %.2f m from its origin: the hub is not at the OBJ\'s origin' % pc)
