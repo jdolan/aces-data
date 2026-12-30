@@ -3,14 +3,14 @@
   "size": 18000,
   "half": 9000,
   "z": [100, 400],
-  "xcf": {"heightmap_pixels": 4096},
+  "xcf": {"heightmap_pixels": 0, "water_depth": true},
   "front": {"pixels": 4096},
   "ground": {"cell": 120, "preset": "argonne", "front_relief": 3.55},
   "band": [-8, 3],
   "settled": true,
   "aerodromes": {"preset": "argonne"},
   "roads": {"road_width": [6, 8]},
-  "bridges": true,
+  "bridges": "layer",
   "rails": true,
   "skin": true,
   "terrain": {
@@ -22,7 +22,7 @@
     "base": 36,
     "sky_box": 6000,
     "water_margin": 2,
-    "water_river_depth": 5
+    "water_depth": 10
   },
   "buildings": {
     "city_density": 0.1,
