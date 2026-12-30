@@ -1,5 +1,5 @@
 """Builds scenarios/<map>/sortie-template.ent from the map's parts and scenarios: every aerodrome keeping every aircraft of its team,
-the balloons and the guns that the map's scenarios place (and a part, _guns.ent, if it has one, but for Cappy's, which holds a campaign day's: its template has the matches'), and a bomber raid from every
+the balloons and the guns that the map's scenarios place (and a part, _guns.ent, if it has one, but for Cappy's, which holds a campaign day's: its template has the matches'), the trucks and the trains of a part, _traffic.ent, where it has one, and a bomber raid from every
 field to the nearest enemy one, or the raids of a part, _raids.ent, where it has one. The base scenario lends its air starts and its patrols; a map that has no scenario
 yet has neither.
 
@@ -128,6 +128,9 @@ for tn in order:
 body+='\n// Guns.\n\n'+'\n'.join(gunsA+chains+gunsB)+'\n'
 if strip('_guns.ent') and MAP not in MATCH_GUNS: body+='\n'+strip('_guns.ent')+'\n'
 if strip('_nests.ent'): body+='\n// The machine guns along the front, by scripts/aces/nestline.py\n'+strip('_nests.ent')+'\n// The end of the machine guns along the front\n'
+# the trucks and the trains, which src/tools/aces_traffic.py in quetoo writes to the part and puts into the template too, all of them,
+# as the year is the player's to choose: marked, as it marks them, so that it puts them in place again
+if os.path.exists(D+'/_traffic.ent'): body+='\n// The trucks and the trains, by src/tools/aces_traffic.py\n'+read('_traffic.ent').split('\n\n',1)[1]+'// The end of the trucks and the trains\n'
 body+='\n// Raids.\n\n'+(strip('_raids.ent') or ('' if MAP in NO_RAIDS else flights()))
 for p in ('_world.ent','_landmarks.ent','_ambience.ent','_vegetation.ent'):
     s=strip(p)

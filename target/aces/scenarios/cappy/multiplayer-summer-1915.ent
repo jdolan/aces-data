@@ -1161,3 +1161,72 @@ Four completes the objective; 20 objective points ends the match."
 }
 
 // End of the parked aircraft.
+
+// The trucks and the trains, by src/tools/aces_traffic.py
+// the west line, from its end at west1
+{
+	"classname" "func_train_team1"
+	"consist" "jinty closed-rail-car closed-rail-car"
+	"origin" "-7957.5 3463.5 502.1"
+	"angle" "293"
+	"target" "west2"
+}
+// the east line, from its end at east1
+{
+	"classname" "func_train_team2"
+	"consist" "jinty closed-rail-car closed-rail-car"
+	"origin" "7929.9 -4735.2 477.5"
+	"angle" "186"
+	"target" "east2"
+}
+// the convoy from Cappy
+{
+	"classname" "func_vehicle_team2"
+	"vehicle" "german-lorry"
+	"group" "convoy2_1"
+	"origin" "7072.9 1183.1 416.8"
+	"angle" "350"
+	"target" "r16f1"
+}
+{
+	"classname" "func_vehicle_team2"
+	"vehicle" "german-lorry"
+	"group" "convoy2_1"
+	"origin" "7059.1 1185.4 418.0"
+	"angle" "350"
+	"target" "r16f1"
+}
+{
+	"classname" "func_vehicle_team2"
+	"vehicle" "german-lorry"
+	"group" "convoy2_1"
+	"origin" "7045.3 1187.8 419.1"
+	"angle" "350"
+	"target" "r16f1"
+}
+// the convoy from Cartigny
+{
+	"classname" "func_vehicle_team2"
+	"vehicle" "german-lorry"
+	"group" "convoy2_2"
+	"origin" "5815.4 -6865.0 556.8"
+	"angle" "39"
+	"target" "r15f37"
+}
+{
+	"classname" "func_vehicle_team2"
+	"vehicle" "german-lorry"
+	"group" "convoy2_2"
+	"origin" "5804.5 -6873.9 557.4"
+	"angle" "39"
+	"target" "r15f37"
+}
+{
+	"classname" "func_vehicle_team2"
+	"vehicle" "german-lorry"
+	"group" "convoy2_2"
+	"origin" "5793.7 -6882.8 558.1"
+	"angle" "39"
+	"target" "r15f37"
+}
+// The end of the trucks and the trains

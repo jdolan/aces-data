@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <!-- a train, side on: a tank engine with its chimney, its boiler and its cab, drawing a closed van. White, outlined
+       dark, so that the HUD tints it friend or foe -->
+  <rect x="2" y="24" width="22" height="20" rx="1.5" fill="#ffffff" stroke="#14141a" stroke-width="2.5"/>
+  <path d="M8,24 L8,44 M18,24 L18,44" stroke="#14141a" stroke-width="1.5"/>
+  <path d="M24,38 L29,38" stroke="#14141a" stroke-width="3"/>
+  <rect x="28" y="20" width="12" height="24" rx="1.5" fill="#ffffff" stroke="#14141a" stroke-width="2.5"/>
+  <rect x="31" y="24" width="6" height="7" fill="#14141a"/>
+  <rect x="38" y="28" width="23" height="16" rx="6" fill="#ffffff" stroke="#14141a" stroke-width="2.5"/>
+  <path d="M52,28 L51,17 L58,17 L57,28 Z" fill="#ffffff" stroke="#14141a" stroke-width="2.5" stroke-linejoin="round"/>
+  <rect x="43" y="22" width="6" height="6" rx="2.5" fill="#ffffff" stroke="#14141a" stroke-width="2.5"/>
+  <path d="M2,52 L62,52" stroke="#14141a" stroke-width="2.5"/>
+  <circle cx="10" cy="47" r="4.5" fill="#ffffff" stroke="#14141a" stroke-width="2.5"/>
+  <circle cx="19" cy="47" r="4.5" fill="#ffffff" stroke="#14141a" stroke-width="2.5"/>
+  <circle cx="34" cy="47" r="4.5" fill="#ffffff" stroke="#14141a" stroke-width="2.5"/>
+  <circle cx="45" cy="47" r="4.5" fill="#ffffff" stroke="#14141a" stroke-width="2.5"/>
+  <circle cx="56" cy="47" r="4.5" fill="#ffffff" stroke="#14141a" stroke-width="2.5"/>
+</svg>
