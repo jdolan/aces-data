@@ -74,7 +74,7 @@ base = [l for l in image.get_layers() if l.get_name() == "heightmap"][0]
 for name in [n for n in os.environ.get("RETRO_NEW", "").split(",") if n]:
   width, height = base.get_width(), base.get_height()
   layer = Gimp.Layer.new(image, name, width, height, Gimp.ImageType.RGBA_IMAGE, 100.0, Gimp.LayerMode.NORMAL)
-  position = [i for i, l in enumerate(image.get_layers()) if l.get_name() == "heightmap"][0]
+  position = 0 if name == "bridges" else [i for i, l in enumerate(image.get_layers()) if l.get_name() == "heightmap"][0]
   image.insert_layer(layer, None, position)
   with open(os.path.join(directory, name + ".rgba16"), "rb") as f:
     data = f.read()
@@ -185,7 +185,7 @@ def airfield_layer(dump_file, graded_file, n, z_low, z_high, grow=4):
     return np.round(ground * 65535).astype(np.uint16), mask
 
 
-def water(xcf, plan_file, out, land_file, size, z_low, z_high, work, rails=None, airfields=None, step=1, base_step=0):
+def water(xcf, plan_file, out, land_file, size, z_low, z_high, work, rails=None, airfields=None, step=1, base_step=0, bridges=None):
     """Writes the new .xcf. Returns what it put in the two layers, for the measurements."""
     made = prepare(plan_file, land_file, z_low, z_high)
     value, alpha = made["value"], made["alpha"]
@@ -210,6 +210,14 @@ def water(xcf, plan_file, out, land_file, size, z_low, z_high, work, rails=None,
                 pixels[..., 3] = np.where(mask, 65535, 0)
                 pixels.tofile(os.path.join(work, name + ".rgba16"))
                 new.append(name)
+    if bridges:
+        from terrainfu import bridges as bridge_module
+        stroke = bridge_module.paint(bridge_module.read(bridges), size, n)
+        pixels = np.zeros((n, n, 4), np.uint16)
+        pixels[..., 0] = pixels[..., 1] = pixels[..., 2] = 0
+        pixels[..., 3] = np.round(stroke * 65535)
+        pixels.tofile(os.path.join(work, "bridges.rgba16"))
+        new.append("bridges")
     if airfields:
         value, mask = airfield_layer(airfields[0], airfields[1], n, z_low, z_high)
         pixels = np.zeros((n, n, 4), np.uint16)
@@ -239,6 +247,7 @@ def main(argv=None):
     w.add_argument("--airfields", nargs=2, metavar=("DUMP", "GRADED"), help="repaints the layer heightmap-airfields: its old dump (NN-heightmap-airfields.rgba) and the graded heightmap png")
     w.add_argument("--step", type=int, default=1, help="rounds the heights to a multiple of this many 16-bit counts (3 is 0.018 units over 400)")
     w.add_argument("--base-step", type=float, default=0, help="the same for the layer heightmap alone, whose size in the file is most of it (163.84 is a quarter unit over 400, which a water level is already a multiple of)")
+    w.add_argument("--bridges", help="the map's <map>-bridges.json: its decks are painted as strokes into a new layer `bridges`, at the top of the stack")
     w.add_argument("--roads", help="the terrain map (red: the roads), for the ramps")
     a = p.parse_args(argv)
     if a.command == "dump":
@@ -252,7 +261,7 @@ def main(argv=None):
     if a.rails:
         from PIL import Image
         rails = (a.rails, np.asarray(Image.open(a.roads).convert("RGB").getchannel("R")) > 127)
-    water(a.xcf, a.plan, a.out, a.land, a.size, a.z_range[0], a.z_range[1], work, rails, a.airfields, a.step, a.base_step)
+    water(a.xcf, a.plan, a.out, a.land, a.size, a.z_range[0], a.z_range[1], work, rails, a.airfields, a.step, a.base_step, a.bridges)
     print("wrote", a.out)
     return 0
 

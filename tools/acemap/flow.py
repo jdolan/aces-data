@@ -125,7 +125,12 @@ def build(name, s, dirs, exists=os.path.exists, roughness=None, pixels=GROUND_PI
     xcf = ["xcf", os.path.join(dirs.src, "%s.xcf" % name), images, "--size", str(size)] + flags(s.get("xcf"), dirs, "xcf") + rails
     if s.get("rails_grade"):
         xcf += ["--grade-rails", "--z-range"] + z
-    steps.append(Step("images", [Stage("terrainfu", xcf)]))
+    images_stages = [Stage("terrainfu", xcf)]
+    if s.get("bridges") == "layer":
+        # the decks are the strokes of the painting's layer `bridges`, with the width of the road or rails that each joins
+        images_stages.append(Stage("terrainfu", ["bridges", img("terrain"), img("bridges", "json"), "--strokes", img("bridges"), "--size", str(size)]
+                                   + road_widths + (["--rails-mask", img("rails")] if s.get("rails") else [])))
+    steps.append(Step("images", images_stages))
 
     if s.get("town"):
         steps.append(Step("town", [Stage("terrainfu", ["town", img("city"), img("town"), "--size", str(size), str(size)] + flags(s["town"], dirs, "town"))]))
@@ -168,7 +173,7 @@ def build(name, s, dirs, exists=os.path.exists, roughness=None, pixels=GROUND_PI
             "--trees", chart("trees.png")] + flags(s["terraces"], dirs, "terraces")))
     pipe.append(Stage("standinfu", ["--buildings", buildings, "--atlas", img("standin")]))
     if s.get("bridges"):
-        pipe.append(Stage("bridgefu", ["--bridges", os.path.join(dirs.src, "%s-bridges.json" % name)]))
+        pipe.append(Stage("bridgefu", ["--bridges", img("bridges", "json") if s["bridges"] == "layer" else os.path.join(dirs.src, "%s-bridges.json" % name)]))
     if s.get("skin"):
         pipe.append(Stage("skinfu", ["--lines", rails_file] + (["--roads", roads_file] if exists(roads_file) else []) + [
             "--models", "%s/models/mapobjects/rails/%s" % (game, name)]))
