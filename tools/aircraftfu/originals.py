@@ -59,6 +59,37 @@ UNTHINNED_NOTE = {
     'pfalz-d3': 'The parent of 2ba88a36, which took what nobody sees from the airframe.'}
 
 
+# the folders of prepared copies (upscales and work folders) that recipes read, per aircraft, in the sources
+PREPARED = {
+    'airco-dh2': ['dh2/up'], 'albatros-b2': ['albatros-b2-up'], 'albatros-c3': ['albatros-c3/up'], 'albatros-d1': ['albatros-d1/up'],
+    'albatros-d3': ['albatros-d3/up'], 'ansaldo-sva5': ['sva5/up'], 'breguet-14': ['breguet-14-up', 'breguet14'],
+    'bristol-scout': ['bristol-scout/up'], 'caproni-ca3': ['ca3'], 'caudron-g3': ['caudron-g3-up', 'caudron-g3'],
+    'caudron-g4': ['caudron-g4-up', 'caudron-g4'], 'handley-page-o400': ['hp-o400/up'], 'raf-be12': ['raf-be12/up'],
+    'raf-se5a': ['se5a/up', 'se5a'], 'sopwith-camel': ['camel/up'], 'albatros-d5': ['albatros-d5a/up', 'albatros-d5a/prop'],
+    'nieuport-17': ['nieuport-n17/up'], 'siemens-schuckert-d4': ['siemens-schuckert-d4/up', 'siemens-schuckert-d4/unwrapped'],
+    'spad-s13': ['spad13/up'], 'pfalz-d3': ['pfalz-d3/tex.zip']}
+
+
+def named_in_recipe(name, folders):
+    """The files in the folders whose name (or its stem) appears in the aircraft's recipe scripts: what a recipe reads, by the look of it."""
+    text = ''
+    rdir = os.path.join(ROOT, 'scripts', 'aces', 'aircraft', name)
+    for f in sorted(os.listdir(rdir)):
+        if f.endswith(('.sh', '.py')):
+            text += open(os.path.join(rdir, f), errors='replace').read()
+    found = {}
+    for d in folders:
+        full = os.path.join(SOURCES, d)
+        paths = [full] if os.path.isfile(full) else [os.path.join(dp, f) for dp, dn, fn in os.walk(full) for f in sorted(fn)]
+        for path in paths:
+            f = os.path.basename(path)
+            if f == '.DS_Store' or f.endswith(('.py', '.sh', '.log', '.txt', '.md', '.md5')):
+                continue
+            if f in text or os.path.splitext(f)[0] in text:
+                found[os.path.relpath(path, SOURCES)] = path
+    return found
+
+
 def sha256(path):
     h = hashlib.sha256()
     with open(path, 'rb') as f:
@@ -206,6 +237,25 @@ def main():
             for big in split_big(dest):
                 print('split', big)
             print('%-22s %s %3d files %7.1f MB' % (name, rev, n, size / 1e6))
+    if what == 'prepared':
+        for name, folders in sorted(PREPARED.items()):
+            if only and name not in only:
+                continue
+            dest = os.path.join(PRIVATE, 'aircraft', name, 'prepared')
+            found = named_in_recipe(name, folders)
+            n = size = 0; left = []
+            for rel, path in sorted(found.items()):
+                if os.path.getsize(path) > LIMIT:
+                    left.append(rel); continue
+                out = os.path.join(dest, rel)
+                os.makedirs(os.path.dirname(out), exist_ok=True)
+                shutil.copyfile(path, out); n += 1; size += os.path.getsize(path)
+            os.makedirs(dest, exist_ok=True)
+            with open(os.path.join(dest, 'NOTE.txt'), 'w') as f:
+                f.write('%s: copies that its recipe reads, made from the original (the upscales by Upscayl, the rest by earlier conversion steps),\n'
+                        'under the same paths that they had in aces-sources, from %s.\n%d files, %.1f MB. Chosen because the recipe names them.\n%s'
+                        % (name, ', '.join(folders), n, size / 1e6, ('Left out as over 95 MB: %s\n' % ', '.join(left)) if left else ''))
+            print('%-22s %4d files %7.1f MB%s' % (name, n, size / 1e6, '  OVER 95 MB: ' + ', '.join(left) if left else ''))
     if what == 'private':
         for name, items in PRIVATE_LIST:
             if only and name not in only:
