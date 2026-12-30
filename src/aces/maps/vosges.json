@@ -1,0 +1,23 @@
+{
+  "name": "Vosges",
+  "size": 18000,
+  "half": 9000,
+  "z": "200 1450",
+  "xcf": "--heightmap-pixels 4096",
+  "front": "--pixels 4096",
+  "ground": "--cell 120 --preset vosges --front-relief 3.55",
+  "band": "-8 3",
+  "detail": "30",
+  "settled": true,
+  "aerodromes": "--preset vosges --link -4838 -6428 -4619 -6400 --link 5843 -1058 6037 -1008 --link 7297 -1106 7681 -1110 --link -5120 -4209 -5187 -4144",
+  "roads": "--road-width 6 8",
+  "bridges": true,
+  "rails": true,
+  "skin": true,
+  "terrain": "--cell 188 --tolerance 6 --finest 23 --shore 23 --shore-width 6 --base 136 --sky-box 7000 --water-margin 2 --water-river-depth 5",
+  "buildings": "--city-density 0.1 --village-radius 180 --village 7860 -1523 --village 8630 -475 --village 7998 -7294 --village 7756 8118 --village 8166 7598 --village 4026 -513 --village 3612 -562 --village 4521 -427 --village -1688 14 --village -1798 -1074 --village -5689 5130 --village -6852 5943 --village -7085 6884 --village -4984 7540 --village -7964 -6206 --village -5551 -6485 --village -7211 -2049 --village -4962 -4313 --village -8798 7929 --village 6974 4083 --village -1655 6580 --village 4705 7507 --village 6862 5262 --village 6198 6707 --village 5077 7869 --village 1920 737 --village 3862 716 --village 3777 2394 --village -2428 -7052 --village 3334 -6781 --village -680 -5782 --village 289 -4427 --village 1659 -5864 --village -3531 1839 --village -4061 3273 --village -2741 -3607 --village -4300 -2757 --village -2044 -2263 --village -97 -715 --village -5127 -8806 --village 6512 -7565 --village 2515 -2528",
+  "terraces": "--cobbles --walls --models $(GAME)/models/mapobjects/streets/vosges",
+  "town": "--at -1945 -272 --at 7630 7792",
+  "ring": "--cell 188 --finest 94 --growth 2 --cap 4096 --tolerance 10 80 --grade 0.5 --sky-box 7000",
+  "ring_heights": "--edge-reach 500 --edge-carry 300"
+}

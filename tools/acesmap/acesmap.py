@@ -42,12 +42,21 @@ def roughness(game, name):
     return None
 
 
+def own(args):
+    """The few things that the Makefile did with a line of Python: `ruins SOURCE OUT` writes the manifest of the buildings' ruins alone."""
+    if args[0] == "ruins":
+        manifest = json.load(open(args[1]))
+        manifest["buildings"] = [b for b in manifest["buildings"] if b["category"] == "ruin"]
+        json.dump(manifest, open(args[2], "w"))
+        return
+    raise BuildError("acesmap has no %r" % args[0])
+
+
 def call(program, args):
     """Runs one stage in this process, as its own program would run: its module's main, with `args`."""
-    if program == "terrainfu":
-        module = importlib.import_module("terrainfu")
-    else:
-        module = importlib.import_module(program)
+    if program == "acesmap":
+        return own(args)
+    module = importlib.import_module(program)
     try:
         rc = module.main(args)
     except SystemExit as e:
@@ -67,9 +76,13 @@ def run_step(step, log):
                 sys.stdin = io.StringIO(text)
             if not last:
                 sys.stdout = io.StringIO()
+            started = time.time()
             try:
                 call(stage.program, stage.args)
             finally:
+                if len(step.stages) > 1:
+                    print("acesmap: %s: %s %s took %.1f s" % (step.name, stage.program, stage.args[0] if stage.program == "terrainfu" else "",
+                                                          time.time() - started), file=log)
                 if not last:
                     text = sys.stdout.getvalue()
                     sys.stdout = stdout
@@ -112,6 +125,9 @@ def main(argv=None):
         unknown = set(wanted) - set(s.name for s in steps)
         if unknown:
             p.error("no such step: %s (the steps are %s)" % (", ".join(sorted(unknown)), ", ".join(s.name for s in steps)))
+        # the map's pipeline reads the town image and the ruins' manifest, which are steps of their own
+        if "map" in wanted:
+            wanted += [n for n in ("town", "ruins") if n not in wanted]
         steps = [s for s in steps if s.name in wanted]
     if a.dry_run:
         for s in steps:

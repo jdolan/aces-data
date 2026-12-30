@@ -28,8 +28,10 @@ TREELINE_MARGIN = 800
 Stage = namedtuple("Stage", "program args")
 Step = namedtuple("Step", "name stages")
 
-# what the Makefile has, and the flow does not yet: a map that sets one is refused, not built differently
-UNSUPPORTED = ("blocks", "houses", "survey", "ruins", "boxes", "ring_survey", "ring_woods", "ring_world", "ring_z")
+# what a map's settings may say: any other is refused, not built differently
+KNOWN = set("name size half z xcf front ground band detail settled aerodromes roads bridges rails rails_grade rail_brushes skin terrain water "
+            "water_streams keys ruins buildings blocks houses terraces town survey ring ring_survey ring_heights ring_rivers ring_woods "
+            "ring_world ring_z".split())
 
 
 class Dirs(namedtuple("Dirs", "game images maps src charts textures")):
@@ -40,7 +42,7 @@ class Dirs(namedtuple("Dirs", "game images maps src charts textures")):
         return super().__new__(cls, game, images, maps, src, charts or game + "/charts", textures or game + "/textures")
 
     def path(self, text):
-        return text.replace("$(GAME)", self.game).replace("$(IMAGES_DIR)", self.images)
+        return text.replace("$(GAME)", self.game).replace("$(IMAGES_DIR)", self.images).replace("$(SRC)/", self.src + "/" if self.src else "")
 
 
 def words(text, dirs):
@@ -53,9 +55,9 @@ def build(name, s, dirs, exists=os.path.exists, roughness=None, pixels=GROUND_PI
     `exists` says whether a file is there, as the Makefile's `$(wildcard)` does, and `roughness` is the value of the ground material's `roughness`
     (what the Makefile reads from ground.mat with awk), or None. `pixels` is the size of the map's own ground, as the Makefile's GROUND_PIXELS is.
     """
-    for key in UNSUPPORTED:
-        if s.get(key):
-            raise ValueError("%s: acesmap has no flow for %r yet" % (name, key))
+    unknown = set(s) - KNOWN
+    if unknown:
+        raise ValueError("%s: acesmap does not know %s" % (name, ", ".join(sorted(unknown))))
 
     game, images, maps = dirs.game, dirs.images, dirs.maps
     size = s["size"]
@@ -68,6 +70,7 @@ def build(name, s, dirs, exists=os.path.exists, roughness=None, pixels=GROUND_PI
     mapfile = "%s/%s.map" % (maps, name)
     buildings = "%s/models/mapobjects/buildings/buildings.json" % game
     ring = bool(s.get("ring"))
+    ring_z = (s.get("ring_z") or RING_Z).split()
     terrain = img("houses") if s.get("aerodromes") else img("terrain")
     city = img("town") if s.get("town") else img("city")
 
@@ -84,8 +87,12 @@ def build(name, s, dirs, exists=os.path.exists, roughness=None, pixels=GROUND_PI
         xcf += ["--grade-rails", "--z-range"] + z.split()
     steps.append(Step("images", [Stage("terrainfu", xcf)]))
 
+    if s.get("town"):
+        steps.append(Step("town", [Stage("terrainfu", ["town", img("city"), img("town"), "--size", str(size), str(size)] + words(s["town"], dirs))]))
+    if s.get("ruins"):
+        steps.append(Step("ruins", [Stage("acesmap", ["ruins", buildings, "%s/ruins.json" % images])]))
+
     if ring:
-        ring_z = RING_Z.split()
         steps.append(Step("ring-heights", [Stage("terrainfu", [
             "ring-heights", img("ring"), "--heightmap", img("heightmap"), "--size", str(size), "--z-range"] + z.split() + [
             "--ring-size", str(RING_SIZE), "--ring-z-range"] + ring_z + ["--pixels", str(RING_PIXELS)] + words(s.get("ring_heights"), dirs))]))
@@ -100,10 +107,21 @@ def build(name, s, dirs, exists=os.path.exists, roughness=None, pixels=GROUND_PI
         "--key", "_tb_def", "external:../scripts/Aces.fgd", "--key", "message", s["name"], "--key", "games", "aces", "--key", "sky", "miramar",
         "--key", "ambient", "0.05", "--key", "fog_edge", "900", "--key", "fog_horizon", "4096 8192", "--key", "trace_epsilon", "0.01",
         "--key", "voxels", "0", "--key", "chart_bounds", "-%d -%d %d %d" % (half, half, half, half)] + words(s.get("keys"), dirs))]
-    pipe.append(Stage("sceneryfu", [
-        "--buildings", buildings, "--terrain", terrain, "--city", img("city"), "--fields", scenario("sortie-template.ent"),
-        "--max-slope", "15", "--margin", "50", "--yard-density", "0.25", "--weight", "shed", "0.5", "1", "--seed", "6"]
-        + words(s.get("buildings"), dirs) + rails + (["--rail-footprint", img("grade")] if s.get("rails_grade") else [])))
+    fields = scenario("sortie-template.ent")
+    if s.get("ruins"):
+        pipe.append(Stage("sceneryfu", [
+            "--buildings", "%s/ruins.json" % images, "--terrain", terrain, "--fields", fields, "--max-slope", "15", "--margin", "50", "--seed", "7"]
+            + words(s["ruins"], dirs) + rails))
+    if s.get("blocks"):
+        pipe.append(Stage("blockfu", ["--terrain", terrain, "--city", img("city")] + words(s["blocks"], dirs) + rails))
+    else:
+        pipe.append(Stage("sceneryfu", [
+            "--buildings", buildings, "--terrain", terrain, "--city", img("city"), "--fields", fields,
+            "--max-slope", "15", "--margin", "50", "--yard-density", "0.25", "--weight", "shed", "0.5", "1", "--seed", "6"]
+            + words(s.get("buildings"), dirs) + rails + (["--rail-footprint", img("grade")] if s.get("rails_grade") else [])))
+    if s.get("houses"):
+        pipe.append(Stage("londonfu", ["--terrain", terrain, "--city", img("city"), "--list", chart("terraces.dat")]
+                          + words(s["houses"], dirs) + rails))
     if s.get("terraces"):
         pipe.append(Stage("terracefu", [
             "--buildings", buildings, "--terrain", terrain, "--city", city, "--fields", scenario("sortie-template.ent"),
@@ -119,7 +137,7 @@ def build(name, s, dirs, exists=os.path.exists, roughness=None, pixels=GROUND_PI
         pipe.append(Stage("terrainfu", [
             "ring", "--heightmap", img("heightmap"), "--size", str(size), "--z-range"] + z.split() + words(s.get("ring"), dirs)
             + words(s.get("ring_rivers"), dirs) + [
-            "--ring", img("ring"), "--ring-size", str(RING_SIZE), "--ring-z-range"] + RING_Z.split() + ["--terrain", img("terrain"),
+            "--ring", img("ring"), "--ring-size", str(RING_SIZE), "--ring-z-range"] + ring_z + ["--terrain", img("terrain"),
             "--texture", "%s/ring" % name, "--texture-span", str(RING_PIXELS), str(RING_PIXELS), "--key", "fog_edge", "0",
             "--key", "fog_horizon", "8192 30000", "--key", "shadow_bounds", "-%d -%d %d %d" % (half, half, half, half), "-o", mapfile]))
     else:
@@ -145,8 +163,8 @@ def build(name, s, dirs, exists=os.path.exists, roughness=None, pixels=GROUND_PI
     if ring:
         steps.append(Step("ring-world", [Stage("terrainfu", [
             "ring-world", img("world-heightmap"), img("world-terrain"), "--heightmap", img("heightmap"), "--terrain", img("terrain"),
-            "--ring", img("ring"), "--size", str(size), "--z-range"] + z.split() + ["--ring-size", str(RING_SIZE), "--ring-z-range"] + RING_Z.split()
-            + words(s.get("ring_rivers"), dirs) + ["--front", img("front"), "--front-out", img("world-front")])]))
+            "--ring", img("ring"), "--size", str(size), "--z-range"] + z.split() + ["--ring-size", str(RING_SIZE), "--ring-z-range"] + ring_z
+            + words(s.get("ring_rivers"), dirs) + words(s.get("ring_world"), dirs) + ["--front", img("front"), "--front-out", img("world-front")])]))
         steps.append(Step("treeline", [Stage("terrainfu", [
             "treeline", img("world-terrain"), chart("vegetation.png"), "--world-size", str(RING_SIZE), "--size", str(size),
             "--terrain", chart("terrain.png"), "--margin", str(TREELINE_MARGIN), "--front", img("world-front")] + rails)]))
@@ -163,6 +181,8 @@ def build(name, s, dirs, exists=os.path.exists, roughness=None, pixels=GROUND_PI
                      "--roughness", str(roughness if roughness is not None else 1)]
         if s.get("terraces"):
             args += ["--gardens"] + ([img("town")] if s.get("town") else [])
+        if s.get("survey"):
+            args += ["--survey"] + words(s["survey"], dirs) + ["--houses", chart("terraces.dat")]
         if s.get("settled"):
             args += ["--map", mapfile, "--buildings", buildings, "--keep-off", scenario("_aerodromes.ent"), scenario("_guns.ent")]
         args += road_widths + rails
@@ -175,7 +195,7 @@ def build(name, s, dirs, exists=os.path.exists, roughness=None, pixels=GROUND_PI
     if ring:
         for season in SEASONS:
             out = texture("ring-%s.jpg" % season)
-            args = ["ground", img("world-heightmap"), out, "--size", str(RING_SIZE), str(RING_SIZE), "--z-range"] + RING_Z.split() + words(
+            args = ["ground", img("world-heightmap"), out, "--size", str(RING_SIZE), str(RING_SIZE), "--z-range"] + ring_z + words(
                 s.get("ground"), dirs) + ["--season", season, "--terrain", img("world-terrain"), "--front", img("world-front"), "--front-coarse",
                 "--fields-size", str(size), str(size), "--pixels", str(RING_PIXELS)] + words(s.get("roads"), dirs) + [
                 "--specularmap", out[:-4] + "_spec.jpg", "--edge-map", texture("ground-%s.jpg" % season), "--edge-ease", str(RING_EASE),

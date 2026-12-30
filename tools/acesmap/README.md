@@ -20,3 +20,12 @@ python3 -m unittest discover -s tools/acesmap/tests                             
 
 Steps: `images`, `ring-heights`, `map`, `terrain-chart`, `grass`, `chart`, `teams`, `ring-world`, `treeline`, `ground-<season>`, `ring-<season>`.
 Run a later step alone and it reads what an earlier one made: from `--work` for the images, from the game's folder (or `--out`) for the charts.
+
+## The Makefile
+
+`make` in `src/aces/maps` builds each map that is not current, one at a time: `acesmap`, then the root Makefile's .bsp and pk3 (its stack limit, quemap's
+"Empty map" and its check that the pk3 holds the map and nothing else), then `<map>.lock`. A map is current when `inputs.py <map>` equals its lock:
+the checksum of the contents of its .xcf, its .json, what the .json names beside them, the scenario parts it lies along, `buildings.json` and the
+ground's material. Dates play no part, so a fresh clone and a `touch` build nothing, and a changed painting or setting builds that map alone. A tool's
+change builds nothing: `make rebuild-<map>` does. `make -f Makefile.authoring <target>` is what was left of the old Makefile: roads, railways,
+aerodromes, bridges and their checks.
