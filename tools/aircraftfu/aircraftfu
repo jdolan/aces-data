@@ -2,7 +2,7 @@
 # aircraftfu NAME [--until STEP] [--force]   runs the aircraft's recipe from its original to its thinned model, through original.sh,
 #                                  with a check and a time after each step (checks.py); it stops at the first check that fails.
 # aircraftfu --template NAME [--out FOLDER]  the livery templates: each sheet's UV unwrap, a colour for each part (template.py).
-# aircraftfu --import SETTINGS.json [--out FOLDER]  any original (.ac, X-Plane .obj, .fbx, .glb) and one small settings file to an aircraft that
+# aircraftfu --import SETTINGS.json [--out FOLDER]  any original (.ac, X-Plane .acf, .glb) and one small settings file to an aircraft that
 #                                  loads, into FOLDER (default build/general/NAME): importer/run.py. The general tool; see importer/__init__.py.
 # aircraftfu --view NAME           the viewer (viewer/viewer.py), for the aircraft as it stands in this checkout. Its tests: cd viewer; python3 -B -m unittest test_viewer
 # It refuses an aircraft already committed in target/ (the committed files are the masters) unless --force is given (only in a worktree of your own).
