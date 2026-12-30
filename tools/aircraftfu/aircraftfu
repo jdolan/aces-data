@@ -46,4 +46,8 @@ export ACES_PYTHON=${ACES_PYTHON:-$QUETOO/src/tools/.venv/bin/python3}
 [ -x "$ACES_PYTHON" ] || { echo "aircraftfu: no Python at $ACES_PYTHON: set ACES_PYTHON, or QUETOO to the quetoo checkout" >&2; exit 1; }
 START=$(date +%s); export AF_LAST=$START
 bash "$RECIPE" "$DEST"
+# the last step: the livery templates, into build/templates/NAME (a run that stopped early has no finished sheets to draw)
+if [ "$UNTIL" = "thin" ]; then
+    "$ACES_PYTHON" -I "$HERE/template.py" "$NAME" || echo "aircraftfu: the templates failed" >&2
+fi
 echo "aircraftfu: $NAME up to $UNTIL in $(( $(date +%s) - START )) s"
