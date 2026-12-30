@@ -49,3 +49,9 @@
   `gotha-g5-16c47680/` (after).
 
 # Handover: gotha
+
+- **29 December: thinned.** `../../acthin.py gotha-g5`, as rebuild.sh ends now: 115,445 triangles to 104,738 in all its
+  parts, in 213 seconds. Triangles are only taken out, those that each part hides itself; no corner is moved. The wings,
+  with the two Mercedes on them, had 77,509 and have 67,879. Looked at in 1,095 pictures before and after: 54 pixels of
+  757 million differ, 12 in patches, no sky through the skin; from 58 places of the seat and the bomb sight, no sky in
+  5,508 pictures. Not seen in the game.

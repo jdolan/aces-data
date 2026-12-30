@@ -74,3 +74,9 @@ G.3 cowl metal (Hendon 3066), G.4 cowls cream (C1720), kept by the Orchestrator;
 scripts/aces/aircraft/upscale4096.py SOURCE/texture.png OUT remacri-4x); photographs in ~/Coding/aces-sources/photos/caudron-g3 and caudron-g4 (read only by people).
 
 # Handover: caudron
+
+**29 December: the G.3 is baked afresh and thinned**, by rebuild.sh. 6,466 of its 39,464 greys changed. Then
+`../../acthin.py caudron-g3`: 146,151 triangles to 141,753 in all its parts, in 40 seconds; its rotary was thinned and
+collapsed on 27 December and is left as it was. Triangles are only taken out, those that each part hides itself; no
+corner is moved. Looked at in 765 pictures before and after: 14 pixels of 529 million differ, 2 of them sky through the
+skin; from 49 places of the seat, no sky in 4,050 pictures. Not seen in the game.

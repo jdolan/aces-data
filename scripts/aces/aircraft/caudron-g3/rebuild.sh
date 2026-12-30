@@ -23,9 +23,7 @@ if [ "$N" = caudron-g4 ]; then
     $PY "$HERE/finishes.py" $N
 fi
 $PY "$HERE/cover.py" $N        # the nacelle's plain linen, cut from the skin that is now built beside it
-if [ "$N" = caudron-g4 ]; then
-    $PY acocclusion.py $N      # the occlusion of what ships, last: the G.4 alone was baked again, with its Lewis
-fi
+$PY acocclusion.py $N          # the occlusion of what ships, last
 $PY "$HERE/boss.py" $N         # the wooden boss between each hub's plates, where finishes.py dropped the block
 # the engine, after the bake: one rotary in three places, three quarters of each aircraft's triangles. acthin.py takes
 # what nobody sees of it, on the GPU, and acdecimate.py collapses the rest within the 2 mm that its WITHIN names
@@ -34,5 +32,9 @@ HUBS="propeller-hub.obj"
 [ "$N" = caudron-g4 ] && HUBS="propeller-left-hub.obj propeller-right-hub.obj"
 THIN="$HUBS"
 [ "$N" = caudron-g4 ] && THIN=
-$PY acthin.py $N $THIN
+$PY acthin.py $N $THIN --join
 $PY acdecimate.py $N $HUBS
+# the rest of the G.3, of what each part hides itself (NOTES.md): 146,151 triangles to 141,753, forty seconds
+if [ "$N" = caudron-g3 ]; then
+    $PY acthin.py $N
+fi

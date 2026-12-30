@@ -244,3 +244,8 @@ cowl and along the fuselage. Its fittings are FlightGear's tiling textures, one 
 tinted copies (brushed_alloy_171414, ...) take their maps and shine. The centre section's cutout walls
 take camel_plan's linen at their own UVs (2026-12-19). The Vickers' flat colours are blued, its fittings
 steel.
+
+The aircraft is thinned (2026-12-29), by scripts/aces/acthin.py, of the triangles that a part hides itself,
+from every direction outside it and from the pilot's eye wherever the seat and the head put it: it had
+168,273 triangles in all its parts and has 114,789. Triangles are only taken out: no part is dropped, no
+corner is moved, and each vertex keeps the occlusion that was baked for it.

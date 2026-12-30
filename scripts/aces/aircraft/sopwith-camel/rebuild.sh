@@ -22,3 +22,7 @@ $PY "$HERE/windscreen.py"       # the windscreen's frame and glass
 $PY "$HERE/engine.py"           # the Clerget's steel
 $PY "$HERE/metals.py"           # steel fittings and copper pipes
 $PY "$HERE/finishes.py"         # the airscrew's and the covers' textures again, should a build have touched them
+# the ambient occlusion of what ships, last: whatever writes an OBJ again drops it
+$PY acocclusion.py sopwith-camel
+# and what each part hides of itself goes (NOTES.md): 168,273 triangles to 114,789, a minute and a half of the GPU
+$PY acthin.py sopwith-camel

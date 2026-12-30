@@ -211,3 +211,8 @@ nose-gun.obj and rear-gun.obj are its two Parabellums, which scripts/aces/acweap
 airframe, to be held by its gunners. nose-post.obj and rear-post.obj are copies of the Albatros C.III's
 pivot post (models-albatros-c3.txt), stretched into pillars: they are under its licence, CC BY-NC-SA 3.0,
 rather than the GPL of the rest of this model, and are separate files.
+
+The aircraft is thinned (2026-12-29), by scripts/aces/acthin.py, of the triangles that a part hides itself,
+from every direction outside it and from the pilot's eye wherever the seat and the head put it: it had
+115,445 triangles in all its parts and has 104,738. Triangles are only taken out: no part is dropped, no
+corner is moved, and each vertex keeps the occlusion that was baked for it.
