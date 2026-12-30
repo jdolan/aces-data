@@ -1578,6 +1578,7 @@ Four completes the objective; 20 objective points ends the match."
 	"angle" "91"
 	"target" "south2"
 }
+
 // the north line, from its end at north1
 {
 	"classname" "func_train_team2"
@@ -1586,6 +1587,59 @@ Four completes the objective; 20 objective points ends the match."
 	"angle" "225"
 	"target" "north2"
 }
+
+// the convoy from Les Islettes
+{
+	"classname" "func_vehicle_team1"
+	"vehicle" "liberty-truck"
+	"group" "convoy1_1"
+	"origin" "989.6 -2379.3 184.0"
+	"angle" "112"
+	"target" "r31f34"
+}
+{
+	"classname" "func_vehicle_team1"
+	"vehicle" "liberty-truck"
+	"group" "convoy1_1"
+	"origin" "994.9 -2392.3 184.0"
+	"angle" "112"
+	"target" "r31f34"
+}
+{
+	"classname" "func_vehicle_team1"
+	"vehicle" "liberty-truck"
+	"group" "convoy1_1"
+	"origin" "1000.2 -2405.2 184.0"
+	"angle" "112"
+	"target" "r31f34"
+}
+
+// the convoy from Vadelaincourt
+{
+	"classname" "func_vehicle_team1"
+	"vehicle" "liberty-truck"
+	"group" "convoy1_2"
+	"origin" "5460.7 -7773.1 226.0"
+	"angle" "62"
+	"target" "r45f13"
+}
+{
+	"classname" "func_vehicle_team1"
+	"vehicle" "liberty-truck"
+	"group" "convoy1_2"
+	"origin" "5454.2 -7785.4 226.6"
+	"angle" "62"
+	"target" "r45f13"
+}
+{
+	"classname" "func_vehicle_team1"
+	"vehicle" "liberty-truck"
+	"group" "convoy1_2"
+	"origin" "5447.7 -7797.8 227.2"
+	"angle" "62"
+	"target" "r45f13"
+}
+
 // the convoy from Binarville
 {
 	"classname" "func_vehicle_team2"
@@ -1611,6 +1665,7 @@ Four completes the objective; 20 objective points ends the match."
 	"angle" "285"
 	"target" "r22f10"
 }
+
 // the convoy from Buzancy
 {
 	"classname" "func_vehicle_team2"

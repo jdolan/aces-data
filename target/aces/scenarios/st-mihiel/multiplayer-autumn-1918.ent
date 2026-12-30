@@ -2240,6 +2240,7 @@ The first team to 40 objective points wins. Kills count toward your score, not t
 	"angle" "135"
 	"target" "south2"
 }
+
 // the north line, from its end at north1
 {
 	"classname" "func_train_team2"
@@ -2248,6 +2249,7 @@ The first team to 40 objective points wins. Kills count toward your score, not t
 	"angle" "21"
 	"target" "north2"
 }
+
 // the convoy from Saint-Agnant
 {
 	"classname" "func_vehicle_team1"
@@ -2273,6 +2275,7 @@ The first team to 40 objective points wins. Kills count toward your score, not t
 	"angle" "1"
 	"target" "r21f31"
 }
+
 // the convoy from Lacroix
 {
 	"classname" "func_vehicle_team1"
@@ -2298,6 +2301,7 @@ The first team to 40 objective points wins. Kills count toward your score, not t
 	"angle" "180"
 	"target" "r1f39"
 }
+
 // the convoy from Richecourt
 {
 	"classname" "func_vehicle_team2"
@@ -2323,6 +2327,7 @@ The first team to 40 objective points wins. Kills count toward your score, not t
 	"angle" "319"
 	"target" "r33f49"
 }
+
 // the convoy from Spada
 {
 	"classname" "func_vehicle_team2"

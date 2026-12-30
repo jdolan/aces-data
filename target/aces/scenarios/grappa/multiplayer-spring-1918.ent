@@ -1627,6 +1627,7 @@ The first team to 30 objective points wins. Kills count toward your score, not t
 	"angle" "181"
 	"target" "r2f14"
 }
+
 // the convoy from Cornuda
 {
 	"classname" "func_vehicle_team1"
@@ -1652,6 +1653,7 @@ The first team to 30 objective points wins. Kills count toward your score, not t
 	"angle" "102"
 	"target" "r39f15"
 }
+
 // the convoy from Quero
 {
 	"classname" "func_vehicle_team2"
@@ -1677,6 +1679,7 @@ The first team to 30 objective points wins. Kills count toward your score, not t
 	"angle" "280"
 	"target" "r27f12"
 }
+
 // the convoy from Segusino
 {
 	"classname" "func_vehicle_team2"

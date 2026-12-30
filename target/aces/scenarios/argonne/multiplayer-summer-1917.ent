@@ -1610,6 +1610,7 @@ Two complete the objective; 10 objective points ends the match."
 	"angle" "91"
 	"target" "south2"
 }
+
 // the north line, from its end at north1
 {
 	"classname" "func_train_team2"
@@ -1618,6 +1619,7 @@ Two complete the objective; 10 objective points ends the match."
 	"angle" "225"
 	"target" "north2"
 }
+
 // the convoy from Les Islettes
 {
 	"classname" "func_vehicle_team1"
@@ -1643,6 +1645,7 @@ Two complete the objective; 10 objective points ends the match."
 	"angle" "112"
 	"target" "r31f34"
 }
+
 // the convoy from Vadelaincourt
 {
 	"classname" "func_vehicle_team1"
@@ -1668,6 +1671,7 @@ Two complete the objective; 10 objective points ends the match."
 	"angle" "62"
 	"target" "r45f13"
 }
+
 // the convoy from Binarville
 {
 	"classname" "func_vehicle_team2"
@@ -1693,6 +1697,7 @@ Two complete the objective; 10 objective points ends the match."
 	"angle" "285"
 	"target" "r22f10"
 }
+
 // the convoy from Buzancy
 {
 	"classname" "func_vehicle_team2"

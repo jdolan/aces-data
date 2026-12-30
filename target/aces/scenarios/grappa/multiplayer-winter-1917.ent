@@ -1646,6 +1646,7 @@ Four completes the objective; 20 objective points ends the match."
 	"angle" "181"
 	"target" "r2f14"
 }
+
 // the convoy from Cornuda
 {
 	"classname" "func_vehicle_team1"
@@ -1671,6 +1672,7 @@ Four completes the objective; 20 objective points ends the match."
 	"angle" "102"
 	"target" "r39f15"
 }
+
 // the convoy from Quero
 {
 	"classname" "func_vehicle_team2"
@@ -1696,6 +1698,7 @@ Four completes the objective; 20 objective points ends the match."
 	"angle" "280"
 	"target" "r27f12"
 }
+
 // the convoy from Segusino
 {
 	"classname" "func_vehicle_team2"

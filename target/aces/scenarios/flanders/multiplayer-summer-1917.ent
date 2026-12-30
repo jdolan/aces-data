@@ -1614,6 +1614,7 @@ The first team to 30 objective points wins. Kills count toward your score, not t
 	"angle" "135"
 	"target" "west86"
 }
+
 // the east line, from its end at east1
 {
 	"classname" "func_train_team2"
@@ -1622,6 +1623,7 @@ The first team to 30 objective points wins. Kills count toward your score, not t
 	"angle" "270"
 	"target" "east2"
 }
+
 // the convoy from Brielen
 {
 	"classname" "func_vehicle_team1"
@@ -1647,6 +1649,7 @@ The first team to 30 objective points wins. Kills count toward your score, not t
 	"angle" "158"
 	"target" "r6f8"
 }
+
 // the convoy from Dikkebus
 {
 	"classname" "func_vehicle_team1"
@@ -1672,6 +1675,7 @@ The first team to 30 objective points wins. Kills count toward your score, not t
 	"angle" "57"
 	"target" "r8f23"
 }
+
 // the convoy from Hollebeke
 {
 	"classname" "func_vehicle_team2"
@@ -1697,6 +1701,7 @@ The first team to 30 objective points wins. Kills count toward your score, not t
 	"angle" "53"
 	"target" "r22f13"
 }
+
 // the convoy from Poelcappelle
 {
 	"classname" "func_vehicle_team2"
