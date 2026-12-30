@@ -282,6 +282,7 @@ vosges_GROUND = --cell 120 --preset vosges --front-relief 3.55
 vosges_BAND = -8 3
 vosges_DETAIL = 30
 vosges_SETTLED = 1
+# Nobody runs `make aerodromes-vosges` until all of Vosges' roads are laid again together (aerodromes, net, grounds and chart): with today's tools it moves the other fields' roads too, and does not lay the g2 link as it is painted. Branch vosges-link has the --link to use then.
 vosges_AERODROMES = --preset vosges --link -4838 -6428 -4619 -6400 --link 5843 -1058 6037 -1008 --link 7297 -1106 7681 -1110 --link -5120 -4209 -5187 -4144
 vosges_ROADS = --road-width 6 8
 vosges_BRIDGES = 1
