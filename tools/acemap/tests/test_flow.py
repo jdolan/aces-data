@@ -65,7 +65,9 @@ def ours(name):
 
 
 def flat(pipelines):
-    return sorted(repr(p) for p in pipelines)
+    # the stages of a pipeline in any order: acemap runs the stand-ins right after the buildings, where the old Makefile ran them after the bridges and rails;
+    # that the .map is byte for byte the same is proved by making it, not by this test
+    return sorted(repr(sorted(p, key=repr)) for p in pipelines)
 
 
 class FlowTest(unittest.TestCase):

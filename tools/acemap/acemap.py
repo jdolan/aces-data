@@ -10,6 +10,7 @@ Step 1 of docs/acemap: the tools are quetoo's, found by --tools, and nothing els
 """
 import argparse
 import importlib
+import importlib.util
 import io
 import os
 import shutil
@@ -22,6 +23,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 
 import flow  # noqa: E402
+import bsp as bspmod  # noqa: E402
 import layers  # noqa: E402
 import options  # noqa: E402
 
@@ -31,6 +33,14 @@ DEFAULT_TOOLS = os.path.normpath(os.path.join(ROOT, "..", "quetoo", "src", "tool
 
 class BuildError(Exception):
     pass
+
+
+def clean_map(path):
+    """The root Makefile cleaned a .map's rounding (scripts/map-fu) before quemap read it; so does the compile that starts here."""
+    spec = importlib.util.spec_from_file_location("map_fu", os.path.join(ROOT, "scripts", "map-fu", "map_fu.py"))
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    module.clean_map(path)
 
 
 def roughness(game, name):
@@ -156,6 +166,11 @@ def main(argv=None):
     for sub in (dirs.charts, dirs.textures):
         os.makedirs(os.path.join(sub, name), exist_ok=True)
     started = time.time()
+    # the whole build into the game's own folders also compiles the map's BSP, beside the pictures: see bsp.py
+    bsp = None
+    if wanted is None and not out:
+        bsp = bspmod.Bsp(name, game, dirs.maps, a.pixels, a.ring_pixels, dirs.textures, clean=clean_map)
+    ok = False
     try:
         for step in steps:
             t, cpu = time.time(), sum(os.times()[:2])
@@ -164,15 +179,32 @@ def main(argv=None):
             wall = time.time() - t
             # the cores a step kept busy, on average: its processor seconds (this process's threads) over its wall seconds
             print("acemap %s: %s took %.0f s, %.1f cores" % (name, step.name, wall, (sum(os.times()[:2]) - cpu) / wall if wall > 0 else 0), file=sys.stderr)
+            if bsp:
+                try:
+                    bsp.failed()
+                except bspmod.BspError as e:
+                    raise BuildError("%s: stopping the pictures" % e)
+                if step.name == "chart" and bsp.ready():
+                    bsp.start(sys.stderr)
+                elif step.name in ("ground-summer", "ring-summer") and bsp.painted_now(step.name.split("-")[0] + "-summer.jpg"):
+                    bsp.start(sys.stderr)
             if step.name == "map":
                 atlas = os.path.join(work, "%s-standin.png" % name)
                 shared = os.path.join(game, "textures", "aces", "buildings-standin.png")
                 if os.path.exists(atlas) and not (os.path.exists(shared) and open(atlas, "rb").read() == open(shared, "rb").read()):
                     shutil.copyfile(atlas, shared)
-    except BuildError as e:
+        if bsp:
+            bsp.start(sys.stderr)  # a run that was never to paint the summer pair compiles at its end
+            bsp.finish(sys.stderr)
+        ok = True
+    except (BuildError, bspmod.BspError) as e:
         print("acemap %s: %s" % (name, e), file=sys.stderr)
         return 1
     finally:
+        if bsp and not ok:
+            if bsp.process and bsp.process.poll() is None:
+                print("acemap %s: stopping quemap (pid %d), as the build has failed" % (name, bsp.process.pid), file=sys.stderr)
+            bsp.stop()
         if not a.keep and not a.work:
             shutil.rmtree(work, ignore_errors=True)
     print("acemap %s: done in %.0f s" % (name, time.time() - started), file=sys.stderr)
