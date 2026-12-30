@@ -53,6 +53,12 @@ def golden(name):
 def ours(name):
     s = json.load(open(os.path.join(MAPS, name + ".json")))
     s.pop("layers", None)  # the old Makefile has no such step
+    if name == "verdun":
+        # its water, rails and bridges are the painting's layers now; the old Makefile read the planner's, `terrainfu railgrade` and the bridges file
+        s.pop("xcf", None)
+        s["bridges"], s["rails_grade"] = True, True
+        s["terrain"] = dict(s["terrain"], water_river_depth=5)
+        s["terrain"].pop("water_depth")
     game = os.path.join(MAPS, DIRS.game)
     roughness = None
     mat = os.path.join(game, "textures", name, "ground.mat")
