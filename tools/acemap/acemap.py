@@ -22,6 +22,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 
 import flow  # noqa: E402
+import options  # noqa: E402
 
 ROOT = os.path.normpath(os.path.join(HERE, "..", ".."))
 DEFAULT_TOOLS = os.path.normpath(os.path.join(ROOT, "..", "quetoo", "src", "tools"))
@@ -122,7 +123,12 @@ def main(argv=None):
                      os.path.join(out, "textures") if out else None)
     wanted = a.steps.split(",") if a.steps else None
 
-    steps = flow.build(name, settings, dirs, roughness=roughness(game, name), pixels=a.pixels, ring_pixels=a.ring_pixels, share=a.share)
+    sys.path.insert(0, os.path.abspath(a.tools))
+    try:
+        options.check(name, settings)
+        steps = flow.build(name, settings, dirs, roughness=roughness(game, name), pixels=a.pixels, ring_pixels=a.ring_pixels, share=a.share)
+    except ValueError as e:  # a setting that names nothing, or is not as it is to be written
+        p.error(str(e))
     if wanted:
         unknown = set(wanted) - set(s.name for s in steps)
         if unknown:
@@ -136,7 +142,6 @@ def main(argv=None):
             print(s.name + ":", " | ".join(st.program + " " + " ".join(st.args[:1]) for st in s.stages))
         return 0
 
-    sys.path.insert(0, os.path.abspath(a.tools))
     os.makedirs(dirs.maps, exist_ok=True)
     for sub in (dirs.charts, dirs.textures):
         os.makedirs(os.path.join(sub, name), exist_ok=True)

@@ -46,8 +46,39 @@ class Dirs(namedtuple("Dirs", "game images maps src charts textures")):
         return text.replace("$(GAME)", self.game).replace("$(IMAGES_DIR)", self.images).replace("$(SRC)/", self.src + "/" if self.src else "")
 
 
-def words(text, dirs):
-    return shlex.split(dirs.path(text or ""))
+def flags(value, dirs, what="a setting"):
+    """The command line that a section's named values make: `{"cell": 184, "road_width": [6, 8]}` is `--cell 184 --road-width 6 8`; a name is a flag with
+    its dashes as underscores, a value a scalar, a list of one flag's values, `true` for a flag alone, or a list of such lists for a flag repeated."""
+    if value is None:
+        return []
+    if not isinstance(value, dict):
+        raise ValueError("%s is to be named values, as {\"cell\": 184}, and not a command line" % what)
+    line = []
+    for key, v in value.items():
+        flag = "--" + key.replace("_", "-")
+        if v is True:
+            line.append(flag)
+        elif isinstance(v, list) and v and all(isinstance(o, list) for o in v):
+            for occurrence in v:
+                line += [flag] + [text(x, dirs) for x in occurrence]
+        elif isinstance(v, list):
+            line += [flag] + [text(x, dirs) for x in v]
+        elif v is False or v is None:
+            continue
+        else:
+            line += [flag, text(v, dirs)]
+    return line
+
+
+def text(value, dirs):
+    """A value as it is on the command line: numbers as they are written, and a path's places filled in."""
+    return dirs.path(value) if isinstance(value, str) else str(value)
+
+
+def numbers(value, default=""):
+    """A list of numbers (z, band) as the command line's words; a string of them, as the constants here are, is split."""
+    value = default if value in (None, "") else value
+    return value.split() if isinstance(value, str) else [str(x) for x in value]
 
 
 def sharing(season, share):
@@ -63,11 +94,11 @@ def build(name, s, dirs, exists=os.path.exists, roughness=None, pixels=GROUND_PI
     """
     unknown = set(s) - KNOWN
     if unknown:
-        raise ValueError("%s: acemap does not know %s" % (name, ", ".join(sorted(unknown))))
+        raise ValueError("%s.json: acemap has no setting %s (it has %s)" % (name, ", ".join("\"%s\"" % k for k in sorted(unknown)), ", ".join(sorted(KNOWN))))
 
     game, images, maps = dirs.game, dirs.images, dirs.maps
     size = s["size"]
-    z = s["z"]
+    z = numbers(s["z"])
     half = s["half"]
     img = lambda suffix, ext="png": "%s/%s-%s.%s" % (images, name, suffix, ext)
     chart = lambda f: "%s/%s/%s" % (dirs.charts, name, f)
@@ -76,7 +107,7 @@ def build(name, s, dirs, exists=os.path.exists, roughness=None, pixels=GROUND_PI
     mapfile = "%s/%s.map" % (maps, name)
     buildings = "%s/models/mapobjects/buildings/buildings.json" % game
     ring = bool(s.get("ring"))
-    ring_z = (s.get("ring_z") or RING_Z).split()
+    ring_z = numbers(s.get("ring_z"), RING_Z)
     terrain = img("houses") if s.get("aerodromes") else img("terrain")
     city = img("town") if s.get("town") else img("city")
 
@@ -84,54 +115,54 @@ def build(name, s, dirs, exists=os.path.exists, roughness=None, pixels=GROUND_PI
     rails = ["--rails", rails_file] if s.get("rails") and exists(rails_file) else []
     grade = ["--rail-footprint", img("grade")] if s.get("rails_grade") else []
     roads_file = scenario("_roads.ent")
-    road_widths = words(s.get("roads"), dirs) + (["--main-roads", img("houses")] if s.get("roads") and s.get("aerodromes") else [])
+    road_widths = flags(s.get("roads"), dirs, "roads") + (["--main-roads", img("houses")] if s.get("roads") and s.get("aerodromes") else [])
 
     steps = []
 
-    xcf = ["xcf", os.path.join(dirs.src, "%s.xcf" % name), images, "--size", str(size)] + words(s.get("xcf"), dirs) + rails
+    xcf = ["xcf", os.path.join(dirs.src, "%s.xcf" % name), images, "--size", str(size)] + flags(s.get("xcf"), dirs, "xcf") + rails
     if s.get("rails_grade"):
-        xcf += ["--grade-rails", "--z-range"] + z.split()
+        xcf += ["--grade-rails", "--z-range"] + z
     steps.append(Step("images", [Stage("terrainfu", xcf)]))
 
     if s.get("town"):
-        steps.append(Step("town", [Stage("terrainfu", ["town", img("city"), img("town"), "--size", str(size), str(size)] + words(s["town"], dirs))]))
+        steps.append(Step("town", [Stage("terrainfu", ["town", img("city"), img("town"), "--size", str(size), str(size)] + flags(s["town"], dirs, "town"))]))
     if s.get("ruins"):
         steps.append(Step("ruins", [Stage("acemap", ["ruins", buildings, "%s/ruins.json" % images])]))
 
     if ring:
         steps.append(Step("ring-heights", [Stage("terrainfu", [
-            "ring-heights", img("ring"), "--heightmap", img("heightmap"), "--size", str(size), "--z-range"] + z.split() + [
-            "--ring-size", str(RING_SIZE), "--ring-z-range"] + ring_z + ["--pixels", str(RING_PIXELS)] + words(s.get("ring_heights"), dirs))]))
+            "ring-heights", img("ring"), "--heightmap", img("heightmap"), "--size", str(size), "--z-range"] + z + [
+            "--ring-size", str(RING_SIZE), "--ring-z-range"] + ring_z + ["--pixels", str(RING_PIXELS)] + flags(s.get("ring_heights"), dirs, "ring_heights"))]))
 
     # the .map: a pipeline of the stages that a map has
     pipe = [Stage("terrainfu", [
-        "brushes", img("heightmap"), "--size", str(size), str(size), "--z-range"] + z.split() + words(s.get("terrain"), dirs)
-        + (grade + words(s.get("rail_brushes"), dirs) if s.get("rails_grade") else []) + [
+        "brushes", img("heightmap"), "--size", str(size), str(size), "--z-range"] + z + flags(s.get("terrain"), dirs, "terrain")
+        + (grade + flags(s.get("rail_brushes"), dirs, "rail_brushes") if s.get("rails_grade") else []) + [
         "--texture", "%s/ground" % name, "--texture-span", str(pixels), str(pixels),
         "--water", terrain, "--water-texture", s.get("water") or "aces/water"] + (["--water-streams"] if s.get("water_streams") else []) + [
         "--key", "_tb_textures", "textures/%s;textures/aces;textures/common;textures/quake2" % name,
         "--key", "_tb_def", "external:../scripts/Aces.fgd", "--key", "message", s["name"], "--key", "games", "aces", "--key", "sky", "miramar",
         "--key", "ambient", "0.05", "--key", "fog_edge", "900", "--key", "fog_horizon", "4096 8192", "--key", "trace_epsilon", "0.01",
-        "--key", "voxels", "0", "--key", "chart_bounds", "-%d -%d %d %d" % (half, half, half, half)] + words(s.get("keys"), dirs))]
+        "--key", "voxels", "0", "--key", "chart_bounds", "-%d -%d %d %d" % (half, half, half, half)] + flags(s.get("keys"), dirs, "keys"))]
     fields = scenario("sortie-template.ent")
     if s.get("ruins"):
         pipe.append(Stage("sceneryfu", [
             "--buildings", "%s/ruins.json" % images, "--terrain", terrain, "--fields", fields, "--max-slope", "15", "--margin", "50", "--seed", "7"]
-            + words(s["ruins"], dirs) + rails))
+            + flags(s["ruins"], dirs, "ruins") + rails))
     if s.get("blocks"):
-        pipe.append(Stage("blockfu", ["--terrain", terrain, "--city", img("city")] + words(s["blocks"], dirs) + rails))
+        pipe.append(Stage("blockfu", ["--terrain", terrain, "--city", img("city")] + flags(s["blocks"], dirs, "blocks") + rails))
     else:
         pipe.append(Stage("sceneryfu", [
             "--buildings", buildings, "--terrain", terrain, "--city", img("city"), "--fields", fields,
             "--max-slope", "15", "--margin", "50", "--yard-density", "0.25", "--weight", "shed", "0.5", "1", "--seed", "6"]
-            + words(s.get("buildings"), dirs) + rails + (["--rail-footprint", img("grade")] if s.get("rails_grade") else [])))
+            + flags(s.get("buildings"), dirs, "buildings") + rails + (["--rail-footprint", img("grade")] if s.get("rails_grade") else [])))
     if s.get("houses"):
         pipe.append(Stage("londonfu", ["--terrain", terrain, "--city", img("city"), "--list", chart("terraces.dat")]
-                          + words(s["houses"], dirs) + rails))
+                          + flags(s["houses"], dirs, "houses") + rails))
     if s.get("terraces"):
         pipe.append(Stage("terracefu", [
             "--buildings", buildings, "--terrain", terrain, "--city", city, "--fields", scenario("sortie-template.ent"),
-            "--trees", chart("trees.png")] + words(s["terraces"], dirs)))
+            "--trees", chart("trees.png")] + flags(s["terraces"], dirs, "terraces")))
     if s.get("bridges"):
         pipe.append(Stage("bridgefu", ["--bridges", os.path.join(dirs.src, "%s-bridges.json" % name)]))
     if s.get("skin"):
@@ -141,8 +172,8 @@ def build(name, s, dirs, exists=os.path.exists, roughness=None, pixels=GROUND_PI
     if ring:
         pipe.append(Stage("standinfu", stand))
         pipe.append(Stage("terrainfu", [
-            "ring", "--heightmap", img("heightmap"), "--size", str(size), "--z-range"] + z.split() + words(s.get("ring"), dirs)
-            + words(s.get("ring_rivers"), dirs) + [
+            "ring", "--heightmap", img("heightmap"), "--size", str(size), "--z-range"] + z + flags(s.get("ring"), dirs, "ring")
+            + flags(s.get("ring_rivers"), dirs, "ring_rivers") + [
             "--ring", img("ring"), "--ring-size", str(RING_SIZE), "--ring-z-range"] + ring_z + ["--terrain", img("terrain"),
             "--texture", "%s/ring" % name, "--texture-span", str(RING_PIXELS), str(RING_PIXELS), "--key", "fog_edge", "0",
             "--key", "fog_horizon", "8192 30000", "--key", "shadow_bounds", "-%d -%d %d %d" % (half, half, half, half), "-o", mapfile]))
@@ -152,13 +183,13 @@ def build(name, s, dirs, exists=os.path.exists, roughness=None, pixels=GROUND_PI
 
     # the charts
     steps.append(Step("terrain-chart", [Stage("terrainfu", [
-        "front", img("front-again"), "--size", str(size)] + words(s.get("front"), dirs) + [
+        "front", img("front-again"), "--size", str(size)] + flags(s.get("front"), dirs, "front") + [
         "--mask", img("front"), "--terrain", img("terrain"), "--clear-woods", chart("terrain.png")])]))
     steps.append(Step("grass", [Stage("terrainfu", [
         "mask", chart("terrain.png"), chart("grass.png"), "--front", img("front")]
         + (["--city", city] if s.get("terraces") or s.get("blocks") else []) + (rails + ["--size", str(size)] if rails else []))]))
     steps.append(Step("chart", [Stage("terrainfu", [
-        "chart", img("heightmap"), chart("chart.jpg"), "--size", str(size), str(size), "--z-range"] + z.split() + [
+        "chart", img("heightmap"), chart("chart.jpg"), "--size", str(size), str(size), "--z-range"] + z + [
         "--terrain", img("terrain"), "--front", img("front"), "--map", mapfile, "--buildings", buildings,
         "--pixels", str(CHART_PIXELS)] + rails)]))
     if not s.get("blocks"):
@@ -169,8 +200,8 @@ def build(name, s, dirs, exists=os.path.exists, roughness=None, pixels=GROUND_PI
     if ring:
         steps.append(Step("ring-world", [Stage("terrainfu", [
             "ring-world", img("world-heightmap"), img("world-terrain"), "--heightmap", img("heightmap"), "--terrain", img("terrain"),
-            "--ring", img("ring"), "--size", str(size), "--z-range"] + z.split() + ["--ring-size", str(RING_SIZE), "--ring-z-range"] + ring_z
-            + words(s.get("ring_rivers"), dirs) + words(s.get("ring_world"), dirs) + ["--front", img("front"), "--front-out", img("world-front")])]))
+            "--ring", img("ring"), "--size", str(size), "--z-range"] + z + ["--ring-size", str(RING_SIZE), "--ring-z-range"] + ring_z
+            + flags(s.get("ring_rivers"), dirs, "ring_rivers") + flags(s.get("ring_world"), dirs, "ring_world") + ["--front", img("front"), "--front-out", img("world-front")])]))
         steps.append(Step("treeline", [Stage("terrainfu", [
             "treeline", img("world-terrain"), chart("vegetation.png"), "--world-size", str(RING_SIZE), "--size", str(size),
             "--terrain", chart("terrain.png"), "--margin", str(TREELINE_MARGIN), "--front", img("world-front")] + rails)]))
@@ -178,17 +209,17 @@ def build(name, s, dirs, exists=os.path.exists, roughness=None, pixels=GROUND_PI
     # the map's ground, a season at a time
     for season in SEASONS:
         out = texture("ground-%s.jpg" % season)
-        args = ["ground", img("heightmap"), out, "--size", str(size), str(size), "--z-range"] + z.split() + words(s.get("ground"), dirs) + [
+        args = ["ground", img("heightmap"), out, "--size", str(size), str(size), "--z-range"] + z + flags(s.get("ground"), dirs, "ground") + [
             "--season", season, "--terrain", img("terrain"), "--front", img("front"), "--city", img("city"), "--pixels", str(pixels),
             "--specularmap", out[:-4] + "_spec.jpg"] + sharing(season, share)
         if season == "summer":
             args += ["--normalmap", texture("ground_norm.jpg"), "--height-image", texture("ground_height.jpg"),
-                     "--height-detail", s.get("detail") or HEIGHT_DETAIL, "--height-range"] + (s.get("band") or HEIGHT_BAND).split() + [
+                     "--height-detail", str(s.get("detail") or HEIGHT_DETAIL), "--height-range"] + numbers(s.get("band"), HEIGHT_BAND) + [
                      "--roughness", str(roughness if roughness is not None else 1)]
         if s.get("terraces"):
             args += ["--gardens"] + ([img("town")] if s.get("town") else [])
         if s.get("survey"):
-            args += ["--survey"] + words(s["survey"], dirs) + ["--houses", chart("terraces.dat")]
+            args += ["--survey"] + [dirs.path(s["survey"])] + ["--houses", chart("terraces.dat")]
         if s.get("settled"):
             args += ["--map", mapfile, "--buildings", buildings, "--keep-off", scenario("_aerodromes.ent"), scenario("_guns.ent")]
         args += road_widths + rails
@@ -201,9 +232,9 @@ def build(name, s, dirs, exists=os.path.exists, roughness=None, pixels=GROUND_PI
     if ring:
         for season in SEASONS:
             out = texture("ring-%s.jpg" % season)
-            args = ["ground", img("world-heightmap"), out, "--size", str(RING_SIZE), str(RING_SIZE), "--z-range"] + ring_z + words(
-                s.get("ground"), dirs) + ["--season", season, "--terrain", img("world-terrain"), "--front", img("world-front"), "--front-coarse",
-                "--fields-size", str(size), str(size), "--pixels", str(ring_pixels)] + words(s.get("roads"), dirs) + [
+            args = ["ground", img("world-heightmap"), out, "--size", str(RING_SIZE), str(RING_SIZE), "--z-range"] + ring_z + flags(
+                s.get("ground"), dirs, "ground") + ["--season", season, "--terrain", img("world-terrain"), "--front", img("world-front"), "--front-coarse",
+                "--fields-size", str(size), str(size), "--pixels", str(ring_pixels)] + flags(s.get("roads"), dirs, "roads") + [
                 "--specularmap", out[:-4] + "_spec.jpg", "--edge-map", texture("ground-%s.jpg" % season), "--edge-ease", str(RING_EASE),
                 "--treeline", chart("vegetation.png"), "--treeline-margin", str(TREELINE_MARGIN)] + sharing(season, share)
             steps.append(Step("ring-" + season, [Stage("terrainfu", args)]))
