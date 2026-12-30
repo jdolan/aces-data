@@ -67,7 +67,7 @@ SEASONS = spring summer autumn winter
 # way to the ring's. A ring's brushes are the last stage of its map's pipe (`terrainfu ring`), and a map's <map>_RING says how they are cut: a ring is
 # its own grid of cells that grow outward from the map's, each a quadtree whose leaves halve where the ground departs from the heights by more
 # than a tolerance that grows with the distance: --finest, --growth, --cap and --tolerance NEAR FAR, which is what the brushes cost
-RING_MAPS ?= cappy london grappa
+RING_MAPS ?= cappy london grappa verdun
 RING_SIZE = 64000
 RING_Z = -500 1500
 RING_PIXELS = 8192
@@ -259,6 +259,23 @@ verdun_ROADS = --road-width 6 8
 verdun_BRIDGES = 1
 verdun_BRIDGES_ARGS = --also -4375 -3257
 verdun_TERRACES = --cobbles --walls --models $(GAME)/models/mapobjects/streets/verdun --keep-out -1200 3000 20
+# two railways, one for each team: the west line, in from the west edge toward the front, and the south-east one, in from the south edge. The
+# ground of the Meuse's valley floor holds neither within the rule, so the made heightmap is cut and banked along both. The lines are the
+# router's, moved sideways by up to 60 units to where the cutting and banking are least (`terrainfu railshift`, over the images made without
+# grading): verdun-rails-survey.json, which the layer `rails` of verdun.xcf was drawn from
+verdun_RAILS = 1
+verdun_RAILS_ARGS = --village-spur 0
+verdun_RAILS_SURVEY = verdun-rails-survey.json
+verdun_RAILS_GRADE = 1
+verdun_SKIN = 1
+# the land past the map's edge: Cappy's ring, cut for Verdun's grid (--cell 188, its leaves halved once at the edge), with its valleys carried on
+verdun_RING = --cell 188 --finest 94 --growth 2 --cap 4096 --tolerance 10 80 --grade 0.5 --sky-box 6000
+verdun_RING_HEIGHTS = --edge-reach 500 --edge-carry 300
+# the Meuse and the rivers that are as wide as it: those that leave the map by its borders, round it from its north (terrainfu ring --help), go on as wide
+# as they leave to the world's edge, along the headings they leave by (the land is noise: it has no valleys to follow, and --river-valleys ends a river at the
+# head of one); the narrowest, a stream on the north border, dies into the land. Two pairs would cross: the east's stream, 4, runs into the river 3, 2.9 km out
+# along it, and of the two that leave by the west, the lower, 6, runs into 5, 12 km out along it (they would cross at 19)
+verdun_RING_RIVERS = --river-keep 1 2 3 5 6 --river-join 4 3 2900 --river-join 6 5 12000
 
 # argonne: the real forest and the valleys about it, 18 km across, painted from the surveys that
 # target/aces/docs/maps-argonne.txt credits. Its villages are the real ones, at their churches, and its towns' cores are
