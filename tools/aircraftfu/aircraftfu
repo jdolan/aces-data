@@ -15,7 +15,9 @@ RECIPE=$Q/scripts/aces/aircraft/$NAME/convert.sh
 [ -f "$RECIPE" ] || { echo "aircraftfu: no recipe for $NAME" >&2; exit 1; }
 grep -q '^step ' "$RECIPE" || { echo "aircraftfu: $NAME's recipe has no step marks yet" >&2; exit 1; }
 export AIRCRAFTFU=1 ACES_UNTIL=$UNTIL
-export ACES_PYTHON=${ACES_PYTHON:-/Users/jdolan/Coding/quetoo/src/tools/.venv/bin/python3}
+# the Python is quetoo's tools venv, in the quetoo checkout beside this one (or at $QUETOO)
+export ACES_PYTHON=${ACES_PYTHON:-${QUETOO:-$Q/../quetoo}/src/tools/.venv/bin/python3}
+[ -x "$ACES_PYTHON" ] || { echo "aircraftfu: no Python at $ACES_PYTHON: set ACES_PYTHON, or QUETOO to the quetoo checkout" >&2; exit 1; }
 START=$(date +%s); export AF_LAST=$START
 bash "$RECIPE" "$Q/target/aces/models/aircraft/$NAME"
 echo "aircraftfu: $NAME up to $UNTIL in $(( $(date +%s) - START )) s"
