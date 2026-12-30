@@ -1,22 +1,29 @@
 #!/bin/sh
-# aircraftfu NAME [--until STEP]: runs the aircraft's recipe from its original to the end of the materials, through original.sh,
-# with a check after each step (checks.py), and stops at the first that fails. Steps, as the recipe marks them: import, split, materials.
-# The Occlusion bake and the Thinning come after, as their own commands (acocclusion.py, acthin.py): they take hours, or are not
-# for a model in a recipe's own folder, so this stops before them unless --until is later.
-# Step 1 of the proposal: the existing steps in order, no new behaviour. Only the Albatros D.III has the step marks.
-# It writes into this checkout's target/aces/models/aircraft/NAME, which is what the recipe does for its own folder: run it in a worktree.
+# aircraftfu NAME [--until STEP]   runs the aircraft's recipe from its original to its thinned model, through original.sh,
+#                                  with a check and a time after each step (checks.py); it stops at the first check that fails.
+# aircraftfu --view NAME           the viewer (src/tools/aircraftfu.py in quetoo), for the aircraft as it stands.
+# --until STEP stops after a step, for tests: the recipe marks its steps, the D.III's are import, split, leather, conversion, paint,
+# finishes, shape, surfaces, classes, detail, mats, materials, occlusion, thin. Only a recipe with step marks (the Albatros D.III's)
+# runs. The whole flow takes the D.III about 5.5 minutes: the bake (aofu, on the CPU) is 32 s of it and is minutes for any aircraft,
+# the thinning (acthin.py, on the GPU) 119 s. It writes into this checkout's target/aces/models/aircraft/NAME, as the recipe does for
+# its own folder: run it in a worktree, and look at git status afterwards.
 set -eu
 HERE=$(cd "$(dirname "$0")" && pwd)
 Q=$(cd "$HERE/../.." && pwd)
-NAME=${1:?usage: aircraftfu NAME [--until STEP]}
-UNTIL=materials
+QUETOO=${QUETOO:-$Q/../quetoo}
+if [ "${1:-}" = "--view" ]; then
+    NAME=${2:?usage: aircraftfu --view NAME}
+    exec "${ACES_PYTHON:-$QUETOO/src/tools/.venv/bin/python3}" "$QUETOO/src/tools/aircraftfu.py" "$NAME"
+fi
+NAME=${1:?usage: aircraftfu NAME [--until STEP] | aircraftfu --view NAME}
+UNTIL=thin
 [ "${2:-}" = "--until" ] && UNTIL=${3:?--until needs a step}
 RECIPE=$Q/scripts/aces/aircraft/$NAME/convert.sh
 [ -f "$RECIPE" ] || { echo "aircraftfu: no recipe for $NAME" >&2; exit 1; }
 grep -q '^step ' "$RECIPE" || { echo "aircraftfu: $NAME's recipe has no step marks yet" >&2; exit 1; }
 export AIRCRAFTFU=1 ACES_UNTIL=$UNTIL
 # the Python is quetoo's tools venv, in the quetoo checkout beside this one (or at $QUETOO)
-export ACES_PYTHON=${ACES_PYTHON:-${QUETOO:-$Q/../quetoo}/src/tools/.venv/bin/python3}
+export ACES_PYTHON=${ACES_PYTHON:-$QUETOO/src/tools/.venv/bin/python3}
 [ -x "$ACES_PYTHON" ] || { echo "aircraftfu: no Python at $ACES_PYTHON: set ACES_PYTHON, or QUETOO to the quetoo checkout" >&2; exit 1; }
 START=$(date +%s); export AF_LAST=$START
 bash "$RECIPE" "$Q/target/aces/models/aircraft/$NAME"
