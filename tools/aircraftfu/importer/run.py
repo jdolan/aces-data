@@ -124,6 +124,10 @@ def main(argv):
         loose = checks.floating(os.path.join(out, f), [os.path.join(out, g) for g, _ in sizes if g != f]) if f == name + '.obj' else []     # a wheel pair or a propeller's blades are apart by design
         if loose:
             failed.append('%s: %d loose pieces clear of the rest by over 10 cm: %s' % (f, len(loose), '; '.join('%d tris, %.2f m clear, at %s' % x for x in loose[:6])))
+    faults = checks.loads(os.path.join(out, 'aircraft.json'), os.path.join(ROOT, 'target', 'aces', 'engines'), out)
+    failed += ['aircraft.json: ' + x for x in faults]
+    if not faults:
+        guessed.append('aircraft.json has every key the game requires and passes its ordering checks (not yet loaded by the game itself)')
     sx = json.loads(strip(open(os.path.join(out, 'aircraft.json')).read()))['seats'][0]['origin']
     head = [sx[0] - 0.0, sx[1], sx[2] + 0.62]                     # the pilot's head, over the origin
     share = checks.seat_open(head, airframe, [os.path.join(out, g) for g, _ in sizes if g != name + '.obj' and g != 'wheels.obj'])

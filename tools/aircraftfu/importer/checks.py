@@ -164,3 +164,42 @@ def floating(path, others_paths=(), gap=0.10):
         if d.min() > gap:
             out.append((n, float(d.min()), tuple(round(float(x), 2) for x in v[mine].mean(axis=0))))
     return sorted(out, reverse=True)
+
+
+REQUIRED = ('title', 'nations', 'mass', 'emptyMass', 'crew', 'bullets', 'wingArea', 'bounds', 'engine', 'power', 'fuel', 'stallSpeed', 'maxSpeed',
+            'climbRate', 'climbSpeed', 'vne', 'rollRate', 'pitchRate', 'yawRate', 'gLimit', 'crashSpeed', 'robustness', 'wheels', 'skid', 'track',
+            'propellers', 'seats', 'hitBoxes')
+
+
+def loads(aircraft_json, engines_dir, out):
+    """What bg_aircraft.c insists on, said in Python: the keys, the orderings and the files. -> a list of faults (empty: it loads). The game
+    itself is not started: no window."""
+    import json, os
+    from importer import settings
+    d = json.loads(settings.strip_comments(open(aircraft_json).read()))
+    bad = ['missing key %s' % k for k in REQUIRED if k not in d]
+    if bad:
+        return bad
+    if d['emptyMass'] > d['mass']:
+        bad.append('emptyMass over mass')
+    if not (d['vne'] >= d['maxSpeed'] > d['stallSpeed']):
+        bad.append('vne >= maxSpeed > stallSpeed fails')
+    if not d['climbRate'] < d['climbSpeed']:
+        bad.append('climbRate is not under climbSpeed')
+    if d['wheels'][0] == d['skid'][0]:
+        bad.append('wheels.x equals skid.x')
+    if not os.path.exists(os.path.join(engines_dir, d['engine'] + '.json')):
+        bad.append('no engine %s' % d['engine'])
+    else:
+        e = json.loads(settings.strip_comments(open(os.path.join(engines_dir, d['engine'] + '.json')).read()))
+    if not d['propellers'] or any(p.get('radius', 0) <= 0 or p.get('spin') not in (1, -1) for p in d['propellers']):
+        bad.append('a propeller has no radius or spin')
+    if not 1 <= len(d['seats']) <= d['crew']:
+        bad.append('seats beyond crew')
+    for p in d.get('parts', []):
+        if p.get('model') and not os.path.exists(os.path.join(out, p['model'])):
+            bad.append('part %s: no %s' % (p['name'], p['model']))
+    for k in ('model.cfg',):
+        if not os.path.exists(os.path.join(out, k)):
+            bad.append('no ' + k)
+    return bad
