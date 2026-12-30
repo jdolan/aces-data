@@ -1,8 +1,9 @@
 # sopwith-triplane: the original
 
-Licence: CC0. The credit and its terms are in LICENSE.txt, as target/aces/docs gives them.
+Licence of the original: CC0. Its credit and terms are in LICENSE.txt, as target/aces/docs gives them.
+The finished model has parts from other sources, with their own licences: see target/aces/docs/models-sopwith-triplane.license.txt.
 
 Source:
-- (see target/aces/docs/models-sopwith-triplane.txt)
+- https://sketchfab.com/3d-models/sopwith-triplane-078759005c684d6ab421dce5c723490f
 
-Copied as downloaded, less its sounds, dialogs, scripts and splash images, and editor backups, which no recipe reads.
+The file is as downloaded.

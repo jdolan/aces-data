@@ -1,8 +1,8 @@
 # raf-be12: the original
 
-Licence: CC BY-NC-SA 3.0. The credit and its terms are in LICENSE.txt, as target/aces/docs gives them.
+Licence of the original: CC BY-NC-SA 3.0. Its credit and terms are in LICENSE.txt, as target/aces/docs gives them.
 
 Source:
-- (see target/aces/docs/models-raf-be12.txt)
+- FGMEMBERS-NONGPL's RAF-BE12 (FlightGear), commit 7c6b6e9 of 17 January 2018
 
 Copied as downloaded, less its sounds, dialogs, scripts and splash images, and editor backups, which no recipe reads.

@@ -1,8 +1,9 @@
 # sopwith-strutter: the original
 
-Licence: CC0. The credit and its terms are in LICENSE.txt, as target/aces/docs gives them.
+Licence of the original: CC0. Its credit and terms are in LICENSE.txt, as target/aces/docs gives them.
+The finished model has parts from other sources, with their own licences: see target/aces/docs/models-sopwith-strutter.license.txt.
 
 Source:
-- (see target/aces/docs/models-sopwith-strutter.txt)
+- https://sketchfab.com/3d-models/sopwith-1-12-strutter-ae411f6e7066492f8e16f8c68df03620
 
-Copied as downloaded, less its sounds, dialogs, scripts and splash images, and editor backups, which no recipe reads.
+The file is as downloaded.

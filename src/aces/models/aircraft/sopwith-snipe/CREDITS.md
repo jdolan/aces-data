@@ -1,8 +1,9 @@
 # sopwith-snipe: the original
 
-Licence: CC0. The credit and its terms are in LICENSE.txt, as target/aces/docs gives them.
+Licence of the original: CC0. Its credit and terms are in LICENSE.txt, as target/aces/docs gives them.
+The finished model has parts from other sources, with their own licences: see target/aces/docs/models-sopwith-snipe.license.txt.
 
 Source:
-- (see target/aces/docs/models-sopwith-snipe.txt)
+- https://sketchfab.com/3d-models/sopwith-7f1-snipe-80b804ec347b47bea2fb0603d1d6d072
 
-Copied as downloaded, less its sounds, dialogs, scripts and splash images, and editor backups, which no recipe reads.
+The file is as downloaded.

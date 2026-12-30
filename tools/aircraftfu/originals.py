@@ -30,6 +30,7 @@ PUBLIC = [
     ('sopwith-snipe', 'sopwith-snipe/sopwith_7f.1_snipe.glb', CC0), ('sopwith-strutter', 'sopwith-strutter/sopwith_1_12_strutter.glb', CC0),
     ('sopwith-triplane', 'sopwith-triplane/sopwith_triplane.glb', CC0), ('staaken-r6', 'zeppelin-staaken/zeppelin-staaken_r.vi__r.3916.glb', CC0)]
 EXTRA = {'albatros-c3': 'albatros-c3/extra', 'albatros-d3': 'albatros-d3/extra'}      # textures from the author's other aircraft, read by the recipe
+SOURCE_NOTE = {'raf-be12': "FGMEMBERS-NONGPL's RAF-BE12 (FlightGear), commit 7c6b6e9 of 17 January 2018"}
 HELD = {'bristol-scout': ('bristol-scout/dl/Bristol-Scout', NC, 'its download names no repository: the source is not recorded')}
 PRIVATE_LIST = [
     ('fokker-d7', ['fokker-d7/FokkerDVII_multiobject.fbx', 'fokker-d7/FokkerDVII_Source.blend', 'fokker-d7/Fokker_DVII_Textures.rar', 'fokker-d7/Fokker_DVII_Additional_Textures.rar']),
@@ -160,12 +161,23 @@ def main():
                 if name in EXTRA:
                     m, extra = copy(name, EXTRA[name], os.path.join(dest, 'extra')); n += m; size += extra
                 lic = os.path.join(DOCS, 'models-%s.license.txt' % name)
-                if os.path.exists(lic):
-                    shutil.copyfile(lic, os.path.join(dest, 'LICENSE.txt'))
+                text = open(lic).read() if os.path.exists(lic) else ''
                 links = sources_of(name)
+                if licence in (CC0, BY):
+                    # that file describes the finished model, which has parts from other sources; the original's is its first paragraph
+                    text = text.split('Changed here')[0].rstrip() + '\n'
+                    links = [u for u in re.findall(r'https?://[^\s,)]+', text.split('\n')[0])]
+                if name in SOURCE_NOTE:
+                    links = [SOURCE_NOTE[name]]
+                if text:
+                    with open(os.path.join(dest, 'LICENSE.txt'), 'w') as f:
+                        f.write(text)
                 with open(os.path.join(dest, 'CREDITS.md'), 'w') as f:
-                    f.write('# %s: the original\n\nLicence: %s. The credit and its terms are in LICENSE.txt, as target/aces/docs gives them.\n\nSource:\n%s\n\n'
-                            'Copied as downloaded, less its sounds, dialogs, scripts and splash images, and editor backups, which no recipe reads.\n' % (name, licence, '\n'.join('- ' + u for u in links) or '- (see target/aces/docs/models-%s.txt)' % name))
+                    f.write('# %s: the original\n\nLicence of the original: %s. Its credit and terms are in LICENSE.txt, as target/aces/docs gives them.\n'
+                            '%s\nSource:\n%s\n\n%s\n'
+                            % (name, licence, 'The finished model has parts from other sources, with their own licences: see target/aces/docs/models-%s.license.txt.\n' % name if licence in (CC0, BY) else '',
+                               '\n'.join('- ' + u for u in links) or '- not recorded in target/aces/docs',
+                               'The file is as downloaded.' if licence in (CC0, BY) else 'Copied as downloaded, less its sounds, dialogs, scripts and splash images, and editor backups, which no recipe reads.'))
             total += size
             print('%-22s %-52s %5d files %7.1f MB' % (name, src, n, size / 1e6))
         print('%.1f MB' % (total / 1e6))

@@ -1,8 +1,9 @@
 # fokker-d8: the original
 
-Licence: CC BY 4.0. The credit and its terms are in LICENSE.txt, as target/aces/docs gives them.
+Licence of the original: CC BY 4.0. Its credit and terms are in LICENSE.txt, as target/aces/docs gives them.
+The finished model has parts from other sources, with their own licences: see target/aces/docs/models-fokker-d8.license.txt.
 
 Source:
-- (see target/aces/docs/models-fokker-d8.txt)
+- https://sketchfab.com/3d-models/fokker-d8-56f51d33022447f187c416a7b8bdcedc
 
-Copied as downloaded, less its sounds, dialogs, scripts and splash images, and editor backups, which no recipe reads.
+The file is as downloaded.

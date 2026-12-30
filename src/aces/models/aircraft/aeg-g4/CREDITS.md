@@ -1,8 +1,9 @@
 # aeg-g4: the original
 
-Licence: CC0. The credit and its terms are in LICENSE.txt, as target/aces/docs gives them.
+Licence of the original: CC0. Its credit and terms are in LICENSE.txt, as target/aces/docs gives them.
+The finished model has parts from other sources, with their own licences: see target/aces/docs/models-aeg-g4.license.txt.
 
 Source:
-- (see target/aces/docs/models-aeg-g4.txt)
+- https://sketchfab.com/3d-models/aeg-giv-57418-44a10413e3e4418d9c97656ecfe7a2ec
 
-Copied as downloaded, less its sounds, dialogs, scripts and splash images, and editor backups, which no recipe reads.
+The file is as downloaded.

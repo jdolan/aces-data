@@ -1,5 +1,2 @@
 The model: "Sopwith Triplane" by mgg8, https://sketchfab.com/3d-models/sopwith-triplane-078759005c684d6ab421dce5c723490f
 CC0 1.0 Universal (public domain), https://creativecommons.org/publicdomain/zero/1.0/
-Changed here: turned into the game's axes and levelled, repainted onto UVs of its own, its control
-surfaces, wheels, wings and tail lifted into models of their own, its six ailerons cut from the wings, and
-its ambient occlusion baked into its vertices.

@@ -1,8 +1,9 @@
 # staaken-r6: the original
 
-Licence: CC0. The credit and its terms are in LICENSE.txt, as target/aces/docs gives them.
+Licence of the original: CC0. Its credit and terms are in LICENSE.txt, as target/aces/docs gives them.
+The finished model has parts from other sources, with their own licences: see target/aces/docs/models-staaken-r6.license.txt.
 
 Source:
-- (see target/aces/docs/models-staaken-r6.txt)
+- https://sketchfab.com/3d-models/zeppelin-staaken-rvi-r3916-47da21c11c844db5a8f3ac45d1c8a949
 
-Copied as downloaded, less its sounds, dialogs, scripts and splash images, and editor backups, which no recipe reads.
+The file is as downloaded.

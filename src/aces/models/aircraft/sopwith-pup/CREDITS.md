@@ -1,8 +1,9 @@
 # sopwith-pup: the original
 
-Licence: CC0. The credit and its terms are in LICENSE.txt, as target/aces/docs gives them.
+Licence of the original: CC0. Its credit and terms are in LICENSE.txt, as target/aces/docs gives them.
+The finished model has parts from other sources, with their own licences: see target/aces/docs/models-sopwith-pup.license.txt.
 
 Source:
-- (see target/aces/docs/models-sopwith-pup.txt)
+- https://sketchfab.com/3d-models/sopwith-pup-0b8d70181611439993b92387c4d8c57c
 
-Copied as downloaded, less its sounds, dialogs, scripts and splash images, and editor backups, which no recipe reads.
+The file is as downloaded.
