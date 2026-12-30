@@ -2,7 +2,7 @@
 
 The tools that build and check an aircraft. The conversion scripts themselves are `scripts/aces/ac*.py`, which each
 aircraft's recipe (`scripts/aces/aircraft/<name>/convert.sh` or `rebuild.sh`, with its `NOTES.md`) calls in order.
-The tools here are the ones that make and judge them. Run them with Python 3 and numpy, scipy and pygame, as
+The tools here are the ones that make and judge them. Run them with Python 3 and numpy, scipy, Pillow, pygame and PyOpenGL (check.py, seat.py, probe.py, compare.py and persp.py draw with OpenGL), as
 `PYTHON=... bash tool.sh`. Where they need a scratch folder they use `$ACES_SCRATCH` (default `/tmp/aircraftfu`), and
 `$WORKTREE` names the checkout whose models they change (default: this one).
 
