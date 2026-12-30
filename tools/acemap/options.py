@@ -46,6 +46,11 @@ def parser_of(program, sub):
         module.add_arguments(parser)
         return parser
     module = importlib.import_module(program)
+    if hasattr(module, "add_arguments"):
+        parser = argparse.ArgumentParser(prog=program)
+        module.add_arguments(parser)
+        return parser
+    # terracefu alone: it builds its parser inside parse_args, so ask it for the parser and stop there; step 5 replaces it
     real = argparse.ArgumentParser.parse_args
 
     def grab(self, *args, **kwargs):
