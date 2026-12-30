@@ -26,3 +26,6 @@ The front is drawn by hand through the line the armies held until 12 September 1
 of St-Mihiel, and east by Apremont, Seicheprey and Flirey. It is not a survey of the trenches.
 
 docs/maps-st-mihiel.license.txt gives the licence of IGN's data, under which the map is shared.
+
+Past its edge, out to 64 km, the land is not a survey: it is noise, carried on from the map's own heights by terrainfu ring, with the rivers, roads
+and front that leave the map carried on after them. Its railways are laid in the ground as a skin of track.

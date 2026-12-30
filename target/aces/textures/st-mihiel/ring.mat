@@ -1,0 +1,20 @@
+{
+	diffusemap st-mihiel/ring
+	variant summer
+	hardness 1
+	roughness 1.5
+	footsteps grass
+	{
+		texture aces/aerial_grass_detail
+		blend zero one_minus_src_color
+		scale.s 3845.689
+		scale.t 3845.689
+	}
+	{
+		texture aces/aerial_grass_detail
+		blend zero one_minus_src_color
+		scale.s 39111.111
+		scale.t 39111.111
+		fade 15 50
+	}
+}
