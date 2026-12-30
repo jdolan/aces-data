@@ -37,6 +37,8 @@ step detail
 $PY -I -B "$A/acsurfaces.py" mats "$A/surfaces/albatros-d3.py"
 step mats
 $PY -I -B "$HERE/varnish.py" "$ROOT/target/aces"
+# the ring sight's card black, as the fleet's (a pass over every aircraft that was run once, at 12-24 17:43, a4ba388c)
+$PY -I -B "$A/acringsight.py" albatros-d3
 step materials
 $PY -I -B "$A/acocclusion.py" albatros-d3
 step occlusion
