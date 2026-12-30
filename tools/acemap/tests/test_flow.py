@@ -67,6 +67,11 @@ def ours(name):
         s.pop("rails_grade")
         s["water_streams"] = True
         s["terrain"] = {k: v for k, v in s["terrain"].items() if k != "water_depth"}
+    if name == "vosges":
+        # its water and bridges are the painting's layers too: the old Makefile read the planner's, and the bridges file
+        s["xcf"] = {"heightmap_pixels": 4096}
+        s["bridges"] = True
+        s["terrain"] = dict({k: v for k, v in s["terrain"].items() if k != "water_depth"}, water_river_depth=5)
     game = os.path.join(MAPS, DIRS.game)
     roughness = None
     mat = os.path.join(game, "textures", name, "ground.mat")

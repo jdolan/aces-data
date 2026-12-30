@@ -3,7 +3,7 @@
   "size": 18000,
   "half": 9000,
   "z": [200, 1450],
-  "xcf": {"heightmap_pixels": 4096},
+  "xcf": {"heightmap_pixels": 0, "water_depth": true},
   "front": {"pixels": 4096},
   "ground": {"cell": 120, "preset": "vosges", "front_relief": 3.55},
   "band": [-8, 3],
@@ -14,7 +14,7 @@
     "link": [[-4838, -6428, -4619, -6400], [5843, -1058, 6037, -1008], [7297, -1106, 7681, -1110], [-5120, -4209, -5187, -4144]]
   },
   "roads": {"road_width": [6, 8]},
-  "bridges": true,
+  "bridges": "layer",
   "rails": true,
   "skin": true,
   "terrain": {
@@ -26,7 +26,7 @@
     "base": 136,
     "sky_box": 7000,
     "water_margin": 2,
-    "water_river_depth": 5
+    "water_depth": 10
   },
   "buildings": {
     "city_density": 0.1,
