@@ -4,7 +4,7 @@ An original is the download an aircraft was made from. (a) ones that may be redi
 src/aces/models/aircraft/<name>/, with LICENSE.txt and CREDITS.md. (b) ones that may not, or may not be clear, go to a private
 repository beside it, at aircraft/<name>/ (ACES_PRIVATE, default ../aces-data-private). ACES_SOURCES is the folder they are
 copied from (default ../aces-sources). Nothing is deleted or moved: the sources stay. `list` prints the table without copying."""
-import hashlib, os, re, shutil, sys
+import hashlib, os, re, shutil, subprocess, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
@@ -36,6 +36,26 @@ PRIVATE_LIST = [
     ('halberstadt-d3', ['halberstadt']), ('nieuport-28', ['nieuport-n28']), ('nieuport-17', ['nieuport-n17/Nieuport XVII_12_0_4.zip']),
     ('pfalz-d3', ['pfalz-d3/xplane-Pfalz-DIII1_0_2.zip']), ('siemens-schuckert-d4', ['siemens-schuckert-d4/Siemens Schuckert D-IV .zip']),
     ('spad-s13', ['spad13/SPAD_XIII.zip']), ('albatros-d5', ['albatros-d5a/Albatros_DVa.zip'])]
+
+
+# the last commit with each aircraft's models before they were thinned (its NOTES.md names it); * is noted in NOTE.txt
+UNTHINNED = {}
+for _names, _rev in (
+        ('gotha-g5 fokker-d7 fokker-d8', 'db49091c'), ('sopwith-camel', '370dc25e'), ('caproni-ca3 caudron-g3', '247425d4'),
+        ('albatros-b2 fokker-dr1 fokker-e3 spad-s7', '718e1778'),
+        ('airco-dh2 albatros-c3 albatros-d1 albatros-d3 albatros-d5 ansaldo-sva5 breguet-14 bristol-scout handley-page-o400 nieuport-11 '
+         'raf-be12 raf-se5a spad-s13 halberstadt-d3', '462087e0'),
+        ('nieuport-17 nieuport-28 siemens-schuckert-d4', '2f4b68f2'), ('caudron-g4', '06e2ca4e'),
+        ('aeg-g4 sopwith-strutter sopwith-triplane staaken-r6 rumpler-c4', 'd0c6b4f0'), ('sopwith-pup sopwith-dolphin', 'b74fbcb4'),
+        ('sopwith-snipe', '52870613'), ('pfalz-d3', 'e56f445d')):
+    for _n in _names.split():
+        UNTHINNED[_n] = _rev
+UNTHINNED_NOTE = {
+    'halberstadt-d3': 'This is 462087e0, before the closing of its top corners (seam.py) and its bake; the shipped model has them.',
+    'sopwith-pup': 'The cowl edits 3a204ec5 and 32626fd3 came after the thinning, so this model lacks them.',
+    'sopwith-snipe': 'The nose edge 3fda0d02 came after the thinning, so this model lacks it.',
+    'caudron-g4': 'After the 2 mm engine reduction and the wooden hubs; before the thinning of the airframe.',
+    'pfalz-d3': 'The parent of 2ba88a36, which took what nobody sees from the airframe.'}
 
 
 def sha256(path):
@@ -88,6 +108,42 @@ def copy(name, src, dest, licence=None):
     return n, size
 
 
+def copy_all(src, dest):
+    """A file, or a folder with all its files (nothing is left out of a private original)."""
+    n = size = 0
+    if os.path.isfile(src):
+        shutil.copyfile(src, os.path.join(dest, os.path.basename(src))); return 1, os.path.getsize(src)
+    base = dest
+    for dp, dn, fn in os.walk(src):
+        for f in fn:
+            if f == '.DS_Store':
+                continue
+            out = os.path.join(base, os.path.relpath(os.path.join(dp, f), src))
+            os.makedirs(os.path.dirname(out), exist_ok=True)
+            shutil.copyfile(os.path.join(dp, f), out); n += 1; size += os.path.getsize(out)
+    return n, size
+
+
+LIMIT = 95 * 1000 * 1000
+
+
+def split_big(folder):
+    """A file over 95 MB (GitHub refuses 100) is cut in parts, with a script that joins them and its sha256."""
+    done = []
+    for dp, dn, fn in os.walk(folder):
+        for f in fn:
+            path = os.path.join(dp, f)
+            if os.path.getsize(path) > LIMIT and '.part-' not in f:
+                digest = sha256(path)
+                subprocess.run(['split', '-b', '80m', path, path + '.part-'], check=True)
+                os.remove(path)
+                with open(path + '.join.sh', 'w') as j:
+                    j.write('#!/bin/sh\n# joins %s.part-* into %s and checks it\ncd "$(dirname "$0")" && cat "%s".part-* > "%s" && echo "%s  %s" | shasum -a 256 -c -\n' % (f, f, f, f, digest, f))
+                os.chmod(path + '.join.sh', 0o755)
+                done.append(path)
+    return done
+
+
 def main():
     what = sys.argv[1] if len(sys.argv) > 1 else 'list'
     only = set(sys.argv[2:])
@@ -113,8 +169,62 @@ def main():
             total += size
             print('%-22s %-52s %5d files %7.1f MB' % (name, src, n, size / 1e6))
         print('%.1f MB' % (total / 1e6))
+    if what == 'unthinned':
+        import tarfile, io
+        for name, rev in sorted(UNTHINNED.items()):
+            if only and name not in only:
+                continue
+            dest = os.path.join(PRIVATE, 'aircraft', name, 'unthinned')
+            os.makedirs(dest, exist_ok=True)
+            tar = subprocess.run(['git', '-C', ROOT, 'archive', rev, 'target/aces/models/aircraft/%s' % name], capture_output=True, check=True).stdout
+            n = size = 0
+            with tarfile.open(fileobj=io.BytesIO(tar)) as t:
+                for m in t.getmembers():
+                    if m.isfile() and m.name.endswith('.obj'):
+                        out = os.path.join(dest, os.path.basename(m.name))
+                        with open(out, 'wb') as f:
+                            f.write(t.extractfile(m).read())
+                        n += 1; size += m.size
+            full = subprocess.run(['git', '-C', ROOT, 'rev-parse', rev], capture_output=True, text=True, check=True).stdout.strip()
+            date = subprocess.run(['git', '-C', ROOT, 'log', '-1', '--format=%cs', rev], capture_output=True, text=True, check=True).stdout.strip()
+            with open(os.path.join(dest, 'NOTE.txt'), 'w') as f:
+                f.write('%s: the OBJs of aces-data at commit %s (%s), before the aircraft was thinned.\n%d files, %.1f MB.\n%s\n'
+                        'Textures and materials are those of the shipped aircraft. aces-data\'s history will be rewritten, and this commit id with it.\n'
+                        % (name, full, date, n, size / 1e6, UNTHINNED_NOTE.get(name, '')))
+            for big in split_big(dest):
+                print('split', big)
+            print('%-22s %s %3d files %7.1f MB' % (name, rev, n, size / 1e6))
     if what == 'private':
-        sys.exit('private: not yet')
+        for name, items in PRIVATE_LIST:
+            if only and name not in only:
+                continue
+            dest = os.path.join(PRIVATE, 'aircraft', name)
+            os.makedirs(dest, exist_ok=True)
+            for item in items:
+                src = os.path.join(SOURCES, item)
+                if item.endswith(('.rar', '.zip')) and name != 'halberstadt-d3':
+                    # a download that is a package: unpacked into a new folder of its own, as its files are small and the package is not
+                    folder = os.path.join(dest, re.sub(r'\W+$', '', os.path.splitext(os.path.basename(item))[0]).replace(' ', '_'))
+                    if os.path.exists(folder):
+                        sys.exit('%s exists: not unpacking into it' % folder)
+                    os.makedirs(folder)
+                    subprocess.run(['bsdtar', '-xf', src, '-C', folder], check=True)
+                    for dp, dn, fn in os.walk(folder):
+                        for f in fn:
+                            if f == '.DS_Store' or '__MACOSX' in dp:
+                                os.remove(os.path.join(dp, f))
+                else:
+                    n, size = copy_all(src, dest)
+            for big in split_big(dest):
+                print('split', big)
+            rec = os.path.join(DOCS, 'models-%s.txt' % name)
+            if os.path.exists(rec):
+                shutil.copyfile(rec, os.path.join(dest, 'RECORD.txt'))
+            lic = os.path.join(DOCS, 'models-%s.license.txt' % name)
+            if os.path.exists(lic):
+                shutil.copyfile(lic, os.path.join(dest, 'LICENCE-NOTES.txt'))
+            files = [os.path.join(dp, f) for dp, dn, fn in os.walk(dest) for f in fn]
+            print('%-22s %5d files %7.1f MB, biggest %.1f MB' % (name, len(files), sum(map(os.path.getsize, files)) / 1e6, max(map(os.path.getsize, files)) / 1e6))
 
 
 if __name__ == '__main__':
