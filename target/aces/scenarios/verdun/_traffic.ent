@@ -1,0 +1,125 @@
+// Verdun's trucks and trains, a part that src/tools/aces_traffic.py writes, and puts into each of the map's matches: a
+// train on each line of its railway, and two convoys of lorries for each team on the roads from its aerodromes.
+// The Sortie page's template holds them all (aces-data's scripts/aces/sortie.py); a campaign's missions hold none.
+
+// the west line, from its end at west1
+{
+	"classname" "func_train_team1"
+	"consist" "jinty closed-rail-car closed-rail-car"
+	"origin" "-5936.1 -2014.6 262.1"
+	"angle" "322"
+	"target" "west2"
+}
+
+// the south-east line, from its end at south-east94
+{
+	"classname" "func_train_team2"
+	"consist" "jinty closed-rail-car closed-rail-car"
+	"origin" "5686.8 -4244.0 210.4"
+	"angle" "229"
+	"target" "south-east93"
+}
+
+// the convoy from Vadelaincourt
+{
+	"classname" "func_vehicle_team1"
+	"vehicle" "liberty-truck"
+	"group" "convoy1_1"
+	"origin" "-4563.6 -4031.8 311.0"
+	"angle" "172"
+	"target" "r6f86"
+}
+{
+	"classname" "func_vehicle_team1"
+	"vehicle" "liberty-truck"
+	"group" "convoy1_1"
+	"origin" "-4549.7 -4033.8 311.9"
+	"angle" "172"
+	"target" "r6f86"
+}
+{
+	"classname" "func_vehicle_team1"
+	"vehicle" "liberty-truck"
+	"group" "convoy1_1"
+	"origin" "-4535.9 -4035.8 312.8"
+	"angle" "172"
+	"target" "r6f86"
+}
+
+// the convoy from Dugny
+{
+	"classname" "func_vehicle_team1"
+	"vehicle" "liberty-truck"
+	"group" "convoy1_2"
+	"origin" "-3325.8 5037.5 236.4"
+	"angle" "38"
+	"target" "r9f45"
+}
+{
+	"classname" "func_vehicle_team1"
+	"vehicle" "liberty-truck"
+	"group" "convoy1_2"
+	"origin" "-3336.8 5028.8 236.1"
+	"angle" "38"
+	"target" "r9f45"
+}
+{
+	"classname" "func_vehicle_team1"
+	"vehicle" "liberty-truck"
+	"group" "convoy1_2"
+	"origin" "-3347.8 5020.2 235.8"
+	"angle" "38"
+	"target" "r9f45"
+}
+
+// the convoy from Brieulles
+{
+	"classname" "func_vehicle_team2"
+	"vehicle" "german-lorry"
+	"group" "convoy2_1"
+	"origin" "4608.4 3729.6 254.4"
+	"angle" "312"
+	"target" "r24f4"
+}
+{
+	"classname" "func_vehicle_team2"
+	"vehicle" "german-lorry"
+	"group" "convoy2_1"
+	"origin" "4599.0 3740.0 254.3"
+	"angle" "312"
+	"target" "r24f4"
+}
+{
+	"classname" "func_vehicle_team2"
+	"vehicle" "german-lorry"
+	"group" "convoy2_1"
+	"origin" "4589.7 3750.5 254.2"
+	"angle" "312"
+	"target" "r24f4"
+}
+
+// the convoy from Spincourt
+{
+	"classname" "func_vehicle_team2"
+	"vehicle" "german-lorry"
+	"group" "convoy2_2"
+	"origin" "2956.7 -4992.3 221.4"
+	"angle" "175"
+	"target" "r21f32"
+}
+{
+	"classname" "func_vehicle_team2"
+	"vehicle" "german-lorry"
+	"group" "convoy2_2"
+	"origin" "2970.7 -4993.4 222.9"
+	"angle" "175"
+	"target" "r21f32"
+}
+{
+	"classname" "func_vehicle_team2"
+	"vehicle" "german-lorry"
+	"group" "convoy2_2"
+	"origin" "2984.6 -4994.6 224.3"
+	"angle" "175"
+	"target" "r21f32"
+}

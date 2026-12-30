@@ -1,0 +1,6 @@
+// Verdun: team 1 in from the west edge toward the front, team 2 in from the south edge, the flattest lines that the router finds for each. A
+// railway's cuttings and banks are laid in the made heightmap along them (`verdun_RAILS_GRADE`), so that each keeps the rule.
+{ "lines": [
+  {"name": "west", "team": 1, "points": [[-6000, -2000], [-3000, -500]], "band": [1400, 20000]},
+  {"name": "south-east", "team": 2, "points": [[3500, -6000], [5750, -4250]], "band": [1400, 20000]}
+] }

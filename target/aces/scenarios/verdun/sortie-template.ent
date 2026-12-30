@@ -1711,201 +1711,221 @@
 {
 	"seed" "1"
 	"height" "15 25"
-	"size" "12000 12000"
+	"size" "13600 13600"
 	"density" "5.3"
 	"model" "models/mapobjects/trees/oak1/oak1.obj"
 	"origin" "0 0 1000"
 	"classname" "misc_vegetation"
+	"mask" "charts/verdun/vegetation"
 }
 
 {
 	"seed" "2"
 	"height" "15 25"
-	"size" "12000 12000"
+	"size" "13600 13600"
 	"density" "5.3"
 	"model" "models/mapobjects/trees/oak2/oak2.obj"
 	"origin" "0 0 1000"
 	"classname" "misc_vegetation"
+	"mask" "charts/verdun/vegetation"
 }
 
 {
 	"seed" "3"
 	"height" "15 25"
-	"size" "12000 12000"
+	"size" "13600 13600"
 	"density" "5.3"
 	"model" "models/mapobjects/trees/oak3/oak3.obj"
 	"origin" "0 0 1000"
 	"classname" "misc_vegetation"
+	"mask" "charts/verdun/vegetation"
 }
 
 {
 	"seed" "4"
 	"height" "15 25"
-	"size" "12000 12000"
+	"size" "13600 13600"
 	"density" "5.3"
 	"model" "models/mapobjects/trees/oak4/oak4.obj"
 	"origin" "0 0 1000"
 	"classname" "misc_vegetation"
+	"mask" "charts/verdun/vegetation"
 }
 
 {
 	"seed" "5"
 	"height" "15 25"
-	"size" "12000 12000"
+	"size" "13600 13600"
 	"density" "4.0"
 	"model" "models/mapobjects/trees/elm1/elm1.obj"
 	"origin" "0 0 1000"
 	"classname" "misc_vegetation"
+	"mask" "charts/verdun/vegetation"
 }
 
 {
 	"seed" "6"
 	"height" "15 25"
-	"size" "12000 12000"
+	"size" "13600 13600"
 	"density" "4.0"
 	"model" "models/mapobjects/trees/elm2/elm2.obj"
 	"origin" "0 0 1000"
 	"classname" "misc_vegetation"
+	"mask" "charts/verdun/vegetation"
 }
 
 {
 	"seed" "7"
 	"height" "15 25"
-	"size" "12000 12000"
+	"size" "13600 13600"
 	"density" "5.1"
 	"model" "models/mapobjects/trees/beech1/beech1.obj"
 	"origin" "0 0 1000"
 	"classname" "misc_vegetation"
+	"mask" "charts/verdun/vegetation"
 }
 
 {
 	"seed" "8"
 	"height" "15 25"
-	"size" "12000 12000"
+	"size" "13600 13600"
 	"density" "5.1"
 	"model" "models/mapobjects/trees/beech2/beech2.obj"
 	"origin" "0 0 1000"
 	"classname" "misc_vegetation"
+	"mask" "charts/verdun/vegetation"
 }
 
 {
 	"seed" "9"
 	"height" "15 25"
-	"size" "12000 12000"
+	"size" "13600 13600"
 	"density" "5.1"
 	"model" "models/mapobjects/trees/beech3/beech3.obj"
 	"origin" "0 0 1000"
 	"classname" "misc_vegetation"
+	"mask" "charts/verdun/vegetation"
 }
 
 {
 	"seed" "10"
 	"height" "15 25"
-	"size" "12000 12000"
+	"size" "13600 13600"
 	"density" "4.7"
 	"model" "models/mapobjects/trees/poplar1/poplar1.obj"
 	"origin" "0 0 1000"
 	"classname" "misc_vegetation"
+	"mask" "charts/verdun/vegetation"
 }
 
 {
 	"seed" "11"
 	"height" "15 25"
-	"size" "12000 12000"
+	"size" "13600 13600"
 	"density" "1.6"
 	"model" "models/mapobjects/trees/pine1/pine1.obj"
 	"origin" "0 0 1000"
 	"classname" "misc_vegetation"
+	"mask" "charts/verdun/vegetation"
 }
 
 {
 	"seed" "12"
 	"height" "15 25"
-	"size" "12000 12000"
+	"size" "13600 13600"
 	"density" "1.6"
 	"model" "models/mapobjects/trees/pine2/pine2.obj"
 	"origin" "0 0 1000"
 	"classname" "misc_vegetation"
+	"mask" "charts/verdun/vegetation"
 }
 
 {
 	"seed" "13"
 	"height" "15 25"
-	"size" "12000 12000"
+	"size" "13600 13600"
 	"density" "1.6"
 	"model" "models/mapobjects/trees/pine3/pine3.obj"
 	"origin" "0 0 1000"
 	"classname" "misc_vegetation"
+	"mask" "charts/verdun/vegetation"
 }
 
 {
 	"seed" "14"
 	"height" "15 25"
-	"size" "12000 12000"
+	"size" "13600 13600"
 	"density" "1.6"
 	"model" "models/mapobjects/trees/pine4/pine4.obj"
 	"origin" "0 0 1000"
 	"classname" "misc_vegetation"
+	"mask" "charts/verdun/vegetation"
 }
 
 {
 	"seed" "15"
 	"height" "15 25"
-	"size" "12000 12000"
+	"size" "13600 13600"
 	"density" "1.6"
 	"model" "models/mapobjects/trees/pine5/pine5.obj"
 	"origin" "0 0 1000"
 	"classname" "misc_vegetation"
+	"mask" "charts/verdun/vegetation"
 }
 
 {
 	"seed" "16"
 	"height" "15 25"
-	"size" "12000 12000"
+	"size" "13600 13600"
 	"density" "1.6"
 	"model" "models/mapobjects/trees/pine6/pine6.obj"
 	"origin" "0 0 1000"
 	"classname" "misc_vegetation"
+	"mask" "charts/verdun/vegetation"
 }
 
 {
 	"seed" "17"
 	"height" "15 25"
-	"size" "12000 12000"
+	"size" "13600 13600"
 	"density" "1.6"
 	"model" "models/mapobjects/trees/pine7/pine7.obj"
 	"origin" "0 0 1000"
 	"classname" "misc_vegetation"
+	"mask" "charts/verdun/vegetation"
 }
 
 {
 	"seed" "18"
 	"height" "15 25"
-	"size" "12000 12000"
+	"size" "13600 13600"
 	"density" "1.6"
 	"model" "models/mapobjects/trees/pine8/pine8.obj"
 	"origin" "0 0 1000"
 	"classname" "misc_vegetation"
+	"mask" "charts/verdun/vegetation"
 }
 
 {
 	"seed" "19"
 	"height" "15 25"
-	"size" "12000 12000"
+	"size" "13600 13600"
 	"density" "1.6"
 	"model" "models/mapobjects/trees/fir1/fir1.obj"
 	"origin" "0 0 1000"
 	"classname" "misc_vegetation"
+	"mask" "charts/verdun/vegetation"
 }
 
 {
 	"seed" "20"
 	"height" "15 25"
-	"size" "12000 12000"
+	"size" "13600 13600"
 	"density" "1.6"
 	"model" "models/mapobjects/trees/fir2/fir2.obj"
 	"origin" "0 0 1000"
 	"classname" "misc_vegetation"
+	"mask" "charts/verdun/vegetation"
 }
 
 {
@@ -2025,3 +2045,127 @@
 	"angle" "202"
 }
 // The end of the machine guns along the front
+
+// The trucks and the trains, by src/tools/aces_traffic.py
+// the west line, from its end at west1
+{
+	"classname" "func_train_team1"
+	"consist" "jinty closed-rail-car closed-rail-car"
+	"origin" "-5936.1 -2014.6 262.1"
+	"angle" "322"
+	"target" "west2"
+}
+
+// the south-east line, from its end at south-east94
+{
+	"classname" "func_train_team2"
+	"consist" "jinty closed-rail-car closed-rail-car"
+	"origin" "5686.8 -4244.0 210.4"
+	"angle" "229"
+	"target" "south-east93"
+}
+
+// the convoy from Vadelaincourt
+{
+	"classname" "func_vehicle_team1"
+	"vehicle" "liberty-truck"
+	"group" "convoy1_1"
+	"origin" "-4563.6 -4031.8 311.0"
+	"angle" "172"
+	"target" "r6f86"
+}
+{
+	"classname" "func_vehicle_team1"
+	"vehicle" "liberty-truck"
+	"group" "convoy1_1"
+	"origin" "-4549.7 -4033.8 311.9"
+	"angle" "172"
+	"target" "r6f86"
+}
+{
+	"classname" "func_vehicle_team1"
+	"vehicle" "liberty-truck"
+	"group" "convoy1_1"
+	"origin" "-4535.9 -4035.8 312.8"
+	"angle" "172"
+	"target" "r6f86"
+}
+
+// the convoy from Dugny
+{
+	"classname" "func_vehicle_team1"
+	"vehicle" "liberty-truck"
+	"group" "convoy1_2"
+	"origin" "-3325.8 5037.5 236.4"
+	"angle" "38"
+	"target" "r9f45"
+}
+{
+	"classname" "func_vehicle_team1"
+	"vehicle" "liberty-truck"
+	"group" "convoy1_2"
+	"origin" "-3336.8 5028.8 236.1"
+	"angle" "38"
+	"target" "r9f45"
+}
+{
+	"classname" "func_vehicle_team1"
+	"vehicle" "liberty-truck"
+	"group" "convoy1_2"
+	"origin" "-3347.8 5020.2 235.8"
+	"angle" "38"
+	"target" "r9f45"
+}
+
+// the convoy from Brieulles
+{
+	"classname" "func_vehicle_team2"
+	"vehicle" "german-lorry"
+	"group" "convoy2_1"
+	"origin" "4608.4 3729.6 254.4"
+	"angle" "312"
+	"target" "r24f4"
+}
+{
+	"classname" "func_vehicle_team2"
+	"vehicle" "german-lorry"
+	"group" "convoy2_1"
+	"origin" "4599.0 3740.0 254.3"
+	"angle" "312"
+	"target" "r24f4"
+}
+{
+	"classname" "func_vehicle_team2"
+	"vehicle" "german-lorry"
+	"group" "convoy2_1"
+	"origin" "4589.7 3750.5 254.2"
+	"angle" "312"
+	"target" "r24f4"
+}
+
+// the convoy from Spincourt
+{
+	"classname" "func_vehicle_team2"
+	"vehicle" "german-lorry"
+	"group" "convoy2_2"
+	"origin" "2956.7 -4992.3 221.4"
+	"angle" "175"
+	"target" "r21f32"
+}
+{
+	"classname" "func_vehicle_team2"
+	"vehicle" "german-lorry"
+	"group" "convoy2_2"
+	"origin" "2970.7 -4993.4 222.9"
+	"angle" "175"
+	"target" "r21f32"
+}
+{
+	"classname" "func_vehicle_team2"
+	"vehicle" "german-lorry"
+	"group" "convoy2_2"
+	"origin" "2984.6 -4994.6 224.3"
+	"angle" "175"
+	"target" "r21f32"
+}
+// The end of the trucks and the trains
