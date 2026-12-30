@@ -173,3 +173,9 @@ map that every livery shares, and a specular map: a PNG whose rgb is the specula
 whose alpha is the gloss, which the engine reads as a scale of the material's specularity, so that each
 class shines with a highlight of its own. A two-seater with a Mercedes D.II: its exhaust stack on the
 right, its plywood fuselage varnished.
+
+The aircraft is thinned (2026-12-30), by scripts/aces/acthin.py, of the triangles that a part hides
+itself, from every direction outside it and from the pilot's eye wherever the seat and the head put it: it
+had 66,667 triangles in all its parts and has 60,843. Triangles are only taken out: no part is dropped, no
+corner is moved, and each vertex keeps the occlusion that was baked for it. The occlusion was baked afresh
+first.

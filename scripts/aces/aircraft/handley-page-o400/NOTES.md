@@ -34,3 +34,9 @@
   `~/Coding/aces-sources/pictures/o400-work/` (h to l) and `pictures/handley-page-o400-4cfc3222`.
 
 # Handover: o400
+
+**30 December: thinned.** `../../acthin.py handley-page-o400`, as polish.sh ends now: 48,065 triangles to 45,315 in
+all its parts, the airframe's 17,611 to 16,084. Triangles are only taken out, those that each part hides itself; no
+corner is moved. Looked at in 1407 pictures before and after: none of 973 million pixels differs; from 58 places of
+the seat and the sights, no sky in 5508 pictures. A thinned OBJ is marked, and is neither baked nor thinned again: to
+change anything earlier, bring back the OBJs from 462087e0. Not seen in the game.

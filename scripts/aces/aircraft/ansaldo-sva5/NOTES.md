@@ -64,3 +64,9 @@ cowl, the cockpit and the airscrew theirs where the maps were flat; the cowl's r
   was before the rounds (`git checkout b47d019c -- <folder>`), then `ailerons.py`, `achinge.py`, `acocclusion.py`.
   Checked in renders at both steps of both ailerons, from above and below. Not done: the `serenissima` skin has a
   faint paler streak under the right aileron's inboard step, painted through the old coordinates, which is left.
+
+**30 December: thinned.** `../../acthin.py ansaldo-sva5`, as rebuild.sh ends now: 41,004 triangles to 39,218 in all
+its parts, the airframe's 17,832 to 16,158. Triangles are only taken out, those that each part hides itself; no corner
+is moved. Looked at in 582 pictures before and after: none of 402 million pixels differs; from 49 places of the seat
+and the sights, no sky in 4050 pictures. A thinned OBJ is marked, and is neither baked nor thinned again: to change
+anything earlier, bring back the OBJs from 462087e0. Not seen in the game.

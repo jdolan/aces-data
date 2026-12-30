@@ -751,6 +751,18 @@ def hiding(mesh):
     return np.concatenate([corners[casts], corners[casts & both][:, ::-1]])
 
 
+def gunners(directory):
+    """The models of the gunners' weapons and posts, by the aircraft.json: they are in the gunner's own axes, at
+    acweapon.py's UNITS to the metre."""
+    import acjson
+    path = acjson.aircraft_json(directory)
+    if not os.path.exists(path):
+        return set()
+    data = acjson.load(path)[0]
+    named = {s.get(k) for group in ('mounts', 'seats') for s in data.get(group) or [] for k in ('weapon', 'post')}
+    return {os.path.basename(n).removesuffix('.obj') + '.obj' for n in named if n}
+
+
 def stands_on(directory):
     """The model that each part's model is fixed to, by the aircraft.json: a wing's is the airframe's, an aileron's
     its wing's. A part that spins, as the wheels do, is fixed to nothing, and the airframe is in no part."""
@@ -1956,6 +1968,8 @@ def thin(directory, only=(), report=False, lay=False, join=False):
         print("the pilot's eye is looked from where it rests, %d of the 26 corners of its box and %d places in it, "
               "all in open air" % (len(eye[0]) - 1, len(eye[1])), flush=True)
     total = [0, 0]
+    import acweapon
+    guns = gunners(directory)
     on = stands_on(directory)
     placed = set(on) | set(on.values())          # the parts that stand in the aircraft's own axes
     read = {}
@@ -2022,7 +2036,9 @@ def thin(directory, only=(), report=False, lay=False, join=False):
             # on the Caproni's engines went, and from the seat the sky showed under them in slivers
             seats = [(eye, None)] if eye is not None else []
             sights = [(sight, None)] if sight is not None else []
-        look = {} if join else ALONE
+        look = {} if join else dict(ALONE)
+        if look and model in guns:
+            look['cell'] *= acweapon.UNITS
         shows = seen(mesh, own, where, poses, seats=seats, sights=sights, tell=said, **look)
         shows |= mirrored(mesh, shows)
         mesh.keep(shows)

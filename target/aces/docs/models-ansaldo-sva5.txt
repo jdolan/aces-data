@@ -169,3 +169,8 @@ The same script mends the paint where each aileron's leading edge steps, 2.39 m 
 model gives those corners a second, stray texture coordinate, which fourteen triangles wore, so that
 their paint was sheared or drawn out. Each takes the coordinate that the rest of its surface agrees
 with, and the normal map, texture_norm.jpg, is made smooth in the eight patches where they now lie.
+
+The aircraft is thinned (2026-12-30), by scripts/aces/acthin.py, of the triangles that a part hides
+itself, from every direction outside it and from the pilot's eye wherever the seat and the head put it: it
+had 41,004 triangles in all its parts and has 39,218. Triangles are only taken out: no part is dropped, no
+corner is moved, and each vertex keeps the occlusion that was baked for it.

@@ -45,3 +45,9 @@ in the grey paint (Jay).
 **Done in the last pass:** `smooth()` in finishes.py rounds the tyres' and the tail booms' normals (it writes the same on a second run);
 covers are plain linen; `skid()` makes a stained copy of the shared spruce; dials re-set in board.py. The whole rebuild.sh was NOT
 run after these: only finishes.py and board.py (twice, the same), so the new MATERIALS rule `skid` in surfaces/airco-dh2.py is unproved.
+
+**30 December: thinned.** `../../acthin.py airco-dh2`, as rebuild.sh ends now: 111,731 triangles to 110,292 in all its
+parts, the airframe's 26,314 to 24,893. Triangles are only taken out, those that each part hides itself; no corner is
+moved. Looked at in 642 pictures before and after: none of 444 million pixels differs; from 49 places of the seat and
+the sights, no sky in 4050 pictures. A thinned OBJ is marked, and is neither baked nor thinned again: to change
+anything earlier, bring back the OBJs from 462087e0. Not seen in the game.

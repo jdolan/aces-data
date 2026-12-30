@@ -41,3 +41,11 @@
   `~/Coding/aces-sources/halberstadt/txt.zip` (the rebuild reads both); `assimp`; the Python at
   `~/Coding/quetoo/src/tools/.venv/bin/python3`. Photographs (look only):
   `~/Coding/aces-sources/photos/halberstadt-d3/` with `sources.md`.
+
+**30 December: thinned.** `../../acthin.py halberstadt-d3`, as convert.sh ends now: 94,755 triangles to 79,792 in all
+its parts, the airframe's 64,073 to 51,224. Triangles are only taken out, those that each part hides itself; no corner
+is moved. Looked at in 567 pictures before and after: 141 pixels of 392 million differ, 84 in patches and 84 of sky
+through the skin; from 49 places of the seat and the sights, no sky in 4050 pictures. Those
+84 are along a seam near OBJ (2.0, 0.44, 0.10), which showed a dotted line of sky before and shows a few centimetres more
+of it now: a weld would close both. A thinned OBJ is marked, and is neither baked nor thinned again: to change
+anything earlier, bring back the OBJs from 462087e0. Not seen in the game.

@@ -352,3 +352,8 @@ each class shines with a highlight of its own. Its Mercedes D.IIIa's exhaust sta
 plywood fuselage varnished, where the paint leaves the wood. X-Plane's model names no parts: the surfaces
 recipe's are split by place. The 'parts' and 'wheels' textures' texels are shared by many places, and
 laid in the texture.
+
+The aircraft is thinned (2026-12-30), by scripts/aces/acthin.py, of the triangles that a part hides
+itself, from every direction outside it and from the pilot's eye wherever the seat and the head put it: it
+had 107,480 triangles in all its parts and has 88,704. Triangles are only taken out: no part is dropped,
+no corner is moved, and each vertex keeps the occlusion that was baked for it.

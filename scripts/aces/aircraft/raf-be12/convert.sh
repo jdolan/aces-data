@@ -133,3 +133,5 @@ SEED
 "$PYTHON" -I "$HERE/$NAME/windscreen.py"
 # the ambient occlusion of what ships, last: whatever writes an OBJ again drops it
 "$PYTHON" -I "$Q/scripts/aces/acocclusion.py" raf-be12
+# last, what each part hides of itself goes (NOTES.md): 53,929 triangles to 39,428
+"$PYTHON" -I "$Q/scripts/aces/acthin.py" raf-be12

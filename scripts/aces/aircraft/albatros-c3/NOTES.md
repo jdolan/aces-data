@@ -42,3 +42,10 @@
   each round in `~/Coding/aces-sources/pictures/albatros-c3-round2/`, `-round3/`.
 - **Borrowed:** `finishes.py` still takes `faces_of`, `raster`, `bump`, `pieces` and `lay_tile` from `acpainters.py`: a change
   to how those lay or rasterize alters this aircraft's rebuild.
+
+**30 December: thinned.** `../../acthin.py albatros-c3`, as rebuild.sh ends now: 17,274 triangles to 13,518 in all its
+parts, the airframe's 9,082 to 7,296. Triangles are only taken out, those that each part hides itself; no corner is
+moved. Looked at in 591 pictures before and after: 28 pixels of 408 million differ, none in patches and none of sky
+through the skin; from 49 places of the seat and the sights, 7 pixels of sky in 4050 pictures. A thinned OBJ is
+marked, and is neither baked nor thinned again: to change anything earlier, bring back the OBJs from 462087e0. Not
+seen in the game.
