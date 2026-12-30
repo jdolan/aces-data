@@ -67,7 +67,7 @@ def ours(name):
         s.pop("rails_grade")
         s["water_streams"] = True
         s["terrain"] = {k: v for k, v in s["terrain"].items() if k != "water_depth"}
-    if name == "argonne":
+    if name in ("argonne", "vosges"):
         # its water and bridges are the painting's layers too: the old Makefile read the planner's, and the bridges file
         s["xcf"] = {"heightmap_pixels": 4096}
         s["bridges"] = True
