@@ -3,7 +3,9 @@ north to the valleys behind the mountain, and east to the Piave. It is drawn fro
 painted into the layers of grappa.xcf and built from them.
 
 Its ground is TINITALY 1.1, the Istituto Nazionale di Geofisica e Vulcanologia's terrain model of Italy of 10 m,
-turned 2 degrees so that up is true north.
+turned 2 degrees so that up is true north. It goes on past the map's edge, 32 km each way, as the same model turned the
+same, so that the ridges and valleys run on unbroken; the woods past the edge are ESA WorldCover's tree cover, thinned
+as the map's own are, and the rivers go on along their valleys.
 
 Its woods, roads and water are drawn from surveys of the Region of Veneto and from ESA WorldCover, both fetched
 on 2026-12-24:

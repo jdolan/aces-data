@@ -67,7 +67,7 @@ SEASONS = spring summer autumn winter
 # way to the ring's. A ring's brushes are the last stage of its map's pipe (`terrainfu ring`), and a map's <map>_RING says how they are cut: a ring is
 # its own grid of cells that grow outward from the map's, each a quadtree whose leaves halve where the ground departs from the heights by more
 # than a tolerance that grows with the distance: --finest, --growth, --cap and --tolerance NEAR FAR, which is what the brushes cost
-RING_MAPS ?= cappy london
+RING_MAPS ?= cappy london grappa
 RING_SIZE = 64000
 RING_Z = -500 1500
 RING_PIXELS = 8192
@@ -422,6 +422,22 @@ grappa_ROADS = --road-width 6 8
 grappa_BRIDGES = 1
 grappa_TERRAIN = --cell 188 --tolerance 12 --finest 31 --shore 31 --shore-width 6 --base -64 --sky-box 7000 \
 	--water-margin 2 --water-river-depth 5
+# the ring (#1368): the land past Grappa's edge is TINITALY's, as the map's is (grappa-survey.png: the 64 km of the world, cut and turned as the map's
+# own heightmap was, at 16 m a pixel), so that its ridges and valleys go on through the edge as they run; the offset between the survey and the map's own
+# heightmap (an airfield levelled, the Lake of Corlo painted out) dies away over 400 m. Its range is wider than the global -500 to 1500, so that no peak
+# is cut off: the survey's highest land in the world is 2,843 m
+# the river that leaves by the north edge (0 and 1: two channels of one) and the one by the east (3) go on past the map's edge at the width they leave it, as
+# London's Thames does, and do not taper to a point a few km out in a field; the streams (2, 4, 5) taper as they did. All of them run along their valley
+# floors, over the survey: the Piave's up its valley towards Belluno and down it round the Montello, and never over a hill
+grappa_RING = --cell 188 --finest 124 --growth 2 --cap 4096 --tolerance 12 20 --grade 0.5 --sky-box 7000
+grappa_RING_SURVEY = grappa-survey.png
+grappa_RING_HEIGHTS = --survey $(grappa_RING_SURVEY) --survey-z-range 0 3000 --survey-smooth 30 --reach 400 --smooth 1500
+grappa_RING_RIVERS = --river-keep 0 1 3 --river-valleys
+# its woods are the map's own rule: ESA WorldCover's tree cover (grappa-trees.png, cut as the survey is), thinned from 1,200 m and gone by 1,550 m as the map's
+# are, and not eased in from the edge, for they are real woods on both sides of it
+grappa_RING_WOODS = grappa-trees.png
+grappa_RING_WORLD = --woods-map $(grappa_RING_WOODS) --woods-thin 1200 1550 --ease 0
+grappa_RING_Z = -100 2900
 # the land is lost in the haze farther off, so that the mountains show, and the clouds ride above Grappa
 grappa_KEYS = --key fog_horizon "8192 24576" --key cloud_base 2300 --key cloud_top 3200
 grappa_RUINS = --village-radius 180 --village-density 0.9 --farm-density 0 --village 2002 -786 --village 2284 3754 \
@@ -658,20 +674,20 @@ RING_PIPE_$(1) = | $$(TERRAINFU) ring --heightmap $(IMAGES_DIR)/$(1)-heightmap.p
 	--ring $(IMAGES_DIR)/$(1)-ring.png --ring-size $(RING_SIZE) --ring-z-range $(or $($(1)_RING_Z),$(RING_Z)) --terrain $(IMAGES_DIR)/$(1)-terrain.png \
 	--texture $(1)/ring --texture-span $(RING_PIXELS) $(RING_PIXELS) --key fog_edge 0 --key fog_horizon "8192 30000" \
 	--key shadow_bounds "-$($(1)_HALF) -$($(1)_HALF) $($(1)_HALF) $($(1)_HALF)" -o $$@
-RING_DEPENDS_$(1) = $(IMAGES_DIR)/$(1)-ring.png $(IMAGES_DIR)/$(1)-terrain.png $(TOOLS)/terrainfu/ring.py $(TOOLS)/terrainfu/ringlines.py
+RING_DEPENDS_$(1) = $(IMAGES_DIR)/$(1)-ring.png $(IMAGES_DIR)/$(1)-terrain.png $(TOOLS)/terrainfu/ring.py $(TOOLS)/terrainfu/ringlines.py $(TOOLS)/terrainfu/ringvalleys.py
 RING_TEXTURES_$(1) = $(SEASONS:%=$(GAME)/textures/$(1)/ring-%.jpg)
 
-$(IMAGES_DIR)/$(1)-ring.png: $(IMAGES_DIR)/$(1)-heightmap.png $(TOOLS)/terrainfu/ringheights.py Makefile
+$(IMAGES_DIR)/$(1)-ring.png: $(IMAGES_DIR)/$(1)-heightmap.png $(TOOLS)/terrainfu/ringheights.py $($(1)_RING_SURVEY) Makefile
 	$$(TERRAINFU) ring-heights $$@ --heightmap $$< --size $($(1)_SIZE) --z-range $($(1)_Z) --ring-size $(RING_SIZE) --ring-z-range $(or $($(1)_RING_Z),$(RING_Z)) \
 	--pixels $(RING_PIXELS) $($(1)_RING_HEIGHTS)
 
 $(IMAGES_DIR)/$(1)-world-terrain.png $(IMAGES_DIR)/$(1)-world-front.png: $(IMAGES_DIR)/$(1)-world-heightmap.png ;
 
 $(IMAGES_DIR)/$(1)-world-heightmap.png: $(IMAGES_DIR)/$(1)-heightmap.png $(IMAGES_DIR)/$(1)-terrain.png $(IMAGES_DIR)/$(1)-front.png \
-		$(IMAGES_DIR)/$(1)-ring.png $(TOOLS)/terrainfu/ringworld.py $(TOOLS)/terrainfu/ringlines.py
+		$(IMAGES_DIR)/$(1)-ring.png $(TOOLS)/terrainfu/ringworld.py $(TOOLS)/terrainfu/ringlines.py $(TOOLS)/terrainfu/ringvalleys.py $($(1)_RING_WOODS)
 	$$(TERRAINFU) ring-world $$@ $(IMAGES_DIR)/$(1)-world-terrain.png --heightmap $$< --terrain $(IMAGES_DIR)/$(1)-terrain.png \
 	--ring $(IMAGES_DIR)/$(1)-ring.png --size $($(1)_SIZE) --z-range $($(1)_Z) --ring-size $(RING_SIZE) --ring-z-range $(or $($(1)_RING_Z),$(RING_Z)) \
-	$($(1)_RING_RIVERS) --front $(IMAGES_DIR)/$(1)-front.png --front-out $(IMAGES_DIR)/$(1)-world-front.png
+	$($(1)_RING_RIVERS) $($(1)_RING_WORLD) --front $(IMAGES_DIR)/$(1)-front.png --front-out $(IMAGES_DIR)/$(1)-world-front.png
 	@touch $(IMAGES_DIR)/$(1)-world-terrain.png $(IMAGES_DIR)/$(1)-world-front.png
 
 $(SEASONS:%=$(GAME)/textures/$(1)/ring-%.jpg): $(GAME)/textures/$(1)/ring-%.jpg: $(IMAGES_DIR)/$(1)-world-heightmap.png \
