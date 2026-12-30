@@ -58,7 +58,8 @@ DATA = os.path.normpath(os.path.join(HERE, '..', '..'))
 # if it is not the tyre's radius, and the `reach` of the flange, if it is not the radius and a twentieth; `islands`, if the wheels are pieces of their own in the model, takes only the faces of those that
 # are all inside; `variants` are the hues that
 # its other bodies are, each `(turn, saturation, value)` of the body's own. `plain` are the boxes of the model's texture that
-# are painted out, for what is lettered there that the war never saw: see plain(). `unlettered` are the boxes whose white
+# are painted out, for what is lettered there that the war never saw: see plain(). `sound` is the loop that the
+# vehicle is heard by as it runs, which its vehicle.json names, if it has one. `unlettered` are the boxes whose white
 # lettering alone is painted out, where the paint under it is not plain: see unletter().
 FIELD_GREY = (0.92, 1.0, 1.0)
 KHAKI_TINT = (1.15, 1.0, 0.72)
@@ -68,9 +69,11 @@ CHAR = (34, 30, 28)
 VEHICLES = {
     'liberty-truck': {
         'title': 'Liberty Class B truck',                  # the US Army's, 1917 and 1918
-        'served': [1917, 1918], 'teams': 'entente', 'own': 'team1',
+        # the Liberty served in 1917 and 1918; it is served from 1914 as the closest finished lorry of the Entente's, which
+        # stands in for the earlier ones until then, as an aircraft stands in before its debut (see its SOURCES.md)
+        'served': [1914, 1918], 'teams': 'entente', 'own': 'team1',
         'wheelbase': 3.66,                                  # 144 inches
-        'health': 120, 'points': 1, 'speed': 6.0,
+        'health': 120, 'points': 1, 'speed': 6.0, 'sound': 'vehicles/lorry',
         'gain': 1.65, 'civilian': ('hue', 0.38),                          # olive to a commercial blue
         'roof': None,
         # each axle's centre and radius are a circle fitted to its tyres' outer corners: the front's are not the rear's
@@ -81,7 +84,7 @@ VEHICLES = {
         'title': 'German lorry',                            # the army's, with its eagle, from 1914
         'served': [1914, 1918], 'teams': 'central', 'own': 'team2',
         'wheelbase': 3.9,
-        'health': 120, 'points': 1, 'speed': 6.0,
+        'health': 120, 'points': 1, 'speed': 6.0, 'sound': 'vehicles/lorry',
         'gain': None, 'civilian': ('hue', -0.28),                         # field green to a commercial brown
         'roof': None,
         'wheels': {'names': ('front', 'rear'), 'at': (1.955, -1.917), 'heights': (0.4475, 0.4525), 'radii': (0.4415, 0.4485),
@@ -91,7 +94,7 @@ VEHICLES = {
         'title': 'Jinty 0-6-0T',                           # the Midland's and the LMS's tank engine, by pasquill on Sketchfab
         'kind': 'rail', 'served': [1914, 1918], 'teams': 'entente central', 'own': 'team1', 'other': GREY_TINT,
         'front': (0, 1), 'axles': 3, 'length': 9.57,
-        'health': 400, 'points': 5, 'speed': 12.0,
+        'health': 400, 'points': 5, 'speed': 12.0, 'sound': 'vehicles/locomotive',
         'gain': 2.4, 'civilian': ('tint', (0.45, 1.0, 0.55)),
         'roof': None,
         'wheels': {'names': ('front', 'middle', 'rear'), 'at': (2.573, 0.159, -2.466), 'radius': 0.722, 'height': 0.735,
@@ -655,8 +658,8 @@ def main():
         'length': round(float(hi[0] - lo[0]), 1),
         'speed': spec['speed'],
     }
-    # a boat's handling, where the type's own is not the default
-    for key in ('radius', 'gap', 'accel', 'brake'):
+    # the loop that it is heard by, of sounds/, where it has one; and a boat's handling, where the type's own is not the default
+    for key in ('sound', 'radius', 'gap', 'accel', 'brake'):
         if key in spec:
             data[key] = spec[key]
     if variants:

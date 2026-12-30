@@ -7,6 +7,11 @@ Jay Dolan, Aces: Wind in the Wires. `scripts/aces/vehicle_glb.py` converts it:
 
     src/tools/.venv/bin/python3 -I scripts/aces/vehicle_glb.py liberty-truck <the .glb>
 
+Its `vehicle.json` says `served` 1914 to 1918, though the Liberty was in service in 1917 and 1918 alone: it is the Entente's one
+finished lorry, so until 1917 it stands in for the lorries that the Entente drove before it, as the closest aircraft stands in
+before an aircraft's debut. A match of 1915 or 1916 then has lorries for both teams. `vehicle_glb.py` carries the same years,
+for a conversion writes the whole `vehicle.json`, which can hold no comment.
+
 | File | SHA-256 |
 |---|---|
 | `liberty-truck-low-poly.glb` (8,834 triangles) | `f16b1e5e35a62a23ee0c0fb846897b727d3317803cc9c4cd316d64c03816bc8d` |
