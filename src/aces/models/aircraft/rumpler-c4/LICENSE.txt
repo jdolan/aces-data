@@ -1,0 +1,5 @@
+The model: "Rumpler C.IV — C.8500/16" by mgg8, https://sketchfab.com/3d-models/rumpler-civ-c850016-38e7543da86f46a4b0f533b0f46a933c
+CC0 1.0 Universal (public domain), https://creativecommons.org/publicdomain/zero/1.0/
+Changed here: turned into the game's axes and levelled, repainted onto UVs of its own, its control
+surfaces, wheels, wings, tail and observer's gun lifted into models of their own, and its ambient
+occlusion baked into its vertices.

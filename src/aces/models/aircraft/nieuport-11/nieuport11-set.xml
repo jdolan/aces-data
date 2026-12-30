@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+
+<PropertyList   include="Systems/nieuport11-base.xml">
+
+  <sim>
+
+    <description>Nieuport 11 bebe (YASim)</description>
+    <author>Emmanuel BARANGER (3D/FDM)</author>
+
+    <aircraft-version>0.4</aircraft-version>
+    <status>Alpha</status>
+    <minimum-fg-version>2018.2.0</minimum-fg-version>
+
+    <flight-model>yasim</flight-model>
+    <aero>Systems/nieuport11-yasim</aero>
+
+    <rating>
+      <FDM      type="int"> 2 </FDM>
+      <systems  type="int"> 2 </systems>
+      <cockpit  type="int"> 2 </cockpit>
+      <model    type="int"> 4 </model>
+    </rating>
+
+    <previews>
+      <preview>
+        <type>exterior</type>
+        <splash type="bool">true</splash>
+        <path>Previews/nieuport-0.png</path>
+      </preview>
+      <preview>
+        <type>interior</type>
+        <splash type="bool">true</splash>
+        <path>Previews/nieuport-1.png</path>
+      </preview>
+      <preview>
+        <type>exterior</type>
+        <splash type="bool">true</splash>
+        <path>Previews/nieuport-2.png</path>
+      </preview>
+      <preview>
+        <type>exterior</type>
+        <splash type="bool">true</splash>
+        <path>Previews/nieuport-3.png</path>
+      </preview>
+      <preview>
+        <type>exterior</type>
+        <splash type="bool">true</splash>
+        <path>Previews/nieuport-4.png</path>
+      </preview>
+      <preview>
+        <type>exterior</type>
+        <splash type="bool">true</splash>
+        <path>Previews/nieuport-5.png</path>
+      </preview>
+    </previews>
+
+    <tags>
+      <tag>nieuport</tag>
+      <tag>fighter</tag>
+      <tag>1910</tag>
+      <tag>tail-dragger</tag>
+      <tag>single-engine</tag>
+      <tag>piston</tag>
+      <tag>compositor</tag>
+      <tag>HDR</tag>
+    </tags>
+
+  </sim>
+
+</PropertyList>

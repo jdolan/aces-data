@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+
+<PropertyList>
+
+  <!-- Left exterior -->
+  <model>
+    <path>fire.xml</path>
+    <condition>
+      <!-- <property>controls/armament/trigger</property> -->
+      <property>sim/multiplay/generic/int[10]</property>
+    </condition>
+    <offsets>
+      <x-m>        -3.9500 </x-m>
+      <y-m>         0.0000 </y-m>
+      <z-m>         0.4425 </z-m>
+      <pitch-deg> 180 </pitch-deg>
+    </offsets>
+  </model>
+
+</PropertyList>

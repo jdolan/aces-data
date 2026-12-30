@@ -1,0 +1,129 @@
+<?xml version="1.0"?>
+
+<PropertyList>
+
+ <path>dr1.ac</path>
+
+ <offsets>
+  <z-m>0.25</z-m>
+ </offsets>
+
+ <nasal>
+  <load>
+   var livery_update = aircraft.livery_update.new(
+        "Aircraft/fkdr1/Models/Liveries", 10);
+  </load>
+  <unload>
+   livery_update.stop();
+  </unload>
+ </nasal>
+
+ <model>
+  <path>Aircraft/fkdr1/Models/dr1_shadow.xml</path>
+ </model>
+
+ <model>
+  <name>Pilot</name>
+  <offsets>
+   <x-m>1.0</x-m>
+   <y-m>0.04</y-m>
+   <z-m>-0.57</z-m>
+  </offsets>
+  <path>Aircraft/Generic/Pilot/WWI/pilot.xml</path>
+ </model>
+
+ <model>
+  <name>Propulsion</name>
+  <path>Aircraft/fkdr1/Models/propulsion.xml</path>
+ </model>
+
+ <model>
+  <name>Chocks</name>
+  <path>Aircraft/fkdr1/Models/chocks.xml</path>
+ </model>
+
+ <model>
+  <name>cockpit</name>
+  <path>Aircraft/fkdr1/Models/Cockpit/cockpit.xml</path>
+ </model>
+
+ <model>
+  <name>leftMGgun</name>
+  <path>Aircraft/fkdr1/Models/MG-ver6.xml</path>
+  <offsets>
+   <x-m>0.535</x-m>
+   <y-m>-0.15</y-m>
+   <z-m>0.149</z-m>
+  </offsets>
+ </model>
+
+ <model>
+  <name>rightMGgun</name>
+  <path>Aircraft/fkdr1/Models/MG-ver6.xml</path>
+  <offsets>
+   <x-m>0.535</x-m>
+   <y-m>0.15</y-m>
+   <z-m>0.149</z-m>
+  </offsets>
+ </model>
+
+ <animation>
+ <type>select</type>
+ <object-name>Pilot</object-name>
+ <condition>
+  <not>
+   <property>sim/current-view/internal</property>
+  </not>
+ </condition>
+</animation>
+
+ <effect>
+  <name>Effects/fuselage-reflection</name>
+  <inherits-from>Aircraft/Generic/Effects/Fuselagereflect</inherits-from>
+  <object-name>fuselage</object-name>
+  <object-name>wings</object-name>
+  <parameters>
+    <texture n="2">
+      <image>Aircraft/fkdr1/Models/normalmap.png</image>
+    </texture>
+  </parameters>
+ </effect>
+
+ <effect>
+  <name>Effects/fuselage-reflection</name>
+  <inherits-from>Aircraft/Generic/Effects/Fuselagereflect</inherits-from>
+  <object-name>metal</object-name>
+ </effect>
+
+ <!-- livery selection -->
+ <animation>
+  <type>material</type>
+   <object-name>wing_marks</object-name>
+   <property-base>sim/model/livery-logo</property-base>
+   <texture-prop>texture</texture-prop>
+   <texture>dr1trans.rgb</texture>
+ </animation>
+
+ <animation>
+  <type>material</type>
+   <object-name>fuselage</object-name>
+   <object-name>under_carriage</object-name>
+   <object-name>wings</object-name>
+   <object-name>cowling</object-name>
+   <property-base>sim/model/livery</property-base>
+   <texture-prop>texture</texture-prop>
+   <texture>dr1.rgb</texture>
+ </animation>
+
+ <animation>
+  <type>material</type>
+   <object-name>skirt</object-name>
+   <object-name>seat</object-name>
+   <object-name>gunback</object-name>
+   <object-name>gunpad</object-name>
+   <property-base>sim/model/livery-leather</property-base>
+   <texture-prop>texture</texture-prop>
+   <texture>leather.rgb</texture>
+ </animation>
+
+</PropertyList>

@@ -1,0 +1,5 @@
+The model: "Sopwith 5F.1 Dolphin" by mgg8, https://sketchfab.com/3d-models/sopwith-5f1-dolphin-12a06f2665854a128e1e36d02139ba2d
+CC0 1.0 Universal (public domain), https://creativecommons.org/publicdomain/zero/1.0/
+Changed here: turned into the game's axes and levelled, repainted onto UVs of its own, its control
+surfaces, wheels, wings and tail lifted into models of their own, and its ambient occlusion baked into its
+vertices.

@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+
+<PropertyList>
+
+  <path>panel.ac</path>
+
+  <animation>
+    <!-- Objets opaques -->
+    <object-name>panel</object-name>
+
+    <!-- Objets transparents -->
+  </animation>
+
+  <!-- ALTIMETER -->
+  <model>
+    <path>Instruments/alt/alt.xml</path>
+    <offsets>
+      <x-m> 0.000 </x-m>
+      <y-m> 0.000 </y-m>
+      <z-m> 0.070 </z-m>
+    </offsets>
+  </model>
+
+  <!-- ASI
+  <model>
+    <path>Instruments/asi/asi.xml</path>
+    <offsets>
+      <x-m> 0.0235 </x-m>
+      <y-m> 0.1000 </y-m>
+      <z-m> 0.0210 </z-m>
+    </offsets>
+  </model> -->
+
+  <!-- Oil Pressure -->
+  <model>
+    <path>Instruments/oilpress/oilpress.xml</path>
+    <offsets>
+      <x-m> -0.002 </x-m>
+      <y-m>  0.065 </y-m>
+      <z-m> -0.025 </z-m>
+    </offsets>
+  </model>
+
+  <!-- DIVERS
+  <model>
+    <path>Instruments/divers/divers.xml</path>
+    <offsets>
+      <x-m> 0.000 </x-m>
+      <y-m> 0.312 </y-m>
+      <z-m> 0.004 </z-m>
+    </offsets>
+  </model> -->
+
+  <!-- FUEL SELECTOR
+  <model>
+    <path>Instruments/fuelselector/fuelselector.xml</path>
+    <offsets>
+      <x-m>  0.000 </x-m>
+      <y-m>  0.330 </y-m>
+      <z-m> -0.060 </z-m>
+    </offsets>
+  </model> -->
+
+  <!-- PUMP SELECTOR
+  <model>
+    <path>Instruments/pump/pump.xml</path>
+    <offsets>
+      <x-m> 0.000 </x-m>
+      <y-m> 0.370 </y-m>
+      <z-m> 0.040 </z-m>
+    </offsets>
+  </model> -->
+
+  <!-- RPM -->
+  <model>
+    <path>Instruments/rpm/tach.xml</path>
+    <offsets>
+      <x-m> -0.002 </x-m>
+      <y-m> -0.065 </y-m>
+      <z-m> -0.025 </z-m>
+    </offsets>
+  </model>
+
+  <!-- TURN>
+  <model>
+    <path>Instruments/turn/turn.xml</path>
+    <offsets>
+      <x-m> 0.005 </x-m>
+      <y-m> 0.000 </y-m>
+      <z-m> 0.230 </z-m>
+    </offsets>
+  </model> -->
+
+</PropertyList>

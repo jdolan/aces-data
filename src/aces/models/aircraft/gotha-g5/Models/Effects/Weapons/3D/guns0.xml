@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+
+<PropertyList>
+
+  <path>guns.ac</path>
+
+  <animation>
+    <!-- Objets opaques -->
+    <object-name>guns</object-name>
+
+    <!-- Objets transparents -->
+  </animation>
+
+  <model>
+    <path>../guns/fire.xml</path>
+    <condition>
+      <!-- <property>controls/armament/trigger0</property> -->
+      <property>sim/multiplay/generic/int[10]</property>
+    </condition>
+    <offsets>
+      <x-m> -0.523 </x-m>
+      <y-m>  0.000 </y-m>
+      <z-m>  0.000 </z-m>
+      <pitch-deg> 180 </pitch-deg>
+    </offsets>
+  </model>
+
+</PropertyList>

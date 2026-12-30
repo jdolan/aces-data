@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+
+<PropertyList>
+
+  <!-- Left -->
+  <model>
+    <path>crankingL.xml</path>
+    <offsets>
+      <x-m> -4.600 </x-m>
+      <y-m> -2.882 </y-m>
+      <z-m>  0.182 </z-m>
+      <heading-deg> -30 </heading-deg>
+    </offsets>
+  </model>
+
+  <model>
+    <path>crankingL.xml</path>
+    <offsets>
+      <x-m> -4.600 </x-m>
+      <y-m> -1.876 </y-m>
+      <z-m>  0.182 </z-m>
+      <heading-deg> -30 </heading-deg>
+    </offsets>
+  </model>
+
+  <!-- Right -->
+  <model>
+    <path>crankingR.xml</path>
+    <offsets>
+      <x-m> -4.600 </x-m>
+      <y-m>  1.876 </y-m>
+      <z-m>  0.182 </z-m>
+      <heading-deg> -30 </heading-deg>
+    </offsets>
+  </model>
+
+  <model>
+    <path>crankingR.xml</path>
+    <offsets>
+      <x-m> -4.600 </x-m>
+      <y-m>  2.882 </y-m>
+      <z-m>  0.182 </z-m>
+      <heading-deg> -30 </heading-deg>
+    </offsets>
+  </model>
+
+</PropertyList>

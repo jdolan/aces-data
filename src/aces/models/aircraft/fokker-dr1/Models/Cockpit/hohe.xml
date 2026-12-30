@@ -1,0 +1,46 @@
+<?xml version="1.0"?>
+
+<PropertyList>
+
+ <path>hohe.ac</path>
+
+ <effect>
+  <name>Effects/fuselage-reflection</name>
+  <inherits-from>Aircraft/Generic/Effects/Fuselagereflect</inherits-from>
+  <object-name>metal</object-name>
+ </effect>
+
+<!--
+  -     0 ft (sea level)	101.325 kPa	29.92  inches Hg
+  - 27480 ft ( 8.376 km)	 33.775 kPa	10.66  inches Hg
+  -->
+
+ <animation>
+  <type>rotate</type>
+  <object-name>zeiger</object-name>
+  <property>sim/model/fkdr1/pressure-inhg-adj</property>
+  <factor>18.7</factor>
+  <offset-deg>-176</offset-deg>
+  <axis>
+   <x>1.0</x>
+   <y>0.0</y>
+   <z>0.0</z>
+  </axis>
+ </animation>
+
+ <animation>
+  <type>knob</type>
+  <object-name>knopf</object-name>
+  <drag-direction>vertical</drag-direction>
+  <value>0.0</value>
+ 
+  <action>
+   <binding>
+    <command>property-adjust</command>
+    <property>sim/model/fkdr1/pressure-offset</property>
+    <factor>-0.1</factor>
+   </binding>
+  </action>
+ </animation>
+
+</PropertyList>

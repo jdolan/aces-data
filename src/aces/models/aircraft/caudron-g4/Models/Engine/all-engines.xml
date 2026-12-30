@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+
+<PropertyList>
+
+  <model>
+    <name>moteurG</name>
+    <path>engine.xml</path>
+    <offsets>
+      <x-m> -3.30156 </x-m>
+      <y-m> -1.56200 </y-m>
+      <z-m>  0.23100 </z-m>
+    </offsets>
+  </model>
+
+  <model>
+    <name>moteurD</name>
+    <path>engine.xml</path>
+    <offsets>
+      <x-m> -3.30156 </x-m>
+      <y-m>  1.56200 </y-m>
+      <z-m>  0.23100 </z-m>
+    </offsets>
+  </model>
+
+</PropertyList>

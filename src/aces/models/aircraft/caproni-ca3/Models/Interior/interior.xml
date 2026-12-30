@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+
+<PropertyList>
+
+  <path>interior.ac</path>
+
+  <animation>
+    <!-- Objets opaques -->
+    <object-name>interieur</object-name>
+    <object-name>plateforme</object-name>
+    <object-name>grille</object-name>
+    <object-name>gardefou1</object-name>
+    <object-name>nozegardefou2</object-name>
+    <object-name>tailgardefou2</object-name>
+    <object-name>structure</object-name>
+
+    <!-- Objets transparents -->
+  </animation>
+
+  <model>
+    <path>Panel/all-panels.xml</path>
+  </model>
+
+  <model>
+    <path>Seats/all-seats.xml</path>
+  </model>
+
+  <model>
+    <path>../Pilot/all-pilots.xml</path>
+  </model>
+
+  <animation>
+    <type>rotate</type>
+    <object-name>nozegardefou2</object-name>
+    <!-- <property>sim/model/turret[0]/heading</property> -->
+    <property>sim/multiplay/generic/float[6] </property>
+    <center>
+      <x-m> -4.96378 </x-m>
+      <y-m>  0.00000 </y-m>
+      <z-m>  0.44750 </z-m>
+    </center>
+    <axis>
+      <x>  0 </x>
+      <y>  0 </y>
+      <z> -1 </z>
+    </axis>
+  </animation>
+
+  <animation>
+    <type>rotate</type>
+    <object-name>tailgardefou2</object-name>
+    <!-- <property>sim/model/turret[1]/heading</property> -->
+    <property>sim/multiplay/generic/float[8]</property>
+    <center>
+      <x-m> -0.42478 </x-m>
+      <y-m>  0.00000 </y-m>
+      <z-m>  1.62596 </z-m>
+    </center>
+    <axis>
+      <x>  0 </x>
+      <y>  0 </y>
+      <z> -1 </z>
+    </axis>
+  </animation>
+
+</PropertyList>

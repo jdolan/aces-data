@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+
+<PropertyList     include="Systems/hpO400-base.xml">
+
+  <sim>
+
+    <description>Handley Page O/400 (YASim)</description>
+    <author>Emmanuel BARANGER (3D/FDM)</author>
+
+    <aircraft-version>0.3</aircraft-version>
+    <status>Alpha</status>
+    <minimum-fg-version>2018.2.0</minimum-fg-version>
+
+    <flight-model archive="y">yasim</flight-model>
+    <aero         archive="y">Systems/hpO400-yasim</aero>
+
+    <rating>
+      <FDM        type="int"> 3 </FDM>
+      <systems    type="int"> 1 </systems>
+      <cockpit    type="int"> 2 </cockpit>
+      <model      type="int"> 4 </model>
+    </rating>
+
+    <previews>
+      <preview>
+        <type>interior</type>
+        <splash   type="bool">true</splash>
+        <path>Previews/hpO400-0.png</path>
+      </preview>
+      <preview>
+        <type>exterior</type>
+        <splash   type="bool">true</splash>
+        <path>Previews/hpO400-1.png</path>
+      </preview>
+      <preview>
+        <type>exterior</type>
+        <splash   type="bool">true</splash>
+        <path>Previews/hpO400-2.png</path>
+      </preview>
+      <preview>
+        <type>exterior</type>
+        <splash   type="bool">true</splash>
+        <path>Previews/hpO400-3.png</path>
+      </preview>
+      <preview>
+        <type>exterior</type>
+        <splash   type="bool">true</splash>
+        <path>Previews/hpO400-4.png</path>
+      </preview>
+      <preview>
+        <type>exterior</type>
+        <splash   type="bool">true</splash>
+        <path>Previews/hpO400-5.png</path>
+      </preview>
+      <preview>
+        <type>exterior</type>
+        <splash   type="bool">true</splash>
+        <path>Previews/hpO400-6.png</path>
+      </preview>
+    </previews>
+
+    <tags>
+      <tag>handley-page</tag>
+      <tag>bomber</tag>
+      <tag>ww1</tag>
+      <tag>1910s</tag>
+      <tag>tail-dragger</tag>
+      <tag>biplane</tag>
+      <tag>twin-engine</tag>
+      <tag>propeller</tag>
+      <tag>piston</tag>
+      <tag>compositor</tag>
+      <tag>HDR</tag>
+    </tags>
+
+  </sim>
+
+</PropertyList>

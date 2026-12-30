@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+
+<PropertyList>
+
+  <model>
+    <name>ThePilot</name>
+    <path>pilot.xml</path>
+    <offsets>
+      <x-m> -3.95982 </x-m>
+      <y-m> -0.28849 </y-m>
+      <z-m> -0.18502 </z-m>
+    </offsets>
+  </model>
+
+  <animation>
+    <type>select</type>
+    <object-name>ThePilot</object-name>
+    <condition>
+      <not-equals>
+        <property>sim/current-view/name</property>
+        <value>Cockpit View</value>
+      </not-equals>
+    </condition>
+  </animation>
+
+  <model>
+    <name>TheCoPilot</name>
+    <path>pilot.xml</path>
+    <offsets>
+      <x-m> -3.95982 </x-m>
+      <y-m>  0.28849 </y-m>
+      <z-m> -0.18502 </z-m>
+    </offsets>
+  </model>
+
+  <animation>
+    <type>select</type>
+    <object-name>TheCoPilot</object-name>
+    <condition>
+      <and>
+        <!-- <property>sim/model/show-copilot</property> -->
+        <property>sim/multiplay/generic/bool[10]</property>
+        <not-equals>
+          <property>sim/current-view/name</property>
+          <value>Passanger Seat View</value>
+        </not-equals>
+      </and>
+    </condition>
+  </animation>
+
+  <model>
+    <name>Gunner1</name>
+    <path>debout0.xml</path>
+    <offsets>
+      <x-m> -4.77411 </x-m>
+      <y-m>  0.00000 </y-m>
+      <z-m>  0.47267 </z-m>
+    </offsets>
+  </model>
+
+  <animation>
+    <type>select</type>
+    <object-name>Gunner1</object-name>
+    <condition>
+      <and>
+        <!-- <property>sim/model/show-gunner1</property> -->
+        <property>sim/multiplay/generic/bool[0]</property>
+        <not-equals>
+          <property>sim/current-view/name</property>
+          <value>Noze gunner View</value>
+        </not-equals>
+      </and>
+    </condition>
+  </animation>
+
+  <model>
+    <name>Gunner2</name>
+    <path>debout1.xml</path>
+    <offsets>
+      <x-m> -0.37016 </x-m>
+      <y-m>  0.00000 </y-m>
+      <z-m>  1.61239 </z-m>
+    </offsets>
+  </model>
+
+  <animation>
+    <type>select</type>
+    <object-name>Gunner2</object-name>
+    <condition>
+      <and>
+        <!-- <property>sim/model/show-gunner2</property> -->
+        <property>sim/multiplay/generic/bool[1]</property>
+        <not-equals>
+          <property>sim/current-view/name</property>
+          <value>Tail gunner View</value>
+        </not-equals>
+      </and>
+    </condition>
+  </animation>
+
+</PropertyList>

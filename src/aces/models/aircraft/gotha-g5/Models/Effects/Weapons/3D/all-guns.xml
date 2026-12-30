@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+
+<PropertyList>
+
+  <!--========== Roof Turret =====================-->
+  <model>
+    <name>GunNose</name>
+    <path>guns0.xml</path>
+    <offsets>
+      <x-m> -5.888 </x-m>
+      <y-m>  0.000 </y-m>
+      <z-m>  0.710 </z-m>
+    </offsets>
+  </model>
+
+  <animation>
+    <type>select</type>
+    <object-name>GunNose</object-name>
+    <condition>
+      <!-- <property>sim/model/show-gunner1</property> -->
+      <property>sim/multiplay/generic/bool[0]</property>
+    </condition>
+  </animation>
+
+  <animation>
+    <type>rotate</type>
+    <object-name>GunNose</object-name>
+    <!-- <property>sim/model/turret[0]/heading</property> -->
+    <property>sim/multiplay/generic/float[6] </property>
+    <center>
+      <x-m> -5.888 </x-m>
+      <y-m>  0.000 </y-m>
+      <z-m>  0.710 </z-m>
+    </center>
+    <axis>
+      <x>  0 </x>
+      <y>  0 </y>
+      <z> -1 </z>
+    </axis>
+  </animation>
+
+  <animation>
+    <type>rotate</type>
+    <object-name>GunNose</object-name>
+    <!-- <property>sim/model/turret[0]/pitch</property> -->
+    <property>sim/multiplay/generic/float[7]</property>
+    <center>
+      <x-m> -5.888 </x-m>
+      <y-m>  0.000 </y-m>
+      <z-m>  0.710 </z-m>
+    </center>
+    <axis>
+      <x> 0 </x>
+      <y> 1 </y>
+      <z> 0 </z>
+    </axis>
+  </animation>
+
+  <!--========== Tail Turret =====================-->
+  <model>
+    <name>GunTail</name>
+    <path>guns1.xml</path>
+    <offsets>
+      <x-m> -1.288 </x-m>
+      <y-m>  0.000 </y-m>
+      <z-m>  0.710 </z-m>
+    </offsets>
+  </model>
+
+  <animation>
+    <type>select</type>
+    <object-name>GunTail</object-name>
+    <condition>
+      <!-- <property>sim/model/show-gunner2</property> -->
+      <property>sim/multiplay/generic/bool[1]</property>
+    </condition>
+  </animation>
+
+  <animation>
+    <type>rotate</type>
+    <object-name>GunTail</object-name>
+    <!-- <property>sim/model/turret[1]/heading</property> -->
+    <property>sim/multiplay/generic/float[8]</property>
+    <center>
+      <x-m> -1.288 </x-m>
+      <y-m>  0.000 </y-m>
+      <z-m>  0.710 </z-m>
+    </center>
+    <axis>
+      <x>  0 </x>
+      <y>  0 </y>
+      <z> -1 </z>
+    </axis>
+  </animation>
+
+  <animation>
+    <type>rotate</type>
+    <object-name>GunTail</object-name>
+    <!-- <property>sim/model/turret[1]/pitch</property> -->
+    <property>sim/multiplay/generic/float[9]</property>
+    <center>
+      <x-m> -1.288 </x-m>
+      <y-m>  0.000 </y-m>
+      <z-m>  0.710 </z-m>
+    </center>
+    <axis>
+      <x> 0 </x>
+      <y> 1 </y>
+      <z> 0 </z>
+    </axis>
+  </animation>
+
+</PropertyList>

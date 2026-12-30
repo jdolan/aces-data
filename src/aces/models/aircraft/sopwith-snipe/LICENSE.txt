@@ -1,0 +1,5 @@
+The model: "Sopwith 7F.1 Snipe" by mgg8, https://sketchfab.com/3d-models/sopwith-7f1-snipe-80b804ec347b47bea2fb0603d1d6d072
+CC0 1.0 Universal (public domain), https://creativecommons.org/publicdomain/zero/1.0/
+Changed here: turned into the game's axes and levelled, repainted onto UVs of its own, its control
+surfaces, wheels, wings and tail lifted into models of their own, and its ambient occlusion baked into its
+vertices.

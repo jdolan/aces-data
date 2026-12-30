@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+
+<PropertyList>
+
+  <model>
+    <path>seat.xml</path>
+    <offsets>
+      <x-m> -7.59 </x-m>
+      <y-m>  0.23 </y-m>
+      <z-m> -0.64 </z-m>
+    </offsets>
+  </model>
+
+  <!-- Left -->
+  <model>
+    <path>seat.xml</path>
+    <offsets>
+      <x-m> -5.75 </x-m>
+      <y-m> -0.39 </y-m>
+      <z-m> -1.02 </z-m>
+      <heading-deg> 180 </heading-deg>
+    </offsets>
+  </model>
+
+  <model>
+    <path>seat.xml</path>
+    <offsets>
+      <x-m> -4.30 </x-m>
+      <y-m> -0.39 </y-m>
+      <z-m> -1.02 </z-m>
+    </offsets>
+  </model>
+
+  <model>
+    <path>seat.xml</path>
+    <offsets>
+      <x-m> -4.05 </x-m>
+      <y-m> -0.39 </y-m>
+      <z-m> -1.02 </z-m>
+      <heading-deg> 180 </heading-deg>
+    </offsets>
+  </model>
+
+  <model>
+    <path>seat.xml</path>
+    <offsets>
+      <x-m> -2.60 </x-m>
+      <y-m> -0.39 </y-m>
+      <z-m> -1.02 </z-m>
+    </offsets>
+  </model>
+
+  <model>
+    <path>seat.xml</path>
+    <offsets>
+      <x-m> -0.70 </x-m>
+      <y-m> -0.34 </y-m>
+      <z-m> -0.92 </z-m>
+    </offsets>
+  </model>
+
+  <!-- Right -->
+  <model>
+    <path>seat.xml</path>
+    <offsets>
+      <x-m> -5.75 </x-m>
+      <y-m>  0.39 </y-m>
+      <z-m> -1.02 </z-m>
+      <heading-deg> 180 </heading-deg>
+    </offsets>
+  </model>
+
+  <model>
+    <path>seat.xml</path>
+    <offsets>
+      <x-m> -4.30 </x-m>
+      <y-m>  0.39 </y-m>
+      <z-m> -1.02 </z-m>
+    </offsets>
+  </model>
+
+  <model>
+    <path>seat.xml</path>
+    <offsets>
+      <x-m> -4.05 </x-m>
+      <y-m>  0.39 </y-m>
+      <z-m> -1.02 </z-m>
+      <heading-deg> 180 </heading-deg>
+    </offsets>
+  </model>
+
+  <model>
+    <path>seat.xml</path>
+    <offsets>
+      <x-m> -2.60 </x-m>
+      <y-m>  0.39 </y-m>
+      <z-m> -1.02 </z-m>
+    </offsets>
+  </model>
+
+  <model>
+    <path>seat.xml</path>
+    <offsets>
+      <x-m> -0.70 </x-m>
+      <y-m>  0.34 </y-m>
+      <z-m> -0.92 </z-m>
+    </offsets>
+  </model>
+
+</PropertyList>

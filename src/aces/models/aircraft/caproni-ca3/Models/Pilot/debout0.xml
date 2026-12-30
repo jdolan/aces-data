@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+
+<PropertyList>
+
+  <path>debout.ac</path>
+
+  <animation>
+    <!-- Objets opaques -->
+    <object-name>mitrailleur</object-name>
+  </animation>
+
+  <animation>
+    <name>Mitrailleur0</name>>
+    <object-name>mitrailleur</object-name>
+  </animation>
+
+  <animation>
+    <type>rotate</type>
+    <object-name>Mitrailleur0</object-name>
+    <!-- <property>sim/model/turret[0]/heading</property> -->
+    <property>sim/multiplay/generic/float[6] </property>
+    <axis>
+      <x>  0 </x>
+      <y>  0 </y>
+      <z> -1 </z>
+    </axis>
+  </animation>
+
+</PropertyList>

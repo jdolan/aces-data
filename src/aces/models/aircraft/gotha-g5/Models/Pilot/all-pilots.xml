@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+
+<PropertyList>
+
+  <model>
+    <name>ThePilot</name>
+    <path>pilot.xml</path>
+    <offsets>
+      <x-m> -4.04435 </x-m>
+      <y-m> -0.17981 </y-m>
+      <z-m> -0.09947 </z-m>
+    </offsets>
+  </model>
+
+  <animation>
+    <type>select</type>
+    <object-name>ThePilot</object-name>
+    <condition>
+      <not-equals>
+        <property>sim/current-view/name</property>
+        <value>Cockpit View</value>
+      </not-equals>
+    </condition>
+  </animation>
+
+  <model>
+    <name>Gunner1</name>
+    <path>debout.xml</path>
+    <offsets>
+      <x-m> -5.420 </x-m>
+      <y-m>  0.000 </y-m>
+      <z-m>  0.150 </z-m>
+    </offsets>
+  </model>
+
+  <animation>
+    <type>select</type>
+    <object-name>Gunner1</object-name>
+    <condition>
+      <and>
+        <!-- <property>sim/model/show-gunner1</property> -->
+        <property>sim/multiplay/generic/bool[0]</property>
+        <not-equals>
+          <property>sim/current-view/name</property>
+          <value>Noze gunner View</value>
+        </not-equals>
+      </and>
+    </condition>
+  </animation>
+
+  <model>
+    <name>Gunner2</name>
+    <path>debout.xml</path>
+    <offsets>
+      <x-m> -1.650 </x-m>
+      <y-m>  0.000 </y-m>
+      <z-m>  0.150 </z-m>
+      <heading-deg> 180 </heading-deg>
+    </offsets>
+  </model>
+
+  <animation>
+    <type>select</type>
+    <object-name>Gunner2</object-name>
+    <condition>
+      <and>
+        <!-- <property>sim/model/show-gunner2</property> -->
+        <property>sim/multiplay/generic/bool[1]</property>
+        <not-equals>
+          <property>sim/current-view/name</property>
+          <value>Rear gunner View</value>
+        </not-equals>
+      </and>
+    </condition>
+  </animation>
+
+</PropertyList>

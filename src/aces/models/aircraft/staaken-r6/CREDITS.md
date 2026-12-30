@@ -1,0 +1,8 @@
+# staaken-r6: the original
+
+Licence: CC0. The credit and its terms are in LICENSE.txt, as target/aces/docs gives them.
+
+Source:
+- (see target/aces/docs/models-staaken-r6.txt)
+
+Copied as downloaded, less its sounds, dialogs, scripts and splash images, and editor backups, which no recipe reads.

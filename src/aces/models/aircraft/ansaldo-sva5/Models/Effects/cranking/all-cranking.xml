@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+
+<PropertyList>
+
+  <model>
+    <path>cranking.xml</path>
+    <offsets>
+      <x-m> -3.61226 </x-m>
+      <y-m>  0.28620 </y-m>
+      <z-m>  0.87060 </z-m>
+    </offsets>
+  </model>
+
+  <model>
+    <path>cranking.xml</path>
+    <offsets>
+      <x-m> -3.47226 </x-m>
+      <y-m>  0.28620 </y-m>
+      <z-m>  0.87060 </z-m>
+    </offsets>
+  </model>
+
+  <model>
+    <path>cranking.xml</path>
+    <offsets>
+      <x-m> -3.33226 </x-m>
+      <y-m>  0.28620 </y-m>
+      <z-m>  0.87060 </z-m>
+    </offsets>
+  </model>
+
+  <model>
+    <path>cranking.xml</path>
+    <offsets>
+      <x-m> -3.19226 </x-m>
+      <y-m>  0.28620 </y-m>
+      <z-m>  0.87060 </z-m>
+    </offsets>
+  </model>
+
+  <model>
+    <path>cranking.xml</path>
+    <offsets>
+      <x-m> -3.05226 </x-m>
+      <y-m>  0.28620 </y-m>
+      <z-m>  0.87060 </z-m>
+    </offsets>
+  </model>
+
+  <model>
+    <path>cranking.xml</path>
+    <offsets>
+      <x-m> -2.91226 </x-m>
+      <y-m>  0.28620 </y-m>
+      <z-m>  0.87060 </z-m>
+    </offsets>
+  </model>
+
+</PropertyList>
