@@ -5,12 +5,13 @@ Thins an aircraft's models of the triangles that nobody can see (Jay, 27 Decembe
 was baked for it.
 
 As it runs now (Jay, 29 December), it only takes triangles out, and it looks at each part alone: a triangle goes if
-the part itself hides it from 600 directions outside it, and from the pilot's eye and the bomb sight: the eye from
-where it rests and from places about it, as the seat and the head move, but for a part that spins. No other part is counted on to hide anything,
-so a wing that is torn off or a control surface hard over uncovers nothing that went; and no corner is moved or taken
-out, so every triangle that is left is the one that was read, with its paint and its shading. What shows through a
-crack or a slot is seen, and stays. An aircraft takes from forty seconds to three and a half minutes. Of the steps
-below it does the first, the look and the mirrored twins, and none of the others.
+the part itself hides it from 600 directions outside it; from beside it, 0.5 to 4 m off, wherever something was not
+seen from far off; and from the pilot's eye and the bomb sight: the eye from where it rests and from places about it,
+as the seat and the head move, but for a part that spins. No other part is counted on to hide anything, so a wing that
+is torn off or a control surface hard over uncovers nothing that went; and no corner is moved or taken out, so every
+triangle that is left is the one that was read, with its paint and its shading. What shows through a crack or a slot
+is seen, and stays. An aircraft takes a few minutes: the Camel two and a quarter, the Caproni five. Of the steps below
+it does the first, the look and the mirrored twins, and none of the others.
 
 --join runs every step, as the fleet's first thirteen were thinned (the AEG G.IV, the Caudron G.4, the Nieuports 17
 and 28, the Pfalz, the Rumpler, the Siemens-Schuckert, the Staaken and the Sopwith Dolphin, Pup, Snipe, Strutter and
@@ -726,6 +727,46 @@ def eye_places(triangles, at, lean):
     return np.concatenate([at[None], corners]), np.concatenate(others)[:most]
 
 
+def places_beside(triangles, hidden, metre=1.0, turn=0):
+    """Where someone beside a part stands to look at those of its triangles that were not seen from far off: about each
+    half metre of them, BESIDE metres away, 32 ways round, in the open. A place that a skin comes within CLEAR of is
+    left out, and one inside the structure, from which nine ways in ten meet it. From far off a hull hides the cars
+    that hang beside it, and a fuselage its nacelles, from ways that are open from two metres: the Zeppelin's wing cars
+    lost the wall that shows through their windows, the Gotha some of its engines, in their open nacelles (30
+    December). Each `turn` gives other places. Returns them, and the middle of each half metre."""
+    from scipy.spatial import cKDTree
+    from scipy.spatial.transform import Rotation
+    points = sampled(hidden, 0.1 * metre, 32)[0]
+    cubes, which = np.unique(np.floor(points / (0.5 * metre)).astype(int), axis=0, return_inverse=True)
+    middle = np.stack([np.bincount(which.ravel(), points[:, k]) for k in range(3)], axis=1) / np.bincount(which.ravel())[:, None]
+    ways = np.array([d for d in directions(32)], float) @ Rotation.random(random_state=turn).as_matrix()
+    places = (middle[:, None, None] + ways[None, :, None] * np.array(BESIDE)[None, None, :, None] * metre).reshape(-1, 3)
+    # one of those that all but share a place
+    _, first = np.unique(np.floor(places / (0.25 * metre)).astype(int), axis=0, return_index=True)
+    places = places[np.sort(first)]
+    skin = cKDTree(np.concatenate([sampled(triangles, 0.05 * metre, 64)[0], triangles.reshape(-1, 3)]))
+    places = places[skin.query(places)[0] > CLEAR * metre]
+    a, e1, e2 = triangles[:, 0], triangles[:, 1] - triangles[:, 0], triangles[:, 2] - triangles[:, 0]
+    axes, round_ = np.concatenate([np.eye(3), -np.eye(3)]), np.array([d for d in directions(64)], float)
+
+    def meets_it(q, along, to_a, d):
+        h = np.cross(d, e2)
+        det = (h * e1).sum(axis=1)
+        with np.errstate(divide='ignore', invalid='ignore'):
+            u, v, w = (h * to_a).sum(axis=1) / det, (q @ d) / det, along / det
+            return ((np.abs(det) > 1e-14) & (u >= 0) & (v >= 0) & (u + v <= 1) & (w > 0)).any()
+
+    low, high = triangles.reshape(-1, 3).min(axis=0), triangles.reshape(-1, 3).max(axis=0)
+    ok = np.ones(len(places), bool)
+    for i in np.nonzero((places > low).all(axis=1) & (places < high).all(axis=1))[0]:
+        to_a = places[i] - a
+        q = np.cross(to_a, e1)
+        along = (e2 * q).sum(axis=1)
+        if all(meets_it(q, along, to_a, d) for d in axes):
+            ok[i] = np.mean([meets_it(q, along, to_a, d) for d in round_]) < 0.9
+    return places[ok], middle
+
+
 def bomb_sight(directory):
     """Where the aircraft's bomb sight looks from, by the aircraft.json, in an OBJ's axes; None if it has none."""
     import acjson
@@ -848,6 +889,8 @@ ALONE = {'cell': 0.001, 'rounds': 4, 'few': 32, 'hairlines': False}    # a part 
                          # every way: the Camel in 45 s and not 82, but from 49 other places of the seat the sky
                          # then showed through its cockpit in 197 pictures of 4,050, a hole 484 pixels wide in the
                          # worst
+BESIDE = (0.5, 1, 2, 4)  # how far off someone beside a part stands, in metres, and
+CLEAR = 0.25             # how near a skin may come to him
 SIGHT = 0.02             # how far the bomb sight's eye is taken from where it is fixed, each way, in metres
 CLIP = 0.05              # the game draws nothing nearer to the pilot's eye than this, in metres (CG_COCKPIT_NEAR)
 ZOOM = 3                 # the pictures across each way from where the eye rests: 107 cells to a degree, as the
@@ -1469,6 +1512,30 @@ def seen(mesh, own=(), eye=None, poses=(), skin=(), seats=(), sights=(), tell=No
             was += found[-1]
         pictures.close()
         return eyes, found
+
+    found = []
+    while not hairlines and (casts & ~visible).any() and len(found) < rounds and (not found or found[-1][1] > few):
+        # from beside the part, for what was not seen yet: from other places each time, until a time finds next to
+        # nothing
+        metre = cell / ALONE['cell']
+        places, middle = places_beside(corners[casts], corners[casts & ~visible], metre, len(found))
+        pictures = Pictures(EYE_CELLS // 2)
+        load(pictures, everything, None)
+        was = int(visible.sum())
+        for at in places:
+            some = middle[np.linalg.norm(middle - at, axis=1) < (max(BESIDE) + 1) * metre]
+            far = 1.1 * (np.linalg.norm(at - centre) + radius)
+            for forward, up in ways:
+                whole = inside(at, np.array(forward, float), np.array(up, float), CLIP * metre, far)
+                c = some @ whole[:, :3].T + whole[:, 3]
+                if ((c[:, 3] > 0) & (np.abs(c[:, 0]) <= 1.5 * c[:, 3]) & (np.abs(c[:, 1]) <= 1.5 * c[:, 3])).any():
+                    pictures.draw(whole, hairlines=False)
+        visible |= pictures.drawn[:-1]
+        pictures.close()
+        found.append((len(places), int(visible.sum()) - was))
+    if found and tell is not None:
+        tell.append('it was looked at from %d places beside it, which found %s more' % (
+            sum(n for n, _ in found), ', '.join(str(n) for _, n in found)))
 
     def around(which, others, at):
         """Looks every way from one place: as many views as the model is looked at from outside, each a quarter of

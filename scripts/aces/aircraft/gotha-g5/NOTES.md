@@ -55,3 +55,9 @@
   with the two Mercedes on them, had 77,509 and have 67,879. Looked at in 1,095 pictures before and after: 54 pixels of
   757 million differ, 12 in patches, no sky through the skin; from 58 places of the seat and the bomb sight, no sky in
   5,508 pictures. Not seen in the game.
+- **30 December: thinned anew, with a look from beside.** Before anything goes, `acthin.py` now also looks from 0.5 to 4
+  m off at what it did not see from far off, as a wing, a hull or a neighbour can hide from afar what shows from close
+  by. It gives back 2,388 triangles: 115,445 to 107,126, where the thinning before left 104,738. Thinned from the OBJs
+  of db49091c. Looked at old against new from 3,411 places round all that went, 0.5 to 4 m off: 31 pixels of 3,115
+  million differ in all the 4,506 pictures, none in patches, no pixels of sky through the skin; from the seat, no pixels
+  of sky in 5,508 pictures. The figures above are the thinning before this one. Not seen in the game.

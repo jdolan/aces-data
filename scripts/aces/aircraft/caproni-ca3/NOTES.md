@@ -51,3 +51,10 @@ in 188 seconds. Triangles are only taken out, those that each part hides itself;
 after: 36 pixels of 861 million differ, none in a patch, no sky through the skin; from 58 places of the seat and the
 bomb sight, no sky in 5,508 pictures. The first try left slivers of sky under the engines' pipes from the seat, so the
 wings and the tail are looked at from the pilot's eye too. Not seen in the game.
+
+**30 December: thinned anew, with a look from beside.** Before anything goes, `acthin.py` now also looks from 0.5 to 4 m
+off at what it did not see from far off, as a wing, a hull or a neighbour can hide from afar what shows from close by.
+It gives back 865 triangles: 159,144 to 150,120, where the thinning before left 149,255. Thinned from the OBJs of
+247425d4. Looked at old against new from 5,441 places round all that went, 0.5 to 4 m off: 25 pixels of 4,621 million
+differ in all the 6,686 pictures, 1 in patches, 1 pixel of sky through the skin; from the seat, no pixels of sky in
+5,508 pictures. The figures above are the thinning before this one. Not seen in the game.
