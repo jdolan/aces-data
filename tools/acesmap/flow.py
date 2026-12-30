@@ -47,11 +47,11 @@ def words(text, dirs):
     return shlex.split(dirs.path(text or ""))
 
 
-def build(name, s, dirs, exists=os.path.exists, roughness=None):
+def build(name, s, dirs, exists=os.path.exists, roughness=None, pixels=GROUND_PIXELS):
     """The steps of building map `name` from settings `s`, as a list of Step.
 
     `exists` says whether a file is there, as the Makefile's `$(wildcard)` does, and `roughness` is the value of the ground material's `roughness`
-    (what the Makefile reads from ground.mat with awk), or None.
+    (what the Makefile reads from ground.mat with awk), or None. `pixels` is the size of the map's own ground, as the Makefile's GROUND_PIXELS is.
     """
     for key in UNSUPPORTED:
         if s.get(key):
@@ -94,7 +94,7 @@ def build(name, s, dirs, exists=os.path.exists, roughness=None):
     pipe = [Stage("terrainfu", [
         "brushes", img("heightmap"), "--size", str(size), str(size), "--z-range"] + z.split() + words(s.get("terrain"), dirs)
         + (grade + words(s.get("rail_brushes"), dirs) if s.get("rails_grade") else []) + [
-        "--texture", "%s/ground" % name, "--texture-span", str(GROUND_PIXELS), str(GROUND_PIXELS),
+        "--texture", "%s/ground" % name, "--texture-span", str(pixels), str(pixels),
         "--water", terrain, "--water-texture", s.get("water") or "aces/water"] + (["--water-streams"] if s.get("water_streams") else []) + [
         "--key", "_tb_textures", "textures/%s;textures/aces;textures/common;textures/quake2" % name,
         "--key", "_tb_def", "external:../scripts/Aces.fgd", "--key", "message", s["name"], "--key", "games", "aces", "--key", "sky", "miramar",
@@ -155,7 +155,7 @@ def build(name, s, dirs, exists=os.path.exists, roughness=None):
     for season in SEASONS:
         out = texture("ground-%s.jpg" % season)
         args = ["ground", img("heightmap"), out, "--size", str(size), str(size), "--z-range"] + z.split() + words(s.get("ground"), dirs) + [
-            "--season", season, "--terrain", img("terrain"), "--front", img("front"), "--city", img("city"), "--pixels", str(GROUND_PIXELS),
+            "--season", season, "--terrain", img("terrain"), "--front", img("front"), "--city", img("city"), "--pixels", str(pixels),
             "--specularmap", out[:-4] + "_spec.jpg"]
         if season == "summer":
             args += ["--normalmap", texture("ground_norm.jpg"), "--height-image", texture("ground_height.jpg"),

@@ -88,6 +88,7 @@ def main(argv=None):
     p.add_argument("--work", help="the folder for the run's images (default: a new temporary one, removed at the end)")
     p.add_argument("--keep", action="store_true", help="keep the run's folder")
     p.add_argument("--out", help="write the charts and the textures under this folder, as <out>/charts and <out>/textures, and not into the game's")
+    p.add_argument("--pixels", type=int, default=flow.GROUND_PIXELS, help="the size of the map's ground, for a try (default: %(default)s); the ring's is not changed")
     p.add_argument("--dry-run", action="store_true", help="print the steps and stop")
     a = p.parse_args(argv)
 
@@ -106,7 +107,7 @@ def main(argv=None):
                      os.path.join(out, "textures") if out else None)
     wanted = a.steps.split(",") if a.steps else None
 
-    steps = flow.build(name, settings, dirs, roughness=roughness(game, name))
+    steps = flow.build(name, settings, dirs, roughness=roughness(game, name), pixels=a.pixels)
     if wanted:
         unknown = set(wanted) - set(s.name for s in steps)
         if unknown:
