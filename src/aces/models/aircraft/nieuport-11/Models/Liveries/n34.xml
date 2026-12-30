@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+
+<PropertyList>
+
+  <sim>
+
+    <model>
+      <livery>
+        <name    type="string">N 34</name>
+        <texture type="string">Liveries/2048x2048/n34.png</texture>
+        <specular>
+          <red   type="float"> 0.02 </red>
+          <green type="float"> 0.02 </green>
+          <blue  type="float"> 0.02 </blue>
+        </specular>
+      </livery>
+    </model>
+
+  </sim>
+
+</PropertyList>

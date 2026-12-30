@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+
+<PropertyList>
+
+  <!-- Left -->
+  <model>
+    <path>crankingL.xml</path>
+    <offsets>
+      <x-m> -3.35315 </x-m>
+      <y-m> -2.59099 </y-m>
+      <z-m>  0.88509 </z-m>
+    </offsets>
+  </model>
+
+  <!-- Right -->
+  <model>
+    <path>crankingR.xml</path>
+    <offsets>
+      <x-m> -3.35315 </x-m>
+      <y-m>  1.75901 </y-m>
+      <z-m>  0.88509 </z-m>
+    </offsets>
+  </model>
+
+</PropertyList>

@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+
+<PropertyList>
+
+  <!-- Left -->
+  <model>
+    <path>bomb.xml</path>
+    <condition>
+      <greater-than>
+        <!-- <property>ai/submodels/submodel[2]/count</property> -->
+        <property>sim/multiplay/generic/int[8]</property>
+        <value>0</value>
+      </greater-than>
+    </condition>
+    <offsets>
+      <x-m> -2.297 </x-m>
+      <y-m> -1.010 </y-m>
+      <z-m> -0.662 </z-m>
+    </offsets>
+  </model>
+
+  <model>
+    <path>bomb.xml</path>
+    <condition>
+      <greater-than>
+        <!-- <property>ai/submodels/submodel[2]/count</property> -->
+        <property>sim/multiplay/generic/int[8]</property>
+        <value>2</value>
+      </greater-than>
+    </condition>
+    <offsets>
+      <x-m> -2.297 </x-m>
+      <y-m> -0.827 </y-m>
+      <z-m> -0.662 </z-m>
+    </offsets>
+  </model>
+
+  <model>
+    <path>bomb.xml</path>
+    <condition>
+      <greater-than>
+        <!-- <property>ai/submodels/submodel[2]/count</property> -->
+        <property>sim/multiplay/generic/int[8]</property>
+        <value>4</value>
+      </greater-than>
+    </condition>
+    <offsets>
+      <x-m> -2.297 </x-m>
+      <y-m> -0.644 </y-m>
+      <z-m> -0.662 </z-m>
+    </offsets>
+  </model>
+
+  <model>
+    <path>bomb.xml</path>
+    <condition>
+      <greater-than>
+        <!-- <property>ai/submodels/submodel[2]/count</property> -->
+        <property>sim/multiplay/generic/int[8]</property>
+        <value>6</value>
+      </greater-than>
+    </condition>
+    <offsets>
+      <x-m> -2.297 </x-m>
+      <y-m> -0.460 </y-m>
+      <z-m> -0.662 </z-m>
+    </offsets>
+  </model>
+
+  <!-- Right -->
+  <model>
+    <path>bomb.xml</path>
+    <condition>
+      <greater-than>
+        <!-- <property>ai/submodels/submodel[2]/count</property> -->
+        <property>sim/multiplay/generic/int[8]</property>
+        <value>7</value>
+      </greater-than>
+    </condition>
+    <offsets>
+      <x-m> -2.297 </x-m>
+      <y-m>  0.460 </y-m>
+      <z-m> -0.662 </z-m>
+    </offsets>
+  </model>
+
+  <model>
+    <path>bomb.xml</path>
+    <condition>
+      <greater-than>
+        <!-- <property>ai/submodels/submodel[2]/count</property> -->
+        <property>sim/multiplay/generic/int[8]</property>
+        <value>5</value>
+      </greater-than>
+    </condition>
+    <offsets>
+      <x-m> -2.297 </x-m>
+      <y-m>  0.644 </y-m>
+      <z-m> -0.662 </z-m>
+    </offsets>
+  </model>
+
+  <model>
+    <path>bomb.xml</path>
+    <condition>
+      <greater-than>
+        <!-- <property>ai/submodels/submodel[2]/count</property> -->
+        <property>sim/multiplay/generic/int[8]</property>
+        <value>3</value>
+      </greater-than>
+    </condition>
+    <offsets>
+      <x-m> -2.297 </x-m>
+      <y-m>  0.827 </y-m>
+      <z-m> -0.662 </z-m>
+    </offsets>
+  </model>
+
+  <model>
+    <path>bomb.xml</path>
+    <condition>
+      <greater-than>
+        <!-- <property>ai/submodels/submodel[2]/count</property> -->
+        <property>sim/multiplay/generic/int[8]</property>
+        <value>1</value>
+      </greater-than>
+    </condition>
+    <offsets>
+      <x-m> -2.297 </x-m>
+      <y-m>  1.010 </y-m>
+      <z-m> -0.662 </z-m>
+    </offsets>
+  </model>
+
+</PropertyList>

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+
+<!-- This Aircraft was given to Canada on 7/10/1920.  Formerly registered
+     F9016, built at Vickers, Weybridge, UK and allotted to No 1 Squadron
+     Canadian Air Force on 16/9/1919 at operating at Shoreham, West Sussex,
+     UK.  Struck off charge 25/1/1929. [The SE5 File, Sturtivant and Page,
+     Air Britain, 1996. Aircraft Profiles No.1, 1965, Profile Publications.]
+-->
+<PropertyList>
+
+  <sim>
+
+    <model>
+      <livery>
+        <name    type="string">G-CYBP CAF</name>
+        <texture type="string">Liveries/2048x2048/caf_g-cybp.png</texture>
+        <specular>
+          <red   type="float"> 0.03 </red>
+          <green type="float"> 0.03 </green>
+          <blue  type="float"> 0.03 </blue>
+        </specular>
+      </livery>
+    </model>
+
+  </sim>
+
+</PropertyList>

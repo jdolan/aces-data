@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+
+<!--No. 19 of 'C' Flight 25th Aero Squadron USA.
+
+    Arrived at Ayr, UK, from Camp Kelly, Texas, USA, on 31/1/18 and arrived
+    in France on 20/8/18.  Subsequently returned to USA and demobilised at
+    Mitchell Field, NY, USA on 17/6/19.  [The SE5 File, Sturtivant and Page,
+    Air Britain, 1996. Aircraft Profiles No.1, 1965, Profile Publications.]
+-->
+<PropertyList>
+
+  <sim>
+
+    <model>
+      <livery>
+        <name    type="string">25th Aero Sqn USA</name>
+        <texture type="string">Liveries/2048x2048/usa_25_sqn.png</texture>
+        <specular>
+          <red   type="float"> 0.03 </red>
+          <green type="float"> 0.03 </green>
+          <blue  type="float"> 0.03 </blue>
+        </specular>
+      </livery>
+    </model>
+
+  </sim>
+
+</PropertyList>

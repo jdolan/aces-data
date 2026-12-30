@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+
+<PropertyList>
+
+  <model>
+    <name>Ground6NOALS</name>
+    <path>Classic/ground6.xml</path>
+  </model>
+
+  <animation>
+    <type>select</type>
+    <object-name>Ground6NOALS</object-name>
+    <condition>
+      <not><property>sim/rendering/shaders/skydome</property></not>
+    </condition>
+  </animation>
+
+  <model>
+    <name>Ground6ALS</name>
+    <path>ALS/ground6.xml</path>
+  </model>
+
+  <animation>
+    <type>select</type>
+    <object-name>Ground6ALS</object-name>
+    <condition>
+      <property>sim/rendering/shaders/skydome</property>
+    </condition>
+  </animation>
+
+  <model>
+    <name>Ground6HDR</name>
+    <path>HDR/ground6.xml</path>
+  </model>
+
+  <animation>
+    <type>select</type>
+    <object-name>Ground6HDR</object-name>
+    <condition>
+      <property>sim/rendering/hdr/hdr-enabled</property>
+    </condition>
+  </animation>
+
+</PropertyList>

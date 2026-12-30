@@ -1,0 +1,14 @@
+Creative Commons Attribution-NonCommercial-ShareAlike 3.0 Unported (CC BY-NC-SA 3.0)
+https://creativecommons.org/licenses/by-nc-sa/3.0/
+
+FGMEMBERS-NONGPL's Albatros-DIII holds this licence as its LICENCE.txt, and its Albatros_DIII-set.xml
+calls it "CREATIVE COMMON BY-NC-SA Copyright". It credits its authors: Lester Boffo (its flight model),
+ArgonV (its 3D model) and the artists of SDoE's Fighter Squadron-WWI (its textures). Its source:
+https://github.com/FGMEMBERS-NONGPL/Albatros-DIII, commit 4b505b7 (2016-11-23)
+
+The models, textures and liveries here are made from it, and are under the same licence. Two of its
+textures are the same author's, from his other models, which carry the same credit: albd2_F.png from
+https://github.com/FGMEMBERS-NONGPL/Albatros-DI, and colorsint.png from
+https://github.com/FGMEMBERS/Albatros-DIII.
+
+Credit: Lester Boffo, ArgonV, and the artists of SDoE's Fighter Squadron-WWI.

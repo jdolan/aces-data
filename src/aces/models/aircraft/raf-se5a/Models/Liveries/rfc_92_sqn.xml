@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+
+<!--F943 - SE5a.
+
+    Made by Wolseley Motors, Birmingham UK.  Given to 92 Sqn by 3/3/19 and
+    was noted at No 8 Aeroplane Acceptance Park, Lympne, Kent, UK on 29/7/19.
+    [The SE5 File, Sturtivant and Page, Air Britain, 1996. Aircraft Profiles,
+    No.1 1965, Profile Publications.]
+-->
+<PropertyList>
+
+  <sim>
+
+    <model>
+      <livery>
+        <name    type="string">92 Sqn RFC</name>
+        <texture type="string">Liveries/2048x2048/rfc_92_sqn.png</texture>
+        <specular>
+          <red   type="float"> 0.03 </red>
+          <green type="float"> 0.03 </green>
+          <blue  type="float"> 0.03 </blue>
+        </specular>
+      </livery>
+    </model>
+
+  </sim>
+
+</PropertyList>

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+
+<PropertyList>
+
+  <!-- Cranking effects -->
+  <!-- Left -->
+  <model>
+    <path>cranking.xml</path>
+    <offsets>
+      <x-m> -0.158 </x-m>
+      <y-m> -0.319 </y-m>
+      <z-m>  0.322 </z-m>
+      <heading-deg> -30 </heading-deg>
+    </offsets>
+  </model>
+
+  <!-- Right -->
+  <model>
+    <path>cranking.xml</path>
+    <offsets>
+      <x-m> -0.158 </x-m>
+      <y-m>  0.319 </y-m>
+      <z-m>  0.322 </z-m>
+      <heading-deg> 30 </heading-deg>
+    </offsets>
+  </model>
+
+²</PropertyList>

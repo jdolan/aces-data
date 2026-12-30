@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+
+<PropertyList>
+
+  <model>
+    <path>ground0.xml</path>
+    <offsets>
+      <x-m> -2.728 </x-m>
+      <y-m> -1.583 </y-m>
+      <z-m> -1.628 </z-m>
+    </offsets>
+  </model>
+
+  <model>
+    <path>ground1.xml</path>
+    <offsets>
+      <x-m> -2.728 </x-m>
+      <y-m>  1.583 </y-m>
+      <z-m> -1.628 </z-m>
+    </offsets>
+  </model>
+
+  <model>
+    <path>ground2.xml</path>
+    <offsets>
+      <x-m> -2.748 </x-m>
+      <y-m> -1.589 </y-m>
+      <z-m> -0.703 </z-m>
+    </offsets>
+  </model>
+
+  <model>
+    <path>ground3.xml</path>
+    <offsets>
+      <x-m> -2.748 </x-m>
+      <y-m>  1.589 </y-m>
+      <z-m> -0.703 </z-m>
+    </offsets>
+  </model>
+
+</PropertyList>

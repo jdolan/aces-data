@@ -1,0 +1,83 @@
+English/Français
+
+[English]
+----------
+
+A little history
+================
+
+Fokker Eindecker E III
+======================
+
+Manufacturer                  :
+Type                          :
+Year                          :
+Powerplant                    :
+Wingspan                      :
+Length                        :
+Height                        :
+weight                        :
+Cruise speed                  :
+Crew                          :
+
+Some useful keys:
+=================
+
+Thanks
+======
+
+VonS for the EII 105 FDM
+
+===============
+BARANGER Emmanuel
+February,  25, 2011
+March,     10, 2023
+April,     03, 2024
+March,     24, 2025
+September, 09, 2025
+
+http://helijah.free.fr/flightgear/hangar.htm
+http://embaranger.free.fr
+embaranger@gmail.com
+
+
+[Français]
+----------
+
+Un peu d'histoire
+=================
+
+Fokker Eindecker E III
+======================
+
+Constructeur                  :
+Type                          :
+Année                         :
+Moteur                        :
+Envergure                     :
+Longueur                      :
+Hauteur                       :
+Poids                         :
+Vitesse de croisière          :
+Equipage                      :
+
+
+Quelques touches utiles :
+=========================
+
+Remerciements
+=============
+
+VonS pour le FDM EII 105
+
+===============
+BARANGER Emmanuel
+25 Février   2011
+10 Mars      2023
+03 Avril     2024
+24 Mars      2025
+09 Septembre 2025
+
+http://helijah.free.fr/flightgear/hangar.htm
+http://embaranger.free.fr
+embaranger@gmail.com

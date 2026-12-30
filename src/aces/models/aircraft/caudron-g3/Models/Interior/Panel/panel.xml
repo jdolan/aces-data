@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+
+<PropertyList>
+
+  <path>panel.ac</path>
+
+  <animation>
+    <!-- Objets opaques -->
+    <object-name>panel</object-name>
+    <object-name>bord</object-name>
+
+    <!-- Objets transparents -->
+  </animation>
+
+  <!-- AI -->
+  <model>
+    <path>Instruments/alt/alt.xml</path>
+    <offsets>
+      <x-m>  0.10807 </x-m>
+      <y-m> -0.31127 </y-m>
+      <z-m> -0.02000 </z-m>
+      <heading-deg> 20 </heading-deg>
+    </offsets>
+  </model>
+
+  <model>
+    <path>Instruments/asi/asi.xml</path>
+    <offsets>
+      <x-m>  0.10807 </x-m>
+      <y-m>  0.31127 </y-m>
+      <z-m> -0.02000 </z-m>
+      <heading-deg> -20 </heading-deg>
+    </offsets>
+  </model>
+
+  <model>
+    <path>Instruments/tach/tach.xml</path>
+    <offsets>
+      <x-m>  0.222 </x-m>
+      <y-m>  0.368 </y-m>
+      <z-m> -0.140 </z-m>
+      <heading-deg> -90 </heading-deg>
+    </offsets>
+  </model>
+
+</PropertyList>

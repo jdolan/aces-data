@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+
+<PropertyList>
+
+  <model>
+    <path>cranking.xml</path>
+    <offsets>
+      <x-m> -3.40939 </x-m>
+      <y-m>  0.00000 </y-m>
+      <z-m>  1.14080 </z-m>
+      <pitch-deg> -45 </pitch-deg>
+    </offsets>
+  </model>
+
+</PropertyList>

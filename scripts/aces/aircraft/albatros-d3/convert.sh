@@ -17,8 +17,8 @@ S=${ACES_SOURCES:-$HOME/Coding/aces-sources}   # FlightGear originals and their 
 HERE=$(cd "$(dirname "$0")/.." && pwd)                # scripts/aces/aircraft
 Q=$(cd "$HERE/../../.." && pwd)                       # this aces-data checkout
 PYTHON=${ACES_PYTHON:-python3}                        # needs pillow and numpy
-M=$S/albatros-d3/dl/Models                            # FGMEMBERS-NONGPL/Albatros-DIII, 4b505b7
-X=$S/albatros-d3/extra                                # albd2_F.png and colorsint.png
+M=$(sh "$Q/tools/aircraftfu/original.sh" albatros-d3 Models)                            # FGMEMBERS-NONGPL/Albatros-DIII, 4b505b7
+X=$(sh "$Q/tools/aircraftfu/original.sh" albatros-d3 extra)                                # albd2_F.png and colorsint.png
 OUT_DEFAULT="${ACES_OUT:-$Q/build/aircraft}/albatros-d3"
 OUT=${1:-$OUT_DEFAULT}
 NAME=albatros-d3
@@ -54,7 +54,7 @@ if [ "$OUT" != "$DATA" ]; then
     exit 0
 fi
 WORK=${ACES_OUT:-$Q/build/aircraft}/$NAME.work
-U=$S/albatros-d3/up                                   # upscale.sh's
+U=$(sh "$Q/tools/aircraftfu/original.sh" albatros-d3 prepared/albatros-d3/up)                                   # upscale.sh's
 SRC=$Q/src/aces/aircraft/$NAME
 SURFACES=$Q/scripts/aces/surfaces/$NAME.py
 DETAIL=$Q/scripts/aces/detail/$NAME.py

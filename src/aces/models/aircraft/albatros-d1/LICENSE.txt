@@ -1,0 +1,12 @@
+Creative Commons Attribution-NonCommercial-ShareAlike (CC BY-NC-SA)
+https://creativecommons.org/licenses/by-nc-sa/3.0/
+
+FGMEMBERS-NONGPL's Albatros-DI has no licence file. Its description on GitHub reads "Albatros-DI by Lester Boffo
+[License: CC "BY-NC-SA"]", and its Albatros-DI-set.xml credits "LesterBoffo FDM and 3D Models". Its source:
+https://github.com/FGMEMBERS-NONGPL/Albatros-DI, commit 9ee195b (2016-11-23)
+
+The models, textures and liveries here are made from it, and are under the same licence, taken as version 3.0 as
+the same author's Albatros-DIII and Albatros-CIII, which carry that LICENCE.txt, are. Its albd2_F.png is also the
+undercarriage's spreader of the Albatros D.III's model (models-albatros-d3.txt).
+
+Credit: Lester Boffo.

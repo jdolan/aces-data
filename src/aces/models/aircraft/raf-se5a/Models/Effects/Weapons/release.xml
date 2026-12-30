@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+
+<PropertyList>
+
+  <cannon>
+    <model>Aircraft/RAF-S-E-5/Models/Effects/Weapons/guns/12mm/apibullet-tracer.xml</model>
+    <!-- <trigger>controls/armament/trigger</trigger> -->
+    <trigger>sim/multiplay/generic/int[10]</trigger>
+    <speed>3363.0</speed>
+    <cd>0.193</cd>
+    <weight>0.9369635</weight>
+    <eda>0.007609</eda>
+    <fuse-range>0</fuse-range>
+    <life>30</life>
+    <expiry>true</expiry>
+    <repeat>true</repeat>
+    <delay>0.03</delay>
+    <count>400</count> <!-- Infinte -->
+    <wind>false</wind>
+    <collision>true</collision>
+    <collision-report>sim/ai/aircraft/collision/cannon</collision-report>
+    <impact>true</impact>
+    <impact-reports>ai/models/model-impact</impact-reports>
+    <submodel-path>Aircraft/RAF-S-E-5/Models/Effects/Weapons/guns/12mm/submodel.xml</submodel-path>
+    <animation>
+      <enable-hot type="bool">false</enable-hot>
+      <attach>world</attach>
+      <placer>
+        <type>point</type>
+      </placer>
+    </animation>
+  </cannon>
+
+  <submodel>
+    <name>cannon</name>
+    <model          alias="../../cannon/model"/>
+    <trigger        alias="../../cannon/trigger"/>
+    <speed          alias="../../cannon/speed"/>
+    <cd             alias="../../cannon/cd"/>
+    <eda            alias="../../cannon/eda"/>
+    <fuse-range     alias="../../cannon/fuse-range"/>
+    <weight         alias="../../cannon/weight"/>
+    <life           alias="../../cannon/life"/>
+    <repeat         alias="../../cannon/repeat"/>
+    <delay          alias="../../cannon/delay"/>
+    <count          alias="../../cannon/count"/>
+    <wind           alias="../../cannon/wind"/>
+    <expiry         alias="../../cannon/expiry"/>
+    <collision      alias="../../cannon/collision"/>
+    <impact         alias="../../cannon/impact"/>
+    <impact-reports alias="../../cannon/impact-reports"/>
+    <submodel-path  alias="../../cannon/submodel-path"/>
+    <animation      alias="../../cannon/animation"/>
+    <offsets>
+      <x-m> -1.66813 </x-m>
+      <y-m>  0.00000 </y-m>
+      <z-m>  1.38528 </z-m>
+    </offsets>
+  </submodel>
+
+</PropertyList>

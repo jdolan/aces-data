@@ -1,0 +1,488 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+
+<PropertyList>
+
+  <path>g3.ac</path>
+
+  <!-- MP sound call -->
+  <sound>
+    <path>../Sounds/mp-sound.xml</path>
+  </sound>
+
+  <nasal>
+    <load>
+      var livery_update = aircraft.livery_update.new("Liveries", 10);
+    </load>
+    <unload>
+      livery_update.stop();
+    </unload>
+  </nasal>
+
+  <animation>
+    <!-- Objets opaques -->
+    <object-name>fuselage</object-name>
+    <object-name>capot</object-name>
+    <object-name>structure</object-name>
+    <object-name>aileB</object-name>
+    <object-name>ailetissusB</object-name>
+    <object-name>aileH</object-name>
+    <object-name>ailetissusH</object-name>
+    <object-name>aileronG</object-name>
+    <object-name>aileronGtissus</object-name>
+    <object-name>aileronD</object-name>
+    <object-name>aileronDtissus</object-name>
+    <object-name>derive</object-name>
+    <object-name>derivetissus</object-name>
+    <object-name>profondeur</object-name>
+    <object-name>proftissus</object-name>
+    <object-name>directionG</object-name>
+    <object-name>directionD</object-name>
+    <object-name>roueG</object-name>
+    <object-name>roueD</object-name>
+    <object-name>bol</object-name>
+    <object-name>helice</object-name>
+    <object-name>derivecouvre</object-name>
+    <object-name>dirGcouvre</object-name>
+    <object-name>dirDcouvre</object-name>
+    <object-name>axeG</object-name>
+    <object-name>axeD</object-name>
+    <object-name>trous</object-name>
+    <object-name>barreprof</object-name>
+    <object-name>tourvitres</object-name>
+    <object-name>freins</object-name>
+    <object-name>cables</object-name>
+    <object-name>cablesprofH</object-name>
+    <object-name>cablesprofB</object-name>
+
+    <!-- Objets transparents -->
+    <object-name>vitres</object-name>
+    <object-name>propblur</object-name>
+    <object-name>propdisc</object-name>
+    <!-- HDR mode -->
+    <object-name>HDRvitres</object-name>
+  </animation>
+
+  <animation>
+    <type>material</type>
+    <object-name>fuselage</object-name>
+    <object-name>capot</object-name>
+    <object-name>structure</object-name>
+    <object-name>aileB</object-name>
+    <object-name>ailetissusB</object-name>
+    <object-name>aileH</object-name>
+    <object-name>ailetissusH</object-name>
+    <object-name>aileronG</object-name>
+    <object-name>aileronGtissus</object-name>
+    <object-name>aileronD</object-name>
+    <object-name>aileronDtissus</object-name>
+    <object-name>derive</object-name>
+    <object-name>derivetissus</object-name>
+    <object-name>profondeur</object-name>
+    <object-name>proftissus</object-name>
+    <object-name>directionG</object-name>
+    <object-name>directionD</object-name>
+    <object-name>roueG</object-name>
+    <object-name>roueD</object-name>
+    <object-name>bol</object-name>
+    <object-name>helice</object-name>
+    <object-name>derivecouvre</object-name>
+    <object-name>dirGcouvre</object-name>
+    <object-name>dirDcouvre</object-name>
+    <object-name>axeG</object-name>
+    <object-name>axeD</object-name>
+    <object-name>trous</object-name>
+    <object-name>barreprof</object-name>
+    <object-name>tourvitres</object-name>
+    <object-name>freins</object-name>
+    <object-name>cables</object-name>
+    <object-name>cablesprofH</object-name>
+    <object-name>cablesprofB</object-name>
+    <object-name>vitres</object-name>
+    <object-name>propblur</object-name>
+    <object-name>propdisc</object-name>
+    <object-name>HDRvitres</object-name>
+
+    <property-base>sim/model/livery</property-base>
+    <texture-prop>texture</texture-prop>
+    <texture>texture.png</texture>
+    <specular>
+      <red-prop>specular/red</red-prop>
+      <green-prop>specular/green</green-prop>
+      <blue-prop>specular/blue</blue-prop>
+    </specular>
+  </animation>
+
+  <effect>
+    <inherits-from>Effects/Bump/bumpspec</inherits-from>
+    <object-name>capot</object-name>
+    <object-name>caches2</object-name>
+    <object-name>axeG</object-name>
+    <object-name>axeD</object-name>
+    <object-name>tourvitres</object-name>
+  </effect>
+
+  <!-- working for Compositor -->
+  <effect>
+    <inherits-from>Effects/Glass/glassrain</inherits-from>
+    <object-name>vitres</object-name>
+  </effect>
+
+  <effect>
+    <inherits-from>Effects/Glass/glass</inherits-from>
+    <object-name>HDRvitres</object-name>
+  </effect>
+
+  <!-- Sélection des vitres en fonction de HDR ou pas -->
+  <animation>
+    <type>select</type>
+    <condition>
+      <property>/sim/rendering/hdr/hdr-enabled</property>
+    </condition>
+    <object-name>HDRvitres</object-name>
+  </animation>
+
+  <animation>
+    <type>select</type>
+    <condition>
+      <not><property>/sim/rendering/hdr/hdr-enabled</property></not>
+    </condition>
+    <object-name>vitres</object-name>
+  </animation>
+
+  <effect>
+    <inherits-from>Effects/model-transparent</inherits-from>
+    <object-name>propblur</object-name>
+    <object-name>propdisc</object-name>
+  </effect>
+
+  <model>
+    <path>Interior/interior.xml</path>
+  </model>
+
+  <model>
+    <path>Effects/cranking/all-cranking.xml</path>
+  </model>
+
+  <model>
+    <path>Effects/ground/all-ground.xml</path>
+  </model>
+
+  <model>
+    <name>moteur</name>
+    <path>Engine/all-engines.xml</path>
+  </model>
+
+  <!-- Freins parking -->
+  <animation>
+    <type>select</type>
+    <object-name>freins</object-name>
+    <condition>
+      <equals>
+        <property>controls/gear/brake-parking</property>
+        <value>1</value>
+      </equals>
+    </condition>
+  </animation>
+
+  <!-- L'hélice -->
+  <animation>
+    <name>HeliceComplete</name>
+    <object-name>helice</object-name>
+    <object-name>bol</object-name>
+    <object-name>moteur</object-name>
+    <object-name>propdisc</object-name>
+    <object-name>propblur</object-name>
+  </animation>
+
+  <!-- Séléction de l'objet visible en fonction des rpm -->
+  <animation>
+    <type>select</type>
+    <object-name>propdisc</object-name>
+    <condition>
+      <greater-than>
+        <property>/engines/engine[0]/rpm</property>
+        <value>900</value>
+      </greater-than>
+    </condition>
+  </animation>
+
+  <animation>
+    <type>select</type>
+    <object-name>propblur</object-name>
+    <condition>
+    <and>
+      <greater-than>
+        <property>/engines/engine[0]/rpm</property>
+        <value>300.000</value>
+      </greater-than>
+      <less-than>
+        <property>/engines/engine[0]/rpm</property>
+        <value>900.001</value>
+      </less-than>
+    </and>
+    </condition>
+  </animation>
+
+  <animation>
+    <type>select</type>
+    <object-name>helice</object-name>
+    <condition>
+      <less-than>
+        <property>/engines/engine[0]/rpm</property>
+        <value>900</value>
+      </less-than>
+    </condition>
+  </animation>
+
+  <animation>
+    <type>spin</type>
+    <object-name>HeliceComplete</object-name>
+    <property>/engines/engine[0]/rpm</property>
+    <factor> 1 </factor>
+    <center>
+      <x-m> -3.281 </x-m>
+      <y-m>  0.000 </y-m>
+      <z-m>  0.231 </z-m>
+    </center>
+    <axis>
+      <x> 1 </x>
+      <y> 0 </y>
+      <z> 0 </z>
+    </axis>
+  </animation>
+
+  <!-- Gouverne de direction -->
+  <animation>
+    <name>DirectionGauche</name>
+    <object-name>directionG</object-name>
+    <object-name>dirGcouvre</object-name>
+  </animation>
+
+  <animation>
+    <type>rotate</type>
+    <object-name>DirectionGauche</object-name>
+    <property>/surface-positions/rudder-pos-norm</property>
+    <factor> -17 </factor>
+    <center>
+      <x-m>  2.667 </x-m>
+      <y-m> -0.619 </y-m>
+      <z-m>  0.304 </z-m>
+    </center>
+    <axis>
+      <x> 0 </x>
+      <y> 0 </y>
+      <z> 1 </z>
+    </axis>
+  </animation>
+
+  <animation>
+    <name>DirectionDroite</name>
+    <object-name>directionD</object-name>
+    <object-name>dirDcouvre</object-name>
+  </animation>
+
+  <animation>
+    <type>rotate</type>
+    <object-name>DirectionDroite</object-name>
+    <property>/surface-positions/rudder-pos-norm</property>
+    <factor> -17 </factor>
+    <center>
+      <x-m> 2.667 </x-m>
+      <y-m> 0.619 </y-m>
+      <z-m> 0.304 </z-m>
+    </center>
+    <axis>
+      <x> 0 </x>
+      <y> 0 </y>
+      <z> 1 </z>
+    </axis>
+  </animation>
+
+  <!-- Gouverne de profondeur -->
+  <animation>
+    <name>ProfondeurComplete</name>
+    <object-name>profondeur</object-name>
+    <object-name>proftissus</object-name>
+  </animation>
+
+  <animation>
+    <type>rotate</type>
+    <object-name>ProfondeurComplete</object-name>
+    <property>/surface-positions/elevator-pos-norm</property>
+    <factor> 20 </factor>
+    <center>
+      <x-m>  2.662 </x-m>
+      <y-m>  0.000 </y-m>
+      <z-m> -0.188 </z-m>
+    </center>
+    <axis>
+      <x> 0 </x>
+      <y> 1 </y>
+      <z> 0 </z>
+    </axis>
+  </animation>
+
+  <animation>
+    <type>rotate</type>
+    <object-name>barreprof</object-name>
+    <property>/surface-positions/elevator-pos-norm</property>
+    <factor> 20 </factor>
+    <center>
+      <x-m> -1.401 </x-m>
+      <y-m>  0.000 </y-m>
+      <z-m> -0.379 </z-m>
+    </center>
+    <axis>
+      <x>  0 </x>
+      <y> -1 </y>
+      <z>  0 </z>
+    </axis>
+  </animation>
+
+  <animation>
+    <type>rotate</type>
+    <object-name>cablesprofH</object-name>
+    <property>/surface-positions/elevator-pos-norm</property>
+    <factor> 20 </factor>
+    <center>
+      <x-m> -1.401 </x-m>
+      <y-m>  0.000 </y-m>
+      <z-m> -0.379 </z-m>
+    </center>
+    <axis>
+      <x>  0 </x>
+      <y> -1 </y>
+      <z>  0 </z>
+    </axis>
+  </animation>
+
+  <animation>
+    <type>rotate</type>
+    <object-name>cablesprofB</object-name>
+    <property>/surface-positions/elevator-pos-norm</property>
+    <factor> 20 </factor>
+    <center>
+      <x-m> -1.401 </x-m>
+      <y-m>  0.000 </y-m>
+      <z-m> -0.379 </z-m>
+    </center>
+    <axis>
+      <x> 0 </x>
+      <y> 1 </y>
+      <z> 0 </z>
+    </axis>
+  </animation>
+
+  <animation>
+    <type>rotate</type>
+    <object-name>cablesprofH</object-name>
+    <property>/surface-positions/elevator-pos-norm</property>
+    <factor> 20 </factor>
+    <center>
+      <x-m> -1.401 </x-m>
+      <y-m>  0.000 </y-m>
+      <z-m> -0.608 </z-m>
+    </center>
+    <axis>
+      <x> 0 </x>
+      <y> 1 </y>
+      <z> 0 </z>
+    </axis>
+  </animation>
+
+  <animation>
+    <type>rotate</type>
+    <object-name>cablesprofB</object-name>
+    <property>/surface-positions/elevator-pos-norm</property>
+    <factor> 20 </factor>
+    <center>
+      <x-m> -1.401 </x-m>
+      <y-m>  0.000 </y-m>
+      <z-m> -0.608 </z-m>
+    </center>
+    <axis>
+      <x>  0 </x>
+      <y> -1 </y>
+      <z>  0 </z>
+    </axis>
+  </animation>
+
+  <!-- Animations des ailerons -->
+  <animation>
+    <name>AileronGauche</name>
+    <object-name>aileronG</object-name>
+    <object-name>aileronGtissus</object-name>
+  </animation>
+
+  <animation>
+    <type>rotate</type>
+    <object-name>AileronGauche</object-name>
+    <property>surface-positions/left-aileron-pos-norm</property>
+    <factor> 12 </factor>
+    <axis>
+      <x1-m> -1.57401 </x1-m>
+      <y1-m> -5.53113 </y1-m>
+      <z1-m>  1.01727 </z1-m>
+      <x2-m> -1.57401 </x2-m>
+      <y2-m> -3.79007 </y2-m>
+      <z2-m>  1.01684 </z2-m>
+    </axis>
+  </animation>
+
+  <animation>
+    <name>AileronDroit</name>
+    <object-name>aileronD</object-name>
+    <object-name>aileronDtissus</object-name>
+  </animation>
+
+  <animation>
+    <type>rotate</type>
+    <object-name>AileronDroit</object-name>
+    <property>surface-positions/right-aileron-pos-norm</property>
+    <factor> 12 </factor>
+    <axis>
+      <x1-m> -1.57401 </x1-m>
+      <y1-m>  3.79007 </y1-m>
+      <z1-m>  1.01684 </z1-m>
+      <x2-m> -1.57401 </x2-m>
+      <y2-m>  5.53113 </y2-m>
+      <z2-m>  1.01727 </z2-m>
+    </axis>
+  </animation>
+
+  <!-- Rotation des roues lors du roulage -->
+  <animation>
+    <type>spin</type>
+    <object-name>roueG</object-name>
+    <property>/gear/gear[0]/rollspeed-ms</property>
+    <factor> 30 </factor>
+    <center>
+      <x-m> -2.489 </x-m>
+      <y-m> -1.583 </y-m>
+      <z-m> -1.259 </z-m>
+    </center>
+    <axis>
+      <x>  0 </x>
+      <y> -1 </y>
+      <z>  0 </z>
+    </axis>
+  </animation>
+
+  <animation>
+    <type>spin</type>
+    <object-name>roueD</object-name>
+    <property>/gear/gear[1]/rollspeed-ms</property>
+    <factor> 30 </factor>
+    <center>
+      <x-m> -2.489 </x-m>
+      <y-m>  1.583 </y-m>
+      <z-m> -1.259 </z-m>
+    </center>
+    <axis>
+      <x>  0 </x>
+      <y> -1 </y>
+      <z>  0 </z>
+    </axis>
+  </animation>
+
+</PropertyList>

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+
+<!--B4863 - SE5a.
+
+    Made Farnborough, UK, given to 56 Squadron on 5/9/1917.
+    Six kills by Capt. JTB McCudden over Northern France and Belgium.
+    One by Lt. RA Maybery before being shot through petrol tank, and maing
+    forced landing. This machine was repaired but landed badly after hitting
+    a house during darkness on return on England, repaired again but struck
+    off 7/4/1918. [The SE5 File, Sturtivant and Page, Air Britain, 1996.
+    Aircraft Profiles, No.1 1965, Profile Publications.]
+-->
+<PropertyList>
+
+  <sim>
+
+    <model>
+      <livery>
+        <name    type="string">56 Sqn RFC</name>
+        <texture type="string">Liveries/2048x2048/rfc_56_sqn.png</texture>
+        <specular>
+          <red   type="float"> 0.03 </red>
+          <green type="float"> 0.03 </green>
+          <blue  type="float"> 0.03 </blue>
+        </specular>
+      </livery>
+    </model>
+
+  </sim>
+
+</PropertyList>

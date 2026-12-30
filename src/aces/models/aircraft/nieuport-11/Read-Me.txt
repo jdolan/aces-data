@@ -1,0 +1,75 @@
+English/Français
+
+[English]
+----------
+
+A little history
+================
+
+Nieuport 11
+===========
+
+Manufacturer                  :
+Type                          :
+Year                          :
+Powerplant                    :
+Wingspan                      :
+Length                        :
+Height                        :
+weight                        :
+Cruise speed                  :
+Crew                          :
+
+Some useful keys:
+=================
+
+Thanks
+======
+
+===============
+BARANGER Emmanuel
+March,   12, 2011
+April,   30, 2020
+April,   08, 2023
+October, 02, 2026
+
+http://helijah.free.fr
+embaranger@gmail.com
+
+
+[Français]
+----------
+
+Un peu d'histoire
+=================
+
+Nieuport 11
+===========
+
+Constructeur                  :
+Type                          :
+Année                         :
+Moteur                        :
+Envergure                     :
+Longueur                      :
+Hauteur                       :
+Poids                         :
+Vitesse de croisière          :
+Equipage                      :
+
+
+Quelques touches utiles :
+=========================
+
+Remerciements
+=============
+
+===============
+BARANGER Emmanuel
+12 Mars    2011
+30 Avril   2020
+08 Avril   2023
+02 Octobre 2026
+
+http://helijah.free.fr
+embaranger@gmail.com

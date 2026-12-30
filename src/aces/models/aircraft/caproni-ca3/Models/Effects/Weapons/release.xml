@@ -1,0 +1,158 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+
+<PropertyList>
+
+  <cannon>
+    <model>Aircraft/Caproni-Ca3/Models/Effects/Weapons/guns/12mm/apibullet-tracer.xml</model>
+    <speed>3363.0</speed>
+    <cd>0.193</cd>
+    <weight>0.9369635</weight>
+    <eda>0.007609</eda>
+    <fuse-range>0</fuse-range>
+    <life>30</life>
+    <expiry>true</expiry>
+    <repeat>true</repeat>
+    <delay>0.03</delay>
+    <count>400</count> <!-- Infinte -->
+    <wind>false</wind>
+    <collision>true</collision>
+    <collision-report>sim/ai/aircraft/collision/cannon</collision-report>
+    <impact>true</impact>
+    <impact-reports>ai/models/model-impact</impact-reports>
+    <submodel-path>Aircraft/Caproni-Ca3/Models/Effects/Weapons/guns/12mm/bullet-submodel.xml</submodel-path>
+    <animation>
+      <enable-hot type="bool">false</enable-hot>
+      <attach>world</attach>
+      <placer>
+        <type>point</type>
+      </placer>
+    </animation>
+  </cannon>
+
+  <bomb>
+    <model>Aircraft/Caproni-Ca3/Models/Effects/Weapons/3D/bomb.xml</model>
+    <!-- <trigger>controls/armament/trigger2</trigger> -->
+    <trigger>sim/multiplay/generic/int[12]</trigger>
+    <speed-prop>
+      <property>velocities/airspeed-kt</property>
+    </speed-prop>
+    <repeat>true</repeat>
+    <delay>0.4</delay>
+    <yaw-offset>0.0</yaw-offset>
+    <pitch-offset>0.0</pitch-offset>
+    <cd>0.295</cd>
+    <weight>500</weight>
+    <fuse-range>2.2</fuse-range><!-- meter or feet ? -->
+    <eda>0.61629</eda>
+    <life>1000</life>
+    <buoyancy>0</buoyancy>
+    <aero-stabilised>true</aero-stabilised>
+    <collision>true</collision>
+    <impact>true</impact>
+    <impact-reports>ai/models/model-impact</impact-reports>
+    <submodel-path>Aircraft/Caproni-Ca3/Models/Effects/Weapons/bomb/bomb-impact.xml</submodel-path>
+    <animation>
+      <enable-hot type="bool">false</enable-hot>
+      <attach>world</attach>
+      <placer>
+        <type>point</type>
+      </placer>
+    </animation>
+  </bomb>
+
+  <submodel>
+    <name>cannon Noze</name>
+    <model          alias="../../cannon/model"/>
+    <!-- <trigger>controls/armament/trigger0</trigger> -->
+    <trigger>sim/multiplay/generic/int[10]</trigger>
+    <speed          alias="../../cannon/speed"/>
+    <cd             alias="../../cannon/cd"/>
+    <eda            alias="../../cannon/eda"/>
+    <fuse-range     alias="../../cannon/fuse-range"/>
+    <weight         alias="../../cannon/weight"/>
+    <life           alias="../../cannon/life"/>
+    <repeat         alias="../../cannon/repeat"/>
+    <delay          alias="../../cannon/delay"/>
+    <count          alias="../../cannon/count"/>
+    <wind           alias="../../cannon/wind"/>
+    <expiry         alias="../../cannon/expiry"/>
+    <collision      alias="../../cannon/collision"/>
+    <impact         alias="../../cannon/impact"/>
+    <impact-reports alias="../../cannon/impact-reports"/>
+    <submodel-path  alias="../../cannon/submodel-path"/>
+    <animation      alias="../../cannon/animation"/>
+    <offsets>
+      <x-m> -6.321 </x-m>
+      <y-m>  0.000 </y-m>
+      <z-m>  0.960 </z-m>
+      <!-- <heading-deg>sim/model/turret[0]/heading</heading-deg> -->
+      <heading-deg>sim/multiplay/generic/float[6]</heading-deg>
+      <!-- <pitch-deg>sim/model/turret[0]/pitch</pitch-deg> -->
+      <pitch-deg>sim/multiplay/generic/float[7]</pitch-deg>
+    </offsets>
+  </submodel>
+
+  <submodel>
+    <name>cannon Tail</name>
+    <model          alias="../../cannon/model"/>
+    <!-- <trigger>controls/armament/trigger1</trigger> -->
+    <trigger>sim/multiplay/generic/int[11]</trigger>
+    <speed          alias="../../cannon/speed"/>
+    <cd             alias="../../cannon/cd"/>
+    <eda            alias="../../cannon/eda"/>
+    <fuse-range     alias="../../cannon/fuse-range"/>
+    <weight         alias="../../cannon/weight"/>
+    <life           alias="../../cannon/life"/>
+    <repeat         alias="../../cannon/repeat"/>
+    <delay          alias="../../cannon/delay"/>
+    <count          alias="../../cannon/count"/>
+    <wind           alias="../../cannon/wind"/>
+    <expiry         alias="../../cannon/expiry"/>
+    <collision      alias="../../cannon/collision"/>
+    <impact         alias="../../cannon/impact"/>
+    <impact-reports alias="../../cannon/impact-reports"/>
+    <submodel-path  alias="../../cannon/submodel-path"/>
+    <animation      alias="../../cannon/animation"/>
+    <offsets>
+      <x-m> -1.751 </x-m>
+      <y-m>  0.000 </y-m>
+      <z-m>  2.017 </z-m>
+      <!-- <heading-deg>sim/model/turret[1]/heading</heading-deg> -->
+      <heading-deg>sim/multiplay/generic/float[8]</heading-deg>
+      <!-- <pitch-deg>sim/model/turret[1]/pitch</pitch-deg> -->
+      <pitch-deg>sim/multiplay/generic/float[9]</pitch-deg>
+    </offsets>
+  </submodel>
+
+  <submodel>
+    <name>heavy-bomb</name>
+    <model           alias="../../bomb/model"/>
+    <condition       alias="../../bomb/condition"/>
+    <trigger         alias="../../bomb/trigger"/>
+    <speed-prop      alias="../../bomb/speed-prop"/>
+    <repeat          alias="../../bomb/repeat"/>
+    <delay           alias="../../bomb/delay"/>
+    <!-- <count>ai/submodels/submodel[2]/count</count> -->
+    <count>sim/multiplay/generic/int[2]</count>
+    <yaw-offset      alias="../../bomb/yaw-offset"/>
+    <pitch-offset    alias="../../bomb/pitch-offset"/>
+    <cd              alias="../../bomb/cd"/>
+    <weight          alias="../../bomb/weight"/>
+    <fuse-range      alias="../../bomb/fuse-range"/>
+    <eda             alias="../../bomb/eda"/>
+    <life            alias="../../bomb/life"/>
+    <buoyancy        alias="../../bomb/buoyancy"/>
+    <aero-stabilised alias="../../bomb/aero-stabilised"/>
+    <collision       alias="../../bomb/collision"/>
+    <impact          alias="../../bomb/impact"/>
+    <impact-reports  alias="../../bomb/impact-reports"/>
+    <submodel-path   alias="../../bomb/submodel-path"/>
+    <animation       alias="../../bomb/animation"/>
+    <offsets>
+      <x-m> -3.036 </x-m>
+      <y-m>  0.000 </y-m>
+      <z-m> -0.941 </z-m>
+    </offsets>
+  </submodel>
+
+</PropertyList>

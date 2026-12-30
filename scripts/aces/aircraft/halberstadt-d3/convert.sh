@@ -20,8 +20,8 @@ SURFACES=$Q/scripts/aces/surfaces/$NAME.py
 DETAIL=$Q/scripts/aces/detail/$NAME.py
 
 mkdir -p "$WORK"
-unzip -o -q "$S/halberstadt/txt.zip" -d "$WORK"
-"$PYTHON" -I "$HERE/$NAME/convert.py" "$S/halberstadt/Halberstad+D.fbx" "$WORK" "$OUT" --work "$WORK" \
+unzip -o -q "$(sh "$Q/tools/aircraftfu/original.sh" $NAME txt.zip)" -d "$WORK"
+"$PYTHON" -I "$HERE/$NAME/convert.py" "$(sh "$Q/tools/aircraftfu/original.sh" $NAME Halberstad+D.fbx)" "$WORK" "$OUT" --work "$WORK" \
     --src "$Q/src/aces/aircraft/$NAME"
 if [ "$OUT" != "$Q/target/aces/models/aircraft/$NAME" ]; then
     echo "converted into $OUT; the steps after it work on the data's own directory, so they are not run"

@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+
+<PropertyList>
+
+  <!-- Left wheel -->
+  <model>
+    <path>ground0.xml</path>
+    <offsets>
+      <x-m> -2.48881 </x-m>
+      <y-m> -1.90607 </y-m>
+      <z-m> -1.62847 </z-m>
+    </offsets>
+  </model>
+
+  <model>
+    <path>ground0.xml</path>
+    <offsets>
+      <x-m> -2.48881 </x-m>
+      <y-m> -1.26091 </y-m>
+      <z-m> -1.62847 </z-m>
+    </offsets>
+  </model>
+
+  <!-- Right wheel -->
+  <model>
+    <path>ground0.xml</path>
+    <offsets>
+      <x-m> -2.48881 </x-m>
+      <y-m>  1.90607 </y-m>
+      <z-m> -1.62847 </z-m>
+    </offsets>
+  </model>
+
+  <model>
+    <path>ground0.xml</path>
+    <offsets>
+      <x-m> -2.48881 </x-m>
+      <y-m>  1.26091 </y-m>
+      <z-m> -1.62847 </z-m>
+    </offsets>
+  </model>
+
+  <!-- Tail wheel -->
+  <model>
+    <path>ground2.xml</path>
+    <offsets>
+      <x-m>  2.31818 </x-m>
+      <y-m> -1.58896 </y-m>
+      <z-m> -0.86872 </z-m>
+    </offsets>
+  </model>
+
+  <model>
+    <path>ground2.xml</path>
+    <offsets>
+      <x-m>  2.31818 </x-m>
+      <y-m>  1.58896 </y-m>
+      <z-m> -0.86872 </z-m>
+    </offsets>
+  </model>
+
+</PropertyList>

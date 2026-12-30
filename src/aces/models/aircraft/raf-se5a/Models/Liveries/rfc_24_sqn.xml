@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+
+<!--F5459 - SE5a.
+
+    Built at Vickers, Surrey, UK, and given to 24 Sqn on 10/9/1918.
+    One kill, by Lt TM Harries, over Northern France.
+    Transferred to 1 Sqn on 22/1/1919 and returned to England on 2/2/1919
+    [The SE5 File, Sturtivant and Page, Air Britain, 1996. Aircraft Profiles
+    No.1, 1965, Profile Publications.]
+-->
+<PropertyList>
+
+  <sim>
+
+    <model>
+      <livery>
+        <name    type="string">24 Sqn RFC</name>
+        <texture type="string">Liveries/2048x2048/rfc_24_sqn.png</texture>
+        <specular>
+          <red   type="float"> 0.03 </red>
+          <green type="float"> 0.03 </green>
+          <blue  type="float"> 0.03 </blue>
+        </specular>
+      </livery>
+    </model>
+
+  </sim>
+
+</PropertyList>
