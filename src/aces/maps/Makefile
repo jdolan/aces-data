@@ -498,6 +498,11 @@ london_SKIN = 1
 # the land past the city's edge: Cappy's ring, cut for the city's own grid (--cell 281, its leaves halved once at the edge) and with its valleys carried on
 london_RING = --cell 281 --finest 140 --growth 2 --cap 4096 --tolerance 10 80 --sky-box 6000
 london_RING_HEIGHTS = --edge-reach 500 --edge-carry 300
+# The Thames is a great river: the ring keeps it as wide as it leaves the map and widens it to the world's edge, and the dock beside it, which the map's
+# painting runs off its east edge, bends into it 5000 units out and ends there. The numbers are the order in which the rivers leave the map, round it from
+# its north border and each from its north to its south (terrainfu ring --help): the five along the north border are the Lea's reservoirs, which go on
+# 1200 units past the edge and end in an oval, 5 to 7 the canal, the dock and the Thames on the east, and 8 the Thames' way in on the west
+london_RING_RIVERS = --river-keep 7 8 --river-widen 7 1.6 --river-join 6 7 5000 --river-lake 0 1 2 3 4 --lake-length 1200
 
 $(ROOFS_TEXTURE): $(TOOLS)/blockfu.py
 	@mkdir -p $(@D)
@@ -649,7 +654,7 @@ endef
 # worldspawn's shadow_bounds is the painted map, as chart_bounds is: beyond it the sun's shadows fade out
 define RING_RULES
 
-RING_PIPE_$(1) = | $$(TERRAINFU) ring --heightmap $(IMAGES_DIR)/$(1)-heightmap.png --size $($(1)_SIZE) --z-range $($(1)_Z) $($(1)_RING) \
+RING_PIPE_$(1) = | $$(TERRAINFU) ring --heightmap $(IMAGES_DIR)/$(1)-heightmap.png --size $($(1)_SIZE) --z-range $($(1)_Z) $($(1)_RING) $($(1)_RING_RIVERS) \
 	--ring $(IMAGES_DIR)/$(1)-ring.png --ring-size $(RING_SIZE) --ring-z-range $(or $($(1)_RING_Z),$(RING_Z)) --terrain $(IMAGES_DIR)/$(1)-terrain.png \
 	--texture $(1)/ring --texture-span $(RING_PIXELS) $(RING_PIXELS) --key fog_edge 0 --key fog_horizon "8192 30000" \
 	--key shadow_bounds "-$($(1)_HALF) -$($(1)_HALF) $($(1)_HALF) $($(1)_HALF)" -o $$@
@@ -666,7 +671,7 @@ $(IMAGES_DIR)/$(1)-world-heightmap.png: $(IMAGES_DIR)/$(1)-heightmap.png $(IMAGE
 		$(IMAGES_DIR)/$(1)-ring.png $(TOOLS)/terrainfu/ringworld.py $(TOOLS)/terrainfu/ringlines.py
 	$$(TERRAINFU) ring-world $$@ $(IMAGES_DIR)/$(1)-world-terrain.png --heightmap $$< --terrain $(IMAGES_DIR)/$(1)-terrain.png \
 	--ring $(IMAGES_DIR)/$(1)-ring.png --size $($(1)_SIZE) --z-range $($(1)_Z) --ring-size $(RING_SIZE) --ring-z-range $(or $($(1)_RING_Z),$(RING_Z)) \
-	--front $(IMAGES_DIR)/$(1)-front.png --front-out $(IMAGES_DIR)/$(1)-world-front.png
+	$($(1)_RING_RIVERS) --front $(IMAGES_DIR)/$(1)-front.png --front-out $(IMAGES_DIR)/$(1)-world-front.png
 	@touch $(IMAGES_DIR)/$(1)-world-terrain.png $(IMAGES_DIR)/$(1)-world-front.png
 
 $(SEASONS:%=$(GAME)/textures/$(1)/ring-%.jpg): $(GAME)/textures/$(1)/ring-%.jpg: $(IMAGES_DIR)/$(1)-world-heightmap.png \
