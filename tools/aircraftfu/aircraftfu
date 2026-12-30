@@ -1,0 +1,21 @@
+#!/bin/sh
+# aircraftfu NAME [--until STEP]: runs the aircraft's recipe from its original to the end of the materials, through original.sh,
+# with a check after each step (checks.py), and stops at the first that fails. Steps, as the recipe marks them: import, split, materials.
+# The Occlusion bake and the Thinning come after, as their own commands (acocclusion.py, acthin.py): they take hours, or are not
+# for a model in a recipe's own folder, so this stops before them unless --until is later.
+# Step 1 of the proposal: the existing steps in order, no new behaviour. Only the Albatros D.III has the step marks.
+# It writes into this checkout's target/aces/models/aircraft/NAME, which is what the recipe does for its own folder: run it in a worktree.
+set -eu
+HERE=$(cd "$(dirname "$0")" && pwd)
+Q=$(cd "$HERE/../.." && pwd)
+NAME=${1:?usage: aircraftfu NAME [--until STEP]}
+UNTIL=materials
+[ "${2:-}" = "--until" ] && UNTIL=${3:?--until needs a step}
+RECIPE=$Q/scripts/aces/aircraft/$NAME/convert.sh
+[ -f "$RECIPE" ] || { echo "aircraftfu: no recipe for $NAME" >&2; exit 1; }
+grep -q '^step ' "$RECIPE" || { echo "aircraftfu: $NAME's recipe has no step marks yet" >&2; exit 1; }
+export AIRCRAFTFU=1 ACES_UNTIL=$UNTIL
+export ACES_PYTHON=${ACES_PYTHON:-/Users/jdolan/Coding/quetoo/src/tools/.venv/bin/python3}
+START=$(date +%s); export AF_LAST=$START
+bash "$RECIPE" "$Q/target/aces/models/aircraft/$NAME"
+echo "aircraftfu: $NAME up to $UNTIL in $(( $(date +%s) - START )) s"

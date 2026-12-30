@@ -27,7 +27,9 @@ SCRIPTS = os.path.dirname(os.path.dirname(HERE))
 sys.path[:0] = [SCRIPTS]
 import ac2obj
 
-S = os.path.expanduser(os.environ.get('ACES_SOURCES', '~/Coding/aces-sources'))
+_ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..', '..'))
+sys.path.insert(0, os.path.join(_ROOT, 'tools', 'aircraftfu'))
+from original import original   # the originals: the public folder, then aces-data-private
 FOLDER = os.path.abspath(os.path.join(SCRIPTS, '..', '..', 'target', 'aces', 'models', 'aircraft', 'albatros-d3'))
 A = 'aircraft/albatros-d3/'
 # the source's parts that leave each skin, and the material that each takes here
@@ -45,7 +47,7 @@ TILE = 0.25                     # metres to a repeat of the grey-green's picture
 
 def parts_at(texture):
     """The source's parts that have a corner at each texture coordinate of `texture`, to a texel of 2048."""
-    mats, world = ac2obj.read_ac(os.path.join(S, 'albatros-d3', 'dl', 'Models', 'albatros_diii.ac'), 'albatros_diii')
+    mats, world = ac2obj.read_ac(original('albatros-d3', 'Models/albatros_diii.ac'), 'albatros_diii')
     at = collections.defaultdict(set)
 
     def visit(o):
@@ -251,7 +253,7 @@ def engine():
     is his own drawing's, faint."""
     from PIL import Image
     from scipy import ndimage
-    sheet = Image.open(os.path.join(S, 'albatros-d3', 'up', 'basefuses.png')).convert('RGB').resize((2048, 2048),
+    sheet = Image.open(original('albatros-d3', 'prepared/albatros-d3/up/basefuses.png')).convert('RGB').resize((2048, 2048),
                                                                                                     Image.LANCZOS)
     rgb = np.asarray(sheet.crop((0, 1024, 1024, 2048)), np.float32)
     L = rgb @ np.array([0.299, 0.587, 0.114], np.float32)

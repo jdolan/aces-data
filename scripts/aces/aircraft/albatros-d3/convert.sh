@@ -17,6 +17,15 @@ S=${ACES_SOURCES:-$HOME/Coding/aces-sources}   # FlightGear originals and their 
 HERE=$(cd "$(dirname "$0")/.." && pwd)                # scripts/aces/aircraft
 Q=$(cd "$HERE/../../.." && pwd)                       # this aces-data checkout
 PYTHON=${ACES_PYTHON:-python3}                        # needs pillow and numpy
+# step LABEL: marks the end of a step. Under aircraftfu (AIRCRAFTFU=1) it runs that step's check, and stops after the step named by
+# ACES_UNTIL; the recipe run on its own does neither.
+step() {
+    now=$(date +%s); echo "aircraftfu: $1 took $(( now - ${AF_LAST:-$now} )) s"; export AF_LAST=$now
+    if [ -n "${AIRCRAFTFU:-}" ]; then
+        "$PYTHON" -I "$Q/tools/aircraftfu/checks.py" albatros-d3 "$1" "$OUT" || { echo "aircraftfu: the check after $1 failed" >&2; exit 1; }
+        if [ "${ACES_UNTIL:-}" = "$1" ]; then echo "aircraftfu: stopped after $1, as asked"; exit 0; fi
+    fi
+}
 M=$(sh "$Q/tools/aircraftfu/original.sh" albatros-d3 Models)                            # FGMEMBERS-NONGPL/Albatros-DIII, 4b505b7
 X=$(sh "$Q/tools/aircraftfu/original.sh" albatros-d3 extra)                                # albd2_F.png and colorsint.png
 OUT_DEFAULT="${ACES_OUT:-$Q/build/aircraft}/albatros-d3"
@@ -49,6 +58,7 @@ cd "$S"
 "$PYTHON" -I "$Q/scripts/aces/ac2obj.py" "$P/albatros_diii.ac" "$OUT" albatros-d3 \
     --propeller '^albatros_diii/(propeller|spinner)$' \
     --drop '^albatros_diii/(propfast|line)$' --hub="$HUB"
+step import
 
 if [ "$OUT" != "$DATA" ]; then
     exit 0
@@ -64,6 +74,7 @@ bash "$HERE/$NAME/hub.sh" "$P/albatros_diii.ac" "$OUT" "$WORK" "$HUB"
 "$PYTHON" -I "$Q/scripts/aces/acwheels.py" "$WORK/acwheels" $NAME
 "$PYTHON" -I "$Q/scripts/aces/acround.py" $NAME
 "$PYTHON" -I "$Q/scripts/aces/acbreak.py" "$WORK/acbreak" $NAME
+step split
 # The upscales in place of the conversion's textures: the skins' as their clean skins, from which
 # acsurfaces.py and acdetail.py make what ships, and the instruments' as they ship.
 mkdir -p "$SRC"
@@ -79,15 +90,15 @@ for t in ('fuse', 'wings1', 'int-wood', 'spandau'):
 am.save_jpeg(Image.open(os.path.join(up, 'instruments.png')), os.path.join(out, 'instruments.jpg'))
 SEED
 "$PYTHON" -I "$Q/scripts/aces/acleather.py" "$SURFACES"
+step leather
 # the coaming's faces are the leather's now, and its photograph is unused (the loader drops the empty
 # group that acleather.py leaves, and loads no material for it)
 if ! awk -v m="aircraft/$NAME/leather" '/^usemtl /{u=$2} /^f / && u==m{n++} END{exit !n}' "$OUT"/*.obj; then
     rm -f "$OUT/leather.png" "$OUT/leather.mat"
 fi
-"$PYTHON" -I "$Q/scripts/aces/acsurfaces.py" build "$SURFACES"
-"$PYTHON" -I "$Q/scripts/aces/acdetail.py" classes "$DETAIL"
-"$PYTHON" -I "$Q/scripts/aces/acdetail.py" build "$DETAIL"
-# acsurfaces.py sets each layered material's roughness only once acdetail.py has named its normal map
-"$PYTHON" -I "$Q/scripts/aces/acsurfaces.py" mats "$SURFACES"
-# the ambient occlusion of what ships, last: whatever writes an OBJ again drops it
-"$PYTHON" -I "$Q/scripts/aces/acocclusion.py" albatros-d3
+# the rest is rebuild.sh's: the sheets painted again, the finishes and the rounding of the shapes, the skins and the detail,
+# the varnish, the occlusion baked and the thinning. (It was a copy here, in an order that rebuild.sh's finishes.py and shape.py
+# had made wrong: acsurfaces.py must see the faces after them.)
+step conversion
+export AIRCRAFTFU ACES_UNTIL ACES_PYTHON="$PYTHON"
+exec bash "$HERE/$NAME/rebuild.sh"

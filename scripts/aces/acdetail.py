@@ -158,6 +158,18 @@ def smoothstep(a, b, x):
 # Noise
 
 
+def blur_wrap(a, s):
+    """A Gaussian blur of a 2D array, wrapping. From a sigma of 4 texels it is done in the Fourier domain, which costs the
+    same at any sigma (gaussian_filter's cost grows with it: a sigma of 300 took 5 s, this 0.007 s); the two agree to 0.0008 of the spread."""
+    if max(s) < 4:
+        return ndimage.gaussian_filter(a, s, mode='wrap')
+    from scipy import fft
+    ky = fft.fftfreq(a.shape[0])[:, None]
+    kx = fft.rfftfreq(a.shape[1])[None]
+    gain = np.exp(-2 * np.pi ** 2 * ((ky * s[0]) ** 2 + (kx * s[1]) ** 2))
+    return fft.irfft2(fft.rfft2(a, workers=-1) * gain, a.shape, workers=-1).astype(np.float32)
+
+
 def field2(shape, sigma, seed, stretch=None):
     """Smooth noise of unit spread over the texture, its features `sigma` texels across, wrapping;
     stretched `stretch` times along an axis ('u' or 'v') for streaks."""
@@ -167,7 +179,7 @@ def field2(shape, sigma, seed, stretch=None):
     if stretch:
         k, f = stretch
         s = (sigma * f, sigma) if k == 'v' else (sigma, sigma * f)
-    a = ndimage.gaussian_filter(a, s, mode='wrap')
+    a = blur_wrap(a, s)
     return (a - a.mean()) / max(float(a.std()), 1e-9)
 
 
