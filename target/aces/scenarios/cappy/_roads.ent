@@ -5,7 +5,7 @@
 // with a corner of that name, all at one origin, and each that ends there ends with a target of it. A corner with no target
 // and nothing past it is a dead end, where a vehicle turns round.
 //
-// 843 corners, 62.3 km of road in 1 piece, the longest straight 100 units, 7 junctions, 10 dead ends
+// 841 corners, 62.3 km of road in 1 piece, the longest straight 100 units, 7 junctions, 10 dead ends
 //
 // hubs, and how far from its road each stands, and the corner nearest it:
 //   bertangles               aerodrome     -7214     3214      8 from its road, at r5f59
@@ -2748,90 +2748,76 @@
 {
 	"classname" "path_corner"
 	"targetname" "r6f28"
-	"target" "r6f29"
+	"target" "b1a"
 	"width" "7.38653"
 	"origin" "-4493.9 4125.9 499.9"
 }
-
-{
-	"classname" "path_corner"
-	"targetname" "r6f29"
-	"target" "r6f30"
-	"width" "7.38653"
-	"origin" "-4493.9 4026.0 450.7"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r6f30"
-	"target" "r6f31"
-	"width" "7.38653"
-	"origin" "-4493.5 3950.4 417.8"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r6f31"
-	"target" "r6f32"
-	"width" "7.38653"
-	"origin" "-4482.5 3907.1 404.8"
-}
-
-{
-	"classname" "path_corner"
-	"targetname" "r6f32"
-	"target" "b1a"
-	"width" "7.38653"
-	"origin" "-4464.9 3863.4 394.1"
-}
-
 {
 	"classname" "path_corner"
 	"targetname" "b1a"
 	"target" "b1b"
 	"width" "7.38653"
-	"origin" "-4438.5 3817.4 389.4"
+	"origin" "-4491.6 4092.0 483.3"
 }
-
 {
 	"classname" "path_corner"
 	"targetname" "b1b"
 	"target" "b1c"
 	"width" "7.38653"
-	"origin" "-4436.6 3792.1 389.2"
+	"origin" "-4487.1 4006.3 485.3"
 }
-
 {
 	"classname" "path_corner"
 	"targetname" "b1c"
-	"target" "r6f36"
+	"target" "b1d"
 	"width" "7.38653"
-	"origin" "-4434.7 3766.8 389.0"
+	"origin" "-4482.6 3920.6 487.3"
 }
-
 {
 	"classname" "path_corner"
-	"targetname" "r6f36"
-	"target" "r6f37"
+	"targetname" "b1d"
+	"target" "b1e"
 	"width" "7.38653"
-	"origin" "-4447.1 3723.9 396.2"
+	"origin" "-4478.1 3834.9 489.3"
 }
-
 {
 	"classname" "path_corner"
-	"targetname" "r6f37"
-	"target" "r6f38"
+	"targetname" "b1e"
+	"target" "b1f"
 	"width" "7.38653"
-	"origin" "-4460.2 3682.4 408.1"
+	"origin" "-4473.7 3749.1 491.2"
 }
-
 {
 	"classname" "path_corner"
-	"targetname" "r6f38"
+	"targetname" "b1f"
+	"target" "b1g"
+	"width" "7.38653"
+	"origin" "-4469.2 3663.4 493.2"
+}
+{
+	"classname" "path_corner"
+	"targetname" "b1g"
+	"target" "b1h"
+	"width" "7.38653"
+	"origin" "-4464.7 3577.7 495.2"
+}
+{
+	"classname" "path_corner"
+	"targetname" "b1h"
 	"target" "r6f39"
 	"width" "7.38653"
-	"origin" "-4462.2 3582.5 454.3"
+	"origin" "-4460.2 3492.0 497.2"
 }
+
+
+
+
+
+
+
+
+
+
 
 {
 	"classname" "path_corner"
