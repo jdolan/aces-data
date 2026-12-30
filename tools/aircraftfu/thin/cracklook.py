@@ -18,7 +18,7 @@ for row in probe[name]['rows']:
     eye = [a + w * distance for a, w in zip(at, way)]
     path = W + '%s-%d.png' % (name, len(shots))
     env = dict(os.environ, LOOK_SKY='yellow', PERSP_SIZE='640x480')
-    subprocess.run([sys.executable, '-I', '-B', '/Users/jdolan/Coding/aces-sources/tools/hinge/aim.py', path] +
+    subprocess.run([sys.executable, '-I', '-B', os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'hinge', 'aim.py'), path] +
                    ['%.4f' % x for x in eye + at] + ['40'] + parts, env=env, capture_output=True)
     shots.append((path, '%s %s %.2f mm at %.2f %.2f %.2f' % (row['part'][:-4], row['material'], row['width'] * 1e3, *at)))
 cols = 4
