@@ -68,6 +68,8 @@ PREPARED = {
     'raf-se5a': ['se5a/up', 'se5a'], 'sopwith-camel': ['camel/up'], 'albatros-d5': ['albatros-d5a/up', 'albatros-d5a/prop'],
     'nieuport-17': ['nieuport-n17/up'], 'siemens-schuckert-d4': ['siemens-schuckert-d4/up', 'siemens-schuckert-d4/unwrapped'],
     'spad-s13': ['spad13/up'], 'pfalz-d3': ['pfalz-d3/tex.zip']}
+# folders a recipe reads under a name its text does not spell out: all their files
+WHOLE = {'albatros-b2': ['albatros/stage', 'albatros/tmp'], 'albatros-d3': ['albatros-d3/clean']}
 
 
 def named_in_recipe(name, folders):
@@ -238,11 +240,17 @@ def main():
                 print('split', big)
             print('%-22s %s %3d files %7.1f MB' % (name, rev, n, size / 1e6))
     if what == 'prepared':
-        for name, folders in sorted(PREPARED.items()):
+        for name, folders in sorted(dict((k, PREPARED.get(k, [])) for k in set(PREPARED) | set(WHOLE)).items()):
             if only and name not in only:
                 continue
             dest = os.path.join(PRIVATE, 'aircraft', name, 'prepared')
             found = named_in_recipe(name, folders)
+            for d in WHOLE.get(name, []):
+                folders = folders + [d]
+                for dp, dn, fn in os.walk(os.path.join(SOURCES, d)):
+                    for f in fn:
+                        if f != '.DS_Store':
+                            found[os.path.relpath(os.path.join(dp, f), SOURCES)] = os.path.join(dp, f)
             n = size = 0; left = []
             for rel, path in sorted(found.items()):
                 if os.path.getsize(path) > LIMIT:
