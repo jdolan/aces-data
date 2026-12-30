@@ -46,6 +46,7 @@ def main(argv):
         print(__doc__); return 2
     set_path = os.path.abspath(args[0])
     cfg = S.load(set_path)
+    S.check(cfg)
     name = os.path.splitext(os.path.basename(set_path))[0]            # the aircraft's name is its folder's: the game finds the OBJ and the materials by it
     original = os.path.expanduser(cfg['original'])
     original = original if os.path.isabs(original) else os.path.join(ROOT, original)
@@ -53,9 +54,7 @@ def main(argv):
     name = os.path.basename(out)
     os.makedirs(out, exist_ok=True)
     told, guessed, defaulted, failed, missing = [], [], [], [], []
-    for k in ('title', 'nations', 'like', 'span', 'mass', 'emptyMass', 'guns', 'drop', 'engine', 'seat', 'seats', 'cut', 'nose', 'mounts', 'power', 'fuel', 'crew', 'bullets'):
-        if k in cfg:
-            told.append(k)
+    told += [k for k in S.KEYS if k in cfg]
 
     imp = importer_for(original)
     pieces = imp.pieces(original, cfg)

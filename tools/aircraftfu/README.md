@@ -18,7 +18,10 @@ with a default and says so, or stops with one sentence on what to put in the set
 It does not make grime, leather, wood, liveries or borrowed parts, and it does not tune what it cannot measure: that is the Flight agent's.
 
 The importers are `importer/ac.py`, `glb.py` (and `xplane.py` and `fbx.py` where they exist), behind the one interface in `importer/__init__.py`.
-The settings: see `importer/example/` for the D.III's and the Bristol's.
+The settings: see `importer/example/` for the D.III's and the Bristol's. Every figure goes through one rule: told in the settings, it is written as told
+(never scaled) and marked `told`; missing, it is copied from `like` (speeds scaled by the root of the wing-loading ratio for a told mass) and marked
+`estimated`. A key that nothing reads is refused, with the nearest known name, so that no told setting is ignored in silence. The keys and their units
+(power in kW, speeds in m/s, lengths in metres, masses in kg, fuel in litres) are in `KEYS` in `importer/settings.py`.
 
 The committed files in `target/aces/models/aircraft/` are the masters: `aircraftfu` refuses an aircraft already committed there, unless `--force` is given, and then only in a worktree of your own.
 
