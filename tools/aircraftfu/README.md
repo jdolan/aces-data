@@ -17,7 +17,9 @@ A random model is messy: no useful names, odd units and axes, missing textures, 
 with a default and says so, or stops with one sentence on what to put in the settings. It should never end in a Python traceback: where it does, that is a bug in the tool.
 It does not make grime, leather, wood, liveries or borrowed parts, and it does not tune what it cannot measure: that is the Flight agent's.
 
-The importers are `importer/ac.py`, `glb.py` (and `xplane.py` and `fbx.py` where they exist), behind the one interface in `importer/__init__.py`.
+The importers are `importer/ac.py` (FlightGear's AC3D), `glb.py` (glTF) and `xplane.py` (an X-Plane `.acf` and the OBJ8 meshes it names; it runs
+`scripts/aces/xp2obj.py`, and the settings' `xplane` list passes that script's own options, `--flatten` for a SketchUp export), behind the one interface in
+`importer/__init__.py`. There is no FBX or Blender importer: open an `.fbx` or a `.blend` in Blender and export it as `.glb`, which the tool reads.
 The settings: see `importer/example/` for the D.III's and the Bristol's. Every figure goes through one rule: told in the settings, it is written as told
 (never scaled) and marked `told`; missing, it is copied from `like` (speeds scaled by the root of the wing-loading ratio for a told mass) and marked
 `estimated`. A key that nothing reads is refused, with the nearest known name, so that no told setting is ignored in silence. The keys and their units
@@ -35,7 +37,7 @@ The tools here are the ones that make and judge them. Run them with Python 3 and
 
 | Step | What | Script |
 |---|---|---|
-| 1 Import | the original (AC3D, FBX, GLB, Blender) to OBJ in our axes | `scripts/aces/ac2obj.py`, `xp2obj.py`, `fbx2obj.py`, `blend2obj.py`; look at it with `convert/acinfo.py`, `convert/render.py` |
+| 1 Import | the original (AC3D, X-Plane, GLB; an FBX or a Blender file is exported as GLB first) to OBJ in our axes | `importer/ac.py`, `xplane.py`, `glb.py` (over `scripts/aces/ac2obj.py`, `xp2obj.py`); look at it with `convert/acinfo.py`, `convert/render.py` |
 | 2 Weld | close cracks in the skin; survey those that remain | `acweld.py`; `seams/fleet.py` finds them, `seams/probe.py` looks at each against a yellow sky, `seams/seams.py`, `seams/cracks.py` |
 | 3 Split | control surfaces, wheels, propellers, wings, tail, each its own OBJ | `achinge.py`, `acparts.py`; `convert/hubsplit.py` (hub from blades), `convert/disc.py` and `convert/spindisc.py` (a propeller disc to round blades), `convert/acturn.py` |
 | 4 Materials | each part split by material; normal and specular maps | `acsurfaces.py`, `acmaterials.py`; `convert/normalgen.py` with `convert/jobs.py`; `convert/upscale.py`, `convert/halve.py`, `convert/uvraster.py` |

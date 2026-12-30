@@ -14,6 +14,8 @@ def run(out, name, python, steps=('bake', 'template', 'thin')):
     stage = out.rstrip('/') + '.stage'
     shutil.rmtree(stage, ignore_errors=True)
     os.makedirs(os.path.join(stage, 'target', 'aces', 'models', 'aircraft'))
+    os.makedirs(os.path.join(stage, 'target', 'aces', 'docs'))
+    open(os.path.join(stage, 'target', 'aces', 'docs', 'models-%s.txt' % name), 'w').close()     # acwheels.py adds a note to it: the stage's, thrown away
     shutil.copytree(os.path.join(ROOT, 'scripts', 'aces'), os.path.join(stage, 'scripts', 'aces'),
                     ignore=shutil.ignore_patterns('aircraft', '__pycache__'))
     os.symlink(out, os.path.join(stage, 'target', 'aces', 'models', 'aircraft', name))
@@ -29,6 +31,8 @@ def run(out, name, python, steps=('bake', 'template', 'thin')):
             return False
         notes.append('%s: %.0f s' % (step, took))
         return True
+    if 'wheels' in steps:
+        go('wheels lifted out of the airframe (acwheels.py)', [python, '-I', '-B', 'scripts/aces/acwheels.py', os.path.join(stage, 'work'), name])
     if 'bake' in steps:
         go('bake (ambient occlusion)', [python, '-I', '-B', 'scripts/aces/acocclusion.py', name])
     if 'template' in steps:

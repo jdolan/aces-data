@@ -65,6 +65,7 @@ KEYS = {
     'cut': 'boxes that cut a part out of a piece: [{"box": [[x,y,z],[x,y,z]], "in": regex}]',
     'nose': 'which way the model\'s nose points, when the guess is wrong',
     'parts': 'which pieces make each part: {stem: regex over the piece paths}',
+    'xplane': 'an X-Plane original: a list of xp2obj.py options for what the defaults do not cover, e.g. ["--flatten", "--panel", "FILE"]',
     'xml': 'the .ac file\'s animation XML, when it is not beside it',
 }
 
