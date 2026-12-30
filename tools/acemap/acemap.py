@@ -133,6 +133,7 @@ def main(argv=None):
     src = os.path.dirname(xcf)
     settings = json.load(open(os.path.join(src, name + ".json")))
     game = os.path.abspath(a.game)
+    os.environ.setdefault("MAP_MODEL_ROOT", game)  # mapfile.write_map gives each misc_model its model's bounds, mins and maxs
     output = os.path.abspath(a.output or os.path.join(ROOT, "build", "aces", "maps", name + ".map"))
     if os.path.basename(output) != name + ".map":
         p.error("the .map is named for the map: %s.map" % name)
