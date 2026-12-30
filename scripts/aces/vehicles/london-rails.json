@@ -1,5 +1,5 @@
-// London's railways: the layer `rails` of london.xcf is the railway, drawn, and `make rails-london` lays the track along it (terrainfu railnet --drawn); `make check-rails-london`
-// reads the track back against it. This file says what a drawing cannot, each line's name and team, and the points below are the line's two ends. Both lines are British
+// London's railways: the layer `rails` of london.xcf is the railway, drawn, and `make rails-london` lays the rails along it (terrainfu railnet --drawn); `make check-rails-london`
+// reads the rails back against it. This file says what a drawing cannot, each line's name and team, and the points below are the line's two ends. Both lines are British
 // (team 1), main lines out of King's Cross and London Bridge to the map's edge, taken whole from the Ordnance Survey (scripts/aces/vehicles/london-rails-survey.json says how):
 // the raiders' targets, and no third line is made for the other team's sake. A line is as drawn: a city is all villages, and a railway runs through them, so that railnet says
 // so and does not stop. The tightest curve is 200 m, which the survey's lines take at the great junctions, where the usual 300 m would ease them by up to 80 m. The London Bridge line
