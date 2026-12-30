@@ -8,5 +8,5 @@ set -e
 cd "$(dirname "$0")/../../../.."
 PY="${ACES_PYTHON:-python3} -I"
 $PY scripts/aces/aircraft/siemens-schuckert-d4/slits.py
-$PY scripts/aces/acthin.py siemens-schuckert-d4
+$PY scripts/aces/acthin.py siemens-schuckert-d4 --join
 git status --short

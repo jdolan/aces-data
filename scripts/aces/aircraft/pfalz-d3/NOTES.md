@@ -72,3 +72,8 @@ sources.md; Berthold's is commons-berthold-pfalz-d3-jasta18.png.
     GPU. To change anything earlier, bring back the OBJs of `2ba88a36^`.
   - Not done: `acdecimate.py` on `jacket`, which would bring it nearer 200,000. It changes what is seen, a little,
     so its limit is Jay's to pick from pictures.
+
+- **29 December: the elevator is thinned anew.** The thinning of the 28th lit a triangle of its underside, long and thin,
+  up to 7 degrees off: 1,995 cm2 of it over 2 degrees. It is again the elevator of 15ebff9b, less the 8 triangles that it
+  hides itself, by `../../acthin.py pfalz-d3 elevator.obj`: 220 of 228, and the aircraft has 211,416. Every other part
+  is as it was, and rebuild.sh thins it with `--join`, as it shipped. Not seen in the game.

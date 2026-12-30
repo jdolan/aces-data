@@ -105,3 +105,18 @@ used texels at an island's edge that no part holds (they stayed unpainted, a dot
 `P['used']` and `P['mpp']`. In acdetail a texel that no face holds has its nearest face's place, so a step that
 measures along the surface must test `P['used']`.
 
+
+**29 December: the airframe's occlusion baked afresh.** The shipped bake was older than the windscreen: windscreen.py
+made the frame after it, and the frame's vertices kept greys that were never baked for them. `../../acocclusion.py
+sopwith-camel` changes 644 of the airframe's 45,489 greys by more than 0.02 (576 of them the frame's `aluminium`, the
+most by 0.66), and nothing else: no place, no face, no other part's file. It is baked before the thinning because
+a thinned OBJ is never baked again. Drawn before and after by the processor from the seat and from outside: the frame's
+bends are a little lighter. Not seen in the game.
+
+**29 December: thinned.** `../../acthin.py sopwith-camel`, after the bake, as rebuild.sh ends now: 168,273 triangles to
+114,789 in all its parts, in 88 seconds. Triangles are only taken out, those that each part hides itself; no corner is
+moved and no hinge is closed. The airframe had 109,399 and has 71,795, the Clerget 35,949 and 20,792, the wheels 3,824
+and 3,248. Looked at in 639 pictures before and after, from all round, close to and from the seat: 118 pixels of 442
+million differ, none in a patch, none of sky through the skin; from 49 places of the seat, 2 pixels of sky in 4,050
+pictures. The airframe's OBJ holds 63 blocks of faces, as it did: the engine loads no model of over 64, so count its
+`usemtl` lines after any change. Not seen in the game.

@@ -29,6 +29,8 @@
   unit's arrow and "3" are removed (`spec.REMOVE`, axes x, sideways, up): a plain machine of its nation. Values:
   `OLIVE`/`COWL_PAINT` (76, 78, 62); `TAPES` 0.075; `RIB_LIMIT` 8; weave 0.008; `GRIME` 0.5, `EXHAUSTS` [];
   cloth `wear=0, scratches=0`; skins 4096 (wings, fuselage) and 2048 (tail). No value was saved from the viewer.
+  `spinner.mat` and `cowl.mat` must keep one finish, line for line: the nose's sheets are of the two mixed face by
+  face (the last entry below), which shows the moment they differ.
 - **Outside the repository:** the source model `~/Coding/aces-sources/rumper-c4/` (spelled so);
   photographs, looked at only,
   `~/Coding/aces-sources/photos/rumpler-c4/` with `sources.md` (12 frames, one machine); pictures
@@ -105,3 +107,11 @@
     edge. The source's two colours for those sheets are mixed face by face. Both draw the same olive (2 of 255 apart)
     and their `.mat` files give one finish, so it cannot show. It would, if one of the two were tuned apart from the
     other: tune them together, or give both sheets one material first.
+
+- **29 December: the wings are thinned anew.** The thinning before seated corners of the wings' stacked sheets on one
+  another, 2 mm off, whatever paint each wears: a thin white streak, about 5 cm long, showed in the black of the lower
+  left cross, near OBJ (1.44, -0.20, 4.73). They are again the mended wings of d0c6b4f0, less what each hides itself, by
+  `../../acthin.py rumpler-c4 wing-left.obj wing-right.obj`: 19,699 and 19,753 triangles, from 14,804 and 14,927, and
+  the aircraft has 158,414. Drawn again by the processor: no streak. Every other part is as it was, and convert.sh
+  thins it with `--join`, as it shipped. Against the mended models 8,268 pixels differ where 9,363 did. Not seen in
+  the game.

@@ -12,6 +12,10 @@ A face with the cowl's faces on two of its sides is a tooth (acteeth.py), if it 
 ring, or of the canvas and wears the source's grey paint, the metal's, over most of itself. It goes to the cowl, laid
 on the aluminium as finishes.py lays it. A face of the canvas that is painted as canvas stays, whatever is beside it.
 
+One such face is taken all the same, on each side: at the upper rear corner of the side panel, CORNER, one face of
+the canvas stands 2 cm up into the aluminium, painted as canvas, a pale tooth in the grey panel (acteeth.py's survey
+of 29 December found it). It goes to the cowl as well, under a mark of its own.
+
     mend.py [--report] [directory]
 
 Run it after finishes.py and before acocclusion.py and acthin.py, with Python's -I; needs numpy, and what finishes.py
@@ -31,6 +35,10 @@ finishes = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(finishes)
 
 MARK = '# sopwith-pup/mend.py: the cowl\'s edges straightened'
+CORNERS = '# sopwith-pup/mend.py: the side panels\' corners straightened'
+# The upper rear corner of the cowl's side panel, the same on both sides: its least and greatest x and y, and the
+# least distance from the middle (OBJ axes: ahead, up, left).
+CORNER = ((1.84, 1.90), (0.45, 0.51), 0.33)
 RING = finishes.DECK[0][1] - 0.02   # the decking's faces ahead of this are the ring between it and the panels
 
 
@@ -59,9 +67,16 @@ def main():
     def lay(places):
         return [uv for _, uv in finishes.lay_sheet(list(places))]
 
-    total = sum(acteeth.straighten(path, 'cowl', ('fuselage', 'deck'), MARK, may, lay, '--report' in sys.argv)
-                for path in sorted(glob.glob(os.path.join(directory, '*.obj'))))
-    print('sopwith-pup: %d teeth %s' % (total, 'found' if '--report' in sys.argv else 'mended'))
+    def corner(mesh, material):
+        at = mesh.v[mesh.points()]
+        return ((at[:, :, 0] > CORNER[0][0]) & (at[:, :, 0] < CORNER[0][1]) & (at[:, :, 1] > CORNER[1][0])
+                & (at[:, :, 1] < CORNER[1][1]) & (np.abs(at[:, :, 2]) > CORNER[2])).all(axis=1)
+
+    report = '--report' in sys.argv
+    paths = sorted(glob.glob(os.path.join(directory, '*.obj')))
+    total = sum(acteeth.straighten(path, 'cowl', ('fuselage', 'deck'), MARK, may, lay, report) for path in paths)
+    total += sum(acteeth.straighten(path, 'cowl', ('fuselage',), CORNERS, corner, lay, report) for path in paths)
+    print('sopwith-pup: %d teeth %s' % (total, 'found' if report else 'mended'))
 
 
 if __name__ == '__main__':

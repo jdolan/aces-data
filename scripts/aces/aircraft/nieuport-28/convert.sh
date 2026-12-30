@@ -19,4 +19,4 @@ WORK=${ACES_WORK:-${TMPDIR:-/tmp}/nieuport-28}
 # the ambient occlusion of what ships, last: whatever writes an OBJ again drops it
 "$PYTHON" -I "$Q/scripts/aces/acocclusion.py" nieuport-28
 # and what nobody can see goes, of every part (NOTES.md): 260,547 triangles to 180,563, about 15 minutes of the GPU
-"$PYTHON" -I "$Q/scripts/aces/acthin.py" nieuport-28
+"$PYTHON" -I "$Q/scripts/aces/acthin.py" nieuport-28 --join

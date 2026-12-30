@@ -71,3 +71,8 @@ ended square, in a flat wall on the wing's own, which showed as a strip that sto
 turned. The walls are out (32 faces each) and a half-round is in about each hinge (80 faces each), in the
 skins' own paint; the pivots and axes in aircraft.json are on the lines midway between the skins; the
 occlusion is baked again.
+
+The aircraft is thinned (2026-12-29), by scripts/aces/acthin.py, of the triangles that a part hides itself,
+from every direction outside it and from the pilot's eye wherever the seat and the head put it: it had
+118,905 triangles in all its parts and has 113,714. Triangles are only taken out: no part is dropped, no
+corner is moved, and each vertex keeps the occlusion that was baked for it.

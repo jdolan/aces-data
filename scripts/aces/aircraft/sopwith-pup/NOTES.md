@@ -98,6 +98,14 @@ at only) `~/Coding/aces-sources/photos/sopwith-pup/` with sources.md; pictures `
   first try took one, a wedge of aluminium on the linen.
   - The shipped airframe was mended after its thinning, since nothing that is seen or hidden changes. `convert.sh`
     runs `mend.py` before the bake and the thinning, which may then take a few corners of the ring's forward edge.
+  - **Later on 29 December: the side panels' upper rear corners.** `../../acteeth.py`'s survey of the fleet (run
+    by itself, it lists the edges between two materials that go in steps) left one thing here that is in the open:
+    at the upper rear corner of each side panel, (1.86, 0.48, ±0.36) in the OBJ's axes, one face of the canvas
+    stood 2 cm up into the aluminium, a pale tooth in the grey. It is painted as canvas, so the rule above kept
+    it. `mend.py` takes those two by their place (`CORNER`), under a mark of its own: 2 faces, 4 cm2, laid on the
+    aluminium. Drawn square from each side before and after (`aces-sources/tools/mend/side.py`); not seen in the
+    game. What the survey still lists for the Pup, 8 steps and 16 cm, is under the nose at the keel (x 2.12,
+    y -0.27 to -0.20), and is left.
   - Left: the rear edge of the side panels against the linen is the source's own paint, stepped by its texels.
   - Checked offline, by the processor's pictures (`aces-sources/tools/mend/look.py`): the decking's edge from above
     and both sides, before and after. Not seen in the game.
