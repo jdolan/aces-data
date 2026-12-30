@@ -1,5 +1,10 @@
 """The Albatros D.III: what each of its parts is made of, and how each looks. See acsurfaces.py."""
 import os
+import sys as _sys
+_ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..'))
+_sys.path.insert(0, os.path.join(_ROOT, 'tools', 'aircraftfu'))
+from original import original   # the originals: the public folder, then aces-data-private
+_CLEAN = os.environ.get('ACES_CLEAN', os.path.join(os.environ.get('ACES_OUT', os.path.join(_ROOT, 'build', 'aircraft')), 'albatros-d3.clean'))   # paint.py's output
 from common import CLASSES, ridge, COAMING
 
 AIRCRAFT = 'albatros-d3'
@@ -16,9 +21,9 @@ RIB_LIMIT = 16.0
 # rudder are linen over steel tube. The engine, the exhaust, the struts, the tyres, the wires and the small
 # fittings have materials of their own or the shared ones (aircraft/albatros-d3/finishes.py), and are
 # dropped here. The instruments' faces are left flat.
-SOURCE = '~/Coding/aces-sources/albatros-d3/dl/Models'
+SOURCE = original('albatros-d3', 'Models')
 # aircraft/albatros-d3/paint.py's sheets, painted again over the upscales
-CLEAN = os.path.join(os.environ.get('ACES_SOURCES', '~/Coding/aces-sources'), 'albatros-d3', 'clean')
+CLEAN = _CLEAN
 FILES = [('albatros_diii.ac', 'albatros_diii')]
 DROPS = [r'^albatros_diii/(propfast|line)$',
          r'^albatros_diii/(engine|pipe|VstrutL|VstrutR|NstrutsL|NstrutsR|LG-struts|wheelaxle)$']

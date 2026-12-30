@@ -4,13 +4,16 @@ albatros-d3/upscale.sh) as paint.py there paints it again, laid over the clean s
 wears the default. The clean skins are the bare airframe's (surfaces/albatros-d3.py), with no cross, serial or
 emblem, so that no livery's markings stand in the relief or the grime that every livery shares. The default wears
 factory-2, DEFAULT_LIVERY: a plain machine, with no serial."""
-import math, os
+import math, os, sys
 import numpy as np
 import marks
+_ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..'))
+sys.path.insert(0, os.path.join(_ROOT, 'tools', 'aircraftfu'))
+from original import original   # the originals: the public folder, then aces-data-private
 
 AIRCRAFT = 'albatros-d3'
 # aircraft/albatros-d3/paint.py's sheets: FlightGear's upscales, painted again
-UP = os.path.join(os.environ.get('ACES_SOURCES', '~/Coding/aces-sources'), 'albatros-d3', 'clean')
+UP = os.environ.get('ACES_CLEAN', os.path.join(os.environ.get('ACES_OUT', os.path.join(_ROOT, 'build', 'aircraft')), 'albatros-d3.clean'))
 
 
 def whole(fuse, wings):

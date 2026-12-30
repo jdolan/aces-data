@@ -3,11 +3,11 @@
 Paints the ring sight's card as black as a gun, with a hardness of 1. Its ring was a middle grey, which a hardness
 of 2.5 lit to near white.
 
-    acringsight.py
+    acringsight.py [AIRCRAFT...]   (all of them, or those named)
 
 Run with Python's -I; needs numpy and Pillow. It takes every aircraft's ringsight.png, and keeps its cut-out.
 """
-import glob, os, re
+import glob, os, re, sys
 import numpy as np
 from PIL import Image
 
@@ -15,8 +15,8 @@ MODELS = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 't
 BLACK = (10, 11, 12)
 
 
-def main():
-    for path in sorted(glob.glob(os.path.join(MODELS, '*', 'ringsight.png'))):
+def main(names):
+    for path in sorted(glob.glob(os.path.join(MODELS, names[0] if names else '*', 'ringsight.png')) if len(names) < 2 else [os.path.join(MODELS, n, 'ringsight.png') for n in names]):
         a = np.array(Image.open(path).convert('RGBA'))
         a[..., :3] = BLACK
         Image.fromarray(a).save(path, optimize=True)
@@ -31,4 +31,4 @@ def main():
 
 
 if __name__ == '__main__':
-    main()
+    main(sys.argv[1:])

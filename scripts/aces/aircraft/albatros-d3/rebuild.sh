@@ -12,17 +12,37 @@ PY=${ACES_PYTHON:-python3}
 # the heavy steps wait for a turn, where many aircraft are built at once
 HEAVY=$A/tools/heavy.sh; [ -x "$HEAVY" ] || HEAVY=
 cd "$ROOT"
+# step LABEL: under aircraftfu (AIRCRAFTFU set) the check after a step, and a stop after the step in ACES_UNTIL; otherwise nothing
+step() {
+    now=$(date +%s); echo "aircraftfu: $1 took $(( now - ${AF_LAST:-$now} )) s"; export AF_LAST=$now
+    if [ -n "${AIRCRAFTFU:-}" ]; then
+        $PY -I "$ROOT/tools/aircraftfu/checks.py" albatros-d3 "$1" "$ROOT/target/aces/models/aircraft/albatros-d3" || { echo "aircraftfu: the check after $1 failed" >&2; exit 1; }
+        if [ "${ACES_UNTIL:-}" = "$1" ]; then echo "aircraftfu: stopped after $1, as asked"; exit 0; fi
+    fi
+}
 $PY -I -B "$HERE/paint.py"
+step paint
 # before acsurfaces.py, so that the skins are made for the faces that still wear them
 $PY -I -B "$HERE/finishes.py"
+step finishes
 $PY -I -B "$HERE/shape.py"
+step shape
 $HEAVY $PY -I -B "$A/acsurfaces.py" build "$A/surfaces/albatros-d3.py"
+step surfaces
 $PY -I -B "$A/acdetail.py" classes "$A/detail/albatros-d3.py"
+step classes
 $HEAVY $PY -I -B "$A/acdetail.py" build "$A/detail/albatros-d3.py"
+step detail
 # acsurfaces.py sets each layered material's roughness only once acdetail.py has named its normal map
 $PY -I -B "$A/acsurfaces.py" mats "$A/surfaces/albatros-d3.py"
+step mats
 $PY -I -B "$HERE/varnish.py" "$ROOT/target/aces"
+# the ring sight's card black, as the fleet's (a pass over every aircraft that was run once, at 12-24 17:43, a4ba388c)
+$PY -I -B "$A/acringsight.py" albatros-d3
+step materials
 $PY -I -B "$A/acocclusion.py" albatros-d3
+step occlusion
 # last, what each part hides of itself goes (NOTES.md): 11,013 triangles to 9,776
 $PY -I -B "$A/acthin.py" albatros-d3
+step thin
 echo done

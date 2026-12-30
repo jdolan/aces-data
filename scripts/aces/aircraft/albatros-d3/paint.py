@@ -31,9 +31,11 @@ SCRIPTS = os.path.dirname(os.path.dirname(HERE))
 sys.path[:0] = [SCRIPTS, os.path.join(SCRIPTS, 'surfaces')]
 import acsurfaces
 
-S = os.path.expanduser(sys.argv[1] if len(sys.argv) > 1 else os.environ.get('ACES_SOURCES', '~/Coding/aces-sources'))
-UP = os.path.join(S, 'albatros-d3', 'up')
-OUT = os.path.join(S, 'albatros-d3', 'clean')
+_ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..', '..'))
+sys.path.insert(0, os.path.join(_ROOT, 'tools', 'aircraftfu'))
+from original import original   # the originals: the public folder, then aces-data-private
+UP = original('albatros-d3', 'prepared/albatros-d3/up')
+OUT = os.environ.get('ACES_CLEAN', os.path.join(os.environ.get('ACES_OUT', os.path.join(_ROOT, 'build', 'aircraft')), 'albatros-d3.clean'))   # a build product: surfaces and liveries read it
 N = 2048
 
 # The colours aimed at. The plywood's and the grey-green's are the D.Va's (aircraft/albatros-d5/plywood.py and
