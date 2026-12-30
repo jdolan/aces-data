@@ -59,6 +59,14 @@ def ours(name):
         s["bridges"], s["rails_grade"] = True, True
         s["terrain"] = dict(s["terrain"], water_river_depth=5)
         s["terrain"].pop("water_depth")
+    if name == "cappy":
+        # the same: its water (two layers, one scale), bridges and the cuttings at its viaduct are the painting's layers now; the old Makefile read the planner's and the
+        # bridges file, at a heightmap of 1024 pixels
+        s["xcf"] = {"heightmap_pixels": 1024}
+        s["bridges"] = True
+        s.pop("rails_grade")
+        s["water_streams"] = True
+        s["terrain"] = {k: v for k, v in s["terrain"].items() if k != "water_depth"}
     game = os.path.join(MAPS, DIRS.game)
     roughness = None
     mat = os.path.join(game, "textures", name, "ground.mat")
