@@ -18,6 +18,10 @@ licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/): credit Jay Do
   origin is on the rails, midway between them, on its centreline.
 - The glTF's base colour is the `diffusemap`, brightened; its OpenGL normal map has its green inverted, to the DirectX-style that the
   engine reads; and its roughness, inverted, is the `specularmap`.
+- The model is lettered in white on each side, B98832 and XP over 10 TON: a number of British Railways' own building, from
+  1948, and a mark that vans wore from 1938. The script paints the four out of the base colour, the letters' own pixels
+  alone, from the paint about each stroke (`unlettered` in its entry), so no skin wears them and the planks between the
+  letters are as they were: the van has no number and no lettering.
 - Its wheels are cut out of the mesh: `wheels_front.obj` and `wheels_rear.obj` are the two axles' wheels, which the client turns as
   the van rolls, and `hull.obj` is what is left, with the axle boxes and the springs, which do not turn. `closed-rail-car.obj` is the
   whole of it, which is drawn from afar.
