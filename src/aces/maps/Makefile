@@ -60,14 +60,14 @@ SEASONS = spring summer autumn winter
 # a ring (#1368) is the land past a map's edge, out to the world's end: a terrain of its own about the map's, a ground painted over the whole
 # world, and a sky box round it, so that no map ends in a grey sea. RING_MAPS are the maps that have one; `make RING_MAPS= <map>` makes a map as
 # it was, without. The world is RING_SIZE across (65536 is the engine's limit, and the sky box's walls need room inside it) and its land lies
-# between the heights RING_Z. The ring's ground is one texture of RING_PIXELS, whose texels are a world's 8 units: it is the map's own ground
+# between the heights RING_Z, or a map's own <map>_RING_Z where its mountains rise past them. The ring's ground is one texture of RING_PIXELS, whose texels are a world's 8 units: it is the map's own ground
 # painted again, over the whole world, from `terrainfu ring-heights` and `ring-world`, with the roads, rivers and the front that leave the map
 # carried on. Its ground is painted after the map's own, and takes the map's colours in the parcels that cross the map's edge, out to RING_EASE
 # units beyond it; the map's own ground keeps its colours, and over its outermost RING_EASE units its sharpness is taken RING_SOFTEN of the
 # way to the ring's. A ring's brushes are the last stage of its map's pipe (`terrainfu ring`), and a map's <map>_RING says how they are cut: a ring is
 # its own grid of cells that grow outward from the map's, each a quadtree whose leaves halve where the ground departs from the heights by more
 # than a tolerance that grows with the distance: --finest, --growth, --cap and --tolerance NEAR FAR, which is what the brushes cost
-RING_MAPS ?= cappy
+RING_MAPS ?= cappy london
 RING_SIZE = 64000
 RING_Z = -500 1500
 RING_PIXELS = 8192
@@ -95,6 +95,7 @@ TERRAINFU = PYTHONPATH=$(TOOLS) $(PYTHON) -m terrainfu
 SCENERYFU = $(PYTHON) $(TOOLS)/sceneryfu.py
 STANDINFU = $(PYTHON) $(TOOLS)/standinfu.py
 TERRACEFU = $(PYTHON) $(TOOLS)/terracefu.py
+SKINFU = $(PYTHON) $(TOOLS)/skinfu.py
 BLOCKFU = $(PYTHON) $(TOOLS)/blockfu.py
 BRIDGEFU = $(PYTHON) $(TOOLS)/bridgefu.py
 LONDONFU = $(PYTHON) $(TOOLS)/londonfu.py
@@ -108,6 +109,8 @@ STANDIN_ATLAS = $(GAME)/textures/aces/buildings-standin.png
 
 # every terraced city's texture, which terracefu paints with its normal map and winter's; its material is terraces.mat
 TERRACE_TEXTURE = $(GAME)/textures/aces/terraces.jpg
+# every railway's skin texture, which skinfu paints with its normal and specular maps and winter's; its material is rails.mat
+RAILS_TEXTURE = $(GAME)/models/mapobjects/rails/rails.png
 # every town of blocks' roofs, which blockfu paints as they are seen from above; its material is roofs.mat, and its
 # blocks' walls show the terraces' texture
 ROOFS_TEXTURE = $(GAME)/textures/aces/roofs.jpg
@@ -148,6 +151,14 @@ bsp: all
 #               the layer, which `terrainfu xcf` writes as <map>-rails.png, into scenarios/<map>/_rails.ent, which is a source and kept;
 #               `make check-rails-<map>` fails where that file and the layer lie apart. The terrain map's woods are cleared from under
 #               the drawing, the ground, the chart and the grass draw and keep off the track, and sceneryfu stands no building on it
+#   _RAILS_SURVEY  a map's rails file of a surveyed line, london-rails-survey.json: until the layer `rails` is drawn, `make rails-<map>` lays the
+#               track along this and not the flattest way, and draws it
+#   _RAILS_GRADE  set to 1 where the track is to have the earthworks of a railway (`terrainfu railgrade`): `terrainfu xcf` cuts and banks the made
+#               heightmap along scenarios/<map>/_rails.ent, by the least that holds the rule (4% at worst, 2% on the mean), with a level bed, sides
+#               at 1 in 1.5 and a ramp for each road that crosses, and clears the woods from the slopes; the build stops if a line still breaks the
+#               rule. `terrainfu brushes` halves the leaves where the grading moved the ground, and a leaf more (the footprint, <map>-grade.png;
+#               --rail-finest, --rail-tolerance, --rail-margin; _RAIL_BRUSHES says them otherwise) so that the brushes carry the bed, and
+#               `make rails-<map>` reads the track's heights from the graded heightmap. A map without it is made as it always was
 #   _SETTLED    its preset paints about the villages' buildings and behind the front, which the .map and the
 #               scenarios' airfields and guns give
 #   _TERRAIN    how the land is cut into brushes. Each cell is a quadtree, whose leaves halve until the ground is within
@@ -173,6 +184,11 @@ bsp: all
 #               charts/<map>/trees.png, by the misc_vegetation of its scenarios that name it
 #   _TOWN        where a map's painted city takes in the cores of villages besides the towns that its terraces build:
 #                an --at point in each town, for `terrainfu town`. The terraces, their gardens and bare yards keep to them
+#   _SKIN        a map's railway laid as a skin on the ground, as thin models cut to the ground's facets, with a misc_model
+#                for each 500 m square of the map: skinfu, after bridgefu. It lays the lines of the map's _rails.ent, a level
+#                crossing where a road of its _roads.ent crosses one, under --models models/mapobjects/rails/<map>; its
+#                texture, which every map shares, is in models/mapobjects/rails. The roads file is the committed one, and not a
+#                prerequisite, which would be a cycle: make the map again after the roads change
 #
 # Buildings line the roads. A barn or a shed stands behind a quarter of the houses, and sheds are drawn half as often as
 # sceneryfu would draw them, so that they are one building in twenty, not one in seven. None stands on the fields of
@@ -437,6 +453,10 @@ $(TERRACE_TEXTURE): $(TOOLS)/terracefu.py
 	@mkdir -p $(@D)
 	$(TERRACEFU) --paint $@
 
+$(RAILS_TEXTURE): $(TOOLS)/skinfu.py
+	@mkdir -p $(@D)
+	$(SKINFU) --paint $(@D)
+
 # london: the city by night as a Zeppelin found it, 18 km from Hampstead to the Royal Docks, painted from the survey
 # that target/aces/docs/maps-london.txt credits
 london_NAME = London
@@ -467,6 +487,22 @@ london_HOUSES = --models $(GAME)/models/mapobjects/london
 # streets are the city's every street, and the ground narrows none of them: london_ROADS is not set
 london_BOXES = 1
 london_AERODROMES = --preset london --only f1 f2 f3 f4
+# two railways, King's Cross north and London Bridge south-east, taken whole from the survey (scripts/aces/vehicles/london-rails.json), and moved sideways
+# no more than 10 units where the city is painted and no more than 60 in the open (`terrainfu railshift --city`), to where their cuttings and banks are
+# least; london-rails-survey.json says where. The layer `rails` of london.xcf is drawn from it, and the made heightmap is cut and banked along it
+london_RAILS = 1
+london_RAILS_ARGS = --village-spur 0
+london_RAILS_SURVEY = london-rails-survey.json
+london_RAILS_GRADE = 1
+london_SKIN = 1
+# the land past the city's edge: Cappy's ring, cut for the city's own grid (--cell 281, its leaves halved once at the edge) and with its valleys carried on
+london_RING = --cell 281 --finest 140 --growth 2 --cap 4096 --tolerance 10 80 --sky-box 6000
+london_RING_HEIGHTS = --edge-reach 500 --edge-carry 300
+# The Thames is a great river: the ring keeps it as wide as it leaves the map and widens it to the world's edge, and the dock beside it, which the map's
+# painting runs off its east edge, bends into it 5000 units out and ends there. The numbers are the order in which the rivers leave the map, round it from
+# its north border and each from its north to its south (terrainfu ring --help): the five along the north border are the Lea's reservoirs, which go on
+# 1200 units past the edge and end in an oval, 5 to 7 the canal, the dock and the Thames on the east, and 8 the Thames' way in on the west
+london_RING_RIVERS = --river-keep 7 8 --river-widen 7 1.6 --river-join 6 7 5000 --river-lake 0 1 2 3 4 --lake-length 1200
 
 $(ROOFS_TEXTURE): $(TOOLS)/blockfu.py
 	@mkdir -p $(@D)
@@ -504,20 +540,28 @@ ROAD_WIDTHS_$(1) = $($(1)_ROADS) $(if $($(1)_ROADS),$(if $($(1)_AERODROMES),--ma
 RAILS_FILE_$(1) = $(wildcard $(GAME)/scenarios/$(1)/_rails.ent)
 RAILS_$(1) = $(if $($(1)_RAILS),$$(if $$(RAILS_FILE_$(1)),--rails $$(RAILS_FILE_$(1))))
 RAILS_DEPENDS_$(1) = $(if $($(1)_RAILS),$$(RAILS_FILE_$(1)))
+# its skin: the lines laid, and the roads that cross them
+ROADS_FILE_$(1) = $(wildcard $(GAME)/scenarios/$(1)/_roads.ent)
+SKIN_$(1) = $(if $($(1)_SKIN),--lines $$(RAILS_FILE_$(1)) $$(if $$(ROADS_FILE_$(1)),--roads $$(ROADS_FILE_$(1))) --models $(GAME)/models/mapobjects/rails/$(1))
+# the earthworks of a graded railway, which need the track: a map that sets the switch and has no `_rails.ent` stops, as it should
+GRADE_$(1) = $(if $($(1)_RAILS_GRADE),--grade-rails --z-range $($(1)_Z))
+RAIL_BRUSHES_$(1) = $(if $($(1)_RAILS_GRADE),--rail-footprint $(IMAGES_DIR)/$(1)-grade.png $($(1)_RAIL_BRUSHES))
+# nothing stands on the earthworks of a graded railway, nor beside them
+RAIL_STANDS_$(1) = $(if $($(1)_RAILS_GRADE),--rail-footprint $(IMAGES_DIR)/$(1)-grade.png)
 
 $(1): $(MAPS_DIR)/$(1).map $(GAME)/charts/$(1)/terrain.png $(GAME)/charts/$(1)/grass.png $(GAME)/charts/$(1)/chart.jpg \
 	$(if $($(1)_BLOCKS),$(ROOFS_TEXTURE) $(TERRACE_TEXTURE),$(GAME)/charts/$(1)/teams.dat) \
-	$(SEASONS:%=$(GAME)/textures/$(1)/ground-%.jpg) $(if $($(1)_TERRACES),$(TERRACE_TEXTURE)) $$(RING_TEXTURES_$(1))
+	$(SEASONS:%=$(GAME)/textures/$(1)/ground-%.jpg) $(if $($(1)_TERRACES),$(TERRACE_TEXTURE)) $(if $($(1)_SKIN),$(RAILS_TEXTURE)) $$(RING_TEXTURES_$(1))
 
 $(IMAGES_DIR)/$(1)-heightmap.png: $(1).xcf $(TOOLS)/terrainfu/xcf.py $$(RAILS_DEPENDS_$(1))
 	@mkdir -p $$(@D)
-	$$(TERRAINFU) xcf $$< $$(@D) --size $$($(1)_SIZE) $$($(1)_XCF) $$(RAILS_$(1))
+	$$(TERRAINFU) xcf $$< $$(@D) --size $$($(1)_SIZE) $$($(1)_XCF) $$(RAILS_$(1)) $$(GRADE_$(1))
 	@touch $$@
 	@touch $(IMAGES_DIR)/$(1)-terrain.png $(IMAGES_DIR)/$(1)-city.png $(IMAGES_DIR)/$(1)-front.png \
-	$(if $($(1)_AERODROMES),$(IMAGES_DIR)/$(1)-houses.png)
+	$(if $($(1)_AERODROMES),$(IMAGES_DIR)/$(1)-houses.png) $(if $($(1)_RAILS_GRADE),$(IMAGES_DIR)/$(1)-grade.png)
 
 $(IMAGES_DIR)/$(1)-terrain.png $(IMAGES_DIR)/$(1)-city.png $(IMAGES_DIR)/$(1)-front.png \
-	$(if $($(1)_AERODROMES),$(IMAGES_DIR)/$(1)-houses.png): $(IMAGES_DIR)/$(1)-heightmap.png ;
+	$(if $($(1)_AERODROMES),$(IMAGES_DIR)/$(1)-houses.png) $(if $($(1)_RAILS_GRADE),$(IMAGES_DIR)/$(1)-grade.png): $(IMAGES_DIR)/$(1)-heightmap.png ;
 
 $(IMAGES_DIR)/$(1)-town.png: $(IMAGES_DIR)/$(1)-city.png $(TOOLS)/terrainfu/town.py
 	$$(TERRAINFU) town $$< $$@ --size $$($(1)_SIZE) $$($(1)_SIZE) $$($(1)_TOWN)
@@ -526,11 +570,12 @@ $(MAPS_DIR)/$(1).map: $(IMAGES_DIR)/$(1)-heightmap.png $(IMAGES_DIR)/$(1)-$(if $
 		$(BUILDINGS) $(if $($(1)_RUINS),$(RUINS)) $(GAME)/scenarios/$(1)/sortie-template.ent $(MAP_DEPENDS) $$(RAILS_DEPENDS_$(1)) \
 		$(if $($(1)_TERRACES),$(TOOLS)/terracefu.py) $(if $($(1)_BLOCKS),$(TOOLS)/blockfu.py $(wildcard $(1)-landmarks.json)) \
 		$(if $($(1)_HOUSES),$(TOOLS)/londonfu.py $(TOOLS)/terracefu.py) \
+		$(if $($(1)_SKIN),$(TOOLS)/skinfu.py $(TOOLS)/terracefu.py) \
 		$(if $($(1)_TOWN),$(IMAGES_DIR)/$(1)-town.png) $(if $($(1)_BRIDGES),$(1)-bridges.json $(TOOLS)/bridgefu.py $(TOOLS)/terrainfu/bridges.py) \
 		$$(RING_DEPENDS_$(1))
 	@mkdir -p $$(@D) $(GAME)/charts/$(1)
 	set -o pipefail; \
-	$$(TERRAINFU) brushes $$< --size $$($(1)_SIZE) $$($(1)_SIZE) --z-range $$($(1)_Z) $$($(1)_TERRAIN) \
+	$$(TERRAINFU) brushes $$< --size $$($(1)_SIZE) $$($(1)_SIZE) --z-range $$($(1)_Z) $$($(1)_TERRAIN) $$(RAIL_BRUSHES_$(1)) \
 	--texture $(1)/ground --texture-span $$(GROUND_PIXELS) $$(GROUND_PIXELS) \
 	--water $(IMAGES_DIR)/$(1)-$(if $($(1)_AERODROMES),houses,terrain).png --water-texture $$(or $$($(1)_WATER),aces/water) $$(if $$($(1)_WATER_STREAMS),--water-streams) \
 	--key _tb_textures "textures/$(1);textures/aces;textures/common;textures/quake2" \
@@ -538,13 +583,14 @@ $(MAPS_DIR)/$(1).map: $(IMAGES_DIR)/$(1)-heightmap.png $(IMAGES_DIR)/$(1)-$(if $
 	--key ambient 0.05 --key fog_edge 900 --key fog_horizon "4096 8192" --key trace_epsilon 0.01 --key voxels 0 \
 	--key chart_bounds "-$$($(1)_HALF) -$$($(1)_HALF) $$($(1)_HALF) $$($(1)_HALF)" $$($(1)_KEYS) \
 	$(if $($(1)_RUINS),| $$(SCENERYFU) --buildings $$(RUINS) --terrain $$(IMAGES_DIR)/$(1)-$(if $($(1)_AERODROMES),houses,terrain).png --fields $$(GAME)/scenarios/$(1)/sortie-template.ent --max-slope 15 --margin 50 --seed 7 $$($(1)_RUINS) $$(RAILS_$(1))) \
-	$(if $($(1)_BLOCKS),| $$(BLOCKFU) --terrain $(IMAGES_DIR)/$(1)-$(if $($(1)_AERODROMES),houses,terrain).png --city $(IMAGES_DIR)/$(1)-city.png $$($(1)_BLOCKS),\
+	$(if $($(1)_BLOCKS),| $$(BLOCKFU) --terrain $(IMAGES_DIR)/$(1)-$(if $($(1)_AERODROMES),houses,terrain).png --city $(IMAGES_DIR)/$(1)-city.png $$($(1)_BLOCKS) $$(RAILS_$(1)),\
 	| $$(SCENERYFU) --buildings $(BUILDINGS) --terrain $(IMAGES_DIR)/$(1)-$(if $($(1)_AERODROMES),houses,terrain).png --city $(IMAGES_DIR)/$(1)-city.png \
 	--fields $(GAME)/scenarios/$(1)/sortie-template.ent \
-	--max-slope 15 --margin 50 --yard-density 0.25 --weight shed 0.5 1 --seed 6 $$($(1)_BUILDINGS) $$(RAILS_$(1))) \
-	$(if $($(1)_HOUSES),| $$(LONDONFU) --terrain $(IMAGES_DIR)/$(1)-$(if $($(1)_AERODROMES),houses,terrain).png --city $(IMAGES_DIR)/$(1)-city.png --list $(GAME)/charts/$(1)/terraces.dat $$($(1)_HOUSES)) \
+	--max-slope 15 --margin 50 --yard-density 0.25 --weight shed 0.5 1 --seed 6 $$($(1)_BUILDINGS) $$(RAILS_$(1)) $$(RAIL_STANDS_$(1))) \
+	$(if $($(1)_HOUSES),| $$(LONDONFU) --terrain $(IMAGES_DIR)/$(1)-$(if $($(1)_AERODROMES),houses,terrain).png --city $(IMAGES_DIR)/$(1)-city.png --list $(GAME)/charts/$(1)/terraces.dat $$($(1)_HOUSES) $$(RAILS_$(1))) \
 	$(if $($(1)_TERRACES),| $$(TERRACEFU) --buildings $(BUILDINGS) --terrain $(IMAGES_DIR)/$(1)-$(if $($(1)_AERODROMES),houses,terrain).png --city $(IMAGES_DIR)/$(1)-$(if $($(1)_TOWN),town,city).png --fields $(GAME)/scenarios/$(1)/sortie-template.ent --trees $(GAME)/charts/$(1)/trees.png $$($(1)_TERRACES)) \
 	$(if $($(1)_BRIDGES),| $$(BRIDGEFU) --bridges $(1)-bridges.json) \
+	$(if $($(1)_SKIN),| $$(SKINFU) $$(SKIN_$(1))) \
 	| $$(STANDINFU) --buildings $(BUILDINGS) --atlas $(IMAGES_DIR)/$(1)-standin.png $$(or $$(RING_PIPE_$(1)),-o $$@)
 	@cmp -s $(IMAGES_DIR)/$(1)-standin.png $(STANDIN_ATLAS) || cp $(IMAGES_DIR)/$(1)-standin.png $(STANDIN_ATLAS)
 
@@ -589,9 +635,9 @@ $(SEASONS:%=$(GAME)/textures/$(1)/ground-%.jpg): $(GAME)/textures/$(1)/ground-%.
 
 $(GAME)/scenarios/$(1)/_roads.ent: $(IMAGES_DIR)/$(1)-heightmap.png $(IMAGES_DIR)/$(1)-terrain.png $(VEHICLES)/$(1).json \
 		$(MAPS_DIR)/$(1).map $(TOOLS)/terrainfu/roadnet.py $(TOOLS)/terrainfu/ground.py $(if $($(1)_BRIDGES),$(1)-bridges.json) \
-		$(if $($(1)_BOXES),$(wildcard $(1)-landmarks.json))
+		$(if $($(1)_BOXES),$(wildcard $(1)-landmarks.json)) $(if $($(1)_RAILS_GRADE),$$(RAILS_DEPENDS_$(1)))
 	$$(TERRAINFU) roadnet $(IMAGES_DIR)/$(1)-terrain.png $$@ --hubs $(VEHICLES)/$(1).json --size $$($(1)_SIZE) \
-	--heights $$< --z-range $$($(1)_Z) --map $(MAPS_DIR)/$(1).map $$(if $$($(1)_BOXES),$(if $(wildcard $(1)-landmarks.json),--landmarks $(1)-landmarks.json),--buildings $(BUILDINGS)) $$(ROAD_WIDTHS_$(1)) \
+	--heights $$< --z-range $$($(1)_Z) --map $(MAPS_DIR)/$(1).map $$(if $$($(1)_BOXES),$(if $(wildcard $(1)-landmarks.json),--landmarks $(1)-landmarks.json),--buildings $(BUILDINGS)) $$(ROAD_WIDTHS_$(1)) $(if $($(1)_RAILS_GRADE),$$(RAILS_$(1))) \
 	$(if $($(1)_BRIDGES),--bridges $(1)-bridges.json)
 
 check-roads-$(1): $(GAME)/scenarios/$(1)/_roads.ent
@@ -608,15 +654,15 @@ endef
 # worldspawn's shadow_bounds is the painted map, as chart_bounds is: beyond it the sun's shadows fade out
 define RING_RULES
 
-RING_PIPE_$(1) = | $$(TERRAINFU) ring --heightmap $(IMAGES_DIR)/$(1)-heightmap.png --size $($(1)_SIZE) --z-range $($(1)_Z) $($(1)_RING) \
-	--ring $(IMAGES_DIR)/$(1)-ring.png --ring-size $(RING_SIZE) --ring-z-range $(RING_Z) --terrain $(IMAGES_DIR)/$(1)-terrain.png \
+RING_PIPE_$(1) = | $$(TERRAINFU) ring --heightmap $(IMAGES_DIR)/$(1)-heightmap.png --size $($(1)_SIZE) --z-range $($(1)_Z) $($(1)_RING) $($(1)_RING_RIVERS) \
+	--ring $(IMAGES_DIR)/$(1)-ring.png --ring-size $(RING_SIZE) --ring-z-range $(or $($(1)_RING_Z),$(RING_Z)) --terrain $(IMAGES_DIR)/$(1)-terrain.png \
 	--texture $(1)/ring --texture-span $(RING_PIXELS) $(RING_PIXELS) --key fog_edge 0 --key fog_horizon "8192 30000" \
 	--key shadow_bounds "-$($(1)_HALF) -$($(1)_HALF) $($(1)_HALF) $($(1)_HALF)" -o $$@
 RING_DEPENDS_$(1) = $(IMAGES_DIR)/$(1)-ring.png $(IMAGES_DIR)/$(1)-terrain.png $(TOOLS)/terrainfu/ring.py $(TOOLS)/terrainfu/ringlines.py
 RING_TEXTURES_$(1) = $(SEASONS:%=$(GAME)/textures/$(1)/ring-%.jpg)
 
 $(IMAGES_DIR)/$(1)-ring.png: $(IMAGES_DIR)/$(1)-heightmap.png $(TOOLS)/terrainfu/ringheights.py Makefile
-	$$(TERRAINFU) ring-heights $$@ --heightmap $$< --size $($(1)_SIZE) --z-range $($(1)_Z) --ring-size $(RING_SIZE) --ring-z-range $(RING_Z) \
+	$$(TERRAINFU) ring-heights $$@ --heightmap $$< --size $($(1)_SIZE) --z-range $($(1)_Z) --ring-size $(RING_SIZE) --ring-z-range $(or $($(1)_RING_Z),$(RING_Z)) \
 	--pixels $(RING_PIXELS) $($(1)_RING_HEIGHTS)
 
 $(IMAGES_DIR)/$(1)-world-terrain.png $(IMAGES_DIR)/$(1)-world-front.png: $(IMAGES_DIR)/$(1)-world-heightmap.png ;
@@ -624,15 +670,15 @@ $(IMAGES_DIR)/$(1)-world-terrain.png $(IMAGES_DIR)/$(1)-world-front.png: $(IMAGE
 $(IMAGES_DIR)/$(1)-world-heightmap.png: $(IMAGES_DIR)/$(1)-heightmap.png $(IMAGES_DIR)/$(1)-terrain.png $(IMAGES_DIR)/$(1)-front.png \
 		$(IMAGES_DIR)/$(1)-ring.png $(TOOLS)/terrainfu/ringworld.py $(TOOLS)/terrainfu/ringlines.py
 	$$(TERRAINFU) ring-world $$@ $(IMAGES_DIR)/$(1)-world-terrain.png --heightmap $$< --terrain $(IMAGES_DIR)/$(1)-terrain.png \
-	--ring $(IMAGES_DIR)/$(1)-ring.png --size $($(1)_SIZE) --z-range $($(1)_Z) --ring-size $(RING_SIZE) --ring-z-range $(RING_Z) \
-	--front $(IMAGES_DIR)/$(1)-front.png --front-out $(IMAGES_DIR)/$(1)-world-front.png
+	--ring $(IMAGES_DIR)/$(1)-ring.png --size $($(1)_SIZE) --z-range $($(1)_Z) --ring-size $(RING_SIZE) --ring-z-range $(or $($(1)_RING_Z),$(RING_Z)) \
+	$($(1)_RING_RIVERS) --front $(IMAGES_DIR)/$(1)-front.png --front-out $(IMAGES_DIR)/$(1)-world-front.png
 	@touch $(IMAGES_DIR)/$(1)-world-terrain.png $(IMAGES_DIR)/$(1)-world-front.png
 
 $(SEASONS:%=$(GAME)/textures/$(1)/ring-%.jpg): $(GAME)/textures/$(1)/ring-%.jpg: $(IMAGES_DIR)/$(1)-world-heightmap.png \
 		$(IMAGES_DIR)/$(1)-world-terrain.png $(IMAGES_DIR)/$(1)-world-front.png $(GROUND_DEPENDS) $(GAME)/textures/$(1)/ground-%.jpg \
 		$(TOOLS)/terrainfu/ringedge.py $(GAME)/charts/$(1)/vegetation.png
 	@mkdir -p $$(@D)
-	$$(TERRAINFU) ground $$< $$@ --size $(RING_SIZE) $(RING_SIZE) --z-range $(RING_Z) $($(1)_GROUND) --season $$* \
+	$$(TERRAINFU) ground $$< $$@ --size $(RING_SIZE) $(RING_SIZE) --z-range $(or $($(1)_RING_Z),$(RING_Z)) $($(1)_GROUND) --season $$* \
 	--terrain $(IMAGES_DIR)/$(1)-world-terrain.png --front $(IMAGES_DIR)/$(1)-world-front.png --front-coarse \
 	--fields-size $($(1)_SIZE) $($(1)_SIZE) --pixels $(RING_PIXELS) $($(1)_ROADS) --specularmap $$(@:.jpg=_spec.jpg) \
 	--edge-map $(GAME)/textures/$(1)/ground-$$*.jpg --edge-ease $(RING_EASE) \
@@ -681,8 +727,9 @@ define RAILS_RULES
 rails-$(1): $(IMAGES_DIR)/$(1)-terrain.png $(IMAGES_DIR)/$(1)-heightmap.png $(IMAGES_DIR)/$(1)-front.png $(VEHICLES)/$(1)-rails.json \
 		$(GAME)/scenarios/$(1)/_aerodromes.ent
 	$$(TERRAINFU) railnet $(1) --points $(VEHICLES)/$(1)-rails.json --images $(IMAGES_DIR) --size $$($(1)_SIZE) --z-range $$($(1)_Z) \
-	--aerodromes $(GAME)/scenarios/$(1)/_aerodromes.ent --keep-off $(GAME)/scenarios/$(1)/_guns.ent $(GAME)/scenarios/$(1)/_nests.ent \
-	$$($(1)_RAILS_ARGS) $$(if $$(wildcard $(IMAGES_DIR)/$(1)-rails.png),--drawn $(IMAGES_DIR)/$(1)-rails.png) --ent $(GAME)/scenarios/$(1)/_rails.ent
+	--aerodromes $(GAME)/scenarios/$(1)/_aerodromes.ent --keep-off $(wildcard $(GAME)/scenarios/$(1)/_guns.ent $(GAME)/scenarios/$(1)/_nests.ent) \
+	$$($(1)_RAILS_ARGS) $$(if $$(wildcard $(IMAGES_DIR)/$(1)-rails.png),--drawn $(IMAGES_DIR)/$(1)-rails.png,$(if $($(1)_RAILS_SURVEY),--drawn $($(1)_RAILS_SURVEY))) \
+	$(if $($(1)_RAILS_GRADE),--graded) --ent $(GAME)/scenarios/$(1)/_rails.ent
 	$$(if $$(wildcard $(IMAGES_DIR)/$(1)-rails.png),,$$(TERRAINFU) raillayer $(1).xcf $(1).xcf --rails $(GAME)/scenarios/$(1)/_rails.ent --size $$($(1)_SIZE) --like $(IMAGES_DIR)/$(1)-terrain.png)
 
 # `make check-rails-<map>` reads the track back against the layer `rails` that it was laid from, and fails where they lie apart: a line that is
@@ -696,7 +743,7 @@ endef
 
 $(foreach map,$(MAPS),$(if $($(map)_RAILS),$(eval $(call RAILS_RULES,$(map)))))
 
-ROAD_MAPS = $(patsubst $(VEHICLES)/%.json,%,$(wildcard $(VEHICLES)/*.json))
+ROAD_MAPS = $(filter $(MAPS),$(patsubst $(VEHICLES)/%.json,%,$(wildcard $(VEHICLES)/*.json)))
 roads: $(ROAD_MAPS:%=$(GAME)/scenarios/%/_roads.ent)
 check-roads: $(ROAD_MAPS:%=check-roads-%)
 RAIL_MAPS = $(foreach map,$(MAPS),$(if $($(map)_RAILS),$(map)))

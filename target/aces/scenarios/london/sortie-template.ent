@@ -374,9 +374,10 @@
 
 {
 	"classname" "misc_vegetation"
+	"mask" "charts/london/vegetation"
 	"seed" "1"
 	"height" "12 20"
-	"size" "18000 18000"
+	"size" "19600 19600"
 	"density" "3"
 	"model" "models/mapobjects/trees/oak1/oak1.obj"
 	"origin" "0 0 1000"
@@ -384,9 +385,10 @@
 
 {
 	"classname" "misc_vegetation"
+	"mask" "charts/london/vegetation"
 	"seed" "2"
 	"height" "12 20"
-	"size" "18000 18000"
+	"size" "19600 19600"
 	"density" "3"
 	"model" "models/mapobjects/trees/oak2/oak2.obj"
 	"origin" "0 0 1000"
@@ -394,9 +396,10 @@
 
 {
 	"classname" "misc_vegetation"
+	"mask" "charts/london/vegetation"
 	"seed" "3"
 	"height" "12 20"
-	"size" "18000 18000"
+	"size" "19600 19600"
 	"density" "3"
 	"model" "models/mapobjects/trees/beech1/beech1.obj"
 	"origin" "0 0 1000"
@@ -404,9 +407,10 @@
 
 {
 	"classname" "misc_vegetation"
+	"mask" "charts/london/vegetation"
 	"seed" "4"
 	"height" "12 20"
-	"size" "18000 18000"
+	"size" "19600 19600"
 	"density" "3"
 	"model" "models/mapobjects/trees/elm1/elm1.obj"
 	"origin" "0 0 1000"
