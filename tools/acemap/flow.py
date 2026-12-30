@@ -166,14 +166,13 @@ def build(name, s, dirs, exists=os.path.exists, roughness=None, pixels=GROUND_PI
         pipe.append(Stage("terracefu", [
             "--buildings", buildings, "--terrain", terrain, "--city", city, "--fields", scenario("sortie-template.ent"),
             "--trees", chart("trees.png")] + flags(s["terraces"], dirs, "terraces")))
+    pipe.append(Stage("standinfu", ["--buildings", buildings, "--atlas", img("standin")]))
     if s.get("bridges"):
         pipe.append(Stage("bridgefu", ["--bridges", os.path.join(dirs.src, "%s-bridges.json" % name)]))
     if s.get("skin"):
         pipe.append(Stage("skinfu", ["--lines", rails_file] + (["--roads", roads_file] if exists(roads_file) else []) + [
             "--models", "%s/models/mapobjects/rails/%s" % (game, name)]))
-    stand = ["--buildings", buildings, "--atlas", img("standin")]
     if ring:
-        pipe.append(Stage("standinfu", stand))
         pipe.append(Stage("terrainfu", [
             "ring", "--heightmap", img("heightmap"), "--size", str(size), "--z-range"] + z + flags(s.get("ring"), dirs, "ring")
             + flags(s.get("ring_rivers"), dirs, "ring_rivers") + [
@@ -181,7 +180,7 @@ def build(name, s, dirs, exists=os.path.exists, roughness=None, pixels=GROUND_PI
             "--texture", "%s/ring" % name, "--texture-span", str(RING_PIXELS), str(RING_PIXELS), "--key", "fog_edge", "0",
             "--key", "fog_horizon", "8192 30000", "--key", "shadow_bounds", "-%d -%d %d %d" % (half, half, half, half), "-o", mapfile]))
     else:
-        pipe.append(Stage("standinfu", stand + ["-o", mapfile]))
+        pipe[-1] = pipe[-1]._replace(args=pipe[-1].args + ["-o", mapfile])
     pipe = [st._replace(layer="buildings" if st.program in BUILDERS else LAYER_OF[(st.program, st.args[0] if st.program == "terrainfu" else None)]) for st in pipe]
     steps.append(Step("map", pipe, mapfile, bool(s.get("layers"))))
 
