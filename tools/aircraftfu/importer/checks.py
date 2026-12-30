@@ -203,3 +203,27 @@ def loads(aircraft_json, engines_dir, out):
         if not os.path.exists(os.path.join(out, k)):
             bad.append('no ' + k)
     return bad
+
+
+def propeller_centred(out, model='propeller', tol=0.05):
+    """The propeller's middle (its bounds) within `tol` of its OBJ's origin, where the game puts the hub. -> the distance in metres."""
+    import os
+    v = read_obj(os.path.join(out, model + '.obj'))[0]
+    return float(np.linalg.norm((v.min(axis=0) + v.max(axis=0)) / 2))
+
+
+def assembled_clear(out, reach=0.10):
+    """Every part placed as aircraft.json says; each OBJ's nearest approach to all the others. -> [(part, metres)] for those more than `reach`
+    clear, which a part in the wrong place is (the propeller's blades beside the hub excepted: they touch the spinner). The hinge gaps are
+    within reach, as a hinge's gap is millimetres."""
+    from scipy.spatial import cKDTree
+    from importer import picture
+    items = picture.assemble(out)
+    bad = []
+    for k, (name, tris) in enumerate(items):
+        mine = tris.reshape(-1, 3)
+        others = np.concatenate([t.reshape(-1, 3) for j, (n, t) in enumerate(items) if j != k])
+        d, _ = cKDTree(others).query(mine)
+        if d.min() > reach:
+            bad.append((name, float(d.min())))
+    return bad

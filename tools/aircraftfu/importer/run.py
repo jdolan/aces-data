@@ -68,6 +68,7 @@ def main(argv):
         guessed.append('%s found by %s' % (stem, how))
     for stem in absent:
         missing.append(stem)
+    missing.append('wings and tail as parts of their own (they stay in the airframe and cannot break off)')
     if absent:
         print('aircraftfu: not found, so the aircraft has no %s (name them in the settings, "parts": {"%s": ["regex"]}). The pieces:' % (', '.join(absent), absent[0]))
         print('\n'.join(parts.listing(kept)[:40]))
@@ -132,6 +133,14 @@ def main(argv):
     head = [sx[0] - 0.0, sx[1], sx[2] + 0.62]                     # the pilot's head, over the origin
     share = checks.seat_open(head, airframe, [os.path.join(out, g) for g, _ in sizes if g != name + '.obj' and g != 'wheels.obj'])
     (guessed if 0.15 < share < 0.8 else failed).append('seat check: %.0f%% of the directions from the pilot\'s head are open sky (a cockpit open at the top, 15 to 80%%)' % (100 * share))
+    pc = checks.propeller_centred(out)
+    if pc > 0.05:
+        failed.append('propeller.obj: its middle is %.2f m from its origin: the hub is not at the OBJ\'s origin' % pc)
+    for part, gap in checks.assembled_clear(out):
+        failed.append('assembled: %s stands %.2f m clear of the rest of the aircraft' % (part, gap))
+    from importer import picture
+    png, drawn = picture.make(out)
+    guessed.append('assembled picture %s: %s' % (os.path.basename(png), ', '.join(drawn)))
     print('\naircraftfu report: %s' % name)
     for label, lines in (('told', told), ('guessed', guessed), ('defaulted', defaulted), ('FAILED a check', failed), ('missing', missing)):
         print('  %s:' % label)

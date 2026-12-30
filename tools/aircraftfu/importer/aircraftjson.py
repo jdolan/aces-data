@@ -157,13 +157,53 @@ def wheel_track(path):
 
 
 def guess_seat(out, name, hub, centre, cfg):
-    """The weakest guess: the origin of the pilot model, at the piece named a seat, else halfway between the engine and the tail at the height
-    of the cockpit's opening. -> (origin, how)."""
-    import os, re
-    v = hinges.read_vertices(os.path.join(out, name + '.obj'))
+    """The weakest guess, in two parts. Its height: the bottom of the piece named like a seat, else the hub's height less 3 cm. Its place fore and aft:
+    under the middle of the cockpit's opening, found by dropping a ray straight down the centreline from just under the wings at every 5 cm
+    along the aircraft: where it falls to the seat's height and not to the skin is the opening. -> (origin, how)."""
+    import os
+    v, f = checks.read_obj(os.path.join(out, name + '.obj'))
+    T = v[f]
     sel = cfg.get('_seat_piece')
+    seatz = sel[3] if sel else (hub[2] - 0.03 if hub else 0.0)
+    lo, hi = T.min(axis=1), T.max(axis=1)
+
+    def first_down(x, z0):
+        near = (lo[:, 0] <= x) & (hi[:, 0] >= x) & (lo[:, 1] <= 0) & (hi[:, 1] >= 0) & (lo[:, 2] <= z0)
+        t0 = T[near]
+        if not len(t0):
+            return None
+        e1, e2 = t0[:, 1] - t0[:, 0], t0[:, 2] - t0[:, 0]
+        d = np.array([0.0, 0.0, -1.0])
+        p = np.cross(d, e2)
+        det = np.einsum('ij,ij->i', e1, p)
+        ok = np.abs(det) > 1e-12
+        inv = np.where(ok, 1 / np.where(ok, det, 1), 0)
+        tv = np.array([x, 0.0, z0]) - t0[:, 0]
+        u = np.einsum('ij,ij->i', tv, p) * inv
+        q = np.cross(tv, e1)
+        w = (q @ d) * inv
+        t = np.einsum('ij,ij->i', e2, q) * inv
+        m = ok & (u >= 0) & (w >= 0) & (u + w <= 1) & (t > 1e-4)
+        return z0 - t[m].min() if m.any() else None
+    xs = np.arange(v[:, 0].min(), v[:, 0].max(), 0.05)
+    open_ = [x for x in xs if (z := first_down(x, seatz + 0.75)) is not None and z < seatz + 0.4]
+    if open_:
+        # the longest run of open positions is the cockpit
+        runs, run = [], [open_[0]]
+        for x in open_[1:]:
+            if x - run[-1] < 0.08:
+                run.append(x)
+            else:
+                runs.append(run); run = [x]
+        runs.append(run)
+        def bounded(r):                       # skin higher on both sides: a hole in the deck, and not the tail's thin end
+            a_, b_ = first_down(r[0] - 0.1, seatz + 0.75), first_down(r[-1] + 0.1, seatz + 0.75)
+            return a_ is not None and b_ is not None and a_ > seatz + 0.4 and b_ > seatz + 0.4
+        runs = [r for r in runs if bounded(r)] or runs
+        best = max(runs, key=len)
+        return [(best[0] + best[-1]) / 2, 0.0, seatz], 'guessed: under the middle of the cockpit opening (x %.2f to %.2f), at the height of %s' % (
+            best[0], best[-1], 'the seat piece\'s bottom' if sel else 'the hub less 3 cm')
     if sel:
-        return [sel[0], 0.0, sel[3]], 'guessed from the piece named like a seat: its middle fore and aft, at its bottom'
-    x = (v[:, 0].max() + v[:, 0].min()) / 2 + 0.25 * (v[:, 0].max() - v[:, 0].min()) if hub is None else hub[0] - 0.28 * (v[:, 0].max() - v[:, 0].min())
-    z = hub[2] if hub else 0.0
-    return [x, 0.0, z - 0.03], 'guessed: %.0f%% of the length aft of the hub, at the hub\'s height; name the seat piece in the settings if this is wrong' % 28
+        return [sel[0], 0.0, sel[3]], 'guessed from the piece named like a seat: its middle fore and aft, at its bottom (no opening found)'
+    x = hub[0] - 0.28 * (v[:, 0].max() - v[:, 0].min()) if hub else 0.0
+    return [x, 0.0, seatz], 'guessed: no seat piece and no opening found: 28% of the length aft of the hub; name the seat in the settings'
