@@ -28,7 +28,7 @@ class InputsTest(unittest.TestCase):
         shutil.rmtree(self.dir)
 
     def sum(self):
-        return inputs.checksum("m", src=self.src, game=self.game)
+        return inputs.lines("m", src=self.src, game=self.game)
 
     def test_the_files_are_the_paintings_the_settings_what_they_name_and_the_scenario_parts_that_there_are(self):
         names = [os.path.basename(p) for p in inputs.files("m", src=self.src, game=self.game)]
@@ -42,6 +42,15 @@ class InputsTest(unittest.TestCase):
         self.assertEqual(self.sum(), before)
         open(os.path.join(self.src, "m.xcf"), "w").write("painted")
         self.assertNotEqual(self.sum(), before)
+
+    def test_what_differs_is_named(self):
+        locked = self.sum()
+        self.assertEqual(inputs.differences("m", locked, src=self.src, game=self.game), "")
+        open(os.path.join(self.src, "m.json"), "w").write('{"survey": "$(SRC)/m-survey.png", "x": 1}')
+        os.rename(os.path.join(self.src, "m-bridges.json"), os.path.join(self.dir, "elsewhere"))
+        open(os.path.join(self.game, "scenarios", "m", "_roads.ent"), "w").write("roads")
+        self.assertEqual(inputs.differences("m", locked, src=self.src, game=self.game),
+                         "m: m.json changed, _roads.ent is new, m-bridges.json is gone")
 
     def test_a_scenario_part_changes_it_and_a_missing_one_is_left_out(self):
         before = self.sum()

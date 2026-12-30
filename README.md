@@ -25,7 +25,7 @@ ln -sfn ~/Coding/quetoo-data/target/default /usr/local/share/quetoo/default
 ## Building maps
 
 ```sh
-make -C src/aces/maps     # build/aces/maps/<map>.map, its ground, chart and masks, from <map>.xcf (needs GIMP 3)
+make -C src/aces/maps     # each map whose inputs changed: acesmap (the .map, ground, charts), the .bsp and the pk3, from <map>.xcf and <map>.json (needs GIMP 3)
 make                      # each build/aces/maps/*.map, compiled and packed with its BSP into a pk3
 make manifest             # target/aces/manifest.mf
 ```
