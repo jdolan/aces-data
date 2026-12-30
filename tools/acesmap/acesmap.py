@@ -143,10 +143,12 @@ def main(argv=None):
     started = time.time()
     try:
         for step in steps:
-            t = time.time()
+            t, cpu = time.time(), sum(os.times()[:2])
             print("acesmap %s: %s" % (name, step.name), file=sys.stderr)
             run_step(step, sys.stderr)
-            print("acesmap %s: %s took %.0f s" % (name, step.name, time.time() - t), file=sys.stderr)
+            wall = time.time() - t
+            # the cores a step kept busy, on average: its processor seconds (this process's threads) over its wall seconds
+            print("acesmap %s: %s took %.0f s, %.1f cores" % (name, step.name, wall, (sum(os.times()[:2]) - cpu) / wall if wall > 0 else 0), file=sys.stderr)
             if step.name == "map":
                 atlas = os.path.join(work, "%s-standin.png" % name)
                 shared = os.path.join(game, "textures", "aces", "buildings-standin.png")
