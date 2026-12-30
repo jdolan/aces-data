@@ -28,3 +28,6 @@ Le Four de Paris, across the Haute-Chevauchée, south of Boureuilles, over the b
 Avocourt. It is not a survey of the trenches.
 
 docs/maps-argonne.license.txt gives the licence of IGN's data, under which the map is shared.
+
+Past its edge, out to 64 km, the land is not a survey: it is noise, carried on from the map's own heights by terrainfu ring, with the rivers, roads
+and front that leave the map carried on after them. Its railways are laid in the ground as a skin of track.
