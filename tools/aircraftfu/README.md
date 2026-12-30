@@ -24,6 +24,37 @@ The tools here are the ones that make and judge them. Run them with Python 3 and
 `thin/yield.sh PID` pauses a chain's Python while that is so. `occlusion/` launches a scratch game for before and after
 pictures of a bake: it needs a window, so ask first.
 
+## Passes every aircraft takes, and where each goes
+
+These add or repair what every import needs. They go in the recipe, in this order.
+
+| Pass | What | Where |
+|---|---|---|
+| **Welds** | `acweld.py` closes cracks in the skin; `acmend.py` ties down a leg or wire that ends in the air | on the source's OBJs, before the split |
+| **Lewis gun** | `aclewis.py`: the one Lewis gun every aircraft wears | after the parts |
+| **Detail** | `acdetail.py` (`classes`, then `detail`): grime, wear and shade over the clean skins and liveries | after `acsurfaces.py` |
+| **Bleed** | `acbleed.py NAME SKIN`: paint runs out past each face's edge, so a seam shows no zipper | after `acdetail.py` |
+| **Ring sight** | `acringsight.py NAME`: the card as black as a gun, hardness 1 | after the finishes, before the check |
+| **Maps** | `acmaps.py`: a normal and a specular map for any material that lacks them | last of the materials |
+| **Saved finishes** | `acsaved.py NAME`: puts back the roughness, hardness and specularity Jay saved in viewAircraft | after everything that writes a `.mat` |
+| **Axes** | `acaxes.py NAME` must exit 0: round parts round about the axis they turn on | after the shapes, before the bake |
+
+## If the original's textures are poor
+
+These passes replace the original's artwork. They are case by case, not steps. The Nieuport 28 and the Fokker D.VII came with
+fine textures; many FlightGear and mgg8 models did not. **Look at the original's own rims, wood and panels first, and keep them if they are good.**
+Reach for a pass only where they are not (an artist would paint them by hand).
+
+- **Leather** (`acleather.py SURFACES`): gives the cockpit's rims a padded roll of their own, material `coaming`, with leather laid along it and a grain
+  normal map. `RIMS` in `scripts/aces/surfaces/NAME.py` says where each rim is. Runs before `acsurfaces.py`; `acdetail.py` then treats it as the `leather` class.
+  The D.III's recipe calls it.
+- **Wood** (`rewood.py NAME`): moves the wooden faces (struts, decking, propeller, boards) off the few texels the source gave them onto the shared
+  `models/woods/pine` or `spruce`, at scale, grain along each part. `woods.py` makes the woods. The surfaces recipe says `rewooded=True` for such a sheet.
+  Runs before `acsurfaces.py`, after Leather.
+- **The same goes for** `acgunmetal.py` (a flat cut-out gun gets steel), `acborrow.py` (a Spandau, a Vickers or instruments taken from another aircraft),
+  `acnose.py` (sheet metal given a finish of its own), `acsights.py` and `acfittings.py` (a sight, windscreen or cockpit built where the source had little), `acunwrap.py`
+  and `acatlas.py` (UVs for a model whose paint was lost).
+
 ## Rules we learned
 
 - **Hinge gaps stay open.** The gap between a control surface and its neighbour is seen and wanted. No lip, no weld
