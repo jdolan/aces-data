@@ -1,0 +1,50 @@
+# What each script does
+
+- `convert/acinfo.py`: Per-object triangles and bounds of AC3D models, in the game frame (x nose, y left, z up, metres),
+- `convert/acturn.py`: Writes a rotated copy of an AC3D model, as FlightGear's <offsets> rotate a sub-model, so that
+- `convert/disc.py`: Converts an aircraft's propeller disc (FlightGear's translucent blur, drawn above a few hundred
+- `convert/halve.py`: Halves textures in place: a diffuse by Lanczos; a normal map (*_norm.png) by averaging its
+- `convert/hubsplit.py`: Splits a combined propeller OBJ into blades and hub: hub = combined - blades, by each face's
+- `convert/jobs.py`: Normal map jobs for normalgen.py. Positions are in the OBJ files' own axes: x toward the nose,
+- `convert/normalgen.py`: Tangent-space normal maps for the aces aircraft, in Quetoo's convention.
+- `convert/render.py`: Quick software renders of an aces OBJ, to check a conversion: orthographic side, top and front
+- `convert/spindisc.py`: Replaces a propeller "disc" made of wedges, which FlightGear spins to look round, with the round
+- `convert/upscale.py`: Upscale a texture 4x with Upscayl, seamlessly, capped at 4096 px per side.
+- `convert/uvraster.py`: Rasterize an OBJ's faces for one material into its texture's UV space.
+- `thin/again_writeup.py`: again_writeup.py OUT REV NAME...: writes into the worktree's notes, scripts and docs what again.sh and check.py found
+- `thin/again.sh`: again.sh OUT REV NAME...: thins aircraft anew from their unthinned models of scratch old/REV, in the worktree, by
+- `thin/alone.sh`: alone.sh OUT REV NAME...: thins aircraft by acthin.py as it runs now (each part alone, triangles only taken out),
+- `thin/check.py`: Draws an aircraft as it was and as it is now from many places, and counts the pixels that differ.
+- `thin/fan.py`: fan.py AIRCRAFT OUT_DIR TX TY TZ AX AY AZ [DISTANCE] [FOV] [SPREAD] [STEP]: looks at a place (OBJ axes: nose, up,
+- `thin/jay.sh`: jay.sh: succeeds, and prints it, if a game runs that is not one of the agents', which all have a scratch -w under /private/tmp
+- `thin/pose.py`: pose.py MODELS AIRCRAFT SURFACE.obj END OUT.obj: a control surface's OBJ at an end of its travel (0 or -1).
+- `thin/putback.py`: putback.py SEEN_DIR SHIPPED_DIR [--write]: puts back into an aircraft's thinned OBJs what they should not have lost.
+- `thin/seat.py`: Looks at an aircraft from its pilot's seat, as it was and as it is now, and counts the sky that shows where none did.
+- `thin/shade.py`: shade.py BEFORE_DIR AFTER_DIR [PART...]: how far the shading and the paint of each part moved between two copies of
+- `thin/skin.py`: skin.py AIRCRAFT_DIRECTORY: which of an aircraft's materials are skin, for acthin.py's SKIN.
+- `thin/superset.py`: superset.py NAME...: that an aircraft thinned anew only gained: every triangle that is committed (HEAD) is in the
+- `thin/yield.sh`: yield.sh PID: while the chain whose loop is PID lives, its Python jobs (acthin, check.py, seat.py, the crack survey)
+- `mend/bake.sh`: bake.sh NAME...: the ambient occlusion of each mended scratch copy (mend/models), by the worktree's acocclusion.py.
+- `mend/controlbake.sh`: controlbake.sh OUT REV NAME...: says whether each aircraft's shipped occlusion bake is current. Copies its unthinned
+- `mend/cracksheet.py`: cracksheet.py AIRCRAFT TAG OUT.jpg MODELS...: a sheet of the places where the crack survey's probe.py saw sky through
+- `mend/greys.py`: greys.py SHIPPED_DIR BAKED_DIR: how a fresh bake of an aircraft's occlusion differs from the bake that it ships with.
+- `mend/greysdrawn.py`: greysdrawn.py SHIPPED_DIR FRESH_DIR: as greys.py, but only for the vertexes that a face uses: how many of them differ
+- `mend/look.py`: look.py OUT.png EX EY EZ TX TY TZ HFOV PART.obj ...: the parts drawn from an eye toward a target, as
+- `mend/loose.py`: loose.py MODELS AIRCRAFT [--rods] [--pieces] [--all]: what hangs loose on an aircraft as it stands at rest.
+- `mend/same.py`: same.py NEW OLD NAME...: whether each aircraft's parts in the models tree NEW stand where they do in OLD: the places
+- `mend/sheet.sh`: sheet.sh NAME OUT.jpg "EX EY EZ TX TY TZ FOV" ...: one sheet of pairs, a row a view: the aircraft before its mend
+- `mend/side.py`: side.py AIRCRAFT OUT.png X0 X1 Y0 Y1 [left|right|top|bottom] [SCALE] [MATERIALS...]: an aircraft's airframe (or
+- `seams/compare.py`: Draws each aircraft whole from six sides, as it ships and as welded in trial/, and counts the pixels that differ:
+- `seams/cracks.py`: The hull's skin's open edges that lie along another open edge of it, not their neighbour: a crack, and its width.
+- `seams/fleet.py`: Measures the cracks in every aircraft's parts: open edges of the mesh that lie along another open edge, not their
+- `seams/probe.py`: Looks at each crack that fleet.py found, straight on from 6 cm against a yellow sky, with the whole aircraft drawn
+- `seams/seams.py`: Lists the open edges of the hull's skin, and how far each of their corners is from another piece's open edge.
+- `hinge/aim.py`: Draws parts with persp.py from an eye toward a target: aim.py OUT.png EX EY EZ TX TY TZ HFOV PART.obj ...
+- `hinge/gaps.py`: The gap at each hinge with the surface level: how far the fixed part's skin stops from the control surface, along
+- `hinge/hold.py`: Writes a copy of an aircraft's folder with one driver's control surfaces turned: hold.py FROM TO DRIVER DEGREES.
+- `hinge/materials_check.py`: Runs acthin.materials() over every OBJ of every aircraft with two copies of acthin, and says where they differ or
+- `hinge/persp.py`: persp.py OUT.png X Y Z YAW PITCH HFOV PART.obj ...: the parts drawn offline as look.py draws them, but in
+- `occlusion/all.sh`: Every pair, before (the main data, unbaked) and after (mine), one launch at a time.
+- `occlusion/lib.sh`: A scratch client game with a camera for pictures, into pics/lib; the source is restored.
+- `occlusion/pairs.py`: pairs.py OUT "label|name/shot" ...: each row before on the left and after on the right, the console lines cropped.
+- `occlusion/shots.sh`: shots.sh <label> <data target dir> <aircraft> <team> <spawn> <shot list file>
