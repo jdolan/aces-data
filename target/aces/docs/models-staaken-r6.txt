@@ -74,7 +74,7 @@ from the nacelles are carried on into the strut; the wires to the upper wing's t
 leading edge; five undercarriage wires that came out of the far side of their fittings are cut back.
 
 The aircraft is thinned (2026-12-29), by scripts/aces/acthin.py, of the triangles that nobody can see and
-of the corners that a flat area does not need: it had 252,813 triangles in all its parts and has 187,534.
+of the corners that a flat area does not need: it had 252,813 triangles in all its parts and has 202,170.
 What is in front from no direction about the aircraft, nor from the pilot's eye wherever the seat and the
 head put it, nor from the bomb sight, with the control surfaces at rest or hard over, is out: 3,776
 triangles of the airframe and 21,804 of the wings, the inner faces of their sheets, were that. The

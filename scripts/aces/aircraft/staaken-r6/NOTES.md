@@ -219,3 +219,10 @@ at only: `~/Coding/aces-sources/photos/staaken-r6/` with `sources.md`. Pictures:
   - `convert.sh` runs it last, after `acocclusion.py`: about 50 minutes of the GPU. A thinned OBJ is marked and is not
     thinned again, and `daylight.py` cannot find the cabin in one (acthin writes the file whole): to change anything
     earlier, bring back the OBJs from d0c6b4f0.
+
+- **30 December: what the thinning should not have lost is back.** `acthin.py` now also looks from 0.5 to 4 m off, as a
+  wing or a hull can hide from afar what shows from close by. 14,636 triangles that it sees are back, each whole, by
+  `aces-sources/tools/thin/putback.py` (15 mm step): 187,534 to 202,170. Nothing else is changed, and the cracks that
+  were closed stay closed. From the seat, 3 pixels of sky, none in patches (5,508 pictures). The check from close by and
+  from beside was stopped after 20 minutes without a result, so it is not done: the put-back only adds the original's
+  own triangles. Not seen in the game.
