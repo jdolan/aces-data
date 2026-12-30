@@ -29,7 +29,7 @@ def golden(name):
         tokens = shlex.split(line)
         if tokens[:2] == ["python3", "-c"]:
             # the manifest of the buildings' ruins alone
-            out.append([("acesmap", ["ruins", tokens[-2], tokens[-1]])])
+            out.append([("acemap", ["ruins", tokens[-2], tokens[-1]])])
             continue
         stages, cur = [], []
         for t in tokens + ["|"]:

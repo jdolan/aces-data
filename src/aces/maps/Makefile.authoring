@@ -1,7 +1,7 @@
-# THE AUTHORING FILE, until step 6 of plans/acesmap.md. A map is built by `make` with Makefile: acesmap, from <map>.xcf and <map>.json. This file is
+# THE AUTHORING FILE, until step 6 of plans/acemap.md. A map is built by `make` with Makefile: acemap, from <map>.xcf and <map>.json. This file is
 # what is left of the old Makefile that is no part of that build, as it was: the rules that make a map's roads (`make roads`), lay its railway
 # (`make rails-<map>`), its aerodromes and bridges, check them (`make check-roads`, `make check-rails`) and paint the shared textures. They read the
-# images that `terrainfu xcf` makes, and the .map, which acesmap makes. Its settings are the same as <map>.json's, in the old spelling: a map's
+# images that `terrainfu xcf` makes, and the .map, which acemap makes. Its settings are the same as <map>.json's, in the old spelling: a map's
 # change goes in both until step 4 puts them in one. Run it as `make -f Makefile.authoring <target>`.
 #
 # Builds the aces maps from their GIMP files, through quetoo's map tools. Run it in this directory:
@@ -102,7 +102,7 @@ SCENERYFU = $(PYTHON) $(TOOLS)/sceneryfu.py
 STANDINFU = $(PYTHON) $(TOOLS)/standinfu.py
 TERRACEFU = $(PYTHON) $(TOOLS)/terracefu.py
 SKINFU = $(PYTHON) $(TOOLS)/skinfu.py
-ACESMAP = $(PYTHON) ../../../tools/acesmap/acesmap.py
+ACEMAP = $(PYTHON) ../../../tools/acemap/acemap.py
 BLOCKFU = $(PYTHON) $(TOOLS)/blockfu.py
 BRIDGEFU = $(PYTHON) $(TOOLS)/bridgefu.py
 LONDONFU = $(PYTHON) $(TOOLS)/londonfu.py
@@ -611,11 +611,11 @@ $(IMAGES_DIR)/$(1)-heightmap.png: $(1).xcf $(TOOLS)/terrainfu/xcf.py $$(RAILS_DE
 $(IMAGES_DIR)/$(1)-terrain.png $(IMAGES_DIR)/$(1)-city.png $(IMAGES_DIR)/$(1)-front.png \
 	$(if $($(1)_AERODROMES),$(IMAGES_DIR)/$(1)-houses.png) $(if $($(1)_RAILS_GRADE),$(IMAGES_DIR)/$(1)-grade.png): $(IMAGES_DIR)/$(1)-heightmap.png ;
 
-# the .map, which the roads' rule below reads, is acesmap's: its first steps. The ring's and the map's pictures, the charts and the rest of a map's
-# build are acesmap's too, and `make` in this directory (Makefile) runs it whole.
+# the .map, which the roads' rule below reads, is acemap's: its first steps. The ring's and the map's pictures, the charts and the rest of a map's
+# build are acemap's too, and `make` in this directory (Makefile) runs it whole.
 $(MAPS_DIR)/$(1).map: $(1).xcf $(1).json
 	@mkdir -p $$(@D)
-	$$(ACESMAP) $(1).xcf -o $$@ --steps images,ring-heights,map
+	$$(ACEMAP) $(1).xcf -o $$@ --steps images,ring-heights,map
 
 $(GAME)/scenarios/$(1)/_roads.ent: $(IMAGES_DIR)/$(1)-heightmap.png $(IMAGES_DIR)/$(1)-terrain.png $(VEHICLES)/$(1).json \
 		$(MAPS_DIR)/$(1).map $(TOOLS)/terrainfu/roadnet.py $(TOOLS)/terrainfu/ground.py $(if $($(1)_BRIDGES),$(1)-bridges.json) \

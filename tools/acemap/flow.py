@@ -63,7 +63,7 @@ def build(name, s, dirs, exists=os.path.exists, roughness=None, pixels=GROUND_PI
     """
     unknown = set(s) - KNOWN
     if unknown:
-        raise ValueError("%s: acesmap does not know %s" % (name, ", ".join(sorted(unknown))))
+        raise ValueError("%s: acemap does not know %s" % (name, ", ".join(sorted(unknown))))
 
     game, images, maps = dirs.game, dirs.images, dirs.maps
     size = s["size"]
@@ -96,7 +96,7 @@ def build(name, s, dirs, exists=os.path.exists, roughness=None, pixels=GROUND_PI
     if s.get("town"):
         steps.append(Step("town", [Stage("terrainfu", ["town", img("city"), img("town"), "--size", str(size), str(size)] + words(s["town"], dirs))]))
     if s.get("ruins"):
-        steps.append(Step("ruins", [Stage("acesmap", ["ruins", buildings, "%s/ruins.json" % images])]))
+        steps.append(Step("ruins", [Stage("acemap", ["ruins", buildings, "%s/ruins.json" % images])]))
 
     if ring:
         steps.append(Step("ring-heights", [Stage("terrainfu", [
