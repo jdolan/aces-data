@@ -67,7 +67,7 @@ SEASONS = spring summer autumn winter
 # way to the ring's. A ring's brushes are the last stage of its map's pipe (`terrainfu ring`), and a map's <map>_RING says how they are cut: a ring is
 # its own grid of cells that grow outward from the map's, each a quadtree whose leaves halve where the ground departs from the heights by more
 # than a tolerance that grows with the distance: --finest, --growth, --cap and --tolerance NEAR FAR, which is what the brushes cost
-RING_MAPS ?= cappy london grappa verdun
+RING_MAPS ?= cappy london grappa verdun flanders argonne st-mihiel vosges
 RING_SIZE = 64000
 RING_Z = -500 1500
 RING_PIXELS = 8192
@@ -294,6 +294,10 @@ argonne_ROADS = --road-width 6 8
 argonne_BRIDGES = 1
 argonne_RAILS = 1
 argonne_RAILS_ARGS = --village-spur 0
+argonne_SKIN = 1
+# the land past the edge is invented, as Cappy's is: the map's edge heights carried on (--edge-carry) and dying away (--edge-reach)
+argonne_RING = --cell 188 --finest 94 --growth 2 --cap 4096 --tolerance 10 80 --grade 0.5 --sky-box 6000
+argonne_RING_HEIGHTS = --edge-reach 500 --edge-carry 300
 argonne_TERRAIN = --cell 188 --tolerance 6 --finest 23 --shore 23 --shore-width 6 --base 36 --sky-box 6000 \
 	--water-margin 2 --water-river-depth 5
 argonne_BUILDINGS = --city-density 0.1 --village-radius 180 \
@@ -321,6 +325,10 @@ vosges_ROADS = --road-width 6 8
 vosges_BRIDGES = 1
 vosges_RAILS = 1
 vosges_RAILS_ARGS = --village-spur 0
+vosges_SKIN = 1
+# the land past the edge is invented, as Cappy's is: the map's edge heights carried on (--edge-carry) and dying away (--edge-reach)
+vosges_RING = --cell 188 --finest 94 --growth 2 --cap 4096 --tolerance 10 80 --grade 0.5 --sky-box 7000
+vosges_RING_HEIGHTS = --edge-reach 500 --edge-carry 300
 vosges_TERRAIN = --cell 188 --tolerance 6 --finest 23 --shore 23 --shore-width 6 --base 136 --sky-box 7000 \
 	--water-margin 2 --water-river-depth 5
 vosges_BUILDINGS = --city-density 0.1 --village-radius 180 \
@@ -352,6 +360,10 @@ flanders_ROADS = --road-width 6 8 --road-main-over 0
 flanders_BRIDGES = 1
 flanders_RAILS = 1
 flanders_RAILS_ARGS = --village-spur 0
+flanders_SKIN = 1
+# the land past the edge is invented, as Cappy's is: the map's edge heights carried on (--edge-carry) and dying away (--edge-reach)
+flanders_RING = --cell 184 --finest 92 --growth 2 --cap 4096 --tolerance 10 80 --grade 0.5 --sky-box 6000
+flanders_RING_HEIGHTS = --edge-reach 500 --edge-carry 300
 flanders_TERRAIN = --cell 184 --tolerance 4 --finest 23 --shore 12 --shore-width 6 --base -64 --sky-box 6000 \
 	--water-margin 2
 flanders_RUINS = --city $(IMAGES_DIR)/flanders-city.png --city-density 0.35 --village-density 0.9 --farm-density 0 --village 247 -2069 \
@@ -394,6 +406,10 @@ st-mihiel_BRIDGES = 1
 st-mihiel_BRIDGES_ARGS = --also -7349 -6313
 st-mihiel_RAILS = 1
 st-mihiel_RAILS_ARGS = --village-spur 0
+st-mihiel_SKIN = 1
+# the land past the edge is invented, as Cappy's is: the map's edge heights carried on (--edge-carry) and dying away (--edge-reach)
+st-mihiel_RING = --cell 188 --finest 94 --growth 2 --cap 4096 --tolerance 10 80 --grade 0.5 --sky-box 6000
+st-mihiel_RING_HEIGHTS = --edge-reach 500 --edge-carry 300
 st-mihiel_TERRAIN = --cell 188 --tolerance 6 --finest 23 --shore 23 --shore-width 6 --base 86 --sky-box 6000 \
 	--water-margin 2 --water-river-depth 5
 st-mihiel_RUINS = --village-radius 180 --village-density 0.9 --farm-density 0 --village -5733 3739 \
