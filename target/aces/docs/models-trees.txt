@@ -1,7 +1,9 @@
 Crossed-quad trees, from FlightGear's tree sheets. Twenty-one variants under
 models/mapobjects/trees/<name>/, each an OBJ, a material, a diffuse texture and a normal map.
 
-  oak1..oak4         deciduous.png, columns 1-4
+  oak1               a 3D oak, from the pack of Dari below (see "oak1" at the end); oak2..oak4 and the others
+                     are the sheet's:
+  oak2..oak4         deciduous.png, columns 2-4
   elm1, elm2         deciduous-alt.png, columns 1-2
   beech1             deciduous-alt.png, column 3
   poplar1            deciduous-alt.png, column 4
@@ -50,3 +52,10 @@ The other maps are summer's: autumn's and spring's leaves have summer's cut-out,
 
 scripts/aces/seasons.py makes the seasons' textures from the summer ones and the sheets, which it
 downloads as fgtrees.py does. It needs Pillow and numpy.
+
+oak1 is a three-dimensional oak near the eye, and three crossed quads beyond 80 m. Its trunk, limbs and leaf cards are the OakBark
+and OakBranchAtlas of "Various Forest Assets Pack" by Dari (https://sketchfab.com/dariiiii), licensed under CC BY 4.0:
+https://sketchfab.com/3d-models/various-forest-assets-pack-cf138b8eb2d340cda643ed59f824989c
+We joined the two meshes, scaled them to one unit high on the trunk's foot, thinned the trunk and limbs to 799 triangles, turned
+the leaves to the colour of the oaks beside it, and padded the leaf picture. The far version's picture is rendered from that model,
+and the autumn's and spring's leaves are that picture turned to a season's colour. scripts/aces/oak.py makes them all.

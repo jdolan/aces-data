@@ -13,7 +13,6 @@ This is the summer's. The other seasons, and a rendered normal map for the far o
 """
 import math
 import os
-import shutil
 import sys
 
 import bpy
@@ -32,6 +31,8 @@ FAR_PIXELS = 1024                        # the far picture's width
 LOD_DISTANCE = 80                        # metres, past which the renderer draws the far model
 BARK_TRIANGLES = 800                     # the trunk and limbs, from the pack's 2,322
 LEAF_GREEN = (74, 91, 40)                # the mean of the old crossed-quads oak's leaves, which the pack's are turned to
+# each season's mean leaf colour, which the old crossed-quads oak had: the leaves turned by it from the summer's; the winter's are none
+SEASONS = {'autumn': (124, 82, 31), 'spring': (81, 107, 42), 'winter': None}
 LEAF_LIFT = 0.25                         # how far the leaf cards' normals lean up from straight out of the crown's middle
 
 
@@ -262,6 +263,30 @@ def main():
     scene.render.filepath = os.path.join(out, NAME + '-lod.png')
     bpy.ops.render.render(write_still=True)
 
+    # the seasons: the leaves of each turned to its colour, near and far; the winter's are bare, and the far one is the bark alone
+    base = np.array(padded.pixels[:], dtype=np.float32).reshape(padded.size[1], padded.size[0], 4)
+    summer = np.array(LEAF_GREEN, dtype=np.float32)
+    for season, colour in SEASONS.items():
+        px = base.copy()
+        if colour is None:
+            px[..., 3] = 0.0
+        else:
+            px[..., :3] = np.clip(px[..., :3] * (np.array(colour, dtype=np.float32) / summer), 0.0, 1.0)
+        padded.pixels.foreach_set(px.ravel())
+        if colour is None:
+            # bare: no leaves, which a few texels say as well as a picture of nothing
+            none = bpy.data.images.new('bare', 4, 4, alpha=True)
+            none.pixels.foreach_set(np.zeros(4 * 4 * 4, dtype=np.float32))
+            none.filepath_raw = os.path.join(out, '%s-leaf-%s.png' % (NAME, season))
+            none.file_format = 'PNG'
+            none.save()
+        else:
+            padded.filepath_raw = os.path.join(out, '%s-leaf-%s.png' % (NAME, season))
+            padded.file_format = 'PNG'
+            padded.save()
+        scene.render.filepath = os.path.join(out, '%s-lod-%s.png' % (NAME, season))
+        bpy.ops.render.render(write_still=True)
+
     # three quads through the trunk, 60 degrees apart, both windings, as the trees were, at the tree's width
     r = width / 2.0
     pos, uv, nrm, tris = [], [(0.0, 0.0), (1.0, 0.0), (1.0, 1.0), (0.0, 1.0)], [], []
@@ -282,8 +307,9 @@ def main():
               '# an oak, far: three crossed quads of a picture of the near oak, by scripts/aces/oak.py',
               pos, uv, nrm, [('mapobjects/trees/%s/%s-lod' % (NAME, NAME), tris)])
 
-    # the old crossed-quads oak's normal map, until the far one has its own rendered
-    shutil.copy(os.path.join(out, NAME + '_norm.png'), os.path.join(out, NAME + '-lod_norm.png'))
+    # the far one's normal map is the old crossed-quads oak's, which stays beside it, until it has one of its own rendered
+    if not os.path.exists(os.path.join(out, NAME + '-lod_norm.png')):
+        flat_normal_map(os.path.join(out, NAME + '-lod_norm.png'))
 
     with open(os.path.join(out, NAME + '-lod.mat'), 'w') as f:
         f.write('{\n\tdiffusemap mapobjects/trees/%s/%s-lod\n\troughness 0.3\n\thardness 0\n\tspecularity 0.163265\n'
