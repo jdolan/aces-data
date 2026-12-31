@@ -58,3 +58,7 @@ the occlusion that was baked for it.
 What the maker's model left hanging in the air is mended (2026-12-29), by scripts/aces/acmend.py: the
 bracing wires that stopped short of the wings and the fuselage are carried on into them, the tail's wires
 are led into the fuselage, and two undercarriage wires that poked through their strut are cut back to it.
+
+The airspeed dial, the clock and the gauge on the pilot's board are not this model's own (it had plain clock faces): they are
+the Albatros D.III's (models-albatros-d3.txt), set there by scripts/aces/acborrow.py, drawing that aircraft's
+instruments texture, under its licence, models-albatros-d3.license.txt.

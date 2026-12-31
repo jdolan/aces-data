@@ -303,6 +303,100 @@ def rearm(name):
         name, len(gone), len(muzzles(name)), sum(len(f) for f in gun.values())))
 
 
+# The Albatros D.III's instruments (the D.V is drawn on its model) for the German aircraft with plain clock faces: each
+# is a piece of its one `instruments` sheet, chosen by the box (middle, half the size) that its faces' centres lie in, in
+# the OBJ's axes (nose, up, left); it is turned about the vertical to face aft, set where `at` puts the middle of
+# its box, and scaled. The aircraft's own `dials` leave its airframe and its distant versions.
+ALBATROS = dict(donor='albatros-d3', material='instruments')
+DIALS = {
+    # the black airspeed dial, the clock and the cluster of five gauges, over the three of its board
+    'aeg-g4': dict(own='dials', items=[
+        dict(box=((1.454, 0.614, -0.224), (0.03, 0.04, 0.04)), at=(2.872, 0.292, -0.245), scale=1.0),
+        dict(box=((1.434, 0.633, -0.004), (0.05, 0.06, 0.06)), at=(2.872, 0.297, -0.12), scale=0.84),
+        dict(box=((1.362, 0.620, 0.229), (0.04, 0.065, 0.065)), at=(2.872, 0.292, 0.005), scale=0.62)]),
+    'rumpler-c4': dict(own='dials', items=[
+        dict(box=((1.454, 0.614, -0.224), (0.03, 0.04, 0.04)), at=(1.724, 0.483, -0.15), scale=1.05),
+        dict(box=((1.434, 0.633, -0.004), (0.05, 0.06, 0.06)), at=(1.724, 0.483, 0.0), scale=0.8),
+        dict(box=((1.362, 0.620, 0.229), (0.04, 0.065, 0.065)), at=(1.724, 0.483, 0.15), scale=0.62)]),
+}
+
+
+def dials(name):
+    """Takes an aircraft's own dials out of its airframe and its distant versions, and sets the Albatros's
+    instruments on its board."""
+    folder = os.path.join(MODELS, 'aircraft', name)
+    cfg = DIALS[name]
+    donor, sheet = ALBATROS['donor'], 'aircraft/%s/%s' % (ALBATROS['donor'], ALBATROS['material'])
+    own = 'aircraft/%s/%s' % (name, cfg['own'])
+    path = os.path.join(folder, name + '.obj')
+    if any(l.rstrip('\n') == 'usemtl ' + sheet for l in open(path)):
+        print('%s: the Albatros instruments are there' % name)
+        return
+    v, vt, vn, faces = parse(os.path.join(MODELS, 'aircraft', donor, donor + '.obj'))
+    mine = faces[sheet]
+    centre = [np.mean([v[c[0]][:3] for c in f], 0) for f in mine]
+
+    body, rest = read_obj(path)
+    counts = {k: sum(1 for l in body if l.startswith(k + ' ')) for k in ('v', 'vt', 'vn')}
+    lines = {'v': [], 'vt': [], 'vn': []}
+    new = {}
+    for item in cfg['items']:
+        middle, half = np.array(item['box'][0]), np.array(item['box'][1])
+        picked = [f for f, c in zip(mine, centre) if np.all(np.abs(c - middle) <= half)]
+        out, _ = dial(picked, v)
+        # turned so that its face looks straight aft: about the vertical to face aft, then about the cross axis
+        # until it stands upright, as a flat board holds it
+        turn = np.arctan2(0.0, -1.0) - np.arctan2(out[2], out[0])
+        c, s = np.cos(turn), np.sin(turn)
+        R = np.array([[c, 0, -s], [0, 1, 0], [s, 0, c]])
+        tilt = R @ out
+        lean = np.arctan2(tilt[1], -tilt[0])            # above the horizon, positive
+        c, s = np.cos(lean), np.sin(lean)
+        R = np.array([[c, -s, 0], [s, c, 0], [0, 0, 1]]) @ R
+        index = {'v': {}, 'vt': {}, 'vn': {}}
+
+        def point(kind, i):
+            if i not in index[kind]:
+                if kind == 'v':
+                    p = R @ (np.array(v[i][:3]) - middle) * item['scale'] + np.array(item['at'])
+                    lines[kind].append('v %.5f %.5f %.5f' % tuple(p) + ''.join(' %g' % g for g in v[i][3:]))
+                elif kind == 'vt':
+                    lines[kind].append('vt %.6f %.6f' % tuple(vt[i]))
+                else:
+                    lines[kind].append('vn %.5f %.5f %.5f' % tuple(R @ np.array(vn[i])))
+                index[kind][i] = counts[kind] + len(lines[kind])
+            return index[kind][i]
+
+        for face in picked:
+            new.setdefault(sheet, []).append('f ' + ' '.join(
+                '%d/%d/%d' % (point('v', k[0]), point('vt', k[1]), point('vn', k[2])) for k in face))
+        print('  %d faces at %s, turned %.0f degrees' % (len(picked), item['at'], np.degrees(turn)))
+
+    for f in sorted(os.listdir(folder)):
+        if not f.endswith('.obj') or f.split('-lod')[0].split('.')[0] != name:
+            continue
+        b, r = (body, rest) if f == name + '.obj' else read_obj(os.path.join(folder, f))
+        material, out = None, []
+        for s in b:
+            if s.startswith('usemtl '):
+                material = s.split()[1]
+            if s.startswith('f ') and material == own:
+                continue
+            out.append(s)
+        switches = [i for i, s in enumerate(out) if s.startswith('usemtl ')] + [len(out)]
+        empty = {i for i, after in zip(switches, switches[1:]) if not any(s.startswith('f ') for s in out[i:after])}
+        out = [s for i, s in enumerate(out) if i not in empty]
+        if f == name + '.obj':
+            for k in ('v', 'vn'):
+                last = max(i for i, l in enumerate(out) if l.startswith(k + ' ')) + 1
+                out[last:last] = lines[k]
+            write_obj(os.path.join(folder, f), out, r, counts['vt'], lines['vt'], new)
+        else:
+            write_obj(os.path.join(folder, f), out, r, 0, [], {})
+    discard(name, (cfg['own'],))
+    print('%s: its own %s for the Albatros\'s instruments' % (name, cfg['own']))
+
+
 def discard(name, materials=None):
     """Removes the textures of the aircraft's own guns that no face or material wears now."""
     folder = os.path.join(MODELS, 'aircraft', name)
@@ -413,5 +507,7 @@ if __name__ == '__main__':
         borrow(sys.argv[1])
     if sys.argv[1] in REARMED:
         rearm(sys.argv[1])
+    if sys.argv[1] in DIALS:
+        dials(sys.argv[1])
     for kind in REGUNNED.get(sys.argv[1], ()):
         regun(sys.argv[1], kind)
