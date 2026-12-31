@@ -25,14 +25,36 @@ import sys
 import numpy as np
 import meshoptimizer as mo
 
-ERROR = 0.05
+ERROR = 0.015
+GUNS = ['gunsteel*', 'gun*', 'gun_*']
+COARSE = ['disc*', 'roundel*', 'cross*']
+STRUTS = ['steelwork*', 'spruce*', 'wood*']     # struts and spars: thin, and never the silhouette that matters
+PRUNE_SIZE = 0.3      # metres: a whole piece smaller than this in every direction is dropped
+BUDGET = 9000          # triangles an aircraft, under the 10,000 that were asked
+SCALES = (1, 1.5, 2, 3, 4, 6, 8, 12, 16)
+QUIET = False
+LOCKNOW = 1
+COARSE_STRUTS = True
+PILOT_MATERIALS = ['leather*', 'cloth*', 'canvas*', 'cockpit*', 'upholstery*', 'horsehair*', 'wicker*']
+FINE_DELETE = ['thread*', 'wire*', 'string*', 'woundstring*', 'rigging*', 'cable*', 'rivet*', 'bolt*', 'screw*',
+               'slot_screw*', 'nut*', 'sight*', 'tacho*', 'quadrant*', 'mkv*', 'markvaaltimeter*', 'panel*', 'asi*']
+# the two levels: the finer from 256 m (a pixel at 4K is 0.19 m), today's from 768 m
+LEVELS = {
+    'lod': dict(suffix='-lod', distance=256, delete=FINE_DELETE, extra=False, error=0.008, prune=0.04, budget=15000,
+                hub=0.09, body=2, struts=False, pilot=True),
+    'lod2': dict(suffix='-lod2', distance=768, delete=None, extra=True, error=0.015, prune=0.3, budget=9000,
+                 hub=0.12, body=4, struts=True, pilot=False),
+}
+LOCK = 1             # lock the borders: a material's edge and a seam in the UVs stay where they are
+SMOOTH = 40           # degrees: a sharper edge than this is a crease
+BODY_FACTOR = 4        # the body's many small things are not the silhouette; the wings' and tail's outlines are
 HUB_ERROR = 0.12       # an engine and its cooling fins are not seen at a kilometre
-DISTANCE = 1000
 
 # material patterns (fnmatch, on the name after its last slash) whose faces are not drawn at a kilometre
 DELETE = ['gunsteel*', 'gun*', 'thread*', 'wire*', 'string*', 'woundstring*', 'rigging*', 'cable*', 'glass*', 'celluloid*',
           'sight*', 'rivet*', 'bolt*', 'screw*', 'slot_screw*', 'nut*', 'asi*', 'tacho*', 'quadrant*', 'mkv*',
           'markvaaltimeter*', 'panel*', 'wicker*', 'horsehair*', 'leather*']
+LEVELS['lod2']['delete'] = DELETE
 # per aircraft: more to delete
 EXTRA = {
     'sopwith-camel': [],
@@ -92,6 +114,7 @@ def matches(name, patterns):
 
 
 import ctypes
+import math
 from meshoptimizer import simplifier as _s
 
 _f = _s.lib.meshopt_simplifyWithAttributes          # the package's wrapper passes the error as a bare Python float
@@ -102,7 +125,8 @@ _f.argtypes = [_P(ctypes.c_uint), _P(ctypes.c_uint), ctypes.c_size_t, _P(ctypes.
 _f.restype = ctypes.c_size_t
 
 
-def simplify_group(P, A, W, tris, error):
+def simplify_group(P, A, W, tris, error, lock=None):
+    lock = LOCKNOW if lock is None else lock
     """tris: (T,3) uint32 indices into P/A; -> the simplified (T',3), as vertex indices of P."""
     used, inv = np.unique(tris, return_inverse=True)
     pos = np.ascontiguousarray(P[used], np.float32)
@@ -112,11 +136,11 @@ def simplify_group(P, A, W, tris, error):
     err = ctypes.c_float(0)
     n = _f(dest.ctypes.data_as(_P(ctypes.c_uint)), idx.ctypes.data_as(_P(ctypes.c_uint)), len(idx),
            pos.ctypes.data_as(_P(ctypes.c_float)), len(pos), 12, att.ctypes.data_as(_P(ctypes.c_float)), att.shape[1] * 4,
-           W.ctypes.data_as(_P(ctypes.c_float)), len(W), None, 12, error, 4 | 8, ctypes.byref(err))
+           W.ctypes.data_as(_P(ctypes.c_float)), len(W), None, 12, error, lock | 4 | 8, ctypes.byref(err))
     return used[dest[:n].reshape(-1, 3)]
 
 
-def build(parts, delete, error):
+def build(parts, delete, error, extra=()):
     """parts: [obj path, ...] fused into one -lod. -> (lines, triangle count)"""
     Pn, Cn, UVn, Nsum, key = [], [], [], [], {}
     groups = {}
@@ -138,35 +162,175 @@ def build(parts, delete, error):
                     Nsum[key[k]] += vn[ni]
                 ids.append(key[k])
             groups.setdefault(mat, []).append(ids)
+    if PRUNE_SIZE:
+        # a piece of the model that is small all through, a bolt, a bracket, a loose fitting, is under a pixel: it goes
+        # whole, found by the faces that share a place (a seam in the UVs does not part a piece)
+        place = {}
+        parent = list(range(len(Pn)))
+        def find(x):
+            while parent[x] != x:
+                parent[x] = parent[parent[x]]; x = parent[x]
+            return x
+        for i, pt in enumerate(Pn):
+            k = tuple(np.round(pt / 0.002).astype(np.int64))
+            if k in place:
+                parent[find(i)] = find(place[k])
+            else:
+                place[k] = i
+        for mat, tris in groups.items():
+            for ids in tris:
+                parent[find(ids[1])] = find(ids[0]); parent[find(ids[2])] = find(ids[0])
+        lo, hi = {}, {}
+        Pa = np.array(Pn, np.float32)
+        for i in range(len(Pn)):
+            r = find(i)
+            lo[r] = np.minimum(lo[r], Pa[i]) if r in lo else Pa[i].copy()
+            hi[r] = np.maximum(hi[r], Pa[i]) if r in hi else Pa[i].copy()
+        small = {r for r in lo if float(np.linalg.norm(hi[r] - lo[r])) < PRUNE_SIZE}
+        groups = {m: [ids for ids in tr if find(ids[0]) not in small] for m, tr in groups.items()}
+        groups = {m: tr for m, tr in groups.items() if tr}
+    for mat, tri in extra:                  # (material, three (position, uv) corners): the crew, made here
+        ids = []
+        for pos, uv in tri:
+            Pn.append(np.array(pos, np.float32)); Cn.append(np.array([0.6, 0.6, 0.6], np.float32)); UVn.append(tuple(uv))
+            Nsum.append(np.zeros(3, np.float32)); ids.append(len(Pn) - 1)
+        groups.setdefault(mat, []).append(ids)
     Nn = [n / (np.linalg.norm(n) or 1.0) if np.linalg.norm(n) else np.array([0, 1, 0], np.float32) for n in Nsum]
     if not groups:
         return None, 0
     P = np.array(Pn, np.float32)
     A = np.hstack([np.array(Cn, np.float32), np.array(UVn, np.float32), np.array(Nn, np.float32)])
-    W = np.array([0.02, 0.02, 0.02, 0.1, 0.1, 0.02, 0.02, 0.02], np.float32)
+    W = np.array([0.02, 0.02, 0.02, 1.0, 1.0, 0.0, 0.0, 0.0], np.float32)
     out = {}
     for mat, tris in groups.items():
-        t = simplify_group(P, A, W, np.array(tris, np.uint32), error)
+        if matches(mat, COARSE):          # roundels and crosses are flat discs on the wing: their rim need not hold
+            t = simplify_group(P, A, W, np.array(tris, np.uint32), error * 3, 0)
+        elif matches(mat, GUNS):           # the guns are stubs from 256 m: a pipe and a block
+            t = simplify_group(P, A, W, np.array(tris, np.uint32), error * 8)
+        elif COARSE_STRUTS and matches(mat, STRUTS):
+            t = simplify_group(P, A, W, np.array(tris, np.uint32), error * 3)
+        else:
+            t = simplify_group(P, A, W, np.array(tris, np.uint32), error)
         if len(t):
             out[mat] = t
-    used = sorted({int(i) for t in out.values() for i in t.reshape(-1)})
+    # The normals are made anew from the faces that are left, as the simplifier's own would belong to faces that have gone:
+    # a vertex takes the angle-weighted normal of the faces about it that lie within SMOOTH degrees of each other, and a
+    # sharper edge splits it, so that a wing's top and its underside, and its edge, are not shaded as one.
+    corners = {}                    # (vertex, cluster) -> normal index
+    normals, against, count = [], 0, 0
+    body = []
+    for mat, tr in out.items():
+        body.append('usemtl ' + mat)
+        faces = []
+        for a_, b_, c_ in tr:
+            a_, b_, c_ = int(a_), int(b_), int(c_)
+            e1, e2 = P[b_] - P[a_], P[c_] - P[a_]
+            fn = np.cross(e1, e2)
+            ln = float(np.linalg.norm(fn))
+            if ln < 1e-12:
+                continue
+            old = Nn[a_] + Nn[b_] + Nn[c_]
+            if float(np.dot(fn, old)) < 0:
+                against += 1
+            faces.append(((a_, b_, c_), fn / ln, ln))
+        around = {}
+        for fi, (vs, fn, ln) in enumerate(faces):
+            for k, v_ in enumerate(vs):
+                q, r = P[vs[(k + 1) % 3]] - P[v_], P[vs[(k + 2) % 3]] - P[v_]
+                ang = float(np.arccos(np.clip(np.dot(q, r) / ((np.linalg.norm(q) * np.linalg.norm(r)) or 1.0), -1, 1)))
+                around.setdefault(v_, []).append((fi, ang))
+        cluster = {}
+        for v_, lst in around.items():
+            heads = []              # [normal sum, first face's normal]
+            for fi, ang in lst:
+                fn = faces[fi][1]
+                for h in heads:
+                    if float(np.dot(h[1], fn)) > math.cos(math.radians(SMOOTH)):
+                        h[0] = h[0] + fn * ang
+                        cluster[(fi, v_)] = h
+                        break
+                else:
+                    h = [fn * ang, fn]
+                    heads.append(h); cluster[(fi, v_)] = h
+        for fi, (vs, fn, ln) in enumerate(faces):
+            row = []
+            for v_ in vs:
+                h = cluster[(fi, v_)]
+                key = (v_, id(h))
+                if key not in corners:
+                    n = h[0] / (float(np.linalg.norm(h[0])) or 1.0)
+                    corners[key] = len(normals) + 1
+                    normals.append(n)
+                row.append((v_, corners[key]))
+            body.append(row)
+            count += 1
+    used = sorted({int(v_) for ln_ in body if not isinstance(ln_, str) for v_, _ in ln_})
     remap = {o: n + 1 for n, o in enumerate(used)}
     lines = ['# low-poly version for the far view, by scripts/aces/aircraft/lod.py']
     for i in used:
         lines.append('v %.5f %.5f %.5f %.2f %.2f %.2f' % (*P[i], *Cn[i]))
     for i in used:
         lines.append('vt %.5f %.5f' % tuple(UVn[i]))
-    for i in used:
-        n = Nn[i]
-        l = float(np.linalg.norm(n)) or 1.0
-        lines.append('vn %.5f %.5f %.5f' % (n[0] / l, n[1] / l, n[2] / l))
-    count = 0
-    for mat, t in out.items():
-        lines.append('usemtl ' + mat)
-        for a, b, c in t:
-            lines.append('f ' + ' '.join('%d/%d/%d' % ((remap[int(q)],) * 3) for q in (a, b, c)))
-            count += 1
+    for n in normals:
+        lines.append('vn %.5f %.5f %.5f' % tuple(n))
+    for ln_ in body:
+        if isinstance(ln_, str):
+            lines.append(ln_)
+        else:
+            lines.append('f ' + ' '.join('%d/%d/%d' % (remap[v_], remap[v_], nn) for v_, nn in ln_))
+    if against and not QUIET:
+        print('    %d faces of %s face against their old normals' % (against, parts[0].split('/')[-1]))
     return lines, count
+
+
+def pilot(seat, mat, uv):
+    """A head and shoulders at a seat, in about a hundred triangles: an ellipsoid head and an ellipsoid across the shoulders.
+    The seat's origin is the hip point; x runs forward, y to the left, z up."""
+    sx, sy, sz = seat
+    tris = []
+
+    def ellipsoid(c, r, n=8, m=6):
+        pts = {}
+        for i in range(m + 1):
+            th = math.pi * i / m
+            for j in range(n):
+                ph = 2 * math.pi * j / n
+                pts[i, j] = ((c[0] + r[0] * math.sin(th) * math.cos(ph), c[1] + r[1] * math.sin(th) * math.sin(ph),
+                              c[2] + r[2] * math.cos(th)), uv)
+        for i in range(m):
+            for j in range(n):
+                a_, b_, c_, d_ = pts[i, j], pts[i, (j + 1) % n], pts[i + 1, (j + 1) % n], pts[i + 1, j]
+                if i > 0:
+                    tris.append((mat, [a_, d_, b_]) if False else (mat, [a_, b_, d_]))
+                if i < m - 1:
+                    tris.append((mat, [b_, c_, d_]))
+    ellipsoid((sx - 0.02, sy, sz + 0.72), (0.11, 0.095, 0.12))        # head and helmet
+    ellipsoid((sx - 0.08, sy, sz + 0.50), (0.13, 0.26, 0.17))          # shoulders and chest
+    return tris
+
+
+def seat_material(body_path, name):
+    """The material of the body's own that does for leather and cloth, and a UV in it. -> (material, uv) or None"""
+    first = {}
+    mat = None
+    vt = []
+    for l in open(body_path):
+        w = l.split()
+        if not w:
+            continue
+        if w[0] == 'vt':
+            vt.append((float(w[1]), float(w[2])))
+        elif w[0] == 'usemtl':
+            mat = w[1]
+        elif w[0] == 'f' and mat not in first:
+            p = w[1].split('/')
+            if len(p) > 1 and p[1]:
+                first[mat] = vt[int(p[1]) - 1]
+    for pat in PILOT_MATERIALS:
+        for m, uv in first.items():
+            if fnmatch.fnmatchcase(last(m), pat):
+                return m, uv
+    return None
 
 
 def main():
@@ -174,15 +338,13 @@ def main():
     if not args:
         sys.exit(__doc__)
     name = args[0]
-    error = float(sys.argv[sys.argv.index('--error') + 1]) if '--error' in sys.argv else ERROR
-    if '--error' in sys.argv:
-        args = [a for a in args if a != str(error)]
     root = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..', 'target', 'aces', 'models', 'aircraft')
     d = os.path.join(root, name)
     aj = load_json(os.path.join(d, 'aircraft.json'))
     if 'model' in aj and 'parts' not in aj:
         sys.exit('%s takes the parts of %s: make that one' % (name, aj['model']))
-    delete = DELETE + EXTRA.get(name, []) + internal_patterns(os.path.join(d, 'model.cfg'))
+    cfgpath = os.path.join(d, 'model.cfg')
+    internal = internal_patterns(cfgpath)
     jobs = {}                                          # lod name -> [obj paths]
     jobs[name] = [os.path.join(d, name + '.obj')]
 
@@ -195,39 +357,82 @@ def main():
         jobs[base] = [os.path.join(d, part['model'])]
         fuse(part, base)
     for pr in aj.get('propellers', []):
-        for key in ('model', 'hubModel'):
-            pass
         jobs[pr['model']] = [os.path.join(d, pr['model'] + '.obj')]
         hub = os.path.join(d, pr['model'] + '-hub.obj')
         if os.path.exists(hub):
             jobs[pr['model'] + '-hub'] = [hub]
+    only = [a[8:] for a in sys.argv if a.startswith('--level=')]
+    for level, cfg in LEVELS.items():
+        if only and level not in only:
+            continue
+        run_level(name, d, aj, jobs, internal, level, cfg)
+    if '--dry' not in sys.argv:
+        text = open(cfgpath).read() if os.path.exists(cfgpath) else ''
+        text = re.sub(r'\{\s*"type"\s+"lod"[^}]*\}\s*', '', text)          # ours, from before, and none else
+        text = text.rstrip('\n') + ('\n' if text.strip() else '')
+        for level, cfg in LEVELS.items():
+            text += '{\n"type" "lod"\n"distance" "%d"\n}\n' % cfg['distance']
+        with open(cfgpath, 'w') as f:
+            f.write(text)
+
+
+def run_level(name, d, aj, jobs, internal, level, cfg):
+    global ERROR, PRUNE_SIZE, BUDGET, HUB_ERROR, BODY_FACTOR, COARSE_STRUTS, QUIET
+    ERROR, PRUNE_SIZE, BUDGET = cfg['error'], cfg['prune'], cfg['budget']
+    HUB_ERROR, BODY_FACTOR, COARSE_STRUTS = cfg['hub'], cfg['body'], cfg['struts']
+    delete = cfg['delete'] + (EXTRA.get(name, []) if cfg['extra'] else []) + internal
+    error = ERROR
+    extra = []
+    if cfg['pilot']:
+        sm = seat_material(os.path.join(d, name + '.obj'), name)
+        if sm:
+            for s in aj.get('seats', []):
+                extra += pilot(s['origin'], sm[0], sm[1])
+        else:
+            print('  (no leather or cloth in the body: no crew drawn)')
+    def attempt(scale):
+        total, made = 0, []
+        for base, paths in jobs.items():
+            paths = [p for p in paths if os.path.exists(p)]
+            if not paths:
+                continue
+            before = sum(1 for p in paths for _ in parse_obj(p)[4])
+            global LOCKNOW
+            LOCKNOW = 0 if base.endswith('-hub') else LOCK     # an engine's fins need no seam held
+            e = error * scale
+            e = max(e, HUB_ERROR) if base.endswith('-hub') else (e * BODY_FACTOR if base == name else e)
+            lines, n = build(paths, delete, e, extra if base == name else ())
+            while lines is not None and n == 0 and e > 0.004:   # a part of small things all went: keep what the error allows
+                e /= 2
+                lines, n = build(paths, delete, e, extra if base == name else ())
+            if lines is not None:
+                total += n
+                made.append((base, paths, before, n, lines))
+        return total, made
+    QUIET = True
+    lo, hi, best = 0, len(SCALES) - 1, None        # the finest error that keeps the aircraft within BUDGET, by bisection
+    while lo <= hi:
+        mid = (lo + hi) // 2
+        total, made = attempt(SCALES[mid])
+        if "--verbose" in sys.argv: print("   x%g: %d" % (SCALES[mid], total))
+        if total <= BUDGET:
+            best = (SCALES[mid], made); hi = mid - 1
+        else:
+            lo = mid + 1
+            if best is None and mid == len(SCALES) - 1:
+                best = (SCALES[mid], made)
+    scale, made = best
+    if "--verbose" in sys.argv: print([ (b, n) for b, _, _, n, _ in attempt(8)[1]])
+    QUIET = False
     total = 0
-    for base, paths in jobs.items():
-        paths = [p for p in paths if os.path.exists(p)]
-        if not paths:
-            print('  %-22s (no file)' % base)
-            continue
-        before = sum(1 for p in paths for _ in parse_obj(p)[4])
-        e = max(error, HUB_ERROR) if base.endswith('-hub') else error
-        lines, n = build(paths, delete, e)
-        while lines is not None and n == 0 and e > 0.004:       # a part of small things all went: keep what the error allows
-            e /= 2
-            lines, n = build(paths, delete, e)
-        if lines is None:
-            print('  %-22s %6d -> nothing' % (base, before))
-            continue
+    print('%s %s: error x%g' % (name, level, scale))
+    for base, paths, before, n, lines in made:
         total += n
         print('  %-22s %6d -> %5d  (fused: %s)' % (base, before, n, ', '.join(os.path.basename(p)[:-4] for p in paths[1:]) or '-'))
         if '--dry' not in sys.argv:
-            with open(os.path.join(d, base + '-lod.obj'), 'w') as f:
+            with open(os.path.join(d, base + cfg['suffix'] + '.obj'), 'w') as f:
                 f.write('\n'.join(lines) + '\n')
-    print('%s: %d triangles in all' % (name, total))
-    cfg = os.path.join(d, 'model.cfg')
-    if '--dry' not in sys.argv:
-        text = open(cfg).read() if os.path.exists(cfg) else ''
-        if '"lod"' not in text:
-            with open(cfg, 'w') as f:
-                f.write(text + ('\n' if text and not text.endswith('\n') else '') + '{\n"type" "lod"\n"distance" "%d"\n}\n' % DISTANCE)
+    print('%s %s: %d triangles in all' % (name, level, total))
 
 
 main()
