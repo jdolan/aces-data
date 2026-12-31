@@ -225,12 +225,12 @@ def build(parts, delete, error, extra=()):
     out = {}
     for mat, tris in groups.items():
         tris = np.array(tris, np.uint32)
-        held = LIVERY is None or mat in LIVERY      # only where the livery paints marks need a seam be held
+        held = LIVERY is None or mat in LIVERY or (bool(os.environ.get('LOD_HOLD')) and matches(mat.split('/')[-1], os.environ['LOD_HOLD'].split(',')))      # only where the livery paints marks need a seam be held
         both = doubled(tris, P)               # a thin skin drawn with both windings: simplified as one, drawn again turned about
         if both is not None:
             tris = both
-        if matches(mat, COARSE):          # roundels and crosses are flat discs on the wing: their rim need not hold
-            t = simplify_group(P, A, W, tris, error * 3, 1, True)      # a flat disc's rim is held: its picture is a plane map, exact inside
+        if matches(mat, COARSE):          # roundels and crosses are a few dozen faces and rings of faces: kept whole, as in the full model
+            t = simplify_group(P, A, W, tris, error * 3, 1, True)      # a flat disc's rim is held
         elif matches(mat, FINE):
             t = tris                   # kept whole
         elif matches(mat, GUNS):           # the guns are stubs from 256 m: a pipe and a block
