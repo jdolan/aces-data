@@ -74,7 +74,7 @@ COVERS = {
     'models-oak': ['lauris71'], 'models-oak2': ['Julius Krischan Makowka (Julius)'],
     'models-pine': ['Moser Juan José (jjmoser)'], 'models-pine2': ['Moser Juan José (jjmoser)'],
     'models-tree': ['Nobiax (yughues)'], 'models-tree2': ['musdasch', 'Nobiax (yughues)'],
-    'models-grass': ['Nobiax (yughues)'], 'models-trees': [FG],
+    'models-grass': ['Nobiax (yughues)'], 'models-trees': [FG, 'Dari'],
     'textures-aerial_grass_detail': [TUYTEL], 'textures-detail_ground': ['ambientCG'], 'textures-water': [], 'models-woods': [],
     'sky-clear': ['Greg Zaal', 'Jarod Guest'], 'sky-overcast': ['Greg Zaal', 'Jarod Guest', 'Sergey Rudavin'],
     'sprites-cumulus': [],
