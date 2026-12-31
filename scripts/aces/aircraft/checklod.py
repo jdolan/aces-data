@@ -47,6 +47,19 @@ DIFF_MEAN = 12
 WRONG = 0.06             # share of the drawn pixels of a view that differ by over 80: a piece gone, a mark smeared           # and over the six views
 
 
+def path_check(name):
+    """A game path under target/aces is cut at 63 bytes without a word: never loaded, never updated. -> list of faults"""
+    here = os.path.dirname(os.path.abspath(__file__))
+    root = os.path.join(here, '..', '..', '..', 'target', 'aces')
+    d = os.path.join(root, 'models', 'aircraft', name)
+    faults = []
+    for f in sorted(os.listdir(d)):
+        rel = 'models/aircraft/%s/%s' % (name, f)
+        if len(rel.encode()) > 63:
+            faults.append('%s is %d bytes: over 63' % (rel, len(rel.encode())))
+    return faults
+
+
 def shade_check(name):
     """The baked occlusion in the v lines (v x y z r g b): no vertex of a low model darker than the full model's darkest, and
     the mean no more than 0.15 below. -> list of faults"""
@@ -86,6 +99,9 @@ def render_check(names, span=400):
     blender = os.environ.get('BLENDER', '/Applications/Blender.app/Contents/MacOS/Blender')
     ok = True
     for name in names:
+        for fault in path_check(name):
+            print('%-22s PATH FAIL %s' % (name, fault))
+            ok = False
         for fault in shade_check(name):
             print('%-22s SHADE FAIL %s' % (name, fault))
             ok = False
