@@ -153,3 +153,11 @@ killed, is chosen by looking.
 `../buildings/build_all.sh [name ...]` converts each building from its downloaded source with
 `convert.py` and `objio.py`; `build_fg.sh` does the farm buildings from FlightGear's models, once
 they have been through `ac2obj.py` into `raw/` in the sources folder.
+
+## Low-poly models (#1367)
+
+`lod.py <aircraft>` makes the `<part>-lod.obj` of every part that stays, drawn past 1 km, and gives `model.cfg` its
+`{ "type" "lod" "distance" "1000" }`. Run it with the python of `~/Coding/aces-sources/lod/venv` (meshoptimizer, numpy; `lod.py`
+sets the ctypes signature the package leaves out). Read its docstring: what goes, what is fused, what it keeps. An
+aircraft whose materials need more deleted than the common patterns names it in `EXTRA`.
+`~/Coding/aces-sources/lod/lodview.py` (blender -b -P) draws the full and the low aircraft side by side at 1 km.
