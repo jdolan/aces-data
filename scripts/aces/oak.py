@@ -1,39 +1,57 @@
 #!/usr/bin/env python3
-"""Make aces' real 3D oak, near, and its crossed-quads far version, from Dari's "Various Forest Assets Pack" (CC BY 4.0).
+"""Make aces' real 3D trees, near, and their crossed-quads far versions, from Dari's "Various Forest Assets Pack" (CC BY 4.0).
 
-Run in Blender:  blender -b -P scripts/aces/oak.py -- [PACK.glb] [target/aces]
+Run in Blender:  blender -b -P scripts/aces/oak.py -- [PACK.glb] [target/aces] [species ...]
 
-The pack's OakBark (Object_70) and OakBranchAtlas (Object_71) are joined, set on their trunk's foot, and scaled to one unit high,
-as the other trees are, so that the game scales each to a height. The near model, oak1.obj, has two materials: the bark, opaque,
-and the leaves, alpha-tested, whose textures are the pack's, shrunk to 2048 at the most. The far model, oak1-lod.obj, is the
-crossed quads that the trees were, its picture rendered from the near model itself, from the side, flat in colour on a
-transparent ground, at the tree's own width and height. The renderer picks it past the distance in model.cfg.
+With no species, all of SPECIES are made. A species is a pair of the pack's meshes, a trunk and limbs (bark) and the leaf cards
+(a picture of leaves, alpha-tested), set on the trunk's foot and scaled to one unit high, as the other trees are, so that the game
+scales each to a height. The near model, <name>.obj, has two materials, the bark, opaque, and the leaves, whose textures are the
+pack's, shrunk. The bark is thinned to BARK triangles, and the leaf cards to LEAF at the most, the innermost first and every other
+one, which the outer ones hide. The leaves' picture is padded where the cards' UVs leave it, and turned to the species' colour, in
+each season; its cards' normals point out of the crown's middle, a little up, and its normal map is flat.
 
-This is the summer's. The other seasons, and a rendered normal map for the far one, come later.
+The far model, <name>-lod.obj, is three crossed quads, its picture rendered from the near model itself, from the side, flat in
+colour on a transparent ground, at the tree's own width and height. The renderer picks it past the distance in model.cfg.
+
+A species' variants are the same trees, turned and stretched, which share its textures: a folder of their own with the two models.
+Their old pictures and models are replaced.
 """
 import math
 import os
+import shutil
 import sys
 
 import bpy
 import numpy as np
-from mathutils import Vector
+from mathutils import Matrix, Vector
 
 ARGS = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else []
-PACK = ARGS[0] if len(ARGS) > 0 else os.path.expanduser('~/Coding/aces-sources/forest-assets-pack/various_forest_assets_pack.glb')
-ACES = ARGS[1] if len(ARGS) > 1 else os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'target', 'aces')
+PACK = next((a for a in ARGS if a.endswith('.glb')), os.path.expanduser('~/Coding/aces-sources/forest-assets-pack/various_forest_assets_pack.glb'))
+ACES = next((a for a in ARGS if os.path.isdir(a)), os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'target', 'aces'))
+ONLY = [a for a in ARGS if not a.endswith('.glb') and not os.path.isdir(a)]
 
-NAME = 'oak1'
-PARTS = ('Object_70', 'Object_71')       # OakBark, OakBranchAtlas
-MATERIALS = {'OakBark': 'bark', 'OakBranchAtlas': 'leaf'}
-TEXTURE_MAX = 2048
 FAR_PIXELS = 1024                        # the far picture's width
 LOD_DISTANCE = 80                        # metres, past which the renderer draws the far model
-BARK_TRIANGLES = 800                     # the trunk and limbs, from the pack's 2,322
-LEAF_GREEN = (74, 91, 40)                # the mean of the old crossed-quads oak's leaves, which the pack's are turned to
-# each season's mean leaf colour, which the old crossed-quads oak had: the leaves turned by it from the summer's; the winter's are none
-SEASONS = {'autumn': (124, 82, 31), 'spring': (81, 107, 42), 'winter': None}
 LEAF_LIFT = 0.25                         # how far the leaf cards' normals lean up from straight out of the crown's middle
+BARE = None                              # a season without leaves
+
+# What each species is made of. `parts`: the pack's trunk and its leaf cards. `bark`, `leaf`: the triangles of each that are kept,
+# at the most. `texture`: the textures' size, bark and leaves. `seasons`: the leaves' mean colour in each, which the old crossed-quads
+# trees had; the first is the summer's, which the pictures are turned from. `variants`: name, yaw in degrees, widening along x and z.
+SPECIES = {
+    'oak1': dict(parts=('Object_70', 'Object_71'), bark=800, leaf=1000, texture=(2048, 2048),
+                 seasons={'summer': (74, 91, 40), 'autumn': (124, 82, 31), 'spring': (81, 107, 42), 'winter': BARE},
+                 variants=[('oak2', 70, 1.10, 1.00), ('oak3', 200, 0.92, 1.00), ('oak4', 310, 1.00, 1.12)]),
+    'elm1': dict(parts=('Object_67', 'Object_68'), bark=500, leaf=1000, texture=(1024, 2048),
+                 mono=0.7, seasons={'summer': (62, 76, 30), 'autumn': (126, 101, 28), 'spring': (70, 88, 34), 'winter': BARE},
+                 variants=[('elm2', 150, 1.08, 0.95)]),
+    'beech1': dict(parts=('Object_10', 'Object_11'), fruit=True, bark=400, leaf=1100, texture=(1024, 2048),
+                   seasons={'summer': (54, 63, 23), 'autumn': (137, 73, 22), 'spring': (56, 74, 24), 'winter': BARE},
+                   variants=[('beech2', 120, 1.06, 1.00), ('beech3', 240, 0.94, 1.06)]),
+    'apple1': dict(parts=('Object_4', 'Object_5'), bark=500, leaf=1000, texture=(1024, 1024),
+                   seasons={'summer': (45, 54, 21), 'autumn': (150, 114, 30), 'spring': (73, 83, 50), 'winter': BARE},
+                   variants=[]),
+}
 
 
 def save_image(image, path, size):
@@ -53,19 +71,41 @@ def texture(material, kind):
     return (diffuse[0].image if diffuse else None), (normal[0].image if normal else None)
 
 
-def prepare_leaf(material, uvs):
-    """Turns the leaf picture to the old oak's green, and pads it with transparent texels out to where its cards' UVs reach,
-    which is beyond its edges: a card's corner that leaves the picture otherwise takes the texels of the opposite edge, or the
-    edge's, and stands out as a dark triangle. Where it is transparent the colour is the leaves' green, so that the filtered
-    edge is not dark. Returns the padded image, and the UVs of the cards in it."""
+def prepare_leaf(material, uvs, green, size, mono=0.0, fruit=False):
+    """Turns the leaf picture to a mean colour, and pads it with transparent texels out to where its cards' UVs reach, which is
+    beyond its edges: a card's corner that leaves the picture otherwise takes the texels of the opposite edge, or the edge's, and
+    stands out as a dark triangle. Where it is transparent the colour is the leaves' green, so that the filtered edge is not dark.
+    The picture is then shrunk to `size` at the most. Returns it, and the UVs of the cards in it."""
     diffuse, _ = texture(material, 'leaf')
     w, h = diffuse.size
     px = np.array(diffuse.pixels[:], dtype=np.float32).reshape(h, w, 4)
 
     opaque = px[..., 3] > 0.5
+    if fruit:
+        # the fruit in the picture, red against the leaves, is painted over as leaf, by its brightness
+        red = opaque & (px[..., 0] > px[..., 1] * 1.25)
+        leafy = opaque & ~red
+        tone = px[..., :3][leafy].mean(axis=0)
+        lum = px[..., :3].mean(axis=2, keepdims=True) / px[..., :3][leafy].mean()
+        px[..., :3] = np.where(red[..., None], tone * np.minimum(lum, 0.9), px[..., :3])
+    # the winter's picture: the twigs of the atlas, which are what is left of it that is not leaf, in bark's grey brown, and a pixel
+    # thicker, so that the mipmaps a distant tree is drawn from still hold them
+    ratio = 0.88 * px[..., 1][opaque].mean() / px[..., 0][opaque].mean()
+    stem = opaque & (px[..., 1] < px[..., 0] * ratio) & (px[..., 0] < px[..., 1] * 2.0 + 0.1)
+    fat = stem.copy()
+    for dy, dx in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+        fat |= np.roll(np.roll(stem, dy, axis=0), dx, axis=1)
+    twigs = np.zeros_like(px)
+    twigs[..., :3] = (0.235, 0.19, 0.15)
+    twigs[..., 3] = np.where(fat, 1.0, 0.0)
     mean = px[..., :3][opaque].mean(axis=0)
-    green = np.array(LEAF_GREEN, dtype=np.float32) / 255.0
-    px[..., :3] = np.clip(px[..., :3] * (green / mean), 0.0, 1.0)
+    green = np.array(green, dtype=np.float32) / 255.0
+    gained = px[..., :3] * (green / mean)
+    if mono:
+        # a picture with flowers or fruit in it is turned toward one hue, by its brightness, so that they do not turn blue
+        lum = px[..., :3].mean(axis=2, keepdims=True) / px[..., :3][opaque].mean()
+        gained = gained * (1.0 - mono) + green * lum * mono
+    px[..., :3] = np.clip(gained, 0.0, 1.0)
     px[~opaque & (px[..., 3] < 0.02), :3] = green
 
     lo = np.minimum(uvs.min(axis=0), 0.0)
@@ -75,10 +115,20 @@ def prepare_leaf(material, uvs):
     canvas[..., :3] = green
     x0, y0 = int(round(-lo[0] * w)), int(round(-lo[1] * h))
     canvas[y0:y0 + h, x0:x0 + w] = px
+    bare = np.zeros_like(canvas)
+    bare[..., :3] = twigs[0, 0, :3]
+    bare[y0:y0 + h, x0:x0 + w] = twigs
 
     image = bpy.data.images.new('leaf-padded', cw, ch, alpha=True)
     image.colorspace_settings.name = 'sRGB'
     image.pixels.foreach_set(canvas.ravel())
+    k = min(1.0, size / max(cw, ch))
+    twig_image = bpy.data.images.new('twigs', cw, ch, alpha=True)
+    twig_image.pixels.foreach_set(bare.ravel())
+    if k < 1.0:
+        image.scale(max(1, int(cw * k)), max(1, int(ch * k)))
+        twig_image.scale(max(1, int(cw * k)), max(1, int(ch * k)))
+    image['bare'] = np.array(twig_image.pixels[:], dtype=np.float32).tolist()
     image.pack()
     for node in material.node_tree.nodes:
         if node.type == 'TEX_IMAGE' and node.image == diffuse:
@@ -112,50 +162,126 @@ def write_obj(path, header, positions, uvs, normals, groups):
                 f.write('f ' + ' '.join('%d/%d/%d' % (v + 1, vt + 1, vn + 1) for v, vt, vn in tri) + '\n')
 
 
-def main():
+def thin_leaves(mesh, crown, limit):
+    """Drops leaf cards beyond `limit` triangles: every other one, from the middle of the crown out, which the outer cards
+    hide, and which the picture of the far version is rendered without, as the near model is drawn."""
+    import bmesh
+    count = len(mesh.polygons)
+    if count <= limit:
+        return
+    order = sorted(range(count), key=lambda i: (mesh.polygons[i].center - crown).length)
+    drop = count - limit
+    inner = order[:max(2 * drop, 1)] if 2 * drop <= count * 0.8 else order[:int(count * 0.8)]
+    step = max(1, len(inner) // max(drop, 1))
+    chosen = inner[::step][:drop]
+    bm = bmesh.new()
+    bm.from_mesh(mesh)
+    bm.faces.ensure_lookup_table()
+    bmesh.ops.delete(bm, geom=[bm.faces[i] for i in chosen], context='FACES')
+    bm.to_mesh(mesh)
+    bm.free()
+
+
+def thin_bark(obj, limit, material):
+    count = len(obj.data.polygons)
+    if count <= limit:
+        return
+    mod = obj.modifiers.new('thin', 'DECIMATE')
+    mod.ratio = limit / float(count)
+    mesh = bpy.data.meshes.new_from_object(obj.evaluated_get(bpy.context.evaluated_depsgraph_get()))
+    mesh.materials.append(material)
+    obj.modifiers.remove(mod)
+    obj.data = mesh
+
+
+def write_far(out, name, material, width, centre, yaw, widen):
+    """Three quads through the middle, 60 degrees apart, both windings, as the trees were, at the tree's width."""
+    r = width / 2.0 * widen
+    pos, uv, nrm, tris = [], [(0.0, 0.0), (1.0, 0.0), (1.0, 1.0), (0.0, 1.0)], [], []
+    out_n = 1.0 / math.sqrt(1.0 + LEAF_LIFT * LEAF_LIFT)
+    for k in range(3):
+        a = math.radians(60.0 * k + yaw)
+        dx, dz = math.cos(a) * r, math.sin(a) * r
+        first = len(pos)
+        pos += [(centre[0] - dx, 0.0, centre[1] - dz), (centre[0] + dx, 0.0, centre[1] + dz),
+                (centre[0] + dx, 1.0, centre[1] + dz), (centre[0] - dx, 1.0, centre[1] - dz)]
+        # the crown is lit from every side: normals out from the trunk, tilted up
+        for sx in (-1.0, 1.0, 1.0, -1.0):
+            nrm.append((sx * math.cos(a) * out_n, LEAF_LIFT * out_n, sx * math.sin(a) * out_n))
+        i = first
+        tris += [[(i, 0, i), (i + 1, 1, i + 1), (i + 2, 2, i + 2)], [(i, 0, i), (i + 2, 2, i + 2), (i + 3, 3, i + 3)],
+                 [(i, 0, i), (i + 2, 2, i + 2), (i + 1, 1, i + 1)], [(i, 0, i), (i + 3, 3, i + 3), (i + 2, 2, i + 2)]]
+    write_obj(os.path.join(out, name + '-lod.obj'),
+              '# a tree, far: three crossed quads of a picture of the near tree, by scripts/aces/oak.py', pos, uv, nrm,
+              [(material, tris)])
+    return pos
+
+
+def check_far(name, far, xs, zs):
+    """The far version stands where the near one does: the crossed cards' common axis is within 5% of the near tree's width of
+    its middle, and their width is within 5% of its width."""
+    width = max(max(xs) - min(xs), max(zs) - min(zs))
+    fx, fz = [p[0] for p in far], [p[2] for p in far]
+    axis = ((max(fx) + min(fx)) / 2.0, (max(fz) + min(fz)) / 2.0)
+    middle = ((max(xs) + min(xs)) / 2.0, (max(zs) + min(zs)) / 2.0)
+    far_width = max(max(fx) - min(fx), max(fz) - min(fz))
+    if abs(far_width - width) > 0.05 * width or abs(axis[0] - middle[0]) > 0.05 * width or abs(axis[1] - middle[1]) > 0.05 * width:
+        raise SystemExit('%s: far width %.3f at %.3f %.3f, near %.3f at %.3f %.3f' % (name, far_width, axis[0], axis[1], width, middle[0], middle[1]))
+
+
+def clean(out):
+    """Empties a species' folder of what it had, but for the far version's normal maps, which are not made here."""
+    os.makedirs(out, exist_ok=True)
+    for f in os.listdir(out):
+        if not ('lod' in f and f.endswith('_norm.png')):
+            os.remove(os.path.join(out, f))
+
+
+def make(name, spec):
     bpy.ops.wm.read_factory_settings(use_empty=True)
     bpy.ops.import_scene.gltf(filepath=PACK)
 
-    # the pack holds every tree; only the oak's two meshes are kept
+    # the pack holds every tree; only the species' two meshes are kept
     for o in list(bpy.data.objects):
-        if o.name not in PARTS:
+        if o.name not in spec['parts']:
             bpy.data.objects.remove(o, do_unlink=True)
-    parts = [bpy.data.objects[n] for n in PARTS]
-    depsgraph = bpy.context.evaluated_depsgraph_get()
-
-    # world positions of every vertex, to find the trunk's foot and the whole's height
-    world = {}
+    bark, leaf = [bpy.data.objects[n] for n in spec['parts']]
+    parts = [bark, leaf]
+    # the glb places each mesh by a node of its own, which Blender forgets at its next update: the places are put into the
+    # meshes now, once, so that every vertex is where it stands in the pack, and the objects stay at the origin
     for o in parts:
-        world[o.name] = [o.matrix_world @ v.co for v in o.data.vertices]
-    allv = [v for vs in world.values() for v in vs]
-    bark = world[PARTS[0]]
-    foot = Vector((sum(v.x for v in bark) / len(bark), sum(v.y for v in bark) / len(bark), min(v.z for v in bark)))
-    top = max(v.z for v in allv)
+        o.data.transform(o.matrix_world)
+        o.matrix_world = Matrix.Identity(4)
+    bark_material, leaf_material = bark.material_slots[0].material, leaf.material_slots[0].material
+
+    # the trunk's foot and the whole's height, before anything is thinned
+    wbark = [bark.matrix_world @ v.co for v in bark.data.vertices]
+    wleaf = [leaf.matrix_world @ v.co for v in leaf.data.vertices]
+    low = min(v.z for v in wbark)
+    top = max(v.z for v in wbark + wleaf)
+    # the trunk's foot is where its lowest part is, not the middle of the limbs' reach
+    base = [v for v in wbark if v.z < low + 0.02 * (top - low)]
+    foot = Vector((sum(v.x for v in base) / len(base), sum(v.y for v in base) / len(base), low))
     height = top - foot.z
     scale = 1.0 / height
-    print('OAK height %.2f m, %d vertices' % (height, len(allv)))
+    reach = [((v.x - foot.x) * (1.0 / height), (v.y - foot.y) * (1.0 / height)) for v in wbark + wleaf]
+    crown = Vector(np.mean([[v.x, v.y, v.z] for v in wleaf], axis=0))
+    print('TREE %s: height %.2f m' % (name, height))
+
+    thin_leaves(leaf.data, crown, spec['leaf'])
+    thin_bark(bark, spec['bark'], bark_material)
+    print('TREE %s: bark %d, leaf %d triangles' % (name, len(bark.data.polygons), len(leaf.data.polygons)))
 
     # the leaf cards' UVs reach beyond the picture: it is padded, and they are set in the padded one
-    leaf = bpy.data.objects[PARTS[1]]
-    leaf_mesh = leaf.data
-    leaf_uv = np.array([d.uv[:] for d in leaf_mesh.uv_layers.active.data], dtype=np.float32)
-    padded, leaf_uv = prepare_leaf(leaf.material_slots[0].material, leaf_uv)
-
-    # the crown's middle, which the leaves' normals point away from
-    crown = Vector(np.mean([[v.x, v.y, v.z] for v in world[PARTS[1]]], axis=0))
+    leaf_uv = np.array([d.uv[:] for d in leaf.data.uv_layers.active.data], dtype=np.float32)
+    seasons = spec['seasons']
+    summer = np.array(seasons['summer'], dtype=np.float32)
+    padded, leaf_uv = prepare_leaf(leaf_material, leaf_uv, seasons['summer'], spec['texture'][1], spec.get('mono', 0.0), spec.get('fruit', False))
 
     positions, uvs, normals, groups = [], [], [], []
     names = {}
-    for o in parts:
-        mat = o.material_slots[0].material
-        key = MATERIALS[mat.name]
+    for o, key in ((bark, 'bark'), (leaf, 'leaf')):
         mesh = o.data
-        if key == 'bark':
-            # the trunk and limbs, thinned: the twigs that the leaves hide are what goes
-            mod = o.modifiers.new('thin', 'DECIMATE')
-            mod.ratio = BARK_TRIANGLES / float(len(mesh.polygons))
-            mesh = bpy.data.meshes.new_from_object(o.evaluated_get(bpy.context.evaluated_depsgraph_get()))
-            print('OAK bark %d -> %d triangles' % (len(o.data.polygons), len(mesh.polygons)))
         mesh.calc_loop_triangles()
         normal_of = (lambda l: mesh.corner_normals[l].vector) if hasattr(mesh, 'corner_normals') else (lambda l: mesh.loops[l].normal)
         uv_layer = mesh.uv_layers.active.data
@@ -172,8 +298,7 @@ def main():
                     uv = leaf_uv[loop]
                     uvs.append((float(uv[0]), float(uv[1])))
                     # foliage is lit as a whole crown: straight out from its middle, a little up
-                    n = (p - crown).normalized() + Vector((0, 0, LEAF_LIFT))
-                    n = n.normalized()
+                    n = ((p - crown).normalized() + Vector((0, 0, LEAF_LIFT))).normalized()
                 else:
                     uv = uv_layer[loop].uv
                     uvs.append((uv.x, uv.y))
@@ -181,43 +306,53 @@ def main():
                 normals.append((n.x, n.z, -n.y))
                 tri.append((len(positions) - 1, len(uvs) - 1, len(normals) - 1))
             tris.append(tri)
-        groups.append(('mapobjects/trees/%s/%s-%s' % (NAME, NAME, key), tris))
-        names[key] = mat
+        groups.append(('mapobjects/trees/%s/%s-%s' % (name, name, key), tris))
+        names[key] = bark_material if key == 'bark' else leaf_material
 
-    out = os.path.join(ACES, 'models', 'mapobjects', 'trees', NAME)
-    os.makedirs(out, exist_ok=True)
+    # the foot is the origin, or the tree is planted off its place
+    lowest = min(p[1] for p in positions)
+    feet = [p for p in positions if p[1] < lowest + 0.02]
+    fx, fz = sum(p[0] for p in feet) / len(feet), sum(p[2] for p in feet) / len(feet)
+    if abs(fx) > 0.02 or abs(fz) > 0.02:
+        raise SystemExit('%s stands %.3f %.3f off its origin' % (name, fx, fz))
+    print('TREE %s: foot %.4f %.4f' % (name, fx, fz))
+    # the tree is whole: its width is what the pack's vertices say, to 3%, whatever has been thinned
+    expect = max(max(r[0] for r in reach) - min(r[0] for r in reach), max(r[1] for r in reach) - min(r[1] for r in reach))
+    got = max(max(p[0] for p in positions) - min(p[0] for p in positions), max(p[2] for p in positions) - min(p[2] for p in positions))
+    if abs(got - expect) > 0.03 * expect:
+        raise SystemExit('%s is %.3f wide, and the pack says %.3f' % (name, got, expect))
 
-    write_obj(os.path.join(out, NAME + '.obj'),
-              '# an oak, near: OakBark and OakBranchAtlas from Dari\'s Various Forest Assets Pack (CC BY 4.0), by scripts/aces/oak.py',
+    out = os.path.join(ACES, 'models', 'mapobjects', 'trees', name)
+    clean(out)
+
+    write_obj(os.path.join(out, name + '.obj'),
+              "# a tree, near: %s and %s from Dari's Various Forest Assets Pack (CC BY 4.0), by scripts/aces/oak.py" % tuple(spec['parts']),
               positions, uvs, normals, groups)
 
-    # the textures, shrunk to 2048 at the most; the leaves' normal map is flat, for the crown to be lit by its vertices'
-    for key, mat in names.items():
-        diffuse, normal = texture(mat, key)
-        for image, suffix in ((diffuse, ''), (normal, '_norm')):
-            if image is None or (key == 'leaf' and suffix):
-                continue
+    # the textures; the leaves' normal map is flat, for the crown to be lit by its vertices'
+    diffuse, normal = texture(bark_material, 'bark')
+    for image, suffix in ((diffuse, ''), (normal, '_norm')):
+        if image is not None:
             w, h = image.size
-            k = min(1.0, TEXTURE_MAX / max(w, h))
-            save_image(image, os.path.join(out, '%s-%s%s.png' % (NAME, key, suffix)), (max(1, int(w * k)), max(1, int(h * k))))
-    flat_normal_map(os.path.join(out, '%s-leaf_norm.png' % NAME))
+            k = min(1.0, spec['texture'][0] / max(w, h))
+            save_image(image, os.path.join(out, '%s-bark%s.png' % (name, suffix)), (max(1, int(w * k)), max(1, int(h * k))))
+    flat_normal_map(os.path.join(out, '%s-leaf_norm.png' % name))
 
     for key, extra in (('bark', ('roughness 0.8\n\thardness 0.2\n\tspecularity 0.1\n')),
                        ('leaf', ('roughness 0.3\n\thardness 0\n\tspecularity 0.163265\n\tsurface "alpha_test"\n\talpha_test 0.5\n'))):
-        with open(os.path.join(out, '%s-%s.mat' % (NAME, key)), 'w') as f:
-            f.write('{\n\tdiffusemap mapobjects/trees/%s/%s-%s\n\t%s}\n' % (NAME, NAME, key, extra))
-
+        with open(os.path.join(out, '%s-%s.mat' % (name, key)), 'w') as f:
+            f.write('{\n\tdiffusemap mapobjects/trees/%s/%s-%s\n\t%s}\n' % (name, name, key, extra))
     with open(os.path.join(out, 'model.cfg'), 'w') as f:
         f.write('{\n"type" "lod"\n"distance" "%d"\n}\n' % LOD_DISTANCE)
 
     # the far model: a picture of the near one from the side, at its width and height
-    xs = [(v.x - foot.x) * scale for v in allv]
-    ys = [(v.y - foot.y) * scale for v in allv]
-    width = max(max(xs) - min(xs), max(ys) - min(ys))
-    middle = Vector(((max(xs) + min(xs)) / 2.0 / scale + foot.x, (max(ys) + min(ys)) / 2.0 / scale + foot.y, 0))
+    xs = [p[0] for p in positions]
+    zs = [p[2] for p in positions]
+    width = max(max(xs) - min(xs), max(zs) - min(zs))
+    centre = ((max(xs) + min(xs)) / 2.0, (max(zs) + min(zs)) / 2.0)
     far_w = FAR_PIXELS
     far_h = int(round(FAR_PIXELS / width))
-    print('OAK width %.3f of its height, far picture %d x %d' % (width, far_w, far_h))
+    print('TREE %s: width %.3f of its height, far picture %d x %d' % (name, width, far_w, far_h))
 
     scene = bpy.context.scene
     scene.render.engine = 'BLENDER_EEVEE'
@@ -257,63 +392,63 @@ def main():
     cam = bpy.data.objects.new('far', cam_data)
     scene.collection.objects.link(cam)
     scene.camera = cam
-    cam.location = (middle.x, middle.y - 100, foot.z + height / 2.0)
+    # from the side, along Blender's y, which is the OBJ's -z; the picture is centred on the tree's middle
+    cam.location = (foot.x + centre[0] / scale, foot.y - 100, foot.z + height / 2.0)
     cam.rotation_euler = (math.radians(90), 0, 0)
 
-    scene.render.filepath = os.path.join(out, NAME + '-lod.png')
-    bpy.ops.render.render(write_still=True)
-
-    # the seasons: the leaves of each turned to its colour, near and far; the winter's are bare, and the far one is the bark alone
+    # the seasons: the leaves of each turned to its colour, near and far; the bare ones are the twigs of the atlas, near and far
     base = np.array(padded.pixels[:], dtype=np.float32).reshape(padded.size[1], padded.size[0], 4)
-    summer = np.array(LEAF_GREEN, dtype=np.float32)
-    for season, colour in SEASONS.items():
+    padded_bare = np.array(padded['bare'], dtype=np.float32).reshape(base.shape)
+    for season, colour in seasons.items():
         px = base.copy()
-        if colour is None:
-            px[..., 3] = 0.0
+        if colour is BARE:
+            px = padded_bare.copy()
         else:
             px[..., :3] = np.clip(px[..., :3] * (np.array(colour, dtype=np.float32) / summer), 0.0, 1.0)
         padded.pixels.foreach_set(px.ravel())
-        if colour is None:
-            # bare: no leaves, which a few texels say as well as a picture of nothing
-            none = bpy.data.images.new('bare', 4, 4, alpha=True)
-            none.pixels.foreach_set(np.zeros(4 * 4 * 4, dtype=np.float32))
-            none.filepath_raw = os.path.join(out, '%s-leaf-%s.png' % (NAME, season))
-            none.file_format = 'PNG'
-            none.save()
-        else:
-            padded.filepath_raw = os.path.join(out, '%s-leaf-%s.png' % (NAME, season))
-            padded.file_format = 'PNG'
-            padded.save()
-        scene.render.filepath = os.path.join(out, '%s-lod-%s.png' % (NAME, season))
+        suffix = '' if season == 'summer' else '-' + season
+        padded.filepath_raw = os.path.join(out, '%s-leaf%s.png' % (name, suffix))
+        padded.file_format = 'PNG'
+        padded.save()
+        scene.render.filepath = os.path.join(out, '%s-lod%s.png' % (name, suffix))
         bpy.ops.render.render(write_still=True)
 
-    # three quads through the trunk, 60 degrees apart, both windings, as the trees were, at the tree's width
-    r = width / 2.0
-    pos, uv, nrm, tris = [], [(0.0, 0.0), (1.0, 0.0), (1.0, 1.0), (0.0, 1.0)], [], []
-    for k in range(3):
-        a = math.radians(60.0 * k)
-        dx, dz = math.cos(a) * r, math.sin(a) * r
-        base = len(pos)
-        pos += [(-dx, 0.0, -dz), (dx, 0.0, dz), (dx, 1.0, dz), (-dx, 1.0, -dz)]
-        nx, nz = -math.sin(a), math.cos(a)
-        # the crown is lit from every side: normals out from the trunk, tilted up
-        out_n = 1.0 / math.sqrt(1.0 + LEAF_LIFT * LEAF_LIFT)
-        for sx in (-1.0, 1.0, 1.0, -1.0):
-            nrm.append((sx * math.cos(a) * out_n, LEAF_LIFT * out_n, sx * math.sin(a) * out_n))
-        i = base
-        tris += [[(i, 0, i), (i + 1, 1, i + 1), (i + 2, 2, i + 2)], [(i, 0, i), (i + 2, 2, i + 2), (i + 3, 3, i + 3)],
-                 [(i, 0, i), (i + 2, 2, i + 2), (i + 1, 1, i + 1)], [(i, 0, i), (i + 3, 3, i + 3), (i + 2, 2, i + 2)]]
-    write_obj(os.path.join(out, NAME + '-lod.obj'),
-              '# an oak, far: three crossed quads of a picture of the near oak, by scripts/aces/oak.py',
-              pos, uv, nrm, [('mapobjects/trees/%s/%s-lod' % (NAME, NAME), tris)])
+    near_box = (min(xs), max(xs), min(zs), max(zs))
+    lod_material = 'mapobjects/trees/%s/%s-lod' % (name, name)
+    check_far(name, write_far(out, name, lod_material, width, centre, 0.0, 1.0), xs, zs)
+    if not os.path.exists(os.path.join(out, name + '-lod_norm.png')):
+        flat_normal_map(os.path.join(out, name + '-lod_norm.png'))
+    with open(os.path.join(out, name + '-lod.mat'), 'w') as f:
+        f.write('{\n\tdiffusemap %s\n\troughness 0.3\n\thardness 0\n\tspecularity 0.163265\n'
+                '\tsurface "alpha_test"\n\talpha_test 0.5\n}\n' % lod_material)
 
-    # the far one's normal map is the old crossed-quads oak's, which stays beside it, until it has one of its own rendered
-    if not os.path.exists(os.path.join(out, NAME + '-lod_norm.png')):
-        flat_normal_map(os.path.join(out, NAME + '-lod_norm.png'))
+    # the variants: the same near and far models, turned and stretched, in folders of their own, with the species' textures
+    for variant, yaw, sx, sz in spec['variants']:
+        vout = os.path.join(ACES, 'models', 'mapobjects', 'trees', variant)
+        clean(vout)
+        c, sn = math.cos(math.radians(yaw)), math.sin(math.radians(yaw))
+        turn = lambda x, z: (x * c + z * sn, -x * sn + z * c)
+        vpos = []
+        for x, y, z in positions:
+            x, z = turn(x * sx, z * sz)
+            vpos.append((x, y, z))
+        vnor = []
+        for x, y, z in normals:
+            x, z = turn(x / sx, z / sz)
+            length = math.sqrt(x * x + y * y + z * z) or 1.0
+            vnor.append((x / length, y / length, z / length))
+        write_obj(os.path.join(vout, variant + '.obj'),
+                  '# a tree, near: %s turned %g degrees and widened %g by %g, with its textures, by scripts/aces/oak.py' % (name, yaw, sx, sz),
+                  vpos, uvs, vnor, groups)
+        vxs = [p[0] for p in vpos]
+        vzs = [p[2] for p in vpos]
+        vwidth = max(max(vxs) - min(vxs), max(vzs) - min(vzs))
+        vcentre = ((max(vxs) + min(vxs)) / 2.0, (max(vzs) + min(vzs)) / 2.0)
+        check_far(variant, write_far(vout, variant, 'mapobjects/trees/%s/%s-lod' % (name, name), vwidth, vcentre, yaw, 1.0), vxs, vzs)
+        with open(os.path.join(vout, 'model.cfg'), 'w') as f:
+            f.write('{\n"type" "lod"\n"distance" "%d"\n}\n' % LOD_DISTANCE)
+        print('TREE %s: variant %s, width %.3f' % (name, variant, vwidth))
 
-    with open(os.path.join(out, NAME + '-lod.mat'), 'w') as f:
-        f.write('{\n\tdiffusemap mapobjects/trees/%s/%s-lod\n\troughness 0.3\n\thardness 0\n\tspecularity 0.163265\n'
-                '\tsurface "alpha_test"\n\talpha_test 0.5\n}\n' % (NAME, NAME))
 
-
-main()
+for species in (ONLY or list(SPECIES)):
+    make(species, SPECIES[species])
