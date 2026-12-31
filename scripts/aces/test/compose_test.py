@@ -63,6 +63,31 @@ def line(p0, p1, width):
     return d <= width / 2
 
 
+def soft_line(p0, p1, width):
+    """the coverage, 0 to 1, of the segment p0-p1 at `width` pixels: a half pixel of soft edge, as the roads that are painted by hand have"""
+    (x0, y0), (x1, y1) = p0, p1
+    dx, dy = x1 - x0, y1 - y0
+    t = np.clip(((cols - x0) * dx + (rows - y0) * dy) / max(dx * dx + dy * dy, 1e-9), 0, 1)
+    d = np.hypot(cols - (x0 + t * dx), rows - (y0 + t * dy))
+    return np.clip(width / 2 + 0.75 - d, 0, 1)
+
+
+def soft_polyline(points, width):
+    cov = np.zeros((N, N))
+    for a, b in zip(points[:-1], points[1:]):
+        cov = np.maximum(cov, soft_line(a, b, width))
+    return cov
+
+
+def paint_soft(name, cov, color=(65535, 0, 0)):
+    layer = L[name]
+    a = np.round(cov * 65535).astype(np.int64)
+    take = a > layer[..., 3]
+    for c in range(3):
+        layer[..., c] = np.where(take, color[c], layer[..., c])
+    layer[..., 3] = np.maximum(layer[..., 3], a).astype(np.uint16)
+
+
 def polyline(points, width):
     m = np.zeros((N, N), bool)
     for a, b in zip(points[:-1], points[1:]):
@@ -157,8 +182,8 @@ for name in ("forest", "forest-hedges", "forest-copses", "forest-orchards", "for
 
 # ---- the second village's crossroads, west of the front; the first is Cappy's, NE
 VW = (110, 105)
-paint("roads", polyline([(VW[0] - 28, VW[1]), (VW[0] + 28, VW[1])], 1.6), color=(65535, 0, 0))
-paint("roads", polyline([(VW[0], VW[1] - 24), (VW[0], VW[1] + 28)], 1.6), color=(65535, 0, 0))
+paint_soft("roads", soft_polyline([(VW[0] - 28, VW[1]), (VW[0] + 28, VW[1])], 1.8))
+paint_soft("roads", soft_polyline([(VW[0], VW[1] - 24), (VW[0], VW[1] + 28)], 1.8))
 
 CITY_R = 15
 paint("city", np.hypot(cols - VW[0], rows - VW[1]) <= CITY_R, color=(65535, 65535, 0))
@@ -177,10 +202,10 @@ bl[..., 3] = np.maximum(bl[..., 3], np.round(stroke * 65535).astype(np.uint16))
 for c in range(3):
     bl[..., c] = np.where(stroke > 0, 65535, bl[..., c])
 # ---- the viaduct's road across the ravine, joined to the village's
-paint("roads", polyline([(VW[0] + 28, VW[1]), (140, 135), (175, 135), (225, 128)], 1.6), color=(65535, 0, 0))
+paint_soft("roads", soft_polyline([(VW[0] + 28, VW[1]), (140, 135), (175, 135), (225, 128)], 1.8))
 
 # ---- the side road from the main road, over the fork's bridge and the front, to the west field
-paint("roads", polyline([(420, 380), (400, 385), (360, 378), (330, 373), (317, 373), (250, 385), (150, 395), (60, 402), (44, 430)], 1.6), color=(65535, 0, 0))
+paint_soft("roads", soft_polyline([(436, 376), (420, 380), (400, 385), (360, 378), (330, 373), (317, 373), (250, 385), (150, 395), (60, 402), (44, 430)], 1.8))
 
 # ---- a stretch of the river's south bank at 50 degrees, 300 m (38 pixels) long, for the bare rock: the ground rises 1.2 units for each unit across, to 80 units over the water
 water_now = (L["water"][..., 3] > 0)
