@@ -96,6 +96,7 @@ COVERS = {
     'models/vehicles/motor-pinnace/SOURCES': ['sayoend'],
     'models/vehicles/v-class-destroyer/SOURCES': ['fabirbige'],
     'sounds/vehicles/SOURCES': ['craigsmith', 'Benboncan', 'derplayer'],
+    'sounds/aircraft/tree/SOURCES': ['ecfike'],
     'ui/SOURCES': ['Vernon Adams', 'Impallari Type'],
 }
 
