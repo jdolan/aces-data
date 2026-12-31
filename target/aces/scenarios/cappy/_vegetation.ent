@@ -3,7 +3,6 @@
 // The client keeps them clear of the scenario's fields, guns, windsocks and the player's start by their bounds.
 
 {
-	"cell" "1024"
 	"classname" "misc_vegetation"
 	"mask" "charts/cappy/vegetation"
 	"origin" "0 0 1000"
@@ -15,7 +14,6 @@
 }
 
 {
-	"cell" "1024"
 	"classname" "misc_vegetation"
 	"mask" "charts/cappy/vegetation"
 	"origin" "0 0 1000"
@@ -27,7 +25,6 @@
 }
 
 {
-	"cell" "1024"
 	"classname" "misc_vegetation"
 	"mask" "charts/cappy/vegetation"
 	"origin" "0 0 1000"
@@ -39,7 +36,6 @@
 }
 
 {
-	"cell" "1024"
 	"classname" "misc_vegetation"
 	"mask" "charts/cappy/vegetation"
 	"origin" "0 0 1000"
@@ -51,7 +47,6 @@
 }
 
 {
-	"cell" "1024"
 	"classname" "misc_vegetation"
 	"mask" "charts/cappy/vegetation"
 	"origin" "0 0 1000"
@@ -63,7 +58,6 @@
 }
 
 {
-	"cell" "1024"
 	"classname" "misc_vegetation"
 	"mask" "charts/cappy/vegetation"
 	"origin" "0 0 1000"
@@ -75,7 +69,6 @@
 }
 
 {
-	"cell" "1024"
 	"classname" "misc_vegetation"
 	"mask" "charts/cappy/vegetation"
 	"origin" "0 0 1000"
@@ -87,7 +80,6 @@
 }
 
 {
-	"cell" "1024"
 	"classname" "misc_vegetation"
 	"mask" "charts/cappy/vegetation"
 	"origin" "0 0 1000"
@@ -99,7 +91,6 @@
 }
 
 {
-	"cell" "1024"
 	"classname" "misc_vegetation"
 	"mask" "charts/cappy/vegetation"
 	"origin" "0 0 1000"
@@ -111,7 +102,6 @@
 }
 
 {
-	"cell" "1024"
 	"classname" "misc_vegetation"
 	"mask" "charts/cappy/vegetation"
 	"origin" "0 0 1000"
@@ -123,7 +113,6 @@
 }
 
 {
-	"cell" "1024"
 	"classname" "misc_vegetation"
 	"mask" "charts/cappy/vegetation"
 	"origin" "0 0 1000"
@@ -135,7 +124,6 @@
 }
 
 {
-	"cell" "1024"
 	"classname" "misc_vegetation"
 	"mask" "charts/cappy/vegetation"
 	"origin" "0 0 1000"
@@ -147,7 +135,6 @@
 }
 
 {
-	"cell" "1024"
 	"classname" "misc_vegetation"
 	"mask" "charts/cappy/vegetation"
 	"origin" "0 0 1000"
@@ -159,7 +146,6 @@
 }
 
 {
-	"cell" "1024"
 	"classname" "misc_vegetation"
 	"mask" "charts/cappy/vegetation"
 	"origin" "0 0 1000"
@@ -171,7 +157,6 @@
 }
 
 {
-	"cell" "1024"
 	"classname" "misc_vegetation"
 	"mask" "charts/cappy/vegetation"
 	"origin" "0 0 1000"
@@ -183,7 +168,6 @@
 }
 
 {
-	"cell" "1024"
 	"classname" "misc_vegetation"
 	"mask" "charts/cappy/vegetation"
 	"origin" "0 0 1000"
@@ -195,7 +179,6 @@
 }
 
 {
-	"cell" "1024"
 	"classname" "misc_vegetation"
 	"mask" "charts/cappy/vegetation"
 	"origin" "0 0 1000"
@@ -207,7 +190,6 @@
 }
 
 {
-	"cell" "1024"
 	"classname" "misc_vegetation"
 	"mask" "charts/cappy/vegetation"
 	"origin" "0 0 1000"
@@ -219,7 +201,6 @@
 }
 
 {
-	"cell" "1024"
 	"classname" "misc_vegetation"
 	"mask" "charts/cappy/vegetation"
 	"origin" "0 0 1000"
@@ -231,7 +212,6 @@
 }
 
 {
-	"cell" "1024"
 	"classname" "misc_vegetation"
 	"mask" "charts/cappy/vegetation"
 	"origin" "0 0 1000"

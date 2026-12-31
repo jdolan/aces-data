@@ -838,7 +838,6 @@ Each minute held scores 5 objective points. Ten minutes completes the objective.
 
 // from _vegetation.ent
 {
-	"cell" "1024"
 	"classname" "misc_vegetation"
 	"mask" "charts/cappy/vegetation"
 	"origin" "0 0 1000"
@@ -850,7 +849,6 @@ Each minute held scores 5 objective points. Ten minutes completes the objective.
 }
 
 {
-	"cell" "1024"
 	"classname" "misc_vegetation"
 	"mask" "charts/cappy/vegetation"
 	"origin" "0 0 1000"
@@ -862,7 +860,6 @@ Each minute held scores 5 objective points. Ten minutes completes the objective.
 }
 
 {
-	"cell" "1024"
 	"classname" "misc_vegetation"
 	"mask" "charts/cappy/vegetation"
 	"origin" "0 0 1000"
@@ -874,7 +871,6 @@ Each minute held scores 5 objective points. Ten minutes completes the objective.
 }
 
 {
-	"cell" "1024"
 	"classname" "misc_vegetation"
 	"mask" "charts/cappy/vegetation"
 	"origin" "0 0 1000"
@@ -886,7 +882,6 @@ Each minute held scores 5 objective points. Ten minutes completes the objective.
 }
 
 {
-	"cell" "1024"
 	"classname" "misc_vegetation"
 	"mask" "charts/cappy/vegetation"
 	"origin" "0 0 1000"
@@ -898,7 +893,6 @@ Each minute held scores 5 objective points. Ten minutes completes the objective.
 }
 
 {
-	"cell" "1024"
 	"classname" "misc_vegetation"
 	"mask" "charts/cappy/vegetation"
 	"origin" "0 0 1000"
@@ -910,7 +904,6 @@ Each minute held scores 5 objective points. Ten minutes completes the objective.
 }
 
 {
-	"cell" "1024"
 	"classname" "misc_vegetation"
 	"mask" "charts/cappy/vegetation"
 	"origin" "0 0 1000"
@@ -922,7 +915,6 @@ Each minute held scores 5 objective points. Ten minutes completes the objective.
 }
 
 {
-	"cell" "1024"
 	"classname" "misc_vegetation"
 	"mask" "charts/cappy/vegetation"
 	"origin" "0 0 1000"
@@ -934,7 +926,6 @@ Each minute held scores 5 objective points. Ten minutes completes the objective.
 }
 
 {
-	"cell" "1024"
 	"classname" "misc_vegetation"
 	"mask" "charts/cappy/vegetation"
 	"origin" "0 0 1000"
@@ -946,7 +937,6 @@ Each minute held scores 5 objective points. Ten minutes completes the objective.
 }
 
 {
-	"cell" "1024"
 	"classname" "misc_vegetation"
 	"mask" "charts/cappy/vegetation"
 	"origin" "0 0 1000"
@@ -958,7 +948,6 @@ Each minute held scores 5 objective points. Ten minutes completes the objective.
 }
 
 {
-	"cell" "1024"
 	"classname" "misc_vegetation"
 	"mask" "charts/cappy/vegetation"
 	"origin" "0 0 1000"
@@ -970,7 +959,6 @@ Each minute held scores 5 objective points. Ten minutes completes the objective.
 }
 
 {
-	"cell" "1024"
 	"classname" "misc_vegetation"
 	"mask" "charts/cappy/vegetation"
 	"origin" "0 0 1000"
@@ -982,7 +970,6 @@ Each minute held scores 5 objective points. Ten minutes completes the objective.
 }
 
 {
-	"cell" "1024"
 	"classname" "misc_vegetation"
 	"mask" "charts/cappy/vegetation"
 	"origin" "0 0 1000"
@@ -994,7 +981,6 @@ Each minute held scores 5 objective points. Ten minutes completes the objective.
 }
 
 {
-	"cell" "1024"
 	"classname" "misc_vegetation"
 	"mask" "charts/cappy/vegetation"
 	"origin" "0 0 1000"
@@ -1006,7 +992,6 @@ Each minute held scores 5 objective points. Ten minutes completes the objective.
 }
 
 {
-	"cell" "1024"
 	"classname" "misc_vegetation"
 	"mask" "charts/cappy/vegetation"
 	"origin" "0 0 1000"
@@ -1018,7 +1003,6 @@ Each minute held scores 5 objective points. Ten minutes completes the objective.
 }
 
 {
-	"cell" "1024"
 	"classname" "misc_vegetation"
 	"mask" "charts/cappy/vegetation"
 	"origin" "0 0 1000"
@@ -1030,7 +1014,6 @@ Each minute held scores 5 objective points. Ten minutes completes the objective.
 }
 
 {
-	"cell" "1024"
 	"classname" "misc_vegetation"
 	"mask" "charts/cappy/vegetation"
 	"origin" "0 0 1000"
@@ -1042,7 +1025,6 @@ Each minute held scores 5 objective points. Ten minutes completes the objective.
 }
 
 {
-	"cell" "1024"
 	"classname" "misc_vegetation"
 	"mask" "charts/cappy/vegetation"
 	"origin" "0 0 1000"
@@ -1054,7 +1036,6 @@ Each minute held scores 5 objective points. Ten minutes completes the objective.
 }
 
 {
-	"cell" "1024"
 	"classname" "misc_vegetation"
 	"mask" "charts/cappy/vegetation"
 	"origin" "0 0 1000"
@@ -1066,7 +1047,6 @@ Each minute held scores 5 objective points. Ten minutes completes the objective.
 }
 
 {
-	"cell" "1024"
 	"classname" "misc_vegetation"
 	"mask" "charts/cappy/vegetation"
 	"origin" "0 0 1000"

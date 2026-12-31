@@ -150,7 +150,6 @@ Drive down a Fokker, and bring the two-seater home."
 	"snow" "0"
 }
 {
-	"cell" "1024"
 	"classname" "misc_vegetation"
 	"mask" "charts/cappy/vegetation"
 	"origin" "0 0 1000"
@@ -161,7 +160,6 @@ Drive down a Fokker, and bring the two-seater home."
 	"seed" "1"
 }
 {
-	"cell" "1024"
 	"classname" "misc_vegetation"
 	"mask" "charts/cappy/vegetation"
 	"origin" "0 0 1000"
@@ -172,7 +170,6 @@ Drive down a Fokker, and bring the two-seater home."
 	"seed" "2"
 }
 {
-	"cell" "1024"
 	"classname" "misc_vegetation"
 	"mask" "charts/cappy/vegetation"
 	"origin" "0 0 1000"
@@ -183,7 +180,6 @@ Drive down a Fokker, and bring the two-seater home."
 	"seed" "3"
 }
 {
-	"cell" "1024"
 	"classname" "misc_vegetation"
 	"mask" "charts/cappy/vegetation"
 	"origin" "0 0 1000"
@@ -194,7 +190,6 @@ Drive down a Fokker, and bring the two-seater home."
 	"seed" "4"
 }
 {
-	"cell" "1024"
 	"classname" "misc_vegetation"
 	"mask" "charts/cappy/vegetation"
 	"origin" "0 0 1000"
@@ -205,7 +200,6 @@ Drive down a Fokker, and bring the two-seater home."
 	"seed" "5"
 }
 {
-	"cell" "1024"
 	"classname" "misc_vegetation"
 	"mask" "charts/cappy/vegetation"
 	"origin" "0 0 1000"
@@ -216,7 +210,6 @@ Drive down a Fokker, and bring the two-seater home."
 	"seed" "6"
 }
 {
-	"cell" "1024"
 	"classname" "misc_vegetation"
 	"mask" "charts/cappy/vegetation"
 	"origin" "0 0 1000"
@@ -227,7 +220,6 @@ Drive down a Fokker, and bring the two-seater home."
 	"seed" "7"
 }
 {
-	"cell" "1024"
 	"classname" "misc_vegetation"
 	"mask" "charts/cappy/vegetation"
 	"origin" "0 0 1000"
@@ -238,7 +230,6 @@ Drive down a Fokker, and bring the two-seater home."
 	"seed" "8"
 }
 {
-	"cell" "1024"
 	"classname" "misc_vegetation"
 	"mask" "charts/cappy/vegetation"
 	"origin" "0 0 1000"
@@ -249,7 +240,6 @@ Drive down a Fokker, and bring the two-seater home."
 	"seed" "9"
 }
 {
-	"cell" "1024"
 	"classname" "misc_vegetation"
 	"mask" "charts/cappy/vegetation"
 	"origin" "0 0 1000"
@@ -260,7 +250,6 @@ Drive down a Fokker, and bring the two-seater home."
 	"seed" "10"
 }
 {
-	"cell" "1024"
 	"classname" "misc_vegetation"
 	"mask" "charts/cappy/vegetation"
 	"origin" "0 0 1000"
@@ -271,7 +260,6 @@ Drive down a Fokker, and bring the two-seater home."
 	"seed" "11"
 }
 {
-	"cell" "1024"
 	"classname" "misc_vegetation"
 	"mask" "charts/cappy/vegetation"
 	"origin" "0 0 1000"
@@ -282,7 +270,6 @@ Drive down a Fokker, and bring the two-seater home."
 	"seed" "12"
 }
 {
-	"cell" "1024"
 	"classname" "misc_vegetation"
 	"mask" "charts/cappy/vegetation"
 	"origin" "0 0 1000"
@@ -293,7 +280,6 @@ Drive down a Fokker, and bring the two-seater home."
 	"seed" "13"
 }
 {
-	"cell" "1024"
 	"classname" "misc_vegetation"
 	"mask" "charts/cappy/vegetation"
 	"origin" "0 0 1000"
@@ -304,7 +290,6 @@ Drive down a Fokker, and bring the two-seater home."
 	"seed" "14"
 }
 {
-	"cell" "1024"
 	"classname" "misc_vegetation"
 	"mask" "charts/cappy/vegetation"
 	"origin" "0 0 1000"
@@ -315,7 +300,6 @@ Drive down a Fokker, and bring the two-seater home."
 	"seed" "15"
 }
 {
-	"cell" "1024"
 	"classname" "misc_vegetation"
 	"mask" "charts/cappy/vegetation"
 	"origin" "0 0 1000"
@@ -326,7 +310,6 @@ Drive down a Fokker, and bring the two-seater home."
 	"seed" "16"
 }
 {
-	"cell" "1024"
 	"classname" "misc_vegetation"
 	"mask" "charts/cappy/vegetation"
 	"origin" "0 0 1000"
@@ -337,7 +320,6 @@ Drive down a Fokker, and bring the two-seater home."
 	"seed" "17"
 }
 {
-	"cell" "1024"
 	"classname" "misc_vegetation"
 	"mask" "charts/cappy/vegetation"
 	"origin" "0 0 1000"
@@ -348,7 +330,6 @@ Drive down a Fokker, and bring the two-seater home."
 	"seed" "18"
 }
 {
-	"cell" "1024"
 	"classname" "misc_vegetation"
 	"mask" "charts/cappy/vegetation"
 	"origin" "0 0 1000"
@@ -359,7 +340,6 @@ Drive down a Fokker, and bring the two-seater home."
 	"seed" "19"
 }
 {
-	"cell" "1024"
 	"classname" "misc_vegetation"
 	"mask" "charts/cappy/vegetation"
 	"origin" "0 0 1000"

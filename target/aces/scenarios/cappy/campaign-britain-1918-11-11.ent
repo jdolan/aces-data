@@ -156,7 +156,6 @@ of the three who fly with you."
 	"snow" "0"
 }
 {
-	"cell" "1024"
 	"classname" "misc_vegetation"
 	"mask" "charts/cappy/vegetation"
 	"origin" "0 0 1000"
@@ -168,7 +167,6 @@ of the three who fly with you."
 }
 
 {
-	"cell" "1024"
 	"classname" "misc_vegetation"
 	"mask" "charts/cappy/vegetation"
 	"origin" "0 0 1000"
@@ -180,7 +178,6 @@ of the three who fly with you."
 }
 
 {
-	"cell" "1024"
 	"classname" "misc_vegetation"
 	"mask" "charts/cappy/vegetation"
 	"origin" "0 0 1000"
@@ -192,7 +189,6 @@ of the three who fly with you."
 }
 
 {
-	"cell" "1024"
 	"classname" "misc_vegetation"
 	"mask" "charts/cappy/vegetation"
 	"origin" "0 0 1000"
@@ -204,7 +200,6 @@ of the three who fly with you."
 }
 
 {
-	"cell" "1024"
 	"classname" "misc_vegetation"
 	"mask" "charts/cappy/vegetation"
 	"origin" "0 0 1000"
@@ -216,7 +211,6 @@ of the three who fly with you."
 }
 
 {
-	"cell" "1024"
 	"classname" "misc_vegetation"
 	"mask" "charts/cappy/vegetation"
 	"origin" "0 0 1000"
@@ -228,7 +222,6 @@ of the three who fly with you."
 }
 
 {
-	"cell" "1024"
 	"classname" "misc_vegetation"
 	"mask" "charts/cappy/vegetation"
 	"origin" "0 0 1000"
@@ -240,7 +233,6 @@ of the three who fly with you."
 }
 
 {
-	"cell" "1024"
 	"classname" "misc_vegetation"
 	"mask" "charts/cappy/vegetation"
 	"origin" "0 0 1000"
@@ -252,7 +244,6 @@ of the three who fly with you."
 }
 
 {
-	"cell" "1024"
 	"classname" "misc_vegetation"
 	"mask" "charts/cappy/vegetation"
 	"origin" "0 0 1000"
@@ -264,7 +255,6 @@ of the three who fly with you."
 }
 
 {
-	"cell" "1024"
 	"classname" "misc_vegetation"
 	"mask" "charts/cappy/vegetation"
 	"origin" "0 0 1000"
@@ -276,7 +266,6 @@ of the three who fly with you."
 }
 
 {
-	"cell" "1024"
 	"classname" "misc_vegetation"
 	"mask" "charts/cappy/vegetation"
 	"origin" "0 0 1000"
@@ -288,7 +277,6 @@ of the three who fly with you."
 }
 
 {
-	"cell" "1024"
 	"classname" "misc_vegetation"
 	"mask" "charts/cappy/vegetation"
 	"origin" "0 0 1000"
@@ -300,7 +288,6 @@ of the three who fly with you."
 }
 
 {
-	"cell" "1024"
 	"classname" "misc_vegetation"
 	"mask" "charts/cappy/vegetation"
 	"origin" "0 0 1000"
@@ -312,7 +299,6 @@ of the three who fly with you."
 }
 
 {
-	"cell" "1024"
 	"classname" "misc_vegetation"
 	"mask" "charts/cappy/vegetation"
 	"origin" "0 0 1000"
@@ -324,7 +310,6 @@ of the three who fly with you."
 }
 
 {
-	"cell" "1024"
 	"classname" "misc_vegetation"
 	"mask" "charts/cappy/vegetation"
 	"origin" "0 0 1000"
@@ -336,7 +321,6 @@ of the three who fly with you."
 }
 
 {
-	"cell" "1024"
 	"classname" "misc_vegetation"
 	"mask" "charts/cappy/vegetation"
 	"origin" "0 0 1000"
@@ -348,7 +332,6 @@ of the three who fly with you."
 }
 
 {
-	"cell" "1024"
 	"classname" "misc_vegetation"
 	"mask" "charts/cappy/vegetation"
 	"origin" "0 0 1000"
@@ -360,7 +343,6 @@ of the three who fly with you."
 }
 
 {
-	"cell" "1024"
 	"classname" "misc_vegetation"
 	"mask" "charts/cappy/vegetation"
 	"origin" "0 0 1000"
@@ -372,7 +354,6 @@ of the three who fly with you."
 }
 
 {
-	"cell" "1024"
 	"classname" "misc_vegetation"
 	"mask" "charts/cappy/vegetation"
 	"origin" "0 0 1000"
@@ -384,7 +365,6 @@ of the three who fly with you."
 }
 
 {
-	"cell" "1024"
 	"classname" "misc_vegetation"
 	"mask" "charts/cappy/vegetation"
 	"origin" "0 0 1000"

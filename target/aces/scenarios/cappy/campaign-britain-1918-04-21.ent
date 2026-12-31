@@ -172,7 +172,6 @@ and land at a field of ours. The wind is in the east."
 	"snow" "0"
 }
 {
-	"cell" "1024"
 	"classname" "misc_vegetation"
 	"mask" "charts/cappy/vegetation"
 	"origin" "0 0 1000"
@@ -183,7 +182,6 @@ and land at a field of ours. The wind is in the east."
 	"seed" "1"
 }
 {
-	"cell" "1024"
 	"classname" "misc_vegetation"
 	"mask" "charts/cappy/vegetation"
 	"origin" "0 0 1000"
@@ -194,7 +192,6 @@ and land at a field of ours. The wind is in the east."
 	"seed" "2"
 }
 {
-	"cell" "1024"
 	"classname" "misc_vegetation"
 	"mask" "charts/cappy/vegetation"
 	"origin" "0 0 1000"
@@ -205,7 +202,6 @@ and land at a field of ours. The wind is in the east."
 	"seed" "3"
 }
 {
-	"cell" "1024"
 	"classname" "misc_vegetation"
 	"mask" "charts/cappy/vegetation"
 	"origin" "0 0 1000"
@@ -216,7 +212,6 @@ and land at a field of ours. The wind is in the east."
 	"seed" "4"
 }
 {
-	"cell" "1024"
 	"classname" "misc_vegetation"
 	"mask" "charts/cappy/vegetation"
 	"origin" "0 0 1000"
@@ -227,7 +222,6 @@ and land at a field of ours. The wind is in the east."
 	"seed" "5"
 }
 {
-	"cell" "1024"
 	"classname" "misc_vegetation"
 	"mask" "charts/cappy/vegetation"
 	"origin" "0 0 1000"
@@ -238,7 +232,6 @@ and land at a field of ours. The wind is in the east."
 	"seed" "6"
 }
 {
-	"cell" "1024"
 	"classname" "misc_vegetation"
 	"mask" "charts/cappy/vegetation"
 	"origin" "0 0 1000"
@@ -249,7 +242,6 @@ and land at a field of ours. The wind is in the east."
 	"seed" "7"
 }
 {
-	"cell" "1024"
 	"classname" "misc_vegetation"
 	"mask" "charts/cappy/vegetation"
 	"origin" "0 0 1000"
@@ -260,7 +252,6 @@ and land at a field of ours. The wind is in the east."
 	"seed" "8"
 }
 {
-	"cell" "1024"
 	"classname" "misc_vegetation"
 	"mask" "charts/cappy/vegetation"
 	"origin" "0 0 1000"
@@ -271,7 +262,6 @@ and land at a field of ours. The wind is in the east."
 	"seed" "9"
 }
 {
-	"cell" "1024"
 	"classname" "misc_vegetation"
 	"mask" "charts/cappy/vegetation"
 	"origin" "0 0 1000"
@@ -282,7 +272,6 @@ and land at a field of ours. The wind is in the east."
 	"seed" "10"
 }
 {
-	"cell" "1024"
 	"classname" "misc_vegetation"
 	"mask" "charts/cappy/vegetation"
 	"origin" "0 0 1000"
@@ -293,7 +282,6 @@ and land at a field of ours. The wind is in the east."
 	"seed" "11"
 }
 {
-	"cell" "1024"
 	"classname" "misc_vegetation"
 	"mask" "charts/cappy/vegetation"
 	"origin" "0 0 1000"
@@ -304,7 +292,6 @@ and land at a field of ours. The wind is in the east."
 	"seed" "12"
 }
 {
-	"cell" "1024"
 	"classname" "misc_vegetation"
 	"mask" "charts/cappy/vegetation"
 	"origin" "0 0 1000"
@@ -315,7 +302,6 @@ and land at a field of ours. The wind is in the east."
 	"seed" "13"
 }
 {
-	"cell" "1024"
 	"classname" "misc_vegetation"
 	"mask" "charts/cappy/vegetation"
 	"origin" "0 0 1000"
@@ -326,7 +312,6 @@ and land at a field of ours. The wind is in the east."
 	"seed" "14"
 }
 {
-	"cell" "1024"
 	"classname" "misc_vegetation"
 	"mask" "charts/cappy/vegetation"
 	"origin" "0 0 1000"
@@ -337,7 +322,6 @@ and land at a field of ours. The wind is in the east."
 	"seed" "15"
 }
 {
-	"cell" "1024"
 	"classname" "misc_vegetation"
 	"mask" "charts/cappy/vegetation"
 	"origin" "0 0 1000"
@@ -348,7 +332,6 @@ and land at a field of ours. The wind is in the east."
 	"seed" "16"
 }
 {
-	"cell" "1024"
 	"classname" "misc_vegetation"
 	"mask" "charts/cappy/vegetation"
 	"origin" "0 0 1000"
@@ -359,7 +342,6 @@ and land at a field of ours. The wind is in the east."
 	"seed" "17"
 }
 {
-	"cell" "1024"
 	"classname" "misc_vegetation"
 	"mask" "charts/cappy/vegetation"
 	"origin" "0 0 1000"
@@ -370,7 +352,6 @@ and land at a field of ours. The wind is in the east."
 	"seed" "18"
 }
 {
-	"cell" "1024"
 	"classname" "misc_vegetation"
 	"mask" "charts/cappy/vegetation"
 	"origin" "0 0 1000"
@@ -381,7 +362,6 @@ and land at a field of ours. The wind is in the east."
 	"seed" "19"
 }
 {
-	"cell" "1024"
 	"classname" "misc_vegetation"
 	"mask" "charts/cappy/vegetation"
 	"origin" "0 0 1000"

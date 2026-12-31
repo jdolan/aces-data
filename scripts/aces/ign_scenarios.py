@@ -16,19 +16,9 @@ writes without a heightmap, as of 2026-12-29. What it writes with one, the guns 
 A map whose terrain is not yet built is given no heightmap, or `-`: it gets its sun, its trees and grass and its fields alone,
 whose heights the table below has, which is what its build needs of a sortie.
 
-A map with a ring (see `terrainfu ring`) has blocks of 4096 units, so that its trees would be grouped, for drawing, by blocks four times
-as large as before: `--vegetation-cell 1024` gives each tree's misc_vegetation a "cell" of that many units, which the client groups them
-by instead of by the map's blocks.
-
-Usage: python3.14 scripts/aces/ign_scenarios.py <map> [build/aces/images/<map>-heightmap.png|-] [target/aces] [--vegetation-cell UNITS]
+Usage: python3.14 scripts/aces/ign_scenarios.py <map> [build/aces/images/<map>-heightmap.png|-] [target/aces]
 """
 import math, os, sys
-
-CELL = None
-if '--vegetation-cell' in sys.argv:
-    at = sys.argv.index('--vegetation-cell')
-    CELL = int(sys.argv[at + 1])
-    del sys.argv[at:at + 2]
 
 MAP = sys.argv[1]
 HM = None
@@ -177,8 +167,8 @@ for i, (m, d) in enumerate(TREES):
     d *= THIN * (2 if MAP in ('vosges', 'grappa') and m.startswith(('pine', 'fir')) else 1)
     # the mask is the level's terrain map, charts/<map>/terrain, its green, which the client game reads by default
     veg.append('{\n\t"seed" "%d"\n\t"height" "15 25"\n\t"size" "%d %d"\n'
-               '\t"density" "%s"\n\t"model" "models/mapobjects/trees/%s/%s.obj"\n\t"origin" "0 0 2000"\n%s\t"classname" "misc_vegetation"\n}\n'
-               % (i + 1, 2 * HALF, 2 * HALF, g(d), m, m, '' if CELL is None else '\t"cell" "%d"\n' % CELL))
+               '\t"density" "%s"\n\t"model" "models/mapobjects/trees/%s/%s.obj"\n\t"origin" "0 0 2000"\n\t"classname" "misc_vegetation"\n}\n'
+               % (i + 1, 2 * HALF, 2 * HALF, g(d), m, m))
 for i in range(3):
     # the mask is the level's grass mask, charts/<map>/grass, and the colour map its ground, textures/<map>/ground, by default
     veg.append('{\n\t"seed" "%d"\n\t"radius" "300"\n\t"spacing" "1.565"\n\t"height" "0.3 0.75"\n\t"size" "%d %d"\n'
