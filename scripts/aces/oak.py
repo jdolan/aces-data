@@ -31,7 +31,7 @@ ACES = next((a for a in ARGS if os.path.isdir(a)), os.path.join(os.path.dirname(
 ONLY = [a for a in ARGS if not a.endswith('.glb') and not os.path.isdir(a)]
 
 FAR_PIXELS = 1024                        # the far picture's width
-LOD_DISTANCE = 80                        # metres, past which the renderer draws the far model
+LOD_DISTANCE = 60                        # metres, past which the renderer draws the far model
 LEAF_LIFT = 0.25                         # how far the leaf cards' normals lean up from straight out of the crown's middle
 BARE = None                              # a season without leaves
 
@@ -255,10 +255,30 @@ def thin_bark(obj, limit, material):
     obj.data = mesh
 
 
-def write_far(out, name, material, width, centre, yaw, widen):
-    """Three quads through the middle, 60 degrees apart, both windings, as the trees were, at the tree's width."""
+TOP_PIXELS = 512                         # the picture of the crown from above, beneath the side picture in the same texture
+DOME = 0.08                              # how far the card from above rises at its middle, in its width
+
+
+def top_card(width, centre, height):
+    """The card from above: a square of the crown's width, horizontal at its widest, raised a little at its middle into a dome of
+    eight triangles, so that it does not show as a plate when seen across the crown. Returns its vertices, with UVs in the square
+    of its picture, 0 to 1."""
+    h = width / 2.0
+    ring = [(-h, -h), (0.0, -h), (h, -h), (h, 0.0), (h, h), (0.0, h), (-h, h), (-h, 0.0)]
+    pts = [(0.0, 0.0)] + ring
+    pos = [(centre[0] + x, height + DOME * width * (1.0 - max(abs(x), abs(z)) / h), centre[1] + z) for x, z in pts]
+    uv = [(x / width + 0.5, -z / width + 0.5) for x, z in pts]
+    fan = [(0, 1 + k, 1 + (k + 1) % 8) for k in range(8)]
+    return pos, uv, fan
+
+
+def write_far(out, name, material, width, centre, yaw, widen, side, card=None, turn=None):
+    """Three quads through the middle, 60 degrees apart, both windings, as the trees were, at the tree's width, and a card from
+    above. `side` is the share of the picture's height that the side picture takes, from the top; `card` is the card's vertices
+    from top_card, turned and stretched by `turn`, for a variant."""
     r = width / 2.0 * widen
-    pos, uv, nrm, tris = [], [(0.0, 0.0), (1.0, 0.0), (1.0, 1.0), (0.0, 1.0)], [], []
+    v0 = 1.0 - side
+    pos, uv, nrm, tris = [], [(0.0, v0), (1.0, v0), (1.0, 1.0), (0.0, 1.0)], [], []
     out_n = 1.0 / math.sqrt(1.0 + LEAF_LIFT * LEAF_LIFT)
     for k in range(3):
         a = math.radians(60.0 * k + yaw)
@@ -272,10 +292,35 @@ def write_far(out, name, material, width, centre, yaw, widen):
         i = first
         tris += [[(i, 0, i), (i + 1, 1, i + 1), (i + 2, 2, i + 2)], [(i, 0, i), (i + 2, 2, i + 2), (i + 3, 3, i + 3)],
                  [(i, 0, i), (i + 2, 2, i + 2), (i + 1, 1, i + 1)], [(i, 0, i), (i + 3, 3, i + 3), (i + 2, 2, i + 2)]]
+    sides = len(pos)
+    if card is not None:
+        cpos, cuv, fan = card
+        move = turn or (lambda x, z: (x, z))
+        cx, cz = move(cpos[0][0], cpos[0][2])
+        first, first_uv = len(pos), len(uv)
+        for (x, y, z), (u, v) in zip(cpos, cuv):
+            x, z = move(x, z)
+            pos.append((x, y, z))
+            # in the atlas: the picture's left half, in the rows beneath the side picture
+            uv.append((u * 0.5, v * (1.0 - side)))
+            # up and outward from the middle of the crown, as the side cards are lit, and straight up at its middle
+            dx, dz = x - cx, z - cz
+            length = math.hypot(dx, dz)
+            share = min(1.0, length / (width / 2.0 * widen)) if length > 0.0 else 0.0
+            nx, nz = (dx / length * share, dz / length * share) if length > 0.0 else (0.0, 0.0)
+            ny = max(LEAF_LIFT, 1.0 - share)
+            n = math.sqrt(nx * nx + ny * ny + nz * nz)
+            nrm.append((nx / n, ny / n, nz / n))
+        for a, b, c in fan:
+            ia, ib, ic = first + a, first + b, first + c
+            ta, tb, tc = first_uv + a, first_uv + b, first_uv + c
+            # facing up, and facing down, from either side of the crown
+            tris.append([(ia, ta, ia), (ic, tc, ic), (ib, tb, ib)])
+            tris.append([(ia, ta, ia), (ib, tb, ib), (ic, tc, ic)])
     write_obj(os.path.join(out, name + '-lod.obj'),
-              '# a tree, far: three crossed quads of a picture of the near tree, by scripts/aces/oak.py', pos, uv, nrm,
-              [(material, tris)])
-    return pos
+              '# a tree, far: three crossed quads and a card from above, of a picture of the near tree, by scripts/aces/oak.py',
+              pos, uv, nrm, [(material, tris)])
+    return pos[:sides]
 
 
 def check_far(name, far, xs, zs):
@@ -291,11 +336,10 @@ def check_far(name, far, xs, zs):
 
 
 def clean(out):
-    """Empties a species' folder of what it had, but for the far version's normal maps, which are not made here."""
+    """Empties a species' folder of what it had."""
     os.makedirs(out, exist_ok=True)
     for f in os.listdir(out):
-        if not ('lod' in f and f.endswith('_norm.png')):
-            os.remove(os.path.join(out, f))
+        os.remove(os.path.join(out, f))
 
 
 def make(name, spec):
@@ -422,6 +466,15 @@ def make(name, spec):
     zs = [p[2] for p in positions]
     width = max(max(xs) - min(xs), max(zs) - min(zs))
     centre = ((max(xs) + min(xs)) / 2.0, (max(zs) + min(zs)) / 2.0)
+    # the height at which the crown is widest, where the card from above lies
+    best, widest = -1.0, 0.5
+    for k in range(10, 95, 3):
+        y = k / 100.0
+        band = [p for p in positions if abs(p[1] - y) < 0.04]
+        if len(band) > 8:
+            reach = max(max(p[0] for p in band) - min(p[0] for p in band), max(p[2] for p in band) - min(p[2] for p in band))
+            if reach > best:
+                best, widest = reach, y
     far_w = FAR_PIXELS
     far_h = int(round(FAR_PIXELS / width))
     print('TREE %s: width %.3f of its height, far picture %d x %d' % (name, width, far_w, far_h))
@@ -468,6 +521,41 @@ def make(name, spec):
     cam.location = (foot.x + centre[0] / scale, foot.y - 100, foot.z + height / 2.0)
     cam.rotation_euler = (math.radians(90), 0, 0)
 
+    # from straight above, over the same middle, as wide as the crown
+    top_data = bpy.data.cameras.new('top')
+    top_data.type = 'ORTHO'
+    top_data.ortho_scale = width * height
+    top_data.clip_end = 1000
+    top = bpy.data.objects.new('top', top_data)
+    scene.collection.objects.link(top)
+    top.location = (foot.x + centre[0] / scale, foot.y - centre[1] / scale, foot.z + height + 10.0)
+    top.rotation_euler = (0, 0, 0)
+    side_rows = far_h
+    rows = side_rows + TOP_PIXELS
+    share = side_rows / float(rows)
+
+    def render_atlas(path):
+        # the side picture and the one from above, in one texture: the side one at the top, the other beneath it, to the left
+        pictures = []
+        for camera, size in ((cam, (far_w, far_h)), (top, (TOP_PIXELS, TOP_PIXELS))):
+            scene.camera = camera
+            scene.render.resolution_x, scene.render.resolution_y = size
+            scene.render.filepath = path + '.part.png'
+            bpy.ops.render.render(write_still=True)
+            image = bpy.data.images.load(path + '.part.png')
+            pictures.append(np.array(image.pixels[:], dtype=np.float32).reshape(size[1], size[0], 4))
+            bpy.data.images.remove(image)
+        os.remove(path + '.part.png')
+        atlas = np.zeros((rows, far_w, 4), dtype=np.float32)
+        atlas[TOP_PIXELS:, :, :] = pictures[0]
+        atlas[:TOP_PIXELS, :TOP_PIXELS, :] = pictures[1]
+        image = bpy.data.images.new('atlas', far_w, rows, alpha=True)
+        image.pixels.foreach_set(atlas.ravel())
+        image.filepath_raw = path
+        image.file_format = 'PNG'
+        image.save()
+        bpy.data.images.remove(image)
+
     # the seasons: the leaves of each turned to its colour, near and far; the bare ones are the twigs of the atlas, near and far
     base = np.array(padded.pixels[:], dtype=np.float32).reshape(padded.size[1], padded.size[0], 4)
     padded_bare = np.array(padded['bare'], dtype=np.float32).reshape(base.shape)
@@ -482,12 +570,12 @@ def make(name, spec):
         padded.filepath_raw = os.path.join(out, '%s-leaf%s.png' % (name, suffix))
         padded.file_format = 'PNG'
         padded.save()
-        scene.render.filepath = os.path.join(out, '%s-lod%s.png' % (name, suffix))
-        bpy.ops.render.render(write_still=True)
+        render_atlas(os.path.join(out, '%s-lod%s.png' % (name, suffix)))
 
     near_box = (min(xs), max(xs), min(zs), max(zs))
     lod_material = 'mapobjects/trees/%s/%s-lod' % (name, name)
-    check_far(name, write_far(out, name, lod_material, width, centre, 0.0, 1.0), xs, zs)
+    card = top_card(width, centre, widest)
+    check_far(name, write_far(out, name, lod_material, width, centre, 0.0, 1.0, share, card), xs, zs)
     if not os.path.exists(os.path.join(out, name + '-lod_norm.png')):
         flat_normal_map(os.path.join(out, name + '-lod_norm.png'))
     with open(os.path.join(out, name + '-lod.mat'), 'w') as f:
@@ -516,7 +604,10 @@ def make(name, spec):
         vzs = [p[2] for p in vpos]
         vwidth = max(max(vxs) - min(vxs), max(vzs) - min(vzs))
         vcentre = ((max(vxs) + min(vxs)) / 2.0, (max(vzs) + min(vzs)) / 2.0)
-        check_far(variant, write_far(vout, variant, 'mapobjects/trees/%s/%s-lod' % (name, name), vwidth, vcentre, yaw, 1.0), vxs, vzs)
+        # the card from above is the species' own, put where the variant's near tree is
+        vturn = lambda x, z: turn(x * sx, z * sz)
+        check_far(variant, write_far(vout, variant, 'mapobjects/trees/%s/%s-lod' % (name, name), vwidth, vcentre, yaw, 1.0, share,
+                                     (card[0], card[1], card[2]), vturn), vxs, vzs)
         with open(os.path.join(vout, 'model.cfg'), 'w') as f:
             f.write('{\n"type" "lod"\n"distance" "%d"\n}\n' % LOD_DISTANCE)
         print('TREE %s: variant %s, width %.3f' % (name, variant, vwidth))
