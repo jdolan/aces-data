@@ -22,7 +22,6 @@ UP_HEIGHT = 2.3          # upright: metres, the sprigs' tips included
 STRETCH = 1.2            # upright: taller than the artist's egg, so that 2.2 m stands above the ground at 1.7 m wide
 SINK = 0.3               # upright: how far the egg's narrow foot is sunk, below its lowest core point's height above ground
 FAR_SPRIGS = 40
-NEAR_WIDEN = 1.1         # the near core, sideways only, its sprigs carried with it, so that neighbours meet
 FAR_WIDEN = 1.3          # the far core, sideways only, to where the sprigs' leaves reach
 TARGET = (76, 95, 41)      # the bushes' summer green
 PULL = 2.0 / 3.0
@@ -98,14 +97,6 @@ def make_models(src, out, upright=True):
         N = vn @ base.T @ R.T
         keep = [f for f in sprig if np.mean([V[c[0], 1] for c in f]) > 0.02]
         # outwardness: how far a sprig's middle stands from the axis, against the core's radius there
-        sprigv = {c[0] for f in sprig for c in f}
-        Vw = V.copy()
-        Vw[corev, 0] *= NEAR_WIDEN; Vw[corev, 2] *= NEAR_WIDEN
-        if upright:
-            for f in sprig:                               # a sprig is carried by the widening of its middle, not stretched
-                m = np.mean([V[c[0]] for c in f], axis=0)
-                for c in f:
-                    Vw[c[0], 0] += (NEAR_WIDEN - 1) * m[0]; Vw[c[0], 2] += (NEAR_WIDEN - 1) * m[2]
         cy = V[corev, 1].mean()
         def radial(p):
             return np.hypot(p[0], p[2]) if upright else np.hypot(p[1] - cy, p[2])
@@ -116,6 +107,22 @@ def make_models(src, out, upright=True):
             near = [i for i in corev if abs(along(V[i]) - along(m)) < 0.12]
             rc = max(radial(V[i]) for i in near) if near else 0.7
             return radial(m) / max(rc, 0.15)
+        # the near model is the lod model's own core, the same vertices, with the sprigs where they stood on the artist's
+        # core, so that they are half sunk in the wider one; those that end up wholly inside it are deleted
+        Vn = V.copy()
+        keep_near = keep
+        if upright:
+            Vn[corev, 0] *= FAR_WIDEN
+            Vn[corev, 2] *= FAR_WIDEN
+            def inside(f):
+                for c in f:
+                    p = V[c[0]]
+                    near = [i for i in corev if abs(V[i, 1] - p[1]) < 0.12]
+                    rc = max(np.hypot(Vn[i, 0], Vn[i, 2]) for i in near) if near else 0.0
+                    if np.hypot(p[0], p[2]) >= rc * 0.97:
+                        return False
+                return True
+            keep_near = [f for f in keep if not inside(f)]
         far = sorted(keep, key=outward, reverse=True)[:FAR_SPRIGS]
         def tris(fs):
             t = []
@@ -124,14 +131,14 @@ def make_models(src, out, upright=True):
                     t.append([f[0], f[i], f[i + 1]])
             return t
         mat = 'mapobjects/hedge/hedge1/hedge1'
-        write(os.path.join(out, 'hedge%d.obj' % k), tris(core + keep), Vw if upright else V, vt, N, mat,
+        write(os.path.join(out, 'hedge%d.obj' % k), tris(core + keep_near), Vn if upright else V, vt, N, mat,
               'a laurel hedge, 2 m long, from Nobiax HedgeLongRound, by scripts/aces/laurel.py')
         Vf = V.copy()
         if upright:
             Vf[:, [0, 2]] *= FAR_WIDEN               # the bare core is thinner than the hedge with its sprigs
         write(os.path.join(out, 'hedge%d-lod.obj' % k), tris(core + far), Vf, vt, N, mat,
               'the same, its core and its most prominent sprigs')
-        counts['hedge%d' % k] = (len(tris(core + keep)), len(tris(core + far)))
+        counts['hedge%d' % k] = (len(tris(core + keep_near)), len(tris(core + far)))
         print('hedge%d: %d triangles, far %d; size x %.2f y %.2f..%.2f z %.2f' % (
             k, counts['hedge%d' % k][0], counts['hedge%d' % k][1], np.ptp(V[:, 0]), V[:, 1].min(), V[:, 1].max(), np.ptp(V[:, 2])))
     return counts
