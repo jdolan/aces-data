@@ -79,7 +79,7 @@ def ours(name):
         f = line.split()
         if len(f) > 1 and f[0] == "roughness":
             roughness = f[1]
-    steps = flow.build(name, s, DIRS, exists=lambda p: os.path.exists(os.path.join(MAPS, p)), roughness=roughness, share=0)
+    steps = flow.build(name, s, DIRS, exists=lambda p: os.path.exists(os.path.join(MAPS, p)), roughness=roughness, tiled=False)
     return [[(st.program, without_bridges(st.args)) for st in step.stages] for step in steps]
 
 
@@ -119,18 +119,24 @@ if __name__ == "__main__":
     unittest.main()
 
 
-class SharingTest(unittest.TestCase):
+class TiledGroundsTest(unittest.TestCase):
 
-    def test_the_seasons_of_a_picture_share_and_the_last_lets_go(self):
+    def test_the_grounds_are_one_step_that_a_process_paints_in_tiles(self):
         s = json.load(open(os.path.join(MAPS, "cappy.json")))
-        steps = flow.build("cappy", s, DIRS, exists=lambda p: True, share=4)
-        for prefix in ("ground-", "ring-"):
-            mine = [st for st in steps if st.name in [prefix + season for season in flow.SEASONS]]
-            self.assertEqual(len(mine), 4)
-            for st in mine:
-                args = st.stages[0].args
-                self.assertEqual(args[args.index("--share") + 1], "4")
-                self.assertEqual("--share-last" in args, st.name == prefix + flow.SEASONS[-1])
+        steps = flow.build("cappy", s, DIRS, exists=lambda p: True)
+        names = [st.name for st in steps]
+        self.assertIn("grounds", names)
+        self.assertEqual([n for n in names if n.startswith("ground-") or n in ["ring-" + season for season in flow.SEASONS]], [])
+        args = [st for st in steps if st.name == "grounds"][0].stages[0].args
+        self.assertEqual(args[:2], ["--tile", str(flow.TILE)])
+        self.assertEqual(args.count("--"), 8)
+        self.assertEqual(sum(1 for w in args if w == "--season"), 8)
+
+    def test_one_picture_is_a_step_of_its_own_when_it_is_asked_for(self):
+        s = json.load(open(os.path.join(MAPS, "cappy.json")))
+        steps = flow.build("cappy", s, DIRS, exists=lambda p: True, tiled=False)
+        self.assertIn("ground-summer", [st.name for st in steps])
+        self.assertNotIn("grounds", [st.name for st in steps])
 
 
 class BridgesLayerTest(unittest.TestCase):

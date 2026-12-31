@@ -19,6 +19,9 @@ import tempfile
 import time
 import json
 
+import threading
+painted_lock = threading.Lock()
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 
@@ -64,10 +67,41 @@ def own(args):
     raise BuildError("acemap has no %r" % args[0])
 
 
+PAINTED = None  # told of each picture of the grounds the moment it is in place: set by main, for quemap's early start
+
+
+def tiles(args):
+    """The map's grounds, in tiles, by one process: `args` are `--tile N`, then each picture's `terrainfu ground` arguments after a `--`."""
+    import argparse as ap
+    from terrainfu import ground, tiled
+    tile = int(args[args.index("--tile") + 1])
+    jobs = []
+    for chunk in split_jobs(args[2:]):
+        parser = ap.ArgumentParser()
+        ground.add_arguments(parser)
+        jobs.append(parser.parse_args(chunk))
+    # the cores, less two for quemap, which starts beside the last pictures
+    tiled.run(jobs, workers=max(1, (os.cpu_count() or 4) - 2), tile=tile, written=PAINTED)
+
+
+def split_jobs(words):
+    """`words` cut at each `--` into the commands between them."""
+    jobs, line = [], None
+    for w in words:
+        if w == "--":
+            line = []
+            jobs.append(line)
+        else:
+            line.append(w)
+    return jobs
+
+
 def call(program, args):
     """Runs one stage in this process, as its own program would run: its module's main, with `args`."""
     if program == "acemap":
         return own(args)
+    if program == "tiles":
+        return tiles(args)
     module = importlib.import_module(program)
     try:
         rc = module.main(args)
@@ -124,7 +158,6 @@ def main(argv=None):
     p.add_argument("--out", help="write the charts and the textures under this folder, as <out>/charts and <out>/textures, and not into the game's")
     p.add_argument("--pixels", type=int, default=flow.GROUND_PIXELS, help="the size of the map's ground, for a try (default: %(default)s); the ring's is not changed")
     p.add_argument("--ring-pixels", type=int, default=flow.RING_PIXELS, help="the size of the ring's ground, for a try (default: %(default)s)")
-    p.add_argument("--share", type=float, default=flow.SHARE_GB, help="GB that a picture's seasons may keep of what they share, 0 for none (default: %(default)s)")
     p.add_argument("--dry-run", action="store_true", help="print the steps and stop")
     a = p.parse_args(argv)
 
@@ -147,7 +180,8 @@ def main(argv=None):
     sys.path.insert(0, os.path.abspath(a.tools))
     try:
         options.check(name, settings)
-        steps = flow.build(name, settings, dirs, roughness=roughness(game, name), pixels=a.pixels, ring_pixels=a.ring_pixels, share=a.share)
+        steps = flow.build(name, settings, dirs, roughness=roughness(game, name), pixels=a.pixels, ring_pixels=a.ring_pixels,
+                           tiled=not wanted or not any(n.startswith(("ground-", "ring-")) for n in wanted))
     except ValueError as e:  # a setting that names nothing, or is not as it is to be written
         p.error(str(e))
     if wanted:
@@ -172,6 +206,14 @@ def main(argv=None):
     if wanted is None and not out:
         bsp = bspmod.Bsp(name, game, dirs.maps, a.pixels, a.ring_pixels, dirs.textures, clean=clean_map)
     ok = False
+    if bsp:
+        def painted(path):
+            """A picture of the grounds is in place: quemap may start once both summer pictures are."""
+            if os.path.basename(path) in ("ground-summer.jpg", "ring-summer.jpg") and bsp.painted_now(os.path.basename(path)):
+                with painted_lock:
+                    bsp.start(sys.stderr)
+        global PAINTED
+        PAINTED = painted
     try:
         for step in steps:
             t, cpu = time.time(), sum(os.times()[:2])

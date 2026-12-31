@@ -21,7 +21,7 @@ HEIGHT_DETAIL = "60"
 RING_SIZE = 64000
 RING_Z = "-500 1500"
 RING_PIXELS = 8192
-SHARE_GB = 6.0  # what the seasons of a picture may keep of what they share (terrainfu ground --share)
+TILE = 512  # the texels that a tile of the ground is painted in, the halo not counted (terrainfu tiled)
 RING_EASE = 350
 RING_SOFTEN = 0.8
 TREELINE_MARGIN = 800
@@ -84,13 +84,11 @@ def numbers(value, default=""):
     return value.split() if isinstance(value, str) else [str(x) for x in value]
 
 
-def sharing(season, share):
-    """What the seasons of a picture keep for one another: each keeps up to `share` GB, and the last lets it go."""
-    return ["--share", str(share)] + (["--share-last"] if season == SEASONS[-1] else []) if share else []
-
-
-def build(name, s, dirs, exists=os.path.exists, roughness=None, pixels=GROUND_PIXELS, ring_pixels=RING_PIXELS, share=SHARE_GB):
+def build(name, s, dirs, exists=os.path.exists, roughness=None, pixels=GROUND_PIXELS, ring_pixels=RING_PIXELS, tiled=True):
     """The steps of building map `name` from settings `s`, as a list of Step.
+
+    `tiled`: the grounds, the map's four seasons and the ring's, are one step, "grounds", painted in tiles by one process (terrainfu's `tiled`); without it each is a
+    step of its own, "ground-<season>" and "ring-<season>", painted whole by `terrainfu ground`, to try one picture.
 
     `exists` says whether a file is there, as the Makefile's `$(wildcard)` does, and `roughness` is the value of the ground material's `roughness`
     (what the Makefile reads from ground.mat with awk), or None. `pixels` is the size of the map's own ground, as the Makefile's GROUND_PIXELS is.
@@ -217,11 +215,12 @@ def build(name, s, dirs, exists=os.path.exists, roughness=None, pixels=GROUND_PI
             "--terrain", chart("terrain.png"), "--margin", str(TREELINE_MARGIN), "--front", img("world-front")] + rails)]))
 
     # the map's ground, a season at a time
+    pictures = []
     for season in SEASONS:
         out = texture("ground-%s.jpg" % season)
         args = ["ground", img("heightmap"), out, "--size", str(size), str(size), "--z-range"] + z + flags(s.get("ground"), dirs, "ground") + [
             "--season", season, "--terrain", img("terrain"), "--front", img("front"), "--city", img("city"), "--pixels", str(pixels),
-            "--specularmap", out[:-4] + "_spec.jpg"] + sharing(season, share)
+            "--specularmap", out[:-4] + "_spec.jpg"]
         if season == "summer":
             args += ["--normalmap", texture("ground_norm.jpg"), "--height-image", texture("ground_height.jpg"),
                      "--height-detail", str(s.get("detail") or HEIGHT_DETAIL), "--height-range"] + numbers(s.get("band"), HEIGHT_BAND) + [
@@ -236,7 +235,7 @@ def build(name, s, dirs, exists=os.path.exists, roughness=None, pixels=GROUND_PI
         if ring:
             args += ["--edge-ring-size", str(RING_SIZE), "--edge-ring-pixels", str(ring_pixels), "--edge-ease", str(RING_EASE),
                      "--edge-soften", str(RING_SOFTEN), "--treeline", chart("vegetation.png"), "--treeline-margin", str(TREELINE_MARGIN)]
-        steps.append(Step("ground-" + season, [Stage("terrainfu", args)]))
+        pictures.append(Step("ground-" + season, [Stage("terrainfu", args)]))
 
     # the ring's ground, painted again over the whole world
     if ring:
@@ -246,6 +245,14 @@ def build(name, s, dirs, exists=os.path.exists, roughness=None, pixels=GROUND_PI
                 s.get("ground"), dirs, "ground") + ["--season", season, "--terrain", img("world-terrain"), "--front", img("world-front"), "--front-coarse",
                 "--fields-size", str(size), str(size), "--pixels", str(ring_pixels)] + flags(s.get("roads"), dirs, "roads") + [
                 "--specularmap", out[:-4] + "_spec.jpg", "--edge-map", texture("ground-%s.jpg" % season), "--edge-ease", str(RING_EASE),
-                "--treeline", chart("vegetation.png"), "--treeline-margin", str(TREELINE_MARGIN)] + sharing(season, share)
-            steps.append(Step("ring-" + season, [Stage("terrainfu", args)]))
+                "--treeline", chart("vegetation.png"), "--treeline-margin", str(TREELINE_MARGIN)]
+            pictures.append(Step("ring-" + season, [Stage("terrainfu", args)]))
+    if tiled:
+        # one process paints them all, in tiles, the four seasons of a picture together: the stage's arguments are each picture's command, `--` between them
+        joined = []
+        for picture in pictures:
+            joined += ["--"] + picture.stages[0].args[1:]
+        steps.append(Step("grounds", [Stage("tiles", ["--tile", str(TILE)] + joined)]))
+    else:
+        steps += pictures
     return steps
