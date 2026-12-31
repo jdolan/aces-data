@@ -11,9 +11,10 @@ centre of that circle is the mesh's own, whatever the mesh holds within it; its 
 plane across it, is the mesh's wobble. A propeller's blades are not round, and are not checked, nor are the
 bolts and valves that sit on a wheel, whose circles are smaller than RADIUS.
 
-Usage: python3 scripts/aces/acaxes.py [--tolerance 0.001] [--fix-report] [aircraft ...]
+Usage: python3 scripts/aces/acaxes.py [--tolerance 0.001] [--fix] [aircraft ...]
   Prints each mesh that is off its axis by more than the tolerance, in metres, and exits 1 if there is one;
-  with no aircraft, every one. Needs numpy and scipy.
+  with no aircraft, every one. With --fix it moves each such mesh, across the axis only, by the distance that
+  puts the centre of its circle on the axis, in the OBJ file, and says so. Needs numpy and scipy.
 """
 import argparse, math, os, sys
 
@@ -151,6 +152,7 @@ def check(name, tolerance):
     directory = os.path.join(acjson.AIRCRAFT, name)
     data, _ = acjson.load(os.path.join(directory, 'aircraft.json'))
     bad = []
+    moves = {}
 
     def look(model, pivot, axis, what):
         path = os.path.join(directory, model)
@@ -164,6 +166,7 @@ def check(name, tolerance):
             found = round_mesh(pts)
             if found and np.linalg.norm(found[0]) > tolerance:
                 bad.append((name, model, what, np.linalg.norm(found[0]), found[1], found[0], mesh.mean(axis=0)))
+                moves.setdefault(model, []).append((mesh, found[0][0] * u + found[0][1] * v))
 
     # a propeller and what turns with it, about the x axis through its model's origin
     for p in data.get('propellers') or []:
@@ -175,20 +178,48 @@ def check(name, tolerance):
         if part.get('driver') == 'wheels' and part.get('model'):
             look(part['model'], [float(x) for x in part['pivot']], [float(x) for x in part['axis']], 'wheels')
 
-    return bad
+    return bad, moves, directory
+
+
+def fix(directory, model, moves):
+    """Moves the vertices of each mesh by minus its offset (in the aircraft's axes), in the OBJ file."""
+    shift = {}
+    for mesh, offset in moves:
+        for p in mesh:
+            shift[tuple(np.round(p, 5))] = offset
+    path = os.path.join(directory, model)
+    out = []
+    for line in open(path):
+        if line.startswith('v '):
+            w = line.split()
+            x, y, z = map(float, w[1:4])
+            off = shift.get((round(x, 5), round(z, 5), round(y, 5)))
+            if off is not None:
+                x, z, y = x - off[0], z - off[1], y - off[2]
+                line = ' '.join(['v', '%.6f' % x, '%.6f' % y, '%.6f' % z] + w[4:]) + '\n'
+        out.append(line)
+    open(path, 'w').write(''.join(out))
 
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('aircraft', nargs='*')
     ap.add_argument('--tolerance', type=float, default=TOLERANCE)
+    ap.add_argument('--fix', action='store_true')
     args = ap.parse_args()
 
     names = args.aircraft or sorted(n for n in os.listdir(acjson.AIRCRAFT)
                                     if os.path.exists(os.path.join(acjson.AIRCRAFT, n, 'aircraft.json')))
     bad = 0
     for name in names:
-        for n, model, what, off, radius, centre, middle in check(name, args.tolerance):
+        found, moves, directory = check(name, args.tolerance)
+        if args.fix:
+            for model, m in moves.items():
+                for f in (model, model.replace('.obj', '-lod.obj')):
+                    if os.path.exists(os.path.join(directory, f)):
+                        fix(directory, f, m)
+                        print('%s: %s moved %d mesh(es) onto its axis' % (name, f, len(m)))
+        for n, model, what, off, radius, centre, middle in found:
             bad += 1
             print('%s: %s (%s) is round about %.1f mm off its axis, in a circle of %.0f mm, at (%.4f, %.4f) across it' % (
                 n, model, what, 1000 * off, 1000 * radius, centre[0], centre[1]))
