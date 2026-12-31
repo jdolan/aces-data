@@ -234,6 +234,9 @@ def build(name, s, dirs, exists=os.path.exists, roughness=None, pixels=GROUND_PI
         if s.get("settled"):
             args += ["--map", mapfile, "--buildings", buildings, "--keep-off", scenario("_aerodromes.ent"), scenario("_guns.ent")]
         args += road_widths + rails
+        if s.get("bridges"):
+            # no road lies on the ground under a viaduct
+            args += ["--bridges", bridges_file]
         if ring:
             args += ["--edge-ring-size", str(RING_SIZE), "--edge-ring-pixels", str(ring_pixels), "--edge-ease", str(RING_EASE),
                      "--edge-soften", str(RING_SOFTEN), "--treeline", chart("vegetation.png"), "--treeline-margin", str(TREELINE_MARGIN)]
