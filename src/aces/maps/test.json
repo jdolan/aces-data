@@ -43,15 +43,16 @@
     "village_spur": 300,
     "village": [
       [
-        -1153,
-        1192
-      ],
-      [
         1105,
         1351
       ]
     ]
   },
   "chart_pixels": 1024,
-  "ground_pixels": 2048
+  "ground_pixels": 2048,
+  "terraces": {
+    "cobbles": true,
+    "walls": true,
+    "models": "$(GAME)/models/mapobjects/streets/test"
+  }
 }
