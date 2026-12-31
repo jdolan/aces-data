@@ -151,7 +151,7 @@ def main(argv=None):
     p.add_argument("--work", help="the folder for the run's images (default: a new temporary one, removed at the end)")
     p.add_argument("--keep", action="store_true", help="keep the run's folder")
     p.add_argument("--out", help="write the charts and the textures under this folder, as <out>/charts and <out>/textures, and not into the game's")
-    p.add_argument("--pixels", type=int, default=flow.GROUND_PIXELS, help="the size of the map's ground, for a try (default: %(default)s); the ring's is not changed")
+    p.add_argument("--pixels", type=int, default=None, help="the size of the map's ground, for a try (default: the map's `ground_pixels`, or %d); the ring's is not changed" % flow.GROUND_PIXELS)
     p.add_argument("--ring-pixels", type=int, default=flow.RING_PIXELS, help="the size of the ring's ground, for a try (default: %(default)s)")
     p.add_argument("--dry-run", action="store_true", help="print the steps and stop")
     a = p.parse_args(argv)
@@ -161,6 +161,7 @@ def main(argv=None):
     src = os.path.dirname(xcf)
     settings = json.load(open(os.path.join(src, name + ".json")))
     game = os.path.abspath(a.game)
+    a.pixels = a.pixels or settings.get("ground_pixels") or flow.GROUND_PIXELS
     os.environ.setdefault("MAP_MODEL_ROOT", game)  # mapfile.write_map gives each misc_model its model's bounds, mins and maxs
     output = os.path.abspath(a.output or os.path.join(ROOT, "build", "aces", "maps", name + ".map"))
     if os.path.basename(output) != name + ".map":

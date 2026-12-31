@@ -33,7 +33,7 @@ LAYER_OF = {("terrainfu", "brushes"): "terrain", ("terrainfu", "ring"): "ring", 
 BUILDERS = ("sceneryfu", "blockfu", "londonfu", "terracefu", "standinfu")
 
 # what a map's settings may say: any other is refused, not built differently
-KNOWN = set("chart_pixels name size half z xcf front ground band detail settled aerodromes roads bridges rails rails_grade rail_brushes skin terrain water "
+KNOWN = set("ground_pixels chart_pixels name size half z xcf front ground band detail settled aerodromes roads bridges rails rails_grade rail_brushes skin terrain water "
             "water_streams keys ruins buildings blocks houses terraces town survey ring ring_survey ring_heights ring_rivers ring_woods "
             "ring_world ring_z layers".split())
 
