@@ -15,7 +15,8 @@ linux/target/
 # `test`, the tiny map for trying a change on, is never shipped: what its build writes is ignored (and so is out of the manifest and the pk3s)
 target/aces/charts/test/
 target/aces/scenarios/test/
-target/aces/textures/test/
+target/aces/textures/test/*
+!target/aces/textures/test/ground.mat
 target/aces/models/mapobjects/rails/test/
 target/aces/models/mapobjects/streets/test/
 target/aces/map-test.pk3
