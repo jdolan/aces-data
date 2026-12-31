@@ -23,6 +23,15 @@ def size_of(path):
         return None
 
 
+def has_detail(path, name):
+    """Whether the ground material at `path` has a detail stage, `detail <name>/detail SIZE`."""
+    try:
+        with open(path) as f:
+            return re.search(r"^\s*detail\s+%s/detail\b" % re.escape(name), f.read(), re.M) is not None
+    except OSError:
+        return False
+
+
 def missing_ground(text, name):
     """The map's own ground or ring material, if quemap's log says it failed to load it, else None: its faces' texture coordinates are then made for the wrong picture."""
     found = re.search(r"Failed to (?:resolve|add) (%s/(?:ground|ring))\b" % re.escape(name), text)
@@ -35,19 +44,22 @@ class Bsp:
     def __init__(self, name, game, maps, pixels, ring_pixels, textures, clean=None):
         self.name, self.game, self.maps, self.textures = name, game, maps, textures
         self.wanted = {"ground-summer.jpg": (pixels, pixels), "ring-summer.jpg": (ring_pixels, ring_pixels)}
+        # a ground material with a detail stage names the detail map `<map>/detail`, which quemap lists in the BSP's assets: the painter writes it early in the run, and quemap must
+        # not read the folder before it has, or the map's .mf and its pk3 leave it out. It is painted by this run, not the last: whatever is on disk is stale
+        self.needs = {"detail.png"} if has_detail(os.path.join(textures, name, "ground.mat"), name) else set()
         self.clean = clean
         self.process = None
         self.painted = set()
         self.log = os.path.join(maps, name + ".log")
 
     def ready(self):
-        """Whether the two pictures of summer are there at the size that this run paints them."""
-        return all(size_of(os.path.join(self.textures, self.name, f)) == size for f, size in self.wanted.items())
+        """Whether the two pictures of summer are there at the size that this run paints them, and what this run paints first is painted."""
+        return self.painted >= self.needs and all(size_of(os.path.join(self.textures, self.name, f)) == size for f, size in self.wanted.items())
 
     def painted_now(self, picture):
         """Notes that the run has painted `picture`, a file name of summer's: they are then of the size that was wanted."""
         self.painted.add(picture)
-        return not self.process and self.painted >= set(self.wanted)
+        return not self.process and self.painted >= set(self.wanted) | self.needs
 
     def start(self, log):
         """Starts quemap on the .map, unless it is started. Cleans the .map's rounding first, as the root Makefile did."""

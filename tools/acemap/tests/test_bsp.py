@@ -23,3 +23,33 @@ class MissingGroundTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class DetailWaitTest(unittest.TestCase):
+    def setUp(self):
+        import tempfile
+        self.dir = tempfile.mkdtemp()
+        os.makedirs(os.path.join(self.dir, "m"))
+
+    def material(self, text):
+        with open(os.path.join(self.dir, "m", "ground.mat"), "w") as f:
+            f.write(text)
+
+    def test_a_detail_stage_is_found_by_its_map(self):
+        self.material("{\n\tdiffusemap m/ground\n\t{\n\t\ttexture aces/detail_ground\n\t\tdetail m/detail 4056\n\t}\n}\n")
+        self.assertTrue(bsp.has_detail(os.path.join(self.dir, "m", "ground.mat"), "m"))
+        self.assertFalse(bsp.has_detail(os.path.join(self.dir, "m", "ground.mat"), "other"))
+        self.assertFalse(bsp.has_detail(os.path.join(self.dir, "none.mat"), "m"))
+
+    def test_quemap_waits_for_the_detail_map_this_run_paints(self):
+        self.material("{\n\t{\n\t\tdetail m/detail 4056\n\t}\n}\n")
+        b = bsp.Bsp("m", self.dir, self.dir, 2, 2, self.dir)
+        self.assertFalse(b.painted_now("ground-summer.jpg"))
+        self.assertFalse(b.painted_now("ring-summer.jpg"))
+        self.assertTrue(b.painted_now("detail.png"))
+
+    def test_a_map_without_one_waits_for_the_summer_pair_alone(self):
+        self.material("{\n}\n")
+        b = bsp.Bsp("m", self.dir, self.dir, 2, 2, self.dir)
+        self.assertFalse(b.painted_now("ground-summer.jpg"))
+        self.assertTrue(b.painted_now("ring-summer.jpg"))

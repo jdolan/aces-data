@@ -13,6 +13,7 @@ import importlib
 import importlib.util
 import io
 import os
+import re
 import shutil
 import sys
 import tempfile
@@ -86,6 +87,9 @@ def tiles(args):
                 PAINTED(line[len("written "):].strip())
         else:
             sys.stderr.write(line)
+            # the painter writes the detail map while it plans, and says only how long it took
+            if PAINTED and re.search(r": detail map [0-9.]+ s", line):
+                PAINTED("detail.png")
     rc = proc.wait()
     if rc:
         raise BuildError("terrainfu tiles ended with %r" % rc)
@@ -205,7 +209,7 @@ def main(argv=None):
     if bsp:
         def painted(path):
             """A picture of the grounds is in place: quemap may start once both summer pictures are."""
-            if os.path.basename(path) in ("ground-summer.jpg", "ring-summer.jpg") and bsp.painted_now(os.path.basename(path)):
+            if os.path.basename(path) in ("ground-summer.jpg", "ring-summer.jpg", "detail.png") and bsp.painted_now(os.path.basename(path)):
                 with painted_lock:
                     bsp.start(sys.stderr)
         global PAINTED

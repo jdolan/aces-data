@@ -92,12 +92,13 @@ def without_bridges(args):
 
 
 def without_new(args):
-    # the detail map and the borders' lines are the painter's new outputs, which the old Makefile did not make
+    # the detail map and the borders' lines are the painter's new outputs, which the old Makefile did not make, and the bridges' file is what it clears the roads' paint
+    # from under them by
     out, skip = [], False
     for a in args:
         if skip:
             skip = False
-        elif a in ("--detail-image", "--borders-dat"):
+        elif a in ("--detail-image", "--borders-dat") or (a == "--bridges" and args[0] == "ground"):
             skip = True
         else:
             out.append(a)
