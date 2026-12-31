@@ -166,6 +166,15 @@ def main(argv=None):
     settings = json.load(open(os.path.join(src, name + ".json")))
     game = os.path.abspath(a.game)
     a.pixels = a.pixels or settings.get("ground_pixels") or flow.GROUND_PIXELS
+    if not a.dry_run and os.path.exists(os.path.join(game, "textures", name, "ground.mat")):
+        # the painter writes the detail map for every map, so its ground material draws it: before the grounds and the BSP, which read the material
+        mat = os.path.join(game, "textures", name, "ground.mat")
+        old = open(mat).read()
+        new = flow.with_detail_stage(old, name, settings["size"])
+        if new != old:
+            with open(mat, "w") as f:
+                f.write(new)
+            print("acemap %s: the ground material had no detail stage; added one (texture aces/detail_ground, %s/detail %s)" % (name, name, settings["size"]), file=sys.stderr)
     os.environ.setdefault("MAP_MODEL_ROOT", game)  # mapfile.write_map gives each misc_model its model's bounds, mins and maxs
     output = os.path.abspath(a.output or os.path.join(ROOT, "build", "aces", "maps", name + ".map"))
     if os.path.basename(output) != name + ".map":

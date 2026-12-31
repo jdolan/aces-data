@@ -175,3 +175,19 @@ class BridgesLayerTest(unittest.TestCase):
         self.assertIn("--road-width", made[0].args)
         bridgefu = [st for st in steps["map"].stages if st.program == "bridgefu"][0]
         self.assertEqual(bridgefu.args[1], made[0].args[2])
+
+
+class DetailStageTest(unittest.TestCase):
+    MAT = "{\n\tdiffusemap m/ground\n\t{\n\t\ttexture aces/aerial_grass_detail\n\t\tscale.s 1\n\t}\n}\n"
+
+    def test_a_material_without_one_gets_the_detail_stage_at_its_end(self):
+        got = flow.with_detail_stage(self.MAT, "m", 4056)
+        self.assertIn("\t\tdetail m/detail 4056\n", got)
+        self.assertTrue(got.startswith(self.MAT[:-2]) and got.endswith("\t}\n}\n"))
+        self.assertEqual(got.count("{"), 3)
+
+    def test_a_material_with_its_own_is_left_and_the_stage_is_added_once(self):
+        own = self.MAT[:-2] + "\t{\n\t\ttexture x\n\t\tdetail m/detail 99\n\t}\n}\n"
+        self.assertEqual(flow.with_detail_stage(own, "m", 4056), own)
+        once = flow.with_detail_stage(self.MAT, "m", 4056)
+        self.assertEqual(flow.with_detail_stage(once, "m", 4056), once)
