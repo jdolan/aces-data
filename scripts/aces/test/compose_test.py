@@ -150,10 +150,18 @@ for key, site in SITES.items():
     for name in ("forest", "forest-hedges", "forest-copses", "forest-orchards", "forest-riverside", "forest-roadside", "roads", "rails"):
         clear(name, field)
 
+# ---- the ravine is clear of woods and hedges, so that the viaduct is seen from far and flown under
+ravine_box = (np.abs(cols - RAV_C) <= 28) & (rows >= RAV_R0 - 25) & (rows <= RAV_R1 + 10)
+for name in ("forest", "forest-hedges", "forest-copses", "forest-orchards", "forest-riverside", "forest-roadside"):
+    clear(name, ravine_box)
+
 # ---- the second village's crossroads, west of the front; the first is Cappy's, NE
 VW = (110, 105)
 paint("roads", polyline([(VW[0] - 28, VW[1]), (VW[0] + 28, VW[1])], 1.6), color=(65535, 0, 0))
 paint("roads", polyline([(VW[0], VW[1] - 24), (VW[0], VW[1] + 28)], 1.6), color=(65535, 0, 0))
+
+CITY_R = 15
+paint("city", np.hypot(cols - VW[0], rows - VW[1]) <= CITY_R, color=(65535, 65535, 0))
 
 # ---- the viaduct: a deck across the ravine, 130 units, on the road below
 sys.path.insert(0, os.path.expanduser("~/Coding/quetoo-paint/src/tools"))
@@ -172,7 +180,24 @@ for c in range(3):
 paint("roads", polyline([(VW[0] + 28, VW[1]), (140, 135), (175, 135), (225, 128)], 1.6), color=(65535, 0, 0))
 
 # ---- the side road from the main road, over the fork's bridge and the front, to the west field
-paint("roads", polyline([(400, 385), (360, 378), (330, 373), (317, 373), (250, 385), (150, 395), (60, 402), (44, 430)], 1.6), color=(65535, 0, 0))
+paint("roads", polyline([(420, 380), (400, 385), (360, 378), (330, 373), (317, 373), (250, 385), (150, 395), (60, 402), (44, 430)], 1.6), color=(65535, 0, 0))
+
+# ---- a stretch of the river's south bank at 50 degrees, 300 m (38 pixels) long, for the bare rock: the ground rises 1.2 units for each unit across, to 80 units over the water
+water_now = (L["water"][..., 3] > 0)
+BANK_C0, BANK_C1 = 70, 108
+for c in range(BANK_C0, BANK_C1):
+    wr = np.nonzero(water_now[:, c])[0]
+    if not len(wr):
+        continue
+    r_edge = wr.max()
+    surface_v = height[r_edge, c]
+    for k in range(1, 14):
+        r = r_edge + k
+        if r >= N:
+            break
+        target = surface_v + min(1.2 * k * U, 80.0) / (Z_HIGH - Z_LOW) * 65535
+        w = min(1.0, (c - BANK_C0) / 5.0, (BANK_C1 - 1 - c) / 5.0)   # eased at the stretch's ends
+        height[r, c] = max(height[r, c], surface_v + (target - surface_v) * w)
 
 heights = np.clip(height, 0, 65535).astype(np.uint16)
 H = L["heightmap"]
