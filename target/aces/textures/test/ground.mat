@@ -20,7 +20,7 @@
 		fade 15 50
 	}
 	{
-		texture aces/gravel_chalk
+		texture aces/detail_ground
 		detail test/detail 4056
 		blend src_alpha one_minus_src_alpha
 		fade 150 400
