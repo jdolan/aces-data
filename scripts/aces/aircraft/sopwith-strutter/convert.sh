@@ -49,6 +49,11 @@ trap '"$PYTHON" -I -B "$Q/scripts/aces/acsaved.py" sopwith-strutter' EXIT    # t
 # what the source leaves hanging in the air (NOTES.md, 29 December): the undercarriage's legs carried up into the
 # fuselage and the lower wing, the tail's cables led in and made fast, the wires that came out of the cabane cut back
 "$PYTHON" -I "$Q/scripts/aces/acmend.py" $NAME
+# the Camel's Vickers in place of its plain one (#1321)
+"$PYTHON" -I "$Q/scripts/aces/acborrow.py" $NAME
+# the instruments and controls: the Triplane's panel, throttle and trimming wheel, where the board's own dials, 6 cm
+# behind its plywood, were never seen (NOTES.md, #1321)
+"$PYTHON" -I "$Q/scripts/aces/acfittings.py" $NAME
 # the ambient occlusion of what ships: whatever writes an OBJ again drops it
 "$PYTHON" -I "$Q/tools/aircraftfu/convert/acocclusion.py" $NAME
 # and what nobody can see goes, of every part (NOTES.md): 179,910 triangles to 137,072, about 24 minutes of the GPU

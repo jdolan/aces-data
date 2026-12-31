@@ -56,6 +56,13 @@ FITTINGS = {
         at={'panel': (None, 0.445, 0.0), 'throttle': (1.02, 0.38, 0.262),
             'trim': (1.00, 0.36, -0.268), 'stick': (1.03, 0.24, 0.0), 'rudder': (1.38, 0.07, 0.0)},
         floor=-0.05),
+    # the 1½ Strutter's board is a plain plywood sheet with its three dials 6 cm behind it; its own stick and rudder
+    # bar stay (skip), and the panel, throttle and trimming wheel are the Triplane's
+    'sopwith-strutter': dict(
+        remove=(('dials', None),),
+        firewall=2.455, scale=0.65, skip=('stick', 'rudder'),
+        at={'panel': (None, 0.32, 0.0), 'throttle': (2.41, 0.29, 0.26), 'trim': (2.39, 0.27, -0.268)},
+        floor=-0.30),
     # the Pup's fuselage, and its cockpit, a little lower in the model; its own stick and rudder bar go, the bar from
     # ahead of the cockpit's front wall, where it could not be seen, and the Triplane's stand on its floor
     'sopwith-triplane': dict(
@@ -126,6 +133,8 @@ def fit(name):
     lines = {'v': [], 'vt': [], 'vn': []}
     new = {}
     for group, (materials, lo, hi) in GROUPS.items():
+        if group in cfg.get('skip', ()):
+            continue
         picked = [(m, f) for m, its in faces.items() for f in its if m.split('/')[-1] in materials]
         taken = []
         for part in pieces([['%d' % (c[0] + 1) for c in f] for _, f in picked], at):

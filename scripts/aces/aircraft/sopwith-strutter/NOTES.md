@@ -17,7 +17,7 @@ metals.py, acocclusion):
   check_g_aces on 41bc448b).
 
 **Left to do,** worst first:
-1. Cockpit: no instrument shows from the eye: the source's three dials lie at up 0.33 on a board at x 2.5, 0.43 m below
+1. (DONE 31 Dec, #1321: the Triplane's panel, throttle and trimming wheel by acfittings.py, panel up 0.32 at the plywood board's face, its own stick and rudder bar kept; the shipped, thinned OBJ was fitted in place and the new vertices given the median shade of the six nearest baked ones, as a full convert.sh no longer runs here: it names scripts/aces/acjson.py, which is in tools/aircraftfu/convert now. convert.sh has the acfittings step for the next full run.) Cockpit: no instrument shows from the eye: the source's three dials lie at up 0.33 on a board at x 2.5, 0.43 m below
    and 0.42 m ahead of the eye (about 45 degrees down), under the coaming. A board raised to up ~0.52 needs `PANEL` in
    spec.py (mgg8.py `panel()` builds one) and a look from the seat; not tried. The woodwork is now the dark ply `cabin`.
 2. Geometry: the Clerget's pushrods are square sticks; one tail control wire ends short of the fuselage skin (view 05,
