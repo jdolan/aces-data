@@ -397,6 +397,94 @@ def dials(name):
     print('%s: its own %s for the Albatros\'s instruments' % (name, cfg['own']))
 
 
+# The Albatros D.III's control stick, its rudder bar and its compass, for the German aircraft with a broomstick: each
+# part is the faces of a material of the donor whose centres lie in a box (low corner, high corner; the OBJ's axes: nose, up,
+# left), moved without turning by `move`. `remove` is the aircraft's own stick: the pieces of a material whose bounding
+# box's middle lies in a box and which are smaller than `under` along every axis, which go.
+STICKS = {
+    'rumpler-c4': dict(
+        move=(0.05, -0.02, 0.0),
+        remove=dict(material='wire', box=((1.40, -0.45, -0.10), (1.60, 0.40, 0.10)), under=0.7)),
+    'aeg-g4': dict(
+        move=(1.05, -0.33, -0.12),
+        remove=dict(material='casting', box=((2.40, -0.50, -0.25), (2.60, 0.10, 0.0)), under=0.9)),
+}
+FITTINGS = (
+    # the stick and its grips, the rudder bar and its heels (the floor rails beside them are left: their pictures are stretched)
+    ('int-wood', (1.395, -0.36, -0.10), (1.475, 0.45, 0.10)),
+    ('int-wood', (1.40, -0.31, -0.36), (1.46, -0.25, 0.36)),
+    ('int-wood', (1.50, -0.34, -0.17), (1.605, -0.20, 0.17)),
+)
+
+
+def stick(name):
+    """Takes an aircraft's own control stick out of its airframe, and sets the Albatros's, with its rudder bar, there."""
+    cfg = STICKS[name]
+    donor = 'albatros-d3'
+    folder = os.path.join(MODELS, 'aircraft', name)
+    path = os.path.join(folder, name + '.obj')
+    sheet = 'aircraft/%s/int-wood' % donor
+    if any(l.rstrip('\n') == 'usemtl ' + sheet for l in open(path)):
+        print('%s: the Albatros stick is there' % name)
+        return
+    v, vt, vn, faces = parse(os.path.join(MODELS, 'aircraft', donor, donor + '.obj'))
+    at = np.array([p[:3] for p in v])
+    chosen = {}
+    for m, lo, hi in FITTINGS:
+        for i, f in enumerate(faces['aircraft/%s/%s' % (donor, m)]):
+            c = np.mean([at[k[0]] for k in f], 0)
+            if np.all(c >= lo) and np.all(c <= hi):
+                chosen[(m, i)] = f
+    move = np.array(cfg['move'])
+
+    body, rest = read_obj(path)
+    counts = {k: sum(1 for l in body if l.startswith(k + ' ')) for k in ('v', 'vt', 'vn')}
+    lines = {'v': [], 'vt': [], 'vn': []}
+    index = {'v': {}, 'vt': {}, 'vn': {}}
+    new = {}
+
+    def point(kind, i):
+        if i not in index[kind]:
+            if kind == 'v':
+                lines[kind].append('v %.5f %.5f %.5f' % tuple(np.array(v[i][:3]) + move) + ''.join(' %g' % g for g in v[i][3:]))
+            elif kind == 'vt':
+                lines[kind].append('vt %.6f %.6f' % tuple(vt[i]))
+            else:
+                lines[kind].append('vn %.5f %.5f %.5f' % tuple(vn[i]))
+            index[kind][i] = counts[kind] + len(lines[kind])
+        return index[kind][i]
+
+    for (m, _), face in chosen.items():
+        new.setdefault('aircraft/%s/%s' % (donor, m), []).append('f ' + ' '.join(
+            '%d/%d/%d' % (point('v', k[0]), point('vt', k[1]), point('vn', k[2])) for k in face))
+
+    # the aircraft's own stick
+    rm = cfg['remove']
+    own = np.array([[float(a) for a in s.split()[1:4]] for s in body if s.startswith('v ')])
+    mine, material = [], None
+    for i, s in enumerate(body):
+        if s.startswith('usemtl '):
+            material = s.split()[1]
+        elif s.startswith('f ') and material.split('/')[-1] == rm['material']:
+            mine.append((i, s.split()[1:]))
+    gone = set()
+    for part in pieces([f for _, f in mine], own):
+        q = own[[int(c.split('/')[0]) - 1 for k in part for c in mine[k][1]]]
+        mid, size = (q.min(0) + q.max(0)) / 2, q.max(0) - q.min(0)
+        if np.all(mid >= rm['box'][0]) and np.all(mid <= rm['box'][1]) and size.max() < rm['under']:
+            gone.update(mine[k][0] for k in part)
+            print('  its own stick piece: %d faces at %s, size %s' % (len(part), np.round(mid, 2), np.round(size, 2)))
+    out = [s for i, s in enumerate(body) if i not in gone]
+    switches = [i for i, s in enumerate(out) if s.startswith('usemtl ')] + [len(out)]
+    empty = {i for i, after in zip(switches, switches[1:]) if not any(s.startswith('f ') for s in out[i:after])}
+    out = [s for i, s in enumerate(out) if i not in empty]
+    for k in ('v', 'vn'):
+        last = max(i for i, l in enumerate(out) if l.startswith(k + ' ')) + 1
+        out[last:last] = lines[k]
+    write_obj(path, out, rest, counts['vt'], lines['vt'], new)
+    print('%s: %d faces of its own stick for the Albatros\'s %d' % (name, len(gone), len(chosen)))
+
+
 def discard(name, materials=None):
     """Removes the textures of the aircraft's own guns that no face or material wears now."""
     folder = os.path.join(MODELS, 'aircraft', name)
@@ -509,5 +597,7 @@ if __name__ == '__main__':
         rearm(sys.argv[1])
     if sys.argv[1] in DIALS:
         dials(sys.argv[1])
+    if sys.argv[1] in STICKS:
+        stick(sys.argv[1])
     for kind in REGUNNED.get(sys.argv[1], ()):
         regun(sys.argv[1], kind)

@@ -57,3 +57,7 @@ that was baked for it.
 The airspeed dial, the clock and the gauge on the pilot's board are not this model's own (it had plain clock faces): they are
 the Albatros D.III's (models-albatros-d3.txt), set there by scripts/aces/acborrow.py, drawing that aircraft's
 instruments texture, under its licence, models-albatros-d3.license.txt.
+
+The control stick, with its grips, and the rudder bar are not this model's own (it had a plain rod): they are the
+Albatros D.III's (models-albatros-d3.txt), set there by scripts/aces/acborrow.py, drawing that aircraft's int-wood
+texture, under its licence, models-albatros-d3.license.txt.
