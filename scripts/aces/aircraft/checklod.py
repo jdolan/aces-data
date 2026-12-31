@@ -59,8 +59,11 @@ def render_check(names, span=400):
         out = subprocess.run([blender, '-b', '-P', os.path.join(here, 'lodrender.py'), '--', name],
                              capture_output=True, text=True, env=env).stdout
         rows = collections.defaultdict(list)
+        lit = {}
         for line in out.splitlines():
             w = line.split()
+            if w[:1] == ['LODLIT']:
+                lit[w[2]] = float(w[3])
             if w[:1] == ['LODCHECK']:
                 rows[w[2]].append((w[3], float(w[4]), float(w[5]), float(w[6])))
         if not rows:
@@ -78,6 +81,9 @@ def render_check(names, span=400):
                 bad = [v for v, a, d, w in views if not AREA[0] <= a <= AREA[1] or d > DIFF_VIEW or w > WRONG]
                 mean = sum(d for _, _, d, _ in views) / len(views)
                 good = not bad and mean <= DIFF_MEAN
+            if level in lit and abs(lit[level] - 1) > 0.25:       # lit from above, its mean brightness within 25% of the full model's
+                good = False
+                bad.append('lit %.2f' % lit[level])
             ok = ok and good
             print('%-22s %-5s %s  area %.2f-%.2f  diff mean %.1f max %.1f  wrong max %.3f  %s' % (
                 name, level, 'ok  ' if good else 'FAIL', min(a for _, a, _, _ in views), max(a for _, a, _, _ in views), mean,

@@ -180,6 +180,21 @@ def main():
                 win = (c[k:, k:] - c[:-k, k:] - c[k:, :-k] + c[:-k, :-k]) / (k * k)
                 hot = float(win.max())
                 print('LODCHECK %s %s %s %.4f %.2f %.4f %.1f' % (name, suffix, view, b.sum() / max(1, a.sum()), diff, wrong, hot), flush=True)
+            if view == 'above':
+                # one lit picture, the light on the surfaces' normals as the file gives them: a piece with its normals inward,
+                # or down, is drawn dark, which the flat pictures above do not show
+                scene.display.shading.light = 'STUDIO'
+                lit = {}
+                for tag, objs in [('full', full)] + list(lows.items()):
+                    path = '%s/%s-lit-%s.png' % (tmp, name, tag)
+                    shoot(scene, cam, set(objs), dirv, extent, path)
+                    im = readpng(path)
+                    m = im[..., 3] > 0.5
+                    lit[tag] = float(im[..., :3][m].mean()) if m.any() else 0.0
+                scene.display.shading.light = 'FLAT'
+                for suffix in ('-lod', '-lod2'):
+                    if lows[suffix]:
+                        print('LODLIT %s %s %.4f' % (name, suffix, lit[suffix] / max(1e-6, lit['full'])), flush=True)
 
 
 main()
