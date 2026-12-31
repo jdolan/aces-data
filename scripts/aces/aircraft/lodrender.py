@@ -6,7 +6,7 @@ For each aircraft and each level the full model and the low one are drawn, in th
 each material), with no lighting and with back faces culled as the game does, from six sides (ahead, behind, left, right, above,
 below) in an orthographic view that fits the aircraft's longest side in SPAN pixels. Per view it prints the silhouette's
 area as a fraction of the full model's and the mean difference of colour over the pixels where either is drawn (0 to 255,
-after a one-pixel blur, so that an edge off by a hair is not counted); lines `LODCHECK <aircraft> <level> <view> <area> <diff>`.
+after a one-pixel blur, so that an edge off by a hair is not counted); lines `LODCHECK <aircraft> <level> <view> <area> <diff> <wrong>`, <wrong> being the share of those pixels that differ by over 80.
 """
 import json
 import math
@@ -170,7 +170,15 @@ def main():
                 ca, cb = flat(imgs['full']), flat(imgs[suffix])
                 union = a | b
                 diff = float(np.abs(ca - cb).mean(axis=2)[union].mean()) if union.any() else 0.0
-                print('LODCHECK %s %s %s %.4f %.2f' % (name, suffix, view, b.sum() / max(1, a.sum()), diff), flush=True)
+                # and the share of those pixels that are plainly wrong (a piece gone, a mark smeared): over 80 of 255
+                wrong = float((np.abs(ca - cb).mean(axis=2)[union] > 80).mean()) if union.any() else 0.0
+                # and the worst 24 x 24 window of all, where a roundel gone to five corners shows though it is a tiny share
+                d2 = np.abs(ca - cb).mean(axis=2)
+                c = d2.cumsum(axis=0).cumsum(axis=1)
+                k = 24
+                win = (c[k:, k:] - c[:-k, k:] - c[k:, :-k] + c[:-k, :-k]) / (k * k)
+                hot = float(win.max())
+                print('LODCHECK %s %s %s %.4f %.2f %.4f %.1f' % (name, suffix, view, b.sum() / max(1, a.sum()), diff, wrong, hot), flush=True)
 
 
 main()

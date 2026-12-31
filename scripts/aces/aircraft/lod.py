@@ -28,6 +28,7 @@ import meshoptimizer as mo
 ERROR = 0.015
 GUNS = ['gunsteel*', 'gun*', 'gun_*']
 COARSE = ['disc*', 'roundel*', 'cross*']
+FINE = ['cowl*']     # a cowling is a big visible skin that must not thin out
 STRUTS = ['steelwork*', 'spruce*', 'wood*']     # struts and spars: thin, and never the silhouette that matters
 PRUNE_SIZE = 0.3      # metres: a whole piece smaller than this in every direction is dropped
 BUDGET = 9000          # triangles an aircraft, under the 10,000 that were asked
@@ -39,7 +40,7 @@ LIVERY = None
 COARSE_STRUTS = True
 PILOT_MATERIALS = ['leather*', 'cloth*', 'canvas*', 'cockpit*', 'upholstery*', 'horsehair*', 'wicker*']
 FINE_DELETE = ['thread*', 'wire*', 'string*', 'woundstring*', 'rigging*', 'cable*', 'rivet*', 'bolt*', 'screw*',
-               'slot_screw*', 'nut*', 'sight*', 'tacho*', 'quadrant*', 'mkv*', 'markvaaltimeter*', 'panel*', 'asi*']
+               'slot_screw*', 'nut*', 'sight*', 'tacho*', 'quadrant*', 'mkv*', 'markvaaltimeter*', 'panel', 'asi*']
 # the two levels: the finer from 256 m (a pixel at 4K is 0.19 m), today's from 768 m
 LEVELS = {
     'lod': dict(suffix='-lod', distance=256, delete=FINE_DELETE, extra=False, error=0.008, prune=0.03, budget=15000,
@@ -55,7 +56,7 @@ HUB_ERROR = 0.12       # an engine and its cooling fins are not seen at a kilome
 # material patterns (fnmatch, on the name after its last slash) whose faces are not drawn at a kilometre
 DELETE = ['gunsteel*', 'gun*', 'thread*', 'wire*', 'string*', 'woundstring*', 'rigging*', 'cable*', 'glass*', 'celluloid*',
           'sight*', 'rivet*', 'bolt*', 'screw*', 'slot_screw*', 'nut*', 'asi*', 'tacho*', 'quadrant*', 'mkv*',
-          'markvaaltimeter*', 'panel*', 'wicker*', 'horsehair*', 'leather*']
+          'markvaaltimeter*', 'panel', 'wicker*', 'horsehair*', 'leather*']
 LEVELS['lod2']['delete'] = DELETE
 # per aircraft: more to delete
 EXTRA = {
@@ -127,13 +128,12 @@ _f.argtypes = [_P(ctypes.c_uint), _P(ctypes.c_uint), ctypes.c_size_t, _P(ctypes.
 _f.restype = ctypes.c_size_t
 
 
-def doubled(tris):
+def doubled(tris, P=None):
     """If most of a material's faces come twice, once in each winding, the single windings; else None."""
-    seen, ones = {}, []
+    seen = {}
     for a, b, c in tris:
         k = tuple(sorted((int(a), int(b), int(c))))
-        w = (int(a), int(b), int(c))
-        seen.setdefault(k, []).append(w)
+        seen.setdefault(k, []).append((int(a), int(b), int(c)))
     pairs = sum(1 for v in seen.values() if len(v) >= 2)
     if pairs < 0.6 * len(seen):
         return None
@@ -226,11 +226,13 @@ def build(parts, delete, error, extra=()):
     for mat, tris in groups.items():
         tris = np.array(tris, np.uint32)
         held = LIVERY is None or mat in LIVERY      # only where the livery paints marks need a seam be held
-        both = doubled(tris)               # a thin skin drawn with both windings: simplified as one, drawn again turned about
+        both = doubled(tris, P)               # a thin skin drawn with both windings: simplified as one, drawn again turned about
         if both is not None:
             tris = both
         if matches(mat, COARSE):          # roundels and crosses are flat discs on the wing: their rim need not hold
-            t = simplify_group(P, A, W, tris, error * 3, 0, held)
+            t = simplify_group(P, A, W, tris, error * 3, 1, True)      # a flat disc's rim is held: its picture is a plane map, exact inside
+        elif matches(mat, FINE):
+            t = tris                   # kept whole
         elif matches(mat, GUNS):           # the guns are stubs from 256 m: a pipe and a block
             t = simplify_group(P, A, W, tris, error * 8, None, held)
         elif COARSE_STRUTS and matches(mat, STRUTS):
@@ -446,7 +448,7 @@ def run_level(name, d, aj, jobs, internal, level, cfg):
             global LOCKNOW
             LOCKNOW = 0 if base.endswith('-hub') or FREE else LOCK     # an engine's fins need no seam held; at a coarse error nor does a wing's border
             e = error * scale
-            e = max(e, HUB_ERROR) if base.endswith('-hub') else (e * BODY_FACTOR if base == name else e)
+            e = max(e, HUB_ERROR) if base.endswith('-hub') else (min(e * BODY_FACTOR, 2 * cap) if base == name else e)     # a hull's two skins must not be one
             lines, n = build(paths, delete, e, extra if base == name else ())
             while lines is not None and n == 0 and e > 0.004:   # a part of small things all went: keep what the error allows
                 e /= 2
