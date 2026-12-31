@@ -190,7 +190,7 @@ def main(argv=None):
     try:
         options.check(name, settings)
         steps = flow.build(name, settings, dirs, roughness=roughness(game, name), pixels=a.pixels, ring_pixels=a.ring_pixels,
-                           tiled=not wanted or not any(n.startswith(("ground-", "ring-")) for n in wanted))
+                           tiled=flow.wants_tiles(wanted))
     except ValueError as e:  # a setting that names nothing, or is not as it is to be written
         p.error(str(e))
     if wanted:

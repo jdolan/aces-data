@@ -153,6 +153,14 @@ class TiledGroundsTest(unittest.TestCase):
         self.assertNotIn("grounds", [st.name for st in steps])
 
 
+class WantsTilesTest(unittest.TestCase):
+    def test_the_rings_other_steps_do_not_make_the_grounds_whole(self):
+        self.assertTrue(flow.wants_tiles(None))
+        self.assertTrue(flow.wants_tiles(["images", "ring-heights", "map", "ring-world", "treeline", "grounds"]))
+        self.assertFalse(flow.wants_tiles(["ground-summer"]))
+        self.assertFalse(flow.wants_tiles(["ring-world", "ring-winter"]))
+
+
 class BridgesLayerTest(unittest.TestCase):
 
     def test_the_chart_draws_the_same_bridges_that_bridgefu_builds(self):
