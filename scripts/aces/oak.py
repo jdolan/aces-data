@@ -45,21 +45,12 @@ SPECIES = {
     'elm1': dict(parts=('Object_67', 'Object_68'), bark=500, leaf=1000, texture=(1024, 2048),
                  mono=0.7, seasons={'summer': (62, 76, 30), 'autumn': (126, 101, 28), 'spring': (70, 88, 34), 'winter': BARE},
                  variants=[('elm2', 150, 1.08, 0.95)]),
-    'beech1': dict(parts=('Object_10', 'Object_11'), bark=400, leaf=1100, texture=(1024, 2048),
+    'beech1': dict(parts=('Object_10', 'Object_11'), fruit=False, bark=400, leaf=1100, texture=(1024, 2048),
                    seasons={'summer': (54, 63, 23), 'autumn': (137, 73, 22), 'spring': (56, 74, 24), 'winter': BARE},
                    variants=[('beech2', 120, 1.06, 1.00), ('beech3', 240, 0.94, 1.06)]),
     'apple1': dict(parts=('Object_4', 'Object_5'), bark=500, leaf=1000, texture=(1024, 1024),
                    seasons={'summer': (45, 54, 21), 'autumn': (150, 114, 30), 'spring': (73, 83, 50), 'winter': BARE},
                    variants=[]),
-    'pine1': dict(parts=('Object_52', 'Object_53'), bark=300, leaf=1295, texture=(1024, 1024),
-                  seasons={'summer': (35, 48, 31), 'winter': (44, 54, 42)},
-                  variants=[('pine2', 80, 1.08, 1.00), ('pine3', 170, 0.93, 1.05), ('pine4', 260, 1.00, 0.90)]),
-    'pine5': dict(parts=('Object_49', 'Object_50'), bark=300, leaf=1062, texture=(1024, 1024),
-                  seasons={'summer': (35, 46, 30), 'winter': (51, 59, 49)},
-                  variants=[('pine6', 90, 1.10, 1.00), ('pine7', 180, 0.92, 1.00), ('pine8', 300, 1.00, 1.10)]),
-    'fir1': dict(parts=('Object_46', 'Object_47'), bark=300, leaf=763, texture=(1024, 1024),
-                 seasons={'summer': (36, 48, 31), 'winter': (50, 59, 49)},
-                 variants=[('fir2', 140, 0.92, 0.95)]),
 }
 
 
@@ -80,7 +71,7 @@ def texture(material, kind):
     return (diffuse[0].image if diffuse else None), (normal[0].image if normal else None)
 
 
-def prepare_leaf(material, uvs, green, size, mono=0.0):
+def prepare_leaf(material, uvs, green, size, mono=0.0, fruit=False):
     """Turns the leaf picture to a mean colour, and pads it with transparent texels out to where its cards' UVs reach, which is
     beyond its edges: a card's corner that leaves the picture otherwise takes the texels of the opposite edge, or the edge's, and
     stands out as a dark triangle. Where it is transparent the colour is the leaves' green, so that the filtered edge is not dark.
@@ -90,6 +81,13 @@ def prepare_leaf(material, uvs, green, size, mono=0.0):
     px = np.array(diffuse.pixels[:], dtype=np.float32).reshape(h, w, 4)
 
     opaque = px[..., 3] > 0.5
+    if fruit:
+        # the fruit in the picture, red against the leaves, is painted over as leaf, by its brightness
+        red = opaque & (px[..., 0] > px[..., 1] * 1.25)
+        leafy = opaque & ~red
+        tone = px[..., :3][leafy].mean(axis=0)
+        lum = px[..., :3].mean(axis=2, keepdims=True) / px[..., :3][leafy].mean()
+        px[..., :3] = np.where(red[..., None], tone * lum, px[..., :3])
     # the winter's picture: the twigs of the atlas, which are what is left of it that is not leaf, in bark's grey brown, and a pixel
     # thicker, so that the mipmaps a distant tree is drawn from still hold them
     ratio = 0.88 * px[..., 1][opaque].mean() / px[..., 0][opaque].mean()
@@ -188,12 +186,15 @@ def thin_bark(obj, limit, material):
     count = len(obj.data.polygons)
     if count <= limit:
         return
+    placed = obj.matrix_world.copy()
     mod = obj.modifiers.new('thin', 'DECIMATE')
     mod.ratio = limit / float(count)
     mesh = bpy.data.meshes.new_from_object(obj.evaluated_get(bpy.context.evaluated_depsgraph_get()))
     mesh.materials.append(material)
     obj.modifiers.remove(mod)
     obj.data = mesh
+    # swapping the mesh in drops the object's place, which is where its vertices are
+    obj.matrix_world = placed
 
 
 def write_far(out, name, material, width, centre, yaw, widen):
@@ -241,8 +242,12 @@ def make(name, spec):
     # the trunk's foot and the whole's height, before anything is thinned
     wbark = [bark.matrix_world @ v.co for v in bark.data.vertices]
     wleaf = [leaf.matrix_world @ v.co for v in leaf.data.vertices]
-    foot = Vector((sum(v.x for v in wbark) / len(wbark), sum(v.y for v in wbark) / len(wbark), min(v.z for v in wbark)))
-    height = max(v.z for v in wbark + wleaf) - foot.z
+    low = min(v.z for v in wbark)
+    top = max(v.z for v in wbark + wleaf)
+    # the trunk's foot is where its lowest part is, not the middle of the limbs' reach
+    base = [v for v in wbark if v.z < low + 0.02 * (top - low)]
+    foot = Vector((sum(v.x for v in base) / len(base), sum(v.y for v in base) / len(base), low))
+    height = top - foot.z
     scale = 1.0 / height
     crown = Vector(np.mean([[v.x, v.y, v.z] for v in wleaf], axis=0))
     print('TREE %s: height %.2f m' % (name, height))
@@ -255,7 +260,7 @@ def make(name, spec):
     leaf_uv = np.array([d.uv[:] for d in leaf.data.uv_layers.active.data], dtype=np.float32)
     seasons = spec['seasons']
     summer = np.array(seasons['summer'], dtype=np.float32)
-    padded, leaf_uv = prepare_leaf(leaf_material, leaf_uv, seasons['summer'], spec['texture'][1], spec.get('mono', 0.0))
+    padded, leaf_uv = prepare_leaf(leaf_material, leaf_uv, seasons['summer'], spec['texture'][1], spec.get('mono', 0.0), spec.get('fruit', False))
 
     positions, uvs, normals, groups = [], [], [], []
     names = {}
@@ -287,6 +292,14 @@ def make(name, spec):
             tris.append(tri)
         groups.append(('mapobjects/trees/%s/%s-%s' % (name, name, key), tris))
         names[key] = bark_material if key == 'bark' else leaf_material
+
+    # the foot is the origin, or the tree is planted off its place
+    lowest = min(p[1] for p in positions)
+    feet = [p for p in positions if p[1] < lowest + 0.02]
+    fx, fz = sum(p[0] for p in feet) / len(feet), sum(p[2] for p in feet) / len(feet)
+    if abs(fx) > 0.02 or abs(fz) > 0.02:
+        raise SystemExit('%s stands %.3f %.3f off its origin' % (name, fx, fz))
+    print('TREE %s: foot %.4f %.4f' % (name, fx, fz))
 
     out = os.path.join(ACES, 'models', 'mapobjects', 'trees', name)
     clean(out)
