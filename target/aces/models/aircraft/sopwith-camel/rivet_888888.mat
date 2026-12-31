@@ -5,4 +5,5 @@
 	specularity 2.75
 	normalmap aircraft/sopwith-camel/rivet_888888_norm
 	specularmap aircraft/sopwith-camel/rivet_888888_spec
+	sky_reflection 1.0
 }

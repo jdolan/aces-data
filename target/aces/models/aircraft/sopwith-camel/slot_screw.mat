@@ -5,4 +5,5 @@
 	specularity 2.75
 	normalmap aircraft/sopwith-camel/slot_screw_norm
 	specularmap aircraft/sopwith-camel/slot_screw_spec
+	sky_reflection 1.0
 }
