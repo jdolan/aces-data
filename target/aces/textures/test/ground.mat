@@ -22,6 +22,7 @@
 	{
 		texture aces/gravel_chalk
 		detail test/detail 4056
+		color 0.62 0.6 0.51
 		blend src_alpha one_minus_src_alpha
 		fade 150 400
 	}
