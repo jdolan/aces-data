@@ -1,0 +1,6 @@
+Gravel 023, from ambientCG:
+https://ambientcg.com/a/Gravel023
+
+A packed, pale gravel, the 1K colour JPG as published, unchanged. The ground's detail stage (a material stage with
+`detail`) draws the roads' surface from it, close to the eye, at two scales that do not divide each other. Each
+season's material names the texture that suits it, and the roads of a map take their color from it.
