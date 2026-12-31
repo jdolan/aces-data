@@ -17,6 +17,7 @@ import shutil
 import sys
 
 import bpy
+import numpy as np
 from mathutils import Vector
 
 ARGS = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else []
@@ -28,7 +29,10 @@ PARTS = ('Object_70', 'Object_71')       # OakBark, OakBranchAtlas
 MATERIALS = {'OakBark': 'bark', 'OakBranchAtlas': 'leaf'}
 TEXTURE_MAX = 2048
 FAR_PIXELS = 1024                        # the far picture's width
-LOD_DISTANCE = 120                       # metres, past which the renderer draws the far model
+LOD_DISTANCE = 80                        # metres, past which the renderer draws the far model
+BARK_TRIANGLES = 800                     # the trunk and limbs, from the pack's 2,322
+LEAF_GREEN = (74, 91, 40)                # the mean of the old crossed-quads oak's leaves, which the pack's are turned to
+LEAF_LIFT = 0.25                         # how far the leaf cards' normals lean up from straight out of the crown's middle
 
 
 def save_image(image, path, size):
@@ -46,6 +50,49 @@ def texture(material, kind):
     normal = [n for n in nodes if n.label == 'NORMAL MAP' or 'normal' in n.name.lower()]
     diffuse = [n for n in nodes if n not in normal]
     return (diffuse[0].image if diffuse else None), (normal[0].image if normal else None)
+
+
+def prepare_leaf(material, uvs):
+    """Turns the leaf picture to the old oak's green, and pads it with transparent texels out to where its cards' UVs reach,
+    which is beyond its edges: a card's corner that leaves the picture otherwise takes the texels of the opposite edge, or the
+    edge's, and stands out as a dark triangle. Where it is transparent the colour is the leaves' green, so that the filtered
+    edge is not dark. Returns the padded image, and the UVs of the cards in it."""
+    diffuse, _ = texture(material, 'leaf')
+    w, h = diffuse.size
+    px = np.array(diffuse.pixels[:], dtype=np.float32).reshape(h, w, 4)
+
+    opaque = px[..., 3] > 0.5
+    mean = px[..., :3][opaque].mean(axis=0)
+    green = np.array(LEAF_GREEN, dtype=np.float32) / 255.0
+    px[..., :3] = np.clip(px[..., :3] * (green / mean), 0.0, 1.0)
+    px[~opaque & (px[..., 3] < 0.02), :3] = green
+
+    lo = np.minimum(uvs.min(axis=0), 0.0)
+    hi = np.maximum(uvs.max(axis=0), 1.0)
+    cw, ch = int(round((hi[0] - lo[0]) * w)), int(round((hi[1] - lo[1]) * h))
+    canvas = np.zeros((ch, cw, 4), dtype=np.float32)
+    canvas[..., :3] = green
+    x0, y0 = int(round(-lo[0] * w)), int(round(-lo[1] * h))
+    canvas[y0:y0 + h, x0:x0 + w] = px
+
+    image = bpy.data.images.new('leaf-padded', cw, ch, alpha=True)
+    image.colorspace_settings.name = 'sRGB'
+    image.pixels.foreach_set(canvas.ravel())
+    image.pack()
+    for node in material.node_tree.nodes:
+        if node.type == 'TEX_IMAGE' and node.image == diffuse:
+            node.image = image
+
+    # the UVs in the padded picture, which the canvas's size makes of the pack's
+    return image, (uvs - lo) / (hi - lo)
+
+
+def flat_normal_map(path):
+    image = bpy.data.images.new('flat', 4, 4, alpha=False)
+    image.pixels.foreach_set(np.tile(np.array([0.5, 0.5, 1.0, 1.0], dtype=np.float32), 16))
+    image.filepath_raw = path
+    image.file_format = 'PNG'
+    image.save()
 
 
 def write_obj(path, header, positions, uvs, normals, groups):
@@ -87,12 +134,27 @@ def main():
     scale = 1.0 / height
     print('OAK height %.2f m, %d vertices' % (height, len(allv)))
 
+    # the leaf cards' UVs reach beyond the picture: it is padded, and they are set in the padded one
+    leaf = bpy.data.objects[PARTS[1]]
+    leaf_mesh = leaf.data
+    leaf_uv = np.array([d.uv[:] for d in leaf_mesh.uv_layers.active.data], dtype=np.float32)
+    padded, leaf_uv = prepare_leaf(leaf.material_slots[0].material, leaf_uv)
+
+    # the crown's middle, which the leaves' normals point away from
+    crown = Vector(np.mean([[v.x, v.y, v.z] for v in world[PARTS[1]]], axis=0))
+
     positions, uvs, normals, groups = [], [], [], []
     names = {}
     for o in parts:
-        mesh = o.data
         mat = o.material_slots[0].material
         key = MATERIALS[mat.name]
+        mesh = o.data
+        if key == 'bark':
+            # the trunk and limbs, thinned: the twigs that the leaves hide are what goes
+            mod = o.modifiers.new('thin', 'DECIMATE')
+            mod.ratio = BARK_TRIANGLES / float(len(mesh.polygons))
+            mesh = bpy.data.meshes.new_from_object(o.evaluated_get(bpy.context.evaluated_depsgraph_get()))
+            print('OAK bark %d -> %d triangles' % (len(o.data.polygons), len(mesh.polygons)))
         mesh.calc_loop_triangles()
         normal_of = (lambda l: mesh.corner_normals[l].vector) if hasattr(mesh, 'corner_normals') else (lambda l: mesh.loops[l].normal)
         uv_layer = mesh.uv_layers.active.data
@@ -105,9 +167,16 @@ def main():
                 q = (p - foot) * scale
                 # Blender's Z up to the OBJ's Y up
                 positions.append((q.x, q.z, -q.y))
-                uv = uv_layer[loop].uv
-                uvs.append((uv.x, uv.y))
-                n = (m3 @ Vector(normal_of(loop))).normalized()
+                if key == 'leaf':
+                    uv = leaf_uv[loop]
+                    uvs.append((float(uv[0]), float(uv[1])))
+                    # foliage is lit as a whole crown: straight out from its middle, a little up
+                    n = (p - crown).normalized() + Vector((0, 0, LEAF_LIFT))
+                    n = n.normalized()
+                else:
+                    uv = uv_layer[loop].uv
+                    uvs.append((uv.x, uv.y))
+                    n = (m3 @ Vector(normal_of(loop))).normalized()
                 normals.append((n.x, n.z, -n.y))
                 tri.append((len(positions) - 1, len(uvs) - 1, len(normals) - 1))
             tris.append(tri)
@@ -121,15 +190,16 @@ def main():
               '# an oak, near: OakBark and OakBranchAtlas from Dari\'s Various Forest Assets Pack (CC BY 4.0), by scripts/aces/oak.py',
               positions, uvs, normals, groups)
 
-    # the textures, shrunk to 2048 at the most
+    # the textures, shrunk to 2048 at the most; the leaves' normal map is flat, for the crown to be lit by its vertices'
     for key, mat in names.items():
         diffuse, normal = texture(mat, key)
         for image, suffix in ((diffuse, ''), (normal, '_norm')):
-            if image is None:
+            if image is None or (key == 'leaf' and suffix):
                 continue
             w, h = image.size
             k = min(1.0, TEXTURE_MAX / max(w, h))
             save_image(image, os.path.join(out, '%s-%s%s.png' % (NAME, key, suffix)), (max(1, int(w * k)), max(1, int(h * k))))
+    flat_normal_map(os.path.join(out, '%s-leaf_norm.png' % NAME))
 
     for key, extra in (('bark', ('roughness 0.8\n\thardness 0.2\n\tspecularity 0.1\n')),
                        ('leaf', ('roughness 0.3\n\thardness 0\n\tspecularity 0.163265\n\tsurface "alpha_test"\n\talpha_test 0.5\n'))):
@@ -202,8 +272,9 @@ def main():
         pos += [(-dx, 0.0, -dz), (dx, 0.0, dz), (dx, 1.0, dz), (-dx, 1.0, -dz)]
         nx, nz = -math.sin(a), math.cos(a)
         # the crown is lit from every side: normals out from the trunk, tilted up
+        out_n = 1.0 / math.sqrt(1.0 + LEAF_LIFT * LEAF_LIFT)
         for sx in (-1.0, 1.0, 1.0, -1.0):
-            nrm.append((sx * math.cos(a) * 0.8, 0.6, sx * math.sin(a) * 0.8))
+            nrm.append((sx * math.cos(a) * out_n, LEAF_LIFT * out_n, sx * math.sin(a) * out_n))
         i = base
         tris += [[(i, 0, i), (i + 1, 1, i + 1), (i + 2, 2, i + 2)], [(i, 0, i), (i + 2, 2, i + 2), (i + 3, 3, i + 3)],
                  [(i, 0, i), (i + 2, 2, i + 2), (i + 1, 1, i + 1)], [(i, 0, i), (i + 3, 3, i + 3), (i + 2, 2, i + 2)]]
