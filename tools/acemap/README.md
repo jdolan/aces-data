@@ -24,7 +24,10 @@ acemap src/aces/maps/cappy.xcf --dry-run                                        
 python3 -m unittest discover -s tools/acemap/tests                                                # the tests (quetoo's venv has numpy)
 ```
 
-Steps: `images`, `ring-heights`, `map`, `terrain-chart`, `grass`, `chart`, `teams`, `ring-world`, `treeline`, `ground-<season>`, `ring-<season>`.
+Steps: `images`, `ring-heights`, `map`, `terrain-chart`, `grass`, `chart`, `teams`, `ring-world`, `treeline`, `grounds`, and, for one picture to try, `ground-<season>` and `ring-<season>`.
+`grounds` paints the four seasons of the map and of the ring in tiles, and it alone writes the detail map (`textures/<map>/detail.png`) and the borders' lines (`charts/<map>/borders.dat`). A
+`ground-<season>` step is the whole painter's and writes neither: `terrainfu ground` refuses `--detail-image` and `--borders-dat`. Name `grounds` for a bake, with the steps before it, and not a
+season's own steps.
 Run a later step alone and it reads what an earlier one made: from `--work` for the images, from the game's folder (or `--out`) for the charts.
 
 ## What a map needs beyond `acemap <map>.xcf`

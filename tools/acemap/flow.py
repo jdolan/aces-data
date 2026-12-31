@@ -106,6 +106,12 @@ def numbers(value, default=""):
     return value.split() if isinstance(value, str) else [str(x) for x in value]
 
 
+def wants_tiles(wanted):
+    """Whether the grounds are painted in tiles, the one step "grounds": unless `wanted`, the steps asked for, names a picture's own, "ground-summer" or "ring-winter" (`ring-heights`
+    and `ring-world` are other steps, and no reason to paint whole)."""
+    return not wanted or not any(n.partition("-")[0] in ("ground", "ring") and n.partition("-")[2] in SEASONS for n in wanted)
+
+
 def build(name, s, dirs, exists=os.path.exists, roughness=None, pixels=GROUND_PIXELS, ring_pixels=RING_PIXELS, tiled=True):
     """The steps of building map `name` from settings `s`, as a list of Step.
 
