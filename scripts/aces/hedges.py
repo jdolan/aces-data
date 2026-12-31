@@ -89,9 +89,9 @@ def wall_section(h, wl=0.0, wr=0.0, top_l=0.0, top_r=0.0, bulge=(0, 0, 0, 0, 0, 
     return L + R[::-1]
 
 
-def wall_piece(index, tumbled=False, end=False):
+def wall_piece(index, tumbled=False, end=False, half=False):
     rng = np.random.RandomState(1000 + index)
-    xs = [-1, -0.5, 0, 0.5, 1] if end else list(range(-4, 5))
+    xs = [-1, -0.5, 0, 0.5, 1] if end else list(range(-2, 3)) if half else list(range(-4, 5))
     stations = []
     for k, x in enumerate(xs):
         edge = k == 0 or (not end and k == len(xs) - 1)
@@ -160,7 +160,7 @@ def loose_stones(rng, centre, count, v, vt, tris):
 def make_wall(out):
     os.makedirs(out, exist_ok=True)
     names = [('wall1', dict(index=1)), ('wall2', dict(index=2)), ('wall3', dict(index=5)),
-             ('wall4', dict(index=3, tumbled=True)), ('wall-end', dict(index=4, end=True))]
+             ('wall4', dict(index=3, tumbled=True)), ('wall-half', dict(index=6, half=True)), ('wall-end', dict(index=4, end=True))]
     counts = {}
     for name, kw in names:
         stations = wall_piece(**kw)
