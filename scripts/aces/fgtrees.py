@@ -131,11 +131,10 @@ def place(img, box, canvas, fill):
 
 
 def write_obj(path, name, canvas, placed):
-    """Three quads through the trunk at 0, 60 and 120 degrees, each with both windings, one unit tall.
+    """Three quads through the trunk at 0, 60 and 120 degrees, one unit tall.
 
     The OBJ is Y-up, as the engine's loader expects; it swaps Y and Z. Normals point outward from the
-    trunk, tilted up, so that the crown reads as round and is lit from every side. Both windings
-    share their vertices and so their normals."""
+    trunk, tilted up, so that the crown reads as round and is lit from every side."""
     cw, ch = canvas
     x0, y0, pw, ph = placed
     u0, u1, v1 = x0 / cw, (x0 + pw) / cw, 1.0 - y0 / ch
@@ -161,8 +160,8 @@ def write_obj(path, name, canvas, placed):
         t = [1, 2, 3, 4]
         f = lambda a, b, c: 'f %d/%d/%d %d/%d/%d %d/%d/%d' % (
             v[a], t[a], v[a], v[b], t[b], v[b], v[c], t[c], v[c])
-        # counter-clockwise from the front, then from the back
-        lines += [f(0, 1, 2), f(0, 2, 3), f(0, 2, 1), f(0, 3, 2)]
+        # each once: an alpha-tested material is drawn from both sides
+        lines += [f(0, 2, 1), f(0, 3, 2)]
     with open(path, 'w') as fp:
         fp.write('\n'.join(lines) + '\n')
 

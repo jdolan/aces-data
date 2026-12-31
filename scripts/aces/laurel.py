@@ -9,6 +9,8 @@ lod versions, hedgeN-lod.obj, are the core and the few dozen sprigs that stand o
 
 Usage: python3 -I scripts/aces/laurel.py [SRC DIR] [target/aces]
 SRC DIR holds HedgeLongRound.obj, diffuse.tga and normal.tga (default ~/Coding/aces-sources/hedges/free-hedges/x/LongRound).
+
+The source's leaves are each a face to either side: run onesided.py on what this writes.
 """
 import math
 import os
