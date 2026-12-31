@@ -77,6 +77,9 @@ REGUNNED = {
     'sopwith-dolphin': dict(vickers=dict(materials=('gunsteel',), box=(1.4, 0.07, 0.14))),
     'sopwith-pup': dict(vickers=dict(materials=('gunsteel', 'jacket'), box=(1.45, 0.09, 0.14))),
     'sopwith-triplane': dict(vickers=dict(materials=('gunsteel',), box=(1.30, 0.13, 0.16))),
+    # the Strutter's is of 'steel', from its windscreen's frame (2.57) to its muzzle (3.66); the frame and the sight's post stand
+    # outside the box
+    'sopwith-strutter': dict(vickers=dict(materials=('steel',), box=(1.25, 0.095, 0.11))),
 }
 # an upright post among a gun's pieces is its sight, which stays, raised by what the new gun stands above the old
 SIGHT_UP = {'sopwith-pup': 0.05}
