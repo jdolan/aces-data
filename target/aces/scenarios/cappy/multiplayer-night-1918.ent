@@ -731,7 +731,7 @@ Closing two completes the objective; 20 objective points ends the match."
 
 // from _vegetation.ent
 {
-	"cell" "2048"
+	"cell" "1024"
 	"classname" "misc_vegetation"
 	"mask" "charts/cappy/vegetation"
 	"origin" "0 0 1000"
@@ -743,7 +743,7 @@ Closing two completes the objective; 20 objective points ends the match."
 }
 
 {
-	"cell" "2048"
+	"cell" "1024"
 	"classname" "misc_vegetation"
 	"mask" "charts/cappy/vegetation"
 	"origin" "0 0 1000"
@@ -755,7 +755,7 @@ Closing two completes the objective; 20 objective points ends the match."
 }
 
 {
-	"cell" "2048"
+	"cell" "1024"
 	"classname" "misc_vegetation"
 	"mask" "charts/cappy/vegetation"
 	"origin" "0 0 1000"
@@ -767,7 +767,7 @@ Closing two completes the objective; 20 objective points ends the match."
 }
 
 {
-	"cell" "2048"
+	"cell" "1024"
 	"classname" "misc_vegetation"
 	"mask" "charts/cappy/vegetation"
 	"origin" "0 0 1000"
@@ -779,7 +779,7 @@ Closing two completes the objective; 20 objective points ends the match."
 }
 
 {
-	"cell" "2048"
+	"cell" "1024"
 	"classname" "misc_vegetation"
 	"mask" "charts/cappy/vegetation"
 	"origin" "0 0 1000"
@@ -791,7 +791,7 @@ Closing two completes the objective; 20 objective points ends the match."
 }
 
 {
-	"cell" "2048"
+	"cell" "1024"
 	"classname" "misc_vegetation"
 	"mask" "charts/cappy/vegetation"
 	"origin" "0 0 1000"
@@ -803,7 +803,7 @@ Closing two completes the objective; 20 objective points ends the match."
 }
 
 {
-	"cell" "2048"
+	"cell" "1024"
 	"classname" "misc_vegetation"
 	"mask" "charts/cappy/vegetation"
 	"origin" "0 0 1000"
@@ -815,7 +815,7 @@ Closing two completes the objective; 20 objective points ends the match."
 }
 
 {
-	"cell" "2048"
+	"cell" "1024"
 	"classname" "misc_vegetation"
 	"mask" "charts/cappy/vegetation"
 	"origin" "0 0 1000"
@@ -827,7 +827,7 @@ Closing two completes the objective; 20 objective points ends the match."
 }
 
 {
-	"cell" "2048"
+	"cell" "1024"
 	"classname" "misc_vegetation"
 	"mask" "charts/cappy/vegetation"
 	"origin" "0 0 1000"
@@ -839,7 +839,7 @@ Closing two completes the objective; 20 objective points ends the match."
 }
 
 {
-	"cell" "2048"
+	"cell" "1024"
 	"classname" "misc_vegetation"
 	"mask" "charts/cappy/vegetation"
 	"origin" "0 0 1000"
@@ -851,7 +851,7 @@ Closing two completes the objective; 20 objective points ends the match."
 }
 
 {
-	"cell" "2048"
+	"cell" "1024"
 	"classname" "misc_vegetation"
 	"mask" "charts/cappy/vegetation"
 	"origin" "0 0 1000"
@@ -863,7 +863,7 @@ Closing two completes the objective; 20 objective points ends the match."
 }
 
 {
-	"cell" "2048"
+	"cell" "1024"
 	"classname" "misc_vegetation"
 	"mask" "charts/cappy/vegetation"
 	"origin" "0 0 1000"
@@ -875,7 +875,7 @@ Closing two completes the objective; 20 objective points ends the match."
 }
 
 {
-	"cell" "2048"
+	"cell" "1024"
 	"classname" "misc_vegetation"
 	"mask" "charts/cappy/vegetation"
 	"origin" "0 0 1000"
@@ -887,7 +887,7 @@ Closing two completes the objective; 20 objective points ends the match."
 }
 
 {
-	"cell" "2048"
+	"cell" "1024"
 	"classname" "misc_vegetation"
 	"mask" "charts/cappy/vegetation"
 	"origin" "0 0 1000"
@@ -899,7 +899,7 @@ Closing two completes the objective; 20 objective points ends the match."
 }
 
 {
-	"cell" "2048"
+	"cell" "1024"
 	"classname" "misc_vegetation"
 	"mask" "charts/cappy/vegetation"
 	"origin" "0 0 1000"
@@ -911,7 +911,7 @@ Closing two completes the objective; 20 objective points ends the match."
 }
 
 {
-	"cell" "2048"
+	"cell" "1024"
 	"classname" "misc_vegetation"
 	"mask" "charts/cappy/vegetation"
 	"origin" "0 0 1000"
@@ -923,7 +923,7 @@ Closing two completes the objective; 20 objective points ends the match."
 }
 
 {
-	"cell" "2048"
+	"cell" "1024"
 	"classname" "misc_vegetation"
 	"mask" "charts/cappy/vegetation"
 	"origin" "0 0 1000"
@@ -935,7 +935,7 @@ Closing two completes the objective; 20 objective points ends the match."
 }
 
 {
-	"cell" "2048"
+	"cell" "1024"
 	"classname" "misc_vegetation"
 	"mask" "charts/cappy/vegetation"
 	"origin" "0 0 1000"
@@ -947,7 +947,7 @@ Closing two completes the objective; 20 objective points ends the match."
 }
 
 {
-	"cell" "2048"
+	"cell" "1024"
 	"classname" "misc_vegetation"
 	"mask" "charts/cappy/vegetation"
 	"origin" "0 0 1000"
@@ -959,7 +959,7 @@ Closing two completes the objective; 20 objective points ends the match."
 }
 
 {
-	"cell" "2048"
+	"cell" "1024"
 	"classname" "misc_vegetation"
 	"mask" "charts/cappy/vegetation"
 	"origin" "0 0 1000"

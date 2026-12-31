@@ -162,7 +162,7 @@ low: they have brought machine guns too."
 	"snow" "0"
 }
 {
-	"cell" "2048"
+	"cell" "1024"
 	"classname" "misc_vegetation"
 	"mask" "charts/cappy/vegetation"
 	"origin" "0 0 1000"
@@ -174,7 +174,7 @@ low: they have brought machine guns too."
 }
 
 {
-	"cell" "2048"
+	"cell" "1024"
 	"classname" "misc_vegetation"
 	"mask" "charts/cappy/vegetation"
 	"origin" "0 0 1000"
@@ -186,7 +186,7 @@ low: they have brought machine guns too."
 }
 
 {
-	"cell" "2048"
+	"cell" "1024"
 	"classname" "misc_vegetation"
 	"mask" "charts/cappy/vegetation"
 	"origin" "0 0 1000"
@@ -198,7 +198,7 @@ low: they have brought machine guns too."
 }
 
 {
-	"cell" "2048"
+	"cell" "1024"
 	"classname" "misc_vegetation"
 	"mask" "charts/cappy/vegetation"
 	"origin" "0 0 1000"
@@ -210,7 +210,7 @@ low: they have brought machine guns too."
 }
 
 {
-	"cell" "2048"
+	"cell" "1024"
 	"classname" "misc_vegetation"
 	"mask" "charts/cappy/vegetation"
 	"origin" "0 0 1000"
@@ -222,7 +222,7 @@ low: they have brought machine guns too."
 }
 
 {
-	"cell" "2048"
+	"cell" "1024"
 	"classname" "misc_vegetation"
 	"mask" "charts/cappy/vegetation"
 	"origin" "0 0 1000"
@@ -234,7 +234,7 @@ low: they have brought machine guns too."
 }
 
 {
-	"cell" "2048"
+	"cell" "1024"
 	"classname" "misc_vegetation"
 	"mask" "charts/cappy/vegetation"
 	"origin" "0 0 1000"
@@ -246,7 +246,7 @@ low: they have brought machine guns too."
 }
 
 {
-	"cell" "2048"
+	"cell" "1024"
 	"classname" "misc_vegetation"
 	"mask" "charts/cappy/vegetation"
 	"origin" "0 0 1000"
@@ -258,7 +258,7 @@ low: they have brought machine guns too."
 }
 
 {
-	"cell" "2048"
+	"cell" "1024"
 	"classname" "misc_vegetation"
 	"mask" "charts/cappy/vegetation"
 	"origin" "0 0 1000"
@@ -270,7 +270,7 @@ low: they have brought machine guns too."
 }
 
 {
-	"cell" "2048"
+	"cell" "1024"
 	"classname" "misc_vegetation"
 	"mask" "charts/cappy/vegetation"
 	"origin" "0 0 1000"
@@ -282,7 +282,7 @@ low: they have brought machine guns too."
 }
 
 {
-	"cell" "2048"
+	"cell" "1024"
 	"classname" "misc_vegetation"
 	"mask" "charts/cappy/vegetation"
 	"origin" "0 0 1000"
@@ -294,7 +294,7 @@ low: they have brought machine guns too."
 }
 
 {
-	"cell" "2048"
+	"cell" "1024"
 	"classname" "misc_vegetation"
 	"mask" "charts/cappy/vegetation"
 	"origin" "0 0 1000"
@@ -306,7 +306,7 @@ low: they have brought machine guns too."
 }
 
 {
-	"cell" "2048"
+	"cell" "1024"
 	"classname" "misc_vegetation"
 	"mask" "charts/cappy/vegetation"
 	"origin" "0 0 1000"
@@ -318,7 +318,7 @@ low: they have brought machine guns too."
 }
 
 {
-	"cell" "2048"
+	"cell" "1024"
 	"classname" "misc_vegetation"
 	"mask" "charts/cappy/vegetation"
 	"origin" "0 0 1000"
@@ -330,7 +330,7 @@ low: they have brought machine guns too."
 }
 
 {
-	"cell" "2048"
+	"cell" "1024"
 	"classname" "misc_vegetation"
 	"mask" "charts/cappy/vegetation"
 	"origin" "0 0 1000"
@@ -342,7 +342,7 @@ low: they have brought machine guns too."
 }
 
 {
-	"cell" "2048"
+	"cell" "1024"
 	"classname" "misc_vegetation"
 	"mask" "charts/cappy/vegetation"
 	"origin" "0 0 1000"
@@ -354,7 +354,7 @@ low: they have brought machine guns too."
 }
 
 {
-	"cell" "2048"
+	"cell" "1024"
 	"classname" "misc_vegetation"
 	"mask" "charts/cappy/vegetation"
 	"origin" "0 0 1000"
@@ -366,7 +366,7 @@ low: they have brought machine guns too."
 }
 
 {
-	"cell" "2048"
+	"cell" "1024"
 	"classname" "misc_vegetation"
 	"mask" "charts/cappy/vegetation"
 	"origin" "0 0 1000"
@@ -378,7 +378,7 @@ low: they have brought machine guns too."
 }
 
 {
-	"cell" "2048"
+	"cell" "1024"
 	"classname" "misc_vegetation"
 	"mask" "charts/cappy/vegetation"
 	"origin" "0 0 1000"
@@ -390,7 +390,7 @@ low: they have brought machine guns too."
 }
 
 {
-	"cell" "2048"
+	"cell" "1024"
 	"classname" "misc_vegetation"
 	"mask" "charts/cappy/vegetation"
 	"origin" "0 0 1000"

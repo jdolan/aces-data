@@ -17,7 +17,7 @@ A map whose terrain is not yet built is given no heightmap, or `-`: it gets its 
 whose heights the table below has, which is what its build needs of a sortie.
 
 A map with a ring (see `terrainfu ring`) has blocks of 4096 units, so that its trees would be grouped, for drawing, by blocks four times
-as large as before: `--vegetation-cell 2048` gives each tree's misc_vegetation a "cell" of that many units, which the client groups them
+as large as before: `--vegetation-cell 1024` gives each tree's misc_vegetation a "cell" of that many units, which the client groups them
 by instead of by the map's blocks.
 
 Usage: python3.14 scripts/aces/ign_scenarios.py <map> [build/aces/images/<map>-heightmap.png|-] [target/aces] [--vegetation-cell UNITS]

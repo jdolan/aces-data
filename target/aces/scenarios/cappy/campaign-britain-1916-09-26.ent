@@ -156,7 +156,7 @@ and bet that scouts will be there to defend them."
 	"snow" "0"
 }
 {
-	"cell" "2048"
+	"cell" "1024"
 	"classname" "misc_vegetation"
 	"mask" "charts/cappy/vegetation"
 	"origin" "0 0 1000"
@@ -167,7 +167,7 @@ and bet that scouts will be there to defend them."
 	"seed" "1"
 }
 {
-	"cell" "2048"
+	"cell" "1024"
 	"classname" "misc_vegetation"
 	"mask" "charts/cappy/vegetation"
 	"origin" "0 0 1000"
@@ -178,7 +178,7 @@ and bet that scouts will be there to defend them."
 	"seed" "2"
 }
 {
-	"cell" "2048"
+	"cell" "1024"
 	"classname" "misc_vegetation"
 	"mask" "charts/cappy/vegetation"
 	"origin" "0 0 1000"
@@ -189,7 +189,7 @@ and bet that scouts will be there to defend them."
 	"seed" "3"
 }
 {
-	"cell" "2048"
+	"cell" "1024"
 	"classname" "misc_vegetation"
 	"mask" "charts/cappy/vegetation"
 	"origin" "0 0 1000"
@@ -200,7 +200,7 @@ and bet that scouts will be there to defend them."
 	"seed" "4"
 }
 {
-	"cell" "2048"
+	"cell" "1024"
 	"classname" "misc_vegetation"
 	"mask" "charts/cappy/vegetation"
 	"origin" "0 0 1000"
@@ -211,7 +211,7 @@ and bet that scouts will be there to defend them."
 	"seed" "5"
 }
 {
-	"cell" "2048"
+	"cell" "1024"
 	"classname" "misc_vegetation"
 	"mask" "charts/cappy/vegetation"
 	"origin" "0 0 1000"
@@ -222,7 +222,7 @@ and bet that scouts will be there to defend them."
 	"seed" "6"
 }
 {
-	"cell" "2048"
+	"cell" "1024"
 	"classname" "misc_vegetation"
 	"mask" "charts/cappy/vegetation"
 	"origin" "0 0 1000"
@@ -233,7 +233,7 @@ and bet that scouts will be there to defend them."
 	"seed" "7"
 }
 {
-	"cell" "2048"
+	"cell" "1024"
 	"classname" "misc_vegetation"
 	"mask" "charts/cappy/vegetation"
 	"origin" "0 0 1000"
@@ -244,7 +244,7 @@ and bet that scouts will be there to defend them."
 	"seed" "8"
 }
 {
-	"cell" "2048"
+	"cell" "1024"
 	"classname" "misc_vegetation"
 	"mask" "charts/cappy/vegetation"
 	"origin" "0 0 1000"
@@ -255,7 +255,7 @@ and bet that scouts will be there to defend them."
 	"seed" "9"
 }
 {
-	"cell" "2048"
+	"cell" "1024"
 	"classname" "misc_vegetation"
 	"mask" "charts/cappy/vegetation"
 	"origin" "0 0 1000"
@@ -266,7 +266,7 @@ and bet that scouts will be there to defend them."
 	"seed" "10"
 }
 {
-	"cell" "2048"
+	"cell" "1024"
 	"classname" "misc_vegetation"
 	"mask" "charts/cappy/vegetation"
 	"origin" "0 0 1000"
@@ -277,7 +277,7 @@ and bet that scouts will be there to defend them."
 	"seed" "11"
 }
 {
-	"cell" "2048"
+	"cell" "1024"
 	"classname" "misc_vegetation"
 	"mask" "charts/cappy/vegetation"
 	"origin" "0 0 1000"
@@ -288,7 +288,7 @@ and bet that scouts will be there to defend them."
 	"seed" "12"
 }
 {
-	"cell" "2048"
+	"cell" "1024"
 	"classname" "misc_vegetation"
 	"mask" "charts/cappy/vegetation"
 	"origin" "0 0 1000"
@@ -299,7 +299,7 @@ and bet that scouts will be there to defend them."
 	"seed" "13"
 }
 {
-	"cell" "2048"
+	"cell" "1024"
 	"classname" "misc_vegetation"
 	"mask" "charts/cappy/vegetation"
 	"origin" "0 0 1000"
@@ -310,7 +310,7 @@ and bet that scouts will be there to defend them."
 	"seed" "14"
 }
 {
-	"cell" "2048"
+	"cell" "1024"
 	"classname" "misc_vegetation"
 	"mask" "charts/cappy/vegetation"
 	"origin" "0 0 1000"
@@ -321,7 +321,7 @@ and bet that scouts will be there to defend them."
 	"seed" "15"
 }
 {
-	"cell" "2048"
+	"cell" "1024"
 	"classname" "misc_vegetation"
 	"mask" "charts/cappy/vegetation"
 	"origin" "0 0 1000"
@@ -332,7 +332,7 @@ and bet that scouts will be there to defend them."
 	"seed" "16"
 }
 {
-	"cell" "2048"
+	"cell" "1024"
 	"classname" "misc_vegetation"
 	"mask" "charts/cappy/vegetation"
 	"origin" "0 0 1000"
@@ -343,7 +343,7 @@ and bet that scouts will be there to defend them."
 	"seed" "17"
 }
 {
-	"cell" "2048"
+	"cell" "1024"
 	"classname" "misc_vegetation"
 	"mask" "charts/cappy/vegetation"
 	"origin" "0 0 1000"
@@ -354,7 +354,7 @@ and bet that scouts will be there to defend them."
 	"seed" "18"
 }
 {
-	"cell" "2048"
+	"cell" "1024"
 	"classname" "misc_vegetation"
 	"mask" "charts/cappy/vegetation"
 	"origin" "0 0 1000"
@@ -365,7 +365,7 @@ and bet that scouts will be there to defend them."
 	"seed" "19"
 }
 {
-	"cell" "2048"
+	"cell" "1024"
 	"classname" "misc_vegetation"
 	"mask" "charts/cappy/vegetation"
 	"origin" "0 0 1000"

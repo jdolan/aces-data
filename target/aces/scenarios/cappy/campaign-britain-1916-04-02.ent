@@ -147,7 +147,7 @@ Shoot it down, and come home to Bertangles."
 	"snow" "0"
 }
 {
-	"cell" "2048"
+	"cell" "1024"
 	"classname" "misc_vegetation"
 	"mask" "charts/cappy/vegetation"
 	"origin" "0 0 1000"
@@ -158,7 +158,7 @@ Shoot it down, and come home to Bertangles."
 	"seed" "1"
 }
 {
-	"cell" "2048"
+	"cell" "1024"
 	"classname" "misc_vegetation"
 	"mask" "charts/cappy/vegetation"
 	"origin" "0 0 1000"
@@ -169,7 +169,7 @@ Shoot it down, and come home to Bertangles."
 	"seed" "2"
 }
 {
-	"cell" "2048"
+	"cell" "1024"
 	"classname" "misc_vegetation"
 	"mask" "charts/cappy/vegetation"
 	"origin" "0 0 1000"
@@ -180,7 +180,7 @@ Shoot it down, and come home to Bertangles."
 	"seed" "3"
 }
 {
-	"cell" "2048"
+	"cell" "1024"
 	"classname" "misc_vegetation"
 	"mask" "charts/cappy/vegetation"
 	"origin" "0 0 1000"
@@ -191,7 +191,7 @@ Shoot it down, and come home to Bertangles."
 	"seed" "4"
 }
 {
-	"cell" "2048"
+	"cell" "1024"
 	"classname" "misc_vegetation"
 	"mask" "charts/cappy/vegetation"
 	"origin" "0 0 1000"
@@ -202,7 +202,7 @@ Shoot it down, and come home to Bertangles."
 	"seed" "5"
 }
 {
-	"cell" "2048"
+	"cell" "1024"
 	"classname" "misc_vegetation"
 	"mask" "charts/cappy/vegetation"
 	"origin" "0 0 1000"
@@ -213,7 +213,7 @@ Shoot it down, and come home to Bertangles."
 	"seed" "6"
 }
 {
-	"cell" "2048"
+	"cell" "1024"
 	"classname" "misc_vegetation"
 	"mask" "charts/cappy/vegetation"
 	"origin" "0 0 1000"
@@ -224,7 +224,7 @@ Shoot it down, and come home to Bertangles."
 	"seed" "7"
 }
 {
-	"cell" "2048"
+	"cell" "1024"
 	"classname" "misc_vegetation"
 	"mask" "charts/cappy/vegetation"
 	"origin" "0 0 1000"
@@ -235,7 +235,7 @@ Shoot it down, and come home to Bertangles."
 	"seed" "8"
 }
 {
-	"cell" "2048"
+	"cell" "1024"
 	"classname" "misc_vegetation"
 	"mask" "charts/cappy/vegetation"
 	"origin" "0 0 1000"
@@ -246,7 +246,7 @@ Shoot it down, and come home to Bertangles."
 	"seed" "9"
 }
 {
-	"cell" "2048"
+	"cell" "1024"
 	"classname" "misc_vegetation"
 	"mask" "charts/cappy/vegetation"
 	"origin" "0 0 1000"
@@ -257,7 +257,7 @@ Shoot it down, and come home to Bertangles."
 	"seed" "10"
 }
 {
-	"cell" "2048"
+	"cell" "1024"
 	"classname" "misc_vegetation"
 	"mask" "charts/cappy/vegetation"
 	"origin" "0 0 1000"
@@ -268,7 +268,7 @@ Shoot it down, and come home to Bertangles."
 	"seed" "11"
 }
 {
-	"cell" "2048"
+	"cell" "1024"
 	"classname" "misc_vegetation"
 	"mask" "charts/cappy/vegetation"
 	"origin" "0 0 1000"
@@ -279,7 +279,7 @@ Shoot it down, and come home to Bertangles."
 	"seed" "12"
 }
 {
-	"cell" "2048"
+	"cell" "1024"
 	"classname" "misc_vegetation"
 	"mask" "charts/cappy/vegetation"
 	"origin" "0 0 1000"
@@ -290,7 +290,7 @@ Shoot it down, and come home to Bertangles."
 	"seed" "13"
 }
 {
-	"cell" "2048"
+	"cell" "1024"
 	"classname" "misc_vegetation"
 	"mask" "charts/cappy/vegetation"
 	"origin" "0 0 1000"
@@ -301,7 +301,7 @@ Shoot it down, and come home to Bertangles."
 	"seed" "14"
 }
 {
-	"cell" "2048"
+	"cell" "1024"
 	"classname" "misc_vegetation"
 	"mask" "charts/cappy/vegetation"
 	"origin" "0 0 1000"
@@ -312,7 +312,7 @@ Shoot it down, and come home to Bertangles."
 	"seed" "15"
 }
 {
-	"cell" "2048"
+	"cell" "1024"
 	"classname" "misc_vegetation"
 	"mask" "charts/cappy/vegetation"
 	"origin" "0 0 1000"
@@ -323,7 +323,7 @@ Shoot it down, and come home to Bertangles."
 	"seed" "16"
 }
 {
-	"cell" "2048"
+	"cell" "1024"
 	"classname" "misc_vegetation"
 	"mask" "charts/cappy/vegetation"
 	"origin" "0 0 1000"
@@ -334,7 +334,7 @@ Shoot it down, and come home to Bertangles."
 	"seed" "17"
 }
 {
-	"cell" "2048"
+	"cell" "1024"
 	"classname" "misc_vegetation"
 	"mask" "charts/cappy/vegetation"
 	"origin" "0 0 1000"
@@ -345,7 +345,7 @@ Shoot it down, and come home to Bertangles."
 	"seed" "18"
 }
 {
-	"cell" "2048"
+	"cell" "1024"
 	"classname" "misc_vegetation"
 	"mask" "charts/cappy/vegetation"
 	"origin" "0 0 1000"
@@ -356,7 +356,7 @@ Shoot it down, and come home to Bertangles."
 	"seed" "19"
 }
 {
-	"cell" "2048"
+	"cell" "1024"
 	"classname" "misc_vegetation"
 	"mask" "charts/cappy/vegetation"
 	"origin" "0 0 1000"

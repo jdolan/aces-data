@@ -158,7 +158,7 @@ Shoot down two, and land."
 	"snow" "0"
 }
 {
-	"cell" "2048"
+	"cell" "1024"
 	"classname" "misc_vegetation"
 	"mask" "charts/cappy/vegetation"
 	"origin" "0 0 1000"
@@ -170,7 +170,7 @@ Shoot down two, and land."
 }
 
 {
-	"cell" "2048"
+	"cell" "1024"
 	"classname" "misc_vegetation"
 	"mask" "charts/cappy/vegetation"
 	"origin" "0 0 1000"
@@ -182,7 +182,7 @@ Shoot down two, and land."
 }
 
 {
-	"cell" "2048"
+	"cell" "1024"
 	"classname" "misc_vegetation"
 	"mask" "charts/cappy/vegetation"
 	"origin" "0 0 1000"
@@ -194,7 +194,7 @@ Shoot down two, and land."
 }
 
 {
-	"cell" "2048"
+	"cell" "1024"
 	"classname" "misc_vegetation"
 	"mask" "charts/cappy/vegetation"
 	"origin" "0 0 1000"
@@ -206,7 +206,7 @@ Shoot down two, and land."
 }
 
 {
-	"cell" "2048"
+	"cell" "1024"
 	"classname" "misc_vegetation"
 	"mask" "charts/cappy/vegetation"
 	"origin" "0 0 1000"
@@ -218,7 +218,7 @@ Shoot down two, and land."
 }
 
 {
-	"cell" "2048"
+	"cell" "1024"
 	"classname" "misc_vegetation"
 	"mask" "charts/cappy/vegetation"
 	"origin" "0 0 1000"
@@ -230,7 +230,7 @@ Shoot down two, and land."
 }
 
 {
-	"cell" "2048"
+	"cell" "1024"
 	"classname" "misc_vegetation"
 	"mask" "charts/cappy/vegetation"
 	"origin" "0 0 1000"
@@ -242,7 +242,7 @@ Shoot down two, and land."
 }
 
 {
-	"cell" "2048"
+	"cell" "1024"
 	"classname" "misc_vegetation"
 	"mask" "charts/cappy/vegetation"
 	"origin" "0 0 1000"
@@ -254,7 +254,7 @@ Shoot down two, and land."
 }
 
 {
-	"cell" "2048"
+	"cell" "1024"
 	"classname" "misc_vegetation"
 	"mask" "charts/cappy/vegetation"
 	"origin" "0 0 1000"
@@ -266,7 +266,7 @@ Shoot down two, and land."
 }
 
 {
-	"cell" "2048"
+	"cell" "1024"
 	"classname" "misc_vegetation"
 	"mask" "charts/cappy/vegetation"
 	"origin" "0 0 1000"
@@ -278,7 +278,7 @@ Shoot down two, and land."
 }
 
 {
-	"cell" "2048"
+	"cell" "1024"
 	"classname" "misc_vegetation"
 	"mask" "charts/cappy/vegetation"
 	"origin" "0 0 1000"
@@ -290,7 +290,7 @@ Shoot down two, and land."
 }
 
 {
-	"cell" "2048"
+	"cell" "1024"
 	"classname" "misc_vegetation"
 	"mask" "charts/cappy/vegetation"
 	"origin" "0 0 1000"
@@ -302,7 +302,7 @@ Shoot down two, and land."
 }
 
 {
-	"cell" "2048"
+	"cell" "1024"
 	"classname" "misc_vegetation"
 	"mask" "charts/cappy/vegetation"
 	"origin" "0 0 1000"
@@ -314,7 +314,7 @@ Shoot down two, and land."
 }
 
 {
-	"cell" "2048"
+	"cell" "1024"
 	"classname" "misc_vegetation"
 	"mask" "charts/cappy/vegetation"
 	"origin" "0 0 1000"
@@ -326,7 +326,7 @@ Shoot down two, and land."
 }
 
 {
-	"cell" "2048"
+	"cell" "1024"
 	"classname" "misc_vegetation"
 	"mask" "charts/cappy/vegetation"
 	"origin" "0 0 1000"
@@ -338,7 +338,7 @@ Shoot down two, and land."
 }
 
 {
-	"cell" "2048"
+	"cell" "1024"
 	"classname" "misc_vegetation"
 	"mask" "charts/cappy/vegetation"
 	"origin" "0 0 1000"
@@ -350,7 +350,7 @@ Shoot down two, and land."
 }
 
 {
-	"cell" "2048"
+	"cell" "1024"
 	"classname" "misc_vegetation"
 	"mask" "charts/cappy/vegetation"
 	"origin" "0 0 1000"
@@ -362,7 +362,7 @@ Shoot down two, and land."
 }
 
 {
-	"cell" "2048"
+	"cell" "1024"
 	"classname" "misc_vegetation"
 	"mask" "charts/cappy/vegetation"
 	"origin" "0 0 1000"
@@ -374,7 +374,7 @@ Shoot down two, and land."
 }
 
 {
-	"cell" "2048"
+	"cell" "1024"
 	"classname" "misc_vegetation"
 	"mask" "charts/cappy/vegetation"
 	"origin" "0 0 1000"
@@ -386,7 +386,7 @@ Shoot down two, and land."
 }
 
 {
-	"cell" "2048"
+	"cell" "1024"
 	"classname" "misc_vegetation"
 	"mask" "charts/cappy/vegetation"
 	"origin" "0 0 1000"

@@ -870,7 +870,7 @@ The first team to 40 objective points wins. Kills count toward your score, not t
 
 // from _vegetation.ent
 {
-	"cell" "2048"
+	"cell" "1024"
 	"classname" "misc_vegetation"
 	"mask" "charts/cappy/vegetation"
 	"origin" "0 0 1000"
@@ -882,7 +882,7 @@ The first team to 40 objective points wins. Kills count toward your score, not t
 }
 
 {
-	"cell" "2048"
+	"cell" "1024"
 	"classname" "misc_vegetation"
 	"mask" "charts/cappy/vegetation"
 	"origin" "0 0 1000"
@@ -894,7 +894,7 @@ The first team to 40 objective points wins. Kills count toward your score, not t
 }
 
 {
-	"cell" "2048"
+	"cell" "1024"
 	"classname" "misc_vegetation"
 	"mask" "charts/cappy/vegetation"
 	"origin" "0 0 1000"
@@ -906,7 +906,7 @@ The first team to 40 objective points wins. Kills count toward your score, not t
 }
 
 {
-	"cell" "2048"
+	"cell" "1024"
 	"classname" "misc_vegetation"
 	"mask" "charts/cappy/vegetation"
 	"origin" "0 0 1000"
@@ -918,7 +918,7 @@ The first team to 40 objective points wins. Kills count toward your score, not t
 }
 
 {
-	"cell" "2048"
+	"cell" "1024"
 	"classname" "misc_vegetation"
 	"mask" "charts/cappy/vegetation"
 	"origin" "0 0 1000"
@@ -930,7 +930,7 @@ The first team to 40 objective points wins. Kills count toward your score, not t
 }
 
 {
-	"cell" "2048"
+	"cell" "1024"
 	"classname" "misc_vegetation"
 	"mask" "charts/cappy/vegetation"
 	"origin" "0 0 1000"
@@ -942,7 +942,7 @@ The first team to 40 objective points wins. Kills count toward your score, not t
 }
 
 {
-	"cell" "2048"
+	"cell" "1024"
 	"classname" "misc_vegetation"
 	"mask" "charts/cappy/vegetation"
 	"origin" "0 0 1000"
@@ -954,7 +954,7 @@ The first team to 40 objective points wins. Kills count toward your score, not t
 }
 
 {
-	"cell" "2048"
+	"cell" "1024"
 	"classname" "misc_vegetation"
 	"mask" "charts/cappy/vegetation"
 	"origin" "0 0 1000"
@@ -966,7 +966,7 @@ The first team to 40 objective points wins. Kills count toward your score, not t
 }
 
 {
-	"cell" "2048"
+	"cell" "1024"
 	"classname" "misc_vegetation"
 	"mask" "charts/cappy/vegetation"
 	"origin" "0 0 1000"
@@ -978,7 +978,7 @@ The first team to 40 objective points wins. Kills count toward your score, not t
 }
 
 {
-	"cell" "2048"
+	"cell" "1024"
 	"classname" "misc_vegetation"
 	"mask" "charts/cappy/vegetation"
 	"origin" "0 0 1000"
@@ -990,7 +990,7 @@ The first team to 40 objective points wins. Kills count toward your score, not t
 }
 
 {
-	"cell" "2048"
+	"cell" "1024"
 	"classname" "misc_vegetation"
 	"mask" "charts/cappy/vegetation"
 	"origin" "0 0 1000"
@@ -1002,7 +1002,7 @@ The first team to 40 objective points wins. Kills count toward your score, not t
 }
 
 {
-	"cell" "2048"
+	"cell" "1024"
 	"classname" "misc_vegetation"
 	"mask" "charts/cappy/vegetation"
 	"origin" "0 0 1000"
@@ -1014,7 +1014,7 @@ The first team to 40 objective points wins. Kills count toward your score, not t
 }
 
 {
-	"cell" "2048"
+	"cell" "1024"
 	"classname" "misc_vegetation"
 	"mask" "charts/cappy/vegetation"
 	"origin" "0 0 1000"
@@ -1026,7 +1026,7 @@ The first team to 40 objective points wins. Kills count toward your score, not t
 }
 
 {
-	"cell" "2048"
+	"cell" "1024"
 	"classname" "misc_vegetation"
 	"mask" "charts/cappy/vegetation"
 	"origin" "0 0 1000"
@@ -1038,7 +1038,7 @@ The first team to 40 objective points wins. Kills count toward your score, not t
 }
 
 {
-	"cell" "2048"
+	"cell" "1024"
 	"classname" "misc_vegetation"
 	"mask" "charts/cappy/vegetation"
 	"origin" "0 0 1000"
@@ -1050,7 +1050,7 @@ The first team to 40 objective points wins. Kills count toward your score, not t
 }
 
 {
-	"cell" "2048"
+	"cell" "1024"
 	"classname" "misc_vegetation"
 	"mask" "charts/cappy/vegetation"
 	"origin" "0 0 1000"
@@ -1062,7 +1062,7 @@ The first team to 40 objective points wins. Kills count toward your score, not t
 }
 
 {
-	"cell" "2048"
+	"cell" "1024"
 	"classname" "misc_vegetation"
 	"mask" "charts/cappy/vegetation"
 	"origin" "0 0 1000"
@@ -1074,7 +1074,7 @@ The first team to 40 objective points wins. Kills count toward your score, not t
 }
 
 {
-	"cell" "2048"
+	"cell" "1024"
 	"classname" "misc_vegetation"
 	"mask" "charts/cappy/vegetation"
 	"origin" "0 0 1000"
@@ -1086,7 +1086,7 @@ The first team to 40 objective points wins. Kills count toward your score, not t
 }
 
 {
-	"cell" "2048"
+	"cell" "1024"
 	"classname" "misc_vegetation"
 	"mask" "charts/cappy/vegetation"
 	"origin" "0 0 1000"
@@ -1098,7 +1098,7 @@ The first team to 40 objective points wins. Kills count toward your score, not t
 }
 
 {
-	"cell" "2048"
+	"cell" "1024"
 	"classname" "misc_vegetation"
 	"mask" "charts/cappy/vegetation"
 	"origin" "0 0 1000"
