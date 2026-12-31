@@ -71,29 +71,24 @@ PAINTED = None  # told of each picture of the grounds the moment it is in place:
 
 
 def tiles(args):
-    """The map's grounds, in tiles, by one process: `args` are `--tile N`, then each picture's `terrainfu ground` arguments after a `--`."""
-    import argparse as ap
-    from terrainfu import ground, tiled
-    tile = int(args[args.index("--tile") + 1])
-    jobs = []
-    for chunk in split_jobs(args[2:]):
-        parser = ap.ArgumentParser()
-        ground.add_arguments(parser)
-        jobs.append(parser.parse_args(chunk))
-    # the cores, less two for quemap, which starts beside the last pictures
-    tiled.run(jobs, workers=max(1, (os.cpu_count() or 4) - 2), tile=tile, written=PAINTED)
+    """The map's grounds, in tiles: `args` are `--tile N`, then each picture's `terrainfu ground` arguments after a `--`.
 
-
-def split_jobs(words):
-    """`words` cut at each `--` into the commands between them."""
-    jobs, line = [], None
-    for w in words:
-        if w == "--":
-            line = []
-            jobs.append(line)
+    It is a program of its own, a fresh interpreter: the painter forks its workers, and a fork of this process, which has run other steps and so has threads
+    of numpy's, scipy's and the painter's own about, may inherit a lock held for ever. It prints `written PATH` as each picture is in place."""
+    import subprocess
+    import terrainfu
+    tools = os.path.dirname(os.path.dirname(os.path.abspath(terrainfu.__file__)))
+    env = dict(os.environ, PYTHONPATH=os.pathsep.join([tools] + ([os.environ["PYTHONPATH"]] if os.environ.get("PYTHONPATH") else [])))
+    proc = subprocess.Popen([sys.executable, "-m", "terrainfu", "tiles"] + list(args), stdout=subprocess.PIPE, text=True, env=env)
+    for line in proc.stdout:
+        if line.startswith("written "):
+            if PAINTED:
+                PAINTED(line[len("written "):].strip())
         else:
-            line.append(w)
-    return jobs
+            sys.stderr.write(line)
+    rc = proc.wait()
+    if rc:
+        raise BuildError("terrainfu tiles ended with %r" % rc)
 
 
 def call(program, args):
