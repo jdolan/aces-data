@@ -1,0 +1,10 @@
+// Test's hubs: its two fields and its two villages. `terrainfu roadnet` writes the roads between them, as the corners that vehicles drive, to scenarios/test/_roads.ent.
+{
+  "drive": "right",
+  "hubs": [
+    {"name": "westfield", "kind": "aerodrome", "at": [-1560, -1388]},
+    {"name": "eastfield", "kind": "aerodrome", "at": [1457, 731]},
+    {"name": "westvillage", "kind": "village", "at": [-1153, 1192]},
+    {"name": "eastvillage", "kind": "village", "at": [1105, 1351]}
+  ]
+}

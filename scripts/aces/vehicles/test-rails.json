@@ -1,0 +1,4 @@
+// Test's railway: the layer `rails` of test.xcf is the railway, drawn, a short line in from the east edge for team 2 (the east field's side). `terrainfu railnet test --points` lays the rails along it.
+{ "lines": [
+  {"name": "east", "team": 2, "points": [[2012, 1210], [1264, 2012]], "band": [0, 20000], "corridor": 0}
+] }

@@ -33,7 +33,7 @@ LAYER_OF = {("terrainfu", "brushes"): "terrain", ("terrainfu", "ring"): "ring", 
 BUILDERS = ("sceneryfu", "blockfu", "londonfu", "terracefu", "standinfu")
 
 # what a map's settings may say: any other is refused, not built differently
-KNOWN = set("name size half z xcf front ground band detail settled aerodromes roads bridges rails rails_grade rail_brushes skin terrain water "
+KNOWN = set("chart_pixels name size half z xcf front ground band detail settled aerodromes roads bridges rails rails_grade rail_brushes skin terrain water "
             "water_streams keys ruins buildings blocks houses terraces town survey ring ring_survey ring_heights ring_rivers ring_woods "
             "ring_world ring_z layers".split())
 
@@ -199,7 +199,7 @@ def build(name, s, dirs, exists=os.path.exists, roughness=None, pixels=GROUND_PI
     steps.append(Step("chart", [Stage("terrainfu", [
         "chart", img("heightmap"), chart("chart.jpg"), "--size", str(size), str(size), "--z-range"] + z + [
         "--terrain", img("terrain"), "--front", img("front"), "--map", mapfile, "--buildings", buildings,
-        "--pixels", str(CHART_PIXELS)] + rails + (["--bridges", bridges_file] if s.get("bridges") else []))]))
+        "--pixels", str(s.get("chart_pixels") or CHART_PIXELS)] + rails + (["--bridges", bridges_file] if s.get("bridges") else []))]))
     if not s.get("blocks"):
         steps.append(Step("teams", [Stage("terrainfu", [
             "teams", img("front"), chart("teams.dat"), "--size", str(size), "--scenario", scenario("sortie-template.ent"),
