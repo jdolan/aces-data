@@ -224,7 +224,9 @@ def build(name, s, dirs, exists=os.path.exists, roughness=None, pixels=GROUND_PI
         if season == "summer":
             args += ["--normalmap", texture("ground_norm.jpg"), "--height-image", texture("ground_height.jpg"),
                      "--height-detail", str(s.get("detail") or HEIGHT_DETAIL), "--height-range"] + numbers(s.get("band"), HEIGHT_BAND) + [
-                     "--roughness", str(roughness if roughness is not None else 1)]
+                     "--roughness", str(roughness if roughness is not None else 1),
+                     # the detail stage's map and the models' lines, which the painter makes from what it has planned, once for the four seasons
+                     "--detail-image", texture("detail.png"), "--borders-dat", chart("borders.dat")]
         if s.get("terraces"):
             args += ["--gardens"] + ([img("town")] if s.get("town") else [])
         if s.get("survey"):

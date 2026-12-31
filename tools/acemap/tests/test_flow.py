@@ -80,7 +80,7 @@ def ours(name):
         if len(f) > 1 and f[0] == "roughness":
             roughness = f[1]
     steps = flow.build(name, s, DIRS, exists=lambda p: os.path.exists(os.path.join(MAPS, p)), roughness=roughness, tiled=False)
-    return [[(st.program, without_bridges(st.args)) for st in step.stages] for step in steps]
+    return [[(st.program, without_new(without_bridges(st.args))) for st in step.stages] for step in steps]
 
 
 def without_bridges(args):
@@ -89,6 +89,19 @@ def without_bridges(args):
         return args
     i = args.index("--bridges")
     return args[:i] + args[i + 2:]
+
+
+def without_new(args):
+    # the detail map and the borders' lines are the painter's new outputs, which the old Makefile did not make
+    out, skip = [], False
+    for a in args:
+        if skip:
+            skip = False
+        elif a in ("--detail-image", "--borders-dat"):
+            skip = True
+        else:
+            out.append(a)
+    return out
 
 
 def flat(pipelines):
