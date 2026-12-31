@@ -148,7 +148,8 @@ def build(name, s, dirs, exists=os.path.exists, roughness=None, pixels=GROUND_PI
         "brushes", img("heightmap"), "--size", str(size), str(size), "--z-range"] + z + flags(s.get("terrain"), dirs, "terrain")
         + (grade + flags(s.get("rail_brushes"), dirs, "rail_brushes") if s.get("rails_grade") else []) + [
         "--texture", "%s/ground" % name, "--texture-span", str(pixels), str(pixels),
-        "--water", terrain, "--water-texture", s.get("water") or "aces/water"] + (["--water-streams"] if s.get("water_streams") else []) + [
+        "--water", terrain, "--water-texture", s.get("water") or "aces/water"] + (["--water-streams"] if s.get("water_streams") else [])
+        + (["--water-depth-map", img("water-depth")] if (s.get("terrain") or {}).get("water_depth") else []) + [
         "--key", "_tb_textures", "textures/%s;textures/aces;textures/common;textures/quake2" % name,
         "--key", "_tb_def", "external:../scripts/Aces.fgd", "--key", "message", s["name"], "--key", "games", "aces", "--key", "sky", "miramar",
         "--key", "ambient", "0.05", "--key", "fog_edge", "900", "--key", "fog_horizon", "4096 8192", "--key", "trace_epsilon", "0.01",
