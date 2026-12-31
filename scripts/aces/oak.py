@@ -23,7 +23,7 @@ import sys
 
 import bpy
 import numpy as np
-from mathutils import Vector
+from mathutils import Matrix, Vector
 
 ARGS = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else []
 PACK = next((a for a in ARGS if a.endswith('.glb')), os.path.expanduser('~/Coding/aces-sources/forest-assets-pack/various_forest_assets_pack.glb'))
@@ -87,7 +87,7 @@ def prepare_leaf(material, uvs, green, size, mono=0.0, fruit=False):
         leafy = opaque & ~red
         tone = px[..., :3][leafy].mean(axis=0)
         lum = px[..., :3].mean(axis=2, keepdims=True) / px[..., :3][leafy].mean()
-        px[..., :3] = np.where(red[..., None], tone * lum, px[..., :3])
+        px[..., :3] = np.where(red[..., None], tone * np.minimum(lum, 0.9), px[..., :3])
     # the winter's picture: the twigs of the atlas, which are what is left of it that is not leaf, in bark's grey brown, and a pixel
     # thicker, so that the mipmaps a distant tree is drawn from still hold them
     ratio = 0.88 * px[..., 1][opaque].mean() / px[..., 0][opaque].mean()
@@ -186,15 +186,12 @@ def thin_bark(obj, limit, material):
     count = len(obj.data.polygons)
     if count <= limit:
         return
-    placed = obj.matrix_world.copy()
     mod = obj.modifiers.new('thin', 'DECIMATE')
     mod.ratio = limit / float(count)
     mesh = bpy.data.meshes.new_from_object(obj.evaluated_get(bpy.context.evaluated_depsgraph_get()))
     mesh.materials.append(material)
     obj.modifiers.remove(mod)
     obj.data = mesh
-    # swapping the mesh in drops the object's place, which is where its vertices are
-    obj.matrix_world = placed
 
 
 def write_far(out, name, material, width, centre, yaw, widen):
@@ -217,6 +214,19 @@ def write_far(out, name, material, width, centre, yaw, widen):
     write_obj(os.path.join(out, name + '-lod.obj'),
               '# a tree, far: three crossed quads of a picture of the near tree, by scripts/aces/oak.py', pos, uv, nrm,
               [(material, tris)])
+    return pos
+
+
+def check_far(name, far, xs, zs):
+    """The far version stands where the near one does: the crossed cards' common axis is within 5% of the near tree's width of
+    its middle, and their width is within 5% of its width."""
+    width = max(max(xs) - min(xs), max(zs) - min(zs))
+    fx, fz = [p[0] for p in far], [p[2] for p in far]
+    axis = ((max(fx) + min(fx)) / 2.0, (max(fz) + min(fz)) / 2.0)
+    middle = ((max(xs) + min(xs)) / 2.0, (max(zs) + min(zs)) / 2.0)
+    far_width = max(max(fx) - min(fx), max(fz) - min(fz))
+    if abs(far_width - width) > 0.05 * width or abs(axis[0] - middle[0]) > 0.05 * width or abs(axis[1] - middle[1]) > 0.05 * width:
+        raise SystemExit('%s: far width %.3f at %.3f %.3f, near %.3f at %.3f %.3f' % (name, far_width, axis[0], axis[1], width, middle[0], middle[1]))
 
 
 def clean(out):
@@ -237,6 +247,11 @@ def make(name, spec):
             bpy.data.objects.remove(o, do_unlink=True)
     bark, leaf = [bpy.data.objects[n] for n in spec['parts']]
     parts = [bark, leaf]
+    # the glb places each mesh by a node of its own, which Blender forgets at its next update: the places are put into the
+    # meshes now, once, so that every vertex is where it stands in the pack, and the objects stay at the origin
+    for o in parts:
+        o.data.transform(o.matrix_world)
+        o.matrix_world = Matrix.Identity(4)
     bark_material, leaf_material = bark.material_slots[0].material, leaf.material_slots[0].material
 
     # the trunk's foot and the whole's height, before anything is thinned
@@ -249,6 +264,7 @@ def make(name, spec):
     foot = Vector((sum(v.x for v in base) / len(base), sum(v.y for v in base) / len(base), low))
     height = top - foot.z
     scale = 1.0 / height
+    reach = [((v.x - foot.x) * (1.0 / height), (v.y - foot.y) * (1.0 / height)) for v in wbark + wleaf]
     crown = Vector(np.mean([[v.x, v.y, v.z] for v in wleaf], axis=0))
     print('TREE %s: height %.2f m' % (name, height))
 
@@ -300,6 +316,11 @@ def make(name, spec):
     if abs(fx) > 0.02 or abs(fz) > 0.02:
         raise SystemExit('%s stands %.3f %.3f off its origin' % (name, fx, fz))
     print('TREE %s: foot %.4f %.4f' % (name, fx, fz))
+    # the tree is whole: its width is what the pack's vertices say, to 3%, whatever has been thinned
+    expect = max(max(r[0] for r in reach) - min(r[0] for r in reach), max(r[1] for r in reach) - min(r[1] for r in reach))
+    got = max(max(p[0] for p in positions) - min(p[0] for p in positions), max(p[2] for p in positions) - min(p[2] for p in positions))
+    if abs(got - expect) > 0.03 * expect:
+        raise SystemExit('%s is %.3f wide, and the pack says %.3f' % (name, got, expect))
 
     out = os.path.join(ACES, 'models', 'mapobjects', 'trees', name)
     clean(out)
@@ -392,8 +413,9 @@ def make(name, spec):
         scene.render.filepath = os.path.join(out, '%s-lod%s.png' % (name, suffix))
         bpy.ops.render.render(write_still=True)
 
+    near_box = (min(xs), max(xs), min(zs), max(zs))
     lod_material = 'mapobjects/trees/%s/%s-lod' % (name, name)
-    write_far(out, name, lod_material, width, centre, 0.0, 1.0)
+    check_far(name, write_far(out, name, lod_material, width, centre, 0.0, 1.0), xs, zs)
     if not os.path.exists(os.path.join(out, name + '-lod_norm.png')):
         flat_normal_map(os.path.join(out, name + '-lod_norm.png'))
     with open(os.path.join(out, name + '-lod.mat'), 'w') as f:
@@ -422,7 +444,7 @@ def make(name, spec):
         vzs = [p[2] for p in vpos]
         vwidth = max(max(vxs) - min(vxs), max(vzs) - min(vzs))
         vcentre = ((max(vxs) + min(vxs)) / 2.0, (max(vzs) + min(vzs)) / 2.0)
-        write_far(vout, variant, 'mapobjects/trees/%s/%s-lod' % (name, name), vwidth, vcentre, yaw, 1.0)
+        check_far(variant, write_far(vout, variant, 'mapobjects/trees/%s/%s-lod' % (name, name), vwidth, vcentre, yaw, 1.0), vxs, vzs)
         with open(os.path.join(vout, 'model.cfg'), 'w') as f:
             f.write('{\n"type" "lod"\n"distance" "%d"\n}\n' % LOD_DISTANCE)
         print('TREE %s: variant %s, width %.3f' % (name, variant, vwidth))
