@@ -45,7 +45,7 @@ SPECIES = {
     'elm1': dict(parts=('Object_67', 'Object_68'), bark=500, leaf=1000, texture=(1024, 2048),
                  mono=0.7, seasons={'summer': (62, 76, 30), 'autumn': (126, 101, 28), 'spring': (70, 88, 34), 'winter': BARE},
                  variants=[('elm2', 150, 1.08, 0.95)]),
-    'beech1': dict(parts=('Object_10', 'Object_11'), fruit=False, bark=400, leaf=1100, texture=(1024, 2048),
+    'beech1': dict(parts=('Object_10', 'Object_11'), fruit=True, bark=400, leaf=1100, texture=(1024, 2048),
                    seasons={'summer': (54, 63, 23), 'autumn': (137, 73, 22), 'spring': (56, 74, 24), 'winter': BARE},
                    variants=[('beech2', 120, 1.06, 1.00), ('beech3', 240, 0.94, 1.06)]),
     'apple1': dict(parts=('Object_4', 'Object_5'), bark=500, leaf=1000, texture=(1024, 1024),
