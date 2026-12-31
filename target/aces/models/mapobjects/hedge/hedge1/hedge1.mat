@@ -1,0 +1,8 @@
+{
+	diffusemap mapobjects/hedge/hedge1/hedge1
+	roughness 0.6
+	hardness 0.3
+	specularity 0.2
+	surface "alpha_test"
+	alpha_test 0.5
+}

@@ -90,6 +90,7 @@ COVERS = {
     'models/projectiles/shell/SOURCES': ['Kutejnikov'],
     'models/mapobjects/artillery/SOURCES': [MESHY],
     'models/mapobjects/stonewall/SOURCES': ['Dario Barresi', 'Charlotte Baglioni'],
+    'models/mapobjects/hedge/SOURCES': ['Nobiax (yughues)'],
     'models/vehicles/closed-rail-car/SOURCES': [MESHY], 'models/vehicles/german-lorry/SOURCES': [MESHY],
     'models/vehicles/liberty-truck/SOURCES': [MESHY], 'models/vehicles/jinty/SOURCES': ['pasquill'],
     'models/vehicles/motor-pinnace/SOURCES': ['sayoend'],
