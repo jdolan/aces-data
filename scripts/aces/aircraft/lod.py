@@ -35,16 +35,17 @@ SCALES = (1, 1.5, 2, 3, 4, 6, 8, 12, 16, 24)
 QUIET = False
 LOCKNOW = 1
 FREE = False
+LIVERY = None
 COARSE_STRUTS = True
 PILOT_MATERIALS = ['leather*', 'cloth*', 'canvas*', 'cockpit*', 'upholstery*', 'horsehair*', 'wicker*']
 FINE_DELETE = ['thread*', 'wire*', 'string*', 'woundstring*', 'rigging*', 'cable*', 'rivet*', 'bolt*', 'screw*',
                'slot_screw*', 'nut*', 'sight*', 'tacho*', 'quadrant*', 'mkv*', 'markvaaltimeter*', 'panel*', 'asi*']
 # the two levels: the finer from 256 m (a pixel at 4K is 0.19 m), today's from 768 m
 LEVELS = {
-    'lod': dict(suffix='-lod', distance=256, delete=FINE_DELETE, extra=False, error=0.008, prune=0.04, budget=15000,
-                hub=0.09, body=2, struts=False, pilot=True),
-    'lod2': dict(suffix='-lod2', distance=768, delete=None, extra=True, error=0.015, prune=0.3, budget=9000,
-                 hub=0.12, body=4, struts=True, pilot=False),
+    'lod': dict(suffix='-lod', distance=256, delete=FINE_DELETE, extra=False, error=0.008, prune=0.03, budget=15000,
+                hub=0.09, body=2, struts=False, pilot=True, cap=0.04),
+    'lod2': dict(suffix='-lod2', distance=768, delete=None, extra=True, error=0.015, prune=0.12, budget=9000,
+                 hub=0.12, body=4, struts=True, pilot=False, cap=0.05),
 }
 LOCK = 1             # lock the borders: a material's edge and a seam in the UVs stay where they are
 SMOOTH = 40           # degrees: a sharper edge than this is a crease
@@ -126,66 +127,38 @@ _f.argtypes = [_P(ctypes.c_uint), _P(ctypes.c_uint), ctypes.c_size_t, _P(ctypes.
 _f.restype = ctypes.c_size_t
 
 
-def simplify_group(P, A, W, tris, error, lock=None):
+def doubled(tris):
+    """If most of a material's faces come twice, once in each winding, the single windings; else None."""
+    seen, ones = {}, []
+    for a, b, c in tris:
+        k = tuple(sorted((int(a), int(b), int(c))))
+        w = (int(a), int(b), int(c))
+        seen.setdefault(k, []).append(w)
+    pairs = sum(1 for v in seen.values() if len(v) >= 2)
+    if pairs < 0.6 * len(seen):
+        return None
+    return np.array([v[0] for v in seen.values()], np.uint32)
+
+
+def simplify_group(P, A, W, tris, error, lock=None, seams=True):
     lock = LOCKNOW if lock is None else lock
+    tris = np.asarray(tris, np.uint32)
     """tris: (T,3) uint32 indices into P/A; -> the simplified (T',3), as vertex indices of P."""
     used, inv = np.unique(tris, return_inverse=True)
     pos = np.ascontiguousarray(P[used], np.float32)
     att = np.ascontiguousarray(A[used], np.float32)
     idx = np.ascontiguousarray(inv.astype(np.uint32).reshape(-1))
     dest = np.zeros_like(idx)
+    # a vertex where the picture is cut, one place with two UVs, is held: the livery's marks stay where they are
+    place = {}
+    for i, q in enumerate(np.round(pos / 0.002).astype(np.int64)):
+        place.setdefault(tuple(q), set()).add(tuple(np.round(att[i, 3:5], 3)))
+    seams = np.array([1 if seams and len(place[tuple(q)]) > 1 else 0 for q in np.round(pos / 0.002).astype(np.int64)], np.uint8)
     err = ctypes.c_float(0)
     n = _f(dest.ctypes.data_as(_P(ctypes.c_uint)), idx.ctypes.data_as(_P(ctypes.c_uint)), len(idx),
            pos.ctypes.data_as(_P(ctypes.c_float)), len(pos), 12, att.ctypes.data_as(_P(ctypes.c_float)), att.shape[1] * 4,
-           W.ctypes.data_as(_P(ctypes.c_float)), len(W), None, 12, error, lock | 4 | 8, ctypes.byref(err))
+           W.ctypes.data_as(_P(ctypes.c_float)), len(W), seams.ctypes.data_as(_P(ctypes.c_ubyte)), 12, error, lock | 4 | 8, ctypes.byref(err))
     return used[dest[:n].reshape(-1, 3)]
-
-
-def is_soup(P, tris):
-    """a material whose faces hardly share a vertex for the UVs' islands (every triangle its own) cannot be collapsed as it is"""
-    keys = {tuple(q) for q in np.round(P[np.unique(tris)] / 0.002).astype(np.int64)}
-    return len(np.unique(tris)) > 1.3 * len(keys)
-
-
-def weld_simplify(P, C, UV, tris, error, lock):
-    """Simplify by position alone, the UV islands let go, and give the surviving faces the colours and UVs of the nearest of
-    the old ones (a transfer, by the barycentre of the point on it). -> (positions, colours, uvs, triangles over those)"""
-    from scipy.spatial import cKDTree
-    T = np.asarray(tris, np.int64)
-    wid, welded, first = {}, [], []
-    for v in np.unique(T):
-        k = tuple(np.round(P[v] / 0.002).astype(np.int64))
-        if k not in wid:
-            wid[k] = len(welded); welded.append(P[v]); first.append(v)
-    Wt = np.array([[wid[tuple(np.round(P[v] / 0.002).astype(np.int64))] for v in tri] for tri in T], np.uint32)
-    Wt = Wt[(Wt[:, 0] != Wt[:, 1]) & (Wt[:, 1] != Wt[:, 2]) & (Wt[:, 0] != Wt[:, 2])]
-    Pw = np.array(welded, np.float32)
-    S = simplify_group(Pw, np.zeros((len(Pw), 1), np.float32), np.zeros(1, np.float32), Wt, error, lock)
-    cen = P[T].mean(axis=1)
-    tree = cKDTree(cen)
-    outP, outC, outUV, outT, seen = [], [], [], [], {}
-    Cn_, UV_ = np.asarray(C, np.float32), np.asarray(UV, np.float32)
-    for a, b, c in S:
-        corners = (Pw[a], Pw[b], Pw[c])
-        _, j = tree.query(corners[0] * 0.34 + corners[1] * 0.33 + corners[2] * 0.33)
-        v0, v1, v2 = (P[x] for x in T[j])
-        n = np.cross(v1 - v0, v2 - v0)
-        area = float(np.dot(n, n)) or 1.0
-        row = []
-        for q, w_ in zip(corners, (a, b, c)):
-            u = float(np.dot(np.cross(v2 - v1, q - v1), n)) / area
-            v = float(np.dot(np.cross(v0 - v2, q - v2), n)) / area
-            bary = np.clip(np.array([u, v, 1 - u - v]), 0, 1); bary /= bary.sum() or 1.0
-            uv = tuple(np.round(bary[0] * UV_[T[j][0]] + bary[1] * UV_[T[j][1]] + bary[2] * UV_[T[j][2]], 4))
-            key = (int(w_), uv)
-            if key not in seen:
-                seen[key] = len(outP)
-                outP.append(q)
-                outC.append(bary[0] * Cn_[T[j][0]] + bary[1] * Cn_[T[j][1]] + bary[2] * Cn_[T[j][2]])
-                outUV.append(uv)
-            row.append(seen[key])
-        outT.append(row)
-    return outP, outC, outUV, np.array(outT, np.int64).reshape(-1, 3)
 
 
 def build(parts, delete, error, extra=()):
@@ -248,23 +221,24 @@ def build(parts, delete, error, extra=()):
         return None, 0
     P = np.array(Pn, np.float32)
     A = np.hstack([np.array(Cn, np.float32), np.array(UVn, np.float32), np.array(Nn, np.float32)])
-    W = np.array([0.02, 0.02, 0.02, 1.0, 1.0, 0.0, 0.0, 0.0], np.float32)
+    W = np.array([0.02, 0.02, 0.02, 4.0, 4.0, 0.0, 0.0, 0.0], np.float32)
     out = {}
     for mat, tris in groups.items():
-        if is_soup(P, np.array(tris)):
-            sp, sc, suv, st = weld_simplify(P, Cn, UVn, tris, error * (3 if matches(mat, COARSE) else 1), LOCKNOW)
-            base_ = len(P)
-            P = np.vstack([P, np.array(sp, np.float32).reshape(-1, 3)])
-            Cn.extend(sc); UVn.extend(suv); Nn.extend([np.zeros(3, np.float32)] * len(sp))
-            t = (st + base_).astype(np.uint32)
-        elif matches(mat, COARSE):          # roundels and crosses are flat discs on the wing: their rim need not hold
-            t = simplify_group(P, A, W, np.array(tris, np.uint32), error * 3, 0)
+        tris = np.array(tris, np.uint32)
+        held = LIVERY is None or mat in LIVERY      # only where the livery paints marks need a seam be held
+        both = doubled(tris)               # a thin skin drawn with both windings: simplified as one, drawn again turned about
+        if both is not None:
+            tris = both
+        if matches(mat, COARSE):          # roundels and crosses are flat discs on the wing: their rim need not hold
+            t = simplify_group(P, A, W, tris, error * 3, 0, held)
         elif matches(mat, GUNS):           # the guns are stubs from 256 m: a pipe and a block
-            t = simplify_group(P, A, W, np.array(tris, np.uint32), error * 8)
+            t = simplify_group(P, A, W, tris, error * 8, None, held)
         elif COARSE_STRUTS and matches(mat, STRUTS):
-            t = simplify_group(P, A, W, np.array(tris, np.uint32), error * 3)
+            t = simplify_group(P, A, W, tris, error * 3, None, held)
         else:
-            t = simplify_group(P, A, W, np.array(tris, np.uint32), error)
+            t = simplify_group(P, A, W, tris, error, None, held)
+        if len(t) and both is not None:
+            t = np.vstack([t, t[:, ::-1]])
         if len(t):
             out[mat] = t
     # The normals are made anew from the faces that are left, as the simplifier's own would belong to faces that have gone:
@@ -335,6 +309,17 @@ def build(parts, delete, error, extra=()):
     if against and not QUIET:
         print('    %d faces of %s face against their old normals' % (against, parts[0].split('/')[-1]))
     return lines, count
+
+
+def livery_materials(d):
+    """The materials the skins replace, which carry the marks of a livery; None if the aircraft has no skin."""
+    out = set()
+    for f in os.listdir(d):
+        if f.endswith('.skin'):
+            for l in open(os.path.join(d, f)):
+                if l.strip() and not l.startswith('#') and ',' in l:
+                    out.add(l.split(',')[0].strip())
+    return out or None
 
 
 def pilot(seat, mat, uv):
@@ -431,9 +416,14 @@ def main():
 
 
 def run_level(name, d, aj, jobs, internal, level, cfg):
+    global LIVERY
+    LIVERY = livery_materials(d)
     global ERROR, PRUNE_SIZE, BUDGET, HUB_ERROR, BODY_FACTOR, COARSE_STRUTS, QUIET
     ERROR, PRUNE_SIZE, BUDGET = cfg['error'], cfg['prune'], cfg['budget']
     HUB_ERROR, BODY_FACTOR, COARSE_STRUTS = cfg['hub'], cfg['body'], cfg['struts']
+    # a wing is 7 pixels thick seen end on at 400 px: its two skins must not be collapsed into one, so the error stays
+    # under about half the thickness, and an aircraft that will not fit the budget with that is left over it
+    scales = [s for s in SCALES if ERROR * s <= cfg['cap']] or [SCALES[0]]
     delete = cfg['delete'] + (EXTRA.get(name, []) if cfg['extra'] else []) + internal
     error = ERROR
     extra = []
@@ -469,19 +459,19 @@ def run_level(name, d, aj, jobs, internal, level, cfg):
     for FREE_ in (False, True):           # the borders held first; let go only if the budget cannot be kept otherwise
         global FREE
         FREE = FREE_
-        lo, hi = 0, len(SCALES) - 1
+        lo, hi = 0, len(scales) - 1
         while lo <= hi:
             mid = (lo + hi) // 2
-            total, made = attempt(SCALES[mid])
-            if "--verbose" in sys.argv: print("   %s x%g: %d" % ("free" if FREE else "locked", SCALES[mid], total))
+            total, made = attempt(scales[mid])
+            if "--verbose" in sys.argv: print("   %s x%g: %d" % ("free" if FREE else "locked", scales[mid], total))
             if total <= BUDGET:
-                best = (SCALES[mid], made); hi = mid - 1
+                best = (scales[mid], made); hi = mid - 1
             else:
                 lo = mid + 1
         if best:
             break
     if best is None:
-        best = (SCALES[-1], made)
+        best = (scales[-1], made)
     scale, made = best
     QUIET = False
     total = 0
