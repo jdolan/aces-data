@@ -1,10 +1,10 @@
 #!/bin/bash
 # build_test.sh [STEPS]: test's painting from Cappy's, its scenario's parts, the aerodromes' roads, the rails and roads, and the map. Times of each step are printed.
 set -e
-cd ~/Coding/aces-data-test
+cd "$(dirname "$0")/../../.."
 PY=$HOME/Coding/quetoo/src/tools/.venv/bin/python3
 export PYTHONPATH=$HOME/Coding/quetoo-paint/src/tools
-T=$HOME/Coding/aces-sources/tools/maps/test
+T=$PWD/scripts/aces/test
 t() { s=$(date +%s); "$@"; echo "TIME $LABEL $(( $(date +%s) - s )) s"; }
 LABEL=compose t $PY -W ignore $T/compose_test.py $HOME/Coding/aces-sources/test/work src/aces/maps/test.xcf | tail -2
 LABEL=scenario t $PY $T/gen_scenario.py $PWD
