@@ -152,6 +152,48 @@ def make_maps(src, out):
                 '\tsurface "alpha_test"\n\talpha_test 0.5\n}\n')
 
 
+def noise(shape, sigma, seed):
+    from PIL import ImageFilter
+    r = np.random.RandomState(seed)
+    a = np.asarray(Image.fromarray((r.rand(*shape) * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(sigma))).astype(np.float32)
+    o = a.ravel().argsort().argsort().reshape(a.shape)
+    return o / float(a.size - 1)
+
+
+def make_seasons(out):
+    """A laurel is evergreen: autumn is a duller, yellower green with a few leaves gone yellow and russet, spring is fresher
+    and lighter with new leaves, winter is close to summer, darker, with a dusting of snow on the lit leaves."""
+    d = Image.open(os.path.join(out, 'hedge1.png')).convert('RGBA')
+    alpha = d.split()[3]
+    hsv = np.asarray(d.convert('RGB').convert('HSV')).astype(np.float32)
+    h, s, v = hsv[..., 0] / 255, hsv[..., 1] / 255, hsv[..., 2] / 255
+    lum = np.asarray(d.convert('L')).astype(np.float32) / 255
+
+    def save(name, h, s, v):
+        rgb = Image.fromarray(np.dstack([np.clip(h, 0, 1) * 255, np.clip(s, 0, 1) * 255, np.clip(v, 0, 1) * 255]).astype(np.uint8), 'HSV').convert('RGB')
+        img = rgb.convert('RGBA')
+        img.putalpha(alpha)
+        img.save(os.path.join(out, name), optimize=True)
+
+    # autumn: yellower, duller, darker; patches of leaves turned yellow-brown
+    patch = np.clip((noise(h.shape, 14, 5) - 0.78) / 0.06, 0, 1) * np.clip(lum * 3, 0, 1)
+    ha = h + (0.25 - h) * 0.25 * (1 - patch) + (0.12 - h) * 0.85 * patch
+    save('hedge1-autumn.png', ha, s * (0.85 + 0.1 * patch), v * (0.92 + 0.25 * patch))
+    # spring: fresher, lighter, yellower new leaves among the old
+    fresh = np.clip((noise(h.shape, 9, 6) - 0.45) / 0.3, 0, 1)
+    hs = h + (0.21 - h) * (0.25 + 0.45 * fresh)
+    save('hedge1-spring.png', hs, s * (0.95 + 0.05 * fresh), np.clip(v * (1.12 + 0.3 * fresh), 0, 1))
+    # winter: darker and greyer, the lit leaves under a dusting of snow
+    snow = np.clip((noise(h.shape, 5, 7) - 0.84) / 0.08, 0, 1) * np.clip((lum - 0.12) * 6, 0, 1)
+    img = Image.fromarray(np.dstack([np.clip(h, 0, 1) * 255, np.clip(s * 0.75, 0, 1) * 255, np.clip(v * 0.82, 0, 1) * 255]).astype(np.uint8), 'HSV').convert('RGB')
+    a = np.asarray(img).astype(np.float32)
+    white = np.array([232, 238, 246], np.float32) * (0.75 + 0.25 * np.clip(lum * 4, 0, 1))[..., None]
+    a = a * (1 - snow[..., None]) + white * snow[..., None]
+    w = Image.fromarray(a.astype(np.uint8)).convert('RGBA')
+    w.putalpha(alpha)
+    w.save(os.path.join(out, 'hedge1-winter.png'), optimize=True)
+
+
 if __name__ == '__main__':
     src = os.path.expanduser(sys.argv[1] if len(sys.argv) > 1 and not sys.argv[1].startswith('--') else '~/Coding/aces-sources/hedges/free-hedges/x/LongRound')
     target = sys.argv[2] if len(sys.argv) > 2 and not sys.argv[2].startswith('--') else os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'target', 'aces')
@@ -160,3 +202,4 @@ if __name__ == '__main__':
     make_models(src, out, upright='--side' not in sys.argv)
     if '--side' not in sys.argv:
         make_maps(src, out)
+        make_seasons(out)
