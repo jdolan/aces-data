@@ -73,6 +73,28 @@ def flags(value, dirs, what="a setting"):
     return line
 
 
+DETAIL_STAGE = """\t{
+\t\ttexture aces/detail_ground
+\t\tdetail %(name)s/detail %(size)s
+\t\tcolor 0.62 0.6 0.51
+\t\tblend src_alpha one_minus_src_alpha
+\t\tfade 150 400
+\t}
+"""
+
+
+def with_detail_stage(material, name, size):
+    """The text of a map's ground material with the detail stage that the painter's detail map is for, added at its end if it has none (one that names `<name>/detail`, whatever
+    its texture and colour, is the map's own and is left). `size` is the map's size, which the detail map covers."""
+    import re
+    if re.search(r"^\s*detail\s+%s/detail\b" % re.escape(name), material, re.M):
+        return material
+    end = material.rstrip().rfind("}")
+    if end < 0:
+        raise ValueError("the ground material has no closing brace")
+    return material[:end] + DETAIL_STAGE % {"name": name, "size": size} + "}\n"
+
+
 def text(value, dirs):
     """A value as it is on the command line: numbers as they are written, and a path's places filled in."""
     return dirs.path(value) if isinstance(value, str) else str(value)

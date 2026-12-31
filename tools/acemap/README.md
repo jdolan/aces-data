@@ -27,6 +27,23 @@ python3 -m unittest discover -s tools/acemap/tests                              
 Steps: `images`, `ring-heights`, `map`, `terrain-chart`, `grass`, `chart`, `teams`, `ring-world`, `treeline`, `ground-<season>`, `ring-<season>`.
 Run a later step alone and it reads what an earlier one made: from `--work` for the images, from the game's folder (or `--out`) for the charts.
 
+## What a map needs beyond `acemap <map>.xcf`
+
+acemap makes the `.map`, the charts, the grounds and the BSP from the painting and its `.json`. Of what lies beside them, a map still needs these, made by hand or by the
+authoring tools (`make -f Makefile.authoring`, `terrainfu`), none of which acemap runs:
+
+- **A ground material**, `target/aces/textures/<map>/ground.mat`, committed: its diffuse (`diffusemap <map>/ground`, `variant summer`), `roughness`, `parallax`, the two grass
+  stages. Without one quemap cannot load `<map>/ground` and divides the texture coordinates by a stand-in's size, so acemap refuses the BSP. The **detail stage** (gravel and rock
+  under the eye, `detail <map>/detail SIZE`, `color 0.62 0.6 0.51`) acemap adds itself, at the end of the material, if there is none, before the grounds and the BSP, with the
+  map's size from its `.json`; a stage that names `<map>/detail` is left as it is.
+- **The seasons**: season textures are named `<name>-<season>`, summer's is the plain `<name>`. acemap paints the four of the ground and of the ring.
+- **The scenario's parts**, `target/aces/scenarios/<map>/`: `_aerodromes.ent` (with the aerodromes' `aircraft`, or the field is idle), `_world.ent`, `_guns.ent`, `_nests.ent`,
+  `_vegetation.ent`, `_roads.ent` and `_rails.ent` (made by `terrainfu roadnet` and `railnet` from `scripts/aces/vehicles/<map>.json` and `-rails.json`; skinfu reads `_rails.ent`),
+  and the scenarios themselves. The painting's `roads-aerodromes` and `forest-aerodromes` layers come from `terrainfu aerodromes`.
+- **The masks**: a map with a ring gets `vegetation.png` from acemap's `treeline`; one without (`test`) needs it copied from `terrain.png`.
+- **A game's folder the quemap can read**: the pk3 is made by the root Makefile in the main checkout, where the installed `aces` link points.
+- **Memory and time** (Cappy): the whole bake is about 12 minutes, the tree's peak 23 GB, quemap's 205 s runs beside the grounds, which take 390 s.
+
 ## The Makefile
 
 `make` in `src/aces/maps` builds each map that is not current, one at a time: `acemap`, then the root Makefile's .bsp and pk3 (its stack limit, quemap's
