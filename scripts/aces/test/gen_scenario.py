@@ -60,5 +60,23 @@ body.append(aero)
 body.append(open(os.path.join(out, "_world.ent")).read())
 body.append(open(os.path.join(out, "_nests.ent")).read())
 open(os.path.join(out, "sortie-template.ent"), "w").write("// Test's template: the fields and nothing else.\n\n" + "\n".join(body))
+import re
+extra = ""
+roads = os.path.join(out, "_roads.ent")
+if os.path.exists(roads):
+    r = open(roads).read()
+    for m in re.finditer(r'"targetname" "(r\d+f\d+)"\s*"target" "(r\d+f\d+)"\s*"hub" "(\w+)"\s*"width" "\d+"\s*"origin" "([^"]+)"', r):
+        hub = m.group(3)
+        if hub in ("westfield", "eastfield"):
+            team = 1 if hub == "westfield" else 2
+            extra += ent(classname="func_vehicle_team%d" % team, vehicle="liberty-truck" if team == 1 else "german-lorry", group="convoy%d_1" % team, origin=m.group(4),
+                         angle="0", target=m.group(2))
+rails = os.path.join(out, "_rails.ent")
+if os.path.exists(rails):
+    t = open(rails).read()
+    m = re.search(r'"targetname" "east1"\s*"target" "east2"\s*"net" "rail"\s*"origin" "([^"]+)"', t)
+    if m:
+        extra += ent(classname="func_train_team2", consist="jinty closed-rail-car closed-rail-car", origin=m.group(1), angle="0", target="east2")
+body.append(extra)
 open(os.path.join(out, "test-summer.ent"), "w").write("\n".join(body) + "\n" + open(os.path.join(out, "_vegetation.ent")).read())
 print("wrote", out)

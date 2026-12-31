@@ -52,5 +52,6 @@
       ]
     ]
   },
-  "chart_pixels": 1024
+  "chart_pixels": 1024,
+  "ground_pixels": 2048
 }
