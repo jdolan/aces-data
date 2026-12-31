@@ -1,4 +1,4 @@
-Crossed-quad trees, from FlightGear's tree sheets. Twenty variants under
+Crossed-quad trees, from FlightGear's tree sheets. Twenty-one variants under
 models/mapobjects/trees/<name>/, each an OBJ, a material, a diffuse texture and a normal map.
 
   oak1..oak4         deciduous.png, columns 1-4
@@ -9,6 +9,8 @@ models/mapobjects/trees/<name>/, each an OBJ, a material, a diffuse texture and 
   fir1               mixed.png, column 3
   fir2               mixed-alt.png, column 4
   pine1..pine8       coniferous.png, columns 1-8
+  apple1             elm2, squashed to an old apple's proportions (a short forked trunk, a broad round crown), by
+                     scripts/aces/apple.py: two crossed quads and two caps, 16 triangles, in the seasons of elm2
 
 The names are ours, chosen for how each tree looks. The sheets do not name them.
 
