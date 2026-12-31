@@ -17,7 +17,7 @@ import sys
 import bpy
 from mathutils import Vector
 
-SPAN = 400
+SPAN = int(os.environ.get('LODRENDER_SPAN', 400))
 VIEWS = {'front': (1, 0, 0), 'rear': (-1, 0, 0), 'left': (0, 1, 0), 'right': (0, -1, 0), 'above': (0, 0, 1), 'below': (0, 0, -1)}
 ROOT = os.environ.get('ACES_ROOT') or os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..', 'target', 'aces')
 MODELS = os.path.join(ROOT, 'models') + '/'
@@ -61,13 +61,14 @@ def load(path):
 def parts_of(d, name):
     aj = json.loads(''.join(l for l in open(os.path.join(d, 'aircraft.json')) if not l.strip().startswith('//')))
     out = [name]
+    noprop = SPAN < 400        # at the far level the propeller is a blurred disc: out of both pictures
 
     def walk(ps):
         for p in ps:
             out.append(p['model'][:-4])
             walk(p.get('parts', []))
     walk(aj.get('parts', []))
-    for pr in aj.get('propellers', []):
+    for pr in ([] if noprop else aj.get('propellers', [])):
         out.append(pr['model'])
         if os.path.exists(os.path.join(d, pr['model'] + '-hub.obj')):
             out.append(pr['model'] + '-hub')
