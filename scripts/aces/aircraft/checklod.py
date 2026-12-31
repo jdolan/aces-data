@@ -43,7 +43,8 @@ def face_normals(v, f):
 
 AREA = (0.70, 1.20)      # the low model's silhouette over the full one's, per view: wires, guns and struts are in the full's
 DIFF_VIEW = 25           # mean colour difference (0 to 255) over the pixels of either, per view
-DIFF_MEAN = 12           # and over the six views
+DIFF_MEAN = 12
+WRONG = 0.06             # share of the drawn pixels of a view that differ by over 80: a piece gone, a mark smeared           # and over the six views
 
 
 def render_check(names):
@@ -60,18 +61,18 @@ def render_check(names):
         for line in out.splitlines():
             w = line.split()
             if w[:1] == ['LODCHECK']:
-                rows[w[2]].append((w[3], float(w[4]), float(w[5])))
+                rows[w[2]].append((w[3], float(w[4]), float(w[5]), float(w[6])))
         if not rows:
             print('%-22s no pictures made' % name)
             ok = False
         for level, views in sorted(rows.items()):
-            bad = [v for v, a, d in views if not AREA[0] <= a <= AREA[1] or d > DIFF_VIEW]
-            mean = sum(d for _, _, d in views) / len(views)
+            bad = [v for v, a, d, w in views if not AREA[0] <= a <= AREA[1] or d > DIFF_VIEW or w > WRONG]
+            mean = sum(d for _, _, d, _ in views) / len(views)
             good = not bad and mean <= DIFF_MEAN
             ok = ok and good
-            print('%-22s %-5s %s  area %.2f-%.2f  diff mean %.1f max %.1f  %s' % (
-                name, level, 'ok  ' if good else 'FAIL', min(a for _, a, _ in views), max(a for _, a, _ in views), mean,
-                max(d for _, _, d in views), ('bad views: ' + ' '.join(bad)) if bad else ''), flush=True)
+            print('%-22s %-5s %s  area %.2f-%.2f  diff mean %.1f max %.1f  wrong max %.3f  %s' % (
+                name, level, 'ok  ' if good else 'FAIL', min(a for _, a, _, _ in views), max(a for _, a, _, _ in views), mean,
+                max(d for _, _, d, _ in views), max(w for _, _, _, w in views), ('bad views: ' + ' '.join(bad)) if bad else ''), flush=True)
     return ok
 
 
