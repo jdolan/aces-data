@@ -22,6 +22,7 @@ ROOT = os.environ.get('ACES_ROOT', os.path.join(os.path.dirname(os.path.abspath(
 TARGET = 1000
 MODE = os.environ.get('LOD2_MODE', 'slab')       # slab | plain (no slabs) | collapse (no loft, no slabs)
 BIG = set()
+REF = []        # the -lod parts' vertices: (positions, normals, shade)
 KEEP = ['*disc*', '*roundel*', '*cross*', '*rubber*', '*tyre*', '*tire*', '*spruce*', '*steelwork*', '*wood*', '*strut*']     # wheels and struts, besides the skins
 DROP = ['*gun*', '*wire*', '*glass*', '*leather*', '*palette*', '*brass*', '*alloy*', '*cockpit*', '*pilot*', '*cloth*']
 args = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else []
@@ -453,6 +454,54 @@ def wheel_prisms(obj):
     return build_object('wheels', np.array(verts), faces, uvs, mats)
 
 
+def shade_arrays(me):
+    n = len(me.vertices)
+    P = np.empty(n * 3)
+    me.vertices.foreach_get('co', P)
+    N = np.empty(n * 3)
+    me.vertex_normals.foreach_get('vector', N)
+    C = np.ones(n)
+    if len(me.color_attributes):
+        a = me.color_attributes[0]
+        if a.domain == 'POINT':
+            c = np.empty(n * 4)
+            a.data.foreach_get('color', c)
+            C = c.reshape(-1, 4)[:, 0]
+            # the importer takes the file's shades as sRGB and makes them linear; the exporter writes the numbers as they are,
+            # so the shades are held here as the file has them
+            C = np.where(C <= 0.0031308, C * 12.92, 1.055 * np.power(np.maximum(C, 1e-9), 1 / 2.4) - 0.055)
+    return P.reshape(-1, 3), N.reshape(-1, 3), C
+
+
+def reshade(obj):
+    """The baked occlusion of every vertex of a built or collapsed piece: the median shade of the nearest vertices of the -lod
+    parts whose normals face the same way (within 60 degrees), else the 75th percentile of them all."""
+    from mathutils import kdtree
+    P = np.concatenate([r[0] for r in REF])
+    N = np.concatenate([r[1] for r in REF])
+    C = np.concatenate([r[2] for r in REF])
+    tree = kdtree.KDTree(len(P))
+    for i, p in enumerate(P):
+        tree.insert(p, i)
+    tree.balance()
+    me = obj.data
+    Q, QN, _ = shade_arrays(me)
+    fallback = float(np.percentile(C, 75))
+    out = np.empty(len(Q))
+    for i in range(len(Q)):
+        near = tree.find_n(Q[i], 24)
+        pick = [idx for _, idx, _ in near if float(N[idx] @ QN[i]) > 0.5][:8]
+        out[i] = float(np.median(C[pick])) if pick else fallback
+    for a in list(me.color_attributes):
+        me.color_attributes.remove(a)
+    att = me.color_attributes.new('Color', 'FLOAT_COLOR', 'POINT')
+    col = np.repeat(out[:, None], 4, axis=1)
+    col[:, 3] = 1.0
+    att.data.foreach_set('color', col.reshape(-1))
+    me.color_attributes.active_color = att
+    return out
+
+
 def livery(d):
     """The materials the skins replace, by their full names."""
     out = set()
@@ -494,11 +543,13 @@ for name in names:
     parts = [f for f in sorted(glob.glob(os.path.join(d, '*-lod.obj')))
              if not os.path.basename(f).startswith(('propeller',))]
     clear()
+    REF.clear()
     area = {}
     for src in parts:
         before = set(bpy.data.objects)
         bpy.ops.wm.obj_import(filepath=src, forward_axis='Y', up_axis='Z')
         for o in [o for o in bpy.data.objects if o not in before]:
+            REF.append(shade_arrays(o.data))
             for poly in o.data.polygons:
                 k = re.sub(r'\.\d{3}$', '', o.data.materials[poly.material_index].name)
                 area[k] = area.get(k, 0.0) + poly.area
@@ -594,6 +645,7 @@ for name in names:
         o.select_set(True)
     bpy.context.view_layer.objects.active = meshes[0]
     bpy.ops.object.join()
+    reshade(bpy.context.active_object)
     out = os.path.join(d, name + '-lod2.obj')
     bpy.ops.wm.obj_export(filepath=out, forward_axis='Y', up_axis='Z', export_selected_objects=True, apply_modifiers=True,
                           export_uv=True, export_normals=True, export_colors=True, export_materials=True,

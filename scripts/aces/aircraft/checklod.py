@@ -47,6 +47,37 @@ DIFF_MEAN = 12
 WRONG = 0.06             # share of the drawn pixels of a view that differ by over 80: a piece gone, a mark smeared           # and over the six views
 
 
+def shade_check(name):
+    """The baked occlusion in the v lines (v x y z r g b): no vertex of a low model darker than the full model's darkest, and
+    the mean no more than 0.15 below. -> list of faults"""
+    here = os.path.dirname(os.path.abspath(__file__))
+    d = os.path.join(here, '..', '..', '..', 'target', 'aces', 'models', 'aircraft', name)
+
+    def shades(files):
+        out = []
+        for f in files:
+            for line in open(f):
+                if line.startswith('v '):
+                    w = line.split()
+                    out.append(float(w[4]) if len(w) >= 7 else 1.0)
+        return out
+    allobj = [f for f in sorted(os.listdir(d)) if f.endswith('.obj')]
+    full = shades([os.path.join(d, f) for f in allobj if not f.endswith(('-lod.obj', '-lod2.obj'))])
+    faults = []
+    if not full:
+        return faults
+    least, mean = min(full), sum(full) / len(full)
+    for suffix in ('-lod', '-lod2'):
+        low = shades([os.path.join(d, f) for f in allobj if f.endswith(suffix + '.obj')])
+        if not low:
+            continue
+        if min(low) < least - 1e-6:
+            faults.append('%s: a vertex at %.2f, the full model\'s darkest is %.2f' % (suffix, min(low), least))
+        if sum(low) / len(low) < mean - 0.15:
+            faults.append('%s: mean shade %.2f against %.2f' % (suffix, sum(low) / len(low), mean))
+    return faults
+
+
 def render_check(names, span=400):
     """The check that decides: pictures, by lodrender.py in Blender. -> True if every aircraft and level passes."""
     import collections
@@ -55,6 +86,9 @@ def render_check(names, span=400):
     blender = os.environ.get('BLENDER', '/Applications/Blender.app/Contents/MacOS/Blender')
     ok = True
     for name in names:
+        for fault in shade_check(name):
+            print('%-22s SHADE FAIL %s' % (name, fault))
+            ok = False
         env = dict(os.environ, LODRENDER_SPAN=str(span), LODRENDER_TMP='/tmp/lodrender' + ('' if span == 400 else str(span)))
         out = subprocess.run([blender, '-b', '-P', os.path.join(here, 'lodrender.py'), '--', name],
                              capture_output=True, text=True, env=env).stdout
