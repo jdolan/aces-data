@@ -1315,7 +1315,7 @@ Burn one for 10 points; each field they bomb is 3 for them. 20 win."
 	"group" "convoy1_1"
 	"origin" "-7244.0 3185.1 520.9"
 	"angle" "232"
-	"target" "r5f58"
+	"target" "r3f58"
 }
 {
 	"classname" "func_vehicle_team1"
@@ -1323,7 +1323,7 @@ Burn one for 10 points; each field they bomb is 3 for them. 20 win."
 	"group" "convoy1_1"
 	"origin" "-7235.5 3196.1 521.4"
 	"angle" "232"
-	"target" "r5f58"
+	"target" "r3f58"
 }
 {
 	"classname" "func_vehicle_team1"
@@ -1331,7 +1331,7 @@ Burn one for 10 points; each field they bomb is 3 for them. 20 win."
 	"group" "convoy1_1"
 	"origin" "-7226.9 3207.2 522.0"
 	"angle" "232"
-	"target" "r5f58"
+	"target" "r3f58"
 }
 
 // the convoy from Villers-Bretonneux
@@ -1341,7 +1341,7 @@ Burn one for 10 points; each field they bomb is 3 for them. 20 win."
 	"group" "convoy1_2"
 	"origin" "-7083.0 -3532.6 424.3"
 	"angle" "113"
-	"target" "r3f75"
+	"target" "r2f76"
 }
 {
 	"classname" "func_vehicle_team1"
@@ -1349,7 +1349,7 @@ Burn one for 10 points; each field they bomb is 3 for them. 20 win."
 	"group" "convoy1_2"
 	"origin" "-7077.4 -3545.5 424.1"
 	"angle" "113"
-	"target" "r3f75"
+	"target" "r2f76"
 }
 {
 	"classname" "func_vehicle_team1"
@@ -1357,7 +1357,7 @@ Burn one for 10 points; each field they bomb is 3 for them. 20 win."
 	"group" "convoy1_2"
 	"origin" "-7071.9 -3558.3 423.9"
 	"angle" "113"
-	"target" "r3f75"
+	"target" "r2f76"
 }
 
 // the convoy from Cappy
