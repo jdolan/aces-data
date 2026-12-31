@@ -23,7 +23,8 @@
     {"name": "herbecourt", "kind": "village", "at": [5718, -4960]},
     {"name": "suzanne", "kind": "village", "at": [-4621, -6998]},
     {"name": "proyart", "kind": "village", "at": [-4250, 1420]},
-    {"name": "morcourt", "kind": "village", "at": [-2550, 2600]}
+    {"name": "morcourt", "kind": "village", "at": [-2550, 2600]},
+    {"name": "b7", "kind": "bridge", "at": [-3364, -7755], "reach": 40}
   ],
   "links": []
 }
