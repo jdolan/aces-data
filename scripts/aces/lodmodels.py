@@ -177,6 +177,17 @@ def simplified(path, error):
     trees = {}
     for m, ids in by_mat.items():
         trees[m] = (np.array(ids), cKDTree(centre[ids]))
+    # a triangle that has come to face the other way from the old surface beside it is turned about
+    flipped = 0
+    for i, (m, x, y, z) in enumerate(out):
+        ids_, tree_ = trees[m]
+        _, j = tree_.query((v[x] + v[y] + v[z]) / 3)
+        if float(fn[int(ids_[j])] @ nn[i]) < -0.2:
+            out[i] = (m, x, z, y)
+            nn[i] = -nn[i]
+            flipped += 1
+    if flipped:
+        print('    %d triangles turned about' % flipped)
     flat = {}                                   # the colour of each old triangle, from its picture
     spots_of = {}                               # and nine places on it, each with its colour
     grid = [(1 / 3, 1 / 3, 1 / 3), (0.7, 0.15, 0.15), (0.15, 0.7, 0.15), (0.15, 0.15, 0.7),
