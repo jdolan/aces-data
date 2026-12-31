@@ -1,0 +1,7 @@
+Gravel 023 and Rock 022, from ambientCG:
+https://ambientcg.com/a/Gravel023
+https://ambientcg.com/a/Rock022
+
+The 1K colour JPGs as published, unchanged, one above the other: the gravel in the picture's upper half and the rock in its lower. The
+ground's detail stage (a material stage with `detail`) draws the roads' surface from the upper tile, and the steep slopes' rock from the lower,
+close to the eye; the stage tiles each itself, so that the picture is not to be used as a texture of its own.
