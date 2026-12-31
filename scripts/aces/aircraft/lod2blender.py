@@ -81,6 +81,15 @@ def build_object(name, verts, faces, uvs, mats):
     me.update()
     obj = bpy.data.objects.new(name, me)
     bpy.context.scene.collection.objects.link(obj)
+    # the normals outward from the middle of a closed piece, and sharp where it is boxy (slabs, wheels), smooth for a loft
+    bm = bmesh.new()
+    bm.from_mesh(me)
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    bm.to_mesh(me)
+    bm.free()
+    for poly in me.polygons:
+        poly.use_smooth = (name == 'loft')
+    me.update()
     return obj
 
 
