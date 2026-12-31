@@ -35,6 +35,7 @@ BUDGET = 9000          # triangles an aircraft, under the 10,000 that were asked
 SCALES = (1, 1.5, 2, 3, 4, 6, 8, 12, 16, 24)
 QUIET = False
 LOCKNOW = 1
+UV_WEIGHT = 4.0         # how much a texture coordinate off its place counts against a collapse, beside the metres of position
 FREE = False
 LIVERY = None
 COARSE_STRUTS = True
@@ -221,7 +222,7 @@ def build(parts, delete, error, extra=()):
         return None, 0
     P = np.array(Pn, np.float32)
     A = np.hstack([np.array(Cn, np.float32), np.array(UVn, np.float32), np.array(Nn, np.float32)])
-    W = np.array([0.02, 0.02, 0.02, 4.0, 4.0, 0.0, 0.0, 0.0], np.float32)
+    W = np.array([0.02, 0.02, 0.02, UV_WEIGHT, UV_WEIGHT, 0.0, 0.0, 0.0], np.float32)
     out = {}
     for mat, tris in groups.items():
         tris = np.array(tris, np.uint32)
@@ -488,4 +489,5 @@ def run_level(name, d, aj, jobs, internal, level, cfg):
     print('%s %s: %d triangles in all' % (name, level, total))
 
 
-main()
+if __name__ == '__main__':
+    main()
