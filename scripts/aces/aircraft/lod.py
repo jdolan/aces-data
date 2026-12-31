@@ -31,9 +31,10 @@ COARSE = ['disc*', 'roundel*', 'cross*']
 STRUTS = ['steelwork*', 'spruce*', 'wood*']     # struts and spars: thin, and never the silhouette that matters
 PRUNE_SIZE = 0.3      # metres: a whole piece smaller than this in every direction is dropped
 BUDGET = 9000          # triangles an aircraft, under the 10,000 that were asked
-SCALES = (1, 1.5, 2, 3, 4, 6, 8, 12, 16)
+SCALES = (1, 1.5, 2, 3, 4, 6, 8, 12, 16, 24)
 QUIET = False
 LOCKNOW = 1
+FREE = False
 COARSE_STRUTS = True
 PILOT_MATERIALS = ['leather*', 'cloth*', 'canvas*', 'cockpit*', 'upholstery*', 'horsehair*', 'wicker*']
 FINE_DELETE = ['thread*', 'wire*', 'string*', 'woundstring*', 'rigging*', 'cable*', 'rivet*', 'bolt*', 'screw*',
@@ -140,6 +141,53 @@ def simplify_group(P, A, W, tris, error, lock=None):
     return used[dest[:n].reshape(-1, 3)]
 
 
+def is_soup(P, tris):
+    """a material whose faces hardly share a vertex for the UVs' islands (every triangle its own) cannot be collapsed as it is"""
+    keys = {tuple(q) for q in np.round(P[np.unique(tris)] / 0.002).astype(np.int64)}
+    return len(np.unique(tris)) > 1.3 * len(keys)
+
+
+def weld_simplify(P, C, UV, tris, error, lock):
+    """Simplify by position alone, the UV islands let go, and give the surviving faces the colours and UVs of the nearest of
+    the old ones (a transfer, by the barycentre of the point on it). -> (positions, colours, uvs, triangles over those)"""
+    from scipy.spatial import cKDTree
+    T = np.asarray(tris, np.int64)
+    wid, welded, first = {}, [], []
+    for v in np.unique(T):
+        k = tuple(np.round(P[v] / 0.002).astype(np.int64))
+        if k not in wid:
+            wid[k] = len(welded); welded.append(P[v]); first.append(v)
+    Wt = np.array([[wid[tuple(np.round(P[v] / 0.002).astype(np.int64))] for v in tri] for tri in T], np.uint32)
+    Wt = Wt[(Wt[:, 0] != Wt[:, 1]) & (Wt[:, 1] != Wt[:, 2]) & (Wt[:, 0] != Wt[:, 2])]
+    Pw = np.array(welded, np.float32)
+    S = simplify_group(Pw, np.zeros((len(Pw), 1), np.float32), np.zeros(1, np.float32), Wt, error, lock)
+    cen = P[T].mean(axis=1)
+    tree = cKDTree(cen)
+    outP, outC, outUV, outT, seen = [], [], [], [], {}
+    Cn_, UV_ = np.asarray(C, np.float32), np.asarray(UV, np.float32)
+    for a, b, c in S:
+        corners = (Pw[a], Pw[b], Pw[c])
+        _, j = tree.query(corners[0] * 0.34 + corners[1] * 0.33 + corners[2] * 0.33)
+        v0, v1, v2 = (P[x] for x in T[j])
+        n = np.cross(v1 - v0, v2 - v0)
+        area = float(np.dot(n, n)) or 1.0
+        row = []
+        for q, w_ in zip(corners, (a, b, c)):
+            u = float(np.dot(np.cross(v2 - v1, q - v1), n)) / area
+            v = float(np.dot(np.cross(v0 - v2, q - v2), n)) / area
+            bary = np.clip(np.array([u, v, 1 - u - v]), 0, 1); bary /= bary.sum() or 1.0
+            uv = tuple(np.round(bary[0] * UV_[T[j][0]] + bary[1] * UV_[T[j][1]] + bary[2] * UV_[T[j][2]], 4))
+            key = (int(w_), uv)
+            if key not in seen:
+                seen[key] = len(outP)
+                outP.append(q)
+                outC.append(bary[0] * Cn_[T[j][0]] + bary[1] * Cn_[T[j][1]] + bary[2] * Cn_[T[j][2]])
+                outUV.append(uv)
+            row.append(seen[key])
+        outT.append(row)
+    return outP, outC, outUV, np.array(outT, np.int64).reshape(-1, 3)
+
+
 def build(parts, delete, error, extra=()):
     """parts: [obj path, ...] fused into one -lod. -> (lines, triangle count)"""
     Pn, Cn, UVn, Nsum, key = [], [], [], [], {}
@@ -203,7 +251,13 @@ def build(parts, delete, error, extra=()):
     W = np.array([0.02, 0.02, 0.02, 1.0, 1.0, 0.0, 0.0, 0.0], np.float32)
     out = {}
     for mat, tris in groups.items():
-        if matches(mat, COARSE):          # roundels and crosses are flat discs on the wing: their rim need not hold
+        if is_soup(P, np.array(tris)):
+            sp, sc, suv, st = weld_simplify(P, Cn, UVn, tris, error * (3 if matches(mat, COARSE) else 1), LOCKNOW)
+            base_ = len(P)
+            P = np.vstack([P, np.array(sp, np.float32).reshape(-1, 3)])
+            Cn.extend(sc); UVn.extend(suv); Nn.extend([np.zeros(3, np.float32)] * len(sp))
+            t = (st + base_).astype(np.uint32)
+        elif matches(mat, COARSE):          # roundels and crosses are flat discs on the wing: their rim need not hold
             t = simplify_group(P, A, W, np.array(tris, np.uint32), error * 3, 0)
         elif matches(mat, GUNS):           # the guns are stubs from 256 m: a pipe and a block
             t = simplify_group(P, A, W, np.array(tris, np.uint32), error * 8)
@@ -391,6 +445,7 @@ def run_level(name, d, aj, jobs, internal, level, cfg):
         else:
             print('  (no leather or cloth in the body: no crew drawn)')
     def attempt(scale):
+        global FREE
         total, made = 0, []
         for base, paths in jobs.items():
             paths = [p for p in paths if os.path.exists(p)]
@@ -398,7 +453,7 @@ def run_level(name, d, aj, jobs, internal, level, cfg):
                 continue
             before = sum(1 for p in paths for _ in parse_obj(p)[4])
             global LOCKNOW
-            LOCKNOW = 0 if base.endswith('-hub') else LOCK     # an engine's fins need no seam held
+            LOCKNOW = 0 if base.endswith('-hub') or FREE else LOCK     # an engine's fins need no seam held; at a coarse error nor does a wing's border
             e = error * scale
             e = max(e, HUB_ERROR) if base.endswith('-hub') else (e * BODY_FACTOR if base == name else e)
             lines, n = build(paths, delete, e, extra if base == name else ())
@@ -410,19 +465,24 @@ def run_level(name, d, aj, jobs, internal, level, cfg):
                 made.append((base, paths, before, n, lines))
         return total, made
     QUIET = True
-    lo, hi, best = 0, len(SCALES) - 1, None        # the finest error that keeps the aircraft within BUDGET, by bisection
-    while lo <= hi:
-        mid = (lo + hi) // 2
-        total, made = attempt(SCALES[mid])
-        if "--verbose" in sys.argv: print("   x%g: %d" % (SCALES[mid], total))
-        if total <= BUDGET:
-            best = (SCALES[mid], made); hi = mid - 1
-        else:
-            lo = mid + 1
-            if best is None and mid == len(SCALES) - 1:
-                best = (SCALES[mid], made)
+    best = None
+    for FREE_ in (False, True):           # the borders held first; let go only if the budget cannot be kept otherwise
+        global FREE
+        FREE = FREE_
+        lo, hi = 0, len(SCALES) - 1
+        while lo <= hi:
+            mid = (lo + hi) // 2
+            total, made = attempt(SCALES[mid])
+            if "--verbose" in sys.argv: print("   %s x%g: %d" % ("free" if FREE else "locked", SCALES[mid], total))
+            if total <= BUDGET:
+                best = (SCALES[mid], made); hi = mid - 1
+            else:
+                lo = mid + 1
+        if best:
+            break
+    if best is None:
+        best = (SCALES[-1], made)
     scale, made = best
-    if "--verbose" in sys.argv: print([ (b, n) for b, _, _, n, _ in attempt(8)[1]])
     QUIET = False
     total = 0
     print('%s %s: error x%g' % (name, level, scale))
