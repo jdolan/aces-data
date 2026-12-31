@@ -7,5 +7,5 @@
 	surface "alpha_test"
 	alpha_test 0.5
 	specularmap aircraft/sopwith-camel/slot_screw_spec
-	sky_reflection 4.0
+	sky_reflection 2.00
 }

@@ -7,5 +7,5 @@
 	alpha_test 0.5
 	normalmap aircraft/sopwith-camel/screw-brass-csk_norm
 	specularmap aircraft/sopwith-camel/screw-brass-csk_spec
-	sky_reflection 4.0
+	sky_reflection 2.00
 }

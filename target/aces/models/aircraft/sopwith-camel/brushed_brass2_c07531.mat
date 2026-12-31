@@ -5,5 +5,5 @@
 	hardness 2.00
 	specularity 3
 	specularmap aircraft/sopwith-camel/brushed_brass2_spec
-	sky_reflection 4.0
+	sky_reflection 2.00
 }

@@ -5,5 +5,5 @@
 	specularity 2.25
 	normalmap aircraft/sopwith-camel/brushed_alloy_norm
 	specularmap aircraft/sopwith-camel/brushed_alloy_spec
-	sky_reflection 4.0
+	sky_reflection 2.00
 }
