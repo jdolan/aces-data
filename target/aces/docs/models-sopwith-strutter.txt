@@ -52,3 +52,6 @@ What is in front from no direction about the aircraft, nor from the pilot's eye 
 head put it, with the control surfaces at rest or hard over, is out: 7,654 triangles of the airframe were
 that. The observer's gun and post are thinned alone, in their own axes. No part is dropped and nothing
 that shows is changed; each vertex keeps the occlusion that was baked for it.
+
+The instruments and controls are not this model's own: they are the X-Plane Sopwith Triplane's (models-sopwith-triplane.txt), set in this
+cockpit by scripts/aces/acfittings.py. They draw their textures in the Triplane's directory and are under their terms.
