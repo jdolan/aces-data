@@ -23,6 +23,12 @@ def size_of(path):
         return None
 
 
+def missing_ground(text, name):
+    """The map's own ground or ring material, if quemap's log says it failed to load it, else None: its faces' texture coordinates are then made for the wrong picture."""
+    found = re.search(r"Failed to (?:resolve|add) (%s/(?:ground|ring))\b" % re.escape(name), text)
+    return found.group(1) if found else None
+
+
 class Bsp:
     """The compile of one map by quemap, run in the background by `start` and waited for by `finish`."""
 
@@ -82,3 +88,7 @@ class Bsp:
         found = re.search(r"Empty map.*|ERROR.*", text)
         if found:
             raise BspError("quemap said %r: see %s" % (found.group(0)[:80], self.log))
+        lost = missing_ground(text, self.name)
+        if lost:
+            raise BspError("quemap could not load %s, so it divided the ground's texture coordinates by a stand-in picture's size and not the ground's: see %s "
+                           "(the map's ground.mat must be in the game's textures/%s/ before the compile)" % (lost, self.log, self.name))
