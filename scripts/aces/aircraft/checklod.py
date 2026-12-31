@@ -47,7 +47,7 @@ DIFF_MEAN = 12
 WRONG = 0.06             # share of the drawn pixels of a view that differ by over 80: a piece gone, a mark smeared           # and over the six views
 
 
-def render_check(names):
+def render_check(names, span=400):
     """The check that decides: pictures, by lodrender.py in Blender. -> True if every aircraft and level passes."""
     import collections
     import subprocess
@@ -55,8 +55,9 @@ def render_check(names):
     blender = os.environ.get('BLENDER', '/Applications/Blender.app/Contents/MacOS/Blender')
     ok = True
     for name in names:
+        env = dict(os.environ, LODRENDER_SPAN=str(span), LODRENDER_TMP='/tmp/lodrender' + ('' if span == 400 else str(span)))
         out = subprocess.run([blender, '-b', '-P', os.path.join(here, 'lodrender.py'), '--', name],
-                             capture_output=True, text=True).stdout
+                             capture_output=True, text=True, env=env).stdout
         rows = collections.defaultdict(list)
         for line in out.splitlines():
             w = line.split()
@@ -66,9 +67,17 @@ def render_check(names):
             print('%-22s no pictures made' % name)
             ok = False
         for level, views in sorted(rows.items()):
-            bad = [v for v, a, d, w in views if not AREA[0] <= a <= AREA[1] or d > DIFF_VIEW or w > WRONG]
-            mean = sum(d for _, _, d, _ in views) / len(views)
-            good = not bad and mean <= DIFF_MEAN
+            if span != 400 and level != '-lod2':
+                continue        # a smaller picture is the far level's: the finer one is seen at 400
+            if span != 400:         # the far level, seen at about 80 pixels: an edge-on wing is a pixel thick, so only four sides count
+                views = [x for x in views if x[0] in ('above', 'below', 'left', 'right')]
+                bad = [v for v, a, d, w in views if not 0.80 <= a <= 1.10 or w > 0.12]
+                mean = sum(d for _, _, d, _ in views) / len(views)
+                good = not bad and mean <= 15
+            else:
+                bad = [v for v, a, d, w in views if not AREA[0] <= a <= AREA[1] or d > DIFF_VIEW or w > WRONG]
+                mean = sum(d for _, _, d, _ in views) / len(views)
+                good = not bad and mean <= DIFF_MEAN
             ok = ok and good
             print('%-22s %-5s %s  area %.2f-%.2f  diff mean %.1f max %.1f  wrong max %.3f  %s' % (
                 name, level, 'ok  ' if good else 'FAIL', min(a for _, a, _, _ in views), max(a for _, a, _, _ in views), mean,
@@ -79,7 +88,14 @@ def render_check(names):
 def main():
     import json
     if sys.argv[1] == '--render':
-        sys.exit(0 if render_check(sys.argv[2:]) else 1)
+        span = 400
+        names = []
+        for a in sys.argv[2:]:
+            if a.startswith('--span='):
+                span = int(a.split('=')[1])
+            else:
+                names.append(a)
+        sys.exit(0 if render_check(names, span) else 1)
     name = sys.argv[1]
     d = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..', 'target', 'aces', 'models', 'aircraft', name)
     aj = json.loads(''.join(l for l in open(os.path.join(d, 'aircraft.json')) if not l.strip().startswith('//')))
