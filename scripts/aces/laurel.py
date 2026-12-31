@@ -5,7 +5,7 @@ The model stands upright like an egg, 28 x 39 x 28 units: a closed core textured
 standing out of it, each a single quad whose UVs sit in the atlas's top right corner. This script lays it on its side, the
 long axis along X, scaled so that it is 1.4 m high and about 2 m long, its foot flat on y = 0, the sprigs that end up under
 the ground deleted: hedge1.obj. hedge2 and hedge3 are the same model turned 120 and 240 degrees about its long axis. The
-far versions, hedgeN-far.obj, are the core and the few dozen sprigs that stand out most. One material for all six.
+lod versions, hedgeN-lod.obj, are the core and the few dozen sprigs that stand out most. One material for all six.
 
 Usage: python3 -I scripts/aces/laurel.py [SRC DIR] [target/aces]
 SRC DIR holds HedgeLongRound.obj, diffuse.tga and normal.tga (default ~/Coding/aces-sources/hedges/free-hedges/x/LongRound).
@@ -22,6 +22,7 @@ UP_HEIGHT = 2.3          # upright: metres, the sprigs' tips included
 STRETCH = 1.2            # upright: taller than the artist's egg, so that 2.2 m stands above the ground at 1.7 m wide
 SINK = 0.3               # upright: how far the egg's narrow foot is sunk, below its lowest core point's height above ground
 FAR_SPRIGS = 40
+NEAR_WIDEN = 1.1         # the near core, sideways only, its sprigs carried with it, so that neighbours meet
 FAR_WIDEN = 1.3          # the far core, sideways only, to where the sprigs' leaves reach
 TARGET = (76, 95, 41)      # the bushes' summer green
 PULL = 2.0 / 3.0
@@ -97,6 +98,14 @@ def make_models(src, out, upright=True):
         N = vn @ base.T @ R.T
         keep = [f for f in sprig if np.mean([V[c[0], 1] for c in f]) > 0.02]
         # outwardness: how far a sprig's middle stands from the axis, against the core's radius there
+        sprigv = {c[0] for f in sprig for c in f}
+        Vw = V.copy()
+        Vw[corev, 0] *= NEAR_WIDEN; Vw[corev, 2] *= NEAR_WIDEN
+        if upright:
+            for f in sprig:                               # a sprig is carried by the widening of its middle, not stretched
+                m = np.mean([V[c[0]] for c in f], axis=0)
+                for c in f:
+                    Vw[c[0], 0] += (NEAR_WIDEN - 1) * m[0]; Vw[c[0], 2] += (NEAR_WIDEN - 1) * m[2]
         cy = V[corev, 1].mean()
         def radial(p):
             return np.hypot(p[0], p[2]) if upright else np.hypot(p[1] - cy, p[2])
@@ -115,12 +124,12 @@ def make_models(src, out, upright=True):
                     t.append([f[0], f[i], f[i + 1]])
             return t
         mat = 'mapobjects/hedge/hedge1/hedge1'
-        write(os.path.join(out, 'hedge%d.obj' % k), tris(core + keep), V, vt, N, mat,
+        write(os.path.join(out, 'hedge%d.obj' % k), tris(core + keep), Vw if upright else V, vt, N, mat,
               'a laurel hedge, 2 m long, from Nobiax HedgeLongRound, by scripts/aces/laurel.py')
         Vf = V.copy()
         if upright:
             Vf[:, [0, 2]] *= FAR_WIDEN               # the bare core is thinner than the hedge with its sprigs
-        write(os.path.join(out, 'hedge%d-far.obj' % k), tris(core + far), Vf, vt, N, mat,
+        write(os.path.join(out, 'hedge%d-lod.obj' % k), tris(core + far), Vf, vt, N, mat,
               'the same, its core and its most prominent sprigs')
         counts['hedge%d' % k] = (len(tris(core + keep)), len(tris(core + far)))
         print('hedge%d: %d triangles, far %d; size x %.2f y %.2f..%.2f z %.2f' % (
