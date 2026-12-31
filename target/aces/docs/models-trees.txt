@@ -53,9 +53,14 @@ The other maps are summer's: autumn's and spring's leaves have summer's cut-out,
 scripts/aces/seasons.py makes the seasons' textures from the summer ones and the sheets, which it
 downloads as fgtrees.py does. It needs Pillow and numpy.
 
-oak1 is a three-dimensional oak near the eye, and three crossed quads beyond 80 m. Its trunk, limbs and leaf cards are the OakBark
-and OakBranchAtlas of "Various Forest Assets Pack" by Dari (https://sketchfab.com/dariiiii), licensed under CC BY 4.0:
+oak1..oak4, elm1, elm2, beech1..beech3, apple1, pine1..pine8, fir1 and fir2 are three-dimensional trees near the eye (80 m, as
+the model.cfg of each says), and three crossed quads beyond it. Their trunks, limbs and leaf cards are meshes of "Various Forest
+Assets Pack" by Dari (https://sketchfab.com/dariiiii), licensed under CC BY 4.0:
 https://sketchfab.com/3d-models/various-forest-assets-pack-cf138b8eb2d340cda643ed59f824989c
-We joined the two meshes, scaled them to one unit high on the trunk's foot, thinned the trunk and limbs to 799 triangles, turned
-the leaves to the colour of the oaks beside it, and padded the leaf picture. The far version's picture is rendered from that model,
-and the autumn's and spring's leaves are that picture turned to a season's colour. scripts/aces/oak.py makes them all.
+  oak1 (oak2..4)    OakBark and OakBranchAtlas;        elm1 (elm2)    MapleBark and MapleBranchAtlas
+  beech1 (beech2,3) CherryBark and CherryBranchAtlas;  apple1         AppleBark and AppleBranchAtlas
+  pine1 (pine2..4)  the pack's BarkMat and BranchMat tree of 15.8 m; pine5 (pine6..8) that of 6.5 m; fir1 (fir2) that of 15 m, the narrow one.
+The variants are the same tree turned and widened, and share its pictures. We joined each pair of meshes, scaled it to one unit high
+on the trunk's foot, thinned the trunk and limbs, and the leaf cards from the middle of the crown out, padded the leaf picture, and
+turned its colour to the old crossed-quads tree's, in each season. The far version's picture is rendered from the near model.
+scripts/aces/oak.py makes them all, from the pack, which is in the sources.

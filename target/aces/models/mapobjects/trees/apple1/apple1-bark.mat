@@ -1,0 +1,6 @@
+{
+	diffusemap mapobjects/trees/apple1/apple1-bark
+	roughness 0.8
+	hardness 0.2
+	specularity 0.1
+}
