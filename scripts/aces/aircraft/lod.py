@@ -423,7 +423,8 @@ def run_level(name, d, aj, jobs, internal, level, cfg):
     HUB_ERROR, BODY_FACTOR, COARSE_STRUTS = cfg['hub'], cfg['body'], cfg['struts']
     # a wing is 7 pixels thick seen end on at 400 px: its two skins must not be collapsed into one, so the error stays
     # under about half the thickness, and an aircraft that will not fit the budget with that is left over it
-    scales = [s for s in SCALES if ERROR * s <= cfg['cap']] or [SCALES[0]]
+    cap = cfg['cap'] * float(os.environ.get('LOD_CAP', 1))          # LOD_CAP=0.5: a finer second try for a type that failed
+    scales = [s for s in SCALES if ERROR * s <= cap] or [SCALES[0]]
     delete = cfg['delete'] + (EXTRA.get(name, []) if cfg['extra'] else []) + internal
     error = ERROR
     extra = []
