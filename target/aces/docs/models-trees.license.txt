@@ -9,7 +9,3 @@ https://gitlab.com/flightgear/fgdata/-/raw/next/Textures/Trees/deciduous.png (an
 
 The textures are crops of those sheets, with the colour of their edge pixels spread under the
 transparent ones. The OBJ and material files are ours, written by scripts/aces/fgtrees.py.
-
-oak1 alone: "Various Forest Assets Pack" by Dari, CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
-https://sketchfab.com/3d-models/various-forest-assets-pack-cf138b8eb2d340cda643ed59f824989c
-Changed: joined, scaled, thinned and recoloured, as models-trees.txt says.
