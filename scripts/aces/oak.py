@@ -162,22 +162,83 @@ def write_obj(path, header, positions, uvs, normals, groups):
                 f.write('f ' + ' '.join('%d/%d/%d' % (v + 1, vt + 1, vn + 1) for v, vt, vn in tri) + '\n')
 
 
-def thin_leaves(mesh, crown, limit):
-    """Drops leaf cards beyond `limit` triangles: every other one, from the middle of the crown out, which the outer cards
-    hide, and which the picture of the far version is rendered without, as the near model is drawn."""
-    import bmesh
-    count = len(mesh.polygons)
-    if count <= limit:
-        return
-    order = sorted(range(count), key=lambda i: (mesh.polygons[i].center - crown).length)
-    drop = count - limit
-    inner = order[:max(2 * drop, 1)] if 2 * drop <= count * 0.8 else order[:int(count * 0.8)]
+VIEWS = [(x, y, z) for x in (-1, 0, 1) for y in (-1, 0, 1) for z in (-1, 0, 1) if (x, y, z) != (0, 0, 0)]
+CULL_VISIBLE = float(os.environ.get('CULL', 0.6))                      # a card is kept if, from some side, this much of its leaf is not behind other leaf
+
+
+def hidden_cards(mesh, uv, alpha, share, grid=420):
+    """The leaf cards that the others hide: each card's leaf pixels (where the picture is opaque) are drawn, from each of 26
+    sides, nearest card first, and a card is kept if from some side `share` of its leaf is not behind the leaf of nearer ones.
+    A card that no side sees is drawn for nothing, over, and under, others. Returns the indices of the cards to drop."""
+    mesh.calc_loop_triangles()
+    tris = list(mesh.loop_triangles)
+    co = np.array([v.co[:] for v in mesh.vertices], dtype=np.float64)
+    h, w = alpha.shape
+    seen = np.zeros(len(tris))
+    lo, hi = co.min(axis=0), co.max(axis=0)
+    centre, size = (lo + hi) / 2.0, float((hi - lo).max())
+    for view in VIEWS:
+        d = np.array(view, dtype=np.float64)
+        d /= np.linalg.norm(d)
+        # the picture plane's axes
+        u_axis = np.cross(d, [0.0, 0.0, 1.0] if abs(d[2]) < 0.9 else [1.0, 0.0, 0.0])
+        u_axis /= np.linalg.norm(u_axis)
+        v_axis = np.cross(d, u_axis)
+        pts = (co - centre) / size
+        scr = np.stack([pts @ u_axis, pts @ v_axis], axis=1) * (grid - 2) * 0.5 + grid / 2.0
+        depth = pts @ d
+        order = sorted(range(len(tris)), key=lambda i: depth[list(tris[i].vertices)].mean())
+        covered = np.zeros((grid, grid), dtype=bool)
+        for i in order:
+            t = tris[i]
+            p = scr[list(t.vertices)]
+            x0, x1 = int(max(0, p[:, 0].min())), int(min(grid - 1, p[:, 0].max()) + 1)
+            y0, y1 = int(max(0, p[:, 1].min())), int(min(grid - 1, p[:, 1].max()) + 1)
+            if x1 <= x0 or y1 <= y0:
+                continue
+            gx, gy = np.meshgrid(np.arange(x0, x1 + 1) + 0.5, np.arange(y0, y1 + 1) + 0.5)
+            (ax, ay), (bx, by), (cx, cy) = p
+            den = (by - cy) * (ax - cx) + (cx - bx) * (ay - cy)
+            if abs(den) < 1e-9:
+                continue
+            l1 = ((by - cy) * (gx - cx) + (cx - bx) * (gy - cy)) / den
+            l2 = ((cy - ay) * (gx - cx) + (ax - cx) * (gy - cy)) / den
+            l3 = 1.0 - l1 - l2
+            inside = (l1 >= 0) & (l2 >= 0) & (l3 >= 0)
+            if not inside.any():
+                continue
+            c = [uv[l] for l in t.loops]
+            tu = l1 * c[0][0] + l2 * c[1][0] + l3 * c[2][0]
+            tv = l1 * c[0][1] + l2 * c[1][1] + l3 * c[2][1]
+            leaf = inside & alpha[np.clip(((1.0 - tv) * h).astype(int), 0, h - 1), np.clip((tu * w).astype(int), 0, w - 1)]
+            total = leaf.sum()
+            if total == 0:
+                continue
+            window = covered[y0:y1 + 1, x0:x1 + 1]
+            fresh = leaf & ~window
+            seen[i] = max(seen[i], fresh.sum() / float(total))
+            window |= leaf
+    return {i for i, v in enumerate(seen) if v < share}
+
+
+def thin_leaves(mesh, crown, limit, dropped):
+    """Of the cards that stay, drops those beyond `limit` triangles: every other one, from the middle of the crown out."""
+    keep = [i for i in range(len(mesh.polygons)) if i not in dropped]
+    if len(keep) <= limit:
+        return dropped
+    order = sorted(keep, key=lambda i: (mesh.polygons[i].center - crown).length)
+    drop = len(keep) - limit
+    inner = order[:min(2 * drop, int(len(order) * 0.8))]
     step = max(1, len(inner) // max(drop, 1))
-    chosen = inner[::step][:drop]
+    return dropped | set(inner[::step][:drop])
+
+
+def delete_cards(mesh, cards):
+    import bmesh
     bm = bmesh.new()
     bm.from_mesh(mesh)
     bm.faces.ensure_lookup_table()
-    bmesh.ops.delete(bm, geom=[bm.faces[i] for i in chosen], context='FACES')
+    bmesh.ops.delete(bm, geom=[bm.faces[i] for i in sorted(cards)], context='FACES')
     bm.to_mesh(mesh)
     bm.free()
 
@@ -268,15 +329,21 @@ def make(name, spec):
     crown = Vector(np.mean([[v.x, v.y, v.z] for v in wleaf], axis=0))
     print('TREE %s: height %.2f m' % (name, height))
 
-    thin_leaves(leaf.data, crown, spec['leaf'])
     thin_bark(bark, spec['bark'], bark_material)
-    print('TREE %s: bark %d, leaf %d triangles' % (name, len(bark.data.polygons), len(leaf.data.polygons)))
 
     # the leaf cards' UVs reach beyond the picture: it is padded, and they are set in the padded one
     leaf_uv = np.array([d.uv[:] for d in leaf.data.uv_layers.active.data], dtype=np.float32)
     seasons = spec['seasons']
     summer = np.array(seasons['summer'], dtype=np.float32)
     padded, leaf_uv = prepare_leaf(leaf_material, leaf_uv, seasons['summer'], spec['texture'][1], spec.get('mono', 0.0), spec.get('fruit', False))
+
+    # the leaf cards that no side of the tree sees, and any beyond the species' limit
+    alpha = np.array(padded.pixels[:], dtype=np.float32).reshape(padded.size[1], padded.size[0], 4)[..., 3] > 0.5
+    total = len(leaf.data.polygons)
+    dropped = hidden_cards(leaf.data, leaf_uv, alpha, CULL_VISIBLE)
+    hidden = len(dropped)
+    dropped = thin_leaves(leaf.data, crown, spec['leaf'], dropped)
+    print('TREE %s: leaf cards %d, hidden %d, thinned %d' % (name, total, hidden, len(dropped) - hidden))
 
     positions, uvs, normals, groups = [], [], [], []
     names = {}
@@ -288,6 +355,8 @@ def make(name, spec):
         tris = []
         m3 = o.matrix_world.to_3x3().inverted().transposed()
         for t in mesh.loop_triangles:
+            if key == 'leaf' and t.index in dropped:
+                continue
             tri = []
             for loop, vert in zip(t.loops, t.vertices):
                 p = o.matrix_world @ mesh.vertices[vert].co
@@ -321,6 +390,9 @@ def make(name, spec):
     got = max(max(p[0] for p in positions) - min(p[0] for p in positions), max(p[2] for p in positions) - min(p[2] for p in positions))
     if abs(got - expect) > 0.03 * expect:
         raise SystemExit('%s is %.3f wide, and the pack says %.3f' % (name, got, expect))
+
+    delete_cards(leaf.data, dropped)
+    print('TREE %s: bark %d, leaf %d triangles' % (name, len(bark.data.polygons), len(leaf.data.polygons)))
 
     out = os.path.join(ACES, 'models', 'mapobjects', 'trees', name)
     clean(out)
