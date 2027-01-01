@@ -3,7 +3,7 @@
   "size": 20000,
   "half": 10000,
   "z": [0, 2000],
-  "xcf": {"heightmap_pixels": 4096},
+  "xcf": {"heightmap_pixels": 0, "water_depth": true},
   "front": {"pixels": 4096},
   "ground": {"cell": 188, "preset": "grappa", "snowline": 1150, "front_relief": 3.55},
   "band": [-8, 3],
@@ -11,7 +11,7 @@
   "settled": true,
   "aerodromes": {"preset": "grappa", "steep_wall": 25, "cross": [6633, 2382, 6045, 1509]},
   "roads": {"road_width": [6, 8]},
-  "bridges": true,
+  "bridges": "layer",
   "terrain": {
     "cell": 188,
     "tolerance": 12,
@@ -21,7 +21,7 @@
     "base": -64,
     "sky_box": 7000,
     "water_margin": 2,
-    "water_river_depth": 5
+    "water_depth": 10
   },
   "keys": {"key": [["fog_horizon", "8192 24576"], ["cloud_base", 2300], ["cloud_top", 3200], ["block_size", 1024]]},
   "ruins": {
