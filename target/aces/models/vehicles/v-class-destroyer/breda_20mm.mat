@@ -1,7 +1,7 @@
 {
 	diffusemap vehicles/v-class-destroyer/breda_20mm
-	normalmap vehicles/v-class-destroyer/flat_norm
-	specularmap vehicles/v-class-destroyer/flat_spec
+	normalmap vehicles/v-class-destroyer/flat_256x256_norm
+	specularmap vehicles/v-class-destroyer/flat_256x256_spec
 	roughness 1
 	specularity 1
 }

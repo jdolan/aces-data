@@ -1,7 +1,7 @@
 {
 	diffusemap vehicles/v-class-destroyer/helmets
-	normalmap vehicles/v-class-destroyer/flat_norm
-	specularmap vehicles/v-class-destroyer/flat_spec
+	normalmap vehicles/v-class-destroyer/flat_64x64_norm
+	specularmap vehicles/v-class-destroyer/flat_64x64_spec
 	roughness 1
 	specularity 1
 }

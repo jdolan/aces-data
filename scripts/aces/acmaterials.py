@@ -891,11 +891,6 @@ STEEL = srgb(0.55)
 ALUMINIUM = srgb(0.90)
 
 
-def write_black_specular(path):
-    """The specularmap of a material with no highlight (no shine at all): 8 by 8 texels of black."""
-    Image.fromarray(np.zeros((8, 8, 3), np.uint8)).convert('L').save(path, 'PNG' if path.endswith('.png') else 'JPEG')
-
-
 def has_normal_map(vals, directory):
     if 'normalmap' in vals:
         return True

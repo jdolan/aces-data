@@ -116,6 +116,14 @@ def sheen(diffuse):
     return np.clip((0.10 + 0.45 * luma) * 255, 0, 255).astype(np.uint8)
 
 
+def flat(out, size):
+    """The names of a flat normalmap and an even specularmap, as large as the picture that they go with."""
+    name = 'flat_%dx%d' % size
+    vg.write_jpeg(Image.new('RGB', size, FLAT_NORMAL), os.path.join(out, name + '_norm.jpg'))
+    vg.write_jpeg(Image.new('RGB', size, (FLAT_SPECULAR,) * 3), os.path.join(out, name + '_spec.jpg'))
+    return name + '_norm', name + '_spec'
+
+
 def write_obj(path, vessel, p, n, uv, faces, names):
     """`v X Z Y`, faces reversed, a group of faces under each material, as vehicle_glb.py writes them. A glTF's v runs down its
     picture and an OBJ's runs up, which the engine turns back: so v is written as 1 - v."""
@@ -226,7 +234,7 @@ def main():
             vg.write_jpeg(Image.fromarray(sheen(diffuse)), os.path.join(out, name + '_spec.jpg'))
             normal, specular = name + '_norm', name + '_spec'
         else:
-            normal, specular = 'flat_norm', 'flat_spec'
+            normal, specular = flat(out, im.size)
         vg.write_material(out, NAME, name, None, normal, specular)
         written[name] = (normal, specular)
         if name == 'hull':
@@ -235,10 +243,8 @@ def main():
             vg.write_jpeg(Image.fromarray((soot * 255 + .5).astype(np.uint8)), os.path.join(out, 'hull_wreck.jpg'))
             vg.write_material(out, NAME, 'hull_wreck', None, normal, specular)
 
-    vg.write_jpeg(Image.new('RGB', (8, 8), FLAT_NORMAL), os.path.join(out, 'flat_norm.jpg'))
-    vg.write_jpeg(Image.new('RGB', (8, 8), (FLAT_SPECULAR,) * 3), os.path.join(out, 'flat_spec.jpg'))
     vg.write_jpeg(Image.new('RGB', (8, 8), vg.CHAR), os.path.join(out, 'char.jpg'))
-    vg.write_material(out, NAME, 'char', None, 'flat_norm', 'flat_spec')
+    vg.write_material(out, NAME, 'char', None, *flat(out, (8, 8)))
 
     # the skins
     team = 'team1' if 'entente' in spec['teams'].split() else 'team2'

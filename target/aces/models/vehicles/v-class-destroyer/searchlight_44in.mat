@@ -1,7 +1,7 @@
 {
 	diffusemap vehicles/v-class-destroyer/searchlight_44in
-	normalmap vehicles/v-class-destroyer/flat_norm
-	specularmap vehicles/v-class-destroyer/flat_spec
+	normalmap vehicles/v-class-destroyer/flat_256x128_norm
+	specularmap vehicles/v-class-destroyer/flat_256x128_spec
 	roughness 1
 	specularity 1
 }

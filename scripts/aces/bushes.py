@@ -219,7 +219,7 @@ def main():
         with open(os.path.join(d, name + '.mat'), 'w') as fp:
             fp.write('{\n\tdiffusemap mapobjects/bushes/%s/%s\n\troughness %g\n'
                      '\tspecularity 0.163265\n\tsurface "alpha_test"\n\talpha_test 0.5\n}\n' % (name, name, fgtrees.ROUGHNESS))
-        Image.new('L', (8, 8), 0).save(os.path.join(d, name + '_spec.jpg'), quality=95)  # no highlight: a black specularmap
+        Image.new('L', made[(name, '', '')].size, 0).save(os.path.join(d, name + '_spec.jpg'), quality=95)  # no highlight: a black specularmap
         write_obj(os.path.join(d, name + '.obj'), name, np.random.RandomState(900 + int(name[-1])), size, size * H / W)
         print(name, tree)
 

@@ -1,7 +1,7 @@
 {
 	diffusemap vehicles/v-class-destroyer/steering_wheel
-	normalmap vehicles/v-class-destroyer/flat_norm
-	specularmap vehicles/v-class-destroyer/flat_spec
+	normalmap vehicles/v-class-destroyer/flat_128x128_norm
+	specularmap vehicles/v-class-destroyer/flat_128x128_spec
 	roughness 1
 	specularity 1
 }
