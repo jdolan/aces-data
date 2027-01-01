@@ -97,6 +97,76 @@ def girth(b, mask, step=0.05, reach=0.5):
     return top, bottom
 
 
+def section(b, hull, lines, step=0.02, bins=72):
+    """Each texel's place round the hull's section, measured on the model and not on the sheet: its arc in metres
+    from the spine (`spine`) and from the keel (`keel`), each negative on the side where z is. Two texels at one
+    place on the model have one arc, whatever chart each is in, so a line laid out by it meets itself across the
+    sheet's seams, and is as wide in metres where a chart is drawn out. Across an opening the section runs straight,
+    so below a cockpit the arc from the keel is the true one."""
+    x, y, z = b.P[..., 0], b.P[..., 1], np.abs(b.P[..., 2])
+    xs = np.arange(x[hull].min(), x[hull].max() + step, step, dtype=np.float64)
+    top, bottom = interp(lines[0], xs), interp(lines[1], xs)
+    mid = (top + bottom) / 2
+    i = np.clip(((x[hull] - xs[0]) / step + 0.5).astype(int), 0, len(xs) - 1)
+    theta = np.arctan2(z[hull], y[hull] - mid[i])                    # 0 at the spine, pi at the keel
+    j = np.clip((theta / np.pi * bins).astype(int), 0, bins - 1)
+    count = np.zeros((len(xs), bins))
+    Y, Z = np.zeros_like(count), np.zeros_like(count)
+    np.add.at(count, (i, j), 1)
+    np.add.at(Y, (i, j), y[hull])
+    np.add.at(Z, (i, j), z[hull])
+    nodes = (np.arange(bins) + 0.5) * np.pi / bins
+    table = np.zeros((len(xs), bins + 2))
+    for k in range(len(xs)):
+        have = count[k] > 3
+        # the outline through the middle of each slice of the section; across an opening it runs straight
+        # (it starts and ends on the middle plane, level with the nearest slice: `lines` may lie off the surface)
+        at = np.concatenate([[0.0], nodes[have], [np.pi]])
+        ys, zs = Y[k][have] / count[k][have], Z[k][have] / count[k][have]
+        ys = np.concatenate([ys[:1], ys, ys[-1:]]) if have.any() else np.array([top[k], bottom[k]])
+        zs = np.concatenate([[0.0], zs, [0.0]]) if have.any() else np.zeros(2)
+        full = np.concatenate([[0.0], nodes, [np.pi]])
+        ys, zs = np.interp(full, at, ys), np.interp(full, at, zs)
+        table[k] = np.concatenate([[0.0], np.cumsum(np.hypot(np.diff(ys), np.diff(zs)))])
+    table = ndimage.uniform_filter1d(table, 5, axis=0, mode='nearest')
+    T = dict(xs=xs, mid=mid, table=table, bins=bins, step=step)
+    spine = arc_of(T, b.P[..., 0], b.P[..., 1], b.P[..., 2])
+    keel = np.interp(b.P[..., 0], xs, table[:, -1]).astype(np.float32) - spine
+    side = np.where(b.P[..., 2] < 0, -1.0, 1.0).astype(np.float32)
+    return dict(spine=spine * side, keel=keel * side)
+
+
+def arc_of(T, x, y, z):
+    """The arc from the spine of a place on the model, from `section`'s table."""
+    fx = np.clip((x - T['xs'][0]) / T['step'], 0, len(T['xs']) - 1)
+    theta = np.arctan2(np.abs(z), y - np.interp(x, T['xs'], T['mid']))
+    half = np.pi / T['bins']
+    f = theta / half + 0.5                                           # the table's first and last steps are half ones
+    f = np.where(f < 1, theta / (half / 2), f)
+    f = np.where(f > T['bins'], T['bins'] + (theta - (np.pi - half / 2)) / (half / 2), f)
+    return ndimage.map_coordinates(T['table'], [fx, f], order=1, mode='nearest').astype(np.float32)
+
+
+def laid(b, arcs, rings, longs, pitch=0.035):
+    """Joints laid out on the model: `rings`, each a station along x that the joint goes right round, and `longs`,
+    lengthwise joints, each (first x, last x, 'spine' or 'keel', a table of (x, arc from there)): the arc is
+    negative on the side where z is. A row of pins stands either side of each. Every one is drawn through whatever
+    is painted over it, and ends at a station only: give a ring's own station for a joint's end. Returns the joints
+    and the pins."""
+    x = b.P[..., 0]
+    joint, pins = np.zeros(x.shape, np.float32), np.zeros(x.shape, np.float32)
+    for station in rings:
+        off = x - station
+        joint = np.maximum(joint, band(off, 0.0022, 0.004))
+        pins = np.maximum(pins, dots(arcs['keel'], np.abs(off) - 0.013, pitch, 0.0062))
+    for k, (first, last, origin, line) in enumerate(longs):
+        across = arcs[origin] - interp(line, x)
+        within = (x >= first) & (x <= last)
+        joint = np.maximum(joint, band(across, 0.0022, 0.004) * within)
+        pins = np.maximum(pins, dots(x, np.abs(across) - 0.013, pitch, 0.0062, offset=0.011 * k) * within)
+    return joint * b.inside, pins * b.inside
+
+
 def shell(b, x, y, fl, S, lines):
     """A shell of plywood panels on formers and longerons: its height, and what the finish needs to know.
 

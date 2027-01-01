@@ -1,7 +1,7 @@
 {
 	diffusemap aircraft/albatros-d3/fuse-richthofen
 	normalmap aircraft/albatros-d3/fuse_norm
-	specularmap aircraft/albatros-d3/fuse_spec
+	specularmap aircraft/albatros-d3/fuse-richthofen_spec
 	roughness 1
 	specularity 2.5
 }

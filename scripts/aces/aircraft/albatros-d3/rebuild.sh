@@ -50,6 +50,9 @@ step thin
 rm -f "$ROOT/target/aces/models/aircraft/albatros-d3/relief.json"
 $PY -I -B "$HERE/relief.py"
 step relief
+# and last of all Richthofen's red, deepened on the shaded skins (red.py; red.json says which are done)
+$PY -I -B "$HERE/red.py"
+step red
 echo done
 # the materials that it shares with others, in place of its own copies
 python3 -I -B "$(git rev-parse --show-toplevel)/scripts/aces/accommon.py"
