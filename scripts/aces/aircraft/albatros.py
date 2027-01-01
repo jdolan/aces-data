@@ -1,0 +1,267 @@
+"""What an Albatros is built of, drawn as relief and shine: a shell of plywood panels pinned to formers and longerons,
+varnished or painted; metal panels about the engine, in paint; flying surfaces of doped cloth over ribs, and control
+surfaces of cloth over steel tube. On acskinbake.py, with the Sopwith Camel's tools for the cloth (its relief.py).
+
+An aircraft's own relief.py says where its members are and which texels are which, and calls these; nothing here
+names an aircraft or a place on one. Written for the D.Va (albatros-d5/relief.py); the D.III, the D.I and the C.III
+are built the same way.
+
+What the photographs show (photos/albatros-d5, looked at only: the replica ZK-TGY in the sun, the Australian War
+Memorial's D.5390/17, the Smithsonian's D.7161/17):
+
+- the shell is of thin plywood panels, each bent one way only, so the fuselage is a row of facets from former to
+  former, with a faint kink at each; a row of small pins runs round every former and along every longeron, two rows
+  where two panels meet, and the joint itself is a fine dark line;
+- varnish fills the wood: the shine is sharp and bright, and shows the grain as streaks in it, and is duller where
+  hands and boots go, along the joints and under the dust and oil of the belly;
+- the metal panels lie over the wood's edge, held by a row of fasteners, in a paint that shines less than varnish.
+
+The specular map's rgb is the reflectance, a dielectric's everywhere here (varnish, paint and dope are about 0.04);
+its alpha is the gloss. A livery that paints the wood keeps the map and takes a lower `specularity` in its material,
+which dulls all of it together: paint over smooth plywood is still a smooth coat.
+"""
+import importlib.util, os
+import numpy as np
+from PIL import Image
+from scipy import ndimage
+
+import acskinbake as ab
+from acskinbake import band, smoothstep
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+_spec = importlib.util.spec_from_file_location('camel_relief', os.path.join(HERE, 'sopwith-camel', 'relief.py'))
+camel = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(camel)
+Field, dots, digest, interp, nearest, CLOTH = camel.Field, camel.dots, camel.digest, camel.interp, camel.nearest, camel.CLOTH
+cloth, wing, rim, slopes, unweave = camel.cloth, camel.wing, camel.rim, camel.slopes, camel.unweave
+
+# The finishes, as Blinn exponents (relief-brief.md: varnished wood 150 to 600, clear dope 40 to 150).
+VARNISH = 120.0                         # varnish on plywood, fresh
+ENAMEL = 70.0                           # the grey-green paint on metal panels, struts and fittings
+DOPE = 28.0                             # clear-doped or printed linen, above
+DOPE_UNDER = 42.0                       # and underneath, out of the sun and the dust
+
+
+def fields():
+    """The noise that every sheet of one aircraft shares, in metres, so that it runs on from chart to chart."""
+    return dict(panel=Field(31), streak=Field(33), cloud=Field(34), wear=Field(35), fine=Field(36, cell=0.002))
+
+
+def no_caps(least=0.001, many=40):
+    """For acskinbake.bake's `keep`: leaves out a face that is drawn far larger than its neighbours, under `least`
+    metres a texel over more than `many` texels: an end cap that the source spread across the sheet."""
+    def keep(p, t):
+        e1, e2 = t[1] - t[0], t[2] - t[0]
+        texels = abs(e1[0] * e2[1] - e1[1] * e2[0]) / 2
+        area = np.linalg.norm(np.cross(p[1] - p[0], p[2] - p[0])) / 2
+        return texels < many or area / texels > least * least
+    return keep
+
+
+def pieces(mask, b):
+    """The picture's pieces of `mask`, largest first: (texels, bounds low, bounds high) of each, in metres."""
+    labels, count = ndimage.label(mask)
+    out = []
+    for i in range(1, count + 1):
+        m = labels == i
+        if m.sum() < 30:
+            continue
+        P = b.P[m]
+        out.append((m, P.min(0), P.max(0)))
+    return sorted(out, key=lambda piece: -piece[0].sum())
+
+
+def true_texels(b, ratios=(1.8, 3.2)):
+    """How truly a texel can hold a dot or a line, 1 to 0: it fades where the sheet is drawn out, a texel several
+    times longer one way than the other, as a decking is that was drawn from the side."""
+    ratio = np.maximum(b.su, b.sv) / np.maximum(np.minimum(b.su, b.sv), 1e-6)
+    true = 1.0 - smoothstep(ratios[0], ratios[1], ratio)
+    return np.minimum(true, ndimage.gaussian_filter(np.where(b.inside, true, 1.0), 2))
+
+
+def girth(b, mask, step=0.05, reach=0.5):
+    """A hull's outline, measured on its texels: tables of (x, y) for its top and its bottom. A cockpit's cut-out
+    is no part of the outline: the top never dips within `reach` metres."""
+    x, y = b.P[..., 0][mask], b.P[..., 1][mask]
+    top, bottom = [], []
+    for a in np.arange(x.min(), x.max(), step):
+        m = (x >= a) & (x < a + step)
+        if m.sum() < 20:
+            continue
+        top.append((a + step / 2, np.percentile(y[m], 99.8)))
+        bottom.append((a + step / 2, np.percentile(y[m], 0.2)))
+    top, bottom = np.array(top), np.array(bottom)
+    n = max(int(reach / step) | 1, 3)
+    top[:, 1] = ndimage.uniform_filter1d(ndimage.maximum_filter1d(top[:, 1], n), n, mode='nearest')
+    bottom[:, 1] = ndimage.uniform_filter1d(bottom[:, 1], 3, mode='nearest')
+    return top, bottom
+
+
+def grain(fl, x, y):
+    """Varnished wood's own relief, in metres: the grain along x, a tenth of a millimetre proud where the varnish
+    has sunk into the softer wood. It is little, and it is what keeps a sharp highlight from being a mirror's."""
+    return 0.00012 * fl['streak'](x, y, 0.016, stretch=10.0, octaves=2) + 0.00004 * fl['fine'](x, y, 0.006, stretch=3.0, octaves=2)
+
+
+def shell(b, x, y, fl, S, lines):
+    """A shell of plywood panels on formers and longerons: its height, and what the finish needs to know.
+
+    `S` holds its measures: `frames`, the formers' stations along x; `longerons`, each as the sine of its angle about
+    the section's middle, from -1 at the keel to 1 at the spine; `depth`, how far a panel's middle lies inside the
+    curve through the formers; `pins`, the pins' pitch. `lines` is `girth`'s tables.
+
+    A panel runs from one former to the next but one, and from one longeron to the next; the panels of two rows break
+    joint, as bricks do. Returns the height in metres and a dict: `joint` (1 on a joint's line), `pins`, `hollow`
+    (how far inside the curve, 0 to 1), `s` (the height about the section, -1 to 1), `tone` (each panel's own, -1
+    to 1)."""
+    top, bottom = interp(lines[0], x), interp(lines[1], x)
+    mid, half = (top + bottom) / 2, np.maximum((top - bottom) / 2, 0.02)
+    s = np.clip((y - mid) / half, -1.0, 1.0)
+    true = true_texels(b)
+    frames = np.sort(np.asarray(S['frames'], np.float32))
+    i = np.clip(np.searchsorted(frames, x), 1, len(frames) - 1)
+    lo, hi = frames[i - 1], frames[i]
+    at = np.where(x - lo < hi - x, i - 1, i)                         # the nearest former
+    d = np.minimum(np.abs(x - lo), np.abs(hi - x))
+    bay = np.maximum(hi - lo, 0.1)
+    within = (x > frames[0]) & (x < frames[-1])
+    # each panel is bent one way only: straight from former to former, inside the curve, with a kink at the former
+    t = d / (bay / 2)
+    t = np.sqrt(t * t + 0.10 ** 2) - 0.10
+    hollow = np.where(within, 1 - (1 - np.clip(t, 0, 1)) ** 2, 0.0)
+    h = -S['depth'] * hollow
+    # never quite fair, and the grain stands a hair proud where the varnish has sunk
+    h = h + 0.0006 * fl['panel'](x, y, 0.30) + grain(fl, x, y)
+
+    longerons = np.sort(np.asarray(S['longerons'], np.float32))
+    row = np.searchsorted(longerons, s)                              # which row of panels, from the keel up
+    pitch = S.get('pins', 0.035)
+    joint, pins = np.zeros_like(x), np.zeros_like(x)
+    # round each former: a joint where this row's panels end, and two rows of pins there; one row elsewhere
+    ends = ((at + row) % 2 == 0)
+    off = x - frames[at]
+    joint = np.maximum(joint, band(off, 0.0022, 0.004) * ends)
+    pins = np.maximum(pins, dots(y, np.abs(off) - 0.013, pitch, 0.0062) * ends)
+    pins = np.maximum(pins, dots(y, off, pitch, 0.0062) * ~ends)
+    # along each longeron: a joint, and a row of pins either side of it
+    for k, l in enumerate(longerons):
+        across = y - (mid + half * l)
+        joint = np.maximum(joint, band(across, 0.0022, 0.004))
+        pins = np.maximum(pins, dots(x, np.abs(across) - 0.013, pitch, 0.0062, offset=0.011 * k))
+    joint, pins = joint * true * within, pins * true * within
+    h = h - 0.0006 * joint - 0.0005 * pins
+    # each panel is a sheet of its own, a little darker or paler than its neighbours: -1 to 1
+    sheet = (np.searchsorted(frames, x) + row) // 2
+    tone = ((sheet * 7919 + row * 104729 + 13) * 2654435761 % 1000) / 500.0 - 1.0
+    return h, dict(joint=joint, pins=pins, hollow=hollow, s=s, true=true, tone=tone.astype(np.float32))
+
+
+def overlay(b, panel, x, y, lap=0.0012, pitch=0.11):
+    """Metal panels that lie over a shell's wood: the step at their edge, and the fasteners that hold it, a row
+    2 cm inside the edge. `panel` is their texels. Returns the height, the fasteners and the edge's line."""
+    size = np.where(b.inside, np.minimum(b.su, b.sv), 0.004)
+    size = ndimage.gaussian_filter(size, 3)
+    inside = ndimage.distance_transform_edt(panel) * size
+    outside = ndimage.distance_transform_edt(~panel) * size
+    signed = inside - outside
+    h = lap * smoothstep(-0.006, 0.006, signed)
+    # which way the edge runs: its fasteners are counted along the fuselage, or up it
+    gy, gx = np.gradient(ndimage.gaussian_filter(signed, 4))
+    along = np.where(np.abs(gy) * b.su > np.abs(gx) * b.sv, x, y)
+    studs = dots(along, inside - 0.022, pitch, 0.0075) * panel
+    h = h + 0.0009 * studs
+    return h, studs, band(signed, 0.003, 0.004)
+
+
+def frame_cloth(b, span, along, stations, edge, depth, tape=0.03):
+    """A control surface of cloth over a steel tube frame: ribs at `stations` along `span`, the cloth taut at the
+    rim, `edge` metres from it. Returns height, tape, crest, hollow."""
+    d, bay = nearest(span, stations)
+    amount = smoothstep(0.0, 0.07, edge)
+    h, tapes, crest, hollow = cloth(d, bay, along, amount, depth, tape=tape)
+    # the cloth is sewn round the rim's tube, under a tape
+    hem = band(edge - 0.022, 0.011, 0.006)
+    return h + 0.0006 * hem, np.maximum(tapes, 0.7 * hem), crest, hollow
+
+
+def finish(b, fl, K, limit):
+    """The gloss (an exponent), the reflectance and the shade of the colour, from what each texel is. `K` holds masks
+    and amounts, all the picture's size: `ply` (varnished or painted plywood), `metal` (painted panels), `plain`
+    (painted struts and fittings), `fabric` and `under` (cloth, and its underside), and `joint`, `pins`, `studs`,
+    `edges`, `tape`, `hollow`, `crest`, `gap`, `handled`, `grimy`, and `tone`, each panel's own. `limit` is the sharpest exponent the material's
+    specularity can show."""
+    x, y, z = b.P[..., 0], b.P[..., 1], b.P[..., 2]
+    a = np.where(K['upright'], y, z)                                 # across the airflow
+    streak = fl['streak'](x, a, 0.05, stretch=6.0)
+    grain = fl['streak'](x, y, 0.016, stretch=10.0, octaves=2)
+    cloud = fl['cloud'](x, a, 0.45)
+    fine = fl['fine'](x, a, 0.012, octaves=2)
+    wear = fl['wear'](x, a, 0.12)
+    ply, metal, plain, fabric, under = K['ply'], K['metal'], K['plain'], K['fabric'], K['under']
+    tape, hollow = K['tape'], np.clip(K['hollow'], 0, 1)
+    gloss = np.full(x.shape, ENAMEL, np.float32)
+    refl = np.full(x.shape, 0.040, np.float32)
+
+    # Varnish: sharp, and uneven as a brushed coat is; the grain shows in it as streaks; dull at each pin's head and
+    # along the joints, where the coat has cracked and the dust lies
+    varnish = VARNISH * np.exp(0.30 * cloud + 0.14 * grain + 0.04 * fine)
+    varnish = varnish * (1 - 0.55 * K['pins']) * (1 - 0.75 * K['joint']) * np.exp(0.18 * K['tone'])
+    gloss = np.where(ply, varnish, gloss)
+    # Paint on metal, and on struts: a satin coat, brushed along the part
+    enamel = ENAMEL * np.exp(0.30 * cloud + 0.15 * streak + 0.08 * fine)
+    enamel = enamel * (1 + 0.5 * K['studs']) * (1 - 0.6 * K['edges'])
+    gloss = np.where(metal | plain, enamel, gloss)
+    # Doped cloth: tapes and rubbed crests shine, the hollows are dull with dust
+    dope = np.where(under, DOPE_UNDER, DOPE) * np.exp(0.40 * cloud + 0.15 * streak + 0.12 * fine)
+    dope = dope * (1 + 0.8 * tape) * np.exp(0.5 - 1.1 * hollow)
+    gloss = np.where(fabric, dope, gloss)
+
+    # hands and boots: scuffed in strokes, and rubbed dull
+    scuffs = smoothstep(0.42, 0.7, fl['fine'](x * 0.35 + a * 0.12, a - x * 0.05, 0.006, stretch=5.0, octaves=2)) \
+        * smoothstep(-0.1, 0.5, wear)
+    handled = K['handled'] * np.clip(0.55 + 0.9 * wear + 0.4 * fine, 0.0, 1.0)
+    scuffs = scuffs * (0.25 + 0.75 * handled)
+    gloss = gloss * (1 - 0.5 * scuffs) * (1 - 0.6 * handled)
+    # the belly and what the wheels throw at: a film of oil and dust, duller and a little darker
+    grimy = K['grimy'] * np.clip(0.6 + 0.8 * cloud + 0.5 * fl['streak'](y, x, 0.05, stretch=5.0), 0, 1)
+    gloss = gloss * (1 - 0.6 * grimy)
+    refl = refl * (1 - 0.25 * grimy)
+
+    dark = np.clip(np.maximum(K['gap'], 0.8 * K['joint']), 0, 1)
+    refl = refl * (1 - 0.6 * dark)
+    gloss = gloss * (1 - 0.8 * np.clip(K['gap'], 0, 1))
+    gloss = np.clip(gloss, 4.0, limit)
+
+    # the shade that the colour takes, lightly: joints and pins, the panels' edge, the gaps; on cloth a paler tape,
+    # a darker hollow and the crests rubbed thin
+    shade = (1 - 0.7 * np.clip(K['gap'], 0, 1)) * (1 - 0.24 * K['joint']) * (1 - 0.20 * K['pins'])
+    shade = shade * (1 - 0.25 * K['edges']) * (1 + 0.10 * K['studs'])
+    # a panel's own tone, and the grain that the relief has, in the wood's colour too
+    shade = shade * np.where(ply, (1 + 0.04 * K['tone']) * (1 + 0.035 * grain), 1.0)
+    tops = fabric & ~under
+    shade = shade * (1 + 0.08 * tape * fabric - 0.12 * hollow * fabric + 0.06 * scuffs)
+    rubbed = K['crest'] * tops * np.clip(0.45 + 1.1 * fl['wear'](x, a, 0.05, stretch=4.0), 0.0, 1.0)
+    shade = shade * (1 + 0.18 * rubbed) * (1 - 0.06 * handled) * (1 - 0.08 * grimy)
+    return gloss, refl, shade
+
+
+def maps(b, h, gloss, refl, shade, specularity, limit=1.2):
+    """The picture's slopes, its specular map's reflectance and alpha, and the shade, each carried past its pieces."""
+    sx, sy = slopes(h, b, limit=limit)
+    alpha = ab.gloss_alpha(gloss, specularity)
+    refl = ab.pad(np.where(b.inside, refl, 0.04), b.inside)
+    alpha = ab.pad(np.where(b.inside, alpha, 0.4), b.inside)
+    shade = ab.pad(np.where(b.inside, shade, 1.0), b.inside, reach=3)
+    return (sx, sy), refl, alpha, shade
+
+
+def save_normals(sx, sy, path, seed=1917):
+    """Writes a normal map for a sharp finish. Under varnish a step of one part in 255, half a degree, shows: a
+    smooth panel came out in the JPEG's own squares. So the slopes are dithered before they are rounded, and the
+    file is written at the highest quality."""
+    n = np.stack([-sx, -sy, np.ones_like(sx)], -1)
+    n /= np.linalg.norm(n, axis=-1, keepdims=True)
+    n = n * 127.5 + 127.5
+    noise = np.random.default_rng(seed).random(n.shape[:2] + (2, ), np.float32) - 0.5
+    n[..., :2] += noise
+    Image.fromarray(np.clip(np.round(n), 0, 255).astype(np.uint8), 'RGB').save(path, quality=100, subsampling=0)

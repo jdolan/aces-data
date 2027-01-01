@@ -60,3 +60,30 @@ It gives back 3,164 triangles: 107,480 to 91,868, where the thinning before left
 462087e0. Looked at old against new from 5,192 places round all that went, 0.5 to 4 m off: 73 pixels of 3,985 million
 differ in all the 5,765 pictures, none in patches, no pixels of sky through the skin; from the seat, no pixels of sky in
 4,050 pictures. The figures above are the thinning before this one. Not seen in the game.
+
+## Relief and gloss (relief.py, 1 January 2027)
+
+`relief.py` runs last and writes, from the model as drawn (acskinbake.py): `fuselage_norm.jpg` and `fuselage_spec.png`
+(shared by the liveries), both wings' normal and specular maps, `parts_spec.png`, and the .mat files of the fuselage,
+its three liveries, the wings, `parts` and `cockpit`. It shades the four fuselage skins and the wings' skins lightly,
+once: `relief.json` holds each shaded skin's digest, and a second run changes nothing. rebuild.sh removes the stamp,
+since the steps before it paint the skins afresh. What the Albatros family shares is in `../albatros.py`.
+
+- **Fuselage:** a shell of plywood panels over formers (`HULL`), brick-jointed, each pinned along its edges (pitch
+  35 mm), with its own tone and grain; the nose's metal panels lap and are screwed (`src/.../fuselage_metal.png` is
+  their mask, made once from the default's grey-green). No stringers and no sag. Varnish is exponent 120, paint 70:
+  sharper and an 8-bit normal map's JPEG blocks show in the highlight as white rectangles. For the same reason the
+  fuselage's normal map is dithered before rounding and saved at quality 100.
+- **Wings and tail's cloth:** ribs at the trailing edge's cusps, as modelled (`UPPER`, `LOWER`). lozenge.py paints its
+  tapes every 0.34 m, at no rib: relief.py takes that blend out and shades tapes at the ribs. Sag is 2.2 mm before the
+  fleet's exaggeration; deeper read as corrugated iron from above. Dope is exponent 28 above, 42 below.
+- **parts and cockpit:** one sheet of swatches, each of one stuff (`PARTS`, by eye). Bare metal is 41% of the faces,
+  26% of their area and 42% of the texels drawn, so neither material takes `surface "metal"`; the specular map holds
+  each texel's reflectance instead. cockpit.mat names the parts maps; `cockpit_norm.jpg` and `cockpit_spec.png`,
+  which acsurfaces.py writes for the alias, are removed.
+- **.mat values that changed from the saved ones:** fuselage and liveries `roughness` 2 to 1, `specularity` 3.25 to 3
+  (default), 2.4 (Kissenberth, Schleich), 2.5 (Richthofen); wings `roughness` 2 to 1, `specularity` 1.25 and 2.75 to
+  2.75 both. parts, cockpit, propeller and wheels keep theirs.
+- **Not good yet:** the varnish's highlight along the fuselage's shoulder is blotchy from near, where the sheet, drawn
+  from the side, stretches its texels over the deck; a sheet laid out round the girth would cure it. The propeller,
+  the wheels and the common materials are as they were.
