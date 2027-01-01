@@ -127,3 +127,39 @@ It gives back 10,658 triangles: 168,273 to 125,447, where the thinning before le
 370dc25e. Looked at old against new from 3,445 places round all that went, 0.5 to 4 m off: 153 pixels of 2,823 million
 differ in all the 4,084 pictures, 5 in patches, 1 pixel of sky through the skin; from the seat, 1 pixel of sky in 4,050
 pictures. The figures above are the thinning before this one. Not seen in the game.
+
+**1 January: the linen's relief and shine (relief.py).** Jay: "The Camel has a decent engine cowling, but we spent time
+on that specifically. The rest of the Camel's appearance is underwhelming." The wings, tail, fuselage and undersides
+had the recipes' maps, which knew no rib. `relief.py`, the last painter in rebuild.sh, makes the normal and specular
+maps of `camel_plan`, `underside` and `camel_side` from the model's own measures, on acskinbake.py as the S.E.5a's and
+the Dr.I's do, and takes what it can from the Dr.I's script. The nose's faces (`camel_nose`, on the side sheet) keep
+their normals as they shipped, in `src/aces/aircraft/sopwith-camel/camel_nose_norm.png`, and their own specular map:
+Jay tuned the cowling on them.
+
+- Ribs: the upper wing's at 0.205 m and every 0.257 m to the aileron's root at 2.52, then every 0.24 to the tip; the
+  lower wing's from 0.36 every 0.265 to 2.475, then as the upper; riblets between them to the front spar; spars 0.20
+  and 0.81 m behind the leading edge, which show from below as darker lines, as does each rib's tape (clear-doped linen
+  lets the light through). The tailplane's ribs every 0.24 m from 0.16. The hinge gaps are open and dark.
+- Depth: the cloth hangs 6.5 mm between the wings' ribs and 4.8 mm between the tail's, five times over (CLOTH), with a
+  rounded cap at each rib and a tape of 38 mm on it. The rudder's tapes are 0.7 mm proud and no more: a taller one
+  glinted as a bright line along its tube.
+- The fuselage: linen over uprights at HULL['frames'], sagging between them and the longerons; plywood forward of
+  x 0.93, pinned, with a tape over the joint. The decking is drawn from the side and its texels are 7 to 19 mm across
+  the fuselage: no stringer is drawn on it, as a line two texels wide is a row of dashes, and what relief it has fades
+  out where a texel is over a centimetre. Its stringers want UVs of its own.
+- The shine: reflectance 0.04, the gloss spread about it (tapes and crests up, hollows and scuffs down). The
+  fuselage's sides have 0.022 and 0.6 of the gloss: a flat side at 0.04 turns milky all at once, markings and all,
+  when the sun mirrors in it (seen from below at 70 -40). It still pales there, and shows its uprights.
+- The diffuse maps lose the source's painted weave (a bilateral filter, on cloth alone) and take a light shade:
+  hollows darker, tapes and rubbed crests paler. `relief.json` holds each shaded map's digest, so a second run
+  changes nothing; a map that another step writes again is shaded again.
+- finishes.py no longer draws the undersides' tapes: relief.py does, with the spars.
+- Values that Jay had saved change with the maps: `camel_plan` 2.46 / 2.5 to 1 / 2.75, `camel_side` and its liveries
+  0.69 (mcewen 1.25) / 2.75 to 1 / 2.75, `underside` 1 / 1.5 to 1 / 2.75. The maps are made for roughness 1.
+- Contrast across the ribs, band-passed 3 to 24 px and 3 to 60 px, in matched crops of the viewer's pictures: upper
+  wing from behind +39% and +22%, from above +66% and +41%; lower wing +27% and +25%; tailplane +100% and +64%; rear
+  fuselage +53% and +92%; the McEwen livery's fuselage +49% and +95%.
+- Left as it was: the wheel covers and the wings' edge faces (`disc`, a tile 0.5 m across laid flat: no spoke can be
+  drawn on it without UVs of the cover's own), the airscrew, the cockpit's materials, all of `common`.
+- Running the whole of finishes.py alone moves faces in the `-lod` OBJs too (it takes every `*.obj`) and encodes
+  `propeller` and `disc` again; only rebuild.sh should run it.

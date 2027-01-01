@@ -26,5 +26,7 @@ $PY "$HERE/finishes.py"         # the airscrew's and the covers' textures again,
 $PY ../../tools/aircraftfu/convert/acocclusion.py sopwith-camel
 # and what each part hides of itself goes (NOTES.md): 168,273 triangles to 125,447, two and a quarter minutes of the GPU
 $PY ../../tools/aircraftfu/convert/acthin.py sopwith-camel
+# the linen's relief and shine, from the model's own measures: the last to paint (NOTES.md, 1 January)
+$PY "$HERE/relief.py"
 # the materials that it shares with others, in place of its own copies
 python3 -I -B "$(git rev-parse --show-toplevel)/scripts/aces/accommon.py"
