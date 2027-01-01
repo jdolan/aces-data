@@ -47,3 +47,18 @@ It gives back 766 triangles: 48,065 to 46,081, where the thinning before left 45
 Looked at old against new from 3,531 places round all that went, 0.5 to 4 m off: 2 pixels of 3,413 million differ in all
 the 4,938 pictures, none in patches, no pixels of sky through the skin; from the seat, no pixels of sky in 5,508
 pictures. The figures above are the thinning before this one. Not seen in the game.
+
+# Relief, 1 January 2027
+
+`relief.py` runs last in polish.sh and draws the normal and specular maps of `wings` and `hull` from where each texel
+lies on the aircraft (its docstring says what, and what each choice rests on). It shades each skin once, lightly, and
+stamps it in `relief.json`; a second run changes nothing.
+
+- **The sag is half the fighters' (SAG 0.5), as the AEG's.** PC10 is dark, and a deeper bay cuts the sheen into
+  stripes. From "215 60 0.6" each bay has one soft gradient under a crisp tape. The tapes keep the Gotha's step (1.4).
+- Ribs are where wings.py paints them: 0.33 m on the wings, 0.25 m on the tail, fins and rudders. Hinges are open.
+- **The fuselage's linen is taut and smooth: the frames, longerons and stringers that wartime.py put in the height
+  are not drawn.** Only the laced seam stays, and the plywood's three joints forward of 5.87, each a fine groove.
+- `roughness` goes from 1.5 to 1 on both skins, as the maps are made for 1. Specularity 3.25 stands on both.
+- Both sheets are mirrored, left on right: nothing can be drawn on one side only.
+- Not touched: `nacelle`, `exhaust`, `covers`, `texture`, `propeller`, the cockpit's sheets, every part and `-lod` file.
