@@ -75,7 +75,7 @@ class Model:
                 material = l.split()[1]
             elif l.startswith('f '):
                 corners = [[int(x) if x else 0 for x in (c.split('/') + ['', ''])[:3]] for c in l.split()[1:]]
-                if material == M + NAME:
+                if material in (M + NAME, M + NAME + '-metal'):     # metal.py's crankcase is the engine's too
                     self.faces.append((i, corners))
                 else:
                     self.others.update(c[1] for c in corners if c[1])
