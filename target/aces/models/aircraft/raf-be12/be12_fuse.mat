@@ -1,6 +1,6 @@
 {
 	diffusemap aircraft/raf-be12/be12_fuse
-	roughness 2
+	roughness 1
 	specularity 1.5
 	normalmap aircraft/raf-be12/be12_fuse_norm
 	specularmap aircraft/raf-be12/be12_fuse_spec
