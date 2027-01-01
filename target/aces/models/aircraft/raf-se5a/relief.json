@@ -1,5 +1,10 @@
 {
- "texture": "d7f28c1c3f1a28eae753b79e86052dc40cb37716",
- "texture-a8898": "c8ea3e011e46f9f672145ca630c3bfb75bcb2671",
- "texture-mccudden": "4c22327a5c23bd1eab84cb1a03a042fee35f5d41"
+ "charts": {
+  "texture": "4daaf3282943229c684e8ae41a19283bed256308",
+  "texture-a8898": "35881eac3bbde2f66ea84541e25b82b05b5686c8",
+  "texture-mccudden": "40cb2e73d2a6215221b28c7cb06f1bac252c042c"
+ },
+ "texture": "4daaf3282943229c684e8ae41a19283bed256308",
+ "texture-a8898": "35881eac3bbde2f66ea84541e25b82b05b5686c8",
+ "texture-mccudden": "40cb2e73d2a6215221b28c7cb06f1bac252c042c"
 }

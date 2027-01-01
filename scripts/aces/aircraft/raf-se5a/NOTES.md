@@ -15,6 +15,12 @@ Its order: finishes.py, engine_bay.py, cockpit.py, parts.py, `acsurfaces.py buil
 **The cut-out's edge** (Jay: striped from the pilot's seat) is laid flat on the underside's cloth by finishes.py's edges(); it is
 safe to run again.
 
+**31 December: laid out afresh (Jay).** charts.py, in rebuild.sh before relief.py: the decking before and behind the
+cockpit, which wore the fuselage's side view edge on, has charts of its own at the sheet's bottom right, where the
+source's unused woods were; the cut-out's edge is one unrolled strip in the upper surface's dope, in place of what
+edges() laid; the tops of the front legs are spruce, which were gunsteel. The far models take the same. Seen in the game
+in the default and a8898. The fuselage's belly still wears one row of texels, drawn out across it: plain paint.
+
 **Teeth down the decking's spine** were the sheet's mustard beyond the chart, whose edge the spine lies along:
 acbleed.py, in rebuild.sh after the detail build. Photograph f904 has that decking plain PC10.
 

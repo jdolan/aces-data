@@ -25,6 +25,8 @@ $PY scripts/aces/acsurfaces.py mats scripts/aces/surfaces/raf-se5a.py
 # this repository's own Lewis in place of the model's, and the occlusion of what ships, last
 $PY scripts/aces/aclewis.py raf-se5a
 $PY tools/aircraftfu/convert/acocclusion.py raf-se5a
+# the decking, the cut-out's edge and the front legs' tops, laid out afresh
+$PY $A/charts.py
 # the skin's normal and specular maps, drawn from where each texel lies on the aircraft, and its materials
 $PY $A/relief.py
 # last, what each part hides of itself goes (NOTES.md): 47,316 triangles to 34,920

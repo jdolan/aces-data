@@ -29,7 +29,9 @@ from PIL import Image
 from scipy import ndimage
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
+sys.path.insert(1, os.path.dirname(os.path.abspath(__file__)))
 import acskinbake as ab
+import charts
 from acskinbake import band, smoothstep
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..', '..')
@@ -179,9 +181,10 @@ def fin(b, x, y, z):
     return h, tape, gap, 0.4 * crest, hollow
 
 
-def fuselage(b, x, y, z, fields):
+def fuselage(b, x, y, z, fields, deck):
     """The fuselage's sides and decking. Returns height, tape, gap (seams), metal (chipped fasteners), and the masks
-    of its three coverings."""
+    of its three coverings. `deck` is the decking, on charts of its own (charts.py)."""
+    up = np.where(deck, z, y)                                        # across the sheet, on the sides and the decking
     top, bottom, half = interp(TOP, x), interp(BOTTOM, x), interp(HALF, x)
     t = np.clip((y - bottom) / np.maximum(top - bottom, 1e-3), 0.0, 1.0)
     side = y < top
@@ -220,10 +223,10 @@ def fuselage(b, x, y, z, fields):
     h = h + 0.0022 * hooks
     tape = np.maximum(tape, strip)
     # the decking's stringers, aft of the headrest's fairing: the cloth lies flat from one to the next
-    deck = (~side) & (x < DECK)
+    aft = (~side) & (x < DECK)
     f = np.abs(z) / np.maximum(half, 1e-3)
     d = np.min([np.abs(f - s) for s in (0.0, 0.42, 0.78)], axis=0) * half
-    h = h - np.where(deck, CLOTH * 0.0016 * (1 - (1 - np.clip(d / 0.04, 0, 1)) ** 2), 0.0)
+    h = h - np.where(aft, CLOTH * 0.0016 * (1 - (1 - np.clip(d / 0.04, 0, 1)) ** 2), 0.0)
 
     # --- plywood under the linen: flat, pinned along the longerons and the uprights
     pins = np.zeros_like(x)
@@ -231,11 +234,11 @@ def fuselage(b, x, y, z, fields):
         pins = np.maximum(pins, dots(x, y - line, 0.05, 0.0045))
     for f in PINNED:
         pins = np.maximum(pins, dots(y, x - f, 0.05, 0.0045) * (y > bottom + 0.03) * (y < top - 0.03))
-        h = h + np.where(ply & side, 0.0004 * band(x - f, 0.02, 0.004), 0.0)       # the tape over the panels' joint
-        tape = np.maximum(tape, np.where(ply & side, 0.6 * band(x - f, 0.02, 0.004), 0.0))
+        h = h + np.where(ply & (side | deck), 0.0004 * band(x - f, 0.02, 0.004), 0.0)       # the tape over the panels' joint
+        tape = np.maximum(tape, np.where(ply & (side | deck), 0.6 * band(x - f, 0.02, 0.004), 0.0))
     h = h + np.where(ply & side, 0.0009 * pins, 0.0)
     # the plywood is never quite flat between its frames
-    h = h + np.where(ply, 0.0006 * fields['panel'](x, y, 0.25), 0.0)
+    h = h + np.where(ply, 0.0006 * fields['panel'](x, up, 0.25), 0.0)
 
     # --- the engine bay's sheet: a side panel either side of an upright seam, the lower cowl under a seam along the
     # engine's bearer, fasteners along every edge, and the sheet dished between them
@@ -244,16 +247,16 @@ def fuselage(b, x, y, z, fields):
     for f in (BAY + 0.012, 2.34, 2.895):
         seams = np.maximum(seams, band(x - f, 0.0025, 0.0025))
         for off in (-0.022, 0.022):
-            studs = np.maximum(studs, dots(y, x - f - off, 0.075, 0.0055) * (y > bottom + 0.03) * (y < top - 0.02))
+            studs = np.maximum(studs, dots(up, x - f - off, 0.075, 0.0055) * (deck | (y > bottom + 0.03) & (y < top - 0.02)))
     for line, pitch in ((bottom * 0 - 0.06, 0.075), (top - 0.018, 0.075)):
         seams = np.maximum(seams, band(y - line, 0.0025, 0.0025))
         studs = np.maximum(studs, dots(x, y - line + 0.022, pitch, 0.0055))
         studs = np.maximum(studs, dots(x, y - line - 0.022, pitch, 0.0055) * (line < 0.2))
-    seams, studs = seams * (bay & side), studs * (bay & side)
+    seams, studs = seams * (bay & (side | deck)), studs * (bay & (side | deck))
     h = h - 0.0022 * seams + 0.0020 * studs
-    h = h + np.where(bay, 0.0011 * fields['panel'](x, y, 0.16), 0.0)
+    h = h + np.where(bay, 0.0011 * fields['panel'](x, up, 0.16), 0.0)
     gap = np.maximum(gap, seams)
-    metal = studs * (fields['chips'](x, y, 0.03) > 0.25)
+    metal = studs * (fields['chips'](x, up, 0.03) > 0.25)
     return h, tape, gap, metal, cloth, ply, bay, dict(t=t, top=top, bottom=bottom, side=side, studs=studs, pins=pins,
                                                   hollow=np.where(cloth & side, sag * fade, 0.0))
 
@@ -264,9 +267,12 @@ def build(directory):
     rows = np.arange(SIZE)[:, None] + np.zeros((1, SIZE), int)
     fields = dict(panel=Field(1), chips=Field(2), streak=Field(3), cloud=Field(4), wear=Field(5), fine=Field(6, cell=0.002))
 
-    body = (b.part == BODY) & (rows < 800)
+    deck = charts.within(charts.deck_rect(), 2) | charts.within(charts.aft_rect(), 2)
+    edge = charts.within(charts.cut_rect(), 2)
+    body = (b.part == BODY) & ((rows < 800) | deck)
     flat = np.abs(b.N[..., 1]) > np.abs(b.N[..., 2])
-    wing = ((b.part >= 2) & (b.part <= 7)) | ((b.part == BODY) & (rows >= 800) & (x > 0.3) & flat)
+    wing = ((b.part >= 2) & (b.part <= 7)) | ((b.part == BODY) & (rows >= 800) & (x > 0.3) & flat & ~deck)
+    wing &= ~edge                                                     # the cut-out's edge: plain, taped
     plane = ((b.part == TAIL) & flat) | (b.part == ELEVATOR)
     upright = ((b.part == TAIL) & ~flat) | (b.part == RUDDER)          # what is left is the fuselage's end: plain
 
@@ -281,8 +287,10 @@ def build(directory):
         hh, tt, gg, cc, oo = draw()
         hollow = np.where(mask, oo, hollow)
         h, tape, gap, crest = np.where(mask, hh, h), np.where(mask, tt, tape), np.where(mask, gg, gap), np.where(mask, cc, crest)
-    hh, tt, gg, mm, cloth, ply, bay, F = fuselage(b, x, y, z, fields)
+    hh, tt, gg, mm, cloth, ply, bay, F = fuselage(b, x, y, z, fields, deck)
     h, tape, gap, metal = np.where(body, hh, h), np.where(body, tt, tape), np.where(body, gg, gap), np.where(body, mm, 0.0)
+    # the cut-out's edge: a tape doped along it, its two edges proud of the cloth
+    h = np.where(edge, 0.0009 * band(y - charts.CUT_Y[0] - 0.02 - 0.03, 0.014, 0.004) + 0.0004 * fields['fine'](x + z, y, 0.03), h)
     cloth, ply, bay = cloth & body, ply & body, bay & body
     linen = b.inside & ~bay
 
@@ -294,7 +302,7 @@ def build(directory):
     # ---- the finish
     under = (b.N[..., 1] < -0.3) & (wing | plane)
     # along the airflow on the flying surfaces, along the fuselage on its sides: a = across, c = along
-    a = np.where(body | upright, y, z)
+    a = np.where((body | upright) & ~deck, y, z)
     streak = fields['streak'](x, a, 0.05, stretch=6.0)              # drawn out along x
     cloud = fields['cloud'](x, a, 0.45)
     fine = fields['fine'](x, a, 0.012, octaves=2)
@@ -392,12 +400,13 @@ def build(directory):
     shade = ab.pad(np.where(b.inside, shade, 1.0), b.inside, reach=3)
     # The fuselage's belly and the cowl's are drawn edge on: each takes the one row of texels along its chart's lower
     # edge, drawn out across it, and that row was half the sheet's ground. The edge takes the paint just inside it.
-    core = ndimage.binary_erosion(body, iterations=4)
+    sides = body & ~deck
+    core = ndimage.binary_erosion(sides, iterations=4)
     # the belly's faces are drawn edge-on along their chart's lower edge, and from any distance they read the
     # smaller mipmaps there, which take in the sheet's bare ground beside the chart: the paint is carried out
     # across it, where no other chart lies
-    rim = ndimage.binary_dilation(body, iterations=4) & ~core
-    rim |= ndimage.binary_dilation(body, iterations=40) & ~b.inside
+    rim = ndimage.binary_dilation(sides, iterations=4) & ~core
+    rim |= ndimage.binary_dilation(sides, iterations=40) & ~b.inside
     return b, (sx, sy), refl, alpha, shade, ab.pad(linen, b.inside, reach=6), (core, rim)
 
 
