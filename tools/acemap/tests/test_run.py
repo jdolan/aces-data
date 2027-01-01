@@ -99,6 +99,25 @@ class OptionsTest(unittest.TestCase):
             self.options.check(name, json.load(open(os.path.join(maps, name + ".json"))))
 
 
+@unittest.skipUnless(os.path.exists(os.path.join(TOOLS, "terrainfu")), "quetoo's tools are not beside this repository")
+class DetailMapTest(unittest.TestCase):
+    def test_only_a_ground_painted_in_tiles_has_a_detail_map(self):
+        import json
+        maps = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(HERE))), "src", "aces", "maps")
+        got = {n: flow.paints_detail_map(json.load(open(os.path.join(maps, n + ".json"))), TOOLS) for n in ("cappy", "london")}
+        self.assertEqual(got, {"cappy": True, "london": False})
+
+    def test_a_material_that_names_a_map_that_is_not_there_is_named(self):
+        import tempfile
+        mat = "{\n\tdiffusemap m/ground\n\t{\n\t\ttexture aces/detail_ground\n\t\tdetail m/detail 1000\n\t}\n}\n"
+        with tempfile.TemporaryDirectory() as t:
+            self.assertEqual(flow.missing_detail_map(mat, "m", t), os.path.join(t, "m", "detail.png"))
+            os.makedirs(os.path.join(t, "m"))
+            open(os.path.join(t, "m", "detail.png"), "wb").close()
+            self.assertIsNone(flow.missing_detail_map(mat, "m", t))
+        self.assertIsNone(flow.missing_detail_map("{\n\tdiffusemap m/ground\n}\n", "m", "/nonexistent"))
+
+
 class LayersTest(unittest.TestCase):
     MAP = ('// Game: Quetoo\n// Format: Quake3 (Valve)\n// entity 0\n{\n"classname" "worldspawn"\n"message" "m"\n'
            '// brush 0\n{\n( 0 0 0 ) ( 1 0 0 ) ( 0 1 0 ) m/ground [ 1 0 0 0 ] [ 0 -1 0 0 ] 0 1 1\n}\n'
