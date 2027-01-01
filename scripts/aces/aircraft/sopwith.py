@@ -27,7 +27,9 @@ colour: PC10 is matt, clear-doped linen shines, a marking's enamel lies between.
 What a plan may also hold, which the Triplane's does (sopwith-triplane/relief.py): `knots`, the stitching drawn
 larger than life; `lace_scale`, the lacing likewise; `fin_span`, for a rudder that reaches below the tailplane;
 `specs`, for a livery whose paint shines otherwise; a function as `unline`; `seamless`, which mends the
-fuselage's sag at the edges of its charts; and `taut`, for painted sides through which no frame shows. Without them the maps are those the Pup was given, to the byte.
+fuselage's sag at the edges of its charts; `taut`, for painted sides through which no frame shows; and `lace_y`,
+the Snipe's, for a lacing that lies at one height of the model along a side that is rounded. Without them the maps
+are those the Pup was given, to the byte.
 
 Run again, it changes nothing: the normal map is the same bytes, and a skin's colour, once shaded, says so in its
 JPEG comment and is left alone with its specular map, which goes by the paint as it was before the shading. To make
@@ -305,6 +307,8 @@ def fuselage(T, plan, clouds):
     # eyelets either side, and a cord from one to the next.
     x0, x1, at = plan['lace']
     q = (t - at) * height                                            # metres above the seam
+    if 'lace_y' in plan:
+        q = y - plan['lace_y']                                       # a rounded side's height is no guide: by the model's
     run = sides & (x > x0) & (x < x1)
     wide = plan.get('lace_scale', 1.0)
     strip, slit, eyes, cord = lacing(x, q, wide)
