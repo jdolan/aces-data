@@ -165,3 +165,10 @@ from every direction outside it, far off and close by, and from the pilot's eye 
 head put it: it had 141,909 triangles in all its parts and has 136,014. Triangles are only taken out: no
 part is dropped, no corner is moved, and each vertex keeps the occlusion that was baked for it. The D.VIIF
 wears this model.
+
+Relief and gloss (2027-01-01), by scripts/aces/aircraft/fokker-d7/relief.py, after everything above. The wings' cloth
+sags between the author's ribs, the plywood of the leading edge shows as a toothed step, and the tail's cloth hangs
+between its ribs; the fuselage's cloth is taut and smooth. Each livery has a specular map of its own for a sheet that
+it paints, as printed lozenge is duller than paint. The checks of the model's own scheme, which showed through every
+livery painted over it, are taken out of their colour and gloss. hull*.mat and wings*.mat are that script's, at
+roughness 1. See scripts/aces/aircraft/fokker-d7/NOTES.md.
