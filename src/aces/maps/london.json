@@ -3,7 +3,7 @@
   "size": 18000,
   "half": 9000,
   "z": [-20, 180],
-  "xcf": {"heightmap_pixels": 4096},
+  "xcf": {"heightmap_pixels": 0, "water_depth": true},
   "front": {"pixels": 4096},
   "ground": {"cell": 120, "preset": "london"},
   "aerodromes": {"preset": "london", "only": ["f1", "f2", "f3", "f4"]},
@@ -19,7 +19,7 @@
     "base": -64,
     "sky_box": 6000,
     "water_margin": 1,
-    "water_river_depth": 3
+    "water_depth": 10
   },
   "water": "aces/water-london",
   "blocks": {
