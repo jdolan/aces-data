@@ -17,6 +17,8 @@ $PY -I -B scripts/aces/acdetail.py build scripts/aces/detail/fokker-dr1.py
 $PY -I -B $A/relief.py
 # Richthofen's red, deepened
 $PY -I -B $A/red.py
+# the fuselage and rudder crosses, drawn anew (smooth edges, no outline), last of the painters
+$PY -I -B $A/fuselage_crosses.py
 # the ambient occlusion of what ships: whatever writes an OBJ again drops it
 $PY -I -B tools/aircraftfu/convert/acocclusion.py fokker-dr1
 # last, what each part hides of itself goes (NOTES.md): 27,576 triangles to 23,889
