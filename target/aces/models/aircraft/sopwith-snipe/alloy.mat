@@ -5,4 +5,5 @@
 	specularity 2.25
 	normalmap aircraft/sopwith-snipe/alloy_norm
 	specularmap aircraft/sopwith-snipe/alloy_spec
+	surface "metal"
 }

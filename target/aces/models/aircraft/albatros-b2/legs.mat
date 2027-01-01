@@ -5,4 +5,5 @@
 	specularity 2
 	normalmap materials/gunsteel_norm
 	specularmap materials/gunsteel_spec
+	surface "metal"
 }

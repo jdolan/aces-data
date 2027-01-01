@@ -5,4 +5,5 @@
 	specularity 2.75
 	normalmap aircraft/raf-be12/bolt-m8_norm
 	specularmap aircraft/raf-be12/bolt-m8_spec
+	surface "metal"
 }

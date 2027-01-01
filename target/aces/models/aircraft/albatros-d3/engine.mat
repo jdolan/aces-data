@@ -5,4 +5,5 @@
 	specularity 2
 	normalmap aircraft/albatros-d3/engine_norm
 	specularmap aircraft/albatros-d3/engine_spec
+	surface "metal"
 }

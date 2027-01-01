@@ -5,4 +5,5 @@
 	specularity 1
 	normalmap aircraft/handley-page-o400/ring_norm
 	specularmap aircraft/handley-page-o400/ring_spec
+	surface "metal"
 }

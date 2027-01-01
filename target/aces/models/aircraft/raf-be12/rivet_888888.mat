@@ -5,4 +5,5 @@
 	specularity 2.75
 	normalmap aircraft/raf-be12/rivet_888888_norm
 	specularmap aircraft/raf-be12/rivet_888888_spec
+	surface "metal"
 }

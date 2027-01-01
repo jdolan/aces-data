@@ -5,4 +5,5 @@
 	specularity 3.5
 	normalmap aircraft/albatros-d3/spandau_norm
 	specularmap aircraft/albatros-d3/spandau_spec
+	surface "metal"
 }

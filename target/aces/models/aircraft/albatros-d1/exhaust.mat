@@ -5,4 +5,5 @@
 	specularity 1.5
 	normalmap aircraft/albatros-d1/exhaust_norm
 	specularmap aircraft/albatros-d1/exhaust_spec
+	surface "metal"
 }

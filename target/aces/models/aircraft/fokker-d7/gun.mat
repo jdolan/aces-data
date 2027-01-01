@@ -5,4 +5,5 @@
 	specularity 3.25
 	normalmap aircraft/fokker-d7/gun_norm
 	specularmap aircraft/fokker-d7/gun_spec
+	surface "metal"
 }
