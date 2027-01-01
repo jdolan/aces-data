@@ -1,5 +1,7 @@
 {
 	diffusemap aircraft/sopwith-camel/underside
+	normalmap aircraft/sopwith-camel/underside_norm
+	specularmap aircraft/sopwith-camel/underside_spec
 	roughness 1
-	specularity 1.5
+	specularity 2.75
 }

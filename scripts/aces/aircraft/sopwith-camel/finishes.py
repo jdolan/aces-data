@@ -52,8 +52,6 @@ UNDER, SCALE, MARGIN = 1024, 235.0, 6.0     # the sheet's texels, texels a metre
 BANDS = dict(upper=(8, 2.40, 0.95, 4.3),    # first row, foremost and aftmost x, half span: metres
              lower=(365, 1.95, 0.50, 4.3),
              tail=(722, -1.66, -2.78, 1.3))
-RIBS = dict(upper=0.26, lower=0.26, tail=0.24)          # metres between rib tapes, the surfaces recipe's combs
-TAPE_WIDTH = 0.035
 ROUNDEL = (1.225, 3.3, 1.10)                # under the lower wing: its middle's x and distance out, its width
 RINGS = [(1.0, (92.0, 103.0, 136.0)), (0.68, (236.0, 234.0, 226.0)), (0.28, (205.0, 60.0, 46.0))]  # the tops' own
 LINEN = (1.0, 1.5)                     # roughness and specularity: the fleet's linen
@@ -195,9 +193,9 @@ def surfaces(places):
 
 
 def underside():
-    """The undersides' sheet: the cream linen, faintly clouded; the rib tapes, a shade darker for their dope and
-    standing a little; the castor oil that the rotary throws back under the lower wing's roots and the tailplane;
-    and the lower wing's roundels, in the tops' own rings and colours."""
+    """The undersides' sheet: the cream linen, faintly clouded; the castor oil that the rotary throws back under the
+    lower wing's roots and the tailplane; and the lower wing's roundels, in the tops' own rings and colours. Its rib
+    tapes and its maps are relief.py's."""
     rows, columns = np.mgrid[:UNDER, :UNDER] + 0.5
     broad, soft = painters.noise((UNDER, UNDER), 40, 1960), painters.noise((UNDER, UNDER), 1.5, 1961)
     colour = np.array(CREAM) * (1 + 0.025 * broad + 0.01 * soft)[..., None]
@@ -218,12 +216,8 @@ def underside():
                 a = np.clip((radius - rho) / edge + 0.5, 0, 1) * here
                 colour = colour * (1 - a[..., None]) + np.array(paint) * a[..., None]
                 shine = shine * (1 - a) + 44 * a
-        d = np.abs((z / RIBS[name] - 0.5) % 1 - 0.5) * RIBS[name]
-        tape = np.clip((TAPE_WIDTH / 2 - d) / 0.004 + 0.5, 0, 1) * here
-        colour *= (1 - 0.05 * tape)[..., None]
-        height += 0.35 * tape
-    from scipy import ndimage
-    height = ndimage.gaussian_filter(height, 1.5) + 0.02 * soft
+    # the rib tapes, the spars and the relief are relief.py's, which knows where the ribs stand
+    height = 0.02 * soft
     painters.write_scaled(FOLDER, M, 'underside', colour, height, np.dstack((np.round(shine / 2) * 2,) * 3), 100, LINEN)
 
 
