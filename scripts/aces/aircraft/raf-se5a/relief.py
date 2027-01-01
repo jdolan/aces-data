@@ -376,7 +376,11 @@ def build(directory):
     # The fuselage's belly and the cowl's are drawn edge on: each takes the one row of texels along its chart's lower
     # edge, drawn out across it, and that row was half the sheet's ground. The edge takes the paint just inside it.
     core = ndimage.binary_erosion(body, iterations=4)
+    # the belly's faces are drawn edge-on along their chart's lower edge, and from any distance they read the
+    # smaller mipmaps there, which take in the sheet's bare ground beside the chart: the paint is carried out
+    # across it, where no other chart lies
     rim = ndimage.binary_dilation(body, iterations=4) & ~core
+    rim |= ndimage.binary_dilation(body, iterations=40) & ~b.inside
     return b, (sx, sy), refl, alpha, shade, ab.pad(linen, b.inside, reach=6), (core, rim)
 
 
