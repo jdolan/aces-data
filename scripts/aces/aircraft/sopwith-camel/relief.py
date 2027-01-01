@@ -148,7 +148,9 @@ def cloth(d, bay, along, amount, depth, riblets=0.0, tape=0.038, thick=0.0016):
 
 def wing(b, x, z, W, aileron, edge):
     """A wing's linen and its ailerons', above or below: height, tape, gap, crest, hollow, and where its spars lie.
-    `W` is the wing's measures, `aileron` the ailerons' texels, `edge` each texel's distance from its piece's edge."""
+    `W` is the wing's measures, `aileron` the ailerons' texels, `edge` each texel's distance from its piece's edge.
+    A measure may be a number or, for a wing whose edges are no straight lines, the picture's size, a value a texel;
+    `riblets`, if given, is how much of the riblets a wing has (none: 0)."""
     span = np.abs(z)
     chord = W['lead'] - W['trail']
     c = (W['lead'] - x) / chord                                      # 0 at the leading edge, 1 at the trailing
@@ -162,7 +164,7 @@ def wing(b, x, z, W, aileron, edge):
     ca = (W['hinge'] - x) / (W['hinge'] - W['trail'])
     amount = np.where(aileron, smoothstep(0.0, 0.22, ca) * smoothstep(1.0, 0.85, ca) * smoothstep(0.0, 0.05, edge), amount)
     front = W['spars'][0] / chord
-    riblets = (1.0 - smoothstep(front - 0.02, front + 0.03, c)) * ~aileron
+    riblets = (1.0 - smoothstep(front - 0.02, front + 0.03, c)) * ~aileron * W.get('riblets', 1.0)
     h, tape, crest, hollow = cloth(d, bay, x, amount, W['depth'], riblets)
     # the tape round the leading edge
     strip = band(c - 0.03, 0.012, 0.006) * ~aileron
