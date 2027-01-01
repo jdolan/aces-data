@@ -192,3 +192,13 @@ at only) `~/Coding/aces-sources/photos/sopwith-pup/` with sources.md; pictures `
   texels a metre, so a stitch is a texel: tapes and ribs read, knots hardly. The cloth turns over the upper
   longeron in a bright line in low sun. The linen's old speckle of grime (acdetail) is still under the wings.
   The cowl's rim against the linen is the source's own stepped paint, as before.
+- **The fuselage's sides are duller (1 January, later):** flat, a side mirrored the sun all at once and turned milky,
+  roundel and serial too (seen at "70 -40 0.8"). `../sopwith.py`'s shine() gives a side 0.55 of the reflectance and
+  0.6 of the gloss. Only `fuselage_spec.png` changed: made from `fuselage.jpg` as it was before the relief.
+
+### Hinge lines and the roundel (1 January, later, with the Triplane)
+
+The joints of the ailerons, elevator and rudder are drawn by `sopwith.hinges`' straight lines (see the Triplane's
+notes), so the wings' and tail's three files each differ from before at the joints alone: the ribs' measures are
+untouched. The fuselage's plan gained `seamless=True`: its roundel's rings are charts of their own, and the sag's
+blur took them for edges of the cloth, which embossed the white ring.

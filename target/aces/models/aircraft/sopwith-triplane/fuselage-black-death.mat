@@ -1,7 +1,7 @@
 {
 	diffusemap aircraft/sopwith-triplane/fuselage-black-death
-	roughness 2
-	specularity 2.75
+	roughness 1
+	specularity 4
 	normalmap aircraft/sopwith-triplane/fuselage_norm
 	specularmap aircraft/sopwith-triplane/fuselage_spec
 }

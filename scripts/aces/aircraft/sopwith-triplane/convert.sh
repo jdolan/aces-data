@@ -56,3 +56,7 @@ fi
 "$PYTHON" -I "$Q/tools/aircraftfu/convert/acocclusion.py" $NAME
 # and what nobody can see goes, of every part (NOTES.md): 245,941 triangles to 171,635, about 27 minutes of the GPU
 "$PYTHON" -I "$Q/tools/aircraftfu/convert/acthin.py" $NAME --join
+# the cloth's relief and shine, from where the ribs, spars, uprights, stringers and lacing lie, and the wheel covers'
+# and the airscrew's shine: last, on the models as they ship, which is what it was made and looked at with, and
+# after every step that writes a picture or a .mat (NOTES.md, 1 January)
+"$PYTHON" -I -B "$HERE/$NAME/relief.py"

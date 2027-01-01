@@ -64,42 +64,13 @@ PLAN = dict(
         metal=1.47,                                   # the aluminium panels begin
         lace=(-2.30, 0.10, 0.75),                     # from, to, and how far up the side
         seam=0.10,
+        seamless=True,
         deck=0.55,                                    # the cloth decking lies aft of the plywood's
         stringers=(0.0, 0.27, 0.5, 0.73, 1.0),        # across the decking, edge to edge
         cockpit=(0.75, 1.25),
         lift=-1.7,                                    # the tail is lifted by hand aft of this
         moving=()),
 )
-
-
-def tile_slopes(height, tpm):
-    """A repeating tile's slopes, from its height in metres."""
-    return ((np.roll(height, -1, 1) - np.roll(height, 1, 1)) * 0.5 * tpm, (np.roll(height, -1, 0) - np.roll(height, 1, 0)) * 0.5 * tpm)
-
-
-def disc():
-    """The wheel covers: doped linen laced over the spokes, a cone 57 cm across on a picture of 60 cm. The spokes
-    show through as faint ridges, the cloth is laced to the rim, and the dope shines as dope does: it was as matt
-    as felt. The picture stays."""
-    base = sopwith.folder(PLAN)
-    size = Image.open(os.path.join(base, 'disc.jpg')).size[::-1]
-    yy, xx = (np.mgrid[0:size[0], 0:size[1]] + 0.5) / size[0] - 0.5
-    r, a = np.hypot(xx, yy) * 0.6, np.arctan2(yy, xx)                       # metres from the hub
-    spoke = np.abs(((a / (2 * np.pi) * 20) % 1.0) - 0.5) * 2                # 0 on a spoke, 1 midway; twenty show
-    between = 1 - (1 - spoke) ** 2
-    on = smooth(0.045, 0.10, r) * smooth(0.285, 0.25, r)
-    h = -sopwith.CLOTH * 0.0010 * between * on * (r / 0.285)
-    h += 0.0012 * bump(r - 0.272, 0.004, 0.006)                             # the rim's bead, where it is laced
-    h += 0.0015 * bump(r, 0.035, 0.008)                                     # the hub's cap
-    sx, sy = tile_slopes(h, size[0] / 0.6)
-    st.write_normal(sx, sy, os.path.join(base, 'disc_norm.jpg'))
-    broad = st.image_noise(size, 50, st.seed_of(AIRCRAFT, 'disc broad'))
-    fine = st.image_noise(size, 5, st.seed_of(AIRCRAFT, 'disc fine'))
-    gloss = 70 * 2 ** (1.1 * broad + 0.4 * fine) * (1 + 0.65 * (1 - between) * on) * (1 - 0.45 * between * on)
-    gloss = gloss * (1 - 0.6 * smooth(0.20, 0.29, r))                       # the rim is dusty, from the ground
-    f0 = 0.04 * (1 - 0.3 * smooth(0.20, 0.29, r))
-    st.write_spec(np.repeat(f0[..., None], 3, 2), np.clip(gloss, 2, 620), 3.0, os.path.join(base, 'disc_spec.png'))
-    sopwith.write_mat(AIRCRAFT, 'disc', 3.0)
 
 
 def deck():
@@ -117,42 +88,12 @@ def deck():
     sopwith.write_mat(AIRCRAFT, 'deck', 4.0, roughness=0.75)
 
 
-def propeller():
-    """The airscrew's shine: varnished mahogany, in clouds, dulled along the edges and toward the tips, where grit
-    strikes it, and smeared a third of the way out, where it is swung by hand; the boss's plates are steel, blued and
-    oiled, not bare. Its picture stays, and so does its flat normal map: the blades are in 113 charts, and any slope
-    turned from one to the next and broke the highlight into flecks (NOTES.md)."""
-    base = sopwith.folder(PLAN)
-    rgb = np.asarray(Image.open(os.path.join(base, 'propeller.jpg')).convert('RGB')).astype(np.float32) / 255
-    T = st.Texels(base, 'aircraft/%s/propeller' % AIRCRAFT, rgb.shape[:2])
-    P = T.pos
-    r = np.hypot(P[..., 1], P[..., 2])                                      # the file's origin is the hub
-    reach = float(r[T.used].max())
-    edge = T.edge_distance()
-    clouds = st.fbm3(P, 0.12, st.seed_of(AIRCRAFT, 'varnish'), octaves=3)
-    fine = st.fbm3(P, 0.02, st.seed_of(AIRCRAFT, 'varnish fine'), octaves=3)
-    gloss = 380 * 2 ** (0.7 * clouds + 0.2 * fine)
-    worn = np.clip(smooth(0.010, 0.0, edge) * (0.35 + 0.65 * smooth(0.45 * reach, reach, r))
-                   + smooth(0.8 * reach, reach, r) * (0.3 + 0.5 * fine), 0, 1)
-    gloss = gloss * (1 - worn) + 55 * worn
-    hands = bump(r - 0.38 * reach, 0.08 * reach, 0.12 * reach) * np.clip(0.5 + 1.2 * fine, 0, 1)
-    gloss = gloss * (1 - 0.6 * hands) + 140 * 0.6 * hands
-    f0 = np.full(T.size, 0.04, np.float32) * (1 - 0.3 * worn)
-    plate = (r < 0.098) & (np.abs(T.nrm[..., 0]) > 0.7) & T.used            # finishes.py's plates
-    gloss = np.where(plate, 150 * 2 ** (0.8 * clouds), gloss)
-    f0 = np.where(plate, 0.18, f0)
-    st.write_spec(np.repeat(f0[..., None], 3, 2), np.clip(gloss, 2, 620), 4.0, os.path.join(base, 'propeller_spec.png'), T.used)
-    sopwith.write_mat(AIRCRAFT, 'propeller', 4.0, roughness=0.75)
-    print('propeller: plates over %d texels; gloss median %.0f, 5%% %.0f, 95%% %.0f'
-          % (plate.sum(), *np.percentile(gloss[T.used], (50, 5, 95))))
-
-
 def main():
     only = sys.argv[1] if len(sys.argv) > 1 else None
     if only in (None, 'small'):
-        disc()
+        sopwith.disc(PLAN)
         deck()
-        propeller()
+        sopwith.propeller(PLAN)
     if only != 'small':
         sopwith.run(PLAN, only)
 
