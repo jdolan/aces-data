@@ -45,6 +45,11 @@ step occlusion
 # last, what each part hides of itself goes (NOTES.md): 11,013 triangles to 9,776
 $PY -I -B "$A/../../tools/aircraftfu/convert/acthin.py" albatros-d3
 step thin
+# after all, from the model as it is drawn: the shell's joints as painted, the varnish, the wings' ribs and tapes
+# (relief.py, NOTES.md); it shades the skins that the steps above paint, once (relief.json)
+rm -f "$ROOT/target/aces/models/aircraft/albatros-d3/relief.json"
+$PY -I -B "$HERE/relief.py"
+step relief
 echo done
 # the materials that it shares with others, in place of its own copies
 python3 -I -B "$(git rev-parse --show-toplevel)/scripts/aces/accommon.py"

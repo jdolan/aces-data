@@ -53,3 +53,33 @@ It gives back 225 triangles: 11,013 to 9,776, where the thinning before left 9,5
 Looked at old against new from 2,580 places round all that went, 0.5 to 4 m off: 8 pixels of 2,152 million differ in all
 the 3,114 pictures, 1 in patches, 1 pixel of sky through the skin; from the seat, no pixels of sky in 4,050 pictures.
 The figures above are the thinning before this one. Not seen in the game.
+
+## Relief and gloss (relief.py, 1 January 2027)
+
+`relief.py` runs last and writes `fuse_norm.png` and `fuse_spec.png` (shared by the seven fuselage materials),
+`wings1_norm.jpg` and `wings1_spec.png` (the six wing materials), and all thirteen .mat files. It shades the skins
+lightly, once: `relief.json` holds each shaded skin's digest, and a second run changes nothing. What the Albatros
+family shares is in `../albatros.py`; the account of sharp highlights is in its `save_normals`.
+
+- **The shell is read from the paint.** The author drew every joint, pin, hatch and fitting, and well. `albatros.painted`
+  finds the joints and pins in paint.py's plain skin (`clean/bare.png`), once, into
+  `src/aces/aircraft/albatros-d3/fuse_structure.png` (red joints, green pins, blue the grey-green metal). A joint is in
+  the relief and the gloss where the paint has it; a pin is left to the paint; the fuselage's colours are not shaded for
+  them. If paint.py moves a joint, delete that file and run relief.py again.
+- **Fuselage:** varnish at exponent 120, flat between joints, one gloss a panel where the joints close; the metal's
+  paint at 70 with a lap at its edge; the tailplane's paint a little under that. The elevator's ribs (2.4 mm) and the
+  rudder's (1.2 mm) are shallow: deeper, they stood as bands across the rudder's cross, as NOTES said before.
+- **Wings:** the model's wings have straight edges and no ribs, so the ribs are the D.Va's stations (the same wings),
+  for this span; sag 2.2 mm before the fleet's exaggeration; tapes at 0.45 of their sheen and shade, as on plain
+  paint they read as white stripes. The radiator's texels are flat.
+- **.mat values that changed from the saved ones:** every fuse material `roughness` 2 to 1, `specularity` 3.25 to 3
+  (varnished: default, factory, Jasta 5, Krefft, Voss), 2.5 (Richthofen), 2.4 (candy cane); every wings1 material
+  `roughness` 2 to 1, `specularity` 1 to 2.75. engine, int-wood-* and the common materials keep theirs.
+- **The mixed sheet is `common/cockpit-german`** (and its two liveries here, `int-wood-candy-cane` and
+  `int-wood-richthofen`, which repaint the wheel covers): the cockpit's wood, seat, boxes, control column and tubes,
+  the wheel covers and the propeller. Bare metal is 583 of 2,149 faces (27%), 1.3 of 12.8 m2 (10%), 5% of the texels
+  drawn. It is not the D.Va's sheet. Five stray faces of 0.005 m2 each, about the cockpit, are mapped over the whole
+  sheet; they are left out of those figures. `fuse` itself holds no bare metal on any face: its engine swatches are
+  worn by nothing since finishes.py gave the engine its own material.
+- **Not good yet:** the tailplane's paint has its author's rib streaks, though it is plywood; the deck behind the
+  cockpit is blotched in the colour (the upscale's); the wings' tapes still show as pale lines on the mauve.
