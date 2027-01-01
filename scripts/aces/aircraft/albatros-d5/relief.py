@@ -125,21 +125,6 @@ PARTS_SPECULARITY = 2.5                 # as it was: the sharpest highlight, (1 
 PARTS_FILES = FILES + ['propeller.obj', 'propeller-hub.obj', 'elevator-2.obj']
 
 
-def along_edge(mask, other, b):
-    """1 on the texels of `mask` that lie within 5 mm of `other` in the picture: an open hinge between two parts."""
-    size = np.where(b.inside, np.minimum(b.su, b.sv), 0.004)
-    return band(ndimage.distance_transform_edt(~other) * size, 0.004, 0.004) * mask
-
-
-def pinned(along, ribs, edge, true, pitch=0.04):
-    """Plywood on a flat frame: a row of pins along each rib (`ribs`: each texel's distance from the nearest, or
-    None), and one round its edge."""
-    pins = al.dots(along, edge - 0.025, pitch, 0.0062)
-    if ribs is not None:
-        pins = np.maximum(pins, al.dots(along, ribs, pitch, 0.0062))
-    return pins * true * smoothstep(0.0, 0.02, edge)
-
-
 def body(b, fl, directory):
     """The fuselage sheet: the shell, the nose's metal, the fin and tailplane, the elevator and rudder, the spinner
     and the undercarriage."""
@@ -191,9 +176,9 @@ def body(b, fl, directory):
 
     # --- the tailplane and the fins: plywood on a flat frame, pinned
     edge = al.rim(plane | elevator, b)
-    more = pinned(x + z, al.nearest(np.abs(z), PLANE_RIBS)[0], edge, true) * plane
+    more = al.pinned(x + z, al.nearest(np.abs(z), PLANE_RIBS)[0], edge, true) * plane
     edge = al.rim(fin | rudder, b)
-    more = more + pinned(x + y, None, edge, true) * fin
+    more = more + al.pinned(x + y, None, edge, true) * fin
     pins = pins + more
     h = np.where(plane | fin, -0.0005 * more, h)
 
@@ -203,8 +188,8 @@ def body(b, fl, directory):
     h, tape, crest, hollow = (np.where(elevator, new, old) for new, old in zip(out, (h, tape, crest, hollow)))
     out = al.frame_cloth(b, y, x, RUDDER_RIBS, al.rim(rudder, b), 0.0030)
     h, tape, crest, hollow = (np.where(rudder, new, old) for new, old in zip(out, (h, tape, crest, hollow)))
-    gap = np.maximum(along_edge(elevator, plane, b) + along_edge(plane, elevator, b),
-                     along_edge(rudder, fin, b) + along_edge(fin, rudder, b))
+    gap = np.maximum(al.along_edge(elevator, plane, b) + al.along_edge(plane, elevator, b),
+                     al.along_edge(rudder, fin, b) + al.along_edge(fin, rudder, b))
     h = h - 0.010 * gap
 
     # --- paint: the spinner, the legs, the axle's fairing
@@ -282,62 +267,6 @@ def fittings(directory):
           % (bare[0], faces, 100 * bare[0] / faces, bare[1], area, 100 * bare[1] / area, 100 * bare[2] / texels))
 
 
-def edges_of(mask, span, x, step=0.02):
-    """A wing's leading and trailing edge at each texel's station along the span, measured on its texels."""
-    n = int(np.ceil(span[mask].max() / step)) + 2
-    k = np.clip((span / step).astype(int), 0, n - 1)
-    lead, trail = np.full(n, -np.inf), np.full(n, np.inf)
-    np.maximum.at(lead, k[mask], x[mask])
-    np.minimum.at(trail, k[mask], x[mask])
-    have = np.isfinite(lead)
-    idx = ndimage.distance_transform_edt(~have, return_indices=True)[1][0]
-    lead, trail = lead[idx], trail[idx]
-    return ndimage.median_filter(lead, 3)[k], ndimage.median_filter(trail, 3)[k]
-
-
-def flying(b, fl, sheet):
-    """A wing sheet: the upper and the lower wing's linen, above and below, and the ailerons'."""
-    x, y, z = b.P[..., 0], b.P[..., 1], b.P[..., 2]
-    zero = np.zeros(x.shape, np.float32)
-    plates = zero > 1
-    if sheet in PLATES:
-        x0, y0, x1, y1 = PLATES[sheet]
-        plates[y0:y1, x0:x1] = True
-    plates &= b.inside
-    cloth = b.inside & ~plates
-    under = cloth & (b.N[..., 1] < -0.5)
-    upper = y > LEVEL
-    span = np.abs(z)
-    aileron = np.isin(b.part, (AIL_L, AIL_R))
-    h, tape, gap, crest, hollow, spars = (zero.copy() for _ in range(6))
-    lead_of = zero.copy()
-    for mask, W in ((cloth & upper, UPPER), (cloth & ~upper, LOWER)):
-        if not mask.any():
-            continue
-        lead, trail = edges_of(mask, span, x)
-        hinge = HINGE[1] + HINGE[2] * (span - HINGE[0])
-        W = dict(W, lead=lead, trail=trail, hinge=hinge)
-        edge = np.minimum(al.rim(mask & under, b) + 9.0 * ~(mask & under), al.rim(mask & ~under, b) + 9.0 * ~(mask & ~under))
-        out = al.wing(b, x, z, W, aileron, edge)
-        h, tape, gap, crest, hollow, spars = (np.where(mask, new, old) for new, old in zip(out, (h, tape, gap, crest, hollow, spars)))
-        lead_of = np.where(mask, lead, lead_of)
-    # underneath the cloth lies on the spars, and they show
-    spars = spars * under
-    h = h + 0.0010 * spars - 0.012 * np.clip(gap, 0, 1)
-    h = np.where(plates, 0.0, h)
-    lower = cloth & ~upper
-    # the lower wing's roots are stepped on; underneath, the roots take what the engine and the wheels throw
-    handled = np.where(lower & ~under, (1 - smoothstep(0.6, 1.1, span)) * smoothstep(0.15, 0.4, lead_of - x), 0.0)
-    grimy = np.where(lower & under, 0.6 * (1 - smoothstep(0.5, 1.5, span)), 0.0)
-    K = dict(ply=zero > 1, metal=zero > 1, plain=plates, fabric=cloth, under=under, upright=zero > 1, joint=zero,
-             pins=zero, studs=zero, edges=zero, tape=tape, hollow=hollow, crest=crest, gap=gap, handled=handled,
-             grimy=grimy, tone=zero)
-    gloss, refl, shade = al.finish(b, fl, K, (1 + WINGS) ** 4)
-    # clear-doped cloth lets the light through: what lies on it from within shows as a darker line
-    shade = shade * np.where(under, 1 - 0.06 * tape - 0.06 * spars, 1.0)
-    return al.maps(b, h, gloss, refl, shade, WINGS), ab.pad(cloth, b.inside, reach=4), cloth
-
-
 def untaped(img, b, cloth, sheet):
     """The wings' paint without lozenge.py's tapes, every 0.34 m from the centre line: the blend undone."""
     T = OLD_TAPES
@@ -354,22 +283,6 @@ def untaped(img, b, cloth, sheet):
     t = ndimage.gaussian_filter(t, 0.7)[..., None]
     out = (img.astype(np.float32) - np.array(T['colour'], np.float32) * t) / (1 - t)
     return np.clip(np.round(out), 0, 255).astype(np.uint8)
-
-
-def shaded(directory, stamp, name, shade, cloth=None, before=None):
-    """Shades a diffuse map, once: the stamp says which are done. `cloth` loses the painted weave; `before` is
-    applied to the picture first."""
-    path = os.path.join(directory, name + '.jpg')
-    if stamp.get(name) == al.digest(path):
-        return
-    img = np.asarray(Image.open(path).convert('RGB'))
-    if before is not None:
-        img = before(img)
-    if cloth is not None:
-        img = np.where(cloth[..., None], al.unweave(img), img)
-    img = np.clip(img.astype(np.float32) * shade[..., None], 0, 255).astype(np.uint8)
-    Image.fromarray(img).save(path, quality=95, subsampling=0)
-    stamp[name] = al.digest(path)
 
 
 MAT = """{
@@ -396,16 +309,21 @@ def main():
         os.remove(os.path.join(directory, 'fuselage_norm.jpg'))
     al.save_specular(refl, alpha, os.path.join(directory, 'fuselage_spec.png'))
     for skin, specularity in LIVERIES.items():
-        shaded(directory, stamp, skin, shade, cloth)
+        al.shaded(directory, stamp, skin, shade, cloth)
         with open(os.path.join(directory, skin + '.mat'), 'w') as f:
             f.write(MAT % (skin, 'fuselage', 'fuselage', specularity))
 
     for sheet in ('wings_left', 'wings_right'):
         b = ab.bake(directory, FILES, (sheet, ), SIZE, keep=al.no_caps())
-        ((sx, sy), refl, alpha, shade), padded, cloth = flying(b, fl, sheet)
+        plates = np.zeros((SIZE, SIZE), bool)
+        if sheet in PLATES:
+            x0, y0, x1, y1 = PLATES[sheet]
+            plates[y0:y1, x0:x1] = True
+        ((sx, sy), refl, alpha, shade), padded, cloth = al.flying(b, fl, dict(
+            upper=UPPER, lower=LOWER, level=LEVEL, hinge=HINGE, ailerons=(AIL_L, AIL_R), specularity=WINGS, plates=plates))
         ab.save_normals(ab.encode_normals(sx, sy), os.path.join(directory, sheet + '_norm.jpg'))
         ab.save_specular(refl, alpha, os.path.join(directory, sheet + '_spec.png'))
-        shaded(directory, stamp, sheet, shade, padded, before=lambda img: untaped(img, b, cloth, sheet))
+        al.shaded(directory, stamp, sheet, shade, padded, before=lambda img: untaped(img, b, cloth, sheet))
         with open(os.path.join(directory, sheet + '.mat'), 'w') as f:
             f.write(MAT % (sheet, sheet, sheet, WINGS))
 

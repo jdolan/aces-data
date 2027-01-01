@@ -151,7 +151,8 @@ def shell(b, x, y, fl, S, lines):
 
 def overlay(b, panel, x, y, lap=0.0012, pitch=0.11):
     """Metal panels that lie over a shell's wood: the step at their edge, and the fasteners that hold it, a row
-    2 cm inside the edge. `panel` is their texels. Returns the height, the fasteners and the edge's line."""
+    2 cm inside the edge (none with a `pitch` of 0, where the paint has its own). `panel` is their texels. Returns
+    the height, the fasteners and the edge's line."""
     size = np.where(b.inside, np.minimum(b.su, b.sv), 0.004)
     size = ndimage.gaussian_filter(size, 3)
     inside = ndimage.distance_transform_edt(panel) * size
@@ -161,7 +162,7 @@ def overlay(b, panel, x, y, lap=0.0012, pitch=0.11):
     # which way the edge runs: its fasteners are counted along the fuselage, or up it
     gy, gx = np.gradient(ndimage.gaussian_filter(signed, 4))
     along = np.where(np.abs(gy) * b.su > np.abs(gx) * b.sv, x, y)
-    studs = dots(along, inside - 0.022, pitch, 0.0075) * panel
+    studs = dots(along, inside - 0.022, pitch, 0.0075) * panel if pitch else np.zeros_like(x)
     h = h + 0.0009 * studs
     return h, studs, band(signed, 0.003, 0.004)
 
@@ -182,7 +183,7 @@ def finish(b, fl, K, limit):
     and amounts, all the picture's size: `ply` (varnished or painted plywood), `metal` (painted panels), `plain`
     (painted struts and fittings), `fabric` and `under` (cloth, and its underside), and `joint`, `pins`, `studs`,
     `edges`, `tape`, `hollow`, `crest`, `gap`, `handled`, `grimy`, and `tone`, each panel's own. `limit` is the sharpest exponent the material's
-    specularity can show."""
+    specularity can show. `flat`, if given, is how far a flat side's shine is taken down (`flats`)."""
     x, y, z = b.P[..., 0], b.P[..., 1], b.P[..., 2]
     a = np.where(K['upright'], y, z)                                 # across the airflow
     streak = fl['streak'](x, a, 0.05, stretch=6.0)
@@ -234,10 +235,12 @@ def finish(b, fl, K, limit):
 
     # the shade that the colour takes, lightly: joints and pins, the panels' edge, the gaps; on cloth a paler tape,
     # a darker hollow and the crests rubbed thin
-    shade = (1 - 0.7 * np.clip(K['gap'], 0, 1)) * (1 - 0.24 * K['joint']) * (1 - 0.20 * K['pins'])
-    shade = shade * (1 - 0.25 * K['edges']) * (1 + 0.10 * K['studs'])
+    # (`drawn`, if given, is where the paint has its joints, pins, tone and grain already: they are not shaded again)
+    own = 1.0 - np.clip(K.get('drawn', 0.0), 0, 1)
+    shade = (1 - 0.7 * np.clip(K['gap'], 0, 1)) * (1 - 0.24 * K['joint'] * own) * (1 - 0.20 * K['pins'] * own)
+    shade = shade * (1 - 0.25 * K['edges'] * own) * (1 + 0.10 * K['studs'])
     # a panel's own tone, and the grain that the relief has, in the wood's colour too
-    shade = shade * np.where(ply, (1 + 0.04 * K['tone']) * (1 + 0.05 * grain), 1.0)
+    shade = shade * np.where(ply, (1 + 0.04 * K['tone'] * own) * (1 + 0.05 * grain * own), 1.0)
     tops = fabric & ~under
     shade = shade * (1 + 0.08 * tape * fabric - 0.12 * hollow * fabric + 0.06 * scuffs)
     rubbed = K['crest'] * tops * np.clip(0.45 + 1.1 * fl['wear'](x, a, 0.05, stretch=4.0), 0.0, 1.0)
@@ -303,3 +306,130 @@ def save_specular(refl, alpha, path):
         refl = np.repeat(refl[..., None], 3, -1)
     a = np.concatenate([ab.reflectance(refl), alpha[..., None]], -1)
     Image.fromarray(np.clip(2 * np.round(a * 255 / 2), 0, 254).astype(np.uint8), 'RGBA').save(path, optimize=True)
+
+
+def painted(img, mask):
+    """The joints and the pins that a skin's paint has, where its author drew the panels: returns (joint, pins), each
+    0 to 1. A joint is a dark line at least 16 texels long, a pin a dark dot; both are found by the picture's second
+    derivatives at one texel's scale, a line where it bends one way and a dot where it bends both. `img` is the plain
+    skin, with no marking on it; `mask` the texels to look at. A skin whose author drew its structure is read, and
+    not drawn over: the relief lies where the paint says, and the paint is left as it is (`drawn` in `finish`)."""
+    lum = np.asarray(img, np.float32) @ np.array((0.2126, 0.7152, 0.0722), np.float32)
+    xx = ndimage.gaussian_filter(lum, 1.0, order=(0, 2))
+    yy = ndimage.gaussian_filter(lum, 1.0, order=(2, 0))
+    xy = ndimage.gaussian_filter(lum, 1.0, order=(1, 1))
+    mean, spread = (xx + yy) / 2, np.sqrt(((xx - yy) / 2) ** 2 + xy ** 2)
+    most, least = mean + spread, mean - spread
+    inner = ndimage.binary_erosion(mask, iterations=3)
+    line = np.clip((most - 2.5 * np.maximum(least, 0) - np.maximum(-least, 0)) / 9.0, 0, 1) * inner
+    pins = np.clip((least - 2.0) / 6.0, 0, 1) * inner
+    labels, count = ndimage.label(line > 0.35, structure=np.ones((3, 3)))
+    long = np.zeros(count + 1, bool)
+    for i, box in enumerate(ndimage.find_objects(labels)):
+        long[i + 1] = max(box[0].stop - box[0].start, box[1].stop - box[1].start) >= 16
+    line = line * ndimage.binary_dilation(long[labels], iterations=1)
+    return line.astype(np.float32), pins.astype(np.float32)
+
+
+def panels(ply, joint, least=400):
+    """Each panel's own tone, -1 to 1, for panels that the paint's joints bound: a piece of `ply` that the joints
+    cut off, of `least` texels or more. Where the joints do not close, neighbours are one panel."""
+    labels, count = ndimage.label(ply & ~ndimage.binary_dilation(joint > 0.3, iterations=1))
+    sizes = ndimage.sum(ply, labels, range(1, count + 1))
+    tone = ((np.arange(count + 1) * 7919 + 13) * 2654435761 % 1000) / 500.0 - 1.0
+    tone[0] = 0.0
+    tone[1:][sizes < least] = 0.0
+    # the joint's own texels take their neighbour's
+    near = ndimage.distance_transform_edt(labels == 0, return_indices=True)[1]
+    return np.where(ply, tone[labels[near[0], near[1]]], 0.0).astype(np.float32)
+
+
+def along_edge(mask, other, b):
+    """1 on the texels of `mask` that lie within 5 mm of `other` in the picture: an open hinge between two parts."""
+    size = np.where(b.inside, np.minimum(b.su, b.sv), 0.004)
+    return band(ndimage.distance_transform_edt(~other) * size, 0.004, 0.004) * mask
+
+
+def pinned(along, ribs, edge, true, pitch=0.04):
+    """Plywood on a flat frame: a row of pins along each rib (`ribs`: each texel's distance from the nearest, or
+    None), and one round its edge."""
+    pins = dots(along, edge - 0.025, pitch, 0.0062)
+    if ribs is not None:
+        pins = np.maximum(pins, dots(along, ribs, pitch, 0.0062))
+    return pins * true * smoothstep(0.0, 0.02, edge)
+
+
+def edges_of(mask, span, x, step=0.02):
+    """A wing's leading and trailing edge at each texel's station along the span, measured on its texels."""
+    n = int(np.ceil(span[mask].max() / step)) + 2
+    k = np.clip((span / step).astype(int), 0, n - 1)
+    lead, trail = np.full(n, -np.inf), np.full(n, np.inf)
+    np.maximum.at(lead, k[mask], x[mask])
+    np.minimum.at(trail, k[mask], x[mask])
+    have = np.isfinite(lead)
+    idx = ndimage.distance_transform_edt(~have, return_indices=True)[1][0]
+    lead, trail = lead[idx], trail[idx]
+    return ndimage.median_filter(lead, 3)[k], ndimage.median_filter(trail, 3)[k]
+
+
+def flying(b, fl, W):
+    """A wing sheet: the upper and the lower wing's linen, above and below, and the ailerons'. `W` holds `upper` and
+    `lower`, each wing's measures (the Camel's `wing`: root, spars, depth, riblets, ribs); `level`, the height that
+    parts them; `hinge`, the ailerons' (the span at its inboard end, x there, and its sweep a metre of span);
+    `ailerons`, their parts' numbers; `specularity`, the material's; `tapes`, how much the tapes show; and `plates`, if any, texels of the sheet that
+    are no cloth, and painted smooth. Returns `maps`' pictures, the cloth's texels carried past its edge, and the
+    cloth's texels."""
+    x, y, z = b.P[..., 0], b.P[..., 1], b.P[..., 2]
+    zero = np.zeros(x.shape, np.float32)
+    plates = (zero > 1) if W.get('plates') is None else W['plates'] & b.inside
+    cloth_ = b.inside & ~plates
+    under = cloth_ & (b.N[..., 1] < -0.5)
+    upper = y > W['level']
+    span = np.abs(z)
+    aileron = np.isin(b.part, W['ailerons'])
+    h, tape, gap, crest, hollow, spars = (zero.copy() for _ in range(6))
+    lead_of = zero.copy()
+    z0, x0, sweep = W['hinge']
+    for mask, M in ((cloth_ & upper, W['upper']), (cloth_ & ~upper, W['lower'])):
+        if not mask.any():
+            continue
+        lead, trail = edges_of(mask, span, x)
+        hinge = x0 + sweep * (span - z0)
+        M = dict(M, lead=lead, trail=trail, hinge=hinge)
+        edge = np.minimum(rim(mask & under, b) + 9.0 * ~(mask & under), rim(mask & ~under, b) + 9.0 * ~(mask & ~under))
+        out = wing(b, x, z, M, aileron, edge)
+        h, tape, gap, crest, hollow, spars = (np.where(mask, new, old) for new, old in zip(out, (h, tape, gap, crest, hollow, spars)))
+        lead_of = np.where(mask, lead, lead_of)
+    # underneath the cloth lies on the spars, and they show
+    spars = spars * under
+    # on plain paint a tape's sheen and shade show more than on a printed pattern: `tapes` says how much of them
+    tape = tape * W.get('tapes', 1.0)
+    h = h + 0.0010 * spars - 0.012 * np.clip(gap, 0, 1)
+    h = np.where(plates, 0.0, h)
+    lower = cloth_ & ~upper
+    # the lower wing's roots are stepped on; underneath, the roots take what the engine and the wheels throw
+    handled = np.where(lower & ~under, (1 - smoothstep(0.6, 1.1, span)) * smoothstep(0.15, 0.4, lead_of - x), 0.0)
+    grimy = np.where(lower & under, 0.6 * (1 - smoothstep(0.5, 1.5, span)), 0.0)
+    K = dict(ply=zero > 1, metal=zero > 1, plain=plates, fabric=cloth_, under=under, upright=zero > 1, joint=zero,
+             pins=zero, studs=zero, edges=zero, tape=tape, hollow=hollow, crest=crest, gap=gap, handled=handled,
+             grimy=grimy, tone=zero)
+    gloss, refl, shade = finish(b, fl, K, (1 + W['specularity']) ** 4)
+    # clear-doped cloth lets the light through: what lies on it from within shows as a darker line
+    shade = shade * np.where(under, 1 - 0.06 * tape - 0.06 * spars, 1.0)
+    return maps(b, h, gloss, refl, shade, W['specularity']), ab.pad(cloth_, b.inside, reach=4), cloth_
+
+
+def shaded(directory, stamp, name, shade, cloth=None, before=None):
+    """Shades a diffuse map, once: the stamp says which are done. `cloth` loses the painted weave; `before` is
+    applied to the picture first."""
+    path = os.path.join(directory, name + '.jpg')
+    if stamp.get(name) == digest(path):
+        return
+    img = np.asarray(Image.open(path).convert('RGB'))
+    if before is not None:
+        img = before(img)
+    if cloth is not None:
+        img = np.where(cloth[..., None], unweave(img), img)
+    img = np.clip(img.astype(np.float32) * shade[..., None], 0, 255).astype(np.uint8)
+    Image.fromarray(img).save(path, quality=95, subsampling=0)
+    stamp[name] = digest(path)
