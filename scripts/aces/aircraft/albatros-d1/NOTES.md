@@ -63,3 +63,45 @@ It gives back 431 triangles: 20,392 to 17,151, where the thinning before left 16
 Looked at old against new from 1,249 places round all that went, 0.5 to 4 m off: 24 pixels of 1,232 million differ in
 all the 1,783 pictures, none in patches, no pixels of sky through the skin; from the seat, no pixels of sky in 4,050
 pictures. The figures above are the thinning before this one. Not seen in the game.
+
+## Relief and gloss (relief.py, 1 January 2027)
+
+`relief.py` runs last and writes `albd2_f_norm.png` and `albd2_f_spec.png` (shared by the five fuselage materials),
+`albd2_w_norm.jpg` and `albd2_w_spec.png` (the five wing materials), and those ten .mat files. It shades the skins
+lightly, once: `relief.json` holds each shaded skin's digest, and a second run changes nothing. What the Albatros
+family shares is in `../albatros.py`; the account of sharp highlights is in its `save_normals`. It takes the place of
+varnish.py's maps and .mat values, which a rebuild still writes first.
+
+- **The shell's joints are ruled, not read.** The author drew them faintly, as straight lines in the sheet: seven
+  rings (columns 200.5, 524.5, 822.5, 1124.5, 1398.5, 1662.5, 1944.5 at 2048, about a metre apart) and a joint along
+  each side above (rows 1002.4 and 1397.4) and below (905.7 and 1487.5). `albatros.painted` finds a third of them, in
+  pieces, so they are measured once and written in relief.py (`RINGS`, `ALONG`); `albatros.ruled` lays each straight
+  on the painted line, in the relief and the gloss, with a row of pins either side, which the paint has not: those
+  are in the relief and, lightly, in the colour. If plywood.py moves a joint, measure again.
+- **Metal, leather and openings** are read by colour from plywood.py's plain skin (`up/albd2_F_bare.png`), once, into
+  `src/aces/aircraft/albatros-d1/albd2_f_structure.png` (red the grey-green metal, green the cockpit's leather, blue
+  the openings). Delete that file to read them again.
+- **Fuselage:** varnish at exponent 120, flat between joints, one gloss a panel; the metal's paint at 70 with a lap at
+  its edge; leather 14. The rudder's cross tubes are shallow (1.2 mm) and its tapes at 0.45; its hinge is
+  `albatros.open_hinge`, a shallow soft groove, which cured the staircase that the D.III's slanted hinge shows.
+- **Wings:** ribs at the cusps of the scalloped trailing edges (upper 0.74 to 2.16 m, lower 0.94 to 4.10 m, measured
+  on the OBJs; 0.355 and 0.351 m apart) and on at that pitch where the edge is straight; sag 2.2 mm before the fleet's
+  exaggeration; tapes at 0.45. The tailplane is a smooth board, the elevator cloth with ribs by eye (2.4 mm).
+- **The model's normals do not say which way a wing's texel looks** (it is drawn from both sides, and the inner faces
+  share the outer's texels): `albatros.undersides` says, from where a texel lies in the wing's thickness.
+- **.mat values that changed from the saved ones:** every `albd2_f` material `roughness` 0.8 to 1, `specularity`
+  2.75 to 3 (varnished: default, Jasta 4, 7, 10) and 2.4 (Jasta 16, painted); every `albd2_w` material `roughness`
+  2 to 1, `specularity` 1.25 to 2.75. albintwalls, wood2, greygreen, exhaust, glass and the common materials keep
+  theirs (albintwalls and wood2 still have `roughness 2`).
+- **The mixed sheet is `albintwalls`, the D.I's own**, which no other aircraft wears: it does not wear
+  `common/cockpit-german`, nor the D.Va's `parts`. On it: the cockpit's plywood walls and floor, its wooden frames, the
+  ammunition boxes, a sooted sheet, two tanks, black fittings. Bare metal, by eye (the boxes, the sheet, the tanks),
+  is 632 of 2,155 faces (29%), 1.6 of 19.0 m2 (8%), 11% of the texels drawn, all about the cockpit. Each metal part is
+  a chart of its own in the sheet, so a script could give those faces their own material by where they are drawn.
+  `albd2_f` holds no bare metal on any face.
+- **Contrast** (luminance spread, band-passed 3 to 24 px and 3 to 60 px, matched crops): fuselage side +13% and +10%;
+  wings from behind and above +1% and -1%; from above +1% and 0%; underside unchanged.
+- **Not good yet:** from above the upper wing's tapes still show as pale lines on the green; the tailplane's paint
+  has its author's streaks, though it is a board; the ruled joints stop 4 texels short of each fitting, and the
+  paint's own dashes along the lower joint (by the louvres) show as a dark dotted line; the wheel covers and the
+  propeller have no relief.
