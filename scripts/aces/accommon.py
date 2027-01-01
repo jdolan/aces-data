@@ -35,7 +35,7 @@ COMMON = {
     'gunbarrelholes': each('gunbarrelholes', 'albatros-d3', 'albatros-c3', 'albatros-d1'),
     'gunjacket': each('gunjacket', 'aeg-g4', 'rumpler-c4', 'staaken-r6'),
     'gunstock': each('gunstock', 'aeg-g4', 'rumpler-c4', 'sopwith-strutter', 'staaken-r6'),
-    'gunsteel': each('gunsteel', 'caproni-ca3', 'fokker-d8', 'fokker-e3', 'raf-se5a'),
+    'gunsteel': [*each('gunsteel', 'caproni-ca3', 'fokker-d8', 'fokker-e3', 'raf-se5a'), 'sopwith-snipe/vickers'],
     'ringsight': each('ringsight', 'albatros-d3', 'albatros-c3', 'bristol-scout', 'raf-be12'),
     'ring': each('ring', 'breguet-14', 'handley-page-o400'),
     # the Mercedes engine, and other fittings

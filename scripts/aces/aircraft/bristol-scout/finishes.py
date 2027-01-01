@@ -411,8 +411,6 @@ def main():
     linen()
     walnut()
     strut()
-    # The guns' sheet, lewis3, stays in the folder though no part of the Scout wears it now: the Breguet 14's and
-    # the O/400's guns do, by its name.
     propeller([os.path.join(FOLDER, 'propeller.obj'), os.path.join(FOLDER, 'propeller-hub.obj')])
     print(', '.join('%d %s faces' % (n, what) for what, n in sorted(total.items())) or 'the parts have their materials')
 

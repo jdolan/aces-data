@@ -558,7 +558,6 @@ def main():
             count('hub', painters.move(path, 'fuselage', lay_hub))
         else:
             count('cowl', move_cowl(path, cowl_uvs))
-    # parabellum stays: the Zeppelin L 30's gun.obj wears aircraft/rumpler-c4/parabellum
     for name in ('iron', 'alloy', 'exhaust', 'brass'):
         for file in glob.glob(os.path.join(FOLDER, name + '.*')) + glob.glob(os.path.join(FOLDER, name + '_*')):
             os.remove(file)
