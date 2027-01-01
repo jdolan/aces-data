@@ -1,6 +1,5 @@
 {
 	diffusemap aircraft/sopwith-dolphin/tubes
 	roughness 1
-	specularity 2
-	surface "metal"
+	specularity 4
 }

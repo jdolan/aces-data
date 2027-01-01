@@ -65,3 +65,6 @@ rm -f "$OUT"/gun.jpg "$OUT"/gun.mat "$OUT"/gun_norm.jpg "$OUT"/gun_spec.png
 "$PYTHON" -I "$Q/tools/aircraftfu/convert/acocclusion.py" $NAME
 # and what nobody can see goes, of every part (NOTES.md): 232,691 triangles to 148,193, about 15 minutes of the GPU
 "$PYTHON" -I "$Q/tools/aircraftfu/convert/acthin.py" $NAME --join
+# the cloth's relief and shine, from where the ribs, spars and stringers lie, and the painted tubes and cover without
+# bare metal's flag: last, on the materials and maps that the steps above leave (relief.py's docstring)
+"$PYTHON" -I -B "$HERE/$NAME/relief.py"

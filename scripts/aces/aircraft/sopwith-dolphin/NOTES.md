@@ -123,3 +123,26 @@
   `aces-sources/tools/thin/putback.py`: 150,992 to 154,719. Nothing else is changed, and the cracks that were closed
   stay closed. Against the models before any thinning, 41 pixels of new sky through the skin in 5,970 pictures; from the
   seat, 160 pixels of sky, none in patches. The figures above are from before this. Not seen in the game.
+
+- **1 January 2027: the cloth's relief (`relief.py`, the last step of convert.sh).** The wings, the tail and the
+  fuselage have normal and specular maps drawn from where the members lie, on `../sopwith.py`, as the Pup, the
+  Triplane and the Snipe have; relief.py's docstring says where each member is and why. Run again it changes nothing.
+  - The model's trailing edges are straight between the mesh's own corners, so the ribs' stations are the paint's,
+    every 0.27 m from 0.232 m: seventeen bays a wing, as hendon-wing-top-tail-right.jpg shows on C3988's lower wing.
+  - The fuselage's sides are taut (`taut` 2, no upright drawn, no lacing: C3988 shows none), and the paint's grid is
+    out of them, in the default and in `no19`.
+  - fuselage.mat and fuselage-no19.mat (roughness 2, specularity 2.5), wings.mat (2, 1.25) and tail.mat (2, 1) are
+    now roughness 1 and specularity 4. Jay had saved none of them by hand.
+  - `nose` is left as it was: its texels of the fuselage's normal map are kept from
+    `src/aces/aircraft/sopwith-dolphin/nose_norm.png`, cut once from the shipped map. It is grey paint (96% of its
+    texels; the rest the dark louvres and a little olive), and has no flag.
+  - `tubes` (dark grey paint on steel) and `cowl` (light grey paint on sheet metal) had `surface "metal"` since the
+    fleet's bare metal was flagged: paint is no bare metal, so both lose it. The tubes have a paint's specular map;
+    the cover keeps its own, and now matches the nose beside it, which it stood out from, paler.
+  - `manifold`, burnt steel, keeps its flag. `fittings` is wood and leather, with no bare metal.
+  - The sign of the baked normals, by number: each texel's normal against the middle of the surface it lies on.
+    Wings and ailerons 0.01 to 0.07% the wrong way, elevator 0.00%, rudder's sides 0.03%; the fin's 3% and the
+    tailplane's 0.7% all lie where the fin stands in the tailplane, which the measure cannot tell apart.
+  - What fell in the measured contrast: the fuselage's side (the old map's weave is gone, and nothing is drawn on a
+    taut side), the near wing from above and the lower wing from below (weave and the paint's grid). The paint's
+    lines along the span still show under the wings, as the Snipe's do.
