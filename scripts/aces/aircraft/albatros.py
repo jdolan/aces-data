@@ -408,7 +408,7 @@ def painted(img, mask):
     return line.astype(np.float32), pins.astype(np.float32)
 
 
-def joined(joint, mask, reach=28, far=220, least=48, meet=60):
+def joined(joint, mask, reach=28, far=220, least=48, meet=60, edge=0):
     """The joints of `painted`, made whole: returns (lines, rest), each 0 to 1. `lines` holds every joint that runs
     along the picture's rows or down its columns, drawn again as one smooth line; `rest` what else `painted` found,
     the outlines of hatches and fittings, as it was.
@@ -418,7 +418,8 @@ def joined(joint, mask, reach=28, far=220, least=48, meet=60):
     each other, and then those whose lines run on into each other across a gap of up to `far`), a smooth curve is laid
     through them all (a straight line, down the columns), and the joint is drawn along it from end to end, across
     the gaps. A joint of `least` texels or more counts. An end that stops within `meet` texels of another joint runs
-    on to it, so that the panels close."""
+    on to it, so that the panels close; with `edge`, an end that finds none runs on to the piece's own edge, if that
+    is within `edge` texels, and the ends are looked at twice, so that one may run on to another's new length."""
     found = (joint > 0.35) & mask
     H, W = found.shape
     curves = []                                                      # (axis, places along, places across)
@@ -498,25 +499,36 @@ def joined(joint, mask, reach=28, far=220, least=48, meet=60):
         each.append(canvas)
     total = np.max(each, 0) if each else np.zeros((H, W), np.float32)
     lines = total.copy()
-    for (axis, along, across), own in zip(curves, each):
-        others = (np.max([e for e in each if e is not own], 0) if len(each) > 1 else np.zeros((H, W))) > 0.5
-        for end in (0, -1):
-            n = min(len(along), 30)
-            k = np.polyfit(along[:n] if end == 0 else along[-n:], across[:n] if end == 0 else across[-n:], 1)
-            step = -1 if end == 0 else 1
-            ext = along[end] + step * np.arange(1, meet + 1)
-            at = np.polyval(k, ext)
-            r, c = (at, ext) if axis == 1 else (ext, at)
-            ri, ci = np.round(r).astype(int), np.round(c).astype(int)
-            ok = (ri >= 1) & (ri < H - 1) & (ci >= 1) & (ci < W - 1)
-            hit = np.zeros(len(ext), bool)
-            for dr in (-1, 0, 1):
-                for dc in (-1, 0, 1):
-                    hit[ok] |= others[ri[ok] + dr, ci[ok] + dc]
-            if hit.any():
-                n = int(np.argmax(hit)) + 1
-                if mask[ri[:n][ok[:n]], ci[:n][ok[:n]]].all():
-                    draw(lines, axis, ext[:n], at[:n])
+    for again in range(2 if edge else 1):
+        for (axis, along, across), own in zip(curves, each):
+            if edge:
+                others = (lines > 0.5) & ~ndimage.binary_dilation(own > 0.5, iterations=2)
+            else:
+                others = (np.max([e for e in each if e is not own], 0) if len(each) > 1 else np.zeros((H, W))) > 0.5
+            for end in (0, -1):
+                n = min(len(along), 30)
+                k = np.polyfit(along[:n] if end == 0 else along[-n:], across[:n] if end == 0 else across[-n:], 1)
+                step = -1 if end == 0 else 1
+                ext = along[end] + step * np.arange(1, max(meet, edge) + 1)
+                at = np.polyval(k, ext)
+                r, c = (at, ext) if axis == 1 else (ext, at)
+                ri, ci = np.round(r).astype(int), np.round(c).astype(int)
+                ok = (ri >= 1) & (ri < H - 1) & (ci >= 1) & (ci < W - 1)
+                hit = np.zeros(len(ext), bool)
+                for dr in (-1, 0, 1):
+                    for dc in (-1, 0, 1):
+                        hit[ok] |= others[ri[ok] + dr, ci[ok] + dc]
+                hit[meet:] = False
+                if hit.any():
+                    n = int(np.argmax(hit)) + 1
+                    if mask[ri[:n][ok[:n]], ci[:n][ok[:n]]].all():
+                        draw(lines, axis, ext[:n], at[:n])
+                        continue
+                if edge and ok.all():
+                    out = ~mask[ri, ci]
+                    if out.any():                                    # on to the piece's edge
+                        n = int(np.argmax(out))
+                        draw(lines, axis, ext[:n], at[:n])
     # a line as wide as `shell` draws a joint: two texels, and soft for a texel and a half beyond
     lines = band(ndimage.distance_transform_edt(lines < 0.5), 0.8, 1.5) * mask
     rest = joint * ~ndimage.binary_dilation(lines > 0.2, iterations=3)

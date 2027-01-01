@@ -76,7 +76,7 @@ WING_LIVERIES = {'wings1': 'wings1-factory-2', 'wings1-factory': 'wings1-factory
 
 # The structure, in the model's metres: x forward, y up, z along the span.
 # The shell's rings, each a station that its joint goes right round: the author's, but the last, which is the D.Va's.
-RINGS = (3.18, 2.905, 2.55, 2.33, 2.085, 1.83, 1.417, 0.955, 0.652, 0.14, -0.376, -1.03, -1.44, -1.83, -2.45)
+RINGS = (3.18, 2.905, 2.55, 2.33, 2.085, 1.83, 1.417, 0.955, 0.652, 0.14, -0.376, -1.44, -1.83, -2.45)
 # Its lengthwise joints: (first x, last x, where the arc is measured from, (x, arc) ...), the arc in metres round the
 # section, negative on the left side; -9 is the stern. Measured on the plain skin's lines, each side's its own.
 STERN = -9.0
@@ -85,18 +85,18 @@ LONGS = (
     (STERN, 0.652, 'spine', ((-3.1, -0.032), (0.7, -0.032))),
     # along the keel, under the nose
     (2.33, 3.18, 'keel', ((2.3, 0.014), (3.2, 0.014))),
-    # the upper joint, from the nose to the step abaft the cockpit, and from there to the stern
-    (-1.03, 2.905, 'keel', ((-1.03, -0.765), (-0.75, -0.814), (-0.50, -0.863), (-0.25, -0.923), (0.00, -0.987),
-                            (0.25, -1.049), (0.50, -1.106), (0.75, -1.159), (1.00, -1.200), (1.25, -1.239),
-                            (1.50, -1.246), (1.75, -1.245), (2.00, -1.233), (2.25, -1.205), (2.50, -1.104),
-                            (2.75, -1.012), (2.905, -0.967))),
-    (-1.03, 2.905, 'keel', ((-1.03, 0.800), (-0.75, 0.845), (-0.50, 0.903), (-0.25, 0.967), (0.00, 1.026),
-                            (0.25, 1.084), (0.50, 1.139), (0.75, 1.192), (1.00, 1.234), (1.25, 1.271), (1.50, 1.279),
-                            (1.75, 1.268), (2.00, 1.245), (2.25, 1.211), (2.50, 1.120), (2.75, 1.039), (2.905, 0.997))),
-    (STERN, -1.03, 'keel', ((-3.08, 0.0), (-2.96, -0.043), (-2.75, -0.097), (-2.50, -0.188), (-2.25, -0.285),
-                            (-2.00, -0.382), (-1.75, -0.477), (-1.50, -0.568), (-1.25, -0.659), (-1.03, -0.727))),
-    (STERN, -1.03, 'keel', ((-3.08, 0.0), (-2.96, 0.050), (-2.67, 0.155), (-2.50, 0.214), (-2.25, 0.305),
-                            (-2.00, 0.396), (-1.75, 0.485), (-1.50, 0.572), (-1.25, 0.657), (-1.03, 0.724))),
+    # the upper joint, from the stern to the nose. The author's steps by 4 cm on one side and 8 cm on the other at
+    # x -1.03, where no ring is: between -1.5 and -0.5 this is one line through both his pieces
+    (STERN, 2.905, 'keel', ((-3.08, 0.0), (-2.96, -0.043), (-2.75, -0.097), (-2.50, -0.188), (-2.25, -0.285),
+                            (-2.00, -0.382), (-1.75, -0.477), (-1.50, -0.568), (-0.50, -0.863), (-0.25, -0.923),
+                            (0.00, -0.987), (0.25, -1.049), (0.50, -1.106), (0.75, -1.159), (1.00, -1.200),
+                            (1.25, -1.239), (1.50, -1.246), (1.75, -1.245), (2.00, -1.233), (2.25, -1.205),
+                            (2.50, -1.104), (2.75, -1.012), (2.905, -0.967))),
+    (STERN, 2.905, 'keel', ((-3.08, 0.0), (-2.96, 0.050), (-2.67, 0.155), (-2.50, 0.214), (-2.25, 0.305),
+                            (-2.00, 0.396), (-1.75, 0.485), (-1.50, 0.572), (-0.50, 0.903), (-0.25, 0.967),
+                            (0.00, 1.026), (0.25, 1.084), (0.50, 1.139), (0.75, 1.192), (1.00, 1.234), (1.25, 1.271),
+                            (1.50, 1.279), (1.75, 1.268), (2.00, 1.245), (2.25, 1.211), (2.50, 1.120), (2.75, 1.039),
+                            (2.905, 0.997))),
     # the middle joint: along the nose, and between two rings abaft the cockpit
     (1.417, 3.18, 'keel', ((1.417, -0.927), (1.50, -0.923), (1.75, -0.910), (2.00, -0.892), (2.25, -0.868),
                            (2.50, -0.803), (2.75, -0.743), (3.00, -0.690), (3.18, -0.600))),
@@ -196,7 +196,7 @@ def body(b, fl):
     joint, pins = joint * shell, pins * ndimage.binary_erosion(shell, iterations=2)
     # the fins and the tailplane are flat boards: theirs stay the author's, joined across their gaps
     flat = fin | plane
-    own, rest = al.joined(painted * flat, flat)
+    own, rest = al.joined(painted * flat, flat, edge=90)            # each runs on to another, or to the board's edge
     rest = np.maximum(own, rest)
     dowels = al.domes(heads * flat) * flat
     h = -0.0006 * joint - 0.0006 * own - 0.0004 * (rest - own) - 0.0005 * (pins + dowels)
@@ -206,7 +206,7 @@ def body(b, fl):
     h = h + np.where(near_hull, lap, lap.max() * metal)
     ply = (hull & ~metal) | fin
     tone = al.panels(ply, np.maximum(joint, own))
-    SEEN.update(joint=joint, pins=pins, hull=hull, shell=shell)
+    SEEN.update(joint=np.maximum(joint, own), pins=pins, hull=hull | flat, shell=shell | flat, boards=flat)
 
     # --- the elevator and the rudder: cloth over steel tube, and the open hinges
     tape, crest, hollow = zero.copy(), zero.copy(), zero.copy()

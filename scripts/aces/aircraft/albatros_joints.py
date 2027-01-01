@@ -10,7 +10,8 @@ laid are taken from it (its SEEN, or for the D.Va, whose script is left alone, w
 - Loose ends: the joints' lines are thinned to one texel, and each end of a line needs a reason: a fitting or an
   opening beside it (a texel of the hull that is not plywood), the other half of the same joint across a seam of the
   sheet, within 25 mm on the model (the thinned line stops a few texels short of each edge), a fitting across such a
-  seam, or the ply's own end, where the model has nothing beyond. Any other is LOOSE.
+  seam, the ply's own end, where the model has nothing beyond, or the edge of a fin or the tailplane, which are
+  boards of their own. Any other is LOOSE.
 - Seams: where a ring crosses from one chart to another, the two halves' places along the fuselage are compared,
   each the mean x of the joint's texels at the chart's edge: the gap in millimetres, above and below the middle.
   2 mm or less is met.
@@ -32,6 +33,9 @@ import albatros as al
 SHEET = {'albatros-d3': 'fuse', 'albatros-d1': 'albd2_f', 'albatros-d5': 'fuselage'}
 NEAR, MEET, BEYOND = 5, 0.025, 0.04     # texels to a fitting or an edge; metres to the other half, and to anything
 APART = 40                              # texels between two places in the sheet that a seam parts
+
+
+BOARDS = [None]                         # the fins and the tailplane, flat boards that stand against the hull
 
 
 def laid_out(aircraft):
@@ -58,6 +62,7 @@ def laid_out(aircraft):
         metal = np.asarray(Image.open(relief.METAL).convert('L')) > 127
         return b, seen['joint'] * seen['hull'] * ~metal, seen['hull'], seen['hull'] & ~metal
     relief.body(b, fl)
+    BOARDS[0] = relief.SEEN.get('boards')
     return b, relief.SEEN['joint'], relief.SEEN['hull'], relief.SEEN['shell']
 
 
@@ -85,6 +90,8 @@ def main():
     for r, c in ends:
         if to_fitting[r, c] <= NEAR:
             why = 'a fitting or an opening'
+        elif to_edge[r, c] <= 2 * NEAR and BOARDS[0] is not None and BOARDS[0][r, c]:     # an edge met aslant
+            why = "a board's own edge"
         elif to_edge[r, c] <= NEAR:
             beyond = [i for i in every.query_ball_point(b.P[r, c], BEYOND) if across(r, c, hr[i], hc[i])]
             if any(across(r, c, rows[i], cols[i]) for i in tree.query_ball_point(b.P[r, c], MEET)):

@@ -67,7 +67,8 @@ family shares is in `../albatros.py`; the account of sharp highlights is in its 
   the spine (the deck's chart has its rings up to 4 cm from where the sides' charts have them). Now `albatros.section`
   gives each texel its arc round the fuselage from where it lies on the model, and `albatros.laid` draws each ring
   as one station along x, right round, and each lengthwise joint as an arc from the keel (`RINGS`, `LONGS`, measured
-  once on the plain skin's lines; the last ring aft is the D.Va's). They run through every marking and meet across
+  once on the plain skin's lines; the last ring aft is the D.Va's; the upper joint is one line through the author's two
+  pieces, which step by 4 and 8 cm at x -1.03, where he has no ring). They run through every marking and meet across
   the sheet's seams. The author drew both sides with one picture, which the sheet holds up to 3 cm higher on one
   side: each side's joints follow its own paint, since the paint has each panel in a tone of its own, and the spine's
   joint lies 3 cm left of the middle, where his is. His lines and pins are taken out of each skin (`albatros.relined`:
@@ -75,9 +76,11 @@ family shares is in `../albatros.py`; the account of sharp highlights is in its 
   `joint_shade` 0.36 and `pins_shade` 0.32 on varnished wood, 0.65 of that over paint (`OVER_PAINT`). The fins' and
   the tailplane's lines are still the author's, joined. If paint.py moves a joint, measure `RINGS` and `LONGS` again.
 - **The check** is `python3 -I -B scripts/aces/aircraft/albatros_joints.py albatros-d3 [picture.png]`. It changes
-  nothing. 1 January: 210 ends of lines, 96 at a fitting, 108 at the joint's other half across a seam, 4 at a fitting
-  across a seam (the belly's dark edge, which the structure's file takes for metal), 2 at the ply's end, none loose;
-  the rings' halves meet within 0.9 mm at every seam.
+  nothing, and covers the fins and the tailplane too. 1 January: 215 ends of lines, 96 at a fitting, 100 at the
+  joint's other half across a seam, 4 at a fitting across a seam (the belly's dark edge, which the structure's file
+  takes for metal), 12 at a board's own edge, 2 at the ply's end, and one loose: an author's line on the under-fin
+  that stops 2.4 cm above the skid's slot, with no joint or edge within 57 cm along it. The rings' halves meet
+  within 0.9 mm at every seam. The fins' lines run on to each other or to the board's edge (`joined`'s `edge`).
 - **Richthofen's red** is deepened by `red.py`, after relief.py (rebuild.sh), on the fuselage and the wheel covers.
   His livery has a specular map of its own, `fuse-richthofen_spec.png`, the shared one at half the reflectance
   (`MATT`): under the varnish's stripe the red went pink.
