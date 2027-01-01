@@ -87,3 +87,20 @@ renderer `scripts/aces/aircraft/aeg-g4/render_crosses.py`. Pictures: `~/Coding/a
   `aces-sources/tools/thin/putback.py`: 105,817 to 106,692. Nothing else is changed, and the cracks that were closed
   stay closed. Against the models before any thinning, 21 pixels of new sky through the skin in 6,842 pictures; from the
   seat, 3 pixels of sky, none in patches. The figures above are from before this. Not seen in the game.
+
+# Relief, 1 January 2027
+
+`relief.py` runs last in convert.sh and draws the normal and specular maps of `wings`, `tail` and `fuselage` from
+where each texel lies on the aircraft (its docstring says what, and from what). It shades each skin once, lightly,
+and stamps it in `relief.json`; a second run changes nothing.
+
+- **The sag is half the fighters' (SAG 0.5), not the Gotha's 1.4.** Tried at 1.4, 0.8 and 0.5 from "215 60 0.6": on
+  near-black paint the sheen is most of what the eye gets, and a deeper bay cuts it into a bright and a black stripe
+  a bay: corrugated iron at 1.4, banded at 0.8. At 0.5 each bay has one soft gradient. The survivor's cloth hardly
+  sags at all. The tapes keep the Gotha's step (1.4).
+- Ribs are where the paint has its tapes: 0.34 m on the wings and ailerons, 0.249 m on the tailplane and elevators,
+  0.27 m across the rudder and fin. RIB_LIMIT and TAPES above are the paint's, and stand.
+- The fuselage is cloth, taut and smooth, with no frames drawn; plywood ahead of x 1.60, where the paint goes from
+  plain to lozenge, with a fine groove at each joint that the paint has (three round it, two along each side).
+- `roughness` goes from 2 to 1 on the three skins, as the maps are made for 1. Every specularity stands (1, 1, 1.25).
+- Not touched: `fittings`, `bulkhead`, `propeller`, `radiator`, every part and every `-lod` file.
