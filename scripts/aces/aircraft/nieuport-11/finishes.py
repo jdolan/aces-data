@@ -42,16 +42,16 @@ spec.loader.exec_module(painters)
 FOLDER = os.path.normpath(os.path.join(SCRIPTS, '..', '..', 'target', 'aces', 'models', 'aircraft', 'nieuport-11'))
 M = 'aircraft/nieuport-11/'
 painters.FOLDER, painters.M = FOLDER, M                   # its propeller's picture, written here
-painters.FINISH = dict(painters.FINISH, propeller=(0.75, 1.25, 3.0))
+painters.FINISH = dict(painters.FINISH, propeller=(0.75, 3.0))
 SKIN, ENGINE = M + 'texture', M + 'rhone9c'
 X, UP, ACROSS = 0, 1, 2                         # an OBJ's axes: toward the nose, up, toward a wing
 CAST, BLUED, RUBBER, SPRUCE = 'materials/casting', 'materials/gunsteel', 'materials/rubber', 'woods/spruce'
 BRASS, IRON = 'materials/brass', 'materials/engine'
 SPUN = 0.5                                      # metres to one repeat of the cowl's aluminium
 ROUND = 6 * SPUN / (2 * np.pi)                  # the radius that it is wrapped at: six repeats about the nose
-# the cowl's finish: roughness, hardness, specularity
-COWL = (0.5, 2.0, 2.0)
-TUBE = (0.5, 1.5, 1.5)
+# the cowl's and the tubes' finish: roughness and specularity. Both are bare metal, which mirrors the sky
+COWL = (0.5, 2.0)
+TUBE = (0.5, 1.5)
 WOODS = ((27.0, 17.0, 11.0), (36.0, 24.0, 14.0))     # the airscrew's plies, before varnish() lightens them
 AXLE = (2.145, -0.985)                          # the wheels' axle: toward the nose, up
 TYRE = 0.215                                    # the cover's rim is within this of the axle; the tyre lies beyond
@@ -170,13 +170,21 @@ def retube(paths):
     return moved
 
 
+def bare(name):
+    """A material of bare metal mirrors the sky: surface "metal", which acmaps.write_material does not write."""
+    path = os.path.join(FOLDER, name + '.mat')
+    text = open(path).read()
+    open(path, 'w').write(text.replace('\n}', '\n\tsurface "metal"\n}'))
+
+
 def tube():
     """The tubes' grey, a small plain tile: no grain, which would run across some of them, and no relief."""
     size = 128
     broad = noise((size, size), 30, 1918)
     colour = np.array((96.0, 99.0, 100.0)) * (1 + 0.03 * broad)[..., None]
-    shine = 44 * (1 + 0.04 * broad)
+    shine = 60.33 * (1 + 0.04 * broad)                               # its reflectance, sRGB-encoded
     write_material(FOLDER, M, 'tube', colour, np.zeros((size, size)), np.dstack((shine, shine, shine)), 130, TUBE)
+    bare('tube')
 
 
 def cowl():
@@ -188,9 +196,10 @@ def cowl():
     spun = noise((size, size), (1.0, 60), 1916)                     # along u: round the cowl
     broad = noise((size, size), 60, 1917)
     colour = np.array((64.0, 66.0, 67.0)) * (1 + 0.02 * spun + 0.035 * broad)[..., None]
-    shine = 68 * (1 + 0.05 * spun + 0.05 * broad)
+    shine = 93.2 * (1 + 0.05 * spun + 0.05 * broad)                 # its reflectance, sRGB-encoded; relief.py varies it
     write_material(FOLDER, M, 'cowl', colour, np.zeros((size, size)), np.dstack((shine, shine, shine)),
                    150 + 8 * broad, COWL)
+    bare('cowl')
 
 
 def varnish():
