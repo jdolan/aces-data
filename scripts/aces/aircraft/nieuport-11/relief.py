@@ -5,6 +5,9 @@ last in rebuild.sh:
 
     relief.py [--base DIR] [--only norm|spec]
 
+It also writes the airscrew's normal and specular maps (propeller) and the cowling's specular map (cowl), over
+finishes.py's, whose pictures it leaves as they are.
+
 Every place is taken from the shipped OBJs (acstructure.Texels), and the cheek panels' pressings from the clean skin
 in src/aces/aircraft/nieuport-11: nothing is read from the old maps, and the normal map is the same bytes at every
 run. A livery's specular map goes by its paint, and the skin's colour is shaded, once: a shaded JPEG says so in its
@@ -22,6 +25,7 @@ What is drawn, by the Musee de l'Air's original (c/n 976; ~/Coding/aces-sources/
 - tailplane, elevators and rudder: cloth on steel tube, slightly hollow between the tubes; the rudder has no ribs.
 - the cheek panels behind the cowl: pressed louvres, flanged holes and rivet heads, where the paint draws them.
 - every control surface's hinge line and end gaps: the cloth rolls into the gap, which is dark and dull.
+- undersides: a rib shows through the cloth as a slightly darker line, in the colour alone.
 
 Shine: a dielectric's reflectance throughout (0.04, less in the gaps and under dirt), bare aluminium on the cheek
 panels; the gloss is each paint's own (matt camouflage, clear dope, the markings' enamel), higher on the tapes'
@@ -46,7 +50,7 @@ MARK = b'relief.py: shaded'
 
 # How much steeper than life the relief is drawn. A rib's sag of 3 mm in a bay of 28 cm is a slope of 2.5 degrees,
 # which the game's sun does not show at all; at this it is 7, and the ribs read at 30 m without banding close by.
-RAISE = 3.0
+RAISE = 4.5
 STEEPEST = 0.75                       # no slope past 37 degrees
 SPECULARITY = 4.0                     # the sharpest exponent a map can hold: (1 + 4)^4 = 625
 
@@ -156,7 +160,7 @@ def build(T, lum):
         chord = 1 - T.fraction(wing, 2, 0)              # 0 at the leading edge
         d, mid = st.members(z, stations)
         deep = smooth(0.02, 0.22, chord) * (0.75 + 0.4 * smooth(0.5, 1.0, chord)) * smooth(0.0, 0.03, edge)
-        hh, on = st.covering(d, mid, run=x, cap=0.0010, width=0.030, tape=0.00015, sag=0.003 * deep, knot=0.0004)
+        hh, on = st.covering(d, mid, run=x, cap=0.0010, width=0.030, tape=0.00015, sag=0.003 * deep, knot=0.0004, turn=0.003)
         h[wing] += hh[wing]
         tape[wing] = on[wing]
         hollow[wing] = (mid * deep)[wing]
@@ -164,7 +168,7 @@ def build(T, lum):
     # tailplane and elevators: three ribs a side, on steel tube
     d, mid = st.members(z, np.arange(-4, 5) * 0.33)
     deep = smooth(0.0, 0.06, edge)
-    hh, on = st.covering(d, mid, run=x, cap=0.0006, width=0.024, tape=0.00015, sag=0.0018 * deep, knot=0.0003)
+    hh, on = st.covering(d, mid, run=x, cap=0.0006, width=0.024, tape=0.00015, sag=0.0018 * deep, knot=0.0003, turn=0.003)
     h[tail] += hh[tail]
     tape[tail] = on[tail]
     hollow[tail] = (mid * deep)[tail]
@@ -197,6 +201,8 @@ def build(T, lum):
     band = (bump(edge - 0.018, 0.016, 0.005) * cloth * ~wheels).astype(np.float32)
     h += 0.00015 * band
     tape = np.maximum(tape, band)
+    F['edgetape'] = band > 0.5
+    F['under'] = T.nrm[..., 1] < -0.5
     # the dope's own unevenness, in the cloth: brush marks a hand across
     h += cloth * 0.00022 * st.fbm3(P, 0.05, st.seed_of(AIRCRAFT, 'dope'), octaves=3)
     # forward decking and belly: sheet, a little uneven, screwed down along its edges; the belly's joints at the spacers
@@ -295,7 +301,9 @@ def shade(F, oil):
     """What the relief does to the skin's colour, lightly: the gaps at the hinges are dark, a tape's edge catches
     dirt, dust greys the hollows of upper surfaces a touch, and oil darkens what it wets."""
     edges = np.clip(np.abs(ndimage.sobel(F['tape'], 0)) + np.abs(ndimage.sobel(F['tape'], 1)), 0, 4) / 4
-    return 1 - 0.55 * F['gap'] - 0.05 * edges - 0.04 * oil + 0.025 * F['ridge'] - 0.02 * F['hollow']
+    under = F['under'] * (F['upper'] | F['lower'] | F['tail'])            # a rib shows through an underside's cloth
+    return 1 - 0.55 * F['gap'] - 0.05 * edges - 0.04 * oil + 0.025 * F['ridge'] * ~under - 0.02 * F['hollow'] \
+        - 0.075 * F['tape'] * under * ~F['edgetape']
 
 
 def scuffed(rgb, scuff):
@@ -305,6 +313,61 @@ def scuffed(rgb, scuff):
     pale = smooth(0.45, 0.65, light)
     s = scuff[..., None]
     return c + s * ((1 - pale) * 0.11 * (np.array([205, 190, 160], np.float32) - c) - pale * 0.07 * c)
+
+
+def propeller():
+    """The airscrew: varnished walnut and ash. Its normal map is the grain that the varnish follows, along the
+    blade; its gloss is fresh varnish's, in clouds, dulled along the edges and toward the tips where grit strikes it,
+    and smeared a third of the way out, where it is swung by hand; the boss's plate is steel."""
+    path = os.path.join(FOLDER, 'propeller.jpg')
+    rgb = np.asarray(Image.open(path).convert('RGB')).astype(np.float32) / 255
+    T = st.Texels(FOLDER, 'aircraft/%s/propeller' % AIRCRAFT, rgb.shape[:2])
+    P = T.pos
+    r = np.hypot(P[..., 1], P[..., 2])
+    reach = float(r[T.used].max())
+    edge = T.edge_distance()
+    tall = np.linalg.norm(T.dv, axis=2) < np.linalg.norm(T.du, axis=2)       # whether the blade runs down the rows
+    rows = float(np.median(1 / np.maximum(np.linalg.norm(T.dv, axis=2)[T.used], 1e-9)))     # texels a metre, down
+    cols = float(np.median(1 / np.maximum(np.linalg.norm(T.du, axis=2)[T.used], 1e-9)))
+    grain = st.image_noise(T.size, (0.05 * rows, 0.0012 * cols), st.seed_of(AIRCRAFT, 'airscrew grain'))
+    sx, sy = T.slopes((0.00004 * grain * T.used).astype(np.float32))
+    st.write_normal(st.pad(sx * RAISE, T.used, 8, 0.0), st.pad(sy * RAISE, T.used, 8, 0.0),
+                    os.path.join(FOLDER, 'propeller_norm.jpg'))
+    clouds = st.fbm3(P, 0.12, st.seed_of(AIRCRAFT, 'varnish'), octaves=3)
+    fine = st.fbm3(P, 0.02, st.seed_of(AIRCRAFT, 'varnish fine'), octaves=3)
+    gloss = 400 * 2 ** (0.6 * clouds + 0.25 * grain)
+    worn = np.clip(smooth(0.012, 0.0, edge) * (0.35 + 0.65 * smooth(0.45 * reach, reach, r))
+                   + smooth(0.8 * reach, reach, r) * (0.3 + 0.5 * fine), 0, 1)
+    gloss = gloss * (1 - worn) + 60 * worn
+    hands = bump(r - 0.38 * reach, 0.08 * reach, 0.12 * reach) * np.clip(0.5 + 1.2 * fine, 0, 1)
+    gloss = gloss * (1 - 0.6 * hands) + 150 * 0.6 * hands
+    f0 = np.full(T.size, 0.04, np.float32) * (1 - 0.3 * worn)
+    plate = (rgb.max(2) < 0.32) & (rgb.max(2) - rgb.min(2) < 0.06) & T.used
+    gloss = np.where(plate, 180 * 2 ** (0.8 * clouds), gloss)
+    f0 = np.where(plate, 0.45, f0)
+    st.write_spec(np.repeat(f0[..., None], 3, 2), np.clip(gloss, 2, 620), SPECULARITY,
+                  os.path.join(FOLDER, 'propeller_spec.png'), T.used)
+    open(os.path.join(FOLDER, 'propeller.mat'), 'w').write(
+        '{\n\tdiffusemap aircraft/%s/propeller\n\troughness 1\n\tspecularity %g\n}\n' % (AIRCRAFT, SPECULARITY))
+    print('propeller: gloss median %.0f, 5%% %.0f, 95%% %.0f' % tuple(np.percentile(gloss[T.used], (50, 5, 95))))
+
+
+def cowl():
+    """The cowling's spun aluminium repeats round the nose (finishes.py), so its shine can say nothing of a place:
+    the spinning's own streaks round it, some brighter and sharper than others, and the duller blotches of oxide. Its
+    reflectance stays finishes.py's in the mean, which the game's sky was tried against (NOTES.md)."""
+    path = os.path.join(FOLDER, 'cowl_spec.png')
+    old = np.asarray(Image.open(os.path.join(FOLDER, 'cowl.jpg')).convert('L'))
+    size = old.shape
+    spun = st.image_noise(size, (1.0, 70), st.seed_of(AIRCRAFT, 'spun'))
+    broad = st.image_noise(size, (5, 110), st.seed_of(AIRCRAFT, 'spun broad'))
+    oxide = st.image_noise(size, 28, st.seed_of(AIRCRAFT, 'oxide'))
+    gloss = 55 * 2 ** (1.1 * spun + 1.0 * broad - 0.9 * np.clip(oxide, 0, None))
+    f0 = st.unsrgb(93 / 255) * (1 + 0.22 * spun + 0.15 * broad - 0.25 * np.clip(oxide, 0, None))
+    st.write_spec(np.repeat(f0[..., None], 3, 2), np.clip(gloss, 6, 250), 3.0, path)
+    open(os.path.join(FOLDER, 'cowl.mat'), 'w').write(
+        '{\n\tdiffusemap aircraft/%s/cowl\n\troughness 0.5\n\tspecularity 3\n\tsurface "metal"\n}\n' % AIRCRAFT)
+    print('cowl: gloss median %.0f, 5%% %.0f, 95%% %.0f' % tuple(np.percentile(gloss, (50, 5, 95))))
 
 
 def write_mat(name, specular):
@@ -319,6 +382,9 @@ def main():
     ap.add_argument('--base', help="a folder of the skin's pictures before any shading; they are shaded from these")
     ap.add_argument('--only', choices=('norm', 'spec'))
     args = ap.parse_args()
+    if not args.only:
+        propeller()
+        cowl()
     names = sorted(os.path.basename(p)[:-4] for p in glob.glob(os.path.join(FOLDER, 'texture*.jpg'))
                    if '_norm' not in p and '_spec' not in p)
     read = lambda n: Image.open(os.path.join(args.base or FOLDER, n + '.jpg'))

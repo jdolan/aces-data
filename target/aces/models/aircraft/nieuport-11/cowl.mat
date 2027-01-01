@@ -1,6 +1,6 @@
 {
 	diffusemap aircraft/nieuport-11/cowl
 	roughness 0.5
-	specularity 2
+	specularity 3
 	surface "metal"
 }
