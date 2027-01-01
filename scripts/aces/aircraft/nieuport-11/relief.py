@@ -160,7 +160,7 @@ def build(T, lum):
         chord = 1 - T.fraction(wing, 2, 0)              # 0 at the leading edge
         d, mid = st.members(z, stations)
         deep = smooth(0.02, 0.22, chord) * (0.75 + 0.4 * smooth(0.5, 1.0, chord)) * smooth(0.0, 0.03, edge)
-        hh, on = st.covering(d, mid, run=x, cap=0.0010, width=0.030, tape=0.00015, sag=0.003 * deep, knot=0.0004, turn=0.003)
+        hh, on = st.covering(d, mid, run=x, cap=0.0010, width=0.030, tape=0.00015, sag=0.0055 * deep, knot=0.0004, turn=0.003)
         h[wing] += hh[wing]
         tape[wing] = on[wing]
         hollow[wing] = (mid * deep)[wing]
@@ -168,7 +168,7 @@ def build(T, lum):
     # tailplane and elevators: three ribs a side, on steel tube
     d, mid = st.members(z, np.arange(-4, 5) * 0.33)
     deep = smooth(0.0, 0.06, edge)
-    hh, on = st.covering(d, mid, run=x, cap=0.0006, width=0.024, tape=0.00015, sag=0.0018 * deep, knot=0.0003, turn=0.003)
+    hh, on = st.covering(d, mid, run=x, cap=0.0006, width=0.024, tape=0.00015, sag=0.0035 * deep, knot=0.0003, turn=0.003)
     h[tail] += hh[tail]
     tape[tail] = on[tail]
     hollow[tail] = (mid * deep)[tail]
@@ -180,8 +180,8 @@ def build(T, lum):
     hollow[rudder] = deep[rudder]
     # fuselage sides: the cloth over the girder's upright spacers
     d, mid = st.members(x, FRAMES)
-    deep = smooth(0.0, 0.09, edge)
-    hh, on = st.covering(d, mid, run=y, cap=0.0006, width=0.040, tape=0.0, sag=0.0035 * deep, knot=0.0)
+    deep = ndimage.gaussian_filter(smooth(0.0, 0.2, edge), 4)     # blurred: the edge's own steps, texel by texel, would show
+    hh, on = st.covering(d, mid, run=y, cap=0.0006, width=0.040, tape=0.0, sag=0.006 * deep, knot=0.0)
     h[sides] += hh[sides]
     hollow[sides] = (mid * deep)[sides]
     ridge[sides] = bump(d, 0.008, 0.014)[sides]
@@ -192,7 +192,7 @@ def build(T, lum):
     sd = np.min([np.abs(across - s) for s in STRINGERS], axis=0) * width
     gap = 0.2 * width
     mid = np.clip(2 * sd / np.maximum(gap, 1e-3), 0, 1)
-    hh, on = st.covering(sd, mid, cap=0.0008, width=0.022, tape=0.0, sag=0.0016 * smooth(0.0, 0.04, edge), knot=0.0)
+    hh, on = st.covering(sd, mid, cap=0.0008, width=0.022, tape=0.0, sag=0.0028 * smooth(0.0, 0.04, edge), knot=0.0)
     hh += 0.0005 * bump(frame_d, 0.006, 0.014)
     h[rear] += hh[rear]
     hollow[rear] = mid[rear] * 0.7
@@ -264,7 +264,7 @@ def shine(T, F, rgb, oil):
     gloss = 34 ** matt * 75 ** enamel * (np.where(top, 95, 130) ** clear)
     clouds = st.fbm3(P, 0.45, st.seed_of(AIRCRAFT, 'gloss'), octaves=3)
     fine = st.fbm3(P, 0.07, st.seed_of(AIRCRAFT, 'gloss fine'), octaves=2)
-    gloss = gloss * 2 ** (1.1 * clouds + 0.45 * fine)
+    gloss = gloss * 2 ** (1.6 * clouds + 0.6 * fine)
     gloss = gloss * (1 + 1.1 * F['tape'])                                   # a tape's extra coats of dope
     gloss = gloss * (1 + 0.35 * F['ridge'])                                 # cloth rubbed over a member
     gloss = gloss * (1 - 0.45 * F['hollow'] * top)                          # dust lies in the hollows of upper surfaces

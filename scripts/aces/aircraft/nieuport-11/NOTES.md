@@ -57,3 +57,13 @@ It gives back 9 triangles: 91,379 to 91,019, where the thinning before left 91,0
 Looked at old against new from 711 places round all that went, 0.5 to 4 m off: no pixels of 863 million differ in all
 the 1,248 pictures, none in patches, no pixels of sky through the skin; from the seat, no pixels of sky in 4,050
 pictures. The figures above are the thinning before this one. Not seen in the game.
+
+**31 December: relief and shine from the structure.** `relief.py` (rebuild.sh runs it after `acbleed.py`) draws the skin's
+normal map, one specular map a livery, the airscrew's maps and the cowl's specular map from where each texel lies on the
+aircraft, with `scripts/aces/acstructure.py`; it writes over what acsurfaces.py and acdetail.py made of them, and the
+skin's .mat files (roughness 1, specularity 4). It shades each livery's picture lightly and marks it (a JPEG comment): a
+marked picture is left alone, with its specular map, so a run changes nothing. To draw anew, give it the unshaded
+pictures: `relief.py --base DIR` (the four as at 113870da, or as acdetail.py build leaves them). Heights are in metres
+times RAISE (4.5): true to scale read flat in the game. Judged in the viewer in the default, navarre, rose and redair
+liveries, against the Nieuport 28. The undersides show their ribs in the colour alone, as no relief shows in shadow.
+Still poor: the cowl's picture repeats round the nose, so nothing on it is placed; the rudder has a hollow and no more.
