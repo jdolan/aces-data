@@ -39,7 +39,8 @@ for d in "$ROOT/aces/models/aircraft/$AC"; do mkdir -p "$W/aces/models/aircraft/
 { echo "sleep 7000"
   for v in "$@"; do
     case "$v" in /*) livery=${v%% *}; view=${v#* };; *) livery=; view=$v;; esac
-    echo "cmd viewAircraft $AC$livery $view"; echo "sleep 2200"; echo "cmd r_screenshot"; echo "sleep 1300"
+    [ "$livery" = /default ] && livery=
+    echo "cmd viewModel aircraft/$AC$livery $view"; echo "sleep 2200"; echo "cmd r_screenshot"; echo "sleep 1300"
   done
   echo "cmd quit"; } > "$W/drive.txt"
 LIB=(); [ "$P" != - ] && LIB=(-p "$P")

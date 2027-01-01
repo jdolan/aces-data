@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Puts back the finish that Jay gave a material in viewAircraft, after a build has written its own over it.
+Puts back the finish that Jay gave a material in the viewer, after a build has written its own over it.
 
     acsaved.py [NAME ...]
 
