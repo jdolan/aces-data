@@ -74,7 +74,8 @@ def bake(directory, files, materials, size):
         for mi, m in enumerate(materials):
             for k in np.nonzero(M == m)[0]:
                 p, n = P[k], N[k]
-                t = T[k] * (W, H)
+                # a picture repeats: a face drawn a whole picture off, as the Fokker Dr.I's are, lies on it all the same
+                t = (T[k] - np.floor(T[k].min(0) + 1e-6)) * (W, H)
                 t[:, 1] = H - t[:, 1]                              # the image's rows run down
                 t -= 0.5                                           # a texel's centre
                 e1, e2 = t[1] - t[0], t[2] - t[0]

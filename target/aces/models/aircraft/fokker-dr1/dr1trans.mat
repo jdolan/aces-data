@@ -1,7 +1,9 @@
 {
 	diffusemap aircraft/fokker-dr1/dr1trans
-	roughness 0
-	specularity 1
+	normalmap aircraft/fokker-dr1/dr1trans_norm
+	specularmap aircraft/fokker-dr1/dr1trans_spec
+	roughness 1
+	specularity 2.75
 	surface "alpha_test"
 	alpha_test 0.5
 }

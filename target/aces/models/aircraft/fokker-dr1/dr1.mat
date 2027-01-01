@@ -1,7 +1,7 @@
 {
 	diffusemap aircraft/fokker-dr1/dr1-factory
-	roughness 1.5
-	specularity 3.25
 	normalmap aircraft/fokker-dr1/dr1_norm
 	specularmap aircraft/fokker-dr1/dr1_spec
+	roughness 1
+	specularity 2.75
 }
