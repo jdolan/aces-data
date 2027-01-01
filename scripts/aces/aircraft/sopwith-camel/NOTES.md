@@ -163,3 +163,12 @@ Jay tuned the cowling on them.
   drawn on it without UVs of the cover's own), the airscrew, the cockpit's materials, all of `common`.
 - Running the whole of finishes.py alone moves faces in the `-lod` OBJs too (it takes every `*.obj`) and encodes
   `propeller` and `disc` again; only rebuild.sh should run it.
+
+**1 January, later: the fuselage's sides taken down.** Jay, beside a photograph of D1851 in flight: "the Camel's
+fuselage ribs are a bit overdone". There the painted sides are taut and smooth and no upright shows; ours had a dark
+band at each. relief.py now draws the fuselage's sag at its true depth (2.5 mm, `HULL['sag']`, not the wings' five
+times), with no crest at an upright, and leaves it out of the gloss and of the colour: the sides have an even satin
+sheen, brushed less streakily, and no shading at the uprights in any livery. The longerons' tapes, the plywood's pins
+and joint, and the wear about the cockpit stay. The five side pictures were shaded again from those before the first
+relief (ed73e533^); `camel_plan` and `underside`, with their maps, come out byte for byte as they were. The figures
+above for the rear fuselage's contrast (+53%, +92%; McEwen +49%, +95%) are the first pass's and no longer hold.

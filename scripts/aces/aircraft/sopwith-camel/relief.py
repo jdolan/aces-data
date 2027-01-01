@@ -259,8 +259,9 @@ def fuselage(b, x, y, z, fields, H, lines):
     sag = np.minimum(np.clip(across, 0, 1) ** 0.6, smoothstep(0.0, 0.2, edge)) * smoothstep(0.0, 0.13, frames) ** 0.8
     fade = smoothstep(H['ply'], H['ply'] - 0.12, x) * smoothstep(H['stern'], H['stern'] + 0.15, x)
     hollow = np.where(linen & ~deck, sag * fade, 0.0)
-    h = h - CLOTH * 0.0065 * hollow
-    h = h + np.where(linen & ~deck, CLOTH * 0.0010 * band(frames, 0.008, 0.012) * fade * np.sqrt(np.clip(across, 0, 1)), 0.0)
+    # at its true depth, and not the wings' five times: a Camel's painted sides are taut and smooth, and no upright
+    # shows on them but when the light rakes along the side (Jay, 1 January, beside D1851 in flight)
+    h = h - H.get('sag', 0.0025) * hollow
     # a tape along each longeron, where the side's cloth is sewn to the decking's and the belly's
     strip = band(edge - 0.03, 0.017, 0.005) * side * linen * (frames > 0.03)
     h = h + 0.0006 * strip
@@ -312,7 +313,7 @@ def finish(b, fields, K):
 
     # Doped linen under PC10: a broad, soft sheen; clear-doped linen underneath shines more. The dope was brushed, and
     # its sheen is uneven: faintly on the wings, where the ribs are the pattern, more along the fuselage.
-    brushed = np.where(flying, 0.12, 0.38)
+    brushed = np.where(flying, 0.12, 0.2)
     gloss = np.where(under, 48.0, 17.0) * np.exp(0.40 * cloud + brushed * streak + 0.12 * fine)
     refl = np.full(x.shape, 0.040, np.float32)
     # the tapes take more dope and stand proud, so they are rubbed smooth; the cloth is rubbed where it lies on a
@@ -350,7 +351,7 @@ def finish(b, fields, K):
     # the shade that the colour takes, lightly: the gaps, a paler tape, a darker hollow, the crests rubbed thin
     shade = 1 - 0.7 * np.clip(K['gap'], 0, 1)
     tops = fabric & ~under
-    shade = shade * (1 + 0.08 * tape * tops - 0.12 * hollow * tops * ~K['body'] - 0.14 * hollow * K['body'] + 0.08 * scuffs)
+    shade = shade * (1 + 0.08 * tape * tops - 0.12 * hollow * tops * ~K['body'] + 0.08 * scuffs)
     rubbed = K['crest'] * ~under * np.clip(0.45 + 1.1 * fields['wear'](x, a, 0.05, stretch=4.0), 0.0, 1.0)
     shade = shade * (1 + 0.22 * rubbed)
     # clear-doped linen lets the light through: what lies on it from within shows as a darker line
@@ -441,8 +442,9 @@ def side(b, fields):
     cx, cy = HULL['cockpit']
     walked = np.where(body & ~F['belly'], band(np.hypot(x - cx, y - cy), 0.15, 0.3), 0.0)
     oiled = np.where(body, smoothstep(-1.2, 1.6, x) * np.where(F['belly'], 1.0, smoothstep(0.75, 0.1, F['t'])), 0.0)
+    # the fuselage's sag is in the normal map alone: no band at an upright in the gloss or in the colour
     K = dict(fabric=fabric, under=zero > 1, body=body | fittings, upright=rud | vane, plain=fittings, boards=boards,
-             pins=F['pins'], seams=seams, tape=tape, hollow=hollow, crest=crest, gap=gap, spars=zero, walked=walked,
+             pins=F['pins'], seams=seams, tape=tape, hollow=np.where(body, 0.0, hollow), crest=crest, gap=gap, spars=zero, walked=walked,
              sanded=zero, oiled=oiled)
     gloss, refl, shade = finish(b, fields, K)
     shade = np.where(nose, 1.0, shade)
