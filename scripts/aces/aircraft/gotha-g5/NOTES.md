@@ -84,15 +84,3 @@
     0 to 0.8% of texels, clear of the rims); hue moves 0.35 degrees in the mean, over 6 degrees on 0.6% of texels,
     in patches of 92 at the most; the painted weave is left in the lozenge. Seen in `viewModel` in 22 pictures,
     beside the Albatros D.Va. Not run: the whole of `rebuild.sh`. Not seen in the game.
-
-- **1 January 2027: the crankcases have a material of their own** (`metal.py`, last in rebuild.sh). `engine-metal`
-  takes the faces in the crankcase's pieces of engine-layout.json: 440 of both engines' 47,438 faces (0.9 %), 3.67 of
-  10.32 m2 (35.6 %; the 31 % above was from before the model was thinned). Only the `usemtl` above a face changes.
-  `engine-metal.mat` is engine.mat's lines and `surface "metal"`, with the same pictures; in the crankcase's pieces
-  the specularmap holds cast aluminium (150 of 255, gloss 160) where the casting is clean and oil (56, gloss 175)
-  where the picture is darker. The `-lod` models keep `engine`.
-  **It shows nowhere:** the crankcase sits inside the nacelle's shell. Given a wholly different picture, it changed
-  no pixel but the crew's in three views from near (35 45 0.25, 20 5 0.18, 60 -15 0.2). The split costs a draw
-  for each wing and is kept only so that the sheet is sorted as the Caproni's is; dropping it loses nothing seen.
-  engine.py fails on the thinned models as they are committed ("an engine face off its layout"), with or without
-  this: acthin.py took the faces whose coordinates it wrote. engine.py now counts `engine-metal` as the engine's.

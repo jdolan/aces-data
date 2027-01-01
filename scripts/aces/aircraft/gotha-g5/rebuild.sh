@@ -26,8 +26,6 @@ $P $A/../../tools/aircraftfu/convert/acocclusion.py gotha-g5
 $P $A/../../tools/aircraftfu/convert/acthin.py gotha-g5
 # the skin as a built thing, its normal and specular maps drawn from the model: last, on the model that ships
 $P $A/aircraft/gotha-g5/relief.py | tail -1
-# and the engines' bare crankcases to a material of their own, which mirrors the sky (metal.py)
-$P $A/aircraft/gotha-g5/metal.py
 git status --short
 # the materials that it shares with others, in place of its own copies
 python3 -I -B "$(git rev-parse --show-toplevel)/scripts/aces/accommon.py"
