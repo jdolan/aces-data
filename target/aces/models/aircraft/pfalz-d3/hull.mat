@@ -1,5 +1,7 @@
 {
 	diffusemap aircraft/pfalz-d3/hull
-	roughness 2.55
-	specularity 1.95
+	normalmap aircraft/pfalz-d3/hull_norm
+	specularmap aircraft/pfalz-d3/hull_spec
+	roughness 1
+	specularity 2.25
 }
