@@ -655,6 +655,9 @@ for name in names:
         os.remove(f)
     lines = [l for l in open(out) if not l.startswith('mtllib')]
     open(out, 'w').writelines(lines)
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import lodwires                  # no wire, control horn or bracing strand goes into a distant model (#1367)
+    lodwires.clean(out)
     for f in glob.glob(os.path.join(d, '*-lod2.obj')):
         if f != out:
             os.remove(f)

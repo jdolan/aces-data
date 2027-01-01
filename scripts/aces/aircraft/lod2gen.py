@@ -13,6 +13,7 @@ skins symmetrical (`lodsym.py <aircraft> --level=-lod2`). Run it with the python
 """
 import collections
 import ctypes
+import fnmatch
 import glob
 import os
 import sys
@@ -44,9 +45,12 @@ def pca(T):
     return vt, e, c + mid @ vt          # axes (rows), extents along them, the centre of the box in those axes
 
 
+PIPE = 0.07       # an exhaust pipe's thickness, metres
+
+
 def bar(vt, e, c, material, uv):
     a, b, d = vt
-    r = max(0.012, (e[1] + e[2]) / 4 * 1.15)
+    r = max(0.016, (e[1] + e[2]) / 4 * 1.15)
     ang = [np.pi / 2 + k * 2 * np.pi / 3 for k in range(3)]
     ring = [b * np.cos(t) * r + d * np.sin(t) * r for t in ang]
     A, B = c - a * e[0] / 2, c + a * e[0] / 2
@@ -170,7 +174,7 @@ def classify(p):
         return 'gone'
     if fnm(p['mat'], TYRES) and srt[0] < 1.2 and srt[1] > 0.6 * srt[0] and srt[2] < 0.6 * srt[0]:
         return 'tyre'
-    if srt[0] > 0.3 and srt[1] <= 0.25 and srt[2] > 0.35 * srt[1] and srt[1] < 0.35 * srt[0]:
+    if srt[0] > 0.3 and 0.03 <= srt[1] <= 0.25 and srt[2] > 0.35 * srt[1] and srt[1] < 0.35 * srt[0]:
         return 'rod'
     return 'skin'
 
@@ -180,10 +184,21 @@ def run(name, dry=False):
     d = os.path.join(S.ROOT, name)
     target = os.path.join(d, name + '-lod2.obj')
     have = S.read(target)
+    # an exhaust is a pipe, and one bar as thick as the pipe is enough: from the -lod parts, the long ones on the positive side, and mirrored
+    pipes = []
+    keep = np.ones(len(have), bool)
+    for idx in S.components(have.T):
+        if fnmatch.fnmatchcase(have.M[idx[0]].split('/')[-1], 'exhaust*'):
+            keep[idx] = False
+    for p in pieces(name):
+        if fnmatch.fnmatchcase(p['mat'].split('/')[-1], 'exhaust*') and p['e'][0] > 1.0 and p['zmin'] >= -S.EPS:
+            pipes.append(bar(p['axes'], np.array([p['e'][0], PIPE, PIPE]), p['centre'], p['mat'], p['uv']))
+    removed = int((~keep).sum())
+    have = have.take(np.nonzero(keep)[0])
     hc = [(pca(have.take(i).T)[2], np.sort(pca(have.take(i).T)[1])[::-1]) for i in S.components(have.T)]
     ps = pieces(name)
     E = S.EPS
-    rods = [p for p in ps if classify(p) == 'rod']
+    rods = [p for p in ps if classify(p) == 'rod' and not fnmatch.fnmatchcase(p['mat'].split('/')[-1], 'exhaust*')]      # a pipe is made below
     for p in rods:
         p['side'] = 'both' if (p['zmin'] < -E and p['zmax'] > E) else ('neg' if p['zmax'] <= E and p['zmin'] < -E else 'pos')
     free = [p for p in rods if p['side'] == 'pos']
@@ -215,8 +230,9 @@ def run(name, dry=False):
             new.append(S.mirror(made[id(twin[id(p)])]))
         elif p['side'] == 'neg' and id(p) not in twin and not present(p):
             new.append(bar(p['axes'], p['e'], p['centre'], p['mat'], p['uv']))
+    new += pipes + [S.mirror(x) for x in pipes]
     n = sum(len(x) for x in new)
-    if new and not dry:
+    if (new or removed) and not dry:
         S.write(target, S.Soup.cat([have] + new), '# far version for 768 m\n')
     return n, len(new), left
 

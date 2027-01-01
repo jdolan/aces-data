@@ -258,8 +258,8 @@ def reproject(target, source):
     return Soup(target.T, U, target.N, M)
 
 
-CAP = 0.2            # metres: a corner that would have to move further than this stays where it is, and is listed
-NEAR = 0.02          # metres: a corner this close to the mirror image is left alone; at 256 m nobody sees less
+CAP = 0.06           # metres: a corner that would have to move further than this stays where it is, and is listed
+NEAR = 0.05          # metres: a corner this close to the mirror image is left alone; at 256 m nobody sees less
 
 
 def smooth_normals(s, rows):
@@ -286,6 +286,12 @@ def snap(s, rows, ref):
     faces that lean the same way, unless it is within NEAR of it already or would move further than CAP. A place that several
     triangles share goes to the one place, so that what was joined stays joined; the normals are made again.
     -> the number of vertices that stayed for being too far from anything"""
+    pts = s.T[rows].reshape(-1, 3)
+    X = pts - pts.mean(0)
+    if len(pts) >= 3:
+        ex = np.sort(np.ptp(X @ np.linalg.svd(X, full_matrices=False)[2].T, axis=0))[::-1]
+        if ex[2] < 0.05 and ex[1] < 0.6:
+            return 0                  # a strip or a plate sits on a skin by a centimetre or two: move it and it goes under, or stands off
     if not len(rows) or not len(ref):
         return 0
     mir = ref.T[:, [0, 2, 1]] * [1, 1, -1]
