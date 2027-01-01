@@ -58,3 +58,16 @@ It gives back 865 triangles: 159,144 to 150,120, where the thinning before left 
 247425d4. Looked at old against new from 5,441 places round all that went, 0.5 to 4 m off: 25 pixels of 4,621 million
 differ in all the 6,686 pictures, 1 in patches, 1 pixel of sky through the skin; from the seat, no pixels of sky in
 5,508 pictures. The figures above are the thinning before this one. Not seen in the game.
+
+**1 January 2027: relief and gloss**, by `relief.py`, which runs last in rebuild.sh, in bands as the Gotha's, 4.6 GB
+at the most, 40 seconds. Ribs on the wings and tail where paint.py draws them (0.38 m and 0.30 m), at the fighters'
+measure: at the Gotha's 1.4 the pale linen read as slats from above and behind. The cloth takes no shade for its
+tapes and hollows, as paint.py has the ribs' lines, darker through the dope. Open hinges on the four ailerons and the
+elevator; rudders taut in a hem; booms with a frame each 0.55 m, faint; the nacelle flat between its four joints,
+which now cross its underside too, varnished in the default and a satin paint in `vigna`. No tacks on the nacelle
+(Dayton has them: two texels each, too steep under varnish). `hull` and `wings` go from roughness 1.5 to 1, both
+liveries; specularity 3.25 stays. The normal maps are PNGs now, one for both liveries: `vigna` keeps a specular map of
+its own for the hull alone, and `wings-vigna_norm`, `wings-vigna_spec` and `hull-vigna_norm` are gone (paint.py
+writes them again on a rebuild, and relief.py takes them away). Not done: the engines' sheet, a few flat swatches
+with no relief (79.6% bare metal by area, not flagged); the radiators, which wear the shared flat black; the rudders'
+clouding in the paint, which reads as blotches on the white.
