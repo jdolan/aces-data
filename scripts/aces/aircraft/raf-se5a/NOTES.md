@@ -44,6 +44,9 @@ counts as the face's own, and carried outward: spine.py, in rebuild.sh after acb
 - Lowering texture_cowl's gloss to make the panels read darker: no visible change.
 - Relief raised from the diffuse's own mottle and weave (the skin's maps before relief.py): the weave was 2 cm to
   the thread and read as burlap, and the ribs hardly showed. relief.py draws the maps from the structure instead.
+- The cloth's sag at its true depth (6 mm a bay): the aircraft read flatter than before. relief.py's CLOTH draws it
+  five times deeper, the gloss runs from rubbed crests to dull hollows, and the diffuse takes paler tapes and
+  darker hollows, which is all that shows the ribs with the sun along them.
 - A rib as a sharp crest between two sagging bays: from above it drew as clapboard. The cloth turns over the cap.
 - `rewood.read_obj/write_obj` for parts.py: they stop at acleather's mark and miss groups after it.
 - Covering the fin's bands with paint at 0.92: they are relief.

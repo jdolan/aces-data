@@ -91,6 +91,11 @@ def dots(along, across, pitch, radius, offset=0.0):
     return np.clip(1.0 - (s * s + across * across) / (radius * radius), 0.0, 1.0)
 
 
+# The cloth's sag is drawn several times deeper than it hangs: at its true depth, 6 mm in a 30 cm bay, the light
+# hardly turns on it, and the aircraft reads as a flat board from any distance that it is seen from.
+CLOTH = 5.0
+
+
 def surface(x, span, lead, trail, pitch, depth, tape=0.038, riblets=True):
     """The height of linen over ribs `pitch` apart along `span`, and how much of each texel is tape.
 
@@ -112,13 +117,15 @@ def surface(x, span, lead, trail, pitch, depth, tape=0.038, riblets=True):
         riblet = band(d2, 0.011, 0.006) * front
     else:
         riblet = 0.0
-    h = -depth * sag * amount
+    h = -CLOTH * depth * sag * amount
+    # the cap's own ridge under the tape, rounded
+    h = h + 0.10 * CLOTH * depth * np.exp(-(d / 0.018) ** 2) * amount
     tapes = np.maximum(band(d, tape / 2, 0.007), riblet)
-    h = h + 0.0007 * tapes
+    h = h + 0.0016 * tapes
     knots = dots(x, d, 0.075, 0.008) * band(d, 0.006, 0.004)
     h = h + 0.0006 * knots * smoothstep(0.03, 0.08, chord)
     crest = band(d, 0.003, 0.004) * smoothstep(0.04, 0.10, chord)
-    return h, tapes, crest
+    return h, tapes, crest, sag * amount
 
 
 def hinge(x, at, width=0.004):
@@ -133,7 +140,7 @@ def wings(b, x, y, z, fields):
     lead = np.where(upper, UPPER['lead'], LOWER['lead'])
     trail = np.where(upper, UPPER['trail'], LOWER['trail'])
     at = np.where(upper, UPPER['hinge'], LOWER['hinge'])
-    h, tape, crest = surface(x, span, lead, trail, RIB_PITCH, 0.0058)
+    h, tape, crest, hollow = surface(x, span, lead, trail, RIB_PITCH, 0.0058)
     under = b.N[..., 1] < 0
     # the spars show through the lower surface, where the cloth lies on them
     for back in (0.22, 0.98):
@@ -153,23 +160,23 @@ def wings(b, x, y, z, fields):
     edge = band(chord - 0.035, 0.012, 0.006)
     h = h + 0.0005 * edge
     tape = np.maximum(tape, 0.7 * edge)
-    return h, tape, gap, crest
+    return h, tape, gap, crest, hollow
 
 
 def tailplane(b, x, y, z):
     span = np.abs(z)
-    h, tape, crest = surface(x, span, -1.78, -3.14, TAIL_RIB_PITCH, 0.0042, tape=0.032, riblets=False)
+    h, tape, crest, hollow = surface(x, span, -1.78, -3.14, TAIL_RIB_PITCH, 0.0042, tape=0.032, riblets=False)
     gap = hinge(x, ELEVATOR_HINGE)
     h = h + 0.0010 * (band(x - (ELEVATOR_HINGE - 0.035), 0.01, 0.025) + band(x - (ELEVATOR_HINGE + 0.035), 0.01, 0.025))
-    return h, tape, gap, crest
+    return h, tape, gap, crest, hollow
 
 
 def fin(b, x, y, z):
     """The fin and the rudder: their ribs lie along the fuselage, and hardly stand (f904-ground-rear-wing-top.jpg)."""
-    h, tape, crest = surface(x, y, -1.78, -3.2, FIN_RIB_PITCH, 0.0020, tape=0.032, riblets=False)
+    h, tape, crest, hollow = surface(x, y, -1.78, -3.2, FIN_RIB_PITCH, 0.0020, tape=0.032, riblets=False)
     gap = hinge(x, RUDDER_HINGE)
     h = h + 0.0010 * (band(x - (RUDDER_HINGE - 0.03), 0.01, 0.02) + band(x - (RUDDER_HINGE + 0.03), 0.01, 0.02))
-    return h, tape, gap, 0.4 * crest
+    return h, tape, gap, 0.4 * crest, hollow
 
 
 def fuselage(b, x, y, z, fields):
@@ -190,9 +197,9 @@ def fuselage(b, x, y, z, fields):
     frames = np.min([np.abs(x - f) for f in FRAMES], axis=0)
     sag = 4 * t * (1 - t) * (1.0 - 0.55 * band(frames, 0.0, 0.11))
     fade = smoothstep(PLY, PLY - 0.15, x)
-    h = h - np.where(cloth & side, 0.0032 * sag * fade, 0.0)
+    h = h - np.where(cloth & side, CLOTH * 0.0032 * sag * fade, 0.0)
     # the uprights' own line, where the cloth touches
-    h = h + np.where(cloth & side, 0.0005 * band(frames, 0.008, 0.012) * np.sin(np.pi * t) ** 0.5, 0.0)
+    h = h + np.where(cloth & side, CLOTH * 0.0005 * band(frames, 0.008, 0.012) * np.sin(np.pi * t) ** 0.5, 0.0)
     # the lacing under the upper longeron: two tapes' edges meeting, hooks either side, and the cord from hook to hook
     q = y - (top - 0.045)
     run = (x < PLY - 0.03) & (x > -2.62)
@@ -216,7 +223,7 @@ def fuselage(b, x, y, z, fields):
     deck = (~side) & (x < DECK)
     f = np.abs(z) / np.maximum(half, 1e-3)
     d = np.min([np.abs(f - s) for s in (0.0, 0.42, 0.78)], axis=0) * half
-    h = h - np.where(deck, 0.0016 * (1 - (1 - np.clip(d / 0.04, 0, 1)) ** 2), 0.0)
+    h = h - np.where(deck, CLOTH * 0.0016 * (1 - (1 - np.clip(d / 0.04, 0, 1)) ** 2), 0.0)
 
     # --- plywood under the linen: flat, pinned along the longerons and the uprights
     pins = np.zeros_like(x)
@@ -247,7 +254,8 @@ def fuselage(b, x, y, z, fields):
     h = h + np.where(bay, 0.0011 * fields['panel'](x, y, 0.16), 0.0)
     gap = np.maximum(gap, seams)
     metal = studs * (fields['chips'](x, y, 0.03) > 0.25)
-    return h, tape, gap, metal, cloth, ply, bay, dict(t=t, top=top, bottom=bottom, side=side, studs=studs, pins=pins)
+    return h, tape, gap, metal, cloth, ply, bay, dict(t=t, top=top, bottom=bottom, side=side, studs=studs, pins=pins,
+                                                  hollow=np.where(cloth & side, sag * fade, 0.0))
 
 
 def build(directory):
@@ -267,9 +275,11 @@ def build(directory):
     gap = np.zeros_like(h)
     metal = np.zeros_like(h)
     crest = np.zeros_like(h)
+    hollow = np.zeros_like(h)
     for mask, draw in ((wing, lambda: wings(b, x, y, z, fields)), (plane, lambda: tailplane(b, x, y, z)),
                        (upright, lambda: fin(b, x, y, z))):
-        hh, tt, gg, cc = draw()
+        hh, tt, gg, cc, oo = draw()
+        hollow = np.where(mask, oo, hollow)
         h, tape, gap, crest = np.where(mask, hh, h), np.where(mask, tt, tape), np.where(mask, gg, gap), np.where(mask, cc, crest)
     hh, tt, gg, mm, cloth, ply, bay, F = fuselage(b, x, y, z, fields)
     h, tape, gap, metal = np.where(body, hh, h), np.where(body, tt, tape), np.where(body, gg, gap), np.where(body, mm, 0.0)
@@ -298,6 +308,10 @@ def build(directory):
     refl = np.full_like(h, 0.040)
     # the tapes take more dope and stand proud, so they are rubbed smooth
     gloss = gloss * (1 + 0.8 * tape)
+    # the sheen breaks up along a wing as the light moves: the cloth is rubbed smooth where it lies on a rib or a
+    # longeron, and is dull where it hangs, with the dust
+    hollow = np.where(body, F['hollow'], hollow)
+    gloss = gloss * np.exp(0.5 - 1.1 * np.clip(hollow, 0, 1)) ** np.where(wing | plane | upright | body, 1.0, 0.0)
     # dust lies in the bays between the ribs
     gloss = gloss * (1 - 0.2 * (1 - tape) * (wing | plane) * ~under)
     # scuffs: short dull marks, where boots, hands, tools and grit have been
@@ -363,10 +377,13 @@ def build(directory):
     shade = np.ones_like(h)
     shade = shade * (1 - 0.7 * np.clip(hinges, 0, 1))
     # the tapes' crests are rubbed a little paler, the bays hold a little dust, and a scuff is a pale mark
-    shade = shade * (1 + 0.03 * tape * linen - 0.03 * (1 - tape) * (wing | plane) + 0.10 * scuffs)
+    # the tapes a little paler and the hollows a little darker, as dust and the sky's light leave them: with the sun
+    # along the ribs no relief shows, and this is all that draws them
+    shade = shade * (1 + 0.07 * tape * linen - 0.09 * np.clip(hollow, 0, 1) * (wing | plane | upright) * ~under
+                     - 0.04 * np.clip(hollow, 0, 1) * body + 0.10 * scuffs)
     # along a rib's crest the paint is rubbed thin, here and there, by covers, sleeves and the wind's grit
     rubbed = crest * ~under * np.clip(0.45 + 1.1 * fields['wear'](x, a, 0.05, stretch=4.0), 0.0, 1.0)
-    shade = shade * (1 + 0.16 * rubbed)
+    shade = shade * (1 + 0.22 * rubbed)
     shade = shade * (1 - 0.45 * np.clip(gap * body, 0, 1))
     shade = shade * (1 - 0.30 * soot)
     shade = shade * (1 - 0.10 * walked - 0.12 * spatter)
