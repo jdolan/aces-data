@@ -1,5 +1,5 @@
 {
 	diffusemap aircraft/sopwith-triplane/propeller
 	roughness 0.75
-	specularity 3
+	specularity 4
 }

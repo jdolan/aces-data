@@ -134,3 +134,45 @@ archive, which only `cockpit.py`'s `OLD.obj` still comes from, by way of the his
   `aces-sources/tools/thin/putback.py`: 167,129 to 171,635. Nothing else is changed, and the cracks that were closed
   stay closed. Against the models before any thinning, 43 pixels of new sky through the skin in 5,165 pictures; from the
   seat, 77 pixels of sky, none in patches. The figures above are from before this. Not seen in the game.
+
+## 1 January 2027: relief and shine from the structure (Jay: the flat normal maps are why the fleet looks bland)
+
+- `relief.py`, on `../sopwith.py` (which the Pup shares) and `acstructure.py`, draws the normal and specular maps of
+  `wings`, `tail` and `fuselage` from where the members lie, and shades their pictures lightly. It is the last step
+  of `convert.sh`, on the models as they ship; by itself it takes a minute. Run again it changes nothing: a shaded
+  picture says so in its JPEG comment. The whole conversion was not run for it: the pictures it shaded are the
+  committed ones. `surfaces/sopwith-triplane.py`'s RIB_LIMIT and ROUGHNESS 2 still make the maps and .mat files
+  that `relief.py` then writes over, at roughness 1 and specularity 4.
+- **Wings.** The source paints a square grid, a line every 0.29 m from 0.431 m out and two along the span. The
+  museum aircraft have twice as many ribs (N5912, N6290), so the thin lines are taken out of the picture (a median,
+  island by island) and a rib stands every 0.145 m, with its tape; the spars are where the paint's spanwise lines
+  were, 0.16 and 0.62 of the chord, and show with the ribs as faint shadows under the clear linen. The sag is
+  0.0012 m, five times over: the Pup's 0.0021 read as corrugated iron from straight above. The knots are drawn
+  every 7.5 cm and two texels across, as the skin has only 198 texels a metre.
+- **Tail.** Ribs every 0.20 m from 0.118 m, where the paint drew them; the fin's and rudder's at the paint's four
+  lines. The rudder reaches below the tailplane, so fin and rudder are what stands within 0.25 m of the centre line.
+- **Fuselage.** The painted uprights, every 0.3807 m, and the decking's six painted stringers stay, and the relief
+  stands on them. **The square grid that the source paints on each side ahead of 0.36 m is taken out**, in every
+  livery: nothing under a Triplane's cloth is like it. Its lines are five texels wide, so the median is 21 across,
+  taken only where it is a little paler than the picture: the names' white letters keep their serifs. New: the
+  lacing along each side at three quarters of its height and down the upright behind the cockpit, 1.4 times life
+  size; castor oil low on the sides; hands at the cockpit.
+- **The roundel stood out as if embossed**, in the first try: its rings are charts of their own, lying over the
+  side, and the blur of the side's sag brought nought in at every chart's edge. `seamless` in the plan carries the
+  charts past their edges first. The Pup's plan does not set it, so that its maps stay as they were committed: it
+  has the same fault, at its fuselage roundel, and wants the same key.
+- **Shine**, by the paint's colour: PC10 about exponent 26, enamel 75, clear dope 95, in clouds; tapes and crests
+  1.65 times, hollows 0.55. **The Black Flight's fins** are black paint where the plain machine's is PC10: those five
+  tails, which are one picture, wear `tail-black-death_spec`, and share `tail_norm`. The liveries' fuselages share
+  `fuselage_spec`: only a name and a serial differ.
+- `disc` (the wheel covers: spokes under doped linen, specularity 3) and `propeller` (varnish about 325, dulled at
+  the edges, the tips and where it is swung; specularity 4) are `../sopwith.py`'s, as the Pup's. A Black Flight
+  machine's covers and cowl are `black`, which is untouched, as `cowl` is.
+- **Materials:** `cowl` is bare aluminium and has `surface "metal"` already. `fuselage` holds no metal since
+  `finishes.py` moved the nose's panels to `cowl`; `fittings` is the cockpit's wood and leather. Nothing of this
+  aircraft's own mixes bare metal with anything, and nothing new gains the flag.
+- Pictures: `aces-sources/pictures/relief/sopwith-triplane/` (before-NN and after-NN: the same ten views, and two
+  closer ones after).
+- **Not good yet:** an aileron's hinge line is a groove three texels wide, and from a metre off it is jagged, with
+  blots where it meets the tip; under the wings it crosses the roundels as a dark line. Scuffs show pale on the
+  black fins. From behind, the upper wing reads by its tapes more than by its sag. The lacing is larger than life.

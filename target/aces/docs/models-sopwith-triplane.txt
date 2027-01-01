@@ -22,6 +22,11 @@ enamelled black (aircraft/common/enamel), the tyres (aircraft/common/rubber), th
 triangles straddled, and raises the cockpit's floor board over the lower wing's centre section: the source runs
 that wing through the fuselage above the floor, where the pilot would look down on its fabric and rib tapes.
 
+sopwith-triplane/relief.py, with scripts/aces/aircraft/sopwith.py, draws the normal and specular maps of the wings,
+the tail and the fuselage from where the ribs, spars, uprights, stringers and lacing lie on the model, and shades
+their pictures to match; it takes the source's painted grids out of the wings, the tailplane and the fuselage's
+sides ahead of the cockpit. Nothing is taken from any other image.
+
 sopwith-triplane/sights.py puts a ring sight and a bead on the gun, level with the pilot's eye, and rounds the
 top corners of the windscreen's frame and its glass (scripts/aces/acsights.py).
 
