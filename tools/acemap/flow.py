@@ -95,6 +95,27 @@ def with_detail_stage(material, name, size):
     return material[:end] + DETAIL_STAGE % {"name": name, "size": size} + "}\n"
 
 
+def paints_detail_map(settings, tools):
+    """Whether the painter writes this map's detail map: only a ground painted in tiles does, and a preset with something not yet made to run on a window (terrainfu's
+    `unwindowed`, London's) is painted whole, in one process, which writes none."""
+    import sys
+    sys.path.insert(0, tools)
+    try:
+        from terrainfu import ground as g
+    finally:
+        sys.path.remove(tools)
+    preset = g.season_preset(g.PRESETS[(settings.get("ground") or {}).get("preset", "picardy")], "summer")
+    return not g.unwindowed(preset)
+
+
+def missing_detail_map(material, name, textures):
+    """The detail map that a ground material names, `detail <name>/detail`, when the texture folder has none: a stage that draws nothing, or a stale one."""
+    import re
+    if re.search(r"^\s*detail\s+%s/detail\b" % re.escape(name), material, re.M) and not os.path.exists(os.path.join(textures, name, "detail.png")):
+        return os.path.join(textures, name, "detail.png")
+    return None
+
+
 def text(value, dirs):
     """A value as it is on the command line: numbers as they are written, and a path's places filled in."""
     return dirs.path(value) if isinstance(value, str) else str(value)

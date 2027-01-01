@@ -170,7 +170,8 @@ def main(argv=None):
         # the painter writes the detail map for every map, so its ground material draws it: before the grounds and the BSP, which read the material
         mat = os.path.join(game, "textures", name, "ground.mat")
         old = open(mat).read()
-        new = flow.with_detail_stage(old, name, settings["size"])
+        # only a ground painted in tiles writes the map: a stage named for a map that is never written draws nothing, and the check at the end refuses it
+        new = flow.with_detail_stage(old, name, settings["size"]) if flow.paints_detail_map(settings, os.path.abspath(a.tools)) else old
         if new != old:
             with open(mat, "w") as f:
                 f.write(new)
@@ -248,6 +249,11 @@ def main(argv=None):
         if bsp:
             bsp.start(sys.stderr)  # a run that was never to paint the summer pair compiles at its end
             bsp.finish(sys.stderr)
+        if not wanted or any(n == "grounds" or n.startswith("ground-") for n in wanted):
+            mat = os.path.join(dirs.textures or os.path.join(game, "textures"), name, "ground.mat")
+            absent = flow.missing_detail_map(open(mat).read(), name, dirs.textures or os.path.join(game, "textures")) if os.path.exists(mat) else None
+            if absent:
+                raise BuildError("the ground material names the detail map %s, which the painter did not write" % absent)
         ok = True
     except (BuildError, bspmod.BspError) as e:
         print("acemap %s: %s" % (name, e), file=sys.stderr)
