@@ -24,6 +24,9 @@ for f in $(git diff --name-only -- "$D/*.mat"); do [ -e "$f" ] && git checkout -
 $PY -I -B tools/aircraftfu/convert/acocclusion.py bristol-scout
 # last, what each part hides of itself goes (NOTES.md): 41,696 triangles to 36,777
 $PY -I -B tools/aircraftfu/convert/acthin.py bristol-scout
+# the cloth as cloth, and the maps for roughness 1: last, over what the recipes above have made (NOTES.md, 1 January)
+rm -f "$D/relief.json"
+$PY -I -B scripts/aces/aircraft/bristol-scout/relief.py
 echo done
 # the materials that it shares with others, in place of its own copies
 python3 -I -B "$(git rev-parse --show-toplevel)/scripts/aces/accommon.py"
