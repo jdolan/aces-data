@@ -1,7 +1,7 @@
 {
 	diffusemap aircraft/spad-s13/fuso-guynemer
-	roughness 2.5
-	specularity 3.25
 	normalmap aircraft/spad-s13/fuso_norm
 	specularmap aircraft/spad-s13/fuso_spec
+	roughness 1
+	specularity 3.25
 }

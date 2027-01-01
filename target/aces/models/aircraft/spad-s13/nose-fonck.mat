@@ -1,6 +1,7 @@
 {
 	diffusemap aircraft/spad-s13/fuso-fonck
-	roughness 2.75
-	specularity 2.65
 	normalmap aircraft/spad-s13/fuso_norm
+	specularmap aircraft/spad-s13/nose_spec
+	roughness 1
+	specularity 2.79
 }

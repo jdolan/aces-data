@@ -22,3 +22,6 @@ trap '"$PY" -I -B "$A/acsaved.py" spad-s13' EXIT    # the finishes Jay saved
 "$PY" -I -B ../../tools/aircraftfu/convert/acthin.py spad-s13
 # the materials that it shares with others, in place of its own copies
 python3 -I -B "$(git rev-parse --show-toplevel)/scripts/aces/accommon.py"
+# last of all: the wings', the tail's, the fuselage's and the cowl's maps, drawn from the model; it writes their
+# materials, all five schemes', with `roughness 1`
+"$HEAVY" "$PY" -I -B "$HERE/relief.py"

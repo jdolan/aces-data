@@ -18,7 +18,7 @@ SAVED = {
     'siemens-d4': 'cowl engine',  # its hull's and wings' were for the old maps: its relief.py sets them now
     'sopwith-pup': 'cowl',                 # its wings' were for the old maps: aircraft/sopwith-pup/relief.py sets them now
     'sopwith-strutter': 'cowl',
-    'spad-s13': 'exhaust nose nose-fonck strut',
+    'spad-s13': 'exhaust strut',    # the cowl's were for the old maps: aircraft/spad-s13/relief.py sets them now
     'spad-s7': 'cowl exhaust propeller wire',   # its skin's were for the old maps: aircraft/spad-s7/relief.py sets them now
     'common': 'brass casting enamel gunbarrelholes gunsteel radiator rubber spandau spruce',
 }

@@ -87,3 +87,26 @@ It gives back 5,033 triangles: 112,105 to 90,472, where the thinning before left
 462087e0. Looked at old against new from 2,583 places round all that went, 0.5 to 4 m off: 286 pixels of 2,179 million
 differ in all the 3,153 pictures, none in patches, no pixels of sky through the skin; from the seat, no pixels of sky in
 4,050 pictures. The figures above are the thinning before this one. Not seen in the game.
+
+**1 January: relief and gloss.** `relief.py`, which rebuild.sh runs last, makes `ali_norm`, `fuso_norm` and `stab_norm`
+(PNG, 2048, right at `roughness 1`), the four specularmaps (reflectance 0.04, gloss in alpha) and the materials of all
+five schemes, and shades each scheme's skin once (`relief.json` is its stamp). A second run writes the same bytes.
+- **Wings:** 25 ribs a side above and 21 below, two spars, sag by the fleet's measure (3.6 mm in a 0.38 m bay, by bay
+  width: 1.5 mm here), ailerons on the upper wing alone, their hinge lines left open. Texels that two surfaces wear
+  take only what is true of both (`worn.py`): no rib differs and no rim is left out on any of the four surfaces.
+- **Tail:** six ribs a side on the tailplane and elevator, four on the rudder, whose tapes stand at 0.35 of the
+  wings', as the photographs show them faint. The old tail map was read at `roughness 2.5`, deeper than the measure:
+  the tail's contrast falls a little for it (10.1 to 9.5 from near), where the wings' rises (7.2 to 9.4).
+- **Fuselage:** sides taut and dead smooth. Above the upper longeron the decking has its flats, two a side where the
+  sheet draws them without steps, and the tacks under the longeron; none on the headrest fairing. The sun's highlight
+  along the decking now stands in bands on the flats: in a side view they cross the top of Luke's 26.
+- **Cowl:** every panel is painted (photographs: none bare), so no `surface "metal"`. The five `nose` materials share
+  `fuso_norm` and one `nose_spec`: gloss 100 under a broad cloud, half at the joints, no fine noise. The joints and
+  rivets are read from the unshaded skin and kept in `cowl.png` beside the script, as a shaded skin reads otherwise.
+  `nose-fonck_spec` and `nose-guynemer_spec` are gone.
+- **One dope, one value:** `ali`, `fuso` and `stab` at specularity 3.25 (`stab` was 1.25); `nose` at Jay's 2.79 in all
+  five. His saved `nose` (roughness 3.15) and `nose-fonck` (2.75, specularity 2.65) were for the old maps: `acsaved.py`
+  no longer keeps them, as the new maps are right at roughness 1. `exhaust` and `strut` stay as he saved them.
+- **Not done:** three of the five flats a side; wheel covers, legs and the stern panel wear plain paint with no
+  relief of their own; the painted panel by the cockpit ends with the `nose` material; a pebbled patch in the cowl's
+  paint, seen in shade, was there before. Looked at in 33 pictures before and after, each at native size; not flown.
