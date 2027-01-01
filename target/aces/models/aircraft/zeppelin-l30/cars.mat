@@ -2,5 +2,7 @@
 	diffusemap aircraft/zeppelin-l30/cars
 	roughness 1
 	specularity 1
+	normalmap aircraft/zeppelin-l30/cars_norm
+	specularmap aircraft/zeppelin-l30/cars_spec
 	surface "metal"
 }

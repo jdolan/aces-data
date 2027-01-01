@@ -2,4 +2,6 @@
 	diffusemap aircraft/zeppelin-l30/hull_black
 	roughness 1
 	specularity 0.6
+	normalmap aircraft/zeppelin-l30/hull_norm
+	specularmap aircraft/zeppelin-l30/hull_black_spec
 }
