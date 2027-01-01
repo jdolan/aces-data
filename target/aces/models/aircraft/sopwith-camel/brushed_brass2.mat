@@ -5,5 +5,5 @@
 	specularity 3
 	normalmap aircraft/sopwith-camel/brushed_brass2_norm
 	specularmap aircraft/sopwith-camel/brushed_brass2_spec
-	sky_reflection 2.00
+	surface "metal"
 }

@@ -5,5 +5,5 @@
 	specularity 2.75
 	normalmap aircraft/sopwith-camel/cast_norm
 	specularmap aircraft/sopwith-camel/cast_spec
-	sky_reflection 2.00
+	surface "metal"
 }

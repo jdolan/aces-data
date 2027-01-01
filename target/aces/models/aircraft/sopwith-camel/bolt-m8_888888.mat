@@ -5,5 +5,5 @@
 	hardness 2.00
 	specularity 2.75
 	specularmap aircraft/sopwith-camel/bolt-m8_spec
-	sky_reflection 2.00
+	surface "metal"
 }

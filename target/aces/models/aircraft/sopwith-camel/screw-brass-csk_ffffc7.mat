@@ -4,8 +4,7 @@
 	roughness 1.25
 	hardness 2.00
 	specularity 3
-	surface "alpha_test"
+	surface "alpha_test metal"
 	alpha_test 0.5
 	specularmap aircraft/sopwith-camel/screw-brass-csk_spec
-	sky_reflection 2.00
 }
