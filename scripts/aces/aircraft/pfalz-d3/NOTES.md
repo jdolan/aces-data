@@ -107,3 +107,11 @@ sources.md; Berthold's is commons-berthold-pfalz-d3-jasta18.png.
   - The wings' sheet is 4096 by 2800, and its maps with it: over the brief's 2048. Not changed here.
   - Not touched: `cowl`, `exhaust`, `iron`, `jacket`, `panel`, `pfalz`, `propeller`, with the finishes Jay saved.
     The hull's colour still has skin.py's faint weave and streaks in it.
+- **1 January: the radiators have a material of their own** (`radiator.py`, last in rebuild.sh). The two slabs let into
+  the top wing wore `exhaust`, the pipes' pitted steel, repeated every half metre: from above they read as hammered
+  rock. Their faces (136 in `pfalz-d3.obj`, 42 and 41 in the wings' files, which hold them too) are now
+  `aircraft/pfalz-d3/radiator`, laid out from above: a frame of dark painted sheet, the header tank ahead as plain
+  sheet, and a core of round tubes 8 mm apart. Not metal-flagged: painted sheet and a matt core. The shutter's slats,
+  the filler's pipe and the hoses stay `exhaust`. No photograph at hand shows an original's radiator from near; the
+  cells' size and the frame's width are by eye. The low-detail models are not changed. Seen in the viewer:
+  `pictures/relief/pfalz-d3/radiator-01.jpg` and `-02.jpg`.
