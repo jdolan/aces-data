@@ -1,7 +1,7 @@
 {
 	diffusemap aircraft/rumpler-c4/tail
-	roughness 2
-	specularity 1.25
 	normalmap aircraft/rumpler-c4/tail_norm
 	specularmap aircraft/rumpler-c4/tail_spec
+	roughness 1
+	specularity 1.75
 }
