@@ -5,4 +5,5 @@
 	specularity 2.25
 	normalmap aircraft/raf-se5a/brushed_alloy_norm
 	specularmap aircraft/raf-se5a/brushed_alloy_spec
+	surface "metal"
 }

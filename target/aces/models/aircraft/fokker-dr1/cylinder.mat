@@ -5,4 +5,5 @@
 	specularity 3.25
 	normalmap aircraft/fokker-dr1/cylinder_norm
 	specularmap aircraft/fokker-dr1/cylinder_spec
+	surface "metal"
 }

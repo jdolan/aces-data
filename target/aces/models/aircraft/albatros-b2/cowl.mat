@@ -5,4 +5,5 @@
 	specularity 2
 	normalmap materials/casting_norm
 	specularmap materials/casting_spec
+	surface "metal"
 }

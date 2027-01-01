@@ -5,4 +5,5 @@
 	specularity 2.25
 	normalmap aircraft/fokker-d8/brushed_alloy_norm
 	specularmap aircraft/fokker-d8/brushed_alloy_spec
+	surface "metal"
 }

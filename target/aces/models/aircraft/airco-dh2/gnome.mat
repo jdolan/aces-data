@@ -5,4 +5,5 @@
 	specularity 3.25
 	normalmap aircraft/airco-dh2/gnome_norm
 	specularmap aircraft/airco-dh2/gnome_spec
+	surface "metal"
 }

@@ -5,4 +5,5 @@
 	specularity 3.25
 	normalmap aircraft/caudron-g3/engine_norm
 	specularmap aircraft/caudron-g3/engine_spec
+	surface "metal"
 }

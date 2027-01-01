@@ -5,4 +5,5 @@
 	specularity 3
 	normalmap aircraft/raf-be12/lewis3_norm
 	specularmap aircraft/raf-be12/lewis3_spec
+	surface "metal"
 }

@@ -5,4 +5,5 @@
 	specularity 2
 	normalmap aircraft/caproni-ca3/tank_norm
 	specularmap aircraft/caproni-ca3/tank_spec
+	surface "metal"
 }

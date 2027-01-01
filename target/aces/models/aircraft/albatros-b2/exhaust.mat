@@ -5,4 +5,5 @@
 	specularity 1
 	normalmap materials/copper_norm
 	specularmap materials/copper_spec
+	surface "metal"
 }

@@ -3,4 +3,5 @@
 	roughness 1
 	hardness 2.35
 	specularity 2.5
+	surface "metal"
 }

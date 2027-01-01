@@ -5,4 +5,5 @@
 	specularity 3.5
 	normalmap aircraft/gotha-g5/guns_norm
 	specularmap aircraft/gotha-g5/guns_spec
+	surface "metal"
 }
