@@ -1,0 +1,7 @@
+{
+	diffusemap vehicles/tug/hull_bottom_wreck
+	normalmap vehicles/tug/hull_bottom_norm
+	specularmap vehicles/tug/hull_bottom_spec
+	roughness 1
+	specularity 2.5
+}

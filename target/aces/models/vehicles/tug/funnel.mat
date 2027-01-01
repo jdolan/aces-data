@@ -1,0 +1,7 @@
+{
+	diffusemap vehicles/tug/funnel
+	normalmap vehicles/tug/funnel_norm
+	specularmap vehicles/tug/funnel_spec
+	roughness 1
+	specularity 2.5
+}

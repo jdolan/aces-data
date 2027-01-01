@@ -1,0 +1,7 @@
+{
+	diffusemap vehicles/tug/brass_wreck
+	normalmap vehicles/tug/brass_norm
+	specularmap vehicles/tug/brass_spec
+	roughness 1
+	specularity 2.5
+}

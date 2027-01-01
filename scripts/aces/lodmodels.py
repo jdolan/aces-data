@@ -46,7 +46,7 @@ PATH_LIMIT = 63                             # a game path is cut at this many by
 # the folders that are done, relative to models/
 LISTED = [
     'vehicles/german-lorry', 'vehicles/liberty-truck', 'vehicles/jinty', 'vehicles/closed-rail-car',
-    'vehicles/motor-pinnace', 'vehicles/v-class-destroyer',
+    'vehicles/motor-pinnace', 'vehicles/v-class-destroyer', 'vehicles/tug', 'vehicles/barge',
     'mapobjects/artillery/machine-gun', 'mapobjects/artillery/heavy-howitzer', 'mapobjects/artillery/field-howitzer',
     'mapobjects/artillery/light-gun', 'mapobjects/artillery/aa-gun',
     'mapobjects/balloon', 'mapobjects/windsock', 'mapobjects/searchlight',

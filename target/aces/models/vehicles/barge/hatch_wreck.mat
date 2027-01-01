@@ -1,0 +1,7 @@
+{
+	diffusemap vehicles/barge/hatch_wreck
+	normalmap vehicles/barge/hatch_norm
+	specularmap vehicles/barge/hatch_spec
+	roughness 1
+	specularity 2.5
+}

@@ -1,0 +1,7 @@
+{
+	diffusemap vehicles/barge/iron_wreck
+	normalmap vehicles/barge/iron_norm
+	specularmap vehicles/barge/iron_spec
+	roughness 1
+	specularity 2.5
+}

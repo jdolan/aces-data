@@ -1,0 +1,7 @@
+{
+	diffusemap vehicles/tug/engine_wreck
+	normalmap vehicles/tug/engine_norm
+	specularmap vehicles/tug/engine_spec
+	roughness 1
+	specularity 2.75
+}

@@ -1,0 +1,7 @@
+{
+	diffusemap vehicles/tug/iron
+	normalmap vehicles/tug/iron_norm
+	specularmap vehicles/tug/iron_spec
+	roughness 1
+	specularity 2.5
+}

@@ -1,15 +1,26 @@
 {
   "title": "river tug",
   "kind": "water",
-  "served": [1914, 1918],
+  "served": [
+    1914,
+    1918
+  ],
   "teams": "civilian entente central",
   "health": 140,
   "points": 2,
-  "mins": [-8.2, -2.3, -1.4],
-  "maxs": [8.2, 2.3, 4.2],
+  "mins": [
+    -11.0,
+    -1.5,
+    -1.5
+  ],
+  "maxs": [
+    11.0,
+    1.5,
+    3.0
+  ],
   "wheelbase": 0.0,
   "track": 0.0,
-  "length": 16.4,
+  "length": 22.0,
   "speed": 3.0,
   "sound": "vehicles/ship"
 }
