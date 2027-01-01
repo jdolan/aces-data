@@ -1,0 +1,7 @@
+{
+	diffusemap aircraft/common/leather
+	normalmap aircraft/common/leather_norm
+	specularmap aircraft/common/leather_spec
+	roughness 1
+	specularity 1.25
+}

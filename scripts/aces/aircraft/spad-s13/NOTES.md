@@ -32,9 +32,9 @@
   27 December was as large as the skins are apart, so the elevator's skins ran on into the tailplane's at any angle,
   and Jay saw one sheet that bends where a hinged panel should turn. Now both skins are cut back 10 mm from the hinge
   line, each along its own slope with its paint where it was, and the elevator is closed there by a dark nose
-  (`materials/rubber`): a shoulder down from each skin's edge, a flat forward to the hinge and a half-round about it,
+  (`aircraft/common/rubber`): a shoulder down from each skin's edge, a flat forward to the hinge and a half-round about it,
   12 mm in radius at the root and 2 mm at the tip. The tailplane keeps its outline; its wall at the hinge, 20 faces of
-  `tail.obj`, is on `materials/rubber` too, as the groove's other side. The pivot stays where the round put it.
+  `tail.obj`, is on `aircraft/common/rubber` too, as the groove's other side. The pivot stays where the round put it.
   - Level, the groove is 10 mm wide at the skin above and below, and 6 mm deep at the root, 2.4 mm at the tip. Held
     full over (25 degrees) it closes to 1.5 mm at the root and 7 mm at the tip on one side, where the skin's edge
     stands 3 mm proud, and opens to 16.6 mm and 11 mm on the other. Renders from above, below, ahead and behind, and
@@ -69,7 +69,7 @@
   `aircraft.json` change. Nothing made for this aircraft goes into another: ask Aircraft why.
 - **Outside the repository:** `~/Coding/aces-sources/spad13/up/`: the package upscales, and what the rebuild writes
   and reads there: `FUSO_bare.png`, `ALI_bare.png`, `FUSO_bare_ultrasharp-4x.png`, `ALI_bare_ultrasharp-4x.png`,
-  `DENTRO_plain.png`, `DENTRO_plain_ultrasharp-4x.png`. Shared `materials/` and `woods/spruce*` in the repository.
+  `DENTRO_plain.png`, `DENTRO_plain_ultrasharp-4x.png`. Shared `aircraft/common/` in the repository.
   Photographs (to look at only): `~/Coding/aces-sources/photos/spad-s13/` with `sources.md`. Pictures:
   `~/Coding/aces-sources/pictures/spad-s13-08c40344/` (before), `spad-s13-fe27a129/` (round two).
 - **Metal and canvas (Jay, 25 December):** `acnose.py` puts the fuselage sheet's cowling, panels and radiator ring on

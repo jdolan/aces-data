@@ -3433,7 +3433,7 @@ vn 1.0000 -0.0007 -0.0015
 vn 1.0000 -0.0008 -0.0014
 vn 1.0000 -0.0004 -0.0016
 vn 1.0000 -0.0003 -0.0016
-usemtl aircraft/raf-se5a/gunsteel
+usemtl aircraft/common/gunsteel
 f 1/1/1 2/2/2 3/3/2
 f 2/4/2 1/5/1 4/6/3
 f 5/7/4 4/8/3 1/9/1

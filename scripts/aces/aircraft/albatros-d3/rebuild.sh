@@ -46,3 +46,5 @@ step occlusion
 $PY -I -B "$A/../../tools/aircraftfu/convert/acthin.py" albatros-d3
 step thin
 echo done
+# the materials that it shares with others, in place of its own copies
+python3 -I -B "$(git rev-parse --show-toplevel)/scripts/aces/accommon.py"

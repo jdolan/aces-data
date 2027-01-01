@@ -8231,7 +8231,7 @@ vn 0.9742 -0.2199 0.0504
 vn 0.2210 0.0000 -0.9753
 vn -1.0000 -0.0000 0.0000
 vn -0.0667 0.0000 -0.9978
-usemtl aircraft/caproni-ca3/gunsteel
+usemtl aircraft/common/gunsteel
 f 1/1/1 2/2/2 3/3/1
 f 4/4/1 2/5/2 5/6/1
 f 6/7/1 2/8/2 7/9/1

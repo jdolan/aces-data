@@ -1,8 +1,0 @@
-{
-	diffusemap aircraft/fokker-dr1/brushed_alloy_000000
-	normalmap aircraft/fokker-dr1/brushed_alloy_norm
-	roughness 1.5
-	specularity 2.25
-	specularmap aircraft/fokker-dr1/brushed_alloy_spec
-	surface "metal"
-}

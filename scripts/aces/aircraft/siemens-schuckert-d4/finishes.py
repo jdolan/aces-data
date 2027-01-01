@@ -52,7 +52,7 @@ FOLDER = os.path.normpath(os.path.join(SCRIPTS, '..', '..', 'target', 'aces', 'm
 M = 'aircraft/%s/' % NAME
 FUSELAGE, WINGS, HULL, PROPELLER = M + 'fuselage', M + 'wings', M + 'hull', M + 'propeller'
 COWL, PAINT, IRON = M + 'cowl', M + 'paint', M + 'iron'
-SPRUCE, RUBBER = 'woods/spruce', M + 'tyre'      # the shared rubber's mottle reads as stone on a tyre this near
+SPRUCE, RUBBER = 'aircraft/common/spruce', M + 'tyre'      # the shared rubber's mottle reads as stone on a tyre this near
 o400.TILE.update({COWL: (1.0, 1.0), PAINT: (0.5, 0.5), IRON: (0.15, 0.15), RUBBER: (0.2, 0.2)})
 
 # The swatches of the fuselage's old sheet, in its texture coordinates: left, right, bottom, top.

@@ -1,0 +1,6 @@
+{
+	diffusemap aircraft/common/engine
+	roughness 1.49
+	specularity 2.75
+	surface "metal"
+}

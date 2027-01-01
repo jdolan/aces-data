@@ -278,7 +278,7 @@ def spokes(cones):
 
 
 WIRE = 0.008        # metres: a wire's faces are narrower than this
-STEEL = 'materials/gunsteel'
+STEEL = 'aircraft/common/gunsteel'
 
 
 def flat(p, tile=(TILE, TILE)):
@@ -408,7 +408,7 @@ def main():
                                                  first['vt'] + sum(1 for l in mapped if l.startswith('vt ')),
                                                  first['vn'] + sum(1 for l in mapped if l.startswith('vn '))))
                 rolled.setdefault('aircraft/%s/spoke' % name, []).append('f ' + ' '.join(corners))
-            for to, tile, some in zip(('materials/rubber', STEEL),
+            for to, tile, some in zip(('aircraft/common/rubber', STEEL),
                                       (materials.FINISH['rubber'][1], materials.FINISH['gunsteel'][1]),
                                       (tyre, hub)):
                 for i in some:

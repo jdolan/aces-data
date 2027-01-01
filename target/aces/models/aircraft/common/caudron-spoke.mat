@@ -1,0 +1,6 @@
+{
+	diffusemap aircraft/common/caudron-spoke
+	roughness 0.8
+	specularity 1
+	surface "metal"
+}

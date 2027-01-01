@@ -23,3 +23,5 @@ git checkout -- $D/screen_glass.mat $D/shade.mat
 # 126,655, about 44 minutes of the GPU
 $PY -I -B "$A/../../tools/aircraftfu/convert/acthin.py" nieuport-17 --join
 echo done
+# the materials that it shares with others, in place of its own copies
+python3 -I -B "$(git rev-parse --show-toplevel)/scripts/aces/accommon.py"

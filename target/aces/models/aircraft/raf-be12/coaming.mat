@@ -1,7 +1,0 @@
-{
-	diffusemap aircraft/raf-be12/coaming
-	normalmap aircraft/raf-be12/coaming_norm
-	specularmap aircraft/raf-be12/coaming_spec
-	roughness 1
-	specularity 1.25
-}

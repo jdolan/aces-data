@@ -1,7 +1,0 @@
-{
-	diffusemap aircraft/albatros-c3/ringsight
-	roughness 0.87
-	specularity 2
-	surface "alpha_test metal"
-	alpha_test 0.5
-}

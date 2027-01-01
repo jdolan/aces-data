@@ -1,0 +1,6 @@
+{
+	diffusemap aircraft/common/dirtmap_a9adae
+	roughness 0
+	specularity 2.25
+	specularmap aircraft/common/dirtmap_a9adae_spec
+}

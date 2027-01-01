@@ -27,7 +27,7 @@ MODEL = os.path.join(materials.MODELS, 'aircraft', AIRCRAFT)
 SWATCHES = [((0.5, 0.0, 0.625, 0.125), 'gunsteel')]
 # The tank's faces left their swatch for the aluminium in an earlier run (edges.py has since laid the wings'
 # leading edges where that swatch was): they are known by that material, which nothing else of the Gotha wears.
-TANK = ('materials/aluminium', 'casting')
+TANK = ('aircraft/common/aluminium', 'casting')
 # The gunners' pillars are another aircraft's, and wore a few cream texels of its skin: a flat slab. Steel tube.
 POSTS = ('aircraft/albatros-c3/albatros_ciii_f', 'gunsteel')
 

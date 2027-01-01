@@ -25,3 +25,5 @@ $PY -I -B tools/aircraftfu/convert/acocclusion.py bristol-scout
 # last, what each part hides of itself goes (NOTES.md): 41,696 triangles to 36,777
 $PY -I -B tools/aircraftfu/convert/acthin.py bristol-scout
 echo done
+# the materials that it shares with others, in place of its own copies
+python3 -I -B "$(git rev-parse --show-toplevel)/scripts/aces/accommon.py"

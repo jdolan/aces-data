@@ -14,7 +14,7 @@
 - **The fuselage's relief** (Jay: flat) is drawn by place: `fuselage_relief` in surfaces/halberstadt-d3.py, after the
   photographs period-40 and period-01 (plywood, hatches, nails, the laced seam at SEAM_X, longerons and frames aft).
 - **Left to do**, worst first:
-  2. Gun breech flat black: the shared `materials/gunsteel`. Stays, by the Orchestrator's word.
+  2. Gun breech flat black: the shared `aircraft/common/gunsteel`. Stays, by the Orchestrator's word.
   3. Exhaust runs aft along the side where most photographs show a vertical stack: the model's shape. Stays.
   4. Aileron's trailing edge stands above the wing's: the model's; kept (German ailerons were often so; no drawing).
   5. #1346's saw-tooth ahead of the cockpit and the propeller's spikes at the hub: seen in no view since round 2, but

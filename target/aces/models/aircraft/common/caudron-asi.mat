@@ -1,0 +1,7 @@
+{
+	diffusemap aircraft/common/caudron-asi
+	roughness 0
+	specularity 2
+	normalmap aircraft/common/caudron-asi_norm
+	specularmap aircraft/common/caudron-asi_spec
+}

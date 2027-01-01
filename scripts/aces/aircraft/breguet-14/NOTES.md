@@ -12,7 +12,7 @@ parts.py and fittings.py work on the OBJs in place and mark what they have done 
 wheels or the ring, first check out the OBJ from before (wheels.obj from a12c848d). `interior.jpg` and
 `interior_spec.png` come out a little different each rebuild; harmless.
 
-**Last pass, 25 Dec:** the hub is a round brass plate with eight bolts (hubplate() in fittings.py, materials/brass); the radiator
+**Last pass, 25 Dec:** the hub is a round brass plate with eight bolts (hubplate() in fittings.py, aircraft/common/brass); the radiator
 frame's orange and tan strips are in the strut green (parts.py); RIB_LIMIT 16; OIL 0, DIRT 0.12.
 
 **Left to do**, worst first:

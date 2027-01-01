@@ -1,8 +1,0 @@
-{
-	diffusemap aircraft/raf-be12/bolt-m8_888888
-	roughness 2
-	specularity 2.75
-	normalmap aircraft/raf-be12/bolt-m8_888888_norm
-	specularmap aircraft/raf-be12/bolt-m8_888888_spec
-	surface "metal"
-}

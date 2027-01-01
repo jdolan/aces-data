@@ -1,7 +1,0 @@
-{
-	diffusemap aircraft/fokker-dr1/coaming
-	normalmap aircraft/fokker-dr1/coaming_norm
-	specularmap aircraft/fokker-dr1/coaming_spec
-	roughness 1
-	specularity 1.25
-}

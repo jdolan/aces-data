@@ -1,6 +1,6 @@
 {
 	diffusemap aircraft/albatros-b2/alloy
-	normalmap materials/casting_norm
+	normalmap aircraft/common/casting_norm
 	roughness 1
 	specularity 2
 	surface "metal"

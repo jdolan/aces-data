@@ -1,9 +1,0 @@
-{
-	diffusemap aircraft/rumpler-c4/glass
-	roughness 0
-	specularity 6
-	surface "blend_100"
-	{
-		envmap sky
-	}
-}

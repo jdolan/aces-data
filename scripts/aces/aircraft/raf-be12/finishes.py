@@ -58,8 +58,8 @@ M = 'aircraft/raf-be12/'
 painters.FOLDER, painters.M = FOLDER, M                   # its propeller's picture, written here
 FUSE, WINGS = M + 'be12_fuse', M + 'be12_wings'
 X, UP, ACROSS = 0, 1, 2                         # an OBJ's axes: toward the nose, up, toward a wing
-CAST, BLUED, COPPER = 'materials/casting', 'materials/gunsteel', 'materials/copper'
-RUBBER, SPRUCE, ENAMEL = 'materials/rubber', 'woods/spruce', 'materials/enamel'
+CAST, BLUED, COPPER = 'aircraft/common/casting', 'aircraft/common/gunsteel', 'aircraft/common/copper'
+RUBBER, SPRUCE, ENAMEL = 'aircraft/common/rubber', 'aircraft/common/spruce', 'aircraft/common/enamel'
 SHEET = 0.5                                     # metres to one repeat of the cowl's paint, and of the exhaust's steel
 NOSE = 2.8                                      # the fuselage ahead of this is the engine's panels, all metal
 # Where the sheet's paint turns from metal to fabric on the decking before the cockpit: its u, and the rows that hold
@@ -310,7 +310,7 @@ LAY = {
     'wood': lambda q: painters.lay_tile(q, SPRUCE), 'wires': lambda q: painters.lay_tile(q, BLUED),
     'cast': lambda q: painters.lay_tile(q, CAST), 'blued': lambda q: painters.lay_tile(q, BLUED),
     'copper': lambda q: painters.lay_tile(q, COPPER),
-    'radiator': lambda q: painters.lay_tile(q, 'materials/radiator'),
+    'radiator': lambda q: painters.lay_tile(q, 'aircraft/common/radiator'),
 }
 
 

@@ -32,7 +32,7 @@ from wartime import Obj, FOLDER, M, ridge
 from acmaps import noise, write_material
 
 UNITS = 64.0                                    # a gun's and a post's, to the metre
-PINE = 'woods/pine'
+PINE = 'aircraft/common/pine'
 PINE_TILE = 1.6                                 # the metres that one repeat of it covers
 
 # The gun rings, which lie on the airframe: each one's middle along the fuselage, its top, and its radii. The nose's is

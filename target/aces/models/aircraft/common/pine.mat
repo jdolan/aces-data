@@ -1,0 +1,7 @@
+{
+	diffusemap aircraft/common/pine
+	roughness 1.25
+	specularity 3.25
+	normalmap aircraft/common/pine_norm
+	specularmap aircraft/common/pine_spec
+}

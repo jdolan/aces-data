@@ -70,16 +70,16 @@ def material():
     """The bulkhead's maps and its .mat; the names of those written."""
     wrote = []
     if not os.path.exists(os.path.join(FOLDER, 'bulkhead.jpg')):
-        pine = Image.open(os.path.join(MODELS, 'woods', 'pine.jpg')).convert('RGB').crop((0, 0, 1024, 1024))
+        pine = Image.open(os.path.join(MODELS, 'aircraft', 'common', 'pine.jpg')).convert('RGB').crop((0, 0, 1024, 1024))
         dark = np.asarray(pine, float) * STAIN
         Image.fromarray(dark.clip(0, 255).astype(np.uint8)).save(os.path.join(FOLDER, 'bulkhead.jpg'), quality=92)
         wrote.append('bulkhead.jpg')
     if not os.path.exists(os.path.join(FOLDER, 'bulkhead_norm.jpg')):
-        Image.open(os.path.join(MODELS, 'woods', 'pine_norm.jpg')).convert('RGB').crop((0, 0, 1024, 1024)).save(
+        Image.open(os.path.join(MODELS, 'aircraft', 'common', 'pine_norm.jpg')).convert('RGB').crop((0, 0, 1024, 1024)).save(
             os.path.join(FOLDER, 'bulkhead_norm.jpg'), quality=92)
         wrote.append('bulkhead_norm.jpg')
     if not os.path.exists(os.path.join(FOLDER, 'bulkhead_spec.png')):
-        Image.open(os.path.join(MODELS, 'woods', 'pine_spec.png')).crop((0, 0, 1024, 1024)).save(
+        Image.open(os.path.join(MODELS, 'aircraft', 'common', 'pine_spec.png')).crop((0, 0, 1024, 1024)).save(
             os.path.join(FOLDER, 'bulkhead_spec.png'))
         wrote.append('bulkhead_spec.png')
     if put(os.path.join(FOLDER, 'bulkhead.mat'), MAT.encode()):

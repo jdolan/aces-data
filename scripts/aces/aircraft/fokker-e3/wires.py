@@ -19,7 +19,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(HERE)))
 import rewood
 
 FOLDER = os.path.normpath(os.path.join(HERE, '..', '..', '..', '..', 'target', 'aces', 'models', 'aircraft', 'fokker-e3'))
-WIRE = 'materials/gunsteel'
+WIRE = 'aircraft/common/gunsteel'
 SKINS = ('aircraft/fokker-e3/texture', 'aircraft/fokker-e3/cowl')
 REACH = 0.15            # an end farther than this from a surface, in metres, is not one that fell short of it
 UNDER = 0.01            # how far under the skin an end is carried

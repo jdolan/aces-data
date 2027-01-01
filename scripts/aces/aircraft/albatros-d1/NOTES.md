@@ -9,7 +9,7 @@ Pictures: `~/Coding/aces-sources/pictures/albatros-d1-092cb06f/`.
 It runs, in this order: `plywood.py`, `cloth.py`, `finishes.py`, `engine.py`, `edges.py`, `shells.py`,
 `acsurfaces.py build`, `acdetail.py classes`, `acdetail.py build`, `acsurfaces.py mats`, `varnish.py`,
 `acocclusion.py albatros-d1`. `acocclusion.py` MUST be last (it bakes one grey a vertex into the OBJs' `v` lines).
-`engine.py` takes out every face on `cylinder`, `crankcase`, `exhaust`, `materials/casting`, `enamel`, `brass` and
+`engine.py` takes out every face on `cylinder`, `crankcase`, `exhaust`, `aircraft/common/casting`, `enamel`, `brass` and
 `steel` in albatros-d1.obj and lays its own in: nothing else in that file may wear those. It imports the AEG G.IV's
 `metals.py` by path for the cylinder's and crankcase's pictures. `aircraft.json` was never touched.
 Not proved: that a second rebuild leaves every file byte-identical. Never run: acaudit, check_aces.

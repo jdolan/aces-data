@@ -1,0 +1,6 @@
+{
+	diffusemap aircraft/common/radiator
+	roughness 1.25
+	specularity 0.62
+	surface "metal"
+}

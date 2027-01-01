@@ -25,3 +25,5 @@ for f in $(git status --short $D | awk '{print $2}' | grep '\.mat$' | grep -v '/
 $P $A/../../tools/aircraftfu/convert/acocclusion.py gotha-g5
 $P $A/../../tools/aircraftfu/convert/acthin.py gotha-g5
 git status --short
+# the materials that it shares with others, in place of its own copies
+python3 -I -B "$(git rev-parse --show-toplevel)/scripts/aces/accommon.py"

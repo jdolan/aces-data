@@ -1,8 +1,0 @@
-{
-	diffusemap aircraft/raf-se5a/brushed_brass2
-	roughness 1.25
-	specularity 3
-	normalmap aircraft/raf-se5a/brushed_brass2_norm
-	specularmap aircraft/raf-se5a/brushed_brass2_spec
-	surface "metal"
-}

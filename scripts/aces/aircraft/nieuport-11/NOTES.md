@@ -30,7 +30,7 @@ on main. (Since: `finishes.py` paints it at every run, in the woods that make th
 from before the deck (`git show 8198b6f9:target/aces/models/aircraft/nieuport-11/nieuport-11.obj`, and `tail.obj`) in place for that one
 step, restore the current ones, then `mend_skin.py`, `acdetail.py classes`, `acdetail.py build ... texture`, `acbleed.py`.
 
-**Tried, and no good:** cowl base at 92 read white, at 48 too dull (now 64, shine 68); shared `materials/casting` on the
+**Tried, and no good:** cowl base at 92 read white, at 48 too dull (now 64, shine 68); shared `aircraft/common/casting` on the
 cabane and legs read black; splitting tyre from cover by mean radius saw-toothed (split at a vertex ring, `TYRE = 0.215`);
 shading redrawn roundels by the old paint left a halo; a streak guard at 2.6 never fired (1.0 does).
 

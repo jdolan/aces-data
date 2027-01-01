@@ -19,3 +19,5 @@ $PY "$A/aclewis.py" airco-dh2
 $PY "$A/../../tools/aircraftfu/convert/acocclusion.py" airco-dh2
 # last, what each part hides of itself goes (NOTES.md): 111,731 triangles to 110,384
 $PY "$A/../../tools/aircraftfu/convert/acthin.py" airco-dh2
+# the materials that it shares with others, in place of its own copies
+python3 -I -B "$(git rev-parse --show-toplevel)/scripts/aces/accommon.py"

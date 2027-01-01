@@ -26,7 +26,7 @@ TWIN = 0.05                     # a twin mount's two guns are alike to within th
 ALLOY = (54.0, 53.0, 52.0)      # cast aluminium, the shared casting's own colour: the engine in one finish
 # The metals that the aircraft share (materials.py), which a part wears by name: a finish that Jay tunes reaches them.
 # The airscrews' flanges, the small nuts and the guns' steel; the castings, pipes and fittings; the filler caps; the tyres.
-BLUED, CAST, BRASS, RUBBER = 'materials/gunsteel', 'materials/casting', 'materials/brass', 'materials/rubber'
+BLUED, CAST, BRASS, RUBBER = 'aircraft/common/gunsteel', 'aircraft/common/casting', 'aircraft/common/brass', 'aircraft/common/rubber'
 STEEL, SHINE = (20.0, 21.0, 23.0), (56.0, 58.0, 62.0)       # the jacket's steel, as dark as the D.III's Spandau
 PLY = 0.02                      # a propeller's plies, in metres
 
@@ -375,7 +375,7 @@ def pieces(places):
 
 def tile_of(material, tile=None):
     """The metres that one repeat of a material covers, along u and v: a shared material's are its own."""
-    if material.startswith('materials/'):
+    if material.startswith('aircraft/common/'):
         return SHARED[material.split('/')[1]][1]
     return (tile or TILE,) * 2
 

@@ -40,7 +40,7 @@ spec.loader.exec_module(hp)
 FOLDER = os.path.normpath(os.path.join(SCRIPTS, '..', '..', 'target', 'aces', 'models', 'aircraft', 'breguet-14'))
 M = 'aircraft/breguet-14/'
 SKIN = M + 'texture'
-SPRUCE, CASTING, RUBBER, RADIATOR = 'woods/spruce', 'materials/casting', 'materials/rubber', 'materials/radiator'
+SPRUCE, CASTING, RUBBER, RADIATOR = 'aircraft/common/spruce', 'aircraft/common/casting', 'aircraft/common/rubber', 'aircraft/common/radiator'
 COWL, STRUT, EXHAUST, COVER, PROPELLER = M + 'cowl', M + 'strut', M + 'exhaust', M + 'cover', M + 'propeller'
 BELLY, DECK = M + 'belly', M + 'deck'
 

@@ -15,7 +15,7 @@ import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__))
 PATH = os.path.abspath(os.path.join(HERE, '..', '..', '..', '..', 'target', 'aces', 'models', 'aircraft',
                                     'albatros-d5', 'wheels.obj'))
-TYRES = 'materials/rubber'
+TYRES = 'aircraft/common/rubber'
 
 
 def main():

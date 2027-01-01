@@ -33,3 +33,5 @@ fi
 "$PYTHON" -I "$Q/tools/aircraftfu/convert/acocclusion.py" $NAME
 # and what each part hides of itself goes (NOTES.md): 118,905 triangles to 114,206, a minute of the GPU
 "$PYTHON" -I "$Q/tools/aircraftfu/convert/acthin.py" $NAME
+# the materials that it shares with others, in place of its own copies
+python3 -I -B "$(git rev-parse --show-toplevel)/scripts/aces/accommon.py"

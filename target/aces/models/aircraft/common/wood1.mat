@@ -1,0 +1,7 @@
+{
+	diffusemap aircraft/common/wood1
+	roughness 1.5
+	specularity 3.25
+	normalmap aircraft/common/wood1_norm
+	specularmap aircraft/common/wood1_spec
+}

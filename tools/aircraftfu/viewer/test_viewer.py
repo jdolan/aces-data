@@ -239,9 +239,9 @@ class MaterialTest(unittest.TestCase):
     with tempfile.TemporaryDirectory() as root:
       directory = Path(root) / "models" / "aircraft" / "x"
       directory.mkdir(parents=True)
-      (directory / "boards.mat").write_text("{\n\tdiffusemap woods/pine\n}\n")
+      (directory / "boards.mat").write_text("{\n\tdiffusemap aircraft/common/pine\n}\n")
       (directory / "glass.mat").write_text('{\n\tdiffusemap aircraft/x/glass\n\tsurface "blend_100"\n}\n')
-      self.assertEqual(viewer.model_material("aircraft/x/boards", [root]), ("woods/pine", False))
+      self.assertEqual(viewer.model_material("aircraft/x/boards", [root]), ("aircraft/common/pine", False))
       self.assertEqual(viewer.model_material("aircraft/x/glass", [root]), ("aircraft/x/glass", True))
       self.assertEqual(viewer.model_material("aircraft/x/skin", [root]), ("aircraft/x/skin", False))
       self.assertEqual(viewer.draw_mode("aircraft/x/glass", [root]), "blend")

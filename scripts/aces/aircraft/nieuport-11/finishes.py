@@ -45,8 +45,8 @@ painters.FOLDER, painters.M = FOLDER, M                   # its propeller's pict
 painters.FINISH = dict(painters.FINISH, propeller=(0.75, 3.0))
 SKIN, ENGINE = M + 'texture', M + 'rhone9c'
 X, UP, ACROSS = 0, 1, 2                         # an OBJ's axes: toward the nose, up, toward a wing
-CAST, BLUED, RUBBER, SPRUCE = 'materials/casting', 'materials/gunsteel', 'materials/rubber', 'woods/spruce'
-BRASS, IRON = 'materials/brass', 'materials/engine'
+CAST, BLUED, RUBBER, SPRUCE = 'aircraft/common/casting', 'aircraft/common/gunsteel', 'aircraft/common/rubber', 'aircraft/common/spruce'
+BRASS, IRON = 'aircraft/common/brass', 'aircraft/common/engine'
 SPUN = 0.5                                      # metres to one repeat of the cowl's aluminium
 ROUND = 6 * SPUN / (2 * np.pi)                  # the radius that it is wrapped at: six repeats about the nose
 # the cowl's and the tubes' finish: roughness and specularity. Both are bare metal, which mirrors the sky

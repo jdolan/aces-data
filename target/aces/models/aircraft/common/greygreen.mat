@@ -1,0 +1,7 @@
+{
+	diffusemap aircraft/common/greygreen
+	roughness 1
+	specularity 3
+	normalmap aircraft/common/greygreen_norm
+	specularmap aircraft/common/greygreen_spec
+}

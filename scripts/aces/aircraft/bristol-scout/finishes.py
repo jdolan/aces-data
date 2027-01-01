@@ -42,7 +42,7 @@ FOLDER = os.path.normpath(os.path.join(SCRIPTS, '..', '..', 'target', 'aces', 'm
 M = 'aircraft/bristol-scout/'
 painters.FOLDER, painters.M = FOLDER, M                   # its propeller's picture, written here
 X, UP, ACROSS = 0, 1, 2                         # an OBJ's axes: toward the nose, up, toward a wing
-CAST, BLUED, RUBBER, SPRUCE = 'materials/casting', 'materials/gunsteel', 'materials/rubber', 'woods/spruce'
+CAST, BLUED, RUBBER, SPRUCE = 'aircraft/common/casting', 'aircraft/common/gunsteel', 'aircraft/common/rubber', 'aircraft/common/spruce'
 # the sheets whose faces are looked at: the material that wears each, and the source's texture
 SHEETS = {M + 'bristol1': 'Bristol1.png', M + 'bristol2': 'Bristol2.png', M + 'bscoutcp': 'BScoutCp.png',
           M + 'cockpitmisc': 'cockpitMisc.png', M + 'lewis3': 'Lewis3.png'}

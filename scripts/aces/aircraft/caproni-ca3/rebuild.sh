@@ -9,3 +9,5 @@ PYTHON=${ACES_PYTHON:-/Users/jdolan/Coding/quetoo/src/tools/.venv/bin/python3}
 "$HERE/polish.sh"
 "$PYTHON" -I -B "$HERE/../../../../tools/aircraftfu/convert/acocclusion.py" caproni-ca3
 "$PYTHON" -I -B "$HERE/../../../../tools/aircraftfu/convert/acthin.py" caproni-ca3
+# the materials that it shares with others, in place of its own copies
+python3 -I -B "$(git rev-parse --show-toplevel)/scripts/aces/accommon.py"

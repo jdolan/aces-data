@@ -10,3 +10,5 @@ PY="${ACES_PYTHON:-python3} -I"
 $PY scripts/aces/aircraft/siemens-schuckert-d4/slits.py
 $PY tools/aircraftfu/convert/acthin.py siemens-schuckert-d4 --join
 git status --short
+# the materials that it shares with others, in place of its own copies
+python3 -I -B "$(git rev-parse --show-toplevel)/scripts/aces/accommon.py"

@@ -1,0 +1,5 @@
+{
+	diffusemap aircraft/common/compass-rose
+	roughness 2
+	specularity 1.5
+}

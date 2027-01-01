@@ -48,7 +48,7 @@ FOLDER = os.path.normpath(os.path.join(SCRIPTS, '..', '..', 'target', 'aces', 'm
 M = 'aircraft/airco-dh2/'
 SKIN = M + 'texture'
 X, UP, ACROSS = 0, 1, 2                         # an OBJ's axes: toward the nose, up, toward a wing
-CAST, BLUED, RUBBER, SPRUCE = 'materials/casting', 'materials/gunsteel', 'materials/rubber', 'woods/spruce'
+CAST, BLUED, RUBBER, SPRUCE = 'aircraft/common/casting', 'aircraft/common/gunsteel', 'aircraft/common/rubber', 'aircraft/common/spruce'
 GRAIN = 1.6                                     # metres to one repeat of the shared spruce (woods.py)
 COVER = 0.262                                   # a wheel's cover reaches this far from its axle; the tyre lies beyond
 BLADE = (1.3, 0.3)                              # the propeller's chart: a blade's length and its width, in metres
@@ -287,11 +287,11 @@ def skid():
     """The tail skid's varnish: the shared spruce, darkened and browned, the replicas' skids (NX292EM, 5964) being
     stained a deep brown and not the pale honey of their struts. The relief and shine are the spruce's own."""
     from PIL import Image
-    spruce = os.path.join(FOLDER, '..', '..', 'woods', 'spruce.jpg')
+    spruce = os.path.join(FOLDER, '..', 'common', 'spruce.jpg')
     a = np.asarray(Image.open(spruce).convert('RGB'), float) * (0.50, 0.40, 0.34)
     Image.fromarray(np.clip(a + 0.5, 0, 255).astype(np.uint8)).save(os.path.join(FOLDER, 'skid.jpg'), quality=92)
     text = '{\n\tdiffusemap aircraft/airco-dh2/skid\n\troughness 1.25\n\tspecularity 3.25\n' \
-           '\tnormalmap woods/spruce_norm\n\tspecularmap woods/spruce_spec\n}\n'
+           '\tnormalmap aircraft/common/spruce_norm\n\tspecularmap aircraft/common/spruce_spec\n}\n'
     path = os.path.join(FOLDER, 'skid.mat')
     if not os.path.exists(path) or open(path).read() != text:
         open(path, 'w').write(text)

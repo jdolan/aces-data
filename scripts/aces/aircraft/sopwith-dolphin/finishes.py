@@ -48,11 +48,11 @@ painters.FOLDER, painters.M = FOLDER, M                   # its helpers find thi
 PROPELLER = (0.5, 3.0)                    # the airscrew's roughness and specularity
 PLY = 0.028                                     # seven or so plies through the boss, as the photographs show
 X, UP, ACROSS = 0, 1, 2                         # an OBJ's axes: toward the nose, up, toward a wing
-BLUED, RUBBER, CORE, SPRUCE = 'materials/gunsteel', 'materials/rubber', 'materials/radiator', M + 'spruce'
+BLUED, RUBBER, CORE, SPRUCE = 'aircraft/common/gunsteel', 'aircraft/common/rubber', 'aircraft/common/radiator', M + 'spruce'
 # The struts' spruce, pale honey under a clear varnish as C3988's are (photos/sopwith-dolphin/
 # cosford-struts-fuselage-left.jpg): the shared spruce, browned by its varnish, read as mahogany beside them.
 HONEY = dict(woods.WOODS['spruce'], early=(190, 140, 70), late=(150, 105, 48))
-PINE = 'woods/pine'
+PINE = 'aircraft/common/pine'
 WOOD_TILE = 1.6                                 # metres to one repeat of a shared wood (woods.py)
 WIRE = 0.012                                    # a wire is no thicker than this, in metres
 
@@ -85,7 +85,7 @@ def paint(name):
 
 def spruce():
     """The struts' wood, a tile of this aircraft's own: woods.py's spruce in a paler colour."""
-    woods.OUT, woods.MAT = FOLDER, woods.MAT.replace('woods/%(name)s', M + '%(name)s')
+    woods.OUT, woods.MAT = FOLDER, woods.MAT.replace('aircraft/common/%(name)s', M + '%(name)s')
     woods.paint('spruce', HONEY)
 
 

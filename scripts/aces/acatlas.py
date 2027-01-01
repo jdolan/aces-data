@@ -352,7 +352,7 @@ def write_obj(path, name, tris, uv, origin, comment):
     for k, t in enumerate(tris):
         by_material[t.material].append(k)
     for material in sorted(by_material):
-        # a material of the aircraft's own, or a shared one's path, as woods/spruce
+        # a material of the aircraft's own, or a shared one's path, as aircraft/common/spruce
         faces.append('usemtl %s' % (material if '/' in material else 'aircraft/%s/%s' % (name, material)))
         for k in by_material[material]:
             t = tris[k]

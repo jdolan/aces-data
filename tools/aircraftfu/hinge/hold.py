@@ -9,9 +9,9 @@ assert '/models/aircraft/' in dst
 shutil.rmtree(dst, ignore_errors=True)
 os.makedirs(os.path.dirname(dst), exist_ok=True)
 shutil.copytree(src, dst)
-materials = os.path.join(dst[:dst.index('/models/') + len('/models')], 'materials')
+materials = os.path.join(dst[:dst.index('/models/') + len('/models')], 'aircraft', 'common')
 if not os.path.exists(materials):
-    os.symlink(os.path.join(src[:src.index('/models/') + len('/models')], 'materials'), materials)
+    os.symlink(os.path.join(src[:src.index('/models/') + len('/models')], 'aircraft', 'common'), materials)
 acthin.MODELS = src[:src.index('/models/') + len('/models')]
 for parent, hang in acthin.hinges(src).items():
     for model, pivot, axis, drive, travel in hang:

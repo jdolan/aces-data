@@ -1,0 +1,9 @@
+{
+	diffusemap aircraft/common/glass
+	roughness 0
+	specularity 6
+	surface "blend_100"
+	{
+		envmap sky
+	}
+}

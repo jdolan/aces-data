@@ -8,7 +8,7 @@
   1. Lower wings' undersides near the roots: grey mottle in shade. It is acdetail's rotary oil and down-facing grime (detail/bristol-scout.py: oil=0.2, GRIME=0.2); try oil=0.1 or `grime` per region.
   2. Aluminium fuselage panels still a little clouded, and read paler than the cowl in sun: panels.py METAL (112) and acdetail's wear on the `aluminium` class; the cowl's own tile is (92,94,95).
   3. The side Lewis and its mounting are retextured only. Hawker's 1611 (photos: raf100.jpg, period-hawker-1611.jpg) has a tube strut near the muzzle and a bracket on the upper longeron; the model has a blocky bracket. Needs geometry. The gun is on the port side slanting outward, as Hawker's: keep it (1264's is starboard, straight ahead).
-  4. Lewis pans smooth (no flutes), guns near black in shade: shared `materials/gunsteel`; an own gun picture would cure it.
+  4. Lewis pans smooth (no flutes), guns near black in shade: shared `aircraft/common/gunsteel`; an own gun picture would cure it.
   5. Wheel covers: a small square facet low on each (geometry from acround.py's re-mesh or the source's valve patch).
   6. propeller-hub.obj: round parts 1.6 and 2.4 mm off axis (the audit's shape line); acaxes.py untried.
   7. Pilot's torso ends in a cut edge above the decking: the shared pilot, not the Scout's files.

@@ -30,8 +30,8 @@ from wartime import Obj, FOLDER, M, ridge
 from acmaps import noise, write_material
 
 SKIN = M + 'texture'
-SPRUCE, GUNSTEEL, CASTING, RUBBER, RADIATOR = 'woods/spruce', 'materials/gunsteel', 'materials/casting', \
-    'materials/rubber', 'materials/radiator'
+SPRUCE, GUNSTEEL, CASTING, RUBBER, RADIATOR = 'aircraft/common/spruce', 'aircraft/common/gunsteel', 'aircraft/common/casting', \
+    'aircraft/common/rubber', 'aircraft/common/radiator'
 # the metres that one repeat of each shared picture covers (woods.py's TILE_CM, materials.py's FINISH)
 EXHAUST = M + 'exhaust'                 # the pipes' own: burnt, rusted steel (fittings.py paints it)
 TILE = {SPRUCE: (1.6, 1.6), GUNSTEEL: (0.25, 0.25), CASTING: (0.25, 0.25), EXHAUST: (0.25, 0.25), RUBBER: (0.2, 0.2), RADIATOR: (0.098, 0.097)}

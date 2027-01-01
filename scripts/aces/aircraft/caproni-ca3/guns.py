@@ -24,7 +24,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(HERE), 'handley-page-o400'))
 from wartime import Obj
 
 FOLDER = os.path.normpath(os.path.join(HERE, '..', '..', '..', '..', 'target', 'aces', 'models', 'aircraft', 'caproni-ca3'))
-GUN, STEEL = 'aircraft/caproni-ca3/gunsteel', 'materials/gunsteel'
+GUN, STEEL = 'aircraft/caproni-ca3/gunsteel', 'aircraft/common/gunsteel'
 PLY = 'aircraft/caproni-ca3/ply'
 FLOOR = -0.48                                      # the nose's floor
 UNITS = 64

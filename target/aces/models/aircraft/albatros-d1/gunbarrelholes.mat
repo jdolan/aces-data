@@ -1,7 +1,0 @@
-{
-	diffusemap aircraft/albatros-d1/gunbarrelholes
-	roughness 0
-	specularity 2
-	surface "alpha_test metal"
-	alpha_test 0.5
-}

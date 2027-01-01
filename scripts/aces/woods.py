@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-The woods that the aircraft share: target/aces/models/woods/<name>.jpg, its normal and specular maps and
+The woods that the aircraft share: target/aces/models/aircraft/common/<name>.jpg, its normal and specular maps and
 its .mat, each a tile that repeats without a seam, its grain along u, TILE_CM centimetres each way.
 
     woods.py [NAME ...]
@@ -20,7 +20,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import acsaved
 
 ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
-OUT = os.path.join(ROOT, 'target', 'aces', 'models', 'woods')
+OUT = os.path.join(ROOT, 'target', 'aces', 'models', 'aircraft', 'common')
 
 SIZE = 2048
 TILE_CM = 160.0         # 12.8 texels a centimetre
@@ -37,11 +37,11 @@ WOODS = {
 }
 
 MAT = """{
-	diffusemap woods/%(name)s
+	diffusemap aircraft/common/%(name)s
 	roughness 1.25
 	specularity 3.25
-	normalmap woods/%(name)s_norm
-	specularmap woods/%(name)s_spec
+	normalmap aircraft/common/%(name)s_norm
+	specularmap aircraft/common/%(name)s_spec
 }
 """
 
@@ -108,8 +108,8 @@ def paint(name, spec):
     Image.fromarray(np.rint(spec_map).astype(np.uint8), 'RGBA').save(path + '_spec.png', optimize=True)
     with open(path + '.mat', 'w') as f:
         f.write(MAT % dict(name=name))
-    acsaved.keep('woods')           # the finish Jay saved
-    print('wrote woods/%s: %dx%d, %.1f texels a cm' % (name, SIZE, SIZE, SIZE / TILE_CM))
+    acsaved.keep('common')           # the finish Jay saved
+    print('wrote aircraft/common/%s: %dx%d, %.1f texels a cm' % (name, SIZE, SIZE, SIZE / TILE_CM))
 
 
 if __name__ == '__main__':

@@ -1,9 +1,0 @@
-{
-	diffusemap aircraft/raf-se5a/glass_ffffff
-	roughness 0
-	specularity 6
-	surface "blend_100"
-	{
-		envmap sky
-	}
-}

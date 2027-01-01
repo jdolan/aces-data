@@ -1,0 +1,8 @@
+{
+	diffusemap aircraft/common/ring
+	roughness 1
+	specularity 1
+	normalmap aircraft/common/ring_norm
+	specularmap aircraft/common/ring_spec
+	surface "metal"
+}

@@ -24,7 +24,7 @@ the nose (riveted cowl, radiator core, dark exhausts, red-brown propeller, beige
 **Tried, and no good:**
 - Inpainting the source's V-and-bird as a livery step: left a ghost in the relief. It is painted out in `plain.py` instead.
 - Grain added to the inpainted patch: showed as a V of speckle (the source is flat colour).
-- Exhaust at a warm dark brown (58,47,40): salmon in the sun. `materials/casting` on the propeller boss: reads as stone.
+- Exhaust at a warm dark brown (58,47,40): salmon in the sun. `aircraft/common/casting` on the propeller boss: reads as stone.
 - `trous` in the recipe's DROPS: the tail's and ailerons' holes need it on the skin.
 
 **Decisions that must survive:**

@@ -1,0 +1,7 @@
+{
+	diffusemap aircraft/common/sopwith-cockpit
+	roughness 1
+	specularity 1.5
+	surface "alpha_test"
+	alpha_test 0.5
+}

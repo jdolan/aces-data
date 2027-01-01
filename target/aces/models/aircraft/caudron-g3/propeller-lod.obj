@@ -448,7 +448,7 @@ vn -0.99325 -0.03274 0.11131
 vn 0.42095 -0.02887 -0.90662
 vn -0.08104 -0.05977 0.99492
 vn -0.92901 0.02905 0.36890
-usemtl aircraft/caudron-g3/propeller
+usemtl aircraft/common/caudron-propeller
 f 26/26/1 5/5/2 27/27/3
 f 9/9/4 30/30/5 10/10/6
 f 15/15/7 13/13/8 7/7/9

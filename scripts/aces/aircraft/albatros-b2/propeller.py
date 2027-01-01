@@ -7,7 +7,7 @@ texture of the propeller's own, and that texture is painted from where each texe
 acpainters.py's `propeller()` and `raster()` do): plies of two woods, 2 cm each, stacked along the shaft and cut
 through by the blade's shape, their growth rings and fibres along the blade, under a satin varnish. The hub is made
 anew about the axis: a round wooden boss that the blades run into, wearing the same wood, and on it in the shared
-blued steel (materials/gunsteel) a round plate with eight nuts, the shaft's collar, and a plate behind.
+blued steel (aircraft/common/gunsteel) a round plate with eight nuts, the shaft's collar, and a plate behind.
 
 A second run changes no byte: the blades' strips come from their corners and normals, not from the texture
 coordinates that this script wrote, and the hub is written from nothing.
@@ -25,7 +25,7 @@ from acmaps import noise, write_material
 
 FOLDER = os.path.normpath(os.path.join(HERE, '..', '..', '..', '..', 'target', 'aces', 'models', 'aircraft', 'albatros-b2'))
 M = 'aircraft/albatros-b2/'
-WOOD, STEEL = M + 'propeller', 'materials/gunsteel'
+WOOD, STEEL = M + 'propeller', 'aircraft/common/gunsteel'
 X, UP, ACROSS = 0, 1, 2         # an OBJ's axes: toward the nose, up, toward a wing
 W, H = 2048, 1024               # the texture
 PLY, RING = 0.02, 0.0035        # a ply and a growth ring in it, in metres along the shaft

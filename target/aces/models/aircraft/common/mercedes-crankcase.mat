@@ -1,0 +1,6 @@
+{
+	diffusemap aircraft/common/mercedes-crankcase
+	roughness 1.25
+	specularity 2
+	surface "metal"
+}

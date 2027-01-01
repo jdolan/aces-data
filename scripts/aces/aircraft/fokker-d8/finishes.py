@@ -47,8 +47,8 @@ SIZE = 2048
 TUBE = 'aircraft/%s/tube' % AIRCRAFT
 MOVES = {
     'strut': (TUBE, (0.25, 0.25)),
-    'tyre': ('materials/rubber', materials.FINISH['rubber'][1]),
-    'fittings': ('materials/casting', materials.FINISH['casting'][1]),
+    'tyre': ('aircraft/common/rubber', materials.FINISH['rubber'][1]),
+    'fittings': ('aircraft/common/casting', materials.FINISH['casting'][1]),
 }
 # The tubes' paint: a dark grey-green coat on steel tube, satin, as the cabane and undercarriage of the fuselage
 # at Trento are (photos/fokker-d8/trento-nose-propeller-undercarriage.jpg), not the cowl's olive, which the
@@ -152,7 +152,7 @@ def skid():
         for line in body:
             if line.startswith('usemtl '):
                 material = line.split()[1]
-            if line.startswith('f ') and material == 'woods/spruce':
+            if line.startswith('f ') and material == 'aircraft/common/spruce':
                 corners = [c.split('/') for c in line.split()[1:]]
                 for c, at in zip(corners, painters.box(v[[int(c[0]) - 1 for c in corners]], (0.4, 0.4))):
                     fresh.append('vt %.5f %.5f' % tuple(at))
@@ -182,7 +182,7 @@ def guns():
         for line in body:
             if line.startswith('usemtl '):
                 material = line.split()[1]
-            if line.startswith('f ') and material == 'aircraft/albatros-d3/spandau':
+            if line.startswith('f ') and material == 'aircraft/common/spandau':
                 corners = [c.split('/') for c in line.split()[1:]]
                 q = v[[int(c[0]) - 1 for c in corners]]
                 across = np.abs(np.cross(q[1] - q[0], q[2] - q[0]))
@@ -236,7 +236,7 @@ def bolts():
         kept.append(line)
     if new:
         kept = [s for i, s in enumerate(kept) if not (s.startswith('usemtl ') and materials.emptied(kept, i))]
-        rewood.write_obj(path, kept, rest, vts, fresh, {'materials/casting': new})
+        rewood.write_obj(path, kept, rest, vts, fresh, {'aircraft/common/casting': new})
         print('propeller-hub.obj: %d faces of the bolts' % len(new))
 
 

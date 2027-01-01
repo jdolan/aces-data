@@ -1,7 +1,0 @@
-{
-	diffusemap aircraft/caudron-g3/alt
-	roughness 0
-	specularity 2
-	normalmap aircraft/caudron-g3/alt_norm
-	specularmap aircraft/caudron-g3/alt_spec
-}

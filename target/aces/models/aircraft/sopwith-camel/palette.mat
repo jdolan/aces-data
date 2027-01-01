@@ -1,6 +1,0 @@
-{
-	diffusemap aircraft/sopwith-camel/palette
-	roughness 0
-	specularity 3.5
-	specularmap aircraft/sopwith-camel/palette_spec
-}

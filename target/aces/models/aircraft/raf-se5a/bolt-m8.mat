@@ -1,7 +1,0 @@
-{
-	diffusemap aircraft/raf-se5a/bolt-m8
-	roughness 1.25
-	specularity 2.75
-	normalmap aircraft/raf-se5a/bolt-m8_norm
-	specularmap aircraft/raf-se5a/bolt-m8_spec
-}

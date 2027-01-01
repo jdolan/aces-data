@@ -18,7 +18,7 @@ sys.path.insert(0, os.path.normpath(os.path.join(HERE, '..', '..')))
 import rewood
 
 for name in ('caudron-g3', 'caudron-g4'):
-    rewood.RECIPES[name] = [dict(material='aircraft/%s/texture' % name, to='woods/spruce', wood='spruce',
+    rewood.RECIPES[name] = [dict(material='aircraft/%s/texture' % name, to='aircraft/common/spruce', wood='spruce',
                                  struts=True)]
 
 WIRE = 0.015

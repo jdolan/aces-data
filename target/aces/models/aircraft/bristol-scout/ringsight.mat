@@ -1,7 +1,0 @@
-{
-	diffusemap aircraft/bristol-scout/ringsight
-	roughness 2
-	specularity 2
-	surface "alpha_test"
-	alpha_test 0.5
-}

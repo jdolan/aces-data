@@ -43,12 +43,12 @@ painters.FOLDER, painters.M = FOLDER, M
 sys.path.insert(0, HERE)
 import board
 X, UP, ACROSS = painters.X, painters.UP, painters.ACROSS
-BLUED, CAST, RUBBER, COPPER, STEEL = painters.BLUED, painters.CAST, painters.RUBBER, 'materials/copper', 'materials/steel'
+BLUED, CAST, RUBBER, COPPER, STEEL = painters.BLUED, painters.CAST, painters.RUBBER, 'aircraft/common/copper', 'aircraft/common/steel'
 
 # Each material's roughness and specularity. surfaces/sopwith-snipe.py holds the same.
 FINISH = {'strut': (1.0, 1.5), 'disc': (1.0, 1.25), 'skid': (1.0, 2.5),
           'propeller': (0.75, 3.0), 'vickers': (0.7, 2.0), 'hub': (0.5, 2.5)}
-SPRUCE, WOOD_TILE = 'woods/spruce', 1.6     # woods.py's tile, in metres
+SPRUCE, WOOD_TILE = 'aircraft/common/spruce', 1.6     # woods.py's tile, in metres
 painters.FINISH = dict(painters.FINISH, **FINISH)
 # what each one's shine is multiplied by, to make its specularmap's reflectance (acpainters.write_scaled)
 painters.GAIN = dict(painters.GAIN, **{'strut': 1.25, 'disc': 1.0, 'skid': 1.0, 'propeller': 1.25, 'vickers': 1.5, 'hub': 2.0})

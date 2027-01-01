@@ -1,0 +1,6 @@
+{
+	diffusemap aircraft/common/manifold
+	roughness 1.25
+	specularity 1.5
+	surface "metal"
+}

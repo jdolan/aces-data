@@ -23,7 +23,7 @@ import rewood
 
 FOLDER = os.path.normpath(os.path.join(HERE, '..', '..', '..', '..', 'target', 'aces', 'models', 'aircraft', 'fokker-e3'))
 M = 'aircraft/fokker-e3/'
-RUBBER = 'materials/rubber'
+RUBBER = 'aircraft/common/rubber'
 SIDES, ROUND = 64, 16           # a tyre's sides about its axle, and about its own section
 TILE = 0.25                     # metres to one repeat of the rubber
 RIM = 0.025                     # how thick a tail surface is, in metres

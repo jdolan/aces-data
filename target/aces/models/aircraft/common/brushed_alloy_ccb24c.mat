@@ -1,0 +1,8 @@
+{
+	diffusemap aircraft/common/brushed_alloy_ccb24c
+	normalmap aircraft/common/brushed_alloy_ccb24c_norm
+	roughness 1.5
+	specularity 2.25
+	specularmap aircraft/common/brushed_alloy_ccb24c_spec
+	surface "metal"
+}

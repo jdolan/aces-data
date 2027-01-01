@@ -1,7 +1,0 @@
-{
-	diffusemap aircraft/airco-dh2/coaming
-	normalmap aircraft/airco-dh2/coaming_norm
-	specularmap aircraft/airco-dh2/coaming_spec
-	roughness 1
-	specularity 1.25
-}

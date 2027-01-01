@@ -1,6 +1,0 @@
-{
-	diffusemap aircraft/fokker-d8/gunsteel
-	roughness 0.7
-	specularity 2
-	surface "metal"
-}

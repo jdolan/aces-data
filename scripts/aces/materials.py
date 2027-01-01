@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-The metals and other surfaces that the aircraft share: target/aces/models/materials/<name>.jpg, its normal and
+The metals and other surfaces that the aircraft share: target/aces/models/aircraft/common/<name>.jpg, its normal and
 specular maps and its .mat, each a tile. An aircraft uses one as it uses a wood (woods.py), by name, so that a finish
 changed here or saved from the viewer reaches every aircraft that wears it.
 
@@ -24,7 +24,7 @@ from acmaps import noise, write_material
 import acsaved
 
 MODELS = os.path.join(HERE, '..', '..', 'target', 'aces', 'models')
-OUT = os.path.join(MODELS, 'materials')
+OUT = os.path.join(MODELS, 'aircraft', 'common')
 
 # each material: its roughness and specularity, and the metres that one repeat of its picture covers
 FINISH = {
@@ -55,7 +55,7 @@ def copied(name, source):
             shutil.copyfile(path, to)
     r, s = FINISH[name][0]
     with open(os.path.join(OUT, name + '.mat'), 'w') as f:
-        f.write('{\n\tdiffusemap materials/%s\n\troughness %g\n\tspecularity %g\n}\n' % (name, r, s))
+        f.write('{\n\tdiffusemap aircraft/common/%s\n\troughness %g\n\tspecularity %g\n}\n' % (name, r, s))
 
 
 def computed(name, colour, height, shine, gloss):
@@ -63,7 +63,7 @@ def computed(name, colour, height, shine, gloss):
     gloss = np.broadcast_to(gloss, shine.shape[:2]).astype(np.float64)
     exponent = (1 + FINISH[name][0][1] * gloss / 255) ** 4
     shine = shine * (GAIN[name] * (8 / (exponent + 2)) ** (1 / 2.2))[..., None]     # the reflectance, as the engine reads it
-    write_material(OUT, 'materials/', name, colour, height, shine, gloss, FINISH[name][0])
+    write_material(OUT, 'aircraft/common/', name, colour, height, shine, gloss, FINISH[name][0])
 
 
 def flat(rgb, tone):
@@ -104,7 +104,7 @@ def write():
     wall = np.clip((r - 0.55) / 0.35, 0, 1)
     computed('radiator', np.array((7.0, 6.0, 5.0)) + wall[..., None] * np.array((50.0, 36.0, 22.0)), 1.2 * wall,
              8 + 30 * wall, 200)
-    acsaved.keep('materials')       # the finishes Jay saved
+    acsaved.keep('common')       # the finishes Jay saved
 
 
 def emptied(lines, i):
@@ -146,9 +146,9 @@ def assign(aircraft, source, name):
         kept = [l for i, l in enumerate(kept) if not (l.startswith('usemtl ') and emptied(kept, i))]
         while kept and not kept[-1]:
             kept.pop()
-        open(path, 'w').write('\n'.join(kept + mapped + ['usemtl materials/' + name] + moved) + '\n')
+        open(path, 'w').write('\n'.join(kept + mapped + ['usemtl aircraft/common/' + name] + moved) + '\n')
         total += len(moved)
-    print('%d faces to materials/%s' % (total, name))
+    print('%d faces to aircraft/common/%s' % (total, name))
 
 
 def main():

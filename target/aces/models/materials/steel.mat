@@ -1,6 +1,0 @@
-{
-	diffusemap materials/steel
-	roughness 0.38
-	specularity 2.07
-	surface "metal"
-}

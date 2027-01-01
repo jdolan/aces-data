@@ -34,13 +34,13 @@ RECIPES = {
         # cockpit alone, so it takes a material of its own name, which model.cfg can list as internal.
         dict(material='aircraft/spad-s7/panel', to='aircraft/spad-s7/boards', wood='pine', grain=ACROSS),
         # The cockpit's walls where they are wood, most of them a single column of texels.
-        dict(material='aircraft/spad-s7/interior', to='woods/pine', wood='pine', painted=True),
+        dict(material='aircraft/spad-s7/interior', to='aircraft/common/pine', wood='pine', painted=True),
         # The interplane and cabane struts, a few pixels each of the airframe's skin.
-        dict(material='aircraft/spad-s7/texture', to='woods/spruce', wood='spruce', struts=True),
+        dict(material='aircraft/spad-s7/texture', to='aircraft/common/spruce', wood='spruce', struts=True),
     ],
     'nieuport-11': [
         # The interplane and cabane struts, a few pixels each of the airframe's skin.
-        dict(material='aircraft/nieuport-11/texture', to='woods/spruce', wood='spruce', struts=True),
+        dict(material='aircraft/nieuport-11/texture', to='aircraft/common/spruce', wood='spruce', struts=True),
     ],
 }
 
@@ -367,7 +367,7 @@ def main():
     for path in sorted(glob.glob(os.path.join(directory, '*.obj'))):
         rewood(path, name, moved)
     for rule in RECIPES[name]:
-        if rule['to'] != 'woods/' + rule['wood']:
+        if rule['to'] != 'aircraft/common/' + rule['wood']:
             alias(rule['to'], rule['wood'])
         print('%s: %d faces from %s to %s' % (name, moved[rule['material']], rule['material'], rule['to']))
 

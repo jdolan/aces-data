@@ -1,0 +1,6 @@
+{
+	diffusemap aircraft/common/aluminium
+	roughness 0.54
+	specularity 2.75
+	surface "metal"
+}

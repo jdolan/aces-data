@@ -1,0 +1,7 @@
+{
+	diffusemap aircraft/common/gunbarrelholes
+	roughness 1.52
+	specularity 3.5
+	surface "alpha_test metal"
+	alpha_test 0.5
+}

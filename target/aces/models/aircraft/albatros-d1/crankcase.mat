@@ -1,6 +1,0 @@
-{
-	diffusemap aircraft/albatros-d1/crankcase
-	roughness 1.25
-	specularity 2
-	surface "metal"
-}

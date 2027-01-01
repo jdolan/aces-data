@@ -1,7 +1,7 @@
 {
-	diffusemap woods/pine
+	diffusemap aircraft/common/pine
 	roughness 1.25
 	specularity 3.25
-	normalmap woods/pine_norm
+	normalmap aircraft/common/pine_norm
 	specularmap aircraft/caudron-g3/bulkhead
 }

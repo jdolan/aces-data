@@ -53,7 +53,7 @@ AHEAD, ABOVE, LEFT = np.eye(3)
 INSET, FROM_X = 0.008, 6.5
 GONE = (M + 'cabin', M + 'dials', M + 'glass')
 WITHIN = {M + 'fittings': ((7.40, -1.26, -0.90), (9.70, 0.02, 0.90)),
-          'materials/casting': ((7.40, -1.70, -0.70), (9.70, -0.10, 0.70)),
+          'aircraft/common/casting': ((7.40, -1.70, -0.70), (9.70, -0.10, 0.70)),
           M + 'fuselage': ((7.40, -1.30, -0.70), (9.70, -0.10, 0.70))}
 STALE = ('dials.jpg', 'dials_norm.jpg', 'dials_spec.png', 'dials.mat')      # the dials' pictures, which nothing wears
 INTERNAL = ('airtemp', 'asi', 'compass', 'rpm', 'yoke')     # the Gotha's faces: for the aircraft's own pilot alone
@@ -475,8 +475,8 @@ def door(build):
         build.box(M + 'panel', [p - wide, p + wide, p + wide + 0.02 * AHEAD, p - wide + 0.02 * AHEAD],
                   [q - wide, q + wide, q + wide + 0.02 * AHEAD, q - wide + 0.02 * AHEAD], wrapped(0.5))
     knob = np.array((x, -0.72, half - 0.07))
-    build.tube('materials/brass', knob, knob + 0.045 * AHEAD, 0.009, 0.1, 6)
-    build.tube('materials/brass', knob + 0.045 * AHEAD, knob + 0.045 * AHEAD - 0.10 * LEFT, 0.009, 0.1, 6)
+    build.tube('aircraft/common/brass', knob, knob + 0.045 * AHEAD, 0.009, 0.1, 6)
+    build.tube('aircraft/common/brass', knob + 0.045 * AHEAD, knob + 0.045 * AHEAD - 0.10 * LEFT, 0.009, 0.1, 6)
 
 
 def bulkhead(build, hull, top):
@@ -532,7 +532,7 @@ def seats(build):
             0.06 * np.array((0.985, 0.17, 0.0)), rounded(0.42, 0.50, 0.19, 5), 0.02)
         for x in (8.24, 8.58):
             for side in (-0.17, 0.17):
-                build.tube('materials/steel', (x, FLOOR, z + side), (x, SEAT - 0.07, z + side), TUBE, 0.25, 6)
+                build.tube('aircraft/common/steel', (x, FLOOR, z + side), (x, SEAT - 0.07, z + side), TUBE, 0.25, 6)
 
 
 class Gotha:
@@ -583,15 +583,15 @@ def controls(build, gotha):
     deep = (p[:, X].max() - p[:, X].min()) * size
     for z in PILOTS:
         gotha.place(build, 'yoke', np.array((x, y, z)), size, quarter, rim, hub)
-        build.beam('materials/steel', np.array((x + deep - 0.01, y, z)), np.array((x + deep + 0.10, FLOOR, z)),
+        build.beam('aircraft/common/steel', np.array((x + deep - 0.01, y, z)), np.array((x + deep + 0.10, FLOOR, z)),
                    [np.array(q) for q in ((-0.02, 0, -0.03), (-0.02, 0, 0.03), (0.03, 0, 0.03), (0.03, 0, -0.03))], wrapped(0.25))
     top = SEAT + 0.10
     build.slab(M + 'panel', np.array((8.46, FLOOR, -0.085)), 0.34 * AHEAD, 0.17 * LEFT, (top - FLOOR) * ABOVE, wrapped(0.5))
     for k, z in enumerate((-0.054, -0.018, 0.018, 0.054)):
         foot = np.array((8.60, top, z))
         knob = foot + np.array((0.05 + 0.02 * (k % 2), 0.17, 0.0))
-        build.tube('materials/steel', foot, knob, 0.005, 0.25, 5)
-        build.tube('materials/brass', knob - 0.012 * ABOVE, knob + 0.018 * ABOVE, 0.014, 0.1, 6)
+        build.tube('aircraft/common/steel', foot, knob, 0.005, 0.25, 5)
+        build.tube('aircraft/common/brass', knob - 0.012 * ABOVE, knob + 0.018 * ABOVE, 0.014, 0.1, 6)
 
 
 def instruments(build, gotha, top):

@@ -48,7 +48,7 @@ def wrapped(name):
 
 
 def reassign(suffix, name, mapper, skip=(), only=None, pick=None):
-    """The faces of the skin's alias `suffix` (or of the material whose name is `suffix`) in every OBJ onto materials/`name`."""
+    """The faces of the skin's alias `suffix` (or of the material whose name is `suffix`) in every OBJ onto aircraft/common/`name`."""
     source, total = ('%s_%s' % (SKIN, suffix) if '/' not in suffix else suffix), 0
     for path in sorted(glob.glob(os.path.join(FOLDER, '*.obj'))):
         if os.path.basename(path) in skip or (only and os.path.basename(path) not in only):
@@ -85,9 +85,9 @@ def reassign(suffix, name, mapper, skip=(), only=None, pick=None):
             kept.append(line)
         kept = [l for i, l in enumerate(kept)
                 if not l.startswith('usemtl ') or next((x for x in kept[i + 1:] if x[:2] == 'f ' or x[:7] == 'usemtl '), '')[:2] == 'f ']
-        rewood.write_obj(path, kept, rest, vts, fresh, {name if '/' in name else 'materials/' + name: moved})
+        rewood.write_obj(path, kept, rest, vts, fresh, {name if '/' in name else 'aircraft/common/' + name: moved})
         total += len(moved)
-    print('%d faces to materials/%s' % (total, name))
+    print('%d faces to aircraft/common/%s' % (total, name))
 
 
 WHEEL = (2.3687, -1.1919)      # a wheel's middle (x, up), both alike; the axle is across (z)
@@ -128,12 +128,12 @@ def carburettor(q):
 def alloy():
     """The crankcase's and the radiator's own material: the shared casting's picture lighter (not so far that the camshaft's cover reads white), a dusty aluminium
     (Vienna's B.II: the side radiators' slats and tanks are pale metal), its maps the shared one's."""
-    src = os.path.join(materials.MODELS, 'materials', 'casting.jpg')
+    src = os.path.join(materials.MODELS, 'aircraft', 'common', 'casting.jpg')
     pale = np.clip(np.asarray(rewood.Image.open(src).convert('RGB')).astype(np.float32) * 1.6, 0, 255).astype(np.uint8)
     rewood.Image.fromarray(pale).save(os.path.join(FOLDER, 'alloy.jpg'), quality=95, subsampling=0)
     (r, sp), _ = materials.FINISH['casting']
     with open(os.path.join(FOLDER, 'alloy.mat'), 'w') as f:
-        f.write('{\n\tdiffusemap %s\n\tnormalmap materials/casting_norm\n\tspecularmap materials/casting_spec\n'
+        f.write('{\n\tdiffusemap %s\n\tnormalmap aircraft/common/casting_norm\n\tspecularmap aircraft/common/casting_spec\n'
                 '\troughness %g\n\tspecularity %g\n}\n' % (ALLOY, r, sp))
 
 
@@ -145,13 +145,13 @@ def low(q):
 def legs():
     """The undercarriage's own material: the shared dull steel's picture a step lighter (the Sk 1's legs and covers are
     a mid grey; the shared one is near black in the fuselage's shade), its maps the shared one's."""
-    src = os.path.join(materials.MODELS, 'materials', 'gunsteel.jpg')
+    src = os.path.join(materials.MODELS, 'aircraft', 'common', 'gunsteel.jpg')
     grey = np.clip(np.asarray(rewood.Image.open(src).convert('RGB')).astype(np.float32) * 1.6, 0, 255).astype(np.uint8)
     rewood.Image.fromarray(grey).save(os.path.join(FOLDER, 'legs.jpg'), quality=95, subsampling=0)
     (r, sp), _ = materials.FINISH['gunsteel']
     with open(os.path.join(FOLDER, 'legs.mat'), 'w') as f:
         f.write('{\n\tdiffusemap %s\n\troughness %g\n\tspecularity %g\n'
-                '\tnormalmap materials/gunsteel_norm\n\tspecularmap materials/gunsteel_spec\n}\n' % (LEGS, r, sp))
+                '\tnormalmap aircraft/common/gunsteel_norm\n\tspecularmap aircraft/common/gunsteel_spec\n}\n' % (LEGS, r, sp))
 
 
 PIPES = 'aircraft/albatros-b2/exhaust'
@@ -160,25 +160,25 @@ PIPES = 'aircraft/albatros-b2/exhaust'
 def pipes():
     """The exhaust stubs' own material: the shared copper's picture gone dark and brown with heat, and plainer (Krakow's
     B.IIa has plain brown-rust pipes; the shared copper is a bright salmon, and speckled at this size), its maps the copper's."""
-    src = os.path.join(materials.MODELS, 'materials', 'copper.jpg')
+    src = os.path.join(materials.MODELS, 'aircraft', 'common', 'copper.jpg')
     rgb = np.asarray(rewood.Image.open(src).convert('RGB')).astype(np.float32)
     rgb = (0.3 * rgb + 0.7 * rgb.mean((0, 1))) * np.array((0.5, 0.42, 0.38), np.float32)
     rewood.Image.fromarray(np.clip(rgb, 0, 255).astype(np.uint8)).save(os.path.join(FOLDER, 'exhaust.jpg'), quality=95, subsampling=0)
     with open(os.path.join(FOLDER, 'exhaust.mat'), 'w') as f:
         f.write('{\n\tdiffusemap %s\n\troughness 0.5\n\tspecularity 1\n'
-                '\tnormalmap materials/copper_norm\n\tspecularmap materials/copper_spec\n}\n' % PIPES)
+                '\tnormalmap aircraft/common/copper_norm\n\tspecularmap aircraft/common/copper_spec\n}\n' % PIPES)
 
 
 def cowl():
     """The cowl's own material: the shared cast aluminium's picture, lighter and plainer (the Sk 1's nose is one pale grey
     all round; the casting's own is dark for a part in shade) and with a gentler relief, its maps the casting's."""
-    src = os.path.join(materials.MODELS, 'materials', 'casting.jpg')
+    src = os.path.join(materials.MODELS, 'aircraft', 'common', 'casting.jpg')
     grey = np.asarray(rewood.Image.open(src).convert('RGB')).astype(np.float32) * 1.6
     grey = np.clip(0.25 * grey + 0.75 * grey.mean((0, 1)), 0, 255).astype(np.uint8)       # paint: a quarter of the casting's mottle
     rewood.Image.fromarray(grey).save(os.path.join(FOLDER, 'cowl.jpg'), quality=95, subsampling=0)
     with open(os.path.join(FOLDER, 'cowl.mat'), 'w') as f:
         f.write('{\n\tdiffusemap aircraft/albatros-b2/cowl\n\troughness 0.1\n\tspecularity 2\n'
-                '\tnormalmap materials/casting_norm\n\tspecularmap materials/casting_spec\n}\n')
+                '\tnormalmap aircraft/common/casting_norm\n\tspecularmap aircraft/common/casting_spec\n}\n')
 
 
 def short_thin(p, across=0.08):
@@ -199,20 +199,20 @@ def main():
         alloy()
         return cowl()
     COWL = 'aircraft/albatros-b2/cowl'
-    for part, name, mapper in [('engine', 'enamel', planar('enamel')), ('materials/engine', 'enamel', planar('enamel')),
-                               ('radiator', ALLOY, planar('casting')), ('materials/radiator', ALLOY, planar('casting')),
+    for part, name, mapper in [('engine', 'enamel', planar('enamel')), ('aircraft/common/engine', 'enamel', planar('enamel')),
+                               ('radiator', ALLOY, planar('casting')), ('aircraft/common/radiator', ALLOY, planar('casting')),
                                ('fittings', 'gunsteel', planar('gunsteel')), ('wires', 'gunsteel', planar('gunsteel')),
-                               ('cowl', COWL, wrapped('casting')), ('materials/aluminium', COWL, wrapped('casting')),
-                               ('materials/casting', COWL, wrapped('casting'))]:       # the cowl, as it was once on these
+                               ('cowl', COWL, wrapped('casting')), ('aircraft/common/aluminium', COWL, wrapped('casting')),
+                               ('aircraft/common/casting', COWL, wrapped('casting'))]:       # the cowl, as it was once on these
         reassign(part, name, mapper)
     # the exhaust stubs in heated copper-brown, as Krakow's B.IIa has them, not the engine's black
-    reassign('materials/enamel', PIPES, planar('copper'), only=('albatros-b2.obj',), pick=exhaust)
-    reassign('materials/copper', PIPES, planar('copper'), only=('albatros-b2.obj',), pick=exhaust)     # as they were once
+    reassign('aircraft/common/enamel', PIPES, planar('copper'), only=('albatros-b2.obj',), pick=exhaust)
+    reassign('aircraft/common/copper', PIPES, planar('copper'), only=('albatros-b2.obj',), pick=exhaust)     # as they were once
     # the engine by part: black enamel cylinders, a dusty aluminium crankcase and camshaft housing, a copper inlet
     # manifold, brass carburettors
-    reassign('materials/enamel', ALLOY, planar('casting'), only=('albatros-b2.obj',), pick=crankcase)
-    reassign('materials/enamel', 'copper', planar('copper'), only=('albatros-b2.obj',), pick=manifold)
-    reassign('materials/enamel', 'brass', planar('brass'), only=('albatros-b2.obj',), pick=carburettor)
+    reassign('aircraft/common/enamel', ALLOY, planar('casting'), only=('albatros-b2.obj',), pick=crankcase)
+    reassign('aircraft/common/enamel', 'copper', planar('copper'), only=('albatros-b2.obj',), pick=manifold)
+    reassign('aircraft/common/enamel', 'brass', planar('brass'), only=('albatros-b2.obj',), pick=carburettor)
     alloy()
     pipes()
     cowl()
@@ -220,11 +220,11 @@ def main():
     reassign('wheel', 'gunsteel', planar('gunsteel'), only=('wheels.obj',), pick=on_cover)
     reassign('wheel', 'rubber', planar('rubber'), only=('wheels.obj',))
     # the legs, the axle fairing and the hub are dull steel, painted or blued, not polished: it glitters in the sun
-    reassign('materials/steel', 'gunsteel', planar('gunsteel'))
+    reassign('aircraft/common/steel', 'gunsteel', planar('gunsteel'))
     # the undercarriage a step lighter than the shared steel
-    reassign('materials/gunsteel', LEGS, planar('gunsteel'), pick=low)
+    reassign('aircraft/common/gunsteel', LEGS, planar('gunsteel'), pick=low)
     legs()
-    rewood.RECIPES[AIRCRAFT] = [dict(material=SKIN + '_wood', to='woods/spruce', wood='spruce', struts=True)]
+    rewood.RECIPES[AIRCRAFT] = [dict(material=SKIN + '_wood', to='aircraft/common/spruce', wood='spruce', struts=True)]
     rewood.wood_at = reddish
     rewood.long_thin = short_thin        # the V struts' red feet and the small stays, which rewood's 25 cm leaves red
     opened = rewood.Image.open

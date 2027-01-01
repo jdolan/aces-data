@@ -128,7 +128,7 @@ vn -0.7636 0.6453 0.0244
 vn -0.7636 0.6453 0.0208
 vn -0.7657 0.6429 0.0196
 vn -0.7650 0.6437 0.0209
-usemtl materials/gunsteel
+usemtl aircraft/common/gunsteel
 f 1/1/1 2/2/2 3/3/3
 f 1/1/1 4/4/4 2/2/2
 f 5/5/5 3/3/3 6/6/6

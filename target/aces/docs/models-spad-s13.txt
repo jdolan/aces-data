@@ -171,10 +171,10 @@ flat wall of 60 triangles that lies on the tailplane's own, its skins flush with
 that the tailplane's wall stood in the gap that opened when it turned. That wall is taken out of
 elevator.obj, and both skins are cut back 10 mm from the hinge line, each along its own slope, with
 its paint where it was (24 slivers along the cut are left out). The elevator is closed there by a
-nose of 368 triangles on materials/rubber: a shoulder down from each skin's edge, a flat forward to
+nose of 368 triangles on aircraft/common/rubber: a shoulder down from each skin's edge, a flat forward to
 the hinge and a half-round about the line midway between the skins, capped at each end, and flat at
 the tip, where the tailplane's corner is cut away. The tailplane's wall at the hinge, 20 triangles
-of tail.obj, is moved to materials/rubber as well, with no vertex changed: it is the groove's other
+of tail.obj, is moved to aircraft/common/rubber as well, with no vertex changed: it is the groove's other
 side. The elevator's pivot in aircraft.json is on the line the nose is round about, 5.6 mm above
 X-Plane's hinge: the elevator has 848 triangles. The ambient occlusion is baked again after it, by
 tools/aircraftfu/convert/acocclusion.py. (On 2026-12-27 a half-round as large as the skins are apart stood in

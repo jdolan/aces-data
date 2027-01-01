@@ -125,7 +125,7 @@ def grid_normals(P, outward):
     return n
 
 
-ROD, WIRE, TILE = 'materials/casting', 'materials/gunsteel', 0.25     # the shared metals, and their tile in metres
+ROD, WIRE, TILE = 'aircraft/common/casting', 'aircraft/common/gunsteel', 0.25     # the shared metals, and their tile in metres
 
 
 def cylinder(mesh, material, a, b, r, sides=8, fair=1.0):
@@ -367,7 +367,7 @@ GEARBOXES = [(-60.0, 11.1, -8.05), (-60.0, -11.1, -8.05)]
 WINDOWS = {'forward': (14, 32), 'after': (11, 21), 'wing': (16, 20)}
 
 
-ALUMINIUM, BRASS, BLACK_RUBBER = 'materials/aluminium', 'materials/brass', 'materials/rubber'
+ALUMINIUM, BRASS, BLACK_RUBBER = 'aircraft/common/aluminium', 'aircraft/common/brass', 'aircraft/common/rubber'
 CABIN_FLOOR = CARS['forward'][0][2] - 1.0             # the control cabin's floor
 CABIN_WALL = 14                                       # the column of the forward car at which its bulkhead stands
 
@@ -537,7 +537,7 @@ def cars(mesh):
         # a radiator over each engine: a honeycomb core in a frame, on two legs
         rx = cx + (0.28 * length if name != 'forward' else -0.22 * length)
         z0 = roof(name, rx) + 0.12
-        box(mesh, 'materials/radiator', (rx - 0.06, cy - 0.5, z0 + 0.05), (rx + 0.06, cy + 0.5, z0 + 0.6), 0.098)
+        box(mesh, 'aircraft/common/radiator', (rx - 0.06, cy - 0.5, z0 + 0.05), (rx + 0.06, cy + 0.5, z0 + 0.6), 0.098)
         for lo, hi in (((-0.55, 0.0), (0.55, 0.05)), ((-0.55, 0.6), (0.55, 0.65)), ((-0.55, 0.0), (-0.5, 0.65)),
                        ((0.5, 0.0), (0.55, 0.65))):
             box(mesh, WIRE, (rx - 0.08, cy + lo[0], z0 + lo[1]), (rx + 0.08, cy + hi[0], z0 + hi[1]))
@@ -570,7 +570,7 @@ def cars(mesh):
         head = np.array((x, -1.05, floor + 1.05))
         cylinder(mesh, ROD, (x, -1.05, floor), head, 0.035, 8)
         cylinder(mesh, ROD, head - 0.05 * Y_, head + 0.05 * Y_, 0.13, 16)
-        cylinder(mesh, 'materials/enamel', head + 0.05 * Y_, head + 0.053 * Y_, 0.11, 14)
+        cylinder(mesh, 'aircraft/common/enamel', head + 0.05 * Y_, head + 0.053 * Y_, 0.11, 14)
         cylinder(mesh, BRASS, head, head + 0.24 * unit(Z_ + 0.4 * X_), 0.012, 5)
     # the board: altimeter, variometer, inclinometer and the gas cells' thermometers, brass-rimmed, facing aft
     bx = cx + 0.40 * length
@@ -579,7 +579,7 @@ def cars(mesh):
                     (0.82, 1.08, 0.065), (1.02, 1.08, 0.065)):
         dial = np.array((bx, y, floor + z))
         cylinder(mesh, BRASS, dial, dial - 0.02 * X_, r, 12)
-        cylinder(mesh, 'materials/enamel', dial - 0.02 * X_, dial - 0.022 * X_, 0.82 * r, 12)
+        cylinder(mesh, 'aircraft/common/enamel', dial - 0.02 * X_, dial - 0.022 * X_, 0.82 * r, 12)
     # the chart table, on two legs
     tx = float(cx - 0.125 * length) + 0.05
     box(mesh, 'wood', (tx, -1.25, floor + 0.86), (tx + 1.0, -0.45, floor + 0.9), 1.0)
@@ -1025,7 +1025,7 @@ def main():
     stock = [line for line in faces if all(xs[int(c.split('/')[0]) - 1] < 12.0 for c in line.split()[1:])]
     steel = [line for line in faces if line not in stock]
     with open(os.path.join(OUT, 'gun.obj'), 'w') as f:
-        f.write('\n'.join(head + ['usemtl materials/gunsteel'] + steel + ['usemtl woods/spruce'] + stock) + '\n')
+        f.write('\n'.join(head + ['usemtl aircraft/common/gunsteel'] + steel + ['usemtl aircraft/common/spruce'] + stock) + '\n')
     shutil.copyfile(os.path.join(SRC, 'post.obj'), os.path.join(OUT, 'post.obj'))
 
     # the default is L 30 as she was delivered in 1916: clear-doped cotton all over, the cross and a dark number on

@@ -55,7 +55,7 @@ radiators smaller. **Dropped** from that look: cars of two tones (sun and the hu
 
 **Outside the repository:** the rebuild reads nothing from outside it. In it, beside the script:
 `src/aces/aircraft/zeppelin-l30/parabellum.obj` and `post.obj` (the gun and pillar, copied from the Rumpler's), and the
-shared `materials/casting`, `materials/gunsteel`, `materials/radiator`, `woods/spruce`, `mounts/pillar`.
+shared `aircraft/common/casting`, `aircraft/common/gunsteel`, `aircraft/common/radiator`, `aircraft/common/spruce`, `aircraft/common/pillar`.
 Photographs to look at: `~/Coding/aces-sources/photos/zeppelin-l30/` with `sources.md` (13 Commons files still unfetched).
 The Python is `~/Coding/quetoo/src/tools/.venv/bin/python3 -I -B`.
 

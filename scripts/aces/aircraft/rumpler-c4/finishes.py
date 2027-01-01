@@ -37,8 +37,8 @@ painters.FOLDER, painters.M = FOLDER, 'aircraft/rumpler-c4/'
 M = painters.M
 X, UP, ACROSS = painters.X, painters.UP, painters.ACROSS
 pieces, facing, about, box, lay_tile = painters.pieces, painters.facing, painters.about, painters.box, painters.lay_tile
-COPPER, ENAMEL, STEEL, GUNSTEEL, RADIATOR = ('materials/copper', 'materials/enamel', 'materials/steel',
-                                             painters.BLUED, 'materials/radiator')
+COPPER, ENAMEL, STEEL, GUNSTEEL, RADIATOR = ('aircraft/common/copper', 'aircraft/common/enamel', 'aircraft/common/steel',
+                                             painters.BLUED, 'aircraft/common/radiator')
 STOCK = ((29.0, 17.0, 10.0), (18.0, 10.0, 6.0))     # the guns' walnut
 COWL_PAINT = (76.0, 78.0, 62.0)          # the nose's dull olive-grey, as lozenge.py's and the museum's (photographs)
 COWL_FINISH = (1.0, 2.25)         # painted sheet metal: roughness and specularity
@@ -148,7 +148,7 @@ def lay_skid(places):
         size = np.ptp(pts, axis=0)
         if pts[:, UP].mean() < -0.1 and size[X] > 0.4 and size[ACROSS] < 0.1:
             for i in part:
-                out[i] = ('woods/spruce', box(places[i], (1.6, 1.6)))
+                out[i] = ('aircraft/common/spruce', box(places[i], (1.6, 1.6)))
     return out
 
 

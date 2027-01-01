@@ -15,9 +15,9 @@ the trailing edge, and each inner end, 2.63 m out. The default is the model's ow
 Royal Naval Air Service with the serial N5912; the liveries are in scripts/aces/liveries/sopwith-triplane.py.
 
 sopwith-triplane/finishes.py gives the parts that the conversion left one flat colour each materials of their own
-or the shared ones: the cowling and the nose's sheet metal (cowl), the Clerget (materials/gunsteel, casting and
-copper), the wires and fittings, the struts and the tail skid (woods/spruce), the undercarriage and what is
-enamelled black (materials/enamel), the tyres (materials/rubber), the wheels' covers (disc) and the airscrew
+or the shared ones: the cowling and the nose's sheet metal (cowl), the Clerget (aircraft/common/gunsteel, casting and
+copper), the wires and fittings, the struts and the tail skid (aircraft/common/spruce), the undercarriage and what is
+enamelled black (aircraft/common/enamel), the tyres (aircraft/common/rubber), the wheels' covers (disc) and the airscrew
 (propeller). It cuts the fuselage's faces along the edge of the nose's sheet metal, which the source's long
 triangles straddled, and raises the cockpit's floor board over the lower wing's centre section: the source runs
 that wing through the fuselage above the floor, where the pilot would look down on its fabric and rib tapes.

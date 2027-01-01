@@ -1,6 +1,0 @@
-{
-	diffusemap aircraft/fokker-dr1/dirtmap_ccb24c
-	roughness 0
-	specularity 2.25
-	specularmap aircraft/fokker-dr1/dirtmap_spec
-}

@@ -1,0 +1,8 @@
+{
+	diffusemap aircraft/common/bolt-m8
+	roughness 1.25
+	specularity 2.75
+	normalmap aircraft/common/bolt-m8_norm
+	specularmap aircraft/common/bolt-m8_spec
+	surface "metal"
+}

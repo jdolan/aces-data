@@ -20,7 +20,7 @@ from aclewis import emit, write
 from rewood import read_obj
 
 PATH = os.path.join(HERE, '..', '..', '..', '..', 'target', 'aces', 'models', 'aircraft', 'raf-be12', 'raf-be12.obj')
-GLASS, FRAME, CARD = 'aircraft/raf-be12/glass_cce6f2', 'materials/casting', 'aircraft/raf-be12/ringsight'
+GLASS, FRAME, CARD = 'aircraft/raf-be12/glass_cce6f2', 'aircraft/common/casting', 'aircraft/raf-be12/ringsight'
 
 X = 1.415                                   # the arch's place along the nose
 HALF, FOOT, CROWN = 0.248, 0.318, 0.594     # its half width at the feet, and the heights of its feet and crown
@@ -87,7 +87,7 @@ def main():
     # the decking's height under a point, which the glass stands on
     skin = []
     for m, i, ids in faces:
-        if m not in (GLASS, FRAME, CARD) and m != 'materials/lewis':
+        if m not in (GLASS, FRAME, CARD) and m != 'aircraft/common/lewis':
             skin += [v[[ids[0], ids[k], ids[k + 1]]] for k in range(1, len(ids) - 1)]
     a, b, c = (np.array(skin)[:, k] for k in range(3))
     d = (b[:, 2] - c[:, 2]) * (a[:, 0] - c[:, 0]) + (c[:, 0] - b[:, 0]) * (a[:, 2] - c[:, 2])

@@ -18,9 +18,16 @@ import collections, json, os, sys
 import numpy as np
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from accommon import SHARED
 from rewood import MODELS, pieces, read_obj, write_obj
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'tools', 'aircraftfu', 'convert'))
 import acjson
+
+def worn(donor, material):
+    """The name that a donor's material goes by: the shared one's, if it is shared (accommon.py)."""
+    name = 'aircraft/%s/%s' % (donor, material)
+    return SHARED.get(name, name)
+
 
 # Each aircraft's borrowings: the donor, its instrument's material, where its dial's middle goes, in the OBJ's
 # axes (nose, up, left), and its size beside the donor's.
@@ -62,11 +69,11 @@ REARMED = {
 # instruments sit under its gun: `floor` leaves every piece that lies wholly below it. Its feed block's brass is near
 # white, so it wears the S.E.5a's copy of that sheet, which that aircraft's parts.py tones to brass (`wear`).
 GUNS = {
-    'vickers': dict(donor='sopwith-camel', materials=('rivet_888888', 'brushed_brass2', 'brushed_alloy', 'bolt-m8',
-                                                      'bolt-m8_888888', 'steelwork', 'palette', 'materials/gunsteel',
-                                                      'woods/spruce'),
+    'vickers': dict(donor='sopwith-camel', materials=('steelwork', 'rivet_888888', 'brushed_brass2', 'brushed_alloy',
+                                                      'bolt-m8', 'bolt-m8_888888', 'palette', 'aircraft/common/gunsteel',
+                                                      'aircraft/common/spruce'),
                     muzzle=(2.629, 0.618, 0.141), box=(1.2, 0.09, 0.19), floor=-0.08,
-                    wear={'aircraft/sopwith-camel/brushed_brass2': 'aircraft/raf-se5a/brushed_brass2'}),
+                    wear={'aircraft/sopwith-camel/brushed_brass2': 'aircraft/common/brushed_brass2'}),
 }
 
 # Each aircraft that takes them, and for each kind the materials its own guns are drawn with and the box about each of
@@ -134,7 +141,7 @@ def regun(name, kind):
     path = os.path.join(MODELS, 'aircraft', name, name + '.obj')
     gun, own = GUNS[kind], REGUNNED[name][kind]
     donor = gun['donor']
-    wanted = [m if '/' in m else 'aircraft/%s/%s' % (donor, m) for m in gun['materials']]
+    wanted = [m if '/' in m else worn(donor, m) for m in gun['materials']]
     body, rest = read_obj(path)
     if 'usemtl ' + wanted[0] in body + rest:
         print('%s: the %s are there' % (name, kind))
@@ -240,7 +247,7 @@ def within(corners, muzzle, box):
 def rearm(name):
     path = os.path.join(MODELS, 'aircraft', name, name + '.obj')
     donor = SPANDAU['donor']
-    materials = ['aircraft/%s/%s' % (donor, m) for m in SPANDAU['materials']]
+    materials = [worn(donor, m) for m in SPANDAU['materials']]
     if any(line == 'usemtl ' + materials[0] + '\n' for line in open(path)):
         print('%s: the Spandaus are there' % name)
         return
@@ -326,7 +333,7 @@ def dials(name):
     instruments on its board."""
     folder = os.path.join(MODELS, 'aircraft', name)
     cfg = DIALS[name]
-    donor, sheet = ALBATROS['donor'], 'aircraft/%s/%s' % (ALBATROS['donor'], ALBATROS['material'])
+    donor, sheet = ALBATROS['donor'], worn(ALBATROS['donor'], ALBATROS['material'])
     own = 'aircraft/%s/%s' % (name, cfg['own'])
     path = os.path.join(folder, name + '.obj')
     if any(l.rstrip('\n') == 'usemtl ' + sheet for l in open(path)):
@@ -423,7 +430,7 @@ def stick(name):
     donor = 'albatros-d3'
     folder = os.path.join(MODELS, 'aircraft', name)
     path = os.path.join(folder, name + '.obj')
-    sheet = 'aircraft/%s/int-wood' % donor
+    sheet = worn(donor, 'int-wood')
     if any(l.rstrip('\n') == 'usemtl ' + sheet for l in open(path)):
         print('%s: the Albatros stick is there' % name)
         return
@@ -431,7 +438,7 @@ def stick(name):
     at = np.array([p[:3] for p in v])
     chosen = {}
     for m, lo, hi in FITTINGS:
-        for i, f in enumerate(faces['aircraft/%s/%s' % (donor, m)]):
+        for i, f in enumerate(faces[worn(donor, m)]):
             c = np.mean([at[k[0]] for k in f], 0)
             if np.all(c >= lo) and np.all(c <= hi):
                 chosen[(m, i)] = f
@@ -455,7 +462,7 @@ def stick(name):
         return index[kind][i]
 
     for (m, _), face in chosen.items():
-        new.setdefault('aircraft/%s/%s' % (donor, m), []).append('f ' + ' '.join(
+        new.setdefault(worn(donor, m), []).append('f ' + ' '.join(
             '%d/%d/%d' % (point('v', k[0]), point('vt', k[1]), point('vn', k[2])) for k in face))
 
     # the aircraft's own stick
@@ -542,7 +549,7 @@ def dial(faces, v):
 def borrow(name):
     path = os.path.join(MODELS, 'aircraft', name, name + '.obj')
     for one in BORROWED[name]:
-        donor, material = one['donor'], 'aircraft/%s/%s' % (one['donor'], one['material'])
+        donor, material = one['donor'], worn(one['donor'], one['material'])
         if any(line == 'usemtl ' + material + '\n' for line in open(path)):
             print('%s: %s is there' % (name, material))
             continue
@@ -550,7 +557,7 @@ def borrow(name):
         mine = faces[material]
         corners = np.array([v[c[0]][:3] for f in mine for c in f])
         lo, hi = corners.min(0) - 0.02, corners.max(0) + 0.02
-        glass = [f for f in faces['aircraft/%s/glass_ffffff' % donor]
+        glass = [f for f in faces[worn(donor, 'glass_ffffff')]
                  if np.all(np.mean([v[c[0]][:3] for c in f], 0) >= lo) and np.all(np.mean([v[c[0]][:3] for c in f], 0) <= hi)]
         out, middle = dial(mine, v)
         # turned about the vertical until it faces aft, at the pilot
@@ -578,7 +585,7 @@ def borrow(name):
             return index[kind][i]
 
         new = {}
-        for m, its in ((material, mine), ('aircraft/%s/glass_ffffff' % donor, glass)):
+        for m, its in ((material, mine), (worn(donor, 'glass_ffffff'), glass)):
             for face in its:
                 new.setdefault(m, []).append('f ' + ' '.join(
                     '%d/%d/%d' % (point('v', k[0]), point('vt', k[1]), point('vn', k[2])) for k in face))

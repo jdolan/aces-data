@@ -87,7 +87,7 @@ def wheels(obj):
         return 0
     radius = lambda face: max(np.hypot(obj.p[c[0] - 1][0] - AXLE[0], obj.p[c[0] - 1][1] - AXLE[1]) for c in face)
     obj.groups[M + 'cover'] = [face for face in cover if radius(face) < 0.06]          # the hubs' caps
-    out = obj.groups.setdefault('materials/casting', [])
+    out = obj.groups.setdefault('aircraft/common/casting', [])
 
     def quad(points, normal, grey):
         normal = np.array(normal, float)
@@ -171,7 +171,7 @@ def hubplate():
         quad([np.array((0.097, cy + 0.011 * np.cos(2 * np.pi * j / 6), cz + 0.011 * np.sin(2 * np.pi * j / 6))) for j in range(4)],
              np.array((1.0, 0, 0)), [(0, 0), (0.1, 0), (0.1, 0.1), (0, 0.1)])
     head = ('# propeller-hub.obj, what spins with propeller.obj besides its blades, its hub at the origin\n' + HUBPLATE + '\n')
-    open(path, 'w').write(head + '\n'.join(v + vt + vn) + '\nusemtl materials/brass\n' + '\n'.join(f) + '\n')
+    open(path, 'w').write(head + '\n'.join(v + vt + vn) + '\nusemtl aircraft/common/brass\n' + '\n'.join(f) + '\n')
     return True
 
 

@@ -1,7 +1,0 @@
-{
-	diffusemap woods/pine
-	roughness 1.25
-	specularity 3.25
-	normalmap woods/pine_norm
-	specularmap woods/pine_spec
-}

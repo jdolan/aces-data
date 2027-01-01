@@ -121,8 +121,8 @@ def rim():
     if moved:
         while kept and not kept[-1]:
             kept.pop()
-        open(path, 'w').write('\n'.join(kept + ['usemtl materials/rubber'] + moved) + '\n')
-        print('%d faces of the tyres\' inner ring to materials/rubber' % len(moved))
+        open(path, 'w').write('\n'.join(kept + ['usemtl aircraft/common/rubber'] + moved) + '\n')
+        print('%d faces of the tyres\' inner ring to aircraft/common/rubber' % len(moved))
 
 
 def key(uvs):
@@ -207,7 +207,7 @@ def main():
     rim()
     # a build that first gave the engine the shared `engine`, grey with rust, moves it on
     subprocess.check_call([sys.executable, '-I', '-B', os.path.join(SCRIPTS, 'materials.py'), '--assign',
-                           'albatros-d5', 'materials/engine', 'enamel'])
+                           'albatros-d5', 'aircraft/common/engine', 'enamel'])
     for name, shared in sorted({(m[2], m[3]) for m in MOVES + PIECES if m[3]} | {(m[3], m[4]) for m in SWATCHES}):
         subprocess.check_call([sys.executable, '-I', '-B', os.path.join(SCRIPTS, 'materials.py'), '--assign',
                                'albatros-d5', 'aircraft/albatros-d5/' + name, shared])

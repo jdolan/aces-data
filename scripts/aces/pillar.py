@@ -22,7 +22,7 @@ from searchlight_model import Mesh, turned, cylinder, prism, box, noise, save, n
 
 DATA = os.path.dirname(os.path.dirname(HERE))
 MODELS = os.path.join(DATA, 'target', 'aces', 'models')
-MATERIAL = 'mounts'
+MATERIAL = 'aircraft/common'
 UNITS = 64
 PIVOT = (0.179, -0.001, 0.076)
 FOOT = -0.53

@@ -1,0 +1,6 @@
+{
+	diffusemap aircraft/common/palette
+	roughness 0
+	specularity 3.5
+	specularmap aircraft/common/palette_spec
+}

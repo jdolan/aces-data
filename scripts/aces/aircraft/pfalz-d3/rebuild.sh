@@ -27,3 +27,5 @@ $PY tools/aircraftfu/convert/acthin.py pfalz-d3 elevator.obj
 $PY tools/aircraftfu/convert/acthin.py pfalz-d3 --join
 git add -A scripts target
 git status --short
+# the materials that it shares with others, in place of its own copies
+python3 -I -B "$(git rev-parse --show-toplevel)/scripts/aces/accommon.py"

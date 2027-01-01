@@ -2,7 +2,7 @@
 	diffusemap aircraft/albatros-b2/exhaust
 	roughness 0.5
 	specularity 1
-	normalmap materials/copper_norm
-	specularmap materials/copper_spec
+	normalmap aircraft/common/copper_norm
+	specularmap aircraft/common/copper_spec
 	surface "metal"
 }

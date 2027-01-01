@@ -4,7 +4,7 @@ Puts back the finish that Jay gave a material in viewAircraft, after a build has
 
     acsaved.py [NAME ...]
 
-NAME is an aircraft's, or materials or woods; with none, all of them. For each .mat file in SAVED, roughness and
+NAME is an aircraft's, or common; with none, all of them. For each .mat file in SAVED, roughness and
 specularity are set to what the last commit has, and nothing else in the file is touched. So the committed .mat is
 the one record of what he chose: when he saves again, commit it, and add the file here if it is not. To change one of
 these by a script, take it out first. Run again it changes nothing. Needs git and the standard library.
@@ -21,8 +21,7 @@ SAVED = {
     'sopwith-strutter': 'cowl',
     'spad-s13': 'exhaust nose nose-fonck strut',
     'spad-s7': 'cowl exhaust propeller texture wire',
-    'materials': 'brass casting enamel gunsteel radiator rubber',
-    'woods': 'spruce',
+    'common': 'brass casting enamel gunbarrelholes gunsteel radiator rubber spandau spruce',
 }
 KEYS = ('roughness', 'specularity')
 ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
@@ -33,7 +32,7 @@ def keep(*names):
     for name in names or SAVED:
         if name not in SAVED:
             sys.exit('acsaved: nothing is saved for %s' % name)
-        folder = name if name in ('materials', 'woods') else 'aircraft/' + name
+        folder = 'aircraft/' + name
         for material in SAVED[name].split():
             path = 'target/aces/models/%s/%s.mat' % (folder, material)
             was = subprocess.run(['git', '-C', ROOT, 'show', 'HEAD:' + path], check=True, capture_output=True,

@@ -52,7 +52,7 @@ flat_lay = rewood.lay
 
 
 def main():
-    rewood.RECIPES[AIRCRAFT] = [dict(material=SKIN, to='woods/spruce', wood='spruce', painted=True)]
+    rewood.RECIPES[AIRCRAFT] = [dict(material=SKIN, to='aircraft/common/spruce', wood='spruce', painted=True)]
     rewood.painted_wood = in_swatch
     rewood.lay = lay
     sys.argv[1:] = [AIRCRAFT]

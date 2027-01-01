@@ -1,0 +1,8 @@
+{
+	diffusemap aircraft/common/spandau
+	roughness 1.66
+	specularity 3.5
+	normalmap aircraft/common/spandau_norm
+	specularmap aircraft/common/spandau_spec
+	surface "metal"
+}

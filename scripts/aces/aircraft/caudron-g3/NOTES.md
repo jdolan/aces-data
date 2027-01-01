@@ -58,7 +58,7 @@ normals are smoothed with the cowl's):
 4. G.4: only one machine photographed (C1720); the pilot's legs lie in the gunner's cockpit (the pose; hidden in game).
 
 **Tried, and no good:** repaint.py for the nacelle's brown bands (they are acdetail's rotary oil: oil=0.5 cured it);
-relief on the cowl sheet (flecks: it must be flat); materials/steel on small parts (speckles like granite: gunsteel);
+relief on the cowl sheet (flecks: it must be flat); aircraft/common/steel on small parts (speckles like granite: gunsteel);
 ribbed relief at a quarter (the rudders' red still read as stucco: now a tenth); moving only the stretched nose faces to plain linen (patchwork: move the ring, NOSE); filling the painted-out script
 from the nearest texel any way (smears across the stripes: fill along the stripe); acgunmetal.py on the G.4's Lewis
 (it wore another aircraft's material: BORROWED in finishes.py); seeding only the shipped texture.jpg for 4096.

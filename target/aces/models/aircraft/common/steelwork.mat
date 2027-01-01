@@ -1,0 +1,6 @@
+{
+	diffusemap aircraft/common/steelwork
+	roughness 0.38
+	specularity 2.07
+	surface "metal"
+}

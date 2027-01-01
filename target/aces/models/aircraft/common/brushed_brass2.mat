@@ -1,0 +1,8 @@
+{
+	diffusemap aircraft/common/brushed_brass2
+	roughness 1.25
+	specularity 3
+	normalmap aircraft/common/brushed_brass2_norm
+	specularmap aircraft/common/brushed_brass2_spec
+	surface "metal"
+}

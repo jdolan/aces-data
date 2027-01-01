@@ -1,0 +1,6 @@
+{
+	diffusemap aircraft/common/mercedes-cylinder
+	roughness 1
+	specularity 2
+	surface "metal"
+}

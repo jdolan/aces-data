@@ -5,7 +5,7 @@ and magneto switches on the firewall, its fuel sight glass, and its stick, rudde
 trimming wheel (Jay, 26 December). The aircraft's own dials go, with what else it names.
 
 That cockpit is src/aces/aircraft/sopwith-triplane/cockpit.obj, in that model's own place and size, and its
-materials are the Triplane's still (models/aircraft/sopwith-triplane/board.mat and the rest): the Triplane that
+materials are the Triplane's still (models/aircraft/common/sopwith-board.mat and the rest): the Triplane that
 ships is another model, fitted out from it as the others are (aircraft/sopwith-triplane/cockpit.py).
 
     acfittings.py AIRCRAFT
@@ -19,7 +19,8 @@ import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 from rewood import MODELS, ROOT, pieces, read_obj
-from acborrow import parse
+from acborrow import parse, worn
+from accommon import SHARED
 import aclewis
 
 DONOR = 'sopwith-triplane'
@@ -100,7 +101,7 @@ def fit(name):
     folder = os.path.join(MODELS, 'aircraft', name)
     path = os.path.join(folder, name + '.obj')
     body, rest = read_obj(path)
-    if any(line == 'usemtl aircraft/%s/gauges' % DONOR for line in body + rest):
+    if any(line == 'usemtl ' + worn(DONOR, 'gauges') for line in body + rest):
         print('%s: the Triplane\'s fittings are there' % name)
         return
 
@@ -166,7 +167,7 @@ def fit(name):
             return index[kind][i]
 
         for m, f in taken:
-            new.setdefault(m, []).append('f ' + ' '.join(
+            new.setdefault(SHARED.get(m, m), []).append('f ' + ' '.join(
                 '%d/%d/%d' % (point('v', c[0]), point('vt', c[1]), point('vn', c[2])) for c in f))
         print('%s: %s, %d faces' % (name, group, len(taken)))
 
@@ -178,7 +179,7 @@ def fit(name):
     if '"internal"' not in text:
         with open(config, 'w') as f:
             f.write(text.rstrip('\n') + '\n{\n"type" "internal"\n'
-                    + ''.join('"face" "%s"\n' % m for m in INTERNAL) + '}\n')
+                    + ''.join('"face" "%s"\n' % m for m in (SHARED.get(n, n) for n in INTERNAL)) + '}\n')
 
     docs = os.path.join(MODELS, '..', 'docs', 'models-%s.txt' % name)
     with open(docs) as f:

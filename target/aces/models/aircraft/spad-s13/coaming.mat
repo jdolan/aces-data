@@ -1,7 +1,0 @@
-{
-	diffusemap aircraft/spad-s13/coaming
-	normalmap aircraft/spad-s13/coaming_norm
-	specularmap aircraft/spad-s13/coaming_spec
-	roughness 1
-	specularity 1.25
-}

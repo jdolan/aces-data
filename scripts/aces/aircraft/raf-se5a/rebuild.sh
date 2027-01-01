@@ -31,3 +31,5 @@ $PY $A/charts.py
 $PY $A/relief.py
 # last, what each part hides of itself goes (NOTES.md): 47,316 triangles to 34,920
 $PY tools/aircraftfu/convert/acthin.py raf-se5a
+# the materials that it shares with others, in place of its own copies
+python3 -I -B "$(git rev-parse --show-toplevel)/scripts/aces/accommon.py"

@@ -2214,7 +2214,7 @@ vn -0.9977 -0.0669 -0.0073
 vn -0.3559 -0.0298 0.9340
 vn 0.6900 0.1955 -0.6969
 vn -0.1561 -0.1042 0.9822
-usemtl aircraft/caudron-g4/propeller
+usemtl aircraft/common/caudron-propeller
 f 1/1/1 2/2/2 3/3/3
 f 2/2/2 1/1/1 4/4/4
 f 5/5/5 6/6/6 7/7/7

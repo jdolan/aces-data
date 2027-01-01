@@ -100,7 +100,7 @@ ROLE = {
     'axle wing': ('fuselage', 'strut', OLIVE),
     'axle': ('fuselage', 'fittings', FITTING),
     'fitting': ('fuselage', 'fittings', FITTING),
-    'skid': ('woods/spruce', 'strut', None),
+    'skid': ('aircraft/common/spruce', 'strut', None),
     'rim': ('fuselage', 'interior', LEATHER),
     'tyre': ('fuselage', 'tyre', TYRE),
     'wheel cover': ('fuselage', 'fabric', OLIVE),
@@ -160,7 +160,7 @@ SEAT = (0.30, 0.0, -0.76)
 # between DR1_HIGH and DR1_TOP. Of its skin (DR1_SKIN), too, only the small pieces are taken, the instruments'
 # faces, their paint packed into a texture of their own (DIALS). DR1_FLOOR is the height of its floor.
 DR1 = 'fokker-dr1'
-DR1_SHARED = {'materials/casting': 'dirtmap'}
+DR1_SHARED = {'aircraft/common/casting': 'dirtmap'}
 DR1_BOX = ((-0.2, -0.45, -0.75), (1.75, 0.45, 0.33))
 DR1_SKIN, DR1_SKIP, DIALS, DIAL_SIZE = 'dr1', ('leather', 'dr1trans'), 'dials', 0.25
 DR1_EYE_X, DR1_FLOOR = 0.8, -0.13
@@ -533,7 +533,7 @@ def structure(tris, x, floor):
         p = [(a, -wa, deck), (b, -wb, deck), (b, wb, deck), (a, wa, deck)]
         uv = [(q[0] / tile, q[1] / tile) for q in p]
         for i, j, m in ((0, 1, 2), (0, 2, 3)):
-            out.append(face('woods/pine', [p[i], p[j], p[m]], (0, 0, 1), [uv[i], uv[j], uv[m]]))
+            out.append(face('aircraft/common/pine', [p[i], p[j], p[m]], (0, 0, 1), [uv[i], uv[j], uv[m]]))
 
     # the firewall, a sheet of aluminium upright behind the engine, to the section's shape
     s = section(skin, fore)
@@ -573,7 +573,7 @@ def structure(tris, x, floor):
                                                  (-0.15, floor + 0.62))]
     uv = [(q[1] / tile, q[2] / tile) for q in p]
     for i, j, m in ((0, 1, 2), (0, 2, 3)):
-        out.append(face('woods/pine', [p[i], p[j], p[m]], (-1, 0, 0), [uv[i], uv[j], uv[m]]))
+        out.append(face('aircraft/common/pine', [p[i], p[j], p[m]], (-1, 0, 0), [uv[i], uv[j], uv[m]]))
     return out
 
 
@@ -804,7 +804,7 @@ def paint(role, p, n, uv):
 
 def wrap_wood(tris, uv):
     """Texture coordinates on a shared wood, wrapped about each piece, its grain along its length."""
-    at = [k for k, t in enumerate(tris) if t.material.startswith('woods/')]
+    at = [k for k, t in enumerate(tris) if t.material.startswith(('aircraft/common/spruce', 'aircraft/common/pine'))]
     p = np.array([tris[k].p for k in at])
     piece = components(p, np.zeros(len(at), int))
     tile = woods.TILE_CM / 100.0

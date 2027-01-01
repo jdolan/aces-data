@@ -99,7 +99,7 @@ def move(path, plain):
         kept.pop()
     new = {M + 'cowl': laid}
     if core:
-        new['materials/radiator'] = core
+        new['aircraft/common/radiator'] = core
     rewood.write_obj(path, kept, rest, len(vt), fresh, new)
     return len(laid) + len(core)
 

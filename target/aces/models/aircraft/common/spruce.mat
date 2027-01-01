@@ -1,0 +1,7 @@
+{
+	diffusemap aircraft/common/spruce
+	roughness 2.52
+	specularity 3.25
+	normalmap aircraft/common/spruce_norm
+	specularmap aircraft/common/spruce_spec
+}

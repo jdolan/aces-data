@@ -23,7 +23,7 @@ DIRECTORY = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..',
                          'target', 'aces', 'models', 'aircraft', 'raf-se5a')
 SIZE = 2048
 SKIN, COWL = 'aircraft/raf-se5a/texture', 'aircraft/raf-se5a/texture_cowl'
-STEEL, WOOD = ('materials/gunsteel', 'aircraft/raf-se5a/gunsteel'), 'woods/spruce'
+STEEL, WOOD = ('aircraft/common/gunsteel', 'aircraft/raf-se5a/gunsteel'), 'aircraft/common/spruce'
 PAD = 14                                        # texels painted past a chart's edges, for the smaller mipmaps
 
 # The decking: x from its after edge to the nose, and its arc either side of the middle, by |z|.

@@ -76,7 +76,7 @@ Reach for a pass only where they are not (an artist would paint them by hand).
   normal map. `RIMS` in `scripts/aces/surfaces/NAME.py` says where each rim is. Runs before `acsurfaces.py`; `acdetail.py` then treats it as the `leather` class.
   The D.III's recipe calls it.
 - **Wood** (`rewood.py NAME`): moves the wooden faces (struts, decking, propeller, boards) off the few texels the source gave them onto the shared
-  `models/woods/pine` or `spruce`, at scale, grain along each part. `woods.py` makes the woods. The surfaces recipe says `rewooded=True` for such a sheet.
+  `models/aircraft/common/pine` or `spruce`, at scale, grain along each part. `woods.py` makes the woods. The surfaces recipe says `rewooded=True` for such a sheet.
   Runs before `acsurfaces.py`, after Leather.
 - **The same goes for** `acgunmetal.py` (a flat cut-out gun gets steel), `acborrow.py` (a Spandau, a Vickers or instruments taken from another aircraft),
   `acnose.py` (sheet metal given a finish of its own), `acsights.py` and `acfittings.py` (a sight, windscreen or cockpit built where the source had little), `acunwrap.py`

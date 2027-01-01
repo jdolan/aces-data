@@ -1,0 +1,7 @@
+{
+	diffusemap aircraft/common/cockpit-german
+	roughness 2
+	specularity 3.25
+	normalmap aircraft/common/cockpit-german_norm
+	specularmap aircraft/common/cockpit-german_spec
+}

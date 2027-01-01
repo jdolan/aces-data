@@ -15,7 +15,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.normpath(os.path.join(HERE, '..', '..')))
 import rewood
 
-rewood.RECIPES['raf-se5a'] = [dict(material='aircraft/raf-se5a/interior', to='woods/pine', wood='pine', painted=True)]
+rewood.RECIPES['raf-se5a'] = [dict(material='aircraft/raf-se5a/interior', to='aircraft/common/pine', wood='pine', painted=True)]
 
 
 class Clean:

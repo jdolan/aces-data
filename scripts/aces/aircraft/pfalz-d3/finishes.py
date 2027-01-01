@@ -37,9 +37,9 @@ SKIN = M + 'pfalz'
 PANEL = M + 'panel'
 
 SPRUCE, STEEL, ENGINE, CASTING, GUNSTEEL, RUBBER, ALUMINIUM, ENAMEL, BRASS = (
-    'woods/spruce', M + 'iron', M + 'jacket', 'materials/casting', 'materials/gunsteel',
-    'materials/rubber', 'materials/aluminium', 'materials/enamel', 'materials/brass')
-RADIATOR, COPPER = 'materials/radiator', 'materials/copper'
+    'aircraft/common/spruce', M + 'iron', M + 'jacket', 'aircraft/common/casting', 'aircraft/common/gunsteel',
+    'aircraft/common/rubber', 'aircraft/common/aluminium', 'aircraft/common/enamel', 'aircraft/common/brass')
+RADIATOR, COPPER = 'aircraft/common/radiator', 'aircraft/common/copper'
 # the shared steel is a tinfoil glitter on a turnbuckle or a hinge: the aircraft's own iron, dull and dark, stands in for it
 # the shared engine is rust and white flecks in the sun: a Mercedes' cylinders are blue-black jackets, its own 'jacket'
 EXHAUST = M + 'exhaust'                             # pipes and manifold: burnt black steel, without the shared engine's rust

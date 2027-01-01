@@ -25,3 +25,5 @@ cd "$A"
 "$PYTHON" -I -B ../../tools/aircraftfu/convert/acocclusion.py nieuport-11
 # last, what each part hides of itself goes (NOTES.md): 91,379 triangles to 91,019
 "$PYTHON" -I -B ../../tools/aircraftfu/convert/acthin.py nieuport-11
+# the materials that it shares with others, in place of its own copies
+python3 -I -B "$(git rev-parse --show-toplevel)/scripts/aces/accommon.py"

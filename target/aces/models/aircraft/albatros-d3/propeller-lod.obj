@@ -129,7 +129,7 @@ vn -0.96261 0.02551 -0.26968
 vn -0.95415 0.01609 -0.29888
 vn 0.96405 0.01094 0.26549
 vn -0.96086 -0.00517 -0.27699
-usemtl aircraft/albatros-d3/int-wood
+usemtl aircraft/common/cockpit-german
 f 1/1/1 12/12/2 6/6/3
 f 6/6/3 2/2/4 1/1/1
 f 3/3/5 4/4/6 12/12/2

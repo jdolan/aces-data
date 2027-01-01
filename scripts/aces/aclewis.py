@@ -3,9 +3,9 @@
 The Lewis gun that every aircraft wears: this repository's own model, built here from its published shape, as the air
 services flew it: the barrel bare over its gas cylinder, no radiator or casing, a spade grip behind, and the pan of
 97 rounds, or of 47 on the early aircraft. One closed mesh, wound to be seen from outside, on one material,
-materials/lewis, whose pictures are painted here too.
+aircraft/common/lewis, whose pictures are painted here too.
 
-    aclewis.py --paint          paints target/aces/models/materials/lewis
+    aclewis.py --paint          paints target/aces/models/aircraft/common/lewis
     aclewis.py AIRCRAFT [...]   sets the gun at each of the aircraft's muzzles, in place of its own
 
 A gun's own frame is (s, u, w): metres aft of its muzzle, up from its barrel's axis, and to the left. Run it after an
@@ -21,7 +21,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'
 import acjson
 from rewood import MODELS, pieces, read_obj
 
-MATERIAL = 'materials/lewis'
+MATERIAL = 'aircraft/common/lewis'
 UNITS = 64                          # to the metre, a gunner's gun's
 SIZE = 1024
 
@@ -610,10 +610,10 @@ def paint():
     x0, y0, x1, y1 = DARK
     colour[y0:y1, x0:x1], shine[y0:y1, x0:x1], height[y0:y1, x0:x1] = 8.0, 6.0, 0.0
 
-    folder = os.path.join(MODELS, 'materials')
-    write_material(folder, 'materials/', 'lewis', colour, height, np.clip(shine, 0, 255), np.clip(gloss, 0, 255),
+    folder = os.path.join(MODELS, 'aircraft', 'common')
+    write_material(folder, 'aircraft/common/', 'lewis', colour, height, np.clip(shine, 0, 255), np.clip(gloss, 0, 255),
                    (0.7, 3.0, 2.1))
-    print('materials/lewis painted')
+    print('aircraft/common/lewis painted')
 
 
 if __name__ == '__main__':

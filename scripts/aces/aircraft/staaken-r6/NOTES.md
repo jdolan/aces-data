@@ -36,7 +36,7 @@ cabin.py's first lines for what is built. What to know before changing it:
 - **Glass.** One face a pane: the game draws a blending face from both sides, so a pane of two faces had twice the
   veil and twice the sky's reflection. Its picture's alpha is 10 of 255 (spec.py's GLASS). If it still greys the
   view, the next lever is the sky stage's strength (`color 1 1 1 0.5` in the stage; untried).
-- The tubes across the side windows wear the frames' paint: in `materials/steel` they shone white in the sun.
+- The tubes across the side windows wear the frames' paint: in `aircraft/common/steel` they shone white in the sun.
 - The instruments' row is judged from model.cfg's eye, not straight on: the sill's edge stands 2 cm before the
   panel and hid the tachometers' tops, and the wheel's rim their feet. Now the tachometers (15 cm across) have 2 cm
   of panel above them and 3 cm between their feet and the rim (WHEEL, DIALS, the sill's edge of 1.5 cm).

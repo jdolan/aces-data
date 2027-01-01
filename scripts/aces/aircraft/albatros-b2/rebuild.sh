@@ -24,8 +24,8 @@ $PY -I -B $A/smooth.py mat
 $PY -I -B $A/nose.py
 $PY -I -B $A/propeller.py
 # the build resets the instruments' and the glass's .mat and the interior's maps: take them back
-git checkout HEAD -- $F/alt.mat $F/asi.mat $F/divers.mat $F/fuelselector.mat $F/glass_ffffff.mat $F/interior_glass.mat \
-  $F/pump.mat $F/tach.mat $F/texture_glass.mat $F/turn.mat $F/interior.jpg $F/interior_norm.jpg $F/interior_spec.png \
+git checkout HEAD -- $F/interior_glass.mat \
+  $F/texture_glass.mat $F/interior.jpg $F/interior_norm.jpg $F/interior_spec.png \
   src/aces/aircraft/albatros-b2/interior_class.png src/aces/aircraft/albatros-b2/interior_norm.jpg
 $PY -I -B $A/interior.py
 $PY -I -B $A/glass.py
@@ -33,3 +33,5 @@ $PY -I -B $A/glass.py
 $PY -I -B tools/aircraftfu/convert/acocclusion.py albatros-b2
 # last, what each part hides of itself goes (NOTES.md): 66,667 triangles to 61,610
 $PY -I -B tools/aircraftfu/convert/acthin.py albatros-b2
+# the materials that it shares with others, in place of its own copies
+python3 -I -B "$(git rev-parse --show-toplevel)/scripts/aces/accommon.py"

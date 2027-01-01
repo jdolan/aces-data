@@ -29,3 +29,5 @@ $PY -I -B "$A/../../tools/aircraftfu/convert/acocclusion.py" albatros-d1
 # last, what each part hides of itself goes (NOTES.md): 20,392 triangles to 17,151
 $PY -I -B "$A/../../tools/aircraftfu/convert/acthin.py" albatros-d1
 echo done
+# the materials that it shares with others, in place of its own copies
+python3 -I -B "$(git rev-parse --show-toplevel)/scripts/aces/accommon.py"

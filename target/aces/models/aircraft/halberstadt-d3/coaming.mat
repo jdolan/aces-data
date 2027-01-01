@@ -1,7 +1,0 @@
-{
-	diffusemap aircraft/halberstadt-d3/coaming
-	normalmap aircraft/halberstadt-d3/coaming_norm
-	specularmap aircraft/halberstadt-d3/coaming_spec
-	roughness 1
-	specularity 1.25
-}

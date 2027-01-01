@@ -1,8 +1,0 @@
-{
-	diffusemap aircraft/albatros-c3/spandau
-	roughness 2
-	specularity 3.5
-	normalmap aircraft/albatros-c3/spandau_norm
-	specularmap aircraft/albatros-c3/spandau_spec
-	surface "metal"
-}

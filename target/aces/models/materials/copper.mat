@@ -1,6 +1,0 @@
-{
-	diffusemap materials/copper
-	roughness 1.25
-	specularity 2
-	surface "metal"
-}

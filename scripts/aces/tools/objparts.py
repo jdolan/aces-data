@@ -1,6 +1,6 @@
 # Lists the connected parts of one material in an OBJ, each with its face count and its box (x, up, across), and so
 # finds what a lump is made of or which faces to pick. Run:
-#   python3 -I -B objparts.py <file.obj> <material, e.g. materials/enamel>
+#   python3 -I -B objparts.py <file.obj> <material, e.g. aircraft/common/enamel>
 import numpy as np, collections, sys
 path, mat = sys.argv[1:3]
 v = []; m = None; F = []

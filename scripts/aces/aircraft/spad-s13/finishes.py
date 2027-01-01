@@ -37,8 +37,8 @@ FOLDER = os.path.normpath(os.path.join(SCRIPTS, '..', '..', 'target', 'aces', 'm
 M = 'aircraft/spad-s13/'
 ALI, FUSO, STAB, DENTRO, PROPELLER = M + 'ali', M + 'fuso', M + 'stab', M + 'dentro', M + 'propeller'
 
-SPRUCE, CASTING, GUNSTEEL, RUBBER, RADIATOR, BRASS = ('woods/spruce', 'materials/casting', 'materials/gunsteel',
-                                                      'materials/rubber', 'materials/radiator', 'materials/brass')
+SPRUCE, CASTING, GUNSTEEL, RUBBER, RADIATOR, BRASS = ('aircraft/common/spruce', 'aircraft/common/casting', 'aircraft/common/gunsteel',
+                                                      'aircraft/common/rubber', 'aircraft/common/radiator', 'aircraft/common/brass')
 EXHAUST = M + 'exhaust'             # the manifolds and pipes: burnt steel, dark and matt
 STRUT = M + 'strut'                 # the struts: the shared spruce, bound with linen tape
 BANDS, BAND = 0.32, 0.026           # a binding every so many metres along a strut, and its width
@@ -188,7 +188,7 @@ def strut():
     the Smithsonian's "Smith IV" and every surviving SPAD has them (photos/spad-s13/sources.md). It is the spruce's
     own picture at half its size, so the wood between the bindings is the fleet's."""
     from PIL import Image
-    woods = os.path.join(FOLDER, '..', '..', 'woods')
+    woods = os.path.join(FOLDER, '..', 'common')
     size = 1024
     u = (np.arange(size) + 0.5) / size * 1.6                    # metres along the grain, which runs along u
     d = np.abs((u + BANDS / 2) % BANDS - BANDS / 2)             # to the nearest binding's middle

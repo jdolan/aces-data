@@ -1,6 +1,0 @@
-{
-	diffusemap aircraft/rumpler-c4/cylinder
-	roughness 1
-	specularity 1.5
-	surface "metal"
-}

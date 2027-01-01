@@ -1,0 +1,6 @@
+{
+	diffusemap aircraft/common/pillar
+	normalmap aircraft/common/pillar_norm
+	roughness 1
+	specularity 1.2
+}

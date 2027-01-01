@@ -1,0 +1,6 @@
+{
+	diffusemap aircraft/common/gunjacket
+	roughness 1
+	specularity 2
+	surface "metal"
+}

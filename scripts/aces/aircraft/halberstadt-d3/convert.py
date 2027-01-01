@@ -253,10 +253,10 @@ ROLE = {
     'radiator': ('tube', None, None),
     # painted metal, in the camouflage's green as the nose: on the wings' skin it cost them a fifth of their texels
     'tank': ('cowl', None, None),
-    'wire': ('materials/gunsteel', None, None),
+    'wire': ('aircraft/common/gunsteel', None, None),
     # the interplane struts were steel tube, as the cabane and the undercarriage (Gray and Thetford), not wood
     'strut': ('tube', None, None),
-    'skid': ('woods/spruce', None, None),
+    'skid': ('aircraft/common/spruce', None, None),
     'strut band': ('tube', None, None),
     'strut end': ('tube', None, None),
     'cabane': ('tube', None, None),
@@ -264,29 +264,29 @@ ROLE = {
     'axle': ('tube', None, None),
     'hub cap': ('tube', None, None),
     'tail strut': ('tube', None, None),
-    'fitting': ('materials/casting', None, None),
-    'horn': ('materials/casting', None, None),
+    'fitting': ('aircraft/common/casting', None, None),
+    'horn': ('aircraft/common/casting', None, None),
     'wheel cover': ('cover', None, None),
-    'tyre': ('materials/rubber', None, None),
-    'wheel inside': ('materials/rubber', None, None),
-    'radiator core': ('materials/radiator', None, None),
+    'tyre': ('aircraft/common/rubber', None, None),
+    'wheel inside': ('aircraft/common/rubber', None, None),
+    'radiator core': ('aircraft/common/radiator', None, None),
     'blade': ('propeller', 'prop', 'propeller'),
     'boss': ('propeller', 'prop', 'propeller'),
-    'hub plate': ('materials/casting', None, None),
-    'bolt': ('materials/casting', None, None),
-    'cylinder': ('materials/enamel', None, None),
-    'crankcase': ('materials/casting', None, None),
-    'intake': ('materials/casting', None, None),
-    'valve gear': ('materials/casting', None, None),
-    'spring': ('materials/gunsteel', None, None),
-    'plug': ('materials/gunsteel', None, None),
-    'magneto': ('materials/enamel', None, None),
-    'engine': ('materials/casting', None, None),
-    'coolant pipe': ('materials/casting', None, None),
+    'hub plate': ('aircraft/common/casting', None, None),
+    'bolt': ('aircraft/common/casting', None, None),
+    'cylinder': ('aircraft/common/enamel', None, None),
+    'crankcase': ('aircraft/common/casting', None, None),
+    'intake': ('aircraft/common/casting', None, None),
+    'valve gear': ('aircraft/common/casting', None, None),
+    'spring': ('aircraft/common/gunsteel', None, None),
+    'plug': ('aircraft/common/gunsteel', None, None),
+    'magneto': ('aircraft/common/enamel', None, None),
+    'engine': ('aircraft/common/casting', None, None),
+    'coolant pipe': ('aircraft/common/casting', None, None),
     'exhaust': ('exhaust', None, None),
-    'gun': ('materials/gunsteel', None, None),
-    'barrel': ('materials/enamel', None, None),
-    'pump': ('materials/casting', None, None),
+    'gun': ('aircraft/common/gunsteel', None, None),
+    'barrel': ('aircraft/common/enamel', None, None),
+    'pump': ('aircraft/common/casting', None, None),
     'rim': ('cockpit', 'interior', (60, 44, 34)),
     'seat': ('cockpit', 'interior', 'wood'),
     'instrument': ('cockpit', 'fittings', 'instrument'),
@@ -887,9 +887,9 @@ def write_dials(out):
 
 def tile_of(material):
     """The metres that one repeat of a tiled material's picture covers, along and across."""
-    if material.startswith('woods/'):
+    if material.startswith(('aircraft/common/spruce', 'aircraft/common/pine')):
         return (woods.TILE_CM / 100.0,) * 2
-    if material.startswith('materials/'):
+    if material.startswith('aircraft/common/'):
         return materials.FINISH[material.split('/')[1]][1]
     return (COWL_TILE, COWL_TILE) if material.startswith('cowl') else (PAINT_TILE, PAINT_TILE)
 

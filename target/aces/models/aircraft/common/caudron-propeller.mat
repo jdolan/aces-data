@@ -1,0 +1,5 @@
+{
+	diffusemap aircraft/common/caudron-propeller
+	roughness 1
+	specularity 2
+}

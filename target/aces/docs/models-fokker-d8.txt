@@ -26,7 +26,7 @@ fails if a corner of any of it comes out through the skin. The fuselage is a sin
 it is lined with its own faces turned inward.
 
 The printed fabric has a skin of its own (fabric), and no relief from its polygons' edges; the tail skid is the
-shared spruce (woods/spruce).
+shared spruce (aircraft/common/spruce).
 
 The pilot's own eye is 0.2 m above the rim, just under the wing, and 0.15 m behind its middle.
 

@@ -1,7 +1,0 @@
-{
-	diffusemap aircraft/bristol-scout/coaming
-	normalmap aircraft/bristol-scout/coaming_norm
-	specularmap aircraft/bristol-scout/coaming_spec
-	roughness 1
-	specularity 1.25
-}

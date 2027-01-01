@@ -37,9 +37,9 @@ M = 'aircraft/%s/' % AIRCRAFT
 FOLDER = os.path.abspath(os.path.join(SCRIPTS, '..', '..', 'target', 'aces', 'models', 'aircraft', AIRCRAFT))
 painters.FOLDER, painters.M = FOLDER, M
 CYLINDER, CRANKCASE, EXHAUST = M + 'cylinder', M + 'crankcase', M + 'exhaust'
-CASTING, ENAMEL, BRASS = 'materials/casting', 'materials/enamel', 'materials/brass'
+CASTING, ENAMEL, BRASS = 'aircraft/common/casting', 'aircraft/common/enamel', 'aircraft/common/brass'
 # what the engine wears, and nothing else in the file does; the shared steel was tried for the springs, and read white
-MINE = (CYLINDER, CRANKCASE, EXHAUST, CASTING, ENAMEL, BRASS, 'materials/steel')      # what the engine wears, and nothing else here does
+MINE = (CYLINDER, CRANKCASE, EXHAUST, CASTING, ENAMEL, BRASS, 'aircraft/common/steel')      # what the engine wears, and nothing else here does
 TILE = 0.25                 # the shared metals' repeat, in metres
 
 # The engine, in the OBJ's metres: x toward the nose, y up, z to port.

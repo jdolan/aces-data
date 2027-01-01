@@ -1,8 +1,0 @@
-{
-	diffusemap aircraft/sopwith-camel/brushed_alloy
-	roughness 1.25
-	specularity 2.25
-	normalmap aircraft/sopwith-camel/brushed_alloy_norm
-	specularmap aircraft/sopwith-camel/brushed_alloy_spec
-	surface "metal"
-}

@@ -1,0 +1,7 @@
+{
+	diffusemap aircraft/common/sopwith-gauges
+	roughness 0
+	specularity 2
+	surface "alpha_test"
+	alpha_test 0.5
+}

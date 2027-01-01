@@ -1,0 +1,5 @@
+{
+	diffusemap aircraft/common/compassdisc
+	roughness 2
+	specularity 2
+}

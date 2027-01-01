@@ -21,3 +21,5 @@ $PY -I -B $A/red.py
 $PY -I -B tools/aircraftfu/convert/acocclusion.py fokker-dr1
 # last, what each part hides of itself goes (NOTES.md): 27,576 triangles to 23,889
 $PY -I -B tools/aircraftfu/convert/acthin.py fokker-dr1
+# the materials that it shares with others, in place of its own copies
+python3 -I -B "$(git rev-parse --show-toplevel)/scripts/aces/accommon.py"

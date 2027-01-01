@@ -1,6 +1,6 @@
 The woods, painted by script:
 
-The woods that the aircraft share, in models/woods/: varnished pine and spruce, tiles 160 cm each way that
+The woods that the aircraft share, in models/aircraft/common/: varnished pine and spruce, tiles 160 cm each way that
 repeat without a seam, their grain along u, with their normal and specular maps. scripts/aces/woods.py
 computes them; nothing in them is drawn from another image.
 

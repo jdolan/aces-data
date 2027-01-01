@@ -1,0 +1,5 @@
+{
+	diffusemap aircraft/common/seat
+	roughness 2
+	specularity 1.5
+}

@@ -1,7 +1,0 @@
-{
-	diffusemap aircraft/fokker-d8/spring
-	roughness 0
-	specularity 3
-	surface "alpha_test metal"
-	alpha_test 0.5
-}

@@ -1,7 +1,0 @@
-{
-	diffusemap aircraft/albatros-d5/coaming
-	normalmap aircraft/albatros-d5/coaming_norm
-	specularmap aircraft/albatros-d5/coaming_spec
-	roughness 1
-	specularity 1.25
-}

@@ -35,7 +35,7 @@ painters.FINISH = dict(painters.FINISH, disc=(1.0, 1.25), propeller=(0.75, 3.0))
 painters.GAIN = dict(painters.GAIN, disc=1.0, underside=1.0)   # the shine's multiple, for the reflectance
 X, UP, ACROSS = painters.X, painters.UP, painters.ACROSS
 
-SPRUCE, WOOD_TILE = 'woods/spruce', 1.6     # woods.py's tile, in metres
+SPRUCE, WOOD_TILE = 'aircraft/common/spruce', 1.6     # woods.py's tile, in metres
 PC10 = (79.5, 80.0, 64.5)                   # the linen's drab olive, as pc10.py paints it
 MAHOGANY = (62.8, 33.1, 17.8)               # the airscrew's wood, whatever tone WOODS are
 WOODS = ((27.0, 17.0, 11.0), (36.0, 24.0, 14.0))     # its plies as they are first painted, before mahogany()

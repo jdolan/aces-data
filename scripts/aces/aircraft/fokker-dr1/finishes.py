@@ -118,7 +118,7 @@ def tail_skid():
     """The tail skid wore cast grey; the replicas' is bare ash like the wing skids (carlson's 403/17 photographs)."""
     path = os.path.join(FOLDER, 'tail.obj')
     text = open(path).read()
-    old, new = 'usemtl materials/casting\n', 'usemtl aircraft/%s/wood1\n' % AIRCRAFT
+    old, new = 'usemtl aircraft/common/casting\n', 'usemtl aircraft/%s/wood1\n' % AIRCRAFT
     if old in text:
         open(path, 'w').write(text.replace(old, new))
     print('tail.obj: %d tail skid group to ash' % text.count(old))

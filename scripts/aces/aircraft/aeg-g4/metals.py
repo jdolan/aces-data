@@ -233,7 +233,7 @@ def bulkhead_wood():
     (92, 68, 46), where the pine itself is a loud orange (163, 93, 35). Its relief and shine are the pine's; its
     finish is the instrument board's (the fittings'). Written as bulkhead.jpg, _norm.jpg, _spec.png and .mat."""
     from PIL import Image
-    pine = os.path.join(os.path.dirname(FOLDER), '..', 'woods')
+    pine = os.path.join(os.path.dirname(FOLDER), 'common')
     luma = np.asarray(Image.open(os.path.join(pine, 'pine.jpg')).convert('RGB'), float) @ (0.30, 0.59, 0.11)
     grain = 1 + GRAIN * (luma / luma.mean() - 1)
     colour = np.clip(np.array(PLYWOOD) * grain[..., None], 0, 255).round().astype(np.uint8)

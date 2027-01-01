@@ -1,0 +1,5 @@
+{
+	diffusemap aircraft/common/disc
+	roughness 1
+	specularity 1.25
+}
