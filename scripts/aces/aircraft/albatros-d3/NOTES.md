@@ -61,17 +61,30 @@ The figures above are the thinning before this one. Not seen in the game.
 lightly, once: `relief.json` holds each shaded skin's digest, and a second run changes nothing. What the Albatros
 family shares is in `../albatros.py`; the account of sharp highlights is in its `save_normals`.
 
-- **The shell is read from the paint.** The author drew every joint, pin, hatch and fitting, and well. `albatros.painted`
-  finds the joints and pins in paint.py's plain skin (`clean/bare.png`), once, into
-  `src/aces/aircraft/albatros-d3/fuse_structure.png` (red joints, green pins, blue the grey-green metal). A joint is in
-  the relief and the gloss where the paint has it; a pin is left to the paint; the fuselage's colours are not shaded for
-  them. If paint.py moves a joint, delete that file and run relief.py again.
-- **Fuselage:** varnish at exponent 120, flat between joints, one gloss a panel where the joints close; the metal's
-  paint at 70 with a lap at its edge; the tailplane's paint a little under that. The elevator's ribs (2.4 mm) and the
-  rudder's (1.2 mm) are shallow: deeper, they stood as bands across the rudder's cross, as NOTES said before.
+- **The shell's places are read from the paint, its strength is not.** `albatros.painted` finds the joints and pins in
+  paint.py's plain skin (`clean/bare.png`), once, into `src/aces/aircraft/albatros-d3/fuse_structure.png` (red joints,
+  green pins, blue the grey-green metal). If paint.py moves a joint, delete that file and run relief.py again.
+  The first relief.py (merged 1 January) left the joints' strength to the paint too, and Jay found the D.III flatter
+  than before: the paint's lines are faint and broken, and the old map's haze was gone. Now `albatros.joined` gathers
+  each joint's pieces, lays one smooth line through them (a ring stands upright in the sheet) and runs an end on to
+  the joint that it stops short of; the line is in the relief, the gloss and the colour (`joint_shade` 0.36, on a
+  paint darker than the D.Va's). `albatros.domes` makes each painted pin one round dome, in the relief and the colour
+  (`pins_shade` 0.32). Each closed panel has its own tone, in the gloss and the colour (`tone_shade` 0.07). What else
+  the paint has, the hatches' and fittings' outlines, is as it was, and is not shaded again.
+- **Fuselage:** varnish at exponent 120, flat between joints; the metal's paint at 70 with a lap at its edge; the
+  tailplane's paint a little under that. The elevator's ribs (2.4 mm) and the rudder's (1.2 mm) are shallow. The
+  hinges are `albatros.open_hinge`, a soft shallow groove: the wall that was there came out as a staircase along the
+  rudder's slanted hinge.
 - **Wings:** the model's wings have straight edges and no ribs, so the ribs are the D.Va's stations (the same wings),
-  for this span; sag 2.2 mm before the fleet's exaggeration; tapes at 0.45 of their sheen and shade, as on plain
-  paint they read as white stripes. The radiator's texels are flat.
+  for this span. Plain paint hides nothing and shows less than the D.Va's lozenge: the sag is 3.6 mm before the
+  fleet's exaggeration (the D.Va's 2.2 read as pale lines on a flat sheet), the bays take 1.5 times more shade
+  (`hollows`), and the tapes and the crests' rubbed line are at 0.3, as they turn white on plain paint. The
+  radiator's texels are flat.
+- **Contrast, 2 January** (luminance spread, band-passed 3 to 24 px and 3 to 60 px, in boxes that hold no marking;
+  before any relief.py, now, and the D.Va): fuselage side between the cross and the cockpit (02) 2.98, 6.38, 5.28
+  and 5.99, 11.51, 8.61; upper wing outboard (01) 4.05, 9.49, 21.34 and 5.96, 10.49, 22.96; lower wing (01) 10.44,
+  12.15, 14.23 and 11.68, 12.64, 16.31; upper wing from above (03) 4.48, 11.69, 17.29 and 5.74, 12.35, 18.29. The
+  D.Va's wing figures are mostly its lozenge.
 - **.mat values that changed from the saved ones:** every fuse material `roughness` 2 to 1, `specularity` 3.25 to 3
   (varnished: default, factory, Jasta 5, Krefft, Voss), 2.5 (Richthofen), 2.4 (candy cane); every wings1 material
   `roughness` 2 to 1, `specularity` 1 to 2.75. engine, int-wood-* and the common materials keep theirs.
@@ -82,4 +95,5 @@ family shares is in `../albatros.py`; the account of sharp highlights is in its 
   sheet; they are left out of those figures. `fuse` itself holds no bare metal on any face: its engine swatches are
   worn by nothing since finishes.py gave the engine its own material.
 - **Not good yet:** the tailplane's paint has its author's rib streaks, though it is plywood; the deck behind the
-  cockpit is blotched in the colour (the upscale's); the wings' tapes still show as pale lines on the mauve.
+  cockpit is blotched in the colour (the upscale's); some panels aft of the cross do not close, where the paint has
+  a ring for part of the height only, and two neighbours then share one tone; a few painted pins stand two together.

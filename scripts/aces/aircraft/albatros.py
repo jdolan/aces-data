@@ -235,14 +235,19 @@ def finish(b, fl, K, limit):
 
     # the shade that the colour takes, lightly: joints and pins, the panels' edge, the gaps; on cloth a paler tape,
     # a darker hollow and the crests rubbed thin
-    # (`drawn`, if given, is where the paint has its joints, pins, tone and grain already: they are not shaded again)
-    # (and `pins_drawn` the same for the pins alone, where a paint has its joints and no pin)
+    # (`drawn`, if given, is where the paint has its joints, pins, tone and grain already: they are not shaded again.
+    # `joints_drawn` says the same for the joints and the panels' tone alone, and `pins_drawn` for the pins, where a
+    # paint has some of these and not others, or has them too faintly to read)
     own = 1.0 - np.clip(K.get('drawn', 0.0), 0, 1)
+    own_joints = 1.0 - np.clip(K.get('joints_drawn', K.get('drawn', 0.0)), 0, 1)
     own_pins = 1.0 - np.clip(K.get('pins_drawn', K.get('drawn', 0.0)), 0, 1)
-    shade = (1 - 0.7 * np.clip(K['gap'], 0, 1)) * (1 - 0.24 * K['joint'] * own) * (1 - 0.20 * K['pins'] * own_pins)
+    shade = (1 - 0.7 * np.clip(K['gap'], 0, 1)) * (1 - K.get('joint_shade', 0.24) * K['joint'] * own_joints) \
+        * (1 - K.get('pins_shade', 0.20) * K['pins'] * own_pins)
     shade = shade * (1 - 0.25 * K['edges'] * own) * (1 + 0.10 * K['studs'])
     # a panel's own tone, and the grain that the relief has, in the wood's colour too
-    shade = shade * np.where(ply, (1 + 0.04 * K['tone'] * own) * (1 + 0.05 * grain * own), 1.0)
+    # (`tone_shade` is how far a panel's colour goes with its tone, where a paint's panels are all of one colour;
+    # `joint_shade` and `pins_shade` how dark a joint and a pin are drawn, for a paint darker than the D.Va's)
+    shade = shade * np.where(ply, (1 + K.get('tone_shade', 0.04) * K['tone'] * own_joints) * (1 + 0.05 * grain * own), 1.0)
     tops = fabric & ~under
     shade = shade * (1 + 0.08 * tape * fabric - 0.12 * hollow * fabric + 0.06 * scuffs)
     rubbed = K['crest'] * tops * np.clip(0.45 + 1.1 * fl['wear'](x, a, 0.05, stretch=4.0), 0.0, 1.0)
@@ -331,6 +336,141 @@ def painted(img, mask):
         long[i + 1] = max(box[0].stop - box[0].start, box[1].stop - box[1].start) >= 16
     line = line * ndimage.binary_dilation(long[labels], iterations=1)
     return line.astype(np.float32), pins.astype(np.float32)
+
+
+def joined(joint, mask, reach=28, far=220, least=48, meet=60):
+    """The joints of `painted`, made whole: returns (lines, rest), each 0 to 1. `lines` holds every joint that runs
+    along the picture's rows or down its columns, drawn again as one smooth line; `rest` what else `painted` found,
+    the outlines of hatches and fittings, as it was.
+
+    A paint's joints are faint in places and broken in others, and read texel by texel they are ragged, and their
+    relief with them. Here the pieces of one joint are gathered (those that lie in one line within `reach` texels of
+    each other, and then those whose lines run on into each other across a gap of up to `far`), a smooth curve is laid
+    through them all (a straight line, down the columns), and the joint is drawn along it from end to end, across
+    the gaps. A joint of `least` texels or more counts. An end that stops within `meet` texels of another joint runs
+    on to it, so that the panels close."""
+    found = (joint > 0.35) & mask
+    H, W = found.shape
+    curves = []                                                      # (axis, places along, places across)
+    for axis in (1, 0):                                              # along the rows, then down the columns
+        f = found if axis == 1 else found.T
+        runs = ndimage.binary_opening(f, structure=np.ones((1, 9), bool))
+        groups, count = ndimage.label(ndimage.binary_dilation(runs, structure=np.ones((5, 2 * reach + 1), bool)))
+        groups = groups * runs
+        pieces = []
+        for g, box in enumerate(ndimage.find_objects(groups), 1):
+            if box is None:
+                continue
+            rr, cc = np.nonzero(groups[box] == g)
+            rr, cc = rr + box[0].start, cc + box[1].start
+            cols = np.unique(cc)
+            if len(cols) < 12:
+                continue
+            # one place a column: the middle of the line there, where it is one line
+            lo = ndimage.minimum(rr, cc, cols)
+            hi = ndimage.maximum(rr, cc, cols)
+            one = hi - lo <= 5
+            if one.sum() < 12:
+                continue
+            pieces.append([cols[one].astype(np.float64), ((lo + hi) / 2.0)[one]])
+        # pieces that run on into each other across a wider gap are one joint
+        pieces.sort(key=lambda piece: piece[0][0])
+        merged = True
+        while merged:
+            merged = False
+            for i in range(len(pieces)):
+                for j in range(len(pieces)):
+                    if i == j or pieces[j][0][0] <= pieces[i][0][-1]:
+                        continue
+                    gap = pieces[j][0][0] - pieces[i][0][-1]
+                    if gap > far:
+                        continue
+                    a, b = pieces[i], pieces[j]
+                    n = min(len(a[0]), 60)
+                    ka = np.polyfit(a[0][-n:], a[1][-n:], 1)
+                    n = min(len(b[0]), 60)
+                    kb = np.polyfit(b[0][:n], b[1][:n], 1)
+                    mid = (a[0][-1] + b[0][0]) / 2
+                    if axis == 0:                                    # down the columns: one straight line
+                        same = gap < far / 2 and abs(np.median(a[1]) - np.median(b[1])) < 2.0
+                    else:
+                        same = abs(np.polyval(ka, mid) - np.polyval(kb, mid)) < 2.5 + 0.02 * gap and abs(ka[0] - kb[0]) < 0.08
+                    if same:
+                        pieces[i] = [np.concatenate([a[0], b[0]]), np.concatenate([a[1], b[1]])]
+                        del pieces[j]
+                        merged = True
+                        break
+                if merged:
+                    break
+        for cols, rows in pieces:
+            if cols[-1] - cols[0] < least:
+                continue
+            t = (cols - cols[0]) / max(cols[-1] - cols[0], 1.0)
+            if axis == 0:
+                k = [np.median(rows)]                                # a ring stands upright in the sheet
+            else:
+                k = np.polyfit(t, rows, min(5, 1 + int((cols[-1] - cols[0]) // 150)))
+            along = np.arange(cols[0], cols[-1] + 1)
+            curves.append((axis, along, np.polyval(k, (along - cols[0]) / max(cols[-1] - cols[0], 1.0))))
+    # draw them, then let each end run on to a joint that it stops short of
+    def draw(canvas, axis, along, across):
+        r, c = (across, along) if axis == 1 else (along, across)
+        for dr in (0, 1):
+            for dc in (0, 1):
+                rr, cc = np.floor(r).astype(int) + dr, np.floor(c).astype(int) + dc
+                w = (1 - np.abs(r - rr)) * (1 - np.abs(c - cc))
+                ok = (rr >= 0) & (rr < H) & (cc >= 0) & (cc < W)
+                np.maximum.at(canvas, (rr[ok], cc[ok]), w[ok])
+    each = []
+    for axis, along, across in curves:
+        canvas = np.zeros((H, W), np.float32)
+        draw(canvas, axis, along, across)
+        each.append(canvas)
+    total = np.max(each, 0) if each else np.zeros((H, W), np.float32)
+    lines = total.copy()
+    for (axis, along, across), own in zip(curves, each):
+        others = (np.max([e for e in each if e is not own], 0) if len(each) > 1 else np.zeros((H, W))) > 0.5
+        for end in (0, -1):
+            n = min(len(along), 30)
+            k = np.polyfit(along[:n] if end == 0 else along[-n:], across[:n] if end == 0 else across[-n:], 1)
+            step = -1 if end == 0 else 1
+            ext = along[end] + step * np.arange(1, meet + 1)
+            at = np.polyval(k, ext)
+            r, c = (at, ext) if axis == 1 else (ext, at)
+            ri, ci = np.round(r).astype(int), np.round(c).astype(int)
+            ok = (ri >= 1) & (ri < H - 1) & (ci >= 1) & (ci < W - 1)
+            hit = np.zeros(len(ext), bool)
+            for dr in (-1, 0, 1):
+                for dc in (-1, 0, 1):
+                    hit[ok] |= others[ri[ok] + dr, ci[ok] + dc]
+            if hit.any():
+                n = int(np.argmax(hit)) + 1
+                if mask[ri[:n][ok[:n]], ci[:n][ok[:n]]].all():
+                    draw(lines, axis, ext[:n], at[:n])
+    # a line as wide as `shell` draws a joint: two texels, and soft for a texel and a half beyond
+    lines = band(ndimage.distance_transform_edt(lines < 0.5), 0.8, 1.5) * mask
+    rest = joint * ~ndimage.binary_dilation(lines > 0.2, iterations=3)
+    return lines.astype(np.float32), rest.astype(np.float32)
+
+
+def domes(pins, radius=2.2):
+    """The pins of `painted`, each drawn again as one round dome at its middle: a pin's own shape in the paint is a
+    few ragged texels, and its relief a speck."""
+    labels, count = ndimage.label(pins > 0.3)
+    out = np.zeros(pins.shape, np.float32)
+    if not count:
+        return out
+    where = np.array(ndimage.center_of_mass(pins, labels, range(1, count + 1)))
+    sizes = ndimage.sum(pins > 0.3, labels, range(1, count + 1))
+    where = where[sizes <= 40]                                       # a blot is no pin
+    n = int(np.ceil(radius)) + 1
+    for dr in range(-n, n + 1):
+        for dc in range(-n, n + 1):
+            r, c = np.round(where[:, 0]).astype(int) + dr, np.round(where[:, 1]).astype(int) + dc
+            d2 = (r - where[:, 0]) ** 2 + (c - where[:, 1]) ** 2
+            ok = (r >= 0) & (r < pins.shape[0]) & (c >= 0) & (c < pins.shape[1])
+            np.maximum.at(out, (r[ok], c[ok]), np.clip(1 - d2[ok] / radius ** 2, 0, 1))
+    return out
 
 
 def panels(ply, joint, least=400):
@@ -428,7 +568,7 @@ def flying(b, fl, W):
     """A wing sheet: the upper and the lower wing's linen, above and below, and the ailerons'. `W` holds `upper` and
     `lower`, each wing's measures (the Camel's `wing`: root, spars, depth, riblets, ribs); `level`, the height that
     parts them; `hinge`, the ailerons' (the span at its inboard end, x there, and its sweep a metre of span);
-    `ailerons`, their parts' numbers; `specularity`, the material's; `tapes`, how much the tapes show; `plates`, if any, texels of the sheet that
+    `ailerons`, their parts' numbers; `specularity`, the material's; `tapes`, how much the tapes show; `hollows`, how much more shade the bays take; `plates`, if any, texels of the sheet that
     are no cloth, and painted smooth; and `under`, if given, the texels that look down (`undersides`), for a model
     whose normals do not say. Returns `maps`' pictures, the cloth's texels carried past its edge, and the
     cloth's texels."""
@@ -456,7 +596,8 @@ def flying(b, fl, W):
     # underneath the cloth lies on the spars, and they show
     spars = spars * under
     # on plain paint a tape's sheen and shade show more than on a printed pattern: `tapes` says how much of them
-    tape = tape * W.get('tapes', 1.0)
+    # (and of the crests' rubbed line with them, which on plain paint is one more pale line a rib)
+    tape, crest = tape * W.get('tapes', 1.0), crest * W.get('tapes', 1.0)
     h = h + 0.0010 * spars - 0.012 * np.clip(gap, 0, 1)
     h = np.where(plates, 0.0, h)
     lower = cloth_ & ~upper
@@ -469,6 +610,9 @@ def flying(b, fl, W):
     gloss, refl, shade = finish(b, fl, K, (1 + W['specularity']) ** 4)
     # clear-doped cloth lets the light through: what lies on it from within shows as a darker line
     shade = shade * np.where(under, 1 - 0.06 * tape - 0.06 * spars, 1.0)
+    # a printed pattern hides a flat sheet and plain paint shows it: `hollows` is how much more of the sag's shade a
+    # plain wing takes in its bays (0: `finish`'s own, as a patterned wing has)
+    shade = shade * (1 - 0.12 * W.get('hollows', 0.0) * np.clip(hollow, 0, 1) * cloth_)
     return maps(b, h, gloss, refl, shade, W['specularity']), ab.pad(cloth_, b.inside, reach=4), cloth_
 
 

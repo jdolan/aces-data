@@ -8,9 +8,12 @@ linen alike, and the wings' ridges were an even comb 0.34 m apart. Here the stru
 model (acskinbake.py), with the tools of aircraft/albatros.py, which says what an Albatros is built of.
 
 The plan differs from the D.Va's in one thing: this skin's author drew the shell. The paint has every panel's joint,
-every row of pins, the hatches and the metal fittings, and they are good. So the shell is read from the paint and not
-drawn over it (albatros.painted): a joint lies in the relief and the gloss exactly where the paint has it, a pin is
-left to the paint, and the fuselage's colours are not shaded for them again.
+every row of pins, the hatches and the metal fittings, and their places are good. So where the shell's joints lie is
+read from the paint and not drawn over it (albatros.painted). How strongly they show is not left to the paint: its
+lines are faint and broken, and with nothing but them the side was one smooth, empty sheet, flatter than before.
+Each joint is joined across its gaps and drawn again as one smooth line (albatros.joined), in the relief, the gloss
+and the colour, as dark as the D.Va's; a pin is one round dome where the paint has it (albatros.domes), in the relief
+and the colour; and each panel that the joints close has a tone of its own, in the gloss and the colour.
 
 - fuselage, fin and the fin under the tail: varnished plywood, flat between its joints, one gloss a panel;
 - the nose's panels, the hatches and the fittings, in grey-green: paint on metal, a lap at their edge;
@@ -66,10 +69,13 @@ WING_LIVERIES = {'wings1': 'wings1-factory-2', 'wings1-factory': 'wings1-factory
 
 # The structure, in the model's metres: x forward, y up, z along the span.
 COCKPIT = (1.0, 0.72)                   # the middle of its rim, as seen from the side
+# The sag between two ribs, before the fleet's exaggeration: deeper than the D.Va's 2.2 mm, as plain paint hides
+# nothing and shows less than a printed pattern does.
+DEPTH = 0.0036
 # The wings: the D.Va's ribs, for a half span of 4.51 m above (its 4.47) and 4.30 below.
-UPPER = dict(root=2.37, spars=(0.22, 0.84), depth=0.0022, riblets=0.0,
+UPPER = dict(root=2.37, spars=(0.22, 0.84), depth=DEPTH, riblets=0.0,
              ribs=(0.0, 0.40, 0.772, 1.061, 1.327, 1.607, 1.867, 2.156, 2.426, 2.717, 3.050, 3.403, 3.766, 4.029, 4.25))
-LOWER = dict(root=99.0, spars=(0.30, ), depth=0.0022, riblets=0.0,
+LOWER = dict(root=99.0, spars=(0.30, ), depth=DEPTH, riblets=0.0,
              ribs=(0.30, 0.635, 0.966, 1.303, 1.64, 1.99, 2.33, 2.666, 3.032, 3.337, 3.662, 3.96, 4.2))
 LEVEL = 0.5                             # the upper wing is above this, the lower below
 HINGE = (2.37, 1.262, 0.0642)           # the ailerons' hinge: x at its inboard end, and its sweep a metre of span
@@ -124,10 +130,13 @@ def body(b, fl):
     top, bottom = al.interp(lines[0], x), al.interp(lines[1], x)
     s = np.clip((y - (top + bottom) / 2) / np.maximum((top - bottom) / 2, 0.02), -1.0, 1.0)
 
-    # --- the shell as painted, and the metal that lies on it
-    # (a pin is in the paint alone: in the relief, a block of texels that holds one came out a step off in the
-    # highlight, here and there, even within albatros.maps' limit)
-    h = -0.0006 * joint
+    # --- the shell as painted, made whole, and the metal that lies on it
+    # The paint's joints are faint and broken, and left to the paint they hardly show: the side was one empty sheet.
+    # So each is joined and drawn again as one smooth line (albatros.joined), which lies in the relief, the gloss and,
+    # as the D.Va's, the colour; a pin is one round dome where the paint has it, in the relief and the colour.
+    joint, rest = al.joined(joint, wooden)
+    pins = al.domes(pins) * wooden
+    h = -0.0006 * joint - 0.0004 * rest - 0.0005 * pins
     lap, studs, edges = al.overlay(b, metal | ~hull, x, y, pitch=0)
     near_hull = ndimage.binary_erosion(hull, iterations=6)
     edges = edges * near_hull
@@ -143,7 +152,7 @@ def body(b, fl):
     h, tape, crest, hollow = (np.where(rudder, new, old) for new, old in zip(out, (h, tape, crest, hollow)))
     gap = np.maximum(al.along_edge(elevator, plane, b) + al.along_edge(plane, elevator, b),
                      al.along_edge(rudder, fin, b) + al.along_edge(fin, rudder, b))
-    h = h - 0.010 * gap
+    h = h + al.open_hinge(gap)
 
     # --- paint: the tailplane's, over plywood; the spinner, the skid
     plain = spinner | skid | plane
@@ -154,14 +163,16 @@ def body(b, fl):
     handled = np.where(hull, band(np.hypot(x - cx, y - cy), 0.12, 0.35), 0.0)
     grimy = np.where(hull, smoothstep(-0.45, -0.9, s) * smoothstep(-2.6, 0.5, x), 0.0)
     K = dict(ply=ply, metal=metal, plain=plain, fabric=elevator | rudder, under=(elevator & (b.N[..., 1] < 0)),
-             upright=hull | fin | rudder | skid, joint=joint, pins=np.clip(pins, 0, 1), studs=studs, edges=edges,
-             tape=tape, hollow=hollow, crest=crest, gap=gap, handled=handled, grimy=grimy, tone=tone,
-             drawn=(wooden | spinner | skid).astype(np.float32))
+             upright=hull | fin | rudder | skid, joint=np.maximum(joint, rest), pins=np.clip(pins, 0, 1),
+             studs=studs, edges=edges, tape=tape, hollow=hollow, crest=crest, gap=gap, handled=handled, grimy=grimy,
+             tone=tone, drawn=(wooden | spinner | skid).astype(np.float32),
+             joints_drawn=(rest > joint).astype(np.float32), pins_drawn=zero, tone_shade=0.07,
+             joint_shade=0.36, pins_shade=0.32)
     gloss, refl, shade = al.finish(b, fl, K, (1 + VARNISHED) ** 4)
     # a spinner is polished; the tailplane's paint is the wings', on a smooth board
     gloss = np.where(spinner, np.minimum(gloss * 1.6, (1 + VARNISHED) ** 4), gloss)
     gloss = np.where(plane, gloss * 0.65, gloss)
-    return (al.maps(b, h, gloss, refl, shade, VARNISHED, sharp=(ply | metal | plain) & (gap <= 0)),
+    return (al.maps(b, h, gloss, refl, shade, VARNISHED, sharp=(ply | metal | plain) & (ndimage.gaussian_filter(gap, 2.0) < 0.02)),
             ab.pad(elevator | rudder, b.inside, reach=4))
 
 
@@ -198,7 +209,7 @@ def main():
     for x0, y0, x1, y1 in RADIATOR:
         plates[y0:y1, x0:x1] = True
     ((sx, sy), refl, alpha, shade), padded, cloth = al.flying(b, fl, dict(
-        upper=UPPER, lower=LOWER, level=LEVEL, hinge=HINGE, ailerons=(AIL_L, AIL_R), specularity=WINGS, plates=plates, tapes=0.45))
+        upper=UPPER, lower=LOWER, level=LEVEL, hinge=HINGE, ailerons=(AIL_L, AIL_R), specularity=WINGS, plates=plates, tapes=0.3, hollows=1.5))
     ab.save_normals(ab.encode_normals(sx, sy), os.path.join(directory, 'wings1_norm.jpg'))
     ab.save_specular(refl, alpha, os.path.join(directory, 'wings1_spec.png'))
     for material, skin in WING_LIVERIES.items():
