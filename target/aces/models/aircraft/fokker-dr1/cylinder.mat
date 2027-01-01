@@ -1,7 +1,7 @@
 {
 	diffusemap aircraft/fokker-dr1/cylinder
-	roughness 1.5
-	specularity 3.25
+	roughness 7.75
+	specularity 5.17
 	normalmap aircraft/fokker-dr1/cylinder_norm
 	specularmap aircraft/fokker-dr1/cylinder_spec
 	surface "metal"
