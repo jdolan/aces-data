@@ -1,162 +1,130 @@
 {
  "materials": {
   "ai": {
-   "hardness": 2.0,
    "roughness": 0.0,
    "specularity": 2.0
   },
   "alt": {
-   "hardness": 2.0,
    "roughness": 0.0,
    "specularity": 2.0
   },
   "asi": {
-   "hardness": 2.0,
    "roughness": 0.0,
    "specularity": 2.0
   },
   "bolt-m8": {
-   "hardness": 3.0,
    "roughness": 1.25,
    "specularity": 2.0
   },
   "bolt-m8_888888": {
-   "hardness": 3.0,
    "roughness": 1.25,
    "specularity": 2.0
   },
   "brushed_alloy": {
-   "hardness": 4.0,
    "roughness": 1.25,
    "specularity": 3.0
   },
   "brushed_brass2": {
-   "hardness": 4.0,
    "roughness": 1.25,
    "specularity": 3.0
   },
   "coaming": {
-   "hardness": 1.5,
    "roughness": 1.0,
    "specularity": 1.5
   },
   "dope": {
-   "hardness": 1.56,
    "roughness": 1.0,
-   "specularity": 2.18
+   "specularity": 2.75
   },
   "exhaust": {
-   "hardness": 1.0,
    "roughness": 1.0,
    "specularity": 1.5
   },
   "fillercap": {
-   "hardness": 1.5,
    "roughness": 1.0,
    "specularity": 2.0
   },
   "glass_e6e6e6": {
-   "hardness": 3.0,
    "roughness": 0.0,
    "specularity": 6.0
   },
   "glass_ffffff": {
-   "hardness": 3.0,
    "roughness": 0.0,
    "specularity": 6.0
   },
   "gunsteel": {
-   "hardness": 1.5,
    "roughness": 0.7,
    "specularity": 2.0
   },
   "interior_glass": {
-   "hardness": 3.0,
    "roughness": 0.0,
    "specularity": 6.0
   },
   "noseshell": {
-   "hardness": 1.5,
    "roughness": 1.0,
    "specularity": 2.0
   },
   "palette": {
-   "hardness": 3.0,
    "roughness": 0.0,
    "specularity": 2.0
   },
   "panel": {
-   "hardness": 1.58,
    "roughness": 1.36,
    "specularity": 1.04
   },
   "propeller": {
-   "hardness": 1.25,
    "roughness": 0.75,
    "specularity": 3.0
   },
   "radiator": {
-   "hardness": 1.5,
    "roughness": 1.25,
    "specularity": 2.0
   },
   "rivet_888888": {
-   "hardness": 3.0,
    "roughness": 1.25,
    "specularity": 2.0
   },
   "tach": {
-   "hardness": 2.0,
    "roughness": 0.0,
    "specularity": 2.0
   },
   "texture": {
-   "hardness": 1.56,
-   "roughness": 2.75,
-   "specularity": 2.18
+   "roughness": 1.0,
+   "specularity": 2.75
   },
   "texture-a8898": {
-   "hardness": 1.56,
-   "roughness": 2.75,
-   "specularity": 2.18
+   "roughness": 1.0,
+   "specularity": 2.75
   },
   "texture-mccudden": {
-   "hardness": 1.56,
-   "roughness": 2.75,
-   "specularity": 2.18
+   "roughness": 1.0,
+   "specularity": 2.75
   },
   "texture_cowl": {
-   "hardness": 1.5,
-   "roughness": 2.0,
-   "specularity": 2.25
+   "roughness": 1.0,
+   "specularity": 2.75
   },
   "texture_cowl-a8898": {
-   "hardness": 1.5,
-   "roughness": 2.0,
-   "specularity": 2.25
+   "roughness": 1.0,
+   "specularity": 2.75
   },
   "texture_cowl-mccudden": {
-   "hardness": 1.5,
-   "roughness": 2.0,
-   "specularity": 2.25
+   "roughness": 1.0,
+   "specularity": 2.75
   },
   "texture_glass": {
-   "hardness": 3.0,
    "roughness": 0.0,
    "specularity": 6.0
   },
   "valvecover": {
-   "hardness": 1.5,
    "roughness": 1.0,
    "specularity": 2.0
   },
   "vsi": {
-   "hardness": 2.0,
    "roughness": 0.0,
    "specularity": 2.0
   },
   "wood1": {
-   "hardness": 2.5,
    "roughness": 1.25,
    "specularity": 2.0
   }

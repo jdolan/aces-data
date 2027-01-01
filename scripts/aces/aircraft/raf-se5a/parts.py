@@ -27,6 +27,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 SCRIPTS = os.path.dirname(os.path.dirname(HERE))
 sys.path.insert(0, SCRIPTS)
 from acmaps import noise, write_material
+from acmaterials import DIELECTRIC, srgb
 from materials import emptied
 
 spec = importlib.util.spec_from_file_location('acpainters', os.path.join(SCRIPTS, 'acpainters.py'))
@@ -50,9 +51,11 @@ def _pc10():
 
 
 KHAKI = _pc10()                                 # the skin's own dope, for the pieces that lie off the skin
-DOPE = (1.0, 1.56, 2.18)                        # the fabric's finish, as Jay set the skin's, with no relief
-EXHAUST = (1.0, 1.0, 1.5)
-PROPELLER = (0.75, 1.25, 3.0)
+# Each one's roughness and specularity. A specular map's rgb is a reflectance, and its alpha the gloss that the
+# specularity makes an exponent of: (1 + specularity * alpha)^4.
+DOPE = (1.0, 2.75)                              # the fabric's finish, as relief.py makes the skin's: an exponent of 17
+EXHAUST = (1.0, 1.5)
+PROPELLER = (0.75, 3.0)
 
 
 def thin(points):
@@ -169,12 +172,21 @@ def move(path):
     return {what: len(faces) for what, faces in kinds.items()}
 
 
+def bare(name):
+    """Marks a material that write_material wrote as bare metal, which mirrors the sky: paint and enamel do not."""
+    path = os.path.join(FOLDER, name + '.mat')
+    text = open(path).read()
+    if 'surface' not in text:
+        open(path, 'w').write(text.replace('\n}', '\n\tsurface "metal"\n}'))
+
+
 def dope():
     """The skin's khaki dope, plain, a metre a repeat: broad clouding and the linen's weave, faintly."""
     size = 512
     broad, weave = noise((size, size), 40, 1917), noise((size, size), 0.8, 1918)
     colour = np.array(KHAKI) * (1 + 0.03 * broad + 0.012 * weave)[..., None]
-    write_material(FOLDER, M, 'dope', colour, 0.05 * weave, np.full((size, size, 3), 46.0), 60, DOPE)
+    write_material(FOLDER, M, 'dope', colour, 0.05 * weave, np.full((size, size, 3), 255 * DIELECTRIC),
+                   96 * (1 + 0.08 * broad), DOPE)
 
 
 def exhaust():
@@ -183,9 +195,11 @@ def exhaust():
     size = 256
     broad, fine = noise((size, size), 30, 1919), noise((size, size), 1.5, 1920)
     colour = np.array((44.0, 35.0, 30.0)) * (1 + 0.04 * broad + 0.015 * fine)[..., None]
-    shine = 34 * (1 + 0.05 * broad)
+    # burnt steel under scale and soot: a tenth of the light, dully, and less where the soot is thick
+    shine = 255 * srgb(0.10) * (1 + 0.10 * broad)
     write_material(FOLDER, M, 'exhaust', colour, 0.03 * fine, np.dstack((shine, shine * 0.95, shine * 0.9)),
-                   110, EXHAUST)
+                   110 * (1 + 0.15 * broad), EXHAUST)
+    bare('exhaust')
 
 
 MAHOGANY = (75.0, 47.0, 26.0)
@@ -220,14 +234,14 @@ def propeller(paths):
     colour = np.where((k % 2 == 0)[..., None], walnut, ash) * (1 + 0.07 * rings + 0.03 * fibres + 0.06 * figure)[..., None]
     glue = np.clip(1 - edge / 0.06, 0, 1)
     colour *= (1 - 0.2 * glue)[..., None]
-    shine = 64 * (1 + 0.05 * figure)
-    gloss = 205 + 6 * figure
+    shine = np.full(figure.shape, 255 * DIELECTRIC)          # varnish
+    gloss = 205 + 14 * figure
     height = 0.05 * fibres + 0.08 * rings
     # the boss's plates, fore and aft: steel, eight bolts on a circle
     plate = (radius < 0.098) & (np.abs(nrm[..., X]) > 0.7)
     cloud = noise((size, size), 30, 1944)
     colour[plate] = (np.array((34.0, 36.0, 40.0)) * (1 + 0.07 * cloud)[..., None])[plate]
-    shine[plate] = 80
+    shine[plate] = 255 * srgb(0.45)                          # the plates' steel, greyed
     gloss[plate] = 190
     height[plate] = 0
     for i in range(8):
@@ -239,7 +253,7 @@ def propeller(paths):
         height[nut] = 3 * (0.4 + painters.bump(d[nut]))
     bore = plate & (radius < 0.028)
     colour[bore] = (24.0, 24.0, 25.0)
-    shine[bore] = 40
+    shine[bore] = 255 * srgb(0.03)
     ring = plate & (np.abs(radius - 0.094) < 0.003)
     colour[ring] *= 0.6
     write_material(FOLDER, M, 'propeller', colour, height, np.dstack((shine,) * 3), gloss, PROPELLER)

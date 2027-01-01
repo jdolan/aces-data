@@ -2,6 +2,7 @@
 import os, sys
 import numpy as np
 from common import CLASSES, TAPE, COAMING
+from acmaterials import DIELECTRIC, CAST_IRON, ALUMINIUM
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'liveries'))
 import marks
 
@@ -139,9 +140,9 @@ CAMEL = '../../../../../camel-dl/x/sopwithCamel/Models/Textures/'
 # and its classes, as the Camel's recipe has them.
 CLASSES = dict(
     CLASSES,
-    varnish=dict(detail=5.5, spec=0.45, grime=0.4),
-    alloy=dict(detail=6.0, spec=0.8, grime=0.25),
-    cast=dict(detail=6.0, spec=0.5, grime=0.4),
+    varnish=dict(detail=5.5, reflectance=DIELECTRIC, grime=0.4),
+    alloy=dict(detail=6.0, reflectance=ALUMINIUM, grime=0.25),
+    cast=dict(detail=6.0, reflectance=CAST_IRON, grime=0.4),
 )
 TEXTURES = {
     'wood1': dict(source=CAMEL + 'wood1.rgb', cls='varnish'),
@@ -162,26 +163,26 @@ UNIFORM = dict({k: 0.6 for k in ('ai', 'alt', 'asi', 'tach', 'vsi')}, palette=0.
 MATERIALS = [
     # the skin's and the cowl's own materials are written last, by aircraft/raf-se5a/relief.py, whose maps are made for
     # roughness 1 and specularity 2.75; these agree with it
-    (r'texture(-[A-Za-z0-9_-]+)?', dict(roughness=1.0, hardness=1.56, specularity=2.75)),      # and its liveries'
-    (r'.*glass.*', dict(roughness=0.0, hardness=3.0, specularity=6.0)),
-    (r'texture_cowl(-[A-Za-z0-9_-]+)?', dict(roughness=1.0, hardness=1.5, specularity=2.75)),
-    (r'interior', dict(hardness=2.0, specularity=1.5)),
-    (r'panel', dict(roughness=1.36, hardness=1.58, specularity=1.04)),
-    (r'gunsteel', dict(roughness=0.7, hardness=1.5, specularity=2.0)),                # acgunmetal.py's
-    (r'radiator', dict(roughness=1.25, hardness=1.5, specularity=2.0)),               # engine_bay.py's
-    (r'dope', dict(roughness=1.0, hardness=1.56, specularity=2.18)),                  # parts.py's
-    (r'exhaust', dict(roughness=1.0, hardness=1.0, specularity=1.5)),
-    (r'propeller', dict(roughness=0.75, hardness=1.25, specularity=3.0)),
-    (r'valvecover', dict(roughness=1.0, hardness=1.5, specularity=2.0)),
-    (r'noseshell|fillercap', dict(roughness=1.0, hardness=1.5, specularity=2.0)),
-    (r'ai|alt|asi|tach|vsi', dict(roughness=0.0, hardness=2.0, specularity=2.0)),
-    (r'wood1(_[0-9a-f]{6})?', dict(hardness=2.5, specularity=2.0, normalmap='wood1', specularmap='wood1')),
-    (r'brushed_alloy(_[0-9a-f]{6})?', dict(hardness=4.0, specularity=3.0, normalmap='brushed_alloy',
+    (r'texture(-[A-Za-z0-9_-]+)?', dict(roughness=1.0, specularity=2.75)),      # and its liveries'
+    (r'.*glass.*', dict(roughness=0.0, specularity=6.0)),
+    (r'texture_cowl(-[A-Za-z0-9_-]+)?', dict(roughness=1.0, specularity=2.75)),
+    (r'interior', dict(specularity=1.5)),
+    (r'panel', dict(roughness=1.36, specularity=1.04)),
+    (r'gunsteel', dict(roughness=0.7, specularity=2.0)),                # acgunmetal.py's
+    (r'radiator', dict(roughness=1.25, specularity=2.0)),               # engine_bay.py's
+    (r'dope', dict(roughness=1.0, specularity=2.75)),                   # parts.py's
+    (r'exhaust', dict(roughness=1.0, specularity=1.5)),
+    (r'propeller', dict(roughness=0.75, specularity=3.0)),
+    (r'valvecover', dict(roughness=1.0, specularity=2.0)),
+    (r'noseshell|fillercap', dict(roughness=1.0, specularity=2.0)),
+    (r'ai|alt|asi|tach|vsi', dict(roughness=0.0, specularity=2.0)),
+    (r'wood1(_[0-9a-f]{6})?', dict(specularity=2.0, normalmap='wood1', specularmap='wood1')),
+    (r'brushed_alloy(_[0-9a-f]{6})?', dict(specularity=3.0, normalmap='brushed_alloy',
                                            specularmap='brushed_alloy')),
-    (r'brushed_brass2(_[0-9a-f]{6})?', dict(hardness=4.0, specularity=3.0, normalmap='brushed_brass2',
+    (r'brushed_brass2(_[0-9a-f]{6})?', dict(specularity=3.0, normalmap='brushed_brass2',
                                             specularmap='brushed_brass2')),
-    (r'bolt-m8(_[0-9a-f]{6})?', dict(hardness=3.0, specularity=2.0, normalmap='bolt-m8', specularmap='bolt-m8')),
-    (r'rivet_888888', dict(hardness=3.0, specularity=2.0)),
-    (r'palette', dict(roughness=0.0, hardness=3.0, specularity=2.0)),
+    (r'bolt-m8(_[0-9a-f]{6})?', dict(specularity=2.0, normalmap='bolt-m8', specularmap='bolt-m8')),
+    (r'rivet_888888', dict(specularity=2.0)),
+    (r'palette', dict(roughness=0.0, specularity=2.0)),
     COAMING,
 ]

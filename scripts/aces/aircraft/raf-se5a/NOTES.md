@@ -41,13 +41,26 @@ counts as the face's own, and carried outward: spine.py, in rebuild.sh after acb
 **Tried, and no good:**
 - Lowering `wear` or the engine's `weep` to cure pale flakes on the cowl: they were a gloss overflow in the shared
   acdetail.py, fixed on main (fa21a4f3). weep is back at 1.2.
-- Lowering texture_cowl's hardness to make the panels read darker: no visible change.
+- Lowering texture_cowl's gloss to make the panels read darker: no visible change.
+- Relief raised from the diffuse's own mottle and weave (the skin's maps before relief.py): the weave was 2 cm to
+  the thread and read as burlap, and the ribs hardly showed. relief.py draws the maps from the structure instead.
+- A rib as a sharp crest between two sagging bays: from above it drew as clapboard. The cloth turns over the cap.
 - `rewood.read_obj/write_obj` for parts.py: they stop at acleather's mark and miss groups after it.
 - Covering the fin's bands with paint at 0.92: they are relief.
 
 **Decisions that must survive:**
-- Jay saved: texture.mat and texture-mccudden.mat 2.75 / 1.56 / 2.18 (roughness, hardness, specularity);
-  panel.mat 1.36 / 1.58 / 1.04; the gun's 5.38 / 3.47 / 2.36. The MATERIALS rules keep them; check `git diff -- '*.mat'`.
+- The skin's materials are relief.py's: roughness 1, specularity 2.75, for texture, its liveries and texture_cowl,
+  one normal map and one specular map for them all (texture_norm.jpg, texture_spec.png). They replace what Jay saved
+  under the old lighting (2.75 / 1.56 / 2.18, roughness, hardness, specularity): the maps are made for roughness 1,
+  and the gloss is in the specular map's alpha. The MATERIALS rules and detail/raf-se5a.py agree with relief.py.
+  Jay's other saved values stand, less their hardness: panel.mat 1.36 / 1.04; the gun's 5.38 / 2.36.
+- relief.py takes the weave out of the three diffuse maps, shades them at hinges, seams, soot and rubbed rib crests,
+  and stamps each one's sha1 in relief.json so that a second run leaves it alone. To do the diffuse again, restore
+  the three .jpg from before relief.py (`git checkout 9b090d7e~1 -- .../texture*.jpg`, or run the build) and delete
+  relief.json. Its constants (rib pitches, spars, hinge lines, longerons, panel seams) are measured from the OBJs.
+- Every specular map's rgb is a reflectance (paint, dope, varnish 0.04; worn steel 0.42; brass), and its alpha the
+  gloss. Only the radiator, the filler cap and the exhaust are bare metal (`surface "metal"`, written by the
+  painters' bare()); the nose shell and the valve covers are painted, and are not.
 - engine_bay.py and the blued steel answer Jay's last words (valve covers, radiator, hub, Lewis). Keep them.
 - McCudden's livery whole. Stay at 2048.
 - From the photographs: wing ribs are real ridges (30 degrees), fin and rudder nearly flat; struts, legs, axle and

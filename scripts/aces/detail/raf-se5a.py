@@ -35,9 +35,9 @@ SKINS = {
         ('rubber', dict(parts=r'/roue[DG]$', select=dark(0.3))),
     ], wear=0.05, grime=0.45,                                            # dirt mottled the cream undersides
                                                               # chips read as pale flakes on the cowl
-       finish=dict(roughness=2.75, hardness=1.56, specularity=2.18),     # the fabric, as Jay set it
+       finish=dict(roughness=1.0, specularity=2.75),     # as aircraft/raf-se5a/relief.py writes it, last
        # the parts that are not fabric, each with a finish of its own (aircraft/raf-se5a/finishes.py)
-       also=dict(texture_cowl=dict(roughness=2.0, hardness=1.5, specularity=2.25))),
+       also=dict(texture_cowl=dict(roughness=1.0, specularity=2.75))),
     # The Vickers' flat colors (FlightGear's palette): its body blued, its fittings steel.
     'palette': dict(classes=['blued', ('steel', dict(select=grey(0.45, 0.7))), ('steel', dict(select=grey(0.9, 1.0)))],
                     positional=False, surfaces=False, relief=0.0, scratches=0.0),
