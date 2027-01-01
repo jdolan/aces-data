@@ -17,6 +17,9 @@ cd "$A"
 "$PYTHON" -I -B acdetail.py classes detail/nieuport-11.py
 "$HEAVY" "$PYTHON" -I -B acdetail.py build detail/nieuport-11.py
 "$PYTHON" -I -B acbleed.py nieuport-11 texture
+# the skin's relief and shine, from what it is built of, over acdetail.py's (NOTES.md): its normal map, a specular map
+# for each livery, and the shading of the pictures that acdetail.py has just written
+"$PYTHON" -I -B "$HERE/relief.py"
 # this repository's own Lewis in place of the model's, and the occlusion of what ships, last
 "$PYTHON" -I -B aclewis.py nieuport-11
 "$PYTHON" -I -B ../../tools/aircraftfu/convert/acocclusion.py nieuport-11
