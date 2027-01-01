@@ -34,6 +34,10 @@ TERMINUS_LENGTH = 100.0
 BUILDING_GAP = 1.5     # between the platform and the station building
 MARGIN = 3.0           # the room that a thing keeps from a road, a rail and a building
 WAIT = 20
+HULL_CLEAR = 3.5       # from the lane to a quay's water edge: half of a 5 m hull and a metre
+QUAY_WIDTH = 4.0
+QUAY_ABOVE_WATER = 1.0
+QUAY_TOP = 1.0         # the quay model's top, over its origin
 
 
 def parse(path):
@@ -293,32 +297,28 @@ def main(argv=None):
       return off
 
     for side in sorted((1, -1), key=reach):
-      # the bank: from the lane's middle outward to where the water ends
-      # one straight run of tiles along the lane's last reach, at the least distance that keeps it out of the water all along
+      # one straight deck at one height, its water edge HULL_CLEAR from the lane, which is a hull of 5 m and a metre to spare, all along
+      ss = [min(max((k * 5.0) if first else river.length - k * 5.0, 0.0), river.length) for k in range(int(length / 5.0) + 1)]
+      pts = [river.at(x) for x in ss]
+      a0 = pts[0][0][:2]
+      dvec = pts[-1][0][:2] - a0
+      dvec = dvec / max(np.hypot(*dvec), 1e-9)
+      if not first:
+        dvec = -dvec   # from the lane's end, inward, as the first reads it
+      # a deck along dvec, measured from the lane's end: the lane's points' distances to its left
+      nvec = np.array([-dvec[1], dvec[0]]) * side
+      t = [float(np.dot(q[0][:2] - a0, nvec)) for q in pts]
+      centre = max(t) + HULL_CLEAR + QUAY_WIDTH / 2
+      start = a0 + nvec * centre
+      top = max(max(q[0][2] for q in pts) + QUAY_ABOVE_WATER,
+                float(np.median([world.ground(start + dvec * (k * 5.0)) for k in range(len(pts))])) + 0.2) if world.heights is not None else pts[0][0][2] + QUAY_ABOVE_WATER
       tiles = []
-      spots = []
       for i in range(int(length / PLATFORM_TILE)):
-        ss = (i * PLATFORM_TILE + PLATFORM_TILE / 2) if first else river.length - (i * PLATFORM_TILE + PLATFORM_TILE / 2)
-        spots.append(river.at(ss))
-      offs = []
-      for q, d in spots:
-        n = np.array([-d[1], d[0]])
-        off = 0.0
-        while world.is_wet(q[:2] + n * side * off) and off < 400:
-          off += 1.0
-        offs.append(off)
-      off = max(offs) - 1.0
-      for q, d in spots:
-        n = np.array([-d[1], d[0]])
-        c = q[:2] + n * side * off
-                # the deck a metre over the water, or the bank's height where that is higher
-        z = max(world.ground(c) + 0.2, q[2] + 1.0) - 1.0 if world.heights is not None else q[2]
-        tiles.append(("models/mapobjects/stations/quay.obj", np.array([c[0], c[1], z]), yaw(d), PLATFORM_TILE))
-      foot = []
-      for m in tiles:
-        foot.append(m[1][:2])
+        c = start + dvec * (i * PLATFORM_TILE + PLATFORM_TILE / 2)
+        tiles.append(("models/mapobjects/stations/quay.obj", np.array([c[0], c[1], top - QUAY_TOP]), yaw(dvec), PLATFORM_TILE))
+      foot = [m[1][:2] for m in tiles]
       bad = world.clear(foot, wet_ok=True)
-      if bad is None and max(np.hypot(*(np.array([t[1][0], t[1][1]]) - river.at(0 if first else river.length)[0][:2])) for t in tiles) < 400:
+      if bad is None:
         placed = (side, tiles)
         break
     if not placed:
