@@ -39,6 +39,12 @@ The sheet is drawn from the side, so the deck's and the belly's texels are long 
 over them all the same (albatros.laid), to meet on the spine and the keel; a pin there would be a smear, and has none.
 A skin shaded before that takes the new joints alone (relief.json's `deck`).
 
+The committed skins cannot be made again exactly. Those that shipped before this script (6f499d79^), put through it,
+come out about 2 in 255 away from the committed ones all over, so the committed ones were shaded by a state of this
+script that is gone, and the deck's joints were added on top of them. A rebuild from the sources (rebuild.sh) shades
+each skin whole, once, and is right; it moves the sides by that much, which the eye does not see. Do not expect its
+skins to match the committed bytes, and do not hunt the difference.
+
 The script is the last painter in rebuild.sh; run again it changes nothing, as a stamp (relief.json) says which
 diffuse maps are done. The maps are made for `roughness 1`.
 """

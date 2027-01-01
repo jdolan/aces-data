@@ -1,6 +1,6 @@
 {
 	diffusemap aircraft/spad-s7/texture
-	roughness 2.26
+	roughness 1
 	specularity 3.25
 	normalmap aircraft/spad-s7/texture_norm
 	specularmap aircraft/spad-s7/texture_spec
