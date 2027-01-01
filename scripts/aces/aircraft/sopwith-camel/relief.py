@@ -15,8 +15,9 @@ S.E.5a's and the Fokker Dr.I's are, whose tools this uses:
   (hendon-f6314-underside-three-quarter.jpg, shuttleworth-d1851-three-quarter-sun.jpg);
 - tailplane and elevators: ribs every 0.24 m; fin and rudder: linen over a tube rim, flat but for the rudder's two
   cross tubes and its post (nasm-b6291-rudder-fin.jpg);
-- rear fuselage: linen drawn over the longerons and the uprights between them, a tape along each longeron, stringers
-  under the rounded decking, cross members under the belly (shuttleworth-d1851-flying-side.jpg);
+- rear fuselage: linen drawn over the longerons and the uprights between them, a tape along each longeron; the
+  rounded decking's stringers only where its texels, drawn from the side, are fine enough to hold them, which is
+  hardly anywhere (shuttleworth-d1851-flying-side.jpg);
 - about the cockpit: plywood under the paint, flat, pinned along the longerons and the uprights
   (nasm-b6291-plywood-cockpit-rim.jpg).
 
