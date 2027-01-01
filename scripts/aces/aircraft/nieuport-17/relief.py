@@ -22,7 +22,10 @@ rebuild.sh, on acskinbake.py with the Albatros's tools (../albatros.py) and the 
   screws along the joint; cloth behind it, taut, with no frame showing (the Brussels original's sides are flat), and a
   taped seam at x = 0.93 m, which the paint draws too.
 - texels that two places of the aircraft share (the lower wing's trailing edge outboard holds the wall of the upper
-  wing's aileron bay; the fuselage's top edge holds a strip of the decking) take nothing but the plain skin.
+  wing's aileron bay; the fuselage's top edge holds a strip of the decking) take nothing but the plain skin. The
+  upper wing's are slivers, within the hinge's gap and at the tip's end, and take the cloth beside them (`wings`).
+- the ailerons' open hinges: straight lines fitted to where aileron and wing meet in the picture, and drawn from the
+  distance to them, even and whole (`hinges`).
 
 The shine: aluminium dope is paint, and no material here is flagged metal for it; its powder gives it a silvery
 sheen, a reflectance three times a clear dope's, broad. The fuselage's sheet is satin aluminium, brighter and
@@ -63,13 +66,15 @@ LOWER_PAINTED = np.array([-3.47, -3.16, -2.88, -2.55, -2.27, -1.98, -1.65, -1.27
                           1.66, 2.00, 2.31, 2.58, 2.88, 3.15, 3.40, 3.64])
 LEVEL = 0.4                             # the upper wing is above this, the lower below
 SLOPE = 0.0139                          # a bay's sag over its width: the D.H.2's 3.6 mm in 0.2585 m
-UPPER = dict(root=2.54, spars=(0.10, 0.72))
+UPPER = dict(root=2.54, spars=(0.10, 0.72), tip=4.08)
 LOWER = dict(root=9.0, spars=(0.30, ))
 STUB = 0.47                             # the lower wing's root rib: inboard of it the piece lies under the fuselage
 TAIL_RIBS = np.array([-0.99, -0.66, -0.33, 0.33, 0.66, 0.99])
 TAPE = 0.034
 PANEL = 1.58                            # the sheet ends here, and the cloth begins
 SEAM = 0.93                             # the cloth's taped seam
+REACH = 32.0                            # the cloth is taut at an open hinge, and has its whole sag this many texels off
+HINGE = 0.002                           # an open hinge's groove, as deep, 2 texels of 4 mm wide
 APART = 0.03                            # two faces on one texel are of two places when this far apart
 
 
@@ -108,20 +113,78 @@ def twins(directory, material, b, same):
     return ndimage.binary_dilation(ab.bake(directory, FILES, (material, ), SIZE, keep=other).inside, iterations=3)
 
 
-def linen(x, s, ribs, W, lead, trail, hinge, aileron, edge):
+def hinges(aileron, wing):
+    """The open hinge round each aileron, 0 to 1, and how far each texel lies from it, in texels, and how much of its sag the
+    cloth beside it has: two straight lines
+    a piece, the aileron's front and its inner end, fitted through the texels where the aileron meets the wing in the
+    picture, and drawn from the distance to them. Read texel by texel, the line was a staircase, and broke wherever a
+    texel of it was shared."""
+    rows, cols = np.indices(aileron.shape).astype(np.float32)
+    far = np.full(aileron.shape, 1e9, np.float32)
+    taut = np.ones(aileron.shape, np.float32)
+    labels, count = ndimage.label(aileron)
+    for i in range(1, count + 1):
+        m = labels == i
+        if m.sum() < 2000:
+            continue
+        lines = []
+        for axis, u, v in ((0, cols, rows), (1, rows, cols)):        # the front runs along the rows, the end down them
+            for step in (1, -1):
+                # the wing lies a texel off at the front; at the end up to six, across a gutter, so the line is
+                # drawn within the aileron's last texels there
+                beside = np.any([np.roll(wing, n * step, axis) for n in range(1, 7 if axis else 2)], 0)
+                at = m & ~np.roll(m, step, axis) & beside
+                if at.sum() < 40:
+                    continue
+                # the front's line lies between the two; the end's half a texel within the aileron. A shared sliver
+                # on the aileron is a hole in it, whose rim is no hinge: the fit begins at the middle of them all
+                # and keeps what lies along one line
+                off = (0.5 if axis else -0.5) * step
+                k = np.array((0.0, np.median(v[at]) + off))
+                for within in (12, 4, 2):
+                    keep = np.abs(np.polyval(k, u[at]) - v[at] - off) < within
+                    k = np.polyfit(u[at][keep], v[at][keep] + off, 1)
+                keep = np.abs(np.polyval(k, u[at]) - v[at] - off) < 2
+                if keep.sum() < 40:
+                    continue
+                lines.append((u, v, k, u[at][keep].min(), u[at][keep].max()))
+        for u, v, k, lo, hi in lines:
+            # an end that comes near the other line stops on it: the two meet in a corner, and neither runs past it
+            for u2, v2, k2, lo2, hi2 in lines:
+                if u2 is not u:
+                    for end in (lo, hi):
+                        corner = (k2[0] * np.polyval(k, end) + k2[1])
+                        if abs(corner - end) < 8:
+                            lo, hi = (corner, hi) if end == lo else (lo, corner)
+            t = np.clip(u, lo, hi)
+            off = np.hypot(u - t, (v - np.polyval(k, t)) / np.hypot(1, k[0]))
+            far = np.minimum(far, off)
+            taut = taut * smoothstep(1.5, REACH, off)                # each line's own: no crease where two meet
+    return np.clip(1.7 - far, 0, 1), far, taut
+
+
+def linen(x, s, ribs, W, lead, trail, aileron, edge, far, taut):
     """A wing's linen and its ailerons', above or below: height, tape, crest, hollow, and where its spars lie. `s` is
-    the place along the span, signed; `lead`, `trail` and `hinge` the wing's edges and the aileron's front at each
-    texel's station, as the wing is swept."""
+    the place along the span, signed; `lead` and `trail` the wing's edges at each
+    texel's station, as the wing is swept; `far` how many texels off the aileron's open hinge a texel lies, and `taut`
+    how much of its sag it has for that: the wing is taut there by that measure, as its own rear edge stands 6 cm ahead of the aileron's front on this model, and by
+    the place in the model the cloth stepped down at the line."""
     chord = np.maximum(lead - trail, 0.2)
     c = (lead - x) / chord                                           # 0 at the leading edge, 1 at the trailing
     d, bay = nearest(s, ribs)
     outboard = np.abs(s) > W['root'] - 0.004
-    amount = smoothstep(0.0, 0.10, c) * smoothstep(1.0, 0.93, c) * smoothstep(0.0, 0.07, edge)
-    amount = amount * np.where(outboard, smoothstep(hinge, hinge + 0.09, x), 1.0)
-    # an aileron is a frame of its own: taut at its spar, behind the hinge, and at its trailing edge
-    ca = (hinge - x) / np.maximum(hinge - trail, 0.05)
-    amount = np.where(aileron, smoothstep(0.0, 0.22, ca) * smoothstep(1.0, 0.85, ca) * smoothstep(0.0, 0.05, edge), amount)
+    # round a curved tip the chord changes from texel to texel, and a measure by the chord came out in stripes: there
+    # the distance to the piece's edge alone says where the cloth is taut
+    whole = smoothstep(W['tip'] - 0.10, W['tip'] - 0.30, np.abs(s)) if 'tip' in W else 1.0
+    amount = (1 - whole * (1 - smoothstep(0.0, 0.10, c) * smoothstep(1.0, 0.93, c))) * smoothstep(0.0, 0.07, edge)
+    # an aileron is a frame of its own: taut at its spar, behind the hinge, and at its trailing edge. Its front on the
+    # model is a nose 7 cm ahead of the line that shows, under the wing: `far` is the measure of the line
+    amount = np.where(aileron, smoothstep(0.0, 0.10, edge), amount) * taut
+    if 'tip' in W:
+        # and the sag stops short of the tip's curve, whose texels are drawn out round it: it smeared there
+        amount = amount * smoothstep(W['tip'] - 0.03, W['tip'] - 0.15, np.abs(s))
     h, tape, crest, hollow = camel.cloth(d, bay, x, amount, SLOPE * bay, tape=TAPE)
+    h = h * smoothstep(1.5, 6.0, far)                                # the tapes end at the line too
     strip = band(c - 0.03, 0.012, 0.006) * ~aileron                  # the tape round the leading edge
     h = h + 0.0005 * strip
     tape = np.maximum(tape, 0.7 * strip)
@@ -173,21 +236,31 @@ def wings(directory, fl, stamp):
             under |= m
     flying = upper | lower
     # a lower wing's piece holds a strip of the upper wing besides
-    plain = scraps | (shared & ~level) | (lower & (y > LEVEL))
+    plain = scraps | (shared & ~level & ~upper) | (lower & (y > LEVEL))
     aileron = upper & np.isin(b.part, (AIL_L, AIL_R))
     edge = al.rim(flying & ~plain, b)
 
     h, tape, crest, hollow, spars = (zero.copy() for _ in range(5))
     lead_of = zero.copy()
+    gap, far, taut = hinges(aileron, upper & ~aileron)
     for mask, ribs, W in ((upper, UPPER_RIBS, UPPER), (lower, LOWER_RIBS, LOWER)):
-        good = mask & ~plain
+        good = mask & ~plain & ~shared
         lead, trail = al.edges_of(good, np.abs(z), x)
-        hinge = al.edges_of(aileron, np.abs(z), x)[0] if (aileron & mask).any() else trail
-        out = linen(x, z, ribs, W, lead, trail, hinge, aileron, edge)
+        out = linen(x, z, ribs, W, lead, trail, aileron, edge, *((far, taut) if mask is upper else (zero + 1e9, zero + 1)))
         h, tape, crest, hollow, spars = (np.where(mask, new, old) for new, old in zip(out, (h, tape, crest, hollow, spars)))
         lead_of = np.where(mask, lead, lead_of)
     plain |= lower & (np.abs(z) < STUB)
-    gap = al.along_edge(aileron, upper & ~aileron, b) + al.along_edge(upper & ~aileron, aileron, b)
+    # the upper wing's shared texels are slivers: the faces within the hinge's gap, along its line, and the tip's end.
+    # Left flat they stood as steps in the cloth, and broke the hinge's line; they take the cloth beside them, which
+    # is as true of them as anything, and the gap is true of all the faces within it
+    mend = upper & shared
+    for part in (aileron, ~aileron):
+        near = ndimage.distance_transform_edt(mend | ~upper | ~part, return_distances=False, return_indices=True)
+        fill = mend & part
+        h, tape, crest, hollow, spars = (np.where(fill, a[near[0], near[1]], a) for a in (h, tape, crest, hollow, spars))
+        # and the place and the size of the texel beside them, by which `slopes` knows its neighbours
+        b.P, b.su, b.sv = (np.where(fill if a.ndim == 2 else fill[..., None], a[near[0], near[1]], a) for a in (b.P, b.su, b.sv))
+    h = np.where(mend, ndimage.gaussian_filter(h, 3), h)            # the nearest texel's, from every side: no seams
     spars = spars * under                                            # underneath the cloth lies on the spars
     h = h + 0.0010 * spars
 
@@ -198,8 +271,7 @@ def wings(directory, fl, stamp):
     amount = ndimage.gaussian_filter(amount.astype(np.float32), 3)
     out = camel.cloth(d, bay, x, amount, SLOPE * bay, tape=TAPE)
     h, tape, crest, hollow = (np.where(level, new, old) for new, old in zip(out, (h, tape, crest, hollow)))
-    gap = np.clip(gap, 0, 1) * ~plain
-    h = h + al.open_hinge(gap)
+    gap = gap * upper * ~plain
     h, tape, crest, hollow = (np.where(plain, 0.0, a) for a in (h, tape, crest, hollow))
 
     cloth = (flying | level) & ~plain
@@ -214,6 +286,11 @@ def wings(directory, fl, stamp):
     shade = shade / (1 + 0.08 * tape * cloth)
     shade = shade * np.where(under, 1 - 0.05 * spars, 1.0)
     (sx, sy), refl, alpha, shade = al.maps(b, h, gloss, refl, shade, ALI_SPECULARITY, sharp=plain)
+    # the hinge's groove, from the distance to its line, smooth: as a height it stepped, for `slopes` takes no
+    # difference across the line, where the wing's rear and the aileron's front lie 6 cm apart on the model
+    gy, gx = np.gradient(-HINGE * np.exp(-(far / 2.0) ** 2))
+    groove = upper & ~plain
+    sx, sy = sx + np.where(groove, gx / 0.004, 0.0), sy + np.where(groove, gy / 0.004, 0.0)
     ab.save_normals(ab.encode_normals(sx, sy), os.path.join(directory, 'ali_norm.jpg'))
     ab.save_specular(refl, alpha, os.path.join(directory, 'ali_spec.png'))
     write(directory, stamp, 'ali', shade, ALI_SPECULARITY)

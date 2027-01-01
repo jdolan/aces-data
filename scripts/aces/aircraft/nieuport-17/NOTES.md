@@ -117,6 +117,22 @@
     0.5.
   - The twelve `.mat`: roughness 1, specularity 2.75 (`ali`) and 3 (`fuso`), in place of 2.25 with 1.5 and 2.5; none
     was Jay's own. surfaces/nieuport-17.py still writes the old ones; relief.py, after it, writes these.
-  - Not touched: `cowl.mat` is bare metal already (`surface "metal"`), which the photographs bear out, but it names
-    neither `cowl_norm.jpg` nor `cowl_spec.png`, which lie beside it unused, as do `ali.jpg` and `fuso.jpg`.
+  - The ailerons' open hinges are two straight lines a piece, the front and the inner end, fitted through the texels
+    where aileron and wing meet in the picture and drawn from the distance to them: a dark line two texels wide and a
+    groove 2 mm deep, whose slopes come from that distance and not from a height. Read texel by texel (`along_edge`)
+    the line was a staircase, broke wherever a shared sliver sat on it, and was drawn twice at the inner end. The
+    cloth either side is taut at the line by the same distance: on this model the wing's rear edge stands 6 cm ahead
+    of the aileron's top and the aileron's nose 7 cm ahead of the line that shows, so a measure by the place on the
+    model stepped there. Each line has its own taut band, multiplied: the least of the two distances left a crease
+    from the corner, which showed as a pale wedge on the roundel.
+  - The upper wing's shared texels are slivers, the faces within the hinge's gap and the tip's end: they take the
+    cloth beside them, and the place and size of the texel beside them, and are not left flat, which stood as steps.
+    The sag stops 3 to 15 cm short of the upper wing's tip, whose texels are drawn out round its curve, and round
+    the tip the cloth is taut by the distance to the piece's edge alone, not by the chord, which changes there from
+    texel to texel and came out in stripes and smears.
+  - Not touched: `cowl.mat` is bare metal already (`surface "metal"`), which the photographs bear out. It names no
+    normal or specular map, and needs none: the engine finds `cowl_norm.jpg` and `cowl_spec.png` by the material's
+    name (`Material_ResolveSuffixedAsset`). `ali.mat` and `fuso.mat` name `ali-french` and `fuso-french` as their
+    colour, as they did before, so `ali.jpg` and `fuso.jpg` are not what the default shows; nothing is deleted.
+    The roundels' paint is stepped at the aileron's inner end, above and below: that is the skins' own.
   The whole rebuild.sh was not run with it: only relief.py, twice, the same. Seen in viewModel, not in the game.
