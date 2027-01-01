@@ -56,3 +56,33 @@ It gives back 1,410 triangles: 17,274 to 14,928, where the thinning before left 
 462087e0. Looked at old against new from 2,261 places round all that went, 0.5 to 4 m off: 30 pixels of 1,971 million
 differ in all the 2,852 pictures, none in patches, no pixels of sky through the skin; from the seat, 4 pixels of sky in
 4,050 pictures. The figures above are the thinning before this one. Not seen in the game.
+
+**1 January 2027: relief and gloss.** `relief.py`, last in rebuild.sh (its docstring says what it draws), on
+`aircraft/albatros.py` as the D.Va, the D.III and the D.I. Not run through the whole rebuild.sh; not seen in the game.
+- **Fuselage:** six rings laid out on the model (`RINGS`, the author's stations), each right round, through the
+  crosses, the fields and the band, softer over paint; the author's own rings are taken out of the colour. He drew the
+  rings at -0.56 and -2.52 across the deck and the belly only: they go down the sides too now, as the deck rolls into
+  the sides with no corner and a ring would stop in open ply. His other lines keep their paint and take relief where
+  they close (the nose's panels, the belly's two hatches, the rail along each side, run on to the next ring); a line
+  that ends in open ply has none. `albatros_joints.py albatros-c3`: 71 ends, 0 loose; the rings' halves meet within
+  2.3 mm (0.6 texel). The plywood between joints is flat: acdetail's speckled relief is gone, and its gloss is one
+  value a panel.
+- **Wings and tail:** ribs at the trailing edges' cusps (0.38 m), where acdetail's comb stood every 0.34 m at no rib;
+  the sag is the D.III's, 3.6 mm before the fleet's exaggeration. The paint's fainter line between two ribs stays paint.
+- **Engine:** `mercedes160_spec.png` from each texel's colour: black enamel is a glossy dielectric (it reflected as
+  bare steel, and shone grey), aluminium and steel reflect as metal, the copper manifold in its own colour. Bare metal
+  is 56% of its faces, 16% of their area and 31% of the texels drawn, so the material takes no `surface "metal"`.
+  Its normal map and its `.mat` are as they were (roughness 3, specularity 3.25).
+- **.mat values that changed from the saved ones:** fuselage and livery `roughness` 2 to 1, `specularity` 3.25 to 3;
+  wings and livery `roughness` 2 to 1, `specularity` 1.25 to 2.75: the maps are made for these.
+- **Contrast** (luminance spread, band-passed 3-24 px | 3-60 px, matched boxes of the 3840 px pictures, before to
+  after): fuselage side 5.65 to 5.88 | 7.59 to 8.38; inside one panel 4.74 to 4.09 | 5.32 to 4.78 (the speckles went);
+  upper wing 7.52 to 7.84 | 13.00 to 13.28; lower wing 13.17 to 13.85 | 20.93 to 22.57; from above, upper wing 4.78 to
+  4.01 | 6.43 to 9.43; deck 11.68 to 12.11 | 15.76 to 16.46; tailplane 9.48 to 8.78 | 14.85 to 14.68.
+- **Not good yet:** the nose's small panels and the belly's hatches are as crooked as the author ruled them; the
+  rail's run to the next ring is mine, not his (it stopped 8 cm short). `clean.py`'s smeared patches on the deck and
+  the sides (where a marking was painted out) show more on a flat, glossy board. Underneath, the wings' bays are
+  dark bands, as the D.III's. The engine's block keeps its paint's white blots, which now shine as bare metal.
+- **To tune again:** bring back the four skins from main's parent of this change and write `{}` to `relief.json`, or
+  the skins are shaded twice; `src/aces/aircraft/albatros-c3/albatros_ciii_f_structure.png` must be made from the
+  unshaded skin (delete it only with the skin restored).

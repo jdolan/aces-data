@@ -535,6 +535,99 @@ def joined(joint, mask, reach=28, far=220, least=48, meet=60, edge=0):
     return lines.astype(np.float32), rest.astype(np.float32)
 
 
+def run_on(lines, others, mask, reach=60, corner=12):
+    """An author's lines (`joined`), each loose end run on to what lies ahead of it: another of the lines, one of
+    `others` (joints laid out on the model, 0 to 1), or the end of `mask`, the ply, where a fitting or the board's
+    edge is. An end that finds none of these within `reach` texels stays where it is;
+    two ends within `corner` texels of each other are joined. A corner where two lines meet
+    is no end, and nothing runs on from it."""
+    from skimage.morphology import skeletonize
+    mine, theirs = lines > 0.5, others > 0.5
+    which = ndimage.label(mine, structure=np.ones((3, 3)))[0]
+    thin = skeletonize(mine)
+    count = ndimage.convolve(thin.astype(np.uint8), np.ones((3, 3), np.uint8), mode='constant') - 1
+    H, W = mine.shape
+    canvas = np.zeros((H, W), bool)
+    # where three lines or more of the thinned picture meet: the ways on from a texel are its neighbours, those that
+    # touch each other counted once
+    ring = [np.roll(thin, (-dr, -dc), (0, 1)) for dr, dc in
+            ((-1, -1), (-1, 0), (-1, 1), (0, 1), (1, 1), (1, 0), (1, -1), (0, -1))]
+    meets = thin & (sum(ring[i] & ~ring[i - 1] for i in range(8)) >= 3)
+    # each end of a straight line, and the way it points: a spur at a corner points nowhere, and the few texels
+    # by which a line overshoots another are no end to run on from
+    ends = []
+    for r, c in np.argwhere(thin & (count <= 1)):
+        r0, c0 = max(r - 8, 0), max(c - 8, 0)
+        near = ndimage.label(thin[r0:r + 9, c0:c + 9], structure=np.ones((3, 3)))[0]
+        rr, cc = np.nonzero(near == near[r - r0, c - c0])            # this line's own texels, not a neighbour's
+        d = np.array((r - (rr.mean() + r0), c - (cc.mean() + c0)))
+        if np.hypot(*d) < 1.5 or meets[max(r - corner, 0):r + corner + 1, max(c - corner, 0):c + corner + 1].any():
+            continue
+        d = d / np.hypot(*d)
+        back = (r - rr - r0) * d[0] + (c - cc - c0) * d[1]
+        aside = np.abs((r - rr - r0) * d[1] - (c - cc - c0) * d[0])
+        if len(rr) >= 8 and ((aside < 1.5) & (back > -0.5)).mean() >= 0.8:
+            ends.append((r, c, d))
+    # two lines' ends that all but meet at a corner are joined there
+    for i, (r, c, d) in enumerate(ends):
+        for rr, cc, dd in ends[i + 1:]:
+            if max(abs(rr - r), abs(cc - c)) <= corner and abs(d @ dd) < 0.5:
+                n = max(abs(rr - r), abs(cc - c)) + 1
+                canvas[np.round(np.linspace(r, rr, n)).astype(int), np.round(np.linspace(c, cc, n)).astype(int)] = True
+    for r, c, d in ends:
+        path = []
+        for k in range(1, reach + 1):
+            pr, pc = int(round(r + d[0] * k)), int(round(c + d[1] * k))
+            if not (0 < pr < H - 1 and 0 < pc < W - 1) or not mask[pr, pc]:
+                if path:
+                    canvas[tuple(zip(*path))] = True
+                break
+            path.append((pr, pc))
+            # another line, which at a corner may lie a texel or two aside; or this one again, further on
+            beside = which[max(pr - 2, 0):pr + 3, max(pc - 2, 0):pc + 3]
+            if theirs[pr - 1:pr + 2, pc - 1:pc + 2].any() or ((beside > 0) & (beside != which[r, c])).any() \
+                    or (k >= 6 and mine[pr - 1:pr + 2, pc - 1:pc + 2].any()):
+                canvas[tuple(zip(*path))] = True
+                canvas[max(pr - 2, 0):pr + 3, max(pc - 2, 0):pc + 3] |= (beside > 0) & (beside != which[r, c])
+                break
+    if not canvas.any():
+        return lines
+    return np.maximum(lines, band(ndimage.distance_transform_edt(~canvas), 0.8, 1.5) * mask).astype(np.float32)
+
+
+def closed(lines, others, mask, fittings, near=5):
+    """An author's lines (`joined`, `run_on`) without those that end in open ply: from each loose end the line is
+    taken back to where it meets another, until none is left, so that every line that remains ends at a line, at one
+    of `others`, or within `near` texels of `fittings`. What goes stays in the paint, as a drawn line with no
+    relief. The lines are drawn again along their middles, within `mask`."""
+    from skimage.morphology import skeletonize
+    mine, theirs = lines > 0.5, others > 0.5
+    off = ndimage.distance_transform_edt(~fittings)
+    H, W = mine.shape
+    around = ((-1, -1), (-1, 0), (-1, 1), (0, 1), (1, 1), (1, 0), (1, -1), (0, -1))      # round a texel, in order
+    thin = np.pad(skeletonize(mine | theirs), 1)
+    theirs_, off_ = np.pad(theirs, 1), np.pad(off, 1)
+    while True:
+        count = ndimage.convolve(thin.astype(np.uint8), np.ones((3, 3), np.uint8), mode='constant') - 1
+        ends = np.argwhere(thin & (count <= 1) & ~theirs_ & (off_ > near))
+        if not len(ends):
+            break
+        for r, c in ends:
+            while thin[r, c] and not theirs_[r, c]:
+                ring = [thin[r + dr, c + dc] for dr, dc in around]
+                # the ways on from here: neighbours that touch each other are one way, a step of the thinned line
+                if sum(ring[i] and not ring[i - 1] for i in range(8)) > 1:
+                    break                                            # where it meets another
+                thin[r, c] = False
+                ahead = [k for k in (1, 3, 5, 7, 0, 2, 4, 6) if ring[k]]
+                if not ahead:
+                    break
+                r, c = r + around[ahead[0]][0], c + around[ahead[0]][1]
+    thin = thin[1:-1, 1:-1]
+    thin &= ndimage.binary_dilation(mine, iterations=1)
+    return (band(ndimage.distance_transform_edt(~thin), 0.8, 1.5) * mask).astype(np.float32)
+
+
 def domes(pins, radius=2.2):
     """The pins of `painted`, each drawn again as one round dome at its middle: a pin's own shape in the paint is a
     few ragged texels, and its relief a speck."""

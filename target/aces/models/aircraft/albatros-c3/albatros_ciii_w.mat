@@ -1,7 +1,7 @@
 {
 	diffusemap aircraft/albatros-c3/albatros_ciii_w
-	roughness 2
-	specularity 1.25
 	normalmap aircraft/albatros-c3/albatros_ciii_w_norm
 	specularmap aircraft/albatros-c3/albatros_ciii_w_spec
+	roughness 1
+	specularity 2.75
 }
