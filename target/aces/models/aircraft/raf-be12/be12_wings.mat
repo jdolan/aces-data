@@ -1,7 +1,7 @@
 {
 	diffusemap aircraft/raf-be12/be12_wings
-	roughness 2
-	specularity 1.25
 	normalmap aircraft/raf-be12/be12_wings_norm
 	specularmap aircraft/raf-be12/be12_wings_spec
+	roughness 1
+	specularity 2.75
 }

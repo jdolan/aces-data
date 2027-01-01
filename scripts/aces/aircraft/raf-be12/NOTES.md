@@ -78,3 +78,17 @@ It gives back 2,157 triangles: 53,929 to 41,585, where the thinning before left 
 462087e0. Looked at old against new from 3,319 places round all that went, 0.5 to 4 m off: 314 pixels of 2,833 million
 differ in all the 4,099 pictures, 1 in patches, 1 pixel of sky through the skin; from the seat, no pixels of sky in
 4,050 pictures. The figures above are the thinning before this one. Not seen in the game.
+
+**1 January: the cloth has depth** (`relief.py`, last in convert.sh; the fleet's pass,
+`aces-sources/plans/relief-brief.md`). This sets aside `RIB_LIMIT = 16.0` for the wings' sheet: the fleet's measure is
+the Pfalz D.III's, 2.2 mm of sag in a bay of 0.28 m, scaled to each surface's bay. Both wings and their four ailerons
+2.6 mm (ribs 0.3285 m apart from 0.32 m, where the old map had them), tailplane and elevator 2.6 mm (0.33 m), rudder
+1.6 mm (0.207 m by the height, near the old map's uneven ones); hinges open; the fin as it was. The rear fuselage has
+half a millimetre of sag between uprights 0.45 m apart on the sides and underneath, behind x = -1.1: by eye, no drawing
+at hand. Whatever else is on the two sheets keeps its old relief, doubled for roughness 1. `be12_wings` is at roughness
+1, specularity 2.75; `be12_fuse` at roughness 1 with its 1.5 and its specular map as they were. The wings' colour takes
+the hollows' shade once, by a stamp (`relief.json`); `achue.py --against` the shipped sheets: no texel's hue moved
+(greatest 0.05). `relief.py --check`: in every flying surface, at most 1,322 texels (the tailplane's, of 213,978) lie
+in islands that face the other way from the chart about them; they are thin strips at charts' rims. The rib stations
+were not checked against a photograph. `cowl` and `panels` are paint by their colour, a dark blue-grey, and by the
+decision above, yet both are flagged `surface "metal"`: not changed here.
