@@ -34,6 +34,8 @@ rm -f "$D/relief.json"
 $PY -I -B "$HERE/relief.py"
 # and last of all Richthofen's red, deepened on the shaded skin (the D.III's red.py; red.json says which are done)
 $PY -I -B "$HERE/../albatros-d3/red.py"
+# and the bare metal of the fittings and the cockpit to materials of its own, which mirror the sky (metal.py)
+$PY -I -B "$HERE/metal.py"
 echo done
 # the materials that it shares with others, in place of its own copies
 python3 -I -B "$(git rev-parse --show-toplevel)/scripts/aces/accommon.py"

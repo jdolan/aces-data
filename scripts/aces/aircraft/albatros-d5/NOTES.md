@@ -107,3 +107,18 @@ some of those were its own, from a sheet baked with the stern's end cap over the
   6f499d79^ no longer give the committed ones through relief.py (they differ by 2 in 255 on average, all over), so
   nothing here was made from them.
 - Not good: the deck's grain, which the source drew from the side, is smeared across the spine as before.
+
+**1 January 2027: the bare metal of `parts` and `cockpit` has materials of its own** (`metal.py`, last in rebuild.sh).
+`parts-metal` and `cockpit-metal` take the faces whose middle lies in a bare swatch of the sheet (relief.py's `PARTS`
+and `STUFF`: aluminium, steel, blued steel, the stained sheet): of `parts` 7,448 of 16,386 faces (45.5 %) and 6.78 of
+26.44 m2 (25.6 %); of `cockpit` 1,542 of 5,699 faces (27.1 %) and 0.10 of 0.42 m2 (23.7 %); together relief.py's
+41 % and 26 %. No face has corners in both a bare and a covered swatch. Only the `usemtl` above a face changes. The
+two .mat files are the old ones' lines and `surface "metal"`, with the same three pictures; the specularmap is
+relief.py's, which already holds each metal's reflectance (aluminium 0.62, steel 0.50, blued 0.30, sheet 0.33).
+`cockpit-metal` is listed with `cockpit` among the internal faces of model.cfg. The `-lod` models keep `parts` and
+`cockpit`. relief.py counts the two new names as the sheet's, and run after metal.py it changes no file.
+Seen: the wires and turnbuckles catch the sky; the ammunition boxes beside the guns go pale in shade, since their
+picture is a pale grey (131 to 169 of 255, where the shared aluminium is 95) and the sky now lies on top of it. No
+more pixels are blown than before. A darker picture in the bare swatches would cure it, and is a change of colour.
+Not seen from the seat: the viewer has no such view, so the cockpit was looked at from above and behind, pilot in.
+Pictures: `~/Coding/aces-sources/pictures/split-metal/albatros-d5/`.

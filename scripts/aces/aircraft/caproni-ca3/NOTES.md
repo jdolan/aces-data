@@ -71,3 +71,19 @@ its own for the hull alone, and `wings-vigna_norm`, `wings-vigna_spec` and `hull
 writes them again on a rebuild, and relief.py takes them away). Not done: the engines' sheet, a few flat swatches
 with no relief (79.6% bare metal by area, not flagged); the radiators, which wear the shared flat black; the rudders'
 clouding in the paint, which reads as blotches on the white.
+
+**1 January 2027: the engines' bare metal has a material of its own** (`metal.py`, last in rebuild.sh; half a second).
+`engine-metal` takes the faces painted from the sheet's four metal swatches (cast crankcase, steel, copper pipes,
+aluminium covers): 65,987 of the three engines' 75,934 faces (86.9 %), 11.0 of 14.6 m2 (75.7 %). The enamelled
+cylinders, the black iron and the rubber stay `engine`. No corner, UV or normal moves: only the `usemtl` a face stands
+under. `engine-metal.mat` is engine.mat's lines and `surface "metal"`, and names the same three pictures. In the
+metal swatches the specularmap now holds the fleet's values for each metal (acmetal.py: aluminium 192, cast 150,
+steel 164, copper 231/151/110 of 255, gloss 160 to 190); the other swatches are untouched. A face lies wholly in one
+swatch, so the sorting is by what each face is painted as. Two welded pieces of each engine join metal to black iron
+at shared corners (a 354-face fitting of crankcase, steel and iron, 0.05 m2; on the pusher the crankcase with 64
+faces of iron): each face went by its own swatch. The `-lod` models keep `engine`. Pictures:
+`~/Coding/aces-sources/pictures/split-metal/caproni-ca3/`.
+A rebuild at this date does not give back what is committed, with or without metal.py: swatches.py and finishes.py
+write the specular maps by the formula from before 31 December, tank.mat loses its flag, the `-lod` models are thinned
+and the texture coordinates are numbered anew (the faces themselves come out the same). metal.py's part is the same
+after a rebuild.
