@@ -77,3 +77,36 @@ It gives back 7 triangles: 41,004 to 39,225, where the thinning before left 39,2
 Looked at old against new from 1,954 places round all that went, 0.5 to 4 m off: no pixels of 1,753 million differ in
 all the 2,536 pictures, none in patches, no pixels of sky through the skin; from the seat, no pixels of sky in 4,050
 pictures. The figures above are the thinning before this one. Not seen in the game.
+
+**1 January 2027: the skin as a built thing.** `relief.py` is new, on `acskinbake.py` with the Albatros's tools, and
+runs last in `rebuild.sh`; the old one's steps for the cowl, the cockpit and the airscrew are in it unchanged. It draws
+`texture_norm.jpg` and `texture_spec.png` from where each texel lies on the model, shades both skins once, and both
+liveries now wear the same two maps.
+
+- **The plywood's joints meet at the spine.** `plywood.py` rules its joints down columns of the sheet, 300 texels
+  apart, and the two sides' charts lie 111 texels out of step, so the right side's joints stood 0.255 m behind the
+  left's and could not meet over the deck. They are taken out of the colour of both skins, and a joint is drawn round
+  the fuselage at each of eleven stations along it, 0.688 m apart, where the left side's were; with a row of tacks
+  either side, a row at the frame midway, and a row along the lower longeron (the Vigna di Valle machine's rows:
+  looked at, nothing copied). The plywood is flat between its joints and has no grain in its relief: the deck's
+  highlight is one clean streak, where it was wool. `plywood.py` itself is as it was: it paints the wood, the grain
+  and the aluminium well, and only its joints were in the wrong place.
+- **Not drawn: the tacks along the upper longeron.** The side's upper edge is not a line on this model, and a row
+  that followed it wandered up round the cockpit and across the rear. Nor are there tacks on the deck and the belly,
+  whose texels the side's picture sees edge on.
+- **Ribs where the model has them.** The trailing edges are scalloped, so each rib is at a scallop's point: 0.215 m
+  apart, and every other one on the ailerons. The old ridges stood 0.30 m apart and met few of them. The sag is
+  0.0139 of a bay. Fin and rudder have their ribs as lines, a quarter as deep.
+- **Hinges are open** at the ailerons, the elevator and the rudder, each a groove with the cloth taut beside it.
+- **Finishes.** `texture.mat` goes from roughness 1.19 to 1, as the maps are made for, and keeps Jay's specularity
+  3.08; it is out of `acsaved.py`'s list, as the script sets it. `texture-serenissima.mat` had roughness 1.5 and
+  specularity 3.25 and the old map found by its name: it now names `texture_spec` and has the plain skin's values.
+  `texture-serenissima_spec.png` is no longer read; it is left in place.
+- **The metal.** `cowl` and `louvre` are bare aluminium, flagged: their derived maps reflect 0.20 with an exponent of
+  58, right for bare sheet, and are left. `exhaust` is burnt steel, brown-black: its flag is gone and its map reflects
+  0.04, as the Breguet 14's. `texture` is mixed: the aluminium under the nose is 0.7% of its texels (44,000), bare,
+  and reflects 0.2 in the map without the flag.
+- Checked: a second run changes no file; 4.6 GB at the peak, 23 s; the normals lean away from every rib (wrong on
+  0 to 0.6% of texels, clear of the rims); hue of both skins moves 0.4 degrees in the mean. Seen in `viewModel` in 29
+  pictures of both liveries, beside the Albatros D.Va. Not run: the whole of `rebuild.sh`. Not seen in the game.
+- Left: a kink 2 cm long in the left aileron's hinge line by the tip, where `ailerons.py` mended the coordinates.

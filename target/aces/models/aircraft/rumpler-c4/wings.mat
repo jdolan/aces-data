@@ -1,7 +1,7 @@
 {
 	diffusemap aircraft/rumpler-c4/wings
-	roughness 2
-	specularity 1.75
 	normalmap aircraft/rumpler-c4/wings_norm
 	specularmap aircraft/rumpler-c4/wings_spec
+	roughness 1
+	specularity 1.75
 }

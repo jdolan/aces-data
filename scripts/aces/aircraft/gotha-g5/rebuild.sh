@@ -24,6 +24,8 @@ for f in $(git status --short $D | awk '{print $2}' | grep '\.mat$' | grep -v '/
 # 107,126. A thinned OBJ is neither baked nor thinned again.
 $P $A/../../tools/aircraftfu/convert/acocclusion.py gotha-g5
 $P $A/../../tools/aircraftfu/convert/acthin.py gotha-g5
+# the skin as a built thing, its normal and specular maps drawn from the model: last, on the model that ships
+$P $A/aircraft/gotha-g5/relief.py | tail -1
 git status --short
 # the materials that it shares with others, in place of its own copies
 python3 -I -B "$(git rev-parse --show-toplevel)/scripts/aces/accommon.py"

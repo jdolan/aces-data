@@ -61,3 +61,26 @@
   of db49091c. Looked at old against new from 3,411 places round all that went, 0.5 to 4 m off: 31 pixels of 3,115
   million differ in all the 4,506 pictures, none in patches, no pixels of sky through the skin; from the seat, no pixels
   of sky in 5,508 pictures. The figures above are the thinning before this one. Not seen in the game.
+- **1 January 2027: the skin as a built thing.** `relief.py` is new and runs last in `rebuild.sh`: it draws
+  `texture_norm.jpg` and `texture_spec.png` from where each texel lies on the model, in three bands of rows, and
+  shades `texture.jpg` once (`relief.json` says that it is done).
+  - Ribs stay 0.35 m apart on the wings and 0.25 m on the tail, one comb above and below, now as sagging cloth with a
+    tape over each, at 1.4 times the fighters' sag and tape (0.0195 of a bay): at the fighters' measure they read
+    softer from above, over the lozenge, than the ridges before. The model's trailing
+    edge has no scallops: its steps are the sheet's texels, 8 mm each, along a swept edge.
+  - The four ailerons' and the elevator's hinges are open grooves. The rudder and the fin stay plain.
+  - The fuselage is painted plywood all over, as the G.IV's and G.V's were, with a joint across every 0.7 m, the
+    same stations on the sides, the belly and the deck; none lies within 0.25 m of either end of the gun tunnel
+    (x -3.118 to 0.983), which is as it was. The fin is taut cloth. The pitch is a guess: no Gotha survives. No
+    tacks: a texel is 8 mm.
+  - The nacelles' shells are smooth paint, the airscrews varnish and the wheels dull, all three flat: the airscrews
+    lose the grain that their old normal map had.
+  - `texture.mat`: roughness 3 to 1, as the maps are made for; specularity 3.25 kept.
+  - `engine` is mixed, and left as it was (roughness 3, no flag): black enamel 53% of its faces and of its area,
+    browned steel 46% of faces and 16% of area, and the bare cast crankcase 1% of faces and 31% of area (10.3 m2 on
+    both engines). Its map reflects 0.046 on the crankcase, as paint does; bare cast aluminium would be about 0.2.
+    `guns` is bare steel and flagged; the struts, tank, radiators and fittings wear the shared materials.
+  - Checked: a second run changes no file; 4.0 GB at the peak, 21 s; the normals lean away from every rib (wrong on
+    0 to 0.8% of texels, clear of the rims); hue moves 0.35 degrees in the mean, over 6 degrees on 0.6% of texels,
+    in patches of 92 at the most; the painted weave is left in the lozenge. Seen in `viewModel` in 22 pictures,
+    beside the Albatros D.Va. Not run: the whole of `rebuild.sh`. Not seen in the game.

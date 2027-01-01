@@ -59,3 +59,6 @@ fi
 # paint through one another, a white streak in the black of the lower cross
 "$PYTHON" -I "$Q/tools/aircraftfu/convert/acthin.py" $NAME wing-left.obj wing-right.obj
 "$PYTHON" -I "$Q/tools/aircraftfu/convert/acthin.py" $NAME --join
+# the relief and the gloss of the wings, the tail and the fuselage, from where each texel lies on the aircraft
+rm -f "$Q/target/aces/models/aircraft/$NAME/relief.json"
+"$PYTHON" -I -B "$HERE/$NAME/relief.py"

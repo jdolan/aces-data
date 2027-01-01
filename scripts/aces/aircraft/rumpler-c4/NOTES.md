@@ -120,3 +120,47 @@
   `aces-sources/tools/thin/putback.py`: 158,414 to 160,282. Nothing else is changed, and the cracks that were closed
   stay closed. Against the models before any thinning, 5 pixels of new sky through the skin in 5,313 pictures; from the
   seat, 395 pixels of sky, 293 in patches. The figures above are from before this. Not seen in the game.
+- **1 January 2027: the relief and gloss pass** (`relief.py`, last in `convert.sh`; the fleet's brief is
+  `aces-sources/plans/relief-brief.md`). The wings', the tail's and the fuselage's normal and specular maps are drawn
+  from where each texel lies on the model, in place of those of `acsurfaces.py` and `acdetail.py`.
+  - What the fuselage is skinned with, from the twelve frames of the Deutsches Museum's machine (c/n 310) in
+    `aces-sources/photos/rumpler-c4`, taken together: the nose bowl and the engine's panels are sheet in olive paint,
+    none of it bare; from there back to a laced seam under the observer's ring the sides are hard, flat olive panels
+    with butt joints, a joint along the upper longeron, a square hatch and few fasteners; aft of the seam printed
+    cloth is laced on over a wire-braced frame, its uprights about 0.55 m apart. The decking round the cockpits and
+    the last bay under the tailplane are plain olive plywood there.
+  - So `cowl` and `spinner` are painted, and stay without `surface "metal"`. Their maps are not touched: they keep
+    one finish, line for line, as above. Only `wire` is flagged, as before. No material is mixed bare and painted.
+  - Stations, all measured on the model or on the paint: uprights at x 1.846 to -3.098 (pitch 0.548, the two under
+    the crosses by interpolation), the longeron's joint at y 0.377, the hatch at x 1.759 to 1.901, the seam at
+    x 0.6075 with eyelets 0.0586 m apart; ribs 0.322 m apart from 0.248 m out, where the paint's tapes are (the
+    model's own stations, 0.15 and 0.166 m, are mesh lines); hinges at x 1.45 (ailerons, upper wing alone), -3.388
+    (elevator), -3.547 (rudder), all open. The fin's posts and the rudder's tubes are by eye.
+  - **Against what was saved here.** `roughness` goes from 2 to 1 on the three sheets, as the brief asks, and the
+    tail's specularity from 1.25 to 1.75, the wings'. "Ribs barely show" and `RIB_LIMIT` 8 are the paint's, and
+    stand; the relief's sag is 3.05 mm a bay (the Albatros D.III's 3.6 mm in 0.38 m, by the bay's width), five times
+    as deep in the map as the brief has it. At the Pfalz D.III's 2.2 mm the ribs did not read through the lozenge.
+  - The painted lacing at x 2.04 is left, as the entry of 29 December has it, and given no relief: the museum's
+    machine has no lacing there. It still shows on the olive nose. Jay's to say.
+  - Jay's paint prints lozenge on the decking and on the last bay, where the museum's machine is olive plywood: they
+    are flat, without a bay's sag, under the cloth's gloss. The paint is not changed.
+  - Not drawn: the short vertical lacings near the cross and the lacing along the lower longeron, which the
+    photographs show and the paint does not.
+  - The colour takes the hollows' shade once (`relief.json`). By `achue.py` against the commit before: fuselage 0
+    texels of hue moved; wings 578 in 9 patches, tail 206 in 4, greatest 0.14, each of them an open hinge line or
+    the aileron's chart edge drawn dark, none a lozenge's colour.
+  - `worn.py`: two wearers a texel on the wings' and the tail's sheets, none past the fourth; on every surface 0
+    texels shared with another surface, 0 ribs that differ, 0 rims left out. The fuselage has one wearer a texel.
+    UVs run one way on every surface. A second run writes the same bytes.
+  - Seen in the game's viewer, 13 views before and after at 3840 x 2160, each looked at in native quarters
+    (`aces-sources/pictures/relief/rumpler-c4`). Not good yet: the highlight on the fuselage cross's upper arm shows
+    the model's triangles (the deck's roll has faceted vertex normals; the old map hid them under wrinkles); from
+    behind, the tailplane's rear edge at the elevator's hinge catches a broken bright line, where the paint has its
+    hinge dashes and the rolled edge has the crests' gloss; the undersides in the wing's own shade show little relief.
+- **1 January 2027: the fuselage's vertex normals are made fair** (`relief.py`'s `smooth`, before it bakes). The
+  triangles in the highlight on the cross's upper arm were the skin's own unevenness, a degree or two from face to
+  face, and 763 corners about the crosses that kept several normals each, up to 15 degrees apart, from when the
+  crosses were cut in. Every corner of the fuselage's material, in `rumpler-c4.obj` and `tail.obj`, takes the mean of
+  the face normals within 10 cm of it, of those within 30 degrees of its own face: 13,392 normals written, 3
+  corners left with more than a degree between their normals, no corner moved, the cockpits' rims still edges. The
+  distant models are not touched. Seen in the viewer from each side (`cross-before-*`, `cross-after-*`): gone.
