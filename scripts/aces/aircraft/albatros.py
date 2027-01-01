@@ -97,18 +97,11 @@ def girth(b, mask, step=0.05, reach=0.5):
     return top, bottom
 
 
-def grain(fl, x, y):
-    """Varnished wood's own relief, in metres: the grain along x, a tenth of a millimetre proud where the varnish
-    has sunk into the softer wood. It is little, and it is what keeps a sharp highlight from being a mirror's."""
-    return 0.00012 * fl['streak'](x, y, 0.016, stretch=10.0, octaves=2) + 0.00004 * fl['fine'](x, y, 0.006, stretch=3.0, octaves=2)
-
-
 def shell(b, x, y, fl, S, lines):
     """A shell of plywood panels on formers and longerons: its height, and what the finish needs to know.
 
     `S` holds its measures: `frames`, the formers' stations along x; `longerons`, each as the sine of its angle about
-    the section's middle, from -1 at the keel to 1 at the spine; `depth`, how far a panel's middle lies inside the
-    curve through the formers; `pins`, the pins' pitch. `lines` is `girth`'s tables.
+    the section's middle, from -1 at the keel to 1 at the spine; `pins`, the pins' pitch. `lines` is `girth`'s tables.
 
     A panel runs from one former to the next but one, and from one longeron to the next; the panels of two rows break
     joint, as bricks do. Returns the height in metres and a dict: `joint` (1 on a joint's line), `pins`, `hollow`
@@ -129,9 +122,9 @@ def shell(b, x, y, fl, S, lines):
     t = d / (bay / 2)
     t = np.sqrt(t * t + 0.10 ** 2) - 0.10
     hollow = np.where(within, 1 - (1 - np.clip(t, 0, 1)) ** 2, 0.0)
-    h = -S['depth'] * hollow
-    # never quite fair, and the grain stands a hair proud where the varnish has sunk
-    h = h + 0.0006 * fl['panel'](x, y, 0.30) + grain(fl, x, y)
+    # the panel itself has no height: its facet from former to former slopes by about a degree, which an 8-bit
+    # normal map draws as steps, and a sharp highlight shows each (save_normals). `hollow` is for the finish.
+    h = np.zeros_like(x)
 
     longerons = np.sort(np.asarray(S['longerons'], np.float32))
     row = np.searchsorted(longerons, s)                              # which row of panels, from the keel up
@@ -204,8 +197,9 @@ def finish(b, fl, K, limit):
 
     # Varnish: sharp, and uneven as a brushed coat is; the grain shows in it as streaks; dull at each pin's head and
     # along the joints, where the coat has cracked and the dust lies
-    varnish = VARNISH * np.exp(0.30 * cloud + 0.14 * grain + 0.04 * fine)
-    varnish = varnish * (1 - 0.55 * K['pins']) * (1 - 0.75 * K['joint']) * np.exp(0.18 * K['tone'])
+    # (one gloss a panel, and no cloud, grain or fine noise in it: see save_normals and save_specular)
+    varnish = VARNISH * np.exp(0.22 * K['tone'])
+    varnish = varnish * (1 - 0.50 * K['joint'])                      # a pin is in the relief and the colour alone
     gloss = np.where(ply, varnish, gloss)
     # Paint on metal, and on struts: a satin coat, brushed along the part
     enamel = ENAMEL * np.exp(0.30 * cloud + 0.15 * streak + 0.08 * fine)
@@ -221,13 +215,19 @@ def finish(b, fl, K, limit):
         * smoothstep(-0.1, 0.5, wear)
     handled = K['handled'] * np.clip(0.55 + 0.9 * wear + 0.4 * fine, 0.0, 1.0)
     scuffs = scuffs * (0.25 + 0.75 * handled)
-    gloss = gloss * (1 - 0.5 * scuffs) * (1 - 0.6 * handled)
+    # on plywood the scuffs are in the colour alone, and the hands' dullness is broad: fine noise in a sharp
+    # finish's gloss speckles its highlight
+    gloss = gloss * np.where(ply, 1 - 0.6 * K['handled'] * np.clip(0.55 + 0.9 * wear, 0.0, 1.0),
+                             (1 - 0.5 * scuffs) * (1 - 0.6 * handled))
     # the belly and what the wheels throw at: a film of oil and dust, duller and a little darker
     grimy = K['grimy'] * np.clip(0.6 + 0.8 * cloud + 0.5 * fl['streak'](y, x, 0.05, stretch=5.0), 0, 1)
     gloss = gloss * (1 - 0.6 * grimy)
     refl = refl * (1 - 0.25 * grimy)
 
-    dark = np.clip(np.maximum(K['gap'], 0.8 * K['joint']), 0, 1)
+    # a joint dulls the gloss and leaves the reflectance be: the game compresses the four channels of a block of
+    # texels together, and where the colour and the alpha each go their own way, the alpha of the flat beside a
+    # joint comes out a step off, and the highlight shows the block
+    dark = np.clip(K['gap'], 0, 1)
     refl = refl * (1 - 0.6 * dark)
     gloss = gloss * (1 - 0.8 * np.clip(K['gap'], 0, 1))
     gloss = np.clip(gloss, 4.0, limit)
@@ -237,7 +237,7 @@ def finish(b, fl, K, limit):
     shade = (1 - 0.7 * np.clip(K['gap'], 0, 1)) * (1 - 0.24 * K['joint']) * (1 - 0.20 * K['pins'])
     shade = shade * (1 - 0.25 * K['edges']) * (1 + 0.10 * K['studs'])
     # a panel's own tone, and the grain that the relief has, in the wood's colour too
-    shade = shade * np.where(ply, (1 + 0.04 * K['tone']) * (1 + 0.035 * grain), 1.0)
+    shade = shade * np.where(ply, (1 + 0.04 * K['tone']) * (1 + 0.05 * grain), 1.0)
     tops = fabric & ~under
     shade = shade * (1 + 0.08 * tape * fabric - 0.12 * hollow * fabric + 0.06 * scuffs)
     rubbed = K['crest'] * tops * np.clip(0.45 + 1.1 * fl['wear'](x, a, 0.05, stretch=4.0), 0.0, 1.0)
@@ -245,9 +245,18 @@ def finish(b, fl, K, limit):
     return gloss, refl, shade
 
 
-def maps(b, h, gloss, refl, shade, specularity, limit=1.2):
-    """The picture's slopes, its specular map's reflectance and alpha, and the shade, each carried past its pieces."""
+GENTLE = 0.03                           # the steepest slope under a sharp finish: 1.7 degrees, 4 steps of 8 bits
+
+
+def maps(b, h, gloss, refl, shade, specularity, limit=1.2, sharp=None):
+    """The picture's slopes, its specular map's reflectance and alpha, and the shade, each carried past its pieces.
+    `sharp` is the texels under a sharp finish, varnish or paint on a hard surface: their slopes stop at GENTLE. The
+    game compresses a normal map in blocks of 4 by 4 texels (BC7), each to a few values between its two ends; in a
+    block that holds a steep pin, the flat texels beside it land a step or two off, and the highlight shows the
+    block. A pin or a joint that slopes little leaves the flat beside it flat, and still reads, with its shade."""
     sx, sy = slopes(h, b, limit=limit)
+    if sharp is not None:
+        sx, sy = np.where(sharp, np.clip(sx, -GENTLE, GENTLE), sx), np.where(sharp, np.clip(sy, -GENTLE, GENTLE), sy)
     alpha = ab.gloss_alpha(gloss, specularity)
     refl = ab.pad(np.where(b.inside, refl, 0.04), b.inside)
     alpha = ab.pad(np.where(b.inside, alpha, 0.4), b.inside)
@@ -255,13 +264,42 @@ def maps(b, h, gloss, refl, shade, specularity, limit=1.2):
     return (sx, sy), refl, alpha, shade
 
 
-def save_normals(sx, sy, path, seed=1917):
-    """Writes a normal map for a sharp finish. Under varnish a step of one part in 255, half a degree, shows: a
-    smooth panel came out in the JPEG's own squares. So the slopes are dithered before they are rounded, and the
-    file is written at the highest quality."""
-    n = np.stack([-sx, -sy, np.ones_like(sx)], -1)
+FLAT = 0.012                            # a slope of 0.7 degrees: under 1.5 times this a slope is lessened
+
+
+def save_normals(sx, sy, path):
+    """Writes a normal map for a sharp finish, as a PNG, flat wherever the surface is nearly so.
+
+    The lesson of the D.Va's varnish, whose highlight came out in squares and speckle. Two things made them.
+
+    One step of an 8-bit normal map is 0.45 degrees, and under varnish one step shows: at exponent 120 it changes the
+    highlight's flank by a sixth. A panel's own slopes between its seams are less than a step, so each texel falls to
+    one side of it or the other: as the JPEG's squares, and as speckle when the slopes are dithered. So slopes under
+    a degree go smoothly to none, and a panel is one value from seam to seam: the shell's curve is the model's, in its
+    own normals. The file is a PNG, which keeps flat flat.
+
+    And the game compresses a material's maps to BC7, in blocks of 4 by 4 texels, with bc7enc's mode 6 alone: each
+    block is 16 steps between two ends, and each end holds 7 bits a channel and one last bit for all four channels
+    together. A texel whose four values are not all odd, or all even, cannot be kept: (128, 128, 255) and the alpha's
+    255 came back as 127 or 129, as the block's other texels decided, and the highlight showed every block that held
+    a pin. So every value here is odd, as the alpha is: flat is (127, 127, 255). `maps` keeps the slopes of a sharp
+    finish few steps wide for the same reason, and `save_specular` writes even values.
+
+    What gives the wood its life is then the gloss, one value a panel, and the grain, which is in the colour. With
+    r_textureCompression 0 none of the squares show: try that first when a highlight is blocky."""
+    m = np.hypot(sx, sy)
+    k = smoothstep(0.5 * FLAT, 1.5 * FLAT, m)
+    n = np.stack([-sx * k, -sy * k, np.ones_like(sx)], -1)
     n /= np.linalg.norm(n, axis=-1, keepdims=True)
-    n = n * 127.5 + 127.5
-    noise = np.random.default_rng(seed).random(n.shape[:2] + (2, ), np.float32) - 0.5
-    n[..., :2] += noise
-    Image.fromarray(np.clip(np.round(n), 0, 255).astype(np.uint8), 'RGB').save(path, quality=100, subsampling=0)
+    odd = 2 * np.round((n * 127.5 + 127.5 - 1) / 2) + 1
+    Image.fromarray(np.clip(odd, 1, 255).astype(np.uint8), 'RGB').save(path, optimize=True)
+
+
+def save_specular(refl, alpha, path):
+    """Writes a specular map for a sharp finish: as acskinbake's, with every value even, so that the game's BC7 keeps
+    a texel's reflectance and its gloss together (save_normals). One step of the gloss is a hundredth of the
+    exponent, and of the reflectance a thirtieth of the highlight: a block that is a step off shows as a square."""
+    if refl.ndim == 2:
+        refl = np.repeat(refl[..., None], 3, -1)
+    a = np.concatenate([ab.reflectance(refl), alpha[..., None]], -1)
+    Image.fromarray(np.clip(2 * np.round(a * 255 / 2), 0, 254).astype(np.uint8), 'RGBA').save(path, optimize=True)

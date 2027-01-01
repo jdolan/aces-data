@@ -184,7 +184,7 @@ def body(b, fl, directory):
     lap, studs, edges = al.overlay(b, metal | ~hull, x, y)
     near_hull = ndimage.binary_erosion(hull, iterations=6)
     studs, edges = studs * metal * near_hull * true, edges * near_hull * true
-    h = np.where(metal, 0.0006 * fl['panel'](x, y, 0.30), h) + np.where(near_hull, lap, lap.max() * metal) + 0.0009 * studs
+    h = np.where(metal, 0.0, h) + np.where(near_hull, lap, lap.max() * metal) + 0.0009 * studs
     joint, pins, hollow = (np.where(metal, 0.0, v) for v in (joint, pins, hollow))
     tone = np.where(hull & ~metal, F['tone'], 0.0)
     ply = (hull & ~metal) | plane | fin
@@ -195,8 +195,7 @@ def body(b, fl, directory):
     edge = al.rim(fin | rudder, b)
     more = more + pinned(x + y, None, edge, true) * fin
     pins = pins + more
-    h = np.where(plane | fin, 0.0005 * fl['panel'](x, np.where(plane, z, y), 0.25) + al.grain(fl, x, np.where(plane, z, y))
-                 - 0.0005 * more, h)
+    h = np.where(plane | fin, -0.0005 * more, h)
 
     # --- the elevator and the rudder: cloth over steel tube, and the open hinges
     tape, crest, gap = zero.copy(), zero.copy(), zero.copy()
@@ -210,7 +209,7 @@ def body(b, fl, directory):
 
     # --- paint: the spinner, the legs, the axle's fairing
     plain = spinner | legs | axle
-    h = np.where(plain, 0.0004 * fl['panel'](x, np.where(spinner, z, y), 0.2), h)
+    h = np.where(plain, 0.0, h)
 
     # hands and boots about the cockpit; the belly's oil and dust, and the mud on the legs and the axle
     cx, cy = COCKPIT
@@ -223,7 +222,8 @@ def body(b, fl, directory):
     gloss, refl, shade = al.finish(b, fl, K, (1 + VARNISHED) ** 4)
     # a spinner is polished
     gloss = np.where(spinner, np.minimum(gloss * 1.6, (1 + VARNISHED) ** 4), gloss)
-    return al.maps(b, h, gloss, refl, shade, VARNISHED), ab.pad(elevator | rudder, b.inside, reach=4)
+    return (al.maps(b, h, gloss, refl, shade, VARNISHED, sharp=(ply | metal | plain) & (gap <= 0)),
+            ab.pad(elevator | rudder, b.inside, reach=4))
 
 
 def fittings(directory):
@@ -390,8 +390,11 @@ def main():
 
     b = ab.bake(directory, FILES, ('fuselage', ), SIZE, keep=al.no_caps())
     ((sx, sy), refl, alpha, shade), cloth = body(b, fl, directory)
-    al.save_normals(sx, sy, os.path.join(directory, 'fuselage_norm.jpg'))
-    ab.save_specular(refl, alpha, os.path.join(directory, 'fuselage_spec.png'))
+    # a PNG, flat between the seams (albatros.save_normals); acsurfaces.py's JPEG, which a rebuild writes, goes
+    al.save_normals(sx, sy, os.path.join(directory, 'fuselage_norm.png'))
+    if os.path.exists(os.path.join(directory, 'fuselage_norm.jpg')):
+        os.remove(os.path.join(directory, 'fuselage_norm.jpg'))
+    al.save_specular(refl, alpha, os.path.join(directory, 'fuselage_spec.png'))
     for skin, specularity in LIVERIES.items():
         shaded(directory, stamp, skin, shade, cloth)
         with open(os.path.join(directory, skin + '.mat'), 'w') as f:

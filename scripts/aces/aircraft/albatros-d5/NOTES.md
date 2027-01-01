@@ -70,10 +70,15 @@ once: `relief.json` holds each shaded skin's digest, and a second run changes no
 since the steps before it paint the skins afresh. What the Albatros family shares is in `../albatros.py`.
 
 - **Fuselage:** a shell of plywood panels over formers (`HULL`), brick-jointed, each pinned along its edges (pitch
-  35 mm), with its own tone and grain; the nose's metal panels lap and are screwed (`src/.../fuselage_metal.png` is
-  their mask, made once from the default's grey-green). No stringers and no sag. Varnish is exponent 120, paint 70:
-  sharper and an 8-bit normal map's JPEG blocks show in the highlight as white rectangles. For the same reason the
-  fuselage's normal map is dithered before rounding and saved at quality 100.
+  35 mm), with its own tone, and grain in the colour; the nose's metal panels lap and are screwed
+  (`src/.../fuselage_metal.png` is their mask, made once from the default's grey-green). No stringers and no sag.
+  Varnish is exponent 120, paint 70.
+- **The highlight's squares and speckle** (the full account is in `../albatros.py`, `save_normals`): under varnish one
+  step of an 8-bit normal map shows. So `fuselage_norm.png` is a PNG, dead flat between seams and pins, whose slopes
+  stop at 1.7 degrees, with no dither and no grain or facet in it; the gloss is one value a panel; and since the
+  game's BC7 (mode 6 alone) keeps a texel only if its four values are all odd or all even, the normal map's values
+  are all odd and the specular map's all even. Before that, each block of 4 by 4 texels that held a pin came out a
+  step off. `r_textureCompression 0` tells the two causes apart. The rebuild's `fuselage_norm.jpg` is removed.
 - **Wings and tail's cloth:** ribs at the trailing edge's cusps, as modelled (`UPPER`, `LOWER`). lozenge.py paints its
   tapes every 0.34 m, at no rib: relief.py takes that blend out and shades tapes at the ribs. Sag is 2.2 mm before the
   fleet's exaggeration; deeper read as corrugated iron from above. Dope is exponent 28 above, 42 below.
@@ -84,6 +89,6 @@ since the steps before it paint the skins afresh. What the Albatros family share
 - **.mat values that changed from the saved ones:** fuselage and liveries `roughness` 2 to 1, `specularity` 3.25 to 3
   (default), 2.4 (Kissenberth, Schleich), 2.5 (Richthofen); wings `roughness` 2 to 1, `specularity` 1.25 and 2.75 to
   2.75 both. parts, cockpit, propeller and wheels keep theirs.
-- **Not good yet:** the varnish's highlight along the fuselage's shoulder is blotchy from near, where the sheet, drawn
-  from the side, stretches its texels over the deck; a sheet laid out round the girth would cure it. The propeller,
-  the wheels and the common materials are as they were.
+- **Not good yet:** a few blocks still show above the cross, in the highlight of the painted liveries, from very
+  near. The fuselage no longer shows its facets from former to former in the relief. The propeller, the wheels and
+  the common materials are as they were.
