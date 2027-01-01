@@ -51,7 +51,7 @@
   "chart_pixels": 1024,
   "ground_pixels": 2048,
   "terraces": {
-    "cobbles": true,
+    "cobbles": false,
     "walls": true,
     "models": "$(GAME)/models/mapobjects/streets/test"
   }
