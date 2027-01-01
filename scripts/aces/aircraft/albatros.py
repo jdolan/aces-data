@@ -20,7 +20,7 @@ The specular map's rgb is the reflectance, a dielectric's everywhere here (varni
 its alpha is the gloss. A livery that paints the wood keeps the map and takes a lower `specularity` in its material,
 which dulls all of it together: paint over smooth plywood is still a smooth coat.
 """
-import importlib.util, os
+import importlib.util, json, os
 import numpy as np
 from PIL import Image
 from scipy import ndimage
@@ -616,11 +616,27 @@ def flying(b, fl, W):
     return maps(b, h, gloss, refl, shade, W['specularity']), ab.pad(cloth_, b.inside, reach=4), cloth_
 
 
+LATER = ('red.json', )                   # the stamps of painters that run after a relief.py, beside the skins
+
+
+def later(path):
+    """Whether a skin is as a later painter left it: albatros-d3/red.py deepens Richthofen's red after the relief has
+    shaded it, and writes the sha1 of what it made into red.json. Such a skin is shaded already."""
+    import hashlib
+    for name in LATER:
+        stamp = os.path.join(os.path.dirname(path), name)
+        if os.path.exists(stamp):
+            with open(path, 'rb') as f:
+                if json.load(open(stamp)).get(os.path.basename(path)) == hashlib.sha1(f.read()).hexdigest():
+                    return True
+    return False
+
+
 def shaded(directory, stamp, name, shade, cloth=None, before=None):
     """Shades a diffuse map, once: the stamp says which are done. `cloth` loses the painted weave; `before` is
     applied to the picture first."""
     path = os.path.join(directory, name + '.jpg')
-    if stamp.get(name) == digest(path):
+    if stamp.get(name) == digest(path) or later(path):
         return
     img = np.asarray(Image.open(path).convert('RGB'))
     if before is not None:
