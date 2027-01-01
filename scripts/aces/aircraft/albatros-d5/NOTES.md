@@ -92,3 +92,18 @@ since the steps before it paint the skins afresh. What the Albatros family share
 - **Not good yet:** a few blocks still show above the cross, in the highlight of the painted liveries, from very
   near. The fuselage no longer shows its facets from former to former in the relief. The propeller, the wheels and
   the common materials are as they were.
+
+**1 January 2027: the rings go over the deck and the belly.** The sheet is drawn from the side, and `albatros.shell`
+fades every joint where a texel is long round the hull: each ring stopped at the shoulder, and from above the fuselage
+was one bare board. `relief.py` lays the rings over (`albatros.laid`, in the rows of panels each is in) to the spine
+and the keel, and draws the longerons there as wide round the hull as elsewhere. Where a texel is true, which is all
+that shows from the side, the maps are as they were. `albatros_joints.py albatros-d5`: 61 ends, 0 loose (it said 34;
+some of those were its own, from a sheet baked with the stern's end cap over the belly, which relief.py leaves out).
+- Between the rings at -2.08 and -1.64 the upper longeron is left out (`UPPER_GAP`): it is a level about the section,
+  the fin's root lifts the section there, and the line dipped to the spine and back as two lines in pieces.
+- No pins beside the rings on the deck or under the belly: a texel there is 1 to 2 cm round the hull.
+- The skins were not painted again: each took the new joints' shade alone, over the shade it had (relief.json's
+  `deck`), and Richthofen's red.json follows. A rebuild from the sources shades them whole. The four skins of
+  6f499d79^ no longer give the committed ones through relief.py (they differ by 2 in 255 on average, all over), so
+  nothing here was made from them.
+- Not good: the deck's grain, which the source drew from the side, is smeared across the spine as before.

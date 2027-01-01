@@ -5,11 +5,12 @@ that each meets itself across the sheet's seams.
     python3 -I -B scripts/aces/aircraft/albatros_joints.py albatros-d3|albatros-d1|albatros-d5|albatros-c3 [picture.png]
 
 It changes nothing. The aircraft's relief.py is run as far as its fuselage sheet, in memory, and the joints that it
-laid are taken from it (its SEEN, or for the D.Va, whose script is left alone, what albatros.shell returned).
+laid are taken from it (its SEEN).
 
 - Loose ends: the joints' lines are thinned to one texel, and each end of a line needs a reason: a fitting or an
   opening beside it (a texel of the hull that is not plywood), the other half of the same joint across a seam of the
-  sheet, within 25 mm on the model (the thinned line stops a few texels short of each edge), a fitting across such a
+  sheet, within 25 mm on the model, or ten texels where the sheet is drawn out and a texel is long (the thinned line
+  stops a few texels short of each edge), a fitting across such a
   seam, the ply's own end, where the model has nothing beyond, or the edge of a fin or the tailplane, which are
   boards of their own. Any other is LOOSE.
 - Seams: where a ring crosses from one chart to another, the two halves' places along the fuselage are compared,
@@ -43,24 +44,13 @@ def laid_out(aircraft):
     spec = importlib.util.spec_from_file_location('relief', os.path.join(HERE, aircraft, 'relief.py'))
     relief = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(relief)
-    b = ab.bake(relief.DIRECTORY, relief.FILES, (SHEET[aircraft], ), relief.SIZE)
     fl = al.fields()
     if aircraft == 'albatros-d5':
-        seen = {}
-        girth, shell = al.girth, al.shell
-
-        def girth_seen(b, mask, *a, **k):
-            seen['hull'] = mask
-            return girth(b, mask, *a, **k)
-
-        def shell_seen(*a, **k):
-            h, F = shell(*a, **k)
-            seen['joint'] = F['joint']
-            return h, F
-        al.girth, al.shell = girth_seen, shell_seen
+        # baked as its relief.py bakes it, without the end caps that the source spread across the sheet
+        b = ab.bake(relief.DIRECTORY, relief.FILES, (SHEET[aircraft], ), relief.SIZE, keep=al.no_caps())
         relief.body(b, fl, relief.DIRECTORY)
-        metal = np.asarray(Image.open(relief.METAL).convert('L')) > 127
-        return b, seen['joint'] * seen['hull'] * ~metal, seen['hull'], seen['hull'] & ~metal
+        return b, relief.SEEN['joint'], relief.SEEN['hull'], relief.SEEN['shell']
+    b = ab.bake(relief.DIRECTORY, relief.FILES, (SHEET[aircraft], ), relief.SIZE)
     relief.body(b, fl)
     BOARDS[0] = relief.SEEN.get('boards')
     return b, relief.SEEN['joint'], relief.SEEN['hull'], relief.SEEN['shell']
@@ -94,7 +84,9 @@ def main():
             why = "a board's own edge"
         elif to_edge[r, c] <= NEAR:
             beyond = [i for i in every.query_ball_point(b.P[r, c], BEYOND) if across(r, c, hr[i], hc[i])]
-            if any(across(r, c, rows[i], cols[i]) for i in tree.query_ball_point(b.P[r, c], MEET)):
+            # (where the sheet is drawn out, NEAR texels from each edge are more than 25 mm)
+            if any(across(r, c, rows[i], cols[i])
+                   for i in tree.query_ball_point(b.P[r, c], max(MEET, 2 * NEAR * max(b.su[r, c], b.sv[r, c])))):
                 why = 'its other half, across a seam'
             elif not beyond:
                 why = "the ply's end"

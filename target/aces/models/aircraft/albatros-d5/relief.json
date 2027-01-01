@@ -1,8 +1,14 @@
 {
- "fuselage": "6428c3e3579bd228df58401f8c456a6ff0a5d61c",
- "fuselage-kissenberth": "0fb90c8f72b55c518009bf84cf69160d0d69fd9a",
- "fuselage-richthofen": "7352c86a9503c8ffd08fbc3b701a8757ab4b1fe3",
- "fuselage-schleich": "137c4f8330b9f246c19c4facd9ed0677927c6528",
+ "deck": [
+  "fuselage",
+  "fuselage-kissenberth",
+  "fuselage-richthofen",
+  "fuselage-schleich"
+ ],
+ "fuselage": "26f70a5b7c9316c3d5c3db3d03da8ac68127138a",
+ "fuselage-kissenberth": "f03d162d56c541e2e3bbd60c9d9fdec258f7e6c1",
+ "fuselage-richthofen": "e680778b934c88bf49a2a4f9aed6c0d5c66a4cb2",
+ "fuselage-schleich": "cdaf85b9b3d2e7ba0a80d2e651ea74f28c63f27e",
  "wings_left": "c963dd9319b4a7a56a5b78a6ba71bbeaadd5b0f5",
  "wings_right": "906f195732f0524ec8c04e82de7ab8d54376e98f"
 }

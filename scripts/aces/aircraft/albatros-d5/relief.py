@@ -35,6 +35,10 @@ livery's material has a lower `specularity`, which dulls the whole coat (LIVERIE
 Which texels of the nose are metal is read from the default's own paint, once, into
 src/aces/aircraft/albatros-d5/fuselage_metal.png, and from that file after.
 
+The sheet is drawn from the side, so the deck's and the belly's texels are long round the hull. The rings are laid
+over them all the same (albatros.laid), to meet on the spine and the keel; a pin there would be a smear, and has none.
+A skin shaded before that takes the new joints alone (relief.json's `deck`).
+
 The script is the last painter in rebuild.sh; run again it changes nothing, as a stamp (relief.json) says which
 diffuse maps are done. The maps are made for `roughness 1`.
 """
@@ -70,6 +74,7 @@ MATT = {'fuselage-richthofen': 0.5}
 # The shell: its formers, its longerons (the sine of each one's angle about the section's middle).
 HULL = dict(frames=(-3.2, -2.85, -2.48, -2.08, -1.64, -1.17, -0.66, -0.10, 0.40, 0.85, 1.27, 1.78, 2.28, 2.72, 3.15, 3.42),
             longerons=(-0.62, 0.0, 0.62), depth=0.0035, pins=0.035)
+UPPER_GAP = (-2.08, -1.64)              # two rings: between them the upper longeron lies on the spine, and is left out
 NOSE = 1.0                              # the metal panels lie forward of this
 SPINNER = 3.4
 COCKPIT = (0.82, 0.62)                  # the middle of its rim, as seen from the side
@@ -128,6 +133,9 @@ PARTS_SPECULARITY = 2.5                 # as it was: the sharpest highlight, (1 
 PARTS_FILES = FILES + ['propeller.obj', 'propeller-hub.obj', 'elevator-2.obj']
 
 
+SEEN = {}                               # what body() laid out, for albatros_joints.py and for main()
+
+
 def body(b, fl, directory):
     """The fuselage sheet: the shell, the nose's metal, the fin and tailplane, the elevator and rudder, the spinner
     and the undercarriage."""
@@ -158,6 +166,40 @@ def body(b, fl, directory):
     # --- the shell, and the metal panels over its nose
     h, F = al.shell(b, x, y, fl, HULL, lines)
     h, joint, pins, hollow = (np.where(hull, v, 0.0) for v in (h, F['joint'], F['pins'], F['hollow']))
+    # --- the joints over the deck and the belly
+    # The sheet is drawn from the side, so a texel of the deck or the belly is several times longer round the hull
+    # than along it, and albatros.shell fades every joint out there: each ring stopped at the shoulder, in open
+    # ply, and from above the fuselage was one bare board. A ring is a station along the fuselage, which such a
+    # texel holds as truly as any, so each is laid right over (albatros.laid), in the rows of panels that it is
+    # in, and meets its other half on the spine and on the keel. The upper longeron, where the tail's round
+    # section draws it out, is as wide round the hull as elsewhere, or a texel. Where a texel is true, which is
+    # all that shows from the side, nothing is changed.
+    frames, longerons = np.sort(np.asarray(HULL['frames'], np.float32)), np.sort(np.asarray(HULL['longerons'], np.float32))
+    arcs = al.section(b, hull, lines)
+    top, bottom = al.interp(lines[0], x), al.interp(lines[1], x)
+    mid, half = (top + bottom) / 2, np.maximum((top - bottom) / 2, 0.02)
+    # Between the rings of UPPER_GAP the upper longeron, a level about the section, dips to the spine and comes
+    # back, at the fin's root: two lines a few centimetres apart across texels 2 cm long, which came out in pieces.
+    # It ends at the ring at each end, and there the row below it runs to the spine.
+    gap = (x > UPPER_GAP[0]) & (x < UPPER_GAP[1])
+    upper = gap & (np.abs(y - (mid + half * longerons[-1])) < 0.012)
+    row = np.searchsorted(longerons, F['s'])
+    row = np.where((x > UPPER_GAP[0] + 0.01) & (x < UPPER_GAP[1] + 0.01), np.minimum(row, len(longerons) - 1), row)
+    rings = zero.copy()
+    for r in range(len(longerons) + 1):
+        ring, _ = al.laid(b, arcs, [f for i, f in enumerate(frames) if (i + r) % 2 == 0], ())
+        rings = np.maximum(rings, ring * (row == r))
+    rise = np.maximum(np.abs(np.gradient(y, axis=0)), 1e-5)          # metres of height a row of texels
+    round_hull = np.clip(b.sv / rise, 1.0, 8.0)                      # metres round the hull for each of height
+    wide = np.maximum(0.0022, 0.5 * b.sv)                            # half a joint's width, or half a texel
+    whole = rings
+    for l in longerons:
+        d = np.abs(y - (mid + half * l)) * round_hull
+        whole = np.maximum(whole, (1.0 - smoothstep(wide, wide + 0.004, d)) * ~((l == longerons[-1]) & gap))
+    within = hull * (x > frames[0]) * (x < frames[-1])
+    laid_over = np.where(upper, 0.0, joint)
+    laid_over = np.where(F['true'] < 1, np.maximum(laid_over, whole), laid_over) * within
+    h, joint = h - 0.0006 * (laid_over - joint), laid_over
     if not os.path.exists(METAL):
         # the default's grey-green against its varnished wood, as it is painted: kept from now on
         rgb = np.asarray(Image.open(os.path.join(directory, 'fuselage.jpg')).convert('RGB')).astype(np.int16)
@@ -175,6 +217,7 @@ def body(b, fl, directory):
     h = np.where(metal, 0.0, h) + np.where(near_hull, lap, lap.max() * metal) + 0.0009 * studs
     joint, pins, hollow = (np.where(metal, 0.0, v) for v in (joint, pins, hollow))
     tone = np.where(hull & ~metal, F['tone'], 0.0)
+    SEEN.update(joint=joint, hull=hull, shell=hull & ~metal, before=np.where(hull & ~metal, F['joint'], 0.0))
     ply = (hull & ~metal) | plane | fin
 
     # --- the tailplane and the fins: plywood on a flat frame, pinned
@@ -311,8 +354,28 @@ def main():
     if os.path.exists(os.path.join(directory, 'fuselage_norm.jpg')):
         os.remove(os.path.join(directory, 'fuselage_norm.jpg'))
     al.save_specular(refl, alpha, os.path.join(directory, 'fuselage_spec.png'))
+    # A skin that this script shaded before it laid the rings over the deck and the belly takes those alone, once
+    # (the stamp's `deck` says which have them): the joints' shade as it is now, over what it was.
+    decked = stamp.setdefault('deck', [])
+    more = (1 - 0.24 * SEEN['joint']) / (1 - 0.24 * SEEN['before'])
     for skin, specularity in LIVERIES.items():
-        al.shaded(directory, stamp, skin, shade, cloth)
+        path = os.path.join(directory, skin + '.jpg')
+        if skin not in decked and (stamp.get(skin) == al.digest(path) or al.later(path)):
+            reds = [name for name in al.LATER if os.path.exists(os.path.join(directory, name)) and al.later(path)]
+            img = np.asarray(Image.open(path).convert('RGB')).astype(np.float32) * more[..., None]
+            Image.fromarray(np.clip(img, 0, 255).astype(np.uint8)).save(path, quality=95, subsampling=0)
+            stamp[skin] = al.digest(path)
+            for name in reds:                                        # a later painter's stamp: the skin is still its work
+                theirs = json.load(open(os.path.join(directory, name)))
+                if os.path.basename(path) in theirs:
+                    theirs[os.path.basename(path)] = al.digest(path)
+                    with open(os.path.join(directory, name), 'w') as f:
+                        json.dump(theirs, f, indent=1, sort_keys=True)
+                        f.write('\n')
+        else:
+            al.shaded(directory, stamp, skin, shade, cloth)
+        if skin not in decked:
+            decked.append(skin)
         if skin in MATT:
             al.save_specular(refl * MATT[skin], alpha, os.path.join(directory, skin + '_spec.png'))
         with open(os.path.join(directory, skin + '.mat'), 'w') as f:
