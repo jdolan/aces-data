@@ -1,5 +1,6 @@
 {
 	diffusemap flanders/ground
+	surface "lod"
 	variant summer
 	hardness 1
 	roughness 1.5
