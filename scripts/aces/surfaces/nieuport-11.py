@@ -3,10 +3,9 @@ from common import CLASSES, RIDGE
 
 AIRCRAFT = 'nieuport-11'
 
-# The relief as the engine draws it: the maps' slopes times this. acview's engine-lit renders put
-# the change the maps make to the wings at 0.146 of their brightness at 1; this brings it to about
-# 0.17, the D.IV's (the D.VII's is 0.19). See LIVERIES.md.
-ROUGHNESS = 1.25
+# The skin's maps are aircraft/nieuport-11/relief.py's, drawn for a roughness of 1: it writes them, and the skin's
+# .mat files, over this recipe's.
+ROUGHNESS = 1.0
 
 # FGAddon's Nieuport-11/Models, converted as target/aces/docs/models-nieuport-11.txt says. The engine
 # (Engine/rhone9C.ac and its nine turned blocpiston.ac) wears shared metals, by aircraft/nieuport-11/finishes.py.
@@ -61,8 +60,8 @@ UNIFORM = {k: 0.6 for k in ('alt', 'asi', 'fuel', 'turn')}
 
 MATERIALS = [
     (r'cowl|propeller|tube', {}),                    # aircraft/nieuport-11/finishes.py's own, with their finishes
-    (r'texture(-[A-Za-z0-9_-]+)?', dict(hardness=2.0, specularity=1.5)),
-    (r'interior|panel', dict(hardness=2.0, specularity=1.5)),
-    (r'alt|asi|fuel|turn', dict(hardness=2.0, specularity=2.0, roughness=0.0)),
-    (r'.*glass.*', dict(hardness=3.0, specularity=6.0, roughness=0.0)),
+    (r'texture(-[A-Za-z0-9_-]+)?', dict(specularity=4.0)),          # aircraft/nieuport-11/relief.py's, with its maps
+    (r'interior|panel', dict(specularity=1.5)),
+    (r'alt|asi|fuel|turn', dict(specularity=2.0, roughness=0.0)),
+    (r'.*glass.*', dict(specularity=6.0, roughness=0.0)),
 ]

@@ -1,7 +1,7 @@
 {
 	diffusemap aircraft/nieuport-11/texture-rose
-	roughness 1.25
-	specularity 3
+	roughness 1
+	specularity 4
 	normalmap aircraft/nieuport-11/texture_norm
-	specularmap aircraft/nieuport-11/texture_spec
+	specularmap aircraft/nieuport-11/texture-rose_spec
 }
