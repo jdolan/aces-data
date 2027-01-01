@@ -88,7 +88,17 @@ half a millimetre of sag between uprights 0.45 m apart on the sides and undernea
 at hand. Whatever else is on the two sheets keeps its old relief, doubled for roughness 1. `be12_wings` is at roughness
 1, specularity 2.75; `be12_fuse` at roughness 1 with its 1.5 and its specular map as they were. The wings' colour takes
 the hollows' shade once, by a stamp (`relief.json`); `achue.py --against` the shipped sheets: no texel's hue moved
-(greatest 0.05). `relief.py --check`: in every flying surface, at most 1,322 texels (the tailplane's, of 213,978) lie
-in islands that face the other way from the chart about them; they are thin strips at charts' rims. The rib stations
-were not checked against a photograph. `cowl` and `panels` are paint by their colour, a dark blue-grey, and by the
-decision above, yet both are flagged `surface "metal"`: not changed here.
+(greatest 0.05). The rib stations were not checked against a photograph.
+
+The sheet's charts lie on one another: a stretch of each wing on the next, the middle of the upper wing on the lower,
+the elevator's top on the tailplane's (its whole top: the elevator has no texels of its own above). The first run took
+the last face baked for each texel and stamped one part's outline on another's cloth. `worn.py` (beside the recipes)
+keeps every wearer: a texel's ribs are those of the wearer with the largest chart, a rim is drawn only where every
+wearer has one, and the rim's distance is measured on the model, 2 mm a cell. `relief.py --check` says what that
+costs: the wearers' ribs are not the same ones on 153,276 of the upper wing's texels and 131,125 of the lower's, so
+those stretches show their neighbour's ribs, a bay narrower or wider where the charts meet, as the old map did; the
+elevator's top has the tailplane's ribs (the same stations) and no rim of its own.
+
+`cowl` and `panels` are paint by the decision above, yet were flagged `surface "metal"` and mirrored the sky as bare
+metal. relief.py takes the flag off and gives their specular maps a paint's reflectance (0.04; they held 0.198); the
+gloss, roughness and specularity are as they were (cowl.mat's are Jay's, acsaved.py).

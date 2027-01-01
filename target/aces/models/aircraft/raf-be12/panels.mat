@@ -2,5 +2,4 @@
 	diffusemap aircraft/raf-be12/panels
 	roughness 0.75
 	specularity 2
-	surface "metal"
 }
