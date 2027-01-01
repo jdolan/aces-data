@@ -925,18 +925,21 @@ def seam(moving, fixed, reach=32.0):
     return far, smoothstep(1.5, reach, far)
 
 
-def ribbed(b, mask, stations, slope, taut=1.0, far=None, tape=0.030, root=0.0, every_other=None):
+def ribbed(b, mask, stations, slope, taut=1.0, far=None, tape=0.030, root=0.0, every_other=None, edge=None,
+           chord=None):
     """Cloth over ribs that run fore and aft at `stations` along the span (z), on the texels `mask`, a wing's or a
     tailplane's, above and below, with what hinges on it: the height, the tapes, the crests, how far each texel
     hangs, and the leading edge at each texel's station. The sag is `slope` of a bay's width. The cloth is taut where
     it wraps the leading edge, round the tip (the last station), at a `root` away from the middle, and by `taut`
     (`seam`'s, at an open hinge, with `far`); the trailing edge is a cord, with a hem. `every_other`, if given, is
-    the texels whose ribs are `every_other[1]`, as an aileron's of half as many."""
+    the texels whose ribs are `every_other[1]`, as an aileron's of half as many. A surface that lies on the sheet in
+    several pieces gives its own `edge`, how far each texel is inside its outline, and `chord`, its leading and
+    trailing edge at each texel: without them they are measured on `mask` as one piece."""
     x, z = b.P[..., 0], b.P[..., 2]
     far = np.full(x.shape, 1e9, np.float32) if far is None else far
     tip = float(np.max(stations))
-    edge = rim(mask, b)
-    lead, trail = edges_of(mask, np.abs(z), x)
+    edge = rim(mask, b) if edge is None else edge
+    lead, trail = edges_of(mask, np.abs(z), x) if chord is None else chord
     c = (lead - x) / np.maximum(lead - trail, 0.2)                   # 0 at the leading edge, 1 at the trailing
     d, bay = to_stations(z, mirrored(stations))
     if every_other is not None:

@@ -254,3 +254,19 @@ at only: `~/Coding/aces-sources/photos/staaken-r6/` with `sources.md`. Pictures:
   - Not good: the uprights' stations are assumed; the undersides are nearly black at ten o'clock and show little;
     the fuselage's belly and top have fine painted lines that the relief does not follow. Not put beside the D.Va.
     Not flown.
+
+- **1 January, later: each texel is drawn by its place, not by its piece.** Two faults of the first relief: the upper
+  ailerons read as brickwork, and the ribs stopped at the wing crosses. The cause was in the sheets: an aileron's top
+  lies on `wings` in three strips, and each cross (on the wings, the rudders and the hull) is a set of small pieces of
+  its own that lie over the cloth. `relief.py` drew each piece as a surface, taut at its own edge, and left a small
+  one flat. Now `placed()` says which surface each texel is part of from its part and its place, and `outline()`
+  measures the surface's edge with the surface laid flat, whatever pieces it lies in; this is done on the whole sheet
+  before it is cut in bands. The ribs run under a cross as beside it, and the hull's uprights too.
+  - `relief.py --check` reads the normal maps back, turns each texel's slope to the aircraft's axes and says, of
+    every wing and tail surface, whether the ridges stand at the stations meant and no others, and of every piece,
+    whether it follows its surface and has no slope along the chord. On the first relief's maps it finds 181 faults
+    (108 of the upper wing's 112 pieces, 10 of the ailerons' 12, 63 of the rudders' 67); on these, none. The sign
+    check before passed on both faults: it looked only beside a rib, on pieces of 20,000 texels.
+  - A second run changes no file; 42 s, 4.7 GB at most. The white rims of the crosses are now shaded as the cloth
+    is (the paint's value at the 1st percentile: -17 of 255, from -7).
+  - `albatros.ribbed` takes a surface's own `edge` and `chord`; without them it does as before.
