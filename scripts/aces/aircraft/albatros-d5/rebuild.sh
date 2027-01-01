@@ -28,6 +28,10 @@ $PY -I -B "$HERE/centreline.py"
 $PY -I -B "$A/../../tools/aircraftfu/convert/acocclusion.py" albatros-d5
 # last, what each part hides of itself goes (NOTES.md): 107,480 triangles to 91,868
 $PY -I -B "$A/../../tools/aircraftfu/convert/acthin.py" albatros-d5
+# after all, from the model as it is drawn: the plywood's panels, pins and varnish, the wings' ribs and tapes, and the
+# parts sheet's metal (relief.py, NOTES.md); it shades the skins that the steps above paint, once (relief.json)
+rm -f "$D/relief.json"
+$PY -I -B "$HERE/relief.py"
 echo done
 # the materials that it shares with others, in place of its own copies
 python3 -I -B "$(git rev-parse --show-toplevel)/scripts/aces/accommon.py"

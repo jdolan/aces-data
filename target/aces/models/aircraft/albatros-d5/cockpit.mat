@@ -1,5 +1,7 @@
 {
 	diffusemap aircraft/albatros-d5/parts
+	normalmap aircraft/albatros-d5/parts_norm
+	specularmap aircraft/albatros-d5/parts_spec
 	roughness 2
 	specularity 2.5
 }

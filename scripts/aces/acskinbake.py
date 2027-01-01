@@ -58,8 +58,10 @@ def read_obj(path):
     return V[t[:, :, 0]], VT[t[:, :, 1]], VN[t[:, :, 2]], np.array(mats)
 
 
-def bake(directory, files, materials, size):
-    """Rasterizes the faces of `files` that wear one of `materials` into the skin's sheet."""
+def bake(directory, files, materials, size, keep=None):
+    """Rasterizes the faces of `files` that wear one of `materials` into the skin's sheet. `keep`, if given, is asked
+    of each face, with its corners' places (3, 3) and its corners in texels (3, 2), and a face that it refuses is
+    left out: an end cap that the source spread over other faces' texels, say."""
     W = H = size
     b = Bake()
     b.files, b.materials = list(files), list(materials)
@@ -81,6 +83,8 @@ def bake(directory, files, materials, size):
                 e1, e2 = t[1] - t[0], t[2] - t[0]
                 det = e1[0] * e2[1] - e1[1] * e2[0]
                 if abs(det) < 1e-9:
+                    continue
+                if keep is not None and not keep(p, t):
                     continue
                 x0, x1 = int(np.floor(t[:, 0].min())) - 1, int(np.ceil(t[:, 0].max())) + 2
                 y0, y1 = int(np.floor(t[:, 1].min())) - 1, int(np.ceil(t[:, 1].max())) + 2
