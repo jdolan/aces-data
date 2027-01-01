@@ -930,7 +930,7 @@ at a field of ours.''',
     + air_start('team1', 'camels', 'Air start, the Camels', -1800, -1200, 1500, 'sopwith-camel', 0, 3),
     aerodromes('cappy', {'bertangles': 'sopwith-camel', 'vert_galant': 'sopwith-camel'}),
     '// the tug and its two barges, in the river, which count toward the objective; the tug is slow, and the barges are slower\n'
-    + ent('func_vessel_team2', consist='tug barge barge', origin='5082.2 -587.1 143.3', angle=158, target='river118',
+    + ent('func_vessel_team2', consist='tug barge barge', origin='4103.8 -95.1 229.3', angle=162, target='river107',
           objective='Tow'),
     '// our Camels, which hunt, and the Fokkers that rise to meet them, late\n'
     + air_start('team1', 'no_46', 'Air start, No. 46', -2600, 1600, 1700, 'sopwith-camel', 340, 4)
@@ -993,7 +993,8 @@ def write(name):
     body = mission['body']()
     nests = mission.get('nests', str)(part(mission['map'], '_nests'))
     flak = mission.get('flak')
-    text = mission['header'] + NOTE + '\n' + body[0] + ''.join(part(mission['map'], p) for p in mission['parts']) + \
+    parts = mission['parts'] + (('_stations',) if os.path.exists(os.path.join(ROOT, mission['map'], '_stations.ent')) else ())
+    text = mission['header'] + NOTE + '\n' + body[0] + ''.join(part(mission['map'], p) for p in parts) + \
         ('' if flak is None else guns(mission['map'], flak)) + ''.join(body[1:]) + '\n' + NESTS_BEGIN + nests + NESTS_END
     out = os.path.join(ROOT, mission['map'], name + '.ent')
     open(out, 'w').write(text)
