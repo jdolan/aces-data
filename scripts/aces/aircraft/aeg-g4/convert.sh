@@ -60,6 +60,8 @@ fi
 "$PYTHON" -I "$Q/tools/aircraftfu/convert/acocclusion.py" $NAME
 # and what nobody can see goes, of every part (NOTES.md): 134,218 triangles to 106,692, about 37 minutes of the GPU
 "$PYTHON" -I "$Q/tools/aircraftfu/convert/acthin.py" $NAME --join
+# the skins as built things, last: ribs, tapes and the nose's joints in the normal and specular maps (relief.py)
+"$PYTHON" -I -B "$HERE/$NAME/relief.py"
 # the note on the gunners' pillars, which no step above writes, at the listing's end
 DOC="$Q/target/aces/docs/models-$NAME.txt"
 grep -qF "$(head -1 "$HERE/$NAME/notes.txt")" "$DOC" || { echo >> "$DOC"; cat "$HERE/$NAME/notes.txt" >> "$DOC"; }

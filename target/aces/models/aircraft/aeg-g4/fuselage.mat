@@ -1,6 +1,6 @@
 {
 	diffusemap aircraft/aeg-g4/fuselage
-	roughness 2
+	roughness 1
 	specularity 1
 	normalmap aircraft/aeg-g4/fuselage_norm
 	specularmap aircraft/aeg-g4/fuselage_spec
