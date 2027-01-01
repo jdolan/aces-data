@@ -303,7 +303,7 @@ def fittings(directory):
     bare = [0, 0.0, 0]
     for name in PARTS_FILES:
         P, T, N, M = ab.read_obj(os.path.join(directory, name))
-        k = np.isin(M, ('parts', 'cockpit'))
+        k = np.isin(M, ('parts', 'cockpit', 'parts-metal', 'cockpit-metal'))      # metal.py's two are of the sheet too
         P, T = P[k], T[k]
         if not len(P):
             continue
