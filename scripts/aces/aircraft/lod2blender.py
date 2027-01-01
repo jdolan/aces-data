@@ -136,7 +136,11 @@ def affine(P, UV):
     return M
 
 
-def carry(verts, faces, T, U, M):
+def T_uv_mean(U):
+    return U.mean(axis=1)
+
+
+def carry(verts, faces, T, U, M, flat_marks=False):
     """Textures for new faces: each takes the material of the nearest source face, and the picture's map there, fitted to its
     neighbours; where the picture is cut in charts that bend, the colour at that place. -> (materials, uvs)"""
     cent = T.mean(axis=1)
@@ -168,15 +172,25 @@ def carry(verts, faces, T, U, M):
                 Mx, res, near = Mk, rk, nr
                 break
         fmats.append(m)
+        # a place where the picture is a cross, a roundel or a stripe (light against dark beside it) is the mean of what lies under the
+        # face, not the picture's map carried over it: a face is a few pixels at 768 m, and a map stretched over it smears the white
+        if flat_marks and Mx is not None:
+            cn = order[:24]
+            cl = sample(m, T_uv_mean(U[cn])).mean(axis=1)
+            if cl.max() - cl.min() > 0.45:
+                Mx = None
         if Mx is not None:
             fuvs.append(np.hstack([P, np.ones((3, 1))]) @ Mx)           # the picture's map is plain here: carried over
         else:                                                           # charts that bend: the face takes the colour at its centre
-            near = order[:14]
+            near = order[:40 if flat_marks else 14]
             res = 9.0
             cuv = U[near].mean(axis=1)
             col = sample(m, cuv)
             lum = col.mean(axis=1)
-            pick1 = int(np.argsort(lum)[len(lum) // 2])
+            if flat_marks:          # a texel a little darker than the middle of the neighbours'
+                pick1 = int(np.argsort(lum)[int(0.3 * len(lum))])      # a little darker than the middle: a cross is never a lamp
+            else:
+                pick1 = int(np.argsort(lum)[len(lum) // 2])
             fuvs.append(np.repeat(cuv[pick1][None, :], 3, axis=0))
         if os.environ.get('LOD2_DEBUG'):
             print('   face', m.split('/')[-1], 'resid %.3f' % res, 'uv', np.round(fuvs[-1].min(axis=0), 2), np.round(fuvs[-1].max(axis=0), 2))
@@ -303,6 +317,49 @@ def components(T):
     return [np.array(g) for g in groups.values()]
 
 
+SLAB_CELL = 1.0       # metres: a slab's faces are cut to cells this size, so that each takes the picture's map from the skin beside it
+                      # (one face over a whole wing takes one map, and a cross or a camouflage edge smears across it)
+
+
+def grid_slab(rings, cell):
+    """The closed box through the rings (each four corners), its faces cut to cells of about `cell`, the corners shared so that
+    nothing cracks. -> (verts, faces)"""
+    verts, key, faces = [], {}, []
+
+    def vid(p):
+        k = tuple(np.round(p, 5))
+        if k not in key:
+            key[k] = len(verts)
+            verts.append(p)
+        return key[k]
+    nside = [max(1, int(np.ceil(max(np.linalg.norm(R[(k + 1) % 4] - R[k]) for R in rings) / cell))) for k in range(4)]
+    for i in range(len(rings) - 1):
+        A, B = rings[i], rings[i + 1]
+        nv = max(1, int(np.ceil(max(np.linalg.norm(B[k] - A[k]) for k in range(4)) / cell)))
+        for k in range(4):
+            j = (k + 1) % 4
+            nu = nside[k]
+            P = [[None] * (nv + 1) for _ in range(nu + 1)]
+            for u in range(nu + 1):
+                for v in range(nv + 1):
+                    a_ = A[k] + (A[j] - A[k]) * (u / nu)
+                    b_ = B[k] + (B[j] - B[k]) * (u / nu)
+                    P[u][v] = vid(a_ + (b_ - a_) * (v / nv))
+            for u in range(nu):
+                for v in range(nv):
+                    a_, b_, c_, d_ = P[u][v], P[u + 1][v], P[u + 1][v + 1], P[u][v + 1]
+                    faces += [(a_, b_, c_), (a_, c_, d_)]
+    for R in (rings[0], rings[-1]):
+        edge = []
+        for k in range(4):
+            for u in range(nside[k]):
+                edge.append(vid(R[k] + (R[(k + 1) % 4] - R[k]) * (u / nside[k])))
+        c = vid(np.mean(R, axis=0))
+        for q in range(len(edge)):
+            faces.append((edge[q], edge[(q + 1) % len(edge)], c))
+    return verts, faces
+
+
 def slabs(T, U, M, minarea):
     """Thin pieces (a wing's panel, a fin, a tailplane) as closed slabs: a few stations along the span, each the box of the
     piece's chord and thickness there, carrying the textures over. -> (objects, mask of the triangles they replace)"""
@@ -351,21 +408,18 @@ def slabs(T, U, M, minarea):
         good = [(s, r) for s, r in zip(pos, rings) if r is not None]
         if len(good) < 2:
             continue
-        verts, faces = [], []
+        rings_pts = []
         for s, (c0, c1, t0, t1) in good:
             if t1 - t0 < 0.025:
                 m_ = (t0 + t1) / 2
                 t0, t1 = m_ - 0.0125, m_ + 0.0125
+            R = []
             for cc, tt_ in ((c0, t0), (c1, t0), (c1, t1), (c0, t1)):
                 v = np.zeros(3)
                 v[sp], v[ch], v[th] = s, cc, tt_
-                verts.append(v)
-        for i in range(len(good) - 1):
-            for k in range(4):
-                a, b = i * 4 + k, i * 4 + (k + 1) % 4
-                faces += [(a, a + 4, b + 4), (a, b + 4, b)]
-        n = len(good)
-        faces += [(0, 2, 1), (0, 3, 2), ((n - 1) * 4, (n - 1) * 4 + 1, (n - 1) * 4 + 2), ((n - 1) * 4, (n - 1) * 4 + 2, (n - 1) * 4 + 3)]
+                R.append(v)
+            rings_pts.append(R)
+        verts, faces = grid_slab(rings_pts, SLAB_CELL)
         verts = np.array(verts)
         ctr = verts.mean(axis=0)
         fixed = []
@@ -374,7 +428,7 @@ def slabs(T, U, M, minarea):
             if np.dot(np.cross(P[1] - P[0], P[2] - P[0]), P.mean(axis=0) - ctr) < 0:
                 f = (f[0], f[2], f[1])
             fixed.append(f)
-        fm, fu = carry(verts, fixed, Tc, U[comp], M[comp])
+        fm, fu = carry(verts, fixed, Tc, U[comp], M[comp], flat_marks=True)
         objs.append(build_object('slab', verts, fixed, fu, fm))
         taken[comp] = True
     return objs, taken
