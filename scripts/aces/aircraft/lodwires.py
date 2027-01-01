@@ -244,6 +244,8 @@ def check(name, root):
     """the models of an aircraft that still have a wire (the same count as `--check` prints) -> a list of lines"""
     bad = []
     for f in sorted(glob.glob(os.path.join(root, name, '*-lod.obj')) + glob.glob(os.path.join(root, name, '*-lod2.obj'))):
+        if os.path.basename(f).startswith('propeller'):
+            continue                  # a rotary's cylinders and a propeller's blades are thin and long, and are not wires
         for t in thin_pieces(f):
             bad.append('%s: %s' % (os.path.basename(f), t))
     return bad
