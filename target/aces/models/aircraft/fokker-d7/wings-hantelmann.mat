@@ -1,7 +1,7 @@
 {
 	diffusemap aircraft/fokker-d7/wings-hantelmann
-	roughness 8
-	specularity 1.25
 	normalmap aircraft/fokker-d7/wings_norm
 	specularmap aircraft/fokker-d7/wings_spec
+	roughness 1
+	specularity 2.75
 }
