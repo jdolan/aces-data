@@ -64,6 +64,7 @@ PLAN = dict(
         metal=1.47,                                   # the aluminium panels begin
         lace=(-2.30, 0.10, 0.75),                     # from, to, and how far up the side
         seam=0.10,
+        seamless=True,
         deck=0.55,                                    # the cloth decking lies aft of the plywood's
         stringers=(0.0, 0.27, 0.5, 0.73, 1.0),        # across the decking, edge to edge
         cockpit=(0.75, 1.25),
