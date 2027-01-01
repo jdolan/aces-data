@@ -1,7 +1,7 @@
 {
 	diffusemap aircraft/albatros-d5/fuselage-richthofen
 	normalmap aircraft/albatros-d5/fuselage_norm
-	specularmap aircraft/albatros-d5/fuselage_spec
+	specularmap aircraft/albatros-d5/fuselage-richthofen_spec
 	roughness 1
 	specularity 2.5
 }

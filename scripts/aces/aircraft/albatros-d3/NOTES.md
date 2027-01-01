@@ -61,19 +61,42 @@ The figures above are the thinning before this one. Not seen in the game.
 lightly, once: `relief.json` holds each shaded skin's digest, and a second run changes nothing. What the Albatros
 family shares is in `../albatros.py`; the account of sharp highlights is in its `save_normals`.
 
-- **The shell is read from the paint.** The author drew every joint, pin, hatch and fitting, and well. `albatros.painted`
-  finds the joints and pins in paint.py's plain skin (`clean/bare.png`), once, into
-  `src/aces/aircraft/albatros-d3/fuse_structure.png` (red joints, green pins, blue the grey-green metal). A joint is in
-  the relief and the gloss where the paint has it; a pin is left to the paint; the fuselage's colours are not shaded for
-  them. If paint.py moves a joint, delete that file and run relief.py again.
-- **Fuselage:** varnish at exponent 120, flat between joints, one gloss a panel where the joints close; the metal's
-  paint at 70 with a lap at its edge; the tailplane's paint a little under that. The elevator's ribs (2.4 mm) and the
-  rudder's (1.2 mm) are shallow: deeper, they stood as bands across the rudder's cross, as NOTES said before.
+- **The shell's joints are laid out on the model.** The first relief.py read them from the paint, texel by texel
+  (`albatros.painted`, then `albatros.joined`). Jay found three faults, all of that method: the joints dodged the
+  crosses (the author's lines stop at each marking), stopped in open ply (his lines are broken), and did not meet on
+  the spine (the deck's chart has its rings up to 4 cm from where the sides' charts have them). Now `albatros.section`
+  gives each texel its arc round the fuselage from where it lies on the model, and `albatros.laid` draws each ring
+  as one station along x, right round, and each lengthwise joint as an arc from the keel (`RINGS`, `LONGS`, measured
+  once on the plain skin's lines; the last ring aft is the D.Va's). They run through every marking and meet across
+  the sheet's seams. The author drew both sides with one picture, which the sheet holds up to 3 cm higher on one
+  side: each side's joints follow its own paint, since the paint has each panel in a tone of its own, and the spine's
+  joint lies 3 cm left of the middle, where his is. His lines and pins are taken out of each skin (`albatros.relined`:
+  inpainted where `fuse_structure.png` has them, and where a faint upright line is found), and the new ones drawn:
+  `joint_shade` 0.36 and `pins_shade` 0.32 on varnished wood, 0.65 of that over paint (`OVER_PAINT`). The fins' and
+  the tailplane's lines are still the author's, joined. If paint.py moves a joint, measure `RINGS` and `LONGS` again.
+- **The check** is `python3 -I -B scripts/aces/aircraft/albatros_joints.py albatros-d3 [picture.png]`. It changes
+  nothing. 1 January: 210 ends of lines, 96 at a fitting, 108 at the joint's other half across a seam, 4 at a fitting
+  across a seam (the belly's dark edge, which the structure's file takes for metal), 2 at the ply's end, none loose;
+  the rings' halves meet within 0.9 mm at every seam.
+- **Richthofen's red** is deepened by `red.py`, after relief.py (rebuild.sh), on the fuselage and the wheel covers.
+  His livery has a specular map of its own, `fuse-richthofen_spec.png`, the shared one at half the reflectance
+  (`MATT`): under the varnish's stripe the red went pink.
+- **Fuselage:** varnish at exponent 120, flat between joints; the metal's paint at 70 with a lap at its edge; the
+  tailplane's paint a little under that. The elevator's ribs (2.4 mm) and the rudder's (1.2 mm) are shallow. The
+  hinges are `albatros.open_hinge`, a soft shallow groove: the wall that was there came out as a staircase along the
+  rudder's slanted hinge.
 - **Wings:** the model's wings have straight edges and no ribs, so the ribs are the D.Va's stations (the same wings),
-  for this span; sag 2.2 mm before the fleet's exaggeration; tapes at 0.45 of their sheen and shade, as on plain
-  paint they read as white stripes. The radiator's texels are flat.
+  for this span. Plain paint hides nothing and shows less than the D.Va's lozenge: the sag is 3.6 mm before the
+  fleet's exaggeration (the D.Va's 2.2 read as pale lines on a flat sheet), the bays take 1.5 times more shade
+  (`hollows`), and the tapes and the crests' rubbed line are at 0.3, as they turn white on plain paint. The
+  radiator's texels are flat.
+- **Contrast, 1 January** (luminance spread, band-passed 3 to 24 px and 3 to 60 px, in boxes that hold no marking;
+  before any relief.py, now, and the D.Va): fuselage side between the cross and the cockpit (02) 2.98, 5.94, 5.28
+  and 5.99, 11.19, 8.61; upper wing outboard (01) 4.05, 9.49, 21.34 and 5.96, 10.49, 22.96; lower wing (01) 10.44,
+  12.15, 14.23 and 11.68, 12.64, 16.31; upper wing from above (03) 4.48, 11.69, 17.29 and 5.74, 12.34, 18.29. The
+  D.Va's wing figures are mostly its lozenge.
 - **.mat values that changed from the saved ones:** every fuse material `roughness` 2 to 1, `specularity` 3.25 to 3
-  (varnished: default, factory, Jasta 5, Krefft, Voss), 2.5 (Richthofen), 2.4 (candy cane); every wings1 material
+  (varnished: default, factory, Jasta 5, Krefft, Voss), 2.5 (Richthofen, with its own specular map), 2.4 (candy cane); every wings1 material
   `roughness` 2 to 1, `specularity` 1 to 2.75. engine, int-wood-* and the common materials keep theirs.
 - **The mixed sheet is `common/cockpit-german`** (and its two liveries here, `int-wood-candy-cane` and
   `int-wood-richthofen`, which repaint the wheel covers): the cockpit's wood, seat, boxes, control column and tubes,
@@ -82,4 +105,5 @@ family shares is in `../albatros.py`; the account of sharp highlights is in its 
   sheet; they are left out of those figures. `fuse` itself holds no bare metal on any face: its engine swatches are
   worn by nothing since finishes.py gave the engine its own material.
 - **Not good yet:** the tailplane's paint has its author's rib streaks, though it is plywood; the deck behind the
-  cockpit is blotched in the colour (the upscale's); the wings' tapes still show as pale lines on the mauve.
+  cockpit is blotched in the colour (the upscale's); where an author's line is taken out, the wood's grain is smooth
+  over 3 to 5 texels; the two sides' lengthwise joints differ in height by up to 3 cm, as the paint does.

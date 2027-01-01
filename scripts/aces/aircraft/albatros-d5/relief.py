@@ -62,6 +62,9 @@ SIZE = 2048
 VARNISHED = 3.0
 LIVERIES = {'fuselage': VARNISHED, 'fuselage-kissenberth': 2.4, 'fuselage-richthofen': 2.5, 'fuselage-schleich': 2.4}
 WINGS = 2.75                            # the wings' linen: (1 + 2.75)^4 = 198
+# A livery whose paint is matt has a specular map of its own, the shared one with this much of its reflectance: the
+# highlight stays as narrow and is half as bright. Richthofen's red went pink under the varnish's stripe (Jay).
+MATT = {'fuselage-richthofen': 0.5}
 
 # The structure, in the model's metres: x forward, y up, z along the span.
 # The shell: its formers, its longerons (the sine of each one's angle about the section's middle).
@@ -310,8 +313,10 @@ def main():
     al.save_specular(refl, alpha, os.path.join(directory, 'fuselage_spec.png'))
     for skin, specularity in LIVERIES.items():
         al.shaded(directory, stamp, skin, shade, cloth)
+        if skin in MATT:
+            al.save_specular(refl * MATT[skin], alpha, os.path.join(directory, skin + '_spec.png'))
         with open(os.path.join(directory, skin + '.mat'), 'w') as f:
-            f.write(MAT % (skin, 'fuselage', 'fuselage', specularity))
+            f.write(MAT % (skin, 'fuselage', skin if skin in MATT else 'fuselage', specularity))
 
     for sheet in ('wings_left', 'wings_right'):
         b = ab.bake(directory, FILES, (sheet, ), SIZE, keep=al.no_caps())
