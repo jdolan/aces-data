@@ -36,6 +36,7 @@ import cv2
 import numpy as np
 from PIL import Image
 from scipy import ndimage
+from scipy.spatial import cKDTree
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path[:0] = [os.path.join(HERE, '..', '..'), os.path.join(HERE, '..')]
@@ -55,6 +56,10 @@ SIZE = 2048
 # Specularity: the sharpest highlight a map can ask for is (1 + s)^4. The fuselage's and the wings' are as they
 # were; the tail's was 1.25, which holds its cloth under an exponent of 26, below the dope's own: it takes the wings'.
 SPECULARITY = dict(fuselage=2.5, wings=1.75, tail=1.75)
+
+# the fuselage's vertex normals: the mean of the face normals about a corner, this far off (a deviation, in metres),
+# of the faces within this angle of its own
+SMOOTH, CREASE = 0.04, np.cos(np.radians(30.0))
 
 # --- the wings, in the model's metres: x forward, y up, z along the span
 DEPTH = 0.0036 * 0.322 / 0.38           # the cloth's sag in a bay, in life: the Albatros D.III's, by the bay's width
@@ -282,8 +287,69 @@ MAT = """{
 """
 
 
+def smooth(directory):
+    """The fuselage's vertex normals, smoothed; no corner moves. The source's skin is not quite fair, a degree or two
+    from face to face, and where its cross was cut into the side each corner kept several normals: a sharp highlight
+    showed the triangles. Every corner of a face of the fuselage's material takes the mean of the face normals about
+    it (SMOOTH, by area and nearness), of those faces within CREASE of its own: a cockpit's rim stays an edge. The
+    faces of every file are one pool, so the join with the tail's part is fair too. Run again it changes nothing."""
+    models = []
+    for name in FILES:
+        path = os.path.join(directory, name)
+        lines = open(path).read().split('\n')
+        v = np.array([[float(a) for a in l.split()[1:4]] for l in lines if l.startswith('v ')])
+        vn = np.array([[float(a) for a in l.split()[1:4]] for l in lines if l.startswith('vn ')])
+        faces, material = [], None
+        for i, l in enumerate(lines):
+            if l.startswith('usemtl '):
+                material = l.split()[1]
+            elif l.startswith('f ') and material == 'aircraft/%s/fuselage' % AIRCRAFT:
+                faces.append((i, [c.split('/') for c in l.split()[1:]]))
+        models.append((path, lines, v, vn, faces))
+    centre, normal = [], []
+    for path, lines, v, vn, faces in models:
+        for i, c in faces:
+            q = v[[int(a[0]) - 1 for a in c]]
+            n = np.cross(q[1] - q[0], q[2] - q[0])                  # twice the face's area long
+            if n @ vn[int(c[0][2]) - 1] < 0:                        # the faces wind either way
+                n = -n
+            centre.append(q.mean(0))
+            normal.append(n)
+    centre, normal = np.array(centre), np.array(normal)
+    unit = normal / np.maximum(np.linalg.norm(normal, axis=1, keepdims=True), 1e-12)
+    tree = cKDTree(centre)
+    k, total = 0, 0
+    for path, lines, v, vn, faces in models:
+        fresh, index = [], {}
+        for i, c in faces:
+            for a in c:
+                at = v[int(a[0]) - 1]
+                near = np.array(tree.query_ball_point(at, 2.5 * SMOOTH), int)
+                near = near[unit[near] @ unit[k] > CREASE]
+                if not len(near):                                   # a face without area keeps what it has
+                    continue
+                w = np.exp(-0.5 * (np.linalg.norm(centre[near] - at, axis=1) / SMOOTH) ** 2)
+                n = (normal[near] * w[:, None]).sum(0)
+                n = n / max(np.linalg.norm(n), 1e-12)
+                if np.abs(vn[int(a[2]) - 1] - n).max() > 2e-4:
+                    text = 'vn %.4f %.4f %.4f' % tuple(n)
+                    if text not in index:
+                        fresh.append(text)
+                        index[text] = str(len(vn) + len(fresh))
+                    a[2] = index[text]
+            lines[i] = 'f ' + ' '.join('/'.join(a) for a in c)
+            k += 1
+        if fresh:
+            last = max(i for i, l in enumerate(lines) if l.startswith('vn ')) + 1
+            lines[last:last] = fresh
+            open(path, 'w').write('\n'.join(lines))
+        total += len(fresh)
+    print('fuselage: %d faces, %d normals made fair' % (len(centre), total))
+
+
 def main():
     directory = sys.argv[1] if len(sys.argv) > 1 else DIRECTORY
+    smooth(directory)
     fl = al.fields()
     path = os.path.join(directory, 'relief.json')
     stamp = json.load(open(path)) if os.path.exists(path) else {}
