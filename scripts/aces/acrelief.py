@@ -24,7 +24,7 @@ MODELS = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)
 # each material's relief: 'ply', joints and pins along the sheet's columns; 'skin', the same with no pins to be seen;
 # 'sheet', sheet metal; 'paint'; 'iron', pitted
 TABLE = {
-    'fokker-d8': dict(wings='skin', tube='paint'),
+    'fokker-d8': dict(tube='paint'),            # (its wing's joints are aircraft/fokker-d8/relief.py's)
     'pfalz-d3': dict(exhaust='iron'),
 }
 

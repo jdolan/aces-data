@@ -1,7 +1,7 @@
 {
 	diffusemap aircraft/fokker-d8/fabric
-	roughness 2
-	specularity 1.5
 	normalmap aircraft/fokker-d8/fabric_norm
 	specularmap aircraft/fokker-d8/fabric_spec
+	roughness 1
+	specularity 2.75
 }
