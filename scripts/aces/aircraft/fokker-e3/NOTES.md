@@ -61,3 +61,31 @@ It gives back 320 triangles: 100,822 to 99,188, where the thinning before left 9
 718e1778. Looked at old against new from 1,965 places round all that went, 0.5 to 4 m off: 12 pixels of 1,831 million
 differ in all the 2,649 pictures, none in patches, no pixels of sky through the skin; from the seat, no pixels of sky in
 4,050 pictures. The figures above are the thinning before this one. Not seen in the game.
+
+**31 December: relief and shine from the structure.** `relief.py` (rebuild.sh runs it after `crosses.py`) draws the skin's
+normal and specular maps from where each texel lies on the aircraft, with `scripts/aces/acstructure.py`, as the
+Nieuport 11's does; it writes over what acsurfaces.py and acdetail.py made of them, and the skin's .mat (roughness 1,
+specularity 4). The skin stays 4096, as crosses.py makes it, and its maps with it. It shades the skin's picture
+lightly and marks it (a JPEG comment): a marked picture is left alone, with its specular map, so a second run changes
+nothing (tried). To draw anew, give it the unshaded picture: `relief.py --base DIR` (texture.jpg as at fb0853f7, or as
+crosses.py leaves it). Heights are metres times RAISE (4.5), and the sag between ribs is 11 mm before that: at less
+the wing read flatter from above than the old maps did.
+- From the model and the recipes: the ribs' stations (0.30 m from 0.37 m; the elevator's 0.22 m), the frame's uprights
+  (0.48 m from -2.88 m), where the metal begins (1.36 m). By eye, from the photographs of 210/16 and the replicas: the
+  two spars' places (0.13 and 0.60 of the chord), the rudder's two cross tubes (0.22 and 0.52 m up), and that the
+  cloth is laced along the lower longerons.
+- The warping wing's outer pieces ("aileron" OBJs) are welded to the wing in `WELDED`: ribs, sag and tape cross their
+  joints, and no gap is drawn. The elevator and the rudder get a gap where they meet the fuselage.
+- A few texels of the wing belong to the wires' fittings: their edges are not edges of the cloth (`rim` in build), or
+  each is ringed by a tape and a dent.
+- The cowl: its turning was in the paint already (finishes.py's strokes), so nothing was added to the picture. Its
+  specular map now goes by it: the polished ground bright and sharp (0.88, gloss about 330), each stroke a duller
+  scrape (0.78, gloss about 42), a hair lower in the normal map (30 micrometres, written at quality 98 without
+  chroma subsampling: no blocks show in the highlight). cowl.mat is roughness 1, specularity 4, which supersedes
+  "roughness 0.5, specularity 2.5" above; albedo and strokes are as decided.
+- The airscrew's grain and varnish, the tubes' paint (a dielectric now, chipped to steel: it was written as 0.12),
+  the wheel covers' linen and the floor have specular maps that vary. band, gunsteel, coaming, lining, interior,
+  panel and the dials are left: they had maps that vary, or are flat glass. Every material's `_norm` and `_spec` are
+  found by name (quetoo's material.c), whether or not its .mat names them.
+- Oil: castor oil's gloss along the sides, the belly and the wing's roots is kept faint (half); at full it read as
+  stains from behind.
