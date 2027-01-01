@@ -8,18 +8,21 @@ It runs last in rebuild.sh, on acskinbake.py with the Albatros's tools (../albat
 the sheet is empty (albatros.bands_of): 4 GB at the most. What it draws, and from what:
 
 - wings, ailerons, tailplane and elevator: ribs fore and aft, 0.35 m apart on the wings and 0.25 m on the tail, from
-  the middle, one comb above and below. Neither the model's trailing edge nor the paint says where they are (the
+  the middle, one comb above and below, at 1.4 times the fighters' sag and tape (STEP): over the lozenge the
+  fighters' measure read softer from above than the ridges that it replaced. Neither the model's trailing edge nor the paint says where they are (the
   edge's steps are the picture's texels, 8 mm each, on a swept edge), so they stay where acsurfaces had them, which is
   about what the survivors of its kind show. On the one twin-engined German bomber left, the AEG G.IV at Ottawa, the
-  ribs are fine lines that hardly stand (looked at, nothing copied): the sag is SLOPE of a bay, less than a fighter's
-  0.0139, with a tape over each rib.
+  ribs are fine lines that hardly stand (looked at, nothing copied): the sag is SLOPE of a bay, with a tape over
+  each rib.
 - the hinges of the four ailerons and of the elevator are open: a groove where the moving part meets the fixed one
   in the picture, and the cloth taut either side.
 - rudder and fin: plain taut cloth. The rudder's ribs read as bars beside the plain fin (NOTES.md), and have none.
-- fuselage: the nose, back to NOSE behind the pilot's seat, and the deck are painted plywood, with a butt joint
-  across at each station of JOINTS, 0.7 m apart, the same stations on the sides, the belly and the deck, so that they
-  meet. The sides and the belly aft are cloth, taut and flat. No tacks: a texel is 8 mm, and a tack's head is less.
-  No photograph shows a Gotha's joints (none survives): the pitch is a guess at its formers.
+- fuselage: painted plywood all over, as the G.IV's and the G.V's were (the G.III's was cloth in part), with a butt
+  joint across at each station of JOINTS, 0.7 m apart, the same stations on the sides, the belly and the deck, so
+  that they meet. The stations are set so that none lies within 0.25 m of either end of the gun tunnel in the belly
+  (x -3.118 to 0.983), nor within 0.1 m of the side window's edges. The fin, which shares the sides' pieces, is
+  cloth, taut and flat. No tacks: a texel is 8 mm, and a tack's head is less. No photograph shows a Gotha's joints
+  (none survives): the pitch is a guess at its formers.
 - the nacelles' shells: painted panels, smooth.
 - the airscrews: varnish. The wheels: dull. Flat, both.
 
@@ -54,13 +57,14 @@ UPPER = tuple(0.35 * k for k in range(34)) + (11.83, )      # ribs, out from the
 LOWER = tuple(0.35 * k for k in range(2, 33)) + (11.27, )
 LOWER_ROOT = 0.41
 TAILPLANE = tuple(0.25 * k for k in range(9)) + (2.10, )
-SLOPE = 0.0139                          # a bay's sag over its width: the fighters'
+STEP = 1.4                              # the sag and the tape, against the fighters'
+SLOPE = 0.0139 * STEP                   # a bay's sag over its width
 TAPE = 0.030
 HINGE = 0.004                           # an open hinge's groove, as deep, 2 texels wide
 LEVEL = 0.5                             # the upper wing is above this, the lower below
-NOSE = 3.3                              # the fuselage is plywood ahead of this, and cloth behind it, but for the deck
 PITCH = 0.7
-JOINTS = tuple(round(NOSE + PITCH * k, 3) for k in range(-13, 5))
+JOINTS = tuple(round(PITCH * k - 0.05, 3) for k in range(-8, 10))   # clear of the gun tunnel's ends and the window
+FIN = (-3.3, 0.51, 0.025)               # the fin: behind this x, above this y at x = 0 and so much less a metre aft
 JOINT_SHADE = 0.15                      # a joint under paint, in the colour
 VARNISHED, DULL = 120.0, 10.0           # the airscrews' exponent, and the wheels'
 
@@ -110,7 +114,8 @@ def rows(b, fl):
     print('texture: ' + ', '.join('%s %d' % (name, C[name].sum()) for name in C if C[name].any()))
     upper, lower, level = C['upper'], C['lower'], C['level']
     hull = C['side'] | C['deck'] | C['belly']
-    ply = (hull & (x > NOSE)) | C['deck']
+    fin = C['side'] & (x < FIN[0]) & (y > FIN[1] + FIN[2] * x)
+    ply = hull & ~fin
 
     # ---- the hinges: where each moving part meets the fixed one in the picture
     aileron = (upper | lower) & np.isin(b.part, AILERONS)
@@ -127,6 +132,7 @@ def rows(b, fl):
     for mask, stations, root in ((upper, UPPER, 0.0), (lower, LOWER, LOWER_ROOT), (level, TAILPLANE, 0.0)):
         if mask.any():
             out = al.ribbed(b, mask, stations, SLOPE, taut=taut, far=far, tape=TAPE, root=root)
+            out = (out[0] + (STEP - 1) * 0.0016 * out[1], STEP * out[1]) + out[2:]     # the tape, a step thicker and paler
             h, tape, crest, hollow = (np.where(mask, new, old) for new, old in zip(out, (h, tape, crest, hollow)))
     # the rudder: taut, in its hem
     if C['rudder'].any():

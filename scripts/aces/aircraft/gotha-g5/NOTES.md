@@ -65,12 +65,14 @@
   `texture_norm.jpg` and `texture_spec.png` from where each texel lies on the model, in three bands of rows, and
   shades `texture.jpg` once (`relief.json` says that it is done).
   - Ribs stay 0.35 m apart on the wings and 0.25 m on the tail, one comb above and below, now as sagging cloth with a
-    tape over each (0.0139 of a bay, the fighters'; at 0.008 they were fainter than before). The model's trailing
+    tape over each, at 1.4 times the fighters' sag and tape (0.0195 of a bay): at the fighters' measure they read
+    softer from above, over the lozenge, than the ridges before. The model's trailing
     edge has no scallops: its steps are the sheet's texels, 8 mm each, along a swept edge.
   - The four ailerons' and the elevator's hinges are open grooves. The rudder and the fin stay plain.
-  - The nose back to x 3.3 and the deck are painted plywood with a joint across every 0.7 m, the same stations all
-    round; the sides and the belly aft are taut cloth. The pitch is a guess: no Gotha survives. No tacks: a texel is
-    8 mm. The G.IV and G.V may have been plywood all over: if so, move `NOSE` to the tail.
+  - The fuselage is painted plywood all over, as the G.IV's and G.V's were, with a joint across every 0.7 m, the
+    same stations on the sides, the belly and the deck; none lies within 0.25 m of either end of the gun tunnel
+    (x -3.118 to 0.983), which is as it was. The fin is taut cloth. The pitch is a guess: no Gotha survives. No
+    tacks: a texel is 8 mm.
   - The nacelles' shells are smooth paint, the airscrews varnish and the wheels dull, all three flat: the airscrews
     lose the grain that their old normal map had.
   - `texture.mat`: roughness 3 to 1, as the maps are made for; specularity 3.25 kept.
