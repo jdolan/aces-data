@@ -94,6 +94,7 @@ COVERS = {
     'models/vehicles/closed-rail-car/SOURCES': [MESHY], 'models/vehicles/german-lorry/SOURCES': [MESHY],
     'models/vehicles/liberty-truck/SOURCES': [MESHY], 'models/vehicles/jinty/SOURCES': ['pasquill'],
     'models/vehicles/motor-pinnace/SOURCES': ['sayoend'],
+    'models/vehicles/tug/SOURCES': ['Gabrielcambreling'], 'models/vehicles/barge/SOURCES': ['JohanC'],
     'models/vehicles/v-class-destroyer/SOURCES': ['fabirbige'],
     'sounds/vehicles/SOURCES': ['craigsmith', 'Benboncan', 'derplayer'],
     'sounds/aircraft/tree/SOURCES': ['ecfike'],

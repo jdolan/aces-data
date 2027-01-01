@@ -1,0 +1,7 @@
+{
+	diffusemap vehicles/barge/hull_tar
+	normalmap vehicles/barge/hull_tar_norm
+	specularmap vehicles/barge/hull_tar_spec
+	roughness 1
+	specularity 2.5
+}
