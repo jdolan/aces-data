@@ -59,8 +59,8 @@ counts as the face's own, and carried outward: spine.py, in rebuild.sh after acb
   the three .jpg from before relief.py (`git checkout 9b090d7e~1 -- .../texture*.jpg`, or run the build) and delete
   relief.json. Its constants (rib pitches, spars, hinge lines, longerons, panel seams) are measured from the OBJs.
 - Every specular map's rgb is a reflectance (paint, dope, varnish 0.04; worn steel 0.42; brass), and its alpha the
-  gloss. Only the radiator, the filler cap and the exhaust are bare metal (`surface "metal"`, written by the
-  painters' bare()); the nose shell and the valve covers are painted, and are not.
+  gloss. The engine bay's materials and the exhaust take `surface "metal"`, written by the painters' bare(), so that
+  they mirror the sky by their reflectance: without it the enamelled valve covers were dead in the shade.
 - engine_bay.py and the blued steel answer Jay's last words (valve covers, radiator, hub, Lewis). Keep them.
 - McCudden's livery whole. Stay at 2048.
 - From the photographs: wing ribs are real ridges (30 degrees), fin and rudder nearly flat; struts, legs, axle and

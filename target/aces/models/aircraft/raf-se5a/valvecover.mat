@@ -2,4 +2,5 @@
 	diffusemap aircraft/raf-se5a/valvecover
 	roughness 1
 	specularity 2
+	surface "metal"
 }

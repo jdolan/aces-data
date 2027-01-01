@@ -38,7 +38,8 @@ SHELL = ((-0.262, 0.262), (-0.31, 0.585))                     # the shell's face
 
 
 def bare(name):
-    """Marks a material that write_material wrote as bare metal, which mirrors the sky: paint and enamel do not."""
+    """Marks a material that write_material wrote as one that mirrors the sky, by its reflectance: bare metal, and the
+    engine bay's glossy enamel and paint, which are dead in the shade without it."""
     path = os.path.join(FOLDER, name + '.mat')
     text = open(path).read()
     if 'surface' not in text:
@@ -127,6 +128,7 @@ def valvecover():
             gloss[head] = 230
             colour[(d >= 1) & (d < 1.6)] *= 0.5
     write_material(FOLDER, M, 'valvecover', colour, height, np.dstack((shine,) * 3), gloss, (1.0, 2.0))
+    bare('valvecover')
 
 
 def shelled(p):
@@ -169,6 +171,7 @@ def noseshell(faces):
         gloss[head] = 225
         colour[(d >= 1) & (d < 1.5)] *= 0.55
     write_material(FOLDER, M, 'noseshell', colour, height, np.dstack((shine,) * 3), gloss, (1.0, 2.0))
+    bare('noseshell')
 
 
 def fillercap():
