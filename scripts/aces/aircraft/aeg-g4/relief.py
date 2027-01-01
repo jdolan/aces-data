@@ -76,11 +76,6 @@ def pieces(b, least):
         yield m, int(m.sum()) >= least, b.N[m].mean(0), int(np.bincount(b.part[m]).argmax())
 
 
-def stepped(out):
-    """A tape a step thicker and paler, as the sag is a step deeper."""
-    return (out[0] + (STEP - 1) * 0.0016 * out[1], STEP * out[1]) + tuple(out[2:4])
-
-
 def wings(b, fl, spec):
     x, y, z = b.P[..., 0], b.P[..., 1], b.P[..., 2]
     zero = np.zeros(x.shape, np.float32)
@@ -96,11 +91,11 @@ def wings(b, fl, spec):
     h, tape, crest, hollow = (zero.copy() for _ in range(4))
     for mask, stations, root in ((upper, UPPER, 0.0), (lower, LOWER, LOWER_ROOT), (aileron, AILERON, AILERON_ROOT)):
         if mask.any():
-            out = stepped(al.ribbed(b, mask, stations, SLOPE, tape=TAPE, root=root))
+            out = al.stepped(al.ribbed(b, mask, stations, SLOPE, tape=TAPE, root=root), STEP)
             h, tape, crest, hollow = (np.where(mask, new, old) for new, old in zip(out, (h, tape, crest, hollow)))
     if laid.any():                                                   # a cross: the ribs of the wing beneath it
         d, bay = al.to_stations(z, al.mirrored(COMB + (8.70, 9.116)))
-        out = stepped(al.cloth(d, bay, x, np.ones(x.shape, np.float32), SLOPE * bay, tape=TAPE))
+        out = al.stepped(al.cloth(d, bay, x, np.ones(x.shape, np.float32), SLOPE * bay, tape=TAPE), STEP)
         h, tape, crest, hollow = (np.where(laid, new, old) for new, old in zip(out, (h, tape, crest, hollow)))
     cloth = b.inside
     grimy = np.where(lower & under, 0.4 * band(np.abs(z) - ENGINES, 0.6, 0.5), 0.0).astype(np.float32)
@@ -127,13 +122,13 @@ def tail(b, fl, spec):
             upright |= m
             edge = al.rim(m, b)
             d, bay = al.to_stations(y, ACROSS[part])
-            out = stepped(al.cloth(d, bay, x, smoothstep(0.0, 0.07, edge), SLOPE * bay / 4, tape=TAPE))
+            out = al.stepped(al.cloth(d, bay, x, smoothstep(0.0, 0.07, edge), SLOPE * bay / 4, tape=TAPE), STEP)
             hem = band(edge - 0.018, 0.009, 0.005)
             out = (out[0] + 0.0006 * hem, np.maximum(0.6 * out[1], 0.7 * hem)) + out[2:]
             h, tape, crest, hollow = (np.where(m, new, old) for new, old in zip(out, (h, tape, crest, hollow)))
     for mask, stations, root in ((plane, PLANE, 0.0), (elevator, ELEVATORS, ELEVATOR_ROOT)):
         if mask.any():
-            out = stepped(al.ribbed(b, mask, stations, SLOPE, tape=TAPE, root=root))
+            out = al.stepped(al.ribbed(b, mask, stations, SLOPE, tape=TAPE, root=root), STEP)
             h, tape, crest, hollow = (np.where(mask, new, old) for new, old in zip(out, (h, tape, crest, hollow)))
     K = dict(ply=none, metal=none, plain=none, fabric=b.inside, under=under, upright=upright, joint=zero, pins=zero,
              studs=zero, edges=zero, tape=tape, hollow=hollow, crest=crest, gap=zero, handled=zero, grimy=zero,

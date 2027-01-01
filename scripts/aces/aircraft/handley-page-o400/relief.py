@@ -86,11 +86,6 @@ def pieces(b):
             yield m, b.N[m].mean(0), np.abs(b.N[m]).mean(0), float(np.median(b.P[..., 0][m])) < 0
 
 
-def stepped(out):
-    """A tape a step thicker and paler than the fighters'."""
-    return (out[0] + (STEP - 1) * 0.0016 * out[1], STEP * out[1]) + tuple(out[2:4])
-
-
 def wings(b, fl, spec):
     x, y, z = b.P[..., 0], b.P[..., 1], b.P[..., 2]
     zero = np.zeros(x.shape, np.float32)
@@ -116,12 +111,12 @@ def wings(b, fl, spec):
     h, tape, crest, hollow = (zero.copy() for _ in range(4))
     for mask, stations, root in ((upper, UPPER, 0.0), (lower, LOWER, LOWER_ROOT), (level, TAILPLANE, 0.0)):
         if mask.any():
-            out = stepped(al.ribbed(b, mask, stations, SLOPE, taut=taut, far=far, tape=TAPE, root=root))
+            out = al.stepped(al.ribbed(b, mask, stations, SLOPE, taut=taut, far=far, tape=TAPE, root=root), STEP)
             h, tape, crest, hollow = (np.where(mask, new, old) for new, old in zip(out, (h, tape, crest, hollow)))
     if upright.any():                                                # the fins and the rudders: their ribs as lines
         edge = al.rim(upright, b)
         d, bay = al.to_stations(y, ACROSS)
-        out = stepped(al.cloth(d, bay, x, smoothstep(0.0, 0.07, edge), SLOPE * bay / 4, tape=TAPE))
+        out = al.stepped(al.cloth(d, bay, x, smoothstep(0.0, 0.07, edge), SLOPE * bay / 4, tape=TAPE), STEP)
         hem = band(edge - 0.018, 0.009, 0.005)
         out = (out[0] + 0.0006 * hem, np.maximum(0.6 * out[1], 0.7 * hem)) + out[2:]
         h, tape, crest, hollow = (np.where(upright, new, old) for new, old in zip(out, (h, tape, crest, hollow)))

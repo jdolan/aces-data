@@ -14,7 +14,7 @@ of rows cut where they are empty (albatros.bands_of). No R.VI survives; what is 
   fins' ribs are lines, a quarter as deep; their stations are assumed (ACROSS).
 - a surface lies on its sheet in several pieces: the upper wing's top in three, an aileron's in strips, and each
   cross, on the wings, the rudders and the hull, as pieces of its own that lie over the cloth. So each texel is
-  drawn by its place on the surface (placed(), outline()), never by its piece: the ribs run under a cross as they
+  drawn by its place on the surface (placed(), albatros.outline()), never by its piece: the ribs run under a cross as they
   do beside it, and a piece's edge on the sheet is no edge of the cloth. Each hinge is an edge of a surface.
 - fuselage: cloth over a wooden girder. The photographs show its sides flat and smooth under the polygons, with no
   frame to be seen at their size, and the paint has none. A girder has longerons along its four corners and
@@ -77,28 +77,6 @@ def specularity(directory, name):
     return float(re.search(r'^\s*specularity\s+(\S+)', text, re.M).group(1))
 
 
-def stepped(out):
-    """A tape a step thicker and paler than the fighters'."""
-    return (out[0] + (STEP - 1) * 0.0016 * out[1], STEP * out[1]) + tuple(out[2:4])
-
-
-def outline(mask, u, v, step=0.01):
-    """How far inside its outline each texel of `mask` lies, in metres, the surface seen flat along `u` and `v`. A
-    surface lies on these sheets in several pieces, a wing's top in three and an aileron's in strips, with the crosses
-    as pieces of their own that lie over it: a piece's edge on the sheet is not an edge of the surface."""
-    out = np.zeros(u.shape, np.float32)
-    if not mask.any():
-        return out
-    i = ((u[mask] - u[mask].min()) / step).astype(int) + 6
-    j = ((v[mask] - v[mask].min()) / step).astype(int) + 6
-    seen = np.zeros((i.max() + 7, j.max() + 7), bool)
-    seen[i, j] = True
-    seen = ndimage.binary_closing(seen, iterations=3)
-    far = ndimage.gaussian_filter(ndimage.distance_transform_edt(seen).astype(np.float32), 0.8) * step
-    out[mask] = far[i, j]
-    return out
-
-
 def placed(name, b):
     """Says of a whole sheet, before it is cut in bands, which surface of the aircraft each texel is part of, by its
     place and not by its piece: `b.surface` (an index into the list returned, from 1), `b.edge` (outline's), `b.lead`
@@ -141,13 +119,13 @@ def placed(name, b):
             continue
         b.surface[m] = k
         if axis == 'z':
-            b.edge[m] = outline(m, z, x)[m]
+            b.edge[m] = al.outline(m, z, x)[m]
             lead, trail = al.edges_of(m, np.abs(z), x)
             b.lead[m], b.trail[m] = lead[m], trail[m]
         elif name == 'fuselage' and k == 2:
             b.edge[m] = al.rim(m, b)[m]                              # top and belly: each is one piece
         else:
-            b.edge[m] = outline(m, x, y)[m]
+            b.edge[m] = al.outline(m, x, y)[m]
     return found
 
 
@@ -162,11 +140,11 @@ def flying(b, fl, spec, found):
         if not m.any():
             continue
         if axis == 'z':
-            out = stepped(al.ribbed(b, m, stations, SLOPE, tape=TAPE, root=root, edge=b.edge,
-                                    chord=(b.lead, b.trail)))
+            out = al.stepped(al.ribbed(b, m, stations, SLOPE, tape=TAPE, root=root, edge=b.edge,
+                                    chord=(b.lead, b.trail)), STEP)
         else:                                                        # the rudders and the fins: their ribs as lines
             d, bay = al.to_stations(y, stations)
-            out = stepped(al.cloth(d, bay, x, smoothstep(0.0, 0.07, b.edge), SLOPE * bay / 4, tape=TAPE))
+            out = al.stepped(al.cloth(d, bay, x, smoothstep(0.0, 0.07, b.edge), SLOPE * bay / 4, tape=TAPE), STEP)
             hem = band(b.edge - 0.018, 0.009, 0.005)
             out = (out[0] + 0.0006 * hem, np.maximum(0.6 * out[1], 0.7 * hem)) + out[2:]
         h, tape, crest, hollow = (np.where(m, new, old) for new, old in zip(out, (h, tape, crest, hollow)))

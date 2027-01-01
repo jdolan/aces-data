@@ -925,6 +925,28 @@ def seam(moving, fixed, reach=32.0):
     return far, smoothstep(1.5, reach, far)
 
 
+def stepped(out, step):
+    """cloth()'s or ribbed()'s answer with the tape `step` times as thick and as pale: a large aircraft's."""
+    return (out[0] + (step - 1) * 0.0016 * out[1], step * out[1]) + tuple(out[2:4])
+
+
+def outline(mask, u, v, step=0.01):
+    """How far inside its outline each texel of `mask` lies, in metres, the surface seen flat along `u` and `v`. A
+    surface lies on these sheets in several pieces, a wing's top in three and an aileron's in strips, with the crosses
+    as pieces of their own that lie over it: a piece's edge on the sheet is not an edge of the surface."""
+    out = np.zeros(u.shape, np.float32)
+    if not mask.any():
+        return out
+    i = ((u[mask] - u[mask].min()) / step).astype(int) + 6
+    j = ((v[mask] - v[mask].min()) / step).astype(int) + 6
+    seen = np.zeros((i.max() + 7, j.max() + 7), bool)
+    seen[i, j] = True
+    seen = ndimage.binary_closing(seen, iterations=3)
+    far = ndimage.gaussian_filter(ndimage.distance_transform_edt(seen).astype(np.float32), 0.8) * step
+    out[mask] = far[i, j]
+    return out
+
+
 def ribbed(b, mask, stations, slope, taut=1.0, far=None, tape=0.030, root=0.0, every_other=None, edge=None,
            chord=None):
     """Cloth over ribs that run fore and aft at `stations` along the span (z), on the texels `mask`, a wing's or a
