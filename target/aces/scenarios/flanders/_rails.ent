@@ -1897,6 +1897,7 @@
 	"classname" "path_corner"
 	"targetname" "east150"
 	"target" "east151"
+	"wait" "20"
 	"net" "rail"
 	"origin" "5872.8 3900.9 43.3"
 }
@@ -3841,6 +3842,7 @@
 	"classname" "path_corner"
 	"targetname" "east393"
 	"target" "east394"
+	"wait" "20"
 	"net" "rail"
 	"origin" "3713.7 -3588.8 54.8"
 }

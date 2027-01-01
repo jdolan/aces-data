@@ -1,0 +1,17 @@
+{
+  "buildings": {
+    "station": {"model": "models/mapobjects/buildings/stonefarm/stonefarm.obj", "depth": 14.03, "width": 10.22}
+  },
+  "stations": [
+    {"name": "Elverdinge", "line": "west", "at": "first", "note": "the west line's rear end, at the map's edge, 1.0 km from the chart's Elverdinge"},
+    {"name": "Ypres", "line": "west", "at": "last", "note": "the railhead behind the town, 1.6 km from the chart's Ypres"},
+    {"name": "Roulers", "line": "east", "at": "first", "note": "the east line's rear end, at the north edge"},
+    {"name": "Passchendaele", "line": "east", "near": [5670, 3930]},
+    {"name": "Gheluvelt", "line": "east", "near": [3945, -3447]},
+    {"name": "Comines", "line": "east", "at": "last", "note": "the railhead at the south edge"}
+  ],
+  "ports": [
+    {"name": "Steenstraat", "river": "river", "at": "first", "length": 60},
+    {"name": "Ypres", "river": "river", "at": "last", "length": 60}
+  ]
+}
