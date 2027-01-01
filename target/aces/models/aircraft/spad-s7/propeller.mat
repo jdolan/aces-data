@@ -1,6 +1,5 @@
 {
 	diffusemap aircraft/spad-s7/propeller
 	roughness 0.75
-	hardness 2.18
 	specularity 3
 }

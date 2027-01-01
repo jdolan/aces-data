@@ -3,6 +3,5 @@
 	normalmap vehicles/v-class-destroyer/4in_mkv_skinned_norm
 	specularmap vehicles/v-class-destroyer/4in_mkv_skinned_spec
 	roughness 1
-	hardness 1
 	specularity 1
 }

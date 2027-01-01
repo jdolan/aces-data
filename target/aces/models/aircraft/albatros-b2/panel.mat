@@ -1,6 +1,5 @@
 {
 	diffusemap aircraft/albatros-b2/panel
 	roughness 2
-	hardness 2
 	specularity 1.5
 }

@@ -2,7 +2,6 @@
 	diffusemap aces/water-london
 	contents "water"
 	surface "liquid"
-	hardness 1
 	roughness 0.4
 	specularity 3
 	parallax 0

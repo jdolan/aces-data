@@ -1,6 +1,5 @@
 {
 	diffusemap aircraft/sopwith-triplane/board
 	roughness 1
-	hardness 1.5
 	specularity 2
 }

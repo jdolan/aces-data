@@ -1,7 +1,6 @@
 {
 	diffusemap aircraft/fokker-e3/interior
 	roughness 2.25
-	hardness 1
 	specularity 1.25
 	normalmap aircraft/fokker-e3/interior_norm
 	specularmap aircraft/fokker-e3/interior_spec

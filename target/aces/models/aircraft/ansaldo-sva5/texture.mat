@@ -1,7 +1,6 @@
 {
 	diffusemap aircraft/ansaldo-sva5/texture
 	roughness 1.19
-	hardness 0.95
 	specularity 3.08
 	normalmap aircraft/ansaldo-sva5/texture_norm
 	specularmap aircraft/ansaldo-sva5/texture_spec

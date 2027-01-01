@@ -3,6 +3,5 @@
 	normalmap vehicles/motor-pinnace/body_norm
 	specularmap vehicles/motor-pinnace/body_spec
 	roughness 1
-	hardness 1
 	specularity 1
 }

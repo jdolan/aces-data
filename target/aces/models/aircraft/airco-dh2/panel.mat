@@ -1,6 +1,5 @@
 {
 	diffusemap aircraft/airco-dh2/panel
 	roughness 1.25
-	hardness 2
 	specularity 1.5
 }

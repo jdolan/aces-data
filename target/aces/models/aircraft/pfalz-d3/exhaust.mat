@@ -1,7 +1,6 @@
 {
 	diffusemap aircraft/pfalz-d3/exhaust
 	roughness 2.24
-	hardness 5.51
 	specularity 2.99
 	surface "metal"
 }

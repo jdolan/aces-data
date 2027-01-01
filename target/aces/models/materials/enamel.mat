@@ -1,6 +1,5 @@
 {
 	diffusemap materials/enamel
 	roughness 1
-	hardness 3.32
 	specularity 0.86
 }

@@ -1,6 +1,5 @@
 {
 	diffusemap aircraft/albatros-d5/instruments
 	roughness 0
-	hardness 2
 	specularity 2
 }

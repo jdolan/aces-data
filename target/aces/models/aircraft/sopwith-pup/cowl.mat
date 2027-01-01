@@ -1,7 +1,6 @@
 {
 	diffusemap aircraft/sopwith-pup/cowl
 	roughness 1.43
-	hardness 3.5
 	specularity 2
 	surface "metal"
 }

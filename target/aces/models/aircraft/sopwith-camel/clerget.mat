@@ -1,7 +1,6 @@
 {
 	diffusemap aircraft/sopwith-camel/clerget
 	roughness 1.49
-	hardness 5.68
 	specularity 5.77
 	surface "metal"
 }

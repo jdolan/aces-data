@@ -1,7 +1,6 @@
 {
 	diffusemap aircraft/sopwith-triplane/dials
 	roughness 2
-	hardness 1
 	specularity 3.6
 	normalmap aircraft/sopwith-triplane/dials_norm
 	specularmap aircraft/sopwith-triplane/dials_spec

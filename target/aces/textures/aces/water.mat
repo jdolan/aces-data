@@ -2,7 +2,6 @@
 	diffusemap aces/water
 	contents "water"
 	surface "liquid"
-	hardness 1
 	roughness 0.6
 	specularity 6
 	parallax 0

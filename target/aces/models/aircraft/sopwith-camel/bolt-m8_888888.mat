@@ -2,7 +2,6 @@
 	diffusemap aircraft/sopwith-camel/bolt-m8_888888
 	normalmap aircraft/sopwith-camel/bolt-m8_norm
 	roughness 1.25
-	hardness 2.00
 	specularity 2.75
 	specularmap aircraft/sopwith-camel/bolt-m8_spec
 	surface "metal"

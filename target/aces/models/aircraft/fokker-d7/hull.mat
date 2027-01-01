@@ -1,7 +1,6 @@
 {
 	diffusemap aircraft/fokker-d7/hull
 	roughness 2
-	hardness 2.8
 	specularity 3.25
 	normalmap aircraft/fokker-d7/hull_norm
 	specularmap aircraft/fokker-d7/hull_spec

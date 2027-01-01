@@ -1,7 +1,6 @@
 {
 	diffusemap materials/brass
 	roughness 1
-	hardness 3.67
 	specularity 2
 	surface "metal"
 }

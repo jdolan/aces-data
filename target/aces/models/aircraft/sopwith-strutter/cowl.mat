@@ -1,7 +1,6 @@
 {
 	diffusemap aircraft/sopwith-strutter/cowl
 	roughness 1.35
-	hardness 3.98
 	specularity 2
 	surface "metal"
 }

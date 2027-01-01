@@ -3,7 +3,6 @@
 	normalmap materials/casting_norm
 	specularmap materials/casting_spec
 	roughness 1
-	hardness 1
 	specularity 2
 	surface "metal"
 }

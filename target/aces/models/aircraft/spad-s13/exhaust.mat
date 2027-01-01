@@ -1,7 +1,6 @@
 {
 	diffusemap aircraft/spad-s13/exhaust
 	roughness 2.71
-	hardness 4.22
 	specularity 4.45
 	surface "metal"
 }

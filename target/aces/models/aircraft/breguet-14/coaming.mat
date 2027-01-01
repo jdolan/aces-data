@@ -3,6 +3,5 @@
 	normalmap aircraft/breguet-14/coaming_norm
 	specularmap aircraft/breguet-14/coaming_spec
 	roughness 1
-	hardness 1
 	specularity 1.25
 }

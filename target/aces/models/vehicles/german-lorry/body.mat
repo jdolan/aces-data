@@ -3,6 +3,5 @@
 	normalmap vehicles/german-lorry/body_norm
 	specularmap vehicles/german-lorry/body_spec
 	roughness 1
-	hardness 1
 	specularity 1
 }

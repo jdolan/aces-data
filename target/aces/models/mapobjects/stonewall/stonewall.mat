@@ -1,6 +1,5 @@
 {
 	diffusemap mapobjects/stonewall/stonewall
 	roughness 1.2
-	hardness 0.6
 	specularity 0.5
 }

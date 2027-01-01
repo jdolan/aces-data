@@ -1,6 +1,5 @@
 {
 	diffusemap aircraft/staaken-r6/propeller
 	roughness 0.35
-	hardness 1
 	specularity 2.5
 }

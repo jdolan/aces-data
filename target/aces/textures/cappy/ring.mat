@@ -1,7 +1,6 @@
 {
 	diffusemap cappy/ring
 	variant summer
-	hardness 1
 	roughness 1.5
 	footsteps grass
 	{

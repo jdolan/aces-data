@@ -1,6 +1,5 @@
 {
 	diffusemap aircraft/sopwith-camel/mkv_face
 	roughness 0
-	hardness 2
 	specularity 2
 }

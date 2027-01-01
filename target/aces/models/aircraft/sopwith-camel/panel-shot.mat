@@ -1,6 +1,5 @@
 {
 	diffusemap aircraft/sopwith-camel/panel-shot
 	roughness 0
-	hardness 2
 	specularity 2
 }

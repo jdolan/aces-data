@@ -1,7 +1,6 @@
 {
 	diffusemap aircraft/gotha-g5/seat
 	roughness 1
-	hardness 1.5
 	specularity 1.5
 	normalmap aircraft/gotha-g5/seat_norm
 	specularmap aircraft/gotha-g5/seat_spec

@@ -1,7 +1,6 @@
 {
 	diffusemap aircraft/nieuport-17/cockpit
 	roughness 2.25
-	hardness 3
 	specularity 2
 	surface "alpha_test"
 	alpha_test 0.5

@@ -1,7 +1,6 @@
 {
 	diffusemap aircraft/raf-be12/palette
 	roughness 0
-	hardness 1
 	specularity 3
 	specularmap aircraft/raf-be12/palette_spec
 }

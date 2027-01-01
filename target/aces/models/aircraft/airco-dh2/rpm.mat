@@ -1,6 +1,5 @@
 {
 	diffusemap aircraft/airco-dh2/rpm
 	roughness 0
-	hardness 2
 	specularity 2
 }

@@ -1,7 +1,6 @@
 {
 	diffusemap woods/spruce
 	roughness 2.52
-	hardness 2.21
 	specularity 3.25
 	normalmap woods/spruce_norm
 	specularmap woods/spruce_spec

@@ -1,7 +1,6 @@
 {
 	diffusemap london/ground
 	variant summer
-	hardness 1
 	roughness 5.33
 	parallax 1.78
 	footsteps grass

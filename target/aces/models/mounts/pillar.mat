@@ -2,6 +2,5 @@
 	diffusemap mounts/pillar
 	normalmap mounts/pillar_norm
 	roughness 1
-	hardness 2
 	specularity 1.2
 }

@@ -1,7 +1,6 @@
 {
 	diffusemap aircraft/spad-s13/panel
 	roughness 2.5
-	hardness 2
 	specularity 2
 	surface "alpha_test"
 	alpha_test 0.5

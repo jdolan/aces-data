@@ -1,6 +1,5 @@
 {
 	diffusemap aircraft/fokker-d8/propeller
 	roughness 1
-	hardness 1
 	specularity 3.25
 }

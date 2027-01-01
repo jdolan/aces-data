@@ -1,6 +1,5 @@
 {
 	diffusemap aircraft/sopwith-camel/woundstring
 	roughness 1.25
-	hardness 1.5
 	specularity 1.5
 }

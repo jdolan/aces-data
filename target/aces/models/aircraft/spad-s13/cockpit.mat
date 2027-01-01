@@ -1,6 +1,5 @@
 {
 	diffusemap aircraft/spad-s13/cockpit
 	roughness 2.5
-	hardness 3
 	specularity 2
 }

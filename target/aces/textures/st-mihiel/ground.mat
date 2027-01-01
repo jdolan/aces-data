@@ -1,7 +1,6 @@
 {
 	diffusemap st-mihiel/ground
 	variant summer
-	hardness 1
 	roughness 1.5
 	parallax 2.02
 	parallax_plane 0.667

@@ -3,6 +3,5 @@
 	normalmap vehicles/liberty-truck/body_norm
 	specularmap vehicles/liberty-truck/body_spec
 	roughness 1
-	hardness 1
 	specularity 1
 }

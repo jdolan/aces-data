@@ -2,7 +2,6 @@
 	diffusemap aircraft/sopwith-camel/brushed_alloy_737373
 	normalmap aircraft/sopwith-camel/brushed_alloy_norm
 	roughness 1.25
-	hardness 2.00
 	specularity 2.25
 	specularmap aircraft/sopwith-camel/brushed_alloy_spec
 	surface "metal"
