@@ -1,5 +1,5 @@
 {
 	diffusemap mapobjects/streets/st-mihiel/cobbles
 	roughness 1.5
-	specularity 0.3
+	specularity 2
 }
