@@ -15,7 +15,7 @@ SAVED = {
     'ansaldo-sva5': 'cowl texture',
     'pfalz-d3': 'cowl exhaust hull iron propeller wings',
     'raf-be12': 'cowl exhaust',
-    'siemens-schuckert-d4': 'cowl engine hull wings',
+    'siemens-schuckert-d4': 'cowl engine',  # its hull's and wings' were for the old maps: its relief.py sets them now
     'sopwith-pup': 'cowl',                 # its wings' were for the old maps: aircraft/sopwith-pup/relief.py sets them now
     'sopwith-strutter': 'cowl',
     'spad-s13': 'exhaust nose nose-fonck strut',

@@ -1,5 +1,7 @@
 {
 	diffusemap aircraft/siemens-schuckert-d4/hull
-	roughness 1.7
-	specularity 1.71
+	normalmap aircraft/siemens-schuckert-d4/hull_norm
+	specularmap aircraft/siemens-schuckert-d4/hull_spec
+	roughness 1
+	specularity 3
 }
