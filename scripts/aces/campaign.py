@@ -909,14 +909,14 @@ of ours.''',
 MISSIONS['campaign-britain-1918-06-24'] = dict(map='cappy', header='''// The Somme, 24 June 1918: a mission of the British campaign, on cappy.
 //
 // After the German offensive in March 1918 the Somme, from Bray down to the Amiens front, was German water, and
-// their stores came up it by barge. The Royal Air Force attacked what moved on the roads, the railways and the canal
+// their stores came down it by barge. The Royal Air Force attacked what moved on the roads, the railways and the canal
 // behind the front.
 //
 // The player, in a Camel, sinks a German tug and the two barges that it tows, on the river east of the lines, and
 // lands. The mission, its place and its times are ours.
 ''', body=lambda: [
     worldspawn('The Tow: 24 June 1918', '''A tug and two barges are bringing stores
-up the Somme from Bray to the front. It is
+down the Somme from Bray to the front. It is
 slow work for them, and they have no guns
 worth the name. Find them on the river east
 of our lines and sink all three. Their
