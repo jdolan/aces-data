@@ -236,8 +236,10 @@ def finish(b, fl, K, limit):
     # the shade that the colour takes, lightly: joints and pins, the panels' edge, the gaps; on cloth a paler tape,
     # a darker hollow and the crests rubbed thin
     # (`drawn`, if given, is where the paint has its joints, pins, tone and grain already: they are not shaded again)
+    # (and `pins_drawn` the same for the pins alone, where a paint has its joints and no pin)
     own = 1.0 - np.clip(K.get('drawn', 0.0), 0, 1)
-    shade = (1 - 0.7 * np.clip(K['gap'], 0, 1)) * (1 - 0.24 * K['joint'] * own) * (1 - 0.20 * K['pins'] * own)
+    own_pins = 1.0 - np.clip(K.get('pins_drawn', K.get('drawn', 0.0)), 0, 1)
+    shade = (1 - 0.7 * np.clip(K['gap'], 0, 1)) * (1 - 0.24 * K['joint'] * own) * (1 - 0.20 * K['pins'] * own_pins)
     shade = shade * (1 - 0.25 * K['edges'] * own) * (1 + 0.10 * K['studs'])
     # a panel's own tone, and the grain that the relief has, in the wood's colour too
     shade = shade * np.where(ply, (1 + 0.04 * K['tone'] * own) * (1 + 0.05 * grain * own), 1.0)
@@ -350,6 +352,56 @@ def along_edge(mask, other, b):
     return band(ndimage.distance_transform_edt(~other) * size, 0.004, 0.004) * mask
 
 
+def open_hinge(gap, depth=0.003, soft=1.5):
+    """The height of an open hinge, from `along_edge`'s line: a shallow groove with soft walls, some texels wide. A
+    wall a texel wide, a centimetre deep, is as steep as a normal map can say, and where the hinge runs aslant in the
+    picture it came out as a staircase of texels, and of the game's blocks of four (save_normals): the Albatros
+    D.III's rudder showed it on a red tail. The dark of the gap is in the colour and the gloss, which `finish` gives
+    it."""
+    return -depth * ndimage.gaussian_filter(np.clip(gap, 0, 1).astype(np.float32), soft)
+
+
+def ruled(b, columns=(), rows=(), pitch=0.035):
+    """Joints that run straight in the picture, along its columns and its rows, and the pins either side of them:
+    returns (joint, pins), each 0 to 1. `columns` holds (column, first row, last row) for each joint that runs down
+    the picture, `rows` (row, first column, last column) for each that runs across it, in texels, which need not be
+    whole.
+
+    For a shell whose author drew its joints as straight lines in the sheet, faint or broken: the lines are measured
+    on the paint once, and written in the recipe. A joint read texel by texel from such a paint (`painted`) is broken
+    and ragged where the paint is, and its relief with it, as the Albatros D.III's shoulder shows; a ruled one lies
+    on the painted line from end to end."""
+    H, W = b.inside.shape
+    gy, gx = np.mgrid[0:H, 0:W].astype(np.float32)
+    su = ndimage.gaussian_filter(np.where(b.inside, b.su, 0.003), 3)
+    sv = ndimage.gaussian_filter(np.where(b.inside, b.sv, 0.003), 3)
+    down, across_ = np.cumsum(sv, 0), np.cumsum(su, 1)               # metres down a column, and along a row
+    joint, pins = np.zeros((H, W), np.float32), np.zeros((H, W), np.float32)
+    for lines, at, lo, size, along in ((columns, gx, gy, su, down), (rows, gy, gx, sv, across_)):
+        for k, (place, first, last) in enumerate(lines):
+            d = (at - place) * size
+            on = (lo >= first) & (lo <= last) & (np.abs(d) < 0.03)
+            joint = np.maximum(joint, band(d, 0.0022, 0.004) * on)
+            pins = np.maximum(pins, dots(along, np.abs(d) - 0.013, pitch, 0.0062, offset=0.011 * k) * on)
+    true = true_texels(b)
+    return joint * true * b.inside, pins * true * b.inside
+
+
+def undersides(b, mask, cell=0.03):
+    """The texels of `mask` that look down, for wings and tails whose normals do not say (a model drawn from both
+    sides, whose inner faces share the outer's texels): those that lie under the middle of the part's thickness at
+    their place in plan."""
+    x, y, z = b.P[..., 0][mask], b.P[..., 1][mask], b.P[..., 2][mask]
+    i, j = ((x - x.min()) / cell).astype(int), ((z - z.min()) / cell).astype(int)
+    top, bottom = np.full((i.max() + 1, j.max() + 1), -np.inf), np.full((i.max() + 1, j.max() + 1), np.inf)
+    np.maximum.at(top, (i, j), y)
+    np.minimum.at(bottom, (i, j), y)
+    out = np.zeros(b.inside.shape, bool)
+    out[mask] = y < (top[i, j] + bottom[i, j]) / 2
+    # a texel at an edge, where the part has no thickness, goes with its neighbours
+    return ndimage.median_filter(out, 9) & mask
+
+
 def pinned(along, ribs, edge, true, pitch=0.04):
     """Plywood on a flat frame: a row of pins along each rib (`ribs`: each texel's distance from the nearest, or
     None), and one round its edge."""
@@ -376,14 +428,15 @@ def flying(b, fl, W):
     """A wing sheet: the upper and the lower wing's linen, above and below, and the ailerons'. `W` holds `upper` and
     `lower`, each wing's measures (the Camel's `wing`: root, spars, depth, riblets, ribs); `level`, the height that
     parts them; `hinge`, the ailerons' (the span at its inboard end, x there, and its sweep a metre of span);
-    `ailerons`, their parts' numbers; `specularity`, the material's; `tapes`, how much the tapes show; and `plates`, if any, texels of the sheet that
-    are no cloth, and painted smooth. Returns `maps`' pictures, the cloth's texels carried past its edge, and the
+    `ailerons`, their parts' numbers; `specularity`, the material's; `tapes`, how much the tapes show; `plates`, if any, texels of the sheet that
+    are no cloth, and painted smooth; and `under`, if given, the texels that look down (`undersides`), for a model
+    whose normals do not say. Returns `maps`' pictures, the cloth's texels carried past its edge, and the
     cloth's texels."""
     x, y, z = b.P[..., 0], b.P[..., 1], b.P[..., 2]
     zero = np.zeros(x.shape, np.float32)
     plates = (zero > 1) if W.get('plates') is None else W['plates'] & b.inside
     cloth_ = b.inside & ~plates
-    under = cloth_ & (b.N[..., 1] < -0.5)
+    under = cloth_ & (b.N[..., 1] < -0.5 if W.get('under') is None else W['under'])
     upper = y > W['level']
     span = np.abs(z)
     aileron = np.isin(b.part, W['ailerons'])
