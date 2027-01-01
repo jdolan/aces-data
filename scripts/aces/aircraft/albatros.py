@@ -347,8 +347,10 @@ def maps(b, h, gloss, refl, shade, specularity, limit=1.2, sharp=None):
 FLAT = 0.012                            # a slope of 0.7 degrees: under 1.5 times this a slope is lessened
 
 
-def save_normals(sx, sy, path):
-    """Writes a normal map for a sharp finish, as a PNG, flat wherever the surface is nearly so.
+def save_normals(sx, sy, path, sharp=None):
+    """Writes a normal map for a sharp finish, as a PNG, flat wherever the surface is nearly so. `sharp`, if given,
+    is the texels under such a finish, on a sheet that holds cloth too (the Albatros B.II's one sheet): the others
+    keep their faint slopes, which a dull finish does not show as steps.
 
     The lesson of the D.Va's varnish, whose highlight came out in squares and speckle. Two things made them.
 
@@ -369,6 +371,8 @@ def save_normals(sx, sy, path):
     r_textureCompression 0 none of the squares show: try that first when a highlight is blocky."""
     m = np.hypot(sx, sy)
     k = smoothstep(0.5 * FLAT, 1.5 * FLAT, m)
+    if sharp is not None:
+        k = np.where(sharp, k, 1.0)
     n = np.stack([-sx * k, -sy * k, np.ones_like(sx)], -1)
     n /= np.linalg.norm(n, axis=-1, keepdims=True)
     odd = 2 * np.round((n * 127.5 + 127.5 - 1) / 2) + 1
@@ -753,8 +757,9 @@ def flying(b, fl, W):
     `lower`, each wing's measures (the Camel's `wing`: root, spars, depth, riblets, ribs); `level`, the height that
     parts them; `hinge`, the ailerons' (the span at its inboard end, x there, and its sweep a metre of span);
     `ailerons`, their parts' numbers; `specularity`, the material's; `tapes`, how much the tapes show; `hollows`, how much more shade the bays take; `plates`, if any, texels of the sheet that
-    are no cloth, and painted smooth; and `under`, if given, the texels that look down (`undersides`), for a model
-    whose normals do not say. Returns `maps`' pictures, the cloth's texels carried past its edge, and the
+    are no cloth, and painted smooth; `under`, if given, the texels that look down (`undersides`), for a model
+    whose normals do not say; and `rim`, if given, each texel's distance in metres from its surface's rim, measured
+    on the model (worn.py), in place of the distance to its piece's edge in the picture. Returns `maps`' pictures, the cloth's texels carried past its edge, and the
     cloth's texels."""
     x, y, z = b.P[..., 0], b.P[..., 1], b.P[..., 2]
     zero = np.zeros(x.shape, np.float32)
@@ -774,6 +779,8 @@ def flying(b, fl, W):
         hinge = x0 + sweep * (span - z0)
         M = dict(M, lead=lead, trail=trail, hinge=hinge)
         edge = np.minimum(rim(mask & under, b) + 9.0 * ~(mask & under), rim(mask & ~under, b) + 9.0 * ~(mask & ~under))
+        if W.get('rim') is not None:
+            edge = W['rim']
         out = wing(b, x, z, M, aileron, edge)
         h, tape, gap, crest, hollow, spars = (np.where(mask, new, old) for new, old in zip(out, (h, tape, gap, crest, hollow, spars)))
         lead_of = np.where(mask, lead, lead_of)

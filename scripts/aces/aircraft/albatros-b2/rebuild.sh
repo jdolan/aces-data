@@ -33,5 +33,7 @@ $PY -I -B $A/glass.py
 $PY -I -B tools/aircraftfu/convert/acocclusion.py albatros-b2
 # last, what each part hides of itself goes (NOTES.md): 66,667 triangles to 61,610
 $PY -I -B tools/aircraftfu/convert/acthin.py albatros-b2
+# the relief and the gloss of the fuselage, the wings and the tail, from where each texel lies on the aircraft
+$PY -I -B $A/relief.py
 # the materials that it shares with others, in place of its own copies
 python3 -I -B "$(git rev-parse --show-toplevel)/scripts/aces/accommon.py"

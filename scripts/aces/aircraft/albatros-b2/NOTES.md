@@ -59,3 +59,36 @@ It gives back 767 triangles: 66,667 to 61,610, where the thinning before left 60
 Looked at old against new from 2,026 places round all that went, 0.5 to 4 m off: 1 pixel of 1,873 million differ in all
 the 2,710 pictures, none in patches, no pixels of sky through the skin; from the seat, 3 pixels of sky in 4,050
 pictures. The figures above are the thinning before this one. Not seen in the game.
+
+**1 January 2027: relief and gloss.** `relief.py`, last in rebuild.sh (its docstring says what it draws), on
+`aircraft/albatros.py` as the other Albatroses and on `aircraft/worn.py` for the cloth's rims. Not run through the
+whole rebuild.sh; seen in the viewer alone, not in a game.
+- **Fuselage:** six rings, one at each whole metre along x (`RINGS`), each right round: sides, deck and underside.
+  The author ruled the left side's joints there (within 2 cm) and the right side's 0.39 m out of step, so the two
+  could not meet over the deck; all of his are taken out of the colour (`HIS`) and the rings drawn anew, softer over
+  the crosses. Krakow's B.IIa has butt joints about that far apart (0.7 to 1 m, judged from one photograph taken at
+  an angle: no station is measured from it), nailed either side, and nails along the longerons: so a joint with its
+  pins where the deck meets each side, and a row of pins along the lower longeron. The plywood between joints is
+  flat, one gloss a panel by its place (the deck's two halves are one board), the grain in the colour alone.
+  `albatros_joints.py albatros-b2`: 38 ends, 4 "loose", all on the longerons' joint at x -2.65 and -2.86, where the
+  tail's pieces of the sheet begin; looked at there in the maps, the line runs on unbroken.
+- **Underside:** `belly` is a tile of a metre (u is x): 512 now, with the ring at its edge and its pins, so the rings
+  go right round. Its pins are 1/28 m apart, the sides' 35 mm by the arc: they do not meet pin for pin at the chine.
+- **Wings:** ribs where the model has them (its upper sides are modelled with the sag, 13 mm from crest to trough, a
+  rib each 0.4065 m from 0.394 m out; fitted, `RIBS`), where acsurfaces' comb stood every 0.30 m at no rib. The sag is
+  the D.III's by the bay's width; on the wings' upper sides behind the front spar the map adds a third of it
+  (`MODELLED`) to what the model has. Spars and the tail's ribs are by eye; no photograph shows the tail's.
+- **.mat values that changed from the saved ones:** `texture`, `texture_fuselage`: `roughness` 2 to 1, which the
+  decision above ("roughness 2, Jay's") forbids: the fleet's brief asks for maps that are right at roughness 1, and
+  these are made for it. `specularity` stays 3.25 on all three. `belly` as it was. `texture_wood.mat` wears no face
+  and is left alone.
+- **The sheet's maps are 2048** (the brief's most), under a diffuse of 4096: `texture_norm.png` (was a 4096 JPEG),
+  `texture_spec.png` (was 4096).
+- **Metal, judged:** `nose` stays bare (`surface "metal"`): Malmen's Sk 1, which the colours follow, has a bare
+  aluminium nose bowl and dull bare decking; Krakow's painted bowl is a later repaint. `alloy` stays bare: radiator
+  slats (84% of its area; Vienna's are bare aluminium), crankcase and castings. `cowl` is mixed and keeps its flag
+  for now, to be decided: the tank and pipe over the centre section are bare (1408 of 1786 faces, 0.54 of 1.27 m2,
+  43% of its area), but 158 faces, 0.55 m2 (43%), are the end faces of the tailplane, the fin and the wings inside the
+  hinge gaps, which are cloth or painted tube, and 220 faces, 0.18 m2, small covers on the fuselage.
+- **To tune again:** bring back `texture.jpg` from main's parent of this change and delete `relief.json`, or the skin
+  is shaded twice.

@@ -2,7 +2,7 @@
 """Checks the joints of an Albatros's plywood shell, as its relief.py lays them out: that none ends in open ply, and
 that each meets itself across the sheet's seams.
 
-    python3 -I -B scripts/aces/aircraft/albatros_joints.py albatros-d3|albatros-d1|albatros-d5|albatros-c3 [picture.png]
+    python3 -I -B scripts/aces/aircraft/albatros_joints.py albatros-d3|albatros-d1|albatros-d5|albatros-c3|albatros-b2 [picture.png]
 
 It changes nothing. The aircraft's relief.py is run as far as its fuselage sheet, in memory, and the joints that it
 laid are taken from it (its SEEN).
@@ -31,7 +31,8 @@ sys.path[:0] = [os.path.join(HERE, '..'), HERE]
 import acskinbake as ab
 import albatros as al
 
-SHEET = {'albatros-d3': 'fuse', 'albatros-d1': 'albd2_f', 'albatros-d5': 'fuselage', 'albatros-c3': 'albatros_ciii_f'}
+SHEET = {'albatros-d3': 'fuse', 'albatros-d1': 'albd2_f', 'albatros-d5': 'fuselage', 'albatros-c3': 'albatros_ciii_f',
+         'albatros-b2': 'texture_fuselage'}
 NEAR, MEET, BEYOND = 5, 0.025, 0.04     # texels to a fitting or an edge; metres to the other half, and to anything
 APART = 40                              # texels between two places in the sheet that a seam parts
 
