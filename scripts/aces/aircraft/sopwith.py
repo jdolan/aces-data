@@ -26,8 +26,8 @@ colour: PC10 is matt, clear-doped linen shines, a marking's enamel lies between.
 
 What a plan may also hold, which the Triplane's does (sopwith-triplane/relief.py): `knots`, the stitching drawn
 larger than life; `lace_scale`, the lacing likewise; `fin_span`, for a rudder that reaches below the tailplane;
-`specs`, for a livery whose paint shines otherwise; a function as `unline`; and `seamless`, which mends the
-fuselage's sag at the edges of its charts. Without them the maps are those the Pup was given, to the byte.
+`specs`, for a livery whose paint shines otherwise; a function as `unline`; `seamless`, which mends the
+fuselage's sag at the edges of its charts; and `taut`, for painted sides through which no frame shows. Without them the maps are those the Pup was given, to the byte.
 
 Run again, it changes nothing: the normal map is the same bytes, and a skin's colour, once shaded, says so in its
 JPEG comment and is left alone with its specular map, which goes by the paint as it was before the shading. To make
@@ -220,15 +220,23 @@ def fuselage(T, plan, clouds):
     height = np.maximum(top - bottom, 1e-3)
     t = np.clip((y - bottom) / height, 0, 1)
     deep = blur(4 * t * (1 - t)) * cloth
-    hh, on = st.covering(d, mid, run=y, cap=0.0009, width=0.03, tape=0.0005, tape_width=0.03, sag=CLOTH * plan['sag'] * deep,
-                         knot=0.0, turn=0.008)
-    # an upright ends at the longerons: its line and its tape fade out there, and so under the decking's paint
-    within = smooth(0.0, 0.08, t) * smooth(1.0, 0.88, t) * cloth
-    hh = np.where(hh > 0, hh * within, hh)
-    h[sides] += hh[sides]
-    F['tape'][sides] = (0.6 * on * within)[sides]
-    F['hollow'][sides] = (mid * deep)[sides]
-    F['ridge'][sides] = (bump(d, 0.008, 0.014) * within)[sides]
+    taut = plan.get('taut')
+    if taut:
+        # Painted sides are taut and smooth, and no frame shows through them (Jay, beside a Camel in flight): the
+        # sag `taut` times life's, and no upright, no tape, and no band of them in the gloss or the shade
+        hh, on = st.covering(d, mid, run=y, cap=0.0, width=0.03, tape=0.0, tape_width=0.03, sag=taut * plan['sag'] * deep,
+                             knot=0.0, turn=0.03)
+        h[sides] += hh[sides]
+    else:
+        hh, on = st.covering(d, mid, run=y, cap=0.0009, width=0.03, tape=0.0005, tape_width=0.03, sag=CLOTH * plan['sag'] * deep,
+                             knot=0.0, turn=0.008)
+        # an upright ends at the longerons: its line and its tape fade out there, and so under the decking's paint
+        within = smooth(0.0, 0.08, t) * smooth(1.0, 0.88, t) * cloth
+        hh = np.where(hh > 0, hh * within, hh)
+        h[sides] += hh[sides]
+        F['tape'][sides] = (0.6 * on * within)[sides]
+        F['hollow'][sides] = (mid * deep)[sides]
+        F['ridge'][sides] = (bump(d, 0.008, 0.014) * within)[sides]
 
     # the lacing: a seam along the side under the upper longeron, and one down an upright. Two doped edges meet, with
     # eyelets either side, and a cord from one to the next.
@@ -341,6 +349,11 @@ def shine(T, F, rgb, clouds):
     f0 = f0 * (1 - oil) + 0.045 * oil
     lace = F['lace']
     gloss = gloss * (1 - 0.6 * lace)                                        # cord and eyelets, and the dirt they hold
+    if 'sides' in F:
+        # A fuselage's side is flat, so the sun mirrors in the whole of it at once, and at a dielectric's 0.04 it
+        # turned milky, roundel, serial and all: dusty, and duller
+        f0 = np.where(F['sides'], 0.55 * f0, f0)
+        gloss = np.where(F['sides'], 0.6 * gloss, gloss)
     gap = F['gap']                                                          # the gaps: dull and dark
     gloss = gloss * (1 - gap) + 6 * gap
     f0 = f0 * (1 - 0.6 * gap)

@@ -14,9 +14,11 @@ Where the members are (the OBJ's axes: x toward the nose, y up, z along the span
   and midway between; the spars at 0.16 and 0.62 of the chord, where the paint's lines along the span were;
 - the tailplane's and the elevator's ribs every 0.20 m from 0.118 m out, where the paint draws them, which is taken
   out likewise; the fin's and the rudder's where the paint draws them across the rudder's stripes;
-- the fuselage's uprights every 0.3807 m, which are the paint's own lines aft of the cockpit, and stay. Ahead of
-  0.345 m the source paints a square grid of 0.115 m on each side, which nothing under a Triplane's cloth is: its
-  dark lines are taken out there, in every livery, and the uprights run on at their pitch;
+- the fuselage's uprights every 0.3807 m, where the source paints a dark line down each side and across the belly.
+  The sides are painted PC10, taut and smooth, and no frame shows through them (Jay, 1 January, beside a Camel in
+  flight): the plan's `taut` keeps their sag at life's depth and draws no upright on them, and the painted lines are
+  taken out of the sides, in every livery. So is the square grid of 0.115 m that the source paints on each side
+  ahead of 0.345 m, which nothing under a Triplane's cloth is. The belly keeps its bays;
 - the decking's six stringers where the paint draws them, which stay;
 - the fuselage's lacing: along each side at three quarters of its height, from the stern post to the upright
   behind the cockpit, and down that upright (n6290-rear-quarter-upper-surfaces-tail.jpg).
@@ -40,16 +42,19 @@ import sopwith
 AIRCRAFT = 'sopwith-triplane'
 X, Y, Z = 0, 1, 2
 BLACK = ['black-death', 'black-maria', 'black-prince', 'black-roger', 'black-sheep']
+FRAMES = 0.326 + 0.3807 * np.arange(-7, 5)
 GRID = (0.36, 1.77, 0.22)                             # the sides' painted grid: from and to along x, and below this height
 
 
 def ungrid(T, rgb):
-    """A fuselage's colour without the square grid that the source paints on each side ahead of the cockpit, whose
-    lines are five texels wide and a fifth darker than the paint: the median that takes them out, taken only there
-    and only where it is a little the paler, so that a name's white letters, which lie on the grid, keep every
-    serif, and the dark between them is not filled."""
+    """A fuselage's colour without the lines that the source paints on each side: the square grid ahead of the
+    cockpit and the uprights aft of it, five texels wide and a fifth darker than the paint. The median that takes
+    them out is taken only there and only where it is a little the paler, so that a name's white letters, which lie
+    on the grid, keep every serif, the dark between them is not filled, and a serial by an upright stays."""
     x, y = T.pos[..., X], T.pos[..., Y]
-    there = T.used & (np.abs(T.nrm[..., Z]) > 0.5) & (x > GRID[0]) & (x < GRID[1]) & (y < GRID[2])
+    side = T.used & (np.abs(T.nrm[..., Z]) > 0.5)
+    upright = np.min([np.abs(x - f) for f in FRAMES], axis=0) < 0.03
+    there = side & (((x > GRID[0]) & (x < GRID[1]) & (y < GRID[2])) | (upright & (x < GRID[0] + 0.03)))
     plain = sopwith.unlined(T, rgb, 21)
     paler = plain.astype(np.int32).sum(2) - rgb.astype(np.int32).sum(2)
     return np.where((there & (paler > 0) & (paler < 60))[..., None], plain, rgb)
@@ -83,8 +88,9 @@ PLAN = dict(
     fuselage=dict(
         skins=['fuselage'] + ['fuselage-' + n for n in BLACK + ['dixie']],
         unline=ungrid,
-        frames=0.326 + 0.3807 * np.arange(-7, 5),
+        frames=FRAMES,
         sag=0.0030,
+        taut=1.5,                                     # the painted sides' sag, in lives: no frame shows
         metal=1.76,                                   # the aluminium panels begin
         lace=(-2.25, 0.326, 0.75),                    # from, to, and how far up the side
         lace_scale=1.4,

@@ -157,6 +157,13 @@ archive, which only `cockpit.py`'s `OLD.obj` still comes from, by way of the his
   taken only where it is a little paler than the picture: the names' white letters keep their serifs. New: the
   lacing along each side at three quarters of its height and down the upright behind the cockpit, 1.4 times life
   size; castor oil low on the sides; hands at the cockpit.
+- **The sides are taut and smooth (Jay, the same day, beside a photograph of a Camel in flight: painted sides show no
+  frame).** The plan's `taut` keeps the sides' sag at one and a half times life's, and draws no upright, no tape and
+  no band in the gloss or the shade there; the source's painted upright lines are taken out of the sides with the
+  grid, in every livery. The belly and the decking keep theirs. A side is also duller than the rest (0.55 of the
+  reflectance, 0.6 of the gloss, in `../sopwith.py` for the Pup too): flat, it mirrored the sun all at once and
+  turned milky. At "70 -40 0.8" the Triplane's side is still pale in the sun, as it was before this work
+  (before-04): after-13 and after-14.
 - **The roundel stood out as if embossed**, in the first try: its rings are charts of their own, lying over the
   side, and the blur of the side's sag brought nought in at every chart's edge. `seamless` in the plan carries the
   charts past their edges first. The Pup's plan does not set it, so that its maps stay as they were committed: it
