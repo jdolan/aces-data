@@ -93,3 +93,23 @@ differ in all the 5,145 pictures, 9 in patches, 2 pixels of sky through the skin
   whole, by `aces-sources/tools/thin/putback.py`: 228,853 to 229,674. Nothing else is changed, and the cracks that were
   closed stay closed. Against the models before any thinning, 15 pixels of new sky through the skin in 6,679 pictures;
   from the seat, 2 pixels of sky, none in patches. The figures above are from before this. Not seen in the game.
+
+**1 January 2027: the relief, both aircraft** (`relief.py`, last in rebuild.sh before accommon; its head says what it
+draws and why). What it settles:
+
+- The ribs are where the model's trailing edge has its points, not each 0.3 m: the stations are measured on the model
+  and written in `AIRCRAFT`. The old ridges met none of the scallops.
+- Both warp, wings and tail (Hendon's 3066, Le Bourget's C1720): no hinge is drawn where the model's ailerons and
+  elevator begin. The rudders' hinges are real and open.
+- Underneath, the ribs are battens below the cloth, whole behind the rear spar (0.45 of the chord), and the two spars
+  cross them; the colour is a little darker on them, by one number, so the linen's hue stays.
+- Fins and rudders keep their ribs 0.33 m apart, at a third of the wings' measure: the G.4's read as corrugated.
+- The G.3's `cowl` is bare aluminium and flagged `surface "metal"`; the G.4's is cream paint, unflagged, satin.
+- `bulkhead.mat` is rewood.alias's, as bulkhead.py would write it today: the shared pine with its specular map. The
+  G.3's own `bulkhead_spec.png` is left where it is; nothing of these two names it now.
+- The skins are worked in bands of rows (4.1 GB at the most, 22 seconds an aircraft).
+- `texture.mat` is `roughness 1`, specularity 3.25 as it was. cover.mat is as it was; its specular map takes the
+  skin's dope (gloss 20 to 28).
+
+Not tried: relief on the `cowl` sheets (the note above stands: their texels are a tile, it must be flat), so the G.3's
+nose panels have no door and no fasteners, and the G.4's cowls no rivets.

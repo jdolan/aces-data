@@ -2,4 +2,5 @@
 	diffusemap aircraft/caudron-g3/cowl
 	roughness 0.54
 	specularity 2.75
+	surface "metal"
 }

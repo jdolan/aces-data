@@ -38,5 +38,7 @@ $PY acdecimate.py $N $HUBS
 if [ "$N" = caudron-g3 ]; then
     $PY ../../tools/aircraftfu/convert/acthin.py $N
 fi
+# the skin's relief and the parts' shine, from where each texel lies on the aircraft (relief.py's head)
+$PY "$HERE/relief.py" $N
 # the materials that it shares with others, in place of its own copies
 python3 -I -B "$(git rev-parse --show-toplevel)/scripts/aces/accommon.py"
