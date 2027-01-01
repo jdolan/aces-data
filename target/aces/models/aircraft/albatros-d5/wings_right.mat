@@ -1,7 +1,7 @@
 {
 	diffusemap aircraft/albatros-d5/wings_right
-	roughness 2
-	specularity 2.75
 	normalmap aircraft/albatros-d5/wings_right_norm
 	specularmap aircraft/albatros-d5/wings_right_spec
+	roughness 1
+	specularity 2.75
 }
