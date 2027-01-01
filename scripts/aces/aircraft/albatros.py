@@ -872,3 +872,81 @@ def shaded(directory, stamp, name, shade, cloth=None, before=None):
     img = np.clip(img.astype(np.float32) * shade[..., None], 0, 255).astype(np.uint8)
     Image.fromarray(img).save(path, quality=95, subsampling=0)
     stamp[name] = digest(path)
+
+
+# ---- for a big sheet, and for surfaces whose ribs are a table of stations (the Ansaldo's, the Gotha's)
+
+def rows_of(b, r0, r1):
+    """A bake's rows from r0 to r1, as a bake: a whole sheet of 4096 at once takes 11 GB."""
+    part = ab.Bake()
+    for name, value in vars(b).items():
+        whole = isinstance(value, np.ndarray) and value.shape[:1] == b.inside.shape[:1]
+        setattr(part, name, value[r0:r1] if whole else value)
+    return part
+
+
+def bands_of(inside, most=1700):
+    """Where to cut a sheet into bands of rows, each of `most` rows at the most where its empty rows allow: the cuts
+    lie in rows that hold no texel, so that no piece is cut. From 0 to the sheet's height."""
+    size = inside.shape[0]
+    empty = np.nonzero(~inside.any(1))[0]
+    cuts = [0]
+    while size - cuts[-1] > most:
+        free = empty[(empty > cuts[-1]) & (empty <= cuts[-1] + most)]
+        if not len(free):
+            free = empty[empty > cuts[-1]][:1]                        # a piece taller than `most`: past it
+            if not len(free):
+                break
+        cuts.append(int(free[-1]))
+    return cuts + [size]
+
+
+def mirrored(stations):
+    """A table of stations out from the middle, on both sides of it."""
+    return np.unique(np.concatenate((-np.asarray(stations, float), np.asarray(stations, float))))
+
+
+def to_stations(s, stations):
+    """Each texel's distance to the nearest station, and the width of the bay that it lies in."""
+    st = np.sort(np.asarray(stations, float))
+    i = np.clip(np.searchsorted(st, s), 1, len(st) - 1)
+    lo, hi = st[i - 1], st[i]
+    return np.minimum(np.abs(s - lo), np.abs(hi - s)).astype(np.float32), (hi - lo).astype(np.float32)
+
+
+def seam(moving, fixed, reach=32.0):
+    """An open hinge, where a moving part and the fixed one are one piece of the picture: how far each texel lies
+    from the line where they meet, in texels, and how much of its sag the cloth beside it has (none at the line, all
+    of it `reach` texels off). Where they do not meet, far off everywhere and all of the sag."""
+    line = moving & ndimage.binary_dilation(fixed, iterations=2)
+    if line.sum() < 40:
+        return np.full(moving.shape, 1e9, np.float32), np.ones(moving.shape, np.float32)
+    far = ndimage.distance_transform_edt(~line).astype(np.float32)
+    return far, smoothstep(1.5, reach, far)
+
+
+def ribbed(b, mask, stations, slope, taut=1.0, far=None, tape=0.030, root=0.0, every_other=None):
+    """Cloth over ribs that run fore and aft at `stations` along the span (z), on the texels `mask`, a wing's or a
+    tailplane's, above and below, with what hinges on it: the height, the tapes, the crests, how far each texel
+    hangs, and the leading edge at each texel's station. The sag is `slope` of a bay's width. The cloth is taut where
+    it wraps the leading edge, round the tip (the last station), at a `root` away from the middle, and by `taut`
+    (`seam`'s, at an open hinge, with `far`); the trailing edge is a cord, with a hem. `every_other`, if given, is
+    the texels whose ribs are `every_other[1]`, as an aileron's of half as many."""
+    x, z = b.P[..., 0], b.P[..., 2]
+    far = np.full(x.shape, 1e9, np.float32) if far is None else far
+    tip = float(np.max(stations))
+    edge = rim(mask, b)
+    lead, trail = edges_of(mask, np.abs(z), x)
+    c = (lead - x) / np.maximum(lead - trail, 0.2)                   # 0 at the leading edge, 1 at the trailing
+    d, bay = to_stations(z, mirrored(stations))
+    if every_other is not None:
+        d2, bay2 = to_stations(z, mirrored(every_other[1]))
+        d, bay = np.where(every_other[0], d2, d), np.where(every_other[0], bay2, bay)
+    amount = smoothstep(0.0, 0.08, c) * smoothstep(tip - 0.03, tip - 0.18, np.abs(z)) * taut
+    amount = amount * np.maximum(smoothstep(0.0, 0.05, edge), smoothstep(0.80, 0.90, c))
+    if root > 0:
+        amount = amount * smoothstep(root, root + 0.10, np.abs(z))
+    h, tapes, crest, sag = cloth(d, bay, x, amount, slope * bay, tape=tape)
+    hem = band(edge - 0.010, 0.006, 0.004) * smoothstep(0.80, 0.92, c) * smoothstep(3.0, 8.0, far)
+    h = h * smoothstep(1.5, 6.0, far) + 0.0008 * hem
+    return h, np.maximum(tapes, 0.6 * hem), crest, sag, lead
