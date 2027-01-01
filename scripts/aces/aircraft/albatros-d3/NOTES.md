@@ -80,7 +80,7 @@ family shares is in `../albatros.py`; the account of sharp highlights is in its 
   fleet's exaggeration (the D.Va's 2.2 read as pale lines on a flat sheet), the bays take 1.5 times more shade
   (`hollows`), and the tapes and the crests' rubbed line are at 0.3, as they turn white on plain paint. The
   radiator's texels are flat.
-- **Contrast, 2 January** (luminance spread, band-passed 3 to 24 px and 3 to 60 px, in boxes that hold no marking;
+- **Contrast, 1 January, after the fix** (luminance spread, band-passed 3 to 24 px and 3 to 60 px, in boxes that hold no marking;
   before any relief.py, now, and the D.Va): fuselage side between the cross and the cockpit (02) 2.98, 6.38, 5.28
   and 5.99, 11.51, 8.61; upper wing outboard (01) 4.05, 9.49, 21.34 and 5.96, 10.49, 22.96; lower wing (01) 10.44,
   12.15, 14.23 and 11.68, 12.64, 16.31; upper wing from above (03) 4.48, 11.69, 17.29 and 5.74, 12.35, 18.29. The
