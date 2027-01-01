@@ -34,8 +34,18 @@ its upper wing, and every other livery was painted over it by scripts/aces/liver
 and dark of what it covered: each showed the model's scheme through its paint, in its colour and in its gloss. Here
 it is taken out of the colour, in every livery but mimmi:
 - where a livery has a plain coat (`painted_over`; the rudder's white in every livery), the coat is its paint's own
-  clean colour, each paint by itself, with the cloth's fine weave (`clean`): the squares, the serial, the thin dark
-  lines where the model drew its frame, and Mimmi. go, and a cross or a letter stays, being a paint of its own;
+  colour, each paint by itself, with the cloth's fine weave (`clean`): the squares, the serial, the thin dark
+  lines where the model drew its frame, and Mimmi. go, and a cross or a letter stays, being a paint of its own.
+  The coat is no one even colour for that (Jay sent the Albatros D.III back for looking like plastic): it keeps
+  the wear that the shipped sheet had, taken from the model's white squares alone, where a coat has nothing of the
+  squares, at scales under a fifth of a square, and carried along the fuselage over the black ones (`across`);
+  it gains soft brushwork lengthwise, soot and oil behind the engine and along the belly, dust low down and toward
+  the tail, and a very faint shade where the frame's tubes and the author's seams lie (hull's `life`). Measured
+  in a box of each side with no marking, between 3 and 24 texels and 3 and 60, its contrast is no less than the
+  shipped sheet's within the white squares;
+- the edge between two paints is soft over a texel and a half, and the fuselage's straight crosses are drawn anew
+  as two bars (`crosses`): the painter's were stepped, and had the model's black showing as a diamond in their
+  middle. What a livery drew in black and grey on its paint is named (DRAWN: Hantelmann's skulls) and stays;
 - where it is lozenge, or brushed in streaks that are meant to show (STREAKED: Gabriel's fuselage), the squares'
   light and dark are divided out, each paint against its own median (`unchecked`);
 - the thin lines of a livery's paint that lie on its lozenge, where the painter took the lozenge's navy for the
@@ -83,8 +93,12 @@ CHECKED = 'mimmi'                       # the livery that is the model's own che
 # The liveries whose cloth on a sheet is lozenge, as the default's is: the wings of Hantelmann's, whose undersides are
 # in the upper surfaces' lozenge, where the default's are in the lower surfaces'.
 LOZENGE_LIVERIES = {'hull': (), 'wings': ('hantelmann', )}
-# The liveries whose coat on a sheet is brushed in streaks, which are meant to show: Gabriel's fuselage.
-STREAKED = {'hull': ('gabriel', ), 'wings': ()}
+# The liveries whose coat on a sheet is brushed in streaks, which are meant to show, and the streaks' colours:
+# Gabriel's fuselage, in olive over a paler green.
+STREAKED = {'hull': {'gabriel': ((0.24, 0.28, 0.19), (0.37, 0.31, 0.21))}, 'wings': {}}
+# Where a livery has a thing drawn in black and grey on its paint, as texels (x0, y0, x1, y1): Hantelmann's skulls,
+# whose eyes, nose and teeth no coat may take for a ghost of the checks.
+DRAWN = {'hull': {'hantelmann': ((20, 960, 300, 1240), (350, 1150, 640, 1430))}, 'wings': {}}
 # The roughness that each material had: the author's maps are kept at it where they are kept whole.
 WAS = {'hull': 2.0, 'wings': 8.0}
 # and how much of the author's map stays on the cloth: the ribs' bars on the wings, and on the fuselage a hint of
@@ -194,6 +208,8 @@ def finish(b, fields, K, painted, specularity):
     scuffs = scuffs * (0.35 + 0.65 * walked)
     gloss = gloss * (1 - 0.5 * scuffs) * (1 - 0.65 * walked) * (1 - 0.4 * K['sanded'] * (0.6 + 0.4 * fine))
     refl = refl * (1 - 0.3 * walked)
+    # oil and soot shine a little, and dust is dull
+    gloss = gloss * (1 + 0.3 * np.clip(K.get('soot', 0.0), 0, 1)) * (1 - 0.35 * np.clip(K.get('dust', 0.0), 0, 1))
     # the plywood under the cloth is the smoothest of the wing
     gloss = gloss * (1 + 0.25 * K['ply'])
     gloss = np.clip(gloss, 4.0, (1 + specularity) ** 4)
@@ -293,50 +309,275 @@ def classes(soft, plain, count=8, apart=0.25):
     return out
 
 
-def clean(img, plain, lines, weather, reach=90.0, ghost=(0.2, 0.3)):
-    """A livery's plain paint as one clean colour, with the cloth's fine weave: where a livery paints a plain coat over
-    the model's own scheme (its checks, its serial, the fin's cross, Mimmi. across the wing), that scheme shows
-    through as a ghost, lighter and darker. Each paint's colour (`classes`) is its own mean within `reach` texels,
-    which is wider than a check; a texel within ghost[0] of it, or `alike` it, is that paint and takes it, and one
-    past ghost[1] is a marking's edge and stays. `lines` are the thin dark lines of the model's own paint, where the frame lies: they
-    are the paint beside them. `weather` is the little light and dark that the coat keeps. Returns the colour, and
-    how much of each texel is such a coat."""
+def means(paint, kinds, soft, lines, reach):
+    """Each paint's colour about every texel (its own mean within `reach`), and how much of it lies there."""
+    out = {}
+    for k in kinds:
+        m = paint == k
+        if lines is not None:
+            m = m & ~lines
+        w = spread(m.astype(np.float32), reach)
+        mean = np.stack([spread(np.where(m, soft[..., c], 0.0).astype(np.float32), reach) for c in range(3)], -1) \
+            / np.maximum(w, 1e-6)[..., None]
+        out[k] = (mean, w)
+    return out
+
+
+SS = 4                                  # a cross is drawn at four times the size, and brought down
+
+
+def crosses(paint, kinds, soft, share):
+    """The straight crosses among the paints, drawn anew by their shape: a black paint's piece that is two bars
+    across one another, with the white edge about it if it has one. The liveries' painter drew them texel by texel
+    from the model's places, and their edges came out stepped and wavy; here each bar is a rectangle, its edges
+    where most of the old bar's were, drawn at SS times the size. `share` (each paint's share of every texel) is
+    set there, and where is returned. A cross that a seam cuts, or that is no plain cross, is left as it is."""
+    tone = {k: float(soft[paint == k].mean()) for k in kinds}
+    # (black: a navy or a dark green is no cross's paint)
+    most = {k: float(soft[paint == k].mean(0).max()) for k in kinds}
+    size = paint.shape[0]
+    drawn = np.zeros(paint.shape, bool)
+    # a small hole in the paints, where a livery's black is the model's own, may be a cross's middle
+    lab, n = ndimage.label(paint < 0)
+    holes = (np.bincount(lab.ravel()) < 6000)[lab] & (lab > 0)
+    for kb in kinds:
+        if most[kb] > 0.18:
+            continue
+        # (closed first: a thin line of the model's across an arm does not part it)
+        lab, n = ndimage.label(ndimage.binary_closing((paint == kb) | holes, iterations=3))
+        for i, sl in enumerate(ndimage.find_objects(lab), 1):
+            h, w = sl[0].stop - sl[0].start, sl[1].stop - sl[1].start
+            if min(h, w) < 40 or not 0.75 < h / w < 1.33:
+                continue
+            m = lab[sl] == i
+            if not 0.25 < m.mean() < 0.55:
+                continue
+            cols, rows = m.sum(0), m.sum(1)
+            xs, ys = np.nonzero(cols >= 0.6 * cols.max())[0], np.nonzero(rows >= 0.6 * rows.max())[0]
+            x0, x1, y0, y1 = xs.min(), xs.max() + 1, ys.min(), ys.max() + 1
+            ideal = np.zeros(m.shape, bool)
+            ideal[:, x0:x1] = True
+            ideal[y0:y1, :] = True
+            if (ideal & m).sum() / float((ideal | m).sum()) < 0.88:
+                continue
+            # its edge: the paint just about it, if that is a light band and no ground
+            Y0, X0 = sl[0].start, sl[1].start
+            pad = 40
+            wy0, wx0, wy1, wx1 = max(Y0 - pad, 0), max(X0 - pad, 0), min(Y0 + h + pad, size), min(X0 + w + pad, size)
+            win = paint[wy0:wy1, wx0:wx1]
+            mine = np.zeros(win.shape, bool)
+            mine[Y0 - wy0:Y0 - wy0 + h, X0 - wx0:X0 - wx0 + w] = m
+            ring = win[ndimage.binary_dilation(mine, iterations=4) & ~mine]
+            ring = ring[(ring >= 0) & (ring != kb)]
+            if not len(ring):
+                continue
+            kw = int(np.bincount(ring).argmax())
+            border, kg = 0.0, kw
+            edge_lab, _ = ndimage.label(win == kw)
+            touching = np.unique(edge_lab[ndimage.binary_dilation(mine, iterations=2) & (win == kw)])
+            band = np.isin(edge_lab, touching[touching > 0])
+            by, bx = np.nonzero(band)
+            if len(by) and tone[kw] > 0.55:
+                grow = ((Y0 - wy0) - by.min() + (by.max() + 1) - (Y0 - wy0 + h) + (X0 - wx0) - bx.min()
+                        + (bx.max() + 1) - (X0 - wx0 + w)) / 4.0
+                if 1.0 < grow < 0.6 * min(x1 - x0, y1 - y0):
+                    border = grow
+                    outer = win[ndimage.binary_dilation(band | mine, iterations=3) & ~(band | mine)]
+                    outer = outer[(outer >= 0) & (outer != kb) & (outer != kw)]
+                    if not len(outer):
+                        continue
+                    kg = int(np.bincount(outer).argmax())
+            # drawn: the black's two bars, and the white's, `border` wider all round
+            g = int(np.ceil(border)) + 3
+            ay0, ax0, ay1, ax1 = max(Y0 - g, 0), max(X0 - g, 0), min(Y0 + h + g, size), min(X0 + w + g, size)
+            H, W = (ay1 - ay0) * SS, (ax1 - ax0) * SS
+
+            def bars(by):
+                out = np.zeros((H, W), np.float32)
+                oy, ox = (Y0 - ay0), (X0 - ax0)
+                out[max(int(round((oy - by) * SS)), 0):int(round((oy + h + by) * SS)),
+                    max(int(round((ox + x0 - by) * SS)), 0):int(round((ox + x1 + by) * SS))] = 1
+                out[max(int(round((oy + y0 - by) * SS)), 0):int(round((oy + y1 + by) * SS)),
+                    max(int(round((ox - by) * SS)), 0):int(round((ox + w + by) * SS))] = 1
+                return out.reshape(H // SS, SS, W // SS, SS).mean((1, 3))
+            black = bars(0.0)
+            white = bars(border) if border else black
+            here = (slice(ay0, ay1), slice(ax0, ax1))
+            ours = np.isin(paint[here], (kb, kw, kg)) | (white > 0.5)
+            for k in kinds:
+                v = share[k][here]
+                to = black if k == kb else 0.0
+                if border and k == kw:
+                    to = to + (white - black)
+                if k == kg:
+                    to = to + (1 - white)
+                share[k][here] = np.where(ours, to, v)
+            drawn[here] |= ours
+            print('  a cross drawn anew at %d, %d' % (X0 + w // 2, Y0 + h // 2))
+    return drawn
+
+
+WEAR = 2.0                              # how much of a coat's own wear and dirt it keeps, of what the sheet had
+
+
+def across(d, good, reach=140):
+    """`d` where it is `good`, and elsewhere what lies up and down the sheet from it, which is along the fuselage:
+    each such texel is the good cloth above it and below, mirrored at that cloth's edge, so that a streak runs on,
+    and the two are mixed by how near they are. A texel with no good cloth within `reach` has nothing."""
+    size = good.shape[0]
+    rows, cols = np.arange(size)[:, None], np.broadcast_to(np.arange(size)[None, :], good.shape)
+    up = np.maximum.accumulate(np.where(good, rows, -10 ** 6), axis=0)
+    down = np.minimum.accumulate(np.where(good, rows, 10 ** 6)[::-1], axis=0)[::-1]
+    out = d.copy()
+    total = np.zeros(good.shape, np.float32)
+    mix = np.zeros_like(d)
+    for edge, other in ((up, down), (down, up)):
+        far = np.abs(rows - edge)
+        ok = far <= reach
+        at = np.clip(edge, 0, size - 1)
+        mirrored = np.clip(2 * edge - rows, 0, size - 1)
+        whole = ok & good[mirrored, cols]
+        at = np.where(whole, mirrored, at)
+        # (the edge's own texel, drawn out, only where no mirrored cloth is to be had)
+        w = np.where(ok, np.where(whole, 1.0, 1e-3) / np.maximum(far, 1), 0.0).astype(np.float32)
+        mix += w[..., None] * d[at, cols]
+        total += w
+    mix /= np.maximum(total, 1e-6)[..., None]
+    return np.where(good[..., None], out, mix)
+
+
+def clean(img, plain, lines, life, sound=None, cell=None, even=None, keep=None, reach=90.0, ghost=(0.2, 0.3)):
+    """A livery's plain paint as its own colour again, with the cloth's fine weave and the wear that is the coat's:
+    where a livery paints a plain coat over the model's own scheme (its checks, its serial, the fin's cross, Mimmi.
+    across the wing), that scheme shows through as a ghost, lighter and darker.
+
+    Each paint's colour (`classes`) is its own mean within `reach` texels, which is wider than a check; a texel
+    within ghost[0] of it, or `alike` it, is that paint and takes it, and one past ghost[1] is something drawn on
+    the coat and stays. `lines` are the thin dark lines of the model's own paint, where the frame lies: they are
+    the paint beside them. The edge between two paints is made smooth, as a brush or a stencil leaves it (the
+    painter's edges were stepped), and the straight crosses are drawn anew (`crosses`).
+
+    What the coat had beside the ghost stays: its light and dark, and its stains' colour, at the scales between a
+    thread and a fifth of a check. The squares are parted from it by folding: `cell` numbers the texels by where they lie
+    in their square (and in a black one or a white), and what all the texels of one paint and one number share is
+    the square's, and is taken away; what is left is the coat's. A small piece of a paint (a letter, a cross) keeps none. Only
+    the `sound` cloth is trusted for it, the model's white squares within their edges, where a coat over them has
+    no more of the square than that; over the black squares and the edges the wear is what lies beside (`across`),
+    as it is where the cloth is `even`, the rudder, and differs from its colour by more than a stain does: the
+    model's cross, painted out. `keep` is what a livery drew, which stays as it is. `life` is the light and dark that the coat gains
+    (its brushwork, and the shade of what lies under it), and life['soot'] and life['dust'] are where it is stained
+    dark or pale. Returns the colour, and how much of each texel is such a coat."""
     soft = np.stack([ndimage.median_filter(img[..., c], 5) for c in range(3)], -1)
     paint = classes(soft, plain)
     if lines is not None:
         at = lines & plain
         i = ndimage.distance_transform_edt(at | ~plain, return_distances=False, return_indices=True)
         paint = np.where(at, paint[i[0], i[1]], paint)
-    kinds = np.unique(paint[paint >= 0])
-    for again in (True, False):
-        colour = np.zeros_like(img)
+    kinds = [int(k) for k in np.unique(paint[paint >= 0])]
+    # a texel that is a paint's colour, darker, where that paint lies all about it, is that paint: the darkest of a
+    # blue over the black checks is nearer to a cross's black, and is no cross
+    for again in range(1):
         best = np.zeros(plain.shape, np.float32)
         to = paint.copy()
-        for k in kinds:
-            m = paint == k
-            if lines is not None:
-                m = m & ~lines
-            w = spread(m.astype(np.float32), reach)
-            mean = np.stack([spread(np.where(m, soft[..., c], 0.0).astype(np.float32), reach) for c in range(3)], -1) \
-                / np.maximum(w, 1e-6)[..., None]
-            colour = np.where((paint == k)[..., None], mean, colour)
-            # a texel that is a paint's colour, darker, where that paint lies all about it, is that paint: the
-            # darkest of a blue over the black checks is nearer to a cross's black, and is no cross
+        for k, (mean, w) in means(paint, kinds, soft, lines, reach).items():
             mine = plain & (w > best) & (w > 0.05) & alike(soft, mean, 0.0)
             to, best = np.where(mine, k, to), np.where(mine, w, best)
-        if again:
-            paint = to
-    amount = plain * np.maximum(1 - smoothstep(ghost[0], ghost[1], np.abs(soft - colour).max(2)), alike(soft, colour, 0.0))
+        paint = to
+    del best, to
+    # the edges between the paints, smooth: each paint's larger pieces are blurred, and a texel is the paint that
+    # has most of it; the small things (a stencil's letters, a rivet) stay where they are
+    large = np.zeros(plain.shape, bool)
+    for k in kinds:
+        lab, n = ndimage.label(paint == k)
+        large |= (np.bincount(lab.ravel()) >= 300)[lab] & (lab > 0)
+    most, smooth = np.zeros(plain.shape, np.float32), paint.copy()
+    for k in kinds:
+        v = ndimage.gaussian_filter(((paint == k) & large).astype(np.float32), 1.5)
+        smooth, most = np.where(v > most, k, smooth), np.maximum(v, most)
+    paint = np.where(large & plain, smooth, paint)
+    del most, smooth
+    # (and each is soft over a texel and a half, so that no curve shows its texels)
+    hard = {k: ndimage.gaussian_filter(((paint == k) & large).astype(np.float32), 1.5) ** 4 for k in kinds}
+    whole = np.maximum(sum(hard.values()), 1e-9)
+    among = ndimage.gaussian_filter((large & (paint >= 0)).astype(np.float32), 0.6)
+    share = {k: among * hard[k] / whole + ndimage.gaussian_filter(((paint == k) & ~large).astype(np.float32), 0.6)
+             for k in kinds}
+    del hard, whole, among
+    drawn = crosses(paint, kinds, soft, share)
+    total = np.maximum(sum(share.values()), 1e-6)
+    flat, own = np.zeros_like(img), np.zeros_like(img)
+    for k, (mean, w) in means(paint, kinds, soft, lines, reach).items():
+        flat += (share[k] / total)[..., None] * mean
+        own = np.where((paint == k)[..., None], mean, own)
+    edge = np.zeros(plain.shape, bool)
+    for k in kinds:
+        edge |= (share[k] / total > 0.03) & (share[k] / total < 0.97)
+    edge = ndimage.binary_dilation(edge, iterations=2) & plain
+    del share, total
+    amount = plain * np.maximum(1 - smoothstep(ghost[0], ghost[1], np.abs(soft - flat).max(2)), alike(soft, flat, 0.0))
+    amount = np.where(edge | drawn, 1.0, amount)
+    if keep is not None:
+        amount = np.where(keep, 0.0, amount)
     if lines is not None:
         amount = np.where(lines & plain, 1.0, amount)
+    # the coat's own wear: what it differs by from its colour, between a thread's scale and a fifth of a check's, where
+    # the cloth is `sound`; elsewhere, and at the paints' edges, it is what lies beside, lengthwise
+    good = plain & (amount > 0.9) & ~edge & ~drawn
+    if lines is not None:
+        good &= ~ndimage.binary_dilation(lines, iterations=8)
+    if sound is not None:
+        good &= sound
+    if even is not None:
+        # (where the model had a marking that every livery paints out, what is left of it is no wear)
+        off = np.abs(ndimage.gaussian_filter(np.where(plain[..., None], img - own, 0.0), (3, 3, 0))).max(2) > 0.05
+        good &= ~(ndimage.binary_dilation(off, iterations=4) & even)
+    d = np.where(good[..., None], img - own, 0.0).astype(np.float32)
+    bare = np.zeros(plain.shape, bool)
+    for k in kinds:
+        lab, n = ndimage.label(paint == k)
+        bare |= (np.bincount(lab.ravel()) < 40000)[lab] & (lab > 0)
+        at = good & (paint == k) & ~bare
+        if not at.any():
+            continue
+        if cell is not None:
+            number, count = cell
+            folded = at & (number >= 0)
+            n = np.maximum(np.bincount(number[folded], minlength=count), 1)
+            for c in range(3):
+                shared = np.bincount(number[folded], weights=d[..., c][folded], minlength=count) / n
+                d[..., c][folded] -= shared[number[folded]].astype(np.float32)
+    good &= ~bare
+    # (up to a fifth of a square: wider, and a square filled from its neighbours shows as a square. What is wider
+    # is taken away before the wear is carried across, so that a step in the paint, which one colour smooths, is
+    # not carried with it)
+    g = good.astype(np.float32)
+    far = np.maximum(spread(g, 16.0), 1e-3)
+    for c in range(3):
+        d[..., c] = np.where(good, d[..., c] - spread(d[..., c] * g, 16.0) / far, 0.0)
+    d = across(d, good)
+    within = (plain & ~bare).astype(np.float32)
+    near = np.maximum(ndimage.gaussian_filter(within, 1.2), 1e-3)
+    wear = np.stack([ndimage.gaussian_filter(d[..., c] * within, 1.2) / near for c in range(3)], -1)
+    # (no more than a stain's: what is stronger is the model's print, or a square's corner)
+    wear = 0.065 * np.tanh(wear / 0.065) * within[..., None]
+    plain = plain | drawn
     amount = ndimage.gaussian_filter(amount.astype(np.float32), 0.7) * plain
     # the weave is what is fine and everywhere: at a ghost's edge the fine is the ghost's own line, and is left out
     lum = ndimage.gaussian_filter(img.mean(2), 1.5)
-    edge = ndimage.maximum_filter(np.hypot(ndimage.sobel(lum, 0), ndimage.sobel(lum, 1)) / 8, 5)
-    fine = np.clip(img - ndimage.gaussian_filter(img, (1.2, 1.2, 0)), -0.03, 0.03) * (1 - smoothstep(0.008, 0.02, edge))[..., None]
+    step = ndimage.maximum_filter(np.hypot(ndimage.sobel(lum, 0), ndimage.sobel(lum, 1)) / 8, 5)
+    fine = np.clip(img - ndimage.gaussian_filter(img, (1.2, 1.2, 0)), -0.03, 0.03) * (1 - smoothstep(0.008, 0.02, step))[..., None]
     if lines is not None:
-        fine = np.where(lines[..., None], 0.0, fine)
-    coat = np.clip(colour * weather[..., None] + fine, 0, 1)
+        fine = np.where(ndimage.binary_dilation(lines, iterations=2)[..., None], 0.0, fine)
+    coat = flat + WEAR * wear
+    # stains: soot and oil darken and warm it, dust pales it
+    for name, to, most in (('soot', (0.10, 0.085, 0.07), 0.5), ('dust', (0.66, 0.62, 0.54), 0.16)):
+        if name in life:
+            k = (most * np.clip(life[name], 0, 1))[..., None]
+            coat = coat * (1 - k) + np.array(to, np.float32) * k
+    # the brushwork shows most on a light coat
+    light = coat.mean(2)
+    coat = coat * (1 + life['brush'] * (0.5 + light) + life.get('shade', 0.0))[..., None]
+    coat = np.clip(coat + fine, 0, 1)
     return img + (coat - img) * amount[..., None], amount
 
 
@@ -392,10 +633,11 @@ MAT = """{
 """
 
 
-def sheet(directory, name, b, cloth, checked, h, K, fields, stamp, was=1.0, coat=None, lines=None):
+def sheet(directory, name, b, cloth, checked, h, K, fields, stamp, was=1.0, coat=None, lines=None, life=None, foot=None):
     """Writes a sheet's normal map, and each livery's colour, specular map and material. `checked` is the cloth that
     the model paints in checks, `coat` the cloth that is a plain coat in the liveries in lozenge too (the rudder's
-    white), and `lines` the thin dark lines of the model's own paint."""
+    white), `lines` the thin dark lines of the model's own paint, `life` what a plain coat gains (`clean`), and `foot` the
+    cloth where a black check that a livery left is no cross's black."""
     zero = np.zeros(h.shape, np.float32)
     specularity = SPECULARITY[name]
     coat = np.zeros(cloth.shape, bool) if coat is None else coat
@@ -416,9 +658,31 @@ def sheet(directory, name, b, cloth, checked, h, K, fields, stamp, was=1.0, coat
     shade = shade_of(b, fields, K)
     carried = ab.pad(cloth, b.inside, reach=4)
     key, count = checks(load(os.path.join(SOURCES, name + '.jpg')), checked)
+    dark = ndimage.uniform_filter(load(os.path.join(SOURCES, name + '.jpg')), (3, 3, 1))
     x, y, z = b.P[..., 0], b.P[..., 1], b.P[..., 2]
     across = np.where(K['upright'], y, z)
-    weather = 1 + 0.035 * fields['streak'](x, across, 0.05, stretch=6.0) + 0.03 * fields['cloud'](x, across, 0.45)
+    # a coat's brushwork: soft and uneven, along the airflow, a few hundredths
+    life = dict(life or {})
+    life['brush'] = 0.05 * fields['streak'](x, across, 0.03, stretch=10.0) + 0.022 * fields['cloud'](x, across, 0.45) \
+        + 0.02 * fields['wear'](x, across, 0.10, stretch=3.0)
+    source = load(os.path.join(SOURCES, name + '.jpg'))
+    # the cloth whose wear under a coat is the coat's: the model's white squares, within their edges
+    sound = None
+    if checked.any():
+        lum = ndimage.gaussian_filter(source.mean(2), 2.0)
+        gx, gy = np.abs(ndimage.sobel(lum, 1)) / 8, np.abs(ndimage.sobel(lum, 0)) / 8
+        rims = ndimage.binary_dilation(np.hypot(gx, gy) > 0.012, iterations=6)
+        sound = ~checked | ((lum > 0.45) & ~rims)
+        # where a texel lies in its square: how far from the nearest upright edge and the nearest level one, two
+        # texels to a step, and whether the square is black
+        far_x = ndimage.distance_transform_edt(~((gx > 0.012) & (gx > 2 * gy)))
+        far_y = ndimage.distance_transform_edt(~((gy > 0.012) & (gy > 2 * gx)))
+        steps = 26
+        cell = (np.where(checked, (np.minimum(far_x / 2, steps - 1).astype(np.int64) * steps
+                                   + np.minimum(far_y / 2, steps - 1).astype(np.int64)) * 2 + (lum < 0.4), -1),
+                steps * steps * 2)
+    else:
+        cell = None
 
     paint_dir = os.path.join(SOURCES, 'paint')
     os.makedirs(paint_dir, exist_ok=True)
@@ -427,10 +691,16 @@ def sheet(directory, name, b, cloth, checked, h, K, fields, stamp, was=1.0, coat
     todo = [skin for skin in skins if stamp.get(skin) != digest(os.path.join(directory, skin + '.jpg'))]
     # where each livery's paint lies: where it differs from the liveries of this sheet that are in lozenge
     raw = {skin: load(os.path.join(directory, skin + '.jpg')) for skin in set(todo) | (set(plain) if todo else set())}
+    holes = {}
     for skin in todo:
         m = coat.copy()
         if skin not in plain:
             m |= painted_over(raw[skin], [raw[o] for o in plain], cloth)
+            # a small hole in the paint, where a livery's black lies on the model's own, is painted as well, and
+            # shines as paint; its colour is the livery's as it is (a skull's eyes), and is not made a coat's
+            lab, n = ndimage.label(~m)
+            holes[skin] = (np.bincount(lab.ravel()) < 6000)[lab] & cloth & ~m
+            m |= holes[skin]
         Image.fromarray(m).convert('1').save(os.path.join(paint_dir, skin + '.png'), optimize=True)
     # the colour, once: the model's own scheme out from under each livery's paint, and the shade in
     for skin in todo:
@@ -439,16 +709,41 @@ def sheet(directory, name, b, cloth, checked, h, K, fields, stamp, was=1.0, coat
         livery = skin[len(name) + 1:]
         if livery != CHECKED:
             m = np.asarray(Image.open(os.path.join(paint_dir, skin + '.png')).convert('L')) > 127
+            if skin in holes:
+                m = m & ~holes[skin]
             if skin not in plain:
                 img = overspray(img, [raw[o] for o in plain], cloth & ~ndimage.binary_dilation(m, iterations=4))
             if livery in STREAKED[name]:
-                m = m & coat
+                # a coat brushed in streaks is no plain coat: its streaks are meant to show
+                near = np.zeros(m.shape, bool)
+                smooth = ndimage.uniform_filter(img, (9, 9, 1))
+                for colour in STREAKED[name][livery]:
+                    near |= np.abs(smooth - np.array(colour, np.float32)).max(2) < 0.13
+                near = ndimage.binary_opening(ndimage.binary_closing(near, iterations=8), iterations=6)
+                m = (m & ~ndimage.binary_dilation(near, iterations=3)) | coat
+            # a black check that the livery's painter left as the model has it (the fin's foot) is the cloth beside it
+            left = (foot if foot is not None else np.zeros(checked.shape, bool)) & (dark.mean(2) < 0.3) & (np.abs(ndimage.uniform_filter(img, (3, 3, 1)) - dark).max(2) < 0.08)
+            left = ndimage.binary_dilation(ndimage.binary_opening(left, iterations=2), iterations=3) & checked
+            if left.any():
+                i = ndimage.distance_transform_edt(left | ~cloth, return_distances=False, return_indices=True)
+                img = np.where(left[..., None], img[i[0], i[1]], img)
             # the checks out of each paint first, which leaves a coat's own dirt, and then the coats made clean
             if checked.any():
                 paint = classes(np.stack([ndimage.median_filter(img[..., c], 5) for c in range(3)], -1), checked)
                 img = unchecked(unchecked(img, key, count, paint), key, count, paint)
             if m.any():
-                img, _ = clean(img, m, lines, weather)
+                # what the livery drew in black and grey, where the table says it drew
+                keep = None
+                for x0, y0, x1, y1 in DRAWN[name].get(livery, ()):
+                    keep = np.zeros(m.shape, bool) if keep is None else keep
+                    at = raw[skin][y0:y1, x0:x1]
+                    # (grey within the drawing: at its rim, grey is the shade of a check under it)
+                    grey = (at.max(2) - at.min(2) < 0.08) & (at.mean(2) < 0.6) \
+                        & ~ndimage.binary_dilation(at.max(2) - at.min(2) > 0.15, iterations=12)
+                    lab, n = ndimage.label(grey, np.ones((3, 3)))
+                    grey = (np.bincount(lab.ravel()) >= 120)[lab] & grey
+                    keep[y0:y1, x0:x1] = ndimage.binary_dilation(grey | (at.max(2) < 0.12), iterations=1)
+                img, _ = clean(img, m, lines if lines is None else (lines | (left & m)), life, sound, cell, coat, keep)
         out = img * ab.pad(np.where(b.inside, shade, 1.0), b.inside, reach=3)[..., None]
         Image.fromarray(np.clip(np.round(out * 255), 0, 255).astype(np.uint8)).save(path, quality=95, subsampling=0)
         stamp[skin] = digest(path)
@@ -534,7 +829,29 @@ def hull(directory, fields, stamp):
     # the thin dark lines that the model's paint has where its frame lies, and its small print
     near = ndimage.median_filter(lum, 15)
     lines = ndimage.binary_dilation(body & (lum < near - 0.10) & ((lum > 0.30) | (near < 0.30)), iterations=1)
-    sheet(directory, 'hull', b, cloth, body, h, K, fields, stamp, was=SPECULARITY['hull'], coat=rud, lines=lines)
+    # what a plain coat gains on the fuselage. Where it is stained: oil and soot behind the engine, low on the sides,
+    # and all along the belly, thinning toward the tail; dust low down and toward the tail
+    fus = body & ~vane
+    low, high = np.percentile(y[fus], (2, 98))
+    t = np.clip((y - low) / (high - low), 0, 1)                      # 0 at the belly, 1 at the decking
+    belly, flank = smoothstep(-0.45, -0.8, b.N[..., 1]), smoothstep(0.5, 0.8, np.abs(b.N[..., 2]))
+    run = fields['streak'](x, np.where(np.abs(b.N[..., 2]) > 0.7, y, z), 0.06, stretch=9.0)
+    blot = fields['cloud'](x * 0.6, np.where(np.abs(b.N[..., 2]) > 0.7, y, z), 0.35)
+    aft = smoothstep(-2.8, 1.6, x)                                   # 0 at the tail, 1 behind the engine
+    soot = belly * (0.25 + 0.6 * aft) * (0.65 + 0.5 * run + 0.3 * blot) \
+        + flank * smoothstep(0.4, 1.7, x) * (1 - t) ** 1.5 * 0.7 * (0.6 + 0.6 * run + 0.3 * blot)
+    soot = np.where(fus, np.clip(soot, 0, 1), 0.0)
+    dust = np.where(fus, np.clip((flank * (1 - t) ** 2 * 0.7 + (1 - aft) ** 2 * 0.6) * (0.7 + 0.5 * blot), 0, 1), 0.0)
+    # its shade: very faint where the frame's tubes lie under it (the model's own lines), and where the author's
+    # normal map has a seam, the lacing or a panel
+    ax, ay = slopes_of(os.path.join(SOURCES, 'hull_norm.jpg'))
+    seam = np.clip(ndimage.gaussian_filter(np.hypot(ax, ay), 2.0) / 0.12, 0, 1)
+    tubes = ndimage.gaussian_filter((lines & fus).astype(np.float32), 4.0)
+    tubes = np.clip(tubes / 0.25, 0, 1)
+    shade = np.where(fus, -0.025 * tubes - 0.035 * seam, 0.0)
+    K['soot'], K['dust'] = 0.6 * soot, dust
+    sheet(directory, 'hull', b, cloth, body, h, K, fields, stamp, was=SPECULARITY['hull'], coat=rud, lines=lines,
+          life=dict(soot=soot, dust=dust, shade=shade), foot=vane)
 
 
 def main():

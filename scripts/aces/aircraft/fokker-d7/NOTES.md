@@ -43,17 +43,33 @@ nothing.
   among wood, leather and the cloth's inner face); `floaters` under 0.1%. `engine` and `gun` keep `surface "metal"`;
   the gun's sheet also holds the cartridge belts.
 - **The liveries' colour:** the model's own scheme (checks, the fin's serial and cross, Mimmi.) showed through
-  every livery painted over it. A plain coat is now its paint's clean colour with the weave (`clean`), lozenge and
+  every livery painted over it. A plain coat is now its paint's own colour with the weave (`clean`), lozenge and
   Gabriel's streaks have the squares divided out (`unchecked`), and the painter's thin lines on the lozenge are
-  gone (`overspray`). The first day's version brought a white fin toward the red of the sides about it: each paint
+  gone (`overspray`). A coat is no one even colour: the second version's read as plastic. It keeps the shipped
+  sheet's wear, taken from the model's white squares alone and carried lengthwise over the black ones, and gains
+  brushwork, soot and oil behind the engine and along the belly, dust low and aft, and a very faint shade at the
+  frame's tubes and the author's seams. The fuselage's straight crosses are drawn anew as two bars, and the edge
+  between two paints is soft; Hantelmann's skulls keep their eyes, nose and teeth (`DRAWN`).
+- **A coat's contrast**, as the standard deviation of its light between 3 and 24 texels, and 3 and 60, over its
+  mean, in a box of the left side with no marking; the shipped sheet within the model's white squares, then this
+  one over the whole box: Goering 0.036 and 0.044, now 0.045 and 0.048; Udet 0.032 and 0.039, now 0.040 and 0.044;
+  Beaulieu 0.054 and 0.106, now 0.054 and 0.115; Hantelmann 0.053 and 0.073, now 0.058 and 0.075; the Dutch
+  0.037 and 0.047, now 0.049 and 0.061. Jasta 12's bolt crosses every box tried, and it is not measured. It must
+  not fall under the shipped sheet's. The first day's version brought a white fin toward the red of the sides about it: each paint
   is measured by itself now. When this is changed, compare each livery with the shipped one by numbers (hue moved
-  by more than 0.1, patch by patch) and look at every patch.
+  by more than 0.1, patch by patch) and look at every patch: `scripts/aces/achue.py --against <commit> --sheet
+  out.jpg <the .jpg files>` lists them and cuts them out, the old beside the new.
 - **The maps' files:** `hull_norm.png` (1.7 MB) and `wings_norm.png` (1.9 MB), every value odd, and specular maps
   with even values, 25 MB in all for the 18 of them: the game's BC7 keeps such texels whole.
-- **Not good yet:** Gabriel's orange tail keeps a trace of the squares, as its fuselage is not made plain; the
-  default's lozenge fin keeps the ghost of the serial; a few specks of paint are left on the lozenge of Gabriel's
-  and Hantelmann's wings; the ply's teeth shine much on the Dutch green seen from above; a lighter diamond stays in
-  the fuselage cross of Udet's; the engine, guns and cockpit were judged from the nose and the rear quarter only.
+- **Not good yet:** Beaulieu's two blues are one paint to `clean`, being of one hue: the edge between them is a
+  soft gradient where the shipped sheet has a line, and a few squares show faintly beside it, forward of the
+  emblem; Gabriel's fuselage crosses lie on its streaks, which are no plain coat, and keep their stepped edges
+  and the model's print in their white; the skulls' grey shade under the jaw went with the squares; the small
+  outlined boxes low on each side are the model's own stencils, and stay; the default's lozenge fin keeps the
+  ghost of the serial; a few specks of paint are left on the lozenge of Gabriel's and Hantelmann's wings; the
+  ply's teeth shine much on the Dutch green seen from above; the author's normal map has no lacing seam nor
+  inspection panel on the sides, so none is shaded; the engine, guns and cockpit were judged from the nose and
+  the rear quarter only.
 - Pictures: `aces-sources/pictures/relief/fokker-d7/` (before-NN and after-NN, the same twenty views, ten of the
   default and ten of the liveries; look-NN, both sides and the top of the default and each livery; n28-NN, the
   Nieuport 28 at the first ten; d7f-NN, the D.VIIF).
