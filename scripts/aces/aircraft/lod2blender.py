@@ -136,6 +136,10 @@ def affine(P, UV):
     return M
 
 
+# LOD2_FLAT=1: a cell where the picture goes light against dark takes a flat colour, not its piece of the picture
+FLAT_MARKS = bool(os.environ.get('LOD2_FLAT'))
+
+
 def T_uv_mean(U):
     return U.mean(axis=1)
 
@@ -174,7 +178,7 @@ def carry(verts, faces, T, U, M, flat_marks=False):
         fmats.append(m)
         # a place where the picture is a cross, a roundel or a stripe (light against dark beside it) is the mean of what lies under the
         # face, not the picture's map carried over it: a face is a few pixels at 768 m, and a map stretched over it smears the white
-        if flat_marks and Mx is not None:
+        if flat_marks and FLAT_MARKS and Mx is not None:
             cn = order[:24]
             cl = sample(m, T_uv_mean(U[cn])).mean(axis=1)
             if cl.max() - cl.min() > 0.45:
