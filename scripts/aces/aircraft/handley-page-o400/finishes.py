@@ -300,9 +300,10 @@ def paint_nacelle(shape):
     c[patch] = np.array((17.0, 16.0, 15.0), np.float32) * (1 + 0.1 * mottle[patch])[..., None]
     s[patch], g[patch] = 10, 40
     s = np.round(s / 2) * 2
-    write_material(FOLDER, M, 'nacelle', c, z, np.dstack((s,) * 3), g, (1.0, 1.5, 2.5))
+    s = s * 1.5 * (8 / ((1 + 2.5 * g / 255) ** 4 + 2)) ** (1 / 2.2)      # a reflectance
+    write_material(FOLDER, M, 'nacelle', c, z, np.dstack((s,) * 3), g, (1.0, 2.5))
     with open(os.path.join(FOLDER, 'nacelle.mat'), 'w') as f:
-        f.write('{\n\tdiffusemap %snacelle\n\troughness 1\n\thardness 1.5\n\tspecularity 2.5\n\tnormalmap %snacelle_norm\n'
+        f.write('{\n\tdiffusemap %snacelle\n\troughness 1\n\tspecularity 2.5\n\tnormalmap %snacelle_norm\n'
                 '\tspecularmap %snacelle_spec\n}\n' % (M, M, M))
 
 
@@ -345,10 +346,10 @@ def paint_propeller():
     colour *= (1 - 0.3 * boss)[..., None]
     height = 0.2 * grain - 0.3 * glue
     # (a brighter varnish turned the blade that faces the sun pale beside its neighbour, a hard edge at the boss)
-    shine = 28 * (1 + 0.06 * grain)
-    write_material(FOLDER, M, 'propeller', colour, height, np.dstack((shine,) * 3), 110, (1.0, 1.5, 2.0))
+    shine = 32.5 * (1 + 0.06 * grain)        # a reflectance
+    write_material(FOLDER, M, 'propeller', colour, height, np.dstack((shine,) * 3), 110, (1.0, 2.0))
     with open(os.path.join(FOLDER, 'propeller.mat'), 'w') as f:
-        f.write('{\n\tdiffusemap %spropeller\n\troughness 1\n\thardness 1.5\n\tspecularity 2\n\tnormalmap %spropeller_norm\n'
+        f.write('{\n\tdiffusemap %spropeller\n\troughness 1\n\tspecularity 2\n\tnormalmap %spropeller_norm\n'
                 '\tspecularmap %spropeller_spec\n}\n' % (M, M, M))
 
 

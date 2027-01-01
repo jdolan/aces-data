@@ -166,7 +166,8 @@ def paint(base, mark=None, seed=0, soot=False, size=128):
 
 def write_material(directory, name, path):
     with open(os.path.join(directory, name + '.mat'), 'w') as f:
-        f.write('{\n\tdiffusemap %s/%s\n\troughness 1\n\thardness 0\n\tspecularity 0.1\n}\n' % (path, name))
+        f.write('{\n\tdiffusemap %s/%s\n\troughness 1\n\tspecularity 0.1\n}\n' % (path, name))
+    Image.new('L', (8, 8), 0).save(os.path.join(directory, name + '_spec.jpg'), quality=95)  # no highlight: a black specularmap
 
 
 def write_shared(root):

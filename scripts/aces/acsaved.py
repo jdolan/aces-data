@@ -4,8 +4,8 @@ Puts back the finish that Jay gave a material in viewAircraft, after a build has
 
     acsaved.py [NAME ...]
 
-NAME is an aircraft's, or materials or woods; with none, all of them. For each .mat file in SAVED, roughness, hardness
-and specularity are set to what the last commit has, and nothing else in the file is touched. So the committed .mat is
+NAME is an aircraft's, or materials or woods; with none, all of them. For each .mat file in SAVED, roughness and
+specularity are set to what the last commit has, and nothing else in the file is touched. So the committed .mat is
 the one record of what he chose: when he saves again, commit it, and add the file here if it is not. To change one of
 these by a script, take it out first. Run again it changes nothing. Needs git and the standard library.
 """
@@ -24,7 +24,7 @@ SAVED = {
     'materials': 'brass casting enamel gunsteel radiator rubber',
     'woods': 'spruce',
 }
-KEYS = ('roughness', 'hardness', 'specularity')
+KEYS = ('roughness', 'specularity')
 ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
 
 

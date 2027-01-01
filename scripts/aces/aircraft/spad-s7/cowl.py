@@ -46,7 +46,7 @@ HOLE = (0.988, 0.988)               # the openings' place in the sheet, in a dar
 CORE = (0.098, 0.097)               # metres to one repeat of the shared radiator core (materials.py)
 FRONT = 2.6                         # an opening that faces ahead, forward of this, is the radiator's face
 BROWN = (61.0, 51.0, 37.0)          # the source's nose, its camouflage's brown
-FINISH = (1.0, 1.5, 2.25)           # painted sheet: roughness, hardness, specularity
+FINISH = (1.0, 2.25)           # painted sheet: roughness and specularity
 STATIONS = (1.745, 2.07, 2.42, 2.74)    # seams across the nose, metres along it
 LONGERONS = (0.47, -0.17)           # seams along it, at these heights on the sides
 PITCH, EDGE, RIVET, SEAM = 0.035, 0.012, 0.0035, 0.0012     # rivets: apart, from the seam, radius; a seam's half-width
@@ -156,7 +156,10 @@ def paint(paths):
     colour[dark] = (17.0, 16.0, 15.0)
     height[dark] = 0
     shine[dark] = 10
-    write_material(FOLDER, M, 'cowl', colour, height, np.dstack((shine,) * 3), np.where(dark, 60, gloss), FINISH)
+    # the shine is a reflectance (carries the finish's old gain of 1.5)
+    write_material(FOLDER, M, 'cowl', colour, height, (np.dstack((shine,) * 3)) *
+                       np.expand_dims(1.5 * (8 / ((1 + 2.25 * np.where(dark, 60, gloss) / 255) ** 4 + 2)) ** (1 / 2.2), -1),
+                   np.where(dark, 60, gloss), FINISH)
 
 
 def main():

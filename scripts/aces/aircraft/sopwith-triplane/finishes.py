@@ -38,7 +38,7 @@ from scipy import ndimage
 HERE = os.path.dirname(os.path.abspath(__file__))
 SCRIPTS = os.path.dirname(os.path.dirname(HERE))
 sys.path.insert(0, SCRIPTS)
-from acmaps import noise, write_material
+from acmaps import noise
 import acrelief
 from materials import emptied
 
@@ -65,9 +65,11 @@ ROUND = 5 * SHEET / (2 * np.pi)                 # the radius that it is wrapped 
 FLOOR = (-0.403, -0.300, 0.335)                 # the floor board's top as the source has it and as it ships, and its half width
 NOSE = 1.0                                      # ahead of this the fuselage's pale grey is sheet metal, not a marking's white
 
-# Each material's roughness, hardness and specularity. surfaces/sopwith-triplane.py holds the same.
-FINISH = {'cowl': (0.5, 1.75, 2.0), 'disc': (1.0, 1.0, 1.25), 'propeller': (0.75, 1.25, 3.0), 'black': (0.5, 1.5, 1.5)}
+# Each material's roughness and specularity. surfaces/sopwith-triplane.py holds the same.
+FINISH = {'cowl': (0.5, 2.0), 'disc': (1.0, 1.25), 'propeller': (0.75, 3.0), 'black': (0.5, 1.5)}
 painters.FINISH = dict(painters.FINISH, **FINISH)
+# what each one's shine is multiplied by, to make its specularmap's reflectance (acpainters.write_scaled)
+painters.GAIN = dict(painters.GAIN, **{'cowl': 1.75, 'disc': 1.0, 'propeller': 1.25, 'black': 1.5})
 DOPE = (58.0, 56.0, 45.0)                       # the wheel covers' dark khaki dope
 PLY = 0.02                                      # a ply of the propeller's wood, in metres
 MAHOGANY = (58.0, 32.0, 17.0)                   # the propeller's wood, varnished
@@ -89,7 +91,7 @@ def cowl():
     worn = 1 - 0.2 * grime + 0.07 * mark
     colour = np.array((80.0, 82.0, 84.0)) * ((1 + 0.012 * brushed + 0.05 * broad) * worn)[..., None]
     shine = 118 * (1 + 0.03 * brushed + 0.06 * broad) * worn
-    write_material(FOLDER, M, 'cowl', colour, height, np.dstack((shine, shine, shine * 1.02)),
+    painters.write_scaled(FOLDER, M, 'cowl', colour, height, np.dstack((shine, shine, shine * 1.02)),
                    188 + 4 * broad - 50 * grime, FINISH['cowl'])
 
 
@@ -101,7 +103,7 @@ def disc():
     radius = np.hypot(x, y) / 0.5
     broad, weave = noise((size, size), 40, 1965), noise((size, size), 0.8, 1966)
     tone = 1 + 0.04 * broad + 0.012 * weave - 0.05 * np.clip((radius - 0.6) / 0.4, 0, 1) ** 2
-    write_material(FOLDER, M, 'disc', np.array(DOPE) * tone[..., None], 0.06 * weave,
+    painters.write_scaled(FOLDER, M, 'disc', np.array(DOPE) * tone[..., None], 0.06 * weave,
                    np.full((size, size, 3), 30.0), 70, FINISH['disc'])
 
 
@@ -113,7 +115,7 @@ def black():
     height, grime, mark = acrelief.worn((size, size), size / SHEET, 1973)
     tone = (1 + 0.05 * broad + 0.015 * fine) * (1 - 0.1 * grime + 0.05 * mark)
     shine = 62 * tone
-    write_material(FOLDER, M, 'black', np.array(liveries.BLACK, float) * tone[..., None], 0.5 * height,
+    painters.write_scaled(FOLDER, M, 'black', np.array(liveries.BLACK, float) * tone[..., None], 0.5 * height,
                    np.dstack((shine,) * 3), 150 + 4 * broad, FINISH['black'])
 
 
@@ -148,7 +150,7 @@ def propeller(paths):
     colour *= (1 - 0.08 * glue)[..., None]
     shine = 34 * (1 + 0.03 * figure)
     gloss = 205 + 6 * figure
-    write_material(FOLDER, M, 'propeller', colour, np.zeros(fibres.shape), np.dstack((shine,) * 3), gloss,
+    painters.write_scaled(FOLDER, M, 'propeller', colour, np.zeros(fibres.shape), np.dstack((shine,) * 3), gloss,
                    FINISH['propeller'])
 
 

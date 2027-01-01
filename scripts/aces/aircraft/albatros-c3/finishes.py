@@ -28,7 +28,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 SCRIPTS = os.path.dirname(os.path.dirname(HERE))
 sys.path[:0] = [SCRIPTS, os.path.join(SCRIPTS, 'surfaces')]
 import acsurfaces, materials, rewood
-from acmaps import noise, write_material
+from acmaps import noise
 from PIL import Image
 
 spec = importlib.util.spec_from_file_location('acpainters', os.path.join(SCRIPTS, 'acpainters.py'))
@@ -52,9 +52,11 @@ WIRE = 0.008                                    # a wire is thinner than this, i
 # has it, but paler: the Albatros C.I at Kraków (photos/albatros-c3/c1-krakow-mlp-bok.jpg, c1-krakow-museum-2025.jpg)
 # has its undercarriage, cabane and tail fittings in a light sage, and a darker coat reads black on a strut in shade.
 GREYGREEN = (106.0, 116.0, 98.0)
-# each material of this aircraft's own: roughness, hardness, specularity. surfaces/albatros-c3.py holds the same.
-FINISH = {'greygreen': (1.0, 1.5, 3.0), 'manifold': (1.0, 1.0, 1.5), 'propeller': (0.75, 1.25, 3.0)}
+# each material of this aircraft's own: roughness and specularity. surfaces/albatros-c3.py holds the same.
+FINISH = {'greygreen': (1.0, 3.0), 'manifold': (1.0, 1.5), 'propeller': (0.75, 3.0)}
 painters.FINISH = dict(painters.FINISH, **FINISH)
+# what each one's shine is multiplied by, to make its specularmap's reflectance (acpainters.write_scaled)
+painters.GAIN = dict(painters.GAIN, **{'greygreen': 1.5, 'manifold': 1.0, 'propeller': 1.25})
 
 
 def texel(u, v):
@@ -155,7 +157,7 @@ def greygreen():
     size = 256
     broad, soft = noise((size, size), 30, 1916), noise((size, size), 3.0, 1917)
     tone = 1 + 0.02 * broad + 0.008 * soft
-    write_material(FOLDER, M, 'greygreen', np.array(GREYGREEN) * tone[..., None], np.zeros((size, size)),
+    painters.write_scaled(FOLDER, M, 'greygreen', np.array(GREYGREEN) * tone[..., None], np.zeros((size, size)),
                    np.dstack((96 * (1 + 0.02 * broad),) * 3), 150, FINISH['greygreen'])
 
 
@@ -164,7 +166,7 @@ def manifold():
     size = 256
     fine, broad = noise((size, size), 1.5, 1918), noise((size, size), 40, 1919)
     colour = np.array((46.0, 37.0, 31.0)) * (1 + 0.03 * fine + 0.04 * broad)[..., None]
-    write_material(FOLDER, M, 'manifold', colour, 0.10 * fine, np.dstack((40 * (1 + 0.05 * broad),) * 3), 70,
+    painters.write_scaled(FOLDER, M, 'manifold', colour, 0.10 * fine, np.dstack((40 * (1 + 0.05 * broad),) * 3), 70,
                    FINISH['manifold'])
 
 
@@ -219,7 +221,7 @@ def propeller(paths):
     shine[bore] = 40
     ring = plate & (np.abs(radius - 0.094) < 0.003)
     colour[ring] *= 0.6
-    write_material(FOLDER, M, 'propeller', colour, height, np.dstack((shine,) * 3), gloss, FINISH['propeller'])
+    painters.write_scaled(FOLDER, M, 'propeller', colour, height, np.dstack((shine,) * 3), gloss, FINISH['propeller'])
 
 
 def varnish():

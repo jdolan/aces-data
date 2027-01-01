@@ -29,7 +29,7 @@ HALF = 0.2                          # half its width
 LEFT, WIDE = 0.2, 0.4               # the picture's left edge (the pilot's left is +z), and its width, in metres
 FOOT, TALL = 0.457, 0.2             # its foot and height: the picture is twice as wide as it is tall
 SIZE = (1024, 512)
-FINISH = (1.0, 1.5, 2.0)
+FINISH = (1.0, 2.0)
 # the dials: across (the pilot's left is +z) and up in metres, radius
 ALTIMETER = (0.128, 0.567, 0.034)
 AIR_SPEED = (0.038, 0.567, 0.04)
@@ -139,4 +139,7 @@ def paint(noise, write_material, M):
     put(marks * plate, (20.0, 18.0, 16.0), 30, 0.6)     # the plates' letters
     put(marks * (1 - plate), (222.0, 218.0, 202.0), 70, 0.5, 220)
     put(hands, (228.0, 226.0, 215.0), 80, 0.5, 220)
-    write_material(FOLDER, M, 'board', colour, height, np.dstack((shine,) * 3), gloss, FINISH)
+    # the shine is a reflectance (carries the finish's old gain of 1.5)
+    write_material(FOLDER, M, 'board', colour, height, (np.dstack((shine,) * 3)) *
+                       np.expand_dims(1.5 * (8 / ((1 + 2 * gloss / 255) ** 4 + 2)) ** (1 / 2.2), -1),
+                   gloss, FINISH)

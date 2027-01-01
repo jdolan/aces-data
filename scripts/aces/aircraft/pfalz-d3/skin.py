@@ -353,8 +353,11 @@ def paint_wings(silver=None):
     stamp(colour, gloss, (cx, cy), RUDDER_CROSS[2], SCALE, edge=np.array((206, 204, 194), np.float32) / 0.88)   # no border on white
     gloss[area] = 50
     shine = np.round((shine + 0.4 * cloud) / 2) * 2
-    write_material(FOLDER, M, 'wings-' + silver if silver else 'wings', colour, height, np.dstack((shine,) * 3), gloss,
-                   (8.0, 1.0, 1.25))
+    # the shine is a reflectance
+    write_material(FOLDER, M, 'wings-' + silver if silver else 'wings', colour, height, (np.dstack((shine,) * 3)) *
+                       np.expand_dims((8 / ((1 + 1.25 * gloss / 255) ** 4 + 2)) ** (1 / 2.2), -1),
+                   gloss,
+                   (8.0, 1.25))
 
 
 def paint_hull(livery=None):
@@ -480,7 +483,10 @@ def paint_propeller():
         colour[nut] = (78.0, 77.0, 74.0)
         height[nut] = 3 * (0.4 + painters.bump(d[nut]))
     colour[plate & (radius < 0.028)] = (28.0, 28.0, 29.0)
-    write_material(FOLDER, M, 'propeller', colour, height, np.dstack((shine,) * 3), gloss, (3.0, 1.0, 1.5))
+    # the shine is a reflectance
+    write_material(FOLDER, M, 'propeller', colour, height, (np.dstack((shine,) * 3)) *
+                       np.expand_dims((8 / ((1 + 1.5 * gloss / 255) ** 4 + 2)) ** (1 / 2.2), -1),
+                   gloss, (3.0, 1.5))
     if os.path.exists(os.path.join(FOLDER, 'propeller.png')):
         os.remove(os.path.join(FOLDER, 'propeller.png'))       # the old cut-out picture, which the new one replaces
 
@@ -593,8 +599,9 @@ def paint_cowl(name='cowl', paint=(86, 88, 88)):
     area = (slice(0, CROWS), slice(0, CW))
     colour[area] *= (1 - 0.18 * groove + 0.10 * stud)[..., None]
     height[area] = -0.5 * groove + 0.5 * stud
-    write_material(FOLDER, M, name, colour, height, np.dstack((np.full((CH, CW), 36.0),) * 3),
-                   np.full((CH, CW), 110.0), (1.0, 1.3, 1.5))
+    # the shine is a reflectance (carries the finish's old gain of 1.3)
+    write_material(FOLDER, M, name, colour, height, np.dstack((np.full((CH, CW), 36.0) * 1.210,) * 3),
+                   np.full((CH, CW), 110.0), (1.0, 1.5))
 
 
 def paint_exhaust():
@@ -603,8 +610,9 @@ def paint_exhaust():
     colour = np.empty((n, n, 3), np.float32)
     colour[:] = np.array((50, 49, 50), np.float32)
     colour *= (1 + 0.08 * cloud)[..., None]
-    write_material(FOLDER, M, 'exhaust', colour, np.zeros((n, n), np.float32), np.dstack((np.full((n, n), 10.0),) * 3),
-                   np.full((n, n), 100.0), (2.0, 1.0, 1.0))
+    # the shine is a reflectance
+    write_material(FOLDER, M, 'exhaust', colour, np.zeros((n, n), np.float32), np.dstack((np.full((n, n), 10.0) * 1.161,) * 3),
+                   np.full((n, n), 100.0), (2.0, 1.0))
 
 
 def paint_jacket():
@@ -614,8 +622,9 @@ def paint_jacket():
     colour = np.empty((n, n, 3), np.float32)
     colour[:] = np.array((40, 44, 52), np.float32)
     colour *= (1 + 0.06 * cloud)[..., None]
-    write_material(FOLDER, M, 'jacket', colour, np.zeros((n, n), np.float32), np.dstack((np.full((n, n), 22.0),) * 3),
-                   np.full((n, n), 110.0), (1.5, 1.0, 1.25))
+    # the shine is a reflectance
+    write_material(FOLDER, M, 'jacket', colour, np.zeros((n, n), np.float32), np.dstack((np.full((n, n), 22.0) * 1.023,) * 3),
+                   np.full((n, n), 110.0), (1.5, 1.25))
 
 
 def paint_iron():
@@ -626,8 +635,9 @@ def paint_iron():
     colour = np.empty((n, n, 3), np.float32)
     colour[:] = np.array((62, 63, 64), np.float32)
     colour *= (1 + 0.06 * cloud + 0.03 * grain)[..., None]
-    write_material(FOLDER, M, 'iron', colour, 0.1 * grain, np.dstack((np.full((n, n), 34.0),) * 3),
-                   np.full((n, n), 100.0), (1.0, 1.3, 1.5))
+    # the shine is a reflectance (carries the finish's old gain of 1.3)
+    write_material(FOLDER, M, 'iron', colour, 0.1 * grain, np.dstack((np.full((n, n), 34.0) * 1.274,) * 3),
+                   np.full((n, n), 100.0), (1.0, 1.5))
 
 
 def main():
@@ -648,7 +658,10 @@ def main():
         paint_wings(livery)
     paint_cowl('cowl-berthold', RED)
     c, h, s, g, cl = paint_hull('berthold')
-    write_material(FOLDER, M, 'hull-berthold', c, h, np.dstack((np.round((s + 3 * cl) / 2) * 2,) * 3), g, (1.0, 1.3, 2.25))
+    # the shine is a reflectance (carries the finish's old gain of 1.3)
+    write_material(FOLDER, M, 'hull-berthold', c, h, (np.dstack((np.round((s + 3 * cl) / 2) * 2,) * 3)) *
+                       np.expand_dims(1.3 * (8 / ((1 + 2.25 * g / 255) ** 4 + 2)) ** (1 / 2.2), -1),
+                   g, (1.0, 2.25))
     swaps = {'silver': ('wings',), 'berthold': ('wings', 'hull', 'cowl')}
     for livery, sheets in swaps.items():
         open(os.path.join(FOLDER, livery + '.skin'), 'w').write('# %s\n' % ABOUT[livery] + ''.join(
@@ -662,8 +675,11 @@ def main():
     colour, height, shine, gloss, cloud = paint_hull()
     hull_crosses(colour, gloss, section)
     shine[colour.sum(-1) < 120] = 12                    # the cross's black is matt paint: glossed, it fades to brown in the sun
-    write_material(FOLDER, M, 'hull', colour, height, np.dstack((np.round((shine + 3 * cloud) / 2) * 2,) * 3), gloss,
-                   (1.0, 1.3, 2.25))
+    # the shine is a reflectance (carries the finish's old gain of 1.3)
+    write_material(FOLDER, M, 'hull', colour, height, (np.dstack((np.round((shine + 3 * cloud) / 2) * 2,) * 3)) *
+                       np.expand_dims(1.3 * (8 / ((1 + 2.25 * gloss / 255) ** 4 + 2)) ** (1 / 2.2), -1),
+                   gloss,
+                   (1.0, 2.25))
     print(('faces laid out: ' + ', '.join(said)) if said else 'the skins wear their own')
 
 

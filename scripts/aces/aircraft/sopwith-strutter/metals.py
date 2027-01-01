@@ -30,7 +30,7 @@ from scipy import ndimage
 HERE = os.path.dirname(os.path.abspath(__file__))
 SCRIPTS = os.path.dirname(os.path.dirname(HERE))
 sys.path.insert(0, SCRIPTS)
-from acmaps import noise, write_material
+from acmaps import noise
 from materials import emptied
 
 spec = importlib.util.spec_from_file_location('acpainters', os.path.join(SCRIPTS, 'acpainters.py'))
@@ -50,13 +50,16 @@ WOOD = 1.6                                      # metres to one repeat of a shar
 AXIS = 0.05                                     # the engine's axis, above the OBJ's origin
 SHEET = 0.5                                     # metres to one repeat of the cowl's aluminium
 
-# Each material's roughness, hardness and specularity. surfaces/sopwith-strutter.py holds the same.
+# Each material's roughness and specularity. surfaces/sopwith-strutter.py holds the same.
 WOODS = ((72.0, 39.0, 15.0), (78.0, 43.0, 17.0))        # the airscrew's plies as they are first painted, before mahogany()
 STOCK = ((29.0, 17.0, 10.0), (18.0, 10.0, 6.0))         # the guns' walnut
-FINISH = {'cylinder': (1.0, 1.5, 2.0), 'cowl': (0.5, 1.25, 2.0), 'cover': (1.0, 1.0, 1.25),
-          'propeller': (0.75, 1.0, 3.0), 'steel': (0.7, 1.0, 1.5), 'paint': (1.0, 1.0, 1.25),
-          'tyre': (1.0, 0.6, 1.0), 'cabin': (1.0, 1.0, 1.5),
-          'gunstock': (1.0, 1.0, 2.5)}
+FINISH = {'cylinder': (1.0, 2.0), 'cowl': (0.5, 2.0), 'cover': (1.0, 1.25),
+          'propeller': (0.75, 3.0), 'steel': (0.7, 1.5), 'paint': (1.0, 1.25),
+          'tyre': (1.0, 1.0), 'cabin': (1.0, 1.5),
+          'gunstock': (1.0, 2.5)}
+# what each one's shine is multiplied by, to make its specularmap's reflectance (acpainters.write_scaled)
+GAIN = {'cylinder': 1.5, 'cowl': 1.25, 'cover': 1.0, 'propeller': 1.0, 'steel': 1.0, 'paint': 1.0, 'tyre': 0.6, 'cabin': 1.0,
+        'gunstock': 1.0}
 # the conversion's materials that nothing wears after this
 FLAT = ('iron', 'alloy', 'brass', 'gun', 'parabellum')
 
@@ -79,7 +82,7 @@ def cylinder():
     colour = np.array((40.0, 40.0, 41.0)) * (1 - heat) + np.array((46.0, 40.0, 35.0)) * heat
     colour *= (1 + 0.07 * broad + 0.03 * turned)[..., None]
     shine = 62 * (1 + 0.08 * broad + 0.04 * turned)
-    write_material(FOLDER, M, 'cylinder', colour, np.zeros((h, w)), np.dstack((shine,) * 3), 175 + 6 * broad,
+    painters.write_scaled(FOLDER, M, 'cylinder', colour, np.zeros((h, w)), np.dstack((shine,) * 3), 175 + 6 * broad,
                    FINISH['cylinder'])
 
 
@@ -90,7 +93,7 @@ def cowl():
     broad, brushed = noise((h, w), 60, 1973), noise((h, w), (60, 2.0), 1974)
     colour = np.array((68.0, 70.0, 70.0)) * (1 + 0.04 * broad + 0.015 * brushed)[..., None]
     shine = 42 * (1 + 0.06 * broad + 0.04 * brushed)
-    write_material(FOLDER, M, 'cowl', colour, np.zeros((h, w)), np.dstack((shine,) * 3), 150 + 6 * broad,
+    painters.write_scaled(FOLDER, M, 'cowl', colour, np.zeros((h, w)), np.dstack((shine,) * 3), 150 + 6 * broad,
                    FINISH['cowl'])
 
 
@@ -99,7 +102,7 @@ def cover():
     w = h = 256
     broad, soft = noise((h, w), 30, 1975), noise((h, w), 2.5, 1976)
     colour = np.array(CREAM) * (1 + 0.06 * broad + 0.02 * soft)[..., None]
-    write_material(FOLDER, M, 'cover', colour, 0.1 * soft, np.dstack((30 * (1 + 0.08 * broad),) * 3),
+    painters.write_scaled(FOLDER, M, 'cover', colour, 0.1 * soft, np.dstack((30 * (1 + 0.08 * broad),) * 3),
                    110 + 6 * broad, FINISH['cover'])
 
 
@@ -113,7 +116,7 @@ def cabin():
     w, h = 1024, 512
     broad, grain, ring = noise((h, w), 40, 1983), noise((h, w), (1.2, 50), 1984), noise((h, w), (6, 160), 1985)
     colour = np.array((88.0, 58.0, 36.0)) * (1 + 0.06 * broad + 0.07 * grain + 0.05 * ring)[..., None]
-    write_material(FOLDER, M, 'cabin', colour, 0.15 * grain, np.dstack((38 * (1 + 0.08 * broad),) * 3),
+    painters.write_scaled(FOLDER, M, 'cabin', colour, 0.15 * grain, np.dstack((38 * (1 + 0.08 * broad),) * 3),
                    150 + 6 * broad, FINISH['cabin'])
 
 
@@ -124,7 +127,7 @@ def steel():
     broad, streak = noise((h, w), 20, 1977), noise((h, w), (1.5, 20), 1978)
     colour = np.array((25.0, 25.0, 26.0)) * (1 + 0.05 * broad + 0.02 * streak)[..., None]
     shine = 46 * (1 + 0.06 * broad + 0.04 * streak)
-    write_material(FOLDER, M, 'steel', colour, np.zeros((h, w)), np.dstack((shine,) * 3), 165 + 5 * broad,
+    painters.write_scaled(FOLDER, M, 'steel', colour, np.zeros((h, w)), np.dstack((shine,) * 3), 165 + 5 * broad,
                    FINISH['steel'])
 
 
@@ -134,7 +137,7 @@ def paint():
     w = h = 256
     broad, soft = noise((h, w), 30, 1979), noise((h, w), 3.0, 1980)
     colour = np.array((40.0, 42.0, 40.0)) * (1 + 0.05 * broad + 0.015 * soft)[..., None]
-    write_material(FOLDER, M, 'paint', colour, np.zeros((h, w)), np.dstack((30 * (1 + 0.08 * broad),) * 3),
+    painters.write_scaled(FOLDER, M, 'paint', colour, np.zeros((h, w)), np.dstack((30 * (1 + 0.08 * broad),) * 3),
                    115 + 6 * broad, FINISH['paint'])
 
 
@@ -143,7 +146,7 @@ def tyre():
     w = h = 256
     broad, soft = noise((h, w), 30, 1981), noise((h, w), 3.0, 1982)
     colour = np.array((24.0, 24.0, 25.0)) * (1 + 0.05 * broad + 0.02 * soft)[..., None]
-    write_material(FOLDER, M, 'tyre', colour, np.zeros((h, w)), np.dstack((18 * (1 + 0.08 * broad),) * 3),
+    painters.write_scaled(FOLDER, M, 'tyre', colour, np.zeros((h, w)), np.dstack((18 * (1 + 0.08 * broad),) * 3),
                    90 + 6 * broad, FINISH['tyre'])
 
 
@@ -378,6 +381,7 @@ def main():
         if os.path.basename(path).startswith('wheels'):         # the covers' outer faces, in a squadron's red and white
             total['fittings'] += move(path, 'fuselage', lay_covers)
     painters.FINISH = dict(painters.FINISH, propeller=FINISH['propeller'], gunstock=FINISH['gunstock'])
+    painters.GAIN = dict(painters.GAIN, **GAIN)
     for picture in (cylinder, cowl, cover, steel, paint, tyre, cabin):
         picture()
     painters.gunstock(STOCK)

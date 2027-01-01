@@ -65,6 +65,7 @@ For example, the Fokker Dr.I's airframe and propeller, run in FGAddon's Aircraft
 The command for each aircraft converted is in its target/aces/docs/models-<name>.txt.
 """
 import argparse, collections, math, os, re, struct, sys
+import numpy as np
 from PIL import Image, ImageDraw, ImageStat
 
 PALETTE_BLOCK, PALETTE_COLUMNS = 16, 8
@@ -72,14 +73,12 @@ TINTED = 0.8
 MAT = """{
 	diffusemap %s
 	roughness 0
-	hardness 0
 	specularity 0.163265
 %s}
 """
 GLASS_MAT = """{
 	diffusemap %s
 	roughness 0
-	hardness 3.0
 	specularity 6.0
 	surface "blend_100"
 	{
@@ -87,6 +86,7 @@ GLASS_MAT = """{
 	}
 }
 """
+GLASS_SPECULAR = 0.2243  # the glass's specularmap: its texture's grey times this
 GLASS_SIZE, GLASS_MARGIN, GLASS_TRANS = 16, 2, 0.1
 
 
@@ -744,6 +744,9 @@ def main():
         if material in glasses:
             image.save(os.path.join(args.out, material + '.png'))
             open(os.path.join(args.out, material + '.mat'), 'w').write(GLASS_MAT % ('aircraft/%s/%s' % (args.name, material)))
+            grey = np.asarray(image.convert('RGB')).astype(np.uint16).sum(axis=2) // 3
+            Image.fromarray(np.clip(grey * GLASS_SPECULAR + .5, 0, 255).astype(np.uint8), 'L').save(
+                os.path.join(args.out, material + '_spec.jpg'), quality=95, subsampling=0)
             mask = coverage(image, by_material[material])
             lo_a, hi_a = ImageStat.Stat(image.getchannel('A'), mask if mask.getbbox() else None).extrema[0]
             print('wrote %s.png %dx%d: glass, blended, of alpha %.3f to %.3f where its faces cover it' % (
@@ -754,6 +757,7 @@ def main():
         (image if alpha else image.convert('RGB')).save(os.path.join(args.out, material + '.png'))
         open(os.path.join(args.out, material + '.mat'), 'w').write(MAT % (
             'aircraft/%s/%s' % (args.name, material), '\tsurface "alpha_test"\n\talpha_test 0.5\n' if alpha else ''))
+        Image.new('L', (8, 8), 0).save(os.path.join(args.out, material + '_spec.jpg'), quality=95)  # no highlight: black
         print('wrote %s.png %dx%d: its faces cover %d texels, %d of them clear%s' % (
             material, image.size[0], image.size[1], covered, clear, ', so alpha_test' if alpha else ''))
 

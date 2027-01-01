@@ -20,10 +20,10 @@ PALETTE = 'aircraft/sopwith-camel/palette'
 SWATCHES = ((245, 243, 244), (212, 211, 209))       # the palette's near-whites
 HORNS = (12, 14, 13)                                # and the black of the control surfaces' horns
 TILE = 0.12                                         # metres to one repeat of the grain
-# each metal: its colour, its specular colour, its gloss, and its material's values
+# each metal: its colour, its specularmap's reflectance, its gloss, and its material's values
 METALS = {
-    'steelwork': dict(colour=(66, 68, 72), shine=120, gloss=200, roughness=0.38, hardness=4.37, specularity=2.07),
-    'copper': dict(colour=(112, 62, 40), shine=(170, 110, 80), gloss=200, roughness=1.25, hardness=1.5,
+    'steelwork': dict(colour=(66, 68, 72), shine=229.3, gloss=200, roughness=0.38, specularity=2.07),
+    'copper': dict(colour=(112, 62, 40), shine=(115.7, 74.9, 54.4), gloss=200, roughness=1.25,
                    specularity=2.0),
 }
 
@@ -48,8 +48,8 @@ def textures():
         shine = np.broadcast_to(np.array(m['shine'], float), (3,))[None, None] * (1 + 0.1 * fine)[..., None]
         save(np.dstack((shine, m['gloss'] + 12 * broad)), name + '_spec.png')
         open(os.path.join(FOLDER, name + '.mat'), 'w').write(
-            '{\n\tdiffusemap aircraft/sopwith-camel/%s\n\troughness %g\n\thardness %g\n\tspecularity %g\n}\n'
-            % (name, m['roughness'], m['hardness'], m['specularity']))
+            '{\n\tdiffusemap aircraft/sopwith-camel/%s\n\troughness %g\n\tspecularity %g\n}\n'
+            % (name, m['roughness'], m['specularity']))
 
 
 def induction(part, p):

@@ -1,5 +1,6 @@
 """The Fokker Dr.I: what each of its parts is made of, and how each looks. See acsurfaces.py."""
 from common import ridge, COAMING
+from acmaterials import DIELECTRIC, CAST_IRON, STEEL, ALUMINIUM
 
 AIRCRAFT = 'fokker-dr1'
 
@@ -24,25 +25,25 @@ DROPS = [r'^propulsion/(propeller_disk|engine_disk)$']
 CLASSES = {
     'ribbed': dict(colour=(230, 60, 60), about='doped linen over ribs: wings, ailerons, axle wing, '
                    'tailplane, elevator, rudder; the source paint\'s own mottle raised as relief read as stucco, so little of it', detail=1.5, weave=0.025, tint_weave=0.02,
-                   spec=0.18, grime=0.5),
+                   reflectance=DIELECTRIC, grime=0.5),
     # the rudder's island is small, and the weave lay on it a centimetre coarse
-    'rudder': dict(colour=(230, 120, 120), about='doped linen over the rudder; no weave', detail=1.5, spec=0.18, grime=0.5),
+    'rudder': dict(colour=(230, 120, 120), about='doped linen over the rudder; no weave', detail=1.5, reflectance=DIELECTRIC, grime=0.5),
     'metal': dict(colour=(60, 140, 255), about='sheet metal: cowling, engine cover, skid plate, wing '
-                  'mount, wheel covers; nearly flat, bright', detail=2.0, spec=0.55, grime=0.3),
+                  'mount, wheel covers; nearly flat, bright', detail=2.0, reflectance=STEEL, grime=0.3),
     'strut': dict(colour=(60, 220, 220), about='painted struts, wooden and steel, which share texels; '
-                  'smooth, faint grain', grain=0.015, tint_grain=0.03, spec=0.6),
+                  'smooth, faint grain', grain=0.015, tint_grain=0.03, reflectance=DIELECTRIC),
     'prop': dict(colour=(255, 140, 0), about='varnished laminated wood propeller; faint grain',
-                 detail=10.0, grain=0.03, spec=0.45, grime=0.25),
+                 detail=10.0, grain=0.03, reflectance=DIELECTRIC, grime=0.25),
     'gauge': dict(colour=(255, 255, 255), about='printed instrument faces; flat, with a glint for '
-                  'their glass, which the model lacks', spec=0.6, grime=0.1),
+                  'their glass, which the model lacks', reflectance=DIELECTRIC, grime=0.1),
     'fabric': dict(colour=(240, 200, 40), about='doped linen over the fuselage frame; faint weave',
-                   weave=0.025, tint_weave=0.02, spec=0.18, grime=0.5),
+                   weave=0.025, tint_weave=0.02, reflectance=DIELECTRIC, grime=0.5),
     # Textures of their own.
-    'leather': dict(detail=8.0, bands=[(2, 0.0006, 1.0), (6, 0.0012, 0.6)], spec=0.35, grime=0.4),
-    'varnish': dict(detail=5.5, spec=0.45, grime=0.4),
-    'alloy': dict(detail=6.0, spec=0.8, grime=0.25),
-    'fins': dict(detail=40.0, spec=0.5, grime=0.3),
-    'grimy': dict(spec=0.45, grime=0.5),
+    'leather': dict(detail=8.0, bands=[(2, 0.0006, 1.0), (6, 0.0012, 0.6)], reflectance=DIELECTRIC, grime=0.4),
+    'varnish': dict(detail=5.5, reflectance=DIELECTRIC, grime=0.4),
+    'alloy': dict(detail=6.0, reflectance=ALUMINIUM, grime=0.25),
+    'fins': dict(detail=40.0, reflectance=CAST_IRON, grime=0.3),
+    'grimy': dict(reflectance=DIELECTRIC, grime=0.5),
 }
 
 SKINS = {
@@ -86,10 +87,10 @@ TEXTURES = {
 # Specular maps of one value, for flat colours and printed faces.
 # The wings' crosses, parts of their own over the fabric, share one texture at four places along
 # the span, so no ribs can lie under all four: they are flat, and shine as the fabric.
-UNIFORM = {'palette': 0.5, 'benzin': 0.6, 'spring': 0.7, 'dr1trans': 0.18}
+UNIFORM = {'palette': DIELECTRIC, 'benzin': DIELECTRIC, 'spring': STEEL, 'dr1trans': DIELECTRIC}
 
 
-# Each .mat, by the first pattern its name matches: hardness and specularity, and the untinted
+# Each .mat, by the first pattern its name matches: specularity, and the untinted
 # texture whose maps a tinted one shares.
 # The cockpit's padded rim, which wore the seat's red-brown leather and read pink in the sun: acleather.py gives it
 # the dark brown grain that the other aircraft's rims have.
@@ -97,20 +98,20 @@ RIMS = [dict(name='cockpit', material='leather', box=((0.50, 0.40, -0.37), (1.20
 
 MATERIALS = [
     COAMING,
-    # the wings' crosses: black that the sun greyed at the skin's hardness
-    (r'dr1trans', dict(roughness=0.0, hardness=0.5, specularity=1.0)),
-    (r'dr1(-[A-Za-z0-9_-]+)?', dict(hardness=2.0, specularity=1.5)),     # and its liveries'
-    (r'leather', dict(hardness=1.5, specularity=1.5)),
-    (r'wood1_808080', dict(hardness=2.0, specularity=1.5, normalmap='wood1', specularmap='wood1')),
-    (r'wood1(_[0-9a-f]{6})?', dict(hardness=2.5, specularity=2.0, normalmap='wood1',
+    # the wings' crosses: black that the sun greyed
+    (r'dr1trans', dict(roughness=0.0, specularity=1.0)),
+    (r'dr1(-[A-Za-z0-9_-]+)?', dict(specularity=1.5)),     # and its liveries'
+    (r'leather', dict(specularity=1.5)),
+    (r'wood1_808080', dict(specularity=1.5, normalmap='wood1', specularmap='wood1')),
+    (r'wood1(_[0-9a-f]{6})?', dict(specularity=2.0, normalmap='wood1',
                                    specularmap='wood1')),
-    (r'brushed_alloy(_[0-9a-f]{6})?', dict(hardness=4.0, specularity=3.0, normalmap='brushed_alloy',
+    (r'brushed_alloy(_[0-9a-f]{6})?', dict(specularity=3.0, normalmap='brushed_alloy',
                                            specularmap='brushed_alloy')),
-    (r'cylinder', dict(hardness=3.0, specularity=2.0)),
+    (r'cylinder', dict(specularity=2.0)),
     # as saved from the viewer: a rebuild must not move them
-    (r'dirtmap_[0-9a-f]{6}', dict(roughness=0.0, hardness=1.0, specularity=2.25, specularmap='dirtmap')),
-    (r'dirtmap', dict(roughness=1.0, hardness=1.0, specularity=2.25, specularmap='dirtmap')),
-    (r'palette', dict(roughness=0.0, hardness=3.0, specularity=2.0)),
-    (r'benzin', dict(roughness=1.0, hardness=2.0, specularity=2.0)),
-    (r'spring', dict(roughness=0.0, hardness=4.0, specularity=3.0)),
+    (r'dirtmap_[0-9a-f]{6}', dict(roughness=0.0, specularity=2.25, specularmap='dirtmap')),
+    (r'dirtmap', dict(roughness=1.0, specularity=2.25, specularmap='dirtmap')),
+    (r'palette', dict(roughness=0.0, specularity=2.0)),
+    (r'benzin', dict(roughness=1.0, specularity=2.0)),
+    (r'spring', dict(roughness=0.0, specularity=3.0)),
 ]

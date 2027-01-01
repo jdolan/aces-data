@@ -878,10 +878,10 @@ def main():
     # the materials: each skin's (acsurfaces.py and acdetail.py write their maps and values), and glass
     used = sorted({t.material for t in tris} - {'glass'})
     for skin in used:
-        write_mat(out, skin, ['diffusemap aircraft/%s/%s' % (name, skin), 'roughness 1', 'hardness 1', 'specularity 1'])
+        write_mat(out, skin, ['diffusemap aircraft/%s/%s' % (name, skin), 'roughness 1', 'specularity 1'])
     if glass:
         Image.new('RGBA', (16, 16), spec.GLASS).save(os.path.join(out, 'glass.png'))
-        write_mat(out, 'glass', ['diffusemap aircraft/%s/glass' % name, 'roughness 0', 'hardness 3',
+        write_mat(out, 'glass', ['diffusemap aircraft/%s/glass' % name, 'roughness 0',
                                  'specularity 6', 'surface "blend_100"', '{', '\tenvmap sky', '}'])
 
     eye = np.round(np.array(spec.EYE) - centre, 3) + 0.0

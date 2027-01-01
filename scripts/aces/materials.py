@@ -26,19 +26,22 @@ import acsaved
 MODELS = os.path.join(HERE, '..', '..', 'target', 'aces', 'models')
 OUT = os.path.join(MODELS, 'materials')
 
-# each material: its roughness, hardness and specularity, and the metres that one repeat of its picture covers
+# each material: its roughness and specularity, and the metres that one repeat of its picture covers
 FINISH = {
-    'aluminium':  ((0.54, 2.05, 2.75), (1.0, 0.25)),    # brushed
-    'steel':      ((0.38, 4.37, 2.07), (0.15, 0.15)),   # bare steel fittings, bright
-    'engine':     ((1.49, 2.43, 2.75), (0.5, 0.5)),     # dark cast and turned metal
-    'casting':    ((1.0, 1.5, 2.0), (0.25, 0.25)),      # cast aluminium, the AEG's: pipes and fittings
-    'copper':     ((1.25, 1.5, 2.0), (0.15, 0.15)),
-    'gunsteel':   ((0.7, 1.5, 2.0), (0.25, 0.25)),      # blued steel, the guns'
-    'enamel':     ((1.0, 1.5, 2.0), (0.25, 0.25)),      # black, on engine castings
-    'brass':      ((1.0, 1.5, 2.0), (0.1, 0.1)),
-    'rubber':     ((1.25, 1.0, 1.0), (0.2, 0.2)),       # tyres
-    'radiator':   ((1.25, 1.5, 2.0), (0.098, 0.097)),   # a honeycomb core, 7 mm cells
+    'aluminium':  ((0.54, 2.75), (1.0, 0.25)),    # brushed
+    'steel':      ((0.38, 2.07), (0.15, 0.15)),   # bare steel fittings, bright
+    'engine':     ((1.49, 2.75), (0.5, 0.5)),     # dark cast and turned metal
+    'casting':    ((1.0, 2.0), (0.25, 0.25)),      # cast aluminium, the AEG's: pipes and fittings
+    'copper':     ((1.25, 2.0), (0.15, 0.15)),
+    'gunsteel':   ((0.7, 2.0), (0.25, 0.25)),      # blued steel, the guns'
+    'enamel':     ((1.0, 2.0), (0.25, 0.25)),      # black, on engine castings
+    'brass':      ((1.0, 2.0), (0.1, 0.1)),
+    'rubber':     ((1.25, 1.0), (0.2, 0.2)),       # tyres
+    'radiator':   ((1.25, 2.0), (0.098, 0.097)),   # a honeycomb core, 7 mm cells
 }
+# each written material's shine, as painted below, is scaled by this, and by the exponent that its gloss gives, into its
+# specularmap's reflectance
+GAIN = {'gunsteel': 1.5, 'casting': 1.5, 'enamel': 1.5, 'brass': 1.5, 'rubber': 1.0, 'radiator': 1.5}
 CAMEL = {'aluminium': 'aluminium', 'steel': 'steelwork', 'engine': 'clerget', 'copper': 'copper'}
 
 
@@ -50,14 +53,17 @@ def copied(name, source):
         to = os.path.join(OUT, name + suffix + os.path.splitext(path)[1])
         if not os.path.exists(to):              # the Camel has changed since: the shared picture is the one kept
             shutil.copyfile(path, to)
-    r, h, s = FINISH[name][0]
+    r, s = FINISH[name][0]
     with open(os.path.join(OUT, name + '.mat'), 'w') as f:
-        f.write('{\n\tdiffusemap materials/%s\n\troughness %g\n\thardness %g\n\tspecularity %g\n}\n' % (name, r, h, s))
+        f.write('{\n\tdiffusemap materials/%s\n\troughness %g\n\tspecularity %g\n}\n' % (name, r, s))
 
 
 def computed(name, colour, height, shine, gloss):
-    write_material(OUT, 'materials/', name, colour, height, np.dstack((shine,) * 3) if shine.ndim == 2 else shine,
-                   gloss, FINISH[name][0])
+    shine = np.dstack((shine,) * 3) if shine.ndim == 2 else shine
+    gloss = np.broadcast_to(gloss, shine.shape[:2]).astype(np.float64)
+    exponent = (1 + FINISH[name][0][1] * gloss / 255) ** 4
+    shine = shine * (GAIN[name] * (8 / (exponent + 2)) ** (1 / 2.2))[..., None]     # the reflectance, as the engine reads it
+    write_material(OUT, 'materials/', name, colour, height, shine, gloss, FINISH[name][0])
 
 
 def flat(rgb, tone):

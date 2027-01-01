@@ -17,15 +17,16 @@ from acmaps import noise, write_material
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'target', 'aces', 'models')
 TILE = 0.25                                     # metres to one repeat of the steel
-STEEL, SHINE = (36.0, 40.0, 48.0), (60.0, 66.0, 78.0)
-FINISH = (0.7, 1.5, 2.0)                        # roughness, hardness, specularity
+STEEL, SHINE = (36.0, 40.0, 48.0), (60.0, 66.0, 78.0)   # SHINE is scaled to the reflectance below
+REFLECTANCE = 0.7259                              # 1.5 * (8 / (p + 2)) ** (1 / 2.2), p = (1 + 2 * 188 / 255) ** 4, the gloss and specularity below
+FINISH = (0.7, 2.0)                        # roughness, specularity
 
 
 def textures(folder, material):
     """Smooth blued steel: broad clouding and a faint brushing along u, which is a barrel's length."""
     broad, streak = noise((256, 256), 14, 1915), noise((256, 256), (1.5, 12), 1916)
     colour = np.array(STEEL)[None, None] * (1 + 0.035 * broad + 0.02 * streak)[..., None]
-    shine = np.array(SHINE)[None, None] * (1 + 0.05 * broad + 0.04 * streak)[..., None]
+    shine = np.array(SHINE)[None, None] * REFLECTANCE * (1 + 0.05 * broad + 0.04 * streak)[..., None]
     write_material(folder, material.rsplit('/', 1)[0] + '/', 'gunsteel', colour, 0.04 * streak, shine,
                    188 + 3 * broad, FINISH)
 

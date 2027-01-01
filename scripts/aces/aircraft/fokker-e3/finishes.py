@@ -57,14 +57,14 @@ BRASS, RUBBER, IRON, SPRUCE = 'materials/brass', 'materials/rubber', 'materials/
 AXIS = 0.141                                    # the engine's axis, above the OBJ's origin
 TURNED = 0.5                                    # metres to one repeat of the cowl's dragged aluminium
 ROUND = 6 * TURNED / (2 * np.pi)                # the radius that it is wrapped at: six repeats about the nose
-# the cowl's finish: roughness, hardness, specularity. A dark base, a hard broad highlight, as the Camel's nose has.
+# the cowl's finish: roughness and specularity. A dark base, a hard broad highlight, as the Camel's nose has.
 PLY = 0.02                                      # the propeller's plies, in metres
 RAMP = 9                                        # the lines that shade a stroke of the cowl's turning across its width
-COWL = (0.5, 2.0, 2.5)
+COWL = (0.5, 2.5)
 TUBE = (124.0, 134.0, 120.0)                    # the tubes' grey-green, as the original 210/16's frame is painted
 COVER = 0.236                                   # a wheel's cover reaches this far from its axle; the tyre lies beyond
-# the linen's finish, as the skin's fabric is drawn: roughness, hardness, specularity
-LINEN = (1.0, 1.0, 1.5)
+# the linen's finish, as the skin's fabric is drawn: roughness and specularity
+LINEN = (1.0, 1.5)
 TUBES = {'structure', 'axeD', 'axeG', 'patte', 'trous'}     # parts that share one corner of the skin
 
 
@@ -228,8 +228,9 @@ def cowl():
     colour = np.array((138.0, 140.0, 142.0)) * (1 + 0.055 * t + 0.04 * lane + 0.02 * broad)[..., None]
     shine = ndimage.gaussian_filter(np.clip(150 * (1 + 0.28 * t + 0.25 * lane + 0.04 * broad), 40, 250), 1.5,
                                     mode='wrap')
-    write_material(FOLDER, M, 'cowl', colour, np.zeros((size, size)),       # no relief: a JPEG's blocks show in the gloss
-                   np.dstack((shine, shine, shine * 1.02)), 200, COWL)
+    # the shine is a reflectance (carries the finish's old gain of 2)
+    write_material(FOLDER, M, 'cowl', colour, np.zeros((size, size)),       (# no relief: a JPEG's blocks show in the gloss
+                   np.dstack((shine, shine, shine * 1.02))) * 0.707, 200, COWL)
 
 
 def propeller(paths):
@@ -283,7 +284,10 @@ def propeller(paths):
     shine[bore] = 40
     ring = plate & (np.abs(radius - 0.094) < 0.003)
     colour[ring] *= 0.6
-    write_material(FOLDER, M, 'propeller', colour, height, np.dstack((shine,) * 3), gloss, (0.75, 1.25, 3.0))
+    # the shine is a reflectance (carries the finish's old gain of 1.25)
+    write_material(FOLDER, M, 'propeller', colour, height, (np.dstack((shine,) * 3)) *
+                       np.expand_dims(1.25 * (8 / ((1 + 3 * gloss / 255) ** 4 + 2)) ** (1 / 2.2), -1),
+                   gloss, (0.75, 3.0))
 
 
 def linen():
@@ -295,7 +299,8 @@ def linen():
     broad, weave = noise((size, size), 40, 1915), noise((size, size), 0.8, 1916)
     tone = 1 + 0.03 * broad + 0.012 * weave - 0.04 * np.clip((radius - 0.6) / 0.4, 0, 1) ** 2
     colour = np.array((204.0, 190.0, 160.0)) * tone[..., None]
-    write_material(FOLDER, M, 'linen', colour, 0.06 * weave, np.full((size, size, 3), 28.0), 60, LINEN)
+    # the shine is a reflectance
+    write_material(FOLDER, M, 'linen', colour, 0.06 * weave, np.full((size, size, 3), 33.6), 60, LINEN)
 
 
 def lay_lining(places):
@@ -321,8 +326,9 @@ def floor():
     each = np.random.default_rng(1933).uniform(-0.08, 0.08, 5)[np.floor(board).astype(int) % 5]
     tone = 1 + each + 0.10 * grain + 0.12 * np.clip(broad, 0, None) - 0.55 * gap
     colour = np.array((58.0, 44.0, 32.0)) * tone[..., None]
-    write_material(FOLDER, M, 'floor', colour, 0.10 * grain - 0.8 * gap, np.full((size, size, 3), 26.0), 70,
-                   (1.0, 1.0, 1.25))
+    # the shine is a reflectance
+    write_material(FOLDER, M, 'floor', colour, 0.10 * grain - 0.8 * gap, np.full((size, size, 3), 31.5), 70,
+                   (1.0, 1.25))
 
 
 def nose(path):
@@ -411,7 +417,8 @@ def tube_paint():
     broad, fine = noise((size, size), 30, 1921), noise((size, size), 1.0, 1922)
     chips = np.clip(noise((size, size), 2.5, 1923) - 2.2, 0, 1)[..., None]
     colour = np.array(TUBE) * (1 + 0.05 * broad + 0.02 * fine)[..., None] * (1 - chips) + 45.0 * chips
-    write_material(FOLDER, M, 'tube', colour, 0.05 * fine, np.full((size, size, 3), 70.0), 110, (0.6, 1.5, 1.5))
+    # the shine is a reflectance (carries the finish's old gain of 1.5)
+    write_material(FOLDER, M, 'tube', colour, 0.05 * fine, np.full((size, size, 3), 97.8), 110, (0.6, 1.5))
 
 
 def lining():
@@ -440,7 +447,8 @@ def lining():
     colour *= (1 - 0.3 * shadow)[..., None]
     height = np.where(tube, 2.0 * round_, height)
     shine[tube] = 60
-    write_material(FOLDER, M, 'lining', colour, height, np.dstack((shine, shine, shine)), np.where(tube, 150, 60),
+    # the shine is a reflectance
+    write_material(FOLDER, M, 'lining', colour, height, (np.dstack((shine, shine, shine))) * 0.955, np.where(tube, 150, 60),
                    LINEN)
 
 
@@ -518,8 +526,9 @@ def band_picture():
     edge = np.clip(np.minimum(y, h - y) / 4, 0, 1)                     # the strip's edges, turned down
     colour = np.array((78.0, 80.0, 82.0)) * (tone * (0.8 + 0.2 * edge))[..., None]
     shine = 80 * tone
+    # the shine is a reflectance (carries the finish's old gain of 2)
     write_material(FOLDER, M, 'band', colour, 2.5 * dome + 0.5 * edge + 0.03 * streak,
-                   np.dstack((shine, shine, shine)), np.full((h, w), 185.0), COWL)
+                   (np.dstack((shine, shine, shine))) * 0.773, np.full((h, w), 185.0), COWL)
 
 
 def glass():

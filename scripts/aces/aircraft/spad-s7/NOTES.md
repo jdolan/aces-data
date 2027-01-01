@@ -29,7 +29,7 @@ the nose (riveted cowl, radiator core, dark exhausts, red-brown propeller, beige
 
 **Decisions that must survive:**
 - The default is plain national camouflage; Guynemer's yellow and "Vieux Charles" are a livery, never the default.
-- Skin `.mat`: roughness 1.5, hardness 1.0, specularity 3.25 (Jay's saved values, in both recipes). Wood, struts,
+- Skin `.mat`: roughness 1.5, specularity 3.25 (Jay's saved values, in both recipes). Wood, struts,
   bindings and gauges are Jay's and Aircraft's: untouched.
 - By the photographs: chocolate-brown riveted cowl and pale legs (Kbely 11583), black radiator honeycomb and matt
   exhausts (Le Bourget S.254), rudder ribs at a third, wing ribs RIB_LIMIT 16. Nothing from the S.XIII.

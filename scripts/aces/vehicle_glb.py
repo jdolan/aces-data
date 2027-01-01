@@ -508,7 +508,7 @@ def wreck(diffuse, seed):
 def write_material(directory, vehicle, name, diffuse, normal, specular, roughness=1.0, specularity=1.0):
     text = '{\n\tdiffusemap vehicles/%s/%s\n\tnormalmap vehicles/%s/%s\n\tspecularmap vehicles/%s/%s\n' % (
         vehicle, name, vehicle, normal, vehicle, specular)
-    text += '\troughness %g\n\thardness 1\n\tspecularity %g\n}\n' % (roughness, specularity)
+    text += '\troughness %g\n\tspecularity %g\n}\n' % (roughness, specularity)
     open(os.path.join(directory, name + '.mat'), 'w').write(text)
 
 
@@ -586,7 +586,8 @@ def main():
     # materials
     diffuse, normal, specular = colour_maps(js, binary, args.size, spec['gain'], spec.get('plain', ()), spec.get('unlettered', ()))
     write_jpeg(Image.fromarray((normal * 255 + .5).astype(np.uint8)), os.path.join(out, 'body_norm.jpg'))
-    write_jpeg(Image.fromarray((specular[..., 0] * 255 + .5).astype(np.uint8)), os.path.join(out, 'body_spec.jpg'))
+    # the map is a reflectance: the source's shine times (8 / (p + 2)) ** (1 / 2.2), p = (1 + 1) ** 4
+    write_jpeg(Image.fromarray((specular[..., 0] * 0.6917 * 255 + .5).astype(np.uint8)), os.path.join(out, 'body_spec.jpg'))
     own = spec['own']
     other = 'team1' if own == 'team2' else 'team2'
     used = {'team1': 'entente' in spec['teams'].split(), 'team2': 'central' in spec['teams'].split()}
@@ -614,7 +615,7 @@ def main():
 
     if spec['roof']:
         weave_normal().save(os.path.join(out, 'roof_norm.png'))
-        Image.fromarray(np.full((ROOF[1], ROOF[0]), 22, np.uint8)).save(os.path.join(out, 'roof_spec.png'))
+        Image.fromarray(np.full((ROOF[1], ROOF[0]), 28, np.uint8)).save(os.path.join(out, 'roof_spec.png'))
         canvas = spec['canvas']
         roofs = {
             'roof': paint_roof(canvas[''], 'stripe', 11),

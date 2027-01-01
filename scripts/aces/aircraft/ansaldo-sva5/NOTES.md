@@ -28,7 +28,7 @@ acsurfaces build, acdetail classes and build, cockpit.py glass; the heavy steps 
 field as "the largest red pieces" of the whole sheet (they are the wings' red tips: mask to the fuselage first); closing
 the field's hole by red alone (the lion's wing touches the yellow edge: fill red | yellow); a grain relief on the plywood class (it broke the deck's highlight into wool: `grain=0.0`); the package's picture as the source of the skin's relief and grime (it carried the lion's stains into the plain skin: classes `ribbed`, `plywood`, `metal` take detail 0 and grime 0).
 
-**Decisions that must survive:** `texture.mat` hardness 1, specularity 3.25; `interior.mat` hardness 1, specularity 1.25
+**Decisions that must survive:** `texture.mat` specularity 3.25; `interior.mat` specularity 1.25
 (Jay's, from the viewer). Photographs: struts and undercarriage gloss black, wheel covers cream, plywood amber
 (142,84,36), nose bare aluminium, propeller red-brown, S.V.A. in dark blue on the plain machine, rudder ribs as lines.
 The lion livery stays, as its own livery, default plain. Its ABOUT names no pilot.

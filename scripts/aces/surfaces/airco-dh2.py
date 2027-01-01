@@ -1,5 +1,6 @@
 """The Airco D.H.2: what each of its parts is made of, and how each looks. See acsurfaces.py."""
 from common import CLASSES, ridge, COAMING
+from acmaterials import DIELECTRIC
 
 AIRCRAFT = 'airco-dh2'
 
@@ -56,23 +57,23 @@ SKINS = {
 
 
 
-UNIFORM = {k: 0.6 for k in ('alt', 'asi', 'rpm')}
+UNIFORM = {k: DIELECTRIC for k in ('alt', 'asi', 'rpm')}
 
 # The nacelle's padded rim (interior/rebort), in leather of its own (acleather.py).
 RIMS = [dict(name='cockpit', material='interior', skin='interior', objects=r'/rebort$')]
 
 MATERIALS = [
-    (r'texture', dict(hardness=2.0, specularity=1.5)),
+    (r'texture', dict(specularity=1.5)),
     # a livery's skin, which acdetail.py writes with the default's finish: left as it is
     (r'texture-.*', {}),
-    (r'interior|panel|seat', dict(hardness=2.0, specularity=1.5)),
-    (r'gnome', dict(hardness=3.0, specularity=2.0)),
+    (r'interior|panel|seat', dict(specularity=1.5)),
+    (r'gnome', dict(specularity=2.0)),
     # written whole by aircraft/airco-dh2/finishes.py, with their finishes: left as they are
     (r'paint|cover|propeller|skid', {}),
     # the wall behind the board and its dials, written whole by aircraft/caudron-g3/bulkhead.py
     (r'bulkhead|board_.*', {}),
     # the dials' faces and the glass are flat: a roughness of 0, which a rebuild must not raise
-    (r'alt|asi|rpm', dict(hardness=2.0, specularity=2.0, roughness=0.0)),
-    (r'.*glass.*', dict(hardness=3.0, specularity=6.0, roughness=0.0)),
+    (r'alt|asi|rpm', dict(specularity=2.0, roughness=0.0)),
+    (r'.*glass.*', dict(specularity=6.0, roughness=0.0)),
     COAMING,
 ]

@@ -1,6 +1,7 @@
 """The Caudron G.3: what each of its parts is made of, and how each looks. See acsurfaces.py."""
 import os
 from common import CLASSES, COAMING, ridge
+from acmaterials import DIELECTRIC
 
 AIRCRAFT = 'caudron-g3'
 
@@ -63,15 +64,15 @@ SKINS = {
     'engine': dict(source='Engine/engine.png', material='aircraft/caudron-g3/engine', rules=[(r'.', 'fittings')]),
 }
 
-UNIFORM = {'alt': 0.6, 'asi': 0.6, 'tach': 0.6}
+UNIFORM = {'alt': DIELECTRIC, 'asi': DIELECTRIC, 'tach': DIELECTRIC}
 
 # The cockpit's padded rim (interior/inttour), in leather of its own (acleather.py).
 RIMS = [dict(name='cockpit', material='interior', skin='interior', objects=r'/inttour$')]
 
 MATERIALS = [
-    (r'texture', dict(hardness=2.0, specularity=1.5)),
-    (r'interior|panel|seat', dict(hardness=2.0, specularity=1.5)),
-    (r'engine', dict(hardness=3.0, specularity=2.0)),
+    (r'texture', dict(specularity=1.5)),
+    (r'interior|panel|seat', dict(specularity=1.5)),
+    (r'engine', dict(specularity=2.0)),
     # the dials and the glass keep the values that they have: a rebuild would give them the recipe's roughness
     (r'alt|asi|tach|.*glass.*', {}),
     COAMING,

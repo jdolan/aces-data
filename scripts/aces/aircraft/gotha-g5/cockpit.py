@@ -44,7 +44,7 @@ INK = (16.0, 16.0, 16.0)
 
 # --- pictures -----------------------------------------------------------------------------------------------------------
 
-def save(name, colour, height, shine, gloss, finish):
+def save(name, colour, height, shine, gloss, finish, gain=1.0):
     """A whole material: colour, the normal map of its relief, its specular colour and gloss, and a .mat naming them."""
     put = lambda a, file: Image.fromarray(np.clip(a, 0, 255).round().astype(np.uint8)).save(
         os.path.join(FOLDER, file), quality=92)
@@ -52,12 +52,13 @@ def save(name, colour, height, shine, gloss, finish):
     n = np.dstack((-slope(1), slope(0), np.ones(height.shape)))
     put(colour, name + '.jpg')
     put((n / np.linalg.norm(n, axis=2)[..., None] * 0.5 + 0.5) * 255, name + '_norm.jpg')
+    shine = shine * gain * (8 / ((1 + finish[1] * gloss / 255) ** 4 + 2)) ** (1 / 2.2)        # a reflectance
     put(np.dstack((shine, shine, shine, np.broadcast_to(gloss, height.shape))), name + '_spec.png')
     stale = os.path.join(FOLDER, name + '_spec.jpg')
     if os.path.exists(stale):
         os.remove(stale)
     with open(os.path.join(FOLDER, name + '.mat'), 'w') as f:
-        f.write('{\n\tdiffusemap %s%s\n\troughness %g\n\thardness %g\n\tspecularity %g\n\tnormalmap %s%s_norm\n'
+        f.write('{\n\tdiffusemap %s%s\n\troughness %g\n\tspecularity %g\n\tnormalmap %s%s_norm\n'
                 '\tspecularmap %s%s_spec\n}\n' % ((M, name) + finish + (M, name, M, name)))
 
 
@@ -100,26 +101,26 @@ def paint_interior():
         ((2, 1, 1), plain(q, LEATHER, 4102, 34)),
         ((3, 1, 1), plain(q, LINEN, 4107, 26)),
     ), (2 * CELL, 4 * CELL))
-    save('interior', colour, height, shine, 150, (1.0, 1.0, 1.5))
+    save('interior', colour, height, shine, 150, (1.0, 1.5))
 
 
 def paint_panel():
     """The board: dark varnished wood, its grain across the cockpit."""
     colour, height, shine = wood((1024, 1024), BOARD, 4201, 16.0, 0.07)
-    save('panel', colour, height, shine, 170, (1.0, 1.5, 2.0))
+    save('panel', colour, height, shine, 170, (1.0, 2.0), gain=1.5)
 
 
 def paint_seat():
     """The pilot's seat: plain varnished wood, darker than the walls, where it was a bright orange."""
     colour, height, shine = wood((1024, 1024), SEAT, 4301, 12.0, 0.06)
-    save('seat', colour, height, shine, 150, (1.0, 1.5, 1.5))
+    save('seat', colour, height, shine, 150, (1.0, 1.5), gain=1.5)
 
 
 def paint_coaming():
     """The cockpits' padded rims: plain dark leather, where a black and white speckle read as gravel. Its faces tile the
     picture many times over, so it is plain."""
     colour, height, shine = plain((512, 512), LEATHER, 4401, 40)
-    save('coaming', colour, height, shine, 110, (1.0, 1.0, 1.25))
+    save('coaming', colour, height, shine, 110, (1.0, 1.25))
 
 
 def draw_dial(q, radius, low, high, step, minor, name, unit, fmt='%d', rest=0.0):
@@ -189,7 +190,7 @@ def draw_tachometer(q):
     return draw_dial(q, 0.44, 4, 16, 4, 1, 'Umdr.', 'x 100')
 
 
-def paint_dial(name, quarter, face, others, bezel=None, finish=(0.0, 2.0, 2.0), size=None):
+def paint_dial(name, quarter, face, others, bezel=None, finish=(0.0, 2.0), gain=2.0, size=None):
     """A dial's picture of four swatches: its face on `quarter` (column, row from the top), plain finishes on the
     others, which its case and fittings wear. `bezel` is the radius, in quarters, inside which the face lies in a rim."""
     size = size or Image.open(os.path.join(FOLDER, name + '.jpg')).size[0]
@@ -214,7 +215,7 @@ def paint_dial(name, quarter, face, others, bezel=None, finish=(0.0, 2.0, 2.0), 
             rim = np.hypot(xs - q / 2, ys - q / 2) > bezel * q
             c[rim], s[rim] = np.array((46.0, 46.0, 48.0)), 90
         colour[box], height[box], shine[box] = c, 0.15 * white, s
-    save(name, colour, height, shine, 150, finish)
+    save(name, colour, height, shine, 150, finish, gain)
 
 
 def paint_dials():
@@ -234,9 +235,9 @@ def paint_dials():
                        {(0, 0): BOARD, (1, 0): FACE, (0, 1): IRON}, bezel=0.37, size=1024)
     paint_dial('compass', (1, 1), draw_compass, {(0, 0): BOARD, (1, 0): (104.0, 80.0, 42.0), (0, 1): (44.0, 30.0, 20.0)})
     paint_dial('mag-switch', None, None, {(0, 0): BOARD, (1, 0): FACE, (0, 1): IRON, (1, 1): (84.0, 86.0, 88.0)},
-               finish=(1.0, 1.5, 2.0))
+               finish=(1.0, 2.0), gain=1.5)
     paint_dial('yoke', None, None, {(0, 0): SPRUCE, (1, 0): FACE, (0, 1): IRON, (1, 1): (84.0, 86.0, 88.0)},
-               finish=(1.0, 1.5, 2.0))
+               finish=(1.0, 2.0), gain=1.5)
 
 
 # The dials that the model drew twice and five times over: where each one's middle lies on the board (left, up), the

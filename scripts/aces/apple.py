@@ -146,8 +146,9 @@ def main():
                 img = Image.fromarray(fgtrees.dilate(np.array(sheet)))
             img.save(os.path.join(out, NAME + season + suffix + '.png'), optimize=True)
     with open(os.path.join(out, NAME + '.mat'), 'w') as fp:
-        fp.write('{\n\tdiffusemap mapobjects/trees/%s/%s\n\troughness %g\n\thardness 0\n'
+        fp.write('{\n\tdiffusemap mapobjects/trees/%s/%s\n\troughness %g\n'
                  '\tspecularity 0.163265\n\tsurface "alpha_test"\n\talpha_test 0.5\n}\n' % (NAME, NAME, fgtrees.ROUGHNESS))
+    Image.new('L', (8, 8), 0).save(os.path.join(out, NAME + '_spec.jpg'), quality=95)  # no highlight: a black specularmap
     write_obj(os.path.join(out, NAME + '.obj'))
     print(NAME, 'from', SOURCE)
 

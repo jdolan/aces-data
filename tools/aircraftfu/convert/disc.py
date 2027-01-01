@@ -26,7 +26,6 @@ spec.loader.exec_module(ac2obj)
 MAT = """{
 	diffusemap aircraft/%s/%s
 	roughness 0
-	hardness 0
 	specularity 0.163265
 	surface "blend_100"
 }
@@ -171,6 +170,7 @@ def main():
         Image.fromarray(np.clip(np.round(rgba), 0, 255).astype(np.uint8), 'RGBA').save(
             os.path.join(args.out, args.material + '.png'), optimize=True)
         open(os.path.join(args.out, args.material + '.mat'), 'w').write(MAT % (args.name, args.material))
+        Image.new('L', (8, 8), 0).save(os.path.join(args.out, args.material + '_spec.jpg'), quality=95)  # no highlight: black
 
         out = ['# %s: the propeller disc of %s, about the same hub as its propeller, by disc.py over '
                'tools/aircraftfu/convert/ac2obj.py' % (args.obj, args.name)]

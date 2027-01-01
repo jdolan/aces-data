@@ -58,7 +58,6 @@ QUALITY = 92
 MATERIAL = """{
 	diffusemap %s
 	roughness 1
-	hardness 1
 	specularity 0.5
 }
 """

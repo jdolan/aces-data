@@ -1,5 +1,6 @@
 """The Albatros B.II: what each of its parts is made of, and how each looks. See acsurfaces.py."""
 from common import CLASSES, RIDGE, COAMING
+from acmaterials import DIELECTRIC
 
 AIRCRAFT = 'albatros-b2'
 
@@ -73,26 +74,26 @@ SPLITS = [
          test=horns, rect=(3320, 1940, 3880, 2500), colour=(110, 112, 115), cls='fittings'),
 ]
 
-UNIFORM = {k: 0.6 for k in ('alt', 'asi', 'tach', 'turn', 'divers', 'fuelselector', 'pump')}
+UNIFORM = {k: DIELECTRIC for k in ('alt', 'asi', 'tach', 'turn', 'divers', 'fuelselector', 'pump')}
 
 # The cockpits' padded rims (interior/inttour), in leather of its own (acleather.py).
 RIMS = [dict(name='cockpit', material='interior', skin='interior', objects=r'/inttour$')]
 
 MATERIALS = [
-    (r'.*glass.*', dict(hardness=3.0, specularity=6.0)),
+    (r'.*glass.*', dict(specularity=6.0)),
     # the fabric and the parts that wear its picture, as Jay set them in the aircraft viewer
     # the fin, rudder and tailplane: the same maps at half the relief, which reads woolly on their small, flat faces
-    (r'texture_tail', dict(roughness=1.0, hardness=1.0, specularity=3.25)),
-    (r'texture(_[a-z]+)?', dict(roughness=2.0, hardness=1.0, specularity=3.25)),
-    (r'propeller', dict(roughness=0.75, hardness=1.25, specularity=2.5)),     # aircraft/albatros-b2/propeller.py
-    (r'belly', dict(roughness=1.0, hardness=1.0, specularity=3.25)),       # aircraft/albatros-b2/smooth.py
-    (r'exhaust', dict(roughness=0.5, hardness=0.35, specularity=1.0)),      # aircraft/albatros-b2/shared.py pipes() rewrites it
+    (r'texture_tail', dict(roughness=1.0, specularity=3.25)),
+    (r'texture(_[a-z]+)?', dict(roughness=2.0, specularity=3.25)),
+    (r'propeller', dict(roughness=0.75, specularity=2.5)),     # aircraft/albatros-b2/propeller.py
+    (r'belly', dict(roughness=1.0, specularity=3.25)),       # aircraft/albatros-b2/smooth.py
+    (r'exhaust', dict(roughness=0.5, specularity=1.0)),      # aircraft/albatros-b2/shared.py pipes() rewrites it
     (r'nose', {}),      # written whole by aircraft/albatros-b2/nose.py: left as it is
-    (r'alloy', dict(roughness=1.0, hardness=1.0, specularity=2.0)),        # aircraft/albatros-b2/shared.py alloy() rewrites it
-    (r'legs', dict(roughness=1.0, hardness=1.0, specularity=1.0)),         # aircraft/albatros-b2/shared.py legs() rewrites it
-    (r'cowl', dict(roughness=0.1, hardness=1.5, specularity=2.0)),     # the shared casting's picture, a gentler relief
-    (r'interior|panel|seat|compass', dict(hardness=2.0, specularity=1.5)),
-    (r'alt|asi|tach|turn|divers|fuelselector|pump', dict(hardness=2.0, specularity=2.0)),
-    (r'.*glass.*', dict(hardness=3.0, specularity=6.0)),
+    (r'alloy', dict(roughness=1.0, specularity=2.0)),        # aircraft/albatros-b2/shared.py alloy() rewrites it
+    (r'legs', dict(roughness=1.0, specularity=1.0)),         # aircraft/albatros-b2/shared.py legs() rewrites it
+    (r'cowl', dict(roughness=0.1, specularity=2.0)),     # the shared casting's picture, a gentler relief
+    (r'interior|panel|seat|compass', dict(specularity=1.5)),
+    (r'alt|asi|tach|turn|divers|fuelselector|pump', dict(specularity=2.0)),
+    (r'.*glass.*', dict(specularity=6.0)),
     COAMING,
 ]

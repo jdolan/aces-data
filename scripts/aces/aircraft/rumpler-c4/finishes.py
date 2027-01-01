@@ -41,7 +41,7 @@ COPPER, ENAMEL, STEEL, GUNSTEEL, RADIATOR = ('materials/copper', 'materials/enam
                                              painters.BLUED, 'materials/radiator')
 STOCK = ((29.0, 17.0, 10.0), (18.0, 10.0, 6.0))     # the guns' walnut
 COWL_PAINT = (76.0, 78.0, 62.0)          # the nose's dull olive-grey, as lozenge.py's and the museum's (photographs)
-COWL_FINISH = (1.0, 1.75, 2.25)         # painted sheet metal: roughness, hardness, specularity
+COWL_FINISH = (1.0, 2.25)         # painted sheet metal: roughness and specularity
 COWL_SIZE = (4096, 1344)                # the fuselage skin's metal band, at its own density (the band is 4096 x 1320)
 BAND_TOP = 2776                         # where that band starts in the fuselage's 4096 rows
 
@@ -240,7 +240,10 @@ def cowl(faces):
     shine[rivet] = 75
     colour = np.clip(colour, 0, 255)
     spinner(base)
-    write_material(FOLDER, M, 'cowl', colour, height, np.dstack((shine,) * 3), gloss, COWL_FINISH)
+    # the shine is a reflectance (carries the finish's old gain of 1.75)
+    write_material(FOLDER, M, 'cowl', colour, height, (np.dstack((shine,) * 3)) *
+                       np.expand_dims(1.75 * (8 / ((1 + 2.25 * gloss / 255) ** 4 + 2)) ** (1 / 2.2), -1),
+                   gloss, COWL_FINISH)
     return uvs
 
 
@@ -280,7 +283,7 @@ def move_cowl(path, faces_uv):
     return len(mine)
 
 
-STRUT_FINISH = (1.0, 1.5, 2.0)
+STRUT_FINISH = (1.0, 2.0)
 STRUT_TILE = (0.5, 0.25)        # metres along a strut, and round it, to one repeat of its picture (1024 x 512)
 STRUT_PAINT = (74.0, 78.0, 66.0)    # the museum's dull grey-green, far darker than it looks: the sun is strong
 
@@ -312,7 +315,8 @@ def strut():
     colour = np.array(STRUT_LOZENGE, float)[pick] * (1 + 0.03 * broad)[..., None]
     height = 0.12 * fibres + 0.1 * rings
     shine = 46 * (1 + 0.1 * broad)
-    write_material(FOLDER, M, 'strut', colour, height, np.dstack((shine,) * 3), 165.0 + 10 * broad, STRUT_FINISH)
+    # the shine is a reflectance (carries the finish's old gain of 1.5)
+    write_material(FOLDER, M, 'strut', colour, height, np.dstack((shine * 0.826,) * 3), 165.0 + 10 * broad, STRUT_FINISH)
 
 
 WIRE_TILE = (0.25, 0.012)      # metres along a wire, and round it, to one repeat of its picture (512 x 24)
@@ -323,7 +327,8 @@ def wire():
     h, w = 24, 512
     streak = noise((h, w), (0.6, 30), 2951)
     colour = np.array((64.0, 66.0, 70.0)) * (1 + 0.08 * streak)[..., None]
-    write_material(FOLDER, M, 'wire', colour, 0.4 * streak, np.dstack((np.full((h, w), 70.0),) * 3), 175.0, (0.8, 1.5, 2.0))
+    # the shine is a reflectance (carries the finish's old gain of 1.5)
+    write_material(FOLDER, M, 'wire', colour, 0.4 * streak, np.dstack((np.full((h, w), 70.0) * 0.780,) * 3), 175.0, (0.8, 2.0))
 
 
 def thin(part):
@@ -456,7 +461,7 @@ def lay_exhaust(places):
 
 
 PLY = 0.02                                      # the propeller's plies, in metres
-PROPELLER_FINISH = (0.75, 1.25, 3.0)
+PROPELLER_FINISH = (0.75, 3.0)
 
 
 def propeller(paths):
@@ -501,7 +506,10 @@ def propeller(paths):
         colour[plate & (d >= 1) & (d < 1.4)] *= 0.55
         colour[nut] = (64.0, 63.0, 60.0)
         height[nut] = 3 * (0.4 + painters.bump(d[nut]))
-    write_material(FOLDER, M, 'propeller', colour, height, np.dstack((shine,) * 3), gloss, PROPELLER_FINISH)
+    # the shine is a reflectance (carries the finish's old gain of 1.25)
+    write_material(FOLDER, M, 'propeller', colour, height, (np.dstack((shine,) * 3)) *
+                       np.expand_dims(1.25 * (8 / ((1 + 3 * gloss / 255) ** 4 + 2)) ** (1 / 2.2), -1),
+                   gloss, PROPELLER_FINISH)
 
 
 def spinner(base):
@@ -511,12 +519,14 @@ def spinner(base):
     # a plain coat: its faces are laid flat one by one, so any figure in the tile shows each face's edge
     colour = base * (1 + 0.006 * mottle)[..., None]
     shine = np.full((h, w), 50.0)
-    write_material(FOLDER, M, 'spinner', colour, 0.03 * mottle, np.dstack((shine,) * 3), np.full((h, w), 170.0), COWL_FINISH)
+    # the shine is a reflectance (carries the finish's old gain of 1.75)
+    write_material(FOLDER, M, 'spinner', colour, 0.03 * mottle, np.dstack((shine * 0.832,) * 3), np.full((h, w), 170.0), COWL_FINISH)
 
 
 def main():
     paths = sorted(glob.glob(os.path.join(FOLDER, '*.obj')))
-    painters.FINISH['cylinder'] = (1.0, 1.0, 1.5)         # the museum's are black enamel, dull; the AEG's shone
+    painters.FINISH['cylinder'] = (1.0, 1.5)         # the museum's are black enamel, dull; the AEG's shone
+    painters.GAIN['cylinder'] = 1.0
     for paint in (painters.cylinder, painters.crankcase, painters.gunjacket):
         paint()
     painters.gunstock(STOCK)

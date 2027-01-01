@@ -272,8 +272,7 @@ def audit(name):
     glare = []
     for n, mat in materials.items():
         if mat.specular and mat.diffuse and not mat.glass:
-            hard = float(mat.keys.get('hardness', 1))
-            bright = (min(np.median(picture(mat.specular)[..., :3].mean(2)) * hard / 255, 1.5)) ** 2.2
+            bright = (np.median(picture(mat.specular)[..., :3].mean(2)) / 255) ** 2.2
             tone = np.median(colour[material == n].mean(1))
             if bright > 0.3 and tone > 110 and n not in skins:
                 glare.append(n.split('/')[-1])

@@ -162,11 +162,13 @@ def make_maps(src, out):
     n.putalpha(255)
     n.save(os.path.join(out, 'hedge1_norm.png'), optimize=True)
     lum = np.asarray(diffuse.convert('L')).astype(np.float32) / 255
-    spec = np.dstack([np.full(lum.shape, 40, np.uint8), np.full(lum.shape, 40, np.uint8), np.full(lum.shape, 40, np.uint8),
-                      (70 + 150 * np.clip(lum * 3, 0, 1)).astype(np.uint8)])
+    gloss = (70 + 150 * np.clip(lum * 3, 0, 1)).astype(np.uint8)
+    # its reflectance: 40 of 255 times 0.3, with the exponent that the gloss and a specularity of 0.2 give
+    shine = np.round(40 * 0.3 * (8 / ((1 + 0.2 * gloss / 255) ** 4 + 2)) ** (1 / 2.2)).astype(np.uint8)
+    spec = np.dstack([shine, shine, shine, gloss])
     Image.fromarray(spec, 'RGBA').save(os.path.join(out, 'hedge1_spec.png'), optimize=True)
     with open(os.path.join(out, 'hedge1.mat'), 'w') as f:
-        f.write('{\n\tdiffusemap mapobjects/hedge/hedge1/hedge1\n\troughness 0.6\n\thardness 0.3\n\tspecularity 0.2\n'
+        f.write('{\n\tdiffusemap mapobjects/hedge/hedge1/hedge1\n\troughness 0.6\n\tspecularity 0.2\n'
                 '\tsurface "alpha_test"\n\talpha_test 0.5\n}\n')
 
 

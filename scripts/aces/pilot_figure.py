@@ -795,16 +795,17 @@ def goggles_textures(source):
 
     shine = 0.12 + 0.55 * load('Metallic', 'L', 1024) / 255.0
     gloss = 1.0 - load('Roughness', 'L', 1024) / 255.0
+    # the reflectance: the shine times 1.5, and the exponent that the gloss and a specularity of 4 give
+    shine = shine * 1.5 * (8 / ((1 + 4 * gloss) ** 4 + 2)) ** (1 / 2.2)
     spec = np.dstack([shine, shine, shine, gloss])
     Image.fromarray((spec * 255 + 0.5).astype(np.uint8), 'RGBA').save(PLAYER + '/goggles_spec.png')
 
-    # acmaterials.py triples the hardness, to the pilot's 1.5
     open(PLAYER + '/goggles.mat', 'w').write(
         '{\n\tdiffusemap players/pilot/goggles\n\tnormalmap players/pilot/goggles_norm\n'
-        '\tspecularmap players/pilot/goggles_spec\n\thardness 0.5\n\tspecularity 4\n}\n')
+        '\tspecularmap players/pilot/goggles_spec\n\tspecularity 4\n}\n')
     Image.new('RGBA', (16, 16), GLASS).save(PLAYER + '/glass.png')
     open(PLAYER + '/glass.mat', 'w').write(
-        '{\n\tdiffusemap players/pilot/glass\n\troughness 0\n\thardness 3\n\tspecularity 6\n\tsurface "blend_100"\n}\n')
+        '{\n\tdiffusemap players/pilot/glass\n\troughness 0\n\tspecularity 6\n\tsurface "blend_100"\n}\n')
     print('players/pilot: goggles, from %s/textures' % source)
 
 

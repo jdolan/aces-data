@@ -30,7 +30,7 @@ metals.py, acocclusion):
 **Tried, and no good:** shared `gunsteel` on the Vickers (flat light grey) and on wires (thick black cord); shared
 `casting` on the crankcase and undercarriage legs (white in the sun); spruce on the centre-section struts (they are
 metal tube); `fabric` detail at 6.0 (a smeared weave: 3.0 now); rib `ridge` at full scale (dark bands: 0.5 wings, 0.33
-tail); cowl aluminium at colour 86, hardness 1.5 (white); judging the wing tops' colour from a render (they are dark
+tail); cowl aluminium at colour 86, its reflectance carrying a gain of 1.5 (white); judging the wing tops' colour from a render (they are dark
 khaki in the skin; the sun lightens them).
 
 **Decisions that must survive:** photographs settle these. Cowling and nose panels bare dull aluminium (both originals,

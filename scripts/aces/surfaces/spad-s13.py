@@ -94,14 +94,14 @@ RIMS = [dict(name='cockpit', material='fuso', box=((0.85, 0.57, -0.29), (1.52, 0
 
 MATERIALS = [
     (r'nose(-[A-Za-z0-9_-]+)?', {}),            # the metal's own, which the detail recipe writes (acnose.py)
-    (r'ali(-[A-Za-z0-9_-]+)?', dict(hardness=2.0, specularity=1.5, roughness=WING_ROUGHNESS)),  # and its liveries'
-    (r'(stab|fuso)(-[A-Za-z0-9_-]+)?', dict(hardness=2.0, specularity=1.5)),     # and their liveries'
-    (r'dentro', dict(hardness=2.0, specularity=1.5)),
-    (r'cockpit', dict(hardness=3.0, specularity=2.0)),
-    (r'panel', dict(hardness=2.0, specularity=2.0)),
-    (r'propeller', dict(hardness=2.5, specularity=2.0)),
-    (r'fuso_glass', dict(hardness=3.0, specularity=6.0, roughness=0.0)),
-    (r'exhaust', dict(hardness=1.0, specularity=2.2, roughness=1.0)),      # finishes.py's own
-    (r'strut', dict(hardness=1.0, specularity=3.25, roughness=1.25)),      # the shared spruce's values
+    (r'ali(-[A-Za-z0-9_-]+)?', dict(specularity=1.5, roughness=WING_ROUGHNESS)),  # and its liveries'
+    (r'(stab|fuso)(-[A-Za-z0-9_-]+)?', dict(specularity=1.5)),     # and their liveries'
+    (r'dentro', dict(specularity=1.5)),
+    (r'cockpit', dict(specularity=2.0)),
+    (r'panel', dict(specularity=2.0)),
+    (r'propeller', dict(specularity=2.0)),
+    (r'fuso_glass', dict(specularity=6.0, roughness=0.0)),
+    (r'exhaust', dict(specularity=2.2, roughness=1.0)),      # finishes.py's own
+    (r'strut', dict(specularity=3.25, roughness=1.25)),      # the shared spruce's values
     COAMING,
 ]

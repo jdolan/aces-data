@@ -54,9 +54,9 @@ MOVES = {
 # at Trento are (photos/fokker-d8/trento-nose-propeller-undercarriage.jpg), not the cowl's olive, which the
 # conversion gave them and which the sun turned yellow.
 OLIVE = (56, 63, 54)
-FINISH = dict(roughness=1, hardness=1.5, specularity=3)
-# The propeller's roughness, and the hardness and specularity that Jay saved for it.
-PROPELLER = (1.0, 1.0, 3.25)
+FINISH = dict(roughness=1, specularity=3)
+# The propeller's roughness, and the specularity that Jay saved for it.
+PROPELLER = (1.0, 3.25)
 # the conversion's materials of one colour, which the shared cast metal replaces
 FLAT = ('iron', 'alloy')
 
@@ -81,13 +81,12 @@ def paint():
     flat[:] = (128, 128, 255)
     Image.fromarray(flat, 'RGB').save(base + '_norm.jpg', quality=92)
     spec = np.zeros((size, size, 4), np.uint8)
-    spec[..., :3] = np.round(92 + 10 * cloud)[..., None]
+    spec[..., :3] = np.round(55.0 + 6.0 * cloud)[..., None]      # a reflectance
     spec[..., 3] = 150
     Image.fromarray(spec, 'RGBA').save(base + '_spec.png')
     with open(base + '.mat', 'w') as f:
-        f.write('{\n\tdiffusemap %s\n\troughness %g\n\thardness %g\n\tspecularity %g\n\tnormalmap %s_norm\n'
-                '\tspecularmap %s_spec\n}\n' % (TUBE, FINISH['roughness'], FINISH['hardness'],
-                                                 FINISH['specularity'], TUBE, TUBE))
+        f.write('{\n\tdiffusemap %s\n\troughness %g\n\tspecularity %g\n\tnormalmap %s_norm\n'
+                '\tspecularmap %s_spec\n}\n' % (TUBE, FINISH['roughness'], FINISH['specularity'], TUBE, TUBE))
 
 
 def propeller():
@@ -95,6 +94,7 @@ def propeller():
     painters = shared_painters()
     painters.PLY = 0.017                             # finer plies: at 0.03 seven broad stripes read as a zebra's
     painters.FINISH = dict(painters.FINISH, propeller=PROPELLER)
+    painters.GAIN = dict(painters.GAIN, propeller=1.0)
     painters.propeller([os.path.join(FOLDER, 'propeller.obj'), os.path.join(FOLDER, 'propeller-hub.obj')], WOODS)
     # The wood lighter and more golden than walnut: the propeller at Trento and Old Rhinebeck's are
     # honey-coloured, varnished (photos/fokker-d8/trento-nose-propeller-undercarriage.jpg). The steel plates keep
@@ -138,7 +138,7 @@ def skid():
     """The tail skid, which wore the shared spruce and read as flat orange: ash of its own, varnished, the
     propeller's honey, its grain along it. It is painted near black, for the grain, then coloured as wood."""
     painters = shared_painters()
-    painters.FINISH = dict(painters.FINISH, skid=(1.0, 1.0, 2.5))
+    painters.FINISH = dict(painters.FINISH, skid=(1.0, 2.5))
     painters.skid(SKID)
     file = os.path.join(FOLDER, 'skid.jpg')
     rgb = np.asarray(Image.open(file).convert('RGB')).astype(np.float32) * np.array((4.3, 3.2, 1.9), np.float32)

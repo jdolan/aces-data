@@ -37,7 +37,7 @@ grey-green cloth); any relief on the cowl (the normal map's JPEG blocks show in 
 fitting rib spans affinely per island (1.3 m wrong: do it per face); sliding the compass sideways only (it still
 overhangs by perspective); wires ended at the nearest skin (ends inside the thin wing came out underneath).
 
-**Decisions that must survive:** turned metal on the cowl, not plain (Orchestrator, for Jay); cowl albedo 128,130,132, 44 looping strokes of 16 to 26 cm, a sixth in colour, `cowl.mat` roughness 0.5, hardness 2, specularity 2.5; clear glass 238,242,244; wheel covers
+**Decisions that must survive:** turned metal on the cowl, not plain (Orchestrator, for Jay); cowl albedo 128,130,132, 44 looping strokes of 16 to 26 cm, a sixth in colour, `cowl.mat` roughness 0.5, specularity 2.5; clear glass 238,242,244; wheel covers
 cream 204,190,160; lining 112,93,62; floor 58,44,32; `RIB_LIMIT = 24.0`; `PATCHES = 2`, `OIL = 0.3`, grime 0.15, `FADE_AMOUNT = 0.15`, `WEAR = 0.5`; linen cream 192,176,140, weave 0.005 at period 2; the
 band follows the replicas (the original 210/16 has rivets but no strap). No second livery exists.
 

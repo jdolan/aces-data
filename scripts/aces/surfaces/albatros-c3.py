@@ -70,24 +70,24 @@ TEXTURES = {
 }
 
 MATERIALS = [
-    (r'(albatros_ciii_f|albatros_ciii_w)(-[A-Za-z0-9_-]+)?', dict(hardness=2.0, specularity=1.5)),     # and the livery's
-    (r'wood2', dict(hardness=2.0, specularity=1.5)),
+    (r'(albatros_ciii_f|albatros_ciii_w)(-[A-Za-z0-9_-]+)?', dict(specularity=1.5)),     # and the livery's
+    (r'wood2', dict(specularity=1.5)),
     # the roughness of each as Jay saved it from the aircraft viewer, which a rebuild would set to ROUGHNESS
-    (r'mercedes160', dict(roughness=3.0, hardness=2.0, specularity=1.5)),
-    (r'spandau', dict(hardness=3.0, specularity=2.5)),
-    (r'parabellum', dict(roughness=1.87, hardness=3.0, specularity=2.5)),
+    (r'mercedes160', dict(roughness=3.0, specularity=1.5)),
+    (r'spandau', dict(specularity=2.5)),
+    (r'parabellum', dict(roughness=1.87, specularity=2.5)),
     # as Jay set them in the aircraft viewer, ahead of the fittings' rule
-    (r'ammochute', dict(roughness=3.17, hardness=2.5, specularity=2.0)),
-    (r'gunbarrelholes', dict(roughness=1.0, hardness=2.5, specularity=2.0)),
-    (r'ringsight', dict(roughness=0.87, hardness=1.0, specularity=2.0)),                # black (acringsight.py)
+    (r'ammochute', dict(roughness=3.17, specularity=2.0)),
+    (r'gunbarrelholes', dict(roughness=1.0, specularity=2.0)),
+    (r'ringsight', dict(roughness=0.87, specularity=2.0)),                # black (acringsight.py)
     # the small fittings' textures: the radiator's, the elevator horns', the throttle's, the cabanes', the sight, the
     # guns' barrel jackets and the wires
-    (r'albd2_f|aviatic-bii|ammochute|gunbarrelholes|arame_1', dict(roughness=0.0, hardness=2.5, specularity=2.0)),
+    (r'albd2_f|aviatic-bii|ammochute|gunbarrelholes|arame_1', dict(roughness=0.0, specularity=2.0)),
     # finishes.py's own: the grey-green paint, the exhaust's burnt steel, the airscrew
-    (r'greygreen', dict(roughness=1.0, hardness=1.5, specularity=3.0)),
-    (r'manifold', dict(roughness=1.0, hardness=1.0, specularity=1.5)),
-    (r'propeller', dict(roughness=0.75, hardness=1.25, specularity=3.0)),
-    (r'radiator', dict(roughness=1.25, hardness=2.5, specularity=2.0)),             # radiator.py's
-    (r'radiator_case', dict(roughness=1.5, hardness=2.5, specularity=2.25)),
-    (r'.*glass.*', dict(hardness=3.0, specularity=6.0)),
+    (r'greygreen', dict(roughness=1.0, specularity=3.0)),
+    (r'manifold', dict(roughness=1.0, specularity=1.5)),
+    (r'propeller', dict(roughness=0.75, specularity=3.0)),
+    (r'radiator', dict(roughness=1.25, specularity=2.0)),             # radiator.py's
+    (r'radiator_case', dict(roughness=1.5, specularity=2.25)),
+    (r'.*glass.*', dict(specularity=6.0)),
 ]

@@ -7,6 +7,7 @@ to flat (target/aces/docs/models-albatros-d5.txt)."""
 import os
 import numpy as np
 from common import CLASSES, ridge, COAMING
+from acmaterials import DIELECTRIC
 
 AIRCRAFT = 'albatros-d5'
 
@@ -119,20 +120,20 @@ SKINS = {
 # The plates where the centre-section struts meet the upper wing sample a grey square of their own.
 REGIONS = [dict(skin='wings_right', rect=(1930, 40, 2048, 170), cls='fittings')]
 
-UNIFORM = {'ias': 0.5, 'instruments': 0.6}
+UNIFORM = {'ias': DIELECTRIC, 'instruments': DIELECTRIC}
 
 # The cockpit's padded rim, in leather of its own (acleather.py).
 RIMS = [dict(name='cockpit', material='parts', box=((0.45, 0.52, -0.42), (1.25, 0.84, 0.43)))]
 
 MATERIALS = [
-    (r'(wings_left|wings_right|fuselage)(-[A-Za-z0-9_-]+)?', dict(hardness=2.0, specularity=1.5)),
-    (r'parts|cockpit', dict(hardness=2.0, specularity=1.5)),
-    (r'wheels', dict(hardness=2.0, specularity=1.5)),
-    (r'propeller', dict(hardness=2.5, specularity=2.0)),
+    (r'(wings_left|wings_right|fuselage)(-[A-Za-z0-9_-]+)?', dict(specularity=1.5)),
+    (r'parts|cockpit', dict(specularity=1.5)),
+    (r'wheels', dict(specularity=1.5)),
+    (r'propeller', dict(specularity=2.0)),
     # flat, as they ship: their normal maps are not drawn
-    (r'ias|instruments', dict(hardness=2.0, specularity=2.0, roughness=0)),
-    (r'screen_glass', dict(hardness=3.0, specularity=6.0, roughness=0)),
+    (r'ias|instruments', dict(specularity=2.0, roughness=0)),
+    (r'screen_glass', dict(specularity=6.0, roughness=0)),
     # the struts' and wheel covers' paint, which aircraft/albatros-d5/finishes.py makes
-    (r'greygreen', dict(roughness=1, hardness=1.5, specularity=3.0)),
+    (r'greygreen', dict(roughness=1, specularity=3.0)),
     COAMING,
 ]
