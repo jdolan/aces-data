@@ -23,7 +23,7 @@
     "water_margin": 2,
     "water_depth": 10
   },
-  "keys": {"key": [["fog_horizon", "8192 24576"], ["cloud_base", 2300], ["cloud_top", 3200], ["block_size", 1024]]},
+  "keys": {"key": [["fog_horizon", "8192 24576"], ["cloud_base", 2300], ["cloud_top", 3200]]},
   "ruins": {
     "village_radius": 180,
     "village_density": 0.9,
