@@ -64,7 +64,9 @@ nothing.
 - **Not good yet:** Beaulieu's two blues are one paint to `clean`, being of one hue: the edge between them is a
   soft gradient where the shipped sheet has a line, and a few squares show faintly beside it, forward of the
   emblem; Gabriel's fuselage crosses lie on its streaks, which are no plain coat, and keep their stepped edges
-  and the model's print in their white; the skulls' grey shade under the jaw went with the squares; the small
+  and the model's print in their white; a dark wedge stays at the forward foot of the fin, smaller than it
+  was: its texels are stretched ones at the sheet's seam, and not the black check that `sheet` now paints out
+  there; the skulls' grey shade under the jaw went with the squares; the small
   outlined boxes low on each side are the model's own stencils, and stay; the default's lozenge fin keeps the
   ghost of the serial; a few specks of paint are left on the lozenge of Gabriel's and Hantelmann's wings; the
   ply's teeth shine much on the Dutch green seen from above; the author's normal map has no lacing seam nor
