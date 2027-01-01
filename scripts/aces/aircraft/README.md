@@ -161,3 +161,7 @@ they have been through `ac2obj.py` into `raw/` in the sources folder.
 sets the ctypes signature the package leaves out). Read its docstring: what goes, what is fused, what it keeps. An
 aircraft whose materials need more deleted than the common patterns names it in `EXTRA`.
 `~/Coding/aces-sources/lod/lodview.py` (blender -b -P) draws the full and the low aircraft side by side at 1 km.
+
+## Wires and struts in the distant models
+
+`lodwires.py` takes the wires (flying, landing, bracing and control wires), control horns, turnbuckles and collapsed wire sheets out of every `-lod.obj` and `-lod2.obj`, by the thickness, length and material of each loose piece; run it after `lod.py` and `lod2blender.py`. `lodstruts.py` puts back, from the full model, the struts and undercarriage legs that the simplifying lost, for the aircraft named in its `AIRCRAFT`.

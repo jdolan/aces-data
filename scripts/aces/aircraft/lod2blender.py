@@ -35,7 +35,7 @@ for a in args:
 
 import numpy as np
 
-STRUT = ['*spruce*', '*steelwork*', '*wood*', '*strut*', '*rubber*', '*disc*', '*roundel*', '*cross*']
+STRUT = [p for p in os.environ.get('LOD2_STRUT', '').split(',') if p] + ['*spruce*', '*steelwork*', '*wood*', '*strut*', '*rubber*', '*disc*', '*roundel*', '*cross*']
 SECTIONS = 20
 SIDES = 8
 
