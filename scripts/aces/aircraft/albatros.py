@@ -717,6 +717,15 @@ def undersides(b, mask, cell=0.03):
     return ndimage.median_filter(out, 9) & mask
 
 
+def faced(b, mask):
+    """Turns the normals of `mask`'s texels to the side of the part that they lie on. A part that is drawn from both
+    sides has each texel twice, and the bake keeps whichever face came last: the Albatros D.Va's left aileron came
+    out as patches that looked up and patches that looked down, and its linen as crumpled foil, for `flying` took
+    every patch's outline for an edge of the cloth."""
+    wrong = mask & ((b.N[..., 1] < 0) != undersides(b, mask))
+    b.N[wrong] *= -1
+
+
 def pinned(along, ribs, edge, true, pitch=0.04):
     """Plywood on a flat frame: a row of pins along each rib (`ribs`: each texel's distance from the nearest, or
     None), and one round its edge."""

@@ -67,6 +67,11 @@
 {
 	tier 1
 	name flanders
+	scenario campaign-britain-1917-07-31
+}
+{
+	tier 1
+	name flanders
 	scenario campaign-britain-1917-09-23
 }
 {
@@ -83,6 +88,16 @@
 	tier 1
 	name cappy
 	scenario campaign-britain-1918-04-21
+}
+{
+	tier 1
+	name cappy
+	scenario campaign-britain-1918-08-09
+}
+{
+	tier 1
+	name cappy
+	scenario campaign-britain-1918-09-01
 }
 {
 	tier 1

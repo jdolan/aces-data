@@ -107,6 +107,26 @@ def worldspawn(message, brief, weather, airmen=AIRMEN, **mission):
     return ent('worldspawn', **keys)
 
 
+def traffic(map_name, comment, **keys):
+    """The vehicles of the map's `_traffic.ent` that the comment `// <comment>` heads, each given the keys: a column or a
+    train that the mission is about, which counts toward its objective."""
+    text = open(os.path.join(ROOT, map_name, '_traffic.ent')).read()
+    start = text.index('// %s\n' % comment)
+    end = text.find('\n// ', start + 1)
+    block = text[start:end if end != -1 else len(text)].rstrip('\n') + '\n'
+    for key, value in keys.items():
+        block = block.replace('\n}\n', '\n\t"%s" "%s"\n}\n' % (key, value))
+    return block
+
+
+def marked(text, target, **keys):
+    """The aerodrome entities `text` holds, the one whose targetname is `target` given the keys."""
+    text, count = re.subn(r'("targetname" "%s"\n)' % target,
+                          lambda m: m.group(1) + ''.join('\t"%s" "%s"\n' % item for item in keys.items()), text)
+    assert count == 1, target
+    return text
+
+
 SPOT = dict(spawnflags=2, points=5)
 
 MISSIONS = {}
@@ -762,6 +782,127 @@ low: they have brought machine guns too.''',
     + ent('func_balloon_team1', origin='-4400 3300 1500', angle=190, height=800)
     + ent('func_balloon_team2', origin='3600 -5200 1500', angle=170, height=800),
 ], parts=('_world', '_landmarks', '_ambience', '_vegetation'), flak=True)
+
+
+# 31 July 1917: the first day of Third Ypres, low, with bombs, against a German field and the lorries that leave it
+
+MISSIONS['campaign-britain-1917-07-31'] = dict(map='flanders', header='''// Flanders, 31 July 1917: a mission of the British campaign, on flanders.
+//
+// At ten to four on the morning of the 31st of July 1917 the Fifth Army went over north of Ypres, in rain and low cloud, and
+// the Royal Flying Corps flew low over the battle, in contact patrols and against the roads behind it. Squadrons with
+// Camels bombed the German fields from which the counter-attack aircraft came, and the lorries that brought the
+// reserves up.
+//
+// The player, in a Camel with bombs, closes the German field at Hollebeke, with the lorries that leave it, for three of
+// these, and lands. The mission, its place and its times are ours.
+''', body=lambda: [
+    worldspawn('Hollebeke: 31 July 1917', '''The infantry went over at ten to four, and the
+Germans are bringing their reserves up by lorry
+from Hollebeke, and their scouts from its field.
+Load bombs. Close the field, and shoot up the
+lorries that leave it: three of the four will
+do. Then land at a field of ours.''',
+               dict(time_limit=20, season='summer', time='07:10', sky='overcast', wind_speed=5, wind_angle=90,
+                    wind_gust=2, wind_turbulence=1, clouds=0.7, cloud_base=1500, cloud_top=2100, cloud_seed=731),
+               mission_objective='Hollebeke', mission_home=1, mission_livery='default'),
+    ent('func_objective', name='Hollebeke', count=3)
+    + '// the player starts in the air behind Ypres, and lands at Vlamertinge or any field of ours\n'
+    + air_start('team1', 'camels', 'Air start, the Camels', -5600, -1800, 1300, 'sopwith-camel', 330, 3),
+    marked(aerodromes('flanders', {'f3': 'sopwith-camel'}), 'g1', objective='Hollebeke', health=600),
+    '// the lorries that leave the field, which count toward the objective, as the field does\n'
+    + traffic('flanders', 'the convoy from Hollebeke', objective='Hollebeke'),
+    '// our other Camels, which hunt, and the scouts that the German field sends up, and a kite balloon each\n'
+    + air_start('team1', 'no_70', 'Air start, No. 70', -6500, 800, 1600, 'sopwith-camel', 340, 4)
+    + air_start('team2', 'jasta_26', 'Air start, Jasta 26', 1200, -5400, 1800, 'albatros-d5', 160, 4)
+    + air_start('team2', 'jasta_11', 'Air start, Jasta 11', 2600, -2400, 2000, 'albatros-d5', 190, 4)
+    + flight('No. 70', 'Air start, No. 70', 'sopwith-camel', 4, ' '.join(['airmen-britain'] * 4), delay=30)
+    + flight('Jasta 26', 'Air start, Jasta 26', 'albatros-d5', 4, ' '.join(['airmen-germany'] * 4), delay=60)
+    + flight('Jasta 11', 'Air start, Jasta 11', 'albatros-d5', 4, ' '.join(['airmen-germany'] * 4), delay=240)
+    + ent('func_balloon_team1', origin='-6200 -4200 1000', angle=190, height=700)
+    + ent('func_balloon_team2', origin='1800 -4200 1000', angle=170, height=700),
+], parts=('_world', '_landmarks', '_vegetation'), flak=True)
+
+
+# 9 August 1918: the day after Amiens, low, against the columns on the roads east of the Somme
+
+MISSIONS['campaign-britain-1918-08-09'] = dict(map='cappy', header='''// The Somme, 9 August 1918: a mission of the British campaign, on cappy.
+//
+// On the 8th of August 1918 the Fourth Army attacked east of Amiens and broke the German line, and the Royal Air Force
+// flew low all the next day over the roads behind it: the squadrons of the Fifth Brigade bombed and machine-gunned the
+// columns and the Somme crossings, in the Camels' work of the last year of the war.
+//
+// The player, in a Camel, shoots up the German columns on the roads out of Cappy and Cartigny, five of the six
+// lorries, and lands. The mission, its place and its times are ours.
+''', body=lambda: [
+    worldspawn('The Road East: 9 August 1918', '''The Germans are falling back, and their
+lorries are on the roads out of Cappy and
+Cartigny, two columns of three. Go down
+after them: they will not have much to
+shoot back with but rifles. Five of the
+six will do. Their Fokkers will come,
+so keep an eye up. Then land at a field of ours.''',
+               dict(time_limit=20, season='summer', time='09:10', sky='clear', wind_speed=3, wind_angle=270, wind_gust=1,
+                    wind_turbulence=0.7, clouds=0.3, cloud_base=2300, cloud_top=2900, cloud_seed=809),
+               mission_objective='Column', mission_home=1, mission_livery='default'),
+    ent('func_objective', name='Column', count=5)
+    + '// the player starts in the air over our side of the river\n'
+    + air_start('team1', 'camels', 'Air start, the Camels', -1800, -1200, 1500, 'sopwith-camel', 0, 3),
+    aerodromes('cappy', {'bertangles': 'sopwith-camel', 'vert_galant': 'sopwith-camel'}),
+    '// the two columns, which count toward the objective\n'
+    + traffic('cappy', 'the convoy from Cappy', objective='Column')
+    + traffic('cappy', 'the convoy from Cartigny', objective='Column'),
+    '// our Camels, which hunt, and the Fokkers that come for them, late\n'
+    + air_start('team1', 'no_46', 'Air start, No. 46', -2600, 1600, 1700, 'sopwith-camel', 340, 4)
+    + air_start('team2', 'jasta_top', 'Air start, the Fokkers', 4400, 200, 2600, 'fokker-d7', 190, 4)
+    + air_start('team2', 'jasta_low', 'Air start, the second Fokkers', 3800, -2600, 2200, 'fokker-d7', 170, 4)
+    + flight('No. 46', 'Air start, No. 46', 'sopwith-camel', 4, ' '.join(['airmen-britain'] * 4), delay=20)
+    + flight('the Fokkers', 'Air start, the Fokkers', 'fokker-d7', 4, ' '.join(['airmen-germany'] * 4), delay=150)
+    + flight('the second Fokkers', 'Air start, the second Fokkers', 'fokker-d7', 4, ' '.join(['airmen-germany'] * 4),
+             delay=330)
+    + ent('func_balloon_team1', origin='-4200 1600 1000', angle=180, height=800)
+    + ent('func_balloon_team2', origin='4200 0 1000', angle=180, height=800),
+], parts=('_world', '_landmarks', '_ambience', '_vegetation'), flak=True)
+
+
+# 1 September 1918: Peronne falls, and their supply train and the balloon that watches its line
+
+MISSIONS['campaign-britain-1918-09-01'] = dict(map='cappy', header='''// The Somme, 1 September 1918: a mission of the British campaign, on cappy.
+//
+// The Australians took Mont St Quentin and Peronne on the 1st and 2nd of September 1918, and the German army behind
+// them went back to the Hindenburg Line, its railways crowded and its kite balloons up to watch the roads. The Royal
+// Air Force attacked both.
+//
+// The player, in an S.E.5a, shoots up the train on the railway east of Peronne and the kite balloon that watches its
+// line, three of the four, and lands. The mission, its place and its times are ours.
+''', body=lambda: [
+    worldspawn('The Railway: 1 September 1918', '''Peronne is ours, and the Germans are going
+back by the railway east of it. Their train is
+coming up the line with a kite balloon watching
+it. Bring the balloon down and shoot the train
+to pieces, locomotive and trucks: any three of the
+four. Fokkers will be about. Then land at a field
+of ours.''',
+               dict(time_limit=20, season='autumn', time='08:40', sky='clear', wind_speed=4, wind_angle=270, wind_gust=1,
+                    wind_turbulence=0.8, clouds=0.35, cloud_base=2500, cloud_top=3100, cloud_seed=901),
+               mission_objective='Railway', mission_home=1, mission_livery='default'),
+    ent('func_objective', name='Railway', count=3)
+    + '// the player starts in the air over the river\n'
+    + air_start('team1', 'se5as', 'Air start, the S.E.5as', 200, -2600, 1800, 'raf-se5a', 0, 3),
+    aerodromes('cappy', {'bertangles': 'raf-se5a', 'vert_galant': 'raf-se5a'}),
+    '// their train, from the end of the line, with its kite balloon by the line, which both count toward the objective\n'
+    + traffic('cappy', 'the east line, from its end at east1', objective='Railway')
+    + ent('func_balloon_team2', origin='5000 -4300 1000', angle=180, height=800, objective='Railway'),
+    '// our S.E.5as, which hunt, and the Fokkers that rise from the German fields, late\n'
+    + air_start('team1', 'no_56', 'Air start, No. 56', -2600, -400, 1900, 'raf-se5a', 350, 4)
+    + air_start('team2', 'jasta_a', 'Air start, the Fokkers', 5200, -1800, 2400, 'fokker-d7', 190, 4)
+    + air_start('team2', 'jasta_b', 'Air start, the second Fokkers', 4600, 1800, 2200, 'fokker-d7', 200, 4)
+    + flight('No. 56', 'Air start, No. 56', 'raf-se5a', 4, ' '.join(['airmen-britain'] * 4), delay=20)
+    + flight('the Fokkers', 'Air start, the Fokkers', 'fokker-d7', 4, ' '.join(['airmen-germany'] * 4), delay=120)
+    + flight('the second Fokkers', 'Air start, the second Fokkers', 'fokker-d7', 4, ' '.join(['airmen-germany'] * 4),
+             delay=300)
+    + ent('func_balloon_team1', origin='-4200 1600 1000', angle=180, height=800),
+], parts=('_world', '_landmarks', '_ambience', '_vegetation'), flak=True)
+
 
 
 def write(name):
