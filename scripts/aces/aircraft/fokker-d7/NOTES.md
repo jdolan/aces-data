@@ -22,7 +22,7 @@ head what it draws and why. Run it from the checkout, last of all:
 
     ~/Coding/quetoo/src/tools/.venv/bin/python3 -I -B scripts/aces/aircraft/fokker-d7/relief.py
 
-It takes a little over a minute, and needs numpy, scipy, Pillow and OpenCV (the Camel's relief.py, whose tools it
+It takes three minutes the first time and one after, and needs numpy, scipy, Pillow and OpenCV (the Camel's relief.py, whose tools it
 uses, imports it). It writes the hull's and the wings' normal maps, a specular map and a material for each of
 their liveries, and once, by a stamp (`relief.json` beside the maps), each livery's colour: a second run changes
 nothing.
@@ -42,9 +42,18 @@ nothing.
   3.6% (the radiator's core, the tail's fittings and horns); `cockpit` 37%, 15%, 16% (the tank, tubes and controls,
   among wood, leather and the cloth's inner face); `floaters` under 0.1%. `engine` and `gun` keep `surface "metal"`;
   the gun's sheet also holds the cartridge belts.
-- **Not good yet:** Goering's white still shows a trace of the squares in a low light, and of Mimmi. on the upper
-  wing; the fuselage keeps a few thin dark lines where the author drew the frame; the wings' undersides were looked
-  at from few angles; the engine, guns and cockpit were judged from the nose and the rear quarter only, as the
-  viewer's camera does not come closer than the upper wing.
+- **The liveries' colour:** the model's own scheme (checks, the fin's serial and cross, Mimmi.) showed through
+  every livery painted over it. A plain coat is now its paint's clean colour with the weave (`clean`), lozenge and
+  Gabriel's streaks have the squares divided out (`unchecked`), and the painter's thin lines on the lozenge are
+  gone (`overspray`). The first day's version brought a white fin toward the red of the sides about it: each paint
+  is measured by itself now. When this is changed, compare each livery with the shipped one by numbers (hue moved
+  by more than 0.1, patch by patch) and look at every patch.
+- **The maps' files:** `hull_norm.png` (1.7 MB) and `wings_norm.png` (1.9 MB), every value odd, and specular maps
+  with even values, 25 MB in all for the 18 of them: the game's BC7 keeps such texels whole.
+- **Not good yet:** Gabriel's orange tail keeps a trace of the squares, as its fuselage is not made plain; the
+  default's lozenge fin keeps the ghost of the serial; a few specks of paint are left on the lozenge of Gabriel's
+  and Hantelmann's wings; the ply's teeth shine much on the Dutch green seen from above; a lighter diamond stays in
+  the fuselage cross of Udet's; the engine, guns and cockpit were judged from the nose and the rear quarter only.
 - Pictures: `aces-sources/pictures/relief/fokker-d7/` (before-NN and after-NN, the same twenty views, ten of the
-  default and ten of the liveries; n28-NN, the Nieuport 28 at the first ten; d7f-NN, the D.VIIF).
+  default and ten of the liveries; look-NN, both sides and the top of the default and each livery; n28-NN, the
+  Nieuport 28 at the first ten; d7f-NN, the D.VIIF).

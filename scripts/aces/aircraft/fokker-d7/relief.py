@@ -29,13 +29,26 @@ from the liveries in lozenge, and kept in src/aces/aircraft/fokker-d7/paint/, so
 Tapes and rubbed crests shine, hollows are dull; a fuselage's flat side is duller than the rest, or it mirrors the
 sun all at once.
 
-The model came in a black and white check (the livery mimmi), and every other livery was painted over it by
-scripts/aces/liveries/fokker-d7.py, which kept the light and dark of what it covered: each showed the checks through
-its paint, as squares with a dark rim, in its colour and in its gloss. `unchecked` takes them out of the colour, in every livery but mimmi.
+The model came in a black and white check (the livery mimmi), with a serial and a cross on its fin and Mimmi. across
+its upper wing, and every other livery was painted over it by scripts/aces/liveries/fokker-d7.py, which kept the light
+and dark of what it covered: each showed the model's scheme through its paint, in its colour and in its gloss. Here
+it is taken out of the colour, in every livery but mimmi:
+- where a livery has a plain coat (`painted_over`; the rudder's white in every livery), the coat is its paint's own
+  clean colour, each paint by itself, with the cloth's fine weave (`clean`): the squares, the serial, the thin dark
+  lines where the model drew its frame, and Mimmi. go, and a cross or a letter stays, being a paint of its own;
+- where it is lozenge, or brushed in streaks that are meant to show (STREAKED: Gabriel's fuselage), the squares'
+  light and dark are divided out, each paint against its own median (`unchecked`);
+- the thin lines of a livery's paint that lie on its lozenge, where the painter took the lozenge's navy for the
+  struts', take the lozenge's colour (`overspray`).
+A fault of this script's first day is why each paint is measured by itself: a white fin among red sides was brought
+toward the red. Compare every livery's new colour with the shipped one by numbers when this is changed.
 
 What is kept, and from where: the author's normal maps, src/aces/aircraft/fokker-d7/<skin>_norm.jpg, at the
 roughness that Jay set for each material (hull 2, wings 8: both are in the maps now, at roughness 1), and the
 specular maps as they shipped before this script, src/aces/aircraft/fokker-d7/shipped/, for all that is no cloth.
+The normal maps are PNGs with every value odd, and the specular maps' values are even, for the game's BC7 (the
+Albatros's save_normals in aircraft/albatros.py says why): that, and its flattening of slopes under a degree, moves no
+texel of the normal maps by more than two steps, and 97% of the hull's by one at most.
 
 The diffuse maps are changed once: a stamp (relief.json) says which are done, and a second run changes nothing.
 """
@@ -43,6 +56,7 @@ import importlib.util, json, os, sys
 import numpy as np
 from PIL import Image
 from scipy import ndimage
+from scipy.cluster.vq import kmeans2
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, '..', '..'))
@@ -53,6 +67,9 @@ _spec = importlib.util.spec_from_file_location('camel_relief', os.path.join(HERE
 camel = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(camel)
 Field, digest, nearest, CLOTH = camel.Field, camel.digest, camel.nearest, camel.CLOTH
+_spec = importlib.util.spec_from_file_location('albatros', os.path.join(HERE, '..', 'albatros.py'))
+albatros = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(albatros)
 
 ROOT = os.path.normpath(os.path.join(HERE, '..', '..', '..', '..'))
 DIRECTORY = os.path.join(ROOT, 'target', 'aces', 'models', 'aircraft', 'fokker-d7')
@@ -66,6 +83,8 @@ CHECKED = 'mimmi'                       # the livery that is the model's own che
 # The liveries whose cloth on a sheet is lozenge, as the default's is: the wings of Hantelmann's, whose undersides are
 # in the upper surfaces' lozenge, where the default's are in the lower surfaces'.
 LOZENGE_LIVERIES = {'hull': (), 'wings': ('hantelmann', )}
+# The liveries whose coat on a sheet is brushed in streaks, which are meant to show: Gabriel's fuselage.
+STREAKED = {'hull': ('gabriel', ), 'wings': ()}
 # The roughness that each material had: the author's maps are kept at it where they are kept whole.
 WAS = {'hull': 2.0, 'wings': 8.0}
 # and how much of the author's map stays on the cloth: the ribs' bars on the wings, and on the fuselage a hint of
@@ -210,46 +229,122 @@ def checks(source, region):
     return np.where(region, key, -1), 6 * 20 * 20 * 8
 
 
-def unchecked(img, key, count, least=150, most=(0.72, 1.5)):
-    """A livery's colour without the checks that show through it. The liveries' painter and the wear laid over them
-    both took their light and dark from the checked source, each in a way of its own; so what the checks left is
-    measured in the livery itself: the median brightness of all its texels that lie alike in their squares (`key`),
-    against the median of the whole cloth, which each is then brought to. A marking is a few of any such set, and
-    stays as it is painted."""
-    there = key >= 0
+def unchecked(img, key, count, paint, least=120, most=(0.72, 1.5)):
+    """A livery's colour without the checks that show through it, where its cloth is no plain coat (`clean` has
+    those) but lozenge, or brushed in streaks. The liveries' painter and the wear laid over them both took their
+    light and dark from the checked source, each in a way of its own; so what the checks left is measured in the
+    livery itself: the median brightness of all the texels of one paint (`paint`, from `classes`) that lie alike in
+    their squares (`key`), against the median of that paint, which each is then brought to. Each paint is measured
+    by itself: a white fin among red sides is not brought to the red. A marking is a few of any such set, and stays
+    as it is painted."""
     lum = img @ np.array((0.2126, 0.7152, 0.0722), np.float32)
-    k = key[there]
-    order = np.argsort(k, kind='stable')
-    v = lum[there][order]
-    edges = np.searchsorted(k[order], np.arange(count + 1))
-    sizes = np.diff(edges)
-    target = float(np.median(v))
-    gain = np.ones(count, np.float32)
-    for i in np.nonzero(sizes >= least)[0]:
-        gain[i] = target / max(float(np.median(v[edges[i]:edges[i + 1]])), 1e-3)
-    gain = np.clip(gain, most[0], most[1])
-    return np.clip(img * np.where(there, gain[np.maximum(key, 0)], 1.0)[..., None], 0, 1)
-
-
-def untinted(img, key, count, least=150, near=0.10):
-    """What `unchecked` leaves is a tint: the rims of the squares a little yellow under Goering's white. Each set of
-    texels that lie alike in their squares is brought to the cloth's median colour, each texel by as much as it is
-    that set's colour and no marking's."""
-    there = key >= 0
-    k = key[there]
-    order = np.argsort(k, kind='stable')
-    edges = np.searchsorted(k[order], np.arange(count + 1))
-    sizes = np.diff(edges)
-    median = np.zeros((count, 3), np.float32)
-    target = np.zeros(3, np.float32)
-    for c in range(3):
-        v = img[..., c][there][order]
-        target[c] = median[:, c] = np.median(v)
+    gain = np.ones(lum.shape, np.float32)
+    for p in np.unique(paint[paint >= 0]):
+        there = (key >= 0) & (paint == p)
+        if there.sum() < 20 * least:
+            continue
+        k = key[there]
+        order = np.argsort(k, kind='stable')
+        v = lum[there][order]
+        edges = np.searchsorted(k[order], np.arange(count + 1))
+        sizes = np.diff(edges)
+        target = float(np.median(v))
+        g = np.ones(count, np.float32)
         for i in np.nonzero(sizes >= least)[0]:
-            median[i, c] = np.median(v[edges[i]:edges[i + 1]])
-    m = median[np.maximum(key, 0)]
-    w = np.exp(-((img - m) ** 2).sum(2) / near ** 2) * there
-    return np.clip(img + (target - m) * w[..., None], 0, 1)
+            g[i] = target / max(float(np.median(v[edges[i]:edges[i + 1]])), 1e-3)
+        gain[there] = np.clip(g, most[0], most[1])[k]
+    return np.clip(img * gain[..., None], 0, 1)
+
+
+def alike(a, b, apart):
+    """Whether colours `a` and `b` are one paint: within `apart` in every channel, or one hue and no less than 0.3
+    of the other's light, which is the paint over a black check, or under its dirt. Black and white are one hue
+    too, and are not alike by it: nor is anything as dark as black, whose hue is noise."""
+    near = np.abs(a - b).max(-1) < apart
+    la, lb = a.sum(-1), b.sum(-1)
+    ua, ub = a / np.maximum(np.linalg.norm(a, axis=-1, keepdims=True), 1e-3), b / np.maximum(np.linalg.norm(b, axis=-1, keepdims=True), 1e-3)
+    hue = np.linalg.norm(ua - ub, axis=-1) < 0.15
+    ratio = np.minimum(la, lb) / np.maximum(np.maximum(la, lb), 1e-3)
+    return near | (hue & (ratio > 0.3) & (np.minimum(la, lb) > 0.25))
+
+
+def classes(soft, plain, count=8, apart=0.25):
+    """The paints of a livery's plain cloth: each texel of `plain` gets the number of its paint, and -1 elsewhere.
+    The colours are gathered into `count` heaps, and a heap that is `alike` a larger one is the same paint, lighter
+    or darker as the model's own scheme shows through it; a cross or a letter is a paint of its own."""
+    data = soft[plain]
+    centres, _ = kmeans2(data[::max(1, len(data) // 60000)].astype(np.float64), count, minit='++', seed=7)
+    near = np.zeros(len(data), np.int32)
+    for i in range(0, len(data), 1 << 20):
+        chunk = data[i:i + (1 << 20)]
+        near[i:i + len(chunk)] = np.abs(chunk[:, None] - centres[None].astype(np.float32)).sum(2).argmin(1)
+    size = np.bincount(near, minlength=count)
+    head = np.arange(count)
+    heads = []
+    for i in np.argsort(-size, kind='stable'):
+        for j in heads:
+            if alike(centres[i], centres[j], apart):
+                head[i] = j
+                break
+        else:
+            heads.append(i)
+    out = np.full(plain.shape, -1, np.int32)
+    out[plain] = head[near]
+    return out
+
+
+def clean(img, plain, lines, weather, reach=90.0, ghost=(0.2, 0.3)):
+    """A livery's plain paint as one clean colour, with the cloth's fine weave: where a livery paints a plain coat over
+    the model's own scheme (its checks, its serial, the fin's cross, Mimmi. across the wing), that scheme shows
+    through as a ghost, lighter and darker. Each paint's colour (`classes`) is its own mean within `reach` texels,
+    which is wider than a check; a texel within ghost[0] of it, or `alike` it, is that paint and takes it, and one
+    past ghost[1] is a marking's edge and stays. `lines` are the thin dark lines of the model's own paint, where the frame lies: they
+    are the paint beside them. `weather` is the little light and dark that the coat keeps. Returns the colour, and
+    how much of each texel is such a coat."""
+    soft = np.stack([ndimage.median_filter(img[..., c], 5) for c in range(3)], -1)
+    paint = classes(soft, plain)
+    if lines is not None:
+        at = lines & plain
+        i = ndimage.distance_transform_edt(at | ~plain, return_distances=False, return_indices=True)
+        paint = np.where(at, paint[i[0], i[1]], paint)
+    kinds = np.unique(paint[paint >= 0])
+    for again in (True, False):
+        colour = np.zeros_like(img)
+        best = np.zeros(plain.shape, np.float32)
+        to = paint.copy()
+        for k in kinds:
+            m = paint == k
+            if lines is not None:
+                m = m & ~lines
+            w = spread(m.astype(np.float32), reach)
+            mean = np.stack([spread(np.where(m, soft[..., c], 0.0).astype(np.float32), reach) for c in range(3)], -1) \
+                / np.maximum(w, 1e-6)[..., None]
+            colour = np.where((paint == k)[..., None], mean, colour)
+            # a texel that is a paint's colour, darker, where that paint lies all about it, is that paint: the
+            # darkest of a blue over the black checks is nearer to a cross's black, and is no cross
+            mine = plain & (w > best) & (w > 0.05) & alike(soft, mean, 0.0)
+            to, best = np.where(mine, k, to), np.where(mine, w, best)
+        if again:
+            paint = to
+    amount = plain * np.maximum(1 - smoothstep(ghost[0], ghost[1], np.abs(soft - colour).max(2)), alike(soft, colour, 0.0))
+    if lines is not None:
+        amount = np.where(lines & plain, 1.0, amount)
+    amount = ndimage.gaussian_filter(amount.astype(np.float32), 0.7) * plain
+    # the weave is what is fine and everywhere: at a ghost's edge the fine is the ghost's own line, and is left out
+    lum = ndimage.gaussian_filter(img.mean(2), 1.5)
+    edge = ndimage.maximum_filter(np.hypot(ndimage.sobel(lum, 0), ndimage.sobel(lum, 1)) / 8, 5)
+    fine = np.clip(img - ndimage.gaussian_filter(img, (1.2, 1.2, 0)), -0.03, 0.03) * (1 - smoothstep(0.008, 0.02, edge))[..., None]
+    if lines is not None:
+        fine = np.where(lines[..., None], 0.0, fine)
+    coat = np.clip(colour * weather[..., None] + fine, 0, 1)
+    return img + (coat - img) * amount[..., None], amount
+
+
+def spread(v, reach, by=4):
+    """A wide blur, made at a quarter of the size: `v`'s mean within about `reach` texels."""
+    n = v.shape[0] // by
+    small = ndimage.gaussian_filter(v.reshape(n, by, n, by).mean((1, 3)), reach / by)
+    return ndimage.zoom(small, by, order=1, mode='nearest', grid_mode=True)
 
 
 def painted_over(img, others, cloth):
@@ -257,7 +352,30 @@ def painted_over(img, others, cloth):
     m = cloth.copy()
     for other in others:
         m &= np.abs(ndimage.uniform_filter(img, (5, 5, 1)) - ndimage.uniform_filter(other, (5, 5, 1))).max(2) > 0.09
-    return (ndimage.uniform_filter(m.astype(np.float32), 25) > 0.4) & cloth
+    m = (ndimage.uniform_filter(m.astype(np.float32), 25) > 0.4) & cloth
+    # a dark paint over a black check is as dark as the lozenge there was: such gaps in a coat are the coat
+    size = m.shape[0]
+    wide = np.pad(m, 24)
+    wide = ndimage.binary_erosion(ndimage.binary_dilation(wide, iterations=24), iterations=24)
+    return wide[24:24 + size, 24:24 + size] & cloth
+
+
+def overspray(img, others, where):
+    """A livery's lozenge without the thin lines of its paint: the model's own lozenge has thin navy lines at some
+    polygons' edges, which the liveries' painter took for the navy of the struts and repainted red, orange or blue.
+    On `where`, which is the cloth that the livery leaves in lozenge, a thin thing that differs from every one of
+    `others`, the liveries in lozenge, takes the colour of the lozenge beside it."""
+    m, faint = where.copy(), where.copy()
+    for other in others:
+        d = np.abs(img - other).max(2)
+        m &= ndimage.uniform_filter(d, 3) > 0.15
+        faint &= d > 0.06
+    thin = m & ~ndimage.binary_opening(m, np.ones((9, 9), bool))
+    # and the line's pale edge with it
+    thin = (thin | (ndimage.binary_dilation(thin, iterations=4) & faint)) & where
+    thin = ndimage.binary_dilation(thin, iterations=1) & where
+    i = ndimage.distance_transform_edt(~(where & ~thin), return_distances=False, return_indices=True)
+    return np.where(thin[..., None], img[i[0], i[1]], img)
 
 
 def load(path):
@@ -274,10 +392,13 @@ MAT = """{
 """
 
 
-def sheet(directory, name, b, cloth, checked, h, K, fields, stamp, was=1.0):
-    """Writes a sheet's normal map, and each livery's colour, specular map and material."""
+def sheet(directory, name, b, cloth, checked, h, K, fields, stamp, was=1.0, coat=None, lines=None):
+    """Writes a sheet's normal map, and each livery's colour, specular map and material. `checked` is the cloth that
+    the model paints in checks, `coat` the cloth that is a plain coat in the liveries in lozenge too (the rudder's
+    white), and `lines` the thin dark lines of the model's own paint."""
     zero = np.zeros(h.shape, np.float32)
     specularity = SPECULARITY[name]
+    coat = np.zeros(cloth.shape, bool) if coat is None else coat
 
     # the normal map: the author's, at the roughness it had, and on the cloth what is drawn here over a part of it
     ax, ay = slopes_of(os.path.join(SOURCES, name + '_norm.jpg'))
@@ -285,35 +406,49 @@ def sheet(directory, name, b, cloth, checked, h, K, fields, stamp, was=1.0):
     soft = ndimage.gaussian_filter(cloth.astype(np.float32), 1.5)
     keep = WAS[name] + (KEPT[name] - WAS[name]) * soft
     sx, sy = np.clip(sx + keep * ax, -1.5, 1.5), np.clip(sy + keep * ay, -1.5, 1.5)
-    ab.save_normals(ab.encode_normals(sx, sy), os.path.join(directory, name + '_norm.jpg'))
+    # as a PNG, flat where it is nearly so and every value odd (the Albatros's save_normals says why)
+    albatros.save_normals(sx, sy, os.path.join(directory, name + '_norm.png'))
+    if os.path.exists(os.path.join(directory, name + '_norm.jpg')):
+        os.remove(os.path.join(directory, name + '_norm.jpg'))
 
     old = np.asarray(Image.open(os.path.join(SOURCES, 'shipped', name + '_spec.png')).convert('RGBA')).astype(np.float32) / 255
     old_alpha = np.clip(old[..., 3] * was / specularity, 0, 1)
     shade = shade_of(b, fields, K)
     carried = ab.pad(cloth, b.inside, reach=4)
     key, count = checks(load(os.path.join(SOURCES, name + '.jpg')), checked)
+    x, y, z = b.P[..., 0], b.P[..., 1], b.P[..., 2]
+    across = np.where(K['upright'], y, z)
+    weather = 1 + 0.035 * fields['streak'](x, across, 0.05, stretch=6.0) + 0.03 * fields['cloud'](x, across, 0.45)
 
     paint_dir = os.path.join(SOURCES, 'paint')
     os.makedirs(paint_dir, exist_ok=True)
     skins = [name] + [name + '-' + l for l in LIVERIES if os.path.exists(os.path.join(directory, '%s-%s.jpg' % (name, l)))]
-    # the colour, once: the checks out, and the shade in
-    fresh = {}
-    for skin in skins:
-        path = os.path.join(directory, skin + '.jpg')
-        if stamp.get(skin) == digest(path):
-            continue
-        img = load(path)
-        if not skin.endswith('-' + CHECKED):
-            img = untinted(unchecked(unchecked(img, key, count), key, count), key, count)
-        fresh[skin] = img
-    # where each livery's paint lies: where it differs from the liveries of this sheet that are in lozenge
     plain = [name] + [name + '-' + l for l in LOZENGE_LIVERIES[name]]
-    for skin, img in fresh.items():
-        others = [fresh[o] if o in fresh else load(os.path.join(directory, o + '.jpg')) for o in plain]
-        m = painted_over(img, others, cloth) if skin not in plain else np.zeros(cloth.shape, bool)
+    todo = [skin for skin in skins if stamp.get(skin) != digest(os.path.join(directory, skin + '.jpg'))]
+    # where each livery's paint lies: where it differs from the liveries of this sheet that are in lozenge
+    raw = {skin: load(os.path.join(directory, skin + '.jpg')) for skin in set(todo) | (set(plain) if todo else set())}
+    for skin in todo:
+        m = coat.copy()
+        if skin not in plain:
+            m |= painted_over(raw[skin], [raw[o] for o in plain], cloth)
         Image.fromarray(m).convert('1').save(os.path.join(paint_dir, skin + '.png'), optimize=True)
-    for skin, img in fresh.items():
+    # the colour, once: the model's own scheme out from under each livery's paint, and the shade in
+    for skin in todo:
         path = os.path.join(directory, skin + '.jpg')
+        img = raw[skin]
+        livery = skin[len(name) + 1:]
+        if livery != CHECKED:
+            m = np.asarray(Image.open(os.path.join(paint_dir, skin + '.png')).convert('L')) > 127
+            if skin not in plain:
+                img = overspray(img, [raw[o] for o in plain], cloth & ~ndimage.binary_dilation(m, iterations=4))
+            if livery in STREAKED[name]:
+                m = m & coat
+            # the checks out of each paint first, which leaves a coat's own dirt, and then the coats made clean
+            if checked.any():
+                paint = classes(np.stack([ndimage.median_filter(img[..., c], 5) for c in range(3)], -1), checked)
+                img = unchecked(unchecked(img, key, count, paint), key, count, paint)
+            if m.any():
+                img, _ = clean(img, m, lines, weather)
         out = img * ab.pad(np.where(b.inside, shade, 1.0), b.inside, reach=3)[..., None]
         Image.fromarray(np.clip(np.round(out * 255), 0, 255).astype(np.uint8)).save(path, quality=95, subsampling=0)
         stamp[skin] = digest(path)
@@ -321,11 +456,9 @@ def sheet(directory, name, b, cloth, checked, h, K, fields, stamp, was=1.0):
     for skin in skins:
         painted = zero
         mask = os.path.join(paint_dir, skin + '.png')
-        if skin != name and os.path.exists(mask):
+        if os.path.exists(mask):
             painted = ndimage.gaussian_filter(np.asarray(Image.open(mask).convert('L')).astype(np.float32) / 255, 1.5)
-        spec = name
-        if painted.mean() > 0.002:
-            spec = skin
+        spec = skin if skin == name or painted.mean() > 0.002 else name
         if spec == skin:
             gloss, refl = finish(b, fields, K, painted, specularity)
             alpha = ab.gloss_alpha(gloss, specularity)
@@ -333,7 +466,8 @@ def sheet(directory, name, b, cloth, checked, h, K, fields, stamp, was=1.0):
             alpha = ab.pad(np.where(cloth, alpha, 0.4), cloth, reach=4)
             rgb = np.where(carried[..., None], ab.reflectance(refl)[..., None], old[..., :3])
             a = np.concatenate([rgb, np.where(carried, alpha, old_alpha)[..., None]], -1)
-            Image.fromarray(np.clip(np.round(a * 255), 0, 255).astype(np.uint8), 'RGBA').save(
+            # every value even (the Albatros's save_specular says why)
+            Image.fromarray(np.clip(2 * np.round(a * 255 / 2), 0, 254).astype(np.uint8), 'RGBA').save(
                 os.path.join(directory, skin + '_spec.png'), optimize=True)
         else:
             stale = os.path.join(directory, skin + '_spec.png')
@@ -384,7 +518,9 @@ def hull(directory, fields, stamp):
     checked = ndimage.binary_opening(ndimage.binary_closing(checked, iterations=5), iterations=6)
     body = pieces(checked & b.inside, 20000)
     rud = pieces(b.inside & (b.part == RUDDER), 20000)
-    vane = body & (b.part == TAIL) & (np.abs(b.N[..., 2]) > 0.9) & (np.abs(z) < 0.03) & (y > FIN - 0.08)
+    # the fin is the tail's upright face, whole: the model paints a serial and a cross on it, which are no checks
+    vane = pieces(b.inside & (b.part == TAIL) & (np.abs(b.N[..., 2]) > 0.9) & (np.abs(z) < 0.03) & (y > FIN - 0.08), 2000)
+    body = body | vane
     cloth = body | rud
     side = body & ~vane                                              # its sides, its belly and its decking
     h, tape, crest, hollow = (zero.copy() for _ in range(4))
@@ -395,7 +531,10 @@ def hull(directory, fields, stamp):
     walked = np.where(body & ~vane & (b.N[..., 1] > -0.5), band(np.hypot(x - cx, y - cy), 0.12, 0.25), 0.0)
     K = dict(flying=rud | vane, under=zero > 1, side=side, upright=rud | vane | (side & (np.abs(b.N[..., 2]) > 0.7)), tape=tape, crest=crest,
              hollow=hollow, ply=zero, walked=walked, sanded=zero, teeth=zero)
-    sheet(directory, 'hull', b, cloth, body, h, K, fields, stamp, was=SPECULARITY['hull'])
+    # the thin dark lines that the model's paint has where its frame lies, and its small print
+    near = ndimage.median_filter(lum, 15)
+    lines = ndimage.binary_dilation(body & (lum < near - 0.10) & ((lum > 0.30) | (near < 0.30)), iterations=1)
+    sheet(directory, 'hull', b, cloth, body, h, K, fields, stamp, was=SPECULARITY['hull'], coat=rud, lines=lines)
 
 
 def main():
