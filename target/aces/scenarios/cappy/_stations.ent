@@ -628,7 +628,7 @@
 {
 	"classname" "misc_model"
 	"model" "models/mapobjects/stations/quay.obj"
-	"origin" "-5124.7 4000.5 342.2"
+	"origin" "-5124.7 4000.5 342.4"
 	"angles" "0 331.5 0"
 }
 
@@ -636,7 +636,7 @@
 {
 	"classname" "misc_model"
 	"model" "models/mapobjects/stations/quay.obj"
-	"origin" "-5115.9 3995.7 343.5"
+	"origin" "-5115.9 3995.7 342.8"
 	"angles" "0 331.5 0"
 }
 
@@ -644,7 +644,7 @@
 {
 	"classname" "misc_model"
 	"model" "models/mapobjects/stations/quay.obj"
-	"origin" "-5107.2 3990.9 343.5"
+	"origin" "-5107.2 3990.9 342.8"
 	"angles" "0 331.5 0"
 }
 
@@ -652,7 +652,7 @@
 {
 	"classname" "misc_model"
 	"model" "models/mapobjects/stations/quay.obj"
-	"origin" "-5098.4 3986.2 344.0"
+	"origin" "-5098.4 3986.2 343.3"
 	"angles" "0 331.5 0"
 }
 
@@ -660,7 +660,7 @@
 {
 	"classname" "misc_model"
 	"model" "models/mapobjects/stations/quay.obj"
-	"origin" "-5089.6 3981.4 344.1"
+	"origin" "-5089.6 3981.4 343.4"
 	"angles" "0 331.5 0"
 }
 
@@ -668,7 +668,7 @@
 {
 	"classname" "misc_model"
 	"model" "models/mapobjects/stations/quay.obj"
-	"origin" "-5080.8 3976.6 342.2"
+	"origin" "-5080.8 3976.6 342.9"
 	"angles" "0 331.5 0"
 }
 
@@ -676,7 +676,7 @@
 {
 	"classname" "misc_model"
 	"model" "models/mapobjects/stations/quay.obj"
-	"origin" "7397.3 -1997.5 131.6"
+	"origin" "7397.3 -1997.5 130.9"
 	"angles" "0 347.5 0"
 }
 
@@ -684,7 +684,7 @@
 {
 	"classname" "misc_model"
 	"model" "models/mapobjects/stations/quay.obj"
-	"origin" "7387.5 -1995.3 129.9"
+	"origin" "7387.5 -1995.3 130.3"
 	"angles" "0 347.5 0"
 }
 
@@ -692,7 +692,7 @@
 {
 	"classname" "misc_model"
 	"model" "models/mapobjects/stations/quay.obj"
-	"origin" "7377.8 -1993.2 131.4"
+	"origin" "7377.8 -1993.2 130.7"
 	"angles" "0 347.5 0"
 }
 
@@ -700,7 +700,7 @@
 {
 	"classname" "misc_model"
 	"model" "models/mapobjects/stations/quay.obj"
-	"origin" "7368.0 -1991.0 131.4"
+	"origin" "7368.0 -1991.0 130.7"
 	"angles" "0 347.5 0"
 }
 
@@ -708,7 +708,7 @@
 {
 	"classname" "misc_model"
 	"model" "models/mapobjects/stations/quay.obj"
-	"origin" "7358.2 -1988.9 131.3"
+	"origin" "7358.2 -1988.9 130.6"
 	"angles" "0 347.5 0"
 }
 
@@ -716,6 +716,6 @@
 {
 	"classname" "misc_model"
 	"model" "models/mapobjects/stations/quay.obj"
-	"origin" "7348.5 -1986.7 131.2"
+	"origin" "7348.5 -1986.7 130.5"
 	"angles" "0 347.5 0"
 }

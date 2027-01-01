@@ -9,8 +9,8 @@ import sys
 
 # name: (length, width, top, bottom): the box is centred on its length and its width, and stands from `bottom` to `top` above its origin
 MODELS = {
-  "platform": (10.0, 3.6, 0.9, -1.5),
-  "quay": (10.0, 4.0, 0.6, -4.0),
+  "platform": (10.0, 3.6, 0.4, -1.5),
+  "quay": (10.0, 4.0, 1.0, -4.0),
 }
 
 
