@@ -2,5 +2,4 @@
 	diffusemap aircraft/ansaldo-sva5/exhaust
 	roughness 0.5
 	specularity 2
-	surface "metal"
 }

@@ -12,7 +12,7 @@ these by a script, take it out first. Run again it changes nothing. Needs git an
 import os, re, subprocess, sys
 
 SAVED = {
-    'ansaldo-sva5': 'cowl texture',
+    'ansaldo-sva5': 'cowl',                # its skin's were for the old maps: aircraft/ansaldo-sva5/relief.py sets them now
     'pfalz-d3': 'cowl exhaust hull iron propeller wings',
     'raf-be12': 'cowl exhaust',
     'siemens-d4': 'cowl engine',  # its hull's and wings' were for the old maps: its relief.py sets them now
