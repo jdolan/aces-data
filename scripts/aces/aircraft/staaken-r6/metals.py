@@ -46,7 +46,7 @@ def stack():
     soft, broad = noise((h, w), 3.0, 1971), noise((h, w), 40, 1972)
     colour = np.array((38.0, 31.0, 27.0)) * (1 + 0.04 * soft + 0.04 * broad)[..., None]
     # the shine is a reflectance
-    write_material(FOLDER, M, 'stack', colour, 0.15 * soft, np.dstack((30 * (1 + 0.05 * broad) * 1.005,) * 3),
+    write_material(FOLDER, M, 'stack', colour, 0.15 * soft, np.dstack((56 * (1 + 0.05 * broad),) * 3),
                    95 + 5 * broad, STACK)
 
 
