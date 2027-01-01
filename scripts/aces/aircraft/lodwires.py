@@ -14,7 +14,7 @@ extent along its own axes (a principal-component fit). It goes when it is
 
     over LONG and thinner than WIRE, whatever it is made of: a wire;
     over LONG_THIN and thinner than THIN, and not made of a KEEP material: a control rod, a turnbuckle, a bracing wire;
-    shorter than SMALL[level] in every direction, and made of one of FITTINGS: a control horn, a bolt, a fitting.
+    shorter than SMALL[level] in every direction, thinner than FLAT[level], and made of one of FITTINGS: a control horn, a bolt, a fitting.
 
 What is kept: struts, undercarriage legs, tail booms, skids, exhausts, gun barrels, tyres and the skins (KEEP), and any piece
 that is joined to the aircraft: a strut's end touches its wing, and a wire that starts at one is part of it.
@@ -33,7 +33,8 @@ WIRE = 0.012             # anything this thin (its middle extent) and over LONG 
 LONG = 0.5
 THIN = 0.05              # a long piece under this is a wire, a control rod or a turnbuckle, unless it is a KEEP material
 LONG_THIN = 0.3          # how long such a piece must be
-SMALL = {'lod': 0.25, 'lod2': 0.6}     # a loose piece shorter than this in every direction is a horn, a bolt or a fitting: under a pixel
+SMALL = {'lod': 0.15, 'lod2': 0.6}
+FLAT = {'lod': 0.06, 'lod2': 0.12}      # and no thicker than this: a horn is a plate or a stub, a cylinder or a hub is not     # a loose piece shorter than this in every direction is a horn, a bolt or a fitting: under a pixel
 # the small loose pieces of these are horns, bolts and fittings; those of an engine, a cockpit or a skin are its detail, and stay
 FITTINGS = ['casting*', 'gunsteel*', 'fittings*', 'steel', 'steel*', 'brass*', 'alloy*', 'floaters*', 'wire*', 'arame*', 'thread*',
             'string*', 'cable*', 'rigging*']
@@ -113,7 +114,7 @@ def loose_wires(lines, level):
             continue
         elif e[0] > LONG_THIN and e[1] < THIN:
             drop.update(fl)                                   # a control rod, a turnbuckle, a bracing wire
-        elif e[0] < SMALL[level] and is_fitting(mats):
+        elif e[0] < SMALL[level] and e[2] < FLAT[level] and is_fitting(mats):
             drop.update(fl)                                   # a horn, a bolt, a fitting
     return drop
 

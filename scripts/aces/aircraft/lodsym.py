@@ -30,14 +30,15 @@ WELD = 0.001
 class Soup:
     """Triangles: T (n,3,3) positions, U (n,3,2) texture coordinates, N (n,3,3) normals, M (n,) material names."""
 
-    def __init__(self, T, U, N, M):
+    def __init__(self, T, U, N, M, C=None):
         self.T, self.U, self.N, self.M = T, U, N, np.asarray(M, object)
+        self.C = np.ones_like(T) if C is None else C        # the shade of each corner, the r g b after a position
 
     def __len__(self):
         return len(self.T)
 
     def take(self, idx):
-        return Soup(self.T[idx], self.U[idx], self.N[idx], self.M[idx])
+        return Soup(self.T[idx], self.U[idx], self.N[idx], self.M[idx], self.C[idx])
 
     @staticmethod
     def cat(soups):
@@ -45,11 +46,11 @@ class Soup:
         if not soups:
             return Soup(np.zeros((0, 3, 3)), np.zeros((0, 3, 2)), np.zeros((0, 3, 3)), [])
         return Soup(np.concatenate([s.T for s in soups]), np.concatenate([s.U for s in soups]),
-                    np.concatenate([s.N for s in soups]), np.concatenate([s.M for s in soups]))
+                    np.concatenate([s.N for s in soups]), np.concatenate([s.M for s in soups]), np.concatenate([s.C for s in soups]))
 
 
 def read(path):
-    v, vt, vn, T, U, N, M = [], [], [], [], [], [], []
+    v, vc, vt, vn, T, U, N, M, C = [], [], [], [], [], [], [], [], []
     mat = ''
     for line in open(path, errors='replace'):
         w = line.split()
@@ -57,6 +58,7 @@ def read(path):
             continue
         if w[0] == 'v':
             v.append([float(x) for x in w[1:4]])
+            vc.append([float(x) for x in w[4:7]] if len(w) >= 7 else [1.0, 1.0, 1.0])
         elif w[0] == 'vt':
             vt.append([float(x) for x in w[1:3]])
         elif w[0] == 'vn':
@@ -74,10 +76,11 @@ def read(path):
                 fn = np.cross(P[1] - P[0], P[2] - P[0])
                 fn = fn / (np.linalg.norm(fn) or 1.0)
                 T.append(P)
+                C.append([vc[c[0]] for c in tri])
                 U.append([vt[c[1]] if c[1] >= 0 else [0, 0] for c in tri])
                 N.append([vn[c[2]] if c[2] >= 0 else fn for c in tri])
                 M.append(mat)
-    return Soup(np.array(T, float).reshape(-1, 3, 3), np.array(U, float).reshape(-1, 3, 2), np.array(N, float).reshape(-1, 3, 3), M)
+    return Soup(np.array(T, float).reshape(-1, 3, 3), np.array(U, float).reshape(-1, 3, 2), np.array(N, float).reshape(-1, 3, 3), M, np.array(C, float).reshape(-1, 3, 3))
 
 
 def write(path, s, header):
@@ -85,13 +88,18 @@ def write(path, s, header):
     ik = lambda d, k, a, f: d.setdefault(k, len(a)) if k in d else (a.append(f) or d.setdefault(k, len(a) - 1))
     dv, dt, dn = {}, {}, {}
     area = np.linalg.norm(np.cross(s.T[:, 1] - s.T[:, 0], s.T[:, 2] - s.T[:, 0]), axis=1)
-    order = sorted((i for i in range(len(s)) if area[i] > 1e-9), key=lambda i: (s.M[i], i))
+    first = {}
+    for m in s.M:
+        first.setdefault(m, len(first))
+    order = sorted((i for i in range(len(s)) if area[i] > 1e-9), key=lambda i: (first[s.M[i]], i))      # the materials in the order they came, and each one's faces as they were
     cur = None
     faces = []
     for i in order:
         c = []
         for k in range(3):
-            a = ik(dv, tuple(np.round(s.T[i, k], 6)), V, s.T[i, k])
+            nk = s.N[i, k] / (np.linalg.norm(s.N[i, k]) or 1.0)
+            # a place is one vertex with its picture and its normal: a face of the other winding at the same place stays another face
+            a = ik(dv, tuple(np.round(np.concatenate([s.T[i, k], s.C[i, k], s.U[i, k], nk]), 5)), V, np.concatenate([s.T[i, k], s.C[i, k]]))
             b = ik(dt, tuple(np.round(s.U[i, k], 6)), VT, s.U[i, k])
             n = s.N[i, k] / (np.linalg.norm(s.N[i, k]) or 1.0)
             d = ik(dn, tuple(np.round(n, 4)), VN, n)
@@ -102,7 +110,7 @@ def write(path, s, header):
         faces.append('f ' + ' '.join(c))
     with open(path, 'w') as f:
         f.write(header)
-        f.writelines('v %.5f %.5f %.5f 1.00 1.00 1.00\n' % tuple(p) for p in V)
+        f.writelines('v %.5f %.5f %.5f %.2f %.2f %.2f\n' % tuple(p) for p in V)
         f.writelines('vt %.5f %.5f\n' % tuple(p) for p in VT)
         f.writelines('vn %.5f %.5f %.5f\n' % tuple(p) for p in VN)
         f.write('\n'.join(faces) + '\n')
@@ -137,7 +145,7 @@ def mirror(s):
     N = s.N * [1, 1, -1]
     U = s.U.copy()
     sw = [0, 2, 1]
-    return Soup(T[:, sw], U[:, sw], N[:, sw], s.M)
+    return Soup(T[:, sw], U[:, sw], N[:, sw], s.M, s.C[:, sw])
 
 
 def clip_positive(s):
@@ -250,34 +258,119 @@ def reproject(target, source):
     return Soup(target.T, U, target.N, M)
 
 
+CAP = 0.2            # metres: a corner that would have to move further than this stays where it is, and is listed
+NEAR = 0.02          # metres: a corner this close to the mirror image is left alone; at 256 m nobody sees less
+
+
+def smooth_normals(s, rows):
+    """the normals of the corners of `rows`: the faces that meet at a place and lean less than 50 degrees apart are averaged"""
+    fn = np.cross(s.T[:, 1] - s.T[:, 0], s.T[:, 2] - s.T[:, 0])
+    ln = np.linalg.norm(fn, axis=1)
+    fn = fn / np.where(ln > 0, ln, 1)[:, None]
+    at = collections.defaultdict(list)
+    for t in rows:
+        for i in range(3):
+            at[tuple(np.round(s.T[t, i] / WELD).astype(np.int64))].append(t)
+    for t in rows:
+        for i in range(3):
+            m = np.zeros(3)
+            for o in at[tuple(np.round(s.T[t, i] / WELD).astype(np.int64))]:
+                if fn[o] @ fn[t] > 0.64:
+                    m += fn[o] * ln[o]
+            m = m / (np.linalg.norm(m) or 1.0)
+            s.N[t, i] = m if m @ s.N[t, i] >= 0 else -m          # it keeps the side the file had it on
+
+
 def snap(s, rows, ref):
-    """moves each vertex of the triangles `rows` of `s` to the nearest place on the mirror image of the surface `ref`. A place that
-    several triangles share goes to the one place, so that what was joined stays joined."""
+    """moves each vertex of the triangles `rows` of `s` to the nearest place on the mirror image of the surface `ref`, among the
+    faces that lean the same way, unless it is within NEAR of it already or would move further than CAP. A place that several
+    triangles share goes to the one place, so that what was joined stays joined; the normals are made again.
+    -> the number of vertices that stayed for being too far from anything"""
     if not len(rows) or not len(ref):
-        return
-    mir = ref.T * [1, 1, -1]
-    cen = mir.mean(axis=1)
-    tree = cKDTree(cen)
-    moved = {}
+        return 0
+    mir = ref.T[:, [0, 2, 1]] * [1, 1, -1]
+    mn = np.cross(mir[:, 1] - mir[:, 0], mir[:, 2] - mir[:, 0])
+    mn = mn / np.maximum(np.linalg.norm(mn, axis=1), 1e-12)[:, None]
+    tree = cKDTree(mir.mean(axis=1))
+    nsum = collections.defaultdict(lambda: np.zeros(3))
+    ncount = collections.Counter()
+    for r in rows:
+        for i in range(3):
+            nsum[tuple(np.round(s.T[r, i] / WELD).astype(np.int64))] += s.N[r, i]
+            ncount[tuple(np.round(s.T[r, i] / WELD).astype(np.int64))] += 1
+    moved, far = {}, 0
     for r in rows:
         for i in range(3):
             p = s.T[r, i]
             k = tuple(np.round(p / WELD).astype(np.int64))
-            if k not in moved:
-                if abs(p[2]) < 1e-4:
-                    moved[k] = np.array([p[0], p[1], 0.0])
-                else:
-                    _, near = tree.query(p, k=min(12, len(mir)))
-                    best, bd = p, None
-                    for c in np.atleast_1d(near):
-                        a, b, c_ = mir[c]
-                        w = closest(p, a, b, c_)
-                        q = w[0] * a + w[1] * b + w[2] * c_
-                        d = np.linalg.norm(q - p)
-                        if bd is None or d < bd:
-                            best, bd = q, d
-                    moved[k] = best if bd is not None and bd < 0.25 else p
-            s.T[r, i] = moved[k]
+            if k in moved:
+                continue
+            if abs(p[2]) < 1e-4:
+                moved[k] = np.array([p[0], p[1], 0.0])
+                continue
+            # a place where faces of both windings meet (a thin skin drawn twice) has no side to match: the nearest will do
+            ambiguous = np.linalg.norm(nsum[k]) < 0.5 * ncount[k]
+            nv = nsum[k] / (np.linalg.norm(nsum[k]) or 1.0)
+            _, near = tree.query(p, k=min(16, len(mir)))
+            best, bd = None, None
+            for c in np.atleast_1d(near):
+                if not ambiguous and mn[c] @ nv < 0.2:
+                    continue
+                a, b, c_ = mir[c]
+                w = closest(p, a, b, c_)
+                q = w[0] * a + w[1] * b + w[2] * c_
+                d = np.linalg.norm(q - p)
+                if bd is None or d < bd:
+                    best, bd = q, d
+            if best is None or bd > CAP:
+                moved[k] = p
+                far += 1
+            else:
+                moved[k] = p if bd < NEAR else best
+    # a corner that turns its triangle inside out, or squeezes it to nothing, stays; so do its neighbours' shares of it
+    orig = {}
+    for r in rows:
+        for i in range(3):
+            orig.setdefault(tuple(np.round(s.T[r, i] / WELD).astype(np.int64)), s.T[r, i].copy())
+    for _ in range(4):
+        bad = set()
+        for r in rows:
+            ks = [tuple(np.round(s.T[r, i] / WELD).astype(np.int64)) for i in range(3)]
+            a = np.cross(s.T[r, 1] - s.T[r, 0], s.T[r, 2] - s.T[r, 0])
+            b = np.cross(moved[ks[1]] - moved[ks[0]], moved[ks[2]] - moved[ks[0]])
+            if np.linalg.norm(a) > 1e-9 and (a @ b <= 0.1 * np.linalg.norm(a) * np.linalg.norm(b) or np.linalg.norm(b) < 0.2 * np.linalg.norm(a)):
+                bad.update(ks)
+        if not bad:
+            break
+        for k in bad:
+            moved[k] = orig[k]
+    before = {}
+    for r in rows:
+        before[r] = np.cross(s.T[r, 1] - s.T[r, 0], s.T[r, 2] - s.T[r, 0])
+    changed = set()
+    for r in rows:
+        for i in range(3):
+            q = moved[tuple(np.round(s.T[r, i] / WELD).astype(np.int64))]
+            if np.any(q != s.T[r, i]):
+                s.T[r, i] = q
+                changed.add(r)
+    # the normals turn with their faces, by the turn that the face made, so that a smooth surface stays as smooth as it was
+    for r in changed:
+        a = before[r]
+        b = np.cross(s.T[r, 1] - s.T[r, 0], s.T[r, 2] - s.T[r, 0])
+        na, nb = np.linalg.norm(a), np.linalg.norm(b)
+        if na < 1e-12 or nb < 1e-12:
+            continue
+        a, b = a / na, b / nb
+        ax = np.cross(a, b)
+        sn, cs = np.linalg.norm(ax), a @ b
+        if sn < 0.05:
+            continue
+        k = ax / sn
+        for i in range(3):
+            v = s.N[r, i]
+            s.N[r, i] = v * cs + np.cross(k, v) * sn + k * (k @ v) * (1 - cs)
+    return far
 
 
 def symmetrise(parts):
@@ -303,7 +396,9 @@ def symmetrise(parts):
         cz = s.T[c['idx']].mean(axis=1)[:, 2]
         posrows = c['idx'][cz >= 0]
         negrows = c['idx'][cz < 0]
-        snap(s, negrows, s.take(posrows))
+        far = snap(s, negrows, s.take(posrows))
+        if far:
+            left.append('%s: %d corners of a piece across the plane stayed, too far from the mirror image' % (os.path.basename(c['part']), far))
     free = list(pos)
     for n in neg:
         best, bd = None, None
@@ -317,32 +412,51 @@ def symmetrise(parts):
             left.append('%s: a piece on the negative side with no twin, %d triangles, at %s' % (os.path.basename(n['part']), len(n['idx']), np.round(n['centre'], 2)))
             continue
         free = [p for p in free if p is not best]
-        snap(parts[n['part']], n['idx'], parts[best['part']].take(best['idx']))
+        far = snap(parts[n['part']], n['idx'], parts[best['part']].take(best['idx']))
+        if far:
+            left.append('%s: %d corners of a piece at %s stayed, too far from the mirror image' % (os.path.basename(n['part']), far, np.round(n['centre'], 2)))
     for p in free:
         left.append('%s: a piece on the positive side with no twin, %d triangles, at %s' % (os.path.basename(p['part']), len(p['idx']), np.round(p['centre'], 2)))
     return left
 
 
 def run(name, dry=False, level='-lod'):
+    """moves the vertices in the files where they stand: only the places in the `v` lines change, so that the faces, the
+    vertices they share, their order, their shades, texture coordinates and normals are as they were"""
     d = os.path.join(ROOT, name)
     files = [f for f in sorted(glob.glob(os.path.join(d, '*%s.obj' % level))) if not os.path.basename(f).startswith('propeller')]
     parts = {f: read(f) for f in files}
-    heads = {f: ''.join(l for l in open(f) if l.startswith('#')) for f in files}
-    before = sum(len(s) for s in parts.values())
+    before = {f: s.T.copy() for f, s in parts.items()}
+    n = sum(len(s) for s in parts.values())
     left = symmetrise(parts)
-    res = parts
-    after = before
-    if not dry:
-        for f, s in res.items():
-            write(f, s, heads[f] or '# made symmetrical by scripts/aces/aircraft/lodsym.py\n')
-    return before, after, left
+    moved = 0
+    for f, s in parts.items():
+        new = {}
+        for t in range(len(s)):
+            for i in range(3):
+                if np.any(s.T[t, i] != before[f][t, i]):
+                    new[tuple(np.round(before[f][t, i] / WELD).astype(np.int64))] = s.T[t, i]
+        if not new:
+            continue
+        lines = open(f, errors='replace').read().split('\n')
+        for k, l in enumerate(lines):
+            if l.startswith('v '):
+                w = l.split()
+                key = tuple(np.round(np.array([float(x) for x in w[1:4]]) / WELD).astype(np.int64))
+                if key in new:
+                    q = new[key]
+                    lines[k] = 'v %.6f %.6f %.6f' % tuple(q) + (' ' + ' '.join(w[4:]) if len(w) > 4 else '')
+                    moved += 1
+        if not dry:
+            open(f, 'w').write('\n'.join(lines))
+    return n, moved, left
 
 
 if __name__ == '__main__':
     a = [x for x in sys.argv[1:] if not x.startswith('--')]
     for n in a:
         level = '-lod2' if '--level=-lod2' in sys.argv else '-lod'
-        b, af, left = run(n, '--dry' in sys.argv, level)
-        print('%-22s lod %7d -> %7d triangles' % (n, b, af))
+        b, moved, left = run(n, '--dry' in sys.argv, level)
+        print('%-22s %7d triangles, %d vertices moved' % (n, b, moved))
         for l in left:
             print('   left as it is:', l)
