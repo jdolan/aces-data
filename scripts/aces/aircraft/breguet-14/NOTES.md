@@ -60,3 +60,22 @@ It gives back 1,690 triangles: 73,867 to 72,062, where the thinning before left 
 462087e0. Looked at old against new from 2,985 places round all that went, 0.5 to 4 m off: no pixels of 2,561 million
 differ in all the 3,705 pictures, none in patches, no pixels of sky through the skin; from the seat, no pixels of sky in
 5,508 pictures. The figures above are the thinning before this one. Not seen in the game.
+
+**1 January 2027: relief and gloss.** `relief.py`, last in rebuild.sh (its head says what is drawn and why). The skin's
+normal and specular maps are drawn from where each texel lies: ribs 0.345 m apart from the middle on both wings and the
+tail, 4.8 mm of sag (the fleet's 0.0139 of the bay), tapes, open hinges as whole lines, the fin and the rudder flat in
+their hem, the fuselage's cloth taut and flat. `texture.mat` is `roughness 1`, specularity 2.75 as before; RIB_LIMIT and
+ROUGHNESS in surfaces/breguet-14.py still make acsurfaces' map, which relief.py then replaces.
+- No two places share a texel of the skin but on the root box and the fittings' squares (2 in 1000).
+- `cowl`: painted sheet, no metal flag (no. 2016 wears dark green over it now; bourget-1.jpg shows it part bare in the
+  older display). Its gloss went from an exponent of 14 to an enamel's 70. `belly` and `deck`: the dope's gloss (42 and
+  28, from 2.8), specularity 2.75. `exhaust`: burnt black, so no `surface "metal"`, and a reflectance of 0.04 for 0.2:
+  flagged, it mirrored the sky in pale grey.
+- Tried, and no good: stringers under the decking behind the gunner (they show on the original): the decking's texels
+  are drawn out along the fuselage, and the facets came out as scales. The whole sheet in one piece at 4096: 11 GB;
+  it is worked in three bands of rows, 4.3 GB.
+- Not good still: each aileron stands some centimetres outboard of its place in the viewer, more toward the tip, so
+  its ribs and the roundel's rim step at the hinge (the paint did before this, too). From below and abeam the cowl's
+  sunlit side goes white, before and after alike. The cowl's louvres are still slabs, and its riveted joints a
+  painter's grid, not the original's panels.
+- Pictures: `~/Coding/aces-sources/pictures/relief/breguet-14/` (before-NN, after-NN, beside-dva-13).

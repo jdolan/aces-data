@@ -16,5 +16,7 @@ A=scripts/aces/aircraft/breguet-14
 "$PY" -I -B scripts/aces/acmaps.py --list
 # last, what each part hides of itself goes (NOTES.md): 73,867 triangles to 72,062
 "$PY" -I -B tools/aircraftfu/convert/acthin.py breguet-14
+# the skin's relief and each paint's shine, from where each texel lies on the aircraft (relief.py's head)
+"$PY" -I -B $A/relief.py
 # the materials that it shares with others, in place of its own copies
 python3 -I -B "$(git rev-parse --show-toplevel)/scripts/aces/accommon.py"
