@@ -174,7 +174,7 @@ def classify(p):
         return 'gone'
     if fnm(p['mat'], TYRES) and srt[0] < 1.2 and srt[1] > 0.6 * srt[0] and srt[2] < 0.6 * srt[0]:
         return 'tyre'
-    if srt[0] > 0.3 and 0.03 <= srt[1] <= 0.25 and srt[2] > 0.35 * srt[1] and srt[1] < 0.35 * srt[0]:
+    if srt[0] > 0.3 and 0.015 <= srt[1] <= 0.25 and srt[2] > 0.2 * srt[1] and srt[1] < 0.35 * srt[0]:
         return 'rod'
     return 'skin'
 
@@ -193,6 +193,16 @@ def run(name, dry=False):
     for p in pieces(name):
         if fnmatch.fnmatchcase(p['mat'].split('/')[-1], 'exhaust*') and p['e'][0] > 1.0 and p['zmin'] >= -S.EPS:
             pipes.append(bar(p['axes'], np.array([p['e'][0], PIPE, PIPE]), p['centre'], p['mat'], p['uv']))
+    # a wheel is an eight-sided prism on its axle, from the -lod parts' tyres, where the collapse left it in shreds
+    # (lod2blender does it itself for an aircraft with a `wheels` part)
+    tyres = [] if os.path.exists(os.path.join(d, 'wheels-lod.obj')) else [p for p in pieces(name) if classify(p) == 'tyre']
+    if tyres:
+        for idx in S.components(have.T):
+            if fnmatch.fnmatchcase(have.M[idx[0]].split('/')[-1], 'rubber*') or fnmatch.fnmatchcase(have.M[idx[0]].split('/')[-1], 'tyre*'):
+                keep[idx] = False
+        wheels = [prism(p['axes'], p['e'], p['centre'], p['mat'], p['uv']) for p in tyres]
+    else:
+        wheels = []
     removed = int((~keep).sum())
     have = have.take(np.nonzero(keep)[0])
     hc = [(pca(have.take(i).T)[2], np.sort(pca(have.take(i).T)[1])[::-1]) for i in S.components(have.T)]
@@ -230,7 +240,7 @@ def run(name, dry=False):
             new.append(S.mirror(made[id(twin[id(p)])]))
         elif p['side'] == 'neg' and id(p) not in twin and not present(p):
             new.append(bar(p['axes'], p['e'], p['centre'], p['mat'], p['uv']))
-    new += pipes + [S.mirror(x) for x in pipes]
+    new += pipes + [S.mirror(x) for x in pipes] + wheels
     n = sum(len(x) for x in new)
     if (new or removed) and not dry:
         S.write(target, S.Soup.cat([have] + new), '# far version for 768 m\n')
