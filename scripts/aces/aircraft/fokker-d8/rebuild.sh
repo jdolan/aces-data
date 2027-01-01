@@ -33,5 +33,7 @@ fi
 "$PYTHON" -I "$Q/tools/aircraftfu/convert/acocclusion.py" $NAME
 # and what each part hides of itself goes (NOTES.md): 118,905 triangles to 114,206, a minute of the GPU
 "$PYTHON" -I "$Q/tools/aircraftfu/convert/acthin.py" $NAME
+# the relief and the gloss of the wing, the fuselage's cloth and the tail, laid out on the model: last of the maps
+"$PYTHON" -I -B "$HERE/$NAME/relief.py"
 # the materials that it shares with others, in place of its own copies
 python3 -I -B "$(git rev-parse --show-toplevel)/scripts/aces/accommon.py"

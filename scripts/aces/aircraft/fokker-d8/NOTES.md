@@ -54,3 +54,34 @@
   db49091c. Looked at old against new from 3,444 places round all that went, 0.5 to 4 m off: 15 pixels of 2,756 million
   differ in all the 3,987 pictures, none in patches, no pixels of sky through the skin; from the seat, no pixels of sky
   in 4,050 pictures. The figures above are the thinning before this one. Not seen in the game.
+
+- **1 January 2027: relief and gloss, laid out on the model.** `relief.py`, which rebuild.sh runs last of the maps
+  (`python3 -I -B scripts/aces/aircraft/fokker-d8/relief.py`, 20 seconds; run again it changes nothing). It writes
+  the normal and specular maps and the materials of `wings`, `fabric`, `tail` and `tail-jasta6`, at `roughness 1`.
+  - **Wing:** acrelief.py's plywood is gone from it (its ripples and grain in the normal map, under a gloss full
+    of streaks, shone in white flakes). Joints by their place on the model: seven stations a side right round the
+    wing (`JOINTS`: the centre section's end, the aileron's two ends, sheets of 0.5 to 0.6 m between), the nose
+    sheet's edge 0.20 m behind the leading edge above and below, and the rear joint on the hinge's line inboard of
+    the ailerons. The stations and the sheets' sizes are **my layout, from no drawing**: photographs of the wing
+    should settle them. Flat between joints, one gloss a panel, the grain a faint streak in the gloss alone; the
+    normal map is a PNG. Each joint is drawn once in `wings.jpg` as a line 16% darker (`relief.json` is the stamp):
+    in the normal map alone it did not read. `relief.py --check [picture.png]` lists loose ends (none) and the gap
+    between a joint's halves across the charts' seams (their stations agree within 0.2 mm; 4 mm, a texel, where a
+    joint runs along the aileron's cut-out).
+  - **Fuselage (`fabric`):** taut: the frames' tubes as the faintest ridges (`FRAMES`, by eye), the lacing along
+    the belly, soot and dust in the gloss. **Tail:** ribs along the fuselage by their place on the model (they ran
+    aslant, as the charts lie in the picture), hems, the rudder's cross tubes; each tail livery has its own specular
+    map, its white and black paint glossier than the printed cloth. Rib stations are by eye.
+  - No face of the wing, ailerons, elevator or rudder is drawn from both sides: the normals' sign was baked and
+    looked at, each chart is one sign.
+  - **Measured** in the viewer's pictures, contrast at 3 to 24 and 3 to 60 px, before to after: wing above 0.058 to
+    0.061 and 0.116 to 0.115; wing below 0.060 to 0.062 and 0.104 to 0.107; tailplane 0.076 to 0.079 and 0.122 to
+    0.127; fuselage side 0.199 to 0.216 and 0.287 to 0.311. The wing's figure hardly moves: what it had before
+    was the flakes.
+  - **Tried, and no good:** the tail's cloth 8 mm deep (a dark stain and a glint in each bay beside the hinge);
+    the nose joint run round the tip (it broke into dashes on the tip's curve: it ends at the last station).
+  - **Not good yet:** the tail's ribs are faint beside the Albatros D.Va's; the white rudder shows the diffuse
+    map's own coarse blocks, which the hem now crosses; `fuselage` (cowl, axle wing, wheel covers, coaming: 12.8
+    m2, paint on metal, cloth and leather in one sheet), `tube`, `propeller`, `skid` and `dirtmap_99cce6` are as
+    they were, at their old roughness. The whole of rebuild.sh was not run (it needs the source archive and the
+    GPU): only relief.py.
