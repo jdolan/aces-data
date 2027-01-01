@@ -60,6 +60,9 @@ herringbone was the decking's strokes, cured in `hull_streaks`); a white-edged c
 wings (their undersides share texels, as do two tops). `placed=0` now lays each such texel where it is in the picture
 (acdetail `make_layers`); the detail recipe's two rectangles hold the wings and the struts' shared strip.
 
+**Richthofen's red (Jay, 31 December 2026)** is deepened by red.py from (165, 37, 36) to (120, 22, 20), toward the
+surviving fabric of 425/17; RED there is the one value to change. Lothar's red parts keep the brighter red.
+
 **Decisions that must survive:** the default is the plain factory machine, all-red is the `richthofen` livery.
 By the photographs (photos/fokker-dr1/sources.md, Carlson's 403/17 first): STREAK (56,68,40), LINEN (140,128,84),
 TURQUOISE (166,214,208), interplane struts turquoise, cabanes and legs olive, strokes near vertical on the fuselage

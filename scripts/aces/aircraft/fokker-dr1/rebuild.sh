@@ -15,6 +15,8 @@ $PY -I -B scripts/aces/acdetail.py build scripts/aces/detail/fokker-dr1.py
 # from where each texel lies on the aircraft, with the wing crosses' and their materials (relief.py): after every
 # painter, as it shades the diffuse maps and stamps them
 $PY -I -B $A/relief.py
+# Richthofen's red, deepened
+$PY -I -B $A/red.py
 # the ambient occlusion of what ships: whatever writes an OBJ again drops it
 $PY -I -B tools/aircraftfu/convert/acocclusion.py fokker-dr1
 # last, what each part hides of itself goes (NOTES.md): 27,576 triangles to 23,889
