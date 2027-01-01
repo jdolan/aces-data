@@ -29,7 +29,7 @@ in the grey paint (Jay).
 - `caudron-g3/bulkhead.py` for the wall: it hulls, so it cannot notch for the Lewis.
 
 **Decisions that must survive:**
-- `texture.mat` (and `texture-hawker.mat`): roughness 1.3, specularity 3.25 (Jay's saved values).
+- `texture.mat` (and `texture-hawker.mat`): roughness 1, specularity 2.75 since relief.py (1 January 2027, below); before, Jay's saved 1.3 and 3.25.
   Dials and glass: roughness 0.
 - Default paint is plain: PC10 (90,83,50) above, linen (190,177,145) below, grey nose, no serial. The replicas' red wheel
   covers and red-and-white outer struts are a flight's marking and are deliberately left out.
@@ -58,3 +58,20 @@ It gives back 92 triangles: 111,731 to 110,384, where the thinning before left 1
 462087e0. Looked at old against new from 1,293 places round all that went, 0.5 to 4 m off: no pixels of 1,337 million
 differ in all the 1,935 pictures, none in patches, no pixels of sky through the skin; from the seat, no pixels of sky in
 4,050 pictures. The figures above are the thinning before this one. Not seen in the game.
+
+**1 January 2027: the skin's relief and shine, from its members (`relief.py`, last in rebuild.sh).** acsurfaces.py gave the
+wings a broad even wave a rib and the nacelle a weave all over. relief.py draws `texture_norm.jpg` and `texture_spec.png`
+anew from where each texel lies on the aircraft, on acskinbake.py with the Albatros's tools:
+- wings: ribs 0.2585 m apart from 0.156 m, where skin.py's tapes are painted (the paint lies 14 mm off the centre line,
+  to the left above and to the right below; the ribs go with it). Sag 3.6 mm a bay (2.8 mm was tried first, and read fainter than the D.Va from the three-quarter view), which from above and from the
+  three-quarter view stands as clear as the Albatros D.Va's; taut at the edges and at the ailerons' open hinges; tapes
+  with stitches; two spars underneath. Tailplane and elevator: ribs at the six painted tapes a side, 3.2 mm. Rudder: its
+  painted cross tapes, 0.8 mm. The fin: flat, in a hem.
+- nacelle, by the photographs: the nose bowl, the decking and the floor are sheet metal in grey paint, smooth, in
+  enamel's shine; the side is one linen panel, taut, laced at its edges, no frame showing. The panel is read once from
+  the default's paint into `src/aces/aircraft/airco-dh2/nacelle_cloth.png`; delete that file if skin.py moves the panel.
+- the colour of both skins is shaded once, lightly, and the painted weave goes (relief.json is the stamp; a second
+  run changes nothing). Hue moved 0.53 degrees in the mean; the sheet is 3.5 of 255 darker.
+- `texture.mat` and `texture-hawker.mat`: roughness 1, specularity 2.75, in place of Jay's saved 1.3 and 3.25
+  (detail/airco-dh2.py still writes those; relief.py, after it, writes these: the maps are made for roughness 1).
+The whole rebuild.sh was not run with it: only relief.py, twice, the same. Seen in viewModel, not in the game.
