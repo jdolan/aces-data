@@ -1,5 +1,6 @@
 {
 	diffusemap london/ground
+	surface "lod"
 	variant summer
 	roughness 5.33
 	parallax 1.78
