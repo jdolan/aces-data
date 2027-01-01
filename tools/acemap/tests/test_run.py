@@ -85,6 +85,13 @@ class OptionsTest(unittest.TestCase):
             self.options.check("m", {"ground": "--cell 184"})
         self.assertIn("named values", str(e.exception))
 
+    def test_a_base_above_zero_is_refused_where_the_skin_stands_models_at_zero(self):
+        with self.assertRaises(self.options.OptionsError) as e:
+            self.options.check("m", {"skin": True, "terrain": {"base": 36}})
+        self.assertIn("would leak", str(e.exception))
+        self.options.check("m", {"skin": True, "terrain": {"base": -64}})
+        self.options.check("m", {"terrain": {"base": 36}})
+
     def test_every_map_in_the_repository_is_accepted(self):
         import json
         maps = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(HERE))), "src", "aces", "maps")
