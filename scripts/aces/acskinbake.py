@@ -61,8 +61,9 @@ def read_obj(path):
 def bake(directory, files, materials, size, keep=None):
     """Rasterizes the faces of `files` that wear one of `materials` into the skin's sheet. `keep`, if given, is asked
     of each face, with its corners' places (3, 3) and its corners in texels (3, 2), and a face that it refuses is
-    left out: an end cap that the source spread over other faces' texels, say."""
-    W = H = size
+    left out: an end cap that the source spread over other faces' texels, say. `size` is the sheet's side in
+    texels, or (its width, its height) for one that is not square."""
+    W, H = size if isinstance(size, tuple) else (size, size)
     b = Bake()
     b.files, b.materials = list(files), list(materials)
     b.P = np.zeros((H, W, 3), np.float32)
