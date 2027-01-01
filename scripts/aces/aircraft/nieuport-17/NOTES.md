@@ -90,3 +90,49 @@
   `aces-sources/tools/thin/putback.py`: 128,056 to 129,670. Nothing else is changed, and the cracks that were closed
   stay closed. Against the models before any thinning, 36 pixels of new sky through the skin in 4,651 pictures; from the
   seat, no pixels of sky, none in patches. The figures above are from before this. Not seen in the game.
+- **1 January 2027: the skin's relief and shine, from its members (`relief.py`, last of what draws in rebuild.sh).**
+  acsurfaces.py gave the wings a broad even wave a rib and the fuselage a weave all over. relief.py draws `ali_norm.jpg`,
+  `ali_spec.png`, `fuso_norm.jpg` and `fuso_spec.png` anew from where each texel lies on the aircraft, on acskinbake.py
+  with the Albatros's tools. All six liveries share the four maps: their paint differs in markings alone.
+  - Upper wing: ribs where surfaces/nieuport-17.py's `N17_UPPER` paints them, two spars. Lower wing: a rib midway
+    between each pair of `N17_LOWER` as well, as the photographs of N5024 show it closely ribbed, and one spar at 0.30
+    of the chord, where the V strut stands. The sag is 0.0139 of each bay's width, the measure of the D.H.2 and the
+    Siemens, so the narrow bays of the lower wing sag less. Inboard of 0.47 m the lower wing is plain: it lies under
+    the fuselage.
+  - Tail: ribs at 0.33, 0.66 and 0.99 m a side. Its top and its underside share texels, and the elevator's front half
+    lies over the tailplane's: there only ribs, tapes and sag are drawn, which are true of both, and no edge or hinge.
+    The same rule holds wherever two places of the aircraft 3 cm apart or more in plan (wings) or in side view
+    (fuselage) take one texel: such texels are flat.
+  - Rudder: cloth on steel tube, flat in its hem, as the Nieuport 11's. Cross ribs at its painted lines, 0.8 mm deep,
+    were tried and waved like a flag from the side.
+  - Fuselage: sheet aluminium from the cowl back to 1.58 m, where the paint ends its panels, proud of the cloth by 0.8
+    mm with a row of screws; aft of it taut cloth with one taped seam at 0.93 m and no frame showing (Jay found the
+    Camel's frames overdone). The OBJ's normals are not to be trusted on the fuselage, so side and deck are told apart
+    by the faces themselves.
+  - Shine: aluminium dope is paint, so no `surface "metal"`; its sheen is in the specular map, a reflectance of 0.13
+    where clear dope has 0.04, broad. The sheet is satin aluminium at 0.22, tighter. `fuso` is therefore a mixed
+    material: 20% of its texels are the bare sheet, the rest doped cloth.
+  - The colour of all twelve skins is shaded once, lightly (relief.json is the stamp; a second run changes nothing).
+    Nothing is taken out of the paint. Hue moved 0.31 to 0.48 degrees in the mean; the wings are 4.9 of 255 darker, the fuselage
+    0.5.
+  - The twelve `.mat`: roughness 1, specularity 2.75 (`ali`) and 3 (`fuso`), in place of 2.25 with 1.5 and 2.5; none
+    was Jay's own. surfaces/nieuport-17.py still writes the old ones; relief.py, after it, writes these.
+  - The ailerons' open hinges are two straight lines a piece, the front and the inner end, fitted through the texels
+    where aileron and wing meet in the picture and drawn from the distance to them: a dark line two texels wide and a
+    groove 2 mm deep, whose slopes come from that distance and not from a height. Read texel by texel (`along_edge`)
+    the line was a staircase, broke wherever a shared sliver sat on it, and was drawn twice at the inner end. The
+    cloth either side is taut at the line by the same distance: on this model the wing's rear edge stands 6 cm ahead
+    of the aileron's top and the aileron's nose 7 cm ahead of the line that shows, so a measure by the place on the
+    model stepped there. Each line has its own taut band, multiplied: the least of the two distances left a crease
+    from the corner, which showed as a pale wedge on the roundel.
+  - The upper wing's shared texels are slivers, the faces within the hinge's gap and the tip's end: they take the
+    cloth beside them, and the place and size of the texel beside them, and are not left flat, which stood as steps.
+    The sag stops 3 to 15 cm short of the upper wing's tip, whose texels are drawn out round its curve, and round
+    the tip the cloth is taut by the distance to the piece's edge alone, not by the chord, which changes there from
+    texel to texel and came out in stripes and smears.
+  - Not touched: `cowl.mat` is bare metal already (`surface "metal"`), which the photographs bear out. It names no
+    normal or specular map, and needs none: the engine finds `cowl_norm.jpg` and `cowl_spec.png` by the material's
+    name (`Material_ResolveSuffixedAsset`). `ali.mat` and `fuso.mat` name `ali-french` and `fuso-french` as their
+    colour, as they did before, so `ali.jpg` and `fuso.jpg` are not what the default shows; nothing is deleted.
+    The roundels' paint is stepped at the aileron's inner end, above and below: that is the skins' own.
+  The whole rebuild.sh was not run with it: only relief.py, twice, the same. Seen in viewModel, not in the game.

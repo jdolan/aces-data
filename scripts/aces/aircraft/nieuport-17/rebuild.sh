@@ -22,6 +22,8 @@ git checkout -- $D/screen_glass.mat $D/shade.mat
 # and what nobody can see goes, of every part, after `achinge.py` and `acocclusion.py` (NOTES.md): 198,347 triangles to
 # 126,655, about 44 minutes of the GPU
 $PY -I -B "$A/../../tools/aircraftfu/convert/acthin.py" nieuport-17 --join
+# the skin's relief and shine, from its members, over what acsurfaces.py drew (NOTES.md): last of what draws
+$PY -I -B "$HERE/relief.py"
 echo done
 # the materials that it shares with others, in place of its own copies
 python3 -I -B "$(git rev-parse --show-toplevel)/scripts/aces/accommon.py"
