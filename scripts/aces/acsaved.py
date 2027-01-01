@@ -20,7 +20,7 @@ SAVED = {
     'sopwith-snipe': 'fuselage wings',
     'sopwith-strutter': 'cowl',
     'spad-s13': 'exhaust nose nose-fonck strut',
-    'spad-s7': 'cowl exhaust propeller texture wire',
+    'spad-s7': 'cowl exhaust propeller wire',   # its skin's were for the old maps: aircraft/spad-s7/relief.py sets them now
     'common': 'brass casting enamel gunbarrelholes gunsteel radiator rubber spandau spruce',
 }
 KEYS = ('roughness', 'specularity')
