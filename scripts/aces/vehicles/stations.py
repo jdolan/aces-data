@@ -28,7 +28,7 @@ from PIL import Image
 PLATFORM_TILE = 10.0
 PLATFORM_EDGE = 1.9    # from the track's middle to the platform's edge
 PLATFORM_WIDTH = 3.6
-PLATFORM_TOP = 0.9
+PLATFORM_TOP = 0.4
 MID_HALF = 80.0        # a through station's platform reaches this far each way of its corner
 TERMINUS_LENGTH = 100.0
 BUILDING_GAP = 1.5     # between the platform and the station building
@@ -311,8 +311,8 @@ def main(argv=None):
       for q, d in spots:
         n = np.array([-d[1], d[0]])
         c = q[:2] + n * side * off
-        # the deck a half metre above the ground of its bank, and the box runs deep below it, so that a bank a little higher or lower than the heightmap's is met
-        z = world.ground(c) - 0.1 if world.heights is not None else q[2]
+                # the deck a metre over the water, or the bank's height where that is higher
+        z = max(world.ground(c) + 0.2, q[2] + 1.0) - 1.0 if world.heights is not None else q[2]
         tiles.append(("models/mapobjects/stations/quay.obj", np.array([c[0], c[1], z]), yaw(d), PLATFORM_TILE))
       foot = []
       for m in tiles:
