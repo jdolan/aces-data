@@ -72,14 +72,21 @@ lightly, once: `relief.json` holds each shaded skin's digest, and a second run c
 family shares is in `../albatros.py`; the account of sharp highlights is in its `save_normals`. It takes the place of
 varnish.py's maps and .mat values, which a rebuild still writes first.
 
-- **The shell's joints are ruled, not read.** The author drew them faintly, as straight lines in the sheet: seven
-  rings (columns 200.5, 524.5, 822.5, 1124.5, 1398.5, 1662.5, 1944.5 at 2048, about a metre apart) and a joint along
-  each side above (rows 1002.4 and 1397.4) and below (905.7 and 1487.5). `albatros.painted` finds a third of them, in
-  pieces, so they are measured once and written in relief.py (`RINGS`, `ALONG`); `albatros.ruled` lays each straight
-  on the painted line, in the relief, the gloss and the colour (`joint_shade` 0.30: left to the paint's faint lines
-  the side was an empty sheet, as the D.III's first relief showed), with a row of pins either side, which the paint
-  has not: those are in the relief and the colour (`pins_shade` 0.26). Each panel has its own tone, in the gloss and
-  the colour (`tone_shade` 0.07). If plywood.py moves a joint, measure again.
+- **The shell's joints are laid out on the model.** The author drew them faintly, as straight lines in the sheet:
+  seven rings about a metre apart and a joint along each side above and below (`WAS`: the columns and rows). The
+  first relief.py ruled them there (`albatros.ruled`). But along one column of the sheet the place along the fuselage
+  wanders by up to 3.6 cm, and a ring's two ends at the belly were up to 1.6 cm apart. Now, as on the D.III,
+  `albatros.section` and `albatros.laid` draw each ring as one station along x, right round, and each lengthwise
+  joint as an arc from the keel (`RINGS`, `LONGS`), through every cross and band, up to each fitting and not 4 texels
+  short of it. The upper pair run from the ring abaft the cockpit into the nose's metal, the lower pair from the ring
+  at the cockpit to the nose's ring, past the louvres. The author's lines are taken out of each skin where they are
+  found (`albatros.relined`), and the new ones drawn: `joint_shade` 0.30 and `pins_shade` 0.26 on varnished wood,
+  0.65 of that over paint, so on Jasta 16's painted fuselage they are softer and not gone. Each panel has its own
+  tone, in the gloss and the colour (`tone_shade` 0.07). If plywood.py moves a joint, measure again.
+- **The check** is `python3 -I -B scripts/aces/aircraft/albatros_joints.py albatros-d1 [picture.png]`: 69 ends of
+  lines, 26 at a fitting, 22 at the joint's other half across a seam, 21 at the ply's end (the chart's darts, and the
+  belly aft on the left, whose texels the sheet gives to the lower fin as well), none loose; the rings' halves meet
+  within 0.5 mm, on the spine abaft the cockpit and on the belly.
 - **Metal, leather and openings** are read by colour from plywood.py's plain skin (`up/albd2_F_bare.png`), once, into
   `src/aces/aircraft/albatros-d1/albd2_f_structure.png` (red the grey-green metal, green the cockpit's leather, blue
   the openings). Delete that file to read them again.
@@ -101,10 +108,13 @@ varnish.py's maps and .mat values, which a rebuild still writes first.
   is 632 of 2,155 faces (29%), 1.6 of 19.0 m2 (8%), 11% of the texels drawn, all about the cockpit. Each metal part is
   a chart of its own in the sheet, so a script could give those faces their own material by where they are drawn.
   `albd2_f` holds no bare metal on any face.
-- **Contrast** (luminance spread, band-passed 3 to 24 px and 3 to 60 px; before, now, the D.Va): fuselage side
-  between the cross and the cockpit (02) 3.73, 5.42, 5.28 and 8.32, 9.91, 8.61. The wings are not measured in boxes
-  free of the camouflage's edges; by eye they read as the D.III's do.
+- **Contrast** (luminance spread, band-passed 3 to 24 px and 3 to 60 px; before, now): fuselage side between the
+  cross and the cockpit, a box with a ring in it (02: 1740,820 to 2240,1160) 3.73, 5.36 and 8.32, 9.82, against the
+  D.Va's 5.28 and 8.61; inside one panel (1700,900 to 2080,1150) 3.26, 3.04 and 7.00, 6.22: open ply is flat by
+  design, and this shell's panels are a metre long. Upper wing (01: 2050,540 to 2250,620) 6.78, 11.33 and 9.53,
+  12.50; lower wing (01: 2400,1060 to 2600,1140) 12.38, 13.72 and 18.04, 19.42; upper wing from above (03: 2100,1150
+  to 2300,1350) 13.22, 14.90 and 20.06, 20.03. The wings' boxes hold the camouflage's soft edges, before and now.
 - **Not good yet:** from above the upper wing's tapes still show as pale lines on the green; the tailplane's paint
-  has its author's streaks, though it is a board; the ruled joints stop 4 texels short of each fitting, and the
-  paint's own dashes along the lower joint (by the louvres) show as a dark dotted line; the wheel covers and the
+  has its author's streaks, though it is a board; on the left the belly aft shares its texels with the lower fin, and a ring stops there;
+  Jasta 16's paint has its own black line on the lower joint; the wheel covers and the
   propeller have no relief.

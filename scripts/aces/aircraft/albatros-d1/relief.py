@@ -8,13 +8,18 @@ linen alike, and the wings' ridges were an even comb that stopped short of the t
 placed in metres on the model (acskinbake.py), with the tools of aircraft/albatros.py, which says what an Albatros is
 built of.
 
-The plan is between the D.Va's and the D.III's. This skin's author drew the shell's joints, but faintly, and as
-straight lines in the sheet: seven rings about a metre apart, and a joint along each side above and below. They
-are too faint and too broken to read texel by texel (albatros.painted finds a third of them, in pieces), so they are
-measured on the paint once and ruled (albatros.ruled): a joint lies in the relief and the gloss on the painted line,
-straight from end to end, and in the colour too, as dark as the D.Va's: left to the paint they hardly show, and the
-side is an empty sheet. The paint has no pin, so the pins are drawn, a row either side of each joint, in the relief
-and the colour. Each panel has a tone of its own, in the gloss and a little in the colour. The metal, the leather and the openings are read from the paint, by their colour.
+This skin's author drew the shell's joints, but faintly, and as straight lines in the sheet: seven rings about a
+metre apart, and a joint along each side above and below. The sheet is not the model: along one of its columns the
+place along the fuselage wanders by up to 3.6 cm, and a ring's two ends, at the belly, were up to 1.6 cm apart. So
+the joints are laid out on the model, as the D.Va's and the D.III's are (albatros.section, albatros.laid): a ring is
+one station along x and goes right round, a lengthwise joint is an arc from the keel at each station, and both are
+measured to from where a texel lies on the aircraft. They meet across the sheet's seams, on the spine abaft the
+cockpit and on the belly, run through every cross and band, and end at a ring or a fitting only. Their places are
+the author's, measured once (RINGS, LONGS, from WAS); his own lines are taken out of the colour, and each joint is
+drawn there anew, as dark as the D.Va's on varnished wood and softer over paint (albatros.relined): left to the paint
+they hardly show, and the side is an empty sheet. The paint has no pin, so the pins are drawn, a row either side of
+each joint, in the relief and the colour. Each panel has a tone of its own, in the gloss and a little in the colour.
+The metal, the leather and the openings are read from the paint, by their colour.
 
 - fuselage and fins: varnished plywood, flat between its joints, one gloss a panel;
 - the nose's panels, the hatches and the fittings, in grey-green: paint on metal, a lap at their edge;
@@ -72,8 +77,27 @@ WING_LIVERIES = ('albd2_w', 'albd2_w-jasta4', 'albd2_w-jasta7', 'albd2_w-jasta10
 
 # The shell's joints as the paint has them, in the fuselage sheet's texels at 2048 (measured on the plain skin, where
 # each is a dark line a texel wide): the rings, each all round the hull, and the joints along each side.
-RINGS = (200.5, 524.5, 822.5, 1124.5, 1398.5, 1662.5, 1944.5)
-ALONG = ((1002.4, 822.5, 1490.0), (1397.4, 822.5, 1544.0), (905.7, 1335.0, 1731.0), (1487.5, 1336.0, 1722.0))
+# Where the author ruled them in the sheet, in texels: the rings' columns, and each lengthwise joint's row. His lines
+# are looked for there, and taken out.
+WAS = dict(columns=(200.5, 524.5, 822.5, 1124.5, 1398.5, 1662.5, 1944.5), rows=(1002.4, 1397.4, 905.7, 1487.5))
+# The same on the model: each ring's station along x, the middle of what its column holds; and each lengthwise joint
+# as (first x, last x, where the arc is measured from, (x, arc) ...), the arc in metres round the section, negative
+# on the left side. The upper pair run from the ring abaft the cockpit into the nose's metal; the lower pair from
+# the ring at the cockpit to the nose's, past the louvres.
+RINGS = (-2.663, -1.607, -0.634, 0.355, 1.295, 2.231, 3.228)
+LONGS = (
+    (-0.634, 2.231, 'keel', ((-0.63, 0.994), (-0.33, 1.053), (-0.02, 1.102), (0.28, 1.150), (1.58, 1.251),
+                             (1.91, 1.251), (2.24, 1.237))),
+    (-0.634, 2.231, 'keel', ((-0.64, -0.970), (-0.34, -1.033), (-0.03, -1.071), (0.27, -1.108), (0.58, -1.141),
+                             (0.91, -1.164), (1.24, -1.187), (1.57, -1.195), (1.90, -1.194), (2.23, -1.179))),
+    (1.295, 3.228, 'keel', ((1.31, 0.957), (1.52, 0.965), (1.74, 0.971), (1.95, 0.964), (2.17, 0.954), (2.38, 0.937),
+                            (2.60, 0.887), (2.81, 0.838), (3.03, 0.775), (3.24, 0.705))),
+    (1.295, 3.228, 'keel', ((1.29, -0.942), (1.51, -0.948), (1.72, -0.952), (1.94, -0.945), (2.15, -0.936),
+                            (2.37, -0.921), (2.58, -0.872), (2.80, -0.823), (3.01, -0.761), (3.23, -0.692))),
+)
+JOINT_SHADE, PINS_SHADE = 0.30, 0.26    # how dark a joint and a pin are drawn in the colour
+OVER_PAINT = 0.35                       # and how much of that a coat of paint hides
+WOOD = ((0.68, 0.07), (0.31, 0.10))     # the varnished ply's colour: green to red, blue to red, each with its half width
 
 # The structure, in the model's metres: x forward, y up, z along the span.
 # The wings: ribs at the trailing edges' cusps, 0.355 m apart above and 0.351 m below, and on at that pitch where the
@@ -91,6 +115,9 @@ TANK = (868, 405, 968, 602)             # in the wings' sheet, in texels: the da
 # The tail, by eye: the elevator's ribs along the span, the rudder's cross tubes by height.
 ELEVATOR_RIBS = (0.0, 0.26, 0.52, 0.78, 1.04)
 RUDDER_RIBS = (0.46, 0.69, 0.92)
+
+
+SEEN = {}                               # what body() laid out, for albatros_joints.py to check
 
 
 def structure(hull):
@@ -138,23 +165,25 @@ def body(b, fl):
     top, bottom = al.interp(lines[0], x), al.interp(lines[1], x)
     s = np.clip((y - (top + bottom) / 2) / np.maximum((top - bottom) / 2, 0.02), -1.0, 1.0)
 
-    # --- the shell: its joints ruled where the paint has them, a row of pins either side, and the metal over it
+    # --- the shell: its joints laid out on the model, a row of pins either side, and the metal over it
     ply = hull & ~(metal | leather | opening)
-    joint, pins = al.ruled(b, [(c, 0, SIZE) for c in RINGS], ALONG)
-    clear = ndimage.binary_erosion(ply, iterations=4)                # a joint stops short of a fitting
-    joint, pins = joint * clear, pins * ndimage.binary_erosion(ply, iterations=7)
+    joint, pins = al.laid(b, al.section(b, hull, lines), RINGS, LONGS)
+    joint, pins = joint * ply, pins * ndimage.binary_erosion(ply, iterations=2)      # a joint runs up to a fitting
     h = -0.0006 * joint - 0.0005 * pins
     lap, studs, edges = al.overlay(b, metal | ~hull, x, y, pitch=0)
     near_hull = ndimage.binary_erosion(hull, iterations=6)
     edges = edges * near_hull
     h = h + np.where(near_hull, lap, lap.max() * metal)
-    # a panel lies between two rings, whole, whatever a joint's line fades to at the keel and the spine
-    cut = np.zeros(x.shape, np.float32)
-    for c in RINGS:
-        cut[:, int(c) - 1:int(c) + 2] = 1.0
-    for r, first, last in ALONG:
-        cut[int(r) - 1:int(r) + 2, int(first):int(last)] = 1.0
-    tone = al.panels(ply, cut) * ply
+    tone = al.panels(ply, joint) * ply
+    SEEN.update(joint=joint, pins=pins, hull=hull, shell=ply)
+    # the author's own lines, to take out of the colour: looked for about where he ruled them
+    was_upright, was_level = none.copy(), none.copy()
+    for c in WAS['columns']:
+        was_upright[:, int(c) - 5:int(c) + 7] = True
+    for r in WAS['rows']:
+        was_level[int(r) - 4:int(r) + 6, :] = True
+    was = (was_upright & ply, was_level & ply)
+    drawn_dark = (1 - JOINT_SHADE * joint) * (1 - PINS_SHADE * np.clip(pins, 0, 1))
     ply = ply | fin | propeller
 
     # --- the rudder: cloth over steel tube, and its open hinge
@@ -176,7 +205,8 @@ def body(b, fl):
     K = dict(ply=ply, metal=metal, plain=plain, fabric=rudder, under=none,
              upright=hull | fin | rudder | skid, joint=joint, pins=np.clip(pins, 0, 1), studs=studs, edges=edges,
              tape=tape, hollow=hollow, crest=crest, gap=gap, handled=handled, grimy=grimy, tone=tone,
-             drawn=drawn, joints_drawn=zero, pins_drawn=zero, tone_shade=0.07, joint_shade=0.30, pins_shade=0.26)
+             drawn=drawn, joints_drawn=zero, pins_drawn=zero, tone_shade=0.07, joint_shade=JOINT_SHADE,
+             pins_shade=PINS_SHADE)
     gloss, refl, shade = al.finish(b, fl, K, (1 + VARNISHED) ** 4)
     # a spinner is polished; a wheel's cover is doped cloth, leather is dull, an opening has no shine
     gloss = np.where(spinner, np.minimum(gloss * 1.6, (1 + VARNISHED) ** 4), gloss)
@@ -184,7 +214,7 @@ def body(b, fl):
     gloss = np.where(leather, 14.0, np.where(opening, 6.0, gloss))
     refl = np.where(opening, 0.02, refl)
     sharp = (ply | metal | plain) & (ndimage.gaussian_filter(gap, 2.0) < 0.02)
-    return al.maps(b, h, gloss, refl, shade, VARNISHED, sharp=sharp), ab.pad(rudder, b.inside, reach=4)
+    return al.maps(b, h, gloss, refl, shade, VARNISHED, sharp=sharp), ab.pad(rudder, b.inside, reach=4), was, drawn_dark
 
 
 def wings(b, fl):
@@ -241,14 +271,14 @@ def main():
     stamp = json.load(open(stamp_path)) if os.path.exists(stamp_path) else {}
 
     b = ab.bake(directory, FILES, ('albd2_f', ), SIZE)
-    ((sx, sy), refl, alpha, shade), cloth = body(b, fl)
+    ((sx, sy), refl, alpha, shade), cloth, was, drawn = body(b, fl)
     # a PNG, flat between the seams (albatros.save_normals); acsurfaces.py's JPEG, which a rebuild writes, goes
     al.save_normals(sx, sy, os.path.join(directory, 'albd2_f_norm.png'))
     if os.path.exists(os.path.join(directory, 'albd2_f_norm.jpg')):
         os.remove(os.path.join(directory, 'albd2_f_norm.jpg'))
     al.save_specular(refl, alpha, os.path.join(directory, 'albd2_f_spec.png'))
     for skin, specularity in LIVERIES.items():
-        al.shaded(directory, stamp, skin, shade)
+        al.shaded(directory, stamp, skin, shade, before=al.relined(drawn, OVER_PAINT, WOOD, upright=was[0], level=was[1]))
         with open(os.path.join(directory, skin + '.mat'), 'w') as f:
             f.write(MAT % (skin, 'albd2_f', 'albd2_f', specularity))
 

@@ -17,7 +17,7 @@ a joint must lie on the tones' edge. The author drew the two sides with one pict
 3 cm higher on the right side than on the left: each side's joints follow its own paint. A joint ends at a ring, a
 fitting or the ply's end, never in open ply. The author's lines and pins are taken out of the colour (they are
 faint, broken, and up to 4 cm off on the deck), and each joint and pin is drawn there anew, softer over paint than
-over varnished wood (soften). Each panel that the joints close has a tone of its own, in the gloss and the colour.
+over varnished wood (albatros.relined). Each panel that the joints close has a tone of its own, in the gloss and the colour.
 
 - fuselage, fin and the fin under the tail: varnished plywood, flat between its joints, one gloss a panel;
 - the nose's panels, the hatches and the fittings, in grey-green: paint on metal, a lap at their edge;
@@ -40,7 +40,6 @@ which diffuse maps are shaded. The maps are made for `roughness 1`; the fuselage
 save_normals and save_specular say, for a sharp finish.
 """
 import json, os, sys
-import cv2
 import numpy as np
 from PIL import Image
 from scipy import ndimage
@@ -124,6 +123,7 @@ LONGS = (
 )
 JOINT_SHADE, PINS_SHADE = 0.36, 0.32    # how dark a joint and a pin are drawn in the colour: this paint is darker
 OVER_PAINT = 0.35                       # than the D.Va's; and how much of that a coat of paint hides
+WOOD = ((0.66, 0.07), (0.32, 0.10))     # the varnished ply's colour: green to red, blue to red, each with its half width
 COCKPIT = (1.0, 0.72)                   # the middle of its rim, as seen from the side
 # The sag between two ribs, before the fleet's exaggeration: deeper than the D.Va's 2.2 mm, as plain paint hides
 # nothing and shows less than a printed pattern does.
@@ -243,29 +243,6 @@ def body(b, fl):
             ab.pad(elevator | rudder, b.inside, reach=4), old, drawn)
 
 
-def soften(old, drawn):
-    """What is done to a skin before it is shaded (call it after body): the author's joints and pins are taken out of
-    the shell, filled from the wood or the paint beside them, and over paint the new ones are drawn at two thirds of their strength: a coat of paint
-    fills a joint, and a dark line through a white cross is too loud. The shade that follows darkens by `drawn`;
-    this lightens by as much of it as the paint hides."""
-    shell = SEEN['shell']
-
-    def before(img):
-        img = cv2.inpaint(img, old.astype(np.uint8), 3, cv2.INPAINT_TELEA)
-        # the rings that are too faint for the structure's file to hold: thin upright lines a little darker than
-        # what is 3 texels to either side, 15 texels long or more (the wood's grain runs the other way)
-        grey = ndimage.uniform_filter1d(img.astype(np.float32).mean(-1), 9, axis=0)
-        dip = np.minimum(np.roll(grey, 3, 1), np.roll(grey, -3, 1)) - grey
-        faint = ndimage.binary_opening((dip > 3) & (dip < 30) & shell, structure=np.ones((15, 1), bool))
-        faint = ndimage.binary_dilation(faint, structure=np.ones((1, 3), bool)) & shell
-        img = cv2.inpaint(img, faint.astype(np.uint8), 3, cv2.INPAINT_TELEA)
-        r, g, bl = (np.maximum(img[..., k].astype(np.float32), 1.0) for k in range(3))
-        wood = band(g / r - 0.66, 0.07, 0.05) * band(bl / r - 0.32, 0.10, 0.06)      # varnished ply's colour
-        paint = np.clip(ndimage.gaussian_filter(1.0 - wood, 1.5), 0.0, 1.0)
-        return img.astype(np.float32) * (drawn ** (-OVER_PAINT * paint))[..., None]
-    return before
-
-
 MAT = """{
 	diffusemap aircraft/albatros-d3/%s
 	normalmap aircraft/albatros-d3/%s_norm
@@ -290,7 +267,7 @@ def main():
         os.remove(os.path.join(directory, 'fuse_norm.jpg'))
     al.save_specular(refl, alpha, os.path.join(directory, 'fuse_spec.png'))
     for material, (skin, specularity) in LIVERIES.items():
-        al.shaded(directory, stamp, skin, shade, before=soften(old, drawn))
+        al.shaded(directory, stamp, skin, shade, before=al.relined(drawn, OVER_PAINT, WOOD, old=old, upright=SEEN['shell']))
         if skin in MATT:
             al.save_specular(refl * MATT[skin], alpha, os.path.join(directory, skin + '_spec.png'))
         with open(os.path.join(directory, material + '.mat'), 'w') as f:

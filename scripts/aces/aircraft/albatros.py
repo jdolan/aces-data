@@ -686,6 +686,41 @@ def flying(b, fl, W):
     return maps(b, h, gloss, refl, shade, W['specularity']), ab.pad(cloth_, b.inside, reach=4), cloth_
 
 
+def faint_lines(img, where, upright=True, least=15):
+    """The thin lines of a picture that are a little darker than what lies 3 texels to either side, `least` texels
+    long or more, within `where`: an author's painted joints, upright or level."""
+    along, across = (0, 1) if upright else (1, 0)
+    grey = ndimage.uniform_filter1d(img.astype(np.float32).mean(-1), 9, axis=along)
+    dip = np.minimum(np.roll(grey, 3, across), np.roll(grey, -3, across)) - grey
+    faint = ndimage.binary_opening((dip > 3) & (dip < 30) & where, structure=np.ones((least, 1) if upright else (1, least), bool))
+    return ndimage.binary_dilation(faint, structure=np.ones((1, 3) if upright else (3, 1), bool)) & where
+
+
+def relined(drawn, over_paint, wood, old=None, upright=None, level=None):
+    """What is done to a skin before it is shaded, where a shell's joints are laid out anew (`laid`): the author's own
+    joints and pins are taken out, filled from the wood or the paint beside them, and over paint the new ones are
+    drawn more softly: a coat of paint fills a joint, and a dark line through a white cross is too loud.
+
+    `old` is where the author's lines and pins are known to be; `upright` and `level` are where to look for faint
+    upright and level lines besides (`faint_lines`). `drawn` is what the shade that follows darkens the new joints
+    and pins by; this lightens by `over_paint` of it wherever the skin is not of the wood's colour, `wood`: the
+    ratios green to red and blue to red, each (middle, half width)."""
+    import cv2
+    (gr, gr_half), (br, br_half) = wood
+
+    def before(img):
+        if old is not None:
+            img = cv2.inpaint(img, old.astype(np.uint8), 3, cv2.INPAINT_TELEA)
+        for where, up in ((upright, True), (level, False)):
+            if where is not None:
+                img = cv2.inpaint(img, faint_lines(img, where, up).astype(np.uint8), 3, cv2.INPAINT_TELEA)
+        r, g, bl = (np.maximum(img[..., k].astype(np.float32), 1.0) for k in range(3))
+        varnished = band(g / r - gr, gr_half, 0.05) * band(bl / r - br, br_half, 0.06)
+        paint = np.clip(ndimage.gaussian_filter(1.0 - varnished, 1.5), 0.0, 1.0)
+        return img.astype(np.float32) * (drawn ** (-over_paint * paint))[..., None]
+    return before
+
+
 LATER = ('red.json', )                   # the stamps of painters that run after a relief.py, beside the skins
 
 

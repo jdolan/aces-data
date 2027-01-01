@@ -31,6 +31,7 @@ import albatros as al
 
 SHEET = {'albatros-d3': 'fuse', 'albatros-d1': 'albd2_f', 'albatros-d5': 'fuselage'}
 NEAR, MEET, BEYOND = 5, 0.025, 0.04     # texels to a fitting or an edge; metres to the other half, and to anything
+APART = 40                              # texels between two places in the sheet that a seam parts
 
 
 def laid_out(aircraft):
@@ -64,7 +65,6 @@ def main():
     aircraft = sys.argv[1]
     b, joint, hull, shell = laid_out(aircraft)
     x, y = b.P[..., 0], b.P[..., 1]
-    charts, count = ndimage.label(hull)
     lines = joint > 0.5
     thin = skeletonize(lines)
     neighbours = ndimage.convolve(thin.astype(np.uint8), np.ones((3, 3), np.uint8), mode='constant') - 1
@@ -73,23 +73,25 @@ def main():
     to_edge = ndimage.distance_transform_edt(hull)
     rows, cols = np.nonzero(thin)
     tree = cKDTree(b.P[rows, cols])
-    chart_of = charts[rows, cols]
     hr, hc = np.nonzero(hull)
-    every = cKDTree(b.P[hr, hc][::4])
-    every_chart = charts[hr, hc][::4]
-    every_ply = shell[hr, hc][::4]
+    hr, hc = hr[::4], hc[::4]
+    every = cKDTree(b.P[hr, hc])
+    every_ply = shell[hr, hc]
+
+    def across(r, c, rr, cc):
+        """Whether two texels that are near each other on the model are apart in the sheet: across a seam."""
+        return max(abs(int(rr) - int(r)), abs(int(cc) - int(c))) > APART
     loose, reasons = [], {}
     for r, c in ends:
-        here = charts[r, c]
         if to_fitting[r, c] <= NEAR:
             why = 'a fitting or an opening'
         elif to_edge[r, c] <= NEAR:
-            found = tree.query_ball_point(b.P[r, c], MEET)
-            if any(chart_of[i] != here for i in found):
+            beyond = [i for i in every.query_ball_point(b.P[r, c], BEYOND) if across(r, c, hr[i], hc[i])]
+            if any(across(r, c, rows[i], cols[i]) for i in tree.query_ball_point(b.P[r, c], MEET)):
                 why = 'its other half, across a seam'
-            elif not any(every_chart[i] != here for i in every.query_ball_point(b.P[r, c], BEYOND)):
+            elif not beyond:
                 why = "the ply's end"
-            elif any(not every_ply[i] for i in every.query_ball_point(b.P[r, c], MEET)):
+            elif any(not every_ply[i] for i in beyond):
                 why = 'a fitting or an opening, across a seam'
             else:
                 why = None
@@ -116,7 +118,6 @@ def main():
     if len(rr):
         P = b.P[rr, rc]
         w = joint[rr, rc]
-        ch = charts[rr, rc]
         near = cKDTree(P)
         done = set()
         for i in range(len(rr)):
@@ -125,9 +126,10 @@ def main():
             group = near.query_ball_point(P[i], 0.03)
             group = [k for k in group if abs(P[k, 0] - P[i, 0]) < 0.012]    # a ring: one station
             done.update(group)
+            # the ring's two halves: the texels on this side of the seam, and those apart from them in the sheet
             sides = {}
             for k in group:
-                sides.setdefault(ch[k], []).append(k)
+                sides.setdefault(across(rr[i], rc[i], rr[k], rc[k]), []).append(k)
             if len(sides) < 2:
                 continue
             place = [np.average(P[s, 0], weights=w[s]) for s in sides.values() if len(s) >= 3]
