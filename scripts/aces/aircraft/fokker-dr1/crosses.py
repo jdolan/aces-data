@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """
 Draws the Fokker Dr.I's underwing crosses anew in dr1trans.png, where FlightGear's have ragged edges: the
-black cross with its flared arms, the white about it and the thin black line about that, at the same
-proportions, each edge smooth, on a field of off-white linen. Run after a conversion.
+black cross with its flared arms on a field of off-white linen, each edge smooth, with no outline about it: the
+photographs of the real Dr.I show none. Run after a conversion.
 
     crosses.py
 
@@ -21,7 +21,6 @@ CENTRE = (370.0, 341.5)
 # each cross's half-width at its waist and at its arms' ends, and its arms' length from the centre
 BLACK = (82.0, 112.0, 276.0)
 LINE_OUT = (122.0, 161.0, 307.0)
-LINE = 7.0
 LINEN = np.array((232, 230, 221), float)
 INK = (24, 24, 24)
 SS = 4                          # supersampled, then averaged down
@@ -50,8 +49,6 @@ def main():
     def place(points):
         return [((CENTRE[0] * k + x * k - x0) * SS, (CENTRE[1] * k + y * k - y0) * SS) for x, y in points]
 
-    draw.polygon(place(cross(*LINE_OUT)), fill=0)
-    draw.polygon(place(cross(LINE_OUT[0] - LINE, LINE_OUT[1] - LINE, LINE_OUT[2] - LINE)), fill=255)
     draw.polygon(place(cross(*BLACK)), fill=0)
     white = np.asarray(over.resize((w, h), Image.BOX), float)[..., None] / 255.0
 
