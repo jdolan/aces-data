@@ -3,11 +3,12 @@
   "size": 16224,
   "half": 8112,
   "z": [0, 100],
+  "xcf": {"heightmap_pixels": 0, "water_depth": true},
   "ground": {"cell": 184, "preset": "flanders", "front_relief": 3.55},
   "settled": true,
   "aerodromes": {"preset": "flanders"},
   "roads": {"road_width": [6, 8], "road_main_over": 0},
-  "bridges": true,
+  "bridges": "layer",
   "rails": true,
   "skin": true,
   "terrain": {
@@ -18,7 +19,8 @@
     "shore_width": 6,
     "base": -64,
     "sky_box": 6000,
-    "water_margin": 2
+    "water_margin": 2,
+    "water_depth": 10
   },
   "ruins": {
     "city": "$(IMAGES_DIR)/flanders-city.png",

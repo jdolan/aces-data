@@ -1,5 +1,6 @@
 {
 	diffusemap grappa/ground
+	surface "lod"
 	variant summer
 	roughness 1.5
 	parallax 2.12
@@ -17,5 +18,12 @@
 		scale.s 12222
 		scale.t 12222
 		fade 15 50
+	}
+	{
+		texture aces/detail_ground
+		detail grappa/detail 20000
+		color 0.62 0.6 0.51
+		blend src_alpha one_minus_src_alpha
+		fade 150 400
 	}
 }
