@@ -61,9 +61,9 @@ These add or repair what every import needs. They go in the recipe, in this orde
 | **Lewis gun** | `aclewis.py`: the one Lewis gun every aircraft wears | after the parts |
 | **Detail** | `acdetail.py` (`classes`, then `detail`): grime, wear and shade over the clean skins and liveries | after `acsurfaces.py` |
 | **Bleed** | `acbleed.py NAME SKIN`: paint runs out past each face's edge, so a seam shows no zipper | after `acdetail.py` |
-| **Ring sight** | `acringsight.py NAME`: the card as black as a gun, hardness 1 | after the finishes, before the check |
+| **Ring sight** | `acringsight.py NAME`: the card as black as a gun, with a dull specularmap | after the finishes, before the check |
 | **Maps** | `acmaps.py`: a normal and a specular map for any material that lacks them | last of the materials |
-| **Saved finishes** | `acsaved.py NAME`: puts back the roughness, hardness and specularity Jay saved in viewAircraft | after everything that writes a `.mat` |
+| **Saved finishes** | `acsaved.py NAME`: puts back the roughness and specularity Jay saved in viewAircraft | after everything that writes a `.mat` |
 | **Axes** | `acaxes.py NAME` must exit 0: round parts round about the axis they turn on | after the shapes, before the bake |
 
 ## If the original's textures are poor

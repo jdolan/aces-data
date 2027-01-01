@@ -501,7 +501,7 @@ def main():
                     m = painter.skin.mask(cls)
                     if m.any():
                         cs = surfaces.CLASSES[cls]
-                        sp[m] = (cs['spec'] * S.grime(src, m, cs.get('grime', 0.35)))[m]
+                        sp[m] = (cs['reflectance'] * S.grime(src, m, cs.get('grime', 0.35)))[m]
                 S.write_spec(np.clip(S.pad(sp, used), 0, 1), os.path.join(directory, name + '_spec.jpg'))
                 spec_map = name + '_spec'
             else:

@@ -31,7 +31,8 @@ painters = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(painters)
 painters.FOLDER, painters.M = FOLDER, M
 painters.PLY = 0.027                           # eight laminations through a boss of 20 cm
-painters.FINISH = dict(painters.FINISH, disc=(1.0, 1.0, 1.25), propeller=(0.75, 1.25, 3.0))
+painters.FINISH = dict(painters.FINISH, disc=(1.0, 1.25), propeller=(0.75, 3.0))
+painters.GAIN = dict(painters.GAIN, disc=1.0, underside=1.0)   # the shine's multiple, for the reflectance
 X, UP, ACROSS = painters.X, painters.UP, painters.ACROSS
 
 SPRUCE, WOOD_TILE = 'woods/spruce', 1.6     # woods.py's tile, in metres
@@ -55,7 +56,7 @@ RIBS = dict(upper=0.26, lower=0.26, tail=0.24)          # metres between rib tap
 TAPE_WIDTH = 0.035
 ROUNDEL = (1.225, 3.3, 1.10)                # under the lower wing: its middle's x and distance out, its width
 RINGS = [(1.0, (92.0, 103.0, 136.0)), (0.68, (236.0, 234.0, 226.0)), (0.28, (205.0, 60.0, 46.0))]  # the tops' own
-LINEN = (1.0, 1.0, 1.5)                     # roughness, hardness, specularity: the fleet's linen
+LINEN = (1.0, 1.5)                     # roughness and specularity: the fleet's linen
 
 
 def struts(chosen):
@@ -155,7 +156,7 @@ def disc():
     w = h = 256
     broad, soft = painters.noise((h, w), 30, 1917), painters.noise((h, w), 2.5, 1918)
     colour = np.array(PC10) * (1 + 0.05 * broad + 0.02 * soft)[..., None]
-    painters.write_material(FOLDER, M, 'disc', colour, 0.12 * soft, np.dstack((34 * (1 + 0.08 * broad),) * 3),
+    painters.write_scaled(FOLDER, M, 'disc', colour, 0.12 * soft, np.dstack((34 * (1 + 0.08 * broad),) * 3),
                      110 + 6 * broad, painters.FINISH['disc'])
 
 
@@ -223,7 +224,7 @@ def underside():
         height += 0.35 * tape
     from scipy import ndimage
     height = ndimage.gaussian_filter(height, 1.5) + 0.02 * soft
-    painters.write_material(FOLDER, M, 'underside', colour, height, np.dstack((np.round(shine / 2) * 2,) * 3), 100, LINEN)
+    painters.write_scaled(FOLDER, M, 'underside', colour, height, np.dstack((np.round(shine / 2) * 2,) * 3), 100, LINEN)
 
 
 def gather(path):

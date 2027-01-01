@@ -1,5 +1,6 @@
 """The Breguet 14: what each of its parts is made of, and how each looks. See acsurfaces.py."""
 from common import CLASSES, ridge, COAMING
+from acmaterials import DIELECTRIC
 
 AIRCRAFT = 'breguet-14'
 
@@ -62,7 +63,7 @@ SKINS = {
 REGIONS = [dict(skin='texture', rect=(3692, 3704, 3960, 3972), cls='fittings')]
 
 # The instruments' faces: flat, with a glint for their glass.
-UNIFORM = {k: 0.6 for k in ('alt', 'compass', 'controleur', 'fuel', 'oilpress', 'oiltemp', 'press', 'tach',
+UNIFORM = {k: DIELECTRIC for k in ('alt', 'compass', 'controleur', 'fuel', 'oilpress', 'oiltemp', 'press', 'tach',
                             'temp')}
 
 # The padded roll about the cockpits (breguet14/boudin), in leather of its own (acleather.py).
@@ -70,14 +71,14 @@ RIMS = [dict(name='cockpit', material='texture', skin='texture', objects=r'/boud
 
 MATERIALS = [
     # the values that Jay saved from the viewer, for the skin, the cockpit's lining and its leather rim
-    (r'texture', dict(hardness=1.0, specularity=3.25)),
-    (r'interior', dict(hardness=1.0, specularity=1.25)),
-    (r'coaming', dict(hardness=1.0, specularity=1.25, roughness=1.0)),
+    (r'texture', dict(specularity=3.25)),
+    (r'interior', dict(specularity=1.25)),
+    (r'coaming', dict(specularity=1.25, roughness=1.0)),
     # written whole by aircraft/breguet-14/parts.py, with their finishes: left as they are
     (r'cowl|strut|exhaust|cover|propeller|ring|belly|deck', {}),
-    (r'panel|seat', dict(hardness=2.0, specularity=1.5)),
-    (r'pedals-yoke', dict(hardness=3.0, specularity=2.0)),
-    (r'alt|compass|controleur|fuel|oilpress|oiltemp|press|tach|temp', dict(hardness=2.0, specularity=2.0, roughness=0.0)),
-    (r'.*glass.*', dict(hardness=3.0, specularity=6.0, roughness=0.0)),
+    (r'panel|seat', dict(specularity=1.5)),
+    (r'pedals-yoke', dict(specularity=2.0)),
+    (r'alt|compass|controleur|fuel|oilpress|oiltemp|press|tach|temp', dict(specularity=2.0, roughness=0.0)),
+    (r'.*glass.*', dict(specularity=6.0, roughness=0.0)),
     COAMING,
 ]

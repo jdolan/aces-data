@@ -39,7 +39,6 @@ WOODS = {
 MAT = """{
 	diffusemap woods/%(name)s
 	roughness 1.25
-	hardness 1
 	specularity 3.25
 	normalmap woods/%(name)s_norm
 	specularmap woods/%(name)s_spec
@@ -98,7 +97,9 @@ def paint(name, spec):
 
     # varnished: a glossy coat, a little duller in the pores and late wood
     gloss = np.clip(236 - 22 * late - 60 * pores + 6 * fibres, 0, 255)
-    spec_map = np.dstack([np.full((SIZE, SIZE, 3), 97, np.float32), gloss])
+    # the reflectance of a varnish: 97 of 255, with the exponent that the gloss and a specularity of 3.25 give
+    shine = 97 * (8 / ((1 + 3.25 * gloss / 255) ** 4 + 2)) ** (1 / 2.2)
+    spec_map = np.dstack([shine, shine, shine, gloss])
 
     os.makedirs(OUT, exist_ok=True)
     path = os.path.join(OUT, name)

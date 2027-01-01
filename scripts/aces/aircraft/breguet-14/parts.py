@@ -139,10 +139,10 @@ def lay_covers(obj, faces):
         out.append([(c[0], obj.texture((round(u[i], 6), round(v[i], 6))), c[2]) for i, c in enumerate(face)])
 
 
-def mat(name, roughness, hardness, specularity):
+def mat(name, roughness, specularity):
     with open(os.path.join(FOLDER, name + '.mat'), 'w') as f:
-        f.write('{\n\tdiffusemap %s%s\n\troughness %g\n\thardness %g\n\tspecularity %g\n\tnormalmap %s%s_norm\n'
-                '\tspecularmap %s%s_spec\n}\n' % (M, name, roughness, hardness, specularity, M, name, M, name))
+        f.write('{\n\tdiffusemap %s%s\n\troughness %g\n\tspecularity %g\n\tnormalmap %s%s_norm\n'
+                '\tspecularmap %s%s_spec\n}\n' % (M, name, roughness, specularity, M, name, M, name))
 
 
 def wrapped(shape, scale, seed, band=96):
@@ -178,10 +178,10 @@ def paint_cowl():
     under = np.clip((0.22 - under) / 0.22, 0, 1)                          # oil, underneath
     tone *= 1 - 0.22 * under * (0.6 + 0.4 * np.clip(streak, -1, 1))
     colour = np.array(PAINT['cowl'], np.float32)[None, None] * tone[..., None]
-    shine = 48 + 5 * cloud + 8 * under + 30 * rivets          # painted metal: a sheen that fabric has not
+    shine = 52.2 + 5.4 * cloud + 8.7 * under + 32.7 * rivets   # painted metal: a sheen that fabric has not; a reflectance
     write_material(FOLDER, M, 'cowl', colour, np.zeros((h, w), np.float32), np.dstack((shine,) * 3),
-                   120 + 30 * under, (1.0, 1.5, 2.0))
-    mat('cowl', 1, 1.5, 2)
+                   120 + 30 * under, (1.0, 2.0))
+    mat('cowl', 1, 2)
 
 
 def paint_plain(name, rgb, shine, gloss, finish, seed):
@@ -206,8 +206,8 @@ def paint_cover():
     tone *= 1 - 0.35 * np.clip((0.045 - r) / 0.01, 0, 1)                  # the hub's cap
     colour = np.array(PAINT['cover'])[None, None] * tone[..., None]
     height = 0.5 * rays
-    write_material(FOLDER, M, 'cover', colour, height, np.dstack((np.full((n, n), 26.0),) * 3), 90, (1.0, 1.0, 1.5))
-    mat('cover', 1, 1, 1.5)
+    write_material(FOLDER, M, 'cover', colour, height, np.dstack((np.full((n, n), 26.8),) * 3), 90, (1.0, 1.5))   # a reflectance
+    mat('cover', 1, 1.5)
 
 
 def main():
@@ -251,10 +251,10 @@ def main():
         obj.groups = collections.OrderedDict((k, v) for k, v in obj.groups.items() if v)
         obj.write()
     paint_cowl()
-    paint_plain('strut', PAINT['strut'], 30, 110, (1.0, 1.5, 2.0), 5301)
-    paint_plain('belly', PAINT['belly'], 14, 60, (1.0, 1.0, 1.25), 5303)
-    paint_plain('deck', PAINT['deck'], 14, 60, (1.0, 1.0, 1.25), 5304)
-    paint_plain('exhaust', PAINT['exhaust'], 16, 70, (1.0, 1.0, 1.0), 5302)
+    paint_plain('strut', PAINT['strut'], 34.8, 110, (1.0, 2.0), 5301)   # the shines are reflectances
+    paint_plain('belly', PAINT['belly'], 17.7, 60, (1.0, 1.25), 5303)
+    paint_plain('deck', PAINT['deck'], 17.7, 60, (1.0, 1.25), 5304)
+    paint_plain('exhaust', PAINT['exhaust'], 20.5, 70, (1.0, 1.0), 5302)
     paint_cover()
     hp.paint_propeller()
     path = os.path.join(FOLDER, 'propeller.jpg')

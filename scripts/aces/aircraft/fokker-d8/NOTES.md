@@ -28,7 +28,7 @@
   the AEG painter's propeller colours (bright orange, and it follows that painter's changes: set the colour instead); the wing's underside in olive from the replicas (Jay said no); editing a
   recipe's MATERIALS while a build runs.
 - **Decisions that must survive:** the wing is **pale blue underneath, Jay's choice** (24 Dec), though replicas are olive
-  there: `WING_UNDER` in convert.py. The wing was plywood: **no ribs**. Hardness 1.0 on the skins is Jay's saved value; a
+  there: `WING_UNDER` in convert.py. The wing was plywood: **no ribs**. The skins' material is Jay's saved value; a
   skin's `specularity` is computed by acdetail, not saved. Tubes dark grey-green as Trento's; cowl painted olive, glossy;
   fuselage cross narrow-armed and the side's whole depth, as E.V 138/18. Liveries (`jasta6`) kept whole.
 - **Outside the repository:** `$ACES_SOURCES/fokker-d8/fokker-d8.zip` (`~/Coding/aces-sources/fokker-d8/fokker-d8.zip`), which

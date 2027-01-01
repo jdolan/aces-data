@@ -1,5 +1,6 @@
 """The Sopwith Camel: what each of its parts is made of, and how each looks. See acsurfaces.py."""
 from common import CLASSES, TAPE
+from acmaterials import DIELECTRIC, CAST_IRON, ALUMINIUM
 
 AIRCRAFT = 'sopwith-camel'
 
@@ -20,11 +21,11 @@ DROPS = [r'^camel/(nose-textured|pilot|pennants-flight-commander|chocks|fuselage
 # The cockpit's and the engine's materials, the Dr.I's.
 CLASSES = dict(
     CLASSES,
-    leather=dict(detail=8.0, bands=[(2, 0.0006, 1.0), (6, 0.0012, 0.6)], spec=0.35, grime=0.4),
-    varnish=dict(detail=5.5, spec=0.45, grime=0.4),
-    alloy=dict(detail=6.0, spec=0.8, grime=0.25),
-    cast=dict(detail=6.0, spec=0.5, grime=0.4),
-    cord=dict(detail=6.0, spec=0.25, grime=0.3),
+    leather=dict(detail=8.0, bands=[(2, 0.0006, 1.0), (6, 0.0012, 0.6)], reflectance=DIELECTRIC, grime=0.4),
+    varnish=dict(detail=5.5, reflectance=DIELECTRIC, grime=0.4),
+    alloy=dict(detail=6.0, reflectance=ALUMINIUM, grime=0.25),
+    cast=dict(detail=6.0, reflectance=CAST_IRON, grime=0.4),
+    cord=dict(detail=6.0, reflectance=DIELECTRIC, grime=0.3),
     # The fuselage's linen: the source's painted mottle, raised at the shared 16, stood on the sides as stucco.
     fabric=dict(CLASSES['fabric'], detail=5.0),
 )
@@ -97,36 +98,36 @@ TEXTURES = {
 }
 
 # The dials, the panel's photograph, the quadrant, the thread and the untextured parts' colours.
-UNIFORM = {'asi': 0.6, 'asi_adada9': 0.6, 'asi_ffffc7': 0.6, 'camel-psi': 0.6, 'camel-tacho_ffffc7': 0.6,
-           'comp_ffebad': 0.6, 'markvaaltimeter': 0.6, 'mkv_face': 0.6, 'panel-shot': 0.4, 'quadrant': 0.5,
-           'thread': 0.3, 'thread_a6a5a3': 0.3, 'palette': 0.5}
+UNIFORM = {'asi': DIELECTRIC, 'asi_adada9': DIELECTRIC, 'asi_ffffc7': DIELECTRIC, 'camel-psi': DIELECTRIC, 'camel-tacho_ffffc7': DIELECTRIC,
+           'comp_ffebad': DIELECTRIC, 'markvaaltimeter': DIELECTRIC, 'mkv_face': DIELECTRIC, 'panel-shot': 0.4, 'quadrant': DIELECTRIC,
+           'thread': 0.3, 'thread_a6a5a3': 0.3, 'palette': DIELECTRIC}
 
 MATERIALS = [
-    (r'(camel_plan|camel_side)(-[A-Za-z0-9_-]+)?', dict(hardness=2.0, specularity=1.5)),     # and their liveries'
+    (r'(camel_plan|camel_side)(-[A-Za-z0-9_-]+)?', dict(specularity=1.5)),     # and their liveries'
     (r'propeller|disc|underside', {}),                                              # finishes.py's, with their own maps
-    (r'wood1(_[0-9a-f]{6})?', dict(hardness=2.5, specularity=2.0, normalmap='wood1', specularmap='wood1')),
-    (r'leather|horsehair_5f4026', dict(hardness=1.5, specularity=1.5)),
-    (r'wicker-small_a97617|woundstring', dict(hardness=1.5, specularity=1.5)),
-    (r'brushed_alloy(_[0-9a-f]{6})?', dict(hardness=4.0, specularity=3.0, normalmap='brushed_alloy',
+    (r'wood1(_[0-9a-f]{6})?', dict(specularity=2.0, normalmap='wood1', specularmap='wood1')),
+    (r'leather|horsehair_5f4026', dict(specularity=1.5)),
+    (r'wicker-small_a97617|woundstring', dict(specularity=1.5)),
+    (r'brushed_alloy(_[0-9a-f]{6})?', dict(specularity=3.0, normalmap='brushed_alloy',
                                            specularmap='brushed_alloy')),
-    (r'brushed_brass2(_[0-9a-f]{6})?', dict(hardness=4.0, specularity=3.0, normalmap='brushed_brass2',
+    (r'brushed_brass2(_[0-9a-f]{6})?', dict(specularity=3.0, normalmap='brushed_brass2',
                                             specularmap='brushed_brass2')),
-    (r'brushed_brass_ffebad', dict(hardness=4.0, specularity=3.0)),
-    (r'cast(_[0-9a-f]{6})?', dict(hardness=3.0, specularity=2.0, normalmap='cast', specularmap='cast')),
-    (r'bolt-m8(_[0-9a-f]{6})?', dict(hardness=3.0, specularity=2.0, normalmap='bolt-m8', specularmap='bolt-m8')),
-    (r'rivet_888888', dict(hardness=3.0, specularity=2.0)),
-    (r'slot_screw(_[0-9a-f]{6})?', dict(hardness=3.0, specularity=2.0, normalmap='slot_screw',
+    (r'brushed_brass_ffebad', dict(specularity=3.0)),
+    (r'cast(_[0-9a-f]{6})?', dict(specularity=2.0, normalmap='cast', specularmap='cast')),
+    (r'bolt-m8(_[0-9a-f]{6})?', dict(specularity=2.0, normalmap='bolt-m8', specularmap='bolt-m8')),
+    (r'rivet_888888', dict(specularity=2.0)),
+    (r'slot_screw(_[0-9a-f]{6})?', dict(specularity=2.0, normalmap='slot_screw',
                                         specularmap='slot_screw')),
-    (r'screw-brass-csk(_[0-9a-f]{6})?', dict(hardness=4.0, specularity=3.0, normalmap='screw-brass-csk',
+    (r'screw-brass-csk(_[0-9a-f]{6})?', dict(specularity=3.0, normalmap='screw-brass-csk',
                                              specularmap='screw-brass-csk')),
     (r'asi(_[0-9a-f]{6})?|camel-psi|camel-tacho_ffffc7|comp_ffebad|markvaaltimeter|mkv_face|panel-shot|quadrant',
-     dict(hardness=2.0, specularity=2.0)),
-    (r'thread(_[0-9a-f]{6})?', dict(hardness=1.5, specularity=1.0)),
-    (r'palette', dict(hardness=3.0, specularity=2.0)),
-    (r'aluminium', dict(hardness=2.05, specularity=2.75)),                          # windscreen.py's
-    (r'clerget', dict(hardness=2.43, specularity=2.75)),                            # engine.py's
-    (r'steelwork', dict(hardness=4.37, specularity=2.07)),                        # metals.py's
-    (r'copper', dict(hardness=1.5, specularity=2.0)),
-    (r'camel_nose(-[A-Za-z0-9_-]+)?', dict(hardness=4.47, specularity=2.36)),      # the detail recipe's `also`
-    (r'.*glass.*', dict(hardness=3.0, specularity=6.0)),
+     dict(specularity=2.0)),
+    (r'thread(_[0-9a-f]{6})?', dict(specularity=1.0)),
+    (r'palette', dict(specularity=2.0)),
+    (r'aluminium', dict(specularity=2.75)),                          # windscreen.py's
+    (r'clerget', dict(specularity=2.75)),                            # engine.py's
+    (r'steelwork', dict(specularity=2.07)),                        # metals.py's
+    (r'copper', dict(specularity=2.0)),
+    (r'camel_nose(-[A-Za-z0-9_-]+)?', dict(specularity=2.36)),      # the detail recipe's `also`
+    (r'.*glass.*', dict(specularity=6.0)),
 ]

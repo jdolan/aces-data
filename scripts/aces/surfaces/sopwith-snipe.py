@@ -7,6 +7,7 @@ themselves: the paint of 1918 that aircraft/sopwith-snipe/livery.py lays on them
 and the maker's markings, laid by place."""
 import json, os
 from common import CLASSES, ridge
+from acmaterials import DIELECTRIC
 
 AIRCRAFT = 'sopwith-snipe'
 
@@ -28,7 +29,7 @@ CLASSES = dict(CLASSES,
                fabric=dict(CLASSES['fabric'], detail=1.5),
                metal=dict(CLASSES['metal'], detail=1.0),
                leather=dict(colour=(140, 70, 40), about='the coamings and the seat: leather; a grain', detail=8.0,
-                            spec=0.3, grime=0.4))
+                            reflectance=DIELECTRIC, grime=0.4))
 
 # Each band of the conversion's atlases, classed by its rectangle.
 ATLAS = json.load(open(os.path.join(SOURCE, 'atlas.json')))
@@ -61,17 +62,17 @@ SKINS = {
 
 MATERIALS = [
     (r'nose(-[A-Za-z0-9_-]+)?', {}),            # the metal's own, which the detail recipe writes (acnose.py)
-    (r'wings|fuselage|tail(-[a-z0-9]+)?', dict(hardness=2.0, specularity=1.5)),
-    (r'fittings|iron|alloy|brass|gun', dict(hardness=2.0, specularity=2.0)),
-    (r'dials', dict(hardness=2.5, specularity=3.0)),
-    (r'propeller', dict(roughness=0.75, hardness=1.25, specularity=3.0)),
+    (r'wings|fuselage|tail(-[a-z0-9]+)?', dict(specularity=1.5)),
+    (r'fittings|iron|alloy|brass|gun', dict(specularity=2.0)),
+    (r'dials', dict(specularity=3.0)),
+    (r'propeller', dict(roughness=0.75, specularity=3.0)),
     (r'glass', dict()),                       # the windscreen, blended, as an aircraft's glass is
     # the struts', wheel covers', skid's and airscrew's own, which aircraft/sopwith-snipe/finishes.py writes whole,
     # last: the same values
-    (r'strut', dict(roughness=1.0, hardness=1.25, specularity=1.5)),
-    (r'disc', dict(roughness=1.0, hardness=1.0, specularity=1.25)),
-    (r'skid', dict(roughness=1.0, hardness=1.0, specularity=2.5)),
-    (r'vickers', dict(roughness=0.7, hardness=1.5, specularity=2.0)),
-    (r'board', dict(roughness=1.0, hardness=1.5, specularity=2.0)),
-    (r'hub', dict(roughness=0.5, hardness=2.0, specularity=2.5)),
+    (r'strut', dict(roughness=1.0, specularity=1.5)),
+    (r'disc', dict(roughness=1.0, specularity=1.25)),
+    (r'skid', dict(roughness=1.0, specularity=2.5)),
+    (r'vickers', dict(roughness=0.7, specularity=2.0)),
+    (r'board', dict(roughness=1.0, specularity=2.0)),
+    (r'hub', dict(roughness=0.5, specularity=2.5)),
 ]

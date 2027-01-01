@@ -88,6 +88,10 @@ def worley(size, cells, seed, stretch=1.0, warp=0.0):
     return d[:, 0].reshape(size, size), edge.reshape(size, size)
 
 
+# The leather's specularmap is its shine times this, a reflectance: 1.5 * (8 / (p + 2)) ** (1 / 2.2), p = (1 + 1.5) ** 4
+REFLECTANCE = 0.7132
+
+
 def wrapped_noise(size, sigma, seed, aspect=1.0):
     """Gaussian-smoothed white noise that tiles, of unit spread; `aspect` stretches it along x."""
     rng = np.random.default_rng(seed)
@@ -130,7 +134,7 @@ def leather(colour=COLOUR, size=SIZE, seed=7):
     k = (0.55 * crack)[..., None]
     rgb = rgb * (1 - k) + pale[None, None, :] * k * (0.8 + 0.2 * shade[..., None])
     rgb = np.clip(rgb, 0, 1) ** (1 / 2.2)
-    spec = np.clip(0.30 + 0.12 * dome - 0.18 * crack + 0.03 * mottle, 0, 1)
+    spec = np.clip(0.30 + 0.12 * dome - 0.18 * crack + 0.03 * mottle, 0, 1) * REFLECTANCE
     return rgb, sx, sy, spec
 
 
@@ -152,7 +156,7 @@ def write_mat(directory, aircraft):
     path = os.path.join(directory, MATERIAL + '.mat')
     name = 'aircraft/%s/%s' % (aircraft, MATERIAL)
     text = ('{\n\tdiffusemap %s\n\tnormalmap %s_norm\n\tspecularmap %s_spec\n\troughness 1\n'
-            '\thardness 1.5\n\tspecularity 1.5\n}\n' % (name, name, name))
+            '\tspecularity 1.5\n}\n' % (name, name, name))
     if not os.path.exists(path):
         open(path, 'w').write(text)
 

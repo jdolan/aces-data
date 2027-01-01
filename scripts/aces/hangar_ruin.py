@@ -98,8 +98,11 @@ def write_textures(out):
         n /= np.linalg.norm(n, axis=-1, keepdims=True)
         Image.fromarray(((n * 0.5 + 0.5) * 255).astype(np.uint8)).save(os.path.join(out, name + '_norm.jpg'),
                                                                        quality=95)
+        # no specularmap of its own: the texture's grey times 0.4234, a reflectance (0.3 * (8 / (p + 2)) ** (1 / 2.2), p = (1 + 0.15) ** 4)
+        grey = np.clip(img, 0, 255).astype(np.uint8).mean(axis=2) * 0.4234
+        Image.fromarray(np.clip(grey + 0.5, 0, 255).astype(np.uint8), 'L').save(os.path.join(out, name + '_spec.jpg'), quality=95, subsampling=0)
         with open(os.path.join(out, name + '.mat'), 'w') as f:
-            f.write('{\n\tdiffusemap %s%s\n\tnormalmap %s%s_norm\n\troughness 1\n\thardness 0.3\n'
+            f.write('{\n\tdiffusemap %s%s\n\tnormalmap %s%s_norm\n\troughness 1\n'
                     '\tspecularity 0.15\n}\n' % (NAME, name, NAME, name))
 
 

@@ -1,5 +1,6 @@
 """The Caproni Ca.3: what each of its parts is made of, and how each looks. See acsurfaces.py."""
 from common import CLASSES, RIDGE
+from acmaterials import DIELECTRIC
 
 AIRCRAFT = 'caproni-ca3'
 
@@ -60,21 +61,21 @@ SKINS = {
 # the tanks, struts and fittings share: it is metal, not the surfaces' linen.
 REGIONS = [dict(skin='texture', rect=(1145, 1905, 1162, 2000), cls='fittings')]
 
-UNIFORM = {'rpm': 0.6}
+UNIFORM = {'rpm': DIELECTRIC}
 
 # The wings, the hull, the tanks and the propellers have skins of their own, and the guns their steel, which
 # aircraft/caproni-ca3/polish.sh makes after this recipe's: the old sheet, texture, is then worn by nothing.
 MATERIALS = [
     # The default finish is the Dayton machine's (11504), Jay's choice of 24 December 2026; Vigna di Valle's ivory is the
     # livery `vigna`. Both are painted by aircraft/caproni-ca3/paint.py, which says how to swap them.
-    (r'wings|hull', dict(roughness=1.5, hardness=1.0, specularity=3.25)),
-    (r'tank|gunsteel|trim|boss|strut', dict(roughness=1.0, hardness=1.5, specularity=2.0)),
-    (r'tyre|lining', dict(roughness=1.0, hardness=1.0, specularity=1.0)),
-    (r'ply', dict(roughness=1.0, hardness=1.0, specularity=2.0)),
-    (r'propeller', dict(roughness=1.0, hardness=1.5, specularity=2.0)),
-    (r'texture', dict(hardness=2.0, specularity=1.5)),
-    (r'interior|panel|seat', dict(hardness=2.0, specularity=1.5)),
-    (r'engine|gun', dict(hardness=2.5, specularity=2.0)),
-    (r'rpm', dict(hardness=2.0, specularity=2.0)),
-    (r'.*glass.*', dict(hardness=3.0, specularity=6.0)),
+    (r'wings|hull', dict(roughness=1.5, specularity=3.25)),
+    (r'tank|gunsteel|trim|boss|strut', dict(roughness=1.0, specularity=2.0)),
+    (r'tyre|lining', dict(roughness=1.0, specularity=1.0)),
+    (r'ply', dict(roughness=1.0, specularity=2.0)),
+    (r'propeller', dict(roughness=1.0, specularity=2.0)),
+    (r'texture', dict(specularity=1.5)),
+    (r'interior|panel|seat', dict(specularity=1.5)),
+    (r'engine|gun', dict(specularity=2.0)),
+    (r'rpm', dict(specularity=2.0)),
+    (r'.*glass.*', dict(specularity=6.0)),
 ]

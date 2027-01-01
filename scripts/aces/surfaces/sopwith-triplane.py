@@ -6,6 +6,7 @@ skins' atlas.json records the bands, which REGIONS classes by rectangle. Its sou
 themselves: the maker's khaki paint and markings, laid by place."""
 import json, os
 from common import CLASSES, ridge
+from acmaterials import DIELECTRIC
 
 AIRCRAFT = 'sopwith-triplane'
 
@@ -24,7 +25,7 @@ CLASSES = dict(CLASSES,
                ribbed=dict(CLASSES['ribbed'], detail=1.0),
                fabric=dict(CLASSES['fabric'], detail=1.5),
                leather=dict(colour=(140, 70, 40), about='the coamings and the seat: leather; a grain', detail=8.0,
-                            spec=0.3, grime=0.4))
+                            reflectance=DIELECTRIC, grime=0.4))
 
 # Each band of the conversion's atlases, classed by its rectangle.
 ATLAS = json.load(open(os.path.join(SOURCE, 'atlas.json')))
@@ -58,12 +59,12 @@ SKINS = {
 MATERIALS = [
     # the instruments and controls, which are the X-Plane Triplane's (scripts/aces/acfittings.py): as Jay saved them
     (r'board|cockpit|dash|gauges|sight|sightglass_glass', dict()),
-    (r'(wings|fuselage|tail)(-[a-z0-9-]+)?', dict(hardness=2.0, specularity=1.5)),
-    (r'fittings|iron|alloy|brass|gun', dict(hardness=2.0, specularity=2.0)),
-    (r'propeller|dials', dict(hardness=2.5, specularity=3.0)),
+    (r'(wings|fuselage|tail)(-[a-z0-9-]+)?', dict(specularity=1.5)),
+    (r'fittings|iron|alloy|brass|gun', dict(specularity=2.0)),
+    (r'propeller|dials', dict(specularity=3.0)),
     # aircraft/sopwith-triplane/finishes.py's own, which writes them whole: its FINISH holds the same
-    (r'cowl', dict(roughness=0.5, hardness=1.75, specularity=2.0)),
-    (r'disc', dict(roughness=1.0, hardness=1.0, specularity=1.25)),
-    (r'black', dict(roughness=0.5, hardness=1.5, specularity=1.5)),
+    (r'cowl', dict(roughness=0.5, specularity=2.0)),
+    (r'disc', dict(roughness=1.0, specularity=1.25)),
+    (r'black', dict(roughness=0.5, specularity=1.5)),
     (r'glass', dict()),                       # the windscreen, blended, as an aircraft's glass is
 ]

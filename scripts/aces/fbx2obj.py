@@ -362,7 +362,9 @@ def textures(source, out, used, size):
             # As ac2obj.py writes glass: a pane of one colour, its alpha the pane's, blended, with a glint.
             Image.new('RGBA', (16, 16), GLASS_COLOUR + (round(GLASS_ALPHA * 255),)).save('%s/%s.png' % (out, name))
             open('%s/%s.mat' % (out, name), 'w').write(
-                '{\n\tdiffusemap aircraft/%s/%s\n\troughness 0\n\thardness 3.0\n\tspecularity 6.0\n\tsurface "blend_100"\n\t{\n\t\tenvmap sky\n\t}\n}\n' % (NAME, name))
+                '{\n\tdiffusemap aircraft/%s/%s\n\troughness 0\n\tspecularity 6.0\n\tsurface "blend_100"\n\t{\n\t\tenvmap sky\n\t}\n}\n' % (NAME, name))
+            # its specularmap: the pane's grey times 0.2243, 3 * (8 / (p + 2)) ** (1 / 2.2) with p = (1 + 6) ** 4
+            Image.new('L', (16, 16), round(sum(GLASS_COLOUR) / 3 * 0.2243)).save('%s/%s_spec.png' % (out, name))
             print('wrote %s: a blended pane' % name)
             continue
         base = '%s/%s/%s/%s_' % (source, LIVERY, directory, prefix)
@@ -373,12 +375,12 @@ def textures(source, out, used, size):
         diffuse = colour * (1 - AMBIENT * (1 - occlusion)) * (1 - METAL_DARKEN * metal)
         specular = (1 - rough) * ((1 - metal) * 0.5 + metal * colour)
         write_png('%s/%s.png' % (out, name), diffuse)
-        write_png('%s/%s_spec.png' % (out, name), specular)
+        write_png('%s/%s_spec.png' % (out, name), specular * 0.6917)   # a reflectance: (8 / (p + 2)) ** (1 / 2.2), p = (1 + 1) ** 4
         # Quetoo's OBJ loader negates v, so the bitangent runs down the image: green is -dh/drow, the
         # Y-, DirectX-style, convention, and the OpenGL map's green would be the wrong way up.
         write_png('%s/%s_norm.png' % (out, name), load_map(base + 'Normal_DirectX.png', size, 'RGB'))
         open('%s/%s.mat' % (out, name), 'w').write(
-            '{\n\tdiffusemap aircraft/%s/%s\n\troughness 1\n\thardness 1\n\tspecularity 1\n}\n' % (NAME, name))
+            '{\n\tdiffusemap aircraft/%s/%s\n\troughness 1\n\tspecularity 1\n}\n' % (NAME, name))
         print('wrote %s: %dx%d, with its normalmap and specularmap' % (name, *Image.open('%s/%s.png' % (out, name)).size))
 
 

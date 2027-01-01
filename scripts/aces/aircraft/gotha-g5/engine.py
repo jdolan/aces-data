@@ -35,7 +35,7 @@ M = 'aircraft/gotha-g5/'
 NAME = 'engine'
 SIZE = 2048
 PAD = 6                         # texels about each piece of the layout
-FINISH = (3.0, 1.0, 3.0)        # roughness, hardness, specularity, as engine.mat had them
+FINISH = (3.0, 3.0)        # roughness and specularity, as engine.mat had them
 SIDES = 'xyz'                   # a piece is seen along x (from the front), y (from above) or z (from the side)
 
 # A part: its name, the old swatch it was found by (left, top, right, bottom as fractions of the sheet; the later lie
@@ -273,9 +273,12 @@ def paint(plan, where):
     stale = os.path.join(FOLDER, NAME + '_spec.jpg')
     if os.path.exists(stale):
         os.remove(stale)
-    write_material(FOLDER, M, NAME, colour, height, np.dstack((np.round(shine / 2) * 2,) * 3), gloss, FINISH)
+    # the shine is a reflectance
+    write_material(FOLDER, M, NAME, colour, height, (np.dstack((np.round(shine / 2) * 2,) * 3)) *
+                       np.expand_dims((8 / ((1 + 3 * gloss / 255) ** 4 + 2)) ** (1 / 2.2), -1),
+                   gloss, FINISH)
     with open(os.path.join(FOLDER, NAME + '.mat'), 'w') as f:
-        f.write('{\n\tdiffusemap %s%s\n\troughness %g\n\thardness %g\n\tspecularity %g\n\tnormalmap %s%s_norm\n'
+        f.write('{\n\tdiffusemap %s%s\n\troughness %g\n\tspecularity %g\n\tnormalmap %s%s_norm\n'
                 '\tspecularmap %s%s_spec\n}\n' % ((M, NAME) + FINISH + (M, NAME, M, NAME)))
 
 

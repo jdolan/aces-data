@@ -446,7 +446,7 @@ def _textures(d, out, name, mats, mat_name, settings):
             img = Image.new('RGBA', (16, 16), tuple(c))
         alpha = img.getchannel('A').getextrema()[0] < 250
         (img if alpha else img.convert('RGB')).save(os.path.join(out, base + '.png'))
-        mat = '{\n\tdiffusemap aircraft/%s/%s\n\troughness 0\n\thardness 0\n\tspecularity 0.163265\n' % (name, base)
+        mat = '{\n\tdiffusemap aircraft/%s/%s\n\troughness 0\n\tspecularity 0.163265\n' % (name, base)
         if alpha:
             mat = mat.rstrip('\n') + '\n\tsurface "alpha_test"\n\talpha_test 0.5\n'
         maps.from_source(out, base, img.convert('RGB'),

@@ -3,4 +3,5 @@
 	roughness 2
 	specularity 3.25
 	normalmap aircraft/albatros-d5/fuselage_norm
+	specularmap aircraft/albatros-d5/fuselage_spec
 }

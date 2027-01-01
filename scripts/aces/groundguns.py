@@ -25,6 +25,7 @@ Needs numpy and Pillow, and quetoo beside this checkout for the occlusion, as ac
 """
 import argparse, math, os, sys
 import numpy as np
+from PIL import Image
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -289,13 +290,18 @@ def skins(out, names):
     def mix(rgb, colour, mask):
         return rgb + (np.array(colour, np.float32) - rgb) * mask[..., None]
 
-    def mat(name, normal=False, hardness=1.0, specularity=0.5):
+    def mat(name, normal=False, specularity=0.5, diffuse=None, reflectance=None):
+        """A .mat; given a reflectance, a specularmap of the diffuse's grey times it, as its reflectance."""
         lines = ['diffusemap %s/%s' % (prefix, name)]
         if normal:
             lines.append('normalmap %s/%s_norm' % (prefix, name))
-        lines += ['roughness 1', 'hardness %g' % hardness, 'specularity %g' % specularity]
+        lines += ['roughness 1', 'specularity %g' % specularity]
         with open(os.path.join(out, name + '.mat'), 'w') as f:
             f.write('{\n' + ''.join('\t%s\n' % l for l in lines) + '}\n')
+        if reflectance is not None:
+            grey = np.clip(diffuse, 0, 255).astype(np.uint8).mean(axis=2) * reflectance
+            Image.fromarray(np.clip(grey + 0.5, 0, 255).astype(np.uint8), 'L').save(
+                os.path.join(out, name + '_spec.jpg'), quality=95, subsampling=0)
 
     prefix = 'mapobjects/artillery/' + os.path.basename(out)
     if 'paint' in names:                            # olive-grey service paint, chipped to rust, muddied
@@ -312,12 +318,12 @@ def skins(out, names):
         steel = mix(steel, (88, 56, 36), np.clip((noise(size, 56) * 0.8 + noise(size, 8) * 0.4 - 0.45) * 2, 0, 1))
         steel = mix(steel, (110, 108, 104), np.clip((noise(size, 16) - 0.55) * 2.5, 0, 0.7))
         save(steel, os.path.join(out, 'steel.jpg'))
-        mat('steel', hardness=2.0, specularity=1.4)
+        mat('steel', specularity=1.4, diffuse=steel, reflectance=1.0202)    # 2 * (8 / (p + 2)) ** (1 / 2.2), p = (1 + 1.4) ** 4
     if 'brass' in names:
         brass = flat((168, 128, 58)) * (1 + 0.18 * noise(size, 48) + 0.08 * noise(size, 6))[..., None]
         brass = mix(brass, (80, 84, 58), np.clip((noise(size, 32) - 0.35) * 1.6, 0, 0.7))
         save(brass, os.path.join(out, 'brass.jpg'))
-        mat('brass', hardness=3.0, specularity=2.0)
+        mat('brass', specularity=2.0, diffuse=brass, reflectance=1.0359)    # 3 * (8 / (p + 2)) ** (1 / 2.2), p = (1 + 2) ** 4
     if 'wood' in names:
         plank = (row * 8).astype(int)
         wood = flat((112, 90, 62)) * (0.8 + 0.3 * RNG.random(8))[plank][..., None]

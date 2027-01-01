@@ -52,9 +52,9 @@ CAST, BLUED, RUBBER, SPRUCE = 'materials/casting', 'materials/gunsteel', 'materi
 GRAIN = 1.6                                     # metres to one repeat of the shared spruce (woods.py)
 COVER = 0.262                                   # a wheel's cover reaches this far from its axle; the tyre lies beyond
 BLADE = (1.3, 0.3)                              # the propeller's chart: a blade's length and its width, in metres
-# roughness, hardness, specularity
-PAINT = (1.0, 1.0, 1.5)
-LINEN = (1.0, 1.0, 1.5)
+# roughness and specularity
+PAINT = (1.0, 1.5)
+LINEN = (1.0, 1.5)
 # the paint's colour and the wheel covers': photos/airco-dh2/sources.md says which photographs settled them
 GREY = (104.0, 108.0, 108.0)
 CLOTH = (196.0, 184.0, 152.0)               # linen: the Omaka machine's inner covers; a flight's red is a marking
@@ -279,7 +279,8 @@ def paint():
     size = 256
     broad = noise((size, size), 40, 1915)
     colour = np.array(GREY) * (1 + 0.025 * broad)[..., None]
-    write_material(FOLDER, M, 'paint', colour, np.zeros((size, size)), np.full((size, size, 3), 36.0), 110, PAINT)
+    # the shine is a reflectance
+    write_material(FOLDER, M, 'paint', colour, np.zeros((size, size)), np.full((size, size, 3), 33.5), 110, PAINT)
 
 
 def skid():
@@ -289,7 +290,7 @@ def skid():
     spruce = os.path.join(FOLDER, '..', '..', 'woods', 'spruce.jpg')
     a = np.asarray(Image.open(spruce).convert('RGB'), float) * (0.50, 0.40, 0.34)
     Image.fromarray(np.clip(a + 0.5, 0, 255).astype(np.uint8)).save(os.path.join(FOLDER, 'skid.jpg'), quality=92)
-    text = '{\n\tdiffusemap aircraft/airco-dh2/skid\n\troughness 1.25\n\thardness 1\n\tspecularity 3.25\n' \
+    text = '{\n\tdiffusemap aircraft/airco-dh2/skid\n\troughness 1.25\n\tspecularity 3.25\n' \
            '\tnormalmap woods/spruce_norm\n\tspecularmap woods/spruce_spec\n}\n'
     path = os.path.join(FOLDER, 'skid.mat')
     if not os.path.exists(path) or open(path).read() != text:
@@ -309,8 +310,9 @@ def cover():
     spoke = np.cos(angle * 16) ** 8 * np.clip((radius - 0.12) / 0.1, 0, 1) * np.clip((0.95 - radius) / 0.1, 0, 1)
     tone *= 1 + 0.012 * spoke
     tone *= 1 - 0.12 * np.exp(-((radius - 0.9) / 0.012) ** 2) - 0.25 * (radius < 0.1) - 0.2 * np.exp(-((radius - 0.1) / 0.01) ** 2)
+    # the shine is a reflectance
     write_material(FOLDER, M, 'cover', np.array(CLOTH) * tone[..., None], 0.05 * weave + 0.5 * spoke,
-                   np.full((size, size, 3), 28.0), 60, LINEN)
+                   np.full((size, size, 3), 33.6), 60, LINEN)
 
 
 def propeller():

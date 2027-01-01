@@ -6,6 +6,7 @@ skins' atlas.json records the bands, which REGIONS classes by rectangle. Its sou
 themselves: the maker's khaki paint and markings, laid by place."""
 import json, os
 from common import CLASSES, ridge
+from acmaterials import DIELECTRIC
 
 AIRCRAFT = 'sopwith-dolphin'
 
@@ -27,7 +28,7 @@ CLASSES = dict(CLASSES,
                # the nose's panels are painted sheet: no relief from the paint but its lines (aircraft/.../paint.py)
                metal=dict(CLASSES['metal'], detail=1.0),
                leather=dict(colour=(140, 70, 40), about='the coamings and the seat: leather; a grain', detail=8.0,
-                            spec=0.3, grime=0.4))
+                            reflectance=DIELECTRIC, grime=0.4))
 
 # Each band of the conversion's atlases, classed by its rectangle.
 ATLAS = json.load(open(os.path.join(SOURCE, 'atlas.json')))
@@ -58,11 +59,11 @@ SKINS = {
 
 MATERIALS = [
     (r'nose(-[A-Za-z0-9_-]+)?', {}),            # the metal's own, which the detail recipe writes (acnose.py)
-    (r'(wings|fuselage|tail)(-[a-z0-9]+)?', dict(hardness=2.0, specularity=1.5)),
-    (r'fittings|alloy|gun|exhaust', dict(hardness=2.0, specularity=2.0)),
-    (r'dials', dict(hardness=2.5, specularity=3.0)),
+    (r'(wings|fuselage|tail)(-[a-z0-9]+)?', dict(specularity=1.5)),
+    (r'fittings|alloy|gun|exhaust', dict(specularity=2.0)),
+    (r'dials', dict(specularity=3.0)),
     # the airscrew's own picture, which aircraft/sopwith-dolphin/finishes.py writes whole, last: the same values
-    (r'propeller', dict(roughness=0.5, hardness=1.25, specularity=3.0)),
+    (r'propeller', dict(roughness=0.5, specularity=3.0)),
     # finishes.py's own: painted metal, burnt steel, the wheel covers' fabric. Their .mat files are its own.
     (r'cowl|tubes|manifold|disc|spruce', {}),
     (r'glass', dict()),                       # the windscreen, blended, as an aircraft's glass is

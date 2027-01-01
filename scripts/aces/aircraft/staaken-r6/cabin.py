@@ -630,7 +630,8 @@ def skins():
     height[frame] += 1.5
     colour[~frame & ((near(u, 0.5) < 0.021) | (near(v, 0.5) < 0.021))] *= 0.8
     colour[~frame & (np.abs(near(u, 0.5) - 0.028) < 0.0025) & (near(v, 0.05) < 0.0025)] = (44.0, 40.0, 36.0)
-    write_material(FOLDER, M, 'cabin', colour, height, np.dstack((34 * (1 + 0.1 * cloud),) * 3), 105 + 8 * cloud, (1.0, 1.0, 1.4))
+    # the shine is a reflectance
+    write_material(FOLDER, M, 'cabin', colour, height, np.dstack((34 * (1 + 0.1 * cloud) * 0.990,) * 3), 105 + 8 * cloud, (1.0, 1.4))
     # boards along the cabin, seven to the metre, each its own shade, with dark joints
     plank = np.floor(v / (TILE / 7))
     grain = noise(shape, (1.5, 90), 3111)
@@ -639,7 +640,8 @@ def skins():
     colour[joint] *= 0.45
     height = 0.10 * grain
     height[joint] -= 1.5
-    write_material(FOLDER, M, 'boards', colour, height, np.dstack((18 * (1 + 0.1 * grain),) * 3), 60, (1.6, 0.8, 0.8))
+    # the shine is a reflectance (carries the finish's old gain of 0.8)
+    write_material(FOLDER, M, 'boards', colour, height, np.dstack((18 * (1 + 0.1 * grain) * 1.097,) * 3), 60, (1.6, 0.8))
     # cloth: doped linen, its weave fine, on a bow every half metre and a stringer every third of one
     weave = noise(shape, 0.7, 3121)
     colour = np.array(CLOTH) * (1 + 0.02 * weave + 0.04 * noise(shape, 60, 3122))[..., None]
@@ -650,12 +652,14 @@ def skins():
         colour[band] = (np.array(BOW) * (1 + 0.04 * grain)[..., None])[band]
         height[band] += lift
     colour[~(bow | stringer) & ((near(u, 0.5) < 0.02) | (near(v, 1 / 3) < 0.012))] *= 0.86
-    write_material(FOLDER, M, 'cloth', colour, height, np.dstack((14 * (1 + 0.05 * weave),) * 3), 40, (2.0, 0.6, 0.6))
+    # the shine is a reflectance (carries the finish's old gain of 0.6)
+    write_material(FOLDER, M, 'cloth', colour, height, np.dstack((14 * (1 + 0.05 * weave) * 0.881,) * 3), 40, (2.0, 0.6))
     # the dark panel: stained wood, its grain upright, half a metre a tile
     small = (SIZE // 2, SIZE // 2)
     grain = noise(small, (60, 2.0), 3131)
     colour = np.array(DARK) * (1 + 0.16 * grain + 0.05 * noise(small, 40, 3132))[..., None]
-    write_material(FOLDER, M, 'panel', colour, 0.08 * grain, np.dstack((30 * (1 + 0.1 * grain),) * 3), 110, (1.0, 1.2, 1.5))
+    # the shine is a reflectance (carries the finish's old gain of 1.2)
+    write_material(FOLDER, M, 'panel', colour, 0.08 * grain, np.dstack((30 * (1 + 0.1 * grain) * 1.117,) * 3), 110, (1.0, 1.5))
     # leather, as the cockpits' rims wear
     rgb, sx, sy, shine = acleather.leather(HIDE)
     normal = np.dstack((-sx, sy, np.ones_like(sx)))
@@ -665,7 +669,7 @@ def skins():
     save((normal * 0.5 + 0.5) * 255, 'leather_norm.jpg')
     save(np.dstack((shine * 110,) * 3 + (np.full(shine.shape, 120.0),)), 'leather_spec.png')
     open(os.path.join(FOLDER, 'leather.mat'), 'w').write(
-        '{\n\tdiffusemap %sleather\n\troughness 1\n\thardness 1.5\n\tspecularity 1.5\n}\n' % M)
+        '{\n\tdiffusemap %sleather\n\troughness 1\n\tspecularity 1.5\n}\n' % M)
     Image.new('RGBA', (16, 16), spec.GLASS).save(os.path.join(FOLDER, 'glass.png'))
     for name in STALE:
         if os.path.exists(os.path.join(FOLDER, name)):

@@ -3,31 +3,33 @@ recipe here starts from, as tuned on the Fokker Dr.I. See acsurfaces.py.
 
 detail: the source texture's own relief. weave and grain: generated linen and wood grain, as slope per
 unit height, and tint_weave and tint_grain the same laid into the diffuse map's colour, as a fraction
-of its brightness. spec: the specular map's base, varied by grime by up to `grime`.
+of its brightness. reflectance: the specular map's value (acmaterials.DIELECTRIC and the rest), varied by grime by up to `grime`.
 """
+
+from acmaterials import DIELECTRIC, CAST_IRON, GUNMETAL, STEEL, ALUMINIUM
 
 CLASSES = {
     'ribbed': dict(colour=(230, 60, 60), about='doped linen over ribs: wings, tailplane, elevator, fin and '
-                   'rudder; strong ribs', detail=12.0, weave=0.025, tint_weave=0.02, spec=0.18, grime=0.5),
+                   'rudder; strong ribs', detail=12.0, weave=0.025, tint_weave=0.02, reflectance=DIELECTRIC, grime=0.5),
     'metal': dict(colour=(60, 140, 255), about='sheet metal: cowls and panels; nearly flat, bright',
-                  detail=2.0, spec=0.55, grime=0.3),
-    'gunmetal': dict(colour=(90, 90, 200), about='guns; nearly flat, oily', detail=4.0, spec=0.45,
+                  detail=2.0, reflectance=STEEL, grime=0.3),
+    'gunmetal': dict(colour=(90, 90, 200), about='guns; nearly flat, oily', detail=4.0, reflectance=GUNMETAL,
                      grime=0.5),
     'fittings': dict(colour=(150, 150, 220), about='small metal parts: levers, switches, fittings',
-                     detail=4.0, spec=0.5, grime=0.4),
+                     detail=4.0, reflectance=STEEL, grime=0.4),
     'strut': dict(colour=(60, 220, 220), about='painted struts, wooden and steel, and wires; smooth, faint '
-                  'grain', grain=0.015, tint_grain=0.03, spec=0.3),
+                  'grain', grain=0.015, tint_grain=0.03, reflectance=DIELECTRIC),
     'prop': dict(colour=(255, 140, 0), about='varnished laminated wood propeller; faint grain',
-                 detail=10.0, grain=0.03, spec=0.45, grime=0.25),
+                 detail=10.0, grain=0.03, reflectance=DIELECTRIC, grime=0.25),
     'interior': dict(colour=(170, 120, 70), about='the cockpit\'s walls, floor and seat: wood and linen; '
-                     'faint', detail=8.0, spec=0.3, grime=0.4),
+                     'faint', detail=8.0, reflectance=DIELECTRIC, grime=0.4),
     'gauge': dict(colour=(255, 255, 255), about='printed instrument faces; flat, with a glint for their '
-                  'glass', spec=0.6, grime=0.1),
-    'tyre': dict(colour=(40, 40, 40), about='rubber tyres; flat, dull', spec=0.1, grime=0.3),
+                  'glass', reflectance=DIELECTRIC, grime=0.1),
+    'tyre': dict(colour=(40, 40, 40), about='rubber tyres; flat, dull', reflectance=DIELECTRIC, grime=0.3),
     'fabric': dict(colour=(240, 200, 40), about='doped linen over the fuselage frame; faint weave',
-                   detail=16.0, weave=0.025, tint_weave=0.02, spec=0.18, grime=0.5),
+                   detail=16.0, weave=0.025, tint_weave=0.02, reflectance=DIELECTRIC, grime=0.5),
     'plywood': dict(colour=(200, 150, 90), about='plywood skin, painted or varnished; smooth, faint grain',
-                    detail=4.0, grain=0.01, spec=0.3, grime=0.4),
+                    detail=4.0, grain=0.01, reflectance=DIELECTRIC, grime=0.4),
 }
 
 # Rib tapes: half-width, its rounded shoulders, height and the sag between ribs, in metres, and the
@@ -70,4 +72,4 @@ def ridge(roughness, scale=1.0, **kw):
 
 # A cockpit's leather rim, which acleather.py moves to a material of its own: its maps are drawn for a
 # roughness of 1, whatever the aircraft's ROUGHNESS, and it shines as the Camel's leather does.
-COAMING = (r'coaming', dict(hardness=1.5, specularity=1.5, roughness=1.0))
+COAMING = (r'coaming', dict(specularity=1.5, roughness=1.0))

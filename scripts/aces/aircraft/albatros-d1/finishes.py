@@ -60,7 +60,7 @@ def paint(name, rgb, shine, gloss, finish):
     write_material(FOLDER, PREFIX, name, np.array(rgb, float)[None, None] * tone[..., None],
                    np.zeros(shape), np.dstack((shine * (1 + 0.08 * broad),) * 3), gloss + 6 * broad, finish)
     with open(os.path.join(FOLDER, name + '.mat'), 'w') as f:
-        f.write('{\n\tdiffusemap %s%s\n\troughness %g\n\thardness %g\n\tspecularity %g\n'
+        f.write('{\n\tdiffusemap %s%s\n\troughness %g\n\tspecularity %g\n'
                 '\tnormalmap %s%s_norm\n\tspecularmap %s%s_spec\n}\n' % ((PREFIX, name) + finish + (PREFIX, name) * 2))
 
 
@@ -121,7 +121,7 @@ def scorch(name, rgb, shine, gloss, finish):
                    0.12 * fine + 0.1 * scale, np.dstack((shine * (1 + 0.08 * scale - 0.15 * soot),) * 3),
                    gloss + 10 * scale, finish)
     with open(os.path.join(FOLDER, name + '.mat'), 'w') as f:
-        f.write('{\n\tdiffusemap %s%s\n\troughness %g\n\thardness %g\n\tspecularity %g\n'
+        f.write('{\n\tdiffusemap %s%s\n\troughness %g\n\tspecularity %g\n'
                 '\tnormalmap %s%s_norm\n\tspecularmap %s%s_spec\n}\n' % ((PREFIX, name) + finish + (PREFIX, name) * 2))
 
 
@@ -175,8 +175,8 @@ def main():
             total[name] += len(moved[name])
         open(path, 'w').write('\n'.join(kept) + '\n')
     print(', '.join('%d faces to %s' % (n, name) for name, n in sorted(total.items())) or 'the parts have their materials')
-    paint('greygreen', GREYGREEN, 80, 150, (1, 1.5, 3))       # a satin sheen
-    scorch('exhaust', RUST, 30, 80, (1, 1, 1.5))            # matt, pitted, a dull steel's sheen
+    paint('greygreen', GREYGREEN, 47.9, 150, (1, 3))       # a satin sheen; the shines are reflectances
+    scorch('exhaust', RUST, 32.6, 80, (1, 1.5))            # matt, pitted, a dull steel's sheen
     for name, shared in sorted(SHARED.items()):
         materials.assign(AIRCRAFT, PREFIX + name, shared)
 

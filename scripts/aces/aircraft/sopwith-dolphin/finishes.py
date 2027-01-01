@@ -45,7 +45,7 @@ FOLDER = os.path.join(ROOT, 'target', 'aces', 'models', 'aircraft', NAME)
 CLEAN = os.path.join(ROOT, 'src', 'aces', 'aircraft', NAME)
 M = 'aircraft/%s/' % NAME
 painters.FOLDER, painters.M = FOLDER, M                   # its helpers find this aircraft's faces by its materials' names
-PROPELLER = (0.5, 1.25, 3.0)                    # the airscrew's roughness, hardness and specularity
+PROPELLER = (0.5, 3.0)                    # the airscrew's roughness and specularity
 PLY = 0.028                                     # seven or so plies through the boss, as the photographs show
 X, UP, ACROSS = 0, 1, 2                         # an OBJ's axes: toward the nose, up, toward a wing
 BLUED, RUBBER, CORE, SPRUCE = 'materials/gunsteel', 'materials/rubber', 'materials/radiator', M + 'spruce'
@@ -57,17 +57,17 @@ WOOD_TILE = 1.6                                 # metres to one repeat of a shar
 WIRE = 0.012                                    # a wire is no thicker than this, in metres
 
 # Each painted material of this aircraft's own: its colour, far darker than the paint looks (the viewer's sun is
-# strong), its specular level and gloss, and its roughness, hardness and specularity. surfaces/sopwith-dolphin.py
+# strong), its specularmap's reflectance and gloss, and its roughness and specularity. surfaces/sopwith-dolphin.py
 # names them in MATERIALS, so that a rebuild leaves them alone.
 PAINTS = {
     # the nose's sheet metal in light grey paint, as the RAF Museum's C3988 has it (hendon-nose-cowl-propeller-hub.jpg)
-    'cowl': ((112.0, 118.0, 120.0), 138, 228, (3.15, 4.47, 2.36)),      # as shiny as the nose's sides (`nose`)
+    'cowl': ((112.0, 118.0, 120.0), 199.8, 228, (3.15, 2.36)),      # as shiny as the nose's sides (`nose`)
     # steel tube and fittings in dark grey paint; the radiators' frames, black on C3988
-    'tubes': ((40.0, 42.0, 42.0), 44, 150, (1.0, 1.25, 2.0)),
+    'tubes': ((40.0, 42.0, 42.0), 33.1, 150, (1.0, 2.0)),
     # an exhaust's steel in black enamel, burnt dull, a little brown (hendon-nose-exhaust-radiator-left.jpg)
-    'manifold': ((27.0, 24.0, 22.0), 34, 110, (1.0, 1.0, 1.5)),
+    'manifold': ((27.0, 24.0, 22.0), 31.7, 110, (1.0, 1.5)),
     # a wheel cover's doped fabric, in the airframe's khaki
-    'disc': ((72.0, 70.0, 52.0), 30, 110, (1.0, 1.0, 1.25)),
+    'disc': ((72.0, 70.0, 52.0), 30.7, 110, (1.0, 1.25)),
 }
 FLAT = ('alloy', 'exhaust')                     # the conversion's materials that nothing wears after this
 
@@ -140,7 +140,10 @@ def propeller(paths):
     shine[bore] = 40
     ring = plate & (np.abs(radius - 0.094) < 0.003)
     colour[ring] *= 0.6
-    write_material(FOLDER, M, 'propeller', colour, height, np.dstack((shine,) * 3), gloss, PROPELLER)
+    # the shine is a reflectance (carries the finish's old gain of 1.25)
+    write_material(FOLDER, M, 'propeller', colour, height, (np.dstack((shine,) * 3)) *
+                       np.expand_dims(1.25 * (8 / ((1 + 3 * gloss / 255) ** 4 + 2)) ** (1 / 2.2), -1),
+                   gloss, PROPELLER)
 
 
 def move(path, source, lay):

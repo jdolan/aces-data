@@ -4,6 +4,7 @@ import numpy as np
 from PIL import Image
 from scipy import ndimage
 from common import CLASSES, ridge, COAMING
+from acmaterials import DIELECTRIC
 
 AIRCRAFT = 'bristol-scout'
 
@@ -113,7 +114,7 @@ TEXTURES = {
     'canvas': dict(source='Canvas.png', cls='interior'),
 }
 
-UNIFORM = {k: 0.6 for k in ('instruments', 'alt', 'asi', 'tach', 'compass', 'compassdisc')}
+UNIFORM = {k: DIELECTRIC for k in ('instruments', 'alt', 'asi', 'tach', 'compass', 'compassdisc')}
 
 # The cockpit's padded rim (coaming, in BScoutCp.png), in leather of its own (acleather.py), as the rest of
 # the fleet's: its bounds, in the OBJ's axes, are 0.517 to 1.112 m along, 0.271 to 0.519 m up and 0.343 m
@@ -121,14 +122,14 @@ UNIFORM = {k: 0.6 for k in ('instruments', 'alt', 'asi', 'tach', 'compass', 'com
 RIMS = [dict(name='cockpit', material='bscoutcp', box=((0.50, 0.25, -0.36), (1.13, 0.54, 0.36)))]
 
 MATERIALS = [
-    (r'.*glass.*', dict(hardness=3.0, specularity=6.0)),
-    (r'(bristol1|bristol2)(-[A-Za-z0-9_-]+)?', dict(hardness=2.0, specularity=1.5)),     # and their liveries'
-    (r'bscoutcp|canvas', dict(hardness=2.0, specularity=1.5)),
-    (r'lerhone-9c|cockpitmisc', dict(hardness=3.0, specularity=2.5)),
-    (r'instruments|alt|asi|tach|compass|compassdisc', dict(hardness=2.0, specularity=2.0)),
+    (r'.*glass.*', dict(specularity=6.0)),
+    (r'(bristol1|bristol2)(-[A-Za-z0-9_-]+)?', dict(specularity=1.5)),     # and their liveries'
+    (r'bscoutcp|canvas', dict(specularity=1.5)),
+    (r'lerhone-9c|cockpitmisc', dict(specularity=2.5)),
+    (r'instruments|alt|asi|tach|compass|compassdisc', dict(specularity=2.0)),
     # the small fittings' textures: the magneto switches' brass, the sight's ring and the palette's parts
-    (r'ringsight', dict(hardness=1.0, specularity=2.0)),            # black (acringsight.py)
-    (r'brushed_brass(_[0-9a-f]+)?|palette', dict(hardness=2.5, specularity=2.0)),
+    (r'ringsight', dict(specularity=2.0)),            # black (acringsight.py)
+    (r'brushed_brass(_[0-9a-f]+)?|palette', dict(specularity=2.0)),
     # finishes.py's own: the cowl's aluminium, the wheel covers' linen and the propeller, which keep its values
     (r'cowl|linen|propeller|walnut|cane|ash|strut', {}),
     # the guns' sheet, which the Breguet 14's and the O/400's guns wear by its name: kept as it is

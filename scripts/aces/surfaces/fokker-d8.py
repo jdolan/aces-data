@@ -42,16 +42,16 @@ SKINS = {
                                                spacing=0.25, offset=0.0)]),
 }
 
-# Hardness and specularity are what Jay saved from the viewer, material by material.
+# Specularity is what Jay saved from the viewer, material by material.
 MATERIALS = [
-    (r'wings', dict(hardness=1.0, specularity=2.5)),
-    (r'fuselage', dict(hardness=1.0, specularity=3.25)),
-    (r'fabric', dict(hardness=1.0, specularity=2.25)),
-    (r'tail(-[a-z0-9]+)?', dict(hardness=1.0, specularity=1.25)),                                 # and its liveries'
+    (r'wings', dict(specularity=2.5)),
+    (r'fuselage', dict(specularity=3.25)),
+    (r'fabric', dict(specularity=2.25)),
+    (r'tail(-[a-z0-9]+)?', dict(specularity=1.25)),                                 # and its liveries'
     # the steel tubes' paint, the propeller and the tail skid, which finishes.py writes whole
     (r'tube|propeller|skid|gunsteel', dict()),
     # the model's own guns, until acborrow.py sets the Albatros D.III's Spandaus in their place
-    (r'gun', dict(hardness=2.5, specularity=2.0)),
+    (r'gun', dict(specularity=2.0)),
     # the Dr.I's cockpit, as the Dr.I's recipes made it
     (r'(brushed_alloy|dirtmap|wood1)(_[0-9a-f]{6})?|spring|dials', dict()),
 ]

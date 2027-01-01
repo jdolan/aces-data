@@ -178,8 +178,9 @@ def exhaust():
     tone = 1 + 0.04 * broad + 0.012 * fine
     colour = np.array((50.0, 42.0, 36.0))[None, None] * tone[..., None]
     shine = 46 * (1 + 0.06 * broad)
-    write_material(FOLDER, M, 'exhaust', colour, 0.03 * fine, np.dstack((shine, shine * 0.97, shine * 0.94)),
-                   110 + 6 * broad, (1.0, 1.0, 2.2))
+    # the shine is a reflectance
+    write_material(FOLDER, M, 'exhaust', colour, 0.03 * fine, (np.dstack((shine, shine * 0.97, shine * 0.94))) * 0.721,
+                   110 + 6 * broad, (1.0, 2.2))
 
 
 def strut():
@@ -216,7 +217,7 @@ def strut():
     save(normal, 'strut_norm.jpg')
     save(np.dstack((shine, gloss)), 'strut_spec.png')
     open(os.path.join(FOLDER, 'strut.mat'), 'w').write(
-        '{\n\tdiffusemap %sstrut\n\troughness 1.25\n\thardness 1\n\tspecularity 3.25\n}\n' % M)
+        '{\n\tdiffusemap %sstrut\n\troughness 1.25\n\tspecularity 3.25\n}\n' % M)
 
 
 def main():

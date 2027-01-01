@@ -203,15 +203,16 @@ def make_wall_maps(out):
     r = np.asarray(to8(rough, 'L').resize((size, size), Image.LANCZOS)).astype(np.float32) / 255
     gloss = np.clip((1 - r) * 1.3, 0, 1)                   # stone's sheen: a little, and in the smoother stones
     spec = np.zeros((size, size, 4), np.uint8)
-    spec[..., :3] = 70
     spec[..., 3] = (gloss * 255).astype(np.uint8)
+    # its reflectance: 70 of 255 times 0.6, with the exponent that the gloss and a specularity of 0.5 give
+    spec[..., :3] = np.round(70 * 0.6 * (8 / ((1 + 0.5 * spec[..., 3:4] / 255.0) ** 4 + 2)) ** (1 / 2.2)).astype(np.uint8)
     na = np.asarray(n)
     norm = np.dstack([na, np.full((size, size), 255, np.uint8)])
     d.save(os.path.join(out, 'stonewall.jpg'), quality=93)
     Image.fromarray(norm, 'RGBA').save(os.path.join(out, 'stonewall_norm.png'), optimize=True)
     Image.fromarray(spec, 'RGBA').save(os.path.join(out, 'stonewall_spec.png'), optimize=True)
     with open(os.path.join(out, 'stonewall.mat'), 'w') as f:
-        f.write('{\n\tdiffusemap mapobjects/stonewall/stonewall\n\troughness 1.2\n\thardness 0.6\n\tspecularity 0.5\n}\n')
+        f.write('{\n\tdiffusemap mapobjects/stonewall/stonewall\n\troughness 1.2\n\tspecularity 0.5\n}\n')
 
 
 # ---------------------------------------------------------------------------------------------------------------

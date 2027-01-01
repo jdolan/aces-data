@@ -45,11 +45,13 @@ import board
 X, UP, ACROSS = painters.X, painters.UP, painters.ACROSS
 BLUED, CAST, RUBBER, COPPER, STEEL = painters.BLUED, painters.CAST, painters.RUBBER, 'materials/copper', 'materials/steel'
 
-# Each material's roughness, hardness and specularity. surfaces/sopwith-snipe.py holds the same.
-FINISH = {'strut': (1.0, 1.25, 1.5), 'disc': (1.0, 1.0, 1.25), 'skid': (1.0, 1.0, 2.5),
-          'propeller': (0.75, 1.25, 3.0), 'vickers': (0.7, 1.5, 2.0), 'hub': (0.5, 2.0, 2.5)}
+# Each material's roughness and specularity. surfaces/sopwith-snipe.py holds the same.
+FINISH = {'strut': (1.0, 1.5), 'disc': (1.0, 1.25), 'skid': (1.0, 2.5),
+          'propeller': (0.75, 3.0), 'vickers': (0.7, 2.0), 'hub': (0.5, 2.5)}
 SPRUCE, WOOD_TILE = 'woods/spruce', 1.6     # woods.py's tile, in metres
 painters.FINISH = dict(painters.FINISH, **FINISH)
+# what each one's shine is multiplied by, to make its specularmap's reflectance (acpainters.write_scaled)
+painters.GAIN = dict(painters.GAIN, **{'strut': 1.25, 'disc': 1.0, 'skid': 1.0, 'propeller': 1.25, 'vickers': 1.5, 'hub': 2.0})
 # the conversion's flat materials that nothing wears after this
 FLAT = ('iron', 'brass', 'gun')
 
@@ -70,7 +72,7 @@ def strut():
     """Black paint on steel tube, a tile: an even coat, broad clouding, a satin sheen, no relief."""
     broad, soft = noise((256, 256), 30, 1918), noise((256, 256), 3, 1919)
     colour = np.array(BLACK) * (1 + 0.05 * broad + 0.015 * soft)[..., None]
-    write_material(FOLDER, M, 'strut', colour, np.zeros((256, 256)), np.dstack((44 * (1 + 0.06 * broad),) * 3),
+    painters.write_scaled(FOLDER, M, 'strut', colour, np.zeros((256, 256)), np.dstack((44 * (1 + 0.06 * broad),) * 3),
                    150 + 5 * broad, FINISH['strut'])
 
 
@@ -79,7 +81,7 @@ def vickers():
     by side read as one black block; broad clouding, a faint brushing along u, a soft sheen that shows their shape."""
     broad, streak = noise((256, 256), 18, 1981), noise((256, 256), (2.0, 16), 1982)
     colour = np.array((47.0, 48.0, 50.0)) * (1 + 0.05 * broad + 0.02 * streak)[..., None]
-    write_material(FOLDER, M, 'vickers', colour, 0.03 * streak, np.dstack((70 * (1 + 0.05 * broad),) * 3),
+    painters.write_scaled(FOLDER, M, 'vickers', colour, 0.03 * streak, np.dstack((70 * (1 + 0.05 * broad),) * 3),
                    165 + 4 * broad, FINISH['vickers'])
 
 
@@ -87,7 +89,7 @@ def disc():
     """A wheel cover's doped fabric, a tile: plain olive, clouded, a soft weave, hardly a shine."""
     broad, soft = noise((256, 256), 30, 1965), noise((256, 256), 2.5, 1966)
     colour = np.array(PC10) * (1 + 0.05 * broad + 0.02 * soft)[..., None]
-    write_material(FOLDER, M, 'disc', colour, 0.12 * soft, np.dstack((34 * (1 + 0.06 * broad),) * 3),
+    painters.write_scaled(FOLDER, M, 'disc', colour, 0.12 * soft, np.dstack((34 * (1 + 0.06 * broad),) * 3),
                    120 + 5 * broad, FINISH['disc'])
 
 
@@ -139,7 +141,7 @@ def propeller(paths):
     shine[plate] = 150
     gloss[plate] = 200
     height[plate] = 0
-    write_material(FOLDER, M, 'propeller', colour, height, np.dstack((shine,) * 3), gloss, FINISH['propeller'])
+    painters.write_scaled(FOLDER, M, 'propeller', colour, height, np.dstack((shine,) * 3), gloss, FINISH['propeller'])
 
 
 def hub():
@@ -147,7 +149,7 @@ def hub():
     steel: lighter reads as white paint in the sun."""
     broad = noise((256, 256), 40, 1990)
     colour = np.array(PLATE) * (1 + 0.03 * broad)[..., None]
-    write_material(FOLDER, M, 'hub', colour, np.zeros((256, 256)), np.dstack((90 * (1 + 0.03 * broad),) * 3),
+    painters.write_scaled(FOLDER, M, 'hub', colour, np.zeros((256, 256)), np.dstack((90 * (1 + 0.03 * broad),) * 3),
                    np.full((256, 256), 200.0), FINISH['hub'])
 
 

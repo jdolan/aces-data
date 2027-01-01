@@ -6,6 +6,7 @@ skins' atlas.json records the bands, which REGIONS classes by rectangle. Its sou
 themselves: the maker's paint, with its seams and lacing drawn in, laid by place."""
 import json, os
 from common import CLASSES, ridge
+from acmaterials import DIELECTRIC
 
 AIRCRAFT = 'rumpler-c4'
 
@@ -16,7 +17,7 @@ SOURCE = os.path.normpath(os.path.join(HERE, '..', '..', '..', 'src', 'aces', 'a
 ROUGHNESS = 2.0
 
 CLASSES = dict(CLASSES, leather=dict(colour=(140, 70, 40), about='the coamings and the seats: leather; a grain',
-                                     detail=8.0, spec=0.3, grime=0.4))
+                                     detail=8.0, reflectance=DIELECTRIC, grime=0.4))
 # Its weave is a third of the classes', as the Fokker D.VIII's: at theirs the fin read as sacking.
 CLASSES = dict(CLASSES, **{c: dict(CLASSES[c], weave=0.008, tint_weave=0.008) for c in ('fabric', 'ribbed')})
 
@@ -53,9 +54,9 @@ SKINS = {
 }
 
 MATERIALS = [
-    (r'wings|fuselage|tail(-[a-z0-9]+)?', dict(hardness=2.0, specularity=1.5)),
-    (r'fittings|parabellum|iron|alloy|gun|exhaust', dict(hardness=2.0, specularity=2.0)),
-    (r'brass|propeller|dials', dict(hardness=2.5, specularity=3.0)),
+    (r'wings|fuselage|tail(-[a-z0-9]+)?', dict(specularity=1.5)),
+    (r'fittings|parabellum|iron|alloy|gun|exhaust', dict(specularity=2.0)),
+    (r'brass|propeller|dials', dict(specularity=3.0)),
     (r'cylinder|crankcase|gunjacket|gunstock|cowl|manifold|spinner|strut|wire', dict()),     # finishes.py's own, whole
     (r'glass', dict()),                       # the windscreen, blended, as an aircraft's glass is
 ]

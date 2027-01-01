@@ -327,7 +327,8 @@ def write(path, mesh):
 
 
 def main():
-    painters.FINISH['cylinder'] = (1.0, 1.0, 1.5)        # black enamel, dull, as the museums' Mercedes are
+    painters.FINISH['cylinder'] = (1.0, 1.5)        # black enamel, dull, as the museums' Mercedes are
+    painters.GAIN['cylinder'] = 1.0
     painters.cylinder()
     painters.crankcase()
     mesh = Mesh()

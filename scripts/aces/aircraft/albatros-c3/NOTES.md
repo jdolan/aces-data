@@ -26,15 +26,15 @@
      observer's ring padding colour unchecked; gunner's Parabellum speckled orange/grey; no instrument board seen
      from the pilot's eye; wheel covers flat discs with slivers; engine plain; issue #1337 (slanted ribs) unverified.
 - **Tried, and no good:** classing the plywood `lacquer` (a white sparkling band along the fuselage: it is `wood` now,
-  with hardness 3.25 for the sheen). One tone threshold to find the crosses (took stains for crosses, lost washed
+  with a specularity of at least 1.1 for the sheen). One tone threshold to find the crosses (took stains for crosses, lost washed
   ones: `clean.py` tries four tone/opening pairs). Closing of 10 to label the wing islands (merged them; the livery's
   upper wing went blue). `fill_holes` on letters (filled the counters). A metal mask without `(g >= b) & (r >= b)`
   (blotched c1359's blue underside; that was merged once, at d5947f43, because no livery picture was taken).
 - **Decisions that must survive:** no colour photograph of a C.III exists; the Krakow C.I and the B.II/D.Va folders
   stand in: honey/amber varnished ply (`AMBER = (178,134,80)`, a step less orange, as the B.II), cream linen with ribs
   as faint lines, pale grey-green metal nose. One livery, `c1359`, kept whole, blue undersides its own. Airscrew:
-  walnut (27,17,11) and ash (36,24,14), then varnish x(2.1,2.0,1.8). `.mat`: only the two fuselage materials' hardness
-  moved (2 -> 3.25, written by `varnish.py`); all else as Jay saved it. `aircraft.json` untouched.
+  walnut (27,17,11) and ash (36,24,14), then varnish x(2.1,2.0,1.8). `.mat`: only the two fuselage materials' specularity
+  is guarded (by `varnish.py`); all else as Jay saved it. `aircraft.json` untouched.
 - **Outside the repository:** `~/Coding/aces-sources/albatros-c3/up/` (upscaled sheets `albatros_ciii_F.png`,
   `albatros_ciii_w.png`, `ciii1359-16F.png`, `ciii1359-16W.png`; derived there by nose.py `*-nose.png` and by clean.py
   `*-clean.png`, which the surfaces and liveries recipes read);

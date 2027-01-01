@@ -197,8 +197,9 @@ def main():
         normal.save(os.path.join(d, name + '_norm.png'), optimize=True)
         write_obj(os.path.join(d, name + '.obj'), name, canvas, placed)
         with open(os.path.join(d, name + '.mat'), 'w') as fp:
-            fp.write('{\n\tdiffusemap mapobjects/trees/%s/%s\n\troughness %g\n\thardness 0\n'
+            fp.write('{\n\tdiffusemap mapobjects/trees/%s/%s\n\troughness %g\n'
                      '\tspecularity 0.163265\n\tsurface "alpha_test"\n\talpha_test 0.5\n}\n' % (name, name, ROUGHNESS))
+        Image.new('L', (8, 8), 0).save(os.path.join(d, name + '_spec.jpg'), quality=95)  # no highlight: a black specularmap
         print('%-8s %-14s col %d  %dx%d  tree %dx%d' % (name, sheet, col, canvas[0], canvas[1],
                                                          placed[2], placed[3]))
 

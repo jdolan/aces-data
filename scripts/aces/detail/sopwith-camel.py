@@ -31,7 +31,7 @@ SKINS = {
                                 # the rotary's oil, a quarter of the grime
                                 dict(rect=(440, 60, 1700, 400), placed=0.3, grime=0.25)],
                        # the nose's metal faces (aircraft/sopwith-camel/nose.py), with a finish of their own
-                       also=dict(camel_nose=dict(roughness=3.15, hardness=4.47, specularity=2.36))),
+                       also=dict(camel_nose=dict(roughness=3.15, specularity=2.36))),
     'palette': dict(classes=['blued', ('steel', dict(select=grey(0.45, 1.0)))], positional=False, surfaces=False,
                     relief=0.0, scratches=0.0),
     # no 'wood1': finishes.py moved its untinted faces to the shared spruce, and a sheet no face wears cannot be built
