@@ -2,7 +2,8 @@
 # Rebuilds the Ansaldo SVA.5's materials and skins, in this checkout, from the sources.
 #   rebuild.sh
 # Its parts are given their materials (finishes.py), the plain machine's skin is painted (plywood.py), its relief and
-# clean skin made (acsurfaces.py), its texels classed and worn (acdetail.py), and its board and glass set (cockpit.py).
+# clean skin made (acsurfaces.py), its texels classed and worn (acdetail.py), its board and glass set (cockpit.py),
+# and last its normal and specular maps drawn from the model (relief.py).
 set -euo pipefail
 HERE=$(cd "$(dirname "$0")" && pwd); A=$(cd "$HERE/../.." && pwd); ROOT=$(cd "$A/../.." && pwd)
 PY=${ACES_PYTHON:-/Users/jdolan/Coding/quetoo/src/tools/.venv/bin/python3}
@@ -21,12 +22,13 @@ $PY -I -B "$HERE/cockpit.py" board
 $HEAVY $PY -I -B "$A/acsurfaces.py" build "$A/surfaces/ansaldo-sva5.py"
 $PY -I -B "$A/acdetail.py" classes "$A/detail/ansaldo-sva5.py"
 $HEAVY $PY -I -B "$A/acdetail.py" build "$A/detail/ansaldo-sva5.py"
-$PY -I -B "$HERE/relief.py"
 $PY -I -B "$HERE/cockpit.py" glass
 # the ambient occlusion of what ships: whatever writes an OBJ again drops it
 $PY -I -B "$A/../../tools/aircraftfu/convert/acocclusion.py" ansaldo-sva5
 # last, what each part hides of itself goes (NOTES.md): 41,004 triangles to 39,225
 $PY -I -B "$A/../../tools/aircraftfu/convert/acthin.py" ansaldo-sva5
+# the skin as a built thing, both liveries, and the parts' shine: last, on the model that ships
+$PY -I -B "$HERE/relief.py"
 echo done
 # the materials that it shares with others, in place of its own copies
 python3 -I -B "$(git rev-parse --show-toplevel)/scripts/aces/accommon.py"
