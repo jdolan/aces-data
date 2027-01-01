@@ -1,0 +1,116 @@
+// Vosges's trucks and trains, a part that src/tools/aces_traffic.py writes, and puts into each of the map's matches: a
+// train on each line of its railway, and two convoys of lorries for each team on the roads from its aerodromes.
+// The Sortie page's template holds them all (aces-data's scripts/aces/sortie.py); a campaign's missions hold none.
+
+// the east line, from its end at east1
+{
+	"classname" "func_train_team2"
+	"consist" "jinty closed-rail-car closed-rail-car"
+	"origin" "8831.6 -1867.6 259.9"
+	"angle" "158"
+	"target" "east2"
+}
+
+// the convoy from Thann
+{
+	"classname" "func_vehicle_team1"
+	"vehicle" "liberty-truck"
+	"group" "convoy1_1"
+	"origin" "2178.3 -4154.7 300.7"
+	"angle" "176"
+	"target" "r79f11"
+}
+{
+	"classname" "func_vehicle_team1"
+	"vehicle" "liberty-truck"
+	"group" "convoy1_1"
+	"origin" "2192.3 -4155.8 300.6"
+	"angle" "176"
+	"target" "r79f11"
+}
+{
+	"classname" "func_vehicle_team1"
+	"vehicle" "liberty-truck"
+	"group" "convoy1_1"
+	"origin" "2206.2 -4156.9 300.4"
+	"angle" "176"
+	"target" "r79f11"
+}
+
+// the convoy from Belfort
+{
+	"classname" "func_vehicle_team1"
+	"vehicle" "liberty-truck"
+	"group" "convoy1_2"
+	"origin" "-5336.4 -6846.6 363.2"
+	"angle" "212"
+	"target" "r33f11"
+}
+{
+	"classname" "func_vehicle_team1"
+	"vehicle" "liberty-truck"
+	"group" "convoy1_2"
+	"origin" "-5324.6 -6839.2 363.1"
+	"angle" "212"
+	"target" "r33f11"
+}
+{
+	"classname" "func_vehicle_team1"
+	"vehicle" "liberty-truck"
+	"group" "convoy1_2"
+	"origin" "-5312.7 -6831.7 363.0"
+	"angle" "212"
+	"target" "r33f11"
+}
+
+// the convoy from Cernay
+{
+	"classname" "func_vehicle_team2"
+	"vehicle" "german-lorry"
+	"group" "convoy2_1"
+	"origin" "5640.7 -6566.0 282.1"
+	"angle" "164"
+	"target" "r96f30"
+}
+{
+	"classname" "func_vehicle_team2"
+	"vehicle" "german-lorry"
+	"group" "convoy2_1"
+	"origin" "5654.1 -6570.0 282.1"
+	"angle" "164"
+	"target" "r96f30"
+}
+{
+	"classname" "func_vehicle_team2"
+	"vehicle" "german-lorry"
+	"group" "convoy2_1"
+	"origin" "5667.5 -6574.0 282.0"
+	"angle" "164"
+	"target" "r96f30"
+}
+
+// the convoy from Colmar
+{
+	"classname" "func_vehicle_team2"
+	"vehicle" "german-lorry"
+	"group" "convoy2_2"
+	"origin" "7986.3 5597.9 249.6"
+	"angle" "298"
+	"target" "r146f3"
+}
+{
+	"classname" "func_vehicle_team2"
+	"vehicle" "german-lorry"
+	"group" "convoy2_2"
+	"origin" "7979.7 5610.3 249.5"
+	"angle" "298"
+	"target" "r146f3"
+}
+{
+	"classname" "func_vehicle_team2"
+	"vehicle" "german-lorry"
+	"group" "convoy2_2"
+	"origin" "7973.2 5622.6 249.5"
+	"angle" "298"
+	"target" "r146f3"
+}
