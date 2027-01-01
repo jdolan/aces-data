@@ -124,15 +124,78 @@ def ribbed(T, F, h, mask, span, stations, run, chord, deep, sag, cap=0.0012, tap
     return d
 
 
+def joint_lines(points, seed, tpm, tolerance=0.006, least=0.3):
+    """The straight edges that a moving part's joints lie along, as segments (two ends each, in metres), found among
+    the places of its edge texels, `tpm` of them to a metre: the line that most of them lie within `tolerance` of,
+    then the next among the rest, and so on. An edge has a texel at every step along it, so a line through
+    scattered texels (the charts of a roundel that a hinge crosses) is left out, and so is what is not `least`
+    long: the clutter where a hinge meets a wing tip."""
+    rng = np.random.default_rng(seed)
+    left, out = np.asarray(points, np.float64), []
+    for _ in range(16):
+        if len(left) < 30:
+            break
+        best = None
+        for _ in range(300):
+            a, b = left[rng.choice(len(left), 2, replace=False)]
+            along = b - a
+            n = np.linalg.norm(along)
+            if n < 0.05:
+                continue
+            along = along / n
+            off = left - a
+            near = np.linalg.norm(off - np.outer(off @ along, along), axis=1) < tolerance
+            if best is None or near.sum() > best.sum():
+                best = near
+        if best is None or best.sum() < 30:
+            break
+        # the line through those texels, and the stretches of it that they cover
+        mine = left[best]
+        mid = mine.mean(0)
+        along = np.linalg.svd(mine - mid, full_matrices=False)[2][0]
+        off = left - mid
+        near = np.linalg.norm(off - np.outer(off @ along, along), axis=1) < tolerance
+        t = np.sort(off[near] @ along)
+        for run in np.split(t, np.nonzero(np.diff(t) > 0.05)[0] + 1):
+            if run[-1] - run[0] >= least and len(run) >= 0.6 * tpm * (run[-1] - run[0]):
+                out.append((mid + run[0] * along, mid + run[-1] * along))
+        left = left[~near]
+    return out
+
+
+def off(P, a, b):
+    """The distance of each of the points `P` from the segment a to b."""
+    along = b - a
+    t = np.clip(((P - a) @ along) / (along @ along), 0, 1)
+    return np.linalg.norm(P - a - np.outer(t, along), axis=1)
+
+
 def hinges(T, F, h, moving):
-    """The open joints of the moving parts: the cloth rolls into each, and it is dark."""
-    joint = T.joints(moving)
-    if not joint.any():
-        return
-    g = T.edge_distance(joint)
-    g = np.where(T.used, g, 1.0)
-    h -= (0.005 * (1 - smooth(0.0, 0.016, g))).astype(np.float32)
-    F['gap'] = np.maximum(F['gap'], (1 - smooth(0.0, 0.009, g)) * T.used).astype(np.float32)
+    """The open joints of the moving parts: the cloth rolls over the lip at either side of each, and the lip is in
+    shade. The model has the gap itself, a finger wide, so only the two lips are drawn: along the straight lines
+    that the parts' edges lie on, by every texel's distance from them on the model, and not from the edge texels
+    themselves, whose stair-steps it followed. Thin, straight, a texel soft, and ending where the edge's straight
+    run ends."""
+    d = np.full(T.size, 9.0, np.float32)
+    for name in moving:
+        joint = T.joints((name, ))
+        if not joint.any():
+            continue
+        P = T.pos.reshape(-1, 3).astype(np.float64)
+        mine = T.part == T.files.index(name)
+        tpm = float(np.median(T.tpm[joint]))
+        sides = [joint_lines(T.pos[joint & side], st.seed_of('hinge', name, k), tpm) for k, side in enumerate((mine, ~mine))]
+        for k in (0, 1):
+            for a, b in sides[k]:
+                # a lip has the other part's lip across the gap: a marking's chart that ends near a hinge has none
+                if min([off(((a + b) / 2)[None], *c)[0] for c in sides[1 - k]], default=1.0) > 0.027:
+                    continue
+                d = np.minimum(d, off(P, a, b).reshape(T.size).astype(np.float32))
+    # a wing tip may be a fan of charts a few texels each, which a line three texels wide turns into a blot
+    whole = T.used & (np.bincount(T.island.ravel())[T.island] >= 200)
+    texel = 1 / np.maximum(T.tpm, 1.0)
+    h -= (0.004 * (1 - smooth(0.0, 0.012, d)) * whole).astype(np.float32)
+    F['gap'] = np.maximum(F['gap'], 0.7 * np.clip(1 - (d - 0.003) / texel, 0, 1) * whole).astype(np.float32)
 
 
 # ---- the three skins' structure: each gives the height in metres and the fields that the shine and the shade go by
@@ -367,7 +430,9 @@ def shade(T, F, rgb, oil, structure):
     pc10, enamel = paint(rgb)
     top = ~F['under']
     edges = np.clip(np.abs(ndimage.sobel(F['tape'], 0)) + np.abs(ndimage.sobel(F['tape'], 1)), 0, 4) / 4
-    tone = 1 - 0.6 * F['gap'] - 0.05 * edges - 0.06 * oil - 0.05 * F['hollow'] * np.where(top, 1.0, 0.4) \
+    # a joint is dark from above, where the sun leaves it in shade; from below it is a fine line, finer across a marking
+    joint = 0.6 * np.where(top, 1.0, 0.45) * (1 - 0.5 * enamel * ~top)
+    tone = 1 - joint * F['gap'] - 0.05 * edges - 0.06 * oil - 0.05 * F['hollow'] * np.where(top, 1.0, 0.4) \
         + 0.06 * F['tape'] * pc10 * top + 0.05 * F['ridge'] * pc10 * top \
         - 0.22 * F['lace'] + 0.06 * F.get('cord', 0) - 0.05 * F['worn']
     tone = tone - 0.10 * structure * np.clip(1 - pc10 - enamel, 0, 1)

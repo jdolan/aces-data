@@ -183,3 +183,13 @@ archive, which only `cockpit.py`'s `OLD.obj` still comes from, by way of the his
 - **Not good yet:** an aileron's hinge line is a groove three texels wide, and from a metre off it is jagged, with
   blots where it meets the tip; under the wings it crosses the roundels as a dark line. Scuffs show pale on the
   black fins. From behind, the upper wing reads by its tapes more than by its sag. The lacing is larger than life.
+
+### Hinge lines (1 January, later)
+
+`sopwith.hinges` drew a joint from the edge texels near the other part, and this model's wings are unwrapped into
+stair-stepped charts, with a fan of charts a few texels each at every tip: the line came out jagged, and ended in a
+blot. It now fits straight lines to each part's edge texels (`joint_lines`), keeps the ones that have the other
+part's lip across the gap, and draws each by a texel's distance from the line on the model: three texels wide, a
+texel soft, and not on a chart of under 200 texels. Under a wing the line is under half as dark, and half that again
+across a roundel. The model has the gap itself, so nothing is closed. What is left: a speck where the lower wing's
+hinge meets its tip, and the dark double line beside the hinge from above is the shadow of the flying wires.
