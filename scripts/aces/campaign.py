@@ -789,9 +789,8 @@ low: they have brought machine guns too.''',
 MISSIONS['campaign-britain-1917-07-31'] = dict(map='flanders', header='''// Flanders, 31 July 1917: a mission of the British campaign, on flanders.
 //
 // At ten to four on the morning of the 31st of July 1917 the Fifth Army went over north of Ypres, in rain and low cloud, and
-// the Royal Flying Corps flew low over the battle, in contact patrols and against the roads behind it. Squadrons with
-// Camels bombed the German fields from which the counter-attack aircraft came, and the lorries that brought the
-// reserves up.
+// the Royal Flying Corps flew low over the battle, in contact patrols, and attacked the German fields and the roads
+// behind it.
 //
 // The player, in a Camel with bombs, closes the German field at Hollebeke, with the lorries that leave it, for three of
 // these, and lands. The mission, its place and its times are ours.
@@ -875,7 +874,7 @@ MISSIONS['campaign-britain-1918-09-01'] = dict(map='cappy', header='''// The Som
 // The player, in an S.E.5a, shoots up the train on the railway east of Peronne and the kite balloon that watches its
 // line, three of the four, and lands. The mission, its place and its times are ours.
 ''', body=lambda: [
-    worldspawn('The Railway: 1 September 1918', '''Peronne is ours, and the Germans are going
+    worldspawn('The Railway: 1 September 1918', '''We are into Peronne, and the Germans are going
 back by the railway east of it. Their train is
 coming up the line with a kite balloon watching
 it. Bring the balloon down and shoot the train
@@ -905,12 +904,97 @@ of ours.''',
 
 
 
+# 24 June 1918: a German tow on the Somme, under the front's guns
+
+MISSIONS['campaign-britain-1918-06-24'] = dict(map='cappy', header='''// The Somme, 24 June 1918: a mission of the British campaign, on cappy.
+//
+// After the German offensive in March 1918 the Somme, from Bray down to the Amiens front, was German water, and
+// their stores came up it by barge. The Royal Air Force attacked what moved on the roads, the railways and the canal
+// behind the front.
+//
+// The player, in a Camel, sinks a German tug and the two barges that it tows, on the river east of the lines, and
+// lands. The mission, its place and its times are ours.
+''', body=lambda: [
+    worldspawn('The Tow: 24 June 1918', '''A tug and two barges are bringing stores
+up the Somme from Bray to the front. It is
+slow work for them, and they have no guns
+worth the name. Find them on the river east
+of our lines and sink all three. Their
+Fokkers will be about, and the flak. Then land
+at a field of ours.''',
+               dict(time_limit=20, season='summer', time='06:50', sky='clear', wind_speed=2, wind_angle=270, wind_gust=1,
+                    wind_turbulence=0.6, clouds=0.25, cloud_base=2400, cloud_top=3000, cloud_seed=624),
+               mission_objective='Tow', mission_home=1, mission_livery='default'),
+    ent('func_objective', name='Tow', count=3)
+    + '// the player starts in the air over our side of the river\n'
+    + air_start('team1', 'camels', 'Air start, the Camels', -1800, -1200, 1500, 'sopwith-camel', 0, 3),
+    aerodromes('cappy', {'bertangles': 'sopwith-camel', 'vert_galant': 'sopwith-camel'}),
+    '// the tug and its two barges, in the river, which count toward the objective; the tug is slow, and the barges are slower\n'
+    + ent('func_vessel_team2', consist='tug barge barge', origin='4103.8 -95.1 229.3', angle=162, target='river107',
+          objective='Tow'),
+    '// our Camels, which hunt, and the Fokkers that rise to meet them, late\n'
+    + air_start('team1', 'no_46', 'Air start, No. 46', -2600, 1600, 1700, 'sopwith-camel', 340, 4)
+    + air_start('team2', 'jasta_a', 'Air start, the Fokkers', 4400, 1200, 2600, 'fokker-d7', 190, 4)
+    + air_start('team2', 'jasta_b', 'Air start, the second Fokkers', 3800, -2600, 2200, 'fokker-d7', 170, 4)
+    + flight('No. 46', 'Air start, No. 46', 'sopwith-camel', 4, ' '.join(['airmen-britain'] * 4), delay=20)
+    + flight('the Fokkers', 'Air start, the Fokkers', 'fokker-d7', 4, ' '.join(['airmen-germany'] * 4), delay=140)
+    + flight('the second Fokkers', 'Air start, the second Fokkers', 'fokker-d7', 4, ' '.join(['airmen-germany'] * 4),
+             delay=320)
+    + ent('func_balloon_team1', origin='-4200 1600 1000', angle=180, height=800)
+    + ent('func_balloon_team2', origin='4200 0 1000', angle=180, height=800),
+], parts=('_world', '_landmarks', '_ambience', '_vegetation'), flak=True)
+
+
+# 26 October 1917: the railway behind Passchendaele, and its train
+
+MISSIONS['campaign-britain-1917-10-26'] = dict(map='flanders', header='''// Flanders, 26 October 1917: a mission of the British campaign, on flanders.
+//
+// The Second Battle of Passchendaele opened on the 26th of October 1917, in mud and rain, and the German reserves and
+// their supplies came up by the railways of Roulers and Menin. The Royal Flying Corps flew low against the railways
+// and roads behind the battle.
+//
+// The player, in a Camel, stops a German train on the railway east of the salient by shooting up its locomotive and
+// two of its three trucks, and lands. The mission, its place and its times are ours.
+''', body=lambda: [
+    worldspawn('The Train: 26 October 1917', '''It is raining at Ypres, and the mud is up to
+the axles. The Germans are bringing their
+reserves up the railway behind Passchendaele,
+and a train is on the line east of us. Shoot up
+the locomotive and two of the three trucks behind
+it, and stop it. Their scouts will not be far.
+Then land at a field of ours.''',
+               dict(time_limit=20, season='autumn', time='08:20', sky='overcast', wind_speed=6, wind_angle=240, wind_gust=2,
+                    wind_turbulence=1.1, clouds=0.75, cloud_base=1400, cloud_top=2000, cloud_seed=1026),
+               mission_objective='Train', mission_home=1, mission_livery='default'),
+    ent('func_objective', name='Train', count=3)
+    + '// the player starts in the air behind Ypres, and lands at Vlamertinge or any field of ours\n'
+    + air_start('team1', 'camels', 'Air start, the Camels', -2600, -800, 1300, 'sopwith-camel', 0, 3),
+    aerodromes('flanders', {'f3': 'sopwith-camel'}),
+    '// their train, on a straight stretch of its line east of the front, which counts toward the objective\n'
+    + ent('func_train_team2', consist='jinty closed-rail-car closed-rail-car closed-rail-car', origin='4186.0 -678.0 56.9',
+          angle=248, target='east269', objective='Train'),
+    '// our Camels, which hunt, and the scouts that come up to protect the line, late\n'
+    + air_start('team1', 'no_70', 'Air start, No. 70', -5400, 1200, 1600, 'sopwith-camel', 340, 4)
+    + air_start('team2', 'jasta_a', 'Air start, the German scouts', 3200, 1800, 1900, 'albatros-d5', 190, 4)
+    + air_start('team2', 'jasta_b', 'Air start, the second scouts', 3800, -2800, 1700, 'albatros-d5', 170, 4)
+    + flight('No. 70', 'Air start, No. 70', 'sopwith-camel', 4, ' '.join(['airmen-britain'] * 4), delay=30)
+    + flight('the German scouts', 'Air start, the German scouts', 'albatros-d5', 4, ' '.join(['airmen-germany'] * 4),
+             delay=150)
+    + flight('the second scouts', 'Air start, the second scouts', 'albatros-d5', 4, ' '.join(['airmen-germany'] * 4),
+             delay=330)
+    + ent('func_balloon_team1', origin='-6200 -4200 1000', angle=190, height=700)
+    + ent('func_balloon_team2', origin='1800 -4200 1000', angle=170, height=700),
+], parts=('_world', '_landmarks', '_vegetation'), flak=True)
+
+
+
 def write(name):
     mission = MISSIONS[name]
     body = mission['body']()
     nests = mission.get('nests', str)(part(mission['map'], '_nests'))
     flak = mission.get('flak')
-    text = mission['header'] + NOTE + '\n' + body[0] + ''.join(part(mission['map'], p) for p in mission['parts']) + \
+    parts = mission['parts'] + (('_stations',) if os.path.exists(os.path.join(ROOT, mission['map'], '_stations.ent')) else ())
+    text = mission['header'] + NOTE + '\n' + body[0] + ''.join(part(mission['map'], p) for p in parts) + \
         ('' if flak is None else guns(mission['map'], flak)) + ''.join(body[1:]) + '\n' + NESTS_BEGIN + nests + NESTS_END
     out = os.path.join(ROOT, mission['map'], name + '.ent')
     open(out, 'w').write(text)

@@ -357,6 +357,724 @@ and land."
 	"seed" "3"
 }
 {
+	"classname" "misc_model"
+	"model" "models/mapobjects/stations/platform.obj"
+	"origin" "-7956.7 1509.2 15.0"
+	"angles" "0 292.2 0"
+}
+
+// Elverdinge station: west
+{
+	"classname" "misc_model"
+	"model" "models/mapobjects/stations/platform.obj"
+	"origin" "-7952.9 1499.9 15.1"
+	"angles" "0 292.2 0"
+}
+
+// Elverdinge station: west
+{
+	"classname" "misc_model"
+	"model" "models/mapobjects/stations/platform.obj"
+	"origin" "-7949.1 1490.7 15.2"
+	"angles" "0 292.2 0"
+}
+
+// Elverdinge station: west
+{
+	"classname" "misc_model"
+	"model" "models/mapobjects/stations/platform.obj"
+	"origin" "-7945.3 1481.4 15.4"
+	"angles" "0 292.2 0"
+}
+
+// Elverdinge station: west
+{
+	"classname" "misc_model"
+	"model" "models/mapobjects/stations/platform.obj"
+	"origin" "-7941.6 1472.2 15.5"
+	"angles" "0 293.3 0"
+}
+
+// Elverdinge station: west
+{
+	"classname" "misc_model"
+	"model" "models/mapobjects/stations/platform.obj"
+	"origin" "-7937.6 1463.0 15.6"
+	"angles" "0 293.3 0"
+}
+
+// Elverdinge station: west
+{
+	"classname" "misc_model"
+	"model" "models/mapobjects/stations/platform.obj"
+	"origin" "-7933.7 1453.8 15.6"
+	"angles" "0 293.3 0"
+}
+
+// Elverdinge station: west
+{
+	"classname" "misc_model"
+	"model" "models/mapobjects/stations/platform.obj"
+	"origin" "-7929.8 1444.8 15.7"
+	"angles" "0 296.2 0"
+}
+
+// Elverdinge station: west
+{
+	"classname" "misc_model"
+	"model" "models/mapobjects/stations/platform.obj"
+	"origin" "-7925.4 1435.9 15.7"
+	"angles" "0 296.2 0"
+}
+
+// Elverdinge station: west
+{
+	"classname" "misc_model"
+	"model" "models/mapobjects/stations/platform.obj"
+	"origin" "-7920.9 1426.9 15.8"
+	"angles" "0 296.2 0"
+}
+
+// Elverdinge station: west
+{
+	"classname" "misc_model"
+	"model" "models/mapobjects/buildings/stonefarm/stonefarm.obj"
+	"origin" "-7930.1 1471.7 15.5"
+	"angles" "0 203.3 0"
+}
+
+// Ypres station: west
+{
+	"classname" "misc_model"
+	"model" "models/mapobjects/stations/platform.obj"
+	"origin" "-5251.8 -767.6 19.6"
+	"angles" "0 315.0 0"
+}
+
+// Ypres station: west
+{
+	"classname" "misc_model"
+	"model" "models/mapobjects/stations/platform.obj"
+	"origin" "-5244.7 -774.7 19.6"
+	"angles" "0 315.0 0"
+}
+
+// Ypres station: west
+{
+	"classname" "misc_model"
+	"model" "models/mapobjects/stations/platform.obj"
+	"origin" "-5237.7 -781.8 19.6"
+	"angles" "0 315.0 0"
+}
+
+// Ypres station: west
+{
+	"classname" "misc_model"
+	"model" "models/mapobjects/stations/platform.obj"
+	"origin" "-5230.6 -788.9 19.6"
+	"angles" "0 315.0 0"
+}
+
+// Ypres station: west
+{
+	"classname" "misc_model"
+	"model" "models/mapobjects/stations/platform.obj"
+	"origin" "-5223.5 -795.9 19.6"
+	"angles" "0 315.0 0"
+}
+
+// Ypres station: west
+{
+	"classname" "misc_model"
+	"model" "models/mapobjects/stations/platform.obj"
+	"origin" "-5216.4 -803.0 19.6"
+	"angles" "0 315.1 0"
+}
+
+// Ypres station: west
+{
+	"classname" "misc_model"
+	"model" "models/mapobjects/stations/platform.obj"
+	"origin" "-5209.4 -810.1 19.5"
+	"angles" "0 315.1 0"
+}
+
+// Ypres station: west
+{
+	"classname" "misc_model"
+	"model" "models/mapobjects/stations/platform.obj"
+	"origin" "-5202.3 -817.1 19.5"
+	"angles" "0 315.1 0"
+}
+
+// Ypres station: west
+{
+	"classname" "misc_model"
+	"model" "models/mapobjects/stations/platform.obj"
+	"origin" "-5195.2 -824.2 19.5"
+	"angles" "0 315.1 0"
+}
+
+// Ypres station: west
+{
+	"classname" "misc_model"
+	"model" "models/mapobjects/stations/platform.obj"
+	"origin" "-5188.1 -831.2 19.4"
+	"angles" "0 315.1 0"
+}
+
+// Ypres station: west
+{
+	"classname" "misc_model"
+	"model" "models/mapobjects/buildings/stonefarm/stonefarm.obj"
+	"origin" "-5212.7 -792.2 19.6"
+	"angles" "0 225.1 0"
+}
+
+// Roulers station: east
+{
+	"classname" "misc_model"
+	"model" "models/mapobjects/stations/platform.obj"
+	"origin" "4016.0 7957.0 31.6"
+	"angles" "0 269.9 0"
+}
+
+// Roulers station: east
+{
+	"classname" "misc_model"
+	"model" "models/mapobjects/stations/platform.obj"
+	"origin" "4016.0 7947.0 31.7"
+	"angles" "0 269.9 0"
+}
+
+// Roulers station: east
+{
+	"classname" "misc_model"
+	"model" "models/mapobjects/stations/platform.obj"
+	"origin" "4016.0 7937.0 31.7"
+	"angles" "0 269.9 0"
+}
+
+// Roulers station: east
+{
+	"classname" "misc_model"
+	"model" "models/mapobjects/stations/platform.obj"
+	"origin" "4016.0 7927.0 31.8"
+	"angles" "0 269.9 0"
+}
+
+// Roulers station: east
+{
+	"classname" "misc_model"
+	"model" "models/mapobjects/stations/platform.obj"
+	"origin" "4016.0 7917.0 31.8"
+	"angles" "0 269.9 0"
+}
+
+// Roulers station: east
+{
+	"classname" "misc_model"
+	"model" "models/mapobjects/stations/platform.obj"
+	"origin" "4015.9 7907.0 31.9"
+	"angles" "0 269.9 0"
+}
+
+// Roulers station: east
+{
+	"classname" "misc_model"
+	"model" "models/mapobjects/stations/platform.obj"
+	"origin" "4015.9 7897.0 31.9"
+	"angles" "0 269.9 0"
+}
+
+// Roulers station: east
+{
+	"classname" "misc_model"
+	"model" "models/mapobjects/stations/platform.obj"
+	"origin" "4015.9 7887.0 32.0"
+	"angles" "0 269.9 0"
+}
+
+// Roulers station: east
+{
+	"classname" "misc_model"
+	"model" "models/mapobjects/stations/platform.obj"
+	"origin" "4015.9 7877.0 32.0"
+	"angles" "0 269.9 0"
+}
+
+// Roulers station: east
+{
+	"classname" "misc_model"
+	"model" "models/mapobjects/stations/platform.obj"
+	"origin" "4015.9 7867.0 32.1"
+	"angles" "0 269.9 0"
+}
+
+// Roulers station: east
+{
+	"classname" "misc_model"
+	"model" "models/mapobjects/buildings/stonefarm/stonefarm.obj"
+	"origin" "4026.3 7912.0 31.9"
+	"angles" "0 179.9 0"
+}
+
+// Passchendaele station: east
+{
+	"classname" "misc_model"
+	"model" "models/mapobjects/stations/platform.obj"
+	"origin" "5897.8 3971.7 43.1"
+	"angles" "0 253.1 0"
+}
+
+// Passchendaele station: east
+{
+	"classname" "misc_model"
+	"model" "models/mapobjects/stations/platform.obj"
+	"origin" "5894.9 3962.1 43.2"
+	"angles" "0 253.1 0"
+}
+
+// Passchendaele station: east
+{
+	"classname" "misc_model"
+	"model" "models/mapobjects/stations/platform.obj"
+	"origin" "5891.9 3952.5 43.2"
+	"angles" "0 252.3 0"
+}
+
+// Passchendaele station: east
+{
+	"classname" "misc_model"
+	"model" "models/mapobjects/stations/platform.obj"
+	"origin" "5888.9 3943.0 43.2"
+	"angles" "0 252.3 0"
+}
+
+// Passchendaele station: east
+{
+	"classname" "misc_model"
+	"model" "models/mapobjects/stations/platform.obj"
+	"origin" "5885.8 3933.5 43.2"
+	"angles" "0 252.3 0"
+}
+
+// Passchendaele station: east
+{
+	"classname" "misc_model"
+	"model" "models/mapobjects/stations/platform.obj"
+	"origin" "5883.0 3924.0 43.2"
+	"angles" "0 254.5 0"
+}
+
+// Passchendaele station: east
+{
+	"classname" "misc_model"
+	"model" "models/mapobjects/stations/platform.obj"
+	"origin" "5880.4 3914.4 43.2"
+	"angles" "0 254.5 0"
+}
+
+// Passchendaele station: east
+{
+	"classname" "misc_model"
+	"model" "models/mapobjects/stations/platform.obj"
+	"origin" "5877.7 3904.7 43.3"
+	"angles" "0 254.5 0"
+}
+
+// Passchendaele station: east
+{
+	"classname" "misc_model"
+	"model" "models/mapobjects/stations/platform.obj"
+	"origin" "5875.5 3895.3 43.3"
+	"angles" "0 258.9 0"
+}
+
+// Passchendaele station: east
+{
+	"classname" "misc_model"
+	"model" "models/mapobjects/stations/platform.obj"
+	"origin" "5873.5 3885.5 43.4"
+	"angles" "0 258.9 0"
+}
+
+// Passchendaele station: east
+{
+	"classname" "misc_model"
+	"model" "models/mapobjects/stations/platform.obj"
+	"origin" "5871.6 3875.7 43.5"
+	"angles" "0 258.9 0"
+}
+
+// Passchendaele station: east
+{
+	"classname" "misc_model"
+	"model" "models/mapobjects/stations/platform.obj"
+	"origin" "5870.1 3866.1 43.5"
+	"angles" "0 263.5 0"
+}
+
+// Passchendaele station: east
+{
+	"classname" "misc_model"
+	"model" "models/mapobjects/stations/platform.obj"
+	"origin" "5869.0 3856.1 43.6"
+	"angles" "0 263.5 0"
+}
+
+// Passchendaele station: east
+{
+	"classname" "misc_model"
+	"model" "models/mapobjects/stations/platform.obj"
+	"origin" "5867.8 3846.2 43.7"
+	"angles" "0 263.5 0"
+}
+
+// Passchendaele station: east
+{
+	"classname" "misc_model"
+	"model" "models/mapobjects/stations/platform.obj"
+	"origin" "5866.9 3836.4 43.9"
+	"angles" "0 265.2 0"
+}
+
+// Passchendaele station: east
+{
+	"classname" "misc_model"
+	"model" "models/mapobjects/stations/platform.obj"
+	"origin" "5866.0 3826.4 44.0"
+	"angles" "0 265.2 0"
+}
+
+// Passchendaele station: east
+{
+	"classname" "misc_model"
+	"model" "models/mapobjects/buildings/stonefarm/stonefarm.obj"
+	"origin" "5886.6 3898.2 43.3"
+	"angles" "0 168.9 0"
+}
+
+// Gheluvelt station: east
+{
+	"classname" "misc_model"
+	"model" "models/mapobjects/stations/platform.obj"
+	"origin" "3668.7 -3548.8 54.8"
+	"angles" "0 314.5 0"
+}
+
+// Gheluvelt station: east
+{
+	"classname" "misc_model"
+	"model" "models/mapobjects/stations/platform.obj"
+	"origin" "3675.8 -3555.9 54.8"
+	"angles" "0 314.9 0"
+}
+
+// Gheluvelt station: east
+{
+	"classname" "misc_model"
+	"model" "models/mapobjects/stations/platform.obj"
+	"origin" "3682.8 -3563.0 54.8"
+	"angles" "0 314.9 0"
+}
+
+// Gheluvelt station: east
+{
+	"classname" "misc_model"
+	"model" "models/mapobjects/stations/platform.obj"
+	"origin" "3689.9 -3570.1 54.8"
+	"angles" "0 314.9 0"
+}
+
+// Gheluvelt station: east
+{
+	"classname" "misc_model"
+	"model" "models/mapobjects/stations/platform.obj"
+	"origin" "3696.9 -3577.2 54.8"
+	"angles" "0 314.9 0"
+}
+
+// Gheluvelt station: east
+{
+	"classname" "misc_model"
+	"model" "models/mapobjects/stations/platform.obj"
+	"origin" "3704.0 -3584.3 54.8"
+	"angles" "0 314.9 0"
+}
+
+// Gheluvelt station: east
+{
+	"classname" "misc_model"
+	"model" "models/mapobjects/stations/platform.obj"
+	"origin" "3711.1 -3591.4 54.8"
+	"angles" "0 314.9 0"
+}
+
+// Gheluvelt station: east
+{
+	"classname" "misc_model"
+	"model" "models/mapobjects/stations/platform.obj"
+	"origin" "3718.1 -3598.5 54.7"
+	"angles" "0 315.0 0"
+}
+
+// Gheluvelt station: east
+{
+	"classname" "misc_model"
+	"model" "models/mapobjects/stations/platform.obj"
+	"origin" "3725.2 -3605.5 54.7"
+	"angles" "0 315.0 0"
+}
+
+// Gheluvelt station: east
+{
+	"classname" "misc_model"
+	"model" "models/mapobjects/stations/platform.obj"
+	"origin" "3732.3 -3612.6 54.6"
+	"angles" "0 315.0 0"
+}
+
+// Gheluvelt station: east
+{
+	"classname" "misc_model"
+	"model" "models/mapobjects/stations/platform.obj"
+	"origin" "3739.4 -3619.7 54.5"
+	"angles" "0 315.0 0"
+}
+
+// Gheluvelt station: east
+{
+	"classname" "misc_model"
+	"model" "models/mapobjects/stations/platform.obj"
+	"origin" "3746.4 -3626.7 54.5"
+	"angles" "0 315.0 0"
+}
+
+// Gheluvelt station: east
+{
+	"classname" "misc_model"
+	"model" "models/mapobjects/stations/platform.obj"
+	"origin" "3753.5 -3633.8 54.4"
+	"angles" "0 315.0 0"
+}
+
+// Gheluvelt station: east
+{
+	"classname" "misc_model"
+	"model" "models/mapobjects/stations/platform.obj"
+	"origin" "3760.6 -3640.9 54.4"
+	"angles" "0 315.0 0"
+}
+
+// Gheluvelt station: east
+{
+	"classname" "misc_model"
+	"model" "models/mapobjects/stations/platform.obj"
+	"origin" "3767.7 -3647.9 54.3"
+	"angles" "0 315.0 0"
+}
+
+// Gheluvelt station: east
+{
+	"classname" "misc_model"
+	"model" "models/mapobjects/stations/platform.obj"
+	"origin" "3774.7 -3655.0 54.2"
+	"angles" "0 315.0 0"
+}
+
+// Gheluvelt station: east
+{
+	"classname" "misc_model"
+	"model" "models/mapobjects/buildings/stonefarm/stonefarm.obj"
+	"origin" "3714.4 -3609.3 54.7"
+	"angles" "0 45.0 0"
+}
+
+// Comines station: east
+{
+	"classname" "misc_model"
+	"model" "models/mapobjects/stations/platform.obj"
+	"origin" "2383.0 -7871.8 20.2"
+	"angles" "0 287.7 0"
+}
+
+// Comines station: east
+{
+	"classname" "misc_model"
+	"model" "models/mapobjects/stations/platform.obj"
+	"origin" "2386.0 -7881.3 20.2"
+	"angles" "0 287.7 0"
+}
+
+// Comines station: east
+{
+	"classname" "misc_model"
+	"model" "models/mapobjects/stations/platform.obj"
+	"origin" "2389.0 -7890.9 20.2"
+	"angles" "0 287.7 0"
+}
+
+// Comines station: east
+{
+	"classname" "misc_model"
+	"model" "models/mapobjects/stations/platform.obj"
+	"origin" "2392.4 -7900.1 20.2"
+	"angles" "0 290.3 0"
+}
+
+// Comines station: east
+{
+	"classname" "misc_model"
+	"model" "models/mapobjects/stations/platform.obj"
+	"origin" "2395.9 -7909.5 20.2"
+	"angles" "0 290.3 0"
+}
+
+// Comines station: east
+{
+	"classname" "misc_model"
+	"model" "models/mapobjects/stations/platform.obj"
+	"origin" "2399.4 -7918.8 20.2"
+	"angles" "0 291.5 0"
+}
+
+// Comines station: east
+{
+	"classname" "misc_model"
+	"model" "models/mapobjects/stations/platform.obj"
+	"origin" "2403.0 -7928.1 20.2"
+	"angles" "0 291.5 0"
+}
+
+// Comines station: east
+{
+	"classname" "misc_model"
+	"model" "models/mapobjects/stations/platform.obj"
+	"origin" "2406.7 -7937.4 20.2"
+	"angles" "0 291.5 0"
+}
+
+// Comines station: east
+{
+	"classname" "misc_model"
+	"model" "models/mapobjects/stations/platform.obj"
+	"origin" "2410.3 -7946.7 20.3"
+	"angles" "0 291.5 0"
+}
+
+// Comines station: east
+{
+	"classname" "misc_model"
+	"model" "models/mapobjects/stations/platform.obj"
+	"origin" "2414.0 -7956.0 20.3"
+	"angles" "0 291.5 0"
+}
+
+// Comines station: east
+{
+	"classname" "misc_model"
+	"model" "models/mapobjects/buildings/stonefarm/stonefarm.obj"
+	"origin" "2407.3 -7910.6 20.2"
+	"angles" "0 200.3 0"
+}
+
+// Steenstraat quay
+{
+	"classname" "misc_model"
+	"model" "models/mapobjects/stations/quay.obj"
+	"origin" "-7128.2 6690.5 2.5"
+	"angles" "0 302.5 0"
+}
+
+// Steenstraat quay
+{
+	"classname" "misc_model"
+	"model" "models/mapobjects/stations/quay.obj"
+	"origin" "-7122.8 6682.1 2.5"
+	"angles" "0 302.5 0"
+}
+
+// Steenstraat quay
+{
+	"classname" "misc_model"
+	"model" "models/mapobjects/stations/quay.obj"
+	"origin" "-7117.4 6673.7 2.5"
+	"angles" "0 302.5 0"
+}
+
+// Steenstraat quay
+{
+	"classname" "misc_model"
+	"model" "models/mapobjects/stations/quay.obj"
+	"origin" "-7112.0 6665.2 2.5"
+	"angles" "0 302.5 0"
+}
+
+// Steenstraat quay
+{
+	"classname" "misc_model"
+	"model" "models/mapobjects/stations/quay.obj"
+	"origin" "-7106.7 6656.8 2.5"
+	"angles" "0 302.5 0"
+}
+
+// Steenstraat quay
+{
+	"classname" "misc_model"
+	"model" "models/mapobjects/stations/quay.obj"
+	"origin" "-7101.3 6648.3 2.5"
+	"angles" "0 302.5 0"
+}
+
+// Ypres quay
+{
+	"classname" "misc_model"
+	"model" "models/mapobjects/stations/quay.obj"
+	"origin" "-4032.1 -652.0 11.4"
+	"angles" "0 286.9 0"
+}
+
+// Ypres quay
+{
+	"classname" "misc_model"
+	"model" "models/mapobjects/stations/quay.obj"
+	"origin" "-4029.2 -661.6 11.4"
+	"angles" "0 286.9 0"
+}
+
+// Ypres quay
+{
+	"classname" "misc_model"
+	"model" "models/mapobjects/stations/quay.obj"
+	"origin" "-4026.3 -671.1 11.4"
+	"angles" "0 286.9 0"
+}
+
+// Ypres quay
+{
+	"classname" "misc_model"
+	"model" "models/mapobjects/stations/quay.obj"
+	"origin" "-4023.4 -680.7 11.4"
+	"angles" "0 286.9 0"
+}
+
+// Ypres quay
+{
+	"classname" "misc_model"
+	"model" "models/mapobjects/stations/quay.obj"
+	"origin" "-4020.5 -690.3 11.4"
+	"angles" "0 286.9 0"
+}
+
+// Ypres quay
+{
+	"classname" "misc_model"
+	"model" "models/mapobjects/stations/quay.obj"
+	"origin" "-4017.6 -699.8 11.4"
+	"angles" "0 286.9 0"
+}
+{
 	"classname" "func_artillery_team1"
 	"name" "Boezinge battery"
 	"model" "models/mapobjects/artillery/field-howitzer/field-howitzer.obj"
