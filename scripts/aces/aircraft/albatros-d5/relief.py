@@ -383,6 +383,7 @@ def main():
 
     for sheet in ('wings_left', 'wings_right'):
         b = ab.bake(directory, FILES, (sheet, ), SIZE, keep=al.no_caps())
+        al.faced(b, np.isin(b.part, (AIL_L, AIL_R)))                     # the left one is drawn from both sides
         plates = np.zeros((SIZE, SIZE), bool)
         if sheet in PLATES:
             x0, y0, x1, y1 = PLATES[sheet]
