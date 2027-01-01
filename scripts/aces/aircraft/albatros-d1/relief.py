@@ -12,8 +12,9 @@ The plan is between the D.Va's and the D.III's. This skin's author drew the shel
 straight lines in the sheet: seven rings about a metre apart, and a joint along each side above and below. They
 are too faint and too broken to read texel by texel (albatros.painted finds a third of them, in pieces), so they are
 measured on the paint once and ruled (albatros.ruled): a joint lies in the relief and the gloss on the painted line,
-straight from end to end. The paint has no pin, so the pins are drawn, a row either side of each joint, in the
-relief and lightly in the colour. The metal, the leather and the openings are read from the paint, by their colour.
+straight from end to end, and in the colour too, as dark as the D.Va's: left to the paint they hardly show, and the
+side is an empty sheet. The paint has no pin, so the pins are drawn, a row either side of each joint, in the relief
+and the colour. Each panel has a tone of its own, in the gloss and a little in the colour. The metal, the leather and the openings are read from the paint, by their colour.
 
 - fuselage and fins: varnished plywood, flat between its joints, one gloss a panel;
 - the nose's panels, the hatches and the fittings, in grey-green: paint on metal, a lap at their edge;
@@ -77,9 +78,12 @@ ALONG = ((1002.4, 822.5, 1490.0), (1397.4, 822.5, 1544.0), (905.7, 1335.0, 1731.
 # The structure, in the model's metres: x forward, y up, z along the span.
 # The wings: ribs at the trailing edges' cusps, 0.355 m apart above and 0.351 m below, and on at that pitch where the
 # model's edge is straight (the centre section, the ailerons); two spars in each wing.
-UPPER = dict(root=2.165, spars=(0.24, 0.90), depth=0.0022, riblets=0.0,
+# The sag between two ribs, before the fleet's exaggeration: deeper than the D.Va's 2.2 mm, as plain paint hides
+# nothing and shows less than a printed pattern does.
+DEPTH = 0.0036
+UPPER = dict(root=2.165, spars=(0.24, 0.90), depth=DEPTH, riblets=0.0,
              ribs=(0.03, 0.385, 0.74, 1.10, 1.46, 1.80, 2.16, 2.515, 2.87, 3.225, 3.58, 3.935, 4.22))
-LOWER = dict(root=99.0, spars=(0.24, 0.88), depth=0.0022, riblets=0.0,
+LOWER = dict(root=99.0, spars=(0.24, 0.88), depth=DEPTH, riblets=0.0,
              ribs=(0.59, 0.94, 1.30, 1.64, 2.00, 2.34, 2.70, 3.04, 3.40, 3.74, 4.10))
 LEVEL = 0.6                             # the upper wing is above this, the lower below
 HINGE = (2.165, 1.295, 0.0)             # the ailerons' hinge: x at its inboard end, and its sweep a metre of span
@@ -172,7 +176,7 @@ def body(b, fl):
     K = dict(ply=ply, metal=metal, plain=plain, fabric=rudder, under=none,
              upright=hull | fin | rudder | skid, joint=joint, pins=np.clip(pins, 0, 1), studs=studs, edges=edges,
              tape=tape, hollow=hollow, crest=crest, gap=gap, handled=handled, grimy=grimy, tone=tone,
-             drawn=drawn, pins_drawn=zero)
+             drawn=drawn, joints_drawn=zero, pins_drawn=zero, tone_shade=0.07, joint_shade=0.30, pins_shade=0.26)
     gloss, refl, shade = al.finish(b, fl, K, (1 + VARNISHED) ** 4)
     # a spinner is polished; a wheel's cover is doped cloth, leather is dull, an opening has no shine
     gloss = np.where(spinner, np.minimum(gloss * 1.6, (1 + VARNISHED) ** 4), gloss)
@@ -197,7 +201,7 @@ def wings(b, fl):
     plates[y0:y1, x0:x1] = True
     (slope, refl, alpha, shade), padded, cloth = al.flying(b, fl, dict(
         upper=UPPER, lower=LOWER, level=LEVEL, hinge=HINGE, ailerons=(AIL_L, AIL_R), specularity=WINGS,
-        plates=plates, tapes=0.45, under=under))
+        plates=plates, tapes=0.3, hollows=1.5, under=under))
 
     # --- the tail: a board under the wings' paint, and the elevator's cloth over steel tube
     out = al.frame_cloth(b, np.abs(z), x, ELEVATOR_RIBS, al.rim(elevator & under, b) + al.rim(elevator & ~under, b),

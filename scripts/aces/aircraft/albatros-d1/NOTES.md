@@ -76,8 +76,10 @@ varnish.py's maps and .mat values, which a rebuild still writes first.
   rings (columns 200.5, 524.5, 822.5, 1124.5, 1398.5, 1662.5, 1944.5 at 2048, about a metre apart) and a joint along
   each side above (rows 1002.4 and 1397.4) and below (905.7 and 1487.5). `albatros.painted` finds a third of them, in
   pieces, so they are measured once and written in relief.py (`RINGS`, `ALONG`); `albatros.ruled` lays each straight
-  on the painted line, in the relief and the gloss, with a row of pins either side, which the paint has not: those
-  are in the relief and, lightly, in the colour. If plywood.py moves a joint, measure again.
+  on the painted line, in the relief, the gloss and the colour (`joint_shade` 0.30: left to the paint's faint lines
+  the side was an empty sheet, as the D.III's first relief showed), with a row of pins either side, which the paint
+  has not: those are in the relief and the colour (`pins_shade` 0.26). Each panel has its own tone, in the gloss and
+  the colour (`tone_shade` 0.07). If plywood.py moves a joint, measure again.
 - **Metal, leather and openings** are read by colour from plywood.py's plain skin (`up/albd2_F_bare.png`), once, into
   `src/aces/aircraft/albatros-d1/albd2_f_structure.png` (red the grey-green metal, green the cockpit's leather, blue
   the openings). Delete that file to read them again.
@@ -85,8 +87,8 @@ varnish.py's maps and .mat values, which a rebuild still writes first.
   its edge; leather 14. The rudder's cross tubes are shallow (1.2 mm) and its tapes at 0.45; its hinge is
   `albatros.open_hinge`, a shallow soft groove, which cured the staircase that the D.III's slanted hinge shows.
 - **Wings:** ribs at the cusps of the scalloped trailing edges (upper 0.74 to 2.16 m, lower 0.94 to 4.10 m, measured
-  on the OBJs; 0.355 and 0.351 m apart) and on at that pitch where the edge is straight; sag 2.2 mm before the fleet's
-  exaggeration; tapes at 0.45. The tailplane is a smooth board, the elevator cloth with ribs by eye (2.4 mm).
+  on the OBJs; 0.355 and 0.351 m apart) and on at that pitch where the edge is straight; sag 3.6 mm before the fleet's
+  exaggeration, the bays 1.5 times more shaded and the tapes at 0.3, as the D.III's plain wings are. The tailplane is a smooth board, the elevator cloth with ribs by eye (2.4 mm).
 - **The model's normals do not say which way a wing's texel looks** (it is drawn from both sides, and the inner faces
   share the outer's texels): `albatros.undersides` says, from where a texel lies in the wing's thickness.
 - **.mat values that changed from the saved ones:** every `albd2_f` material `roughness` 0.8 to 1, `specularity`
@@ -99,8 +101,9 @@ varnish.py's maps and .mat values, which a rebuild still writes first.
   is 632 of 2,155 faces (29%), 1.6 of 19.0 m2 (8%), 11% of the texels drawn, all about the cockpit. Each metal part is
   a chart of its own in the sheet, so a script could give those faces their own material by where they are drawn.
   `albd2_f` holds no bare metal on any face.
-- **Contrast** (luminance spread, band-passed 3 to 24 px and 3 to 60 px, matched crops): fuselage side +13% and +10%;
-  wings from behind and above +1% and -1%; from above +1% and 0%; underside unchanged.
+- **Contrast** (luminance spread, band-passed 3 to 24 px and 3 to 60 px; before, now, the D.Va): fuselage side
+  between the cross and the cockpit (02) 3.73, 5.42, 5.28 and 8.32, 9.91, 8.61. The wings are not measured in boxes
+  free of the camouflage's edges; by eye they read as the D.III's do.
 - **Not good yet:** from above the upper wing's tapes still show as pale lines on the green; the tailplane's paint
   has its author's streaks, though it is a board; the ruled joints stop 4 texels short of each fitting, and the
   paint's own dashes along the lower joint (by the louvres) show as a dark dotted line; the wheel covers and the
