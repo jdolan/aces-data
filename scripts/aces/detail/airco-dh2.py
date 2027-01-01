@@ -21,7 +21,7 @@ SKINS = {
     'texture': dict(classes=[
         'linen',
         ('steel', dict(parts=r'/coutures$')),
-    ], grime=0.5, finish=dict(roughness=1.3, hardness=1, specularity=3.25)),     # as Jay set it in the aircraft viewer
+    ], grime=0.5, finish=dict(roughness=1.3, specularity=3.25)),     # as Jay set it in the aircraft viewer
     # The Monosoupape's nine cylinders share one block's texels, so its oil is laid in the texture.
     'gnome': dict(classes=['iron'], positional=False, oil=1.0),
     'interior': dict(classes=['wood'], grime=1.2),

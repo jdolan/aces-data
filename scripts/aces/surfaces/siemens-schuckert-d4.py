@@ -91,7 +91,7 @@ REGIONS = [
 RIMS = [dict(name='cockpit', material='fuselage', box=((0.49, 0.52, -0.41), (1.12, 0.75, 0.41)))]
 
 MATERIALS = [
-    (r'wings|fuselage|interior', dict(hardness=2.0, specularity=1.5)),
-    (r'engine|propeller', dict(hardness=2.5, specularity=2.0)),
+    (r'wings|fuselage|interior', dict(specularity=1.5)),
+    (r'engine|propeller', dict(specularity=2.0)),
     COAMING,
 ]

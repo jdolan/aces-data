@@ -49,11 +49,11 @@ SHEETS = {M + 'bristol1': 'Bristol1.png', M + 'bristol2': 'Bristol2.png', M + 'b
 SHEET = 0.5                                     # metres to one repeat of the cowl's aluminium
 ROUND = 6 * SHEET / (2 * np.pi)                 # the radius that it is wrapped at: six repeats about the nose
 JOINT, RIVETS, CLEAR = 2.742, (2.765, 2.612), 2.48    # the cowl's lap, its rivet rows and a plain strip, along the nose
-# the cowl's finish: roughness, hardness, specularity. A dark base and a broad highlight, as the Camel's nose has.
-COWL = (0.5, 1.75, 2.0)
+# the cowl's finish: roughness and specularity. A dark base and a broad highlight, as the Camel's nose has.
+COWL = (0.5, 2.0)
 # the linen's finish, as the skin's fabric is drawn
-LINEN = (1.0, 1.0, 1.5)
-WALNUT = (1.0, 1.25, 2.0)                       # the grips' finish
+LINEN = (1.0, 1.5)
+WALNUT = (1.0, 2.0)                       # the grips' finish
 # the grips and the butts on the guns' sheet, in texels of 2048 from its top left: x0, y0, x1, y1
 GRIPS = ((1385, 335, 1630, 690), (450, 1205, 725, 1545), (1885, 50, 2048, 395), (0, 920, 172, 1270))
 # Parts of the wings' sheet that the source painted another colour, by their place on it (u0, v0, u1, v1): the
@@ -216,7 +216,10 @@ def strut():
     steel = np.minimum(t, 1 - t) < 0.05
     colour[steel] = (np.array((24.0, 24.0, 25.0)) * (1 + 0.04 * broad)[..., None])[steel]
     shine[steel], gloss[steel], height[steel] = 52, 150, 0
-    write_material(FOLDER, M, 'strut', colour, height, np.dstack((shine,) * 3), gloss, (0.75, 1.25, 3.0))
+    # the shine is a reflectance (carries the finish's old gain of 1.25)
+    write_material(FOLDER, M, 'strut', colour, height, (np.dstack((shine,) * 3)) *
+                       np.expand_dims(1.25 * (8 / ((1 + 3 * gloss / 255) ** 4 + 2)) ** (1 / 2.2), -1),
+                   gloss, (0.75, 3.0))
 
 
 def lay_gun(places, uvs):
@@ -233,7 +236,7 @@ def lay_gun(places, uvs):
     return out
 
 
-def timber(name, rgb, seed, finish, shine=40, gloss=150):
+def timber(name, rgb, seed, finish, shine=30.1, gloss=150):       # the shines are reflectances
     """A tile of wood 20 cm square, its grain along u."""
     size = 256
     rings, figure = noise((size, size), (1.5, 40), seed), noise((size, size), (10, 60), seed + 1)
@@ -246,8 +249,8 @@ def walnut():
     """The guns' grips, oiled walnut, a warm brown as the grip of 1264's gun (1264-newgun-1.jpg); the wing skids'
     cane, a pale cream hoop, and the undercarriage's legs, a redder and darker wood than the struts' (a1742-b.jpg)."""
     timber('walnut', (98.0, 58.0, 30.0), 1921, WALNUT)
-    timber('cane', (176.0, 158.0, 112.0), 1941, (1.0, 1.0, 1.75), shine=34, gloss=120)
-    timber('ash', (112.0, 56.0, 26.0), 1951, (1.0, 1.25, 2.5), shine=52, gloss=185)
+    timber('cane', (176.0, 158.0, 112.0), 1941, (1.0, 1.75), shine=27.2, gloss=120)
+    timber('ash', (112.0, 56.0, 26.0), 1951, (1.0, 2.5), shine=25.1, gloss=185)
 
 
 def cowl():
@@ -273,7 +276,8 @@ def cowl():
         tone *= 1 + 0.10 * head - 0.22 * np.clip(1 - np.abs(d - 1.15) / 0.35, 0, 1)
         height += 0.5 * head
     colour = np.array((92.0, 94.0, 95.0)) * tone[..., None]
-    write_material(FOLDER, M, 'cowl', colour, height, np.dstack((shine, shine, shine * 1.02)),
+    # the shine is a reflectance (carries the finish's old gain of 1.75)
+    write_material(FOLDER, M, 'cowl', colour, height, (np.dstack((shine, shine, shine * 1.02))) * 1.053,
                    150 + 8 * broad, COWL)
 
 
@@ -294,7 +298,10 @@ def linen():
     shine[hub], gloss[hub] = 55, 150
     ring = np.clip(1 - np.abs(radius - 1.7 * HUB / 0.3) / 0.012, 0, 1)
     colour *= (1 - 0.10 * ring)[..., None]
-    write_material(FOLDER, M, 'linen', colour, 0.06 * weave * ~hub, np.dstack((shine,) * 3), gloss, LINEN)
+    # the shine is a reflectance
+    write_material(FOLDER, M, 'linen', colour, 0.06 * weave * ~hub, (np.dstack((shine,) * 3)) *
+                       np.expand_dims((8 / ((1 + 1.5 * gloss / 255) ** 4 + 2)) ** (1 / 2.2), -1),
+                   gloss, LINEN)
 
 
 def propeller(paths):
@@ -326,7 +333,10 @@ def propeller(paths):
         a = (i + 0.5) * np.pi / 4
         d = np.hypot(pos[..., UP] - 0.06 * np.cos(a), pos[..., ACROSS] - 0.06 * np.sin(a)) / 0.009
         colour[plate & (d < 1)] = (96.0, 96.0, 94.0)
-    write_material(FOLDER, M, 'propeller', colour, height, np.dstack((shine,) * 3), gloss, (0.75, 1.25, 3.0))
+    # the shine is a reflectance (carries the finish's old gain of 1.25)
+    write_material(FOLDER, M, 'propeller', colour, height, (np.dstack((shine,) * 3)) *
+                       np.expand_dims(1.25 * (8 / ((1 + 3 * gloss / 255) ** 4 + 2)) ** (1 / 2.2), -1),
+                   gloss, (0.75, 3.0))
 
 
 # ---- moving the faces

@@ -169,9 +169,10 @@ def paint():
         colour[area], height[area] = c, z
 
     shine = np.round(shine / 2) * 2
-    write_material(FOLDER, M, 'wings', colour, height, np.dstack((shine,) * 3), gloss, (1.5, 1.0, 3.25))
+    shine = shine * (8 / ((1 + 3.25 * gloss / 255) ** 4 + 2)) ** (1 / 2.2)        # a reflectance
+    write_material(FOLDER, M, 'wings', colour, height, np.dstack((shine,) * 3), gloss, (1.5, 3.25))
     with open(os.path.join(FOLDER, 'wings.mat'), 'w') as f:
-        f.write('{\n\tdiffusemap %swings\n\troughness 1.5\n\thardness 1\n\tspecularity 3.25\n\tnormalmap %swings_norm\n'
+        f.write('{\n\tdiffusemap %swings\n\troughness 1.5\n\tspecularity 3.25\n\tnormalmap %swings_norm\n'
                 '\tspecularmap %swings_spec\n}\n' % (M, M, M))
 
 

@@ -19,7 +19,7 @@ WHEELS = []
 
 
 # The nose's sheet metal (acnose.py) takes a finish of its own, `nose`: the Camel's, as Jay set it.
-NOSE = dict(roughness=3.15, hardness=4.47, specularity=2.36)
+NOSE = dict(roughness=3.15, specularity=2.36)
 
 
 def plain(cls):

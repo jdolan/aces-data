@@ -43,7 +43,7 @@ radiators smaller. **Dropped** from that look: cars of two tones (sun and the hu
 - Black paint over the cloth's own shine reads brown: cut the shine under the paint mask.
 - Strut feet inside a one-sided car: the eye sees stubs in open air. The cars with windows are two-sided now.
 - A keel pipe under the hull: the R class's keel is inside; it drew a black line on cotton.
-- Cars' shine 30: brighter than the hull in a searchlight. 12 with hardness 1.0 is right.
+- Cars' shine 30: brighter than the hull in a searchlight. a reflectance of 12 is right (9.7 carried into the specularmap).
 - The horizontal fins' "zigzag" crosses are foreshortening from the stern quarter; from above they are whole. Leave them.
 
 **Decisions that must survive:**

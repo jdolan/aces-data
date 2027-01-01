@@ -120,16 +120,16 @@ SKINS = {
 RIMS = [dict(name='cockpit', material='fuso', box=((0.97, 0.51, -0.34), (1.61, 0.74, 0.34)))]
 
 MATERIALS = [
-    (r'(ali|fuso)(-[A-Za-z0-9_-]+)?', dict(hardness=2.0, specularity=1.5)),     # and their liveries'
-    (r'dentro', dict(hardness=2.0, specularity=1.5)),
-    (r'cockpit', dict(hardness=3.0, specularity=2.0)),
-    (r'panel|clock', dict(hardness=2.0, specularity=2.0)),
+    (r'(ali|fuso)(-[A-Za-z0-9_-]+)?', dict(specularity=1.5)),     # and their liveries'
+    (r'dentro', dict(specularity=1.5)),
+    (r'cockpit', dict(specularity=2.0)),
+    (r'panel|clock', dict(specularity=2.0)),
     # finishes.py's own: the propeller's picture, the cowling's bare sheet and the aluminium paint
-    (r'propeller', dict(roughness=0.75, hardness=1.25, specularity=3.0)),
-    (r'cowl', dict(roughness=0.5, hardness=1.25, specularity=1.5)),
-    (r'dope', dict(roughness=1.0, hardness=1.0, specularity=1.5)),
-    (r'strut', dict(roughness=0.75, hardness=1.25, specularity=2.0)),
-    (r'screen_glass', dict(hardness=3.0, specularity=6.0)),
-    (r'shade', dict(hardness=0.0, specularity=1.0)),       # mend.py's, which only darkens
+    (r'propeller', dict(roughness=0.75, specularity=3.0)),
+    (r'cowl', dict(roughness=0.5, specularity=1.5)),
+    (r'dope', dict(roughness=1.0, specularity=1.5)),
+    (r'strut', dict(roughness=0.75, specularity=2.0)),
+    (r'screen_glass', dict(specularity=6.0)),
+    (r'shade', dict(specularity=1.0)),       # mend.py's, which only darkens
     COAMING,
 ]

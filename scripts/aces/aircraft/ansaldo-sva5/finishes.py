@@ -53,10 +53,10 @@ SHEET = 0.5                                     # metres to one repeat of the co
 ROUND = 5 * SHEET / (2 * np.pi)                 # the radius that it is wrapped at: five repeats about the nose
 AXIS = 0.1                                      # the nose's middle, above the OBJ's origin
 COVER = 0.262                                   # a wheel's cover reaches this far from its axle; the tyre lies beyond
-# roughness, hardness, specularity
-COWL = (1.0, 2.0, 2.5)                          # a dark base and a hard broad highlight, as the Camel's nose has
-LINEN = (1.0, 1.0, 1.5)
-BURNT = (0.5, 1.5, 2.0)
+# roughness and specularity
+COWL = (1.0, 2.5)                          # a dark base and a hard broad highlight, as the Camel's nose has
+LINEN = (1.0, 1.5)
+BURNT = (0.5, 2.0)
 # the engine's panels and the radiator's face, as the source's sheet paints them, in its texels (of 2048, from the top)
 PANELS = ((255, 128, 776, 241), (1230, 437, 1751, 551))
 FACE = (1536, 1533, 1794, 1797)
@@ -203,7 +203,8 @@ def cowl():
     brushed, broad = noise((size, size), (1.2, 30), 1917), noise((size, size), 80, 1918)
     colour = np.array((88.0, 90.0, 92.0)) * (1 + 0.02 * brushed + 0.03 * broad)[..., None]
     shine = 84 * (1 + 0.04 * brushed + 0.04 * broad)
-    write_material(FOLDER, M, 'cowl', colour, np.zeros((size, size)), np.dstack((shine, shine, shine * 1.02)),
+    # the shine is a reflectance (carries the finish's old gain of 2)
+    write_material(FOLDER, M, 'cowl', colour, np.zeros((size, size)), (np.dstack((shine, shine, shine * 1.02))) * 0.798,
                    180 + 6 * broad, COWL)
 
 
@@ -213,7 +214,8 @@ def exhaust():
     size = 256
     fine = noise((size, size), 1.5, 1919)
     colour = np.array((46.0, 40.0, 36.0)) * (1 + 0.03 * fine)[..., None]
-    write_material(FOLDER, M, 'exhaust', colour, 0.04 * fine, np.full((size, size, 3), 40.0), 120, BURNT)
+    # the shine is a reflectance (carries the finish's old gain of 1.5)
+    write_material(FOLDER, M, 'exhaust', colour, 0.04 * fine, np.full((size, size, 3), 43.5), 120, BURNT)
 
 
 def louvre():
@@ -226,7 +228,8 @@ def louvre():
     colour = np.where(slot[..., None], np.array((15.0, 15.0, 16.0)), np.array((88.0, 90.0, 92.0)) * (0.92 + 0.12 * t)[..., None])
     shine = np.where(slot, 8.0, 84.0)
     for flip, name in ((False, 'louvre'),):
-        write_material(FOLDER, M, name, colour, rise, np.dstack((shine,) * 3), np.where(slot, 40, 180), (1.0, 2.0, 2.5))
+        # the shine is a reflectance (carries the finish's old gain of 2)
+        write_material(FOLDER, M, name, colour, rise, np.dstack((shine * 1.299,) * 3), np.where(slot, 40, 180), (1.0, 2.5))
 
 
 def leather():
@@ -234,7 +237,8 @@ def leather():
     size = 256
     grain, broad = noise((size, size), 2.5, 1921), noise((size, size), 40, 1922)
     colour = np.array((52.0, 33.0, 22.0)) * (1 + 0.05 * grain + 0.05 * broad)[..., None]
-    write_material(FOLDER, M, 'leather', colour, 0.25 * grain, np.full((size, size, 3), 30.0), 110, (1.0, 1.0, 1.5))
+    # the shine is a reflectance
+    write_material(FOLDER, M, 'leather', colour, 0.25 * grain, np.full((size, size, 3), 27.9), 110, (1.0, 1.5))
 
 
 def disc():
@@ -246,7 +250,8 @@ def disc():
     broad, weave = noise((size, size), 40, 1915), noise((size, size), 0.8, 1916)
     tone = 1 + 0.03 * broad + 0.012 * weave - 0.05 * np.clip((radius - 0.6) / 0.3, 0, 1) ** 2
     colour = np.array((196.0, 182.0, 140.0)) * tone[..., None]
-    write_material(FOLDER, M, 'disc', colour, 0.06 * weave, np.full((size, size, 3), 28.0), 60, LINEN)
+    # the shine is a reflectance
+    write_material(FOLDER, M, 'disc', colour, 0.06 * weave, np.full((size, size, 3), 33.6), 60, LINEN)
 
 
 def propeller(paths):
@@ -300,7 +305,10 @@ def propeller(paths):
     shine[bore] = 40
     ring = plate & (np.abs(radius - 0.094) < 0.003)
     colour[ring] *= 0.6
-    write_material(FOLDER, M, 'propeller', colour, height, np.dstack((shine,) * 3), gloss, (0.75, 1.25, 3.0))
+    # the shine is a reflectance (carries the finish's old gain of 1.25)
+    write_material(FOLDER, M, 'propeller', colour, height, (np.dstack((shine,) * 3)) *
+                       np.expand_dims(1.25 * (8 / ((1 + 3 * gloss / 255) ** 4 + 2)) ** (1 / 2.2), -1),
+                   gloss, (0.75, 3.0))
 
 
 def varnish():

@@ -30,8 +30,9 @@ HOLES = {1: ((-0.479, 0.360), (-0.488, 0.148)), -1: ((-0.467, 0.378), (-0.474, 0
 def shade():
     """A black nearly two thirds clear, which only darkens: no shine."""
     Image.new('RGBA', (16, 16), (0, 0, 0, 90)).save(os.path.join(FOLDER, 'shade.png'))
+    Image.new('L', (8, 8), 0).save(os.path.join(FOLDER, 'shade_spec.png'))  # a black specularmap: no highlight
     open(os.path.join(FOLDER, 'shade.mat'), 'w').write(
-        '{\n\tdiffusemap %sshade\n\troughness 0\n\thardness 0\n\tspecularity 1\n\tsurface "blend_100"\n}\n' % M)
+        '{\n\tdiffusemap %sshade\n\troughness 0\n\tspecularity 1\n\tsurface "blend_100"\n}\n' % M)
 
 
 def within(p, lo, hi):

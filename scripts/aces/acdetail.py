@@ -26,8 +26,7 @@ aclivery.py's Painter):
 - `<skin>[-<livery>]_spec.png`: the specular color in rgb, and the gloss in alpha, which the
   engine reads as a scale of the material's specularity: the Blinn exponent is
   (1 + specularity * gloss)^4 (material.glsl, sampleMaterialSpecular).
-- each material's `specularmap`, `normalmap`, `hardness` 1 (the map's color is the specular color
-  itself) and `specularity`, the sharpest highlight the skin holds; a livery's .mat and .skin; and
+- each material's `specularmap`, `normalmap` (the map's color is the surface's reflectance, sRGB-encoded) and `specularity`, the sharpest highlight the skin holds; a livery's .mat and .skin; and
   acdetail.json, what it made: each skin's classes, specularity and mean shine.
 
 A layered aircraft's clean relief is acsurfaces.py's (and acleather.py's), which write it here rather
@@ -77,35 +76,35 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.normpath(os.path.join(HERE, '..', '..'))
 LUMA = np.array([0.2126, 0.7152, 0.0722], np.float32)
 
-# Each class: its index in a class mask, a colour for previews, the specular color (rgb, linear in
-# the map's 0..1), and the gloss as a Blinn exponent. The engine shines a texel at
+# Each class: its index in a class mask, a colour for previews, the specular color (rgb: the surface's
+# reflectance at normal incidence, sRGB-encoded, as acmaterials' DIELECTRIC, STEEL and the rest), and the gloss as a Blinn exponent. The engine shines a texel at
 # (1 + specularity * gloss)^4; the material's specularity is the skin's sharpest exponent's root.
 CLASSES = {
-    'linen': dict(index=1, colour=(230, 200, 60), spec=0.11, gloss=16,
+    'linen': dict(index=1, colour=(230, 200, 60), spec=am.DIELECTRIC, gloss=16,
                   about='doped linen, clear or painted: a broad satin sheen'),
-    'wood': dict(index=2, colour=(200, 140, 80), spec=0.11, gloss=22,
+    'wood': dict(index=2, colour=(200, 140, 80), spec=am.DIELECTRIC, gloss=22,
                  about='painted or oiled wood and plywood: struts, panels, skids'),
-    'lacquer': dict(index=3, colour=(255, 120, 0), spec=0.42, gloss=320,
+    'lacquer': dict(index=3, colour=(255, 120, 0), spec=am.DIELECTRIC, gloss=320,
                     about='varnished wood: the propeller, varnished struts; a sharp sheen'),
-    'paint': dict(index=4, colour=(120, 160, 120), spec=0.28, gloss=70,
+    'paint': dict(index=4, colour=(120, 160, 120), spec=am.DIELECTRIC, gloss=70,
                   about='enamel on metal: cowls and panels painted; chips to bare metal'),
-    'steel': dict(index=5, colour=(170, 170, 190), spec=0.5, gloss=160,
+    'steel': dict(index=5, colour=(170, 170, 190), spec=am.STEEL, gloss=160,
                   about='bare steel: fittings, bolts, hubs, cables'),
-    'blued': dict(index=6, colour=(60, 70, 120), spec=0.34, gloss=60,
+    'blued': dict(index=6, colour=(60, 70, 120), spec=am.GUNMETAL, gloss=60,
                   about='blued or blackened steel: gun bodies and jackets; worn to bright steel'),
-    'aluminium': dict(index=7, colour=(80, 160, 255), spec=0.55, gloss=110,
+    'aluminium': dict(index=7, colour=(80, 160, 255), spec=am.ALUMINIUM, gloss=110,
                       about='bare aluminium: cowls, panels, engine-turned sheet'),
-    'brass': dict(index=8, colour=(230, 190, 60), spec=(0.78, 0.62, 0.34), gloss=220,
+    'brass': dict(index=8, colour=(230, 190, 60), spec=tuple(am.srgb(x) for x in (0.85, 0.65, 0.30)), gloss=220,
                   about='brass and copper: fittings, pipes'),
-    'leather': dict(index=9, colour=(140, 70, 40), spec=0.15, gloss=20,
+    'leather': dict(index=9, colour=(140, 70, 40), spec=am.DIELECTRIC, gloss=20,
                     about='leather: coamings, cuffs, straps; polished where worn'),
-    'rubber': dict(index=10, colour=(40, 40, 40), spec=0.035, gloss=5,
+    'rubber': dict(index=10, colour=(40, 40, 40), spec=am.DIELECTRIC, gloss=5,
                    about='rubber: tyres; dull, dusty'),
-    'exhaust': dict(index=11, colour=(200, 60, 200), spec=0.5, gloss=60,
+    'exhaust': dict(index=11, colour=(200, 60, 200), spec=am.STEEL, gloss=60,
                     about='exhaust pipes and stubs: heat-tinted, sooty steel'),
-    'iron': dict(index=12, colour=(120, 100, 90), spec=0.32, gloss=70,
+    'iron': dict(index=12, colour=(120, 100, 90), spec=am.CAST_IRON, gloss=70,
                  about='an engine\'s cylinders and crankcase: machined steel and iron, oily'),
-    'gauge': dict(index=13, colour=(255, 255, 255), spec=0.55, gloss=600,
+    'gauge': dict(index=13, colour=(255, 255, 255), spec=am.DIELECTRIC, gloss=600,
                   about='printed instrument faces under glass: their glint'),
 }
 NAMES = {c['index']: n for n, c in CLASSES.items()}
@@ -806,7 +805,7 @@ def compose(ctx, rgb, L, cls):
         edge = np.clip(crest * 0.8 + L.wear * 0.4 + L.worn * 0.25, 0, 1) * blued
         bright = tint((0.36, 0.37, 0.40)) * (0.8 + 0.4 * np.clip(rel, 0.5, 1.5))[..., None]
         out = mix(out, bright, edge * 0.75)
-        spec = mix(spec, tint((0.7, 0.7, 0.72)), edge)
+        spec = mix(spec, tint((am.STEEL,) * 3), edge)
         gloss = mix(gloss, GLOSS_WORN, edge)
 
     # Steel and iron: rust spots, bright where worn.
@@ -827,7 +826,7 @@ def compose(ctx, rgb, L, cls):
         rust = tint((0.23, 0.16, 0.12)) * (0.8 + 0.4 * np.clip(rel, 0.5, 1.5))[..., None]
         base = mix(rust, temper, smoothstep(0.3, 0.65, h))
         out = mix(out, base, ex * 0.9)
-        spec = mix(spec, tint((0.62, 0.55, 0.50)), ex * smoothstep(0.15, 0.6, h))
+        spec = mix(spec, tint((am.STEEL,) * 3), ex * smoothstep(0.15, 0.6, h))
         gloss = mix(gloss, 150.0, ex * smoothstep(0.25, 0.8, h))
 
     # Brass: tarnish in the dirt.
@@ -837,7 +836,7 @@ def compose(ctx, rgb, L, cls):
     w = L.wear
     out = mix(out, tint(ctx.recipe_value('UNDER_PAINT', (0.5, 0.5, 0.52))) *
               (0.85 + 0.3 * L.scratch)[..., None], w * paint)
-    spec = mix(spec, tint((0.5, 0.5, 0.52)), w * paint)
+    spec = mix(spec, tint((am.STEEL,) * 3), w * paint)
     gloss = mix(gloss, 150.0, w * paint)
     raw = tint((0.50, 0.36, 0.21)) * (0.75 + 0.5 * np.clip(rel, 0.5, 1.5))[..., None]
     out = mix(out, raw, w * wood * 0.9)
@@ -1056,7 +1055,6 @@ def write_mat(directory, aircraft, name, skin, has_normal, specularity, base_mat
         if float(vals.get('roughness', '0')) == 0:
             body = am.set_key(body, 'roughness', '1')
     body = am.set_key(body, 'specularmap', 'aircraft/%s/%s_spec' % (aircraft, spec_name or name))
-    body = am.set_key(body, 'hardness', '1')
     body = am.set_key(body, 'specularity', am.fmt(specularity))
     out = text[:blocks[0].start(1)] + body + text[blocks[0].end(1):] if base_mat is None else '{' + body + '}\n'
     if not os.path.exists(path) or open(path).read() != out:
@@ -1096,7 +1094,7 @@ def write_also(directory, aircraft, material, spec, liveries):
 def update_tints(directory, aircraft, skin, material, specularity, others=()):
     """The materials that share the skin's maps, as a tinted copy does (brushed_alloy_ccb24c takes
     brushed_alloy's), or wear the skin itself under another name (the D.IV's propeller wears its
-    engine's): their shine is the skin's specular map's, so its hardness and specularity."""
+    engine's): their shine is the skin's specular map's, so its specularity."""
     import glob
     spec_key = 'aircraft/%s/%s_spec' % (aircraft, skin)
     for path in sorted(glob.glob(os.path.join(directory, '*.mat'))):
@@ -1112,8 +1110,7 @@ def update_tints(directory, aircraft, skin, material, specularity, others=()):
             continue
         if vals.get('specularmap') != spec_key and not (base == skin and 'specularmap' not in vals):
             continue
-        body = am.set_key(body, 'hardness', '1')
-        body = am.set_key(body, 'specularity', am.fmt(specularity))
+            body = am.set_key(body, 'specularity', am.fmt(specularity))
         out = text[:blocks[0].start(1)] + body + text[blocks[0].end(1):]
         if out != text:
             with open(path, 'w') as f:

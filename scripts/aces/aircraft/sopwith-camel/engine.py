@@ -22,7 +22,7 @@ TILE = 0.16                         # metres of the engine to one repeat of the 
 SIZE = 512
 # burnt castor oil is a dark brown varnish: at (62, 44, 24) its patches read as rust in the sun
 STEEL, OIL = np.array((58.0, 59.0, 61.0)), np.array((36.0, 30.0, 23.0))
-SHINE = 92.0                        # the specular colour, which the material's hardness 2 doubles
+SHINE = 70.5                        # the specularmap's reflectance
 
 
 def textures():
@@ -42,7 +42,7 @@ def textures():
     gloss = 196 + 14 * broad + 50 * oil[..., 0]                    # oil is glossier than steel
     save(np.dstack((shine, shine, shine * 1.02, gloss)), 'clerget_spec.png')
     open(os.path.join(FOLDER, 'clerget.mat'), 'w').write(
-        '{\n\tdiffusemap %s\n\troughness 1.49\n\thardness 2.43\n\tspecularity 2.75\n}\n' % ENGINE)
+        '{\n\tdiffusemap %s\n\troughness 1.49\n\tspecularity 2.75\n}\n' % ENGINE)
 
 
 def main():

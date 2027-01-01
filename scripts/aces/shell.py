@@ -58,7 +58,6 @@ MAT = """{
 	diffusemap %s
 	normalmap %s_norm
 	roughness 1.0
-	hardness 2.0
 	specularity 1.5
 }
 """
@@ -324,8 +323,11 @@ def main():
         size = tuple(max(1, round(s * MAX_SIZE / max(size))) for s in size)
 
     os.makedirs(args.out, exist_ok=True)
-    for name, img, quality in (('skin.jpg', diffuse, 92), ('skin_norm.jpg', normal, 98)):
-        img = Image.fromarray(img, 'RGB')
+    # its specularmap, as the skin has none of its own: the diffuse's grey as a reflectance, 2 * (8 / (p + 2)) ** (1 / 2.2)
+    # times it, p = (1 + 1.5) ** 4
+    grey = (diffuse.astype(np.uint16).sum(axis=2) // 3 * 0.9509 + 0.5).astype(np.uint8)
+    for name, img, quality in (('skin.jpg', diffuse, 92), ('skin_norm.jpg', normal, 98), ('skin_spec.jpg', grey, 95)):
+        img = Image.fromarray(img, 'RGB' if img.ndim == 3 else 'L')
         if img.size != size:
             img = img.resize(size, Image.LANCZOS)
         img.save(os.path.join(args.out, name), quality=quality, subsampling=0)

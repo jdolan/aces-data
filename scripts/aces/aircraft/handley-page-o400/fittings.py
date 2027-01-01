@@ -184,10 +184,10 @@ def paint_exhaust():
     n = 256
     fine = noise((n, n), 2.5, 3403)
     colour = np.array((47.0, 41.0, 37.0)) * (1 + 0.03 * fine)[..., None]
-    shine = np.full((n, n), 14.0)
-    write_material(FOLDER, M, 'exhaust', colour, 0.12 * fine, np.dstack((shine,) * 3), 60, (1.5, 1.0, 1.0))
+    shine = np.full((n, n), 18.5)        # a reflectance
+    write_material(FOLDER, M, 'exhaust', colour, 0.12 * fine, np.dstack((shine,) * 3), 60, (1.5, 1.0))
     with open(os.path.join(FOLDER, 'exhaust.mat'), 'w') as f:
-        f.write('{\n\tdiffusemap %sexhaust\n\troughness 1.5\n\thardness 1\n\tspecularity 1\n\tnormalmap %sexhaust_norm\n'
+        f.write('{\n\tdiffusemap %sexhaust\n\troughness 1.5\n\tspecularity 1\n\tnormalmap %sexhaust_norm\n'
                 '\tspecularmap %sexhaust_spec\n}\n' % (M, M, M))
 
 
@@ -196,10 +196,10 @@ def paint_ring():
     n = 128
     mottle = noise((n, n), 10, 3301)
     colour = np.array((19.0, 19.0, 20.0)) * (1 + 0.08 * mottle)[..., None]
-    shine = 24 * (1 + 0.1 * mottle)
-    write_material(FOLDER, M, 'ring', colour, 0.15 * mottle, np.dstack((shine,) * 3), 90, (1.0, 1.5, 1.0))
+    shine = 43.2 * (1 + 0.1 * mottle)        # a reflectance
+    write_material(FOLDER, M, 'ring', colour, 0.15 * mottle, np.dstack((shine,) * 3), 90, (1.0, 1.0))
     with open(os.path.join(FOLDER, 'ring.mat'), 'w') as f:
-        f.write('{\n\tdiffusemap %sring\n\troughness 1\n\thardness 1.5\n\tspecularity 1\n\tnormalmap %sring_norm\n'
+        f.write('{\n\tdiffusemap %sring\n\troughness 1\n\tspecularity 1\n\tnormalmap %sring_norm\n'
                 '\tspecularmap %sring_spec\n}\n' % (M, M, M))
 
 
@@ -337,10 +337,10 @@ def paint_gauges():
     dial(1, 0, 0, 100, 10, 2, 'RADIATOR', 'CENT.')
     white = np.asarray(sheet.resize((GAUGES, GAUGES), Image.LANCZOS), dtype=np.float32) / 255
     colour = (np.array((12.0, 12.0, 12.0)) * (1 - white[..., None]) + np.array((226.0, 222.0, 208.0)) * white[..., None])
-    shine = 50 + 20 * white
-    write_material(FOLDER, M, 'gauges', colour, 0.15 * white, np.dstack((shine,) * 3), 150, (0.0, 2.0, 2.0))
+    shine = 60.2 + 24.1 * white        # a reflectance
+    write_material(FOLDER, M, 'gauges', colour, 0.15 * white, np.dstack((shine,) * 3), 150, (0.0, 2.0))
     with open(os.path.join(FOLDER, 'gauges.mat'), 'w') as f:
-        f.write('{\n\tdiffusemap %sgauges\n\troughness 0\n\thardness 2\n\tspecularity 2\n\tnormalmap %sgauges_norm\n'
+        f.write('{\n\tdiffusemap %sgauges\n\troughness 0\n\tspecularity 2\n\tnormalmap %sgauges_norm\n'
                 '\tspecularmap %sgauges_spec\n}\n' % (M, M, M))
     cfg = os.path.join(FOLDER, 'model.cfg')             # the gauges are of the cockpit, as the other dials are
     text = open(cfg).read()
@@ -360,7 +360,7 @@ def paint_board():
     tone = 1 + 0.07 * figure + 0.08 * grain + 0.04 * fine + 0.07 * broad
     colour = np.array((70.0, 40.0, 24.0)) * tone[..., None]
     height = 0.2 * figure + 0.2 * grain
-    shine = 40 * (1 + 0.06 * grain)
+    shine = 36.1 * (1 + 0.06 * grain)        # a reflectance
     edge = np.minimum(np.minimum(xs, w - 1 - xs), np.minimum(ys, h - 1 - ys)).astype(np.float32)
     moulding = ridge(edge - 14, 5.0)
     colour *= (1 - 0.3 * moulding)[..., None]
@@ -373,10 +373,10 @@ def paint_board():
             slot = head * (np.abs((xs - sx) + (ys - sy)) < 1.6)
             colour = colour * (1 - head[..., None]) + brass * head[..., None] * (1 - 0.6 * slot[..., None])
             height += 1.5 * np.clip((7.0 - d) / 7.0, 0, 1) - 1.0 * slot
-            shine = shine * (1 - head) + 110 * head
-    write_material(FOLDER, M, 'panel', colour, height, np.dstack((shine,) * 3), 150, (1.0, 1.5, 2.0))
+            shine = shine * (1 - head) + 99.3 * head
+    write_material(FOLDER, M, 'panel', colour, height, np.dstack((shine,) * 3), 150, (1.0, 2.0))
     with open(os.path.join(FOLDER, 'panel.mat'), 'w') as f:
-        f.write('{\n\tdiffusemap %spanel\n\troughness 1\n\thardness 1.5\n\tspecularity 2\n\tnormalmap %spanel_norm\n'
+        f.write('{\n\tdiffusemap %spanel\n\troughness 1\n\tspecularity 2\n\tnormalmap %spanel_norm\n'
                 '\tspecularmap %spanel_spec\n}\n' % (M, M, M))
     stale = os.path.join(FOLDER, 'panel_spec.jpg')
     if os.path.exists(stale):
@@ -415,9 +415,10 @@ def paint_covers():
     colour = colour * (1 - cap[..., None]) + np.array((38.0, 38.0, 36.0)) * cap[..., None]
     height += 1.5 * cap
     shine = 25 + 2.5 * cloud + 30 * cap
-    write_material(FOLDER, M, 'covers', colour, height, np.dstack((shine,) * 3), 72, (1.5, 1.0, 3.25))
+    shine = shine * (8 / ((1 + 3.25 * 72 / 255) ** 4 + 2)) ** (1 / 2.2)        # a reflectance
+    write_material(FOLDER, M, 'covers', colour, height, np.dstack((shine,) * 3), 72, (1.5, 3.25))
     with open(os.path.join(FOLDER, 'covers.mat'), 'w') as f:
-        f.write('{\n\tdiffusemap %scovers\n\troughness 1.5\n\thardness 1\n\tspecularity 3.25\n\tnormalmap %scovers_norm\n'
+        f.write('{\n\tdiffusemap %scovers\n\troughness 1.5\n\tspecularity 3.25\n\tnormalmap %scovers_norm\n'
                 '\tspecularmap %scovers_spec\n}\n' % (M, M, M))
 
 

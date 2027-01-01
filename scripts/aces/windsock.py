@@ -694,10 +694,14 @@ def iron_texture(out, size=256):
     save(rgb, os.path.join(out, 'iron.png'))
 
 
+# The diffuse's own grey, as each material's specularmap: its reflectance, the grey itself times this (the canvas has no
+# highlight, so its map is black).
+SPECULAR = {'canvas': 0, 'pole': 0.6533, 'iron': 0.97}
+
 MATERIALS = {
-    'canvas': '{\n\tdiffusemap %s/canvas\n\tnormalmap %s/canvas_norm\n\troughness 1\n\thardness 0\n\tspecularity 0.1\n}\n',
-    'pole': '{\n\tdiffusemap %s/pole\n\tnormalmap %s/pole_norm\n\troughness 1\n\thardness 0.5\n\tspecularity 0.25\n}\n',
-    'iron': '{\n\tdiffusemap %s/iron\n\troughness 0\n\thardness 1\n\tspecularity 0.6\n}\n',
+    'canvas': '{\n\tdiffusemap %s/canvas\n\tnormalmap %s/canvas_norm\n\troughness 1\n\tspecularity 0.1\n}\n',
+    'pole': '{\n\tdiffusemap %s/pole\n\tnormalmap %s/pole_norm\n\troughness 1\n\tspecularity 0.25\n}\n',
+    'iron': '{\n\tdiffusemap %s/iron\n\troughness 0\n\tspecularity 0.6\n}\n',
 }
 
 
@@ -806,6 +810,9 @@ def main():
     for name, text in MATERIALS.items():
         with open(os.path.join(args.out, name + '.mat'), 'w') as f:
             f.write(text % (MATERIAL, MATERIAL) if text.count('%s') == 2 else text % MATERIAL)
+        grey = np.asarray(Image.open(os.path.join(args.out, name + '.png')).convert('RGB')).astype(np.uint16).sum(axis=2) // 3
+        Image.fromarray(np.clip(grey * SPECULAR[name] + .5, 0, 255).astype(np.uint8), 'L').save(
+            os.path.join(args.out, name + '_spec.jpg'), quality=95, subsampling=0)
 
     for line in report:
         print(line)

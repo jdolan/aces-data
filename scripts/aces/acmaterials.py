@@ -25,13 +25,10 @@ It does four things, and running it again changes nothing more:
    used, or where a material using it is alpha tested or blended (surface "alpha_test", "blend_*").
    The engine finds a texture with or without its extension (Material_Resolve probes png, jpg, tga).
 4. Materials. Every material with a normal map (named by its `normalmap` key, or found by the
-   `_norm` suffix) is rough, roughness 1, so that it applies. Hardness is multiplied by 3 where it
-   is not 0; where it is 0 the material gets hardness 1.5 and specularity 1. Glass (surface
-   "blend_100") and every other key are left alone.
+   `_norm` suffix) is rough, roughness 1, so that it applies. Glass (surface "blend_100") and every
+   other key are left alone.
 
-What it did is recorded in acmaterials.json beside the .mat files: the values it wrote, so that a
-second run does not multiply hardness again (a conversion script rewrites the .mat files, and then
-the record no longer matches and the rule applies afresh), and the method of each normal map.
+What it did to a normal map is recorded in acmaterials.json beside the .mat files: the method of each.
 
 The relief of a generated map is of two kinds, each confined (for a livery) to the texels that some
 face uses:
@@ -876,6 +873,29 @@ def fmt(x):
     return '%g' % round(x, 6)
 
 
+GAMMA = 2.2
+
+
+def srgb(linear):
+    """A linear reflectance as a specularmap's sRGB-encoded value, 0 to 1 (0.04, paint, dope, wood, rubber and
+    leather, is 59 of 255; bare steel 0.55; aluminium 0.9)."""
+    return float(linear) ** (1 / GAMMA)
+
+
+# What a specularmap's rgb holds: the surface's reflectance at normal incidence, sRGB-encoded. Its alpha is the gloss,
+# the exponent being (1 + the material's specularity * alpha)^4, and the engine normalizes the highlight by (p + 2) / 8.
+DIELECTRIC = srgb(0.04)     # paint, dope, varnish, wood, leather, rubber, glass
+CAST_IRON = srgb(0.40)
+GUNMETAL = srgb(0.45)
+STEEL = srgb(0.55)
+ALUMINIUM = srgb(0.90)
+
+
+def write_black_specular(path):
+    """The specularmap of a material with no highlight (no shine at all): 8 by 8 texels of black."""
+    Image.fromarray(np.zeros((8, 8, 3), np.uint8)).convert('L').save(path, 'PNG' if path.endswith('.png') else 'JPEG')
+
+
 def has_normal_map(vals, directory):
     if 'normalmap' in vals:
         return True
@@ -905,46 +925,27 @@ def is_glass(vals):
 
 
 def update_mats(directory, record, roughness):
-    """Apply the roughness and hardness rules to every .mat; returns the number of blocks changed."""
+    """Apply the roughness rule to every .mat; returns the number of blocks changed."""
     changed = 0
     for path in sorted(glob.glob(os.path.join(directory, '*.mat'))):
-        name = os.path.basename(path)
         text = open(path).read()
-        done = record.get('materials', {}).get(name, [])
-        out, pos, i = [], 0, 0
+        name = os.path.basename(path)
+        out, pos = [], 0
         for m in BLOCK.finditer(text):
             body = m.group(1)
             vals = block_values(body)
             new = body
-            if not is_glass(vals):
-                if has_normal_map(vals, directory):
-                    new = set_key(new, 'roughness', fmt(roughness.get(name[:-len('.mat')], 1.0)))
-                try:
-                    hardness = float(vals.get('hardness', 0))
-                    specularity = vals.get('specularity')
-                except ValueError:
-                    sys.exit('acmaterials: %s: hardness "%s" is not a number' % (name, vals['hardness']))
-                current = [fmt(hardness), specularity]
-                if i < len(done) and done[i] == current:
-                    pass        # a previous run wrote these
-                elif hardness == 0:
-                    new = set_key(set_key(new, 'hardness', '1.5'), 'specularity', '1')
-                else:
-                    new = set_key(new, 'hardness', fmt(hardness * 3))
+            if not is_glass(vals) and has_normal_map(vals, directory):
+                new = set_key(new, 'roughness', fmt(roughness.get(name[:-len('.mat')], 1.0)))
             out.append(text[pos:m.start(1)] + new)
             pos = m.end(1)
-            i += 1
         out.append(text[pos:])
         result = ''.join(out)
         if result != text:
             open(path, 'w').write(result)
             changed += 1
-        written = []
-        for m in BLOCK.finditer(result):
-            vals = block_values(m.group(1))
-            written.append([fmt(float(vals.get('hardness', 0))), vals.get('specularity')])
-        record.setdefault('materials', {})[name] = written
     return changed
+
 
 # ---------------------------------------------------------------------------------------------
 

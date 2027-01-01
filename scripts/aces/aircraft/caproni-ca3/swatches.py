@@ -22,10 +22,12 @@ from acmaps import noise, write_material
 
 FOLDER = os.path.normpath(os.path.join(HERE, '..', '..', '..', '..', 'target', 'aces', 'models', 'aircraft', 'caproni-ca3'))
 M = 'aircraft/caproni-ca3/'
-# Each sheet: its size, the finish that Jay saved (roughness, hardness, specularity), and its swatches. A swatch: its
+# Each sheet: its size, the finish that Jay saved (roughness and specularity), and its swatches. A swatch: its
 # left, top, right and bottom as fractions of the sheet, its colour, its specular colour and gloss, and its grain.
+# What each sheet's shine is multiplied by, with the exponent that its gloss gives, to make its specularmap's reflectance.
+GAIN = {'engine': 1.0, 'panel': 2.0}
 SHEETS = {
-    'engine': ((2048, 2048), (2.5, 1.0, 3.0), (
+    'engine': ((2048, 2048), (2.5, 3.0), (
         ('crankcase, cast aluminium', (0.0, 0.0, 0.5, 0.245), (120, 123, 126), 46, 95, 0),
         ('cylinders, black enamel', (0.0, 0.245, 0.5, 0.475), (66, 66, 68), 40, 120, 0),
         ('steel', (0.0, 0.475, 0.5, 0.73), (86, 88, 91), 44, 110, 0),
@@ -34,7 +36,7 @@ SHEETS = {
         ('copper pipes', (0.5, 0.475, 1.0, 0.605), (104, 58, 34), 60, 120, 0),
         ('covers, aluminium', (0.5, 0.605, 1.0, 0.87), (96, 98, 99), 50, 100, 0),
     )),
-    'panel': ((1024, 1024), (2.5, 2.0, 1.5), (
+    'panel': ((1024, 1024), (2.5, 1.5), (
         ('frames, spruce', (0.0, 0.0, 0.5, 0.5), (128, 92, 52), 12, 90, 1),
         ('the board, walnut', (0.5, 0.0, 1.0, 0.5), (88, 58, 36), 12, 90, 1),
         ('steel', (0.0, 0.5, 0.5, 1.0), (44, 46, 48), 22, 105, 0),
@@ -60,9 +62,10 @@ def sheet(name):
     stale = os.path.join(FOLDER, name + '_spec.jpg')              # the conversion's, which the .png replaces
     if os.path.exists(stale):
         os.remove(stale)
-    write_material(FOLDER, M, name, colour, height, np.dstack((np.round(shine / 2) * 2,) * 3), gloss, finish)
+    shine = np.round(shine / 2) * 2 * GAIN[name] * (8 / ((1 + finish[1] * gloss / 255) ** 4 + 2)) ** (1 / 2.2)
+    write_material(FOLDER, M, name, colour, height, np.dstack((shine,) * 3), gloss, finish)
     with open(os.path.join(FOLDER, name + '.mat'), 'w') as f:
-        f.write('{\n\tdiffusemap %s%s\n\troughness %g\n\thardness %g\n\tspecularity %g\n\tnormalmap %s%s_norm\n'
+        f.write('{\n\tdiffusemap %s%s\n\troughness %g\n\tspecularity %g\n\tnormalmap %s%s_norm\n'
                 '\tspecularmap %s%s_spec\n}\n' % ((M, name) + finish + (M, name, M, name)))
 
 

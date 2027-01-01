@@ -244,7 +244,7 @@ def paint():
     spec[..., :3] = np.round(96 + 14 * mottle)[..., None]
     spec[..., 3] = 150
     Image.fromarray(spec, 'RGBA').save(base + '_spec.png')
-    open(base + '.mat', 'w').write('{\n\tdiffusemap %sgreygreen\n\troughness 1\n\thardness 1.5\n\tspecularity 3\n'
+    open(base + '.mat', 'w').write('{\n\tdiffusemap %sgreygreen\n\troughness 1\n\tspecularity 3\n'
                                    '\tnormalmap %sgreygreen_norm\n\tspecularmap %sgreygreen_spec\n}\n' % (A, A, A))
 
 
@@ -273,7 +273,7 @@ def engine():
     shine = np.clip(48 + 0.16 * ndimage.gaussian_filter(L, 1.5), 0, 255)
     spec = np.dstack((shine, shine, shine, np.full(L.shape, 170.0)))
     Image.fromarray(spec.round().astype(np.uint8), 'RGBA').save(base + '_spec.png')
-    open(base + '.mat', 'w').write('{\n\tdiffusemap %sengine\n\troughness 1\n\thardness 1.5\n\tspecularity 2\n'
+    open(base + '.mat', 'w').write('{\n\tdiffusemap %sengine\n\troughness 1\n\tspecularity 2\n'
                                    '\tnormalmap %sengine_norm\n\tspecularmap %sengine_spec\n}\n' % (A, A, A))
 
 

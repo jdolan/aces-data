@@ -6,6 +6,7 @@ skins' atlas.json records the bands, which REGIONS classes by rectangle. Its sou
 themselves: the maker's night paint, laid by place."""
 import json, os
 from common import CLASSES, ridge
+from acmaterials import DIELECTRIC
 
 AIRCRAFT = 'staaken-r6'
 
@@ -20,7 +21,7 @@ CLASSES = dict(CLASSES,
                ribbed=dict(CLASSES['ribbed'], detail=1.5),
                fabric=dict(CLASSES['fabric'], detail=1.5),
                leather=dict(colour=(140, 70, 40), about='the coamings and the seat: leather; a grain', detail=8.0,
-                            spec=0.3, grime=0.4))
+                            reflectance=DIELECTRIC, grime=0.4))
 
 # Each band of the conversion's atlases, classed by its rectangle.
 ATLAS = json.load(open(os.path.join(SOURCE, 'atlas.json')))
@@ -59,17 +60,17 @@ SKINS = {
 }
 
 MATERIALS = [
-    (r'wings|fuselage|tail(-[a-z0-9]+)?', dict(hardness=2.0, specularity=1.5)),
-    (r'fittings|parabellum|iron|alloy|brass|gun|exhaust', dict(hardness=2.0, specularity=2.0)),
-    (r'dials', dict(hardness=2.5, specularity=3.0)),
-    (r'propeller', dict(roughness=0.35, hardness=1.0, specularity=2.5)),
+    (r'wings|fuselage|tail(-[a-z0-9]+)?', dict(specularity=1.5)),
+    (r'fittings|parabellum|iron|alloy|brass|gun|exhaust', dict(specularity=2.0)),
+    (r'dials', dict(specularity=3.0)),
+    (r'propeller', dict(roughness=0.35, specularity=2.5)),
     (r'glass', dict()),                       # the cabin's windows, blended, as an aircraft's glass is
     # the exhausts', propellers', wheels' and guns' own, which aircraft/staaken-r6/metals.py writes whole, last: the
     # same values
-    (r'stack', dict(roughness=1.0, hardness=1.0, specularity=1.5)),
-    (r'gunjacket', dict(roughness=1.0, hardness=1.25, specularity=2.0)),
-    (r'gunstock', dict(roughness=1.0, hardness=1.0, specularity=2.5)),
-    (r'disc', dict(roughness=1.0, hardness=1.0, specularity=1.25)),
+    (r'stack', dict(roughness=1.0, specularity=1.5)),
+    (r'gunjacket', dict(roughness=1.0, specularity=2.0)),
+    (r'gunstock', dict(roughness=1.0, specularity=2.5)),
+    (r'disc', dict(roughness=1.0, specularity=1.25)),
     # the cabin's own, which aircraft/staaken-r6/cabin.py writes whole, maps and all: left as they are
     (r'cabin|boards|cloth|panel|leather', dict()),
 ]

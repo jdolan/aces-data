@@ -454,7 +454,7 @@ airframe's OBJ, each with its line as it was, so a second run starts again from 
 
 ### Material values
 
-`acsurfaces.py build` writes each `.mat`'s `roughness`, `hardness` and `specularity` from the
+`acsurfaces.py build` writes each `.mat`'s `roughness` and `specularity` from the
 recipe's `MATERIALS`, and the `normalmap` and `specularmap` keys that tinted copies share. Every
 other key is left alone. `acsurfaces.py mats` writes only these, without remaking any map.
 - **Roughness** multiplies the normal map's slopes in the shader (`material.glsl`), as the D.VII's
@@ -474,11 +474,12 @@ other key is left alone. `acsurfaces.py mats` writes only these, without remakin
 - The Dr.I's fuselage (`fabric`) takes no relief from the source's light and dark, only its weave: the dark
   streaked panels' streaks became bumps. Its rudder has no ribs. Its struts shine at 0.6, painted wood and
   steel, against the linen's 0.18.
-- The Dr.I's `dr1` is hardness 2, specularity 1.5: the specular map scales the brightness of the
-  highlight per texel; specularity is its tightness. Since the engine reads a specular map's alpha
-  as its gloss (2026-12-19), specularity is the tightest the material's texels shine, at alpha 1,
-  and a PNG specular map's alpha scales it per texel: the exponent is (1 + specularity * alpha)^4.
-  A JPEG's alpha is 1, so the maps above shine as they did.
+- A specular map's rgb is the surface's reflectance at normal incidence, sRGB-encoded (paint, dope,
+  wood, rubber, leather and glass about 0.04 linear, 59 of 255; bare steel about 0.55; aluminium
+  0.9), and its alpha is the gloss: the exponent is (1 + specularity * alpha)^4, and the engine
+  normalizes the highlight by (p + 8) / 8. Specularity is the tightest the material's texels
+  shine, at alpha 1. A JPEG's alpha is 1. A material with no specular map uses its diffuse's grey,
+  at full gloss; one with no highlight has a black one.
 
 A livery's `.mat` would be the `dr1.mat` with its own `diffusemap` and `specularmap`, and
 `normalmap aircraft/fokker-dr1/dr1_norm`.
@@ -504,7 +505,7 @@ walkways; `acdetail.py classes RECIPE DIR` writes the masks from it, and preview
   `DEFAULT` (the D.VII's) paints the default from the clean skin first, and its `DEFAULT_LIVERY` (the
   Dr.I's factory finish) is worn by the default's material, with no `.mat` or `.skin` of its own.
 - **A tinted copy** of a texture (brushed_alloy_ccb24c, which ac2obj.py writes for a coloured
-  material) keeps the untinted one's maps, and takes its hardness and specularity with them.
+  material) keeps the untinted one's maps, and takes its specularity with them.
 - **Most recipes are short:** `shared.py`'s `from_surfaces()` classes a skin by its surfaces recipe's
   classes (and bares grey metal and varnishes wood-coloured struts and plywood), `FG` adds
   FlightGear's engine, exhaust and gun parts by name, and `places()` reads the engines, cockpits,
@@ -591,7 +592,7 @@ walkways; `acdetail.py classes RECIPE DIR` writes the masks from it, and preview
   - The Dr.I's ribbed linen is 11.6° mean, 95th percentile 48. The D.VII's wings, as its `.mat`
     roughness of 8 scales them, are about 16° mean, 50 at the 95th percentile.
 - **Preview.** `scripts/aces/acview.py` renders an aircraft as the mesh shader lights it in the
-  open: per-pixel diffuse, normal and specular maps with mipmaps, `.mat` roughness, hardness and
+  open: per-pixel diffuse, normal and specular maps with mipmaps, `.mat` roughness and
   specularity, Blinn-Phong with Toksvig, back faces culled and tangents per vertex as the engine
   builds them. Its light is cappy's: the sun's colour and intensity, 55 degrees up, and the sky's
   ambient, which no normal map touches. No shadows or point lights.

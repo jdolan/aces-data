@@ -29,7 +29,7 @@
   material `belly`); moving the "louvre" faces of `texture` low on the nose to the cowl (they are the wing-root strip);
   closing the scoops' "gaps" (a rounding crack, 0.1 mm); shared aluminium, casting or copper for a new part without a
   `pick` (the "as it was once" lines in `shared.py main()` swallow them on the next run).
-- **Decisions that must survive:** `texture.mat` roughness 2, hardness 1, specularity 3.25 (Jay's). `RIB_LIMIT = 16`,
+- **Decisions that must survive:** `texture.mat` roughness 2, specularity 3.25 (Jay's). `RIB_LIMIT = 16`,
   `GRIME = 0.2`, `PATCHES = 0`, `WHEELS = []`. Colours after Malmen's Sk 1 "04", Vienna's HGM machine and Krakow's B.IIa
   (`~/Coding/aces-sources/photos/albatros-b2/sources.md`): cream linen, plain plywood, pale grey nose, mid grey legs and
   wheel covers, rust-brown stubs, pale radiator. Observer's seat origin x 0.70622 in `aircraft.json`.

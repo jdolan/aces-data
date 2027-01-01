@@ -594,7 +594,10 @@ def paint_wings(objs):
     shine[area] = np.where(fin, 46, 18)
     stamp(colour, gloss, area, x - RUDDER_CROSS[0], y - RUDDER_CROSS[1], RUDDER_CROSS[2], (~fin).astype(np.float32), border=False)
     shine = np.round((shine + 0.8 * cloud) / 2) * 2
-    write_material(FOLDER, M, 'wings', colour, height, np.dstack((shine,) * 3), gloss, (6.0, 1.0, 1.25))
+    # the shine is a reflectance
+    write_material(FOLDER, M, 'wings', colour, height, (np.dstack((shine,) * 3)) *
+                       np.expand_dims((8 / ((1 + 1.25 * gloss / 255) ** 4 + 2)) ** (1 / 2.2), -1),
+                   gloss, (6.0, 1.25))
 
 
 def paint_hull(objs):
@@ -650,7 +653,10 @@ def paint_hull(objs):
     # its edges lie aslant the texels' rows here: softened over two texels, or they come out in steps
     stamp(colour, gloss, (rows, slice(0, HW)), along - at, high - up, size, shine=shine, soft=2.2 / HSCALE)
     shine = np.round((shine + 3 * cloud) / 2) * 2
-    write_material(FOLDER, M, 'hull', colour, height, np.dstack((shine,) * 3), gloss, (1.0, 1.3, 2.25))
+    # the shine is a reflectance (carries the finish's old gain of 1.3)
+    write_material(FOLDER, M, 'hull', colour, height, (np.dstack((shine,) * 3)) *
+                       np.expand_dims(1.3 * (8 / ((1 + 2.25 * gloss / 255) ** 4 + 2)) ** (1 / 2.2), -1),
+                   gloss, (1.0, 2.25))
 
 
 PW, PH = 1024, 512                              # the propeller's sheet: a blade's two faces, each a strip from hub to tip
@@ -707,7 +713,10 @@ def paint_propeller(objs):
     colour = colour * (1 - root) + (dark + light) / 2 * root
     height = (0.04 * fibres + 0.05 * rings).astype(np.float32)
     shine, gloss = 20 * (1 + 0.05 * figure), 165 + 6 * figure
-    write_material(FOLDER, M, 'propeller', colour, height, np.dstack((shine,) * 3), gloss, (2.0, 1.0, 1.75))
+    # the shine is a reflectance
+    write_material(FOLDER, M, 'propeller', colour, height, (np.dstack((shine,) * 3)) *
+                       np.expand_dims((8 / ((1 + 1.75 * gloss / 255) ** 4 + 2)) ** (1 / 2.2), -1),
+                   gloss, (2.0, 1.75))
 
 
 def smooth(obj, material, crease=0.6):
@@ -833,7 +842,10 @@ def paint_board(w=1024, h=512):
         height = height * (1 - mask) + high * mask
         shine = shine * (1 - mask) + bright * mask
         gloss = gloss * (1 - mask) + sheen * mask
-    write_material(FOLDER, M, 'board', colour, height, np.dstack((shine,) * 3), gloss, (1.0, 1.5, 2.0))
+    # the shine is a reflectance (carries the finish's old gain of 1.5)
+    write_material(FOLDER, M, 'board', colour, height, (np.dstack((shine,) * 3)) *
+                       np.expand_dims(1.5 * (8 / ((1 + 2 * gloss / 255) ** 4 + 2)) ** (1 / 2.2), -1),
+                   gloss, (1.0, 2.0))
 
 
 def plain(name, rgb, shine, gloss, finish, n=256, cloud=0.03, seed=1930, height=None):
@@ -871,8 +883,9 @@ def paint_interior(n=1024):
     out = out * wear * np.where((pale | wood)[..., None], grain / grain.mean(), 1.0)
     shine = np.where(wood, 30.0, 14.0)
     height = acrelief.figure(out) + acrelief.paint((n, n), 600, 1936)
-    write_material(FOLDER, M, 'interior', out, height, np.dstack((shine,) * 3),
-                   np.where(wood, 170.0, 90.0), (1.5, 1.0, 1.25))
+    # the shine is a reflectance
+    write_material(FOLDER, M, 'interior', out, height, np.dstack((shine * 0.939,) * 3),
+                   np.where(wood, 170.0, 90.0), (1.5, 1.25))
 
 
 def main():
@@ -918,10 +931,11 @@ def main():
     if '"face" "board"' not in text:
         open(cfg, 'w').write(text.replace('"face" "interior"\n', '"face" "board"\n"face" "interior"\n'))
     # each tile's texels a metre: the cowl's is a metre, the paint's half, the iron's 0.15
-    plain('cowl', COWL_GREY, 60, 240, (1.0, 2.0, 3.5), 512, 0.025, height=acrelief.sheet_metal((512, 512), 512))
-    plain('paint', STRUT_PAINT, 22, 96, (1.0, 1.2, 1.5), 512, seed=1931, height=acrelief.paint((512, 512), 1024))
-    plain('tyre', (30, 30, 31), 8, 60, (1.0, 1.0, 1.0), cloud=0.04, seed=1934)
-    plain('iron', (58, 59, 60), 30, 100, (1.0, 1.3, 1.5), cloud=0.05, seed=1932,
+    # the shines are reflectances
+    plain('cowl', COWL_GREY, 21.8, 240, (1.0, 3.5), 512, 0.025, height=acrelief.sheet_metal((512, 512), 512))
+    plain('paint', STRUT_PAINT, 26.4, 96, (1.0, 1.5), 512, seed=1931, height=acrelief.paint((512, 512), 1024))
+    plain('tyre', (30, 30, 31), 10.6, 60, (1.0, 1.0), cloud=0.04, seed=1934)
+    plain('iron', (58, 59, 60), 38.2, 100, (1.0, 1.5), cloud=0.05, seed=1932,
           height=acrelief.paint((256, 256), 1700, 1935))
     print(', '.join('%d faces to %s' % (n, k.split('/')[-1]) for k, n in sorted(totals.items())) or 'the parts have their materials')
     acsaved.keep('siemens-schuckert-d4')                 # the finishes Jay saved

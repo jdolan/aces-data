@@ -296,25 +296,25 @@ ROLE = {
 }
 
 # The aircraft's own paints, each an even coat with no relief: its colour, its specular colour and gloss, and
-# its roughness, hardness and specularity. Each picture covers a metre.
+# its roughness and specularity (the shines are reflectances). Each picture covers a metre.
 PAINTS = {
     # the steel tube of the struts, the cabane, the undercarriage and the tail's bracing, in a pale grey-green
     # paint: pale against the fuselage in the period photographs of D.III 129/16 and of the Jasta 5 machine, and
     # the pale green of the Halberstadt CL.IV's struts at the Udvar-Hazy Center
-    'tube': ((98, 108, 94), 70, 150, (1.0, 1.5, 2.5)),
+    'tube': ((98, 108, 94), 51.0, 150, (1.0, 2.5)),
     # the metal panels about the engine, the nose plate and the radiator's shell, painted: as dark as the
     # fuselage in the period photographs, and the CL.IV's nose is a dark blue-grey
     # the nose's panels were painted as the fuselage, not left bare (the period photographs of Jasta 4's D.IIIs):
     # the camouflage's green, and the livery althaus's brown
-    'cowl': ((56, 66, 44), 45, 110, (1.0, 1.5, 1.5)),
-    'cowl-althaus': ((70, 62, 58), 45, 110, (1.0, 1.5, 1.5)),       # the liveries recipe's BROWN
+    'cowl': ((56, 66, 44), 62.9, 110, (1.0, 1.5)),
+    'cowl-althaus': ((70, 62, 58), 62.9, 110, (1.0, 1.5)),       # the liveries recipe's BROWN
     # the nose's underside in the fuselage's sky blue, as the fuselage turns where it faces down: in the dark
     # green it went near black in shade (COWL_UNDER)
-    'cowl-under': (SKY, 45, 110, (1.0, 1.5, 1.5)),
+    'cowl-under': (SKY, 62.9, 110, (1.0, 1.5)),
     # the wheels' cloth covers, doped
-    'cover': ((132, 124, 100), 40, 90, (1.0, 1.0, 1.5)),
+    'cover': ((132, 124, 100), 41.3, 90, (1.0, 1.5)),
     # the exhaust's burnt steel
-    'exhaust': ((66, 50, 42), 30, 80, (1.0, 1.0, 1.5)),
+    'exhaust': ((66, 50, 42), 32.6, 80, (1.0, 1.5)),
 }
 PAINT_TILE = 1.0
 
@@ -878,7 +878,8 @@ def write_dials(out):
     img = img.resize((2 * DIAL_SIZE, 2 * DIAL_SIZE), Image.LANCZOS)
     rgb = np.asarray(img, float)
     shape = rgb.shape[:2]
-    write_material(out, 'aircraft/%s/' % NAME, 'dials', rgb, np.zeros(shape), np.full(shape, 90.0), 235, (0.0, 2.0, 4.0))
+    # the shine is a reflectance (carries the finish's old gain of 2)
+    write_material(out, 'aircraft/%s/' % NAME, 'dials', rgb, np.zeros(shape), np.full(shape, 27.9), 235, (0.0, 4.0))
 
 
 # ---------------------------------------------------------------------------------------------------
@@ -1185,7 +1186,7 @@ def main():
     # The materials: each skin's (acsurfaces.py and acdetail.py write their maps and values), the
     # jacket's and the dials'.
     for skin in SKINS:
-        write_mat(args.out, skin, ['diffusemap aircraft/%s/%s' % (NAME, skin), 'roughness 1', 'hardness 1',
+        write_mat(args.out, skin, ['diffusemap aircraft/%s/%s' % (NAME, skin), 'roughness 1',
                                    'specularity 1'])
     write_paints(args.out)
     jacket, relief, shine = jacket_swatch()
@@ -1193,7 +1194,7 @@ def main():
     Image.fromarray(relief).save(os.path.join(args.out, 'gun_jacket_norm.png'), optimize=True)
     Image.fromarray(shine).save(os.path.join(args.out, 'gun_jacket_spec.png'), optimize=True)
     write_mat(args.out, 'gun_jacket', ['diffusemap aircraft/%s/gun_jacket' % NAME,
-                                       'normalmap aircraft/%s/gun_jacket_norm' % NAME, 'roughness 1', 'hardness 1.5',
+                                       'normalmap aircraft/%s/gun_jacket_norm' % NAME, 'roughness 1',
                                        'specularity 2', 'surface "alpha_test"'])
     write_dials(args.out)
 

@@ -29,7 +29,7 @@ TAPES = 1.8
 WOODS = (np.array((168.0, 138.0, 84.0), np.float32), np.array((128.0, 68.0, 30.0), np.float32))
 PROP = np.array((96.0, 48.0, 26.0), np.float32)
 TANK = np.array((92.0, 96.0, 98.0), np.float32)
-FINISH = (1.5, 1.0, 3.25)                                     # roughness, hardness, specularity: the old skin's last two
+FINISH = (1.5, 3.25)                                     # roughness and specularity: the old skin's last two
 
 COVER = 0.66                                                  # a wheel's cover reaches this far out, of its radius
 COVER_RADIUS = 0.27                                           # the cover's picture, in metres
@@ -38,11 +38,14 @@ RIBS = 0.38                                                   # the wings' rib s
 RIB = 2.2                                                     # a rib's height in texels at the wings' scale
 
 
-def material(folder, prefix, name, colour, height, shine, gloss, finish=FINISH):
+def material(folder, prefix, name, colour, height, shine, gloss, finish=FINISH, gain=1.0):
+    """`gain` is what the shine is multiplied by, with the exponent that the gloss gives, to make the specularmap's
+    reflectance."""
     name += SUFFIX
-    write_material(folder, prefix, name, colour, height, np.dstack((np.round(shine / 2) * 2,) * 3), gloss, finish)
+    shine = np.round(shine / 2) * 2 * gain * (8 / ((1 + finish[1] * gloss / 255) ** 4 + 2)) ** (1 / 2.2)
+    write_material(folder, prefix, name, colour, height, np.dstack((shine,) * 3), gloss, finish)
     with open(os.path.join(folder, name + '.mat'), 'w') as f:
-        f.write('{\n\tdiffusemap %s%s\n\troughness %g\n\thardness %g\n\tspecularity %g\n\tnormalmap %s%s_norm\n'
+        f.write('{\n\tdiffusemap %s%s\n\troughness %g\n\tspecularity %g\n\tnormalmap %s%s_norm\n'
                 '\tspecularmap %s%s_spec\n}\n' % ((prefix, name) + finish + (prefix, name, prefix, name)))
 
 
@@ -180,7 +183,7 @@ def tank(folder, prefix):
     cloud = noise((n, n), 40, 1918).astype(np.float32)
     fine = noise((n, n), 3, 1919).astype(np.float32)
     colour = TANK[None, None] * (1 + 0.04 * cloud + 0.015 * fine)[..., None]
-    material(folder, prefix, 'tank', colour, np.zeros((n, n), np.float32), 40 + 3 * cloud, 90, (1.0, 1.5, 2.0))
+    material(folder, prefix, 'tank', colour, np.zeros((n, n), np.float32), 40 + 3 * cloud, 90, (1.0, 2.0), gain=1.5)
 
 
 def propeller(folder, prefix):
@@ -198,7 +201,7 @@ def propeller(folder, prefix):
     tone = shade * (1 + 0.05 * grain * root + 0.03 * broad) * (1 - 0.25 * glue)
     colour = PROP[None, None] * tone[..., None]
     material(folder, prefix, 'propeller', colour, 0.1 * grain * root - 0.2 * glue, 28 * (1 + 0.04 * grain), 110,
-             (1.0, 1.5, 2.0))
+             (1.0, 2.0), gain=1.5)
 
 
 def tyre(folder, prefix):
@@ -206,7 +209,7 @@ def tyre(folder, prefix):
     n = 64
     cloud = noise((n, n), 12, 1920).astype(np.float32)
     colour = np.array((27.0, 27.0, 28.0), np.float32)[None, None] * (1 + 0.03 * cloud)[..., None]
-    material(folder, prefix, 'tyre', colour, np.zeros((n, n), np.float32), 16 + 0 * cloud, 60, (1.0, 1.0, 1.0))
+    material(folder, prefix, 'tyre', colour, np.zeros((n, n), np.float32), 16 + 0 * cloud, 60, (1.0, 1.0))
 
 
 def trim(folder, prefix):
@@ -215,7 +218,7 @@ def trim(folder, prefix):
     grain = noise((n, n), (1.0, 90), 1921).astype(np.float32)
     broad = noise((n, n), (20, 120), 1922).astype(np.float32)
     colour = np.array((76.0, 47.0, 28.0), np.float32)[None, None] * (1 + 0.06 * grain + 0.04 * broad)[..., None]
-    material(folder, prefix, 'trim', colour, 0.1 * grain, 30 * (1 + 0.04 * grain), 105, (1.0, 1.5, 2.0))
+    material(folder, prefix, 'trim', colour, 0.1 * grain, 30 * (1 + 0.04 * grain), 105, (1.0, 2.0), gain=1.5)
 
 
 def boss(folder, prefix):
@@ -251,7 +254,7 @@ def boss(folder, prefix):
     raised = np.where(face, np.maximum(bolts, nut), 0)
     height += 2.5 * raised
     colour = colour * (1 + 0.25 * raised)[..., None]
-    material(folder, prefix, 'boss', colour, height, shine, gloss, (1.0, 1.5, 2.0))
+    material(folder, prefix, 'boss', colour, height, shine, gloss, (1.0, 2.0), gain=1.5)
 
 
 def ply(folder, prefix):
@@ -260,7 +263,7 @@ def ply(folder, prefix):
     grain = noise((n, n), (1.0, 90), 1924).astype(np.float32)
     broad = noise((n, n), (20, 120), 1925).astype(np.float32)
     colour = np.array((112.0, 80.0, 48.0), np.float32)[None, None] * (1 + 0.05 * grain + 0.04 * broad)[..., None]
-    material(folder, prefix, 'ply', colour, 0.08 * grain, 22 * (1 + 0.04 * grain), 90, (1.0, 1.0, 2.0))
+    material(folder, prefix, 'ply', colour, 0.08 * grain, 22 * (1 + 0.04 * grain), 90, (1.0, 2.0))
 
 
 def lining(folder, prefix):
@@ -268,7 +271,7 @@ def lining(folder, prefix):
     n = 256
     weave = noise((n, n), 1, 1926).astype(np.float32)
     colour = 0.86 * LINEN[None, None] * (1 + 0.012 * weave)[..., None]
-    material(folder, prefix, 'lining', colour, 0.05 * weave, 12 + 0 * weave, 50, (1.0, 1.0, 1.0))
+    material(folder, prefix, 'lining', colour, 0.05 * weave, 12 + 0 * weave, 50, (1.0, 1.0))
 
 
 # Each livery: what its .skin says of it, and what it sets above.
@@ -309,4 +312,4 @@ def strut(folder, prefix):
     band = ridge(np.abs((along + 0.275) % 0.55 - 0.275), 0.016)[None, :] * np.ones((n, 1), np.float32)
     colour = np.array((142.0, 86.0, 38.0), np.float32)[None, None] * (1 + 0.06 * grain + 0.04 * broad)[..., None]
     colour = colour * (1 - band[..., None]) + np.array((30.0, 24.0, 20.0), np.float32) * band[..., None]
-    material(folder, prefix, 'strut', colour, 0.1 * grain + 0.6 * band, 28 * (1 - 0.6 * band), 100 - 40 * band, (1.0, 1.5, 2.0))
+    material(folder, prefix, 'strut', colour, 0.1 * grain + 0.6 * band, 28 * (1 - 0.6 * band), 100 - 40 * band, (1.0, 2.0), gain=1.5)

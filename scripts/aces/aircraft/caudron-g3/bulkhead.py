@@ -53,7 +53,6 @@ AIRCRAFT = {
 DIAL_MAT = """{
 	diffusemap aircraft/%(aircraft)s/%(name)s
 	roughness 0
-	hardness 2
 	specularity 2
 	normalmap aircraft/%(aircraft)s/%(name)s_norm
 	specularmap aircraft/%(aircraft)s/%(name)s_spec

@@ -6,6 +6,7 @@ _sys.path.insert(0, os.path.join(_ROOT, 'tools', 'aircraftfu'))
 from original import original   # the originals: the public folder, then aces-data-private
 _CLEAN = os.environ.get('ACES_CLEAN', os.path.join(os.environ.get('ACES_OUT', os.path.join(_ROOT, 'build', 'aircraft')), 'albatros-d3.clean'))   # paint.py's output
 from common import CLASSES, ridge, COAMING
+from acmaterials import DIELECTRIC
 
 AIRCRAFT = 'albatros-d3'
 
@@ -81,7 +82,7 @@ TEXTURES = {
     'spandau': dict(source='spandau.png', cls='gunmetal'),
 }
 
-UNIFORM = {'instruments': 0.6}
+UNIFORM = {'instruments': DIELECTRIC}
 
 # The cockpit's padded rim (`coming`, in a leather photograph of its own), in leather of its own
 # (acleather.py), as the rest of the fleet's: its bounds, in the OBJ's axes, are 0.638 to 1.394 m along,
@@ -89,13 +90,13 @@ UNIFORM = {'instruments': 0.6}
 RIMS = [dict(name='cockpit', material='leather', box=((0.62, 0.54, -0.40), (1.41, 0.85, 0.40)))]
 
 MATERIALS = [
-    (r'(fuse|wings1)(-[A-Za-z0-9_-]+)?', dict(hardness=2.0, specularity=1.5)),     # and their liveries'
-    (r'int-wood(-[A-Za-z0-9_-]+)?', dict(hardness=2.0, specularity=1.5)),          # and its liveries' (the wheels')
-    (r'spandau', dict(hardness=3.0, specularity=2.5)),
-    (r'instruments', dict(hardness=2.0, specularity=2.0, roughness=0.0)),
-    (r'ringsight', dict(hardness=1.0, specularity=2.0)),            # black (acringsight.py)
-    (r'gunbarrelholes', dict(hardness=2.5, specularity=2.0)),
+    (r'(fuse|wings1)(-[A-Za-z0-9_-]+)?', dict(specularity=1.5)),     # and their liveries'
+    (r'int-wood(-[A-Za-z0-9_-]+)?', dict(specularity=1.5)),          # and its liveries' (the wheels')
+    (r'spandau', dict(specularity=2.5)),
+    (r'instruments', dict(specularity=2.0, roughness=0.0)),
+    (r'ringsight', dict(specularity=2.0)),            # black (acringsight.py)
+    (r'gunbarrelholes', dict(specularity=2.0)),
     (r'engine|greygreen', {}),                                      # finishes.py's own, with their maps
-    (r'.*glass.*', dict(hardness=3.0, specularity=6.0, roughness=0.0)),
+    (r'.*glass.*', dict(specularity=6.0, roughness=0.0)),
     COAMING,
 ]

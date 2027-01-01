@@ -1,5 +1,6 @@
 """The Fokker E.III: what each of its parts is made of, and how each looks. See acsurfaces.py."""
 from common import CLASSES, RIDGE, COAMING
+from acmaterials import DIELECTRIC
 
 AIRCRAFT = 'fokker-e3'
 
@@ -62,18 +63,18 @@ SKINS = {
                     rules=[(r'/(face|marques)$', 'gauge'), (r'/tour$', 'fittings'), (r'.', 'interior')]),
 }
 
-UNIFORM = {k: 0.6 for k in ('alt', 'asi', 'tach', 'turn')}
+UNIFORM = {k: DIELECTRIC for k in ('alt', 'asi', 'tach', 'turn')}
 
 # The cockpit's padded front (eiii/protection), in leather of its own (acleather.py).
 RIMS = [dict(name='cockpit', material='texture', skin='texture', objects=r'/protection$')]
 
 MATERIALS = [
-    (r'texture', dict(hardness=2.0, specularity=1.5)),
-    (r'interior|panel|compass', dict(hardness=2.0, specularity=1.5)),
+    (r'texture', dict(specularity=1.5)),
+    (r'interior|panel|compass', dict(specularity=1.5)),
     # written whole by aircraft/fokker-e3/finishes.py, with their finishes: left as they are
     (r'cowl|band|linen|lining|floor|propeller|gunsteel|tube', {}),
     # the dials' faces and the glass are flat: a roughness of 0, which a rebuild must not raise
-    (r'alt|asi|tach|turn', dict(hardness=2.0, specularity=2.0, roughness=0.0)),
-    (r'.*glass.*', dict(hardness=3.0, specularity=6.0, roughness=0.0)),
+    (r'alt|asi|tach|turn', dict(specularity=2.0, roughness=0.0)),
+    (r'.*glass.*', dict(specularity=6.0, roughness=0.0)),
     COAMING,
 ]

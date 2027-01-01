@@ -692,11 +692,11 @@ LIVERIES = {
 }
 
 MATERIALS = {
-    'envelope': '{\n\tdiffusemap mapobjects/balloon/envelope\n\tnormalmap mapobjects/balloon/envelope_norm\n\troughness 0.6\n\thardness 0\n\tspecularity 0.163265\n}\n',
-    'envelope_team1': '{\n\tdiffusemap mapobjects/balloon/envelope_team1\n\tnormalmap mapobjects/balloon/envelope_norm\n\troughness 0.6\n\thardness 0\n\tspecularity 0.163265\n}\n',
-    'envelope_team2': '{\n\tdiffusemap mapobjects/balloon/envelope_team2\n\tnormalmap mapobjects/balloon/envelope_norm\n\troughness 0.6\n\thardness 0\n\tspecularity 0.163265\n}\n',
-    'basket': '{\n\tdiffusemap mapobjects/balloon/basket\n\troughness 0\n\thardness 0\n\tspecularity 0.163265\n}\n',
-    'parachute': '{\n\tdiffusemap mapobjects/balloon/parachute\n\troughness 0\n\thardness 0\n\tspecularity 0.163265\n}\n',
+    'envelope': '{\n\tdiffusemap mapobjects/balloon/envelope\n\tnormalmap mapobjects/balloon/envelope_norm\n\troughness 0.6\n\tspecularity 0.163265\n}\n',
+    'envelope_team1': '{\n\tdiffusemap mapobjects/balloon/envelope_team1\n\tnormalmap mapobjects/balloon/envelope_norm\n\troughness 0.6\n\tspecularity 0.163265\n}\n',
+    'envelope_team2': '{\n\tdiffusemap mapobjects/balloon/envelope_team2\n\tnormalmap mapobjects/balloon/envelope_norm\n\troughness 0.6\n\tspecularity 0.163265\n}\n',
+    'basket': '{\n\tdiffusemap mapobjects/balloon/basket\n\troughness 0\n\tspecularity 0.163265\n}\n',
+    'parachute': '{\n\tdiffusemap mapobjects/balloon/parachute\n\troughness 0\n\tspecularity 0.163265\n}\n',
 }
 
 
@@ -718,6 +718,7 @@ def main():
     for name, text in MATERIALS.items():
         with open(os.path.join(args.out, name + '.mat'), 'w') as f:
             f.write(text)
+        Image.new('L', (8, 8), 0).save(os.path.join(args.out, name + '_spec.jpg'), quality=95)  # no highlight: black
     print('balloon.obj: %d vertices, %d triangles' % (len(b.v), b.triangles()))
     print('parachute.obj: %d vertices, %d triangles' % (len(p.v), p.triangles()))
 

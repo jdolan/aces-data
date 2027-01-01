@@ -8,16 +8,18 @@ pins where the paint draws them (Jay, 25 December: the normal maps had next to n
 
     varnish.py
 
-acdetail.py writes each fuselage material with a hardness of 1, over a specular map made for wood. The hardness is
-raised here, after the build, as the Albatros D.Va's varnish.py does: the flying D.II replica's plywood has a broad
-satin sheen (photos/albatros-d1, tval-d2-zk-jnb-cavit-51008317136.jpg). Run with Python's -I. A rerun changes nothing.
+acdetail.py writes each fuselage material with the specularity of its sharpest highlight, over a specular map made for
+wood. The varnished ones are guarded here, after the build, as the Albatros D.Va's varnish.py does: the flying D.II
+replica's plywood has a broad satin sheen (photos/albatros-d1, tval-d2-zk-jnb-cavit-51008317136.jpg), which a
+specularity of 1.0 gives at the old sheen's peak, normalized by (p + 2) / 8, and which acdetail.py's already exceeds.
+Run with Python's -I. A rerun changes nothing.
 """
 import os, re, sys
 import numpy as np
 from PIL import Image
 from scipy import ndimage
 
-HARDNESS = '3.0'
+SPECULARITY = 1.0
 # The relief as the engine draws it, for every fuselage material: at the recipe's 2 the wood's grain glinted white
 # along the sunlit top of the fuselage and on the propeller, where the photographs show an even sheen.
 ROUGHNESS = '0.8'
@@ -53,9 +55,13 @@ relief()
 for name in VARNISHED + PAINTED:
     path = os.path.join(FOLDER, name + '.mat')
     text = out = open(path).read()
-    for key, value in ((('roughness', ROUGHNESS), ('hardness', HARDNESS)) if name in VARNISHED else (('roughness', ROUGHNESS),)):
-        out, n = re.subn(r'(?m)^(\s*%s\s+)\S+' % key, lambda m: m.group(1) + value, out)
+    out, n = re.subn(r'(?m)^(\s*roughness\s+)\S+', lambda m: m.group(1) + ROUGHNESS, out)
+    if n != 1:
+        sys.exit('%s: no roughness to set' % path)
+    if name in VARNISHED:
+        out, n = re.subn(r'(?m)^(\s*specularity\s+)(\S+)',
+                         lambda m: m.group(1) + ('%g' % max(float(m.group(2)), SPECULARITY)), out)
         if n != 1:
-            sys.exit('%s: no %s to set' % (path, key))
+            sys.exit('%s: no specularity to set' % path)
     if out != text:
         open(path, 'w').write(out)

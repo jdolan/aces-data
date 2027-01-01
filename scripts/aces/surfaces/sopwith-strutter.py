@@ -6,6 +6,7 @@ skins' atlas.json records the bands, which REGIONS classes by rectangle. Its sou
 themselves: the maker's khaki paint and markings, laid by place."""
 import json, os
 from common import CLASSES, ridge
+from acmaterials import DIELECTRIC
 
 AIRCRAFT = 'sopwith-strutter'
 
@@ -20,7 +21,7 @@ CLASSES = dict(CLASSES,
                # the maker's paint is soft: raised as relief at the fleet's strength it is a smeared weave
                fabric=dict(CLASSES['fabric'], detail=3.0),
                leather=dict(colour=(140, 70, 40), about='the coamings and the seat: leather; a grain', detail=8.0,
-                            spec=0.3, grime=0.4))
+                            reflectance=DIELECTRIC, grime=0.4))
 
 # Each band of the conversion's atlases, classed by its rectangle.
 ATLAS = json.load(open(os.path.join(SOURCE, 'atlas.json')))
@@ -53,18 +54,18 @@ SKINS = {
 }
 
 MATERIALS = [
-    (r'wings|fuselage|tail(-[a-z0-9]+)?', dict(hardness=2.0, specularity=1.5)),
-    (r'fittings|parabellum|iron|alloy|brass|gun', dict(hardness=2.0, specularity=2.0)),
-    (r'dials', dict(hardness=2.5, specularity=3.0)),
+    (r'wings|fuselage|tail(-[a-z0-9]+)?', dict(specularity=1.5)),
+    (r'fittings|parabellum|iron|alloy|brass|gun', dict(specularity=2.0)),
+    (r'dials', dict(specularity=3.0)),
     (r'glass', dict()),                       # the windscreen, blended, as an aircraft's glass is
     # the engine's, cowling's, wheels' and propeller's own, which aircraft/sopwith-strutter/metals.py writes whole,
     # last: the same values
-    (r'cylinder', dict(roughness=1.0, hardness=1.5, specularity=2.0)),
-    (r'cowl', dict(roughness=0.5, hardness=1.25, specularity=2.0)),
-    (r'cabin', dict(roughness=1.0, hardness=1.0, specularity=1.5)),
-    (r'tyre', dict(roughness=1.0, hardness=0.6, specularity=1.0)),
-    (r'cover|paint', dict(roughness=1.0, hardness=1.0, specularity=1.25)),
-    (r'steel', dict(roughness=0.7, hardness=1.0, specularity=1.5)),
-    (r'gunstock', dict(roughness=1.0, hardness=1.0, specularity=2.5)),
-    (r'propeller', dict(roughness=0.75, hardness=1.0, specularity=3.0)),
+    (r'cylinder', dict(roughness=1.0, specularity=2.0)),
+    (r'cowl', dict(roughness=0.5, specularity=2.0)),
+    (r'cabin', dict(roughness=1.0, specularity=1.5)),
+    (r'tyre', dict(roughness=1.0, specularity=1.0)),
+    (r'cover|paint', dict(roughness=1.0, specularity=1.25)),
+    (r'steel', dict(roughness=0.7, specularity=1.5)),
+    (r'gunstock', dict(roughness=1.0, specularity=2.5)),
+    (r'propeller', dict(roughness=0.75, specularity=3.0)),
 ]

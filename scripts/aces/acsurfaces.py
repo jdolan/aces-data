@@ -36,14 +36,14 @@ normal map (`authored`), that map's slopes, smoothed and raised, take the place 
 - weave and grain: generated linen and wood grain, laid along the texture. A skin whose recipe names
   its `diffuse` source (the upscale its diffuse map was made from) has its diffuse map remade from it
   with the same weave and grain laid faintly into its colour.
-A specular map is each class's base value, varied by the texture's grime: where the paint is darker
-than its surroundings, less shine. The engine scales it by the material's hardness; its specularity
-(how tight the highlight) is the material's, one for all of a skin.
+A specular map is each class's reflectance, varied by the texture's grime: where the paint is darker
+than its surroundings, less shine. It is the surface's reflectance at normal incidence, sRGB-encoded, in real
+values (acmaterials.DIELECTRIC for paint, dope, varnish, wood, leather, rubber and glass, 0.04 linear; STEEL
+0.55, ALUMINIUM 0.9); the material's specularity, one for all of a skin, is how tight the highlight.
 
 A texture that one class covers (TEXTURES) takes its relief from its own source and its shine from
 the class; one of flat colours or printed faces (UNIFORM) takes a specular map of one value. Every map
-is written at its texture's own size, which the engine expects. MATERIALS sets each .mat's hardness and
-specularity, and gives a tinted texture (brushed_alloy_ccb24c, which ac2obj.py writes for a coloured
+is written at its texture's own size, which the engine expects. MATERIALS sets each .mat's specularity, and gives a tinted texture (brushed_alloy_ccb24c, which ac2obj.py writes for a coloured
 material) its untinted one's maps. A material with a normal map takes the recipe's ROUGHNESS (1 if it
 has none), or its MATERIALS rule's own `roughness`: the engine multiplies the map's slopes by it, as
 the D.VII's hand-made maps take 8. PAINTS repaints a rectangle of a skin one colour, in its source and
@@ -54,7 +54,7 @@ the specular map are made from the marked paint, and the weave is laid over the 
 
 A layered aircraft, one whose clean skins src/aces/aircraft/<aircraft>/ keeps (acdetail.py), has the
 maps of those skins written there, as their clean relief, and no specular map: acdetail.py lays its
-detail over them and writes the shipped maps, and each such material's specular map, hardness and
+detail over them and writes the shipped maps, and each such material's specular map and
 specularity. A remade diffuse map is its clean skin there, too.
 
 Convention: tangent space, red along +u, green down the image (Quetoo's OBJ loader negates v), no
@@ -931,7 +931,7 @@ def build_skin(recipe, name, directory, faces, record):
         if not m.any():
             continue
         cs = recipe.CLASSES[cls]
-        sp[m] = (cs['spec'] * grime(rgb, m, cs.get('grime', 0.35)))[m]
+        sp[m] = (cs['reflectance'] * grime(rgb, m, cs.get('grime', 0.35)))[m]
     sp = pad(sp, used)
     if out_dir == directory:
         write_spec(np.clip(sp, 0, 1), os.path.join(directory, name + '_spec.jpg'))
@@ -999,7 +999,7 @@ def build_texture(recipe, name, spec, directory, record):
         write_normal(sx, sy, os.path.join(out_dir, name + '_norm.jpg'))
         t = tilt_degrees(sx, sy)
         out.update(tilt_mean=round(float(t.mean()), 2), tilt_p95=round(float(np.percentile(t, 95)), 2))
-    sp = cs['spec'] * grime(rgb, m, cs.get('grime', 0.35))
+    sp = cs['reflectance'] * grime(rgb, m, cs.get('grime', 0.35))
     if out_dir == directory:
         write_spec(np.clip(sp, 0, 1), os.path.join(directory, name + '_spec.jpg'))
     out.update(spec_mean=round(float(sp.mean()), 3), source=spec['source'], cls=spec['cls'])
@@ -1023,7 +1023,7 @@ def build_uniform(recipe, name, value, directory, record):
 
 
 def write_mats(recipe, directory, record):
-    """Each .mat's normal and specular maps, its roughness and its hardness and specularity, from
+    """Each .mat's normal and specular maps, its roughness and its specularity, from
     MATERIALS: the first pattern that matches its name, and the recipe's ROUGHNESS. Every other key is
     left alone, and a rule of no values leaves its material as it is: one borrowed from another aircraft,
     which that aircraft's own recipes made."""
@@ -1057,13 +1057,11 @@ def write_mats(recipe, directory, record):
         body = am.set_key(body, 'roughness', am.fmt(rough))
         if not layered:
             # a layered skin's shine is its specular map's, which acdetail.py writes with them
-            body = am.set_key(body, 'hardness', am.fmt(rule['hardness']))
             body = am.set_key(body, 'specularity', am.fmt(rule['specularity']))
         out = text[:blocks[0].start(1)] + body + text[blocks[0].end(1):]
         if out != text:
             open(path, 'w').write(out)
-        record.setdefault('materials', {})[name] = dict({k: rule[k] for k in ('hardness', 'specularity')},
-                                                        roughness=rough)
+        record.setdefault('materials', {})[name] = dict(specularity=rule['specularity'], roughness=rough)
 
 
 # ---------------------------------------------------------------------------------------------

@@ -634,7 +634,7 @@ def crop_dials(models, out, cockpit):
             to = px[i] - p[:2] + (x, y)
             uv[at[i]] = np.stack([to[:, 0] / width, 1 - to[:, 1] / sheet.height], -1)
     save_jpeg(np.array(sheet), os.path.join(out, DIALS + '.jpg'))
-    write_mat(out, DIALS, ['diffusemap aircraft/%s/%s' % (NAME, DIALS), 'roughness 0', 'hardness 2', 'specularity 2'])
+    write_mat(out, DIALS, ['diffusemap aircraft/%s/%s' % (NAME, DIALS), 'roughness 0', 'specularity 2'])
     return [t._replace(uv=uv[k]) if k in uv else t for k, t in enumerate(cockpit)]
 
 
@@ -965,7 +965,7 @@ def main():
     # The materials: each skin's (acsurfaces.py and acdetail.py write their maps and values), and the
     # Dr.I's for the cockpit.
     for skin in SKINS:
-        write_mat(args.out, skin, ['diffusemap aircraft/%s/%s' % (NAME, skin), 'roughness 1', 'hardness 1',
+        write_mat(args.out, skin, ['diffusemap aircraft/%s/%s' % (NAME, skin), 'roughness 1',
                                    'specularity 1'])
     borrowed = sorted({t.material for t in cockpit})
     copy_materials(models, args.out, [m for m in borrowed if m != DIALS and '/' not in m])

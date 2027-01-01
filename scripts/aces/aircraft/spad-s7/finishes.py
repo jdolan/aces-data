@@ -44,8 +44,8 @@ X, UP, ACROSS = 0, 1, 2                         # an OBJ's axes: toward the nose
 CAST, BLUED, RUBBER = 'materials/casting', 'materials/gunsteel', 'materials/rubber'
 BAY = 1.62                                      # the fuselage forward of this is the engine's metal panels
 COVER = 0.262                                   # a wheel's cover reaches this far from its axle; the tyre lies beyond
-LINEN = (1.0, 1.0, 1.5)                         # the covers' finish: roughness, hardness, specularity
-EXHAUST = (1.0, 1.0, 1.5)
+LINEN = (1.0, 1.5)                         # the covers' finish: roughness and specularity
+EXHAUST = (1.0, 1.5)
 PIPE = 0.25                                     # metres to one repeat of the exhaust's tile
 
 
@@ -132,7 +132,8 @@ def linen():
     broad, weave = noise((size, size), 40, 1916), noise((size, size), 0.8, 1917)
     tone = 1 + 0.03 * broad + 0.012 * weave - 0.05 * np.clip((radius - 0.55) / 0.4, 0, 1) ** 2
     colour = np.array(COVER_COLOUR) * tone[..., None]
-    write_material(FOLDER, M, 'linen', colour, 0.06 * weave, np.full((size, size, 3), 28.0), 60, LINEN)
+    # the shine is a reflectance
+    write_material(FOLDER, M, 'linen', colour, 0.06 * weave, np.full((size, size, 3), 33.6), 60, LINEN)
 
 
 def exhaust():
@@ -142,7 +143,8 @@ def exhaust():
     fine, broad = noise((size, size), 1.5, 1918), noise((size, size), 40, 1919)
     colour = np.array(PIPE_COLOUR) * (1 + 0.025 * fine + 0.03 * broad)[..., None]
     shine = 30 * (1 + 0.04 * broad)
-    write_material(FOLDER, M, 'exhaust', colour, 0.05 * fine, np.dstack((shine,) * 3), 120, EXHAUST)
+    # the shine is a reflectance
+    write_material(FOLDER, M, 'exhaust', colour, 0.05 * fine, np.dstack((shine * 0.885,) * 3), 120, EXHAUST)
 
 
 def wire():
@@ -150,7 +152,8 @@ def wire():
     size = 256
     fine = noise((size, size), 1.5, 1922)
     colour = np.array(WIRE_COLOUR) * (1 + 0.03 * fine)[..., None]
-    write_material(FOLDER, M, 'wire', colour, 0.02 * fine, np.dstack((60 * (1 + 0 * fine),) * 3), 150, (1.0, 1.5, 2.0))
+    # the shine is a reflectance (carries the finish's old gain of 1.5)
+    write_material(FOLDER, M, 'wire', colour, 0.02 * fine, np.dstack((60 * (1 + 0 * fine) * 0.903,) * 3), 150, (1.0, 2.0))
 
 
 def legs():
@@ -159,7 +162,8 @@ def legs():
     fine, broad = noise((size, size), 1.5, 1920), noise((size, size), 50, 1921)
     colour = np.array(LEG_COLOUR) * (1 + 0.015 * fine + 0.03 * broad)[..., None]
     shine = 46 * (1 + 0.04 * broad)
-    write_material(FOLDER, M, 'legs', colour, 0.03 * fine, np.dstack((shine,) * 3), 140, (1.0, 1.5, 2.0))
+    # the shine is a reflectance (carries the finish's old gain of 1.5)
+    write_material(FOLDER, M, 'legs', colour, 0.03 * fine, np.dstack((shine * 0.960,) * 3), 140, (1.0, 2.0))
 
 
 PLY = 0.02                                      # the propeller's plies, in metres
@@ -215,7 +219,10 @@ def propeller(paths):
     shine[bore] = 40
     ring = plate & (np.abs(radius - 0.094) < 0.003)
     colour[ring] *= 0.6
-    write_material(FOLDER, M, 'propeller', colour, height, np.dstack((shine,) * 3), gloss, (0.75, 1.25, 3.0))
+    # the shine is a reflectance (carries the finish's old gain of 1.25)
+    write_material(FOLDER, M, 'propeller', colour, height, (np.dstack((shine,) * 3)) *
+                       np.expand_dims(1.25 * (8 / ((1 + 3 * gloss / 255) ** 4 + 2)) ** (1 / 2.2), -1),
+                   gloss, (0.75, 3.0))
 
 
 # ---- laying faces on the new materials

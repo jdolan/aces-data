@@ -97,7 +97,7 @@ def paint():
     spec[..., :3] = np.round(96 + 14 * mottle)[..., None]
     spec[..., 3] = 150
     Image.fromarray(spec, 'RGBA').save(base + '_spec.png')
-    open(base + '.mat', 'w').write('{\n\tdiffusemap aircraft/albatros-d5/greygreen\n\troughness 1\n\thardness 1.5\n'
+    open(base + '.mat', 'w').write('{\n\tdiffusemap aircraft/albatros-d5/greygreen\n\troughness 1\n'
                                    '\tspecularity 3\n\tnormalmap aircraft/albatros-d5/greygreen_norm\n'
                                    '\tspecularmap aircraft/albatros-d5/greygreen_spec\n}\n')
 

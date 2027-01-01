@@ -1,5 +1,6 @@
 """The SPAD VII: what each of its parts is made of, and how each looks. See acsurfaces.py."""
 from common import CLASSES, ridge, COAMING
+from acmaterials import DIELECTRIC
 
 AIRCRAFT = 'spad-s7'
 
@@ -68,20 +69,20 @@ SKINS = {
     'seat': dict(source='Interior/Seat/seat.png', material='aircraft/spad-s7/seat', rules=[(r'.', 'interior')]),
 }
 
-UNIFORM = {k: 0.6 for k in ('alt', 'divers', 'fuelselector', 'pump', 'turn')}
+UNIFORM = {k: DIELECTRIC for k in ('alt', 'divers', 'fuelselector', 'pump', 'turn')}
 
 # The cockpit's padded rim (interior/inttour), in leather of its own (acleather.py).
 RIMS = [dict(name='cockpit', material='interior', box=((0.94, 0.55, -0.34), (1.59, 0.67, 0.34)))]
 
 MATERIALS = [
     # the fabric and the cockpit as Jay saved them from the aircraft viewer
-    (r'texture(-[A-Za-z0-9_-]+)?', dict(roughness=1.5, hardness=1.0, specularity=3.25)),
-    (r'interior', dict(roughness=1.5, hardness=1.0, specularity=2.0)),
-    (r'panel|seat', dict(hardness=2.0, specularity=1.5)),
+    (r'texture(-[A-Za-z0-9_-]+)?', dict(roughness=1.5, specularity=3.25)),
+    (r'interior', dict(roughness=1.5, specularity=2.0)),
+    (r'panel|seat', dict(specularity=1.5)),
     # written whole by aircraft/spad-s7/finishes.py and cowl.py, with their finishes: left as they are
     (r'cowl|legs|wire|exhaust|linen|propeller|boards', {}),
     # the dials' faces and the glass are flat: a roughness of 0, which a rebuild must not raise
-    (r'alt|divers|fuelselector|pump|turn', dict(hardness=2.0, specularity=2.0, roughness=0.0)),
-    (r'.*glass.*', dict(hardness=3.0, specularity=6.0, roughness=0.0)),
+    (r'alt|divers|fuelselector|pump|turn', dict(specularity=2.0, roughness=0.0)),
+    (r'.*glass.*', dict(specularity=6.0, roughness=0.0)),
     COAMING,
 ]

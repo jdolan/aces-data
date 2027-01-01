@@ -911,7 +911,8 @@ def cars_skin(finish):
         high[y0:y0 + h, x0:x0 + w] = hi
         shine[y0:y0 + h, x0:x0 + w] = sh
     high = ndimage.gaussian_filter(high, 0.7)
-    write_material(OUT, 'aircraft/%s/' % NAME, 'cars', rgb, high, shine, 120, finish)
+    # the shine is a reflectance
+    write_material(OUT, 'aircraft/%s/' % NAME, 'cars', rgb, high, shine * 1.086, 120, finish)
 
 
 def cabin_skin():
@@ -964,7 +965,8 @@ def cabin_skin():
     rgb[:] = np.where((v < 0.43)[..., None], wall, np.where((v < 0.71)[..., None], boards, cloth))
     hi[:] = np.where(v < 0.43, 0.8 * frame + 0.4 * rivet, np.where(v < 0.71, -0.6 * near(board, 0.008), 0.7 * arch))
     shine[:] = np.where(v < 0.43, 8 + 14 * frame, np.where(v < 0.71, 6, 5 + 14 * arch))
-    write_material(OUT, 'aircraft/%s/' % NAME, 'cabin', rgb, ndimage.gaussian_filter(hi, 0.8), shine, 80, (1.0, 1.0, 1.0))
+    # the shine is a reflectance
+    write_material(OUT, 'aircraft/%s/' % NAME, 'cabin', rgb, ndimage.gaussian_filter(hi, 0.8), shine * 1.241, 80, (1.0, 1.0))
 
 
 def small_skins():
@@ -976,12 +978,13 @@ def small_skins():
     tone = np.where(ply % 2 == 0, 1.0, 1.18) * (1 + 0.05 * np.sin(ply * 2.4))
     grain = 1 + 0.07 * noise((W, W), (4, 90)) + 0.04 * noise((W, W), (2, 40))
     wood = np.array((46, 29, 18), np.float32) * (tone * grain * (1 - 0.18 * near(edge, 0.06)))[..., None]
-    write_material(OUT, 'aircraft/%s/' % NAME, 'wood', wood, 0.15 * noise((W, W), (4, 90)), np.full((W, W), 40, np.float32),
-                   150, (1.0, 1.5, 2.0))
+    # the shine is a reflectance (carries the finish's old gain of 1.5)
+    write_material(OUT, 'aircraft/%s/' % NAME, 'wood', wood, 0.15 * noise((W, W), (4, 90)), (np.full((W, W), 40, np.float32)) * 0.903,
+                   150, (1.0, 2.0))
 
 
 def material(name, normal=False, roughness=2, specularity=1.0):
-    lines = ['diffusemap aircraft/%s/%s' % (NAME, name), 'roughness %g' % roughness, 'hardness 1.5',
+    lines = ['diffusemap aircraft/%s/%s' % (NAME, name), 'roughness %g' % roughness,
              'specularity %g' % specularity]
     if normal:
         lines.append('normalmap aircraft/%s/%s_norm' % (NAME, name))
@@ -1028,21 +1031,22 @@ def main():
     # the default is L 30 as she was delivered in 1916: clear-doped cotton all over, the cross and a dark number on
     # the bare cloth. The hull below the widest line is a material of its own, wearing the same picture, so that a
     # livery can dope it.
-    cotton = fabric('hull', COTTON, -0.16, (1.0, 1.5, 0.8), 36, 90)
+    # the shines are reflectances
+    cotton = fabric('hull', COTTON, -0.16, (1.0, 0.8), 68.7, 90)
     for end in ('.mat', '_norm.jpg', '_spec.png'):        # its maps are found by the material's name
         shutil.copyfile(os.path.join(OUT, 'hull' + end), os.path.join(OUT, 'hull_lower' + end))
-    markings_skin('markings', cotton, (1.0, 1.5, 0.8), 90, None, (30, 30, 32))
-    fins_skin('fins', COTTON, (1.0, 1.5, 0.8), 36, 90, None)
+    markings_skin('markings', cotton, (1.0, 0.8), 90, None, (30, 30, 32))
+    fins_skin('fins', COTTON, (1.0, 0.8), 68.7, 90, None)
     # the livery of the night raiders of 1917: dull black dope from the keel to above the widest line, and the fins
-    black = fabric('hull_black', DOPE, 0.22, (1.0, 1.5, 0.6), 14, 110)
-    markings_skin('markings-black', black, (1.0, 1.5, 0.6), 110)
-    fins_skin('fins-black', DOPE, (1.0, 1.5, 0.6), 14, 110)
+    black = fabric('hull_black', DOPE, 0.22, (1.0, 0.6), 27.2, 110)
+    markings_skin('markings-black', black, (1.0, 0.6), 110)
+    fins_skin('fins-black', DOPE, (1.0, 0.6), 27.2, 110)
     with open(os.path.join(OUT, 'black.skin'), 'w') as f:
         f.write('# The L 30 as the night raiders of 1917 were doped: dull black from the keel to above the widest line '
                 'and over the fins, the cotton left clear on top, with the cross on a pale field and a pale number.\n')
         for old, new in (('hull_lower', 'hull_black'), ('markings', 'markings-black'), ('fins', 'fins-black')):
             f.write('aircraft/%s/%s,aircraft/%s/%s\n' % (NAME, old, NAME, new))
-    cars_skin((1.0, 1.0, 1.0))
+    cars_skin((1.0, 1.0))
     cabin_skin()
     small_skins()
     with open(os.path.join(OUT, 'model.cfg'), 'w') as f:
