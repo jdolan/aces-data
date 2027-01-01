@@ -9,14 +9,18 @@ all that is drawn is the same on both sides. No O/400 survives; what is drawn re
 
 - the ribs are where wings.py paints their tapes, 0.33 m apart on the wings and 0.25 m on the tail, fins and rudders.
   That pitch is the painter's, from the model; no drawing was to hand. A period photograph (o400-mechanics.jpg, looked
-  at only) shows the lower wing from beneath as smooth, its ribs hardly seen: the sag is SAG of the fighters', as the
-  AEG's, with a tape over each rib. The fins' and rudders' ribs are lines, a quarter as deep.
+  at only) shows the lower wing from beneath as smooth, its ribs hardly seen: the sag is SAG of the fighters' (NOTES.md says
+  why), with a tape over each rib. The fins' and rudders' ribs are lines, a quarter as deep.
 - ailerons and elevators lie in their wing's and tailplane's charts: each hinge is open, a groove, and the cloth is
   taut along it.
-- fuselage: linen over a wire-braced frame, taut and smooth: no frame, longeron or stringer is drawn, only the laced
-  seam along the middle of the top and the underside, where the paint has it. Forward of PLY it is plywood, as
-  wartime.py paints it and as the same photograph shows the nose: a hard, flat panel with one upright joint. The
+- fuselage: linen over a wire-braced frame. A second period photograph (o400-bomber.jpg) shows the uprights faintly
+  through the cloth of the rear fuselage: the uprights stand at wartime.py's stations, 0.62 m apart, and the
+  longerons along its edges, the cloth taut between them and FRAMES of a wing's sag deep; no stringers. The laced
+  seam runs along the middle of the top and the underside, where the paint has it. Forward of PLY it is plywood, as
+  wartime.py paints it and as the first photograph shows the nose: a hard, flat panel with one upright joint. The
   joints are the three that the paint has, each a fine groove; the colour is left as it is there.
+- `exhaust` is burnt steel, not bare: it carries no metal flag, and reflects as a dull coat does (0.04), as
+  fittings.py now writes it.
 
 Each skin is shaded once, lightly: a stamp (relief.json) says which are done, and a second run changes nothing. The
 roundels and the rudders' stripes keep their colours. The maps are made for `roughness 1`; each material keeps the
@@ -24,6 +28,7 @@ specularity that it has.
 """
 import json, os, re, sys
 import numpy as np
+from PIL import Image
 from scipy import ndimage
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -46,14 +51,22 @@ LOWER, LOWER_ROOT = tuple(round(0.05 + 0.33 * k, 3) for k in range(32)) + (10.55
 TAILPLANE = tuple(0.25 * k for k in range(12)) + (2.96, )
 ACROSS = tuple(0.25 * k for k in range(-8, 13))     # up the fins and the rudders
 STEP = 1.4                              # the tape, against the fighters': the Gotha's
-SAG = 0.5                               # the sag, against the fighters': the AEG's, see NOTES.md
+SAG = 0.65                              # the sag, against the fighters': see NOTES.md
 SLOPE = 0.0139 * SAG                    # a bay's sag over its width
 TAPE = 0.020                            # as wide as the paint has them
 HINGE = 0.004                           # an open hinge's groove, as deep, 2 texels wide
 LEVEL = 0.5                             # the upper wing is above this, the lower below
 PLY = 5.87                              # the fuselage is plywood ahead of this (wartime.py's), and linen behind
 JOINTS = (5.87, 7.64, 8.36)             # the plywood's joints, round the fuselage, where the paint has them
+UPRIGHTS = tuple(round(-8.84 + 0.62 * k, 2) for k in range(24)) + (PLY, )      # the frames under the linen
+FRAMES = 0.15                           # the linen's sag between them, against a fighter's wing's
+# the fuselage's upper and lower edges from abeam, by station, and its half width from above (wartime.py's)
+TOP = ((-9.6, 0.37), (-8.84, 0.38), (2.01, 0.40), (4.59, 0.41), (5.87, 0.37))
+BOTTOM = ((-9.6, -0.09), (-8.84, -0.12), (2.01, -1.64), (4.59, -1.68), (5.87, -1.61))
+HALF = ((-9.6, 0.5), (-8.84, 0.54), (2.01, 0.65), (4.59, 0.71), (5.87, 0.70))
+LONGERON = 0.045                        # a longeron lies this far in from the edge
 LACED = (1.5, PLY)                      # the laced seam along the middle: as far forward on the top, and underneath
+DULL = 56 / 255.0                       # a reflectance of 0.04, as the specular map stores it
 ENGINES = 2.4                           # the engines stand this far out
 
 
@@ -142,10 +155,23 @@ def hull(b, fl, spec):
     joint = band(al.to_stations(x, JOINTS)[0], 0.004, 0.004) * (side | top | belly)
     lace = band(z, 0.004, 0.004) * ((top & (x < LACED[0])) | (belly & (x < LACED[1])))
     h = -0.0006 * joint - 0.0005 * lace
+
+    # the linen over the uprights and the longerons: taut at each, hanging a little between
+    linen = (side | top | belly) & (x < PLY)
+    along = lambda table: np.interp(x, [s for s, _ in table], [v for _, v in table])
+    rail = np.where(side, np.minimum(np.abs(y - (along(TOP) - LONGERON)), np.abs(y - (along(BOTTOM) + LONGERON))),
+                    np.abs(np.abs(z) - (along(HALF) - LONGERON)))
+    d, bay = al.to_stations(x, UPRIGHTS)
+    t = np.clip(d / (bay / 2), 0, 1)
+    sag = (1 - (1 - t) ** 2) * smoothstep(0.0, 0.12, rail) * linen
+    depth = 0.0139 * FRAMES * bay * al.CLOTH
+    stood = np.maximum(np.exp(-(d / 0.016) ** 2), np.exp(-(rail / 0.016) ** 2)) * linen
+    h = h - depth * sag + 0.10 * depth * stood
+    sag = sag.astype(np.float32)
     grimy = np.where(belly, 0.3, 0.0).astype(np.float32)
     # the paint has the joints and the lacing: they are not drawn again in the colour
     K = dict(ply=none, metal=ply, plain=none, fabric=b.inside & ~ply, under=belly, upright=side, joint=joint,
-             pins=zero, studs=zero, edges=zero, tape=zero, hollow=zero, crest=zero, gap=zero, handled=zero,
+             pins=zero, studs=zero, edges=zero, tape=zero, hollow=sag, crest=zero, gap=zero, handled=zero,
              grimy=grimy, tone=zero, joints_drawn=np.ones(x.shape, np.float32))
     return finished(b, fl, K, h, spec, ply)
 
@@ -154,6 +180,22 @@ def finished(b, fl, K, h, spec, sharp):
     gloss, refl, shade = al.finish(b, fl, K, (1 + spec) ** 4)
     (sx, sy), refl, alpha, shade = al.maps(b, h, gloss, refl, shade, spec, sharp=sharp)
     return tuple(a.astype(np.float32) for a in (sx, sy, refl, alpha, shade))
+
+
+def exhaust(directory):
+    """The exhaust pipes are burnt steel, not bare: no flag, and a dull coat's reflectance in place of a metal's."""
+    path = os.path.join(directory, 'exhaust.mat')
+    text = open(path).read()
+    if 'surface "metal"' in text:
+        with open(path, 'w') as f:
+            f.write(''.join(line for line in text.splitlines(True) if 'surface "metal"' not in line))
+        print('exhaust: burnt steel, no longer flagged metal')
+    path = os.path.join(directory, 'exhaust_spec.png')
+    rgba = np.asarray(Image.open(path).convert('RGBA')).astype(np.float32) / 255.0
+    if abs(float(np.median(rgba[..., :3])) - DULL) > 0.01:
+        rgba[..., :3] *= DULL / float(np.median(rgba[..., :3]))
+        Image.fromarray(np.clip(np.round(rgba * 255), 0, 255).astype(np.uint8), 'RGBA').save(path, optimize=True)
+        print('exhaust: reflects as a dull coat does')
 
 
 def main():
@@ -178,6 +220,7 @@ def main():
             with open(path, 'w') as f:
                 f.write(new)
         print('%s: drawn in %d bands, specularity %g' % (name, len(cuts) - 1, spec))
+    exhaust(directory)
     with open(stamp_path, 'w') as f:
         json.dump(stamp, f, indent=1, sort_keys=True)
         f.write('\n')
