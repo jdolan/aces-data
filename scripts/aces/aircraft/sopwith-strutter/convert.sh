@@ -58,3 +58,6 @@ trap '"$PYTHON" -I -B "$Q/scripts/aces/acsaved.py" sopwith-strutter' EXIT    # t
 "$PYTHON" -I "$Q/tools/aircraftfu/convert/acocclusion.py" $NAME
 # and what nobody can see goes, of every part (NOTES.md): 179,910 triangles to 137,072, about 24 minutes of the GPU
 "$PYTHON" -I "$Q/tools/aircraftfu/convert/acthin.py" $NAME --join
+# the relief and shine of the wings, the tail and the fuselage, drawn from where the members lie (relief.py): last,
+# since it reads the OBJs that ship
+"$PYTHON" -I -B "$Q/scripts/aces/aircraft/$NAME/relief.py"
