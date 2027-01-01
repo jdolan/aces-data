@@ -1,6 +1,6 @@
 {
 	diffusemap aircraft/fokker-e3/cowl
-	roughness 0.5
-	specularity 2.5
+	roughness 1
+	specularity 4
 	surface "metal"
 }

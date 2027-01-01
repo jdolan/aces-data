@@ -69,6 +69,8 @@ UNIFORM = {k: DIELECTRIC for k in ('alt', 'asi', 'tach', 'turn')}
 RIMS = [dict(name='cockpit', material='texture', skin='texture', objects=r'/protection$')]
 
 MATERIALS = [
+    # the skin's maps and its .mat are aircraft/fokker-e3/relief.py's in the end (roughness 1, specularity 4), written
+    # over these; so are the cowl's, the propeller's, the tube's, the linen's and the floor's specular maps
     (r'texture', dict(specularity=1.5)),
     (r'interior|panel|compass', dict(specularity=1.5)),
     # written whole by aircraft/fokker-e3/finishes.py, with their finishes: left as they are

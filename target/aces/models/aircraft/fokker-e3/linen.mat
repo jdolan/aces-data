@@ -1,5 +1,5 @@
 {
 	diffusemap aircraft/fokker-e3/linen
 	roughness 1
-	specularity 1.5
+	specularity 3
 }
