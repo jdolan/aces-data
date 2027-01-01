@@ -1,0 +1,17 @@
+{
+  "buildings": {
+    "station": {"model": "models/mapobjects/buildings/stonefarm/stonefarm.obj", "depth": 14.03, "width": 10.22}
+  },
+  "stations": [
+    {"name": "Amiens", "line": "west", "at": "first", "note": "the west line's rear end, at the map's edge"},
+    {"name": "Proyart", "line": "west", "near": [-4250, 1420]},
+    {"name": "Cappy", "line": "west", "at": "last", "note": "the railhead, 250 m short of the village at -860 1819, which the chart does not name"},
+    {"name": "Peronne", "line": "east", "at": "first", "note": "the east line's rear end, at the map's edge"},
+    {"name": "Herbecourt", "line": "east", "near": [5718, -4960]},
+    {"name": "Frise", "line": "east", "at": "last", "note": "the railhead, 1.7 km from the chart's Frise"}
+  ],
+  "ports": [
+    {"name": "Corbie", "river": "river", "at": "first", "length": 60},
+    {"name": "Bray", "river": "river", "at": "last", "length": 60}
+  ]
+}

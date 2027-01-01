@@ -34,6 +34,10 @@ def main(argv=None):
   p.add_argument("--smooth", type=float, default=80.0, help="metres, Gaussian sigma of the lane's smoothing")
   p.add_argument("--ent")
   p.add_argument("--picture")
+  p.add_argument("--trim", type=float, default=0.0, help="metres cut from each end, so that a quay stands inside the map")
+  p.add_argument("--from", dest="cut_from", type=float, nargs=2, help="x y: the lane begins at the point of it nearest here")
+  p.add_argument("--to", dest="cut_to", type=float, nargs=2, help="x y: the lane ends at the point of it nearest here")
+  p.add_argument("--bank", type=float, default=7.0, help="metres from its quay's bank that the lane's ends come, by easing to it over the last 150 m")
   p.add_argument("--vessel", type=float, default=38.0)
   a = p.parse_args(argv)
 
@@ -77,6 +81,49 @@ def main(argv=None):
   # the ends are held where they began
   xs[0], ys[0] = pts[0]; xs[-1], ys[-1] = pts[-1]
   d = np.r_[0, np.cumsum(np.hypot(np.diff(xs), np.diff(ys)))]
+  if a.trim:
+    keep = (d >= a.trim) & (d <= d[-1] - a.trim)
+    xs, ys = xs[keep], ys[keep]
+    d = np.r_[0, np.cumsum(np.hypot(np.diff(xs), np.diff(ys)))]
+  def nearest(x, y):
+    return int(np.argmin(np.hypot(xs - x, ys - y)))
+
+  if a.cut_from or a.cut_to:
+    i0 = nearest(*a.cut_from) if a.cut_from else 0
+    i1 = nearest(*a.cut_to) if a.cut_to else len(xs) - 1
+    xs, ys = xs[i0:i1 + 1], ys[i0:i1 + 1]
+    d = np.r_[0, np.cumsum(np.hypot(np.diff(xs), np.diff(ys)))]
+
+  # the ends come to the bank: the lane eases over its last 150 m toward the nearer bank, to a few metres from it, where its quay stands
+  tx, ty = np.gradient(xs), np.gradient(ys)
+  tl = np.hypot(tx, ty)
+  nx, ny = -ty / tl, tx / tl
+
+  def bank(i):
+    best = (1e9, 1)
+    for side in (1, -1):
+      off = 0.0
+      while off < 400 and wet[min(max(int((0.5 - (ys[i] + ny[i] * side * off) / a.size) * n), 0), n - 1),
+                              min(max(int(((xs[i] + nx[i] * side * off) / a.size + 0.5) * n), 0), n - 1)]:
+        off += 1.0
+      best = min(best, (off, side))
+    return best
+
+  if a.cut_from or a.cut_to or a.trim:
+    for end in (0, -1):
+      reach, side = bank(0 if end == 0 else len(xs) - 1)
+      shift = max(0.0, reach - a.bank)
+      if not shift:
+        continue
+      rng = range(len(xs)) if end == 0 else range(len(xs) - 1, -1, -1)
+      for k, i in enumerate(rng):
+        dist = d[i] if end == 0 else d[-1] - d[i]
+        if dist > 150:
+          break
+        w = shift * 0.5 * (1 + math.cos(math.pi * dist / 150))
+        xs[i] += nx[i] * side * w
+        ys[i] += ny[i] * side * w
+    d = np.r_[0, np.cumsum(np.hypot(np.diff(xs), np.diff(ys)))]
   m = max(2, int(round(d[-1] / a.spacing)))
   t = np.linspace(0, d[-1], m + 1)
   cx, cy = np.interp(t, d, xs), np.interp(t, d, ys)
