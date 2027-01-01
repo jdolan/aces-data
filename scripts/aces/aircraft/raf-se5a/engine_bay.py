@@ -19,6 +19,13 @@ from scipy import ndimage
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.dirname(os.path.dirname(HERE)))
 from acmaps import noise, write_material
+from acmaterials import DIELECTRIC, STEEL, ALUMINIUM, srgb
+
+# Each specular map's rgb is a reflectance, and its alpha the gloss that the material's specularity makes an exponent
+# of: (1 + specularity * alpha)^4. Paint and enamel are dielectrics; where they are worn through, the metal's own.
+PAINT, DUSTY = 255 * DIELECTRIC, 255 * srgb(0.025)
+WORN_STEEL, WORN_ALLOY = 255 * srgb(0.42), 255 * srgb(0.6)
+BRASS_SHINE = 255 * np.array((srgb(0.55), srgb(0.40), srgb(0.17)))       # brass, tarnished
 from materials import emptied
 
 FOLDER = os.path.join(HERE, '..', '..', '..', '..', 'target', 'aces', 'models', 'aircraft', 'raf-se5a')
@@ -28,6 +35,15 @@ ACROSS, UP = (0.0790, 0.2464), (-0.2749, 0.3089)
 INSIDE_ACROSS, INSIDE_UP = (0.0878, 0.2377), (-0.2669, 0.3011)
 SLATS = [-0.2475 + 0.01959 * i for i in range(29)]            # the shutters' blades, as the model has them
 SHELL = ((-0.262, 0.262), (-0.31, 0.585))                     # the shell's face: across, up
+
+
+def bare(name):
+    """Marks a material that write_material wrote as one that mirrors the sky, by its reflectance: bare metal, and the
+    engine bay's glossy enamel and paint, which are dead in the shade without it."""
+    path = os.path.join(FOLDER, name + '.mat')
+    text = open(path).read()
+    if 'surface' not in text:
+        open(path, 'w').write(text.replace('\n}', '\n\tsurface "metal"\n}'))
 
 
 def radiator():
@@ -44,7 +60,9 @@ def radiator():
     wall = np.clip((r - 0.55) / 0.35, 0, 1)
     colour = np.array((7.0, 6.0, 5.0)) + wall[..., None] * np.array((50.0, 36.0, 22.0))
     height = 1.2 * wall
-    shine = 8 + 30 * wall
+    # the core's brass is dull with oxide and road dust, and dark in its cells
+    shine = DUSTY + (255 * srgb(0.12) - DUSTY) * wall
+    gloss = 90 + 50 * wall
     # the blades across it, their upper edges lit
     for s in SLATS:
         d = u - s
@@ -53,14 +71,16 @@ def radiator():
         colour[(d >= 0.0025) & (d < 0.004)] = (92.0, 90.0, 82.0)
         colour[(d >= -0.0055) & (d < -0.003)] = (2.0, 2.0, 2.0)
         height[blade] = 2.5 + (d[blade] + 0.003) / 0.007 * 2
-        shine[blade] = 55
+        shine[blade] = PAINT
+        gloss[blade] = 185
     # the frame, painted and riveted
     edge = np.minimum(np.minimum(a - INSIDE_ACROSS[0], INSIDE_ACROSS[1] - a),
                       np.minimum(u - INSIDE_UP[0], INSIDE_UP[1] - u))
     frame = edge < 0
     colour[frame] = (np.array((50.0, 50.0, 46.0)) * (1 + 0.06 * fine + 0.1 * broad)[..., None])[frame]
     height[frame] = 5
-    shine[frame] = 62
+    shine[frame] = PAINT
+    gloss[frame] = (200 * (1 + 0.12 * broad))[frame]
     rivets = [(c, r) for c in (ACROSS[0] + 0.0044, ACROSS[1] - 0.0044) for r in np.arange(-0.24, 0.30, 0.045)] + \
              [(c, r) for r in (UP[0] + 0.004, UP[1] - 0.004) for c in np.arange(0.10, 0.23, 0.03)]
     for c, r in rivets:
@@ -68,8 +88,11 @@ def radiator():
         head = d < 1
         height[head] = 5 + 2 * np.sqrt(1 - d[head] ** 2)
         colour[head] = (96.0, 94.0, 86.0)
+        shine[head] = WORN_STEEL
+        gloss[head] = 225
         colour[(d >= 1) & (d < 1.5)] *= 0.5
-    write_material(FOLDER, M, 'radiator', colour, height, np.dstack((shine,) * 3), 200, (1.25, 1.5, 2.0))
+    write_material(FOLDER, M, 'radiator', colour, height, np.dstack((shine,) * 3), gloss, (1.25, 2.0))
+    bare('radiator')
 
 
 def valvecover():
@@ -79,7 +102,9 @@ def valvecover():
     fine, broad = noise((h, w), 1.0, 1919), noise((h, w), 30, 1920)
     streak = noise((h, w), (2, 40), 1921)
     colour = np.array((27.0, 26.0, 24.0)) * (1 + 0.03 * fine + 0.12 * broad + 0.07 * streak)[..., None]
-    shine = 52 * (1 + 0.1 * broad + 0.08 * streak)
+    # black stove enamel: glossy, dulled in streaks where oil and dust lie
+    shine = np.full((h, w), PAINT)
+    gloss = 225 * (1 + 0.08 * broad + 0.07 * streak)
     height = 0.15 * fine
     for at in (0.39, 0.5, 0.61):                            # ribs along the top, worn to the metal here and there
         d = np.abs(v - at) / 0.022
@@ -87,10 +112,11 @@ def valvecover():
         height[rib] += 5 * np.sqrt(1 - d[rib] ** 2)
         worn = rib & (d < 0.45) & (broad + 0.6 * streak > 0.3)
         colour[worn] = (66.0, 62.0, 55.0)
-        shine[worn] = 85
+        shine[worn] = WORN_ALLOY
+        gloss[worn] = 200
     flange = (u < 0.035) | (u > 0.965)
     colour[flange] = (34.0, 33.0, 30.0)
-    shine[flange] = 60
+    gloss[flange] = 205
     height[flange] = 3                                      # no grain: the caps draw it very large
     for at in (0.14, 0.86):                                 # the bolts of its lower flanges
         for c in np.linspace(0.08, 0.92, 8):
@@ -98,9 +124,11 @@ def valvecover():
             head = d < 1
             height[head] = 3 * np.sqrt(1 - d[head] ** 2) + 2
             colour[head] = (105.0, 100.0, 90.0)
-            shine[head] = 90
+            shine[head] = WORN_STEEL
+            gloss[head] = 230
             colour[(d >= 1) & (d < 1.6)] *= 0.5
-    write_material(FOLDER, M, 'valvecover', colour, height, np.dstack((shine,) * 3), 205, (1.0, 1.5, 2.0))
+    write_material(FOLDER, M, 'valvecover', colour, height, np.dstack((shine,) * 3), gloss, (1.0, 2.0))
+    bare('valvecover')
 
 
 def shelled(p):
@@ -125,7 +153,9 @@ def noseshell(faces):
     fine, broad = noise((h, w), 1.0, 1922), noise((h, w), 40, 1923)
     streak = noise((h, w), (30, 3), 1924)
     colour = np.array((48.0, 49.0, 45.0)) * (1 + 0.025 * fine + 0.09 * broad + 0.05 * streak)[..., None]
-    shine = 56 * (1 + 0.1 * broad + 0.07 * streak)
+    # painted sheet: a satin, streaked down its face by rain and oil
+    shine = np.full((h, w), PAINT)
+    gloss = 195 * (1 + 0.10 * broad + 0.08 * streak)
     height = 0.03 * fine
     y, x = np.mgrid[0:h, 0:w]
     rivets = []
@@ -137,16 +167,19 @@ def noseshell(faces):
         head = d < 1
         height[head] = 2.5 * np.sqrt(1 - d[head] ** 2) + 1
         colour[head] = (100.0, 98.0, 88.0)
-        shine[head] = 85
+        shine[head] = WORN_STEEL
+        gloss[head] = 225
         colour[(d >= 1) & (d < 1.5)] *= 0.55
-    write_material(FOLDER, M, 'noseshell', colour, height, np.dstack((shine,) * 3), 195, (1.0, 1.5, 2.0))
+    write_material(FOLDER, M, 'noseshell', colour, height, np.dstack((shine,) * 3), gloss, (1.0, 2.0))
+    bare('noseshell')
 
 
 def fillercap():
     fine, broad = noise((64, 64), 0.8, 1925), noise((64, 64), 8, 1926)
     tone = (1 + 0.05 * fine + 0.14 * broad)[..., None]
     write_material(FOLDER, M, 'fillercap', np.array((104.0, 78.0, 38.0)) * tone, 0.2 * fine,
-                   np.array((110.0, 90.0, 52.0)) * tone, 200, (1.0, 1.5, 2.0))
+                   BRASS_SHINE * (1 + 0.05 * broad)[..., None], 200 * (1 + 0.08 * broad), (1.0, 2.0))
+    bare('fillercap')
 
 
 def is_cap(p):
