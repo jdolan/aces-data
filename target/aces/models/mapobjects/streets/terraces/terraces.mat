@@ -1,0 +1,5 @@
+{
+	diffusemap mapobjects/streets/terraces/terraces
+	roughness 1.3
+	specularity 0.15
+}

@@ -1,0 +1,5 @@
+{
+	diffusemap aces/terraces
+	roughness 1.3
+	specularity 0.15
+}
