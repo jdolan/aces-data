@@ -1,5 +1,5 @@
 {
 	diffusemap aircraft/caudron-g4/cowl
 	roughness 0.5
-	specularity 1.5
+	specularity 2
 }
