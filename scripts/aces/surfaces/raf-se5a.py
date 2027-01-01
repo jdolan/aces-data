@@ -160,10 +160,11 @@ REGIONS = [dict(skin='texture', rect=(1350, 1620, 1790, 1960), cls='strut')]
 UNIFORM = dict({k: 0.6 for k in ('ai', 'alt', 'asi', 'tach', 'vsi')}, palette=0.5)
 
 MATERIALS = [
-    # the fabric and the panel as Jay set them in the aircraft viewer
-    (r'texture(-[A-Za-z0-9_-]+)?', dict(roughness=2.75, hardness=1.56, specularity=2.18)),     # and its liveries'
+    # the skin's and the cowl's own materials are written last, by aircraft/raf-se5a/relief.py, whose maps are made for
+    # roughness 1 and specularity 2.75; these agree with it
+    (r'texture(-[A-Za-z0-9_-]+)?', dict(roughness=1.0, hardness=1.56, specularity=2.75)),      # and its liveries'
     (r'.*glass.*', dict(roughness=0.0, hardness=3.0, specularity=6.0)),
-    (r'texture_cowl(-[A-Za-z0-9_-]+)?', dict(roughness=2.0, hardness=1.5, specularity=2.25)),   # the detail recipe's `also`
+    (r'texture_cowl(-[A-Za-z0-9_-]+)?', dict(roughness=1.0, hardness=1.5, specularity=2.75)),
     (r'interior', dict(hardness=2.0, specularity=1.5)),
     (r'panel', dict(roughness=1.36, hardness=1.58, specularity=1.04)),
     (r'gunsteel', dict(roughness=0.7, hardness=1.5, specularity=2.0)),                # acgunmetal.py's
