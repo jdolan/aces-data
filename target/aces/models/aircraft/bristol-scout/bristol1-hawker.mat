@@ -1,6 +1,6 @@
 {
 	diffusemap aircraft/bristol-scout/bristol1-hawker
-	roughness 2
+	roughness 1
 	specularity 2.25
 	normalmap aircraft/bristol-scout/bristol1_norm
 }
