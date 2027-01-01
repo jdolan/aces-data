@@ -4,7 +4,7 @@ Relief for surfaces whose normal maps were left flat: plywood, painted sheet met
 texels, as acmaps.write_material takes them, and each is made for a sheet's texels a metre, so that joints, pins and
 grain are of their true size. A skin that is partly flat takes them only where it is: compose().
 
-Used by the aircraft's own scripts (siemens-schuckert-d4/finishes.py, ansaldo-sva5/relief.py), and run for those in
+Used by the aircraft's own scripts (siemens-d4/finishes.py, ansaldo-sva5/relief.py), and run for those in
 TABLE, after their builds:
 
     acrelief.py AIRCRAFT

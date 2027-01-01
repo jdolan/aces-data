@@ -47,7 +47,7 @@ COVERS = {
     'models-halberstadt-d3': ['wayokama72'], 'models-nieuport-28': ['wadimwall'],
     'models-nieuport-17': ['Paolo Matricardi', 'Dan Hopgood', 'Vivian Meazza'],
     'models-pfalz-d3': ['Timothy Rogers', 'Dan Hopgood'],
-    'models-siemens-schuckert-d4': ['Gasthood'],
+    'models-siemens-d4': ['Gasthood'],
     'models-sopwith-camel': ['AJ MacLeod', 'Vivian Meazza'],
     'models-sopwith-triplane': [MGG8, 'BSquared18 (aka Bill)'],
     'models-spad-s13': ['Paolo Matricardi', 'Vivian Meazza'],

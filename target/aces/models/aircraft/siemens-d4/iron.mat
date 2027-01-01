@@ -1,0 +1,6 @@
+{
+	diffusemap aircraft/siemens-d4/iron
+	roughness 1
+	specularity 1.5
+	surface "metal"
+}

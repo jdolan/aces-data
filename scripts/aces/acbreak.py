@@ -102,7 +102,7 @@ CUT = {'airco-dh2': 0.4, 'albatros-d3': 0.6, 'ansaldo-sva5': 0.55, 'bristol-scou
        # beyond its cowling, 1 m across, and its undercarriage, which stand on a fuselage 0.8 m wide
        'sopwith-triplane': 0.92}
 TAIL = {'airco-dh2': -1.99, 'albatros-b2': -2.0, 'ansaldo-sva5': -1.8, 'caproni-ca3': -3.57, 'caudron-g3': -2.21,
-        'caudron-g4': -2.24, 'fokker-dr1': -0.75, 'fokker-e3': -1.8, 'handley-page-o400': -6.95, 'siemens-schuckert-d4': -1.2, 'staaken-r6': -7.4,
+        'caudron-g4': -2.24, 'fokker-dr1': -0.75, 'fokker-e3': -1.8, 'handley-page-o400': -6.95, 'siemens-d4': -1.2, 'staaken-r6': -7.4,
         # balanced elevator halves, and no fixed tailplane to find: just ahead of the skid and the elevator
         'halberstadt-d3': -2.4}
 

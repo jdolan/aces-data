@@ -644,7 +644,7 @@
 {
 	name Lenz
 	skin pilot/default
-	aircraft siemens-schuckert-d4/default
+	aircraft siemens-d4/default
 	team "Central Powers"
 	guid bd5b8608-db19-4d5b-bb9b-b5dafa01ac95
 	helmet 5e6238
@@ -657,7 +657,7 @@
 {
 	name Bohnenkamp
 	skin pilot/default
-	aircraft siemens-schuckert-d4/default
+	aircraft siemens-d4/default
 	team "Central Powers"
 	guid 13047db8-663b-4b63-88a6-df8a0f99205f
 	helmet a0522d

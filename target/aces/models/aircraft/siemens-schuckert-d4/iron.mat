@@ -1,6 +1,0 @@
-{
-	diffusemap aircraft/siemens-schuckert-d4/iron
-	roughness 1
-	specularity 1.5
-	surface "metal"
-}

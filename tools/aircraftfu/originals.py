@@ -35,7 +35,7 @@ HELD = {'bristol-scout': ('bristol-scout/dl/Bristol-Scout', NC, 'its download na
 PRIVATE_LIST = [
     ('fokker-d7', ['fokker-d7/FokkerDVII_multiobject.fbx', 'fokker-d7/FokkerDVII_Source.blend', 'fokker-d7/Fokker_DVII_Textures.rar', 'fokker-d7/Fokker_DVII_Additional_Textures.rar']),
     ('halberstadt-d3', ['halberstadt']), ('nieuport-28', ['nieuport-n28']), ('nieuport-17', ['nieuport-n17/Nieuport XVII_12_0_4.zip']),
-    ('pfalz-d3', ['pfalz-d3/xplane-Pfalz-DIII1_0_2.zip']), ('siemens-schuckert-d4', ['siemens-schuckert-d4/Siemens Schuckert D-IV .zip']),
+    ('pfalz-d3', ['pfalz-d3/xplane-Pfalz-DIII1_0_2.zip']), ('siemens-d4', ['siemens-schuckert-d4/Siemens Schuckert D-IV .zip']),
     ('spad-s13', ['spad13/SPAD_XIII.zip']), ('albatros-d5', ['albatros-d5a/Albatros_DVa.zip'])]
 
 
@@ -46,7 +46,7 @@ for _names, _rev in (
         ('albatros-b2 fokker-dr1 fokker-e3 spad-s7', '718e1778'),
         ('airco-dh2 albatros-c3 albatros-d1 albatros-d3 albatros-d5 ansaldo-sva5 breguet-14 bristol-scout handley-page-o400 nieuport-11 '
          'raf-be12 raf-se5a spad-s13 halberstadt-d3', '462087e0'),
-        ('nieuport-17 nieuport-28 siemens-schuckert-d4', '2f4b68f2'), ('caudron-g4', '06e2ca4e'),
+        ('nieuport-17 nieuport-28 siemens-d4', '2f4b68f2'), ('caudron-g4', '06e2ca4e'),
         ('aeg-g4 sopwith-strutter sopwith-triplane staaken-r6 rumpler-c4', 'd0c6b4f0'), ('sopwith-pup sopwith-dolphin', 'b74fbcb4'),
         ('sopwith-snipe', '52870613'), ('pfalz-d3', 'e56f445d')):
     for _n in _names.split():
@@ -66,7 +66,7 @@ PREPARED = {
     'bristol-scout': ['bristol-scout/up'], 'caproni-ca3': ['ca3'], 'caudron-g3': ['caudron-g3-up', 'caudron-g3'],
     'caudron-g4': ['caudron-g4-up', 'caudron-g4'], 'handley-page-o400': ['hp-o400/up'], 'raf-be12': ['raf-be12/up'],
     'raf-se5a': ['se5a/up', 'se5a'], 'sopwith-camel': ['camel/up'], 'albatros-d5': ['albatros-d5a/up', 'albatros-d5a/prop'],
-    'nieuport-17': ['nieuport-n17/up'], 'siemens-schuckert-d4': ['siemens-schuckert-d4/up', 'siemens-schuckert-d4/unwrapped'],
+    'nieuport-17': ['nieuport-n17/up'], 'siemens-d4': ['siemens-schuckert-d4/up', 'siemens-schuckert-d4/unwrapped'],
     'spad-s13': ['spad13/up'], 'pfalz-d3': ['pfalz-d3/tex.zip']}
 # folders a recipe reads under a name its text does not spell out: all their files
 WHOLE = {'albatros-b2': ['albatros/stage', 'albatros/tmp'], 'albatros-d3': ['albatros-d3/clean']}

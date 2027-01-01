@@ -1,7 +1,0 @@
-{
-	diffusemap aircraft/siemens-schuckert-d4/wings
-	normalmap aircraft/siemens-schuckert-d4/wings_norm
-	specularmap aircraft/siemens-schuckert-d4/wings_spec
-	roughness 1
-	specularity 2.75
-}

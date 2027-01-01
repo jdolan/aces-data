@@ -1,0 +1,9 @@
+{
+	diffusemap aircraft/siemens-d4/engine
+	roughness 2
+	specularity 3.25
+	surface "alpha_test metal"
+	alpha_test 0.5
+	normalmap aircraft/siemens-d4/engine_norm
+	specularmap aircraft/siemens-d4/engine_spec
+}

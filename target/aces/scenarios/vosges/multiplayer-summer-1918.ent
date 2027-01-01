@@ -863,7 +863,7 @@ The first team to 40 objective points wins. Kills count toward your score, not t
 	"origin" "6750 2062.5 265.77"
 	"mins" "-375 -187.5 -5"
 	"maxs" "375 187.5 25"
-	"aircraft" "fokker-dr1 siemens-schuckert-d4 fokker-d8"
+	"aircraft" "fokker-dr1 siemens-d4 fokker-d8"
 	"objective" "Aerodrome Raid"
 }
 
@@ -2115,7 +2115,7 @@ The first team to 40 objective points wins. Kills count toward your score, not t
 	"classname" "func_aircraft_team2"
 	"origin" "7066.8 2060.61 265.77"
 	"angle" "194.68"
-	"aircraft" "siemens-schuckert-d4"
+	"aircraft" "siemens-d4"
 }
 
 {

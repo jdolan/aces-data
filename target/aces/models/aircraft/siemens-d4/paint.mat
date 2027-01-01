@@ -1,0 +1,5 @@
+{
+	diffusemap aircraft/siemens-d4/paint
+	roughness 1
+	specularity 1.5
+}
