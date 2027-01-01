@@ -4,5 +4,4 @@
 	specularity 1
 	normalmap aircraft/handley-page-o400/exhaust_norm
 	specularmap aircraft/handley-page-o400/exhaust_spec
-	surface "metal"
 }
