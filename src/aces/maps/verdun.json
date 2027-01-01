@@ -26,12 +26,13 @@
   },
   "buildings": {"city_density": 0.1},
   "terraces": {
-    "cobbles": true,
+    "cobbles": false,
     "walls": true,
     "models": "$(GAME)/models/mapobjects/streets/verdun",
     "keep_out": [-1200, 3000, 20]
   },
   "ring": {"cell": 188, "finest": 94, "growth": 2, "cap": 4096, "tolerance": [10, 80], "grade": 0.5, "sky_box": 6000},
   "ring_heights": {"edge_reach": 500, "edge_carry": 300},
-  "ring_rivers": {"river_keep": [1, 2, 3, 5, 6], "river_join": [[4, 3, 2900], [6, 5, 12000]]}
+  "ring_rivers": {"river_keep": [1, 2, 3, 5, 6], "river_join": [[4, 3, 2900], [6, 5, 12000]]},
+  "keys": {"key": [["block_size", 1024]]}
 }

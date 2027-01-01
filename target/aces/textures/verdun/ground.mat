@@ -1,5 +1,6 @@
 {
 	diffusemap verdun/ground
+	surface "lod"
 	variant summer
 	roughness 1.5
 	parallax 2.74
@@ -17,5 +18,12 @@
 		scale.s 11000
 		scale.t 11000
 		fade 15 50
+	}
+	{
+		texture aces/detail_ground
+		detail verdun/detail 12000
+		color 0.62 0.6 0.51
+		blend src_alpha one_minus_src_alpha
+		fade 150 400
 	}
 }

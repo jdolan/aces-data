@@ -73,7 +73,12 @@ def names_of(program, sub):
 
 
 def check(name, settings):
-    """Refuses a name in a section that its tools have no option for."""
+    """Refuses a name in a section that its tools have no option for, and a terrain whose base is above the ground that the skin's models stand on."""
+    base = (settings.get("terrain") or {}).get("base")
+    if settings.get("skin") and base is not None and base > 0:
+        # skinfu stands each of its models at z 0: below the terrain's base that is the void, which is open to the outside, and quemap says the map leaked
+        raise OptionsError("%s.json: \"terrain\" base is %s, above 0, where the skin's models stand: they would lie in the void below the terrain and the map would leak; "
+                           "use a base of -64 or lower" % (name, base))
     cache = {}
     for section, targets in SECTIONS.items():
         value = settings.get(section)
