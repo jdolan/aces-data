@@ -1,7 +1,7 @@
 {
 	diffusemap aircraft/spad-s13/stab
-	roughness 2.5
-	specularity 1.25
 	normalmap aircraft/spad-s13/stab_norm
 	specularmap aircraft/spad-s13/stab_spec
+	roughness 1
+	specularity 3.25
 }

@@ -157,3 +157,10 @@
     the model's triangles (the deck's roll has faceted vertex normals; the old map hid them under wrinkles); from
     behind, the tailplane's rear edge at the elevator's hinge catches a broken bright line, where the paint has its
     hinge dashes and the rolled edge has the crests' gloss; the undersides in the wing's own shade show little relief.
+- **1 January 2027: the fuselage's vertex normals are made fair** (`relief.py`'s `smooth`, before it bakes). The
+  triangles in the highlight on the cross's upper arm were the skin's own unevenness, a degree or two from face to
+  face, and 763 corners about the crosses that kept several normals each, up to 15 degrees apart, from when the
+  crosses were cut in. Every corner of the fuselage's material, in `rumpler-c4.obj` and `tail.obj`, takes the mean of
+  the face normals within 10 cm of it, of those within 30 degrees of its own face: 13,392 normals written, 3
+  corners left with more than a degree between their normals, no corner moved, the cockpits' rims still edges. The
+  distant models are not touched. Seen in the viewer from each side (`cross-before-*`, `cross-after-*`): gone.
