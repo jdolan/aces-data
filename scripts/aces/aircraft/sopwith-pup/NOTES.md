@@ -159,3 +159,36 @@ at only) `~/Coding/aces-sources/photos/sopwith-pup/` with sources.md; pictures `
   `aces-sources/tools/thin/putback.py`: 158,000 to 161,864. Nothing else is changed, and the cracks that were closed
   stay closed. Against the models before any thinning, 133 pixels of new sky through the skin in 5,473 pictures; from
   the seat, 7,314 pixels of sky, none in patches. The figures above are from before this. Not seen in the game.
+
+## 1 January 2027: relief and shine from the structure (Jay: the flat normal maps are why it looked bland)
+
+- `relief.py`, on `../sopwith.py` and `acstructure.py`, draws the normal and specular maps of `wings`, `tail` and
+  `fuselage` from where the members lie, and shades their pictures lightly. It is in `convert.sh` after
+  `finishes.py`; by itself it takes 40 seconds. Run again it changes nothing: a shaded picture says so in its JPEG
+  comment. The whole conversion was not run for it: the pictures it shaded are the committed ones.
+- **This ends "RIB_LIMIT 3" above.** The old maps were the paint's mottle raised as relief, with the ribs limited to
+  3 degrees, and Jay had turned `wings` up to roughness 5.73 to see anything: a weave. Now the materials are at
+  roughness 1 and the maps hold the structure, with the cloth's sag five times as deep as life, as the S.E.5a's and
+  the others' are: the wings' slopes average 7 degrees, 18 at the 95th percentile. `wings` is out of `acsaved.py`.
+  `surfaces/sopwith-pup.py`'s RIB_LIMIT still makes the maps that `relief.py` then writes over.
+- The source paints a square grid on the wings and the tailplane, 0.157 m (0.24 m on the tail) each way, and only
+  every other line outboard. Ribs do not run along the span: the thin lines are taken out of both pictures (a
+  median, island by island), and the ribs are drawn every 0.157 m to the tips. Under the clear linen the ribs and
+  the two spars show as faint shadows, in the picture, since no sun reaches an underside.
+- The fuselage keeps its painted uprights, every 0.3775 m, and the relief stands on them. New on it: the lacing
+  along each side at three quarters of its height, from the stern to the roundel's middle, and down the seam there,
+  with eyelets and cord (shuttleworth-9917-b.jpg, -c.jpg); the decking's stringers; castor oil low on the sides.
+- Shine: every one of the three is a dielectric (0.04). Gloss by the paint's colour: PC10 26, enamel 75, clear dope
+  95, in clouds; tapes and crests 1.65 times, hollows 0.55; scuffs, boots at the lower wing's roots, hands at the
+  cockpit. `specularity 4` on all three.
+- Smaller materials, in `relief.py` too: `disc` (the wheel covers: twenty spokes show through, dope's shine in
+  place of felt's, specularity 3), `deck` (varnish, exponent about 330, rubbed in patches, specularity 4),
+  `propeller` (varnish about 380, dulled at the edges and tips and where it is swung; the boss's plates blued
+  steel; its normal map stays flat, as above). `cowl` is untouched: Jay's saved finish.
+- **Materials:** `fuselage` holds no metal since `finishes.py` moved the panels to `cowl`; `fittings` is the
+  cockpit's wood and leather. Nothing here mixes bare metal with anything, and nothing new gains `surface "metal"`.
+- Pictures: `aces-sources/pictures/relief/sopwith-pup/` (before-NN and after-NN, the same eight views).
+- **Not good yet:** the lacing is thin at 378 texels a metre, and only reads from close by. The wings' skin is 193
+  texels a metre, so a stitch is a texel: tapes and ribs read, knots hardly. The cloth turns over the upper
+  longeron in a bright line in low sun. The linen's old speckle of grime (acdetail) is still under the wings.
+  The cowl's rim against the linen is the source's own stepped paint, as before.

@@ -1,5 +1,5 @@
 {
 	diffusemap aircraft/sopwith-pup/deck
 	roughness 0.75
-	specularity 2.5
+	specularity 4
 }

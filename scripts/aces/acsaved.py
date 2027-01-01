@@ -16,7 +16,7 @@ SAVED = {
     'pfalz-d3': 'cowl exhaust hull iron propeller wings',
     'raf-be12': 'cowl exhaust',
     'siemens-schuckert-d4': 'cowl engine hull wings',
-    'sopwith-pup': 'cowl wings',
+    'sopwith-pup': 'cowl',                 # its wings' were for the old maps: aircraft/sopwith-pup/relief.py sets them now
     'sopwith-snipe': 'fuselage wings',
     'sopwith-strutter': 'cowl',
     'spad-s13': 'exhaust nose nose-fonck strut',

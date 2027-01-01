@@ -1,7 +1,7 @@
 {
 	diffusemap aircraft/sopwith-pup/tail
-	roughness 2
-	specularity 1
+	roughness 1
+	specularity 4
 	normalmap aircraft/sopwith-pup/tail_norm
 	specularmap aircraft/sopwith-pup/tail_spec
 }

@@ -42,6 +42,9 @@ trap '"$PYTHON" -I -B "$Q/scripts/aces/acsaved.py" sopwith-pup' EXIT    # the fi
 "$PYTHON" -I "$Q/scripts/aces/acsurfaces.py" mats "$SURFACES"
 # the cowling, the Le Rhône, the gun, the struts, the wheels and the propeller take materials of their own
 "$PYTHON" -I "$HERE/$NAME/finishes.py"
+# the cloth's relief and shine, from where the ribs, spars, uprights and lacing lie, and the wheel covers', the
+# decking's and the airscrew's shine: after every step that writes a picture (NOTES.md, 1 January)
+"$PYTHON" -I -B "$HERE/$NAME/relief.py"
 # the Sopwith Camel's Vickers in place of the model's own guns
 "$PYTHON" -I "$Q/scripts/aces/acborrow.py" $NAME
 # a ring sight on that gun, and the windscreen's corners rounded

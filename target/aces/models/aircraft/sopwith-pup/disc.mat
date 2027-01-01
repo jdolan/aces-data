@@ -1,5 +1,5 @@
 {
 	diffusemap aircraft/sopwith-pup/disc
 	roughness 1
-	specularity 1.25
+	specularity 3
 }
