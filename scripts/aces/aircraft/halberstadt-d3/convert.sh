@@ -44,3 +44,6 @@ fi
 "$PYTHON" -I "$Q/tools/aircraftfu/convert/acocclusion.py" halberstadt-d3
 # last, what each part hides of itself goes (NOTES.md): 94,856 triangles to 82,560
 "$PYTHON" -I "$Q/tools/aircraftfu/convert/acthin.py" halberstadt-d3
+# the cloth as cloth, and the maps for roughness 1: last, over what the recipes above have made (NOTES.md, 1 January)
+rm -f "$Q/target/aces/models/aircraft/halberstadt-d3/relief.json"
+"$PYTHON" -I -B "$HERE/$NAME/relief.py"

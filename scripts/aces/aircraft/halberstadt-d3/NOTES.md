@@ -64,3 +64,21 @@ each part hides itself. Looked at in 567 pictures before and after the thinning:
 none is sky; from 49 places of the seat and the sights, no sky in 4,050 pictures. A thinned OBJ is marked, and is
 neither baked nor thinned again: to change anything earlier, bring back the OBJs from 462087e0 and run seam.py,
 acocclusion.py and acthin.py. Not seen in the game.
+
+- **1 January: the cloth has depth** (`relief.py`, last in convert.sh; the fleet's pass,
+  `aces-sources/plans/relief-brief.md`). The wings' ribs were a quarter of a millimetre under a weave, made for a
+  roughness of 2; the elevator and the rudder were flat.
+  - `wings` and `lower`: ribs 0.30 m apart, where the old map had them, 2.2 mm of sag in a bay (the Pfalz D.III's
+    measure), taut at the edges, the tips and the ailerons' open hinge. The sheets are an atlas, so nothing is laid
+    out in the picture: a texel's place on the model says which rib is nearest and how far the surface's rim is. The
+    crosses' plates take the wing's relief. The old weave and `RIBS = 0.25` no longer reach these two maps.
+  - Elevator and rudder (on `fuselage`): ribs 0.22 m apart, by eye: none were drawn, and no photograph at hand shows them.
+  - The fuselage's own relief (`fuselage_relief`) is not drawn again: its slopes are doubled for roughness 1 and its
+    gloss carried from under an exponent of 16 to a median of 34, once, by a stamp (`relief.json`).
+  - `wings`, `lower`, `fuselage` and `fuselage-althaus` are at roughness 1, specularity 2.75 and 2.5, written by
+    relief.py after surfaces/halberstadt-d3.py's MATERIALS (2 and 1.25, 2 and 1).
+  - The colour takes the hollows' shade once, and no pale tape. `achue.py --against` the shipped sheets: no texel's
+    hue moved in any of the four (greatest 0.02).
+  - Not touched: `cowl`, `cowl-under`, `cowl-althaus`, `cover`, `tube`, `exhaust`, `cockpit`, `dials`, `gun_jacket`,
+    `propeller`. The radiator is `aircraft/common/radiator`: a fine, even mesh, with no frame of its own.
+  - The white plates of the upper wing's crosses have a fold in them near the leading edge: the model's.
