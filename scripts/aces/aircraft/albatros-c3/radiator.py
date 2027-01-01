@@ -49,12 +49,14 @@ def textures():
         colour[(d >= 4.5) & (d < 6.0)] *= 0.55
     inner = (edge >= 18) & (edge < 24)
     colour[inner] *= 0.45                                    # the core sits back from its frame
-    write_material(FOLDER, M, 'radiator', colour, height, shine, 205, (1.25, 2.5, 2.0))
+    # the shine is a reflectance (carries the finish's old gain of 2.5)
+    write_material(FOLDER, M, 'radiator', colour, height, shine * 1.105, 205, (1.25, 2.0))
 
     fine, broad, mottle = noise((256, 256), 1.0, 7), noise((256, 256), 18, 8), noise((256, 256), 6, 9)
     colour = np.array((124.0, 126.0, 120.0))[None, None] * (1 + 0.04 * fine + 0.06 * broad + 0.02 * mottle)[..., None]
     shine = np.array((118.0, 120.0, 122.0))[None, None] * (1 + 0.08 * fine + 0.1 * broad)[..., None]
-    write_material(FOLDER, M, 'radiator_case', colour, 0.25 * fine + 0.5 * mottle, shine, 200, (1.5, 2.5, 2.25))
+    # the shine is a reflectance (carries the finish's old gain of 2.5)
+    write_material(FOLDER, M, 'radiator_case', colour, 0.25 * fine + 0.5 * mottle, shine * 0.997, 200, (1.5, 2.25))
 
 
 def main():

@@ -14,16 +14,16 @@ OIL = 0.3
 
 SKINS = {
     # The plywood is classed wood, not lacquer: a lacquer's sharp gloss sparkles white where the sun grazes the turtle
-    # deck. Its sheen is the material's hardness, which varnish.py raises, as the Albatros D.Va's does.
+    # deck. Its sheen is the material's specularity, which varnish.py raises, as the Albatros D.Va's does.
     'albatros_ciii_f': dict(classes=from_surfaces(*FG, ('exhaust', dict(any_parts=r'/exhaust$')),
                                                   ('wood', dict(surf='plywood', select=hue(*WOOD_HUE)))), grime=0.12),
     'albatros_ciii_w': dict(classes=from_surfaces(), grime=0.35),
     'wood2': dict(classes=from_surfaces(), positional=False),
     # their finishes as Jay set them in the aircraft viewer
     'mercedes160': dict(classes=from_surfaces(),
-                        finish=dict(roughness=3, hardness=2, specularity=3.25)),
-    'spandau': dict(classes=['blued'], positional=False, finish=dict(roughness=2, hardness=2.52, specularity=3.5)),
+                        finish=dict(roughness=3, specularity=3.25)),
+    'spandau': dict(classes=['blued'], positional=False, finish=dict(roughness=2, specularity=3.5)),
     # the stock is wood, and the rest of it blued steel
     'parabellum': dict(classes=['blued', ('lacquer', dict(select=hue(*WOOD_HUE)))], positional=False,
-                       finish=dict(roughness=1.87, hardness=1.81, specularity=3.25)),
+                       finish=dict(roughness=1.87, specularity=3.25)),
 }

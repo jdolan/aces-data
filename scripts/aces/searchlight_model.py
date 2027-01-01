@@ -325,13 +325,18 @@ def skins(out):
     save(glass, os.path.join(out, 'glass.jpg'))
 
 
-def material(out, name, normal=False, roughness=1.0, hardness=1.0, specularity=0.5):
+def material(out, name, normal=False, roughness=1.0, specularity=0.5, reflectance=None):
+    """A .mat; given a reflectance, a specularmap of the diffuse's grey times it, as its reflectance."""
     lines = ['diffusemap %s/%s' % (MATERIAL, name)]
     if normal:
         lines.append('normalmap %s/%s_norm' % (MATERIAL, name))
-    lines += ['roughness %g' % roughness, 'hardness %g' % hardness, 'specularity %g' % specularity]
+    lines += ['roughness %g' % roughness, 'specularity %g' % specularity]
     with open(os.path.join(out, name + '.mat'), 'w') as f:
         f.write('{\n' + ''.join('\t%s\n' % l for l in lines) + '}\n')
+    if reflectance is not None:
+        grey = np.asarray(Image.open(os.path.join(out, name + '.jpg')).convert('RGB')).astype(np.uint16).sum(axis=2) // 3
+        Image.fromarray(np.clip(grey * reflectance + 0.5, 0, 255).astype(np.uint8), 'L').save(
+            os.path.join(out, name + '_spec.jpg'), quality=95, subsampling=0)
 
 
 def main():
@@ -348,7 +353,7 @@ def main():
     material(out, 'paint', normal=True, specularity=0.6)
     material(out, 'iron', specularity=1.0)
     material(out, 'wood', specularity=0.2)
-    material(out, 'glass', hardness=4.0, specularity=3.0)
+    material(out, 'glass', specularity=3.0, reflectance=0.8248)    # 4 * (8 / (p + 2)) ** (1 / 2.2), p = (1 + 3) ** 4
 
 
 if __name__ == '__main__':

@@ -14,6 +14,7 @@ Needs numpy and Pillow.
 """
 import math, os, sys
 import numpy as np
+from PIL import Image
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -101,8 +102,11 @@ def paint():
     save(enamel, os.path.join(out, 'pillar.jpg'))
     normal_map((-0.0004 * worn + 0.00025 * noise(size, 4) + 0.0001 * noise(size, 2)).astype(np.float32),
                0.15 / size, os.path.join(out, 'pillar_norm.jpg'))
+    # no specularmap of its own: the enamel's grey, as its reflectance, times 2 * (8 / (p + 2)) ** (1 / 2.2), p = (1 + 1.2) ** 4
+    grey = np.clip(enamel.mean(axis=2) * 1.1824 + 0.5, 0, 255).astype(np.uint8)
+    Image.fromarray(grey, 'L').save(os.path.join(out, 'pillar_spec.jpg'), quality=95, subsampling=0)
     with open(os.path.join(out, 'pillar.mat'), 'w') as f:
-        f.write('{\n\tdiffusemap %s/pillar\n\tnormalmap %s/pillar_norm\n\troughness 1\n\thardness 2\n'
+        f.write('{\n\tdiffusemap %s/pillar\n\tnormalmap %s/pillar_norm\n\troughness 1\n'
                 '\tspecularity 1.2\n}\n' % (MATERIAL, MATERIAL))
 
 

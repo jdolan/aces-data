@@ -34,7 +34,7 @@ leaves grey blobs: do it after. The shared `steel` on valve springs reads white,
 cam housing reads as wood: both are on `enamel`. An exhaust of (46, 40, 38) with a bold scale reads as cork bark. Matching shell faces by identical vertex triples misses pairs: match by shared edge.
 **Decisions that must survive:** the wings' scalloped trailing edges stay (the wire edge). The authors' liveries
 (jasta4/7/10/16: `460`, `1782`, `1773`, `910`) stay as drawn, whole. A glossy sheet carries no relief. `RIB_LIMIT = 16`.
-`.mat`: `albd2_f` roughness 0, hardness 3.0; glass roughness 0, hardness 3. `VARNISH = (143, 96, 40)`, `SEAM = 0.15`,
+`.mat`: `albd2_f` roughness 0; glass roughness 0. `VARNISH = (143, 96, 40)`, `SEAM = 0.15`,
 underside `BLUE = (166, 190, 200)`, struts `greygreen (84, 92, 76)`, exhaust `RUST = (44, 42, 42)`. Detail:
 `WEAR 0.3`, `SCRATCHES 0.4`, `GRIME 0.2`, `patches=0` on `albd2_f`. Nothing copied from the N.28 or the SPAD XIII.
 **Outside the repository** (`ACES_SOURCES`, default `~/Coding/aces-sources`): `~/Coding/aces-sources/albatros-d1/dl/Models/`

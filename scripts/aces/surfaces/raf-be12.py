@@ -1,6 +1,7 @@
 """The R.A.F. B.E.12: what each of its parts is made of, and how each looks. See acsurfaces.py."""
 import os
 from common import CLASSES, ridge, COAMING
+from acmaterials import DIELECTRIC, CAST_IRON, ALUMINIUM
 
 AIRCRAFT = 'raf-be12'
 
@@ -76,9 +77,9 @@ SKINS = {
 CAMEL = '../../../camel-dl/x/sopwithCamel/Models/Textures/'
 CLASSES = dict(
     CLASSES,
-    varnish=dict(detail=5.5, spec=0.45, grime=0.4),
-    alloy=dict(detail=6.0, spec=0.8, grime=0.25),
-    cast=dict(detail=6.0, spec=0.5, grime=0.4),
+    varnish=dict(detail=5.5, reflectance=DIELECTRIC, grime=0.4),
+    alloy=dict(detail=6.0, reflectance=ALUMINIUM, grime=0.25),
+    cast=dict(detail=6.0, reflectance=CAST_IRON, grime=0.4),
 )
 
 # Textures that one class covers: relief from their own source, shine from the class.
@@ -91,7 +92,7 @@ TEXTURES = {
     'rivet_888888': dict(source=CAMEL + 'rivet.rgb', cls='cast'),
 }
 
-UNIFORM = dict({k: 0.6 for k in ('instruments', 'alt', 'asi', 'tach', 'compass', 'compassdisc')}, palette=0.5)
+UNIFORM = dict({k: DIELECTRIC for k in ('instruments', 'alt', 'asi', 'tach', 'compass', 'compassdisc')}, palette=DIELECTRIC)
 
 # The cockpit's padded rim (coaming, in be12_fuse.png), in leather of its own (acleather.py), as the
 # rest of the fleet's: its bounds, in the OBJ's axes, are 0.669 to 1.491 m along,
@@ -101,23 +102,23 @@ RIMS = [dict(name='cockpit', material='be12_fuse', box=((0.65, 0.07, -0.34), (1.
 # The glasses, the dials, the sight and the Vickers' palette are flat, as they ship: roughness 0, which a rebuild
 # would else raise to the skins'.
 MATERIALS = [
-    (r'.*glass.*', dict(hardness=3.0, specularity=6.0, roughness=0.0)),
-    (r'(be12_fuse|be12_wings)(-[A-Za-z0-9_-]+)?', dict(hardness=2.0, specularity=1.5)),
-    (r'cockpit_1|cockpit_2', dict(hardness=2.0, specularity=1.5)),
-    (r'lewis3', dict(hardness=3.0, specularity=2.5)),
-    (r'instruments|alt|asi|tach|compass|compassdisc', dict(hardness=2.0, specularity=2.0, roughness=0.0)),
+    (r'.*glass.*', dict(specularity=6.0, roughness=0.0)),
+    (r'(be12_fuse|be12_wings)(-[A-Za-z0-9_-]+)?', dict(specularity=1.5)),
+    (r'cockpit_1|cockpit_2', dict(specularity=1.5)),
+    (r'lewis3', dict(specularity=2.5)),
+    (r'instruments|alt|asi|tach|compass|compassdisc', dict(specularity=2.0, roughness=0.0)),
     # the small fittings' textures: the magneto's and the sight's ring
-    (r'ringsight', dict(hardness=1.0, specularity=2.0, roughness=0.0)),            # black (acringsight.py)
-    (r'earlyblimp', dict(hardness=2.5, specularity=2.0, roughness=0.0)),
+    (r'ringsight', dict(specularity=2.0, roughness=0.0)),            # black (acringsight.py)
+    (r'earlyblimp', dict(specularity=2.0, roughness=0.0)),
     # the Vickers', as the S.E.5a's are
-    (r'wood1(_[0-9a-f]{6})?', dict(hardness=2.5, specularity=2.0, normalmap='wood1', specularmap='wood1')),
-    (r'brushed_alloy(_[0-9a-f]{6})?', dict(hardness=4.0, specularity=3.0, normalmap='brushed_alloy',
+    (r'wood1(_[0-9a-f]{6})?', dict(specularity=2.0, normalmap='wood1', specularmap='wood1')),
+    (r'brushed_alloy(_[0-9a-f]{6})?', dict(specularity=3.0, normalmap='brushed_alloy',
                                            specularmap='brushed_alloy')),
-    (r'brushed_brass2(_[0-9a-f]{6})?', dict(hardness=4.0, specularity=3.0, normalmap='brushed_brass2',
+    (r'brushed_brass2(_[0-9a-f]{6})?', dict(specularity=3.0, normalmap='brushed_brass2',
                                             specularmap='brushed_brass2')),
-    (r'bolt-m8(_[0-9a-f]{6})?', dict(hardness=3.0, specularity=2.0, normalmap='bolt-m8', specularmap='bolt-m8')),
-    (r'rivet_888888', dict(hardness=3.0, specularity=2.0)),
-    (r'palette', dict(hardness=3.0, specularity=2.0, roughness=0.0)),
+    (r'bolt-m8(_[0-9a-f]{6})?', dict(specularity=2.0, normalmap='bolt-m8', specularmap='bolt-m8')),
+    (r'rivet_888888', dict(specularity=2.0)),
+    (r'palette', dict(specularity=2.0, roughness=0.0)),
     COAMING,
     # aircraft/raf-be12/finishes.py's own, which it writes whole: left as they are
     (r'cowl|panels|exhaust|cover|propeller', {}),

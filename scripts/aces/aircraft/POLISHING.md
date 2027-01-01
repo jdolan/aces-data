@@ -45,10 +45,12 @@ at: copy nothing from the N.28 or the SPAD S.XIII into another aircraft. A revie
 
 Most mistakes come from here.
 
-- Specular colour = specmap RGB × the .mat's `hardness`, then ^2.2. Sharpness = (1 + `specularity` × specmap alpha)^4.
+- Specular colour = the specmap's RGB, the surface's reflectance at normal incidence, sRGB-encoded (paint, dope, wood and
+  rubber about 59 of 255, bare steel about 0.55 linear, aluminium 0.9). Sharpness p = (1 + `specularity` × specmap alpha)^4,
+  and the highlight is normalized by (p + 2) / 8, so a tighter lobe is brighter.
   `roughness` scales the normal map.
 - The viewer's sun is strong: **a mid grey (140) reads near white.** Metal wants a base far darker than paint looks,
-  with more hardness and a broad highlight. The viewer uses the game's light, so judge brightness in it, not in a render.
+  with a higher reflectance and a broad highlight. The viewer uses the game's light, so judge brightness in it, not in a render.
 - Grain a texel or two across, in colour, shine or relief, sparkles from a few metres. Keep metal smooth: broad
   clouding, a faint streak along the part, real features (rivets, seams, fins). Check a texel's world size: "fine"
   noise on a small face becomes centimetre blotches.
@@ -86,7 +88,7 @@ photograph, leave the fleet's defaults.
 
 - A build writes every `.mat` from the recipes' defaults, Jay's saved values too, and raises the roughness of glass and
   dials from 0. The files Jay has tuned are listed in `scripts/aces/acsaved.py`, which puts back the committed roughness,
-  hardness and specularity; each of those aircraft's builds runs it last. After a single step, run it yourself:
+  specularity; each of those aircraft's builds runs it last. After a single step, run it yourself:
   `acsaved.py <aircraft>`. When he saves another file, commit it and list it there. Older saved values are in the
   recipes' `MATERIALS` rules or kept by the build itself (`sopwith-camel/rebuild.sh`). After every build:
   `git diff -- '*.mat'`.

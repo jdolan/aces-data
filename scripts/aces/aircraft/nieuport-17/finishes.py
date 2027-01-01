@@ -60,8 +60,8 @@ DOPE = (150.0, 152.0, 150.0)
 # The Brussels machine's cowl (photos/nieuport-17/brussels-n5024-a.jpg) is as pale as its doped fabric, with a soft
 # sheen and no mirror: a satin aluminium, a little darker than the dope, and a broad, weak highlight.
 BARE = (116.0, 118.0, 120.0)
-# roughness, hardness, specularity
-FINISH = {'propeller': (0.75, 1.25, 3.0), 'cowl': (0.5, 1.25, 1.5), 'dope': (1.0, 1.0, 1.5), 'strut': (0.75, 1.25, 2.0)}
+# roughness and specularity
+FINISH = {'propeller': (0.75, 3.0), 'cowl': (0.5, 1.5), 'dope': (1.0, 1.5), 'strut': (0.75, 2.0)}
 # The interplane struts: spruce under a honey varnish, bound with four bands of pale tape a leg.
 HONEY, TAPED = (188.0, 132.0, 58.0), (150.0, 154.0, 158.0)
 TAPES, TAPE = (0.20, 0.40, 0.62, 0.82), 0.035   # where the bands lie up a leg, foot to head, and how wide they are

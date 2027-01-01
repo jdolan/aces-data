@@ -95,9 +95,9 @@ SPLITS = [
 RIMS = [dict(name='cockpit', material='pfalz', box=((0.39, 0.61, -0.32), (1.11, 0.88, 0.32)))]
 
 MATERIALS = [
-    (r'pfalz', dict(hardness=2.0, specularity=1.5)),
-    (r'panel', dict(hardness=2.0, specularity=1.5)),
-    (r'propeller', dict(hardness=2.5, specularity=2.0)),
-    (r'screen_glass', dict(hardness=3.0, specularity=6.0)),
+    (r'pfalz', dict(specularity=1.5)),
+    (r'panel', dict(specularity=1.5)),
+    (r'propeller', dict(specularity=2.0)),
+    (r'screen_glass', dict(specularity=6.0)),
     COAMING,
 ]

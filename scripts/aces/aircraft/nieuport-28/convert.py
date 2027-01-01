@@ -370,17 +370,17 @@ def textures(source, out, tris, size):
         spec.save(path + '_spec.png', optimize=True)
         normals.save(path + '_norm.png', optimize=True)
         write_mat(out, name, ['diffusemap aircraft/%s/%s' % (NAME, name), 'normalmap aircraft/%s/%s_norm' % (NAME, name),
-                              'specularmap aircraft/%s/%s_spec' % (NAME, name), 'roughness 1', 'hardness 1', 'specularity 1'])
+                              'specularmap aircraft/%s/%s_spec' % (NAME, name), 'roughness 1', 'specularity 1'])
         print('wrote %s: %dx%d, from %s, %s and %s; its relief tilts %.2f degrees on average' % (
             name, diffuse.size[0], diffuse.size[1], colour or specular, specular, bump, tilt.mean()))
 
     if 'wood' in used:
         Image.open('%s/%s' % (source, WOOD)).convert('RGB').save('%s/wood.png' % out, optimize=True)
-        write_mat(out, 'wood', ['diffusemap aircraft/%s/wood' % NAME, 'roughness 1', 'hardness 1', 'specularity 1'])
+        write_mat(out, 'wood', ['diffusemap aircraft/%s/wood' % NAME, 'roughness 1', 'specularity 1'])
         print('wrote wood: %s, tiled' % WOOD)
     if 'glass' in used:
         Image.new('RGBA', (16, 16), GLASS_COLOUR + (round(GLASS_ALPHA * 255),)).save('%s/glass.png' % out)
-        write_mat(out, 'glass', ['diffusemap aircraft/%s/glass' % NAME, 'roughness 0', 'hardness 3.0', 'specularity 6.0',
+        write_mat(out, 'glass', ['diffusemap aircraft/%s/glass' % NAME, 'roughness 0', 'specularity 6.0',
                                  'surface "blend_100"', '{', '\tenvmap sky', '}'])
         print('wrote glass: a blended pane')
 
@@ -476,7 +476,7 @@ def main():
 
     textures(args.textures, out, tris, args.size)
     crop.save('%s/screen_glass.png' % out, optimize=True)
-    write_mat(out, 'screen_glass', ['diffusemap aircraft/%s/screen_glass' % NAME, 'roughness 0', 'hardness 3.0',
+    write_mat(out, 'screen_glass', ['diffusemap aircraft/%s/screen_glass' % NAME, 'roughness 0',
                                     'specularity 6.0', 'surface "blend_100"', '{', '\tenvmap sky', '}'])
     print('wrote screen_glass: %dx%d, cropped from %s, blended' % (crop.size + (TEXTURES['fuselage'][0],)))
 

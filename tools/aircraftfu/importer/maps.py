@@ -51,10 +51,10 @@ def make(out, notes):
     return made
 
 
-def from_source(out, base, diffuse, normal, metal_rough, notes):
+def from_source(out, base, diffuse, normal, metal_rough, notes, factors=(0.0, 0.5)):
     """The maps of a source that brought its own (glTF's PBR): the normal map with its green flipped by matfu's to_engine_normal (glTF's is OpenGL, ours is
-    DirectX), a height from the colour in its alpha, and a specular from the roughness (green) and the metalness (blue). A missing map is made
-    from the colour, as for any sheet."""
+    DirectX), a height from the colour in its alpha, and a specular from the roughness (green) and the metalness (blue): reflectance in its rgb, gloss
+    in its alpha. `factors` are the glTF's (metallicFactor, roughnessFactor). A missing map is made from the colour, as for any sheet."""
     import numpy as np
     from PIL import Image
     from pathlib import Path
@@ -71,12 +71,20 @@ def from_source(out, base, diffuse, normal, metal_rough, notes):
     else:
         m._save_normal_rgba(Path(out, base + '_norm.png'), gen_n, height, False)
         notes.append('%s: no normal map in the source: made from the colour' % base)
+    # the specularmap: rgb the reflectance at normal incidence, sRGB-encoded (0.04 linear for a dielectric, toward the base
+    # colour, linear, as the metalness goes to 1), alpha the gloss, 1 - roughness; the glTF's factors scale its texture
+    base_linear = (rgb.astype(np.float32) / 255.0) ** 2.2
     if metal_rough is not None:
         mr = np.asarray(metal_rough.convert('RGB').resize(diffuse.size, Image.BILINEAR)).astype(np.float32) / 255.0
-        shine = np.clip((1.0 - mr[:, :, 1]) * 0.8 + mr[:, :, 2] * 0.5, 0, 1)
-        spec = (0.15 + 0.55 * shine) * 255
-        Image.fromarray(spec.astype(np.uint8), 'L').convert('RGB').save(os.path.join(out, base + '_spec.jpg'), quality=92)
+        rough, metal = mr[:, :, 1] * factors[1], mr[:, :, 2] * factors[0]
+        notes.append('%s: specular from the source\'s roughness and metalness' % base)
     else:
-        m._save_spec_jpg(Path(out, base + '_spec.jpg'), m.process_spec(rgb, height, preset))
-        notes.append('%s: no roughness map in the source: the specular is made from the colour' % base)
+        rough = np.full(rgb.shape[:2], factors[1] if factors[1] is not None else 0.5, np.float32)
+        metal = np.full(rgb.shape[:2], factors[0] if factors[0] is not None else 0.0, np.float32)
+        notes.append('%s: no metallicRoughnessTexture in the source: the specular is made from its factors' % base)
+    metal = np.clip(metal, 0, 1)[..., None]
+    linear = 0.04 * (1 - metal) + base_linear * metal
+    gloss = np.clip(1.0 - rough, 0, 1)
+    spec = np.dstack([np.clip(linear, 0, 1) ** (1 / 2.2) * 255, gloss * 255])
+    Image.fromarray(np.round(spec).astype(np.uint8), 'RGBA').save(os.path.join(out, base + '_spec.png'), optimize=True)
     notes.append('%s: normal map from the source (green flipped to DirectX), specular from its roughness and metalness' % base)

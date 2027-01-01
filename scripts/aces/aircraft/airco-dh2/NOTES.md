@@ -29,7 +29,7 @@ in the grey paint (Jay).
 - `caudron-g3/bulkhead.py` for the wall: it hulls, so it cannot notch for the Lewis.
 
 **Decisions that must survive:**
-- `texture.mat` (and `texture-hawker.mat`): roughness 1.3, hardness 1, specularity 3.25 (Jay's saved values).
+- `texture.mat` (and `texture-hawker.mat`): roughness 1.3, specularity 3.25 (Jay's saved values).
   Dials and glass: roughness 0.
 - Default paint is plain: PC10 (90,83,50) above, linen (190,177,145) below, grey nose, no serial. The replicas' red wheel
   covers and red-and-white outer struts are a flight's marking and are deliberately left out.

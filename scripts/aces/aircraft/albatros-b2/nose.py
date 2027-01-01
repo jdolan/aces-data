@@ -44,7 +44,7 @@ AFT, LENGTH = 1.15, 2.65            # the panels' aft end and the length that ha
 AXIS = 0.17                         # the nose's middle, above the OBJ's origin
 REACH = 0.60                        # what faces ahead or aft is laid flat within this of the axis
 GREY = (88.0, 87.0, 83.0)           # the cowl's plain grey (shared.py cowl()): the Sk 1's pale nose
-FINISH = (1.0, 1.5, 2.0)            # painted sheet: roughness, hardness, specularity
+FINISH = (1.0, 2.0)            # painted sheet: roughness and specularity
 STATIONS = (2.42, 2.95, 3.38)       # joints across the nose, metres along it
 LONGERONS = (0.34,)                 # the joint along it, where the top sheet meets the sides
 HATCH = (3.16, 0.02, 0.13, 0.085)   # an oval hatch on each side: its middle along and up, its half-length and half-height
@@ -165,7 +165,10 @@ def paint():
     height = (1.6 * np.clip(rivet, 0, 1) ** 0.7 - 1.2 * line) * (1 - slot)
     shine = 42 * (1 + 0.05 * broad) * (1 - 0.4 * line) * (1 - 0.75 * slot)
     gloss = 150 + 6 * broad - 90 * slot
-    write_material(FOLDER, M, 'nose', colour, height, np.dstack((shine,) * 3), gloss, FINISH)
+    # the shine is a reflectance (carries the finish's old gain of 1.5)
+    write_material(FOLDER, M, 'nose', colour, height, (np.dstack((shine,) * 3)) *
+                       np.expand_dims(1.5 * (8 / ((1 + 2 * gloss / 255) ** 4 + 2)) ** (1 / 2.2), -1),
+                   gloss, FINISH)
 
 
 def main():

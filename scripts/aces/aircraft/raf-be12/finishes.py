@@ -67,9 +67,9 @@ NOSE = 2.8                                      # the fuselage ahead of this is 
 JOINT, DECKING = 548 / 2048, (560, 840)
 RADIATOR = 4.15                                 # ahead of this is the radiator
 COVER = 0.275                                   # a wheel's cover reaches this far from its axle; the tyre lies beyond
-# Each material of this aircraft's own: roughness, hardness, specularity. surfaces/raf-be12.py holds the same.
-FINISH = {'cowl': (0.5, 1.25, 2.0), 'panels': (0.75, 1.25, 2.0), 'exhaust': (0.75, 1.0, 1.5), 'cover': (1.0, 1.0, 1.5),
-          'propeller': (0.75, 1.25, 3.0)}
+# Each material of this aircraft's own: roughness and specularity. surfaces/raf-be12.py holds the same.
+FINISH = {'cowl': (0.5, 2.0), 'panels': (0.75, 2.0), 'exhaust': (0.75, 1.5), 'cover': (1.0, 1.5),
+          'propeller': (0.75, 3.0)}
 
 # what each source part is laid as
 KINDS = {

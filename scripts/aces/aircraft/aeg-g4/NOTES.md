@@ -28,7 +28,7 @@ survivor); cream radiator below (128,122,104) reads khaki; detail PATCHES = 0 do
 in the clean skin: nose.py); rib strength past RIB_LIMIT changes nothing; a brightness guard for night.py's second
 run (use the hue guard); painting only the crosses' end caps (ticks remain: paint the whole arm, any facing).
 
-**Decisions that must survive:** night finish DARK 0.85 and bluer; hardness 2.5 on fuselage, wings, tail (SHEEN in
+**Decisions that must survive:** night finish DARK 0.85 and bluer; specularity at least 0.8 on fuselage, wings, tail (SHEEN in
 metals.py, since acdetail writes 1); RIB_LIMIT 15; TAPES 0.8 and 2 cm crisp tapes; struts (42,44,47); black wheel
 covers and skid; ivory radiators; honey-orange propellers (72,39,15)/(78,43,17), roughness 0.3; no windscreen;
 crosses' white open at the arms' ends; fuselage wear 0.45, PATCHES 0. All by the Ottawa survivor's photographs.

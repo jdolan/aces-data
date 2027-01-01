@@ -30,12 +30,22 @@ BLUED, CAST, BRASS, RUBBER = 'materials/gunsteel', 'materials/casting', 'materia
 STEEL, SHINE = (20.0, 21.0, 23.0), (56.0, 58.0, 62.0)       # the jacket's steel, as dark as the D.III's Spandau
 PLY = 0.02                      # a propeller's plies, in metres
 
-# Each material's roughness, hardness and specularity.
+# Each material's roughness and specularity.
 FINISH = {
-    'cylinder': (1.0, 1.5, 2.0), 'crankcase': (1.25, 1.25, 2.0),
-    'propeller': (0.3, 1.25, 3.0), 'gunjacket': (1.0, 1.25, 2.0), 'gunstock': (1.0, 1.0, 2.5),
-    'skid': (1.0, 1.0, 2.5), 'disc': (1.0, 1.0, 1.25),
+    'cylinder': (1.0, 2.0), 'crankcase': (1.25, 2.0),
+    'propeller': (0.3, 3.0), 'gunjacket': (1.0, 2.0), 'gunstock': (1.0, 2.5),
+    'skid': (1.0, 2.5), 'disc': (1.0, 1.25),
 }
+# What each one's shine is multiplied by, with the exponent that its gloss gives, to make its specularmap's reflectance.
+GAIN = {'cylinder': 1.5, 'crankcase': 1.25, 'propeller': 1.25, 'gunjacket': 1.25, 'gunstock': 1.0, 'skid': 1.0, 'disc': 1.0}
+
+
+def write_scaled(folder, prefix, name, colour, height, shine, gloss, finish):
+    """acmaps.write_material, with the shine scaled to a reflectance by the material's gain and its gloss's exponent."""
+    gloss = np.broadcast_to(gloss, height.shape).astype(np.float64)
+    exponent = (1 + finish[1] * gloss / 255) ** 4
+    shine = shine * (GAIN[name] * (8 / (exponent + 2)) ** (1 / 2.2))[..., None]
+    write_material(folder, prefix, name, colour, height, shine, gloss, finish)
 
 
 def grid(w, h):
@@ -114,7 +124,7 @@ def cylinder():
     head = v >= 0.885
     colour[head] = (np.array((34.0, 35.0, 36.0)) * (1 + 0.08 * broad)[..., None])[head]
     height[head] = 0
-    write_material(FOLDER, M, 'cylinder', colour, height, np.dstack((shine,) * 3), gloss, FINISH['cylinder'])
+    write_scaled(FOLDER, M, 'cylinder', colour, height, np.dstack((shine,) * 3), gloss, FINISH['cylinder'])
 
 
 def cast(shape, seed):
@@ -159,7 +169,7 @@ def crankcase():
                   colour, height, shine, (44.0, 45.0, 45.0), 2.5, 80)
     oil = np.clip(1.2 * (np.abs(v - 0.5) - 0.3) / 0.2, 0, 1) * np.clip(0.5 + 0.5 * broad + 0.6 * streak, 0, 1)
     colour *= (1 - 0.45 * oil)[..., None]               # oil and dust, underneath
-    write_material(FOLDER, M, 'crankcase', colour, height, np.dstack((shine,) * 3), 165 + 8 * broad,
+    write_scaled(FOLDER, M, 'crankcase', colour, height, np.dstack((shine,) * 3), 165 + 8 * broad,
                    FINISH['crankcase'])
 
 
@@ -192,7 +202,7 @@ def gunjacket():
         d = np.abs(u - at) / 0.008
         band = d < 1
         height[band] += 2 * bump(d[band])
-    write_material(FOLDER, M, 'gunjacket', colour, height, shine, 186 + 3 * broad, FINISH['gunjacket'])
+    write_scaled(FOLDER, M, 'gunjacket', colour, height, shine, 186 + 3 * broad, FINISH['gunjacket'])
 
 
 def gunstock(woods):
@@ -203,7 +213,7 @@ def gunstock(woods):
     late = np.clip(0.5 + 0.6 * np.sin(18 * np.pi * grid(w, h)[1] + 1.4 * rings + 2.0 * figure), 0, 1)[..., None]
     colour = (np.array(woods[0]) * (1 - late) + np.array(woods[1]) * late)
     colour *= (1 + 0.08 * figure + 0.05 * fibres)[..., None]
-    write_material(FOLDER, M, 'gunstock', colour, 0.25 * fibres + 0.3 * late[..., 0],
+    write_scaled(FOLDER, M, 'gunstock', colour, 0.25 * fibres + 0.3 * late[..., 0],
                    np.dstack((44 * (1 + 0.06 * figure),) * 3), 170 + 6 * figure, FINISH['gunstock'])
 
 
@@ -216,7 +226,7 @@ def skid(woods):
     late = np.clip(0.5 + 0.55 * np.sin(14 * np.pi * grid(w, h)[1] + 1.5 * rings + 2.0 * figure), 0, 1)[..., None]
     colour = np.array(woods[0]) * (1 - late) + np.array(woods[1]) * late
     colour *= (1 + 0.08 * figure + 0.03 * fibres)[..., None]
-    write_material(FOLDER, M, 'skid', colour, 0.1 * fibres + 0.25 * late[..., 0],
+    write_scaled(FOLDER, M, 'skid', colour, 0.1 * fibres + 0.25 * late[..., 0],
                    np.dstack((36 * (1 + 0.06 * figure),) * 3), 150 + 6 * figure, FINISH['skid'])
 
 
@@ -225,7 +235,7 @@ def disc(dope):
     w = h = 256
     broad, soft = noise((h, w), 30, 1965), noise((h, w), 2.5, 1966)
     colour = np.array(dope) * (1 + 0.10 * broad + 0.03 * soft)[..., None]
-    write_material(FOLDER, M, 'disc', colour, 0.15 * soft, np.dstack((30 * (1 + 0.08 * broad),) * 3),
+    write_scaled(FOLDER, M, 'disc', colour, 0.15 * soft, np.dstack((30 * (1 + 0.08 * broad),) * 3),
                    110 + 6 * broad, FINISH['disc'])
 
 
@@ -329,7 +339,7 @@ def propeller(paths, woods, glue=0.1):
     shine[bore] = 40
     ring = plate & (np.abs(radius - 0.094) < 0.003)
     colour[ring] *= 0.6
-    write_material(FOLDER, M, 'propeller', colour, height, np.dstack((shine,) * 3), gloss, FINISH['propeller'])
+    write_scaled(FOLDER, M, 'propeller', colour, height, np.dstack((shine,) * 3), gloss, FINISH['propeller'])
 
 
 # ---- laying faces on the new materials

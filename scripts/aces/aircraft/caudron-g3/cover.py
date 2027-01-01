@@ -122,10 +122,10 @@ def main():
     save((normal * 0.5 + 0.5) * 255, 'cover_norm.jpg')
     save(tile(grow(Image.open(os.path.join(folder, 'texture_spec.png')).convert('RGBA'))), 'cover_spec.png')
     # the skin's finish, for the plain linen
-    finish = dict(re.findall(r'^\s*(roughness|hardness|specularity)\s+(\S+)', open(os.path.join(folder, 'texture.mat')).read(), re.M))
+    finish = dict(re.findall(r'^\s*(roughness|specularity)\s+(\S+)', open(os.path.join(folder, 'texture.mat')).read(), re.M))
     open(os.path.join(folder, 'cover.mat'), 'w').write(
         '{\n\tdiffusemap %s\n%s\tnormalmap %s_norm\n\tspecularmap %s_spec\n}\n'
-        % (cover, ''.join('\t%s %s\n' % (k, finish[k]) for k in ('roughness', 'hardness', 'specularity') if k in finish), cover, cover))
+        % (cover, ''.join('\t%s %s\n' % (k, finish[k]) for k in ('roughness', 'specularity') if k in finish), cover, cover))
     print('%s: the plain linen is cut from the skin at (%d, %d), %d texels across (%.0f to the metre, %.0f%% linen there), '
           'about (%d, %d, %d), as the skin is in the %d faces beside it'
           % (name, x, y, side, fine, 100 * linen, *np.round(colour), len(found)))

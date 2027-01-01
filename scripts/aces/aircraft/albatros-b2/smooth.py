@@ -134,7 +134,7 @@ def belly_material():
     at = np.asarray(spec.crop((int(0.45 * w), int(0.28 * h), int(0.55 * w), int(0.32 * h))))      # the fuselage's side
     Image.new('RGBA', (256, 256), tuple(int(a) for a in np.median(at.reshape(-1, 4), 0))).save(os.path.join(FOLDER, 'belly_spec.png'))
     open(os.path.join(FOLDER, 'belly.mat'), 'w').write(
-        '{\n\tdiffusemap %s\n\troughness 1\n\thardness 1\n\tspecularity 3.25\n\tnormalmap %s_norm\n\tspecularmap %s_spec\n}\n'
+        '{\n\tdiffusemap %s\n\troughness 1\n\tspecularity 3.25\n\tnormalmap %s_norm\n\tspecularmap %s_spec\n}\n'
         % ((BELLY,) * 3))
 
 

@@ -44,8 +44,8 @@ wings (their undersides share texels, as do two tops). `placed=0` now lays each 
 By the photographs (photos/fokker-dr1/sources.md, Carlson's 403/17 first): STREAK (56,68,40), LINEN (140,128,84),
 TURQUOISE (166,214,208), interplane struts turquoise, cabanes and legs olive, strokes near vertical on the fuselage
 and SLANT 0.45 across the wings, cover 0.88 with a thin wash, crosses under the lower wing on white panels, the
-fuselage field a band. `.mat` values are held in the surfaces recipe's MATERIALS (dr1trans hardness 0.5,
-specularity 1; dirtmap tints roughness 0, hardness 1, specularity 2.25): `git diff -- '*.mat'` after a build.
+fuselage field a band. `.mat` values are held in the surfaces recipe's MATERIALS (dr1trans
+specularity 1; dirtmap tints roughness 0, specularity 2.25): `git diff -- '*.mat'` after a build.
 
 **Outside the repository:** `~/Coding/aces-sources/up/dr1_dr1.png` (the upscaled skin acsurfaces reads),
 `~/Coding/aces-sources/fg-src/dr1/Models` (convert.sh and the surfaces recipe's SOURCE),

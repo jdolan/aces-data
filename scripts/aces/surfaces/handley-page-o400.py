@@ -3,6 +3,7 @@ AI bomber, so less polished than the fighters."""
 import os, sys
 import numpy as np
 from common import CLASSES, ridge, COAMING
+from acmaterials import DIELECTRIC
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'liveries'))
 import marks
@@ -114,7 +115,7 @@ MARKS = {'texture': [
     dict(op='draw', draw=rudder_stripes, parts=r'/direction[DG]$'),
 ]}
 
-UNIFORM = {'asi': 0.6, 'turn': 0.6}
+UNIFORM = {'asi': DIELECTRIC, 'turn': DIELECTRIC}
 
 # The padded rims about the cockpits (hpO400/tourtrous), in leather of its own (acleather.py).
 RIMS = [dict(name='cockpit', material='texture', skin='texture', objects=r'/tourtrous$')]
@@ -123,13 +124,13 @@ RIMS = [dict(name='cockpit', material='texture', skin='texture', objects=r'/tour
 # own, which aircraft/handley-page-o400/polish.sh makes after this recipe's, with these finishes: the sheet, texture,
 # is left to the wires, the wheels' covers and the small fittings.
 MATERIALS = [
-    (r'hull|wings', dict(roughness=1.5, hardness=1.0, specularity=3.25)),
-    (r'nacelle', dict(roughness=1.0, hardness=1.5, specularity=2.5)),
-    (r'propeller|woodwork', dict(roughness=1.0, hardness=1.5, specularity=2.0)),
-    (r'texture', dict(hardness=2.0, specularity=1.5)),
-    (r'interior|panel', dict(hardness=2.0, specularity=1.5)),
-    (r'alt|pedals|yoke', dict(hardness=2.5, specularity=2.0)),
-    (r'asi|turn', dict(hardness=2.0, specularity=2.0)),
-    (r'.*glass.*', dict(hardness=3.0, specularity=6.0)),
+    (r'hull|wings', dict(roughness=1.5, specularity=3.25)),
+    (r'nacelle', dict(roughness=1.0, specularity=2.5)),
+    (r'propeller|woodwork', dict(roughness=1.0, specularity=2.0)),
+    (r'texture', dict(specularity=1.5)),
+    (r'interior|panel', dict(specularity=1.5)),
+    (r'alt|pedals|yoke', dict(specularity=2.0)),
+    (r'asi|turn', dict(specularity=2.0)),
+    (r'.*glass.*', dict(specularity=6.0)),
     COAMING,
 ]

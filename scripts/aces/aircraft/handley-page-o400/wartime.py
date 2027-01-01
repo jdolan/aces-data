@@ -517,9 +517,10 @@ def paint_hull():
     colour[area] = ply[None, None] * (1 + 0.07 * cloud[area] + 0.035 * mottle[area])[..., None]
     shine[area], gloss[area] = 34, 102
     shine = np.round(shine / 2) * 2                              # which compresses the better
-    write_material(FOLDER, M, 'hull', colour, height, np.dstack((shine,) * 3), gloss, (1.5, 1.0, 3.25))
+    shine = shine * (8 / ((1 + 3.25 * gloss / 255) ** 4 + 2)) ** (1 / 2.2)        # a reflectance
+    write_material(FOLDER, M, 'hull', colour, height, np.dstack((shine,) * 3), gloss, (1.5, 3.25))
     with open(os.path.join(FOLDER, 'hull.mat'), 'w') as f:
-        f.write('{\n\tdiffusemap %shull\n\troughness 1.5\n\thardness 1\n\tspecularity 3.25\n\tnormalmap %shull_norm\n'
+        f.write('{\n\tdiffusemap %shull\n\troughness 1.5\n\tspecularity 3.25\n\tnormalmap %shull_norm\n'
                 '\tspecularmap %shull_spec\n}\n' % (M, M, M))
 
 
@@ -535,9 +536,10 @@ def paint_woodwork():
     colour = np.array((92.0, 62.0, 33.0)) * tone[..., None]
     height = 0.25 * rings + 0.2 * grain
     shine = 20 * (1 + 0.08 * grain)          # dull: a brighter one shows the sky in the hatch, like a hole
-    write_material(FOLDER, M, 'woodwork', colour, height, np.dstack((shine,) * 3), 80, (1.5, 1.0, 1.0))
+    shine = shine * (8 / ((1 + 1 * 80 / 255) ** 4 + 2)) ** (1 / 2.2)        # a reflectance
+    write_material(FOLDER, M, 'woodwork', colour, height, np.dstack((shine,) * 3), 80, (1.5, 1.0))
     with open(os.path.join(FOLDER, 'woodwork.mat'), 'w') as f:
-        f.write('{\n\tdiffusemap %swoodwork\n\troughness 1.5\n\thardness 1\n\tspecularity 1\n\tnormalmap %swoodwork_norm\n'
+        f.write('{\n\tdiffusemap %swoodwork\n\troughness 1.5\n\tspecularity 1\n\tnormalmap %swoodwork_norm\n'
                 '\tspecularmap %swoodwork_spec\n}\n' % (M, M, M))
 
 

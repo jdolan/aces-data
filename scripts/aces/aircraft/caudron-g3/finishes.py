@@ -113,7 +113,8 @@ def laminate(folder, name):
     colour = np.array((178.0, 108.0, 46.0))[None, None] * np.broadcast_to(tone, shape)[..., None]
     height = np.broadcast_to(0.25 * grain + 0.1 * fine - 0.3 * glue, shape)
     shine = np.dstack((np.broadcast_to(150 * (1 + 0.05 * grain), shape),) * 3)
-    write_material(folder, 'aircraft/%s/' % name, 'propeller', colour, height, shine, 170, (1.0, 1.5, 2.0))
+    # the shine is a reflectance (carries the finish's old gain of 1.5)
+    write_material(folder, 'aircraft/%s/' % name, 'propeller', colour, height, shine * 0.803, 170, (1.0, 2.0))
 
 
 def sheet(folder, name):
@@ -126,12 +127,14 @@ def sheet(folder, name):
         # the G.4's nacelles are painted cream, as C1720's are in the Musée de l'Air (the photograph that Jay sent)
         colour = np.array(PAINTED[name])[None, None] * tone[..., None]
         shine = np.dstack((70 * (1 + 0.04 * broad),) * 3)
-        write_material(folder, 'aircraft/%s/' % name, 'cowl', colour, 0.0 * cloud, shine, 150 + 4 * broad,
-                       (0.5, 1.25, 1.5))
+        # the shine is a reflectance (carries the finish's old gain of 1.25)
+        write_material(folder, 'aircraft/%s/' % name, 'cowl', colour, 0.0 * cloud, shine * 0.952, 150 + 4 * broad,
+                       (0.5, 1.5))
         return
     colour = np.array((124.0, 129.0, 133.0))[None, None] * tone[..., None]
     shine = np.dstack((140 * (1 + 0.04 * broad + 0.02 * streak),) * 3)
-    write_material(folder, 'aircraft/%s/' % name, 'cowl', colour, 0.0 * cloud, shine,
+    # the shine is a reflectance (carries the shared aluminium's old gain of 2.05)
+    write_material(folder, 'aircraft/%s/' % name, 'cowl', colour, 0.0 * cloud, shine * 0.624,
                    206 + 4 * broad, materials.FINISH['aluminium'][0])
 
 
@@ -142,7 +145,8 @@ def linen(folder, name, cream=(206.0, 188.0, 140.0)):
     broad, cloud = noise(shape, 30, 1931), noise(shape, 8, 1932)
     colour = np.array(cream, float)[None, None] * (1 + 0.03 * broad + 0.015 * cloud)[..., None]
     shine = np.dstack((45 * (1 + 0.04 * broad),) * 3)
-    write_material(folder, 'aircraft/%s/' % name, 'cover', colour, 0.0 * cloud, shine, 120 + 4 * broad, (0.5, 1.0, 1.25))
+    # the shine is a reflectance
+    write_material(folder, 'aircraft/%s/' % name, 'cover', colour, 0.0 * cloud, shine * 0.980, 120 + 4 * broad, (0.5, 1.25))
 
 
 def spoke(folder, name):
@@ -152,7 +156,8 @@ def spoke(folder, name):
     broad, cloud = noise(shape, 30, 1941), noise(shape, 8, 1942)
     colour = np.array((70.0, 72.0, 76.0))[None, None] * (1 + 0.04 * broad + 0.02 * cloud)[..., None]
     shine = np.dstack((22 * (1 + 0.05 * broad),) * 3)
-    write_material(folder, 'aircraft/%s/' % name, 'spoke', colour, 0.0 * cloud, shine, 60 + 4 * broad, (0.8, 1.0, 1.0))
+    # the shine is a reflectance
+    write_material(folder, 'aircraft/%s/' % name, 'spoke', colour, 0.0 * cloud, shine * 1.322, 60 + 4 * broad, (0.8, 1.0))
 
 
 def stretch(p, uv):

@@ -1,5 +1,6 @@
 """The Ansaldo SVA.5: what each of its parts is made of, and how each looks. See acsurfaces.py."""
 from common import CLASSES, ridge
+from acmaterials import DIELECTRIC
 
 AIRCRAFT = 'ansaldo-sva5'
 
@@ -9,7 +10,6 @@ AIRCRAFT = 'ansaldo-sva5'
 CLASSES = dict(CLASSES)
 for _c in ('ribbed', 'plywood', 'metal'):
     CLASSES[_c] = dict(CLASSES[_c], detail=0.0, grime=0.0)
-CLASSES['plywood']['spec'] = 0.5
 CLASSES['plywood']['grain'] = 0.0    # the grain's relief broke the deck's highlight into wool; the picture has the grain
 
 # The relief as the engine draws it: the maps' slopes times this. acview's engine-lit renders put
@@ -82,15 +82,15 @@ REGIONS = [dict(skin='texture', rect=r, cls='metal')
 # The ailerons' hinge edges sample the cables' strip of the metal palette: that strip is the cables'.
 REGIONS += [dict(skin='texture', rect=(3680, 3790, 4068, 3822), cls='strut')]
 
-UNIFORM = {k: 0.6 for k in ('alt', 'oilpress', 'tach')}
+UNIFORM = {k: DIELECTRIC for k in ('alt', 'oilpress', 'tach')}
 
 MATERIALS = [
     (r'cowl|louvre|leather|exhaust|disc|propeller', {}),         # finishes.py's own, whole
     # the skin's and the interior's are as Jay saved them from the viewer
-    (r'texture(-[a-z]+)?', dict(hardness=1.0, specularity=3.25)),   # and its liveries'
-    (r'interior', dict(hardness=1.0, specularity=1.25)),
-    (r'panel|seat', dict(hardness=2.0, specularity=1.5)),
-    (r'yoke', dict(hardness=2.5, specularity=2.0)),
-    (r'alt|oilpress|tach', dict(hardness=2.0, specularity=2.0, roughness=0.0)),
-    (r'.*glass.*', dict(hardness=3.0, specularity=6.0, roughness=0.0)),
+    (r'texture(-[a-z]+)?', dict(specularity=3.25)),   # and its liveries'
+    (r'interior', dict(specularity=1.25)),
+    (r'panel|seat', dict(specularity=1.5)),
+    (r'yoke', dict(specularity=2.0)),
+    (r'alt|oilpress|tach', dict(specularity=2.0, roughness=0.0)),
+    (r'.*glass.*', dict(specularity=6.0, roughness=0.0)),
 ]

@@ -35,7 +35,7 @@ from acpainters import faces_of, raster          # crosses.py and night.py read 
 
 FOLDER = os.path.normpath(os.path.join(HERE, '..', '..', '..', '..', 'target', 'aces', 'models', 'aircraft', 'aeg-g4'))
 M = 'aircraft/aeg-g4/'
-SHEEN = '2.5'               # the fabric skins' hardness
+SHEEN = 0.8                # the fabric skins' least specularity: the old sheen's peak, normalized by (p + 2) / 8
 PLYWOOD, GRAIN = (92.0, 68.0, 46.0), 0.8     # the bulkhead's stain, and how much of the pine's grain shows
 BULKHEAD = "# aeg-g4/metals.py: the bulkhead behind the pilot's board"
 POSTS = "# aeg-g4/metals.py: the aileron horns' posts"
@@ -51,9 +51,9 @@ RADIATOR = ((3.18, 3.385), (0.245, 1.075), (2.19, 2.59))
 CORES = [((0.10, 0.455), 0.055, 0.32), ((0.31, 0.455), 0.055, 0.32)]
 SLOT = ((0.2, 0.47), 0.012, 0.15)
 
-# Each of its own materials' roughness, hardness and specularity, beside the shared painters'. surfaces/aeg-g4.py
+# Each of its own materials' roughness and specularity, beside the shared painters'. surfaces/aeg-g4.py
 # holds the same.
-FINISH = dict(painters.FINISH, manifold=(1.25, 1.0, 1.5), radiator=(1.25, 1.25, 2.0))
+FINISH = dict(painters.FINISH, manifold=(1.25, 1.5), radiator=(1.25, 2.0))
 painters.FOLDER, painters.M, painters.FINISH = FOLDER, M, FINISH
 # the conversion's materials that nothing wears after this, and those of this script's that the shared ones replaced
 FLAT = ('iron', 'alloy', 'exhaust', 'parabellum', 'aluminium', 'gunsteel', 'brass', 'casting', 'glass')
@@ -241,7 +241,7 @@ def bulkhead_wood():
     for name in ('pine_norm.jpg', 'pine_spec.png'):
         Image.open(os.path.join(pine, name)).save(os.path.join(FOLDER, name.replace('pine', 'bulkhead')), quality=92)
     open(os.path.join(FOLDER, 'bulkhead.mat'), 'w').write(
-        '{\n\tdiffusemap aircraft/aeg-g4/bulkhead\n\troughness 2\n\thardness 1\n\tspecularity 2.5\n'
+        '{\n\tdiffusemap aircraft/aeg-g4/bulkhead\n\troughness 2\n\tspecularity 2.5\n'
         '\tnormalmap aircraft/aeg-g4/bulkhead_norm\n\tspecularmap aircraft/aeg-g4/bulkhead_spec\n}\n')
 
 
@@ -426,11 +426,11 @@ def main():
             total['glass'] += unglazed(path)
             total['bulkhead'] += bulkhead(path)
     # the night finish's sheen: the tops of the fuselage and tailplane turn pale where they catch the light (Ottawa,
-    # AEG_GIV_CASM_2012_3.jpg). acdetail.py writes these skins' materials with hardness 1; a broad, stronger shine
+    # AEG_GIV_CASM_2012_3.jpg). acdetail.py writes these skins' materials with a specularity of 1, which already gives a broad shine
     for name in ('fuselage', 'wings', 'tail'):
         file = os.path.join(FOLDER, name + '.mat')
         text = open(file).read()
-        shiny = re.sub(r'(?m)^(\s*hardness)\s+\S+', r'\1 %s' % SHEEN, text)
+        shiny = re.sub(r'(?m)^(\s*specularity\s+)(\S+)', lambda m: m.group(1) + ('%g' % max(float(m.group(2)), SHEEN)), text)
         if shiny != text:
             open(file, 'w').write(shiny)
     for name in FLAT:

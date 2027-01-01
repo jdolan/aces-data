@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """A software preview of an aces aircraft as the mesh shader lights it: diffuse, normal and specular
 maps sampled per pixel with mipmaps, the normal map's xy scaled by the material's roughness
-(material.glsl), Blinn-Phong specular of the specular map's color times hardness to the power
+(material.glsl), Blinn-Phong normalized by (p + 2) / 8 (light.glsl) specular of the specular map's color (a reflectance, sRGB-encoded) to the power
 (1 + specularity * gloss)^4, gloss being the specular map's alpha (1 for a JPEG's), Toksvig-reduced
 from mips 0 and 1, as the engine lights a mesh in the open:
 
@@ -138,7 +138,6 @@ class Material:
             s = np.concatenate([s, np.ones((h, w, 1), np.float32)], axis=2)
         self.dif, self.nrm, self.spec = pyramid(dif), pyramid(n), pyramid(s)
         self.roughness = float(vals.get('roughness', 1))
-        self.hardness = float(vals.get('hardness', 1))
         self.specularity = float(vals.get('specularity', 1))
         surface = vals.get('surface', '')
         self.alpha_test = 'alpha_test' in surface
@@ -406,7 +405,7 @@ def main():
         bad = tangentless[t[k]]
         n[bad] = N[bad]
         sg = sample(mat.spec, u[k], v[k], lod)
-        sp = sg[:, :3] * mat.hardness
+        sp = sg[:, :3]
         # material.glsl: the specular map's alpha, its gloss, scales the specularity per texel.
         gloss = np.ones(k.sum(), np.float32) if args.ignore_gloss else sg[:, 3]
         power = (1.0 + mat.specularity * gloss) ** 4
@@ -422,7 +421,9 @@ def main():
         ndl = np.clip((n * sun).sum(1), 0, 1)
         ndh = np.clip((n * half[k]).sum(1), 0, 1)
         lit = alb * (ambient[k] + sun_color * ndl[:, None])
-        spec = sun_color * sp * (ndh ** power)[:, None] * (ndl > 0)[:, None]
+        # the lobe is normalized by (p + 2) / 8; this preview adds in display space, where that is its 2.2nd root
+        lobe = ((power + 2.0) / 8.0) ** (1 / 2.2) * ndh ** power
+        spec = sun_color * sp * lobe[:, None] * (ndl > 0)[:, None]
         col[k] = lit + spec
         if args.mark_tangentless and mat.roughness > 0:
             col[np.nonzero(k)[0][bad]] = (1.0, 0.0, 1.0)

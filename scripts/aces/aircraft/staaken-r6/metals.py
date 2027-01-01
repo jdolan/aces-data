@@ -31,8 +31,8 @@ AIRCRAFT = 'staaken-r6'
 painters.FOLDER = FOLDER = os.path.normpath(os.path.join(HERE, '..', '..', '..', '..', 'target', 'aces', 'models', 'aircraft', AIRCRAFT))
 painters.M = M = 'aircraft/%s/' % AIRCRAFT
 X, UP, ACROSS = painters.X, painters.UP, painters.ACROSS
-STACK = (1.0, 1.0, 1.5)         # the exhaust stacks' roughness, hardness and specularity; surfaces/staaken-r6.py holds the same
-PROPELLER = (0.35, 1.0, 2.5)    # the propellers': little relief, or a blade in the sun sparkles
+STACK = (1.0, 1.5)         # the exhaust stacks' roughness and specularity; surfaces/staaken-r6.py holds the same
+PROPELLER = (0.35, 2.5)    # the propellers': little relief, or a blade in the sun sparkles
 PLY = 0.02                      # a propeller's plies, in metres
 WALNUT, ASH = np.array((27.0, 17.0, 11.0)), np.array((36.0, 24.0, 14.0))     # its woods, dark under varnish
 STOCK = ((29.0, 17.0, 10.0), (18.0, 10.0, 6.0))     # the guns' walnut
@@ -45,7 +45,8 @@ def stack():
     w = h = 256
     soft, broad = noise((h, w), 3.0, 1971), noise((h, w), 40, 1972)
     colour = np.array((38.0, 31.0, 27.0)) * (1 + 0.04 * soft + 0.04 * broad)[..., None]
-    write_material(FOLDER, M, 'stack', colour, 0.15 * soft, np.dstack((30 * (1 + 0.05 * broad),) * 3),
+    # the shine is a reflectance
+    write_material(FOLDER, M, 'stack', colour, 0.15 * soft, np.dstack((30 * (1 + 0.05 * broad) * 1.005,) * 3),
                    95 + 5 * broad, STACK)
 
 
@@ -95,7 +96,10 @@ def propeller(paths):
     colour[bore] = (24.0, 24.0, 25.0)
     shine[bore] = 40
     colour[plate & (np.abs(radius - 0.094) < 0.003)] *= 0.6
-    write_material(FOLDER, M, 'propeller', colour, height, np.dstack((shine,) * 3), gloss, PROPELLER)
+    # the shine is a reflectance
+    write_material(FOLDER, M, 'propeller', colour, height, (np.dstack((shine,) * 3)) *
+                       np.expand_dims((8 / ((1 + 2.5 * gloss / 255) ** 4 + 2)) ** (1 / 2.2), -1),
+                   gloss, PROPELLER)
 
 
 def calm():

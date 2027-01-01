@@ -15,5 +15,6 @@
   "terrain": {"cell": 184, "tolerance": 4, "finest": 23, "shore": 6, "shore_width": 6, "base": -64, "sky_box": 6000, "water_depth": 32.4},
   "buildings": {"village_spur": 300},
   "ring": {"cell": 184, "finest": 92, "growth": 2, "cap": 4096, "tolerance": [10, 80], "grade": 0.5, "sky_box": 6000},
-  "ring_heights": {"edge_reach": 500, "edge_carry": 300}
+  "ring_heights": {"edge_reach": 500, "edge_carry": 300},
+  "keys": {"key": [["block_size", 1024]]}
 }

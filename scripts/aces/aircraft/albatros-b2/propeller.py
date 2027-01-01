@@ -29,7 +29,7 @@ WOOD, STEEL = M + 'propeller', 'materials/gunsteel'
 X, UP, ACROSS = 0, 1, 2         # an OBJ's axes: toward the nose, up, toward a wing
 W, H = 2048, 1024               # the texture
 PLY, RING = 0.02, 0.0035        # a ply and a growth ring in it, in metres along the shaft
-FINISH = (0.75, 1.25, 2.5)      # roughness, hardness, specularity: a satin varnish
+FINISH = (0.75, 2.5)      # roughness and specularity: a satin varnish
 STEEL_TILE = 0.25               # metres to a repeat of the shared steel (materials.py)
 SHADE = 0.95                    # the hub's vertex colour
 
@@ -215,10 +215,13 @@ def wood(faces):
     shine = 60 * (1 + 0.04 * cloud)
     gloss = 205 + 5 * cloud
     height = 0.03 * fibres - 0.04 * line
-    write_material(FOLDER, M, 'propeller', colour, height, np.dstack((shine,) * 3), gloss, FINISH)
+    # the shine is a reflectance (carries the finish's old gain of 1.25)
+    write_material(FOLDER, M, 'propeller', colour, height, (np.dstack((shine,) * 3)) *
+                       np.expand_dims(1.25 * (8 / ((1 + 2.5 * gloss / 255) ** 4 + 2)) ** (1 / 2.2), -1),
+                   gloss, FINISH)
     open(os.path.join(FOLDER, 'propeller.mat'), 'w').write(
         '{\n\tdiffusemap %spropeller\n\tnormalmap %spropeller_norm\n\tspecularmap %spropeller_spec\n'
-        '\troughness %g\n\thardness %g\n\tspecularity %g\n}\n' % ((M,) * 3 + FINISH))
+        '\troughness %g\n\tspecularity %g\n}\n' % ((M,) * 3 + FINISH))
 
 
 def main():

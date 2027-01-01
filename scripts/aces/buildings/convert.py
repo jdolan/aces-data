@@ -244,10 +244,11 @@ for i, m in enumerate(mesh.materials):
     alpha = im.mode == 'RGBA'
     im.save(os.path.join(args.out, name + '.png'), optimize=True)
     with open(os.path.join(args.out, name + '.mat'), 'w') as f:
-        f.write('{\n\tdiffusemap %s\n\troughness 0\n\thardness 0\n\tspecularity 0.163265\n' % q)
+        f.write('{\n\tdiffusemap %s\n\troughness 0\n\tspecularity 0.163265\n' % q)
         if alpha:
             f.write('\tsurface "alpha_test"\n\talpha_test 0.5\n')
         f.write('}\n')
+    Image.new('L', (8, 8), 0).save(os.path.join(args.out, name + '_spec.jpg'), quality=95)  # no highlight: black
     written[name] = (im.size, alpha)
 mesh.materials = out_materials
 

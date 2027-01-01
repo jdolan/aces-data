@@ -50,7 +50,6 @@ STAIN = (0.36, 0.30, 0.27)
 MAT = """{
 	diffusemap aircraft/airco-dh2/bulkhead
 	roughness 1
-	hardness 1
 	specularity 3
 	normalmap aircraft/airco-dh2/bulkhead_norm
 	specularmap aircraft/airco-dh2/bulkhead_spec
