@@ -15,8 +15,8 @@
   mats, `finishes.py` (splits the materials, paints the airscrew, and moves the board onto `board.py`'s picture),
   `sights.py` (the Aldis out, the foresight and windscreen), `acnose.py` (the nose and cowl's faces to `nose`, a material
   of their own on the fuselage's sheet, Jay 25 December: tune `nose.mat`, the canvas is `fuselage.mat`), acocclusion. Don't run these out of order; cowl.py,
-  livery.py, finishes.py and sights.py, run again, change nothing. fuselage.mat and wings.mat are as Jay saved them: convert.sh
-  puts them back (acsaved.py); after a step run alone, run that yourself.
+  livery.py, finishes.py and sights.py, run again, change nothing. fuselage.mat and wings.mat were as Jay saved them
+  until 1 January 2027; relief.py, the last step, sets them now (below).
 - **The shared painters:** finishes.py takes its laying from `acpainters.py` (`move`, `lay_tile`, `pieces`,
   `box`, `raster`, `faces_of`, `skid`, `grain`), and a change there still changes the Snipe. It paints the airscrew with
   its own `propeller()`, in two tones of mahogany (WALNUT, ASH).
@@ -155,3 +155,26 @@
   `aces-sources/tools/thin/putback.py`: 144,241 to 149,262. Nothing else is changed, and the cracks that were closed
   stay closed. Against the models before any thinning, 211 pixels of new sky through the skin in 5,907 pictures; from
   the seat, 56 pixels of sky, none in patches. The figures above are from before this. Not seen in the game.
+
+- **1 January 2027: the cloth's relief (`relief.py`, the last step of convert.sh).** The wings, the tail and the
+  fuselage have normal and specular maps drawn from where the members lie, on `../sopwith.py`, as the Pup and the
+  Triplane have; relief.py's docstring says where each member is and why. Run again it changes nothing.
+  - The model's trailing edges are straight, so the ribs' stations are the paint's, every 0.30 m from 0.148 m, which
+    nasm-10195.jpg bears out (seven bays along an aileron).
+  - The fuselage's sides are taut (`taut` 2: twice life's sag, no upright drawn), as Jay asked after the Camel; the
+    paint's grid is out of them. Their lacing lies at one height of the model, 0.36 m (`lace_y`, new in sopwith.py):
+    the sides are rounded, and by a share of their height it broke into steps from chart to chart.
+  - fuselage.mat (roughness 4.51, specularity 2.75), wings.mat (2.55, 2) and tail.mat (2, 1.25) are now roughness 1
+    and specularity 4: the Snipe is out of acsaved.py, and convert.sh no longer calls it.
+  - `nose` is left as Jay tuned it: its texels of the fuselage's normal map are kept from
+    `src/aces/aircraft/sopwith-snipe/nose_norm.png`, cut once from the shipped map. It is bare aluminium over 99% of
+    its faces and texels, and reflects 0.2 or more on 98% of them, but with `surface "metal"` it turned pale, near
+    white on the cowl, in the sun (pictures/relief/sopwith-snipe/trial-nose-metal-above-without-below.jpg), so it
+    has no flag: Jay's to decide, with a retune of nose.mat.
+  - `strut`, the black-painted legs, had `surface "metal"` and a reflectance of 0.2 since the fleet's bare metal was
+    flagged: paint is no bare metal, so relief.py writes it a paint's specular map and no flag.
+  - `fittings` is the cockpit's wood and leather, with no bare metal on it.
+  - What fell in the measured contrast: the wings' upper surfaces in the sun. The old maps held a coarse weave and
+    the paint a square grid, which are gone; the ribs read from above and against the light, less where the sun
+    lies along them. The paint's lines along the span still show under the wings, where a median of 9 texels does
+    not take them out and a wider one would take the roundels' white rings.

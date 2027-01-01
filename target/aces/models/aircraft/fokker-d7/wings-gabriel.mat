@@ -1,7 +1,7 @@
 {
 	diffusemap aircraft/fokker-d7/wings-gabriel
-	roughness 8
-	specularity 1.25
 	normalmap aircraft/fokker-d7/wings_norm
-	specularmap aircraft/fokker-d7/wings_spec
+	specularmap aircraft/fokker-d7/wings-gabriel_spec
+	roughness 1
+	specularity 2.75
 }

@@ -82,3 +82,36 @@ sources.md; Berthold's is commons-berthold-pfalz-d3-jasta18.png.
   `aces-sources/tools/thin/putback.py`: 211,416 to 219,464. Nothing else is changed, and the cracks that were closed
   stay closed. Against the models before any thinning, 42 pixels of new sky through the skin in 5,628 pictures; from the
   seat, 489 pixels of sky, 27 in patches. The figures above are from before this. Not seen in the game.
+- **1 January: the shell, the wings and the tail have relief of their own** (`relief.py`, last of the maps in
+  rebuild.sh; the fleet's pass, `aces-sources/plans/relief-brief.md`).
+  - The shell was skin.py's ripples, weave and strip edges in one normal map, made for roughness 2.55: the light showed
+    a crumpled skin. It is smooth now: the strips' edges 0.12 mm deep, on the faint lines that the paint has of them
+    already, a tape over the halves' joint along the spine and the keel, the painted hatches a groove, one gloss a
+    strip and a satin paint (an exponent of 62). A PNG, flat between the edges. `hull` and `hull-berthold` share the
+    maps; both are at roughness 1, specularity 2.25, in place of the finish Jay saved for `hull` (2.55 and 1.95),
+    which was made for the old relief.
+  - No photograph or drawing of an original's strips is in `aces-sources/photos/pfalz-d3`, and none was fetched. The
+    layout is skin.py's: edges 9 cm apart along the fuselage, at 45 degrees, leaning back from the spine. The two
+    sides wear one chart, whose top rim is the spine and whose bottom rim is the keel, so the strips meet there in a
+    chevron. `relief.py --check`: the rims lie within 2.4 mm of the aircraft's middle (95 in 100 texels; 19.7 mm at
+    most, at the sternpost and the nose), 65 runs of edges and none that ends short of a rim. Behind x = -1.55 the
+    chart is stretched round the section, up to 2.2 times at the sternpost: the strips lean further back there.
+  - Wings, tailplane and elevator: the normal map was flat. Ribs now stand where the paint has its rib lines (0.2785
+    m apart on the wings, 0.221 on the tail), the cloth sags 2.2 mm between them as on the Albatros D.Va
+    (albatros.flying), the spars show underneath, the ailerons' and the elevator's hinges are open. The rudder is
+    flat and matt, as Jay decided. The three liveries share the maps; all at roughness 1, specularity 2.75, in place
+    of the saved 4.03 and 8 with 1.25.
+  - The wings' colour is shaded once by the hollows (`relief.json` is the stamp): the printed cloth takes no pale
+    tape, the plain silver and Berthold's blue half as much again of the hollows. `achue.py --against` the shipped
+    sheets: no texel's hue moved in any of the three (greatest 0.06, 0.01 and 0.08).
+  - The wings' sheet is 4096 by 2800, and its maps with it: over the brief's 2048. Not changed here.
+  - Not touched: `cowl`, `exhaust`, `iron`, `jacket`, `panel`, `pfalz`, `propeller`, with the finishes Jay saved.
+    The hull's colour still has skin.py's faint weave and streaks in it.
+- **1 January: the radiators have a material of their own** (`radiator.py`, last in rebuild.sh). The two slabs let into
+  the top wing wore `exhaust`, the pipes' pitted steel, repeated every half metre: from above they read as hammered
+  rock. Their faces (136 in `pfalz-d3.obj`, 42 and 41 in the wings' files, which hold them too) are now
+  `aircraft/pfalz-d3/radiator`, laid out from above: a frame of dark painted sheet, the header tank ahead as plain
+  sheet, and a core of round tubes 8 mm apart. Not metal-flagged: painted sheet and a matt core. The shutter's slats,
+  the filler's pipe and the hoses stay `exhaust`. No photograph at hand shows an original's radiator from near; the
+  cells' size and the frame's width are by eye. The low-detail models are not changed. Seen in the viewer:
+  `pictures/relief/pfalz-d3/radiator-01.jpg` and `-02.jpg`.

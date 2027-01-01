@@ -54,3 +54,28 @@ It gives back 287 triangles: 78,317 to 74,881, where the thinning before left 74
 Looked at old against new from 2,089 places round all that went, 0.5 to 4 m off: 6 pixels of 1,813 million differ in all
 the 2,623 pictures, none in patches, no pixels of sky through the skin; from the seat, no pixels of sky in 4,050
 pictures. The figures above are the thinning before this one. Not seen in the game.
+
+**1 January 2027: the skin's relief (relief.py).** The skin sheet's normal and specular maps are drawn from where each
+texel lies on the model, and relief.py is the last painter in rebuild.sh; its docstring says what is drawn and after
+which photograph. What a later hand must know:
+- **Ribs.** The recipe's ribs (surfaces/spad-s7.py: 0.29 m apart, RIB_LIMIT 16) are no longer what ships: relief.py
+  writes `texture_norm.jpg` over them. The model's trailing edges are scalloped every 0.155 m, and the Dayton and Kbely
+  machines show a fine ridge about every 8 cm, so there is a rib at each cusp and one midway. The tail's ribs are at
+  the elevators' cusps (0.2 m), the rudder's at its own.
+- **The fuselage's sides are flat on purpose** (Jay, of the Camel: its frames were overdone): the cloth hangs at its
+  true depth between the uprights, and the life is in the decking's stringers, the soot behind the exhausts and the
+  brushed coat.
+- **Values of Jay's that changed:** `roughness` of `texture.mat` 2.26 to 1 and of the two liveries' 1.5 to 1, as the
+  maps are made for 1; `specularity` 3.25 stays. `texture` is out of acsaved.py's list, as the script sets it.
+- **Contrast** (the spread of luminance between 3 and 24 pixels, before to after, in matched crops of
+  ~/Coding/aces-sources/pictures/relief/spad-s7): upper wing from behind 5.5 to 7.3 and from above 4.1 to 7.8,
+  tailplane from above 5.5 to 7.5, decking from behind 3.4 to 5.3, side 4.9 to 5.4. It fell on the rudder (15.3 to
+  14.6), whose shipped ribs were as deep as a wing's where the Le Bourget rudder is nearly flat, and on Baracca's
+  side (5.8 to 5.4), which lost the source's painted weave.
+- **Not good:** the sheet has 167 texels to the metre on the wings, so a tape is four texels wide and no stitch is
+  drawn; the camouflage's own blotches are the source's, coarse and blocky; a faint wedge shows at the fin's foot,
+  where the fin's cloth meets the stern's.
+- No material gained `surface "metal"`: the exhausts and the wires had it, the cowl, the legs and the wheel covers
+  are paint. The skin sheet holds no bare metal (its small pieces, 1.2% of its texels, are the painted skid, posts
+  and strut sockets). `interior` wears, on 208 of its 211 faces (0.92 m2, the cockpit's lining), a blackened sheet
+  worn to grey at one patch: not flagged.

@@ -1,0 +1,7 @@
+{
+	diffusemap vehicles/barge/wood
+	normalmap vehicles/barge/wood_norm
+	specularmap vehicles/barge/wood_spec
+	roughness 1
+	specularity 2.5
+}

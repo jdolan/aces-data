@@ -1,0 +1,7 @@
+{
+	diffusemap vehicles/tug/canvas_wreck
+	normalmap vehicles/tug/canvas_norm
+	specularmap vehicles/tug/canvas_spec
+	roughness 1
+	specularity 2
+}

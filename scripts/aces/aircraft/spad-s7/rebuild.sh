@@ -21,6 +21,9 @@ $P $A/acsaved.py spad-s7          # the finishes Jay saved
 $P $A/../../tools/aircraftfu/convert/acocclusion.py spad-s7
 # last, what each part hides of itself goes (NOTES.md): 78,317 triangles to 74,881
 $P $A/../../tools/aircraftfu/convert/acthin.py spad-s7
+# the skin's relief and shine, and the light shading of its colour that goes with them: the last painter (relief.py)
+rm -f $D/relief.json
+$P $A/aircraft/spad-s7/relief.py
 git status --short
 # the materials that it shares with others, in place of its own copies
 python3 -I -B "$(git rev-parse --show-toplevel)/scripts/aces/accommon.py"

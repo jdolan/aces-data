@@ -1,12 +1,23 @@
 {
   "title": "péniche barge",
   "kind": "water",
-  "served": [1914, 1918],
+  "served": [
+    1914,
+    1918
+  ],
   "teams": "civilian entente central",
   "health": 220,
   "points": 2,
-  "mins": [-19.2, -2.5, -1.6],
-  "maxs": [19.2, 2.5, 3.0],
+  "mins": [
+    -19.3,
+    -2.55,
+    -1.2
+  ],
+  "maxs": [
+    19.3,
+    2.55,
+    2.0
+  ],
   "wheelbase": 0.0,
   "track": 0.0,
   "length": 38.5,

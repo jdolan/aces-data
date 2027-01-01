@@ -1,3 +1,2 @@
-# The Entente's: khaki, and the roundel on its roof.
-vehicles/barge/body,vehicles/barge/body_team1
-vehicles/standin/roof,vehicles/standin/roof_team1
+# The Entente's: the roundel painted on the tarpaulin over its hold.
+vehicles/barge/mark,vehicles/barge/mark_team1

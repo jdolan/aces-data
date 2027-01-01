@@ -58,11 +58,13 @@ def read_obj(path):
     return V[t[:, :, 0]], VT[t[:, :, 1]], VN[t[:, :, 2]], np.array(mats)
 
 
-def bake(directory, files, materials, size, keep=None):
+def bake(directory, files, materials, size, keep=None, edge=0.75):
     """Rasterizes the faces of `files` that wear one of `materials` into the skin's sheet. `keep`, if given, is asked
     of each face, with its corners' places (3, 3) and its corners in texels (3, 2), and a face that it refuses is
-    left out: an end cap that the source spread over other faces' texels, say."""
-    W = H = size
+    left out: an end cap that the source spread over other faces' texels, say. `size` is the sheet's side in
+    texels, or (its width, its height) for one that is not square. `edge` is how far past its edges a face is drawn,
+    in texels: 0 to learn which faces truly wear a texel, where two charts lie side by side."""
+    W, H = size if isinstance(size, tuple) else (size, size)
     b = Bake()
     b.files, b.materials = list(files), list(materials)
     b.P = np.zeros((H, W, 3), np.float32)
@@ -96,7 +98,7 @@ def bake(directory, files, materials, size, keep=None):
                 u = (dx * e2[1] - dy * e2[0]) / det
                 v = (dy * e1[0] - dx * e1[1]) / det
                 # half a texel past each edge, so that neighbours leave no gap; a later face may write over it
-                eps = 0.75 / max(np.sqrt(abs(det)), 1e-6)
+                eps = edge / max(np.sqrt(abs(det)), 1e-6)
                 inside = (u >= -eps) & (v >= -eps) & (u + v <= 1 + eps)
                 if not inside.any():
                     continue
@@ -114,6 +116,100 @@ def bake(directory, files, materials, size, keep=None):
                 b.su[sl] = np.linalg.norm((d1 * e2[1] - d2 * e1[1]) / det)
                 b.sv[sl] = np.linalg.norm((d2 * e1[0] - d1 * e2[0]) / det)
     b.inside = b.part >= 0
+    return b
+
+
+def layers(directory, files, materials, size, group, deep=4, apart=0.03):
+    """Every wearer of each texel. A skin's charts may lie on one another: a tailplane's top on its elevator's, one
+    stretch of a wing on the next. `bake` keeps the last face drawn there; this keeps them all, so that a map may
+    hold only what is true of every part that wears it.
+
+    `group` is asked of each face, with its file's index, its corners' places (3, 3) and its normal, and answers a
+    whole number from 0 that names the surface it belongs to, or -1 to leave the face out. Faces are drawn to their
+    edges and no further. Within a texel, faces of one group whose places are within `apart` metres are one wearer
+    (neighbours along an edge); anything else is another, to `deep` of them.
+
+    Returns a Bake whose P, N, group and chart have a first axis of `deep`; `count`, the wearers of each texel;
+    `charts`, the texels that each chart holds, a chart being the faces of one group that join at corners of the
+    picture; `faces`, each group's faces' places (n, 3, 3); and `lost`, the wearers past `deep`."""
+    W, H = size if isinstance(size, tuple) else (size, size)
+    b = Bake()
+    b.files, b.materials = list(files), list(materials)
+    b.P = np.zeros((deep, H, W, 3), np.float32)
+    b.N = np.zeros((deep, H, W, 3), np.float32)
+    b.group = np.full((deep, H, W), -1, np.int16)
+    b.chart = np.full((deep, H, W), -1, np.int32)
+    b.count = np.zeros((H, W), np.int8)
+    b.lost = 0
+    faces, parent, corner = [], [], {}
+
+    def root(i):
+        while parent[i] != i:
+            parent[i] = parent[parent[i]]
+            i = parent[i]
+        return i
+
+    for fi, name in enumerate(files):
+        P, T, N, M = read_obj(os.path.join(directory, name))
+        for k in np.nonzero(np.isin(M, materials))[0]:
+            p, n = P[k], N[k]
+            flat = np.cross(p[1] - p[0], p[2] - p[0])
+            length = np.linalg.norm(flat)
+            if length < 1e-12:
+                continue
+            flat = flat / length
+            if np.any(n) and np.dot(n.sum(0), flat) < 0:
+                flat = -flat                                       # wound the other way: the corners' normals know
+            g = group(fi, p, flat)
+            if g < 0:
+                continue
+            i = len(faces)
+            parent.append(i)
+            for c in T[k]:
+                key = (g, round(float(c[0]), 5), round(float(c[1]), 5))
+                j = corner.setdefault(key, i)
+                if j != i:
+                    parent[root(i)] = root(j)
+            faces.append((g, p, flat, T[k]))
+    b.faces = {}
+    for i, (g, p, flat, T) in enumerate(faces):
+        b.faces.setdefault(g, []).append(p)
+        chart = root(i)
+        t = (T - np.floor(T.min(0) + 1e-6)) * (W, H)
+        t[:, 1] = H - t[:, 1]
+        t -= 0.5
+        e1, e2 = t[1] - t[0], t[2] - t[0]
+        det = e1[0] * e2[1] - e1[1] * e2[0]
+        if abs(det) < 1e-9:
+            continue
+        x0, x1 = max(int(np.floor(t[:, 0].min())), 0), min(int(np.ceil(t[:, 0].max())) + 1, W)
+        y0, y1 = max(int(np.floor(t[:, 1].min())), 0), min(int(np.ceil(t[:, 1].max())) + 1, H)
+        if x1 <= x0 or y1 <= y0:
+            continue
+        gx, gy = np.meshgrid(np.arange(x0, x1), np.arange(y0, y1))
+        dx, dy = gx - t[0, 0], gy - t[0, 1]
+        u = (dx * e2[1] - dy * e2[0]) / det
+        v = (dy * e1[0] - dx * e1[1]) / det
+        inside = (u >= 0) & (v >= 0) & (u + v <= 1)
+        if not inside.any():
+            continue
+        rows, cols = gy[inside], gx[inside]
+        place = (np.stack([1 - u - v, u, v], -1)[inside] @ p).astype(np.float32)
+        todo = np.ones(len(rows), bool)
+        for layer in range(deep):
+            was = b.group[layer, rows, cols]
+            same = todo & (was == g) & (np.linalg.norm(b.P[layer, rows, cols] - place, axis=-1) < apart)
+            todo &= ~same                                          # this wearer is there already
+            free = todo & (was < 0)
+            b.P[layer, rows[free], cols[free]] = place[free]
+            b.N[layer, rows[free], cols[free]] = flat
+            b.group[layer, rows[free], cols[free]] = g
+            b.chart[layer, rows[free], cols[free]] = chart
+            b.count[rows[free], cols[free]] += 1
+            todo &= ~free
+        b.lost += int(todo.sum())
+    b.faces = {g: np.array(v) for g, v in b.faces.items()}
+    b.charts = np.bincount(b.chart[b.chart >= 0], minlength=max(len(faces), 1))
     return b
 
 

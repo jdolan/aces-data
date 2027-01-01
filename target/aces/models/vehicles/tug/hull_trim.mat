@@ -1,0 +1,7 @@
+{
+	diffusemap vehicles/tug/hull_trim
+	normalmap vehicles/tug/hull_trim_norm
+	specularmap vehicles/tug/hull_trim_spec
+	roughness 1
+	specularity 2.5
+}

@@ -1,0 +1,7 @@
+{
+	diffusemap vehicles/barge/mark
+	normalmap vehicles/barge/mark_norm
+	specularmap vehicles/barge/mark_spec
+	roughness 1
+	specularity 2
+}

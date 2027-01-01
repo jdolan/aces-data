@@ -1,0 +1,7 @@
+{
+	diffusemap vehicles/tug/mark_team2
+	normalmap vehicles/tug/mark_team2_norm
+	specularmap vehicles/tug/mark_team2_spec
+	roughness 1
+	specularity 2
+}

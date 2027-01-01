@@ -1,4 +1,10 @@
-# Burnt out.
-vehicles/barge/body,vehicles/barge/body_wreck
-vehicles/standin/roof,vehicles/standin/roof_wreck
-vehicles/standin/details,vehicles/standin/details_wreck
+# Burnt out: black, with its own relief.
+vehicles/barge/cabin,vehicles/barge/cabin_wreck
+vehicles/barge/deck,vehicles/barge/deck_wreck
+vehicles/barge/hatch,vehicles/barge/hatch_wreck
+vehicles/barge/hull_inner,vehicles/barge/hull_inner_wreck
+vehicles/barge/hull_tar,vehicles/barge/hull_tar_wreck
+vehicles/barge/iron,vehicles/barge/iron_wreck
+vehicles/barge/mark,vehicles/barge/mark_wreck
+vehicles/barge/window,vehicles/barge/window_wreck
+vehicles/barge/wood,vehicles/barge/wood_wreck

@@ -135,3 +135,6 @@ SEED
 "$PYTHON" -I "$Q/tools/aircraftfu/convert/acocclusion.py" raf-be12
 # last, what each part hides of itself goes (NOTES.md): 53,929 triangles to 41,585
 "$PYTHON" -I "$Q/tools/aircraftfu/convert/acthin.py" raf-be12
+# the cloth as cloth, and the maps for roughness 1: last, over what the recipes above have made (NOTES.md, 1 January)
+rm -f "$Q/target/aces/models/aircraft/raf-be12/relief.json"
+"$PYTHON" -I -B "$HERE/$NAME/relief.py"

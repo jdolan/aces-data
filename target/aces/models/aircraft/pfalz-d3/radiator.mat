@@ -1,0 +1,7 @@
+{
+	diffusemap aircraft/pfalz-d3/radiator
+	normalmap aircraft/pfalz-d3/radiator_norm
+	specularmap aircraft/pfalz-d3/radiator_spec
+	roughness 1
+	specularity 1.5
+}

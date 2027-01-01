@@ -1,4 +1,12 @@
-# Burnt out.
-vehicles/tug/body,vehicles/tug/body_wreck
-vehicles/standin/roof,vehicles/standin/roof_wreck
-vehicles/standin/details,vehicles/standin/details_wreck
+# Burnt out: black, with its own relief.
+vehicles/tug/brass,vehicles/tug/brass_wreck
+vehicles/tug/canvas,vehicles/tug/canvas_wreck
+vehicles/tug/deck,vehicles/tug/deck_wreck
+vehicles/tug/engine,vehicles/tug/engine_wreck
+vehicles/tug/funnel,vehicles/tug/funnel_wreck
+vehicles/tug/hull_bottom,vehicles/tug/hull_bottom_wreck
+vehicles/tug/hull_tar,vehicles/tug/hull_tar_wreck
+vehicles/tug/hull_trim,vehicles/tug/hull_trim_wreck
+vehicles/tug/iron,vehicles/tug/iron_wreck
+vehicles/tug/mark,vehicles/tug/mark_wreck
+vehicles/tug/wood,vehicles/tug/wood_wreck

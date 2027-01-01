@@ -1,0 +1,7 @@
+{
+	diffusemap vehicles/barge/window
+	normalmap vehicles/barge/window_norm
+	specularmap vehicles/barge/window_spec
+	roughness 1
+	specularity 3
+}

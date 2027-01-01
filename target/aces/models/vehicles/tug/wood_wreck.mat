@@ -1,0 +1,7 @@
+{
+	diffusemap vehicles/tug/wood_wreck
+	normalmap vehicles/tug/wood_norm
+	specularmap vehicles/tug/wood_spec
+	roughness 1
+	specularity 2.5
+}

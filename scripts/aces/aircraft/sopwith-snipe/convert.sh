@@ -29,7 +29,6 @@ if [ "$OUT" != "$DATA" ]; then
     echo "converted into $OUT; the steps after it work on the data's own directory, so they are not run"
     exit 0
 fi
-trap '"$PYTHON" -I -B "$Q/scripts/aces/acsaved.py" sopwith-snipe' EXIT    # the finishes Jay saved
 "$PYTHON" -I "$HERE/$NAME/cowl.py"
 # the maker's silver dope to PC10 and clear-doped linen, on the clean sheets the weathering reads
 "$PYTHON" -I "$HERE/$NAME/livery.py"
@@ -61,3 +60,6 @@ trap '"$PYTHON" -I -B "$Q/scripts/aces/acsaved.py" sopwith-snipe' EXIT    # the 
 "$PYTHON" -I "$Q/tools/aircraftfu/convert/acocclusion.py" $NAME
 # and what nobody can see goes, of every part (NOTES.md): 220,685 triangles to 143,897, about 30 minutes of the GPU
 "$PYTHON" -I "$Q/tools/aircraftfu/convert/acthin.py" $NAME --join
+# the cloth's relief and shine, from where the ribs, spars, stringers and lacing lie, and the black legs' paint:
+# last, on the materials and maps that the steps above leave (relief.py's docstring)
+"$PYTHON" -I -B "$HERE/$NAME/relief.py"

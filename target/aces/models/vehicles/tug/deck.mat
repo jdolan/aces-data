@@ -1,0 +1,7 @@
+{
+	diffusemap vehicles/tug/deck
+	normalmap vehicles/tug/deck_norm
+	specularmap vehicles/tug/deck_spec
+	roughness 1
+	specularity 2.5
+}

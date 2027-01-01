@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Puts back the finish that Jay gave a material in viewAircraft, after a build has written its own over it.
+Puts back the finish that Jay gave a material in the viewer, after a build has written its own over it.
 
     acsaved.py [NAME ...]
 
@@ -15,12 +15,11 @@ SAVED = {
     'ansaldo-sva5': 'cowl texture',
     'pfalz-d3': 'cowl exhaust hull iron propeller wings',
     'raf-be12': 'cowl exhaust',
-    'siemens-schuckert-d4': 'cowl engine hull wings',
+    'siemens-schuckert-d4': 'cowl engine',  # its hull's and wings' were for the old maps: its relief.py sets them now
     'sopwith-pup': 'cowl',                 # its wings' were for the old maps: aircraft/sopwith-pup/relief.py sets them now
-    'sopwith-snipe': 'fuselage wings',
     'sopwith-strutter': 'cowl',
     'spad-s13': 'exhaust nose nose-fonck strut',
-    'spad-s7': 'cowl exhaust propeller texture wire',
+    'spad-s7': 'cowl exhaust propeller wire',   # its skin's were for the old maps: aircraft/spad-s7/relief.py sets them now
     'common': 'brass casting enamel gunbarrelholes gunsteel radiator rubber spandau spruce',
 }
 KEYS = ('roughness', 'specularity')

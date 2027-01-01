@@ -1,6 +1,5 @@
 {
 	diffusemap aircraft/sopwith-snipe/strut
 	roughness 1
-	specularity 1.5
-	surface "metal"
+	specularity 4
 }

@@ -1,7 +1,7 @@
 {
 	diffusemap aircraft/halberstadt-d3/lower
-	roughness 2
-	specularity 1.25
 	normalmap aircraft/halberstadt-d3/lower_norm
 	specularmap aircraft/halberstadt-d3/lower_spec
+	roughness 1
+	specularity 2.75
 }

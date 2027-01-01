@@ -1,7 +1,7 @@
 {
 	diffusemap aircraft/fokker-d8/tail-jasta6
-	roughness 2
-	specularity 1.25
 	normalmap aircraft/fokker-d8/tail_norm
-	specularmap aircraft/fokker-d8/tail_spec
+	specularmap aircraft/fokker-d8/tail-jasta6_spec
+	roughness 1
+	specularity 2.75
 }

@@ -102,3 +102,26 @@ cowl's seams and rivets, and a grain on the paint, iron and cockpit, with `../..
   `aces-sources/tools/thin/putback.py`: 187,549 to 190,420. Nothing else is changed, and the cracks that were closed
   stay closed. Against the models before any thinning, 115 pixels of new sky through the skin in 6,377 pictures; from
   the seat, 20 pixels of sky, none in patches. The figures above are from before this. Not seen in the game.
+
+## Relief and shine, 1 January 2027 (relief.py)
+
+`relief.py` runs after finishes.py, last in rebuild.sh, and replaces its normal and specular maps for `wings` and
+`hull`, on acskinbake.py with the Albatros's tools (`../albatros.py`). finishes.py still paints both skins; when it
+paints one again, relief.py shades it again (`relief.json` says which are shaded). A second run changes nothing.
+
+- **Wings and tail:** linen sagging between the ribs, 0.16 m apart on the wings and 0.22 m on the tailplane and
+  elevators, which are the model's bays and the paint's tapes; a tape with its stitches over each; the hinges open;
+  the spars underneath. The sag is 1.3 mm drawn five times over (`depth`), which gives the slope of the Albatros
+  D.Va's ribs on bays half as wide: at 4.0 and at 2.6 mm every bay was a bright half and a dark half from above and
+  the wing read as corrugated iron. The rudder is one smooth sheet in a hem, as the photographs have it.
+- **The model draws each cloth surface from both sides on the same texels** (the faces that the thinning left). Which
+  side a texel is seen from is told by the wing's thickness (`albatros.faced`), not by the OBJ's normals.
+- **Hull:** the joints are rings alone, at finishes.py's stations, each right round the hull. The two seams along
+  each side and their rows of pins are gone from the relief, and the seams from the colour: no photograph shows a
+  seam or a pin on the shell (omaka-01.jpg, d4-8922254438.jpg, period-nara-side.jpg). `relief.py --check` lists the
+  joints' ends: 16, all at the shell's edge, none loose. Between two rings a sheet is flat and has one gloss.
+- **Materials:** `hull.mat` and `wings.mat` are the script's now (roughness 1; specularity 3 and 2.75), and no
+  longer in acsaved.py: Jay's saved 1.7 and 1.71, and 4 and 1.25, were for the old maps. `cowl` and `engine` stay
+  as he saved them. `cowl` is black enamel and has no metal flag; `engine` (the Siemens-Halske's steel: 90% dark,
+  10% bright by faces) and `iron` keep theirs.
+- `acskinbake.bake` takes a sheet that is not square, (width, height), for these two; a square one bakes as before.
