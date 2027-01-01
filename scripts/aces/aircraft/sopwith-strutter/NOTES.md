@@ -93,3 +93,29 @@ Default serial A.8226 stays. `.mat` values come from the recipes, but for cowl.m
   `aces-sources/tools/thin/putback.py`: 133,840 to 137,072. Nothing else is changed, and the cracks that were closed
   stay closed. Against the models before any thinning, 153 pixels of new sky through the skin in 5,536 pictures; from
   the seat, 19 pixels of sky, none in patches. The figures above are from before this. Not seen in the game.
+
+## Relief and shine, 1 January 2027 (relief.py)
+
+The wings', the tail's and the fuselage's normal and specular maps are drawn from where the members lie, by
+`relief.py` on `../sopwith.py`, as the Pup's, the Triplane's, the Snipe's and the Dolphin's are; it runs last in
+convert.sh. What it settles:
+
+- ribs every 0.30 m from 0.171 m out, seventeen bays a wing. The model's trailing edges are straight and give no
+  station; the paint's tapes (two thin lines 44 mm apart) and the photographs (`cosford-4.jpg`, `brussels-6.jpg`)
+  agree. The tail's every 0.20 m;
+- the paint's weave and its thin dark lines are taken out of the three pictures, which are then shaded lightly. On
+  the tail and the fuselage's sides only what is a little darker than its surroundings goes, so the serial and the
+  rings keep their edges. The hues against the shipped pictures, by number: a mean shift of 0.60 degrees on the
+  wings, 0.52 on the tail, 0.26 on the fuselage, and no patch past 6 degrees larger than 105 texels;
+- the fuselage's painted sides are taut, with no frame showing (Jay, of the Camel); the belly keeps its bays, and
+  the decking behind the observer its stringers;
+- the nose's panels are part of the fuselage's sheet and are painted brown there, as on the RAF Museum's A8226,
+  whose serial this is; they shine as paint. Both originals have them bare (above);
+- `cowl` is bare aluminium: its picture is a neutral grey (saturation 0.03) with a brushed grain, no paint's
+  colour, and it reads as dull sheet in the sun without turning white. It keeps `surface "metal"` and Jay's saved
+  values, and relief.py does not touch it;
+- `cylinder` and `steel` are bare dark steel and keep their flag; `paint`, `cover`, `cabin`, `tyre`, `fittings` and
+  `propeller` are paint, cloth, rubber, wood and varnish, and have none.
+
+`fuselage.mat`, `tail.mat` and `wings.mat` now say roughness 1, specularity 4, which the maps are made for (they
+were 2 and 2.5, 2 and 1.25, 2 and 1.75, none of them Jay's saved).
