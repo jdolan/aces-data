@@ -59,7 +59,7 @@ REARMED = {
                    'dirtmap_888888', 'leather'),
     'fokker-e3': ('texture',),
     'rumpler-c4': ('gun',),
-    'siemens-schuckert-d4': ('spandau',),
+    'siemens-d4': ('spandau',),
 }
 
 

@@ -1,0 +1,7 @@
+{
+	diffusemap aircraft/siemens-d4/hull
+	normalmap aircraft/siemens-d4/hull_norm
+	specularmap aircraft/siemens-d4/hull_spec
+	roughness 1
+	specularity 3
+}

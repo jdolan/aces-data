@@ -1956,7 +1956,7 @@ SKIN = {
     'nieuport-17': ('ali',),
     'pfalz-d3': ('wings',),
     'rumpler-c4': ('wings',),
-    'siemens-schuckert-d4': ('wings',),
+    'siemens-d4': ('wings',),
 }
 
 NEAR = 0.0005            # how near an open edge a corner parts it, before the unseen go, in metres

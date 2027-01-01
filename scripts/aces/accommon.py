@@ -20,7 +20,7 @@ MODELS = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)
 AIRCRAFT = os.path.join(MODELS, 'aircraft')
 IMAGES = ('.png', '.jpg')
 RIMS = ('aeg-g4 airco-dh2 albatros-b2 albatros-d3 albatros-d5 breguet-14 bristol-scout caudron-g3 caudron-g4 fokker-dr1 gotha-g5 '
-        'halberstadt-d3 handley-page-o400 nieuport-17 pfalz-d3 raf-be12 raf-se5a siemens-schuckert-d4 spad-s13 spad-s7').split()
+        'halberstadt-d3 handley-page-o400 nieuport-17 pfalz-d3 raf-be12 raf-se5a siemens-d4 spad-s13 spad-s7').split()
 
 
 def each(name, *aircraft):

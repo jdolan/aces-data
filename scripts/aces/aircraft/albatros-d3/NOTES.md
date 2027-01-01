@@ -10,7 +10,7 @@
   3. `$ACES_PYTHON -I -B scripts/aces/acaxes.py albatros-d3` must exit 0; then `views.sh <worktree>/target albatros-d3`.
   Do NOT rebuild `up/` (the upscales under aces-sources): paint.py paints over them, and another upscale gives other files.
   Do NOT touch the cockpit's instruments and board, nor the Spandau (`spandau`, `gunbarrelholes`): five other aircraft
-  wear it (fokker-dr1, -e3, -d8, siemens-schuckert-d4, rumpler-c4); it is unchanged from 0221c410.
+  wear it (fokker-dr1, -e3, -d8, siemens-d4, rumpler-c4); it is unchanged from 0221c410.
 - **Left to do**, worst first:
   1. (done 937cb4ac) the cowl ('greygreen') is Loop-smoothed by `SMOOTH` in shape.py; its fillets still show some facets at
      a low angle (05), and RIB_LIMIT is 16: the upper wing's bands are softer waves now (07).

@@ -161,7 +161,7 @@ RECIPES = {
     # one of its faces, and no rib can be drawn. What the diffuse shows is relief wherever it is
     # sampled: the engine's cooling fins and the wood. The wings' hexagon fabric is flat colour
     # (tried: 0.5 degrees), and the spandau flat black and white, so neither has a map.
-    'siemens-schuckert-d4': {
+    'siemens-d4': {
         'engine': mapped(8.0, WOOD), 'fuselage': mapped(6.0, WOOD, relative=0.3),
     },
     'breguet-14': {
@@ -342,7 +342,7 @@ RECIPES = {
 # A material's own roughness, by aircraft and .mat file name (without the extension), where the map
 # it shares is too strong for it. The D.Va's cockpit is a .mat-only alias of `parts`, so it shares
 # parts_norm.png and its wood grain, which is seen from inches away: a third of the strength.
-ROUGHNESS = {'albatros-d5': {'cockpit': 0.3}, 'siemens-schuckert-d4': {'interior': 0.3}}
+ROUGHNESS = {'albatros-d5': {'cockpit': 0.3}, 'siemens-d4': {'interior': 0.3}}
 
 # What a texture with no recipe gets: a livery (the texture's faces use under 85% of it) takes
 # the fabric's bands and no ribs; anything else is a material's.

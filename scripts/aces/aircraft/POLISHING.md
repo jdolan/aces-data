@@ -228,7 +228,7 @@ propellers, skids and wheel covers; copy from another aircraft's folder what hol
 | A FlightGear model whose `.ac` names its objects | `raf-be12/finishes.py` (`parts_of`, `metal`, `centre`), `albatros-d1/finishes.py` |
 | A FlightGear (Baranger) one-sheet model, cowl cut from the fuselage | `breguet-14/parts.py` (`cut`, `lay_cowl`), `handley-page-o400/finishes.py` (`lay_rods`, `lay_flat`, `lay_tyres`) |
 | An X-Plane model with no part names (pieces by face count and box) | `nieuport-17/finishes.py`, `spad-s13/finishes.py`, `pfalz-d3/finishes.py` + `skin.py` |
-| A palette model (parts sample colour swatches) | `siemens-schuckert-d4/finishes.py` |
+| A palette model (parts sample colour swatches) | `siemens-d4/finishes.py` |
 | A converter that bakes its own atlases | `halberstadt-d3/convert.py` (`lay_tiles`, `write_paints`, `rod`) |
 | Parts in bands of an atlas | `fokker-d8/finishes.py` (`band`, `move`, `paint`) |
 | An mgg8 aircraft's sheet metal on a material of its own, `nose`, to be tuned apart from the canvas | `scripts/aces/acnose.py`, with `also=dict(nose=NOSE)` in the detail recipe: `sopwith-snipe`, `sopwith-dolphin`; a FlightGear skin: `sopwith-camel/nose.py` |
@@ -246,7 +246,7 @@ propellers, skids and wheel covers; copy from another aircraft's folder what hol
 | Hairline cracks, and white slivers in them | `scripts/aces/acweld.py AIRCRAFT`: welds, and repaints faces with no texture place. Look in the game's viewer: the Python viewer hides both. Give the aircraft a row in its `WELDS`; `least` keeps the weld to the skin's large sheets, where markings stand proud of it as small pieces, and `parts` to the OBJs that hold it (the Staaken's hull, three sheets a millimetre apart; mgg8's other fuselages are built the same, and have rows) |
 | Bare sheet metal with nothing on it: pits, scratches, scuffs | `acrelief.worn`: the Pup's and the Triplane's `cowl()` |
 | A ring sight, or a windscreen with square corners | `scripts/aces/acsights.py`: the Snipe's and the Pup's `sights.py` |
-| A flat normal map: plywood joints and pins, sheet-metal seams and rivets, paint's grain | `scripts/aces/acrelief.py`: its TABLE, `ansaldo-sva5/relief.py`, `siemens-schuckert-d4/finishes.py`. A material of roughness 0 shows none. Preview at the roughness the material has: sheet relief over painted seams reads as crumpled foil at 3 |
+| A flat normal map: plywood joints and pins, sheet-metal seams and rivets, paint's grain | `scripts/aces/acrelief.py`: its TABLE, `ansaldo-sva5/relief.py`, `siemens-d4/finishes.py`. A material of roughness 0 shows none. Preview at the roughness the material has: sheet relief over painted seams reads as crumpled foil at 3 |
 | Guns, flat or borrowed | `acgunmetal.py`, `acborrow.py` (a Spandau, the Camel's Vickers, the S.E.5a's Lewis), `acweapon.py`; `albatros-c3/stock.py` |
 | Gunners' rings, posts and guns on a mounting | `handley-page-o400/fittings.py` (`rings`, `post`, `tube`), `caproni-ca3/guns.py`, `breguet-14/fittings.py` `stanchions` |
 | Wires that end in the air, or ribbon wires | `fokker-e3/wires.py`, `albatros-d3/finishes.py` (`wire_of`, `rod`) |

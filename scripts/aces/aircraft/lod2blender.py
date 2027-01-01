@@ -24,6 +24,7 @@ MODE = os.environ.get('LOD2_MODE', 'slab')       # slab | plain (no slabs) | col
 BIG = set()
 REF = []        # the -lod parts' vertices: (positions, normals, shade)
 KEEP = ['*disc*', '*roundel*', '*cross*', '*rubber*', '*tyre*', '*tire*', '*spruce*', '*steelwork*', '*wood*', '*strut*']     # wheels and struts, besides the skins
+KEEP += [p for p in os.environ.get('LOD2_KEEP', '').split(',') if p]        # LOD2_KEEP=iron: more materials that an aircraft's struts are made of
 DROP = ['*gun*', '*wire*', '*glass*', '*leather*', '*palette*', '*brass*', '*alloy*', '*cockpit*', '*pilot*', '*cloth*']
 args = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else []
 names = [a for a in args if not a.startswith('--')]
