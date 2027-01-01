@@ -17,6 +17,26 @@ scripts/aces/detail/fokker-dr1.py dr1` (two minutes). Preview a livery in second
 - The whole rebuild was not run twice since round 2 (only the `dr1` skin was rebuilt for the last three commits):
   run it once and check `git status` is clean before trusting it.
 
+**31 December 2026: relief.py.** The skin's normal and specular maps, and the wing crosses' (`dr1trans`), are drawn by
+`aircraft/fokker-dr1/relief.py` from where each texel lies on the model (`acskinbake.py`; tools from
+`aircraft/raf-se5a/relief.py`): a plywood leading edge with a toothed rear edge, linen sagging between ribs to the wire
+trailing edge, tapes, open aileron and elevator hinges, the fuselage's cloth over its tubes with the belly's lacing,
+aluminium panels and cowling with seams and fasteners. Cloth relief is five times true depth (`CLOTH`), or it reads flat.
+- The plywood leading edge is dished between its nose ribs at two thirds of the linen's sag: more than the real one,
+  so that the ribs read over the whole chord from above, as the old map's did. The crosses' quads take the wing's relief.
+- Rib stations are the cusps of the model's scalloped trailing edges (0.28 to 0.31 m). By eye: the upper wing's ribs
+  inboard of the ailerons, the plywood's reach (0.27 chord), the fuselage's frames, the tail's tubes, fasteners' pitches.
+- `dr1.mat`, the liveries' and `dr1trans.mat` are relief.py's: roughness 1, specularity 2.75 (they were 1.5 / 3.25, and
+  the crosses 0 / 1). The gloss is in the specular maps' alpha. The surfaces recipe's MATERIALS agree.
+- It runs last among the painters, after the liveries are painted (aclivery.py, which rebuild.sh does not run): it takes
+  the weave out of the seven diffuse maps, shades them lightly (tapes, hollows, gaps, seams), and stamps each one's sha1
+  in `relief.json`, so that a second run leaves them alone. A livery painted again has a new sha1 and is shaded again.
+  To redo the shading of the same paint, bring the diffuse maps back from before it and delete `relief.json`.
+- `acskinbake.bake` now wraps texture coordinates: this model's lie a whole picture to the left (u from -1 to 0).
+- The liveries that keep the model's own paint (richthofen, jasta18, jasta26, jacobs) also keep its painted bands and
+  zig-zag, which lie at no rib: they were there before, under ridges that did not match them either.
+- Not tried: the whole rebuild.sh with relief.py in it. relief.py alone was run twice, to the same bytes.
+
 **Left to do**, worst first:
 1. Marking edges step close up (fuselage and rudder crosses, liveries' birds and faces): the sheet is 2048 at about
    200 texels/m. The gauges' top-left quarter of `dr1` looks unused (the OBJ has only `benzin`): confirm with the
@@ -28,7 +48,7 @@ scripts/aces/detail/fokker-dr1.py dr1` (two minutes). Preview a livery in second
    of 2048) lie among the hull sides' rows, so a `regions` rectangle can't isolate them: take them by part in acdetail
    (`any_parts` class) with less oil and grime, or give the cowl a skin of its own.
 6. Cockpit: no board (right: the Dr.I had none), but the fuel gauge is noise in the viewer (1024 face, 29 px).
-7. Rib relief 31 degrees against a limit of 30; trailing-edge saw-teeth are right (Orchestrator): leave them.
+7. (Rib relief is relief.py's now; the trailing-edge saw-teeth are right (Orchestrator): leave them.)
 
 **Tried, and no good:** streaks at 75% cover with 5 cm strokes (zebra); a `3*P.y` term (curved stripes); scipy
 `mode='wrap'` (a seam; use `grid-wrap`); a field test by `|N.z|` on rim texels (zipper); `material='dirtmap_808080'`

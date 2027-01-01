@@ -99,8 +99,10 @@ RIMS = [dict(name='cockpit', material='leather', box=((0.50, 0.40, -0.37), (1.20
 MATERIALS = [
     COAMING,
     # the wings' crosses: black that the sun greyed
-    (r'dr1trans', dict(roughness=0.0, specularity=1.0)),
-    (r'dr1(-[A-Za-z0-9_-]+)?', dict(specularity=1.5)),     # and its liveries'
+    # the skin's, its liveries' and the wing crosses' materials are written last, by aircraft/fokker-dr1/relief.py,
+    # whose maps are made for roughness 1 and specularity 2.75; these agree with it
+    (r'dr1trans', dict(roughness=1.0, specularity=2.75)),
+    (r'dr1(-[A-Za-z0-9_-]+)?', dict(roughness=1.0, specularity=2.75)),     # and its liveries'
     (r'leather', dict(specularity=1.5)),
     (r'wood1_808080', dict(specularity=1.5, normalmap='wood1', specularmap='wood1')),
     (r'wood1(_[0-9a-f]{6})?', dict(specularity=2.0, normalmap='wood1',
