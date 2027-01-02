@@ -289,30 +289,30 @@
 {
 	"classname" "func_aerodrome_team2"
 	"targetname" "g1"
-	"name" "Over Essex, north"
-	"origin" "8500 4500 3500"
+	"name" "Over the sea, north"
+	"origin" "8800 700 3500"
 	"aircraft" "gotha-g5 staaken-r6"
 }
 
 {
 	"classname" "info_aircraft_spawn"
 	"target" "g1"
-	"origin" "8500 4500 3500"
+	"origin" "8800 700 3500"
 	"angles" "0 180 0"
 }
 
 {
 	"classname" "func_aerodrome_team2"
 	"targetname" "g2"
-	"name" "Over Essex"
-	"origin" "8500 2000 3500"
+	"name" "Over the sea"
+	"origin" "8800 -300 3500"
 	"aircraft" "gotha-g5 staaken-r6"
 }
 
 {
 	"classname" "info_aircraft_spawn"
 	"target" "g2"
-	"origin" "8500 2000 3500"
+	"origin" "8800 -300 3500"
 	"angles" "0 180 0"
 }
 
@@ -320,28 +320,28 @@
 	"classname" "func_aerodrome_team2"
 	"targetname" "g3"
 	"name" "Over the estuary"
-	"origin" "8500 -500 3500"
+	"origin" "8800 -1400 3500"
 	"aircraft" "gotha-g5 staaken-r6"
 }
 
 {
 	"classname" "info_aircraft_spawn"
 	"target" "g3"
-	"origin" "8500 -500 3500"
+	"origin" "8800 -1400 3500"
 	"angles" "0 180 0"
 }
 
 {
 	"classname" "func_aerodrome_team2"
 	"targetname" "g4"
-	"name" "Over Epping"
-	"origin" "7500 6000 3500"
+	"name" "Over the estuary, south"
+	"origin" "8800 -2500 3500"
 	"aircraft" "gotha-g5 staaken-r6"
 }
 
 {
 	"classname" "info_aircraft_spawn"
 	"target" "g4"
-	"origin" "7500 6000 3500"
+	"origin" "8800 -2500 3500"
 	"angles" "0 180 0"
 }
