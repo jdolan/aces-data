@@ -48,11 +48,24 @@ def material(name):
     return m
 
 
+HUBS = {}      # the propellers' models are drawn round the origin; the game puts each at its hub
+
+
+def hub_of(path):
+    n = os.path.basename(path)[:-4]
+    for s in ('-lod2', '-lod'):
+        if n.endswith(s):
+            n = n[:-len(s)]
+    return HUBS.get(n)
+
+
 def load(path):
     before = set(bpy.data.objects)
     bpy.ops.wm.obj_import(filepath=path, forward_axis='Y', up_axis='Z')
     objs = [o for o in bpy.data.objects if o not in before]
     for o in objs:
+        if hub_of(path) is not None:
+            o.location = hub_of(path)
         for slot in o.material_slots:
             slot.material = material(slot.material.name.split('.')[0] if slot.material else 'none')
     return objs
@@ -68,7 +81,9 @@ def parts_of(d, name):
             out.append(p['model'][:-4])
             walk(p.get('parts', []))
     walk(aj.get('parts', []))
+    HUBS.clear()
     for pr in ([] if noprop else aj.get('propellers', [])):
+        HUBS[pr['model']] = HUBS[pr['model'] + '-hub'] = Vector(pr['hub'])
         out.append(pr['model'])
         if os.path.exists(os.path.join(d, pr['model'] + '-hub.obj')):
             out.append(pr['model'] + '-hub')
