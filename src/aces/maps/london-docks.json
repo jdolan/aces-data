@@ -3,6 +3,7 @@
   "min_area": 20000,
   "near": 600,
   "east_of": -4501.5,
+  "until": 5400,
   "bridge": -3829.5,
   "park": 500,
   "margins": {

@@ -41,10 +41,9 @@
   "ring_world": {"woods_sides": ["north", "south", "west"], "woods_sea_margin": 2500},
   "ring_heights": {"edge_reach": 500, "edge_carry": 300},
   "ring_rivers": {
-    "river_keep": [6, 7],
+    "river_keep": [6],
     "river_widen": [6, 1.6],
-    "river_join": [7, 6, 5000],
-    "river_lake": [0, 1, 2, 3, 4],
+    "river_lake": [0, 1, 2, 3, 4, 7],
     "lake_length": 1200,
     "river_sea": [5]
   },
