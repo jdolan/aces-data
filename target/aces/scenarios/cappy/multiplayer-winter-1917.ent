@@ -2312,4 +2312,22 @@ The first team to 40 objective points wins. Kills count toward your score, not t
 	"angle" "39"
 	"target" "r15f37"
 }
+
+// the tow of the team 1 on the river, from its corner river30
+{
+	"classname" "func_vessel_team1"
+	"consist" "tug barge barge"
+	"origin" "-2297.5 3405.1 373.7"
+	"angle" "-19"
+	"target" "river31"
+}
+
+// the tow of the team 2 on the river, from its corner river118
+{
+	"classname" "func_vessel_team2"
+	"consist" "tug barge barge"
+	"origin" "4989.6 -549.6 148.0"
+	"angle" "-22"
+	"target" "river119"
+}
 // The end of the trucks and the trains

@@ -1,5 +1,5 @@
 // Argonne's trucks and trains, a part that src/tools/aces_traffic.py writes, and puts into each of the map's matches: a
-// train on each line of its railway, and two convoys of lorries for each team on the roads from its aerodromes.
+// train on each line of its railway, and two convoys of lorries for each team on the roads from its aerodromes, and a tow for each on the river.
 // The Sortie page's template holds them all (aces-data's scripts/aces/sortie.py); a campaign's missions hold none.
 
 // the south line, from its end at south1

@@ -1,5 +1,5 @@
 // Cappy's trucks and trains, a part that src/tools/aces_traffic.py writes, and puts into each of the map's matches: a
-// train on each line of its railway, and two convoys of lorries for each team on the roads from its aerodromes.
+// train on each line of its railway, and two convoys of lorries for each team on the roads from its aerodromes, and a tow for each on the river.
 // The Sortie page's template holds them all (aces-data's scripts/aces/sortie.py); a campaign's missions hold none.
 
 // the west line, from its end at west1
@@ -122,4 +122,22 @@
 	"origin" "5793.7 -6882.8 558.1"
 	"angle" "39"
 	"target" "r15f37"
+}
+
+// the tow of the team 1 on the river, from its corner river30
+{
+	"classname" "func_vessel_team1"
+	"consist" "tug barge barge"
+	"origin" "-2297.5 3405.1 373.7"
+	"angle" "-19"
+	"target" "river31"
+}
+
+// the tow of the team 2 on the river, from its corner river118
+{
+	"classname" "func_vessel_team2"
+	"consist" "tug barge barge"
+	"origin" "4989.6 -549.6 148.0"
+	"angle" "-22"
+	"target" "river119"
 }

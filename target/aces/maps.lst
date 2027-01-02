@@ -12,9 +12,11 @@
 // Each scenario's worldspawn sets min_clients 16, and so fills its match to sixteen pilots, eight a side, with
 // bots. A map as it was built has no worldspawn of a scenario's, so its entry sets min_clients itself.
 
-// The rotation plays cappy as it was built, and then its four scenarios, one for each hour of the
-// day: the balloon bust of summer 1915 at golden hour, the combat patrol of autumn 1917 in the morning,
-// the war on the Western Front of winter 1917 in the afternoon, and the night raids of autumn 1918.
+// The rotation plays each map as it was built, and then its two scenarios, in the order of their years. Each is the war on the Western
+// Front: balloons, combat patrols and aerodromes to play for, and the bombers, the reconnaissance planes, the convoys, the trains and, where
+// a map has a river lane, the tows that they escort and strike.
+
+// Cappy, on the Somme: the war on the Western Front of summer 1916, when the Fokker Eindeckers and Halberstadts met the DH.2s, and of winter 1917 in the afternoon, in snow.
 
 {
 	name cappy
@@ -22,62 +24,35 @@
 }
 {
 	name cappy
-	scenario multiplayer-summer-1915
-}
-{
-	name cappy
-	scenario multiplayer-autumn-1917
-}
-{
-	name cappy
-	scenario multiplayer-winter-1917
-}
-{
-	name cappy
-	scenario multiplayer-night-1918
-}
-
-// And verdun, which plays as it was built, and then its four scenarios, as cappy's do: the balloon bust of spring 1918 at dawn, the
-// war on the Western Front of summer 1918 in the afternoon, the combat patrol of autumn 1916 in the late morning, and the
-// aerodrome raid of winter 1917 at dusk. Two of them are of the late war, where the best aircraft fly.
-
-{
-	name verdun
-	min_clients 16
-}
-{
-	name verdun
-	scenario multiplayer-spring-1918
-}
-{
-	name verdun
-	scenario multiplayer-summer-1918
-}
-{
-	name verdun
-	scenario multiplayer-autumn-1916
-}
-{
-	name verdun
-	scenario multiplayer-winter-1917
-}
-
-// And vosges, the Hartmannswillerkopf and the Sundgau, which plays as it was built, and then its four scenarios: the combat patrol of winter 1915 in the
-// morning, the balloon bust of summer 1916 at dawn, the aerodrome raid of autumn 1917, and the war on the Western Front of summer 1918 in the afternoon.
-
-{
-	name vosges
-	min_clients 16
-}
-{
-	name vosges
-	scenario multiplayer-winter-1915
-}
-{
-	name vosges
 	scenario multiplayer-summer-1916
 }
 {
+	name cappy
+	scenario multiplayer-winter-1917
+}
+
+// Verdun: the war on the Western Front of February 1916, when the Nieuport 11s came to Verdun, and of summer 1918 in the afternoon.
+
+{
+	name verdun
+	min_clients 16
+}
+{
+	name verdun
+	scenario multiplayer-winter-1916
+}
+{
+	name verdun
+	scenario multiplayer-summer-1918
+}
+
+// Vosges, the Hartmannswillerkopf and the Sundgau: the war on the Western Front of autumn 1917 and of summer 1918 in the afternoon.
+
+{
+	name vosges
+	min_clients 16
+}
+{
 	name vosges
 	scenario multiplayer-autumn-1917
 }
@@ -86,16 +61,11 @@
 	scenario multiplayer-summer-1918
 }
 
-// And argonne, the forest and the Aire valley: the balloon bust of spring 1915, the combat patrol of autumn 1916, the aerodrome raid of summer 1917 and the
-// war on the Western Front of autumn 1918, when the Americans came.
+// Argonne, the forest and the Aire valley: the war on the Western Front of autumn 1916, when the Albatros D.I reached the Jagdstaffeln, and of autumn 1918, when the Americans came.
 
 {
 	name argonne
 	min_clients 16
-}
-{
-	name argonne
-	scenario multiplayer-spring-1915
 }
 {
 	name argonne
@@ -103,15 +73,10 @@
 }
 {
 	name argonne
-	scenario multiplayer-summer-1917
-}
-{
-	name argonne
 	scenario multiplayer-autumn-1918
 }
 
-// And flanders, the Ypres salient: the balloon bust of spring 1915 at golden hour, the combat patrol of summer 1917 in the morning,
-// the night raids of autumn 1917, and the war on the Western Front of spring 1918 in the afternoon.
+// Flanders, the Ypres salient: the war on the Western Front of summer 1917, the Third Battle of Ypres, and of spring 1918 in the afternoon.
 
 {
 	name flanders
@@ -119,24 +84,14 @@
 }
 {
 	name flanders
-	scenario multiplayer-spring-1915
-}
-{
-	name flanders
 	scenario multiplayer-summer-1917
-}
-{
-	name flanders
-	scenario multiplayer-autumn-1917
 }
 {
 	name flanders
 	scenario multiplayer-spring-1918
 }
 
-// And st-mihiel, the salient and Montsec, which plays as it was built, and then its four scenarios: the balloon bust of summer 1917 at
-// golden hour, the night raids of winter 1918, the combat patrol of spring 1918 in the afternoon, and the battle of September 1918
-// in the morning, under low cloud and rain.
+// St-Mihiel, the salient and Montsec: the war on the Western Front of summer 1917 and of the battle of September 1918, in the morning, under low cloud and rain.
 
 {
 	name st-mihiel
@@ -148,20 +103,10 @@
 }
 {
 	name st-mihiel
-	scenario multiplayer-winter-1918
-}
-{
-	name st-mihiel
-	scenario multiplayer-spring-1918
-}
-{
-	name st-mihiel
 	scenario multiplayer-autumn-1918
 }
 
-// And grappa, Monte Grappa and the Piave, which plays as it was built, and then its four scenarios: the balloon bust of winter 1917 at
-// golden hour, the combat patrol of spring 1918 in the morning, the night raids of summer 1918, and the last offensive of October 1918
-// in the afternoon.
+// Grappa, Monte Grappa and the Piave: the war on the Italian Front of winter 1917, the first on the mountain, and of the last offensive of October 1918 in the afternoon.
 
 {
 	name grappa
@@ -170,14 +115,6 @@
 {
 	name grappa
 	scenario multiplayer-winter-1917
-}
-{
-	name grappa
-	scenario multiplayer-spring-1918
-}
-{
-	name grappa
-	scenario multiplayer-summer-1918
 }
 {
 	name grappa
