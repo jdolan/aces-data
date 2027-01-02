@@ -142,15 +142,20 @@ def run(name, level, check=False):
     if check or not hang:
         return len(hang), 0
     rods, _ = full_rods(name)
+    pos = []
+    for w in hang:
+        c = have.T[w].reshape(-1, 3)
+        if (c.min(0)[2] + c.max(0)[2]) / 2 >= -S.EPS:
+            pos.append((c.min(0) + c.max(0)) / 2)
     new = []
     for w in hang:
         c = have.T[w].reshape(-1, 3)
         centre = (c.min(0) + c.max(0)) / 2
-        if centre[2] < -S.EPS:
-            continue                                  # the negative side is the mirror of the positive one, made below
+        if centre[2] < -S.EPS and any(abs(centre[2] + q[2]) < 0.3 and abs(centre[0] - q[0]) < 0.3 for q in pos):
+            continue                                  # its twin on the positive side hangs too: the twin's legs are mirrored below
         for r in legs_for(have.take(w), rods, None):
-            new.append(G.bar(r['axes'], r['e'], r['centre'], r['mat'], r['uv']))
-    new += [S.mirror(x) for x in new if x.T[..., 2].min() >= -S.EPS]
+            new.append(G.bar(r['axes'], np.array([r['e'][0], max(r['e'][1], 0.045), max(r['e'][2], 0.045)]), r['centre'], r['mat'], r['uv']))
+    new += [S.mirror(x) for x in list(new) if x.T[..., 2].min() >= -S.EPS and any(abs(x.T[..., 2].mean() + q[2]) < 1.5 for q in pos)]
     soup = S.Soup.cat([have] + new)
     hang2, body, who = hanging(soup)
     extra = []
@@ -158,12 +163,14 @@ def run(name, level, check=False):
         P, wh = surface(soup.T)
         bodypts = P[who[wh] == body]
         mat = collections.Counter(m for m in soup.M if not G.fnm(m, TYRE)).most_common(1)[0][0]
+        pos2 = [(soup.T[w].reshape(-1, 3).min(0) + soup.T[w].reshape(-1, 3).max(0)) / 2 for w in hang2]
+        pos2 = [q for q in pos2 if q[2] >= -S.EPS]
         for w in hang2:
             c = soup.T[w].reshape(-1, 3)
             centre = (c.min(0) + c.max(0)) / 2
-            if centre[2] < -S.EPS:
+            if centre[2] < -S.EPS and any(abs(centre[2] + q[2]) < 0.3 and abs(centre[0] - q[0]) < 0.3 for q in pos2):
                 continue
-            up = bodypts[(bodypts[:, 1] > centre[1] + 0.1) & (np.abs(bodypts[:, 0] - centre[0]) < 1.0) & (np.abs(bodypts[:, 2] - centre[2]) < 0.6)]
+            up = bodypts[(bodypts[:, 1] > centre[1] + 0.1) & (np.abs(bodypts[:, 0] - centre[0]) < 1.5) & (np.abs(bodypts[:, 2]) < abs(centre[2]) + 0.1)]
             if not len(up):
                 continue
             top = up[np.argmin(np.linalg.norm(up - centre, axis=1))]
@@ -174,7 +181,7 @@ def run(name, level, check=False):
                 tmp = np.cross(ax, [1.0, 0, 0])
             b = tmp / np.linalg.norm(tmp)
             extra.append(G.bar(np.array([ax, b, np.cross(ax, b)]), np.array([ln, 0.05, 0.05]), (top + centre) / 2, mat, (0.5, 0.5)))
-        extra += [S.mirror(x) for x in extra if x.T[..., 2].min() >= -S.EPS]
+        extra += [S.mirror(x) for x in list(extra) if x.T[..., 2].min() >= -S.EPS and any(abs(x.T[..., 2].mean() + q[2]) < 0.3 for q in pos2)]
     add = S.Soup.cat(new + extra)
     soup = S.Soup.cat([S.read(target), add])
     hang2, _, _ = hanging(S.Soup.cat([have, add]))
