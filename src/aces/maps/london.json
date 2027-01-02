@@ -43,7 +43,8 @@
   "ring_rivers": {
     "river_keep": [6],
     "river_widen": [6, 1.6],
-    "river_lake": [0, 1, 2, 3, 4, 7],
+    "river_lake": [0, 1, 2, 3, 4],
+    "river_end": [7],
     "lake_length": 1200,
     "river_sea": [5]
   },

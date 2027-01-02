@@ -1,5 +1,7 @@
-"""The flow's commands for Cappy and Verdun against what `make -n -B <map>` prints for them (tests/golden), run in src/aces/maps of aces-data with
-TOOLS=../../../../quetoo/src/tools PYTHON=python3. The order of the steps is not compared, only what each is: the Makefile orders them by what each needs."""
+"""The flow's commands for each of the eight maps, as the map's own settings make them, against tests/golden/<map>-flow.json. The goldens began as what the old Makefile's
+`make -n -B <map>` printed, which proved that acemap made what it made; the Makefile is gone, and the maps' settings and the tools have changed since, each change on purpose, so
+the goldens are now the flow's own: a change to a map's .json or to flow.py shows here, and `ACEMAP_UPDATE_GOLDEN=1 python3 -m unittest test_flow` writes the new ones, for a
+diff to be read before it is committed."""
 import json
 import os
 import shlex
@@ -15,63 +17,9 @@ MAPS = os.path.join(HERE, "..", "..", "..", "src", "aces", "maps")
 DIRS = flow.Dirs("../../../target/aces", "../../../build/aces/images", "../../../build/aces/maps")
 
 
-def golden(name):
-    """The pipelines in a `make -n` listing, as lists of (program, args): shared textures (`--paint`), mkdir, touch, cp and the rest left out."""
-    out = []
-    with open(os.path.join(HERE, "golden", name + "-make-n.txt")) as f:
-        text = f.read().replace("\\\n", " ")
-    for line in text.split("\n"):
-        line = line.strip()
-        if line.startswith("set -o pipefail; "):
-            line = line[len("set -o pipefail; "):]
-        if "python3" not in line.split(" ")[0:2] and not line.startswith("PYTHONPATH="):
-            continue
-        tokens = shlex.split(line)
-        if tokens[:2] == ["python3", "-c"]:
-            # the manifest of the buildings' ruins alone
-            out.append([("acemap", ["ruins", tokens[-2], tokens[-1]])])
-            continue
-        stages, cur = [], []
-        for t in tokens + ["|"]:
-            if t == "|":
-                if cur and cur[0].startswith("PYTHONPATH="):
-                    cur = cur[1:]
-                assert cur[0] == "python3", cur
-                if cur[1] == "-m":
-                    stages.append((cur[2], cur[3:]))
-                else:
-                    stages.append((os.path.basename(cur[1])[:-3], cur[2:]))
-                cur = []
-            else:
-                cur.append(t)
-        if stages[0][1][:1] == ["--paint"]:
-            continue
-        out.append([(p, a) for p, a in stages])
-    return out
-
-
 def ours(name):
+    """The flow's steps for a map, each a list of (program, args), from the map's settings as they are."""
     s = json.load(open(os.path.join(MAPS, name + ".json")))
-    s.pop("layers", None)  # the old Makefile has no such step
-    if name == "verdun":
-        # its water, rails and bridges are the painting's layers now; the old Makefile read the planner's, `terrainfu railgrade` and the bridges file
-        s.pop("xcf", None)
-        s["bridges"], s["rails_grade"] = True, True
-        s["terrain"] = dict(s["terrain"], water_river_depth=5)
-        s["terrain"].pop("water_depth")
-    if name == "cappy":
-        # the same: its water (two layers, one scale), bridges and the cuttings at its viaduct are the painting's layers now; the old Makefile read the planner's and the
-        # bridges file, at a heightmap of 1024 pixels
-        s["xcf"] = {"heightmap_pixels": 1024}
-        s["bridges"] = True
-        s.pop("rails_grade")
-        s["water_streams"] = True
-        s["terrain"] = {k: v for k, v in s["terrain"].items() if k != "water_depth"}
-    if name in ("argonne", "vosges"):
-        # its water and bridges are the painting's layers too: the old Makefile read the planner's, and the bridges file
-        s["xcf"] = {"heightmap_pixels": 4096}
-        s["bridges"] = True
-        s["terrain"] = dict({k: v for k, v in s["terrain"].items() if k != "water_depth"}, water_river_depth=5)
     game = os.path.join(MAPS, DIRS.game)
     roughness = None
     mat = os.path.join(game, "textures", name, "ground.mat")
@@ -80,44 +28,18 @@ def ours(name):
         if len(f) > 1 and f[0] == "roughness":
             roughness = f[1]
     steps = flow.build(name, s, DIRS, exists=lambda p: os.path.exists(os.path.join(MAPS, p)), roughness=roughness, tiled=False)
-    return [[(st.program, without_new(without_bridges(st.args))) for st in step.stages] for step in steps]
-
-
-def without_bridges(args):
-    # the old Makefile's chart didn't draw the bridges, so its golden steps don't name them
-    if args[0] != "chart" or "--bridges" not in args:
-        return args
-    i = args.index("--bridges")
-    return args[:i] + args[i + 2:]
-
-
-def without_new(args):
-    # the detail map and the borders' lines are the painter's new outputs, which the old Makefile did not make, and the bridges' file is what it clears the roads' paint
-    # from under them by
-    out, skip = [], False
-    for a in args:
-        if skip:
-            skip = False
-        elif a in ("--detail-image", "--borders-dat") or (a == "--bridges" and args[0] == "ground"):
-            skip = True
-        else:
-            out.append(a)
-    return out
-
-
-def flat(pipelines):
-    # the stages of a pipeline in any order: acemap runs the stand-ins right after the buildings, where the old Makefile ran them after the bridges and rails;
-    # that the .map is byte for byte the same is proved by making it, not by this test
-    return sorted(repr(sorted(p, key=repr)) for p in pipelines)
+    return [[[st.program, st.args] for st in step.stages] for step in steps]
 
 
 class FlowTest(unittest.TestCase):
     def check(self, name):
-        want, got = golden(name), ours(name)
-        # the .map's pipeline names terrainfu's subcommand first, as make does
-        self.assertEqual(len(want), len(got), "steps")
-        for w, g in zip(flat(want), flat(got)):
-            self.assertEqual(w, g)
+        path = os.path.join(HERE, "golden", name + "-flow.json")
+        got = ours(name)
+        if os.environ.get("ACEMAP_UPDATE_GOLDEN"):
+            with open(path, "w") as f:
+                json.dump(got, f, indent=1)
+                f.write("\n")
+        self.assertEqual(json.load(open(path)), got)
 
     def test_each_of_the_eight_maps(self):
         for name in ("cappy", "verdun", "argonne", "vosges", "flanders", "st-mihiel", "london", "grappa"):
