@@ -925,18 +925,43 @@ def seam(moving, fixed, reach=32.0):
     return far, smoothstep(1.5, reach, far)
 
 
-def ribbed(b, mask, stations, slope, taut=1.0, far=None, tape=0.030, root=0.0, every_other=None):
+def stepped(out, step):
+    """cloth()'s or ribbed()'s answer with the tape `step` times as thick and as pale: a large aircraft's."""
+    return (out[0] + (step - 1) * 0.0016 * out[1], step * out[1]) + tuple(out[2:4])
+
+
+def outline(mask, u, v, step=0.01):
+    """How far inside its outline each texel of `mask` lies, in metres, the surface seen flat along `u` and `v`. A
+    surface lies on these sheets in several pieces, a wing's top in three and an aileron's in strips, with the crosses
+    as pieces of their own that lie over it: a piece's edge on the sheet is not an edge of the surface."""
+    out = np.zeros(u.shape, np.float32)
+    if not mask.any():
+        return out
+    i = ((u[mask] - u[mask].min()) / step).astype(int) + 6
+    j = ((v[mask] - v[mask].min()) / step).astype(int) + 6
+    seen = np.zeros((i.max() + 7, j.max() + 7), bool)
+    seen[i, j] = True
+    seen = ndimage.binary_closing(seen, iterations=3)
+    far = ndimage.gaussian_filter(ndimage.distance_transform_edt(seen).astype(np.float32), 0.8) * step
+    out[mask] = far[i, j]
+    return out
+
+
+def ribbed(b, mask, stations, slope, taut=1.0, far=None, tape=0.030, root=0.0, every_other=None, edge=None,
+           chord=None):
     """Cloth over ribs that run fore and aft at `stations` along the span (z), on the texels `mask`, a wing's or a
     tailplane's, above and below, with what hinges on it: the height, the tapes, the crests, how far each texel
     hangs, and the leading edge at each texel's station. The sag is `slope` of a bay's width. The cloth is taut where
     it wraps the leading edge, round the tip (the last station), at a `root` away from the middle, and by `taut`
     (`seam`'s, at an open hinge, with `far`); the trailing edge is a cord, with a hem. `every_other`, if given, is
-    the texels whose ribs are `every_other[1]`, as an aileron's of half as many."""
+    the texels whose ribs are `every_other[1]`, as an aileron's of half as many. A surface that lies on the sheet in
+    several pieces gives its own `edge`, how far each texel is inside its outline, and `chord`, its leading and
+    trailing edge at each texel: without them they are measured on `mask` as one piece."""
     x, z = b.P[..., 0], b.P[..., 2]
     far = np.full(x.shape, 1e9, np.float32) if far is None else far
     tip = float(np.max(stations))
-    edge = rim(mask, b)
-    lead, trail = edges_of(mask, np.abs(z), x)
+    edge = rim(mask, b) if edge is None else edge
+    lead, trail = edges_of(mask, np.abs(z), x) if chord is None else chord
     c = (lead - x) / np.maximum(lead - trail, 0.2)                   # 0 at the leading edge, 1 at the trailing
     d, bay = to_stations(z, mirrored(stations))
     if every_other is not None:

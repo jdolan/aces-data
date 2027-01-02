@@ -63,3 +63,26 @@ The Python is `~/Coding/quetoo/src/tools/.venv/bin/python3 -I -B`.
 most of those ways and the cars, so the far wall that shows through a wing car's window from 1.6 m, and faces of the
 pipes above the forward car, went as unseen, and left holes. It would have saved 2,823 of 73,808 triangles at most.
 `~/Coding/aces-sources/tools/thin/check.py` skips the cars too, unless told `NEAR=cars,cabin`.
+
+**1 January 2027: relief and gloss (`relief.py`, last in `rebuild.sh` before accommon; 15 s, 2.5 GB, a second run writes the same bytes).**
+It writes the normal and specular maps of the hull, the markings, the fins and the cars as PNGs, and names them in the
+`.mat` files; convert.py's `_norm.jpg` files and the copies for `hull_lower` go. It changes no colour, and leaves the
+`cabin` and the `wood` as convert.py makes them. Its measures are convert.py's own, which it imports.
+- A texel is 9.8 by 12.2 mm on the hull's atlas, 14.6 by 9.2 mm on the markings, 18.1 by 12.7 mm on the fins, 6.7 mm on
+  the cars. Nothing drawn is under three texels: no lacing, no rivets in relief.
+- The hull: the model hollows each panel once between two main frames, deepest where the intermediate ring holds the
+  cloth. The map lifts the cloth to that ring by 0.7 of that (3.3 cm), which leaves two hollows of 5 m a panel; a crest of
+  4 mm over each girder; the doped strip at each main frame, 1.5 mm. The whole of the model's hollow (4.8 cm) read as
+  dents in a low sun. `LIFT` is the one figure to turn.
+- Slopes of a degree or two over metres come out of 8 bits as contour lines: the cloth's maps are dithered, which a
+  gloss as dull as cotton's hides. The cars' map is not: flat sheet stays flat.
+- The cars keep the gloss that they had (an exponent of 4.7). At 10 the beads came out as broad uneven stripes from
+  40 m, where a bead is four pixels wide; it was the gloss, not the relief, that did it.
+- The reflectances are those of the maps of 31 December (when hardness went), not convert.py's own older figures:
+  cotton 0.060, black dope 0.044, black paint 0.014, the cars' sheet 0.198, their roof 0.047.
+- `cars.mat` keeps `surface "metal"`, which convert.py does not write: `KEEP` in relief.py. The sheet is painted
+  aluminium (81 % of its faces and area) and a roof of doped cloth (19 %), none of it bare: the flag is Jay's of
+  31 December, and whether it stays is his to say. Without it the car looks much the same from 40 m.
+- The type had, as far as I know it, 13 main and 12 lighter longitudinals, 25 sides; the model has 24. Main frames
+  10 m apart with one ring between agree with the model and the paint. No photograph on this Mac settles the count.
+- Pictures: `~/Coding/aces-sources/pictures/relief/zeppelin-l30/` (before-, after-, -black, -gondola).

@@ -57,3 +57,5 @@ fi
 "$PYTHON" -I "$Q/tools/aircraftfu/convert/acthin.py" $NAME --join
 # the wings' and the fittings' .mat are as Jay saved them in the viewer, which the recipe's defaults would change
 git -C "$Q" checkout -- "target/aces/models/aircraft/$NAME/wings.mat" "target/aces/models/aircraft/$NAME/fittings.mat"
+# the skins as built things, last: ribs, tapes, the girder under the cloth and the nacelles' joints (relief.py)
+"$PYTHON" -I -B "$HERE/$NAME/relief.py"

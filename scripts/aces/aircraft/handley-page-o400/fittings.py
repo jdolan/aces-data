@@ -184,7 +184,7 @@ def paint_exhaust():
     n = 256
     fine = noise((n, n), 2.5, 3403)
     colour = np.array((47.0, 41.0, 37.0)) * (1 + 0.03 * fine)[..., None]
-    shine = np.full((n, n), 18.5)        # a reflectance
+    shine = np.full((n, n), 56.0)        # a reflectance of 0.04: burnt steel is not bare, and the .mat has no metal flag
     write_material(FOLDER, M, 'exhaust', colour, 0.12 * fine, np.dstack((shine,) * 3), 60, (1.5, 1.0))
     with open(os.path.join(FOLDER, 'exhaust.mat'), 'w') as f:
         f.write('{\n\tdiffusemap %sexhaust\n\troughness 1.5\n\tspecularity 1\n\tnormalmap %sexhaust_norm\n'

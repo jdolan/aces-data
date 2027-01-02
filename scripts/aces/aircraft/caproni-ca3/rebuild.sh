@@ -11,3 +11,7 @@ PYTHON=${ACES_PYTHON:-/Users/jdolan/Coding/quetoo/src/tools/.venv/bin/python3}
 "$PYTHON" -I -B "$HERE/../../../../tools/aircraftfu/convert/acthin.py" caproni-ca3
 # the materials that it shares with others, in place of its own copies
 python3 -I -B "$(git rev-parse --show-toplevel)/scripts/aces/accommon.py"
+# last, the skins' relief and gloss, from where each texel lies on the aircraft (relief.py)
+"$PYTHON" -I -B "$HERE/relief.py"
+# and the engines' bare metal to a material of its own, which mirrors the sky (metal.py)
+"$PYTHON" -I -B "$HERE/metal.py"

@@ -226,3 +226,47 @@ at only: `~/Coding/aces-sources/photos/staaken-r6/` with `sources.md`. Pictures:
   were closed stay closed. From the seat, 3 pixels of sky, none in patches (5,508 pictures). The check from close by and
   from beside was stopped after 20 minutes without a result, so it is not done: the put-back only adds the original's
   own triangles. Not seen in the game.
+
+- **1 January: the skins as built things (`relief.py`).** New normal and specular maps for `wings`, `tail` and
+  `fuselage` (which the nacelles wear too), drawn from where each texel lies; `convert.sh` runs it last. No R.VI
+  survives, so each choice rests on this:
+  - Ribs 0.45 m apart from 0.225 m either side of the middle, on both wings and the tailplanes: the pitch of the
+    skin's recipe (`surfaces/staaken-r6.py`) and of the normal map before (measured: 0.446 m). No drawing with the
+    ribs was to hand. The rudders' and fins' ribs are assumed (0.45 m, a quarter as deep).
+  - The sag is 0.4 of the fighters' (`SAG`), with a tape over each rib. The photographs (r27-16 from beneath, r25-16
+    the tail, r33-16 the whole) show the cloth smooth under the polygons, ribs hardly seen. At the AEG's 0.5 the upper
+    wing from "215 60 0.6" read a bright and a dark stripe to each bay; at 0.4 the tapes are crisp and the cloth soft,
+    from there and from "215 60 1.5".
+  - Fuselage: cloth over a girder. The photographs show no frame at their size and the paint has none; the uprights
+    every metre are assumed, the longerons lie at the sides' edges, and the cloth hangs 0.18 of a wing's sag between
+    (`FRAMES`). This rests on how such a girder is built, not on a picture: set `FRAMES` to 0 to take it out. The
+    nose ahead of x 9.6 is a hard smooth box, as r26-16 shows its front; no joint is drawn, as none is known.
+  - Nacelles: painted sheet aluminium (the Krakow relic), hard, a fine groove at each joint that the paint has.
+  - `stack`, the exhaust stacks: burnt steel is not bare metal. The `surface "metal"` flag is gone and the shine is
+    0.04 (metals.py wrote 0.12); in the viewer the stacks are a little duller, otherwise as before.
+  - `wings.mat`, `tail.mat`, `fuselage.mat`: roughness 2 to 1, which the maps are made for; specularity as it was (1,
+    1, 2.5). `wings.mat` was as Jay saved it: only its roughness changes. `fittings.mat` is untouched.
+  - Checks: a second run changes no file; 47 s, 4.2 GB at most (one band: 8 s, 2.2 GB on the wings, 4 s, 3.4 GB on
+    the fuselage). Normals that lean the wrong way beside a rib: under 0.1% on every wing, tailplane, aileron,
+    elevator, rudder and fin. Paint against the paint before: hue 0.5 to 1.0 degree mean, value -0.8 to -1.0 of 255
+    mean, -7 at the 1st percentile. Contrast (3-24 px and 3-60 px): upper wing near 9.4 to 7.7 and 12.6 to 11.8 (the
+    map before had deeper, softer bands and no tapes); from above 7.9 to 7.4; beneath and from the side the same.
+  - Not good: the uprights' stations are assumed; the undersides are nearly black at ten o'clock and show little;
+    the fuselage's belly and top have fine painted lines that the relief does not follow. Not put beside the D.Va.
+    Not flown.
+
+- **1 January, later: each texel is drawn by its place, not by its piece.** Two faults of the first relief: the upper
+  ailerons read as brickwork, and the ribs stopped at the wing crosses. The cause was in the sheets: an aileron's top
+  lies on `wings` in three strips, and each cross (on the wings, the rudders and the hull) is a set of small pieces of
+  its own that lie over the cloth. `relief.py` drew each piece as a surface, taut at its own edge, and left a small
+  one flat. Now `placed()` says which surface each texel is part of from its part and its place, and `outline()`
+  measures the surface's edge with the surface laid flat, whatever pieces it lies in; this is done on the whole sheet
+  before it is cut in bands. The ribs run under a cross as beside it, and the hull's uprights too.
+  - `relief.py --check` reads the normal maps back, turns each texel's slope to the aircraft's axes and says, of
+    every wing and tail surface, whether the ridges stand at the stations meant and no others, and of every piece,
+    whether it follows its surface and has no slope along the chord. On the first relief's maps it finds 181 faults
+    (108 of the upper wing's 112 pieces, 10 of the ailerons' 12, 63 of the rudders' 67); on these, none. The sign
+    check before passed on both faults: it looked only beside a rib, on pieces of 20,000 texels.
+  - A second run changes no file; 42 s, 4.7 GB at most. The white rims of the crosses are now shaded as the cloth
+    is (the paint's value at the 1st percentile: -17 of 255, from -7).
+  - `albatros.ribbed` takes a surface's own `edge` and `chord`; without them it does as before.

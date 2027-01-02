@@ -47,3 +47,23 @@ It gives back 766 triangles: 48,065 to 46,081, where the thinning before left 45
 Looked at old against new from 3,531 places round all that went, 0.5 to 4 m off: 2 pixels of 3,413 million differ in all
 the 4,938 pictures, none in patches, no pixels of sky through the skin; from the seat, no pixels of sky in 5,508
 pictures. The figures above are the thinning before this one. Not seen in the game.
+
+# Relief, 1 January 2027
+
+`relief.py` runs last in polish.sh and draws the normal and specular maps of `wings` and `hull` from where each texel
+lies on the aircraft (its docstring says what, and what each choice rests on). It shades each skin once, lightly, and
+stamps it in `relief.json`; a second run changes nothing.
+
+- **The sag is 0.65 of the fighters' (SAG).** Tried at 0.5, 0.8 and 0.65 from "215 60 0.6": at 0.5 the tapes read as
+  stripes painted on a flat sheet, at 0.8 each bay is a bright and a dark half, banded; at 0.65 the bays have body.
+  PC10 is a mid olive, paler than the AEG's night paint, which stands 0.5. The tapes keep the Gotha's step (1.4).
+- Ribs are where wings.py paints them: 0.33 m on the wings, 0.25 m on the tail, fins and rudders. Hinges are open.
+- The fuselage's linen shows its uprights and longerons faintly, at wartime.py's stations, as a period photograph
+  has them (o400-bomber.jpg): FRAMES 0.15 of a wing's sag, no stringers. The laced seam, and the plywood's three
+  joints forward of 5.87, each a fine groove.
+- **The exhausts carry no metal flag, and reflect 0.04**: burnt steel is not bare. fittings.py writes them so, and
+  relief.py sees to it on what ships. They are darker and duller for it, a brown-black pipe where a pale grey one
+  mirrored the sky. "The exhausts plain as they are" above was about their look: one even colour, no blueing.
+- `roughness` goes from 1.5 to 1 on both skins, as the maps are made for 1. Specularity 3.25 stands on both.
+- Both sheets are mirrored, left on right: nothing can be drawn on one side only.
+- Not touched: `nacelle`, `covers`, `texture`, `propeller`, the cockpit's sheets, every part and `-lod` file.

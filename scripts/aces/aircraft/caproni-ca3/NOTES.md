@@ -58,3 +58,32 @@ It gives back 865 triangles: 159,144 to 150,120, where the thinning before left 
 247425d4. Looked at old against new from 5,441 places round all that went, 0.5 to 4 m off: 25 pixels of 4,621 million
 differ in all the 6,686 pictures, 1 in patches, 1 pixel of sky through the skin; from the seat, no pixels of sky in
 5,508 pictures. The figures above are the thinning before this one. Not seen in the game.
+
+**1 January 2027: relief and gloss**, by `relief.py`, which runs last in rebuild.sh, in bands as the Gotha's, 4.6 GB
+at the most, 40 seconds. Ribs on the wings and tail where paint.py draws them (0.38 m and 0.30 m), at the fighters'
+measure: at the Gotha's 1.4 the pale linen read as slats from above and behind. The cloth takes no shade for its
+tapes and hollows, as paint.py has the ribs' lines, darker through the dope. Open hinges on the four ailerons and the
+elevator; rudders taut in a hem; booms with a frame each 0.55 m, faint; the nacelle flat between its four joints,
+which now cross its underside too, varnished in the default and a satin paint in `vigna`. No tacks on the nacelle
+(Dayton has them: two texels each, too steep under varnish). `hull` and `wings` go from roughness 1.5 to 1, both
+liveries; specularity 3.25 stays. The normal maps are PNGs now, one for both liveries: `vigna` keeps a specular map of
+its own for the hull alone, and `wings-vigna_norm`, `wings-vigna_spec` and `hull-vigna_norm` are gone (paint.py
+writes them again on a rebuild, and relief.py takes them away). Not done: the engines' sheet, a few flat swatches
+with no relief (79.6% bare metal by area, not flagged); the radiators, which wear the shared flat black; the rudders'
+clouding in the paint, which reads as blotches on the white.
+
+**1 January 2027: the engines' bare metal has a material of its own** (`metal.py`, last in rebuild.sh; half a second).
+`engine-metal` takes the faces painted from the sheet's four metal swatches (cast crankcase, steel, copper pipes,
+aluminium covers): 65,987 of the three engines' 75,934 faces (86.9 %), 11.0 of 14.6 m2 (75.7 %). The enamelled
+cylinders, the black iron and the rubber stay `engine`. No corner, UV or normal moves: only the `usemtl` a face stands
+under. `engine-metal.mat` is engine.mat's lines and `surface "metal"`, and names the same three pictures. In the
+metal swatches the specularmap now holds the fleet's values for each metal (acmetal.py: aluminium 192, cast 150,
+steel 164, copper 231/151/110 of 255, gloss 160 to 190); the other swatches are untouched. A face lies wholly in one
+swatch, so the sorting is by what each face is painted as. Two welded pieces of each engine join metal to black iron
+at shared corners (a 354-face fitting of crankcase, steel and iron, 0.05 m2; on the pusher the crankcase with 64
+faces of iron): each face went by its own swatch. The `-lod` models keep `engine`. Pictures:
+`~/Coding/aces-sources/pictures/split-metal/caproni-ca3/`.
+A rebuild at this date does not give back what is committed, with or without metal.py: swatches.py and finishes.py
+write the specular maps by the formula from before 31 December, tank.mat loses its flag, the `-lod` models are thinned
+and the texture coordinates are numbered anew (the faces themselves come out the same). metal.py's part is the same
+after a rebuild.

@@ -1,6 +1,6 @@
 {
 	diffusemap aircraft/staaken-r6/wings
-	roughness 2
+	roughness 1
 	specularity 1
 	normalmap aircraft/staaken-r6/wings_norm
 	specularmap aircraft/staaken-r6/wings_spec
