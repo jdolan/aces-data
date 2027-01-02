@@ -12,7 +12,7 @@ MAP=os.path.basename(D)
 # the scenario that lends each map's template its air starts and its patrols, where none is named: the one whose are the shipped
 # template's. Where two do alike they are the same to the line, and the first is named; London's template has no patrol, and no base
 BASES={'argonne':'multiplayer-autumn-1916','cappy':'multiplayer-winter-1917','flanders':'multiplayer-spring-1918',
-       'grappa':'multiplayer-autumn-1918','st-mihiel':'multiplayer-spring-1918','verdun':'multiplayer-autumn-1916',
+       'grappa':'multiplayer-autumn-1918','st-mihiel':'multiplayer-autumn-1918','verdun':'multiplayer-summer-1918',
        'vosges':'multiplayer-summer-1918'}
 BASE=sys.argv[2] if len(sys.argv)>2 else BASES.get(MAP)
 # the maps whose template has no raids: London's enemy has no fields, only air starts over Essex, for a bomber to set out from, and the

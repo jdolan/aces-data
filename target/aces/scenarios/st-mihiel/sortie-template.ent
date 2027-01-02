@@ -2113,8 +2113,8 @@
 // the south line, from its end at south1
 {
 	"classname" "func_train_team1"
-	"consist" "jinty closed-rail-car closed-rail-car"
-	"origin" "2286.1 -8835.9 239.5"
+	"consist" "jinty closed-rail-car closed-rail-car closed-rail-car closed-rail-car closed-rail-car closed-rail-car closed-rail-car closed-rail-car"
+	"origin" "2256.5 -8806.1 240.3"
 	"angle" "135"
 	"target" "south2"
 }
@@ -2122,13 +2122,37 @@
 // the north line, from its end at north1
 {
 	"classname" "func_train_team2"
-	"consist" "jinty closed-rail-car closed-rail-car"
-	"origin" "2518.4 8857.2 401.8"
-	"angle" "21"
-	"target" "north2"
+	"consist" "jinty closed-rail-car closed-rail-car closed-rail-car closed-rail-car closed-rail-car closed-rail-car closed-rail-car closed-rail-car closed-rail-car closed-rail-car closed-rail-car closed-rail-car"
+	"origin" "3163.5 7789.1 411.2"
+	"angle" "225"
+	"target" "north59"
 }
 
 // the convoy from Saint-Agnant
+{
+	"classname" "func_vehicle_team1"
+	"vehicle" "liberty-truck"
+	"group" "convoy1_1"
+	"origin" "1578.8 -8467.4 242.0"
+	"angle" "1"
+	"target" "r21f31"
+}
+{
+	"classname" "func_vehicle_team1"
+	"vehicle" "liberty-truck"
+	"group" "convoy1_1"
+	"origin" "1564.8 -8467.7 242.1"
+	"angle" "1"
+	"target" "r21f31"
+}
+{
+	"classname" "func_vehicle_team1"
+	"vehicle" "liberty-truck"
+	"group" "convoy1_1"
+	"origin" "1550.8 -8468.1 242.3"
+	"angle" "1"
+	"target" "r21f31"
+}
 {
 	"classname" "func_vehicle_team1"
 	"vehicle" "liberty-truck"
@@ -2159,6 +2183,30 @@
 	"classname" "func_vehicle_team1"
 	"vehicle" "liberty-truck"
 	"group" "convoy1_2"
+	"origin" "-8177.7 5849.9 215.2"
+	"angle" "180"
+	"target" "r1f39"
+}
+{
+	"classname" "func_vehicle_team1"
+	"vehicle" "liberty-truck"
+	"group" "convoy1_2"
+	"origin" "-8163.7 5849.8 215.4"
+	"angle" "180"
+	"target" "r1f39"
+}
+{
+	"classname" "func_vehicle_team1"
+	"vehicle" "liberty-truck"
+	"group" "convoy1_2"
+	"origin" "-8149.7 5849.7 215.6"
+	"angle" "180"
+	"target" "r1f39"
+}
+{
+	"classname" "func_vehicle_team1"
+	"vehicle" "liberty-truck"
+	"group" "convoy1_2"
 	"origin" "-8135.7 5849.6 215.8"
 	"angle" "180"
 	"target" "r1f39"
@@ -2185,25 +2233,49 @@
 	"classname" "func_vehicle_team2"
 	"vehicle" "german-lorry"
 	"group" "convoy2_1"
-	"origin" "8154.3 -4111.4 228.8"
-	"angle" "319"
-	"target" "r33f49"
+	"origin" "8212.9 -4170.3 229.8"
+	"angle" "314"
+	"target" "r33f48"
 }
 {
 	"classname" "func_vehicle_team2"
 	"vehicle" "german-lorry"
 	"group" "convoy2_1"
-	"origin" "8143.7 -4102.3 228.7"
-	"angle" "319"
-	"target" "r33f49"
+	"origin" "8203.1 -4160.3 229.7"
+	"angle" "314"
+	"target" "r33f48"
 }
 {
 	"classname" "func_vehicle_team2"
 	"vehicle" "german-lorry"
 	"group" "convoy2_1"
-	"origin" "8133.1 -4093.2 228.6"
-	"angle" "319"
-	"target" "r33f49"
+	"origin" "8193.4 -4150.3 229.5"
+	"angle" "314"
+	"target" "r33f48"
+}
+{
+	"classname" "func_vehicle_team2"
+	"vehicle" "german-lorry"
+	"group" "convoy2_1"
+	"origin" "8183.6 -4140.2 229.3"
+	"angle" "314"
+	"target" "r33f48"
+}
+{
+	"classname" "func_vehicle_team2"
+	"vehicle" "german-lorry"
+	"group" "convoy2_1"
+	"origin" "8173.8 -4130.2 229.1"
+	"angle" "314"
+	"target" "r33f48"
+}
+{
+	"classname" "func_vehicle_team2"
+	"vehicle" "german-lorry"
+	"group" "convoy2_1"
+	"origin" "8164.1 -4120.2 228.9"
+	"angle" "314"
+	"target" "r33f48"
 }
 
 // the convoy from Spada
@@ -2211,24 +2283,48 @@
 	"classname" "func_vehicle_team2"
 	"vehicle" "german-lorry"
 	"group" "convoy2_2"
-	"origin" "-3356.7 6159.9 281.4"
-	"angle" "305"
-	"target" "r12f1"
+	"origin" "-3431.2 6022.1 278.0"
+	"angle" "226"
+	"target" "r12f5"
 }
 {
 	"classname" "func_vehicle_team2"
 	"vehicle" "german-lorry"
 	"group" "convoy2_2"
-	"origin" "-3364.8 6171.3 282.1"
-	"angle" "305"
-	"target" "r12f1"
+	"origin" "-3421.5 6032.2 278.3"
+	"angle" "226"
+	"target" "r12f5"
 }
 {
 	"classname" "func_vehicle_team2"
 	"vehicle" "german-lorry"
 	"group" "convoy2_2"
-	"origin" "-3372.9 6182.8 282.8"
-	"angle" "305"
-	"target" "r12f1"
+	"origin" "-3411.7 6042.2 278.5"
+	"angle" "226"
+	"target" "r12f5"
+}
+{
+	"classname" "func_vehicle_team2"
+	"vehicle" "german-lorry"
+	"group" "convoy2_2"
+	"origin" "-3402.0 6052.3 278.8"
+	"angle" "226"
+	"target" "r12f5"
+}
+{
+	"classname" "func_vehicle_team2"
+	"vehicle" "german-lorry"
+	"group" "convoy2_2"
+	"origin" "-3392.2 6062.3 279.1"
+	"angle" "226"
+	"target" "r12f5"
+}
+{
+	"classname" "func_vehicle_team2"
+	"vehicle" "german-lorry"
+	"group" "convoy2_2"
+	"origin" "-3382.5 6072.3 279.3"
+	"angle" "226"
+	"target" "r12f5"
 }
 // The end of the trucks and the trains
