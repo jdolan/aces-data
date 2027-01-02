@@ -16,6 +16,7 @@
   "buildings": {"village_spur": 300},
   "ring": {"cell": 184, "finest": 92, "growth": 2, "cap": 4096, "tolerance": [10, 80], "grade": 0.5, "sky_box": 6000},
   "ring_water": true,
+  "ring_rivers": {"river_end": [0, 2, 3, 4]},
   "ring_heights": {"edge_reach": 500, "edge_carry": 300},
   "keys": {"key": [["block_size", 1024]]}
 }

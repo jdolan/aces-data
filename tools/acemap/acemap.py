@@ -76,7 +76,7 @@ def own(args):
     raise BuildError("acemap has no %r" % args[0])
 
 
-RING_WATER_ALLOWED = 40.0  # the hectares of painted water in a border that no water brush is over, that a build lets pass (ringcheck.py); the tails of tapering rivers, which thin to a line that no box holds, are some 25 of Cappy's 40
+RING_WATER_ALLOWED = 20.0  # the hectares of painted water in a border that no water brush is over, that a build lets pass: specks (ringcheck.py)
 PAINTED = None  # told of each picture of the grounds the moment it is in place: set by main, for quemap's early start
 
 
