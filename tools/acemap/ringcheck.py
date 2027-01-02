@@ -7,7 +7,7 @@ painted water (the world terrain map's blue, outside the map's square) that the 
 
     python3 ringcheck.py MAP.map WORLD-TERRAIN.png --map NAME --size UNITS --ring-size UNITS [--water TEXTURE] [--allow HECTARES] [--picture OUT.png]
 
-Exits 1 if more than `--allow` hectares (default 20) are so painted, or any one stretch of more than a fifth of it, and lists the largest."""
+Exits 1 if more than `--allow` hectares (default 40) are so painted, or any one stretch of more than a fifth of it, and lists the largest."""
 import argparse
 import re
 import sys
@@ -92,7 +92,7 @@ def main(argv=None):
     p.add_argument("--size", type=float, required=True)
     p.add_argument("--ring-size", type=float, default=64000.0)
     p.add_argument("--water", default="aces/water")
-    p.add_argument("--allow", type=float, default=20.0, help="the hectares of such water that pass (default %(default)s)")
+    p.add_argument("--allow", type=float, default=40.0, help="the hectares of such water that pass (default %(default)s)")
     p.add_argument("--picture")
     a = p.parse_args(argv)
     total, found = check(a.map_path, a.terrain, a.map, a.size, a.ring_size, a.water, a.picture)

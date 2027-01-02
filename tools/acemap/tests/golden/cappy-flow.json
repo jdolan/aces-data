@@ -227,6 +227,8 @@
     "0.5",
     "--sky-box",
     "6000",
+    "--ring-water",
+    "aces/water",
     "--ring",
     "../../../build/aces/images/cappy-ring.png",
     "--ring-size",
