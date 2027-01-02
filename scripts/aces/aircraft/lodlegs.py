@@ -25,6 +25,7 @@ TOUCH = 0.08        # metres: pieces this close touch
 HOLD = 0.06         # metres: a tube of the full model this close to a leg joins it
 TYRE = ('rubber*', 'tyre*', 'tire*')
 LEVELS = ('-lod', '-lod2')
+SKIP = ('zeppelin-l30',)        # an airship has no wheels; its `rubber` is something else
 
 
 def surface(T, h=TOUCH):
@@ -196,7 +197,7 @@ if __name__ == '__main__':
         names = sorted(os.listdir(S.ROOT))
     status = 0
     for n in names:
-        if not os.path.exists(os.path.join(S.ROOT, n, n + '-lod2.obj')):
+        if n in SKIP or not os.path.exists(os.path.join(S.ROOT, n, n + '-lod2.obj')):
             continue
         for lv in levels:
             left, made = run(n, lv, '--check' in sys.argv)
