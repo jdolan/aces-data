@@ -18,6 +18,7 @@ SECTIONS = {
     "town": [("terrainfu", "town")],
     "ring": [("terrainfu", "ring")],
     "ring_rivers": [("terrainfu", "ring"), ("terrainfu", "ring-world")],
+    "ring_sea": [("terrainfu", "ring"), ("terrainfu", "ring-world")],
     "ring_heights": [("terrainfu", "ring-heights")],
     "ring_world": [("terrainfu", "ring-world")],
     "buildings": [("sceneryfu", None)],

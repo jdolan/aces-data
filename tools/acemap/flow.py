@@ -258,7 +258,7 @@ def build(name, s, dirs, exists=os.path.exists, roughness=None, pixels=GROUND_PI
         steps.append(Step("ring-world", [Stage("terrainfu", [
             "ring-world", img("world-heightmap"), img("world-terrain"), "--heightmap", img("heightmap"), "--terrain", img("terrain"),
             "--ring", img("ring"), "--size", str(size), "--z-range"] + z + ["--ring-size", str(RING_SIZE), "--ring-z-range"] + ring_z
-            + flags(s.get("ring_rivers"), dirs, "ring_rivers") + flags(s.get("ring_world"), dirs, "ring_world") + ["--front", img("front"), "--front-out", img("world-front")])]))
+            + flags(s.get("ring_rivers"), dirs, "ring_rivers") + flags(s.get("ring_sea"), dirs, "ring_sea") + flags(s.get("ring_world"), dirs, "ring_world") + ["--front", img("front"), "--front-out", img("world-front")])]))
         steps.append(Step("treeline", [Stage("terrainfu", [
             "treeline", img("world-terrain"), chart("vegetation.png"), "--world-size", str(RING_SIZE), "--size", str(size),
             "--terrain", chart("terrain.png"), "--margin", str(TREELINE_MARGIN), "--front", img("world-front")] + rails)]))

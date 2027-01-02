@@ -3,8 +3,8 @@
 {
 	"classname" "func_aerodrome_team1"
 	"targetname" "f1"
-	"name" "Hampstead Heath"
-	"origin" "-6900 6300 88.1"
+	"name" "Hackney Downs"
+	"origin" "-4006 6014 23.5"
 	"mins" "-180 -180 -5"
 	"maxs" "180 180 30"
 	"aircraft" "raf-be12 airco-dh2 bristol-scout sopwith-pup sopwith-strutter sopwith-camel raf-se5a"
@@ -13,40 +13,40 @@
 {
 	"classname" "info_aircraft_spawn"
 	"target" "f1"
-	"origin" "-7000 6248 90.1"
+	"origin" "-4106 5962 25.5"
 	"angles" "0 0 0"
 }
 
 {
 	"classname" "info_aircraft_spawn"
 	"target" "f1"
-	"origin" "-7000 6283 90.1"
+	"origin" "-4106 5997 25.5"
 	"angles" "0 0 0"
 }
 
 {
 	"classname" "info_aircraft_spawn"
 	"target" "f1"
-	"origin" "-7000 6317 90.1"
+	"origin" "-4106 6031 25.5"
 	"angles" "0 0 0"
 }
 
 {
 	"classname" "info_aircraft_spawn"
 	"target" "f1"
-	"origin" "-7000 6352 90.1"
+	"origin" "-4106 6066 25.5"
 	"angles" "0 0 0"
 }
 
 {
 	"classname" "func_hangar"
-	"origin" "-7050 6196 88.1"
+	"origin" "-4156 5910 23.5"
 	"angle" "0"
 }
 
 {
 	"classname" "func_hangar"
-	"origin" "-7050 6265 88.1"
+	"origin" "-4156 5979 23.5"
 	"angle" "0"
 	"model" "models/mapobjects/buildings/hangar/hangar-medium.obj"
 	"mins" "-14.97 -11.36 0"
@@ -55,26 +55,26 @@
 
 {
 	"classname" "func_hangar"
-	"origin" "-7050 6335 88.1"
+	"origin" "-4156 6049 23.5"
 	"angle" "0"
 }
 
 {
 	"classname" "func_hangar"
-	"origin" "-7050 6404 88.1"
+	"origin" "-4156 6118 23.5"
 	"angle" "0"
 }
 
 {
 	"classname" "func_windsock"
-	"origin" "-6750 6450 88.1"
+	"origin" "-3856 6164 23.5"
 }
 
 {
 	"classname" "func_aerodrome_team1"
 	"targetname" "f2"
 	"name" "Wanstead Flats"
-	"origin" "6500 6400 14.2"
+	"origin" "3498.5 6400 14.2"
 	"mins" "-180 -180 -5"
 	"maxs" "180 180 30"
 	"aircraft" "raf-be12 airco-dh2 bristol-scout sopwith-pup sopwith-strutter sopwith-camel raf-se5a"
@@ -83,34 +83,34 @@
 {
 	"classname" "info_aircraft_spawn"
 	"target" "f2"
-	"origin" "6400 6348 16.2"
+	"origin" "3398.5 6348 16.2"
 	"angles" "0 0 0"
 }
 
 {
 	"classname" "info_aircraft_spawn"
 	"target" "f2"
-	"origin" "6400 6383 16.2"
+	"origin" "3398.5 6383 16.2"
 	"angles" "0 0 0"
 }
 
 {
 	"classname" "info_aircraft_spawn"
 	"target" "f2"
-	"origin" "6400 6417 16.2"
+	"origin" "3398.5 6417 16.2"
 	"angles" "0 0 0"
 }
 
 {
 	"classname" "info_aircraft_spawn"
 	"target" "f2"
-	"origin" "6400 6452 16.2"
+	"origin" "3398.5 6452 16.2"
 	"angles" "0 0 0"
 }
 
 {
 	"classname" "func_hangar"
-	"origin" "6350 6296 14.2"
+	"origin" "3348.5 6296 14.2"
 	"angle" "0"
 	"model" "models/mapobjects/buildings/hangar/hangar-medium.obj"
 	"mins" "-14.97 -11.36 0"
@@ -119,19 +119,19 @@
 
 {
 	"classname" "func_hangar"
-	"origin" "6350 6365 14.2"
+	"origin" "3348.5 6365 14.2"
 	"angle" "0"
 }
 
 {
 	"classname" "func_hangar"
-	"origin" "6350 6435 14.2"
+	"origin" "3348.5 6435 14.2"
 	"angle" "0"
 }
 
 {
 	"classname" "func_hangar"
-	"origin" "6350 6504 14.2"
+	"origin" "3348.5 6504 14.2"
 	"angle" "0"
 	"model" "models/mapobjects/buildings/hangar/hangar-medium.obj"
 	"mins" "-14.97 -11.36 0"
@@ -140,14 +140,14 @@
 
 {
 	"classname" "func_windsock"
-	"origin" "6650 6550 14.2"
+	"origin" "3648.5 6550 14.2"
 }
 
 {
 	"classname" "func_aerodrome_team1"
 	"targetname" "f3"
 	"name" "Blackheath"
-	"origin" "4600 -3400 45.3"
+	"origin" "1598.5 -3400 45.3"
 	"mins" "-180 -180 -5"
 	"maxs" "180 180 30"
 	"aircraft" "raf-be12 airco-dh2 bristol-scout sopwith-pup sopwith-strutter sopwith-camel raf-se5a"
@@ -156,34 +156,34 @@
 {
 	"classname" "info_aircraft_spawn"
 	"target" "f3"
-	"origin" "4500 -3452 47.3"
+	"origin" "1498.5 -3452 47.3"
 	"angles" "0 0 0"
 }
 
 {
 	"classname" "info_aircraft_spawn"
 	"target" "f3"
-	"origin" "4500 -3417 47.3"
+	"origin" "1498.5 -3417 47.3"
 	"angles" "0 0 0"
 }
 
 {
 	"classname" "info_aircraft_spawn"
 	"target" "f3"
-	"origin" "4500 -3383 47.3"
+	"origin" "1498.5 -3383 47.3"
 	"angles" "0 0 0"
 }
 
 {
 	"classname" "info_aircraft_spawn"
 	"target" "f3"
-	"origin" "4500 -3348 47.3"
+	"origin" "1498.5 -3348 47.3"
 	"angles" "0 0 0"
 }
 
 {
 	"classname" "func_hangar"
-	"origin" "4438 -3504 45.3"
+	"origin" "1436.5 -3504 45.3"
 	"angle" "0"
 	"model" "models/mapobjects/buildings/hangar/hangar-large.obj"
 	"mins" "-22.5 -26 0"
@@ -192,13 +192,13 @@
 
 {
 	"classname" "func_hangar"
-	"origin" "4450 -3435 45.3"
+	"origin" "1448.5 -3435 45.3"
 	"angle" "0"
 }
 
 {
 	"classname" "func_hangar"
-	"origin" "4450 -3365 45.3"
+	"origin" "1448.5 -3365 45.3"
 	"angle" "0"
 	"model" "models/mapobjects/buildings/hangar/hangar-medium.obj"
 	"mins" "-14.97 -11.36 0"
@@ -207,20 +207,20 @@
 
 {
 	"classname" "func_hangar"
-	"origin" "4450 -3296 45.3"
+	"origin" "1448.5 -3296 45.3"
 	"angle" "0"
 }
 
 {
 	"classname" "func_windsock"
-	"origin" "4750 -3250 45.3"
+	"origin" "1748.5 -3250 45.3"
 }
 
 {
 	"classname" "func_aerodrome_team1"
 	"targetname" "f4"
-	"name" "Clapham Common"
-	"origin" "-5500 -5100 25.6"
+	"name" "Dulwich Common"
+	"origin" "-4810 -5865 26.7"
 	"mins" "-180 -180 -5"
 	"maxs" "180 180 30"
 	"aircraft" "raf-be12 airco-dh2 bristol-scout sopwith-pup sopwith-strutter sopwith-camel raf-se5a"
@@ -229,46 +229,46 @@
 {
 	"classname" "info_aircraft_spawn"
 	"target" "f4"
-	"origin" "-5600 -5152 27.6"
+	"origin" "-4910 -5917 28.7"
 	"angles" "0 0 0"
 }
 
 {
 	"classname" "info_aircraft_spawn"
 	"target" "f4"
-	"origin" "-5600 -5117 27.6"
+	"origin" "-4910 -5882 28.7"
 	"angles" "0 0 0"
 }
 
 {
 	"classname" "info_aircraft_spawn"
 	"target" "f4"
-	"origin" "-5600 -5083 27.6"
+	"origin" "-4910 -5848 28.7"
 	"angles" "0 0 0"
 }
 
 {
 	"classname" "info_aircraft_spawn"
 	"target" "f4"
-	"origin" "-5600 -5048 27.6"
+	"origin" "-4910 -5813 28.7"
 	"angles" "0 0 0"
 }
 
 {
 	"classname" "func_hangar"
-	"origin" "-5650 -5204 25.6"
+	"origin" "-4960 -5969 26.7"
 	"angle" "0"
 }
 
 {
 	"classname" "func_hangar"
-	"origin" "-5650 -5135 25.6"
+	"origin" "-4960 -5900 26.7"
 	"angle" "0"
 }
 
 {
 	"classname" "func_hangar"
-	"origin" "-5650 -5065 25.6"
+	"origin" "-4960 -5830 26.7"
 	"angle" "0"
 	"model" "models/mapobjects/buildings/hangar/hangar-medium.obj"
 	"mins" "-14.97 -11.36 0"
@@ -277,13 +277,13 @@
 
 {
 	"classname" "func_hangar"
-	"origin" "-5650 -4996 25.6"
+	"origin" "-4960 -5761 26.7"
 	"angle" "0"
 }
 
 {
 	"classname" "func_windsock"
-	"origin" "-5350 -4950 25.6"
+	"origin" "-4660 -5715 26.7"
 }
 
 {

@@ -8,18 +8,17 @@
 {
   "drive": "left",
   "hubs": [
-    {"name": "f1", "kind": "aerodrome", "reach": 500, "at": [-7087, 6196]},
-    {"name": "f2", "kind": "aerodrome", "at": [6313, 6296]},
-    {"name": "f3", "kind": "aerodrome", "at": [4401, -3296]},
-    {"name": "f4", "kind": "aerodrome", "at": [-5687, -5204]},
-    {"name": "westminster", "kind": "town", "at": [-4230, -450]},
-    {"name": "kings-cross", "kind": "depot", "at": [-4210, 3140]},
-    {"name": "liverpool-street", "kind": "depot", "at": [-1262, 1719]},
-    {"name": "victoria", "kind": "depot", "at": [-5601, -1052]},
-    {"name": "waterloo", "kind": "depot", "at": [-3494, -120]},
-    {"name": "paddington", "kind": "depot", "at": [-7944, 1380]},
-    {"name": "east-greenwich", "kind": "depot", "at": [4850, -350]},
-    {"name": "bromley", "kind": "depot", "at": [3920, 2500]}
+    {"name": "f1", "kind": "aerodrome", "reach": 500, "at": [-4208, 6118]},
+    {"name": "f2", "kind": "aerodrome", "at": [3311.5, 6296]},
+    {"name": "f3", "kind": "aerodrome", "at": [1399.5, -3296]},
+    {"name": "f4", "kind": "aerodrome", "at": [-5012, -5761]},
+    {"name": "westminster", "kind": "town", "at": [-7231.5, -450]},
+    {"name": "kings-cross", "kind": "depot", "at": [-7211.5, 3140]},
+    {"name": "liverpool-street", "kind": "depot", "at": [-4263.5, 1719]},
+    {"name": "victoria", "kind": "depot", "at": [-8602.5, -1052]},
+    {"name": "waterloo", "kind": "depot", "at": [-6495.5, -120]},
+    {"name": "east-greenwich", "kind": "depot", "at": [1848.5, -350]},
+    {"name": "bromley", "kind": "depot", "at": [918.5, 2500]}
   ],
   "links": [], "district": 250
 }
