@@ -54,5 +54,57 @@
     "cobbles": false,
     "walls": true,
     "models": "$(GAME)/models/mapobjects/streets/test"
+  },
+  "ring": {
+    "cell": 184,
+    "finest": 92,
+    "growth": 2,
+    "cap": 4096,
+    "tolerance": [
+      10,
+      80
+    ],
+    "grade": 0.5,
+    "sky_box": 6000,
+    "zone_finest": 16
+  },
+  "ring_heights": {
+    "edge_reach": 500,
+    "edge_carry": 300
+  },
+  "ring_water": true,
+  "keys": {
+    "key": [
+      [
+        "block_size",
+        1024
+      ]
+    ]
+  },
+  "ring_rivers": {
+    "river_keep": [
+      0,
+      1,
+      2
+    ],
+    "river_widen": [
+      [
+        0,
+        10
+      ],
+      [
+        1,
+        10
+      ],
+      [
+        2,
+        10
+      ]
+    ]
+  },
+  "ring_sea": {
+    "ring_sea": "$(SRC)/test-sea.png",
+    "ring_sea_level": 136.5,
+    "ring_sea_depth": 40
   }
 }

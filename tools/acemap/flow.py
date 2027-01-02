@@ -34,7 +34,7 @@ BUILDERS = ("sceneryfu", "blockfu", "londonfu", "terracefu", "standinfu")
 
 # what a map's settings may say: any other is refused, not built differently
 KNOWN = set("ground_pixels chart_pixels name size half z xcf front ground band detail settled aerodromes roads bridges rails rails_grade rail_brushes skin terrain water "
-            "water_streams keys ruins buildings blocks houses terraces town survey ring ring_survey ring_heights ring_rivers ring_woods "
+            "water_streams keys ruins buildings blocks houses terraces town survey ring ring_water ring_sea ring_survey ring_heights ring_rivers ring_woods "
             "ring_world ring_z layers quay".split())
 
 
@@ -229,7 +229,7 @@ def build(name, s, dirs, exists=os.path.exists, roughness=None, pixels=GROUND_PI
     if ring:
         pipe.append(Stage("terrainfu", [
             "ring", "--heightmap", img("heightmap"), "--size", str(size), "--z-range"] + z + flags(s.get("ring"), dirs, "ring")
-            + flags(s.get("ring_rivers"), dirs, "ring_rivers") + [
+            + flags(s.get("ring_rivers"), dirs, "ring_rivers") + flags(s.get("ring_sea"), dirs, "ring_sea") + (["--ring-water", s.get("water") or "aces/water"] if s.get("ring_water") else []) + [
             "--ring", img("ring"), "--ring-size", str(RING_SIZE), "--ring-z-range"] + ring_z + ["--terrain", img("terrain"),
             "--texture", "%s/ring" % name, "--texture-span", str(RING_PIXELS), str(RING_PIXELS), "--key", "fog_edge", "0",
             "--key", "fog_horizon", "8192 30000", "--key", "shadow_bounds", "-%d -%d %d %d" % (half, half, half, half), "-o", mapfile]))
