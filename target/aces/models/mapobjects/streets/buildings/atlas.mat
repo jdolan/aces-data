@@ -1,0 +1,5 @@
+{
+	diffusemap mapobjects/streets/buildings/atlas
+	roughness 1.3
+	specularity 2
+}

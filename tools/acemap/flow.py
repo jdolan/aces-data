@@ -35,7 +35,7 @@ BUILDERS = ("sceneryfu", "blockfu", "londonfu", "terracefu", "standinfu")
 # what a map's settings may say: any other is refused, not built differently
 KNOWN = set("ground_pixels chart_pixels name size half z xcf front ground band detail settled aerodromes roads bridges rails rails_grade rail_brushes skin terrain water "
             "water_streams keys ruins buildings blocks houses terraces town survey ring ring_survey ring_heights ring_rivers ring_woods "
-            "ring_world ring_z layers".split())
+            "ring_world ring_z layers quay".split())
 
 
 class Dirs(namedtuple("Dirs", "game images maps src charts textures")):
@@ -196,7 +196,7 @@ def build(name, s, dirs, exists=os.path.exists, roughness=None, pixels=GROUND_PI
         + (grade + flags(s.get("rail_brushes"), dirs, "rail_brushes") if s.get("rails_grade") else []) + [
         "--texture", "%s/ground" % name, "--texture-span", str(pixels), str(pixels),
         "--water", terrain, "--water-texture", s.get("water") or "aces/water"] + (["--water-streams"] if s.get("water_streams") else [])
-        + (["--water-depth-map", img("water-depth")] if (s.get("terrain") or {}).get("water_depth") else []) + [
+        + (["--water-depth-map", img("water-depth")] if (s.get("terrain") or {}).get("water_depth") else []) + (["--quay", img("quay")] if s.get("quay") else []) + [
         "--key", "_tb_textures", "textures/%s;textures/aces;textures/common;textures/quake2" % name,
         "--key", "_tb_def", "external:../scripts/Aces.fgd", "--key", "message", s["name"], "--key", "games", "aces", "--key", "sky", "miramar",
         "--key", "ambient", "0.05", "--key", "fog_edge", "900", "--key", "fog_horizon", "4096 8192", "--key", "trace_epsilon", "0.01",
@@ -269,7 +269,7 @@ def build(name, s, dirs, exists=os.path.exists, roughness=None, pixels=GROUND_PI
         out = texture("ground-%s.jpg" % season)
         args = ["ground", img("heightmap"), out, "--size", str(size), str(size), "--z-range"] + z + flags(s.get("ground"), dirs, "ground") + [
             "--season", season, "--terrain", img("terrain"), "--front", img("front"), "--city", img("city"), "--pixels", str(pixels),
-            "--specularmap", out[:-4] + "_spec.jpg"]
+            "--specularmap", out[:-4] + "_spec.jpg"] + (["--quay", img("quay")] if s.get("quay") else [])
         if season == "summer":
             args += ["--normalmap", texture("ground_norm.jpg"), "--height-image", texture("ground_height.jpg"),
                      "--height-detail", str(s.get("detail") or HEIGHT_DETAIL), "--height-range"] + numbers(s.get("band"), HEIGHT_BAND) + [
