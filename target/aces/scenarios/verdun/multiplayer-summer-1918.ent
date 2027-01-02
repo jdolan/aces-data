@@ -13,9 +13,10 @@
 //   the Albatros B.II, which stands in for the two-seaters; the Rumpler C.IV; and the Gotha G.V, the Staaken
 //   R.VI and the AEG G.IV.
 //
-// Mission, War on the Western Front: the kite balloons, two to a team; two combat air patrols over the lines, each held for a
-// minute by the team with more aircraft in it; and the aerodromes, which a team bombs, as the Breguets of the French and the
-// Gothas of the Germans do, in pairs, with the fighters to escort them. They all count, 40 points ends the match.
+// Mission, War on the Western Front: the kite balloons, two to a team; the combat air patrols over the lines, each held for a minute by the
+// team with more aircraft in it; the aerodromes, which a team bombs; the bombers and the reconnaissance planes that each team
+// sends over, which it escorts home and the enemy shoots down; the batteries, each gun of which is shelled from the air; and
+// the supply lines, the lorries and trains. They all count, 100 points ends the match.
 //
 // The map is not the real Verdun: its front, which was drawn by hand, runs north and south east of the city, the French to its
 // west and the Germans to its east. The fields are named for those that flew there: the French at Vadelaincourt, Dugny, Souilly
@@ -26,10 +27,12 @@
 {
 	"classname" "worldspawn"
 	"message" "War on the Western Front: Summer 1918"
-	"objective_limit" "40"
-	"brief" "The balloons, the patrols and the airfields all count toward the match.
-Bring down the kite balloons, hold the combat air patrols and bomb the enemy's fields.
-The first team to 40 objective points wins. Kills count toward your score, not the objectives."
+	"objective_limit" "100"
+	"brief" "Summer 1918 over Verdun: the D.VII against the SPAD, and the Breguets and the Gothas at their work.
+The balloons, the patrols, the airfields, the bombers, the batteries and the supply lines all count toward the match.
+Bring down the kite balloons and hold the combat air patrols, bomb the enemy's fields and shell his batteries, escort your bombers and reconnaissance planes home and shoot down his, and destroy his lorries and trains.
+The first team to 100 objective points wins. Kills count toward your score, not the objectives."
+	"min_clients" "16"
 	"season" "summer"
 	"time" "15:00"
 	"sky" "clear"
@@ -43,7 +46,6 @@ The first team to 40 objective points wins. Kills count toward your score, not t
 	"cloud_seed" "1918"
 	"aces" "Rickenbacker Fonck Madon Becker Hantelmann"
 	"airmen" "airmen-france airmen-usa airmen-germany"
-	"min_clients" "16"
 }
 
 {
@@ -65,6 +67,27 @@ The first team to 40 objective points wins. Kills count toward your score, not t
 	"name" "Aerodrome Raid"
 	"points" "5"
 	"count" "2"
+}
+
+{
+	"classname" "func_objective"
+	"name" "Bomber Escort"
+	"points" "5"
+	"count" "4"
+}
+
+{
+	"classname" "func_objective"
+	"name" "Supply Line"
+	"points" "1"
+	"count" "12"
+}
+
+{
+	"classname" "func_objective"
+	"name" "Battery Raid"
+	"points" "2"
+	"count" "8"
 }
 
 {
@@ -1088,6 +1111,7 @@ The first team to 40 objective points wins. Kills count toward your score, not t
 	"count" "2"
 	"delay" "120"
 	"respawn" "300"
+	"objective" "Bomber Escort"
 }
 {
 	"classname" "info_waypoint"
@@ -1112,8 +1136,55 @@ The first team to 40 objective points wins. Kills count toward your score, not t
 	"count" "2"
 	"delay" "150"
 	"respawn" "300"
+	"objective" "Bomber Escort"
 }
 
+
+// The flights that each team flies that the scenario above does not have, by scripts/aces/matches.py
+
+{
+	"classname" "info_waypoint"
+	"targetname" "t1_breguet_14_2_spot"
+	"origin" "2118 675 1500"
+	"spawnflags" "2"
+	"wait" "60"
+	"points" "5"
+}
+
+{
+	"classname" "info_flight"
+	"name" "the Breguet sortie"
+	"aerodrome" "Souilly"
+	"target" "t1_breguet_14_2_spot"
+	"aircraft" "breguet-14"
+	"count" "1"
+	"delay" "150"
+	"respawn" "300"
+	"objective" "Bomber Escort"
+}
+
+{
+	"classname" "info_waypoint"
+	"targetname" "t2_rumpler_c4_3_spot"
+	"origin" "-1593 37 1500"
+	"spawnflags" "2"
+	"wait" "60"
+	"points" "5"
+}
+
+{
+	"classname" "info_flight"
+	"name" "the Rumpler sortie"
+	"aerodrome" "Spincourt"
+	"target" "t2_rumpler_c4_3_spot"
+	"aircraft" "rumpler-c4"
+	"count" "1"
+	"delay" "210"
+	"respawn" "300"
+	"objective" "Bomber Escort"
+}
+
+// The end of the flights by scripts/aces/matches.py
 
 // Imported from the parts that the scenario editor offers: the sun, the trees and the grass. They are this scenario's own.
 
@@ -1469,6 +1540,724 @@ The first team to 40 objective points wins. Kills count toward your score, not t
 }
 // The end of the machine guns along the front
 
+// The trucks and the trains, by src/tools/aces_traffic.py
+// the west line, from its end at west1
+{
+	"classname" "func_train_team1"
+	"objective" "Supply Line"
+	"consist" "jinty closed-rail-car closed-rail-car closed-rail-car closed-rail-car closed-rail-car closed-rail-car closed-rail-car closed-rail-car"
+	"origin" "-5903.1 -2040.6 261.3"
+	"angle" "322"
+	"target" "west2"
+}
+
+// the south-east line, from its end at south-east94
+{
+	"classname" "func_train_team2"
+	"objective" "Supply Line"
+	"consist" "jinty closed-rail-car closed-rail-car closed-rail-car closed-rail-car closed-rail-car closed-rail-car closed-rail-car closed-rail-car closed-rail-car"
+	"origin" "4186.1 -5306.3 232.1"
+	"angle" "167"
+	"target" "south-east35"
+}
+
+// the convoy from Vadelaincourt
+{
+	"classname" "func_vehicle_team1"
+	"objective" "Supply Line"
+	"vehicle" "liberty-truck"
+	"group" "convoy1_1"
+	"origin" "-4496.9 -3701.9 279.0"
+	"angle" "47"
+	"target" "r6f76"
+}
+{
+	"classname" "func_vehicle_team1"
+	"objective" "Supply Line"
+	"vehicle" "liberty-truck"
+	"group" "convoy1_1"
+	"origin" "-4506.5 -3712.1 279.9"
+	"angle" "47"
+	"target" "r6f76"
+}
+{
+	"classname" "func_vehicle_team1"
+	"objective" "Supply Line"
+	"vehicle" "liberty-truck"
+	"group" "convoy1_1"
+	"origin" "-4516.2 -3722.2 280.9"
+	"angle" "47"
+	"target" "r6f76"
+}
+{
+	"classname" "func_vehicle_team1"
+	"objective" "Supply Line"
+	"vehicle" "liberty-truck"
+	"group" "convoy1_1"
+	"origin" "-4525.8 -3732.4 281.9"
+	"angle" "47"
+	"target" "r6f76"
+}
+{
+	"classname" "func_vehicle_team1"
+	"objective" "Supply Line"
+	"vehicle" "liberty-truck"
+	"group" "convoy1_1"
+	"origin" "-4535.4 -3742.6 282.9"
+	"angle" "47"
+	"target" "r6f76"
+}
+{
+	"classname" "func_vehicle_team1"
+	"objective" "Supply Line"
+	"vehicle" "liberty-truck"
+	"group" "convoy1_1"
+	"origin" "-4545.0 -3752.7 283.9"
+	"angle" "47"
+	"target" "r6f76"
+}
+
+// the convoy from Dugny
+{
+	"classname" "func_vehicle_team1"
+	"objective" "Supply Line"
+	"vehicle" "liberty-truck"
+	"group" "convoy1_2"
+	"origin" "-2892.6 5223.4 253.6"
+	"angle" "45"
+	"target" "r9f37"
+}
+{
+	"classname" "func_vehicle_team1"
+	"objective" "Supply Line"
+	"vehicle" "liberty-truck"
+	"group" "convoy1_2"
+	"origin" "-2902.5 5213.4 252.8"
+	"angle" "45"
+	"target" "r9f37"
+}
+{
+	"classname" "func_vehicle_team1"
+	"objective" "Supply Line"
+	"vehicle" "liberty-truck"
+	"group" "convoy1_2"
+	"origin" "-2912.3 5203.4 252.1"
+	"angle" "45"
+	"target" "r9f37"
+}
+{
+	"classname" "func_vehicle_team1"
+	"objective" "Supply Line"
+	"vehicle" "liberty-truck"
+	"group" "convoy1_2"
+	"origin" "-2922.1 5193.5 251.4"
+	"angle" "45"
+	"target" "r9f37"
+}
+{
+	"classname" "func_vehicle_team1"
+	"objective" "Supply Line"
+	"vehicle" "liberty-truck"
+	"group" "convoy1_2"
+	"origin" "-2932.0 5183.5 250.6"
+	"angle" "45"
+	"target" "r9f37"
+}
+{
+	"classname" "func_vehicle_team1"
+	"objective" "Supply Line"
+	"vehicle" "liberty-truck"
+	"group" "convoy1_2"
+	"origin" "-2941.8 5173.5 249.9"
+	"angle" "45"
+	"target" "r9f37"
+}
+
+// the convoy from Brieulles
+{
+	"classname" "func_vehicle_team2"
+	"objective" "Supply Line"
+	"vehicle" "german-lorry"
+	"group" "convoy2_1"
+	"origin" "4757.6 3468.1 272.1"
+	"angle" "335"
+	"target" "r24f12"
+}
+{
+	"classname" "func_vehicle_team2"
+	"objective" "Supply Line"
+	"vehicle" "german-lorry"
+	"group" "convoy2_1"
+	"origin" "4744.9 3474.0 271.1"
+	"angle" "335"
+	"target" "r24f12"
+}
+{
+	"classname" "func_vehicle_team2"
+	"objective" "Supply Line"
+	"vehicle" "german-lorry"
+	"group" "convoy2_1"
+	"origin" "4732.2 3479.9 270.2"
+	"angle" "335"
+	"target" "r24f12"
+}
+{
+	"classname" "func_vehicle_team2"
+	"objective" "Supply Line"
+	"vehicle" "german-lorry"
+	"group" "convoy2_1"
+	"origin" "4719.5 3485.8 269.3"
+	"angle" "335"
+	"target" "r24f12"
+}
+{
+	"classname" "func_vehicle_team2"
+	"objective" "Supply Line"
+	"vehicle" "german-lorry"
+	"group" "convoy2_1"
+	"origin" "4706.8 3491.7 268.4"
+	"angle" "335"
+	"target" "r24f12"
+}
+{
+	"classname" "func_vehicle_team2"
+	"objective" "Supply Line"
+	"vehicle" "german-lorry"
+	"group" "convoy2_1"
+	"origin" "4694.1 3497.6 267.5"
+	"angle" "335"
+	"target" "r24f12"
+}
+
+// the convoy from Spincourt
+{
+	"classname" "func_vehicle_team2"
+	"objective" "Supply Line"
+	"vehicle" "german-lorry"
+	"group" "convoy2_2"
+	"origin" "2914.8 -4988.9 217.2"
+	"angle" "175"
+	"target" "r21f32"
+}
+{
+	"classname" "func_vehicle_team2"
+	"objective" "Supply Line"
+	"vehicle" "german-lorry"
+	"group" "convoy2_2"
+	"origin" "2928.8 -4990.1 218.6"
+	"angle" "175"
+	"target" "r21f32"
+}
+{
+	"classname" "func_vehicle_team2"
+	"objective" "Supply Line"
+	"vehicle" "german-lorry"
+	"group" "convoy2_2"
+	"origin" "2942.7 -4991.2 220.0"
+	"angle" "175"
+	"target" "r21f32"
+}
+{
+	"classname" "func_vehicle_team2"
+	"objective" "Supply Line"
+	"vehicle" "german-lorry"
+	"group" "convoy2_2"
+	"origin" "2956.7 -4992.3 221.4"
+	"angle" "175"
+	"target" "r21f32"
+}
+{
+	"classname" "func_vehicle_team2"
+	"objective" "Supply Line"
+	"vehicle" "german-lorry"
+	"group" "convoy2_2"
+	"origin" "2970.7 -4993.4 222.9"
+	"angle" "175"
+	"target" "r21f32"
+}
+{
+	"classname" "func_vehicle_team2"
+	"objective" "Supply Line"
+	"vehicle" "german-lorry"
+	"group" "convoy2_2"
+	"origin" "2984.6 -4994.6 224.3"
+	"angle" "175"
+	"target" "r21f32"
+}
+// The end of the trucks and the trains
+
+// The artillery, the anti-aircraft guns and the machine-gun nests of the map, from its part _guns.
+
+{
+	"classname" "func_artillery_team1"
+	"name" "Fleury heavy battery"
+	"model" "models/mapobjects/artillery/heavy-howitzer/heavy-howitzer.obj"
+	"origin" "1191 2014 1000"
+	"angle" "7"
+	"target" "fleury_heavy_battery_1"
+	"objective" "Battery Raid"
+}
+{
+	"classname" "func_artillery_team1"
+	"model" "models/mapobjects/artillery/heavy-howitzer/heavy-howitzer.obj"
+	"origin" "1193 1994 1000"
+	"angle" "7"
+	"target" "fleury_heavy_battery_4"
+	"objective" "Battery Raid"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "fleury_heavy_battery_1"
+	"team" "fleury_heavy_battery"
+	"origin" "2093 2437 1000"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "fleury_heavy_battery_2"
+	"team" "fleury_heavy_battery"
+	"origin" "2108 2318 1000"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "fleury_heavy_battery_3"
+	"team" "fleury_heavy_battery"
+	"origin" "2124 2199 1000"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "fleury_heavy_battery_4"
+	"team" "fleury_heavy_battery"
+	"origin" "2140 2080 1000"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "fleury_heavy_battery_5"
+	"team" "fleury_heavy_battery"
+	"origin" "2156 1961 1000"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "fleury_heavy_battery_6"
+	"team" "fleury_heavy_battery"
+	"origin" "2172 1842 1000"
+}
+
+{
+	"classname" "func_artillery_team1"
+	"name" "Souville battery"
+	"model" "models/mapobjects/artillery/field-howitzer/field-howitzer.obj"
+	"origin" "310 -353 1000"
+	"angle" "340"
+	"target" "souville_battery_1"
+	"objective" "Battery Raid"
+}
+{
+	"classname" "func_artillery_team1"
+	"model" "models/mapobjects/artillery/field-howitzer/field-howitzer.obj"
+	"origin" "303 -372 1000"
+	"angle" "340"
+	"target" "souville_battery_4"
+	"objective" "Battery Raid"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "souville_battery_1"
+	"team" "souville_battery"
+	"origin" "1305 -390 1000"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "souville_battery_2"
+	"team" "souville_battery"
+	"origin" "1265 -503 1000"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "souville_battery_3"
+	"team" "souville_battery"
+	"origin" "1224 -616 1000"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "souville_battery_4"
+	"team" "souville_battery"
+	"origin" "1184 -729 1000"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "souville_battery_5"
+	"team" "souville_battery"
+	"origin" "1144 -842 1000"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "souville_battery_6"
+	"team" "souville_battery"
+	"origin" "1103 -955 1000"
+}
+
+{
+	"classname" "func_artillery_team1"
+	"name" "Esnes battery"
+	"model" "models/mapobjects/artillery/field-howitzer/field-howitzer.obj"
+	"origin" "-1071 -2109 1000"
+	"angle" "298"
+	"target" "esnes_battery_1"
+	"objective" "Battery Raid"
+}
+{
+	"classname" "func_artillery_team1"
+	"model" "models/mapobjects/artillery/field-howitzer/field-howitzer.obj"
+	"origin" "-1084 -2124 1000"
+	"angle" "298"
+	"target" "esnes_battery_4"
+	"objective" "Battery Raid"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "esnes_battery_1"
+	"team" "esnes_battery"
+	"origin" "-392 -2780 1000"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "esnes_battery_2"
+	"team" "esnes_battery"
+	"origin" "-467 -2874 1000"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "esnes_battery_3"
+	"team" "esnes_battery"
+	"origin" "-542 -2968 1000"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "esnes_battery_4"
+	"team" "esnes_battery"
+	"origin" "-617 -3062 1000"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "esnes_battery_5"
+	"team" "esnes_battery"
+	"origin" "-692 -3155 1000"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "esnes_battery_6"
+	"team" "esnes_battery"
+	"origin" "-767 -3249 1000"
+}
+
+{
+	"classname" "func_artillery_team1"
+	"name" "Bethincourt battery"
+	"model" "models/mapobjects/artillery/field-howitzer/field-howitzer.obj"
+	"origin" "-2263 -3609 1000"
+	"angle" "321"
+	"target" "bethincourt_battery_1"
+	"objective" "Battery Raid"
+}
+{
+	"classname" "func_artillery_team1"
+	"model" "models/mapobjects/artillery/field-howitzer/field-howitzer.obj"
+	"origin" "-2276 -3625 1000"
+	"angle" "321"
+	"target" "bethincourt_battery_4"
+	"objective" "Battery Raid"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "bethincourt_battery_1"
+	"team" "bethincourt_battery"
+	"origin" "-1332 -3962 1000"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "bethincourt_battery_2"
+	"team" "bethincourt_battery"
+	"origin" "-1406 -4057 1000"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "bethincourt_battery_3"
+	"team" "bethincourt_battery"
+	"origin" "-1480 -4151 1000"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "bethincourt_battery_4"
+	"team" "bethincourt_battery"
+	"origin" "-1555 -4245 1000"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "bethincourt_battery_5"
+	"team" "bethincourt_battery"
+	"origin" "-1629 -4339 1000"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "bethincourt_battery_6"
+	"team" "bethincourt_battery"
+	"origin" "-1703 -4433 1000"
+}
+
+{
+	"classname" "func_artillery_team2"
+	"name" "Ornes battery"
+	"model" "models/mapobjects/artillery/field-howitzer/field-howitzer.obj"
+	"origin" "2577 3723 1000"
+	"angle" "187"
+	"target" "ornes_battery_1"
+	"objective" "Battery Raid"
+}
+{
+	"classname" "func_artillery_team2"
+	"model" "models/mapobjects/artillery/field-howitzer/field-howitzer.obj"
+	"origin" "2579 3703 1000"
+	"angle" "187"
+	"target" "ornes_battery_4"
+	"objective" "Battery Raid"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "ornes_battery_1"
+	"team" "ornes_battery"
+	"origin" "1595 3895 1000"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "ornes_battery_2"
+	"team" "ornes_battery"
+	"origin" "1611 3776 1000"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "ornes_battery_3"
+	"team" "ornes_battery"
+	"origin" "1627 3657 1000"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "ornes_battery_4"
+	"team" "ornes_battery"
+	"origin" "1643 3538 1000"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "ornes_battery_5"
+	"team" "ornes_battery"
+	"origin" "1659 3419 1000"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "ornes_battery_6"
+	"team" "ornes_battery"
+	"origin" "1675 3300 1000"
+}
+
+{
+	"classname" "func_artillery_team2"
+	"name" "Damvillers heavy battery"
+	"model" "models/mapobjects/artillery/heavy-howitzer/heavy-howitzer.obj"
+	"origin" "2285 422 1000"
+	"angle" "160"
+	"target" "damvillers_heavy_battery_1"
+	"objective" "Battery Raid"
+}
+{
+	"classname" "func_artillery_team2"
+	"model" "models/mapobjects/artillery/heavy-howitzer/heavy-howitzer.obj"
+	"origin" "2279 403 1000"
+	"angle" "160"
+	"target" "damvillers_heavy_battery_4"
+	"objective" "Battery Raid"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "damvillers_heavy_battery_1"
+	"team" "damvillers_heavy_battery"
+	"origin" "1492 1024 1000"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "damvillers_heavy_battery_2"
+	"team" "damvillers_heavy_battery"
+	"origin" "1451 911 1000"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "damvillers_heavy_battery_3"
+	"team" "damvillers_heavy_battery"
+	"origin" "1411 798 1000"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "damvillers_heavy_battery_4"
+	"team" "damvillers_heavy_battery"
+	"origin" "1371 685 1000"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "damvillers_heavy_battery_5"
+	"team" "damvillers_heavy_battery"
+	"origin" "1330 572 1000"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "damvillers_heavy_battery_6"
+	"team" "damvillers_heavy_battery"
+	"origin" "1290 459 1000"
+}
+
+{
+	"classname" "func_artillery_team2"
+	"name" "Azannes heavy battery"
+	"model" "models/mapobjects/artillery/heavy-howitzer/heavy-howitzer.obj"
+	"origin" "871 -2241 1000"
+	"angle" "141"
+	"target" "azannes_heavy_battery_1"
+	"objective" "Battery Raid"
+}
+{
+	"classname" "func_artillery_team2"
+	"model" "models/mapobjects/artillery/heavy-howitzer/heavy-howitzer.obj"
+	"origin" "858 -2257 1000"
+	"angle" "141"
+	"target" "azannes_heavy_battery_4"
+	"objective" "Battery Raid"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "azannes_heavy_battery_1"
+	"team" "azannes_heavy_battery"
+	"origin" "316 -1413 1000"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "azannes_heavy_battery_2"
+	"team" "azannes_heavy_battery"
+	"origin" "241 -1507 1000"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "azannes_heavy_battery_3"
+	"team" "azannes_heavy_battery"
+	"origin" "167 -1601 1000"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "azannes_heavy_battery_4"
+	"team" "azannes_heavy_battery"
+	"origin" "92 -1694 1000"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "azannes_heavy_battery_5"
+	"team" "azannes_heavy_battery"
+	"origin" "17 -1788 1000"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "azannes_heavy_battery_6"
+	"team" "azannes_heavy_battery"
+	"origin" "-57 -1882 1000"
+}
+
+{
+	"classname" "func_artillery_team2"
+	"name" "Romagne battery"
+	"model" "models/mapobjects/artillery/field-howitzer/field-howitzer.obj"
+	"origin" "-1007 -4601 1000"
+	"angle" "141"
+	"target" "romagne_battery_1"
+	"objective" "Battery Raid"
+}
+{
+	"classname" "func_artillery_team2"
+	"model" "models/mapobjects/artillery/field-howitzer/field-howitzer.obj"
+	"origin" "-1020 -4616 1000"
+	"angle" "141"
+	"target" "romagne_battery_4"
+	"objective" "Battery Raid"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "romagne_battery_1"
+	"team" "romagne_battery"
+	"origin" "-1567 -3776 1000"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "romagne_battery_2"
+	"team" "romagne_battery"
+	"origin" "-1642 -3871 1000"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "romagne_battery_3"
+	"team" "romagne_battery"
+	"origin" "-1716 -3965 1000"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "romagne_battery_4"
+	"team" "romagne_battery"
+	"origin" "-1790 -4059 1000"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "romagne_battery_5"
+	"team" "romagne_battery"
+	"origin" "-1865 -4153 1000"
+}
+{
+	"classname" "info_notnull"
+	"targetname" "romagne_battery_6"
+	"team" "romagne_battery"
+	"origin" "-1939 -4247 1000"
+}
+
+// The anti-aircraft guns
+
+{
+	"classname" "func_flak_team1"
+	"origin" "1270 2174 1000"
+	"angle" "7"
+}
+
+{
+	"classname" "func_flak_team1"
+	"origin" "301 -553 1000"
+	"angle" "321"
+}
+
+{
+	"classname" "func_flak_team1"
+	"origin" "-1733 -3098 1000"
+	"angle" "321"
+}
+
+{
+	"classname" "func_flak_team2"
+	"origin" "2684 2161 1000"
+	"angle" "187"
+}
+
+{
+	"classname" "func_flak_team2"
+	"origin" "1269 -1583 1000"
+	"angle" "141"
+}
+
+{
+	"classname" "func_flak_team2"
+	"origin" "-758 -4123 1000"
+	"angle" "141"
+}
+
 // Parked aircraft, placed by scripts/aces/place_parked_aircraft.py: do not edit between these lines.
 
 // Vadelaincourt
@@ -1704,127 +2493,3 @@ The first team to 40 objective points wins. Kills count toward your score, not t
 }
 
 // End of the parked aircraft.
-
-// The trucks and the trains, by src/tools/aces_traffic.py
-// the west line, from its end at west1
-{
-	"classname" "func_train_team1"
-	"consist" "jinty closed-rail-car closed-rail-car"
-	"origin" "-5936.1 -2014.6 262.1"
-	"angle" "322"
-	"target" "west2"
-}
-
-// the south-east line, from its end at south-east94
-{
-	"classname" "func_train_team2"
-	"consist" "jinty closed-rail-car closed-rail-car"
-	"origin" "5686.8 -4244.0 210.4"
-	"angle" "229"
-	"target" "south-east93"
-}
-
-// the convoy from Vadelaincourt
-{
-	"classname" "func_vehicle_team1"
-	"vehicle" "liberty-truck"
-	"group" "convoy1_1"
-	"origin" "-4563.6 -4031.8 311.0"
-	"angle" "172"
-	"target" "r6f86"
-}
-{
-	"classname" "func_vehicle_team1"
-	"vehicle" "liberty-truck"
-	"group" "convoy1_1"
-	"origin" "-4549.7 -4033.8 311.9"
-	"angle" "172"
-	"target" "r6f86"
-}
-{
-	"classname" "func_vehicle_team1"
-	"vehicle" "liberty-truck"
-	"group" "convoy1_1"
-	"origin" "-4535.9 -4035.8 312.8"
-	"angle" "172"
-	"target" "r6f86"
-}
-
-// the convoy from Dugny
-{
-	"classname" "func_vehicle_team1"
-	"vehicle" "liberty-truck"
-	"group" "convoy1_2"
-	"origin" "-3325.8 5037.5 236.4"
-	"angle" "38"
-	"target" "r9f45"
-}
-{
-	"classname" "func_vehicle_team1"
-	"vehicle" "liberty-truck"
-	"group" "convoy1_2"
-	"origin" "-3336.8 5028.8 236.1"
-	"angle" "38"
-	"target" "r9f45"
-}
-{
-	"classname" "func_vehicle_team1"
-	"vehicle" "liberty-truck"
-	"group" "convoy1_2"
-	"origin" "-3347.8 5020.2 235.8"
-	"angle" "38"
-	"target" "r9f45"
-}
-
-// the convoy from Brieulles
-{
-	"classname" "func_vehicle_team2"
-	"vehicle" "german-lorry"
-	"group" "convoy2_1"
-	"origin" "4608.4 3729.6 254.4"
-	"angle" "312"
-	"target" "r24f4"
-}
-{
-	"classname" "func_vehicle_team2"
-	"vehicle" "german-lorry"
-	"group" "convoy2_1"
-	"origin" "4599.0 3740.0 254.3"
-	"angle" "312"
-	"target" "r24f4"
-}
-{
-	"classname" "func_vehicle_team2"
-	"vehicle" "german-lorry"
-	"group" "convoy2_1"
-	"origin" "4589.7 3750.5 254.2"
-	"angle" "312"
-	"target" "r24f4"
-}
-
-// the convoy from Spincourt
-{
-	"classname" "func_vehicle_team2"
-	"vehicle" "german-lorry"
-	"group" "convoy2_2"
-	"origin" "2956.7 -4992.3 221.4"
-	"angle" "175"
-	"target" "r21f32"
-}
-{
-	"classname" "func_vehicle_team2"
-	"vehicle" "german-lorry"
-	"group" "convoy2_2"
-	"origin" "2970.7 -4993.4 222.9"
-	"angle" "175"
-	"target" "r21f32"
-}
-{
-	"classname" "func_vehicle_team2"
-	"vehicle" "german-lorry"
-	"group" "convoy2_2"
-	"origin" "2984.6 -4994.6 224.3"
-	"angle" "175"
-	"target" "r21f32"
-}
-// The end of the trucks and the trains

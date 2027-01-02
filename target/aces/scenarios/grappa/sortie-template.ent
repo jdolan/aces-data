@@ -2149,6 +2149,30 @@
 	"classname" "func_vehicle_team1"
 	"vehicle" "liberty-truck"
 	"group" "convoy1_1"
+	"origin" "-5654.1 -8410.8 153.5"
+	"angle" "181"
+	"target" "r2f14"
+}
+{
+	"classname" "func_vehicle_team1"
+	"vehicle" "liberty-truck"
+	"group" "convoy1_1"
+	"origin" "-5640.1 -8410.4 153.6"
+	"angle" "181"
+	"target" "r2f14"
+}
+{
+	"classname" "func_vehicle_team1"
+	"vehicle" "liberty-truck"
+	"group" "convoy1_1"
+	"origin" "-5626.1 -8410.1 153.7"
+	"angle" "181"
+	"target" "r2f14"
+}
+{
+	"classname" "func_vehicle_team1"
+	"vehicle" "liberty-truck"
+	"group" "convoy1_1"
 	"origin" "-5612.1 -8409.7 153.8"
 	"angle" "181"
 	"target" "r2f14"
@@ -2175,6 +2199,30 @@
 	"classname" "func_vehicle_team1"
 	"vehicle" "liberty-truck"
 	"group" "convoy1_2"
+	"origin" "8726.9 -8062.4 124.0"
+	"angle" "102"
+	"target" "r39f15"
+}
+{
+	"classname" "func_vehicle_team1"
+	"vehicle" "liberty-truck"
+	"group" "convoy1_2"
+	"origin" "8729.8 -8076.1 124.0"
+	"angle" "102"
+	"target" "r39f15"
+}
+{
+	"classname" "func_vehicle_team1"
+	"vehicle" "liberty-truck"
+	"group" "convoy1_2"
+	"origin" "8732.6 -8089.8 124.0"
+	"angle" "102"
+	"target" "r39f15"
+}
+{
+	"classname" "func_vehicle_team1"
+	"vehicle" "liberty-truck"
+	"group" "convoy1_2"
 	"origin" "8735.4 -8103.5 124.0"
 	"angle" "102"
 	"target" "r39f15"
@@ -2196,37 +2244,35 @@
 	"target" "r39f15"
 }
 
-// the convoy from Quero
-{
-	"classname" "func_vehicle_team2"
-	"vehicle" "german-lorry"
-	"group" "convoy2_1"
-	"origin" "4160.8 4452.4 247.7"
-	"angle" "280"
-	"target" "r27f12"
-}
-{
-	"classname" "func_vehicle_team2"
-	"vehicle" "german-lorry"
-	"group" "convoy2_1"
-	"origin" "4158.3 4466.2 247.9"
-	"angle" "280"
-	"target" "r27f12"
-}
-{
-	"classname" "func_vehicle_team2"
-	"vehicle" "german-lorry"
-	"group" "convoy2_1"
-	"origin" "4155.8 4479.9 248.2"
-	"angle" "280"
-	"target" "r27f12"
-}
-
 // the convoy from Segusino
 {
 	"classname" "func_vehicle_team2"
 	"vehicle" "german-lorry"
-	"group" "convoy2_2"
+	"group" "convoy2_1"
+	"origin" "6810.0 2372.3 170.8"
+	"angle" "180"
+	"target" "r34f3"
+}
+{
+	"classname" "func_vehicle_team2"
+	"vehicle" "german-lorry"
+	"group" "convoy2_1"
+	"origin" "6824.0 2372.3 170.8"
+	"angle" "180"
+	"target" "r34f3"
+}
+{
+	"classname" "func_vehicle_team2"
+	"vehicle" "german-lorry"
+	"group" "convoy2_1"
+	"origin" "6838.0 2372.3 170.8"
+	"angle" "180"
+	"target" "r34f3"
+}
+{
+	"classname" "func_vehicle_team2"
+	"vehicle" "german-lorry"
+	"group" "convoy2_1"
 	"origin" "6852.0 2372.3 170.8"
 	"angle" "180"
 	"target" "r34f3"
@@ -2234,7 +2280,7 @@
 {
 	"classname" "func_vehicle_team2"
 	"vehicle" "german-lorry"
-	"group" "convoy2_2"
+	"group" "convoy2_1"
 	"origin" "6866.0 2372.4 170.9"
 	"angle" "180"
 	"target" "r34f3"
@@ -2242,9 +2288,59 @@
 {
 	"classname" "func_vehicle_team2"
 	"vehicle" "german-lorry"
-	"group" "convoy2_2"
+	"group" "convoy2_1"
 	"origin" "6880.0 2372.4 170.9"
 	"angle" "180"
 	"target" "r34f3"
+}
+
+// the convoy from Alano
+{
+	"classname" "func_vehicle_team2"
+	"vehicle" "german-lorry"
+	"group" "convoy2_2"
+	"origin" "2232.5 3948.8 295.3"
+	"angle" "319"
+	"target" "r16f4"
+}
+{
+	"classname" "func_vehicle_team2"
+	"vehicle" "german-lorry"
+	"group" "convoy2_2"
+	"origin" "2222.0 3958.1 294.6"
+	"angle" "319"
+	"target" "r16f4"
+}
+{
+	"classname" "func_vehicle_team2"
+	"vehicle" "german-lorry"
+	"group" "convoy2_2"
+	"origin" "2211.5 3967.4 293.9"
+	"angle" "319"
+	"target" "r16f4"
+}
+{
+	"classname" "func_vehicle_team2"
+	"vehicle" "german-lorry"
+	"group" "convoy2_2"
+	"origin" "2201.0 3976.7 293.2"
+	"angle" "319"
+	"target" "r16f4"
+}
+{
+	"classname" "func_vehicle_team2"
+	"vehicle" "german-lorry"
+	"group" "convoy2_2"
+	"origin" "2190.5 3985.9 292.5"
+	"angle" "319"
+	"target" "r16f4"
+}
+{
+	"classname" "func_vehicle_team2"
+	"vehicle" "german-lorry"
+	"group" "convoy2_2"
+	"origin" "2180.0 3995.2 291.8"
+	"angle" "319"
+	"target" "r16f4"
 }
 // The end of the trucks and the trains

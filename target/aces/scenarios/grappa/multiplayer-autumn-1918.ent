@@ -10,9 +10,10 @@
 // - The Central Powers: the Albatros D.III and D.Va and the Pfalz D.III; the Albatros C.III; and the Gotha G.V, which stands
 //   in for Austria-Hungary's bombers.
 //
-// Mission, War on the Italian Front: the kite balloons, two to a team; two combat air patrols over the lines, each held for a
-// minute by the team with more aircraft in it; and the aerodromes, which a team bombs, as the flight of Capronis from Asolo,
-// the SVAs from Cornuda, the Gothas from Segusino and the two-seaters from Quero do. They all count, 40 points ends the match.
+// Mission, War on the Italian Front: the kite balloons, two to a team; the combat air patrols over the lines, each held for a minute by the
+// team with more aircraft in it; the aerodromes, which a team bombs; the bombers and the reconnaissance planes that each team
+// sends over, which it escorts home and the enemy shoots down; the batteries, each gun of which is shelled from the air; and
+// the supply lines, the lorries. They all count, 100 points ends the match.
 //
 // The map is Monte Grappa and the Piave about it: the front runs east from the Brenta over Grappa's northern ridges and Monte Tomba
 // to the Piave, and down the river, Italy and its allies to the south and Austria-Hungary and Germany to the north. The fields behind
@@ -24,24 +25,25 @@
 {
 	"classname" "worldspawn"
 	"message" "War on the Italian Front: Autumn 1918"
-	"objective_limit" "40"
-	"brief" "The balloons, the patrols and the airfields all count toward the match.
-Bring down the kite balloons, hold the combat air patrols and bomb the enemy's fields.
-The first team to 40 objective points wins. Kills count toward your score, not the objectives."
+	"objective_limit" "100"
+	"brief" "Autumn 1918 on Monte Grappa and the Piave: the last offensive, with the Capronis out by day.
+The balloons, the patrols, the airfields, the bombers, the batteries and the supply lines all count toward the match.
+Bring down the kite balloons and hold the combat air patrols, bomb the enemy's fields and shell his batteries, escort your bombers and reconnaissance planes home and shoot down his, and destroy his lorries.
+The first team to 100 objective points wins. Kills count toward your score, not the objectives."
+	"min_clients" "16"
 	"season" "autumn"
 	"time" "14:00"
+	"sky" "clear"
 	"wind_speed" "4"
 	"wind_angle" "270"
 	"wind_gust" "2"
 	"wind_turbulence" "1.1"
-	"sky" "clear"
 	"clouds" "0.45"
 	"cloud_base" "2300"
 	"cloud_top" "3000"
 	"cloud_seed" "1024"
 	"aces" "Piccio Locatelli Palli McEwen Brumowski Arigi Fiala"
 	"airmen" "airmen-italy airmen-britain airmen-austria"
-	"min_clients" "16"
 }
 
 {
@@ -63,6 +65,27 @@ The first team to 40 objective points wins. Kills count toward your score, not t
 	"name" "Aerodrome Raid"
 	"points" "5"
 	"count" "2"
+}
+
+{
+	"classname" "func_objective"
+	"name" "Bomber Escort"
+	"points" "5"
+	"count" "4"
+}
+
+{
+	"classname" "func_objective"
+	"name" "Supply Line"
+	"points" "1"
+	"count" "12"
+}
+
+{
+	"classname" "func_objective"
+	"name" "Battery Raid"
+	"points" "2"
+	"count" "8"
 }
 
 {
@@ -1113,6 +1136,7 @@ The first team to 40 objective points wins. Kills count toward your score, not t
 	"count" "1"
 	"delay" "150"
 	"respawn" "300"
+	"objective" "Bomber Escort"
 }
 {
 	"classname" "info_waypoint"
@@ -1153,6 +1177,7 @@ The first team to 40 objective points wins. Kills count toward your score, not t
 	"count" "2"
 	"delay" "90"
 	"respawn" "300"
+	"objective" "Bomber Escort"
 }
 {
 	"classname" "info_waypoint"
@@ -1186,6 +1211,7 @@ The first team to 40 objective points wins. Kills count toward your score, not t
 	"count" "2"
 	"delay" "150"
 	"respawn" "300"
+	"objective" "Bomber Escort"
 }
 {
 	"classname" "info_waypoint"
@@ -1240,6 +1266,7 @@ The first team to 40 objective points wins. Kills count toward your score, not t
 	"count" "2"
 	"delay" "210"
 	"respawn" "300"
+	"objective" "Bomber Escort"
 }
 
 
@@ -1569,6 +1596,7 @@ The first team to 40 objective points wins. Kills count toward your score, not t
 	"origin" "-8393 -388 1690"
 	"angle" "66"
 	"target" "col_caprile_battery_1"
+	"objective" "Battery Raid"
 }
 {
 	"classname" "func_artillery_team1"
@@ -1576,6 +1604,7 @@ The first team to 40 objective points wins. Kills count toward your score, not t
 	"origin" "-8374 -396 1690"
 	"angle" "66"
 	"target" "col_caprile_battery_4"
+	"objective" "Battery Raid"
 }
 {
 	"classname" "info_notnull"
@@ -1621,6 +1650,7 @@ The first team to 40 objective points wins. Kills count toward your score, not t
 	"origin" "-3321 695 1952"
 	"angle" "82"
 	"target" "pertica_heavy_battery_1"
+	"objective" "Battery Raid"
 }
 {
 	"classname" "func_artillery_team1"
@@ -1628,6 +1658,7 @@ The first team to 40 objective points wins. Kills count toward your score, not t
 	"origin" "-3301 693 1952"
 	"angle" "82"
 	"target" "pertica_heavy_battery_4"
+	"objective" "Battery Raid"
 }
 {
 	"classname" "info_notnull"
@@ -1673,6 +1704,7 @@ The first team to 40 objective points wins. Kills count toward your score, not t
 	"origin" "4022 -1059 702"
 	"angle" "79"
 	"target" "pederobba_battery_1"
+	"objective" "Battery Raid"
 }
 {
 	"classname" "func_artillery_team1"
@@ -1680,6 +1712,7 @@ The first team to 40 objective points wins. Kills count toward your score, not t
 	"origin" "4042 -1063 702"
 	"angle" "79"
 	"target" "pederobba_battery_4"
+	"objective" "Battery Raid"
 }
 {
 	"classname" "info_notnull"
@@ -1725,6 +1758,7 @@ The first team to 40 objective points wins. Kills count toward your score, not t
 	"origin" "4478 -2158 688"
 	"angle" "79"
 	"target" "onigo_heavy_battery_1"
+	"objective" "Battery Raid"
 }
 {
 	"classname" "func_artillery_team1"
@@ -1732,6 +1766,7 @@ The first team to 40 objective points wins. Kills count toward your score, not t
 	"origin" "4498 -2161 688"
 	"angle" "79"
 	"target" "onigo_heavy_battery_4"
+	"objective" "Battery Raid"
 }
 {
 	"classname" "info_notnull"
@@ -1777,6 +1812,7 @@ The first team to 40 objective points wins. Kills count toward your score, not t
 	"origin" "-7098 3630 1891"
 	"angle" "246"
 	"target" "cismon_battery_1"
+	"objective" "Battery Raid"
 }
 {
 	"classname" "func_artillery_team2"
@@ -1784,6 +1820,7 @@ The first team to 40 objective points wins. Kills count toward your score, not t
 	"origin" "-7079 3622 1891"
 	"angle" "246"
 	"target" "cismon_battery_4"
+	"objective" "Battery Raid"
 }
 {
 	"classname" "info_notnull"
@@ -1829,6 +1866,7 @@ The first team to 40 objective points wins. Kills count toward your score, not t
 	"origin" "-1417 5286 1691"
 	"angle" "262"
 	"target" "schievenin_heavy_battery_1"
+	"objective" "Battery Raid"
 }
 {
 	"classname" "func_artillery_team2"
@@ -1836,6 +1874,7 @@ The first team to 40 objective points wins. Kills count toward your score, not t
 	"origin" "-1397 5283 1691"
 	"angle" "262"
 	"target" "schievenin_heavy_battery_4"
+	"objective" "Battery Raid"
 }
 {
 	"classname" "info_notnull"
@@ -1881,6 +1920,7 @@ The first team to 40 objective points wins. Kills count toward your score, not t
 	"origin" "1404 2914 828"
 	"angle" "246"
 	"target" "alano_battery_1"
+	"objective" "Battery Raid"
 }
 {
 	"classname" "func_artillery_team2"
@@ -1888,6 +1928,7 @@ The first team to 40 objective points wins. Kills count toward your score, not t
 	"origin" "1423 2906 828"
 	"angle" "246"
 	"target" "alano_battery_4"
+	"objective" "Battery Raid"
 }
 {
 	"classname" "info_notnull"
@@ -1933,6 +1974,7 @@ The first team to 40 objective points wins. Kills count toward your score, not t
 	"origin" "5365 2762 673"
 	"angle" "259"
 	"target" "fener_heavy_battery_1"
+	"objective" "Battery Raid"
 }
 {
 	"classname" "func_artillery_team2"
@@ -1940,6 +1982,7 @@ The first team to 40 objective points wins. Kills count toward your score, not t
 	"origin" "5385 2759 673"
 	"angle" "259"
 	"target" "fener_heavy_battery_4"
+	"objective" "Battery Raid"
 }
 {
 	"classname" "info_notnull"
@@ -2077,6 +2120,232 @@ The first team to 40 objective points wins. Kills count toward your score, not t
 	"angle" "246"
 }
 // The end of the machine guns along the front
+
+// The trucks and the trains, by src/tools/aces_traffic.py
+// the convoy from Casoni
+{
+	"classname" "func_vehicle_team1"
+	"objective" "Supply Line"
+	"vehicle" "liberty-truck"
+	"group" "convoy1_1"
+	"origin" "-5654.1 -8410.8 153.5"
+	"angle" "181"
+	"target" "r2f14"
+}
+{
+	"classname" "func_vehicle_team1"
+	"objective" "Supply Line"
+	"vehicle" "liberty-truck"
+	"group" "convoy1_1"
+	"origin" "-5640.1 -8410.4 153.6"
+	"angle" "181"
+	"target" "r2f14"
+}
+{
+	"classname" "func_vehicle_team1"
+	"objective" "Supply Line"
+	"vehicle" "liberty-truck"
+	"group" "convoy1_1"
+	"origin" "-5626.1 -8410.1 153.7"
+	"angle" "181"
+	"target" "r2f14"
+}
+{
+	"classname" "func_vehicle_team1"
+	"objective" "Supply Line"
+	"vehicle" "liberty-truck"
+	"group" "convoy1_1"
+	"origin" "-5612.1 -8409.7 153.8"
+	"angle" "181"
+	"target" "r2f14"
+}
+{
+	"classname" "func_vehicle_team1"
+	"objective" "Supply Line"
+	"vehicle" "liberty-truck"
+	"group" "convoy1_1"
+	"origin" "-5598.1 -8409.3 153.9"
+	"angle" "181"
+	"target" "r2f14"
+}
+{
+	"classname" "func_vehicle_team1"
+	"objective" "Supply Line"
+	"vehicle" "liberty-truck"
+	"group" "convoy1_1"
+	"origin" "-5584.1 -8409.0 154.0"
+	"angle" "181"
+	"target" "r2f14"
+}
+
+// the convoy from Cornuda
+{
+	"classname" "func_vehicle_team1"
+	"objective" "Supply Line"
+	"vehicle" "liberty-truck"
+	"group" "convoy1_2"
+	"origin" "8726.9 -8062.4 124.0"
+	"angle" "102"
+	"target" "r39f15"
+}
+{
+	"classname" "func_vehicle_team1"
+	"objective" "Supply Line"
+	"vehicle" "liberty-truck"
+	"group" "convoy1_2"
+	"origin" "8729.8 -8076.1 124.0"
+	"angle" "102"
+	"target" "r39f15"
+}
+{
+	"classname" "func_vehicle_team1"
+	"objective" "Supply Line"
+	"vehicle" "liberty-truck"
+	"group" "convoy1_2"
+	"origin" "8732.6 -8089.8 124.0"
+	"angle" "102"
+	"target" "r39f15"
+}
+{
+	"classname" "func_vehicle_team1"
+	"objective" "Supply Line"
+	"vehicle" "liberty-truck"
+	"group" "convoy1_2"
+	"origin" "8735.4 -8103.5 124.0"
+	"angle" "102"
+	"target" "r39f15"
+}
+{
+	"classname" "func_vehicle_team1"
+	"objective" "Supply Line"
+	"vehicle" "liberty-truck"
+	"group" "convoy1_2"
+	"origin" "8738.3 -8117.3 124.0"
+	"angle" "102"
+	"target" "r39f15"
+}
+{
+	"classname" "func_vehicle_team1"
+	"objective" "Supply Line"
+	"vehicle" "liberty-truck"
+	"group" "convoy1_2"
+	"origin" "8741.1 -8131.0 124.0"
+	"angle" "102"
+	"target" "r39f15"
+}
+
+// the convoy from Segusino
+{
+	"classname" "func_vehicle_team2"
+	"objective" "Supply Line"
+	"vehicle" "german-lorry"
+	"group" "convoy2_1"
+	"origin" "6810.0 2372.3 170.8"
+	"angle" "180"
+	"target" "r34f3"
+}
+{
+	"classname" "func_vehicle_team2"
+	"objective" "Supply Line"
+	"vehicle" "german-lorry"
+	"group" "convoy2_1"
+	"origin" "6824.0 2372.3 170.8"
+	"angle" "180"
+	"target" "r34f3"
+}
+{
+	"classname" "func_vehicle_team2"
+	"objective" "Supply Line"
+	"vehicle" "german-lorry"
+	"group" "convoy2_1"
+	"origin" "6838.0 2372.3 170.8"
+	"angle" "180"
+	"target" "r34f3"
+}
+{
+	"classname" "func_vehicle_team2"
+	"objective" "Supply Line"
+	"vehicle" "german-lorry"
+	"group" "convoy2_1"
+	"origin" "6852.0 2372.3 170.8"
+	"angle" "180"
+	"target" "r34f3"
+}
+{
+	"classname" "func_vehicle_team2"
+	"objective" "Supply Line"
+	"vehicle" "german-lorry"
+	"group" "convoy2_1"
+	"origin" "6866.0 2372.4 170.9"
+	"angle" "180"
+	"target" "r34f3"
+}
+{
+	"classname" "func_vehicle_team2"
+	"objective" "Supply Line"
+	"vehicle" "german-lorry"
+	"group" "convoy2_1"
+	"origin" "6880.0 2372.4 170.9"
+	"angle" "180"
+	"target" "r34f3"
+}
+
+// the convoy from Alano
+{
+	"classname" "func_vehicle_team2"
+	"objective" "Supply Line"
+	"vehicle" "german-lorry"
+	"group" "convoy2_2"
+	"origin" "2232.5 3948.8 295.3"
+	"angle" "319"
+	"target" "r16f4"
+}
+{
+	"classname" "func_vehicle_team2"
+	"objective" "Supply Line"
+	"vehicle" "german-lorry"
+	"group" "convoy2_2"
+	"origin" "2222.0 3958.1 294.6"
+	"angle" "319"
+	"target" "r16f4"
+}
+{
+	"classname" "func_vehicle_team2"
+	"objective" "Supply Line"
+	"vehicle" "german-lorry"
+	"group" "convoy2_2"
+	"origin" "2211.5 3967.4 293.9"
+	"angle" "319"
+	"target" "r16f4"
+}
+{
+	"classname" "func_vehicle_team2"
+	"objective" "Supply Line"
+	"vehicle" "german-lorry"
+	"group" "convoy2_2"
+	"origin" "2201.0 3976.7 293.2"
+	"angle" "319"
+	"target" "r16f4"
+}
+{
+	"classname" "func_vehicle_team2"
+	"objective" "Supply Line"
+	"vehicle" "german-lorry"
+	"group" "convoy2_2"
+	"origin" "2190.5 3985.9 292.5"
+	"angle" "319"
+	"target" "r16f4"
+}
+{
+	"classname" "func_vehicle_team2"
+	"objective" "Supply Line"
+	"vehicle" "german-lorry"
+	"group" "convoy2_2"
+	"origin" "2180.0 3995.2 291.8"
+	"angle" "319"
+	"target" "r16f4"
+}
+// The end of the trucks and the trains
 
 // Parked aircraft, placed by scripts/aces/place_parked_aircraft.py: do not edit between these lines.
 
@@ -2313,109 +2582,3 @@ The first team to 40 objective points wins. Kills count toward your score, not t
 }
 
 // End of the parked aircraft.
-
-// The trucks and the trains, by src/tools/aces_traffic.py
-// the convoy from Casoni
-{
-	"classname" "func_vehicle_team1"
-	"vehicle" "liberty-truck"
-	"group" "convoy1_1"
-	"origin" "-5612.1 -8409.7 153.8"
-	"angle" "181"
-	"target" "r2f14"
-}
-{
-	"classname" "func_vehicle_team1"
-	"vehicle" "liberty-truck"
-	"group" "convoy1_1"
-	"origin" "-5598.1 -8409.3 153.9"
-	"angle" "181"
-	"target" "r2f14"
-}
-{
-	"classname" "func_vehicle_team1"
-	"vehicle" "liberty-truck"
-	"group" "convoy1_1"
-	"origin" "-5584.1 -8409.0 154.0"
-	"angle" "181"
-	"target" "r2f14"
-}
-
-// the convoy from Cornuda
-{
-	"classname" "func_vehicle_team1"
-	"vehicle" "liberty-truck"
-	"group" "convoy1_2"
-	"origin" "8735.4 -8103.5 124.0"
-	"angle" "102"
-	"target" "r39f15"
-}
-{
-	"classname" "func_vehicle_team1"
-	"vehicle" "liberty-truck"
-	"group" "convoy1_2"
-	"origin" "8738.3 -8117.3 124.0"
-	"angle" "102"
-	"target" "r39f15"
-}
-{
-	"classname" "func_vehicle_team1"
-	"vehicle" "liberty-truck"
-	"group" "convoy1_2"
-	"origin" "8741.1 -8131.0 124.0"
-	"angle" "102"
-	"target" "r39f15"
-}
-
-// the convoy from Quero
-{
-	"classname" "func_vehicle_team2"
-	"vehicle" "german-lorry"
-	"group" "convoy2_1"
-	"origin" "4160.8 4452.4 247.7"
-	"angle" "280"
-	"target" "r27f12"
-}
-{
-	"classname" "func_vehicle_team2"
-	"vehicle" "german-lorry"
-	"group" "convoy2_1"
-	"origin" "4158.3 4466.2 247.9"
-	"angle" "280"
-	"target" "r27f12"
-}
-{
-	"classname" "func_vehicle_team2"
-	"vehicle" "german-lorry"
-	"group" "convoy2_1"
-	"origin" "4155.8 4479.9 248.2"
-	"angle" "280"
-	"target" "r27f12"
-}
-
-// the convoy from Segusino
-{
-	"classname" "func_vehicle_team2"
-	"vehicle" "german-lorry"
-	"group" "convoy2_2"
-	"origin" "6852.0 2372.3 170.8"
-	"angle" "180"
-	"target" "r34f3"
-}
-{
-	"classname" "func_vehicle_team2"
-	"vehicle" "german-lorry"
-	"group" "convoy2_2"
-	"origin" "6866.0 2372.4 170.9"
-	"angle" "180"
-	"target" "r34f3"
-}
-{
-	"classname" "func_vehicle_team2"
-	"vehicle" "german-lorry"
-	"group" "convoy2_2"
-	"origin" "6880.0 2372.4 170.9"
-	"angle" "180"
-	"target" "r34f3"
-}
-// The end of the trucks and the trains
