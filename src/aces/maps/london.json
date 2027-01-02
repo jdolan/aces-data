@@ -34,14 +34,18 @@
   "houses": {"models": "$(GAME)/models/mapobjects/london", "docks": [-9000, -9000, 9000, 9000], "docks_class": "$(SRC)/london-docks.json",
   "civic": "$(SRC)/london-civic.json", "lanes": "$(GAME)/scenarios/london/_roads.ent"},
   "survey": "$(SRC)/london-survey.png",
-  "ring": {"cell": 281, "finest": 140, "growth": 2, "cap": 4096, "tolerance": [10, 80], "sky_box": 6000},
+  "ring": {"cell": 281, "finest": 140, "growth": 2, "cap": 4096, "tolerance": [10, 80], "sky_box": 6000, "zone_finest": 35},
+  "ring_water": true,
+  "ring_sea": {"ring_sea": "$(SRC)/london-sea.png", "ring_sea_level": -3.5, "ring_sea_depth": 30, "ring_sea_slope": 0.004, "ring_sea_beach": 0.6, "ring_sea_carve": true,
+               "ring_sea_zone_reach": 12000},
+  "ring_world": {"woods_sides": ["north", "south", "west"], "woods_sea_margin": 2500},
   "ring_heights": {"edge_reach": 500, "edge_carry": 300},
   "ring_rivers": {
-    "river_keep": [7, 8],
-    "river_widen": [7, 1.6],
-    "river_join": [6, 7, 5000],
-    "river_lake": [0, 1, 2, 3, 4],
-    "lake_length": 1200
+    "river_keep": [6],
+    "river_widen": [6, 1.6],
+    "river_lake": [0, 1, 2, 3, 4, 7],
+    "lake_length": 1200,
+    "river_sea": [5]
   },
   "keys": {"key": [["block_size", 1024]]}
 }

@@ -1,7 +1,7 @@
 [
-  {"name": "Bank", "at": [-1750, 1130], "radius": 330, "kinds": ["bank", "bank", "bank", "bank", "bank", "gothic-block"]},
-  {"name": "St Paul's", "at": [-2450, 1100], "radius": 380, "kinds": ["bank", "bank", "museum", "gothic-block", "bank"]},
-  {"name": "Whitehall", "at": [-4330, 120], "radius": 300, "kinds": ["government", "government", "government", "government", "museum", "hotel-de-ville"]},
-  {"name": "Westminster", "at": [-4450, -520], "radius": 300, "kinds": ["government", "government", "gothic-block", "gothic-block", "hotel-de-ville"]},
-  {"name": "Strand", "at": [-3600, 740], "radius": 300, "kinds": ["gothic-block", "gothic-block", "museum", "government"]}
+  {"name": "Bank", "at": [-4751.5, 1130], "radius": 330, "kinds": ["bank", "bank", "bank", "bank", "bank", "gothic-block"]},
+  {"name": "St Paul's", "at": [-5451.5, 1100], "radius": 380, "kinds": ["bank", "bank", "museum", "gothic-block", "bank"]},
+  {"name": "Whitehall", "at": [-7331.5, 120], "radius": 300, "kinds": ["government", "government", "government", "government", "museum", "hotel-de-ville"]},
+  {"name": "Westminster", "at": [-7451.5, -520], "radius": 300, "kinds": ["government", "government", "gothic-block", "gothic-block", "hotel-de-ville"]},
+  {"name": "Strand", "at": [-6601.5, 740], "radius": 300, "kinds": ["gothic-block", "gothic-block", "museum", "government"]}
 ]

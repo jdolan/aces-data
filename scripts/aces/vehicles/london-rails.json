@@ -5,6 +5,6 @@
 // so and does not stop. The tightest curve is 200 m, which the survey's lines take at the great junctions, where the usual 300 m would ease them by up to 80 m. The London Bridge line
 // climbs 5.1% over 200 m near (6737, -8400): the rule's 4% is a warning, and the grading step of the heightmap is for the climb, if there is one.
 { "lines": [
-  {"name": "kings-cross", "team": 1, "points": [[-4038.3, 4838.9], [-3485.3, 9000.0]], "radius": 200, "edge": 0},
-  {"name": "london-bridge", "team": 1, "points": [[-1501.4, 113.8], [7161.1, -8781.3]], "radius": 200, "edge": 0}
+  {"name": "kings-cross", "team": 1, "points": [[-7039.8, 4838.9], [-6486.8, 9000.0]], "radius": 200, "edge": 0},
+  {"name": "london-bridge", "team": 1, "points": [[-4502.9, 113.8], [4159.6, -8781.3]], "radius": 200, "edge": 0}
 ] }
