@@ -105,7 +105,8 @@ class DetailMapTest(unittest.TestCase):
         import json
         maps = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(HERE))), "src", "aces", "maps")
         got = {n: flow.paints_detail_map(json.load(open(os.path.join(maps, n + ".json"))), TOOLS) for n in ("cappy", "london")}
-        self.assertEqual(got, {"cappy": True, "london": False})
+        # London's ground is painted in tiles since its quay and shore presets run on a window (its bake writes textures/london/detail.png)
+        self.assertEqual(got, {"cappy": True, "london": True})
 
     def test_a_material_that_names_a_map_that_is_not_there_is_named(self):
         import tempfile
