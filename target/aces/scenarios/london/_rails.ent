@@ -1,10 +1,10 @@
 // london's railways, as chains of path_corner for the trains that run on them: one chain a line, in the order of the points file, from its
-// first end to its last, which a train runs both ways and turns round at the end of. Made by `terrainfu railnet london --points /Users/jdolan/Coding/aces-data-buildings/scripts/aces/vehicles/london-rails.json --images /Users/jdolan/Coding/aces-data-buildings/build/acemap-london --size 18000 --z-range -20 180 --aerodromes /Users/jdolan/Coding/aces-data-buildings/target/aces/scenarios/london/_aerodromes.ent --village-spur 0 --drawn /Users/jdolan/Coding/aces-data-buildings/build/acemap-london/london-rails.png --graded --ent /private/tmp/claude-1082/s/784610015228/scratchpad/lond/_rails.ent`: do not edit it, but its
+// first end to its last, which a train runs both ways and turns round at the end of. Made by `terrainfu railnet london --points scripts/aces/vehicles/london-rails.json --images build/acemap-london --size 18000 --z-range -20 180 --aerodromes target/aces/scenarios/london/_aerodromes.ent --keep-off --village-spur 0 --drawn build/acemap-london/london-rails.png --graded --ent target/aces/scenarios/london/_rails.ent`: do not edit it, but its
 // points file, and make it again. Corners stand no more than 100 units apart, and on a curve so that no chord lies
 // more than 0.35 unit from its arc. The game reads this whole, and not through the scenario overlay.
 //
-//   kings-cross  team 1    4.5 km    77 corners  worst grade 3.3% over 200 m, mean 0.9%, tightest curve 333, 5 road crossings
-//   london-bridge team 1   12.8 km   185 corners  worst grade 4.6% over 200 m, mean 0.9%, tightest curve 245, 10 road crossings
+//   kings-cross  team 1    4.5 km    77 corners  worst grade 2.7% over 200 m, mean 0.8%, tightest curve 333, 5 road crossings
+//   london-bridge team 1   12.8 km   185 corners  worst grade 3.9% over 200 m, mean 0.9%, tightest curve 245, 16 road crossings
 
 {
 	"classname" "path_corner"
@@ -19,7 +19,7 @@
 	"targetname" "kings-cross2"
 	"target" "kings-cross3"
 	"net" "rail"
-	"origin" "-7019.1 4872.8 30.8"
+	"origin" "-7019.1 4872.8 35.1"
 }
 
 {
@@ -27,7 +27,7 @@
 	"targetname" "kings-cross3"
 	"target" "kings-cross4"
 	"net" "rail"
-	"origin" "-7002.5 4897.8 33.2"
+	"origin" "-7002.5 4897.8 34.0"
 }
 
 {
@@ -35,7 +35,7 @@
 	"targetname" "kings-cross4"
 	"target" "kings-cross5"
 	"net" "rail"
-	"origin" "-6988.3 4924.2 33.7"
+	"origin" "-6988.3 4924.2 32.9"
 }
 
 {
@@ -43,7 +43,7 @@
 	"targetname" "kings-cross5"
 	"target" "kings-cross6"
 	"net" "rail"
-	"origin" "-6975.3 4951.2 30.5"
+	"origin" "-6975.3 4951.2 32.1"
 }
 
 {
@@ -51,7 +51,7 @@
 	"targetname" "kings-cross6"
 	"target" "kings-cross7"
 	"net" "rail"
-	"origin" "-6957.7 4987.2 31.1"
+	"origin" "-6957.7 4987.2 31.6"
 }
 
 {
@@ -59,7 +59,7 @@
 	"targetname" "kings-cross7"
 	"target" "kings-cross8"
 	"net" "rail"
-	"origin" "-6934.2 5031.3 31.7"
+	"origin" "-6934.2 5031.3 31.2"
 }
 
 {
@@ -67,7 +67,7 @@
 	"targetname" "kings-cross8"
 	"target" "kings-cross9"
 	"net" "rail"
-	"origin" "-6908.5 5074.3 30.3"
+	"origin" "-6908.5 5074.3 30.7"
 }
 
 {
@@ -115,7 +115,7 @@
 	"targetname" "kings-cross14"
 	"target" "kings-cross15"
 	"net" "rail"
-	"origin" "-6668.6 5400.3 32.9"
+	"origin" "-6668.6 5400.3 32.7"
 }
 
 {
@@ -123,7 +123,7 @@
 	"targetname" "kings-cross15"
 	"target" "kings-cross16"
 	"net" "rail"
-	"origin" "-6639.7 5441.2 32.0"
+	"origin" "-6639.7 5441.2 32.2"
 }
 
 {
@@ -131,7 +131,7 @@
 	"targetname" "kings-cross16"
 	"target" "kings-cross17"
 	"net" "rail"
-	"origin" "-6612.6 5483.2 30.5"
+	"origin" "-6612.6 5483.2 31.5"
 }
 
 {
@@ -139,7 +139,7 @@
 	"targetname" "kings-cross17"
 	"target" "kings-cross18"
 	"net" "rail"
-	"origin" "-6577.8 5538.1 32.8"
+	"origin" "-6577.8 5538.1 31.6"
 }
 
 {
@@ -147,7 +147,7 @@
 	"targetname" "kings-cross18"
 	"target" "kings-cross19"
 	"net" "rail"
-	"origin" "-6531.1 5609.1 31.7"
+	"origin" "-6531.1 5609.1 31.6"
 }
 
 {
@@ -155,7 +155,7 @@
 	"targetname" "kings-cross19"
 	"target" "kings-cross20"
 	"net" "rail"
-	"origin" "-6486.1 5681.2 32.5"
+	"origin" "-6486.1 5681.2 31.3"
 }
 
 {
@@ -163,7 +163,7 @@
 	"targetname" "kings-cross20"
 	"target" "kings-cross21"
 	"net" "rail"
-	"origin" "-6455.5 5732.9 29.5"
+	"origin" "-6455.5 5732.9 30.5"
 }
 
 {
@@ -171,7 +171,7 @@
 	"targetname" "kings-cross21"
 	"target" "kings-cross22"
 	"net" "rail"
-	"origin" "-6427.1 5785.8 31.6"
+	"origin" "-6427.1 5785.8 30.6"
 }
 
 {
@@ -179,7 +179,7 @@
 	"targetname" "kings-cross22"
 	"target" "kings-cross23"
 	"net" "rail"
-	"origin" "-6400.3 5839.5 30.3"
+	"origin" "-6400.3 5839.5 30.6"
 }
 
 {
@@ -187,7 +187,7 @@
 	"targetname" "kings-cross23"
 	"target" "kings-cross24"
 	"net" "rail"
-	"origin" "-6364.2 5916.5 29.5"
+	"origin" "-6364.2 5916.5 30.8"
 }
 
 {
@@ -195,7 +195,7 @@
 	"targetname" "kings-cross24"
 	"target" "kings-cross25"
 	"net" "rail"
-	"origin" "-6346.0 5957.6 31.3"
+	"origin" "-6346.0 5957.6 31.2"
 }
 
 {
@@ -203,7 +203,7 @@
 	"targetname" "kings-cross25"
 	"target" "kings-cross26"
 	"net" "rail"
-	"origin" "-6331.4 5994.8 31.5"
+	"origin" "-6331.4 5994.8 31.4"
 }
 
 {
@@ -211,7 +211,7 @@
 	"targetname" "kings-cross26"
 	"target" "kings-cross27"
 	"net" "rail"
-	"origin" "-6318.9 6032.9 31.1"
+	"origin" "-6318.9 6032.9 31.3"
 }
 
 {
@@ -219,7 +219,7 @@
 	"targetname" "kings-cross27"
 	"target" "kings-cross28"
 	"net" "rail"
-	"origin" "-6308.6 6071.5 31.5"
+	"origin" "-6308.6 6071.5 31.3"
 }
 
 {
@@ -235,7 +235,7 @@
 	"targetname" "kings-cross29"
 	"target" "kings-cross30"
 	"net" "rail"
-	"origin" "-6292.4 6155.0 30.3"
+	"origin" "-6292.4 6155.0 30.5"
 }
 
 {
@@ -275,7 +275,7 @@
 	"targetname" "kings-cross34"
 	"target" "kings-cross35"
 	"net" "rail"
-	"origin" "-6234.5 6361.5 33.2"
+	"origin" "-6234.5 6361.5 33.1"
 }
 
 {
@@ -291,7 +291,7 @@
 	"targetname" "kings-cross36"
 	"target" "kings-cross37"
 	"net" "rail"
-	"origin" "-6203.1 6445.8 33.6"
+	"origin" "-6203.1 6445.8 33.5"
 }
 
 {
@@ -299,7 +299,7 @@
 	"targetname" "kings-cross37"
 	"target" "kings-cross38"
 	"net" "rail"
-	"origin" "-6192.0 6484.3 33.7"
+	"origin" "-6192.0 6484.3 33.8"
 }
 
 {
@@ -307,7 +307,7 @@
 	"targetname" "kings-cross38"
 	"target" "kings-cross39"
 	"net" "rail"
-	"origin" "-6183.2 6523.3 34.4"
+	"origin" "-6183.2 6523.3 34.5"
 }
 
 {
@@ -331,7 +331,7 @@
 	"targetname" "kings-cross41"
 	"target" "kings-cross42"
 	"net" "rail"
-	"origin" "-6166.2 6657.1 31.9"
+	"origin" "-6166.2 6657.1 34.9"
 }
 
 {
@@ -339,7 +339,7 @@
 	"targetname" "kings-cross42"
 	"target" "kings-cross43"
 	"net" "rail"
-	"origin" "-6163.4 6712.1 34.8"
+	"origin" "-6163.4 6712.1 35.5"
 }
 
 {
@@ -355,7 +355,7 @@
 	"targetname" "kings-cross44"
 	"target" "kings-cross45"
 	"net" "rail"
-	"origin" "-6162.4 6842.1 35.8"
+	"origin" "-6162.4 6842.1 35.7"
 }
 
 {
@@ -363,7 +363,7 @@
 	"targetname" "kings-cross45"
 	"target" "kings-cross46"
 	"net" "rail"
-	"origin" "-6160.6 6892.1 34.5"
+	"origin" "-6160.6 6892.1 35.1"
 }
 
 {
@@ -371,7 +371,7 @@
 	"targetname" "kings-cross46"
 	"target" "kings-cross47"
 	"net" "rail"
-	"origin" "-6156.4 6941.9 35.0"
+	"origin" "-6156.4 6941.9 35.2"
 }
 
 {
@@ -379,7 +379,7 @@
 	"targetname" "kings-cross47"
 	"target" "kings-cross48"
 	"net" "rail"
-	"origin" "-6150.7 7001.7 36.3"
+	"origin" "-6150.7 7001.7 36.2"
 }
 
 {
@@ -403,7 +403,7 @@
 	"targetname" "kings-cross50"
 	"target" "kings-cross51"
 	"net" "rail"
-	"origin" "-6131.5 7286.1 36.5"
+	"origin" "-6131.5 7286.1 36.4"
 }
 
 {
@@ -427,7 +427,7 @@
 	"targetname" "kings-cross53"
 	"target" "kings-cross54"
 	"net" "rail"
-	"origin" "-6116.2 7570.7 38.7"
+	"origin" "-6116.2 7570.7 39.0"
 }
 
 {
@@ -435,7 +435,7 @@
 	"targetname" "kings-cross54"
 	"target" "kings-cross55"
 	"net" "rail"
-	"origin" "-6112.1 7665.7 41.0"
+	"origin" "-6112.1 7665.7 40.8"
 }
 
 {
@@ -459,7 +459,7 @@
 	"targetname" "kings-cross57"
 	"target" "kings-cross58"
 	"net" "rail"
-	"origin" "-6110.3 7890.7 38.7"
+	"origin" "-6110.3 7890.7 38.6"
 }
 
 {
@@ -467,7 +467,7 @@
 	"targetname" "kings-cross58"
 	"target" "kings-cross59"
 	"net" "rail"
-	"origin" "-6111.1 7945.7 37.9"
+	"origin" "-6111.1 7945.7 38.3"
 }
 
 {
@@ -475,7 +475,7 @@
 	"targetname" "kings-cross59"
 	"target" "kings-cross60"
 	"net" "rail"
-	"origin" "-6114.6 8000.6 37.7"
+	"origin" "-6114.6 8000.6 38.4"
 }
 
 {
@@ -499,7 +499,7 @@
 	"targetname" "kings-cross62"
 	"target" "kings-cross63"
 	"net" "rail"
-	"origin" "-6139.0 8194.1 42.1"
+	"origin" "-6139.0 8194.1 42.7"
 }
 
 {
@@ -507,7 +507,7 @@
 	"targetname" "kings-cross63"
 	"target" "kings-cross64"
 	"net" "rail"
-	"origin" "-6145.6 8233.6 44.5"
+	"origin" "-6145.6 8233.6 44.1"
 }
 
 {
@@ -515,7 +515,7 @@
 	"targetname" "kings-cross64"
 	"target" "kings-cross65"
 	"net" "rail"
-	"origin" "-6154.4 8272.6 45.8"
+	"origin" "-6154.4 8272.6 45.1"
 }
 
 {
@@ -523,7 +523,7 @@
 	"targetname" "kings-cross65"
 	"target" "kings-cross66"
 	"net" "rail"
-	"origin" "-6165.9 8310.9 46.5"
+	"origin" "-6165.9 8310.9 45.5"
 }
 
 {
@@ -531,7 +531,7 @@
 	"targetname" "kings-cross66"
 	"target" "kings-cross67"
 	"net" "rail"
-	"origin" "-6179.3 8348.6 44.5"
+	"origin" "-6179.3 8348.6 45.4"
 }
 
 {
@@ -539,7 +539,7 @@
 	"targetname" "kings-cross67"
 	"target" "kings-cross68"
 	"net" "rail"
-	"origin" "-6197.0 8395.4 44.4"
+	"origin" "-6197.0 8395.4 44.5"
 }
 
 {
@@ -547,7 +547,7 @@
 	"targetname" "kings-cross68"
 	"target" "kings-cross69"
 	"net" "rail"
-	"origin" "-6228.4 8474.4 40.5"
+	"origin" "-6228.4 8474.4 41.4"
 }
 
 {
@@ -563,7 +563,7 @@
 	"targetname" "kings-cross70"
 	"target" "kings-cross71"
 	"net" "rail"
-	"origin" "-6281.2 8604.1 39.5"
+	"origin" "-6281.2 8604.1 39.4"
 }
 
 {
@@ -634,7 +634,7 @@
 	"targetname" "london-bridge2"
 	"target" "london-bridge3"
 	"net" "rail"
-	"origin" "-4419.9 53.3 10.9"
+	"origin" "-4419.9 53.3 11.0"
 }
 
 {
@@ -642,7 +642,7 @@
 	"targetname" "london-bridge3"
 	"target" "london-bridge4"
 	"net" "rail"
-	"origin" "-4341.9 -1.0 6.9"
+	"origin" "-4341.9 -1.0 7.4"
 }
 
 {
@@ -890,7 +890,7 @@
 	"targetname" "london-bridge34"
 	"target" "london-bridge35"
 	"net" "rail"
-	"origin" "-1983.8 -1660.5 2.0"
+	"origin" "-1983.8 -1660.5 2.1"
 }
 
 {
@@ -930,7 +930,7 @@
 	"targetname" "london-bridge39"
 	"target" "london-bridge40"
 	"net" "rail"
-	"origin" "-1583.8 -1907.2 3.1"
+	"origin" "-1583.8 -1907.2 3.0"
 }
 
 {
@@ -946,7 +946,7 @@
 	"targetname" "london-bridge41"
 	"target" "london-bridge42"
 	"net" "rail"
-	"origin" "-1421.6 -2006.3 3.5"
+	"origin" "-1421.6 -2006.3 3.4"
 }
 
 {
@@ -1002,7 +1002,7 @@
 	"targetname" "london-bridge48"
 	"target" "london-bridge49"
 	"net" "rail"
-	"origin" "-1122.4 -2254.2 5.4"
+	"origin" "-1122.4 -2254.2 5.3"
 }
 
 {
@@ -1010,7 +1010,7 @@
 	"targetname" "london-bridge49"
 	"target" "london-bridge50"
 	"net" "rail"
-	"origin" "-1096.6 -2284.8 8.3"
+	"origin" "-1096.6 -2284.8 6.4"
 }
 
 {
@@ -1018,7 +1018,7 @@
 	"targetname" "london-bridge50"
 	"target" "london-bridge51"
 	"net" "rail"
-	"origin" "-1072.6 -2316.8 6.9"
+	"origin" "-1072.6 -2316.8 7.1"
 }
 
 {
@@ -1026,7 +1026,7 @@
 	"targetname" "london-bridge51"
 	"target" "london-bridge52"
 	"net" "rail"
-	"origin" "-1050.4 -2350.1 6.4"
+	"origin" "-1050.4 -2350.1 7.3"
 }
 
 {
@@ -1034,7 +1034,7 @@
 	"targetname" "london-bridge52"
 	"target" "london-bridge53"
 	"net" "rail"
-	"origin" "-1027.5 -2388.8 8.1"
+	"origin" "-1027.5 -2388.8 7.1"
 }
 
 {
@@ -1042,7 +1042,7 @@
 	"targetname" "london-bridge53"
 	"target" "london-bridge54"
 	"net" "rail"
-	"origin" "-1006.6 -2428.6 4.8"
+	"origin" "-1006.6 -2428.6 6.5"
 }
 
 {
@@ -1050,7 +1050,7 @@
 	"targetname" "london-bridge54"
 	"target" "london-bridge55"
 	"net" "rail"
-	"origin" "-984.6 -2473.5 7.8"
+	"origin" "-984.6 -2473.5 6.5"
 }
 
 {
@@ -1058,7 +1058,7 @@
 	"targetname" "london-bridge55"
 	"target" "london-bridge56"
 	"net" "rail"
-	"origin" "-955.6 -2537.2 5.2"
+	"origin" "-955.6 -2537.2 5.6"
 }
 
 {
@@ -1066,7 +1066,7 @@
 	"targetname" "london-bridge56"
 	"target" "london-bridge57"
 	"net" "rail"
-	"origin" "-922.1 -2609.9 5.3"
+	"origin" "-922.1 -2609.9 5.4"
 }
 
 {
@@ -1074,7 +1074,7 @@
 	"targetname" "london-bridge57"
 	"target" "london-bridge58"
 	"net" "rail"
-	"origin" "-886.5 -2681.6 7.4"
+	"origin" "-886.5 -2681.6 6.8"
 }
 
 {
@@ -1082,7 +1082,7 @@
 	"targetname" "london-bridge58"
 	"target" "london-bridge59"
 	"net" "rail"
-	"origin" "-852.0 -2748.1 6.7"
+	"origin" "-852.0 -2748.1 7.1"
 }
 
 {
@@ -1106,7 +1106,7 @@
 	"targetname" "london-bridge61"
 	"target" "london-bridge62"
 	"net" "rail"
-	"origin" "-727.6 -2965.0 8.5"
+	"origin" "-727.6 -2965.0 9.3"
 }
 
 {
@@ -1114,7 +1114,7 @@
 	"targetname" "london-bridge62"
 	"target" "london-bridge63"
 	"net" "rail"
-	"origin" "-689.3 -3035.2 12.8"
+	"origin" "-689.3 -3035.2 12.0"
 }
 
 {
@@ -1122,7 +1122,7 @@
 	"targetname" "london-bridge63"
 	"target" "london-bridge64"
 	"net" "rail"
-	"origin" "-659.7 -3087.4 12.5"
+	"origin" "-659.7 -3087.4 13.3"
 }
 
 {
@@ -1130,7 +1130,7 @@
 	"targetname" "london-bridge64"
 	"target" "london-bridge65"
 	"net" "rail"
-	"origin" "-627.9 -3138.2 14.2"
+	"origin" "-627.9 -3138.2 13.4"
 }
 
 {
@@ -1138,7 +1138,7 @@
 	"targetname" "london-bridge65"
 	"target" "london-bridge66"
 	"net" "rail"
-	"origin" "-593.8 -3187.7 13.2"
+	"origin" "-593.8 -3187.7 12.6"
 }
 
 {
@@ -1146,7 +1146,7 @@
 	"targetname" "london-bridge66"
 	"target" "london-bridge67"
 	"net" "rail"
-	"origin" "-557.8 -3235.6 11.7"
+	"origin" "-557.8 -3235.6 12.7"
 }
 
 {
@@ -1162,7 +1162,7 @@
 	"targetname" "london-bridge68"
 	"target" "london-bridge69"
 	"net" "rail"
-	"origin" "-477.4 -3331.3 16.4"
+	"origin" "-477.4 -3331.3 16.2"
 }
 
 {
@@ -1170,7 +1170,7 @@
 	"targetname" "london-bridge69"
 	"target" "london-bridge70"
 	"net" "rail"
-	"origin" "-433.8 -3379.5 18.4"
+	"origin" "-433.8 -3379.5 17.2"
 }
 
 {
@@ -1178,7 +1178,7 @@
 	"targetname" "london-bridge70"
 	"target" "london-bridge71"
 	"net" "rail"
-	"origin" "-398.9 -3415.4 17.3"
+	"origin" "-398.9 -3415.4 16.9"
 }
 
 {
@@ -1202,7 +1202,7 @@
 	"targetname" "london-bridge73"
 	"target" "london-bridge74"
 	"net" "rail"
-	"origin" "-284.5 -3512.1 10.1"
+	"origin" "-284.5 -3512.1 12.3"
 }
 
 {
@@ -1210,7 +1210,7 @@
 	"targetname" "london-bridge74"
 	"target" "london-bridge75"
 	"net" "rail"
-	"origin" "-243.4 -3540.7 10.3"
+	"origin" "-243.4 -3540.7 11.2"
 }
 
 {
@@ -1218,7 +1218,7 @@
 	"targetname" "london-bridge75"
 	"target" "london-bridge76"
 	"net" "rail"
-	"origin" "-197.3 -3570.7 11.0"
+	"origin" "-197.3 -3570.7 11.1"
 }
 
 {
@@ -1226,7 +1226,7 @@
 	"targetname" "london-bridge76"
 	"target" "london-bridge77"
 	"net" "rail"
-	"origin" "-121.6 -3619.4 11.1"
+	"origin" "-121.6 -3619.4 11.7"
 }
 
 {
@@ -1234,7 +1234,7 @@
 	"targetname" "london-bridge77"
 	"target" "london-bridge78"
 	"net" "rail"
-	"origin" "-42.4 -3671.8 11.8"
+	"origin" "-42.4 -3671.8 11.9"
 }
 
 {
@@ -1242,7 +1242,7 @@
 	"targetname" "london-bridge78"
 	"target" "london-bridge79"
 	"net" "rail"
-	"origin" "36.4 -3724.8 11.0"
+	"origin" "36.4 -3724.8 11.7"
 }
 
 {
@@ -1250,7 +1250,7 @@
 	"targetname" "london-bridge79"
 	"target" "london-bridge80"
 	"net" "rail"
-	"origin" "114.8 -3778.6 9.7"
+	"origin" "114.8 -3778.6 10.3"
 }
 
 {
@@ -1266,7 +1266,7 @@
 	"targetname" "london-bridge81"
 	"target" "london-bridge82"
 	"net" "rail"
-	"origin" "272.5 -3884.6 10.3"
+	"origin" "272.5 -3884.6 9.3"
 }
 
 {
@@ -1274,7 +1274,7 @@
 	"targetname" "london-bridge82"
 	"target" "london-bridge83"
 	"net" "rail"
-	"origin" "351.1 -3937.8 7.8"
+	"origin" "351.1 -3937.8 8.1"
 }
 
 {
@@ -1282,7 +1282,7 @@
 	"targetname" "london-bridge83"
 	"target" "london-bridge84"
 	"net" "rail"
-	"origin" "429.3 -3991.8 8.1"
+	"origin" "429.3 -3991.8 7.9"
 }
 
 {
@@ -1290,7 +1290,7 @@
 	"targetname" "london-bridge84"
 	"target" "london-bridge85"
 	"net" "rail"
-	"origin" "469.7 -4021.3 8.9"
+	"origin" "469.7 -4021.3 8.5"
 }
 
 {
@@ -1298,7 +1298,7 @@
 	"targetname" "london-bridge85"
 	"target" "london-bridge86"
 	"net" "rail"
-	"origin" "497.3 -4042.8 9.2"
+	"origin" "497.3 -4042.8 8.6"
 }
 
 {
@@ -1306,7 +1306,7 @@
 	"targetname" "london-bridge86"
 	"target" "london-bridge87"
 	"net" "rail"
-	"origin" "516.3 -4059.1 8.0"
+	"origin" "516.3 -4059.1 8.5"
 }
 
 {
@@ -1314,7 +1314,7 @@
 	"targetname" "london-bridge87"
 	"target" "london-bridge88"
 	"net" "rail"
-	"origin" "534.3 -4076.4 7.5"
+	"origin" "534.3 -4076.4 8.5"
 }
 
 {
@@ -1322,7 +1322,7 @@
 	"targetname" "london-bridge88"
 	"target" "london-bridge89"
 	"net" "rail"
-	"origin" "551.0 -4095.0 9.0"
+	"origin" "551.0 -4095.0 8.5"
 }
 
 {
@@ -1330,7 +1330,7 @@
 	"targetname" "london-bridge89"
 	"target" "london-bridge90"
 	"net" "rail"
-	"origin" "566.0 -4115.0 9.5"
+	"origin" "566.0 -4115.0 8.4"
 }
 
 {
@@ -1338,7 +1338,7 @@
 	"targetname" "london-bridge90"
 	"target" "london-bridge91"
 	"net" "rail"
-	"origin" "578.9 -4136.4 8.4"
+	"origin" "578.9 -4136.4 8.1"
 }
 
 {
@@ -1346,7 +1346,7 @@
 	"targetname" "london-bridge91"
 	"target" "london-bridge92"
 	"net" "rail"
-	"origin" "589.6 -4158.9 7.1"
+	"origin" "589.6 -4158.9 8.0"
 }
 
 {
@@ -1354,7 +1354,7 @@
 	"targetname" "london-bridge92"
 	"target" "london-bridge93"
 	"net" "rail"
-	"origin" "598.0 -4182.5 6.7"
+	"origin" "598.0 -4182.5 8.0"
 }
 
 {
@@ -1362,7 +1362,7 @@
 	"targetname" "london-bridge93"
 	"target" "london-bridge94"
 	"net" "rail"
-	"origin" "604.0 -4206.8 7.5"
+	"origin" "604.0 -4206.8 8.3"
 }
 
 {
@@ -1370,7 +1370,7 @@
 	"targetname" "london-bridge94"
 	"target" "london-bridge95"
 	"net" "rail"
-	"origin" "608.0 -4231.4 8.4"
+	"origin" "608.0 -4231.4 8.8"
 }
 
 {
@@ -1378,7 +1378,7 @@
 	"targetname" "london-bridge95"
 	"target" "london-bridge96"
 	"net" "rail"
-	"origin" "610.2 -4256.3 10.0"
+	"origin" "610.2 -4256.3 9.4"
 }
 
 {
@@ -1386,7 +1386,7 @@
 	"targetname" "london-bridge96"
 	"target" "london-bridge97"
 	"net" "rail"
-	"origin" "610.6 -4286.3 11.2"
+	"origin" "610.6 -4286.3 9.8"
 }
 
 {
@@ -1394,7 +1394,7 @@
 	"targetname" "london-bridge97"
 	"target" "london-bridge98"
 	"net" "rail"
-	"origin" "608.7 -4316.2 11.0"
+	"origin" "608.7 -4316.2 9.9"
 }
 
 {
@@ -1402,7 +1402,7 @@
 	"targetname" "london-bridge98"
 	"target" "london-bridge99"
 	"net" "rail"
-	"origin" "604.7 -4346.0 9.8"
+	"origin" "604.7 -4346.0 9.7"
 }
 
 {
@@ -1410,7 +1410,7 @@
 	"targetname" "london-bridge99"
 	"target" "london-bridge100"
 	"net" "rail"
-	"origin" "598.8 -4375.4 8.7"
+	"origin" "598.8 -4375.4 9.2"
 }
 
 {
@@ -1418,7 +1418,7 @@
 	"targetname" "london-bridge100"
 	"target" "london-bridge101"
 	"net" "rail"
-	"origin" "590.1 -4409.3 8.8"
+	"origin" "590.1 -4409.3 9.0"
 }
 
 {
@@ -1442,7 +1442,7 @@
 	"targetname" "london-bridge103"
 	"target" "london-bridge104"
 	"net" "rail"
-	"origin" "555.6 -4524.2 10.4"
+	"origin" "555.6 -4524.2 10.3"
 }
 
 {
@@ -1458,7 +1458,7 @@
 	"targetname" "london-bridge105"
 	"target" "london-bridge106"
 	"net" "rail"
-	"origin" "545.1 -4578.1 10.3"
+	"origin" "545.1 -4578.1 10.6"
 }
 
 {
@@ -1474,7 +1474,7 @@
 	"targetname" "london-bridge107"
 	"target" "london-bridge108"
 	"net" "rail"
-	"origin" "542.3 -4628.0 11.8"
+	"origin" "542.3 -4628.0 11.3"
 }
 
 {
@@ -1490,7 +1490,7 @@
 	"targetname" "london-bridge109"
 	"target" "london-bridge110"
 	"net" "rail"
-	"origin" "547.7 -4677.7 11.1"
+	"origin" "547.7 -4677.7 11.4"
 }
 
 {
@@ -1498,7 +1498,7 @@
 	"targetname" "london-bridge110"
 	"target" "london-bridge111"
 	"net" "rail"
-	"origin" "553.2 -4702.1 11.4"
+	"origin" "553.2 -4702.1 11.2"
 }
 
 {
@@ -1506,7 +1506,7 @@
 	"targetname" "london-bridge111"
 	"target" "london-bridge112"
 	"net" "rail"
-	"origin" "560.4 -4726.0 11.2"
+	"origin" "560.4 -4726.0 10.9"
 }
 
 {
@@ -1514,7 +1514,7 @@
 	"targetname" "london-bridge112"
 	"target" "london-bridge113"
 	"net" "rail"
-	"origin" "569.5 -4749.3 9.9"
+	"origin" "569.5 -4749.3 10.5"
 }
 
 {
@@ -1522,7 +1522,7 @@
 	"targetname" "london-bridge113"
 	"target" "london-bridge114"
 	"net" "rail"
-	"origin" "580.5 -4771.7 9.3"
+	"origin" "580.5 -4771.7 10.4"
 }
 
 {
@@ -1538,7 +1538,7 @@
 	"targetname" "london-bridge115"
 	"target" "london-bridge116"
 	"net" "rail"
-	"origin" "607.3 -4813.9 11.1"
+	"origin" "607.3 -4813.9 10.7"
 }
 
 {
@@ -1562,7 +1562,7 @@
 	"targetname" "london-bridge118"
 	"target" "london-bridge119"
 	"net" "rail"
-	"origin" "668.9 -4879.3 11.4"
+	"origin" "668.9 -4879.3 11.5"
 }
 
 {
@@ -1570,7 +1570,7 @@
 	"targetname" "london-bridge119"
 	"target" "london-bridge120"
 	"net" "rail"
-	"origin" "692.1 -4898.2 12.5"
+	"origin" "692.1 -4898.2 12.4"
 }
 
 {
@@ -1578,7 +1578,7 @@
 	"targetname" "london-bridge120"
 	"target" "london-bridge121"
 	"net" "rail"
-	"origin" "720.4 -4918.8 15.5"
+	"origin" "720.4 -4918.8 13.4"
 }
 
 {
@@ -1586,7 +1586,7 @@
 	"targetname" "london-bridge121"
 	"target" "london-bridge122"
 	"net" "rail"
-	"origin" "753.8 -4940.8 14.1"
+	"origin" "753.8 -4940.8 14.2"
 }
 
 {
@@ -1594,7 +1594,7 @@
 	"targetname" "london-bridge122"
 	"target" "london-bridge123"
 	"net" "rail"
-	"origin" "796.0 -4967.6 15.2"
+	"origin" "796.0 -4967.6 15.1"
 }
 
 {
@@ -1610,7 +1610,7 @@
 	"targetname" "london-bridge124"
 	"target" "london-bridge125"
 	"net" "rail"
-	"origin" "908.3 -5042.6 21.5"
+	"origin" "908.3 -5042.6 19.0"
 }
 
 {
@@ -1618,7 +1618,7 @@
 	"targetname" "london-bridge125"
 	"target" "london-bridge126"
 	"net" "rail"
-	"origin" "960.8 -5080.9 19.4"
+	"origin" "960.8 -5080.9 20.3"
 }
 
 {
@@ -1626,7 +1626,7 @@
 	"targetname" "london-bridge126"
 	"target" "london-bridge127"
 	"net" "rail"
-	"origin" "1037.5 -5136.9 21.2"
+	"origin" "1037.5 -5136.9 21.8"
 }
 
 {
@@ -1634,7 +1634,7 @@
 	"targetname" "london-bridge127"
 	"target" "london-bridge128"
 	"net" "rail"
-	"origin" "1114.9 -5192.0 21.9"
+	"origin" "1114.9 -5192.0 22.2"
 }
 
 {
@@ -1642,7 +1642,7 @@
 	"targetname" "london-bridge128"
 	"target" "london-bridge129"
 	"net" "rail"
-	"origin" "1167.5 -5230.3 20.3"
+	"origin" "1167.5 -5230.3 20.9"
 }
 
 {
@@ -1650,7 +1650,7 @@
 	"targetname" "london-bridge129"
 	"target" "london-bridge130"
 	"net" "rail"
-	"origin" "1218.5 -5270.5 20.4"
+	"origin" "1218.5 -5270.5 19.6"
 }
 
 {
@@ -1658,7 +1658,7 @@
 	"targetname" "london-bridge130"
 	"target" "london-bridge131"
 	"net" "rail"
-	"origin" "1256.5 -5303.0 18.2"
+	"origin" "1256.5 -5303.0 18.4"
 }
 
 {
@@ -1666,7 +1666,7 @@
 	"targetname" "london-bridge131"
 	"target" "london-bridge132"
 	"net" "rail"
-	"origin" "1292.9 -5337.2 17.4"
+	"origin" "1292.9 -5337.2 17.9"
 }
 
 {
@@ -1674,7 +1674,7 @@
 	"targetname" "london-bridge132"
 	"target" "london-bridge133"
 	"net" "rail"
-	"origin" "1331.7 -5376.2 19.3"
+	"origin" "1331.7 -5376.2 18.3"
 }
 
 {
@@ -1682,7 +1682,7 @@
 	"targetname" "london-bridge133"
 	"target" "london-bridge134"
 	"net" "rail"
-	"origin" "1365.6 -5413.0 19.9"
+	"origin" "1365.6 -5413.0 19.2"
 }
 
 {
@@ -1690,7 +1690,7 @@
 	"targetname" "london-bridge134"
 	"target" "london-bridge135"
 	"net" "rail"
-	"origin" "1397.6 -5451.4 19.0"
+	"origin" "1397.6 -5451.4 19.5"
 }
 
 {
@@ -1698,7 +1698,7 @@
 	"targetname" "london-bridge135"
 	"target" "london-bridge136"
 	"net" "rail"
-	"origin" "1431.4 -5494.8 19.8"
+	"origin" "1431.4 -5494.8 19.7"
 }
 
 {
@@ -1706,7 +1706,7 @@
 	"targetname" "london-bridge136"
 	"target" "london-bridge137"
 	"net" "rail"
-	"origin" "1470.0 -5547.1 20.6"
+	"origin" "1470.0 -5547.1 20.4"
 }
 
 {
@@ -1714,7 +1714,7 @@
 	"targetname" "london-bridge137"
 	"target" "london-bridge138"
 	"net" "rail"
-	"origin" "1525.3 -5624.3 23.5"
+	"origin" "1525.3 -5624.3 22.3"
 }
 
 {
@@ -1722,7 +1722,7 @@
 	"targetname" "london-bridge138"
 	"target" "london-bridge139"
 	"net" "rail"
-	"origin" "1580.5 -5701.6 22.3"
+	"origin" "1580.5 -5701.6 22.5"
 }
 
 {
@@ -1738,7 +1738,7 @@
 	"targetname" "london-bridge140"
 	"target" "london-bridge141"
 	"net" "rail"
-	"origin" "1690.0 -5857.0 23.4"
+	"origin" "1690.0 -5857.0 23.7"
 }
 
 {
@@ -1762,7 +1762,7 @@
 	"targetname" "london-bridge143"
 	"target" "london-bridge144"
 	"net" "rail"
-	"origin" "1848.5 -6093.8 24.8"
+	"origin" "1848.5 -6093.8 25.0"
 }
 
 {
@@ -1770,7 +1770,7 @@
 	"targetname" "london-bridge144"
 	"target" "london-bridge145"
 	"net" "rail"
-	"origin" "1900.7 -6173.2 25.1"
+	"origin" "1900.7 -6173.2 25.6"
 }
 
 {
@@ -1778,7 +1778,7 @@
 	"targetname" "london-bridge145"
 	"target" "london-bridge146"
 	"net" "rail"
-	"origin" "1952.4 -6252.9 26.6"
+	"origin" "1952.4 -6252.9 27.1"
 }
 
 {
@@ -1786,7 +1786,7 @@
 	"targetname" "london-bridge146"
 	"target" "london-bridge147"
 	"net" "rail"
-	"origin" "2004.0 -6332.6 29.5"
+	"origin" "2004.0 -6332.6 29.8"
 }
 
 {
@@ -1826,7 +1826,7 @@
 	"targetname" "london-bridge151"
 	"target" "london-bridge152"
 	"net" "rail"
-	"origin" "2265.7 -6729.0 33.0"
+	"origin" "2265.7 -6729.0 33.2"
 }
 
 {
@@ -1858,7 +1858,7 @@
 	"targetname" "london-bridge155"
 	"target" "london-bridge156"
 	"net" "rail"
-	"origin" "2480.6 -7042.5 35.4"
+	"origin" "2480.6 -7042.5 35.2"
 }
 
 {
@@ -1866,7 +1866,7 @@
 	"targetname" "london-bridge156"
 	"target" "london-bridge157"
 	"net" "rail"
-	"origin" "2536.0 -7119.7 36.0"
+	"origin" "2536.0 -7119.7 35.8"
 }
 
 {
@@ -1874,7 +1874,7 @@
 	"targetname" "london-bridge157"
 	"target" "london-bridge158"
 	"net" "rail"
-	"origin" "2591.9 -7196.5 37.9"
+	"origin" "2591.9 -7196.5 37.4"
 }
 
 {
@@ -1882,7 +1882,7 @@
 	"targetname" "london-bridge158"
 	"target" "london-bridge159"
 	"net" "rail"
-	"origin" "2647.5 -7273.5 39.3"
+	"origin" "2647.5 -7273.5 38.9"
 }
 
 {
@@ -1922,7 +1922,7 @@
 	"targetname" "london-bridge163"
 	"target" "london-bridge164"
 	"net" "rail"
-	"origin" "2937.5 -7636.8 42.4"
+	"origin" "2937.5 -7636.8 42.3"
 }
 
 {
@@ -1938,7 +1938,7 @@
 	"targetname" "london-bridge165"
 	"target" "london-bridge166"
 	"net" "rail"
-	"origin" "3011.2 -7718.5 44.4"
+	"origin" "3011.2 -7718.5 44.8"
 }
 
 {
@@ -1946,7 +1946,7 @@
 	"targetname" "london-bridge166"
 	"target" "london-bridge167"
 	"net" "rail"
-	"origin" "3047.2 -7753.1 46.2"
+	"origin" "3047.2 -7753.1 45.6"
 }
 
 {
@@ -1954,7 +1954,7 @@
 	"targetname" "london-bridge167"
 	"target" "london-bridge168"
 	"net" "rail"
-	"origin" "3084.6 -7786.3 45.9"
+	"origin" "3084.6 -7786.3 46.0"
 }
 
 {
@@ -1962,7 +1962,7 @@
 	"targetname" "london-bridge168"
 	"target" "london-bridge169"
 	"net" "rail"
-	"origin" "3134.1 -7828.4 45.4"
+	"origin" "3134.1 -7828.4 46.1"
 }
 
 {
@@ -1970,7 +1970,7 @@
 	"targetname" "london-bridge169"
 	"target" "london-bridge170"
 	"net" "rail"
-	"origin" "3194.4 -7881.1 45.1"
+	"origin" "3194.4 -7881.1 45.3"
 }
 
 {
@@ -2002,7 +2002,7 @@
 	"targetname" "london-bridge173"
 	"target" "london-bridge174"
 	"net" "rail"
-	"origin" "3388.6 -8075.6 45.5"
+	"origin" "3388.6 -8075.6 45.7"
 }
 
 {
@@ -2010,7 +2010,7 @@
 	"targetname" "london-bridge174"
 	"target" "london-bridge175"
 	"net" "rail"
-	"origin" "3430.2 -8118.8 46.3"
+	"origin" "3430.2 -8118.8 45.6"
 }
 
 {
@@ -2018,7 +2018,7 @@
 	"targetname" "london-bridge175"
 	"target" "london-bridge176"
 	"net" "rail"
-	"origin" "3473.5 -8160.4 46.4"
+	"origin" "3473.5 -8160.4 45.8"
 }
 
 {
@@ -2026,7 +2026,7 @@
 	"targetname" "london-bridge176"
 	"target" "london-bridge177"
 	"net" "rail"
-	"origin" "3535.1 -8218.9 46.0"
+	"origin" "3535.1 -8218.9 45.1"
 }
 
 {
@@ -2034,7 +2034,7 @@
 	"targetname" "london-bridge177"
 	"target" "london-bridge178"
 	"net" "rail"
-	"origin" "3594.6 -8272.5 45.4"
+	"origin" "3594.6 -8272.5 44.9"
 }
 
 {
@@ -2042,7 +2042,7 @@
 	"targetname" "london-bridge178"
 	"target" "london-bridge179"
 	"net" "rail"
-	"origin" "3665.8 -8335.4 46.9"
+	"origin" "3665.8 -8335.4 47.1"
 }
 
 {
@@ -2050,7 +2050,7 @@
 	"targetname" "london-bridge179"
 	"target" "london-bridge180"
 	"net" "rail"
-	"origin" "3737.7 -8397.5 50.8"
+	"origin" "3737.7 -8397.5 50.7"
 }
 
 {
@@ -2058,7 +2058,7 @@
 	"targetname" "london-bridge180"
 	"target" "london-bridge181"
 	"net" "rail"
-	"origin" "3810.1 -8459.0 54.3"
+	"origin" "3810.1 -8459.0 54.2"
 }
 
 {
@@ -2066,7 +2066,7 @@
 	"targetname" "london-bridge181"
 	"target" "london-bridge182"
 	"net" "rail"
-	"origin" "3882.0 -8521.1 54.4"
+	"origin" "3882.0 -8521.1 55.2"
 }
 
 {
@@ -2074,7 +2074,7 @@
 	"targetname" "london-bridge182"
 	"target" "london-bridge183"
 	"net" "rail"
-	"origin" "3952.8 -8584.5 58.6"
+	"origin" "3952.8 -8584.5 53.2"
 }
 
 {
@@ -2082,7 +2082,7 @@
 	"targetname" "london-bridge183"
 	"target" "london-bridge184"
 	"net" "rail"
-	"origin" "4022.0 -8649.5 57.9"
+	"origin" "4022.0 -8649.5 49.6"
 }
 
 {
@@ -2090,12 +2090,12 @@
 	"targetname" "london-bridge184"
 	"target" "london-bridge185"
 	"net" "rail"
-	"origin" "4090.7 -8715.2 57.1"
+	"origin" "4090.7 -8715.2 45.9"
 }
 
 {
 	"classname" "path_corner"
 	"targetname" "london-bridge185"
 	"net" "rail"
-	"origin" "4155.0 -8778.1 59.2"
+	"origin" "4155.0 -8778.1 42.4"
 }
