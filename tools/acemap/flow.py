@@ -105,7 +105,7 @@ def paints_detail_map(settings, tools):
     finally:
         sys.path.remove(tools)
     preset = g.season_preset(g.PRESETS[(settings.get("ground") or {}).get("preset", "picardy")], "summer")
-    return not g.unwindowed(preset)
+    return not g.unwindowed(preset) and not any(k in preset for k in getattr(g, "NO_DETAIL_MAP", ()))
 
 
 def missing_detail_map(material, name, textures):
