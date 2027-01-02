@@ -1,0 +1,19 @@
+{
+	diffusemap test/ring
+	variant summer
+	roughness 1
+	footsteps grass
+	{
+		texture aces/aerial_grass_detail
+		blend zero one_minus_src_color
+		scale.s 4266.667
+		scale.t 4266.667
+	}
+	{
+		texture aces/aerial_grass_detail
+		blend zero one_minus_src_color
+		scale.s 43392
+		scale.t 43392
+		fade 15 50
+	}
+}
