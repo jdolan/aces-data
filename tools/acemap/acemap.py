@@ -32,7 +32,15 @@ import layers  # noqa: E402
 import options  # noqa: E402
 
 ROOT = os.path.normpath(os.path.join(HERE, "..", ".."))
-DEFAULT_TOOLS = os.path.normpath(os.path.join(ROOT, "..", "quetoo", "src", "tools"))
+def default_tools():
+    """quetoo's src/tools beside this tree: a worktree `aces-data-<x>` finds `quetoo-<x>`, the twin made for it, and any other tree finds `quetoo`; ACEMAP_TOOLS overrides."""
+    if os.environ.get("ACEMAP_TOOLS"):
+        return os.path.abspath(os.environ["ACEMAP_TOOLS"])
+    twin = os.path.basename(ROOT).replace("aces-data", "quetoo", 1) if os.path.basename(ROOT).startswith("aces-data-") else "quetoo"
+    return os.path.normpath(os.path.join(ROOT, "..", twin, "src", "tools"))
+
+
+DEFAULT_TOOLS = default_tools()
 
 
 class BuildError(Exception):
@@ -68,6 +76,7 @@ def own(args):
     raise BuildError("acemap has no %r" % args[0])
 
 
+RING_WATER_ALLOWED = 20.0  # the hectares of painted water in a border that no water brush is over, that a build lets pass (ringcheck.py)
 PAINTED = None  # told of each picture of the grounds the moment it is in place: set by main, for quemap's early start
 
 
@@ -249,6 +258,16 @@ def main(argv=None):
         if bsp:
             bsp.start(sys.stderr)  # a run that was never to paint the summer pair compiles at its end
             bsp.finish(sys.stderr)
+        if wanted is None and settings.get("ring_water") and os.path.exists(os.path.join(work, name + "-world-terrain.png")):
+            # no water painted in the border without a water brush over it (ringcheck.py)
+            import ringcheck
+            total, found = ringcheck.check(output, os.path.join(work, name + "-world-terrain.png"), name, settings["size"], flow.RING_SIZE,
+                                           settings.get("water") or "aces/water", os.path.join(work, name + "-ringcheck.png"))
+            print("acemap %s: ringcheck: %.0f ha of painted water in the border with no water over it" % (name, total), file=sys.stderr)
+            for ha, x0, x1, y0, y1 in found[:8]:
+                print("acemap %s:   %4.0f ha  x %d .. %d  y %d .. %d" % (name, ha, x0, x1, y0, y1), file=sys.stderr)
+            if total > RING_WATER_ALLOWED or (found and found[0][0] > max(RING_WATER_ALLOWED / 5.0, 1.0)):
+                raise BuildError("water is painted in the border without a water brush over it: see above and %s-ringcheck.png in the run's folder" % name)
         if not wanted or any(n == "grounds" or n.startswith("ground-") for n in wanted):
             mat = os.path.join(dirs.textures or os.path.join(game, "textures"), name, "ground.mat")
             absent = flow.missing_detail_map(open(mat).read(), name, dirs.textures or os.path.join(game, "textures")) if os.path.exists(mat) else None
