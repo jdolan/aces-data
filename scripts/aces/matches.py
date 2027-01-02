@@ -37,7 +37,7 @@ OBJECTIVES = [
     ('Combat Patrol', 5, 10),
     ('Aerodrome Raid', 5, 2),
     ('Bomber Escort', 5, 4),
-    ('Supply Line', 5, 6),
+    ('Supply Line', 1, 12),
     ('Battery Raid', 2, 8),
 ]
 
@@ -59,8 +59,15 @@ ENDING = ('The first team to %d objective points wins. Kills count toward your s
 
 BRIEF = """%s
 The balloons, the patrols, the airfields, the bombers, the batteries and the supply lines all count toward the match.
-Bring down the kite balloons and hold the combat air patrols, bomb the enemy's fields and shell his batteries, escort your bombers and reconnaissance planes home and shoot down his, and destroy his lorries, trains and tows.
+Bring down the kite balloons and hold the combat air patrols, bomb the enemy's fields and shell his batteries, escort your bombers and reconnaissance planes home and shoot down his, and destroy his %s.
 %s"""
+
+
+def supply(front):
+    """What the map's supply line is made of, as words: the lorries that every map has, and its trains and its tows where it has them."""
+    traffic = read(os.path.join(SCENARIOS, front, '_traffic.ent'))
+    things = ['lorries'] + (['trains'] if 'func_train_team' in traffic else []) + (['tows'] if 'func_vessel_team' in traffic else [])
+    return ', '.join(things[:-1]) + ' and ' + things[-1] if len(things) > 1 else things[0]
 
 
 def sink(lead, flights):
@@ -82,7 +89,7 @@ SINKS = {
         'Autumn 1918 in the Argonne: the Americans have come, and the Meuse and the Aire valley are theirs to cross.',
         {1: [('recon', 'breguet-14')], 2: [('recon', 'rumpler-c4')]}),
     'cappy/multiplayer-winter-1917': sink(
-        'Winter 1917 on the Somme: the Germans have gone back to the Hindenburg Line, and the short days are flown low.',
+        'Winter 1917 on the Somme: the Germans are going back to the Hindenburg Line, and the short days are flown low.',
         {1: [('bomber', 'caudron-g4'), ('recon', 'sopwith-strutter')], 2: [('bomber', 'aeg-g4')]}),
     'flanders/multiplayer-spring-1918': sink(
         'Spring 1918 over the Ypres salient: the German offensive is on, and every squadron is in the air.',
@@ -117,7 +124,7 @@ VERDUN_1916 = """// Verdun, winter 1916: a scenario on verdun.
 // Mission, War on the Western Front: the kite balloons, two to a team; the combat air patrols over the lines, each held for a
 // minute by the team with more aircraft in it; the aerodromes, which a team bombs; the bombers and the reconnaissance planes that each
 // team sends over, which it escorts home and the enemy shoots down; the batteries, each gun of which is shelled from the air; and
-// the supply lines, the lorries, the trains and the tows. They all count, 100 points ends the match.
+// the supply lines, the {supply}. They all count, 100 points ends the match.
 //
 // The map is not the real Verdun: its front, which was drawn by hand, runs north and south east of the city, the French to its
 // west and the Germans to its east. The fields are named for those that flew there. The forward fields keep the fighters, and the
@@ -139,7 +146,7 @@ CAPPY_1916 = """// Cappy, summer 1916: a scenario on cappy.
 // Mission, War on the Western Front: the kite balloons, two to a team; the combat air patrols over the lines, each held for a
 // minute by the team with more aircraft in it; the aerodromes, which a team bombs; the bombers and the reconnaissance planes that each
 // team sends over, which it escorts home and the enemy shoots down; the batteries, each gun of which is shelled from the air; the
-// supply lines, the lorries, the trains and the tows on the Somme; and the river's. They all count, 100 points ends the match.
+// supply lines, the {supply}. They all count, 100 points ends the match.
 //
 // The front is painted once, as of the winter of 1917: this is the Somme, with its guns and its nests as of the summer of 1916. The overlay's
 // format is described in the aces game's README, under Scenarios.
@@ -185,12 +192,16 @@ SCENARIOS_TABLE = {
         'Summer 1917 over Ypres: the guns before the Third Battle, the Camel and the S.E.5a against the Albatros and the Pfalz.',
         {1: [('bomber', 'breguet-14'), ('recon', 'sopwith-strutter')], 2: [('bomber', 'aeg-g4'), ('recon', 'rumpler-c4')]},
         add={'f3': ['breguet-14']}),
-    'grappa/multiplayer-winter-1917': second(
-        'multiplayer-autumn-1918', 'multiplayer-winter-1917', 'War on the Italian Front: Winter 1917',
-        plain(1917, 'winter', 'Grappa', '', '// After Caporetto the Italians held the line of the Piave and Monte Grappa, and the Germans and the Austro-Hungarians, who had\n// broken them, came to the foot of the mountain; the first winter on it was flown by what each team could bring.\n//\n'),
-        'Winter 1917 on the Piave: after Caporetto the line holds at Monte Grappa, and both teams fly what they can bring.',
-        {1: [('bomber', 'caudron-g4'), ('recon', 'sopwith-strutter')], 2: [('bomber', 'aeg-g4'), ('recon', 'rumpler-c4')]},
-        add={'f2': ['caudron-g4'], 'g2': ['aeg-g4']}),
+    'grappa/multiplayer-winter-1918': second(
+        'multiplayer-autumn-1918', 'multiplayer-winter-1918', 'War on the Italian Front: Winter 1918',
+        plain(1918, 'winter', 'Grappa', '', '// After Caporetto the Italians held the line of the Piave and Monte Grappa, and the Germans and the Austro-Hungarians, who had\n// broken them, came to the foot of the mountain; the first winter on it was flown by what each team could bring, and the\n// Capronis, a dozen squadriglie of them, bombed by day.\n//\n'),
+        'Winter 1918 on the Piave: after Caporetto the line holds at Monte Grappa, and the Capronis bomb by day.',
+        {1: [('bomber', 'caproni-ca3'), ('recon', 'ansaldo-sva5')], 2: [('bomber', 'aeg-g4'), ('recon', 'rumpler-c4')]},
+        put={'air_1': 'sopwith-camel raf-se5a spad-s13', 'air_2': 'albatros-d5 albatros-d3 pfalz-d3',
+             'f1': 'spad-s13 raf-se5a', 'f2': 'caproni-ca3 spad-s13 sopwith-camel', 'f3': 'sopwith-camel sopwith-dolphin ansaldo-sva5',
+             'f4': 'sopwith-dolphin raf-se5a spad-s13',
+             'g1': 'albatros-d5 albatros-d3', 'g2': 'rumpler-c4 aeg-g4 albatros-d5', 'g3': 'pfalz-d3 albatros-d3',
+             'g4': 'fokker-dr1 albatros-d5 gotha-g5'}),
     'st-mihiel/multiplayer-summer-1917': second(
         'multiplayer-autumn-1918', 'multiplayer-summer-1917', 'War on the Western Front: Summer 1917',
         plain(1917, 'summer', 'St-Mihiel', '', '// The St-Mihiel salient was a quiet front in the summer of 1917: the SPADs and the Nieuports flew over it against the Albatros D.V,\n// and the Breguets and the AEGs went out when there was something to bomb.\n//\n'),
@@ -369,7 +380,7 @@ def build(base, year, spec, sink):
     ws = next(b for b in BLOCK.findall(text) if '"worldspawn"' in b)
     old = keys(ws)
     new = dict(classname='worldspawn', message=spec['title'], objective_limit=LIMIT)
-    new['brief'] = BRIEF % (spec['lead'], ENDING)
+    new['brief'] = BRIEF % (spec['lead'], supply(spec['front']), ENDING)
     weather = spec.get('weather')
     given = keys(next(b for b in BLOCK.findall(weather if weather else year) if '"worldspawn"' in b))
     given.update(spec['world'])
@@ -446,7 +457,7 @@ def build(base, year, spec, sink):
 MISSION = """// Mission, %s: the kite balloons, two to a team; the combat air patrols over the lines, each held for a minute by the
 // team with more aircraft in it; the aerodromes, which a team bombs; the bombers and the reconnaissance planes that each team
 // sends over, which it escorts home and the enemy shoots down; the batteries, each gun of which is shelled from the air; and
-// the supply lines, the lorries, the trains and the tows. They all count, %d points ends the match.
+// the supply lines, the %s. They all count, %d points ends the match.
 //
 """
 
@@ -454,10 +465,10 @@ MISSION = """// Mission, %s: the kite balloons, two to a team; the combat air pa
 def header(text, spec):
     """The comment that heads the scenario: its own, for a second, and the sink's with its mission paragraph written again."""
     if spec.get('header'):
-        return spec['header'].rstrip('\n') + '\n\n'
+        return spec['header'].replace('{supply}', supply(spec['front'])).rstrip('\n') + '\n\n'
     head = text[:text.index('{')].rstrip('\n') + '\n\n'
     front = 'the Italian Front' if 'Italian' in head else 'the Western Front'
-    para = MISSION % ('War on ' + front, LIMIT)
+    para = MISSION % ('War on ' + front, supply(spec['front']), LIMIT)
     new, n = re.subn(r'(?ms)^// Mission, War on the (?:Western|Italian) Front.*?^//\n', lambda m: para, head, count=1)
     if not n:
         new, n = re.subn(r'(?ms)^// Mission objectives that would suit.*?^//\n', lambda m: para, head, count=1)

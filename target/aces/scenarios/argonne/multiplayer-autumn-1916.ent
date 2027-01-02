@@ -13,7 +13,7 @@
 	"objective_limit" "100"
 	"brief" "Autumn 1916 in the Argonne: the Albatros D.I has come to the Jagdstaffeln, and the Nieuport 17 and the SPAD S.VII meet it.
 The balloons, the patrols, the airfields, the bombers, the batteries and the supply lines all count toward the match.
-Bring down the kite balloons and hold the combat air patrols, bomb the enemy's fields and shell his batteries, escort your bombers and reconnaissance planes home and shoot down his, and destroy his lorries, trains and tows.
+Bring down the kite balloons and hold the combat air patrols, bomb the enemy's fields and shell his batteries, escort your bombers and reconnaissance planes home and shoot down his, and destroy his lorries and trains.
 The first team to 100 objective points wins. Kills count toward your score, not the objectives."
 	"min_clients" "16"
 	"season" "autumn"
@@ -62,8 +62,8 @@ The first team to 100 objective points wins. Kills count toward your score, not 
 {
 	"classname" "func_objective"
 	"name" "Supply Line"
-	"points" "5"
-	"count" "6"
+	"points" "1"
+	"count" "12"
 }
 
 {
@@ -1506,23 +1506,50 @@ The first team to 100 objective points wins. Kills count toward your score, not 
 {
 	"classname" "func_train_team1"
 	"objective" "Supply Line"
-	"consist" "jinty closed-rail-car closed-rail-car"
-	"origin" "1949.8 -8830.2 211.0"
-	"angle" "91"
-	"target" "south2"
+	"consist" "jinty closed-rail-car closed-rail-car closed-rail-car closed-rail-car closed-rail-car closed-rail-car closed-rail-car closed-rail-car"
+	"origin" "1868.8 -8521.9 209.3"
+	"angle" "112"
+	"target" "south10"
 }
 
 // the north line, from its end at north1
 {
 	"classname" "func_train_team2"
 	"objective" "Supply Line"
-	"consist" "jinty closed-rail-car closed-rail-car"
-	"origin" "8836.0 4986.0 281.0"
+	"consist" "jinty closed-rail-car closed-rail-car closed-rail-car closed-rail-car closed-rail-car closed-rail-car closed-rail-car closed-rail-car closed-rail-car closed-rail-car closed-rail-car closed-rail-car"
+	"origin" "8786.5 4936.5 279.5"
 	"angle" "225"
 	"target" "north2"
 }
 
 // the convoy from Les Islettes
+{
+	"classname" "func_vehicle_team1"
+	"objective" "Supply Line"
+	"vehicle" "liberty-truck"
+	"group" "convoy1_1"
+	"origin" "973.8 -2340.4 184.0"
+	"angle" "112"
+	"target" "r31f34"
+}
+{
+	"classname" "func_vehicle_team1"
+	"objective" "Supply Line"
+	"vehicle" "liberty-truck"
+	"group" "convoy1_1"
+	"origin" "979.1 -2353.4 184.0"
+	"angle" "112"
+	"target" "r31f34"
+}
+{
+	"classname" "func_vehicle_team1"
+	"objective" "Supply Line"
+	"vehicle" "liberty-truck"
+	"group" "convoy1_1"
+	"origin" "984.3 -2366.3 184.0"
+	"angle" "112"
+	"target" "r31f34"
+}
 {
 	"classname" "func_vehicle_team1"
 	"objective" "Supply Line"
@@ -1557,30 +1584,84 @@ The first team to 100 objective points wins. Kills count toward your score, not 
 	"objective" "Supply Line"
 	"vehicle" "liberty-truck"
 	"group" "convoy1_2"
-	"origin" "5460.7 -7773.1 226.0"
-	"angle" "62"
-	"target" "r45f13"
+	"origin" "5587.1 -7725.0 221.1"
+	"angle" "7"
+	"target" "r45f10"
 }
 {
 	"classname" "func_vehicle_team1"
 	"objective" "Supply Line"
 	"vehicle" "liberty-truck"
 	"group" "convoy1_2"
-	"origin" "5454.2 -7785.4 226.6"
-	"angle" "62"
-	"target" "r45f13"
+	"origin" "5573.2 -7726.7 221.7"
+	"angle" "7"
+	"target" "r45f10"
 }
 {
 	"classname" "func_vehicle_team1"
 	"objective" "Supply Line"
 	"vehicle" "liberty-truck"
 	"group" "convoy1_2"
-	"origin" "5447.7 -7797.8 227.2"
-	"angle" "62"
-	"target" "r45f13"
+	"origin" "5559.3 -7728.4 222.3"
+	"angle" "7"
+	"target" "r45f10"
+}
+{
+	"classname" "func_vehicle_team1"
+	"objective" "Supply Line"
+	"vehicle" "liberty-truck"
+	"group" "convoy1_2"
+	"origin" "5545.4 -7730.1 222.9"
+	"angle" "7"
+	"target" "r45f10"
+}
+{
+	"classname" "func_vehicle_team1"
+	"objective" "Supply Line"
+	"vehicle" "liberty-truck"
+	"group" "convoy1_2"
+	"origin" "5531.5 -7731.8 223.5"
+	"angle" "7"
+	"target" "r45f10"
+}
+{
+	"classname" "func_vehicle_team1"
+	"objective" "Supply Line"
+	"vehicle" "liberty-truck"
+	"group" "convoy1_2"
+	"origin" "5517.6 -7733.5 224.1"
+	"angle" "7"
+	"target" "r45f10"
 }
 
 // the convoy from Binarville
+{
+	"classname" "func_vehicle_team2"
+	"objective" "Supply Line"
+	"vehicle" "german-lorry"
+	"group" "convoy2_1"
+	"origin" "-413.9 1698.5 178.5"
+	"angle" "285"
+	"target" "r22f10"
+}
+{
+	"classname" "func_vehicle_team2"
+	"objective" "Supply Line"
+	"vehicle" "german-lorry"
+	"group" "convoy2_1"
+	"origin" "-417.6 1712.0 178.5"
+	"angle" "285"
+	"target" "r22f10"
+}
+{
+	"classname" "func_vehicle_team2"
+	"objective" "Supply Line"
+	"vehicle" "german-lorry"
+	"group" "convoy2_1"
+	"origin" "-421.3 1725.5 178.4"
+	"angle" "285"
+	"target" "r22f10"
+}
 {
 	"classname" "func_vehicle_team2"
 	"objective" "Supply Line"
@@ -1615,27 +1696,54 @@ The first team to 100 objective points wins. Kills count toward your score, not 
 	"objective" "Supply Line"
 	"vehicle" "german-lorry"
 	"group" "convoy2_2"
-	"origin" "-3877.8 7557.1 172.9"
-	"angle" "79"
-	"target" "r12f5"
+	"origin" "-3901.0 7849.8 171.2"
+	"angle" "134"
+	"target" "r10f2"
 }
 {
 	"classname" "func_vehicle_team2"
 	"objective" "Supply Line"
 	"vehicle" "german-lorry"
 	"group" "convoy2_2"
-	"origin" "-3880.5 7543.4 174.0"
-	"angle" "79"
-	"target" "r12f5"
+	"origin" "-3891.3 7839.8 171.5"
+	"angle" "134"
+	"target" "r10f2"
 }
 {
 	"classname" "func_vehicle_team2"
 	"objective" "Supply Line"
 	"vehicle" "german-lorry"
 	"group" "convoy2_2"
-	"origin" "-3883.2 7529.6 175.2"
-	"angle" "79"
-	"target" "r12f5"
+	"origin" "-3881.5 7829.7 171.9"
+	"angle" "134"
+	"target" "r10f2"
+}
+{
+	"classname" "func_vehicle_team2"
+	"objective" "Supply Line"
+	"vehicle" "german-lorry"
+	"group" "convoy2_2"
+	"origin" "-3871.8 7819.6 172.2"
+	"angle" "134"
+	"target" "r10f2"
+}
+{
+	"classname" "func_vehicle_team2"
+	"objective" "Supply Line"
+	"vehicle" "german-lorry"
+	"group" "convoy2_2"
+	"origin" "-3862.1 7809.5 172.5"
+	"angle" "134"
+	"target" "r10f2"
+}
+{
+	"classname" "func_vehicle_team2"
+	"objective" "Supply Line"
+	"vehicle" "german-lorry"
+	"group" "convoy2_2"
+	"origin" "-3852.4 7799.5 172.8"
+	"angle" "134"
+	"target" "r10f2"
 }
 // The end of the trucks and the trains
 

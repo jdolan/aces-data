@@ -62,8 +62,8 @@ The first team to 100 objective points wins. Kills count toward your score, not 
 {
 	"classname" "func_objective"
 	"name" "Supply Line"
-	"points" "5"
-	"count" "6"
+	"points" "1"
+	"count" "12"
 }
 
 {
@@ -1557,18 +1557,18 @@ The first team to 100 objective points wins. Kills count toward your score, not 
 {
 	"classname" "func_train_team1"
 	"objective" "Supply Line"
-	"consist" "jinty closed-rail-car closed-rail-car"
-	"origin" "-5201.2 -823.4 19.5"
+	"consist" "jinty closed-rail-car closed-rail-car closed-rail-car closed-rail-car closed-rail-car closed-rail-car closed-rail-car closed-rail-car"
+	"origin" "-5269.8 -754.9 19.6"
 	"angle" "135"
-	"target" "west86"
+	"target" "west85"
 }
 
 // the east line, from its end at east1
 {
 	"classname" "func_train_team2"
 	"objective" "Supply Line"
-	"consist" "jinty closed-rail-car closed-rail-car"
-	"origin" "4012.3 7942.2 31.7"
+	"consist" "jinty closed-rail-car closed-rail-car closed-rail-car closed-rail-car closed-rail-car closed-rail-car closed-rail-car closed-rail-car closed-rail-car closed-rail-car closed-rail-car closed-rail-car"
+	"origin" "4012.2 7872.2 32.1"
 	"angle" "270"
 	"target" "east2"
 }
@@ -1579,27 +1579,54 @@ The first team to 100 objective points wins. Kills count toward your score, not 
 	"objective" "Supply Line"
 	"vehicle" "liberty-truck"
 	"group" "convoy1_1"
-	"origin" "-6796.2 1501.9 17.1"
-	"angle" "158"
-	"target" "r6f8"
+	"origin" "-6885.3 1583.4 16.6"
+	"angle" "137"
+	"target" "r6f6"
 }
 {
 	"classname" "func_vehicle_team1"
 	"objective" "Supply Line"
 	"vehicle" "liberty-truck"
 	"group" "convoy1_1"
-	"origin" "-6783.3 1496.7 17.2"
-	"angle" "158"
-	"target" "r6f8"
+	"origin" "-6875.1 1573.8 16.7"
+	"angle" "137"
+	"target" "r6f6"
 }
 {
 	"classname" "func_vehicle_team1"
 	"objective" "Supply Line"
 	"vehicle" "liberty-truck"
 	"group" "convoy1_1"
-	"origin" "-6770.3 1491.4 17.3"
-	"angle" "158"
-	"target" "r6f8"
+	"origin" "-6864.9 1564.2 16.7"
+	"angle" "137"
+	"target" "r6f6"
+}
+{
+	"classname" "func_vehicle_team1"
+	"objective" "Supply Line"
+	"vehicle" "liberty-truck"
+	"group" "convoy1_1"
+	"origin" "-6854.8 1554.5 16.8"
+	"angle" "137"
+	"target" "r6f6"
+}
+{
+	"classname" "func_vehicle_team1"
+	"objective" "Supply Line"
+	"vehicle" "liberty-truck"
+	"group" "convoy1_1"
+	"origin" "-6844.6 1544.9 16.8"
+	"angle" "137"
+	"target" "r6f6"
+}
+{
+	"classname" "func_vehicle_team1"
+	"objective" "Supply Line"
+	"vehicle" "liberty-truck"
+	"group" "convoy1_1"
+	"origin" "-6834.5 1535.3 16.9"
+	"angle" "137"
+	"target" "r6f6"
 }
 
 // the convoy from Dikkebus
@@ -1608,27 +1635,54 @@ The first team to 100 objective points wins. Kills count toward your score, not 
 	"objective" "Supply Line"
 	"vehicle" "liberty-truck"
 	"group" "convoy1_2"
-	"origin" "-7377.2 -4013.1 24.0"
-	"angle" "57"
-	"target" "r8f23"
+	"origin" "-7312.2 -3937.0 24.0"
+	"angle" "47"
+	"target" "r8f22"
 }
 {
 	"classname" "func_vehicle_team1"
 	"objective" "Supply Line"
 	"vehicle" "liberty-truck"
 	"group" "convoy1_2"
-	"origin" "-7384.8 -4024.9 24.0"
-	"angle" "57"
-	"target" "r8f23"
+	"origin" "-7321.8 -3947.1 24.0"
+	"angle" "47"
+	"target" "r8f22"
 }
 {
 	"classname" "func_vehicle_team1"
 	"objective" "Supply Line"
 	"vehicle" "liberty-truck"
 	"group" "convoy1_2"
-	"origin" "-7392.5 -4036.6 24.0"
-	"angle" "57"
-	"target" "r8f23"
+	"origin" "-7331.3 -3957.3 24.0"
+	"angle" "47"
+	"target" "r8f22"
+}
+{
+	"classname" "func_vehicle_team1"
+	"objective" "Supply Line"
+	"vehicle" "liberty-truck"
+	"group" "convoy1_2"
+	"origin" "-7340.9 -3967.5 24.0"
+	"angle" "47"
+	"target" "r8f22"
+}
+{
+	"classname" "func_vehicle_team1"
+	"objective" "Supply Line"
+	"vehicle" "liberty-truck"
+	"group" "convoy1_2"
+	"origin" "-7350.5 -3977.7 24.0"
+	"angle" "47"
+	"target" "r8f22"
+}
+{
+	"classname" "func_vehicle_team1"
+	"objective" "Supply Line"
+	"vehicle" "liberty-truck"
+	"group" "convoy1_2"
+	"origin" "-7360.1 -3987.9 24.0"
+	"angle" "47"
+	"target" "r8f22"
 }
 
 // the convoy from Hollebeke
@@ -1637,27 +1691,54 @@ The first team to 100 objective points wins. Kills count toward your score, not 
 	"objective" "Supply Line"
 	"vehicle" "german-lorry"
 	"group" "convoy2_1"
-	"origin" "-1225.7 -6528.2 56.0"
-	"angle" "53"
-	"target" "r22f13"
+	"origin" "-1148.8 -6446.2 55.9"
+	"angle" "43"
+	"target" "r22f12"
 }
 {
 	"classname" "func_vehicle_team2"
 	"objective" "Supply Line"
 	"vehicle" "german-lorry"
 	"group" "convoy2_1"
-	"origin" "-1234.0 -6539.5 56.0"
-	"angle" "53"
-	"target" "r22f13"
+	"origin" "-1159.0 -6455.8 55.9"
+	"angle" "43"
+	"target" "r22f12"
 }
 {
 	"classname" "func_vehicle_team2"
 	"objective" "Supply Line"
 	"vehicle" "german-lorry"
 	"group" "convoy2_1"
-	"origin" "-1242.4 -6550.7 56.0"
-	"angle" "53"
-	"target" "r22f13"
+	"origin" "-1169.2 -6465.4 56.0"
+	"angle" "43"
+	"target" "r22f12"
+}
+{
+	"classname" "func_vehicle_team2"
+	"objective" "Supply Line"
+	"vehicle" "german-lorry"
+	"group" "convoy2_1"
+	"origin" "-1179.4 -6475.0 56.0"
+	"angle" "43"
+	"target" "r22f12"
+}
+{
+	"classname" "func_vehicle_team2"
+	"objective" "Supply Line"
+	"vehicle" "german-lorry"
+	"group" "convoy2_1"
+	"origin" "-1189.5 -6484.6 56.0"
+	"angle" "43"
+	"target" "r22f12"
+}
+{
+	"classname" "func_vehicle_team2"
+	"objective" "Supply Line"
+	"vehicle" "german-lorry"
+	"group" "convoy2_1"
+	"origin" "-1199.7 -6494.2 56.0"
+	"angle" "43"
+	"target" "r22f12"
 }
 
 // the convoy from Poelcappelle
@@ -1666,27 +1747,54 @@ The first team to 100 objective points wins. Kills count toward your score, not 
 	"objective" "Supply Line"
 	"vehicle" "german-lorry"
 	"group" "convoy2_2"
-	"origin" "2472.0 6385.2 24.9"
-	"angle" "26"
-	"target" "r29f1"
+	"origin" "2541.1 6430.5 24.8"
+	"angle" "34"
+	"target" "r29f2"
 }
 {
 	"classname" "func_vehicle_team2"
 	"objective" "Supply Line"
 	"vehicle" "german-lorry"
 	"group" "convoy2_2"
-	"origin" "2459.4 6379.0 24.8"
-	"angle" "26"
-	"target" "r29f1"
+	"origin" "2529.5 6422.7 24.8"
+	"angle" "34"
+	"target" "r29f2"
 }
 {
 	"classname" "func_vehicle_team2"
 	"objective" "Supply Line"
 	"vehicle" "german-lorry"
 	"group" "convoy2_2"
-	"origin" "2446.9 6372.7 24.6"
-	"angle" "26"
-	"target" "r29f1"
+	"origin" "2517.9 6414.8 24.9"
+	"angle" "34"
+	"target" "r29f2"
+}
+{
+	"classname" "func_vehicle_team2"
+	"objective" "Supply Line"
+	"vehicle" "german-lorry"
+	"group" "convoy2_2"
+	"origin" "2506.3 6406.9 24.9"
+	"angle" "34"
+	"target" "r29f2"
+}
+{
+	"classname" "func_vehicle_team2"
+	"objective" "Supply Line"
+	"vehicle" "german-lorry"
+	"group" "convoy2_2"
+	"origin" "2494.8 6399.1 24.9"
+	"angle" "34"
+	"target" "r29f2"
+}
+{
+	"classname" "func_vehicle_team2"
+	"objective" "Supply Line"
+	"vehicle" "german-lorry"
+	"group" "convoy2_2"
+	"origin" "2483.2 6391.2 25.0"
+	"angle" "34"
+	"target" "r29f2"
 }
 
 // the tow of the team 1 on the river, from its corner river17

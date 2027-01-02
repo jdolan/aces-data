@@ -1,7 +1,8 @@
-// Grappa, winter 1917: a scenario on grappa.
+// Grappa, winter 1918: a scenario on grappa.
 //
 // After Caporetto the Italians held the line of the Piave and Monte Grappa, and the Germans and the Austro-Hungarians, who had
-// broken them, came to the foot of the mountain; the first winter on it was flown by what each team could bring.
+// broken them, came to the foot of the mountain; the first winter on it was flown by what each team could bring, and the
+// Capronis, a dozen squadriglie of them, bombed by day.
 //
 // Mission, War on the Western Front: the kite balloons, the combat air patrols, the aerodromes, the bombers and the
 // reconnaissance planes that each team sends over, the batteries and the supply lines. They all count, 100 points ends the match.
@@ -9,11 +10,11 @@
 
 {
 	"classname" "worldspawn"
-	"message" "War on the Italian Front: Winter 1917"
+	"message" "War on the Italian Front: Winter 1918"
 	"objective_limit" "100"
-	"brief" "Winter 1917 on the Piave: after Caporetto the line holds at Monte Grappa, and both teams fly what they can bring.
+	"brief" "Winter 1918 on the Piave: after Caporetto the line holds at Monte Grappa, and the Capronis bomb by day.
 The balloons, the patrols, the airfields, the bombers, the batteries and the supply lines all count toward the match.
-Bring down the kite balloons and hold the combat air patrols, bomb the enemy's fields and shell his batteries, escort your bombers and reconnaissance planes home and shoot down his, and destroy his lorries, trains and tows.
+Bring down the kite balloons and hold the combat air patrols, bomb the enemy's fields and shell his batteries, escort your bombers and reconnaissance planes home and shoot down his, and destroy his lorries.
 The first team to 100 objective points wins. Kills count toward your score, not the objectives."
 	"min_clients" "16"
 	"season" "winter"
@@ -62,8 +63,8 @@ The first team to 100 objective points wins. Kills count toward your score, not 
 {
 	"classname" "func_objective"
 	"name" "Supply Line"
-	"points" "5"
-	"count" "6"
+	"points" "1"
+	"count" "12"
 }
 
 {
@@ -126,7 +127,7 @@ The first team to 100 objective points wins. Kills count toward your score, not 
 	"targetname" "air_1"
 	"name" "Air start over the Venetian plain"
 	"origin" "-1033 56 2145"
-	"aircraft" "sopwith-camel nieuport-17"
+	"aircraft" "sopwith-camel raf-se5a spad-s13"
 }
 
 {
@@ -190,7 +191,7 @@ The first team to 100 objective points wins. Kills count toward your score, not 
 	"targetname" "air_2"
 	"name" "Air start over the Feltre valley"
 	"origin" "747 4079 1986"
-	"aircraft" "albatros-d3 albatros-d5"
+	"aircraft" "albatros-d5 albatros-d3 pfalz-d3"
 }
 
 {
@@ -259,7 +260,7 @@ The first team to 100 objective points wins. Kills count toward your score, not 
 	"origin" "-5450 -7965 157.35"
 	"mins" "-187.5 -375 -5"
 	"maxs" "187.5 375 25"
-	"aircraft" "spad-s7 nieuport-17"
+	"aircraft" "spad-s13 raf-se5a"
 	"objective" "Aerodrome Raid"
 }
 
@@ -362,7 +363,7 @@ The first team to 100 objective points wins. Kills count toward your score, not 
 	"origin" "2100 -9200 96.71"
 	"mins" "-187.5 -375 -5"
 	"maxs" "187.5 375 25"
-	"aircraft" "nieuport-17 spad-s7 caudron-g4"
+	"aircraft" "caproni-ca3 spad-s13 sopwith-camel"
 	"objective" "Aerodrome Raid"
 }
 
@@ -465,7 +466,7 @@ The first team to 100 objective points wins. Kills count toward your score, not 
 	"origin" "9000 -8100 124.18"
 	"mins" "-187.5 -375 -5"
 	"maxs" "187.5 375 25"
-	"aircraft" "sopwith-camel sopwith-strutter"
+	"aircraft" "sopwith-camel sopwith-dolphin ansaldo-sva5"
 	"objective" "Aerodrome Raid"
 }
 
@@ -565,7 +566,7 @@ The first team to 100 objective points wins. Kills count toward your score, not 
 	"origin" "2875 -2195 207.16"
 	"mins" "-187.5 -375 -5"
 	"maxs" "187.5 375 25"
-	"aircraft" "nieuport-17 spad-s7"
+	"aircraft" "sopwith-dolphin raf-se5a spad-s13"
 	"objective" "Aerodrome Raid"
 }
 
@@ -665,7 +666,7 @@ The first team to 100 objective points wins. Kills count toward your score, not 
 	"origin" "-3675 9250 429.48"
 	"mins" "-187.5 -375 -5"
 	"maxs" "187.5 375 25"
-	"aircraft" "albatros-d3 albatros-d5"
+	"aircraft" "albatros-d5 albatros-d3"
 	"objective" "Aerodrome Raid"
 }
 
@@ -768,7 +769,7 @@ The first team to 100 objective points wins. Kills count toward your score, not 
 	"origin" "4415 4655 250.22"
 	"mins" "-187.5 -375 -5"
 	"maxs" "187.5 375 25"
-	"aircraft" "albatros-c3 rumpler-c4 albatros-d3 aeg-g4"
+	"aircraft" "rumpler-c4 aeg-g4 albatros-d5"
 	"objective" "Aerodrome Raid"
 }
 
@@ -871,7 +872,7 @@ The first team to 100 objective points wins. Kills count toward your score, not 
 	"origin" "7025 1935 165.59"
 	"mins" "-187.5 -375 -5"
 	"maxs" "187.5 375 25"
-	"aircraft" "albatros-d3 pfalz-d3"
+	"aircraft" "pfalz-d3 albatros-d3"
 	"objective" "Aerodrome Raid"
 }
 
@@ -971,7 +972,7 @@ The first team to 100 objective points wins. Kills count toward your score, not 
 	"origin" "1665 3455 337.53"
 	"mins" "-187.5 -375 -5"
 	"maxs" "187.5 375 25"
-	"aircraft" "albatros-d3"
+	"aircraft" "fokker-dr1 albatros-d5 gotha-g5"
 	"objective" "Aerodrome Raid"
 }
 
@@ -1074,15 +1075,15 @@ The first team to 100 objective points wins. Kills count toward your score, not 
 
 {
 	"classname" "info_waypoint"
-	"targetname" "t1_caudron_g4_0_front"
-	"target" "t1_caudron_g4_0_bomb"
+	"targetname" "t1_caproni_ca3_0_front"
+	"target" "t1_caproni_ca3_0_bomb"
 	"origin" "3257 -2272 1800"
 	"spawnflags" "2"
 }
 
 {
 	"classname" "info_waypoint"
-	"targetname" "t1_caudron_g4_0_bomb"
+	"targetname" "t1_caproni_ca3_0_bomb"
 	"origin" "4415 4655 1500"
 	"spawnflags" "1"
 	"radius" "300"
@@ -1090,10 +1091,10 @@ The first team to 100 objective points wins. Kills count toward your score, not 
 
 {
 	"classname" "info_flight"
-	"name" "the Caudron G.4 raid"
+	"name" "the Caproni raid"
 	"aerodrome" "Asolo"
-	"target" "t1_caudron_g4_0_front"
-	"aircraft" "caudron-g4"
+	"target" "t1_caproni_ca3_0_front"
+	"aircraft" "caproni-ca3"
 	"count" "2"
 	"delay" "150"
 	"respawn" "300"
@@ -1102,7 +1103,7 @@ The first team to 100 objective points wins. Kills count toward your score, not 
 
 {
 	"classname" "info_waypoint"
-	"targetname" "t1_sopwith_strutter_1_spot"
+	"targetname" "t1_ansaldo_sva5_1_spot"
 	"origin" "3865 -11 1500"
 	"spawnflags" "2"
 	"wait" "60"
@@ -1111,10 +1112,10 @@ The first team to 100 objective points wins. Kills count toward your score, not 
 
 {
 	"classname" "info_flight"
-	"name" "the Strutter sortie"
+	"name" "the Ansaldo sortie"
 	"aerodrome" "Cornuda"
-	"target" "t1_sopwith_strutter_1_spot"
-	"aircraft" "sopwith-strutter"
+	"target" "t1_ansaldo_sva5_1_spot"
+	"aircraft" "ansaldo-sva5"
 	"count" "1"
 	"delay" "120"
 	"respawn" "300"
@@ -1559,6 +1560,33 @@ The first team to 100 objective points wins. Kills count toward your score, not 
 	"objective" "Supply Line"
 	"vehicle" "liberty-truck"
 	"group" "convoy1_1"
+	"origin" "-5654.1 -8410.8 153.5"
+	"angle" "181"
+	"target" "r2f14"
+}
+{
+	"classname" "func_vehicle_team1"
+	"objective" "Supply Line"
+	"vehicle" "liberty-truck"
+	"group" "convoy1_1"
+	"origin" "-5640.1 -8410.4 153.6"
+	"angle" "181"
+	"target" "r2f14"
+}
+{
+	"classname" "func_vehicle_team1"
+	"objective" "Supply Line"
+	"vehicle" "liberty-truck"
+	"group" "convoy1_1"
+	"origin" "-5626.1 -8410.1 153.7"
+	"angle" "181"
+	"target" "r2f14"
+}
+{
+	"classname" "func_vehicle_team1"
+	"objective" "Supply Line"
+	"vehicle" "liberty-truck"
+	"group" "convoy1_1"
 	"origin" "-5612.1 -8409.7 153.8"
 	"angle" "181"
 	"target" "r2f14"
@@ -1588,6 +1616,33 @@ The first team to 100 objective points wins. Kills count toward your score, not 
 	"objective" "Supply Line"
 	"vehicle" "liberty-truck"
 	"group" "convoy1_2"
+	"origin" "8726.9 -8062.4 124.0"
+	"angle" "102"
+	"target" "r39f15"
+}
+{
+	"classname" "func_vehicle_team1"
+	"objective" "Supply Line"
+	"vehicle" "liberty-truck"
+	"group" "convoy1_2"
+	"origin" "8729.8 -8076.1 124.0"
+	"angle" "102"
+	"target" "r39f15"
+}
+{
+	"classname" "func_vehicle_team1"
+	"objective" "Supply Line"
+	"vehicle" "liberty-truck"
+	"group" "convoy1_2"
+	"origin" "8732.6 -8089.8 124.0"
+	"angle" "102"
+	"target" "r39f15"
+}
+{
+	"classname" "func_vehicle_team1"
+	"objective" "Supply Line"
+	"vehicle" "liberty-truck"
+	"group" "convoy1_2"
 	"origin" "8735.4 -8103.5 124.0"
 	"angle" "102"
 	"target" "r39f15"
@@ -1611,41 +1666,39 @@ The first team to 100 objective points wins. Kills count toward your score, not 
 	"target" "r39f15"
 }
 
-// the convoy from Quero
-{
-	"classname" "func_vehicle_team2"
-	"objective" "Supply Line"
-	"vehicle" "german-lorry"
-	"group" "convoy2_1"
-	"origin" "4160.8 4452.4 247.7"
-	"angle" "280"
-	"target" "r27f12"
-}
-{
-	"classname" "func_vehicle_team2"
-	"objective" "Supply Line"
-	"vehicle" "german-lorry"
-	"group" "convoy2_1"
-	"origin" "4158.3 4466.2 247.9"
-	"angle" "280"
-	"target" "r27f12"
-}
-{
-	"classname" "func_vehicle_team2"
-	"objective" "Supply Line"
-	"vehicle" "german-lorry"
-	"group" "convoy2_1"
-	"origin" "4155.8 4479.9 248.2"
-	"angle" "280"
-	"target" "r27f12"
-}
-
 // the convoy from Segusino
 {
 	"classname" "func_vehicle_team2"
 	"objective" "Supply Line"
 	"vehicle" "german-lorry"
-	"group" "convoy2_2"
+	"group" "convoy2_1"
+	"origin" "6810.0 2372.3 170.8"
+	"angle" "180"
+	"target" "r34f3"
+}
+{
+	"classname" "func_vehicle_team2"
+	"objective" "Supply Line"
+	"vehicle" "german-lorry"
+	"group" "convoy2_1"
+	"origin" "6824.0 2372.3 170.8"
+	"angle" "180"
+	"target" "r34f3"
+}
+{
+	"classname" "func_vehicle_team2"
+	"objective" "Supply Line"
+	"vehicle" "german-lorry"
+	"group" "convoy2_1"
+	"origin" "6838.0 2372.3 170.8"
+	"angle" "180"
+	"target" "r34f3"
+}
+{
+	"classname" "func_vehicle_team2"
+	"objective" "Supply Line"
+	"vehicle" "german-lorry"
+	"group" "convoy2_1"
 	"origin" "6852.0 2372.3 170.8"
 	"angle" "180"
 	"target" "r34f3"
@@ -1654,7 +1707,7 @@ The first team to 100 objective points wins. Kills count toward your score, not 
 	"classname" "func_vehicle_team2"
 	"objective" "Supply Line"
 	"vehicle" "german-lorry"
-	"group" "convoy2_2"
+	"group" "convoy2_1"
 	"origin" "6866.0 2372.4 170.9"
 	"angle" "180"
 	"target" "r34f3"
@@ -1663,10 +1716,66 @@ The first team to 100 objective points wins. Kills count toward your score, not 
 	"classname" "func_vehicle_team2"
 	"objective" "Supply Line"
 	"vehicle" "german-lorry"
-	"group" "convoy2_2"
+	"group" "convoy2_1"
 	"origin" "6880.0 2372.4 170.9"
 	"angle" "180"
 	"target" "r34f3"
+}
+
+// the convoy from Alano
+{
+	"classname" "func_vehicle_team2"
+	"objective" "Supply Line"
+	"vehicle" "german-lorry"
+	"group" "convoy2_2"
+	"origin" "2232.5 3948.8 295.3"
+	"angle" "319"
+	"target" "r16f4"
+}
+{
+	"classname" "func_vehicle_team2"
+	"objective" "Supply Line"
+	"vehicle" "german-lorry"
+	"group" "convoy2_2"
+	"origin" "2222.0 3958.1 294.6"
+	"angle" "319"
+	"target" "r16f4"
+}
+{
+	"classname" "func_vehicle_team2"
+	"objective" "Supply Line"
+	"vehicle" "german-lorry"
+	"group" "convoy2_2"
+	"origin" "2211.5 3967.4 293.9"
+	"angle" "319"
+	"target" "r16f4"
+}
+{
+	"classname" "func_vehicle_team2"
+	"objective" "Supply Line"
+	"vehicle" "german-lorry"
+	"group" "convoy2_2"
+	"origin" "2201.0 3976.7 293.2"
+	"angle" "319"
+	"target" "r16f4"
+}
+{
+	"classname" "func_vehicle_team2"
+	"objective" "Supply Line"
+	"vehicle" "german-lorry"
+	"group" "convoy2_2"
+	"origin" "2190.5 3985.9 292.5"
+	"angle" "319"
+	"target" "r16f4"
+}
+{
+	"classname" "func_vehicle_team2"
+	"objective" "Supply Line"
+	"vehicle" "german-lorry"
+	"group" "convoy2_2"
+	"origin" "2180.0 3995.2 291.8"
+	"angle" "319"
+	"target" "r16f4"
 }
 // The end of the trucks and the trains
 
@@ -2147,233 +2256,233 @@ The first team to 100 objective points wins. Kills count toward your score, not 
 // Casoni
 {
 	"classname" "func_aircraft_team1"
-	"origin" "-5345 -8280.05 157.35"
-	"angle" "77.06"
-	"aircraft" "nieuport-17"
+	"origin" "-5345 -8280 157.35"
+	"angle" "100.61"
+	"aircraft" "raf-se5a"
 }
 
 {
 	"classname" "func_aircraft_team1"
-	"origin" "-5415 -8280.05 157.35"
-	"angle" "85.32"
-	"aircraft" "nieuport-17"
+	"origin" "-5415 -8280 157.35"
+	"angle" "96.66"
+	"aircraft" "raf-se5a"
 }
 
 {
 	"classname" "func_aircraft_team1"
-	"origin" "-5485 -8279.95 157.35"
-	"angle" "96.13"
-	"aircraft" "spad-s7"
+	"origin" "-5485 -8279.86 157.35"
+	"angle" "76.52"
+	"aircraft" "spad-s13"
 }
 
 {
 	"classname" "func_aircraft_team1"
-	"origin" "-5555 -8280.05 157.35"
-	"angle" "77.34"
-	"aircraft" "nieuport-17"
+	"origin" "-5555 -8280 157.35"
+	"angle" "92"
+	"aircraft" "raf-se5a"
 }
 
 // Asolo
 {
 	"classname" "func_aircraft_team1"
-	"origin" "2205 -9514.95 96.71"
-	"angle" "94.7"
-	"aircraft" "spad-s7"
+	"origin" "2205 -9517.03 96.71"
+	"angle" "101.2"
+	"aircraft" "caproni-ca3"
 }
 
 {
 	"classname" "func_aircraft_team1"
-	"origin" "2135 -9515.51 96.71"
-	"angle" "89.51"
-	"aircraft" "caudron-g4"
+	"origin" "2135 -9514.86 96.71"
+	"angle" "76.08"
+	"aircraft" "spad-s13"
 }
 
 {
 	"classname" "func_aircraft_team1"
-	"origin" "2065 -9515.05 96.71"
-	"angle" "82.13"
-	"aircraft" "nieuport-17"
-}
-
-{
-	"classname" "func_aircraft_team1"
-	"origin" "1995 -9514.95 96.71"
-	"angle" "85.16"
-	"aircraft" "spad-s7"
-}
-
-// Cornuda
-{
-	"classname" "func_aircraft_team1"
-	"origin" "9105 -8415.66 124.18"
-	"angle" "81.05"
-	"aircraft" "sopwith-strutter"
-}
-
-{
-	"classname" "func_aircraft_team1"
-	"origin" "9035 -8414.71 124.18"
-	"angle" "101.51"
+	"origin" "2065 -9514.71 96.71"
+	"angle" "81.89"
 	"aircraft" "sopwith-camel"
 }
 
 {
 	"classname" "func_aircraft_team1"
-	"origin" "8965 -8415.66 124.18"
-	"angle" "80.31"
-	"aircraft" "sopwith-strutter"
+	"origin" "1995 -9517.03 96.71"
+	"angle" "86.54"
+	"aircraft" "caproni-ca3"
+}
+
+// Cornuda
+{
+	"classname" "func_aircraft_team1"
+	"origin" "9105 -8414.71 124.18"
+	"angle" "77.51"
+	"aircraft" "sopwith-camel"
+}
+
+{
+	"classname" "func_aircraft_team1"
+	"origin" "9035 -8415.1 124.18"
+	"angle" "97.32"
+	"aircraft" "sopwith-dolphin"
+}
+
+{
+	"classname" "func_aircraft_team1"
+	"origin" "8965 -8415.86 124.18"
+	"angle" "88.82"
+	"aircraft" "ansaldo-sva5"
 }
 
 {
 	"classname" "func_aircraft_team1"
 	"origin" "8895 -8414.71 124.18"
-	"angle" "87.17"
+	"angle" "96.65"
 	"aircraft" "sopwith-camel"
 }
 
 // Cavaso
 {
 	"classname" "func_aircraft_team1"
-	"origin" "2980 -2509.95 207.16"
-	"angle" "76.76"
-	"aircraft" "spad-s7"
+	"origin" "2980 -2510 207.16"
+	"angle" "98.44"
+	"aircraft" "raf-se5a"
 }
 
 {
 	"classname" "func_aircraft_team1"
-	"origin" "2910 -2510.05 207.16"
-	"angle" "94.94"
-	"aircraft" "nieuport-17"
+	"origin" "2910 -2509.86 207.16"
+	"angle" "84.46"
+	"aircraft" "spad-s13"
 }
 
 {
 	"classname" "func_aircraft_team1"
-	"origin" "2840 -2509.95 207.16"
-	"angle" "88.11"
-	"aircraft" "spad-s7"
+	"origin" "2840 -2510.1 207.16"
+	"angle" "99.73"
+	"aircraft" "sopwith-dolphin"
 }
 
 {
 	"classname" "func_aircraft_team1"
-	"origin" "2770 -2510.05 207.16"
-	"angle" "91.29"
-	"aircraft" "nieuport-17"
+	"origin" "2770 -2510 207.16"
+	"angle" "93.14"
+	"aircraft" "raf-se5a"
 }
 
 // Feltre
 {
 	"classname" "func_aircraft_team2"
 	"origin" "-3780 9565.39 429.48"
-	"angle" "273.75"
+	"angle" "271.78"
 	"aircraft" "albatros-d3"
 }
 
 {
 	"classname" "func_aircraft_team2"
-	"origin" "-3710 9565.39 429.48"
-	"angle" "266.26"
-	"aircraft" "albatros-d3"
-}
-
-{
-	"classname" "func_aircraft_team2"
-	"origin" "-3640 9565.5 429.48"
-	"angle" "260.52"
+	"origin" "-3710 9565.5 429.48"
+	"angle" "256.95"
 	"aircraft" "albatros-d5"
 }
 
 {
 	"classname" "func_aircraft_team2"
-	"origin" "-3570 9565.39 429.48"
-	"angle" "264.65"
+	"origin" "-3640 9565.39 429.48"
+	"angle" "271.02"
 	"aircraft" "albatros-d3"
+}
+
+{
+	"classname" "func_aircraft_team2"
+	"origin" "-3570 9565.5 429.48"
+	"angle" "262.2"
+	"aircraft" "albatros-d5"
 }
 
 // Quero
 {
 	"classname" "func_aircraft_team2"
-	"origin" "4310 4971.75 250.22"
-	"angle" "257.32"
-	"aircraft" "aeg-g4"
-}
-
-{
-	"classname" "func_aircraft_team2"
-	"origin" "4380 4970.95 250.22"
-	"angle" "277.74"
-	"aircraft" "albatros-c3"
-}
-
-{
-	"classname" "func_aircraft_team2"
-	"origin" "4450 4970.8 250.22"
-	"angle" "263.15"
+	"origin" "4310 4970.8 250.22"
+	"angle" "265.14"
 	"aircraft" "rumpler-c4"
 }
 
 {
 	"classname" "func_aircraft_team2"
-	"origin" "4520 4970.39 250.22"
-	"angle" "267.27"
-	"aircraft" "albatros-d3"
+	"origin" "4380 4971.75 250.22"
+	"angle" "270.1"
+	"aircraft" "aeg-g4"
+}
+
+{
+	"classname" "func_aircraft_team2"
+	"origin" "4450 4970.5 250.22"
+	"angle" "282.78"
+	"aircraft" "albatros-d5"
+}
+
+{
+	"classname" "func_aircraft_team2"
+	"origin" "4520 4970.8 250.22"
+	"angle" "258.44"
+	"aircraft" "rumpler-c4"
 }
 
 // Segusino
 {
 	"classname" "func_aircraft_team2"
 	"origin" "6920 2250.39 165.59"
-	"angle" "276.44"
+	"angle" "280.58"
 	"aircraft" "albatros-d3"
 }
 
 {
 	"classname" "func_aircraft_team2"
 	"origin" "6990 2250.4 165.59"
-	"angle" "278.61"
+	"angle" "258.38"
 	"aircraft" "pfalz-d3"
 }
 
 {
 	"classname" "func_aircraft_team2"
 	"origin" "7060 2250.39 165.59"
-	"angle" "272.94"
+	"angle" "283.31"
 	"aircraft" "albatros-d3"
 }
 
 {
 	"classname" "func_aircraft_team2"
 	"origin" "7130 2250.4 165.59"
-	"angle" "259.74"
+	"angle" "277.42"
 	"aircraft" "pfalz-d3"
 }
 
 // Alano
 {
 	"classname" "func_aircraft_team2"
-	"origin" "1560 3770.39 337.53"
-	"angle" "265.07"
-	"aircraft" "albatros-d3"
+	"origin" "1560 3769.85 337.53"
+	"angle" "280.93"
+	"aircraft" "fokker-dr1"
 }
 
 {
 	"classname" "func_aircraft_team2"
-	"origin" "1630 3770.39 337.53"
-	"angle" "258.86"
-	"aircraft" "albatros-d3"
+	"origin" "1630 3770.5 337.53"
+	"angle" "278.43"
+	"aircraft" "albatros-d5"
 }
 
 {
 	"classname" "func_aircraft_team2"
-	"origin" "1700 3770.39 337.53"
-	"angle" "266.78"
-	"aircraft" "albatros-d3"
+	"origin" "1700 3773.09 337.53"
+	"angle" "267.14"
+	"aircraft" "gotha-g5"
 }
 
 {
 	"classname" "func_aircraft_team2"
-	"origin" "1770 3770.39 337.53"
-	"angle" "268.74"
-	"aircraft" "albatros-d3"
+	"origin" "1770 3769.85 337.53"
+	"angle" "279.28"
+	"aircraft" "fokker-dr1"
 }
 
 // End of the parked aircraft.
