@@ -161,3 +161,19 @@ they have been through `ac2obj.py` into `raw/` in the sources folder.
 sets the ctypes signature the package leaves out). Read its docstring: what goes, what is fused, what it keeps. An
 aircraft whose materials need more deleted than the common patterns names it in `EXTRA`.
 `~/Coding/aces-sources/lod/lodview.py` (blender -b -P) draws the full and the low aircraft side by side at 1 km.
+
+## Wires and struts in the distant models
+
+`lodwires.py` takes the wires (flying, landing, bracing and control wires), control horns, turnbuckles and collapsed wire sheets out of every `-lod.obj` and `-lod2.obj`, by the thickness, length and material of each loose piece; run it after `lod.py` and `lod2blender.py`. `lodstruts.py` puts back, from the full model, the struts and undercarriage legs that the simplifying lost, for the aircraft named in its `AIRCRAFT`.
+
+## The distant models' chain (lod-wires)
+
+One aircraft, from `main`'s `-lod` and `-lod2` files, run with the python of `~/Coding/aces-sources/lod/venv`:
+
+1. `lodwires.py <a>`: wires, rods, horns out (`--check` lists what is left; propeller parts are skipped).
+2. `lodsym.py <a>`: the 256 m parts mirrored, left to right.
+3. `lod2blender.py <a> --target=N` with `LOD2_MODE=collapse` for the small aircraft and `slab` for the big bombers (slab faces are cut into 1 m cells, each keeping its piece of the picture; `LOD2_FLAT=1` takes flat colour in a marking instead), then `lodwires.py`, `lodsym.py <a> --level=-lod2`.
+4. `lod2gen.py <a>`: bars for struts, an exhaust bar, wheel prisms. `lodbox.py <a>` puts a box for each airship car.
+5. `lodsheet.py <a>`: two sheets on one plane (a rudder drawn twice) are parted by 1.5 mm, so that the back does not show black. `--check` counts, `--lod2` leaves the 256 m parts alone.
+6. `lodwires.py <a>`, then `lodlegs.py <a>`: a wheel that touches nothing that reaches the airframe gets legs (the full model's tubes, else a bar to the airframe above it). `--check` lists the wheels that hang.
+7. Gates: `lodwires.py --check`, `lodlegs.py --check`, `lodsheet.py --check`, `checklod.py --render`, `checklod.py --render --span=80` (the plain `checklod.py` is not a gate at 768 m). `lodcolour.py` compares the colour by place, full model against distant one; it is a list to look at, and lists faces of a cross as it lists a lost colour.

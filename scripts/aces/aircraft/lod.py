@@ -22,6 +22,7 @@ import os
 import re
 import sys
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import numpy as np
 import meshoptimizer as mo
 
@@ -486,6 +487,9 @@ def run_level(name, d, aj, jobs, internal, level, cfg):
         if '--dry' not in sys.argv:
             with open(os.path.join(d, base + cfg['suffix'] + '.obj'), 'w') as f:
                 f.write('\n'.join(lines) + '\n')
+            if not base.startswith('propeller'):
+                import lodwires          # no wire, control horn or bracing strand goes into a distant model (#1367)
+                lodwires.clean(os.path.join(d, base + cfg['suffix'] + '.obj'))
     print('%s %s: %d triangles in all' % (name, level, total))
 
 
