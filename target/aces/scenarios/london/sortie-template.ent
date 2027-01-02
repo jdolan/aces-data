@@ -420,17 +420,17 @@
 // the kings-cross line, from its end at kings-cross1
 {
 	"classname" "func_train_team1"
-	"consist" "jinty closed-rail-car closed-rail-car"
-	"origin" "-7025.4 4864.9 35.5"
-	"angle" "51"
-	"target" "kings-cross2"
+	"consist" "jinty closed-rail-car closed-rail-car closed-rail-car closed-rail-car closed-rail-car closed-rail-car closed-rail-car closed-rail-car"
+	"origin" "-6844.0 5171.6 30.2"
+	"angle" "56"
+	"target" "kings-cross10"
 }
 
 // the london-bridge line, from its end at london-bridge1
 {
 	"classname" "func_train_team1"
-	"consist" "jinty closed-rail-car closed-rail-car"
-	"origin" "-4481.6 96.4 12.3"
+	"consist" "jinty closed-rail-car closed-rail-car closed-rail-car closed-rail-car closed-rail-car closed-rail-car closed-rail-car closed-rail-car closed-rail-car closed-rail-car closed-rail-car closed-rail-car"
+	"origin" "-4424.2 56.3 11.1"
 	"angle" "325"
 	"target" "london-bridge2"
 }
@@ -440,25 +440,49 @@
 	"classname" "func_vehicle_team1"
 	"vehicle" "liberty-truck"
 	"group" "convoy1_1"
-	"origin" "-4277.6 6144.3 24.2"
-	"angle" "140"
-	"target" "r10f62"
+	"origin" "-4335.9 6200.1 25.0"
+	"angle" "136"
+	"target" "r19f61"
 }
 {
 	"classname" "func_vehicle_team1"
 	"vehicle" "liberty-truck"
 	"group" "convoy1_1"
-	"origin" "-4266.9 6135.2 24.1"
-	"angle" "140"
-	"target" "r10f62"
+	"origin" "-4325.8 6190.3 24.9"
+	"angle" "136"
+	"target" "r19f61"
 }
 {
 	"classname" "func_vehicle_team1"
 	"vehicle" "liberty-truck"
 	"group" "convoy1_1"
-	"origin" "-4256.3 6126.1 24.0"
-	"angle" "140"
-	"target" "r10f62"
+	"origin" "-4315.7 6180.6 24.7"
+	"angle" "136"
+	"target" "r19f61"
+}
+{
+	"classname" "func_vehicle_team1"
+	"vehicle" "liberty-truck"
+	"group" "convoy1_1"
+	"origin" "-4305.7 6170.9 24.5"
+	"angle" "136"
+	"target" "r19f61"
+}
+{
+	"classname" "func_vehicle_team1"
+	"vehicle" "liberty-truck"
+	"group" "convoy1_1"
+	"origin" "-4295.6 6161.1 24.4"
+	"angle" "136"
+	"target" "r19f61"
+}
+{
+	"classname" "func_vehicle_team1"
+	"vehicle" "liberty-truck"
+	"group" "convoy1_1"
+	"origin" "-4285.6 6151.4 24.2"
+	"angle" "136"
+	"target" "r19f61"
 }
 
 // the convoy from Dulwich Common
@@ -466,24 +490,48 @@
 	"classname" "func_vehicle_team1"
 	"vehicle" "liberty-truck"
 	"group" "convoy1_2"
-	"origin" "-5055.2 -5759.4 26.4"
+	"origin" "-5146.7 -5759.5 25.0"
 	"angle" "180"
-	"target" "r14f324"
+	"target" "r11f150"
 }
 {
 	"classname" "func_vehicle_team1"
 	"vehicle" "liberty-truck"
 	"group" "convoy1_2"
-	"origin" "-5041.2 -5759.3 26.4"
+	"origin" "-5132.7 -5759.5 25.2"
 	"angle" "180"
-	"target" "r14f324"
+	"target" "r11f150"
 }
 {
 	"classname" "func_vehicle_team1"
 	"vehicle" "liberty-truck"
 	"group" "convoy1_2"
-	"origin" "-5027.2 -5759.2 26.5"
+	"origin" "-5118.7 -5759.5 25.5"
 	"angle" "180"
-	"target" "r14f324"
+	"target" "r11f150"
+}
+{
+	"classname" "func_vehicle_team1"
+	"vehicle" "liberty-truck"
+	"group" "convoy1_2"
+	"origin" "-5104.7 -5759.5 25.7"
+	"angle" "180"
+	"target" "r11f150"
+}
+{
+	"classname" "func_vehicle_team1"
+	"vehicle" "liberty-truck"
+	"group" "convoy1_2"
+	"origin" "-5090.7 -5759.5 26.0"
+	"angle" "180"
+	"target" "r11f150"
+}
+{
+	"classname" "func_vehicle_team1"
+	"vehicle" "liberty-truck"
+	"group" "convoy1_2"
+	"origin" "-5076.7 -5759.5 26.2"
+	"angle" "180"
+	"target" "r11f150"
 }
 // The end of the trucks and the trains
