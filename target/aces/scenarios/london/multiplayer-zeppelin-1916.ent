@@ -1,12 +1,13 @@
-// London by night, autumn 1916: a scenario on london. Zeppelins come in from the north-east in the dark.
+// London by night, autumn 1916: a scenario on london. Zeppelins come in from the sea in the east, in the dark.
 //
 // Through 1915 and 1916 the German navy and army sent their airships against London. The L 13 bombed the City on 8
 // September 1915; a year on, the Entente's Home Defence had incendiary bullets and burnt them, the L 32 on 24 September
-// 1916 and the L 31 on 2 October. This night three L 30s come at 1,700 m and some 90 km/h: the first for the City and
-// the London Docks, the second for the West India Docks, on the Isle of Dogs, and the Royal Victoria Dock, and the third
-// for Westminster and the Surrey Commercial Docks. Searchlights look for them from the parks, along the river and under
-// their way in, and the Home Defence climbs from Hampstead Heath, Wanstead Flats, Blackheath and Clapham Common to find
-// them. The Jagdstaffeln's scouts, which could not have escorted them so far, are a matter of play rather than history.
+// 1916 and the L 31 on 2 October. This night three L 30s come at 1,700 m and some 90 km/h, over the North Sea, up the
+// estuary and along the river: the first for the London Docks and the City, the second for the West India Docks, on the
+// Isle of Dogs, and the Royal Victoria Dock, and the third for Westminster and the Surrey Commercial Docks. Searchlights
+// look for them from the parks, along the river, about the docks and on the estuary's shores, and the Home Defence climbs
+// from Hackney Downs, Wanstead Flats, Blackheath and Dulwich Common to find them. The Jagdstaffeln's scouts, which could
+// not have escorted them so far, are a matter of play rather than history.
 //
 // They set out 4, 6 and 8 minutes into the match, and their first bombs fall about 14 minutes in. A Nieuport 17, a Bristol
 // Scout or a Sopwith Pup is at 1,700 m in about 6 minutes, and a B.E.12 in 14. Their bombs gone, the airships climb to some
@@ -26,7 +27,7 @@
 	"min_clients" "16"
 	"message" "Zeppelins over London: Autumn 1916"
 	"objective_limit" "20"
-	"brief" "Zeppelins come by night from the north-east to bomb London.
+	"brief" "Zeppelins come by night from the sea in the east, up the river, to bomb London.
 Burn one for 10 points; each mark they bomb is 3 for them. 20 win."
 	"season" "autumn"
 	"time" "22:30"
@@ -44,12 +45,12 @@ Burn one for 10 points; each mark they bomb is 3 for them. 20 win."
 	"airmen" "airmen-britain airmen-germany"
 }
 
-// The fields, and the Central Powers' air starts in the east, where the Zeppelins come from
+// The fields, and the Central Powers' air starts over the sea and the estuary in the east, where the Zeppelins come from
 {
 	"classname" "func_aerodrome_team1"
 	"targetname" "f1"
-	"name" "Hampstead Heath"
-	"origin" "-6900 6300 88.1"
+	"name" "Hackney Downs"
+	"origin" "-4006 6014 23.5"
 	"mins" "-180 -180 -5"
 	"maxs" "180 180 30"
 	"aircraft" "bristol-scout-d raf-be12 nieuport-17"
@@ -57,35 +58,35 @@ Burn one for 10 points; each mark they bomb is 3 for them. 20 win."
 {
 	"classname" "info_aircraft_spawn"
 	"target" "f1"
-	"origin" "-7000 6248 90.1"
+	"origin" "-4106 5962 25.5"
 	"angles" "0 0 0"
 }
 {
 	"classname" "info_aircraft_spawn"
 	"target" "f1"
-	"origin" "-7000 6283 90.1"
+	"origin" "-4106 5997 25.5"
 	"angles" "0 0 0"
 }
 {
 	"classname" "info_aircraft_spawn"
 	"target" "f1"
-	"origin" "-7000 6317 90.1"
+	"origin" "-4106 6031 25.5"
 	"angles" "0 0 0"
 }
 {
 	"classname" "info_aircraft_spawn"
 	"target" "f1"
-	"origin" "-7000 6352 90.1"
+	"origin" "-4106 6066 25.5"
 	"angles" "0 0 0"
 }
 {
 	"classname" "func_hangar"
-	"origin" "-7050 6196 88.1"
+	"origin" "-4156 5910 23.5"
 	"angle" "0"
 }
 {
 	"classname" "func_hangar"
-	"origin" "-7050 6265 88.1"
+	"origin" "-4156 5979 23.5"
 	"angle" "0"
 	"model" "models/mapobjects/buildings/hangar/hangar-medium.obj"
 	"mins" "-14.97 -11.36 0"
@@ -93,23 +94,23 @@ Burn one for 10 points; each mark they bomb is 3 for them. 20 win."
 }
 {
 	"classname" "func_hangar"
-	"origin" "-7050 6335 88.1"
+	"origin" "-4156 6049 23.5"
 	"angle" "0"
 }
 {
 	"classname" "func_hangar"
-	"origin" "-7050 6404 88.1"
+	"origin" "-4156 6118 23.5"
 	"angle" "0"
 }
 {
 	"classname" "func_windsock"
-	"origin" "-6750 6450 88.1"
+	"origin" "-3856 6164 23.5"
 }
 {
 	"classname" "func_aerodrome_team1"
 	"targetname" "f2"
 	"name" "Wanstead Flats"
-	"origin" "6500 6400 14.2"
+	"origin" "3498.5 6400 14.2"
 	"mins" "-180 -180 -5"
 	"maxs" "180 180 30"
 	"aircraft" "bristol-scout-d raf-be12 sopwith-pup"
@@ -117,30 +118,30 @@ Burn one for 10 points; each mark they bomb is 3 for them. 20 win."
 {
 	"classname" "info_aircraft_spawn"
 	"target" "f2"
-	"origin" "6400 6348 16.2"
+	"origin" "3398.5 6348 16.2"
 	"angles" "0 0 0"
 }
 {
 	"classname" "info_aircraft_spawn"
 	"target" "f2"
-	"origin" "6400 6383 16.2"
+	"origin" "3398.5 6383 16.2"
 	"angles" "0 0 0"
 }
 {
 	"classname" "info_aircraft_spawn"
 	"target" "f2"
-	"origin" "6400 6417 16.2"
+	"origin" "3398.5 6417 16.2"
 	"angles" "0 0 0"
 }
 {
 	"classname" "info_aircraft_spawn"
 	"target" "f2"
-	"origin" "6400 6452 16.2"
+	"origin" "3398.5 6452 16.2"
 	"angles" "0 0 0"
 }
 {
 	"classname" "func_hangar"
-	"origin" "6350 6296 14.2"
+	"origin" "3348.5 6296 14.2"
 	"angle" "0"
 	"model" "models/mapobjects/buildings/hangar/hangar-medium.obj"
 	"mins" "-14.97 -11.36 0"
@@ -148,17 +149,17 @@ Burn one for 10 points; each mark they bomb is 3 for them. 20 win."
 }
 {
 	"classname" "func_hangar"
-	"origin" "6350 6365 14.2"
+	"origin" "3348.5 6365 14.2"
 	"angle" "0"
 }
 {
 	"classname" "func_hangar"
-	"origin" "6350 6435 14.2"
+	"origin" "3348.5 6435 14.2"
 	"angle" "0"
 }
 {
 	"classname" "func_hangar"
-	"origin" "6350 6504 14.2"
+	"origin" "3348.5 6504 14.2"
 	"angle" "0"
 	"model" "models/mapobjects/buildings/hangar/hangar-medium.obj"
 	"mins" "-14.97 -11.36 0"
@@ -166,13 +167,13 @@ Burn one for 10 points; each mark they bomb is 3 for them. 20 win."
 }
 {
 	"classname" "func_windsock"
-	"origin" "6650 6550 14.2"
+	"origin" "3648.5 6550 14.2"
 }
 {
 	"classname" "func_aerodrome_team1"
 	"targetname" "f3"
 	"name" "Blackheath"
-	"origin" "4600 -3400 45.3"
+	"origin" "1598.5 -3400 45.3"
 	"mins" "-180 -180 -5"
 	"maxs" "180 180 30"
 	"aircraft" "raf-be12 bristol-scout-d sopwith-strutter"
@@ -180,30 +181,30 @@ Burn one for 10 points; each mark they bomb is 3 for them. 20 win."
 {
 	"classname" "info_aircraft_spawn"
 	"target" "f3"
-	"origin" "4500 -3452 47.3"
+	"origin" "1498.5 -3452 47.3"
 	"angles" "0 0 0"
 }
 {
 	"classname" "info_aircraft_spawn"
 	"target" "f3"
-	"origin" "4500 -3417 47.3"
+	"origin" "1498.5 -3417 47.3"
 	"angles" "0 0 0"
 }
 {
 	"classname" "info_aircraft_spawn"
 	"target" "f3"
-	"origin" "4500 -3383 47.3"
+	"origin" "1498.5 -3383 47.3"
 	"angles" "0 0 0"
 }
 {
 	"classname" "info_aircraft_spawn"
 	"target" "f3"
-	"origin" "4500 -3348 47.3"
+	"origin" "1498.5 -3348 47.3"
 	"angles" "0 0 0"
 }
 {
 	"classname" "func_hangar"
-	"origin" "4438 -3504 45.3"
+	"origin" "1436.5 -3504 45.3"
 	"angle" "0"
 	"model" "models/mapobjects/buildings/hangar/hangar-large.obj"
 	"mins" "-22.5 -26 0"
@@ -211,12 +212,12 @@ Burn one for 10 points; each mark they bomb is 3 for them. 20 win."
 }
 {
 	"classname" "func_hangar"
-	"origin" "4450 -3435 45.3"
+	"origin" "1448.5 -3435 45.3"
 	"angle" "0"
 }
 {
 	"classname" "func_hangar"
-	"origin" "4450 -3365 45.3"
+	"origin" "1448.5 -3365 45.3"
 	"angle" "0"
 	"model" "models/mapobjects/buildings/hangar/hangar-medium.obj"
 	"mins" "-14.97 -11.36 0"
@@ -224,18 +225,18 @@ Burn one for 10 points; each mark they bomb is 3 for them. 20 win."
 }
 {
 	"classname" "func_hangar"
-	"origin" "4450 -3296 45.3"
+	"origin" "1448.5 -3296 45.3"
 	"angle" "0"
 }
 {
 	"classname" "func_windsock"
-	"origin" "4750 -3250 45.3"
+	"origin" "1748.5 -3250 45.3"
 }
 {
 	"classname" "func_aerodrome_team1"
 	"targetname" "f4"
-	"name" "Clapham Common"
-	"origin" "-5500 -5100 25.6"
+	"name" "Dulwich Common"
+	"origin" "-4810 -5865 26.7"
 	"mins" "-180 -180 -5"
 	"maxs" "180 180 30"
 	"aircraft" "airco-dh2 raf-be12 sopwith-pup"
@@ -243,40 +244,40 @@ Burn one for 10 points; each mark they bomb is 3 for them. 20 win."
 {
 	"classname" "info_aircraft_spawn"
 	"target" "f4"
-	"origin" "-5600 -5152 27.6"
+	"origin" "-4910 -5917 28.7"
 	"angles" "0 0 0"
 }
 {
 	"classname" "info_aircraft_spawn"
 	"target" "f4"
-	"origin" "-5600 -5117 27.6"
+	"origin" "-4910 -5882 28.7"
 	"angles" "0 0 0"
 }
 {
 	"classname" "info_aircraft_spawn"
 	"target" "f4"
-	"origin" "-5600 -5083 27.6"
+	"origin" "-4910 -5848 28.7"
 	"angles" "0 0 0"
 }
 {
 	"classname" "info_aircraft_spawn"
 	"target" "f4"
-	"origin" "-5600 -5048 27.6"
+	"origin" "-4910 -5813 28.7"
 	"angles" "0 0 0"
 }
 {
 	"classname" "func_hangar"
-	"origin" "-5650 -5204 25.6"
+	"origin" "-4960 -5969 26.7"
 	"angle" "0"
 }
 {
 	"classname" "func_hangar"
-	"origin" "-5650 -5135 25.6"
+	"origin" "-4960 -5900 26.7"
 	"angle" "0"
 }
 {
 	"classname" "func_hangar"
-	"origin" "-5650 -5065 25.6"
+	"origin" "-4960 -5830 26.7"
 	"angle" "0"
 	"model" "models/mapobjects/buildings/hangar/hangar-medium.obj"
 	"mins" "-14.97 -11.36 0"
@@ -284,83 +285,83 @@ Burn one for 10 points; each mark they bomb is 3 for them. 20 win."
 }
 {
 	"classname" "func_hangar"
-	"origin" "-5650 -4996 25.6"
+	"origin" "-4960 -5761 26.7"
 	"angle" "0"
 }
 {
 	"classname" "func_windsock"
-	"origin" "-5350 -4950 25.6"
+	"origin" "-4660 -5715 26.7"
 }
 {
 	"classname" "func_aerodrome_team2"
 	"targetname" "g1"
-	"name" "Over Essex, north"
-	"origin" "8500 4500 1700"
+	"name" "Over the sea, north"
+	"origin" "8800 700 1700"
 	"aircraft" "albatros-d1 halberstadt-d3"
 }
 {
 	"classname" "info_aircraft_spawn"
 	"target" "g1"
-	"origin" "8500 4500 1700"
+	"origin" "8800 700 1700"
 	"angles" "0 180 0"
 }
 {
 	"classname" "func_aerodrome_team2"
 	"targetname" "g2"
-	"name" "Over Essex"
-	"origin" "8500 2000 1700"
+	"name" "Over the sea"
+	"origin" "8800 -300 1700"
 	"aircraft" "albatros-d1 halberstadt-d3"
 }
 {
 	"classname" "info_aircraft_spawn"
 	"target" "g2"
-	"origin" "8500 2000 1700"
+	"origin" "8800 -300 1700"
 	"angles" "0 180 0"
 }
 {
 	"classname" "func_aerodrome_team2"
 	"targetname" "g3"
 	"name" "Over the estuary"
-	"origin" "8500 -500 1700"
+	"origin" "8800 -1400 1700"
 	"aircraft" "albatros-d1 halberstadt-d3"
 }
 {
 	"classname" "info_aircraft_spawn"
 	"target" "g3"
-	"origin" "8500 -500 1700"
+	"origin" "8800 -1400 1700"
 	"angles" "0 180 0"
 }
 {
 	"classname" "func_aerodrome_team2"
 	"targetname" "g4"
-	"name" "Over Epping"
-	"origin" "7500 6000 1700"
+	"name" "Over the estuary, south"
+	"origin" "8800 -2500 1700"
 	"aircraft" "albatros-d1 halberstadt-d3"
 }
 {
 	"classname" "info_aircraft_spawn"
 	"target" "g4"
-	"origin" "7500 6000 1700"
+	"origin" "8800 -2500 1700"
 	"angles" "0 180 0"
 }
 
-// The Zeppelins: scripted flights in from the north-east, each by a turning point north of London, over two marks, and
-// home. Their height is their routes': their cells are filled to float just above it as they set out, and they climb as
+// The Zeppelins: scripted flights in from the sea in the east, over the estuary and up the river, each over two marks, and home the
+// way that they came. Their height is their routes': their cells are filled to float just above it as they set out, and they climb as
 // their bombs lighten them.
 
-// The City, then the London Docks
+// The London Docks, then the City
 {
 	"classname" "info_waypoint"
 	"targetname" "l30_in"
-	"target" "l30_city"
-	"origin" "2000 4500 1700"
+	"target" "l30_docks"
+	"origin" "5200 -600 1700"
 	"radius" "600"
 }
 {
 	"classname" "info_waypoint"
-	"targetname" "l30_city"
-	"target" "l30_london_docks"
-	"origin" "-2450 1100 1700"
+	"targetname" "l30_docks"
+	"target" "l30_city"
+	"origin" "-2801 550 1700"
 	"spawnflags" "1"
 	"radius" "300"
 	"wait" "1"
@@ -368,17 +369,24 @@ Burn one for 10 points; each mark they bomb is 3 for them. 20 win."
 }
 {
 	"classname" "info_waypoint"
-	"targetname" "l30_london_docks"
-	"origin" "200 550 1700"
+	"targetname" "l30_city"
+	"target" "l30_out"
+	"origin" "-5451 1100 1700"
 	"spawnflags" "1"
 	"radius" "300"
 	"wait" "1"
 	"points" "3"
 }
 {
+	"classname" "info_waypoint"
+	"targetname" "l30_out"
+	"origin" "5200 -500 1700"
+	"radius" "600"
+}
+{
 	"classname" "info_flight"
 	"name" "the Zeppelin L 30"
-	"aerodrome" "Over Essex, north"
+	"aerodrome" "Over the sea"
 	"target" "l30_in"
 	"aircraft" "zeppelin-l30"
 	"count" "1"
@@ -391,14 +399,14 @@ Burn one for 10 points; each mark they bomb is 3 for them. 20 win."
 	"classname" "info_waypoint"
 	"targetname" "l31_in"
 	"target" "l31_west_india"
-	"origin" "3000 4000 1700"
+	"origin" "4500 -800 1700"
 	"radius" "600"
 }
 {
 	"classname" "info_waypoint"
 	"targetname" "l31_west_india"
 	"target" "l31_victoria"
-	"origin" "3000 300 1700"
+	"origin" "-1 300 1700"
 	"spawnflags" "1"
 	"radius" "300"
 	"wait" "1"
@@ -407,7 +415,7 @@ Burn one for 10 points; each mark they bomb is 3 for them. 20 win."
 {
 	"classname" "info_waypoint"
 	"targetname" "l31_victoria"
-	"origin" "6000 700 1700"
+	"origin" "2999 700 1700"
 	"spawnflags" "1"
 	"radius" "300"
 	"wait" "1"
@@ -416,7 +424,7 @@ Burn one for 10 points; each mark they bomb is 3 for them. 20 win."
 {
 	"classname" "info_flight"
 	"name" "the Zeppelin L 31"
-	"aerodrome" "Over Epping"
+	"aerodrome" "Over the estuary"
 	"target" "l31_in"
 	"aircraft" "zeppelin-l30"
 	"count" "1"
@@ -429,14 +437,14 @@ Burn one for 10 points; each mark they bomb is 3 for them. 20 win."
 	"classname" "info_waypoint"
 	"targetname" "l32_in"
 	"target" "l32_westminster"
-	"origin" "500 3500 1700"
+	"origin" "6000 -1300 1700"
 	"radius" "600"
 }
 {
 	"classname" "info_waypoint"
 	"targetname" "l32_westminster"
 	"target" "l32_surrey"
-	"origin" "-4000 -500 1700"
+	"origin" "-7001 -500 1700"
 	"spawnflags" "1"
 	"radius" "300"
 	"wait" "1"
@@ -445,16 +453,23 @@ Burn one for 10 points; each mark they bomb is 3 for them. 20 win."
 {
 	"classname" "info_waypoint"
 	"targetname" "l32_surrey"
-	"origin" "1600 -300 1700"
+	"target" "l32_out"
+	"origin" "-1401 -300 1700"
 	"spawnflags" "1"
 	"radius" "300"
 	"wait" "1"
 	"points" "3"
 }
 {
+	"classname" "info_waypoint"
+	"targetname" "l32_out"
+	"origin" "4500 -900 1700"
+	"radius" "600"
+}
+{
 	"classname" "info_flight"
 	"name" "the Zeppelin L 32"
-	"aerodrome" "Over Essex"
+	"aerodrome" "Over the estuary, south"
 	"target" "l32_in"
 	"aircraft" "zeppelin-l30"
 	"count" "1"
@@ -465,102 +480,142 @@ Burn one for 10 points; each mark they bomb is 3 for them. 20 win."
 // The searchlights that look for them
 {
 	"classname" "func_searchlight_team1"
-	"origin" "-7000 500 500"
+	"origin" "-1501 4000 500"
 	"angle" "0"
 }
 {
 	"classname" "func_searchlight_team1"
-	"origin" "-6500 3000 500"
+	"origin" "1398 -2800 500"
 	"angle" "0"
 }
 {
 	"classname" "func_searchlight_team1"
-	"origin" "1500 4000 500"
+	"origin" "-7001 1600 500"
 	"angle" "0"
 }
 {
 	"classname" "func_searchlight_team1"
-	"origin" "-6500 -3000 500"
+	"origin" "-4501 1400 500"
 	"angle" "0"
 }
 {
 	"classname" "func_searchlight_team1"
-	"origin" "4400 -2800 500"
+	"origin" "-2301 -900 500"
 	"angle" "0"
 }
 {
 	"classname" "func_searchlight_team1"
-	"origin" "-4000 1600 500"
+	"origin" "-601 1500 500"
 	"angle" "0"
 }
 {
 	"classname" "func_searchlight_team1"
-	"origin" "-1500 1400 500"
+	"origin" "399 -1100 500"
 	"angle" "0"
 }
 {
 	"classname" "func_searchlight_team1"
-	"origin" "700 -900 500"
+	"origin" "1999 1500 500"
 	"angle" "0"
 }
 {
 	"classname" "func_searchlight_team1"
-	"origin" "2400 1500 500"
+	"origin" "3799 -1200 500"
 	"angle" "0"
 }
 {
 	"classname" "func_searchlight_team1"
-	"origin" "3400 -1100 500"
+	"origin" "3499 3500 500"
 	"angle" "0"
 }
 {
 	"classname" "func_searchlight_team1"
-	"origin" "5000 1500 500"
+	"origin" "999 3800 500"
 	"angle" "0"
 }
 {
 	"classname" "func_searchlight_team1"
-	"origin" "6800 -1200 500"
+	"origin" "-1001 5500 500"
 	"angle" "0"
 }
 {
 	"classname" "func_searchlight_team1"
-	"origin" "6500 3500 500"
+	"origin" "-3501 3500 500"
 	"angle" "0"
 }
 {
 	"classname" "func_searchlight_team1"
-	"origin" "4000 3800 500"
+	"origin" "-3606 5714 500"
 	"angle" "0"
 }
 {
 	"classname" "func_searchlight_team1"
-	"origin" "2000 5500 500"
+	"origin" "3098 6000 500"
 	"angle" "0"
 }
 {
 	"classname" "func_searchlight_team1"
-	"origin" "-500 3500 500"
+	"origin" "1198 -3800 500"
 	"angle" "0"
 }
 {
 	"classname" "func_searchlight_team1"
-	"origin" "-6500 6000 500"
+	"origin" "-4410 -5465 500"
 	"angle" "0"
 }
 {
 	"classname" "func_searchlight_team1"
-	"origin" "6100 6000 500"
+	"origin" "-8400 700 500"
 	"angle" "0"
 }
 {
 	"classname" "func_searchlight_team1"
-	"origin" "4200 -3800 500"
+	"origin" "-8200 3200 500"
 	"angle" "0"
 }
 {
 	"classname" "func_searchlight_team1"
-	"origin" "-5100 -4700 500"
+	"origin" "-8400 -3200 500"
+	"angle" "0"
+}
+{
+	"classname" "func_searchlight_team1"
+	"origin" "5400 425 500"
+	"angle" "0"
+}
+{
+	"classname" "func_searchlight_team1"
+	"origin" "6600 1200 500"
+	"angle" "0"
+}
+{
+	"classname" "func_searchlight_team1"
+	"origin" "7800 1600 500"
+	"angle" "0"
+}
+{
+	"classname" "func_searchlight_team1"
+	"origin" "8500 1800 500"
+	"angle" "0"
+}
+{
+	"classname" "func_searchlight_team1"
+	"origin" "5400 -2000 500"
+	"angle" "0"
+}
+{
+	"classname" "func_searchlight_team1"
+	"origin" "6600 -3100 500"
+	"angle" "0"
+}
+{
+	"classname" "func_searchlight_team1"
+	"origin" "7800 -4000 500"
+	"angle" "0"
+}
+{
+	"classname" "func_searchlight_team1"
+	"origin" "8500 -4500 500"
 	"angle" "0"
 }
 
@@ -620,133 +675,13 @@ Burn one for 10 points; each mark they bomb is 3 for them. 20 win."
 	"origin" "0 0 1000"
 }
 
-// Parked aircraft, placed by scripts/aces/place_parked_aircraft.py: do not edit between these lines.
-
-// Hampstead Heath
-{
-	"classname" "func_aircraft_team1"
-	"origin" "-7016.25 6196 88.1"
-	"angle" "353.27"
-	"aircraft" "raf-be12"
-}
-
-{
-	"classname" "func_aircraft_team1"
-	"origin" "-7015.05 6265 88.1"
-	"angle" "350.07"
-	"aircraft" "nieuport-17"
-}
-
-{
-	"classname" "func_aircraft_team1"
-	"origin" "-7015.04 6335 88.1"
-	"angle" "347.95"
-	"aircraft" "bristol-scout-d"
-}
-
-{
-	"classname" "func_aircraft_team1"
-	"origin" "-7016.25 6404 88.1"
-	"angle" "354.68"
-	"aircraft" "raf-be12"
-}
-
-// Wanstead Flats
-{
-	"classname" "func_aircraft_team1"
-	"origin" "6383.75 6296 14.2"
-	"angle" "7.27"
-	"aircraft" "raf-be12"
-}
-
-{
-	"classname" "func_aircraft_team1"
-	"origin" "6385.15 6365 14.2"
-	"angle" "9.74"
-	"aircraft" "sopwith-pup"
-}
-
-{
-	"classname" "func_aircraft_team1"
-	"origin" "6384.96 6435 14.2"
-	"angle" "2.51"
-	"aircraft" "bristol-scout-d"
-}
-
-{
-	"classname" "func_aircraft_team1"
-	"origin" "6383.75 6504 14.2"
-	"angle" "1.12"
-	"aircraft" "raf-be12"
-}
-
-// Blackheath
-{
-	"classname" "func_aircraft_team1"
-	"origin" "4483.75 -3504 45.3"
-	"angle" "351.46"
-	"aircraft" "raf-be12"
-}
-
-{
-	"classname" "func_aircraft_team1"
-	"origin" "4484.96 -3435 45.3"
-	"angle" "347.83"
-	"aircraft" "bristol-scout-d"
-}
-
-{
-	"classname" "func_aircraft_team1"
-	"origin" "4484.34 -3365 45.3"
-	"angle" "347.22"
-	"aircraft" "sopwith-strutter"
-}
-
-{
-	"classname" "func_aircraft_team1"
-	"origin" "4483.75 -3296 45.3"
-	"angle" "12.21"
-	"aircraft" "raf-be12"
-}
-
-// Clapham Common
-{
-	"classname" "func_aircraft_team1"
-	"origin" "-5616.25 -5204 25.6"
-	"angle" "6.44"
-	"aircraft" "raf-be12"
-}
-
-{
-	"classname" "func_aircraft_team1"
-	"origin" "-5614.85 -5135 25.6"
-	"angle" "356.05"
-	"aircraft" "sopwith-pup"
-}
-
-{
-	"classname" "func_aircraft_team1"
-	"origin" "-5615.77 -5065 25.6"
-	"angle" "8.09"
-	"aircraft" "airco-dh2"
-}
-
-{
-	"classname" "func_aircraft_team1"
-	"origin" "-5616.25 -4996 25.6"
-	"angle" "346.81"
-	"aircraft" "raf-be12"
-}
-
-// End of the parked aircraft.
-
 // The trucks and the trains, by src/tools/aces_traffic.py
 // the kings-cross line, from its end at kings-cross1
 {
 	"classname" "func_train_team1"
 	"consist" "jinty closed-rail-car closed-rail-car"
-	"origin" "-4016.9 4870.5 33.9"
-	"angle" "57"
+	"origin" "-7025.4 4864.9 35.5"
+	"angle" "51"
 	"target" "kings-cross2"
 }
 
@@ -754,60 +689,180 @@ Burn one for 10 points; each mark they bomb is 3 for them. 20 win."
 {
 	"classname" "func_train_team1"
 	"consist" "jinty closed-rail-car closed-rail-car"
-	"origin" "-1480.0 96.4 12.3"
+	"origin" "-4481.6 96.4 12.3"
 	"angle" "325"
 	"target" "london-bridge2"
 }
 
-// the convoy from Hampstead Heath
+// the convoy from Hackney Downs
 {
 	"classname" "func_vehicle_team1"
 	"vehicle" "liberty-truck"
 	"group" "convoy1_1"
-	"origin" "-7129.3 6196.0 84.9"
-	"angle" "185"
-	"target" "r2f1"
+	"origin" "-4277.6 6144.3 24.2"
+	"angle" "140"
+	"target" "r10f62"
 }
 {
 	"classname" "func_vehicle_team1"
 	"vehicle" "liberty-truck"
 	"group" "convoy1_1"
-	"origin" "-7115.3 6197.2 85.5"
-	"angle" "185"
-	"target" "r2f1"
+	"origin" "-4266.9 6135.2 24.1"
+	"angle" "140"
+	"target" "r10f62"
 }
 {
 	"classname" "func_vehicle_team1"
 	"vehicle" "liberty-truck"
 	"group" "convoy1_1"
-	"origin" "-7101.4 6198.4 86.1"
-	"angle" "185"
-	"target" "r2f1"
+	"origin" "-4256.3 6126.1 24.0"
+	"angle" "140"
+	"target" "r10f62"
 }
 
-// the convoy from Blackheath
+// the convoy from Dulwich Common
 {
 	"classname" "func_vehicle_team1"
 	"vehicle" "liberty-truck"
 	"group" "convoy1_2"
-	"origin" "4357.6 -3295.8 45.5"
-	"angle" "185"
-	"target" "r30f1"
+	"origin" "-5055.2 -5759.4 26.4"
+	"angle" "180"
+	"target" "r14f324"
 }
 {
 	"classname" "func_vehicle_team1"
 	"vehicle" "liberty-truck"
 	"group" "convoy1_2"
-	"origin" "4371.6 -3294.6 45.4"
-	"angle" "185"
-	"target" "r30f1"
+	"origin" "-5041.2 -5759.3 26.4"
+	"angle" "180"
+	"target" "r14f324"
 }
 {
 	"classname" "func_vehicle_team1"
 	"vehicle" "liberty-truck"
 	"group" "convoy1_2"
-	"origin" "4385.5 -3293.4 45.4"
-	"angle" "185"
-	"target" "r30f1"
+	"origin" "-5027.2 -5759.2 26.5"
+	"angle" "180"
+	"target" "r14f324"
 }
 // The end of the trucks and the trains
+
+// Parked aircraft, placed by scripts/aces/place_parked_aircraft.py: do not edit between these lines.
+
+// Hackney Downs
+{
+	"classname" "func_aircraft_team1"
+	"origin" "-4122.25 5910 23.5"
+	"angle" "1.23"
+	"aircraft" "raf-be12"
+}
+
+{
+	"classname" "func_aircraft_team1"
+	"origin" "-4121.05 5979 23.5"
+	"angle" "6.24"
+	"aircraft" "nieuport-17"
+}
+
+{
+	"classname" "func_aircraft_team1"
+	"origin" "-4121.04 6049 23.5"
+	"angle" "355.35"
+	"aircraft" "bristol-scout-d"
+}
+
+{
+	"classname" "func_aircraft_team1"
+	"origin" "-4122.25 6118 23.5"
+	"angle" "359.08"
+	"aircraft" "raf-be12"
+}
+
+// Wanstead Flats
+{
+	"classname" "func_aircraft_team1"
+	"origin" "3382.25 6296 14.2"
+	"angle" "7.27"
+	"aircraft" "raf-be12"
+}
+
+{
+	"classname" "func_aircraft_team1"
+	"origin" "3383.65 6365 14.2"
+	"angle" "9.74"
+	"aircraft" "sopwith-pup"
+}
+
+{
+	"classname" "func_aircraft_team1"
+	"origin" "3383.46 6435 14.2"
+	"angle" "2.51"
+	"aircraft" "bristol-scout-d"
+}
+
+{
+	"classname" "func_aircraft_team1"
+	"origin" "3382.25 6504 14.2"
+	"angle" "1.12"
+	"aircraft" "raf-be12"
+}
+
+// Blackheath
+{
+	"classname" "func_aircraft_team1"
+	"origin" "1482.25 -3504 45.3"
+	"angle" "351.46"
+	"aircraft" "raf-be12"
+}
+
+{
+	"classname" "func_aircraft_team1"
+	"origin" "1483.46 -3435 45.3"
+	"angle" "347.83"
+	"aircraft" "bristol-scout-d"
+}
+
+{
+	"classname" "func_aircraft_team1"
+	"origin" "1482.84 -3365 45.3"
+	"angle" "347.22"
+	"aircraft" "sopwith-strutter"
+}
+
+{
+	"classname" "func_aircraft_team1"
+	"origin" "1482.25 -3296 45.3"
+	"angle" "12.21"
+	"aircraft" "raf-be12"
+}
+
+// Dulwich Common
+{
+	"classname" "func_aircraft_team1"
+	"origin" "-4925.77 -5969 26.7"
+	"angle" "3.36"
+	"aircraft" "airco-dh2"
+}
+
+{
+	"classname" "func_aircraft_team1"
+	"origin" "-4926.25 -5900 26.7"
+	"angle" "8.79"
+	"aircraft" "raf-be12"
+}
+
+{
+	"classname" "func_aircraft_team1"
+	"origin" "-4924.85 -5830 26.7"
+	"angle" "0.15"
+	"aircraft" "sopwith-pup"
+}
+
+{
+	"classname" "func_aircraft_team1"
+	"origin" "-4925.77 -5761 26.7"
+	"angle" "5.75"
+	"aircraft" "airco-dh2"
+}
+
+// End of the parked aircraft.

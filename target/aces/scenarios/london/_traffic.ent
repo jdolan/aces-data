@@ -6,8 +6,8 @@
 {
 	"classname" "func_train_team1"
 	"consist" "jinty closed-rail-car closed-rail-car"
-	"origin" "-4016.9 4870.5 33.9"
-	"angle" "57"
+	"origin" "-7025.4 4864.9 35.5"
+	"angle" "51"
 	"target" "kings-cross2"
 }
 
@@ -15,59 +15,59 @@
 {
 	"classname" "func_train_team1"
 	"consist" "jinty closed-rail-car closed-rail-car"
-	"origin" "-1480.0 96.4 12.3"
+	"origin" "-4481.6 96.4 12.3"
 	"angle" "325"
 	"target" "london-bridge2"
 }
 
-// the convoy from Hampstead Heath
+// the convoy from Hackney Downs
 {
 	"classname" "func_vehicle_team1"
 	"vehicle" "liberty-truck"
 	"group" "convoy1_1"
-	"origin" "-7129.3 6196.0 84.9"
-	"angle" "185"
-	"target" "r2f1"
+	"origin" "-4277.6 6144.3 24.2"
+	"angle" "140"
+	"target" "r10f62"
 }
 {
 	"classname" "func_vehicle_team1"
 	"vehicle" "liberty-truck"
 	"group" "convoy1_1"
-	"origin" "-7115.3 6197.2 85.5"
-	"angle" "185"
-	"target" "r2f1"
+	"origin" "-4266.9 6135.2 24.1"
+	"angle" "140"
+	"target" "r10f62"
 }
 {
 	"classname" "func_vehicle_team1"
 	"vehicle" "liberty-truck"
 	"group" "convoy1_1"
-	"origin" "-7101.4 6198.4 86.1"
-	"angle" "185"
-	"target" "r2f1"
+	"origin" "-4256.3 6126.1 24.0"
+	"angle" "140"
+	"target" "r10f62"
 }
 
-// the convoy from Blackheath
+// the convoy from Dulwich Common
 {
 	"classname" "func_vehicle_team1"
 	"vehicle" "liberty-truck"
 	"group" "convoy1_2"
-	"origin" "4357.6 -3295.8 45.5"
-	"angle" "185"
-	"target" "r30f1"
+	"origin" "-5055.2 -5759.4 26.4"
+	"angle" "180"
+	"target" "r14f324"
 }
 {
 	"classname" "func_vehicle_team1"
 	"vehicle" "liberty-truck"
 	"group" "convoy1_2"
-	"origin" "4371.6 -3294.6 45.4"
-	"angle" "185"
-	"target" "r30f1"
+	"origin" "-5041.2 -5759.3 26.4"
+	"angle" "180"
+	"target" "r14f324"
 }
 {
 	"classname" "func_vehicle_team1"
 	"vehicle" "liberty-truck"
 	"group" "convoy1_2"
-	"origin" "4385.5 -3293.4 45.4"
-	"angle" "185"
-	"target" "r30f1"
+	"origin" "-5027.2 -5759.2 26.5"
+	"angle" "180"
+	"target" "r14f324"
 }
