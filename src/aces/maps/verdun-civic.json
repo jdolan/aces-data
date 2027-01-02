@@ -1,0 +1,6 @@
+[
+  {"name": "Centre", "at": [-1300, 2100], "radius": 420, "kinds": ["hotel-de-ville", "cathedral", "government", "government", "gothic-block", "museum", "bank"]},
+  {"name": "Barracks north", "at": [-400, 2800], "radius": 450, "kinds": ["barracks", "barracks", "barracks", "barracks", "government"]},
+  {"name": "Barracks west", "at": [-1900, 1500], "radius": 400, "kinds": ["barracks", "barracks", "barracks", "gothic-block"]},
+  {"name": "Works", "at": [-500, 1700], "radius": 450, "kinds": ["factory", "mill", "boiler-house", "warehouse", "warehouse-red", "goods-shed"]}
+]

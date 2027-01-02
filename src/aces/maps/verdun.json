@@ -30,6 +30,7 @@
     "walls": true,
     "models": "$(GAME)/models/mapobjects/streets/verdun",
     "keep_out": [-1200, 3000, 20],
+    "civic": "$(SRC)/verdun-civic.json",
     "list": "$(GAME)/charts/verdun/terraces.dat"
   },
   "ring": {"cell": 188, "finest": 94, "growth": 2, "cap": 4096, "tolerance": [10, 80], "grade": 0.5, "sky_box": 6000},
