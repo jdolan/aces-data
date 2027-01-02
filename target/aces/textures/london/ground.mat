@@ -18,4 +18,11 @@
 		scale.t 11000
 		fade 15 50
 	}
+	{
+		texture aces/detail_ground
+		detail london/detail 18000
+		color 0.62 0.6 0.51
+		blend src_alpha one_minus_src_alpha
+		fade 150 400
+	}
 }
