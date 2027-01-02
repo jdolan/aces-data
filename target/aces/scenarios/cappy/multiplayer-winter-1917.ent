@@ -42,22 +42,28 @@
 // Central Powers, who flew the Albatros D.III that winter, as the bots do. The ground, the trees,
 // the roofs and the grass are winter's.
 //
-// Mission objectives that would suit it (see GitHub issue #1229; none is built yet): combat air
-// patrol over the lines, in the short days; recon, which the Entente flew to see the German
-// withdrawal, and artillery, observed from the Caudron and the German two-seaters; balloon
-// busting, at the low height the cloud allowed; bombing an aerodrome least, in the cold.
+// Mission, War on the Western Front: the kite balloons, two to a team; the combat air patrols over the lines, each held for a minute by the
+// team with more aircraft in it; the aerodromes, which a team bombs; the bombers and the reconnaissance planes that each team
+// sends over, which it escorts home and the enemy shoots down; the batteries, each gun of which is shelled from the air; and
+// the supply lines, the lorries, the trains and the tows. They all count, 100 points ends the match.
 //
 // The overlay's format is described in the aces game's README, under Scenarios.
 
 {
 	"classname" "worldspawn"
 	"message" "War on the Western Front: Winter 1917"
-	"objective_limit" "40"
-	"brief" "The balloons, the patrol and the airfields all count toward the match.
-Bring down the kite balloons, hold the combat air patrol and bomb the enemy's fields.
-The first team to 40 objective points wins. Kills count toward your score, not the objectives."
+	"objective_limit" "100"
+	"brief" "Winter 1917 on the Somme: the Germans have gone back to the Hindenburg Line, and the short days are flown low.
+The balloons, the patrols, the airfields, the bombers, the batteries and the supply lines all count toward the match.
+Bring down the kite balloons and hold the combat air patrols, bomb the enemy's fields and shell his batteries, escort your bombers and reconnaissance planes home and shoot down his, and destroy his lorries, trains and tows.
+The first team to 100 objective points wins. Kills count toward your score, not the objectives."
+	"time_rate" "2"
+	"min_clients" "16"
 	"season" "winter"
 	"time" "14:30"
+	"snow" "0.25"
+	"overcast" "1"
+	"sky" "overcast"
 	"wind_speed" "4"
 	"wind_angle" "225"
 	"wind_gust" "2"
@@ -66,21 +72,14 @@ The first team to 40 objective points wins. Kills count toward your score, not t
 	"fog_near" "2500"
 	"fog_far" "12000"
 	"fog_haze" "12"
-	"snow" "0.25"
 	"clouds" "0.6"
 	"cloud_base" "1100"
 	"cloud_top" "1700"
 	"cloud_seed" "1917"
-	"time_rate" "2"
-	"sky" "overcast"
-	"overcast" "1"
 	"aces" "Guynemer Nungesser Richthofen Voss"
 	"airmen" "airmen-britain airmen-france airmen-germany"
-	"min_clients" "16"
 }
 
-// Mission, Balloon Bust: the kite balloons of both teams are its members. Each one an enemy pilot brings
-// down is progress toward it, scoring 5 objective points. The first team to four completes it.
 {
 	"classname" "func_objective"
 	"name" "Balloon Bust"
@@ -88,14 +87,41 @@ The first team to 40 objective points wins. Kills count toward your score, not t
 	"count" "4"
 }
 
-// Mission, Combat Patrol: the front's combat air patrol is its member. A team holding it scores 5 objective
-// points for each minute, and the first team to ten minutes completes the objective.
 {
 	"classname" "func_objective"
 	"name" "Combat Patrol"
 	"points" "5"
 	"count" "10"
 }
+
+{
+	"classname" "func_objective"
+	"name" "Aerodrome Raid"
+	"points" "5"
+	"count" "2"
+}
+
+{
+	"classname" "func_objective"
+	"name" "Bomber Escort"
+	"points" "5"
+	"count" "4"
+}
+
+{
+	"classname" "func_objective"
+	"name" "Supply Line"
+	"points" "5"
+	"count" "6"
+}
+
+{
+	"classname" "func_objective"
+	"name" "Battery Raid"
+	"points" "2"
+	"count" "8"
+}
+
 {
 	"classname" "func_cap"
 	"name" "Front"
@@ -103,14 +129,6 @@ The first team to 40 objective points wins. Kills count toward your score, not t
 	"objective" "Combat Patrol"
 }
 
-// Mission, Aerodrome Raid: the four airfields are its members. Closing an enemy field by bombing it is
-// progress toward it, scoring 5 objective points. The first team to close two completes it.
-{
-	"classname" "func_objective"
-	"name" "Aerodrome Raid"
-	"points" "5"
-	"count" "2"
-}
 
 
 {
@@ -447,6 +465,7 @@ The first team to 40 objective points wins. Kills count toward your score, not t
 	"origin" "-4529 5236 1000"
 	"angle" "350"
 	"target" "bray_battery_1"
+	"objective" "Battery Raid"
 }
 {
 	"classname" "func_artillery_team1"
@@ -454,6 +473,7 @@ The first team to 40 objective points wins. Kills count toward your score, not t
 	"origin" "-4525 5256 1000"
 	"angle" "350"
 	"target" "bray_battery_4"
+	"objective" "Battery Raid"
 }
 {
 	"classname" "info_notnull"
@@ -500,6 +520,7 @@ The first team to 40 objective points wins. Kills count toward your score, not t
 	"origin" "-4075 -541 1000"
 	"angle" "355"
 	"target" "proyart_howitzer_1"
+	"objective" "Battery Raid"
 }
 {
 	"classname" "info_notnull"
@@ -547,6 +568,7 @@ The first team to 40 objective points wins. Kills count toward your score, not t
 	"angle" "357"
 	"target" "corbie_heavy_battery_1"
 	"points" "5"
+	"objective" "Battery Raid"
 }
 {
 	"classname" "info_notnull"
@@ -625,6 +647,7 @@ The first team to 40 objective points wins. Kills count toward your score, not t
 	"origin" "4441 2089 1000"
 	"angle" "182"
 	"target" "becquincourt_battery_1"
+	"objective" "Battery Raid"
 }
 {
 	"classname" "func_artillery_team2"
@@ -632,6 +655,7 @@ The first team to 40 objective points wins. Kills count toward your score, not t
 	"origin" "4441 2069 1000"
 	"angle" "182"
 	"target" "becquincourt_battery_4"
+	"objective" "Battery Raid"
 }
 {
 	"classname" "info_notnull"
@@ -678,6 +702,7 @@ The first team to 40 objective points wins. Kills count toward your score, not t
 	"origin" "4276 -4994 1000"
 	"angle" "165"
 	"target" "herbecourt_howitzer_1"
+	"objective" "Battery Raid"
 }
 {
 	"classname" "info_notnull"
@@ -725,6 +750,7 @@ The first team to 40 objective points wins. Kills count toward your score, not t
 	"angle" "179"
 	"target" "cappy_heavy_battery_1"
 	"points" "5"
+	"objective" "Battery Raid"
 }
 {
 	"classname" "info_notnull"
@@ -794,6 +820,87 @@ The first team to 40 objective points wins. Kills count toward your score, not t
 	"origin" "6250 1560 1000"
 	"angle" "180"
 }
+
+// The flights that each team flies that the scenario above does not have, by scripts/aces/matches.py
+
+{
+	"classname" "info_waypoint"
+	"targetname" "t1_caudron_g4_2_front"
+	"target" "t1_caudron_g4_2_bomb"
+	"origin" "-92 2304 1800"
+	"spawnflags" "2"
+}
+
+{
+	"classname" "info_waypoint"
+	"targetname" "t1_caudron_g4_2_bomb"
+	"origin" "6637 1290 1500"
+	"spawnflags" "1"
+	"radius" "300"
+}
+
+{
+	"classname" "info_flight"
+	"name" "the Caudron G.4 raid"
+	"aerodrome" "Bertangles"
+	"target" "t1_caudron_g4_2_front"
+	"aircraft" "caudron-g4"
+	"count" "2"
+	"delay" "210"
+	"respawn" "300"
+	"objective" "Bomber Escort"
+}
+
+{
+	"classname" "info_waypoint"
+	"targetname" "t1_sopwith_strutter_3_spot"
+	"origin" "2599 1898 1500"
+	"spawnflags" "2"
+	"wait" "60"
+	"points" "5"
+}
+
+{
+	"classname" "info_flight"
+	"name" "the Strutter sortie"
+	"aerodrome" "Bertangles"
+	"target" "t1_sopwith_strutter_3_spot"
+	"aircraft" "sopwith-strutter"
+	"count" "1"
+	"delay" "180"
+	"respawn" "300"
+	"objective" "Bomber Escort"
+}
+
+{
+	"classname" "info_waypoint"
+	"targetname" "t2_aeg_g4_4_front"
+	"target" "t2_aeg_g4_4_bomb"
+	"origin" "-92 2304 1800"
+	"spawnflags" "2"
+}
+
+{
+	"classname" "info_waypoint"
+	"targetname" "t2_aeg_g4_4_bomb"
+	"origin" "-6821 3318 1500"
+	"spawnflags" "1"
+	"radius" "300"
+}
+
+{
+	"classname" "info_flight"
+	"name" "the AEG raid"
+	"aerodrome" "Cappy"
+	"target" "t2_aeg_g4_4_front"
+	"aircraft" "aeg-g4"
+	"count" "2"
+	"delay" "300"
+	"respawn" "300"
+	"objective" "Bomber Escort"
+}
+
+// The end of the flights by scripts/aces/matches.py
 
 // Imported from the parts that the scenario editor offers: the sun and the start, the landmarks, the trees and grass,
 // and the ambient sound. They are this scenario's own, to change or delete.
@@ -1186,6 +1293,7 @@ The first team to 40 objective points wins. Kills count toward your score, not t
 	"mins" "-368.73 -184.36 -5"
 	"maxs" "368.73 184.36 25"
 	"aircraft" "nieuport-17 spad-s7 airco-dh2 sopwith-triplane sopwith-pup"
+	"objective" "Aerodrome Raid"
 }
 
 {
@@ -1258,6 +1366,7 @@ The first team to 40 objective points wins. Kills count toward your score, not t
 	"mins" "-368.73 -184.36 -5"
 	"maxs" "368.73 184.36 25"
 	"aircraft" "raf-be12 caudron-g4 airco-dh2 sopwith-strutter"
+	"objective" "Aerodrome Raid"
 }
 
 {
@@ -1330,6 +1439,7 @@ The first team to 40 objective points wins. Kills count toward your score, not t
 	"mins" "-368.73 -184.36 -5"
 	"maxs" "368.73 184.36 25"
 	"aircraft" "nieuport-17 spad-s7 sopwith-triplane sopwith-pup"
+	"objective" "Aerodrome Raid"
 }
 
 {
@@ -1402,6 +1512,7 @@ The first team to 40 objective points wins. Kills count toward your score, not t
 	"mins" "-368.73 -184.36 -5"
 	"maxs" "368.73 184.36 25"
 	"aircraft" "albatros-d3 albatros-d1 halberstadt-d3"
+	"objective" "Aerodrome Raid"
 }
 
 {
@@ -1474,6 +1585,7 @@ The first team to 40 objective points wins. Kills count toward your score, not t
 	"mins" "-368.73 -184.36 -5"
 	"maxs" "368.73 184.36 25"
 	"aircraft" "rumpler-c4 albatros-c3 albatros-b2 albatros-d1"
+	"objective" "Aerodrome Raid"
 }
 
 {
@@ -1546,6 +1658,7 @@ The first team to 40 objective points wins. Kills count toward your score, not t
 	"mins" "-368.73 -184.36 -5"
 	"maxs" "368.73 184.36 25"
 	"aircraft" "albatros-d3 halberstadt-d3 albatros-b2"
+	"objective" "Aerodrome Raid"
 }
 
 {
@@ -1889,6 +2002,7 @@ The first team to 40 objective points wins. Kills count toward your score, not t
 	"count" "1"
 	"delay" "150"
 	"respawn" "300"
+	"objective" "Bomber Escort"
 }
 
 // The machine guns along the front, by scripts/aces/nestline.py
@@ -1953,6 +2067,164 @@ The first team to 40 objective points wins. Kills count toward your score, not t
 	"angle" "172"
 }
 // The end of the machine guns along the front
+
+// The trucks and the trains, by src/tools/aces_traffic.py
+// the west line, from its end at west1
+{
+	"classname" "func_train_team1"
+	"objective" "Supply Line"
+	"consist" "jinty closed-rail-car closed-rail-car"
+	"origin" "-7957.5 3463.5 502.1"
+	"angle" "293"
+	"target" "west2"
+}
+
+// the east line, from its end at east1
+{
+	"classname" "func_train_team2"
+	"objective" "Supply Line"
+	"consist" "jinty closed-rail-car closed-rail-car"
+	"origin" "7929.9 -4735.2 477.5"
+	"angle" "186"
+	"target" "east2"
+}
+
+// the convoy from Bertangles
+{
+	"classname" "func_vehicle_team1"
+	"objective" "Supply Line"
+	"vehicle" "liberty-truck"
+	"group" "convoy1_1"
+	"origin" "-7244.0 3185.1 520.9"
+	"angle" "232"
+	"target" "r3f58"
+}
+{
+	"classname" "func_vehicle_team1"
+	"objective" "Supply Line"
+	"vehicle" "liberty-truck"
+	"group" "convoy1_1"
+	"origin" "-7235.5 3196.1 521.4"
+	"angle" "232"
+	"target" "r3f58"
+}
+{
+	"classname" "func_vehicle_team1"
+	"objective" "Supply Line"
+	"vehicle" "liberty-truck"
+	"group" "convoy1_1"
+	"origin" "-7226.9 3207.2 522.0"
+	"angle" "232"
+	"target" "r3f58"
+}
+
+// the convoy from Villers-Bretonneux
+{
+	"classname" "func_vehicle_team1"
+	"objective" "Supply Line"
+	"vehicle" "liberty-truck"
+	"group" "convoy1_2"
+	"origin" "-7083.0 -3532.6 424.3"
+	"angle" "113"
+	"target" "r2f76"
+}
+{
+	"classname" "func_vehicle_team1"
+	"objective" "Supply Line"
+	"vehicle" "liberty-truck"
+	"group" "convoy1_2"
+	"origin" "-7077.4 -3545.5 424.1"
+	"angle" "113"
+	"target" "r2f76"
+}
+{
+	"classname" "func_vehicle_team1"
+	"objective" "Supply Line"
+	"vehicle" "liberty-truck"
+	"group" "convoy1_2"
+	"origin" "-7071.9 -3558.3 423.9"
+	"angle" "113"
+	"target" "r2f76"
+}
+
+// the convoy from Cappy
+{
+	"classname" "func_vehicle_team2"
+	"objective" "Supply Line"
+	"vehicle" "german-lorry"
+	"group" "convoy2_1"
+	"origin" "7072.9 1183.1 416.8"
+	"angle" "350"
+	"target" "r16f1"
+}
+{
+	"classname" "func_vehicle_team2"
+	"objective" "Supply Line"
+	"vehicle" "german-lorry"
+	"group" "convoy2_1"
+	"origin" "7059.1 1185.4 418.0"
+	"angle" "350"
+	"target" "r16f1"
+}
+{
+	"classname" "func_vehicle_team2"
+	"objective" "Supply Line"
+	"vehicle" "german-lorry"
+	"group" "convoy2_1"
+	"origin" "7045.3 1187.8 419.1"
+	"angle" "350"
+	"target" "r16f1"
+}
+
+// the convoy from Cartigny
+{
+	"classname" "func_vehicle_team2"
+	"objective" "Supply Line"
+	"vehicle" "german-lorry"
+	"group" "convoy2_2"
+	"origin" "5815.4 -6865.0 556.8"
+	"angle" "39"
+	"target" "r15f37"
+}
+{
+	"classname" "func_vehicle_team2"
+	"objective" "Supply Line"
+	"vehicle" "german-lorry"
+	"group" "convoy2_2"
+	"origin" "5804.5 -6873.9 557.4"
+	"angle" "39"
+	"target" "r15f37"
+}
+{
+	"classname" "func_vehicle_team2"
+	"objective" "Supply Line"
+	"vehicle" "german-lorry"
+	"group" "convoy2_2"
+	"origin" "5793.7 -6882.8 558.1"
+	"angle" "39"
+	"target" "r15f37"
+}
+
+// the tow of the team 1 on the river, from its corner river30
+{
+	"classname" "func_vessel_team1"
+	"objective" "Supply Line"
+	"consist" "tug barge barge"
+	"origin" "-2297.5 3405.1 373.7"
+	"angle" "-19"
+	"target" "river31"
+}
+
+// the tow of the team 2 on the river, from its corner river118
+{
+	"classname" "func_vessel_team2"
+	"objective" "Supply Line"
+	"consist" "tug barge barge"
+	"origin" "4989.6 -549.6 148.0"
+	"angle" "-22"
+	"target" "river119"
+}
+// The end of the trucks and the trains
 
 // Parked aircraft, placed by scripts/aces/place_parked_aircraft.py: do not edit between these lines.
 
@@ -2189,145 +2461,3 @@ The first team to 40 objective points wins. Kills count toward your score, not t
 }
 
 // End of the parked aircraft.
-
-// The trucks and the trains, by src/tools/aces_traffic.py
-// the west line, from its end at west1
-{
-	"classname" "func_train_team1"
-	"consist" "jinty closed-rail-car closed-rail-car"
-	"origin" "-7957.5 3463.5 502.1"
-	"angle" "293"
-	"target" "west2"
-}
-
-// the east line, from its end at east1
-{
-	"classname" "func_train_team2"
-	"consist" "jinty closed-rail-car closed-rail-car"
-	"origin" "7929.9 -4735.2 477.5"
-	"angle" "186"
-	"target" "east2"
-}
-
-// the convoy from Bertangles
-{
-	"classname" "func_vehicle_team1"
-	"vehicle" "liberty-truck"
-	"group" "convoy1_1"
-	"origin" "-7244.0 3185.1 520.9"
-	"angle" "232"
-	"target" "r3f58"
-}
-{
-	"classname" "func_vehicle_team1"
-	"vehicle" "liberty-truck"
-	"group" "convoy1_1"
-	"origin" "-7235.5 3196.1 521.4"
-	"angle" "232"
-	"target" "r3f58"
-}
-{
-	"classname" "func_vehicle_team1"
-	"vehicle" "liberty-truck"
-	"group" "convoy1_1"
-	"origin" "-7226.9 3207.2 522.0"
-	"angle" "232"
-	"target" "r3f58"
-}
-
-// the convoy from Villers-Bretonneux
-{
-	"classname" "func_vehicle_team1"
-	"vehicle" "liberty-truck"
-	"group" "convoy1_2"
-	"origin" "-7083.0 -3532.6 424.3"
-	"angle" "113"
-	"target" "r2f76"
-}
-{
-	"classname" "func_vehicle_team1"
-	"vehicle" "liberty-truck"
-	"group" "convoy1_2"
-	"origin" "-7077.4 -3545.5 424.1"
-	"angle" "113"
-	"target" "r2f76"
-}
-{
-	"classname" "func_vehicle_team1"
-	"vehicle" "liberty-truck"
-	"group" "convoy1_2"
-	"origin" "-7071.9 -3558.3 423.9"
-	"angle" "113"
-	"target" "r2f76"
-}
-
-// the convoy from Cappy
-{
-	"classname" "func_vehicle_team2"
-	"vehicle" "german-lorry"
-	"group" "convoy2_1"
-	"origin" "7072.9 1183.1 416.8"
-	"angle" "350"
-	"target" "r16f1"
-}
-{
-	"classname" "func_vehicle_team2"
-	"vehicle" "german-lorry"
-	"group" "convoy2_1"
-	"origin" "7059.1 1185.4 418.0"
-	"angle" "350"
-	"target" "r16f1"
-}
-{
-	"classname" "func_vehicle_team2"
-	"vehicle" "german-lorry"
-	"group" "convoy2_1"
-	"origin" "7045.3 1187.8 419.1"
-	"angle" "350"
-	"target" "r16f1"
-}
-
-// the convoy from Cartigny
-{
-	"classname" "func_vehicle_team2"
-	"vehicle" "german-lorry"
-	"group" "convoy2_2"
-	"origin" "5815.4 -6865.0 556.8"
-	"angle" "39"
-	"target" "r15f37"
-}
-{
-	"classname" "func_vehicle_team2"
-	"vehicle" "german-lorry"
-	"group" "convoy2_2"
-	"origin" "5804.5 -6873.9 557.4"
-	"angle" "39"
-	"target" "r15f37"
-}
-{
-	"classname" "func_vehicle_team2"
-	"vehicle" "german-lorry"
-	"group" "convoy2_2"
-	"origin" "5793.7 -6882.8 558.1"
-	"angle" "39"
-	"target" "r15f37"
-}
-
-// the tow of the team 1 on the river, from its corner river30
-{
-	"classname" "func_vessel_team1"
-	"consist" "tug barge barge"
-	"origin" "-2297.5 3405.1 373.7"
-	"angle" "-19"
-	"target" "river31"
-}
-
-// the tow of the team 2 on the river, from its corner river118
-{
-	"classname" "func_vessel_team2"
-	"consist" "tug barge barge"
-	"origin" "4989.6 -549.6 148.0"
-	"angle" "-22"
-	"target" "river119"
-}
-// The end of the trucks and the trains
