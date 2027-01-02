@@ -34,16 +34,15 @@ def run(path, check=False):
     fn = np.cross(s.T[:, 1] - s.T[:, 0], s.T[:, 2] - s.T[:, 0])
     ar = np.linalg.norm(fn, axis=1) / 2
     fn = fn / np.where(ar > 0, ar * 2, 1)[:, None]
-    by = collections.defaultdict(list)
+    at = collections.defaultdict(list)
     for t in range(len(s)):
         if ar[t] > 1e-9:
-            by[frozenset(tuple(q) for q in np.round(s.T[t] * 1000).astype(int))].append(t)
+            for k in range(3):
+                at[tuple(np.round(s.T[t, k] * 1000).astype(int))].append(t)
     marked = np.zeros(len(s), bool)
-    for g in by.values():
-        if len(g) > 1:
-            for t in g:
-                if any(fn[t] @ fn[o] < -0.9 for o in g):
-                    marked[t] = True
+    for t in range(len(s)):
+        if ar[t] > 1e-9 and all(any(fn[t] @ fn[o] < -0.9 for o in at[tuple(np.round(s.T[t, k] * 1000).astype(int))]) for k in range(3)):
+            marked[t] = True
     idx = np.nonzero(marked)[0]
     keep = []
     if len(idx):
